@@ -57,10 +57,11 @@ open Set Function Manifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem exists_regularCrossing_of_not_mem_cap
     (hOld : E.old = E.transition.trace.retainedCore) (q : Q.Carrier)
@@ -103,7 +104,7 @@ theorem exists_regularCrossing_of_not_mem_cap
   have himage : (Subtype.val : E.transition.trace.tubes.core → P.Carrier) ''
       E.transition.trace.retainedCore ∈ 𝓝 x.val :=
     DifferentialGeometry.Topology.immersion_image_mem_nhds
-      (E.transition.core_induced.isImmersion.isImmersionAt x) (by simp [ThreeSpace]) hxint hnhds
+      (E.transition.core_induced.isImmersion.isImmersionAt x) (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) hxint hnhds
   let xo : E.old := ⟨x, hOld.symm ▸ hxret⟩
   let p := E.oldTerminal xo
   have hp : p.val ∈ interior (Subtype.val '' E.old) := by
@@ -121,7 +122,7 @@ theorem exists_regularCrossing_of_not_mem_cap
     exact (E.oldOutput_eq y).symm.trans (hyx ▸ hpres)
   exact ⟨p, hqeq ▸ hcross⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
@@ -131,10 +132,11 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem exists_regularCrossing_of_scalar_lt
     (hOld : E.old = E.transition.trace.retainedCore) (Qmin : ℝ)
@@ -157,18 +159,18 @@ theorem exists_regularCrossing_of_scalar_lt
       exact (Sum.inr_ne_inl (hy.trans hpres)).elim
   exact (not_le_of_gt hq) (hcap ⟨b, hret⟩ z q hpres)
 
-theorem PresentedStaticCap.scalar_eq {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {η : ℝ}
+theorem PresentedStaticCap.scalar_eq {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D : ℝ} {m : ℕ} {η : ℝ}
     {b : E.RetainedBoundaryIndex} (S : E.PresentedStaticCap fixed D m η b) (x : S.witness.Output) :
     metricScalarAt S.witness.metric x = metricScalarAt E.outputMetric (S.inclusion x) := by
   let _ : SigmaCompactSpace S.witness.Output := by
     let _ : SecondCountableTopology Q.Carrier := ChartedSpace.secondCountable_of_sigmaCompact
-      ThreeSpace Q.Carrier
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q.Carrier
     let _ : SecondCountableTopology S.witness.Output :=
       S.inclusion_smooth.isEmbedding.secondCountableTopology
-    let _ : LocallyCompactSpace S.witness.Output := ChartedSpace.locallyCompactSpace ThreeSpace
+    let _ : LocallyCompactSpace S.witness.Output := ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
       S.witness.Output
     infer_instance
-  have hloc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ S.inclusion :=
+  have hloc : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ S.inclusion :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv S.inclusion
       S.inclusion_smooth.contMDiff
       (fun p => (S.inclusion_smooth.isImmersion.isImmersionAt p).mfderiv_injective (by simp)) rfl
@@ -177,7 +179,7 @@ theorem PresentedStaticCap.scalar_eq {fixed : StaticCapScaffold} {D : ℝ} {m : 
     S.inclusion_metric x).1
 
 theorem exists_regularCrossing_of_presented_cap_scalar_lt
-    (hOld : E.old = E.transition.trace.retainedCore) {fixed : StaticCapScaffold} {D : ℝ} {m :
+    (hOld : E.old = E.transition.trace.retainedCore) {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D : ℝ} {m :
       ℕ} {η : ℝ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m η b)
     (Qmin : ℝ)
@@ -193,7 +195,7 @@ theorem exists_regularCrossing_of_presented_cap_scalar_lt
   rw [hval] at hscalar
   exact hscalar ▸ hcap b z
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
@@ -205,29 +207,29 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [hSmooth : IsManifold Background.ThreeModel ∞ M] [CompactSpace M]
   {ι : Type} [Fintype ι] {precision : ι → ℝ}
   (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
   (f : ∀ i : ι, bufferedCylinder (precision i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
+  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f i))
   (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
+  (o : SmoothOrientation Background.ThreeModel M)
   (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
 
 local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
   (fun i => _root_.Topology.IsEmbedding.injective
     (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
+local notation "T" => DifferentialGeometry.Topology.ThreeManifold.TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 open scoped LocallyPathConnectedSpace
 local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
@@ -235,12 +237,12 @@ local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdis
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
-variable {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+variable {t₀ t₁ : ℝ} {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
 
 theorem finiteMetricEvent_cap_output_mem_range :
-    letI : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q := finiteCapChartedSpace Background.ThreeModel
       finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold
+    letI : IsManifold Background.ThreeModel ∞ Q := finiteCapQuotient_isManifold
       finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
     letI : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -248,25 +250,25 @@ theorem finiteMetricEvent_cap_output_mem_range :
       hf hdisj R).1
     letI : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ
       f hf hdisj R).2
-    ∀ (oQ : SmoothOrientation ThreeModel Q) (oRet : SmoothOrientation ThreeModel Ret)
-      (oDisc : SmoothOrientation ThreeModel Disc)
-      (E : MetricCutCapEvent (OrientedThreeStage.ofSmoothOrientation M o)
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
+    ∀ (oQ : SmoothOrientation Background.ThreeModel Q) (oRet : SmoothOrientation Background.ThreeModel Ret)
+      (oDisc : SmoothOrientation Background.ThreeModel Disc)
+      (E : EventData.MetricCutCapEvent (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation M o)
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
       (B : (ι × Bool) → ThreeBall ≃ₜ ThreeBall)
-      (a : (ι × Bool) → Sphere 2 ≃ₜ Sphere 2)
+      (a : (ι × Bool) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
       (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (a b y)),
-      E.discarded = OrientedThreeStage.ofSmoothOrientation Disc oDisc →
-      E.capped = OrientedThreeStage.ofSmoothOrientation Q oQ →
+      E.discarded = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Disc oDisc →
+      E.capped = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Q oQ →
       HEq E.transition.trace
-        ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+        ((DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
           hnontrivial).reparametrizeCaps B a hboundary) →
       ∀ (b : E.transition.trace.tubes.Boundary) (z : ThreeBall) (q : Ret),
         E.transition.trace.presentation (E.transition.trace.capping.cap b z) = Sum.inl q →
           q.val ∈ range (finiteCapInclusion transitionEnd_pos hδ f (fun i => (hf i).injective)
             hdisj) := by
-  let : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q := finiteCapChartedSpace Background.ThreeModel
     finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three
+  let : IsManifold Background.ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three
     transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -290,17 +292,17 @@ theorem finiteMetricEvent_cap_output_mem_range :
   clear htrace
   cases ht
   intro b z q hq
-  have hp := congrArg (finiteCapSelectedDiffeomorph ThreeModel finrank_threeSpace_eq_three
+  have hp := congrArg (finiteCapSelectedDiffeomorph Background.ThreeModel finrank_threeSpace_eq_three
     transitionEnd_pos hδ f hf hdisj R) hq
-  change (finiteCapSelectedDiffeomorph ThreeModel finrank_threeSpace_eq_three
+  change (finiteCapSelectedDiffeomorph Background.ThreeModel finrank_threeSpace_eq_three
     transitionEnd_pos hδ f hf hdisj R)
-    ((finiteCapSelectedDiffeomorph ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ
+    ((finiteCapSelectedDiffeomorph Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ
       f hf hdisj R).symm
-      ((Capping.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj).cap b (B b z))) = _ at hp
+      ((DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj).cap b (B b z))) = _ at hp
   rw [Diffeomorph.apply_symm_apply] at hp
-  change (Capping.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj).cap b (B b z) =
+  change (DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj).cap b (B b z) =
     q.val at hp
-  have hcap := Capping.ofBufferedFiniteCaps_cap transitionEnd_pos hδ hδ1 f hf hdisj b (B b z)
+  have hcap := DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps_cap transitionEnd_pos hδ hδ1 f hf hdisj b (B b z)
   exact ⟨_, hcap.symm.trans hp⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -319,29 +321,29 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [hSmooth : IsManifold Background.ThreeModel ∞ M] [CompactSpace M]
   {ι : Type} [Fintype ι] {precision : ι → ℝ}
   (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
   (f : ∀ i : ι, bufferedCylinder (precision i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
+  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f i))
   (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
+  (o : SmoothOrientation Background.ThreeModel M)
   (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
 
 local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
   (fun i => _root_.Topology.IsEmbedding.injective
     (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
+local notation "T" => DifferentialGeometry.Topology.ThreeManifold.TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 open scoped LocallyPathConnectedSpace
 local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
@@ -349,17 +351,17 @@ local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdis
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
-variable {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+variable {t₀ t₁ : ℝ} {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
 
-local instance instChartedSpaceMetricCutCapScalarLower {B : ℝ} {hB : 0 < B} : ChartedSpace ThreeSpace (InsertionQuotient hB) :=
+local instance instChartedSpaceMetricCutCapScalarLower {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance instIsManifoldMetricCutCapScalarLower {B : ℝ} {hB : 0 < B} : IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
+local instance instIsManifoldMetricCutCapScalarLower {B : ℝ} {hB : 0 < B} : IsManifold Background.ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 theorem finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric :
-    letI : ChartedSpace ThreeSpace Q :=
-      finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q :=
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+      finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+    letI : IsManifold Background.ThreeModel ∞ Q :=
       finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
     letI : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -367,17 +369,17 @@ theorem finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric :
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
     letI : CompactSpace Disc :=
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
-    ∀ (oQ : SmoothOrientation ThreeModel Q) (oRet : SmoothOrientation ThreeModel Ret)
-      (oDisc : SmoothOrientation ThreeModel Disc)
-      (E : MetricCutCapEvent (OrientedThreeStage.ofSmoothOrientation M o)
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
+    ∀ (oQ : SmoothOrientation Background.ThreeModel Q) (oRet : SmoothOrientation Background.ThreeModel Ret)
+      (oDisc : SmoothOrientation Background.ThreeModel Disc)
+      (E : EventData.MetricCutCapEvent (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation M o)
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
       (B : (ι × Bool) → ThreeBall ≃ₜ ThreeBall)
-      (a : (ι × Bool) → Sphere 2 ≃ₜ Sphere 2)
+      (a : (ι × Bool) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
       (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (a b y)),
-      E.discarded = OrientedThreeStage.ofSmoothOrientation Disc oDisc →
-      E.capped = OrientedThreeStage.ofSmoothOrientation Q oQ →
+      E.discarded = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Disc oDisc →
+      E.capped = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Q oQ →
       HEq E.transition.trace
-        ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+        ((DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
           hnontrivial).reparametrizeCaps B a hboundary) →
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
           {x : M | x ∈ E.incoming.terminalRegularRegion})
@@ -399,15 +401,15 @@ theorem finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric :
             metricScalarAt (w b).data.outMetric x) →
         (∀ b : Bidx, Qmin ≤ metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint
           (cuttingSign_sq b.val.2))) →
-        E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel hδ f hf hdisj hs
           E.incoming.terminalRegularOpen E.terminal.metric R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
         ∀ (b : E.transition.trace.tubes.Boundary) (z : ThreeBall) (q : Ret),
           E.transition.trace.presentation (E.transition.trace.capping.cap b z) = Sum.inl q →
             Qmin / 2 ≤ metricScalarAt E.outputMetric q := by
-  let : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q := finiteCapChartedSpace Background.ThreeModel
     finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three
+  let : IsManifold Background.ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three
     transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -420,7 +422,7 @@ theorem finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric :
   have hcap := finiteMetricEvent_cap_output_mem_range hδ hδ1 f hf hdisj hs R o hnontrivial
     oQ oRet oDisc E B a hboundary hDisc hCap htrace b z q hq
   rw [hOutput]
-  exact finiteFullPreparedMetric_cap_scalar_lower_bound_of_local ThreeModel hδ f hf hdisj hs
+  exact finiteFullPreparedMetric_cap_scalar_lower_bound_of_local Background.ThreeModel hδ f hf hdisj hs
     E.incoming.terminalRegularOpen E.terminal.metric R hRet c hc x₀ order d₀
     hOriginal hrec d hmap hside w Qmin hlower hscale q hcap
 
@@ -437,41 +439,40 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Manifold
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ThreeSpace (InsertionQuotient hB) :=
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
+private local instance {B : ℝ} {hB : 0 < B} : IsManifold Background.ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffold) :
+theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCap.StaticCapScaffold) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧
-      ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeModel ∞ M] [CompactSpace M],
+      ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+        [IsManifold Background.ThreeModel ∞ M] [CompactSpace M],
       ∀ {ι : Type} [Fintype ι] {precision : ι → ℝ}
         (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
         (f : ∀ i : ι, bufferedCylinder (precision i) → M)
         (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
         (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-        (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
-        (R : Set (ConnectedComponents (cutCore f))) (o : SmoothOrientation ThreeModel M)
+        (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f i))
+        (R : Set (ConnectedComponents (cutCore f))) (o : SmoothOrientation Background.ThreeModel M)
         (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
         {t₀ t₁ D ε : ℝ} {m : ℕ},
       let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
-      letI : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel
+      letI : LocallyPathConnectedSpace M := originalModel_locallyPathConnected Background.ThreeModel
         finrank_threeSpace_eq_three
       let Ret := finiteCapRetained transitionEnd_pos hδ f hf hdisj R
       let Disc := finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-    letI : ChartedSpace ThreeSpace Q :=
-      finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q :=
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+      finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+    letI : IsManifold Background.ThreeModel ∞ Q :=
       finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
     letI : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -479,17 +480,17 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
     letI : CompactSpace Disc :=
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
-    ∀ (oQ : SmoothOrientation ThreeModel Q) (oRet : SmoothOrientation ThreeModel Ret)
-      (oDisc : SmoothOrientation ThreeModel Disc)
-      (E : MetricCutCapEvent (OrientedThreeStage.ofSmoothOrientation M o)
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
+    ∀ (oQ : SmoothOrientation Background.ThreeModel Q) (oRet : SmoothOrientation Background.ThreeModel Ret)
+      (oDisc : SmoothOrientation Background.ThreeModel Disc)
+      (E : EventData.MetricCutCapEvent (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation M o)
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
       (B : (ι × Bool) → ThreeBall ≃ₜ ThreeBall)
-      (a : (ι × Bool) → Sphere 2 ≃ₜ Sphere 2)
+      (a : (ι × Bool) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
       (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (a b y)),
-      E.discarded = OrientedThreeStage.ofSmoothOrientation Disc oDisc →
-      E.capped = OrientedThreeStage.ofSmoothOrientation Q oQ →
+      E.discarded = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Disc oDisc →
+      E.capped = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Q oQ →
       HEq E.transition.trace
-        ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+        ((DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
           hnontrivial).reparametrizeCaps B a hboundary) →
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
           {x : M | x ∈ E.incoming.terminalRegularRegion})
@@ -510,7 +511,7 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
         ∀ Qmin : ℝ,
         (∀ b : Bidx, Qmin ≤ metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint
           (cuttingSign_sq b.val.2))) →
-        E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel hδ f hf hdisj hs
           E.incoming.terminalRegularOpen E.terminal.metric R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
         (∀ (b : E.transition.trace.tubes.Boundary) (z : ThreeBall) (q : Ret),
@@ -524,11 +525,11 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
       fixed.collar_pos
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
   intro M _ _ _ _ _ ι _ precision hδ hδ1 f hf hdisj hs R o hnontrivial t₀ t₁ D ε m Bidx Q Ret Disc
-  let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel
+  let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected Background.ThreeModel
     finrank_threeSpace_eq_three
-  let : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q := finiteCapChartedSpace Background.ThreeModel
     finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three
+  let : IsManifold Background.ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three
     transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -540,7 +541,7 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
     d hmap hside w hsmall horder Qmin hscale hOutput
   have hlowerLocal (b : Bidx) :=
     hlower (c * precision b.val.1) (d b).precision_pos (hsmall b) (k' b) (horder b)
-      (I := ThreeModel) E.terminal.metric
+      (I := Background.ThreeModel) E.terminal.metric
       ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b) D m ε (w b)
   have hcap :=
     finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric
@@ -564,11 +565,12 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 def capRegion : Set Q.Carrier :=
   {q | ∃ (b : E.transition.trace.tubes.Boundary) (z : Topology.Manifold.ThreeBall),
@@ -593,7 +595,7 @@ theorem exists_regularCrossing_of_scalar_lt_on_capRegion
   apply E.exists_regularCrossing_of_not_mem_capRegion hOld
   exact fun hx => (not_le_of_gt hq) (hcap q hx)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
@@ -605,7 +607,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -614,22 +616,22 @@ universe u
 
 section
 
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [hSmooth : IsManifold Background.ThreeModel ∞ M] [CompactSpace M]
   {ι : Type} [Fintype ι] {precision : ι → ℝ}
   (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
   (f : ∀ i : ι, bufferedCylinder (precision i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
+  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f i))
   (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
+  (o : SmoothOrientation Background.ThreeModel M)
   (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
 
 local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
   (fun i => _root_.Topology.IsEmbedding.injective
     (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
+local notation "T" => DifferentialGeometry.Topology.ThreeManifold.TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 open scoped LocallyPathConnectedSpace
 local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
@@ -639,15 +641,15 @@ attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
 variable {t₀ t₁ : ℝ} {A : ℝ} {hA : 0 < A} {D ε : ℝ} {m : ℕ}
 
-local instance instChartedSpaceMetricCutCapScalarLower2 {B : ℝ} {hB : 0 < B} : ChartedSpace ThreeSpace (InsertionQuotient hB) :=
+local instance instChartedSpaceMetricCutCapScalarLower2 {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance instIsManifoldMetricCutCapScalarLower2 {B : ℝ} {hB : 0 < B} : IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
+local instance instIsManifoldMetricCutCapScalarLower2 {B : ℝ} {hB : 0 < B} : IsManifold Background.ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 theorem finiteMetricCutCapEvent_capRegion_scalar_lower_of_prepared_metric :
-    letI : ChartedSpace ThreeSpace Q :=
-      finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q :=
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+      finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+    letI : IsManifold Background.ThreeModel ∞ Q :=
       finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
     letI : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -655,19 +657,19 @@ theorem finiteMetricCutCapEvent_capRegion_scalar_lower_of_prepared_metric :
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
     letI : CompactSpace Disc :=
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
-    ∀ (oQ : SmoothOrientation ThreeModel Q) (oRet : SmoothOrientation ThreeModel Ret)
-      (oDisc : SmoothOrientation ThreeModel Disc)
-      (E : MetricCutCapEvent (OrientedThreeStage.ofSmoothOrientation M o)
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
+    ∀ (oQ : SmoothOrientation Background.ThreeModel Q) (oRet : SmoothOrientation Background.ThreeModel Ret)
+      (oDisc : SmoothOrientation Background.ThreeModel Disc)
+      (E : EventData.MetricCutCapEvent (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation M o)
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
       (B : (ι × Bool) → ThreeBall ≃ₜ ThreeBall)
-      (a : (ι × Bool) → Sphere 2 ≃ₜ Sphere 2)
+      (a : (ι × Bool) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
       (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (a b y)),
-      E.discarded = OrientedThreeStage.ofSmoothOrientation Disc oDisc →
-      E.capped = OrientedThreeStage.ofSmoothOrientation Q oQ →
+      E.discarded = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Disc oDisc →
+      E.capped = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Q oQ →
       HEq E.transition.trace
-        ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+        ((DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
           hnontrivial).reparametrizeCaps B a hboundary) →
-      ∀ (U : Opens M) (g : SmoothRiemannianMetric ThreeModel U)
+      ∀ (U : Opens M) (g : SmoothRiemannianMetric Background.ThreeModel U)
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
           U)
         (c : ℝ) (hc : 4 ≤ c) (x₀ : ι → U) (order : ι → ℕ)
@@ -687,13 +689,13 @@ theorem finiteMetricCutCapEvent_capRegion_scalar_lower_of_prepared_metric :
           metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) / 2 ≤
             metricScalarAt (w b).data.outMetric x) →
         (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
-        E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel hδ f hf hdisj hs
           U g R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
         ∀ q ∈ E.capRegion, Qmin / 2 ≤ metricScalarAt E.outputMetric q := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+    finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+  let : IsManifold Background.ThreeModel ∞ Q :=
     finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -707,7 +709,7 @@ theorem finiteMetricCutCapEvent_capRegion_scalar_lower_of_prepared_metric :
   have hcap := finiteMetricEvent_cap_output_mem_range hδ hδ1 f hf hdisj hs R o hnontrivial
     oQ oRet oDisc E B a hboundary hDisc hCap htrace b z q hq
   rw [hOutput]
-  exact finiteFullPreparedMetric_cap_scalar_lower_bound_of_local ThreeModel hδ f hf hdisj hs
+  exact finiteFullPreparedMetric_cap_scalar_lower_bound_of_local Background.ThreeModel hδ f hf hdisj hs
     U g R hRet c hc x₀ order d₀
     hOriginal hrec d hmap hside w Qmin hlower hscale q hcap
 
@@ -717,26 +719,26 @@ section
 
 theorem exists_finiteMetricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 < A) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧
-      ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeModel ∞ M] [CompactSpace M],
+      ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+        [IsManifold Background.ThreeModel ∞ M] [CompactSpace M],
       ∀ {ι : Type} [Fintype ι] {precision : ι → ℝ}
         (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
         (f : ∀ i : ι, bufferedCylinder (precision i) → M)
         (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
         (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-        (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
-        (R : Set (ConnectedComponents (cutCore f))) (o : SmoothOrientation ThreeModel M)
+        (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f i))
+        (R : Set (ConnectedComponents (cutCore f))) (o : SmoothOrientation Background.ThreeModel M)
         (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
         {t₀ t₁ D ε : ℝ} {m : ℕ},
       let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
       letI : LocallyPathConnectedSpace M :=
-        originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+        originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
       let Ret := finiteCapRetained transitionEnd_pos hδ f hf hdisj R
       let Disc := finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-    letI : ChartedSpace ThreeSpace Q :=
-      finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q :=
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+      finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+    letI : IsManifold Background.ThreeModel ∞ Q :=
       finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
     letI : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -744,19 +746,19 @@ theorem exists_finiteMetricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
     letI : CompactSpace Disc :=
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
-    ∀ (oQ : SmoothOrientation ThreeModel Q) (oRet : SmoothOrientation ThreeModel Ret)
-      (oDisc : SmoothOrientation ThreeModel Disc)
-      (E : MetricCutCapEvent (OrientedThreeStage.ofSmoothOrientation M o)
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
+    ∀ (oQ : SmoothOrientation Background.ThreeModel Q) (oRet : SmoothOrientation Background.ThreeModel Ret)
+      (oDisc : SmoothOrientation Background.ThreeModel Disc)
+      (E : EventData.MetricCutCapEvent (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation M o)
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
       (B : (ι × Bool) → ThreeBall ≃ₜ ThreeBall)
-      (a : (ι × Bool) → Sphere 2 ≃ₜ Sphere 2)
+      (a : (ι × Bool) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
       (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (a b y)),
-      E.discarded = OrientedThreeStage.ofSmoothOrientation Disc oDisc →
-      E.capped = OrientedThreeStage.ofSmoothOrientation Q oQ →
+      E.discarded = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Disc oDisc →
+      E.capped = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Q oQ →
       HEq E.transition.trace
-        ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+        ((DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
           hnontrivial).reparametrizeCaps B a hboundary) →
-      ∀ (U : Opens M) (g : SmoothRiemannianMetric ThreeModel U)
+      ∀ (U : Opens M) (g : SmoothRiemannianMetric Background.ThreeModel U)
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
           U)
         (c : ℝ) (hc : 4 ≤ c) (x₀ : ι → U) (order : ι → ℕ)
@@ -775,7 +777,7 @@ theorem exists_finiteMetricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 
         (∀ b : Bidx, 2 ≤ k' b) →
         ∀ Qmin : ℝ,
         (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
-        E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel hδ f hf hdisj hs
           U g R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
         ∀ q ∈ E.capRegion, Qmin / 2 ≤ metricScalarAt E.outputMetric q := by
@@ -785,12 +787,12 @@ theorem exists_finiteMetricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 
   intro M _ _ _ _ _ ι _ precision hδ hδ1 f hf hdisj hs R o hnontrivial t₀ t₁ D ε m
   let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
   let : LocallyPathConnectedSpace M :=
-    originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+    originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
   let Ret := finiteCapRetained transitionEnd_pos hδ f hf hdisj R
   let Disc := finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+    finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+  let : IsManifold Background.ThreeModel ∞ Q :=
     finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -821,7 +823,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -832,25 +834,25 @@ section
 
 theorem exists_metricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 < A) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧
-      ∀ {P : OrientedThreeStage.{u}},
+      ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}},
       ∀ {ι : Type} [Fintype ι] {precision : ι → ℝ}
         (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
         (f : ∀ i : ι, bufferedCylinder (precision i) → P.Carrier)
         (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
         (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-        (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
+        (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
         {t₀ t₁ D ε : ℝ} {m : ℕ},
       let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
       letI : LocallyPathConnectedSpace P.Carrier :=
-        originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+        originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
       let Ret := finiteCapRetained transitionEnd_pos hδ f hf hdisj R
       let Disc := finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-    letI : ChartedSpace ThreeSpace Q :=
-      finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q :=
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+      finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+    letI : IsManifold Background.ThreeModel ∞ Q :=
       finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
     letI : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -858,19 +860,19 @@ theorem exists_metricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 < A) :
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
     letI : CompactSpace Disc :=
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
-    ∀ (oQ : SmoothOrientation ThreeModel Q) (oRet : SmoothOrientation ThreeModel Ret)
-      (oDisc : SmoothOrientation ThreeModel Disc)
-      (E : MetricCutCapEvent P
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
+    ∀ (oQ : SmoothOrientation Background.ThreeModel Q) (oRet : SmoothOrientation Background.ThreeModel Ret)
+      (oDisc : SmoothOrientation Background.ThreeModel Disc)
+      (E : EventData.MetricCutCapEvent P
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁)
       (B : (ι × Bool) → ThreeBall ≃ₜ ThreeBall)
-      (a : (ι × Bool) → Sphere 2 ≃ₜ Sphere 2)
+      (a : (ι × Bool) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
       (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (a b y)),
-      E.discarded = OrientedThreeStage.ofSmoothOrientation Disc oDisc →
-      E.capped = OrientedThreeStage.ofSmoothOrientation Q oQ →
+      E.discarded = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Disc oDisc →
+      E.capped = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Q oQ →
       HEq E.transition.trace
-        ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+        ((DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
           hnontrivial).reparametrizeCaps B a hboundary) →
-      ∀ (U : Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
+      ∀ (U : Opens P.Carrier) (g : SmoothRiemannianMetric Background.ThreeModel U)
         (hRet : MapsTo (Subtype.val : cutCore f → P.Carrier) (retainedCore f R)
           U)
         (c : ℝ) (hc : 4 ≤ c) (x₀ : ι → U) (order : ι → ℕ)
@@ -889,7 +891,7 @@ theorem exists_metricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 < A) :
         (∀ b : Bidx, 2 ≤ k' b) →
         ∀ Qmin : ℝ,
         (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
-        E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel hδ f hf hdisj hs
           U g R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
         ∀ q ∈ E.capRegion, Qmin / 2 ≤ metricScalarAt E.outputMetric q := by
@@ -909,9 +911,10 @@ end
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem isInteriorPoint_of_oldOutput_not_mem_capRegion
     (hOld : E.old = E.transition.trace.retainedCore) (z : E.old)
@@ -949,16 +952,17 @@ theorem exists_retained_cap_of_not_isInteriorPoint
       exact (Sum.inr_ne_inl (hd.trans hx)).elim
   exact ⟨⟨b, hret⟩, x, hx⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
 noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem exists_regularCrossing_or_cap
     (hOld : E.old = E.transition.trace.retainedCore) (q : Q.Carrier) :
@@ -988,6 +992,6 @@ theorem regularCrossing_or_cap_of_admissible_node
     exact Or.inl (hpx.symm ▸ hx)
   · exact Or.inr hcap
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end

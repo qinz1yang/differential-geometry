@@ -95,12 +95,12 @@ theorem riemannianDiskArea_pullbackMetricCross
     {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [IsManifold I₁ ∞ M₁]
     [T2Space M₁]
     (g : SmoothRiemannianMetric I M) (Ψ : M₁ ≃ₘ⟮I₁, I⟯ M) (u : closedDisk → M₁) :
-    riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) u =
+    riemannianDiskArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) u =
       riemannianDiskArea g (fun z => Ψ (u z)) := by
   rw [riemannianDiskArea, riemannianDiskArea]
   refine integral_congr_ae ?_
   filter_upwards [ae_disk_interior] with z hz
-  have hdens : riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ)
+  have hdens : riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ)
       (diskExtension u) z = riemannianAreaDensity g (fun w => Ψ (diskExtension u w)) z := by
     by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) I₁ (diskExtension u) z
     · have hd : mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (diskExtension u w)) z =
@@ -113,7 +113,7 @@ theorem riemannianDiskArea_pullbackMetricCross
         rw [hd]
         rfl
       simp only [riemannianAreaDensity, tangentTwoJacobian,
-        Diffeomorph.pullbackMetricCross_inner, hv]
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hv]
     · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I (fun w => Ψ (diskExtension u w)) z := by
         intro h
         refine hU ?_

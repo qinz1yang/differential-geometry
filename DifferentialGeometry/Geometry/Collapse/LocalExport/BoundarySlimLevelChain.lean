@@ -10,20 +10,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -66,7 +64,7 @@ theorem slim_adjusted_contMDiff (j : S.SlimIdx) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞
       (fun q : W.pieceInterior ⊤ => S.slimKappa j (C.toChain.stageMap 2 q.val)) :=
   ((S.slimKappa j).comp ((actualSlots S).stageProj 2)).contDiff.comp_contMDiff
-    ((C.stage_smooth 3).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
+    ((C.stage_smooth 3).comp (Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
 
 theorem slimKappa_stageMap_two (j : S.SlimIdx) (p : W.Carrier) :
     S.slimKappa j (C.toChain.stageMap 2 p) =
@@ -129,7 +127,7 @@ theorem exists_slimKappa_comp_stageMap_deriv_close (hc : c 2 < 1 / 1000) :
   have hD4 := S.four_le_distanceToBoundary_of_slim_plateau hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he j
     hq hη
   have heq : ∀ y : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g y →
-      S.completion.metric.inner y = (pieceInteriorMetric W g ⊤).inner y := fun y hy =>
+      S.completion.metric.inner y = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner y := fun y hy =>
     S.completion.inner_eq_on_agree y (S.completion.far_subset_agree hy)
   have hfun : (fun x : W.pieceInterior ⊤ => S.slimKappa j (C.toChain.stageMap 2 x.val)) =
       fun x : W.pieceInterior ⊤ => S.slimKappa j (C.toChain.stage (2 : Fin 3).succ x.val) :=

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -82,7 +82,7 @@ theorem shrinkHalfCollar_target_subset_compl {N : Type*} [TopologicalSpace N] {H
   have h := hav ((shrinkHalfCollar hδ c).symm x) hp
   exact (shrinkHalfCollar hδ c).toPartialEquiv.right_inv hx ▸ h
 
-theorem exists_fibreRelativeWidth {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
+theorem exists_fibreRelativeWidth {W : CompactCarrier.{u}} (G : Geometrization.GraphPresentation.RawGraphPresentation W)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
       (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
@@ -160,7 +160,7 @@ theorem exists_fibreRelativeWidth {W : CompactCarrier.{u}} (G : RawGraphPresenta
     (shrinkHalfCollar_notMem_of_le hδ₂ hδ hδδ₂ (G.external.collar j) (hav₂ j))
 
 theorem exists_regularFibreTube_relativeWidth {W : CompactCarrier.{u}}
-    (G : RawGraphPresentation W) (i : Fin G.components.count) :
+    (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :
     ∃ (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
         (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
       (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)

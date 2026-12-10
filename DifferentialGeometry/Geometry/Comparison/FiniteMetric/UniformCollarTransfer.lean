@@ -16,12 +16,12 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Geodesic.Convergence
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -52,14 +52,14 @@ theorem pullbackMetricCoefficients_extChartAt_mfderiv (g : SmoothRiemannianMetri
   have hjd : MDifferentiableAt I I (j : N → M') ((extChartAt I x₀).symm (extChartAt I x₀ y)) := by
     rw [hyφ]; exact j.mdifferentiableAt hK0 hyj
   have hφd : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ y) :=
-    mdifferentiableAt_extChartAt_symm_of_mem x₀ ((extChartAt I x₀).map_source hy)
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.mdifferentiableAt_extChartAt_symm_of_mem x₀ ((extChartAt I x₀).map_source hy)
   have hcξ := mfderiv_comp_apply (extChartAt I x₀ y) hjd hφd
     (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) y ξ)
   have hcζ := mfderiv_comp_apply (extChartAt I x₀ y) hjd hφd
     (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) y ζ)
   refine (pullbackMetricCoefficients_apply g _ _ _ _).trans ?_
-  rw [hcξ, hcζ, mfderiv_extChartAt_symm_apply_mfderiv x₀ hy ξ,
-    mfderiv_extChartAt_symm_apply_mfderiv x₀ hy ζ]
+  rw [hcξ, hcζ, DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.mfderiv_extChartAt_symm_apply_mfderiv x₀ hy ξ,
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.mfderiv_extChartAt_symm_apply_mfderiv x₀ hy ζ]
   change g.inner (j ((extChartAt I x₀).symm (extChartAt I x₀ y)))
     (mfderiv I I (j : N → M') ((extChartAt I x₀).symm (extChartAt I x₀ y)) ξ)
     (mfderiv I I (j : N → M') ((extChartAt I x₀).symm (extChartAt I x₀ y)) ζ) = _

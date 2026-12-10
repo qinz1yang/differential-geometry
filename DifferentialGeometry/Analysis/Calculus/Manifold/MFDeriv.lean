@@ -19,7 +19,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open Bundle Manifold Set Filter Topology Function
 open scoped Manifold ContDiff Topology
 
@@ -67,7 +67,7 @@ theorem chartRepAt_section_differentiableAt (γ : ℝ → M) {t : ℝ}
   classical
   let α : M := γ t
   let f : E → E := chartESectionRepr (I := I) α (fun x => s x) ∘ (extChartAt I α).symm
-  let u : ℝ → E := DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve (I := I) α γ
+  let u : ℝ → E := DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve.chartCurve (I := I) α γ
   have hgood : α ∈ chartLeviCivitaGoodSet (I := I) α :=
     self_mem_chartLeviCivitaGoodSet (I := I) α
   have hf : DifferentiableAt ℝ f (extChartAt I α (γ t)) :=
@@ -83,7 +83,7 @@ theorem chartRepAt_section_differentiableAt (γ : ℝ → M) {t : ℝ}
   have heq : (f ∘ u) =ᶠ[𝓝 t] chartRepAt (I := I) γ (fun r => s (γ r)) t := by
     filter_upwards [hsrc] with r hr
     simp only [Function.comp_apply, f, u,
-      DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve, chartRepAt_apply]
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve.chartCurve, chartRepAt_apply]
     rw [(extChartAt I α).left_inv hr]
     rfl
   exact (hf.comp t hu).congr_of_eventuallyEq heq.symm

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -12,11 +11,10 @@ universe u
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open DifferentialGeometry.Tensor0SBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -34,40 +32,40 @@ private theorem iterated_covariant_derivative_add_norm_bound_of_norm_comparison
     [FiniteDimensional Real E]
     {u : Set M}
     (g₀ g₁ : SmoothRiemannianMetric I M)
-    (δ₀ δ₁ : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (δ₀ δ₁ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ) (eps0 eps1 : Real)
     (heps0_0 : 0 ≤ eps0) (heps0_1 : eps0 ≤ 1) (heps1_0 : 0 ≤ eps1)
     (hδ₀ : ∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r) (iterCov (I := I) g₀ 2 δ₀ r x)) ≤
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r) (iterCov (I := I) g₀ 2 δ₀ r x)) ≤
         eps0)
     (hδ₁ : ∀ x ∈ u, ∀ k, k ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k) (iterCov (I := I) g₁ 2 δ₁ k x)) ≤
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k) (iterCov (I := I) g₁ 2 δ₁ k x)) ≤
         eps1)
     (Cc : Real) (hCc0 : 0 ≤ Cc)
     (hcorII : ∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
         (iterCov (I := I) g₀ 2 δ₁ r x)) ≤
         Real.sqrt ((1 + eps0) ^ (2 + r)) *
-          (Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + r)
+          (Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + r)
             (iterCov (I := I) g₁ 2 δ₁ r x)) +
             eps0 * Cc * ∑ k ∈ Finset.range r,
-              Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
+              Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
                 (iterCov (I := I) g₁ 2 δ₁ k x)))) :
     ∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
         (iterCov (I := I) g₀ 2 (δ₀ + δ₁) r x)) ≤
         eps0 + eps1 * (Real.sqrt ((2 : Real) ^ (2 + p)) * (1 + Cc * (p : Real))) := by
   classical
   intro x hx r hr0 hrp
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₀ x
-  have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₀ x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
   have hsplit : iterCov (I := I) g₀ 2 (δ₀ + δ₁) r x =
       iterCov (I := I) g₀ 2 δ₀ r x + iterCov (I := I) g₀ 2 δ₁ r x := by
     rw [iterCov_add]
     rfl
   rw [hsplit]
-  have htri := sqrt_normSq0S_add_le (I := I) g₀ (iterCov (I := I) g₀ 2 δ₀ r x)
+  have htri := DerivativeNorm.sqrt_normSq0S_add_le (I := I) g₀ (iterCov (I := I) g₀ 2 δ₀ r x)
     (iterCov (I := I) g₀ 2 δ₁ r x) basis hinv
   have ht0 := hδ₀ x hx r hr0 hrp
   have ht1 := hcorII x hx r hr0 hrp
@@ -78,44 +76,44 @@ private theorem iterated_covariant_derivative_add_norm_bound_of_norm_comparison
       _ ≤ (2 : Real) ^ (2 + p) := pow_le_pow_right₀ (by norm_num) (by omega)
   have hfac0 : (0 : Real) ≤ Real.sqrt ((1 + eps0) ^ (2 + r)) := Real.sqrt_nonneg _
   have hsq0 : (0 : Real) ≤ Real.sqrt ((2 : Real) ^ (2 + p)) := Real.sqrt_nonneg _
-  have hlead : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + r)
+  have hlead : Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + r)
       (iterCov (I := I) g₁ 2 δ₁ r x)) ≤ eps1 := hδ₁ x hx r hrp
   have hsum : (∑ k ∈ Finset.range r,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
         (iterCov (I := I) g₁ 2 δ₁ k x))) ≤ (r : Real) * eps1 := by
     have hb : ∀ k ∈ Finset.range r,
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
           (iterCov (I := I) g₁ 2 δ₁ k x)) ≤ eps1 :=
       fun k hk => hδ₁ x hx k (le_trans (le_of_lt (Finset.mem_range.mp hk)) hrp)
     have h1 := Finset.sum_le_card_nsmul (Finset.range r) _ eps1 hb
     rwa [Finset.card_range, nsmul_eq_mul] at h1
   have hsum0 : (0 : Real) ≤ ∑ k ∈ Finset.range r,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
         (iterCov (I := I) g₁ 2 δ₁ k x)) :=
     Finset.sum_nonneg fun k _ => Real.sqrt_nonneg _
   have hrp' : (r : Real) ≤ (p : Real) := by exact_mod_cast hrp
   have hCcS0 : (0 : Real) ≤ Cc * ∑ k ∈ Finset.range r,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
         (iterCov (I := I) g₁ 2 δ₁ k x)) := mul_nonneg hCc0 hsum0
   have hbracket :
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + r)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + r)
         (iterCov (I := I) g₁ 2 δ₁ r x)) +
         eps0 * Cc * ∑ k ∈ Finset.range r,
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
             (iterCov (I := I) g₁ 2 δ₁ k x)) ≤
       eps1 * (1 + Cc * (p : Real)) := by
     nlinarith [hlead, mul_le_mul_of_nonneg_left hsum hCc0,
       mul_nonneg (sub_nonneg.mpr heps0_1) hCcS0,
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hrp' heps1_0) hCc0]
-  have ht1' : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
+  have ht1' : Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
       (iterCov (I := I) g₀ 2 δ₁ r x)) ≤
       Real.sqrt ((2 : Real) ^ (2 + p)) * (eps1 * (1 + Cc * (p : Real))) := by
     refine le_trans ht1 ?_
     refine le_trans (mul_le_mul_of_nonneg_left hbracket hfac0) ?_
     exact mul_le_mul_of_nonneg_right hfac (by positivity)
   refine le_trans htri ?_
-  calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r) (iterCov (I := I) g₀ 2 δ₀ r x)) +
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r) (iterCov (I := I) g₀ 2 δ₁ r x))
+  calc Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r) (iterCov (I := I) g₀ 2 δ₀ r x)) +
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r) (iterCov (I := I) g₀ 2 δ₁ r x))
       ≤ eps0 + Real.sqrt ((2 : Real) ^ (2 + p)) * (eps1 * (1 + Cc * (p : Real))) :=
         add_le_add ht0 ht1'
     _ = eps0 + eps1 * (Real.sqrt ((2 : Real) ^ (2 + p)) * (1 + Cc * (p : Real))) := by ring
@@ -127,7 +125,7 @@ theorem exists_iterated_covariant_derivative_add_norm_bound
     [FiniteDimensional Real E]
     {u : Set M} (hu : IsOpen u)
     (g₀ g₁ : SmoothRiemannianMetric I M)
-    (δ₀ δ₁ : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (δ₀ δ₁ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ) (eps0 eps1 : Real)
     (heps0_0 : 0 ≤ eps0) (heps0_1 : eps0 ≤ 1) (heps1_0 : 0 ≤ eps1)
@@ -135,20 +133,20 @@ theorem exists_iterated_covariant_derivative_add_norm_bound
       (1 + eps0)⁻¹ * g₁.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ (1 + eps0) * g₁.inner x v v)
     (hgK : ∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + j)
-        (iterCov (I := I) g₁ 2 (Tensor0SBundle.metricTensorField (I := I) g₀) j x)) ≤ eps0)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + j)
+        (iterCov (I := I) g₁ 2 (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g₀) j x)) ≤ eps0)
     (hδ₀ : ∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r) (iterCov (I := I) g₀ 2 δ₀ r x)) ≤
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r) (iterCov (I := I) g₀ 2 δ₀ r x)) ≤
         eps0)
     (hδ₁ : ∀ x ∈ u, ∀ k, k ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k) (iterCov (I := I) g₁ 2 δ₁ k x)) ≤
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k) (iterCov (I := I) g₁ 2 δ₁ k x)) ≤
         eps1) :
     ∃ Cp : Real, 0 ≤ Cp ∧ ∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
         (iterCov (I := I) g₀ 2 (δ₀ + δ₁) r x)) ≤ eps0 + eps1 * Cp := by
   classical
   obtain ⟨Cc, hCc0, hcorII⟩ :=
-    exists_iterated_covariant_derivative_norm_comparison_bound (I := I) hu g₀ g₁ δ₁ p eps0 heps0_0 heps0_1 hequiv hgK
+    Convergence.CovariantDerivative.Norm.exists_iterated_covariant_derivative_norm_comparison_bound (I := I) hu g₀ g₁ δ₁ p eps0 heps0_0 heps0_1 hequiv hgK
   have hCp0 : (0 : Real) ≤ Real.sqrt ((2 : Real) ^ (2 + p)) * (1 + Cc * (p : Real)) :=
     mul_nonneg (Real.sqrt_nonneg _) (by positivity)
   refine ⟨Real.sqrt ((2 : Real) ^ (2 + p)) * (1 + Cc * (p : Real)), hCp0, ?_⟩
@@ -174,27 +172,27 @@ theorem exists_uniform_iterated_covariant_derivative_add_norm_bound
         [IsManifold I ((∞ : WithTop ℕ∞) + 1) M']
         {u : Set M'} (_ : IsOpen u)
         (g₀ g₁ : SmoothRiemannianMetric I M')
-        (δ₀ δ₁ : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (δ₀ δ₁ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M') (n := (∞ : WithTop ℕ∞)) 2)
         (eps0 eps1 : Real), 0 ≤ eps0 → eps0 ≤ 1 → 0 ≤ eps1 →
         (∀ x ∈ u, ∀ v : TangentSpace I x,
           (1 + eps0)⁻¹ * g₁.inner x v v ≤ g₀.inner x v v ∧
             g₀.inner x v v ≤ (1 + eps0) * g₁.inner x v v) →
         (∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + j)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + j)
             (iterCov (I := I) g₁ 2
-              (Tensor0SBundle.metricTensorField (I := I) g₀) j x)) ≤ eps0) →
+              (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g₀) j x)) ≤ eps0) →
         (∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
             (iterCov (I := I) g₀ 2 δ₀ r x)) ≤ eps0) →
         (∀ x ∈ u, ∀ k, k ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
             (iterCov (I := I) g₁ 2 δ₁ k x)) ≤ eps1) →
         ∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
             (iterCov (I := I) g₀ 2 (δ₀ + δ₁) r x)) ≤ eps0 + eps1 * Cp := by
   classical
-  obtain ⟨Cc, hCc0, hcorII⟩ := exists_uniform_iterated_covariant_derivative_norm_comparison_bound (E := E) (H := H) (I := I) 2 p
+  obtain ⟨Cc, hCc0, hcorII⟩ := Convergence.CovariantDerivative.Norm.exists_uniform_iterated_covariant_derivative_norm_comparison_bound (E := E) (H := H) (I := I) 2 p
   have hCp0 : (0 : Real) ≤ Real.sqrt ((2 : Real) ^ (2 + p)) * (1 + Cc * (p : Real)) :=
     mul_nonneg (Real.sqrt_nonneg _)
       (by nlinarith [mul_nonneg hCc0 (Nat.cast_nonneg (α := ℝ) p)])
@@ -210,5 +208,5 @@ theorem exists_uniform_iterated_covariant_derivative_add_norm_bound
   exact iterated_covariant_derivative_add_norm_bound_of_norm_comparison
     (u := u) g₀ g₁ δ₀ δ₁ p eps0 eps1 heps0_0 heps0_1 heps1_0 hδ₀ hδ₁ Cc hCc0 hcorII' x hx r hr0 hrp
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

@@ -7,8 +7,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Nemytskii
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -238,9 +236,6 @@ end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -254,30 +249,30 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 def nemytskiiTame (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 ≤ R)
     {A B C : ℝ≥0}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hcont : Continuous Nfun)
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (A : ℝ) * R *
-            ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+            ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (B : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖ +
           (C : ℝ) *
-              (‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ +
-                ‖(u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+              (‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ +
+                ‖(u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖) *
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖)
     {T : ℝ}
-    (f : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
     (hf : ∀ᵐ t ∂(timeMeasure T), f t ∈ lowerState (I := I) (M := M) g₀ a R) :
-    timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+    timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
   nemytskiiTameOn (zero_mem_lowerState (I := I) (M := M) g₀ a hR) hR
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith))
     (fun u => by
       have hu := u.property
-      change ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      change ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u : _)‖ ≤ R at hu
       exact hu)
     hcont hsingle f hf
@@ -286,22 +281,22 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskiiTame_coeFn (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
     (hR : 0 ≤ R) {A B C : ℝ≥0}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hcont : Continuous Nfun)
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (A : ℝ) * R *
-            ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+            ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (B : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖ +
           (C : ℝ) *
-              (‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ +
-                ‖(u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+              (‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ +
+                ‖(u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖) *
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖)
     {T : ℝ}
-    (f : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
     (hf : ∀ᵐ t ∂(timeMeasure T), f t ∈ lowerState (I := I) (M := M) g₀ a R) :
     nemytskiiTame (I := I) (M := M) g₀ a hR hcont hsingle f hf
         =ᵐ[timeMeasure T]
@@ -523,7 +518,7 @@ private theorem partial_solution_tame_l2_difference
 theorem partial_solution_tame
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 < R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
     (hcont : Continuous Nfun)
     (A B C : ℝ≥0) (D : ℝ) (hD : 0 ≤ D)
     (hzero : ‖Nfun ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ a hR.le⟩‖ ≤ D)
@@ -532,25 +527,25 @@ theorem partial_solution_tame
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (A : ℝ) * R *
-            ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+            ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (B : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖ +
           (C : ℝ) *
-              (‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ +
-                ‖(u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+              (‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ +
+                ‖(u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖) *
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖) :
     ∃ T₀ : ℝ,
       T₀ = min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
         ((((R / 4) / (2 * (D + 1))) ^ 2))) ∧
       0 < T₀ ∧ ∀ {T : ℝ} (hT : 0 < T) (_hTT₀ : T ≤ T₀),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
-        (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
+        (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
         let field := maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce
         u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
           (∀ᵐ t ∂(timeMeasure T),
             field t ∈ lowerState (I := I) (M := M) g₀ a R) ∧
           gforce =ᵐ[timeMeasure T]
@@ -564,14 +559,14 @@ theorem partial_solution_tame
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 :=
     add_le_add (le_refl (a : ℝ)) (by norm_num : (1 : ℝ) ≤ 2)
-  let J := tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
     ha12
   let hz := zero_mem_lowerState (I := I) (M := M) g₀ a hR.le
   have hstateJ : ∀ u : lowerState (I := I) (M := M) g₀ a R, ‖J (u : _)‖ ≤ R := by
     intro u
     have hu := u.property
-    change ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) ha12
-      (u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ ≤ R at hu
+    change ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) ha12
+      (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ ≤ R at hu
     exact hu
   let ρ : ℝ := R / 4
   have hρdef : ρ = R / 4 := rfl
@@ -603,7 +598,7 @@ theorem partial_solution_tame
     partial_solution_tame_scalar_bounds A B C hR hD hT hT1 hTlo hTstay
       hρdef hΛdef hsmallA hsmallC
   have hΛlt : Λ < 1 := lt_of_le_of_lt hΛle (by norm_num)
-  let z₀ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := 0
+  let z₀ : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := 0
   have hz₀ : z₀ = 0 := rfl
   let ρt := recenteredBallRetraction z₀ ρ
   have hρtdef : ρt = recenteredBallRetraction z₀ ρ := rfl
@@ -616,32 +611,32 @@ theorem partial_solution_tame
     exact h
   have hρt_lip : LipschitzWith 1 ρt :=
     recenteredBallRetraction_lipschitzWith_one hρ.le z₀
-  let field : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T :=
+  let field : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T :=
     fun F => maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F)
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F)
   have hfielddef : field =
     fun F => maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) := rfl
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) := rfl
   have hstate : ∀ F, ∀ᵐ t ∂(timeMeasure T),
       field F t ∈ lowerState (I := I) (M := M) g₀ a R := by
     intro F
     exact field_mem_lower (I := I) (M := M) g₀ a hT hT1 h2ρR
       (ρt F) (hρt_norm F)
   let liftN : ∀ (f : timeL2
-      (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T),
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T),
       (∀ᵐ t ∂(timeMeasure T), f t ∈ lowerState (I := I) (M := M) g₀ a R) →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
     fun f hf => (memLp_tame hz hR.le J hstateJ Nfun hcont A B C hsingle f hf).toLp
       (fun t => Nfun (aeSetLift hz f t))
   have liftN_coe : ∀ (f : timeL2
-      (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
       (hf : ∀ᵐ t ∂(timeMeasure T), f t ∈ lowerState (I := I) (M := M) g₀ a R),
       liftN f hf =ᵐ[timeMeasure T] fun t => Nfun (aeSetLift hz f t) := by
     intro f hf
     exact (memLp_tame hz hR.le J hstateJ Nfun hcont A B C hsingle f hf).coeFn_toLp
-  let Ψ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+  let Ψ : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
     fun F => liftN (field F) (hstate F)
   have hΨdef : Ψ =
     fun F => liftN (field F) (hstate F) := rfl
@@ -651,7 +646,7 @@ theorem partial_solution_tame
         (1 + T) * ‖ρt F - ρt F'‖ := by
       exact maximalRegularityDuhamelSolutionField_dist_le (I := I) (M := M) (h_compact := h_compact)
         (a := (a : ℝ)) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) (ρt F')
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) (ρt F')
     have hincl_dist :
         ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             ha12 (field F - field F')‖ ≤
@@ -660,20 +655,20 @@ theorem partial_solution_tame
         ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             ha12
             (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) -
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) -
               maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F'))‖ ≤
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F'))‖ ≤
           2 * Real.sqrt T * ‖ρt F - ρt F'‖
       rw [map_sub
           (timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) ha12)
           (field F) (field F'),
         timeL2Inclusion_maximalRegularityDuhamelSolutionField (I := I) (M := M) hT hT1
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F),
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F),
         timeL2Inclusion_maximalRegularityDuhamelSolutionField (I := I) (M := M) hT hT1
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F')]
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F')]
       exact maximalRegularityDuhamelSolutionFieldHa1_dist_le (I := I) (M := M) (h_compact := h_compact)
         (a := (a : ℝ)) hT hT1
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) (ρt F')
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) (ρt F')
     have hfield_norm : ∀ G, ‖field G‖ ≤ (1 + T) * ρ := by
       intro G
       calc
@@ -685,22 +680,22 @@ theorem partial_solution_tame
           mul_le_mul_of_nonneg_left (hρt_norm G) (add_nonneg zero_le_one hT.le)
     have hfield_sub : field F - field F' =
         maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
           (ρt F - ρt F') := by
       change
         maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) -
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) -
             maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F') =
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F') =
           maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
             (ρt F - ρt F')
       have hsub := maximalRegularityDuhamelSolutionField_sub (I := I) (M := M)
         (h_compact := h_compact) (a := (a : ℝ)) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) (ρt F')
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) (ρt F')
       have hdiffzero := maximalRegularityDuhamelSolutionField_sub (I := I) (M := M)
         (h_compact := h_compact) (a := (a : ℝ)) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
         (ρt F - ρt F') 0
       rw [sub_zero,
         maximalRegularityDuhamelSolutionField_zero_zero (I := I) (M := M) (g₀ := g₀) hT,
@@ -770,7 +765,7 @@ theorem partial_solution_tame
     recenteredBallRetraction_eq_self_of_mem (Metric.mem_closedBall_self hρ.le)
   have hfield0 : field z₀ = 0 := by
     change maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt z₀) = 0
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt z₀) = 0
     rw [hρt0, hz₀]
     exact maximalRegularityDuhamelSolutionField_zero_zero (I := I) (M := M) (g₀ := g₀) hT
   have hΨ0 : ‖Ψ z₀‖ ≤ Real.sqrt T *
@@ -780,10 +775,10 @@ theorem partial_solution_tame
         fun t => Nfun (aeSetLift hz (field z₀) t) := by
       simpa only [hΨdef] using liftN_coe (field z₀) (hstate z₀)
     have hzeroFn := Lp.coeFn_zero
-      (E := TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+      (E := Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
       (p := 2) (μ := timeMeasure T)
     have hfieldFn : ⇑(field z₀) =ᵐ[timeMeasure T]
-        fun _ => (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) := by
+        fun _ => (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) := by
       rw [hfield0]
       exact hzeroFn
     filter_upwards [hcoe, hfieldFn, hstate z₀] with t ht htfield htstate
@@ -820,12 +815,12 @@ theorem partial_solution_tame
       rw [Metric.mem_closedBall, hz₀, dist_zero_right]
       exact hFstar)
   let trueField := maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-    (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar
   have htrueField : trueField = maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-    (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar := rfl
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar := rfl
   have hfieldstar : field Fstar = trueField := by
     change maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt Fstar) = trueField
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt Fstar) = trueField
     rw [hρtstar, htrueField]
   have hstateStar : ∀ᵐ t ∂(timeMeasure T),
       trueField t ∈ lowerState (I := I) (M := M) g₀ a R := by
@@ -839,73 +834,73 @@ theorem partial_solution_tame
       fun t => Nfun (aeSetLift hz (field Fstar) t) := by
     have heq : ⇑Fstar =ᵐ[timeMeasure T] ⇑(liftN (field Fstar) (hstate Fstar)) := by
       exact Filter.Eventually.of_forall (fun t =>
-        congrArg (fun F : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T => F t)
+        congrArg (fun F : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T => F t)
           hforceEq)
     exact heq.trans (liftN_coe (field Fstar) (hstate Fstar))
   have hforceAe : ⇑Fstar =ᵐ[timeMeasure T]
       fun t => Nfun (aeSetLift hz trueField t) := by
     simpa only [hfieldstar] using hforceAe₀
   refine ⟨maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar,
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar,
     Fstar, ?_⟩
   dsimp only
   refine ⟨rfl, hstateStar, hforceAe, ?_, ?_, ?_⟩
   · rw [maximalRegularityDuhamelMap_trace0 (I := I) (M := M) (a := (a : ℝ)) (T := T) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar, map_zero]
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar, map_zero]
   · rw [maximalRegularityDuhamelMap_timeDeriv_eq (I := I) (M := M) (h_compact := h_compact)
       (a := (a : ℝ)) (T := T) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar]
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar]
   · simpa only [hρdef] using hFstar
 
 theorem tameMap_dist_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 ≤ R)
     {A B C : ℝ≥0}
     {Nfun : lowerState (I := I) (M := M) g₀ a R →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hcont : Continuous Nfun)
     (hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ a R,
       ‖Nfun u - Nfun u'‖ ≤
         (A : ℝ) * R *
-            ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
+            ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) - (u' : _)‖ +
           (B : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖ +
           (C : ℝ) *
-              (‖(u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ +
-                ‖(u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+              (‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ +
+                ‖(u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖) *
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖)
     {T ρ : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
-    (F F' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (F F' : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (hFb : ‖F‖ ≤ ρ) (hFb' : ‖F'‖ ≤ ρ)
     (hF : ∀ᵐ t ∂(timeMeasure T),
       maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F t ∈
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F t ∈
         lowerState (I := I) (M := M) g₀ a R)
     (hF' : ∀ᵐ t ∂(timeMeasure T),
       maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F' t ∈
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F' t ∈
         lowerState (I := I) (M := M) g₀ a R) :
     ‖nemytskiiTame (I := I) (M := M) g₀ a hR hcont hsingle
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F) hF -
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F) hF -
         nemytskiiTame (I := I) (M := M) g₀ a hR hcont hsingle
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F') hF'‖ ≤
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F') hF'‖ ≤
       ((A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
           2 * (C : ℝ) * ρ * Real.sqrt (1 + T) * (1 + T)) * ‖F - F'‖ := by
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 :=
     add_le_add (le_refl (a : ℝ)) (by norm_num : (1 : ℝ) ≤ 2)
   set hz := zero_mem_lowerState (I := I) (M := M) g₀ a hR with hzdef
-  set fld : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T :=
+  set fld : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T :=
     fun G => maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) G with hflddef
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) G with hflddef
   have hfield_dist : ‖fld F - fld F'‖ ≤ (1 + T) * ‖F - F'‖ :=
     maximalRegularityDuhamelSolutionField_dist_le (I := I) (M := M) (h_compact := h_compact)
       (a := (a : ℝ)) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
   have hincl_dist :
       ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           ha12 (fld F - fld F')‖ ≤ 2 * Real.sqrt T * ‖F - F'‖ := by
@@ -913,12 +908,12 @@ theorem tameMap_dist_le
     dsimp only
     rw [map_sub,
       timeL2Inclusion_maximalRegularityDuhamelSolutionField (I := I) (M := M) hT hT1
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F,
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F,
       timeL2Inclusion_maximalRegularityDuhamelSolutionField (I := I) (M := M) hT hT1
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F']
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F']
     exact maximalRegularityDuhamelSolutionFieldHa1_dist_le (I := I) (M := M)
       (h_compact := h_compact) (a := (a : ℝ)) hT hT1
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
   have hfield_norm : ∀ G, ‖G‖ ≤ ρ → ‖fld G‖ ≤ (1 + T) * ρ := by
     intro G hG
     calc
@@ -930,10 +925,10 @@ theorem tameMap_dist_le
     dsimp only
     have hsub := maximalRegularityDuhamelSolutionField_sub (I := I) (M := M)
       (h_compact := h_compact) (a := (a : ℝ)) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F F'
     have hdiffzero := maximalRegularityDuhamelSolutionField_sub (I := I) (M := M)
       (h_compact := h_compact) (a := (a : ℝ)) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (F - F') 0
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (F - F') 0
     rw [sub_zero,
       maximalRegularityDuhamelSolutionField_zero_zero (I := I) (M := M) (g₀ := g₀) hT,
       sub_zero] at hdiffzero
@@ -964,9 +959,9 @@ theorem tameMap_dist_le
       ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         ha12 (fld F - fld F'))
         =ᵐ[timeMeasure T]
-      fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         ha12 ((fld F - fld F') t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       ha12).coeFn_compLpL (p := 2) (μ := timeMeasure T) (fld F - fld F')
   have hbound : ∀ᵐ t ∂(timeMeasure T),
       ‖(Ψ₁ - Ψ₂) t‖ ≤
@@ -988,7 +983,7 @@ theorem tameMap_dist_le
         fld F t - fld F' t = (⇑(fld F) - ⇑(fld F')) t := rfl
         _ = (fld F - fld F') t := htfsub.symm
     have htincl_sub :
-        tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             ha12 ((fld F - fld F') t) =
           (timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             ha12 (fld F - fld F')) t := htincl.symm
@@ -1039,11 +1034,11 @@ theorem tameMap_dist_le
             ((C : ℝ) * Sq) * ‖fld F' t‖ := by ac_rfl
   have hmain := timeL2_norm_le_four
     (T := T)
-    (X := TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (Y := TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
-    (Z := TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 1))
-    (W := TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
-    (V := TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+    (X := Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+    (Y := Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+    (Z := Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 1))
+    (W := Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+    (V := Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
     (A := (A : ℝ) * R) (B := (B : ℝ))
     (C := (C : ℝ) * Sq) (D := (C : ℝ) * Sq)
     (Ψ₁ - Ψ₂) (fld F - fld F')

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-def sphereJunctions : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains
+def sphereJunctions : Junctions sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereZeroDomains
     sphereCuspCores sphereSlimPieces sphereEdgeBundle sphereCircleBundle where
   cover := sphere_cover
   interiors_disjoint := sphere_interiors_disjoint

@@ -13,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -35,12 +35,12 @@ theorem metric_le_two_mul_pullback_of_pullbackError_lt (g : SmoothRiemannianMetr
   intro x hx v
   have h0 : ∀ (L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ),
       (((continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ).symm.toContinuousLinearMap.comp L).uncurryLeft :
-        Tensor0SSpace 2 I x) ![v, v] = L v v := fun L => rfl
+        TensorField.Tensor0SSpace 2 I x) ![v, v] = L v v := fun L => rfl
   have hev : Pullback.rawPullbackError h g f x ![v, v] =
       h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) - g.inner x v v := by
     rw [Pullback.rawPullbackError]
     exact (h0 _).trans (by simp only [sub_apply, localPullInner_apply])
-  have hn := abs_apply_le_sqrt_normSq_mul_prod g x 2 (Pullback.rawPullbackError h g f x) ![v, v]
+  have hn := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod g x 2 (Pullback.rawPullbackError h g f x) ![v, v]
   rw [hev, Fin.prod_univ_two] at hn
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hn
   have hpos : 0 ≤ g.inner x v v := metric_inner_self_nonneg g x v

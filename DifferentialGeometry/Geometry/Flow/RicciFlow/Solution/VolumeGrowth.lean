@@ -13,8 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Evolution
   (compact_ricciFlow_volumeVariation_on_regular)
 open scoped Manifold ContDiff
 
@@ -24,13 +24,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 namespace SolutionFamily
-theorem hasDerivAt_volume (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.hasDerivAt_volume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt
       (fun s : ℝ => (riemannianVolumeMeasure I M (S.metric s) univ).toReal)
@@ -40,7 +40,7 @@ theorem hasDerivAt_volume (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutio
   simpa only [deriv_const, mul_one, zero_sub, integral_neg, integral_const,
     smul_eq_mul, Measure.real_def] using h
 
-theorem hasDerivAt_exp_mul_volume (S : SolutionFamily (I := I) (M := M))
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.hasDerivAt_exp_mul_volume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (K : ℝ) {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt
       (fun s : ℝ => Real.exp (-K * s) *
@@ -61,13 +61,13 @@ theorem hasDerivAt_exp_mul_volume (S : SolutionFamily (I := I) (M := M))
   funext s
   exact mul_comm _ _
 
-theorem antitoneOn_exp_mul_volume (S : SolutionFamily (I := I) (M := M))
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.antitoneOn_exp_mul_volume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (K : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
     (hregular : J ⊆ D.regular) (hscalar : ∀ t ∈ J, ∀ x : M, -K ≤ S.scalar t x) :
     AntitoneOn
       (fun t : ℝ => Real.exp (-K * t) *
         (riemannianVolumeMeasure I M (S.metric t) univ).toReal) J := by
-  apply DifferentialGeometry.Integral.Measure.antitoneOn_exp_mul_volume_of_scalar_lower_bound
+  apply DifferentialGeometry.Analysis.Integration.Measure.Family.antitoneOn_exp_mul_volume_of_scalar_lower_bound
     (mu := fun t => riemannianVolumeMeasure I M (S.metric t))
     (V := fun t =>
       (riemannianVolumeMeasure I M (S.metric t) univ).toReal)

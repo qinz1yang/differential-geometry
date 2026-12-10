@@ -28,14 +28,14 @@ theorem ricci_ode_parabolic_scaling
       (ricciSharp (scaleMetric c hc (g (parabolicTime τ c s))) x
         ((Real.sqrt c)⁻¹ • Z (parabolicTime τ c s)))
       {r | parabolicTime τ c r ∈ J} s := by
-  let _ : NormedAddCommGroup (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedAddCommGroup x
-  let _ : NormedSpace ℝ (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedSpace x
+  let _ : NormedAddCommGroup (TangentSpace I x) := DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup x
+  let _ : NormedSpace ℝ (TangentSpace I x) := DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace x
   have ha : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
   have hd := (hZ.scomp s (ha.hasDerivWithinAt (s := {r | parabolicTime τ c r ∈ J}))
     (fun _ hr => hr)).const_smul (Real.sqrt c)⁻¹
   exact hd.congr_deriv (by
-    simp only [Perelman.KappaSolutions.ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
+    simp only [DifferentialGeometry.Geometry.Metric.Variation.ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
 
 end DifferentialGeometry.RicciFlow
 

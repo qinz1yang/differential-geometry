@@ -18,8 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [T3Space M] [T3Space N] in
 private theorem ball_subset_closedBall' (h : SmoothRiemannianMetric I N) (n : N) (r : ℝ) :
@@ -68,7 +68,7 @@ theorem riemannianBallOf_subset_image_ball_of_buffered (h : SmoothRiemannianMetr
   have hsub' : riemannianClosedBallOf h n R' ⊆ riemannianClosedBallOf h n L :=
     riemannianClosedBallOf_mono h n hR'L.le
   have hcpt' : IsCompact (riemannianClosedBallOf h n R') :=
-    hcpt.of_isClosed_subset (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (I := I) h n) continuous_const) hsub'
+    hcpt.of_isClosed_subset (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (I := I) h n) continuous_const) hsub'
   have hlowerC : ∀ z ∈ riemannianClosedBallOf h n R', ∀ v : TangentSpace I z,
       h.inner z v v ≤ C ^ 2 * g.inner (j z) (mfderiv I I (j : N → M) z v)
         (mfderiv I I (j : N → M) z v) := by
@@ -83,7 +83,7 @@ theorem riemannianBallOf_subset_image_ball_of_buffered (h : SmoothRiemannianMetr
     change riemannianEDistOf h n n < ENNReal.ofReal r
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
-  have hcover := PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower h g j hC
+  have hcover := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower h g j hC
     hcpt' (hsub'.trans hsrc) hlowerC hn hmargin
   have hyA : y ∈ riemannianBallOf g (j n) A := by
     change riemannianEDistOf g (j n) y < ENNReal.ofReal A
@@ -166,7 +166,7 @@ theorem le_riemannianEDistOf_map_of_buffered (h : SmoothRiemannianMetric I N)
       calc h.inner z v v = C ^ 2 * ((1 - lam) ^ 2 * h.inner z v v) := by
             rw [← mul_assoc, hC2, one_mul]
         _ ≤ _ := mul_le_mul_of_nonneg_left hl (sq_nonneg C)
-    have hinv := PartialDiffeomorph.metric_upper_symm_of_metric_lower j h g hsrc hlowerC
+    have hinv := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.metric_upper_symm_of_metric_lower j h g hsrc hlowerC
     have hupperS : ∀ z ∈ riemannianClosedBallOf g (j n) R, ∀ w : TangentSpace I z,
         h.inner (j.symm z) (mfderiv I I (j.symm : M → N) z w)
           (mfderiv I I (j.symm : M → N) z w) ≤ C ^ 2 * g.inner z w w := by

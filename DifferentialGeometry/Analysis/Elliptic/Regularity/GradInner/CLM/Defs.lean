@@ -17,17 +17,16 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -424,12 +423,12 @@ private lemma smoothToLp_grad_eq_gradInnerSmooth
     (v : SmoothScalar g)
     (h : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M =>
       g.inner x (gradFun (I := I) g ρα x) (gradFun (I := I) g v.toFun x))) :
-    smoothToLp (I := I) (M := M) g
+    LaplacianDomain.smoothToLp (I := I) (M := M) g
       ⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
         (gradFun (I := I) g v.toFun x)), h⟩ =
       gradInnerSmooth (I := I) (M := M) g ρα v := by
   apply MeasureTheory.Lp.ext
-  rw [smoothToLp_apply]
+  rw [LaplacianDomain.smoothToLp_apply]
   filter_upwards [MemLp.coeFn_toLp
       ((⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
         (gradFun (I := I) g v.toFun x)), h⟩ : SmoothScalar g).memLp_two),
@@ -453,7 +452,7 @@ theorem gradInnerSmooth_norm_le
   have hTv : T (smoothToH1Compl (I := I) (M := M) g v) =
       gradInnerSmooth (I := I) (M := M) g ρα v := by
     rw [hT v]
-    change smoothToLp (I := I) (M := M) g
+    change LaplacianDomain.smoothToLp (I := I) (M := M) g
       ⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
         (gradFun (I := I) g v.toFun x)), hsm⟩ =
       gradInnerSmooth (I := I) (M := M) g ρα v
@@ -496,12 +495,12 @@ theorem gradInnerCLM_smoothToH1Compl
   have h := ContinuousLinearMap.extend_eq
     (gradInnerCLMOnSmooth (I := I) (M := M) g ρα)
     (e := UniformSpace.Completion.toComplL)
-    (DifferentialGeometry.Analysis.Laplacian.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (DifferentialGeometry.Analysis.Laplacian.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
+    (DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
+    (DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
   exact h
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM
 
 end

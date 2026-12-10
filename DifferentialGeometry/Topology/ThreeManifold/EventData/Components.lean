@@ -18,18 +18,18 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 universe u
 
-namespace OrientedThreeStage
+
 
 variable (P : OrientedThreeStage.{u})
 
 theorem component_isOpen (c : ConnectedComponents P.Carrier) :
     IsOpen {x : P.Carrier | ConnectedComponents.mk x = c} := by
   let : LocallyConnectedSpace P.Carrier :=
-    ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
+    ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
   have hs : {y : P.Carrier | ConnectedComponents.mk y = ConnectedComponents.mk x} =
       connectedComponent x := by
@@ -65,55 +65,55 @@ theorem component_connected (c : ConnectedComponents P.Carrier) : ConnectedSpace
 
 section OpenOrientation
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 private theorem tangentChartEquiv_restrictOpen (U : TopologicalSpace.Opens M) (p x : U)
-    (hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)
-    (hxM : x.1 ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p.1).baseSet) :
-    tangentChartEquiv U p x hx = tangentChartEquiv M p.1 x.1 hxM := by
-  have hu : x ∈ (chartAt ThreeSpace p).source := by
+    (hx : x ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).baseSet)
+    (hxM : x.1 ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p.1).baseSet) :
+    DifferentialGeometry.Topology.Manifold.Background.tangentChartEquiv U p x hx = DifferentialGeometry.Topology.Manifold.Background.tangentChartEquiv M p.1 x.1 hxM := by
+  have hu : x ∈ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace p).source := by
     simpa only [TangentBundle.trivializationAt_baseSet] using hx
-  have hm : x.1 ∈ (chartAt ThreeSpace p.1).source := by
+  have hm : x.1 ∈ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace p.1).source := by
     simpa only [TangentBundle.trivializationAt_baseSet] using hxM
-  have hf : (extChartAt ThreeModel p : U → ThreeSpace) =
-      (extChartAt ThreeModel p.1) ∘ (Subtype.val : U → M) := rfl
-  have hd : mfderiv ThreeModel ThreeModel (extChartAt ThreeModel p) x =
-      mfderiv ThreeModel ThreeModel (extChartAt ThreeModel p.1) x.1 := by
+  have hf : (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p : U → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p.1) ∘ (Subtype.val : U → M) := rfl
+  have hd : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) x =
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p.1) x.1 := by
     rw [hf, mfderiv_comp x (mdifferentiableAt_extChartAt hm)
       (DifferentialGeometry.hasMFDerivAt_subtype_val U x).mdifferentiableAt,
       DifferentialGeometry.mfderiv_subtype_val]
     ext v
     rfl
-  have hc : (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).continuousLinearMapAt ℝ x =
-      (trivializationAt ThreeSpace (TangentSpace ThreeModel) p.1).continuousLinearMapAt ℝ x.1 := by
+  have hc : (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).continuousLinearMapAt ℝ x =
+      (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p.1).continuousLinearMapAt ℝ x.1 := by
     rw [TangentBundle.continuousLinearMapAt_trivializationAt hu,
       TangentBundle.continuousLinearMapAt_trivializationAt hm]
     exact hd
   apply LinearEquiv.ext
   intro v
   calc
-    tangentChartEquiv U p x hx v =
-        (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).continuousLinearMapAt ℝ x v :=
+    DifferentialGeometry.Topology.Manifold.Background.tangentChartEquiv U p x hx v =
+        (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).continuousLinearMapAt ℝ x v :=
       (Trivialization.continuousLinearMapAt_apply_of_mem ℝ
-        (trivializationAt ThreeSpace (TangentSpace ThreeModel) p) hx v).symm
-    _ = (trivializationAt ThreeSpace (TangentSpace ThreeModel) p.1).continuousLinearMapAt ℝ x.1 v :=
-      congrArg (fun A : ThreeSpace →L[ℝ] ThreeSpace => A v) hc
-    _ = tangentChartEquiv M p.1 x.1 hxM v :=
+        (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p) hx v).symm
+    _ = (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p.1).continuousLinearMapAt ℝ x.1 v :=
+      congrArg (fun A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => A v) hc
+    _ = DifferentialGeometry.Topology.Manifold.Background.tangentChartEquiv M p.1 x.1 hxM v :=
       Trivialization.continuousLinearMapAt_apply_of_mem ℝ
-        (trivializationAt ThreeSpace (TangentSpace ThreeModel) p.1) hxM v
+        (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p.1) hxM v
 
-def restrictOrientation (o : TangentOrientationSection M)
-    (U : TopologicalSpace.Opens M) : TangentOrientationSection U where
+def restrictOrientation (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M)
+    (U : TopologicalSpace.Opens M) : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection U where
   orientation x := o.orientation x.1
   locally_constant := by
     intro p x hx
-    have hxM : x.1 ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p.1).baseSet := by
+    have hxM : x.1 ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p.1).baseSet := by
       simpa only [TangentBundle.trivializationAt_baseSet, TopologicalSpace.Opens.chartAt_eq,
         OpenPartialHomeomorph.subtypeRestr_source, mem_preimage] using hx
     obtain ⟨V, hVo, hxV, hVm, hV⟩ := o.locally_constant p.1 x.1 hxM
     let W : Set U := Subtype.val ⁻¹' V
-    have hWm : W ⊆ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet := by
+    have hWm : W ⊆ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).baseSet := by
       intro y hy
       simpa only [TangentBundle.trivializationAt_baseSet, TopologicalSpace.Opens.chartAt_eq,
         OpenPartialHomeomorph.subtypeRestr_source, mem_preimage] using hVm hy
@@ -126,7 +126,7 @@ def restrictOrientation (o : TangentOrientationSection M)
 end OpenOrientation
 
 def componentOrientation (c : ConnectedComponents P.Carrier) :
-    TangentOrientationSection (P.componentOpen c) where
+    DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection (P.componentOpen c) where
   orientation x := P.orientation.orientation x.1
   locally_constant := (restrictOrientation P.orientation (P.componentOpen c)).locally_constant
 
@@ -142,6 +142,6 @@ def component (c : ConnectedComponents P.Carrier) : OrientedThreeStage.{u} where
 def componentMetric (g : P.Metric) (c : ConnectedComponents P.Carrier) : (P.component c).Metric :=
   g.restrictOpen (P.componentOpen c)
 
-end OrientedThreeStage
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

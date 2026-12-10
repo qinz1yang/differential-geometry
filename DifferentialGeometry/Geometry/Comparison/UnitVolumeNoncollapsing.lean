@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public section
 
 
-open DifferentialGeometry.Geometry.Comparison
 
 set_option autoImplicit false
 
@@ -17,13 +16,12 @@ noncomputable section
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-  (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos noncollapse_rescale)
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Scaling
+open DifferentialGeometry.Geometry.Comparison.Volume.Model (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos)
+open DifferentialGeometry.Geometry.Comparison.Volume (noncollapse_rescale)
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -31,15 +29,15 @@ universe u
 
 theorem no_bad_unit_sequence
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace ThreeSpace (X i)]
-    [∀ i, IsManifold ThreeModel ∞ (X i)] [∀ i, CompactSpace (X i)]
-    (g : ∀ i, SmoothRiemannianMetric ThreeModel (X i))
+    [∀ i, IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (X i)] [∀ i, CompactSpace (X i)]
+    (g : ∀ i, SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     (p : ∀ i, X i) {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) (hε1 : ε < 1)
     (hsec : ∀ i, ∀ q ∈ riemannianBallOf (g i) (p i) 1, SectionalBoundedBelowAt (g i) q (-1))
-    (hvol : ∀ i, ENNReal.ofReal w ≤ ballVolume (g i) (p i) 1)
+    (hvol : ∀ i, ENNReal.ofReal w ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) (p i) 1)
     (hbad : ∀ i (y : X i) (σ : ℝ), (((i : ℝ) + 2)⁻¹) ^ 2 ≤ σ →
       dist (p i) y + 2 * σ ≤ 1 →
-      ballVolume (g i) y σ < ENNReal.ofReal ((1 - ε) * modelVolume (-1) 3 σ)) : False := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (g i) y σ < ENNReal.ofReal ((1 - ε) * modelVolume (-1) 3 σ)) : False := by
   let L : ℕ → ℝ := fun i => (i : ℝ) + 2
   let ρ : ℕ → ℝ := fun i => (L i)⁻¹
   have hLpos (i : ℕ) : 0 < L i := by dsimp [L]; positivity
@@ -59,7 +57,7 @@ theorem no_bad_unit_sequence
     have heq : L i * ρ i = 1 := mul_inv_cancel₀ (hLpos i).ne'
     simpa only [heq, one_pow, inv_one] using hsec i
   have hlower (i : ℕ) : ENNReal.ofReal (Real.exp (-4) * w) ≤
-      ballVolume (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i)) (p i) 2 :=
+      DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i)) (p i) 2 :=
     noncollapse_rescale hdim (g i) (hmetric i) (p i) (hρ i) (hρle i) (hsec i) (hvol i)
   obtain ⟨Y, mY, q, φ, hφ, hcomplete, hproper, hconv, hdimY, hcomp, -, -, -⟩ :=
     exists_rescaled_pointed_limit_of_sectional_buffer g hmetric p hρ hL hbuffer
@@ -76,7 +74,7 @@ theorem no_bad_unit_sequence
   have hL' : Tendsto (fun i => L (φ i)) atTop atTop := hL.comp hφ.tendsto_atTop
   have hs' (i : ℕ) (y : X (φ i)) (hy : y ∈ ball (p (φ i)) (L (φ i))) :
       SectionalBoundedBelowAt (g' i) y (-((L (φ i))⁻¹ ^ 2)) := by
-    have h := sectionalBoundedBelowAt_rescaled_ball (m := mX (φ i)) (g (φ i)) (hmetric (φ i))
+    have h := Curvature.CurvatureRadius.sectionalBoundedBelowAt_rescaled_ball (m := mX (φ i)) (g (φ i)) (hmetric (φ i))
       (p (φ i)) (hρ (φ i)) (hbuffer (φ i)) y hy
     simpa only [g', inv_pow] using h
   have hdlo : 2 < dimH (univ : Set Y) :=
@@ -115,7 +113,7 @@ theorem no_bad_unit_sequence
     rw [Real.sqrt_sq (inv_pos.mpr (hρ (φ i))).le, ← mul_assoc,
       inv_mul_cancel₀ (hρ (φ i)).ne', one_mul]
   have hback : ENNReal.ofReal (((1 - 9 * θ) * euclideanUnitBallVolume 3) * (ρ (φ i) * s) ^ 3) ≤
-      ballVolume (g (φ i)) y (ρ (φ i) * s) := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (g (φ i)) y (ρ (φ i) * s) := by
     apply (le_ballVolume_scaleMetric_iff hdim ((ρ (φ i))⁻¹ ^ 2)
       (pow_pos (inv_pos.mpr (hρ (φ i))) 2)).mp
     rw [hsqrt]
@@ -137,14 +135,14 @@ theorem no_bad_unit_sequence
 theorem unit_core (w : ℝ) (hw : 0 < w) (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧
       ∀ (X : Type u) [MetricSpace X] [ChartedSpace ThreeSpace X]
-        [IsManifold ThreeModel ∞ X] [CompactSpace X]
-        (g : SmoothRiemannianMetric ThreeModel X),
+        [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [CompactSpace X]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X),
         (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) →
         ∀ p : X,
         (∀ q ∈ riemannianBallOf g p 1, SectionalBoundedBelowAt g q (-1)) →
-        ENNReal.ofReal w ≤ ballVolume g p 1 →
+        ENNReal.ofReal w ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p 1 →
         ∃ (y : X) (σ : ℝ), σ₀ ≤ σ ∧ dist p y + 2 * σ ≤ 1 ∧
-          ENNReal.ofReal ((1 - ε) * modelVolume (-1) 3 σ) ≤ ballVolume g y σ := by
+          ENNReal.ofReal ((1 - ε) * modelVolume (-1) 3 σ) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g y σ := by
   classical
   by_contra hneg
   push Not at hneg

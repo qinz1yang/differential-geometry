@@ -84,14 +84,14 @@ import all Mathlib.Topology.Separation.Regular
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.SmoothBoundaryAtlas
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -467,7 +467,7 @@ theorem isSmoothEmbedding_mobiusPieceMap' :
 
 theorem isSmoothEmbedding_mobiusPieceMap :
     letI := mobiusSlabAtlas.toChartedSpace
-    Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞
       (fun x : mobiusBase.{u}.surface.Carrier => mobiusPieceMap.{u} x) :=
   isSmoothEmbedding_mobiusPieceMap'
 
@@ -832,7 +832,7 @@ theorem isSmoothEmbedding_ospPantsMap :
       rw [mem_mobiusSlab_iff, mobiusHeight_eq_ospU]
       constructor <;> linarith only [h.1, h.2]
     · linarith only [(mem_ospSlab_of_mem x).2.2]
-  · refine PartialDiffeomorph.isImmersionAtOfComplement_of_localInverse ospPantsMap
+  · refine DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAtOfComplement_of_localInverse ospPantsMap
       contMDiff_ospPantsMap injective_ospPantsMap x (U := {y | 0 < ospF (mobiusBlowDown y.val)})
       (isOpen_lt continuous_const (contDiff_ospF.continuous.comp
         (contMDiff_mobiusBlowDown.continuous.comp continuous_subtype_val))) ?_
@@ -1048,7 +1048,6 @@ theorem ospF_cut_nonneg {t : Circle} {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
 theorem cut_target_of_snd {q : Circle × ℝ} (h1 : -1 < q.2) (h2 : q.2 < 1) :
     mobiusCut q ∈ mobiusCut.target := mobiusCut.map_source ⟨h1, h2⟩
 
-open CoreDecomposition in
 def pantsCutCollar (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet ospFun 0 1)
     (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) :
     PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
@@ -1200,11 +1199,11 @@ theorem pantsCutCollar_apply (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
     (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (t : Circle) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
     ospPantsMap (e (pantsCutCollar e σ (t, halfSpacePoint s hs))) = mobiusCut (σ t, -s) := by
   have hq : (t, halfSpacePoint s hs) ∈ circleCollarSource := hs1
-  have hc : CoreDecomposition.collarClamp (t, halfSpacePoint s hs) = s := by
-    rw [CoreDecomposition.collarClamp_of_mem hq]
+  have hc : Seifert.collarClamp (t, halfSpacePoint s hs) = s := by
+    rw [Seifert.collarClamp_of_mem hq]
     rfl
   change ospPantsMap (e (e.symm (ospSlabPoint (mobiusCut (σ t,
-    -CoreDecomposition.collarClamp (t, halfSpacePoint s hs))).val))) = _
+    -Seifert.collarClamp (t, halfSpacePoint s hs))).val))) = _
   rw [hc, e.apply_symm_apply, pantsMap_ospSlabPoint (ospF_cut_nonneg hs hs1)]
 
 theorem width_eq_one_of_ospF {x : MobiusBand} (h : ospF (mobiusBlowDown x) = 0) :
@@ -1250,7 +1249,7 @@ theorem contMDiff_pantsZero (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
       (fun t : Circle => ospPantsMap (e (pantsPlanarBase.{u}.collar j (t, halfZero)))) := by
   have h1 : ContMDiff (𝓡 1) circleCollarModel ∞ (fun t : Circle => (t, halfZero)) :=
     contMDiff_id.prodMk contMDiff_const
-  have h2 : ContMDiff (𝓡 1) (SurfaceModel.model pantsPlanarBase.{u}.surface.kind) ∞
+  have h2 : ContMDiff (𝓡 1) (Geometrization.GraphPresentation.SurfaceModel.model pantsPlanarBase.{u}.surface.kind) ∞
       (fun t : Circle => pantsPlanarBase.{u}.collar j (t, halfZero)) :=
     (pantsPlanarBase.{u}.collar j).contMDiffOn.comp_contMDiff h1 fun t => by
       rw [pantsPlanarBase.{u}.source_eq j]
@@ -1659,7 +1658,6 @@ private theorem mobiusSlab_collar_targets_disjoint
       rw [hdj] at h2 <;> simp only [Bool.false_eq_true, ↓reduceIte] at h1 h2 <;>
       first | exact absurd (hdi.trans hdj.symm) hne | linarith only [h1, h2]
 
-open CoreDecomposition in
 theorem mobiusSlab_split_quarter :
     letI := mobiusSlabAtlas.toChartedSpace
     ∀ (col : Bool → PartialDiffeomorph circleCollarModel (𝓡∂ 2)
@@ -1674,8 +1672,8 @@ theorem mobiusSlab_split_quarter :
         (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ)
           (slabSet mobiusHeight 0 2) ∞) (jc : Fin 3) (lv : Fin 3 → Bool),
         Q.surface.kind = .withBoundary ∧
-        Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞ ιM ∧
-        Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ ιQ ∧
+        Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞ ιM ∧
+        Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ ιQ ∧
         c.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
         (∀ x, x ∈ c.target ∨ x ∈ range ιM → 1 / 4 ≤ mobiusHeight x ∧ mobiusHeight x ≤ 2 - 1 / 4) ∧
         range ιM ∪ range ιQ = univ ∧ (∀ x x', ιM x = ιQ x' → ∃ t, ιM x = c (t, 0)) ∧
@@ -1691,7 +1689,7 @@ theorem mobiusSlab_split_quarter :
         ∃ W : Set (slabSet mobiusHeight 0 2), IsOpen W ∧
           (∀ x, mobiusHeight (ιQ x) = 0 ∨ mobiusHeight (ιQ x) = 2 → ιQ x ∈ W) ∧
           ∃ ψ : slabSet mobiusHeight 0 2 → Q.surface.Carrier,
-            ContMDiffOn (𝓡∂ 2) (SurfaceModel.model Q.surface.kind) ∞ ψ W ∧
+            ContMDiffOn (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞ ψ W ∧
             ∀ y ∈ W, ιQ (ψ y) = y := by
   let := mobiusSlabAtlas.toChartedSpace
   intro col hsrc hlev htgt hcov
@@ -1801,7 +1799,7 @@ theorem mobiusSlab_split_quarter :
     exact mobiusSlab_collar_targets_disjoint col jc hlevel_injective hside i j hij _ hi hj
   let Q := recollarBase pantsPlanarBase.{u} newcol hsrc' hzero hdisj
   have hQc : ∀ j, Q.collar j = newcol j := fun j => rfl
-  have hιQ : Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞
+  have hιQ : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞
       (fun p : Q.surface.Carrier => ospPantsMap (e p)) :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp ospPantsMap
       isSmoothEmbedding_ospPantsMap e
@@ -1892,7 +1890,6 @@ theorem mobiusSlab_split_quarter :
   · change ospPantsMap (e (e.symm (ospSlabPoint y.val))) = y
     rw [e.apply_symm_apply, pantsMap_ospSlabPoint (le_of_lt hy)]
 
-open CoreDecomposition in
 theorem exists_mobiusSlab_split :
     letI := mobiusSlabAtlas.toChartedSpace
     ∃ η : ℝ, 0 < η ∧ ∀ (col : Bool → PartialDiffeomorph circleCollarModel (𝓡∂ 2)
@@ -1907,8 +1904,8 @@ theorem exists_mobiusSlab_split :
         (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ)
           (slabSet mobiusHeight 0 2) ∞) (jc : Fin 3) (lv : Fin 3 → Bool),
         Q.surface.kind = .withBoundary ∧
-        Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞ ιM ∧
-        Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ ιQ ∧
+        Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞ ιM ∧
+        Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ ιQ ∧
         c.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
         (∀ x, x ∈ c.target ∨ x ∈ range ιM → η ≤ mobiusHeight x ∧ mobiusHeight x ≤ 2 - η) ∧
         range ιM ∪ range ιQ = univ ∧ (∀ x x', ιM x = ιQ x' → ∃ t, ιM x = c (t, 0)) ∧
@@ -1924,10 +1921,10 @@ theorem exists_mobiusSlab_split :
         ∃ W : Set (slabSet mobiusHeight 0 2), IsOpen W ∧
           (∀ x, mobiusHeight (ιQ x) = 0 ∨ mobiusHeight (ιQ x) = 2 → ιQ x ∈ W) ∧
           ∃ ψ : slabSet mobiusHeight 0 2 → Q.surface.Carrier,
-            ContMDiffOn (𝓡∂ 2) (SurfaceModel.model Q.surface.kind) ∞ ψ W ∧
+            ContMDiffOn (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞ ψ W ∧
             ∀ y ∈ W, ιQ (ψ y) = y := by
   exact ⟨1 / 4, by norm_num, mobiusSlab_split_quarter⟩
 
 end Split
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

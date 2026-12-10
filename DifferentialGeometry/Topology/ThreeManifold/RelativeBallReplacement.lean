@@ -24,7 +24,7 @@ public section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 variable {Z M : Type*} [TopologicalSpace Z] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z] [T3Space Z]
   [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
@@ -98,7 +98,7 @@ theorem exists_partialDiffeomorph_ball_replacement_eqOn_complement
       exact G.toPartialEquiv.left_inv (hG (sphere_subset_closedBall hw))
     exact (mem_ball_zero_iff.mp (he ▸ hAin)).ne (mem_sphere_zero_iff_norm.mp hw)
   obtain ⟨D, hDball, V, hV, hSV, hVA, hDA⟩ :=
-    exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph_of_compl_ball
+    DifferentialGeometry.Topology.Diffeomorph.exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph_of_compl_ball
       A hAs hAsphere hAout
   let Q := (b.symm.trans D.toPartialDiffeomorph).trans G
   have hQsource : b '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ⊆ Q.source := by
@@ -169,14 +169,14 @@ theorem exists_partialDiffeomorph_ball_replacement_eqOn_complement
         rw [image_union, (hJP.mono hKO₀).image_eq, (hJQ.mono hBO₁).image_eq, hQimage]
   · exact fun z hz => (hJQ (hBO₁ (mem_image_of_mem b hz))).trans (hQapply z hz)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold
 
 section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 variable {Z M ι : Type*} [TopologicalSpace Z] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z] [T3Space Z]
   [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
@@ -319,6 +319,6 @@ theorem exists_partialDiffeomorph_finite_ball_replacement_eqOn_complement
     · intro y hy
       exact (hJQ hy.2).trans (hQP hy.1)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold
 
 end

@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
@@ -94,7 +94,7 @@ theorem normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
   have hq11 : q 1 1 = A / (A * C - B ^ 2) := rfl
   have hcancel : (A * C - B ^ 2) * (A * C - B ^ 2)⁻¹ = 1 :=
     mul_inv_cancel₀ (ne_of_gt hdet)
-  have hq : MetricInverseInBasis gN z c q := by
+  have hq : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis gN z c q := by
     intro i j
     fin_cases i <;> fin_cases j
     · constructor
@@ -129,7 +129,7 @@ theorem normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
       TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] ℝ :=
     (ContinuousLinearMap.compL ℝ (TangentSpace 𝓘(ℝ, ℂ) z)
       (TangentSpace 𝓘(ℝ, E) (U z)) ℝ (g.inner (U z) ν)).comp II
-  let T : Tensor0SSpace (𝕜 := ℝ) (E := ℂ) (H := ℂ)
+  let T : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := ℂ) (H := ℂ)
       (I := 𝓘(ℝ, ℂ)) (M := N) 2 z :=
     (((continuousMultilinearCurryFin1 ℝ (TangentSpace 𝓘(ℝ, ℂ) z) ℝ).symm.toContinuousLinearMap).comp
       Hν).uncurryLeft

@@ -10,16 +10,16 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open Set Filter
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -436,28 +436,28 @@ theorem metricCInfConvergenceOnCompacts_whole_pullback_of_canonical
     (N : ℕ) (hsource : ∀ k, Φ.source (k + N) = Set.univ)
     (e : ∀ k, Diffeomorph I I L.M (X.obj (subseq (k + N))).M ∞)
     (he : ∀ k x, e k x = Φ.map (k + N) x) :
-    MetricCInfConvergenceOnCompacts (I := I)
-      (fun k => Diffeomorph.pullbackMetricCross (X.obj (subseq (k + N))).metric (e k))
+    DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I)
+      (fun k => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (X.obj (subseq (k + N))).metric (e k))
       L.metric L.metric := by
   let U : TopologicalSpace.Opens L.M := ⊤
   have hσ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hU : ∀ k, (U : Set L.M) ⊆ (Φ.partialDiffeomorph (k + N)).source := by
     intro k x _
     change x ∈ Φ.source (k + N)
     rw [hsource k]
     exact mem_univ x
   have hconvU := metricCInfConvergenceOnCompacts_of_pointed_pullback Φ C hcanonical U N hU
-    (fun k => (Diffeomorph.pullbackMetricCross (X.obj (subseq (k + N))).metric (e k)).restrictOpen U)
+    (fun k => (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (X.obj (subseq (k + N))).metric (e k)).restrictOpen U)
     (by
       intro k x v w
       have hfun : (e k : L.M → (X.obj (subseq (k + N))).M) =
           fun y => Φ.partialDiffeomorph (k + N) y := funext (he k)
-      have h1 := Diffeomorph.pullbackMetricCross_inner (X.obj (subseq (k + N))).metric (e k)
+      have h1 := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (X.obj (subseq (k + N))).metric (e k)
         (x : L.M) v w
       rw [hfun] at h1
       exact h1)
-  exact metricCInfConvergenceOnCompacts_of_restrict_open_cover (fun _ : Unit => U)
+  exact DifferentialGeometry.Geometry.Metric.Convergence.metricCInfConvergenceOnCompacts_of_restrict_open_cover (fun _ : Unit => U)
     (fun _ => ⟨(), trivial⟩) _ _ _ (fun _ => hconvU)
 
 theorem exists_compact_whole_pullback_gauge
@@ -465,8 +465,8 @@ theorem exists_compact_whole_pullback_gauge
     [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
     (p : M) (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hcomplete : SeqMetricComplete (I := I) (pointedMetricSeq p gSeq))
-    (hgeom : SeqBoundedGeometry (I := I) (pointedMetricSeq p gSeq))
-    (hinj : BaseInjBound (I := I) (pointedMetricSeq p gSeq))
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) (pointedMetricSeq p gSeq))
+    (hinj : Bounds.BaseInjBound (I := I) (pointedMetricSeq p gSeq))
     (D : ℝ)
     (hdiam : ∀ n (x y : M), riemannianEDistOf (I := I) (gSeq n) x y ≤ ENNReal.ofReal D) :
     ∃ (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (f : ℕ → ℕ), StrictMono f ∧
@@ -477,8 +477,8 @@ theorem exists_compact_whole_pullback_gauge
        letI : T2Space L.M := L.t2
        CompactSpace L.M ∧ ConnectedSpace L.M ∧
          ∃ e : ℕ → Diffeomorph I I L.M M ∞,
-           MetricCInfConvergenceOnCompacts (I := I)
-             (fun n => Diffeomorph.pullbackMetricCross (gSeq (f n)) (e n))
+           DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (I := I)
+             (fun n => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gSeq (f n)) (e n))
              L.metric L.metric) := by
   obtain ⟨P, hdom, href, hconn⟩ := exists_canonical_metric_compactness_of_boundedGeometry
     (pointedMetricSeq p gSeq) hcomplete (fun _ => (inferInstance : ConnectedSpace M)) hgeom hinj
@@ -486,7 +486,7 @@ theorem exists_compact_whole_pullback_gauge
   have hcpt : CompactSpace P.limit.M :=
     compactSpace_limit_of_source_edist_le P.convergence.metrics href P.limit_complete D
       (fun k x y => hdiam (P.subseq k) x y)
-  obtain ⟨k0, hk0⟩ := DifferentialGeometry.CheegerGromovCompactness.compactLimit_eventually_globalizes
+  obtain ⟨k0, hk0⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.compactLimit_eventually_globalizes
     P.maps hcpt (fun _ => (inferInstance : ConnectedSpace M))
   have hex : ∀ n : ℕ, ∃ e : Diffeomorph I I P.limit.M M ∞, ∀ x, e x = P.maps.map (n + k0) x := by
     intro n
@@ -500,6 +500,6 @@ theorem exists_compact_whole_pullback_gauge
   exact metricCInfConvergenceOnCompacts_whole_pullback_of_canonical P.maps P.convergence.metrics
     hdom k0 hsource e he
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

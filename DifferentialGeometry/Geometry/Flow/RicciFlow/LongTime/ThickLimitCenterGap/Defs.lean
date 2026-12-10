@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 noncomputable section
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff
 
 universe u
@@ -14,11 +14,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Abstract
 
-variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
+variable {V : Type*} [TopologicalSpace V] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 
 abbrev flowOn (L : ℝ → SmoothRiemannianMetric ThreeModel V) :
-    SolutionFamily (I := ThreeModel) (M := V) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := V) :=
   { metric := L }
 
 end Abstract

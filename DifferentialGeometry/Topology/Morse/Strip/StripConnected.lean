@@ -9,7 +9,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split)
 
 noncomputable section
@@ -257,7 +257,7 @@ theorem abs_f_sub_lt_of_mem_smallBall {p : M} (hp : p ∈ crit) {x : M}
   have hR : morseNorm n y ≤ (D.chart p hp).R := hy'.le.trans (D.r₀_lt_R p hp).le
   rw [(D.chart p hp).hnorm y hR, morseNormalForm_split]
   have hsq := morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
-  have h0 : 0 ≤ morseNorm n y := ModelField.morseNorm_nonneg y
+  have h0 : 0 ≤ morseNorm n y := Morse.Strip.Foundations.morseNorm_nonneg y
   have hlt : morseNorm n y ^ 2 < (D.chart p hp).r₀ ^ 2 := by
     have := (D.chart p hp).hr₀
     nlinarith

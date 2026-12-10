@@ -88,7 +88,7 @@ theorem isExteriorSpanningDisk.exists_exact_trace_of_weakly_monotone_phase
     {σ : C(loopCircle, loopCircle)}
     (hu : isExteriorSpanningDisk W (γ.comp σ) u)
     (hγ : IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γ)
-    (hσ : IsWeaklyMonotoneOnce σ) :
+    (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ) :
     ∃ (ψ : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) loopCircle loopCircle ∞)
       (Φ : ℂ ≃ₘ[ℝ] ℂ) (φ : closedDisk ≃ₜ closedDisk),
       (∀ θ : loopCircle, ψ θ = σ θ) ∧

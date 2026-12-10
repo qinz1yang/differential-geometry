@@ -12,7 +12,7 @@ section
 
 open Filter
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis
 
 theorem eventually_le_sub_of_sub_le_inv
     {α : Type*} {l : Filter α} {f s t R : α → ℝ}
@@ -25,7 +25,7 @@ theorem eventually_le_sub_of_sub_le_inv
     rw [add_div]
   linarith
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis
 

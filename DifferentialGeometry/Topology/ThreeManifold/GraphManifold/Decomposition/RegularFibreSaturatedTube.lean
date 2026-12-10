@@ -152,10 +152,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Metric Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open Set Metric Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 universe u
 
@@ -328,4 +328,4 @@ theorem exists_saturatedRegularFibreTube (F : CircleFibration C ⊤) :
     rw [he]
     exact himage _ hS
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration

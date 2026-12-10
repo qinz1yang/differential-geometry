@@ -13,8 +13,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Connection.MetricTrace DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -26,12 +26,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [I.Boundaryless] [T2Space M] in
 theorem tensorField_apply_mdifferentiableAt {s : ℕ}
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (V : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) :
     MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y : M => A y (fun q : Fin s => V q y)) x := by
-  have h := TensorMultilinear.contMDiffAt_section_apply (I := I) (M := M) (n := s) (x₀ := x)
+  have h := TensorField.Multilinear.Bundle.contMDiffAt_section_apply (I := I) (M := M) (n := s) (x₀ := x)
     (T := fun y : M => A y) (A.contMDiff x) (v := fun q : Fin s => V q)
     (hv := fun q => (V q).contMDiff.contMDiffAt)
   exact h.mdifferentiableAt (by simp)
@@ -41,14 +41,14 @@ theorem inner_sections_mdifferentiableAt (g : SmoothRiemannianMetric I M)
     (B C : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) :
     MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y : M => g.inner y (B y) (C y)) x := by
-  have h := tensorField_apply_mdifferentiableAt (metricTensorField g) ![B, C] x
+  have h := tensorField_apply_mdifferentiableAt (MetricCompatibility.Tensor.metricTensorField g) ![B, C] x
   convert h using 2 with y
-  rw [metricTensorField_apply]
+  rw [MetricCompatibility.Tensor.metricTensorField_apply]
   rfl
 
 omit [I.Boundaryless] in
 theorem covStep_one_eval (g : SmoothRiemannianMetric I M)
-    (θ : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (θ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (A B : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) :
@@ -75,7 +75,7 @@ theorem metricTraceFirstTwo0SAt_eq_sum_orthonormal (g : SmoothRiemannianMetric I
     {n : ℕ}
     (b : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hb : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : ℝ) else 0) {s : ℕ}
-    (T : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 2) x)
+    (T : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 2) x)
     (tail : Fin s → TangentSpace I x) :
     metricTraceFirstTwo0SAt g T tail = ∑ i, T (metricTraceInput (b i) (b i) tail) := by
   classical
@@ -140,7 +140,7 @@ theorem trace_iterCov_duSec_two (hdim : Module.finrank ℝ E = 2)
     funext z; exact laplacian_levi_eq g f.contMDiff z
   rw [hlap, differential1FormFun_apply_eq_mvfderiv,
     metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two g hdim,
-    Tensor0SSpace.smul_apply, metricTensor0S_apply, smul_eq_mul] at h
+    TensorField.Tensor0SSpace.smul_apply, metricTensor0S_apply, smul_eq_mul] at h
   refine h.trans ?_
   congr 1
   congr 1
@@ -194,7 +194,7 @@ theorem covStep_trace_iterCov_duSec (hdim : Module.finrank ℝ E = 2)
 
 omit [I.Boundaryless] in
 theorem sum_iterCov_duSec_three (g : SmoothRiemannianMetric I M)
-    (θ : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (θ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1) {x : M} {n : ℕ}
     (b : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hb : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : ℝ) else 0)
@@ -222,7 +222,7 @@ theorem sum_iterCov_duSec_three (g : SmoothRiemannianMetric I M)
 
 omit [I.Boundaryless] in
 theorem iterCov_two_swap_sub (g : SmoothRiemannianMetric I M) {s : ℕ}
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) (X Y : TangentSpace I x)
     (slots : Fin s → TangentSpace I x) :
     iterCov g s A 2 x (metricTraceInput X Y slots) -
@@ -243,7 +243,7 @@ theorem iterCov_two_swap_sub (g : SmoothRiemannianMetric I M) {s : ℕ}
 
 theorem curvatureAction0SAt_metricRm13_of_finrank_eq_two (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) {s : ℕ} {x : M}
-    (α : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x)
+    (α : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x)
     (X Y : TangentSpace I x) (slots : Fin s → TangentSpace I x) :
     curvatureAction0SAt (metricRm13 g) α X Y slots =
       -∑ q : Fin s, α (Function.update slots q ((metricScalarAt g x / 2) •
@@ -259,12 +259,12 @@ theorem curvatureAction0SAt_metricRm13_of_finrank_eq_two (hdim : Module.finrank 
     metricRm13At_eq_riemannCurvatureAt g x
   rw [metricRm13_apply, hRm, CovariantDerivative.riemannCurvatureAt_apply_const,
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp (leviCivitaConnection g) hcov,
-    hR, cotangentToDual_apply,
+    hR, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply,
     oneFormAtSlot0S_apply]
 
 theorem oneForm_iterCov_two_swap (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M)
-    (θ : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (θ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1) (y : M) (X Y Z : TangentSpace I y) :
     iterCov g 1 θ 2 y ![X, Y, Z] - iterCov g 1 θ 2 y ![Y, X, Z] =
       -(metricScalarAt g y / 2) *
@@ -312,7 +312,7 @@ theorem oneForm_iterCov_two_swap (hdim : Module.finrank ℝ E = 2)
 
 theorem oneForm_iterCov_three_swap (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M)
-    (θ : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (θ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1) (x : M) (a b c d : TangentSpace I x) :
     iterCov g 1 θ 3 x ![a, b, c, d] - iterCov g 1 θ 3 x ![a, c, b, d] =
       -(mvfderiv (I := I) (fun y => metricScalarAt g y) x a / 2) *
@@ -533,7 +533,7 @@ theorem roughLap_iterCov_hessian (hdim : Module.finrank ℝ E = 2)
 omit [I.Boundaryless] in
 private theorem covStep_fromScalarField_apply_aux (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) (v : Fin 1 → TangentSpace I x) :
-    covStep g 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f hf) x v =
+    covStep g 0 (TensorField.Coordinates.Field.Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f hf) x v =
       mvfderiv I f x (v 0) := by
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
     (n := (⊤ : ℕ∞)) x (v 0)
@@ -549,8 +549,8 @@ private theorem covStep_fromScalarField_apply_aux (g : SmoothRiemannianMetric I 
 omit [I.Boundaryless] in
 theorem duSec_eq_covStep_fromScalarField (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    duSec f hf = covStep g 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f hf) := by
-  refine DFunLike.ext _ _ fun x => tensor0SSpace_ext 1 x fun v => ?_
+    duSec f hf = covStep g 0 (TensorField.Coordinates.Field.Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f hf) := by
+  refine DFunLike.ext _ _ fun x => TensorField.tensor0SSpace_ext 1 x fun v => ?_
   have hv : v = ![v 0] := by funext i; fin_cases i; rfl
   rw [covStep_fromScalarField_apply_aux, hv, duSec_apply_vec]
   rfl

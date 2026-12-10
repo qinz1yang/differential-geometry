@@ -18,8 +18,8 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff
 
-namespace DifferentialGeometry
-namespace Tensor
+namespace DifferentialGeometry.Geometry.TensorField.BundleTrivialization
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -207,7 +207,7 @@ theorem contMDiffAt_tangentTrivialization_coordChangeL_b0_to_alpha
   ext v
   rfl
 
-end Tensor
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.BundleTrivialization
 
 end

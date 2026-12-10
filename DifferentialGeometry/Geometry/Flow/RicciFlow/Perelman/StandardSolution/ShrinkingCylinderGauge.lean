@@ -7,13 +7,12 @@ public import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -49,19 +48,19 @@ theorem localPullMetric_shrinkingCylinderMetric_of_initial
 theorem pullback_shrinkingCylinderMetric_of_initial
     (U V : Opens (Metric.sphere (0 : E) 1 × ℝ))
     (Φ : U ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), (𝓡 2).prod 𝓘(ℝ)⟯ V)
-    (hzero : Diffeomorph.pullbackMetric
+    (hzero : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       ((shrinkingCylinderMetric (E := E) 0).restrictOpen V) Φ =
         (shrinkingCylinderMetric (E := E) 0).restrictOpen U)
     {t : ℝ} (ht : t < 1) :
-    Diffeomorph.pullbackMetric ((shrinkingCylinderMetric (E := E) t).restrictOpen V) Φ =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric ((shrinkingCylinderMetric (E := E) t).restrictOpen V) Φ =
       (shrinkingCylinderMetric (E := E) t).restrictOpen U := by
   have hlocal (s : ℝ) :
       localPullMetric ((shrinkingCylinderMetric (E := E) s).restrictOpen V)
           Φ Φ.isLocalDiffeomorph =
-        Diffeomorph.pullbackMetric ((shrinkingCylinderMetric (E := E) s).restrictOpen V) Φ := by
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric ((shrinkingCylinderMetric (E := E) s).restrictOpen V) Φ := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [localPullMetric_inner, Diffeomorph.pullbackMetric_inner]
+    rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   have h := localPullMetric_shrinkingCylinderMetric_of_initial U V Φ
     Φ.isLocalDiffeomorph ((hlocal 0).trans hzero) ht
   rw [hlocal t] at h
@@ -70,7 +69,7 @@ theorem pullback_shrinkingCylinderMetric_of_initial
 theorem pullback_shrinkingCylinderMetric_roundCylinderRestrict
     (e : E ≃ₗᵢ[ℝ] E) (a : ℝ) (U : Opens (Metric.sphere (0 : E) 1 × ℝ))
     {t : ℝ} (ht : t < 1) :
-    Diffeomorph.pullbackMetric
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       ((shrinkingCylinderMetric (E := E) t).restrictOpen
         (roundCylinderImage (n := 2) e a U))
       (roundCylinderRestrict (n := 2) e a U) =

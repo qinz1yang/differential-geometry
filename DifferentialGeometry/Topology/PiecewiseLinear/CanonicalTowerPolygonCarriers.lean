@@ -59,7 +59,7 @@ theorem IsCanonicalTower.circle_subset_interior
 theorem IsCanonicalTower.circle_carriesFundamentalGroupOnto
     (d : CanonicalTowerData) (hconfig : d.config)
     (i k : ℤ) (hk : k = i ∨ k = i + 1) :
-    CarriesFundamentalGroupOnto (d.φ '' d.J k) (d.S'' i) := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (d.φ '' d.J k) (d.S'' i) := by
   have hsolid : IsCombinatorialSolidTorus (d.S'' i) := by
     simpa using (hconfig i).isPolyhedralSolidTorus 0
   have hinner : d.S'' i ⊆ interior (d.φ '' d.S i) := by
@@ -73,7 +73,7 @@ theorem IsCanonicalTower.circle_carriesFundamentalGroupOnto
 theorem IsCanonicalTower.exists_polygon_carrier_lower
     (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
     ∃ K : Set E3, IsPLSphere 1 K ∧ K ⊆ d.T'' (i + 1) ∩ interior (d.S'' i) ∧
-      CarriesFundamentalGroupOnto K (d.S'' (i + 1)) := by
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K (d.S'' (i + 1)) := by
   have hsolid : ∀ j, IsCombinatorialSolidTorus (d.S'' j) := fun j => by
     simpa using (hconfig j).isPolyhedralSolidTorus 0
   have hinner : ∀ j, d.S'' j ⊆ interior (d.φ '' d.S j) := fun j => by
@@ -100,7 +100,7 @@ theorem IsCanonicalTower.exists_polygon_carrier_lower
 theorem IsCanonicalTower.exists_polygon_carrier_upper
     (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
     ∃ K : Set E3, IsPLSphere 1 K ∧ K ⊆ d.T'' i ∩ interior (d.S'' (i + 1)) ∧
-      CarriesFundamentalGroupOnto K (d.S'' i) := by
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K (d.S'' i) := by
   have hsolid : ∀ j, IsCombinatorialSolidTorus (d.S'' j) := fun j => by
     simpa using (hconfig j).isPolyhedralSolidTorus 0
   have hinner : ∀ j, d.S'' j ⊆ interior (d.φ '' d.S j) := fun j => by
@@ -129,14 +129,14 @@ theorem IsCanonicalTower.exists_disjoint_polygon_carriers
     ∃ Klo Khi : Set E3, IsPLSphere 1 Klo ∧ IsPLSphere 1 Khi ∧
       Klo ⊆ d.T'' i ∩ interior (d.S'' (i - 1)) ∧
       Khi ⊆ d.T'' i ∩ interior (d.S'' (i + 1)) ∧ Disjoint Klo Khi ∧
-      CarriesFundamentalGroupOnto Klo (d.S'' i) ∧
-      CarriesFundamentalGroupOnto Khi (d.S'' i) := by
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Klo (d.S'' i) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Khi (d.S'' i) := by
   obtain ⟨Klo, hlo, hlosub, hlogen⟩ :=
     IsCanonicalTower.exists_polygon_carrier_lower d hconfig hapart (i - 1)
   obtain ⟨Khi, hhi, hhisub, hhigen⟩ :=
     IsCanonicalTower.exists_polygon_carrier_upper d hconfig hapart i
   have hlosub' : Klo ⊆ d.T'' i ∩ interior (d.S'' (i - 1)) := by simpa using hlosub
-  have hlogen' : CarriesFundamentalGroupOnto Klo (d.S'' i) := by simpa using hlogen
+  have hlogen' : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Klo (d.S'' i) := by simpa using hlogen
   refine ⟨Klo, Khi, hlo, hhi, hlosub', hhisub, ?_, hlogen', hhigen⟩
   exact (IsCanonicalTower.solid_disjoint d hconfig hapart
       (i := i - 1) (k := i + 1) (by rw [le_abs]; omega)).mono

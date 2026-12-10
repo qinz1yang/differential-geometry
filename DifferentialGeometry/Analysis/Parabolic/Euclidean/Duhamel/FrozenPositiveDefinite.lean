@@ -84,7 +84,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace Euclidean
-abbrev FrozenPositiveDefinite.Euc (n : Type*) := EuclideanSpace ℝ n
+abbrev Duhamel.Euc (n : Type*) := EuclideanSpace ℝ n
 section Pullback
 
 variable {V F : Type*}
@@ -283,29 +283,29 @@ theorem lapEval_basis {ι : Type*} [Fintype ι]
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-def factorLap (L : FrozenPositiveDefinite.Euc n ≃L[ℝ] FrozenPositiveDefinite.Euc n)
-    (B : FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F) : F :=
+def factorLap (L : Duhamel.Euc n ≃L[ℝ] Duhamel.Euc n)
+    (B : Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F) : F :=
   ∑ i : n, B (L (EuclideanSpace.basisFun n ℝ i))
     (L (EuclideanSpace.basisFun n ℝ i))
 
 def matrixLap (A : Matrix n n ℝ)
-    (B : FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F) : F :=
+    (B : Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F) : F :=
   ∑ i : n, ∑ j : n,
     A i j • B (EuclideanSpace.basisFun n ℝ i)
       (EuclideanSpace.basisFun n ℝ j)
 
 omit [DecidableEq n] in
-theorem factorLap_pull (L : FrozenPositiveDefinite.Euc n ≃L[ℝ] FrozenPositiveDefinite.Euc n)
-    (B : FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F) :
+theorem factorLap_pull (L : Duhamel.Euc n ≃L[ℝ] Duhamel.Euc n)
+    (B : Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F) :
     factorLap L (pushHess (F := F) L.symm B) = lapEval B := by
   unfold factorLap
   simp only [pushHess_apply, ContinuousLinearEquiv.symm_apply_apply]
   exact (lapEval_basis (EuclideanSpace.basisFun n ℝ) B).symm
 theorem spd_factorLap (A : Matrix n n ℝ) (hA : A.PosDef)
-    (B : FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F) :
+    (B : Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F) :
     factorLap (spdSqrtEquiv A hA) B = matrixLap A B := by
-  let L : FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n := spdSqrtEquiv A hA
-  let e : OrthonormalBasis n ℝ (FrozenPositiveDefinite.Euc n) := EuclideanSpace.basisFun n ℝ
+  let L : Duhamel.Euc n →L[ℝ] Duhamel.Euc n := spdSqrtEquiv A hA
+  let e : OrthonormalBasis n ℝ (Duhamel.Euc n) := EuclideanSpace.basisFun n ℝ
   have hLadj : L.adjoint = L := (spdSqrt_selfAdj A hA).adjoint_eq
   have hmain := OrthonormalBasis.sum_bilinear_diag_comp e L B
   have hcoef : ∀ i j : n, inner ℝ (e i) ((L.comp L.adjoint) (e j)) = A i j := by
@@ -340,23 +340,23 @@ variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
 def spdDuhamel (A : Matrix n n ℝ) (hA : A.PosDef) (t : ℝ)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) F) (x : FrozenPositiveDefinite.Euc n) : F :=
+    (u : BoundedContinuousFunction (Duhamel.Euc n) F) (x : Duhamel.Euc n) : F :=
   let L := spdSqrtEquiv A hA
   frozenDuhamel t a (linPullBoundedContinuousFunction L u) (L.symm x)
 
 def spdDuhamelD1 (A : Matrix n n ℝ) (hA : A.PosDef) (t : ℝ)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (du : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) (FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (x : FrozenPositiveDefinite.Euc n) : FrozenPositiveDefinite.Euc n →L[ℝ] F :=
+    (du : BoundedContinuousFunction (Duhamel.Euc n) (Duhamel.Euc n →L[ℝ] F))
+    (x : Duhamel.Euc n) : Duhamel.Euc n →L[ℝ] F :=
   let L := spdSqrtEquiv A hA
   (frozenDuhamel t a (pullJet1 L du) (L.symm x)).comp
-    (L.symm : FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n)
+    (L.symm : Duhamel.Euc n →L[ℝ] Duhamel.Euc n)
 
 def spdDuhamelD2 (A : Matrix n n ℝ) (hA : A.PosDef) (t : ℝ)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (d2u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n)
-      (FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (x : FrozenPositiveDefinite.Euc n) : FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F :=
+    (d2u : BoundedContinuousFunction (Duhamel.Euc n)
+      (Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F))
+    (x : Duhamel.Euc n) : Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F :=
   let L := spdSqrtEquiv A hA
   pushHess (F := F) L.symm
     (frozenDuhamel t a (pullJet2 L d2u) (L.symm x))
@@ -366,7 +366,7 @@ omit [Nonempty n]
 @[simp]
 theorem spdDuhamel_zero (A : Matrix n n ℝ) (hA : A.PosDef)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) F) (x : FrozenPositiveDefinite.Euc n) :
+    (u : BoundedContinuousFunction (Duhamel.Euc n) F) (x : Duhamel.Euc n) :
     spdDuhamel A hA 0 a u x = 0 := by
   simp [spdDuhamel]
 
@@ -375,8 +375,8 @@ omit [Nonempty n]
 @[simp]
 theorem spdDuhamelD1_zero (A : Matrix n n ℝ) (hA : A.PosDef)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (du : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) (FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (x : FrozenPositiveDefinite.Euc n) : spdDuhamelD1 A hA 0 a du x = 0 := by
+    (du : BoundedContinuousFunction (Duhamel.Euc n) (Duhamel.Euc n →L[ℝ] F))
+    (x : Duhamel.Euc n) : spdDuhamelD1 A hA 0 a du x = 0 := by
   ext v
   simp [spdDuhamelD1]
 
@@ -385,24 +385,24 @@ omit [Nonempty n]
 @[simp]
 theorem spdDuhamelD2_zero (A : Matrix n n ℝ) (hA : A.PosDef)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (d2u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n)
-      (FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (x : FrozenPositiveDefinite.Euc n) : spdDuhamelD2 A hA 0 a d2u x = 0 := by
+    (d2u : BoundedContinuousFunction (Duhamel.Euc n)
+      (Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F))
+    (x : Duhamel.Euc n) : spdDuhamelD2 A hA 0 a d2u x = 0 := by
   ext v w
   simp [spdDuhamelD2]
 
 omit [CompleteSpace F] in
 theorem spdDuhamel_space (A : Matrix n n ℝ) (hA : A.PosDef) (t : ℝ)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) F)
-    (du : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) (FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (hu : ∀ x : FrozenPositiveDefinite.Euc n, HasFDerivAt (u : FrozenPositiveDefinite.Euc n → F) (du x) x)
-    (x : FrozenPositiveDefinite.Euc n) :
-    HasFDerivAt (fun y : FrozenPositiveDefinite.Euc n => spdDuhamel A hA t a u y)
+    (u : BoundedContinuousFunction (Duhamel.Euc n) F)
+    (du : BoundedContinuousFunction (Duhamel.Euc n) (Duhamel.Euc n →L[ℝ] F))
+    (hu : ∀ x : Duhamel.Euc n, HasFDerivAt (u : Duhamel.Euc n → F) (du x) x)
+    (x : Duhamel.Euc n) :
+    HasFDerivAt (fun y : Duhamel.Euc n => spdDuhamel A hA t a u y)
       (spdDuhamelD1 A hA t a du x) x := by
   let L := spdSqrtEquiv A hA
-  have hpull : ∀ z : FrozenPositiveDefinite.Euc n,
-      HasFDerivAt (linPullBoundedContinuousFunction L u : FrozenPositiveDefinite.Euc n → F) (pullJet1 L du z) z :=
+  have hpull : ∀ z : Duhamel.Euc n,
+      HasFDerivAt (linPullBoundedContinuousFunction L u : Duhamel.Euc n → F) (pullJet1 L du z) z :=
     fun z => linPull_fderiv L u du hu z
   have h := (frozenDuhamel_space t a (linPullBoundedContinuousFunction L u)
     (pullJet1 L du) hpull (L.symm x)).comp x L.symm.hasFDerivAt
@@ -411,17 +411,17 @@ theorem spdDuhamel_space (A : Matrix n n ℝ) (hA : A.PosDef) (t : ℝ)
 omit [CompleteSpace F] in
 theorem spdDuhamelD1_space (A : Matrix n n ℝ) (hA : A.PosDef) (t : ℝ)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (du : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) (FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (d2u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n)
-      (FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (hdu : ∀ x : FrozenPositiveDefinite.Euc n,
-      HasFDerivAt (du : FrozenPositiveDefinite.Euc n → FrozenPositiveDefinite.Euc n →L[ℝ] F) (d2u x) x)
-    (x : FrozenPositiveDefinite.Euc n) :
-    HasFDerivAt (fun y : FrozenPositiveDefinite.Euc n => spdDuhamelD1 A hA t a du y)
+    (du : BoundedContinuousFunction (Duhamel.Euc n) (Duhamel.Euc n →L[ℝ] F))
+    (d2u : BoundedContinuousFunction (Duhamel.Euc n)
+      (Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F))
+    (hdu : ∀ x : Duhamel.Euc n,
+      HasFDerivAt (du : Duhamel.Euc n → Duhamel.Euc n →L[ℝ] F) (d2u x) x)
+    (x : Duhamel.Euc n) :
+    HasFDerivAt (fun y : Duhamel.Euc n => spdDuhamelD1 A hA t a du y)
       (spdDuhamelD2 A hA t a d2u x) x := by
   let L := spdSqrtEquiv A hA
-  have hpull : ∀ z : FrozenPositiveDefinite.Euc n,
-      HasFDerivAt (pullJet1 L du : FrozenPositiveDefinite.Euc n → FrozenPositiveDefinite.Euc n →L[ℝ] F)
+  have hpull : ∀ z : Duhamel.Euc n,
+      HasFDerivAt (pullJet1 L du : Duhamel.Euc n → Duhamel.Euc n →L[ℝ] F)
         (pullJet2 L d2u z) z :=
     fun z => pullJet1_fderiv L du d2u hdu z
   have hz := frozenDuhamel_space t a (pullJet1 L du)
@@ -432,22 +432,22 @@ theorem spdDuhamelD1_space (A : Matrix n n ℝ) (hA : A.PosDef) (t : ℝ)
 
 theorem spdDuhamel_lap (A : Matrix n n ℝ) (hA : A.PosDef) (t : ℝ)
     (a : BoundedContinuousFunction ℝ ℝ)
-    (d2u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n)
-      (FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F)) (x : FrozenPositiveDefinite.Euc n) :
+    (d2u : BoundedContinuousFunction (Duhamel.Euc n)
+      (Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F)) (x : Duhamel.Euc n) :
     matrixLap A (spdDuhamelD2 A hA t a d2u x) =
       frozenDuhamel t a
         (coreLap (pullJet2 (spdSqrtEquiv A hA) d2u))
         ((spdSqrtEquiv A hA).symm x) := by
   let L := spdSqrtEquiv A hA
   let d2p := pullJet2 L d2u
-  let B : FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F :=
+  let B : Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F :=
     frozenDuhamel t a d2p (L.symm x)
   have hfactor :
       factorLap L (pushHess L.symm B) = lapEval B :=
     factorLap_pull (F := F) (n := n) L B
   have hlap :
       lapEval B = frozenDuhamel t a (coreLap d2p) (L.symm x) := by
-    exact frozenDuhamel_lap (V := FrozenPositiveDefinite.Euc n) (F := F) t a d2p (L.symm x)
+    exact frozenDuhamel_lap (V := Duhamel.Euc n) (F := F) t a d2p (L.symm x)
   change matrixLap A (pushHess L.symm B) =
     frozenDuhamel t a (coreLap d2p) (L.symm x)
   calc
@@ -460,28 +460,28 @@ theorem spdDuhamel_pde {t : ℝ} (ht : 0 < t)
     (A : Matrix n n ℝ) (hA : A.PosDef)
     (a da : BoundedContinuousFunction ℝ ℝ)
     (ha : ∀ q : ℝ, HasDerivAt (a : ℝ → ℝ) (da q) q)
-    (u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) F)
-    (du : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n) (FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (d2u : BoundedContinuousFunction (FrozenPositiveDefinite.Euc n)
-      (FrozenPositiveDefinite.Euc n →L[ℝ] FrozenPositiveDefinite.Euc n →L[ℝ] F))
-    (hu : ∀ x : FrozenPositiveDefinite.Euc n, HasFDerivAt (u : FrozenPositiveDefinite.Euc n → F) (du x) x)
-    (hdu : ∀ x : FrozenPositiveDefinite.Euc n,
-      HasFDerivAt (du : FrozenPositiveDefinite.Euc n → FrozenPositiveDefinite.Euc n →L[ℝ] F) (d2u x) x)
-    (x : FrozenPositiveDefinite.Euc n) :
-    HasFDerivAt (fun y : FrozenPositiveDefinite.Euc n => spdDuhamel A hA t a u y)
+    (u : BoundedContinuousFunction (Duhamel.Euc n) F)
+    (du : BoundedContinuousFunction (Duhamel.Euc n) (Duhamel.Euc n →L[ℝ] F))
+    (d2u : BoundedContinuousFunction (Duhamel.Euc n)
+      (Duhamel.Euc n →L[ℝ] Duhamel.Euc n →L[ℝ] F))
+    (hu : ∀ x : Duhamel.Euc n, HasFDerivAt (u : Duhamel.Euc n → F) (du x) x)
+    (hdu : ∀ x : Duhamel.Euc n,
+      HasFDerivAt (du : Duhamel.Euc n → Duhamel.Euc n →L[ℝ] F) (d2u x) x)
+    (x : Duhamel.Euc n) :
+    HasFDerivAt (fun y : Duhamel.Euc n => spdDuhamel A hA t a u y)
         (spdDuhamelD1 A hA t a du x) x ∧
-      HasFDerivAt (fun y : FrozenPositiveDefinite.Euc n => spdDuhamelD1 A hA t a du y)
+      HasFDerivAt (fun y : Duhamel.Euc n => spdDuhamelD1 A hA t a du y)
         (spdDuhamelD2 A hA t a d2u x) x ∧
       HasDerivAt (fun q : ℝ => spdDuhamel A hA q a u x)
         (matrixLap A (spdDuhamelD2 A hA t a d2u x) + a t • u x) t := by
   refine ⟨spdDuhamel_space A hA t a u du hu x,
     spdDuhamelD1_space A hA t a du d2u hdu x, ?_⟩
   let L := spdSqrtEquiv A hA
-  have hpull0 : ∀ z : FrozenPositiveDefinite.Euc n,
-      HasFDerivAt (linPullBoundedContinuousFunction L u : FrozenPositiveDefinite.Euc n → F) (pullJet1 L du z) z :=
+  have hpull0 : ∀ z : Duhamel.Euc n,
+      HasFDerivAt (linPullBoundedContinuousFunction L u : Duhamel.Euc n → F) (pullJet1 L du z) z :=
     fun z => linPull_fderiv L u du hu z
-  have hpull1 : ∀ z : FrozenPositiveDefinite.Euc n,
-      HasFDerivAt (pullJet1 L du : FrozenPositiveDefinite.Euc n → FrozenPositiveDefinite.Euc n →L[ℝ] F)
+  have hpull1 : ∀ z : Duhamel.Euc n,
+      HasFDerivAt (pullJet1 L du : Duhamel.Euc n → Duhamel.Euc n →L[ℝ] F)
         (pullJet2 L d2u z) z :=
     fun z => pullJet1_fderiv L du d2u hdu z
   have htime := frozenDuhamel_time ht a da ha (linPullBoundedContinuousFunction L u)

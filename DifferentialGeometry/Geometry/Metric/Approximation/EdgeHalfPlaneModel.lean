@@ -7,12 +7,12 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint
 
 universe u v
 variable {X : Type u} [mX : MetricSpace X]
 
-theorem isEdgePoint.exists_local_half_plane_model {p : X} {Δ b s S : ℝ}
+theorem exists_local_half_plane_model {p : X} {Δ b s S : ℝ}
     (h : isEdgePoint.{u, v} p Δ b s)
     (hbuffer : S + 10 * (b + s) < min b⁻¹ s⁻¹) :
     ∃ W : X → WithLp 2 (ℝ × ℝ), W p = 0 ∧
@@ -23,7 +23,7 @@ theorem isEdgePoint.exists_local_half_plane_model {p : X} {Δ b s S : ℝ}
   exact ⟨F.stripMap G, F.stripMap_basepoint (hC := hC) G,
     fun x => (F.stripMap_height (hC := hC) G x).1, (F.stripMap_estimates (hC := hC) G hbuffer).1⟩
 
-theorem isEdgePoint.exists_local_half_plane_model_rescale {p : X} {Δ b s r c : ℝ}
+theorem exists_local_half_plane_model_rescale {p : X} {Δ b s r c : ℝ}
     (hc : 0 < c)
     (h : @isEdgePoint.{u, v} X (mX.rescale c hc) p Δ b s)
     (hbuffer : c * r + 10 * (b + s) < min b⁻¹ s⁻¹) :
@@ -48,4 +48,4 @@ theorem isEdgePoint.exists_local_half_plane_model_rescale {p : X} {Δ b s r c : 
     rw [hid, abs_div, abs_of_pos hc]
     exact div_le_div_of_nonneg_right hh hc.le
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint

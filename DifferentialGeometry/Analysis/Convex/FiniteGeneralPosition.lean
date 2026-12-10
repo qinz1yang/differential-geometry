@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Analysis.Convex
 
 open Set Metric _root_.Topology
 
@@ -128,7 +128,7 @@ theorem exists_generalPosition {N : ℕ} (v : Fin N → EuclideanSpace ℝ (Fin 
     (fun _ _ => hε)
   exact ⟨w, fun i => hw i (Finset.mem_univ i), fun s hs => hgp s (Finset.subset_univ s) hs⟩
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Analysis.Convex
 
 
 namespace DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition

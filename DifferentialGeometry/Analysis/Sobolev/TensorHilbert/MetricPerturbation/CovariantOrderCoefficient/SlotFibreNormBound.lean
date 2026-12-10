@@ -42,32 +42,21 @@ import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
-    riemannianFiberNormSq)
-open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-  (metricCauchySchwarzBound ccTensorBilinSymm)
+open DifferentialGeometry.Geometry.Metric.Perturbation (metricCauchySchwarzBound)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev (ccTensorBilinSymm)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -76,7 +65,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -119,10 +108,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 lemma termCurryCLM_smul (s : ℕ) (x : M) (c : ℝ)
     (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x))
     (D : Tensor0SSpace (s + 1) I x) :
-    DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term (c • D) =
-      c • DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term (c • D) =
+      c • DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D := by
   apply ContinuousLinearMap.ext; intro v0
-  simp only [smul_apply, DifferentialGeometry.TensorMetric.slotInsertBilinearCurryCLM_apply, map_smul]
+  simp only [smul_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCurryCLM_apply, map_smul]
 
 def bilinearSlotInsertCLM (s : ℕ) (x : M)
     (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -130,9 +119,9 @@ def bilinearSlotInsertCLM (s : ℕ) (x : M)
   haveI : FiniteDimensional ℝ (Tensor0SSpace (s + 1) I x) := inferInstance
   LinearMap.toContinuousLinearMap
     { toFun := fun D => (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm
-        (DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D)
       map_add' := fun D D' => by
-        rw [DifferentialGeometry.TensorMetric.slotInsertBilinearCurryCLM_add, curry_symm_add]
+        rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCurryCLM_add, curry_symm_add]
       map_smul' := fun c D => by
         rw [termCurryCLM_smul, curry_symm_smul]; rfl }
 
@@ -148,7 +137,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     (D : Tensor0SSpace (s + 1) I x) :
     bilinearSlotInsertCLM (I := I) (M := M) s x Term D =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm
-        (DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D) := rfl
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -157,13 +146,13 @@ lemma termSlotFib_apply_eval (s : ℕ) (x : M)
     (D : Tensor0SSpace (s + 1) I x) (v : Fin (s + 1 + 1) → TangentSpace I x) :
     Tensor0SSpace.eval (bilinearSlotInsertCLM (I := I) (M := M) s x Term D) v =
       Tensor0SSpace.eval
-        (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Term (v 0)) D) (Matrix.vecTail v) := by
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Term (v 0)) D) (Matrix.vecTail v) := by
   rw [termSlotFib_apply]
   have hkey := tensor0S_curry_apply_eval (I := I) (M := M) (n := s + 1)
     (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm
-      (DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D)) (v0 := v 0)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D)) (v0 := v 0)
         (vs := Matrix.vecTail v)
-  rw [ContinuousLinearEquiv.apply_symm_apply, DifferentialGeometry.TensorMetric.slotInsertBilinearCurryCLM_apply] at hkey
+  rw [ContinuousLinearEquiv.apply_symm_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCurryCLM_apply] at hkey
   conv_lhs => rw [show v = Fin.cons (v 0) (Matrix.vecTail v) from (Fin.cons_self_tail v).symm]
   exact hkey.symm
 
@@ -316,9 +305,9 @@ theorem riemannianFiberNormSq_bilinearSlotInsertCLM_le
   change riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
       (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
         TensorRSSpace.ofCLM
-          (DifferentialGeometry.TensorMetric.slotInsertBilinearCLM (I := I) (M := M) s x Term)) ≤
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCLM (I := I) (M := M) s x Term)) ≤
     (Module.finrank ℝ E : ℝ) ^ (s + 1 + 1) * B
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_slotInsertBilinear_eq
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_slotInsertBilinear_eq
     (I := I) (M := M) g₀ x s Term e bse hnE hbse horth hpars]
   have hterm : ∀ p : Fin n × Fin n,
       g₀.inner x (Term (e p.1) (e p.2)) (Term (e p.1) (e p.2)) ≤ B := by
@@ -354,7 +343,7 @@ private lemma riemannianFiberNormSq_termSlotFib_eq_sum_normSq_frame
       (n : ℝ) ^ s * ∑ p : Fin n × Fin n,
         g₀.inner x (Term (e p.1) (e p.2)) (Term (e p.1) (e p.2)) := by
   classical
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
     (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
       TensorRSSpace.ofCLM (bilinearSlotInsertCLM (I := I) (M := M) s x Term)) e bse hn hbse horth]
   rw [Finset.sum_comm]
@@ -418,15 +407,15 @@ theorem riemannianFiberNormSq_termSlotFib_spectator_eq
   change riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
       (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
         TensorRSSpace.ofCLM
-          (DifferentialGeometry.TensorMetric.slotInsertBilinearCLM (I := I) (M := M) s x Term)) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCLM (I := I) (M := M) s x Term)) =
     (Module.finrank ℝ E : ℝ) ^ s *
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + 1) x
         (show TensorRSSpace 1 (1 + 1) I x from
           TensorRSSpace.ofCLM
-            (DifferentialGeometry.TensorMetric.slotInsertBilinearCLM (I := I) (M := M) 0 x Term))
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_slotInsertBilinear_eq
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.slotInsertBilinearCLM (I := I) (M := M) 0 x Term))
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_slotInsertBilinear_eq
         (I := I) (M := M) g₀ x s Term e bse hnE hbse horth hpars,
-      DifferentialGeometry.TensorMetric.riemannianFiberNormSq_slotInsertBilinear_eq
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_slotInsertBilinear_eq
         (I := I) (M := M) g₀ x 0 Term e bse hnE hbse horth hpars]
   have hnR : (n : ℝ) = (Module.finrank ℝ E : ℝ) := by exact_mod_cast hnE
   rw [hnR, pow_zero, one_mul]
@@ -451,7 +440,7 @@ theorem termSlotFib_contMDiff (s : ℕ)
     (φ := fun x : M => (show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
       bilinearSlotInsertCLM (I := I) (M := M) s x (Term x)))
   intro D
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
     (s + 1 + 1)
   have hsec : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1 + 1) ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel (s + 1 + 1) ℝ E)
@@ -474,7 +463,7 @@ theorem termSlotFib_contMDiff (s : ℕ)
         (fun x : M => Tensor0SSpace.eval (D x)
           (Function.update (fun i : Fin (s + 1) => Y (σ (Fin.succ i)) x) 0
             (Term x (Y (σ 0) x) (Y (σ 1) x)))) x₀ := by
-      refine TensorMultilinear.contMDiffAt_section_apply (n := s + 1) (x₀ := x₀)
+      refine Multilinear.Bundle.contMDiffAt_section_apply (n := s + 1) (x₀ := x₀)
         (fun x : M => D x) (D.contMDiff x₀)
         (fun i : Fin (s + 1) => fun x : M =>
           Function.update (fun j : Fin (s + 1) => Y (σ (Fin.succ j)) x) 0

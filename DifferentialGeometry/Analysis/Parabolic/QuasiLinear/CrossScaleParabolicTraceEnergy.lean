@@ -7,8 +7,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -27,10 +25,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private local instance : MeasurableSpace E := borel E
@@ -49,13 +44,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem perMode_energyIdentity
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
-    tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i 0) ^ 2 +
+    Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 =
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i 0) ^ 2 +
         ∫ τ in (0 : ℝ)..t,
-          2 * (tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+          2 * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
             ((u.coeffFun i τ) * (u.lowRegularity.deriv τ).coeff i)) := by
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, le_trans ht.1 ht.2⟩
-  set w := tensorSobolevWeight (I := I) (M := M) i (a + 1) with hw_def
+  set w := Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) with hw_def
   rw [u.coeffFun_sq_eq i h0 ht, mul_add]
   congr 1
   rw [← intervalIntegral.integral_const_mul]
@@ -70,13 +65,13 @@ private lemma countable_eigenIdx :
 
 def energyIntegrand
     (i : TensorEigenIdx (I := I) (M := M) g r s) (τ : ℝ) : ℝ :=
-  2 * (tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+  2 * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
     ((u.coeffFun i τ) * (u.lowRegularity.deriv τ).coeff i))
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tsum_energyIntegrand_eq (τ : ℝ) :
     ∑' i, u.energyIntegrand i τ =
-      2 * ∑' i, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+      2 * ∑' i, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
         ((u.coeffFun i τ) * (u.lowRegularity.deriv τ).coeff i) := by
   unfold energyIntegrand
   rw [← tsum_mul_left]
@@ -88,39 +83,39 @@ lemma ae_finset_abs_energyIntegrand_le :
       ∑ i ∈ S, |u.energyIntegrand i τ| ≤ 2 * (‖u.highRegularity τ‖ * ‖u.lowRegularity.deriv τ‖) := by
   filter_upwards [u.ae_coeffFun_eq_highRegularity_coeff] with τ hτ S
   set f : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (a + 2)) * |u.coeffFun i τ|
+    fun i => Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2)) * |u.coeffFun i τ|
       with hf_def
   set d : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i a) * |(u.lowRegularity.deriv τ).coeff i|
+    fun i => Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a) * |(u.lowRegularity.deriv τ).coeff i|
       with hd_def
   have hsummand : ∀ i, |u.energyIntegrand i τ| = 2 * (f i * d i) := by
     intro i
     unfold energyIntegrand
     rw [hf_def, hd_def, abs_mul, abs_mul,
       show |(2 : ℝ)| = 2 from by norm_num,
-      abs_of_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1)),
-      tensorSobolevWeight_mid_eq_sqrt_mul_sqrt (I := I) (M := M) i a, abs_mul]
+      abs_of_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1)),
+      Tensor.SobolevScale.Pairing.tensorSobolevWeight_mid_eq_sqrt_mul_sqrt (I := I) (M := M) i a, abs_mul]
     ring
   rw [Finset.sum_congr rfl (fun i _ => hsummand i), ← Finset.mul_sum]
   have hCS : (∑ i ∈ S, f i * d i) ^ 2 ≤ (∑ i ∈ S, (f i) ^ 2) * ∑ i ∈ S, (d i) ^ 2 :=
     Finset.sum_mul_sq_le_sq_mul_sq S f d
   have hfsq : ∑ i ∈ S, (f i) ^ 2 ≤ ‖u.highRegularity τ‖ ^ 2 := by
     have heq : ∑ i ∈ S, (f i) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) * ((u.highRegularity τ).coeff i) ^ 2 := by
+        ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) * ((u.highRegularity τ).coeff i) ^ 2 := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hf_def, mul_pow, Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)),
+      rw [hf_def, mul_pow, Real.sq_sqrt (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)),
         sq_abs, hτ i]
-    rw [heq, TensorHs.norm_sq_eq_tsum]
+    rw [heq, Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
     refine Summable.sum_le_tsum S (fun i _ => ?_) (u.highRegularity τ).weighted_summable
-    exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)) (sq_nonneg _)
+    exact mul_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)) (sq_nonneg _)
   have hdsq : ∑ i ∈ S, (d i) ^ 2 ≤ ‖u.lowRegularity.deriv τ‖ ^ 2 := by
     have heq : ∑ i ∈ S, (d i) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i a * ((u.lowRegularity.deriv τ).coeff i) ^ 2 := by
+        ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * ((u.lowRegularity.deriv τ).coeff i) ^ 2 := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hd_def, mul_pow, Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i a), sq_abs]
-    rw [heq, TensorHs.norm_sq_eq_tsum]
+      rw [hd_def, mul_pow, Real.sq_sqrt (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a), sq_abs]
+    rw [heq, Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
     refine Summable.sum_le_tsum S (fun i _ => ?_) (u.lowRegularity.deriv τ).weighted_summable
-    exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i a) (sq_nonneg _)
+    exact mul_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a) (sq_nonneg _)
   have hsumfd_nonneg : 0 ≤ ∑ i ∈ S, f i * d i :=
     Finset.sum_nonneg (fun i _ => mul_nonneg
       (mul_nonneg (Real.sqrt_nonneg _) (abs_nonneg _))
@@ -154,7 +149,7 @@ lemma integrableOn_energyIntegrand
     MeasureTheory.IntegrableOn.continuousOn_mul_of_subset hcoeff_cont hderiv_int
       isCompact_Icc measurableSet_Ioc hsubIcc
   have heq : (u.energyIntegrand i) = fun τ =>
-      (2 * tensorSobolevWeight (I := I) (M := M) i (a + 1)) *
+      (2 * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1)) *
         ((u.coeffFun i τ) * (u.lowRegularity.deriv τ).coeff i) := by
     funext τ; unfold energyIntegrand; ring
   rw [heq]
@@ -242,13 +237,13 @@ theorem energyIdentity (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
   have hnorm_t := u.normSq_repr hT ht
   have hnorm_0 := u.normSq_repr hT h0
   have hsum_initial : Summable
-      (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i 0) ^ 2) :=
+      (fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i 0) ^ 2) :=
     u.summable_coeffFun_sq hT h0
   have hsum_int := u.summable_intervalIntegral_energyIntegrand ht
   rw [hnorm_t]
-  have hpermode : (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+  have hpermode : (fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
       (u.coeffFun i t) ^ 2) =
-      (fun i => (tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i 0) ^ 2) +
+      (fun i => (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i 0) ^ 2) +
         ∫ s in (0 : ℝ)..t, u.energyIntegrand i s) := by
     funext i
     rw [u.perMode_energyIdentity i ht]

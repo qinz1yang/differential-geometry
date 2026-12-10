@@ -16,12 +16,12 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Splitting DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -138,4 +138,4 @@ theorem surfaceFactor_smoothCarrier_oriented {N W : Type u} [MetricSpace N] [Cha
   let O2 : ManifoldOrientation (𝓡 2) S 2 := DifferentialGeometry.ManifoldOrientation.cast (by simp) O
   exact ⟨S, mS, cS, iS, hc, hconn, ⟨O2⟩, φ, hφ, hφs, κ, hκ, hsecS, hor ⟨O2⟩⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

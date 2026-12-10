@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
 
 theorem leviCivita_variation_pair_eq_neg_ricci_cov_deriv
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M) (v w z : TangentSpace I x) :
     (S.metric t).inner x (leviCivitaVariation S.metric t x w v) z =
       -totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
@@ -38,16 +38,16 @@ theorem leviCivita_variation_pair_eq_neg_ricci_cov_deriv
   have hderiv : ∀ y a b, HasDerivAt (fun s => (S.metric s).inner y a b)
       (((-2 : ℝ) • S.ricci t) y (vec2 a b)) (t : ℝ) := by
     intro y a b
-    simpa [ContMDiffSection.coe_smul, Tensor0SSpace.smul_apply,
-      SolutionFamily.ricci, SolutionFamily.ricciAt] using metricDerivAt S hS t y a b
+    simpa [ContMDiffSection.coe_smul, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using metricDerivAt S hS t y a b
   have hc := leviCivita_variation_koszul_of_metricFamilySmoothOn hS.smoothMetric
     (D.regular_isOpen.mem_nhds t.2) ((-2 : ℝ) • S.ricci t) hderiv x v w z
   rw [totalNabla0SFun_smul] at hc
-  simp only [Tensor0SSpace.smul_apply, smul_eq_mul] at hc
+  simp only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, smul_eq_mul] at hc
   linarith
 
 theorem leviCivita_hasDerivAt_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime)
     {Y : (x : M) → TangentSpace I x} {x : M}
     (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% Y) x)
@@ -57,8 +57,8 @@ theorem leviCivita_hasDerivAt_of_solution
   apply leviCivita_hasDerivAt_of_metric_deriv S.metric ((-2 : ℝ) • S.ricci t)
     (t : ℝ) ?_ ?_ hY v
   · intro y a b
-    simpa [ContMDiffSection.coe_smul, Tensor0SSpace.smul_apply,
-      SolutionFamily.ricci, SolutionFamily.ricciAt] using metricDerivAt S hS t y a b
+    simpa [ContMDiffSection.coe_smul, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using metricDerivAt S hS t y a b
   · intro X Z y
     simpa using (hS.smoothMetric.pairSmoothAt (x := y)
       (D.regular_isOpen.mem_nhds t.2) ![X, Z]).of_le
@@ -73,7 +73,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -84,11 +84,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
 
 theorem leviCivita_variation_coeff_eq_neg_ricci_cov_deriv
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {Idx : Type*} [Fintype Idx] (b : Module.Basis Idx ℝ (TangentSpace I x)) (i j k : Idx) :
     b.repr (leviCivitaVariation S.metric t x (b j) (b i)) k =
-      -∑ l, basisInvMetric (I := I) (S.metric t) x b k l *
+      -∑ l, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (S.metric t) x b k l *
         (totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
             (Fin.cons (b i) (vec2 (b j) (b l))) +
           totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
@@ -96,22 +96,22 @@ theorem leviCivita_variation_coeff_eq_neg_ricci_cov_deriv
           totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
             (Fin.cons (b l) (vec2 (b i) (b j)))) := by
   classical
-  rw [basis_repr_eq_sum_inv_inner (S.metric t) x b _
-    (basisInvMetric_isInverse (S.metric t) x b), ← Finset.sum_neg_distrib]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (S.metric t) x b _
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (S.metric t) x b), ← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro l _
   rw [leviCivita_variation_pair_eq_neg_ricci_cov_deriv S hS t x]
   ring
 
 theorem leviCivita_coeff_hasDerivAt_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {Idx : Type*} [Fintype Idx] (b : Module.Basis Idx ℝ (TangentSpace I x))
     (Y : Idx → (x : M) → TangentSpace I x)
     (hY : ∀ j, MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (Y j)) x)
     (hYx : ∀ j, Y j x = b j) (i j k : Idx) :
     HasDerivAt (fun s => b.repr ((leviCivitaConnection (S.metric s)) (Y j) x (b i)) k)
-      (-∑ l, basisInvMetric (I := I) (S.metric t) x b k l *
+      (-∑ l, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (S.metric t) x b k l *
         (totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
             (Fin.cons (b i) (vec2 (b j) (b l))) +
           totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x

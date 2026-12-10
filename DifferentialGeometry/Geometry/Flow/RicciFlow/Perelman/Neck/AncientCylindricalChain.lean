@@ -67,9 +67,9 @@ noncomputable section
 open Set Topology Manifold
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck
 
-open DifferentialGeometry DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.SphereSeparation DifferentialGeometry.Topology.Ehresmann
 
 theorem sphereAnnulusWithBoundaryMatching_of_ancient_cylindrical_chain
@@ -111,12 +111,12 @@ theorem sphereAnnulusWithBoundaryMatching_of_ancient_cylindrical_chain
   obtain ⟨hfinite, hmodels⟩ := exists_standard_cover_of_ancient_spatial_splitting hcomplete hsplit hCG
   let : Finite (FundamentalGroup M (ι w₀)) := hfinite (ι w₀)
   have hann := hmodels.elim
-    (fun ⟨p, hp, hs, hl⟩ => exists_annulus_of_cylindrical_chain_of_euclidean_cover hSch p hp hs hl
+    (fun ⟨p, hp, hs, hl⟩ => Neck.exists_annulus_of_cylindrical_chain_of_euclidean_cover hSch p hp hs hl
       ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover)
     (fun h => h.elim
-      (fun ⟨p, hp, hs, hl⟩ => exists_annulus_of_cylindrical_chain_of_spherical_cover hSch p hp hs hl
+      (fun ⟨p, hp, hs, hl⟩ => Neck.exists_annulus_of_cylindrical_chain_of_spherical_cover hSch p hp hs hl
         ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover)
-      (fun ⟨U, p, hp, hs, hl⟩ => exists_annulus_of_cylindrical_chain_of_euclidean_open_cover hSch U p hp hs hl
+      (fun ⟨U, p, hp, hs, hl⟩ => Neck.exists_annulus_of_cylindrical_chain_of_euclidean_open_cover hSch U p hp hs hl
         ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover))
   refine ⟨sphereAnnulusWithBoundaryMatching_of_product hann.some
     ι hι hemb hinj hdim e₀ e₁ he₀ he₁ hbdy, ?_⟩
@@ -124,4 +124,4 @@ theorem sphereAnnulusWithBoundaryMatching_of_ancient_cylindrical_chain
   obtain ⟨q, rfl⟩ := hy
   exact hcover (mem_range_self (Ψ q))
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck

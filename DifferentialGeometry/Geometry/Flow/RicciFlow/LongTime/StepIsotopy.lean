@@ -7,9 +7,8 @@ public import DifferentialGeometry.Geometry.Exponential.TransferField
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
@@ -76,7 +75,7 @@ theorem step_isotopy (H : FiniteVolumeHyperbolicModel.{u})
     · exact hBD' (hCB (hmapC μ p hpC))
     · rw [hsupp μ p hpC]; exact hBD' hp
   have hjets' : ∀ t ∈ Icc (0 : ℝ) 1, CkCloseInAtlas A univ (k + 1) ε₀ (W t) :=
-    fun t ht => DifferentialGeometry.Geometry.Riemannian.Exponential.ckCloseInAtlas_of_eq_id_off A hD2 hε₀ (hWid t ht) (hjets t ht) univ
+    fun t ht => DifferentialGeometry.Geometry.Exponential.ckCloseInAtlas_of_eq_id_off A hD2 hε₀ (hWid t ht) (hjets t ht) univ
   have hW' : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ (univ : Set H.Carrier), Ψ 0 t x = W t x :=
     fun t ht x _ => hW t ht x
   refine ⟨hE, fun μ => ⟨hE.comp (contMDiff_const.prodMk contMDiff_id), hbij μ⟩, h0,

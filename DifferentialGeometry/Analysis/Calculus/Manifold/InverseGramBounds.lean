@@ -157,8 +157,6 @@ end Matrix
 
 end QuadraticFormBounds
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -166,16 +164,13 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Metric Function
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Calculus.Manifold
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -185,10 +180,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private lemma chartGramMatrix_inv_dotProduct_mulVec
     (g : SmoothRiemannianMetric I M) (α b : M)
     (ξ : Fin (Module.finrank ℝ E) → ℝ) :
-    ξ ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ *ᵥ ξ =
+    ξ ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ *ᵥ ξ =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j *
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j *
             ξ i * ξ j := by
   classical
   simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
@@ -219,7 +214,7 @@ theorem exists_chartInvGramMatrix_quadForm_lower_bound_on_compact
     intro b hb
     change (chartInvGramMatrix (I := I) g α b).PosDef
     unfold chartInvGramMatrix
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g α
       (hKα_sub_baseSet hb)).inv
   obtain ⟨c, hc, hbound⟩ :=
     DifferentialGeometry.Analysis.Schauder.exists_uniform_matrix_quadratic_lower_bound
@@ -288,25 +283,25 @@ theorem chartInvGram_quad_le
         ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j) := by
   classical
-  have hG : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).PosDef :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hb
-  have hH : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) h α b).PosDef :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) h α hb
+  have hG : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b).PosDef :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g α hb
+  have hH : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) h α b).PosDef :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) h α hb
   have hpoint : ∀ v : Fin (Module.finrank ℝ E) → ℝ,
-      C⁻¹ * (v ⬝ᵥ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b *ᵥ v) ≤
-        v ⬝ᵥ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) h α b *ᵥ v := by
+      C⁻¹ * (v ⬝ᵥ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b *ᵥ v) ≤
+        v ⬝ᵥ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) h α b *ᵥ v := by
     intro v
     let V : TangentSpace I b :=
       ∑ i : Fin (Module.finrank ℝ E),
-        v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b
-    have hg := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec
+        v i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b
+    have hg := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec
       (I := I) g α b v
-    have hh := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec
+    have hh := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec
       (I := I) h α b v
-    have hg' : v ⬝ᵥ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b *ᵥ v =
+    have hg' : v ⬝ᵥ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b *ᵥ v =
         ((g.inner b) V) V := by
       simpa only [Pi.star_apply, star_trivial] using hg
-    have hh' : v ⬝ᵥ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) h α b *ᵥ v =
+    have hh' : v ⬝ᵥ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) h α b *ᵥ v =
         ((h.inner b) V) V := by
       simpa only [Pi.star_apply, star_trivial] using hh
     have hv := (hequiv V).1
@@ -329,7 +324,7 @@ theorem chartInvGram_ent_le
   classical
   have hpos : (chartInvGramMatrix (I := I) g α b).PosSemidef := by
     unfold chartInvGramMatrix
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hb).inv.posSemidef
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g α hb).inv.posSemidef
   exact Matrix.abs_entry_le_of_posSemidef_quadraticForm_le hpos hquad i j
 
 theorem chartInvGram_uniform_ub
@@ -395,22 +390,22 @@ theorem chartInvGram_uniform_lb
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     hKα_sub_baseSet hb
   let G : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k) α b
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gSeq k) α b
   let H : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase α b
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gBase α b
   have hGpos : G.PosDef :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) (gSeq k) α hb_base
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) (gSeq k) α hb_base
   have hHpos : H.PosDef :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) gBase α hb_base
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) gBase α hb_base
   have hpoint : ∀ v : Fin (Module.finrank ℝ E) → ℝ,
       Λ⁻¹ * (v ⬝ᵥ G *ᵥ v) ≤ v ⬝ᵥ H *ᵥ v := by
     intro v
     let V : TangentSpace I b :=
       ∑ i : Fin (Module.finrank ℝ E),
-        v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b
-    have hg := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec
+        v i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b
+    have hg := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec
       (I := I) (gSeq k) α b v
-    have hh := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec
+    have hh := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec
       (I := I) gBase α b v
     have hg' : v ⬝ᵥ G *ᵥ v = (((gSeq k).inner b) V) V := by
       simpa only [G, Pi.star_apply, star_trivial] using hg
@@ -448,7 +443,7 @@ theorem chartInvGram_uniform_lb
         mul_le_mul_of_nonneg_left hcore_sum (inv_nonneg.mpr hΛpos.le)
     _ = ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k) α b)⁻¹ i j *
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gSeq k) α b)⁻¹ i j *
               ξ i * ξ j := by
         rw [← mul_assoc, inv_mul_cancel₀ hΛpos.ne', one_mul]
 
@@ -462,7 +457,7 @@ theorem chartInvGram_pou_lb
     ∃ c : ℝ, 0 < c ∧
       ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ b ∈ tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
             c * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
               ∑ i : Fin (Module.finrank ℝ E),
@@ -471,7 +466,7 @@ theorem chartInvGram_pou_lb
   classical
   have hper : ∀ α : M, ∃ c : ℝ, 0 < c ∧
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
           c * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
             ∑ i : Fin (Module.finrank ℝ E),
@@ -479,16 +474,16 @@ theorem chartInvGram_pou_lb
                 chartInvGramMatrix (I := I) (gSeq k) α b i j * ξ i * ξ j := by
     intro α
     exact chartInvGram_uniform_lb (I := I) (M := M) gBase gSeq α
-      (pouTsupport_isCompact (I := I) (M := M) α)
-      (pouTsupport_subset_baseSet (I := I) (M := M) α) Λ hΛ
+      (Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+      (Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α) Λ hΛ
       (fun k b _hb v => hequiv k b v)
   choose cα hcα hbound using hper
   by_cases hM : Nonempty M
   · let : Nonempty M := hM
     let b₀ : M := Classical.arbitrary M
     obtain ⟨α₀, hα₀_pos⟩ :
-        ∃ α : M, 0 < (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b₀ :=
-      (chartAtlasPOU I M).exists_pos_of_mem (Set.mem_univ b₀)
+        ∃ α : M, 0 < (Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b₀ :=
+      (Integration.Measure.Riemannian.chartAtlasPOU I M).exists_pos_of_mem (Set.mem_univ b₀)
     have hα₀_mem : α₀ ∈ chartAtlasPOUFinset (I := I) (M := M) := by
       rw [chartAtlasPOU_finset_mem]
       exact ⟨b₀, ne_of_gt hα₀_pos⟩
@@ -530,7 +525,7 @@ theorem chartInvGram_pou_ub
     ∃ C : ℝ, 0 < C ∧
       ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ b ∈ tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
             (∑ i : Fin (Module.finrank ℝ E),
                 ∑ j : Fin (Module.finrank ℝ E),
@@ -539,7 +534,7 @@ theorem chartInvGram_pou_ub
   classical
   have hper : ∀ α : M, ∃ C : ℝ, 0 < C ∧
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
           (∑ i : Fin (Module.finrank ℝ E),
               ∑ j : Fin (Module.finrank ℝ E),
@@ -547,8 +542,8 @@ theorem chartInvGram_pou_ub
             C * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) := by
     intro α
     exact chartInvGram_uniform_ub (I := I) (M := M) gBase gSeq α
-      (pouTsupport_isCompact (I := I) (M := M) α)
-      (pouTsupport_subset_baseSet (I := I) (M := M) α) Λ hΛ
+      (Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+      (Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α) Λ hΛ
       (fun k b _hb v => hequiv k b v)
   choose Cα hCα hbound using hper
   let C : ℝ := 1 + ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), Cα α
@@ -579,7 +574,7 @@ theorem chartInvGram_pou_bnd
     ∃ C : ℝ, 0 < C ∧
       ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ b ∈ tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ i j : Fin (Module.finrank ℝ E),
             |chartInvGramMatrix (I := I) (gSeq k) α b i j| ≤ C := by
   obtain ⟨C, hC, hupper⟩ :=
@@ -587,7 +582,7 @@ theorem chartInvGram_pou_bnd
   refine ⟨C, hC, ?_⟩
   intro α hα k b hb i j
   exact chartInvGram_ent_le (I := I) (gSeq k) α
-    (pouTsupport_subset_baseSet (I := I) (M := M) α hb)
+    (Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb)
     (hupper α hα k b hb) i j
 
 theorem chartInvGram_pou_eqv
@@ -600,7 +595,7 @@ theorem chartInvGram_pou_eqv
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
       ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ b ∈ tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
             c * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
                 ∑ i : Fin (Module.finrank ℝ E),
@@ -622,7 +617,7 @@ theorem exists_chartInvGramMatrix_quadForm_lower_bound_on_pouTsupport
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (g : SmoothRiemannianMetric I M) (α : M) :
     ∃ c : ℝ, 0 < c ∧
       ∀ b : M, b ∈ tsupport
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) →
         ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
           c * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
@@ -631,12 +626,12 @@ theorem exists_chartInvGramMatrix_quadForm_lower_bound_on_pouTsupport
                 chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j :=
   exists_chartInvGramMatrix_quadForm_lower_bound_on_compact
     (I := I) (M := M) g α
-    (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_subset_baseSet (I := I) (M := M) α)
+    (Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+    (Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Calculus.Manifold
 
 end

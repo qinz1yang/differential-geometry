@@ -12,12 +12,11 @@ open scoped ContDiff
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  [T2Space M] {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I]
+  [T2Space M] {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
   [IsManifold I ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in

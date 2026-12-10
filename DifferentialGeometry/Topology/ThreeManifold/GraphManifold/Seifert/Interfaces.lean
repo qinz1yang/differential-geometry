@@ -13,11 +13,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure BlockedPresentation (W : CompactCarrier.{u}) where
   base : TorusPresentation.{u} W
-  data : Fin base.components.count → SeifertData
+  data : Fin base.components.count → Seifert.Data.SeifertData
   block : (i : Fin base.components.count) →
     SeifertBlock (componentCarrier base.cutCarrier base.components i) (data i)
   port : (i : Fin base.components.count) →
@@ -140,17 +140,17 @@ theorem isGood_ofT2Intervals (G : TorusPresentation.{u} W)
 end BlockedPresentation
 
 def ClosedTriangleBlock (Q : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
-  ∃ d : SeifertData, d.ports = 0 ∧ d.cones.length = 3 ∧
-    Nonempty (SeifertBlock (NoCuts.carrier Q) d)
+  ∃ d : Seifert.Data.SeifertData, d.ports = 0 ∧ d.cones.length = 3 ∧
+    Nonempty (SeifertBlock (Geometrization.carrier Q) d)
 
 def GoodBlockUnion (Q : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
-  ∃ B : BlockedPresentation (NoCuts.carrier Q), B.IsGood
+  ∃ B : BlockedPresentation (Geometrization.carrier Q), B.IsGood
 
 def SeifertFactor (Q : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
   isStandardFactor Q ∨ ClosedTriangleBlock Q ∨ GoodBlockUnion Q
 
 def SeifertRefinement : Prop :=
-  ∀ (P : ConnectedClosedOrientedManifold.{u} 3), RawGraphPresentation (NoCuts.carrier P) →
+  ∀ (P : ConnectedClosedOrientedManifold.{u} 3), Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier P) →
     ∃ L : List (ConnectedClosedOrientedManifold.{u} 3), (∀ Q ∈ L, SeifertFactor Q) ∧
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (finiteConnectedSum L).toClosedOrientedManifold P.toClosedOrientedManifold)
@@ -168,4 +168,4 @@ def annulusCircleBlockedPresentation : BlockedPresentation annulusCircleCarrier.
     obtain rfl : i = ⟨0, Nat.one_pos⟩ := Fin.ext (Nat.lt_one_iff.mp i.isLt)
     exact annulusCirclePiece
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

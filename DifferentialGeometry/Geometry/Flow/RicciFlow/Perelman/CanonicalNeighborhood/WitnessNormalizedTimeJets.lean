@@ -36,16 +36,12 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section ChainRule
@@ -93,7 +89,7 @@ theorem hasDerivWithinAt_rescaledTensorTimeTower
 
 theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_uniform_rescaled_pullback_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (Phi : PartialDiffeomorph I I N M ∞)
@@ -113,7 +109,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exi
   refine ⟨A, ?_, ?_⟩
   · intro t Q hQ s y hy v
     simp only [rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
-      Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hzero _ y hy v,
+      Pi.smul_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul, hzero _ y hy v,
       rescaledMetric, scaleMetric_inner]
     ring
   · intro t Q J hmap q s hs y
@@ -124,7 +120,7 @@ end Fields
 section Comparison
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -133,6 +129,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 end Comparison
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

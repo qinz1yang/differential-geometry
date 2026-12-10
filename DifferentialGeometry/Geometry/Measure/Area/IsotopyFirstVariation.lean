@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -30,7 +30,7 @@ private theorem hasDerivAt_pullback_gramCoefficient
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     {z : ℂ} (hz : z ∈ s) (v w : ℂ) :
-    HasDerivAt (fun t => (Diffeomorph.pullbackMetric g (Φ t)).inner (U z)
+    HasDerivAt (fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).inner (U z)
         (diskMapPartial U z v) (diskMapPartial U z w))
       (g.inner (U z) (sourceSectionCovariantDerivative g U (fun q => X (U q)) z v)
           (diskMapPartial U z w) +
@@ -105,10 +105,10 @@ private theorem hasDerivAt_pullback_gramCoefficient
     rfl
   apply hd.congr_of_eventuallyEq
   exact Eventually.of_forall (fun t => by
-    change (Diffeomorph.pullbackMetric g (Φ t)).inner (U z)
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).inner (U z)
       (diskMapPartial U z v) (diskMapPartial U z w) =
       g.inner (F (t, z)) (P (0, v) (t, z)) (P (0, w) (t, z))
-    rw [Diffeomorph.pullbackMetric_inner, hPcomp, hPcomp])
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hPcomp, hPcomp])
 
 theorem diskMapGramMetricVariationDensity_pullback_eq_tangentTrace
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -125,7 +125,7 @@ theorem diskMapGramMetricVariationDensity_pullback_eq_tangentTrace
     let v := diskMapPartial (E := E) U z 1
     let w := diskMapPartial (E := E) U z Complex.I
     let D := fun a => sourceSectionCovariantDerivative g U (fun q => X (U q)) z a
-    diskMapGramMetricVariationDensity (fun t => Diffeomorph.pullbackMetric g (Φ t)) 0 U z =
+    diskMapGramMetricVariationDensity (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) 0 U z =
       (g.inner (U z) w w * g.inner (U z) (D 1) v +
         g.inner (U z) v v * g.inner (U z) (D Complex.I) w -
         g.inner (U z) v w *
@@ -137,7 +137,7 @@ theorem diskMapGramMetricVariationDensity_pullback_eq_tangentTrace
     (riemannianAreaDensity_pos_of_injective_mfderiv g hi).ne'
   dsimp only [diskMapGramMetricVariationDensity]
   rw [(hcoef 1 1).deriv, (hcoef 1 Complex.I).deriv, (hcoef Complex.I Complex.I).deriv,
-    hΦ₀, Diffeomorph.pullbackMetric_refl]
+    hΦ₀, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
   rw [g.symm (U z) (diskMapPartial U z 1)
       (sourceSectionCovariantDerivative g U (fun q => X (U q)) z 1),
     g.symm (U z) (diskMapPartial U z Complex.I)

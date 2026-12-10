@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 
 noncomputable section
@@ -16,8 +15,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -36,7 +35,7 @@ theorem metricFlatModelInChart_component_center
         (coordinateFrameAt (I := I) x₀ j x₀) := by
   rw [metricFlatModelInChartComponent]
   simp only [metricFlatModelInChart]
-  rw [Tensor.Coordinates.metricFlatModelInChart_center_eq]
+  rw [Coordinates.MetricCompatibility.metricFlatModelInChart_center_eq]
   have hsrc : x₀ ∈ (chartAt H x₀).source := mem_chart_source H x₀
   have hframe (k : CoordinateIdx (𝕜 := Real) E) :
       coordinateFrameAt (I := I) x₀ k x₀ =
@@ -46,7 +45,7 @@ theorem metricFlatModelInChart_component_center
     rw [TangentBundle.symmL_trivializationAt (I := I) (𝕜 := Real) hsrc]
     rfl
   rw [hframe i, hframe j]
-  exact Tensor.Coordinates.metricFlatContinuousEquiv_apply (I := I) g x₀ _ _
+  exact Coordinates.MetricCompatibility.metricFlatContinuousEquiv_apply (I := I) g x₀ _ _
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricFlatModelInChart_component_eq_coord_component_comp_eventually_of_mem
@@ -84,7 +83,7 @@ theorem metricFlatModelInChart_component_contDiffWithinAt
     ContDiffWithinAt Real ∞
       (metricFlatModelInChartComponent (I := I) g x₀ i j)
       (Set.range I) (extChartAt I x₀ x₀) := by
-  have h := Tensor.Coordinates.metricFlatModelInChart_contDiffWithinAt (I := I) g x₀
+  have h := Coordinates.MetricCompatibility.metricFlatModelInChart_contDiffWithinAt (I := I) g x₀
   have hi :
       ContDiffWithinAt Real ∞
         (fun y : E =>
@@ -220,7 +219,7 @@ theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     leviCivitaChristoffelModelRHS (I := I) g x₀ i j k (extChartAt I x₀ x₀) =
-      christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+      Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x₀ i j k := by
   classical
@@ -302,7 +301,7 @@ theorem metricFlatModelInChart_component_of_mem
     exact hsymm
   unfold metricFlatModelInChartComponent
   simp only [metricFlatModelInChart]
-  rw [Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx]
+  rw [Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hx]
   rw [hi, hj]
 
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -339,7 +338,7 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
             simpa [A, metricFlatModelInChart] using
-              Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx v w
+              Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hx v w
       _ =
           localMetricFlatBasis (I := I)
             (trivializationAt E (TangentSpace I : M -> Type _) x₀)
@@ -361,7 +360,7 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
             simpa [A, metricFlatModelInChart] using
-              Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx v w
+              Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hx v w
       _ =
           g.inner x
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w)
@@ -370,7 +369,7 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
       _ = A w v := by
             symm
             simpa [A, metricFlatModelInChart] using
-              Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx w v
+              Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hx w v
   have hcomp (i j : CoordinateIdx (𝕜 := Real) E) :
       A ((Module.finBasis Real E) i) ((Module.finBasis Real E) j) =
         g.inner x ((coordinateFrameAtBasis (I := I) x₀ hx) i)
@@ -478,10 +477,10 @@ private theorem fderivWithin_writtenInExtChartAt_eq_directionalDeriv_of_mem
     (I := I) (f := f) (x := x₀) (p := x) hchart hf
       ((Module.finBasis Real E) a)
   have hfield :
-      TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀
+      TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀
           ((Module.finBasis Real E) a) x =
         coordinateFrameAt (I := I) x₀ a x := by
-    rw [TensorLieDeriv.tangentConstInChart_apply]
+    rw [TensorNabla.tangentConstInChart_apply]
     rw [coordinateFrameAt_apply_of_mem (I := I) hx a]
     rw [TangentBundle.symmL_trivializationAt (I := I) (𝕜 := Real)
       (x₀ := x₀) (x := x) hchart]
@@ -555,7 +554,7 @@ theorem leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
     (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     leviCivitaChristoffelModelRHS (I := I) g x₀ i j k (extChartAt I x₀ x) =
-      christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+      Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k := by
   classical
@@ -698,7 +697,7 @@ theorem metricFlatModelInChart_isInvertible_of_mem
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p w) := by
             simpa only [metricFlatModelInChart] using
-              Tensor.Coordinates.flatChart_apply (I := I) g x₀ hp_coord v w
+              Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hp_coord v w
       _ =
           localMetricFlatBasis (I := I)
             (trivializationAt E (TangentSpace I : M -> Type _) x₀)

@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.MinimizingDomain
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -47,4 +47,4 @@ theorem measure_minimizingDomain_sdiff_extendibleMinimizingDomain
   rintro v ⟨hv, hvnot⟩
   exact ⟨hv, fun c hc hcv => hvnot ⟨c, hc, hcv⟩⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.MinimizingDomain

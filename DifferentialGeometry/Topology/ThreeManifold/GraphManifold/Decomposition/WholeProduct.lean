@@ -10,7 +10,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Collapse
 open Manifold
 open scoped Manifold ContDiff Topology
@@ -19,14 +19,14 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def boundaryToriReindex {C : CompactCarrier.{u}} {m n : ℕ} (T : BoundaryTori C n)
-    (τ : Fin m ≃ Fin n) : BoundaryTori C m where
+def boundaryToriReindex {C : CompactCarrier.{u}} {m n : ℕ} (T : Geometrization.GraphPresentation.BoundaryTori C n)
+    (τ : Fin m ≃ Fin n) : Geometrization.GraphPresentation.BoundaryTori C m where
   collar i := T.collar (τ i)
   source_eq i := T.source_eq (τ i)
   boundary_zero i := T.boundary_zero (τ i)
   disjoint _ _ hij := T.disjoint (τ.injective.ne hij)
 
-theorem boundaryToriReindex_torusMap {C : CompactCarrier.{u}} {m n : ℕ} (T : BoundaryTori C n)
+theorem boundaryToriReindex_torusMap {C : CompactCarrier.{u}} {m n : ℕ} (T : Geometrization.GraphPresentation.BoundaryTori C n)
     (τ : Fin m ≃ Fin n) (i : Fin m) : (boundaryToriReindex T τ).torusMap i = T.torusMap (τ i) :=
   rfl
 
@@ -34,7 +34,7 @@ variable {W : CompactCarrier.{u}}
 
 def productPortsTransport
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
-    BoundaryTori W 2 :=
+    Geometrization.GraphPresentation.BoundaryTori W 2 :=
   (productBoundaryTori.{u} 2 (Or.inl rfl)).transport e
 
 theorem productPortsTransport_image
@@ -45,7 +45,7 @@ theorem productPortsTransport_image
       (productBoundaryTori.{u} 2 (Or.inl rfl)).image :=
     productBoundary_eq.{u} 2 (Or.inl rfl)
   rw [h]
-  simp only [BoundaryTori.image]
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image]
   ext x
   constructor
   · intro hx
@@ -65,7 +65,7 @@ theorem exists_productPortsEquiv {g : SmoothRiemannianMetric W.model W.Carrier} 
     (fun j => isConnected_range ((productPortsTransport e).torusMap_smooth j).continuous)
     B.closed
     (fun j => (isCompact_range ((productPortsTransport e).torusMap_smooth j).continuous).isClosed)
-    B.disjoint (fun _ _ hij => BoundaryTori.pairwise_disjoint_range_torusMap _ hij)
+    B.disjoint (fun _ _ hij => Geometrization.GraphPresentation.BoundaryTori.pairwise_disjoint_range_torusMap _ hij)
     (B.covers.trans (productPortsTransport_image e).symm)
 
 def productPortsEquiv {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
@@ -77,7 +77,7 @@ def productPortsEquiv {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {
 def wholeProductPorts {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
-    BoundaryTori W B.count :=
+    Geometrization.GraphPresentation.BoundaryTori W B.count :=
   boundaryToriReindex (productPortsTransport e) (productPortsEquiv B e)
 
 theorem wholeProductPorts_range {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
@@ -215,7 +215,7 @@ def wholeProductCertificate {g : SmoothRiemannianMetric W.model W.Carrier} {K : 
     simp only [iUnion_true]
     rfl
   faceKind i := .external i
-  face_disjoint _ _ hne _ _ := BoundaryTori.pairwise_disjoint_range_torusMap _ hne
+  face_disjoint _ _ hne _ _ := Geometrization.GraphPresentation.BoundaryTori.pairwise_disjoint_range_torusMap _ hne
   face_external f i h := by
     cases h
     exact ⟨rfl, rfl⟩
@@ -329,7 +329,7 @@ theorem exists_strongCertificate_of_product_shape {g : SmoothRiemannianMetric W.
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     B.count = 2 ∧
     ∃ σ : Fin B.count ≃ Fin 2, (∀ i, B.component i = e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} (σ i)) ∧
-    ∃ E : BoundaryTori W B.count, (∀ i, range (E.torusMap i) = B.component i) ∧
+    ∃ E : Geometrization.GraphPresentation.BoundaryTori W B.count, (∀ i, range (E.torusMap i) = B.component i) ∧
     ∃ D : StrongCertificate W E,
       D.1.circ = CircleRegion.empty W ∧ D.1.vertexCount = 1 ∧
       (∀ k, ∃ P eP, D.1.vertex k = .cuspCore P eP ∧ range P.map = univ) ∧
@@ -347,7 +347,7 @@ theorem exists_certificate_of_product_strong
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier
       ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
-    ∃ E : BoundaryTori W B.count,
+    ∃ E : Geometrization.GraphPresentation.BoundaryTori W B.count,
       Nonempty {D : DecompositionCertificate W E // D.RimProduct} ∧
       (∀ i, Set.range (E.torusMap i) = B.component i) := by
   obtain ⟨-, -, -, E, hE, D, -⟩ := exists_strongCertificate_of_product_shape B e
@@ -358,7 +358,7 @@ theorem exists_certificate_of_product_shape
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier
       ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
-    B.count = 2 ∧ ∃ E : BoundaryTori W B.count, ∃ D : DecompositionCertificate W E,
+    B.count = 2 ∧ ∃ E : Geometrization.GraphPresentation.BoundaryTori W B.count, ∃ D : DecompositionCertificate W E,
       D.vertexCount = 1 ∧ (∀ k, ∃ P eP, D.vertex k = .cuspCore P eP ∧ range P.map = univ) ∧
       D.faceCount = 2 ∧ (∀ f, ∃ i, D.faceKind f = .external i) ∧
       D.handleCount = 0 ∧ D.edgeCircleCount = 0 ∧ D.torusSeamCount = 0 ∧

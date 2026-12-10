@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Manifold Matrix
 open scoped Manifold ContDiff Matrix MatrixOrder
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 section MatrixDet
 
@@ -59,9 +59,9 @@ private theorem paramGramMatrix_quad_of_map
     (c : Fin (Module.finrank ℝ E) → ℝ) :
     c ⬝ᵥ ((paramGramMatrix g u x) *ᵥ c) =
       g.inner (u x)
-        (mfderiv 𝓘(ℝ, E) I u x ((Tensor.Coordinates.chartModelBasis E).equivFun.symm c))
-        (mfderiv 𝓘(ℝ, E) I u x ((Tensor.Coordinates.chartModelBasis E).equivFun.symm c)) := by
-  let b := Tensor.Coordinates.chartModelBasis E
+        (mfderiv 𝓘(ℝ, E) I u x ((Multilinear.Coordinates.chartModelBasis E).equivFun.symm c))
+        (mfderiv 𝓘(ℝ, E) I u x ((Multilinear.Coordinates.chartModelBasis E).equivFun.symm c)) := by
+  let b := Multilinear.Coordinates.chartModelBasis E
   let D := mfderiv 𝓘(ℝ, E) I u x
   let B := (g.inner (u x)).toBilinForm.comp D.toLinearMap D.toLinearMap
   have hgram : paramGramMatrix g u x = LinearMap.BilinForm.toMatrix b B := by
@@ -91,7 +91,7 @@ theorem paramDensity_le_of_inner_mfderiv_le
         g.inner (u x) (mfderiv 𝓘(ℝ, E) I u x z) (mfderiv 𝓘(ℝ, E) I u x z)) :
     paramDensity h v x ≤ paramDensity g u x := by
   classical
-  let b := Tensor.Coordinates.chartModelBasis E
+  let b := Multilinear.Coordinates.chartModelBasis E
   have hA : (paramGramMatrix h v x).PosSemidef := by
     refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
       (paramGramMatrix_isHermitian_of_map h v x) ?_
@@ -120,4 +120,4 @@ theorem paramDensity_le_of_inner_mfderiv_le
     exact hcomp _
   exact Real.sqrt_le_sqrt (Matrix.det_le_det_of_posDef_of_dotProduct_le hA hB hAB)
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric

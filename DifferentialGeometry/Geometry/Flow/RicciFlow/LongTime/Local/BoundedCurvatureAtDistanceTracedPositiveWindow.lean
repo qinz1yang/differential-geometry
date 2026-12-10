@@ -16,8 +16,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -57,8 +57,8 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (hgradient : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      a i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      a i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v))
@@ -89,14 +89,14 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     (htime : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * time i) atTop atTop)
     {Kc lam θ : ℝ} (hlam : 0 ≤ lam) (hθ : 0 < θ) (D : ℕ → ℝ) (hD : Tendsto D atTop atTop)
@@ -108,7 +108,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
         (A i).flow.scalar (time i) z ≤ M) →
       Kc * (A i).flow.scalar (time i) (x i).val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ time i →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt ((A i).flow.scalar (time i) (x i).val) +
             ∑ k ∈ Finset.range (N + 1), δ k) < D i →
@@ -157,7 +157,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
     ⟨R, hR, hRRad, hB⟩ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
   obtain ⟨rho, hrho, hrhoRad, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial,
       hcompact, hcapture, hmetric, hfinite, hdist, hescape⟩ := hL1
-  let F := PointedRiemannianConvergenceMaps.liftTargetOpen
+  let F := Convergence.PointedRiemannianConvergenceMaps.liftTargetOpen
     (S := { obj := fun i =>
           { M := ((A (ind i)).restrictIncoming le_rfl (A (ind i)).lt le_rfl).terminalRegularOpen
             basepoint := x (ind i)
@@ -165,12 +165,12 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
               (zero_lt_one.trans_le (hQ (ind i)))
               ((A (ind i)).endpointTerminalLimitMetric
                 ((H (ind i)).stage (Fin.last (H (ind i)).eventCount))).metric } })
-    (fun i => connectedComponentOpen (I := ThreeModel) (x (ind i)))
+    (fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x (ind i)))
     (fun i => (mem_connectedComponent : x (ind i) ∈
-      connectedComponentOpen (I := ThreeModel) (x (ind i)))) F₀
+      connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x (ind i)))) F₀
   have halpha : (0 : ℝ) < 1 / 4000000 := by norm_num
   obtain ⟨g, hg, hg0, hblow, hnecks⟩ :=
-    exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
+    LongTime.Local.exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))
     (fun i => A (ind i)) Cgrad (fun i => q (ind i)) (fun i => U (ind i))
@@ -200,7 +200,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
       exact (A (ind i)).ball_subset_of_scaled_dist_lt hQi (x (ind i)) y (U (ind i))
         (by linarith only [hrho, hrhoRad]) (by positivity) hy
         (by nlinarith only [h1, hlpr', hrhoRad]) (hU (ind i)))
-  have hsec := metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window
+  have hsec := LongTime.Local.metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))
     (fun i => A (ind i)) (fun i => a (ind i)) (fun i => ha (ind i)) (fun i => x (ind i))
@@ -230,19 +230,19 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, times, hux, _, hxW, _, hQW, hlowerW, hupperW,
     hcone, Kr, hKr1, hKr⟩ := hrest
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW n : Pl.M)) atTop atTop := by
-    simpa only [metricScalarAt_restrictOpen] using hQW
+    simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hQW
   obtain ⟨m₀, hm₀⟩ := eventually_atTop.mp (hKr.and (hQW'.eventually_ge_atTop 3))
   have hlower' : ∀ᶠ n in atTop, ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8 ≤
       metricScalarAt Pl.metric (xW (n + m₀) : Pl.M) *
         dist (xW (n + m₀) : UniformSpace.Completion W) qW ^ 2 :=
     Eventually.of_forall fun n => by
-      simpa only [metricScalarAt_restrictOpen] using hlowerW (n + m₀)
+      simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hlowerW (n + m₀)
   have hupper' : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW (n + m₀) : Pl.M) *
       dist (xW (n + m₀) : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupperW
     have hB' : ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
-      simpa only [metricScalarAt_restrictOpen] using hB
+      simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hB
     exact ⟨B, (tendsto_add_atTop_nat m₀).eventually hB'⟩
   have hux' (m : ℕ) : (xW (m + m₀) : Pl.M) = g (times (m + m₀)) := hux (m + m₀)
   obtain ⟨θ₂, hθ₂, htr₂⟩ :=

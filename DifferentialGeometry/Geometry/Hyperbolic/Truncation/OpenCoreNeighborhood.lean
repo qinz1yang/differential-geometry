@@ -18,10 +18,10 @@ noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 universe u
 
@@ -41,7 +41,7 @@ theorem cusp_subset_endNeighborhood (i : Fin T.count) :
     range (T.cuspMap i) ⊆ endNeighborhood T i := by
   rintro _ ⟨q, rfl⟩
   rcases q.2.property.eq_or_lt with hzero | hpos
-  · have hq := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.eq_halfZero_of_coord hzero.symm
+  · have hq := _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation.eq_halfZero_of_coord hzero.symm
     left
     refine ⟨⟨(q.1, 0), by constructor <;> norm_num⟩, ?_⟩
     exact (boundaryBicollarCoordinate_zero T i q.1).trans
@@ -162,4 +162,4 @@ theorem exists_core_cusp_bicollar (i : Fin T.count) :
   · exact Set.disjoint_left.mp (endNeighborhood_disjoint T (Ne.symm hji))
       (hinside p).1 (cusp_subset_endNeighborhood T j hj)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic.Truncation

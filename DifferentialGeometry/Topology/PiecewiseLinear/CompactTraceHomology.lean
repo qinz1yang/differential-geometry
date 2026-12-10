@@ -43,7 +43,7 @@ theorem compactTraceHomology
     (henv : CompactFaceEnvelopes K K' h H (compactVertexBallImage src f₁)
       env)
     (s : CompactSimplexIndex K 3)
-    (hgen : CarriesFundamentalGroupOnto (h '' compactSimplexRim s.1)
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (h '' compactSimplexRim s.1)
       (compactFaceTorus (compactVertexBallImage src f₁) s))
     {B BBd : Set (EuclideanSpace ℝ (Fin 3))}
     (hB : IsPLCellOn 3 B BBd) (hrim : h '' compactSimplexRim s.1 ⊆ interior B)

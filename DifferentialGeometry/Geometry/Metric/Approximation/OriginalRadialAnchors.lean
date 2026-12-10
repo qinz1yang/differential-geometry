@@ -2,14 +2,15 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
 
+open DifferentialGeometry.Geometry.Comparison
+
 public section
 
 set_option autoImplicit false
 
 open Set Metric Real
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -19,7 +20,7 @@ theorem exists_original_radial_exact_scale_anchors {σ : ℝ} (hσ : 0 < σ) (h�
       (∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
         Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
           ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
-      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApprox p o δ →
+      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ →
       δ < δσ → fourPointComparison ((1 / 60) ^ 2) (ball p 21) →
       ∀ q : X, 1 / 10 ≤ dist p q → dist p q ≤ 10 → ∀ lam : ℝ, Λσ ≤ lam →
       ∃ a b z : X,
@@ -135,4 +136,4 @@ theorem exists_original_radial_exact_scale_anchors {σ : ℝ} (hσ : 0 < σ) (h�
   rw [hqa, hqb]
   exact hfinal
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

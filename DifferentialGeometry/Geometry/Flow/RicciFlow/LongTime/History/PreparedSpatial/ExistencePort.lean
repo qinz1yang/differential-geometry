@@ -12,18 +12,18 @@ open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 theorem exists_prepared_spatial_chains_from_initial_with_distance_scalars :
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong.{u} ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : Surgery.ClosedBirthConstants,
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.LongTime.εStrong.{u} ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
       base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 ∧
       base.DistanceData Cdist ∧
       ∀ (budget : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -51,12 +51,12 @@ theorem exists_prepared_spatial_chains_from_initial_with_distance_scalars :
     analytic base hbase hDistance hrbase budget hbudget
 
 theorem exists_prepared_spatial_chains_from_initial :
-    ∃ C : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ C : Surgery.ClosedBirthConstants,
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
       base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 ∧
       ∀ (budget : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -95,13 +95,13 @@ section
 open DifferentialGeometry.Geometry.Curvature
 
 theorem exists_prepared_surgery_with_spatial_control_decay_and_distance_scalars :
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : Surgery.ClosedBirthConstants,
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
       base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 ∧
       base.DistanceData Cdist ∧
       ∀ (budget : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -142,7 +142,7 @@ theorem exists_prepared_surgery_with_spatial_control_decay_and_distance_scalars 
         (q.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t)
           C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
@@ -179,4 +179,4 @@ theorem exists_prepared_surgery_with_spatial_control_decay_and_distance_scalars 
 
 end
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

@@ -8,12 +8,11 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.HyperbolicFaithful
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
 open Matrix
 
 variable {n : ℕ}
@@ -169,9 +168,9 @@ theorem po_smul_eq_one (hn : 1 ≤ n) {g : PO n 1}
     rcases hAval with h1 | h1
     · have hA1 : A = 1 := Subtype.ext h1
       rw [hA1]; exact Subgroup.one_mem _
-    · have hAneg : A = ⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ := Subtype.ext h1
-      rw [hAneg]; exact DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_center (n := n)
+    · have hAneg : A = ⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ := Subtype.ext h1
+      rw [hAneg]; exact DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_center (n := n)
   rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
   exact hAcent
 
-end DifferentialGeometry.HyperbolicFaithful
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

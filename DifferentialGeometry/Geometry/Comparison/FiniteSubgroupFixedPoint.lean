@@ -10,62 +10,60 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Hyperbolic
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 variable {n : ℕ}
 
-noncomputable def midPt (y y' : HUpper n) : HUpper n where
-  val := (Real.sqrt (2 + 2 * (- lorB y.val y'.val)))⁻¹ • (y.val + y'.val)
+noncomputable def midPt (y y' : Hyperbolic.HUpper n) : Hyperbolic.HUpper n where
+  val := (Real.sqrt (2 + 2 * (- Hyperbolic.lorB y.val y'.val)))⁻¹ • (y.val + y'.val)
   is_unit := by
-    have h1 := HUpper.one_le_neg_lorB y y'
-    have hpos : (0 : ℝ) < 2 + 2 * (- lorB y.val y'.val) := by linarith
-    have hne : (2 : ℝ) + 2 * (- lorB y.val y'.val) ≠ 0 := ne_of_gt hpos
-    have hexp : lorB (y.val + y'.val) (y.val + y'.val)
-        = -(2 + 2 * (- lorB y.val y'.val)) := by
-      rw [lorB_add_left, lorB_add_right, lorB_add_right, y.is_unit, y'.is_unit,
-        lorB_comm y'.val y.val]
+    have h1 := Hyperbolic.HUpper.one_le_neg_lorB y y'
+    have hpos : (0 : ℝ) < 2 + 2 * (- Hyperbolic.lorB y.val y'.val) := by linarith
+    have hne : (2 : ℝ) + 2 * (- Hyperbolic.lorB y.val y'.val) ≠ 0 := ne_of_gt hpos
+    have hexp : Hyperbolic.lorB (y.val + y'.val) (y.val + y'.val)
+        = -(2 + 2 * (- Hyperbolic.lorB y.val y'.val)) := by
+      rw [Hyperbolic.lorB_add_left, Hyperbolic.lorB_add_right, Hyperbolic.lorB_add_right, y.is_unit, y'.is_unit,
+        Hyperbolic.lorB_comm y'.val y.val]
       ring
-    rw [lorB_smul_left, lorB_smul_right, hexp, ← mul_assoc]
-    have hs2 : (Real.sqrt (2 + 2 * (- lorB y.val y'.val)))⁻¹
-        * (Real.sqrt (2 + 2 * (- lorB y.val y'.val)))⁻¹
-        = (2 + 2 * (- lorB y.val y'.val))⁻¹ := by
+    rw [Hyperbolic.lorB_smul_left, Hyperbolic.lorB_smul_right, hexp, ← mul_assoc]
+    have hs2 : (Real.sqrt (2 + 2 * (- Hyperbolic.lorB y.val y'.val)))⁻¹
+        * (Real.sqrt (2 + 2 * (- Hyperbolic.lorB y.val y'.val)))⁻¹
+        = (2 + 2 * (- Hyperbolic.lorB y.val y'.val))⁻¹ := by
       rw [← _root_.mul_inv_rev, Real.mul_self_sqrt hpos.le]
     rw [hs2, mul_neg, inv_mul_cancel₀ hne]
   future := by
-    have h1 := HUpper.one_le_neg_lorB y y'
-    have hpos : (0 : ℝ) < 2 + 2 * (- lorB y.val y'.val) := by linarith
-    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+    have h1 := Hyperbolic.HUpper.one_le_neg_lorB y y'
+    have hpos : (0 : ℝ) < 2 + 2 * (- Hyperbolic.lorB y.val y'.val) := by linarith
+    have hsmul : ∀ (r : ℝ) (v : Hyperbolic.LorVec n), Hyperbolic.tc (r • v) = r * Hyperbolic.tc v := by
       intro r v
-      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
-    rw [hsmul, tc_add]
+      simpa only [Hyperbolic.tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul, Hyperbolic.tc_add]
     have h2 := Real.sqrt_pos.mpr hpos
     have h3 := y.future
     have h4 := y'.future
     positivity
 
-theorem neg_lorB_midPt (p y y' : HUpper n) :
-    -lorB p.val (midPt y y').val
-      = ((-lorB p.val y.val) + (-lorB p.val y'.val))
-        / Real.sqrt (2 + 2 * (-lorB y.val y'.val)) := by
-  change -lorB p.val ((Real.sqrt (2 + 2 * (-lorB y.val y'.val)))⁻¹ • (y.val + y'.val)) = _
-  rw [lorB_smul_right, lorB_add_right, div_eq_mul_inv]
+theorem neg_lorB_midPt (p y y' : Hyperbolic.HUpper n) :
+    -Hyperbolic.lorB p.val (midPt y y').val
+      = ((-Hyperbolic.lorB p.val y.val) + (-Hyperbolic.lorB p.val y'.val))
+        / Real.sqrt (2 + 2 * (-Hyperbolic.lorB y.val y'.val)) := by
+  change -Hyperbolic.lorB p.val ((Real.sqrt (2 + 2 * (-Hyperbolic.lorB y.val y'.val)))⁻¹ • (y.val + y'.val)) = _
+  rw [Hyperbolic.lorB_smul_right, Hyperbolic.lorB_add_right, div_eq_mul_inv]
   ring
 
-theorem cosh_dist_midPt (p y y' : HUpper n) :
+theorem cosh_dist_midPt (p y y' : Hyperbolic.HUpper n) :
     Real.cosh (dist p (midPt y y'))
       = (Real.cosh (dist p y) + Real.cosh (dist p y'))
         / Real.sqrt (2 + 2 * Real.cosh (dist y y')) := by
-  have hc1 : ∀ a b : HUpper n, Real.cosh (dist a b) = -lorB a.val b.val := fun a b => by
-    change Real.cosh (HUpper.hdist a b) = -lorB a.val b.val
-    unfold HUpper.hdist
-    rw [Real.cosh_arcosh (HUpper.one_le_neg_lorB a b)]
+  have hc1 : ∀ a b : Hyperbolic.HUpper n, Real.cosh (dist a b) = -Hyperbolic.lorB a.val b.val := fun a b => by
+    change Real.cosh (Hyperbolic.HUpper.hdist a b) = -Hyperbolic.lorB a.val b.val
+    unfold Hyperbolic.HUpper.hdist
+    rw [Real.cosh_arcosh (Hyperbolic.HUpper.one_le_neg_lorB a b)]
   rw [hc1 p (midPt y y'), neg_lorB_midPt, hc1 p y, hc1 p y', hc1 y y']
 
-private theorem continuous_sup' {ι : Type*} (φ : ι → HUpper n → ℝ) (hφ : ∀ i, Continuous (φ i))
+private theorem continuous_sup' {ι : Type*} (φ : ι → Hyperbolic.HUpper n → ℝ) (hφ : ∀ i, Continuous (φ i))
     (T : Finset ι) (hT : T.Nonempty) :
     Continuous fun y => T.sup' hT (fun i => φ i y) := by
   classical
@@ -75,74 +73,74 @@ private theorem continuous_sup' {ι : Type*} (φ : ι → HUpper n → ℝ) (hφ
   | cons a s ha hs ih =>
     exact ((hφ a).max ih).congr fun y => (Finset.sup'_cons hs (fun i => φ i y)).symm
 
-noncomputable def actionEnergy (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) (y : HUpper n) : ℝ :=
+noncomputable def actionEnergy (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) (y : Hyperbolic.HUpper n) : ℝ :=
   (Set.finite_univ : (Set.univ : Set G).Finite).toFinset.sup'
     ⟨1, by rw [Set.Finite.mem_toFinset]; exact Set.mem_univ 1⟩
     (fun g : G => Real.cosh (dist y (g • p)))
 
-noncomputable def actionOrbitRadius (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) : ℝ :=
+noncomputable def actionOrbitRadius (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) : ℝ :=
   (Set.finite_univ : (Set.univ : Set G).Finite).toFinset.sup'
     ⟨1, by rw [Set.Finite.mem_toFinset]; exact Set.mem_univ 1⟩
     (fun g : G => dist p (g • p))
 
-theorem cosh_dist_le_actionEnergy (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) (g : G) (y : HUpper n) :
+theorem cosh_dist_le_actionEnergy (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) (g : G) (y : Hyperbolic.HUpper n) :
     Real.cosh (dist y (g • p)) ≤ actionEnergy G p y :=
   Finset.le_sup' (fun g : G => Real.cosh (dist y (g • p))) (by
     rw [Set.Finite.mem_toFinset]
     exact Set.mem_univ g)
 
-theorem actionEnergy_le (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) (B : ℝ) (y : HUpper n)
+theorem actionEnergy_le (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) (B : ℝ) (y : Hyperbolic.HUpper n)
     (h : ∀ g : G, Real.cosh (dist y (g • p)) ≤ B) :
     actionEnergy G p y ≤ B :=
   Finset.sup'_le _ _ (fun g _ => h g)
 
-theorem dist_le_actionOrbitRadius (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) (g : G) :
+theorem dist_le_actionOrbitRadius (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) (g : G) :
     dist p (g • p) ≤ actionOrbitRadius G p :=
   Finset.le_sup' (fun g : G => dist p (g • p)) (by
     rw [Set.Finite.mem_toFinset]
     exact Set.mem_univ g)
 
-theorem actionOrbitRadius_nonneg (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) :
+theorem actionOrbitRadius_nonneg (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) :
     0 ≤ actionOrbitRadius G p :=
   dist_nonneg.trans (dist_le_actionOrbitRadius G p 1)
 
-theorem actionEnergy_basepoint_le (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) :
+theorem actionEnergy_basepoint_le (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) :
     actionEnergy G p p ≤ Real.cosh (actionOrbitRadius G p) := by
   apply actionEnergy_le
   intro g
   exact Real.cosh_strictMonoOn.monotoneOn (Set.mem_Ici.mpr dist_nonneg)
     (Set.mem_Ici.mpr (actionOrbitRadius_nonneg G p)) (dist_le_actionOrbitRadius G p g)
 
-theorem continuous_actionEnergy (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) :
+theorem continuous_actionEnergy (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) :
     Continuous (actionEnergy G p) := by
-  change Continuous fun y : HUpper n =>
+  change Continuous fun y : Hyperbolic.HUpper n =>
     (Set.finite_univ : (Set.univ : Set G).Finite).toFinset.sup'
       ⟨1, by rw [Set.Finite.mem_toFinset]; exact Set.mem_univ 1⟩
       (fun g : G => Real.cosh (dist y (g • p)))
   exact continuous_sup' _ (fun g => Real.continuous_cosh.comp
     (Continuous.dist continuous_id continuous_const)) _ _
 
-theorem one_le_actionEnergy (G : Type*) [Group G] [MulAction G (HUpper n)]
-    [Finite G] (p : HUpper n) (y : HUpper n) :
+theorem one_le_actionEnergy (G : Type*) [Group G] [MulAction G (Hyperbolic.HUpper n)]
+    [Finite G] (p : Hyperbolic.HUpper n) (y : Hyperbolic.HUpper n) :
     (1 : ℝ) ≤ actionEnergy G p y :=
   (Real.one_le_cosh _).trans (cosh_dist_le_actionEnergy G p 1 y)
 
 theorem exists_fixed_point_dist_le_of_isometric_action {G : Type*} [Group G]
-    [MulAction G (HUpper n)] [Finite G] (p : HUpper n)
-    (hact : ∀ g : G, Isometry (fun y : HUpper n => g • y)) {D : ℝ}
+    [MulAction G (Hyperbolic.HUpper n)] [Finite G] (p : Hyperbolic.HUpper n)
+    (hact : ∀ g : G, Isometry (fun y : Hyperbolic.HUpper n => g • y)) {D : ℝ}
     (hD : ∀ g : G, dist p (g • p) ≤ D) :
-    ∃ y : HUpper n, (∀ g : G, g • y = y) ∧
+    ∃ y : Hyperbolic.HUpper n, (∀ g : G, g • y = y) ∧
       ∀ g : G, dist y (g • p) ≤ D := by
   classical
-  set C : Set (HUpper n) := {y | ∀ g : G, dist y (g • p) ≤ D} with hCdef
+  set C : Set (Hyperbolic.HUpper n) := {y | ∀ g : G, dist y (g • p) ≤ D} with hCdef
   have hD0 : 0 ≤ D := (hD 1).trans' dist_nonneg
   have hbaseC : p ∈ C := fun g => hD g
   have hCne : C.Nonempty := ⟨p, hbaseC⟩
@@ -159,7 +157,7 @@ theorem exists_fixed_point_dist_le_of_isometric_action {G : Type*} [Group G]
       Metric.mem_closedBall.mpr (by simpa only [one_smul] using hy 1))
   obtain ⟨y, hyC, hymin⟩ := hCcompact.exists_isMinOn hCne (continuous_actionEnergy G p).continuousOn
   have hymin' : ∀ z ∈ C, actionEnergy G p y ≤ actionEnergy G p z := isMinOn_iff.mp hymin
-  have hyglobal : ∀ z : HUpper n, actionEnergy G p y ≤ actionEnergy G p z := by
+  have hyglobal : ∀ z : Hyperbolic.HUpper n, actionEnergy G p y ≤ actionEnergy G p z := by
     intro z
     by_cases hz : z ∈ C
     · exact hymin' z hz
@@ -180,7 +178,7 @@ theorem exists_fixed_point_dist_le_of_isometric_action {G : Type*} [Group G]
               (Set.mem_Ici.mpr dist_nonneg)).mpr hg
           _ ≤ actionEnergy G p z := cosh_dist_le_actionEnergy G p g z
       exact hle.le
-  have huniq : ∀ a b : HUpper n, (∀ z, actionEnergy G p a ≤ actionEnergy G p z) →
+  have huniq : ∀ a b : Hyperbolic.HUpper n, (∀ z, actionEnergy G p a ≤ actionEnergy G p z) →
       (∀ z, actionEnergy G p b ≤ actionEnergy G p z) → a = b := by
     intro a b ha hb
     by_contra hne
@@ -242,24 +240,24 @@ theorem exists_fixed_point_dist_le_of_isometric_action {G : Type*} [Group G]
     huniq _ _ (fun z => (hinv g₀).symm ▸ hyglobal z) hyglobal
   exact ⟨y, hfix, fun g => hyC g⟩
 
-private instance isometrySubgroupMulAction (G : Subgroup (HUpper n ≃ᵢ HUpper n)) :
-    MulAction G (HUpper n) :=
-  { smul := fun g x => (g : HUpper n ≃ᵢ HUpper n) x
+private instance isometrySubgroupMulAction (G : Subgroup (Hyperbolic.HUpper n ≃ᵢ Hyperbolic.HUpper n)) :
+    MulAction G (Hyperbolic.HUpper n) :=
+  { smul := fun g x => (g : Hyperbolic.HUpper n ≃ᵢ Hyperbolic.HUpper n) x
     one_smul := by intro x; rfl
     mul_smul := by intro g h x; rfl }
 
 theorem exists_fixed_point_of_finite_isometry_subgroup {n : ℕ}
-    (G : Subgroup (HUpper n ≃ᵢ HUpper n)) [Finite G] :
-    ∃ x : HUpper n, ∀ g ∈ G, (g : HUpper n ≃ᵢ HUpper n) x = x := by
+    (G : Subgroup (Hyperbolic.HUpper n ≃ᵢ Hyperbolic.HUpper n)) [Finite G] :
+    ∃ x : Hyperbolic.HUpper n, ∀ g ∈ G, (g : Hyperbolic.HUpper n ≃ᵢ Hyperbolic.HUpper n) x = x := by
   classical
-  have hact : ∀ g : G, Isometry (fun x : HUpper n =>
-      (g : HUpper n ≃ᵢ HUpper n) x) := fun g =>
-    (g : HUpper n ≃ᵢ HUpper n).isometry_toFun
-  have hD : ∀ g : G, dist (basepointH : HUpper n)
-      (g • (basepointH : HUpper n)) ≤ actionOrbitRadius G basepointH :=
+  have hact : ∀ g : G, Isometry (fun x : Hyperbolic.HUpper n =>
+      (g : Hyperbolic.HUpper n ≃ᵢ Hyperbolic.HUpper n) x) := fun g =>
+    (g : Hyperbolic.HUpper n ≃ᵢ Hyperbolic.HUpper n).isometry_toFun
+  have hD : ∀ g : G, dist (basepointH : Hyperbolic.HUpper n)
+      (g • (basepointH : Hyperbolic.HUpper n)) ≤ actionOrbitRadius G basepointH :=
     fun g => dist_le_actionOrbitRadius G basepointH g
   obtain ⟨x, hfix, _⟩ := exists_fixed_point_dist_le_of_isometric_action basepointH hact hD
   exact ⟨x, fun g hg => hfix ⟨g, hg⟩⟩
 
 
-end DifferentialGeometry.Hyperbolic
+end DifferentialGeometry.Geometry.Comparison

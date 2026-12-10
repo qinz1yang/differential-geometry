@@ -132,13 +132,13 @@ noncomputable section
 open Set Metric Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe w uE uH uM uN uN'
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def annulusRadius (s : ℝ) : ℝ := 1 / 2 + 5 / 2 * s
 
@@ -604,38 +604,38 @@ theorem exists_planarBase_of_saddleSlab_upper (hU : OneSaddleSlabUniqueness.{uN,
   have hreg' : ∀ x, -f x = -b ∨ -f x = -a →
       mfderiv I 𝓘(ℝ, ℝ) (fun x => -f x) x ≠ 0 := by
     intro x hx h
-    refine hreg x ?_ ((NegDual.isCriticalPointAt_neg_iff I f x).mp h)
+    refine hreg x ?_ ((Rearrangement.isCriticalPointAt_neg_iff I f x).mp h)
     rcases hx with h' | h'
     · exact Or.inr (neg_inj.mp h')
     · exact Or.inl (neg_inj.mp h')
-  have hp' : -f p ∈ Ioo (-b) (-a) := NegDual.neg_mem_Ioo_iff.mpr hp
-  have hnd' := (NegDual.isNondegenerateCriticalPointAt_neg_iff I f p).mpr hnd
+  have hp' : -f p ∈ Ioo (-b) (-a) := Rearrangement.neg_mem_Ioo_iff.mpr hp
+  have hnd' := (Rearrangement.isNondegenerateCriticalPointAt_neg_iff I f p).mpr hnd
   have hidx' : sigNeg (chartHessianAt (fun y => -f ((extChartAt I p).symm y))
       (extChartAt I p p)) = 1 := by
-    rw [NegDual.chartHessianAt_neg, sigNeg_neg]
-    have h := DifferentialGeometry.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ hnd.2
+    rw [Rearrangement.chartHessianAt_neg, sigNeg_neg]
+    have h := DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ hnd.2
     omega
   have huniq' : ∀ x, -f x ∈ Icc (-b) (-a) →
       IsCriticalPointAt I (fun x => -f x) x → x = p := fun x hx hc =>
-    huniq x (NegDual.neg_mem_Icc_iff.mp hx) ((NegDual.isCriticalPointAt_neg_iff I f x).mp hc)
+    huniq x (Rearrangement.neg_mem_Icc_iff.mp hx) ((Rearrangement.isCriticalPointAt_neg_iff I f x).mp hc)
   have hcpt' : IsCompact ((fun x => -f x) ⁻¹' Icc (-b) (-a)) := by
-    rw [NegDual.preimage_neg_Icc]
+    rw [Rearrangement.preimage_neg_Icc]
     exact hcpt
   have hconn' : IsConnected ((fun x => -f x) ⁻¹' Icc (-b) (-a)) := by
-    rw [NegDual.preimage_neg_Icc]
+    rw [Rearrangement.preimage_neg_Icc]
     exact hconn
   have hlow' : ¬ IsPreconnected ((fun x => -f x) ⁻¹' {-b}) := by
-    rw [NegDual.preimage_neg_singleton]
+    rw [Rearrangement.preimage_neg_singleton]
     exact hup
   obtain ⟨e₁, he₁⟩ := exists_planarBase_of_saddleSlab.{w} hU I hdim hg hab' hreg' hp' hnd'
     hidx' huniq' hcpt' hconn' hlow'
   let C' := slabAtlas hdim hg hab' hreg'
   let := C'.toChartedSpace
   have hto : ∀ x : slabSet (fun x => -f x) (-b) (-a), x.val ∈ slabSet f a b := fun x =>
-    (mem_slabSet_iff hab.le _).mpr (NegDual.neg_mem_Icc_iff.mp
+    (mem_slabSet_iff hab.le _).mpr (Rearrangement.neg_mem_Icc_iff.mp
       ((mem_slabSet_iff hab'.le _).mp x.2))
   have hinv : ∀ y : slabSet f a b, y.val ∈ slabSet (fun x => -f x) (-b) (-a) := fun y =>
-    (mem_slabSet_iff hab'.le _).mpr (NegDual.neg_mem_Icc_iff.mpr
+    (mem_slabSet_iff hab'.le _).mpr (Rearrangement.neg_mem_Icc_iff.mpr
       ((mem_slabSet_iff hab.le _).mp y.2))
   let e₂ : slabSet (fun x => -f x) (-b) (-a) ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet f a b :=
     { toFun := fun x => ⟨x.val, hto x⟩
@@ -653,4 +653,4 @@ theorem exists_planarBase_of_saddleSlab_upper (hU : OneSaddleSlabUniqueness.{uN,
   · simp only [hj, ↓reduceIte] at h ⊢
     linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

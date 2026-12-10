@@ -50,9 +50,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -63,11 +63,11 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem initialFan_metric_comparison_closed
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T α Q : ℝ) (hT : 0 ≤ T) (hTα : T ≤ α) (hQ : 0 ≤ Q)
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioo (0 : ℝ) T ⊆ D.regular)
@@ -122,7 +122,7 @@ private theorem initialFan_metric_comparison_closed
         continuous_const (v := fun _ _ ↦ v) (fun _ ↦ continuous_const)
       refine hev.congr ?_
       intro p
-      simp only [metricTensorField_apply, Set.domRestrict]
+      simp only [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply, Set.domRestrict]
     have hclosure : closure (Ico (0 : ℝ) T) = Icc (0 : ℝ) T := closure_Ico hp.ne
     rw [← hclosure] at hc
     exact ⟨le_on_closure (fun r hr ↦ (hb r hr).1) continuousOn_const hc
@@ -139,7 +139,7 @@ private theorem initialFan_metric_comparison_closed
     · simpa only [one_mul] using mul_le_mul_of_nonneg_right hΛ hg0
 
 theorem metric_scalar_bounds_from_initial_complete
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
@@ -176,7 +176,7 @@ theorem metric_scalar_bounds_from_initial_complete
   have hRic : ∀ t ∈ Icc (0 : ℝ) τ, ∀ x : M, ∀ v : TangentSpace I x,
       |ricciTensor (I := I) (S.metric t) x v v| ≤
         Q * (S.metric t).inner x v v :=
-    fun t ht x v ↦ ricci_quadratic_form_bound_of_solution_curvature_bound
+    fun t ht x v ↦ DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       (I := I) S x v (hcurv t ht x)
   have hmetric := initialFan_metric_comparison_closed S hS τ δ Q hτ hτδ hQ
     (hsub.trans hslab) hregular' hRic
@@ -186,7 +186,7 @@ theorem metric_scalar_bounds_from_initial_complete
   have hs := scalar_abs_le_rm (I := I) (S.metric t) x
   have hs' : |S.scalar t x| ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
       Real.sqrt (normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x)) := by
-    simpa only [SolutionFamily.scalar, SolutionFamily.rm04,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply,
       show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E by rfl] using hs
   exact hs'.trans (mul_le_mul_of_nonneg_left

@@ -11,11 +11,10 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
@@ -30,13 +29,13 @@ theorem mapCPConvergenceOn_pullback_of_extChart_convergence
     (j : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (Y i) K)
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hconv : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt 𝓘(ℝ, E) x).target →
-      MapCPConvergenceOn L (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → Y i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
         (chartCoeff G x))
     (ψ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E N K) {L : Set E} (hL : IsCompact L)
     (hLψ : L ⊆ ψ.source) :
-    MapCPConvergenceOn L (K - 1)
+    Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
       (fun i => pullbackMetricCoefficients (g i) ((j i : N → Y i) ∘ ψ))
       (fun u => (G.inner (ψ u) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ψ u : E →L[ℝ] E)
@@ -48,7 +47,7 @@ theorem mapCPConvergenceOn_pullback_of_extChart_convergence
   have hUo : ∀ y, IsOpen (U y) := fun y =>
     ψ.toOpenPartialHomeomorph.isOpen_inter_preimage
       ((isOpen_extChartAt_source y).inter isOpen_ball)
-  refine DifferentialGeometry.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
+  refine DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
     (by rintro _ ⟨y, rfl⟩; exact hUo y) ?_ hL ?_
   · rintro _ ⟨y, rfl⟩ Q hQ hQU
     set c := extChartAt 𝓘(ℝ, E) y with hc
@@ -117,7 +116,7 @@ theorem mapCPConvergenceOn_pullback_of_extChart_convergence
       ext v w
       change G.inner (ψ u) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ψ u v) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ψ u w) =
         chartCoeff G y (τ u) (fderiv ℝ τ u v) (fderiv ℝ τ u w)
-      rw [chartCoeff_apply, hd]
+      rw [FiniteMetric.chartCoeff_apply, hd]
       exact key _ _ hcτ.symm _ _
   · intro u hu
     exact ⟨U (ψ u), ⟨ψ u, rfl⟩, hLψ hu, mem_extChartAt_source (ψ u), mem_ball_self one_pos⟩
@@ -137,7 +136,7 @@ theorem exists_finite_cheeger_gromov_limit_in_charts
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -158,7 +157,7 @@ theorem exists_finite_cheeger_gromov_limit_in_charts
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -169,7 +168,7 @@ theorem exists_finite_cheeger_gromov_limit_in_charts
         ∀ (ψ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
             (EuclideanSpace ℝ (Fin n)) N K) (L : Set (EuclideanSpace ℝ (Fin n))),
           IsCompact L → L ⊆ ψ.source →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i)) ((j i : N → X (φ i)) ∘ ψ))
             (fun u => (G.inner (ψ u) : EuclideanSpace ℝ (Fin n) →L[ℝ]
                 EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ).bilinearComp
@@ -187,4 +186,4 @@ theorem exists_finite_cheeger_gromov_limit_in_charts
     fun ψ L hL hLψ => mapCPConvergenceOn_pullback_of_extChart_convergence hK G
       (fun i => g (φ i)) j hexh hconv ψ hL hLψ⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

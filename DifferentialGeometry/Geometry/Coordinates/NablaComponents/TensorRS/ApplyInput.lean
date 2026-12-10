@@ -7,16 +7,15 @@ public import DifferentialGeometry.Geometry.TensorField.Field
 
 public section
 
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -90,12 +89,12 @@ theorem constInChart_basisTensor0S_coordFrame {r : ℕ}
         (I := I) (M := M) r x₀
         ((continuousMultilinearMapBasis
           (𝕜 := 𝕜) (F := E) (Module.finBasis 𝕜 E) r) upper) x =
-      basisTensor0S (I := I) (coordinateFrameAtBasis (I := I) x₀ hx) upper := by
+      Coordinates.basisTensor0S (I := I) (coordinateFrameAtBasis (I := I) x₀ hx) upper := by
   classical
   have hxE : x ∈ (trivializationAt E (TangentSpace I : M -> Type _) x₀).baseSet := by
     simpa [coordinateFrameSet, coordinateTrivializationAt] using hx
-  refine ext0S_basis (I := I) (coordinateFrameAtBasis (I := I) x₀ hx) (fun slots => ?_)
-  rw [basisTensor0S_component, component0S_apply,
+  refine Coordinates.ext0S_basis (I := I) (coordinateFrameAtBasis (I := I) x₀ hx) (fun slots => ?_)
+  rw [Coordinates.basisTensor0S_component, Coordinates.component0S_apply,
     Tensor0SSpace.constInChart_apply (I := I) r hxE]
   simp only [coordinateFrameAt_basis_continuousLinearMapAt (I := I) x₀ hx]
   rw [← continuousMultilinearMap_basis_repr (Module.finBasis 𝕜 E) r,
@@ -103,12 +102,12 @@ theorem constInChart_basisTensor0S_coordFrame {r : ℕ}
 
 omit [IsManifold I 2 M] in
 private theorem coordFrameRSComp_at {r s : ℕ}
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
     (x₀ : M)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
-    tensorRSComponentInFrame
+    Fields.tensorRSComponentInFrame
         (I := I) (M := M)
         (Idx := CoordinateIdx (𝕜 := 𝕜) E)
         (u := coordinateFrameSet (I := I) x₀)
@@ -121,9 +120,9 @@ private theorem coordFrameRSComp_at {r s : ℕ}
 
 omit [IsManifold I 2 M] in
 theorem applyInput_coordFrame_eventually {r s : ℕ}
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
-    (θ : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (θ : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (x₀ : M) (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     (fun y : M =>
@@ -145,16 +144,16 @@ theorem applyInput_coordFrame_eventually {r s : ℕ}
       (coordinateFrameAt_mem (I := I) x₀)] with y hy
   let basis := coordinateFrameAtBasis (I := I) x₀ hy
   have h :=
-    Tensor0SBundle.componentRSField_apply_input_eq_sum
+    Coordinates.componentRSField_apply_input_eq_sum
       (I := I) basis (T y) (θ y) lower
   calc
     (T y (θ y))
         (fun b : Fin s => coordinateFrameAt (I := I) x₀ (lower b) y)
-        = component0S (I := I) basis (T y (θ y)) lower := by
-          simp [basis, component0S_apply]
+        = Coordinates.component0S (I := I) basis (T y (θ y)) lower := by
+          simp [basis, Coordinates.component0S_apply]
     _ = ∑ upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E,
-          component0S (I := I) basis (θ y) upper *
-            componentRSField (I := I) basis (T y) upper lower := h
+          Coordinates.component0S (I := I) basis (θ y) upper *
+            Coordinates.componentRSField (I := I) basis (T y) upper lower := h
     _ = ∑ upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E,
         θ y (fun a : Fin r => coordinateFrameAt (I := I) x₀ (upper a) y) *
           (T y
@@ -166,11 +165,11 @@ theorem applyInput_coordFrame_eventually {r s : ℕ}
           refine Finset.sum_congr rfl fun upper _ => ?_
           have hconst := constInChart_basisTensor0S_coordFrame
             (I := I) (M := M) (r := r) x₀ hy upper
-          simp [basis, component0S_apply, componentRSField_apply, hconst]
+          simp [basis, Coordinates.component0S_apply, Coordinates.componentRSField_apply, hconst]
 
 omit [IsManifold I 2 M] in
 theorem tensorRS_eval_constInChart_coordinateFrame_contMDiffAt {r s : ℕ}
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
     (x₀ : M)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
@@ -207,7 +206,7 @@ theorem tensorRS_eval_constInChart_coordinateFrame_contMDiffAt {r s : ℕ}
           TotalSpace (Tensor0SModel r 𝕜 E)
             (fun p : M => Tensor0SSpace r I p))) x₀ := by
     simpa [βsec, β₀] using
-      tensor0SConstInChart_contMDiffAt
+      Connection.TensorNabla.Regularity.tensor0SConstInChart_contMDiffAt
         (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) x₀ β₀
   have hV : ∀ b : Fin s,
       ContMDiffAt I (I.prod 𝓘(𝕜, E)) (∞ : WithTop ℕ∞)
@@ -219,7 +218,7 @@ theorem tensorRS_eval_constInChart_coordinateFrame_contMDiffAt {r s : ℕ}
       (coordinateFrameSet_open (I := I) x₀)
       (coordinateFrameAt_mem (I := I) x₀) (lower b)
   simpa [βsec, β₀] using
-    tensorRS_eval_contMDiffAt
+    Connection.TensorNabla.Regularity.tensorRS_eval_contMDiffAt
       (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (T := fun p : M => T p) (β := βsec)
       (V := fun b : Fin s => coordinateFrameAt (I := I) x₀ (lower b)) x₀ hT hβ hV
@@ -227,9 +226,9 @@ theorem tensorRS_eval_constInChart_coordinateFrame_contMDiffAt {r s : ℕ}
 omit [IsManifold I 2 M] in
 theorem coordDeriv0SAt_applyInput_eq_sum {r s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
-    (θ : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (θ : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (x₀ : M) (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     coordDeriv0SAt (I := I) (fun x => X x) x₀
@@ -281,7 +280,7 @@ theorem coordDeriv0SAt_applyInput_eq_sum {r s : ℕ}
         (fun y : M =>
           ∑ upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E,
             θfun upper y * βfun upper y) x₀ (X x₀) := by
-    exact DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually (I := I) (X x₀) (by
+    exact DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually (I := I) (X x₀) (by
       simpa [θfun, βfun, tensorRSField_applyInput_apply] using hev)
   rw [hderiv_congr]
   have hsum_fun :
@@ -293,7 +292,7 @@ theorem coordDeriv0SAt_applyInput_eq_sum {r s : ℕ}
     funext y
     simp
   rw [hsum_fun]
-  rw [oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
+  rw [OneForm.oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
     (f := fun upper y => θfun upper y * βfun upper y) (x := x₀) (v := X x₀)]
   · calc
       (∑ upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E,
@@ -306,18 +305,18 @@ theorem coordDeriv0SAt_applyInput_eq_sum {r s : ℕ}
           coordComponent0SAt (I := I) (θ x₀) upper *
             coordDerivRSAt (I := I) (fun x => X x) x₀ (fun x => T x) upper lower) := by
           refine Finset.sum_congr rfl fun upper _ => ?_
-          rw [oneForm_mvfderiv_mul (I := I) (f := θfun upper) (g := βfun upper)
+          rw [OneForm.oneForm_mvfderiv_mul (I := I) (f := θfun upper) (g := βfun upper)
         (x := x₀) (v := X x₀)]
           · have hθ0 :
             θfun upper x₀ =
               coordComponent0SAt (I := I) (θ x₀) upper := by
-              simp [θfun, coordComponent0SAt, component0S]
+              simp [θfun, coordComponent0SAt, Coordinates.component0S]
             have hβ0 :
             βfun upper x₀ =
               coordComponentRSAt (I := I) (T x₀) upper lower := by
               have hlocal :
                   βfun upper x₀ =
-                    tensorRSComponentInFrame
+                    Fields.tensorRSComponentInFrame
                       (I := I) (M := M)
                       (Idx := CoordinateIdx (𝕜 := 𝕜) E)
                       (u := coordinateFrameSet (I := I) x₀)
@@ -353,4 +352,4 @@ theorem coordDeriv0SAt_applyInput_eq_sum {r s : ℕ}
       ((tensorRS_eval_constInChart_coordinateFrame_contMDiffAt
         (I := I) T x₀ upper lower).mdifferentiableAt (by simp))
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS

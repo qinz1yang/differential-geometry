@@ -11,8 +11,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
 
@@ -24,23 +22,23 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 def parabolicOperatorWithDrift
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (t : Real) (x : M) : Real :=
   derivWithin (fun s : Real => u s x) (Set.Icc 0 T) t -
-    heatOperatorWithDrift (I := I) G t (X t) (u t) x
+    Family.heatOperatorWithDrift (I := I) G t (X t) (u t) x
 
 @[simp] theorem parabolicOperatorWithDrift_eq
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (t : Real) (x : M) :
     parabolicOperatorWithDrift (I := I) G T X u t x =
       derivWithin (fun s : Real => u s x) (Set.Icc 0 T) t -
-        heatOperatorWithDrift (I := I) G t (X t) (u t) x := by
+        Family.heatOperatorWithDrift (I := I) G t (X t) (u t) x := by
   rfl
 
 theorem parabolic_mul_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (u v : Real → M → Real) (t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real
@@ -60,18 +58,18 @@ theorem parabolic_mul_nhds
       u t x * parabolicOperatorWithDrift (I := I) G T X v t x +
         v t x * parabolicOperatorWithDrift (I := I) G T X u t x -
           2 * (G.metric t).inner x
-            (gradientAt (I := I) G t (u t) x)
-            (gradientAt (I := I) G t (v t) x) := by
+            (Family.gradientAt (I := I) G t (u t) x)
+            (Family.gradientAt (I := I) G t (v t) x) := by
   have hlap := laplacian_mul_at (G.connection t) (G.metric t)
     hu_space hv_space hu_grad hv_grad
-  have hdrift := driftTerm_mul (I := I) G t (X t)
+  have hdrift := Family.driftTerm_mul (I := I) G t (X t)
     hu_space.self_of_nhds hv_space.self_of_nhds
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt gradientAt
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt Family.gradientAt
   rw [derivWithin_fun_mul hu_time hv_time, hlap, hdrift]
   ring
 
 theorem parabolic_add_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (u v : Real → M → Real) (t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real
@@ -92,14 +90,14 @@ theorem parabolic_add_nhds
         parabolicOperatorWithDrift (I := I) G T X v t x := by
   have hlap := laplacian_add_at (G.connection t) (G.metric t)
     hu_space hv_space hu_grad hv_grad
-  have hdrift := driftTerm_add (I := I) G t (X t)
+  have hdrift := Family.driftTerm_add (I := I) G t (X t)
     hu_space.self_of_nhds hv_space.self_of_nhds
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt
   rw [derivWithin_fun_add hu_time hv_time, hlap, hdrift]
   ring
 
 theorem finset_sum_regularity
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {κ : Type*} (s : Finset κ)
     (u : κ → Real → M → Real) (T t : Real) (x : M)
     (htime : ∀ i ∈ s, DifferentiableWithinAt Real
@@ -134,13 +132,13 @@ theorem finset_sum_regularity
       exact hhead.add htail
 
 theorem parabolic_const
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (a t : Real) (x : M) :
     parabolicOperatorWithDrift (I := I) G T X
         (fun _ _ => a) t x = 0 := by
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
-    laplacian divergence driftTerm gradientAt
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt
+    laplacian divergence Family.driftTerm Family.gradientAt
   rw [derivWithin_fun_const]
   rw [show gradientFun (I := I) (G.metric t) ((fun _ _ => a) t) =
       (fun y : M => (0 : TangentSpace I y)) by
@@ -153,7 +151,7 @@ theorem parabolic_const
   simp only [map_zero, Pi.zero_apply, sub_zero, zero_add]
 
 theorem parabolic_sum_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {κ : Type*} (s : Finset κ)
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (u : κ → Real → M → Real) (t : Real) (x : M)
@@ -193,7 +191,7 @@ theorem parabolic_sum_nhds
         (fun i hi => hgrad i (Finset.mem_insert_of_mem hi))]
 
 theorem parabolic_smul_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (a : Real) (u : Real → M → Real) (t : Real) (x : M)
     (hu_space : ∀ᶠ y in 𝓝 x,
@@ -204,17 +202,17 @@ theorem parabolic_smul_nhds
         (fun s y => a * u s y) t x =
       a * parabolicOperatorWithDrift (I := I) G T X u t x := by
   have hlap := laplacian_smul_at (G.connection t) (G.metric t) a hu_space hu_grad
-  have hdrift := driftTerm_const_smul (I := I) G t (X t) a hu_space.self_of_nhds
+  have hdrift := Family.driftTerm_const_smul (I := I) G t (X t) a hu_space.self_of_nhds
   change laplacian (G.connection t) (G.metric t) (fun y => a * u t y) x =
     a * laplacian (G.connection t) (G.metric t) (u t) x at hlap
-  change driftTerm G t (X t) (fun y => a * u t y) x =
-    a * driftTerm G t (X t) (u t) x at hdrift
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
+  change Family.driftTerm G t (X t) (fun y => a * u t y) x =
+    a * Family.driftTerm G t (X t) (u t) x at hdrift
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt
   rw [derivWithin_const_mul_field, hlap, hdrift]
   ring
 
 theorem parabolic_sub_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (u v : Real → M → Real) (t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real
@@ -235,12 +233,12 @@ theorem parabolic_sub_nhds
         parabolicOperatorWithDrift (I := I) G T X v t x := by
   unfold parabolicOperatorWithDrift
   rw [derivWithin_fun_sub hu_time hv_time]
-  rw [heatOperatorWithDrift_sub_at (I := I) G t (X t)
+  rw [Family.heatOperatorWithDrift_sub_at (I := I) G t (X t)
     hu_space hv_space hu_grad hv_grad]
   ring
 
 theorem parabolic_affine_sub_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (F : Real → M → Real) (a b t : Real) (x : M)
     (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
@@ -300,8 +298,8 @@ theorem parabolic_affine_sub_nhds
     hFspace hFgrad
   have hA :
       parabolicOperatorWithDrift (I := I) G T X A t x = b := by
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
-      laplacian divergence driftTerm gradientAt
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt
+      laplacian divergence Family.driftTerm Family.gradientAt
     dsimp only [A]
     have hda :
         derivWithin (fun _ : Real => a) (Set.Icc 0 T) t = 0 :=
@@ -337,7 +335,7 @@ theorem parabolic_affine_sub_nhds
   ring
 
 theorem parabolic_pow_le_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ}
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (u : ℝ → M → ℝ) (t : ℝ) (x : M) (b : ℝ)
     (hu_nonneg : 0 ≤ u t x)
@@ -379,10 +377,10 @@ theorem parabolic_pow_le_nhds
       have hgrad := gradientFun_pow (I := I) (G.metric t) p
         hu_space.self_of_nhds
       have hinner : 0 ≤ (G.metric t).inner x
-          (gradientAt (I := I) G t (qpow t) x)
-          (gradientAt (I := I) G t (u t) x) := by
+          (Family.gradientAt (I := I) G t (qpow t) x)
+          (Family.gradientAt (I := I) G t (u t) x) := by
         dsimp only [qpow]
-        simp only [gradientAt_eq, hgrad, map_smul,
+        simp only [Family.gradientAt_eq, hgrad, map_smul,
           smul_apply, smul_eq_mul]
         exact mul_nonneg
           (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hu_nonneg p))
@@ -411,7 +409,7 @@ theorem parabolic_pow_le_nhds
               ring
 
 theorem parabolic_time_mul_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ}
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (a : ℝ → ℝ) (u : ℝ → M → ℝ) (t : ℝ) (x : M)
     (hat : DifferentiableWithinAt ℝ a (Icc 0 T) t)
@@ -422,12 +420,12 @@ theorem parabolic_time_mul_nhds
     parabolicOperatorWithDrift G T X (fun s y => a s * u s y) t x =
       derivWithin a (Icc 0 T) t * u t x + a t * parabolicOperatorWithDrift G T X u t x := by
   have hlap := laplacian_smul_at (G.connection t) (G.metric t) (a t) hus hug
-  have hdrift := driftTerm_const_smul G t (X t) (a t) hus.self_of_nhds
+  have hdrift := Family.driftTerm_const_smul G t (X t) (a t) hus.self_of_nhds
   change laplacian (G.connection t) (G.metric t) (fun y => a t * u t y) x =
     a t * laplacian (G.connection t) (G.metric t) (u t) x at hlap
-  change driftTerm G t (X t) (fun y => a t * u t y) x =
-    a t * driftTerm G t (X t) (u t) x at hdrift
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
+  change Family.driftTerm G t (X t) (fun y => a t * u t y) x =
+    a t * Family.driftTerm G t (X t) (u t) x at hdrift
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt
   rw [derivWithin_fun_mul hat hut, hlap, hdrift]
   ring
 
@@ -437,7 +435,7 @@ section
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 theorem parabolicOperatorWithDrift_pow_mul
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (F : Real -> M -> Real) (j : Nat) (t : Real) (x : M)
     (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
@@ -460,18 +458,18 @@ theorem parabolicOperatorWithDrift_pow_mul
   have hsmul : (fun y : M => t ^ j * F t y) = (t ^ j) • F t := by
     funext y
     simp [smul_eq_mul]
-  have hheat : heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t ^ j * F t y) x =
-      t ^ j * heatOperatorWithDrift (I := I) G t (X t) (F t) x := by
+  have hheat : Family.heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t ^ j * F t y) x =
+      t ^ j * Family.heatOperatorWithDrift (I := I) G t (X t) (F t) x := by
     rw [hsmul]
-    exact heatOperatorWithDrift_const_smul (I := I) G t (X t) (t ^ j) hF_space hF_grad
+    exact Family.heatOperatorWithDrift_const_smul (I := I) G t (X t) (t ^ j) hF_space hF_grad
   rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq, hderiv]
-  change _ - heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t ^ j * F t y) x = _
+  change _ - Family.heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t ^ j * F t y) x = _
   rw [hheat]
   ring
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_const_add_mul
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u v : Real -> M -> Real) (a t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real (fun s : Real => u s x) (Set.Icc 0 T) t)
@@ -483,8 +481,8 @@ theorem parabolicOperatorWithDrift_const_add_mul
       (a + u t x) * parabolicOperatorWithDrift (I := I) G T X v t x +
         v t x * parabolicOperatorWithDrift (I := I) G T X u t x -
           2 * (G.metric t).inner x
-            (gradientAt (I := I) G t (u t) x)
-            (gradientAt (I := I) G t (v t) x) := by
+            (Family.gradientAt (I := I) G t (u t) x)
+            (Family.gradientAt (I := I) G t (v t) x) := by
   have hu_space : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) (u t) y :=
     fun y => hu_smooth.contMDiffAt.mdifferentiableAt (by simp)
   have hv_space : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) (v t) y :=
@@ -518,13 +516,13 @@ theorem parabolicOperatorWithDrift_const_add_mul
 end
 
 theorem parabolicOperatorWithDrift_timeShift
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (F : ℝ → M → ℝ)
     {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)
     (hF : ∀ x : M, DifferentiableAt ℝ (fun s => F s x) (t + η)) (x : M) :
-    parabolicOperatorWithDrift (DifferentialGeometry.RicciFlow.flowG S) T (fun _ _ => 0)
+    parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0)
         (fun s y => F (s + η) y) t x =
-      parabolicOperatorWithDrift (DifferentialGeometry.RicciFlow.flowG (S.timeShift (-η))) (T + η)
+      parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG (S.timeShift (-η))) (T + η)
         (fun _ _ => 0) F (t + η) x := by
   have hTf : 0 < T + η := add_pos_of_pos_of_nonneg hT hη
   have htc : t ∈ Icc 0 T := ⟨ht.1.le, ht.2⟩
@@ -536,11 +534,11 @@ theorem parabolicOperatorWithDrift_timeShift
     hd'.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t htc),
     (hF x).hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hTf) (t + η) htη)]
   congr 1
-  simp only [heatOperatorWithDrift, laplacianAt, driftTerm,
-    DifferentialGeometry.RicciFlow.flowG,
-    DifferentialGeometry.RicciFlow.SolutionFamily.timeShift,
-    DifferentialGeometry.RicciFlow.SolutionFamily.timeShift,
-    DifferentialGeometry.RicciFlow.SolutionFamily.connection,
+  simp only [Family.heatOperatorWithDrift, Family.laplacianAt, Family.driftTerm,
+    DifferentialGeometry.Geometry.Metric.Family.flowG,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
     add_neg_cancel_right, map_zero, zero_apply, add_zero]
 
 end DifferentialGeometry.Analysis.Parabolic

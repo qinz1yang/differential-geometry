@@ -10,17 +10,16 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology Simplicial
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem subsingleton_localIntegralHomology_four_compl_singleton (x : M) :
     Subsingleton (integralRelativeHomology 4 ({x}ᶜ : Set M)) := by
   have : T1Space M := ChartedSpace.t1Space ThreeSpace M
@@ -43,7 +42,7 @@ theorem subsingleton_localIntegralHomology_four_compl_singleton (x : M) :
     (ULift.moduleEquiv (R := ℝ) (M := ThreeSpace)).finrank_eq.trans (by simp)
   exact integralManifoldLocal_subsingleton (ULift.{u} ThreeSpace) 1 4 hfin (by norm_num) M x
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem injective_subsingletonInclusion_of_subsingleton_localIntegralHomology_four (x : M) :
     Function.Injective (integralSingularHomologyMap 3
       (singularSubspaceInclusion ({x}ᶜ : Set M))) := by
@@ -59,7 +58,7 @@ theorem injective_subsingletonInclusion_of_subsingleton_localIntegralHomology_fo
   rw [hc0, map_zero] at hc
   exact sub_eq_zero.mp hc.symm
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem subsingleton_integralSingularHomology_three_compl_singleton_of_subsingleton
     (x : M) (h : Subsingleton (integralSingularHomology 3 M)) :
     Subsingleton (integralSingularHomology 3 ({x}ᶜ : Set M)) :=
@@ -67,7 +66,7 @@ theorem subsingleton_integralSingularHomology_three_compl_singleton_of_subsingle
     (h.allEq (integralSingularHomologyMap 3 (singularSubspaceInclusion ({x}ᶜ : Set M)) a)
       (integralSingularHomologyMap 3 (singularSubspaceInclusion ({x}ᶜ : Set M)) b))⟩
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem subsingleton_integralSingularHomology_three_compl_singleton_iff_injective (x : M) :
     Subsingleton (integralSingularHomology 3 ({x}ᶜ : Set M)) ↔
       Function.Injective (integralAbsoluteToRelative 3 ({x}ᶜ : Set M)) := by
@@ -88,44 +87,43 @@ theorem subsingleton_integralSingularHomology_three_compl_singleton_iff_injectiv
     rw [LinearMap.mem_ker.mp hmem, map_zero]
   exact ⟨fun a b => hincl (by rw [hker a, hker b])⟩
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem subsingleton_integralHomology_compl_singleton_three_of_subsingleton
     (x : M) (h : Subsingleton (IntegralHomology M 3)) :
     Subsingleton (IntegralHomology ({x}ᶜ : Set M) 3) :=
   subsingleton_integralSingularHomology_three_compl_singleton_of_subsingleton x h
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
     (x : M) :
     Subsingleton (IntegralHomology ({x}ᶜ : Set M) 3) ↔
-      Function.Injective (absoluteToRelative M ({x}ᶜ) 3) :=
+      Function.Injective (ThreeManifold.absoluteToRelative M ({x}ᶜ) 3) :=
   subsingleton_integralSingularHomology_three_compl_singleton_iff_injective x
 
 theorem exists_unique_fundamentalClass_of_locallyConstant_and_connecting_eq_zero_and_subsingleton
-    (o : TangentOrientationSection M) [ConnectedSpace M] (x₀ : M)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) [ConnectedSpace M] (x₀ : M)
     (hprop : ThreeManifold.localClassRealizationLocallyConstant o)
     (hδ : integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
     (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
-      absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x := by
-  have hsurj : Function.Surjective (absoluteToRelative M ({x₀}ᶜ) 3) := by
+      ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = ThreeManifold.localOrientationClass o x := by
+  have hsurj : Function.Surjective (ThreeManifold.absoluteToRelative M ({x₀}ᶜ) 3) := by
     change Function.Surjective (integralAbsoluteToRelative 3 ({x₀}ᶜ : Set M))
     exact (DifferentialGeometry.Topology.integralAbsoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
       ({x₀}ᶜ : Set M) 2).mpr hδ
   exact ThreeManifold.exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀ hsurj
-    (absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
+    (ThreeManifold.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
 
 theorem exists_unique_fundamentalClass_sphereThree_of_localClassRealizationLocallyConstant
-    (o : TangentOrientationSection SphereThree)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection SphereThree)
     (hprop : ThreeManifold.localClassRealizationLocallyConstant o) :
     ∃! z : IntegralHomology SphereThree 3, ∀ x : SphereThree,
-      absoluteToRelative SphereThree ({x}ᶜ) 3 z = localOrientationClass o x :=
+      ThreeManifold.absoluteToRelative SphereThree ({x}ᶜ) 3 z = ThreeManifold.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_subsingleton_punctured o hprop sphereThreeNorth
     (subsingleton_integralSingularHomology_two_punctured_threeSphere sphereThreeNorth)
     (subsingleton_integralSingularHomology_three_punctured_threeSphere sphereThreeNorth)

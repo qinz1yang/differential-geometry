@@ -58,7 +58,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 inductive CompactCurvature
   | hyperbolic
@@ -183,7 +183,7 @@ structure FoldData where
     z ∈ U ∧ f z = 3 / 2 + σ.rotOne z ^ σ.p₁ / 2
   f_apexTwo : ∀ z ∈ σ.apexDisc σ.vertexTwo (apexRadius 1),
     z ∈ U ∧ f z = -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2
-  f_outer : ∀ z : ℂ, 0 < ‖z‖ → ‖z‖ < apexRadius 2 → z ∈ U ∧ f z = compactOuterGerm σ.p₃ z
+  f_outer : ∀ z : ℂ, 0 < ‖z‖ → ‖z‖ < apexRadius 2 → z ∈ U ∧ f z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z
 
 theorem wallSide_two_eq (z : ℂ) : σ.wallSide 2 z =
     (σ.rotTwo z).im * Complex.normSq (1 - σ.eps * conj σ.vertexTwo * z) := by
@@ -320,4 +320,4 @@ def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.toCompactShape (�
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.toCompactShape_curv (σ : Geometry.Euclidean.EuclidShape) : σ.toCompactShape.curv = .flat := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

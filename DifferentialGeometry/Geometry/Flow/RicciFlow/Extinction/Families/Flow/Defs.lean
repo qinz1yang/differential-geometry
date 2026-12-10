@@ -9,11 +9,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 section
 
@@ -23,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -40,7 +39,7 @@ def rampCup (B₀ C L₀ Θ₀ A a b : ℝ) : ℝ :=
 omit hCompact hConnected hBoundary in
 def RampProductBounds (B : RicciBackground (I := I) (M := Q) D a b) : Prop :=
   ∀ (L Theta : ℝ), 0 ≤ L → 0 ≤ Theta → ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
-    ∀ c : ProductCurve Q,
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L →
       c.totalCurvature B.family.metric lambda a ≤ Theta →
@@ -55,7 +54,7 @@ def RampProductBounds (B : RicciBackground (I := I) (M := Q) D a b) : Prop :=
 
 omit hCompact hConnected hBoundary in
 def RampProjectedLength (B : RicciBackground (I := I) (M := Q) D a b) : Prop :=
-  ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+  ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
     c.IsSolutionOn B.family.metric lambda (Icc a b) →
     ∀ γ : ℝ → ContinuousFreeLoop Q, (∀ z, γ b z = c.projection z b) →
       loopLength (B.family.metric b) (γ b) ≤ c.length B.family.metric lambda b
@@ -63,21 +62,21 @@ def RampProjectedLength (B : RicciBackground (I := I) (M := Q) D a b) : Prop :=
 omit hCompact hConnected hBoundary in
 def RampAreaBounds (B : RicciBackground (I := I) (M := Q) D a b) (Ainit : ℝ) : Prop :=
   ∀ (L Theta : ℝ), 0 ≤ L → 0 ≤ Theta → ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
-    ∀ c : ProductCurve Q,
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L →
       c.totalCurvature B.family.metric lambda a ≤ Theta →
       ∀ γ : ℝ → ContinuousFreeLoop Q,
         (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
         (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
-        (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+        ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        (∀ t ∈ Icc a b, 0 ≤ DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ∧
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤
             Real.exp (2 * B.B₀ * (b - a)) *
               (Ainit + (b - a) * ((Theta + L) * Real.exp ((B.C + B.B₀) * (b - a))))) ∧
         (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s ≤
             Real.exp (2 * B.B₀ * (b - a)) *
               (2 * B.B₀ * (Real.exp (2 * B.B₀ * (b - a)) *
                   (Ainit + (b - a) * ((Theta + L) * Real.exp ((B.C + B.B₀) * (b - a))))) +
@@ -87,9 +86,9 @@ omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 def RampFamilyFlowSolutions (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2)) (lambda : ℝ) : Prop :=
-  ∃ solutions : Sphere 2 → ProductCurve Q,
-    @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-      (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+  ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+    @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
     ∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
       (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
       (solutions p).degree = 1 ∧
@@ -99,9 +98,9 @@ omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 def RampFamilyProjectedDeformation (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2)) (lambda : ℝ) : Prop :=
-  ∀ solutions : Sphere 2 → ProductCurve Q,
-    @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-      (smoothProductCylinderTopology e (Icc a b)) solutions →
+  ∀ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+    @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions →
     (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
       (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
       (solutions p).degree = 1 ∧

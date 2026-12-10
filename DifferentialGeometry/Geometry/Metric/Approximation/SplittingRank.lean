@@ -11,13 +11,13 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : Type u} [MetricSpace X]
 
 theorem hasEuclideanSplitting_zero (p : X) {ε : ℝ} (hε : 0 < ε) (hεone : ε < 1) :
-    HasEuclideanSplitting.{u, u} p 0 ε := by
+    SplittingRank.HasEuclideanSplitting.{u, u} p 0 ε := by
   let e := (IsometryEquiv.withLpUniqueProd 2 (EuclideanSpace ℝ (Fin 0)) X).symm
   exact ⟨X, inferInstance, p, ⟨e.toKleinerLottApprox (by
     apply (WithLp.equiv 2 _).injective
@@ -26,35 +26,35 @@ theorem hasEuclideanSplitting_zero (p : X) {ε : ℝ} (hε : 0 < ε) (hεone : �
     · rfl) hε hεone⟩⟩
 
 theorem splittingRank_le (p : X) (β : ℕ → ℝ) (N : ℕ) :
-    splittingRank.{u, v} p β N ≤ N := by
+    SplittingRank.splittingRank.{u, v} p β N ≤ N := by
   classical
   exact Nat.findGreatest_le N
 
 theorem splittingRank_eq_iff (p : X) (β : ℕ → ℝ) (N k : ℕ) :
-    splittingRank.{u, v} p β N = k ↔ k ≤ N ∧
-      (k ≠ 0 → HasEuclideanSplitting.{u, v} p k (β k)) ∧
-      ∀ j, k < j → j ≤ N → ¬ HasEuclideanSplitting.{u, v} p j (β j) := by
+    SplittingRank.splittingRank.{u, v} p β N = k ↔ k ≤ N ∧
+      (k ≠ 0 → SplittingRank.HasEuclideanSplitting.{u, v} p k (β k)) ∧
+      ∀ j, k < j → j ≤ N → ¬ SplittingRank.HasEuclideanSplitting.{u, v} p j (β j) := by
   classical
-  exact Nat.findGreatest_eq_iff (P := fun j => HasEuclideanSplitting.{u, v} p j (β j))
+  exact Nat.findGreatest_eq_iff (P := fun j => SplittingRank.HasEuclideanSplitting.{u, v} p j (β j))
 
 theorem le_splittingRank (p : X) (β : ℕ → ℝ) {N k : ℕ} (hk : k ≤ N)
-    (h : HasEuclideanSplitting.{u, v} p k (β k)) : k ≤ splittingRank.{u, v} p β N := by
+    (h : SplittingRank.HasEuclideanSplitting.{u, v} p k (β k)) : k ≤ SplittingRank.splittingRank.{u, v} p β N := by
   classical
   exact Nat.le_findGreatest hk h
 
 theorem splittingRank_zero_iff (p : X) (β : ℕ → ℝ) (N : ℕ) :
-    splittingRank.{u, v} p β N = 0 ↔
-      ∀ j, 0 < j → j ≤ N → ¬ HasEuclideanSplitting.{u, v} p j (β j) := by
+    SplittingRank.splittingRank.{u, v} p β N = 0 ↔
+      ∀ j, 0 < j → j ≤ N → ¬ SplittingRank.HasEuclideanSplitting.{u, v} p j (β j) := by
   classical
-  exact Nat.findGreatest_eq_zero_iff (P := fun j => HasEuclideanSplitting.{u, v} p j (β j))
+  exact Nat.findGreatest_eq_zero_iff (P := fun j => SplittingRank.HasEuclideanSplitting.{u, v} p j (β j))
 
 theorem hasEuclideanSplitting_of_splittingRank_eq {p : X}
-    {β : ℕ → ℝ} {N k : ℕ} (hk : k ≠ 0) (h : splittingRank.{u, v} p β N = k) :
-    HasEuclideanSplitting.{u, v} p k (β k) :=
+    {β : ℕ → ℝ} {N k : ℕ} (hk : k ≠ 0) (h : SplittingRank.splittingRank.{u, v} p β N = k) :
+    SplittingRank.HasEuclideanSplitting.{u, v} p k (β k) :=
   ((splittingRank_eq_iff p β N k).mp h).2.1 hk
 
 theorem hasSplitting_real_scaled {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
-    @HasEuclideanSplitting.{0, 0} ℝ ((inferInstance : MetricSpace ℝ).rescale r⁻¹ (inv_pos.mpr hr))
+    @SplittingRank.HasEuclideanSplitting.{0, 0} ℝ ((inferInstance : MetricSpace ℝ).rescale r⁻¹ (inv_pos.mpr hr))
       0 1 δ := by
   refine ⟨PUnit.{1}, inferInstance, PUnit.unit,
     kleinerLott_of_scaled_surjective (inv_pos.mpr hr)
@@ -81,7 +81,7 @@ theorem hasSplitting_real_scaled {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ
 
 theorem hasSplitting_euclidean_scaled (k : ℕ) {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ)
     (hδ1 : δ < 1) :
-    @HasEuclideanSplitting.{0, 0} (EuclideanSpace ℝ (Fin k))
+    @SplittingRank.HasEuclideanSplitting.{0, 0} (EuclideanSpace ℝ (Fin k))
       ((inferInstance : MetricSpace (EuclideanSpace ℝ (Fin k))).rescale r⁻¹ (inv_pos.mpr hr))
       0 k δ := by
   refine ⟨PUnit.{1}, inferInstance, PUnit.unit,
@@ -99,4 +99,4 @@ theorem hasSplitting_euclidean_scaled (k : ℕ) {r : ℝ} (hr : 0 < r) {δ : ℝ
     rw [smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
   · simp
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

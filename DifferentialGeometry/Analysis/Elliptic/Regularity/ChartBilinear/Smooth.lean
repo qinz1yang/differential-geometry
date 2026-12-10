@@ -18,22 +18,21 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearSmooth
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Elliptic.Operator
+open DifferentialGeometry.Analysis.Elliptic.Operator
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -229,7 +228,7 @@ private lemma fderiv_chartPullback_eq_partialDeriv_scalarOnE
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
     (i : Fin (Module.finrank ℝ E)) :
     fderiv ℝ (chartPullback (I := I) α f) y (EuclideanSpace.single i (1 : ℝ)) =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f)
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f)
         ((toEuclidean (E := E)).symm y) := by
   classical
   have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
@@ -254,8 +253,8 @@ private lemma fderiv_chartPullback_eq_partialDeriv_scalarOnE
   rw [ContinuousLinearMap.coe_comp, Function.comp_apply]
   have h_iso_apply :
       ((toEuclidean (E := E)).symm : EuclN →L[ℝ] E)
-        (EuclideanSpace.single i (1 : ℝ)) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
+        (EuclideanSpace.single i (1 : ℝ)) = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
+    rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]
     rfl
   rw [h_iso_apply]
   rfl
@@ -297,15 +296,15 @@ private theorem densityOnEuclid_inner_grad_eq_principalIntegrand
   rw [h_step1]
   rw [show densityOnEuclid (I := I) g α y *
         ∑ i, ∑ j, chartInvGramMatrix (I := I) g α x i j *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (scalarOnE (I := I) α (chartTestPullback (I := I) (M := M) α ψ))
             (extChartAt I α x)
         =
       ∑ i, ∑ j, (densityOnEuclid (I := I) g α y *
             chartInvGramMatrix (I := I) g α x i j) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (scalarOnE (I := I) α (chartTestPullback (I := I) (M := M) α ψ))
             (extChartAt I α x) from ?_]
   swap
@@ -323,14 +322,14 @@ private theorem densityOnEuclid_inner_grad_eq_principalIntegrand
   have hφx_eq : extChartAt I α x = (toEuclidean (E := E)).symm y := by
     rw [hx_def]; exact (extChartAt I α).right_inv h_target
   have h_partial_f : ∀ i : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) =
         fderiv ℝ (chartPullback (I := I) α f) y (EuclideanSpace.single i (1 : ℝ)) := by
     intro i
     rw [hφx_eq]
     rw [fderiv_chartPullback_eq_partialDeriv_scalarOnE
       (I := I) α f hy i]
   have h_partial_psi : ∀ j : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
         (scalarOnE (I := I) α (chartTestPullback (I := I) (M := M) α ψ))
         (extChartAt I α x) =
       fderiv ℝ ψ y (EuclideanSpace.single j (1 : ℝ)) := by
@@ -338,7 +337,7 @@ private theorem densityOnEuclid_inner_grad_eq_principalIntegrand
     have h1 : fderiv ℝ (chartPullback (I := I) α
             (chartTestPullback (I := I) (M := M) α ψ)) y
           (EuclideanSpace.single j (1 : ℝ)) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
           (scalarOnE (I := I) α (chartTestPullback (I := I) (M := M) α ψ))
           ((toEuclidean (E := E)).symm y) :=
       fderiv_chartPullback_eq_partialDeriv_scalarOnE
@@ -412,9 +411,9 @@ private theorem bilinear_identity_of_support_in_chartTarget
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
           ((gradG (I := I) g ⟨_, hψM⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       -∫ x, chartTestPullback (I := I) (M := M) α ψ x * ΔG (I := I) g ⟨_, hf⟩ x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) := by
     rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall h_LHS_swap_eq)]
     exact h_green
   set u : M → ℝ := fun x => g.inner x
@@ -425,7 +424,7 @@ private theorem bilinear_identity_of_support_in_chartTarget
   set v : M → ℝ := fun x =>
       chartTestPullback (I := I) (M := M) α ψ x * ΔG (I := I) g ⟨_, hf⟩ x with hv_def
   have hu_cont : Continuous u := by
-    have h_eq_action : u = tangentSectionAction (I := I)
+    have h_eq_action : u = DirectionalDerivative.tangentSectionAction (I := I)
         (gradG (I := I) g ⟨_, hψM⟩) f := by
       funext x
       rw [hu_def]
@@ -711,11 +710,11 @@ private theorem bilinear_identity_of_support_in_chartTarget
     · rw [Set.indicator_of_mem hy]
     · rw [Set.indicator_of_notMem hy, h_negDens_zero_off y hy]
   have h_LHS_M_to_volume :
-      ∫ x, u x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+      ∫ x, u x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y, B.principalIntegrand (chartPullback (I := I) α f) ψ y ∂volume := by
     rw [h_pull_LHS, h_LHS_setInt_eq, h_LHS_volume, h_LHS_setInt_to_int]
   have h_RHS_M_to_volume :
-      ∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+      ∫ x, v x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y, -negDensityLaplacianPullback (I := I) g hf α y * ψ y ∂volume := by
     rw [h_pull_RHS, h_RHS_setInt_eq, h_RHS_volume, h_RHS_setInt_to_int]
   have h_combine : ∫ y, B.principalIntegrand (chartPullback (I := I) α f) ψ y ∂volume =
@@ -755,11 +754,11 @@ private lemma negDensityLaplacianPullback_support_subset
         tsupport (ΔG (I := I) g ⟨_, hf⟩) ⊆ tsupport
           (fun x : M => ((gradG (I := I) g ⟨_, hf⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)) := by
-      change tsupport (divergenceG (I := I) g (gradG (I := I) g ⟨_, hf⟩)) ⊆
+      change tsupport (Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g (gradG (I := I) g ⟨_, hf⟩)) ⊆
         tsupport
           (fun x : M => ((gradG (I := I) g ⟨_, hf⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
-      exact tsupport_divergence_g_subset (I := I) g _
+      exact Integration.DivergenceTheorem.Global.tsupport_divergence_g_subset (I := I) g _
     have h_grad_support_sub_tsupp_f :
         tsupport (fun x : M => ((gradG (I := I) g ⟨_, hf⟩ :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)) ⊆ tsupport f := by
@@ -974,7 +973,7 @@ theorem chart_pulled_smooth_weak_solution
   exact bilinear_identity_of_smooth (I := I) (M := M) g α hf hf_cs hf_support B hB_c hB_match
     hψ
 
-end ChartBilinearSmooth
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear

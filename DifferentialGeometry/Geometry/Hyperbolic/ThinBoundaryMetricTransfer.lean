@@ -10,19 +10,16 @@ public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 
 public section
 
-open DifferentialGeometry.Geometry.Hyperbolic
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
+open Set TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -46,4 +43,4 @@ theorem cuspMetricErrorBound_transfer {W₀ P : CompactCarrier.{u}}
   rw [iterated_norm_congr H (cuspMetricError h H L) (cuspMetricError g H φ) heq k hp]
   exact hbd k hk p hp
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

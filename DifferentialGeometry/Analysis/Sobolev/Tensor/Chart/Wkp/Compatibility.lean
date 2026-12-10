@@ -27,12 +27,11 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -40,10 +39,9 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -75,7 +73,7 @@ theorem pouCutoffMul (α : M) (x : M) (v : ℝ) :
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secComp_coord
     (r s : ℕ) (S : RSTensorSection I M r s) (α : M)
-    (P : TensorCompIdx (E := E) r s) {x : M}
+    (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx : x ∈ (chartAt H α).source) :
     secChartComp (I := I) (M := M) r s S α P.1 P.2
         (toEuclidean (E := E) (extChartAt I α x)) =
@@ -83,22 +81,22 @@ theorem secComp_coord
   have : ContinuousSMul ℝ E := inferInstance
   have : T2Space E := inferInstance
   rw [secComp_apply_mem (I := I) (M := M) r s S α P.1 P.2
-      (toEuclidean_extChartAt_mem_chartTargetEuclid
+      (EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid
         (I := I) (M := M) α hx),
-    symm_toEuclidean_symm_toEuclidean_extChartAt
+    EigenvectorWeakSolution.SmoothRepresentative.symm_toEuclidean_symm_toEuclidean_extChartAt
       (I := I) (M := M) α hx]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem pouRawTrans
     (r s : ℕ) (S : RSTensorSection I M r s) (β α : M)
-    (P : TensorCompIdx (E := E) r s) {x : M}
+    (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hxα : x ∈ (chartAt H α).source) :
     ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
         secCompRaw (I := I) (M := M) r s S α P.1 P.2 x =
-      ∑ Q : TensorCompIdx (E := E) r s,
+      ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
             M → ℝ) x *
-          transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
+          ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
             secCompPou (I := I) (M := M) r s S β Q.1 Q.2 x := by
   classical
   by_cases hβ : ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0
@@ -125,14 +123,14 @@ theorem pouRawTrans
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem repCoeffEq
     (r s : ℕ) (β α : M)
-    (P Q : TensorCompIdx (E := E) r s) {v : EuclN → ℝ}
-    (hv : tsupport v ⊆ chartImagePOUTsupport (I := I) (M := M) β)
+    (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {v : EuclN → ℝ}
+    (hv : tsupport v ⊆ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) β)
     {x : M} (hxβ : x ∈ (chartAt H β).source) :
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        (transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
+        (ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
           v (toEuclidean (E := E) (extChartAt I β x))) =
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        (transportCoeffManifold (I := I) (M := M) r s β α P Q x *
+        (ChartTransition.transportCoeffManifold (I := I) (M := M) r s β α P Q x *
           v (toEuclidean (E := E) (extChartAt I β x))) := by
   classical
   have : ContinuousSMul ℝ E := inferInstance
@@ -149,7 +147,7 @@ theorem repCoeffEq
       M → ℝ) x = 1 :=
     chartKernelCutoff_eqOn_one (I := I) (M := M) α hxα_support
   have hy_support := hv (subset_tsupport _ hvx)
-  unfold chartImagePOUTsupport at hy_support
+  unfold Approximation.Density.chartImagePOUTsupport at hy_support
   obtain ⟨z, hz, hzy⟩ := hy_support
   obtain ⟨w, hw_support, hwz⟩ := hz
   have hwβ : w ∈ (chartAt H β).source :=
@@ -169,7 +167,7 @@ theorem repCoeffEq
       M → ℝ) x = 1 := by
     rw [← hwx]
     exact chartKernelCutoff_eqOn_one (I := I) (M := M) β hw_support
-  rw [transportCoeffManifold_apply, hχα, hχβ, one_mul, one_mul]
+  rw [ChartTransition.transportCoeffManifold_apply, hχα, hχβ, one_mul, one_mul]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem secPullLimitEq
@@ -179,14 +177,14 @@ theorem secPullLimitEq
       N ≤ m → N ≤ n →
       wkpTensorNorm (I := I) (M := M) k p
         ((u m).1 - (u n).1) ≤ ENNReal.ofReal ε)
-    (β α : M) (P : TensorCompIdx (E := E) r s) :
+    (β α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     secChartComp (I := I) (M := M) r s
         (secModelPull (I := I) (M := M) r s β
           (secModelLimit (I := I) (M := M) r s k hp u h_cauchy β))
         α P.1 P.2 =ᵐ[
       (volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y => ∑ Q : TensorCompIdx (E := E) r s,
+      (fun y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         secTransTerm (I := I) (M := M) r s β α P Q
           (secCompRep (I := I) (M := M) r s k hp u
             h_cauchy β Q.1 Q.2) y) := by
@@ -196,11 +194,11 @@ theorem secPullLimitEq
   have hmem : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α)),
       y ∈ chartTargetEuclid (I := I) (M := M) α :=
-    ae_restrict_mem (chartTargetEuclid_measurableSet (I := I) (M := M) α)
+    ae_restrict_mem (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α)
   filter_upwards [hmem] with y hy
   set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
   have hxα : x ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   rw [secComp_apply_mem (I := I) (M := M) r s _ α P.1 P.2 hy]
   unfold secCompPou
   by_cases hxβ : x ∈ (chartAt H β).source
@@ -240,9 +238,9 @@ theorem secPullLimitEq
       rw [hpull]
       exact L.map_zero
     have hproj :
-        tensorChartComponentProjection (E := E) r s P.1 P.2
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s P.1 P.2
             (0 : TensorRSModel r s ℝ E) = 0 :=
-      (tensorChartComponentProjection (E := E) r s P.1 P.2).map_zero
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s P.1 P.2).map_zero
     unfold secCompRaw
     rw [htriv, hproj, mul_zero]
     refine (Finset.sum_eq_zero (fun Q _ => ?_)).symm
@@ -253,12 +251,12 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem secCompDecomp
     (r s : ℕ)
     (S : RSTensorSection I M r s) (α : M)
-    (P : TensorCompIdx (E := E) r s) :
+    (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     secChartComp (I := I) (M := M) r s S α P.1 P.2 =ᵐ[
       (volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y => ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ∑ Q : TensorCompIdx (E := E) r s,
+      (fun y => ∑ β ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           secTransTerm (I := I) (M := M) r s β α P Q
             (secChartComp (I := I) (M := M) r s S β Q.1 Q.2) y) := by
   classical
@@ -267,25 +265,25 @@ theorem secCompDecomp
   have hmem : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α)),
       y ∈ chartTargetEuclid (I := I) (M := M) α :=
-    ae_restrict_mem (chartTargetEuclid_measurableSet (I := I) (M := M) α)
+    ae_restrict_mem (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α)
   filter_upwards [hmem] with y hy
   set x : M := (extChartAt I α).invFun
     ((toEuclidean (E := E)).toLinearEquiv.invFun y) with hx_def
   have hxα : x ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   rw [secComp_apply_mem (I := I) (M := M) r s S α P.1 P.2 hy]
   change secCompPou (I := I) (M := M) r s S α P.1 P.2 x = _
   unfold secCompPou
-  have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
+  have hsum := Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
   calc
-    _ = ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
+    _ = ∑ β ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
           (((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
             secCompRaw (I := I) (M := M) r s S α P.1 P.2 x) := by
       symm
       rw [← Finset.mul_sum, ← Finset.sum_mul, hsum, one_mul]
-    _ = ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ∑ Q : TensorCompIdx (E := E) r s,
+    _ = ∑ β ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           secTransTerm (I := I) (M := M) r s β α P Q
             (secChartComp (I := I) (M := M) r s S β Q.1 Q.2) y := by
       refine Finset.sum_congr rfl ?_
@@ -304,11 +302,11 @@ theorem secCompDecomp
         simp only [chartPullback_apply_of_mem (I := I) (M := M) β _ hxβ,
           transCoeffE_apply (I := I) (M := M) r s β α P Q hxβ,
           secComp_coord (I := I) (M := M) r s S β Q hxβ,
-          transportCoeffManifold_apply]
+          ChartTransition.transportCoeffManifold_apply]
         have hcut := pouCutoffMul (I := I) (M := M) α x
           (((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
               M → ℝ) x *
-            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
+            ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
               secCompPou (I := I) (M := M) r s S β Q.1 Q.2 x)
         simpa only [mul_assoc] using hcut
       · have hρβ : ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0 := by

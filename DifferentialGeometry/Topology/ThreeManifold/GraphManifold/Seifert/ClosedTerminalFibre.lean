@@ -15,11 +15,11 @@ open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 theorem mem_pieceImage_cases₃ {m₀ m₁ m₂ : Fin d.fillingCount}
     (hcov : ∀ n, n = m₀ ∨ n = m₁ ∨ n = m₂) (w : W.Carrier) :
@@ -80,14 +80,14 @@ theorem isPathConnected_middle₃ {m₀ m₁ m₂ : Fin d.fillingCount} (h01 : m
   rw [heq]
   exact (((B.presentation.isPathConnected_pieceImage _).union
     (B.presentation.isPathConnected_seamCollar _)
-    ⟨_, B.seamSurface_subset_pieceImage_none m₀ ⟨torusBase, rfl⟩,
-      B.presentation.seamTorus_mem_seamCollar _ torusBase⟩).union
+    ⟨_, B.seamSurface_subset_pieceImage_none m₀ ⟨DehnFilling.torusBase, rfl⟩,
+      B.presentation.seamTorus_mem_seamCollar _ DehnFilling.torusBase⟩).union
     (B.presentation.isPathConnected_seamCollar _)
-    ⟨_, Or.inl (B.seamSurface_subset_pieceImage_none m₁ ⟨torusBase, rfl⟩),
-      B.presentation.seamTorus_mem_seamCollar _ torusBase⟩).union
+    ⟨_, Or.inl (B.seamSurface_subset_pieceImage_none m₁ ⟨DehnFilling.torusBase, rfl⟩),
+      B.presentation.seamTorus_mem_seamCollar _ DehnFilling.torusBase⟩).union
     (B.presentation.isPathConnected_seamCollar _)
-    ⟨_, Or.inl (Or.inl (B.seamSurface_subset_pieceImage_none m₂ ⟨torusBase, rfl⟩)),
-      B.presentation.seamTorus_mem_seamCollar _ torusBase⟩
+    ⟨_, Or.inl (Or.inl (B.seamSurface_subset_pieceImage_none m₂ ⟨DehnFilling.torusBase, rfl⟩)),
+      B.presentation.seamTorus_mem_seamCollar _ DehnFilling.torusBase⟩
 
 theorem exists_bijective_middleRetraction₃ {m₀ m₁ m₂ : Fin d.fillingCount} (h01 : m₀ ≠ m₁)
     (h02 : m₀ ≠ m₂) (h12 : m₁ ≠ m₂) (hcov : ∀ n, n = m₀ ∨ n = m₁ ∨ n = m₂) :
@@ -261,8 +261,8 @@ private theorem exists_fibreClass_commute_of_three_fillings
       Subset.antisymm (fun w hw => hNcases w hw) (union_subset hL₀N hMN)
     rw [heq]
     exact (G.isPathConnected_leftRegion _).union hpcM
-      ⟨_, Or.inr (G.seamTorus_mem_seamCollar _ torusBase),
-        hc₀M (G.seamTorus_mem_seamCollar _ torusBase)⟩
+      ⟨_, Or.inr (G.seamTorus_mem_seamCollar _ DehnFilling.torusBase),
+        hc₀M (G.seamTorus_mem_seamCollar _ DehnFilling.torusBase)⟩
   have hcov₀ : (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) ∪
       Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩
@@ -405,7 +405,7 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
 end SeifertBlock
 
 theorem exists_closedFibreClass_commute (Q : ConnectedClosedOrientedManifold.{u} 3)
-    (d : SeifertData) (B : SeifertBlock (NoCuts.carrier Q) d) (hclosed : d.ports = 0) :
+    (d : Seifert.Data.SeifertData) (B : SeifertBlock (Geometrization.carrier Q) d) (hclosed : d.ports = 0) :
     ∃ p : B.presentation.components.piece (B.piece none),
       ∀ g : FundamentalGroup Q.Carrier (B.productToCarrier p),
         g * B.fibreClass p = B.fibreClass p * g := by
@@ -419,7 +419,7 @@ theorem exists_closedFibreClass_commute (Q : ConnectedClosedOrientedManifold.{u}
   · exact B.exists_fibreClass_commute_of_fillingCount_eq_three h
 
 theorem exists_closedData_orbChi_eq_zero_euler_eq_zero :
-    ∃ d : SeifertData, d.ports = 0 ∧ d.cones = [(3, 1), (3, 1), (3, -2)] ∧ d.normals = [] ∧
+    ∃ d : Seifert.Data.SeifertData, d.ports = 0 ∧ d.cones = [(3, 1), (3, 1), (3, -2)] ∧ d.normals = [] ∧
       d.orbChi = 0 ∧ d.euler = 0 := by
   refine ⟨⟨3, 0, [(3, 1), (3, 1), (3, -2)], [], by norm_num, le_rfl, ?_, ?_, rfl⟩,
     rfl, rfl, rfl, ?_, ?_⟩
@@ -429,7 +429,7 @@ theorem exists_closedData_orbChi_eq_zero_euler_eq_zero :
   · intro c hc
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl | rfl <;> norm_num
-  · norm_num [SeifertData.orbChi]
-  · norm_num [SeifertData.euler]
+  · norm_num [Seifert.Data.SeifertData.orbChi]
+  · norm_num [Seifert.Data.SeifertData.euler]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

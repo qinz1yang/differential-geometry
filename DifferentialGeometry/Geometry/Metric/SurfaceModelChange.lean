@@ -58,18 +58,18 @@ def toSurfaceModel : N ≃ₘ⟮𝓘(ℝ, MM2), surfaceModel⟯ N :=
   ContinuousLinearEquiv.toTransContinuousLinearEquiv 𝓘(ℝ, MM2) N ((EuclideanSpace.equiv (Fin 2) ℝ).symm)
 
 theorem toSurfaceModel_metric (g : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) :
-    Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm =
       g.transContinuousLinearEquiv ((EuclideanSpace.equiv (Fin 2) ℝ).symm) :=
   rfl
 
 theorem pullback_toSurfaceModel_metric (g : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) :
-    Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm)
       (toSurfaceModel N) = g :=
   SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g ((EuclideanSpace.equiv (Fin 2) ℝ).symm)
 
 theorem toSurfaceModel_scalar (g : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) (x : N) :
-    metricScalarAt (Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm) x =
+    metricScalarAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm) x =
       metricScalarAt g x :=
-  DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross g (toSurfaceModel N).symm x
+  DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross g (toSurfaceModel N).symm x
 
 end DifferentialGeometry.Geometry

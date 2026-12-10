@@ -11,8 +11,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -20,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem strip_R {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strip_R {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBig : ∀ σ ℓ wst A : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst → 0 < A →
       ∃ B T₁ b₁ : ℝ, 0 < B ∧ 0 < T₁ ∧ 0 < b₁ ∧
@@ -36,7 +35,7 @@ theorem strip_R {P : OrientedThreeStage.{u}} {g : P.Metric}
             (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
             (σ * r) ∧
           ENNReal.ofReal (wst * (σ * r) ^ 3) ≤
-            ballVolume (N.stageMetric (N.activeStage w) w)
+            DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
               (σ * r)) →
         ∀ (w : Icc (0 : ℝ) N.horizon) (haw : a' ≤ w) (hwa : w ≤ a),
@@ -75,7 +74,7 @@ theorem strip_R {P : OrientedThreeStage.{u}} {g : P.Metric}
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
               (σ * r) ∧
             ENNReal.ofReal (wst * (σ * r) ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage w) w)
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
                 (σ * r)) →
         ∃ (ae : Icc (0 : ℝ) N.horizon) (haa : ae ≤ a)

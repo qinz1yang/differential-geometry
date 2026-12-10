@@ -14,8 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,14 +36,14 @@ variable [BoundarylessManifold I M] [BoundarylessManifold I N]
 
 theorem totalScalarCurvature_pullbackMetric
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) :
-    totalScalarCurvature (Diffeomorph.pullbackMetric g Phi) = totalScalarCurvature g := by
+    totalScalarCurvature (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi) = totalScalarCurvature g := by
   unfold totalScalarCurvature
   simp_rw [metricScalarAt_pullback]
   exact integral_pullbackMetric_comp g Phi (fun y => metricScalarAt (I := I) g y)
 
 theorem surfaceEntropy_pullbackMetric
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) :
-    surfaceEntropy (Diffeomorph.pullbackMetric g Phi) = surfaceEntropy g := by
+    surfaceEntropy (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi) = surfaceEntropy g := by
   unfold surfaceEntropy
   simp_rw [metricScalarAt_pullback, surfaceArea_pullbackMetric]
   exact integral_pullbackMetric_comp g Phi

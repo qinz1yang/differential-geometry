@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -23,10 +23,10 @@ theorem chartLeadingPlaneProjection_center_conductivity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
     {N : E} (hN : chartLeadingPlaneProjection g p x b N = 0)
     (hunit : chartGramBilin g p x N N = 1) :
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let G : (ℂ →L[ℝ] ℝ) → Matrix (Fin 2) (Fin 2) ℝ := fun ell i j =>
       chartGramBilin g p x
@@ -36,7 +36,7 @@ theorem chartLeadingPlaneProjection_center_conductivity
       Analysis.planarConductivity (G ell 0 0) (G ell 1 1) (G ell 0 1)
     A 0 = 1 ∧ HasFDerivAt A
       (0 : (ℂ →L[ℝ] ℝ) →L[ℝ] Matrix (Fin 2) (Fin 2) ℝ) (0 : ℂ →L[ℝ] ℝ) := by
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+  let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
     (fun i => (2 : ℝ) * (w * b i).re)
   let G : (ℂ →L[ℝ] ℝ) → Matrix (Fin 2) (Fin 2) ℝ := fun ell i j =>
     chartGramBilin g p x

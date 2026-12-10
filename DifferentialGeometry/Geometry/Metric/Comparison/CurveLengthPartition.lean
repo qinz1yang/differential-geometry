@@ -19,7 +19,7 @@ theorem sum_toReal_riemannianEDistOf_le_arcLength (g : SmoothRiemannianMetric I 
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ)
     (a : ℕ → ℝ) (ha : Monotone a) (n : ℕ) :
     (∑ i ∈ Finset.range n, (riemannianEDistOf g (γ (a i)) (γ (a (i + 1)))).toReal) ≤
-      Geometry.Riemannian.Variation.arcLength g γ (a 0) (a n) := by
+      DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength g γ (a 0) (a n) := by
   let v : ℝ → TangentBundle I M := fun t =>
     ⟨γ t, mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)⟩
   have hv : Continuous v :=
@@ -38,11 +38,11 @@ theorem sum_toReal_riemannianEDistOf_le_arcLength (g : SmoothRiemannianMetric I 
       have hab : a i ≤ a (i + 1) := ha (Nat.le_succ i)
       have hdist := riemannianEDistOf_le_arcLength g hab hγ.contMDiffOn
       have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdist
-      have hnonneg : 0 ≤ Geometry.Riemannian.Variation.arcLength g γ (a i) (a (i + 1)) :=
+      have hnonneg : 0 ≤ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength g γ (a i) (a (i + 1)) :=
         intervalIntegral.integral_nonneg hab (fun t _ => Real.sqrt_nonneg _)
       rw [ENNReal.toReal_ofReal hnonneg] at h
       exact h
-    _ = Geometry.Riemannian.Variation.arcLength g γ (a 0) (a n) :=
+    _ = DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength g γ (a 0) (a n) :=
       intervalIntegral.sum_integral_adjacent_intervals (fun _ _ => hs.intervalIntegrable _ _)
 
 end DifferentialGeometry

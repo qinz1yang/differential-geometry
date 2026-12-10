@@ -10,15 +10,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem regularCrossing_of_samePresentation
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {E : EventData.MetricCutCapEvent P Q a s} {F : EventData.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F) {p : P.Carrier} {q : Q.Carrier} {p' : P'.Carrier}
     {q' : Q'.Carrier} (hp : HEq p p') (hq : HEq q q') (h : E.RegularCrossing p q) :
     F.RegularCrossing p' q' := by
@@ -37,8 +37,8 @@ theorem regularCrossing_of_samePresentation
   exact h
 
 theorem terminal_normSq_of_samePresentation
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {E : EventData.MetricCutCapEvent P Q a s} {F : EventData.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F) (x : E.incoming.terminalRegularOpen)
     (x' : F.incoming.terminalRegularOpen) (hx : HEq x.1 x'.1) :
     normSq0S E.terminal.metric x 4 (metricRm04At E.terminal.metric x) =
@@ -59,7 +59,7 @@ theorem terminal_normSq_of_samePresentation
   cases hmet
   rfl
 
-theorem isTracedRegion_of_samePresentation {H K : ObservedHistory.{u}}
+theorem isTracedRegion_of_samePresentation {H K : EventData.ObservedHistory.{u}}
     (R : H.SamePresentation K) (t : Icc (0 : ℝ) H.horizon) (t' : Icc (0 : ℝ) K.horizon)
     (htt : (t : ℝ) = t') (p : (H.stageAt t).Carrier) (p' : (K.stageAt t').Carrier)
     (hp : HEq p p') {ρ τ C : ℝ} (h : H.isTracedRegion t p ρ τ C) :
@@ -81,28 +81,28 @@ theorem isTracedRegion_of_samePresentation {H K : ObservedHistory.{u}}
   subst hpp
   obtain ⟨hρ, hτ, a, hat, ha, htr⟩ := h
   refine ⟨hρ, hτ, a, hat, ha, fun x hx => ?_⟩
-  have hx' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq rfl (hm _ t.1 (ObservedHistory.activeStage_mem _ t))
+  have hx' := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq rfl (hm _ t.1 (EventData.ObservedHistory.activeStage_mem _ t))
     HEq.rfl HEq.rfl ρ).mpr hx
   obtain ⟨A, hA⟩ := htr x hx'
   refine ⟨BackwardPointTrace.mk A.point A.endpoint_eq (fun i hf hl =>
       regularCrossing_of_samePresentation (he i) HEq.rfl HEq.rfl (A.crossing i hf hl)),
     fun s has hst => ?_, fun i hf hl => ?_⟩
-  · exact (le_of_eq (LongTime.rmNormSq_heq rfl (hm _ s.1 (ObservedHistory.activeStage_mem _ s))
+  · exact (le_of_eq (LongTime.rmNormSq_heq rfl (hm _ s.1 (EventData.ObservedHistory.activeStage_mem _ s))
       HEq.rfl).symm).trans (hA.1 s has hst)
   · exact (le_of_eq (terminal_normSq_of_samePresentation (he i)
       ⟨A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
         (A.crossing i hf hl).mem_terminalRegularRegion _⟩ _ HEq.rfl).symm).trans
       (hA.2 i hf hl)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem sliceTowerTraceAt (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (s : RegularSlice F.observation) (k : ℕ)
     (t : Icc (0 : ℝ) (F.tower.history k).toHistory.horizon) (ht : (t : ℝ) = s.time) :
     SliceTowerTraceAt F s k t := by
   let c : ℕ := Nat.ceil s.time
-  let Hk : ObservedHistory.{u} := (F.tower.history k).toHistory
-  let Hc : ObservedHistory.{u} := (F.tower.history c).toHistory
+  let Hk : EventData.ObservedHistory.{u} := (F.tower.history k).toHistory
+  let Hc : EventData.ObservedHistory.{u} := (F.tower.history c).toHistory
   have hkH : Hk.horizon = (k : ℝ) := F.observation.horizon_eq k
   have hcH : Hc.horizon = (c : ℝ) := F.observation.horizon_eq c
   have hck : c ≤ k := by
@@ -122,11 +122,11 @@ theorem sliceTowerTraceAt (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery
   refine ⟨hZc.trans (hZ2.trans hZ3), ?_, ?_⟩
   · exact hMc.trans ((R1.symm.sliceMetric_heq tc).trans (Hk.restrict_sliceMetric u tu))
   · intro x y hxy ρ τ K htr
-    let yc : (Hc.stageAt tc).Carrier := cast (congrArg OrientedThreeStage.Carrier hZc) x
+    let yc : (Hc.stageAt tc).Carrier := cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hZc) x
     have hyc : HEq yc x := cast_heq _ _
     have hc_tr := hTc x yc hyc.symm ρ τ K htr
     let yu : ((Hk.restrict u).stageAt tu).Carrier :=
-      cast (congrArg OrientedThreeStage.Carrier hZ2) yc
+      cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hZ2) yc
     have hyu : HEq yu yc := cast_heq _ _
     have hu_tr := isTracedRegion_of_samePresentation R1.symm tc tu rfl yc yu hyu.symm hc_tr
     have hk_tr := (LongTime.isTracedRegion_restrict_iff_of_observedHistory Hk u tu yu ρ τ K).mp hu_tr

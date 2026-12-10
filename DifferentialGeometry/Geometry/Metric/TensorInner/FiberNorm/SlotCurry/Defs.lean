@@ -10,10 +10,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry
 
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -25,10 +25,10 @@ noncomputable def slot0Curry
     {n : ℕ} (e : Fin n → TangentSpace I x) (K₀ : Fin 0 → Fin n)
     (T : TensorRSSpace 0 (s + 1) I x) (a : Fin n) :
     TensorRSSpace 0 s I x :=
-  (tensor00Scalar (I := I) (M := M) x).smulRight
+  (OrthonormalFrame.tensor00Scalar (I := I) (M := M) x).smulRight
     (tensor0SCurry (I := I) (M := M) s x
       ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-        (coframeS (I := I) (M := M) g x 0 e K₀))
+        (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀))
       (e a))
 
 lemma slot0Curry_apply
@@ -38,15 +38,15 @@ lemma slot0Curry_apply
     (τ : Tensor0SSpace 0 I x) :
     (slot0Curry (I := I) (M := M) g x s e K₀ T a :
         Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x) τ =
-      tensor00Scalar (I := I) (M := M) x τ •
+      OrthonormalFrame.tensor00Scalar (I := I) (M := M) x τ •
         (tensor0SCurry (I := I) (M := M) s x
           ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-            (coframeS (I := I) (M := M) g x 0 e K₀))
+            (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀))
           (e a)) := by
-  change ((tensor00Scalar (I := I) (M := M) x).smulRight
+  change ((OrthonormalFrame.tensor00Scalar (I := I) (M := M) x).smulRight
     (tensor0SCurry (I := I) (M := M) s x
       ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-        (coframeS (I := I) (M := M) g x 0 e K₀))
+        (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀))
       (e a))) τ = _
   rw [ContinuousLinearMap.smulRight_apply]
 
@@ -64,20 +64,20 @@ lemma fiberNormSqComponent_slot0Curry
     (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 0 x).symm
       ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
         (fun k => g.inner x (e (K₀ k)))) with hωK
-  have hωco : ωK = coframeS (I := I) (M := M) g x 0 e K₀ := by
+  have hωco : ωK = OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀ := by
     rw [hωK]
     rfl
   set B : Tensor0SSpace (s + 1) I x :=
     (T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-      (coframeS (I := I) (M := M) g x 0 e K₀) with hB
+      (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀) with hB
   rw [slot0Curry_apply (I := I) (M := M) g x s e K₀ T a ωK, hωco, ← hB]
-  have hscalar : tensor00Scalar (I := I) (M := M) x
-      (coframeS (I := I) (M := M) g x 0 e K₀) = 1 := by
-    rw [tensor00Scalar_apply (I := I) (M := M) x _ (fun k : Fin 0 => k.elim0),
-      coframeS_apply (I := I) (M := M) g x 0 e K₀]
+  have hscalar : OrthonormalFrame.tensor00Scalar (I := I) (M := M) x
+      (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀) = 1 := by
+    rw [OrthonormalFrame.tensor00Scalar_apply (I := I) (M := M) x _ (fun k : Fin 0 => k.elim0),
+      OrthonormalFrame.coframeS_apply (I := I) (M := M) g x 0 e K₀]
     simp
   rw [hscalar, one_smul]
-  have hcurry := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+  have hcurry := Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
     (n := s) (b := x) B (e a) (fun k : Fin s => e (J' k))
   have htuple : (fun k : Fin (s + 1) => e ((Fin.cons a J' : Fin (s + 1) → Fin n) k)) =
       Fin.cons (e a) (fun k : Fin s => e (J' k)) := by
@@ -126,7 +126,7 @@ theorem riemannianFiberNormSq_succ_eq_sum_slot0Curry
     intro S; rfl
   refine ⟨n, e, fun k => k.elim0, hn_def, ?_⟩
   set K₀ : Fin 0 → Fin n := fun k => k.elim0 with hK₀
-  rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x (s + 1) e hreprSucc T K₀]
+  rw [OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x (s + 1) e hreprSucc T K₀]
   rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
         (fun (pr : Fin n × (Fin s → Fin n)) =>
           (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1) T n e K₀
@@ -136,10 +136,10 @@ theorem riemannianFiberNormSq_succ_eq_sum_slot0Curry
         (fun pr => by simp [Fin.consEquiv])]
   rw [Fintype.sum_prod_type]
   refine Finset.sum_congr rfl (fun a _ => ?_)
-  rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
+  rw [OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
         (slot0Curry (I := I) (M := M) g x s e K₀ T a) K₀]
   refine Finset.sum_congr rfl (fun J' _ => ?_)
   rw [fiberNormSqComponent_slot0Curry (I := I) (M := M) g x s e K₀ T a J']
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry

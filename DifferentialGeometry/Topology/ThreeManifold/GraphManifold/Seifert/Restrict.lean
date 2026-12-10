@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def preimageValHomeomorph {X : Type*} [TopologicalSpace X] (U : Set X) (A : Set X)
     (h : A ⊆ U) : (Subtype.val ⁻¹' A : Set U) ≃ₜ A where
@@ -243,7 +243,7 @@ def restrictGluing :
     (T.keptSeam S j).val
     fun e => h ((Fintype.equivFin _).symm.injective (Subtype.ext e))).preimage Subtype.val
 
-def restrictPairing : TorusPairing (T.subCarrier S) where
+def restrictPairing : Geometrization.GraphPresentation.TorusPairing (T.subCarrier S) where
   count := Fintype.card (T.KeptSeam S)
   gluing := T.restrictGluing S
   leftParam j := (T.pairing.leftParam (T.keptSeam S j).val).trans
@@ -318,7 +318,7 @@ theorem restrictSide_equivFin (a : T.RestrictSide S) :
     T.restrictSide S (Fintype.equivFin _ a) = a :=
   (Fintype.equivFin _).symm_apply_apply a
 
-def restrictBoundaryTori : BoundaryTori (T.subCarrier S) (Fintype.card (T.RestrictSide S)) where
+def restrictBoundaryTori : Geometrization.GraphPresentation.BoundaryTori (T.subCarrier S) (Fintype.card (T.RestrictSide S)) where
   collar j := T.subCollar S (T.restrictSide S j).val (T.restrictSide S j).property.1
   source_eq j := T.subCollar_source S _ _
   boundary_zero j t := by
@@ -917,4 +917,4 @@ end Side
 
 end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

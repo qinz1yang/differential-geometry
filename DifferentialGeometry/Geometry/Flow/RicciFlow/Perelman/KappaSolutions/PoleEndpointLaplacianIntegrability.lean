@@ -26,7 +26,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -48,14 +48,14 @@ private theorem locallyIntegrableOn_weak_log_coefficient
   exact DifferentialGeometry.Analysis.locallyIntegrableOn_mul_quadraticForm_fderiv
     hΩ hf rho R q B hrho hR hq hB π μ
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped ContDiff _root_.Manifold BigOperators
@@ -66,19 +66,19 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -109,17 +109,17 @@ private theorem continuousOn_chartInvGramOnE_of_chartGradientBilin
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem continuousOn_poleEndpoint_chart_coefficients
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
     (a : P.M)
     (k : ℕ) {J : Set ℝ} {V : Set E} (hJ : J ⊆ Ici 1)
     (hV : V ⊆ (extChartAt I a).target) :
     ContinuousOn
-      (fun p : ℝ × E => chartDensityOnE (gSeqExt Phi R bf hsrc k (1 - p.1)) a p.2)
+      (fun p : ℝ × E => chartDensityOnE (Compactness.Fields.gSeqExt Phi R bf hsrc k (1 - p.1)) a p.2)
       (J ×ˢ V) ∧
       ContinuousOn
         (fun p : ℝ × E =>
-          chartGradientBilin (gSeqExt Phi R bf hsrc k (1 - p.1)) a ((extChartAt I a).symm p.2))
+          chartGradientBilin (Compactness.Fields.gSeqExt Phi R bf hsrc k (1 - p.1)) a ((extChartAt I a).symm p.2))
         (J ×ˢ V) := by
   have hpair : ContinuousOn (fun p : ℝ × E => (1 - p.1, p.2)) (J ×ˢ V) :=
     (continuousOn_const.sub continuousOn_fst).prodMk continuousOn_snd
@@ -130,26 +130,26 @@ private theorem continuousOn_poleEndpoint_chart_coefficients
     change 1 - p.1 ≤ 0
     exact sub_nonpos.mpr (mem_Ici.mp (hJ hp.1))
   constructor
-  · have h := continuousOn_chartDensity_gSeqExt Phi R bf hsrc htgt k a
+  · have h := Compactness.Fields.continuousOn_chartDensity_gSeqExt Phi R bf hsrc htgt k a
       (K := (extChartAt I a).target) Subset.rfl
     simpa only [chartDensityOnE, Function.comp_def] using h.comp hpair hpairMem
-  · have h := continuousOn_smul_chartGradientBilin_gSeqExt Phi R bf hsrc htgt k a
+  · have h := Compactness.Fields.continuousOn_smul_chartGradientBilin_gSeqExt Phi R bf hsrc htgt k a
       (K := (extChartAt I a).target) Subset.rfl (fun _ => (1 : ℝ)) continuousOn_const
     have hplain : ContinuousOn
-        (fun p : ℝ × E => chartGradientBilin (gSeqExt Phi R bf hsrc k p.1)
+        (fun p : ℝ × E => chartGradientBilin (Compactness.Fields.gSeqExt Phi R bf hsrc k p.1)
           a ((extChartAt I a).symm p.2))
         ((Y).D.carrier ×ˢ (extChartAt I a).target) := by
       simpa only [one_smul] using h
     simpa only [Function.comp_def] using hplain.comp hpair hpairMem
 
 theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rhs
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
     (p0 : F.M) (a : P.M) {K : Set P.M} (hK : IsCompact K)
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
       let metric : ℝ → SmoothRiemannianMetric I P.M :=
-        fun s => gSeqExt Phi R bf hsrc k (1 - s)
+        fun s => Compactness.Fields.gSeqExt Phi R bf hsrc k (1 - s)
       let ell : ℝ → P.M → ℝ :=
         fun s y => redLength ((U).term (phi k)).S 0 p0 (Phi.map k y) s
       let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2
@@ -209,7 +209,7 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
     intro p hp
     exact mul_ne_zero two_ne_zero (ne_of_gt (lt_trans zero_lt_one (mem_Ioi.mp (hJpos hp.1))))
   have hc : LocallyIntegrableOn c Ω (volume.prod μ) :=
-    DifferentialGeometry.Analysis.locallyIntegrableOn_weak_log_coefficient
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.locallyIntegrableOn_weak_log_coefficient
       hΩ hlip rho S qterm B hrho hS hqterm hB π (volume.prod μ)
   apply hc.congr
   refine ((ae_restrict_of_ae (hlip.ae_differentiableAt_of_isOpen
@@ -227,7 +227,7 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
     simpa only [extChartAt_source] using (extChartAt I a).map_target (hVt hp.2)
   have hmd : MDifferentiableAt I 𝓘(ℝ, ℝ) (ell p.1)
       ((extChartAt I a).symm p.2) :=
-    mdifferentiableAt_of_differentiableAt_scalarOnE (hVt hp.2) hdf
+    Coordinates.Fields.mdifferentiableAt_of_differentiableAt_scalarOnE (hVt hp.2) hdf
   have hds : fderiv ℝ (fun z => f (p.1, z)) p.2 = dj p := by
     change fderiv ℝ (fun z => f (p.1, z)) p.2 =
       (fderiv ℝ f p).comp (ContinuousLinearMap.inr ℝ ℝ E)
@@ -245,11 +245,11 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
     (fun t : ℝ => rho p * ((1 / 2 : ℝ) * t - (1 / 2 : ℝ) * S p + qterm p)) hgrad.symm
 
 theorem locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_flux
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
     (p0 : F.M) (a : P.M) (k : ℕ) {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     let metric : ℝ → SmoothRiemannianMetric I P.M :=
-      fun s => gSeqExt Phi R bf hsrc k (1 - s)
+      fun s => Compactness.Fields.gSeqExt Phi R bf hsrc k (1 - s)
     let ell : ℝ → P.M → ℝ :=
       fun s y => redLength ((U).term (phi k)).S 0 p0 (Phi.map k y) s
     let f : ℝ × E → ℝ := fun p => scalarOnE (I := I) a (ell p.1) p.2
@@ -293,4 +293,4 @@ theorem locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_flux
   rw [hs]
   rfl
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions

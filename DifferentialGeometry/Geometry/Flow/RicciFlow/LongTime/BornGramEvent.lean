@@ -16,7 +16,7 @@ noncomputable section
 
 open Set Bundle Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -24,28 +24,28 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
+theorem commonFlow_closedGram_traced (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hlt : (a : ℝ) < t)
     (U : TopologicalSpace.Opens (H.stageAt t).Carrier)
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → U → (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (htr : ∀ x : U, ∃ B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) x.val, ∀ j, f j x = B.point j.val j.property.1 j.property.2)
-    (S : SolutionFamily (I := ThreeModel) (M := U))
-    (hS : IsSolutionOn S (RealTimeInterval.closed a.val t.val hat))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat))
     (hmetric : ∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
       ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
         S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j))
-    (x₀ : U) (i k : Fin (Module.finrank ℝ ThreeSpace)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × U => Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
-      (Icc a.val t.val ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) := by
+    (x₀ : U) (i k : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
+      (Icc a.val t.val ×ˢ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x₀).baseSet) := by
   classical
   by_cases hpos : H.time (H.activeStage t) < t
   · exact commonFlow_closedGram H hat hlt hpos f hf S hS hmetric x₀ i k
   have htime : H.time (H.activeStage t) = t :=
     le_antisymm (H.activeStage_time_le t) (not_lt.mp hpos)
-  set B := (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet with hB
+  set B := (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x₀).baseSet with hB
   have hne0 : H.activeStage t ≠ 0 := by
     intro h0
     have h := htime
@@ -70,7 +70,7 @@ theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
     ⟨(htr x).choose⟩
   let Ψ : U → H.backwardSurvivorDomain (H.activeStage a) (H.activeStage t) hle :=
     fun x => ⟨x.val, hsurv x⟩
-  have hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ := fun x =>
+  have hΨ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict hsurv (isLocalDiffeomorph_subtype_val U x)
   have hmap : ∀ (j : H.StageInterval (H.activeStage a) (H.activeStage t)),
       H.backwardSurvivorMap (H.activeStage a) (H.activeStage t) hle j.val
@@ -96,10 +96,10 @@ theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
         ⟨e.castSucc, hfirst, e.castSucc_lt_succ.le.trans hlast⟩
       have hdom : v ∈ H.stageDomain e.castSucc := by
         have hd : H.stageDomain e.castSucc = Ico (H.time e.castSucc) (H.time e.succ) := by
-          simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
+          simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc]
         rw [hd, hetime]
         exact ⟨(le_max_right _ _).trans hv.1, hvt⟩
-      rw [hmetric jj v hva hdom, ObservedHistory.stageMetric_castSucc_apply]
+      rw [hmetric jj v hva hdom, EventData.ObservedHistory.stageMetric_castSucc_apply]
       have hslab : slab v = localPullMetric ((H.event e).incoming.flow.metric v)
           (H.backwardSurvivorMap (H.activeStage a) (H.activeStage t) hle e.castSucc hfirst
             (e.castSucc_lt_succ.le.trans hlast))
@@ -127,40 +127,40 @@ theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
         H.backwardSurvivorSlabMetric_terminal (H.activeStage a) (H.activeStage t) hle e hfirst hlast
       rw [hslab, localPullMetric_comp _ _ _ _ hΨ ((hmap jj) ▸ hf jj)]
       exact localPullMetric_congr_fun _ _ _ (hmap jj).symm
-  have hright : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × U => Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
+  have hright : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
       (Icc c t.val ×ˢ B) := by
     have hsub : Icc c t.val ⊆ Icc (H.time e.castSucc) (H.time e.succ) := fun v hv =>
       ⟨(le_max_right _ _).trans hv.1, hv.2.trans hetime.ge⟩
-    refine chartGramMatrix_joint_contMDiffOn_of_pullback slab (Icc c t.val)
+    refine DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback slab (Icc c t.val)
       ((H.backwardSurvivorSlabMetric_jointContMDiffOn (H.activeStage a) (H.activeStage t) hle e
         hfirst hlast).mono
         (prod_mono hsub subset_rfl)) (fun v => S.metric v) Ψ hΨ.contMDiff ?_ x₀ i k
     intro v hv x u w
     rw [hSv v hv, localPullMetric_inner]
-  have hint : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × U => Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
+  have hint : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
       (Ioo a.val t.val ×ˢ B) :=
-    hS.smoothMetric.chartGramMatrix_contDiffOn (G := (S.family (RealTimeInterval.closed a.val t.val hat))) (fun _ h => h) x₀ i k
+    hS.smoothMetric.chartGramMatrix_contDiffOn (G := (S.family (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat))) (fun _ h => h) x₀ i k
   let ja : H.StageInterval (H.activeStage a) (H.activeStage t) := ⟨H.activeStage a, le_rfl, hle⟩
   have hja : ja.val = Fin.last H.eventCount → H.time ja.val < H.horizon := fun _ =>
     (H.activeStage_time_le a).trans_lt (hlt.trans_le t.2.2)
-  have hleft : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × U => Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
+  have hleft : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
       ((Icc a.val t.val ∩ H.stageDomain ja.val) ×ˢ B) := by
-    let S' : SolutionFamily (I := ThreeModel) (M := (H.stage ja.val).Carrier) := { metric := H.stageMetric ja.val }
+    let S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage ja.val).Carrier) := { metric := H.stageMetric ja.val }
     have hsm := stageMetric_smoothUpTo H ja.val hja
-    have hpb := SolutionFamily.localPullback_chartGramMatrix_joint_contMDiffOn S' (f ja) (hf ja)
+    have hpb := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.localPullback_chartGramMatrix_joint_contMDiffOn S' (f ja) (hf ja)
       (H.stageDomain ja.val)
-      (fun y₀ i' k' => chartGramMatrix_joint_contMDiffOn (H.stageMetric ja.val)
+      (fun y₀ i' k' => DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn (H.stageMetric ja.val)
         (H.stageDomain ja.val) hsm.jointContMDiffOn y₀ i' k') x₀ i k
     refine (hpb.mono (prod_mono inter_subset_right subset_rfl)).congr ?_
     intro q hq
-    change Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k =
-      Tensor.Coordinates.chartGramMatrix
+    change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
         (localPullMetric (H.stageMetric ja.val q.1) (f ja) (hf ja)) x₀ q.2 i k
     rw [hmetric ja q.1 hq.1.1 hq.1.2]
-  refine DifferentialGeometry.Geometry.Curvature.contMDiffOn_chartGramMatrix_of_closedWindow
+  refine DifferentialGeometry.Geometry.Metric.Family.contMDiffOn_chartGramMatrix_of_closedWindow
     (B := B) S.metric x₀ i k hint ?_ ?_
   · obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain H (H.activeStage a)
       (H.activeStage_mem a)
@@ -173,15 +173,15 @@ theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
 
 theorem exists_reset_shi_commonFlow_scaled_traced (N : ℕ) (T R K : ℝ) (hR : 0 < R)
     (A : ℕ → ℝ) (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
-    ∃ B : ℝ, 1 ≤ B ∧ ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    ∃ B : ℝ, 1 ≤ B ∧ ∀ (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       (Q : ℝ) (hQ : 0 < Q),
       (a : ℝ) < t → Q * ((t : ℝ) - a) ≤ T →
       ∀ (U : TopologicalSpace.Opens (H.stageAt t).Carrier)
         (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → U →
           (H.stage j.val).Carrier)
-        (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
-        (S : SolutionFamily (I := ThreeModel) (M := U)),
-        IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) →
+        (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat) →
         (∀ x : U, ∃ B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
           (H.activeStage_mono hat) x.val, ∀ j, f j x = B.point j.val j.property.1 j.property.2) →
         (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
@@ -192,7 +192,7 @@ theorem exists_reset_shi_commonFlow_scaled_traced (N : ℕ) (T R K : ℝ) (hR : 
         S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U →
       ∀ (pU : U) (Rbig : ℝ≥0),
         {x | riemannianEDistOf (H.stageMetric (H.activeStage t) t) pU.val x ≤ Rbig} ⊆ U →
-        ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
+        ENNReal.ofReal (Real.exp ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 *
           Real.sqrt (K * Q ^ 2) * |(a : ℝ) - t|)) * ENNReal.ofReal (R / Real.sqrt Q) ≤ Rbig →
         (∀ k, 1 ≤ k → k ≤ N → ∀ x : U,
           riemannianEDistOf (S.metric a) pU x ≤ ENNReal.ofReal (R / Real.sqrt Q) →
@@ -204,22 +204,22 @@ theorem exists_reset_shi_commonFlow_scaled_traced (N : ℕ) (T R K : ℝ) (hR : 
   refine ⟨B, hB, ?_⟩
   intro H a t hat Q hQ hlt hT U f hf S hS htr hmetric hRm hterm pU Rbig hball hfit hinit k hk
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
-  have hcar : Icc a.val t.val ⊆ (RealTimeInterval.closed a.val t.val hat).carrier :=
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
+  have hcar : Icc a.val t.val ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat).carrier :=
     fun _ h => h
-  have hreg : Ioo a.val t.val ⊆ (RealTimeInterval.closed a.val t.val hat).regular :=
+  have hreg : Ioo a.val t.val ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat).regular :=
     fun _ h => h
   have h0 : (S.timeShift a.val).metric 0 = S.metric a.val := by
-    rw [SolutionFamily.timeShift_metric, zero_add]
-  have hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ ThreeSpace)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × U => Tensor.Coordinates.chartGramMatrix
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add]
+  have hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)),
+      ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
+        (fun q : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           ((S.timeShift a.val).metric q.1) x₀ q.2 i j)
         (Icc 0 (t.val - a.val) ×ˢ
-          (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) := by
+          (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x₀).baseSet) := by
     intro x₀ i j
     have hG := commonFlow_closedGram_traced H hat hlt U f hf htr S hS hmetric x₀ i j
-    have hφ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+    have hφ : ContMDiff (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ∞
         (fun q : ℝ × U => (q.1 + a.val, q.2)) :=
       (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd
     refine (hG.comp hφ.contMDiffOn ?_).congr ?_
@@ -239,12 +239,12 @@ theorem exists_reset_shi_commonFlow_scaled_traced (N : ℕ) (T R K : ℝ) (hR : 
     exact isCompact_intrinsic_closedBall_of_terminal_ball (H.stageMetric (H.activeStage t) t) U
       S hS hcar hreg hRm ⟨le_rfl, hat⟩ hterm pU (r := (R / Real.sqrt Q).toNNReal) (R := Rbig)
       hcomp hball hfit
-  have key := hb U (RealTimeInterval.closed a.val t.val hat |>.timeShift a.val)
+  have key := hb U (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat |>.timeShift a.val)
     (S.timeShift a.val) Q hQ (t.val - a.val) (by linarith) hT (isSolutionOn_timeShift hS a.val)
     (fun r hr => hcar ⟨by linarith [hr.1], by linarith [hr.2]⟩)
     (fun r hr => hreg ⟨by linarith [hr.1], by linarith [hr.2]⟩) hgram pU hcpt
     (fun s hs x _ => by
-      rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq, SolutionFamily.timeShift_metric,
+      rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric,
         FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
       exact hRm (s + a.val) ⟨by linarith [hs.1], by linarith [hs.2]⟩ x)
     (fun j hj1 hjN x hx => by
@@ -254,7 +254,7 @@ theorem exists_reset_shi_commonFlow_scaled_traced (N : ℕ) (T R K : ℝ) (hR : 
       exact hinit j hj1 hjN x (h0 ▸ hx))
     k hk (t.val - a.val) ⟨by linarith, le_rfl⟩ pU
     (by rw [h0, riemannianEDistOf_self]; exact bot_le)
-  rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq, SolutionFamily.timeShift_metric,
+  rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric,
     sub_add_cancel, hterm] at key
   have hQpow : Q ^ (2 + k) = (Q * Real.sqrt Q ^ k) ^ 2 := by
     have hs : Real.sqrt Q ^ 2 = Q := Real.sq_sqrt hQ.le

@@ -9,8 +9,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold Bundle
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -19,10 +19,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem riemannianVolumeMeasure_ball_le_exp_mul_of_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C s t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ u ∈ Icc a b, ∀ x : M,
@@ -63,7 +63,7 @@ theorem riemannianVolumeMeasure_ball_le_exp_mul_of_curvature_bound
   simpa only [hsqrt, hvol] using h
 
 theorem riemannianVolumeMeasure_ball_initial_le_exp_mul_of_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T K t : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
     (hcarrier : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
     (hRm : ∀ u ∈ Icc 0 T, ∀ x : M,
@@ -84,7 +84,7 @@ theorem riemannianVolumeMeasure_ball_initial_le_exp_mul_of_curvature_bound
   simpa only [Real.sqrt_sq hK, zero_sub, abs_neg, abs_of_nonneg ht.1] using h
 
 theorem riemannianVolumeMeasure_ball_ge_of_initial_volume_and_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T K t : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
     (hcarrier : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
     (hRm : ∀ u ∈ Icc 0 T, ∀ x : M,
@@ -129,7 +129,7 @@ theorem riemannianVolumeMeasure_ball_ge_of_initial_volume_and_curvature_bound
         ← Real.exp_add, neg_add_cancel, Real.exp_zero, ENNReal.ofReal_one, one_mul]
 
 theorem riemannianVolumeMeasure_ball_ge_of_initial_volume_ratio_and_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T K t κ R : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
     (hcarrier : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
     (hRm : ∀ u ∈ Icc 0 T, ∀ x : M,

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,9 +14,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.RicciFlow
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -29,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_tracelessHess_normSq_contMDiffOn
     {T : ℝ} {hT : 0 < T} (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {Tst : ℝ} (hTT : T ≤ Tst) (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
@@ -38,13 +36,13 @@ theorem surfaceFlow_tracelessHess_normSq_contMDiffOn
       (n := (∞ : WithTop ℕ∞)) 2)
     (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => normSq0S (S.metric q.1) q.2 2 (Mf q.1 q.2))
+      (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric q.1) q.2 2 (Mf q.1 q.2))
       (Ioo 0 T ×ˢ univ) := by
   set G := S.metric with hGdef
-  have hmetric := MetricFamilySmoothOn.metricCLMSection_contMDiffOn
-    (D := RealTimeInterval.closedOpen 0 T hT) hS.smoothMetric (J := Ioo 0 T) subset_rfl
+  have hmetric := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.metricCLMSection_contMDiffOn
+    (D := Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) hS.smoothMetric (J := Ioo 0 T) subset_rfl
   have hgram := fun (x₀ : M) (i j : Fin (Module.finrank ℝ E)) =>
-    chartGramMatrix_joint_contMDiffOn G (Ioo 0 T) hmetric x₀ i j
+    DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn G (Ioo 0 T) hmetric x₀ i j
   have hR : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => S.scalar q.1 q.2)
       (Ioo 0 T ×ˢ univ) := scalar_joint S hS
   have hW := gradSq_joint G isOpen_Ioo hgram (fun s y => f s y) hf
@@ -81,7 +79,7 @@ theorem surfaceFlow_tracelessHess_normSq_contMDiffOn
   have hgm := gradientFun_add_of_mdifferentiableAt (G s) hmf hmR
   have hneg : gradientFun (G s) (fun z => (-1) * S.scalar s z) y =
       (-1 : ℝ) • gradientFun (G s) (S.scalar s) y := by
-    apply SmoothRiemannianMetric.eq_of_inner_eq (G s)
+    apply LeviCivita.Koszul.eq_of_inner_eq (G s)
     intro v
     change (G s).inner y (gradFun (G s) _ y) v = (G s).inner y ((-1 : ℝ) • gradFun (G s) _ y) v
     rw [map_smul, smul_apply, inner_gradFun, inner_gradFun]

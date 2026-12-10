@@ -13,14 +13,13 @@ noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal Topology
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial.PreparedSpatialStepRetention
 universe u
 
-theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_of_scalar_le
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem isParabolicallyRmControlledBall_at_reserve_of_scalar_le
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext d eta εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -66,16 +65,16 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
   obtain ⟨hslabs, _, hcurrent, hfinal, hpoint⟩ := W.own_threshold_native_certificates t htop
   obtain ⟨s, G, _, _, _, hG, _, _, _, _⟩ :=
     W.oldNative_estimates.exists_outgoingSlab_of_lt_horizon t htop
-  have hgradNow : ∀ w, M < G.flow.scalar t w → ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
-      |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t w v| ≤
+  have hgradNow : ∀ w, M < G.flow.scalar t w → ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel w,
+      |Evolution.Curvature.scalarDifferential G.flow t w v| ≤
         C.Cgrad * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
           Real.sqrt ((G.flow.metric t).inner w v v) := by
     intro w hw
     have hw' : M < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) w := by
       change M < metricScalarAt (G.flow.metric t) w at hw
       rwa [hG t] at hw
-    change ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.metric t)) w v)| ≤
+    change ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel w,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.metric t)) w v)| ≤
         C.Cgrad * metricScalarAt (G.flow.metric t) w *
           Real.sqrt (metricScalarAt (G.flow.metric t) w) *
           Real.sqrt ((G.flow.metric t).inner w v v)
@@ -109,4 +108,4 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
     W.oldNativeRecords hcan hscale hphi hpinch hut hb rfl hlast y
     hslabs hcurrent hfinal (by linarith) (le_refl M) hspace htimeScale hpinchScale hlarge
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial.PreparedSpatialStepRetention

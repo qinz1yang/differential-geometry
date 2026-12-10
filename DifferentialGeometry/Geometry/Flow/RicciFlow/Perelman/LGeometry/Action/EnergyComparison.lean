@@ -15,22 +15,20 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle MeasureTheory Set
 open scoped _root_.Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem curveEnergy_le_two_mul_lRegularizedAction
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (hdom : ∀ r ∈ Icc 0 b, (0 : ℝ) - r ^ 2 ∈ D.carrier)
@@ -58,23 +56,23 @@ theorem curveEnergy_le_two_mul_lRegularizedAction
   have hLagTail : IntervalIntegrable (lRegularizedLagrangian S 0 alpha) volume a b :=
     (hcont.mono (Icc_subset_Icc ha le_rfl)).intervalIntegrable_of_Icc hab
   have hEint : IntervalIntegrable (fun r => (S.metric (-(a ^ 2))).inner (alpha r)
-      (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume a b := by
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r)) volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
-    simpa only [lVelocity] using
-      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
         (g := S.metric (-(a ^ 2))) (gamma := alpha) (a := a) (b := b)
         (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc a b,
       (S.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) ≤
       2 * lRegularizedLagrangian S 0 alpha r := by
     intro r hr
-    have hm := hmono r hr (alpha r) (lVelocity alpha r)
+    have hm := hmono r hr (alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha r)
     change (S.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
       2 * ((1 / 2 : ℝ) * lRegularizedSpeedSq S 0 alpha r +
         2 * r ^ 2 * S.scalar (0 - r ^ 2) (alpha r))
     have hm' : (S.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity alpha r) (lVelocity alpha r) ≤ lRegularizedSpeedSq S 0 alpha r := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha r) ≤ lRegularizedSpeedSq S 0 alpha r := by
       simpa only [lRegularizedSpeedSq, zero_sub] using hm
     have hsr : 0 ≤ S.scalar (0 - r ^ 2) (alpha r) := by
       simpa only [zero_sub] using hscalar r ⟨ha.trans hr.1, hr.2⟩ (alpha r)

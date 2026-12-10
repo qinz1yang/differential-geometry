@@ -15,7 +15,6 @@ open DifferentialGeometry.Topology
 open scoped ContDiff Topology Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry
-open DifferentialGeometry.Analysis
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

@@ -14,7 +14,7 @@ public section
 
 open CategoryTheory CategoryTheory.Limits
 
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 
 variable {k : Type*} [Ring k] {ι : Type*} {c : ComplexShape ι}
   {W X Y Z : HomologicalComplex (ModuleCat k) c}
@@ -27,8 +27,8 @@ theorem exists_homology_sum_of_pushout (sq : IsPushout f g r s) [Mono f]
     ∃ x : X.homology i, ∃ y : Y.homology i,
       _root_.HomologicalComplex.homologyMap r i x +
         _root_.HomologicalComplex.homologyMap s i y = a := by
-  let S := DifferentialGeometry.ShortComplex.pushoutShortComplex sq
-  have hS := DifferentialGeometry.ShortComplex.pushoutShortExact sq
+  let S := DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex sq
+  have hS := DifferentialGeometry.Topology.Homology.Algebra.pushoutShortExact sq
   have hmono : Mono (_root_.HomologicalComplex.homologyMap S.f j) := by
     apply (ModuleCat.mono_iff_injective _).mpr
     intro a b hab
@@ -40,7 +40,7 @@ theorem exists_homology_sum_of_pushout (sq : IsPushout f g r s) [Mono f]
         (_root_.HomologicalComplex.homologyMap S.f j ≫
           _root_.HomologicalComplex.homologyMap (biprod.fst : X ⊞ Y ⟶ X) j) b at h
     simpa only [← _root_.HomologicalComplex.homologyMap_comp, S,
-      DifferentialGeometry.ShortComplex.pushoutShortComplex, biprod.lift_fst] using h
+      DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex, biprod.lift_fst] using h
   have hδ : hS.δ i j hij = 0 := (hS.homology_exact₁ i j hij).mono_g_iff.mp hmono
   have hepi : Epi (_root_.HomologicalComplex.homologyMap S.g i) :=
     (hS.homology_exact₃ i j hij).epi_f hδ
@@ -59,4 +59,4 @@ theorem exists_homology_sum_of_pushout (sq : IsPushout f g r s) [Mono f]
   rw [← _root_.HomologicalComplex.homologyMap_add, ← biprod.desc_eq]
   exact hb
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

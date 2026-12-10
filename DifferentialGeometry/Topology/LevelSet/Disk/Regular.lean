@@ -60,7 +60,7 @@ theorem isPreconnected_regular_level_on_ball_of_strict_levels
     intro x hx
     have hfx : f x = c := hx
     obtain ⟨hplus, hminus⟩ :=
-      DifferentialGeometry.Analysis.mem_closure_strict_levels_of_fderiv_ne_zero
+      DifferentialGeometry.Topology.LevelSet.mem_closure_strict_levels_of_fderiv_ne_zero
       (by simp : Module.finrank ℝ Plane = 2) (hreg x x.property hx) (hdf x x.property hx)
       isOpen_ball x.property
     have hpcl : (x : Plane) ∈ closure (D ∩ {y | c < f y}) := by
@@ -99,7 +99,7 @@ private theorem isPathConnected_regular_level_on_ball_of_strict_levels
   have hpre : IsPreconnected S :=
     isPreconnected_regular_level_on_ball_of_strict_levels hR c hf hreg hdf hp hn
   let : LocallyPathConnectedSpace S :=
-    DifferentialGeometry.Analysis.locallyPathConnectedSpace_level_of_fderiv_ne_zero
+    DifferentialGeometry.Topology.LevelSet.locallyPathConnectedSpace_level_of_fderiv_ne_zero
       (by simp : Module.finrank ℝ Plane = 2) isOpen_ball c hreg hdf
   let : ConnectedSpace S := isConnected_iff_connectedSpace.mp ⟨⟨x, hx⟩, hpre⟩
   let : PathConnectedSpace S := PathConnectedSpace.of_locallyPathConnectedSpace

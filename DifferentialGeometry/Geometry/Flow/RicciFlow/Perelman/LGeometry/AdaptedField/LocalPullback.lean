@@ -10,7 +10,7 @@ public section
 noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -23,11 +23,11 @@ variable {E F H G M N : Type*}
   [I.Boundaryless] [J.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-  {D D' : RealTimeInterval}
+  {D D' : Analysis.TimeInterval.RealTimeInterval}
 
 theorem IsLAdaptedAt.comp_of_localPullMetric
-    (S : SolutionFamily (I := I) (M := M))
-    (Q : SolutionFamily (I := J) (M := N))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (Q : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N))
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (T : ℝ) (α : ℝ → M) (P : ∀ r, TangentSpace I (α r)) {s : ℝ}
     (hmetric : S.metric (T - s ^ 2) = localPullMetric (Q.metric (T - s ^ 2)) f hf)
@@ -40,7 +40,7 @@ theorem IsLAdaptedAt.comp_of_localPullMetric
   have hm (x : M) (_ : x ∈ (univ : Set M)) (v w : TangentSpace I x) :
       g.inner x v w = g'.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
     rw [show g = localPullMetric g' f hf from hmetric, localPullMetric_inner]
-  have hnat := covDerivAlong_map_of_local_isometry_on g g' isOpen_univ
+  have hnat := DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.covDerivAlong_map_of_local_isometry_on g g' isOpen_univ
     (fun x => hf x.val) hm α P (mem_univ _) hα hP
   change mfderiv I J f (α s) (covDerivAlong (S.metric (T - s ^ 2)) α P s) =
     covDerivAlong (Q.metric (T - s ^ 2)) (f ∘ α)
@@ -52,8 +52,8 @@ theorem IsLAdaptedAt.comp_of_localPullMetric
   exact ricciSharp_localPull g' f hf (α s) (P s)
 
 theorem IsLAdapted.comp_of_localPullMetric
-    (S : SolutionFamily (I := I) (M := M))
-    (Q : SolutionFamily (I := J) (M := N))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (Q : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N))
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (T : ℝ) (α : ℝ → M) (P : ∀ r, TangentSpace I (α r)) {K : Set ℝ}
     (hmetric : ∀ s ∈ K, S.metric (T - s ^ 2) = localPullMetric (Q.metric (T - s ^ 2)) f hf)
@@ -65,8 +65,8 @@ theorem IsLAdapted.comp_of_localPullMetric
   exact (h s hs).comp_of_localPullMetric S Q f hf T α P (hmetric s hs) (hα s hs) (hP s hs)
 
 theorem IsLAdapted.eqOn_map_of_localPullMetric
-    (S : SolutionFamily (I := I) (M := M))
-    (Q : SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (Q : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (T : ℝ) (α : ℝ → M) (P : ∀ r, TangentSpace I (α r))
     (R : ∀ r, TangentSpace J (f (α r))) {K : Set ℝ}
@@ -85,7 +85,7 @@ theorem IsLAdapted.eqOn_map_of_localPullMetric
   let Pf : ∀ r, TangentSpace J (f (α r)) := fun r => mfderiv I J f (α r) (P r)
   have hPdiff (r : ℝ) (hr : r ∈ K) :
       DifferentiableAt ℝ (chartRepAt (I := I) α P r) r :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hP r hr).contMDiffAt (hK.mem_nhds hr) |>.of_le (WithTop.coe_le_coe.mpr le_top))
   have hαAt (r : ℝ) (hr : r ∈ K) : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ α r :=
     (hα r hr).contMDiffAt (hK.mem_nhds hr)
@@ -94,7 +94,7 @@ theorem IsLAdapted.eqOn_map_of_localPullMetric
     exact (hf.contMDiff.contMDiff_tangentMap (m := ∞) le_rfl).comp_contMDiffOn hP
   have hPfdiff (r : ℝ) (hr : r ∈ K) :
       DifferentiableAt ℝ (chartRepAt (I := J) (f ∘ α) Pf r) r :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hPf r hr).contMDiffAt (hK.mem_nhds hr) |>.of_le (WithTop.coe_le_coe.mpr le_top))
   have hDPf : IsLAdapted Q T (f ∘ α) Pf K :=
     hDP.comp_of_localPullMetric S Q f hf T α P hmetric hαAt hPdiff
@@ -103,7 +103,7 @@ theorem IsLAdapted.eqOn_map_of_localPullMetric
     hPfdiff hR hDR heq
 
 theorem IsLAdapted.eqOn_tangentMap_of_curve_eqOn
-    (S : SolutionFamily (I := I) (M := M)) (Q : SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Q : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (T : ℝ)
     (α : ℝ → M) (β : ℝ → N) (P : ∀ r, TangentSpace I (α r)) (R : ∀ r, TangentSpace J (β r))
     {K : Set ℝ} (hK : IsOpen K) (hconn : IsPreconnected K) {s₀ : ℝ} (hs₀ : s₀ ∈ K)
@@ -123,12 +123,12 @@ theorem IsLAdapted.eqOn_tangentMap_of_curve_eqOn
     exact (heqcurve ht).symm
   have hRdiff (r : ℝ) (hr : r ∈ K) :
       DifferentiableAt ℝ (chartRepAt (I := J) (f ∘ α) Rf r) r := by
-    have hrep := DifferentialGeometry.Geometry.Riemannian.chartRep_congr_curve
+    have hrep := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_congr_curve
       (I := J) Rf R (hcurvegerm r hr) (Filter.Eventually.of_forall fun _ => rfl)
     exact (hR r hr).congr_of_eventuallyEq hrep
   have hDRf : IsLAdapted Q T (f ∘ α) Rf K := by
     intro r hr
-    have hcov := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    have hcov := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := J) (Q.metric (T - r ^ 2)) Rf R (hcurvegerm r hr)
       (Filter.Eventually.of_forall fun _ => rfl)
     have h := hDR r hr
@@ -152,8 +152,8 @@ theorem IsLAdapted.eqOn_tangentMap_of_curve_eqOn
   exact heq_of_eq hfield
 
 theorem IsLAdapted.eventuallyEq_tangentMap_of_curve_eventuallyEq
-    (S : SolutionFamily (I := I) (M := M))
-    (Q : SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (Q : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (T : ℝ) (α : ℝ → M) (β : ℝ → N)
     (P : ∀ r, TangentSpace I (α r)) (R : ∀ r, TangentSpace J (β r))

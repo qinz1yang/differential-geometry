@@ -137,7 +137,7 @@ theorem infinite_fundamentalGroup_projectiveConnectedSum
 
 end DifferentialGeometry.Topology.VanKampen
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Algebra.Group
 open DifferentialGeometry.Topology.VanKampen
@@ -338,4 +338,4 @@ theorem ProjectiveConnectedSumPresentation.infinite_fundamentalGroup
   infinite_fundamentalGroup_projectiveConnectedSum p.result.basepoint
     p.connectedSumFundamentalGroupEquiv
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

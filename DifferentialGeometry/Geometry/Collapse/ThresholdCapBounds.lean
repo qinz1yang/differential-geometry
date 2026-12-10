@@ -15,8 +15,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -24,8 +24,8 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem ClosedStaticRegister.side {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) :
@@ -41,7 +41,7 @@ theorem ClosedFamilyInstanceAtRegister.no_three {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (hex : noThreeSplittingOnScaleWindow R M) (x : M.X) :
-    ¬ @HasEuclideanSplitting.{0, 0} M.X (M.mX.rescale (F.ρ x)⁻¹ (inv_pos.mpr (F.ρ_pos x))) x 3
+    ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} M.X (M.mX.rescale (F.ρ x)⁻¹ (inv_pos.mpr (F.ρ_pos x))) x 3
       (R.β 3) := by
   rw [ClosedStaticRegister.β_three]
   exact hex x (F.ρ x) (F.ρ_pos x) (F.ρ_bounds x).1.le (F.ρ_bounds x).2.le

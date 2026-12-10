@@ -10,11 +10,10 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped _root_.Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u v w
 
@@ -27,11 +26,11 @@ theorem exists_overlapping_cone_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
       (∀ x y : C, ∀ η : ℝ, 0 < η →
         ∃ c : unitInterval → C, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
           eVariationOn c univ < ENNReal.ofReal (dist x y + η)) →
-      dimH (univ : Set C) ≤ n → fourPointComparison 0 (univ : Set C) →
+      dimH (univ : Set C) ≤ n → Comparison.fourPointComparison 0 (univ : Set C) →
       RadialConeData o → RadialConeData v →
-      KleinerLottApprox p o ε → KleinerLottApprox q v ε →
+      KleinerLottApproximation.KleinerLottApprox p o ε → KleinerLottApproximation.KleinerLottApprox q v ε →
       ∃ (W : Type u) (m : MetricSpace W), letI := m
-        ∃ a : W, Nonempty (KleinerLottApprox q
+        ∃ a : W, Nonempty (KleinerLottApproximation.KleinerLottApprox q
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), a)) δ) := by
   classical
   let Bad (ε : ℝ) : Prop :=
@@ -39,14 +38,14 @@ theorem exists_overlapping_cone_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
       ∃ (C : Type v) (mC : MetricSpace C), letI := mC
         ∃ (_ : CompleteSpace C) (D : Type w) (mD : MetricSpace D), letI := mD
           ∃ (p q : Z) (o : C) (v : D) (H : RadialConeData o) (K : RadialConeData v)
-            (φ : KleinerLottApprox p o ε) (ψ : KleinerLottApprox q v ε),
+            (φ : KleinerLottApproximation.KleinerLottApprox p o ε) (ψ : KleinerLottApproximation.KleinerLottApprox q v ε),
             dist p q = 1 ∧
             (∀ x y : C, ∀ η : ℝ, 0 < η →
               ∃ c : unitInterval → C, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
                 eVariationOn c univ < ENNReal.ofReal (dist x y + η)) ∧
-            dimH (univ : Set C) ≤ n ∧ fourPointComparison 0 (univ : Set C) ∧
+            dimH (univ : Set C) ≤ n ∧ Comparison.fourPointComparison 0 (univ : Set C) ∧
             ¬ ∃ (W : Type u) (mW : MetricSpace W), letI := mW
-              ∃ a : W, Nonempty (KleinerLottApprox q
+              ∃ a : W, Nonempty (KleinerLottApproximation.KleinerLottApprox q
                 (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), a)) δ)
   by_contra hnone
   have hbad (ε : ℝ) (hε : 0 < ε) (hεone : ε < 1) : Bad ε := by
@@ -120,4 +119,4 @@ theorem exists_overlapping_cone_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
     (0 : EuclideanSpace ℝ (Fin 1)) hδ hδone (Frequently.of_forall (fun i => hno (γ i)))
   exact hmax ⟨W, mW, w, eW, heW⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

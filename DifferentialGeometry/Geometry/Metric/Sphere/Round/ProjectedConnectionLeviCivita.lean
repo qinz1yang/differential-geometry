@@ -11,13 +11,11 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.LeviCivitaAgre
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set Metric Module VectorField
-open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold Topology ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry

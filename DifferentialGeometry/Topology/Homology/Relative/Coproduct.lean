@@ -61,7 +61,7 @@ def relativeChainSigmaCofanIsColimit : IsColimit (relativeChainSigmaCofan X s R)
   let F := relativeInclusion (TopCat.of (Σ i, X i)) {x : Σ i, X i | x.2 ∈ s x.1} R
   have hF (i : ι) : a.inj i ≫ F = f i ≫ b.inj i :=
     (relativeInclusion_naturality (X := X i) (Y := TopCat.of (Σ i, X i)) (s := s i) (t := {x : Σ i, X i | x.2 ∈ s x.1}) R (TopCat.sigmaι X i) (fun _ hx => hx)).symm
-  exact DifferentialGeometry.CategoryTheory.cokernelCofanIsColimit f a b F hF
+  exact DifferentialGeometry.Topology.Homology.Algebra.cokernelCofanIsColimit f a b F hF
     (subspaceSigmaCofanIsColimit X s R) (singularChainSigmaCofanIsColimit X R)
 
 def relativeHomologySigmaCofan (n : ℕ) : Cofan (fun i => relativeHomology (X i) (s i) R n) :=

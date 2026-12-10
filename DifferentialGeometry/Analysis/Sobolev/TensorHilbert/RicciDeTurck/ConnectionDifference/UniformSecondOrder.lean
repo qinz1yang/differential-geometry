@@ -9,21 +9,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Metric.Volume
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -35,9 +29,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 noncomputable def connectionDifferenceH2NormBound
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) : ℝ :=
-  let R₁ := revJetOneC (E := E) Λ
-  let R₂ := revJetTwoC (E := E) Λ
-  let R₃ := revJetThreeC (E := E) Λ
+  let R₁ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.revJetOneC (E := E) Λ
+  let R₂ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.revJetTwoC (E := E) Λ
+  let R₃ := Parabolic.DeTurckRicci.RHS.revJetThreeC (E := E) Λ
   let A₀ := 3 / 2 * Λ ^ 3 * R₁
   let A₁ := 3 / 2 * Λ ^ 4 * (R₂ + Λ * R₁ ^ 2)
   let A₂ :=
@@ -51,21 +45,21 @@ noncomputable def connectionDifferenceH2NormBound
         ((riemannianVolumeMeasure (I := I) (M := M) gBase) Set.univ).toReal))
 
 noncomputable def connFixGridC (Λ : ℝ) (j : ℕ) : ℝ :=
-  if j = 0 then connectionDifferenceZeroSqC (E := E) Λ
-  else if j = 1 then connectionDifferenceOneSqC (E := E) Λ
-  else connectionDifferenceTwoC (E := E) Λ
+  if j = 0 then Parabolic.DeTurckRicci.RHS.connectionDifferenceZeroSqC (E := E) Λ
+  else if j = 1 then Parabolic.DeTurckRicci.RHS.connectionDifferenceOneSqC (E := E) Λ
+  else Parabolic.DeTurckRicci.RHS.connectionDifferenceTwoC (E := E) Λ
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma connFixGridC_nonneg (Λ : ℝ) (j : ℕ) :
     0 ≤ connFixGridC (E := E) Λ j := by
   unfold connFixGridC
   split
-  · unfold connectionDifferenceZeroSqC
+  · unfold Parabolic.DeTurckRicci.RHS.connectionDifferenceZeroSqC
     positivity
   · split
-    · unfold connectionDifferenceOneSqC
+    · unfold Parabolic.DeTurckRicci.RHS.connectionDifferenceOneSqC
       positivity
-    · unfold connectionDifferenceTwoC
+    · unfold Parabolic.DeTurckRicci.RHS.connectionDifferenceTwoC
       positivity
 
 omit [SigmaCompactSpace M] in
@@ -79,8 +73,8 @@ theorem exists_uniform_connectionDifferenceSection_iteratedCovGrad_fiberNormSq_b
         MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ →
         ∀ j, j < 3 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
-              ((iteratedCovGrad (I := I) g₀ 1 2 j
-                (connectionDifferenceSection (I := I) gBase g₀)).toSection x) ≤
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)).toSection x) ≤
             F j := by
   refine ⟨connFixGridC (E := E) Λ, connFixGridC_nonneg (E := E) Λ, ?_⟩
   intro g₀ hEq hjet1 hjet2 hjet3 j hj x
@@ -91,15 +85,15 @@ theorem exists_uniform_connectionDifferenceSection_iteratedCovGrad_fiberNormSq_b
   by_cases hj0 : j = 0
   · subst j
     simpa [connFixGridC] using
-      (uniformConnectionDifferenceZero (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 x)
+      (Parabolic.DeTurckRicci.RHS.uniformConnectionDifferenceZero (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 x)
   by_cases hj1 : j = 1
   · subst j
     simpa [connFixGridC] using
-      (uniformConnectionDifferenceOne (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x)
+      (Parabolic.DeTurckRicci.RHS.uniformConnectionDifferenceOne (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x)
   have hj2 : j = 2 := by omega
   subst j
   simpa [connFixGridC] using
-    (uniformConnectionDifferenceTwo (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 hjet3 x)
+    (Parabolic.DeTurckRicci.RHS.uniformConnectionDifferenceTwo (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 hjet3 x)
 
 theorem exists_uniform_connectionDifferenceSection_jet_two_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -111,12 +105,12 @@ theorem exists_uniform_connectionDifferenceSection_jet_two_bound
         MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ →
         MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 1 2 j
-            (connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2) ≤ F ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2) ≤ F ^ 2 := by
   classical
-  let R₁ : ℝ := revJetOneC (E := E) Λ
-  let R₂ : ℝ := revJetTwoC (E := E) Λ
-  let R₃ : ℝ := revJetThreeC (E := E) Λ
+  let R₁ : ℝ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.revJetOneC (E := E) Λ
+  let R₂ : ℝ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.revJetTwoC (E := E) Λ
+  let R₃ : ℝ := Parabolic.DeTurckRicci.RHS.revJetThreeC (E := E) Λ
   let A₀ : ℝ := 3 / 2 * Λ ^ 3 * R₁
   let A₁ : ℝ := 3 / 2 * Λ ^ 4 * (R₂ + Λ * R₁ ^ 2)
   let A₂ : ℝ :=
@@ -147,61 +141,61 @@ theorem exists_uniform_connectionDifferenceSection_jet_two_bound
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v :=
     fun x v => hEq.2 x (Set.mem_univ x) v
-  have hpt₀ := uniformConnectionDifferenceZero (I := I) (M := M) gBase g₀
+  have hpt₀ := Parabolic.DeTurckRicci.RHS.uniformConnectionDifferenceZero (I := I) (M := M) gBase g₀
     hΛ hcomp hjet1
-  have hpt₁ := uniformConnectionDifferenceOne (I := I) (M := M) gBase g₀
+  have hpt₁ := Parabolic.DeTurckRicci.RHS.uniformConnectionDifferenceOne (I := I) (M := M) gBase g₀
     hΛ hcomp hjet1 hjet2
-  have hpt₂ := uniformConnectionDifferenceTwo (I := I) (M := M) gBase g₀
+  have hpt₂ := Parabolic.DeTurckRicci.RHS.uniformConnectionDifferenceTwo (I := I) (M := M) gBase g₀
     hΛ hcomp hjet1 hjet2 hjet3
   have hpt₀' : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + 0) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 0
-            (connectionDifferenceSection (I := I) gBase g₀)).toSection x) ≤ C₀ := by
-    simpa only [C₀, A₀, R₁, connectionDifferenceZeroSqC, hDim, Nat.cast_ofNat] using hpt₀
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 0
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)).toSection x) ≤ C₀ := by
+    simpa only [C₀, A₀, R₁, Parabolic.DeTurckRicci.RHS.connectionDifferenceZeroSqC, hDim, Nat.cast_ofNat] using hpt₀
   have hpt₁' : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + 1) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 1
-            (connectionDifferenceSection (I := I) gBase g₀)).toSection x) ≤ C₁ := by
-    simpa only [C₁, A₁, R₁, R₂, connectionDifferenceOneSqC, hDim, Nat.cast_ofNat] using hpt₁
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 1
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)).toSection x) ≤ C₁ := by
+    simpa only [C₁, A₁, R₁, R₂, Parabolic.DeTurckRicci.RHS.connectionDifferenceOneSqC, hDim, Nat.cast_ofNat] using hpt₁
   have hpt₂' : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + 2) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 2
-            (connectionDifferenceSection (I := I) gBase g₀)).toSection x) ≤ C₂ := by
-    simpa only [C₂, A₂, R₁, R₂, R₃, connectionDifferenceTwoC, hDim, Nat.cast_ofNat] using hpt₂
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 2
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)).toSection x) ≤ C₂ := by
+    simpa only [C₂, A₂, R₁, R₂, R₃, Parabolic.DeTurckRicci.RHS.connectionDifferenceTwoC, hDim, Nat.cast_ofNat] using hpt₂
   have hvol := (volumeReal_cross (I := I) (M := M) gBase g₀ hEq).1
   have hvolV :
       ((riemannianVolumeMeasure (I := I) (M := M) g₀) Set.univ).toReal ≤ V := by
     simpa only [V] using hvol
   have hnorm₀ :
-      ‖iteratedCovGrad (I := I) g₀ 1 2 0
-          (connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2 ≤ C₀ * V := by
-    refine (norm_le_of_pointwise_fiberNormSq_bound_rs
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 0
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2 ≤ C₀ * V := by
+    refine (Integration.L2.Tensor.norm_le_of_pointwise_fiberNormSq_bound_rs
       (I := I) (M := M) g₀ 1 (2 + 0)
-      (iteratedCovGrad (I := I) g₀ 1 2 0
-        (connectionDifferenceSection (I := I) gBase g₀)) C₀ ?_).trans ?_
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 0
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)) C₀ ?_).trans ?_
     · exact hpt₀'
     · exact mul_le_mul_of_nonneg_left hvolV hC₀
   have hnorm₁ :
-      ‖iteratedCovGrad (I := I) g₀ 1 2 1
-          (connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2 ≤ C₁ * V := by
-    refine (norm_le_of_pointwise_fiberNormSq_bound_rs
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 1
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2 ≤ C₁ * V := by
+    refine (Integration.L2.Tensor.norm_le_of_pointwise_fiberNormSq_bound_rs
       (I := I) (M := M) g₀ 1 (2 + 1)
-      (iteratedCovGrad (I := I) g₀ 1 2 1
-        (connectionDifferenceSection (I := I) gBase g₀)) C₁ ?_).trans ?_
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 1
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)) C₁ ?_).trans ?_
     · exact hpt₁'
     · exact mul_le_mul_of_nonneg_left hvolV hC₁
   have hnorm₂ :
-      ‖iteratedCovGrad (I := I) g₀ 1 2 2
-          (connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2 ≤ C₂ * V := by
-    refine (norm_le_of_pointwise_fiberNormSq_bound_rs
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 2
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2 ≤ C₂ * V := by
+    refine (Integration.L2.Tensor.norm_le_of_pointwise_fiberNormSq_bound_rs
       (I := I) (M := M) g₀ 1 (2 + 2)
-      (iteratedCovGrad (I := I) g₀ 1 2 2
-        (connectionDifferenceSection (I := I) gBase g₀)) C₂ ?_).trans ?_
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 2
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)) C₂ ?_).trans ?_
     · exact hpt₂'
     · exact mul_le_mul_of_nonneg_left hvolV hC₂
   let f : ℕ → ℝ := fun j =>
-    ‖iteratedCovGrad (I := I) g₀ 1 2 j
-      (connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j
+      (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2
   change (∑ j ∈ Finset.range 3, f j) ≤
     connectionDifferenceH2NormBound (E := E) (I := I) (M := M) gBase Λ ^ 2
   have hf₀ : f 0 ≤ C₀ * V := by simpa only [f] using hnorm₀

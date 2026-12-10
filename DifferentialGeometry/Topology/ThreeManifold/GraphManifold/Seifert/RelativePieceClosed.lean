@@ -39,7 +39,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section ShiftedAtlas
 
@@ -238,11 +238,11 @@ theorem exists_piecewisePresentation {W : CompactCarrier.{u}} (T : TorusPresenta
         (∀ i j, S.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) := by
   by_cases hT : T.cutCarrier.kind = .withBoundary
   · exact T.exists_piecewisePresentation_of_withBoundary R port hcollar hT
-  · refine _root_.DifferentialGeometry.Topology.TorusPresentation.LocalCutSystem.exists_piecewise_presentation
+  · refine _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_piecewise_presentation
       (k := .withBoundary) fun i => ?_
     by_cases h : (R i).cutCarrier.kind = .withBoundary
     · exact TorusPresentation.LocalCutSystem.ofPresentation (R i) h (port i) (hcollar i)
     · exact TorusPresentation.LocalCutSystem.ofClosed hT (R i)
         ((R i).pairing_count_eq_zero_of_kind_ne h)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

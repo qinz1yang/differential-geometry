@@ -20,9 +20,9 @@ variable {V : Type*}
   [NormedAddCommGroup V] [InnerProductSpace Real V] [FiniteDimensional Real V]
 
 def ballCutoffLaplacian (center : V) (r R : Real) (x : V) : Real :=
-  deriv CutoffProfile.value (ballCutoffArgument center r R x) *
+  deriv Calculus.Cutoff.Profile.value (ballCutoffArgument center r R x) *
       (2 * Module.finrank Real V / (R ^ 2 - r ^ 2)) +
-    deriv (deriv CutoffProfile.value) (ballCutoffArgument center r R x) *
+    deriv (deriv Calculus.Cutoff.Profile.value) (ballCutoffArgument center r R x) *
       ((2 / (R ^ 2 - r ^ 2)) ^ 2 * ‖x - center‖ ^ 2)
 
 def ballNormSqFDeriv (center x : V) : V →L[Real] Real :=
@@ -39,29 +39,29 @@ theorem ballNormSqFDeriv_apply (center x v : V) :
 def ballCutoffLaplacianFDeriv
     (center : V) (r R : Real) (x : V) : V →L[Real] Real :=
   ((2 * Module.finrank Real V / (R ^ 2 - r ^ 2)) *
-      deriv (deriv CutoffProfile.value) (ballCutoffArgument center r R x)) •
+      deriv (deriv Calculus.Cutoff.Profile.value) (ballCutoffArgument center r R x)) •
       ballCutoffArgumentFDeriv center r R x +
     (((2 / (R ^ 2 - r ^ 2)) ^ 2 * ‖x - center‖ ^ 2) *
-      deriv (deriv (deriv CutoffProfile.value))
+      deriv (deriv (deriv Calculus.Cutoff.Profile.value))
         (ballCutoffArgument center r R x)) •
       ballCutoffArgumentFDeriv center r R x +
     ((2 / (R ^ 2 - r ^ 2)) ^ 2 *
-      deriv (deriv CutoffProfile.value) (ballCutoffArgument center r R x)) •
+      deriv (deriv Calculus.Cutoff.Profile.value) (ballCutoffArgument center r R x)) •
       ballNormSqFDeriv center x
 
 def ballCutoffLaplacianBound (r R : Real) : Real :=
-  CutoffProfile.derivBound *
+  Calculus.Cutoff.Profile.derivBound *
     (2 * Module.finrank Real V / (R ^ 2 - r ^ 2) +
       (2 / (R ^ 2 - r ^ 2)) ^ 2 * R ^ 2)
 
 def ballCutoffLaplacianFDerivBound (r R : Real) : Real :=
-  CutoffProfile.derivBound *
+  Calculus.Cutoff.Profile.derivBound *
       (2 * Module.finrank Real V / (R ^ 2 - r ^ 2)) *
       (2 * R / (R ^ 2 - r ^ 2)) +
-    CutoffProfile.deriv3Bound *
+    Calculus.Cutoff.Profile.deriv3Bound *
       ((2 / (R ^ 2 - r ^ 2)) ^ 2 * R ^ 2) *
       (2 * R / (R ^ 2 - r ^ 2)) +
-    CutoffProfile.derivBound * (2 / (R ^ 2 - r ^ 2)) ^ 2 * (2 * R)
+    Calculus.Cutoff.Profile.derivBound * (2 / (R ^ 2 - r ^ 2)) ^ 2 * (2 * R)
 
 def ballCutoffLaplacianHolderConst (r R : Real) : NNReal :=
   max (2 * Real.toNNReal (ballCutoffLaplacianBound (V := V) r R))
@@ -96,7 +96,7 @@ theorem ballCutoffLaplacianBound_nonneg
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R) :
     0 ≤ ballCutoffLaplacianBound (V := V) r R := by
   have hden : 0 < R ^ 2 - r ^ 2 := by nlinarith
-  exact mul_nonneg CutoffProfile.derivBound_nonneg
+  exact mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg
     (add_nonneg
       (div_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _)) hden.le)
       (mul_nonneg (sq_nonneg _) (sq_nonneg _)))
@@ -115,12 +115,12 @@ theorem ballCutoffLaplacianFDerivBound_nonneg
   unfold ballCutoffLaplacianFDerivBound
   exact add_nonneg
     (add_nonneg
-      (mul_nonneg (mul_nonneg CutoffProfile.derivBound_nonneg hA) hs)
+      (mul_nonneg (mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg hA) hs)
       (mul_nonneg
-        (mul_nonneg CutoffProfile.deriv3Bound_nonneg
+        (mul_nonneg Calculus.Cutoff.Profile.deriv3Bound_nonneg
           (mul_nonneg hB (sq_nonneg R))) hs))
     (mul_nonneg
-      (mul_nonneg CutoffProfile.derivBound_nonneg hB)
+      (mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg hB)
       (mul_nonneg (by norm_num) hR))
 
 omit [FiniteDimensional Real V] in
@@ -136,26 +136,26 @@ theorem hasFDerivAt_ballCutoffLaplacian
         (∞ : WithTop ℕ∞) := by
       exact_mod_cast (le_top : (3 : ℕ∞) ≤ ⊤)
     exact h
-  have hprofile1 : HasDerivAt (deriv CutoffProfile.value)
-      (deriv (deriv CutoffProfile.value) a) a :=
-    (CutoffProfile.contDiff.of_le hle3).deriv' (n := 2) |>.differentiable
+  have hprofile1 : HasDerivAt (deriv Calculus.Cutoff.Profile.value)
+      (deriv (deriv Calculus.Cutoff.Profile.value) a) a :=
+    (Calculus.Cutoff.Profile.contDiff.of_le hle3).deriv' (n := 2) |>.differentiable
       (by simp) a |>.hasDerivAt
-  have hprofile2 : HasDerivAt (deriv (deriv CutoffProfile.value))
-      (deriv (deriv (deriv CutoffProfile.value)) a) a :=
-    ((CutoffProfile.contDiff.of_le hle3).deriv' (n := 2)).deriv' (n := 1)
+  have hprofile2 : HasDerivAt (deriv (deriv Calculus.Cutoff.Profile.value))
+      (deriv (deriv (deriv Calculus.Cutoff.Profile.value)) a) a :=
+    ((Calculus.Cutoff.Profile.contDiff.of_le hle3).deriv' (n := 2)).deriv' (n := 1)
       |>.differentiable (by simp) a |>.hasDerivAt
   have ha1 : HasFDerivAt
-      (fun y : V ↦ deriv CutoffProfile.value
+      (fun y : V ↦ deriv Calculus.Cutoff.Profile.value
         (ballCutoffArgument center r R y))
-      (deriv (deriv CutoffProfile.value) a •
+      (deriv (deriv Calculus.Cutoff.Profile.value) a •
         ballCutoffArgumentFDeriv center r R x) x := by
     simpa only [a, Function.comp_def] using
       hprofile1.comp_hasFDerivAt x
         (hasFDerivAt_ballCutoffArgument center r R x)
   have ha2 : HasFDerivAt
-      (fun y : V ↦ deriv (deriv CutoffProfile.value)
+      (fun y : V ↦ deriv (deriv Calculus.Cutoff.Profile.value)
         (ballCutoffArgument center r R y))
-      (deriv (deriv (deriv CutoffProfile.value)) a •
+      (deriv (deriv (deriv Calculus.Cutoff.Profile.value)) a •
         ballCutoffArgumentFDeriv center r R x) x := by
     simpa only [a, Function.comp_def] using
       hprofile2.comp_hasFDerivAt x
@@ -194,42 +194,42 @@ theorem abs_ballCutoffLaplacian_le
     have hsq : ‖x - center‖ ^ 2 ≤ R ^ 2 :=
       (sq_le_sq₀ (norm_nonneg _) hR).2 hdist
     change
-      |deriv CutoffProfile.value (ballCutoffArgument center r R x) * A +
-        deriv (deriv CutoffProfile.value)
+      |deriv Calculus.Cutoff.Profile.value (ballCutoffArgument center r R x) * A +
+        deriv (deriv Calculus.Cutoff.Profile.value)
           (ballCutoffArgument center r R x) *
             (B * ‖x - center‖ ^ 2)| ≤ _
     calc
       _ ≤
-          |deriv CutoffProfile.value (ballCutoffArgument center r R x) * A| +
-            |deriv (deriv CutoffProfile.value)
+          |deriv Calculus.Cutoff.Profile.value (ballCutoffArgument center r R x) * A| +
+            |deriv (deriv Calculus.Cutoff.Profile.value)
               (ballCutoffArgument center r R x) *
                 (B * ‖x - center‖ ^ 2)| := abs_add_le _ _
       _ =
-          |deriv CutoffProfile.value (ballCutoffArgument center r R x)| * A +
-            |deriv (deriv CutoffProfile.value)
+          |deriv Calculus.Cutoff.Profile.value (ballCutoffArgument center r R x)| * A +
+            |deriv (deriv Calculus.Cutoff.Profile.value)
               (ballCutoffArgument center r R x)| *
                 (B * ‖x - center‖ ^ 2) := by
           rw [abs_mul, abs_mul, abs_of_nonneg hA, abs_mul,
             abs_of_nonneg hB,
             abs_of_nonneg (sq_nonneg ‖x - center‖)]
-      _ ≤ CutoffProfile.derivBound * A +
-          CutoffProfile.derivBound * (B * R ^ 2) :=
+      _ ≤ Calculus.Cutoff.Profile.derivBound * A +
+          Calculus.Cutoff.Profile.derivBound * (B * R ^ 2) :=
         add_le_add
           (mul_le_mul_of_nonneg_right
-            (CutoffProfile.abs_deriv_le_derivBound _) hA)
+            (Calculus.Cutoff.Profile.abs_deriv_le_derivBound _) hA)
           (mul_le_mul
-            (CutoffProfile.abs_deriv2_le_derivBound _)
+            (Calculus.Cutoff.Profile.abs_deriv2_le_derivBound _)
             (mul_le_mul_of_nonneg_left hsq hB)
             (mul_nonneg hB (sq_nonneg _))
-            CutoffProfile.derivBound_nonneg)
+            Calculus.Cutoff.Profile.derivBound_nonneg)
       _ = ballCutoffLaplacianBound (V := V) r R := by
         simp only [ballCutoffLaplacianBound, A, B]
         ring
   · have harg : 2 ≤ ballCutoffArgument center r R x :=
       two_le_ballCutoffArgument_of_not_le hr hrR hx
     simp only [ballCutoffLaplacian,
-      CutoffProfile.deriv_zero_of_ge harg,
-      CutoffProfile.deriv2_zero_of_ge harg, zero_mul, zero_add, abs_zero]
+      Calculus.Cutoff.Profile.deriv_zero_of_ge harg,
+      Calculus.Cutoff.Profile.deriv2_zero_of_ge harg, zero_mul, zero_add, abs_zero]
     exact ballCutoffLaplacianBound_nonneg hr hrR
 
 omit [FiniteDimensional Real V] in
@@ -258,67 +258,67 @@ theorem norm_ballCutoffLaplacianFDeriv_le
     have hdnorm : ‖ballNormSqFDeriv center x‖ ≤ 2 * R :=
       norm_ballNormSqFDeriv_le hx
     have hterm1 :
-        ‖(A * deriv (deriv CutoffProfile.value) a) •
+        ‖(A * deriv (deriv Calculus.Cutoff.Profile.value) a) •
             ballCutoffArgumentFDeriv center r R x‖ ≤
-          (A * CutoffProfile.derivBound) * s := by
+          (A * Calculus.Cutoff.Profile.derivBound) * s := by
       rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg hA]
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left
-          (CutoffProfile.abs_deriv2_le_derivBound a) hA)
+          (Calculus.Cutoff.Profile.abs_deriv2_le_derivBound a) hA)
         hdarg (norm_nonneg _)
-        (mul_nonneg hA CutoffProfile.derivBound_nonneg)
+        (mul_nonneg hA Calculus.Cutoff.Profile.derivBound_nonneg)
     have hterm2 :
         ‖((B * ‖x - center‖ ^ 2) *
-              deriv (deriv (deriv CutoffProfile.value)) a) •
+              deriv (deriv (deriv Calculus.Cutoff.Profile.value)) a) •
             ballCutoffArgumentFDeriv center r R x‖ ≤
-          ((B * R ^ 2) * CutoffProfile.deriv3Bound) * s := by
+          ((B * R ^ 2) * Calculus.Cutoff.Profile.deriv3Bound) * s := by
       rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_mul,
         abs_of_nonneg hB,
         abs_of_nonneg (sq_nonneg ‖x - center‖)]
       have hcoefficient :
           (B * ‖x - center‖ ^ 2) *
-              |deriv (deriv (deriv CutoffProfile.value)) a| ≤
-            (B * R ^ 2) * CutoffProfile.deriv3Bound :=
+              |deriv (deriv (deriv Calculus.Cutoff.Profile.value)) a| ≤
+            (B * R ^ 2) * Calculus.Cutoff.Profile.deriv3Bound :=
         mul_le_mul
           (mul_le_mul_of_nonneg_left hsq hB)
-          (CutoffProfile.abs_deriv3_le_deriv3Bound a)
+          (Calculus.Cutoff.Profile.abs_deriv3_le_deriv3Bound a)
           (abs_nonneg _)
           (mul_nonneg hB (sq_nonneg R))
       exact mul_le_mul hcoefficient hdarg (norm_nonneg _)
         (mul_nonneg (mul_nonneg hB (sq_nonneg R))
-          CutoffProfile.deriv3Bound_nonneg)
+          Calculus.Cutoff.Profile.deriv3Bound_nonneg)
     have hterm3 :
-        ‖(B * deriv (deriv CutoffProfile.value) a) •
+        ‖(B * deriv (deriv Calculus.Cutoff.Profile.value) a) •
             ballNormSqFDeriv center x‖ ≤
-          (B * CutoffProfile.derivBound) * (2 * R) := by
+          (B * Calculus.Cutoff.Profile.derivBound) * (2 * R) := by
       rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg hB]
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left
-          (CutoffProfile.abs_deriv2_le_derivBound a) hB)
+          (Calculus.Cutoff.Profile.abs_deriv2_le_derivBound a) hB)
         hdnorm (norm_nonneg _)
-        (mul_nonneg hB CutoffProfile.derivBound_nonneg)
-    change ‖(A * deriv (deriv CutoffProfile.value) a) •
+        (mul_nonneg hB Calculus.Cutoff.Profile.derivBound_nonneg)
+    change ‖(A * deriv (deriv Calculus.Cutoff.Profile.value) a) •
         ballCutoffArgumentFDeriv center r R x +
       ((B * ‖x - center‖ ^ 2) *
-        deriv (deriv (deriv CutoffProfile.value)) a) •
+        deriv (deriv (deriv Calculus.Cutoff.Profile.value)) a) •
           ballCutoffArgumentFDeriv center r R x +
-      (B * deriv (deriv CutoffProfile.value) a) •
+      (B * deriv (deriv Calculus.Cutoff.Profile.value) a) •
         ballNormSqFDeriv center x‖ ≤ _
     calc
       _ ≤
-          (‖(A * deriv (deriv CutoffProfile.value) a) •
+          (‖(A * deriv (deriv Calculus.Cutoff.Profile.value) a) •
               ballCutoffArgumentFDeriv center r R x‖ +
             ‖((B * ‖x - center‖ ^ 2) *
-                deriv (deriv (deriv CutoffProfile.value)) a) •
+                deriv (deriv (deriv Calculus.Cutoff.Profile.value)) a) •
               ballCutoffArgumentFDeriv center r R x‖) +
-            ‖(B * deriv (deriv CutoffProfile.value) a) •
+            ‖(B * deriv (deriv Calculus.Cutoff.Profile.value) a) •
               ballNormSqFDeriv center x‖ :=
         (norm_add_le _ _).trans
           (add_le_add (norm_add_le _ _) (le_refl _))
       _ ≤
-          ((A * CutoffProfile.derivBound) * s +
-            ((B * R ^ 2) * CutoffProfile.deriv3Bound) * s) +
-          (B * CutoffProfile.derivBound) * (2 * R) :=
+          ((A * Calculus.Cutoff.Profile.derivBound) * s +
+            ((B * R ^ 2) * Calculus.Cutoff.Profile.deriv3Bound) * s) +
+          (B * Calculus.Cutoff.Profile.derivBound) * (2 * R) :=
         add_le_add (add_le_add hterm1 hterm2) hterm3
       _ = ballCutoffLaplacianFDerivBound (V := V) r R := by
         simp only [ballCutoffLaplacianFDerivBound, A, B, s]
@@ -328,8 +328,8 @@ theorem norm_ballCutoffLaplacianFDeriv_le
     have hz : ballCutoffLaplacianFDeriv center r R x = 0 := by
       ext v
       simp [ballCutoffLaplacianFDeriv,
-        CutoffProfile.deriv2_zero_of_ge harg,
-        CutoffProfile.deriv3_zero_of_ge harg]
+        Calculus.Cutoff.Profile.deriv2_zero_of_ge harg,
+        Calculus.Cutoff.Profile.deriv3_zero_of_ge harg]
     rw [hz, norm_zero]
     exact ballCutoffLaplacianFDerivBound_nonneg hr hrR
 
@@ -451,12 +451,12 @@ theorem lapEval_ballCutoffFDeriv2
     (stdOrthonormalBasis Real V).orthonormal.norm_eq_one, one_pow]
   rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
   have hterm : ∀ i : Fin (Module.finrank Real V),
-      deriv (deriv CutoffProfile.value) (ballCutoffArgument center r R x) *
+      deriv (deriv Calculus.Cutoff.Profile.value) (ballCutoffArgument center r R x) *
           ((R ^ 2 - r ^ 2)⁻¹ *
             (2 * inner Real (x - center) ((stdOrthonormalBasis Real V) i))) *
         ((R ^ 2 - r ^ 2)⁻¹ *
           (2 * inner Real (x - center) ((stdOrthonormalBasis Real V) i))) =
-      (deriv (deriv CutoffProfile.value) (ballCutoffArgument center r R x) *
+      (deriv (deriv Calculus.Cutoff.Profile.value) (ballCutoffArgument center r R x) *
         (2 / (R ^ 2 - r ^ 2)) ^ 2) *
           inner Real (x - center) ((stdOrthonormalBasis Real V) i) ^ 2 := by
     intro i

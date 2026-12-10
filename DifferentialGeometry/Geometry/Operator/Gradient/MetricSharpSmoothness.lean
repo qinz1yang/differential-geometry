@@ -7,8 +7,6 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
 noncomputable section
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Connection
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
@@ -21,14 +19,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 def metricSharpChartCoeff (g : SmoothRiemannianMetric I M) (α : M)
     (cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ)
     (i : Fin (Module.finrank ℝ E)) (x : M) : ℝ :=
   ∑ j : Fin (Module.finrank ℝ E),
     chartInvGramMatrix (I := I) g α x i j *
-      cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
+      cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
 
 @[simp] lemma metricSharpChartCoeff_def
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -37,14 +34,14 @@ def metricSharpChartCoeff (g : SmoothRiemannianMetric I M) (α : M)
     metricSharpChartCoeff (I := I) g α cv i x =
       ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α x i j *
-          cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := rfl
+          cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) := rfl
 
 def metricSharpChartLocal (g : SmoothRiemannianMetric I M) (α : M)
     (cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ) (x : M) :
     TangentSpace I x :=
   ∑ i : Fin (Module.finrank ℝ E),
     metricSharpChartCoeff (I := I) g α cv i x •
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x
 
 lemma inner_metricSharpChartLocal_chartBasis
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -52,21 +49,21 @@ lemma inner_metricSharpChartLocal_chartBasis
     {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (k : Fin (Module.finrank ℝ E)) :
     g.inner x (metricSharpChartLocal (I := I) g α cv x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
-      = cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)
+      = cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) := by
   classical
   unfold metricSharpChartLocal
   rw [show g.inner x (∑ i, metricSharpChartCoeff (I := I) g α cv i x •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) =
           ∑ i, metricSharpChartCoeff (I := I) g α cv i x *
-            g.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) from ?_]
+            g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) from ?_]
   swap
   · rw [show (g.inner x (∑ i, metricSharpChartCoeff (I := I) g α cv i x •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) =
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)) =
             (∑ i, metricSharpChartCoeff (I := I) g α cv i x •
-                g.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) from ?_]
+                g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)) from ?_]
     · rw [sum_apply]
       refine Finset.sum_congr rfl ?_
       intro i _
@@ -77,31 +74,31 @@ lemma inner_metricSharpChartLocal_chartBasis
       rw [map_smul]
   have ha : ∀ i, metricSharpChartCoeff (I := I) g α cv i x =
       ∑ j, chartInvGramMatrix (I := I) g α x i j *
-        cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := fun i => rfl
+        cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) := fun i => rfl
   rw [show ∑ i, metricSharpChartCoeff (I := I) g α cv i x *
-            g.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
+            g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) =
           ∑ i, (∑ j, chartInvGramMatrix (I := I) g α x i j *
-              cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k from ?_]
+              cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k from ?_]
   swap
   · refine Finset.sum_congr rfl ?_
     intro i _
     rw [ha i]
     rfl
   rw [show ∑ i, (∑ j, chartInvGramMatrix (I := I) g α x i j *
-              cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k =
+              cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) *
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k =
           ∑ j, (∑ i, chartInvGramMatrix (I := I) g α x i j *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k) *
-            cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) from ?_]
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k) *
+            cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) from ?_]
   swap
   · rw [show ∑ i, (∑ j, chartInvGramMatrix (I := I) g α x i j *
-                cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k =
+                cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) *
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k =
               ∑ i, ∑ j, (chartInvGramMatrix (I := I) g α x i j *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k) *
-                  cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) from ?_]
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k) *
+                  cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) from ?_]
     · rw [Finset.sum_comm]
       refine Finset.sum_congr rfl ?_
       intro j _
@@ -112,22 +109,22 @@ lemma inner_metricSharpChartLocal_chartBasis
       refine Finset.sum_congr rfl ?_
       intro j _
       ring
-  have hsym : ∀ i, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x k i := fun i => g.symm x _ _
+  have hsym : ∀ i, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x k i := fun i => g.symm x _ _
   have hkron : ∀ j, (∑ i, chartInvGramMatrix (I := I) g α x i j *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k) =
       if k = j then (1 : ℝ) else 0 := by
     intro j
     rw [show (∑ i, chartInvGramMatrix (I := I) g α x i j *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k) =
-            (∑ i, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x k i *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k) =
+            (∑ i, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x k i *
               chartInvGramMatrix (I := I) g α x i j) from ?_]
     swap
     · refine Finset.sum_congr rfl ?_
       intro i _
       rw [hsym i]
       ring
-    have hidentity : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x *
+    have hidentity : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x *
           chartInvGramMatrix (I := I) g α x) k j =
         if k = j then (1 : ℝ) else 0 := by
       rw [chartGramMatrix_mul_chartInvGramMatrix (I := I) g α hx]
@@ -135,10 +132,10 @@ lemma inner_metricSharpChartLocal_chartBasis
     rw [← hidentity]
     rw [Matrix.mul_apply]
   rw [show ∑ j, (∑ i, chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k) *
-              cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k) *
+              cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
           ∑ j, (if k = j then (1 : ℝ) else 0) *
-            cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) from
+            cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) from
       Finset.sum_congr rfl (fun j _ => by rw [hkron j])]
   rw [Finset.sum_eq_single k]
   · simp
@@ -152,34 +149,34 @@ lemma metricSharpChartLocal_eq_metricSharp
     (cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ)
     {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     metricSharpChartLocal (I := I) g α cv x =
-      metricSharp (I := I) g x (cv x) := by
+      DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x) := by
   classical
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext v
   change g.inner x (metricSharpChartLocal (I := I) g α cv x) v =
-    g.inner x (metricSharp (I := I) g x (cv x)) v
-  rw [inner_metricSharp (I := I) g x (cv x) v]
+    g.inner x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) v
+  rw [DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x (cv x) v]
   set bs : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx
   set c : Fin (Module.finrank ℝ E) → ℝ := fun k => bs.repr v k
-  have hv_decomp : v = ∑ k, c k • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x := by
+  have hv_decomp : v = ∑ k, c k • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x := by
     have h1 : v = ∑ k, bs.repr v k • bs k := (bs.sum_repr v).symm
     rw [h1]
     refine Finset.sum_congr rfl ?_
     intro k _
-    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hx k]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hx k]
   rw [hv_decomp]
   rw [show g.inner x (metricSharpChartLocal (I := I) g α cv x)
-        (∑ k, c k • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
+        (∑ k, c k • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) =
         ∑ k, c k * g.inner x (metricSharpChartLocal (I := I) g α cv x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) from ?_]
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) from ?_]
   swap
   · rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro k _
     rw [ContinuousLinearMap.map_smul, smul_eq_mul]
-  rw [show (cv x) (∑ k, c k • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
-        ∑ k, c k * (cv x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) from ?_]
+  rw [show (cv x) (∑ k, c k • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) =
+        ∑ k, c k * (cv x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) from ?_]
   swap
   · rw [map_sum]
     refine Finset.sum_congr rfl ?_
@@ -194,12 +191,12 @@ lemma metricSharp_eq_chartBasis_sum
     (g : SmoothRiemannianMetric I M) (α : M) {x : M}
     (cvx : TangentSpace I x →ₗ[ℝ] ℝ)
     (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    metricSharp (I := I) g x cvx =
+    DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x cvx =
       ∑ i : Fin (Module.finrank ℝ E),
         (∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α x i j *
-            cvx (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x := by
+            cvx (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) •
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x := by
   classical
   let cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ :=
     fun b => if h : b = x then h ▸ cvx else 0
@@ -211,17 +208,17 @@ theorem metricSharpChartNormSq_eq_inner
     (cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ)
     {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) *
-        cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) *
+      cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) *
+        cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) *
         chartInvGramMatrix (I := I) g α x i j) =
-      g.inner x (metricSharp (I := I) g x (cv x))
-        (metricSharp (I := I) g x (cv x)) := by
+      g.inner x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x))
+        (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) := by
   classical
-  rw [show g.inner x (metricSharp (I := I) g x (cv x))
-        (metricSharp (I := I) g x (cv x)) =
-      (cv x) (metricSharp (I := I) g x (cv x)) from
-    inner_metricSharp (I := I) g x (cv x)
-      (metricSharp (I := I) g x (cv x))]
+  rw [show g.inner x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x))
+        (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) =
+      (cv x) (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) from
+    DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x (cv x)
+      (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x))]
   rw [metricSharp_eq_chartBasis_sum (I := I) g α (cv x) hx]
   rw [map_sum]
   refine Finset.sum_congr rfl ?_
@@ -236,12 +233,12 @@ lemma trivToE_metricSharp
     (cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ)
     {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     DifferentialGeometry.Geometry.Connection.trivToE (I := I) α x
-        (metricSharp (I := I) g x (cv x)) =
+        (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) =
       ∑ i : Fin (Module.finrank ℝ E),
         (∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α x i j *
-            cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i := by
+            cv x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) •
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i := by
   classical
   rw [← metricSharpChartLocal_eq_metricSharp (I := I) g α cv hx]
   unfold metricSharpChartLocal metricSharpChartCoeff
@@ -252,7 +249,7 @@ lemma trivToE_metricSharp
   congr 1
   change DifferentialGeometry.Geometry.Connection.trivToE (I := I) α x
       (DifferentialGeometry.Geometry.Connection.trivFromE (I := I) α x
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) = DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) = DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i
   exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx _
 
 lemma metricSharpChartCoeff_contMDiffOn
@@ -260,7 +257,7 @@ lemma metricSharpChartCoeff_contMDiffOn
     {cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ}
     (hcv : ∀ j : Fin (Module.finrank ℝ E),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (fun b : M => cv b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (fun b : M => cv b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
         (chartAt H α).source)
     (i : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞ (metricSharpChartCoeff (I := I) g α cv i)
@@ -283,7 +280,7 @@ lemma metricSharpChartLocal_contMDiffOn_total
     {cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ}
     (hcv : ∀ j : Fin (Module.finrank ℝ E),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (fun b : M => cv b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (fun b : M => cv b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
         (chartAt H α).source) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x (metricSharpChartLocal (I := I) g α cv x))
@@ -293,10 +290,10 @@ lemma metricSharpChartLocal_contMDiffOn_total
       (chartAt H α).source :=
     fun i => metricSharpChartCoeff_contMDiffOn (I := I) g α hcv i
   have hbasis : ∀ i, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
+      (fun x : M => TotalSpace.mk' E x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
       (chartAt H α).source := by
     intro i
-    have h := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α i
+    have h := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α i
     have hbase_eq :
         (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
       trivializationAt_baseSet_eq_chartAt_source (I := I) α
@@ -304,13 +301,13 @@ lemma metricSharpChartLocal_contMDiffOn_total
     exact h
   have hsmul : ∀ i, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
-        (metricSharpChartCoeff (I := I) g α cv i x • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
+        (metricSharpChartCoeff (I := I) g α cv i x • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
       (chartAt H α).source :=
     fun i => (hcoeff i).smul_section (hbasis i)
   have hsum : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
         (∑ i, metricSharpChartCoeff (I := I) g α cv i x •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
       (chartAt H α).source :=
     ContMDiffOn.sum_section (fun i _ => hsmul i)
   exact hsum
@@ -320,10 +317,10 @@ lemma metricSharp_contMDiff_total
     {cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ}
     (hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (fun b : M => cv b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (fun b : M => cv b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
         (chartAt H α).source) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : M => TotalSpace.mk' E b (metricSharp (I := I) g b (cv b))) := by
+      (fun b : M => TotalSpace.mk' E b (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g b (cv b))) := by
   intro x
   have hx_source : x ∈ (chartAt H x).source := mem_chart_source H x
   have hsrc_open : IsOpen ((chartAt H x).source) := (chartAt H x).open_source
@@ -332,18 +329,18 @@ lemma metricSharp_contMDiff_total
       (chartAt H x).source :=
     metricSharpChartLocal_contMDiffOn_total (I := I) g x (hcv x)
   have heq_on_source : ∀ y ∈ (chartAt H x).source,
-      metricSharpChartLocal (I := I) g x cv y = metricSharp (I := I) g y (cv y) := by
+      metricSharpChartLocal (I := I) g x cv y = DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g y (cv y) := by
     intro y hy
     have hbase : y ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
       rw [trivializationAt_baseSet_eq_chartAt_source]; exact hy
     exact metricSharpChartLocal_eq_metricSharp (I := I) g x cv hbase
   have hsmooth_local2 : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y : M => TotalSpace.mk' E y (metricSharp (I := I) g y (cv y)))
+      (fun y : M => TotalSpace.mk' E y (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g y (cv y)))
       (chartAt H x).source := by
     refine hsmooth_local.congr ?_
     intro y hy
     have h := heq_on_source y hy
-    change TotalSpace.mk' E y (metricSharp (I := I) g y (cv y)) =
+    change TotalSpace.mk' E y (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g y (cv y)) =
       TotalSpace.mk' E y (metricSharpChartLocal (I := I) g x cv y)
     rw [h]
   exact (hsmooth_local2 x hx_source).contMDiffAt (hsrc_open.mem_nhds hx_source)

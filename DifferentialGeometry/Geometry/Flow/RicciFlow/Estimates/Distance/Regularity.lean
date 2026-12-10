@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_lipschitzOnWith_riemannianEDistOf_toReal_of_abs_ricciTensor_le
     [PreconnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T a b K : ℝ} (hreg : Icc (T - b) (T - a) ⊆ D.regular)
     (hric : ∀ q ∈ Icc (T - b) (T - a), ∀ z : M, ∀ v : TangentSpace I z,
       |ricciTensor (S.metric q) z v v| ≤ K * (S.metric q).inner z v v)
@@ -41,7 +41,7 @@ theorem exists_lipschitzOnWith_riemannianEDistOf_toReal_of_abs_ricciTensor_le
         (-2 * ricciTensor (S.metric q) z v v) (Icc (T - b) (T - a)) q := by
     intro q hq z v
     have hraw := metricDerivAt S hS ⟨q, hreg hq⟩ z v v
-    simpa [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using
       hraw.hasDerivWithinAt (s := Icc (T - b) (T - a))
   have htime (u : ℝ) (hu : u ∈ Icc a b) : T - u ∈ Icc (T - b) (T - a) :=
     ⟨sub_le_sub_left hu.2 T, sub_le_sub_left hu.1 T⟩
@@ -55,7 +55,7 @@ theorem exists_lipschitzOnWith_riemannianEDistOf_toReal_of_abs_ricciTensor_le
 
 theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_abs_ricciTensor_le
     [PreconnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T a b K : ℝ} (hab : a ≤ b) (hreg : Icc (T - b) (T - a) ⊆ D.regular)
     (hric : ∀ q ∈ Icc (T - b) (T - a), ∀ z : M, ∀ v : TangentSpace I z,
       |ricciTensor (S.metric q) z v v| ≤ K * (S.metric q).inner z v v)
@@ -72,16 +72,16 @@ theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_abs_ricciTens
 
 theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_metricRm04_le
     [PreconnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T a b K : ℝ} (hab : a ≤ b) (hreg : Icc (T - b) (T - a) ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - b) (T - a), ∀ z : M,
-      Tensor0SBundle.normSq0S (S.metric q) z 4 (S.rm04 q z) ≤ K)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x y : ℝ → M) (hx : ContMDiffOn 𝓘(ℝ, ℝ) I 1 x (Icc a b))
     (hy : ContMDiffOn 𝓘(ℝ, ℝ) I 1 y (Icc a b)) :
     AbsolutelyContinuousOnInterval
       (fun u => (riemannianEDistOf (S.metric (T - u)) (x u) (y u)).toReal) a b := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.twoTensorQuadBound_of_solutions
     (fun _ : ℕ => S) Set.univ (T - b) (T - a) K (fun _ q hq z _ => hRm q hq z)
   apply absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_abs_ricciTensor_le
     S hS hab hreg (K := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) _ x y hx hy

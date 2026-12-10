@@ -9,7 +9,7 @@ noncomputable section
 open Manifold
 open scoped ContDiff Matrix
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -34,4 +34,4 @@ theorem weightedInvGramOnEuclid_eq_sqrt_det_mul_inv
       Real.sqrt (Matrix.of (fun k l => gramOnEuclid g α k l y)).det *
         (Matrix.of (fun k l => gramOnEuclid g α k l y))⁻¹ i j := rfl
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic.MetricExtension

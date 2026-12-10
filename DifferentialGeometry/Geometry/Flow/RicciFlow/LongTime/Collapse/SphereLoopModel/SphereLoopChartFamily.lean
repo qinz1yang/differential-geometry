@@ -13,20 +13,20 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 attribute [local instance] loop
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -39,12 +39,12 @@ variable {Δ σs vs : ℝ} {K : ℕ}
 
 def slimBeta0 (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs)
     (hK : 5 ≤ K) : ℝ :=
-  Classical.choose (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1 hvs K hK
+  Classical.choose (LocalExport.exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1 hvs K hK
     (slimVol_pos hR z₀) (slimA K R))
 
 theorem slimBeta0_pos (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs)
     (hK : 5 ≤ K) : 0 < slimBeta0 hR z₀ hΔ hσs hσs1 hvs hK :=
-  (Classical.choose_spec (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1 hvs K hK
+  (Classical.choose_spec (LocalExport.exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1 hvs K hK
     (slimVol_pos hR z₀) (slimA K R))).1
 
 end Data
@@ -87,7 +87,7 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
           @KleinerLottApprox.toFun (LoopC ℓ) (WithLp 2 (ℝ × S.Z))
             ((loop ℓ).rescale R⁻¹ (inv_pos.mpr hR)) _
             j _ (β 1) S.split x).fst| < vs := by
-  have hspec := (Classical.choose_spec (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1
+  have hspec := (Classical.choose_spec (LocalExport.exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1
     hvs K hK (slimVol_pos hR z₀) (slimA K R))).2
   obtain ⟨o⟩ := loopOrientation ℓ
   refine hspec (β 1) hβ1 hβ0 (LoopC ℓ) (loopMetric3 ℓ) (loopMetric3_riemannianEDist_eq_dist ℓ) o
@@ -97,9 +97,9 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
     refine (loopMetric3_sectional ℓ x).mono ?_
     exact neg_nonpos.mpr (sq_nonneg _)
   · refine ⟨slimVol_pos hR z₀, ?_, ?_, ?_⟩
-    · change slimVol hR z₀ ≤ (ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR)
+    · change slimVol hR z₀ ≤ (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR)
         j 1).toReal
-      have hfin : ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR)
+      have hfin : DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR)
           j 1 ≠ ⊤ := by
         rw [ballVolume_normalizedCenterMetric]
         exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
@@ -134,7 +134,7 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
         _ ≤ R ^ (K + 2) * slimCurvA K :=
             mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hR1 (Nat.add_le_add_right hk 2)) hA0
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel
 
 end
 
@@ -144,21 +144,20 @@ section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open Set Function Metric Bundle DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 attribute [local instance] loop
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -226,7 +225,7 @@ end SlimFam
 
 end Families
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel
 
 end
 
@@ -234,20 +233,20 @@ end
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open Set Function Metric Bundle DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 attribute [local instance] loop
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -338,4 +337,4 @@ def sphereLoopChartFamilyWithZeroSublevelTypes :
 
 end Packets
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel

@@ -19,16 +19,13 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 open DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -102,7 +99,7 @@ theorem exists_scale_eventually_closed_core_type_finite
     rw [mem_ball, dist_comm] at hxb
     exact not_lt_of_ge hx.1 (hxb.trans hB₀R)
   let jK : ∀ i, PartialDiffeomorph I I N (M i) (2 : ℕ) := fun i =>
-    DifferentialGeometry.PartialDiffeomorph.ofLE (j i) (WithTop.coe_le_coe.mpr le_top)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (j i) (WithTop.coe_le_coe.mpr le_top)
   have hB4 := eventually_pushforward_inner_le_of_finite_limit hr G hGnorm gSeq hmetricM
     (K := 2) le_rfl n jK hexh hconv hdist hcover hCRc n V (hVW.continuousOn.mono hCRW)
     (a := 1 / 4) (B := 2) two_pos
@@ -179,7 +176,7 @@ theorem exists_scale_eventually_closed_core_type_finite
         mul_le_mul_of_nonneg_left hZB' (by positivity)
       calc R⁻¹ ^ 2 * (gSeq i).inner (j i x) Z Z ≤ R⁻¹ ^ 2 * 16 := h16
         _ = (4 * R⁻¹) ^ 2 := by ring
-    · have hV' : ∀ w ∈ inwardMinimizingDirections (I := I) (gSeq i) (hSeqNorm i) (j i n) (j i x),
+    · have hV' : ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) (gSeq i) (hSeqNorm i) (j i n) (j i x),
           (gSeq i).inner (j i x) (R⁻¹ • Z) w ≤ -(1 / 8 * R⁻¹) := by
         intro w hw
         have h : (gSeq i).inner (j i x) Z w ≤ -(1 / 8) :=

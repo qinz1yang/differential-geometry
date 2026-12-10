@@ -18,9 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -31,12 +29,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {sigma tau : Real}
     (htau : (Z, tau) ∈ lExpPosDom S D T x)
@@ -131,9 +129,9 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     have h0germ := hgammaGerm 0 h0Icc
     refine ⟨?_, ?_, ?_⟩
     · exact (h0germ.self_of_nhds).trans hgeoRaw.1
-    · have hvel : lVelocity (I := I) gamma 0 =
-          lVelocity (I := I) alpha 0 := by
-        unfold lVelocity
+    · have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma 0 =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 := by
+        unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
         rw [h0germ.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
         rfl
       exact hvel.trans hgeoRaw.2.1
@@ -143,7 +141,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
       exact lRegularizedData_congr S T s (hgammaGerm s hsIcc)
         (hgeoRaw.2.2 s hs)
   obtain ⟨W, hWsmooth, hW0, hWb, hWc⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorFieldAlong_zero_endpoints
+    DifferentialGeometry.Geometry.Metric.VectorField.exists_contMDiff_vectorFieldAlong_zero_endpoints
       (I := I) gamma hgammaSmooth 0 c b P
   have hreg0c : ∀ s ∈ Set.uIcc (0 : Real) c,
       T - s ^ 2 ∈ D.regular := by
@@ -226,7 +224,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     exact hcurve.mdifferentiableAt (by simp)
   have hA : ∀ s ∈ Set.uIcc (0 : Real) c, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s := by
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s := by
     intro s hs
     have hs' : s ∈ Set.Icc (0 : Real) c := by
       simpa only [Set.uIcc_of_le hc0.le] using hs
@@ -250,11 +248,11 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     have hs' : s ∈ Set.Icc (0 : Real) c := by
       simpa only [Set.uIcc_of_le hc0.le] using hs
     have hrep :=
-      DifferentialGeometry.Geometry.Riemannian.chartRep_congr_curve
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_congr_curve
         (I := I) W W (hgammaGerm s (hprefixIcc hs')).symm
           (Eventually.of_forall fun _ ↦ rfl)
     exact hrep.differentiableAt_iff.mpr
-      (chartRep_diff (I := I) gamma W hWsmooth s)
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_diff (I := I) gamma W hWsmooth s)
   have hYY : lRegularizedIndex S T alpha J J 0 c = 0 := by
     have hgreen := lRegularizedIndex_eq_half_boundary_of_isLRegularizedJacobi (I := I) S hS T alpha J J 0 c
       hreg0c hAlphaMdiff hA hJacobian hJdiff hJJInt
@@ -302,10 +300,10 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
       exact Eventually.of_forall fun _ ↦ rfl
   have hJgdiff : ∀ s ∈ Set.uIcc (0 : Real) c,
       DifferentiableAt Real (chartRepAt (I := I) gamma Jg s) s :=
-    fun s _ ↦ chartRep_diff (I := I) gamma Jg hJgSmooth' s
+    fun s _ ↦ DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_diff (I := I) gamma Jg hJgSmooth' s
   have hWgdiff : ∀ s ∈ Set.uIcc (0 : Real) c,
       DifferentiableAt Real (chartRepAt (I := I) gamma W s) s :=
-    fun s _ ↦ chartRep_diff (I := I) gamma W hWsmooth s
+    fun s _ ↦ DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_diff (I := I) gamma W hWsmooth s
   obtain ⟨k, hk⟩ := exists_lRegularizedIndex_split_lt_zero_of_cross_pos
     (I := I) S T gamma Jg W 0 c b
     hJgdiff hWgdiff hJJgInt hJWgInt hWW0c hWWcb

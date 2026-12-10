@@ -40,14 +40,14 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 
-open DifferentialGeometry.RicciFlow.Surgery (exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality)
+open DifferentialGeometry.RicciFlow.LongTime.Noncollapsing (exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality)
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint)
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint_heq)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
 open DifferentialGeometry.RicciFlow.Surgery (overlap_spatialWitness_transport)
 open DifferentialGeometry.RicciFlow.Surgery (affine_future_neckRadius_budget)
 
@@ -57,7 +57,7 @@ open Set TopologicalSpace
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
 
-theorem s16d_incomingSlab_heq {P : OrientedThreeStage.{u}} {a e a' e' : ℝ} (ha : a = a')
+theorem s16d_incomingSlab_heq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a e a' e' : ℝ} (ha : a = a')
     (he : e = e') (G : P.IncomingSlab a e) (G' : P.IncomingSlab a' e')
     (hm : ∀ t, G.flow.metric t = G'.flow.metric t) : HEq G G' := by
   subst ha he
@@ -66,7 +66,7 @@ theorem s16d_incomingSlab_heq {P : OrientedThreeStage.{u}} {a e a' e' : ℝ} (ha
   obtain rfl : m = m' := funext hm
   rfl
 
-theorem s16d_retainedEvent_heq {P Q : OrientedThreeStage.{u}} {a s a' s' : ℝ} (ha : a = a')
+theorem s16d_retainedEvent_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ} (ha : a = a')
     (hs : s = s') {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P Q a' s'}
     (hd : E.discarded = E'.discarded) (hc : E.capped = E'.capped)
     (htr : HEq E.transition E'.transition) (hin : HEq E.incoming E'.incoming)
@@ -85,37 +85,37 @@ theorem s16d_retainedEvent_heq {P Q : OrientedThreeStage.{u}} {a s a' s' : ℝ} 
   obtain rfl : oT = oT' := ContinuousMap.ext fun x => Subtype.ext ((hoT x).trans (hoT' x).symm)
   rfl
 
-theorem s16d_translate_translate {P Q : OrientedThreeStage.{u}} {a₀ s₀ : ℝ}
+theorem s16d_translate_translate {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a₀ s₀ : ℝ}
     (E : RetainedCoreEvent P Q a₀ s₀) (a c : ℝ) :
-    HEq (translateRetainedCoreEvent (translateRetainedCoreEvent E a) c)
-      (translateRetainedCoreEvent E (a + c)) := by
+    HEq (Surgery.translateRetainedCoreEvent (Surgery.translateRetainedCoreEvent E a) c)
+      (Surgery.translateRetainedCoreEvent E (a + c)) := by
   refine s16d_retainedEvent_heq (add_assoc a₀ a c) (add_assoc s₀ a c) rfl rfl HEq.rfl
     (s16d_incomingSlab_heq (add_assoc a₀ a c) (add_assoc s₀ a c) _ _ fun t => ?_) ?_ rfl HEq.rfl
   · change E.incoming.flow.metric (t - c - a) = E.incoming.flow.metric (t - (a + c))
     congr 1
     ring
-  · exact (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
-        (translated_terminal_open (E.incoming.timeTranslate a) c).symm
-        (translateTerminalLimitMetric E.terminal a).metric).trans
-      ((eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
-          (translated_terminal_open E.incoming a).symm E.terminal.metric).trans
-        (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
-          (translated_terminal_open E.incoming (a + c)).symm
+  · exact (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel O)
+        (Surgery.translated_terminal_open (E.incoming.timeTranslate a) c).symm
+        (Surgery.translateTerminalLimitMetric E.terminal a).metric).trans
+      ((eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel O)
+          (Surgery.translated_terminal_open E.incoming a).symm E.terminal.metric).trans
+        (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel O)
+          (Surgery.translated_terminal_open E.incoming (a + c)).symm
           E.terminal.metric).symm)
 
-theorem s16d_translate_congr {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+theorem s16d_translate_congr {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'} (hP : P' = P)
     (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E) (c : ℝ) :
-    HEq (translateRetainedCoreEvent E' c) (translateRetainedCoreEvent E c) := by
+    HEq (Surgery.translateRetainedCoreEvent E' c) (Surgery.translateRetainedCoreEvent E c) := by
   subst hP hQ ha hs
   cases eq_of_heq hE
   rfl
 
-theorem s16d_rawPrefix_initial_heq {X Y : RetainedCoreHistory.{u}} (I : RawInitialPrefix X Y)
+theorem s16d_rawPrefix_initial_heq {X Y : RetainedCoreHistory.{u}} (I : Surgery.RawInitialPrefix X Y)
     (i : Fin X.eventCount) :
     HEq (Y.initialMetric (i.castSucc.castLE (Nat.succ_le_succ I.count_le)))
       (X.initialMetric i.castSucc) := by
-  have key : ∀ {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+  have key : ∀ {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
       {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}, P' = P → Q' = Q →
       a' = a → s' = s → HEq E' E →
       HEq (E'.incoming.flow.metric a') (E.incoming.flow.metric a) := by
@@ -128,11 +128,11 @@ theorem s16d_rawPrefix_initial_heq {X Y : RetainedCoreHistory.{u}} (I : RawIniti
       (I.event_heq i)).trans (heq_of_eq (X.event_initial i)))
 
 theorem affineEventPrefix_join {K H N Kp J : RetainedCoreHistory.{u}} {c a b : ℝ}
-    {offset : ℕ} (AL : AffineEventPrefix K H c offset (Fin.last K.eventCount))
-    (IH : RawInitialPrefix H J) (AJ : AffineEventPrefix N J b H.eventCount (Fin.last N.eventCount))
-    (IK : RawInitialPrefix K Kp)
-    (AK : AffineEventPrefix N Kp a K.eventCount (Fin.last N.eventCount)) (hb : b = a + c) :
-    AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount) := by
+    {offset : ℕ} (AL : Surgery.AffineEventPrefix K H c offset (Fin.last K.eventCount))
+    (IH : Surgery.RawInitialPrefix H J) (AJ : Surgery.AffineEventPrefix N J b H.eventCount (Fin.last N.eventCount))
+    (IK : Surgery.RawInitialPrefix K Kp)
+    (AK : Surgery.AffineEventPrefix N Kp a K.eventCount (Fin.last N.eventCount)) (hb : b = a + c) :
+    Surgery.AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount) := by
   subst hb
   have hH : H.eventCount = offset + K.eventCount := AL.count_eq
   have hJ : J.eventCount = H.eventCount + N.eventCount := AJ.count_eq
@@ -209,7 +209,7 @@ theorem affineEventPrefix_join {K H N Kp J : RetainedCoreHistory.{u}} {c a b : �
         (AK.time_eq jN.castSucc) (AK.time_eq jN.succ) (AK.event_heq jN) c
       exact (congr_arg_heq J.coreEvent e1).trans ((AJ.event_heq jN).trans
         ((s16d_translate_translate (N.coreEvent (jN.castLE (Nat.le_of_eq rfl))) a c).symm.trans
-          (hK.symm.trans (congr_arg_heq (fun i => translateRetainedCoreEvent (Kp.coreEvent i) c)
+          (hK.symm.trans (congr_arg_heq (fun i => Surgery.translateRetainedCoreEvent (Kp.coreEvent i) c)
             e2).symm)))
 
 end StrongChainJoin
@@ -220,13 +220,13 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
     (joinCertificate :
       ∀ {H K J : RetainedCoreHistory.{u}} {c : ℝ},
         H.toHistory.IsPrefixOf J.toHistory →
-        AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
+        Surgery.AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
         certificate H → certificate K → certificate J)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
     (cMax : ℝ) (hcMax : 0 < cMax)
-    (prepareClass : PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -238,18 +238,18 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
     (hFull : certificate L.history) (hNative : certificate L.native)
-    (hExtension : PreparedGeometricObservationExtensionWithNative certificate
+    (hExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate
       L.nativeStage L.nativeMetric (B - L.shift)
       L.prepared.epsilonClass L.prepared.kappaClass
       L.prepared.parameters L.prepared.deltaBound L.prepared.radiusBound)
@@ -260,7 +260,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
     let gnext := L.native.initialMetric (Fin.last L.native.eventCount)
     ∃ (nextClass : ClosedBirthPreparedClass pBase C Pnext gnext (Bnext - b)) (rNext : ℝ),
       nextClass.HasReserveQuality Dstar εReserve ∧
-      PreparedGeometricObservationExtensionWithNative certificate Pnext gnext (Bnext - b)
+      Surgery.PreparedGeometricObservationExtensionWithNative certificate Pnext gnext (Bnext - b)
         nextClass.epsilonClass nextClass.kappaClass nextClass.parameters
         nextClass.deltaBound nextClass.radiusBound ∧
       0 < rNext ∧ rNext ≤ L.radius ∧ nextClass.Qall ≤ (rNext ^ 2)⁻¹ ∧
@@ -271,7 +271,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           R.radius = rNext ∧ R.shift = b ∧ R.offset = L.history.eventCount ∧
           R.nativeStage = Pnext ∧ HEq R.nativeMetric gnext ∧
           HEq R.prepared nextClass ∧ (certificate R.history ∧ certificate R.native ∧
-            PreparedGeometricObservationExtensionWithNative certificate
+            Surgery.PreparedGeometricObservationExtensionWithNative certificate
               R.nativeStage R.nativeMetric (Bnext - R.shift)
               R.prepared.epsilonClass R.prepared.kappaClass
               R.prepared.parameters R.prepared.deltaBound R.prepared.radiusBound) ∧
@@ -283,7 +283,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           R.radius = rNext ∧ R.shift = b ∧ R.offset = L.history.eventCount ∧
           R.nativeStage = Pnext ∧ HEq R.nativeMetric gnext ∧
           HEq R.prepared nextClass ∧ (certificate R.history ∧ certificate R.native ∧
-            PreparedGeometricObservationExtensionWithNative certificate
+            Surgery.PreparedGeometricObservationExtensionWithNative certificate
               R.nativeStage R.nativeMetric (Bnext - R.shift)
               R.prepared.epsilonClass R.prepared.kappaClass
               R.prepared.parameters R.prepared.deltaBound R.prepared.radiusBound) ∧
@@ -390,7 +390,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       exact hStrongV V IV pV records (hVB.trans_eq hcapacity.symm) hclass }
   have hReserve : nextClass.HasReserveQuality Dstar εReserve :=
     ⟨hDReserve, hAccuracyReserve, hOrderReserve, hRadiusReserve⟩
-  have hNextExtension : PreparedGeometricObservationExtensionWithNative certificate
+  have hNextExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate
       (K.stage (Fin.last K.eventCount)) (K.initialMetric (Fin.last K.eventCount)) (Bnext - b)
       nextClass.epsilonClass nextClass.kappaClass nextClass.parameters
       nextClass.deltaBound nextClass.radiusBound := by
@@ -416,7 +416,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         R.nativeStage = K.stage (Fin.last K.eventCount) ∧
         HEq R.nativeMetric (K.initialMetric (Fin.last K.eventCount)) ∧
         HEq R.prepared nextClass ∧ (certificate R.history ∧ certificate R.native ∧
-          PreparedGeometricObservationExtensionWithNative certificate
+          Surgery.PreparedGeometricObservationExtensionWithNative certificate
             R.nativeStage R.nativeMetric (Bnext - R.shift)
             R.prepared.epsilonClass R.prepared.kappaClass
             R.prepared.parameters R.prepared.deltaBound R.prepared.radiusBound) ∧
@@ -459,7 +459,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       let pCH := pF.withModelWindow L.parameters.modelRadius L.parameters.modelOrder
         L.parameters.modelAccuracy L.parameters.modelRadius_pos
         (pF.modelAccuracy_pos.trans_le haccH)
-      let q0 := L.parameters.spliceAfter (translateCutoffParameters pCH b) H.horizon
+      let q0 := L.parameters.spliceAfter (Surgery.translateCutoffParameters pCH b) H.horizon
       let qDelta := q0.spliceAfter { q0 with
         delta := fun _ => d,
         delta_pos := fun _ _ => hd, delta_lt_one := fun _ _ => hdone } H.horizon
@@ -472,7 +472,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           pCH.neckRadius (N.time i.succ) ≤ eta * rNext :=
         fun i => (hfine i).2.trans (min_le_right _ _)
       obtain ⟨hdeltaAnti, hDeltaNeck, hDeltaProtected, hDeltaPast, hDeltaAfter, accuracyRecords⟩ :=
-        exists_prescribed_accuracy_records_at_join (H := H) AJ L.parameters pCH hd hdone
+        Surgery.exists_prescribed_accuracy_records_at_join (H := H) AJ L.parameters pCH hd hdone
           (fun _ hs _ ht hst => L.delta_antitone hs.1 ht.1 hst)
           (by
             have h : H.horizon = E := L.horizon_eq
@@ -485,7 +485,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           (native i) (fun b => (hwin i b).hasCanonicalWindow) (hwin i)
           L.parameters.modelRadius_pos hDH hmH haccH L.modelRadius_bound b
       have hlinkJoined : ∀ j b, ((joinedH j).static b).hasLinkedCanonicalWindow :=
-        joined_static_linked (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
+        Surgery.joined_static_linked (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
           ⟨rfl, rfl, rfl, rfl⟩
           ⟨L.static_eq.1.trans hfixedFine.symm, rfl, rfl, rfl⟩ L.records
           (fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
@@ -503,7 +503,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
             L.parameters.modelRadius_pos hDH hmH haccH hrecK.2)
       obtain ⟨recordsDelta, hrecordsDelta, hwindowsDelta⟩ := accuracyRecords joinedH hwinJ
       have hradDelta : RadialWindows J recordsDelta :=
-        fun i => radial_of_record_static_heq (joinedH i) (recordsDelta i) rfl rfl rfl rfl
+        fun i => Surgery.radial_of_record_static_heq (joinedH i) (recordsDelta i) rfl rfl rfl rfl
           (hrecordsDelta i).2.2.2.2.2 (hradJoined i)
       have hlinkDelta : ∀ i b, ((recordsDelta i).static b).hasLinkedCanonicalWindow :=
         fun i => linked_of_record_static_heq (joinedH i) (recordsDelta i) rfl rfl rfl rfl
@@ -517,7 +517,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       obtain ⟨hradiusAnti, hFinalDelta, hFinalProtected, hFinalFixed, hFinalModelRadius,
         hFinalModelOrder, hFinalModelAccuracy, hFinalRecenter,
         hRadiusBefore, hRadiusAfter, hFinalPast, hRadiusBudget, radiusRecords⟩ :=
-        exists_delayed_canonical_radius_records_at_join (H := H) AJ L.parameters pCH qDelta hDeltaNeck
+        Surgery.exists_delayed_canonical_radius_records_at_join (H := H) AJ L.parameters pCH qDelta hDeltaNeck
           hrNext hrNextOld L.radius_antitone
           (fun t ht => L.radius_after t (L.horizon_eq.symm.trans_le ht))
           (L.horizon_eq.trans_le hEactivation) hradiusFine
@@ -528,7 +528,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           hFinalFixed hFinalModelRadius hFinalModelOrder hFinalModelAccuracy
           (hrecordsFinal i).2.2.2.2.2 (hlinkDelta i)
       have hradFinal : RadialWindows J recordsFinal :=
-        fun i => radial_of_record_static_heq (recordsDelta i) (recordsFinal i)
+        fun i => Surgery.radial_of_record_static_heq (recordsDelta i) (recordsFinal i)
           hFinalFixed hFinalModelRadius hFinalModelOrder hFinalModelAccuracy
           (hrecordsFinal i).2.2.2.2.2 (hradDelta i)
       have hPast : ∀ t : ℝ, t ≤ E →
@@ -553,7 +553,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           ∀ x : (J.toHistory.stageAt t).Carrier,
             (pFinal.neckRadius t ^ 2)⁻¹ < metricScalarAt
               (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
               (J.toHistory.stageMetric (J.toHistory.activeStage t) t)
               C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
               W.capTubeHasNeckChart C.epsilon := by
@@ -648,9 +648,9 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           · let pCK5 := pF.withModelWindow L.nativeParameters.modelRadius
               L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
               L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)
-            exact DifferentialGeometry.RicciFlow.Surgery.joined_static_radial (pH := L.nativeParameters) (pC := pCK5)
+            exact DifferentialGeometry.RicciFlow.LongTime.joined_static_radial (pH := L.nativeParameters) (pC := pCK5)
               (q := L.nativeParameters.spliceAfter
-                (translateCutoffParameters pCK5 (K.time (Fin.last K.eventCount))) K.horizon)
+                (Surgery.translateCutoffParameters pCK5 (K.time (Fin.last K.eventCount))) K.horizon)
               IoldK AK ⟨rfl, rfl, rfl, rfl⟩
               ⟨L.nativeClass.1.trans (L.prepared.fixed_eq.trans hfixedFine.symm), rfl, rfl, rfl⟩
               L.nativeRecords
@@ -673,7 +673,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         (C1' := max L.spatialRadiusCoefficient L.prepared.eventSlabRadiusCoefficient) (C2' := max L.spatialScalarComparison L.prepared.eventSlabScalarComparison)
         L.parameters.neckRadius pFinal.neckRadius L.horizon_eq hJB' hIJ.1
         (affineEventPrefix_join L.affine IoldH AJ IoldK AK hba) hJhorK
-        (finalMetric_join hba hfinalJ hfinalKplus) hcE (fun t ht => (hPast t ht).2.1)
+        (Surgery.finalMetric_join hba hfinalJ hfinalKplus) hcE (fun t ht => (hPast t ht).2.1)
         (fun t ht => pFinal.neckRadius_pos t ht) hRadiusBound L.strong_threshold_le
         (le_max_left _ _) (le_max_left _ _) (le_max_right _ _) (le_max_right _ _)
         (fun t ht hreg x hx => L.strong t ht hreg x hx) hKstr.1 hKstr.2
@@ -774,7 +774,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         oldNative := Kplus
         oldNativeInitial := IKplus
         oldNativeParameters := L.nativeParameters.spliceAfter
-          (translateCutoffParameters
+          (Surgery.translateCutoffParameters
             (pF.withModelWindow L.nativeParameters.modelRadius
               L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
               L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)) a)
@@ -811,11 +811,11 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
 theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (Cdist : ℝ≥0)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
     (cMax : ℝ) (hcMax : 0 < cMax)
-    (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
+    (prepareClass : Surgery.PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -827,15 +827,15 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
     (hL : L.DistanceData Cdist)
     (hBBnext : B < Bnext)
@@ -870,7 +870,7 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small
         (K.toHistory.event i).HasUniformDistanceScalar Cdist)
       (by
         intro H K J c hp A hH hK
-        exact hasUniformDistanceScalar_at_affine_join hp A hH hK)
+        exact Surgery.hasUniformDistanceScalar_at_affine_join hp A hH hK)
       pBase C cMax hcMax prepareClass.toNative analytic L hL.full hL.native hL.extension
       hBBnext hEactivation hactivationB heta
   refine ⟨nextClass, rNext, hReserve, hExtension, hrNext, hrOld, hThreshold, hFit, ?_⟩
@@ -890,4 +890,4 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small
       hRadius, hShift, hOffset, hStage, hMetric, hClass,
       ⟨hCert.1, hCert.2.1, hCert.2.2⟩, hSucc, hRetain⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

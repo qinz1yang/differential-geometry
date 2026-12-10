@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonT
 
 section DisjointGeometricUnion
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry
 
 open Set _root_.Geometry _root_.Topology
 open scoped ContinuousMap
@@ -88,20 +88,20 @@ theorem geometricUnionRight_injective : Function.Injective (geometricUnionRight 
   fun _ _ h => congrArg (fun z => z.2.1) h
 
 def geometricUnionLeftComplex (K : SimplicialComplex ℝ E) : SimplicialComplex ℝ (E × F × ℝ) :=
-  injectiveImageComplex K geometricUnionLeft
+  Maps.injectiveImageComplex K geometricUnionLeft
     (fun _ _ => ⟨geometricUnionLeft, fun _ _ => rfl⟩) geometricUnionLeft_injective.injOn
 
 def geometricUnionRightComplex (T : SimplicialComplex ℝ F) : SimplicialComplex ℝ (E × F × ℝ) :=
-  injectiveImageComplex T geometricUnionRight
+  Maps.injectiveImageComplex T geometricUnionRight
     (fun _ _ => ⟨geometricUnionRight, fun _ _ => rfl⟩) geometricUnionRight_injective.injOn
 
 @[simp] theorem geometricUnionLeftComplex_space (K : SimplicialComplex ℝ E) :
     (geometricUnionLeftComplex (F := F) K).space = geometricUnionLeft '' K.space :=
-  injectiveImageComplex_space K _ _ _
+  Maps.injectiveImageComplex_space K _ _ _
 
 @[simp] theorem geometricUnionRightComplex_space (T : SimplicialComplex ℝ F) :
     (geometricUnionRightComplex (E := E) T).space = geometricUnionRight '' T.space :=
-  injectiveImageComplex_space T _ _ _
+  Maps.injectiveImageComplex_space T _ _ _
 
 theorem geometricUnion_complexes_disjoint (K : SimplicialComplex ℝ E) (T : SimplicialComplex ℝ F) :
     Disjoint (geometricUnionLeftComplex (F := F) K).space
@@ -125,8 +125,8 @@ def geometricDisjointUnion (K : SimplicialComplex ℝ E) (T : SimplicialComplex 
 theorem geometricDisjointUnion_finite_faces (K : SimplicialComplex ℝ E)
     (T : SimplicialComplex ℝ F) (hK : K.faces.Finite) (hT : T.faces.Finite) :
     (geometricDisjointUnion K T).faces.Finite :=
-  (injectiveImageComplex_finite_faces K hK _ _ _).union
-    (injectiveImageComplex_finite_faces T hT _ _ _)
+  (Maps.injectiveImageComplex_finite_faces K hK _ _ _).union
+    (Maps.injectiveImageComplex_finite_faces T hT _ _ _)
 
 theorem geometricDisjointUnion_face_card_le (K : SimplicialComplex ℝ E)
     (T : SimplicialComplex ℝ F) {d : ℕ}
@@ -250,8 +250,8 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 def geometricDisjointUnionHomeomorph (K : SimplicialComplex ℝ E) (T : SimplicialComplex ℝ F)
     (hK : K.faces.Finite) (hT : T.faces.Finite) :
     (K.space ⊕ T.space) ≃ₜ (geometricDisjointUnion K T).space := by
-  letI : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
-  letI : CompactSpace T.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces T hT)
+  letI : CompactSpace K.space := isCompact_iff_compactSpace.mp (Approximation.isCompact_space_of_finite_faces K hK)
+  letI : CompactSpace T.space := isCompact_iff_compactSpace.mp (Approximation.isCompact_space_of_finite_faces T hT)
   let e := Equiv.ofBijective _ (geometricDisjointUnion_sum_bijective K T)
   exact (show Continuous e from (geometricDisjointUnionInl K T).continuous.sumElim
     (geometricDisjointUnionInr K T).continuous).homeoOfEquivCompactToT2
@@ -270,7 +270,7 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem geometricDisjointUnionInl_isClosedEmbedding (K : SimplicialComplex ℝ E)
     (T : SimplicialComplex ℝ F) (hK : K.faces.Finite) :
     IsClosedEmbedding (geometricDisjointUnionInl K T) := by
-  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (Approximation.isCompact_space_of_finite_faces K hK)
   exact (geometricDisjointUnionInl K T).continuous.isClosedEmbedding
     (geometricDisjointUnionInl_injective K T)
 
@@ -278,7 +278,7 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem geometricDisjointUnionInr_isClosedEmbedding (K : SimplicialComplex ℝ E)
     (T : SimplicialComplex ℝ F) (hT : T.faces.Finite) :
     IsClosedEmbedding (geometricDisjointUnionInr K T) := by
-  let : CompactSpace T.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces T hT)
+  let : CompactSpace T.space := isCompact_iff_compactSpace.mp (Approximation.isCompact_space_of_finite_faces T hT)
   exact (geometricDisjointUnionInr K T).continuous.isClosedEmbedding
     (geometricDisjointUnionInr_injective K T)
 
@@ -304,13 +304,13 @@ theorem exists_continuousMap_geometricDisjointUnion {M : Type*} [TopologicalSpac
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry
 
 end DisjointGeometricUnion
 
 section EnclosingSimplex
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry
 
 open Set Metric _root_.Geometry
 open scoped _root_.Topology Pointwise
@@ -350,14 +350,14 @@ theorem exists_finite_convex_complex_containing (S : SimplicialComplex ℝ E)
     ∃ K J : SimplicialComplex ℝ E,
       K.faces.Finite ∧ Convex ℝ K.space ∧ S.space ⊆ interior K.space ∧
       (∀ s ∈ K.faces, s.card ≤ Module.finrank ℝ E + 1) ∧
-      J.faces.Finite ∧ J.faces ⊆ K.faces ∧ J.space = S.space ∧ simplicialRefines J S := by
+      J.faces.Finite ∧ J.faces ⊆ K.faces ∧ J.space = S.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J S := by
   classical
   have hcompact : IsCompact S.space :=
     hS.isCompact_biUnion (fun s _ => s.finite_toSet.isCompact_convexHull ℝ)
   obtain ⟨b, hb⟩ := exists_bounded_subset_interior_simplex hcompact.isBounded
-  let K₀ : SimplicialComplex ℝ E := barycentricComplex b b.ind
-  have hK₀ : K₀.faces.Finite := barycentricComplex_finite_faces b b.ind
-  have hspace₀ : K₀.space = convexHull ℝ (range b) := barycentricComplex_space_eq b b.ind
+  let K₀ : SimplicialComplex ℝ E := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex b b.ind
+  have hK₀ : K₀.faces.Finite := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex_finite_faces b b.ind
+  have hspace₀ : K₀.space = convexHull ℝ (range b) := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex_space_eq b b.ind
   have hdim₀ : ∀ s ∈ K₀.faces, s.card ≤ Module.finrank ℝ E + 1 := by
     intro s hs
     simpa only [Fintype.card_coe] using (K₀.indep hs).card_le_finrank_succ.trans
@@ -366,12 +366,12 @@ theorem exists_finite_convex_complex_containing (S : SimplicialComplex ℝ E)
     rw [hspace₀]
     exact hb.trans interior_subset
   obtain ⟨K, J, hK, hspace, -, hdim, hJ, hJK, hJspace, hJref⟩ :=
-    exists_subdivision_containing_complex K₀ S hK₀ hS hSK hdim₀
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_complex K₀ S hK₀ hS hSK hdim₀
   refine ⟨K, J, hK, ?_, ?_, hdim, hJ, hJK, hJspace, hJref⟩
   · rw [hspace, hspace₀]
     exact convex_convexHull ℝ _
   · rwa [hspace, hspace₀]
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry
 
 end EnclosingSimplex

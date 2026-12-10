@@ -18,15 +18,17 @@ noncomputable section
 
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
 
-structure CanonicalCutoffConfiguration (P : OrientedThreeStage.{u}) (g : P.Metric) where
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+structure CanonicalCutoffConfiguration (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) where
   F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g
-  q : CutoffParameters
+  q : Surgery.Topology.CutoffParameters
   records : CutoffRecords F q
   ε : ℝ
   C1 : ℝ
@@ -35,8 +37,8 @@ structure CanonicalCutoffConfiguration (P : OrientedThreeStage.{u}) (g : P.Metri
   T₀ : ℕ → ℝ
   Qt : ℕ → ℝ
 
-@[expose] def CanonicalCutoffConfiguration.ofEngine {P : OrientedThreeStage.{u}} {g : P.Metric} (Γ : ClosedBirthConstants)
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
+@[expose] def CanonicalCutoffConfiguration.ofEngine {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (Γ : ClosedBirthConstants)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : Surgery.Topology.CutoffParameters) (records : CutoffRecords F q)
     (T₀ : ℕ → ℝ) : CanonicalCutoffConfiguration P g where
   F := F
   q := q
@@ -48,8 +50,8 @@ structure CanonicalCutoffConfiguration (P : OrientedThreeStage.{u}) (g : P.Metri
   T₀ := T₀
   Qt := fun _ => (0 : ℝ)
 
-theorem CanonicalCutoffConfiguration.ofEngine_spec {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (Γ : ClosedBirthConstants) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
+theorem CanonicalCutoffConfiguration.ofEngine_spec {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (Γ : ClosedBirthConstants) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : Surgery.Topology.CutoffParameters)
     (records : CutoffRecords F q) (T₀ : ℕ → ℝ) :
     (CanonicalCutoffConfiguration.ofEngine Γ F q records T₀).F = F ∧
       (CanonicalCutoffConfiguration.ofEngine Γ F q records T₀).q = q ∧
@@ -61,6 +63,6 @@ theorem CanonicalCutoffConfiguration.ofEngine_spec {P : OrientedThreeStage.{u}} 
       (CanonicalCutoffConfiguration.ofEngine Γ F q records T₀).Qt = fun _ => (0 : ℝ) :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

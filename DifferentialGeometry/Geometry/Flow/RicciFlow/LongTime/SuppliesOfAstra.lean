@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter
 open scoped Topology
@@ -26,20 +26,20 @@ theorem supply2_of_astra (q : CutoffParameters)
     (hρanti : AntitoneOn q.neckRadius (Ici 0)) : RadiusAntitoneSupply q :=
   hρanti
 
-theorem supply3_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem supply3_of_astra {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q)
     (hwin : ∀ n i b, ((records n i).static b).hasCanonicalWindow) :
     CanonicalWindowsSupply records :=
   hwin
 
-theorem supply5_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem supply5_of_astra {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (ε C1 C2 : ℝ)
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2) :
     CanonicalSupply F q.neckRadius ε C1 C2 :=
   canonicalSupply_of_history F q.neckRadius ε C1 C2 hcan
 
-theorem supply6_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem supply6_of_astra {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (κ : ℝ → ℝ) (ε : ℝ)
     (hκ : ∀ t : ℝ, 0 < κ t) (hκanti : Antitone κ)
     (hnc : ∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →
@@ -48,7 +48,7 @@ theorem supply6_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨fun t _ => hκ t, fun s _ t _ hst => hκanti hst, fun n => ?_⟩
   exact hnc n (n : ℝ) ⟨Nat.cast_nonneg n, le_rfl⟩
 
-theorem supply9_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem supply9_of_astra {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q)
     (hrecent : ∀ η : ℝ, 0 < η → ∃ T : ℝ, 0 < T ∧
@@ -59,7 +59,7 @@ theorem supply9_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
     RecentCutoffSupply records :=
   hrecent
 
-theorem supplies_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem supplies_of_astra {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
     (records : CutoffRecords F q) (ε C1 C2 : ℝ)
     (hconst : CanonicalConstantsSupply ε C1 C2)
@@ -81,7 +81,7 @@ theorem supplies_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
     supply5_of_astra F q ε C1 C2 hcan, supply6_of_astra F κ ε hκ hκanti hnc,
     largerBallAccuracySupply_diagonal q hδanti, supply9_of_astra records hrecent⟩
 
-theorem surgerySupplies_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgerySupplies_of_astra {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
     (records : CutoffRecords F q) (ε C1 C2 : ℝ)
     (hconst : CanonicalConstantsSupply ε C1 C2)

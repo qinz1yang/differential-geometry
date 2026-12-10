@@ -20,8 +20,8 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem metricPathELength_ends_le (g : SmoothRiemannianMetric I M)
     (γ : ℝ → M) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ 1) :
     metricPathELength g γ 0 s + metricPathELength g γ t 1 ≤ metricPathELength g γ 0 1 := by

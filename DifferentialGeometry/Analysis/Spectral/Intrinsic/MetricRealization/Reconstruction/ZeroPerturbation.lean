@@ -11,11 +11,9 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Spectral.MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,14 +27,14 @@ theorem gFibreOpBound_zero_of_ball_realization (g₀ : SmoothRiemannianMetric I 
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-        gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ := by
+        DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
+          (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ) :
+    DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
+      (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ := by
   refine hreal (0 : SmoothCcTensor g₀ 0 2) ?_
   rw [smoothCcToTensorHs_zero, norm_zero]
   exact hR
 
-end DifferentialGeometry.Analysis.Spectral.MetricRealization
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
 end

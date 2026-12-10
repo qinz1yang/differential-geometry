@@ -15,7 +15,7 @@ noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction (metricScalarAt_restrictOpen)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
@@ -25,11 +25,11 @@ universe u
 
 namespace ObservedHistory
 
-def HistoryStrongNeckFull (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.HistoryStrongNeckFull (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (eps : ℝ) (y : (H.stage k).Carrier) (t : ℝ) :
     Prop :=
   ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ k) (hts : H.time first < s)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle)),
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hle)),
     H.time k ≤ t ∧ H.time first ≤ t - (G.flow.scalar t y)⁻¹ ∧
     (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -37,25 +37,25 @@ def HistoryStrongNeckFull (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
     (∀ τ ∈ Ico (H.time k) s,
       gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
     IsSolutionOn ({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) ∧
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s hts) ∧
     ∃ z : H.backwardSurvivorDomain first k hle, z.val = y ∧
       Nonempty (StrongNeck ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) eps z t)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s hts) eps z t)
 
-variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ}
 
-theorem HistoryStrongNeckFull.mono_eps (h : H.HistoryStrongNeckFull k G eps y t)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.HistoryStrongNeckFull.mono_eps (h : H.HistoryStrongNeckFull k G eps y t)
     {eps' : ℝ} (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
     H.HistoryStrongNeckFull k G eps' y t := by
   obtain ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz, ⟨nk⟩⟩ := h
   exact ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz,
     ⟨nk.mono heps hsmall⟩⟩
 
-theorem HistoryStrongNeckFull.truncate (h : H.HistoryStrongNeckFull k G eps y t)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.HistoryStrongNeckFull.truncate (h : H.HistoryStrongNeckFull k G eps y t)
     {d : ℝ} (hd : 0 < d) (hd1 : d < 1) :
     ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ k) (hts : H.time first < s)
-      (gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle)),
+      (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hle)),
       H.time first ≤ t - d * (G.flow.scalar t y)⁻¹ ∧
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
         ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -63,26 +63,26 @@ theorem HistoryStrongNeckFull.truncate (h : H.HistoryStrongNeckFull k G eps y t)
       (∀ τ ∈ Ico (H.time k) s,
         gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
       IsSolutionOn ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) ∧
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s hts) ∧
       ∃ z : H.backwardSurvivorDomain first k hle, z.val = y ∧
         Nonempty (TruncatedNeck ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) eps d z t) := by
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s hts) eps d z t) := by
   obtain ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz, ⟨nk⟩⟩ := h
   have : SigmaCompactSpace (H.backwardSurvivorDomain first k hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorDomain first k hle).isOpen)
   have hR : 0 ≤ (({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z)⁻¹ :=
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z)⁻¹ :=
     inv_nonneg.mpr nk.Q_pos.le
   have hstart := nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩
   have hend := nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩
   have hreg : Ioo (t - (({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z)⁻¹) t ⊆
-      (RealTimeInterval.closedOpen (H.time first) s hts).regular :=
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z)⁻¹) t ⊆
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s hts).regular :=
     fun r hr => ⟨hstart.1.trans_lt hr.1, hr.2.trans hend.2⟩
   have hscal : (({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z) =
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z) =
       G.flow.scalar t y := by
     change metricScalarAt (gflow t) z = metricScalarAt (G.flow.metric t) y
     rw [hcur t ⟨htk, hend.2⟩, metricScalarAt_restrictOpen, hz]
@@ -92,36 +92,36 @@ theorem HistoryStrongNeckFull.truncate (h : H.HistoryStrongNeckFull k G eps y t)
     ⟨TruncatedNeck.ofStrongNeck nk hd hd1.le fun b r hr w hw v =>
       nk.comparison_jet_differentiableWithinAt_of_lt_one hsol hd1 hreg b hr w hw v⟩⟩
 
-theorem HistoryStrongNeckFull.toHistoryStrongNeck
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.HistoryStrongNeckFull.toHistoryStrongNeck
     (h : H.HistoryStrongNeckFull k G eps y t) : H.HistoryStrongNeck k G eps y t :=
   h.truncate (by norm_num) (by norm_num)
 
-theorem historyStrongNeckFull_of_strongNeck (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.historyStrongNeckFull_of_strongNeck (H : EventData.ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
-    {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps y t) :
+    {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} (nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps y t) :
     H.HistoryStrongNeckFull k G eps y t := by
   let U := H.backwardSurvivorDomain k k le_rfl
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hR : 0 ≤ (G.flow.scalar t y)⁻¹ := inv_nonneg.mpr nk.Q_pos.le
   have hstart := nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩
   have hend := nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩
   refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.metric τ).restrictOpen U, hend.1, hstart.1,
     ?_, fun _ _ => rfl,
-    DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen G.flow G.equation U,
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen G.flow G.equation U,
     ⟨y, H.mem_backwardSurvivorDomain_self k y⟩, rfl,
     ⟨nk.restrictOpen (x := ⟨y, H.mem_backwardSurvivorDomain_self k y⟩) (fun _ => rfl)
       (fun p _ => H.mem_backwardSurvivorDomain_self k p)⟩⟩
   intro j hf hl
   exact absurd (hl.trans hf) (not_le.mpr j.castSucc_lt_succ)
 
-private def s16b_fullBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
+private def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.s16b_fullBody (K : EventData.ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) (eps : ℝ) (y : (K.stage k).Carrier) (t : ℝ)
     (first : Fin (K.eventCount + 1)) (O : Opens (K.stage k).Carrier)
     (f : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O → (K.event j).incoming.terminalRegularOpen)
-    (hf : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j hj hl)) : Prop :=
-  ∃ (hts : K.time first < s) (gflow : ℝ → SmoothRiemannianMetric ThreeModel O),
+    (hf : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j hj hl)) : Prop :=
+  ∃ (hts : K.time first < s) (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel O),
     K.time k ≤ t ∧ K.time first ≤ t - (G.flow.scalar t y)⁻¹ ∧
     (∀ (j : Fin K.eventCount) (hj : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (K.time j.castSucc) (K.time j.succ),
@@ -129,12 +129,12 @@ private def s16b_fullBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1))
           (hf j hj hl)) ∧
     (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
     IsSolutionOn ({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) ∧
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (K.time first) s hts) ∧
     ∃ z : O, z.val = y ∧
       Nonempty (StrongNeck ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) eps z t)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (K.time first) s hts) eps z t)
 
-private theorem s16b_full_iff_exists_body {K : ObservedHistory.{u}}
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.s16b_full_iff_exists_body {K : EventData.ObservedHistory.{u}}
     {k : Fin (K.eventCount + 1)} {s : ℝ} {G : (K.stage k).IncomingSlab (K.time k) s}
     {eps : ℝ} {y : (K.stage k).Carrier} {t : ℝ} :
     K.HistoryStrongNeckFull k G eps y t ↔ ∃ (first : Fin (K.eventCount + 1))
@@ -144,15 +144,15 @@ private theorem s16b_full_iff_exists_body {K : ObservedHistory.{u}}
         (K.backwardSurvivorTerminalMap_isLocalDiffeomorph first k hle) := by
   rfl
 
-private theorem s16b_fullBody_congr {K : ObservedHistory.{u}} {k : Fin (K.eventCount + 1)}
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.s16b_fullBody_congr {K : EventData.ObservedHistory.{u}} {k : Fin (K.eventCount + 1)}
     {s : ℝ} {G : (K.stage k).IncomingSlab (K.time k) s} {eps : ℝ} {y : (K.stage k).Carrier}
     {t : ℝ} {first : Fin (K.eventCount + 1)} {O₁ O₂ : Opens (K.stage k).Carrier}
     (f₁ : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O₁ → (K.event j).incoming.terminalRegularOpen)
     (f₂ : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O₂ → (K.event j).incoming.terminalRegularOpen)
-    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₁ j hj hl))
-    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₂ j hj hl))
+    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₁ j hj hl))
+    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₂ j hj hl))
     (hO : O₁ = O₂)
     (hf : ∀ j hj hl (x : O₁), f₁ j hj hl x = f₂ j hj hl ⟨x.val, hO ▸ x.property⟩) :
     K.s16b_fullBody k G eps y t first O₁ f₁ hf₁ ↔
@@ -177,11 +177,11 @@ theorem historyStrongNeckFull_extendHorizon_iff {k : Fin (H.eventCount + 1)} {s 
     {G : (H.stage k).IncomingSlab (H.time k) s} {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} :
     (H.extendHorizon T hT S hS).toHistory.HistoryStrongNeckFull k G eps y t ↔
       H.toHistory.HistoryStrongNeckFull k G eps y t := by
-  refine (ObservedHistory.s16b_full_iff_exists_body
+  refine (EventData.ObservedHistory.s16b_full_iff_exists_body
     (K := (H.extendHorizon T hT S hS).toHistory) (k := k) (G := G)).trans (Iff.trans ?_
-      (ObservedHistory.s16b_full_iff_exists_body (K := H.toHistory) (k := k) (G := G)).symm)
+      (EventData.ObservedHistory.s16b_full_iff_exists_body (K := H.toHistory) (k := k) (G := G)).symm)
   refine exists_congr fun first => exists_congr fun hle => ?_
-  exact ObservedHistory.s16b_fullBody_congr (K := H.toHistory) (first := first) _ _ _ _
+  exact EventData.ObservedHistory.s16b_fullBody_congr (K := H.toHistory) (first := first) _ _ _ _
     (H.backwardSurvivorDomain_extendHorizon T hT S hS first k hle) fun j hj hl x => by
       apply Subtype.ext
       let A := Classical.choice x.property
@@ -201,11 +201,11 @@ private theorem s16b_fullBody_prefix_transfer {s : ℝ}
     (f₁ : ∀ (j : Fin (H.prefixAt k).eventCount), first ≤ j.castSucc →
       j.succ ≤ Fin.last (H.prefixAt k).eventCount →
       O₁ → ((H.prefixAt k).toHistory.event j).incoming.terminalRegularOpen)
-    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₁ j hj hl))
+    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₁ j hj hl))
     (f₂ : ∀ (j : Fin H.eventCount),
       Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) first ≤ j.castSucc → j.succ ≤ k →
       O₂ → (H.toHistory.event j).incoming.terminalRegularOpen)
-    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₂ j hj hl))
+    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₂ j hj hl))
     (hf : ∀ (j : Fin H.eventCount)
       (hj : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) first ≤ j.castSucc)
       (hl : j.succ ≤ k) (x : O₁),
@@ -221,7 +221,7 @@ private theorem s16b_fullBody_prefix_transfer {s : ℝ}
   rw [hslabs ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl τ hτ]
   have hfe : f₂ j hj hl = f₁ ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl := funext fun x => hf j hj hl x
   have key : ∀ (ψ : O₁ → (H.toHistory.event j).incoming.terminalRegularOpen)
-      (hψ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ ψ),
+      (hψ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ψ),
       ψ = f₁ ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl →
       localPullMetric ((H.toHistory.event j).terminal.extendedMetric τ)
         (f₁ ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl) (hf₁ ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl) =

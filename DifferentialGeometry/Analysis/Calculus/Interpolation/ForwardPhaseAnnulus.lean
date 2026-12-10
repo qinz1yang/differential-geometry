@@ -24,7 +24,7 @@ open Set Function Filter Manifold
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff NNReal
 
-namespace DifferentialGeometry.Analysis.ForwardPhaseAnnulus
+namespace DifferentialGeometry.Analysis.Calculus.Interpolation
 
 def cutoff (r b τ : ℝ) : ℝ :=
   1 - Real.smoothTransition ((τ - r) / ((r + b) / 2 - r))
@@ -267,7 +267,7 @@ theorem bijective_map (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : Bijective (map r b hφ hp) := by
   constructor
   · intro z w hzw
-    have hnorm : ‖z‖ = ‖w‖ := by simpa only [ForwardPhaseAnnulus.norm_map] using congrArg norm hzw
+    have hnorm : ‖z‖ = ‖w‖ := by simpa only [Interpolation.norm_map] using congrArg norm hzw
     by_cases hz : z = 0
     · have hw : w = 0 := norm_eq_zero.mp (by simpa [hz] using hnorm.symm)
       simp [hz, hw]
@@ -305,11 +305,11 @@ theorem bijOn_map_radial (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) (S : Set ℝ) :
     BijOn (map r b hφ hp) {z : ℂ | ‖z‖ ∈ S} {z : ℂ | ‖z‖ ∈ S} := by
   refine ⟨fun z hz => ?_, (bijective_map r b φ hφ hm hp).injective.injOn, ?_⟩
-  · simpa only [mem_ofPred_eq, ForwardPhaseAnnulus.norm_map] using hz
+  · simpa only [mem_ofPred_eq, Interpolation.norm_map] using hz
   · intro w hw
     obtain ⟨z, hz⟩ := (bijective_map r b φ hφ hm hp).surjective w
     refine ⟨z, ?_, hz⟩
-    have he : ‖z‖ = ‖w‖ := by simpa only [ForwardPhaseAnnulus.norm_map] using congrArg norm hz
+    have he : ‖z‖ = ‖w‖ := by simpa only [Interpolation.norm_map] using congrArg norm hz
     simpa only [mem_ofPred_eq, he] using hw
 
 theorem exists_annulus_homeomorph {r b : ℝ} (hr : 0 < r)
@@ -511,4 +511,4 @@ theorem bijective_fderiv_map_at_inner {r b : ℝ} (hr : 0 < r) (hrb : r < b)
   apply bijective_fderiv_map_polar r b hφ hp hr
   simpa only [cutoff_eq_one hrb le_rfl, sub_self, zero_add, one_mul] using ht
 
-end DifferentialGeometry.Analysis.ForwardPhaseAnnulus
+end DifferentialGeometry.Analysis.Calculus.Interpolation

@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Tensor
+namespace DifferentialGeometry.Analysis.Multilinear
 
 open scoped BigOperators
 
@@ -41,4 +41,4 @@ theorem symmetric_contraction_comm
           rw [Finset.sum_mul]
     _ = ∑ k, (∑ a, G k a * H i a) * H k j := rfl
 
-end DifferentialGeometry.Tensor
+end DifferentialGeometry.Analysis.Multilinear

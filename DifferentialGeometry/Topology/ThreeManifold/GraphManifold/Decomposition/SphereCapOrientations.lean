@@ -64,7 +64,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -259,7 +259,7 @@ private theorem exists_sphereCapPatchSourceSign
     intro p
     rw [DifferentialGeometry.mfderiv_restrict_open]
     exact (carrierSurgeryPatchTangentEquiv d p.property).bijective
-  obtain ⟨O, hO, hmap⟩ := DifferentialGeometry.PartialDiffeomorph.exists_manifoldOrientation_eq_or_opposite (I := I) (J := J)
+  obtain ⟨O, hO, hmap⟩ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_manifoldOrientation_eq_or_opposite (I := I) (J := J)
     d OS ON OS.dimension_eq hbij hpre p0.val p0.property
   refine ⟨O, hO, fun p hp => ?_⟩
   have hL : (differentialEquivOfBijective I J (fun q : U => d q.val) hbij
@@ -286,7 +286,7 @@ private theorem exists_sphereCapPatchTargetSign
     intro p
     rw [DifferentialGeometry.mfderiv_restrict_open]
     exact (carrierSurgeryPatchTangentEquiv d p.property).bijective
-  obtain ⟨O, hO, hmap⟩ := DifferentialGeometry.PartialDiffeomorph.exists_manifoldOrientation_target_eq_or_opposite (I := I) (J := J)
+  obtain ⟨O, hO, hmap⟩ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_manifoldOrientation_target_eq_or_opposite (I := I) (J := J)
     d OS ON OS.dimension_eq hbij hpre p0.val p0.property
   refine ⟨O, hO, fun p hp => ?_⟩
   have hL : (differentialEquivOfBijective I J (fun q : U => d q.val) hbij

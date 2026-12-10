@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizatio
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set _root_.Geometry
 open scoped BigOperators
@@ -90,9 +90,9 @@ theorem convexWeights_eq_of_complex (K : SimplicialComplex ℝ E)
   have hxspan : weightPoint w ∈ affineSpan ℝ ((s : Set E) ∩ (t : Set E)) :=
     convexHull_subset_affineSpan _ (K.inter_subset_convexHull hs ht ⟨hxs, hxt⟩)
   ext v
-  obtain ⟨A, hA⟩ := exists_affineMap_of_affineIndependent (K.indep hs)
+  obtain ⟨A, hA⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent (K.indep hs)
     (fun u : E => if u = v then (1 : ℝ) else 0)
-  obtain ⟨B, hB⟩ := exists_affineMap_of_affineIndependent (K.indep ht)
+  obtain ⟨B, hB⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent (K.indep ht)
     (fun u : E => if u = v then (1 : ℝ) else 0)
   have hAw : A (weightPoint w) = w v := by
     rw [affineMap_weightPoint A hwm]
@@ -239,4 +239,4 @@ theorem expandEdgeWeights_eq_zero {a b p : E} {α β : ℝ}
       exact (mul_eq_zero.mp heb).resolve_left hb
   simpa [expandEdgeWeights, hp] using h
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -18,7 +18,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_standardSphereCutCapped :
-    ∃ (W : CompactCarrier.{u}) (S : SphereSeam W) (E : BoundaryTori W 2),
+    ∃ (W : CompactCarrier.{u}) (S : SphereSeam W) (E : Geometrization.GraphPresentation.BoundaryTori W 2),
       W.kind = .withBoundary ∧ Nonempty (SphereCutCapped W S E) := by
   rcases exists_fibrePlugCapping.{u} with ⟨W, P, _, _, _, d, htail⟩
   rcases htail.2.2.2.2.2.2.2 with ⟨δ, hδ, hδ1, C, B, hn, h2, fold, hbody⟩

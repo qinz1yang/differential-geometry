@@ -18,18 +18,16 @@ open scoped Manifold Topology ContDiff Matrix
 open TangentBundle
   (chartFiberCoord chartFiberCoord_self_zero)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Equation
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartCoord_smul (i : Fin (Module.finrank ℝ E)) (a : ℝ) (v : E) :
@@ -56,7 +54,7 @@ lemma chartChristoffelContraction_symm
   intro i _
   refine Finset.sum_congr rfl ?_
   intro j _
-  rw [chartChristoffel_symm (I := I) g α j i k y]
+  rw [Connection.ChartBridge.chartChristoffel_symm (I := I) g α j i k y]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -68,7 +66,7 @@ lemma chartChristoffelContraction_zero_left
   refine Finset.sum_eq_zero ?_
   intro k _
   have : (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k y *
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           chartCoord (E := E) i (0 : E) * chartCoord (E := E) j w) = 0 := by
     refine Finset.sum_eq_zero ?_
     intro i _
@@ -89,16 +87,16 @@ lemma chartChristoffelContraction_smul_smul
   intro k _
   rw [smul_smul]
   congr 1
-  calc ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
+  calc ∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           chartCoord (E := E) i (a • v) * chartCoord (E := E) j (a • v)
-      = ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
+      = ∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           (a * chartCoord (E := E) i v) * (a * chartCoord (E := E) j v) := by
         refine Finset.sum_congr rfl ?_
         intro i _
         refine Finset.sum_congr rfl ?_
         intro j _
         rw [chartCoord_smul, chartCoord_smul]
-    _ = (a * a) * ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
+    _ = (a * a) * ∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           chartCoord (E := E) i v * chartCoord (E := E) j v := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl ?_
@@ -126,13 +124,13 @@ theorem contDiffAt_chartChristoffelContraction
   classical
   have hC : ∀ k : Fin (Module.finrank ℝ E), ContDiffAt ℝ ∞
       (fun p : E × E × E => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k p.2.2 * chartCoord (E := E) i p.1 *
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k p.2.2 * chartCoord (E := E) i p.1 *
           chartCoord (E := E) j p.2.1) (u, w, y) := by
     intro k
     refine ContDiffAt.sum (fun i _ => ?_)
     refine ContDiffAt.sum (fun j _ => ?_)
     refine ContDiffAt.mul (ContDiffAt.mul ?_ ?_) ?_
-    · set Γk : E → ℝ := chartChristoffel (I := I) g α i j k with hΓk
+    · set Γk : E → ℝ := Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k with hΓk
       have hΓksmooth : ContDiffAt ℝ ∞ Γk y := by
         have h := (chartChristoffel_contDiffOn_interior (I := I) g α i j k).contDiffAt
           (isOpen_interior.mem_nhds hy)
@@ -141,20 +139,20 @@ theorem contDiffAt_chartChristoffelContraction
         hΓksmooth (by fun_prop)
     · have hci : ContDiffAt ℝ ∞ (fun v : E => chartCoord (E := E) i v) u :=
         (ContinuousLinearMap.contDiff
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap)).contDiffAt
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap)).contDiffAt
       exact ContDiffAt.comp (x := (u, w, y)) (g := fun v : E => chartCoord (E := E) i v)
         (f := fun p : E × E × E => p.1) hci (by fun_prop)
     · have hcj : ContDiffAt ℝ ∞ (fun v : E => chartCoord (E := E) j v) w :=
         (ContinuousLinearMap.contDiff
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap)).contDiffAt
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap)).contDiffAt
       exact ContDiffAt.comp (x := (u, w, y)) (g := fun v : E => chartCoord (E := E) j v)
         (f := fun p : E × E × E => p.2.1) hcj (by fun_prop)
   have hrewrite : (fun p : E × E × E => chartChristoffelContraction g α p.1 p.2.1 p.2.2)
       = fun p : E × E × E => ∑ k : Fin (Module.finrank ℝ E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α i j k p.2.2 * chartCoord (E := E) i p.1 *
+            Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k p.2.2 * chartCoord (E := E) i p.1 *
               chartCoord (E := E) j p.2.1) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k := by
     funext p
     rw [chartChristoffelContraction_def]
   rw [hrewrite]
@@ -507,7 +505,7 @@ lemma chartChristoffel_extChartAt_proj_contMDiffOn
     (i j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I.tangent 𝓘(ℝ) ∞
       (fun p : TangentBundle I M =>
-        chartChristoffel (I := I) g α i j k (extChartAt I α p.proj))
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α p.proj))
       (geodesicChartDomain (I := I) α) := by
   classical
   intro p hp
@@ -518,7 +516,7 @@ lemma chartChristoffel_extChartAt_proj_contMDiffOn
     (extChartAt I α).map_source hp_ext_source
   have hp_int : extChartAt I α p.proj ∈ interior (extChartAt I α).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) α hp_target
-  set Γ : E → ℝ := chartChristoffel (I := I) g α i j k with hΓ_eq
+  set Γ : E → ℝ := Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k with hΓ_eq
   have hΓ_on : ContDiffOn ℝ ∞ Γ (interior (extChartAt I α).target) :=
     chartChristoffel_contDiffOn_interior (I := I) g α i j k
   have hΓ_at : ContDiffAt ℝ ∞ Γ (extChartAt I α p.proj) :=
@@ -537,7 +535,7 @@ lemma chartChristoffelContraction_scalarCoeff_contMDiffOn
     ContMDiffOn I.tangent 𝓘(ℝ) ∞
       (fun p : TangentBundle I M =>
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k (extChartAt I α p.proj) *
+          Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α p.proj) *
             chartCoord (E := E) i (chartFiberCoord (I := I) α p) *
             chartCoord (E := E) j (chartFiberCoord (I := I) α p))
       (geodesicChartDomain (I := I) α) := by
@@ -546,18 +544,18 @@ lemma chartChristoffelContraction_scalarCoeff_contMDiffOn
   refine contMDiffOn_finsetSum (fun j _ => ?_)
   have hΓ : ContMDiffOn I.tangent 𝓘(ℝ) ∞
       (fun p : TangentBundle I M =>
-        chartChristoffel (I := I) g α i j k (extChartAt I α p.proj))
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α p.proj))
       (geodesicChartDomain (I := I) α) :=
     chartChristoffel_extChartAt_proj_contMDiffOn (I := I) g α i j k
   have hv : ContMDiffOn I.tangent 𝓘(ℝ, E) ∞
       (chartFiberCoord (I := I) (α := α)) (geodesicChartDomain (I := I) α) :=
     chartFiberCoord_contMDiffOn (I := I) α
   have hCLM_i : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).contMDiff
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).contMDiff
   have hCLM_j : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).contMDiff
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).contMDiff
   have hci : ContMDiffOn I.tangent 𝓘(ℝ) ∞
       (fun p : TangentBundle I M => chartCoord (E := E) i (chartFiberCoord (I := I) α p))
       (geodesicChartDomain (I := I) α) := by
@@ -585,7 +583,7 @@ lemma chartChristoffelContraction_chartFiber_contMDiffOn
   refine contMDiffOn_finsetSum (fun k _ => ?_)
   have hscalar := chartChristoffelContraction_scalarCoeff_contMDiffOn (I := I) g α k
   have hconst : ContMDiffOn I.tangent 𝓘(ℝ, E) ∞
-      (fun _ : TangentBundle I M => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+      (fun _ : TangentBundle I M => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       (geodesicChartDomain (I := I) α) := contMDiffOn_const
   exact hscalar.smul hconst
 
@@ -691,9 +689,9 @@ theorem geodesicVectorFieldChart_contMDiffAt
 
 end ChartFixedSmoothness
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Equation
 
 end

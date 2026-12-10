@@ -8,10 +8,10 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 
 public section
 
-open Set Metric DifferentialGeometry.Topology
+open Set Metric
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.ClosedBall
 
 theorem isPreconnected_closedDisk_compl_of_finite {D : Set closedDisk} (hD : D.Finite)
     (hinterior : ∀ z ∈ D, ‖(z : ℂ)‖ < 1) : IsPreconnected (Dᶜ : Set closedDisk) := by
@@ -39,4 +39,4 @@ theorem isPreconnected_closedDisk_compl_of_finite {D : Set closedDisk} (hD : D.F
   rw [← himage] at hball
   exact _root_.Topology.IsInducing.subtypeVal.isPreconnected_image.mp hball
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.ClosedBall

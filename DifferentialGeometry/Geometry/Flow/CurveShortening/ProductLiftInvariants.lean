@@ -8,7 +8,7 @@ public section
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {M : Type*}
 
@@ -18,13 +18,13 @@ theorem deriv_y_eq_of_snd_map_eq
     (hc : ContinuousAt (fun z => c.y z s) x)
     (hd : ContinuousAt (fun z => d.y z t) x) :
     deriv (fun z => c.y z s) x = deriv (fun z => d.y z t) x := by
-  exact DifferentialGeometry.Topology.deriv_eq_of_addCircle_coe_eventuallyEq
+  exact DifferentialGeometry.Analysis.Calculus.Periodic.deriv_eq_of_addCircle_coe_eventuallyEq
     (period := 1) hc hd (Filter.Eventually.of_forall
       (fun z => by
         change (c.y z s : AddCircle (1 : ℝ)) = (d.y z t : AddCircle (1 : ℝ))
         rw [c.lift_eq z s, d.lift_eq z t, hmap]))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 end
 
@@ -32,7 +32,7 @@ section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 theorem degree_eq_of_snd_map_eq {M N : Type*} (c : ProductCurve M) (d : ProductCurve N)
     {s t : ℝ} (hc : ContinuousOn (fun x => c.y x s) (Icc (0 : ℝ) 1))
@@ -50,6 +50,6 @@ theorem degree_eq_of_snd_map_eq {M N : Type*} (c : ProductCurve M) (d : ProductC
   have hcast : (c.degree : ℝ) = (d.degree : ℝ) := by linarith
   exact_mod_cast hcast
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 end

@@ -16,7 +16,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory Metric
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold Convolution
 
@@ -37,8 +36,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [CompactSpace M] in
 theorem SmoothDiskExtension.exists_contDiffOn_area_two_parameter
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hT₀ : t₀ ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -53,18 +52,18 @@ theorem SmoothDiskExtension.exists_contDiffOn_area_two_parameter
   have hu' : SmoothDiskExtension (E := E) u U := ⟨heq, s, hs, hDs, hU⟩
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (inter_mem (hT.mem_nhds hT₀) ht₀)
   have hi : t₀ ∈ Ioo (t₀ - r) (t₀ + r) := ⟨sub_lt_self t₀ hr, lt_add_of_pos_right t₀ hr⟩
-  let D' := RealTimeInterval.openInterval (t₀ - r) (t₀ + r) t₀ hi
+  let D' := Analysis.TimeInterval.RealTimeInterval.openInterval (t₀ - r) (t₀ + r) t₀ hi
   have hsub : D'.carrier ⊆ T ∩ D.regular := by
     intro t ht
     apply hball
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     change t₀ - r < t ∧ t < t₀ + r at ht
     constructor <;> linarith [ht.1, ht.2]
-  let H : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M := fun t => Diffeomorph.pullbackMetric (G t) (Φ t)
-  have hH : MetricFamilySmoothOn D' H :=
+  let H : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M := fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G t) (Φ t)
+  have hH : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D' H :=
     metricFamilySmoothOn_parameterPullback hG hT hΦ D' rfl hsub
   have hH₀ : H t₀ = G t₀ := by
-    simp only [H, hΦ₀, Diffeomorph.pullbackMetric_refl]
+    simp only [H, hΦ₀, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
   have hpair (v w : ℂ) :=
     contDiffOn_metricFamilyDiskPairing hH D'.regular_isOpen subset_rfl hs hU v w
   let P : ℂ → ℂ → ℝ × ℂ → ℝ := fun v w q =>
@@ -99,8 +98,8 @@ theorem SmoothDiskExtension.exists_contDiffOn_area_two_parameter
 
 theorem SmoothDiskExtension.hasLocalSmoothUpperBarrier_of_area_two_parameter
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hT₀ : t₀ ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -135,8 +134,8 @@ theorem SmoothDiskExtension.hasLocalSmoothUpperBarrier_of_area_two_parameter
 
 theorem SmoothDiskExtension.exists_c1_barrier_of_area_two_parameter
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hT₀ : t₀ ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -177,10 +176,10 @@ theorem SmoothDiskExtension.area_comp_pullbackMetricCross
     (Ψ : A ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ Q) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     {w : C(closedDisk, A)} {W : ℂ → A} (hw : SmoothDiskExtension (E := E) w W) :
     riemannianDiskArea g ((⟨Ψ, Ψ.contMDiff.continuous⟩ : C(A, Q)).comp w) =
-      riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) w := by
+      riemannianDiskArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) w := by
   exact riemannianDiskArea_comp_of_pairing Ψ Ψ.contMDiff
-    (Diffeomorph.pullbackMetricCross g Ψ) g
-    (fun p v u => Diffeomorph.pullbackMetricCross_inner g Ψ p v u) hw
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) g
+    (fun p v u => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Ψ p v u) hw
 
 
 end Cross

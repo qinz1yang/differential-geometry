@@ -13,14 +13,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.Contraction
 open DifferentialGeometry.Analysis.Sobolev
 
 variable
@@ -33,22 +29,22 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
-abbrev PrincipalOperatorH2.rank2H4 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
+abbrev rank2H4 (g : SmoothRiemannianMetric I M) :=
+  Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
 
 noncomputable def secondCovariantDerivativeH4ToH2
     (g : SmoothRiemannianMetric I M) :
-    PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
-      H2.rank4H2 (I := I) (M := M) g := by
-  let J : PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + (2 : ℝ)) :=
-    (TensorHs.castEquiv (I := I) (M := M)
+    PrincipalOperator.rank2H4 (I := I) (M := M) g →L[ℝ]
+      MetricPerturbation.H2.rank4H2 (I := I) (M := M) g := by
+  let J : PrincipalOperator.rank2H4 (I := I) (M := M) g →L[ℝ]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + (2 : ℝ)) :=
+    (Tensor.SobolevScale.TensorHs.castEquiv (I := I) (M := M)
       (by norm_num : (4 : ℝ) = (2 : ℝ) + (2 : ℝ))).toContinuousLinearEquiv.toContinuousLinearMap
   exact (iterCovGradHs (I := I) (M := M) g 2 2 2).comp J
 
 noncomputable def cometricDoubleTraceH2
     (g : SmoothRiemannianMetric I M) :
-    H2.rank4H2 (I := I) (M := M) g →L[ℝ]
+    MetricPerturbation.H2.rank4H2 (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   appHs (I := I) (M := M) g 4 2 2
     (cometricDoubleTraceField (I := I) g 2)
@@ -56,33 +52,33 @@ noncomputable def cometricDoubleTraceH2
 theorem secondCovariantDerivativeH4ToH2_apply_ccTensorToHs
     (g : SmoothRiemannianMetric I M) (U : SmoothCcTensor g 0 2) :
     secondCovariantDerivativeH4ToH2 (I := I) (M := M) g
-        (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U) =
-      ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ)
-        (iteratedCovGrad (I := I) g 0 2 2 U) := by
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U) := by
   have hcast :
       (ContinuousLinearEquiv.toContinuousLinearMap
-        (TensorHs.castEquiv (I := I) (M := M)
+        (Tensor.SobolevScale.TensorHs.castEquiv (I := I) (M := M)
           (by norm_num : (4 : ℝ) = (2 : ℝ) + (2 : ℝ))).toContinuousLinearEquiv)
-          (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U) =
-        ccTensorToHs (I := I) (M := M) g 2
+          (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2
           ((2 : ℝ) + (2 : ℝ)) U := by
     change
-      TensorHs.castEquiv (I := I) (M := M)
+      Tensor.SobolevScale.TensorHs.castEquiv (I := I) (M := M)
           (by norm_num : (4 : ℝ) = (2 : ℝ) + (2 : ℝ))
-          (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U) =
-        ccTensorToHs (I := I) (M := M) g 2
+          (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U) =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2
           ((2 : ℝ) + (2 : ℝ)) U
     ext i
-    simp only [TensorHs.castEquiv_coeff, ccTensorToHs_coeff]
+    simp only [Tensor.SobolevScale.TensorHs.castEquiv_coeff, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
   rw [secondCovariantDerivativeH4ToH2, ContinuousLinearMap.comp_apply, hcast]
   exact iterCovGradHs_apply_ccTensorToHs (I := I) (M := M) g 2 2 2 U
 
 theorem cometricDoubleTraceH2_apply_ccTensorToHs
     (g : SmoothRiemannianMetric I M) (V : SmoothCcTensor g 0 4) :
     cometricDoubleTraceH2 (I := I) (M := M) g
-        (ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ) V) =
-      ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-        (operatorFieldApply (I := I) (M := M) g 4 2
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ) V) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2
           (cometricDoubleTraceField (I := I) g 2) V) := by
   exact appHs_apply_ccTensorToHs (I := I) (M := M) g 4 2 2
     (cometricDoubleTraceField (I := I) g 2) V
@@ -90,10 +86,10 @@ theorem cometricDoubleTraceH2_apply_ccTensorToHs
 noncomputable def lowRegularityPrincipalOperatorH2
     (g : SmoothRiemannianMetric I M)
     (T : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :
-    PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
+    PrincipalOperator.rank2H4 (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   (cometricDoubleTraceH2 (I := I) (M := M) g).comp
-    ((inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).comp
+    ((MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).comp
       (secondCovariantDerivativeH4ToH2 (I := I) (M := M) g))
 
 theorem lowRegularityPrincipalOperatorH2_norm_bound
@@ -103,7 +99,7 @@ theorem lowRegularityPrincipalOperatorH2_norm_bound
       ∀ T : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
-    exists_inverseMetricPerturbationCorrectionH2_norm_bound (I := I) (M := M) hDim g
+    MetricPerturbation.exists_inverseMetricPerturbationCorrectionH2_norm_bound (I := I) (M := M) hDim g
   let A := cometricDoubleTraceH2 (I := I) (M := M) g
   let D := secondCovariantDerivativeH4ToH2 (I := I) (M := M) g
   let C : ℝ := ‖A‖ * Cinv * ‖D‖
@@ -116,14 +112,14 @@ theorem lowRegularityPrincipalOperatorH2_norm_bound
   calc
     ‖lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T‖ ≤
         ‖A‖ *
-          ‖(inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).comp D‖ := by
+          ‖(MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).comp D‖ := by
       simpa only [lowRegularityPrincipalOperatorH2, A, D] using
         (A.opNorm_comp_le
-          ((inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).comp D))
+          ((MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).comp D))
     _ ≤ ‖A‖ *
-          (‖inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T‖ * ‖D‖) :=
+          (‖MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T‖ * ‖D‖) :=
       mul_le_mul_of_nonneg_left
-        ((inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).opNorm_comp_le D)
+        ((MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).opNorm_comp_le D)
         (norm_nonneg A)
     _ ≤ ‖A‖ * ((Cinv * ‖T‖) * ‖D‖) := by
       exact mul_le_mul_of_nonneg_left
@@ -143,7 +139,7 @@ theorem lowRegularityPrincipalOperatorH2_lipschitz_bound
               lowRegularityPrincipalOperatorH2 (I := I) (M := M) g U‖ ≤
             C * ‖T - U‖ := by
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
-    exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound (I := I) (M := M) hDim g
+    MetricPerturbation.exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound (I := I) (M := M) hDim g
   let A := cometricDoubleTraceH2 (I := I) (M := M) g
   let D := secondCovariantDerivativeH4ToH2 (I := I) (M := M) g
   let C : ℝ := ‖A‖ * Cinv * ‖D‖
@@ -157,8 +153,8 @@ theorem lowRegularityPrincipalOperatorH2_lipschitz_bound
       lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T -
           lowRegularityPrincipalOperatorH2 (I := I) (M := M) g U =
         A.comp
-          ((inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
-            inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U).comp D) := by
+          ((MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
+            MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U).comp D) := by
     apply ContinuousLinearMap.ext
     intro V
     simp only [lowRegularityPrincipalOperatorH2, A, D, sub_apply,
@@ -167,15 +163,15 @@ theorem lowRegularityPrincipalOperatorH2_lipschitz_bound
   rw [hdiff]
   calc
     _ ≤ ‖A‖ *
-          ‖(inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
-            inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U).comp D‖ :=
+          ‖(MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
+            MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U).comp D‖ :=
       A.opNorm_comp_le _
     _ ≤ ‖A‖ *
-          (‖inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
-              inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U‖ * ‖D‖) :=
+          (‖MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
+              MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U‖ * ‖D‖) :=
       mul_le_mul_of_nonneg_left
-        ((inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
-          inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U).opNorm_comp_le D)
+        ((MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
+          MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U).opNorm_comp_le D)
         (norm_nonneg A)
     _ ≤ ‖A‖ * ((Cinv * ‖T - U‖) * ‖D‖) := by
       exact mul_le_mul_of_nonneg_left
@@ -185,6 +181,6 @@ theorem lowRegularityPrincipalOperatorH2_lipschitz_bound
       dsimp only [C]
       ring
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 end

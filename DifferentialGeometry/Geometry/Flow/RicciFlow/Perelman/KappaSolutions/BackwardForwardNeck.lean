@@ -10,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -21,14 +21,14 @@ section Metric
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-def backwardScaledMetric (S : SolutionFamily (I := I) (M := M))
+def backwardScaledMetric (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (tau : ℝ) (htau : 0 < tau) (theta : ℝ) : SmoothRiemannianMetric I M :=
   scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.metric (-tau * theta))
 
 theorem backwardForwardNeck_metric_eq
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (tau Q : ℝ) (htau : 0 < tau) (hQ : 0 < Q) (s : ℝ) :
     rescaledMetric S (-tau) Q hQ s =
       scaleMetric (tau * Q) (mul_pos htau hQ)
@@ -62,10 +62,10 @@ section ScalarFactor
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
@@ -76,12 +76,12 @@ local instance backwardForwardLimitC1 (L : PointedRiemannianManifold.{u, uE, uH}
 theorem backwardScalarFactor_tendsto_one
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
     (hscalar : metricScalarAt (I := I) L.metric L.basepoint = 1) :
     Tendsto (fun i => tau (phi i) * F.S.scalar (-tau (phi i)) (q (phi i))) atTop (𝓝 (1 : ℝ)) := by
-  have hc := pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical L.basepoint
+  have hc := Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical L.basepoint
   have heq (i : ℕ) : metricScalarAt (I := I)
       ((backwardSliceSequence F tau htau q).obj (phi i)).metric (Phi.map i L.basepoint) =
         tau (phi i) * F.S.scalar (-tau (phi i)) (q (phi i)) := by

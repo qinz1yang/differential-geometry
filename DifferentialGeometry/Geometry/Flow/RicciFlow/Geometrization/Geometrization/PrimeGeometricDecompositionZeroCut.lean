@@ -14,13 +14,13 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 
 universe u
 
 theorem exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_zero
     (hgraph : ∀ N : ConnectedClosedOrientedManifold.{u} 3,
-      RawGraphPresentation (NoCuts.carrier N) → Geometrizes N)
+      Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier N) → Geometrizes N)
     (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
     (h : D.boundary.count = 0)
     (pieces : ∀ i : Fin D.components.count,
@@ -30,7 +30,7 @@ theorem exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_ze
         letI := Manifold.interiorIsManifold D.carrier.model ∞
           (M := D.carrier.pieceInterior (D.components.piece i))
         g.model = .hyperbolic) ∨
-      Nonempty (RawGraphPresentation (componentCarrier D.carrier D.components i))) :
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier D.carrier D.components i))) :
     ∃ P : PrimeDecomposition M,
       ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) := by
   rcases pieces ⟨0, D.components.count_pos⟩ with hyp | hG
@@ -40,9 +40,9 @@ theorem exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_ze
       (geometrizes_of_zeroCut_graph hgraph M D h _ G)
 
 theorem exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_zero_of_inputs
-    (hP : GraphPrimeStructure.{u}) (hS : DifferentialGeometry.Topology.ThreeManifold.Seifert.SeifertRefinement.{u})
-    (hT : DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangleBlockGeometry.{u})
-    (hU : DifferentialGeometry.Topology.ThreeManifold.Seifert.GoodBlockUnionGeometry.{u})
+    (hP : GraphPrimeStructure.{u}) (hS : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertRefinement.{u})
+    (hT : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleBlockGeometry.{u})
+    (hU : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.GoodBlockUnionGeometry.{u})
     (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
     (h : D.boundary.count = 0)
     (pieces : ∀ i : Fin D.components.count,
@@ -52,7 +52,7 @@ theorem exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_ze
         letI := Manifold.interiorIsManifold D.carrier.model ∞
           (M := D.carrier.pieceInterior (D.components.piece i))
         g.model = .hyperbolic) ∨
-      Nonempty (RawGraphPresentation (componentCarrier D.carrier D.components i))) :
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier D.carrier D.components i))) :
     ∃ P : PrimeDecomposition M,
       ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) :=
   exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_zero
@@ -77,4 +77,4 @@ theorem exists_prime_geometric_decomposition_of_forall_hyperbolic
   · exact exists_prime_geometric_decomposition_of_isPrime_of_geometry M
       (prime (Nat.pos_of_ne_zero h)) D incompressible fun i => (hyperbolic i).choose
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

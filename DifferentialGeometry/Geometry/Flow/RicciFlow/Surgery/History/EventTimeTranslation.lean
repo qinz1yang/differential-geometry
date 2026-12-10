@@ -22,30 +22,30 @@ open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-theorem transfer_old_metric {P Q D N : OrientedThreeStage.{u}}
-    (X : SmoothCutCapTransition P Q D N)
+theorem transfer_old_metric {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
     (U V : TopologicalSpace.Opens P.Carrier) (hUV : U = V)
-    (m : SmoothRiemannianMetric ThreeModel U) (g : Q.Metric)
+    (m : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U) (g : Q.Metric)
     (f : C((X.retainedCoreOpens : Type u), U))
     (o : C((X.retainedCoreOpens : Type u), Q.Carrier))
     (hf : ∀ x, (f x).1 = x.1.1)
     (heq : letI := X.coreOpensCharts X.retainedCoreOpens
       ∀ (x : X.retainedCoreOpens) (v w : TangentSpace (𝓡∂ 3) x),
-        m.inner (f x) (mfderiv (𝓡∂ 3) ThreeModel f x v)
-          (mfderiv (𝓡∂ 3) ThreeModel f x w) =
-        g.inner (o x) (mfderiv (𝓡∂ 3) ThreeModel o x v)
-          (mfderiv (𝓡∂ 3) ThreeModel o x w)) :
+        m.inner (f x) (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x v)
+          (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x w) =
+        g.inner (o x) (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel o x v)
+          (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel o x w)) :
     ∃ f' : C((X.retainedCoreOpens : Type u), V), (∀ x, (f' x).1 = x.1.1) ∧
       (letI := X.coreOpensCharts X.retainedCoreOpens
       ∀ (x : X.retainedCoreOpens) (v w : TangentSpace (𝓡∂ 3) x),
-        (hUV ▸ m).inner (f' x) (mfderiv (𝓡∂ 3) ThreeModel f' x v)
-          (mfderiv (𝓡∂ 3) ThreeModel f' x w) =
-        g.inner (o x) (mfderiv (𝓡∂ 3) ThreeModel o x v)
-          (mfderiv (𝓡∂ 3) ThreeModel o x w)) := by
+        (hUV ▸ m).inner (f' x) (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel f' x v)
+          (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel f' x w) =
+        g.inner (o x) (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel o x v)
+          (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel o x w)) := by
   cases hUV
   exact ⟨f,hf,heq⟩
 
-def translateRetainedCoreEvent {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+def translateRetainedCoreEvent {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     RetainedCoreEvent P Q (a+c) (s+c) := by
   let data := transfer_old_metric E.transition E.incoming.terminalRegularOpen
@@ -67,36 +67,36 @@ def translateRetainedCoreEvent {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     every_child_meets_old := E.every_child_meets_old }
 
 theorem translated_terminal_metric_heq
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     HEq (translateRetainedCoreEvent E c).terminal.metric E.terminal.metric := by
   have hcast : ∀ {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-      (g : SmoothRiemannianMetric ThreeModel U), HEq (hUV ▸ g) g := by
+      (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U), HEq (hUV ▸ g) g := by
     intro U V hUV g
     cases hUV
     exact HEq.rfl
   exact hcast (translated_terminal_open E.incoming c).symm E.terminal.metric
 
-@[simp] theorem translated_event_transition {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+@[simp] theorem translated_event_transition {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     (translateRetainedCoreEvent E c).transition = E.transition := rfl
 
-@[simp] theorem translated_event_output {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+@[simp] theorem translated_event_output {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     (translateRetainedCoreEvent E c).outputMetric = E.outputMetric := rfl
 
-theorem translated_event_initial {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem translated_event_initial {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     (translateRetainedCoreEvent E c).incoming.flow.metric (a+c) =
       E.incoming.flow.metric a :=
   E.incoming.timeTranslate_initial_metric c
 
-theorem translated_event_singular {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem translated_event_singular {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     (translateRetainedCoreEvent E c).incoming.SingularEndpoint ↔ E.incoming.SingularEndpoint :=
   E.incoming.timeTranslate_singularEndpoint_iff c
 
-theorem translated_event_geometry {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem translated_event_geometry {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     (hb : E.transition.boundaryFrameReversing)
     (hd : E.toMetricCutCapEvent.poincareStandardDiscarded) :

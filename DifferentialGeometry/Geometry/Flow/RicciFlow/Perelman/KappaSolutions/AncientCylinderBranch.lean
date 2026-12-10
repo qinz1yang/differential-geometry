@@ -30,23 +30,23 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
-abbrev AncientCylinderDeckClassification.CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
+abbrev CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
 local notation "OrthogonalThree" => SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient
 local notation "LineIsometry" => ℝ ≃ᵃⁱ[ℝ] ℝ
 local notation "CylinderIsometry" => OrthogonalThree × LineIsometry
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
-local notation "antipodal" => sphereDiffeo (n := 2)
+local notation "antipodal" => DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2)
   (LinearIsometryEquiv.neg ℝ : OrthogonalThree)
 
 private theorem ancientDeck_identity_action (p : SphereTwo × ℝ) :
-    (sphereDiffeo (n := 2) (1 : CylinderIsometry).1 p.1,
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (1 : CylinderIsometry).1 p.1,
       (1 : CylinderIsometry).2 p.2) = p := by
   apply Prod.ext
   · apply Subtype.ext
@@ -62,14 +62,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [IsManifold I ∞ M] in
 private theorem ancientDeck_proj_eq_iff_exists
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮KappaSolutions.CylinderI, I⟯ UniversalCover M)
     (rho : FundamentalGroup M (default : M) →* CylinderIsometry)
     (hdeck : ∀ (gamma : FundamentalGroup M (default : M)) (x : SphereTwo) (s : ℝ),
-      gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s))
+      gamma • Psi (x, s) = Psi (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s))
     (p q : SphereTwo × ℝ) :
     UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
       ∃ gamma : FundamentalGroup M (default : M),
-        q = (sphereDiffeo (n := 2) (rho gamma).1 p.1, (rho gamma).2 p.2) := by
+        q = (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma).1 p.1, (rho gamma).2 p.2) := by
   constructor
   · intro h
     obtain ⟨gamma, hgamma⟩ := (UniversalCover.proj_eq_iff_smul (Psi p) (Psi q)).mp h
@@ -83,15 +83,15 @@ private theorem ancientDeck_proj_eq_iff_exists
 
 omit [IsManifold I ∞ M] in
 private theorem ancientDeck_proj_eq_iff_two_elements
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮KappaSolutions.CylinderI, I⟯ UniversalCover M)
     (rho : FundamentalGroup M (default : M) →* CylinderIsometry)
     (hdeck : ∀ (gamma : FundamentalGroup M (default : M)) (x : SphereTwo) (s : ℝ),
-      gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s))
+      gamma • Psi (x, s) = Psi (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s))
     (gamma₀ : FundamentalGroup M (default : M))
     (helements : ∀ gamma : FundamentalGroup M (default : M), gamma = 1 ∨ gamma = gamma₀)
     (p q : SphereTwo × ℝ) :
     UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
-      q = p ∨ q = (sphereDiffeo (n := 2) (rho gamma₀).1 p.1, (rho gamma₀).2 p.2) := by
+      q = p ∨ q = (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma₀).1 p.1, (rho gamma₀).2 p.2) := by
   rw [ancientDeck_proj_eq_iff_exists Psi rho hdeck p q]
   constructor
   · rintro ⟨gamma, hgamma⟩
@@ -111,7 +111,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance ancientDeckClassificationBaseTopology : TopologicalSpace F.M := F.topology
 local instance ancientDeckClassificationBaseCharted : ChartedSpace H F.M := F.charted
@@ -130,12 +130,12 @@ local instance ancientDeckClassificationBaseSemilocallySimplyConnected :
 theorem ancientKappa_fixed_cylinder_deck_fibres {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (T : ℝ) (hT : 0 < T)
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover F.M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮KappaSolutions.CylinderI, I⟯ UniversalCover F.M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
-          (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (v, a))
-          (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (w, b)) =
+          (mfderiv KappaSolutions.CylinderI I Psi (x, s) (v, a))
+          (mfderiv KappaSolutions.CylinderI I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b) :
     Function.Surjective (fun p : SphereTwo × ℝ => UniversalCover.proj (Psi p)) ∧
       (((∀ gamma : FundamentalGroup F.M (default : F.M), gamma = 1) ∧
@@ -218,12 +218,12 @@ theorem ancientKappa_null_plane_fixed_cylinder_deck_fibres {kappa : ℝ}
         (F.S.metric t₀).inner x₀ w₀ w₀ -
           ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
     (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
-    ∃ T : ℝ, 0 < T ∧ ∃ Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover F.M,
+    ∃ T : ℝ, 0 < T ∧ ∃ Psi : (SphereTwo × ℝ) ≃ₘ⟮KappaSolutions.CylinderI, I⟯ UniversalCover F.M,
       (∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
         (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
-            (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (v, a))
-            (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (w, b)) =
+            (mfderiv KappaSolutions.CylinderI I Psi (x, s) (v, a))
+            (mfderiv KappaSolutions.CylinderI I Psi (x, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner x v w + a * b) ∧
       Function.Surjective (fun p : SphereTwo × ℝ => UniversalCover.proj (Psi p)) ∧
       (((∀ gamma : FundamentalGroup F.M (default : F.M), gamma = 1) ∧
@@ -260,7 +260,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -269,7 +269,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientPositiveTopology : TopologicalSpace F.M := F.topology
 local instance ancientPositiveCharted : ChartedSpace H F.M := F.charted
@@ -301,13 +301,13 @@ private theorem ancientKappa_positive_or_null_plane {kappa : ℝ}
       apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
       intro n c v w
       simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-        tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using
+        tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator t (by simpa using ht) x n c v w
     obtain ⟨a, b, hgram, hzero⟩ :=
       (DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorPositiveAt_or_exists_nullPlane
         (I := I) (M := F.M) (F.S.metric t) x hdim hR).resolve_left hx
     refine ⟨t, ht, x, a, b, hgram, ?_⟩
-    simpa only [SolutionFamily.rm04, metricRm04_apply] using hzero
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using hzero
 
 omit [I.Boundaryless] in
 private theorem ancientPositiveCurvatureOperator_not_null_plane
@@ -334,8 +334,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -346,7 +346,7 @@ local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
 private theorem fixedCylinder_antipodal (x : SphereTwo) :
-    sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient)
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient)
         x = -x := by
   apply Subtype.ext
   rfl
@@ -356,7 +356,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 private local instance fixedCylinderTopology : TopologicalSpace F.M := F.topology
 private local instance fixedCylinderCharted : ChartedSpace H F.M := F.charted
@@ -405,13 +405,13 @@ private theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : �
           ∀ p : Cylinder, d p = UniversalCover.proj (Psi p)) ∧
         (∀ p q : Cylinder, UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
           q = p)) ∨
-      ((∃ d : (SphereAntipodalQuotient × ℝ) ≃ₘ⟮CylinderI, I⟯ F.M,
-          ∀ p : Cylinder, d (SphereAntipodalQuotient.productProjection p) =
+      ((∃ d : (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient × ℝ) ≃ₘ⟮CylinderI, I⟯ F.M,
+          ∀ p : Cylinder, d (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.productProjection p) =
             UniversalCover.proj (Psi p)) ∧
         (∀ p q : Cylinder, UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
           q = p ∨ q = (-p.1, p.2))) ∨
-      ((∃ d : CylinderDiagonalQuotient ≃ₘ⟮CylinderI, I⟯ F.M,
-          ∀ p : Cylinder, d (CylinderDiagonalQuotient.proj p) =
+      ((∃ d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient ≃ₘ⟮CylinderI, I⟯ F.M,
+          ∀ p : Cylinder, d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj p) =
             UniversalCover.proj (Psi p)) ∧
         (∀ p q : Cylinder, UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
           q = p ∨ q = (-p.1, -p.2)))) := by
@@ -432,16 +432,16 @@ private theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : �
           q = p ∨ q = (-p.1, p.2) := by
       simpa only [fixedCylinder_antipodal] using hsphere
     refine ⟨Psi, hproduct, hlocal, hcover, hsurj, Or.inr (Or.inl ⟨?_, hfibres⟩)⟩
-    obtain ⟨d, hd⟩ := SphereAntipodalQuotient.exists_product_homeomorph
+    obtain ⟨d, hd⟩ := DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.exists_product_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi p))
       hlocal.contMDiff.continuous hlocal.isOpenMap hsurj hfibres
     have hq : IsLocalDiffeomorph CylinderI CylinderI ∞
-        SphereAntipodalQuotient.productProjection :=
-      Topology.Manifold.isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
-        SphereAntipodalQuotient.isLocalDiffeomorph_proj
+        DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.productProjection :=
+      Topology.Manifold.isLocalDiffeomorph_prod_real DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj
+        DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.isLocalDiffeomorph_proj
     obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
-      SphereAntipodalQuotient.productProjection hq
-      SphereAntipodalQuotient.surjective_productProjection
+      DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.productProjection hq
+      DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.surjective_productProjection
       (fun p : Cylinder => UniversalCover.proj (Psi p)) hlocal d hd
     refine ⟨D, ?_⟩
     intro p
@@ -460,12 +460,12 @@ private theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : �
     have hproduct' := Metric.Cylinder.cylinderLineTranslation_trans_pullback
       F.S.metric T Psi hproduct c
     refine ⟨Psi', hproduct', hlocal', hcover', hsurj', Or.inr (Or.inr ⟨?_, hfibres⟩)⟩
-    obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
+    obtain ⟨d, hd⟩ := DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.exists_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi' p))
       hlocal'.contMDiff.continuous hlocal'.isOpenMap hsurj' hfibres
     obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
-      CylinderDiagonalQuotient.proj CylinderDiagonalQuotient.isLocalDiffeomorph_proj
-      CylinderDiagonalQuotient.surjective_proj
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.isLocalDiffeomorph_proj
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.surjective_proj
       (fun p : Cylinder => UniversalCover.proj (Psi' p)) hlocal' d hd
     refine ⟨D, ?_⟩
     intro p
@@ -485,9 +485,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Manifold.Background
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -503,7 +503,7 @@ section General
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance cylinderBranchTopology : TopologicalSpace F.M := F.topology
 local instance cylinderBranchCharted : ChartedSpace H F.M := F.charted
@@ -561,16 +561,16 @@ def TrivialModel : Prop :=
       C.projection ∘ d = C.projection ↔ d = Homeomorph.refl Cylinder
 
 def AntipodalProductModel : Prop :=
-  (∃ d : (SphereAntipodalQuotient × ℝ) ≃ₘ⟮CI, I⟯ F.M,
-      ∀ p : Cylinder, d (SphereAntipodalQuotient.productProjection p) = C.projection p) ∧
+  (∃ d : (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient × ℝ) ≃ₘ⟮CI, I⟯ F.M,
+      ∀ p : Cylinder, d (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.productProjection p) = C.projection p) ∧
     ∀ d : Cylinder ≃ₜ Cylinder, C.projection ∘ d = C.projection ↔
       d = Homeomorph.refl Cylinder ∨ d = ProjectiveSpace.cylinderAntipodalProductDiffeomorph.toHomeomorph
 
 def DiagonalModel : Prop :=
-  (∃ d : CylinderDiagonalQuotient ≃ₘ⟮CI, I⟯ F.M,
-      ∀ p : Cylinder, d (CylinderDiagonalQuotient.proj p) = C.projection p) ∧
+  (∃ d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient ≃ₘ⟮CI, I⟯ F.M,
+      ∀ p : Cylinder, d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj p) = C.projection p) ∧
     ∀ d : Cylinder ≃ₜ Cylinder, C.projection ∘ d = C.projection ↔
-      d = Homeomorph.refl Cylinder ∨ d = cylinderDiagonalDiffeomorph.toHomeomorph
+      d = Homeomorph.refl Cylinder ∨ d = DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalDiffeomorph.toHomeomorph
 
 include C in
 private theorem not_positive (hdim : Module.finrank ℝ E = 3) :
@@ -624,7 +624,7 @@ theorem ancientKappa_null_plane_cylinder_branch {kappa : ℝ}
   · refine Or.inr (Or.inr ⟨hmodel, ?_⟩)
     intro d
     exact Topology.Covering.covering_deck_iff_self_or_fibre_swap C.projection hcover
-      cylinderDiagonalDiffeomorph.toHomeomorph hfibres d
+      DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalDiffeomorph.toHomeomorph hfibres d
 
 theorem ancientKappa_three_dimensional_split_branch {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3) :
@@ -643,10 +643,10 @@ end General
 
 section Oriented
 
-variable (F : PointedFlowData.{u, 0, 0} (I := ThreeModel) ancientTimeInterval)
+variable (F : PointedFlowData.{u, 0, 0} (I := ThreeModel) Neck.ancientTimeInterval)
 
 local instance orientedCylinderTopology : TopologicalSpace F.M := F.topology
-local instance orientedCylinderCharted : ChartedSpace ThreeSpace F.M := F.charted
+local instance orientedCylinderCharted : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace F.M := F.charted
 local instance orientedCylinderSmooth : IsManifold ThreeModel ∞ F.M := F.smooth
 
 theorem ShrinkingCylinderCover.not_antipodalProductModel
@@ -664,7 +664,7 @@ private theorem ancientKappa_three_dimensional_split_branch_oriented {kappa : �
     Xor (AncientPositiveCurvatureOperator F)
       (∃ C : ShrinkingCylinderCover F, C.TrivialModel ∨ C.DiagonalModel) := by
   obtain ⟨o⟩ := horientable
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have h := (xor_iff_or_and_not_and _ _).mp
     (ancientKappa_three_dimensional_split_branch F hF hdim)
   apply (xor_iff_or_and_not_and _ _).mpr

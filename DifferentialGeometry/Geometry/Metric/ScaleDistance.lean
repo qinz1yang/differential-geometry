@@ -20,13 +20,13 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 namespace DifferentialGeometry
 
 universe u
 
-theorem edist_reparam_of_scaled {Z : OrientedThreeStage.{u}} (h : Z.Metric)
+theorem edist_reparam_of_scaled {Z : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : Z.Metric)
     {c : ℝ} (hc : 0 < c) (gamma : ℝ → Z.Carrier) {L : ℝ}
     (hmin : ∀ a ∈ Icc (0 : ℝ) L, ∀ b ∈ Icc (0 : ℝ) L,
       riemannianEDistOf (scaleMetric c hc h) (gamma a) (gamma b) = ENNReal.ofReal |a - b|) :
@@ -44,7 +44,7 @@ theorem edist_reparam_of_scaled {Z : OrientedThreeStage.{u}} (h : Z.Metric)
   rw [edistOf_scale, ← mul_sub, abs_mul, abs_of_pos hsc, ENNReal.ofReal_mul hsc.le] at h1
   exact (ENNReal.mul_right_inj (ENNReal.ofReal_pos.mpr hsc).ne' ENNReal.ofReal_ne_top).mp h1
 
-theorem closedBall_scaleMetric_four {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+theorem closedBall_scaleMetric_four {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
     [IsManifold ThreeModel ∞ N] (X : SmoothRiemannianMetric ThreeModel N) (y : N) (ρ : ℝ) :
     riemannianClosedBallOf (scaleMetric 4 four_pos X) y ρ = riemannianClosedBallOf X y (ρ / 2) := by
   have h := riemannianClosedBallOf_scaleMetric 4 four_pos X y (ρ / 2)

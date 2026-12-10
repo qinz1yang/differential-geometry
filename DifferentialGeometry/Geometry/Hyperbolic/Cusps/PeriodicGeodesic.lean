@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Bundle ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -48,15 +48,15 @@ private theorem not_periodic_of_inverse_cover
       let U : TopologicalSpace.Opens (Hyperboloid E₃) := ⟨q ⁻¹' S, S.isOpen.preimage q.continuous⟩
       let qU : U → S := fun x => ⟨q x, x.property⟩
       ∀ hqU : IsLocalDiffeomorph I₃ I ∞ qU,
-      let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
+      let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
       let g0 := (scaleMetric 4 (by norm_num) Hyperboloid.riemannianMetric).restrictOpen U
-      CheegerGromovCompactness.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 ≤
+      DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 ≤
         ENNReal.ofReal (1 / 100))
     (γ : C(ℝ, N)) {T : ℝ} (hT : 0 < T)
     (htarget : ∀ t, γ t ∈ Φ.target) (hcusp : ∀ t, Φ.symm (γ t) ∈ χ.target)
     (hK : ∀ t, Φ.symm (γ t) ∈ K)
     (hγ : ∀ t ∈ Set.Icc (0 : ℝ) T, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
-    (hgeo : Riemannian.Geodesic.IsGeodesicOn gTarget γ (Set.Icc (0 : ℝ) T))
+    (hgeo : Geodesic.Equation.IsGeodesicOn gTarget γ (Set.Icc (0 : ℝ) T))
     (hunit : ∀ t ∈ Set.Icc (0 : ℝ) T,
       gTarget.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1) :
     ¬ Function.Periodic γ T := by
@@ -67,10 +67,10 @@ private theorem not_periodic_of_inverse_cover
   have hqU : IsLocalDiffeomorph I₃ I ∞ qU := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict (fun y => y.property)
       ((isLocalDiffeomorph_comp hq (isLocalDiffeomorph_subtype_val U)) x)
-  let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
+  let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
   obtain ⟨z₀, hz₀⟩ := hcover_surj (χ.symm (Φ.symm (γ 0)))
   obtain ⟨ℓ, _, hcoverℓ, hqℓ, hℓsm, hgeolift, hunitlift⟩ :=
-    Riemannian.Geodesic.exists_inverse_curve_lift gTarget Φ χ q hq cover hcover
+    Geodesic.Naturality.exists_inverse_curve_lift gTarget Φ χ q hq cover hcover
       hcover_smooth hχ γ htarget hcusp z₀ hz₀ (Set.Icc (0 : ℝ) T) hγ hgeo hunit
   have hheight (t : ℝ) :
       2 * Real.log ((ℓ t).val.time - inner ℝ (ξ : E₃) (ℓ t).val.space) =
@@ -96,8 +96,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   [SigmaCompactSpace M] [ConnectedSpace M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem not_periodic_of_captured_geodesic_in_cusp
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (v w : TangentSpace I x),
@@ -106,10 +106,10 @@ theorem not_periodic_of_captured_geodesic_in_cusp
     (gTarget : SmoothRiemannianMetric I N) (Φ : PartialDiffeomorph I I M N ∞) (o : M)
     {R A ε T : ℝ} {p : ℕ} (hp : 1 ≤ p) (hA : 0 ≤ A) (hmargin : 2 * A < R)
     (hε : ε ≤ 1 / 100)
-    (hΦ : PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g o R) p ε g gTarget)
+    (hΦ : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g o R) p ε g gTarget)
     (γ : C(ℝ, N)) (hT : 0 < T)
     (hγ : ∀ t ∈ Set.Icc (0 : ℝ) T, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
-    (hgeo : Riemannian.Geodesic.IsGeodesicOn gTarget γ (Set.Icc (0 : ℝ) T))
+    (hgeo : Geodesic.Equation.IsGeodesicOn gTarget γ (Set.Icc (0 : ℝ) T))
     (hunit : ∀ t ∈ Set.Icc (0 : ℝ) T,
       gTarget.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1)
     (hcaptured : Set.MapsTo γ (Set.Icc (0 : ℝ) T) (riemannianClosedBallOf gTarget (Φ o) A)) :
@@ -136,8 +136,8 @@ theorem not_periodic_of_captured_geodesic_in_cusp
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (Nat.le_add_left 1 2) σ.range r)
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (Nat.le_add_left 1 2) σ.range r)
         (ξ : D.centers),
       riemannianClosedBallOf g o (2 * A) ⊆
         (normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i) ''
@@ -149,24 +149,24 @@ theorem not_periodic_of_captured_geodesic_in_cusp
     rw [heq]
     exact hcaptured ⟨hs.1, hs.2.le⟩
   have hcpt : IsCompact (riemannianClosedBallOf g o R) := hg.closedEBall_isCompact o R
-  have hcapture (t : ℝ) := PartialDiffeomorph.inverse_mem_closedBall_of_metric_approximation
+  have hcapture (t : ℝ) := DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.inverse_mem_closedBall_of_metric_approximation
     g gTarget Φ o hA hmargin (hε.trans (by norm_num : (1 / 100 : ℝ) ≤ 3 / 4)) hcpt hΦ (γ t) (hall t)
-  let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
-  let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
-  let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
+  let P := LorentzModel.Cusps.CrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
+  let := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) σ.range
+  let := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
   let : IsCancelSMul σ.range H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
       g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
+  let : IsCancelSMul P H₃ := LorentzModel.isCancelSMul_subAction
     (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
   let : ContinuousConstSMul P H₃ :=
-    ⟨fun a => (HyperbolicAction.contMDiff_po_smul 2 ∞ (a : ProjectiveOrthogonalGroup.PO 3 1)).continuous⟩
+    ⟨fun a => (LorentzModel.contMDiff_po_smul 2 ∞ (a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1)).continuous⟩
   obtain ⟨hΓ, hχexists⟩ := exists_normalizedUniversalCoverCuspPartialDiffeomorph
     g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ
-  let := OrbifoldCompactness.properlyDiscontinuous_subAction
+  let := LorentzModel.Orbifolds.properlyDiscontinuous_subAction
     (Nat.le_add_left 1 2) P (hΓ.mono inf_le_left)
   let : ContMDiffConstSMul I₃ ∞ P H₃ :=
-    ⟨fun a => HyperbolicAction.contMDiff_po_smul 2 ∞ (a : ProjectiveOrthogonalGroup.PO 3 1)⟩
+    ⟨fun a => LorentzModel.contMDiff_po_smul 2 ∞ (a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1)⟩
   obtain ⟨χ, _, hχtarget, _, hχrep, _, _⟩ := hχexists
   let QP := MulAction.orbitRel.Quotient P H₃
   let coverPlus : C(H₃, QP) := ⟨Quotient.mk (MulAction.orbitRel P H₃), continuous_quot_mk⟩
@@ -189,22 +189,22 @@ theorem not_periodic_of_captured_geodesic_in_cusp
       (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := P) (n := ∞) I₃)
       J.symm.isLocalDiffeomorph
   have hχq (x : Hyperboloid E₃) : χ (cover x) = q x := hχrep (J.symm x)
-  have hhor := CuspCrossSections.horospherical_endStabilizer
+  have hhor := LorentzModel.Cusps.CrossSections.horospherical_endStabilizer
     (Nat.le_add_left 1 2) σ.range hΓ (D.region_nonempty ξ)
-  let B : QP → ℝ := fun u => 2 * HorosphereProjection.quotientBusemann
+  let B : QP → ℝ := fun u => 2 * LorentzModel.Horosphere.quotientBusemann
     (Nat.le_add_left 1 2) P ξ.val hhor u
   have hB (x : Hyperboloid E₃) :
-      2 * Real.log (x.time - inner ℝ (BoundaryTopology.toSphere ξ.val : E₃) x.space) = B (cover x) := by
-    have ht := Busemann.busemann_eq_log_native ξ.val (J.symm x)
+      2 * Real.log (x.time - inner ℝ (LorentzModel.Boundary.Topology.toSphere ξ.val : E₃) x.space) = B (cover x) := by
+    have ht := LorentzModel.Horosphere.busemann_eq_log_native ξ.val (J.symm x)
     have hJ : Hyperboloid.hUpperIsometryEquiv 3 (J.symm x) = x := J.apply_symm_apply x
     rw [hJ, real_inner_comm] at ht
-    change 2 * Real.log (x.time - inner ℝ (BoundaryTopology.spatial ξ.val) x.space) =
-      2 * HorosphereProjection.quotientBusemann (Nat.le_add_left 1 2) P ξ.val hhor
+    change 2 * Real.log (x.time - inner ℝ (LorentzModel.Boundary.Topology.spatial ξ.val) x.space) =
+      2 * LorentzModel.Horosphere.quotientBusemann (Nat.le_add_left 1 2) P ξ.val hhor
         (Quotient.mk (MulAction.orbitRel P H₃) (J.symm x))
-    rw [HorosphereProjection.quotientBusemann_mk]
+    rw [LorentzModel.Horosphere.quotientBusemann_mk]
     exact congrArg (fun t : ℝ => 2 * t) ht.symm
   apply not_periodic_of_inverse_cover gTarget Φ χ q hq cover hcover hcover_surj hcover_smooth
-    hχq (BoundaryTopology.toSphere ξ.val) B hB (riemannianClosedBallOf g o R) p hp ?_
+    hχq (LorentzModel.Boundary.Topology.toSphere ξ.val) B hB (riemannianClosedBallOf g o R) p hp ?_
       γ hT (fun t => (hcapture t).1) ?_ (fun t => (hcapture t).2.1) hγ hgeo hunit hperiod
   · intro S U qU hqU h g0
     exact (metricCkENormOn_normalized_universal_cover_pullback_lt

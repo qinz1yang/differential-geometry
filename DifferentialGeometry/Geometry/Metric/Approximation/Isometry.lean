@@ -12,7 +12,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -59,11 +59,11 @@ variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isometry_close_of_metric_approximation
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
-    (hvol : Integral.Measure.riemannianVolumeMeasure I M g Set.univ < ⊤)
+    (hvol : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g Set.univ < ⊤)
     (o : M) {ζ : ℝ} (hζ : 0 < ζ) :
     letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
     letI : PseudoMetricSpace M := g.toPseudoMetricSpace
@@ -137,7 +137,7 @@ theorem exists_isometry_close_of_metric_approximation
         (hx : x ∈ Metric.closedBall o r) (hy : y ∈ Metric.closedBall o r) :
         dist (Φ n x) (Φ n y) ≤ L n * dist x y ∧
         dist x y ≤ L n * dist (Φ n x) (Φ n y) := by
-      have hb := edist_bounds_of_metric_bounds_on_buffered_ball g g (Φ n) o (x := x) (y := y) hr (hLone n) hbuf
+      have hb := Comparison.PartialDiffeomorph.edist_bounds_of_metric_bounds_on_buffered_ball g g (Φ n) o (x := x) (y := y) hr (hLone n) hbuf
         (hg.closedEBall_isCompact o (n + 2 : ℝ)) (hΦ n).1 (hquad n)
         (by rwa [hclosed o hr]) (by rwa [hclosed o hr])
       exact ⟨hreal (zero_le_one.trans (hLone n)) hb.1,
@@ -247,4 +247,4 @@ theorem exists_isometry_close_of_metric_approximation
       (Nat.add_le_add_right (le_max_left N B) 1)
     exact one_div_le_one_div_of_le (by positivity : (0 : ℝ) < N + 1) hNM
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph

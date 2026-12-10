@@ -24,7 +24,7 @@ theorem exists_disk_energy_minimizer_of_homogeneously_regular
     (γ : freeLoop M) (hγ : IsSmoothEmbeddedLoop (E := E) γ)
     (hfinite : (spanningDiskCompetitors g γ).Nonempty) :
     ∃ (q : C(closedDisk, M)) (τ : C(loopCircle, loopCircle)),
-      IsWeaklyMonotoneOnce τ ∧ τ 0 = 0 ∧
+      DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ ∧ τ 0 = 0 ∧
       τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
       τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle) ∧
       diskTrace q = γ.comp τ ∧ DiskSmoothInterior (E := E) q ∧

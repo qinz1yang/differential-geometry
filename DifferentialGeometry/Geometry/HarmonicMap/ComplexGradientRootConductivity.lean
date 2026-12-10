@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.HarmonicMap
 
 variable {X Y Z : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -38,7 +38,7 @@ private theorem quadratic_root_composition
       ‖F (φ w, R w) - F (a, 0)‖ ≤ C * ‖w‖ ^ 2 ∧
       ‖fderiv ℝ (fun z => F (φ z, R z)) w‖ ≤ C * ‖w‖ := by
   obtain ⟨r, B, hr, hB, hb⟩ := hbound
-  obtain ⟨P, hP, hφb⟩ := exists_quadratic_value_linear_derivative_bound_of_fderiv_eq_zero hφ hDφ
+  obtain ⟨P, hP, hφb⟩ := Analysis.exists_quadratic_value_linear_derivative_bound_of_fderiv_eq_zero hφ hDφ
   obtain ⟨K, hK, hRb⟩ := hRb
   let J : ℂ → X × Y := fun w => (φ w, R w)
   have hJ : ContinuousAt J 0 := hφ.continuousAt.prodMk hR
@@ -116,10 +116,10 @@ private theorem quadratic_root_composition
   exact ⟨hcv, hv.trans (mul_le_mul_of_nonneg_right hvC (sq_nonneg _)),
     hd.trans (mul_le_mul_of_nonneg_right hdC (norm_nonneg _))⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.HarmonicMap
 
 open Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -131,11 +131,11 @@ theorem chartLeadingPlaneProjection_root_conductivity_bounds
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
     {N : E} (hN : chartLeadingPlaneProjection g p x b N = 0)
     (hunit : chartGramBilin g p x N N = 1)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ w, L w = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ w, L w = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)) (c : ℂ)
     {m : ℕ} (hm : 1 ≤ m) {H : ℂ → ℝ}
     (hH : ContDiffAt ℝ 2 H 0) (hH0 : H 0 = 0) (hDH : fderiv ℝ H 0 = 0)
@@ -222,7 +222,7 @@ theorem chartLeadingPlaneProjection_root_conductivity_bounds
       ‖(fderiv ℝ F q).comp (ContinuousLinearMap.inr ℝ (ℂ × ℝ) (ℂ →L[ℝ] ℝ))‖ ≤
         B * ‖q - ((c, 0), 0)‖ := by
     simpa only [hF0] using hbnd
-  obtain ⟨C, hC, hroot⟩ := Analysis.quadratic_root_composition hF
+  obtain ⟨C, hC, hroot⟩ := HarmonicMap.quadratic_root_composition hF
     ⟨r, B, hr, hB, hbnd'⟩ hφ hφ0 hDφ hR hR0 hR1 hRb
   refine ⟨⟨hA0, C, hC, ?_⟩, ?_⟩
   · simpa only [A, hF0] using hroot
@@ -244,11 +244,11 @@ theorem chartLeadingPlaneProjection_interpolated_root_slope_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
     {N : E} (hN : chartLeadingPlaneProjection g p x b N = 0)
     (hunit : chartGramBilin g p x N N = 1)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ w, L w = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ w, L w = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)) (c : ℂ)
     {m : ℕ} (hm : 1 ≤ m) {H : ℂ → ℝ}
     (hH : ContDiffAt ℝ 2 H 0) (hH0 : H 0 = 0) (hDH : fderiv ℝ H 0 = 0)

@@ -45,14 +45,13 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Geometry.Operator
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
+open DifferentialGeometry.Geometry.Coordinates.Tensor
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Operator.Tensor
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -210,29 +209,29 @@ theorem cometricBasis_trace_eq_chartInvGram (g₁ : SmoothRiemannianMetric I M) 
     (F : E →L[ℝ] E →L[ℝ] ℝ) :
     (∑ k : Fin (Module.finrank ℝ E),
         F (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
           ((Module.finBasis ℝ E) k)) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k l •
-          F ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := by
+          F ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l)
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) := by
   classical
   set L₁ : (E →L[ℝ] ℝ) →L[ℝ] E :=
     (cometricLmodel (I := I) g₁ x).comp
-      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)) with hL₁
+      (TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)) with hL₁
   set F' : (E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] ℝ := F.comp L₁ with hF'
   have hFapp : ∀ (φ : E →L[ℝ] ℝ) (v : E),
       F' φ v = F (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E) φ)) v := by
+          (TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E) φ)) v := by
     intro φ v
     rfl
   have htrace :=
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cDualBasis_trace_basis_indep
-      (E := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) F').symm
+    (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.cDualBasis_trace_basis_indep
+      (E := E) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) F').symm
   rw [show (∑ k : Fin (Module.finrank ℝ E),
         F (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
           ((Module.finBasis ℝ E) k)) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -240,18 +239,18 @@ theorem cometricBasis_trace_eq_chartInvGram (g₁ : SmoothRiemannianMetric I M) 
     Finset.sum_congr rfl (fun k _ => (hFapp _ _).symm)]
   rw [htrace]
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [hFapp ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).cDualBasis k)
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)]
+  rw [hFapp ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).cDualBasis k)
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)]
   rw [cometricLmodel_covectorOfCLM_cDualBasis_eq_chartBasis_sum (I := I) g₁ x k]
   change F (tangentSpaceModelContinuousLinearEquiv (I := I) x
       (∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g₁ x x k l • DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l))
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) = _
+        chartInvGramMatrix (I := I) g₁ x x k l • DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l))
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) = _
   rw [map_sum, map_sum, sum_apply]
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [map_smul, map_smul, smul_apply, DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis]
+  rw [map_smul, map_smul, smul_apply, DifferentialGeometry.Geometry.Coordinates.Frame.tangent_model_equiv_centered_chart_basis]
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Operator.Tensor
 
 end

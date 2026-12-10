@@ -12,13 +12,13 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
+variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
@@ -48,7 +48,7 @@ def AnnularConvergence.compSubseq (C : AnnularConvergence H angles ray d)
   error_zero a b ha hab := (C.error_zero a b ha hab).comp hs.tendsto_atTop
   annuli a b ha hab := hs.tendsto_atTop.eventually (C.annuli a b ha hab)
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 end
 
@@ -60,20 +60,20 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] EndAngles.metric
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
 theorem AnnularConvergence.exists_annular_selection
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g}
     {angles : EndAngles H} {ray : EndRay H.endpoint} {d : ℕ → ℝ}
     (C : AnnularConvergence H angles ray d) {Q : Type*}
     {a b : ℝ} (ha : 0 < a) (hab : a < b) (w : ℕ → Q → W)
@@ -108,7 +108,7 @@ theorem AnnularConvergence.exists_annular_selection
   simpa only [selected, dite_eq_left hi] using
     Classical.choose_spec (Classical.choose_spec (hi p))
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 end
 
@@ -120,19 +120,19 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.AnnularConvergence
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
 attribute [local instance] FiniteHorn.EndAngles.metric
 
-theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_representatives
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} {angles : FiniteHorn.EndAngles H}
+theorem exists_curvature_rescaled_marked_representatives
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g} {angles : FiniteHorn.EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : FiniteHorn.AnnularConvergence H angles ray d)
     {a b lambda A : ℝ} (ha : 0 < a) (ha1 : a < 1) (h1b : 1 < b)
@@ -147,12 +147,12 @@ theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_represent
       Tendsto y atTop (𝓝 x) ∧
       (∀ᶠ i in atTop, (y i, w i) ∈ C.relation a b i ∧
         Metric.coneDistance x (y i) < C.error a b i) ∧
-      Tendsto (fun i => Metric.metricDistance
+      Tendsto (fun i => Neck.metricDistance
         (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
           (ray.point (d i)) (w i)) atTop
         (𝓝 (lambda * Metric.coneDistance
           (1, (angles.classOf ray : UniformSpace.Completion angles.quotient)) x)) ∧
-      ∀ᶠ i in atTop, Metric.metricDistance
+      ∀ᶠ i in atTop, Neck.metricDistance
         (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
           (ray.point (d i)) (w i) < A := by
   classical
@@ -180,7 +180,7 @@ theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_represent
         (hi.2.2.2.2.2.2 ha1 h1b) hri.1).le
     exact by simpa only [sub_sub_cancel, sub_zero] using hcone.sub hdiff
   have hscaled := hscale.mul hdist
-  have hscaled' : Tendsto (fun i => Metric.metricDistance
+  have hscaled' : Tendsto (fun i => Neck.metricDistance
       (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
         (ray.point (d i)) (w i)) atTop (𝓝 (lambda * Metric.coneDistance o x)) := by
     apply hscaled.congr'
@@ -190,7 +190,7 @@ theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_represent
   exact ⟨y, w, hyx, hrel, hscaled',
     hscaled'.eventually (eventually_lt_nhds hA)⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.AnnularConvergence
 
 end
 
@@ -202,14 +202,14 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
+variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
@@ -225,7 +225,7 @@ theorem AnnularConvergence.tendsto_curvature_scaled_distance_of_representatives
     (hx : Tendsto x atTop (𝓝 x₀)) (hy : Tendsto y atTop (𝓝 y₀))
     (hw : ∀ᶠ i in atTop, (x i, w i) ∈ C.relation a b i)
     (hz : ∀ᶠ i in atTop, (y i, z i) ∈ C.relation a b i) :
-    Tendsto (fun i => Metric.metricDistance
+    Tendsto (fun i => Neck.metricDistance
       (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g) (w i) (z i)) atTop
       (𝓝 (lambda * Metric.coneDistance x₀ y₀)) := by
   have hcone := Metric.continuous_coneDistance.continuousAt.tendsto.comp (hx.prodMk_nhds hy)
@@ -238,7 +238,7 @@ theorem AnnularConvergence.tendsto_curvature_scaled_distance_of_representatives
     ha hab d hclose x y w z hw hz
   have hdiff : Tendsto (fun i => Real.sqrt
       (metricScalarAt g (ray.point (d i)) * d i ^ 2) * Metric.coneDistance (x i) (y i) -
-        Metric.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
+        Neck.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
           (w i) (z i)) atTop (𝓝 0) := by
     have hmul := hscale.mul hraw
     have hfun : (fun i => Real.sqrt
@@ -246,7 +246,7 @@ theorem AnnularConvergence.tendsto_curvature_scaled_distance_of_representatives
           (Metric.coneDistance (x i) (y i) - dist (w i) (z i) / d i)) =
         fun i => Real.sqrt
           (metricScalarAt g (ray.point (d i)) * d i ^ 2) * Metric.coneDistance (x i) (y i) -
-            Metric.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
+            Neck.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
               (w i) (z i) := by
       funext i
       rw [mul_sub, rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1]
@@ -254,7 +254,7 @@ theorem AnnularConvergence.tendsto_curvature_scaled_distance_of_representatives
     simpa only [mul_zero] using hmul
   simpa only [Function.comp_apply, sub_sub_cancel, sub_zero] using (hscale.mul hcone).sub hdiff
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 end
 
@@ -266,14 +266,14 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
+variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
@@ -291,7 +291,7 @@ theorem AnnularConvergence.tendsto_rescaled_distance_of_approximated_representat
     (hw : ∀ᶠ i in l, (x i, w i) ∈ C.relation a b i)
     (hz : ∀ᶠ i in l, (y i, z i) ∈ C.relation a b i)
     (hnear : Tendsto (fun i => dist (v i) (z i) / d i) l (𝓝 0)) :
-    Tendsto (fun i => Metric.metricDistance
+    Tendsto (fun i => Neck.metricDistance
       (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g) (w i) (v i)) l
       (𝓝 (lambda * Metric.coneDistance x₀ y₀)) := by
   have hcone := Metric.continuous_coneDistance.continuousAt.tendsto.comp (hx.prodMk_nhds hy)
@@ -335,7 +335,7 @@ theorem AnnularConvergence.rescaled_cone_distance_le_of_captured_limit
     (hz : ∀ᶠ i in l, (y i, z i) ∈ C.relation a b i)
     (hnear : Tendsto (fun i => dist (v i) (z i) / d i) l (𝓝 0))
     (hbound : ∀ᶠ i in l,
-      Metric.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
+      Neck.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
         (ray.point (d i)) (v i) ≤ delta) :
     lambda * Metric.coneDistance
       (1, (angles.classOf ray : UniformSpace.Completion angles.quotient)) x ≤ delta := by
@@ -349,7 +349,7 @@ theorem AnnularConvergence.rescaled_cone_distance_le_of_captured_limit
     y (fun i => ray.point (d i)) z v tendsto_const_nhds hy hbase hz hnear
   exact le_of_tendsto ht hbound
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 end
 

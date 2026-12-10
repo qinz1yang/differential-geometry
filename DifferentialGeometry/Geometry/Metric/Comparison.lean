@@ -15,7 +15,7 @@ open scoped Manifold _root_.Topology ContDiff BigOperators
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -27,15 +27,15 @@ theorem inner_le_sqrt_normSq_metricTensor_mul
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
     g₁.inner x v v ≤
-      Real.sqrt (normSq0S (I := I) g₂ x 2 (metricTensorField (I := I) g₁ x)) *
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₂ x 2 (metricTensorField (I := I) g₁ x)) *
         g₂.inner x v v := by
   classical
   have hvv : (0 : Real) ≤ g₂.inner x v v := by
     rcases eq_or_ne v 0 with hv0 | hv0
     · rw [hv0]; simp
     · exact (g₂.pos x v hv0).le
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g₂ x
-  have h := abs_apply_le_sqrt_normSq0S (I := I) g₂ x 2 basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₂ x
+  have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) g₂ x 2 basis hON
     (metricTensorField (I := I) g₁ x) (fun _ : Fin 2 => v)
   have hval : metricTensorField (I := I) g₁ x (fun _ : Fin 2 => v) = g₁.inner x v v :=
     metricTensorField_apply (I := I) g₁ x (fun _ : Fin 2 => v)

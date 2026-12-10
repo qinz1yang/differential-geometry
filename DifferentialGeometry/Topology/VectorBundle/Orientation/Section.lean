@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle
 open scoped Topology
 
-attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
+attribute [local instance] DifferentialGeometry.Topology.Orientation.VectorBundle.orientationTopology
 
 namespace Orientation
 
@@ -19,7 +19,7 @@ instance instDiscreteTopology {F : Type*} [NormedAddCommGroup F] [NormedSpace �
 
 end Orientation
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {n : ℕ}
 
@@ -87,4 +87,4 @@ theorem exists_compatible_orientation_of_simply_connected
     (orientationCore_isCoveringMap Z hdim) b ⟨b, basis.orientation⟩ rfl
   exact ⟨fun x => (s x).2, compatibleOrientation_of_section Z hdim s hs⟩
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

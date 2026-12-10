@@ -23,7 +23,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 universe u v
 
@@ -94,21 +94,21 @@ theorem collarRightExtend_apply_zero (G : CollaredGluing I X ι) (i : ι)
     G.collarRightExtend i (y, ⟨0, le_rfl, (G.ε_pos i).le⟩) = (y : X) := by
   rw [collarRightExtend_apply_of_mem G i h, G.collarRight_zero]
 
-def CollarSmooth (G : CollaredGluing I X ι) [hI : HasSmoothBoundary E H I]
+def CollarSmooth (G : CollaredGluing I X ι) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] : Prop :=
   ∀ i, letI : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩;
     ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarLeftExtend i) ∧
       ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarRightExtend i)
 
 omit [Finite ι] in
-theorem CollarSmooth.collarLeft {G : CollaredGluing I X ι} [hI : HasSmoothBoundary E H I]
+theorem CollarSmooth.collarLeft {G : CollaredGluing I X ι} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     letI : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
     ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarLeftExtend i) :=
   (h i).1
 
 omit [Finite ι] in
-theorem CollarSmooth.collarRight {G : CollaredGluing I X ι} [hI : HasSmoothBoundary E H I]
+theorem CollarSmooth.collarRight {G : CollaredGluing I X ι} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     letI : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
     ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarRightExtend i) :=
@@ -124,7 +124,7 @@ def collarRightClamp (G : CollaredGluing I X ι) (i : ι) :
 
 omit [Finite ι] in
 private theorem contMDiffOn_projIcc_prod_snd (G : CollaredGluing I X ι) (i : ι)
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] [hε : Fact (0 < G.ε i)] :
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ X] [hε : Fact (0 < G.ε i)] :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) (hI.boundaryI.prod (𝓡∂ 1)) ∞
       (fun p : BoundaryManifold I X × ℝ =>
         (p.1, Set.projIcc (0 : ℝ) (G.ε i) (G.ε_pos i).le p.2))
@@ -143,7 +143,7 @@ private theorem contMDiffOn_projIcc_prod_snd (G : CollaredGluing I X ι) (i : ι
 
 omit [Finite ι] in
 theorem CollarSmooth.contMDiffOn_collarLeftClamp {G : CollaredGluing I X ι}
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞ (G.collarLeftClamp i)
       (univ ×ˢ Icc (0 : ℝ) (G.ε i)) := by
   have hε : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
@@ -154,7 +154,7 @@ theorem CollarSmooth.contMDiffOn_collarLeftClamp {G : CollaredGluing I X ι}
 
 omit [Finite ι] in
 theorem CollarSmooth.contMDiffOn_collarRightClamp {G : CollaredGluing I X ι}
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞ (G.collarRightClamp i)
       (univ ×ˢ Icc (0 : ℝ) (G.ε i)) := by
   have hε : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
@@ -167,7 +167,7 @@ end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 private abbrev unitIntervalGluingStrip : Type :=
   BoundaryManifold (𝓡∂ 1) (Icc (0 : ℝ) 1) ×

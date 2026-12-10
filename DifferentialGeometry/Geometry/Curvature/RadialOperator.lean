@@ -12,13 +12,13 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold InnerProductSpace Topology ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature
 abbrev RadialOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem radial_components
     (g : SmoothRiemannianMetric 𝓘(ℝ, RadialOperator.E3) RadialOperator.E3) {a : ℝ → ℝ} {x : RadialOperator.E3}
     (hg : (fun y => tangentBilinearFormToModel y (g.inner y)) =ᶠ[𝓝 x]
-      radialBilinearField a)
+      DifferentialGeometry.Geometry.Metric.radialBilinearField a)
     (ha : ContDiff ℝ ∞ a) (hx : x ≠ 0) (hane : a ‖x‖ ≠ 0)
     (b : OrthonormalBasis (Fin 3) ℝ RadialOperator.E3) (hb : b 0 = NormedSpace.normalize x)
     (i j k l : Fin 3) :
@@ -27,28 +27,28 @@ private theorem radial_components
       ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, RadialOperator.E3)) x).symm (b j))
       ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, RadialOperator.E3)) x).symm (b k))
       ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, RadialOperator.E3)) x).symm (b l)) =
-      Dim3Reaction.rm (Dim3Reaction.ricciFromSectional3
+      DimensionThree.Algebra.rm (DimensionThree.CurvatureOperator.ricciFromSectional3
         (-a ‖x‖ * deriv (deriv a) ‖x‖ / ‖x‖ ^ 2)
         (-a ‖x‖ * deriv (deriv a) ‖x‖ / ‖x‖ ^ 2)
         (a ‖x‖ ^ 2 * (1 - deriv a ‖x‖ ^ 2) / ‖x‖ ^ 4)) i j k l := by
   have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-  rw [metricRm04StdAt_radialBilinearField g hg ha hx hane]
+  rw [DifferentialGeometry.Geometry.Metric.metricRm04StdAt_radialBilinearField g hg ha hx hane]
   generalize -a ‖x‖ * deriv (deriv a) ‖x‖ / ‖x‖ ^ 2 = R
   generalize a ‖x‖ ^ 2 * (1 - deriv a ‖x‖ ^ 2) / ‖x‖ ^ 4 = T
-  simp only [b.inner_eq_ite, inner_radial_orthonormalBasis b hb]
+  simp only [b.inner_eq_ite, DifferentialGeometry.Geometry.Metric.inner_radial_orthonormalBasis b hb]
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [Dim3Reaction.rm, Dim3Reaction.ricciFromSectional3, Dim3Reaction.sc,
-      Dim3Reaction.kd] <;> field_simp <;> ring
+    simp [DimensionThree.Algebra.rm, DimensionThree.CurvatureOperator.ricciFromSectional3, DimensionThree.Algebra.sc,
+      DimensionThree.Algebra.kd] <;> field_simp <;> ring
 
 theorem metricAlgebraicCurvatureTensorAt_radialBilinearField_nonnegative
     (g : SmoothRiemannianMetric 𝓘(ℝ, RadialOperator.E3) RadialOperator.E3) {a : ℝ → ℝ} {x : RadialOperator.E3}
     (hg : (fun y => tangentBilinearFormToModel y (g.inner y)) =ᶠ[𝓝 x]
-      radialBilinearField a)
+      DifferentialGeometry.Geometry.Metric.radialBilinearField a)
     (ha : ContDiff ℝ ∞ a) (hx : x ≠ 0) (hapos : 0 < a ‖x‖)
     (hconc : deriv (deriv a) ‖x‖ ≤ 0) (hslope : |deriv a ‖x‖| ≤ 1) :
     metricAlgebraicCurvatureTensorAt (I := 𝓘(ℝ, RadialOperator.E3)) g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := 𝓘(ℝ, RadialOperator.E3)) (M := RadialOperator.E3) := by
-  obtain ⟨b, hb⟩ := exists_radial_orthonormalBasis hx
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.exists_radial_orthonormalBasis hx
   let B : Module.Basis (Fin 3) ℝ (TangentSpace 𝓘(ℝ, RadialOperator.E3) x) :=
     b.toBasis.map (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, RadialOperator.E3)) x).symm.toLinearEquiv
   have hR : 0 ≤ -a ‖x‖ * deriv (deriv a) ‖x‖ / ‖x‖ ^ 2 :=
@@ -101,7 +101,7 @@ theorem metricAlgebraicCurvatureTensorAt_nonnegative_of_constant_sectional_numer
   have hdim : Module.finrank ℝ (TangentSpace 𝓘(ℝ, RadialOperator.E3) x) = 3 := by
     change Module.finrank ℝ RadialOperator.E3 = 3
     simp
-  obtain ⟨B0, hB0⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g x
+  obtain ⟨B0, hB0⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
   let e : Fin (Module.finrank ℝ (TangentSpace 𝓘(ℝ, RadialOperator.E3) x)) ≃ Fin 3 := finCongr hdim
   let B : Module.Basis (Fin 3) ℝ (TangentSpace 𝓘(ℝ, RadialOperator.E3) x) := B0.reindex e
   have hB (i j : Fin 3) : g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 := by
@@ -115,7 +115,7 @@ theorem metricAlgebraicCurvatureTensorAt_nonnegative_of_constant_sectional_numer
   rw [hfull]
   simp only [hB]
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [Dim3Reaction.rm, Dim3Reaction.ricciFromSectional3, Dim3Reaction.sc,
-      Dim3Reaction.kd] <;> ring
+    simp [DimensionThree.Algebra.rm, DimensionThree.CurvatureOperator.ricciFromSectional3, DimensionThree.Algebra.sc,
+      DimensionThree.Algebra.kd] <;> ring
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature

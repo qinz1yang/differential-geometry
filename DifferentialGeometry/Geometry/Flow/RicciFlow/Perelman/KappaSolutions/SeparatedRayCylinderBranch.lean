@@ -30,22 +30,22 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open CanonicalNeighborhood CanonicalNeighborhood
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
+variable {P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval}
 
 private theorem ShrinkingCylinderCover.projection_eq_diagonal (C : ShrinkingCylinderCover P)
     (hdiag : C.DiagonalModel) (z : Neck.Cylinder) :
-    C.projection (cylinderDiagonalDiffeomorph z) = C.projection z := by
-  have hd := (hdiag.2 cylinderDiagonalDiffeomorph.toHomeomorph).mpr (Or.inr rfl)
+    C.projection (DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalDiffeomorph z) = C.projection z := by
+  have hd := (hdiag.2 DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalDiffeomorph.toHomeomorph).mpr (Or.inr rfl)
   exact congrFun hd z
 
 private theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
@@ -54,7 +54,7 @@ private theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
       riemannianEDistOf (Neck.cylinderReference.metric 0) z w := by
   have hmetric : ∀ q : Neck.Cylinder, ∀ v : TangentSpace Neck.CylinderModel q,
       (P.S.metric 0).inner (C.projection q)
-        (mfderiv Neck.CylinderModel Topology.Manifold.ThreeSpaceModel C.projection q v) (mfderiv Neck.CylinderModel Topology.Manifold.ThreeSpaceModel C.projection q v) ≤
+        (mfderiv Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel C.projection q v) (mfderiv Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel C.projection q v) ≤
       (1 : ℝ) * (Neck.cylinderReference.metric 0).inner q v v := by
     rintro ⟨y, s⟩ ⟨v, a⟩
     have hh := C.projection_metric 0 le_rfl y s v v a a
@@ -74,7 +74,7 @@ private theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
   simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hh
 
 private theorem exists_diagonal_projection_distance_upper_constant :
-    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval)
       (C : ShrinkingCylinderCover P), C.DiagonalModel → PointedFlowScalarAtBase P 1 →
       ∀ z w : Neck.Cylinder,
         (riemannianEDistOf (P.S.metric 0) (C.projection z) (C.projection w)).toReal ≤
@@ -93,11 +93,11 @@ private theorem exists_diagonal_projection_distance_upper_constant :
     linarith
   rcases le_total 0 z.2 with hz | hz <;> rcases le_total 0 w.2 with hw | hw
   · simpa only [abs_of_nonneg hz, abs_of_nonneg hw] using hup z w
-  · have hh := hup z (cylinderDiagonalDiffeomorph w)
+  · have hh := hup z (DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalDiffeomorph w)
     rw [C.projection_eq_diagonal hdiag w] at hh
     change _ ≤ |z.2 - -w.2| + D at hh
     simpa only [abs_of_nonneg hz, abs_of_nonpos hw] using hh
-  · have hh := hup (cylinderDiagonalDiffeomorph z) w
+  · have hh := hup (DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalDiffeomorph z) w
     rw [C.projection_eq_diagonal hdiag z] at hh
     change _ ≤ |-z.2 - w.2| + D at hh
     simpa only [abs_of_nonpos hz, abs_of_nonneg hw] using hh
@@ -107,10 +107,10 @@ private theorem ShrinkingCylinderCover.abs_height_eq_of_projection_eq_diagonal
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel) {z w : Neck.Cylinder}
     (heq : C.projection z = C.projection w) : |z.2| = |w.2| := by
   obtain ⟨e, he⟩ := hdiag.1
-  have hquot : CylinderDiagonalQuotient.proj z = CylinderDiagonalQuotient.proj w := by
+  have hquot : DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj z = DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj w := by
     apply e.injective
     exact (he z).trans (heq.trans (he w).symm)
-  rcases (CylinderDiagonalQuotient.proj_eq_iff z w).mp hquot with hw | hw
+  rcases (DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj_eq_iff z w).mp hquot with hw | hw
   · rw [hw]
   · rw [hw]
     exact (abs_neg z.2).symm
@@ -166,12 +166,12 @@ private theorem ShrinkingCylinderCover.exists_nonnegative_height_lift
   change C.projection z = x at hz
   by_cases hheight : 0 ≤ z.2
   · exact ⟨z, hheight, hz⟩
-  · refine ⟨cylinderDiagonalDiffeomorph z, ?_, (C.projection_eq_diagonal hdiag z).trans hz⟩
+  · refine ⟨DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalDiffeomorph z, ?_, (C.projection_eq_diagonal hdiag z).trans hz⟩
     change 0 ≤ -z.2
     linarith
 
 private theorem exists_diagonal_radial_error_constant :
-    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval)
       (C : ShrinkingCylinderCover P), C.DiagonalModel → PointedFlowScalarAtBase P 1 →
       ∀ z w : Neck.Cylinder, 0 ≤ z.2 → 0 ≤ w.2 →
         (riemannianEDistOf (P.S.metric 0) (C.projection z) (C.projection w)).toReal ≤
@@ -206,8 +206,8 @@ private theorem ShrinkingCylinderCover.exists_cross_distance_bound_of_diagonalMo
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
     (hbase : PointedFlowScalarAtBase P 1) (p : P.M) :
     ∃ B : ℝ, 0 < B ∧ ∀ x y : P.M,
-      metricDistance (P.S.metric 0) p x = metricDistance (P.S.metric 0) p y →
-      metricDistance (P.S.metric 0) x y ≤ B := by
+      Neck.metricDistance (P.S.metric 0) p x = Neck.metricDistance (P.S.metric 0) p y →
+      Neck.metricDistance (P.S.metric 0) x y ≤ B := by
   obtain ⟨D, hD, hup⟩ := exists_diagonal_radial_error_constant
   obtain ⟨z, hz, hzp⟩ := C.exists_nonnegative_height_lift hdiag p
   refine ⟨2 * D + 2 * z.2, by positivity, ?_⟩
@@ -223,14 +223,14 @@ private theorem ShrinkingCylinderCover.exists_cross_distance_bound_of_diagonalMo
   rw [hax, hzp] at hupA hloA
   rw [hby, hzp] at hupB hloB
   rw [hax, hby] at hupAB
-  have hcomm (u v : P.M) : metricDistance (P.S.metric 0) u v =
-      metricDistance (P.S.metric 0) v u := by
-    unfold metricDistance
+  have hcomm (u v : P.M) : Neck.metricDistance (P.S.metric 0) u v =
+      Neck.metricDistance (P.S.metric 0) v u := by
+    unfold Neck.metricDistance
     rw [riemannianEDistOf_comm]
-  change metricDistance (P.S.metric 0) x p ≤ _ at hupA
-  change metricDistance (P.S.metric 0) y p ≤ _ at hupB
-  change _ ≤ metricDistance (P.S.metric 0) x p at hloA
-  change _ ≤ metricDistance (P.S.metric 0) y p at hloB
+  change Neck.metricDistance (P.S.metric 0) x p ≤ _ at hupA
+  change Neck.metricDistance (P.S.metric 0) y p ≤ _ at hupB
+  change _ ≤ Neck.metricDistance (P.S.metric 0) x p at hloA
+  change _ ≤ Neck.metricDistance (P.S.metric 0) y p at hloB
   rw [hcomm x p] at hupA hloA
   rw [hcomm y p, ← hsame] at hupB hloB
   exact equal_radius_cross_distance_le_of_radial_distance_bounds hz ha hb
@@ -245,14 +245,14 @@ end
 section
 
 noncomputable section
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open CanonicalNeighborhood CanonicalNeighborhood
@@ -261,16 +261,16 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
+variable {P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval}
 
 private theorem ShrinkingCylinderCover.tendsto_rays_comparisonAngle_zero_of_diagonalModel
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
     (hbase : PointedFlowScalarAtBase P 1) (p : P.M)
     (a b : ℝ≥0 → P.M)
-    (ha : ∀ s, metricDistance (P.S.metric 0) p (a s) = s)
-    (hb : ∀ s, metricDistance (P.S.metric 0) p (b s) = s) :
+    (ha : ∀ s, Neck.metricDistance (P.S.metric 0) p (a s) = s)
+    (hb : ∀ s, Neck.metricDistance (P.S.metric 0) p (b s) = s) :
     Tendsto (fun s : ℝ≥0 => Geometry.Comparison.Toponogov.comparisonAngle s s
-      (metricDistance (P.S.metric 0) (a s) (b s))) atTop (𝓝 0) := by
+      (Neck.metricDistance (P.S.metric 0) (a s) (b s))) atTop (𝓝 0) := by
   obtain ⟨B, _, hB⟩ := C.exists_cross_distance_bound_of_diagonalModel hdiag hbase p
   exact Geometry.Comparison.Toponogov.tendsto_comparisonAngle_zero_of_bounded_cross_distance
     (fun _ => ENNReal.toReal_nonneg) (fun s => hB (a s) (b s) ((ha s).trans (hb s).symm))
@@ -279,11 +279,11 @@ private theorem ShrinkingCylinderCover.not_eventually_comparisonAngle_lower_of_d
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
     (hbase : PointedFlowScalarAtBase P 1) (p : P.M)
     (a b : ℝ≥0 → P.M)
-    (ha : ∀ s, metricDistance (P.S.metric 0) p (a s) = s)
-    (hb : ∀ s, metricDistance (P.S.metric 0) p (b s) = s)
+    (ha : ∀ s, Neck.metricDistance (P.S.metric 0) p (a s) = s)
+    (hb : ∀ s, Neck.metricDistance (P.S.metric 0) p (b s) = s)
     {theta : ℝ} (htheta : 0 < theta) :
     ¬ ∀ᶠ s : ℝ≥0 in atTop, theta ≤ Geometry.Comparison.Toponogov.comparisonAngle s s
-      (metricDistance (P.S.metric 0) (a s) (b s)) := by
+      (Neck.metricDistance (P.S.metric 0) (a s) (b s)) := by
   intro hbound
   have hlim := C.tendsto_rays_comparisonAngle_zero_of_diagonalModel hdiag hbase p a b ha hb
   have hh : theta ≤ 0 := ge_of_tendsto hlim hbound
@@ -303,12 +303,12 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open CanonicalNeighborhood CanonicalNeighborhood
 
 universe u
@@ -317,48 +317,48 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower
-    (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval) {kappa : ℝ}
     (hP : IsAncientKappaSolution kappa P) (hbase : PointedFlowScalarAtBase P 1)
-    (o : TangentOrientationSection P.M) (a b : ℝ≥0 → P.M)
-    (ha : ∀ s t, Metric.metricDistance (P.S.metric 0) (a s) (a t) = dist s t)
-    (hb : ∀ s t, Metric.metricDistance (P.S.metric 0) (b s) (b t) = dist s t)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection P.M) (a b : ℝ≥0 → P.M)
+    (ha : ∀ s t, Neck.metricDistance (P.S.metric 0) (a s) (a t) = dist s t)
+    (hb : ∀ s t, Neck.metricDistance (P.S.metric 0) (b s) (b t) = dist s t)
     (ha0 : a 0 = P.basepoint) (hb0 : b 0 = P.basepoint)
     {theta : ℝ} (htheta : 0 < theta)
     (hangle : ∀ᶠ r : ℝ≥0 in atTop, theta ≤ comparisonAngle r r
-      (Metric.metricDistance (P.S.metric 0) (a r) (b r))) :
+      (Neck.metricDistance (P.S.metric 0) (a r) (b r))) :
     ∃ C : ShrinkingCylinderCover P, C.TrivialModel := by
   classical
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : ConnectedSpace P.M := hP.connected
   let g := P.S.metric 0
-  let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel P.M
+  let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M
   let _ : T3Space P.M := inferInstance
-  let _ : RiemannianBundle (fun z : P.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : P.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
+  let _ : RiemannianBundle (fun z : P.M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : P.M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro z v w; rfl⟩⟩
-  let _ : EMetricSpace P.M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M
+  let _ : EMetricSpace P.M := EMetricSpace.ofRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M
   let _ : CompleteSpace P.M := hP.complete 0 (by simp)
-  have hEnorm : IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g := fun z v =>
-    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := Topology.Manifold.ThreeSpaceModel) g z v
-  let _ : MetricSpace P.M := riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-  let _ : IsRiemannianManifold Topology.Manifold.ThreeSpaceModel P.M := ⟨fun z w => by
-    rw [edist_dist, riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel)]
+  have hEnorm : IsMetricNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g := fun z v =>
+    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g z v
+  let _ : MetricSpace P.M := riemMetricSpace (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M)
+  let _ : IsRiemannianManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M := ⟨fun z w => by
+    rw [edist_dist, riemMetric_dist_eq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)]
     exact ENNReal.ofReal_toReal
-      (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
-        (I := Topology.Manifold.ThreeSpaceModel) z w)⟩
-  have hdist (z w : P.M) : dist z w = Metric.metricDistance g z w := by
-    rw [riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel), Metric.metricDistance,
+      (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
+        (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) z w)⟩
+  have hdist (z w : P.M) : dist z w = Neck.metricDistance g z w := by
+    rw [riemMetric_dist_eq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel), Neck.metricDistance,
       riemannianEDistOf_eq_riemannianEDist g hEnorm]
   have ha' : Isometry a := Isometry.of_dist_eq fun s t => (hdist _ _).trans (ha s t)
   have hb' : Isometry b := Isometry.of_dist_eq fun s t => (hdist _ _).trans (hb s t)
-  have harad (r : ℝ≥0) : Metric.metricDistance g P.basepoint (a r) = r := by
+  have harad (r : ℝ≥0) : Neck.metricDistance g P.basepoint (a r) = r := by
     rw [← ha0, ha]
     change |(0 : ℝ) - r| = r
     simp
-  have hbrad (r : ℝ≥0) : Metric.metricDistance g P.basepoint (b r) = r := by
+  have hbrad (r : ℝ≥0) : Neck.metricDistance g P.basepoint (b r) = r := by
     rw [← hb0, hb]
     change |(0 : ℝ) - r| = r
     simp
@@ -374,18 +374,18 @@ theorem exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower
       (ancientKappa_three_dimensional_split_branch P hP (by simp [ThreeSpace])) with ⟨hbranch, _⟩
   rcases hbranch with hpositive | ⟨C, hmodel⟩
   · have hsec : HasPositiveSectionalCurvature g :=
-      (hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+      (Compactness.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
         g (by simp [ThreeSpace])).mpr (hpositive 0 le_rfl)
     obtain ⟨mark, centers, hnecks, hescape, hscaled⟩ :=
       ancient_kappa_three_exists_escaping_spatial_neck_centers_of_positive_sectional
-        P hP hnoncompact hsec P.basepoint spatialNeckControlEpsilon_pos
+        P hP hnoncompact hsec P.basepoint Neck.spatialNeckControlEpsilon_pos
     let W (i : ℕ) := Classical.choice (hnecks i)
     have hescape' : Tendsto (fun i => dist P.basepoint (centers i)) atTop atTop := by
-      simpa only [hdist, Metric.metricDistance, g] using hescape
+      simpa only [hdist, Neck.metricDistance, g] using hescape
     have hscaled' : Tendsto (fun i => Real.sqrt (metricScalarAt g (centers i)) *
         dist P.basepoint (centers i)) atTop atTop := by
-      simpa only [hdist, Metric.metricDistance, g, SolutionFamily.scalar] using hscaled
-    have hzero := tendsto_rays_comparisonAngle_zero_of_spatialNecks W hEnorm le_rfl hsec
+      simpa only [hdist, Neck.metricDistance, g, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using hscaled
+    have hzero := Neck.tendsto_rays_comparisonAngle_zero_of_spatialNecks W hEnorm le_rfl hsec
       P.basepoint hescape' hscaled' ha' hb' ha0 hb0
     have hradii : Tendsto (fun i => nndist P.basepoint (centers i)) atTop atTop :=
       NNReal.tendsto_coe_atTop.mp hescape'

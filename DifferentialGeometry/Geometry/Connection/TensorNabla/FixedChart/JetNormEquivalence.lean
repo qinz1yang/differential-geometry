@@ -10,8 +10,8 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle Set Filter
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection

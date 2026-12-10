@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 section ChartCalculus
 
@@ -62,4 +62,4 @@ def gluedForm (c : ι → M) (ρ : ι → M → ℝ) (G : ι → E → E →L[�
 
 end Gluing
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing

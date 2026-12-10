@@ -14,10 +14,10 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem discAngle_zero : discAngle 0 = 0 := by
-  simp [discAngle, halfArg]
+  simp [discAngle, DifferentialGeometry.Geometry.Euclidean.halfArg]
 
 namespace ConeShape
 
@@ -50,7 +50,7 @@ theorem discAngle_discOne_refl_one (z : ℂ) :
 theorem discAngle_discOne_refl_two {z : ℂ} (hz : z ∈ σ.domOne)
     (hφ : 2 * σ.θ₁ - Real.pi < discAngle (σ.discOne z)) :
     discAngle (σ.discOne (σ.refl 2 z)) = 2 * σ.θ₁ - discAngle (σ.discOne z) := by
-  have hm : discAngle (σ.discOne z) ∈ Set.Ioo (-Real.pi) Real.pi := halfArg_mem _ _ _
+  have hm : discAngle (σ.discOne z) ∈ Set.Ioo (-Real.pi) Real.pi := Analysis.Complex.halfArg_mem _ _ _
   have hθ := σ.θ₁_pos
   have hθ' := σ.θ₁_le
   have h0 : conj (σ.discOne z) ≠ 0 := by
@@ -69,12 +69,12 @@ theorem discAngle_discOne_refl_two {z : ℂ} (hz : z ∈ σ.domOne)
 theorem angleOneCone_refl_one (z : ℂ) :
     σ.angleOneCone (σ.refl 1 z) = 2 * Real.pi - σ.angleOneCone z := by
   rw [angleOneCone, angleOneCone, σ.bridgeOne_refl_one, σ.etaOne_refl_one, conj_re, conj_im,
-    negHalfArg_neg]
+    Analysis.Complex.negHalfArg_neg]
 
 theorem angleTwoCone_refl_two (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     σ.angleTwoCone (σ.refl 2 z) = -σ.angleTwoCone z := by
   rw [angleTwoCone, angleTwoCone, σ.bridgeTwo_refl_two hθ hz, σ.etaOne_refl_two hz, conj_re,
-    conj_im, halfArg_neg]
+    conj_im, Analysis.Complex.halfArg_neg]
 
 theorem angleCone_refl_one (p : ℕ) {a b φa φb : ℝ} (hφ : φa < φb) (z : ℂ)
     (hl : |discAngle (σ.discOne z)| ≤ φa) :
@@ -135,4 +135,4 @@ theorem apexBefore_refl_two {p : ℕ} (hp : σ.θ₁ * p = Real.pi) {z : ℂ} (h
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

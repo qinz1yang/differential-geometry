@@ -25,7 +25,6 @@ open Bundle CovariantDerivative Filter Set
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology InnerProductSpace BigOperators NNReal
 
@@ -137,7 +136,7 @@ private theorem positive_on_compact_slab_of_first_contact_impossible
 theorem lowerKyFanSum_first_contact_impossible
     [VectorBundle Real E (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     {T : Real} (hT : 0 < T) {s t : Real}
@@ -171,7 +170,7 @@ theorem lowerKyFanSum_first_contact_impossible
       deriv (fun q ↦ A q x) t =
         rawBundleEndomorphismConnLap (I := I) (G.metric t) cov
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V cov cov (fun y ↦ A t y) x (X t x) +
           reaction (A t x))
     (htheta_nonneg :
@@ -347,7 +346,7 @@ theorem lowerKyFanSum_first_contact_impossible
       deriv (fun q ↦ A q x) t -
             rawBundleEndomorphismConnLap (I := I) (G.metric t) cov
               (fun y ↦ A t y) x -
-            HomConnectionGen.homBundleCovariantDerivativeGen
+            HomBundle.General.homBundleCovariantDerivativeGen
               I M F V F V cov cov (fun y ↦ A t y) x (X t x) =
         reaction (A t x) := by
     rw [hevolution]
@@ -393,7 +392,7 @@ theorem lowerKyFanSum_first_contact_impossible
 private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
     [VectorBundle Real E (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -443,7 +442,7 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
       deriv (fun r ↦ A r y) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun z ↦ A q z) y +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun z ↦ A q z) y (X q y) +
           reaction q y (A q y)) :
     ∀ q ∈ Icc s t, ∀ y ∈ Kset,
@@ -561,7 +560,7 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
     simpa [mul_comm, mul_left_comm, mul_assoc] using hexp.const_mul epsilon
   have heOperator :
       parabolicOperatorWithDrift (I := I) G T X e q y = c * e q y := by
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt driftTerm gradientAt
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt Family.driftTerm Family.gradientAt
     rw [heDerivAt.hasDerivWithinAt.derivWithin huniq,
       laplacian_const (I := I) (G.connection q) (G.metric q)
         (epsilon * Real.exp (c * (q - s))) y,
@@ -597,7 +596,7 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
 theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution
     [VectorBundle Real E (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -647,7 +646,7 @@ theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution
       deriv (fun r ↦ A r y) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun z ↦ A q z) y +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun z ↦ A q z) y (X q y) +
           reaction q y (A q y)) :
     ∀ q ∈ Icc s t, ∀ y ∈ Kset,
@@ -678,7 +677,7 @@ theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution
 theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution_on_Ioo
     [VectorBundle Real E (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -728,7 +727,7 @@ theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution_on_Ioo
       deriv (fun r ↦ A r y) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun z ↦ A q z) y +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun z ↦ A q z) y (X q y) +
           reaction q y (A q y)) :
     ∀ q ∈ Icc s t, ∀ y ∈ Kset,
@@ -778,7 +777,7 @@ theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution_on_Ioo
 theorem lowerKyFanSum_dirichlet_barrier_pos_on_compact_set
     [VectorBundle Real E (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -827,7 +826,7 @@ theorem lowerKyFanSum_dirichlet_barrier_pos_on_compact_set
       deriv (fun r ↦ A r y) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun z ↦ A q z) y +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun z ↦ A q z) y (X q y) +
           reaction q y (A q y)) :
     ∀ q ∈ Icc s t, ∀ y ∈ Kset,
@@ -850,7 +849,7 @@ theorem lowerKyFanSum_dirichlet_barrier_pos_on_compact_set
 theorem lowerKyFanSum_pos_on_compact_set_of_dirichlet_solution
     [VectorBundle Real E (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -900,7 +899,7 @@ theorem lowerKyFanSum_pos_on_compact_set_of_dirichlet_solution
       deriv (fun r ↦ A r y) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun z ↦ A q z) y +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun z ↦ A q z) y (X q y) +
           reaction q y (A q y)) :
     ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
@@ -1379,7 +1378,6 @@ namespace PositiveSystem
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -1393,7 +1391,7 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
 theorem lowerKyFanSum_pos_on_annulus
     [VectorBundle Real EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -1430,7 +1428,7 @@ theorem lowerKyFanSum_pos_on_annulus
     (hgrad_ne : ∀ q ∈ Icc s t, ∀ x ∈ {x : M | r ≤ rho x ∧ rho x ≤ R},
       gradientFun (I := I) (G.metric q) rho x ≠ 0)
     (hheat : ContinuousOn (fun p : Real × M =>
-      heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+      Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
       (Icc s t ×ˢ {x : M | r ≤ rho x ∧ rho x ≤ R}))
     (hinner : ∀ y, rho y = r → 0 < (hAsymm t y).lowerKyFanSum k)
     (hGconn : ∀ q ∈ Ioc s t,
@@ -1442,7 +1440,7 @@ theorem lowerKyFanSum_pos_on_annulus
       deriv (fun a ↦ A a y) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun z ↦ A q z) y +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun z ↦ A q z) y (X q y) +
           reaction q y (A q y)) :
     ∀ y ∈ {y : M | r ≤ rho y ∧ rho y < R},
@@ -1517,7 +1515,7 @@ theorem lowerKyFanSum_pos_on_annulus
 theorem exists_lowerKyFanSum_positive_propagation_neighborhood
     [VectorBundle Real EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -1548,7 +1546,7 @@ theorem exists_lowerKyFanSum_positive_propagation_neighborhood
           (gradientFun (I := I) (G.metric p.1) rho p.2)) (Icc s t ×ˢ Omega))
     (hheat : ∀ (rho : M → Real), ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2) (Icc s t ×ˢ Omega))
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2) (Icc s t ×ˢ Omega))
     (hGconn : ∀ q ∈ Ioc s t,
       G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ Omega, DifferentiableAt Real (fun r ↦ A r y) q)
@@ -1556,7 +1554,7 @@ theorem exists_lowerKyFanSum_positive_propagation_neighborhood
       deriv (fun r ↦ A r y) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun z ↦ A q z) y +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun z ↦ A q z) y (X q y) +
           reaction q y (A q y)) :
     ∃ U : Set M, IsOpen U ∧ a ∈ U ∧ IsCompact (closure U) ∧ closure U ⊆ Omega ∧
@@ -1597,7 +1595,7 @@ theorem exists_lowerKyFanSum_positive_propagation_neighborhood
 theorem lowerKyFanSum_pos_on_preconnected_open_set
     [VectorBundle Real EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ y, FiniteDimensional Real (V y)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -1628,7 +1626,7 @@ theorem lowerKyFanSum_pos_on_preconnected_open_set
           (gradientFun (I := I) (G.metric p.1) rho p.2)) (Icc s t ×ˢ Omega))
     (hheat : ∀ (rho : M → Real), ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2) (Icc s t ×ˢ Omega))
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2) (Icc s t ×ˢ Omega))
     (hGconn : ∀ q ∈ Ioc s t,
       G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ Omega, DifferentiableAt Real (fun r ↦ A r y) q)
@@ -1636,7 +1634,7 @@ theorem lowerKyFanSum_pos_on_preconnected_open_set
       deriv (fun r ↦ A r y) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun z ↦ A q z) y +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun z ↦ A q z) y (X q y) +
           reaction q y (A q y))
     {x : M} (hx : x ∈ Omega) (hxpos : 0 < (hAsymm t x).lowerKyFanSum k) :
@@ -1653,7 +1651,7 @@ theorem lowerKyFanSum_pos_on_preconnected_open_set
 theorem lowerKyFanSum_pos_at_of_local_dirichlet_solution_exists
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -1690,7 +1688,7 @@ theorem lowerKyFanSum_pos_at_of_local_dirichlet_solution_exists
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) :
     0 < (hAsymm t y).lowerKyFanSum k := by
@@ -1738,7 +1736,7 @@ theorem lowerKyFanSum_pos_at_of_local_dirichlet_solution_exists
 theorem finrank_range_le_at_of_local_dirichlet_solution_exists
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -1774,7 +1772,7 @@ theorem finrank_range_le_at_of_local_dirichlet_solution_exists
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) :
     Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range := by
@@ -1802,7 +1800,7 @@ theorem finrank_range_le_of_local_dirichlet_solution_exists
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -1840,7 +1838,7 @@ theorem finrank_range_le_of_local_dirichlet_solution_exists
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z))
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -1887,7 +1885,7 @@ theorem finrank_range_le_of_local_dirichlet_solution_exists
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z) := by
     intro q hq z hz
@@ -1904,7 +1902,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_local_dirichlet
     [I.Boundaryless] [ConnectedSpace M] [Nonempty M]
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -1942,7 +1940,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_local_dirichlet
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) :
     (∀ t ∈ Ioc 0 T, ∀ x y,
@@ -1976,7 +1974,7 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
     [I.Boundaryless]
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -2010,7 +2008,7 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hheat : ∀ (rho : M → ℝ), ContMDiff I 𝓘(ℝ, ℝ) ∞ rho →
       ContinuousOn (fun p : ℝ × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ q ∈ Ioo 0 T,
       G.connection q = leviCivitaConnection (I := I) (G.metric q))
@@ -2020,7 +2018,7 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z))
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -2107,10 +2105,10 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
         simpa only [id_eq, mul_one] using
           ((((hasDerivAt_id q).sub_const s).const_mul (-(c + C))).exp.mul_const (b z))
       exact hd.congr_deriv (by dsimp only [f]; ring)
-    have hheatEq : heatOperatorWithDrift (I := I) G q (X q) (f q) z =
+    have hheatEq : Family.heatOperatorWithDrift (I := I) G q (X q) (f q) z =
         Real.exp (-(c + C) * (q - s)) *
-          heatOperatorWithDrift (I := I) G q (X q) b z :=
-      heatOperatorWithDrift_const_smul (I := I) G q (X q) _
+          Family.heatOperatorWithDrift (I := I) G q (X q) b z :=
+      Family.heatOperatorWithDrift_const_smul (I := I) G q (X q) _
         (fun w => hb.mdifferentiable (by simp) w)
         (gradientFun_mdiffAt (I := I) (G.metric q) hb z)
     unfold parabolicOperatorWithDrift
@@ -2157,7 +2155,7 @@ theorem lowerKyFanSum_pos_at_later_time_of_interior_evolution
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -2191,7 +2189,7 @@ theorem lowerKyFanSum_pos_at_later_time_of_interior_evolution
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hheat : ∀ (rho : M → ℝ), ContMDiff I 𝓘(ℝ, ℝ) ∞ rho →
       ContinuousOn (fun p : ℝ × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ q ∈ Ioo 0 T,
       G.connection q = leviCivitaConnection (I := I) (G.metric q))
@@ -2201,7 +2199,7 @@ theorem lowerKyFanSum_pos_at_later_time_of_interior_evolution
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z))
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -2240,7 +2238,7 @@ theorem finrank_range_le_at_later_time_of_interior_evolution
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -2274,7 +2272,7 @@ theorem finrank_range_le_at_later_time_of_interior_evolution
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hheat : ∀ (rho : M → ℝ), ContMDiff I 𝓘(ℝ, ℝ) ∞ rho →
       ContinuousOn (fun p : ℝ × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ q ∈ Ioo 0 T,
       G.connection q = leviCivitaConnection (I := I) (G.metric q))
@@ -2284,7 +2282,7 @@ theorem finrank_range_le_at_later_time_of_interior_evolution
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z))
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -2312,7 +2310,7 @@ theorem lowerKyFanSum_pos_at_later_time_of_metricFamilySmoothOn
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -2338,8 +2336,8 @@ theorem lowerKyFanSum_pos_at_later_time_of_metricFamilySmoothOn
         ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ Kset,
           LipschitzOnWith Klip (reaction q z)
             {B : V z →L[ℝ] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' EModel p.2 (X p.1 p.2) : TangentBundle I M))
@@ -2352,7 +2350,7 @@ theorem lowerKyFanSum_pos_at_later_time_of_metricFamilySmoothOn
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z))
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -2373,7 +2371,7 @@ theorem finrank_range_le_at_later_time_of_metricFamilySmoothOn
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -2399,8 +2397,8 @@ theorem finrank_range_le_at_later_time_of_metricFamilySmoothOn
         ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ Kset,
           LipschitzOnWith Klip (reaction q z)
             {B : V z →L[ℝ] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' EModel p.2 (X p.1 p.2) : TangentBundle I M))
@@ -2413,7 +2411,7 @@ theorem finrank_range_le_at_later_time_of_metricFamilySmoothOn
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z))
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -2434,7 +2432,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_metricFamilySmo
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -2460,8 +2458,8 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_metricFamilySmo
         ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ Kset,
           LipschitzOnWith Klip (reaction q z)
             {B : V z →L[ℝ] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' EModel p.2 (X p.1 p.2) : TangentBundle I M))
@@ -2474,7 +2472,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_metricFamilySmo
       deriv (fun r ↦ A r z) q =
         rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) :
     (∀ t ∈ Ioc 0 T, ∀ x y,

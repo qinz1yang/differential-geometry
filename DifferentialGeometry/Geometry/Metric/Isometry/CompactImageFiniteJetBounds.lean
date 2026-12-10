@@ -6,7 +6,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+namespace DifferentialGeometry.Geometry.Metric.Isometry
 
 open Filter _root_.Topology
 open scoped ContDiff
@@ -79,4 +79,4 @@ theorem exists_eventual_finite_isometry_jet_bound_of_compact_image
       exact ((hk ⟨i, by omega⟩ hi).2 z hz).trans
         ((hCD i hiN).2.trans (le_self_pow₀ hD1 (by omega)))
 
-end DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+end DifferentialGeometry.Geometry.Metric.Isometry

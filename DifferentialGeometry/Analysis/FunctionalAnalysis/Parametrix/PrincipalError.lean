@@ -5,20 +5,15 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGram
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Parametrix
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix
 
 open scoped ContDiff Manifold _root_.Topology BigOperators
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -99,7 +94,7 @@ theorem invGramOscBound
     (hcollar : Metric.cthickening r₀ ((extChartAt I α) '' K) ⊆
       (extChartAt I α).target)
     (hL : ∀ k : ι,
-      ∀ b ∈ chartBuffer (extChartAt I α) K r₀,
+      ∀ b ∈ DifferentialGeometry.Topology.Manifold.chartBuffer (extChartAt I α) K r₀,
         ∀ i j : Fin (Module.finrank ℝ E),
           ‖fderiv ℝ (chartInvGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α b)‖ ≤ L)
@@ -112,7 +107,7 @@ theorem invGramOscBound
           (extChartAt I α x)| ≤ L * fineOscRadius r₀ L K₂ := by
   have hRpos : 0 < fineOscRadius r₀ L K₂ :=
     fineOscRadius_pos hr₀ hL_nn hK₂_nn
-  have hLip := Geometry.Metric.Convergence.invGram_freeze_lip (I := I) (M := M) gSeq α
+  have hLip := DifferentialGeometry.Geometry.Metric.Coordinates.invGram_freeze_lip (I := I) (M := M) gSeq α
     (hR_nn := le_of_lt hRpos) (hR := fineOscRadius_le hr₀)
     hcollar hL k hx hy i j
   have hynorm : ‖y - extChartAt I α x‖ ≤ fineOscRadius r₀ L K₂ := by
@@ -137,7 +132,7 @@ theorem invGramOscQuarter
     (hcollar : Metric.cthickening r₀ ((extChartAt I α) '' K) ⊆
       (extChartAt I α).target)
     (hL : ∀ k : ι,
-      ∀ b ∈ chartBuffer (extChartAt I α) K r₀,
+      ∀ b ∈ DifferentialGeometry.Topology.Manifold.chartBuffer (extChartAt I α) K r₀,
         ∀ i j : Fin (Module.finrank ℝ E),
           ‖fderiv ℝ (chartInvGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α b)‖ ≤ L)
@@ -209,7 +204,7 @@ theorem invGram_principalOsc_le
     (hcollar : Metric.cthickening r₀ ((extChartAt I α) '' K) ⊆
       (extChartAt I α).target)
     (hL : ∀ k : ι,
-      ∀ b ∈ chartBuffer (extChartAt I α) K r₀,
+      ∀ b ∈ DifferentialGeometry.Topology.Manifold.chartBuffer (extChartAt I α) K r₀,
         ∀ i j : Fin (Module.finrank ℝ E),
           ‖fderiv ℝ (chartInvGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α b)‖ ≤ L)
@@ -240,7 +235,7 @@ theorem invGram_principalOsc_le_quarter
     (hcollar : Metric.cthickening r₀ ((extChartAt I α) '' K) ⊆
       (extChartAt I α).target)
     (hL : ∀ k : ι,
-      ∀ b ∈ chartBuffer (extChartAt I α) K r₀,
+      ∀ b ∈ DifferentialGeometry.Topology.Manifold.chartBuffer (extChartAt I α) K r₀,
         ∀ i j : Fin (Module.finrank ℝ E),
           ‖fderiv ℝ (chartInvGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α b)‖ ≤ L)
@@ -270,7 +265,6 @@ end PrincipalArray
 
 section PrincipalOperator
 
-open DifferentialGeometry.Analysis.Parametrix
 
 variable
     {Y U V J₂ : Type*}
@@ -292,4 +286,4 @@ theorem b2Error_quarter
 
 end PrincipalOperator
 
-end DifferentialGeometry.Analysis.Parametrix
+end DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix

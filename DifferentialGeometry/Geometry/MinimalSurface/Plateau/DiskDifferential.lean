@@ -11,8 +11,6 @@ public section
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry

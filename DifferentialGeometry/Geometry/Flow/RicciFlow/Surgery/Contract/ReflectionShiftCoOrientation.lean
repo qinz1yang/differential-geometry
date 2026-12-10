@@ -15,45 +15,44 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-theorem cylinderAxialReflectionShift_trans_apply (c d : ℝ) (y : Cylinder) :
-    (Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d) y =
-      cylinderAxialShift (d - c) y := by
-  rw [PartialDiffeomorph.trans_apply, Geometry.Neck.cylinderAxialReflectionShift_apply,
-    Geometry.Neck.cylinderAxialReflectionShift_apply]
+theorem cylinderAxialReflectionShift_trans_apply (c d : ℝ) (y : Neck.Cylinder) :
+    (Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d) y =
+      Perelman.CanonicalNeighborhood.cylinderAxialShift (d - c) y := by
+  rw [PartialDiffeomorph.trans_apply, Surgery.Contract.cylinderAxialReflectionShift_apply,
+    Surgery.Contract.cylinderAxialReflectionShift_apply]
   change (y.1, d - (c - y.2)) = (y.1, y.2 + (d - c))
   exact Prod.ext rfl (by ring)
 
-theorem cylinderAxialReflectionShift_trans_self_apply (c : ℝ) (y : Cylinder) :
-    (Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift c) y = y := by
+theorem cylinderAxialReflectionShift_trans_self_apply (c : ℝ) (y : Neck.Cylinder) :
+    (Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift c) y = y := by
   rw [cylinderAxialReflectionShift_trans_apply]
   change (y.1, y.2 + (c - c)) = (y.1, y.2)
   exact Prod.ext rfl (by ring)
 
-theorem cylinderAxialReflectionShift_trans_apply_fst (c d : ℝ) (y : Cylinder) :
-    ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d) y).1 = y.1 := by
+theorem cylinderAxialReflectionShift_trans_apply_fst (c d : ℝ) (y : Neck.Cylinder) :
+    ((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d) y).1 = y.1 := by
   rw [cylinderAxialReflectionShift_trans_apply]
   rfl
 
 theorem cylinderAxialReflectionShift_target (c : ℝ) :
-    (Geometry.Neck.cylinderAxialReflectionShift c).target = Set.univ := by
+    (Surgery.Contract.cylinderAxialReflectionShift c).target = Set.univ := by
   ext y
-  simp [Geometry.Neck.cylinderAxialReflectionShift, cylinderAxialShift, cylinderAxialReflection]
+  simp [Surgery.Contract.cylinderAxialReflectionShift, Perelman.CanonicalNeighborhood.cylinderAxialShift, Neck.cylinderAxialReflection]
 
 theorem cylinderAxialReflectionShift_trans_target (c d : ℝ) :
-    ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d)).target =
+    ((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d)).target =
       Set.univ := by
-  rw [show ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d)).target = (Geometry.Neck.cylinderAxialReflectionShift d).target ∩ (Geometry.Neck.cylinderAxialReflectionShift d).symm ⁻¹' (Geometry.Neck.cylinderAxialReflectionShift c).target from PartialEquiv.trans_target _ _,
+  rw [show ((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d)).target = (Surgery.Contract.cylinderAxialReflectionShift d).target ∩ (Surgery.Contract.cylinderAxialReflectionShift d).symm ⁻¹' (Surgery.Contract.cylinderAxialReflectionShift c).target from PartialEquiv.trans_target _ _,
     cylinderAxialReflectionShift_target,
     cylinderAxialReflectionShift_target]
   simp
 
-theorem CylinderFiberPreserving.symm_of_apply_fst {Θ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
-    (hfst : ∀ z : Cylinder, (Θ z).1 = z.1) (htgt : ∀ y : Cylinder, y ∈ Θ.target) :
-    CylinderFiberPreserving Θ.symm := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.CylinderFiberPreserving.symm_of_apply_fst {Θ : PartialDiffeomorph Neck.CylinderModel Neck.CylinderModel Neck.Cylinder Neck.Cylinder ∞}
+    (hfst : ∀ z : Neck.Cylinder, (Θ z).1 = z.1) (htgt : ∀ y : Neck.Cylinder, y ∈ Θ.target) :
+    Neck.CylinderFiberPreserving Θ.symm := by
   intro y a
   have h1 : (Θ.symm y).1 = y.1 := by
     have h := congrArg Prod.fst (Θ.right_inv' (htgt y))
@@ -64,24 +63,24 @@ theorem CylinderFiberPreserving.symm_of_apply_fst {Θ : PartialDiffeomorph Cylin
   rw [h2, h1]
 
 theorem cylinderAxialReflectionShift_trans_fiberPreserving (c d : ℝ) :
-    CylinderFiberPreserving
-      ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d)) :=
-  CylinderFiberPreserving.trans (Geometry.Neck.cylinderAxialReflectionShift_fiberPreserving c)
-    (Geometry.Neck.cylinderAxialReflectionShift_fiberPreserving d)
+    Neck.CylinderFiberPreserving
+      ((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d)) :=
+  Neck.CylinderFiberPreserving.trans (Surgery.Contract.cylinderAxialReflectionShift_fiberPreserving c)
+    (Surgery.Contract.cylinderAxialReflectionShift_fiberPreserving d)
 
 theorem cylinderAxialReflectionShift_trans_symm_fiberPreserving (c d : ℝ) :
-    CylinderFiberPreserving
-      ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d)).symm :=
-  CylinderFiberPreserving.symm_of_apply_fst
+    Neck.CylinderFiberPreserving
+      ((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d)).symm :=
+  Neck.CylinderFiberPreserving.symm_of_apply_fst
     (cylinderAxialReflectionShift_trans_apply_fst c d)
     (fun y => by rw [cylinderAxialReflectionShift_trans_target]; exact Set.mem_univ y)
 
-theorem cylinderAxialReflectionShift_trans_axial_fderiv (c d : ℝ) (y : Cylinder) :
+theorem cylinderAxialReflectionShift_trans_axial_fderiv (c d : ℝ) (y : Neck.Cylinder) :
     fderiv ℝ (fun a : ℝ =>
-        (((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d))
+        (((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d))
           (y.1, a)).2) y.2 1 = 1 := by
   have hfun : (fun a : ℝ =>
-        (((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d))
+        (((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d))
           (y.1, a)).2) = fun a : ℝ => a + (d - c) := by
     funext a
     rw [cylinderAxialReflectionShift_trans_apply]
@@ -90,18 +89,18 @@ theorem cylinderAxialReflectionShift_trans_axial_fderiv (c d : ℝ) (y : Cylinde
   simp
 
 theorem cylinderAxialReflectionShift_trans_coOriented (c d : ℝ) :
-    CylinderCoOriented
-      ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d)) :=
+    Neck.CylinderCoOriented
+      ((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d)) :=
   ⟨cylinderAxialReflectionShift_trans_fiberPreserving c d,
     cylinderAxialReflectionShift_trans_symm_fiberPreserving c d,
     fun y _ => by
       rw [cylinderAxialReflectionShift_trans_axial_fderiv c d y]
       norm_num⟩
 
-theorem CylinderCoOriented.trans_reflectionShift_trans {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
-    (hΨ : CylinderCoOriented Ψ) (c d : ℝ) :
-    CylinderCoOriented
-      (Ψ.trans ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d))) :=
+theorem _root_.DifferentialGeometry.Geometry.Neck.CylinderCoOriented.trans_reflectionShift_trans {Ψ : PartialDiffeomorph Neck.CylinderModel Neck.CylinderModel Neck.Cylinder Neck.Cylinder ∞}
+    (hΨ : Neck.CylinderCoOriented Ψ) (c d : ℝ) :
+    Neck.CylinderCoOriented
+      (Ψ.trans ((Surgery.Contract.cylinderAxialReflectionShift c).trans (Surgery.Contract.cylinderAxialReflectionShift d))) :=
   hΨ.trans (cylinderAxialReflectionShift_trans_coOriented c d)
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract

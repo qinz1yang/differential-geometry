@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
 open DifferentialGeometry.Topology.SphereSeparation
 
@@ -49,4 +49,4 @@ theorem exists_minimizing_segment_across_open_embedding_sides
     hstart hend hsmooth.continuousOn hγU ha hb
   exact ⟨t, ht, htS⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance

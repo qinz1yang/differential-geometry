@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Module
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.VectorBundle
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.VectorBundle
 
 private def trivialProductDiffeomorph {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {H : Type*} [TopologicalSpace H]
@@ -63,11 +63,11 @@ theorem exists_orientable_surface_line_rows (o : ManifoldOrientation (𝓡 2) B 
       ∀ z, ‖(Ψ z).2‖ = ‖z.2‖) ∧
       ∀ (b : B) (v w : TangentSpace (𝓡 2) b), k.sectionalCurvature b v w = 0) := by
   obtain ⟨s, Φ, hΦ, hnorm, hu⟩ :=
-    exists_line_trivialization_of_sphere_not_preconnected (IB := 𝓡 2) hF hS
+    DifferentialGeometry.Topology.VectorBundle.exists_line_trivialization_of_sphere_not_preconnected (IB := 𝓡 2) hF hS
   let Ψ := (trivialProductDiffeomorph (𝓡 2) B).trans Φ
   have hΨ (z : B × EuclideanSpace ℝ (Fin 1)) : ‖(Ψ z).2‖ = ‖z.2‖ :=
     hnorm ⟨z.1, z.2⟩
-  rcases Geometry.Collapse.finiteSurface_sphere_or_flat_torus o hn k hK with h | ⟨h, hflat⟩
+  rcases Collapse.FiniteSurface.finiteSurface_sphere_or_flat_torus o hn k hK with h | ⟨h, hflat⟩
   · obtain ⟨e⟩ := h
     left
     exact ⟨(e.symm.prodCongr (Diffeomorph.refl (𝓡 1) (EuclideanSpace ℝ (Fin 1)) ∞)).trans Ψ,
@@ -77,4 +77,4 @@ theorem exists_orientable_surface_line_rows (o : ManifoldOrientation (𝓡 2) B 
     exact ⟨⟨(e.symm.prodCongr (Diffeomorph.refl (𝓡 1)
       (EuclideanSpace ℝ (Fin 1)) ∞)).trans Ψ, fun z => hΨ (e.symm z.1, z.2)⟩, hflat⟩
 
-end DifferentialGeometry.Topology.VectorBundle
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.VectorBundle

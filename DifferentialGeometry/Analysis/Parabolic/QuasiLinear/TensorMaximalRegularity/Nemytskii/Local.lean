@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -14,7 +13,6 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {X Y : Type*}

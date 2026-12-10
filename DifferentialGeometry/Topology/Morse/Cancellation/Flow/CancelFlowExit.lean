@@ -11,9 +11,9 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -74,7 +74,7 @@ theorem f_le_lo₂_of_mem_pClosedAnnulus {x : M} (hx : x ∈ c.pClosedAnnulus) :
   rw [c.f_eq_of_mem_pBall' (c.pClosedAnnulus_subset_pBall' hx)]
   have h := (c.symm_mem_of_mem_pClosedAnnulus hx).2
   have h2 := c.ρB_sq_eq
-  have := pow_le_pow_left₀ (ModelField.morseNorm_nonneg _) h 2
+  have := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg _) h 2
   linarith
 
 theorem a'_lt_f_of_mem_pBall' {x : M} (hx : x ∈ c.pBall') : a' < f x := by
@@ -787,7 +787,7 @@ theorem local_pClosedAnnulus_sphere_out {z : M} (hz : z ∈ c.pClosedAnnulus) (h
   have hdot : dot y (k.pCancellationField y) < 0 := by
     rw [k.dot_pCancellationField hsq, k.pReversalWeight_eq_zero_of_norm_ζ (by rw [hχ]; exact hout),
       ψp_eq_zero c.ρA_pos.le c.ρA_lt_ρB hr.ge]
-    have hθ := ModelField.theta_pos c.e.hr₀ y
+    have hθ := Morse.Strip.Foundations.theta_pos c.e.hr₀ y
     have : 0 < morseNorm n y ^ 2 := by rw [hr]; exact pow_pos c.ρB_pos 2
     nlinarith [mul_pos hθ this]
   have hd := k.hasDerivAt_morseNormSq_cancellationFlow_p (x := z) (s := 0) (by rw [k.cancellationFlow_zero]; exact hp)
@@ -809,7 +809,7 @@ theorem local_pClosedAnnulus_sphere_out {z : M} (hz : z ∈ c.pClosedAnnulus) (h
     have hy'eq : c.e.χ.symm (k.cancellationFlow u z) = y' := by rw [← hy'u, c.chart_p_symm_eq' hy'.2]
     rw [hy'eq, k.cancellationFlow_zero, ← hydef, hr] at hlt
     have hlt' : morseNorm n y' < c.ρB :=
-      (pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg _) c.ρB_pos.le two_ne_zero).1 hlt
+      (pow_lt_pow_iff_left₀ (Morse.Strip.Foundations.morseNorm_nonneg _) c.ρB_pos.le two_ne_zero).1 hlt
     exact k.pClosedAnnulus_subset_crossingRegion ⟨y', ⟨hy'.1.le, hlt'.le⟩, hy'u⟩
 
 theorem c₁_sub_half_lt_lo₂ : c.c₁ - c.η / 2 < c.lo₂ := by unfold lo₂; linarith [c.η_pos]

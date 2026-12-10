@@ -15,7 +15,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -70,7 +70,7 @@ theorem leftCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       (D.leftCoord q hq ε) O := by
     have h1 : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ (fun z => d.χ.symm (D.π c₀ z)) O :=
       d.hχsymm.comp (D.contMDiff_π hf c₀).contMDiffOn (fun z hz => hz)
-    exact ((ModelField.posPartL d.hk).contMDiff.comp_contMDiffOn h1 :)
+    exact ((Morse.Strip.Foundations.posPartL d.hk).contMDiff.comp_contMDiffOn h1 :)
   refine ⟨O, hOopen, hSO, hsmooth, fun z hz => ⟨?_, fun w => ?_⟩⟩
   · have hfz := hlevel z hz
     have hunit := D.unit z (by rw [mem_preimage, hfz]; exact hcab)
@@ -84,24 +84,24 @@ theorem leftCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     have hŷpos : posPart d.hk ŷ = 0 := hŷ.1
     set lam : ℝ → ℝ := fun s => Real.sqrt (1 + s ^ 2 * ‖w‖ ^ 2 / (2 * ε)) with hlam
     have hlam_arg : ∀ s : ℝ, 0 < 1 + s ^ 2 * ‖w‖ ^ 2 / (2 * ε) := fun s => by positivity
-    set σ : ℝ → (Fin n → ℝ) := fun s => ModelField.recombineL d.hk (lam s • u, s • w) with hσ
+    set σ : ℝ → (Fin n → ℝ) := fun s => Morse.Strip.Foundations.recombineL d.hk (lam s • u, s • w) with hσ
     have hσrec : ∀ s, σ s = recombine d.hk (lam s • u) (s • w) := fun s =>
-      ModelField.recombineL_apply d.hk _ _
+      Morse.Strip.Foundations.recombineL_apply d.hk _ _
     have hσ0 : σ 0 = ŷ := by
       rw [hσrec]
       have hl0 : lam 0 = 1 := by simp [hlam]
       rw [hl0, one_smul, zero_smul, ← hŷpos, hu]
-      exact DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose d.hk ŷ
+      exact DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose d.hk ŷ
     have hσc : Continuous σ := by
       have hl : Continuous lam := by
         rw [hlam]; fun_prop
-      exact (ModelField.recombineL d.hk).continuous.comp ((hl.smul continuous_const).prodMk
+      exact (Morse.Strip.Foundations.recombineL d.hk).continuous.comp ((hl.smul continuous_const).prodMk
         (continuous_id.smul continuous_const))
     have hσd : DifferentiableAt ℝ σ 0 := by
       have hl : DifferentiableAt ℝ lam 0 :=
         (by fun_prop : DifferentiableAt ℝ (fun s : ℝ => 1 + s ^ 2 * ‖w‖ ^ 2 / (2 * ε)) 0).sqrt
           (hlam_arg 0).ne'
-      exact (ModelField.recombineL d.hk).differentiableAt.comp 0 ((hl.smul_const u).prodMk
+      exact (Morse.Strip.Foundations.recombineL d.hk).differentiableAt.comp 0 ((hl.smul_const u).prodMk
         (differentiableAt_id.smul_const w))
     have hŷR : morseNorm n ŷ < d.R := by
       refine lt_of_pow_lt_pow_left₀ 2 hRpos.le ?_
@@ -114,8 +114,8 @@ theorem leftCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     have hlevσ : ∀ s, morseNorm n (σ s) < d.R → f (d.χ (σ s)) = c₀ := by
       intro s hs
       rw [d.hnorm _ hs.le,
-        DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hσrec, Morse.CellAttachment.posPart_recombine,
-        Morse.CellAttachment.negPart_recombine, norm_smul, norm_smul, mul_pow, mul_pow, hu2]
+        DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hσrec, Morse.Attachment.ModelCell.posPart_recombine,
+        Morse.Attachment.ModelCell.negPart_recombine, norm_smul, norm_smul, mul_pow, mul_pow, hu2]
       have hl2 : ‖lam s‖ ^ 2 = 1 + s ^ 2 * ‖w‖ ^ 2 / (2 * ε) := by
         rw [Real.norm_eq_abs, sq_abs]
         exact Real.sq_sqrt (hlam_arg s).le
@@ -137,7 +137,7 @@ theorem leftCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       rw [h1]
       change posPart d.hk (d.χ.symm (D.flow (c - (f q - ε)) (D.flow (c₀ - c) (d.χ (σ s))))) = s • w
       rw [flow_flow, show c₀ - c + (c - (f q - ε)) = 0 by rw [hc₀]; ring, flow_zero,
-        d.χ.left_inv (d.hsrc _ hs.le), hσrec, Morse.CellAttachment.posPart_recombine]
+        d.χ.left_inv (d.hsrc _ hs.le), hσrec, Morse.Attachment.ModelCell.posPart_recombine]
     have hŷball : ŷ ∈ Metric.ball (0 : Fin n → ℝ) d.R' := d.mem_ball_of_le hŷR.le
     have hβd : MDifferentiableAt 𝓘(ℝ, ℝ) I β 0 := by
       have h1 : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin n → ℝ) σ 0 :=
@@ -225,7 +225,7 @@ theorem rightCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       (D.rightCoord p hp ε) (Φ ⁻¹' B) := by
     have h1 : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ ((D.chart p hp).χ.symm ∘ Φ) (Φ ⁻¹' B) :=
       (D.chart p hp).hχsymm.comp hΦs.contMDiffOn (fun z hz => hz)
-    exact (ModelField.negPartL (D.chart p hp).hk).contMDiff.comp_contMDiffOn h1
+    exact (Morse.Strip.Foundations.negPartL (D.chart p hp).hk).contMDiff.comp_contMDiffOn h1
   have hSO : D.rightSphere p hp ε c ⊆ Φ ⁻¹' B := by
     intro z hz
     obtain ⟨w₀, -, hlt, -, hΦz, -⟩ := hsph z hz
@@ -252,19 +252,19 @@ theorem rightCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     have := mul_nonneg hα0 (sq_nonneg s)
     linarith
   set σ : ℝ → (Fin n → ℝ) := fun s =>
-    ModelField.recombineL (D.chart p hp).hk (s • w, Real.sqrt (1 + α * s ^ 2) • v₀) with hσ
+    Morse.Strip.Foundations.recombineL (D.chart p hp).hk (s • w, Real.sqrt (1 + α * s ^ 2) • v₀) with hσ
   have hσ0 : σ 0 = w₀ := by
-    simp only [hσ, ModelField.recombineL_apply, zero_smul]
+    simp only [hσ, Morse.Strip.Foundations.recombineL_apply, zero_smul]
     norm_num
     rw [← hw₀.1]
-    exact DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose _ w₀
+    exact DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose _ w₀
   have hσd : ∀ s, DifferentiableAt ℝ σ s := by
     intro s
     have hq : DifferentiableAt ℝ (fun s : ℝ => 1 + α * s ^ 2) s := by fun_prop
     have hsq : DifferentiableAt ℝ (fun s : ℝ => Real.sqrt (1 + α * s ^ 2) • v₀) s :=
       (hq.sqrt (hpos s).ne').smul_const v₀
     have hl : DifferentiableAt ℝ (fun s : ℝ => s • w) s := by fun_prop
-    exact (ModelField.recombineL (D.chart p hp).hk).differentiableAt.comp s (hl.prodMk hsq)
+    exact (Morse.Strip.Foundations.recombineL (D.chart p hp).hk).differentiableAt.comp s (hl.prodMk hsq)
   have hev : ∀ᶠ s in 𝓝 (0:ℝ), morseNorm n (σ s) < D.rm p hp := by
     have hcont : Continuous (fun s => morseNorm n (σ s)) :=
       continuous_morseNorm.comp (continuous_iff_continuousAt.2 fun s => (hσd s).continuousAt)
@@ -272,9 +272,9 @@ theorem rightCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
   have hlevel : ∀ s, morseNorm n (σ s) < D.rm p hp →
       f ((D.chart p hp).χ (σ s)) = f p + ε := by
     intro s hs
-    rw [(D.chart p hp).hnorm _ (hs.le.trans hrmR), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
-    simp only [hσ, ModelField.recombineL_apply, Morse.CellAttachment.negPart_recombine,
-      Morse.CellAttachment.posPart_recombine, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
+    rw [(D.chart p hp).hnorm _ (hs.le.trans hrmR), DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split]
+    simp only [hσ, Morse.Strip.Foundations.recombineL_apply, Morse.Attachment.ModelCell.negPart_recombine,
+      Morse.Attachment.ModelCell.posPart_recombine, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
       Real.sq_sqrt (hpos s).le, hv₀n]
     linear_combination (1 / 2 * s ^ 2) * hα2
   set γ : ℝ → M := fun s => D.flow (f p + ε - c) ((D.chart p hp).χ (σ s)) with hγ
@@ -289,7 +289,7 @@ theorem rightCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     simp only [hγ]
     rw [flow_flow, show f p + ε - c + (c - (f p + ε)) = 0 by ring, flow_zero,
       (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc _ (hs.le.trans hrmR))]
-    simp only [hσ, ModelField.recombineL_apply, Morse.CellAttachment.negPart_recombine]
+    simp only [hσ, Morse.Strip.Foundations.recombineL_apply, Morse.Attachment.ModelCell.negPart_recombine]
   have hγd : MDifferentiableAt 𝓘(ℝ, ℝ) I γ 0 := by
     have hχd : MDifferentiableAt 𝓘(ℝ, Fin n → ℝ) I (D.chart p hp).χ (σ 0) := by
       rw [hσ0]

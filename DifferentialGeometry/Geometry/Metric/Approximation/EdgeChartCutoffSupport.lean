@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X : Type*} [MetricSpace X]
 
@@ -101,4 +101,4 @@ theorem tsupport_edge_chart_cutoff_subset {p : X} {Δ δ C : ℝ} {Λ : NNReal}
   change dist y.val p ≤ 15 * Δ
   linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

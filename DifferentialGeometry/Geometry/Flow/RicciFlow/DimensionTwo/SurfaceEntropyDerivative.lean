@@ -19,17 +19,16 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.DimensionTwo
 
 noncomputable section
 
 open _root_.Bundle Filter MeasureTheory
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -37,17 +36,17 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 local instance surfaceDerivativeMeasurable : MeasurableSpace M := borel M
 local instance surfaceDerivativeBorel : BorelSpace M := ⟨rfl⟩
 
 theorem surfaceArea_hasDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : Real} (ht : t ∈ D.regular) :
     HasDerivAt (fun s => surfaceArea (S.metric s))
       (-totalScalarCurvature (S.metric t)) t := by
-  have hv := compact_ricciFlow_volumeVariation_on_regular S hS
+  have hv := Evolution.compact_ricciFlow_volumeVariation_on_regular S hS
     (fun _ _ => (1 : Real)) contMDiffOn_const ht
   have hsource :
       (fun s : Real => ∫ _x : M, (1 : Real)
@@ -60,7 +59,7 @@ theorem surfaceArea_hasDerivAt
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) =
       -totalScalarCurvature (S.metric t) := by
     simp only [deriv_const, mul_one, zero_sub, integral_neg,
-      totalScalarCurvature, SolutionFamily.scalar, SolutionFamily.scalar]
+      totalScalarCurvature, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
   rw [hsource, hvalue] at hv
   exact hv
 
@@ -70,22 +69,22 @@ variable [I.Boundaryless]
 
 omit [CompactSpace M] in
 theorem surfaceScalar_hasDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2) {t : Real} (ht : t ∈ D.regular) (x : M) :
     HasDerivAt (fun s => S.scalar s x)
       (ΔG (I := I) (S.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x +
         (S.scalar t x) ^ 2) t := by
   have he : HasDerivAt (fun s => S.scalar s x)
-      (laplacianAt (I := I) (flowG S) t (S.scalar t) x +
+      (Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) t (S.scalar t) x +
         2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)) t :=
     ((scalar_curvature_evolution S hS) (⟨t, ht⟩ : D.RegularTime) x).hasDerivAt
       (D.regular_mem_nhds ht)
-  have hlap : laplacianAt (I := I) (flowG S) t (S.scalar t) x =
+  have hlap : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) t (S.scalar t) x =
       ΔG (I := I) (S.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
-    laplacianAt_eq_delta (I := I) (flowG S) t (scalarSmoothOfSolution S t) rfl x
+    laplacianAt_eq_delta (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG S) t (scalarSmoothOfSolution S t) rfl x
   have hricci : S.ricci t x = metricRicciAt (I := I) (S.metric t) x := by
-    simpa only [SolutionFamily.family, SolutionFamily.ricciAt] using
-      SolutionFamily.ricci_apply S t x
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply S t x
   have hreaction :
       2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) =
         (S.scalar t x) ^ 2 := by
@@ -95,13 +94,13 @@ theorem surfaceScalar_hasDerivAt
   exact he.congr_deriv (congrArg₂ (fun a b : Real => a + b) hlap hreaction)
 
 theorem totalScalarCurvature_hasDerivAt_zero
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2) {t : Real} (ht : t ∈ D.regular) :
     HasDerivAt (fun s => totalScalarCurvature (S.metric s)) 0 t := by
   have hjoint : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) 1
       (fun p : Real × M => S.scalar p.1 p.2) (D.regular ×ˢ Set.univ) :=
     (scalar_joint S hS).of_le (by decide)
-  have hv := compact_ricciFlow_volumeVariation_on_regular S hS S.scalar hjoint ht
+  have hv := Evolution.compact_ricciFlow_volumeVariation_on_regular S hS S.scalar hjoint ht
   let R : C^∞⟮I, M; Real⟯ := ⟨S.scalar t, scalarSmoothOfSolution S t⟩
   have hvalue :
       (∫ x, deriv (fun s : Real => S.scalar s x) t - S.scalar t x * S.scalar t x
@@ -124,7 +123,7 @@ theorem totalScalarCurvature_hasDerivAt_zero
   exact hv.congr_deriv hvalue
 
 private theorem surfaceDerivative_scalarLogIntegral_hasDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : Real} (ht : t ∈ D.regular) :
@@ -151,7 +150,7 @@ private theorem surfaceDerivative_scalarLogIntegral_hasDerivAt
       (fun p : Real × M => S.scalar p.1 p.2 * Real.log (S.scalar p.1 p.2))
       (D.regular ×ˢ Set.univ) :=
     ((scalar_joint S hS).mul hlogJoint).of_le (by decide)
-  have hv := compact_ricciFlow_volumeVariation_on_regular S hS
+  have hv := Evolution.compact_ricciFlow_volumeVariation_on_regular S hS
     (fun s x => S.scalar s x * Real.log (S.scalar s x)) hproductJoint ht
   have hpoint : ∀ x : M,
       deriv (fun s : Real => S.scalar s x * Real.log (S.scalar s x)) t -
@@ -289,7 +288,7 @@ section EntropyDerivative
 variable [I.Boundaryless] [Nonempty M]
 
 theorem surfaceEntropy_hasDerivAt_first
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : Real} (ht : t ∈ D.regular) :
@@ -333,4 +332,4 @@ end EntropyDerivative
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.DimensionTwo

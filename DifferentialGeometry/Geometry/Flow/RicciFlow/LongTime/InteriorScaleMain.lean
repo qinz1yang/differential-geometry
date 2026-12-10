@@ -13,7 +13,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff ENNReal
 
@@ -45,7 +45,7 @@ end Restrict
 
 namespace LateCutFamily
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem cutPieceMap_mem_connectedComponent (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
@@ -73,14 +73,14 @@ theorem not_sectionalBoundedBelowAt_normalized_of_interior
   apply hb
   rw [sectionalBoundedBelowAt_cutPieceMap_iff_of_mem_interior ((slices j).componentMetric C)
     (L.metric j C i) (L.induced j C i) hq]
-  exact (sectionalBoundedBelowAt_restrictOpen_iff (slices j).normalizedMetric _
+  exact (CurvatureRadius.sectionalBoundedBelowAt_restrictOpen_iff (slices j).normalizedMetric _
     (cutPieceMap (L.decomposition j C) i q) κ).mpr h
 
 end LateCutFamily
 
 theorem exists_interior_negative_of_finite_curvatureRadius {W : CompactCarrier.{u}}
     (h : SmoothRiemannianMetric W.model W.Carrier) (p : W.Carrier)
-    (hD : distanceToBoundary W h p = ⊤) (hR : curvatureRadius h p ≠ ⊤) :
+    (hD : distanceToBoundary W h p = ⊤) (hR : CurvatureRadius.curvatureRadius h p ≠ ⊤) :
     ∃ q ∈ W.model.interior W.Carrier, ¬ SectionalBoundedBelowAt h q 0 := by
   by_contra hno
   push Not at hno
@@ -90,7 +90,7 @@ theorem exists_interior_negative_of_finite_curvatureRadius {W : CompactCarrier.{
   · have : r = 0 := by exact_mod_cast hr
     simp [this]
   have hrpos : (0 : ℝ) < r := lt_of_le_of_ne r.2 (Ne.symm hr)
-  unfold curvatureRadius
+  unfold CurvatureRadius.curvatureRadius
   refine le_iSup_of_le (r : ℝ) (le_iSup_of_le hrpos (le_iSup_of_le ?_ ?_))
   · intro q hq
     have hqint : q ∈ W.model.interior W.Carrier :=
@@ -100,7 +100,7 @@ theorem exists_interior_negative_of_finite_curvatureRadius {W : CompactCarrier.{
 
 namespace LateCutFamily
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem interior_scale_core (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
@@ -109,23 +109,23 @@ theorem interior_scale_core (L : DifferentialGeometry.RicciFlow.LongTime.LateCut
       ∀ p : ((L.decomposition j C).component i).Carrier,
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p →
-        curvatureRadius (L.metric j C i) p ≤
+        CurvatureRadius.curvatureRadius (L.metric j C i) p ≤
             distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p - 1 ∧
-          curvatureRadius (L.metric j C i) p <
+          CurvatureRadius.curvatureRadius (L.metric j C i) p <
             distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ∧
           ∃ q ∈ ((L.decomposition j C).component i).model.interior
               ((L.decomposition j C).component i).Carrier,
             ¬ SectionalBoundedBelowAt (L.metric j C i) q 0 := by
   obtain ⟨N, hN⟩ := L.alternatives (1 / 10000) (by norm_num) (by
-    dsimp only [euclideanThreeUnitBallVolume]
+    dsimp only [CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume]
     nlinarith [Real.pi_gt_three])
   refine ⟨N, fun j hj C i hi p hD => ?_⟩
   obtain ⟨A⟩ := hN j hj C
-  have hfin : curvatureRadius (L.metric j C i) p ≠ ⊤ := L.finite_scales j C i hi p
+  have hfin : CurvatureRadius.curvatureRadius (L.metric j C i) p ≠ ⊤ := L.finite_scales j C i hi p
   have htop : distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p = ⊤ →
-      curvatureRadius (L.metric j C i) p ≤
+      CurvatureRadius.curvatureRadius (L.metric j C i) p ≤
           distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p - 1 ∧
-        curvatureRadius (L.metric j C i) p <
+        CurvatureRadius.curvatureRadius (L.metric j C i) p <
           distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ∧
         ∃ q ∈ ((L.decomposition j C).component i).model.interior
             ((L.decomposition j C).component i).Carrier,
@@ -157,18 +157,18 @@ theorem interior_scale_ambient (L : DifferentialGeometry.RicciFlow.LongTime.Late
       ∀ p : ((L.decomposition j C).component i).Carrier,
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p →
-        curvatureRadius (L.metric j C i) p ≤
+        CurvatureRadius.curvatureRadius (L.metric j C i) p ≤
             distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p - 1 ∧
-          curvatureRadius (L.metric j C i) p <
+          CurvatureRadius.curvatureRadius (L.metric j C i) p <
             distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ∧
-          curvatureRadius ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p) =
-            curvatureRadius (L.metric j C i) p ∧
-          ∀ r : ℝ, 0 < r → ENNReal.ofReal r ≤ curvatureRadius (L.metric j C i) p →
+          CurvatureRadius.curvatureRadius ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p) =
+            CurvatureRadius.curvatureRadius (L.metric j C i) p ∧
+          ∀ r : ℝ, 0 < r → ENNReal.ofReal r ≤ CurvatureRadius.curvatureRadius (L.metric j C i) p →
             cutPieceMap (L.decomposition j C) i '' riemannianBallOf (L.metric j C i) p r =
                 riemannianBallOf ((slices j).componentMetric C)
                   (cutPieceMap (L.decomposition j C) i p) r ∧
-              ballVolume (L.metric j C i) p r =
-                ballVolume ((slices j).componentMetric C)
+              DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j C i) p r =
+                DifferentialGeometry.Geometry.Measure.ballVolume ((slices j).componentMetric C)
                   (cutPieceMap (L.decomposition j C) i p) r ∧
               ∀ k : ℕ, ∀ q ∈ riemannianBallOf (L.metric j C i) p r,
                 curvatureDerivativeNorm (L.metric j C i) k q =
@@ -187,16 +187,16 @@ theorem normalized_interior_scale (L : DifferentialGeometry.RicciFlow.LongTime.L
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
       ∃ p' : (slices j).stage.Carrier,
-        (curvatureRadius (L.metric j c i) p ≠ ⊤ →
+        (CurvatureRadius.curvatureRadius (L.metric j c i) p ≠ ⊤ →
           ∃ z ∈ connectedComponent p',
             ¬ SectionalBoundedBelowAt (slices j).normalizedMetric z 0) ∧
         ∀ r : ℝ, 0 < r → r ≤ 9 →
-          (ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
+          (ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p →
             ∀ q ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               SectionalBoundedBelowAt (slices j).normalizedMetric q (-(r ^ 2)⁻¹)) ∧
           (∀ w : ℝ, 0 < w →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (slices j).normalizedMetric p' r) ∧
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p r →
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (slices j).normalizedMetric p' r) ∧
           (∀ k : ℕ, ∀ q ∈ riemannianBallOf (L.metric j c i) p r,
             ∃ q' ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               curvatureDerivativeNorm (L.metric j c i) k q =

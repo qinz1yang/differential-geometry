@@ -10,10 +10,10 @@ noncomputable section
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -39,17 +39,17 @@ theorem integral_mass_inner_eq_integral_chart_prod
     (F : Lp ℝ 2 (μ.prod (volume.restrict Ω)))
     (hF : ∀ᵐ t ∂μ, (fun x => F (t, x)) =ᵐ[volume.restrict Ω] (P t : EuStd → ℝ))
     (z : H1ComplDirichlet q)
-    (hv : ∀ᵐ t ∂μ, (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
+    (hv : ∀ᵐ t ∂μ, (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
       chartPullback I_hs α (fun x => η x * P t x)) :
     (∫ t, τ t * inner ℝ (H1ComplDirichletToLp q (v t))
       (H1ComplDirichletToLp q z) ∂μ) =
-      ∫ p, τ p.1 * η p.2 * MetricExtension.densityOnEuclid q α p.2 * F p *
+      ∫ p, τ p.1 * η p.2 * Elliptic.densityOnEuclid q α p.2 * F p *
         H1ComplDirichletToLp q z ((extChartAt I_hs α).symm
           ((toEuclidean (E := EuN)).symm p.2)) ∂μ.prod (volume.restrict Ω) := by
-  let c : EuStd → ℝ := fun x => MetricExtension.densityOnEuclid q α x * η x
+  let c : EuStd → ℝ := fun x => Elliptic.densityOnEuclid q α x * η x
   have hcs : tsupport c ⊆ Ω := tsupport_mul_subset_right.trans hηs
   have hc : ContDiff ℝ (⊤ : ℕ∞) c :=
-    (((MetricExtension.densityOnEuclid_contDiffOn q α).mono
+    (((Elliptic.densityOnEuclid_contDiffOn q α).mono
       (subset_closure.trans (hΩs.trans (image_mono interior_subset)))).mul
         hη.contDiffOn).contDiff_of_tsupport_subset hΩ hcs
   have hcm : MemLp c ∞ (volume.restrict Ω) :=
@@ -83,4 +83,4 @@ theorem integral_mass_inner_eq_integral_chart_prod
       dsimp only [ψ, c]
       ring
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

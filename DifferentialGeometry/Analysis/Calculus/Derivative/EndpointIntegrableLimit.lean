@@ -15,7 +15,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Analysis
 
 open Filter Set MeasureTheory
-open scoped Topology
+open scoped _root_.Topology
 
 theorem exists_tendstoUniformlyOn_left_endpoint_of_integrable_deriv_bound
     {X F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -34,7 +34,7 @@ theorem exists_tendstoUniformlyOn_left_endpoint_of_integrable_deriv_bound
     have hc := (intervalIntegral.continuousOn_primitive_interval' hint ha) a ha
     have hl := hc.mono (fun t ht => hmem t ht)
     simpa only [intervalIntegral.integral_same] using hl.tendsto
-  apply exists_tendstoUniformlyOn_left_endpoint_of_time_modulus hab f m hm
+  apply DifferentialGeometry.Topology.exists_tendstoUniformlyOn_left_endpoint_of_time_modulus hab f m hm
   have hordered : ∀ s ∈ Ioo a b, ∀ t ∈ Ioo a b, s ≤ t → ∀ x ∈ U,
       dist (f t x) (f s x) ≤ |m t - m s| := by
     intro s hs t ht hst x hx
@@ -74,7 +74,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Analysis
 
 open Set Filter
-open scoped Topology
+open scoped _root_.Topology
 
 theorem exists_tendsto_nhdsLT_of_bounded_deriv
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -148,7 +148,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Analysis
 
 open Filter Set
-open scoped Topology
+open scoped _root_.Topology
 
 variable {X F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 

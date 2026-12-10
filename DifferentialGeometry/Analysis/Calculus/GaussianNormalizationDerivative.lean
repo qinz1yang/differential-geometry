@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Ring
 
 public section
 
-namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem hasDerivAt_gaussian_normalization (n : ℝ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt
@@ -20,4 +20,4 @@ theorem hasDerivAt_gaussian_normalization (n : ℝ) {t : ℝ} (ht : 0 < t) :
   simp only [div_eq_mul_inv, mul_inv_rev]
   ring
 
-end DifferentialGeometry.Analysis.Parabolic.Euclidean
+end DifferentialGeometry.Analysis.Calculus

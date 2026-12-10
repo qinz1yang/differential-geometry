@@ -8,11 +8,10 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -20,11 +19,11 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -160,7 +159,7 @@ private lemma toSection_eq_zero_of_tensorTrivProj_eq_zero
   set e := trivializationAt (TensorRSModel r s ℝ E)
     (fun y : M => TensorRSSpace r s I y) α with he_def
   have hx_base : x ∈ e.baseSet := by
-    rw [he_def, tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s]
+    rw [he_def, DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s]
     exact hx
   have hproj : e.continuousLinearMapAt ℝ x (S.toSection x) = 0 := by
     rw [← hzero]; rfl
@@ -218,7 +217,7 @@ theorem eq_zero_of_wtwokTwoNorm_zero
         (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x •
           tensorTrivProj (I := I) (M := M) g r s T α x := by
     rw [tensorChartPushed_def (I := I) (M := M) g r s T α y]
-    rw [tensorChartPushedRawModel_apply_of_mem (I := I) (M := M) g r s T α hy_mem]
+    rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartPushedRawModel_apply_of_mem (I := I) (M := M) g r s T α hy_mem]
     rw [hround]
   have hweighted_zero :
       (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x •

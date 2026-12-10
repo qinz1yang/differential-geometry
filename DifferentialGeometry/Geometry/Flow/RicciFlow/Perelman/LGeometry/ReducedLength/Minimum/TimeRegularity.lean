@@ -16,10 +16,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Function _root_.Manifold MeasureTheory Set
 open scoped ContDiff ENNReal _root_.Manifold NNReal _root_.Topology
 
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -30,20 +28,20 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-def redMinVal (S : SolutionFamily (I := I) (M := M))
+def redMinVal (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : Real) (x : M) (tau : Real) : Real :=
   sInf (range fun y : M ↦ redLength S T x y tau)
 
-def redMinAct (S : SolutionFamily (I := I) (M := M))
+def redMinAct (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : Real) (x : M) (b : Real) : Real :=
   2 * b * redMinVal S T x (b ^ 2)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem redMinVal_eq
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
     (tau : Real)
     (hmin : ∀ z : M, redLength S T x y tau ≤ redLength S T x z tau) :
     redMinVal S T x tau = redLength S T x y tau := by
@@ -58,10 +56,10 @@ theorem redMinVal_eq
     · rintro _ ⟨z, rfl⟩
       exact hmin z
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_redMin_vec [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (tau : Real) (htau : 0 < tau)
@@ -87,7 +85,7 @@ theorem exists_redMin_vec [ConnectedSpace M]
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
     have hxy : Manifold.riemannianEDist I x y < (⊤ : ENNReal) :=
       lt_of_le_of_ne le_top
-        (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+        (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
           (I := I) x y)
     obtain ⟨path, hpath, _hlen⟩ :=
       Manifold.exists_path_isContMDiffWithSittingInstants_of_riemannianEDist_lt
@@ -105,12 +103,12 @@ theorem exists_redMin_vec [ConnectedSpace M]
       x y alpha0 halpha0 halpha00 halpha0b
   exact ⟨y, Z, hZmin, hZend, redMinVal_eq S T x y tau hy, hy⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
 theorem redMinAct_eq
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
     (b : Real) (hb : 0 < b) (Z : TangentSpace I x)
     (hZmin : (Z, b ^ 2) ∈ lMinDomain S D T x)
     (hZend : lExp S D T x Z (b ^ 2) = y)
@@ -134,10 +132,10 @@ theorem redMinAct_eq
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_contMDiff_curve_of_connected [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
     {b : Real} (hb : 0 < b) :
     ∃ γ : Real → M, ContMDiff 𝓘(Real, Real) I 1 γ ∧ γ 0 = x ∧ γ b = y := by
   let g := S.metric T
@@ -147,7 +145,7 @@ private theorem exists_contMDiff_curve_of_connected [ConnectedSpace M]
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
   have hxy : Manifold.riemannianEDist I x y < (⊤ : ENNReal) :=
     lt_of_le_of_ne le_top
-      (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+      (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
         (I := I) x y)
   obtain ⟨path, hpath, _hlen⟩ :=
     Manifold.exists_path_isContMDiffWithSittingInstants_of_riemannianEDist_lt
@@ -170,7 +168,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem scalar_abs_rm
-    (S : SolutionFamily (I := I) (M := M)) (K T sigma : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (K T sigma : Real)
     (hsigma : 0 ≤ sigma)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
       normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
@@ -188,14 +186,14 @@ private theorem scalar_abs_rm
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hRm _ ht y)) (sq_nonneg _))
   rw [show Module.finrank Real (TangentSpace I y) =
     Module.finrank Real E from rfl] at hout
-  simpa only [SolutionFamily.scalar, SolutionFamily.rm04,
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
     metricRm04_apply] using hout
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedLag_ge_rm
-    (S : SolutionFamily (I := I) (M := M)) (K T sigma : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (K T sigma : Real)
     (hsigma : 0 ≤ sigma)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
       normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
@@ -223,14 +221,14 @@ private theorem lRegularizedLag_ge_rm
   have hspeed := lRegularizedSpeedSq_nonneg (I := I) S T alpha s
   dsimp only [lRegularizedLagrangian]
   change 0 ≤ (S.metric (T - s ^ 2)).inner (alpha s)
-    (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) at hspeed
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) at hspeed
   linarith
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedLag_const_le
-    (S : SolutionFamily (I := I) (M := M)) (K T sigma : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (K T sigma : Real)
     (hsigma : 0 ≤ sigma)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
       normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
@@ -254,8 +252,8 @@ private theorem lRegularizedLag_const_le
         (mul_le_mul_of_nonneg_left hs2 (by norm_num)) hF
     exact hmul.trans (by simpa only [redPotBound, F] using hsq)
   dsimp only [lRegularizedLagrangian, redPotBound]
-  have hvel : lVelocity (I := I) (fun _ : Real ↦ y) s = 0 := by
-    simp only [lVelocity, mfderiv_const]
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun _ : Real ↦ y) s = 0 := by
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   rw [hvel]
   simp only [map_zero, mul_zero, zero_add]
@@ -265,7 +263,7 @@ omit [NeZero (Module.finrank Real E)]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedAct_const_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma b c : Real) (hsigma : 0 ≤ sigma)
     (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ Real.sqrt sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -299,7 +297,7 @@ omit [NeZero (Module.finrank Real E)]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedAct_tail_ge
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma b c : Real) (hsigma : 0 ≤ sigma)
     (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ Real.sqrt sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -329,7 +327,7 @@ private theorem lRegularizedAct_tail_ge
     mul_comm] using hmono
 
 private theorem redMinAct_eq_sInf_action [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hsigma : 0 < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -456,7 +454,7 @@ private theorem redMinAct_eq_sInf_action [ConnectedSpace M]
 omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
 private theorem redMinAct_le_lCost
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real)
     (hsigma : 0 < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -526,10 +524,10 @@ private theorem redMinAct_le_lCost
       rw [Real.sqrt_sq hb.le]
       field_simp [hb.ne']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem redMinAct_ord [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hsigma : 0 < sigma)
@@ -636,7 +634,7 @@ private theorem redMinAct_ord [ConnectedSpace M]
     C L x A P (Real.sqrt sigma) hne hA hext hres ha hab.le hb
 
 theorem redMinAct_lip [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hsigma : 0 < sigma)
@@ -664,7 +662,7 @@ theorem redMinAct_lip [ConnectedSpace M]
       abs_of_nonpos (sub_nonpos.mpr hab.le), neg_sub] using hord
 
 theorem redMinVal_cont [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hsigma : 0 < sigma)

@@ -8,10 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 open Bundle Manifold Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -33,11 +32,11 @@ theorem riemannianVolumeMeasure_le_on
     riemannianVolumeMeasure (I := I) (M := M) h U ≤
       ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         riemannianVolumeMeasure (I := I) (M := M) g U := by
-  have h := DifferentialGeometry.Integral.Measure.volumeMeasure_restrict_le
+  have h := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.volumeMeasure_restrict_le
     (I := I) (M := M) g h hQ hU hcomp
   have h' := Measure.le_iff.mp h U hU
   simpa only [Measure.restrict_apply hU, smul_apply, smul_eq_mul, inter_self] using h'
 
-end DifferentialGeometry.Geometry.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end

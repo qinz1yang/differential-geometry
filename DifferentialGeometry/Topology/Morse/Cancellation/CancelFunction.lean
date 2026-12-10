@@ -37,33 +37,33 @@ theorem convex_lt_upper {a x y m : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hx : a 
     (fun h => by linarith [hx h]) (fun h => by linarith [hy h])
   linarith
 
-namespace CancelInterp
+namespace Morse.Cancellation
 
-def lam (h t : ℝ) : ℝ := CancelModel.cut (h / 2) h t
+def lam (h t : ℝ) : ℝ := Setup.cut (h / 2) h t
 
 variable {h : ℝ}
 
-theorem contDiff_lam (h : ℝ) : ContDiff ℝ ∞ (lam h) := CancelModel.contDiff_cut _ _
+theorem contDiff_lam (h : ℝ) : ContDiff ℝ ∞ (lam h) := Setup.contDiff_cut _ _
 
-theorem lam_nonneg (h t : ℝ) : 0 ≤ lam h t := CancelModel.cut_nonneg _ _ _
+theorem lam_nonneg (h t : ℝ) : 0 ≤ lam h t := Setup.cut_nonneg _ _ _
 
-theorem lam_le_one (h t : ℝ) : lam h t ≤ 1 := CancelModel.cut_le_one _ _ _
+theorem lam_le_one (h t : ℝ) : lam h t ≤ 1 := Setup.cut_le_one _ _ _
 
 theorem lam_eq_one (hh : 0 < h) {t : ℝ} (ht : t ≤ h / 2) : lam h t = 1 :=
-  CancelModel.cut_eq_one (by linarith) ht
+  Setup.cut_eq_one (by linarith) ht
 
 theorem lam_eq_zero (hh : 0 < h) {t : ℝ} (ht : h ≤ t) : lam h t = 0 :=
-  CancelModel.cut_eq_zero (by linarith) ht
+  Setup.cut_eq_zero (by linarith) ht
 
 theorem lam_pos (hh : 0 < h) {t : ℝ} (ht : t < h) : 0 < lam h t :=
-  CancelModel.cut_pos_of_lt (by linarith) ht
+  Setup.cut_pos_of_lt (by linarith) ht
 
 theorem lam_lt_one (hh : 0 < h) {t : ℝ} (ht : h / 2 < t) : lam h t < 1 := by
   refine lt_of_le_of_ne (lam_le_one h t) fun heq => ?_
-  have := (CancelModel.cut_eq_one_iff (lo := h / 2) (hi := h) (t := t) (by linarith)).1 heq
+  have := (Setup.cut_eq_one_iff (lo := h / 2) (hi := h) (t := t) (by linarith)).1 heq
   linarith
 
-theorem lam_antitone (hh : 0 < h) : Antitone (lam h) := CancelModel.cut_antitone (by linarith)
+theorem lam_antitone (hh : 0 < h) : Antitone (lam h) := Setup.cut_antitone (by linarith)
 
 theorem hasDerivAt_lam (h t : ℝ) : HasDerivAt (lam h) (deriv (lam h) t) t :=
   ((contDiff_lam h).differentiable (by simp) t).hasDerivAt
@@ -212,7 +212,7 @@ theorem contDiffAt_interpolation_pair (L h : ℝ) {p : ℝ × ℝ} (hp : p.1 + p
   exact ((hl _ h2).mul h2).add ((contDiffAt_const.sub (hl _ h2)).mul
     (((hl _ h1).mul (contDiffAt_const.sub h1)).add ((contDiffAt_const.sub (hl _ h1)).mul hbr)))
 
-end CancelInterp
+end Morse.Cancellation
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H}
@@ -596,11 +596,11 @@ theorem eventually_τ_cancellationFlow {x : M} (hx : f x ∈ Ioo a' b') :
 open scoped Classical in
 def g (x : M) : ℝ :=
   if f x ∈ Ioo a' b' then
-    a' + CancelInterp.interpolation (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x)
+    a' + Morse.Cancellation.interpolation (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x)
   else f x
 
 theorem g_of_mem {x : M} (hx : f x ∈ Ioo a' b') :
-    k.g hk x = a' + CancelInterp.interpolation (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x) := by
+    k.g hk x = a' + Morse.Cancellation.interpolation (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x) := by
   unfold g; rw [ite_eq_left hx]
 
 theorem g_of_notMem {x : M} (hx : f x ∉ Ioo a' b') : k.g hk x = f x := by
@@ -609,7 +609,7 @@ theorem g_of_notMem {x : M} (hx : f x ∉ Ioo a' b') : k.g hk x = f x := by
 theorem g_eq_f_of_le {x : M} (hx : f x ≤ a' + c.η₀ / 2) : k.g hk x = f x := by
   by_cases h : f x ∈ Ioo a' b'
   · rw [k.g_of_mem hk h, k.τ₀_collar hk h.1.le (by linarith [c.η₀_pos]),
-      CancelInterp.interpolation_of_le_half c.η₀_pos (by linarith)]
+      Morse.Cancellation.interpolation_of_le_half c.η₀_pos (by linarith)]
     ring
   · exact k.g_of_notMem hk h
 
@@ -618,16 +618,16 @@ theorem g_eq_f_of_ge {x : M} (hx : b' - c.η₀ / 2 ≤ f x) : k.g hk x = f x :=
   · have hτ₀ : c.η₀ ≤ k.τ₀ hk x :=
       k.η₀_le_τ₀_of_le hk (Ioo_subset_Icc_self h) (by linarith [c.two_η₀_lt, c.η₀_pos])
     rw [k.g_of_mem hk h, k.τ₁_collar hk (by linarith [c.η₀_pos]) h.2.le,
-      CancelInterp.interpolation_of_le_half_left c.η₀_pos (by linarith) hτ₀]
+      Morse.Cancellation.interpolation_of_le_half_left c.η₀_pos (by linarith) hτ₀]
     ring
   · exact k.g_of_notMem hk h
 
 theorem g_mem_Ioo {x : M} (hx : f x ∈ Ioo a' b') : k.g hk x ∈ Ioo a' b' := by
   have hx' := Ioo_subset_Icc_self hx
   rw [k.g_of_mem hk hx]
-  have h1 := CancelInterp.interpolation_pos c.η₀_pos c.two_η₀_lt (k.τ₁_pos hk hx' hx.2)
+  have h1 := Morse.Cancellation.interpolation_pos c.η₀_pos c.two_η₀_lt (k.τ₁_pos hk hx' hx.2)
     (k.τ₀_pos hk hx' hx.1)
-  have h2 := CancelInterp.interpolation_lt c.η₀_pos c.two_η₀_lt (k.τ₁_pos hk hx' hx.2)
+  have h2 := Morse.Cancellation.interpolation_lt c.η₀_pos c.two_η₀_lt (k.τ₁_pos hk hx' hx.2)
     (k.τ₀_pos hk hx' hx.1)
   constructor <;> linarith
 
@@ -651,7 +651,7 @@ theorem contMDiff_g : ContMDiff I 𝓘(ℝ, ℝ) ∞ (k.g hk) := by
   · have hx : f x ∈ Ioo a' b' := ⟨hgt, hlt'⟩
     have hx' := Ioo_subset_Icc_self hx
     have hev : k.g hk =ᶠ[𝓝 x]
-        fun y => a' + CancelInterp.interpolation (b' - a') c.η₀ (k.τ₁ hk y) (k.τ₀ hk y) := by
+        fun y => a' + Morse.Cancellation.interpolation (b' - a') c.η₀ (k.τ₁ hk y) (k.τ₀ hk y) := by
       filter_upwards [c.hfs.continuous.continuousAt.eventually_mem (isOpen_Ioo.mem_nhds hx)]
         with y hy
       exact k.g_of_mem hk hy
@@ -662,10 +662,10 @@ theorem contMDiff_g : ContMDiff I 𝓘(ℝ, ℝ) ∞ (k.g hk) := by
     have hpair : ContMDiffAt I 𝓘(ℝ, ℝ × ℝ) ∞ (fun y => (k.τ₁ hk y, k.τ₀ hk y)) x :=
       (k.contMDiffAt_τ₁ hk hx).prodMk_space (k.contMDiffAt_τ₀ hk hx)
     have hS := ContDiffAt.comp_contMDiffAt (I := I) (f := fun y => (k.τ₁ hk y, k.τ₀ hk y))
-      (x := x) (CancelInterp.contDiffAt_interpolation_pair (b' - a') c.η₀
+      (x := x) (Morse.Cancellation.contDiffAt_interpolation_pair (b' - a') c.η₀
         (p := (k.τ₁ hk x, k.τ₀ hk x)) hne) hpair
     have hS' : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
-        (fun y => a' + CancelInterp.interpolation (b' - a') c.η₀ (k.τ₁ hk y) (k.τ₀ hk y)) x :=
+        (fun y => a' + Morse.Cancellation.interpolation (b' - a') c.η₀ (k.τ₁ hk y) (k.τ₀ hk y)) x :=
       contMDiffAt_const.add hS
     exact hS'.congr_of_eventuallyEq hev
   · have hev : k.g hk =ᶠ[𝓝 x] f := by
@@ -681,15 +681,15 @@ theorem contMDiff_g : ContMDiff I 𝓘(ℝ, ℝ) ∞ (k.g hk) := by
 
 theorem hasDerivAt_g_cancellationFlow {x : M} (hx : f x ∈ Ioo a' b') :
     HasDerivAt (fun r => k.g hk (k.cancellationFlow r x))
-      (CancelInterp.interpolationLineDeriv (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x)) 0 := by
-  have h := (CancelInterp.hasDerivAt_interpolation_line (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x)).const_add a'
+      (Morse.Cancellation.interpolationLineDeriv (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x)) 0 := by
+  have h := (Morse.Cancellation.hasDerivAt_interpolation_line (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x)).const_add a'
   refine h.congr_of_eventuallyEq ?_
   filter_upwards [k.eventually_τ_cancellationFlow hk hx] with r hr
   rw [k.g_of_mem hk hr.1, hr.2.1, hr.2.2]
 
 theorem interpolationLineDeriv_g_neg {x : M} (hx : f x ∈ Ioo a' b') :
-    CancelInterp.interpolationLineDeriv (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x) < 0 :=
-  CancelInterp.interpolationLineDeriv_neg c.η₀_pos c.two_η₀_lt (k.τ₁_pos hk (Ioo_subset_Icc_self hx) hx.2)
+    Morse.Cancellation.interpolationLineDeriv (b' - a') c.η₀ (k.τ₁ hk x) (k.τ₀ hk x) < 0 :=
+  Morse.Cancellation.interpolationLineDeriv_neg c.η₀_pos c.two_η₀_lt (k.τ₁_pos hk (Ioo_subset_Icc_self hx) hx.2)
     (k.τ₀_pos hk (Ioo_subset_Icc_self hx) hx.1) (k.η₀_le_τ₁_or_τ₀ hk (Ioo_subset_Icc_self hx))
 
 theorem not_isCriticalPointAt_g {x : M} (hx : k.g hk x ∈ Ioo a' b') : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I (k.g hk) x := by
@@ -726,7 +726,7 @@ theorem morseStrip_g : MorseStrip I (k.g hk) a' b' := by
       · filter_upwards [continuousAt_const.eventually_lt c.hfs.continuous.continuousAt
           (show b' - c.η₀ / 2 < f x by linarith [c.η₀_pos])] with y hy
         exact k.g_eq_f_of_ge hk hy.le
-    rw [MonotoneShift.isCriticalPointAt_congr_nhds hev]
+    rw [Morse.Rearrangement.isCriticalPointAt_congr_nhds hev]
     exact c.hf.regular x hfx
   · intro x hx hc
     exact absurd hc (k.not_isCriticalPointAt_g hk hx)

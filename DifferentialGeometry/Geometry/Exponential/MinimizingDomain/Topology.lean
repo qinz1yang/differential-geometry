@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.MinimizingDomain
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -38,7 +38,7 @@ theorem isClosed_preimage_minimizingDomain
     (g : SmoothRiemannianMetric I M) (p : M) :
     IsClosed (Subtype.val ⁻¹' minimizingDomain (I := I) g p :
       Set (show Set E from expDomain (I := I) g p)) := by
-  let : T2Space M := gauss_t2Space_base I
+  let : T2Space M := GaussLemma.gauss_t2Space_base I
   have hleft : Continuous (fun v : E => ENNReal.ofReal
       (Real.sqrt (g.inner p (show TangentSpace I p from v)
         (show TangentSpace I p from v)))) := by
@@ -47,7 +47,7 @@ theorem isClosed_preimage_minimizingDomain
     with_unfolding_all exact continuous_gInner_self (I := I) g p
   have hexp : Continuous (fun v : (show Set E from expDomain (I := I) g p) =>
       expMap (I := I) g p (show TangentSpace I p from (v : E))) :=
-    (contMDiffOn_expMap (I := I) g p).continuousOn.domRestrict
+    (Smoothness.contMDiffOn_expMap (I := I) g p).continuousOn.domRestrict
   have hdist : Continuous (fun q : M => riemannianEDist I p q) :=
     (continuous_riemannianEDist_to (I := I) p).congr
       (fun _ => Manifold.riemannianEDist_comm)
@@ -76,7 +76,7 @@ theorem isSigmaCompact_minimizingDomain
     (g : SmoothRiemannianMetric I M) (p : M) :
     IsSigmaCompact (minimizingDomain (I := I) g p) := by
   have hopen : IsOpen (show Set E from expDomain (I := I) g p) :=
-    isOpen_expDomain (I := I) g p
+    Smoothness.isOpen_expDomain (I := I) g p
   let : LocallyCompactSpace (show Set E from expDomain (I := I) g p) :=
     hopen.locallyCompactSpace
   have hsig : IsSigmaCompact (Subtype.val ⁻¹' minimizingDomain (I := I) g p :
@@ -88,7 +88,7 @@ theorem isSigmaCompact_minimizingDomain
   ext v
   constructor
   · intro hv
-    exact ⟨⟨v, minimizingDomain_subset_expDomain (I := I) g p hv⟩, hv, rfl⟩
+    exact ⟨⟨v, Basic.minimizingDomain_subset_expDomain (I := I) g p hv⟩, hv, rfl⟩
   · rintro ⟨w, hw, rfl⟩
     exact hw
 
@@ -99,7 +99,7 @@ theorem measurableSet_minimizingDomain
     MeasurableSet (minimizingDomain (I := I) g p) := by
   have hmeas := (isClosed_preimage_minimizingDomain (I := I) g p).measurableSet
   have hUopen : IsOpen (show Set E from expDomain (I := I) g p) :=
-    isOpen_expDomain (I := I) g p
+    Smoothness.isOpen_expDomain (I := I) g p
   have hU : MeasurableSet (show Set E from expDomain (I := I) g p) :=
     hUopen.measurableSet
   have himage : MeasurableSet (((↑) : (show Set E from expDomain (I := I) g p) → E) ''
@@ -108,12 +108,12 @@ theorem measurableSet_minimizingDomain
   ext v
   constructor
   · intro hv
-    exact ⟨⟨v, minimizingDomain_subset_expDomain (I := I) g p hv⟩, hv, rfl⟩
+    exact ⟨⟨v, Basic.minimizingDomain_subset_expDomain (I := I) g p hv⟩, hv, rfl⟩
   · rintro ⟨w, hw, rfl⟩
     exact hw
 
 theorem measurableSet_extendibleMinimizingDomain
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     MeasurableSet (extendibleMinimizingDomain (I := I) g p) := by
   let Q : Set ℚ := {q | (1 : ℝ) < (q : ℝ)}
@@ -129,7 +129,7 @@ theorem measurableSet_extendibleMinimizingDomain
       obtain ⟨q : ℚ, hq1, hqc⟩ := exists_rat_btwn hc
       have hqpos : 0 < (q : ℝ) := zero_lt_one.trans hq1
       refine mem_iUnion₂.mpr ⟨q, hq1, ?_⟩
-      apply extendibleMinimizingDomain_subset_minimizingDomain (I := I) g hEnorm p
+      apply Basic.extendibleMinimizingDomain_subset_minimizingDomain (I := I) g hEnorm p
       refine ⟨c / (q : ℝ), (one_lt_div hqpos).mpr hqc, ?_⟩
       simpa only [smul_smul, div_mul_cancel₀ _ hqpos.ne'] using hcv
     · intro hv
@@ -138,4 +138,4 @@ theorem measurableSet_extendibleMinimizingDomain
   rw [heq]
   exact MeasurableSet.biUnion (Set.to_countable Q) fun q _ => hA q
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.MinimizingDomain

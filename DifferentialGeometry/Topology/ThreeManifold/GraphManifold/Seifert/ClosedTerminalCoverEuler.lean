@@ -16,11 +16,11 @@ open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem closedTriangle_torusTurnLoop_fst :
     (DifferentialGeometry.Topology.torusFundamentalGroup
-      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase)))).1 =
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop DehnFilling.torusBase)))).1 =
         1 := by
   have h := congrFun torusTurnLoop_coordinates 0
   rw [toAdd_torusCoordinates_zero] at h
@@ -28,7 +28,7 @@ theorem closedTriangle_torusTurnLoop_fst :
 
 theorem closedTriangle_torusTurnLoop_snd :
     (DifferentialGeometry.Topology.torusFundamentalGroup
-      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase)))).2 =
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop DehnFilling.torusBase)))).2 =
         ofAdd 1 := by
   have h := congrFun torusTurnLoop_coordinates 1
   rw [toAdd_torusCoordinates_one] at h
@@ -36,12 +36,12 @@ theorem closedTriangle_torusTurnLoop_snd :
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 theorem fibreClass_portMap (B : SeifertBlock W d) (c : Fin d.k) :
-    B.fibreClass (B.product.portMap c torusBase) =
-      FundamentalGroup.map (B.productToCarrier.comp (B.product.portMap c)) torusBase
-        (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase))) := by
+    B.fibreClass (B.product.portMap c DehnFilling.torusBase) =
+      FundamentalGroup.map (B.productToCarrier.comp (B.product.portMap c)) DehnFilling.torusBase
+        (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop DehnFilling.torusBase))) := by
   rw [fibreClass, ProductFibredPiece.turnLoop_portMap, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   rfl
 
@@ -54,7 +54,7 @@ theorem fibreClass_ne_one_of_closed_three_cones (B : SeifertBlock W d) (hclosed 
   have hk : d.k = 3 := by omega
   have hnormals : d.normals.length = 0 := by omega
   have h3 : d.fillingCount = 3 := by
-    simp only [SeifertData.fillingCount]
+    simp only [Seifert.Data.SeifertData.fillingCount]
     omega
   have : IsEmpty (Fin d.ports) := hclosed ▸ inferInstance
   let e : Fin 3 ≃ Fin d.fillingCount :=
@@ -64,7 +64,7 @@ theorem fibreClass_ne_one_of_closed_three_cones (B : SeifertBlock W d) (hclosed 
     intro m
     induction m using Fin.addCases with
     | left c =>
-      rw [SeifertData.fillingSlope, Fin.append_left]
+      rw [Seifert.Data.SeifertData.fillingSlope, Fin.append_left]
       have := d.two_le_of_mem_cones d.cones[c] (List.getElem_mem _)
       dsimp only
       omega
@@ -76,28 +76,28 @@ theorem fibreClass_ne_one_of_closed_three_cones (B : SeifertBlock W d) (hclosed 
   let w : Fin d.fillingCount → FreeGroup (Fin 2) := fun m =>
     ![(FreeGroup.of 1 * FreeGroup.of 0)⁻¹, FreeGroup.of 0, FreeGroup.of 1]
       (Fin.cast hk (B.port (.inr m)))
-  have hM : ∀ m, ι (w m ^ torusMapMatrix (B.presentation.matchingMap (B.seam m)) 0 0,
-      ofAdd (torusMapMatrix (B.presentation.matchingMap (B.seam m)) 1 0)) = 1 := by
+  have hM : ∀ m, ι (w m ^ DehnFilling.torusMapMatrix (B.presentation.matchingMap (B.seam m)) 0 0,
+      ofAdd (DehnFilling.torusMapMatrix (B.presentation.matchingMap (B.seam m)) 1 0)) = 1 := by
     intro m
     have hr := hιrel (e.symm m)
     simp only [Equiv.apply_symm_apply] at hr
     exact monoidHom_prod_eq_one_of_eq_or_neg ι (w m) hr (B.torusMatrix_meridian m)
   obtain ⟨z, Φ, hΦ⟩ := B.exists_closedTriangle_portHom h3 ι κ w (fun m γ => hκ _ γ) hM
   let m₀ : Fin d.fillingCount := ⟨0, by omega⟩
-  refine B.fibreClass_ne_one_transfer p (B.product.portMap (B.port (.inr m₀)) torusBase) ?_
+  refine B.fibreClass_ne_one_transfer p (B.product.portMap (B.port (.inr m₀)) DehnFilling.torusBase) ?_
   intro hfib
   have := B.connectedSpace
   have : LocallyPathConnectedSpace W.Carrier :=
     Manifold.locallyPathConnectedSpace_of_modelWithCorners (M := W.Carrier) W.model
   have : PathConnectedSpace W.Carrier := pathConnectedSpace_iff_connectedSpace.mpr inferInstance
   let δ := PathConnectedSpace.somePath z
-    (B.productToCarrier (B.product.portMap (B.port (.inr m₀)) torusBase))
+    (B.productToCarrier (B.product.portMap (B.port (.inr m₀)) DehnFilling.torusBase))
   obtain ⟨k, hk'⟩ := hΦ m₀ δ
-  let g := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase))
+  let g := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop DehnFilling.torusBase))
   have hval : Φ (DifferentialGeometry.Topology.markedMap
-      (B.productToCarrier.comp (B.product.portMap (B.port (.inr m₀)))) torusBase δ g) = 1 := by
+      (B.productToCarrier.comp (B.product.portMap (B.port (.inr m₀)))) DehnFilling.torusBase δ g) = 1 := by
     change Φ (fundamentalGroupChangeBasepoint δ (FundamentalGroup.map
-      (B.productToCarrier.comp (B.product.portMap (B.port (.inr m₀)))) torusBase g)) = 1
+      (B.productToCarrier.comp (B.product.portMap (B.port (.inr m₀)))) DehnFilling.torusBase g)) = 1
     rw [← B.fibreClass_portMap, hfib, map_one, map_one]
   rw [hk' g, closedTriangle_torusTurnLoop_fst, closedTriangle_torusTurnLoop_snd, toAdd_one,
     zpow_zero, hι1] at hval
@@ -106,7 +106,7 @@ theorem fibreClass_ne_one_of_closed_three_cones (B : SeifertBlock W d) (hclosed 
 end SeifertBlock
 
 theorem closedTriangle_fibre_nontrivial (Q : ConnectedClosedOrientedManifold.{u} 3)
-    (d : SeifertData) (B : SeifertBlock (NoCuts.carrier Q) d) (hclosed : d.ports = 0)
+    (d : Seifert.Data.SeifertData) (B : SeifertBlock (Geometrization.carrier Q) d) (hclosed : d.ports = 0)
     (hcones : d.cones.length = 3) :
     ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1 := by
   have : ConnectedSpace (B.presentation.components.piece (B.piece none)) :=
@@ -114,4 +114,4 @@ theorem closedTriangle_fibre_nontrivial (Q : ConnectedClosedOrientedManifold.{u}
   obtain ⟨p⟩ := (inferInstance : Nonempty (B.presentation.components.piece (B.piece none)))
   exact ⟨p, B.fibreClass_ne_one_of_closed_three_cones hclosed hcones p⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

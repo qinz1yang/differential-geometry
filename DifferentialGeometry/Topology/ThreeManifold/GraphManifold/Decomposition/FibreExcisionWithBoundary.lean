@@ -14,13 +14,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 
 variable (C : CompactCarrier.{u})
@@ -342,7 +342,7 @@ theorem exists_boundedExcisionAtlas :
   · exact boundedExcisionPatch_compatible C φ hφ
   · intro a x hx
     cases a
-    · exact exists_sphereCapCarrierCoordinates C x
+    · exact GraphManifold.exists_sphereCapCarrierCoordinates C x
     · exact ⟨boundedExcisionHalfChart x, mem_chart_source (EuclideanHalfSpace 3) x⟩
 
 @[instance_reducible]
@@ -781,7 +781,7 @@ private theorem retainedImmersion_model (k : CarrierModel)
       apply hid.congr_of_eventuallyEq
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact ((he (e y) (e.map_source hy)).trans (e.left_inv hy)).symm
-    have h := DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
+    have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAt_of_comp e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
       (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3))) (fun y => rfl) hp hcomp
     have hright : e p = x := e.right_inv hx
     exact hright ▸ h
@@ -815,7 +815,7 @@ private theorem boundedExcisionVal_immersion (x : boundedExcisionSet C φ) :
       apply hn.congr_of_eventuallyEq
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact (annulusPatch_apply C φ hφ y hy).symm
-    have h := DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp e Subtype.val (boundedExcisionVal_smooth C φ hφ)
+    have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAt_of_comp e Subtype.val (boundedExcisionVal_smooth C φ hφ)
       (Diffeomorph.refl (𝓡∂ 3) _ ∞) (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3)))
       (fun y => rfl) hp hc
     have hright : e p = x := e.right_inv hx
@@ -867,7 +867,7 @@ theorem fibreExcisionBoundaryRetained_inclusion (x : C.Carrier)
 def boundedCollarInv :
     (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
       (Torus × EuclideanHalfSpace 1) :=
-  torusMonodromyTwist.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
+  GraphManifold.torusMonodromyTwist.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
 
 def fibreExcisionBoundaryCollar :
     PartialDiffeomorph halfCollarModel (fibreExcisionBoundaryCarrier C φ hφ).model
@@ -1011,4 +1011,4 @@ theorem fibreExcisionBoundary_old_disjoint :
   have hi := baseChart_interior C φ x (he ▸ φ.map_source hzsrc)
   exact (C.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp hi hx
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration

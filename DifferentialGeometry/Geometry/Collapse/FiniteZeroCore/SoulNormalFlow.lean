@@ -13,18 +13,15 @@ noncomputable section
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 section Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -40,7 +37,7 @@ theorem exists_soul_normalFlow_calibrated [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ (S : Set M) (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅),
+    ∃ (S : Set M) (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : Comparison.relBoundary I S = ∅),
       let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
       let _ := embeddedSliceChartedSpace hS
       let a := normalBundlePrebundle g hEnorm hconv hB

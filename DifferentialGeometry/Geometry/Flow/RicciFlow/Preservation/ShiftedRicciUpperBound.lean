@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -71,7 +71,7 @@ theorem ricciUpperBoundReact_add_smul_metric
       add_apply TA (c • metricTensorField (I := I) g x) (vec2 (I := I) X Y)]
     rw [show (c • metricTensorField (I := I) g x) (vec2 (I := I) X Y) =
         c * metricTensorField (I := I) g x (vec2 (I := I) X Y) from
-      Tensor0SSpace.smul_apply 2 x c (metricTensorField (I := I) g x) (vec2 (I := I) X Y)]
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply 2 x c (metricTensorField (I := I) g x) (vec2 (I := I) X Y)]
     rw [hrealA X Y, metricTensorField_apply]
     have h0 : vec2 (I := I) X Y 0 = X := by
       unfold DifferentialGeometry.Geometry.Curvature.vec2
@@ -98,15 +98,15 @@ theorem ricciUpperBoundReact_add_smul_metric
 
 private noncomputable def shiftSec
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (f : Real → Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (f : Real → Real) :
     TwoTensorSecFamily (I := I) (M := M) :=
   fun t =>
-    letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
-    ricciUpperBoundSec S t + f t • Tensor0SBundle.metricTensorField (I := I) (S.metric t)
+    letI := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
+    ricciUpperBoundSec S t + f t • DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)
 
 private theorem shiftSec_apply
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (f : Real → Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (f : Real → Real)
     (t : Real) (x : M) (v w : TangentSpace I x) :
     twoTensorSecToFamily (I := I) (M := M) (shiftSec S f) t x v w =
       twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t x v w +
@@ -115,10 +115,10 @@ private theorem shiftSec_apply
     ContMDiffSection.coe_smul, Pi.smul_apply]
   change
     ((ricciUpperBoundSec S) t x (vec2 (I := I) v w) +
-        f t * (Tensor0SBundle.metricTensorField (I := I) (S.metric t) x)
+        f t * (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x)
           (vec2 (I := I) v w)) =
       (ricciUpperBoundSec S) t x (vec2 (I := I) v w) + f t * (S.metric t).inner x v w
-  rw [Tensor0SBundle.metricTensorField_apply]
+  rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply]
   have h0 : vec2 (I := I) v w 0 = v := by
     simp [DifferentialGeometry.Geometry.Curvature.vec2]
   have h1 : vec2 (I := I) v w 1 = w := by
@@ -127,7 +127,7 @@ private theorem shiftSec_apply
 
 private theorem shiftSec_raw
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (f : Real → Real) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (f : Real → Real) (t : Real) :
     twoTensorSecToFamily (I := I) (M := M) (shiftSec S f) t =
       fun y a b => twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t y a b +
         f t * (S.metric t).inner y a b := by
@@ -142,7 +142,7 @@ private noncomputable def shiftReact (f : Real → Real) : TwoTensorReaction (I 
 
 private theorem shiftReact_shiftSec
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {x : M} (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (t c : Real) (v : TangentSpace I x) :
     ricciUpperBoundReact t (S.metric t)
@@ -156,7 +156,7 @@ private theorem shiftReact_shiftSec
 
 private theorem shiftSec_symm
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (f : Real → Real) (U : Set Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (f : Real → Real) (U : Set Real) :
     TwoTensorFamilySymmetricOn (I := I) (M := M)
       (twoTensorSecToFamily (I := I) (M := M) (shiftSec S f)) U := by
   intro t _ x v w
@@ -165,34 +165,34 @@ private theorem shiftSec_symm
     (S.metric t).symm x v w]
 
 private theorem shiftSec_familyCont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {f : Real → Real} (hf : Continuous f) {T : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
       (fun t x => (shiftSec S f) t x) := by
   have hP := pinchSecFamilyContinuousOnSet (I := I) (M := M) S hS (1 / 2)
-  have hneg := tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
+  have hneg := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
     (s := 2) (K := D.carrier)
     (A := fun t x => (pinchSec (I := I) S (1 / 2)) t x) (-1 : Real) hP
-  have hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
+  have hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
       (fun t x => (ricciUpperBoundSec S) t x) := by
-    have hmono := tensor0SFamilyContinuousOnSet.mono (I := I) (M := M) hneg hTsub
+    have hmono := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M) hneg hTsub
     simpa [ricciUpperBoundSec] using hmono
-  have hG : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
+  have hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
       (fun t x => metricTensorField (I := I) (S.metric t) x) :=
-    tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
-      (by simpa [SolutionFamily.family] using hS.smoothMetric.metricTensor_cont) hTsub
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+      (by simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hS.smoothMetric.metricTensor_cont) hTsub
   have hfc : Continuous (fun q : {t : Real // t ∈ Set.Icc 0 T} × M => f q.1.1) :=
     hf.comp (continuous_subtype_val.comp continuous_fst)
-  have hsum := hA.add (tensor0SFamilyContinuousOnSet.smul (I := I) (M := M) (f := fun t _ => f t) hfc hG)
+  have hsum := hA.add (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.smul (I := I) (M := M) (f := fun t _ => f t) hfc hG)
   simpa [shiftSec] using hsum
 
 private theorem shiftSec_barrierRegularity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompactSpace M] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
@@ -204,12 +204,12 @@ private theorem shiftSec_barrierRegularity
       (shiftReact f) T where
   tensor_eval_continuous := by
     intro x v w
-    have h := tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
+    have h := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
       (shiftSec_familyCont (I := I) S hS hf hTsub) x v w
     simpa [twoTensorSecToFamily] using h
   metric_eval_continuous := by
     intro x v w
-    simpa [SolutionFamily.family] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       ((hS.smoothMetric.coeff_cont x v w).mono hTsub)
   barrier_eval_continuous := by
     intro epsilon d t0 hsub x v w
@@ -217,7 +217,7 @@ private theorem shiftSec_barrierRegularity
         ContinuousOn
           (fun t : Real => twoTensorSecToFamily (I := I) (M := M) (shiftSec S f) t x v w)
           (Set.Icc t0 (t0 + d)) := by
-      have h := tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
+      have h := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
         (shiftSec_familyCont (I := I) S hS hf hTsub) x v w
       exact (by simpa [twoTensorSecToFamily] using h :
         ContinuousOn
@@ -229,7 +229,7 @@ private theorem shiftSec_barrierRegularity
           (Set.Icc t0 (t0 + d)) := by
       exact
         (by
-          simpa [SolutionFamily.family] using
+          simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
             ((hS.smoothMetric.coeff_cont x v w).mono hTsub) :
           ContinuousOn
             (fun t : Real => (S.metric t).inner x v w)
@@ -273,9 +273,9 @@ private theorem shiftSec_barrierRegularity
     simp
 
 private theorem shiftSec_parabolic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -302,7 +302,7 @@ private theorem shiftSec_parabolic
         ((-2 : Real) * S.ricciAt t x (vec2 (I := I) v v)) (Set.Icc 0 T) t := by
       have h := metric_derivWithin_eq_neg_two_ricci (I := I) S hS.isSolution
         ⟨t, hTreg ht⟩ x v v
-      simpa [SolutionFamily.family] using h.mono hTsub
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using h.mono hTsub
     have hsum := h1.add (h2.mul h3)
     have hfun :
         (fun s : Real => twoTensorSecToFamily (I := I) (M := M) (shiftSec S f) s x v v) =
@@ -327,7 +327,7 @@ private theorem shiftSec_parabolic
     linarith
 
 private theorem shiftReact_null
-    (S : SolutionFamily (I := I) (M := M)) {T : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     {f : Real → Real}
     (hgain : ∀ t ∈ Set.Icc 0 T, ∀ (x : M) (v : TangentSpace I x),
@@ -345,30 +345,30 @@ private theorem shiftReact_null
 
 private theorem shiftSpatial
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (f : Real → Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (f : Real → Real) :
     TensorSpatialDerivs (I := I) (M := M)
       (fun t : Real => S.connection t) (shiftSec S f)
       (ricciUpperBoundNablaModel S) (ricciUpperBoundNab2ModelSec S) := by
   have hA := ricciUpperBoundSec_tensorSpatialDerivs (I := I) S
   constructor
   · intro t
-    let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
-    let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3
+    let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
+    let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3
     have hmetric :
-        TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          2 (S.connection t) (Tensor0SBundle.metricTensorField (I := I) (S.metric t))
-          (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          2 (S.connection t) (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t))
+          (0 : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (n := (∞ : WithTop ℕ∞)) 3) :=
-      Tensor0SBundle.zero_realizes_metric (I := I) (S.connection t) (S.metric t)
-        (solution_isMetricCompatible (I := I) S t)
+      DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.zero_realizes_metric (I := I) (S.connection t) (S.metric t)
+        (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)
     have hscaled :
-        TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 (S.connection t)
-          (f t • Tensor0SBundle.metricTensorField (I := I) (S.metric t))
-          (f t • (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (f t • DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t))
+          (f t • (0 : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (n := (∞ : WithTop ℕ∞)) 3)) :=
-      TotalNabla0SRealizes.smul (I := I) (M := M) (f t) hmetric
-    have hadd := TotalNabla0SRealizes.add (I := I) (M := M) (hA.first t) hscaled
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M) (f t) hmetric
+    have hadd := DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes.add (I := I) (M := M) (hA.first t) hscaled
     simpa [shiftSec] using hadd
   · intro t
     exact hA.second t
@@ -377,9 +377,9 @@ theorem ricci_upper_bound_add_smul_metric_preserved
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -405,10 +405,10 @@ theorem ricci_upper_bound_add_smul_metric_preserved
       (N := shiftReact f) (T := T)
       hTsub hS.isSolution.smoothMetric
       (shiftSec_symm (I := I) S f (Set.Icc 0 T))
-      (by simpa [SolutionFamily.family] using hbar)
+      (by simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hbar)
       (fun _ _ _ hsub =>
-        tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
-          (tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+        DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
+          (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
             (shiftSec_familyCont (I := I) S hS.isSolution hf.continuous hTsub) hsub))
       (fun epsilon d t0 _ _ hsub x v =>
         hbar.barrier_eval_continuous epsilon d t0 hsub x v v)
@@ -425,7 +425,7 @@ theorem ricci_upper_bound_add_smul_metric_preserved
       initial := hinit'
       connection_contMDiff_one := fun t => S.contMDiffCovariantDerivativeLocally_one t
       connection_contMDiff_infty := fun t => S.connection_contMDiffLocally t
-      metricCompatible := fun t => solution_isMetricCompatible (I := I) S t
+      metricCompatible := fun t => DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t
       spatial := shiftSpatial (I := I) S f }
   have h := hnonneg t ht x v
   rw [shiftSec_apply (I := I) S f t x v v, twoTensorSecToFamily_apply] at h

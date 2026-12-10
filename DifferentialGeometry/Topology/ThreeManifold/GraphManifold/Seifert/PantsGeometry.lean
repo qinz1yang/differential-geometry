@@ -22,7 +22,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic UpperHalfPlane Matrix MulAction CongruenceSubgroup
 open scoped Manifold ContDiff MatrixGroups UpperHalfPlane
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def mobiusLog (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
@@ -114,7 +114,7 @@ instance : ProperlyDiscontinuousSMul (pantsGroup × Multiplicative ℤ) ModelCoo
   refine ⟨fun {K L} hK hL => ?_⟩
   have h1 := ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := pantsGroup)
     (hK.image continuous_logPoint) (hL.image continuous_logPoint)
-  obtain ⟨R, hR⟩ := (hK.union hL).exists_bound_of_continuousOn (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2).continuous.continuousOn
+  obtain ⟨R, hR⟩ := (hK.union hL).exists_bound_of_continuousOn (DifferentialGeometry.Geometry.Thurston.Models.coord 2).continuous.continuousOn
   let B : ℤ := ⌈2 * R⌉
   have h2 : (Multiplicative.toAdd ⁻¹' Set.Icc (-B) B).Finite :=
     (Set.finite_Icc (-B) B).preimage Multiplicative.toAdd.injective.injOn
@@ -136,7 +136,7 @@ instance : ProperlyDiscontinuousSMul (pantsGroup × Multiplicative ℤ) ModelCoo
     exact_mod_cast this
 
 theorem pullbackMetric_pants_smul (γ : pantsGroup × Multiplicative ℤ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct)
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct)
       (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) γ) = coordinateModelMetric .hyperbolicProduct := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -144,7 +144,7 @@ theorem pullbackMetric_pants_smul (γ : pantsGroup × Multiplicative ℤ) :
       ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates) : ModelCoordinates → ModelCoordinates) =
       mobiusLogMap ((γ.1 : SL(2, ℤ)) : GL (Fin 2) ℝ) (Multiplicative.toAdd γ.2 : ℤ) :=
     rfl
-  rw [Diffeomorph.pullbackMetric_inner, hfun]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hfun]
   exact mobiusLogMap_isometry (Hyperbolic.det_coe_sl_pos γ.1) _ x v w
 
 abbrev PantsQuotient := orbitRel.Quotient (pantsGroup × Multiplicative ℤ) ModelCoordinates
@@ -156,4 +156,4 @@ def pantsQuotientGeometry : GeometricStructure (𝓡 3) PantsQuotient :=
 theorem pantsQuotientGeometry_model : pantsQuotientGeometry.model = .hyperbolicProduct :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

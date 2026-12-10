@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Tens
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -20,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 noncomputable local instance covariantDerivativeModelDualNormedAddCommGroup :
     NormedAddCommGroup (E →L[ℝ] ℝ) :=

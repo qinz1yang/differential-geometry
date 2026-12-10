@@ -12,7 +12,7 @@ noncomputable section
 open Real Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 def dihedralFrequency : ℝ := 3 * π / 4
 
@@ -173,4 +173,4 @@ theorem lt_dihedralProfile_iff {t : ℝ} (ht : t ∈ dihedralDomain) :
   exact strictAntiOn_dihedralProfile.lt_iff_gt (Icc_subset_dihedralDomain ⟨le_rfl,
     by norm_num⟩) ht
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

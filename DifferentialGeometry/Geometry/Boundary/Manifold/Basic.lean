@@ -16,10 +16,10 @@ noncomputable section
 open Set Function Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary.Manifold
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -56,7 +56,7 @@ end BoundaryManifold
 
 namespace BoundaryManifold
 
-variable [hI : HasSmoothBoundary E H I]
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
 variable [IsManifold I ∞ M]
 
 
@@ -109,7 +109,7 @@ theorem exists_inclH_chart_eq
     ∃ z : hI.boundaryH, hI.inclH z = chartAt H (x : M) (y : M) := by
   have hF : I (chartAt H (x : M) (y : M)) ∈ frontier (Set.range I) :=
     extChart_mem_frontier_of_mem_source (I := I) hy
-  exact (HasSmoothBoundary.mem_range_inclH_iff (I := I) _).mpr hF
+  exact (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.mem_range_inclH_iff (I := I) _).mpr hF
 
 theorem inclH_boundaryChartFun_apply [Nonempty hI.boundaryH]
     {x y : BoundaryManifold I M}
@@ -135,7 +135,7 @@ theorem boundaryChartInvFun_val_of_mem_target
       I (chartAt H (x : M) ((chartAt H (x : M)).symm (hI.inclH z))) ∈
         frontier (Set.range I) := by
     rw [h_chart_eq]
-    exact (HasSmoothBoundary.mem_range_inclH_iff (I := I) _).mp ⟨z, rfl⟩
+    exact (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.mem_range_inclH_iff (I := I) _).mp ⟨z, rfl⟩
   have hOne : (∞ : WithTop ℕ∞) ≠ 0 := (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have hAtlas : chartAt H (x : M) ∈ atlas H M := chart_mem_atlas H _
   have h_iff := ModelWithCorners.isBoundaryPoint_iff_of_mem_atlas
@@ -582,7 +582,7 @@ instance isManifold : IsManifold hI.boundaryI ∞ (BoundaryManifold I M) := by
 
 end BoundaryManifold
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Boundary.Manifold

@@ -12,11 +12,10 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -24,21 +23,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 abbrev RampInitialData (B : RicciBackground (I := I) (M := Q) D a b) (lambda : ℝ) : Type _ :=
-  {c : ProductCurve Q // c.SmoothOn (I := I) {a} ∧ c.IsRampOn B.family.metric lambda {a}}
+  {c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q // c.SmoothOn (I := I) {a} ∧ c.IsRampOn B.family.metric lambda {a}}
 
 def RampFamilyWindowExtension (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda omega : ℝ) : Prop :=
-  letI : TopologicalSpace (ProductCurve Q) := smoothProductInitialTopology e a
+  letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a
   0 < omega ∧
     (∀ x : RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda,
       ∃ U : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda),
         IsOpen U ∧ x ∈ U ∧
-          ∃ sols : U → ProductCurve Q,
-            @Continuous U (ProductCurve Q) inferInstance
-              (smoothProductCylinderTopology e (Icc a (min b (a + omega)))) sols ∧
+          ∃ sols : U → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+            @Continuous U (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+              (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a (min b (a + omega)))) sols ∧
             (∀ p : U,
               (sols p).IsSolutionOn B.family.metric lambda (Icc a (min b (a + omega)))) ∧
             (∀ p : U,
@@ -47,16 +46,16 @@ def RampFamilyWindowExtension (B : RicciBackground (I := I) (M := Q) D a b) {d :
     (∀ (T : ℝ), a ≤ T → T < b →
       ∀ x : RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda,
       ∀ U : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda),
-        IsOpen U → x ∈ U → ∀ sols : U → ProductCurve Q,
-        @Continuous U (ProductCurve Q) inferInstance
-          (smoothProductCylinderTopology e (Icc a T)) sols →
+        IsOpen U → x ∈ U → ∀ sols : U → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+        @Continuous U (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a T)) sols →
         (∀ p : U, (sols p).IsSolutionOn B.family.metric lambda (Icc a T)) →
         (∀ p : U, ∀ z, (sols p).map z a = (p.1.1).map z a) →
         ∃ V : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda),
           IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
-            ∃ sols' : V → ProductCurve Q,
-              @Continuous V (ProductCurve Q) inferInstance
-                (smoothProductCylinderTopology e (Icc a (min b (T + omega)))) sols' ∧
+            ∃ sols' : V → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+              @Continuous V (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+                (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a (min b (T + omega)))) sols' ∧
               (∀ p : V,
                 (sols' p).IsSolutionOn B.family.metric lambda (Icc a (min b (T + omega)))) ∧
               (∀ p : V,
@@ -67,7 +66,7 @@ omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rampFamilyWindowExtension_of_forall_not_isRampOn
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda omega : ℝ) (homega : 0 < omega)
-    (h : ∀ c : ProductCurve Q, ¬ (c.SmoothOn (I := I) {a} ∧
+    (h : ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q, ¬ (c.SmoothOn (I := I) {a} ∧
       c.IsRampOn B.family.metric lambda {a})) :
     RampFamilyWindowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b) B e lambda omega := by
   refine ⟨homega, ?_, ?_⟩
@@ -82,7 +81,7 @@ theorem rampFamilyWindowExtension_zero
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (omega : ℝ) (homega : 0 < omega) :
     RampFamilyWindowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b) B e 0 omega :=
   rampFamilyWindowExtension_of_forall_not_isRampOn (I := I) (Q := Q) (D := D) (a := a) (b := b)
-    B e 0 omega homega fun c hc => ProductCurve.not_isRampOn_zero c B.family.metric hc.2
+    B e 0 omega homega fun c hc => DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.not_isRampOn_zero c B.family.metric hc.2
 
 private theorem continuousAt_of_eq_subtype_val {X α : Type*} [tX : TopologicalSpace X]
     [tα : TopologicalSpace α] {s : Set α} (hs : IsOpen s) (sol : s → X)
@@ -109,17 +108,17 @@ theorem rampFamilyInput_of_windowExtension
     (K : RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (H : RampFamilyWindowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b) B e lambda omega) :
     RampFamilyInput (I := I) (M := Q) (D := D) (a := a) (b := b) (N := d) B lambda e :=
-  letI instInit : TopologicalSpace (ProductCurve Q) := smoothProductInitialTopology e a
+  letI instInit : TopologicalSpace (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a
   ⟨fun c₀ hs₀ hr₀ => by
     classical
     obtain ⟨homega, hseed, hext⟩ := H
     have key : ∀ n : ℕ, ∃ (T : ℝ)
         (U : Set (RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda))
-        (sols : U → ProductCurve Q),
+        (sols : U → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q),
         IsOpen U ∧ (⟨c₀, hs₀, hr₀⟩ :
             RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda) ∈ U ∧
-        @Continuous U (ProductCurve Q) inferInstance
-          (smoothProductCylinderTopology e (Icc a T)) sols ∧
+        @Continuous U (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a T)) sols ∧
         (∀ p : U, (sols p).IsSolutionOn B.family.metric lambda (Icc a T)) ∧
         (∀ p : U, (sols p).IsRampOn B.family.metric lambda (Icc a T)) ∧
         (∀ p : U, ∀ z, (sols p).map z a = (p.1.1).map z a) ∧
@@ -189,13 +188,13 @@ theorem rampFamilyInput_of_windowExtension
       rw [hTeq, min_eq_left]
       linarith [hmul, homega]
     rw [hTb] at hcont hsol hramp
-    let sol : (c : ProductCurve Q) → c.SmoothOn (I := I) {a} →
-        c.IsRampOn B.family.metric lambda {a} → ProductCurve Q := fun c hs hr =>
+    let sol : (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) → c.SmoothOn (I := I) {a} →
+        c.IsRampOn B.family.metric lambda {a} → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q := fun c hs hr =>
       if h : (⟨c, hs, hr⟩ :
           RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda) ∈ U
         then sols ⟨_, h⟩ else Classical.choose (K.exists_solution c hs hr)
     refine ⟨sol, ?_, ?_⟩
-    · refine continuousAt_of_eq_subtype_val (tX := smoothProductCylinderTopology e (Icc a b))
+    · refine continuousAt_of_eq_subtype_val (tX := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b))
         hU sols hcont hxU ?_ ?_
       · simp only [sol, dite_eq_left hxU]
       · intro x hx
@@ -215,16 +214,16 @@ omit [SigmaCompactSpace Q] [hCompact : CompactSpace Q] [hConnected : ConnectedSp
 theorem rfs_csf_ramp_family_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b) (lambda omega : ℝ)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
-    {P : Type*} [TopologicalSpace P] (initial : P → ProductCurve Q)
-    (hcontinuous : @Continuous P (ProductCurve Q) inferInstance
-      (smoothProductInitialTopology e a) initial)
+    {P : Type*} [TopologicalSpace P] (initial : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q)
+    (hcontinuous : @Continuous P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) initial)
     (hsmooth : ∀ p, (initial p).SmoothOn (I := I) {a})
     (hramp : ∀ p, (initial p).IsRampOn B.family.metric lambda {a})
     (K : RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (H : RampFamilyWindowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b) B e lambda omega) :
-    ∃ solutions : P → ProductCurve Q,
-      (@Continuous P (ProductCurve Q) inferInstance
-        (smoothProductCylinderTopology e (Icc a b)) solutions) ∧
+    ∃ solutions : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+      (@Continuous P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions) ∧
       ∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
         (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
         ∀ z, (solutions p).map z a = (initial p).map z a :=
@@ -239,8 +238,8 @@ theorem rfs_rampFamilyFlowSolutions_of_windowExtension
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
     (lambda omega : ℝ) (hlambda : 0 < lambda)
-    (hinit : @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-      (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+    (hinit : @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (K : RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (H : RampFamilyWindowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b) B e lambda omega) :
     RampFamilyFlowSolutions (I := I) (Q := Q) (D := D) (a := a) (b := b) B e prepared lambda :=
@@ -262,8 +261,8 @@ theorem rfs_preparedFamilyFlowData_of_windowExtension
     (hrampcont : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (hexists : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
@@ -307,8 +306,8 @@ theorem rfs_family_deformation_of_windowExtension
     (hrampcont : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (hexists : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
@@ -324,10 +323,10 @@ theorem rfs_family_deformation_of_windowExtension
           lambda)
     (halt : RampAlternativeData (I := I) (Q := Q) (D := D) (a := a) (b := b) B ell epsilon) :
     ∃ lambda : ℝ, 0 < lambda ∧ lambda ≤ 1 ∧
-      ∃ solutions : Sphere 2 → ProductCurve Q,
+      ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         ∃ deformed : C(Icc a b, RegularFamily (I := I) (Q := Q) (Sphere 2)),
-          @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-            (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+          @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
           (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
             (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧ (solutions p).degree = 1) ∧
           (∀ t : Icc a b, ∀ p z,
@@ -335,13 +334,13 @@ theorem rfs_family_deformation_of_windowExtension
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+            DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
   exact rfs_family_deformation_of_input B e Γ epsilon ell hepsilon
     ⟨L₀, Theta₀, Ainit, hL₀, hTheta₀, hAinit, hprepared,
       rfs_preparedFamilyFlowData_of_windowExtension B e L₀ Theta₀ omega hinitial hrampcont

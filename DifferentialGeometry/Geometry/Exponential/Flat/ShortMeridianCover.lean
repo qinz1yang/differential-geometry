@@ -4,13 +4,12 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicPrimit
 
 public section
 
-open DifferentialGeometry.Geometry.FlatSurface
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology Set Function
 open scoped Manifold ContDiff ContinuousMap
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 open DifferentialGeometry.Topology (exists_homeo_of_same_fibres)
 
@@ -46,7 +45,7 @@ theorem exists_homeo_of_lattice_cover_rays (F : TorusPlane → Torus) (v₁ v₂
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective u
     exact ⟨t, rfl⟩
   have hψeq : ∀ a c : ℝ, ψ a = ψ c ↔ ∃ m : ℤ, c - a = m := fun a c => by
-    rw [← Geometry.FlatSurface.addCircle_coe_eq_coe_iff]
+    rw [← Exponential.Flat.addCircle_coe_eq_coe_iff]
     exact phiC.injective.eq_iff
   let Q : TorusPlane → Torus := fun y => (ψ (L y).1, ψ (L y).2)
   have hQc : Continuous Q :=
@@ -97,4 +96,4 @@ theorem exists_homeo_of_lattice_cover_rays (F : TorusPlane → Torus) (v₁ v₂
     rw [hpow, hpow]
   rw [this]
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

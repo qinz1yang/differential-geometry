@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Ehresmann
+namespace DifferentialGeometry.Topology.Morse
 
 variable {E F H Y : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -37,12 +37,12 @@ theorem exists_ambientDiffeomorph_sublevel_of_compact_transport
       Ψ '' {y | h (y, 0) = a ∧ T (y, 0) ≤ c} = {y | h (y, 1) = a ∧ T (y, 1) ≤ c} ∧
       Ψ '' {y | h (y, 0) = a ∧ T (y, 0) = c} = {y | h (y, 1) = a ∧ T (y, 1) = c} := by
   obtain ⟨SA, SB, K, hSA, hSB, hK, hASA, hBSB, hRA, hRB, hSK⟩ :=
-    exists_compact_faceTrace_rankNeighborhoods h T hh hT a c ε hε hreg hface hQ hloc
+    Ehresmann.exists_compact_faceTrace_rankNeighborhoods h T hh hT a c ε hε hreg hface hQ hloc
   obtain ⟨X, hX, hzero, hXA, hXB⟩ :=
-    exists_compactSupport_faceTransportField h T hh hT hSA hSB hK hSK hRA hRB
+    Ehresmann.exists_compactSupport_faceTransportField h T hh hT hSA hSB hK hSK hRA hRB
   have hsp : IsCompact (Prod.fst '' K) := hK.image continuous_fst
   obtain ⟨Ψ, hself, hcomp, hout, hflow⟩ :=
-    exists_compactSupport_ambientTransport X hX hsp hzero
+    Ehresmann.exists_compactSupport_ambientTransport X hX hsp hzero
   have hpres : ∀ s ∈ Icc (0 : ℝ) 1, ∀ y,
       (h (y, s) = a ∧ T (y, s) ≤ c → ∀ t ∈ Icc (0 : ℝ) 1,
         h (Ψ s t y, t) = a ∧ T (Ψ s t y, t) ≤ c) ∧
@@ -59,10 +59,10 @@ theorem exists_ambientDiffeomorph_sublevel_of_compact_transport
       a c (isOpen_interior.preimage hqc) (isOpen_interior.preimage hqc)
       (fun t ht hta htc => hASA ⟨ht, hta, htc⟩)
       (fun t ht hta htc => hBSB ⟨ht, hta, htc⟩)
-      (fun t _ht htu => hasFDerivAt_time_comp_of_total_zero h hh γ t
+      (fun t _ht htu => DifferentialGeometry.Topology.FiberBundle.hasFDerivAt_time_comp_of_total_zero h hh γ t
         (X t (γ t)) (hflow s t y) (hXA (q t) (interior_subset htu)))
       (fun t _ht htv => by
-        have hd := hasFDerivAt_time_comp_of_total_zero T hT γ t
+        have hd := DifferentialGeometry.Topology.FiberBundle.hasFDerivAt_time_comp_of_total_zero T hT γ t
           (X t (γ t)) (hflow s t y) (hXB (q t) (interior_subset htv)).2
         simpa only [zero_apply] using hd.hasDerivAt) hs
     simpa only [q, γ, hself] using hInv
@@ -82,4 +82,4 @@ theorem exists_ambientDiffeomorph_sublevel_of_compact_transport
       refine ⟨Ψ 1 0 z, (hpres 1 h1 z).2 hz 0 h0, ?_⟩
       exact (hcomp 1 0 1 z).trans (hself 1 z)
 
-end DifferentialGeometry.Topology.Ehresmann
+end DifferentialGeometry.Topology.Morse

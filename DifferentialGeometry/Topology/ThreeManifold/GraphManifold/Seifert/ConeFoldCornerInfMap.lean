@@ -15,9 +15,9 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -142,12 +142,12 @@ theorem cornerInf_eq_bridgeOne (P : InfParams) {z : ℂ} (hz : z ∈ σ.domOne) 
 theorem angleZeroInf_refl_zero (z : ℂ) :
     σ.angleZeroInf (σ.refl 0 z) = -σ.angleZeroInf z := by
   have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
-  rw [angleZeroInf, angleZeroInf, σ.bridgeZero_refl_zero, e2, conj_re, conj_im, halfArg_neg]
+  rw [angleZeroInf, angleZeroInf, σ.bridgeZero_refl_zero, e2, conj_re, conj_im, Analysis.Complex.halfArg_neg]
 
 theorem angleOneInf_refl_one (z : ℂ) :
     σ.angleOneInf (σ.refl 1 z) = 2 * Real.pi - σ.angleOneInf z := by
   rw [angleOneInf, angleOneInf, σ.bridgeOne_refl_one, σ.refl_one_im, conj_re, conj_im,
-    negHalfArg_neg]
+    Analysis.Complex.negHalfArg_neg]
 
 theorem cornerInf_refl_zero (P : InfParams) {z : ℂ} (hx : |z.re| ≤ P.x₁) :
     σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ (σ.refl 0 z) = conj (σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z) := by
@@ -183,7 +183,7 @@ theorem angleZeroInf_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
       rw [this]
     · exact (outerBridge_im_pos σ.constK_pos (Or.inl rfl) hz (Geometry.Hyperbolic.cuspZeroHeight_pos hz)
         (by simpa using hz) h).le
-  unfold angleZeroInf halfArg
+  unfold angleZeroInf DifferentialGeometry.Geometry.Euclidean.halfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)
   linarith
 
@@ -197,7 +197,7 @@ theorem angleOneInf_le_pi {z : ℂ} (hz : z ∈ σ.domOne) (hw : 0 ≤ σ.wallOn
         simp [bridgeOne, outerBridge, ← h]
       rw [this]
     · exact (σ.bridgeOne_im_pos hz h).le
-  unfold angleOneInf negHalfArg
+  unfold angleOneInf Analysis.Complex.negHalfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)
   linarith
 
@@ -220,6 +220,6 @@ theorem norm_cornerInf (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt σ.constK)
   rw [cornerInf, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_of_nonneg (by linarith)]
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

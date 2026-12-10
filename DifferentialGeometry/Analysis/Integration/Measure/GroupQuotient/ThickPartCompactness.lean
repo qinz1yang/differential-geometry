@@ -20,7 +20,7 @@ section
 open Set Filter Function MeasureTheory MeasureTheory.Measure
 open scoped Pointwise Topology ENNReal
 
-namespace DifferentialGeometry.LatticeCompactness
+namespace DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient
 
 section Group
 
@@ -178,4 +178,4 @@ theorem isCompact_quotient_thickSet {F : Set G} (hF : IsFundamentalDomain Î“ F Î
 
 end Group
 
-end DifferentialGeometry.LatticeCompactness
+end DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient

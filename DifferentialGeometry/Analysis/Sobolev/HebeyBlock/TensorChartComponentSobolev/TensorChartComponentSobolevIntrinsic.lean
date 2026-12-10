@@ -21,10 +21,8 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -54,16 +52,16 @@ private lemma perAlphaGradConstant_intrinsic_nonneg
 omit [CompleteSpace E] in
 private lemma perAlphaGradConstant_intrinsic_bound
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensorH1 g r s)
+    (S : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     eLpNorm (fun b : M => Real.sqrt
         (g.inner b
           (gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx) b)
           (gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx) b))) 2
         (riemannianVolumeMeasure (I := I) (M := M) g) ≤
       ENNReal.ofReal (perAlphaGradConstant (I := I) (M := M) g r s α) *
@@ -113,16 +111,16 @@ omit [CompleteSpace E] in
 theorem tensorChartComponentScalar_grad_eLpNorm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C_grad : ℝ, 0 ≤ C_grad ∧
-      ∀ (S : SmoothCcTensorH1 g r s) (α : M)
+      ∀ (S : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s) (α : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm (fun b : M => Real.sqrt
             (g.inner b
               (gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
+                (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx) b)
               (gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
+                (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx) b))) 2
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C_grad * (‖S‖₊ : ℝ≥0∞) := by
@@ -135,10 +133,10 @@ theorem tensorChartComponentScalar_grad_eLpNorm_le
         eLpNorm (fun b : M => Real.sqrt
             (g.inner b
               (gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
+                (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx) b)
               (gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
+                (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx) b))) 2
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal
@@ -185,11 +183,9 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -206,18 +202,18 @@ omit [CompleteSpace E] in
 private lemma exists_perAlphaSobolevConstant
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
+      ∀ (S : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         wkpNormChart (I := I) (M := M) 1 2
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
   obtain ⟨C_grad, hC_grad_nn, hC_grad_bound⟩ :=
     tensorChartComponentScalar_grad_eLpNorm_le
       (I := I) (M := M) g r s
-  exact tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
+  exact Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
     (I := I) (M := M) g r s α hC_grad_nn
     (fun S Idx Jdx => hC_grad_bound S α Idx Jdx)
 
@@ -237,11 +233,11 @@ private lemma perAlphaSobolevConstant_intrinsic_nonneg
 omit [CompleteSpace E] in
 private lemma perAlphaSobolevConstant_intrinsic_bound
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensorH1 g r s)
+    (S : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     wkpNormChart (I := I) (M := M) 1 2
-        (tensorChartComponentScalar (I := I) (M := M)
+        (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
           g r s S.toCcTensor α Idx Jdx) ≤
       ENNReal.ofReal
           (perAlphaSobolevConstant (I := I) (M := M) g r s α) *
@@ -291,11 +287,11 @@ omit [CompleteSpace E] in
 theorem tensorChartComponent_wkpNormChart_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s) (α : M)
+      ∀ (S : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s) (α : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         wkpNormChart (I := I) (M := M) 1 2
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
@@ -305,7 +301,7 @@ theorem tensorChartComponent_wkpNormChart_le
   by_cases hα : α ∈ chartAtlasPOUActiveFinset I M
   · have h_per :
         wkpNormChart (I := I) (M := M) 1 2
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx) ≤
           ENNReal.ofReal
               (perAlphaSobolevConstant (I := I) (M := M) g r s α) *

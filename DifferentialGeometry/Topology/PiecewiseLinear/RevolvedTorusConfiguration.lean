@@ -327,8 +327,8 @@ theorem polygon_dichotomy_of_carrier {Sa Sb U K Z G : Set (EuclideanSpace ℝ (F
     (hUb : ∀ x : Sb, Function.Bijective (FundamentalGroup.map
       (⟨Set.inclusion hSbU, continuous_inclusion hSbU⟩ : C(Sb, U)) x))
     (hK : IsPLSphere 1 K) (hKa : K ⊆ frontier Sa) (hKb : K ⊆ interior Sb)
-    (hKgen : CarriesFundamentalGroupOnto K Sa) (hZ : Z.Nonempty) (hZa : Z ⊆ interior Sa)
-    (hZb : Z ⊆ interior Sb) (hZgen : CarriesFundamentalGroupOnto Z Sb)
+    (hKgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K Sa) (hZ : Z.Nonempty) (hZa : Z ⊆ interior Sa)
+    (hZb : Z ⊆ interior Sb) (hZgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Z Sb)
     (hG : IsPLSphere 1 G) (hGa : G ⊆ frontier Sa) (hGb : G ⊆ frontier Sb) :
     ((∀ hsub : G ⊆ Sa, ∀ x : G, Function.Surjective (FundamentalGroup.map
         (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ : C(G, Sa)) x)) ∧
@@ -408,7 +408,7 @@ theorem pl_sphere_pair_on_common_boundary {P : Fin 4 → EuclideanSpace ℝ (Fin
     exact isSpine_revolutionOf_of_mem_cellInterior (hc.base.chain.cell j)
       (hc.base.chain.halfPlane j) (hPmem j k hk)
   have hgen : ∀ (j : Fin 3) (k : Fin 4), (k = j.castSucc ∨ k = j.succ) →
-      CarriesFundamentalGroupOnto (h '' J k) (S'' j) := fun j k hk =>
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (h '' J k) (S'' j) := fun j k hk =>
     ⟨hc.image_circle_subset j k hk, fun hsub x =>
       (fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus
         (hc.isPolyhedralSolidTorus j).1 (hT j) (hc.innerSubset j) (hspine j k hk) hsub x).2⟩

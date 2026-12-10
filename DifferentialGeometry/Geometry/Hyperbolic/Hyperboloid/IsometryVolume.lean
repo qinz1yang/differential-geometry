@@ -20,7 +20,7 @@ import all Mathlib.Topology.Metrizable.Basic
 @[expose] public section
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Hyperboloid

@@ -9,10 +9,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology Function
 open scoped ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Euclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -48,7 +48,7 @@ lemma iteratedWeakSobolevNorm_one_smooth_mul_le
               (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
                 (d := Module.finrank ℝ E) p i v Ω) p (volume.restrict Ω) := by
     intro v
-    have h := wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := Module.finrank ℝ E) 0 p Ω v
+    have h := Sobolev.Euclidean.wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := Module.finrank ℝ E) 0 p Ω v
     rw [show (0 : ℕ) + 1 = 1 from rfl] at h
     rw [h]
     simp only [DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_zero]
@@ -179,7 +179,7 @@ lemma iteratedWeakSobolevNorm_one_smooth_mul_le
   refine add_le_add (le_refl _) ?_
   exact le_self_add
 
-end Euclidean
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra

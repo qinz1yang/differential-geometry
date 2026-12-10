@@ -6,10 +6,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 @[expose] public section
 
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
 
 open _root_.Bundle MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -23,9 +23,9 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
-      ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
         IsSolutionOn (I := I) S D →
-        ∀ {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time),
+        ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : FlowMetricBall S time),
           B.IsRmControlled →
           Set.Ioo ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
           RiemannianMetricComplete (I := I) (S.metric (time : Real)) →
@@ -155,4 +155,4 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
     _ = ENNReal.ofReal
           (Real.sqrt (Q ^ Module.finrank Real E)) * B.volume := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall

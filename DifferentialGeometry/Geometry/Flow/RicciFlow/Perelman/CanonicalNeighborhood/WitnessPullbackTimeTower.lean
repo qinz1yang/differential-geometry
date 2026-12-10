@@ -14,7 +14,6 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +22,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -33,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem exists_closedWindow_pullback_metric_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (Phi : PartialDiffeomorph I I N M ∞)
@@ -53,7 +52,7 @@ theorem exists_closedWindow_pullback_metric_time_tower
       (fun q t ht x _hx => (hA q t ht x).2)
   refine ⟨B, ?_, hout, hderiv⟩
   intro t y hy v
-  rw [hvalue 0 t y hy v, hzero t, metricTensorField_apply]
+  rw [hvalue 0 t y hy v, hzero t, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

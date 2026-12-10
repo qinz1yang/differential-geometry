@@ -9,8 +9,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function TopologicalSpace Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Metric

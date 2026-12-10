@@ -11,14 +11,14 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Axi
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.AxialStratumDeformation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open HyperbolicConvexity AsymptoticRays BoundaryStabilizer
-open OrbifoldStrata FixedLocusGeometry LorentzExtremal StratumDeformation AxisGeometry
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -178,7 +178,7 @@ theorem axis_subset_fixedLocus_of_pointwise (hn : 1 ≤ n) (D : Subgroup (PO n 1
   obtain ⟨p, hp⟩ := hD
   rw [axis_eq_range_rayTo ξ η hne]
   rintro _ ⟨t, rfl⟩ γ
-  have hc := BoundaryFixedPoints.poConfFactor_eq_one_of_interior_fixed hn γ ξ (hξ γ) p (hp γ)
+  have hc := LorentzModel.Boundary.poConfFactor_eq_one_of_interior_fixed hn γ ξ (hξ γ) p (hp γ)
   simpa only [hc, Real.log_one, add_zero] using
     smul_axis_ray hn γ ξ η hne (hξ γ) (hη γ) t
 
@@ -221,7 +221,7 @@ theorem exists_exchanging_axial_extremal_of_isOpen (hn : 1 ≤ n)
     (Γ : Subgroup (PO n 1)) (hΓ : IsDiscrete (SetLike.coe Γ))
     {ε : ℝ} (hε : 0 ≤ ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
+      LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
     {σ : Set (HUpper n)} (hσ : σ.Nonempty)
     (hF : (fixedStratum hn Γ ε σ).Nonempty) (hproper : σ ≠ univ)
     (hopen : IsOpen (fixedStratum hn Γ ε σ)) :
@@ -252,4 +252,4 @@ theorem exists_exchanging_axial_extremal_of_isOpen (hn : 1 ≤ n)
   intro hsub
   exact hfoot (he ▸ hsub (axisFoot_mem ξ η hne x))
 
-end DifferentialGeometry.AxialStratumDeformation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

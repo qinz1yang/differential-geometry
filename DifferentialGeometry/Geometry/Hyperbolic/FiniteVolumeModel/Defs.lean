@@ -7,9 +7,7 @@ public section
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology
 open Set Filter
 open Manifold
@@ -30,7 +28,7 @@ structure FiniteVolumeHyperbolicModel where
   basepoint : Carrier
   curvature : hasConstantSectionalCurvature metric (-(1 / 4 : ℝ))
   complete : DifferentialGeometry.RiemannianMetricComplete metric
-  finite_volume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) Carrier metric univ < ⊤
+  finite_volume : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) Carrier metric univ < ⊤
 
 attribute [instance] FiniteVolumeHyperbolicModel.topology FiniteVolumeHyperbolicModel.charts FiniteVolumeHyperbolicModel.smooth
   FiniteVolumeHyperbolicModel.hausdorff FiniteVolumeHyperbolicModel.sigmaCompact FiniteVolumeHyperbolicModel.connected

@@ -11,11 +11,11 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.St
 noncomputable section
 
 open Set Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.FixedLocusGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful OrbifoldStrata
+open DifferentialGeometry.Hyperbolic
 
 variable {n : ℕ}
 
@@ -191,4 +191,4 @@ theorem incidence_chain_length_le (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   have hupp := locusRank_le (σ k)
   omega
 
-end DifferentialGeometry.FixedLocusGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

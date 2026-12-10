@@ -6,14 +6,13 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 public section
 
 noncomputable section
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -22,7 +21,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
 
 theorem RealizedFiniteHorn.exists_rescaled_local_window_threshold
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -42,7 +41,7 @@ theorem RealizedFiniteHorn.exists_rescaled_local_window_threshold
                       y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / Real.sqrt 3) →
                       S.scalar t y ≤ 12 ∧
-                      Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
+                      Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hbound⟩ :=
     exists_rescaled_local_curvature_cylinder hmod
   refine ⟨epsStar, c, C, hepsStar, hc, hC, ?_⟩
@@ -79,7 +78,7 @@ theorem RealizedFiniteHorn.exists_rescaled_local_window_threshold
     _ hq (hQ n) (H.maps j (x n)) habs
 
 theorem RealizedFiniteHorn.exists_original_source_local_solutions
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -87,8 +86,8 @@ theorem RealizedFiniteHorn.exists_original_source_local_solutions
             ∀ H : RealizedFiniteHorn X.toFlowSequence, ∀ x : ℕ → H.space,
               ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (x n),
                 ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-                  ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term (H.subseq j)).M),
-                    IsSolutionOn S (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)) ∧
+                  ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := (X.term (H.subseq j)).M),
+                    IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-(c / 6)) 0 (by linarith)) ∧
                     (∀ t, S.metric t =
                       scaleMetric (metricScalarAt H.metric (x n))
                         (zero_lt_one.trans_le (hQ n))
@@ -100,7 +99,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_solutions
                       y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / Real.sqrt 3) →
                       S.scalar t y ≤ 12 ∧
-                      Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
+                      Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hbound⟩ :=
     RealizedFiniteHorn.exists_rescaled_local_window_threshold hmod
   refine ⟨epsStar, c, C, hc, hepsStar, hC, ?_⟩
@@ -115,7 +114,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_solutions
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos (H.subseq j)], le_rfl⟩
   let P := parabolicSolution (X.term (H.subseq j)).S 0 q hq
-  let D := RealTimeInterval.closed (-(c / 6)) 0 (by linarith : -(c / 6) ≤ 0)
+  let D := Analysis.TimeInterval.RealTimeInterval.closed (-(c / 6)) 0 (by linarith : -(c / 6) ≤ 0)
   obtain ⟨hcenter, hlocal⟩ := hthreshold n j hj
   obtain ⟨hwindow, hcurv⟩ := hlocal hzero
   have hcarrier : D.carrier ⊆ (parabolicInterval (X.interval (H.subseq j)) 0 q hzero).carrier := by
@@ -144,7 +143,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_solutions
     change parabolicTime 0 q t ∈ (X.interval (H.subseq j)).carrier at htcarrier
     have hcomplete : RiemannianMetricComplete
         ((X.term (H.subseq j)).S.metric (parabolicTime 0 q t)) :=
-      ⟨MetricComplete.complete ((X.term (H.subseq j)).atTime (parabolicTime 0 q t))
+      ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete ((X.term (H.subseq j)).atTime (parabolicTime 0 q t))
         (X.complete (H.subseq j) (parabolicTime 0 q t) htcarrier)⟩
     exact hcomplete.scaleMetric q hq
   · rw [parabolicSolution_scalar]

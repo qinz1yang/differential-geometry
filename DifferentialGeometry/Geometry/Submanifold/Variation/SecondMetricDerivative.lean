@@ -14,7 +14,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian Riemannian.Variation Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative DifferentialGeometry.Geometry.Comparison.Variation DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -43,8 +43,8 @@ private theorem hasDerivAt_deriv_speedSq_local
     {f : ℝ × ℝ → M} {V : Set (ℝ × ℝ)}
     (hV : IsOpen V) (hf : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ f V)
     (hzero : (0, 0) ∈ V) :
-    HasDerivAt (deriv (fun s => speedSq (I := I) g (Function.curry f) s 0))
-      (2 * (indexFormIntegrand (I := I) g (fun u => f (0, u))
+    HasDerivAt (deriv (fun s => Curve.speedSq (I := I) g (Function.curry f) s 0))
+      (2 * (SecondVariation.indexFormIntegrand (I := I) g (fun u => f (0, u))
           (centralVariationField (I := I) (Function.curry f))
           (centralVariationField (I := I) (Function.curry f)) 0 +
         g.inner (f (0, 0))
@@ -56,20 +56,20 @@ private theorem hasDerivAt_deriv_speedSq_local
       (L := 0) (s := 0) le_rfl hV (by simpa using hzero) hf
   have hjoint : d =ᶠ[𝓝 (0, 0)] f :=
     heq.self_of_nhds 0 ⟨le_rfl, le_rfl⟩
-  have hd8 : IsSmoothVariation (I := I) (Function.curry d) := by
-    unfold IsSmoothVariation
+  have hd8 : Coordinates.IsSmoothVariation (I := I) (Function.curry d) := by
+    unfold Coordinates.IsSmoothVariation
     have hh : ContMDiff 𝓘(ℝ, ℝ × ℝ) I (8 : ℕ) d := hd.of_le (by decide)
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at hh
     exact hh
   have hfirst : (fun s => firstEnergyDensity (I := I) g (Function.curry d) s 0) =
-      deriv (fun s => speedSq (I := I) g (Function.curry d) s 0) :=
+      deriv (fun s => Curve.speedSq (I := I) g (Function.curry d) s 0) :=
     funext fun s => (firstEnergyDensity_hasDerivAt g (Function.curry d) hd8 s 0).deriv.symm
   have hsecond := secondEnergyDensity_hasDerivAt g (Function.curry d) hd8 0 0
   rw [hfirst] at hsecond
   have hformula :=
     secondEnergyDensity_zero_div_two_eq_indexFormIntegrand_add g (Function.curry d) hd8 0
   have hcoeff : secondEnergyDensity (I := I) g (Function.curry d) 0 0 =
-      2 * (indexFormIntegrand (I := I) g (fun u => d (0, u))
+      2 * (SecondVariation.indexFormIntegrand (I := I) g (fun u => d (0, u))
           (centralVariationField (I := I) (Function.curry d))
           (centralVariationField (I := I) (Function.curry d)) 0 +
         g.inner (d (0, 0))
@@ -95,17 +95,17 @@ private theorem hasDerivAt_deriv_speedSq_local
   let B : M → E → E → ℝ := fun p v w => g.inner p v w
   have hnorm := congrArg₂ (fun (p : M) (v : E) => B p v v) hbase hgrad
   have hcurvature := centralCurvatureDensity_eq_of_eventuallyEq (I := I) g hjoint
-  have hindex : indexFormIntegrand (I := I) g (fun u => d (0, u))
+  have hindex : SecondVariation.indexFormIntegrand (I := I) g (fun u => d (0, u))
       (centralVariationField (I := I) (Function.curry d))
       (centralVariationField (I := I) (Function.curry d)) 0 =
-      indexFormIntegrand (I := I) g (fun u => f (0, u))
+      SecondVariation.indexFormIntegrand (I := I) g (fun u => f (0, u))
         (centralVariationField (I := I) (Function.curry f))
         (centralVariationField (I := I) (Function.curry f)) 0 :=
     congrArg₂ (fun a b : ℝ => a - b) hnorm hcurvature
   have hpair := congrArg₂ (fun (p : M) (vw : E × E) => B p vw.1 vw.2)
     hbase (congrArg₂ (fun (v w : E) => (v, w)) hgradacc hvel)
-  have hspeed : (fun s => speedSq (I := I) g (Function.curry d) s 0) =ᶠ[𝓝 (0 : ℝ)]
-      fun s => speedSq (I := I) g (Function.curry f) s 0 :=
+  have hspeed : (fun s => Curve.speedSq (I := I) g (Function.curry d) s 0) =ᶠ[𝓝 (0 : ℝ)]
+      fun s => Curve.speedSq (I := I) g (Function.curry f) s 0 :=
     (speedSq_eventuallyEq g hjoint).comp_tendsto
       (continuous_id.prodMk continuous_const).continuousAt
   have hresult := hsecond.congr_of_eventuallyEq hspeed.deriv.symm
@@ -123,7 +123,7 @@ theorem hasDerivAt_deriv_gramDiagonal_local
     HasDerivAt (deriv (fun t => g.inner (F (t, z))
         (mfderiv 𝓘(ℝ, ℝ × A) I F (t, z) (0, v))
         (mfderiv 𝓘(ℝ, ℝ × A) I F (t, z) (0, v))))
-      (2 * (indexFormIntegrand (I := I) g (f 0)
+      (2 * (SecondVariation.indexFormIntegrand (I := I) g (f 0)
           (centralVariationField (I := I) f) (centralVariationField (I := I) f) 0 +
         g.inner (F (0, z))
           (covDerivAlong (I := I) g (f 0)
@@ -156,7 +156,7 @@ theorem hasDerivAt_deriv_gramDiagonal_local
     rw [zero_smul, add_zero]
   have htime : ∀ᶠ t in 𝓝 (0 : ℝ), (t, z) ∈ V :=
     (continuous_id.prodMk continuous_const).continuousAt (hV.mem_nhds hz)
-  have hspeed : (fun t => speedSq (I := I) g (Function.curry (F ∘ L)) t 0) =ᶠ[𝓝 (0 : ℝ)]
+  have hspeed : (fun t => Curve.speedSq (I := I) g (Function.curry (F ∘ L)) t 0) =ᶠ[𝓝 (0 : ℝ)]
       fun t => g.inner (F (t, z))
         (mfderiv 𝓘(ℝ, ℝ × A) I F (t, z) (0, v))
         (mfderiv 𝓘(ℝ, ℝ × A) I F (t, z) (0, v)) := by
@@ -169,7 +169,7 @@ theorem hasDerivAt_deriv_gramDiagonal_local
         (centralVariationAcceleration (I := I) g f) 0) w)
     (hbase 0) (hpartial 0 hz)
   exact hresult.congr_deriv (congrArg (fun r : ℝ =>
-    2 * (indexFormIntegrand (I := I) g (f 0)
+    2 * (SecondVariation.indexFormIntegrand (I := I) g (f 0)
       (centralVariationField (I := I) f) (centralVariationField (I := I) f) 0 + r)) hpair)
 
 end DifferentialGeometry.Geometry

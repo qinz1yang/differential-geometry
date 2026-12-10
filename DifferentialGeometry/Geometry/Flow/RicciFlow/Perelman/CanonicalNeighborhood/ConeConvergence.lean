@@ -12,53 +12,52 @@ open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Toponogov
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] EndAngles.metric
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-def _root_.DifferentialGeometry.Geometry.Neck.conePoint {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} (angles : EndAngles H)
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g} (angles : EndAngles H)
     (r : ℝ) (γ : EndRay H.endpoint) : ℝ × UniformSpace.Completion angles.quotient :=
   (r, angles.classOf γ)
 
-def hornAnnulusRelation {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+def hornAnnulusRelation {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     (angles : EndAngles H) (d : ℕ → ℝ) (a b : ℝ) (i : ℕ) :
     Set ((ℝ × UniformSpace.Completion angles.quotient) × W) :=
   {p | ∃ (r : ℝ) (γ : EndRay H.endpoint), r ∈ Set.Icc a b ∧
-      r * d i ∈ Set.Ioc 0 γ.length ∧ p.1 = conePoint angles r γ ∧
+      r * d i ∈ Set.Ioc 0 γ.length ∧ p.1 = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ ∧
       p.2 = γ.point (r * d i)}
 
-structure ConeAnnulusRealization {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+structure ConeAnnulusRealization {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     (angles : EndAngles H) (d : ℕ → ℝ) : Prop where
   angles_le : ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
     s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
-      endComparisonAngle γ γ' s t ≤ angles.angle γ γ'
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endComparisonAngle γ γ' s t ≤ angles.angle γ γ'
   lower : ∀ a b : ℝ, 0 < a → a < b → ∃ err : ℕ → ℝ, (∀ i, 0 < err i) ∧
     Filter.Tendsto err Filter.atTop (nhds 0) ∧ ∀ᶠ i in Filter.atTop,
       ∀ (γ γ' : EndRay H.endpoint) (r r' : ℝ), r ∈ Set.Icc a b → r' ∈ Set.Icc a b →
         r * d i ∈ Set.Ioc 0 γ.length → r' * d i ∈ Set.Ioc 0 γ'.length →
-        Metric.coneDistance (conePoint angles r γ) (conePoint angles r' γ') ≤
+        Metric.coneDistance (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r' γ') ≤
           dist (γ.point (r * d i)) (γ'.point (r' * d i)) / d i + err i
   dense : ∀ a b : ℝ, 0 < a → a < b → ∃ err : ℕ → ℝ, (∀ i, 0 < err i) ∧
     Filter.Tendsto err Filter.atTop (nhds 0) ∧ ∀ᶠ i in Filter.atTop,
       ∀ r ∈ Set.Icc a b, ∀ q : UniformSpace.Completion angles.quotient,
         ∃ γ : EndRay H.endpoint, r * d i ∈ Set.Ioc 0 γ.length ∧
-          Metric.coneDistance (r, q) (conePoint angles r γ) < err i
+          Metric.coneDistance (r, q) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ) < err i
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.dist_div_le_openConeDistance {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.dist_div_le_openConeDistance {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g}
     (angles : EndAngles H) {γ γ' : EndRay H.endpoint} {s t q : ℝ}
     (hs : s ∈ Set.Ioc 0 γ.length) (ht : t ∈ Set.Ioc 0 γ'.length) (hq : 0 < q)
-    (hcmp : endComparisonAngle γ γ' s t ≤ angles.angle γ γ') :
+    (hcmp : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endComparisonAngle γ γ' s t ≤ angles.angle γ γ') :
     dist (γ.point s) (γ'.point t) / q ≤
-      Metric.coneDistance (conePoint angles (s / q) γ) (conePoint angles (t / q) γ') := by
+      Metric.coneDistance (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles (s / q) γ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles (t / q) γ') := by
   have hs0 : 0 < s := hs.1
   have ht0 : 0 < t := ht.1
   obtain ⟨hθ0, hθπ⟩ := angles.range γ γ'
@@ -84,7 +83,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.dist_div_le_openConeDistance {
       Real.sqrt (s ^ 2 + t ^ 2 - 2 * s * t * Real.cos (angles.angle γ γ')) := by
     have h := Real.sqrt_le_sqrt hmain
     rwa [Real.sqrt_sq (dist_nonneg)] at h
-  have hcone : Metric.coneDistance (conePoint angles (s / q) γ) (conePoint angles (t / q) γ') =
+  have hcone : Metric.coneDistance (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles (s / q) γ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles (t / q) γ') =
       Real.sqrt (s ^ 2 + t ^ 2 - 2 * s * t * Real.cos (angles.angle γ γ')) / q := by
     have hdist : dist (angles.classOf γ : UniformSpace.Completion angles.quotient)
         (angles.classOf γ' : UniformSpace.Completion angles.quotient) = angles.angle γ γ' := by
@@ -96,9 +95,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.dist_div_le_openConeDistance {
     have hmin : min Real.pi (dist (angles.classOf γ : UniformSpace.Completion angles.quotient)
         (angles.classOf γ' : UniformSpace.Completion angles.quotient)) = angles.angle γ γ' := by
       rw [hdist, min_eq_right hθπ]
-    rw [show conePoint angles (s / q) γ =
+    rw [show DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles (s / q) γ =
         ((s / q : ℝ), (angles.classOf γ : UniformSpace.Completion angles.quotient)) from rfl,
-      show conePoint angles (t / q) γ' =
+      show DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles (t / q) γ' =
         ((t / q : ℝ), (angles.classOf γ' : UniformSpace.Completion angles.quotient)) from rfl]
     rw [Metric.coneDistance, hmin, harg]
     rw [Real.sqrt_div' (x := s ^ 2 + t ^ 2 - 2 * s * t * Real.cos (angles.angle γ γ'))
@@ -107,7 +106,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.dist_div_le_openConeDistance {
   rw [hcone]
   exact (div_le_div_iff_of_pos_right hq).mpr hsqrt
 
-theorem EndAngles.classOf_eq_of_common_point {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g}
+theorem EndAngles.classOf_eq_of_common_point {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g}
     (angles : EndAngles H) :
     ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint, ∀ t : ℝ, 0 < t → t < min a.length d →
       t ≤ b.length → a.point t = b.point t → angles.classOf a = angles.classOf b := by
@@ -120,7 +119,7 @@ theorem EndAngles.classOf_eq_of_common_point {g : SmoothRiemannianMetric Topolog
     exact hunique a b t ht htd htb hcontact s hs
 
 theorem nonempty_annularConvergence_of_coneAnnulusRealization
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (angles : EndAngles H)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g) (angles : EndAngles H)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hreal : ConeAnnulusRealization H angles d) :
@@ -192,7 +191,7 @@ theorem nonempty_annularConvergence_of_coneAnnulusRealization
     i hl hdense hci hrayi hiD
   refine ⟨hci, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rintro ⟨r₀, q₀⟩ w ⟨r, γ, hr, hrlen, hp1, hp2⟩
-    have hx : (r₀, q₀) = conePoint angles r γ := hp1
+    have hx : (r₀, q₀) = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ := hp1
     have hw : w = γ.point (r * d i) := hp2
     have hxr : (r₀, q₀).1 = r := by rw [hx]; rfl
     constructor
@@ -206,7 +205,7 @@ theorem nonempty_annularConvergence_of_coneAnnulusRealization
   · rintro x hx
     obtain ⟨r, q⟩ := x
     obtain ⟨γ, hlen, hclose⟩ := hdense r hx q
-    exact ⟨conePoint angles r γ, γ.point (r * d i), ⟨r, γ, hx, hlen, rfl, rfl⟩,
+    exact ⟨DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ, γ.point (r * d i), ⟨r, γ, hx, hlen, rfl, rfl⟩,
       hclose.trans_le (herr_ge_ed a b ha hab i)⟩
   · intro w hw
     have hw' : dist (w : UniformSpace.Completion W) H.endpoint ≤ b * d i :=
@@ -224,15 +223,15 @@ theorem nonempty_annularConvergence_of_coneAnnulusRealization
     have hpt : γ.point (dist (w : UniformSpace.Completion W) H.endpoint / d i * d i) = w := by
       rw [hdiv]
       exact hγpt
-    refine ⟨conePoint angles (dist (w : UniformSpace.Completion W) H.endpoint / d i) γ, w,
+    refine ⟨DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles (dist (w : UniformSpace.Completion W) H.endpoint / d i) γ, w,
       ⟨_, γ, hw, hrlen, rfl, hpt.symm⟩, ?_⟩
     · rw [dist_self, zero_div]
       exact herrpos a b i
   · rintro ⟨r₀, q₀⟩ w ⟨r₁, q₁⟩ z ⟨r, γ, hr, hrlen, hp1, hp2⟩
       ⟨r', γ', hr', hr'len, hp1', hp2'⟩
-    have hx : (r₀, q₀) = conePoint angles r γ := hp1
+    have hx : (r₀, q₀) = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ := hp1
     have hw : w = γ.point (r * d i) := hp2
-    have hy : (r₁, q₁) = conePoint angles r' γ' := hp1'
+    have hy : (r₁, q₁) = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r' γ' := hp1'
     have hz : z = γ'.point (r' * d i) := hp2'
     have hl' := hl γ γ' r r' hr hr' hrlen hr'len
     have hsD : r * d i ∈ Set.Ioc 0 (min γ.length Dang) :=
@@ -242,8 +241,8 @@ theorem nonempty_annularConvergence_of_coneAnnulusRealization
       ⟨mul_pos (lt_of_lt_of_le ha hr'.1) (hpos i),
         le_min hr'len.2 ((mul_le_mul_of_nonneg_right hr'.2 (le_of_lt (hpos i))).trans hiD)⟩
     have hupp : dist (γ.point (r * d i)) (γ'.point (r' * d i)) / d i ≤
-        Metric.coneDistance (conePoint angles r γ) (conePoint angles r' γ') := by
-      have h := dist_div_le_openConeDistance angles hrlen hr'len (hpos i)
+        Metric.coneDistance (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r' γ') := by
+      have h := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.dist_div_le_openConeDistance angles hrlen hr'len (hpos i)
         (hangle γ γ' (r * d i) (r' * d i) hsD htD)
       rwa [mul_div_cancel_right₀ r (ne_of_gt (hpos i)),
         mul_div_cancel_right₀ r' (ne_of_gt (hpos i))] at h
@@ -252,7 +251,7 @@ theorem nonempty_annularConvergence_of_coneAnnulusRealization
     refine ⟨by linarith [hupp, herrpos a b i],
       by linarith [hl', herr_gt_el a b ha hab i]⟩
   · rintro ⟨r₀, q₀⟩ w ⟨r, γ, hr, hrlen, hp1, hp2⟩
-    have hx : (r₀, q₀) = conePoint angles r γ := hp1
+    have hx : (r₀, q₀) = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ := hp1
     have hw : w = γ.point (r * d i) := hp2
     have hxr : (r₀, q₀).1 = r := by rw [hx]; rfl
     have hdist : dist (w : UniformSpace.Completion W) H.endpoint = r * d i := by
@@ -264,12 +263,12 @@ theorem nonempty_annularConvergence_of_coneAnnulusRealization
     refine ⟨1, ray, ⟨ha1.le, hb1.le⟩, by simpa using hd i, rfl, ?_⟩
     simp
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_cone_convergence_of_coneAnnulusRealization
-    (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.finite_horn_cone_convergence_of_coneAnnulusRealization
+    (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         ConeAnnulusRealization H angles d) :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         Nonempty (AnnularConvergence H angles ray d) := by
@@ -278,29 +277,29 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_cone_convergence_o
     nonempty_annularConvergence_of_coneAnnulusRealization H angles ray d hd hzero
       (hcone g H hdepth angles ray d hd hzero)⟩
 
-structure ConeDistanceRealization {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+structure ConeDistanceRealization {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     (angles : EndAngles H) (d : ℕ → ℝ) : Prop where
   lower : ∀ a b : ℝ, 0 < a → a < b → ∃ err : ℕ → ℝ, (∀ i, 0 < err i) ∧
     Filter.Tendsto err Filter.atTop (nhds 0) ∧ ∀ᶠ i in Filter.atTop,
       ∀ (γ γ' : EndRay H.endpoint) (r r' : ℝ), r ∈ Set.Icc a b → r' ∈ Set.Icc a b →
         r * d i ∈ Set.Ioc 0 γ.length → r' * d i ∈ Set.Ioc 0 γ'.length →
-        Metric.coneDistance (conePoint angles r γ) (conePoint angles r' γ') ≤
+        Metric.coneDistance (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r' γ') ≤
           dist (γ.point (r * d i)) (γ'.point (r' * d i)) / d i + err i
   dense : ∀ a b : ℝ, 0 < a → a < b → ∃ err : ℕ → ℝ, (∀ i, 0 < err i) ∧
     Filter.Tendsto err Filter.atTop (nhds 0) ∧ ∀ᶠ i in Filter.atTop,
       ∀ r ∈ Set.Icc a b, ∀ q : UniformSpace.Completion angles.quotient,
         ∃ γ : EndRay H.endpoint, r * d i ∈ Set.Ioc 0 γ.length ∧
-          Metric.coneDistance (r, q) (conePoint angles r γ) < err i
+          Metric.coneDistance (r, q) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.conePoint angles r γ) < err i
 
 omit [SigmaCompactSpace W] in
-theorem endRayAngle_eq_of_endAngles {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+theorem endRayAngle_eq_of_endAngles {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     {d : ℝ} (hd : 0 < d)
     (hmono : ∀ a b : EndRay H.endpoint,
-      CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
-        (radialComparisonAngle (endRayFamily H.endpoint) a b))
+      CoordinatewiseNonincreasingOn (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayLength H.endpoint d a) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayLength H.endpoint d b)
+        (radialComparisonAngle (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayFamily H.endpoint) a b))
     (angles : EndAngles H) (a b : EndRay H.endpoint) :
-    angles.angle a b = endRayAngle H.endpoint d a b := by
-  have hlim : Filter.Tendsto (fun p : ℝ × ℝ => endComparisonAngle a b p.1 p.2)
+    angles.angle a b = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayAngle H.endpoint d a b := by
+  have hlim : Filter.Tendsto (fun p : ℝ × ℝ => DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endComparisonAngle a b p.1 p.2)
       (𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ)) (nhds (angles.angle a b)) := by
     rw [Metric.tendsto_nhds]
     intro eta heta
@@ -313,61 +312,61 @@ theorem endRayAngle_eq_of_endAngles {g : SmoothRiemannianMetric Topology.Manifol
   exact tendsto_nhds_unique hlim (tendsto_endRayAngle H hd hmono a b)
 
 omit [SigmaCompactSpace W] in
-theorem exists_d_endComparisonAngle_le_angle {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+theorem exists_d_endComparisonAngle_le_angle {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     {d : ℝ} (hd : 0 < d)
     (hmono : ∀ a b : EndRay H.endpoint,
-      CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
-        (radialComparisonAngle (endRayFamily H.endpoint) a b))
+      CoordinatewiseNonincreasingOn (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayLength H.endpoint d a) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayLength H.endpoint d b)
+        (radialComparisonAngle (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayFamily H.endpoint) a b))
     (angles : EndAngles H) :
     ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
       s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
-        endComparisonAngle γ γ' s t ≤ angles.angle γ γ' := by
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endComparisonAngle γ γ' s t ≤ angles.angle γ γ' := by
   refine ⟨d, hd, ?_⟩
   intro γ γ' s t hs ht
   rw [endRayAngle_eq_of_endAngles H hd hmono angles γ γ']
-  rw [endRayAngle, limitingRadialAngle, ← radialComparisonAngle_endRay]
-  exact le_csSup (positiveRectangleValues_radial_bddAbove (endRayLength H.endpoint d)
-    (endRayFamily H.endpoint) γ γ') ⟨s, hs, t, ht, rfl⟩
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayAngle, limitingRadialAngle, ← DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.radialComparisonAngle_endRay]
+  exact le_csSup (positiveRectangleValues_radial_bddAbove (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayLength H.endpoint d)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endRayFamily H.endpoint) γ γ') ⟨s, hs, t, ht, rfl⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_endComparisonAngle_le_angle :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.finite_horn_endComparisonAngle_le_angle :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ angles : EndAngles H,
       ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
         s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
-          endComparisonAngle γ γ' s t ≤ angles.angle γ γ' := by
-  obtain ⟨H₀, hH₀, hmono⟩ := finite_horn_end_angle_monotone (W := W)
+          DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endComparisonAngle γ γ' s t ≤ angles.angle γ γ' := by
+  obtain ⟨H₀, hH₀, hmono⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.finite_horn_end_angle_monotone (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth angles
   obtain ⟨d, hd, hmonoH⟩ := hmono g H hdepth
   exact exists_d_endComparisonAngle_le_angle H hd hmonoH angles
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.coneAnnulusRealization_of_coneDistanceRealization
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.coneAnnulusRealization_of_coneDistanceRealization
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     {d : ℕ → ℝ}
     (hangle : ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
       s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
-        endComparisonAngle γ γ' s t ≤ angles.angle γ γ')
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.endComparisonAngle γ γ' s t ≤ angles.angle γ γ')
     (h : ConeDistanceRealization H angles d) : ConeAnnulusRealization H angles d :=
   ⟨hangle, h.lower, h.dense⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_cone_convergence_of_coneDistanceRealization
-    (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.finite_horn_cone_convergence_of_coneDistanceRealization
+    (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         ConeDistanceRealization H angles d) :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         Nonempty (AnnularConvergence H angles ray d) := by
   obtain ⟨H₀, hH₀, hcone⟩ := h
-  obtain ⟨H₁, hH₁, hangle⟩ := finite_horn_endComparisonAngle_le_angle (W := W)
+  obtain ⟨H₁, hH₁, hangle⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.finite_horn_endComparisonAngle_le_angle (W := W)
   refine ⟨max H₀ H₁, lt_max_of_lt_left hH₀, ?_⟩
   intro g H hdepth angles ray d hd hzero
   have hdepth₀ : H₀ ≤ H.collarDepth := (le_max_left H₀ H₁).trans hdepth
   have hdepth₁ : H₁ ≤ H.collarDepth := (le_max_right H₀ H₁).trans hdepth
   exact nonempty_annularConvergence_of_coneAnnulusRealization H angles ray d hd hzero
-    (coneAnnulusRealization_of_coneDistanceRealization (hangle g H hdepth₁ angles)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.coneAnnulusRealization_of_coneDistanceRealization (hangle g H hdepth₁ angles)
       (hcone g H hdepth₀ angles ray d hd hzero))
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn

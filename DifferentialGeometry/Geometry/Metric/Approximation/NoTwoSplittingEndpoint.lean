@@ -9,22 +9,21 @@ public section
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 
 theorem exists_nearby_endpoint_of_no_two_splitting
     {X : Type u} {Y : Type w} [MetricSpace X] [MetricSpace Y] [CompleteSpace Y]
     {p : X} {q : Y} {e β₂ Δ : ℝ}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) e)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) e)
     (hβ₂ : 0 < β₂) (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ) (he : e < β₂ / 100)
-    (hno : ¬ HasEuclideanSplitting.{u, v} p 2 β₂)
+    (hno : ¬ SplittingRank.HasEuclideanSplitting.{u, v} p 2 β₂)
     (hsegments : ∀ a b : Y, ∃ γ : Icc (0 : ℝ) 1 → Y, Continuous γ ∧
       γ ⟨0, by norm_num⟩ = a ∧ γ ⟨1, by norm_num⟩ = b ∧
       ∀ s t, dist (γ s) (γ t) = dist a b * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set Y)) (hdim : dimH (univ : Set Y) ≤ 1)
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) (hdim : dimH (univ : Set Y) ≤ 1)
     (hlarge : ∃ a b : Y, 500 * Δ < dist a b) :
     (∃ C : ℝ, 500 * Δ < C ∧ ∃ f : Y ≃ᵢ Icc (0 : ℝ) C, (f q).val < Δ / 2) ∨
       (∃ f : Y ≃ᵢ Ici (0 : ℝ), (f q).val < Δ / 2) :=
@@ -34,10 +33,10 @@ theorem exists_nearby_endpoint_of_no_two_splitting
 
 theorem splitting_one_and_no_two_of_mem_scaledSplittingStratum_one
     {M : Type u} [m : MetricSpace M] {ρ : M → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {p : M}
-    (hp : p ∈ scaledSplittingStratum.{u, v} ρ hρ β 1) :
-    @HasEuclideanSplitting.{u, v} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 1 (β 1) ∧
-      ¬ @HasEuclideanSplitting.{u, v} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 (β 2) := by
+    (hp : p ∈ SplittingRankStrata.scaledSplittingStratum.{u, v} ρ hρ β 1) :
+    @SplittingRank.HasEuclideanSplitting.{u, v} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 1 (β 1) ∧
+      ¬ @SplittingRank.HasEuclideanSplitting.{u, v} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 (β 2) := by
   obtain ⟨_, hyes, hno⟩ := scaledSplittingRank_eq_iff.mp hp
   exact ⟨hyes one_ne_zero, hno 2 (by decide) (by decide)⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -22,28 +22,27 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric.Collar
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)] [SigmaCompactSpace M]
 
 theorem exists_fixed_collar_minimizer_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
-      (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
-      Metric.Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Neck.Cylinder)
+      (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+      (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder M ∞)
+      (U : Set Neck.Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
+      DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       univ ×ˢ Icc (-H₀) H₀ ⊆ U → ∀ p q : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (p, 0) ∧ gamma 1 = F (q, 0) ∧
-        ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
+        ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ gamma ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         metricPathELength (g 0) gamma 0 1 = riemannianEDistOf (g 0) (F (p, 0)) (F (q, 0)) := by
   obtain ⟨H₀, hH₀, htrap⟩ := exists_uniform_ambient_collar_trapping (M := M)
@@ -72,16 +71,16 @@ theorem exists_fixed_collar_minimizer_depth :
   simpa only [hstart, hend] using hnear
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel W)] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)] [SigmaCompactSpace W]
 
 theorem exists_finiteHorn_collar_minimizer_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ IsCompact (F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         ∀ q r : Sphere 2, ∃ gamma : ℝ → W,
           gamma 0 = F (q, 0) ∧ gamma 1 = F (r, 0) ∧
-          ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
           metricPathELength g gamma 0 1 = riemannianEDistOf g (F (q, 0)) (F (r, 0)) := by
   obtain ⟨H₀, hH₀, hminimize⟩ := exists_fixed_collar_minimizer_depth (M := W)
@@ -91,7 +90,7 @@ theorem exists_finiteHorn_collar_minimizer_depth :
   refine ⟨i, ?_⟩
   intro x hx
   obtain ⟨C, F, p, hcenter, _hsection, hsource, hQ, ⟨cmp⟩⟩ := htail x hx
-  have hsubset : (univ ×ˢ Icc (-H₀) H₀ : Set Cylinder) ⊆
+  have hsubset : (univ ×ˢ Icc (-H₀) H₀ : Set Neck.Cylinder) ⊆
       univ ×ˢ Icc (-H.collarDepth) H.collarDepth := by
     intro z hz
     exact ⟨hz.1, ⟨(neg_le_neg hdepth).trans hz.2.1, hz.2.2.trans hdepth⟩⟩
@@ -112,11 +111,11 @@ theorem exists_finiteHorn_collar_minimizer_depth :
     (ENNReal.ofReal_ne_zero_iff.mpr (Real.sqrt_pos.mpr hQ)) ENNReal.ofReal_ne_top).mp hlength
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
-theorem FiniteHorn.finiteHorn_tail_ball_capture (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
+theorem FiniteHorn.finiteHorn_tail_ball_capture (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ univ ×ˢ Icc (-H.collarDepth) H.collarDepth ⊆ F.source ∧
         ∃ hQ : 0 < metricScalarAt g x,
           riemannianBallOf (scaleMetric (metricScalarAt g x) hQ g) x (H.collarDepth / 2) ⊆
@@ -128,24 +127,24 @@ theorem FiniteHorn.finiteHorn_tail_ball_capture (g : SmoothRiemannianMetric Topo
   intro x hx
   obtain ⟨C, F, p, hcenter, _hsection, hsource, hQ, ⟨cmp⟩⟩ := htail x hx
   refine ⟨F, p, hcenter, hsource, hQ, ?_, ?_⟩
-  · have hc := collar_ball_subset_image C (fun _ => scaleMetric (metricScalarAt g x) hQ g) F
+  · have hc := Neck.collar_ball_subset_image C (fun _ => scaleMetric (metricScalarAt g x) hQ g) F
       cmp rfl (by linarith [H.neck_precision_small]) (by simp) H.collar_depth_pos
       hsource (fun _ hy => hy) p
     simpa only [hcenter] using hc
   · intro r hr
-    have hc := collar_isCompact_closedBall C (fun _ => scaleMetric (metricScalarAt g x) hQ g) F
+    have hc := Neck.collar_isCompact_closedBall C (fun _ => scaleMetric (metricScalarAt g x) hQ g) F
       cmp rfl (by linarith [H.neck_precision_small]) (by simp) H.collar_depth_pos hr
       hsource (fun _ hy => hy) p
     simpa only [hcenter] using hc
 
 theorem exists_finiteHorn_ambient_collar_trapping_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ univ ×ˢ Icc (-H₀) H₀ ⊆ F.source ∧
         IsCompact (F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         ∃ hQ : 0 < metricScalarAt g x, ∀ (q r : Sphere 2) (gamma : ℝ → W),
-          ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
+          ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
           gamma 0 = F (q, 0) → gamma 1 = F (r, 0) →
           metricPathELength (scaleMetric (metricScalarAt g x) hQ g) gamma 0 1 ≤
             riemannianEDistOf (scaleMetric (metricScalarAt g x) hQ g) (gamma 0) (gamma 1) +
@@ -158,7 +157,7 @@ theorem exists_finiteHorn_ambient_collar_trapping_depth :
   refine ⟨i, ?_⟩
   intro x hx
   obtain ⟨C, F, p, hcenter, _hsection, hsource, hQ, ⟨cmp⟩⟩ := htail x hx
-  have hsubset : (univ ×ˢ Icc (-H₀) H₀ : Set Cylinder) ⊆
+  have hsubset : (univ ×ˢ Icc (-H₀) H₀ : Set Neck.Cylinder) ⊆
       univ ×ˢ Icc (-H.collarDepth) H.collarDepth := by
     intro z hz
     exact ⟨hz.1, ⟨(neg_le_neg hdepth).trans hz.2.1, hz.2.2.trans hdepth⟩⟩
@@ -173,31 +172,31 @@ theorem exists_finiteHorn_ambient_collar_trapping_depth :
     (by linarith [H.neck_precision_small]) (by simp) hsource hsubset
 
 theorem exists_finiteHorn_collar_shortening_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ univ ×ˢ Icc (-H₀) H₀ ⊆ F.source ∧
-        ∃ hQ : 0 < metricScalarAt g x, ∀ gamma : ℝ → Cylinder,
-          ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc (0 : ℝ) 1) →
+        ∃ hQ : 0 < metricScalarAt g x, ∀ gamma : ℝ → Neck.Cylinder,
+          ContMDiffOn 𝓘(ℝ, ℝ) Neck.CylinderModel 1 gamma (Icc (0 : ℝ) 1) →
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ univ ×ˢ Icc (-H₀) H₀) →
           (gamma 0).2 = 0 → (gamma 1).2 = 0 →
           (∃ s ∈ Icc (0 : ℝ) 1, H₀ ≤ |(gamma s).2|) →
           ∃ shortcut : ℝ → W,
             shortcut 0 = F (gamma 0) ∧ shortcut 1 = F (gamma 1) ∧
-            ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 shortcut (Icc (0 : ℝ) 1) ∧
+            ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 shortcut (Icc (0 : ℝ) 1) ∧
             (∀ s ∈ Icc (0 : ℝ) 1, shortcut s ∈ F '' (univ ×ˢ ({0} : Set ℝ))) ∧
             metricPathELength (scaleMetric (metricScalarAt g x) hQ g) shortcut 0 1 +
                 ENNReal.ofReal (1 / 2 : ℝ) <
               metricPathELength (scaleMetric (metricScalarAt g x) hQ g)
-                ((F : Cylinder → W) ∘ gamma) 0 1 := by
-  obtain ⟨H₀, hH₀, hshortening⟩ := exists_fixed_collar_shortening_constants (M := W)
+                ((F : Neck.Cylinder → W) ∘ gamma) 0 1 := by
+  obtain ⟨H₀, hH₀, hshortening⟩ := Neck.exists_fixed_collar_shortening_constants (M := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨i, htail⟩ := H.cylindrical_tail
   refine ⟨i, ?_⟩
   intro x hx
   obtain ⟨C, F, p, hcenter, _hsection, hsource, hQ, ⟨cmp⟩⟩ := htail x hx
-  have hsubset : (univ ×ˢ Icc (-H₀) H₀ : Set Cylinder) ⊆
+  have hsubset : (univ ×ˢ Icc (-H₀) H₀ : Set Neck.Cylinder) ⊆
       univ ×ˢ Icc (-H.collarDepth) H.collarDepth := by
     intro z hz
     exact ⟨hz.1, ⟨(neg_le_neg hdepth).trans hz.2.1, hz.2.2.trans hdepth⟩⟩
@@ -214,10 +213,10 @@ theorem exists_finiteHorn_collar_shortening_depth :
 namespace FiniteHorn
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
 theorem finiteHorn_scalar_radius_lower_bound
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ i, ∀ x ∈ H.subend i,
       H.collarDepth ^ 2 / 16 ≤
         metricScalarAt g x * dist (x : UniformSpace.Completion W) H.endpoint ^ 2 := by
@@ -244,25 +243,25 @@ end FiniteHorn
 
 variable [SigmaCompactSpace W]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_connectors_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn g),
+theorem exists_finiteHorn_compact_connectors_depth :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
         ∀ A B : Set W, IsCompact A → IsCompact B →
           A ⊆ H.subend inner → B ⊆ H.subend inner →
           ∃ K : Set W, IsCompact K ∧ ∀ x ∈ A, ∀ y ∈ B,
             ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
-              ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
+              ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ gamma ∧
               (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K) ∧
               ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
                 dist (gamma s) (gamma t) = |s - t| * dist x y := by
   obtain ⟨Hsave, hHsave, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth (W := W)
-  obtain ⟨Hmin, hHmin, hmin⟩ := _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimizer_depth (W := W)
+  obtain ⟨Hmin, hHmin, hmin⟩ := _root_.DifferentialGeometry.Geometry.Comparison.Ends.exists_finiteHorn_deep_minimizer_depth (W := W)
   refine ⟨max Hsave Hmin, hHsave.trans_le (le_max_left _ _), ?_⟩
   intro g H hdepth outer
   obtain ⟨j, hj, hconnect⟩ := hmin g H ((le_max_right _ _).trans hdepth) outer
-  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨k, hk⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hd
+  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨k, hk⟩ := _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_subend_radial_small g H hd
   have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
   refine ⟨max j k, (closure_mono (hmono (le_max_left j k))).trans hj, ?_⟩
   intro A B hA hB hAin hBin
@@ -279,7 +278,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_conn
     have h := hsave g H ((le_max_left _ _).trans hdepth) a b
     rwa [ha, hb, ← haRad, ← hbRad] at h
   obtain ⟨eps, heps, K, hK, htrap⟩ :=
-    _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_compact_near_minimizing_hull g H outer hA hB hgap
+    _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.exists_compact_near_minimizing_hull g H outer hA hB hgap
   refine ⟨K, hK, ?_⟩
   intro x hx y hy
   obtain ⟨gamma, hstart, hend, hsmooth, hmem, hdist⟩ :=
@@ -295,4 +294,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_conn
   nlinarith
 
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison.Ends

@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -659,7 +659,7 @@ theorem timeSlabAbsQuadCont
     intro i
     change Continuous (Prod.snd ∘ Subtype.val : P → TangentBundle I M)
     exact continuous_snd.comp continuous_subtype_val
-  have hEval := TensorMultilinear.continuous_section_apply_base
+  have hEval := Multilinear.Bundle.continuous_section_apply_base
     (𝕜 := Real) (I := I) (M := M) (P := P) (n := 2)
     b hb T hT v hv
   change Continuous (fun p : P ↦
@@ -690,7 +690,7 @@ theorem metric_lower_icc
       Continuous
         (fun p : MetricUnitTangentTimeSlab (I := I) (M := M) G K =>
           |tensorQuadraticForm (I := I) (M := M)
-            (Tensor0SBundle.metricTensorField (I := I) gRef
+            (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) gRef
               (MetricUnitTangentTimeSlab.base (I := I) (M := M) p))
             (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)|) := by
     change Continuous (fun p : MetricUnitTangentTimeSlab (I := I) (M := M) G K =>
@@ -699,7 +699,7 @@ theorem metric_lower_icc
       (continuous_snd.comp continuous_subtype_val)).abs
   obtain ⟨C, hC, hbound⟩ :=
     compactUnitTimeSlab_absBound (I := I) (M := M) G
-      (fun _ x => Tensor0SBundle.metricTensorField (I := I) gRef x)
+      (fun _ x => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) gRef x)
       K hcompact hcont
   have hC1 : 0 < C + 1 := by linarith
   refine ⟨(C + 1)⁻¹, inv_pos.mpr hC1, ?_⟩
@@ -716,7 +716,7 @@ theorem metric_lower_icc
     · exact ((G t).pos x v hv).le
   have hraw := hbound t (by simpa only [K] using ht) x v
   have href_le : gRef.inner x v v ≤ C * (G t).inner x v v := by
-    simpa [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply,
+    simpa [tensorQuadraticForm, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply,
       abs_of_nonneg href] using hraw
   have hratio : (C + 1)⁻¹ * C ≤ 1 :=
     (inv_mul_le_one₀ hC1).2 (by linarith)

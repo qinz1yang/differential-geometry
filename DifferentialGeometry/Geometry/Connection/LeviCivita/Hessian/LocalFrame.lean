@@ -12,8 +12,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open DifferentialGeometry.Geometry.Coordinates
 open scoped BigOperators Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -40,11 +40,11 @@ def scalHessFrame
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection (I := I) (M := M) cov
       hcov
   let nablaRic :=
-    totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 cov Ric (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      2 cov Ric (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         2 cov hcov Ric)
   let nabla2Ric :=
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       3 cov nablaRic x
   ∑ k : CoordinateIdx (𝕜 := Real) E,
     ∑ l : CoordinateIdx (𝕜 := Real) E,
@@ -68,7 +68,7 @@ theorem scalHessFrameSymm
       scalHessFrame (I := I) (M := M) g F hx gInv j i := by
   dsimp only [scalHessFrame]
   exact
-    DifferentialGeometry.Geometry.Connection.scalar_curvature_hessian_trace_symmetric (I := I) (M := M) (g := g)
+    DifferentialGeometry.Geometry.Curvature.Metric.scalar_curvature_hessian_trace_symmetric (I := I) (M := M) (g := g)
       (basis := F.basisAt hx) gInv hinv i j
 
 def frameInvMetric
@@ -76,7 +76,7 @@ def frameInvMetric
     {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {x : M} (hx : x ∈ F.domain)
     (i j : CoordinateIdx (𝕜 := Real) E) : Real :=
-  basisInvMetric (I := I) (M := M) g x (F.basisAt hx) i j
+  InverseMetric.basisInvMetric (I := I) (M := M) g x (F.basisAt hx) i j
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I 1 M]
     [SigmaCompactSpace M] [T2Space M] in
@@ -88,7 +88,7 @@ theorem frameInvMetric_real
     MetricInverseInBasis (I := I) (M := M) g x (F.basisAt hx)
       (frameInvMetric (I := I) (M := M) g F hx) := by
   change MetricInverseInBasis (I := I) (M := M) g x (F.basisAt hx)
-    (basisInvMetric (I := I) (M := M) g x (F.basisAt hx))
+    (InverseMetric.basisInvMetric (I := I) (M := M) g x (F.basisAt hx))
   exact basisInvMetric_isInverse (I := I) (M := M) (g := g) (x := x)
     (basis := F.basisAt hx)
 

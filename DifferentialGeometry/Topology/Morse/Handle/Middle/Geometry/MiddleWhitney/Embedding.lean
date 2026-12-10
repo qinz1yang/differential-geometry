@@ -16,7 +16,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -32,7 +32,7 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 
 theorem isThin_leftSphere (D : GradientLikeStrip I f a b crit) (q : M) (hq : q ∈ crit) {ε : ℝ}
     (hε : 0 < ε) (hR : 2 * ε < (D.chart q hq).R ^ 2) (c : ℝ) :
-    IndexOnePartner.isThin I ((D.chart q hq).k - 1) (D.leftSphere q hq ε c) := by
+    Morse.Handle.Partners.isThin I ((D.chart q hq).k - 1) (D.leftSphere q hq ε c) := by
   classical
   set d := D.chart q hq with hd
   have hεR : 2 * ε ≤ d.R ^ 2 := hR.le
@@ -130,7 +130,7 @@ theorem isThin_leftSphere (D : GradientLikeStrip I f a b crit) (q : M) (hq : q �
 
 theorem isThin_rightSphere (D : GradientLikeStrip I f a b crit) (p : M) (hp : p ∈ crit) {ε : ℝ}
     (hε : 0 < ε) (hR : 2 * ε < (D.chart p hp).R ^ 2) (c : ℝ) :
-    IndexOnePartner.isThin I (n - (D.chart p hp).k - 1) (D.rightSphere p hp ε c) := by
+    Morse.Handle.Partners.isThin I (n - (D.chart p hp).k - 1) (D.rightSphere p hp ε c) := by
   classical
   set d := D.chart p hp with hd
   have hcard : ∀ i : Fin (n - d.k), Fintype.card {j : Fin (n - d.k) // j ≠ i} = n - d.k - 1 := by
@@ -196,10 +196,10 @@ theorem isThin_rightSphere (D : GradientLikeStrip I f a b crit) (p : M) (hp : p 
       by_cases ht : d.k ≤ t.val
       · simp only [Y, ht, ↓reduceDIte]
         have hyt : y t = posPart d.hk y ⟨t.val - d.k, by omega⟩ := by
-          rw [ModelField.posPart_apply]
+          rw [Morse.Strip.Foundations.posPart_apply]
           congr 1
           ext
-          simp [DifferentialGeometry.Topology.Morse.CellAttachment.posIdx]
+          simp [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posIdx]
           omega
         rw [hyt]
         by_cases hj : (⟨t.val - d.k, by omega⟩ : Fin (n - d.k)) = i
@@ -214,7 +214,7 @@ theorem isThin_rightSphere (D : GradientLikeStrip I f a b crit) (p : M) (hp : p 
       · simp only [Y, ht, ↓reduceDIte]
         have ht' : t.val < d.k := by omega
         have h0 : negPart d.hk y ⟨t.val, ht'⟩ = 0 := by rw [hy.1]; rfl
-        rw [ModelField.negPart_apply] at h0
+        rw [Morse.Strip.Foundations.negPart_apply] at h0
         rw [← h0]
         congr 1
     refine mem_iUnion.2 ⟨(i, b), w, ⟨?_, ?_⟩, ?_⟩
@@ -665,7 +665,7 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     apply hU _ (Ioo_subset_Icc_self ht1) p hp
     refine ⟨t • y, ?_, rfl⟩
     change morseNorm n (t • y) < (D.chart p hp).r₀
-    rw [CancelModel.morseNorm_smul, abs_of_pos ht2.1]
+    rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos ht2.1]
     have hr₀ := (D.chart p hp).hr₀
     calc t * morseNorm n y ≤ t * (D.chart p hp).r₀ := mul_le_mul_of_nonneg_left hy' ht2.1.le
       _ < (D.chart p hp).r₀ := mul_lt_of_lt_one_left hr₀ ht2.2
@@ -706,7 +706,7 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         rw [π_eq_self_of_level (hFc y hy.1)]
         exact hFO y hy.1 (hKc4 y hy)
       · exact Or.inl ⟨hx, mem_univ _⟩
-  obtain ⟨F', hF'sm, -, hF'P, hF'O⟩ := IndexOnePartner.exists_smooth_approx hFamc hFamper
+  obtain ⟨F', hF'sm, -, hF'P, hF'O⟩ := Morse.Handle.Partners.exists_smooth_approx hFamc hFamper
     (hU₁o.union hU₂o) hUper hFamsm hPc hPper hPU hPs hO'o hdiag
   have hFamE : ∀ y : Fin 2 → ℝ, |y 0| ≤ 2 → |y 1| < 3 → y ∈ K →
       Fam (y 0 / 8) ((y 1 + 4) / 8) = G y := by
@@ -863,33 +863,33 @@ theorem exists_whitney_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
     · split_ifs
       · exact hSRc
       · exact isClosed_empty
-  have hthinL : IndexOnePartner.isThin I ℓ SL := by
+  have hthinL : Morse.Handle.Partners.isThin I ℓ SL := by
     have h := D.isThin_leftSphere q hq hε hRq c
     rw [hkq, Nat.add_sub_cancel] at h
     exact h
-  have hthinR : IndexOnePartner.isThin I (n - ℓ - 1) SR := by
+  have hthinR : Morse.Handle.Partners.isThin I (n - ℓ - 1) SR := by
     have h := D.isThin_rightSphere p hp hε hRp c
     rw [hkp] at h
     exact h
-  have hthin0 : ∀ d : ℕ, IndexOnePartner.isThin I d (∅ : Set M) := by
+  have hthin0 : ∀ d : ℕ, Morse.Handle.Partners.isThin I d (∅ : Set M) := by
     intro d
     refine ⟨Empty, inferInstance, fun _ => ∅, fun i => i.elim, fun i => i.elim,
       fun i => i.elim, ?_⟩
     exact empty_subset _
-  have hT : IndexOnePartner.isThin I (n - 4) T := by
-    have hA : IndexOnePartner.isThin I (n - 4) (if ℓ + 4 ≤ n then SL else ∅) := by
+  have hT : Morse.Handle.Partners.isThin I (n - 4) T := by
+    have hA : Morse.Handle.Partners.isThin I (n - 4) (if ℓ + 4 ≤ n then SL else ∅) := by
       split_ifs with h
-      · have := IndexOnePartner.isThin_union_of_le (d := n - 4) (by omega) (by omega)
+      · have := Morse.Handle.Partners.isThin_union_of_le (d := n - 4) (by omega) (by omega)
           hthinL hthinL
         rwa [union_self] at this
       · exact hthin0 _
-    have hB : IndexOnePartner.isThin I (n - 4) (if 3 ≤ ℓ then SR else ∅) := by
+    have hB : Morse.Handle.Partners.isThin I (n - 4) (if 3 ≤ ℓ then SR else ∅) := by
       split_ifs with h
-      · have := IndexOnePartner.isThin_union_of_le (d := n - 4) (by omega) (by omega)
+      · have := Morse.Handle.Partners.isThin_union_of_le (d := n - 4) (by omega) (by omega)
           hthinR hthinR
         rwa [union_self] at this
       · exact hthin0 _
-    exact IndexOnePartner.isThin_union_of_le le_rfl le_rfl hA hB
+    exact Morse.Handle.Partners.isThin_union_of_le le_rfl le_rfl hA hB
   have hd : n - 4 + 3 < n := by omega
   set S₂ : Set M := (if ℓ + 3 = n then SL else ∅) ∪ (if ℓ = 2 then SR else ∅) with hS₂def
   have hS₂c : IsClosed S₂ := by

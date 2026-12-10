@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -17,10 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle MeasureTheory Set
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Analysis.Parabolic.Euclidean
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -30,7 +26,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -46,8 +42,8 @@ private theorem exp_quarter_le {x : Real} (hx0 : 0 ≤ x) (hx : x ≤ 1 / 4) :
       apply (div_le_iff₀ (by linarith)).2
       nlinarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lRedLen_scale
     {F : Type uE} [NormedAddCommGroup F] [InnerProductSpace Real F]
     [FiniteDimensional Real F]
@@ -55,13 +51,13 @@ theorem lRedLen_scale
     {J : ModelWithCorners Real F G} [J.Boundaryless]
     {N : Type u} [PseudoMetricSpace N] [ChartedSpace G N]
     [IsManifold J ∞ N] [T2Space N] [CompactSpace N]
-    {D' : RealTimeInterval}
-    (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D')
-    (time : RealTimeInterval.FlowTime D') {rho : Real} (hrho : 0 < rho)
+    {D' : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D')
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D') {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D'.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
-        ∀ B : FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
+        ∀ B : Noncollapsing.FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
           ∀ Z : TangentSpace J B.center,
             Real.sqrt ((S.metric (time : Real)).inner B.center Z Z) ≤
                 1 / (8 * Real.sqrt eps) →
@@ -85,8 +81,8 @@ theorem lRedLen_scale
     mul_nonneg (sq_nonneg _) heps.le
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lRedDen_scale
     {F : Type uE} [NormedAddCommGroup F] [InnerProductSpace Real F]
     [FiniteDimensional Real F]
@@ -94,13 +90,13 @@ theorem lRedDen_scale
     {J : ModelWithCorners Real F G} [J.Boundaryless]
     {N : Type u} [PseudoMetricSpace N] [ChartedSpace G N]
     [IsManifold J ∞ N] [T2Space N] [CompactSpace N]
-    {D' : RealTimeInterval}
-    (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D')
-    (time : RealTimeInterval.FlowTime D') {rho : Real} (hrho : 0 < rho)
+    {D' : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D')
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D') {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D'.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
-        ∀ B : FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
+        ∀ B : Noncollapsing.FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
           ∀ Z : TangentSpace J B.center,
             Real.sqrt ((S.metric (time : Real)).inner B.center Z Z) ≤
                 1 / (8 * Real.sqrt eps) →
@@ -125,7 +121,7 @@ theorem lRedDen_scale
 
 omit [I.Boundaryless] [T2Space M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 private theorem source_norm_sublevel_measurable
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (R : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (R : Real) :
     MeasurableSet
       {Z : E | Real.sqrt ((S.metric T).inner x Z Z) ≤ R} := by
   exact measurableSet_le
@@ -135,22 +131,22 @@ private theorem source_norm_sublevel_measurable
 
 omit [I.Boundaryless] [T2Space M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 private theorem source_norm_superlevel_measurable
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (R : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (R : Real) :
     MeasurableSet
       {Z : E | R < Real.sqrt ((S.metric T).inner x Z Z)} := by
   exact measurableSet_lt measurable_const
     (Real.continuous_sqrt.comp
       (((S.metric T).inner x).continuous.clm_apply continuous_id)).measurable
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_ball_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (time : RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
-        ∀ B : FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
+        ∀ B : Noncollapsing.FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
           let tau := eps * B.radius ^ 2
           let c := Real.exp
             ((Module.finrank Real E : Real) ^ 2 * eps -
@@ -164,7 +160,7 @@ theorem lReducedJacobian_ball_le
               ENNReal.ofReal
                 (lReducedJacobian S D (time : Real) B.center Z tau *
                   lSourceDensity S (time : Real) B.center)
-                ∂(modelHaar (E := E))) ≤
+                ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) ≤
             ENNReal.ofReal c *
               riemannianVolumeMeasure (I := I) (M := M)
                 (S.metric ((time : Real) - tau)) B.set := by
@@ -208,12 +204,12 @@ theorem lReducedJacobian_ball_le
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem ballVol_move_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (time : RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
-        ∀ B : FlowMetricBall S time, B.radius ≤ rho →
+        ∀ B : Noncollapsing.FlowMetricBall S time, B.radius ≤ rho →
           riemannianVolumeMeasure (I := I) (M := M)
               (S.metric ((time : Real) - eps * B.radius ^ 2)) B.set ≤
             ENNReal.ofReal
@@ -301,16 +297,16 @@ theorem ballVol_move_le
           (Real.sqrt ((4 / 3 : Real) ^ Module.finrank Real E)) * B.volume := by
       rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redVolume_ball_eta [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (time : RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D.regular)
     (eta : ENNReal) (heta : 0 < eta) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
-        ∀ B : FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
+        ∀ B : Noncollapsing.FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
           let tau := eps * B.radius ^ 2
           let c := Real.exp
             ((Module.finrank Real E : Real) ^ 2 * eps -
@@ -400,7 +396,7 @@ theorem redVolume_ball_eta [ConnectedSpace M]
   have hsmall' := (hsmall eps heps hepsJ' B hBrho hB).trans
     (mul_le_mul_of_nonneg_left (hmove eps heps hepsV' B hBrho)
       (show 0 ≤ ENNReal.ofReal c from zero_le))
-  have htail' : (∫⁻ Z in C, f Z ∂(modelHaar (E := E))) ≤ eta :=
+  have htail' : (∫⁻ Z in C, f Z ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) ≤ eta :=
     (lReducedJacobian_tail_le S hS (time : Real) B.center tau
       (1 / (8 * Real.sqrt eps)) htau).trans
       ((MeasureTheory.lintegral_mono_set
@@ -415,19 +411,19 @@ theorem redVolume_ball_eta [ConnectedSpace M]
       (mul_le_of_le_one_left (sq_nonneg B.radius) heps1).trans hrSq
     exact ⟨(sub_le_sub_left htauR (time : Real)).trans ht.1, ht.2⟩
   exact (redVolume_lint S hS (time : Real) B.center tau htau hregtau).trans_le
-    (((congrArg (fun V : Set E ↦ ∫⁻ Z in V, f Z ∂(modelHaar (E := E)))
+    (((congrArg (fun V : Set E ↦ ∫⁻ Z in V, f Z ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)))
       hunion.symm).trans (MeasureTheory.lintegral_union hCmeas hdisj)).trans_le
         (add_le_add hsmall' htail'))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redVolume_ball_le [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (time : RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
-        ∀ B : FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
+        ∀ B : Noncollapsing.FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
           let tau := eps * B.radius ^ 2
           let c := Real.exp
             ((Module.finrank Real E : Real) ^ 2 * eps -

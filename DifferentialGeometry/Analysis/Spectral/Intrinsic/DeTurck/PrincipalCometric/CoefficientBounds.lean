@@ -5,30 +5,24 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (
   riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -45,24 +39,24 @@ private def secondOrderJetProductGrid
   ∑ n ∈ Finset.range 3, ∑ e ∈ Finset.Nat.antidiagonalTuple n 2,
     ∏ m : Fin n,
       riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
 
 omit [BoundarylessManifold I M] in
 private theorem exists_secondOrderJetProductGrid_integral_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ T : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1 →
+      ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1 →
       MeasureTheory.Integrable (secondOrderJetProductGrid (I := I) (M := M) g T)
           (riemannianVolumeMeasure (I := I) (M := M) g) ∧
         (∫ x, secondOrderJetProductGrid (I := I) (M := M) g T x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
-          (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by
+          (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ := hs2_fiber_sq (I := I) (M := M) hDim g 2
   obtain ⟨Cjet, hCjet, hjet⟩ := hs2_low2 (I := I) (M := M) g 2
   obtain ⟨Cgn, hCgn, hgn⟩ :=
-    Analysis.Sobolev.Tensor.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+    Sobolev.GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
       (I := I) (M := M) g 0 2 2 (by omega)
   let B : ℝ := max Cpt (max Cgn 1)
   let Q : ℝ := ∑ n ∈ Finset.range 3,
@@ -79,9 +73,9 @@ private theorem exists_secondOrderJetProductGrid_integral_bound
     positivity
   refine ⟨Real.sqrt K, Real.sqrt_nonneg _, ?_⟩
   intro T hT
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let N : ℝ := ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
   let Lam : ℝ := Cpt * N
-  let R : ℝ := ‖iteratedCovGrad (I := I) g 0 2 2 T‖
+  let R : ℝ := ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T‖
   have hN : 0 ≤ N := norm_nonneg _
   have hN1 : N ≤ 1 := by simpa [N] using hT
   have hLam : 0 ≤ Lam := by dsimp [Lam]; positivity
@@ -97,45 +91,45 @@ private theorem exists_secondOrderJetProductGrid_integral_bound
     exact max_le_max hLam_le (le_refl _)
   have hR : 0 ≤ R := norm_nonneg _
   have hR_sq : R ^ 2 ≤ (Cjet * N) ^ 2 := by
-    have hsingle : ‖iteratedCovGrad (I := I) g 0 2 2 T‖ ^ 2 ≤
+    have hsingle : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T‖ ^ 2 ≤
         ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
       exact Finset.single_le_sum (s := Finset.range 3)
-        (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)
+        (f := fun j : ℕ => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)
         (fun j _ => sq_nonneg _)
         (show 2 ∈ Finset.range 3 by norm_num)
     exact hsingle.trans (hjet T)
   have hGNP : ∀ j : ℕ, 0 < j → j < 2 →
       (∫ x, (riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
-              ((iteratedCovGrad (I := I) g 0 2 j T).toSection x)) ^ ((2 : ℝ) / (j : ℝ))
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T).toSection x)) ^ ((2 : ℝ) / (j : ℝ))
           ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ^ ((j : ℝ) / (2 : ℝ)) ≤
         Cgn * Lam ^ (2 * (1 - (j : ℝ) / (2 : ℝ))) *
           R ^ (2 * (j : ℝ) / (2 : ℝ)) := by
     intro j hj0 hj2
     have hb := hgn T Lam hLam hLam_sup j hj0 hj2
-    have hnorm : tensorL2Norm (I := I) g 0 4
-        (covGrad (I := I) g 0 3 (covGrad (I := I) g 0 2 T)).toFun = R := by
-      simpa only [R, iteratedCovGrad_succ, iteratedCovGrad_zero, Nat.add_zero,
+    have hnorm : Integration.L2.Pairing.tensorL2Norm (I := I) g 0 4
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) g 0 3 (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) g 0 2 T)).toFun = R := by
+      simpa only [R, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero, Nat.add_zero,
         Nat.reduceAdd] using
         (SmoothCcTensor.norm_def
-          (iteratedCovGrad (I := I) g 0 2 2 T)).symm
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T)).symm
     simpa [hnorm] using hb
   have hterm : ∀ n ∈ Finset.range 3,
       ∀ e ∈ Finset.Nat.antidiagonalTuple n 2,
         MeasureTheory.Integrable
             (fun x => ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x))
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x))
             (riemannianVolumeMeasure (I := I) (M := M) g) ∧
           (∫ x, ∏ m : Fin n,
                 riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
               ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
             2 * B ^ 14 * R ^ 2 := by
     intro n hn e he
     have hn2 : n ≤ 2 := by have := Finset.mem_range.mp hn; omega
     have hsum : ∑ m, e m = 2 := Finset.Nat.mem_antidiagonalTuple.mp he
-    have hres := DifferentialGeometry.Integral.Connection.grid_prod_int_le
+    have hres := DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.grid_prod_int_le
       (I := I) (M := M) g T hR 2 (by omega) hLam hLam_sup (le_refl R)
       hCgn hGNP n hn2 e hsum
     refine ⟨hres.1, hres.2.trans ?_⟩
@@ -158,7 +152,7 @@ private theorem exists_secondOrderJetProductGrid_integral_bound
       ∑ n ∈ Finset.range 3, ∑ e ∈ Finset.Nat.antidiagonalTuple n 2,
         ∫ x, ∏ m : Fin n,
           riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) by
     dsimp [secondOrderJetProductGrid]
     rw [MeasureTheory.integral_finsetSum _
@@ -171,7 +165,7 @@ private theorem exists_secondOrderJetProductGrid_integral_bound
     ∑ n ∈ Finset.range 3, ∑ e ∈ Finset.Nat.antidiagonalTuple n 2,
         ∫ x, ∏ m : Fin n,
           riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g)
         ≤ ∑ n ∈ Finset.range 3, ∑ _e ∈ Finset.Nat.antidiagonalTuple n 2,
           2 * B ^ 14 * R ^ 2 := by
@@ -202,25 +196,25 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ (T : SmoothCcTensor g₀ 0 2) (g₁ : SmoothRiemannianMetric I M),
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
         (∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ T y v w) →
         (∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
               ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x) ≤
-            (C * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖) ^ 2) ∧
+            (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖) ^ 2) ∧
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 j
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 j
               (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) ≤
-            (C * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖) ^ 2 := by
+            (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖) ^ 2 := by
   classical
   obtain ⟨Cop, hCop, hop⟩ := hs2_op_bound (I := I) (M := M) hDim g₀
   obtain ⟨Cjet, hCjet, hjet⟩ := hs2_low2 (I := I) (M := M) g₀ 2
   obtain ⟨Cgrid, hCgrid, hgrid⟩ :=
     exists_secondOrderJetProductGrid_integral_bound (I := I) (M := M) hDim g₀
   obtain ⟨Cgrad, hCgrad, hgrad⟩ :=
-    riemannianFiberNormSq_covGrad_inverseMetricDifferenceSlotCoefficient_le
+    Integration.L2.Tensor.riemannianFiberNormSq_covGrad_inverseMetricDifferenceSlotCoefficient_le
       (I := I) (M := M) g₀
   obtain ⟨Cinv, hCinv, hinv⟩ :=
     riemannianFiberNormSq_iteratedCovGrad_inverseMetricDifferenceSlotCoefficient_diagonalProductGrid_le
@@ -248,7 +242,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
   have hK : 0 ≤ K := by dsimp [K]; positivity
   refine ⟨ρ, Real.sqrt K, hρ, Real.sqrt_nonneg _, ?_⟩
   intro T g₁ hT htie
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
+  let N : ℝ := ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
   let δ : ℝ := Cop * N
   have hN : 0 ≤ N := norm_nonneg _
   have hNρ : N ≤ ρ := hT
@@ -263,7 +257,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
       _ = 1 / 4 := by field_simp [ne_of_gt hCop]
   have hδhalf : δ < 1 / 2 := by linarith only [hδfour]
   have hδone : δ < 1 := by linarith only [hδfour]
-  have hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+  have hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ := by
     exact hop T
   have hratio : δ / (1 - δ) ≤ 2 * δ := by
@@ -297,10 +291,10 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
       _ ≤ (2 * n * Cop * N) ^ 2 :=
         pow_le_pow_left₀ (mul_nonneg hn hratio_nn) hmul 2
       _ = Kpt * N ^ 2 := by dsimp [Kpt]; ring
-  have hinv₀ : ‖iteratedCovGrad (I := I) g₀ 2 2 0
+  have hinv₀ : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 0
         (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤ K₀ * N ^ 2 := by
-    rw [iteratedCovGrad_zero]
-    refine (norm_le_of_pointwise_fiberNormSq_bound_rs
+    rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero]
+    refine (Integration.L2.Tensor.norm_le_of_pointwise_fiberNormSq_bound_rs
       (I := I) (M := M) g₀ 2 2
       (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) (Kpt * N ^ 2) hinv₀_pt).trans ?_
     dsimp [K₀, vol]
@@ -308,72 +302,72 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
     exact le_rfl
   let inst3 : Bundle.RiemannianBundle
       (fun x : M => TensorRSSpace 0 3 I x) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   have hgrad_pt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 3 x
-          ((iteratedCovGrad (I := I) g₀ 2 2 1
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 1
             (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) ≤
         Cgrad ^ 2 *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
-            ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) := by
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) := by
     intro x
     have hb := hgrad g₁ T hδhalf hδ htie hbound x
-    rw [norm_toSection_eq_sqrt_riemannianFiberNormSq
+    rw [Integration.L2.Tensor.norm_toSection_eq_sqrt_riemannianFiberNormSq
       (I := I) (M := M) g₀ 0 3 x
-      (iteratedCovGrad (I := I) g₀ 0 2 1 T),
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T),
       Real.sq_sqrt (riemannianFiberNormSq_nonneg
         (I := I) (M := M) g₀ 0 3 x _)] at hb
-    simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero] using hb
+    simpa only [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero] using hb
   have hgrad_int : MeasureTheory.Integrable
       (fun x => Cgrad ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
-          ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x))
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x))
       (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    (integrable_riemannianFiberNormSq_toSection
+    (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g₀ 0 3
-      (iteratedCovGrad (I := I) g₀ 0 2 1 T)).const_mul (Cgrad ^ 2)
-  have hgrad_sq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T)).const_mul (Cgrad ^ 2)
+  have hgrad_sq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g₀ 2 3
-    (iteratedCovGrad (I := I) g₀ 2 2 1
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 1
       (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)) _ hgrad_int hgrad_pt
-  have hinv₁ : ‖iteratedCovGrad (I := I) g₀ 2 2 1
+  have hinv₁ : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 1
         (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤ K₁ * N ^ 2 := by
     refine hgrad_sq.trans ?_
     rw [MeasureTheory.integral_const_mul,
-      ← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+      ← Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g₀ 0 3
-        (iteratedCovGrad (I := I) g₀ 0 2 1 T),
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T),
       DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm]
-    have hsingle : ‖iteratedCovGrad (I := I) g₀ 0 2 1 T‖ ^ 2 ≤
+    have hsingle : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T‖ ^ 2 ≤
         ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 :=
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 :=
       Finset.single_le_sum (s := Finset.range 3)
-        (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)
+        (f := fun j : ℕ => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)
         (fun j _ => sq_nonneg _)
         (show 1 ∈ Finset.range 3 by norm_num)
     calc
-      Cgrad ^ 2 * ‖iteratedCovGrad (I := I) g₀ 0 2 1 T‖ ^ 2
+      Cgrad ^ 2 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T‖ ^ 2
           ≤ Cgrad ^ 2 * (Cjet * N) ^ 2 :=
         mul_le_mul_of_nonneg_left (hsingle.trans (hjet T)) (sq_nonneg _)
       _ = K₁ * N ^ 2 := by dsimp [K₁]; ring
   have hgridT := hgrid T hN1
   have hinv₂_pt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 4 x
-          ((iteratedCovGrad (I := I) g₀ 2 2 2
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 2
             (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) ≤
         Cinv 2 * secondOrderJetProductGrid (I := I) (M := M) g₀ T x := by
     intro x
     simpa only [secondOrderJetProductGrid] using
       hinv g₁ T htie (show δ ≤ (1 / 2 : ℝ) by linarith) hδ hbound 2 x
-  have hinv₂ : ‖iteratedCovGrad (I := I) g₀ 2 2 2
+  have hinv₂ : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 2
         (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤ K₂ * N ^ 2 := by
     have hscaled : MeasureTheory.Integrable
         (fun x => Cinv 2 * secondOrderJetProductGrid (I := I) (M := M) g₀ T x)
         (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
       hgridT.1.const_mul (Cinv 2)
-    refine (normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+    refine (Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
       (I := I) (M := M) g₀ 2 4
-      (iteratedCovGrad (I := I) g₀ 2 2 2
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 2
         (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)) _ hscaled hinv₂_pt).trans ?_
     rw [MeasureTheory.integral_const_mul]
     calc
@@ -383,10 +377,10 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
         mul_le_mul_of_nonneg_left hgridT.2 (hCinv 2)
       _ = K₂ * N ^ 2 := by dsimp [K₂]; ring
   have hsum : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 j
         (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) ≤
         (K₀ + K₁ + K₂) * N ^ 2 := by
-    let f : ℕ → ℝ := fun j => ‖iteratedCovGrad (I := I) g₀ 2 2 j
+    let f : ℕ → ℝ := fun j => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 j
       (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2
     change (∑ j ∈ Finset.range 3, f j) ≤ (K₀ + K₁ + K₂) * N ^ 2
     have hf₀ : f 0 ≤ K₀ * N ^ 2 := hinv₀
@@ -422,18 +416,18 @@ theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ (T : SmoothCcTensor g₀ 0 2) (g₁ : SmoothRiemannianMetric I M),
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
         (∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ T y v w) →
         (∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
               ((deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁).toSection x) ≤
-            (C * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖) ^ 2) ∧
+            (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖) ^ 2) ∧
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 j
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 j
               (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤
-            (C * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖) ^ 2 := by
+            (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖) ^ 2 := by
   classical
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
     exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
@@ -442,7 +436,7 @@ theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
     exists_deTurckPrincipalCometricCoeff_pointwise_jet_bound
       (I := I) (M := M) g₀
   obtain ⟨Cl2, hCl2, hl2⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.coeff_jet_l2_sq
+    DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.coeff_jet_l2_sq
       (I := I) (M := M) g₀
   let S : ℝ := Cpt 0 + ∑ j ∈ Finset.range 3, Cl2 j
   let K : ℝ := S * Cinv ^ 2
@@ -452,7 +446,7 @@ theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
   have hK : 0 ≤ K := by dsimp [K]; positivity
   refine ⟨ρ, Real.sqrt K, hρ, Real.sqrt_nonneg _, ?_⟩
   intro T g₁ hT htie
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
+  let N : ℝ := ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
   have hN : 0 ≤ N := norm_nonneg _
   obtain ⟨hinv_pt, hinv_l2⟩ := hinv T g₁ (by simpa [N] using hT) htie
   have hcoeff_pt : ∀ x : M,
@@ -461,19 +455,19 @@ theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
         Cpt 0 * (Cinv * N) ^ 2 := by
     intro x
     have hb := hpt g₁ 0 x
-    simp only [Finset.sum_range_one, iteratedCovGrad_zero, Nat.zero_add] at hb
+    simp only [Finset.sum_range_one, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero, Nat.zero_add] at hb
     exact hb.trans (mul_le_mul_of_nonneg_left (hinv_pt x) (hCpt 0))
   have hcoeff_j : ∀ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 j
           (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2 ≤
         Cl2 j * (Cinv * N) ^ 2 := by
     intro j hj
     have hj3 : j + 1 ≤ 3 := by have := Finset.mem_range.mp hj; omega
     have hpartial : (∑ k ∈ Finset.range (j + 1),
-        ‖iteratedCovGrad (I := I) g₀ 2 2 k
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 k
           (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) ≤
           ∑ k ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 k
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 k
               (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 := by
       refine Finset.sum_le_sum_of_subset_of_nonneg
         (Finset.range_subset_range.mpr hj3) ?_
@@ -482,12 +476,12 @@ theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
     exact (hl2 g₁ j).trans
       (mul_le_mul_of_nonneg_left (hpartial.trans hinv_l2) (hCl2 j))
   have hcoeff_sum : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 j
         (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤
         (∑ j ∈ Finset.range 3, Cl2 j) * (Cinv * N) ^ 2 := by
     calc
       ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 j
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 j
             (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2
           ≤ ∑ j ∈ Finset.range 3, Cl2 j * (Cinv * N) ^ 2 := by
             apply Finset.sum_le_sum
@@ -515,21 +509,21 @@ omit [BoundarylessManifold I M] in
 theorem convexPerturbation_hsNorm_le
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {s R : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
-    (hT : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R)
-    (hT' : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ ≤ R) :
-    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
+    (hT : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R)
+    (hT' : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ ≤ R) :
+    ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
         (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
   have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
   rw [show convexPerturbation (I := I) g₀ T T' s =
       (1 - s) • T' + s • T from rfl,
-    ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
+    CovariantJet.ccTensorToHs_add, CovariantJet.ccTensorToHs_smul, CovariantJet.ccTensorToHs_smul]
   calc
-    ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T' +
-        s • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
-        ≤ ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
-          ‖s • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := norm_add_le _ _
-    _ = (1 - s) * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
-          s * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
+    ‖(1 - s) • CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T' +
+        s • CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
+        ≤ ‖(1 - s) • CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
+          ‖s • CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := norm_add_le _ _
+    _ = (1 - s) * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
+          s * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
         rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
           abs_of_nonneg h1ms, abs_of_nonneg hs0]
     _ ≤ (1 - s) * R + s * R :=
@@ -543,14 +537,14 @@ theorem exists_deTurckPrincipalCometricCoefficient_path_secondOrder_bound
     ∃ rho C : ℝ, 0 < rho ∧ 0 ≤ C ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
         {delta : ℝ} (_hdelta_lt : delta < 1)
-        (hdelta : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) delta)
         {delta' : ℝ} (_hdelta'_lt : delta' < 1)
-        (hdelta' : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (hdelta' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T') delta')
         {R : ℝ}, 0 ≤ R → R ≤ rho →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ ≤ R →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ ≤ R →
         ∀ {s : ℝ}, 0 ≤ s → s ≤ 1 →
           (∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
@@ -558,7 +552,7 @@ theorem exists_deTurckPrincipalCometricCoefficient_path_secondOrder_bound
                   (metricPerturbationPath (I := I) g₀ T T' hdelta hdelta' s)).toSection x) ≤
               (C * R) ^ 2) ∧
             (∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g₀ 4 2 j
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 j
                 (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T T' hdelta hdelta' s))‖ ^ 2) ≤
               (C * R) ^ 2 := by
@@ -568,7 +562,7 @@ theorem exists_deTurckPrincipalCometricCoefficient_path_secondOrder_bound
   refine ⟨rho, C, hrho, hC, ?_⟩
   intro T T' delta hdelta_lt hdelta delta' hdelta'_lt hdelta' R hR hRrho hT hT' s hs0 hs1
   let P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s
-  have hP : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) P‖ ≤ R := by
+  have hP : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) P‖ ≤ R := by
     simpa [P] using
       convexPerturbation_hsNorm_le (I := I) (M := M) g₀ T T' hs0 hs1 hT hT'
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := delta') :=
@@ -582,7 +576,7 @@ theorem exists_deTurckPrincipalCometricCoefficient_path_secondOrder_bound
   obtain ⟨hpt, hjet⟩ := hcoeff P
     (metricPerturbationPath (I := I) g₀ T T' hdelta hdelta' s) (hP.trans hRrho) htie
   have hscale :
-      (C * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) P‖) ^ 2 ≤
+      (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) P‖) ^ 2 ≤
         (C * R) ^ 2 :=
     pow_le_pow_left₀ (mul_nonneg hC (norm_nonneg _))
       (mul_le_mul_of_nonneg_left hP hC) 2
@@ -594,14 +588,14 @@ theorem exists_deTurckPrincipalCometricTerm_firstOrder_bound
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ (T : SmoothCcTensor g₀ 0 2) (g₁ : SmoothRiemannianMetric I M)
         (U : SmoothCcTensor g₀ 0 2),
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
         (∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ T y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
             (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ U)‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ *
-            ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ := by
+          C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ *
+            ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ := by
   obtain ⟨ρ, Ccoeff, hρ, hCcoeff, hcoeff⟩ :=
     exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
       (I := I) (M := M) hDim g₀
@@ -609,7 +603,7 @@ theorem exists_deTurckPrincipalCometricTerm_firstOrder_bound
     DifferentialGeometry.Analysis.Sobolev.exists_sobolev_norm_apply_second_deriv_le_of_h2_h3 (I := I) (M := M) hDim g₀ 2 2
   refine ⟨ρ, Capp * Ccoeff, hρ, mul_nonneg hCapp hCcoeff, ?_⟩
   intro T g₁ U hT htie
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
+  let N : ℝ := ‖CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
   let A : ℝ := Ccoeff * N
   have hN : 0 ≤ N := norm_nonneg _
   have hA : 0 ≤ A := mul_nonneg hCcoeff hN

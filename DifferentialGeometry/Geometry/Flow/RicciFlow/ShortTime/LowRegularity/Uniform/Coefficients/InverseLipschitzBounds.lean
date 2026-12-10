@@ -14,39 +14,36 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Metric.Volume
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion
+open DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Integration.L2.Tensor
   (integrable_riemannianFiberNormSq_toSection
    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Sobolev
-  (inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc iteratedCovGrad iteratedCovGrad_zero
-   normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-   norm_le_of_pointwise_fiberNormSq_bound_rs riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
-   operatorFieldComposition_h2_h2_to_h2_uniform_bound
-   tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-   exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound)
-open DifferentialGeometry.Analysis.Spectral
-  (ccOperatorFieldComp ccTensorToHs metricComparisonEndomorphismField inverseMetricDifferenceSlotCoefficient iteratedCovGrad_add
-   iteratedCovGrad_neg)
+open DifferentialGeometry.Analysis.Integration.L2.Tensor (inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc normSq_le_integral_of_pointwise_fiberNormSq_le_rs norm_le_of_pointwise_fiberNormSq_bound_rs tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad iteratedCovGrad_zero)
+open DifferentialGeometry.Analysis.Sobolev (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo operatorFieldComposition_h2_h2_to_h2_uniform_bound exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound)
+open DifferentialGeometry.Geometry.Connection.OperatorField (ccOperatorFieldComp)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral (metricComparisonEndomorphismField inverseMetricDifferenceSlotCoefficient iteratedCovGrad_add iteratedCovGrad_neg)
 open DifferentialGeometry.Analysis.Spectral
   (h2CovsumC h2CovsumC_nonneg IsCurvAction0 covsum_hs_two exists_uniform_curvature_action_parameters)
-open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower
   (metricComparisonEndomorphismField_diff_split iteratedCovGrad_slotInsert_fullRaised_id_succ_eq_zero
    sharpFlatEndoCc_eq_slotInsert_fullRaised)
-open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc slotInsertEndoCc_add)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion (slotInsertEndoCc)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus (slotInsertEndoCc_add)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -62,7 +59,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem permICG (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (T : SmoothCcTensor g 0 s) (k : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 s k
-        (domDomCongrSection (I := I) g σ T)‖ =
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g σ T)‖ =
       ‖iteratedCovGrad (I := I) g 0 s k T‖ := by
   classical
   have hbridge : ∀ W : SmoothCcTensor g 0 s,
@@ -78,12 +75,12 @@ private theorem permICG (g : SmoothRiemannianMetric I M) {s : ℕ}
         (iteratedCovGrad (I := I) g 0 s k W)
   have hsq :
       ‖iteratedCovGrad (I := I) g 0 s k
-          (domDomCongrSection (I := I) g σ T)‖ ^ 2 =
+          (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g σ T)‖ ^ 2 =
         ‖iteratedCovGrad (I := I) g 0 s k T‖ ^ 2 := by
-    rw [hbridge (domDomCongrSection (I := I) g σ T), hbridge T]
+    rw [hbridge (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g σ T), hbridge T]
     exact MeasureTheory.integral_congr_ae
       (Filter.Eventually.of_forall (fun x =>
-        riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+        Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
           (I := I) (M := M) g σ T k x))
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
@@ -105,21 +102,21 @@ private theorem perturbICG
     rw [insert_symmRaise_eq (I := I) (M := M) g T]
     calc
       _ = ‖iteratedCovGrad (I := I) g 0 2 i
-          (domDomCongrSection (I := I) g
+          (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
             (Equiv.swap (0 : Fin 2) 1)
-            (ccTensor02Symm (I := I) (M := M) g T))‖ := by
+            (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T))‖ := by
             simpa only [Nat.zero_add, Nat.reduceAdd] using
               norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
                 (I := I) (M := M) g 0
-                (domDomCongrSection (I := I) g
+                (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
                   (Equiv.swap (0 : Fin 2) 1)
-                  (ccTensor02Symm (I := I) (M := M) g T)) i
+                  (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T)) i
       _ = ‖iteratedCovGrad (I := I) g 0 2 i
-          (ccTensor02Symm (I := I) (M := M) g T)‖ :=
+          (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T)‖ :=
         permICG (I := I) (M := M) g
           (Equiv.swap (0 : Fin 2) 1)
-          (ccTensor02Symm (I := I) (M := M) g T) i
-      _ ≤ _ := symm_iteratedCovGrad_norm (I := I) (M := M) g T i
+          (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T) i
+      _ ≤ _ := Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.symm_iteratedCovGrad_norm (I := I) (M := M) g T i
   exact hslot.trans (mul_le_mul_of_nonneg_left hbase (by norm_num))
 
 omit [I.Boundaryless] in
@@ -242,7 +239,7 @@ theorem invCoeff_h2_lip_uniform
   obtain ⟨Cmul, hCmul, hmul⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 2 2
   obtain ⟨Cpt, hCpt, hpoint⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 2 2
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 2 2
   let Ch : ℝ := h2CovsumC Kcurv.rankTwo
   let vol : ℝ := volCompareC (E := E) Λ *
     ((riemannianVolumeMeasure (I := I) (M := M) gBase) Set.univ).toReal
@@ -421,6 +418,6 @@ theorem invCoeff_h2_lip_uniform
     exact pow_le_pow_left₀ (mul_nonneg hC0 hN)
       (mul_le_mul_of_nonneg_right hC0C hN) 2
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients
 
 end

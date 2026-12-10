@@ -32,15 +32,15 @@ def sphereTwoTimesCircleUliftProduct :
         sphereOneDiffeomorphCircle))
 
 def sphereTwoTimesCircleUliftRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u}) :=
-  RawGraphPresentation.ofClosedCircleFibration _
-    (CircleFibration.ofProductDiffeomorph sphereTwoSurfaceLift.{u}
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier sphereTwoTimesCircleLift.ulift.{0, u}) :=
+  Geometrization.GraphPresentation.RawGraphPresentation.ofClosedCircleFibration _
+    (Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph sphereTwoSurfaceLift.{u}
       ((Manifold.topOpensDiffeomorph (I := 𝓡 3) sphereTwoTimesCircleLift.ulift.{0, u}.Carrier).trans
         sphereTwoTimesCircleUliftProduct))
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open ElementaryPresentation
 
@@ -52,15 +52,15 @@ def sphereTwoTimesCircle : TerminalPresentation sphereTwoTimesCircleLift.ulift.{
 
 theorem nonempty_sphereTwoTimesCircle_opposite :
     Nonempty (TerminalPresentation sphereTwoTimesCircleLift.ulift.{0, u}.opposite) := by
-  obtain ⟨G⟩ := nonempty_rawGraphPresentation_of_carrierDiffeomorph
-    (W' := NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u}.opposite)
+  obtain ⟨G⟩ := Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph
+    (W' := Geometrization.carrier sphereTwoTimesCircleLift.ulift.{0, u}.opposite)
     sphereTwoTimesCircleUliftRawGraphPresentation (Diffeomorph.refl (𝓡 3) _ ∞)
   exact ⟨⟨G, seifertFactor_sphereTwoTimesCircle_opposite⟩⟩
 
 end TerminalPresentation
 
 theorem terminalBelow_of_complexity_lt {n : ℕ} {A : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier A)) (h : E.complexity < n) :
+    (E : ElementaryPresentation (Geometrization.carrier A)) (h : E.complexity < n) :
     TerminalBelow n A ∧ TerminalBelow n A.opposite := by
   obtain ⟨E', hE'⟩ := E.exists_of_diffeomorph (N := A.opposite)
     (Diffeomorph.refl (𝓡 3) A.Carrier ∞)
@@ -94,7 +94,7 @@ theorem moveSplitTerminalRaw_of_fibreFillingSphereSurgery (h : FibreFillingSpher
 
 theorem fibreFillingSphereSurgery_of_sideData
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
+      (E : ElementaryPresentation (Geometrization.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
       {T : SphericalTubeSystem Q.toClosedOrientedManifold}
       (_ : T = E.splitSeamTube j b h hlin) {N : ClosedOrientedManifold.{u} 3}
@@ -122,7 +122,7 @@ theorem fibreFillingSphereSurgery_of_sideData
 
 theorem moveSplitTerminalRaw_of_sideData
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
+      (E : ElementaryPresentation (Geometrization.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
       {T : SphericalTubeSystem Q.toClosedOrientedManifold}
       (_ : T = E.splitSeamTube j b h hlin) {N : ClosedOrientedManifold.{u} 3}
@@ -131,4 +131,4 @@ theorem moveSplitTerminalRaw_of_sideData
     MoveSplitTerminalRaw.{u} :=
   moveSplitTerminalRaw_of_fibreFillingSphereSurgery (fibreFillingSphereSurgery_of_sideData hN4)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

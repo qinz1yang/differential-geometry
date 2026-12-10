@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -29,7 +29,7 @@ theorem NearlyCuspidalBoundary.ballVolume_le_of_distanceToBoundary_le_ten
             (riemannianVolumeMeasure torusModel Topology.Torus (B.collar i).cusp.torusMetric)
               volume).withDensity (fun q => ENNReal.ofReal (Real.exp (-q.2))) S)
     {p : W.Carrier} (hp : distanceToBoundary W g p ≤ ENNReal.ofReal 10) :
-    ∀ a : ℝ, 0 < a → a ≤ 1 → ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a) := by
+    ∀ a : ℝ, 0 < a → a ≤ 1 → DifferentialGeometry.Geometry.Measure.ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a) := by
   intro a _ ha
   obtain ⟨i, x, z, hz0, hz, rfl⟩ := B.exists_collar_height_lt_eleven hδ hp
   refine B.ballVolume_le_of_volume_transfer hδ i (hV i) ?_ ha

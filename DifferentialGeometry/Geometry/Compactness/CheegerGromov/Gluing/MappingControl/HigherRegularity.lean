@@ -11,43 +11,42 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace Gluing.MappingControl
 
-open Set Bundle _root_.Manifold
+open Set _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 omit [CompleteSpace E] in
 theorem eventually_seqCenterD_distance_lt_add
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (s : Real)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real)
     (phi : Nat → Nat) (hphi : StrictMono phi)
     (eps : Real) (heps : 0 < eps) :
     ∃ N : Nat, ∀ k l : Nat, N ≤ k → N ≤ l →
-      ∀ alpha : LiveSlot L inp.pack s,
+      ∀ alpha : CenterMap.LiveSlot L inp.pack s,
         let Lphi := L.subseq hphi
         let Yk := X.obj (Lphi.φ k)
         let Yl := X.obj (Lphi.φ l)
         letI : MetricSpace Yk.M := (P (Lphi.φ k)).ms
         letI : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-        dist (seqCenterD inp.decay P Lphi l (alpha.1 : Nat)) Yl.basepoint <
-          dist (seqCenterD inp.decay P Lphi k (alpha.1 : Nat)) Yk.basepoint + eps := by
+        dist (CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat)) Yl.basepoint <
+          dist (CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat)) Yk.basepoint + eps := by
   let Lphi := L.subseq hphi
-  have hrad : ∀ᶠ n in Filter.atTop, ∀ alpha : LiveSlot L inp.pack s,
-      |seqRadius inp.decay inp.D P (Lphi.φ n) (alpha.1 : Nat) -
+  have hrad : ∀ᶠ n in Filter.atTop, ∀ alpha : CenterMap.LiveSlot L inp.pack s,
+      |Covering.GoodCovering.Sequence.seqRadius inp.decay inp.D P (Lphi.φ n) (alpha.1 : Nat) -
         L.rInf (alpha.1 : Nat)| < eps / 2 :=
     Filter.eventually_all.mpr fun alpha =>
       (Lphi.tendsto (alpha.1 : Nat)).eventually
@@ -59,26 +58,26 @@ theorem eventually_seqCenterD_distance_lt_add
   dsimp only
   let : MetricSpace (X.obj (Lphi.φ k)).M := (P (Lphi.φ k)).ms
   let : MetricSpace (X.obj (Lphi.φ l)).M := (P (Lphi.φ l)).ms
-  rw [← seqCenterD_dist_eq inp.decay P Lphi l (alpha.1 : Nat),
-    ← seqCenterD_dist_eq inp.decay P Lphi k (alpha.1 : Nat)]
+  rw [← CenterMap.seqCenterD_dist_eq inp.decay P Lphi l (alpha.1 : Nat),
+    ← CenterMap.seqCenterD_dist_eq inp.decay P Lphi k (alpha.1 : Nat)]
   have hk' := abs_lt.mp (hN k hk alpha)
   have hl' := abs_lt.mp (hN l hl alpha)
   linarith
 
-theorem BoundedGeometryNormalChartData.mapsTo_tail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData.mapsTo_tail
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (d : BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X inp.decay)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (V U C0 C1 : LiveSlot L inp.pack s → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack s) →
+    (V U C0 C1 : CenterMap.LiveSlot L inp.pack s → Set E)
+    (aInf : (alpha : CenterMap.LiveSlot L inp.pack s) →
       Fin (inp.pack.A s) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack s) →
-      InterSlot L inp.pack s alpha → E → E)
-    (gInf : LiveSlot L inp.pack s →
+    (Jinf Jbarinf : (alpha : CenterMap.LiveSlot L inp.pack s) →
+      Gluing.Transition.InterSlot L inp.pack s alpha → E → E)
+    (gInf : CenterMap.LiveSlot L inp.pack s →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergenceOn (I := I) inp P L hs phi hphi
+    (hstage : StageComparison.HasStageJetConvergenceOn (I := I) inp P L hs phi hphi
       d.chart V U C0 C1 aInf Jinf Jbarinf gInf)
     (R0 R1 : Real)
     (hroom : R0 + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < R1)
@@ -86,13 +85,13 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
     ∃ N : Nat, ∀ k l : Nat, N ≤ k → N ≤ l →
       let Lphi := L.subseq hphi
       Set.MapsTo
-        (stageComparisonMap inp P Lphi s hs k l (chart := d.chart))
+        (StageComparison.stageComparisonMap inp P Lphi s hs k l (chart := d.chart))
         (Lphi.hatSourceBall inp.decay P R0 k)
         (Lphi.hatSourceBall inp.decay P R1 l) := by
   classical
   rcases hstage with ⟨hdata, _hmetric, hjets, _hbase⟩
   have hraw := hdata
-  dsimp only [HasSupportedCenterMapConvergenceOn] at hraw
+  dsimp only [CenterMap.Convergence.HasSupportedCenterMapConvergenceOn] at hraw
   rcases hraw with
     ⟨_hU, hU8, _hC0, _hC1, hC01, hC1U, hconvex, hzero,
       hbuffer, _hcore, hgeom, _hlim, _hweight, _htrans, _hsmooth⟩
@@ -112,15 +111,15 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
     dsimp only [gap, lam0]
     exact sub_pos.mpr hroom
   obtain ⟨eta, heta, hbuffer⟩ := hbuffer
-  let epsA : LiveSlot L inp.pack s → Real := fun alpha =>
+  let epsA : CenterMap.LiveSlot L inp.pack s → Real := fun alpha =>
     min (eta alpha / 2) (gap / 8)
   have hepsA : ∀ alpha, 0 < epsA alpha := by
     intro alpha
     dsimp only [epsA]
     exact lt_min (div_pos (heta alpha) (by norm_num))
       (div_pos hgap (by norm_num))
-  have hjetA : ∀ alpha : LiveSlot L inp.pack s,
-      HasStageJetTail (I := I) inp P L hs phi hphi C0 R0 0
+  have hjetA : ∀ alpha : CenterMap.LiveSlot L inp.pack s,
+      StageComparison.HasStageJetTail (I := I) inp P L hs phi hphi C0 R0 0
         (epsA alpha) (chart := d.chart) := fun alpha =>
     hjets R0 hR0s 0 (epsA alpha) (hepsA alpha)
   choose Njet hNjet using hjetA
@@ -146,11 +145,11 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   let : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-  let F := stageComparisonMap inp P Lphi s hs k l (chart := d.chart)
+  let F := StageComparison.stageComparisonMap inp P Lphi s hs k l (chart := d.chart)
   intro x hx
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
     Metric.closedBall_subset_closedBall hR0s.le
-      (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
+      (by simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk] using hx)
   obtain ⟨alpha, z, hzx, hzbuffer⟩ := hbuffer k x hxLarge
   have hzSelf : z ∈ Metric.closedBall z (eta alpha) := by
     simpa only [Metric.mem_closedBall, dist_self] using (heta alpha).le
@@ -158,14 +157,14 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
   have hzC0 : z ∈ C0 alpha := interior_subset hzInt
   have hzU : z ∈ U alpha :=
     hC1U alpha (interior_subset (hC01 alpha hzC0))
-  let ck := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
-  let cl := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
+  let ck := CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
+  let cl := CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
   let chiK := d.chart (Lphi.φ k) ck
   let chiL := d.chart (Lphi.φ l) cl
   have hxEq : chiK.hom z = x := by
-    simpa only [chiK, ck, Lphi, NetLimitData.subseq_phi,
-      Function.comp_apply, seqCenterD_subseq,
-      NormalChartFamily.hom] using hzx
+    simpa only [chiK, ck, Lphi, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi,
+      Function.comp_apply, CenterMap.seqCenterD_subseq,
+      NormalCoordinates.NormalChartFamily.hom] using hzx
   have hxCoord : chiK.hom z ∈
       Lphi.hatSourceBall inp.decay P R0 k := by
     rwa [hxEq]
@@ -180,22 +179,22 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
   obtain ⟨hRadL, _hmapL⟩ := (hgeom l).1 alpha
   have hxHat : x ∈
       Lphi.hatBall inp.decay inp.D P inp.pack s k alpha.1 := by
-    rw [NetLimitData.hatBall_subseq]
+    rw [Covering.GoodCovering.Sequence.NetLimitData.hatBall_subseq]
     have hmem : chiK.hom z ∈
         L.hatBall inp.decay inp.D P inp.pack s (phi k) alpha.1 := by
-      simpa only [chiK, ck, Lphi, NetLimitData.subseq_phi,
-        Function.comp_apply, seqCenterD_subseq,
-        NormalChartFamily.hom] using (hmapK hzU).1
+      simpa only [chiK, ck, Lphi, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi,
+        Function.comp_apply, CenterMap.seqCenterD_subseq,
+        NormalCoordinates.NormalChartFamily.hom] using (hmapK hzU).1
     exact hxEq ▸ hmem
   have hxCenter : dist x ck < 4 * L.lamInf (alpha.1 : Nat) := by
-    simpa only [ck, Lphi, NetLimitData.subseq_lamInf] using
-      hat_dist_centerD inp.decay P Lphi inp.pack s hxHat
+    simpa only [ck, Lphi, Covering.GoodCovering.Sequence.NetLimitData.subseq_lamInf] using
+      Gluing.Source.hat_dist_centerD inp.decay P Lphi inp.pack s hxHat
   have hlam : L.lamInf (alpha.1 : Nat) ≤ lam0 := by
-    dsimp only [lam0, NetLimitData.lamInf]
+    dsimp only [lam0, Covering.GoodCovering.Sequence.NetLimitData.lamInf]
     exact inp.decay.lambda_antitone inp.divisor_pos (L.rInf_mem (alpha.1 : Nat)).1
   let w := chiL.inv (F x)
   have hcoord : dist w z ≤ epsA alpha := by
-    simpa only [mapDerivNorm, norm_iteratedFDeriv_zero, id_eq, dist_eq_norm,
+    simpa only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero, id_eq, dist_eq_norm,
       w, F, chiK, chiL, ck, cl, Yk, Yl, Lphi, hxEq] using
         hjet.2.2 0 le_rfl
   have hepsEta : epsA alpha ≤ eta alpha := by
@@ -216,15 +215,15 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
   have hUsrc : U alpha ⊆ chiL.hom.source := by
     intro q hq
     exact chiL.ball_subset (hRadL hq)
-  have hman := NormalBallChart.MetricEquivOn.hom_dist_le
+  have hman := CheegerGromov.NormalCoordinates.hom_dist_le
     (J := I) Yl (P (Lphi.φ l)) chiL hEquiv hUsrc hseg
   have hFw : chiL.hom w = F x := by
     have hright := chiL.restrictBall.right_inv hjet.1
     change chiL.hom
         (chiL.inv
-          (stageComparisonMap inp P Lphi s hs k l
+          (StageComparison.stageComparisonMap inp P Lphi s hs k l
             (chiK.hom z) (chart := d.chart))) =
-      stageComparisonMap inp P Lphi s hs k l
+      StageComparison.stageComparisonMap inp P Lphi s hs k l
         (chiK.hom z) (chart := d.chart) at hright
     simpa only [w, F, hxEq] using hright
   have hzeroL : chiL.hom (0 : E) = cl := chiL.map_zero
@@ -263,7 +262,7 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
           Real.sqrt 2 * (8 * L.lamInf (alpha.1 : Nat)) := by ring
       _ ≤ gap / 4 + 8 * Real.sqrt 2 * lam0 := add_le_add hfirst hsecond
   have hxRad : dist x Yk.basepoint ≤ R0 := by
-    simpa only [NetLimitData.hatSourceBall, Metric.mem_closedBall, Yk] using hx
+    simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Metric.mem_closedBall, Yk] using hx
   have hkCenter : dist ck Yk.basepoint < R0 + 4 * lam0 := by
     calc
       dist ck Yk.basepoint ≤ dist ck x + dist x Yk.basepoint :=
@@ -290,20 +289,20 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
   change dist (F x) Yl.basepoint ≤ R1
   exact hfinal.le
 
-theorem BoundedGeometryNormalChartData.return_tail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData.return_tail
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (d : BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X inp.decay)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (V U C0 C1 : LiveSlot L inp.pack s → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack s) →
+    (V U C0 C1 : CenterMap.LiveSlot L inp.pack s → Set E)
+    (aInf : (alpha : CenterMap.LiveSlot L inp.pack s) →
       Fin (inp.pack.A s) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack s) →
-      InterSlot L inp.pack s alpha → E → E)
-    (gInf : LiveSlot L inp.pack s →
+    (Jinf Jbarinf : (alpha : CenterMap.LiveSlot L inp.pack s) →
+      Gluing.Transition.InterSlot L inp.pack s alpha → E → E)
+    (gInf : CenterMap.LiveSlot L inp.pack s →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergenceOn (I := I) inp P L hs phi hphi
+    (hstage : StageComparison.HasStageJetConvergenceOn (I := I) inp P L hs phi hphi
       d.chart V U C0 C1 aInf Jinf Jbarinf gInf)
     (R0 R1 : Real)
     (hroom : R0 + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < R1)
@@ -316,8 +315,8 @@ theorem BoundedGeometryNormalChartData.return_tail
       letI : MetricSpace Yl.M := (P (Lphi.φ l)).ms
       ∀ x ∈ Lphi.hatSourceBall inp.decay P R0 k,
         dist
-          (stageComparisonMap inp P Lphi s hs l k
-            (stageComparisonMap inp P Lphi s hs k l x
+          (StageComparison.stageComparisonMap inp P Lphi s hs l k
+            (StageComparison.stageComparisonMap inp P Lphi s hs k l x
               (chart := d.chart))
             (chart := d.chart))
           x < eps := by
@@ -326,7 +325,7 @@ theorem BoundedGeometryNormalChartData.return_tail
     V U C0 C1 aInf Jinf Jbarinf gInf hstage R0 R1 hroom hR1s
   rcases hstage with ⟨hdata, _hmetric, hjets, _hbase⟩
   have hraw := hdata
-  dsimp only [HasSupportedCenterMapConvergenceOn] at hraw
+  dsimp only [CenterMap.Convergence.HasSupportedCenterMapConvergenceOn] at hraw
   rcases hraw with
     ⟨_hU, _hU8, _hC0, _hC1, hC01, hC1U, hconvex, _hzero,
       hbuffer, _hcore, hgeom, _hlim, _hweight, _htrans, _hsmooth⟩
@@ -339,19 +338,19 @@ theorem BoundedGeometryNormalChartData.return_tail
   have hR0R1 : R0 < R1 := by linarith
   have hR0s : R0 < s := hR0R1.trans hR1s
   obtain ⟨eta, heta, hbuffer⟩ := hbuffer
-  let delta : LiveSlot L inp.pack s → Real := fun alpha =>
+  let delta : CenterMap.LiveSlot L inp.pack s → Real := fun alpha =>
     min (eta alpha / 4) (eps / 8)
   have hdelta : ∀ alpha, 0 < delta alpha := by
     intro alpha
     dsimp only [delta]
     exact lt_min (div_pos (heta alpha) (by norm_num))
       (div_pos heps (by norm_num))
-  have hfwd : ∀ alpha : LiveSlot L inp.pack s,
-      HasStageJetTail (I := I) inp P L hs phi hphi C0 R0 0
+  have hfwd : ∀ alpha : CenterMap.LiveSlot L inp.pack s,
+      StageComparison.HasStageJetTail (I := I) inp P L hs phi hphi C0 R0 0
         (delta alpha) (chart := d.chart) := fun alpha =>
     hjets R0 hR0s 0 (delta alpha) (hdelta alpha)
-  have hrev : ∀ alpha : LiveSlot L inp.pack s,
-      HasStageJetTail (I := I) inp P L hs phi hphi C0 R1 0
+  have hrev : ∀ alpha : CenterMap.LiveSlot L inp.pack s,
+      StageComparison.HasStageJetTail (I := I) inp P L hs phi hphi C0 R1 0
         (delta alpha) (chart := d.chart) := fun alpha =>
     hjets R1 hR1s 0 (delta alpha) (hdelta alpha)
   choose Nfwd hNfwd using hfwd
@@ -377,28 +376,28 @@ theorem BoundedGeometryNormalChartData.return_tail
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   let : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-  let Fkl := stageComparisonMap inp P Lphi s hs k l
+  let Fkl := StageComparison.stageComparisonMap inp P Lphi s hs k l
     (chart := d.chart)
-  let Flk := stageComparisonMap inp P Lphi s hs l k
+  let Flk := StageComparison.stageComparisonMap inp P Lphi s hs l k
     (chart := d.chart)
   intro x hx
   have hy := hmap k l hkMap hlMap hx
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
     Metric.closedBall_subset_closedBall hR0s.le
-      (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
+      (by simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk] using hx)
   obtain ⟨alpha, z, hzx, hzbuffer⟩ := hbuffer k x hxLarge
   have hzSelf : z ∈ Metric.closedBall z (eta alpha) := by
     simpa only [Metric.mem_closedBall, dist_self] using (heta alpha).le
   have hzInt : z ∈ interior (C0 alpha) := hzbuffer hzSelf
   have hzC0 : z ∈ C0 alpha := interior_subset hzInt
-  let ck := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
-  let cl := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
+  let ck := CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
+  let cl := CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
   let chiK := d.chart (Lphi.φ k) ck
   let chiL := d.chart (Lphi.φ l) cl
   have hxEq : chiK.hom z = x := by
-    simpa only [chiK, ck, Lphi, NetLimitData.subseq_phi,
-      Function.comp_apply, seqCenterD_subseq,
-      NormalChartFamily.hom] using hzx
+    simpa only [chiK, ck, Lphi, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi,
+      Function.comp_apply, CenterMap.seqCenterD_subseq,
+      NormalCoordinates.NormalChartFamily.hom] using hzx
   have hxCoord : chiK.hom z ∈
       Lphi.hatSourceBall inp.decay P R0 k := by
     rwa [hxEq]
@@ -417,7 +416,7 @@ theorem BoundedGeometryNormalChartData.return_tail
   have hforward := hNfwd alpha k hkF l hlF alpha z hzC0 hzInt hxCoord
   let w := chiL.inv (Fkl x)
   have hwz : dist w z ≤ delta alpha := by
-    simpa only [mapDerivNorm, norm_iteratedFDeriv_zero, id_eq, dist_eq_norm,
+    simpa only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero, id_eq, dist_eq_norm,
       w, Fkl, chiK, chiL, ck, cl, Yk, Yl, Lphi, hxEq] using
         hforward.2.2 0 le_rfl
   have hdeltaEta : delta alpha ≤ eta alpha / 4 := min_le_left _ _
@@ -432,9 +431,9 @@ theorem BoundedGeometryNormalChartData.return_tail
     have hright := chiL.restrictBall.right_inv hforward.1
     change chiL.hom
         (chiL.inv
-          (stageComparisonMap inp P Lphi s hs k l
+          (StageComparison.stageComparisonMap inp P Lphi s hs k l
             (chiK.hom z) (chart := d.chart))) =
-      stageComparisonMap inp P Lphi s hs k l
+      StageComparison.stageComparisonMap inp P Lphi s hs k l
         (chiK.hom z) (chart := d.chart) at hright
     simpa only [w, Fkl, hxEq] using hright
   have hyCoord : chiL.hom w ∈
@@ -444,7 +443,7 @@ theorem BoundedGeometryNormalChartData.return_tail
     hwC0 hwInt hyCoord
   let u := chiK.inv (Flk (Fkl x))
   have huw : dist u w ≤ delta alpha := by
-    simpa only [mapDerivNorm, norm_iteratedFDeriv_zero, id_eq, dist_eq_norm,
+    simpa only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero, id_eq, dist_eq_norm,
       u, w, Fkl, Flk, chiK, chiL, ck, cl, Yk, Yl, Lphi, hFw] using
         hreverse.2.2 0 le_rfl
   have huz : dist u z ≤ 2 * delta alpha := by
@@ -473,15 +472,15 @@ theorem BoundedGeometryNormalChartData.return_tail
   have hUsrc : U alpha ⊆ chiK.hom.source := by
     intro q hq
     exact chiK.ball_subset (hRadK hq)
-  have hman := NormalBallChart.MetricEquivOn.hom_dist_le
+  have hman := CheegerGromov.NormalCoordinates.hom_dist_le
     (J := I) Yk (P (Lphi.φ k)) chiK hEquiv hUsrc hseg
   have hHu : chiK.hom u = Flk (Fkl x) := by
     have hright := chiK.restrictBall.right_inv hreverse.1
     change chiK.hom
         (chiK.inv
-          (stageComparisonMap inp P Lphi s hs l k
+          (StageComparison.stageComparisonMap inp P Lphi s hs l k
             (chiL.hom w) (chart := d.chart))) =
-      stageComparisonMap inp P Lphi s hs l k
+      StageComparison.stageComparisonMap inp P Lphi s hs l k
         (chiL.hom w) (chart := d.chart) at hright
     simpa only [u, Flk, Fkl, hFw] using hright
   rw [hHu, hxEq] at hman
@@ -502,5 +501,5 @@ theorem BoundedGeometryNormalChartData.return_tail
       mul_le_mul_of_nonneg_left hcoordEps (by norm_num)
     _ < eps := by linarith
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Gluing.MappingControl
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

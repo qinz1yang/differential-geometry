@@ -56,7 +56,7 @@ theorem graph_jet_integral_smooth
     (hR.fderiv_of_isOpen (m := ∞) hD (by simp)).clm_comp contDiffOn_const
   have hIntegrand : ContDiffOn ℝ ∞ (fun t => DR (K t) v) Ω :=
     (hDR.comp (hK.mono inter_subset_left) (fun _ h => h.2)).clm_apply contDiffOn_const
-  have hIntegral := DifferentialGeometry.Integral.Measure.contDiffOn_integral_subtype_of_isCompact
+  have hIntegral := DifferentialGeometry.Analysis.Integration.Measure.Parametric.contDiffOn_integral_subtype_of_isCompact
     (⊤ : ℕ∞) isCompact_Icc (volume : Measure (Icc (0 : ℝ) 1)) hO hΩ hsub hIntegrand
   apply hIntegral.congr
   intro y hy

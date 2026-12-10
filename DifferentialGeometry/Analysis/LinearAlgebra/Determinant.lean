@@ -197,7 +197,7 @@ theorem det_trans_symm_eq_one {A₀ A₁ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[
 theorem det_neg_conj_comp (A : ℂ →L[ℝ] ℂ) :
     ((-(conjCLE : ℂ →L[ℝ] ℂ)).comp (A.comp (-(conjCLE : ℂ →L[ℝ] ℂ)))).det = A.det := by
   have hdet : LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
-    rw [Geometry.complex_linearMap_det]
+    rw [Analysis.LinearAlgebra.complex_linearMap_det]
     simp
   simp only [ContinuousLinearMap.det]
   change LinearMap.det (((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) ∘ₗ

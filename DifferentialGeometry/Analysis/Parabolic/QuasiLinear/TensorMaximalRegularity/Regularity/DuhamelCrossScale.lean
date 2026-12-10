@@ -18,8 +18,6 @@ open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -36,8 +34,8 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 def duhamelCross (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     CrossScaleField (I := I) (M := M) g r s a T where
   highRegularity := maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ f
   lowRegularity := maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ f
@@ -49,11 +47,11 @@ omit [NeZero (Module.finrank ℝ E)]
 theorem crossRepr_toFun
     (u : CrossScaleField (I := I) (M := M) g r s a T)
     (hT : 0 < T) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 1 by linarith) (u.repr t) = u.lowRegularity.toFun t := by
-  refine TensorHs.ext ?_
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
-  rw [tensorHsInclusion_coeff_apply, u.repr_coeff hT ht]
+  rw [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, u.repr_coeff hT ht]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -62,23 +60,23 @@ theorem crossRepr_hi_ae
     (u : CrossScaleField (I := I) (M := M) g r s a T)
     (hT : 0 < T) :
     (fun t => u.repr t) =ᵐ[timeMeasure T]
-      fun t => tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t) := by
   filter_upwards [u.ae_coeffFun_eq_highRegularity_coeff,
     ae_restrict_mem (μ := volume) measurableSet_Icc] with t hcoeff ht
-  refine TensorHs.ext ?_
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
-  rw [u.repr_coeff hT ht, tensorHsInclusion_coeff_apply]
+  rw [u.repr_coeff hT ht, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
   exact hcoeff i
 
 omit [BoundarylessManifold I M] in
 theorem duhamelRepr_toFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 1 by linarith)
         ((duhamelCross (I := I) (M := M) g r s a hT u₀ f).repr t) =
       (maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ f).toFun t := by
@@ -90,11 +88,11 @@ omit [BoundarylessManifold I M] in
 theorem duhamelRepr_field_ae
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     (fun t => (duhamelCross (I := I) (M := M) g r s a hT u₀ f).repr t)
       =ᵐ[timeMeasure T]
-        fun t => tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a + 1 ≤ a + 2 by linarith)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ f t) := by
   simpa only [duhamelCross] using
@@ -105,20 +103,20 @@ omit [BoundarylessManifold I M] in
 theorem duhamelRepr_meas
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     AEStronglyMeasurable
       (fun t => (duhamelCross (I := I) (M := M)
         g r s a hT u₀ f).repr t)
       (timeMeasure T) := by
   have hfield : AEStronglyMeasurable
-      (fun t => tensorHsInclusion (I := I) (M := M)
+      (fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           a hT u₀ f t))
       (timeMeasure T) :=
-    (tensorHsInclusion (I := I) (M := M)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
       (g := g) (r := r) (s := s)
       (show a + 1 ≤ a + 2 by linarith)).continuous.comp_aestronglyMeasurable
         (Lp.aestronglyMeasurable
@@ -134,7 +132,7 @@ theorem crossRepr_ball
     (u : CrossScaleField (I := I) (M := M) g r s a T)
     (hT : 0 < T) {R : ℝ} (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂(timeMeasure T),
-      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t)‖ ≤ R) :
     ∀ t ∈ Set.Icc (0 : ℝ) T, ‖u.repr t‖ ≤ R := by
   have hrepr := crossRepr_hi_ae (I := I) (M := M) u hT
@@ -144,7 +142,7 @@ theorem crossRepr_ball
     filter_upwards [hrepr, hball] with t htrepr htball
     rw [htrepr]
     have hsq :
-        ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t)‖ ^ 2 ≤ R ^ 2 :=
       (sq_le_sq₀ (norm_nonneg _) hR).2 htball
     exact max_eq_right (sub_nonpos.mpr hsq)
@@ -168,12 +166,12 @@ omit [BoundarylessManifold I M] in
 theorem duhamelRepr_ball
     (g₀ : SmoothRiemannianMetric I M) {T R : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
       ((1 : ℕ) : ℝ)) T)
     (hR : 0 ≤ R)
     (hstate : ∀ᵐ t ∂(timeMeasure T),
       maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
             (((1 : ℕ) : ℝ) + 2)) f t ∈
         lowerState (I := I) (M := M) g₀ 1 R) :
     ∀ t ∈ Set.Icc (0 : ℝ) T,
@@ -189,11 +187,11 @@ omit [BoundarylessManifold I M] in
 theorem duhamelRepr_memLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     {R : ℝ} (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂(timeMeasure T),
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
@@ -214,16 +212,16 @@ theorem duhamelRepr_memLp
 def duhamelReprL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     {R : ℝ} (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂(timeMeasure T),
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           a hT u₀ f t)‖ ≤ R) :
-    timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T :=
+    timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)) T :=
   (duhamelRepr_memLp (I := I) (M := M)
     g r s a hT u₀ f hR hball).toLp
       (fun t => (duhamelCross (I := I) (M := M)
@@ -233,11 +231,11 @@ omit [BoundarylessManifold I M] in
 theorem duhamelReprL2_ae_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (f : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     {R : ℝ} (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂(timeMeasure T),
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)

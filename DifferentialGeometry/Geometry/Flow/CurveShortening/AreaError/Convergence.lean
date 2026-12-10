@@ -10,9 +10,8 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -38,14 +37,13 @@ theorem tendstoUniformlyOn_areaError_of_integrand
   rw [← uIcc_of_le (zero_le_one : (0 : ℝ) ≤ 1)] at hconv
   exact hconv.intervalIntegral hc hInf
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curve
 open DifferentialGeometry.Analysis
 
@@ -57,7 +55,7 @@ private theorem uniform_prod_same {α β γ ι : Type*} [UniformSpace β] [Unifo
   intro V hV
   exact (tendsto_id.prodMk tendsto_id).eventually ((hf.prodMk hg) V hV)
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {U : TopologicalSpace.Opens F}
 
@@ -99,8 +97,8 @@ private theorem density_opensSpacetimeJet_eq {J : Set ℝ} {c : CurveMap U}
     (hJ p.2 hp.2)
 
 theorem tendstoUniformlyOn_areaError_opens_of_iteratedFDerivWithin
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
-    (hG : MetricFamilySmoothOn D g) {a b : ℝ} (hab : a < b)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {a b : ℝ} (hab : a < b)
     (hreg : Icc a b ⊆ D.regular) (c : ℕ → CurveMap U) (cInf : CurveMap U)
     (hc : ∀ i, (c i).SmoothOn (I := 𝓘(ℝ, F)) (Icc a b))
     (hi : ∀ i, (c i).ImmersedOn (I := 𝓘(ℝ, F)) (Icc a b))
@@ -164,7 +162,7 @@ theorem tendstoUniformlyOn_areaError_opens_of_iteratedFDerivWithin
   exact tendstoUniformlyOn_areaError_of_integrand g c cInf
     (Eventually.of_forall fun i => hint (c i) (hc i) (hi i)) (hint cInf hcInf hiInf) hactual
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -172,8 +170,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
@@ -182,8 +179,8 @@ variable {E F H M : Type*}
   [CompactSpace M]
 
 theorem tendstoUniformlyOn_areaError_of_embedding_iteratedFDerivWithin
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g) {a b : ℝ} (hab : a < b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {a b : ℝ} (hab : a < b)
     (hreg : Icc a b ⊆ D.regular) {e : M → F}
     (he : ContMDiff I 𝓘(ℝ, F) ∞ e) (hemb : Topology.IsEmbedding e)
     (heImm : ∀ p, Function.Injective (mfderiv I 𝓘(ℝ, F) e p))
@@ -202,7 +199,7 @@ theorem tendstoUniformlyOn_areaError_of_embedding_iteratedFDerivWithin
       (cInf.areaError g (Icc a b)) atTop (Icc a b) := by
   let _ : Nonempty M := ⟨cInf 0 0⟩
   obtain ⟨U, hEU, G, hGs, hinner, hII⟩ :=
-    exists_metricFamilySmoothOn_totally_geodesic_extension g hG he hemb heImm
+    DifferentialGeometry.Geometry.Metric.Family.exists_metricFamilySmoothOn_totally_geodesic_extension g hG he hemb heImm
   let j : M → U := fun p => ⟨e p, hEU (mem_range_self p)⟩
   have hj : ContMDiff I 𝓘(ℝ, F) ∞ j := (ContMDiff.subtypeVal_comp_iff U j).mp he
   have hmetric : ∀ t p v w, (G t).inner (j p)
@@ -243,6 +240,6 @@ theorem tendstoUniformlyOn_areaError_of_embedding_iteratedFDerivWithin
   exact (hconv.congr (Eventually.of_forall fun i t ht => heq (c i) (hc i) t ht)).congr_right
     (fun t ht => heq cInf hcInf t ht)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

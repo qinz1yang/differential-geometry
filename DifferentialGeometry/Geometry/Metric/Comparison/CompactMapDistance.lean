@@ -10,7 +10,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open Bundle Manifold
 open scoped Manifold ContDiff ENNReal
@@ -287,13 +287,13 @@ theorem tendsto_dist_of_compact_map_distance_convergence
 
 end CompactDistanceLimit
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open Bundle Manifold Filter MeasureTheory Set
 open scoped Manifold ContDiff ENNReal _root_.Topology
@@ -356,4 +356,4 @@ theorem eventually_riemannianEDist_map_lt
     _ = ENNReal.ofReal (L * s) := (ENNReal.ofReal_mul hLpos.le).symm
     _ < ENNReal.ofReal r := (ENNReal.ofReal_lt_ofReal_iff hr).mpr hLs
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Comparison

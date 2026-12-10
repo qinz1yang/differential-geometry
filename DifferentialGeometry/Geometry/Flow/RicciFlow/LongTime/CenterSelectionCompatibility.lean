@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedCa
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -13,24 +12,23 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
 open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
-namespace ObservedHistory
 
-theorem scalar_le_of_notGood {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem scalar_le_of_notGood {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcan : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius ε C1 C2)
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (n : ℕ) {c : ℝ} (hc : 0 < c)
@@ -46,7 +44,7 @@ theorem scalar_le_of_notGood {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hR : ((q.rescale c hc).neckRadius v ^ 2)⁻¹ <
       metricScalarAt (((F.tower.history n).rescale c hc).toHistory.stageMetric
         (((F.tower.history n).rescale c hc).toHistory.activeStage v) v) z := by
-    rw [RetainedCoreHistory.neckRadius_rescale_inv_sq hc q]
+    rw [Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq hc q]
     exact h
   exact hbad ⟨(F.tower.history n).canonical_rescale hc (hcan n) v z hR,
     fun hlo hhi => (F.tower.history n).derivative_rescale hc
@@ -54,8 +52,8 @@ theorem scalar_le_of_notGood {P : OrientedThreeStage.{u}} {g : P.Metric}
         DifferentialGeometry.RicciFlow.LongTime.stageDerivative_of_timeDerivativeSupply hder n w x hlo' hhi' hR')
       v z hlo hhi hR⟩
 
-theorem hcompat_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem hcompat_of_selection {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcan : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius ε C1 C2)
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) :
@@ -77,8 +75,8 @@ theorem hcompat_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [← div_eq_mul_inv, le_div_iff₀ hρ] at h2
   exact h2
 
-theorem six_lt_mul_scale_of_selection {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
-    {i : Fin H.eventCount} (Rc : GeometricCutoffRecord H.toHistory i p) {c κ : ℝ}
+theorem six_lt_mul_scale_of_selection {H : Surgery.Topology.RetainedCoreHistory.{u}} {p : Surgery.Topology.CutoffParameters}
+    {i : Fin H.eventCount} (Rc : Surgery.Topology.GeometricCutoffRecord H.toHistory i p) {c κ : ℝ}
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (hsel : κ * p.neckRadius (H.time i.succ) ^ 2 ≤ c) (hκ : 12 ≤ κ)
     (b : (H.toHistory.event i).RetainedBoundaryIndex) :
@@ -89,7 +87,7 @@ theorem six_lt_mul_scale_of_selection {H : RetainedCoreHistory.{u}} {p : CutoffP
   have hρ0 := p.neckRadius_pos _ ht
   set δ := p.delta (H.time i.succ)
   set ρ := p.neckRadius (H.time i.succ)
-  have hS := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta Rc
+  have hS := Surgery.Topology.RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta Rc
     (δ₀ := δ) (ρ₁ := ρ) (ρ₀ := δ ^ 2 * ρ) hΛδ le_rfl le_rfl le_rfl b
   set S := (Rc.static b).neck.scale
   have hSpos : 0 < S := (Rc.static b).neck.scale_pos
@@ -105,8 +103,8 @@ theorem six_lt_mul_scale_of_selection {H : RetainedCoreHistory.{u}} {p : CutoffP
   have h2 : κ * ρ ^ 2 * S ≤ c * S := mul_le_mul_of_nonneg_right hsel hSpos.le
   linarith
 
-theorem hrec6_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem hrec6_of_selection {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) :
     let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -116,7 +114,7 @@ theorem hrec6_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ᶠ k : ℕ in atTop,
         ((k : ℝ) + 1) * q.neckRadius (c k * (Kh k).time (i k).succ) ^ 2 ≤ c k) →
       ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-      ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+      ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
         (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
           Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro Kh i hlate hsel εcap Rcap mcap hεcap
@@ -157,8 +155,8 @@ theorem hrec6_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [e2]
     exact six_lt_mul_scale_of_selection (records (i k) hkT) hΛδ hsel' h12 b
 
-theorem hcenE_sel {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (qq : CutoffParameters) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem hcenE_sel {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (qq : Surgery.Topology.CutoffParameters) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m : ℝ} {kk : ℕ} (hε : 0 < ε) (hε' : ε < 1 / 11)
     (hCs1 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs.{u} ε ≤ C1)
     (hCs2 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs.{u} ε ≤ C2)
@@ -174,7 +172,7 @@ theorem hcenE_sel {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -225,7 +223,7 @@ theorem hcenE_sel {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [← hi k]
     nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
       mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
-  obtain ⟨ε₀, hε₀, hseedprot⟩ := exists_seed_not_mem_innerWindow.{u}
+  obtain ⟨ε₀, hε₀, hseedprot⟩ := LongTime.exists_seed_not_mem_innerWindow.{u}
   obtain ⟨Rcap, mcap, εcap, -, hεcap, hRcap, hcolev⟩ :=
     DifferentialGeometry.RicciFlow.LongTime.capCollar_of_record.{u} hε hε'
   have hselK : ∀ k : ℕ,
@@ -250,13 +248,13 @@ theorem hcenE_sel {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hacc3 : pp.modelAccuracy ≤ εcap := hacc.trans (min_le_right _ _)
   have hord1 : mcap ≤ pp.modelOrder := (le_max_left _ _).trans hord
   have hord2 : 2 ≤ pp.modelOrder := (le_max_right _ _).trans hord
-  have hD : StandardCap.transitionEnd + 10 < pp.modelRadius := hRcap.trans_le hrad
+  have hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < pp.modelRadius := hRcap.trans_le hrad
   have hcol := hcolev Rc hcan hacc3 hrad hord1 C1 C2 hCs1 hCs2
   have hseedk : ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex)
       (h1' : (Kh k).activeStage (aSeed k) ≤ (i k).succ)
       (h2' : (i k).succ ≤ (Kh k).activeStage (Tn k)),
       (seedTrace k).point (i k).succ h1' h2' ∉ (Rc.static b).window ''
-        {x : standardCapWindow pp.modelRadius | ‖x.val‖ ≤ StandardCap.transitionEnd + 10} :=
+        {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} :=
     fun b h1' h2' => hseedprot Rc hcan hacc2 hord2 hD hscale
       ((Kh k).seed_scalar_succ_le (i k) (haT k) (hsm k) (hclock k) (seedTrace k) (hsT k)
         (has k) (hi k) h1' h2') b
@@ -266,16 +264,16 @@ theorem hcenE_sel {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (Kh k).hcenE_history (i k) Rc hcan hacc1 hD hcol (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) haσk hseedk (y k) (hsel k) hδ
 
-theorem hcenE_bad (P : OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ)
+theorem hcenE_bad (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
+      ∀ {pB : Surgery.Topology.CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ LongTime.εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
       (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       LongTime.SameConstructionRetentionSupplyPlus T →
-      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : Surgery.Topology.CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
         q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
@@ -294,7 +292,7 @@ theorem hcenE_bad (P : OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -350,6 +348,6 @@ theorem hcenE_bad (P : OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ)
   exact hcenE_sel F q₀ Γ.epsilon_pos hΓ (DifferentialGeometry.RicciFlow.LongTime.cap_collar_constant_le_first_ceiling Γ)
     (DifferentialGeometry.RicciFlow.LongTime.capCollarCeiling_le_secondCeiling Γ) hP5L₀ hδ₀ hcanS hTD
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

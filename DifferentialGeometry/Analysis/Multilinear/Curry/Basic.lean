@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 
 @[expose] public section
 
-namespace DifferentialGeometry.Tensor.Multilinear
+namespace DifferentialGeometry.Analysis.Multilinear.Curry
 
 section
 
@@ -57,4 +57,4 @@ theorem continuousMultilinearMap_uncurryLeft_curryLeft (r r' : ℕ)
 
 end
 
-end DifferentialGeometry.Tensor.Multilinear
+end DifferentialGeometry.Analysis.Multilinear.Curry

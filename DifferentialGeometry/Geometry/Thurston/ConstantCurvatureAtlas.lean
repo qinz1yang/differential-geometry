@@ -28,11 +28,8 @@ noncomputable section
 
 open Set Function Manifold Bundle
 open scoped Topology Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Cartan
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped EuclideanSpace
 
@@ -54,8 +51,8 @@ variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E H'}
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I' ∞ M'] [T2Space M'] [SigmaCompactSpace M']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -79,8 +76,8 @@ variable {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'} [J.B
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem modelAtlas_of_riemannOp_eq_smul [Nonempty N] (κ : ℝ)
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (hg : RiemannianMetricComplete g) (hh : RiemannianMetricComplete h)
@@ -95,9 +92,9 @@ theorem modelAtlas_of_riemannOp_eq_smul [Nonempty N] (κ : ℝ)
     ModelAtlas g h := by
   intro x
   let q : N := Classical.arbitrary N
-  obtain ⟨e, he⟩ := Tensor0SBundle.MetricFiberData.exists_metric_linearEquiv
-    (Tensor0SBundle.tangentMetricData (I := J) h q).metric
-    (Tensor0SBundle.tangentMetricData (I := I) g x).metric rfl
+  obtain ⟨e, he⟩ := DifferentialGeometry.Geometry.Metric.MetricFiberData.exists_metric_linearEquiv
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := J) h q).metric
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric rfl
   let i : E ≃L[ℝ] E := LinearEquiv.toContinuousLinearEquiv (e : E ≃ₗ[ℝ] E)
   have hi : ∀ a b : E, g.inner x (i a) (i b) = h.inner q a b := fun a b => he a b
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -123,18 +120,18 @@ theorem modelAtlas_of_riemannOp_eq_smul [Nonempty N] (κ : ℝ)
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g z v
   have hEh : IsMetricNorm (I := J) (M := N) h := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := J) h z v
-  let B := standardDiagonalInverseBranch (I := J) h hEh q
-  let B' := standardDiagonalInverseBranch (I := I) g hEg x
+  let B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := J) h hEh q
+  let B' := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEg x
   refine ⟨cartanPartialDiffeomorph B B' i, ?_, ?_⟩
   · have hq := cartanPartialDiffeomorph_center_mem_source B B' i
     have hcenter : cartanPartialDiffeomorph B B' i q = x := by
       have hc : cartanPartialDiffeomorph B B' i q = cartanMap B q g hEg x i q :=
         congrFun (cartanPartialDiffeomorph_coe B B' i) q
       rw [hc]
-      change expMapIntrinsic (I := I) g hEg x
+      change Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEg x
         (show TangentSpace I x from i (B.fixedBasePartialDiffeomorph.symm q)) = x
       rw [B.fixedBasePartialDiffeomorph_symm_center, map_zero]
-      exact expMapIntrinsic_zero (I := I) g hEg x
+      exact Exponential.expMapIntrinsic_zero (I := I) g hEg x
     have hmem := (cartanPartialDiffeomorph B B' i).map_source hq
     rwa [hcenter] at hmem
   · intro y hy v w
@@ -150,7 +147,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 def HasConstantSectionalCurvature (g : SmoothRiemannianMetric I M) (κ : ℝ) : Prop :=
   ∀ (p : M) (v w : TangentSpace I p),
-    LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g p v w = κ
+    LinearIndependent ℝ ![v, w] → Riemann.SectionalCurvature.sectionalCurvature g p v w = κ
 
 omit [FiniteDimensional ℝ E] in
 private theorem denominator_eq_zero_of_not_linearIndependent
@@ -158,13 +155,13 @@ private theorem denominator_eq_zero_of_not_linearIndependent
     (v w : TangentSpace I x) (hdep : ¬ LinearIndependent ℝ ![v, w]) :
     g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 = 0 := by
   have hnonneg : 0 ≤ g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-    simpa only [Riemannian.sectionalCurvatureDenominator_def]
-      using Riemannian.sectionalCurvatureDenominator_nonneg g x v w
+    simpa only [Riemann.sectionalCurvatureDenominator_def]
+      using Riemann.sectionalCurvatureDenominator_nonneg g x v w
   have hnotpos : ¬ 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
     intro hpos
-    exact hdep (Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    exact hdep (Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       g x v w (by
-        simpa only [Riemannian.sectionalCurvatureDenominator_def] using hpos))
+        simpa only [Riemann.sectionalCurvatureDenominator_def] using hpos))
   exact le_antisymm (le_of_not_gt hnotpos) hnonneg
 
 theorem hasConstantSectionalCurvature_iff [I.Boundaryless] [T2Space M]
@@ -178,10 +175,10 @@ theorem hasConstantSectionalCurvature_iff [I.Boundaryless] [T2Space M]
   · intro hsec x v w
     by_cases hLI : LinearIndependent ℝ ![v, w]
     · have hden : 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-        simpa only [Riemannian.sectionalCurvatureDenominator_def]
-          using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
+        simpa only [Riemann.sectionalCurvatureDenominator_def]
+          using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
       have hcurv := hsec x v w hLI
-      rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div] at hcurv
+      rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hcurv
       field_simp [ne_of_gt hden] at hcurv
       linarith
     · rw [metricRm04StandardAt_eq_zero_of_not_linearIndependent g x v w hLI]
@@ -192,9 +189,9 @@ theorem hasConstantSectionalCurvature_iff [I.Boundaryless] [T2Space M]
       rw [hden', mul_zero]
   · intro hsec x v w hLI
     have hden : 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-      simpa only [Riemannian.sectionalCurvatureDenominator_def]
-        using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
-    rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div, hsec x v w]
+      simpa only [Riemann.sectionalCurvatureDenominator_def]
+        using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
+    rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div, hsec x v w]
     field_simp [ne_of_gt hden]
 
 theorem riemannOp_eq_smul_of_hasConstantSectionalCurvature [I.Boundaryless] [T2Space M]
@@ -329,7 +326,7 @@ private theorem lineExp_deriv (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1))
 private theorem lineExp_grad (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1)) :
     gradFun lineMetric (lineExp κ) p =
       (-κ * lineExp κ p) • lineUnit p := by
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq
     lineMetric
   intro w
   rw [gradFun_metricDual_mvfderiv]
@@ -627,10 +624,10 @@ private abbrev hypWarped :=
 
 private theorem coordinateModelMetric_hyperbolic_eq :
     coordinateModelMetric .hyperbolic =
-      Diffeomorph.pullbackMetricCross hypWarped hypSplit := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross hypWarped hypSplit := by
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
-  rw [Diffeomorph.pullbackMetricCross_inner, hypSplit_mfderiv, hypSplit_mfderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hypSplit_mfderiv, hypSplit_mfderiv]
   erw [coordinateModelMetric_inner, lineWarped_pair]
   exact hyp_inner_eq p v w
 
@@ -638,8 +635,8 @@ theorem coordinateModelMetric_hyperbolic_hasConstantSectionalCurvature :
     HasConstantSectionalCurvature (coordinateModelMetric .hyperbolic) (-1) := by
   rw [hasConstantSectionalCurvature_iff, coordinateModelMetric_hyperbolic_eq]
   intro p X Y
-  rw [metricRm04Standard_pullbackCross, Diffeomorph.pullbackMetricCross_inner,
-    Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner,
+  rw [metricRm04Standard_pullbackCross, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     hypSplit_mfderiv, hypSplit_mfderiv]
   have hs := lineExp_sectional (euclideanMetric (E := EuclideanSpace ℝ (Fin 2))) 1
     (hypSplit p) (hypBase X, hypFiber X) (hypBase Y, hypFiber Y)
@@ -669,7 +666,7 @@ private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
     (g g' : SmoothRiemannianMetric I M) {W : Set M} (hW : IsOpen W)
     (heq : ∀ q ∈ W, g'.inner q = g.inner q) (κ : ℝ)
     (hsec : ∀ q ∈ W, ∀ v w : TangentSpace I q,
-      LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g q v w = κ)
+      LinearIndependent ℝ ![v, w] → Riemann.SectionalCurvature.sectionalCurvature g q v w = κ)
     {q : M} (hq : q ∈ W) (X Y Z : TangentSpace I q) :
     Curvature.riemannOp (Connection.leviCivitaConnection g')
       (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g') q X Y Z =
@@ -689,7 +686,7 @@ private theorem modelAtlas_of_curvature_neg_one_sigmaCompact
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (hsec : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
-      Riemannian.sectionalCurvature g q v w = -1) :
+      Riemann.SectionalCurvature.sectionalCurvature g q v w = -1) :
     ModelAtlas g (DifferentialGeometry.Hyperboloid.riemannianMetric (E := E₃)) := by
   intro p
   obtain ⟨g', W, hg', hW, hpW, heq, _⟩ :=
@@ -713,7 +710,7 @@ private theorem hasThurstonAtlas_hyperbolic_of_curvature_neg_one_sigmaCompact
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (hsec : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
-      Riemannian.sectionalCurvature g q v w = -1) :
+      Riemann.SectionalCurvature.sectionalCurvature g q v w = -1) :
     HasThurstonAtlas g .hyperbolic := by
   intro x
   obtain ⟨φ, hx, hφ⟩ := modelAtlas_of_curvature_neg_one_sigmaCompact g hsec x
@@ -750,10 +747,10 @@ theorem hasThurstonAtlas_hyperbolic_of_curvature_neg_one
   let _ : SigmaCompactSpace U := inferInstance
   let gU := g.restrictOpen U
   have hsecU : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
-      Riemannian.sectionalCurvature gU q v w = -1 := by
+      Riemann.SectionalCurvature.sectionalCurvature gU q v w = -1 := by
     intro q v w hvw
-    change Riemannian.sectionalCurvature (g.restrictOpen U) q v w = -1
-    rw [Riemannian.sectionalCurvature_restrictOpen]
+    change Riemann.SectionalCurvature.sectionalCurvature (g.restrictOpen U) q v w = -1
+    rw [Riemann.sectionalCurvature_restrictOpen]
     exact hcurvature (q : M) v w hvw
   obtain ⟨e, hx, he⟩ := hasThurstonAtlas_hyperbolic_of_curvature_neg_one_sigmaCompact gU hsecU xU
   let j := Topology.PartialDiffeomorph.subtypeVal (I := I) U ⟨xU⟩

@@ -13,9 +13,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -71,6 +71,6 @@ theorem det_fderiv_sphApexTwo_pos {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0)
 
 end Spherical
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

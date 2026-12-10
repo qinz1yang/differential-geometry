@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -43,4 +43,4 @@ theorem zeroScale_le_of_sectional_lower_bound
     r ≤ Real.sqrt 8 / 60 ∧ r < 1 / 20 :=
   zeroScale_le_of_negative_plane hr hplane (hlower v w) hupper
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison

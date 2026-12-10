@@ -143,11 +143,11 @@ theorem simplyConnected_acyclic_compl_chartDisk_of_homotopy_sphere {n : ℕ} (hn
     (e : M ≃ₕ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
     {d : Disk n → M} (hd : isChartDisk d) :
     SimplyConnectedSpace ((d '' diskInterior n)ᶜ : Set M) ∧
-      SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of ((d '' diskInterior n)ᶜ : Set M)) := by
+      Homology.Punctures.acyclic Homology.integerCoefficients.{u} (TopCat.of ((d '' diskInterior n)ᶜ : Set M)) := by
   have : SimplyConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
     simplyConnectedSpace_sphere_of_two_le (by omega)
   have : SimplyConnectedSpace M := e.simplyConnectedSpace
   exact ⟨simplyConnectedSpace_compl_chartDisk hn hd,
-    SingularPair.acyclic_compl_image_diskInterior_integerCoefficients (by omega) e hd⟩
+    Homology.Punctures.acyclic_compl_image_diskInterior_integerCoefficients (by omega) e hd⟩
 
 end DifferentialGeometry.Topology

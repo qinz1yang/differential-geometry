@@ -10,14 +10,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
-open SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -36,7 +35,7 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3)
     (PlaneLift.{u} × Circle) M.Carrier ∞)
   (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
   (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-  (Γ : BoundaryTori K 1) (hK : K.kind = .withBoundary)
+  (Γ : Geometrization.GraphPresentation.BoundaryTori K 1) (hK : K.kind = .withBoundary)
   (hι : IsSmoothEmbedding K.model (𝓡 3) ∞ ι)
   (hr : range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
   (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
@@ -109,7 +108,7 @@ theorem exists_plugMarkedFactorRestoration :
   have hz : ∀ p : Torus, g (solidCollar 1 (p, halfZero)) = (Eₜ).torusMap 0 (ψ p) := by
     intro p
     have hh := hgc (p, halfZero) (zero_mem_halfCollarSource p)
-    simpa only [halfSpaceScale_halfZero, BoundaryTori.torusMap] using hh
+    simpa only [halfSpaceScale_halfZero, Geometrization.GraphPresentation.BoundaryTori.torusMap] using hh
   obtain ⟨ε, hrev, Q, q, e, he, hq, hleft, hright, hm⟩ :=
     exists_markedRegularFibreRestoration K (Sₜ) hK rfl Γ (Eₜ) g ψ hz
       M φ h3 ι hι hr hΓ hb hO
@@ -117,4 +116,4 @@ theorem exists_plugMarkedFactorRestoration :
   intro θ
   exact (hm θ).trans (E.boundedPlugMeridionalMarking_meridian h hlin εs θ)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

@@ -33,7 +33,7 @@ theorem laplacian_comp_of_local_isometry_on
   let O : Opens M := ⟨U, hU⟩
   let _ : SigmaCompactSpace O :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I hU)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I hU)
   let PhiO : O → N := fun z => Phi (z : M)
   have hPhiO : IsLocalDiffeomorph I I ∞ PhiO :=
     DifferentialGeometry.isLocalDiffeomorph_restrict_open O hPhi

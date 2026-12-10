@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 noncomputable section
 
 open Set Function TopologicalSpace Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -25,10 +25,10 @@ instance instMeasurableSpaceVolumeComparison2 {δ : ℝ} : MeasurableSpace (buff
 private instance {δ : ℝ} : BorelSpace (bufferedCylinder δ) := ⟨rfl⟩
 instance instSigmaCompactSpaceVolumeComparison {δ : ℝ} : SigmaCompactSpace (bufferedCylinder δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ).isOpen)
 instance instSigmaCompactSpaceVolumeComparison2 {B : ℝ} : SigmaCompactSpace (openCylinder B) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder B).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder B).isOpen)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

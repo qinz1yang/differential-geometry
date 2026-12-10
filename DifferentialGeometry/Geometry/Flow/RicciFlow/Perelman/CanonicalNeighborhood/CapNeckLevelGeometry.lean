@@ -17,52 +17,50 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps eta : ℝ} {x v : M} {U : Set M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps eta : ℝ} {x v : M} {U : Set M}
 
 section CapLevels
 
-variable (L : SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
+variable (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
   (hnk : ∀ z, L.tubeMap z = nk.map z)
 include hnk
 
 omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.tube_eq_neck :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.tube_eq_neck :
     L.tube = nk.map '' (univ ×ˢ Icc (0 : ℝ) 1) := by
   rw [← L.tube_eq]
   exact image_congr fun z _ => hnk z
 
 omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.frontier_core_eq_neck :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.frontier_core_eq_neck :
     frontier L.core.carrier = nk.map '' (univ ×ˢ ({0} : Set ℝ)) := by
   rw [← L.inner_boundary]
   exact image_congr fun z _ => hnk z
 
 omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.frontier_eq_neck :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.frontier_eq_neck :
     frontier U = nk.map '' (univ ×ˢ ({1} : Set ℝ)) := by
   rw [← L.outer_boundary]
   exact image_congr fun z _ => hnk z
 
 omit [T2Space M] hnk in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.tube_subset : L.tube ⊆ U :=
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.tube_subset : L.tube ⊆ U :=
   subset_union_right.trans L.union_eq.ge
 
 omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.neck_mem_tube {θ : Sphere 2} {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.neck_mem_tube {θ : Sphere 2} {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     nk.map (θ, t) ∈ L.tube := by
-  rw [DifferentialGeometry.Geometry.Neck.SpatialLocalCap.tube_eq_neck L nk hnk]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.tube_eq_neck L nk hnk]
   exact ⟨(θ, t), ⟨mem_univ _, ht⟩, rfl⟩
 
 omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.neck_mem_core_iff (hwin : (4 : ℝ) < eta⁻¹) {θ : Sphere 2} {t : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.neck_mem_core_iff (hwin : (4 : ℝ) < eta⁻¹) {θ : Sphere 2} {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : nk.map (θ, t) ∈ L.core.carrier ↔ t = 0 := by
   have hsrc : ∀ (θ' : Sphere 2) {s : ℝ}, s ∈ Icc (0 : ℝ) 1 →
       ((θ', s) : Cylinder) ∈ nk.map.source := fun θ' s hs =>
@@ -70,21 +68,21 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.neck_mem_core_
   constructor
   · intro hcore
     have hb : nk.map (θ, t) ∈ frontier L.core.carrier :=
-      L.overlap_eq ▸ ⟨hcore, DifferentialGeometry.Geometry.Neck.SpatialLocalCap.neck_mem_tube L nk hnk ht⟩
-    rw [DifferentialGeometry.Geometry.Neck.SpatialLocalCap.frontier_core_eq_neck L nk hnk] at hb
+      L.overlap_eq ▸ ⟨hcore, DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.neck_mem_tube L nk hnk ht⟩
+    rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.frontier_core_eq_neck L nk hnk] at hb
     obtain ⟨⟨w, b⟩, hb0, heq⟩ := hb
     have hb0' : b = 0 := hb0.2
     have h := DifferentialGeometry.Geometry.Neck.SpatialNeck.map_inj nk (hsrc w ⟨hb0'.ge, hb0'.le.trans zero_le_one⟩) (hsrc θ ht) heq
     exact (congrArg Prod.snd h).symm.trans hb0'
   · rintro rfl
     have hb : nk.map (θ, 0) ∈ frontier L.core.carrier := by
-      rw [DifferentialGeometry.Geometry.Neck.SpatialLocalCap.frontier_core_eq_neck L nk hnk]
+      rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.frontier_core_eq_neck L nk hnk]
       exact ⟨(θ, 0), ⟨mem_univ _, rfl⟩, rfl⟩
     rw [← L.overlap_eq] at hb
     exact hb.1
 
 omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.neck_not_mem_of_one_lt (hwin : (4 : ℝ) < eta⁻¹) {θ : Sphere 2}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.neck_not_mem_of_one_lt (hwin : (4 : ℝ) < eta⁻¹) {θ : Sphere 2}
     {t : ℝ} (ht : t ∈ Ioo (1 : ℝ) 3) : nk.map (θ, t) ∉ U := by
   have hsrc : ∀ (θ' : Sphere 2) {s : ℝ}, s ∈ Ioo (-1 : ℝ) 4 →
       ((θ', s) : Cylinder) ∈ nk.map.source := fun θ' s hs =>
@@ -101,7 +99,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.neck_not_mem_o
   have hSconn : IsPreconnected S :=
     (isPreconnected_univ.prod isPreconnected_Ioo).image _
       (nk.map.contMDiffOn_toFun.continuousOn.mono hSsrc)
-  have hfrontU := DifferentialGeometry.Geometry.Neck.SpatialLocalCap.frontier_eq_neck L nk hnk
+  have hfrontU := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.frontier_eq_neck L nk hnk
   have hSdisj : ∀ y ∈ S, y ∉ frontier U := by
     rintro _ ⟨⟨θ1, s⟩, hs, rfl⟩ hf
     rw [hfrontU] at hf
@@ -129,7 +127,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.neck_not_mem_o
     have hOU : nk.map '' ((univ : Set (Sphere 2)) ×ˢ Ioo (0 : ℝ) 3) ⊆ U := by
       rintro _ ⟨⟨θ1, s⟩, hs, rfl⟩
       rcases le_or_gt s 1 with h1 | h1
-      · exact DifferentialGeometry.Geometry.Neck.SpatialLocalCap.tube_subset L (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.neck_mem_tube L nk hnk ⟨hs.2.1.le, h1⟩)
+      · exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.tube_subset L (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.neck_mem_tube L nk hnk ⟨hs.2.1.le, h1⟩)
       · exact interior_subset (hin ⟨(θ1, s), ⟨mem_univ _, h1, hs.2.2⟩, rfl⟩)
     have hpint : nk.map (θ, 1) ∈ interior U :=
       interior_maximal hOU hO ⟨(θ, 1), ⟨mem_univ _, by norm_num, by norm_num⟩, rfl⟩

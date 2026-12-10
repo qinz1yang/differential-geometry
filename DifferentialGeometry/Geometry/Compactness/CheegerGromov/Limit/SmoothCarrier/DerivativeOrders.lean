@@ -13,7 +13,7 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
 private theorem finite_geodesic_regularities
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -37,8 +37,8 @@ private theorem finite_geodesic_regularities
     g.isOpen_expDomain hr, g.contMDiffOn_expMap hr,
     fun x => ⟨g.zero_mem_expDomain x, g.expMap_zero hr x⟩⟩
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_smoothCarrier_metric_with_derivative_orders
     {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ChartedSpace E X]
@@ -51,7 +51,7 @@ theorem exists_smoothCarrier_metric_with_derivative_orders
       IsManifold.of_le (n := ((K + 1 : ℕ) : ℕ∞ω)) (by exact_mod_cast Nat.succ_pos K)
     ∀ G : ContMDiffRiemannianMetric 𝓘(ℝ, E) (K : ℕ∞ω) E
         (TangentSpace 𝓘(ℝ, E) : X → Type _),
-      ∃ (s : Set X) (A : SmoothCompatibleAtlas E X s),
+      ∃ (s : Set X) (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X s),
         s.Countable ∧
         A.IsCompatible (chartAt E : X → OpenPartialHomeomorph X E) (K + 1) ∧
         (∃ f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier A) X (K + 1),
@@ -108,10 +108,10 @@ theorem exists_smoothCarrier_metric_with_derivative_orders
                 (by exact mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
             ContDiffOn ℝ K b e.target ∧
               ContDiffOn ℝ ((K - 1 : ℕ) : ℕ∞ω)
-                (fun y => MetricKoszul.raisedKoszulOp (E := E)
+                (fun y => Geodesic.Equation.MetricSpray.raisedKoszulOp (E := E)
                   (b y) (fderiv ℝ b y)) e.target ∧
               ∀ v w z u : E, ContDiffOn ℝ ((K - 2 : ℕ) : ℕ∞ω)
-                (fun y => DifferentialGeometry.Analysis.coefficientRm04 b y v w z u) e.target) ∧
+                (fun y => DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y v w z u) e.target) ∧
           IsOpen G'.geodesicFlowDomain ∧
           ContMDiffOn (𝓘(ℝ, E).tangent.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E).tangent
             ((K - 1 : ℕ) : ℕ∞ω)
@@ -145,4 +145,4 @@ theorem exists_smoothCarrier_metric_with_derivative_orders
       finite_geodesic_regularities G' ((K - 1 : ℕ) : ℕ∞) horder
         (by exact_mod_cast (show 1 ≤ K - 1 by omega))
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier

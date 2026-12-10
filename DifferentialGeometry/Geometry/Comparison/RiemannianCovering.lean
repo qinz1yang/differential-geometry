@@ -11,9 +11,8 @@ public section
 set_option autoImplicit false
 open Set Metric Manifold
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -48,4 +47,4 @@ theorem exists_closedBall_net_of_sectional_lower_bound
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves o
     (by positivity : 0 < 8 * R) z).mpr (hlocal z z.property)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

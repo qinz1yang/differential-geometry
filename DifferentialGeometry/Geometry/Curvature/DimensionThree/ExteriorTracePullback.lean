@@ -96,7 +96,7 @@ theorem trace_curvatureOperatorReactionEndomorphism3_metric_pullback
       (hT.compContinuousLinearMap (ι x).toContinuousLinearMap)
     LinearMap.trace ℝ (⋀[ℝ]^2 (V x))
       (curvatureOperatorReactionEndomorphism3 Rbar.toLinearMap) =
-        2 * Tensor0SBundle.normSq0S g x 2 (metricRicciAt g x) := by
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 2 (metricRicciAt g x) := by
   intro T hT Rbar
   let _ : FiniteDimensional ℝ (V x) := (ι x).symm.toLinearEquiv.finiteDimensional
   let _ : RiemannianBundle V := ⟨h⟩

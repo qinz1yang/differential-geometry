@@ -10,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -76,6 +76,6 @@ theorem normalizedShrinkerMass_transContinuousLinearEquiv
     normalizedShrinkerMass (g.transContinuousLinearEquiv e) f = normalizedShrinkerMass g f := by
   unfold normalizedShrinkerMass
   rw [← e.toLinearEquiv.finrank_eq,
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_transContinuousLinearEquiv]
+    DifferentialGeometry.Analysis.Integration.Measure.riemannianVolumeMeasure_transContinuousLinearEquiv]
 
 end DifferentialGeometry.Geometry.Metric.RicciSoliton

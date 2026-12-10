@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Init
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -21,7 +20,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {B ε C1 C2 τmin θ κ C1s C2s Cs : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
   {D θcap qcan qs η t₀ t s : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
   {H : ℕ → RetainedCoreHistory.{u}}
@@ -59,7 +58,7 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t₀ n + η n) ∧
     (∀ t' ∈ Icc (t₀ n) (t₀ n + η n), ∀ x, (G n).flow.scalar t' x * η n ≤ 1 / ((n : ℝ) + 1) ∧
       |(G n).flow.scalar t' x - (G n).flow.scalar (t₀ n) x| ≤ qcan n / 4 ∧
-      ∀ v : TangentSpace ThreeModel x,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
         ((G n).flow.metric t').inner x v v ≤
           Real.exp 1 * ((G n).flow.metric (t₀ n)).inner x v v ∧
         ((G n).flow.metric (t₀ n)).inner x v v ≤
@@ -94,12 +93,12 @@ theorem tendsto_scalar_mul_time_atTop :
         mul_le_mul_of_nonneg_left hgap hR
     _ ≤ 1 := h1.trans hn
 
-private theorem derivativeBoundBefore_of_le_threshold {P : OrientedThreeStage.{u}} {a s' : ℝ}
+private theorem derivativeBoundBefore_of_le_threshold {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s' : ℝ}
     {F : P.IncomingSlab a s'} {C : ℝ≥0} {q q' T : ℝ} (hqq : q ≤ q')
     (h : F.DerivativeBoundBefore C q T) : F.DerivativeBoundBefore C q' T :=
   fun x v hv hx => h x v hv (hqq.trans_lt hx)
 
-private theorem gradientBoundBefore_of_le_threshold {P : OrientedThreeStage.{u}} {a s' : ℝ}
+private theorem gradientBoundBefore_of_le_threshold {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s' : ℝ}
     {F : P.IncomingSlab a s'} {C : ℝ≥0} {q q' T : ℝ} (hqq : q ≤ q')
     (h : F.GradientBoundBefore C q T) : F.GradientBoundBefore C q' T :=
   fun x v hv hx => h x v hv (hqq.trans_lt hx)
@@ -149,7 +148,7 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
   have hclose : ∀ x, |(G n).flow.scalar (t n) x - (G n).flow.scalar (t₀ n) x| ≤
       (G n).flow.scalar (t n) (y n) / 4 := fun x =>
     (hsl (t n) htI x).2.1.trans (div_le_div_of_nonneg_right hqR.le (by norm_num))
-  have hmet : ∀ x (v : TangentSpace ThreeModel x),
+  have hmet : ∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       ((G n).flow.metric (t₀ n)).inner x v v ≤
         Real.exp 1 * ((G n).flow.metric (t n)).inner x v v := fun x v =>
     ((hsl (t n) htI x).2.2 v).2
@@ -203,7 +202,7 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
         Λ₂ ≤ Gk.flow.scalar (t n) yk * (H n).time k →
         (∀ x, |Gk.flow.scalar (t n) x - Gk.flow.scalar ((H n).time k) x| ≤
           Gk.flow.scalar (t n) yk / 4) →
-        (∀ x (v : TangentSpace ThreeModel x), (Gk.flow.metric ((H n).time k)).inner x v v ≤
+        (∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), (Gk.flow.metric ((H n).time k)).inner x v v ≤
           Real.exp 1 * (Gk.flow.metric (t n)).inner x v v) →
         (H n).EventSlabsSpatiallyCanonical ε C1s C2s (qs n) k →
         (H n).EventSlabsDerivative Ctime (qs n) k → (H n).EventSlabsGradient Cgrad (qs n) k →

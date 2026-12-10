@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.Morse.CriticalLevelResolution
 public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
 
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
 public section
 
 open Set Metric Filter Manifold
@@ -14,7 +16,7 @@ variable {H M : Type} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (MorseModel 2) H}
   [I.Boundaryless] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Morse CellAttachment in
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell in
 theorem exists_ambient_isotopy_saddle_band
     {e : M → EuclideanSpace ℝ (Fin 2) × ℝ}
     (he : IsSmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞ e)

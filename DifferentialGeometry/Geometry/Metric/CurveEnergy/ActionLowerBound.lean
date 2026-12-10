@@ -13,7 +13,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -41,21 +41,21 @@ theorem riemannianEDistOf_sq_div_add_integral_le
       ∫ s in a..b,
         (1 / 2) * (h s).inner (alpha s) (mfderiv 𝓘(ℝ, ℝ) I alpha s (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I alpha s (1 : ℝ)) + 2 * s ^ 2 * V s (alpha s) := by
-  have hE := integrableOn_inner_mfderiv_self_of_contMDiffOn g halpha
+  have hE := Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn g halpha
   have hcoerc := DifferentialGeometry.Geometry.Metric.action_ge_reference_energy_add_constant
     (g := h) g (V := V) (γ := alpha)
     (v := fun s => mfderiv 𝓘(ℝ, ℝ) I alpha s (1 : ℝ))
     hab.le hmetric hpot href hint
   rw [intervalIntegral.integral_const_mul] at hcoerc
-  change c / 2 * curveEnergy g alpha a b + C * (b - a) ≤
+  change c / 2 * Comparison.curveEnergy g alpha a b + C * (b - a) ≤
     ∫ s in a..b,
       (1 / 2) * (h s).inner (alpha s) (mfderiv 𝓘(ℝ, ℝ) I alpha s (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I alpha s (1 : ℝ)) + 2 * s ^ 2 * V s (alpha s) at hcoerc
   have hd := riemannianEDistOf_toReal_sq_le_curveEnergy g hab.le halpha hE
   have hdist : c * (riemannianEDistOf g (alpha a) (alpha b)).toReal ^ 2 / (2 * (b - a)) ≤
-      c / 2 * curveEnergy g alpha a b := by
+      c / 2 * Comparison.curveEnergy g alpha a b := by
     apply (div_le_iff₀ (by linarith : 0 < 2 * (b - a))).mpr
     nlinarith [mul_le_mul_of_nonneg_left hd hc]
   exact (add_le_add hdist le_rfl).trans hcoerc
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.CurveEnergy

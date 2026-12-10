@@ -17,7 +17,6 @@ open _root_.Bundle CovariantDerivative Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -30,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 private theorem pullback_curvature_section_evolution_at
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJ : IsOpen J) (hJD : J ⊆ D.regular)
     {t : ℝ} (ht : t ∈ J)
@@ -72,7 +71,7 @@ private theorem pullback_curvature_section_evolution_at
   exact (hp.2.2 A hA x).hasDerivAt (hJ.mem_nhds ht)
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_right_endpoint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJ : IsOpen J) (hreg : J ⊆ D.regular)
@@ -191,7 +190,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
     exact h
 
 theorem exists_uhlenbeck_isometry_with_smooth_parallel_curvatureOperator_kernel_at_right_endpoint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {J : Set ℝ} {t₀ : ℝ} (hJ : IsOpen J) (hJconn : J.OrdConnected)
     (ht₀ : t₀ ∈ J) (hreg : J ⊆ D.regular)

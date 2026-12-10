@@ -22,9 +22,7 @@ namespace DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -40,7 +38,7 @@ lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metric
     (hhess : ∀ v w : TangentSpace I p,
       hessFun (I := I) g f p v w = c * g.inner p v w)
     (k i : Fin (Module.finrank ℝ E)) :
-    partialDeriv (E := E) k (gradChartCoeffOnE (I := I) g p f i)
+    Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (gradChartCoeffOnE (I := I) g p f i)
         (extChartAt I p p) = if i = k then c else 0 := by
   let y := extChartAt I p p
   have hpsource : p ∈ (chartAt H p).source := mem_chart_source H p
@@ -53,7 +51,7 @@ lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metric
   have hbase : p ∈ (trivializationAt E (TangentSpace I) p).baseSet := by
     rwa [trivializationAt_baseSet_eq_chartAt_source]
   have hpartial : ∀ j : Fin (Module.finrank ℝ E),
-      partialDeriv (E := E) j (scalarOnE (I := I) p f) y = 0 := by
+      Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) p f) y = 0 := by
     intro j
     have hbridge :=
       mfderiv_scalar_eq_chart_fderiv
@@ -67,11 +65,11 @@ lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metric
       rfl
     rw [hzero, trivToE_self_apply, centeredChartTangentBasis_apply,
       ContinuousLinearEquiv.apply_symm_apply] at hbridge
-    unfold partialDeriv scalarOnE
+    unfold Analysis.Multilinear.Coordinates.partialDeriv scalarOnE
     simpa [Function.comp_def, y] using hbridge.symm
   have hiter : ∀ a b : Fin (Module.finrank ℝ E),
       chartIteratedPartialDeriv (I := I) p f a b y =
-        c * chartGramMatrix (I := I) g p p a b := by
+        c * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p p a b := by
     intro a b
     have hab := hhess (centeredChartTangentBasis (I := I) p a)
       (centeredChartTangentBasis (I := I) p b)
@@ -79,8 +77,8 @@ lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metric
     have hgram :
         g.inner p (centeredChartTangentBasis (I := I) p a)
             (centeredChartTangentBasis (I := I) p b) =
-          chartGramMatrix (I := I) g p p a b := by
-      rw [chartGramMatrix_apply, chartBasisVecFiber_self, chartBasisVecFiber_self]
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p p a b := by
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self, chartBasisVecFiber_self]
     rw [hgram] at hab
     simpa only [y, hpartial, mul_zero, Finset.sum_const_zero, sub_zero] using hab
   rw [partialDeriv_gradChartCoeffOnE (I := I) g p f.contMDiff k i hyint]
@@ -90,15 +88,15 @@ lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metric
   have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g p hbase
   have hentry := congrFun (congrFun hmul i) k
   rw [Matrix.mul_apply, Matrix.one_apply] at hentry
-  have hsymm : ∀ j, chartGramMatrix (I := I) g p p k j =
-      chartGramMatrix (I := I) g p p j k := by
+  have hsymm : ∀ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p p k j =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p p j k := by
     intro j
     exact g.symm p _ _
   calc
     (∑ j, chartInvGramMatrix (I := I) g p p i j * c *
-        chartGramMatrix (I := I) g p p k j) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p p k j) =
         c * (∑ j, chartInvGramMatrix (I := I) g p p i j *
-          chartGramMatrix (I := I) g p p j k) := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p p j k) := by
             rw [Finset.mul_sum]
             exact Finset.sum_congr rfl fun j _ => by rw [← hsymm j]; ring
     _ = c * (if i = k then 1 else 0) := by rw [hentry]
@@ -107,8 +105,7 @@ lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metric
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (p : M)
 
@@ -152,14 +149,14 @@ private lemma gradientCoordinates_hasFDerivAt
     intro v
     have hlin : (fderiv ℝ (gradientCoordinates (I := I) g f p) y₀).toLinearMap =
         (c • (coord : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toLinearMap := by
-      apply (chartModelBasis E).ext
+      apply (Analysis.Multilinear.Coordinates.chartModelBasis E).ext
       intro k
       ext i
       let proj : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ :=
         PiLp.proj 2 (fun _ : Fin (Module.finrank ℝ E) => ℝ) i
       have hproj := fderiv_comp y₀ proj.differentiableAt hdiff
       have hprojApply := congrArg
-        (fun L : E →L[ℝ] ℝ => L (chartModelBasis E k)) hproj
+        (fun L : E →L[ℝ] ℝ => L (Analysis.Multilinear.Coordinates.chartModelBasis E k)) hproj
       have hcoeffDiff : DifferentiableAt ℝ
           (fun z : E => gradChartCoeffOnE (I := I) g p f i z) y₀ :=
         (hcoeffSmooth i).differentiableAt (by simp)
@@ -168,17 +165,17 @@ private lemma gradientCoordinates_hasFDerivAt
           (I := I) g f p hcrit hhess k i
       simp only [Function.comp_def, gradientCoordinates, proj, PiLp.proj_apply,
         ContinuousLinearMap.fderiv, ContinuousLinearMap.comp_apply] at hprojApply
-      change partialDeriv (E := E) k
+      change Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
         (gradChartCoeffOnE (I := I) g p f i) y₀ =
           ((fderiv ℝ (gradientCoordinates (I := I) g f p) y₀)
-            (chartModelBasis E k)).ofLp i at hprojApply
+            (Analysis.Multilinear.Coordinates.chartModelBasis E k)).ofLp i at hprojApply
       rw [hpartial] at hprojApply
       change ((fderiv ℝ (gradientCoordinates (I := I) g f p) y₀)
-          (chartModelBasis E k)).ofLp i =
+          (Analysis.Multilinear.Coordinates.chartModelBasis E k)).ofLp i =
         ((c • (coord : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
-          (chartModelBasis E k)).ofLp i
+          (Analysis.Multilinear.Coordinates.chartModelBasis E k)).ofLp i
       rw [← hprojApply]
-      simp [coord, chartModelBasis_apply]
+      simp [coord, Analysis.Multilinear.Coordinates.chartModelBasis_apply]
     exact DFunLike.congr_fun hlin v
   change HasFDerivAt (gradientCoordinates (I := I) g f p)
     (c • (coord : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) y₀

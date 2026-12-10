@@ -51,7 +51,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff
 
 section
@@ -85,16 +84,16 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem lCost_le_sqrt_mul_lRegularizedAction_add
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcarrier : D.carrier = Iic 0)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
       AntitoneOn (fun t => (S.metric t).inner x v v) (Iic 0))
     {R : ℝ} (hscalar : ∀ t ≤ 0, ∀ x : M, 0 ≤ S.scalar t x ∧ S.scalar t x ≤ R)
     (hRm : ∃ K : ℝ, ∀ t ≤ 0, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
     {d a c : ℝ} (hd : 0 ≤ d) (ha : 0 < a) (hac : a < c)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lCost S 0 (alpha 0) (alpha c) (c ^ 2 + d) ≤
@@ -192,13 +191,13 @@ private theorem lCost_le_sqrt_mul_lRegularizedAction_add
 
 theorem lCost_le_sqrt_mul_lCost_add_of_metric_antitone
     [PreconnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcarrier : D.carrier = Iic 0)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
       AntitoneOn (fun t => (S.metric t).inner x v v) (Iic 0))
     {R : ℝ} (hscalar : ∀ t ≤ 0, ∀ x : M, 0 ≤ S.scalar t x ∧ S.scalar t x ≤ R)
     (hRm : ∃ K : ℝ, ∀ t ≤ 0, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
     {d a tau : ℝ} (hd : 0 ≤ d) (ha : 0 < a) (htau : a ^ 2 + d < tau)
     (p q : M) :
     lCost S 0 p q tau ≤
@@ -229,10 +228,10 @@ theorem lCost_le_sqrt_mul_lCost_add_of_metric_antitone
 
 end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.LGeometry.Cost
 
 open Set CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
@@ -241,7 +240,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance instTopologicalSpaceBaseTimeComparison : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceBaseTimeComparison : ChartedSpace H F.M := F.charted
@@ -261,8 +260,8 @@ theorem exists_ancientKappa_lCost_terminal_le_sqrt_mul_add
   let _ : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
   obtain ⟨R, hR⟩ := hF.globalScalarBound
   have hRnonneg : 0 ≤ R :=
-    (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).1.trans
-      (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).2
+    (hR 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).1.trans
+      (hR 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).2
   have hmetric (x : F.M) (v : TangentSpace I x) :
       AntitoneOn (fun t => (F.S.metric t).inner x v v) (Iic 0) := by
     intro s hs t ht hst
@@ -273,15 +272,15 @@ theorem exists_ancientKappa_lCost_terminal_le_sqrt_mul_add
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
         (I := I) (F.S.metric r) y).mpr
       intro n c a b
-      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator r (hr.2.le.trans ht) y n c a b
-    exact CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
+    exact Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior
       F.S F.isSolution (fun _ hr => hr.2.trans ht) (fun _ hr => hr.2.trans_le ht)
       hRic x v ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩ hst
-  obtain ⟨K, hK⟩ := ancientKappa_rmNormSqBounded_finrank F hF
+  obtain ⟨K, hK⟩ := KappaSolutions.ancientKappa_rmNormSqBounded_finrank F hF
   refine ⟨R, hRnonneg, ?_⟩
   intro d a tau hd ha htau p q
   exact lCost_le_sqrt_mul_lCost_add_of_metric_antitone F.S F.isSolution hF.carrier_eq
     hmetric hR ⟨K, hK⟩ hd ha htau p q
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.LGeometry.Cost

@@ -14,7 +14,6 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
@@ -70,9 +69,9 @@ theorem cross_of_fold_fibre_relation {K W : CompactCarrier.{u}}
 
 theorem isOrientedFold_restrict_piece {K W : CompactCarrier.{u}} (D : K.Components)
     (hD : D.count = 2) {F : K.Carrier → W.Carrier}
-    (hF : DifferentialGeometry.Topology.ThreeManifold.Seifert.IsOrientedFold (C := K) (W := W) F)
+    (hF : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.IsOrientedFold (C := K) (W := W) F)
     (hsm : ContMDiff K.model W.model ∞ F) (i : Fin 2) :
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.IsOrientedFold
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.IsOrientedFold
       (C := componentCarrier K D (Fin.cast hD.symm i)) (W := W)
       (fun x => F x.val) := by
   exact hF.restrict hsm (D.piece (Fin.cast hD.symm i))
@@ -80,7 +79,7 @@ theorem isOrientedFold_restrict_piece {K W : CompactCarrier.{u}} (D : K.Componen
 theorem sphereCutFold_isOrientedFold {W : CompactCarrier.{u}} (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) :
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.IsOrientedFold
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.IsOrientedFold
       (C := sphereCutCarrier c hs hd) (W := W) (sphereCutFold c) := by
   intro x
   let := sphereCutChartedSpace c hs hd
@@ -118,7 +117,7 @@ theorem exists_twoSidedSphereCut {W : CompactCarrier.{u}}
         ∀ y ∈ D.piece (Fin.cast hD.symm (1 : Fin 2)),
         f0 x = f1 y ↔ ∃ a, x = sphereCutZero c 0 false a ∧
           y = sphereCutZero c 0 true a) ∧
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.IsOrientedFold
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.IsOrientedFold
         (C := K) (W := W) (sphereCutFold c) := by
   dsimp only
   let K := sphereCutCarrier c hs hd
@@ -198,11 +197,10 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
-open SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -232,12 +230,12 @@ def plugCutFactorZero (i : Fin 2) (z : ClosureSphere.{u}) : (Cᵢ i).Carrier :=
     (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq
       i (sphereCutBoundarySide i) z).mpr rfl⟩
 
-def plugCutBoundaryPorts : BoundaryTori W 2 where
+def plugCutBoundaryPorts : Geometrization.GraphPresentation.BoundaryTori W 2 where
   collar i := (E.toTorus.external.shrink hρ hρ1).collar (E.fibrePlugCutPortEquiv h hc hn i)
   source_eq i := (E.toTorus.external.shrink hρ hρ1).source_eq (E.fibrePlugCutPortEquiv h hc hn i)
   boundary_zero i := (E.toTorus.external.shrink hρ hρ1).boundary_zero
     (E.fibrePlugCutPortEquiv h hc hn i)
-  disjoint i k hik := @BoundaryTori.disjoint W E.toTorus.externalCount
+  disjoint i k hik := @Geometrization.GraphPresentation.BoundaryTori.disjoint W E.toTorus.externalCount
     (E.toTorus.external.shrink hρ hρ1) (E.fibrePlugCutPortEquiv h hc hn i)
     (E.fibrePlugCutPortEquiv h hc hn k)
     (fun he => hik ((E.fibrePlugCutPortEquiv h hc hn).injective he))
@@ -350,4 +348,4 @@ theorem plugCutFactor_port_exclusive (i k : Fin 2) (hik : i ≠ k) (t : Torus) :
     (E.fibrePlugCutPortEquiv h hc hn i) k t).mp hm
   exact hik ((E.fibrePlugCutPortEquiv h hc hn).injective hi)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

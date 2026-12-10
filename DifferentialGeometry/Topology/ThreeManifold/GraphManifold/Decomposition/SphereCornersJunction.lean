@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -86,7 +86,7 @@ private theorem sphereEdge_rim_eq (b e : Bool) :
   · rintro ⟨θ, rfl⟩
     exact ⟨(θ, (0, 0)), rfl, hc θ⟩
 
-variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
 theorem rimBase_eq_circCorner (e : sphereEdgeBundle.EdgeEnd) :

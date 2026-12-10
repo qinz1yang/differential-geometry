@@ -8,21 +8,20 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 section MatrixBounds
 
@@ -68,15 +67,15 @@ lemma radialEntry_le_of_length_bound
     (hB : 0 ≤ B)
     (hJ : ∀ i : Fin (Module.finrank ℝ E),
       Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from x))
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
     ∀ i j : Fin (Module.finrank ℝ E),
       |radialJacobiGram (I := I) g p x i j| ≤ B * B := by
   intro i j
   have hcs := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g
     (expMap (I := I) g p (show TangentSpace I p from x))
-    (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-    (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1)
+    (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+    (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1)
   rw [radialJacobiGram_apply]
   exact hcs.trans (mul_le_mul (hJ i) (hJ j) (Real.sqrt_nonneg _) hB)
 
@@ -87,11 +86,11 @@ lemma radialJacobiGram_quadratic
     (v : Fin (Module.finrank ℝ E) → ℝ) :
     dotProduct v (Matrix.mulVec (radialJacobiGram (I := I) g p x) v) =
       g.inner (expMap (I := I) g p (show TangentSpace I p from x))
-        (∑ i, v i • radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-        (∑ i, v i • radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1) := by
+        (∑ i, v i • Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+        (∑ i, v i • Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1) := by
   let q : M := expMap (I := I) g p (show TangentSpace I p from x)
   let J : Fin (Module.finrank ℝ E) → TangentSpace I q :=
-    fun i => radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1
+    fun i => Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1
   have hleft :
       dotProduct v (Matrix.mulVec (radialJacobiGram (I := I) g p x) v) =
         ∑ i, ∑ j, v i * (g.inner q (J i) (J j) * v j) := by
@@ -125,7 +124,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma normalDensity_le_of_radial_entry_bound
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {C : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (hentry : ∀ i j : Fin (Module.finrank ℝ E),
       |radialJacobiGram (I := I) g p x i j| ≤ C) :
     normalChartDensity (I := I) g p x ≤
@@ -134,7 +133,7 @@ lemma normalDensity_le_of_radial_entry_bound
   have hdet_pos_normal :
       0 < (normalGramMatrix (I := I) g p x).det := by
     simpa [normalGramMatrix] using
-      DifferentialGeometry.Integral.Measure.paramGramMatrix_det_pos
+      DifferentialGeometry.Analysis.Integration.Measure.Parametric.paramGramMatrix_det_pos
         (I := I) g (NormalCoordinates.expMapDiffeo (I := I) g p) hxsrc
   have hdet_nonneg :
       0 ≤ (radialJacobiGram (I := I) g p x).det := by
@@ -154,12 +153,12 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma normalDensity_le_of_radial_length_bound
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (hB : 0 ≤ B)
     (hJ : ∀ i : Fin (Module.finrank ℝ E),
       Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from x))
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
     normalChartDensity (I := I) g p x ≤
       Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
         (B * B) ^ Module.finrank ℝ E) :=
@@ -172,7 +171,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma density_le_gronwall
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {K b B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (hBnn : 0 ≤ B) (hK : 0 ≤ K) (hb : 0 ≤ b) (h1b : (1 : ℝ) ≤ b)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x))
     {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
@@ -190,41 +189,41 @@ lemma density_le_gronwall
     (hJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
-          (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) t) t)
+          (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) t) t)
     (hDJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t) t)
     (hODE : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Ico (0 : ℝ) b,
       g.inner (radialCurve (I := I) g p x t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
       ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t))
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t)
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t))
     (hG : ∀ k : Fin (Module.finrank ℝ E),
       Real.sqrt (g.inner (radialCurve (I := I) g p x 0)
           (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) 0)
           (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0)) +
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) 0)) +
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt (g.inner (radialCurve (I := I) g p x 0)
               (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-                (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0)
+                (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) 0)
               (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-                (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0)))) 1 ≤ B) :
+                (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) 0)))) 1 ≤ B) :
     normalChartDensity (I := I) g p x ≤
       Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
         (B * B) ^ Module.finrank ℝ E) :=
   normalDensity_le_of_radial_length_bound
     (I := I) g p hxsrc hxrad hBnn
-    (radialJacobi_fin_le (I := I) g p x hK hb h1b hγ hcard F hpar hON
+    (Radial.radialJacobi_fin_le (I := I) g p x hK hb h1b hγ hcard F hpar hON
       hFdiff hJdiff hDJdiff hODE hG)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -232,7 +231,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 private lemma density_le_gronwall_of_initial_bound
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {K b A B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (hBnn : 0 ≤ B) (hK : 0 ≤ K) (hb : 0 ≤ b) (h1b : (1 : ℝ) ≤ b)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x))
     {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
@@ -250,29 +249,29 @@ private lemma density_le_gronwall_of_initial_bound
     (hJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
-          (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) t) t)
+          (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) t) t)
     (hDJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t) t)
     (hODE : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Ico (0 : ℝ) b,
       g.inner (radialCurve (I := I) g p x t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
       ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t))
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t)
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t))
     (hinit : ∀ k : Fin (Module.finrank ℝ E),
       Real.sqrt (g.inner (radialCurve (I := I) g p x 0)
           (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) 0)
           (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0)) ≤ A)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) 0)) ≤ A)
     (hmodel :
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ B) :
     normalChartDensity (I := I) g p x ≤
@@ -280,7 +279,7 @@ private lemma density_le_gronwall_of_initial_bound
         (B * B) ^ Module.finrank ℝ E) :=
   normalDensity_le_of_radial_length_bound
     (I := I) g p hxsrc hxrad hBnn
-    (radialJacobi_fin_le_of_initial_bound (I := I) g p x hK hb h1b hγ hcard F
+    (Radial.radialJacobi_fin_le_of_initial_bound (I := I) g p x hK hb h1b hγ hcard F
       hpar hON hFdiff hJdiff hDJdiff hODE hinit hmodel)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -288,7 +287,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 private lemma density_le_gronwall_of_deriv_eq
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {K b A B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (hBnn : 0 ≤ B) (hK : 0 ≤ K) (hb : 0 ≤ b) (h1b : (1 : ℝ) ≤ b)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x))
     {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
@@ -306,29 +305,29 @@ private lemma density_le_gronwall_of_deriv_eq
     (hJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
-          (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) t) t)
+          (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) t) t)
     (hDJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t) t)
     (hODE : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Ico (0 : ℝ) b,
       g.inner (radialCurve (I := I) g p x t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
       ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t))
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t)
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t))
     (hderiv : ∀ k : Fin (Module.finrank ℝ E),
       (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0 : E) =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) 0 : E) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
     (hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (hmodel :
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ B) :
     normalChartDensity (I := I) g p x ≤
@@ -336,7 +335,7 @@ private lemma density_le_gronwall_of_deriv_eq
         (B * B) ^ Module.finrank ℝ E) :=
   normalDensity_le_of_radial_length_bound
     (I := I) g p hxsrc hxrad hBnn
-    (radialJacobi_fin_le_of_deriv_eq (I := I) g p x hK hb h1b hγ hcard F
+    (Radial.radialJacobi_fin_le_of_deriv_eq (I := I) g p x hK hb h1b hγ hcard F
       hpar hON hFdiff hJdiff hDJdiff hODE hderiv hbasis hmodel)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -344,7 +343,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 private lemma density_le_gronwall_of_radius_deriv
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {r K b A B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (hBnn : 0 ≤ B) (hK : 0 ≤ K) (hb : 0 ≤ b) (h1b : (1 : ℝ) ≤ b)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x))
     {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
@@ -362,31 +361,31 @@ private lemma density_le_gronwall_of_radius_deriv
     (hJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
-          (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) t) t)
+          (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) t) t)
     (hDJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t) t)
     (hODE : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Ico (0 : ℝ) b,
       g.inner (radialCurve (I := I) g p x t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
       ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t))
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t)
+        (Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t))
     (hderivRadius : ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
       (covDerivAlong (I := I) g
         (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M))
-        (radialJacobiField (I := I) g p x w) 0 : E) = w)
+        (Variation.radialJacobiField (I := I) g p x w) 0 : E) = w)
     (hxsmall : ‖x‖ < r)
-    (hbasisSmall : ∀ k : Fin (Module.finrank ℝ E), ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r)
+    (hbasisSmall : ∀ k : Fin (Module.finrank ℝ E), ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < r)
     (hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (hmodel :
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ B) :
     normalChartDensity (I := I) g p x ≤
@@ -394,7 +393,7 @@ private lemma density_le_gronwall_of_radius_deriv
         (B * B) ^ Module.finrank ℝ E) :=
   normalDensity_le_of_radial_length_bound
     (I := I) g p hxsrc hxrad hBnn
-    (radialJacobi_fin_le_of_radius_deriv (I := I) g p x hK hb h1b hγ hcard F
+    (Radial.radialJacobi_fin_le_of_radius_deriv (I := I) g p x hK hb h1b hγ hcard F
       hpar hON hFdiff hJdiff hDJdiff hODE hderivRadius hxsmall hbasisSmall
       hbasis hmodel)
 
@@ -403,7 +402,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 private lemma density_le_gronwall_of_scaled_radius
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {a r K b A B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (hBnn : 0 ≤ B) (ha : 0 < a) (hK : 0 ≤ K) (hb : 0 ≤ b)
     (h1b : (1 : ℝ) ≤ b)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x))
@@ -422,31 +421,31 @@ private lemma density_le_gronwall_of_scaled_radius
     (hJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
-          (radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) t) t)
+          (Variation.radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) t) t)
     (hDJdiff : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Icc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t) t)
+            (Variation.radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t) t)
     (hODE : ∀ k : Fin (Module.finrank ℝ E), ∀ t ∈ Set.Ico (0 : ℝ) b,
       g.inner (radialCurve (I := I) g p x t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
         (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
           (fun s => covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-            (radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) s) t)
+            (Variation.radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) s) t)
       ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
-        (radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t)
-        (radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) t))
+        (Variation.radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t)
+        (Variation.radialJacobiField (I := I) g p x (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) t))
     (hderivRadius : ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
       (covDerivAlong (I := I) g
         (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M))
-        (radialJacobiField (I := I) g p x w) 0 : E) = w)
+        (Variation.radialJacobiField (I := I) g p x w) 0 : E) = w)
     (hxsmall : ‖x‖ < r)
-    (hscaledSmall : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r)
+    (hscaledSmall : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < r)
     (hinit : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (hmodel :
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * B) :
     normalChartDensity (I := I) g p x ≤
@@ -454,7 +453,7 @@ private lemma density_le_gronwall_of_scaled_radius
         (B * B) ^ Module.finrank ℝ E) :=
   normalDensity_le_of_radial_length_bound
     (I := I) g p hxsrc hxrad hBnn
-    (radialJacobi_fin_le_of_scaled_radius (I := I) g p x ha hK hb h1b hγ hcard F
+    (Radial.radialJacobi_fin_le_of_scaled_radius (I := I) g p x ha hK hb h1b hγ hcard F
       hpar hON hFdiff hJdiff hDJdiff hODE hderivRadius hxsmall hscaledSmall
       hinit hmodel hxrad)
 
@@ -465,17 +464,17 @@ theorem exists_normalChartDensity_le_of_curvature_bound_at
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
       ∀ {a K R Vb b A B : ℝ}, 0 ≤ B → 0 < a → 0 ≤ K → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r) →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < r) →
       Real.sqrt (g.inner p x x) ≤ Vb →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           R * Vb ^ 2 ≤ K →
       (∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p x t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R) →
       x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source →
-      ‖x‖ < expMapC2Radius (I := I) g p →
+      ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p →
       (∀ t ∈ Set.Icc (0 : ℝ) b,
         ContMDiffAt 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x) t) →
       ∀ {ι : Type*}, [Fintype ι] → [DecidableEq ι] → [Nonempty ι] →
@@ -491,12 +490,12 @@ theorem exists_normalChartDensity_le_of_curvature_bound_at
         DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p x) (F i) t) t) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * B →
       normalChartDensity (I := I) g p x ≤
         Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
           (B * B) ^ Module.finrank ℝ E) := by
-  obtain ⟨r, hr, hfin⟩ := exists_radius_radialJacobi_basis_sqrt_inner_le_at_one (I := I) g p
+  obtain ⟨r, hr, hfin⟩ := Radial.exists_radius_radialJacobi_basis_sqrt_inner_le_at_one (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b A B hBnn ha hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hxsrc hxrad hγ ι _ _ _ hcard F hpar hON hFdiff hinit hmodel
@@ -514,17 +513,17 @@ theorem exists_dens_le_rm04
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
       ∀ {a K R Vb b A B : ℝ}, 0 ≤ B → 0 < a → 0 ≤ K → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r) →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < r) →
       Real.sqrt (g.inner p x x) ≤ Vb →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           R * Vb ^ 2 ≤ K →
       (∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p x t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R) →
       x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source →
-      ‖x‖ < expMapC2Radius (I := I) g p →
+      ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p →
       ContMDiff 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x) →
       ∀ {ι : Type*}, [Fintype ι] → [DecidableEq ι] → [Nonempty ι] →
       (∀ t : ℝ,
@@ -539,7 +538,7 @@ theorem exists_dens_le_rm04
         DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p x) (F i) t) t) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * B →
       normalChartDensity (I := I) g p x ≤
         Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -556,10 +555,10 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma radialJacobiGram_posDef
     (g : SmoothRiemannianMetric I M) (p : M) {x : E}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p) :
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p) :
     (radialJacobiGram (I := I) g p x).PosDef := by
   rw [← normalGram_radialMat (I := I) g p hxsrc hxrad]
-  exact DifferentialGeometry.Integral.Measure.paramGramMatrix_posDef
+  exact DifferentialGeometry.Analysis.Integration.Measure.Parametric.paramGramMatrix_posDef
     (I := I) g (NormalCoordinates.expMapDiffeo (I := I) g p) hxsrc
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -567,7 +566,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma normalDensity_ge_of_eigen_bound
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {a : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (ha : 0 ≤ a)
     (heig : ∀ i : Fin (Module.finrank ℝ E),
       a ≤ (radialJacobiGram_posDef (I := I) g p hxsrc hxrad).isHermitian.eigenvalues i) :
@@ -586,7 +585,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma normalDensity_ge_of_rayleigh_bound
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {a : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (ha : 0 ≤ a)
     (hray : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       a ≤ RCLike.re (dotProduct (star ⇑v)
@@ -606,12 +605,12 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma normalDensity_ge_of_combo_bound
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {a : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (ha : 0 ≤ a)
     (hcombo : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       a ≤ g.inner (expMap (I := I) g p (show TangentSpace I p from x))
-        (∑ i, v i • radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-        (∑ i, v i • radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) :
+        (∑ i, v i • Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+        (∑ i, v i • Variation.radialJacobiField (I := I) g p x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) :
     Real.sqrt (a ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x :=
   normalDensity_ge_of_rayleigh_bound (I := I) g p hxsrc hxrad ha
     (fun v hv => by
@@ -624,14 +623,14 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma normalDensity_ge_of_dir_bound
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {a : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (ha : 0 ≤ a)
     (hdir : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       a ≤ g.inner (expMap (I := I) g p (show TangentSpace I p from x))
-        (radialJacobiField (I := I) g p x
-          (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-        (radialJacobiField (I := I) g p x
-          (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) :
+        (Variation.radialJacobiField (I := I) g p x
+          (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+        (Variation.radialJacobiField (I := I) g p x
+          (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) :
     Real.sqrt (a ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x :=
   normalDensity_ge_of_combo_bound (I := I) g p hxsrc hxrad ha
     (fun v hv => by
@@ -647,17 +646,17 @@ theorem exists_normalChartDensity_ge_of_curvature_bound_at
       ∀ {a K R Vb b B : ℝ}, 0 < a → 0 ≤ B → 0 ≤ K → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < r) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < r) →
       Real.sqrt (g.inner p x x) ≤ Vb →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           R * Vb ^ 2 ≤ K →
       (∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p x t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R) →
       x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source →
-      ‖x‖ < expMapC2Radius (I := I) g p →
+      ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p →
       (∀ t ∈ Set.Icc (0 : ℝ) b,
         ContMDiffAt 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x) t) →
       ∀ {ι : Type*}, [Fintype ι] → [DecidableEq ι] → [Nonempty ι] →
@@ -674,14 +673,14 @@ theorem exists_normalChartDensity_ge_of_curvature_bound_at
           (chartRepAt (I := I) (radialCurve (I := I) g p x) (F i) t) t) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a * B ≤ Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
+                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) →
       Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x := by
-  obtain ⟨r, hr, hdir⟩ := exists_radius_radialJacobi_directional_inner_ge_at_one (I := I) g p
+  obtain ⟨r, hr, hdir⟩ := Radial.exists_radius_radialJacobi_directional_inner_ge_at_one (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b B ha hB hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hxsrc hxrad hγ ι _ _ _ hcard F hpar hON hFdiff hmodel
@@ -700,17 +699,17 @@ theorem exists_dens_ge_rm04
       ∀ {a K R Vb b B : ℝ}, 0 < a → 0 ≤ B → 0 ≤ K → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < r) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < r) →
       Real.sqrt (g.inner p x x) ≤ Vb →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           R * Vb ^ 2 ≤ K →
       (∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p x t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R) →
       x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source →
-      ‖x‖ < expMapC2Radius (I := I) g p →
+      ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p →
       ContMDiff 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x) →
       ∀ {ι : Type*}, [Fintype ι] → [DecidableEq ι] → [Nonempty ι] →
       (∀ t : ℝ,
@@ -726,12 +725,12 @@ theorem exists_dens_ge_rm04
           (chartRepAt (I := I) (radialCurve (I := I) g p x) (F i) t) t) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a * B ≤ Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
+                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) →
       Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x := by
   obtain ⟨r, hr, h⟩ := exists_normalChartDensity_ge_of_curvature_bound_at (I := I) g p
   refine ⟨r, hr, ?_⟩
@@ -747,19 +746,19 @@ theorem exists_normalChartDensity_bounds_of_curvature_bound_at
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
       ∀ {a K R Vb b A B : ℝ}, 0 ≤ B → 0 < a → 0 ≤ K → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r) →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < r) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < r) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < r) →
       Real.sqrt (g.inner p x x) ≤ Vb →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           R * Vb ^ 2 ≤ K →
       (∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p x t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R) →
       x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source →
-      ‖x‖ < expMapC2Radius (I := I) g p →
+      ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p →
       (∀ t ∈ Set.Icc (0 : ℝ) b,
         ContMDiffAt 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x) t) →
       ∀ {ι : Type*}, [Fintype ι] → [DecidableEq ι] → [Nonempty ι] →
@@ -775,16 +774,16 @@ theorem exists_normalChartDensity_bounds_of_curvature_bound_at
         DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p x) (F i) t) t) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * B →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a * B ≤ Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
+                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) →
       Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x ∧
         normalChartDensity (I := I) g p x ≤
           Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -801,11 +800,11 @@ theorem exists_normalChartDensity_bounds_of_curvature_bound_at
   have hxle : ‖x‖ < rle := lt_of_lt_of_le hx (min_le_left rle rge)
   have hxge : ‖x‖ < rge := lt_of_lt_of_le hx (min_le_right rle rge)
   have hsmallBasis_le :
-      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < rle :=
+      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < rle :=
     fun k => lt_of_lt_of_le (hsmallBasis k) (min_le_left rle rge)
   have hsmallDir_ge :
       ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < rge :=
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < rge :=
     fun v hv => lt_of_lt_of_le (hsmallDir v hv) (min_le_right rle rge)
   have hupper :
       normalChartDensity (I := I) g p x ≤
@@ -827,19 +826,19 @@ theorem exists_normalChartDensity_pair_bounds_of_curvature_bound_at
       ∀ {a K R Vb b A Blo Bhi : ℝ}, 0 ≤ Blo → 0 ≤ Bhi →
       0 < a → 0 ≤ K → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r) →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < r) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < r) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < r) →
       Real.sqrt (g.inner p x x) ≤ Vb →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           R * Vb ^ 2 ≤ K →
       (∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p x t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R) →
       x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source →
-      ‖x‖ < expMapC2Radius (I := I) g p →
+      ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p →
       (∀ t ∈ Set.Icc (0 : ℝ) b,
         ContMDiffAt 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x) t) →
       ∀ {ι : Type*}, [Fintype ι] → [DecidableEq ι] → [Nonempty ι] →
@@ -855,16 +854,16 @@ theorem exists_normalChartDensity_pair_bounds_of_curvature_bound_at
         DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p x) (F i) t) t) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a * Blo ≤ Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
+                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) →
       Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x ∧
         normalChartDensity (I := I) g p x ≤
           Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -881,11 +880,11 @@ theorem exists_normalChartDensity_pair_bounds_of_curvature_bound_at
   have hxle : ‖x‖ < rle := lt_of_lt_of_le hx (min_le_left rle rge)
   have hxge : ‖x‖ < rge := lt_of_lt_of_le hx (min_le_right rle rge)
   have hsmallBasis_le :
-      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < rle :=
+      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < rle :=
     fun k => lt_of_lt_of_le (hsmallBasis k) (min_le_left rle rge)
   have hsmallDir_ge :
       ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < rge :=
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < rge :=
     fun v hv => lt_of_lt_of_le (hsmallDir v hv) (min_le_right rle rge)
   have hupper :
       normalChartDensity (I := I) g p x ≤
@@ -906,19 +905,19 @@ theorem exists_dens_two_rm04
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
       ∀ {a K R Vb b A B : ℝ}, 0 ≤ B → 0 < a → 0 ≤ K → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r) →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < r) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < r) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < r) →
       Real.sqrt (g.inner p x x) ≤ Vb →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           R * Vb ^ 2 ≤ K →
       (∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p x t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p x t))) ≤ R) →
       x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source →
-      ‖x‖ < expMapC2Radius (I := I) g p →
+      ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p →
       ContMDiff 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p x) →
       ∀ {ι : Type*}, [Fintype ι] → [DecidableEq ι] → [Nonempty ι] →
       (∀ t : ℝ,
@@ -933,16 +932,16 @@ theorem exists_dens_two_rm04
         DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p x) (F i) t) t) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * B →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a * B ≤ Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
+                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) →
       Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x ∧
         normalChartDensity (I := I) g p x ≤
           Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -959,13 +958,13 @@ theorem exists_dens_two_rm04
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma ball_source_of_radius
     (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ}
-    (hR : R ≤ expMapC2Radius (I := I) g p) :
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p) :
     Metric.ball (0 : E) R ⊆ (NormalCoordinates.expMapDiffeo (I := I) g p).source := by
   intro w hw
   have hwR : ‖w‖ < R := by
     simpa [Metric.mem_ball, dist_eq_norm] using hw
   have hw_target : w ∈ (normalChartAt (I := I) g p).target :=
-    ball_subset_normalChartAt_target (I := I) g p (hwR.trans_le hR)
+    GaussLemma.ball_subset_normalChartAt_target (I := I) g p (hwR.trans_le hR)
   simpa [normalChartAt_target_eq (I := I) g p] using hw_target
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -973,7 +972,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma density_ge_det
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {c : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
-    (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
+    (hxrad : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (hdet : c ≤ (radialJacobiGram (I := I) g p x).det) :
     Real.sqrt c ≤ normalChartDensity (I := I) g p x := by
   rw [normalDensity_radial (I := I) g p hxsrc hxrad]
@@ -983,7 +982,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
 lemma density_ge_det_ball
     (g : SmoothRiemannianMetric I M) (p : M) {R c : ℝ}
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hdet : ∀ w ∈ Metric.ball (0 : E) R,
       c ≤ (radialJacobiGram (I := I) g p w).det) :
     ∀ w ∈ Metric.ball (0 : E) R,
@@ -991,7 +990,7 @@ lemma density_ge_det_ball
   intro w hw
   have hwsrc : w ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
     ball_source_of_radius (I := I) g p hR hw
-  have hwrad : ‖w‖ < expMapC2Radius (I := I) g p := by
+  have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p := by
     have hwR : ‖w‖ < R := by
       simpa [Metric.mem_ball, dist_eq_norm] using hw
     exact hwR.trans_le hR
@@ -1001,7 +1000,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
 lemma density_ge_rayleigh_ball
     (g : SmoothRiemannianMetric I M) (p : M) {R a : ℝ}
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (ha : 0 ≤ a)
     (hray : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
@@ -1012,7 +1011,7 @@ lemma density_ge_rayleigh_ball
   intro w hw
   have hwsrc : w ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
     ball_source_of_radius (I := I) g p hR hw
-  have hwrad : ‖w‖ < expMapC2Radius (I := I) g p := by
+  have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p := by
     have hwR : ‖w‖ < R := by
       simpa [Metric.mem_ball, dist_eq_norm] using hw
     exact hwR.trans_le hR
@@ -1022,19 +1021,19 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
 lemma density_ge_combo_ball
     (g : SmoothRiemannianMetric I M) (p : M) {R a : ℝ}
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (ha : 0 ≤ a)
     (hcombo : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a ≤ g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (∑ i, v i • radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (∑ i, v i • radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) :
+          (∑ i, v i • Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (∑ i, v i • Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) :
     ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (a ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p w := by
   intro w hw
   have hwsrc : w ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
     ball_source_of_radius (I := I) g p hR hw
-  have hwrad : ‖w‖ < expMapC2Radius (I := I) g p := by
+  have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p := by
     have hwR : ‖w‖ < R := by
       simpa [Metric.mem_ball, dist_eq_norm] using hw
     exact hwR.trans_le hR
@@ -1044,21 +1043,21 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
 lemma density_ge_dir_ball
     (g : SmoothRiemannianMetric I M) (p : M) {R a : ℝ}
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (ha : 0 ≤ a)
     (hdir : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a ≤ g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w
-            (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w
-            (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) :
+          (Variation.radialJacobiField (I := I) g p w
+            (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w
+            (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) :
     ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (a ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p w := by
   intro w hw
   have hwsrc : w ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
     ball_source_of_radius (I := I) g p hR hw
-  have hwrad : ‖w‖ < expMapC2Radius (I := I) g p := by
+  have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p := by
     have hwR : ‖w‖ < R := by
       simpa [Metric.mem_ball, dist_eq_norm] using hw
     exact hwR.trans_le hR
@@ -1071,11 +1070,11 @@ theorem normalChart_volume_le_of_radial_entry_bound
     (hA_source : A ⊆ (normalChartAt (I := I) g p).source)
     {C : ℝ}
     (hA_rad : (normalChartAt (I := I) g p) '' A ⊆
-      Metric.ball (0 : E) (expMapC2Radius (I := I) g p))
+      Metric.ball (0 : E) (GaussLemma.expMapC2Radius (I := I) g p))
     (hentry : ∀ w ∈ (normalChartAt (I := I) g p) '' A,
       ∀ i j : Fin (Module.finrank ℝ E),
         |radialJacobiGram (I := I) g p w i j| ≤ C) :
-    riemannianVolumeMeasure (I := I) (M := M) g A ≤
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A ≤
       ∫⁻ _ in (normalChartAt (I := I) g p) '' A,
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -1084,7 +1083,7 @@ theorem normalChart_volume_le_of_radial_entry_bound
     simpa [normalChartAt_source_eq (I := I) g p] using hA_source
   have hB_meas : MeasurableSet ((normalChartAt (I := I) g p) '' A) := by
     simpa [normalChartAt] using
-      DifferentialGeometry.Integral.Measure.measurableSet_symm_image_param
+      DifferentialGeometry.Analysis.Integration.Measure.Parametric.measurableSet_symm_image_param
         (I := I) (M := M)
         (Ψ := expMapDiffeo (I := I) g p) hA_meas hA_target
   rw [normalChart_volume_eq (I := I) (M := M) g p hA_meas hA_source]
@@ -1099,8 +1098,8 @@ theorem normalChart_volume_le_of_radial_entry_bound
       (normalChartAt (I := I) g p).map_source hy_source
     rw [hyw] at hw_target
     simpa [normalChartAt_target_eq (I := I) g p] using hw_target
-  have hwrad : ‖w‖ < expMapC2Radius (I := I) g p := by
-    have hwball : w ∈ Metric.ball (0 : E) (expMapC2Radius (I := I) g p) := hA_rad hw
+  have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p := by
+    have hwball : w ∈ Metric.ball (0 : E) (GaussLemma.expMapC2Radius (I := I) g p) := hA_rad hw
     simpa [Metric.mem_ball, dist_eq_norm] using hwball
   exact normalDensity_le_of_radial_entry_bound
     (I := I) g p hwsrc hwrad (hentry w hw)
@@ -1112,13 +1111,13 @@ theorem normalChart_volume_le_of_radial_length_bound
     (hA_source : A ⊆ (normalChartAt (I := I) g p).source)
     {B : ℝ} (hB : 0 ≤ B)
     (hA_rad : (normalChartAt (I := I) g p) '' A ⊆
-      Metric.ball (0 : E) (expMapC2Radius (I := I) g p))
+      Metric.ball (0 : E) (GaussLemma.expMapC2Radius (I := I) g p))
     (hJ : ∀ w ∈ (normalChartAt (I := I) g p) '' A,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g A ≤
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A ≤
       ∫⁻ _ in (normalChartAt (I := I) g p) '' A,
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -1134,19 +1133,19 @@ theorem normalChart_volume_le_const_mul_of_radial_length_bound
     (hA_source : A ⊆ (normalChartAt (I := I) g p).source)
     {B : ℝ} (hB : 0 ≤ B)
     (hA_rad : (normalChartAt (I := I) g p) '' A ⊆
-      Metric.ball (0 : E) (expMapC2Radius (I := I) g p))
+      Metric.ball (0 : E) (GaussLemma.expMapC2Radius (I := I) g p))
     (hJ : ∀ w ∈ (normalChartAt (I := I) g p) '' A,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g A ≤
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (B * B) ^ Module.finrank ℝ E)) *
         (modelHaar (E := E)) ((normalChartAt (I := I) g p) '' A) := by
   calc
-    riemannianVolumeMeasure (I := I) (M := M) g A
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A
         ≤ ∫⁻ _ in (normalChartAt (I := I) g p) '' A,
             ENNReal.ofReal
               (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -1164,7 +1163,7 @@ theorem normalChart_volume_le_const_mul_of_radial_length_bound
 
 end NormalChart
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume

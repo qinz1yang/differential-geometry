@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped ContDiff
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 open DifferentialGeometry.Analysis
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -29,4 +29,4 @@ theorem mapCInfConvergence_jet2 {U : Set E} (hU : IsOpen U)
   exact mapCInfConvergence_prodMk hU h (mapCInfConvergence_prodMk hU h1 h2 hd hdi hdd hddi)
     hG hGinf (fun k => (hd k).prodMk (hdd k)) (hdi.prodMk hddi)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

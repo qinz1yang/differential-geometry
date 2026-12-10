@@ -8,21 +8,21 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
 
 open _root_.Bundle Set
-open Geometry.Curvature Geometry.Operator Integral.Measure
+open Geometry.Operator DifferentialGeometry.Analysis.Integration.Measure.Chart
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
-  {subseq : ℕ → ℕ} (Φ : PointedCGHMaps X P subseq)
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+  {subseq : ℕ → ℕ} (Φ : Foundations.PointedCGHMaps X P subseq)
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem continuousOn_chart_pullback
@@ -42,7 +42,7 @@ private theorem continuousOn_chart_pullback
     continuous_fst.continuousOn.prodMk hchart
   exact hf.comp hpair
     (fun z hz => ⟨hz.1,
-      Tensor.Coordinates.extChartAt_symm_mem_trivializationAt_baseSet (I := I) α hz.2⟩)
+      Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet (I := I) α hz.2⟩)
 
 namespace HalfLineMetricConvergenceData
 
@@ -59,7 +59,7 @@ theorem continuousOn_chartDensity
   have hc : ContinuousOn
       (fun p : ℝ × P.M => chartDensity (I := I) (co.gInf p.1) α p.2)
       (Iio 0 ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
-    (chartDensity_family_contMDiffOn (I := I) (M := P.M) co.gInf α
+    (Analysis.Integration.Measure.chartDensity_family_contMDiffOn (I := I) (M := P.M) co.gInf α
       (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg α)).continuousOn
   exact continuousOn_chart_pullback (I := I) α _ hc
 
@@ -69,17 +69,17 @@ theorem continuousOn_chartGradientBilin
     ContinuousOn (fun z : ℝ × E =>
       chartGradientBilin (co.gInf z.1) α ((extChartAt I α).symm z.2))
       (Iio 0 ×ˢ (extChartAt I α).target) := by
-  let G : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
-    (lcMetricFamily (I := I) co.gInf).restrict X.D
-  have hgram : ContinuousOn (chartGramOp G α) (Iio 0 ×ˢ (extChartAt I α).target) := by
-    apply Geometry.Curvature.continuousOn_chartGramOp
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) co.gInf).restrict X.D
+  have hgram : ContinuousOn (Family.Gram.chartGramOp G α) (Iio 0 ×ˢ (extChartAt I α).target) := by
+    apply Family.Gram.continuousOn_chartGramOp
     intro i j
     exact continuousOn_chart_pullback (I := I) α _
       ((gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg α i j).continuousOn)
-  have hc := Geometry.Curvature.continuousOn_smul_chartGradientBilin G α
+  have hc := DifferentialGeometry.Geometry.Metric.Family.continuousOn_smul_chartGradientBilin G α
     (fun z hz => by exact hz.2) hgram (fun _ => (1 : ℝ)) continuousOn_const
-  simpa only [one_smul, G, MetricConnectionFamily.restrict_metric, lcMetricFamily] using hc
+  simpa only [one_smul, G, DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily.restrict_metric, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily] using hc
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open

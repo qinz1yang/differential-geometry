@@ -564,7 +564,7 @@ theorem integral_comparison_of_uniform_limit
   exact ⟨δ, hδpos, fun h hh hvt => hδ h hh (hvt.trans htb)⟩
 
 theorem upperRightDiniLE_of_slopeBound {W : ℝ → ℝ} {c t : ℝ} (hc : 0 < c) (ht : 0 ≤ t)
-    (hWt : 0 ≤ W t) (h : UpperRightDiniSlopeBound W c t) :
+    (hWt : 0 ≤ W t) (h : DifferentialGeometry.Topology.ThreeManifold.UpperRightDiniSlopeBound W c t) :
     UpperRightDiniLE W t (-2 * Real.pi + 3 * W t / (4 * (t + c))) := by
   obtain ⟨m, hm, hbound⟩ := h
   exact DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound
@@ -576,7 +576,7 @@ theorem scalarComparisonHypotheses_of_slopeBound {c H : ℝ} {E : Set ℝ} {W : 
     (hcont : ∀ t ∈ Icc 0 H, t ∉ E → ContinuousWithinAt W (Icc 0 H) t)
     (hrcont : ∀ t ∈ Ico 0 H, ContinuousWithinAt W (Ici t) t)
     (hjump : ∀ e ∈ E, (W e : EReal) ≤ liminf (fun s => (W s : EReal)) (𝓝[<] e))
-    (hslope : ∀ t ∈ Ico 0 H, t ∉ E → UpperRightDiniSlopeBound W c t) :
+    (hslope : ∀ t ∈ Ico 0 H, t ∉ E → DifferentialGeometry.Topology.ThreeManifold.UpperRightDiniSlopeBound W c t) :
     ScalarComparisonHypotheses c H E W where
   c_pos := hc
   horizon_pos := hH

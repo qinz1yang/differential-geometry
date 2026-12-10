@@ -162,7 +162,7 @@ theorem eLpNorm_diffQuot_le_eLpNorm_weakPartial_local
 
 end DifferentialGeometry.Analysis.Sobolev
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Tools
 
 open DifferentialGeometry.Analysis.Sobolev
 
@@ -206,63 +206,63 @@ private theorem eLpNorm_diffQuot_le_inv
         ← mul_assoc, mul_comm (ENNReal.ofReal |h|⁻¹) 2]
 
 theorem memWkp_diffQuot
-    {u : E → ℝ} (hu : MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
-    MemWkp 1 2 (diffQuot k h u) univ ∧
-      iteratedWeakSobolevNorm 1 2 (diffQuot k h u) univ ≤
-        ENNReal.ofReal (2 * |h|⁻¹) * iteratedWeakSobolevNorm 1 2 u univ ∧
-      ∀ j : Fin d, chosenWeakPartialOrZero 2 j (diffQuot k h u) univ =ᵐ[volume]
-        diffQuot k h (chosenWeakPartialOrZero 2 j u univ) := by
+    {u : E → ℝ} (hu : Sobolev.Euclidean.MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
+    Sobolev.Euclidean.MemWkp 1 2 (diffQuot k h u) univ ∧
+      Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 (diffQuot k h u) univ ≤
+        ENNReal.ofReal (2 * |h|⁻¹) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 u univ ∧
+      ∀ j : Fin d, Sobolev.Euclidean.chosenWeakPartialOrZero 2 j (diffQuot k h u) univ =ᵐ[volume]
+        diffQuot k h (Sobolev.Euclidean.chosenWeakPartialOrZero 2 j u univ) := by
   have huLp : MemLp u 2 volume := by simpa only [Measure.restrict_univ] using hu.memLp
-  have hmem : MemWkp 1 2 (diffQuot k h u) univ := by
-    apply MemWkp.one_iff_memW1p.mpr
+  have hmem : Sobolev.Euclidean.MemWkp 1 2 (diffQuot k h u) univ := by
+    apply Sobolev.Euclidean.MemWkp.one_iff_memW1p.mpr
     refine ⟨?_, fun j => ?_⟩
     · simpa only [Measure.restrict_univ] using memLp_diffQuot k h huLp
-    · let g := chosenWeakPartialOrZero 2 j u univ
+    · let g := Sobolev.Euclidean.chosenWeakPartialOrZero 2 j u univ
       have hgLp : MemLp g 2 volume := by
-        simpa only [Measure.restrict_univ] using chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
+        simpa only [Measure.restrict_univ] using Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
       refine ⟨diffQuot k h g, ?_, ?_⟩
       · simpa only [Measure.restrict_univ] using memLp_diffQuot k h hgLp
       · exact hasWeakPartialDeriv_diffQuot k j h
           (hu.memLp.locallyIntegrable (by norm_num))
-          ((chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j).locallyIntegrable (by norm_num))
-          (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j)
+          ((Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j).locallyIntegrable (by norm_num))
+          (Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j)
   refine ⟨hmem, ?_, ?_⟩
   · classical
-    rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial 0, wkpNorm_succ_eq_eLpNorm_add_sum_partial 0]
-    simp only [wkpNorm_zero, Measure.restrict_univ, mul_add, Finset.mul_sum]
+    rw [Sobolev.Euclidean.wkpNorm_succ_eq_eLpNorm_add_sum_partial 0, Sobolev.Euclidean.wkpNorm_succ_eq_eLpNorm_add_sum_partial 0]
+    simp only [Sobolev.Euclidean.wkpNorm_zero, Measure.restrict_univ, mul_add, Finset.mul_sum]
     apply add_le_add
     · exact eLpNorm_diffQuot_le_inv k h
     · apply Finset.sum_le_sum
       intro j _
-      have hg := chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
-      have hgLp : MemLp (chosenWeakPartialOrZero 2 j u univ) 2 volume := by
+      have hg := Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
+      have hgLp : MemLp (Sobolev.Euclidean.chosenWeakPartialOrZero 2 j u univ) 2 volume := by
         simpa only [Measure.restrict_univ] using hg
-      have hqg : MemLp (diffQuot k h (chosenWeakPartialOrZero 2 j u univ)) 2
+      have hqg : MemLp (diffQuot k h (Sobolev.Euclidean.chosenWeakPartialOrZero 2 j u univ)) 2
           (volume.restrict univ) := by
         simpa only [Measure.restrict_univ] using memLp_diffQuot k h hgLp
       have heq := DeGiorgi.HasWeakPartialDeriv.ae_eq isOpen_univ
-        (chosenWeakPartialOrZero_isWeakPartial_of_mem hmem.memW1p j)
+        (Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem hmem.memW1p j)
         (hasWeakPartialDeriv_diffQuot k j h
           (hu.memLp.locallyIntegrable (by norm_num)) (hg.locallyIntegrable (by norm_num))
-          (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j))
-        ((chosenWeakPartialOrZero_memLp_of_mem hmem.memW1p j).locallyIntegrable (by norm_num))
+          (Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j))
+        ((Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hmem.memW1p j).locallyIntegrable (by norm_num))
         (hqg.locallyIntegrable (by norm_num))
       rw [eLpNorm_congr_ae (by simpa only [Measure.restrict_univ] using heq)]
       exact eLpNorm_diffQuot_le_inv k h
   · intro j
-    have hg := chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
-    have hgLp : MemLp (chosenWeakPartialOrZero 2 j u univ) 2 volume := by
+    have hg := Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
+    have hgLp : MemLp (Sobolev.Euclidean.chosenWeakPartialOrZero 2 j u univ) 2 volume := by
       simpa only [Measure.restrict_univ] using hg
-    have hqg : MemLp (diffQuot k h (chosenWeakPartialOrZero 2 j u univ)) 2
+    have hqg : MemLp (diffQuot k h (Sobolev.Euclidean.chosenWeakPartialOrZero 2 j u univ)) 2
         (volume.restrict univ) := by
       simpa only [Measure.restrict_univ] using memLp_diffQuot k h hgLp
     have heq := DeGiorgi.HasWeakPartialDeriv.ae_eq isOpen_univ
-      (chosenWeakPartialOrZero_isWeakPartial_of_mem hmem.memW1p j)
+      (Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem hmem.memW1p j)
       (hasWeakPartialDeriv_diffQuot k j h
         (hu.memLp.locallyIntegrable (by norm_num)) (hg.locallyIntegrable (by norm_num))
-        (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j))
-      ((chosenWeakPartialOrZero_memLp_of_mem hmem.memW1p j).locallyIntegrable (by norm_num))
+        (Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j))
+      ((Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hmem.memW1p j).locallyIntegrable (by norm_num))
       (hqg.locallyIntegrable (by norm_num))
     simpa only [Measure.restrict_univ] using heq
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Sobolev.Tools

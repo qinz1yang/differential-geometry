@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDeriva
 
 open DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,7 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

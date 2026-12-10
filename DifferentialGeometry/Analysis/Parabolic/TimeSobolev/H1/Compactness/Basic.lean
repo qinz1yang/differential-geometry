@@ -150,7 +150,7 @@ theorem compact_subseq (u : ℕ → timeH1 Y T) {C : ℝ} (hu : ∀ n, ‖u n‖
       _ ≤ (1 + Real.sqrt T) * ‖u n‖ := (u n).norm_toFun_le_norm t.property
       _ ≤ (1 + Real.sqrt T) * C := by
         exact mul_le_mul_of_nonneg_left (hu n) (by positivity)
-  rcases DifferentialGeometry.CheegerGromovCompactness.arzelaAscoli_subseq_vec f hequi hbdd with
+  rcases DifferentialGeometry.Analysis.Calculus.Compactness.arzelaAscoli_subseq_vec f hequi hbdd with
     ⟨phi₁, g, hphi₁, hg⟩
   have hguniform : TendstoUniformly (fun n => f (phi₁ n)) g atTop :=
     tendstoUniformlyOn_univ.mp (hg Set.univ isCompact_univ)

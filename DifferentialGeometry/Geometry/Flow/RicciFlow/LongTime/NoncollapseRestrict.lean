@@ -11,8 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
+open Set DifferentialGeometry
 open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

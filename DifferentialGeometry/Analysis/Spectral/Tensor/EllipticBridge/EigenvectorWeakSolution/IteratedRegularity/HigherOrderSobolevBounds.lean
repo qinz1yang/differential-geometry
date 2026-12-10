@@ -27,7 +27,6 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -35,10 +34,10 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -46,10 +45,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Sobolev.Chart
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
+open DifferentialGeometry.Analysis.Elliptic
+
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -62,54 +59,54 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedPartial_wkpNorm_succ_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K j : ℕ)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K j : ℕ)
     (dirs : Fin j → Fin (Module.finrank ℝ E))
     (h_w1p :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 1 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j dirs)
         (chartTargetEuclid (I := I) (M := M) α))
     (h_succ :
       ∀ a : Fin (Module.finrank ℝ E),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) (K + 1) 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ (j + 1) (Fin.snoc dirs a))
           (chartTargetEuclid (I := I) (M := M) α)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) (K + 2) 2
-      (eigenvectorChartIteratedPartial (I := I) (M := M)
+      (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
         g r s i α P₀ j dirs)
       (chartTargetEuclid (I := I) (M := M) α)
     ∧ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) (K + 2) 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j dirs)
         (chartTargetEuclid (I := I) (M := M) α)
       ≤ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) 1 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ j dirs)
           (chartTargetEuclid (I := I) (M := M) α)
         + ∑ a : Fin (Module.finrank ℝ E),
             DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
               (d := Module.finrank ℝ E) (K + 1) 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ (j + 1) (Fin.snoc dirs a))
               (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have h_succ_eq : ∀ a : Fin (Module.finrank ℝ E),
-      eigenvectorChartIteratedPartial (I := I) (M := M)
+      RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ (j + 1) (Fin.snoc dirs a) =
         DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) 2 a
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ j dirs) Ω := by
     intro a
-    rw [eigenvectorChartIteratedPartial_succ]
+    rw [RightHandSide.Differentiated.eigenvectorChartIteratedPartial_succ]
     have h_last : (Fin.snoc dirs a :
         Fin (j + 1) → Fin (Module.finrank ℝ E)) (Fin.last j) = a :=
       Fin.snoc_last _ _
@@ -119,7 +116,7 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_succ_le
   have h_mem :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (K + 2) 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j dirs)
         (chartTargetEuclid (I := I) (M := M) α) := by
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_succ]
@@ -133,13 +130,13 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_succ_le
   refine ⟨h_mem, ?_⟩
   have h_rec := wkpNorm_succ_le (d := Module.finrank ℝ E)
     (K + 1) 2 Ω
-    (eigenvectorChartIteratedPartial (I := I) (M := M)
+    (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
       g r s i α P₀ j dirs)
   have h_idx : K + 1 + 1 = K + 2 := by ring
   rw [h_idx] at h_rec
   refine h_rec.trans (add_le_add ?_ ?_)
   · exact eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 1 2 Ω
-      (eigenvectorChartIteratedPartial (I := I) (M := M)
+      (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
         g r s i α P₀ j dirs)
   · refine Finset.sum_le_sum (fun a _ => ?_)
     rw [h_succ_eq a]
@@ -147,36 +144,36 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_succ_le
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (m : ℕ) :
     ∀ (k : ℕ),
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (k + m) 2
-        (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+        (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
         (chartTargetEuclid (I := I) (M := M) α) →
       ∀ (dirs : Fin m → Fin (Module.finrank ℝ E)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) k 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m dirs)
           (chartTargetEuclid (I := I) (M := M) α)
         ∧ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) k 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
+            (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ m dirs)
             (chartTargetEuclid (I := I) (M := M) α)
           ≤ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
               (d := Module.finrank ℝ E) (k + m) 2
-              (eigenvectorChartComponentFun (I := I) (M := M)
+              (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
                 g r s i α P₀)
               (chartTargetEuclid (I := I) (M := M) α) := by
   induction m with
   | zero =>
       intro k h_parent _dirs
       refine ⟨?_, ?_⟩
-      · simpa [eigenvectorChartIteratedPartial_zero] using h_parent
-      · rw [eigenvectorChartIteratedPartial_zero, Nat.add_zero]
+      · simpa [RightHandSide.Differentiated.eigenvectorChartIteratedPartial_zero] using h_parent
+      · rw [RightHandSide.Differentiated.eigenvectorChartIteratedPartial_zero, Nat.add_zero]
   | succ m ih =>
       intro k h_parent dirs
       set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
@@ -184,7 +181,7 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
       have h_parent' :
           DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
             (d := Module.finrank ℝ E) ((k + 1) + m) 2
-            (eigenvectorChartComponentFun (I := I) (M := M)
+            (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
               g r s i α P₀)
             (chartTargetEuclid (I := I) (M := M) α) := by
         have h_eq : (k + 1) + m = k + (m + 1) := by ring
@@ -193,13 +190,13 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
       obtain ⟨h_inner_mem, h_inner_norm⟩ :=
         ih (k + 1) h_parent' (Fin.init dirs)
       have h_unfold :
-          eigenvectorChartIteratedPartial (I := I) (M := M)
+          RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ (m + 1) dirs =
             DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ m (Fin.init dirs)) Ω :=
-        eigenvectorChartIteratedPartial_succ
+        RightHandSide.Differentiated.eigenvectorChartIteratedPartial_succ
           g r s i α P₀ m dirs
       refine ⟨?_, ?_⟩
       · rw [h_unfold]
@@ -207,7 +204,7 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
       · rw [h_unfold]
         have h_peel := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
           k (p := 2) (Ω := Ω)
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m (Fin.init dirs)) (dirs (Fin.last m))
         refine h_peel.trans ?_
         have h_eq : (k + 1) + m = k + (m + 1) := by ring
@@ -217,32 +214,32 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedPartial_wkpNorm_one_two_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (dirs : Fin m → Fin (Module.finrank ℝ E))
     (h_parent :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (m + 1) 2
-        (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+        (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
         (chartTargetEuclid (I := I) (M := M) α)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) 1 2
-      (eigenvectorChartIteratedPartial (I := I) (M := M)
+      (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
         g r s i α P₀ m dirs)
       (chartTargetEuclid (I := I) (M := M) α)
     ∧ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m dirs)
         (chartTargetEuclid (I := I) (M := M) α)
       ≤ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) (m + 1) 2
-          (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
           (chartTargetEuclid (I := I) (M := M) α) := by
   have h_parent' :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (1 + m) 2
-        (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+        (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
         (chartTargetEuclid (I := I) (M := M) α) := by
     have h_eq : 1 + m = m + 1 := Nat.add_comm 1 m
     rw [h_eq]
@@ -257,36 +254,36 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_one_two_le
 
 def eigenvectorIteratedW1Aggregate
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ) : ℝ≥0∞ :=
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ) : ℝ≥0∞ :=
   ∑ j ∈ Finset.range (m + 1),
     ∑ idx : Fin j → Fin (Module.finrank ℝ E),
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j idx)
         (chartTargetEuclid (I := I) (M := M) α)
 
 def eigenvectorIteratedW2Aggregate
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ) : ℝ≥0∞ :=
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ) : ℝ≥0∞ :=
   ∑ idx : Fin m → Fin (Module.finrank ℝ E),
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
       (d := Module.finrank ℝ E) 2 2
-      (eigenvectorChartIteratedPartial (I := I) (M := M)
+      (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
         g r s i α P₀ m idx)
       (chartTargetEuclid (I := I) (M := M) α)
 
 omit [CompleteSpace E] in
 private lemma wkpNorm_one_le_eigenvectorIteratedW1Aggregate
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) {m j : ℕ} (hj : j ≤ m)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {m j : ℕ} (hj : j ≤ m)
     (dirs : Fin j → Fin (Module.finrank ℝ E)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j dirs)
         (chartTargetEuclid (I := I) (M := M) α)
       ≤ eigenvectorIteratedW1Aggregate (I := I) (M := M)
@@ -299,7 +296,7 @@ private lemma wkpNorm_one_le_eigenvectorIteratedW1Aggregate
     (f := fun j' => ∑ idx : Fin j' → Fin (Module.finrank ℝ E),
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j' idx)
         (chartTargetEuclid (I := I) (M := M) α))
     (s := Finset.range (m + 1)) (fun _ _ => zero_le) hj_mem)
@@ -307,7 +304,7 @@ private lemma wkpNorm_one_le_eigenvectorIteratedW1Aggregate
     (f := fun idx : Fin j → Fin (Module.finrank ℝ E) =>
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j idx)
         (chartTargetEuclid (I := I) (M := M) α))
     (s := Finset.univ) (fun _ _ => zero_le) (Finset.mem_univ dirs)
@@ -315,12 +312,12 @@ private lemma wkpNorm_one_le_eigenvectorIteratedW1Aggregate
 omit [CompleteSpace E] in
 private lemma wkpNorm_two_le_eigenvectorIteratedW2Aggregate
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) {m : ℕ}
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {m : ℕ}
     (dirs : Fin m → Fin (Module.finrank ℝ E)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 2 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m dirs)
         (chartTargetEuclid (I := I) (M := M) α)
       ≤ eigenvectorIteratedW2Aggregate (I := I) (M := M)
@@ -331,7 +328,7 @@ private lemma wkpNorm_two_le_eigenvectorIteratedW2Aggregate
     (f := fun idx : Fin m → Fin (Module.finrank ℝ E) =>
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 2 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
+        (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m idx)
         (chartTargetEuclid (I := I) (M := M) α))
     (fun _ _ => zero_le) (Finset.mem_univ dirs)
@@ -339,32 +336,32 @@ private lemma wkpNorm_two_le_eigenvectorIteratedW2Aggregate
 omit [CompleteSpace E] in
 private theorem eigenvectorIteratedPartial_wkpNorm_gapInduction
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (h_intermediate_w1p :
       ∀ (j : ℕ), j ≤ m → ∀ (idx : Fin j → Fin (Module.finrank ℝ E)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) 1 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ j idx)
           (chartTargetEuclid (I := I) (M := M) α))
     (h_top_memWkp_two :
       ∀ (idx : Fin m → Fin (Module.finrank ℝ E)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) 2 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m idx)
           (chartTargetEuclid (I := I) (M := M) α)) :
     ∀ (gap j : ℕ), j + gap = m →
       ∀ (dirs : Fin j → Fin (Module.finrank ℝ E)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) (gap + 2) 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ j dirs)
           (chartTargetEuclid (I := I) (M := M) α)
         ∧ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) (gap + 2) 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
+            (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ j dirs)
             (chartTargetEuclid (I := I) (M := M) α)
           ≤ ((Module.finrank ℝ E : ℝ≥0∞) + 1) ^ gap *
@@ -383,7 +380,7 @@ private theorem eigenvectorIteratedPartial_wkpNorm_gapInduction
       have h_single :
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
               (d := Module.finrank ℝ E) 2 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ j dirs)
               (chartTargetEuclid (I := I) (M := M) α)
             ≤ eigenvectorIteratedW2Aggregate (I := I) (M := M)
@@ -400,19 +397,19 @@ private theorem eigenvectorIteratedPartial_wkpNorm_gapInduction
       have h_w1p_dirs :
           DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
             (d := Module.finrank ℝ E) 1 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
+            (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ j dirs)
             (chartTargetEuclid (I := I) (M := M) α) :=
         h_intermediate_w1p j hj_le dirs
       have h_ih_snoc : ∀ a : Fin (Module.finrank ℝ E),
           DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
             (d := Module.finrank ℝ E) (gap + 2) 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
+            (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ (j + 1) (Fin.snoc dirs a))
             (chartTargetEuclid (I := I) (M := M) α)
           ∧ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
               (d := Module.finrank ℝ E) (gap + 2) 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ (j + 1) (Fin.snoc dirs a))
               (chartTargetEuclid (I := I) (M := M) α)
             ≤ ((Module.finrank ℝ E : ℝ≥0∞) + 1) ^ gap *
@@ -424,7 +421,7 @@ private theorem eigenvectorIteratedPartial_wkpNorm_gapInduction
       have h_succ_mem : ∀ a : Fin (Module.finrank ℝ E),
           DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
             (d := Module.finrank ℝ E) (gap + 1 + 1) 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
+            (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ (j + 1) (Fin.snoc dirs a))
             (chartTargetEuclid (I := I) (M := M) α) := by
         intro a
@@ -446,13 +443,13 @@ private theorem eigenvectorIteratedPartial_wkpNorm_gapInduction
       have h_w1_term :
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
               (d := Module.finrank ℝ E) 1 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ j dirs)
               (chartTargetEuclid (I := I) (M := M) α)
             ≤ ((Module.finrank ℝ E : ℝ≥0∞) + 1) ^ gap * (W1 + W2) := by
         have h_single : DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) 1 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
+            (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ j dirs)
             (chartTargetEuclid (I := I) (M := M) α) ≤ W1 :=
           wkpNorm_one_le_eigenvectorIteratedW1Aggregate
@@ -463,7 +460,7 @@ private theorem eigenvectorIteratedPartial_wkpNorm_gapInduction
       have h_snoc_term : ∀ a : Fin (Module.finrank ℝ E),
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
               (d := Module.finrank ℝ E) (gap + 1 + 1) 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ (j + 1) (Fin.snoc dirs a))
               (chartTargetEuclid (I := I) (M := M) α)
             ≤ ((Module.finrank ℝ E : ℝ≥0∞) + 1) ^ gap * (W1 + W2) := by
@@ -475,7 +472,7 @@ private theorem eigenvectorIteratedPartial_wkpNorm_gapInduction
       have h_chain :
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
               (d := Module.finrank ℝ E) (gap + 1 + 2) 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ j dirs)
               (chartTargetEuclid (I := I) (M := M) α)
             ≤ ((Module.finrank ℝ E : ℝ≥0∞) + 1) ^ gap * (W1 + W2)
@@ -492,30 +489,30 @@ private theorem eigenvectorIteratedPartial_wkpNorm_gapInduction
 omit [CompleteSpace E] in
 theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (h_intermediate_w1p :
       ∀ (j : ℕ), j ≤ m → ∀ (idx : Fin j → Fin (Module.finrank ℝ E)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) 1 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ j idx)
           (chartTargetEuclid (I := I) (M := M) α))
     (h_top_memWkp_two :
       ∀ (idx : Fin m → Fin (Module.finrank ℝ E)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) 2 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
+          (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m idx)
           (chartTargetEuclid (I := I) (M := M) α)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) (m + 2) 2
-      (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α)
     ∧ ∃ C : ℝ, 0 < C ∧
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) (m + 2) 2
-          (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
           (chartTargetEuclid (I := I) (M := M) α)
         ≤ ENNReal.ofReal C *
             (eigenvectorIteratedW1Aggregate (I := I) (M := M)
@@ -526,7 +523,7 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le
   have h_first :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (m + 2) 2
-        (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+        (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
         (chartTargetEuclid (I := I) (M := M) α) :=
     eigenvectorChartComponent_memWkp_m_plus_two_of_iterated
       g r s i α P₀ m h_intermediate_w1p h_top_memWkp_two
@@ -535,41 +532,41 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le
       (d := Module.finrank ℝ E) (m := m)
       (Ω := chartTargetEuclid (I := I) (M := M) α)
   refine ⟨h_first, C, hC, ?_⟩
-  have h := hCbound (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
-    (eigenvectorChartIteratedPartial (I := I) (M := M) g r s i α P₀)
-    (by simp only [eigenvectorChartIteratedPartial_zero])
+  have h := hCbound (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+    (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M) g r s i α P₀)
+    (by simp only [RightHandSide.Differentiated.eigenvectorChartIteratedPartial_zero])
     (fun j dirs a => by
-      simp only [eigenvectorChartIteratedPartial_succ, Fin.snoc_last, Fin.init_snoc])
+      simp only [RightHandSide.Differentiated.eigenvectorChartIteratedPartial_succ, Fin.snoc_last, Fin.init_snoc])
     (fun j hj dirs => h_intermediate_w1p j hj dirs)
     (fun dirs => h_top_memWkp_two dirs)
   simpa only [eigenvectorIteratedW1Aggregate, eigenvectorIteratedW2Aggregate] using h
 omit [CompleteSpace E] in
 theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ) :
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
+      ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
         (_h_intermediate_w1p :
           ∀ (j : ℕ), j ≤ m → ∀ (idx : Fin j → Fin (Module.finrank ℝ E)),
             DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
               (d := Module.finrank ℝ E) 1 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ j idx)
               (chartTargetEuclid (I := I) (M := M) α))
         (_h_top_memWkp_two :
           ∀ (idx : Fin m → Fin (Module.finrank ℝ E)),
             DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
               (d := Module.finrank ℝ E) 2 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
+              (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ m idx)
               (chartTargetEuclid (I := I) (M := M) α)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) (m + 2) 2
-          (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
           (chartTargetEuclid (I := I) (M := M) α)
         ∧ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) (m + 2) 2
-            (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+            (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
             (chartTargetEuclid (I := I) (M := M) α)
           ≤ ENNReal.ofReal C *
               (eigenvectorIteratedW1Aggregate (I := I) (M := M)
@@ -586,16 +583,16 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
   have h_first :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (m + 2) 2
-        (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+        (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
         (chartTargetEuclid (I := I) (M := M) α) :=
     eigenvectorChartComponent_memWkp_m_plus_two_of_iterated
       g r s i α P₀ m h_intermediate_w1p h_top_memWkp_two
   refine ⟨h_first, ?_⟩
-  have h := hCbound (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
-    (eigenvectorChartIteratedPartial (I := I) (M := M) g r s i α P₀)
-    (by simp only [eigenvectorChartIteratedPartial_zero])
+  have h := hCbound (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+    (RightHandSide.Differentiated.eigenvectorChartIteratedPartial (I := I) (M := M) g r s i α P₀)
+    (by simp only [RightHandSide.Differentiated.eigenvectorChartIteratedPartial_zero])
     (fun j dirs a => by
-      simp only [eigenvectorChartIteratedPartial_succ, Fin.snoc_last, Fin.init_snoc])
+      simp only [RightHandSide.Differentiated.eigenvectorChartIteratedPartial_succ, Fin.snoc_last, Fin.init_snoc])
     (fun j hj dirs => h_intermediate_w1p j hj dirs)
     (fun dirs => h_top_memWkp_two dirs)
   simpa only [eigenvectorIteratedW1Aggregate, eigenvectorIteratedW2Aggregate] using h
@@ -610,9 +607,9 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform._pro
   intro m h
   omega
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity
 
 end

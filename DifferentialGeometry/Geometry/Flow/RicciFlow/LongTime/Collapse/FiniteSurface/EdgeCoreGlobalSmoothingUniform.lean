@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalizedGradientSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
 
+open DifferentialGeometry.Geometry.Collapse
+
 public section
 
 set_option autoImplicit false
@@ -12,15 +14,14 @@ noncomputable section
 open Bundle Manifold Set Metric Function Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Surface
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -161,4 +162,4 @@ theorem finiteSurface_edge_model_core_global_uniform (o : ManifoldOrientation (�
     rw [hbb]
     exact (edgeCoreLevel_eq hμ' hFr2 hs).symm
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

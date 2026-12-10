@@ -18,22 +18,21 @@ open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.RicciFlo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 section
 open _root_.Manifold
 
-theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage
-    {pBase : CutoffParameters} {constants : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage
+    {pBase : CutoffParameters} {constants : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
     (S : PreparedSpatialChain pBase constants P g)
     (hS : ∀ n, (S.state n).DistanceData Cdist)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
@@ -43,26 +42,26 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
       (S.state n).history.time (Fin.last (S.state n).history.eventCount))
     (hoffset : ∀ n, (S.state (n + 1)).offset = (S.state n).history.eventCount)
     (hdrop : ∀ n, S.accuracy n ≤
-      (S.state n).parameters.delta (preparedSpatialHorizon n) / 4)
+      (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4)
     (a₀ : ℝ)
-    (initialControl : ∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+    (initialControl : ∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
     (rNext : ℕ → ℝ)
     (hrNext : ∀ m, 0 < rNext m ∧ (S.state (m + 1)).radius = rNext m)
     (hRequested : ∀ m,
-      let req := preparedSpatialPhysicalQualityRequest request m (rNext m)
+      let req := Surgery.preparedSpatialPhysicalQualityRequest request m (rNext m)
       εcut m = req.1 ∧ Dcut m = req.2.1 ∧ mcut m = req.2.2.1 ∧
         S.accuracy m ≤ req.2.2.2)
     (ha₀ : 0 < a₀)
     (hRequest : (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (StandardCap.transitionEnd + 10) < req.2.1 ∧
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < req.2.1 ∧
           4 ≤ req.2.2.1 ∧ 0 < req.2.2.2))
     (hWindow : (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
@@ -71,7 +70,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
       0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
     ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
     ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
       gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
@@ -101,10 +100,10 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
         req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
         S.neck.scale = ((records i).static b).neck.scale →
         gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
-          S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ (StandardCap.transitionEnd + 10)}
+          S.window '' {z : StaticCap.standardCapWindow Dbig | ‖z.val‖ ≤ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)}
       ))
     (hSupport :
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       parameters.recenterConstant ≤ pBase.recenterConstant →
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
@@ -116,8 +115,8 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
       (aSeed : ℝ) = t.val - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p,
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
@@ -160,8 +159,8 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
@@ -181,13 +180,13 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -201,7 +200,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -214,7 +213,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -259,7 +258,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
         (q.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t)
           constants.epsilon (max constants.C1s constants.Cbirth) (max constants.C2s (max constants.Cbirth (constants.Cgrad : ℝ))) x,
@@ -292,7 +291,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
         let s := (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift;
-        s ∈ Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+        s ∈ Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
         q.delta s = S.accuracy m ∧
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
@@ -308,7 +307,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translatePresentedStaticCap
+            (fun z => Surgery.translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -333,8 +332,8 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
           (F.tower.history n).time j.succ =
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
-            Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
+            Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+          ((Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -356,7 +355,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
               HEq raw.witness.retained (((W m).fineRecords i).static b).witness.retained ∧
               HEq raw.witness.collapse (((W m).fineRecords i).static b).witness.collapse ∧
               raw.witness.windowMetric = (((W m).fineRecords i).static b).witness.windowMetric ∧
-              (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
+              (∀ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
               (∀ z : Topology.Manifold.ThreeBall,
@@ -366,26 +365,26 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
-              (∀ x (v z : TangentSpace ThreeModel x), raw.witness.metric.inner x v z =
+              (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), raw.witness.metric.inner x v z =
                 ((F.tower.history n).initialMetric j.succ).inner (raw.inclusion x)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x v)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x z)) ∧
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x z)) ∧
               ∃ (x₀ : ((S.state (m + 1)).native.toHistory.event i).incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
                 (d : normalizedDatum ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ δ k)
-                (w : StandardCap.CanonicalStaticInsertionWitness d
+                (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d
                   (W m).fineParameters.fixed.collarLength (W m).fineParameters.fixed.collar_pos
                   (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder (W m).fineParameters.modelAccuracy),
                 metricScalarAt ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ = raw.neck.scale ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((S.state (m + 1)).native.toHistory.event i).outputMetric.inner ((((W m).fineRecords i).static b).window x)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x v)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
-                    (mfderiv ThreeModel ThreeModel raw.window x v)
-                    (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
-                  ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x z)) ∧
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
+                  ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z))
       ) ∧
       ∃ block : ∀ n : ℕ, Fin (F.tower.history n).eventCount → ℕ,
@@ -396,7 +395,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
             (F.tower.history n).time j.succ =
               (S.state (block n j + 1)).native.time i.succ + (S.state (block n j + 1)).shift ∧
             (F.tower.history n).time j.succ ∈
-              Ioc (preparedSpatialHorizon (block n j)) ((3 : ℝ) ^ (block n j))) ∧
+              Ioc (Surgery.preparedSpatialHorizon (block n j)) ((3 : ℝ) ^ (block n j))) ∧
       (∀ (n : ℕ) (j : Fin (F.tower.history n).eventCount),
         let m := block n j;
         m ≤ n ∧ ∃ i : Fin (S.state (m + 1)).native.eventCount,
@@ -406,8 +405,8 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
           (F.tower.history n).time j.succ =
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
-            Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
+            Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+          ((Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -429,7 +428,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
               HEq raw.witness.retained (((W m).fineRecords i).static b).witness.retained ∧
               HEq raw.witness.collapse (((W m).fineRecords i).static b).witness.collapse ∧
               raw.witness.windowMetric = (((W m).fineRecords i).static b).witness.windowMetric ∧
-              (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
+              (∀ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
               (∀ z : Topology.Manifold.ThreeBall,
@@ -439,26 +438,26 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
-              (∀ x (v z : TangentSpace ThreeModel x), raw.witness.metric.inner x v z =
+              (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), raw.witness.metric.inner x v z =
                 ((F.tower.history n).initialMetric j.succ).inner (raw.inclusion x)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x v)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x z)) ∧
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x z)) ∧
               ∃ (x₀ : ((S.state (m + 1)).native.toHistory.event i).incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
                 (d : normalizedDatum ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ δ k)
-                (w : StandardCap.CanonicalStaticInsertionWitness d
+                (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d
                   (W m).fineParameters.fixed.collarLength (W m).fineParameters.fixed.collar_pos
                   (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder (W m).fineParameters.modelAccuracy),
                 metricScalarAt ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ = raw.neck.scale ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((S.state (m + 1)).native.toHistory.event i).outputMetric.inner ((((W m).fineRecords i).static b).window x)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x v)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
-                    (mfderiv ThreeModel ThreeModel raw.window x v)
-                    (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
-                  ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x z)) ∧
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
+                  ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) ∧
       ∀ n : ℕ,
@@ -472,7 +471,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
         t.val - v ^ 2 ∈ H.stageDomain first →
       let nodeA : Fin H.eventCount → ℝ := fun i =>
-        preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n i)) *
+        Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n i)) *
           Real.sqrt (2 * (3 : ℝ) ^ (block n i))
       let nodeE : Fin H.eventCount → ℝ := fun i => Real.sqrt ((3 : ℝ) ^ (block n i))
       let nodeR : Fin H.eventCount → ℝ := fun i => rNext (block n i) / 100
@@ -499,7 +498,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
             S.neck.scale = ((records n i).static b).neck.scale)) ∧
       ∀ (i : Fin H.eventCount), first ≤ i.succ → i.succ ≤ H.activeStage t →
         t.val - v ^ 2 ≤ H.time i.succ →
-        preparedSpatialPhysicalActionFactor A * r ≤ nodeA i
+        Surgery.preparedSpatialPhysicalActionFactor A * r ≤ nodeA i
       ) ∧
       ∀ n : ℕ,
       let H := (F.tower.history n).toHistory
@@ -519,8 +518,8 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
         t.val = H.time poleEvent.succ →
       ∀ b : ℝ, 0 < b → b ^ 2 ≤ r ^ 2 / 2 →
         H.time poleEvent.castSucc < t.val - b ^ 2 →
-      let Cweight := DifferentialGeometry.Analysis.SingularBarrier.bound
-        (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+      let Cweight := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+        (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
       let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
       let m : ℝ → ℝ := fun w => (M w).untopD 0
       let f : ℝ → ℝ := fun w =>
@@ -555,7 +554,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
     hAccuracy aSeed hSeedTime hSeedClock seedTrace poleEvent hactive hbirth
     b hb hhalf hage Cweight M mvalue f
   let m := block n poleEvent
-  let Aact := preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) *
+  let Aact := Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) *
     Real.sqrt (2 * (3 : ℝ) ^ m)
   let E := Real.sqrt ((3 : ℝ) ^ m)
   let rTerm := rNext m / 100
@@ -563,7 +562,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
   have hle : poleEvent.castSucc ≤ H.activeStage t :=
     poleEvent.castSucc_le_succ.trans hactive.symm.le
   have hpast : t.val - b ^ 2 ∈ H.stageDomain poleEvent.castSucc := by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico]
     refine ⟨hage.le, ?_⟩
     rw [← hbirth]
     exact sub_lt_self _ (sq_pos_of_pos hb)
@@ -585,7 +584,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
     hPhysicalData.2.2.2.2.2.2.1
   have hRadius : q.neckRadius (H.time poleEvent.succ) ≤ 1 :=
     hPhysicalData.2.2.2.2.2.2.2.1
-  have hfit : preparedSpatialPhysicalActionFactor A * r ≤ Aact :=
+  have hfit : Surgery.preparedSpatialPhysicalActionFactor A * r ≤ Aact :=
     hPhysicalAt.2 poleEvent poleEvent.castSucc_le_succ hactive.symm.le hstart
   obtain ⟨_hmn, i, hRaw⟩ := hBlockRaw n poleEvent
   have hBirth := hRaw.2.2.2.1
@@ -606,7 +605,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
   have hrTermLe : rTerm ≤ r :=
     ((div_le_div_of_nonneg_right hReserve (by norm_num)).trans hTest).trans hTestLt.le
   have hReq := hRequested m
-  simp only [preparedSpatialPhysicalQualityRequest, ite_eq_left (hrNext m).1] at hReq
+  simp only [Surgery.preparedSpatialPhysicalQualityRequest, ite_eq_left (hrNext m).1] at hReq
   change εcut m = (request Aact E rTerm qDeriv 1).1 ∧
     Dcut m = (request Aact E rTerm qDeriv 1).2.1 ∧
     mcut m = (request Aact E rTerm qDeriv 1).2.2.1 ∧
@@ -621,7 +620,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
   have hscale : ∀ z, (caps z).neck.scale = ((records n poleEvent).static z).neck.scale :=
     fun z => (hCap z).choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   obtain ⟨_hfSeed, hStage⟩ :=
-    ObservedHistory.distinct_pole_birth_minimum_receives_first_incoming_stage
+    EventData.ObservedHistory.distinct_pole_birth_minimum_receives_first_incoming_stage
       a₀ pBase.recenterConstant constants.Ctime ha₀ request hRequest hWindow hSupport
       H q (records n) hrecenter (hInitialData n).1 (hInitialData n).2
       t p x r A hr hA hT hseed hdist aSeed hSeedTime hSeedClock seedTrace
@@ -633,10 +632,10 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
 end
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq restricted_controlled_ball)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage (metricBall_heq ballVolume_heq)
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage (metricBall_heq ballVolume_heq)
 
 private theorem restricted_small_parabolic_curvature
-    (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
+    (H : EventData.ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
     (t : Icc (0 : ℝ) (H.restrict a).horizon)
     (p : ((H.restrict a).stageAt t).Carrier)
     (p' : (H.stageAt (lift_restricted_time H a t)).Carrier) (hp : HEq p p')
@@ -661,12 +660,12 @@ private theorem restricted_small_parabolic_curvature
     restrict_trace_controlled H a s' t hs't hxx' A hA⟩
 
 private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
-    (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
+    (Dstar : ℝ) (hDstar : DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : Surgery.ClosedBirthConstants,
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+      (∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
           ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∃ cMax : ℝ, 0 < cMax ∧
@@ -683,7 +682,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
     ∃ request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ,
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (StandardCap.transitionEnd + 10) < req.2.1 ∧
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < req.2.1 ∧
           4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) ∧
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
@@ -691,18 +690,18 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
       (∀ (Aact Ebound rTerm qDeriv ρ : ℝ),
     0 ≤ Ebound → 0 < rTerm → 0 < qDeriv → 0 < ρ →
   let req := request Aact Ebound rTerm qDeriv ρ
-  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : Topology.MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
+  ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (event : EventData.MetricCutCapEvent P Q a s)
+    {fixed : StaticCap.StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
     req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 →
     ∀ {b : event.RetainedBoundaryIndex}
       (raw : event.PresentedStaticCap fixed Dbig m ζ b), raw.hasCanonicalWindow →
-      ∀ x : standardCapWindow Dbig, ‖x.val‖ < Dbig → ∀ ell : ℝ,
+      ∀ x : StaticCap.standardCapWindow Dbig, ‖x.val‖ < Dbig → ∀ ell : ℝ,
         ell ^ 4 * normSq0S event.outputMetric (raw.window x) 4
           (metricRm04At event.outputMetric (raw.window x)) ≤ 1 →
         raw.neck.scale * ell ^ 2 ≤ 18) ∧
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
@@ -711,7 +710,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
       0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
     ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
     ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
       gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
@@ -741,10 +740,10 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
         S.neck.scale = ((records i).static b).neck.scale →
         gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
-          S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ (StandardCap.transitionEnd + 10)}
+          S.window '' {z : StaticCap.standardCapWindow Dbig | ‖z.val‖ ≤ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)}
       ) ∧
     (
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       parameters.recenterConstant ≤ pBase.recenterConstant →
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
@@ -756,8 +755,8 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
       (aSeed : ℝ) = t.val - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p,
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
@@ -800,8 +799,8 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
@@ -821,13 +820,13 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -841,7 +840,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -854,7 +853,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -870,13 +869,13 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0
     ) ∧
     let policy : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase constants P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase constants P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase constants
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
         ((3 : ℝ) ^ (n + 1) - L.history.time (Fin.last L.history.eventCount)) →
         ℝ → ℝ × ℝ × ℕ × ℝ :=
-      fun n _ _ rNext => preparedSpatialPhysicalQualityRequest request n rNext
+      fun n _ _ rNext => Surgery.preparedSpatialPhysicalQualityRequest request n rNext
     ∃ (S : PreparedSpatialChain pBase constants P g)
       (future : ∀ n : ℕ, ClosedBirthPreparedClass pBase constants
         ((S.state n).native.stage (Fin.last (S.state n).native.eventCount))
@@ -899,11 +898,11 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (policy n (S.state n) (future n) (rNext n)).2.2.2) ∧
-    let εcut : ℕ → ℝ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).1
-    let Dcut : ℕ → ℝ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1
-    let mcut : ℕ → ℕ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
+    let εcut : ℕ → ℝ := fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).1
+    let Dcut : ℕ → ℝ := fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1
+    let mcut : ℕ → ℕ := fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
     ∃ W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n),
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
@@ -938,7 +937,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         (q.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t)
           constants.epsilon (max constants.C1s constants.Cbirth) (max constants.C2s (max constants.Cbirth (constants.Cgrad : ℝ))) x,
@@ -971,7 +970,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
         let s := (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift;
-        s ∈ Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+        s ∈ Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
         q.delta s = S.accuracy m ∧
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
@@ -987,7 +986,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translatePresentedStaticCap
+            (fun z => Surgery.translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -1012,8 +1011,8 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           (F.tower.history n).time j.succ =
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
-            Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
+            Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+          ((Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -1035,7 +1034,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
               HEq raw.witness.retained (((W m).fineRecords i).static b).witness.retained ∧
               HEq raw.witness.collapse (((W m).fineRecords i).static b).witness.collapse ∧
               raw.witness.windowMetric = (((W m).fineRecords i).static b).witness.windowMetric ∧
-              (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
+              (∀ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
               (∀ z : Topology.Manifold.ThreeBall,
@@ -1045,26 +1044,26 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
-              (∀ x (v z : TangentSpace ThreeModel x), raw.witness.metric.inner x v z =
+              (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), raw.witness.metric.inner x v z =
                 ((F.tower.history n).initialMetric j.succ).inner (raw.inclusion x)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x v)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x z)) ∧
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x z)) ∧
               ∃ (x₀ : ((S.state (m + 1)).native.toHistory.event i).incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
                 (d : normalizedDatum ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ δ k)
-                (w : StandardCap.CanonicalStaticInsertionWitness d
+                (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d
                   (W m).fineParameters.fixed.collarLength (W m).fineParameters.fixed.collar_pos
                   (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder (W m).fineParameters.modelAccuracy),
                 metricScalarAt ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ = raw.neck.scale ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((S.state (m + 1)).native.toHistory.event i).outputMetric.inner ((((W m).fineRecords i).static b).window x)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x v)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
-                    (mfderiv ThreeModel ThreeModel raw.window x v)
-                    (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
-                  ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x z)) ∧
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
+                  ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z))
       ) ∧
       ∃ block : ∀ n : ℕ, Fin (F.tower.history n).eventCount → ℕ,
@@ -1075,7 +1074,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
             (F.tower.history n).time j.succ =
               (S.state (block n j + 1)).native.time i.succ + (S.state (block n j + 1)).shift ∧
             (F.tower.history n).time j.succ ∈
-              Ioc (preparedSpatialHorizon (block n j)) ((3 : ℝ) ^ (block n j))) ∧
+              Ioc (Surgery.preparedSpatialHorizon (block n j)) ((3 : ℝ) ^ (block n j))) ∧
       (∀ (n : ℕ) (j : Fin (F.tower.history n).eventCount),
         let m := block n j;
         m ≤ n ∧ ∃ i : Fin (S.state (m + 1)).native.eventCount,
@@ -1085,8 +1084,8 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           (F.tower.history n).time j.succ =
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
-            Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
+            Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+          ((Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -1108,7 +1107,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
               HEq raw.witness.retained (((W m).fineRecords i).static b).witness.retained ∧
               HEq raw.witness.collapse (((W m).fineRecords i).static b).witness.collapse ∧
               raw.witness.windowMetric = (((W m).fineRecords i).static b).witness.windowMetric ∧
-              (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
+              (∀ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
               (∀ z : Topology.Manifold.ThreeBall,
@@ -1118,26 +1117,26 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
-              (∀ x (v z : TangentSpace ThreeModel x), raw.witness.metric.inner x v z =
+              (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), raw.witness.metric.inner x v z =
                 ((F.tower.history n).initialMetric j.succ).inner (raw.inclusion x)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x v)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x z)) ∧
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x z)) ∧
               ∃ (x₀ : ((S.state (m + 1)).native.toHistory.event i).incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
                 (d : normalizedDatum ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ δ k)
-                (w : StandardCap.CanonicalStaticInsertionWitness d
+                (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d
                   (W m).fineParameters.fixed.collarLength (W m).fineParameters.fixed.collar_pos
                   (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder (W m).fineParameters.modelAccuracy),
                 metricScalarAt ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ = raw.neck.scale ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((S.state (m + 1)).native.toHistory.event i).outputMetric.inner ((((W m).fineRecords i).static b).window x)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x v)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
-                    (mfderiv ThreeModel ThreeModel raw.window x v)
-                    (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
-                  ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x z)) ∧
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
+                  ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) ∧
       ∀ n : ℕ,
@@ -1151,7 +1150,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
         t.val - v ^ 2 ∈ H.stageDomain first →
       let nodeA : Fin H.eventCount → ℝ := fun i =>
-        preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n i)) *
+        Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n i)) *
           Real.sqrt (2 * (3 : ℝ) ^ (block n i))
       let nodeE : Fin H.eventCount → ℝ := fun i => Real.sqrt ((3 : ℝ) ^ (block n i))
       let nodeR : Fin H.eventCount → ℝ := fun i => rNext (block n i) / 100
@@ -1178,7 +1177,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
             S.neck.scale = ((records n i).static b).neck.scale)) ∧
       ∀ (i : Fin H.eventCount), first ≤ i.succ → i.succ ≤ H.activeStage t →
         t.val - v ^ 2 ≤ H.time i.succ →
-        preparedSpatialPhysicalActionFactor A * r ≤ nodeA i
+        Surgery.preparedSpatialPhysicalActionFactor A * r ≤ nodeA i
       ) ∧
       (∀ n : ℕ,
         let H := (F.tower.history n).toHistory
@@ -1206,22 +1205,22 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           ∀ (p x : (H.stageAt T).Carrier),
             DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
                 (riemannianBallOf (H.stageMetric (H.activeStage T) T) p r) →
             x ∈ riemannianBallOf (H.stageMetric (H.activeStage T) T) p (A * r) →
           ∀ ρ : ℝ, ρ < r → H.isParabolicallyRmControlledBall T x ρ →
             ENNReal.ofReal (κVol A * ρ ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
                 (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ) ∨
             ∃ ρ' : ℝ, σ / 100 ≤ ρ' ∧ ρ' < r ∧ ρ ≤ ρ' ∧
               H.isParabolicallyRmControlledBall T x ρ' ∧
               ENNReal.ofReal (cBG * (ρ / ρ') ^ 3) *
-                  riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                     (H.stageMetric (H.activeStage T) T)
                     (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ') ≤
-                riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                   (H.stageMetric (H.activeStage T) T)
                   (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ))
       ) ∧
@@ -1243,8 +1242,8 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         t.val = H.time poleEvent.succ →
       ∀ b : ℝ, 0 < b → b ^ 2 ≤ r ^ 2 / 2 →
         H.time poleEvent.castSucc < t.val - b ^ 2 →
-      let Cweight := DifferentialGeometry.Analysis.SingularBarrier.bound
-        (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+      let Cweight := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+        (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
       let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
       let m : ℝ → ℝ := fun w => (M w).untopD 0
       let f : ℝ → ℝ := fun w =>
@@ -1267,7 +1266,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
     refine ⟨εcap, cBG, hεcap, hcBG, ?_⟩
     refine Exists.imp (fun Cdist => ?_)
       (prepared_spatial_closed_physical_request_chains_with_window_scale_bound.{u}
-        Dstar εcap (StandardCap.transitionEnd_pos.trans hDstar) hεcap)
+        Dstar εcap (DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hDstar) hεcap)
     refine And.imp_right ?_
     refine Exists.imp (fun constants => ?_)
     intro makeInitial P g
@@ -1322,9 +1321,9 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         refine ⟨W, ?_⟩
         refine Exists.imp (fun F => ?_)
           (S.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage hDistance
-            (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).1)
-            (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1)
-            (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1) W
+            (fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).1)
+            (fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1)
+            (fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1) W
             (fun n => (hState n).2.2.2.1) (fun n => (hState n).2.2.2.2.1)
             hQuarter a₀ initialControl request rNext
             (fun n => ⟨(hState n).1, (hState n).2.1⟩)
@@ -1407,24 +1406,24 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
           have htestR : (H.restrict u).isParabolicallyRmControlledBall tR xR ρ :=
             restricted_controlled_ball H u tR xR x hxR htest
           have hVolumeSeed :
-              riemannianVolumeMeasure ThreeModel ((H.restrict u).stageAt tR).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H.restrict u).stageAt tR).Carrier
                 ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
                 (riemannianBallOf ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
                   pR r) =
-              riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
                 (riemannianBallOf (H.stageMetric (H.activeStage T) T) p r) := by
-            simpa only [Geometry.Collapse.ballVolume] using
+            simpa only [DifferentialGeometry.Geometry.Measure.ballVolume] using
               (ballVolume_heq hstage hmetric hpR r)
           have hVolumeX (s : ℝ) :
-              riemannianVolumeMeasure ThreeModel ((H.restrict u).stageAt tR).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H.restrict u).stageAt tR).Carrier
                 ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
                 (riemannianBallOf ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
                   xR s) =
-              riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
                 (riemannianBallOf (H.stageMetric (H.activeStage T) T) x s) := by
-            simpa only [Geometry.Collapse.ballVolume] using
+            simpa only [DifferentialGeometry.Geometry.Measure.ballVolume] using
               (ballVolume_heq hstage hmetric hxR s)
           have hxRestricted : xR ∈ riemannianBallOf
               ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR) pR (A * r) :=
@@ -1446,18 +1445,18 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
               simpa only [κVol, dite_eq_left hA, hVolumeX ρ] using hvolume
             · right
               refine ⟨ρ', ?_, hρ'r, hρρ',
-                isParabolicallyRmControlledBall_of_restrict H u tR xR x hxR hball', ?_⟩
+                Surgery.isParabolicallyRmControlledBall_of_restrict H u tR xR x hxR hball', ?_⟩
               · rw [hσj]
                 exact hreserve'
               · simpa only [hVolumeX ρ, hVolumeX ρ'] using hratio
 
 theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_closed_poles
-    (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
+    (Dstar : ℝ) (hDstar : DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : Surgery.ClosedBirthConstants,
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+      (∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
           ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∃ cMax : ℝ, 0 < cMax ∧
@@ -1474,11 +1473,11 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
     ∃ request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ,
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (StandardCap.transitionEnd + 10) < req.2.1 ∧
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) < req.2.1 ∧
           4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) ∧
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
@@ -1487,7 +1486,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
       0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
     ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
     ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
       gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
@@ -1517,10 +1516,10 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
         req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
         S.neck.scale = ((records i).static b).neck.scale →
         gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
-          S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ (StandardCap.transitionEnd + 10)}
+          S.window '' {z : StaticCap.standardCapWindow Dbig | ‖z.val‖ ≤ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)}
       ) ∧
     (
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    ∀ (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       parameters.recenterConstant ≤ pBase.recenterConstant →
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
@@ -1532,8 +1531,8 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
       (aSeed : ℝ) = t.val - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p,
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
@@ -1576,8 +1575,8 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
@@ -1597,13 +1596,13 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -1617,7 +1616,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -1630,7 +1629,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -1646,13 +1645,13 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0
     ) ∧
     let policy : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase constants P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase constants P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase constants
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
         ((3 : ℝ) ^ (n + 1) - L.history.time (Fin.last L.history.eventCount)) →
         ℝ → ℝ × ℝ × ℕ × ℝ :=
-      fun n _ _ rNext => preparedSpatialPhysicalQualityRequest request n rNext
+      fun n _ _ rNext => Surgery.preparedSpatialPhysicalQualityRequest request n rNext
     ∃ (S : PreparedSpatialChain pBase constants P g)
       (future : ∀ n : ℕ, ClosedBirthPreparedClass pBase constants
         ((S.state n).native.stage (Fin.last (S.state n).native.eventCount))
@@ -1675,11 +1674,11 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (policy n (S.state n) (future n) (rNext n)).2.2.2) ∧
-    let εcut : ℕ → ℝ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).1
-    let Dcut : ℕ → ℝ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1
-    let mcut : ℕ → ℕ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
+    let εcut : ℕ → ℝ := fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).1
+    let Dcut : ℕ → ℝ := fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1
+    let mcut : ℕ → ℕ := fun n => (Surgery.preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
     ∃ W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n),
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
@@ -1714,7 +1713,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
         (q.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t)
           constants.epsilon (max constants.C1s constants.Cbirth) (max constants.C2s (max constants.Cbirth (constants.Cgrad : ℝ))) x,
@@ -1747,7 +1746,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
         let s := (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift;
-        s ∈ Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+        s ∈ Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
         q.delta s = S.accuracy m ∧
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
@@ -1763,7 +1762,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translatePresentedStaticCap
+            (fun z => Surgery.translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -1788,8 +1787,8 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
           (F.tower.history n).time j.succ =
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
-            Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
+            Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+          ((Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -1811,7 +1810,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
               HEq raw.witness.retained (((W m).fineRecords i).static b).witness.retained ∧
               HEq raw.witness.collapse (((W m).fineRecords i).static b).witness.collapse ∧
               raw.witness.windowMetric = (((W m).fineRecords i).static b).witness.windowMetric ∧
-              (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
+              (∀ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
               (∀ z : Topology.Manifold.ThreeBall,
@@ -1821,26 +1820,26 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
-              (∀ x (v z : TangentSpace ThreeModel x), raw.witness.metric.inner x v z =
+              (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), raw.witness.metric.inner x v z =
                 ((F.tower.history n).initialMetric j.succ).inner (raw.inclusion x)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x v)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x z)) ∧
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x z)) ∧
               ∃ (x₀ : ((S.state (m + 1)).native.toHistory.event i).incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
                 (d : normalizedDatum ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ δ k)
-                (w : StandardCap.CanonicalStaticInsertionWitness d
+                (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d
                   (W m).fineParameters.fixed.collarLength (W m).fineParameters.fixed.collar_pos
                   (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder (W m).fineParameters.modelAccuracy),
                 metricScalarAt ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ = raw.neck.scale ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((S.state (m + 1)).native.toHistory.event i).outputMetric.inner ((((W m).fineRecords i).static b).window x)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x v)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
-                    (mfderiv ThreeModel ThreeModel raw.window x v)
-                    (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
-                  ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x z)) ∧
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
+                  ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z))
       ) ∧
       ∃ block : ∀ n : ℕ, Fin (F.tower.history n).eventCount → ℕ,
@@ -1851,7 +1850,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
             (F.tower.history n).time j.succ =
               (S.state (block n j + 1)).native.time i.succ + (S.state (block n j + 1)).shift ∧
             (F.tower.history n).time j.succ ∈
-              Ioc (preparedSpatialHorizon (block n j)) ((3 : ℝ) ^ (block n j))) ∧
+              Ioc (Surgery.preparedSpatialHorizon (block n j)) ((3 : ℝ) ^ (block n j))) ∧
       (∀ (n : ℕ) (j : Fin (F.tower.history n).eventCount),
         let m := block n j;
         m ≤ n ∧ ∃ i : Fin (S.state (m + 1)).native.eventCount,
@@ -1861,8 +1860,8 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
           (F.tower.history n).time j.succ =
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
-            Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
+            Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+          ((Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -1884,7 +1883,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
               HEq raw.witness.retained (((W m).fineRecords i).static b).witness.retained ∧
               HEq raw.witness.collapse (((W m).fineRecords i).static b).witness.collapse ∧
               raw.witness.windowMetric = (((W m).fineRecords i).static b).witness.windowMetric ∧
-              (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
+              (∀ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
               (∀ z : Topology.Manifold.ThreeBall,
@@ -1894,26 +1893,26 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
-              (∀ x (v z : TangentSpace ThreeModel x), raw.witness.metric.inner x v z =
+              (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), raw.witness.metric.inner x v z =
                 ((F.tower.history n).initialMetric j.succ).inner (raw.inclusion x)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x v)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x z)) ∧
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x z)) ∧
               ∃ (x₀ : ((S.state (m + 1)).native.toHistory.event i).incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
                 (d : normalizedDatum ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ δ k)
-                (w : StandardCap.CanonicalStaticInsertionWitness d
+                (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d
                   (W m).fineParameters.fixed.collarLength (W m).fineParameters.fixed.collar_pos
                   (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder (W m).fineParameters.modelAccuracy),
                 metricScalarAt ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ = raw.neck.scale ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((S.state (m + 1)).native.toHistory.event i).outputMetric.inner ((((W m).fineRecords i).static b).window x)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x v)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
-                    (mfderiv ThreeModel ThreeModel raw.window x v)
-                    (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
-                  ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x z)) ∧
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
+                  ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) ∧
       ∀ n : ℕ,
@@ -1927,7 +1926,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
         t.val - v ^ 2 ∈ H.stageDomain first →
       let nodeA : Fin H.eventCount → ℝ := fun i =>
-        preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n i)) *
+        Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n i)) *
           Real.sqrt (2 * (3 : ℝ) ^ (block n i))
       let nodeE : Fin H.eventCount → ℝ := fun i => Real.sqrt ((3 : ℝ) ^ (block n i))
       let nodeR : Fin H.eventCount → ℝ := fun i => rNext (block n i) / 100
@@ -1954,7 +1953,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
             S.neck.scale = ((records n i).static b).neck.scale)) ∧
       ∀ (i : Fin H.eventCount), first ≤ i.succ → i.succ ≤ H.activeStage t →
         t.val - v ^ 2 ≤ H.time i.succ →
-        preparedSpatialPhysicalActionFactor A * r ≤ nodeA i
+        Surgery.preparedSpatialPhysicalActionFactor A * r ≤ nodeA i
       ) ∧
       (∀ n : ℕ,
         let H := (F.tower.history n).toHistory
@@ -1982,22 +1981,22 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
           ∀ (p x : (H.stageAt T).Carrier),
             DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
                 (riemannianBallOf (H.stageMetric (H.activeStage T) T) p r) →
             x ∈ riemannianBallOf (H.stageMetric (H.activeStage T) T) p (A * r) →
           ∀ ρ : ℝ, ρ < r → H.isParabolicallyRmControlledBall T x ρ →
             ENNReal.ofReal (κVol A * ρ ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
                 (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ) ∨
             ∃ ρ' : ℝ, σ / 100 ≤ ρ' ∧ ρ' < r ∧ ρ ≤ ρ' ∧
               H.isParabolicallyRmControlledBall T x ρ' ∧
               ENNReal.ofReal (cBG * (ρ / ρ') ^ 3) *
-                  riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                     (H.stageMetric (H.activeStage T) T)
                     (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ') ≤
-                riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier
                   (H.stageMetric (H.activeStage T) T)
                   (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ))
       ) ∧
@@ -2019,8 +2018,8 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
         t.val = H.time poleEvent.succ →
       ∀ b : ℝ, 0 < b → b ^ 2 ≤ r ^ 2 / 2 →
         H.time poleEvent.castSucc < t.val - b ^ 2 →
-      let Cweight := DifferentialGeometry.Analysis.SingularBarrier.bound
-        (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+      let Cweight := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+        (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
       let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
       let m : ℝ → ℝ := fun w => (M w).untopD 0
       let f : ℝ → ℝ := fun w =>
@@ -2055,4 +2054,4 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
   intro h
   exact ⟨h.1, h.2.2.2⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

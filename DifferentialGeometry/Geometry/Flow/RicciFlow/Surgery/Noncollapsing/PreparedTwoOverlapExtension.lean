@@ -42,27 +42,26 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
 
 private theorem exists_ready_two_overlap_geometric_extension_with_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
-    (fixed : StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
     (pH : CutoffParameters)
     (recordsH : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH)
     (hfixedH : pH.fixed = fixed) (hrcH : pH.recenterConstant = recenter)
-    (hcapH : StandardCap.transitionEnd < pH.modelRadius + 1)
+    (hcapH : DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1)
     (hcontrolH : HistoryEventControl H)
     (hwinH : ∀ i b, ((recordsH i).static b).hasCanonicalWindow)
     (κH : ℝ) (hκH : 0 < κH) (hncH : H.NoncollapsedBefore κH ε H.horizon)
-    (PK : OrientedThreeStage.{u}) (gK : PK.Metric)
+    (PK : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gK : PK.Metric)
     (K : RetainedCoreHistory.{u}) (IK : InitialIdentification PK gK K.toHistory)
     (pOld : CutoffParameters) (δOld ρOld B εOld κClass κOld : ℝ)
     (pK : CutoffParameters)
@@ -83,7 +82,7 @@ private theorem exists_ready_two_overlap_geometric_extension_with_native_certifi
     (pNew : CutoffParameters) (δNew ρNew κNew r : ℝ)
     (hfixedNew : pNew.fixed = fixed) (hrcNew : pNew.recenterConstant = recenter)
     (hδNew : 0 < δNew) (hρNew : 0 < ρNew) (hκNew : 0 < κNew) (hr : 0 < r)
-    (hcapNew : StandardCap.transitionEnd < pNew.modelRadius + 1)
+    (hcapNew : DifferentialGeometry.Geometry.Neck.transitionEnd < pNew.modelRadius + 1)
     (newNoncollapse : ∀ (V : RetainedCoreHistory.{u})
       (_IV : InitialIdentification (K.stage (Fin.last K.eventCount))
         (K.initialMetric (Fin.last K.eventCount)) V.toHistory)
@@ -327,11 +326,11 @@ private theorem exists_ready_two_overlap_geometric_extension_with_native_certifi
   have hncKplus := oldNoncollapse Kplus IKplus qK joinedK hKplusB.le hclassKplus
   have hKhor : Kplus.horizon = L.horizon + a := by rw [hKplusB, hLB]; ring
   have hsL : L.stage 0 = K.stage (Fin.last K.eventCount) := by
-    simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero]
+    simpa only [Fin.cast_zero, EventData.ObservedHistory.restrict_stage_zero]
       using hIL.1.presentation.stage_eq 0
   have hmL : HEq (L.initialMetric 0) (K.initialMetric (Fin.last K.eventCount)) := by
-    simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-      ObservedHistory.restrict_stage_zero] using hIL.1.presentation.initialMetric_heq 0
+    simpa only [Fin.cast_zero, EventData.ObservedHistory.restrict_initialMetric_zero,
+      EventData.ObservedHistory.restrict_stage_zero] using hIL.1.presentation.initialMetric_heq 0
   have hsum : L.horizon + b = B + c := by rw [hLB, hb]; ring
   have hreach : H.horizon ≤ L.horizon + b := by
     rw [hsum, hHhor]
@@ -386,17 +385,17 @@ private theorem exists_ready_two_overlap_geometric_extension_with_native_certifi
         (AK.sliceMetric_shift_heq hKhor hfinalKplus t).symm⟩
 
 private theorem exists_ready_two_overlap_geometric_extension
-    (fixed : StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
     (pH : CutoffParameters)
     (recordsH : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH)
     (hfixedH : pH.fixed = fixed) (hrcH : pH.recenterConstant = recenter)
-    (hcapH : StandardCap.transitionEnd < pH.modelRadius + 1)
+    (hcapH : DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1)
     (hcontrolH : HistoryEventControl H)
     (hwinH : ∀ i b, ((recordsH i).static b).hasCanonicalWindow)
     (κH : ℝ) (hκH : 0 < κH) (hncH : H.NoncollapsedBefore κH ε H.horizon)
-    (PK : OrientedThreeStage.{u}) (gK : PK.Metric)
+    (PK : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gK : PK.Metric)
     (K : RetainedCoreHistory.{u}) (IK : InitialIdentification PK gK K.toHistory)
     (pOld : CutoffParameters) (δOld ρOld B εOld κClass κOld : ℝ)
     (pK : CutoffParameters)
@@ -417,7 +416,7 @@ private theorem exists_ready_two_overlap_geometric_extension
     (pNew : CutoffParameters) (δNew ρNew κNew r : ℝ)
     (hfixedNew : pNew.fixed = fixed) (hrcNew : pNew.recenterConstant = recenter)
     (hδNew : 0 < δNew) (hρNew : 0 < ρNew) (hκNew : 0 < κNew) (hr : 0 < r)
-    (hcapNew : StandardCap.transitionEnd < pNew.modelRadius + 1)
+    (hcapNew : DifferentialGeometry.Geometry.Neck.transitionEnd < pNew.modelRadius + 1)
     (newNoncollapse : ∀ (V : RetainedCoreHistory.{u})
       (_IV : InitialIdentification (K.stage (Fin.last K.eventCount))
         (K.initialMetric (Fin.last K.eventCount)) V.toHistory)
@@ -557,17 +556,17 @@ private theorem exists_ready_two_overlap_geometric_extension
 
 private theorem exists_ready_two_overlap_geometric_extension_with_distance_scalars
     (Cdist : ℝ≥0)
-    (fixed : StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
     (pH : CutoffParameters)
     (recordsH : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH)
     (hfixedH : pH.fixed = fixed) (hrcH : pH.recenterConstant = recenter)
-    (hcapH : StandardCap.transitionEnd < pH.modelRadius + 1)
+    (hcapH : DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1)
     (hcontrolH : HistoryEventControl H)
     (hwinH : ∀ i b, ((recordsH i).static b).hasCanonicalWindow)
     (κH : ℝ) (hκH : 0 < κH) (hncH : H.NoncollapsedBefore κH ε H.horizon)
-    (PK : OrientedThreeStage.{u}) (gK : PK.Metric)
+    (PK : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gK : PK.Metric)
     (K : RetainedCoreHistory.{u}) (IK : InitialIdentification PK gK K.toHistory)
     (pOld : CutoffParameters) (δOld ρOld B εOld κClass κOld : ℝ)
     (pK : CutoffParameters)
@@ -588,7 +587,7 @@ private theorem exists_ready_two_overlap_geometric_extension_with_distance_scala
     (pNew : CutoffParameters) (δNew ρNew κNew r : ℝ)
     (hfixedNew : pNew.fixed = fixed) (hrcNew : pNew.recenterConstant = recenter)
     (hδNew : 0 < δNew) (hρNew : 0 < ρNew) (hκNew : 0 < κNew) (hr : 0 < r)
-    (hcapNew : StandardCap.transitionEnd < pNew.modelRadius + 1)
+    (hcapNew : DifferentialGeometry.Geometry.Neck.transitionEnd < pNew.modelRadius + 1)
     (newNoncollapse : ∀ (V : RetainedCoreHistory.{u})
       (_IV : InitialIdentification (K.stage (Fin.last K.eventCount))
         (K.initialMetric (Fin.last K.eventCount)) V.toHistory)
@@ -709,9 +708,9 @@ private theorem exists_ready_two_overlap_geometric_extension_with_distance_scala
     hκNew hr hcapNew newNoncollapse
 
 theorem exists_prepared_two_overlap_extension
-    (fixed : StaticCapScaffold) (recenter : ℝ)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ)
     (prepareClass :
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcap ρcap εcapRequest DcapRequest : ℝ) (mcapRequest : ℕ),
       0 < δcap → 0 < ρcap → 0 < εcapRequest → 0 < DcapRequest →
@@ -720,7 +719,7 @@ theorem exists_prepared_two_overlap_extension
       0 < δb ∧ δb ≤ δcap ∧ 0 < ρb ∧ ρb ≤ ρcap ∧
       p₀.modelAccuracy ≤ εcapRequest ∧ DcapRequest ≤ p₀.modelRadius ∧
       mcapRequest ≤ p₀.modelOrder ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
       (∀ (L : RetainedCoreHistory.{u}) (_IL : InitialIdentification P g L.toHistory)
         (pL : CutoffParameters)
@@ -730,7 +729,7 @@ theorem exists_prepared_two_overlap_extension
       PreparedGeometricObservationExtension P g B ε κ p₀ δb ρb)
     (ε C1 C2 C1s C2s Cs τmin : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
     (analytic :
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
     ∃ (qcan qs δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
       0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
       0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
@@ -753,16 +752,16 @@ theorem exists_prepared_two_overlap_extension
         G.GradientBoundBefore Cgrad qcan K.horizon ∧
         G.CanonicalBefore ε C1 C2 qcan τmin K.horizon ∧
         G.SpatiallyCanonicalBefore ε C1s C2s qs K.horizon)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
     (pH : CutoffParameters)
     (recordsH : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH)
     (hfixedH : pH.fixed = fixed) (hrcH : pH.recenterConstant = recenter)
-    (hcapH : StandardCap.transitionEnd < pH.modelRadius + 1)
+    (hcapH : DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1)
     (hcontrolH : HistoryEventControl H)
     (hwinH : ∀ i b, ((recordsH i).static b).hasCanonicalWindow)
     (κH : ℝ) (hκH : 0 < κH) (hncH : H.NoncollapsedBefore κH ε H.horizon)
-    (PK : OrientedThreeStage.{u}) (gK : PK.Metric)
+    (PK : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gK : PK.Metric)
     (K : RetainedCoreHistory.{u}) (IK : InitialIdentification PK gK K.toHistory)
     (pOld : CutoffParameters) (δOld ρOld B εOld κClass κOld qOld qsOld : ℝ)
     (pK : CutoffParameters)
@@ -916,7 +915,7 @@ theorem exists_prepared_two_overlap_extension
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage tObs)
                 tObs) x →
             (IJ.restrict T).IsPrefixOf IJ ∧
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage tObs)
                 tObs) ε C1s C2s x, W.capTubeHasNeckChart ε := by
   classical
@@ -927,7 +926,7 @@ theorem exists_prepared_two_overlap_extension
     prepareClass (K.stage (Fin.last K.eventCount)) (K.initialMetric (Fin.last K.eventCount))
       (Bfuture - a) hfuture
   obtain ⟨κNew, hκNew, enlargeNew⟩ :=
-    exists_noncollapsedBefore_radius_enlargement hκNewClass hεNew hε
+    History.exists_noncollapsedBefore_radius_enlargement hκNewClass hεNew hε
   obtain ⟨qNew, qsNew, δAnal, ρAnal, εAnal, DAnal, mAnal,
     hqNew, hqsNew, hqsNewC, hδAnal, hρAnal, hεAnal, hDAnal, newAnalytic⟩ :=
     analytic (K.stage (Fin.last K.eventCount)) (K.initialMetric (Fin.last K.eventCount))

@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -17,7 +16,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -36,8 +35,8 @@ variable {u : Set M}
 omit [SigmaCompactSpace M] in
 theorem inverseMetricEvolutionEquationInFrame_of_inverse_components
     [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
@@ -45,7 +44,7 @@ theorem inverseMetricEvolutionEquationInFrame_of_inverse_components
     {u : Set M}
     (hdt : InvMetricDerivLocal (D := D) gInv gInvDt u)
     (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (hunique : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+    (hunique : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
       UniqueDiffWithinAt Real D.carrier (t : Real)) :
     InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame u := by
   intro t x hx i j
@@ -81,8 +80,8 @@ theorem inverseMetricEvolutionEquationInFrame_of_inverse_components
 omit [SigmaCompactSpace M] in
 theorem inverseMetricEvolution_of_metricFrameTimeRegularity
     [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
@@ -100,28 +99,28 @@ theorem inverseMetricEvolution_of_metricFrameTimeRegularity
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [IsManifold I 1 M] in
 theorem coordInvLocal
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x0 : M) :
     InvMetricLocal (I := I) S (coordInv (I := I) S x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) := by
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x0)
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet (I := I) x0) := by
   intro t x hx i j
   have hbasis :=
-    DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) (S.metric t) x0 hx
+    DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvBasisAt (I := I) (S.metric t) x0 hx
   constructor
   · simpa [coordInv, metricCompInFrame,
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply] using (hbasis i j).1
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_basis_apply] using (hbasis i j).1
   · simpa [coordInv, metricCompInFrame,
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply] using (hbasis i j).2
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_basis_apply] using (hbasis i j).2
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem inverseMetricComponents_hasDerivWithinAt
     [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (i j : Idx)
     (hmetric : ∀ a c : Idx, HasDerivWithinAt
       (fun s : Real => metricCompInFrame (I := I) S frame s x a c)
@@ -178,37 +177,37 @@ private theorem inverseMetricComponents_hasDerivWithinAt
 
 omit [SigmaCompactSpace M] in
 theorem coordInvEvolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (x0 : M) :
     InverseMetricEvolutionEquationInFrame
       (I := I) S D (coordInv (I := I) S x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) := by
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x0)
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet (I := I) x0) := by
   classical
   intro t x hx i j
-  let frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0
-  have hmetric : ∀ a c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+  let frame := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x0
+  have hmetric : ∀ a c : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
       HasDerivWithinAt
         (fun s : Real => metricCompInFrame (I := I) S frame s x a c)
         (-2 * ricciCompInFrame (I := I) S frame (t : Real) x a c)
         D.carrier (t : Real) := by
     intro a c
     exact metricCompInFrame_hasDerivWithinAt (I := I) S hS frame t x a c
-  have hAB : ∀ (s : Real) (a c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E),
-      (∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+  have hAB : ∀ (s : Real) (a c : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E),
+      (∑ k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         metricCompInFrame (I := I) S frame s x a k *
           coordInv (I := I) S x0 s x k c) = (if a = c then 1 else 0) := by
     intro s a c
     exact (coordInvLocal (I := I) S x0 s x hx a c).2
-  have hBA : ∀ (s : Real) (a c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E),
-      (∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+  have hBA : ∀ (s : Real) (a c : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E),
+      (∑ k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         coordInv (I := I) S x0 s x a k *
           metricCompInFrame (I := I) S frame s x k c) = (if a = c then 1 else 0) := by
     intro s a c
     exact (coordInvLocal (I := I) S x0 s x hx a c).1
-  have hsymm : ∀ a c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+  have hsymm : ∀ a c : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
       metricCompInFrame (I := I) S frame (t : Real) x a c =
         metricCompInFrame (I := I) S frame (t : Real) x c a := by
     intro a c
@@ -219,8 +218,8 @@ theorem coordInvEvolution
 omit [SigmaCompactSpace M] in
 theorem evolution_inverse_metric_inFrame
     [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
@@ -229,7 +228,7 @@ theorem evolution_inverse_metric_inFrame
     (hreg :
       MetricFrameTimeRegularityInFrameOnLocal
         (I := I) S D gInv gInvDt frame u)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (hx : x ∈ u) (i j : Idx) :
     HasDerivWithinAt
       (fun s : Real => gInv s x i j)

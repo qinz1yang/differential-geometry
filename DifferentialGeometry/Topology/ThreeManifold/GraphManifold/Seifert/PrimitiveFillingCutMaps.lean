@@ -11,11 +11,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingComponents
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {C C' : CompactCarrier.{u}}
 
@@ -119,4 +119,4 @@ theorem diffeomorph_image_piece (i : Fin D.count) :
     rw [diffeomorph_piece D D' e f i ((f i).symm ⟨y, hy⟩)]
     exact congrArg Subtype.val ((f i).apply_symm_apply ⟨y, hy⟩)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingComponents
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

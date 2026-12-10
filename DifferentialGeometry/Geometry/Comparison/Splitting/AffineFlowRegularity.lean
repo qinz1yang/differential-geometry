@@ -20,15 +20,15 @@ open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -83,7 +83,7 @@ theorem hasDerivAt_affineFunction_flow
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm p (gradientFun (I := I) g b p)
   have hbc : ContDiff ℝ ∞ (b ∘ c) := contMDiff_iff_contDiff.mp (hb.comp hc)
   have hsecond (s : ℝ) : deriv (deriv (b ∘ c)) s = 0 := by
-    have h := deriv2_comp_geo_on (I := I) g isOpen_univ hb.contMDiffOn hc hgeo
+    have h := Hessian.deriv2_comp_geo_on (I := I) g isOpen_univ hb.contMDiffOn hc hgeo
       (t := s) (mem_univ (c s))
     change deriv (deriv (b ∘ c)) s = hessFun (I := I) g b (c s)
       (mfderiv 𝓘(ℝ, ℝ) I c s 1) (mfderiv 𝓘(ℝ, ℝ) I c s 1) at h
@@ -137,7 +137,7 @@ theorem affineGradientFlow_velocity
   have hc : ContMDiff 𝓘(ℝ, ℝ) I ∞ c :=
     intrinsicGeodesic_contMDiff (I := I) g hEnorm p (gradientFun (I := I) g b p)
   have hv : g.inner (c t) v v = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p (gradientFun (I := I) g b p) t).trans
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p (gradientFun (I := I) g b p) t).trans
       (hunit p)
   have hw : g.inner (c t) w w = 1 := hunit (c t)
   have hcross : g.inner (c t) w v = 1 := by
@@ -221,7 +221,7 @@ def affineFunctionZeroLevelEquiv
     rw [← affineGradientFlow_add (I := I) g hEnorm hb hunit hH, add_neg_cancel,
       affineGradientFlow_zero]
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end
 end
@@ -234,12 +234,12 @@ open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem affineFunctionZeroLevel_completeSpace
     {X : Type*} [MetricSpace X] [CompleteSpace X] {b : X → ℝ}
@@ -275,7 +275,7 @@ theorem affineGradientFlow_contMDiff
       (curveAt_integralCurve V hc p)
       (affineGradientFlow_isMIntegralCurve (I := I) g hEnorm hb hunit hH p)
     rw [curveAt_zero, affineGradientFlow_zero]
-  simpa only [heq] using contMDiff_curveAt_joint V hc
+  simpa only [heq] using Soul.contMDiff_curveAt_joint V hc
 
 theorem affineGradientFlow_slice_contMDiff
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -337,6 +337,6 @@ theorem affineFunctionZeroLevel_connectedSpace [ConnectedSpace M]
     rw [e.symm_apply_apply]
   exact hsurj.connectedSpace e.symm.continuous.fst
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end

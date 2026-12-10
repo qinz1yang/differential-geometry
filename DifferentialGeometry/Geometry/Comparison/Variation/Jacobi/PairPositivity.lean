@@ -11,9 +11,9 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem coeff_jacobi_ode
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (F : ι → ∀ t : ℝ, TangentSpace I (γ t))
@@ -37,10 +37,10 @@ private theorem coeff_jacobi_ode
     (hY : IsJacobiAt (I := I) g γ Y t)
     (hcard : Fintype.card ι = Module.finrank ℝ (TangentSpace I (γ t)))
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) = if i = j then 1 else 0) :
-    HasDerivAt (perpCoeff (I := I) g F Y)
-      (perpCoeff (I := I) g F (fun s => covDerivAlong (I := I) g γ Y s) t) t ∧
-    HasDerivAt (perpCoeff (I := I) g F (fun s => covDerivAlong (I := I) g γ Y s))
-      (-(perpCurvOp (I := I) g γ F t) (perpCoeff (I := I) g F Y t)) t := by
+    HasDerivAt (PerpendicularFrame.perpCoeff (I := I) g F Y)
+      (PerpendicularFrame.perpCoeff (I := I) g F (fun s => covDerivAlong (I := I) g γ Y s) t) t ∧
+    HasDerivAt (PerpendicularFrame.perpCoeff (I := I) g F (fun s => covDerivAlong (I := I) g γ Y s))
+      (-(PerpendicularFrame.perpCurvOp (I := I) g γ F t) (PerpendicularFrame.perpCoeff (I := I) g F Y t)) t := by
   let L : (ι → ℝ) ≃L[ℝ] EuclideanSpace ℝ ι := (EuclideanSpace.equiv ι ℝ).symm
   constructor
   · have hpi := hasDerivAt_pi.mpr fun i =>
@@ -51,7 +51,7 @@ private theorem coeff_jacobi_ode
         (fun s => (fun i => g.inner (γ s) (F i s)
           (covDerivAlong (I := I) g γ Y s) : ι → ℝ))
         ((EuclideanSpace.equiv ι ℝ)
-          (-(perpCurvOp (I := I) g γ F t) (perpCoeff (I := I) g F Y t))) t := by
+          (-(PerpendicularFrame.perpCurvOp (I := I) g γ F t) (PerpendicularFrame.perpCoeff (I := I) g F Y t))) t := by
       rw [hasDerivAt_pi]
       intro i
       let : Nonempty ι := ⟨i⟩
@@ -60,10 +60,10 @@ private theorem coeff_jacobi_ode
       have hcoeff : g.inner (γ t) (F i t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
-            (Y t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)) =
-          perpCurvOp (I := I) g γ F t (perpCoeff (I := I) g F Y t) i := by
-        rw [parInner_curv_expand (I := I) g γ t F Y hON hcard i, perpCurvOp_apply]
-        simp only [perpCoeff_apply]
+            (Y t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)) =
+          PerpendicularFrame.perpCurvOp (I := I) g γ F t (PerpendicularFrame.perpCoeff (I := I) g F Y t) i := by
+        rw [parInner_curv_expand (I := I) g γ t F Y hON hcard i, PerpendicularFrame.perpCurvOp_apply]
+        simp only [PerpendicularFrame.perpCoeff_apply]
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [g.symm (γ t) (F i t)]
         exact mul_comm _ _
@@ -73,8 +73,8 @@ private theorem coeff_jacobi_ode
     simpa only [L, ContinuousLinearEquiv.coe_coe,
       ContinuousLinearEquiv.symm_apply_apply] using! h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Fintype ι] [DecidableEq ι] in
 theorem jacobi_pair_pos
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -92,7 +92,7 @@ theorem jacobi_pair_pos
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
-          (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)) (J t) ≤
+          (J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)) (J t) ≤
         κ * g.inner (γ t) (J t) (J t)) :
     0 < g.inner (γ b) (covDerivAlong (I := I) g γ J b) (J b) := by
   classical
@@ -106,13 +106,13 @@ theorem jacobi_pair_pos
         (tangentSpaceModelContinuousLinearEquiv (I := I) z).toLinearEquiv.finrank_eq
       let : NeZero (Module.finrank ℝ (TangentSpace I (γ a))) :=
         ⟨by rw [hrank]; exact NeZero.ne _⟩
-      obtain ⟨basis, hbasis⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g (γ a)
+      obtain ⟨basis, hbasis⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g (γ a)
       obtain ⟨F, _, hFdiff, hFpar, hON⟩ :=
-        exists_parallel_frame_on_Icc (I := I)
+        Connection.ParallelTransport.exists_parallel_frame_on_Icc (I := I)
           g γ hγ hU hab hseg basis hbasis
-      let R := perpCurvOp (I := I) g γ F
-      let y := perpCoeff (I := I) g F J
-      let v := perpCoeff (I := I) g F (fun s => covDerivAlong (I := I) g γ J s)
+      let R := PerpendicularFrame.perpCurvOp (I := I) g γ F
+      let y := PerpendicularFrame.perpCoeff (I := I) g F J
+      let v := PerpendicularFrame.perpCoeff (I := I) g F (fun s => covDerivAlong (I := I) g γ J s)
       have hγat t (ht : t ∈ Icc a b) : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t :=
         (hγ t (hseg ht)).contMDiffAt (hU.mem_nhds (hseg ht))
       have hode t (ht : t ∈ Icc a b) :
@@ -124,16 +124,16 @@ theorem jacobi_pair_pos
         ⟨fun t ht => (hode t ht).1.hasDerivWithinAt,
           fun t ht => (hode t ht).2.hasDerivWithinAt⟩
       have hexp t (ht : t ∈ Icc a b) : (∑ i, y t i • F i t) = J t := by
-        simpa only [y, perpCoeff_apply] using
+        simpa only [y, PerpendicularFrame.perpCoeff_apply] using
           (eq_sum_inner_smul_of_orthonormal (I := I) g (γ t) (fun i => F i t) (hON t ht)
             (by simp only [Fintype.card_fin, hrank]) (J t)).symm
       have hinner t (ht : t ∈ Icc a b) :
           g.inner (γ t) (J t) (J t) = (inner ℝ (y t) (y t)) := by
         rw [← hexp t ht]
-        exact perpLift_inner (I := I) g F (y t) (y t) t (hON t ht)
+        exact PerpendicularFrame.perpLift_inner (I := I) g F (y t) (y t) t (hON t ht)
       have hupper t (ht : t ∈ Ioo a b) :
           ⟪R t (y t), y t⟫ ≤ κ * ‖y t‖ ^ 2 := by
-        have h := perpCurv_inner (I := I) g γ F (y t) (y t) t
+        have h := PerpendicularFrame.perpCurv_inner (I := I) g γ F (y t) (y t) t
         rw [hexp t (Ioo_subset_Icc_self ht)] at h
         change ⟪R t (y t), y t⟫ = _ at h
         rw [h]
@@ -146,19 +146,19 @@ theorem jacobi_pair_pos
         simp
       have hp := DifferentialGeometry.Analysis.ODE.IsJacobiFieldOn.inner_velocity_position_at_right_pos
         hsol hab
-        (perpCoeff_zero (I := I) g F J a hJa) hy_ne hκ hupper
+        (PerpendicularFrame.perpCoeff_zero (I := I) g F J a hJa) hy_ne hκ hupper
       have hread : g.inner (γ b) (covDerivAlong (I := I) g γ J b) (J b) =
           inner ℝ (v b) (y b) := by
         rw [← hexp b (right_mem_Icc.mpr hab), map_sum, PiLp.inner_apply]
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [show v b i = g.inner (γ b) (F i b)
-            (covDerivAlong (I := I) g γ J b) by simp only [v, perpCoeff_apply],
+            (covDerivAlong (I := I) g γ J b) by simp only [v, PerpendicularFrame.perpCoeff_apply],
           g.symm (γ b) (F i b) (covDerivAlong (I := I) g γ J b)]
         rw [map_smul]
         simp [RCLike.inner_apply]
       exact hread.symm ▸ hp
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 section
 
 open Set Manifold
@@ -166,9 +166,9 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -176,8 +176,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem jacobi_eq_zero_of_endpoints_eq_zero
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (J : ∀ t : ℝ, TangentSpace I (γ t)) {U : Set ℝ} {a b : ℝ} (hab : a ≤ b)
@@ -194,13 +194,13 @@ theorem jacobi_eq_zero_of_endpoints_eq_zero
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
-          (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)) (J t) ≤
+          (J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)) (J t) ≤
         κ * g.inner (γ t) (J t) (J t)) :
     ∀ t ∈ Icc a b, J t = 0 := by
   by_contra hne
   have hp := jacobi_pair_pos g γ J hab hU hseg hγ hJdiff hDJdiff hJac hJa hne hκ hcurv
   simp only [hJb, map_zero, lt_self_iff_false] at hp
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 end
 end

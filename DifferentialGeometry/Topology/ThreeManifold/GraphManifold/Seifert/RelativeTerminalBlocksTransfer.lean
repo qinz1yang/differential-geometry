@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -60,7 +60,7 @@ end TorusPresentation
 
 namespace SelectedStarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : Seifert.Data.SeifertData}
   (G : SelectedStarGroup T d) (S : Finset (Fin T.components.count))
   (K : Finset (Fin T.pairing.count))
   (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
@@ -137,4 +137,4 @@ theorem relativeSelectedTransfer_index_mem_set {i : Fin T.components.count} (hi 
 
 end SelectedStarGroup
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

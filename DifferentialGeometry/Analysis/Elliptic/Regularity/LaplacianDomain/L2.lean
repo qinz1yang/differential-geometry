@@ -16,17 +16,16 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity
+
+namespace LaplacianDomain
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -36,7 +35,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [I.Boundaryless] in
-lemma SmoothScalar.memLp_two {g : SmoothRiemannianMetric I M}
+lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.memLp_two {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
     MemLp f.toFun 2 (riemannianVolumeMeasure (I := I) (M := M) g) := by
   have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -63,7 +62,7 @@ omit [I.Boundaryless] in
     smoothToLpLin (I := I) (M := M) g f = f.memLp_two.toLp f.toFun := rfl
 
 omit [I.Boundaryless] in
-lemma SmoothScalar.norm_smoothToLp_sq {g : SmoothRiemannianMetric I M}
+lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.norm_smoothToLp_sq {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
     ‖smoothToLpLin (I := I) (M := M) g f‖ ^ 2 =
       ∫ x, f.toFun x * f.toFun x
@@ -85,14 +84,14 @@ lemma SmoothScalar.norm_smoothToLp_sq {g : SmoothRiemannianMetric I M}
   rw [integral_congr_ae hae] at h
   exact h.symm
 
-lemma SmoothScalar.norm_sq_eq_inner_self {g : SmoothRiemannianMetric I M}
+lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.norm_sq_eq_inner_self {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
     ‖f‖ ^ 2 = smoothScalarH1Inner (I := I) (M := M) f f := by
   have h := real_inner_self_eq_norm_sq f
   rw [SmoothScalar.inner_def] at h
   exact h.symm
 
-lemma SmoothScalar.norm_smoothToLp_sq_le {g : SmoothRiemannianMetric I M}
+lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.norm_smoothToLp_sq_le {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
     ‖smoothToLpLin (I := I) (M := M) g f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
   rw [f.norm_smoothToLp_sq, f.norm_sq_eq_inner_self]
@@ -106,7 +105,7 @@ lemma SmoothScalar.norm_smoothToLp_sq_le {g : SmoothRiemannianMetric I M}
     f.integral_inner_grad_self_nonneg
   linarith
 
-lemma SmoothScalar.norm_smoothToLp_le {g : SmoothRiemannianMetric I M}
+lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.norm_smoothToLp_le {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
     ‖smoothToLpLin (I := I) (M := M) g f‖ ≤ ‖f‖ := by
   have h_sq := f.norm_smoothToLp_sq_le
@@ -114,7 +113,7 @@ lemma SmoothScalar.norm_smoothToLp_le {g : SmoothRiemannianMetric I M}
   have h_rhs_nn : 0 ≤ ‖f‖ := norm_nonneg _
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
 
-lemma SmoothScalar.norm_smoothToLp_le_one_mul {g : SmoothRiemannianMetric I M}
+lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.norm_smoothToLp_le_one_mul {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
     ‖smoothToLpLin (I := I) (M := M) g f‖ ≤ 1 * ‖f‖ := by
   rw [one_mul]; exact f.norm_smoothToLp_le
@@ -184,8 +183,8 @@ lemma H1ComplToLp_smoothToH1Compl (g : SmoothRiemannianMetric I M)
     (denseRange_toComplL_smoothScalar (I := I) (M := M) g)
     (isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) f
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+end LaplacianDomain
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity
 
 end

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Weights.Projective
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Weights
 
 open Set _root_.Geometry _root_.Topology Metric
 
@@ -13,22 +13,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem interpolateVertices_deform_weights (K : SimplicialComplex ℝ E)
     (hK : K.faces.Finite) (w : E → ℝ) (t : ℝ) (x : K.space) :
-    interpolateVertices K hK (fun v => t + (1 - t) * w v) x =
-      t + (1 - t) * interpolateVertices K hK w x := by
+    PiecewiseLinear.interpolateVertices K hK (fun v => t + (1 - t) * w v) x =
+      t + (1 - t) * PiecewiseLinear.interpolateVertices K hK w x := by
   obtain ⟨s, hs, hx⟩ := SimplicialComplex.mem_space_iff.mp x.2
-  obtain ⟨A, hA, hAx⟩ := interpolateVertices_affineOn K hK w ⟨s, hs⟩
-  rw [interpolateVertices_eq_affineMap K hK _ ⟨s, hs⟩
+  obtain ⟨A, hA, hAx⟩ := PiecewiseLinear.interpolateVertices_affineOn K hK w ⟨s, hs⟩
+  rw [PiecewiseLinear.Approximation.Perturbation.interpolateVertices_eq_affineMap K hK _ ⟨s, hs⟩
     (AffineMap.const ℝ E t + (1 - t) • A) (fun v hv => by simp [hA v hv]) x hx,
     hAx x hx]
   rfl
 
 theorem interpolateVertices_deform_position (K : SimplicialComplex ℝ E)
     (hK : K.faces.Finite) (w : E → ℝ) (t : ℝ) (x : K.space) :
-    interpolateVertices K hK (fun v => (t + (1 - t) * w v) • v) x =
-      t • x.1 + (1 - t) • interpolateVertices K hK (fun v => w v • v) x := by
+    PiecewiseLinear.interpolateVertices K hK (fun v => (t + (1 - t) * w v) • v) x =
+      t • x.1 + (1 - t) • PiecewiseLinear.interpolateVertices K hK (fun v => w v • v) x := by
   obtain ⟨s, hs, hx⟩ := SimplicialComplex.mem_space_iff.mp x.2
-  obtain ⟨A, hA, hAx⟩ := interpolateVertices_affineOn K hK (fun v => w v • v) ⟨s, hs⟩
-  rw [interpolateVertices_eq_affineMap K hK _ ⟨s, hs⟩
+  obtain ⟨A, hA, hAx⟩ := PiecewiseLinear.interpolateVertices_affineOn K hK (fun v => w v • v) ⟨s, hs⟩
+  rw [PiecewiseLinear.Approximation.Perturbation.interpolateVertices_eq_affineMap K hK _ ⟨s, hs⟩
     (t • AffineMap.id ℝ E + (1 - t) • A) (fun v hv => by
       change t • v + (1 - t) • A v = (t + (1 - t) * w v) • v
       rw [hA v hv, add_smul, mul_smul]) x hx, hAx x hx]
@@ -54,34 +54,34 @@ theorem isOpen_forall_of_compact {X Y Z : Type*} [TopologicalSpace X] [Topologic
 theorem exists_projective_stretch_into (K : SimplicialComplex ℝ E)
     (hK : K.faces.Finite) (w : E → ℝ) (hw : ∀ v ∈ K.vertices, 0 ≤ w v)
     {C : Set K.space} (hC : IsCompact C) {U : Set E} (hU : IsOpen U)
-    (hpos : ∀ x ∈ C, 0 < interpolateVertices K hK w x)
-    (hlim : ∀ x ∈ C, (interpolateVertices K hK w x)⁻¹ •
-      interpolateVertices K hK (fun v => w v • v) x ∈ U) :
+    (hpos : ∀ x ∈ C, 0 < PiecewiseLinear.interpolateVertices K hK w x)
+    (hlim : ∀ x ∈ C, (PiecewiseLinear.interpolateVertices K hK w x)⁻¹ •
+      PiecewiseLinear.interpolateVertices K hK (fun v => w v • v) x ∈ U) :
     ∃ (t : ℝ) (_ht : 0 < t ∧ t ≤ 1)
       (hwt : ∀ v ∈ K.vertices, 0 < t + (1 - t) * w v),
       ∀ x ∈ C, projectiveSimplexMap K hK (fun v => t + (1 - t) * w v) hwt x ∈ U := by
   let : CompactSpace C := isCompact_iff_compactSpace.mp hC
   let T := Icc (0 : ℝ) 1
-  let d : T × C → ℝ := fun p => p.1.1 + (1 - p.1.1) * interpolateVertices K hK w p.2.1
+  let d : T × C → ℝ := fun p => p.1.1 + (1 - p.1.1) * PiecewiseLinear.interpolateVertices K hK w p.2.1
   let q : T × C → E := fun p => p.1.1 • p.2.1.1 + (1 - p.1.1) •
-    interpolateVertices K hK (fun v => w v • v) p.2.1
+    PiecewiseLinear.interpolateVertices K hK (fun v => w v • v) p.2.1
   have hd : Continuous d := by
     exact (continuous_subtype_val.comp continuous_fst).add
       ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-        ((interpolateVertices K hK w).continuous.comp
+        ((PiecewiseLinear.interpolateVertices K hK w).continuous.comp
           (continuous_subtype_val.comp continuous_snd)))
   have hq : Continuous q := by
     exact ((continuous_subtype_val.comp continuous_fst).smul
       (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))).add
       ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-        ((interpolateVertices K hK (fun v => w v • v)).continuous.comp
+        ((PiecewiseLinear.interpolateVertices K hK (fun v => w v • v)).continuous.comp
           (continuous_subtype_val.comp continuous_snd)))
   have hdpos (p : T × C) : 0 < d p := by
     have hp := hpos p.2.1 p.2.2
     have ht0 := p.1.2.1
     have ht1 := p.1.2.2
     dsimp [d]
-    have hm : 0 ≤ (1 - p.1.1) * interpolateVertices K hK w p.2.1 :=
+    have hm : 0 ≤ (1 - p.1.1) * PiecewiseLinear.interpolateVertices K hK w p.2.1 :=
       mul_nonneg (sub_nonneg.mpr ht1) hp.le
     by_cases hzero : p.1.1 = 0
     · simpa [hzero] using hp
@@ -107,8 +107,8 @@ theorem exists_projective_stretch_into (K : SimplicialComplex ℝ E)
     exact (min_le_left _ _).trans_lt (by linarith)
   refine ⟨t, ht, hwt, fun x hx => ?_⟩
   have h := htO ⟨x, hx⟩
-  change (interpolateVertices K hK (fun v => t + (1 - t) * w v) x)⁻¹ •
-    interpolateVertices K hK (fun v => (t + (1 - t) * w v) • v) x ∈ U
+  change (PiecewiseLinear.interpolateVertices K hK (fun v => t + (1 - t) * w v) x)⁻¹ •
+    PiecewiseLinear.interpolateVertices K hK (fun v => (t + (1 - t) * w v) • v) x ∈ U
   rw [interpolateVertices_deform_weights, interpolateVertices_deform_position]
   exact h
 
@@ -117,9 +117,9 @@ theorem exists_ambient_projective_stretch (K : SimplicialComplex ℝ E)
     (w : E → ℝ) (hw : ∀ v ∈ K.vertices, 0 ≤ w v)
     (hboundary : ∀ v ∈ K.vertices, v ∈ frontier K.space → w v = 1)
     {C : Set K.space} (hC : IsCompact C) {U : Set E} (hU : IsOpen U)
-    (hpos : ∀ x ∈ C, 0 < interpolateVertices K hK w x)
-    (hlim : ∀ x ∈ C, (interpolateVertices K hK w x)⁻¹ •
-      interpolateVertices K hK (fun v => w v • v) x ∈ U) :
+    (hpos : ∀ x ∈ C, 0 < PiecewiseLinear.interpolateVertices K hK w x)
+    (hlim : ∀ x ∈ C, (PiecewiseLinear.interpolateVertices K hK w x)⁻¹ •
+      PiecewiseLinear.interpolateVertices K hK (fun v => w v • v) x ∈ U) :
     ∃ H : E ≃ₜ E, (∀ x ∉ interior K.space, H x = x) ∧
       Subtype.val '' C ⊆ H '' U ∧
       (∀ s ∈ K.faces, H '' convexHull ℝ (s : Set E) = convexHull ℝ (s : Set E)) := by
@@ -159,4 +159,4 @@ theorem exists_ambient_projective_stretch (K : SimplicialComplex ℝ E)
     have heq := congrArg (fun S : Set E => G.symm '' S) (hGface s hs)
     simpa only [image_image, Homeomorph.symm_apply_apply, image_id'] using heq.symm
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Weights

@@ -13,21 +13,20 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactIncl
 @[expose] public section
 section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -47,18 +46,18 @@ lemma tensorChartComponentScalar_sub
     (S₁ S₂ : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tensorChartComponentScalar (I := I) (M := M) g r s (S₁ - S₂) α Idx Jdx =
-      (fun x => tensorChartComponentScalar (I := I) (M := M)
+    Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s (S₁ - S₂) α Idx Jdx =
+      (fun x => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
           g r s S₁ α Idx Jdx x -
-        tensorChartComponentScalar (I := I) (M := M)
+        Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
           g r s S₂ α Idx Jdx x) := by
   have h_sub_eq : S₁ - S₂ = S₁ + ((-1 : ℝ) • S₂) := by
     rw [neg_one_smul]; abel
   rw [h_sub_eq]
-  rw [tensorChartComponentScalar_add (I := I) (M := M)
+  rw [Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar_add (I := I) (M := M)
     g r s S₁ ((-1 : ℝ) • S₂) α Idx Jdx]
   funext x
-  rw [tensorChartComponentScalar_smul (I := I) (M := M)
+  rw [Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar_smul (I := I) (M := M)
     g r s (-1 : ℝ) S₂ α Idx Jdx]
   ring
 
@@ -70,22 +69,22 @@ private lemma eLpNorm_diff_le_via_common_limit
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {u_lim : M → ℝ} :
     eLpNorm
-        (fun b => tensorChartComponentScalar (I := I) (M := M)
+        (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S₁ α Idx Jdx b -
-          tensorChartComponentScalar (I := I) (M := M)
+          Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S₂ α Idx Jdx b)
         2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
       eLpNorm
-          (fun b => tensorChartComponentScalar (I := I) (M := M)
+          (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S₁ α Idx Jdx b - u_lim b)
           2 (riemannianVolumeMeasure (I := I) (M := M) g) +
         eLpNorm
-            (fun b => tensorChartComponentScalar (I := I) (M := M)
+            (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                 g r s S₂ α Idx Jdx b - u_lim b)
             2 (riemannianVolumeMeasure (I := I) (M := M) g) := by
-  set f₁ : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
+  set f₁ : M → ℝ := Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
     g r s S₁ α Idx Jdx
-  set f₂ : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
+  set f₂ : M → ℝ := Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
     g r s S₂ α Idx Jdx
   have h_eq : (fun b => f₁ b - f₂ b) =
       (fun b => f₁ b - u_lim b) - (fun b => f₂ b - u_lim b) := by
@@ -99,7 +98,7 @@ private lemma eLpNorm_diff_le_via_common_limit
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma eLpNorm_diff_tendsto_zero_of_tendsto_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {S : ℕ → SmoothCcTensorH1 g r s}
+    {S : ℕ → Spectral.Tensor.Variational.SmoothCcTensorH1 g r s}
     (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
@@ -108,22 +107,22 @@ private lemma eLpNorm_diff_tendsto_zero_of_tendsto_zero
     (h_tendsto :
       Filter.Tendsto
         (fun j => eLpNorm
-            (fun b => tensorChartComponentScalar (I := I) (M := M)
+            (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s (S (φ j)).toCcTensor α Idx Jdx b - u_lim b)
             2 (riemannianVolumeMeasure (I := I) (M := M) g))
         Filter.atTop (𝓝 0))
     (ε : ℝ≥0∞) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ i ≥ N, ∀ j ≥ N,
       eLpNorm
-          (fun b => tensorChartComponentScalar (I := I) (M := M)
+          (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s (S (φ i)).toCcTensor α Idx Jdx b -
-            tensorChartComponentScalar (I := I) (M := M)
+            Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s (S (φ j)).toCcTensor α Idx Jdx b)
           2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤ ε := by
   have hε_half : (0 : ℝ≥0∞) < ε / 2 := ENNReal.div_pos hε.ne' (by norm_num)
   have h_eventually :
       ∀ᶠ j in Filter.atTop, eLpNorm
-          (fun b => tensorChartComponentScalar (I := I) (M := M)
+          (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s (S (φ j)).toCcTensor α Idx Jdx b - u_lim b)
           2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤ ε / 2 := by
     have h_open : (Set.Iic (ε / 2)) ∈ 𝓝 (0 : ℝ≥0∞) :=
@@ -136,19 +135,19 @@ private lemma eLpNorm_diff_tendsto_zero_of_tendsto_zero
     (I := I) (M := M) g r s (S (φ i)).toCcTensor (S (φ j)).toCcTensor
     α Idx Jdx (u_lim := u_lim)
   have h_i_le : eLpNorm
-      (fun b => tensorChartComponentScalar (I := I) (M := M)
+      (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
           g r s (S (φ i)).toCcTensor α Idx Jdx b - u_lim b)
       2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤ ε / 2 := hN i hi
   have h_j_le : eLpNorm
-      (fun b => tensorChartComponentScalar (I := I) (M := M)
+      (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
           g r s (S (φ j)).toCcTensor α Idx Jdx b - u_lim b)
       2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤ ε / 2 := hN j hj
   have h_sum : eLpNorm
-        (fun b => tensorChartComponentScalar (I := I) (M := M)
+        (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s (S (φ i)).toCcTensor α Idx Jdx b - u_lim b)
         2 (riemannianVolumeMeasure (I := I) (M := M) g) +
       eLpNorm
-        (fun b => tensorChartComponentScalar (I := I) (M := M)
+        (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s (S (φ j)).toCcTensor α Idx Jdx b - u_lim b)
         2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤ ε / 2 + ε / 2 :=
     add_le_add h_i_le h_j_le
@@ -162,19 +161,19 @@ private lemma tensorL2_diff_sq_le_const_mul_sum_componentDiff_sq
       ∀ (S₁ S₂ : SmoothCcTensor g r s),
         ‖(S₁ - S₂ : SmoothCcTensor g r s)‖ ^ 2 ≤
           C *
-            ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+            ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
               ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
                 ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
                   ((eLpNorm
-                      (fun b => tensorChartComponentScalar (I := I) (M := M)
+                      (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                           g r s S₁ α Idx Jdx b -
-                        tensorChartComponentScalar (I := I) (M := M)
+                        Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                           g r s S₂ α Idx Jdx b) 2
                       (riemannianVolumeMeasure (I := I) (M := M) g)).toReal)
                     ^ 2 := by
   classical
   obtain ⟨C, hC_nn, h_bound⟩ :=
-    tensorL2Norm_sq_le_const_mul_sum_componentL2Norm_sq
+    Spectral.Tensor.Estimates.ComponentL2.tensorL2Norm_sq_le_const_mul_sum_componentL2Norm_sq
       (I := I) (M := M) g r s
   refine ⟨C, hC_nn, ?_⟩
   intro S₁ S₂
@@ -192,28 +191,28 @@ private lemma tensorL2_diff_sq_le_const_mul_sum_componentDiff_sq
 
 private lemma cauchySeq_tensorL2_of_componentBounded
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {S : ℕ → SmoothCcTensorH1 g r s}
+    {S : ℕ → Spectral.Tensor.Variational.SmoothCcTensorH1 g r s}
     {R : ℝ}
     (hu_bdd : ∀ (α : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)) (n : ℕ),
       wkpNormChart (I := I) (M := M) 1 2
-          (tensorChartComponentScalar (I := I) (M := M)
+          (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s (S n).toCcTensor α Idx Jdx) ≤
         ENNReal.ofReal R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
       CauchySeq
         (fun j =>
-          ((S (φ j)).toCcTensor : TensorL2 r s g)) := by
+          ((S (φ j)).toCcTensor : Integration.L2.Hilbert.TensorL2 r s g)) := by
   classical
   obtain ⟨φ, hφ_mono, h_per_triple⟩ :=
-    tensorChartComponent_rellich_extraction_of_uniform_bound (I := I) (M := M) g r s
+    Spectral.Tensor.Rellich.tensorChartComponent_rellich_extraction_of_uniform_bound (I := I) (M := M) g r s
       (S := S) (R := R) hu_bdd
   obtain ⟨C, hC_nn, h_const_bound⟩ :=
     tensorL2_diff_sq_le_const_mul_sum_componentDiff_sq
       (I := I) (M := M) g r s
   refine ⟨φ, hφ_mono, ?_⟩
-  let Sf : Finset M := chartAtlasPOUFinset (I := I) (M := M)
+  let Sf : Finset M := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)
   let MIdxR : Type := Fin r → Fin (Module.finrank ℝ E)
   let MIdxS : Type := Fin s → Fin (Module.finrank ℝ E)
   let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
@@ -226,27 +225,27 @@ private lemma cauchySeq_tensorL2_of_componentBounded
   let componentLp (α : M) (Idx : MIdxR) (Jdx : MIdxS)
       (T : SmoothCcTensor g r s) : MeasureTheory.Lp ℝ 2 μ :=
     MeasureTheory.MemLp.toLp
-      (tensorChartComponentPou (I := I) (M := M) g r s T α Idx Jdx)
-      ((tensorChartComponentPou_contMDiff (I := I) (M := M)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s T α Idx Jdx)
+      ((DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentPou_contMDiff (I := I) (M := M)
           g r s T α Idx Jdx).continuous.memLp_of_hasCompactSupport (μ := μ)
         (HasCompactSupport.of_compactSpace
-          (tensorChartComponentPou (I := I) (M := M) g r s T α Idx Jdx)))
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s T α Idx Jdx)))
   let f : (i : ι) → SmoothCcTensor g r s → MeasureTheory.Lp ℝ 2 μ :=
     fun i T => componentLp i.1 i.2.1 i.2.2 T
   let F : ℕ → SmoothCcTensor g r s := fun j => (S (φ j)).toCcTensor
   have hnorm_i (i : ι) (x y : SmoothCcTensor g r s) :
       ‖f i x - f i y‖ =
         (eLpNorm
-          (fun b => tensorChartComponentPou (I := I) (M := M)
+          (fun b => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
               g r s x i.1 i.2.1 i.2.2 b -
-            tensorChartComponentPou (I := I) (M := M)
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
               g r s y i.1 i.2.1 i.2.2 b)
           2 μ).toReal := by
     have hed : edist (f i x) (f i y) =
         eLpNorm
-          (fun b => tensorChartComponentPou (I := I) (M := M)
+          (fun b => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
               g r s x i.1 i.2.1 i.2.2 b -
-            tensorChartComponentPou (I := I) (M := M)
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
               g r s y i.1 i.2.1 i.2.2 b)
           2 μ := by
       dsimp [f, componentLp]
@@ -260,26 +259,26 @@ private lemma cauchySeq_tensorL2_of_componentBounded
       (∑ i : ι, ‖f i x - f i y‖ ^ 2) =
         ∑ α ∈ Sf, ∑ Idx : MIdxR, ∑ Jdx : MIdxS,
           ((eLpNorm
-            (fun b => tensorChartComponentPou (I := I) (M := M)
+            (fun b => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                 g r s x α Idx Jdx b -
-              tensorChartComponentPou (I := I) (M := M)
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                 g r s y α Idx Jdx b)
             2 μ).toReal) ^ 2 := by
     calc
       (∑ i : ι, ‖f i x - f i y‖ ^ 2) =
           ∑ i : ι,
             ((eLpNorm
-              (fun b => tensorChartComponentPou (I := I) (M := M)
+              (fun b => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                   g r s x i.1 i.2.1 i.2.2 b -
-                tensorChartComponentPou (I := I) (M := M)
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                   g r s y i.1 i.2.1 i.2.2 b)
               2 μ).toReal) ^ 2 := by
         exact Finset.sum_congr rfl fun i _ => by rw [hnorm_i i x y]
       _ = ∑ α ∈ Sf, ∑ Idx : MIdxR, ∑ Jdx : MIdxS,
             ((eLpNorm
-              (fun b => tensorChartComponentPou (I := I) (M := M)
+              (fun b => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                   g r s x α Idx Jdx b -
-                tensorChartComponentPou (I := I) (M := M)
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                   g r s y α Idx Jdx b)
               2 μ).toReal) ^ 2 := by
         dsimp [ι]
@@ -288,23 +287,23 @@ private lemma cauchySeq_tensorL2_of_componentBounded
         exact Finset.sum_attach Sf (fun α : M =>
           ∑ Idx : MIdxR, ∑ Jdx : MIdxS,
             ((eLpNorm
-              (fun b => tensorChartComponentPou (I := I) (M := M)
+              (fun b => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                   g r s x α Idx Jdx b -
-                tensorChartComponentPou (I := I) (M := M)
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                   g r s y α Idx Jdx b)
               2 μ).toReal) ^ 2)
   have hmain : ∀ x y : SmoothCcTensor g r s,
       ‖x - y‖ ^ 2 ≤ C * ∑ i : ι, ‖f i x - f i y‖ ^ 2 := by
     intro x y
     rw [hsum_eq x y]
-    simpa [μ, tensorChartComponentScalar_def] using h_const_bound x y
+    simpa [μ, Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar_def] using h_const_bound x y
   have hper (δ : ℝ) (hδ : 0 < δ) :
       ∀ α ∈ Sf, ∀ (Idx : MIdxR) (Jdx : MIdxS),
         ∃ N : ℕ, ∀ i ≥ N, ∀ j ≥ N,
           eLpNorm
-              (fun b => tensorChartComponentScalar (I := I) (M := M)
+              (fun b => Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s (S (φ i)).toCcTensor α Idx Jdx b -
-                tensorChartComponentScalar (I := I) (M := M)
+                Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s (S (φ j)).toCcTensor α Idx Jdx b)
               2 μ ≤ ENNReal.ofReal δ := by
     intro α hα Idx Jdx
@@ -325,18 +324,18 @@ private lemma cauchySeq_tensorL2_of_componentBounded
     have hed : edist (f i (F m)) (f i (F n)) ≤ ENNReal.ofReal (ε / 2) := by
       dsimp [f, F, componentLp]
       rw [Lp.edist_toLp_toLp]
-      have hsub : tensorChartComponentPou (I := I) (M := M)
+      have hsub : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
             g r s (S (φ m)).toCcTensor i.1 i.2.1 i.2.2 -
-          tensorChartComponentPou (I := I) (M := M)
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
             g r s (S (φ n)).toCcTensor i.1 i.2.1 i.2.2 =
-          fun b => tensorChartComponentPou (I := I) (M := M)
+          fun b => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
               g r s (S (φ m)).toCcTensor i.1 i.2.1 i.2.2 b -
-            tensorChartComponentPou (I := I) (M := M)
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
               g r s (S (φ n)).toCcTensor i.1 i.2.1 i.2.2 b := by
         funext b
         rfl
       rw [hsub]
-      simpa [tensorChartComponentScalar_def] using hN m hm n hn
+      simpa [Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar_def] using hN m hm n hn
     rw [Lp.dist_edist]
     have hreal : (edist (f i (F m)) (f i (F n))).toReal ≤
         (ENNReal.ofReal (ε / 2)).toReal := by
@@ -346,26 +345,26 @@ private lemma cauchySeq_tensorL2_of_componentBounded
   have hcauchy_smooth : CauchySeq F :=
     cauchySeq_of_norm_sub_sq_le_sum (X := SmoothCcTensor g r s) (Y := fun _ => MeasureTheory.Lp ℝ 2 μ)
       (F := F) (f := f) hC_nn hmain hf
-  have hcauchy : CauchySeq (fun j => (F j : TensorL2 r s g)) :=
+  have hcauchy : CauchySeq (fun j => (F j : Integration.L2.Hilbert.TensorL2 r s g)) :=
     hcauchy_smooth.map (UniformSpace.Completion.uniformContinuous_coe (SmoothCcTensor g r s))
   simpa [F] using hcauchy
 
 theorem tensorH1Compl_to_tensorL2_relatively_compact
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {S : ℕ → SmoothCcTensorH1 g r s} {R : ℝ}
+    {S : ℕ → Spectral.Tensor.Variational.SmoothCcTensorH1 g r s} {R : ℝ}
     (hu_bdd : ∀ (α : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)) (n : ℕ),
       wkpNormChart (I := I) (M := M) 1 2
-          (tensorChartComponentScalar (I := I) (M := M)
+          (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s (S n).toCcTensor α Idx Jdx) ≤
         ENNReal.ofReal R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ∃ T_lim : TensorL2 r s g,
+      ∃ T_lim : Integration.L2.Hilbert.TensorL2 r s g,
         Filter.Tendsto
           (fun j =>
-            ‖TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                (smoothToTensorH1Compl (I := I) (M := M) g r s
+            ‖Spectral.Tensor.Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+                (Spectral.Tensor.Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s
                   (S (φ j))) - T_lim‖)
           Filter.atTop (𝓝 0) := by
   classical
@@ -375,39 +374,38 @@ theorem tensorH1Compl_to_tensorL2_relatively_compact
   obtain ⟨T_lim, h_tendsto_T⟩ := cauchySeq_tendsto_of_complete h_cauchy
   refine ⟨φ, hφ_mono, T_lim, ?_⟩
   have h_norm_tendsto : Filter.Tendsto
-      (fun j => ‖((S (φ j)).toCcTensor : TensorL2 r s g) - T_lim‖)
+      (fun j => ‖((S (φ j)).toCcTensor : Integration.L2.Hilbert.TensorL2 r s g) - T_lim‖)
       Filter.atTop (𝓝 0) :=
     tendsto_iff_norm_sub_tendsto_zero.mp h_tendsto_T
   refine Filter.Tendsto.congr (fun j => ?_) h_norm_tendsto
-  rw [TensorH1ComplToTensorL2_smoothToTensorH1Compl_eq_coe
+  rw [Spectral.Tensor.Variational.TensorH1ComplToTensorL2_smoothToTensorH1Compl_eq_coe
     (I := I) (M := M) g r s (S (φ j))]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
 end
 end
 
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace IntrinsicSobolev
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -429,10 +427,10 @@ theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
     tensorChartComponent_wkpNormChart_le (I := I) (M := M) g r s
   have h_iff := isCompactOperator_iff_isCompact_closure_image_closedBall
       (TensorH1ComplToTensorL2 (I := I) (M := M) g r s :
-        TensorH1Compl g r s →ₗ[ℝ] TensorL2 r s g) zero_lt_one
+        TensorH1Compl g r s →ₗ[ℝ] Integration.L2.Hilbert.TensorL2 r s g) zero_lt_one
   refine h_iff.mpr ?_
   rw [isCompact_iff_isSeqCompact]
-  set T : TensorH1Compl g r s →L[ℝ] TensorL2 r s g :=
+  set T : TensorH1Compl g r s →L[ℝ] Integration.L2.Hilbert.TensorL2 r s g :=
     TensorH1ComplToTensorL2 (I := I) (M := M) g r s with hT_def
   intro y hy_in_closure
   have h_choose_z : ∀ n : ℕ, ∃ z ∈ T '' Metric.closedBall (0 : TensorH1Compl g r s) 1,
@@ -447,12 +445,12 @@ theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
       ∃ x ∈ Metric.closedBall (0 : TensorH1Compl g r s) 1, T x = z n :=
     fun n => hz_mem n
   choose x hx_mem hx_eq using h_choose_x
-  have h_choose_S : ∀ n : ℕ, ∃ S : SmoothCcTensorH1 g r s,
+  have h_choose_S : ∀ n : ℕ, ∃ S : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s,
       ‖x n - smoothToTensorH1Compl (I := I) (M := M) g r s S‖ <
         1 / (n + 1 : ℝ) := by
     intro n
     have h_pos : (0 : ℝ) < 1 / (n + 1) := by positivity
-    exact exists_smoothCcTensorH1_norm_sub_lt
+    exact Spectral.Tensor.Spectrum.exists_smoothCcTensorH1_norm_sub_lt
       (I := I) (M := M) g r s (x n) h_pos
   choose S hS_close using h_choose_S
   have h_xn_norm : ∀ n : ℕ, ‖x n‖ ≤ 1 := by
@@ -463,7 +461,7 @@ theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
   have h_S_isometric : ∀ n : ℕ,
       ‖smoothToTensorH1Compl (I := I) (M := M) g r s (S n)‖ = ‖S n‖ := by
     intro n
-    rw [smoothToTensorH1Compl_apply]
+    rw [Spectral.Tensor.Variational.smoothToTensorH1Compl_apply]
     exact UniformSpace.Completion.norm_coe (S n)
   have h_Sn_norm_le_two : ∀ n : ℕ, ‖S n‖ ≤ 2 := by
     intro n
@@ -506,7 +504,7 @@ theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
       (Idx : Fin r → Fin (Module.finrank ℝ E))
       (Jdx : Fin s → Fin (Module.finrank ℝ E)) (n : ℕ),
         wkpNormChart (I := I) (M := M) 1 2
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s (S n).toCcTensor α Idx Jdx) ≤
           ENNReal.ofReal (2 * C) := by
     intro α Idx Jdx n
@@ -582,7 +580,7 @@ theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
             smoothToTensorH1Compl (I := I) (M := M) g r s (S (φ k))‖ := by
         rw [h_zS_dist]
         rw [hT_def]
-        exact norm_TensorH1ComplToTensorL2_apply_le
+        exact Spectral.Tensor.Spectrum.norm_TensorH1ComplToTensorL2_apply_le
           (I := I) (M := M) g r s _
       have h_xS_lt : ‖x (φ k) -
             smoothToTensorH1Compl (I := I) (M := M) g r s (S (φ k))‖ <
@@ -656,9 +654,9 @@ theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
   · exact IsClosed.mem_of_tendsto isClosed_closure h_y_tendsto
       (Filter.Eventually.of_forall (fun k => hy_in_closure (φ k)))
 
-end IntrinsicSobolev
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
 end

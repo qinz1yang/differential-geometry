@@ -18,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 universe u
 
 structure OrientedEventReconstruction {M Q : ClosedOrientedManifold.{u} 3}
@@ -41,7 +41,7 @@ theorem target_slot_bijective (R : OrientedEventReconstruction E) :
   DifferentialGeometry.RicciFlow.Surgery.target_slot_bijective R.data
 
 end OrientedEventReconstruction
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 end
 end OrientedReconstructionSource
 
@@ -53,21 +53,21 @@ open DifferentialGeometry.RicciFlow.Extinction.Families
 open DifferentialGeometry.Analysis.ODE
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Geometry.MinimalSurface.Width
 universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem prefix_stage_zero_eq {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
+private theorem prefix_stage_zero_eq {H K : EventData.ObservedHistory.{u}} (h : H.IsPrefixOf K) :
     K.stage 0 = H.stage 0 := by
   have hh := h.presentation.stage_eq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
+  simpa only [Fin.cast_zero, EventData.ObservedHistory.restrict_stage_zero] using hh
 
 theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_invariants
-    (P : OrientedThreeStage.{u}) [SimplyConnectedSpace P.Carrier] (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [SimplyConnectedSpace P.Carrier] (g : P.Metric)
     (hproduce : ∀ B : ℝ, 0 < B → ∃ (p₀ : CutoffParameters) (v : ℝ) (Inv : RetainedCoreHistory.{u} → Prop),
       0 < v ∧ Inv (RetainedCoreHistory.atZero P g) ∧
       ∀ H : RetainedCoreHistory.{u}, InitialIdentification P g H.toHistory → Inv H →
@@ -82,16 +82,16 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
             (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) →
           (∀ i : Fin H.eventCount,
             ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
                 (H.coreEvent i).outputMetric univ +
                   ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
                 (H.coreEvent i).terminal.metric F) →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
           G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-          ∃ (Q : OrientedThreeStage.{u})
+          ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
             (hinit : E.toMetricCutCapEvent.incoming.flow.metric
@@ -105,9 +105,9 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
               (Fin.last H.eventCount) q) ∧ E.transition.boundaryFrameReversing ∧
             E.toMetricCutCapEvent.poincareStandardDiscarded ∧
             ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F) :
     Nonempty (PoincareControlledExtinction P.toClosedOrientedManifold g) := by
   classical
@@ -131,13 +131,13 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
         (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin H.eventCount,
         ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
             (H.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
             (H.coreEvent i).terminal.metric F}
   have hzero : H₀ ∈ S := by
-    refine ⟨ObservedHistory.IsPrefixOf.refl _, hB.le, rfl, hInv, p₀, rfl, rfl, rfl, rfl, rfl,
+    refine ⟨EventData.ObservedHistory.IsPrefixOf.refl _, hB.le, rfl, hInv, p₀, rfl, rfl, rfl, rfl, rfl,
       ⟨fun i => Fin.elim0 i⟩, fun i => Fin.elim0 i, fun i => Fin.elim0 i,
       fun i => Fin.elim0 i⟩
   have hex : ∀ H ∈ S, ∃ p : CutoffParameters,
@@ -150,10 +150,10 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
         (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin H.eventCount,
         ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
             (H.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
             (H.coreEvent i).terminal.metric F := fun H hH => hH.2.2.2.2
   choose p hfixed hradius horder haccuracy hrecenter hrecords hbfr hctrl hdebit using hex
   have hclosed : ∀ H ∈ S, H.horizon < B →
@@ -161,7 +161,7 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
         (H.time (Fin.last H.eventCount)) s), s ≤ B →
         G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-        ∃ (Q : OrientedThreeStage.{u})
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
           (hinit : E.toMetricCutCapEvent.incoming.flow.metric
@@ -214,7 +214,7 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
     hdebit hclosed p (fun H hH => Classical.choice (hrecords H hH)) hbfr hctrl hc hscalar0 hthr
 
 theorem exists_poincare_controlled_extinction_of_singular_events
-    (P : OrientedThreeStage.{u}) [SimplyConnectedSpace P.Carrier] (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [SimplyConnectedSpace P.Carrier] (g : P.Metric)
     (hproduce : ∀ B : ℝ, 0 < B → ∃ (p₀ : CutoffParameters) (v : ℝ), 0 < v ∧
       ∀ H : RetainedCoreHistory.{u}, InitialIdentification P g H.toHistory →
         ∀ p : CutoffParameters,
@@ -228,16 +228,16 @@ theorem exists_poincare_controlled_extinction_of_singular_events
             (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) →
           (∀ i : Fin H.eventCount,
             ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
                 (H.coreEvent i).outputMetric univ +
                   ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
                 (H.coreEvent i).terminal.metric F) →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
           G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-          ∃ (Q : OrientedThreeStage.{u})
+          ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
             (hinit : E.toMetricCutCapEvent.incoming.flow.metric
@@ -251,9 +251,9 @@ theorem exists_poincare_controlled_extinction_of_singular_events
               (Fin.last H.eventCount) q) ∧ E.transition.boundaryFrameReversing ∧
             E.toMetricCutCapEvent.poincareStandardDiscarded ∧
             ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F) :
     Nonempty (PoincareControlledExtinction P.toClosedOrientedManifold g) := by
   apply exists_poincare_controlled_extinction_of_singular_events_of_horizon_invariants P g

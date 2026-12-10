@@ -5,15 +5,14 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.TameInterpolat
 public section
 
 noncomputable section
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,13 +32,13 @@ theorem operatorFieldApplication_cap_hs_le
           riemannianFiberNormSq (I := I) (M := M) g₀ (2 + 2) 2 x
             (C₂.toSection x) ≤ εC ^ 2) →
         (∀ i : ℕ,
-          ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 i C₂‖ ^ 2 ≤
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ (2 + 2) 2 i C₂‖ ^ 2 ≤
             Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) →
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) →
         ∀ m : ℕ,
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ)
-              (operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C₂
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T₀))‖ ≤
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C₂
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T₀))‖ ≤
             εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 2) T₀‖ +
               Cop m *
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1) T₀‖ := by

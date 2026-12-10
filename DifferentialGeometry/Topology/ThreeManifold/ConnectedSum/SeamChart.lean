@@ -130,9 +130,9 @@ theorem smul_seamDir (x : Seam) :
   smul_unitVec _ (seam_ne_zero x)
 
 theorem seamDir_eq_general (x : Seam) :
-    seamDir x = SeamCollar.seamDir (n := 3) x := by
+    seamDir x = ThreeManifold.ConnectedSum.SeamCollar.seamDir (n := 3) x := by
   apply Subtype.ext
-  rw [coe_seamDir_eq, SeamCollar.coe_seamDir_eq]
+  rw [coe_seamDir_eq, ThreeManifold.ConnectedSum.SeamCollar.coe_seamDir_eq]
 
 theorem continuous_seamDir : Continuous (seamDir : Seam → _) := by
   have hnorm : Continuous fun x : Seam => ‖(x : EuclideanSpace ℝ (Fin 3))‖ :=
@@ -274,20 +274,20 @@ theorem seamMap_of_lt_one (x : Seam) (h : ¬ 1 ≤ ‖(x : EuclideanSpace ℝ (F
 
 theorem seamMap_eq_general :
     (seamMap c d a : Seam → ConnectedSumQuotient c d a) =
-      (SeamCollar.seamMap c d a :
-        SeamCollar.Seam 3 → ConnectedSumQuotient c d a) := by
+      (ThreeManifold.ConnectedSum.SeamCollar.seamMap c d a :
+        ThreeManifold.ConnectedSum.SeamCollar.Seam 3 → ConnectedSumQuotient c d a) := by
   funext x
   by_cases h : 1 ≤ ‖(x : EuclideanSpace ℝ (Fin 3))‖
   · rw [seamMap_of_one_le c d a x h,
-      SeamCollar.seamMap_of_one_le c d a x h,
+      ThreeManifold.ConnectedSum.SeamCollar.seamMap_of_one_le c d a x h,
       seamLeft_eq_of_one_le c d a x h,
-      SeamCollar.seamLeft_eq_of_one_le c d a x h]
+      ThreeManifold.ConnectedSum.SeamCollar.seamLeft_eq_of_one_le c d a x h]
     congr 1
   · have hlt : ‖(x : EuclideanSpace ℝ (Fin 3))‖ < 1 := not_le.mp h
     rw [seamMap_of_lt_one c d a x h,
-      SeamCollar.seamMap_of_lt_one c d a x h,
+      ThreeManifold.ConnectedSum.SeamCollar.seamMap_of_lt_one c d a x h,
       seamRight_eq_of_lt_one c d a x hlt,
-      SeamCollar.seamRight_eq_of_lt_one c d a x hlt]
+      ThreeManifold.ConnectedSum.SeamCollar.seamRight_eq_of_lt_one c d a x hlt]
     congr 1
 
 theorem continuous_seamMap : Continuous (seamMap c d a) := by
@@ -752,7 +752,7 @@ theorem isOpen_reflectMap_image (W : Set Seam) (hW : IsOpen W) :
     rcases hx with ⟨y, hy, rfl⟩
     exact reflectMap_eq_shellReflect_of_ne a (seam_ne_zero y)
   rw [himg]
-  exact SeamCollar.isOpen_shellReflect_image_seam a hW
+  exact ThreeManifold.ConnectedSum.SeamCollar.isOpen_shellReflect_image_seam a hW
 
 theorem isOpen_innerSeamImage (W : Set Seam) (hW : IsOpen W) :
     IsOpen (innerSeamImage d a W) := by

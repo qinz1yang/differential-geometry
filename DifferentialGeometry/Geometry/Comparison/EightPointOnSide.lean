@@ -9,9 +9,8 @@ public section
 set_option autoImplicit false
 
 open Set Metric Real Topology
-open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 variable (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
@@ -95,7 +94,7 @@ theorem radial_point_on_side_of_intrinsic_8_buffer
         (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2 hangle
     _ = dist (σ t) z := modelSideNegCurvature_comparisonAngle hκ.le htpos hB hlo hhi
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -103,7 +102,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparisonAngleNegCurvature_le_of_radial_isometries_in_eight_buffer
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -145,6 +144,6 @@ theorem comparisonAngleNegCurvature_le_of_radial_isometries_in_eight_buffer
   exact comparisonAngleNegCurvature_le_of_radial_isometries_intrinsic_8_buffer
     hcurves p hκ hr hlocal' γ' β' hγ' hβ' hγ0 hβ0 hs ht
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end

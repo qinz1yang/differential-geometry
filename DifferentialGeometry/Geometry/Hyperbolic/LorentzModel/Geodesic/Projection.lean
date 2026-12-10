@@ -9,11 +9,10 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 
-namespace DifferentialGeometry.GeodesicProjection
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.GromovBoundary
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
 variable {n : ℕ}
 
@@ -368,4 +367,4 @@ theorem gromovProduct_ge_of_forall_dist_ge (o x y : HUpper n) (hd : x ≠ y) {M 
   obtain ⟨t, ht0, htT, ht⟩ := exists_dist_geodFromTo_le_gromovProduct_add o x y hd
   linarith [h t ht0 htT, ht]
 
-end DifferentialGeometry.GeodesicProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

@@ -18,7 +18,7 @@ open scoped Topology NNReal Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 section Chart
 
@@ -158,7 +158,7 @@ theorem exists_short_geodesics_in_charts
           b i z (γ t) (γ' t) (γ' t) ≤ (L * ‖y' - extChartAt I z x‖) ^ 2 := by
     intro z hz
     obtain ⟨K, s, hs, hKs⟩ :=
-      DifferentialGeometry.Geometry.Riemannian.exists_lipschitzOnWith_extChartAt (I := I) z
+      DifferentialGeometry.Geometry.Metric.exists_lipschitzOnWith_extChartAt (I := I) z
     have hnhds : s ∩ (W ∩ (extChartAt I z).source) ∈ 𝓝 z :=
       inter_mem hs (inter_mem (hW.mem_nhds (hCW hz)) (extChartAt_source_mem_nhds z))
     obtain ⟨ε₀, hε₀, hball⟩ := Metric.mem_nhds_iff.mp hnhds
@@ -257,7 +257,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-open DifferentialGeometry.Geometry.MetricSmoothing in
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing in
 theorem exists_short_geodesics_of_contMDiffRiemannianMetric {n : ℕ∞ω}
     (G : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hG : letI : RiemannianBundle (fun x : N => TangentSpace I x) := ⟨G.toRiemannianMetric⟩
@@ -281,9 +281,9 @@ theorem exists_short_geodesics_of_contMDiffRiemannianMetric {n : ℕ∞ω}
     ⟨⟨G.inner, G.contMDiff.continuous, by intro x v w; rfl⟩⟩
   have := hG
   exact exists_short_geodesics_in_charts b (chartCoeff G) hW hb
-    (fun z => (contDiffOn_chartCoeff G hn z).mono inter_subset_left)
+    (fun z => (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.contDiffOn_chartCoeff G hn z).mono inter_subset_left)
     (fun z u hu => ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
-      chartCoeff_pos G z hu.1 hv)
+      DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_pos G z hu.1 hv)
     hconv hC hCW
 
 end FiniteOrder
@@ -292,7 +292,7 @@ end DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 section Chart
 
@@ -348,7 +348,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
 private noncomputable local instance shortGeodManifoldDual : ContinuousDualEquiv F :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-open DifferentialGeometry.Geometry.MetricSmoothing in
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing in
 theorem exists_short_geodesics_vectorSpace {W : Set F} (hW : IsOpen W) {C : Set F}
     (hC : IsCompact C) (hCW : C ⊆ W) :
     ∃ τ L : ℝ, 0 < τ ∧ 0 < L ∧ ∀ᶠ (_ : ℕ) in atTop, ∀ x ∈ C, ∀ y : F, dist x y < τ →
@@ -361,7 +361,7 @@ theorem exists_short_geodesics_vectorSpace {W : Set F} (hW : IsOpen W) {C : Set 
     (riemannianMetricVectorSpace F) hn inferInstance
     (fun _ z => chartCoeff (riemannianMetricVectorSpace F) z) hW
     (fun z => Eventually.of_forall fun _ =>
-      (contDiffOn_chartCoeff (riemannianMetricVectorSpace F) hn z).mono inter_subset_left)
+      (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.contDiffOn_chartCoeff (riemannianMetricVectorSpace F) hn z).mono inter_subset_left)
     (fun z K _ _ => MapCPConvergenceOn.const_seq _) hC hCW
   refine ⟨τ, L, hτ, hL, ?_⟩
   filter_upwards [hev] with i hi x hx y hxy

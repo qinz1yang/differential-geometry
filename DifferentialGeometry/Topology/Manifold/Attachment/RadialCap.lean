@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.Attachment.RadialCap
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 

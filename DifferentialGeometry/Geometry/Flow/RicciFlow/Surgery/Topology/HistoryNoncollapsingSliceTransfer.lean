@@ -14,41 +14,41 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
 
 private local instance {M : Type u} [TopologicalSpace M] (U : Opens M) : MeasurableSpace U :=
   borel U
 
 private local instance {M : Type u} [TopologicalSpace M] (U : Opens M) : BorelSpace U := ⟨rfl⟩
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
 namespace ObservedHistory
 
-theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_isParabolicallyRmControlledBall_earlier_volume_le
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ)
     (hball : H.isParabolicallyRmControlledBall t p r) (t' : Icc (0 : ℝ) H.horizon)
     (ht't : (t' : ℝ) < t) (htt' : (t : ℝ) - r ^ 2 / 9 < t') :
     ∃ p' : (H.stageAt t').Carrier, H.isParabolicallyRmControlledBall t' p' (r / 8) ∧
-      riemannianVolumeMeasure ThreeModel (H.stageAt t').Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t').Carrier
           (H.stageMetric (H.activeStage t') t')
           (riemannianBallOf (H.stageMetric (H.activeStage t') t') p' (r / 8)) ≤
         ENNReal.ofReal (Real.exp 3) *
-          riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
             (H.stageMetric (H.activeStage t) t)
             (riemannianBallOf (H.stageMetric (H.activeStage t) t) p r) := by
   have hr : 0 < r := hball.1
@@ -64,16 +64,16 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
   set G := H.stageMetric j'.val t' with hG
   have hS' : S.metric t' = localPullMetric G (f j') (hf j') :=
     hmetric j' t' ⟨hat', ht't'⟩ (H.activeStage_mem t')
-  have hn3 : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hn : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by rw [hn3]; norm_num
+  have hn3 : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hn : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by rw [hn3]; norm_num
   have hcurvU : ∀ y : U, ∀ u ∈ Icc (t' : ℝ) t,
-      r ^ 4 * Perelman.FlowMetricBall.rmNormSq S u y ≤ 1 := fun y u hu =>
+      r ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S u y ≤ 1 := fun y u hu =>
     hRm u ⟨hat'r.trans hu.1, hu.2⟩ y
-  have hslab : Icc (t' : ℝ) t ⊆ (RealTimeInterval.closed a.val t.val hat).carrier :=
+  have hslab : Icc (t' : ℝ) t ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat).carrier :=
     fun u hu => ⟨hat'r.trans hu.1, hu.2⟩
-  have hreg : Ioo (t' : ℝ) t ⊆ (RealTimeInterval.closed a.val t.val hat).regular :=
+  have hreg : Ioo (t' : ℝ) t ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat).regular :=
     fun u hu => ⟨lt_of_le_of_lt hat'r hu.1, hu.2⟩
-  have hexp : Real.exp (2 * ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / r ^ 2 *
+  have hexp : Real.exp (2 * ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 / r ^ 2 *
       |(t : ℝ) - t'|)) ≤ Real.exp 2 := by
     apply Real.exp_le_exp.mpr
     rw [hn, abs_of_pos (sub_pos.mpr ht't)]
@@ -81,20 +81,20 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
       rw [div_mul_eq_mul_div, div_le_one hr2]
       linarith
     linarith
-  have hexp' : Real.exp (2 * ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / r ^ 2 *
+  have hexp' : Real.exp (2 * ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 / r ^ 2 *
       |(t' : ℝ) - t|)) ≤ Real.exp 2 := by
     rw [abs_sub_comm]
     exact hexp
-  have hup : ∀ y : U, ∀ v : TangentSpace ThreeModel y,
+  have hup : ∀ y : U, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       (S.metric t).inner y v v ≤ Real.exp 2 * (S.metric t').inner y v v := by
     intro y v
-    refine (Perelman.inner_le_exp_mul_inner_of_rmNormSq_le hS hr hslab hreg (hcurvU y)
+    refine (Noncollapsing.inner_le_exp_mul_inner_of_rmNormSq_le hS hr hslab hreg (hcurvU y)
       (right_mem_Icc.mpr ht't') (left_mem_Icc.mpr ht't') v).trans ?_
     exact mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg (S.metric t') y v)
-  have hdown : ∀ y : U, ∀ v : TangentSpace ThreeModel y,
+  have hdown : ∀ y : U, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       (S.metric t').inner y v v ≤ Real.exp 2 * (S.metric t).inner y v v := by
     intro y v
-    refine (Perelman.inner_le_exp_mul_inner_of_rmNormSq_le hS hr hslab hreg (hcurvU y)
+    refine (Noncollapsing.inner_le_exp_mul_inner_of_rmNormSq_le hS hr hslab hreg (hcurvU y)
       (left_mem_Icc.mpr ht't') (right_mem_Icc.mpr ht't') v).trans ?_
     exact mul_le_mul_of_nonneg_right hexp' (metric_inner_self_nonneg (S.metric t) y v)
   have he3 : Real.exp 1 < 3 := Real.exp_one_lt_d9.trans (by norm_num)
@@ -165,14 +165,14 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     have hb := hslabA vT hbT hTv
     rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
       (hf'.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
-    have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
+    have hx := EventData.MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
       (p := ⟨A.point i.castSucc hf' (i.castSucc_lt_succ.le.trans hl),
         (A.crossing i hf' hl).mem_terminalRegularRegion (H.event i)⟩) (A.crossing i hf' hl)
     change (r / 8) ^ 4 * normSq0S (H.event i).terminal.metric _ 4 (metricRm04At _ _) ≤ 1
     rw [hx, H.event_output i, ← H.stageMetric_initial]
     exact hb
   · have hmeas : MeasurableSet (riemannianBallOf (S.metric t') pU (r / 8)) :=
-      (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ pU)
+      (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ pU)
         continuous_const).measurableSet
     have hveq := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
       (localPullMetric G (f j') (hf j')) G (f j') (hf j') (hinj j')
@@ -195,14 +195,14 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
       rintro _ ⟨y, -, rfl⟩
       rw [← hU]
       exact y.2
-    calc riemannianVolumeMeasure ThreeModel (H.stageAt t').Carrier
+    calc riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t').Carrier
           (H.stageMetric (H.activeStage t') t')
           (riemannianBallOf (H.stageMetric (H.activeStage t') t') (f j' pU) (r / 8))
-        = riemannianVolumeMeasure ThreeModel U (S.metric t')
+        = riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (S.metric t')
             (riemannianBallOf (S.metric t') pU (r / 8)) := by
           rw [hS']
           exact hveq.symm
-      _ ≤ ENNReal.ofReal (Real.exp 3) * riemannianVolumeMeasure ThreeModel U (S.metric t)
+      _ ≤ ENNReal.ofReal (Real.exp 3) * riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (S.metric t)
             (riemannianBallOf (S.metric t') pU (r / 8)) := hcmp
       _ ≤ _ := by
           rw [hval]
@@ -218,7 +218,7 @@ def NoncollapsedAtRegularTimesBefore (H : RetainedCoreHistory.{u})
     (t : ℝ) < t₀ → (∀ i : Fin (H.eventCount + 1), H.time i ≠ t) → r ≤ ρ →
     H.toHistory.isParabolicallyRmControlledBall t p r →
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
         (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
         (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r)
 

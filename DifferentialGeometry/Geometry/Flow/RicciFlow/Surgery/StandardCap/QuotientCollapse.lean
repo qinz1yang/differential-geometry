@@ -65,7 +65,7 @@ open DifferentialGeometry.Geometry.Neck.StandardCap
 open Set Function Bundle Manifold TopologicalSpace Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
@@ -151,8 +151,8 @@ theorem positiveSideCollapseMap_local_intrinsic_bound (d : normalizedDatum g x�
   simpa only [positiveSideCollapseMap, Function.comp_apply, ENNReal.coe_mul,
     ENNReal.ofReal, mul_assoc] using hb
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem locallyLipschitz_positiveSideCollapseMap (d : normalizedDatum g x₀ δ k) {A : ℝ}
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
     (let s := g.restrictOpen d.controlledImage
@@ -174,8 +174,8 @@ theorem locallyLipschitz_positiveSideCollapseMap (d : normalizedDatum g x₀ δ 
     (d.positiveSideCollapseMetric hA hAB) (d.positiveSideCollapseMap hA hAB)).mpr
       (d.positiveSideCollapseMap_local_intrinsic_bound hA hAB)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k) {A : ℝ}
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (γ : ℝ → d.controlledImage)
     (a b : ℝ) (hγ : ContinuousOn γ (Icc a b)) :
@@ -264,12 +264,12 @@ attribute [local instance] InsertionQuotient.quotientChartedSpace InsertionQuoti
 theorem positiveSideInsertionMetric_eq_pullback_collapseMetric (d : normalizedDatum g x₀ δ k)
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
     letI := radialCapAttachmentChartedSpace transitionEnd_pos (inv_pos.mpr d.precision_pos)
-    d.positiveSideInsertionMetric hA hAB = Diffeomorph.pullbackMetricCross
+    d.positiveSideInsertionMetric hA hAB = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (d.positiveSideCollapseMetric hA hAB)
       (radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos)) := by
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
-  erw [Diffeomorph.pullbackMetricCross_inner]
+  erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   simp only [positiveSideInsertionMetric, positiveSideCollapseMetric,
     scaleMetric_inner, insertedQuotientMetric_inner]
   rfl
@@ -388,8 +388,8 @@ theorem positiveSideQuotientCollapseMap_local_intrinsic_bound (d : normalizedDat
   rw [positiveSideQuotientCollapseMap_edist]
   exact hL x hx y hy
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isometry_positiveSideInsertion_realization (d : normalizedDatum g x₀ δ k)
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
     (let hB := inv_pos.mpr d.precision_pos
@@ -410,8 +410,8 @@ theorem isometry_positiveSideInsertion_realization (d : normalizedDatum g x₀ �
   intro p q
   exact (d.positiveSideInsertionMetric_edist hA hAB p q).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem locallyLipschitz_positiveSideQuotientCollapseMap (d : normalizedDatum g x₀ δ k)
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
     (let hB := inv_pos.mpr d.precision_pos
@@ -431,8 +431,8 @@ theorem locallyLipschitz_positiveSideQuotientCollapseMap (d : normalizedDatum g 
     (d.positiveSideInsertionMetric hA hAB) (d.positiveSideQuotientCollapseMap hA hAB)).mpr
       (d.positiveSideQuotientCollapseMap_local_intrinsic_bound hA hAB)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem positiveSideQuotientCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k)
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (γ : ℝ → d.controlledImage)
     (a b : ℝ) (hγ : ContinuousOn γ (Icc a b)) :
@@ -486,16 +486,14 @@ end DifferentialGeometry.Geometry.Neck.normalizedDatum
 end
 
 section
-open DifferentialGeometry.CheegerGromovCompactness
 open Set Function Bundle Manifold TopologicalSpace MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Measure DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.StandardCap
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 private local instance : MeasurableSpace InsertionQuotient.E3 := borel InsertionQuotient.E3
 private local instance : BorelSpace InsertionQuotient.E3 := ⟨rfl⟩
@@ -589,7 +587,7 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_volume_bound (A :
           riemannianVolumeMeasure (𝓡 3) (InsertionQuotient hB) (d.positiveSideInsertionMetric hA hAB)
             (range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB))) ≤
             ENNReal.ofReal (Real.sqrt ((metricScalarAt g x₀)⁻¹)) ^ 3 *
-              (2 * riemannianVolumeMeasure (𝓡 3) InsertionQuotient.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
+              (2 * riemannianVolumeMeasure (𝓡 3) InsertionQuotient.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨ε, hε, hvolume⟩ := exists_insertedMetric_scaled_cap_volume_bound A hA
   obtain ⟨δ₀, hδ₀, hhalf, hprecision⟩ := precision_for_input_error A hA ε hε
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -630,7 +628,7 @@ theorem exists_wholeCap_metric_domination (A : ℝ) (hA : 0 < A) :
           (scaleMetric (metricScalarAt g x₀) d.scalar_pos
             (d.oriented.positiveSideInsertionMetric hA hAB)).inner (j x)
             (mfderiv (𝓡∂ 3) (𝓡 3) j x v) (mfderiv (𝓡∂ 3) (𝓡 3) j x v) ≤
-          2 * StandardCap.metric.inner x.val
+          2 * DifferentialGeometry.Geometry.Neck.metric.inner x.val
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : InsertionQuotient.Cap → InsertionQuotient.E3) x v)
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : InsertionQuotient.Cap → InsertionQuotient.E3) x v) := by
   obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt
@@ -651,12 +649,12 @@ theorem exists_wholeCap_metric_domination (A : ℝ) (hA : 0 < A) :
     change ‖x.val‖ ≤ transitionEnd + 0
     simpa only [add_zero] using x.property
   have hu := (inner_bounds_of_metricDerivENormSupOn_lt
-    (StandardCap.metric.restrictOpen (insertionBall δ⁻¹))
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (insertionBall δ⁻¹))
     (insertedMetric hA hAB d.oriented.controlledMetric_cylinder_lower.1 d.oriented.controlledMetric)
     hn hq u).2
-  have hnonneg := metric_inner_self_nonneg (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) q u
+  have hnonneg := metric_inner_self_nonneg (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (insertionBall δ⁻¹)) q u
   change (insertedMetric hA hAB d.oriented.controlledMetric_cylinder_lower.1 d.oriented.controlledMetric).inner q u u ≤
-    2 * (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
+    2 * (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
   linarith
 
 private theorem ofReal_sqrt_inv_pow_three_eq_ofReal_rpow_neg_three_halves (Q : ℝ) (hQ : 0 < Q) :
@@ -688,12 +686,12 @@ theorem exists_wholeCap_metric_and_volume_bounds (A : ℝ) (hA : 0 < A) :
         (∀ (x : InsertionQuotient.Cap) (v : TangentSpace (𝓡∂ 3) x),
           (scaleMetric (metricScalarAt g x₀) d.scalar_pos out).inner (j x)
             (mfderiv (𝓡∂ 3) (𝓡 3) j x v) (mfderiv (𝓡∂ 3) (𝓡 3) j x v) ≤
-          2 * StandardCap.metric.inner x.val
+          2 * DifferentialGeometry.Geometry.Neck.metric.inner x.val
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : InsertionQuotient.Cap → InsertionQuotient.E3) x v)
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : InsertionQuotient.Cap → InsertionQuotient.E3) x v)) ∧
         riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos)) out (range j) ≤
           ENNReal.ofReal ((2 : ℝ) ^ (3 / 2 : ℝ) * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) InsertionQuotient.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) InsertionQuotient.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd} := by
   obtain ⟨δd, hδd, hdhalf, hd⟩ := exists_wholeCap_metric_domination A hA
   obtain ⟨δv, hδv, _, hv⟩ := exists_normalizedDatum_positiveSideInsertionMetric_cap_volume_bound A hA
   refine ⟨min δd δv, lt_min hδd hδv, (min_le_left _ _).trans_lt hdhalf, ?_⟩
@@ -715,5 +713,5 @@ theorem exists_wholeCap_metric_and_volume_bounds (A : ℝ) (hA : 0 < A) :
       _ = _ := mul_comm _ _
   exact (hvol.trans_eq (mul_assoc _ _ _).symm).trans (mul_le_mul' hcoeff le_rfl)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end

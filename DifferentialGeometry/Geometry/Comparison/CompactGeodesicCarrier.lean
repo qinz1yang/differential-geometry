@@ -12,8 +12,8 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Bundle ContDiff ENNReal Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Exponential
 
 namespace DifferentialGeometry.Geometry
 
@@ -27,8 +27,8 @@ variable {E H M : Type*}
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-    Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+    TensorField.tangentSpaceNormedSpace in
 theorem no_compact_geodesic_carrier
     [ConnectedSpace M] [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -117,8 +117,8 @@ theorem no_compact_positive_dimensional_geodesic_preserving_isometric_immersion
   exact exists_unit_speed_geodesic_germ_in_range
     gN gM iota hisom hgeodesic hdimN y
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-    Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+    TensorField.tangentSpaceNormedSpace in
 theorem no_compact_positive_dimensional_vanishingSecondFundamentalFormAlongCurves_isometric_immersion
     [Nonempty N] [CompactSpace N] [T2Space N]
     [ConnectedSpace M] [NoncompactSpace M]

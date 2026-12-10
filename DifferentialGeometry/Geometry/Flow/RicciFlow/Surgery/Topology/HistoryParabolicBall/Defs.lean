@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -18,7 +18,7 @@ universe u
 
 namespace BackwardPointTrace
 
-variable {H : ObservedHistory.{u}}
+variable {H : EventData.ObservedHistory.{u}}
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
 
@@ -40,9 +40,9 @@ end BackwardPointTrace
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-@[expose] def isParabolicallyRmControlledBall (t : Icc (0 : ℝ) H.horizon)
+@[expose] def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.isParabolicallyRmControlledBall (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) (r : ℝ) : Prop :=
   0 < r ∧ ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t),
     (a : ℝ) = (t : ℝ) - r ^ 2 ∧

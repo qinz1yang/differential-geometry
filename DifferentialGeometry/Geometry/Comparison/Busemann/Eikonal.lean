@@ -17,11 +17,11 @@ noncomputable section
 open Bundle Filter Manifold Set Topology
 open scoped ENNReal Manifold
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Busemann
 
-open Exponential Geodesic
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -31,21 +31,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_asymptotic_ray
     [ConnectedSpace M]
     [RiemannianBundle (fun z : M => TangentSpace I z)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun z : M => TangentSpace I z)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {p : M} {gamma : Real → M}
-    (hgamma : IsMinimizingRay (I := I) g p gamma) (x : M) :
+    (hgamma : Geodesic.Minimizing.IsMinimizingRay (I := I) g p gamma) (x : M) :
     ∃ u : TangentSpace I x, g.inner x u u = 1 ∧
       let sigma : Real → M := fun t ↦
         expMapIntrinsic (I := I) g hEnorm x (t • u)
-      IsMinimizingRay (I := I) g x sigma ∧
+      Geodesic.Minimizing.IsMinimizingRay (I := I) g x sigma ∧
         ∀ (t : Real), 0 ≤ t → ∀ y : M,
           busemann (I := I) gamma y ≤
             (riemannianEDist I (sigma t) y).toReal - t +
@@ -61,9 +61,9 @@ theorem exists_asymptotic_ray
     (riemannianEDist I x (gamma (pole n : Real))).toReal
   have hfin (n : Nat) :
       riemannianEDist I x (gamma (pole n : Real)) ≠ (⊤ : ENNReal) :=
-    riemannianEDist_ne_top (I := I) x (gamma (pole n : Real))
+    Exponential.riemannianEDist_ne_top (I := I) x (gamma (pole n : Real))
   choose v hv_exp hv_len using fun n : Nat ↦
-    minExp_of_ne_top (I := I) g hEnorm x (gamma (pole n : Real)) (hfin n)
+    Exponential.minExp_of_ne_top (I := I) g hEnorm x (gamma (pole n : Real)) (hfin n)
   have hL_pos (n : Nat) : 0 < L n := by
     have hsym :
         (riemannianEDist I (gamma (pole n : Real)) x).toReal = L n := by
@@ -88,7 +88,7 @@ theorem exists_asymptotic_ray
     change L n • ((L n)⁻¹ • v n) = v n
     rw [smul_smul, mul_inv_cancel₀ (hL_pos n).ne', one_smul]
   obtain ⟨uInf, huInf, phi, hphi, hu_tendsto⟩ :=
-    (gUnitSphere_isCompact (I := I) g x).tendsto_subseq
+    (Exponential.gUnitSphere_isCompact (I := I) g x).tendsto_subseq
       (x := u) (fun n ↦ hu n)
   change g.inner x uInf uInf = 1 at huInf
   let sigma : Real → M := fun t ↦
@@ -118,11 +118,11 @@ theorem exists_asymptotic_ray
       Manifold.riemannianEDist_triangle
     have hreal := ENNReal.toReal_mono
       (ENNReal.add_ne_top.mpr
-        ⟨riemannianEDist_ne_top (I := I) a b,
-          riemannianEDist_ne_top (I := I) b c⟩) htri
+        ⟨Exponential.riemannianEDist_ne_top (I := I) a b,
+          Exponential.riemannianEDist_ne_top (I := I) b c⟩) htri
     rw [ENNReal.toReal_add
-      (riemannianEDist_ne_top (I := I) a b)
-      (riemannianEDist_ne_top (I := I) b c)] at hreal
+      (Exponential.riemannianEDist_ne_top (I := I) a b)
+      (Exponential.riemannianEDist_ne_top (I := I) b c)] at hreal
     exact hreal
   have hsupport : ∀ (t : Real), 0 ≤ t → ∀ y : M,
       busemann (I := I) gamma y ≤
@@ -179,7 +179,7 @@ theorem exists_asymptotic_ray
           _ = expMapIntrinsic (I := I) g hEnorm x
                 (t • u (phi n)) := by rw [hsmul, expMapIntrinsic_def]
       have htail :=
-        Variation.minSegment_tail_edist (I := I) g hEnorm (v (phi n))
+        Variation.NoConjugatePoints.minSegment_tail_edist (I := I) g hEnorm (v (phi n))
           (hv_exp (phi n)) (hv_len (phi n)) rfl (hfin (phi n)) hs
       rw [hpoint] at htail
       have htail_arg :
@@ -213,7 +213,7 @@ theorem exists_asymptotic_ray
         (fun n : Nat ↦ riemannianEDist I
           (expMapIntrinsic (I := I) g hEnorm x (t • u (phi n))) y)
         atTop (nhds (riemannianEDist I (sigma t) y)) :=
-      ((continuous_riemannianEDist_to (I := I) y).tendsto (sigma t)).comp
+      ((Exponential.continuous_riemannianEDist_to (I := I) y).tendsto (sigma t)).comp
         (hsigma_tendsto t)
     have hdist_tendsto : Tendsto
         (fun n : Nat ↦
@@ -221,7 +221,7 @@ theorem exists_asymptotic_ray
             (expMapIntrinsic (I := I) g hEnorm x (t • u (phi n))) y).toReal)
         atTop (nhds ((riemannianEDist I (sigma t) y).toReal)) :=
       (ENNReal.continuousAt_toReal
-        (riemannianEDist_ne_top (I := I) (sigma t) y)).tendsto.comp hed_tendsto
+        (Exponential.riemannianEDist_ne_top (I := I) (sigma t) y)).tendsto.comp hed_tendsto
     have hxlim : Tendsto
         (fun n : Nat ↦ busemannApprox (I := I) gamma (pole (phi n)) x)
         atTop (nhds (busemann (I := I) gamma x)) :=
@@ -234,7 +234,7 @@ theorem exists_asymptotic_ray
       riemannianEDist I x (sigma t) = ENNReal.ofReal t := by
     intro t ht
     have hupper : riemannianEDist I x (sigma t) ≤ ENNReal.ofReal t := by
-      have h := intrinsicGeodesic_riemannianEDist_le
+      have h := Exponential.intrinsicGeodesic_riemannianEDist_le
         (I := I) g hEnorm x uInf (s := 0) (t := t) ht
       rw [intrinsicGeodesic_zero (I := I) g hEnorm x uInf,
         huInf, Real.sqrt_one, one_mul, sub_zero] at h
@@ -252,7 +252,7 @@ theorem exists_asymptotic_ray
       linarith
     have hlower : ENNReal.ofReal t ≤ riemannianEDist I x (sigma t) :=
       (ENNReal.ofReal_le_iff_le_toReal
-        (riemannianEDist_ne_top (I := I) x (sigma t))).2 hlower_real
+        (Exponential.riemannianEDist_ne_top (I := I) x (sigma t))).2 hlower_real
     exact le_antisymm hupper hlower
   have hbuse_sigma : ∀ ⦃t : Real⦄, 0 ≤ t →
       busemann (I := I) gamma (sigma t) =
@@ -267,7 +267,7 @@ theorem exists_asymptotic_ray
     linarith
   have hsigma_start : sigma 0 = x := by
     simp only [sigma, zero_smul]
-    exact expMapIntrinsic_zero (I := I) g hEnorm x
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm x
   have hsigma_geo : IsGeodesicOn (I := I) g sigma (Ici 0) := by
     have hsigma : sigma = intrinsicGeodesic (I := I) g hEnorm x uInf := by
       funext t
@@ -281,7 +281,7 @@ theorem exists_asymptotic_ray
     intro s t hs hst
     have hupper : riemannianEDist I (sigma s) (sigma t) ≤
         ENNReal.ofReal (t - s) := by
-      have h := intrinsicGeodesic_riemannianEDist_le
+      have h := Exponential.intrinsicGeodesic_riemannianEDist_le
         (I := I) g hEnorm x uInf (s := s) (t := t) hst
       rw [huInf, Real.sqrt_one, one_mul] at h
       simpa only [sigma, expMapIntrinsic_def,
@@ -294,14 +294,14 @@ theorem exists_asymptotic_ray
     have hlower : ENNReal.ofReal (t - s) ≤
         riemannianEDist I (sigma s) (sigma t) :=
       (ENNReal.ofReal_le_iff_le_toReal
-        (riemannianEDist_ne_top (I := I) (sigma s) (sigma t))).2 hlower_real
+        (Exponential.riemannianEDist_ne_top (I := I) (sigma s) (sigma t))).2 hlower_real
     exact le_antisymm hupper hlower
   refine ⟨uInf, huInf, ?_⟩
   exact ⟨⟨hsigma_start, hsigma_geo, hsigma_pair⟩, hsupport⟩
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Busemann
 end
 end
 
@@ -312,12 +312,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ENNReal Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Busemann
+
+
 
 open DifferentialGeometry.Geometry.Operator
-open Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -327,17 +327,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normGradSqFun_busemann_eq_one
     [ConnectedSpace M]
     [RiemannianBundle (fun z : M => TangentSpace I z)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun z : M => TangentSpace I z)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {p : M} {gamma : Real → M}
-    (hgamma : IsMinimizingRay (I := I) g p gamma) (x : M)
+    (hgamma : Geodesic.Minimizing.IsMinimizingRay (I := I) g p gamma) (x : M)
     (hB : MDifferentiableAt I 𝓘(Real, Real)
       (busemann (I := I) gamma) x) :
     normGradSqFun (I := I) g (busemann (I := I) gamma) x = 1 := by
@@ -357,7 +357,7 @@ theorem normGradSqFun_busemann_eq_one
     exists_asymptotic_ray (I := I) g hEnorm hgamma x
   let sigma : Real → M := fun t ↦
     expMapIntrinsic (I := I) g hEnorm x (t • u)
-  change IsMinimizingRay (I := I) g x sigma ∧
+  change Geodesic.Minimizing.IsMinimizingRay (I := I) g x sigma ∧
     (∀ (t : Real), 0 ≤ t → ∀ y : M,
       b y ≤ (riemannianEDist I (sigma t) y).toReal - t + b x) at hdata
   rcases hdata with ⟨hsigma, hsupport⟩
@@ -459,15 +459,15 @@ theorem normGradSqFun_busemann_eq_one
     DifferentialGeometry.Geometry.Operator.norm_grad_eq_one_of_lipschitz_with_one_of_directional_derivative
       (I := I) g hB (fun y z => by simpa only [one_mul] using hb_lip y z) hu hdu
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mfderiv_busemann_ne_zero
     [ConnectedSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {p : M} {γ : ℝ → M} (hγ : IsMinimizingRay (I := I) g p γ) (x : M)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {p : M} {γ : ℝ → M} (hγ : Geodesic.Minimizing.IsMinimizingRay (I := I) g p γ) (x : M)
     (hb : MDifferentiableAt I 𝓘(ℝ, ℝ) (busemann (I := I) γ) x) :
     mfderiv I 𝓘(ℝ, ℝ) (busemann (I := I) γ) x ≠ 0 := by
   let _ : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -478,6 +478,6 @@ theorem mfderiv_busemann_ne_zero
   simp only [normGradSqFun, hgrad, map_zero] at hunit
   exact zero_ne_one hunit
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Busemann

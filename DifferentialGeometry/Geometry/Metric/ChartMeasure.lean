@@ -29,7 +29,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set DifferentialGeometry
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff ENNReal InnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -38,8 +38,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local instance instMeasurableSpaceChartMeasure : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -70,7 +70,7 @@ theorem map_metricChartEuclideanEquiv_density_haar
   let c := b.map A.toLinearEquiv
   let e := (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis
   let B := (innerSL ℝ (E := EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toBilinForm
-  have hc : LinearMap.BilinForm.toMatrix c B = chartGramMatrix g p p := by
+  have hc : LinearMap.BilinForm.toMatrix c B = Coordinates.chartGramMatrix g p p := by
     ext i j
     rw [LinearMap.BilinForm.toMatrix_apply]
     simp only [c, Module.Basis.map_apply, B, ContinuousLinearMap.toBilinForm_apply]
@@ -94,7 +94,7 @@ theorem map_metricChartEuclideanEquiv_density_haar
 theorem volume_inverseChart_compact_image [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {S : Set E}
     (hS : IsCompact S) (hSt : S ⊆ (extChartAt I p).target) :
-    riemannianVolumeMeasure (I := I) (M := M) g ((extChartAt I p).symm '' S) =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g ((extChartAt I p).symm '' S) =
       ∫⁻ y in S, ENNReal.ofReal (chartDensity g p ((extChartAt I p).symm y))
         ∂modelHaar (E := E) := by
   classical
@@ -107,18 +107,18 @@ theorem volume_inverseChart_compact_image [T2Space M] [CompactSpace M]
     exact hh
   have hA : MeasurableSet A :=
     (hS.image_of_continuousOn ((continuousOn_extChartAt_symm p).mono hSt)).measurableSet
-  have hvol : riemannianVolumeMeasure (I := I) (M := M) g A = chartLocalMeasure g p A := by
+  have hvol : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A = chartLocalMeasure g p A := by
     have h := congrArg (fun μ : Measure M => μ A)
-      (DifferentialGeometry.Analysis.Sobolev.Chart.volume_restrict_eq g p)
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.volume_restrict_eq g p)
     simpa only [Measure.restrict_apply hA, inter_eq_left.mpr hAs] using h
   rw [hvol, ← lintegral_indicator_one hA]
   change (∫⁻ x, A.indicator (fun x : M => (1 : ℝ≥0∞)) x ∂chartLocalMeasure g p) = _
-  rw [chartLocalMeasure_lintegral g p (measurable_const.indicator hA)]
+  rw [Analysis.Integration.Measure.Riemannian.chartLocalMeasure_lintegral g p (measurable_const.indicator hA)]
   calc
     _ = ∫⁻ y in (extChartAt I p).target,
         S.indicator (fun y => ENNReal.ofReal (chartDensity g p (e.symm y))) y
           ∂modelHaar (E := E) := by
-      apply setLIntegral_congr_fun (measurableSet_extChartAt_target (I := I) p)
+      apply setLIntegral_congr_fun (Analysis.Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) p)
       intro y hy
       have hiff : e.symm y ∈ A ↔ y ∈ S := by
         constructor

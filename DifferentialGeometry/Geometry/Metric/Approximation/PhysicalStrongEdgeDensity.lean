@@ -7,8 +7,7 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w w'
 
@@ -25,18 +24,18 @@ theorem exists_strong_edge_density_parameters
         (∀ a b : C, ∀ ε : ℝ, 0 < ε →
           ∃ f : unitInterval → C, Continuous f ∧ f 0 = a ∧ f 1 = b ∧
             eVariationOn f univ < ENNReal.ofReal (dist a b + ε)) →
-        dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+        dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
         ∀ (Z : Type w) [MetricSpace Z] (z : Z) (σ β : ℝ), σ ≤ a₀ → β < b₀ →
           letI := mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-          KleinerLottApprox p c σ →
-          KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β →
+          KleinerLottApproximation.KleinerLottApprox p c σ →
+          KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β →
           (∀ a b : X, ∃ γ : Icc (0 : ℝ) 1 → X,
             γ ⟨0, by norm_num⟩ = a ∧ γ ⟨1, by norm_num⟩ = b ∧
             ∀ t₁ t₂, dist (γ t₁) (γ t₂) = dist a b * dist t₁ t₂) →
-          (¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β₂)) →
+          (¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β₂)) →
           (∀ (A : Type w) [MetricSpace A] (a : A),
             Bornology.IsBounded (univ : Set A) → diam (univ : Set A) < 1000 * Δ →
-              ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) β)) →
+              ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) β)) →
           (∃ a : X, (@isEdgePoint.{u, w} X
             (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ βE s) ∧ @dist X mX.toDist a p < Δ * ρ a) ∧
           ∀ (b' s' : ℝ) (q : X), b' < 1 / 100000000 → s' < 1 / 100000000 →
@@ -55,7 +54,7 @@ theorem exists_strong_edge_density_parameters
   let r : X → ℝ := fun x => ρ x / ρ p
   have hrpos (x : X) : 0 < r x := div_pos (hρpos x) (hρpos p)
   have hrp : r p = 1 := div_self (hρpos p).ne'
-  have hr := @lipschitzWith_normalized_scale X mX ρ Λ hρ p (hρpos p)
+  have hr := @Scaling.lipschitzWith_normalized_scale X mX ρ Λ hρ p (hρpos p)
   obtain ⟨hstrong, hweak⟩ := hdata X mNorm p C c hcurves hdim hcomp Z z σ β hσ hβ
     f F hseg hnoplane hnobounded Λ r hrpos hr hrp hscale
   have heq (x : X) : mNorm.rescale (r x)⁻¹ (inv_pos.mpr (hrpos x)) =
@@ -85,4 +84,4 @@ theorem exists_strong_edge_density_parameters
     refine ⟨a, ?_, hdist hd⟩
     rwa [heq a] at hed
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

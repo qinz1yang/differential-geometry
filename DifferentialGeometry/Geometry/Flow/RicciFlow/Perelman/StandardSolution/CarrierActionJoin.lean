@@ -16,12 +16,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Function MeasureTheory Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped ContDiff Manifold Topology Interval NNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -32,12 +30,12 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private theorem kinetic_eq_chart_ae
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (alpha : ℝ → M) (p : M) (a b : ℝ) (hab : a ≤ b)
     (u : timeH1 E (b - a))
     (hsrc : MapsTo alpha (Icc a b) (chartAt H p).source)
@@ -45,10 +43,10 @@ private theorem kinetic_eq_chart_ae
       (fun r ↦ extChartAt I p (alpha (a + r))) (Icc (0 : ℝ) (b - a))) :
     (fun r ↦ (1 / 2 : ℝ) *
       (S.metric (T - (r + a) ^ 2)).inner (alpha (r + a))
-        (lVelocity (I := I) alpha (r + a))
-        (lVelocity (I := I) alpha (r + a))) =ᵐ[timeMeasure (b - a)]
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (r + a))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (r + a))) =ᵐ[timeMeasure (b - a)]
       fun r ↦ inner ℝ
-        (((1 / 2 : ℝ) • chartGramOp (I := I) (S.family D) p
+        (((1 / 2 : ℝ) • DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
           (T - (a + r) ^ 2, u.toFun r)) (u.deriv r)) (u.deriv r) := by
   have hdiff := curve_mdiff_local I p alpha u hab hsrc hrep
   have hmem : ∀ᵐ r ∂timeMeasure (b - a), r ∈ Ioo (0 : ℝ) (b - a) := by
@@ -80,7 +78,7 @@ private theorem kinetic_eq_chart_ae
     exact (extChartAt I p).left_inv (by
       rw [extChartAt_source]
       exact hars)
-  rw [smul_apply, real_inner_smul_left, chartGramOp_inner, hinv, add_comm r a]
+  rw [smul_apply, real_inner_smul_left, DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_inner, hinv, add_comm r a]
   change (1 / 2 : ℝ) *
       (S.metric (T - (a + r) ^ 2)).inner (alpha (a + r))
         ((mfderiv (modelWithCornersSelf ℝ ℝ) I alpha (a + r) : ℝ →L[ℝ] _) 1)
@@ -94,8 +92,8 @@ private theorem kinetic_eq_chart_ae
     hraw
 
 private theorem kinetic_integrable_chart_on_carrier [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (T a b : ℝ) (hab : a ≤ b) (p : M) (alpha : ℝ → M)
     (u : timeH1 E (b - a))
     (hsrc : MapsTo alpha (Icc a b) (chartAt H p).source)
@@ -104,7 +102,7 @@ private theorem kinetic_integrable_chart_on_carrier [I.Boundaryless]
     (hback : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (fun s ↦ (1 / 2 : ℝ) *
       (S.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume a b := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) volume a b := by
   let L : ℝ := b - a
   let tau : ℝ → ℝ := fun r ↦ T - (a + r) ^ 2
   let J : Set ℝ := tau '' Icc (0 : ℝ) L
@@ -124,12 +122,12 @@ private theorem kinetic_integrable_chart_on_carrier [I.Boundaryless]
         dsimp only [L] at hr
         linarith [hr.2]⟩)
   let A : ℝ → E →L[ℝ] E := fun r ↦
-    (1 / 2 : ℝ) • chartGramOp (I := I) (S.family D) p (tau r, u.toFun r)
+    (1 / 2 : ℝ) • DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (tau r, u.toFun r)
   have hpair : ContinuousOn (fun r ↦ (tau r, u.toFun r)) (Icc (0 : ℝ) L) :=
     (continuous_const.sub ((continuous_const.add continuous_id).pow 2)).continuousOn.prodMk
       u.continuousOn_toFun
   have hAcont : ContinuousOn A (Icc (0 : ℝ) L) :=
-    (((chartGramOp_continuousOn_carrier hMet p (hK.trans interior_subset)).mono (Set.prod_mono hJ subset_rfl)).comp hpair
+    (((DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_continuousOn_carrier hMet p (hK.trans interior_subset)).mono (Set.prod_mono hJ subset_rfl)).comp hpair
       (fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩)).const_smul (1 / 2 : ℝ)
   have hquad := DifferentialGeometry.Analysis.Parabolic.TimeSobolev.intervalIntegrable_quadratic_of_continuousOn
     (E := E) (L := L) hL hAcont u
@@ -137,8 +135,8 @@ private theorem kinetic_integrable_chart_on_carrier [I.Boundaryless]
   have hpoint' :
       (fun r ↦ (1 / 2 : ℝ) *
         (S.metric (T - (r + a) ^ 2)).inner (alpha (r + a))
-          (lVelocity (I := I) alpha (r + a))
-          (lVelocity (I := I) alpha (r + a))) =ᵐ[volume.restrict (Ι (0 : ℝ) L)]
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (r + a))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (r + a))) =ᵐ[volume.restrict (Ι (0 : ℝ) L)]
         fun r ↦ inner ℝ (A r (u.deriv r)) (u.deriv r) := by
     simpa only [timeMeasure, uIoc_of_le hL, restrict_Ioc_eq_restrict_Icc,
       A, tau, L] using hpoint
@@ -146,13 +144,13 @@ private theorem kinetic_integrable_chart_on_carrier [I.Boundaryless]
   have horig := (IntervalIntegrable.comp_add_right_iff
     (f := fun s ↦ (1 / 2 : ℝ) *
       (S.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
     (a := 0) (b := L) (c := a)).mp hshift
   simpa only [zero_add, L, sub_add_cancel] using horig
 
 theorem chartKin_tendsto_on_carrier
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (p : M) {L : ℝ} (hL : 0 ≤ L) (tau : ℝ → ℝ)
     (htau : ContinuousOn tau (Icc (0 : ℝ) L))
     (hback : MapsTo tau (Icc (0 : ℝ) L) D.carrier)
@@ -164,20 +162,20 @@ theorem chartKin_tendsto_on_carrier
     (hu : Tendsto u atTop (𝓝 uLim)) :
     Tendsto (fun n ↦ ∫ r in (0 : ℝ)..L,
       (1 / 2 : ℝ) * inner ℝ
-        (chartGramOp (I := I) G p (tau r, (u n).toFun r) ((u n).deriv r))
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) G p (tau r, (u n).toFun r) ((u n).deriv r))
         ((u n).deriv r)) atTop
       (𝓝 (∫ r in (0 : ℝ)..L,
         (1 / 2 : ℝ) * inner ℝ
-          (chartGramOp (I := I) G p (tau r, uLim.toFun r) (uLim.deriv r))
+          (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) G p (tau r, uLim.toFun r) (uLim.deriv r))
           (uLim.deriv r))) := by
   let J : Set ℝ := tau '' Icc (0 : ℝ) L
   have hJc : IsCompact J := isCompact_Icc.image_of_continuousOn htau
   have hJ : J ⊆ D.carrier := by
     rintro t ⟨r, hr, rfl⟩
     exact hback hr
-  let F : ℝ × E → E →L[ℝ] E := fun q ↦ chartGramOp G p q
+  let F : ℝ × E → E →L[ℝ] E := fun q ↦ DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp G p q
   have hF : ContinuousOn F (J ×ˢ K) :=
-    (chartGramOp_continuousOn_carrier hG p (hK.trans interior_subset)).mono (Set.prod_mono hJ subset_rfl)
+    (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_continuousOn_carrier hG p (hK.trans interior_subset)).mono (Set.prod_mono hJ subset_rfl)
   let A : ℕ → ℝ → E →L[ℝ] E := fun n r ↦ F (tau r, (u n).toFun r)
   let ALim : ℝ → E →L[ℝ] E := fun r ↦ F (tau r, uLim.toFun r)
   have hAcont (n : ℕ) :
@@ -231,11 +229,11 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegLag_integrable_chart_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (p : M) (alpha : ℝ → M)
     (u : timeH1 E (b - a))
@@ -269,7 +267,6 @@ noncomputable section
 open Bundle Filter Function MeasureTheory Set DifferentialGeometry
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped BigOperators ContDiff Manifold Topology Interval
 
@@ -279,7 +276,7 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem integral_fin_partition
     {m : ℕ} (t : Fin (m + 1) → ℝ) (f : ℝ → ℝ)
@@ -316,8 +313,8 @@ private theorem integral_fin_partition
       simpa only [hends.1, hends.2] using hsum
 
 private theorem action_partition_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) {m : ℕ} (t : Fin (m + 1) → ℝ)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
@@ -351,8 +348,8 @@ private theorem action_partition_on_carrier
   simpa only [lRegularizedAction, ht0, htlast] using hsum.symm
 
 private theorem action_split_chart_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (p : M) (alpha : ℝ → M)
     (u : timeH1 E (b - a))
@@ -362,7 +359,7 @@ private theorem action_split_chart_on_carrier
     (hback : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     lRegularizedAction S T alpha a b =
       (∫ r in (0 : ℝ)..b - a, (1 / 2 : ℝ) * inner ℝ
-        (chartGramOp (S.family D) p (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (S.family D) p (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
         (u.deriv r)) +
       (∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)) := by
   have hLag := lRegLag_integrable_chart_on_carrier S hMet hSc T a b hab
@@ -372,7 +369,7 @@ private theorem action_split_chart_on_carrier
     (by simpa only [uIcc_of_le hab] using curve_cont_local I p alpha u hab hsrc hrep)
   have hKin : IntervalIntegrable (fun s ↦ (1 / 2 : ℝ) *
       (S.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume a b := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) volume a b := by
     simpa only [lRegularizedLagrangian, Pi.sub_apply, add_sub_cancel_right] using hLag.sub hPot
   have hsplit := intervalIntegral.integral_add hKin hPot
   have hcoord := lKinetic_eq_chart_integral (D := D) S T alpha p a b hab u hsrc hrep
@@ -381,8 +378,8 @@ private theorem action_split_chart_on_carrier
   simpa only [smul_apply, real_inner_smul_left] using hsplit
 
 private theorem action_chart_tendsto_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (p : M)
     (alpha : ℕ → ℝ → M) (gamma : ℝ → M)
@@ -433,7 +430,7 @@ private theorem action_chart_tendsto_on_carrier
   have hseq : (fun n ↦ lRegularizedAction S T (alpha n) a b) =
       (fun n ↦
         (∫ r in (0 : ℝ)..b - a, (1 / 2 : ℝ) * inner ℝ
-          (chartGramOp (S.family D) p (T - (a + r) ^ 2, (u n).toFun r) ((u n).deriv r))
+          (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (S.family D) p (T - (a + r) ^ 2, (u n).toFun r) ((u n).deriv r))
           ((u n).deriv r)) +
         (∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha n s))) := by
     funext n
@@ -444,8 +441,8 @@ private theorem action_chart_tendsto_on_carrier
   exact hsum
 
 private theorem action_finite_tendsto_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) {m : ℕ} (t : Fin (m + 1) → ℝ)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
@@ -575,8 +572,8 @@ private theorem exists_flat_chart_approx
     exact (tendsto_add_atTop_nat N).eventually (hvlim U hU)
 
 theorem exists_lRegAction_c1_approx_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) {m : ℕ} (t : Fin (m + 1) → ℝ)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
@@ -625,8 +622,8 @@ theorem exists_lRegAction_c1_approx_on_carrier
       huK huLimK hu hunif hback⟩
 
 theorem exists_lRegAction_join_lt_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T b : ℝ) {c : ℝ} (hc : 0 < c) (hcb : c < b)
     (alpha beta : ℝ → M)

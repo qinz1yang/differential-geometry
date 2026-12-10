@@ -14,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,14 +23,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
 def lSegmentCosts
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (x y : M) : Set ℝ :=
   {r | ∃ gamma : ℝ → M,
     isFiniteActionLCurve S T Ω a b gamma ∧
       gamma a = x ∧ gamma b = y ∧ lLength S T gamma a b = r}
 
 private theorem lSegmentCosts_split
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) {a b c : ℝ}
     (hab : a ≤ b) (hbc : b ≤ c) (x z : M) :
     lSegmentCosts S T Ω a c x z =
@@ -86,12 +86,12 @@ private theorem lSegmentCosts_split
         _ = r := huv
 
 def lSegmentValue
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (x y : M) : WithTop ℝ :=
   sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) '' lSegmentCosts S T Ω a b x y)
 
 theorem le_lSegmentValue
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (x y : M)
     (A : WithTop ℝ)
     (hA : ∀ gamma : ℝ → M,
@@ -112,7 +112,7 @@ theorem le_lSegmentValue
     exact le_top
 
 def isLSegmentMinimizer
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (x y : M)
     (gamma : ℝ → M) : Prop :=
   isFiniteActionLCurve S T Ω a b gamma ∧
@@ -120,7 +120,7 @@ def isLSegmentMinimizer
       lSegmentValue S T Ω a b x y = (lLength S T gamma a b : WithTop ℝ)
 
 theorem lSegmentValue_congr_region
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     {Ω Ω' : Set (M × ℝ)} {a b : ℝ} (x y : M)
     (hΩ : ∀ r ∈ Icc a b, ∀ z : M, (z, T - r) ∈ Ω ↔ (z, T - r) ∈ Ω') :
     lSegmentValue S T Ω a b x y = lSegmentValue S T Ω' a b x y := by
@@ -136,7 +136,7 @@ theorem lSegmentValue_congr_region
     exact ⟨r, ⟨gamma, (hcurve gamma).mpr hgamma, hga, hgb, hr⟩, rfl⟩
 
 theorem isLSegmentMinimizer_congr_region
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     {Ω Ω' : Set (M × ℝ)} {a b : ℝ} (x y : M) (gamma : ℝ → M)
     (hΩ : ∀ r ∈ Icc a b, ∀ z : M, (z, T - r) ∈ Ω ↔ (z, T - r) ∈ Ω') :
     isLSegmentMinimizer S T Ω a b x y gamma ↔ isLSegmentMinimizer S T Ω' a b x y gamma := by
@@ -145,7 +145,7 @@ theorem isLSegmentMinimizer_congr_region
     lSegmentValue_congr_region S T x y hΩ]
 
 private theorem bddBelow_lSegmentCosts
-    (S : SolutionFamily (I := I) (M := M)) (T K : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T K : ℝ)
     (Ω : Set (M × ℝ)) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ q ∈ Ω, -K ≤ S.scalar q.2 q.1) (x y : M) :
@@ -159,7 +159,7 @@ private theorem bddBelow_lSegmentCosts
     (fun s hs ↦ hR (gamma s, T - s) (hΩ s hs)) hInt
 
 private theorem lSegmentValue_add
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T K : ℝ) (Ω : Set (M × ℝ))
     {a b c : ℝ} (ha : 0 ≤ a)
     (hab : a ≤ b) (hbc : b ≤ c)
@@ -185,7 +185,7 @@ private theorem lSegmentValue_add
     (bddBelow_lSegmentCosts S T K Ω hb hbc hR y z)).symm
 
 theorem lSegmentValue_le_lLength
-    (S : SolutionFamily (I := I) (M := M)) (T K : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T K : ℝ)
     (Ω : Set (M × ℝ)) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ q ∈ Ω, -K ≤ S.scalar q.2 q.1)
@@ -201,7 +201,7 @@ theorem lSegmentValue_le_lLength
   exact WithTop.coe_le_coe.2 (csInf_le hbdd hmem)
 
 theorem lSegmentValue_le_lLength_of_scalar_lower_bound_on_time_interval
-    (S : SolutionFamily (I := I) (M := M)) (T K : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T K : ℝ)
     (Ω : Set (M × ℝ)) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ s ∈ Icc a b, ∀ z : M, -K ≤ S.scalar (T - s) z)
@@ -223,7 +223,7 @@ theorem lSegmentValue_le_lLength_of_scalar_lower_bound_on_time_interval
   exact WithTop.coe_le_coe.2 (csInf_le hbdd hmem)
 
 theorem le_lSegmentValue_of_scalar_lower_bound
-    (S : SolutionFamily (I := I) (M := M)) (T K : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T K : ℝ)
     (Ω : Set (M × ℝ)) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ q ∈ Ω, -K ≤ S.scalar q.2 q.1) (x y : M) :
@@ -236,7 +236,7 @@ theorem le_lSegmentValue_of_scalar_lower_bound
     (fun s hs ↦ hR (gamma s, T - s) (hgamma.2.2.2 s hs)) hgamma.2.2.1)
 
 theorem lSegmentValue_le_of_subset
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T K : ℝ) {Ω Ω' : Set (M × ℝ)} {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hΩ : Ω ⊆ Ω')
     (hR : ∀ q ∈ Ω', -K ≤ S.scalar q.2 q.1) (x y : M) :
@@ -248,7 +248,7 @@ theorem lSegmentValue_le_of_subset
       fun s hs ↦ hΩ (hgamma.2.2.2 s hs)⟩ hxa hyb
 
 theorem lSegmentValue_eq_sInf_of_covers_curves
-    {ι : Sort*} (S : SolutionFamily (I := I) (M := M))
+    {ι : Sort*} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T K : ℝ) (Ω : Set (M × ℝ))
     (Ωj : ι → Set (M × ℝ)) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
@@ -284,7 +284,7 @@ theorem lSegmentValue_eq_sInf_of_covers_curves
         ⟨hgamma.1, hgamma.2.1, hgamma.2.2.1, hgraphj⟩ hxa hyb)
 
 theorem lSegmentValue_dynamic_programming
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T K : ℝ) (Ω : Set (M × ℝ))
     {a b c : ℝ} (ha : 0 ≤ a)
     (hab : a ≤ b) (hbc : b ≤ c)
@@ -322,7 +322,7 @@ theorem lSegmentValue_dynamic_programming
   simpa only [A, B, lSegmentValue] using h
 
 theorem lSegmentValue_eq_and_confinement_of_action_gap
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T K : ℝ) (Ω₁ Ω₂ : Set (M × ℝ))
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (hΩ : Ω₁ ⊆ Ω₂)

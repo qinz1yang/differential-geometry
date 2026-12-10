@@ -14,10 +14,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,10 +24,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -57,10 +56,10 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 theorem stageMap_one_zeroBlock (k : S.ZeroIdx) (p : W.Carrier) :
     C.toChain.stageMap 1 p (Sum.inl (S.zeroTag k)) =
       C.toChain.E p (Sum.inl (S.zeroTag k)) := by
-  change blockRestrict ((actualSlots S).stageTagsAug 1) (C.toChain.E p)
+  change DifferentialGeometry.Geometry.Metric.blockRestrict ((actualSlots S).stageTagsAug 1) (C.toChain.E p)
     (Sum.inl (S.zeroTag k)) = _
   rw [BoundaryInteriorSlots.stageTagsAug,
-    blockRestrict_disjSum_inl (zeroTag_mem_stageTags S 1 k)]
+    DifferentialGeometry.Geometry.Metric.BlockMap.blockRestrict_disjSum_inl (zeroTag_mem_stageTags S 1 k)]
 
 private theorem interior_sublevel_iff_BG4 {α : Type*} [TopologicalSpace α]
     {D F : Set α} {d : α → ℝ} (hdomain : D = {p | d p ≤ 0})

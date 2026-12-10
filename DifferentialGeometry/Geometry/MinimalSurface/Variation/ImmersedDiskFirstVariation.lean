@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricV
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -33,8 +33,8 @@ def diskMapGramMetricVariationDensity (G : ℝ → SmoothRiemannianMetric 𝓘(�
 
 omit [T2Space M] in
 theorem hasDerivAt_diskMapAreaDensity_metric_of_immersion
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {U : ℂ → M} {z : ℂ}
     (hi : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
     HasDerivAt (fun r => riemannianAreaDensity (G r) U z)
@@ -54,8 +54,8 @@ theorem hasDerivAt_diskMapAreaDensity_metric_of_immersion
 
 omit [T2Space M] in
 private theorem contDiffOn_diskMapMetricPairing_deriv
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) (v w : ℂ) :
     ContDiffOn ℝ ∞ (fun z => deriv (fun r =>
@@ -70,8 +70,8 @@ private theorem contDiffOn_diskMapMetricPairing_deriv
     (contDiffAt_const.prodMk contDiffAt_id)).contDiffWithinAt
 
 private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_immersion
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hDs : Metric.closedBall 0 1 ⊆ s)
@@ -154,8 +154,8 @@ private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_immersion
 
 theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_metric_of_immersion
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     (hi : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
     IntegrableOn (diskMapGramMetricVariationDensity G t₀ U) (Metric.closedBall 0 1) ∧
@@ -174,30 +174,30 @@ theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_metric_of_immersion
 
 theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_isotopy_of_immersion
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hT₀ : t₀ ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × M => Φ p.1 p.2) (T ×ˢ univ))
     (hiU : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
-    let H := fun t => Diffeomorph.pullbackMetric (G t) (Φ t)
+    let H := fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G t) (Φ t)
     IntegrableOn (diskMapGramMetricVariationDensity H t₀ U) (Metric.closedBall 0 1) ∧
       HasDerivAt (fun t => riemannianDiskArea (G t)
         ((⟨Φ t, (Φ t).contMDiff.continuous⟩ : C(M, M)).comp u))
         (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapGramMetricVariationDensity H t₀ U z) t₀ := by
-  let H := fun t => Diffeomorph.pullbackMetric (G t) (Φ t)
+  let H := fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G t) (Φ t)
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (inter_mem (hT.mem_nhds hT₀) ht₀)
   have hi : t₀ ∈ Ioo (t₀ - r) (t₀ + r) := ⟨by linarith, by linarith⟩
-  let D' := RealTimeInterval.openInterval (t₀ - r) (t₀ + r) t₀ hi
+  let D' := Analysis.TimeInterval.RealTimeInterval.openInterval (t₀ - r) (t₀ + r) t₀ hi
   have hsub : D'.carrier ⊆ T ∩ D.regular := by
     intro t ht
     apply hball
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     change t₀ - r < t ∧ t < t₀ + r at ht
     constructor <;> linarith [ht.1, ht.2]
-  have hH : MetricFamilySmoothOn D' H :=
+  have hH : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D' H :=
     metricFamilySmoothOn_parameterPullback hG hT hΦ D' rfl hsub
   have h := hu.hasDerivAt_riemannianDiskArea_metric_of_immersion hH
     (isOpen_Ioo.mem_nhds hi) hiU

@@ -52,7 +52,7 @@ private theorem neighborhood_puncture_iff
 def puncturedFaceStarHomotopyEquiv :
     puncturedFaceOpenStar K s ≃ₕ (geometricFaceShell K s).space :=
   (puncturedFaceStarHomeomorphism K s hs).toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex _ (convex_Ioo (0 : ℝ) 1)
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex _ (convex_Ioo (0 : ℝ) 1)
       ⟨1 / 2, by constructor <;> norm_num⟩)
 
 @[simp]
@@ -79,7 +79,7 @@ theorem eulerChar_puncturedFaceStar (k : Type u) [Field k] :
     (puncturedFaceStarHomotopyEquiv K s hs)
 
 theorem finiteHomologyType_localGeometricFace (k : Type u) [Field k] :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of K.space)
         ({(geometricFaceBarycenter K s hs : K.space)}ᶜ : Set K.space)
         (ModuleCat.of k k)) := by
@@ -97,7 +97,7 @@ theorem finiteHomologyType_localGeometricFace (k : Type u) [Field k] :
   let e := relativeChainIso (X := TopCat.of U) (Y := TopCat.of (faceOpenStar K s))
     (ModuleCat.of k k) (faceStarNeighborhoodHomeomorphism K s)
     (neighborhood_puncture_iff K s hs)
-  have hn := (DifferentialGeometry.HomologicalComplex.finiteHomologyType_iff_of_quasiIso e.hom).mpr hrel
+  have hn := (DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType_iff_of_quasiIso e.hom).mpr hrel
   exact (finiteHomologyType_puncturedNeighborhood_iff (TopCat.of K.space) U x hx k
     (isOpen_faceOpenStar K s)).mp hn
 

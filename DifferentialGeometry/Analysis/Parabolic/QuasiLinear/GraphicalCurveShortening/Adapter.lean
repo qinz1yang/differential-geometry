@@ -85,12 +85,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
 
 abbrev GraphCircleHs (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (ι : Type*) (σ : ℝ) := PiLp 2 (fun _ : ι => TensorHs g 0 0 σ)
+    (ι : Type*) (σ : ℝ) := PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ)
 
 def vectorCoordinateMultiplication
     {ι A X : Type*} [Fintype ι] [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -117,7 +115,7 @@ def vectorHsCongr
     {σ τ : ℝ} (h : σ = τ) : GraphCircleHs g ι σ →L[ℝ] GraphCircleHs g ι τ :=
 by
   let _ : Fintype ι := inferInstance
-  exact ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsCongrL g 0 0 h)
+  exact ContinuousLinearMap.piLpMap 2 (fun _ : ι => Tensor.SobolevScale.Basic.tensorHsCongrL g 0 0 h)
 
 noncomputable def graphDiffusionCoefficientContinuous
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -139,7 +137,7 @@ def graphCurveShorteningN
     {R : ℝ} (t : ℝ)
     (u : {u : GraphCircleHs g (Fin n) 2 |
       ‖(ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
-        tensorHsInclusion (r := 0) (s := 0) (show (1 : ℝ) ≤ 2 by norm_num))) u‖ ≤ R}) :
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (r := 0) (s := 0) (show (1 : ℝ) ≤ 2 by norm_num))) u‖ ≤ R}) :
     GraphCircleHs g (Fin n) 0 :=
   let u12 := vectorHsCongr g (ι := Fin n) (by norm_num : (2 : ℝ) = ((1 : ℕ) : ℝ) + 1) u.1
   let d1raw := AddCircle.parameterDerivativeHsPi g 1 u12
@@ -180,15 +178,13 @@ theorem graphCurveShorteningN_zero
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
 
 abbrev GraphState
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (R : ℝ) :=
   {u : GraphCircleHs g (Fin n) 2 |
     ‖(ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
-      tensorHsInclusion (r := 0) (s := 0) (show (1 : ℝ) ≤ 2 by norm_num))) u‖ ≤ R}
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (r := 0) (s := 0) (show (1 : ℝ) ≤ 2 by norm_num))) u‖ ≤ R}
 
 theorem graphDiffusionCoefficientContinuous_continuous
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
@@ -202,7 +198,7 @@ theorem graphDiffusionCoefficientContinuous_continuous
     intro i
     exact continuous_eval.comp
       (((DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g).continuous.comp
-        ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g 0 0 1) i).comp continuous_fst)).prodMk
+        ((PiLp.continuous_apply 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 1) i).comp continuous_fst)).prodMk
           continuous_snd)
   have hto : Continuous (fun p : GraphCircleHs g (Fin n) 1 × AddCircle (1 : ℝ) =>
       WithLp.toLp 2 (fun i : Fin n => DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g
@@ -251,13 +247,13 @@ theorem graphCurveShorteningN_continuous
   have hmul : Continuous fun p : C(AddCircle (1 : ℝ), ℝ) ×
       GraphCircleHs g (Fin n) 0 => mul p.1 p.2 := by
     dsimp only [mul]
-    exact (PiLp.continuous_toLp 2 (fun _ : Fin n => TensorHs g 0 0 0)).comp
+    exact (PiLp.continuous_toLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 0)).comp
       (by
         apply continuous_pi
         intro i
         exact (((DifferentialGeometry.Analysis.Spectral.scalarH0ContinuousMul g).continuous.comp
             continuous_fst).clm_apply
-          ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g 0 0 0) i).comp
+          ((PiLp.continuous_apply 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 0) i).comp
             continuous_snd)))
   have hmul_apply : ∀ (coef : C(AddCircle (1 : ℝ), ℝ))
       (q : GraphCircleHs g (Fin n) 0),
@@ -284,8 +280,6 @@ theorem graphCurveShorteningN_continuous
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
 
 theorem graphCurveShorteningN_timeNemyMeas

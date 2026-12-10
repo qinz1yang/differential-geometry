@@ -20,37 +20,37 @@ universe u
 
 section Parent
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : ThreeManifold.EventData.OrientedThreeStage.{u}} (E : ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
 
 def coreComponentToParent (c : ConnectedComponents E.trace.tubes.core) :
-    C(ComponentCarrier c, P.Carrier) :=
+    C(ThreeManifold.ComponentCarrier c, P.Carrier) :=
   ⟨fun y => (y.1 : P.Carrier), continuous_subtype_val.comp continuous_subtype_val⟩
 
 theorem injective_coreComponent_parent (z : E.trace.tubes.core) :
     Function.Injective (FundamentalGroup.map
       (coreComponentToParent E (ConnectedComponents.mk z))
-      (⟨z, rfl⟩ : ComponentCarrier (ConnectedComponents.mk z))) := by
+      (⟨z, rfl⟩ : ThreeManifold.ComponentCarrier (ConnectedComponents.mk z))) := by
   classical
   let T := E.trace.tubes
   have hopen : ∀ a, IsOpen (T.removedBand a) := E.removedBand_isOpen
   let : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-  have hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a) :=
+  have hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a) :=
     E.tube_smooth
-  let : SimplyConnectedSpace (Sphere 2) := sphereTwoSimplyConnectedSpace
+  let : SimplyConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := sphereTwoSimplyConnectedSpace
   let : LocallyPathConnectedSpace P.Carrier :=
-    ChartedSpace.locallyPathConnectedSpace ThreeSpace P.Carrier
+    ChartedSpace.locallyPathConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   let : Finite T.Index := T.finiteIndex.finite
   let cc := fun a => T.middleSphereCollar a (hopen a)
   have hdisj := T.pairwise_disjoint_middleSphereCollar_range hopen
-  have he : (⋃ a, Set.range (fun y : Sphere 2 =>
+  have he : (⋃ a, Set.range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       T.tube a (y, (⟨0, by norm_num⟩ : Icc (-2 : ℝ) 2))))ᶜ = T.puncturedCore := by
     rw [T.puncturedCore_eq_compl_iUnion_middleSphereCollar_zero_range hopen]
     simp only [T.middleSphereCollar_zero]
-  have hzA : z.1 ∈ (⋃ a, Set.range (fun y : Sphere 2 =>
+  have hzA : z.1 ∈ (⋃ a, Set.range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       T.tube a (y, (⟨0, by norm_num⟩ : Icc (-2 : ℝ) 2))))ᶜ := by
     rw [he]; exact T.core_subset_puncturedCore z.2
   have hK := injective_component_compl_collars cc hdisj z.1 hzA
-  set A : Set P.Carrier := (⋃ a, Set.range (fun y : Sphere 2 =>
+  set A : Set P.Carrier := (⋃ a, Set.range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       T.tube a (y, (⟨0, by norm_num⟩ : Icc (-2 : ℝ) 2))))ᶜ with hAdef
   set K : Set P.Carrier := connectedComponentIn A z.1 with hKdef
   have hAo : IsOpen A :=
@@ -78,9 +78,9 @@ theorem injective_coreComponent_parent (z : E.trace.tubes.core) :
     have hsub := hpc.subset_connectedComponent (x := g ⟨z.1, hzK⟩) ⟨_, rfl⟩ ⟨y, rfl⟩
     rw [hgz] at hsub
     exact ConnectedComponents.coe_eq_coe'.mpr hsub
-  let r : C(K, ComponentCarrier (ConnectedComponents.mk z)) :=
+  let r : C(K, ThreeManifold.ComponentCarrier (ConnectedComponents.mk z)) :=
     ⟨fun y => ⟨g y, hrange y⟩, (g.continuous).subtype_mk _⟩
-  have hCK : ∀ y : ComponentCarrier (ConnectedComponents.mk z), (y.1 : P.Carrier) ∈ K := by
+  have hCK : ∀ y : ThreeManifold.ComponentCarrier (ConnectedComponents.mk z), (y.1 : P.Carrier) ∈ K := by
     intro y
     have hy : y.1 ∈ connectedComponent z := ConnectedComponents.coe_eq_coe'.mp y.2
     have hpc : IsPreconnected (Subtype.val '' (connectedComponent z : Set T.core)) :=
@@ -88,7 +88,7 @@ theorem injective_coreComponent_parent (z : E.trace.tubes.core) :
     have := hpc.subset_connectedComponentIn (x := z.1) ⟨z, mem_connectedComponent, rfl⟩
       (fun w ⟨u, _, hu⟩ => hu ▸ he ▸ T.core_subset_puncturedCore u.2) ⟨y.1, hy, rfl⟩
     exact this
-  let ι : C(ComponentCarrier (ConnectedComponents.mk z), K) :=
+  let ι : C(ThreeManifold.ComponentCarrier (ConnectedComponents.mk z), K) :=
     ⟨fun y => ⟨y.1.1, hCK y⟩, (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
   have hri : Function.LeftInverse r ι := by
     intro y
@@ -101,7 +101,7 @@ theorem injective_coreComponent_parent (z : E.trace.tubes.core) :
   exact fundamentalGroup_map_comp_injective ι (subsetToAmbient K) _ h1 h2
 
 theorem injective_coreComponentToParent (c : ConnectedComponents E.trace.tubes.core)
-    (y : ComponentCarrier c) :
+    (y : ThreeManifold.ComponentCarrier c) :
     Function.Injective (FundamentalGroup.map (coreComponentToParent E c) y) := by
   obtain ⟨z, hz⟩ := y
   subst hz

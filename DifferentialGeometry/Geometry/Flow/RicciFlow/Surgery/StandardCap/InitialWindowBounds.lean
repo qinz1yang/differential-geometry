@@ -22,15 +22,13 @@ noncomputable section
 open Set Function Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open scoped TopologicalSpace.Opens
 namespace CanonicalStaticInsertionWitness
 
@@ -44,26 +42,26 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem window_metricCovDerivNorm_le {j : ℕ} (hj : j ≤ m)
     {x : standardCapWindow D} (hx : ‖x.val‖ < D) :
-    metricCovDerivNorm j w.windowMetric
-      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) x ≤
+    Convergence.CovariantDerivative.Bounds.metricCovDerivNorm j w.windowMetric
+      (DifferentialGeometry.Geometry.Neck.standardCapMetric.restrictOpen (standardCapWindow D)) x ≤
       (if j = 0 then Real.sqrt 3 else 0) + ε := by
-  let gRef := StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)
+  let gRef := DifferentialGeometry.Geometry.Neck.standardCapMetric.restrictOpen (standardCapWindow D)
   have he := w.properties.window_close
   change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
-    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+    {x : standardCapWindow D | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x.val).toReal < D} m
+    w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
   simp only [StandardCap.distance_zero] at he
   have herr : metricDerivNorm j w.windowMetric gRef gRef x ≤ ε := by
     dsimp only [gRef]
     rw [standardCapMetric_eq_metric]
     exact (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he hj hx).le
-  have hb := covNorm_le_add j w.windowMetric gRef gRef x
-  have hself : metricCovDerivNorm j gRef gRef x = if j = 0 then Real.sqrt 3 else 0 := by
+  have hb := Convergence.CovariantDerivative.covNorm_le_add j w.windowMetric gRef gRef x
+  have hself : Convergence.CovariantDerivative.Bounds.metricCovDerivNorm j gRef gRef x = if j = 0 then Real.sqrt 3 else 0 := by
     cases j with
     | zero => simp only [metricCovDerivNorm_self_zero,
-        show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], Nat.cast_ofNat, ite_true]
-    | succ j => simp only [covNorm_self_succ, Nat.succ_ne_zero, ite_false]
+        show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace], Nat.cast_ofNat, ite_true]
+    | succ j => simp only [Convergence.CovariantDerivative.covNorm_self_succ, Nat.succ_ne_zero, ite_false]
   exact hb.trans (add_le_add (le_of_eq hself) herr)
 
 end CanonicalStaticInsertionWitness
@@ -80,46 +78,46 @@ theorem exists_uniform_window_coordinate_derivative_bounds
         (w : CanonicalStaticInsertionWitness d A hA D m ε),
         ε ≤ 1 / 2 → r ≤ m →
         ∀ x : standardCapWindow D, ‖x.val‖ ≤ R →
-          ∀ i j : Fin (Module.finrank ℝ ThreeSpace),
+          ∀ i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
           ‖iteratedFDeriv ℝ r
-            (chartGramOnE w.windowMetric (⟨0, by
-              change ‖(0 : ThreeSpace)‖ < D + 1
+            (Coordinates.chartGramOnE w.windowMetric (⟨0, by
+              change ‖(0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ < D + 1
               simp only [norm_zero]
               linarith⟩ : standardCapWindow D) i j) x.val‖ ≤ B := by
   let : T2Space (standardCapWindow D) := inferInstance
-  let : IsManifold ThreeModel ∞ (standardCapWindow D) := inferInstance
-  let : IsManifold ThreeModel 1 (standardCapWindow D) := inferInstance
-  let : VectorBundle ℝ ThreeSpace
-    (TangentSpace ThreeModel : standardCapWindow D → Type _) := inferInstance
-  let : ContMDiffVectorBundle 1 ThreeSpace
-    (TangentSpace ThreeModel : standardCapWindow D → Type _) ThreeModel := inferInstance
-  let gRef := StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)
+  let : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (standardCapWindow D) := inferInstance
+  let : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (standardCapWindow D) := inferInstance
+  let : VectorBundle ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+    (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : standardCapWindow D → Type _) := inferInstance
+  let : ContMDiffVectorBundle 1 DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+    (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : standardCapWindow D → Type _) DifferentialGeometry.Topology.Manifold.Background.ThreeModel := inferInstance
+  let gRef := DifferentialGeometry.Geometry.Neck.standardCapMetric.restrictOpen (standardCapWindow D)
   let p : standardCapWindow D := ⟨0, by
-    change ‖(0 : ThreeSpace)‖ < D + 1
+    change ‖(0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ < D + 1
     simp only [norm_zero]
     linarith⟩
   let K : Set (standardCapWindow D) := {x | ‖x.val‖ ≤ R}
   have hK : IsCompact K := by
-    have hc : IsCompact {x : ThreeSpace | ‖x‖ ≤ R} := by
+    have hc : IsCompact {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace | ‖x‖ ≤ R} := by
       simpa only [Metric.closedBall, dist_zero_right] using
-        isCompact_closedBall (0 : ThreeSpace) R
+        isCompact_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) R
     exact _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hc (by
       intro x hx
       refine ⟨⟨x, ?_⟩, rfl⟩
       change ‖x‖ < D + 1
       change ‖x‖ ≤ R at hx
       linarith)
-  have hKchart : K ⊆ (chartAt ThreeSpace p).source := by
-    rw [← extChartAt_source (I := ThreeModel), extChartAt_opens_source]
+  have hKchart : K ⊆ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace p).source := by
+    rw [← extChartAt_source (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel), extChartAt_opens_source]
     exact subset_univ _
-  obtain ⟨C, hC, hdiff⟩ := chartJet_sub_le gRef p hK hKchart r
+  obtain ⟨C, hC, hdiff⟩ := Compactness.chartJet_sub_le gRef p hK hKchart r
   have hself : ∀ q : ℕ, ∀ x : standardCapWindow D,
-      metricCovDerivNorm q gRef gRef x ≤ Real.sqrt 3 := by
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q gRef gRef x ≤ Real.sqrt 3 := by
     intro q x
     cases q with
-    | zero => simp only [metricCovDerivNorm_self_zero, show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], Nat.cast_ofNat, le_refl]
-    | succ q => rw [covNorm_self_succ]; positivity
-  obtain ⟨Cref, hCref, href⟩ := chartGram_iter_le gRef (fun _ : Unit => gRef) p hK hKchart r
+    | zero => simp only [metricCovDerivNorm_self_zero, show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace], Nat.cast_ofNat, le_refl]
+    | succ q => rw [Convergence.CovariantDerivative.covNorm_self_succ]; positivity
+  obtain ⟨Cref, hCref, href⟩ := Compactness.chartGram_iter_le gRef (fun _ : Unit => gRef) p hK hKchart r
     (fun q _ => ⟨Real.sqrt 3, fun _ x _ => hself q x⟩)
   refine ⟨C * ((r + 1 : ℕ) : ℝ) + Cref, by positivity, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA m ε w heps hrm x hx i j
@@ -129,12 +127,12 @@ theorem exists_uniform_window_coordinate_derivative_bounds
     intro q hqr
     have he := w.properties.window_close
     change metricDerivENormSupOn
-      {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
-      w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+      {x : standardCapWindow D | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x.val).toReal < D} m
+      w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D))
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
     simp only [StandardCap.distance_zero] at he
     have hh := metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hqr.trans hrm) hxD
-    rw [show gRef = StandardCap.metric.restrictOpen (standardCapWindow D) from
+    rw [show gRef = DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D) from
       congrArg (fun g => g.restrictOpen (standardCapWindow D)) standardCapMetric_eq_metric]
     exact hh.le.trans (heps.trans (by norm_num))
   have hsum : ∑ q ∈ Finset.range (r + 1), metricDerivNorm q w.windowMetric gRef gRef x ≤
@@ -146,26 +144,26 @@ theorem exists_uniform_window_coordinate_derivative_bounds
   have hd := (hdiff w.windowMetric gRef x hxK i j).trans
     (mul_le_mul_of_nonneg_left hsum hC)
   have hb := norm_le_norm_sub_add
-    (iteratedFDeriv ℝ r (chartGramOnE w.windowMetric p i j) (extChartAt ThreeModel p x))
-    (iteratedFDeriv ℝ r (chartGramOnE gRef p i j) (extChartAt ThreeModel p x))
+    (iteratedFDeriv ℝ r (Coordinates.chartGramOnE w.windowMetric p i j) (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p x))
+    (iteratedFDeriv ℝ r (Coordinates.chartGramOnE gRef p i j) (extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel p x))
   exact hb.trans (add_le_add hd (href () x hxK i j))
 
-local instance InitialWindowBounds.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace ThreeSpace (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance InitialWindowBounds.quotientIsManifold {B : ℝ} {hB : 0 < B} :
-    IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds.quotientIsManifold {B : ℝ} {hB : 0 < B} :
+    IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 private theorem exists_metric_inner_lower_bound_on_closedBall (R : ℝ) :
-    ∃ c : ℝ, 0 < c ∧ ∀ x : ThreeSpace, ‖x‖ ≤ R → ∀ v : ThreeSpace,
-      c * ‖v‖ ^ 2 ≤ StandardCap.metric.inner x v v := by
+    ∃ c : ℝ, 0 < c ∧ ∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, ‖x‖ ≤ R → ∀ v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,
+      c * ‖v‖ ^ 2 ≤ DifferentialGeometry.Geometry.Neck.metric.inner x v v := by
   obtain ⟨c, C, hc, _, hb⟩ := Geometry.exists_compact_source_metric_ellipticity
-    (f := id) (U := univ) StandardCap.metric isOpen_univ contMDiff_id.contMDiffOn
-    (isCompact_closedBall (0 : ThreeSpace) R) (subset_univ _)
+    (f := id) (U := univ) DifferentialGeometry.Geometry.Neck.metric isOpen_univ contMDiff_id.contMDiffOn
+    (isCompact_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) R) (subset_univ _)
     (by intro x hx; simpa using Function.injective_id)
   refine ⟨c, hc, fun x hx v => ?_⟩
-  have hid : mfderiv ThreeModel ThreeModel (@id ThreeSpace) x v = v := by
+  have hid : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (@id DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x v = v := by
     rw [mfderiv_id]
     rfl
   simpa only [hid, id_eq] using (hb x (by simpa using hx) v).1
@@ -180,14 +178,14 @@ theorem exists_uniform_window_ellipticity (R : ℝ) :
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ}
         {m : ℕ} {ε : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ε),
         ε ≤ 1 / 2 → R < D → ∀ x : standardCapWindow D, ‖x.val‖ ≤ R →
-        ∀ v : TangentSpace ThreeModel x,
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
           Λ⁻¹ * ‖v‖ ^ 2 ≤ metricScalarAt g x₀ *
             w.data.outMetric.inner (w.window x)
-              (mfderiv ThreeModel ThreeModel w.window x v)
-              (mfderiv ThreeModel ThreeModel w.window x v) ∧
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel w.window x v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel w.window x v) ∧
           metricScalarAt g x₀ * w.data.outMetric.inner (w.window x)
-              (mfderiv ThreeModel ThreeModel w.window x v)
-              (mfderiv ThreeModel ThreeModel w.window x v) ≤ Λ * ‖v‖ ^ 2 := by
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel w.window x v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel w.window x v) ≤ Λ * ‖v‖ ^ 2 := by
   obtain ⟨c, hc, hbound⟩ := exists_metric_inner_lower_bound_on_closedBall R
   let Λ := max 2 (2 / c)
   have hΛ : 1 ≤ Λ := (by norm_num : (1 : ℝ) ≤ 2).trans (le_max_left _ _)
@@ -201,34 +199,34 @@ theorem exists_uniform_window_ellipticity (R : ℝ) :
   rw [← w.window_inner x v v]
   have he := w.properties.window_close
   change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
-    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+    {x : standardCapWindow D | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x.val).toReal < D} m
+    w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
   simp only [StandardCap.distance_zero] at he
   have hb₀ := inner_bounds_of_metricDerivENormSupOn_lt
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) w.windowMetric he (hx.trans_lt hRD) v
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) w.windowMetric he (hx.trans_lt hRD) v
   rw [SmoothRiemannianMetric.restrictOpen_inner] at hb₀
-  have hnn := metric_inner_self_nonneg StandardCap.metric x.val v
-  have hb : (1 / 2 : ℝ) * StandardCap.metric.inner x.val v v ≤ w.windowMetric.inner x v v ∧
-      w.windowMetric.inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v := by
+  have hnn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
+  have hb : (1 / 2 : ℝ) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤ w.windowMetric.inner x v v ∧
+      w.windowMetric.inner x v v ≤ (3 / 2 : ℝ) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v := by
     constructor <;> nlinarith [hb₀.1, hb₀.2]
   have hlo := hbound x.val hx v
-  have hup := StandardCap.metric_inner_le x.val v
+  have hup := DifferentialGeometry.Geometry.Neck.metric_inner_le x.val v
   have hn := sq_nonneg ‖v‖
   constructor
   · calc
       Λ⁻¹ * ‖v‖ ^ 2 ≤ (c / 2) * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right hinv hn
       _ = (1 / 2 : ℝ) * (c * ‖v‖ ^ 2) := by ring
-      _ ≤ (1 / 2 : ℝ) * StandardCap.metric.inner x.val v v :=
+      _ ≤ (1 / 2 : ℝ) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v :=
         mul_le_mul_of_nonneg_left hlo (by norm_num)
       _ ≤ w.windowMetric.inner x v v := hb.1
   · calc
-      w.windowMetric.inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v := hb.2
+      w.windowMetric.inner x v v ≤ (3 / 2 : ℝ) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v := hb.2
       _ ≤ (3 / 2 : ℝ) * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_left hup (by norm_num)
       _ ≤ Λ * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right
         ((by norm_num : (3 / 2 : ℝ) ≤ 2).trans (le_max_left _ _)) hn
 
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric in
 theorem exists_uniform_window_curvature_derivative_bounds (j : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -240,7 +238,7 @@ theorem exists_uniform_window_curvature_derivative_bounds (j : ℕ) :
         {m : ℕ} {ε : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ε),
         ε ≤ 1 / 2 → j + 2 ≤ m → ∀ x : standardCapWindow D, ‖x.val‖ < D →
         Real.sqrt (normSq0S w.windowMetric x (4 + j)
-          (iterCov w.windowMetric 4 (metricRm04 w.windowMetric) j x)) ≤ C := by
+          (Convergence.CovariantDerivative.iterCov w.windowMetric 4 (metricRm04 w.windowMetric) j x)) ≤ C := by
   obtain ⟨C, hC, hbound⟩ :=
     exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets_on_opens
       j (1 / 2) (1 / 2) (by norm_num) (by norm_num)
@@ -248,40 +246,40 @@ theorem exists_uniform_window_curvature_derivative_bounds (j : ℕ) :
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA D m ε w heps hj x hx
   have he := w.properties.window_close
   change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
-    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+    {x : standardCapWindow D | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x.val).toReal < D} m
+    w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
   simp only [StandardCap.distance_zero] at he
   have hjet (q : ℕ) (hq : q ≤ j + 2) :
-      metricDerivNorm q w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ 1 / 2 :=
+      metricDerivNorm q w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D))
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) x ≤ 1 / 2 :=
     (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hq.trans hj) hx).le.trans heps
   apply hbound (standardCapWindow D) w.windowMetric x _ hjet
   intro v
   have h := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) w.windowMetric x (hjet 0 (by omega)) v).1
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) w.windowMetric x (hjet 0 (by omega)) v).1
   norm_num at h ⊢
   exact h
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 end
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 local instance instChartedSpaceInitialWindowBounds {B : ℝ} {hB : 0 < B} :
-    ChartedSpace ThreeSpace (InsertionQuotient hB) :=
+    ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldInitialWindowBounds {B : ℝ} {hB : 0 < B} :
-    IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
+    IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 open scoped TopologicalSpace.Opens
 
@@ -302,9 +300,9 @@ theorem exists_uniform_window_scalar_bound :
   have hcurv := hbound w hε hm x hx
   change Real.sqrt (normSq0S w.windowMetric x 4 (metricRm04At w.windowMetric x)) ≤ B at hcurv
   have hscalar := scalar_abs_le_rm w.windowMetric x
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) = 3 := by
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hdim] at hscalar
   norm_num only [Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] at hscalar
   exact hscalar.trans (mul_le_mul_of_nonneg_left hcurv (by norm_num))
@@ -346,10 +344,10 @@ theorem exists_uniform_window_image_scalar_bound :
   rw [w.window_scalar, abs_div, abs_of_pos d.scalar_pos] at h
   exact (div_le_iff₀ d.scalar_pos).mp h
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 open Manifold DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped TopologicalSpace.Opens
 theorem exists_uniform_window_scalar_lower_bound :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -363,7 +361,7 @@ theorem exists_uniform_window_scalar_lower_bound :
         ε ≤ ε₀ → 2 ≤ m → ∀ x : standardCapWindow D, ‖x.val‖ < D →
           1 / 2 ≤ metricScalarAt w.windowMetric x := by
   obtain ⟨ε₀, hε₀, hbound⟩ :=
-    exists_uniform_scalar_lower_bound_of_standard_metric_close_on_opens 0 le_rfl (by norm_num)
+    Perelman.StandardSolution.exists_uniform_scalar_lower_bound_of_standard_metric_close_on_opens 0 le_rfl (by norm_num)
   obtain ⟨Q⟩ := standard_solution_nonempty
   refine ⟨ε₀, hε₀, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA D m ε w hε hm x hx
@@ -372,9 +370,9 @@ theorem exists_uniform_window_scalar_lower_bound :
   rw [Q.val.initial]
   have he := w.properties.window_close
   change metricDerivENormSupOn
-    {y : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 y.val).toReal < D} m
-    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+    {y : standardCapWindow D | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 y.val).toReal < D} m
+    w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
   simp only [StandardCap.distance_zero] at he
   exact (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hj.trans hm) hx).le.trans hε
 
@@ -384,18 +382,18 @@ theorem exists_uniform_window_image_scalar_lower_bound_of_scaled_pullback :
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-        [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+        [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold Background.ThreeModel ∞ N]
         [T2Space N]
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ}
         {m : ℕ} {ε : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ε),
         ε ≤ ε₀ → 2 ≤ m →
-        ∀ (h : SmoothRiemannianMetric ThreeModel N) (J : standardCapWindow D → N),
-        IsSmoothEmbedding ThreeModel ThreeModel ∞ J →
+        ∀ (h : SmoothRiemannianMetric Background.ThreeModel N) (J : standardCapWindow D → N),
+        IsSmoothEmbedding Background.ThreeModel Background.ThreeModel ∞ J →
         ∀ q : ℝ, 0 < q →
         (∀ x v z, w.windowMetric.inner x v z =
-          q * h.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
-            (mfderiv ThreeModel ThreeModel J x z)) →
+          q * h.inner (J x) (mfderiv Background.ThreeModel Background.ThreeModel J x v)
+            (mfderiv Background.ThreeModel Background.ThreeModel J x z)) →
         ∀ x : standardCapWindow D, ‖x.val‖ < D →
           q / 2 ≤ metricScalarAt h (J x) := by
   obtain ⟨ε₀, hε₀, hbound⟩ := exists_uniform_window_scalar_lower_bound
@@ -413,18 +411,18 @@ theorem exists_uniform_window_scale_bound_of_rm_bound :
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-        [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+        [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold Background.ThreeModel ∞ N]
         [T2Space N]
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ}
         {m : ℕ} {ε : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ε),
         ε ≤ ε₀ → 2 ≤ m →
-        ∀ (h : SmoothRiemannianMetric ThreeModel N) (J : standardCapWindow D → N),
-        IsSmoothEmbedding ThreeModel ThreeModel ∞ J →
+        ∀ (h : SmoothRiemannianMetric Background.ThreeModel N) (J : standardCapWindow D → N),
+        IsSmoothEmbedding Background.ThreeModel Background.ThreeModel ∞ J →
         ∀ q : ℝ, 0 < q →
         (∀ x v z, w.windowMetric.inner x v z =
-          q * h.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
-            (mfderiv ThreeModel ThreeModel J x z)) →
+          q * h.inner (J x) (mfderiv Background.ThreeModel Background.ThreeModel J x v)
+            (mfderiv Background.ThreeModel Background.ThreeModel J x z)) →
         ∀ (x : standardCapWindow D), ‖x.val‖ < D → ∀ r : ℝ,
           r ^ 4 * normSq0S h (J x) 4 (metricRm04At h (J x)) ≤ 1 →
           q * r ^ 2 ≤ 18 := by
@@ -435,7 +433,7 @@ theorem exists_uniform_window_scale_bound_of_rm_bound :
     h J hJ q hq hinner x hx r hrm
   have hscalar := (hfloor w hε hm h J hJ q hq hinner x hx).trans (le_abs_self _)
   have hsq := sq_mul_scalar_abs_le_of_rm_bound h (J x) hrm
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hdim] at hsq
   have hscaled := mul_le_mul_of_nonneg_right hscalar (sq_nonneg r)
   norm_num only [Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] at hsq
@@ -447,18 +445,18 @@ theorem exists_uniform_window_image_scalar_bound_of_scaled_pullback :
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-        [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+        [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold Background.ThreeModel ∞ N]
         [T2Space N]
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ}
         {m : ℕ} {ε : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ε),
         ε ≤ 1 / 2 → 2 ≤ m →
-        ∀ (h : SmoothRiemannianMetric ThreeModel N) (J : standardCapWindow D → N),
-        IsSmoothEmbedding ThreeModel ThreeModel ∞ J →
+        ∀ (h : SmoothRiemannianMetric Background.ThreeModel N) (J : standardCapWindow D → N),
+        IsSmoothEmbedding Background.ThreeModel Background.ThreeModel ∞ J →
         ∀ q : ℝ, 0 < q →
         (∀ x v z, w.windowMetric.inner x v z =
-          q * h.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
-            (mfderiv ThreeModel ThreeModel J x z)) →
+          q * h.inner (J x) (mfderiv Background.ThreeModel Background.ThreeModel J x v)
+            (mfderiv Background.ThreeModel Background.ThreeModel J x z)) →
         ∀ x : standardCapWindow D, ‖x.val‖ < D →
           |metricScalarAt h (J x)| ≤ C * q := by
   obtain ⟨C, hC, hbound⟩ := exists_uniform_window_scalar_bound
@@ -470,7 +468,7 @@ theorem exists_uniform_window_image_scalar_bound_of_scaled_pullback :
     abs_div, abs_of_pos hq] at hb
   exact (div_le_iff₀ hq).mp hb
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 end
 
@@ -479,17 +477,17 @@ section
 set_option autoImplicit false
 noncomputable section
 open Set Filter TopologicalSpace
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 theorem exists_eventually_curvature_derivative_bounds_of_metric_cp_convergence (N : ℕ) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (U : Opens (EuclideanSpace ℝ (Fin 3))) (g : ℕ → SmoothRiemannianMetric (𝓡 3) U)
       (K : Set U), IsCompact K →
-      MetricCPConvergenceOn K (N + 2) g (Geometry.Neck.StandardCap.metric.restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) →
-      ∀ᶠ i in atTop, ∀ j : ℕ, j ≤ N → ∀ x ∈ K, curvDerivNormSq j (g i) x ≤ B := by
+      MetricCPConvergenceOn K (N + 2) g (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) →
+      ∀ᶠ i in atTop, ∀ j : ℕ, j ≤ N → ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNormSq j (g i) x ≤ B := by
   classical
   choose C hC hbound using fun j : Fin (N + 1) =>
     exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets_on_opens
@@ -505,16 +503,16 @@ theorem exists_eventually_curvature_derivative_bounds_of_metric_cp_convergence (
   intro j hj x hx
   let j' : Fin (N + 1) := ⟨j, Nat.lt_succ_of_le hj⟩
   have hsmall (s : ℕ) (hs : s ≤ j + 2) :
-      metricDerivNorm s (g i) (Geometry.Neck.StandardCap.metric.restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ 1 / 2 :=
-    (derivNorm_le_sup hK (hs.trans (Nat.add_le_add_right hj 2)) _ _ _ hx).trans (hi0 i hi).le
+      metricDerivNorm s (g i) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ 1 / 2 :=
+    (Convergence.CovariantDerivative.derivNorm_le_sup hK (hs.trans (Nat.add_le_add_right hj 2)) _ _ _ hx).trans (hi0 i hi).le
   have hlower (v : TangentSpace (𝓡 3) x) :
-      (1 / 2 : ℝ) * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤ (g i).inner x v v := by
+      (1 / 2 : ℝ) * (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v ≤ (g i).inner x v v := by
     simpa only [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num] using
-      (inner_bounds_of_metricDerivNorm_le (Geometry.Neck.StandardCap.metric.restrictOpen U) (g i) x (hsmall 0 (by omega)) v).1
+      (inner_bounds_of_metricDerivNorm_le (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (g i) x (hsmall 0 (by omega)) v).1
   have hjet := hbound j' U (g i) x hlower hsmall
-  have hsquared : curvDerivNormSq j (g i) x ≤ (C j') ^ 2 := by
-    unfold curvDerivNormSq
-    rw [curvCovDeriv_normSq_eq]
+  have hsquared : CurvatureOperator.Derivatives.curvDerivNormSq j (g i) x ≤ (C j') ^ 2 := by
+    unfold CurvatureOperator.Derivatives.curvDerivNormSq
+    rw [CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq]
     exact (Real.sqrt_le_iff).mp hjet |>.2
   have hsum : (C j') ^ 2 ≤ ∑ a : Fin (N + 1), (C a) ^ 2 :=
     Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ j')
@@ -522,19 +520,19 @@ theorem exists_eventually_curvature_derivative_bounds_of_metric_cp_convergence (
 
 theorem exists_eventually_window_curvature_derivative_bounds_of_metric_cp_convergence :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (D R : ℝ), R < D + 1 → ∀ (order : ℕ), 4 ≤ order →
-      ∀ g : ℕ → SmoothRiemannianMetric (𝓡 3) (Surgery.Topology.standardCapWindow D),
-      MetricCPConvergenceOn {x : Surgery.Topology.standardCapWindow D | ‖x.val‖ ≤ R} order g
-        (Geometry.Neck.StandardCap.metric.restrictOpen (Surgery.Topology.standardCapWindow D))
-        (Geometry.Neck.StandardCap.metric.restrictOpen (Surgery.Topology.standardCapWindow D)) →
+      ∀ g : ℕ → SmoothRiemannianMetric (𝓡 3) (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D),
+      MetricCPConvergenceOn {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖x.val‖ ≤ R} order g
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D)) →
       ∀ᶠ i in atTop, ∀ j : ℕ, j ≤ 2 →
-        ∀ x : Surgery.Topology.standardCapWindow D, ‖x.val‖ ≤ R →
-          curvDerivNormSq j (g i) x ≤ B := by
+        ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, ‖x.val‖ ≤ R →
+          CurvatureOperator.Derivatives.curvDerivNormSq j (g i) x ≤ B := by
   obtain ⟨B, hB, hbound⟩ := exists_eventually_curvature_derivative_bounds_of_metric_cp_convergence 2
   refine ⟨B, hB, ?_⟩
   intro D R hR order horder g hconv
-  have hK : IsCompact {x : Surgery.Topology.standardCapWindow D | ‖x.val‖ ≤ R} := by
-    have hball : IsCompact {x : Surgery.Topology.ThreeSpace | ‖x‖ ≤ R} := by
-      simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : Surgery.Topology.ThreeSpace) R
+  have hK : IsCompact {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖x.val‖ ≤ R} := by
+    have hball : IsCompact {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace | ‖x‖ ≤ R} := by
+      simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) R
     exact _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hball (by
       intro x hx
       exact ⟨⟨x, show ‖x‖ < D + 1 from hx.trans_lt hR⟩, rfl⟩)
@@ -542,12 +540,12 @@ theorem exists_eventually_window_curvature_derivative_bounds_of_metric_cp_conver
   intro ε hε
   obtain ⟨i0, hi0⟩ := hconv (ε / 2) (by positivity)
   refine ⟨i0, fun i hi => ?_⟩
-  apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall _ 4 _ _ _
+  apply lt_of_le_of_lt (Convergence.Time.metricDerivNormSupOn_le_of_forall _ 4 _ _ _
     (ε / 2) (by positivity) ?_) (by linarith)
   intro j hj x hx
-  exact (derivNorm_le_sup hK (hj.trans horder) _ _ _ hx).trans (hi0 i hi).le
+  exact (Convergence.CovariantDerivative.derivNorm_le_sup hK (hj.trans horder) _ _ _ hx).trans (hi0 i hi).le
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 end
 end

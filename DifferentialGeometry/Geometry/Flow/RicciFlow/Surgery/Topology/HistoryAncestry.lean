@@ -10,14 +10,16 @@ public import DifferentialGeometry.Topology.Connected.Ancestry
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem ancestorRestriction (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
-    AncestorRestrictionData (H.restrict t) H where
+    Surgery.Topology.AncestorRestrictionData (H.restrict t) H where
   count_le := Nat.le_of_lt_succ (H.activeStage t).isLt
   stage_eq _ := rfl
   discarded_eq _ := rfl
@@ -28,9 +30,9 @@ theorem finite_ancestry_restrict (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     ∀ j : Fin ((H.restrict t).eventCount + 1),
-      (finiteAncestorChain (H.restrict t)
-        ((finiteAncestorChain H terminal).component (H.activeStage t))).component j =
-      (finiteAncestorChain H terminal).component
+      (Surgery.Topology.finiteAncestorChain (H.restrict t)
+        ((Surgery.Topology.finiteAncestorChain H terminal).component (H.activeStage t))).component j =
+      (Surgery.Topology.finiteAncestorChain H terminal).component
         (Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (H.activeStage t).isLt) 1) j) := by
   let hk := Nat.le_of_lt_succ (H.activeStage t).isLt
   let C : Fin ((H.restrict t).eventCount + 1) → Type u :=
@@ -44,10 +46,10 @@ theorem finite_ancestry_restrict (H : ObservedHistory.{u})
   have he : ∀ (i : Fin (H.restrict t).eventCount) (c : C i.succ),
       e i.castSucc (p i c) = p' i (e i.succ c) := fun i c => rfl
   let c : C (Fin.last (H.restrict t).eventCount) :=
-    (finiteAncestorChain H terminal).component (H.activeStage t)
+    (Surgery.Topology.finiteAncestorChain H terminal).component (H.activeStage t)
   have hbridge : ∀ j : Fin ((H.restrict t).eventCount + 1),
       DifferentialGeometry.Topology.finiteAncestorChain p' c j =
-        (finiteAncestorChain H terminal).component
+        (Surgery.Topology.finiteAncestorChain H terminal).component
           (Fin.castLE (Nat.add_le_add_right hk 1) j) := by
     intro j
     induction j using Fin.reverseInduction with
@@ -59,19 +61,20 @@ theorem finite_ancestry_restrict (H : ObservedHistory.{u})
         rw [DifferentialGeometry.Topology.finiteAncestorChain_parent_eq p' c i]
         rw [ih]
         change (H.event (Fin.castLE hk i)).transition.childParent
-            ((finiteAncestorChain H terminal).component (Fin.castLE hk i).succ) =
-          (finiteAncestorChain H terminal).component (Fin.castLE hk i).castSucc
-        exact ((finiteAncestorChain H terminal).parent_eq (Fin.castLE hk i)).symm
+            ((Surgery.Topology.finiteAncestorChain H terminal).component (Fin.castLE hk i).succ) =
+          (Surgery.Topology.finiteAncestorChain H terminal).component (Fin.castLE hk i).castSucc
+        exact ((Surgery.Topology.finiteAncestorChain H terminal).parent_eq (Fin.castLE hk i)).symm
   intro j
   have hcore := DifferentialGeometry.Topology.finiteAncestorChain_natural p p' e he c j
   change DifferentialGeometry.Topology.finiteAncestorChain p c j =
     DifferentialGeometry.Topology.finiteAncestorChain p' c j at hcore
-  rw [show (finiteAncestorChain (H.restrict t)
-      ((finiteAncestorChain H terminal).component (H.activeStage t))).component j =
+  rw [show (Surgery.Topology.finiteAncestorChain (H.restrict t)
+      ((Surgery.Topology.finiteAncestorChain H terminal).component (H.activeStage t))).component j =
     DifferentialGeometry.Topology.finiteAncestorChain p c j from rfl]
   exact hcore.trans (hbridge j)
 
 namespace SamePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
 
 def componentToOther (j : Fin (H.eventCount + 1)) :
@@ -84,7 +87,7 @@ private theorem componentToOther_parent (j : Fin H.eventCount)
     R.componentToOther j.castSucc ((H.event j).transition.childParent c) =
       (K.event (Fin.cast R.count_eq j)).transition.childParent
         (R.componentToOther j.succ c) :=
-  SmoothCutCapTransition.childParent_congr (H.event j).transition
+  DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.childParent_congr (H.event j).transition
     (K.event (Fin.cast R.count_eq j)).transition
     (R.stage_eq j.castSucc) (R.stage_eq j.succ)
     (R.event_eq j).discarded_eq (R.event_eq j).capped_eq (R.event_eq j).transition_heq c
@@ -93,11 +96,11 @@ theorem finite_ancestry
     (terminalH : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
     (terminalK : ConnectedComponents (K.stage (Fin.last K.eventCount)).Carrier)
     (hterminal : R.componentToOther (Fin.last H.eventCount) terminalH =
-      (finiteAncestorChain K terminalK).component
+      (Surgery.Topology.finiteAncestorChain K terminalK).component
         (Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last H.eventCount))) :
     ∀ j : Fin (H.eventCount + 1), R.componentToOther j
-      ((finiteAncestorChain H terminalH).component j) =
-      (finiteAncestorChain K terminalK).component
+      ((Surgery.Topology.finiteAncestorChain H terminalH).component j) =
+      (Surgery.Topology.finiteAncestorChain K terminalK).component
         (Fin.cast (congrArg (· + 1) R.count_eq) j) := by
   let C : Fin (H.eventCount + 1) → Type u :=
     fun j => ConnectedComponents (H.stage j).Carrier
@@ -114,11 +117,11 @@ theorem finite_ancestry
     intro i c
     exact R.componentToOther_parent i c
   let c : D (Fin.last H.eventCount) :=
-    (finiteAncestorChain K terminalK).component
+    (Surgery.Topology.finiteAncestorChain K terminalK).component
       (Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last H.eventCount))
   have hbridge : ∀ j : Fin (H.eventCount + 1),
       DifferentialGeometry.Topology.finiteAncestorChain p' c j =
-        (finiteAncestorChain K terminalK).component
+        (Surgery.Topology.finiteAncestorChain K terminalK).component
           (Fin.cast (congrArg (· + 1) R.count_eq) j) := by
     intro j
     induction j using Fin.reverseInduction with
@@ -129,9 +132,9 @@ theorem finite_ancestry
         rw [DifferentialGeometry.Topology.finiteAncestorChain_parent_eq p' c i]
         rw [ih]
         change (K.event (Fin.cast R.count_eq i)).transition.childParent
-            ((finiteAncestorChain K terminalK).component (Fin.cast R.count_eq i).succ) =
-          (finiteAncestorChain K terminalK).component (Fin.cast R.count_eq i).castSucc
-        exact ((finiteAncestorChain K terminalK).parent_eq (Fin.cast R.count_eq i)).symm
+            ((Surgery.Topology.finiteAncestorChain K terminalK).component (Fin.cast R.count_eq i).succ) =
+          (Surgery.Topology.finiteAncestorChain K terminalK).component (Fin.cast R.count_eq i).castSucc
+        exact ((Surgery.Topology.finiteAncestorChain K terminalK).parent_eq (Fin.cast R.count_eq i)).symm
   intro j
   have hcore := DifferentialGeometry.Topology.finiteAncestorChain_natural p p' e he terminalH j
   change R.componentToOther j
@@ -139,10 +142,10 @@ theorem finite_ancestry
     DifferentialGeometry.Topology.finiteAncestorChain p'
       (R.componentToOther (Fin.last H.eventCount) terminalH) j at hcore
   rw [hterminal] at hcore
-  rw [show (finiteAncestorChain H terminalH).component j =
+  rw [show (Surgery.Topology.finiteAncestorChain H terminalH).component j =
     DifferentialGeometry.Topology.finiteAncestorChain p terminalH j from rfl]
   exact hcore.trans (hbridge j)
 
 end SamePresentation
-end ObservedHistory
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -16,39 +16,28 @@ import all DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.Zer
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Operator.Tensor
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Sobolev
-  (covariantJetNormSq covariantJetNormSq_add_le covariantJetNormSq_domDomCongrSection
-    covariantJetNormSq_mono covariantJetNormSq_nonneg covariantJetNormSq_reindexCoefficientInputSlots
-    covariantJetNormSq_rsDomDomCongrSection deTurckLieCovariantDerivativeInsertionField
-    domDomCongrSection_sub exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound
-    covariantJetNormSq_two_covGrad_le_three reindexCoefficientInputSlots_sub rsDomDomCongrSection
-    rsDomDomCongr_sub rsDomDomCongrSection_toSection symmetrizedSlotInsertion)
-open DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators
+open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq covariantJetNormSq_add_le covariantJetNormSq_domDomCongrSection covariantJetNormSq_mono covariantJetNormSq_nonneg covariantJetNormSq_reindexCoefficientInputSlots covariantJetNormSq_rsDomDomCongrSection deTurckLieCovariantDerivativeInsertionField domDomCongrSection_sub exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound covariantJetNormSq_two_covGrad_le_three reindexCoefficientInputSlots_sub symmetrizedSlotInsertion)
+open DifferentialGeometry.Geometry.Operator.Tensor (rsDomDomCongrSection rsDomDomCongr_sub rsDomDomCongrSection_toSection)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero
   (lieCorrectionZeroInsertionFib lieCorrectionZeroInsertionFib_toModel lieCorrectionZeroNEndo)
-open DifferentialGeometry.Geometry.Connection
-  (slotInsertEndoCc slotInsertEndoCc_add)
-open DifferentialGeometry.Geometry.Curvature
-  (slotInsertEndoFib slotInsertEndoFib_apply_eval)
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion (slotInsertEndoCc)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus (slotInsertEndoCc_add)
+open DifferentialGeometry.Geometry.TensorField.SlotSubstitution (slotInsertEndoFib)
+open DifferentialGeometry.Geometry.TensorField (slotInsertEndoFib_apply_eval)
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField
   (deTurckVectorFieldCovariantDerivativeEndomorphismInsert
     deTurckVectorFieldCovariantDerivativeEndomorphismSection
     deTurckVectorFieldCovariantDerivativeEndomorphismSection_apply)
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open LieCorrectionZeroFiberOperators
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -80,7 +69,7 @@ private theorem symmetrizedSlotInsertion_sub
         symmetrizedSlotInsertion (I := I) (M := M) g Γ := by
   unfold symmetrizedSlotInsertion
   dsimp only
-  rw [slotInsertEndoCc_sub, rsDomDomCongr_sub, reindexCoefficientInputSlots_sub]
+  rw [EndomorphismInsertion.slotInsertEndoCc_sub, rsDomDomCongr_sub, reindexCoefficientInputSlots_sub]
   module
 
 private noncomputable def deTurckLieInsertionCorrectionEndomorphism
@@ -89,23 +78,23 @@ private noncomputable def deTurckLieInsertionCorrectionEndomorphism
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) :=
   (deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M) gm g_bg -
       deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M) gm g) +
-    endoDiffSection (I := I) (M := M) g gm g_bg
+    LieCorrection.ZeroOrder.Coefficient.endoDiffSection (I := I) (M := M) g gm g_bg
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private lemma deTurckLieInsertionCorrectionEndomorphism_apply
     (g gm g_bg : SmoothRiemannianMetric I M) (x : M) :
     deTurckLieInsertionCorrectionEndomorphism (I := I) (M := M) g gm g_bg x =
-      (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) gm g_bg x -
-        deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) gm g x) +
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) gm g_bg x -
+        Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) gm g x) +
       (lieCorrectionZeroNEndo (I := I) g gm g_bg x -
         lieCorrectionZeroNEndo (I := I) g gm g x) := by
   rw [deTurckLieInsertionCorrectionEndomorphism]
-  change (_ - _) + endoDiffSection (I := I) (M := M) g gm g_bg x = _
-  have hdiff : endoDiffSection (I := I) (M := M) g gm g_bg x =
+  change (_ - _) + LieCorrection.ZeroOrder.Coefficient.endoDiffSection (I := I) (M := M) g gm g_bg x = _
+  have hdiff : LieCorrection.ZeroOrder.Coefficient.endoDiffSection (I := I) (M := M) g gm g_bg x =
       lieCorrectionZeroNEndo (I := I) g gm g_bg x -
         lieCorrectionZeroNEndo (I := I) g gm g x := by
-    simp only [endoDiffSection, ContMDiffSection.coe_sub, Pi.sub_apply]
+    simp only [LieCorrection.ZeroOrder.Coefficient.endoDiffSection, ContMDiffSection.coe_sub, Pi.sub_apply]
     exact (nEndo_diff (I := I) (M := M) g gm g_bg x).symm
   rw [hdiff]
   simp only [deTurckVectorFieldCovariantDerivativeEndomorphismSection_apply]
@@ -159,15 +148,15 @@ private theorem deTurckLieInsertionCorrection_eq_pair
             deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g) +
           (lieCorrectionZeroInsertion (I := I) (M := M) g gm g_bg -
             lieCorrectionZeroInsertion (I := I) (M := M) g gm g)).toSection x) D =
-        (deTurckLieCovariantDerivativeInsertionFib (I := I) gm g_bg x D -
-          deTurckLieCovariantDerivativeInsertionFib (I := I) gm g x D) +
+        (Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieCovariantDerivativeInsertionFib (I := I) gm g_bg x D -
+          Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieCovariantDerivativeInsertionFib (I := I) gm g x D) +
         (lieCorrectionZeroInsertionFib (I := I) g gm g_bg x D -
           lieCorrectionZeroInsertionFib (I := I) g gm g x D) from rfl]
   rw [Tensor0SSpace.toModel_add, add_apply,
     Tensor0SSpace.toModel_sub, sub_apply,
     Tensor0SSpace.toModel_sub, sub_apply]
-  rw [deTurckLieCovariantDerivativeInsertionFib_toModel (I := I) gm g_bg x D m,
-    deTurckLieCovariantDerivativeInsertionFib_toModel (I := I) gm g x D m,
+  rw [Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieCovariantDerivativeInsertionFib_toModel (I := I) gm g_bg x D m,
+    Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieCovariantDerivativeInsertionFib_toModel (I := I) gm g x D m,
     lieCorrectionZeroInsertionFib_toModel (I := I) g gm g_bg x D m,
     lieCorrectionZeroInsertionFib_toModel (I := I) g gm g x D m]
   have hX :
@@ -262,16 +251,16 @@ private theorem slotInsert_deTurckLieInsertionCorrectionEndomorphism
       cometricRaiseSlot0Field (I := I) (M := M) g 0
         (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g_bg -
           deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g) := by
-  rw [deTurckLieInsertionCorrectionEndomorphism, slotInsertEndoCc_add, slotInsertEndoCc_sub]
+  rw [deTurckLieInsertionCorrectionEndomorphism, slotInsertEndoCc_add, EndomorphismInsertion.slotInsertEndoCc_sub]
   change (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g gm g_bg -
       deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g gm g) +
     slotInsertEndoCc (I := I) (M := M) g 0
-      (endoDiffSection (I := I) (M := M) g gm g_bg) = _
-  rw [endoDiffSection, slotInsertEndoCc_sub,
+      (LieCorrection.ZeroOrder.Coefficient.endoDiffSection (I := I) (M := M) g gm g_bg) = _
+  rw [LieCorrection.ZeroOrder.Coefficient.endoDiffSection, EndomorphismInsertion.slotInsertEndoCc_sub,
     deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise_lowered,
     deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise_lowered,
-    connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
-    connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise]
+    EndomorphismInsertion.connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
+    EndomorphismInsertion.connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise]
   rw [deTurckVectorFieldCovariantDerivativeLowered, deTurckVectorFieldCovariantDerivativeLowered,
     DifferentialGeometry.Analysis.Spectral.cometricRaiseSlot0Field_add_at_zero,
     DifferentialGeometry.Analysis.Spectral.cometricRaiseSlot0Field_add_at_zero,
@@ -299,10 +288,10 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariant
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ (1 / 3 : ℝ)) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ (1 / 3 : ℝ)) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -324,8 +313,8 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariant
   obtain ⟨Ca, hCa, happ⟩ :=
     exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound (I := I) (M := M) hDim g 0 3 1
   let P : SmoothCcTensor g 0 3 :=
-    metricLoweredConnectionDifferenceCoefficient (I := I) g g -
-      metricLoweredConnectionDifferenceCoefficient (I := I) g g_bg
+    Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g g -
+      Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g g_bg
   let JP2 : ℝ := covariantJetNormSq (I := I) (M := M) g 2 P
   let JP3 : ℝ := covariantJetNormSq (I := I) (M := M) g 3 P
   let Z : ℝ := Ca * (JP2 + JP3)
@@ -358,11 +347,11 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariant
       (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) Φ).trans hΦ3
     rw [DifferentialGeometry.Analysis.Spectral.deTurckVectorFieldCovector_backgroundDifference_sub (I := I) (M := M) g g_bg gT gU]
     change covariantJetNormSq (I := I) (M := M) g 3
-        (ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Φ P) ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Φ P) ≤
       (B R * Q) ^ 2
     calc
       covariantJetNormSq (I := I) (M := M) g 3
-          (ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Φ P) ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Φ P) ≤
         Ca * (covariantJetNormSq (I := I) (M := M) g 3 Φ * JP2 +
           covariantJetNormSq (I := I) (M := M) g 2 Φ * JP3) := by
             simpa only [JP2, JP3] using happ Φ P
@@ -403,10 +392,10 @@ private theorem exists_deTurckVectorFieldCovariantDerivativeLoweredBase_backgrou
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ (1 / 3 : ℝ)) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ (1 / 3 : ℝ)) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -446,7 +435,7 @@ private theorem covariantJetNormSq_two_cometricRaiseSlot0Field
   unfold covariantJetNormSq
   apply Finset.sum_congr rfl
   intro q _
-  rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq]
+  rw [EndomorphismInsertion.norm_iteratedCovGrad_cometricRaiseSlot0Field_eq]
 
 theorem exists_deTurckLieInsertionCorrection_covariantJetNormSq_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -469,10 +458,10 @@ theorem exists_deTurckLieInsertionCorrection_covariantJetNormSq_tame_difference_
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ (1 / 3 : ℝ)) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ (1 / 3 : ℝ)) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -539,7 +528,7 @@ theorem exists_deTurckLieInsertionCorrection_covariantJetNormSq_tame_difference_
         slotInsertEndoCc (I := I) (M := M) g 0 (ΛT - ΛU) =
           cometricRaiseSlot0Field (I := I) (M := M) g 0 (AT - AU) := by
       dsimp only [ΛT, ΛU, AT, AU]
-      rw [slotInsertEndoCc_sub,
+      rw [EndomorphismInsertion.slotInsertEndoCc_sub,
         slotInsert_deTurckLieInsertionCorrectionEndomorphism (I := I) (M := M) g gT g_bg,
         slotInsert_deTurckLieInsertionCorrectionEndomorphism (I := I) (M := M) g gU g_bg,
         ← cometricRaiseSlot0Field_sub]

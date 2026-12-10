@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 section Normed
 
@@ -41,7 +41,7 @@ protected theorem MetricComplete.connectedComponent
   let : ChartedSpace H X.M := X.charted
   exact metricComplete_restrictOpen X _ mem_connectedComponent isClosed_connectedComponent hX
 
-protected theorem HasCurvDerivBound.connectedComponent
+protected theorem Bounds.HasCurvDerivBound.connectedComponent
     {X : PointedRiemannianManifold I} {k : ℕ} {C : ℝ}
     (hX : HasCurvDerivBound X k C) : HasCurvDerivBound X.connectedComponent k C := by
   let : TopologicalSpace X.M := X.topology
@@ -66,7 +66,7 @@ protected theorem SeqMetricComplete.connectedComponent
     SeqMetricComplete S.connectedComponent where
   complete i := (hS.complete i).connectedComponent
 
-protected def SeqBoundedGeometry.connectedComponent
+protected def Bounds.SeqBoundedGeometry.connectedComponent
     {S : PointedRiemannianSeq I} (hS : SeqBoundedGeometry S) :
     SeqBoundedGeometry S.connectedComponent where
   C := hS.C
@@ -81,7 +81,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-protected def BaseInjBound.connectedComponent
+protected def Bounds.BaseInjBound.connectedComponent
     {S : PointedRiemannianSeq I} (hρ : BaseInjBound S) (hS : SeqMetricComplete S) :
     BaseInjBound S.connectedComponent where
   ρ := hρ.ρ
@@ -94,4 +94,4 @@ protected def BaseInjBound.connectedComponent
 
 end InnerProduct
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

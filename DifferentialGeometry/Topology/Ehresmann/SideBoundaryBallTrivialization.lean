@@ -168,7 +168,7 @@ private theorem parameter_radial_transport {P : Y → G} {B : Y → ℝ}
       (fun p hp hb => parameter_boundary_rank hP hB p.1 p.2 (hregb p.2 hp.2 hb))
   let U₀ : TopologicalSpace.Opens (G × Y) := ⟨U, ho⟩
   let sigmaU : SigmaCompactSpace U₀ := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ((𝓘(ℝ, G)).prod I) ho)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ((𝓘(ℝ, G)).prod I) ho)
   have hQr : ContMDiff ((𝓘(ℝ, G)).prod I) 𝓘(ℝ, G × G) ∞
       (fun x : U₀ => Q x) := hQ.comp contMDiff_subtype_val
   have hCr : ContMDiff ((𝓘(ℝ, G)).prod I) 𝓘(ℝ, ℝ) ∞

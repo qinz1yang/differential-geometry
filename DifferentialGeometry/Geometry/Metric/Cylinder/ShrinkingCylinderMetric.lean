@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped EuclideanSpace
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
@@ -18,7 +18,7 @@ open scoped _root_.Manifold ContDiff
 
 def scalarOneShrinkingCylinderMetric (s : ℝ) (hs : s < 1) :
     SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
-  DifferentialGeometry.Diffeomorph.pullbackMetric
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     (scaleMetric (2 * (1 - s)) (mul_pos (by norm_num) (sub_pos.mpr hs)) unitCylinderMetric)
     (cylinderAxialScale (Real.sqrt (2 * (1 - s)))
       (ne_of_gt (Real.sqrt_pos.mpr (mul_pos (by norm_num) (sub_pos.mpr hs))))).symm
@@ -33,7 +33,7 @@ theorem scalarOneShrinkingCylinderMetric_inner (s : ℝ) (hs : s < 1)
   have hsqrt : Real.sqrt c ≠ 0 := (Real.sqrt_pos.mpr hc).ne'
   have hcoefficient : c * ((Real.sqrt c)⁻¹ * (Real.sqrt c)⁻¹) = 1 := by
     rw [← pow_two, inv_pow, Real.sq_sqrt hc.le, mul_inv_cancel₀ hc.ne']
-  have hpull := DifferentialGeometry.Diffeomorph.pullbackMetric_inner
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner
     (scaleMetric c hc unitCylinderMetric) (cylinderAxialScale (Real.sqrt c) hsqrt).symm
       (y, z) (v, a) (w, b)
   have hdiff (V : TangentSpace SpatialNeckCylinderModel (y, z)) :

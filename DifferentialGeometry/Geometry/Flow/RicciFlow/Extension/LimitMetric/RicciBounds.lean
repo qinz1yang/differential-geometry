@@ -11,7 +11,6 @@ public section
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -23,8 +22,6 @@ open _root_.Bundle Filter MeasureTheory Set
 open scoped _root_.Manifold ContDiff Interval _root_.Topology
 open DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -45,11 +42,11 @@ theorem ricciEdgeChartPDE
     (hy : y ∈ interior (extChartAt I α).target)
     (hgood : (extChartAt I α).symm y ∈ chartLeviCivitaGoodSet (I := I) α) :
     derivWithin (fun s => chartGramPi (I := I) (g s) α y) (Set.Ioo a b) t =
-      jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (jet2 (chartGramPi (I := I) (g t) α) y) := by
+      Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (jet2 (chartGramPi (I := I) (g t) α) y) := by
   have hStatic : ContDiffOn ℝ ∞ (chartGramPi (I := I) (g t) α)
       (interior (extChartAt I α).target) := by
     refine contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j => ?_
-    exact (chartGramOnE_contDiffOn (I := I) (g t) α i j).mono interior_subset
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (g t) α i j).mono interior_subset
   have hAt : ContDiffAt ℝ ∞ (chartGramPi (I := I) (g t) α) y :=
     hStatic.contDiffAt (isOpen_interior.mem_nhds hy)
   have hG : DifferentiableAt ℝ (chartGramPi (I := I) (g t) α) y :=
@@ -65,8 +62,8 @@ theorem ricciEdgeChartPDE
   apply chartGramEntryPDE_of_metricPDE g α hgood
     ((extChartAt I α).right_inv (interior_subset hy)) i k
   exact (hpde t (Set.Ioo_subset_Ico_self ht) ((extChartAt I α).symm y)
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i ((extChartAt I α).symm y))
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k ((extChartAt I α).symm y))).mono
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i ((extChartAt I α).symm y))
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k ((extChartAt I α).symm y))).mono
       (fun r hr => hr.1.le)
 
 omit [CompactSpace M]
@@ -77,7 +74,7 @@ theorem ricciEdgeIntegral
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hpde : ∀ r ∈ Set.Ico a b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun u : ℝ => (g u).inner x v w)
@@ -122,7 +119,7 @@ theorem ricciEdgeImproper
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hpde : ∀ r ∈ Set.Ico a b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun u : ℝ => (g u).inner x v w)

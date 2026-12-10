@@ -9,9 +9,8 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
-open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
-open DifferentialGeometry.Topology.Handle
+open DifferentialGeometry.Topology.Morse.Attachment
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 
 namespace DifferentialGeometry.Morse
 

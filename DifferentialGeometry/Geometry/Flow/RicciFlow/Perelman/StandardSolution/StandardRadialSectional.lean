@@ -22,7 +22,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
@@ -60,12 +60,12 @@ theorem metricRm04_shrinkingCylinder_horizontal_lower_bound_of_small_metric_deri
   change EuclideanSpace ℝ (Fin 2) at u v
   let U : TopologicalSpace.Opens (Metric.sphere (0 : E) 1 × ℝ) := ⊤
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ((𝓡 2).prod 𝓘(ℝ)) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ((𝓡 2).prod 𝓘(ℝ)) U.isOpen)
   let y : U := ⟨x, trivial⟩
   have hh := metricRm04_restricted_shrinkingCylinder_horizontal_lower_bound_of_small_metric_derivatives
     ht0 ht1 U (g.restrictOpen U) y hε (by
       intro m hm
-      rw [metricDerivNorm_restrictOpen]
+      rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
       exact hsmall m hm) u v
   have hRm := metricRm04StandardAt_restrictOpen g U y (u, 0) (v, 0) (v, 0) (u, 0)
   erw [DifferentialGeometry.mfderiv_subtype_val (I := (𝓡 2).prod 𝓘(ℝ))] at hRm
@@ -79,22 +79,21 @@ end ShrinkingCylinderSectional
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardRadialSectional.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev StandardRadialSectional.S2 := Metric.sphere (0 : StandardRadialSectional.E3) 1
-private abbrev C := StandardRadialSectional.S2 × ℝ
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 := Metric.sphere (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) 1
+private abbrev C := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     {theta : ℝ} (htheta : 0 ≤ theta) (htheta1 : theta < 1) :
     ∃ R : ℝ, 0 < R ∧ ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 theta →
-      ∀ r : ℝ, R ≤ r → ∃ f : StandardRadialSectional.S2 → StandardRadialSectional.E3,
+      ∀ r : ℝ, R ≤ r → ∃ f : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3,
         IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
-        frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) = range f ∧
-        ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
+        frontier (Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r) = range f ∧
+        ∀ (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
           (1 / 16 : ℝ) *
             ((S.val.metric t).inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z u) *
               (S.val.metric t).inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z v) -
@@ -103,8 +102,8 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
               (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z v)
               (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z u) := by
   classical
-  let _ : IsManifold (𝓡 2) ∞ StandardRadialSectional.S2 := inferInstance
-  let _ : IsManifold (𝓡 2) 1 StandardRadialSectional.S2 := inferInstance
+  let _ : IsManifold (𝓡 2) ∞ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 := inferInstance
+  let _ : IsManifold (𝓡 2) 1 DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 := inferInstance
   let _ : IsManifold IC ∞ C := inferInstance
   let _ : IsManifold IC 1 C := inferInstance
   let _ : TopologicalSpace (Bundle.TotalSpace (EuclideanSpace ℝ (Fin 2) × ℝ)
@@ -114,9 +113,9 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
   let _ : VectorBundle ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
       (TangentSpace IC : C → Type) := inferInstance
   let P (S : StandardSolution) (t r : ℝ) : Prop :=
-    ∃ f : StandardRadialSectional.S2 → StandardRadialSectional.E3, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
-      frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) = range f ∧
-      ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
+    ∃ f : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
+      frontier (Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r) = range f ∧
+      ∀ (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
         (1 / 16 : ℝ) *
           ((S.val.metric t).inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z u) *
             (S.val.metric t).inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z v) -
@@ -137,7 +136,7 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     exact not_not.mp fun hn => h ⟨S, t, r, ht, hr, hn⟩
   choose S time r htime hr hfail using hbad
   have hrpos (n : ℕ) : 0 < r n := (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one).trans_le (hr n)
-  let x (n : ℕ) : StandardRadialSectional.E3 := r n • (Geometry.Neck.spherePoint : StandardRadialSectional.E3)
+  let x (n : ℕ) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3 := r n • (Geometry.Neck.spherePoint : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3)
   have hxnorm (n : ℕ) : ‖x n‖ = r n := by
     simp only [x, norm_smul, Real.norm_eq_abs, abs_of_pos (hrpos n), norm_eq_of_mem_sphere, mul_one]
   have hescape : Tendsto (fun n =>
@@ -160,9 +159,9 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
       (hescape.comp hsigma.tendsto_atTop)
   let K : Set C := univ ×ˢ ({0} : Set ℝ)
   have hK : IsCompact K := isCompact_univ.prod isCompact_singleton
-  have hcp := (hconv K hK 2).change_reference hK (shrinkingCylinderMetric (E := StandardRadialSectional.E3) t)
+  have hcp := (hconv K hK 2).change_reference hK (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) t)
   obtain ⟨N, hN⟩ := hcp (1 / 1000) (by norm_num)
-  have hsec : ∀ᶠ n in atTop, ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
+  have hsec : ∀ᶠ n in atTop, ∀ (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
       (1 / 16 : ℝ) * ((G n).inner (z, 0) (u, 0) (u, 0) *
         (G n).inner (z, 0) (v, 0) (v, 0) - ((G n).inner (z, 0) (u, 0) (v, 0)) ^ 2) ≤
       metricRm04StandardAt (G n) (z, 0) (u, 0) (v, 0) (v, 0) (u, 0) := by
@@ -171,10 +170,10 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     apply metricRm04_shrinkingCylinder_horizontal_lower_bound_of_small_metric_derivatives
       ht.1 (ht.2.trans_lt htheta1) (G n) (z, 0) (le_refl (1 / 1000)) _ u v
     intro j hj
-    exact (derivNorm_le_sup hK hj (G n) _ _ (by exact ⟨mem_univ z, rfl⟩)).trans (hN n hn).le
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hK hj (G n) _ _ (by exact ⟨mem_univ z, rfl⟩)).trans (hN n hn).le
   obtain ⟨n, hnlocal, hnsec⟩ := ((hlocal K hK).and hsec).exists
   obtain ⟨U, hU, hKU, hUF, hmetric⟩ := hnlocal
-  have hradial (z : StandardRadialSectional.S2) : F n (z, 0) = r (sigma (psi n)) •
+  have hradial (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2) : F n (z, 0) = r (sigma (psi n)) •
       Geometry.Neck.StandardCap.pointedInitialRotation (x (sigma (psi n))) z.val := by
     simpa only [Function.comp_apply, hxnorm, add_zero] using hpolar n (z, 0)
   have hout := isSmoothEmbedding_and_frontier_and_tangent_sectional_lower_bound_of_radial_chart
@@ -185,25 +184,25 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     (Geometry.Neck.StandardCap.pointedInitialRotation (x (sigma (psi n)))) hradial
   exact hfail (sigma (psi n)) ⟨(fun z => F n (z, 0)), hout⟩
 
-open TopologicalSpace DifferentialGeometry.Tensor0SBundle
+open TopologicalSpace
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Connection
 open scoped ENNReal BigOperators
-private local instance (U : Opens StandardRadialSectional.E3) : SigmaCompactSpace U :=
+private local instance (U : Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound_of_metric_close
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
     ∃ R ε : ℝ, 0 < R ∧ 0 < ε ∧
       ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 θ → ∀ r : ℝ, R ≤ r →
-      ∀ (U : Opens StandardRadialSectional.E3), frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) ⊆ U →
+      ∀ (U : Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3), frontier (Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r) ⊆ U →
       ∀ g : SmoothRiemannianMetric (𝓡 3) U,
-      (∀ x : U, x.val ∈ frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) → ∀ j ≤ 2,
+      (∀ x : U, x.val ∈ frontier (Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r) → ∀ j ≤ 2,
         metricDerivNorm j g ((S.val.metric t).restrictOpen U)
-          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
-      ∃ f : StandardRadialSectional.S2 → U, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
-        frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) = range (Subtype.val ∘ f) ∧
-        ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ ε) →
+      ∃ f : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 → U, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
+        frontier (Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r) = range (Subtype.val ∘ f) ∧
+        ∀ (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
           (1 / 128 : ℝ) *
             (g.inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z u) *
               g.inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z v) -
@@ -235,11 +234,11 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound_of_m
   refine ⟨R, ε, hR, hε, ?_⟩
   intro S t ht r hr U hball g hclose
   obtain ⟨f₀, hf₀, hfront, hsec⟩ := hradial S t ht r hr
-  have hmem (z : StandardRadialSectional.S2) : f₀ z ∈ U := hball (hfront.symm ▸ mem_range_self z)
-  let f : StandardRadialSectional.S2 → U := fun z => ⟨f₀ z, hmem z⟩
+  have hmem (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2) : f₀ z ∈ U := hball (hfront.symm ▸ mem_range_self z)
+  let f : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 → U := fun z => ⟨f₀ z, hmem z⟩
   have hf : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen (𝓡 2) (𝓡 3) U f hf₀
-  have hd (z : StandardRadialSectional.S2) : mfderiv (𝓡 2) (𝓡 3) f z = mfderiv (𝓡 2) (𝓡 3) f₀ z :=
+  have hd (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2) : mfderiv (𝓡 2) (𝓡 3) f z = mfderiv (𝓡 2) (𝓡 3) f₀ z :=
     (DifferentialGeometry.mfderiv_subtypeVal_comp f z).symm
   refine ⟨f, hf, hfront, ?_⟩
   intro z u v
@@ -247,7 +246,7 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound_of_m
   have hcp (j : ℕ) (hj : j ≤ 2) : metricDerivNorm j g G G (f z) ≤ δ := by
     have hb := hreference U S t ht g G j hj (f z)
     have hs : (∑ k ∈ Finset.range 3, metricDerivNorm k g G
-        (Geometry.Neck.StandardCap.metric.restrictOpen U) (f z)) ≤ 3 * ε := by
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (f z)) ≤ 3 * ε := by
       calc
         _ ≤ ∑ _k ∈ Finset.range 3, ε := Finset.sum_le_sum fun k hk =>
           hclose (f z) (hfront.symm ▸ mem_range_self z) k (by have := Finset.mem_range.mp hk; omega)
@@ -293,19 +292,19 @@ theorem exists_uniform_standard_radial_image_frontier_tangent_sectional_lower_bo
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
     ∃ R ε : ℝ, 0 < R ∧ 0 < ε ∧
       ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 θ → ∀ r : ℝ, R ≤ r →
-      ∀ (U : Opens StandardRadialSectional.E3), Metric.closedBall (0 : StandardRadialSectional.E3) r ⊆ U →
-      ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace StandardRadialSectional.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+      ∀ (U : Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3), Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r ⊆ U →
+      ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
         (g : SmoothRiemannianMetric (𝓡 3) M) (Ψ : U → M)
         (hΨ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Ψ), Function.Injective Ψ →
       ∀ (q : ℝ) (hq : 0 < q),
-      (∀ x : U, x.val ∈ frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) → ∀ j ≤ 2,
+      (∀ x : U, x.val ∈ frontier (Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r) → ∀ j ≤ 2,
         metricDerivNorm j (localPullMetric (scaleMetric q hq g) Ψ hΨ)
-          ((S.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
-      ∃ f : StandardRadialSectional.S2 → U, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
-        frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) = range (Subtype.val ∘ f) ∧
+          ((S.val.metric t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ ε) →
+      ∃ f : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2 → U, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
+        frontier (Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r) = range (Subtype.val ∘ f) ∧
         IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (Ψ ∘ f) ∧
-        frontier (Ψ '' {x : U | x.val ∈ Metric.closedBall (0 : StandardRadialSectional.E3) r}) = range (Ψ ∘ f) ∧
-        ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
+        frontier (Ψ '' {x : U | x.val ∈ Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r}) = range (Ψ ∘ f) ∧
+        ∀ (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
           (q / 128) *
             (g.inner ((Ψ ∘ f) z) (mfderiv (𝓡 2) (𝓡 3) (Ψ ∘ f) z u)
                 (mfderiv (𝓡 2) (𝓡 3) (Ψ ∘ f) z u) *
@@ -326,15 +325,15 @@ theorem exists_uniform_standard_radial_image_frontier_tangent_sectional_lower_bo
   have hΨopen := hΨ.isLocalHomeomorph.isOpenEmbedding_of_injective hinj
   have hΨsmooth := Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hΨ hinj
   refine ⟨f, hf, hfront, hΨsmooth.comp hf (by simp), ?_, ?_⟩
-  · have hcompact : IsCompact {x : U | x.val ∈ Metric.closedBall (0 : StandardRadialSectional.E3) r} :=
-      _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' (isCompact_closedBall (0 : StandardRadialSectional.E3) r)
+  · have hcompact : IsCompact {x : U | x.val ∈ Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r} :=
+      _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' (isCompact_closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r)
         (fun x hx => ⟨⟨x, hball hx⟩, rfl⟩)
     rw [← DifferentialGeometry.Topology.Embedding.image_frontier_of_isOpenEmbedding_of_isCompact
       hΨopen hcompact]
-    have hprefront : frontier {x : U | x.val ∈ Metric.closedBall (0 : StandardRadialSectional.E3) r} = range f := by
+    have hprefront : frontier {x : U | x.val ∈ Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r} = range f := by
       have hp := U.isOpenEmbedding'.isOpenMap.preimage_frontier_eq_frontier_preimage
-        continuous_subtype_val (Metric.closedBall (0 : StandardRadialSectional.E3) r)
-      change frontier ((Subtype.val : U → StandardRadialSectional.E3) ⁻¹' Metric.closedBall (0 : StandardRadialSectional.E3) r) = range f
+        continuous_subtype_val (Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r)
+      change frontier ((Subtype.val : U → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) ⁻¹' Metric.closedBall (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional.E3) r) = range f
       rw [← hp, hfront]
       ext x
       simp only [mem_preimage, mem_range, Function.comp_apply]

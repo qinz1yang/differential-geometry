@@ -7,38 +7,28 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg
     riemannianFiberNormSq_add_le riemannianFiberNormSq_sub_le)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped BigOperators Manifold ContDiff
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.HasMoserTameBounds
 
-open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
-namespace RicciFlow
-namespace IntrinsicSpectral
-open DifferentialGeometry.Analysis.Elliptic
+
+
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open RicciDeTurckLowOrder
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -49,7 +39,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 section Families
 
-theorem HasMoserTameBounds.connectionDifferenceLowOrderOperator
+theorem connectionDifferenceLowOrderOperator
     (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
     ∃ (A : ℕ → ℝ) (S : ℝ),
@@ -57,13 +47,13 @@ theorem HasMoserTameBounds.connectionDifferenceLowOrderOperator
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g g₁) := by
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g g₁) := by
   obtain ⟨Q, Kop, hcl⟩ : ∃ Q Kop : SmoothCcTensor g 3 3,
       ∀ g₁ : SmoothRiemannianMetric I M,
-        RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g g₁ =
-          ccOperatorFieldComp (I := I) (M := M) g 3 3 3 Q
-            (ccOperatorFieldComp (I := I) (M := M) g 3 3 3
-              (slotInsertEndoCc (I := I) (M := M) g 2
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g g₁ =
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 3 3 Q
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 3 3 3
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 2
                 (metricComparisonEndomorphismField (I := I) (M := M) g g₁)) Kop) :=
     ⟨_, _, fun _ => rfl⟩
   obtain ⟨AQ, SQ, hQ⟩ := HasMoserTameBounds.const (I := I) (M := M) g Q
@@ -80,7 +70,7 @@ theorem HasMoserTameBounds.connectionDifferenceLowOrderOperator
     SQ (SF * SK) _ _ (hQ T)
     (happ T AF AK SF SK _ _ (hF T g₁ P hpert) (hK T))
 
-theorem HasMoserTameBounds.ricciConnectionPrincipalCoefficient
+theorem ricciConnectionPrincipalCoefficient
     (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
     ∃ (A : ℕ → ℝ) (S : ℝ),
@@ -88,22 +78,22 @@ theorem HasMoserTameBounds.ricciConnectionPrincipalCoefficient
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient (I := I) (M := M) g g₁) := by
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient (I := I) (M := M) g g₁) := by
   obtain ⟨AC, SC, hCw⟩ := HasMoserTameBounds.connectionDifferenceLowOrderOperator (I := I) (M := M) g hδ₀0 hδ₀
   obtain ⟨AP, SP, hP⟩ := HasMoserTameBounds.const (I := I) (M := M) g
-    (permCoeff (I := I) (M := M) g ricciConnectionDifferenceDerivativeCyclicPermutation)
+    (permCoeff (I := I) (M := M) g Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation)
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 4 4 4
   refine ⟨fun n => C n *
       ((Real.sqrt (Module.finrank ℝ E : ℝ) * SC) ^ 2 * AP n +
         SP ^ 2 * ((Module.finrank ℝ E : ℝ) * AC n)),
     SP * (Real.sqrt (Module.finrank ℝ E : ℝ) * SC), ?_⟩
   intro T g₁ P hpert
-  rw [RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient]
   exact happ T AP (fun n => (Module.finrank ℝ E : ℝ) * AC n) SP
     (Real.sqrt (Module.finrank ℝ E : ℝ) * SC) _ _ (hP T)
     (HasMoserTameBounds.slotExtend (I := I) (M := M) (hCw T g₁ P hpert))
 
-theorem HasMoserTameBounds.ricciConnectionDifferenceDerivativeMetricWeight
+theorem ricciConnectionDifferenceDerivativeMetricWeight
     (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
     ∃ (A : ℕ → ℝ) (S : ℝ),
@@ -113,7 +103,7 @@ theorem HasMoserTameBounds.ricciConnectionDifferenceDerivativeMetricWeight
         ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeMetricWeight
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeMetricWeight
             (I := I) (M := M) g g₁ T) := by
   obtain ⟨AF, SF, hF⟩ :=
     HasMoserTameBounds.metricComparisonEndomorphismSlot (I := I) (M := M) g 1 hδ₀0 hδ₀
@@ -122,33 +112,33 @@ theorem HasMoserTameBounds.ricciConnectionDifferenceDerivativeMetricWeight
       SF ^ 2 * 1), SF * ((Module.finrank ℝ E : ℝ) * δ₀), ?_⟩
   intro T hTsup g₁ P hpert
   have hself := HasMoserTameBounds.reference (I := I) (M := M) hδ₀0 hTsup
-  rw [RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeMetricWeight]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeMetricWeight]
   have happEq :
-      operatorFieldApply (I := I) (M := M) g 2 2
-          (slotInsertEndoCc (I := I) (M := M) g 1
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g g₁)) T =
-        ccOperatorFieldComp (I := I) (M := M) g 0 2 2
-          (slotInsertEndoCc (I := I) (M := M) g 1
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 2 2
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g g₁)) T :=
-    (operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g 2 2
-      (slotInsertEndoCc (I := I) (M := M) g 1
+    (OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g 2 2
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g g₁)) T).symm
   rw [happEq]
   exact happ T AF (fun _ => 1) SF ((Module.finrank ℝ E : ℝ) * δ₀) _ _
     (hF T g₁ P hpert) hself
 
-theorem HasMoserTameBounds.curvatureDecompositionMonomialCoefficient
+theorem curvatureDecompositionMonomialCoefficient
     (g : SmoothRiemannianMetric I M)
     {A : ℕ → ℝ} {S : ℝ} :
     ∃ (A' : ℕ → ℝ) (S' : ℝ),
       ∀ (T Y : SmoothCcTensor g 0 2) (σ : Equiv.Perm (Fin 4)),
         HasMoserTameBounds (I := I) (M := M) g T A S Y →
         HasMoserTameBounds (I := I) (M := M) g T A' S'
-          (curvatureDecompositionMonomialCoeffField (I := I) (M := M) g g
+          (Curvature.curvatureDecompositionMonomialCoeffField (I := I) (M := M) g g
             (ccTensorUnitValueSection (I := I) (M := M) g Y)
             (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g Y) σ) := by
   obtain ⟨AL, SL, hL⟩ := HasMoserTameBounds.const (I := I) (M := M) g
-    (TensorSpectral.cometricDoublePairTraceCoefficient (I := I) (M := M) g g)
+    (RicciLinearization.PalatiniDecomposition.cometricDoublePairTraceCoefficient (I := I) (M := M) g g)
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 4 6 2
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   set sfr : ℝ := Real.sqrt fr with hsfr_def
@@ -157,15 +147,15 @@ theorem HasMoserTameBounds.curvatureDecompositionMonomialCoefficient
         SL ^ 2 * (fr * (fr * (fr * (fr * A n))))),
     SL * (sfr * (sfr * (sfr * (sfr * S)))), ?_⟩
   intro T Y σ hY
-  have hiter : slotExtendIter (I := I) (M := M) g 0 2 4 Y =
-      DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g 3 5
-        (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g 2 4
-          (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g 1 3
-            (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g 0 2 Y))) := rfl
+  have hiter : Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 4 Y =
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 3 5
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 4
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 3
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 2 Y))) := rfl
   have hslots : HasMoserTameBounds (I := I) (M := M) g T
       (fun n => fr * (fr * (fr * (fr * A n))))
       (sfr * (sfr * (sfr * (sfr * S))))
-      (slotExtendIter (I := I) (M := M) g 0 2 4 Y) := by
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 4 Y) := by
     rw [hiter]
     exact HasMoserTameBounds.slotExtend (I := I) (M := M)
       (HasMoserTameBounds.slotExtend (I := I) (M := M)
@@ -176,7 +166,7 @@ theorem HasMoserTameBounds.curvatureDecompositionMonomialCoefficient
     (sfr * (sfr * (sfr * (sfr * S)))) _ _ (hL T)
     (HasMoserTameBounds.permuteCovariantSlots (I := I) (M := M) (monoPerm σ) hslots)
 
-theorem HasMoserTameBounds.ricciConnectionDifferenceDerivativeTransposedCoefficient
+theorem ricciConnectionDifferenceDerivativeTransposedCoefficient
     (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
     ∃ (A : ℕ → ℝ) (S : ℝ),
@@ -186,7 +176,7 @@ theorem HasMoserTameBounds.ricciConnectionDifferenceDerivativeTransposedCoeffici
         ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient
             (I := I) (M := M) g g₁ T) := by
   obtain ⟨AW, SW, hW⟩ :=
     HasMoserTameBounds.ricciConnectionDifferenceDerivativeMetricWeight (I := I) (M := M) g hδ₀0 hδ₀
@@ -195,14 +185,14 @@ theorem HasMoserTameBounds.ricciConnectionDifferenceDerivativeTransposedCoeffici
   refine ⟨fun n => 2 * (A' n + A' n),
     Real.sqrt (2 * S' ^ 2 + 2 * S' ^ 2), ?_⟩
   intro T hTsup g₁ P hpert
-  rw [RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient,
-    RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial,
-    RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient,
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial,
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial]
   exact HasMoserTameBounds.sub (I := I) (M := M)
-    (hmono T _ ricciConnectionDifferenceDerivativeCyclicPermutation (hW T hTsup g₁ P hpert))
-    (hmono T _ ricciConnectionDifferenceDerivativeFirstPairSwap (hW T hTsup g₁ P hpert))
+    (hmono T _ Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation (hW T hTsup g₁ P hpert))
+    (hmono T _ DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.ricciConnectionDifferenceDerivativeFirstPairSwap (hW T hTsup g₁ P hpert))
 
-theorem HasMoserTameBounds.ricciConnectionDifferenceTopOrderCoefficient
+theorem ricciConnectionDifferenceTopOrderCoefficient
     (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
     ∃ (A : ℕ → ℝ) (S : ℝ),
@@ -212,7 +202,7 @@ theorem HasMoserTameBounds.ricciConnectionDifferenceTopOrderCoefficient
         ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
             (I := I) (M := M) g g₁ T) := by
   obtain ⟨AT, ST, hT⟩ :=
     HasMoserTameBounds.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g hδ₀0 hδ₀
@@ -220,14 +210,14 @@ theorem HasMoserTameBounds.ricciConnectionDifferenceTopOrderCoefficient
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 4 4 2
   refine ⟨fun n => C n * (SD ^ 2 * AT n + ST ^ 2 * AD n), ST * SD, ?_⟩
   intro T hTsup g₁ P hpert
-  rw [RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient]
   exact happ T AT AD ST SD _ _ (hT T hTsup g₁ P hpert) (hD T g₁ P hpert)
 
 end Families
 
 section LieDecomposition
 
-theorem HasMoserTameBounds.movingMetricCurvatureDecompositionMonomialCoefficient
+theorem movingMetricCurvatureDecompositionMonomialCoefficient
     (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) {A : ℕ → ℝ} {S : ℝ} :
     ∃ (A' : ℕ → ℝ) (S' : ℝ),
@@ -237,7 +227,7 @@ theorem HasMoserTameBounds.movingMetricCurvatureDecompositionMonomialCoefficient
         ∀ (Y : SmoothCcTensor g 0 2) (σ : Equiv.Perm (Fin 4)),
         HasMoserTameBounds (I := I) (M := M) g T A S Y →
         HasMoserTameBounds (I := I) (M := M) g T A' S'
-          (curvatureDecompositionMonomialCoeffField (I := I) (M := M) g g₁
+          (Curvature.curvatureDecompositionMonomialCoeffField (I := I) (M := M) g g₁
             (ccTensorUnitValueSection (I := I) (M := M) g Y)
             (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g Y) σ) := by
   obtain ⟨AL, SL, hL⟩ := HasMoserTameBounds.cometricDoublePairTraceCoefficient (I := I) (M := M) g hδ₀0 hδ₀
@@ -249,15 +239,15 @@ theorem HasMoserTameBounds.movingMetricCurvatureDecompositionMonomialCoefficient
         SL ^ 2 * (fr * (fr * (fr * (fr * A n))))),
     SL * (sfr * (sfr * (sfr * (sfr * S)))), ?_⟩
   intro T g₁ P hpert Y σ hY
-  have hiter : slotExtendIter (I := I) (M := M) g 0 2 4 Y =
-      DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g 3 5
-        (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g 2 4
-          (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g 1 3
-            (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g 0 2 Y))) := rfl
+  have hiter : Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 4 Y =
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 3 5
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 4
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 3
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 2 Y))) := rfl
   have hslots : HasMoserTameBounds (I := I) (M := M) g T
       (fun n => fr * (fr * (fr * (fr * A n))))
       (sfr * (sfr * (sfr * (sfr * S))))
-      (slotExtendIter (I := I) (M := M) g 0 2 4 Y) := by
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 4 Y) := by
     rw [hiter]
     exact HasMoserTameBounds.slotExtend (I := I) (M := M)
       (HasMoserTameBounds.slotExtend (I := I) (M := M)
@@ -268,7 +258,7 @@ theorem HasMoserTameBounds.movingMetricCurvatureDecompositionMonomialCoefficient
     (sfr * (sfr * (sfr * (sfr * S)))) _ _ (hL T g₁ P hpert)
     (HasMoserTameBounds.permuteCovariantSlots (I := I) (M := M) (monoPerm σ) hslots)
 
-theorem HasMoserTameBounds.lieDecomposition2 (g : SmoothRiemannianMetric I M)
+theorem lieDecomposition2 (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
     ∃ (A : ℕ → ℝ) (S : ℝ),
       ∀ (T : SmoothCcTensor g 0 2),
@@ -276,12 +266,12 @@ theorem HasMoserTameBounds.lieDecomposition2 (g : SmoothRiemannianMetric I M)
           (T.toSection x) ≤ ((Module.finrank ℝ E : ℝ) * δ₀) ^ 2) →
         ∀ {δ : ℝ}, 0 ≤ δ → δ ≤ δ₀ → δ < 1 →
         ∀ (hδg : gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g T) δ)
+            (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ)
           (hδZ : gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
+            (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
           {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (DifferentialGeometry.RicciFlow.IntrinsicSpectral.lieDecomposition2
+          (DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2
             (I := I) (M := M) g T hδg hδZ s) := by
   obtain ⟨AY, SY, hY⟩ := HasMoserTameBounds.symmetrization (I := I) (M := M) g hδ₀0
   obtain ⟨AM, SM, hM⟩ :=
@@ -295,37 +285,37 @@ theorem HasMoserTameBounds.lieDecomposition2 (g : SmoothRiemannianMetric I M)
     metricPerturbationPath_isControlledMetricPerturbation (I := I) (M := M) g T hδ0 hδ_le hδ_lt hδg hδZ hTsup hs
   have hmono : ∀ σ : Equiv.Perm (Fin 4),
       HasMoserTameBounds (I := I) (M := M) g T AM SM
-        (curvatureDecompositionMonomialCoeffField (I := I) (M := M) g
+        (Curvature.curvatureDecompositionMonomialCoeffField (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδg hδZ s)
           (ccTensorUnitValueSection (I := I) (M := M) g
-            (ccTensor02Symm (I := I) (M := M) g T))
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T))
           (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g
-            (ccTensor02Symm (I := I) (M := M) g T)) σ) :=
-    fun σ => hM T _ _ hpert (ccTensor02Symm (I := I) (M := M) g T) σ (hY T hTsup)
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T)) σ) :=
+    fun σ => hM T _ _ hpert (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T) σ (hY T hTsup)
   have hAM : ∀ n, 0 ≤ AM n :=
-    fun n => HasMoserTameBounds.coefficient_nonneg (I := I) (M := M) (hmono ricciConnectionDifferenceDerivativeCyclicPermutation) n
-  have hSM : 0 ≤ SM := (hmono ricciConnectionDifferenceDerivativeCyclicPermutation).1
+    fun n => HasMoserTameBounds.coefficient_nonneg (I := I) (M := M) (hmono Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation) n
+  have hSM : 0 ≤ SM := (hmono Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation).1
   have hscal : ∀ i : Fin 3,
       HasMoserTameBounds (I := I) (M := M) g T AM SM
-        (lieDecompositionEps i •
-          curvatureDecompositionMonomialCoeffField (I := I) (M := M) g
+        (Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps i •
+          Curvature.curvatureDecompositionMonomialCoeffField (I := I) (M := M) g
             (metricPerturbationPath (I := I) g T 0 hδg hδZ s)
             (ccTensorUnitValueSection (I := I) (M := M) g
-              (ccTensor02Symm (I := I) (M := M) g T))
+              (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T))
             (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g
-              (ccTensor02Symm (I := I) (M := M) g T)) (lieDecompositionQ i)) := by
+              (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g T)) (Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ i)) := by
     intro i
-    have heps : |lieDecompositionEps i| ≤ (1 : ℝ) := by
-      fin_cases i <;> simp [lieDecompositionEps]
-    have heps2 : lieDecompositionEps i ^ 2 ≤ 1 := by
-      nlinarith [abs_nonneg (lieDecompositionEps i), sq_abs (lieDecompositionEps i), heps]
+    have heps : |Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps i| ≤ (1 : ℝ) := by
+      fin_cases i <;> simp [Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps]
+    have heps2 : Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps i ^ 2 ≤ 1 := by
+      nlinarith [abs_nonneg (Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps i), sq_abs (Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps i), heps]
     refine HasMoserTameBounds.mono (I := I) (M := M)
-      (HasMoserTameBounds.smul (I := I) (M := M) (lieDecompositionEps i)
-        (hmono (lieDecompositionQ i))) (fun n => ?_) ?_
+      (HasMoserTameBounds.smul (I := I) (M := M) (Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps i)
+        (hmono (Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ i))) (fun n => ?_) ?_
     · nlinarith [hAM n]
-    · nlinarith [hSM, abs_nonneg (lieDecompositionEps i)]
-  rw [DifferentialGeometry.RicciFlow.IntrinsicSpectral.lieDecomposition2,
-    deTurckLieCovariantDerivativeDecompositionC2Family_eq_ccTensor02Symm_weight,
+    · nlinarith [hSM, abs_nonneg (Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps i)]
+  rw [DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2,
+    RicciLinearization.PalatiniDecomposition.deTurckLieCovariantDerivativeDecompositionC2Family_eq_ccTensor02Symm_weight,
     Fin.sum_univ_three]
   have hsum := HasMoserTameBounds.add (I := I) (M := M)
     (HasMoserTameBounds.add (I := I) (M := M) (hscal 0) (hscal 1)) (hscal 2)
@@ -340,6 +330,6 @@ theorem HasMoserTameBounds.lieDecomposition2 (g : SmoothRiemannianMetric I M)
 
 end LieDecomposition
 
-end IntrinsicSpectral
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.HasMoserTameBounds

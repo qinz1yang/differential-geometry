@@ -10,18 +10,17 @@ public section
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Perelman (lVelocity)
+open DifferentialGeometry.Geometry.Metric.Defs (lVelocity)
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lVelocity_comp_of_hasDerivAt
     {gamma : ℝ → M} {r : ℝ → ℝ} {u v : ℝ}
     (hgamma : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma (r u))
@@ -31,7 +30,7 @@ theorem lVelocity_comp_of_hasDerivAt
     modelLinearMapToTangent (x := u) (y := r u)
       (A := ContinuousLinearMap.toSpanSingleton ℝ v)
   have hrM : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) r u A :=
-    HasFDerivAt.hasMFDerivAt_model hr.hasFDerivAt
+    DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model hr.hasFDerivAt
   have hcomp := hgamma.hasMFDerivAt.comp u hrM
   have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
   rw [tangentLinearMapToModel_comp] at hmodel
@@ -51,8 +50,8 @@ theorem lVelocity_comp_of_hasDerivAt
     tangentSpaceModelContinuousLinearEquiv_apply,
     tangentSpaceModelContinuousLinearEquiv_symm_apply, map_smul] using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lVelocity_comp_affine_time
     (alpha : ℝ → M) (b q u : ℝ) (hq : q ≠ 0) :
     lVelocity (I := I) (fun t => alpha (b + t / q)) u =

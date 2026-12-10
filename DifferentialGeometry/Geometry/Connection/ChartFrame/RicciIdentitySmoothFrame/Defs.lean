@@ -27,7 +27,7 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 noncomputable def chartFrameNormFiber
     (g : SmoothRiemannianMetric I M) (α : M) (b : M)
     (i : Fin (Module.finrank ℝ E)) : TangentSpace I b :=
-  let v : TangentSpace I b := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b
+  let v : TangentSpace I b := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b
   let raw : TangentSpace I b :=
     v - ∑ j : Fin i.val,
       (g.inner b v

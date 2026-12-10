@@ -43,13 +43,13 @@ private lemma contMDiffOn_extChartSymm_toEuclideanSymm (α : M) :
   have h_maps : MapsTo (fun y : EuclN => (toEuclidean (E := E)).symm y)
       (chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := by
     intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   exact h_outer.comp h_inner.contMDiffOn h_maps
 
 def pouCoeffPushed
     (ρ : SmoothPartitionOfUnity M I M Set.univ) (β : M) : EuclN → ℝ :=
-  chartPushedRaw I β (fun x => (ρ β : C^∞⟮I, M; ℝ⟯) x)
+  Integration.Measure.Chart.chartPushedRaw I β (fun x => (ρ β : C^∞⟮I, M; ℝ⟯) x)
 
 omit [IsManifold I ∞ M] in
 theorem crossChart_pushed_eq_pou_mul_comp_on_overlap
@@ -57,7 +57,7 @@ theorem crossChart_pushed_eq_pou_mul_comp_on_overlap
     {y : EuclN} (hy : y ∈ chartOverlapEuclid (I := I) (M := M) β α) :
     chartPushed (I := I) (M := M) ρ β u y =
       pouCoeffPushed (I := I) (M := M) ρ β y *
-        chartPushedRaw I α u (chartTransitionEuclid (I := I) (M := M) β α y) := by
+        Integration.Measure.Chart.chartPushedRaw I α u (chartTransitionEuclid (I := I) (M := M) β α y) := by
   classical
   rcases hy with ⟨z, ⟨x, hx_in, hxz⟩, hzy⟩
   have hx_β : x ∈ (chartAt H β).source := hx_in.1
@@ -77,7 +77,7 @@ theorem crossChart_pushed_eq_pou_mul_comp_on_overlap
   have h_pou : pouCoeffPushed (I := I) (M := M) ρ β y =
       (ρ β : C^∞⟮I, M; ℝ⟯) x := by
     unfold pouCoeffPushed
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target_β, h_symm_y]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target_β, h_symm_y]
   have h_T_eq : chartTransitionEuclid (I := I) (M := M) β α y =
       (toEuclidean (E := E)) (extChartAt I α x) := by
     rw [hy_eq]
@@ -88,9 +88,9 @@ theorem crossChart_pushed_eq_pou_mul_comp_on_overlap
     have hx_α_ext : x ∈ (extChartAt I α).source := by
       rw [extChartAt_source (I := I)]; exact hx_α
     exact ⟨extChartAt I α x, (extChartAt I α).map_source hx_α_ext, rfl⟩
-  have h_comp : chartPushedRaw I α u (chartTransitionEuclid (I := I) (M := M) β α y) =
+  have h_comp : Integration.Measure.Chart.chartPushedRaw I α u (chartTransitionEuclid (I := I) (M := M) β α y) =
       u x := by
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α u h_Ty_target_α, h_T_eq,
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α u h_Ty_target_α, h_T_eq,
       (toEuclidean (E := E)).symm_apply_apply]
     have hx_α_ext : x ∈ (extChartAt I α).source := by
       rw [extChartAt_source (I := I)]; exact hx_α
@@ -109,7 +109,7 @@ lemma pouCoeffPushed_contDiffOn
       (chartTargetEuclid (I := I) (M := M) β) := by
     intro y hy
     unfold pouCoeffPushed
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy]
   have h_chart_symm : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I β).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) β) :=
@@ -137,7 +137,7 @@ theorem crossChart_transfer_bound
           ‖iteratedFDeriv ℝ j (chartPushed (I := I) (M := M) ρ β u)
               ((toEuclidean (E := E)) (extChartAt I β x))‖ ≤
             C * ∑ i ∈ Finset.range (j + 1),
-              ‖iteratedFDeriv ℝ i (chartPushedRaw I α u)
+              ‖iteratedFDeriv ℝ i (Integration.Measure.Chart.chartPushedRaw I α u)
                 (chartTransitionEuclid (I := I) (M := M) β α
                   ((toEuclidean (E := E)) (extChartAt I β x)))‖ := by
   classical
@@ -147,7 +147,7 @@ theorem crossChart_transfer_bound
   have hΩα_open : IsOpen Ωα := chartOverlapEuclid_isOpen (I := I) (M := M) α β
   set fβ : M → EuclN := fun x => (toEuclidean (E := E)) (extChartAt I β x) with hfβ_def
   have hK_E_compact : IsCompact (fβ '' K_M) :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) β hK_compact hK_β
+    Tools.chartImage_isCompact_of_compact_in_source (I := I) (M := M) β hK_compact hK_β
   have hK_E_sub : fβ '' K_M ⊆ Ωβ :=
     kEuclid_subset_overlap (I := I) (M := M) β α hK_β hK_α
   have hT_contDiffOn : ContDiffOn ℝ ∞
@@ -169,12 +169,12 @@ theorem crossChart_transfer_bound
   set y : EuclN := fβ x with hy_def
   have hy_mem_image : y ∈ fβ '' K_M := ⟨x, hx, rfl⟩
   have hy_overlap : y ∈ Ωβ := hK_E_sub hy_mem_image
-  have hraw_contDiffOn : ContDiffOn ℝ ∞ (chartPushedRaw I α u) Ωα := by
-    have hΨ_eqOn : Set.EqOn (chartPushedRaw I α u)
+  have hraw_contDiffOn : ContDiffOn ℝ ∞ (Integration.Measure.Chart.chartPushedRaw I α u) Ωα := by
+    have hΨ_eqOn : Set.EqOn (Integration.Measure.Chart.chartPushedRaw I α u)
         (fun z => u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
         (chartTargetEuclid (I := I) (M := M) α) := by
       intro z hz
-      exact chartPushedRaw_apply_of_mem (I := I) (M := M) α u hz
+      exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α u hz
     have h_chart_symm : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
         (fun z : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm z))
         (chartTargetEuclid (I := I) (M := M) α) :=
@@ -193,12 +193,12 @@ theorem crossChart_transfer_bound
     exact (h_target_contDiffOn.congr hΨ_eqOn).mono hΩα_sub_target
   have h_eqOn_prod : Set.EqOn (chartPushed (I := I) (M := M) ρ β u)
       (fun z => pouCoeffPushed (I := I) (M := M) ρ β z *
-        chartPushedRaw I α u (chartTransitionEuclid (I := I) (M := M) β α z)) Ωβ := by
+        Integration.Measure.Chart.chartPushedRaw I α u (chartTransitionEuclid (I := I) (M := M) β α z)) Ωβ := by
     intro z hz
     exact crossChart_pushed_eq_pou_mul_comp_on_overlap (I := I) (M := M) ρ β α u hz
   have h_iter_lhs : iteratedFDeriv ℝ j (chartPushed (I := I) (M := M) ρ β u) y =
       iteratedFDeriv ℝ j (fun z => pouCoeffPushed (I := I) (M := M) ρ β z *
-        chartPushedRaw I α u (chartTransitionEuclid (I := I) (M := M) β α z)) y := by
+        Integration.Measure.Chart.chartPushedRaw I α u (chartTransitionEuclid (I := I) (M := M) β α z)) y := by
     have h_within_pushed : iteratedFDerivWithin ℝ j
         (chartPushed (I := I) (M := M) ρ β u) Ωβ y =
         iteratedFDeriv ℝ j (chartPushed (I := I) (M := M) ρ β u) y :=
@@ -206,7 +206,7 @@ theorem crossChart_transfer_bound
     rw [← h_within_pushed, iteratedFDerivWithin_congr h_eqOn_prod hy_overlap j,
       iteratedFDerivWithin_of_isOpen j hΩβ_open hy_overlap]
   rw [h_iter_lhs]
-  exact hC (chartPushedRaw I α u) hraw_contDiffOn j hj_le y hy_mem_image
+  exact hC (Integration.Measure.Chart.chartPushedRaw I α u) hraw_contDiffOn j hj_le y hy_mem_image
 
 end Chart
 end Sobolev
@@ -265,13 +265,13 @@ lemma compactRep_ae {Ω K : Set EuclN} (hK : MeasurableSet K)
 omit [IsManifold I ∞ M] in
 lemma rawPullback_self (α : M) (v : EuclN → ℝ) {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushedRaw I α (chartPullback I α v) y = v y := by
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
-  have hx := symm_toEuclidean_symm_mem_chartAtSource
+    Integration.Measure.Chart.chartPushedRaw I α (chartPullback I α v) y = v y := by
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  have hx := Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource
     (I := I) (M := M) α hy
   rw [chartPullback_apply_of_mem (I := I) (M := M) α v hx]
   have hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   rw [(extChartAt I α).right_inv hy_target,
     (toEuclidean (E := E)).apply_symm_apply]
@@ -329,7 +329,7 @@ theorem crossPullback_ae [I.Boundaryless]
     refine Filter.Eventually.of_forall fun y hy => ?_
     let x : M := (extChartAt I γ).symm ((toEuclidean (E := E)).symm y)
     have hxγ : x ∈ (chartAt H γ).source :=
-      symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) γ hy.1
+      Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) γ hy.1
     have hxα : x ∉ (chartAt H α).source := by
       intro hxα
       apply hy.2
@@ -337,7 +337,7 @@ theorem crossPullback_ae [I.Boundaryless]
         have hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I γ).target := by
           have hyT : y ∈ chartTargetEuclid (I := I) (M := M) γ := by
             simpa only [Tγ] using hy.1
-          rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hyT
+          rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hyT
           exact hyT
         dsimp only [x]
         rw [(extChartAt I γ).right_inv hy_target,
@@ -374,13 +374,13 @@ theorem crossChartAeJoint
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
             (d := Module.finrank ℝ E) k p
             (chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
               (chartPullback I α v))
             (chartTargetEuclid (I := I) (M := M) γ) ∧
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) k p
             (chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
               (chartPullback I α v))
             (chartTargetEuclid (I := I) (M := M) γ) ≤
           ENNReal.ofReal C *
@@ -390,7 +390,7 @@ theorem crossChartAeJoint
   let K_E : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K_α
   have hKE_compact : IsCompact K_E :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α
+    Tools.chartImage_isCompact_of_compact_in_source (I := I) (M := M) α
       hK_compact hK_α_in_α
   have hKE_closed : IsClosed K_E := hKE_compact.isClosed
   obtain ⟨C, hC, hjoint⟩ := crossChartJointK (I := I) (M := M)
@@ -412,11 +412,11 @@ theorem crossChartAeJoint
     exact compactRep_support hKE_closed v
   have hj := hjoint hvK_mem hvK_support
   have hout_ae := crossPullback_ae (I := I) (M := M)
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ α hvK_ae
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ α hvK_ae
   have hout_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) k p
       (chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
         (chartPullback I α v))
       (chartTargetEuclid (I := I) (M := M) γ) :=
     (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_congr_ae
@@ -427,13 +427,13 @@ theorem crossChartAeJoint
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
         (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
           (chartPullback I α v))
         (chartTargetEuclid (I := I) (M := M) γ) =
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
         (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) γ
           (chartPullback I α vK))
         (chartTargetEuclid (I := I) (M := M) γ) :=
       (DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_congr_ae

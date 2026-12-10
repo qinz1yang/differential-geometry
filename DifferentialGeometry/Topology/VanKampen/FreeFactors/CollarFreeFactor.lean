@@ -14,13 +14,12 @@ noncomputable section
 open Set
 open scoped ContinuousMap
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.VanKampen
 namespace DifferentialGeometry.Topology
 universe u v
 
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
-  {e : S → X} (c : TwoSidedCollar e)
+  {e : S → X} (c : TwoSidedCollarSeparation.TwoSidedCollar e)
 
 theorem collar_overlap_image : ((Set.range e)ᶜ : Set X) ∩ c.range =
     c.toFun '' ((univ : Set S) ×ˢ ({0}ᶜ : Set ℝ)) := by
@@ -61,7 +60,7 @@ theorem simplyConnectedSpace_collar_range [SimplyConnectedSpace S] :
 include c in
 theorem isFreeFactor_collar_complement [CompactSpace S] [SimplyConnectedSpace S]
     [T2Space X] [PathConnectedSpace ((Set.range e)ᶜ : Set X)] (x : ((Set.range e)ᶜ : Set X)) :
-    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup ((Set.range e)ᶜ : Set X) x)
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup ((Set.range e)ᶜ : Set X) x)
       (FundamentalGroup X x.val) := by
   let : SimplyConnectedSpace c.range := simplyConnectedSpace_collar_range c
   let s : S := Classical.choice inferInstance

@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -52,8 +52,8 @@ theorem boundaryInterior_curve_minimizing (g : SmoothRiemannianMetric I M) :
   have hbound := (boundaryInterior_curve_length g η a b hab hη).2
   rw [hηa, hηb, hdist] at hbound
   have hreal := (ENNReal.ofReal_le_ofReal_iff
-    (show 0 ≤ Variation.arcLength k η a b from
+    (show 0 ≤ Variation.Curve.arcLength k η a b from
       intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))).mp hbound
   exact hlength.le.trans hreal
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

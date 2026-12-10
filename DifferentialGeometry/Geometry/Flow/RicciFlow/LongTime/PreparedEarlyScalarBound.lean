@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private theorem early_metric_points_transport
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hP : P = Q)
     {gP : P.Metric} {gQ : Q.Metric} (hg : HEq gP gQ)
     (p x : P.Carrier) :
     ∃ p' x' : Q.Carrier,
@@ -30,7 +30,7 @@ private theorem early_metric_points_transport
   exact ⟨p, x, rfl, rfl, rfl⟩
 
 private theorem early_tower_slice_transport
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (n N : ℕ)
     (t : Icc (0 : ℝ) (T.history n).horizon) (htN : (t : ℝ) ≤ (N : ℝ))
     (p x : ((T.history n).stageAt t).Carrier) :
@@ -65,9 +65,9 @@ private theorem early_tower_slice_transport
   exact early_metric_points_transport e hm p x
 
 theorem exists_prepared_early_scalar_bound
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (N : ℕ) (hN : 1 ≤ N) (A : ℝ) (hA : 0 < A) :
     ∃ rbar K : ℝ, 0 < rbar ∧ 0 < K ∧
       ∀ n, let H := (F.tower.history n).toHistory

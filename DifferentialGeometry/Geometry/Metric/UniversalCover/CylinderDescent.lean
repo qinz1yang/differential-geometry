@@ -32,7 +32,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 open scoped _root_.Manifold ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1

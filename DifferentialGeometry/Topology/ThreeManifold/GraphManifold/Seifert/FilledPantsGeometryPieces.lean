@@ -122,11 +122,11 @@ open Set Complex Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace TwoConeFold
 
-namespace Fold
+
+
 
 open ConeShape
 
@@ -135,7 +135,7 @@ variable {σ : ConeShape} (D : σ.FoldData) {p₁ p₂ : ℕ} (hθ₁ : σ.θ₁
 
 include hθ₁ hθ₂ in
 theorem triangle_diff_subset_mainSet {z : ℂ} (hz : z ∈ σ.triangle) (hne1 : z ≠ σ.vertexOne)
-    (hne2 : z ≠ σ.vertexTwo) : z ∈ mainSet D hθ₁ hθ₂ := by
+    (hne2 : z ≠ σ.vertexTwo) : z ∈ FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂ := by
   by_cases hint : ∀ i, 0 < σ.wallSide i z
   · exact Or.inl (Or.inl (Or.inl ⟨hz.1, hint⟩))
   push Not at hint
@@ -143,15 +143,15 @@ theorem triangle_diff_subset_mainSet {z : ℂ} (hz : z ∈ σ.triangle) (hne1 : 
   have hi0 : σ.wallSide i z = 0 := le_antisymm hi (hz.2 i)
   have hwall : z ∈ σ.foldWall i := ⟨hz, hi0⟩
   have hfix : σ.refl i z = z := σ.refl_of_wallSide_eq_zero hz.1 hi0
-  have hp₁ : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (p₁_ne_zero hθ₁)
-  have hp₂ : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (p₂_ne_zero hθ₂)
+  have hp₁ : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (FilledPantsGeometryWalls.p₁_ne_zero hθ₁)
+  have hp₂ : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (FilledPantsGeometryWalls.p₂_ne_zero hθ₂)
   obtain rfl | rfl | rfl : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
   · left; left; right
     have hx : z.re = 0 := hi0
     obtain ⟨hω0, hωa⟩ := coneDisc_vertexTwo_wallZero σ hwall hne2 (σ.θ₂_pos_of_mul_eq_pi hθ₂)
     refine ⟨hz.1, D.foldWall_subset_V 0 hwall, by rw [hx, abs_zero]; linarith [σ.width_pos],
       wallSide_two_pos_of_wallZero σ hwall hne2, ?_,
-      (re_f_of_mem_foldWall_zero D hθ₂ hwall hne2).2, Or.inr ⟨hω0, ?_⟩⟩
+      (FilledPantsGeometryWalls.re_f_of_mem_foldWall_zero D hθ₂ hwall hne2).2, Or.inr ⟨hω0, ?_⟩⟩
     · change 0 < σ.wallSide 2 (σ.refl 0 z)
       rw [hfix]
       exact wallSide_two_pos_of_wallZero σ hwall hne2
@@ -161,7 +161,7 @@ theorem triangle_diff_subset_mainSet {z : ℂ} (hz : z ∈ σ.triangle) (hne1 : 
     obtain ⟨hω0, hωa⟩ := coneDisc_vertexOne_wallOne σ hwall hne1
     refine ⟨hz.1, D.foldWall_subset_V 1 hwall, by rw [hx]; linarith [σ.width_pos],
       by rw [hx]; linarith [σ.width_pos], wallSide_two_pos_of_wallOne σ hwall hne1, ?_,
-      (re_f_of_mem_foldWall_one D hθ₁ hwall hne1).1, Or.inr ⟨hω0, ?_⟩⟩
+      (FilledPantsGeometryWalls.re_f_of_mem_foldWall_one D hθ₁ hwall hne1).1, Or.inr ⟨hω0, ?_⟩⟩
     · change 0 < σ.wallSide 2 (σ.refl 1 z)
       rw [hfix]
       exact wallSide_two_pos_of_wallOne σ hwall hne1
@@ -183,7 +183,7 @@ theorem triangle_diff_subset_mainSet {z : ℂ} (hz : z ∈ σ.triangle) (hne1 : 
         linarith
     obtain ⟨t₁, ht₁, he₁⟩ := rot_coneDisc_one_of_wallTwo σ hwall hx1
     obtain ⟨t₂, ht₂, he₂⟩ := xi_of_wallTwo σ hwall hx0 (σ.θ₂_pos_of_mul_eq_pi hθ₂)
-    have hre := re_f_of_mem_foldWall_two D hθ₁ hθ₂ hwall hne1 hne2
+    have hre := FilledPantsGeometryWalls.re_f_of_mem_foldWall_two D hθ₁ hθ₂ hwall hne1 hne2
     refine ⟨hz.1, D.foldWall_subset_V 2 hwall, hx0, hx1, by rw [hfix]; exact hx0,
       by rw [hfix]; exact hx1, hre.1, hre.2, Or.inr ⟨?_, ?_⟩, Or.inr ⟨?_, ?_⟩⟩
     · rw [he₁]; exact_mod_cast ht₁.ne'
@@ -191,7 +191,7 @@ theorem triangle_diff_subset_mainSet {z : ℂ} (hz : z ∈ σ.triangle) (hne1 : 
     · rw [he₂]; exact_mod_cast ht₂.ne'
     · rw [he₂, arg_ofReal_of_nonneg ht₂.le, abs_zero]; positivity
 
-theorem patchZero_cases {z : ℂ} (hz : z ∈ patchZero D hθ₂) :
+theorem patchZero_cases {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.patchZero D hθ₂) :
     z ∈ σ.triangle ∨ σ.refl 0 z ∈ σ.triangle := by
   obtain ⟨h0, -, hx, hw2, hw2', -, -⟩ := hz
   rw [abs_lt] at hx
@@ -209,7 +209,7 @@ theorem patchZero_cases {z : ℂ} (hz : z ∈ patchZero D hθ₂) :
     · change 0 ≤ σ.width - (σ.refl 0 z).re; simp [ConeShape.refl]; linarith
     · exact hw2'.le
 
-theorem patchOne_cases {z : ℂ} (hz : z ∈ patchOne D hθ₁) :
+theorem patchOne_cases {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.patchOne D hθ₁) :
     z ∈ σ.triangle ∨ σ.refl 1 z ∈ σ.triangle := by
   obtain ⟨h0, -, hx1, hx2, hw2, hw2', -, -⟩ := hz
   rcases le_or_gt z.re σ.width with h | h
@@ -226,7 +226,7 @@ theorem patchOne_cases {z : ℂ} (hz : z ∈ patchOne D hθ₁) :
     · change 0 ≤ σ.width - (σ.refl 1 z).re; simp [ConeShape.refl]; linarith
     · exact hw2'.le
 
-theorem patchTwo_cases {z : ℂ} (hz : z ∈ patchTwo D hθ₁ hθ₂) :
+theorem patchTwo_cases {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.patchTwo D hθ₁ hθ₂) :
     z ∈ σ.triangle ∨ σ.refl 2 z ∈ σ.triangle := by
   obtain ⟨h0, -, hx1, hx2, hy1, hy2, -, -, -, -⟩ := hz
   rcases le_or_gt 0 (σ.wallSide 2 z) with h | h
@@ -252,20 +252,20 @@ theorem norm_f_refl {i : Fin 3} {z : ℂ} (hz : z ∈ D.V i) : ‖D.f (σ.refl i
   rw [D.f_refl i z hz, norm_conj]
 
 include hθ₁ hθ₂ in
-theorem norm_f_lt_three_of_mainSet {z : ℂ} (hz : z ∈ mainSet D hθ₁ hθ₂) : ‖D.f z‖ < 3 := by
+theorem norm_f_lt_three_of_mainSet {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂) : ‖D.f z‖ < 3 := by
   rcases hz with ((h | h) | h) | h
-  · exact norm_f_lt_three D ⟨h.1, fun i => (h.2 i).le⟩
+  · exact FilledPantsGeometryWalls.norm_f_lt_three D ⟨h.1, fun i => (h.2 i).le⟩
   · rcases patchZero_cases D hθ₂ h with h' | h'
-    · exact norm_f_lt_three D h'
-    · rw [← norm_f_refl D h.2.1]; exact norm_f_lt_three D h'
+    · exact FilledPantsGeometryWalls.norm_f_lt_three D h'
+    · rw [← norm_f_refl D h.2.1]; exact FilledPantsGeometryWalls.norm_f_lt_three D h'
   · rcases patchOne_cases D hθ₁ h with h' | h'
-    · exact norm_f_lt_three D h'
-    · rw [← norm_f_refl D h.2.1]; exact norm_f_lt_three D h'
+    · exact FilledPantsGeometryWalls.norm_f_lt_three D h'
+    · rw [← norm_f_refl D h.2.1]; exact FilledPantsGeometryWalls.norm_f_lt_three D h'
   · rcases patchTwo_cases D hθ₁ hθ₂ h with h' | h'
-    · exact norm_f_lt_three D h'
-    · rw [← norm_f_refl D h.2.1]; exact norm_f_lt_three D h'
+    · exact FilledPantsGeometryWalls.norm_f_lt_three D h'
+    · rw [← norm_f_refl D h.2.1]; exact FilledPantsGeometryWalls.norm_f_lt_three D h'
 
-theorem re_gt_of_mainSet {z : ℂ} (hz : z ∈ mainSet D hθ₁ hθ₂) : -(σ.width / 2) < z.re := by
+theorem re_gt_of_mainSet {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂) : -(σ.width / 2) < z.re := by
   have hw := σ.width_pos
   rcases hz with ((h | h) | h) | h
   · linarith [h.2 0, show σ.wallSide 0 z = z.re from rfl]
@@ -273,62 +273,62 @@ theorem re_gt_of_mainSet {z : ℂ} (hz : z ∈ mainSet D hθ₁ hθ₂) : -(σ.w
   · linarith [h.2.2.1]
   · linarith [h.2.2.1]
 
-theorem re_lt_of_mirror_discOne {z : ℂ} (hz : z ∈ mirrorSet σ (discOne D hθ₁)) :
+theorem re_lt_of_mirror_discOne {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.discOne D hθ₁)) :
     z.re < -(σ.width / 2) := by
-  have := re_of_mem_discOne D hθ₁ hz.2
+  have := FilledPantsGeometryDomain.re_of_mem_discOne D hθ₁ hz.2
   simp [ConeShape.refl] at this
   linarith
 
-theorem refl_zero_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D hθ₂) :
-    σ.refl 0 z ∈ discTwo D hθ₂ := by
+theorem refl_zero_mem_discTwo {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.discTwo D hθ₂) :
+    σ.refl 0 z ∈ FilledPantsGeometryDomain.discTwo D hθ₂ := by
   refine ⟨by simpa [ConeShape.refl] using hz.1, ?_⟩
   rw [σ.coneDisc_vertexTwo_refl_zero, norm_conj]
   exact hz.2
 
-theorem mirror_discTwo {z : ℂ} (hz : z ∈ discTwo D hθ₂) : z ∈ mirrorSet σ (discTwo D hθ₂) :=
+theorem mirror_discTwo {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.discTwo D hθ₂) : z ∈ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.discTwo D hθ₂) :=
   ⟨hz.1, refl_zero_mem_discTwo D hθ₂ hz⟩
 
-theorem not_mem_discOne_of_mirrorMain {z : ℂ} (hz : z ∈ mirrorSet σ (mainSet D hθ₁ hθ₂)) :
-    z ∉ discOne D hθ₁ := by
+theorem not_mem_discOne_of_mirrorMain {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂)) :
+    z ∉ FilledPantsGeometryDomain.discOne D hθ₁ := by
   intro hd
-  have h1 := re_of_mem_discOne D hθ₁ hd
+  have h1 := FilledPantsGeometryDomain.re_of_mem_discOne D hθ₁ hd
   have h2 := re_gt_of_mainSet D hθ₁ hθ₂ hz.2
   simp [ConeShape.refl] at h2
   linarith
 
-theorem not_mem_mirrorDiscOne_of_main {z : ℂ} (hz : z ∈ mainSet D hθ₁ hθ₂) :
-    z ∉ mirrorSet σ (discOne D hθ₁) := fun hd => by
+theorem not_mem_mirrorDiscOne_of_main {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂) :
+    z ∉ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.discOne D hθ₁) := fun hd => by
   linarith [re_gt_of_mainSet D hθ₁ hθ₂ hz, re_lt_of_mirror_discOne D hθ₁ hd]
 
-theorem not_mem_mirrorDiscOne_of_discOne {z : ℂ} (hz : z ∈ discOne D hθ₁) :
-    z ∉ mirrorSet σ (discOne D hθ₁) := fun hd => by
-  linarith [re_of_mem_discOne D hθ₁ hz, re_lt_of_mirror_discOne D hθ₁ hd, σ.width_pos]
+theorem not_mem_mirrorDiscOne_of_discOne {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.discOne D hθ₁) :
+    z ∉ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.discOne D hθ₁) := fun hd => by
+  linarith [FilledPantsGeometryDomain.re_of_mem_discOne D hθ₁ hz, re_lt_of_mirror_discOne D hθ₁ hd, σ.width_pos]
 
-theorem not_mem_discTwo_of_discOne {z : ℂ} (hz : z ∈ discOne D hθ₁) :
-    z ∉ discTwo D hθ₂ := fun hd => by
-  have h1 := re_of_mem_discOne D hθ₁ hz
-  have h2 := re_of_mem_discTwo D hθ₂ hd
+theorem not_mem_discTwo_of_discOne {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.discOne D hθ₁) :
+    z ∉ FilledPantsGeometryDomain.discTwo D hθ₂ := fun hd => by
+  have h1 := FilledPantsGeometryDomain.re_of_mem_discOne D hθ₁ hz
+  have h2 := FilledPantsGeometryDomain.re_of_mem_discTwo D hθ₂ hd
   rw [abs_lt] at h2
   linarith
 
-theorem not_mem_discTwo_of_mirrorDiscOne {z : ℂ} (hz : z ∈ mirrorSet σ (discOne D hθ₁)) :
-    z ∉ discTwo D hθ₂ := fun hd => by
+theorem not_mem_discTwo_of_mirrorDiscOne {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.discOne D hθ₁)) :
+    z ∉ FilledPantsGeometryDomain.discTwo D hθ₂ := fun hd => by
   have h1 := re_lt_of_mirror_discOne D hθ₁ hz
-  have h2 := re_of_mem_discTwo D hθ₂ hd
+  have h2 := FilledPantsGeometryDomain.re_of_mem_discTwo D hθ₂ hd
   rw [abs_lt] at h2
   linarith
 
-theorem mainSet_inter_mirror_subset {z : ℂ} (hz : z ∈ mainSet D hθ₁ hθ₂)
-    (hz' : z ∈ mirrorSet σ (mainSet D hθ₁ hθ₂)) : z ∈ patchZero D hθ₂ := by
+theorem mainSet_inter_mirror_subset {z : ℂ} (hz : z ∈ FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂)
+    (hz' : z ∈ FilledPantsGeometryDomain.mirrorSet σ (FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂)) : z ∈ FilledPantsGeometryDomain.patchZero D hθ₂ := by
   have hrefl : σ.refl 0 (σ.refl 0 z) = z := σ.refl_refl hz'.1 0
-  have key : ∀ w : ℂ, w ∈ mainSet D hθ₁ hθ₂ → 0 ≤ w.re ∨ w ∈ patchZero D hθ₂ := by
+  have key : ∀ w : ℂ, w ∈ FilledPantsGeometryDomain.mainSet D hθ₁ hθ₂ → 0 ≤ w.re ∨ w ∈ FilledPantsGeometryDomain.patchZero D hθ₂ := by
     intro w hw
     rcases hw with ((h | h) | h) | h
     · exact Or.inl (h.2 0).le
     · exact Or.inr h
     · exact Or.inl (by linarith [h.2.2.1, σ.width_pos])
     · exact Or.inl h.2.2.1.le
-  have hstab : ∀ w : ℂ, w ∈ patchZero D hθ₂ → σ.refl 0 w ∈ patchZero D hθ₂ := by
+  have hstab : ∀ w : ℂ, w ∈ FilledPantsGeometryDomain.patchZero D hθ₂ → σ.refl 0 w ∈ FilledPantsGeometryDomain.patchZero D hθ₂ := by
     rintro w ⟨h0, hV, hx, hw2, hw2', hre, hwedge⟩
     have hw0 := σ.refl_refl h0 0
     refine ⟨by simpa [ConeShape.refl] using h0, D.refl_mapsTo_V 0 hV,
@@ -340,10 +340,10 @@ theorem mainSet_inter_mirror_subset {z : ℂ} (hz : z ∈ mainSet D hθ₁ hθ�
       · refine Or.inr ⟨by simpa using hne, ?_⟩
         rw [arg_conj, ite_eq_right (fun h => by
           rw [h, abs_of_pos Real.pi_pos] at ha
-          have := pi_div_le_two hθ₂
+          have := FilledPantsGeometryDomain.pi_div_le_two hθ₂
           have hp : (1 : ℝ) < 2 * p₂ := by
             have : (1 : ℝ) ≤ p₂ := by
-              exact_mod_cast Nat.one_le_iff_ne_zero.mpr (p₂_ne_zero hθ₂)
+              exact_mod_cast Nat.one_le_iff_ne_zero.mpr (FilledPantsGeometryWalls.p₂_ne_zero hθ₂)
             linarith
           have : Real.pi / (2 * p₂) < Real.pi := by
             rw [div_lt_iff₀ (by linarith)]; nlinarith [Real.pi_pos]
@@ -360,8 +360,8 @@ theorem mainSet_inter_mirror_subset {z : ℂ} (hz : z ∈ mainSet D hθ₁ hθ�
     · rw [← hrefl]; exact hstab _ h'
   · exact h
 
-end Fold
 
-end TwoConeFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

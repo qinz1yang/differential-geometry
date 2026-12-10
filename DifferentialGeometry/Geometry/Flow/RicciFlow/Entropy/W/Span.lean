@@ -11,19 +11,17 @@ public import DifferentialGeometry.Analysis.Calculus.IntervalChaining
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
-open _root_.Bundle Filter MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter MeasureTheory Set DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -42,7 +40,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 theorem w_span_uniform
     [NeZero (Module.finrank Real E)] [I.Boundaryless]
     [BoundarylessManifold I M] [CompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (hDim : Module.finrank Real E = 3)
     {a₀ a tauMax : Real} (ha₀a : a₀ < a) :
@@ -52,7 +50,7 @@ theorem w_span_uniform
         ∀ {theta : Real}, 0 < theta → theta + (t - a) < tauMax →
         ∀ {v : M → Real}, ContMDiff I 𝓘(Real) ∞ v →
           (∀ x : M, 0 < v x) →
-          (∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M)
+          (∫ x, v x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
             (S.metric t))) = 1 →
           L ≤ flowW (I := I) (M := M) S t theta v := by
   classical
@@ -75,7 +73,7 @@ theorem w_span_uniform
     ∀ theta : Real, 0 < theta → theta + (t - a) < tauMax →
       ∀ v : M → Real, ContMDiff I 𝓘(Real) ∞ v →
         (∀ x : M, 0 < v x) →
-        (∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M)
+        (∫ x, v x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
           (S.metric t))) = 1 →
         L ≤ flowW (I := I) (M := M) S t theta v
   have hbase : Good a := by
@@ -89,7 +87,7 @@ theorem w_span_uniform
     have hscalarA : S.scalar a =
         fun x => metricScalarAt (I := I) (M := M) (S.metric a) x := by
       funext x
-      rw [SolutionFamily.scalar_apply]
+      rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply]
       rfl
     simpa only [flowW, hDim, hscalarA] using hbound
   have hstep (s t : Real) (hs : s ∈ Set.Icc a b)
@@ -157,18 +155,18 @@ theorem w_span_uniform
     have hmass0 :
         (∫ x, u 0 x ∂(volumeMeasureFamily (I := I) (M := M)
           (reverseFamily (I := I) (M := M)
-            (flowG (I := I) S) (T : Real)) 0)) = 1 := by
+            (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) 0)) = 1 := by
       rw [hu0eq]
       simpa only [volumeMeasureFamily, metricFamilyForMeasure,
-        riemannianMeasureFamily, reverseFamily, flowG, sub_zero,
-        SolutionFamily.family_metric] using hmass
+        riemannianMeasureFamily, reverseFamily, DifferentialGeometry.Geometry.Metric.Family.flowG, sub_zero,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hmass
     have hmassq :
-        (∫ x, u q x ∂(riemannianVolumeMeasure (I := I) (M := M)
+        (∫ x, u q x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
           (S.metric s))) = 1 := by
       have hm := (hmassPath q hqIcc).trans hmass0
       simpa only [volumeMeasureFamily, metricFamilyForMeasure,
-        riemannianMeasureFamily, reverseFamily, flowG, htq,
-        SolutionFamily.family_metric] using hm
+        riemannianMeasureFamily, reverseFamily, DifferentialGeometry.Geometry.Metric.Family.flowG, htq,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hm
     have hsmoothq : ContMDiff I 𝓘(Real) ∞ (u q) := by
       exact hpot.sliceSmooth q hqIcc
     have hposq : ∀ x : M, 0 < u q x := hposPath q hqIcc
@@ -184,7 +182,7 @@ theorem w_span_uniform
     have hWflow :
         flowW (I := I) (M := M) S s (theta + q) (u q) ≤
           flowW (I := I) (M := M) S t theta v := by
-      let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)
+      let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
       have hGq : G.metric q = S.metric s := by
         change S.metric ((T : Real) - q) = S.metric s
         rw [htq]
@@ -216,7 +214,7 @@ theorem w_span_uniform
 theorem w_span
     [NeZero (Module.finrank Real E)] [I.Boundaryless]
     [BoundarylessManifold I M] [CompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (hDim : Module.finrank Real E = 3)
     {a₀ a b tauMax : Real} (ha₀a : a₀ < a) (hab : a ≤ b)
@@ -225,7 +223,7 @@ theorem w_span
       ∀ {theta : Real}, 0 < theta → theta + (t - a) < tauMax →
       ∀ {v : M → Real}, ContMDiff I 𝓘(Real) ∞ v →
         (∀ x : M, 0 < v x) →
-        (∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M)
+        (∫ x, v x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
           (S.metric t))) = 1 →
         L ≤ flowW (I := I) (M := M) S t theta v := by
   obtain ⟨L, hL⟩ := w_span_uniform (I := I) (M := M)

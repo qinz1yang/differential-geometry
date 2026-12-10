@@ -17,13 +17,13 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -175,7 +175,7 @@ theorem exists_radial_outward_field_patch
     exact add_neg_of_neg_of_nonpos (mul_neg_of_pos_of_neg hχpos (by norm_num))
       (mul_nonpos_of_nonneg_of_nonpos hrem hWu.le)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 
@@ -188,13 +188,13 @@ open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -210,7 +210,7 @@ theorem exists_soul_set_with_radial_outward_field
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex g S ∧
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex g S ∧
       relBoundary I S = ∅ ∧ maxSliceDim I S < Module.finrank ℝ E ∧
       ∃ r₀ > 0,
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun q => Metric.infDist q S)
@@ -248,7 +248,7 @@ theorem exists_soul_set_with_radial_escape_flow
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex g S ∧
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex g S ∧
       relBoundary I S = ∅ ∧ maxSliceDim I S < Module.finrank ℝ E ∧
       ∃ r₀ > 0,
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun q => Metric.infDist q S)
@@ -285,4 +285,4 @@ theorem exists_soul_set_with_radial_escape_flow
   exact existsUnique_infDist_levelTime g hEnorm hScomp hSne V V.contMDiff.continuous
     ϕ hϕ hr8 hout q hq s hs
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

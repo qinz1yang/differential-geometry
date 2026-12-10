@@ -174,7 +174,7 @@ theorem exists_pos_ne_zero_on_product_strip [IsManifold I 1 M] [CompactSpace M]
     (hzero : ∀ x, V (x, 0) ≠ 0) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ x t, t ∈ Icc (-ε) ε → V (x, t) ≠ 0 := by
   have hopen : IsOpen {p : M × ℝ | V p ≠ 0} :=
-    (DifferentialGeometry.VectorBundle.isClosed_zeroSet ℝ hV).isOpen_compl
+    (DifferentialGeometry.Topology.VectorField.VectorBundle.isClosed_zeroSet ℝ hV).isOpen_compl
   have hslice : (univ : Set M) ×ˢ ({0} : Set ℝ) ⊆ {p | V p ≠ 0} := by
     rintro ⟨x, t⟩ ⟨_, ht⟩
     have : t = 0 := ht

@@ -16,15 +16,15 @@ public section
 
 noncomputable section
 
-open Set MeasureTheory Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Set MeasureTheory Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
-namespace BorelManifold
+namespace DifferentialGeometry.Analysis.Integration.Measure.BorelManifold
 
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -154,7 +154,7 @@ lemma contMDiffOn_tensor_trivialization_section
       simp
     rw [this]; infer_instance
   have hbase :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorRS_baseSet_eq_chart_source
+    DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRS_baseSet_eq_chart_source
       (I := I) (M := M) α r s
   have hsmooth_total :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -294,7 +294,7 @@ private lemma tensorRS_levelSet_identity
     ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from S.toSection x) v)]
   rfl
 
-theorem SmoothCcTensor.measurable_toFun
+theorem measurable_toFun
     [IsBorelChartedSpace H M] [Nonempty M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) :
@@ -338,7 +338,7 @@ theorem SmoothCcTensor.measurable_toFun
     hg_n_eq (fun n =>
       ((hg_n_cont n).isOpen_inter_preimage (chartAt H (xn n)).open_source hU).measurableSet)
 
-theorem SmoothCcTensor.stronglyMeasurable_toFun
+theorem stronglyMeasurable_toFun
     [IsBorelChartedSpace H M] [Nonempty M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) :
@@ -347,10 +347,10 @@ theorem SmoothCcTensor.stronglyMeasurable_toFun
   have : BorelSpace M := ⟨rfl⟩
   let : MeasurableSpace (TensorRSModel r s ℝ E) := borel (TensorRSModel r s ℝ E)
   have : BorelSpace (TensorRSModel r s ℝ E) := ⟨rfl⟩
-  have hmeas := SmoothCcTensor.measurable_toFun (I := I) (M := M) S
+  have hmeas := BorelManifold.measurable_toFun (I := I) (M := M) S
   exact hmeas.stronglyMeasurable
 
-theorem SmoothCcTensor.aestronglyMeasurable_toFun
+theorem aestronglyMeasurable_toFun
     [IsBorelChartedSpace H M] [Nonempty M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s)
@@ -359,12 +359,12 @@ theorem SmoothCcTensor.aestronglyMeasurable_toFun
     AEStronglyMeasurable S.toFun μ := by
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
-  exact (SmoothCcTensor.stronglyMeasurable_toFun (I := I) (M := M) S).aestronglyMeasurable
+  exact (BorelManifold.stronglyMeasurable_toFun (I := I) (M := M) S).aestronglyMeasurable
 
-end BorelManifold
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.BorelManifold
 
 end

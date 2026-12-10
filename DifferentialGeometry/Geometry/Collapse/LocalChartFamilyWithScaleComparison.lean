@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.Manifold.SmallTransport
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,25 +14,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 structure LocalChartAtlasWithResidual (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -55,7 +44,7 @@ local notation "I3" => 𝓡 3
 
 section SmallModelTransport
 
-open DifferentialGeometry DifferentialGeometry.Manifold Set Bundle
+open DifferentialGeometry DifferentialGeometry.Manifold Set
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open scoped Manifold ContDiff
@@ -94,7 +83,7 @@ theorem smallModel_zero_cutoff_contMDiff_gradient_bound :
     letI := P.instMetricC
     ∀ c (hc : c ∈ P.zero.centres),
     let Z := P.zero.zero c hc
-    let radial := smallModelBackFunction S Z.radial
+    let radial := DifferentialGeometry.Geometry.Metric.Approximation.smallModelBackFunction S Z.radial
     let gR := scaleMetric (Z.radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr Z.radius_pos) 2) g
     ∃ L : ℝ, 0 ≤ L ∧
       ContMDiff I3 𝓘(ℝ, ℝ) ∞ (fun x => annularCutoff cutoffProfile (radial x)) ∧
@@ -114,8 +103,7 @@ end SmallModelTransport
 section SmallResidualRows
 
 open DifferentialGeometry DifferentialGeometry.Manifold
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff
 open Set Filter
 

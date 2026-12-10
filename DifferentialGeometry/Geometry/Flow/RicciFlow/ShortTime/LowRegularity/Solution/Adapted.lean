@@ -10,18 +10,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Solution
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral (ccTensorToHs)
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -33,54 +27,54 @@ variable
 
 def IsAdaptedLowRegularitySolution (g₀ : SmoothRiemannianMetric I M)
     {δ Ctop B0 B1 D ρ P T : ℝ} (hT : 0 < T)
-    (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (fLo : timeL2 (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ) : Prop :=
-  IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
+  LowRegularity.Uniform.Bounds.IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
       (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT fLo Rcap ∧
-    HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ Ctop₂ Kr2 Kr1 Kcap ∧
-    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ A B ∧
+    Energy.HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ Ctop₂ Kr2 Kr1 Kcap ∧
+    ∃ A B : ℝ, Energy.HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ A B ∧
       Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
       ∃ ε : ℝ, 0 < ε ∧
         A * (δ / (1 - δ) ^ 2) +
-          B * lowRegularityStateRadius Ctop B1 ρ P + ε < 1
+          B * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P + ε < 1
 
 theorem IsAdaptedLowRegularitySolution.toIsLowRegularitySolutionAt {g₀ : SmoothRiemannianMetric I M}
     {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
     {hT : 0 < T}
-    {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
+    {fLo : timeL2 (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
       g₀ hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
+    LowRegularity.Uniform.Bounds.IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
       (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT fLo Rcap :=
   h.1
 
 theorem IsAdaptedLowRegularitySolution.toIsLowRegularitySolution {g₀ : SmoothRiemannianMetric I M}
     {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
     {hT : 0 < T}
-    {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
+    {fLo : timeL2 (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
       g₀ hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    IsLowRegularitySolution (I := I) (M := M) g₀ hT fLo :=
+    LowRegularity.Uniform.Bounds.IsLowRegularitySolution (I := I) (M := M) g₀ hT fLo :=
   h.toIsLowRegularitySolutionAt.toIsLowRegularitySolution
 
 theorem IsAdaptedLowRegularitySolution.absorb {g₀ : SmoothRiemannianMetric I M}
     {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
     {hT : 0 < T}
-    {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
+    {fLo : timeL2 (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
       g₀ hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ ε : ℝ, 0 < ε ∧
       Ctop₂ * (Kcap * (δ / (1 - δ) ^ 2)) +
-          Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
-          Kr1 * lowRegularityStateRadius Ctop B1 ρ P + ε < 1 :=
+          Kr2 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P +
+          Kr1 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P + ε < 1 :=
   by
     obtain ⟨A, B, _hgate, hA, hB, ε, hε, hbudget⟩ := And.right (And.right h)
-    have hR : 0 ≤ lowRegularityStateRadius Ctop B1 ρ P :=
-      (lowRegularityStateRadius_pos h.1.top_nonneg h.1.slope_nonneg h.1.outer_pos h.1.realize_pos).le
-    have hdom := energyLadder_absorption_coefficient_le hA hB h.1.threshold_nonneg hR
+    have hR : 0 ≤ LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P :=
+      (LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos h.1.top_nonneg h.1.slope_nonneg h.1.outer_pos h.1.realize_pos).le
+    have hdom := Energy.energyLadder_absorption_coefficient_le hA hB h.1.threshold_nonneg hR
     exact ⟨ε, hε, by linarith only [hdom, hbudget]⟩
 
 theorem exists_absorption_radius_and_margin {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) :
@@ -163,23 +157,23 @@ theorem exists_adapted_lowRegularity_solution_parameters_with_contraction_thresh
       (hreal' : ∀ S : SmoothCcTensor g 0 2,
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
           gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g S) δ)
+            (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
       (B2 : ℝ), 0 ≤ B2 ∧ B2 < 1 ∧
       ∀ {c : ℝ}, B2 ≤ c → c < 1 →
         ∃ T₀ : ℝ, 0 < T₀ ∧
           ∀ {T : ℝ} (hT : 0 < T) (_ : T ≤ T₀) (hT1 : T ≤ 1),
-            ∃ (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) T)
-              (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
+            ∃ (f : timeL2 (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) T)
+              (fLo : timeL2 (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
               (Ctop B0 B1 D ρout P : ℝ),
               HasCompatibleSecondOrderSolution (I := I) (M := M) g hρ hδ.le hδ3 hreal' hT hT1 f
                   Rcap ∧
                 (∀ᵐ t ∂timeMeasure T, f t =
-                  tensorHsCongr (I := I) (M := M) g 0 2
+                  Analysis.Spectral.Tensor.SobolevScale.Basic.tensorHsCongr (I := I) (M := M) g 0 2
                     (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (fLo t)) ∧
                 IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
                   (B0 := B0) (B1 := B1) (D := D) (ρ := ρout) (P := P)
                   g hT fLo Rcap Ctop₂ Kr2 Kr1 Kcap := by
-  obtain ⟨A, B, hgate⟩ := exists_energy_ladder_absorption_constants (I := I) (M := M) hDim g
+  obtain ⟨A, B, hgate⟩ := Energy.exists_energy_ladder_absorption_constants (I := I) (M := M) hDim g
   obtain ⟨Ctop₂, Kr2, Kr1, Kcap, hord, hA, hB⟩ := hgate.2.2.1
   obtain ⟨δ, Rabs, ε, hδ, hδ3, hRabs, hε, hbudget⟩ :=
     exists_absorption_radius_and_margin hgate.1 hgate.2.1
@@ -210,18 +204,18 @@ theorem exists_adapted_lowRegularity_solution_parameters
       (hreal' : ∀ S : SmoothCcTensor g 0 2,
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
           gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g S) δ)
+            (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
       (B2 : ℝ), 0 ≤ B2 ∧
       ∀ {c : ℝ}, B2 ≤ c → c < 1 →
         ∃ T₀ : ℝ, 0 < T₀ ∧
           ∀ {T : ℝ} (hT : 0 < T) (_ : T ≤ T₀) (hT1 : T ≤ 1),
-            ∃ (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) T)
-              (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
+            ∃ (f : timeL2 (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) T)
+              (fLo : timeL2 (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
               (Ctop B0 B1 D ρout P : ℝ),
               HasCompatibleSecondOrderSolution (I := I) (M := M) g hρ hδ.le hδ3 hreal' hT hT1 f
                   Rcap ∧
                 (∀ᵐ t ∂timeMeasure T, f t =
-                  tensorHsCongr (I := I) (M := M) g 0 2
+                  Analysis.Spectral.Tensor.SobolevScale.Basic.tensorHsCongr (I := I) (M := M) g 0 2
                     (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (fLo t)) ∧
                 IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
                   (B0 := B0) (B1 := B1) (D := D) (ρ := ρout) (P := P)
@@ -232,6 +226,6 @@ theorem exists_adapted_lowRegularity_solution_parameters
   exact ⟨Ctop₂, Kr2, Kr1, Kcap, δ, Rcap, ρ, hδ, hδ3, hRcap, hRcapMax,
     hρ, hreal', B2, hB2, hsolve⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Solution
 
 end

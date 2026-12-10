@@ -16,7 +16,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem isPreconnected_openHalfSeven : IsPreconnected openHalfSeven := by
   have e : openHalfSeven = ball (0 : ℂ) (7 / 2) ∩ {u : ℂ | 0 < u.im} := by
@@ -28,12 +28,12 @@ theorem isPreconnected_openHalfSeven : IsPreconnected openHalfSeven := by
 theorem isOpen_openHalfSeven : IsOpen openHalfSeven :=
   (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const continuous_im)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -49,18 +49,18 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bijOn_of_loca
     (hv1 : F σ.vertexOne = 3 / 2) (hv2 : F σ.vertexTwo = -(3 / 2)) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
     (hgerm : ∀ z, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = compactOuterGerm σ.p₃ z) :
     BijOn F (σ.triangle \ {0}) basePlusSeven := by
-  have hTi : ∀ z ∈ ClosedTriangle.intT σ, z ∈ σ.triangle \ {0} := fun z hz =>
+  have hTi : ∀ z ∈ ClosedTriangleGeometryFlatPatches.intT σ, z ∈ σ.triangle \ {0} := fun z hz =>
     ⟨fun i => (hz i).le, (σ.ne_of_interior hz).1⟩
   have hcont : ∀ z ∈ σ.triangle \ {0}, ContinuousAt F z := fun z hz =>
     (hF.contDiffAt (hU.mem_nhds (hTU hz))).continuousAt
-  have hopen : IsOpen (F '' ClosedTriangle.intT σ) := by
+  have hopen : IsOpen (F '' ClosedTriangleGeometryFlatPatches.intT σ) := by
     rw [isOpen_iff_mem_nhds]
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨-, h1, h2⟩ := σ.ne_of_interior hz
     have hzU := hTU (hTi z hz)
     exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (σ.isOpen_interiorSet.mem_nhds hz)
       (hF.contDiffAt (hU.mem_nhds hzU)) (hdet z hzU h1 h2)
-  have hint : ∀ z ∈ ClosedTriangle.intT σ, F z ∈ openHalfSeven := by
+  have hint : ∀ z ∈ ClosedTriangleGeometryFlatPatches.intT σ, F z ∈ openHalfSeven := by
     intro z hz
     have hfz := hmaps (hTi z hz)
     refine ⟨hfz.1, lt_of_le_of_ne hfz.2 fun h0 => ?_⟩
@@ -76,7 +76,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bijOn_of_loca
       Complex.ofReal_im, Complex.I_re, mul_zero, add_zero] at this
     linarith only [this, h0, hr]
   have hclosed :
-      closure (F '' ClosedTriangle.intT σ) ∩ openHalfSeven ⊆ F '' ClosedTriangle.intT σ := by
+      closure (F '' ClosedTriangleGeometryFlatPatches.intT σ) ∩ openHalfSeven ⊆ F '' ClosedTriangleGeometryFlatPatches.intT σ := by
     rintro v ⟨hvc, hv7, hvim⟩
     set m := (‖v‖ + 7 / 2) / 2 with hm
     set δ := min (min (ρ₀ / 2) 1) (7 / 2 - ‖v‖) with hδ
@@ -116,13 +116,13 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bijOn_of_loca
     have hcomp : IsCompact (F '' K) :=
       (σ.isCompact_triangle_cut δ).image_of_continuousOn
         (fun z hz => (hcont z (hKsub hz)).continuousWithinAt)
-    have hv1' : v ∈ closure (N ∩ F '' ClosedTriangle.intT σ) := hNo.inter_closure ⟨hvN, hvc⟩
+    have hv1' : v ∈ closure (N ∩ F '' ClosedTriangleGeometryFlatPatches.intT σ) := hNo.inter_closure ⟨hvN, hvc⟩
     have hv2' : v ∈ F '' K := by
       refine hcomp.isClosed.closure_subset (closure_mono ?_ hv1')
       rintro _ ⟨hwN, z, hz, rfl⟩
       exact ⟨z, hKmem z (hTi z hz) hwN, rfl⟩
     obtain ⟨z, hzK, rfl⟩ := hv2'
-    by_cases hzI : z ∈ ClosedTriangle.intT σ
+    by_cases hzI : z ∈ ClosedTriangleGeometryFlatPatches.intT σ
     · exact ⟨z, hzI, rfl⟩
     · exfalso
       have : ∃ i, σ.wallSide i z = 0 := by
@@ -132,8 +132,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bijOn_of_loca
       obtain ⟨i, hi⟩ := this
       have := hreal i z hzK.1 (hKsub hzK).2 hi
       linarith only [this, hvim]
-  have hsub : openHalfSeven ⊆ F '' ClosedTriangle.intT σ := by
-    have hcI : σ.incenter ∈ ClosedTriangle.intT σ :=
+  have hsub : openHalfSeven ⊆ F '' ClosedTriangleGeometryFlatPatches.intT σ := by
+    have hcI : σ.incenter ∈ ClosedTriangleGeometryFlatPatches.intT σ :=
       σ.wallSide_pos_of_near (by simp [σ.inradius_pos])
     exact isPreconnected_openHalfSeven.subset_of_closure_inter_subset hopen
       ⟨_, hint _ hcI, _, hcI, rfl⟩ hclosed
@@ -279,6 +279,6 @@ end Local
 
 end DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

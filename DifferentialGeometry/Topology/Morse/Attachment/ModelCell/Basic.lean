@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 public section
 
-namespace DifferentialGeometry.Topology.Morse
+namespace DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 open Filter
 
@@ -19,7 +19,7 @@ open scoped _root_.Topology
 
 noncomputable section
 
-namespace CellAttachment
+
 
 namespace Real
 
@@ -72,22 +72,22 @@ theorem smoothTransition_deriv_zero_of_one_le (x : ℝ) (hx : 1 ≤ x) :
 end Real
 
 theorem negPart_eq_split {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    negPart hk y = EuclideanSplit.negPart hk (WithLp.toLp 2 y) := rfl
+    negPart hk y = Attachment.negPart hk (WithLp.toLp 2 y) := rfl
 
 theorem posPart_eq_split {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    posPart hk y = EuclideanSplit.posPart hk (WithLp.toLp 2 y) := rfl
+    posPart hk y = Attachment.posPart hk (WithLp.toLp 2 y) := rfl
 
 theorem recombine_eq_split {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) :
-    WithLp.toLp 2 (recombine hk a b) = EuclideanSplit.recombine hk a b := rfl
+    WithLp.toLp 2 (recombine hk a b) = Attachment.recombine hk a b := rfl
 
 theorem ofLp_recombine_eq_split {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) :
-    recombine hk a b = WithLp.ofLp (EuclideanSplit.recombine hk a b) := rfl
+    recombine hk a b = WithLp.ofLp (Attachment.recombine hk a b) := rfl
 
 theorem recombine_decompose {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     recombine hk (negPart hk y) (posPart hk y) = y := by
-  have h := congrArg WithLp.ofLp (EuclideanSplit.recombine_decompose hk (WithLp.toLp 2 y))
+  have h := congrArg WithLp.ofLp (Attachment.recombine_decompose hk (WithLp.toLp 2 y))
   simpa [negPart_eq_split, posPart_eq_split, ofLp_recombine_eq_split] using h
 
 theorem morseNormalForm_split {n k : ℕ} (hk : k ≤ n) (c : ℝ) (y : MorseModel n) :
@@ -123,18 +123,18 @@ theorem morseNorm_piNorm_le {n : ℕ} (y : MorseModel n) : ‖y‖ ≤ morseNorm
 theorem morseNorm_sq_eq_negPart_add_posPart {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     morseNorm n y ^ 2 = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := by
   rw [morseNorm, negPart_eq_split, posPart_eq_split]
-  exact EuclideanSplit.norm_sq_eq_negPart_add_posPart hk (WithLp.toLp 2 y)
+  exact Attachment.norm_sq_eq_negPart_add_posPart hk (WithLp.toLp 2 y)
 
 theorem negPart_recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) :
     negPart hk (recombine hk a b) = a := by
   rw [negPart_eq_split, recombine_eq_split]
-  exact EuclideanSplit.negPart_recombine hk a b
+  exact Attachment.negPart_recombine hk a b
 theorem posPart_recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) :
     posPart hk (recombine hk a b) = b := by
   rw [posPart_eq_split, recombine_eq_split]
-  exact EuclideanSplit.posPart_recombine hk a b
+  exact Attachment.posPart_recombine hk a b
 
 @[expose] noncomputable def coordClm {n : ℕ} (i : Fin n) : MorseModel n →L[ℝ] ℝ :=
   { toFun := fun y => y i
@@ -241,7 +241,7 @@ theorem fderiv_negPart_normSq_zero_direction {n k : ℕ} (hk : k ≤ n) (y : Mor
   rw [fderiv_negPart_normSq]
   have hw : negPart hk (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) =
       (0 : EuclideanSpace ℝ (Fin k)) :=
-    DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)
   rw [hw]
   simp
 
@@ -270,7 +270,7 @@ theorem fderiv_negPart_normSq_self {n k : ℕ} (hk : k ≤ n) (y : MorseModel n)
   rw [fderiv_negPart_normSq]
   have hw : negPart hk (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) =
       negPart hk y :=
-    DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))
   rw [hw]
   have hsum : ∑ i : Fin k, (negPart hk y i) * (negPart hk y i) =
       ‖negPart hk y‖ ^ 2 := by
@@ -449,17 +449,17 @@ theorem w_sum_reindexed {n k : ℕ} (hk : k ≤ n) (w : Fin n → ℝ)
             (fun i : Fin n => w i * (y (σe.symm i)) ^ 2)
             (by intro j; simp)
     _ = (∑ i : Fin k, - (y (negIdx hk i)) ^ 2) + (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) := by
-      rw [EuclideanSplit.sum_split_fin hk (fun j : Fin n => w (σe j) * (y j) ^ 2)]
+      rw [Attachment.sum_split_fin hk (fun j : Fin n => w (σe j) * (y j) ^ 2)]
       congr 1
       · apply Finset.sum_congr rfl
         intro i hi
-        rw [show w (σe (EuclideanSplit.negIdx hk i)) = -1 from hwneg i]
-        rw [show negIdx hk i = EuclideanSplit.negIdx hk i from rfl]
+        rw [show w (σe (Attachment.negIdx hk i)) = -1 from hwneg i]
+        rw [show negIdx hk i = Attachment.negIdx hk i from rfl]
         ring
       · apply Finset.sum_congr rfl
         intro j hj
-        rw [show w (σe (EuclideanSplit.posIdx hk j)) = 1 from hwpos j]
-        rw [show posIdx hk j = EuclideanSplit.posIdx hk j from rfl]
+        rw [show w (σe (Attachment.posIdx hk j)) = 1 from hwpos j]
+        rw [show posIdx hk j = Attachment.posIdx hk j from rfl]
         simp
 
 @[expose] def addHomeo (n : ℕ) (a : MorseModel n) : MorseModel n ≃ₜ MorseModel n where
@@ -484,7 +484,7 @@ theorem w_sum_reindexed {n k : ℕ} (hk : k ≤ n) (w : Fin n → ℝ)
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-end CellAttachment
+
 
 end
-end DifferentialGeometry.Topology.Morse
+end DifferentialGeometry.Topology.Morse.Attachment.ModelCell

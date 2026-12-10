@@ -13,14 +13,14 @@ noncomputable section
 open Bundle DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) ∞ Z]
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
@@ -36,9 +36,9 @@ theorem finiteSurface_types (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
         ∀ x (v w : TangentSpace (𝓡 2) x), k.sectionalCurvature x v w = 0))) ∨
     (NoncompactSpace Z ∧ (Nonempty (Z ≃ₜ E2) ∨ Nonempty (Z ≃ₜ AddCircle (1 : ℝ) × ℝ))) := by
   by_cases hc : CompactSpace Z
-  · exact Or.inl ⟨hc, finiteSurface_sphere_or_flat_torus o (Analysis.two_le_coe_add_one_of_three_le hr) k hK⟩
+  · exact Or.inl ⟨hc, Perelman.Collapse.FiniteSurface.finiteSurface_sphere_or_flat_torus o (Analysis.two_le_coe_add_one_of_three_le hr) k hK⟩
   · have : NoncompactSpace Z := not_compactSpace_iff.mp hc
-    exact Or.inr ⟨this, FiniteSoul.nonempty_homeomorph_plane_or_cylinder_finite k hr hnorm hK
+    exact Or.inr ⟨this, Comparison.FiniteSoul.nonempty_homeomorph_plane_or_cylinder_finite k hr hnorm hK
       (by simp) o⟩
 
 theorem finiteSurface_homeomorph_types (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
@@ -57,4 +57,4 @@ theorem finiteSurface_homeomorph_types (o : ManifoldOrientation (𝓡 2) Z 2) {r
   · exact Or.inr (Or.inr (Or.inl h))
   · exact Or.inr (Or.inr (Or.inr h))
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface

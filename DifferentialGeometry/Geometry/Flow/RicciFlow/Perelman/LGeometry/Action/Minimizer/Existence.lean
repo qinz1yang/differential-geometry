@@ -17,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Filter MeasureTheory
 open scoped ContDiff _root_.Manifold
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -27,12 +26,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 theorem lCost_eq_regularity
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (x y : M) (tau : Real) (htau : 0 ≤ tau) :
     lCost S T x y tau =
       lRegularizedCostC1 S T 0 (Real.sqrt tau) x y := by
@@ -49,9 +48,9 @@ theorem lCost_eq_regularity
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T alpha tau htau]
     exact hr
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong in
 theorem exists_lRegularizedMinOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 b : Real) (hb : 0 < b)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ Icc t0 t1)
@@ -88,10 +87,10 @@ theorem exists_lRegularizedMinOn
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s =
-          lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) :=
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+          lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) :=
     lMinCurve_regularity (I := I) S hS T 0 b hb t htmono ht0 htlast p gamma
       hgamma uLim hsrc hrep hreg hmin'
   obtain ⟨alpha, halpha, e, he, halphaSolution⟩ :=
@@ -107,9 +106,9 @@ theorem exists_lRegularizedMinOn
       simpa only [uIoo_of_le hb.le] using hs
     exact halpha ⟨hs'.1.le, hs'.2.le⟩
   let Z : TangentSpace I x :=
-    (2 : Real)⁻¹ • lVelocity (I := I) alpha 0
-  have hvel : lVelocity (I := I) alpha 0 = 2 • Z := by
-    have hreal : lVelocity (I := I) alpha 0 = (2 : Real) • Z := by
+    (2 : Real)⁻¹ • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 = 2 • Z := by
+    have hreal : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 = (2 : Real) • Z := by
       simp only [Z]
       exact (smul_inv_smul₀ (by norm_num : (2 : Real) ≠ 0) _).symm
     exact hreal.trans (Nat.cast_smul_eq_nsmul Real 2 Z)
@@ -135,7 +134,7 @@ theorem exists_lRegularizedMinOn
   exact hmin delta hdelta hda hdb
 
 theorem exists_lMinimizer
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 tau : Real) (htau : 0 < tau)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
@@ -184,11 +183,11 @@ theorem exists_lMinimizer
 
 
 omit [NeZero (Module.finrank Real E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedAction_minimizer
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     {T u v : ℝ} (huv : u < v)
     (hreg : ∀ r ∈ Icc u v, T - r ^ 2 ∈ D.regular)
@@ -212,12 +211,12 @@ theorem exists_lRegularizedAction_minimizer
     exists_lRegularizedMinC1_of_compact_action_sublevel_of_spatial_derivatives
       S hS T huv D.regular D.regular_subset hreg
       (fun r hr => hreg r (Ioo_subset_Icc_self hr))
-      (fun p => ((chartGramOp_smooth hS.smoothMetric p
+      (fun p => ((DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_smooth hS.smoothMetric p
         (K := interior (extChartAt I p).target) Subset.rfl).fderiv_snd
-        (G := fun t y => chartGramOp (I := I) (S.family D) p (t, y))
+        (G := fun t y => DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (t, y))
         isOpen_interior (m := 0) (by simp)).continuousOn)
       (fun p => ((chartScalFun_smooth S hS p).fderiv_snd
-        (G := fun t y => Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)
+        (G := fun t y => DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) p (S.scalar t) y)
         isOpen_interior (m := 0) (by simp)).continuousOn)
       x y alpha1 halpha1 (halpha1u.trans hstart) (halpha1v.trans hend) Set.univ isCompact_univ
       (fun _ _ _ _ _ _ _ => mem_univ _)

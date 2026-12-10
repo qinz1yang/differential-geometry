@@ -9,11 +9,11 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-namespace DifferentialGeometry.MetricGeometry
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+namespace DifferentialGeometry.Geometry.Metric.Approximation
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -31,7 +31,7 @@ def minimizingInitialDirections
 theorem minimizingInitialDirections_nonempty
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
     (x y : M) (hxy : x ≠ y) : (minimizingInitialDirections g hmetric x y).Nonempty := by
-  obtain ⟨v, hv, hn⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing g hmetric x y
+  obtain ⟨v, hv, hn⟩ := Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing g hmetric x y
   have hd : 0 < dist x y := dist_pos.mpr hxy
   have hnv : ‖v‖ = dist x y := by
     have hh := hmetric x v
@@ -85,7 +85,7 @@ theorem centered_affine_c1_of_common_endpoints {k m : ℕ} {Z : Type*} [PseudoMe
       max ‖F x - (A (G x) + b)‖ ‖mvfderiv I F x - A.comp (mvfderiv I G x)‖ ≤
         2 * max 1 L * Real.sqrt (k * (4 * ε + ε ^ 2)) := by
   let ε := α + (3 * δ + 2 * E₀) / (s - 2 * δ)
-  have hd := DifferentialGeometry.MetricGeometry.norm_sub_comp_le_of_common_endpoints u z Ψ A hA b₀
+  have hd := DifferentialGeometry.Geometry.Metric.Approximation.norm_sub_comp_le_of_common_endpoints u z Ψ A hA b₀
     hT hδ hE hα hs hH hup hzp hdist hcover hΨ
     (minimizingInitialDirections g hmetric)
     (minimizingInitialDirections_nonempty g hmetric)
@@ -143,4 +143,4 @@ theorem centered_affine_c1_of_long_short_tests {k m : ℕ}
   convert (hh x hx).2 using 1
   ring
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

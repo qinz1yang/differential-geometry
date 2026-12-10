@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 universe u
 
 def CircleFibration.opposite {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
@@ -143,4 +143,4 @@ theorem opposite_transport {W' : CompactCarrier.{u}}
 
 end RawGraphPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation

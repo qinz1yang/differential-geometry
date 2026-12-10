@@ -174,12 +174,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 variable {C : CompactCarrier.{u}}
 
@@ -771,6 +771,6 @@ theorem exists_fibreBaseExcision (F : CircleFibration C ⊤) (hc : C.kind = .clo
         range (fun t : Circle => γ (t, halfZero)) := by
   exact (And.intro hβI (DifferentialGeometry.Topology.exists_fibreBaseExcision_of_closedBase F hc β hβ)).2
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 end

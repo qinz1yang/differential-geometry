@@ -22,9 +22,9 @@ universe u
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point (G : P.IncomingSlab a s)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point (G : P.IncomingSlab a s)
     {Ctime : ℝ≥0} {qcan q t : ℝ} (hq : 0 < q) (hqcan : qcan ≤ q) (hts : t < s) (y : P.Carrier)
     (hG : ∀ v ∈ Ioo a t, qcan < G.flow.scalar v y →
       |derivWithin (fun w => G.flow.scalar w y) (Iic v) v| ≤ Ctime * G.flow.scalar v y ^ 2) :
@@ -36,7 +36,7 @@ end OrientedThreeStage.IncomingSlab
 
 namespace BackwardPointTrace
 
-variable {K : ObservedHistory.{u}}
+variable {K : EventData.ObservedHistory.{u}}
 
 private theorem lipschitzOnWith_inv_max_stageMetric_scalar_P6L (k : Fin (K.eventCount + 1))
     (x : (K.stage k).Carrier) {Ctime : ℝ≥0} {qcan q t : ℝ} (hq : 0 < q) (hqcan : qcan ≤ q)
@@ -58,14 +58,14 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_P6L (k : Fin (K.event
   cases k using Fin.lastCases with
   | last =>
     by_cases h : K.time (Fin.last K.eventCount) < K.horizon
-    · simp only [ObservedHistory.stageMetric_last_of_lt (h := h)]
+    · simp only [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)]
       exact (K.finalSlab h).equation.lipschitzOnWith_inv_max_scalar_Icc hq
         (fun _ hv => ⟨hv.1, hv.2.trans ht⟩) x
         (fun v hv hR => hfinal h x rfl HEq.rfl v hv (hqcan.trans_lt hR))
-    · simp only [ObservedHistory.stageMetric_last_of_le (not_lt.mp h)]
+    · simp only [EventData.ObservedHistory.stageMetric_last_of_le (not_lt.mp h)]
       exact (LipschitzWith.const _).lipschitzOnWith.weaken zero_le
   | cast i =>
-    simp only [ObservedHistory.stageMetric_castSucc_apply]
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact (K.event i).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point hq
       hqcan (hnext i rfl) x (hcurrent i x rfl HEq.rfl)
 
@@ -112,7 +112,7 @@ theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_of_footprint
     rw [Real.dist_eq, Real.dist_eq, abs_sub_comm (K.time k) t,
       abs_of_nonneg (sub_nonneg.mpr htk)] at htop
     simp only [K.stageMetric_initial] at htop
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     have htri := abs_sub_le
       ((max q ((K.event j').incoming.flow.scalar v (A.point j'.castSucc hfj hjk)))⁻¹)
       ((max q (metricScalarAt (K.initialMetric k) x))⁻¹)

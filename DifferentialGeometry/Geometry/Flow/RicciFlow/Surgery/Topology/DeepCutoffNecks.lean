@@ -15,8 +15,8 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Uniform
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_selected_neck_of_event_heq)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck (lowerOrder_oriented_rotatedDatum)
+open DifferentialGeometry.RicciFlow.Surgery.Contract (exists_selected_neck_of_event_heq)
+open DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (lowerOrder_oriented_rotatedDatum)
 
 set_option autoImplicit false
 
@@ -32,20 +32,20 @@ universe u
 
 section Record
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions
     {δ r θ : ℝ} {m n : ℕ} {eps : Fin n → ℝ} {order : Fin n → ℕ}
-    (O : ∀ j, NormalizedNeck (H.event i).terminal.metric (eps j) (order j))
+    (O : ∀ j, StaticCap.NormalizedNeck (H.event i).terminal.metric (eps j) (order j))
     (hδ : ∀ j, eps j ≤ δ) (hδ1 : δ < 1) (hm : ∀ j, m ≤ order j)
-    (rotation : Fin n → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-    (hmark : ∀ j, DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j)
+    (rotation : Fin n → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+    (hmark : ∀ j, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rotation j)
       spherePoint = (O j).sphereMark)
     (side : Fin n → Bool)
     (Nrecord : (H.event i).transition.trace.tubes.Index →
-      NormalizedNeck (H.event i).terminal.metric δ m)
+      StaticCap.NormalizedNeck (H.event i).terminal.metric δ m)
     (e : Fin n ≃ (H.event i).transition.trace.tubes.Index)
     (hN : ∀ j, Nrecord (e j) =
       (((O j).monoDelta (hδ j) hδ1).rotatedDatum (rotation j) (hmark j)
@@ -57,20 +57,20 @@ theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions
   obtain ⟨B⟩ := hB (e.symm j)
   have he := hN (e.symm j)
   rw [e.apply_symm_apply] at he
-  rw [he, ← NormalizedNeck.lowerOrder_oriented_rotatedDatum]
+  rw [he, ← StaticCap.NormalizedNeck.lowerOrder_oriented_rotatedDatum]
   exact ⟨IncomingBackwardNeckDeep.oriented _
     (B.rotatedDatum (rotation (e.symm j)) (hmark (e.symm j)) (side (e.symm j)))⟩
 
 theorem GeometricCutoffRecord.deepNecks_of_selected_restrictions {p : CutoffParameters}
     {θ δ Q : ℝ} {m n : ℕ} {eps : Fin n → ℝ} {order : Fin n → ℕ}
-    (O : ∀ j, NormalizedNeck (H.event i).terminal.metric (eps j) (order j))
+    (O : ∀ j, StaticCap.NormalizedNeck (H.event i).terminal.metric (eps j) (order j))
     (hδ : ∀ j, eps j ≤ δ) (hδ1 : δ < 1) (hm : ∀ j, m ≤ order j)
-    (rotation : Fin n → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-    (hmark : ∀ j, DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j)
+    (rotation : Fin n → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+    (hmark : ∀ j, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rotation j)
       spherePoint = (O j).sphereMark)
     (side : Fin n → Bool)
     (Nrecord : (H.event i).transition.trace.tubes.Index →
-      NormalizedNeck (H.event i).terminal.metric δ m)
+      StaticCap.NormalizedNeck (H.event i).terminal.metric δ m)
     (e : Fin n ≃ (H.event i).transition.trace.tubes.Index)
     (hN : ∀ j, Nrecord (e j) =
       (((O j).monoDelta (hδ j) hδ1).rotatedDatum (rotation j) (hmark j)
@@ -91,18 +91,18 @@ section Append
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem nonempty_selected_restriction_retained_appendDeep
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
-    (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    (E : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s) (hOld : E.old = E.transition.trace.retainedCore)
     (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {η δ θ : ℝ} {m k : ℕ}
-    (O : NormalizedNeck
+    (O : StaticCap.NormalizedNeck
       (((H.appendEvent E.incoming.lt (E.toRetainedCoreEvent hOld) hinit).toHistory).event
         (Fin.last H.eventCount)).terminal.metric η m)
     (hprec : η ≤ δ) (hδ : δ < 1) (horder : k ≤ m)
-    (hback : ∀ O0 : NormalizedNeck E.terminal.metric η m, HEq O0 O → O0.scale = O.scale →
-      ∃ N0 : NormalizedNeck ((H.toHistory.appendEvent E.incoming.lt
+    (hback : ∀ O0 : StaticCap.NormalizedNeck E.terminal.metric η m, HEq O0 O → O0.scale = O.scale →
+      ∃ N0 : StaticCap.NormalizedNeck ((H.toHistory.appendEvent E.incoming.lt
           (E.toRetainedCoreEvent hOld).toMetricCutCapEvent hinit).event
         (Fin.last H.eventCount)).terminal.metric δ k,
         HEq N0 ((O0.monoDelta hprec hδ).lowerOrder horder) ∧
@@ -139,7 +139,7 @@ theorem nonempty_selected_restriction_retained_appendDeep
 theorem exists_uniform_selected_neck_retained_append_backwardDeep
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (htol : 0 < tol) (htolsmall : tol ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + tol⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + tol⁻¹ + 1 < r)
     (hfit : 64 * (r + tol⁻¹) < D)
     {θ : ℝ} (hθ : 1 < θ) (hθ' : θ < 3 / 2) :
     ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
@@ -150,8 +150,8 @@ theorem exists_uniform_selected_neck_retained_append_backwardDeep
       (hηδ : ηstar ≤ δ) (hkm : k ≤ mstar),
       0 < ηstar ∧ 0 < Λq ∧
     ∀ q₀ : ℝ, 0 < q₀ →
-    ∀ (H : RetainedCoreHistory.{u}) (s : ℝ) (Qstage : OrientedThreeStage.{u})
-      (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qstage
+    ∀ (H : RetainedCoreHistory.{u}) (s : ℝ) (Qstage : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+      (E : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qstage
         (H.time (Fin.last H.eventCount)) s)
       (hOld : E.old = E.transition.trace.retainedCore)
       (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -189,16 +189,16 @@ theorem exists_uniform_selected_neck_retained_append_backwardDeep
           parameters.fixed.collarLength parameters.fixed.collar_pos parameters.modelRadius
           parameters.modelOrder parameters.modelAccuracy)
       (Jbig : ∀ j : Fin H.eventCount, (H.toHistory.event j).RetainedBoundaryIndex →
-        standardCapWindow parameters.modelRadius → (H.stage j.succ).Carrier),
-    (∀ j b, IsSmoothEmbedding ThreeModel ThreeModel ∞ (Jbig j b)) →
-    (∀ j b y (v z : TangentSpace ThreeModel y), (w j b).windowMetric.inner y v z =
+        StaticCap.standardCapWindow parameters.modelRadius → (H.stage j.succ).Carrier),
+    (∀ j b, IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Jbig j b)) →
+    (∀ j b y (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y), (w j b).windowMetric.inner y v z =
       ((records j).static b).neck.scale * (H.initialMetric j.succ).inner (Jbig j b y)
-        (mfderiv ThreeModel ThreeModel (Jbig j b) y v)
-        (mfderiv ThreeModel ThreeModel (Jbig j b) y z)) →
-    (∀ j b z, ∃ u : standardCapWindow parameters.modelRadius,
-      ‖u.val‖ ≤ StandardCap.transitionEnd ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j b) y v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j b) y z)) →
+    (∀ j b z, ∃ u : StaticCap.standardCapWindow parameters.modelRadius,
+      ‖u.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       Jbig j b u = ((records j).static b).inclusion (((records j).static b).witness.cap z)) →
-    ∀ (η : ℝ) (m : ℕ) (O : NormalizedNeck
+    ∀ (η : ℝ) (m : ℕ) (O : StaticCap.NormalizedNeck
       (((H.appendEvent E.incoming.lt (E.toRetainedCoreEvent hOld) hinit).toHistory).event
         (Fin.last H.eventCount)).terminal.metric η m),
     ∀ (hη : η ≤ ηstar) (hm : mstar ≤ m), Λq * max q₀ 1 ≤ O.scale →

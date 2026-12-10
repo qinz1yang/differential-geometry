@@ -9,17 +9,15 @@ public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigro
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DeTurckVFSmoothnessKeystone
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.Family
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow.DeTurck
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 
-open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
+open DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -37,11 +35,11 @@ theorem deturck_vf_chartFrame_continuousOn
     (h_gram0 : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : ℝ × M =>
-          chartGramOnE (I := I) (g_DT q.1) α i j (extChartAt I α q.2))
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j (extChartAt I α q.2))
         (Set.Icc (0 : ℝ) T ×ˢ Set.univ))
     (hC2 : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)) (k : ℕ), k ≤ 2 →
       ContinuousOn
-        (fun q : ℝ × M => iteratedFDeriv ℝ k (chartGramOnE (I := I) (g_DT q.1) α i j)
+        (fun q : ℝ × M => iteratedFDeriv ℝ k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j)
           (extChartAt I α q.2))
         (Set.Icc (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α)) :
     (∀ (α : M) (k : Fin (Module.finrank ℝ E)),
@@ -78,16 +76,16 @@ theorem deturck_vf_joint_smoothness
     (h_gDT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun q : ℝ × M =>
-          DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) x₀ i j
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) x₀ i j
             (extChartAt I x₀ q.2))
         (Set.Ioo (0 : ℝ) T ×ˢ Set.univ)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (deTurckVF (I := I) (g_DT q.1) g_bg q.2)
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT q.1) g_bg q.2)
         : TangentBundle I M))
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
   by_cases hne : Nonempty M
   · let α : M := Classical.choice hne
-    exact (DifferentialGeometry.Geometry.Curvature.contMDiffOn_chartChristoffel_and_inverseGram
+    exact (DifferentialGeometry.Geometry.Metric.Family.contMDiffOn_chartChristoffel_and_inverseGram
       (I := I) g_DT g_bg α T h_gDT).2.2
   · have hempty : IsEmpty M := not_nonempty_iff.mp hne
     intro q _
@@ -103,32 +101,32 @@ theorem deturck_vf_continuous_up_to_zero
     (h_gram0 : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : ℝ × E =>
-          DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j q.2)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j q.2)
         (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target))
     (h_partial : ∀ (α : M) (l i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : ℝ × E =>
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-            (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j) q.2)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j) q.2)
         (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target))
     (h_partial2 : ∀ (α : M) (m l i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : ℝ × E =>
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-              (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j)) q.2)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j)) q.2)
         (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target))
     (h_frame : ∀ (α : M) (p : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun x : M =>
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x : E))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x : E))
         (chartLeviCivitaGoodSet (I := I) α)) :
-    (ContinuousOn (fun q : ℝ × M => (deTurckVF (I := I) (g_DT q.1) g₀ q.2 : TangentSpace I q.2))
+    (ContinuousOn (fun q : ℝ × M => (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT q.1) g₀ q.2 : TangentSpace I q.2))
       (Set.Icc (0 : ℝ) T ×ˢ Set.univ))
     ∧ (∀ (α : M) (k : Fin (Module.finrank ℝ E)),
         ContinuousOn (fun q : ℝ × E =>
           fderiv ℝ (fun y : E =>
-            DeTurckLinearization.chartDeTurckVFComp (I := I) (g_DT q.1) g₀ α k y) q.2)
+            DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (g_DT q.1) g₀ α k y) q.2)
           (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target)) := by
   refine ⟨?_, ?_⟩
   · intro q₀ hq₀
@@ -138,18 +136,18 @@ theorem deturck_vf_continuous_up_to_zero
     have hα_mem : α ∈ chartLeviCivitaGoodSet (I := I) α :=
       self_mem_chartLeviCivitaGoodSet (I := I) α
     set G : ℝ × M → E := fun q : ℝ × M =>
-      (deTurckVF (I := I) (g_DT q.1) g₀ q.2 : TangentSpace I q.2) with hG
+      (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT q.1) g₀ q.2 : TangentSpace I q.2) with hG
     set F : ℝ × M → E := fun q : ℝ × M =>
       ∑ p : Fin (Module.finrank ℝ E),
         chartDeTurckVFComp (I := I) (g_DT q.1) g₀ α p (extChartAt I α q.2) •
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p q.2 : E) with hF
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p q.2 : E) with hF
     have hscalar := fun p =>
       chartDeTurckVFComp_joint_continuousOn_M
         (I := I) g_DT g₀ α T (h_gram0 α) (h_partial α) p
     have hframe_joint : ∀ p : Fin (Module.finrank ℝ E),
         ContinuousOn
           (fun q : ℝ × M =>
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p q.2 : E))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p q.2 : E))
           (Set.Icc (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) := by
       intro p
       exact (h_frame α p).comp continuousOn_snd (fun q hq => hq.2)
@@ -191,33 +189,27 @@ theorem deturck_solution_joint_smooth
     (h_smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun q : ℝ × M =>
-          DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) x₀ i j
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) x₀ i j
             (extChartAt I x₀ q.2))
         (Set.Ioo (0 : ℝ) T ×ˢ Set.univ)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M => (TotalSpace.mk' E q.2
-        (deTurckVF (I := I) (g_DT q.1) (g_DT 0) q.2) : TangentBundle I M))
+        (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT q.1) (g_DT 0) q.2) : TangentBundle I M))
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) :=
   deturck_vf_joint_smoothness (I := I) (g_DT 0) g_DT T h_smooth
 
-end DifferentialGeometry.RicciFlow.DeTurck
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField
 
-open DifferentialGeometry.RicciFlow.Pullback
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow.DeTurck
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.DeTurck
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -278,18 +270,18 @@ theorem flat_christoffel_correction_equation
       ((deTurckVF (I := I) (g_DT t) g_bg).mdifferentiableAt)
       (hRdiff t ht x) (hCdiff t ht x)
   have hcenterSymm (w : E) :
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (Φ_fam t x)).symm w = w := by
-    apply (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (Φ_fam t x)).injective
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) (Φ_fam t x)).symm w = w := by
+    apply (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) (Φ_fam t x)).injective
     rw [ContinuousLinearEquiv.apply_symm_apply]
     have hmodel : tangentSpaceModelContinuousLinearEquiv (I := I) (Φ_fam t x)
         (show TangentSpace I (Φ_fam t x) from w) = w := rfl
     exact hmodel.symm.trans
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply (I := I) (Φ_fam t x)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply (I := I) (Φ_fam t x)
         (show TangentSpace I (Φ_fam t x) from w)).symm
   have hbridge' := hbridge
-  simp only [hcenterSymm, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+  simp only [hcenterSymm, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
     tangentSpaceModelContinuousLinearEquiv_apply] at hbridge'
   rw [hjet t ht x v, negCovariantSlotValue, hbridge']
   abel
 
-end DifferentialGeometry.RicciFlow.DeTurck
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField

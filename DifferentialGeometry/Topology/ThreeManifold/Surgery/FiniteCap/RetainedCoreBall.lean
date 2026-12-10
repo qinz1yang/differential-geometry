@@ -65,7 +65,7 @@ open Set Function Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap
 
 local instance instChartedSpaceBallDiffeomorph (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (DifferentialGeometry.Topology.ClosedCell (m + 1)) :=
@@ -77,9 +77,9 @@ private local instance (m : ℕ) :
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage}
+variable {P Q D N : EventData.OrientedThreeStage}
 
-noncomputable def closedCellBallDiffeomorph (X : SmoothCutCapTransition P Q D N) :
+noncomputable def _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.closedCellBallDiffeomorph (X : SmoothCutCapTransition P Q D N) :
     letI : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := X.ballCharts
     letI : IsManifold (𝓡∂ 3) ∞ Manifold.ThreeBall := X.ballSmooth
     DifferentialGeometry.Topology.ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ Manifold.ThreeBall := by
@@ -87,22 +87,22 @@ noncomputable def closedCellBallDiffeomorph (X : SmoothCutCapTransition P Q D N)
   letI : IsManifold (𝓡∂ 3) ∞ Manifold.ThreeBall := X.ballSmooth
   exact DifferentialGeometry.Topology.Handle.closedCellDiffeomorphClosedBall 2 X.ball_induced
 
-theorem cap_isSmoothEmbedding_closedCell (X : SmoothCutCapTransition P Q D N)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.cap_isSmoothEmbedding_closedCell (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
     letI : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := X.ballCharts
     letI : IsManifold (𝓡∂ 3) ∞ Manifold.ThreeBall := X.ballSmooth
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+    IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (fun z : DifferentialGeometry.Topology.ClosedCell 3 =>
         X.trace.capping.cap b (X.closedCellBallDiffeomorph z)) := by
   let thisBall : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := X.ballCharts
   let thisSmooth : IsManifold (𝓡∂ 3) ∞ Manifold.ThreeBall := X.ballSmooth
   exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
-    (I := 𝓡∂ 3) (J := ThreeModel) (M := Manifold.ThreeBall) (N := N.Carrier)
+    (I := 𝓡∂ 3) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := Manifold.ThreeBall) (N := N.Carrier)
     (P := DifferentialGeometry.Topology.ClosedCell 3)
     (X.trace.capping.cap b) (X.cap_smooth b) (X.closedCellBallDiffeomorph)
 
-theorem closedCellBallDiffeomorph_sphereToClosedCell (X : SmoothCutCapTransition P Q D N)
-    (z : Sphere 2) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.closedCellBallDiffeomorph_sphereToClosedCell (X : SmoothCutCapTransition P Q D N)
+    (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     letI : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := X.ballCharts
     letI : IsManifold (𝓡∂ 3) ∞ Manifold.ThreeBall := X.ballSmooth
     X.closedCellBallDiffeomorph (DifferentialGeometry.Topology.sphereToClosedCell z) =
@@ -115,7 +115,7 @@ theorem closedCellBallDiffeomorph_sphereToClosedCell (X : SmoothCutCapTransition
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap
 
 end
 end BallDiffeomorph

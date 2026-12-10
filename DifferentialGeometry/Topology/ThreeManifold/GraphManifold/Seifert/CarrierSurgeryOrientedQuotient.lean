@@ -11,11 +11,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter Topology TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) (D : C.Components) {n : ℕ}
   (E : BoundaryTori C n)
@@ -122,9 +122,9 @@ theorem surgeryFoldOrientation_wellDefined
     subst y
     rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem surgeryOrientation_reindex_cancel {F : Type*}
     [AddCommGroup F] [Module ℝ F] {n m : ℕ} (h : n = m)
@@ -154,10 +154,10 @@ private theorem surgeryOrientation_local_of_patch
       ∀ y, a.val y = Orientation.reindex ℝ (EuclideanSpace ℝ (Fin 3))
         (finCongr finrank_euclideanSpace_fin.symm) (f y.val) := by
   let s := smoothOrientationOfManifoldOrientation I
-    (ConnectedSum.SeamOrientation.reindexManifoldOrientation I (finCongr o.dimension_eq.symm) o)
+    (ThreeManifold.ConnectedSum.reindexManifoldOrientation I (finCongr o.dimension_eq.symm) o)
   let U : Opens Q := ⟨d.target, d.open_target⟩
   let a : SmoothOrientation k.model U :=
-    DifferentialGeometry.PartialDiffeomorph.pullbackSmoothOrientation d.symm
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.pullbackSmoothOrientation d.symm
       (fun y hy => hy) s
   refine ⟨a, ?_⟩
   intro y
@@ -173,7 +173,7 @@ private theorem surgeryOrientation_local_of_patch
   have hi := carrierSurgeryPatchTangentEquiv_symm d.symm y.property
   change carrierSurgeryPatchTangentEquiv d hx =
     (carrierSurgeryPatchTangentEquiv d.symm y.property).symm at hi
-  have ha := DifferentialGeometry.PartialDiffeomorph.pullbackSmoothOrientation_apply
+  have ha := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.pullbackSmoothOrientation_apply
     d.symm (fun z hz => hz) s y
   change a.val y = tangentOrientationEquiv
     (carrierSurgeryPatchTangentEquiv d.symm y.property).symm (s.val x) at ha
@@ -183,9 +183,9 @@ private theorem surgeryOrientation_local_of_patch
 
 end Local
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) (D : C.Components) {n : ℕ}
   (E : BoundaryTori C n)
@@ -276,7 +276,7 @@ private theorem surgeryOrientation_seam_local
       (carrierSurgeryPatchTangentEquiv_congr s hz.2
         ((P.surgerySignedSeam_source hd j).symm.subset
           (P.surgerySeamInverseCoordinates_mem j hxs)) hg.symm)
-  obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.surgeryOrientation_local_of_patch d (o j) f htransport
+  obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.surgeryOrientation_local_of_patch d (o j) f htransport
   exact ⟨⟨d.target, d.open_target⟩, htarget, a, ha⟩
 
 set_option backward.isDefEq.respectTransparency false in
@@ -322,7 +322,7 @@ theorem exists_surgeryQuotientOrientation
         rw [happly x hx, hf,
           P.surgeryOrientation_fold_patch D E hd he hb hpatch d happly hx]
         rfl
-      obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.surgeryOrientation_local_of_patch d C.orientation f htransport
+      obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.surgeryOrientation_local_of_patch d C.orientation f htransport
       exact ⟨⟨d.target, d.open_target⟩, hdq, a, ha⟩
     · obtain ⟨j, hj⟩ := hs
       exact P.surgeryOrientation_seam_local D E hd he hb hpatch o ho f hf j q hj
@@ -347,11 +347,11 @@ theorem exists_surgeryQuotientOrientation
         rw [happly x hx, hf,
           P.surgeryOrientation_fold_patch D E hd he hb hpatch d happly hx]
         rfl
-      obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.surgeryOrientation_local_of_patch d C.orientation f htransport
+      obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.surgeryOrientation_local_of_patch d C.orientation f htransport
       exact ⟨⟨d.target, d.open_target⟩, hdq, a, ha⟩
   let S := smoothOrientationOfOpenRestrictions k.model fRank hlocal
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation k.model S
-  refine ⟨ConnectedSum.SeamOrientation.reindexManifoldOrientation k.model
+  refine ⟨ThreeManifold.ConnectedSum.reindexManifoldOrientation k.model
     (finCongr finrank_euclideanSpace_fin) O, ?_⟩
   intro x
   change Orientation.map (Fin 3)
@@ -360,7 +360,7 @@ theorem exists_surgeryQuotientOrientation
       (finCongr finrank_euclideanSpace_fin) (O.orientation (P.quotientMap x))
   rw [hO]
   exact (hf x).symm.trans
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.surgeryOrientation_reindex_cancel finrank_euclideanSpace_fin
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.surgeryOrientation_reindex_cancel finrank_euclideanSpace_fin
       (f (P.quotientMap x))).symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

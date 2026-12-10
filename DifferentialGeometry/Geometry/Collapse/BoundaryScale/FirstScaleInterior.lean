@@ -8,15 +8,15 @@ public section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal NNReal Manifold Topology
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Carrier
 
@@ -33,11 +33,11 @@ theorem distanceToBoundary_pos_of_mem_interior {p : W.Carrier}
     have hd : edist p x = 0 := le_zero_iff.mp hx
     rwa [← eq_of_edist_eq_zero hd]
   simpa only [ENNReal.ofReal_zero] using
-    (ofReal_lt_distanceToBoundary_iff (W := W) (g := g) (r := 0)).mpr hzero
+    (Comparison.Volume.BishopGromovBoundaryBuffer.ofReal_lt_distanceToBoundary_iff (W := W) (g := g) (r := 0)).mpr hzero
 
 theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
-    ∃ a > 0, ∀ r, 0 < r → r ≤ a → w * r ^ 3 < (ballVolume g p r).toReal := by
+    ∃ a > 0, ∀ r, 0 < r → r ≤ a → w * r ^ 3 < (DifferentialGeometry.Geometry.Measure.ballVolume g p r).toReal := by
   have hd' : ENNReal.ofReal 0 < distanceToBoundary W g p := by simpa using hd
   obtain ⟨ρ, -, hρ0', hρd⟩ := ENNReal.lt_iff_exists_real_btwn.mp hd'
   have hρ : 0 < ρ := (ENNReal.ofReal_lt_ofReal_iff'.mp hρ0').1
@@ -61,7 +61,7 @@ theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) U := Manifold.interiorChartedSpace W.model ∞
   have : IsManifold (𝓡 3) ∞ U := Manifold.interiorIsManifold W.model ∞
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen W.model U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen W.model U.isOpen)
   have : ConnectedSpace U :=
     isConnected_iff_connectedSpace.mp (isPathConnected_riemannianBallOf g p hρ).isConnected
   have : Nonempty U := ⟨⟨p, hpU⟩⟩
@@ -83,7 +83,7 @@ theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
   let Ψ : PartialDiffeomorph (𝓡 3) W.model U W.Carrier ∞ :=
     partialDiffeomorphOfInjOn Subtype.val O' hι.contMDiff.contMDiffOn hF
       Subtype.val_injective.injOn
-  have hmetric := isometricOn_symm g g' Ψ (fun z hz a b => by
+  have hmetric := Comparison.Volume.BishopGromovBoundaryBuffer.isometricOn_symm g g' Ψ (fun z hz a b => by
     rw [hg'O z hz]
     exact localPullMetric_inner g Subtype.val hι z a b)
   have hball : riemannianBallOf g p R ⊆ Ψ.symm.source := by
@@ -95,28 +95,28 @@ theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   have hwc' : w < euclideanUnitBallVolume
       (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := by
-    rw [finrank_euclideanSpace_fin, euclideanUnitBallVolume_three_eq]
+    rw [finrank_euclideanSpace_fin, Comparison.Volume.euclideanUnitBallVolume_three_eq]
     exact hwc
   have h := DifferentialGeometry.Geometry.Metric.exists_ballVolume_gt_cube_of_isometricOn
     g g' hg' Ψ.symm hmetric p hR hball hw hwc'
-  simpa only [finrank_euclideanSpace_fin, DifferentialGeometry.Geometry.Collapse.ballVolume]
+  simpa only [finrank_euclideanSpace_fin, DifferentialGeometry.Geometry.Measure.ballVolume]
     using h
 
 theorem firstVolumeScale_spec_of_distanceToBoundary_pos (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
-    0 < firstVolumeScale g p w ∧
-      (ballVolume g p (firstVolumeScale g p w)).toReal = w * firstVolumeScale g p w ^ 3 ∧
-      ∀ r, 0 < r → r < firstVolumeScale g p w → w * r ^ 3 < (ballVolume g p r).toReal :=
+    0 < Comparison.Volume.firstVolumeScale g p w ∧
+      (DifferentialGeometry.Geometry.Measure.ballVolume g p (Comparison.Volume.firstVolumeScale g p w)).toReal = w * Comparison.Volume.firstVolumeScale g p w ^ 3 ∧
+      ∀ r, 0 < r → r < Comparison.Volume.firstVolumeScale g p w → w * r ^ 3 < (DifferentialGeometry.Geometry.Measure.ballVolume g p r).toReal :=
   Real.firstPositiveCrossing_cube_spec_of_bounded
-    ((ballVolume_toReal_monotone g p).monotoneOn (Ioi 0))
-    (fun r _ => ballVolume_toReal_continuousWithinAt_left g p r) hw
+    ((Comparison.Volume.ballVolume_toReal_monotone g p).monotoneOn (Ioi 0))
+    (fun r _ => Comparison.Volume.ballVolume_toReal_continuousWithinAt_left g p r) hw
     (exists_ballVolume_gt_cube_of_distanceToBoundary_pos W g p hd hw hwc)
-    ⟨(Integral.Measure.riemannianVolumeMeasure (I := W.model) (M := W.Carrier) g univ).toReal,
-      fun r _ => ballVolume_toReal_le_total g p r⟩
+    ⟨(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := W.model) (M := W.Carrier) g univ).toReal,
+      fun r _ => Comparison.Volume.ballVolume_toReal_le_total g p r⟩
 
 theorem firstVolumeScale_pos_of_distanceToBoundary_pos (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w)
-    (hwc : w < euclideanThreeUnitBallVolume) : 0 < firstVolumeScale g p w :=
+    (hwc : w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume) : 0 < Comparison.Volume.firstVolumeScale g p w :=
   (firstVolumeScale_spec_of_distanceToBoundary_pos W g p hd hw hwc).1
 
 end Carrier

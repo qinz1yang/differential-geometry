@@ -16,7 +16,7 @@ public section
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 section
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
@@ -168,7 +168,7 @@ theorem PointedGHConverges.exists_calibrated_lines_of_opposite_radial_isometries
     (fun i => h.eventually_approx (hepos i) (her i))
   let f (i : ℕ) : PointedBallApprox (o (β i)) p (r i) (e i) := Classical.choice (hf i)
   obtain ⟨Q, hQLip, hQbase, hQalign, hQcal, γ, φ, hγ, hγ0, hφ, hcontrol⟩ :=
-    DifferentialGeometry.MetricGeometry.exists_calibrated_lines_of_opposite_radial_isometries f hr hezero
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_calibrated_lines_of_opposite_radial_isometries f hr hezero
       (fun i => aPlus (β i)) (fun i => aMinus (β i)) (fun i j => hLpos (β i) j)
       (fun j => (hL j).comp hβ.tendsto_atTop)
       (fun i j => qPlus (β i) j) (fun i j => qMinus (β i) j)
@@ -186,7 +186,6 @@ theorem PointedGHConverges.exists_calibrated_lines_of_opposite_radial_isometries
 end
 
 section
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)] [∀ i, CompleteSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -199,20 +198,20 @@ theorem PointedGHConverges.exists_orthogonal_calibrated_lines_of_reciprocal_loca
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
     (hdim : ∀ i, dimH (ball (o i) ((σ i)⁻¹)) ≤ n)
     (hlocal : ∀ i, ∀ z ∈ ball (o i) ((σ i)⁻¹),
-      ∃ Ω : Set (A i), IsOpen Ω ∧ fourPointComparison (σ i) Ω ∧ z ∈ Ω)
+      ∃ Ω : Set (A i), IsOpen Ω ∧ Comparison.fourPointComparison (σ i) Ω ∧ z ∈ Ω)
     (aPlus aMinus : ∀ i, ι → A i)
     (hσpos : ∀ i, 0 < σ i) (hσ : Tendsto σ atTop (𝓝 0))
     (hp : ∀ i j, dist (o i) (aPlus i j) = (σ i)⁻¹)
     (hm : ∀ i j, dist (o i) (aMinus i j) = (σ i)⁻¹)
-    (hopposite : ∀ j, ∀ᶠ i in atTop, Real.pi - σ i ≤ comparisonAngleNegCurvature (σ i)
+    (hopposite : ∀ j, ∀ᶠ i in atTop, Real.pi - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i)
       (dist (o i) (aPlus i j)) (dist (o i) (aMinus i j)) (dist (aPlus i j) (aMinus i j)))
     (hcrossPlus : ∀ j k, j ≠ k → ∀ᶠ i in atTop,
-      Real.pi / 2 - σ i ≤ comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
+      Real.pi / 2 - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
         (dist (aPlus i j) (aPlus i k)))
     (hcrossMinus : ∀ j k, j ≠ k → ∀ᶠ i in atTop,
-      Real.pi / 2 - σ i ≤ comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
+      Real.pi / 2 - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
         (dist (aPlus i j) (aMinus i k))) :
-    fourPointComparison 0 (univ : Set Y) ∧
+    Comparison.fourPointComparison 0 (univ : Set Y) ∧
     (∀ a b : Y, ∃ c : Icc (0 : ℝ) 1 → Y,
       Continuous c ∧ c ⟨0, by norm_num⟩ = a ∧ c ⟨1, by norm_num⟩ = b ∧
         ∀ s t, dist (c s) (c t) = dist a b * dist s t) ∧
@@ -253,25 +252,25 @@ theorem PointedGHConverges.exists_orthogonal_calibrated_lines_of_reciprocal_loca
           ∀ t : Icc (-((σ (ψ i))⁻¹)) ((σ (ψ i))⁻¹), |t.val| ≤ S →
             ∀ ht : dist (Q i j t) (o (ψ i)) ≤ R i,
               dist ((f i).toFun ⟨Q i j t, ht⟩) (γ j t.val) < ζ) ∧
-        ∀ j k, j ≠ k → germComparisonAngle 0 (γ j) (γ k) = Real.pi / 2 := by
+        ∀ j k, j ≠ k → Comparison.germComparisonAngle 0 (γ j) (γ k) = Real.pi / 2 := by
   classical
   have hwithin : Tendsto σ atTop (𝓝[>] (0 : ℝ)) :=
     tendsto_nhdsWithin_iff.mpr ⟨hσ, Eventually.of_forall hσpos⟩
   have hL : Tendsto (fun i => (σ i)⁻¹) atTop atTop := tendsto_inv_nhdsGT_zero.comp hwithin
-  have hs : fourPointComparison 0 (univ : Set Y) :=
+  have hs : Comparison.fourPointComparison 0 (univ : Set Y) :=
     h.fourPointComparison_zero_of_eventual_comparison (fun i => (hσpos i).le) hσ
       (fun S hS => eventual_fourPointComparison_of_growing_local_geometry o hcurves
         (fun i => (hσpos i).le) hL hdim hlocal hS)
   have hE (j : ι) : Tendsto
       (fun i => 2 * (σ i)⁻¹ - dist (aPlus i j) (aMinus i j)) atTop (𝓝 0) :=
-    tendsto_opposite_endpoint_excess_zero hσpos hσ (fun i => inv_pos.mpr (hσpos i))
+    Comparison.tendsto_opposite_endpoint_excess_zero hσpos hσ (fun i => inv_pos.mpr (hσpos i))
       (fun i => hp i j) (fun i => hm i j) (hopposite j)
   have hsegment (i : ℕ) (a : A i) (ha : dist (o i) a = (σ i)⁻¹) :
       ∃ q : Icc (0 : ℝ) ((σ i)⁻¹) → A i, Isometry q ∧
         q ⟨0, ⟨le_rfl, (inv_pos.mpr (hσpos i)).le⟩⟩ = o i ∧
         q ⟨(σ i)⁻¹, ⟨(inv_pos.mpr (hσpos i)).le, le_rfl⟩⟩ = a := by
     let : LocallyCompactSpace (ball (o i) ((σ i)⁻¹)) :=
-      locallyCompactSpace_of_nonnegative_parameter_local_comparison_and_dimH
+      Comparison.locallyCompactSpace_of_nonnegative_parameter_local_comparison_and_dimH
         (hcurves i) (hσpos i).le isOpen_ball (hdim i) (hlocal i)
     exact exists_isometric_segment_to_boundary_of_locallyCompact_ball
       (hcurves i) (o i) (inv_pos.mpr (hσpos i)) ha
@@ -302,7 +301,6 @@ end
 universe u v
 
 section
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {A : ℕ → Type v} [∀ i, MetricSpace (A i)] [∀ i, CompleteSpace (A i)]
 variable {Y : Type u} [MetricSpace Y] [ProperSpace Y] {k : ℕ}
@@ -315,20 +313,20 @@ theorem PointedGHConverges.exists_oriented_product_of_reciprocal_local_geometry
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
     (hdim : ∀ i, dimH (ball (o i) ((σ i)⁻¹)) ≤ n)
     (hlocal : ∀ i, ∀ z ∈ ball (o i) ((σ i)⁻¹),
-      ∃ Ω : Set (A i), IsOpen Ω ∧ fourPointComparison (σ i) Ω ∧ z ∈ Ω)
+      ∃ Ω : Set (A i), IsOpen Ω ∧ Comparison.fourPointComparison (σ i) Ω ∧ z ∈ Ω)
     (aPlus aMinus : ∀ i, Fin k → A i)
     (hσpos : ∀ i, 0 < σ i) (hσ : Tendsto σ atTop (𝓝 0))
     (hp : ∀ i j, dist (o i) (aPlus i j) = (σ i)⁻¹)
     (hm : ∀ i j, dist (o i) (aMinus i j) = (σ i)⁻¹)
-    (hopposite : ∀ j, ∀ᶠ i in atTop, Real.pi - σ i ≤ comparisonAngleNegCurvature (σ i)
+    (hopposite : ∀ j, ∀ᶠ i in atTop, Real.pi - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i)
       (dist (o i) (aPlus i j)) (dist (o i) (aMinus i j)) (dist (aPlus i j) (aMinus i j)))
     (hcrossPlus : ∀ j k, j ≠ k → ∀ᶠ i in atTop,
-      Real.pi / 2 - σ i ≤ comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
+      Real.pi / 2 - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
         (dist (aPlus i j) (aPlus i k)))
     (hcrossMinus : ∀ j k, j ≠ k → ∀ᶠ i in atTop,
-      Real.pi / 2 - σ i ≤ comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
+      Real.pi / 2 - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
         (dist (aPlus i j) (aMinus i k))) :
-    fourPointComparison 0 (univ : Set Y) ∧
+    Comparison.fourPointComparison 0 (univ : Set Y) ∧
     (∀ a b : Y, ∃ c : Icc (0 : ℝ) 1 → Y,
       Continuous c ∧ c ⟨0, by norm_num⟩ = a ∧ c ⟨1, by norm_num⟩ = b ∧
         ∀ s t, dist (c s) (c t) = dist a b * dist s t) ∧
@@ -369,18 +367,18 @@ theorem PointedGHConverges.exists_oriented_product_of_reciprocal_local_geometry
           ∀ t : Icc (-((σ (ψ i))⁻¹)) ((σ (ψ i))⁻¹), |t.val| ≤ S →
             ∀ ht : dist (Q i j t) (o (ψ i)) ≤ R i,
               dist ((f i).toFun ⟨Q i j t, ht⟩) (γ j t.val) < ζ) ∧
-        (∀ j l, j ≠ l → germComparisonAngle 0 (γ j) (γ l) = Real.pi / 2) ∧
+        (∀ j l, j ≠ l → Comparison.germComparisonAngle 0 (γ j) (γ l) = Real.pi / 2) ∧
         ∃ (Z : Type u) (m : MetricSpace Z), letI := m
           ∃ (z : Z) (e : Y ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin k) × Z)),
             e p = WithLp.toLp 2 (0, z) ∧
             (∀ j t, e (γ j t) = WithLp.toLp 2 (PiLp.single 2 j t, z)) ∧
-            (∀ j x, lineCoordinate (γ j) x = (e x).fst j) ∧
+            (∀ j x, Comparison.lineCoordinate (γ j) x = (e x).fst j) ∧
             (∀ j x, Tendsto (fun T : ℝ => dist x (γ j T) - T) atTop (𝓝 (-(e x).fst j))) ∧
             (∀ S : ℝ, 0 < S → ∀ ζ : ℝ, 0 < ζ → ∀ᶠ i in atTop,
               S ≤ R i ∧ ∀ j, ∀ x : BallCarrier (o (ψ i)) (R i), dist x.val (o (ψ i)) ≤ S →
                 |dist (o (ψ i)) (aPlus (ψ i) j) - dist x.val (aPlus (ψ i) j) -
                   (e ((f i).toFun x)).fst j| < ζ) ∧
-            ProperSpace Z ∧ CompleteSpace Z ∧ fourPointComparison 0 (univ : Set Z) ∧
+            ProperSpace Z ∧ CompleteSpace Z ∧ Comparison.fourPointComparison 0 (univ : Set Z) ∧
             (∀ a b : Z, ∃ g : Icc (0 : ℝ) 1 → Z,
               Continuous g ∧ g ⟨0, by norm_num⟩ = a ∧ g ⟨1, by norm_num⟩ = b ∧
               ∀ s t, dist (g s) (g t) = dist a b * dist s t) := by
@@ -410,4 +408,4 @@ theorem PointedGHConverges.exists_oriented_product_of_reciprocal_local_geometry
     hconv
 end
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

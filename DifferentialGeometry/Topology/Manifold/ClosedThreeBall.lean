@@ -14,7 +14,7 @@ noncomputable section
 open Set Function Relation
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 namespace DifferentialGeometry.Topology.Manifold
 
 abbrev ThreeBall := Metric.closedBall (0 : ThreeSpace) 1

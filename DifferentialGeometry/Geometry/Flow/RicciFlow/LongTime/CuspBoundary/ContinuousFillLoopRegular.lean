@@ -9,9 +9,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
@@ -25,12 +22,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 end Generic
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem PrescribedCuspMeridianTop.loop_velocity_ne_zero
     (M : PrescribedCuspMeridianTop cores)
     (s : ℝ) : mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1 ≠ 0 :=
-  DifferentialGeometry.Geometry.Riemannian.Geodesic.loop_velocity_ne_zero_of_isEmbedding _ M.loop M.smooth M.geodesic M.embedded s
+  DifferentialGeometry.Geometry.Geodesic.loop_velocity_ne_zero_of_isEmbedding _ M.loop M.smooth M.geodesic M.embedded s
 
 end DifferentialGeometry.RicciFlow.LongTime

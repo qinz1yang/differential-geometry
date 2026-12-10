@@ -4,12 +4,12 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Te
 
 public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity
 
-open Bundle Set DifferentialGeometry.TensorLieDeriv
+
+open _root_.Bundle Set
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -25,69 +25,69 @@ theorem nablaRS_regularity (r s : ℕ)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s) :
     NablaRSRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s cov X T := by
-  let := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+  let := TensorField.tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I)
     (M := M) r s
-  let := tensorRSBundleFiber (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+  let := TensorField.tensorRSBundleFiber (𝕜 := 𝕜) (E := E) (H := H) (I := I)
     (M := M) r s
-  let : FiniteDimensional 𝕜 (TensorRSModel r s 𝕜 E) := inferInstance
-  let F : (p : M) -> TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+  let : FiniteDimensional 𝕜 (TensorField.TensorRSModel r s 𝕜 E) := inferInstance
+  let F : (p : M) -> TensorField.TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r s p :=
     fun p : M =>
       nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s cov X T p
   intro x₀
   rw [contMDiffAt_section_iff]
-  let e := trivializationAt (TensorRSModel r s 𝕜 E)
-    (fun p : M => TensorRSSpace r s I p) x₀
+  let e := trivializationAt (TensorField.TensorRSModel r s 𝕜 E)
+    (fun p : M => TensorField.TensorRSSpace r s I p) x₀
   have hx₀ : x₀ ∈ e.baseSet := by
     simpa [e] using
       (mem_baseSet_trivializationAt
-        (TensorRSModel r s 𝕜 E) (fun p : M => TensorRSSpace r s I p) x₀)
-  let G : M -> TensorRSModel r s 𝕜 E := fun p => (e ⟨p, F p⟩).2
+        (TensorField.TensorRSModel r s 𝕜 E) (fun p : M => TensorField.TensorRSSpace r s I p) x₀)
+  let G : M -> TensorField.TensorRSModel r s 𝕜 E := fun p => (e ⟨p, F p⟩).2
   let d := Module.finrank 𝕜 E
   let bE : Module.Basis (Fin d) 𝕜 E := Module.finBasis 𝕜 E
-  have hG : ContMDiffAt I 𝓘(𝕜, TensorRSModel r s 𝕜 E)
+  have hG : ContMDiffAt I 𝓘(𝕜, TensorField.TensorRSModel r s 𝕜 E)
       (∞ : WithTop ℕ∞) G x₀ := by
-    refine contMDiffAt_tensorRSModel_of_apply_basis_eval_basis
+    refine TensorField.Coordinates.contMDiffAt_tensorRSModel_of_apply_basis_eval_basis
       (I := I) (bE := bE) (G := G) (x₀ := x₀)
       (n := (∞ : WithTop ℕ∞)) ?_
     intro ρ σ
     let eTan := trivializationAt E (TangentSpace I : M -> Type _) x₀
-    let βρ : Tensor0SModel r 𝕜 E :=
+    let βρ : TensorField.Tensor0SModel r 𝕜 E :=
       (continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) bE r) ρ
     let vσ : Fin s -> E := fun a => bE (σ a)
     have hintrinsic :
         ContMDiffAt I 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)
           (fun p : M =>
-            (F p (Tensor0SSpace.constInChart
+            (F p (TensorField.Tensor0SSpace.constInChart
               (𝕜 := 𝕜) (I := I) (M := M) r x₀ βρ p))
               (fun a : Fin s => eTan.symmL 𝕜 p (vσ a))) x₀ := by
-      let βsec : (p : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H)
+      let βsec : (p : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H)
           (I := I) (M := M) r p :=
-        fun p : M => Tensor0SSpace.constInChart
+        fun p : M => TensorField.Tensor0SSpace.constInChart
           (𝕜 := 𝕜) (I := I) (M := M) r x₀ βρ p
       let V : Fin s -> (p : M) -> TangentSpace I p :=
         fun a => tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (vσ a)
       let pair : M -> 𝕜 := fun p : M => (T p (βsec p)) (fun a : Fin s => V a p)
       let Xinf : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
         ⟨fun p : M => X p, X.contMDiff.of_le (by simp)⟩
-      have hT : ContMDiffAt I (I.prod 𝓘(𝕜, TensorRSModel r s 𝕜 E))
+      have hT : ContMDiffAt I (I.prod 𝓘(𝕜, TensorField.TensorRSModel r s 𝕜 E))
           (∞ : WithTop ℕ∞)
           (fun p : M =>
             (⟨p, T p⟩ :
-              TotalSpace (TensorRSModel r s 𝕜 E)
-                (fun p : M => TensorRSSpace r s I p))) x₀ :=
+              TotalSpace (TensorField.TensorRSModel r s 𝕜 E)
+                (fun p : M => TensorField.TensorRSSpace r s I p))) x₀ :=
         (T.contMDiff x₀).of_le (by simp :
           (∞ : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-      have hβ : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel r 𝕜 E))
+      have hβ : ContMDiffAt I (I.prod 𝓘(𝕜, TensorField.Tensor0SModel r 𝕜 E))
           (∞ : WithTop ℕ∞)
           (fun p : M =>
             (⟨p, βsec p⟩ :
-              TotalSpace (Tensor0SModel r 𝕜 E)
-                (fun p : M => Tensor0SSpace r I p))) x₀ := by
+              TotalSpace (TensorField.Tensor0SModel r 𝕜 E)
+                (fun p : M => TensorField.Tensor0SSpace r I p))) x₀ := by
         simpa [βsec] using
           tensor0SConstInChart_contMDiffAt
             (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) x₀ βρ
@@ -122,14 +122,14 @@ theorem nablaRS_regularity (r s : ℕ)
                   (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X βsec p))
                 (fun a : Fin s => V a p)) x₀ := by
         have hβcorrection :
-            ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel r 𝕜 E))
+            ContMDiffAt I (I.prod 𝓘(𝕜, TensorField.Tensor0SModel r 𝕜 E))
               (∞ : WithTop ℕ∞)
               (fun p : M =>
                 (⟨p,
                   localCovariantDerivTensor0SAt
                     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X βsec p⟩ :
-                  TotalSpace (Tensor0SModel r 𝕜 E)
-                    (fun p : M => Tensor0SSpace r I p))) x₀ := by
+                  TotalSpace (TensorField.Tensor0SModel r 𝕜 E)
+                    (fun p : M => TensorField.Tensor0SSpace r I p))) x₀ := by
           simpa [βsec] using
             localCovariantDerivTensor0SAt_constInChart_contMDiffAt
               (I := I) cov hcov X x₀ βρ
@@ -185,31 +185,31 @@ theorem nablaRS_regularity (r s : ℕ)
                       ((cov (V a) p) (X p)))) x₀ :=
         (hderiv.sub hinput).sub houtput
       refine hmain.congr_of_eventuallyEq ?_
-      let eβ := trivializationAt (Tensor0SModel r 𝕜 E)
-        (fun p : M => Tensor0SSpace r I p) x₀
+      let eβ := trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+        (fun p : M => TensorField.Tensor0SSpace r I p) x₀
       have hx₀Tan : x₀ ∈ eTan.baseSet := by
         dsimp [eTan]
         exact mem_baseSet_trivializationAt E (TangentSpace I : M -> Type _) x₀
       have hx₀β : x₀ ∈ eβ.baseSet := by
         simpa [eβ] using
           (mem_baseSet_trivializationAt
-            (Tensor0SModel r 𝕜 E) (fun p : M => Tensor0SSpace r I p) x₀)
+            (TensorField.Tensor0SModel r 𝕜 E) (fun p : M => TensorField.Tensor0SSpace r I p) x₀)
       filter_upwards [eTan.open_baseSet.mem_nhds hx₀Tan,
         eβ.open_baseSet.mem_nhds hx₀β] with p hpTan hpβ
-      have hT_p : ContMDiffAt I (I.prod 𝓘(𝕜, TensorRSModel r s 𝕜 E))
+      have hT_p : ContMDiffAt I (I.prod 𝓘(𝕜, TensorField.TensorRSModel r s 𝕜 E))
           (∞ : WithTop ℕ∞)
           (fun q : M =>
             (⟨q, T q⟩ :
-              TotalSpace (TensorRSModel r s 𝕜 E)
-                (fun q : M => TensorRSSpace r s I q))) p :=
+              TotalSpace (TensorField.TensorRSModel r s 𝕜 E)
+                (fun q : M => TensorField.TensorRSSpace r s I q))) p :=
         (T.contMDiff p).of_le (by simp :
           (∞ : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-      have hβ_p : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel r 𝕜 E))
+      have hβ_p : ContMDiffAt I (I.prod 𝓘(𝕜, TensorField.Tensor0SModel r 𝕜 E))
           (∞ : WithTop ℕ∞)
           (fun q : M =>
             (⟨q, βsec q⟩ :
-              TotalSpace (Tensor0SModel r 𝕜 E)
-                (fun q : M => Tensor0SSpace r I q))) p := by
+              TotalSpace (TensorField.Tensor0SModel r 𝕜 E)
+                (fun q : M => TensorField.Tensor0SSpace r I q))) p := by
         simpa [βsec] using
           tensor0SConstInChart_contMDiffAt_of_mem
             (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) x₀ βρ hpβ
@@ -281,13 +281,13 @@ theorem nablaRS_regularity (r s : ℕ)
       exact mem_baseSet_trivializationAt E (TangentSpace I : M -> Type _) x₀
     filter_upwards [eTan.open_baseSet.mem_nhds hx₀Tan] with p hp
     let h : (G p βρ) vσ =
-        (F p (Tensor0SSpace.constInChart
+        (F p (TensorField.Tensor0SSpace.constInChart
           (𝕜 := 𝕜) (I := I) (M := M) r x₀ βρ p))
           (fun a : Fin s => eTan.symmL 𝕜 p (vσ a)) :=
-      TensorRSSpace.trivializationAt_basis_coord
+      TensorField.TensorRSSpace.trivializationAt_basis_coord
         (𝕜 := 𝕜) (I := I) (x₀ := x₀) (x := p)
         (bE := bE) (r := r) (s := s) hp (F p) ρ σ
     exact h
   simpa [G, F, e] using hG
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity

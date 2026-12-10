@@ -97,8 +97,8 @@ theorem DiskMapConformalAt.coefficient_eq_zero_iff
     change g.inner (U z) (0 : TangentSpace 𝓘(ℝ, E) (U z)) 0 = 0
     simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem contDiffOn_diskMapMetricPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

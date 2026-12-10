@@ -10,11 +10,11 @@ public import DifferentialGeometry.Geometry.TensorField.Algebra.Product
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra
+
 
 open scoped Manifold ContDiff BigOperators
-open Bundle
+open _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -34,25 +34,25 @@ omit [CompleteSpace E] in
 theorem nabla0S_product_realizes {s q : ℕ}
     [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) q)
-    (nablaA : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (nablaA : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
-    (nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (nablaB : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (q + 1))
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hA : Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov A nablaA)
-    (hB : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hB : Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       q cov B nablaB) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + q) cov
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)
-      (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv s q)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) nablaA B)
-        + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv s q)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) A nablaB)) := by
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)
+      (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv s q)
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) nablaA B)
+        + TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv s q)
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A nablaB)) := by
   classical
   intro X x slots
   let V : Fin (s + q) -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -70,15 +70,15 @@ theorem nabla0S_product_realizes {s q : ℕ}
     nabla0SFun_product_eval (I := I) cov A B nablaA nablaB hA hB X V x
   rw [show slots = (fun a : Fin (s + q) => V a x) from hslots.symm, hmain]
   change
-    (Tensor0SSpace.domDomCongr
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) nablaA B x)
+    (TensorField.Tensor0SSpace.domDomCongr
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) nablaA B x)
         (leibnizLeftEquiv s q))
         (Fin.cons (X x) (fun a : Fin (s + q) => V a x)) +
-      (Tensor0SSpace.domDomCongr
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) A nablaB x)
+      (TensorField.Tensor0SSpace.domDomCongr
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A nablaB x)
         (leibnizRightEquiv s q))
         (Fin.cons (X x) (fun a : Fin (s + q) => V a x)) = _
-  rw [Tensor0SSpace.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
+  rw [TensorField.Tensor0SSpace.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply, tensor0SField_product_apply]
   refine congrArg₂ (· + ·)
     (congrArg₂ (· * ·) (congrArg (nablaA x) ?_) (congrArg (B x) ?_))
@@ -130,37 +130,37 @@ theorem nabla0S_product_realizes {s q : ℕ}
 
 noncomputable def tensor0SProductNabla
     {p q : Nat}
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (nablaA : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (nablaB : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1)) :
-    Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + q + 1) :=
-  Tensor0SField.domDomCongr ∞ (leibnizLeftEquiv p q)
-      (tensor0SFieldProduct ∞ nablaA B) +
-    Tensor0SField.domDomCongr ∞ (leibnizRightEquiv p q)
-      (tensor0SFieldProduct ∞ A nablaB)
+    (A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
+    (nablaA : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
+    (B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
+    (nablaB : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1)) :
+    TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + q + 1) :=
+  TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ (leibnizLeftEquiv p q)
+      (TensorField.Coordinates.tensor0SFieldProduct ∞ nablaA B) +
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ (leibnizRightEquiv p q)
+      (TensorField.Coordinates.tensor0SFieldProduct ∞ A nablaB)
 
 omit [CompleteSpace E] in
 theorem tensor0SProductNabla_realizes
     {p q : Nat} [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (nablaA : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (nablaB : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
-    (hA : TotalNabla0SRealizes p cov A nablaA)
-    (hB : TotalNabla0SRealizes q cov B nablaB) :
-    TotalNabla0SRealizes (p + q) cov (tensor0SFieldProduct ∞ A B)
+    (A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
+    (nablaA : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
+    (B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
+    (nablaB : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
+    (hA : Iterated.TotalNabla0SRealizes p cov A nablaA)
+    (hB : Iterated.TotalNabla0SRealizes q cov B nablaB) :
+    Iterated.TotalNabla0SRealizes (p + q) cov (TensorField.Coordinates.tensor0SFieldProduct ∞ A B)
       (tensor0SProductNabla A nablaA B nablaB) := by
   exact nabla0S_product_realizes cov A B nablaA nablaB hA hB
 
 omit [CompleteSpace E] in
 theorem tensor0SProductNabla_apply
     {p q : Nat}
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (nablaA : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (nablaB : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
+    (A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
+    (nablaA : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
+    (B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
+    (nablaB : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
     (x : M) (X : TangentSpace I x)
     (vA : Fin p -> TangentSpace I x) (vB : Fin q -> TangentSpace I x) :
     tensor0SProductNabla A nablaA B nablaB x
@@ -168,8 +168,8 @@ theorem tensor0SProductNabla_apply
       nablaA x (Fin.cons X vA) * B x vB +
         A x vA * nablaB x (Fin.cons X vB) := by
   simp only [tensor0SProductNabla, ContMDiffSection.coe_add, Pi.add_apply,
-    add_apply, Tensor0SField.domDomCongr_apply,
-    Tensor0SSpace.domDomCongr_apply, tensor0SField_product_apply]
+    add_apply, TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply,
+    TensorField.Tensor0SSpace.domDomCongr_apply, tensor0SField_product_apply]
   refine congrArg₂ (· + ·)
     (congrArg₂ (· * ·) (congrArg (nablaA x) ?_) (congrArg (B x) ?_))
     (congrArg₂ (· * ·) (congrArg (A x) ?_) (congrArg (nablaB x) ?_))
@@ -243,27 +243,27 @@ theorem tensor0SProductNabla_apply
 
 noncomputable def tensor0SProductNabla2
     {p q : Nat}
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (nablaA : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
-    (nabla2A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 2))
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (nablaB : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
-    (nabla2B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 2)) :
-    Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + q + 2) :=
-  Tensor0SField.domDomCongr ∞ (frontExtendEquiv (leibnizLeftEquiv p q))
+    (A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
+    (nablaA : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
+    (nabla2A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 2))
+    (B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
+    (nablaB : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
+    (nabla2B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 2)) :
+    TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + q + 2) :=
+  TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ (Naturality.frontExtendEquiv (leibnizLeftEquiv p q))
       (tensor0SProductNabla nablaA nabla2A B nablaB) +
-    Tensor0SField.domDomCongr ∞ (frontExtendEquiv (leibnizRightEquiv p q))
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ (Naturality.frontExtendEquiv (leibnizRightEquiv p q))
       (tensor0SProductNabla A nablaA nablaB nabla2B)
 
 omit [CompleteSpace E] in
 theorem tensor0SProductNabla2_apply
     {p q : Nat}
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (nablaA : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
-    (nabla2A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 2))
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (nablaB : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
-    (nabla2B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 2))
+    (A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
+    (nablaA : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
+    (nabla2A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 2))
+    (B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
+    (nablaB : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
+    (nabla2B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 2))
     (x : M) (X Y : TangentSpace I x)
     (vA : Fin p -> TangentSpace I x) (vB : Fin q -> TangentSpace I x) :
     tensor0SProductNabla2 A nablaA nabla2A B nablaB nabla2B x
@@ -274,11 +274,11 @@ theorem tensor0SProductNabla2_apply
         A x vA * nabla2B x (Fin.cons X (Fin.cons Y vB)) := by
   have hleft :
       (Fin.cons X (Fin.cons Y (Fin.append vA vB))) ∘
-          frontExtendEquiv (leibnizLeftEquiv p q) =
+          Naturality.frontExtendEquiv (leibnizLeftEquiv p q) =
         Fin.cons X (Fin.append (Fin.cons Y vA) vB) := by
     funext i
     simp only [Function.comp_apply]
-    rw [cons_apply_frontExtendEquiv]
+    rw [Naturality.cons_apply_frontExtendEquiv]
     have hconsL :
         (Fin.cons Y (Fin.append vA vB)) ∘ leibnizLeftEquiv p q =
           Fin.append (Fin.cons Y vA) vB
@@ -313,11 +313,11 @@ theorem tensor0SProductNabla2_apply
     rw [hconsL]
   have hright :
       (Fin.cons X (Fin.cons Y (Fin.append vA vB))) ∘
-          frontExtendEquiv (leibnizRightEquiv p q) =
+          Naturality.frontExtendEquiv (leibnizRightEquiv p q) =
         Fin.cons X (Fin.append vA (Fin.cons Y vB)) := by
     funext i
     simp only [Function.comp_apply]
-    rw [cons_apply_frontExtendEquiv]
+    rw [Naturality.cons_apply_frontExtendEquiv]
     have hconsR :
         (Fin.cons Y (Fin.append vA vB)) ∘ leibnizRightEquiv p q =
           Fin.append vA (Fin.cons Y vB)
@@ -371,15 +371,15 @@ theorem tensor0SProductNabla2_apply
               simp [Fin.append]
     rw [hconsR]
   simp only [tensor0SProductNabla2, ContMDiffSection.coe_add, Pi.add_apply,
-    add_apply, Tensor0SField.domDomCongr_apply,
-    Tensor0SSpace.domDomCongr_apply]
+    add_apply, TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply,
+    TensorField.Tensor0SSpace.domDomCongr_apply]
   change
     tensor0SProductNabla nablaA nabla2A B nablaB x
           ((Fin.cons X (Fin.cons Y (Fin.append vA vB))) ∘
-            frontExtendEquiv (leibnizLeftEquiv p q)) +
+            Naturality.frontExtendEquiv (leibnizLeftEquiv p q)) +
         tensor0SProductNabla A nablaA nablaB nabla2B x
           ((Fin.cons X (Fin.cons Y (Fin.append vA vB))) ∘
-            frontExtendEquiv (leibnizRightEquiv p q)) = _
+            Naturality.frontExtendEquiv (leibnizRightEquiv p q)) = _
   rw [hleft, hright,
     tensor0SProductNabla_apply nablaA nabla2A B nablaB x X
       (Fin.cons Y vA) vB,
@@ -391,55 +391,55 @@ omit [CompleteSpace E] in
 theorem tensor0SProductNabla2_realizes
     {p q : Nat} [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (nablaA : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
-    (nabla2A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 2))
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (nablaB : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
-    (nabla2B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 2))
-    (hA : TotalNabla0SRealizes p cov A nablaA)
-    (h2A : TotalNabla0SRealizes (p + 1) cov nablaA nabla2A)
-    (hB : TotalNabla0SRealizes q cov B nablaB)
-    (h2B : TotalNabla0SRealizes (q + 1) cov nablaB nabla2B) :
-    TotalNabla0SRealizes (p + q + 1) cov
+    (A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
+    (nablaA : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 1))
+    (nabla2A : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + 2))
+    (B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
+    (nablaB : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 1))
+    (nabla2B : TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (q + 2))
+    (hA : Iterated.TotalNabla0SRealizes p cov A nablaA)
+    (h2A : Iterated.TotalNabla0SRealizes (p + 1) cov nablaA nabla2A)
+    (hB : Iterated.TotalNabla0SRealizes q cov B nablaB)
+    (h2B : Iterated.TotalNabla0SRealizes (q + 1) cov nablaB nabla2B) :
+    Iterated.TotalNabla0SRealizes (p + q + 1) cov
       (tensor0SProductNabla A nablaA B nablaB)
       (tensor0SProductNabla2 A nablaA nabla2A B nablaB nabla2B) := by
   have hleftProd := tensor0SProductNabla_realizes cov
     nablaA nabla2A B nablaB h2A hB
-  have hleft := totalNabla0SRealizes_domDomCongr cov
+  have hleft := Naturality.totalNabla0SRealizes_domDomCongr cov
     (leibnizLeftEquiv p q)
-    (tensor0SFieldProduct ∞ nablaA B)
+    (TensorField.Coordinates.tensor0SFieldProduct ∞ nablaA B)
     (tensor0SProductNabla nablaA nabla2A B nablaB) hleftProd
   have hrightProd := tensor0SProductNabla_realizes cov
     A nablaA nablaB nabla2B hA h2B
-  have hright := totalNabla0SRealizes_domDomCongr cov
+  have hright := Naturality.totalNabla0SRealizes_domDomCongr cov
     (leibnizRightEquiv p q)
-    (tensor0SFieldProduct ∞ A nablaB)
+    (TensorField.Coordinates.tensor0SFieldProduct ∞ A nablaB)
     (tensor0SProductNabla A nablaA nablaB nabla2B) hrightProd
-  have hsum := TotalNabla0SRealizes.add hleft hright
+  have hsum := Iterated.TotalNabla0SRealizes.add hleft hright
   simpa only [tensor0SProductNabla, tensor0SProductNabla2] using hsum
 
 omit [CompleteSpace E] in
 theorem tensor0SFieldProduct_hasDerivAt
     {p q : Nat} {t : Real} {x : M}
-    (A : Real -> Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (B : Real -> Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (Adot : Tensor0SSpace p I x) (Bdot : Tensor0SSpace q I x)
+    (A : Real -> TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
+    (B : Real -> TensorField.Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
+    (Adot : TensorField.Tensor0SSpace p I x) (Bdot : TensorField.Tensor0SSpace q I x)
     (hAt : forall v : Fin p -> TangentSpace I x,
       HasDerivAt (fun r : Real => A r x v) (Adot v) t)
     (hBt : forall v : Fin q -> TangentSpace I x,
       HasDerivAt (fun r : Real => B r x v) (Bdot v) t)
     (v : Fin (p + q) -> TangentSpace I x) :
     HasDerivAt
-      (fun r : Real => tensor0SFieldProduct ∞ (A r) (B r) x v)
+      (fun r : Real => TensorField.Coordinates.tensor0SFieldProduct ∞ (A r) (B r) x v)
       ((Adot.product (B t x) + (A t x).product Bdot) v) t := by
   simp only [tensor0SField_product_apply, add_apply,
-    Tensor0SSpace.product_apply]
+    TensorField.Tensor0SSpace.product_apply]
   apply hasDerivAt_iff_tendsto_slope.mpr
   have hmul :=
     (hAt (v ∘ Fin.castAdd q)).mul (hBt (v ∘ Fin.natAdd p))
   have hslope := hasDerivAt_iff_tendsto_slope.mp hmul
   convert hslope using 1
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra

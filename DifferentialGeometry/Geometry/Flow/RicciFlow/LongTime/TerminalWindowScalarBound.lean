@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Boun
 public section
 section BoundedCurvatureAtDistanceSliceRebaseWindowSource
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -25,16 +25,17 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_window {P : OrientedThreeStage.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.exists_rebase_chain_window {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)
     (U : Set P.Carrier) (c : ℝ) (hc : c < T)
     (hgradient : ∀ y ∈ U, ∀ t ∈ Ioo a T, c ≤ t → q < A.flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
             Real.sqrt ((A.flow.metric t).inner y v v))
     (y z : P.Carrier) {r : ℝ}
@@ -127,7 +128,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_window {P : OrientedTh
       rw [← hNcdef] at h
       linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 end
 end BoundedCurvatureAtDistanceSliceRebaseWindowSource
 
@@ -136,21 +137,22 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem rebase_ball_subset {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
     (hA : 0 < A) (hR : 0 < R) (hRm : R ≤ m) (hc0 : 0 < c) (hc : c ≤ 1 / 20) (hRad : A + 1 ≤ Rad)
     (hUy : ∀ w ∈ riemannianBallOf g y (Rad / Real.sqrt R), w ∈ U) :
     ∀ w, riemannianEDistOf g y w < ENNReal.ofReal (A / Real.sqrt R) →
@@ -174,8 +176,8 @@ theorem rebase_ball_subset {M : Type*} [TopologicalSpace M]
   linarith only [hsum, h4, hb, hc']
 
 theorem chain_ball_subset {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) (pc : ℕ → M)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (U : Set M) (y : M) (pc : ℕ → M)
     {A R m c Rad : ℝ} {Nc : ℕ} (hR : 0 < R) (hRm : R ≤ m) (hc0 : 0 < c) (hc : c ≤ 1 / 20)
     (hpc0 : pc 0 = y)
     (hchain : ∀ k < Nc, pc (k + 1) ∈ riemannianBallOf g (pc k) (c / (2 * Real.sqrt (2 * m))))
@@ -208,7 +210,7 @@ theorem chain_ball_subset {M : Type*} [TopologicalSpace M]
     exact div_le_div_of_nonneg_right (by linarith only [hRad]) hsR.le
   linarith only [hkN, hNc, hr₀le, hsum]
 
-theorem scaled_ball_subset_of_base_ball {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem scaled_ball_subset_of_base_ball {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s) {Q R Ar Rtp Rad : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hRQ : R ≤ Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (y : P.Carrier)
     (U : Set P.Carrier)
@@ -237,15 +239,15 @@ theorem scaled_ball_subset_of_base_ball {P : OrientedThreeStage.{u}} {a s : ℝ}
     exact div_le_div_of_nonneg_right hRad hsR.le
   linarith only [hsum, hle]
 
-theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local
-    (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local
+    (H : Surgery.Topology.RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {t : ℝ} (ht : H.time (Fin.last H.eventCount) < t) (hts : t < s)
-    {p : CutoffParameters}
+    {p : Surgery.Topology.CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i hi b, ((records i hi).static b).hasCanonicalWindow)
     (hscale : ∀ i hi b z, ((records i hi).static b).neck.scale / 2 ≤
       metricScalarAt ((records i hi).static b).witness.metric
@@ -261,7 +263,7 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
     (hq0 : 0 < qcan)
     (hslabs : ∀ j : Fin H.eventCount,
       ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U, ∀ B : BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
+      ∀ z ∈ U, ∀ B : Surgery.Topology.BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
         (Fin.le_last first) z,
       ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ), a ≤ v →
       (t - v) * max qcan ((G.closedPrefix t ht hts).flow.scalar t z) ≤ cB →
@@ -278,8 +280,8 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
     (hnot : ¬ ∃ (j : Fin H.eventCount) (hT : T₀ ≤ H.time j.succ)
       (hl : j.succ ≤ Fin.last H.eventCount)
-      (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (A : Surgery.Topology.BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         t - H.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹)
     {Nc : ℕ} (pc : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δc : ℕ → ℝ) (hpc0 : pc 0 = y)
@@ -302,13 +304,13 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
         (pp k) (δ k), (G.closedPrefix t ht hts).flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t → a ≤ t - τ →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
         (pp k) (δ k),
         ∃ first : Fin (H.eventCount + 1), H.time first ≤ t - τ ∧
-          Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
+          Nonempty (Surgery.Topology.BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
             (Fin.le_last first) z) := by
   intro N pp δ M τ h0 hδ hUpp hch hb hMcM hq hM1 hτ0 hτt haτ hC h4 hD
   have hguard : ∀ z, (G.closedPrefix t ht hts).flow.scalar t z ≤ M → ∀ v : ℝ, t - τ ≤ v →
@@ -327,7 +329,7 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
       rw [show 4 * M * τ = 4 * (τ * M) by ring] at h4'
       linarith only [h4']
     linarith only [h1', h2', h3, hcB]
-  exact Topology.RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late H hend G hG
+  exact Surgery.Topology.RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late H hend G hG
     ht hts records hcan hscale hacc hphi (t - τ) (hTa.trans haτ)
     (fun j v hv w => hpinch j v ⟨hv.1, haτ.trans hv.2⟩ w)
     (fun v hv w => hpinchG v ⟨hv.1, haτ.trans hv.2⟩ w)
@@ -340,7 +342,7 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
     le_rfl hC h4 hD
 
 theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
-    (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
+    (hTPloc : ∀ (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
     (hinit : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
@@ -350,7 +352,7 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
     (a : ℕ → ℝ) (_ : ∀ i, a i < time i) (c : ℕ → ℝ) (_ : Tendsto c atTop atTop)
     (_ : ∀ i, ∀ j : Fin (H i).eventCount,
       ∀ (first : Fin ((H i).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U i, ∀ B : BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+      ∀ z ∈ U i, ∀ B : Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
         (Fin.le_last first) z,
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       (time i - t) * max (q i) ((A i).flow.scalar (time i) z) ≤ c i →
@@ -365,8 +367,8 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      a i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      a i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v))
@@ -396,14 +398,14 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (_ : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (_ : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * time i) atTop atTop)
     {Kc lam θ : ℝ} (_ : 0 ≤ lam) (_ : 0 < θ) (D : ℕ → ℝ) (_ : Tendsto D atTop atTop)
@@ -415,13 +417,13 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
         (A i).flow.scalar (time i) z ≤ M) →
       Kc * (A i).flow.scalar (time i) (x i).val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ time i →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt ((A i).flow.scalar (time i) (x i).val) +
             ∑ k ∈ Finset.range (N + 1), δ k) < D i →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.metric (time i)) (p k) (δ k),
         ∃ first : Fin ((H i).eventCount + 1), (H i).time first ≤ time i - τ ∧
-          Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+          Nonempty (Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
             (Fin.le_last first) z)),
     ∀ R : ℝ, 0 < R → R + 2 ≤ Rad → ∃ B : ℝ, ∀ᶠ i in atTop,
       ∀ y : ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen,
@@ -438,15 +440,15 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
     {K : ℝ} (hK : K = max Cq 1) (Dn : ℕ → ℝ) (hDn : Tendsto Dn atTop atTop)
     (Bw : ℕ → ℝ) (hBw1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ Bw n) (hBwθ : ∀ n, θ ≤ Bw n)
-    (H : ℕ → RetainedCoreHistory.{u})
+    (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
-    {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters} {T₀ : ℕ → ℝ}
     (records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
-      GeometricCutoffRecord (H n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (H n).toHistory i (p n))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hscale : ∀ n i hi b z, ((records n i hi).static b).neck.scale / 2 ≤
       metricScalarAt ((records n i hi).static b).witness.metric
@@ -464,11 +466,11 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
     (hUy : ∀ n, ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ n, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U n, ∀ B : BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
+      ∀ z ∈ U n, ∀ B : Surgery.Topology.BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
         (Fin.le_last first) z,
       ∀ v ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ),
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
@@ -487,8 +489,8 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
         Ctime * (G n).flow.scalar v x ^ 2)
     (hgrad : ∀ n, ∀ x ∈ U n, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
-      q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      q n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
     (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, Perelman.PhiAlmostNonnegative
@@ -507,15 +509,15 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
       ∀ (b : ℝ), 0 < b → b ≤ ρ n →
         B.toHistory.isParabolicallyRmControlledBall tm yy b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) yy b))
     (hρ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)))
     (hnot : ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hT : T₀ n ≤ (H n).time j.succ)
       (hl : j.succ ≤ Fin.last (H n).eventCount)
-      (B : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
+      (B : Surgery.Topology.BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       B.point j.succ le_rfl hl = ((records n j hT).static b).window x ∧
         ‖x.val‖ < Dn n + 1 ∧
         t n - (H n).time j.succ ≤ θ * (((records n j hT).static b).neck.scale)⁻¹)
@@ -607,7 +609,7 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
   have htr (n : ℕ) :=
-    RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local
+    Surgery.Topology.RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local
     (H n) (hend n) (G n) (hG n) (ht n) (hts n) (records n) (hcan n) (hscale n) (hacc n) hphi
     (a n) (hT0 n) (hpinch n) (hpinchG n) (U n) (Bw n)
     ((div_le_self hθ.le (by norm_num)).trans (hBwθ n)) (hq n)
@@ -776,4 +778,4 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
         (by linarith only [hQy n, hRyn])
     linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

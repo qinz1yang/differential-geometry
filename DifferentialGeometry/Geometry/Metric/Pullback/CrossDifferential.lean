@@ -9,11 +9,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry
-namespace Diffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -40,12 +38,12 @@ theorem mfderiv_apply_mfderiv_symm_apply (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
 theorem inner_pullbackMetricCross_comp [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (p : Q)
     (v w : TangentSpace I p) :
-    (Diffeomorph.pullbackMetricCross g Φ.symm).inner (Φ p)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm).inner (Φ p)
         (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p v)
         (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p w) = g.inner p v w := by
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   simp only [mfderiv_symm_apply_mfderiv_apply]
   rw [Φ.symm_apply_apply]
 
-end Diffeomorph
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph

@@ -5,34 +5,23 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturba
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -93,17 +82,17 @@ theorem reverseMetricSlot_sub
     intro v
     rw [metricComparisonEndomorphismField_apply, add_apply]
     rw [show metricComparisonDifferenceEndomorphismField (I := I) gm g x =
-        metricComparisonDifferenceEndomorphism (I := I) gm g x from rfl]
+        DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) gm g x from rfl]
     have hself :
         metricComparisonEndomorphism (I := I) g g x =
           ContinuousLinearMap.id ℝ (TangentSpace I x) := by
       apply ContinuousLinearMap.ext
       intro w
-      rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM,
+      rw [metricComparisonEndomorphism_apply, DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM,
         ContinuousLinearMap.id_apply]
     rw [metricComparisonEndomorphismField_apply]
     change metricComparisonEndomorphism (I := I) gm g x v =
-      metricComparisonDifferenceEndomorphism (I := I) gm g x v +
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) gm g x v +
         metricComparisonEndomorphism (I := I) g g x v
     rw [hself, ContinuousLinearMap.id_apply]
     exact metricComparisonEndomorphism_eq_diff_add_id (I := I) gm g x v

@@ -13,7 +13,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Integration
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 theorem abs_integral_mul_le_of_memLp_two {α : Type*} [MeasurableSpace α]
     (μ : Measure α) {F v : α → ℝ} (hF : MemLp F 2 μ)
@@ -50,7 +50,7 @@ theorem abs_integral_mul_le_of_memLp_two {α : Type*} [MeasurableSpace α]
         rw [integral_add (hvsq.const_mul (epsilon / 2)) (hFsq.const_mul (1 / (2 * epsilon))),
           integral_const_mul, integral_const_mul]
 
-end DifferentialGeometry.Analysis.Integration
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 end
 end
@@ -62,7 +62,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Integration
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 theorem abs_sum_integral_le_of_pointwise_bound {iota alpha : Type*} [Fintype iota]
     [MeasurableSpace alpha] (mu : Measure alpha) (F : iota → iota → alpha → ℝ)
@@ -124,7 +124,7 @@ theorem abs_sum_integral_le_of_pointwise_bound {iota alpha : Type*} [Fintype iot
       rw [← Finset.mul_sum Finset.univ (fun i => b * ∫ x, Q i x ∂mu) C]
       rw [hsumQ]
 
-end DifferentialGeometry.Analysis.Integration
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 end
 end
@@ -135,11 +135,10 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -150,9 +149,9 @@ lemma memLp_two_nirenbergTestFunction
     {u : E → ℝ} (hu_l2 : MemLp u 2 (volume : Measure E))
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
     (k : Fin d) (h : ℝ) :
-    MemLp (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    MemLp (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
         k h η u) 2 (volume : Measure E) := by
-  exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.memLp_nirenbergTestFunction
+  exact DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.memLp_nirenbergTestFunction
     hη.continuous hη_support hu_l2 k h
 
 omit [NeZero d] in
@@ -161,9 +160,9 @@ private lemma aestronglyMeasurable_v_test
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (k : Fin d) (h : ℝ) :
     AEStronglyMeasurable
-      (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
         k h η u) (volume : Measure E) := by
-  exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.aestronglyMeasurable_nirenbergTestFunction
+  exact DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.aestronglyMeasurable_nirenbergTestFunction
     hη.continuous hu_l2.aestronglyMeasurable k h
 
 omit [NeZero d] in
@@ -182,7 +181,7 @@ theorem c_term_bound_nonsmooth_quantitative
       Metric.cthickening |h| (tsupport η) ⊆ Ω')
     (k : Fin d) (ε : ℝ) (hε : 0 < ε)
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           k h η u x) ^ 2 ∂(volume : Measure E) ≤
         8 * N ^ 2 *
           ∫ x in tsupport η, (DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x) ^ 2
@@ -196,7 +195,7 @@ theorem c_term_bound_nonsmooth_quantitative
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E)) :
     ∀ ⦃h : ℝ⦄, h ≠ 0 → |h| ≤ R₀ →
       |∫ x in Ω, B.c x * u x *
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x ∂(volume : Measure E)| ≤
         ε * ∫ x, (η x) ^ 2 *
             ∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h (g i) x ^ 2
@@ -228,10 +227,10 @@ theorem c_term_bound_nonsmooth_quantitative
   intro h hh hh_le
   have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
   set v_test : E → ℝ :=
-    DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
       k h η u with hv_test_def
   have h_v_test_support : tsupport v_test ⊆ Ω' :=
-    (NirenbergTestFunction.tsupport_nirenbergTestFunction_subset
+    (Nirenberg.TestFunction.tsupport_nirenbergTestFunction_subset
       (d := d) η u k h).trans h_thick_in_Ω'
   have h_v_test_in_Ω : tsupport v_test ⊆ Ω := fun x hx =>
     hΩ'_closure (subset_closure (h_v_test_support hx))
@@ -333,7 +332,7 @@ theorem c_term_bound_nonsmooth_quantitative
   have h_v_test_lp : MemLp v_test 2 ((volume : Measure E).restrict Ω') :=
     h_v_test_l2.mono_measure Measure.restrict_le_self
   have h_young :=
-    DifferentialGeometry.Analysis.Integration.abs_integral_mul_le_of_memLp_two
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.abs_integral_mul_le_of_memLp_two
       ((volume : Measure E).restrict Ω') h_cu_lp h_v_test_lp hε
   refine h_young.trans ?_
   have h_v_test_sq_Ω'_le_E :
@@ -384,7 +383,7 @@ theorem c_term_bound_nonsmooth_quantitative
   have h_eta_sq_partial_int : Integrable (fun x : E =>
       (η x) ^ 2 *
         (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (g k) x) ^ 2) volume := by
-    have hint := integrable_const_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support k k h 1
+    have hint := CrossTermBoundsNonSmooth.integrable_const_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support k k h 1
     have h_eq : (fun x : E => (η x) ^ 2 *
             (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (g k) x) ^ 2) =
         fun x : E => 1 * (η x) ^ 2 *
@@ -399,7 +398,7 @@ theorem c_term_bound_nonsmooth_quantitative
         (η x) ^ 2 *
           (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (g i) x) ^ 2) volume := by
       intro i
-      have hint := integrable_const_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support i k h 1
+      have hint := CrossTermBoundsNonSmooth.integrable_const_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support i k h 1
       have h_eq : (fun x : E => (η x) ^ 2 *
               (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (g i) x) ^ 2) =
           fun x : E => 1 * (η x) ^ 2 *
@@ -525,7 +524,7 @@ theorem c_term_bound_nonsmooth
       Metric.cthickening |h| (tsupport η) ⊆ Ω')
     (k : Fin d) (ε : ℝ) (hε : 0 < ε)
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           k h η u x) ^ 2 ∂(volume : Measure E) ≤
         8 * N ^ 2 *
           ∫ x in tsupport η, (DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x) ^ 2
@@ -539,7 +538,7 @@ theorem c_term_bound_nonsmooth
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       |∫ x in Ω, B.c x * u x *
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x ∂(volume : Measure E)| ≤
         ε * ∫ x, (η x) ^ 2 *
             ∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h (g i) x ^ 2
@@ -561,7 +560,7 @@ theorem c_term_bound_nonsmooth
       hη hη_support hΩ' hΩ'_closure hΩ'_compact hh_support_in_Ω' k ε hε h_v_test_sq_bound
       h_FK_diffQuot_u_bound hh hh_le
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 end
 end
@@ -572,11 +571,10 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -720,7 +718,7 @@ private lemma exists_bound_cross_2_coefficient
       (fun x : E => DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (fun y : E => B.a y i j) x * (η x)^2) :=
     hη_sq_support.mul_left
-  exact exists_bound_of_continuous_compactSupport h_prod_cont h_prod_support
+  exact CrossTermBoundsNonSmooth.exists_bound_of_continuous_compactSupport h_prod_cont h_prod_support
 
 omit [NeZero d] in
 private lemma integrable_cross_2_summand_nonsmooth
@@ -748,12 +746,12 @@ private lemma integrable_cross_2_summand_nonsmooth
   have hf₂_cont : Continuous f₂ := h_dq_a.mul hη_sq_cont
   have hf₂_support : HasCompactSupport f₂ := hη_sq_support.mul_left
   obtain ⟨M, hM_nn, hM⟩ :=
-    exists_bound_of_continuous_compactSupport hf₂_cont hf₂_support
+    CrossTermBoundsNonSmooth.exists_bound_of_continuous_compactSupport hf₂_cont hf₂_support
   have h_dq_g_l2 : MemLp (diffQuot k h (g j)) 2 (volume : Measure E) :=
-    memLp_diffQuot_two k h (hg_l2 j)
+    CrossTermBoundsNonSmooth.memLp_diffQuot_two k h (hg_l2 j)
   have hf₂_gi_l2 : MemLp (fun x => f₂ x * (g i) x) 2
       (volume : Measure E) :=
-    memLp_bounded_mul hf₂_cont.aestronglyMeasurable hM (hg_l2 i)
+    CrossTermBoundsNonSmooth.memLp_bounded_mul hf₂_cont.aestronglyMeasurable hM (hg_l2 i)
   have h_target_eq :
       (fun x : E =>
         DifferentialGeometry.Analysis.Sobolev.diffQuot k h
@@ -790,7 +788,7 @@ private lemma integrable_const_eta_sq_indicator_g_sq
       funext y; ring
     rw [heq]; exact hη_support.mul_right
   obtain ⟨M, hM_nn, hM⟩ :=
-    exists_bound_of_continuous_compactSupport hη_sq_cont hη_sq_support
+    CrossTermBoundsNonSmooth.exists_bound_of_continuous_compactSupport hη_sq_cont hη_sq_support
   have h_g_sq_int : Integrable (fun x : E => ((g i) x)^2)
       (volume : Measure E) := by
     have h_g_norm_sq_int : Integrable
@@ -873,7 +871,7 @@ private lemma cross2_abs_sum_integral_bound
       (Fintype.card (Fin d) : ℝ) * (a * ∫ x, ∑ j : Fin d, P j x ∂μ) +
       (Fintype.card (Fin d) : ℝ) * (b * ∫ x, ∑ i : Fin d, Q i x ∂μ) := by
   classical
-  exact DifferentialGeometry.Analysis.Integration.abs_sum_integral_le_of_pointwise_bound
+  exact DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.abs_sum_integral_le_of_pointwise_bound
     μ F P Q hF hP hQ hbound
 
 theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
@@ -935,7 +933,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
   have hF (i j : Fin d) : Integrable (F i j) volume :=
     integrable_cross_2_summand_nonsmooth (d := d) B hg_l2 hη hη_support i j k hh
   have hP (j : Fin d) : Integrable (P j) volume :=
-    integrable_eta_sq_mul_sq_diffQuot (d := d) hg_l2 hη hη_support j k h
+    CrossTermBoundsNonSmooth.integrable_eta_sq_mul_sq_diffQuot (d := d) hg_l2 hη hη_support j k h
   have hQ (i : Fin d) : Integrable (Q i) volume := by
     simpa only [Q, one_mul] using
       integrable_const_eta_sq_indicator_g_sq (d := d) hg_l2 hη hη_support i 1
@@ -1054,7 +1052,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth
       hη hη_support hη_range hΩ' hΩ'_compact
       hh_support_in_Ω' k ε hε hh hh_le
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 end
 end
@@ -1065,12 +1063,11 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -1098,7 +1095,7 @@ theorem forcing_term_bound_nonsmooth_quantitative
         ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
     (h_v_test_l2_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x) ^ 2 ∂(volume : Measure E) ≤
         8 * N ^ 2 *
           ∫ x in tsupport η,
@@ -1111,7 +1108,7 @@ theorem forcing_term_bound_nonsmooth_quantitative
     (ε : ℝ) (hε : 0 < ε) :
     ∀ ⦃h : ℝ⦄, h ≠ 0 → |h| ≤ R₀ →
       |∫ x in Ω, f x *
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x| ≤
         ε * ∫ x, (η x) ^ 2 *
             ∑ i : Fin d,
@@ -1131,7 +1128,7 @@ theorem forcing_term_bound_nonsmooth_quantitative
   intro h hh hh_le
   have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
   set v_test : E → ℝ :=
-    DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
       k h η u with hv_test_def
   have h_v_test_support : tsupport v_test ⊆ Ω' :=
     nirenbergTestFunction_tsupport_subset_of_thickening (d := d) hh_support_in_Ω' k hh_le
@@ -1156,7 +1153,7 @@ theorem forcing_term_bound_nonsmooth_quantitative
   have h_v_test_lp : MemLp v_test 2 ((volume : Measure E).restrict Ω') :=
     h_v_test_memLp.mono_measure Measure.restrict_le_self
   have h_young :=
-    DifferentialGeometry.Analysis.Integration.abs_integral_mul_le_of_memLp_two
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.abs_integral_mul_le_of_memLp_two
       ((volume : Measure E).restrict Ω') h_f_lp h_v_test_lp hε
   refine h_young.trans ?_
   have h_v_test_sq_Ω'_le_E :
@@ -1273,7 +1270,7 @@ theorem forcing_term_bound_nonsmooth
         ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
     (h_v_test_l2_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x) ^ 2 ∂(volume : Measure E) ≤
         8 * N ^ 2 *
           ∫ x in tsupport η,
@@ -1286,7 +1283,7 @@ theorem forcing_term_bound_nonsmooth
     (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       |∫ x in Ω, f x *
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x| ≤
         ε * ∫ x, (η x) ^ 2 *
             ∑ i : Fin d,
@@ -1306,7 +1303,7 @@ theorem forcing_term_bound_nonsmooth
       hη hη_support hΩ'_closure hΩ'_compact hh_support_in_Ω' k h_FK_diffQuot_u_bound
       h_v_test_l2_bound ε hε hh hh_le
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 end
 end
@@ -1315,12 +1312,11 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -1412,7 +1408,7 @@ theorem nirenberg_master_inequality_after_young_nonsmooth_quantitative
         ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x)^2 ∂(volume : Measure E) ≤
         8 * N^2 *
           ∫ x in tsupport η,
@@ -1446,10 +1442,10 @@ theorem nirenberg_master_inequality_after_young_nonsmooth_quantitative
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
             ∂(volume : Measure E)| +
         |∫ x in Ω, f x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x| +
         |∫ x in Ω, B.c x * u x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x ∂(volume : Measure E)|) :
     ∀ ⦃h : ℝ⦄, h ≠ 0 → |h| ≤ R₀ →
       B.lam * ∫ x, (η x)^2 *
@@ -1480,7 +1476,7 @@ theorem nirenberg_master_inequality_after_young_nonsmooth_quantitative
     (B.lam / 8) hε_effective_pos₀ h_v_test_sq_bound
     h_FK_diffQuot_u_bound
   have h_v_test_sq_bound_sum : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x)^2 ∂(volume : Measure E) ≤
         8 * N^2 *
           ∫ x in tsupport η,
@@ -1642,7 +1638,7 @@ theorem nirenberg_master_inequality_absorbed_nonsmooth_quantitative
         ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x)^2 ∂(volume : Measure E) ≤
         8 * N^2 *
           ∫ x in tsupport η,
@@ -1676,10 +1672,10 @@ theorem nirenberg_master_inequality_absorbed_nonsmooth_quantitative
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
             ∂(volume : Measure E)| +
         |∫ x in Ω, f x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x| +
         |∫ x in Ω, B.c x * u x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x ∂(volume : Measure E)|) :
     ∀ ⦃h : ℝ⦄, h ≠ 0 → |h| ≤ R₀ →
       (B.lam / 2) * ∫ x, (η x)^2 *
@@ -1729,7 +1725,7 @@ theorem nirenberg_diffQuot_g_localL2_bound_quantitative
         ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x)^2 ∂(volume : Measure E) ≤
         8 * N^2 *
           ∫ x in tsupport η,
@@ -1763,10 +1759,10 @@ theorem nirenberg_diffQuot_g_localL2_bound_quantitative
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
             ∂(volume : Measure E)| +
         |∫ x in Ω, f x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x| +
         |∫ x in Ω, B.c x * u x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x ∂(volume : Measure E)|) :
     ∀ ⦃h : ℝ⦄, h ≠ 0 → |h| ≤ R₀ →
       (B.lam / 2) * ∫ x in Ω'',
@@ -1890,7 +1886,7 @@ theorem nirenberg_master_inequality_after_young_nonsmooth
         ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x)^2 ∂(volume : Measure E) ≤
         8 * N^2 *
           ∫ x in tsupport η,
@@ -1924,10 +1920,10 @@ theorem nirenberg_master_inequality_after_young_nonsmooth
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
             ∂(volume : Measure E)| +
         |∫ x in Ω, f x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x| +
         |∫ x in Ω, B.c x * u x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x ∂(volume : Measure E)|) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       B.lam * ∫ x, (η x)^2 *
@@ -1972,7 +1968,7 @@ theorem nirenberg_master_inequality_absorbed_nonsmooth
         ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x)^2 ∂(volume : Measure E) ≤
         8 * N^2 *
           ∫ x in tsupport η,
@@ -2006,10 +2002,10 @@ theorem nirenberg_master_inequality_absorbed_nonsmooth
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
             ∂(volume : Measure E)| +
         |∫ x in Ω, f x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x| +
         |∫ x in Ω, B.c x * u x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x ∂(volume : Measure E)|) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       (B.lam / 2) * ∫ x, (η x)^2 *
@@ -2052,7 +2048,7 @@ theorem nirenberg_diffQuot_g_localL2_bound
         ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x)^2 ∂(volume : Measure E) ≤
         8 * N^2 *
           ∫ x in tsupport η,
@@ -2086,10 +2082,10 @@ theorem nirenberg_diffQuot_g_localL2_bound
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
             ∂(volume : Measure E)| +
         |∫ x in Ω, f x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x| +
         |∫ x in Ω, B.c x * u x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x ∂(volume : Measure E)|) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       (B.lam / 2) * ∫ x in Ω'',
@@ -2108,4 +2104,4 @@ theorem nirenberg_diffQuot_g_localL2_bound
     hη_one_on_Ω'' hΩ''_meas k
     h_FK_diffQuot_u_bound h_v_test_sq_bound h_master_nonsmooth hh hh_le
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

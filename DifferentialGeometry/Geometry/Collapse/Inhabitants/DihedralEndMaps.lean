@@ -14,17 +14,17 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Thurston
 open scoped Manifold ContDiff RealInnerProductSpace
 open scoped EuclideanSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] dihedralEndSigma dihedralEndMetrizable dihedralEndRawConnected
 universe u
 namespace DifferentialGeometry.Geometry.Collapse
 
 def dihedralEndIsometry (L : ℝ) (b : Bool)
-    (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) : CylinderIsometry :=
+    (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) : SphereLine.CylinderIsometry :=
   (A, if b then AffineIsometryEquiv.pointReflection ℝ (L / 2) else 1)
 def dihedralEndRawMap (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) : sphereCylinder →
@@ -33,7 +33,7 @@ def dihedralEndRawMap (L : ℝ) (hL : 0 < L) (b : Bool)
 theorem dihedralEndRawMap_formula (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (p : sphereCylinder) :
     dihedralEndRawMap.{u} L hL b A p = dihedralStandardPresentation.proj
-      ((sphereDiffeo (n := 2) A) p.1, (if b then L - p.2 else p.2) / (2 * L)) := by
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) p.1, (if b then L - p.2 else p.2) / (2 * L)) := by
   change dihedralStandardPresentation.proj (sphereCylinderRechartDiffeomorph.symm
     (dihedralPhysicalDiffeo L hL (dihedralEndIsometry L b A)
       (sphereCylinderRechartDiffeomorph p))) = _
@@ -49,14 +49,14 @@ theorem dihedralEndRawMap_formula (L : ℝ) (hL : 0 < L) (b : Bool)
 private theorem dihedralSphere_neg
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-    (sphereDiffeo (n := 2) A) (-y) = -(sphereDiffeo (n := 2) A y) := by
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) (-y) = -(DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A y) := by
   apply Subtype.ext
   exact A.map_neg y
 private theorem dihedralEndRawMap_invariant (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (p : sphereCylinder) :
-    dihedralEndRawMap.{u} L hL b A (cylinderDiagonalDiffeomorph p) =
+    dihedralEndRawMap.{u} L hL b A (ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph p) =
       dihedralEndRawMap L hL b A p := by
-  rw [cylinderDiagonalDiffeomorph_apply, dihedralEndRawMap_formula, dihedralEndRawMap_formula]
+  rw [ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply, dihedralEndRawMap_formula, dihedralEndRawMap_formula]
   cases b
   · apply ((dihedralStandardPresentation.fibres _ _).mpr
       ⟨dihedralReflectionZero, dihedralReflectionZero_mem, ?_⟩).symm
@@ -75,12 +75,12 @@ private theorem dihedralEndRawMap_invariant (L : ℝ) (hL : 0 < L) (b : Bool)
       ring
 
 def dihedralEndFactor (L : ℝ) (hL : 0 < L) (b : Bool)
-    (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) : CylinderDiagonalQuotient →
+    (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) : ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient →
     (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
   Quotient.lift (dihedralEndRawMap L hL b A) (by
     intro p q hpq
-    have heq : cylinderDiagonalQuotientMap p = cylinderDiagonalQuotientMap q := Quotient.sound hpq
-    rcases cylinderDiagonalQuotientMap_eq_iff.mp heq with h | h
+    have heq : ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p = ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q := Quotient.sound hpq
+    rcases ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mp heq with h | h
     · rw [h]
     · rw [h]
       exact dihedralEndRawMap_invariant L hL b A q)
@@ -90,14 +90,14 @@ def dihedralEndMap (L : ℝ) (hL : 0 < L) (b : Bool)
   dihedralEndFactor L hL b A ∘ dihedralEndRechart.symm
 theorem dihedralEndProjection_surjective : Function.Surjective dihedralEndProjection :=
   dihedralEndRechart.surjective.comp
-    (cylinderDiagonalQuotientMap_surjective.comp sphereCylinderRechartDiffeomorph.symm.surjective)
+    (ProjectiveSpace.cylinderDiagonalQuotientMap_surjective.comp sphereCylinderRechartDiffeomorph.symm.surjective)
 theorem dihedralEndMap_comp (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
     dihedralEndMap.{u} L hL b A ∘ dihedralEndProjection =
       dihedralPhysicalMap L hL (dihedralEndIsometry L b A) := by
   funext z
   change dihedralEndFactor L hL b A (dihedralEndRechart.symm
-    (dihedralEndRechart (cylinderDiagonalQuotientMap
+    (dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
       (sphereCylinderRechartDiffeomorph.symm z)))) = _
   rw [dihedralEndRechart.symm_apply_apply]
   change dihedralPhysicalMap L hL (dihedralEndIsometry L b A)
@@ -136,7 +136,7 @@ theorem dihedralEndMap_metric_pullback (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) 
       dihedralPhysicalMap_metric_pullback ε L hε hL (dihedralEndIsometry L b A)
     _ = _ := (dihedralEndMetric_pullback ε hε).symm
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+open DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
   (absAxialCoordinate)
 open private absAxialCoordinate_proj continuous_absAxialCoordinate from DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 def dihedralEndHeight (q : dihedralEndCarrier) : ℝ :=
@@ -144,14 +144,14 @@ def dihedralEndHeight (q : dihedralEndCarrier) : ℝ :=
 theorem dihedralEndHeight_projection (z : sphereCylinderRechart) :
     dihedralEndHeight (dihedralEndProjection z) = |z.point.2| := by
   change absAxialCoordinate (dihedralEndRechart.symm
-    (dihedralEndRechart (cylinderDiagonalQuotientMap
+    (dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
       (sphereCylinderRechartDiffeomorph.symm z)))) = _
   rw [dihedralEndRechart.symm_apply_apply]
   exact absAxialCoordinate_proj _
 theorem dihedralEndHeight_continuous : Continuous dihedralEndHeight :=
   continuous_absAxialCoordinate.comp dihedralEndRechart.symm.continuous
 theorem dihedralEndProjection_covering : IsCoveringMap dihedralEndProjection :=
-  (cylinderDiagonalQuotientMap_isCoveringMap.comp_homeomorph
+  (ProjectiveSpace.cylinderDiagonalQuotientMap_isCoveringMap.comp_homeomorph
     sphereCylinderRechartDiffeomorph.symm.toHomeomorph).homeomorph_comp
       dihedralEndRechart.toHomeomorph
 theorem dihedralEndHeight_nonneg (q : dihedralEndCarrier) : 0 ≤ dihedralEndHeight q := by
@@ -173,24 +173,24 @@ theorem dihedralEndHeight_distance_le (ε : ℝ) (hε : 0 < ε) (x y : dihedralE
   exact (ENNReal.ofReal_le_ofReal (abs_abs_sub_abs_le_abs_sub z.point.2 w.point.2)).trans
     (dihedralModel_line_distance_le ε hε z w)
 theorem exists_dihedralEndPositiveLift (q : dihedralEndCarrier) :
-    ∃ p : sphereCylinder, dihedralEndRechart (cylinderDiagonalQuotientMap p) = q ∧
+    ∃ p : sphereCylinder, dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p) = q ∧
       0 ≤ p.2 ∧ dihedralEndHeight q = p.2 := by
   obtain ⟨z, hz⟩ := dihedralEndProjection_surjective q
   let p := sphereCylinderRechartDiffeomorph.symm z
-  have hp : dihedralEndRechart (cylinderDiagonalQuotientMap p) = q := hz
+  have hp : dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p) = q := hz
   have hheight : dihedralEndHeight q = |p.2| := by
     rw [← hp]
     change absAxialCoordinate (dihedralEndRechart.symm
-      (dihedralEndRechart (cylinderDiagonalQuotientMap p))) = _
+      (dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p))) = _
     rw [dihedralEndRechart.symm_apply_apply]
     exact absAxialCoordinate_proj p
   by_cases hpos : 0 ≤ p.2
   · exact ⟨p, hp, hpos, hheight.trans (abs_of_nonneg hpos)⟩
   · refine ⟨(-p.1, -p.2), ?_, by linarith, ?_⟩
-    · have hq : cylinderDiagonalQuotientMap (-p.1, -p.2) = cylinderDiagonalQuotientMap p := by
-        apply cylinderDiagonalQuotientMap_eq_iff.mpr
+    · have hq : ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (-p.1, -p.2) = ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p := by
+        apply ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mpr
         right
-        exact (cylinderDiagonalDiffeomorph_apply p).symm
+        exact (ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply p).symm
       exact (congrArg dihedralEndRechart hq).trans hp
     · exact hheight.trans (abs_of_neg (lt_of_not_ge hpos))
 
@@ -250,10 +250,10 @@ private theorem dihedralEndRawMap_fibre (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (p q : sphereCylinder) (hp : |p.2| < L / 2) (hq : |q.2| < L / 2)
     (heq : dihedralEndRawMap.{u} L hL b A p = dihedralEndRawMap L hL b A q) :
-    cylinderDiagonalQuotientMap p = cylinderDiagonalQuotientMap q := by
-  let P : sphereCylinder := ((sphereDiffeo (n := 2) A) p.1,
+    ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p = ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q := by
+  let P : sphereCylinder := ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) p.1,
     (if b then L - p.2 else p.2) / (2 * L))
-  let Q : sphereCylinder := ((sphereDiffeo (n := 2) A) q.1,
+  let Q : sphereCylinder := ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) q.1,
     (if b then L - q.2 else q.2) / (2 * L))
   rw [dihedralEndRawMap_formula, dihedralEndRawMap_formula] at heq
   obtain ⟨γ, hγ, hact⟩ := (dihedralStandardPresentation.fibres P Q).mp heq
@@ -261,24 +261,24 @@ private theorem dihedralEndRawMap_fibre (L : ℝ) (hL : 0 < L) (b : Bool)
   · have hc := (hn P).symm.trans hact
     have hheight : p.2 = q.2 :=
       dihedralEndRawMap_height_eq L hL b p.2 q.2 hp hq n (congrArg Prod.snd hc)
-    apply cylinderDiagonalQuotientMap_eq_iff.mpr
+    apply ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mpr
     left
     apply Prod.ext
-    · apply (sphereDiffeo (n := 2) A).injective
-      change (sphereDiffeo (n := 2) A) p.1 = (sphereDiffeo (n := 2) A) q.1
+    · apply (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).injective
+      change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) p.1 = (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) q.1
       exact congrArg Prod.fst hc
     · exact hheight
   · have hc := (hn P).symm.trans hact
     have hheight : p.2 = -q.2 :=
       dihedralEndRawMap_height_neg L hL b p.2 q.2 hp hq n (congrArg Prod.snd hc)
-    apply cylinderDiagonalQuotientMap_eq_iff.mpr
+    apply ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mpr
     right
-    rw [cylinderDiagonalDiffeomorph_apply]
+    rw [ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply]
     apply Prod.ext
-    · apply (sphereDiffeo (n := 2) A).injective
-      change (sphereDiffeo (n := 2) A) p.1 = (sphereDiffeo (n := 2) A) (-q.1)
+    · apply (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).injective
+      change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) p.1 = (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) (-q.1)
       rw [dihedralSphere_neg]
-      have hs : -(sphereDiffeo (n := 2) A) p.1 = (sphereDiffeo (n := 2) A) q.1 :=
+      have hs : -(DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) p.1 = (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) q.1 :=
         congrArg Prod.fst hc
       simpa only [neg_neg] using congrArg Neg.neg hs
     · exact hheight
@@ -297,9 +297,9 @@ theorem dihedralEndMap_injOn (L : ℝ) (hL : 0 < L) (b : Bool)
   have hraw : dihedralEndRawMap L hL b A p = dihedralEndRawMap L hL b A q := by
     rw [← hp, ← hq] at heq
     change dihedralEndFactor L hL b A
-      (dihedralEndRechart.symm (dihedralEndRechart (cylinderDiagonalQuotientMap p))) =
+      (dihedralEndRechart.symm (dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p))) =
         dihedralEndFactor L hL b A
-      (dihedralEndRechart.symm (dihedralEndRechart (cylinderDiagonalQuotientMap q))) at heq
+      (dihedralEndRechart.symm (dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q))) at heq
     rw [dihedralEndRechart.symm_apply_apply, dihedralEndRechart.symm_apply_apply] at heq
     exact heq
   rw [← hp, ← hq]
@@ -318,7 +318,7 @@ theorem exists_dihedralEndPartial (L : ℝ) (hL : 0 < L) (b : Bool)
     rw [dihedralEndHeight_projection]
     change |(0 : ℝ)| < L / 2
     simpa only [abs_zero] using half_pos hL
-  exact IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     ((dihedralEndMap_localDiffeomorph L hL b A).isLocalDiffeomorphOn _)
     (isOpen_lt dihedralEndHeight_continuous continuous_const) hne (dihedralEndMap_injOn L hL b A)
 theorem dihedralEndMap_axis (L : ℝ) (hL : 0 < L) (b : Bool)
@@ -333,11 +333,11 @@ theorem dihedralEndMap_axis (L : ℝ) (hL : 0 < L) (b : Bool)
   have hraw : dihedralEndMap L hL b A q = dihedralEndRawMap L hL b A p := by
     rw [← hp]
     change dihedralEndFactor L hL b A (dihedralEndRechart.symm
-      (dihedralEndRechart (cylinderDiagonalQuotientMap p))) = _
+      (dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p))) = _
     rw [dihedralEndRechart.symm_apply_apply]
     rfl
   rw [hraw, dihedralEndRawMap_formula, hheight]
-  let z := sphereCylinderRechartDiffeomorph ((sphereDiffeo (n := 2) A) p.1,
+  let z := sphereCylinderRechartDiffeomorph ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) p.1,
     (if b then L - p.2 else p.2) / (2 * L))
   change dihedralAxis L (dihedralProjection z) = _
   rw [dihedralAxis_projection]
@@ -404,10 +404,10 @@ theorem dihedralRawOddShear_apply (σ : Metric.sphere (0 : EuclideanSpace ℝ (F
     ring
 theorem dihedralRawOddShear_diagonal (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (s : ℝ) (p : sphereCylinder) :
-    dihedralRawOddShear σ s (cylinderDiagonalDiffeomorph p) =
-      cylinderDiagonalDiffeomorph (dihedralRawOddShear σ s p) := by
-  rw [cylinderDiagonalDiffeomorph_apply, dihedralRawOddShear_apply,
-    dihedralRawOddShear_apply, cylinderDiagonalDiffeomorph_apply]
+    dihedralRawOddShear σ s (ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph p) =
+      ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph (dihedralRawOddShear σ s p) := by
+  rw [ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply, dihedralRawOddShear_apply,
+    dihedralRawOddShear_apply, ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply]
   apply Prod.ext
   · rfl
   · change -p.2 + s * ⟪(σ : EuclideanSpace ℝ (Fin 3)),
@@ -416,16 +416,16 @@ theorem dihedralRawOddShear_diagonal (σ : Metric.sphere (0 : EuclideanSpace ℝ
     rw [inner_neg_right]
     ring
 def dihedralRawOddShearFactor (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
-    (s : ℝ) : CylinderDiagonalQuotient → CylinderDiagonalQuotient :=
-  Quotient.lift (cylinderDiagonalQuotientMap ∘ dihedralRawOddShear σ s) (by
+    (s : ℝ) : ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient → ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient :=
+  Quotient.lift (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap ∘ dihedralRawOddShear σ s) (by
     intro p q hpq
-    have heq : cylinderDiagonalQuotientMap p = cylinderDiagonalQuotientMap q := Quotient.sound hpq
-    rcases cylinderDiagonalQuotientMap_eq_iff.mp heq with h | h
+    have heq : ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p = ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap q := Quotient.sound hpq
+    rcases ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mp heq with h | h
     · rw [h]
-    · change cylinderDiagonalQuotientMap (dihedralRawOddShear σ s p) =
-        cylinderDiagonalQuotientMap (dihedralRawOddShear σ s q)
+    · change ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (dihedralRawOddShear σ s p) =
+        ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (dihedralRawOddShear σ s q)
       rw [h, dihedralRawOddShear_diagonal]
-      apply cylinderDiagonalQuotientMap_eq_iff.mpr
+      apply ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mpr
       right
       rfl)
 def dihedralOddShearMap (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
@@ -440,12 +440,12 @@ theorem dihedralOddShearMap_comp (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fi
       dihedralEndProjection ∘ dihedralOddShearRecharted σ s := by
   funext z
   change dihedralEndRechart (dihedralRawOddShearFactor σ s (dihedralEndRechart.symm
-    (dihedralEndRechart (cylinderDiagonalQuotientMap
+    (dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
       (sphereCylinderRechartDiffeomorph.symm z))))) = _
   rw [dihedralEndRechart.symm_apply_apply]
-  change dihedralEndRechart (cylinderDiagonalQuotientMap
+  change dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
       (dihedralRawOddShear σ s (sphereCylinderRechartDiffeomorph.symm z))) =
-    dihedralEndRechart (cylinderDiagonalQuotientMap (sphereCylinderRechartDiffeomorph.symm
+    dihedralEndRechart (ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (sphereCylinderRechartDiffeomorph.symm
       (sphereCylinderRechartDiffeomorph
         (dihedralRawOddShear σ s (sphereCylinderRechartDiffeomorph.symm z)))))
   rw [sphereCylinderRechartDiffeomorph.symm_apply_apply]
@@ -559,8 +559,8 @@ theorem dihedralOddShear_metric_convergence (ε : ℝ) (hε : 0 < ε)
     (s : ℕ → ℝ) (hs : Filter.Tendsto s Filter.atTop (nhds 0))
     (R : SmoothRiemannianMetric (𝓡 3) dihedralEndCarrier)
     (K : Set dihedralEndCarrier) (hK : IsCompact K) (k : ℕ) :
-    Filter.Tendsto (fun i => CheegerGromovCompactness.metricDerivNormSupOn K k
-      (Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
+    Filter.Tendsto (fun i => DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K k
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
         (dihedralOddShearDiffeomorph σ (s i))) (dihedralEndMetric ε hε) R)
       Filter.atTop (nhds 0) := by
   let g := dihedralEndMetric ε hε
@@ -568,12 +568,12 @@ theorem dihedralOddShear_metric_convergence (ε : ℝ) (hε : 0 < ε)
       (Prod.snd : ℝ × dihedralEndCarrier → dihedralEndCarrier) := contMDiff_snd
   have hg := (g.contMDiff.comp hparam).contMDiffOn
     (s := Set.univ ×ˢ (Set.univ : Set dihedralEndCarrier))
-  have hc := CheegerGromovCompactness.metricDerivNormSupOn_pullback_continuousOn
+  have hc := DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn_pullback_continuousOn
     (fun _ : ℝ => g) Set.univ hg (dihedralOddShearDiffeomorph σ)
     (dihedralOddShearDiffeomorph_joint σ) R hK k
   have ht := (continuousOn_univ.mp hc).tendsto 0
-  rw [dihedralOddShearDiffeomorph_zero, Diffeomorph.pullbackMetricCross_refl,
-    CheegerGromovCompactness.metricDerivNormSupOn_self] at ht
+  rw [dihedralOddShearDiffeomorph_zero, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl,
+    DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNormSupOn_self] at ht
   exact ht.comp hs
 theorem dihedralOddShearDiffeomorph_anchor
     (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s c : ℝ) :
@@ -630,7 +630,7 @@ theorem dihedralEndMovingMap_metric_pullback (ε L : ℝ) (hε : 0 < ε) (hL : 0
     (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s : ℝ) :
     localPullMetric (dihedralMetric ε L hε hL) (dihedralEndMovingMap L hL b A σ s)
       (dihedralEndMovingMap_localDiffeomorph L hL b A σ s) =
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (dihedralEndMetric ε hε) (dihedralOddShearDiffeomorph σ s) := by
   calc
     _ = localPullMetric
@@ -681,7 +681,7 @@ theorem exists_dihedralEndMovingPartial (L : ℝ) (hL : 0 < L) (b : Bool)
     intro x hx y hy hxy
     apply (dihedralOddShearDiffeomorph σ s).injective
     exact dihedralEndMap_injOn L hL b A hx hy hxy
-  exact IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     ((dihedralEndMovingMap_localDiffeomorph L hL b A σ s).isLocalDiffeomorphOn _) hU hne hinj
 theorem exists_dihedralEndMovingPointedMetricChart (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (b : Bool) (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
@@ -694,7 +694,7 @@ theorem exists_dihedralEndMovingPointedMetricChart (ε L : ℝ) (hε : 0 < ε) (
       jm.target = dihedralEndMovingMap L hL b A σ s '' dihedralEndMovingDomain L σ s ∧
       (jm : dihedralEndCarrier → _) = dihedralEndMovingMap L hL b A σ s ∧ p ∈ jm.source ∧
       localPullMetric (dihedralMetric ε L hε hL) jm hjm =
-        Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε) (dihedralOddShearDiffeomorph σ s) ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε) (dihedralOddShearDiffeomorph σ s) ∧
       ∀ R : ℝ, 0 < R → dihedralEndHeight p + R + |s| ≤ L / 2 →
         riemannianBallOf (dihedralEndMetric ε hε) p R ⊆ jm.source := by
   obtain ⟨jm, hsrc, htgt, hfun⟩ := exists_dihedralEndMovingPartial L hL b A σ s
@@ -714,7 +714,7 @@ theorem dihedralEndMap_projection_formula (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (p : sphereCylinder) :
     dihedralEndMap.{u} L hL b A (dihedralEndProjection (sphereCylinderRechartDiffeomorph p)) =
       dihedralStandardPresentation.proj
-        ((sphereDiffeo (n := 2) A) p.1, (if b then L - p.2 else p.2) / (2 * L)) := by
+        ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) p.1, (if b then L - p.2 else p.2) / (2 * L)) := by
   exact (congrFun (dihedralEndMap_comp L hL b A)
     (sphereCylinderRechartDiffeomorph p)).trans (dihedralEndRawMap_formula L hL b A p)
 theorem dihedralEndMovingMap_anchor (L : ℝ) (hL : 0 < L) (b : Bool)
@@ -723,7 +723,7 @@ theorem dihedralEndMovingMap_anchor (L : ℝ) (hL : 0 < L) (b : Bool)
     dihedralEndMovingMap.{u} L hL b A σ s
       (dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, c))) =
       dihedralStandardPresentation.proj
-        ((sphereDiffeo (n := 2) A) σ, (if b then L - (c + s) else c + s) / (2 * L)) := by
+        ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) σ, (if b then L - (c + s) else c + s) / (2 * L)) := by
   exact (congrArg (dihedralEndMap L hL b A)
     (dihedralOddShearDiffeomorph_anchor σ s c)).trans
       (dihedralEndMap_projection_formula L hL b A (σ, c + s))

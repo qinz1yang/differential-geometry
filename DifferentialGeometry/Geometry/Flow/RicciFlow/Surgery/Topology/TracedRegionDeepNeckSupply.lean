@@ -16,18 +16,19 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalAlternative)
 open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 open DifferentialGeometry.Geometry.Neck (neckModelTolerance)
 open DifferentialGeometry.Geometry.Neck (neckModelTolerance_pos)
 open DifferentialGeometry.Geometry.Neck (neckModelTolerance_le_smallness)
 open DifferentialGeometry.Geometry.Neck (backgroundJetSmallness_ceil_lt_self)
-open DifferentialGeometry.CheegerGromovCompactness (exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -46,7 +47,7 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
       (∀ n (v : Icc (0 : ℝ) (K n).horizon) (p : ((K n).stageAt v).Carrier) (r : ℝ),
         (v : ℝ) < t n → r ≤ ε → (K n).isParabolicallyRmControlledBall v p r →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((K n).stageAt v).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((K n).stageAt v).Carrier
             ((K n).stageMetric ((K n).activeStage v) v)
             (riemannianBallOf ((K n).stageMetric ((K n).activeStage v) v) p r)) →
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) ≤ t n →
@@ -58,7 +59,7 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) ≤ t n →
         (K n).time ((K n).activeStage v) < v → ∀ p : ((K n).stageAt v).Carrier,
           qcan < metricScalarAt ((K n).stageMetric ((K n).activeStage v) v) p →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2 p,
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2 p,
             Wt.capTubeHasNeckChart ε) →
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) < t n →
         (K n).time ((K n).activeStage v) < v → ∀ p : ((K n).stageAt v).Carrier,
@@ -70,9 +71,9 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
         ∀ x ∈ riemannianBallOf ((K n).stageMetric ((K n).activeStage (t n)) (t n)) (y n)
           (A / Real.sqrt (R n)),
         c * R n ≤ metricScalarAt ((K n).stageMetric ((K n).activeStage (t n)) (t n)) x →
-        ∀ W : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage (t n)) (t n))
+        ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage (t n)) (t n))
             ε C1 C2 x,
-          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk) →
+          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk) →
       ∀ (S V W : ∀ n, Set ((K n).stageAt (t n)).Carrier), (∀ n, IsOpen (V n)) →
         (∀ n, IsOpen (W n)) → (∀ n, Disjoint (V n) (W n)) →
         (∀ n, ∀ z ∈ S n,
@@ -100,15 +101,15 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
             (A / Real.sqrt (R (σ i))),
           ∀ v : Icc (0 : ℝ) (K (σ i)).horizon, (t (σ i) : ℝ) - T' / R (σ i) ≤ v →
           ∀ hvt : v ≤ t (σ i), (K (σ i)).time ((K (σ i)).activeStage v) < v →
-          ∀ B : BackwardPointTrace (K (σ i)) ((K (σ i)).activeStage v)
+          ∀ B : Surgery.Topology.BackwardPointTrace (K (σ i)) ((K (σ i)).activeStage v)
               ((K (σ i)).activeStage (t (σ i))) ((K (σ i)).activeStage_mono hvt) x,
             c * R (σ i) ≤ metricScalarAt ((K (σ i)).stageMetric ((K (σ i)).activeStage v) v)
               (B.point ((K (σ i)).activeStage v) le_rfl ((K (σ i)).activeStage_mono hvt)) →
-            ∀ W : Geometry.Neck.SpatialCanonicalWitness
+            ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
                 ((K (σ i)).stageMetric ((K (σ i)).activeStage v) v) ε C1 C2
                 (B.point ((K (σ i)).activeStage v) le_rfl ((K (σ i)).activeStage_mono hvt)),
               W.capTubeHasNeckChart ε →
-                ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk := by
+                ∃ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk := by
   obtain ⟨D, hD, hlimneck⟩ := exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball.{u}
     (alpha := 1 / 2000) (by norm_num) (by norm_num)
   have hmt : 0 < Geometry.Neck.neckModelTolerance (1 / 2000 : ℝ) := Geometry.Neck.neckModelTolerance_pos (by norm_num)
@@ -149,23 +150,23 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
     filter_upwards [hf.tendsto_atTop.eventually hnecks] with n hn
     rw [F.basepoint_map n]
     exact hn
-  have hne : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  have hne : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   have hcpt : IsCompact (riemannianClosedBallOf P.metric P.basepoint (D + 1)) :=
     hcomplP.closedEBall_isCompact P.basepoint (D + 1)
   obtain ⟨nkP⟩ := hlimneck _ f P F Cd hcan P.basepoint (by rw [hbaseP]; exact one_pos) (D + 1)
     (by linarith) hcpt (by rw [hbaseP, Real.sqrt_one, one_mul]; linarith) hnecksf
-  have hRic : ∀ (x : P.M) (v : TangentSpace ThreeModel x), 0 ≤ ricciTensor P.metric x v v :=
+  have hRic : ∀ (x : P.M) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), 0 ≤ ricciTensor P.metric x v v :=
     fun x v => ricciTensor_nonnegative_of_curvatureOperator_nonnegative P.metric x
       (by rw [← hG0]; exact hcone 0 hT0 x) v
   have hsc : SimplyConnectedSpace P.M :=
     nkP.simplyConnectedSpace_of_line P.metric hcomplP hRic hline (by norm_num)
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have haT : -T < -((T' + T) / 2) := by linarith
   have ha0 : -((T' + T) / 2) < 0 := by linarith
   have haT' : -((T' + T) / 2) ≤ -T' := by linarith
   obtain ⟨Nf, topN, csN, smN, t2N, sigN, hN, Phi, connN, -, hprod, -, -⟩ :=
-    exists_surface_product_on_closed_interval_of_line (I := ThreeModel) (M := P.M)
-      ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M))
+    exists_surface_product_on_closed_interval_of_line (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)
+      ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M))
       hG hdim ha0 (fun s hs => ⟨haT.trans_le hs.1, hs.2⟩) (fun s hs => ⟨haT.trans hs.1, hs.2⟩)
       (fun s hs x => hcone s ⟨haT.trans_le hs.1, hs.2⟩ x) (hcompl 0 hT0)
       ⟨Kb ^ 2, by positivity, fun s hs x => hbound s ⟨haT.trans_le hs.1, hs.2⟩ x⟩
@@ -203,7 +204,7 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
       (∀ n (v : Icc (0 : ℝ) (K n).horizon) (p : ((K n).stageAt v).Carrier) (r : ℝ),
         (v : ℝ) < t n → r ≤ ε → (K n).isParabolicallyRmControlledBall v p r →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((K n).stageAt v).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((K n).stageAt v).Carrier
             ((K n).stageMetric ((K n).activeStage v) v)
             (riemannianBallOf ((K n).stageMetric ((K n).activeStage v) v) p r)) →
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) ≤ t n →
@@ -215,7 +216,7 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) ≤ t n →
         (K n).time ((K n).activeStage v) < v → ∀ p : ((K n).stageAt v).Carrier,
           qcan < metricScalarAt ((K n).stageMetric ((K n).activeStage v) v) p →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2 p,
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2 p,
             Wt.capTubeHasNeckChart ε) →
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) < t n →
         (K n).time ((K n).activeStage v) < v → ∀ p : ((K n).stageAt v).Carrier,
@@ -227,9 +228,9 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
         ∀ x ∈ riemannianBallOf ((K n).stageMetric ((K n).activeStage (t n)) (t n)) (y n)
           (A / Real.sqrt (R n)),
         c * R n ≤ metricScalarAt ((K n).stageMetric ((K n).activeStage (t n)) (t n)) x →
-        ∀ W : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage (t n)) (t n))
+        ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage (t n)) (t n))
             ε C1 C2 x,
-          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk) →
+          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk) →
       ∀ (S V W : ∀ n, Set ((K n).stageAt (t n)).Carrier), (∀ n, IsOpen (V n)) →
         (∀ n, IsOpen (W n)) → (∀ n, Disjoint (V n) (W n)) →
         (∀ n, ∀ z ∈ S n,
@@ -255,14 +256,14 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
             (A / Real.sqrt (R n)),
           ∀ v : Icc (0 : ℝ) (K n).horizon, (t n : ℝ) - T' / R n ≤ v →
           ∀ hvt : v ≤ t n, (K n).time ((K n).activeStage v) < v →
-          ∀ B : BackwardPointTrace (K n) ((K n).activeStage v) ((K n).activeStage (t n))
+          ∀ B : Surgery.Topology.BackwardPointTrace (K n) ((K n).activeStage v) ((K n).activeStage (t n))
               ((K n).activeStage_mono hvt) x,
             c * R n ≤ metricScalarAt ((K n).stageMetric ((K n).activeStage v) v)
               (B.point ((K n).activeStage v) le_rfl ((K n).activeStage_mono hvt)) →
-            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2
+            ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2
                 (B.point ((K n).activeStage v) le_rfl ((K n).activeStage_mono hvt)),
               W.capTubeHasNeckChart ε →
-                ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk := by
+                ∃ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk := by
   obtain ⟨etaD, hetaD, hsub⟩ :=
     exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform.{u}
   refine ⟨etaD, hetaD, ?_⟩
@@ -286,6 +287,6 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
   obtain ⟨i, hi⟩ := hev.exists
   exact hbad (σ i) hi
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

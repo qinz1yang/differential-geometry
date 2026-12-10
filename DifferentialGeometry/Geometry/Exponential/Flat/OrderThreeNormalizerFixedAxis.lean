@@ -12,7 +12,7 @@ noncomputable section
 open Module
 open scoped IsMulCommutative
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -161,4 +161,4 @@ theorem affineFree_orderThree_normalizer_le_centralizer (G : Subgroup (E3 ≃ᵃ
   let nk : N := ⟨k, (Subgroup.zpowers r).le_normalizer hk⟩
   exact congrArg Subtype.val (mul_comm nk na)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

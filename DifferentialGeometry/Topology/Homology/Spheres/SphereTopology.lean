@@ -16,12 +16,12 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Spheres
 
 abbrev unitSphere (n : ℕ) : Set (EuclideanSpace ℝ (Fin (n + 1))) :=
   Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
 
-namespace Sphere
+
 
 def northPole (n : ℕ) : unitSphere n :=
   ⟨EuclideanSpace.single (Fin.last n) 1, by simp⟩
@@ -312,6 +312,6 @@ def sphere0 : unitSphere 0 ≃ₜ Fin 2 := sphere0Equiv.toHomeomorphOfDiscrete
 
 def sphere0ULift : unitSphere 0 ≃ₜ ULift.{u} (Fin 2) := sphere0.trans Homeomorph.ulift.symm
 
-end Sphere
 
-end DifferentialGeometry.Topology.SingularPair
+
+end DifferentialGeometry.Topology.Homology.Spheres

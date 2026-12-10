@@ -69,9 +69,9 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace Elliptic.WithBoundary
+
+
 
 attribute [local instance] IsWellOrder.toHasWellFounded
 
@@ -86,7 +86,7 @@ abbrev DirichletSmoothBasis.halfSpaceModel (n : ℕ) [NeZero n] :
 
 variable [T2Space M] [CompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -408,9 +408,9 @@ theorem norm_smoothToLpDirichlet_smoothDirichletBasisApproximation_le
     exact hbessel
   nlinarith [norm_nonneg (∑ i ∈ s, b.repr f i • b i), norm_nonneg f]
 
-end Dirichlet
-end WithBoundary
-end Laplacian
+
+
+end Elliptic.WithBoundary
 end Analysis
 end DifferentialGeometry
 

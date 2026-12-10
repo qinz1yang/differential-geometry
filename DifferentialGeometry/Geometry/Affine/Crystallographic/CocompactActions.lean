@@ -21,7 +21,7 @@ noncomputable section
 open Set
 open scoped Topology commutatorElement
 
-namespace DifferentialGeometry.CrystallographicActions
+namespace DifferentialGeometry.Geometry.Affine.Crystallographic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {G : Type*} [Group G]
@@ -347,4 +347,4 @@ theorem fg_of_coboundedOrbit (ρ : G →* (E ≃ᵃⁱ[ℝ] E))
     simpa only [inv_one, one_mul] using QuotientGroup.eq.mp he
   exact Group.fg_iff.mpr ⟨S, htop, hproper (2 * R + 1)⟩
 
-end DifferentialGeometry.CrystallographicActions
+end DifferentialGeometry.Geometry.Affine.Crystallographic

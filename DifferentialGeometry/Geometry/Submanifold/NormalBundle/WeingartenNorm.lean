@@ -17,7 +17,7 @@ open scoped ContDiff Manifold Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian Operator Curvature
+open DifferentialGeometry.Geometry.Metric.Coordinates Operator Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

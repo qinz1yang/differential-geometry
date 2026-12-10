@@ -16,10 +16,10 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 section BoundaryCompleteChart
 
@@ -41,7 +41,7 @@ theorem exists_boundary_complete_chart (g : SmoothRiemannianMetric I M) (p : M)
             G.inner y v w = metricFlatModelInChart g p y v w := by
   obtain ⟨O, hpO, hOtarget, k, hk⟩ := exists_boundaryChart_metric_extension g p hp
   obtain ⟨G, V, hVO, hpV, hGV⟩ :=
-    Geometry.Riemannian.exists_model_metric_extension O k ⟨extChartAt I p p, hpO⟩
+    DifferentialGeometry.Geometry.Metric.Construction.exists_model_metric_extension O k ⟨extChartAt I p p, hpO⟩
   obtain ⟨G', S, hcomplete, hS, hpS, hG', hle⟩ :=
     exists_riemannianMetricComplete_eqOn_of_isCompact G
       (isCompact_singleton (x := extChartAt I p p))
@@ -227,4 +227,4 @@ theorem exists_boundary_pole_original_family (g : SmoothRiemannianMetric I M) (p
     exact ⟨hq.1, hq.2, hinterior, boundaryChart_geodesicEquation g p G O hG
       (boundaryPoleFlowFamily G y q.1) q.2 hq.2 hslice hgeo⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

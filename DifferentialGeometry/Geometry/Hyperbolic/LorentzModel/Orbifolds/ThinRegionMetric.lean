@@ -6,19 +6,19 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.OrbifoldThinRegions
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open HyperbolicAction (poMulAction)
-open ProjectiveOrthogonalGroup (PO)
-open OrbifoldStrata (closedSmallSubgroup_le)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds (closedSmallSubgroup_le)
 open Set
 
 variable {n : ℕ} (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   (hΓ : IsDiscrete (SetLike.coe Γ)) (r : ℝ)
 
-local notation "π" => Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ))
+local notation "π" => Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ))
 
 include hΓ in
 private theorem subset_interior_thinRegion_of_isPreconnected
@@ -54,18 +54,18 @@ theorem ball_subset_interior_thinRegion_of_quotient_image_subset
   intro z hz
   by_cases hpz : p = z
   · exact hpz ▸ hp
-  let c := HyperbolicConvexity.geodFromTo p z hpz
+  let c := Geodesic.geodFromTo p z hpz
   let C : Set (HUpper n) := c '' Icc 0 (dist p z)
-  have hc0 : c 0 = p := HyperbolicConvexity.geodFromTo_zero hpz
-  have hc1 : c (dist p z) = z := HyperbolicConvexity.geodFromTo_dist hpz
+  have hc0 : c 0 = p := Geodesic.geodFromTo_zero hpz
+  have hc1 : c (dist p z) = z := Geodesic.geodFromTo_dist hpz
   have hC : IsPreconnected C :=
-    isPreconnected_Icc.image c (HyperbolicConvexity.continuous_geodFromTo hpz).continuousOn
+    isPreconnected_Icc.image c (Geodesic.continuous_geodFromTo hpz).continuousOn
   have hpC : p ∈ C := ⟨0, ⟨le_rfl, dist_nonneg⟩, hc0⟩
   have hzC : z ∈ C := ⟨dist p z, ⟨dist_nonneg, le_rfl⟩, hc1⟩
   have hCB : C ⊆ Metric.ball p R := by
     rintro y ⟨t, ht, rfl⟩
     have he : dist (c t) p = t := by
-      rw [← hc0, HyperbolicConvexity.dist_geodFromTo]
+      rw [← hc0, Geodesic.dist_geodFromTo]
       simpa only [sub_zero] using abs_of_nonneg ht.1
     change dist (c t) p < R
     rw [he]
@@ -84,16 +84,16 @@ theorem ball_subset_interior_thinRegion_of_quotient_image_subset
 include hΓ in
 theorem eq_of_quotient_eq_of_mem_interior_thinRegion
     (S : Set (BoundaryH n)) (b : HUpper n → ℝ)
-    (hinv : ∀ γ : CuspCrossSections.endStabilizer hn Γ S, ∀ z : HUpper n,
+    (hinv : ∀ γ : Cusps.CrossSections.endStabilizer hn Γ S, ∀ z : HUpper n,
       b ((poMulAction hn).smul (γ : PO n 1) z) = b z)
     {p q : HUpper n} (hp : p ∈ interior (thinRegion hn Γ r S))
     (hq : q ∈ interior (thinRegion hn Γ r S)) (heq : π p = π q) : b p = b q := by
   obtain ⟨γ, hγ⟩ := Quotient.exact heq
   have hsmul : (poMulAction hn).smul (γ : PO n 1) q = p := hγ
-  have hmem : (γ : PO n 1) ∈ CuspCrossSections.endStabilizer hn Γ S := by
+  have hmem : (γ : PO n 1) ∈ Cusps.CrossSections.endStabilizer hn Γ S := by
     by_contra hnot
     exact Set.disjoint_left.mp ((precisely_invariant_interior_thinRegion hn Γ hΓ r S γ).2 hnot)
       ⟨q, hq, hsmul⟩ hp
   exact (congrArg b hsmul).symm.trans (hinv ⟨γ, hmem⟩ q)
 
-end DifferentialGeometry.OrbifoldThinRegions
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

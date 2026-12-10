@@ -10,30 +10,32 @@ set_option autoImplicit false
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-theorem TerminalLimitMetric.exists_compact_relative_quad_bound (L : G.TerminalLimitMetric)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.exists_compact_relative_quad_bound (L : G.TerminalLimitMetric)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
-    ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
+    ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       |((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner x v v -
         L.metric.inner x v v| ≤ ε *
         ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner x v v := by
   let : SecondCountableTopology P.Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
+    ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   let : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace G.terminalRegularOpen
   have he : 0 < 1 + ε := by linarith
   obtain ⟨d, hd, hbound⟩ := L.converges K hK 0 (ε / (1 + ε)) (div_pos hε he)
   refine ⟨d, hd, ?_⟩
   intro t ht x hx v
   let gt := (G.flow.metric t).restrictOpen G.terminalRegularOpen
-  have herr := DifferentialGeometry.CheegerGromovCompactness.metricDifference_abs_le
+  have herr := DifferentialGeometry.Geometry.Metric.Convergence.metricDifference_abs_le
     gt L.metric L.metric x v v
   rw [mul_assoc, Real.mul_self_sqrt (DifferentialGeometry.metric_inner_self_nonneg
     L.metric x v)] at herr
@@ -51,9 +53,9 @@ theorem TerminalLimitMetric.exists_compact_relative_quad_bound (L : G.TerminalLi
     nlinarith
   exact hnorm
 
-theorem TerminalLimitMetric.exists_compact_quad_bound (L : G.TerminalLimitMetric)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.exists_compact_quad_bound (L : G.TerminalLimitMetric)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
-    ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
+    ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       L.metric.inner x v v ≤ (1 + ε) *
         ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner x v v := by
   obtain ⟨d, hd, hbound⟩ := L.exists_compact_relative_quad_bound hK hε
@@ -64,4 +66,4 @@ theorem TerminalLimitMetric.exists_compact_quad_bound (L : G.TerminalLimitMetric
 
 end OrientedThreeStage.IncomingSlab
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric

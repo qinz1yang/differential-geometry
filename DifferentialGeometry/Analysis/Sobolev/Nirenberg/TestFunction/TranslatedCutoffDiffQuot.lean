@@ -7,11 +7,9 @@ public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Cutof
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ} [NeZero d]
 
@@ -272,4 +270,4 @@ theorem hasWeakPartialDeriv_translatedCutoffSqDiffQuot_expanded
   rw [h_eq] at h_general
   exact h_general
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

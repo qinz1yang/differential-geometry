@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.Principa
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Expansion
 
 open Set _root_.Geometry
 
@@ -132,7 +132,7 @@ omit [DecidableEq E] in
 theorem engulfingDecomposition_skeletalStage_empty {M : Type*} [MetricSpace M]
     (G H R : SimplicialComplex ℝ E) (f : C(G.space, M)) {U : Set M}
     (hRH : R.faces ⊆ H.faces) (hR : ∀ x : G.space, x.1 ∈ R.space → f x ∈ U)
-    (q : ℕ) : engulfingDecomposition G (skeletalStage H R (q + 1) ∅) f U q := by
+    (q : ℕ) : Engulfing.engulfingDecomposition G (skeletalStage H R (q + 1) ∅) f U q := by
   classical
   let Q := skeletalStage H ⊥ (q + 1) ∅
   refine ⟨R, Q, ?_, ?_, ?_, ?_, hR⟩
@@ -184,7 +184,7 @@ theorem engulfingDecomposition_skeletalStage_insert {M : Type*} [MetricSpace M]
     (G K R : SimplicialComplex ℝ E) (q : ℕ) (F : Finset (Finset E))
     {s : Finset E} (hcard : s.card = q) (g : C(G.space, M)) {U : Set M}
     (hcovered : ∀ x : G.space, x.1 ∈ (skeletalStage K R q F).space → g x ∈ U) :
-    engulfingDecomposition G (skeletalStage K R q (insert s F)) g U q := by
+    Engulfing.engulfingDecomposition G (skeletalStage K R q (insert s F)) g U q := by
   classical
   let A := skeletalStage K R q (insert s F)
   let B := skeletalStage K R q F
@@ -264,7 +264,7 @@ theorem exists_engulfing_of_skeletal_steps {M : Type*} [MetricSpace M]
               (hOpenGood_image U h hOpenGood) hg hcover hb
               (η / 2) (half_pos hη)
           refine ⟨g', h.trans h', hg', fun x hx => (hfix' x hx).trans (hfix x hx),
-            ?_, ?_, isCompact_closure_moved_trans h h' hcompact hcompact'⟩
+            ?_, ?_, Engulfing.isCompact_closure_moved_trans h h' hcompact hcompact'⟩
           · intro x
             calc
               dist (g' x) (f x) ≤ dist (g' x) (g x) + dist (g x) (f x) := dist_triangle _ _ _
@@ -281,4 +281,4 @@ theorem exists_engulfing_of_skeletal_steps {M : Type*} [MetricSpace M]
     skeletalStage_eq H R q F hbound (fun s hs hcard => (hF s).mpr ⟨hs, hcard⟩)
   exact ⟨g, h, hg, hfix, hnear, by simpa only [heq] using hcover, hcompact⟩
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Expansion

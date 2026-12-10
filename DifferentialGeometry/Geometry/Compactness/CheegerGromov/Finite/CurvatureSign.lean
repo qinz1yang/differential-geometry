@@ -15,11 +15,11 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Analysis (coefficientRm04)
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04)
 
 universe u
 
@@ -40,7 +40,7 @@ theorem coefficientRm04_lower_of_isLocalDiffeomorphAt
   have hk0 : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
   have hφc : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) k φ U₀ :=
     fun y hy => (hφ y hy).contMDiffAt.contMDiffWithinAt
-  let ψ := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) ∞ (φ w)
+  let ψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) ∞ (φ w)
   let Ψ := ψ.symm
   let c := pullbackMetricCoefficients h Ψ
   let V : Set E := Ψ.source ∩ Ψ ⁻¹' O
@@ -76,7 +76,7 @@ theorem coefficientRm04_lower_of_isLocalDiffeomorphAt
     intro y hy
     have h1 : IsLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, E) k Φ y :=
       (hφ y hy.1).comp 𝓘(ℝ, E) E
-        ((DifferentialGeometry.PartialDiffeomorph.ofLE ψ
+        ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE ψ
           (by exact_mod_cast le_top)).isLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, E) k hy.2.1)
     have h2 := h1.isInvertible_mfderiv hk0
     rw [mfderiv_eq_fderiv] at h2
@@ -91,7 +91,7 @@ theorem coefficientRm04_lower_of_isLocalDiffeomorphAt
     fun z hz a b =>
       DifferentialGeometry.Geometry.Curvature.coefficientRm04_lower_bound_of_sectionalBoundedBelowAt
         h Ψ hz.1 (hsec _ hz.2) a b
-  exact DifferentialGeometry.Analysis.coefficientRm04_lower_bound_of_pullback hU hV hc hcsymm
+  exact DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_lower_bound_of_pullback hU hV hc hcsymm
     hcco hΦ hΦUV hΦinv hpull κ hκ w hwU v u
 
 end Kernel
@@ -115,7 +115,7 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hconv : ∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
       L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-      MapCPConvergenceOn L (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → X i) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
         (chartCoeff G x))
@@ -127,7 +127,7 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
     ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x),
       0 ≤ G.sectionalCurvature x v w := by
   have hn2 : (2 : ℕ∞ω) ≤ ((K - 1 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 2 ≤ K - 1 by omega)
-  refine (sectionalCurvature_nonneg_iff_chart_numerator_nonneg (g := G) hn2).2 ?_
+  refine (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.sectionalCurvature_nonneg_iff_chart_numerator_nonneg (g := G) hn2).2 ?_
   intro x₀ x' hx' V W
   let e := extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x₀
   let w : EuclideanSpace ℝ (Fin n) := e x'
@@ -150,16 +150,16 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
       (((j (k + k₁)).contMDiffOn.of_le (by exact_mod_cast hK)).comp
         ((contMDiffOn_extChartAt_symm x₀).mono hballt) (hmaps k))
   have hb : ContDiffOn ℝ 2 (chartCoeff G x₀) (ball w r) :=
-    (contDiffOn_chartCoeff G hn2 x₀).mono hballt
+    (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.contDiffOn_chartCoeff G hn2 x₀).mono hballt
   have hwD : ({w} : Set (EuclideanSpace ℝ (Fin n))) ⊆ ball w r :=
     singleton_subset_iff.mpr (mem_ball_self hr)
-  have hconvB : MapCPConvergenceOn {w} 2 B (chartCoeff G x₀) :=
+  have hconvB : Analysis.Calculus.MapConvergence.MapCPConvergenceOn {w} 2 B (chartCoeff G x₀) :=
     ((hconv x₀ {w} isCompact_singleton (singleton_subset_iff.mpr hwt)).mono_order
       (show 2 ≤ K - 1 by omega)).comp_tendsto_atTop (tendsto_add_atTop_nat k₁)
   have hpos : ∀ y ∈ ({w} : Set (EuclideanSpace ℝ (Fin n))), ∀ v : EuclideanSpace ℝ (Fin n),
       v ≠ 0 → 0 < chartCoeff G x₀ y v v := by
     intro y hy v hv
-    exact (mem_singleton_iff.mp hy).symm ▸ chartCoeff_pos G x₀ hwt hv
+    exact (mem_singleton_iff.mp hy).symm ▸ DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_pos G x₀ hwt hv
   have hlow₀ : ∀ᶠ i in atTop, ∀ a b : EuclideanSpace ℝ (Fin n),
       -ε i * (pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ e.symm) w a a *
           pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ e.symm) w b b -
@@ -182,8 +182,8 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
     have hφ : ∀ y ∈ e.target ∩ e.symm ⁻¹' (j i).source,
         IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) K
           ((j i : N → X i) ∘ e.symm) y := fun y hy =>
-      ((DifferentialGeometry.PartialDiffeomorph.ofLE
-          (DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ x₀)
+      ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ x₀)
           (by exact_mod_cast le_top)).symm.isLocalDiffeomorphAt
         𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) K hy.1).comp
         𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (X i)
@@ -213,7 +213,7 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
         coefficientRm04 (B k) y a b b a := by
     exact ((tendsto_add_atTop_nat k₁).eventually hlow₀).mono
       (fun k hk y hy a b => (mem_singleton_iff.mp hy).symm ▸ hk a b)
-  exact DifferentialGeometry.Analysis.nonneg_coefficientRm04_of_eventual_sectional_lower_bound
+  exact DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.nonneg_coefficientRm04_of_eventual_sectional_lower_bound
     isOpen_ball hwD hB hb hconvB hpos (hε.comp (tendsto_add_atTop_nat k₁)) hlow w
     (mem_singleton w) V W
 
@@ -236,7 +236,7 @@ theorem sectionalCurvature_nonneg_of_finite_comparison_of_nonneg
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hconv : ∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
       L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-      MapCPConvergenceOn L (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → X i) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
         (chartCoeff G x))
@@ -251,4 +251,4 @@ theorem sectionalCurvature_nonneg_of_finite_comparison_of_nonneg
       rw [neg_zero]
       exact hsec i y)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

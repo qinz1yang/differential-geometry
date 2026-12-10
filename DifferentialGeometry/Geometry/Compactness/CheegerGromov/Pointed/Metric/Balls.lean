@@ -15,7 +15,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric
 
 open Filter
 open scoped _root_.Manifold ContDiff
@@ -61,8 +61,8 @@ theorem exists_strictMono_edist_map_le
     [CompleteSpace E]
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {Pl : PointedRiemannianManifold.{u, uE, uH} (I := I)} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (I := I) X Pl f)
-    (M : MetricConvergenceData (I := I) F)
+    (F : Convergence.PointedRiemannianConvergenceMaps (I := I) X Pl f)
+    (M : Convergence.MetricConvergenceData (I := I) F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     {rho : ℝ} (hradial : ∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho)
     (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
@@ -88,14 +88,14 @@ theorem exists_strictMono_edist_map_le
     have hRrho : R < rho := by rw [hR]; linarith only [hdlt]
     have hdR : d < R := by rw [hR]; linarith only [hdlt]
     have hK := hcompact R hRpos.le hRrho
-    have hconv : metricSourceConvergesOn (I := I) F
+    have hconv : Convergence.metricSourceConvergesOn (I := I) F
         (CanonicalMetricCompactness.canonicalSourceData F)
         (riemannianClosedBallOf Pl.metric Pl.basepoint R) 0 := by
       have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
       rw [← heq]
       exact M.converges _ hK 0
     obtain ⟨N, hN⟩ := eventually_atTop.mp
-      (pointed_metric_eventually_quadratic_bounds (I := I) hK hconv (three_pos : (0 : ℝ) < 3))
+      (Convergence.pointed_metric_eventually_quadratic_bounds (I := I) hK hconv (three_pos : (0 : ℝ) < 3))
     refine ⟨N, fun k hk => ?_⟩
     obtain ⟨hsrc, hb⟩ := hN k hk
     have hy : riemannianEDistOf Pl.metric Pl.basepoint (w m) < ENNReal.ofReal R := by
@@ -115,9 +115,9 @@ theorem exists_strictMono_edist_map_le
     rw [← ENNReal.ofReal_toReal hfin, ← ENNReal.ofReal_mul (by norm_num)]
     exact ENNReal.ofReal_le_ofReal (by nlinarith)
   choose N hN using hN
-  obtain ⟨φ, hφ, hφN⟩ := exists_strictMono_ge N
+  obtain ⟨φ, hφ, hφN⟩ := Analysis.Calculus.Compactness.exists_strictMono_ge N
   exact ⟨φ, hφ, fun m k hk => hN m k ((hφN m).trans hk)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric
 
 end

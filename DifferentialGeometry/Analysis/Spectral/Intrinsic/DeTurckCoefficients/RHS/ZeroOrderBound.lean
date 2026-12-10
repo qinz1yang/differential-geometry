@@ -5,28 +5,25 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrec
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
-    DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-    DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
+    DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+    DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Sobolev
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -46,29 +43,29 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound
     ∃ B : ℝ → ℝ,
       (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T') δ₀)
         (R : ℝ), 0 ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ ≤ R →
         ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
           (∑ i ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
               (ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg
                 T T' hδ hδ' s)‖ ^ 2) ≤ (B R) ^ 2 := by
   classical
-  obtain ⟨Cpath, hCpath, hpath⟩ := convex_h3_jet (I := I) (M := M) g₀
+  obtain ⟨Cpath, hCpath, hpath⟩ := Parabolic.RicciLinearization.convex_h3_jet (I := I) (M := M) g₀
   obtain ⟨Bdlb, _hBdlb, hdlb⟩ :=
-    exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covariantJetNormSq_one_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_lt
+    Parabolic.RicciLinearization.exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covariantJetNormSq_one_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_lt
   obtain ⟨Bins, _hBins, hins⟩ :=
     insert_h1 (I := I) (M := M) hDim g₀ g_bg hδ₀_lt
-  obtain ⟨Bvb, _hBvb, hvb⟩ := lieCorrectionZeroVectorBundle_h1_bound (I := I) (M := M) hDim g₀ hδ₀_lt
-  obtain ⟨Bam, _hBam, ham⟩ := lieCorrectionZeroMixedConnection_h1_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_lt
-  obtain ⟨Briem, _hBriem, hriem⟩ := lieCorrectionZeroRiemann_h1_bound (I := I) (M := M) hDim g₀ hδ₀_lt
+  obtain ⟨Bvb, _hBvb, hvb⟩ := Parabolic.RicciLinearization.lieCorrectionZeroVectorBundle_h1_bound (I := I) (M := M) hDim g₀ hδ₀_lt
+  obtain ⟨Bam, _hBam, ham⟩ := Parabolic.RicciLinearization.lieCorrectionZeroMixedConnection_h1_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_lt
+  obtain ⟨Briem, _hBriem, hriem⟩ := Parabolic.RicciLinearization.lieCorrectionZeroRiemann_h1_bound (I := I) (M := M) hDim g₀ hδ₀_lt
   obtain ⟨Caux, BRic, BDla, _hCaux, _hBRic, _hBDla, haux⟩ :=
-    exists_rhs_zero_coefficient_sobolev_one_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_nonneg hδ₀_lt
+    Parabolic.RicciLinearization.exists_rhs_zero_coefficient_sobolev_one_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_nonneg hδ₀_lt
   let L : ℝ → ℝ := fun R => Real.sqrt (5 *
     ((Bdlb (Cpath * R)) ^ 2 + (Bins (Cpath * R)) ^ 2 +
       (Bvb (Cpath * R) (Cpath * R)) ^ 2 +
@@ -81,14 +78,14 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound
   let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
   have hA : 0 ≤ Cpath * R := mul_nonneg hCpath hR
   have hP3 : (∑ j ∈ Finset.range 4,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ (Cpath * R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ (Cpath * R) ^ 2 := by
     simpa only [P] using hpath T T' R hR hT hT' s hs
   have hP2 : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ (Cpath * R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ (Cpath * R) ^ 2 := by
     exact (Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.range_subset_range.mpr (by omega))
       (fun j _ _ => sq_nonneg _)).trans hP3
-  have hPbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+  have hPbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) δ₀ := by
     have h := convexPerturbation_gFibreOpBound
       (I := I) (M := M) g₀ T T' hδ hδ' hs.1 hs.2
@@ -113,11 +110,11 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound
   have hRm := hriem g₁ P htie le_rfl hδ₀_nonneg hPbound
     (Cpath * R) hA hP3
   have htail : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg +
           lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2) ≤
       (L R) ^ 2 := by
-    simpa only [L] using deTurckLieLowerOrderTail_h1_bound_of_component_bounds (I := I) (M := M) g₀ g₁ g_bg
+    simpa only [L] using Parabolic.RicciLinearization.deTurckLieLowerOrderTail_h1_bound_of_component_bounds (I := I) (M := M) g₀ g₁ g_bg
       (Bdlb (Cpath * R)) (Bins (Cpath * R))
       (Bvb (Cpath * R) (Cpath * R)) (Bam (Cpath * R) (Cpath * R))
       (Briem (Cpath * R)) hD hI hV hAm hRm
@@ -132,15 +129,15 @@ theorem ricciDeTurckRemainderZeroOrderPathIntegral_h1_bound
     ∃ B : ℝ → ℝ,
       (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T') δ₀)
         (R : ℝ), 0 ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ ≤ R →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g₀ g_bg T T'
               hδ₀_lt hδ hδ₀_lt hδ')‖ ^ 2) ≤ (B R) ^ 2 := by
   obtain ⟨B, hB, hcoeff⟩ :=
@@ -150,13 +147,13 @@ theorem ricciDeTurckRemainderZeroOrderPathIntegral_h1_bound
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ₀) (δ' := δ₀) := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ₀_lt hδ₀_lt
-  have hpath := path_jetL2_le (I := I) (M := M) g₀ 2 2 1
+  have hpath := Tensor.CovGrad.Parametric.path_jetL2_le (I := I) (M := M) g₀ 2 2 1
     (fun s => ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)
     (metricPerturbationPathDomain (δ := δ₀) (δ' := δ₀)) metricPerturbationPathDomain_isOpen hSI
     (ricciDeTurckRemainderZeroOrderCoefficient_path_joint (I := I) (M := M) g₀ g_bg T T' hδ hδ')
     (hcoeff T T' hδ hδ' R hR hT hT')
   simpa only [ricciDeTurckRemainderZeroOrderPathIntegral] using hpath
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS
 
 end

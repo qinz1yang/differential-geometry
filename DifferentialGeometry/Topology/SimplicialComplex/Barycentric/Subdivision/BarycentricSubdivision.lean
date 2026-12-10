@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordi
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision
 
 
 open Set
@@ -25,15 +25,15 @@ theorem mem_chainCentroids {v : ι → E} {C : Finset (Finset ι)} {x : E} :
   exact Finset.mem_image
 
 omit [DecidableEq ι] in
-theorem isFaceChain.centroids_injective {v : ι → E} (hv : AffineIndependent ℝ v)
-    {C : Finset (Finset ι)} (hC : isFaceChain C) :
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.centroids_injective {v : ι → E} (hv : AffineIndependent ℝ v)
+    {C : Finset (Finset ι)} (hC : Coordinates.isFaceChain C) :
     Set.InjOn (fun s : Finset ι => s.centroid ℝ v) (C : Set (Finset ι)) := by
   classical
-  exact fun _ hs _ ht h => centroid_injective_of_affineIndependent hv (hC.1 _ hs) (hC.1 _ ht) h
+  exact fun _ hs _ ht h => Coordinates.centroid_injective_of_affineIndependent hv (hC.1 _ hs) (hC.1 _ ht) h
 
 omit [DecidableEq ι] in
-theorem isFaceChain.mem_convexHull_chainCentroids_iff {v : ι → E}
-    (hv : AffineIndependent ℝ v) {C : Finset (Finset ι)} (hC : isFaceChain C) {x : E} :
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.mem_convexHull_chainCentroids_iff {v : ι → E}
+    (hv : AffineIndependent ℝ v) {C : Finset (Finset ι)} (hC : Coordinates.isFaceChain C) {x : E} :
     x ∈ convexHull ℝ (chainCentroids v C : Set E) ↔
       ∃ a : Finset ι → ℝ, (∀ s ∈ C, 0 ≤ a s) ∧ ∑ s ∈ C, a s = 1 ∧
         ∑ s ∈ C, a s • s.centroid ℝ v = x := by
@@ -53,8 +53,8 @@ theorem isFaceChain.mem_convexHull_chainCentroids_iff {v : ι → E}
     simpa only [Finset.centerMass_eq_of_sum_1 _ _ hsum] using h
 
 omit [DecidableEq ι] in
-theorem isFaceChain.affineIndependent_chainCentroids {v : ι → E}
-    (hv : AffineIndependent ℝ v) {C : Finset (Finset ι)} (hC : isFaceChain C) :
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.affineIndependent_chainCentroids {v : ι → E}
+    (hv : AffineIndependent ℝ v) {C : Finset (Finset ι)} (hC : Coordinates.isFaceChain C) :
     AffineIndependent ℝ ((↑) : chainCentroids v C → E) := by
   classical
   have h := (hC.affineIndependent_centroids hv).range
@@ -76,7 +76,7 @@ theorem chainCentroids_mono (v : ι → E) {C D : Finset (Finset ι)} (hCD : C �
   exact Finset.image_subset_image hCD
 
 theorem chainCentroids_inter [DecidableEq E] {v : ι → E} (hv : AffineIndependent ℝ v)
-    {C D : Finset (Finset ι)} (hC : isFaceChain C) (hD : isFaceChain D) :
+    {C D : Finset (Finset ι)} (hC : Coordinates.isFaceChain C) (hD : Coordinates.isFaceChain D) :
     chainCentroids v (C ∩ D) = chainCentroids v C ∩ chainCentroids v D := by
   classical
   ext x
@@ -85,17 +85,17 @@ theorem chainCentroids_inter [DecidableEq E] {v : ι → E} (hv : AffineIndepend
   · rintro ⟨s, hs, rfl⟩
     exact ⟨⟨s, hs.1, rfl⟩, ⟨s, hs.2, rfl⟩⟩
   · rintro ⟨⟨s, hs, hsx⟩, ⟨t, ht, htx⟩⟩
-    have hst := centroid_injective_of_affineIndependent hv (hC.1 s hs) (hD.1 t ht)
+    have hst := Coordinates.centroid_injective_of_affineIndependent hv (hC.1 s hs) (hD.1 t ht)
       (hsx.trans htx.symm)
     exact ⟨s, ⟨hs, hst ▸ ht⟩, hsx⟩
 
 omit [DecidableEq ι] in
-theorem isFaceChain.exists_subchain {v : ι → E} {C : Finset (Finset ι)}
-    (hC : isFaceChain C) {b : Finset E} (hb : b ⊆ chainCentroids v C) (hbne : b.Nonempty) :
-    ∃ D : Finset (Finset ι), D.Nonempty ∧ isFaceChain D ∧ chainCentroids v D = b := by
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.exists_subchain {v : ι → E} {C : Finset (Finset ι)}
+    (hC : Coordinates.isFaceChain C) {b : Finset E} (hb : b ⊆ chainCentroids v C) (hbne : b.Nonempty) :
+    ∃ D : Finset (Finset ι), D.Nonempty ∧ Coordinates.isFaceChain D ∧ chainCentroids v D = b := by
   classical
   let D := C.filter (fun s => s.centroid ℝ v ∈ b)
-  have hD : isFaceChain D := hC.mono (Finset.filter_subset _ C)
+  have hD : Coordinates.isFaceChain D := hC.mono (Finset.filter_subset _ C)
   have himage : chainCentroids v D = b := by
     ext x
     constructor
@@ -112,9 +112,9 @@ theorem isFaceChain.exists_subchain {v : ι → E} {C : Finset (Finset ι)}
     exact ⟨s, hs⟩
   exact ⟨D, hDne, hD, himage⟩
 
-theorem isFaceChain.convexHull_chainCentroids_inter {v : ι → E}
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.convexHull_chainCentroids_inter {v : ι → E}
     (hv : AffineIndependent ℝ v) {C D : Finset (Finset ι)}
-    (hC : isFaceChain C) (hD : isFaceChain D) :
+    (hC : Coordinates.isFaceChain C) (hD : Coordinates.isFaceChain D) :
     convexHull ℝ (chainCentroids v C : Set E) ∩ convexHull ℝ (chainCentroids v D : Set E) =
       convexHull ℝ (chainCentroids v (C ∩ D) : Set E) := by
   classical
@@ -122,7 +122,7 @@ theorem isFaceChain.convexHull_chainCentroids_inter {v : ι → E}
   · intro x hx
     obtain ⟨a, ha, hasum, hax⟩ := (hC.mem_convexHull_chainCentroids_iff hv).mp hx.1
     obtain ⟨b, hb, hbsum, hbx⟩ := (hD.mem_convexHull_chainCentroids_iff hv).mp hx.2
-    have hcoord := faceWeightCoord_eq_of_sum_eq hv C D a b hC.1 hD.1
+    have hcoord := Coordinates.faceWeightCoord_eq_of_sum_eq hv C D a b hC.1 hD.1
       (hasum.trans hbsum.symm) (hax.trans hbx.symm)
     have hzero (s : Finset ι) (hs : s ∈ C) (hsD : s ∉ D) : a s = 0 := by
       apply le_antisymm _ (ha s hs)
@@ -145,7 +145,7 @@ theorem isFaceChain.convexHull_chainCentroids_inter {v : ι → E}
 
 noncomputable def barycentricComplex (v : ι → E) (hv : AffineIndependent ℝ v) :
     Geometry.SimplicialComplex ℝ E where
-  faces := {s | ∃ C : Finset (Finset ι), C.Nonempty ∧ isFaceChain C ∧ chainCentroids v C = s}
+  faces := {s | ∃ C : Finset (Finset ι), C.Nonempty ∧ Coordinates.isFaceChain C ∧ chainCentroids v C = s}
   isRelLowerSet_faces := by
     rintro s ⟨C, hCne, hC, rfl⟩
     refine ⟨?_, ?_⟩
@@ -203,4 +203,4 @@ theorem barycentricSimplex_space_subset (V : Finset E)
   rw [← hr]
   exact barycentricComplex_space_subset _ _
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision

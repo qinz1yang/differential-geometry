@@ -16,9 +16,9 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison Set Filter Topology
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -34,12 +34,12 @@ open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Pere
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison Set Filter Topology
 open DifferentialGeometry.RicciFlow
 open scoped _root_.Manifold ContDiff ENNReal NNReal
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem pinch_on_trace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
@@ -47,7 +47,7 @@ theorem pinch_on_trace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       ∀ (s : RegularSlice F.observation) (U : TopologicalSpace.Opens s.stage.Carrier)
         (a : Icc (0 : ℝ) s.history.horizon)
         (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-    (S : SolutionFamily (I := ThreeModel) (M := U)),
+    (S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
         (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
           S.metric v =
             localPullMetric (s.history.stageMetric (s.history.activeStage v) v)
@@ -72,7 +72,7 @@ theorem C1_core (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
       ∀ (U : TopologicalSpace.Opens s.stage.Carrier) (_hxU : x ∈ U)
         (a : Icc (0 : ℝ) s.history.horizon)
         (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-        (S : SolutionFamily (I := ThreeModel) (M := U)),
+        (S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
         (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ →
         (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
           S.metric v =
@@ -108,9 +108,9 @@ end CurvaturePinching
 
 section NeckScalar
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M]
-  [T2Space M] {D : RealTimeInterval}
-  {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
+  {S : SolutionBasic.SolutionFamily (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
 theorem strongNeck_scalar_sub_le (nk : StrongNeck S D eps x t) {r : ℝ}
     (hr : r ∈ Icc (-1 : ℝ) 0) (z : Cylinder) (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
@@ -123,19 +123,19 @@ theorem strongNeck_scalar_sub_le (nk : StrongNeck S D eps x t) {r : ℝ}
   let O : TopologicalSpace.Opens Cylinder :=
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Geometry.Neck.CylinderModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen Geometry.Neck.CylinderModel O.isOpen)
   let _ : T2Space O := inferInstance
   let _ : IsManifold Geometry.Neck.CylinderModel ∞ O := inferInstance
   let _ : IsManifold Geometry.Neck.CylinderModel 1 O := IsManifold.of_le (n := ∞) (by decide)
   let _ : BoundarylessManifold Geometry.Neck.CylinderModel O := inferInstance
   let f : O → M := fun z => nk.map z.val
-  have hf : IsLocalDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel ∞ f := by
+  have hf : IsLocalDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel ∞ f := by
     intro z
-    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp Manifold.ThreeSpaceModel M
-      (nk.map.isLocalDiffeomorphAt Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel ∞ (nk.domain z.property))
+    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp ThreeManifold.CapCore.ThreeSpaceModel M
+      (nk.map.isLocalDiffeomorphAt Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel ∞ (nk.domain z.property))
   have hfd (z : O) (v : TangentSpace Geometry.Neck.CylinderModel z) :
-      mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel f z v = mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel nk.map z.val v := by
-    change mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
+      mfderiv Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel f z v = mfderiv Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel nk.map z.val v := by
+    change mfderiv Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
     have hd := (nk.map.contMDiffOn_toFun.contMDiffAt
       (nk.map.open_source.mem_nhds (nk.domain z.property))).mdifferentiableAt
         (by decide : (∞ : WithTop ℕ∞) ≠ 0)
@@ -146,7 +146,7 @@ theorem strongNeck_scalar_sub_le (nk : StrongNeck S D eps x t) {r : ℝ}
     localPullMetric (rescaledMetric S t Q hQ r) f hf
   have hG (z : O) (v w : TangentSpace Geometry.Neck.CylinderModel z) :
       G.inner z v w = (rescaledMetric S t Q hQ r).inner (nk.map z.val)
-        (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel nk.map z.val v) (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel nk.map z.val w) := by
+        (mfderiv Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel nk.map z.val v) (mfderiv Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel nk.map z.val w) := by
     dsimp only [G]
     rw [localPullMetric_inner, hfd, hfd]
   let gRef : SmoothRiemannianMetric Geometry.Neck.CylinderModel O := (nk.cylinder.metric r).restrictOpen O
@@ -209,7 +209,7 @@ theorem strongNeck_scalar_sub_le (nk : StrongNeck S D eps x t) {r : ℝ}
     rfl
   have hRscalar : metricScalarAt gRef y = (1 - r)⁻¹ := by
     dsimp only [gRef]
-    rw [metricScalarAt_restrictOpen, hcyl]
+    rw [RicciRestriction.metricScalarAt_restrictOpen, hcyl]
     exact Geometry.Neck.cylinderReferenceMetric_scalar r hr.2 _
   rw [hGscalar, hRscalar] at htrace
   change |Q⁻¹ * S.scalar (t + r / Q) (nk.map z) - (1 - r)⁻¹| ≤ 2400 * eps
@@ -239,7 +239,7 @@ theorem strongNeck_scalar_le (nk : StrongNeck S D eps x t) {z : Cylinder}
 
 end NeckScalar
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
@@ -249,7 +249,7 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       ∀ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
         (a : Icc (0 : ℝ) s.history.horizon)
         (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-        (S : SolutionFamily (I := ThreeModel) (M := U)),
+        (S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
         (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ →
         (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
           S.metric v =
@@ -257,16 +257,16 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
               (E.atStage (s.history.activeStage v) (s.history.activeStage_mono hav)
                 (Fin.le_last _))
               (E.atStage_isLocalDiffeomorph _ _ _)) →
-        IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
             (sub_le_self _ (inv_nonneg.mpr
               (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) →
         S.metric s.time = s.metric.restrictOpen U →
-        StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+        StrongNeck S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
             (sub_le_self _ (inv_nonneg.mpr
               (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time →
         ∃ (U' : TopologicalSpace.Opens s.stage.Carrier) (_ : x ∈ U')
-          (S' : SolutionFamily (I := ThreeModel) (M := U')),
-          IsSolutionOn S' (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+          (S' : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U')),
+          IsSolutionOn S' (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
               (sub_le_self _ (inv_nonneg.mpr
                 (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S'.metric s.time = s.metric.restrictOpen U' ∧
           ∀ v ∈ Icc (s.time - (metricScalarAt s.metric x)⁻¹) s.time, ∀ q : U',
@@ -279,7 +279,7 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
     lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR
   have hQ : S.scalar s.time ⟨x, hxU⟩ = metricScalarAt s.metric x := by
     change metricScalarAt (S.metric s.time) ⟨x, hxU⟩ = _
-    rw [hterm, metricScalarAt_restrictOpen]
+    rw [hterm, RicciRestriction.metricScalarAt_restrictOpen]
   let O : Set Cylinder := univ ×ˢ Ioo (-Hp.epsilon⁻¹) Hp.epsilon⁻¹
   have hOo : IsOpen O := isOpen_univ.prod isOpen_Ioo
   let V : Set U := nk.map '' O
@@ -293,19 +293,19 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
   have hxU' : x ∈ U' :=
     ⟨⟨x, hxU⟩, ⟨(nk.center, 0), ⟨mem_univ _, neg_lt_zero.mpr hε, hε⟩, nk.center_eq⟩, rfl⟩
   let ι : U' → U := TopologicalSpace.Opens.inclusion hU'U
-  have hι : IsLocalDiffeomorph ThreeModel ThreeModel ∞ ι := fun y =>
+  have hι : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ι := fun y =>
     isLocalDiffeomorphAt_subtypeCodRestrict (fun z : U' => hU'U z.property)
       (isLocalDiffeomorph_subtype_val U' y)
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   refine ⟨U', hxU', S.localPullback ι hι, hS.localPullback ι hι, ?_, ?_⟩
-  · rw [SolutionFamily.localPullback_metric, hterm,
-      ← localPullMetric_subtype_val (I := ThreeModel) s.metric U,
+  · rw [SolutionBasic.SolutionFamily.localPullback_metric, hterm,
+      ← localPullMetric_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) s.metric U,
       localPullMetric_comp]
-    exact localPullMetric_subtype_val (I := ThreeModel) s.metric U'
+    exact localPullMetric_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) s.metric U'
   · intro v hv q
-    rw [SolutionFamily.localPullback_metric]
-    apply sectionalBoundedBelowAt_localPull
+    rw [SolutionBasic.SolutionFamily.localPullback_metric]
+    apply Naturality.Pullback.sectionalBoundedBelowAt_localPull
     obtain ⟨w, ⟨z, hz, rfl⟩, hwq⟩ := q.2
     have hιq : ι q = nk.map z := Subtype.ext hwq.symm
     rw [hιq]
@@ -334,15 +334,15 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
     (hStrong2 : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧
-        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (a : Icc (0 : ℝ) s.history.horizon)
             (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-            (S : SolutionFamily (I := ThreeModel) (M := U)),
+            (S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
             (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ ∧
-            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr
                   (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧
             (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
@@ -352,7 +352,7 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
                     (Fin.le_last _))
                   (E.atStage_isLocalDiffeomorph _ _ _)) ∧
             S.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            Nonempty (StrongNeck S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr
                   (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
     (hCapEx : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
@@ -367,11 +367,11 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
           (r / Real.sqrt (metricScalarAt (s n).metric (y n))),
           metricScalarAt (s n).metric w ≤ C * metricScalarAt (s n).metric (y n)) →
       1 / 4 ≤ ρ →
-      ∀ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace ThreeSpace LM)
-          (_ : IsManifold ThreeModel ∞ LM) (_ : T2Space LM)
-          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f →
+      ∀ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM)
+          (_ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ LM) (_ : T2Space LM)
+          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f →
       ∀ φ : ∀ k, LM → (s (f k)).stage.Carrier,
-          ((∀ k, ContMDiff ThreeModel ThreeModel ∞ (φ k)) ∧ (∀ k, φ k x₀ = y (f k)) ∧
+          ((∀ k, ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k)) ∧ (∀ k, φ k x₀ = y (f k)) ∧
           (∀ x : LM, riemannianEDistOf gL x₀ x < ENNReal.ofReal (ρ)) ∧
           (∀ r : ℝ, r < ρ → IsCompact (riemannianClosedBallOf gL x₀ r)) ∧
           (∀ K : Set LM, IsCompact K → ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ x ∈ K,
@@ -387,9 +387,9 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
             riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
           Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] ρ) atTop) →
       ∀ᶠ t in 𝓝[<] ρ, ∀ᶠ k in atTop,
-        ∀ W : Geometry.Neck.SpatialCanonicalWitness (s (f k)).metric Hp.epsilon Hp.C1 Hp.C2 (φ k (γ t)),
+        ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (s (f k)).metric Hp.epsilon Hp.C1 Hp.C2 (φ k (γ t)),
           W.capTubeHasNeckChart Hp.epsilon →
-            ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk) :
+            ∃ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk) :
     ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -402,11 +402,11 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
           (r / Real.sqrt (metricScalarAt (s n).metric (y n))),
           metricScalarAt (s n).metric w ≤ C * metricScalarAt (s n).metric (y n)) →
       1 / 4 ≤ ρ →
-      ∀ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace ThreeSpace LM)
-          (_ : IsManifold ThreeModel ∞ LM) (_ : T2Space LM)
-          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f →
+      ∀ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM)
+          (_ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ LM) (_ : T2Space LM)
+          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f →
       ∀ φ : ∀ k, LM → (s (f k)).stage.Carrier,
-          ((∀ k, ContMDiff ThreeModel ThreeModel ∞ (φ k)) ∧ (∀ k, φ k x₀ = y (f k)) ∧
+          ((∀ k, ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k)) ∧ (∀ k, φ k x₀ = y (f k)) ∧
           (∀ x : LM, riemannianEDistOf gL x₀ x < ENNReal.ofReal (ρ)) ∧
           (∀ r : ℝ, r < ρ → IsCompact (riemannianClosedBallOf gL x₀ r)) ∧
           (∀ K : Set LM, IsCompact K → ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ x ∈ K,
@@ -421,8 +421,8 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
           (∀ t₁ ∈ Ico (0 : ℝ) ρ, ∀ t₂ ∈ Ico (0 : ℝ) ρ,
             riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
           Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] ρ) atTop) →
-      ∀ (CM : Type u) (_ : TopologicalSpace CM) (_ : ChartedSpace ThreeSpace CM)
-          (_ : IsManifold ThreeModel ∞ CM) (gC : SmoothRiemannianMetric ThreeModel CM) (c₀ : CM) (ψ : ℕ → CM → LM),
+      ∀ (CM : Type u) (_ : TopologicalSpace CM) (_ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace CM)
+          (_ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ CM) (gC : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel CM) (c₀ : CM) (ψ : ℕ → CM → LM),
         (∀ x : CM, SectionalBoundedBelowAt gC x 0) → 0 < metricScalarAt gC c₀ →
         (∀ j, ψ j c₀ = γ (ρ - (2 : ℝ)⁻¹ ^ j)) →
       (∃ (f₂ : ℕ → ℕ), StrictMono f₂ ∧ ∃ (p : ∀ k, (s (f (f₂ k))).stage.Carrier) (η : ℕ → ℝ),
@@ -431,8 +431,8 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
           metricScalarAt (s (f (f₂ k))).metric (y (f (f₂ k)))) atTop (𝓝 Rinf)) ∧
         ∀ k, ∃ hRp : 0 < metricScalarAt (s (f (f₂ k))).metric (p k),
           ∃ (U : TopologicalSpace.Opens (s (f (f₂ k))).stage.Carrier) (_ : p k ∈ U)
-            (S : SolutionFamily (I := ThreeModel) (M := U)),
-            IsSolutionOn S (RealTimeInterval.closed ((s (f (f₂ k))).time -
+            (S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
+            IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed ((s (f (f₂ k))).time -
                 (metricScalarAt (s (f (f₂ k))).metric (p k))⁻¹) (s (f (f₂ k))).time
                 (sub_le_self _ (inv_nonneg.mpr hRp.le))) ∧ S.metric (s (f (f₂ k))).time = (s (f (f₂ k))).metric.restrictOpen U ∧
             ∀ v ∈ Icc ((s (f (f₂ k))).time - (metricScalarAt (s (f (f₂ k))).metric (p k))⁻¹)

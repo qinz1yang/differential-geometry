@@ -351,7 +351,7 @@ theorem isInteriorPoint_sigmaMk_iff {i : ι} (x : X i) :
 theorem exists_sigmaMkPD [∀ i, Nonempty (X i)] (i : ι) :
     ∃ Φ : PartialDiffeomorph I I (X i) (Σ j, X j) ∞, Φ.toPartialEquiv.source = univ ∧
       Φ.toPartialEquiv.target = range (Sigma.mk i) ∧ Φ.toFun = Sigma.mk i := by
-  obtain ⟨Φ, h1, h2, h3⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨Φ, h1, h2, h3⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     ((DifferentialGeometry.Topology.isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i).isLocalDiffeomorphOn univ)
     isOpen_univ univ_nonempty sigma_mk_injective.injOn
   exact ⟨Φ, h1, by rw [h2, image_univ], h3⟩

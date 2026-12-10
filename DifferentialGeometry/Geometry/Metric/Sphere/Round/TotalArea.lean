@@ -11,8 +11,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Metric Set Module MeasureTheory
-open DifferentialGeometry.Integral.Measure (paramDensity paramGramMatrix paramGramMatrix_apply
-  modelHaar riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric (paramDensity paramGramMatrix paramGramMatrix_apply)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart (modelHaar)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal Topology Matrix
 open scoped EuclideanSpace
 
@@ -102,7 +103,7 @@ private theorem paramDensity_equatorialDirection_eq_zero (base : sphere (0 : E3)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ (base : E3))ᗮ) {y : E2} (hy : y ≠ 0) :
     paramDensity (I := 𝓡 2) (roundMetric (E := E3) (n := 2))
       (equatorialDirection base R) y = 0 := by
-  let B := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2
+  let B := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2
   let t : Fin (Module.finrank ℝ E2) → ℝ := B.repr y
   let A : Fin (Module.finrank ℝ E2) → E3 := fun i =>
     dIncl (n := 2) (equatorialDirection base R y)
@@ -220,7 +221,7 @@ theorem riemannianVolumeMeasure_roundMetric_equator_eq_zero (base : sphere (0 : 
         ENNReal.ofReal (paramDensity (I := 𝓡 2) (roundMetric (E := E3) (n := 2))
           (equatorialDirection base R) y) ∂modelHaar (E := E2) :=
     le_trans (measure_mono hsub)
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_image_le (I := 𝓡 2)
+      (DifferentialGeometry.Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_le (I := 𝓡 2)
         (M := sphere (0 : E3) 1) (roundMetric (E := E3) (n := 2))
         (f := equatorialDirection base R) (U := {0}ᶜ) (K := sphere (0 : E2) 1)
         isOpen_compl_singleton isClosed_sphere.measurableSet hKU hf hmeas)

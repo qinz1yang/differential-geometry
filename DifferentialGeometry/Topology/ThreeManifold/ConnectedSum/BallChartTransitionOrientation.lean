@@ -26,8 +26,8 @@ theorem det_fderiv_chartTransition_pos (c c' : OrientedBallChart M)
   have hy0 : c'.chart.symm (c.chart (0 : (EuclideanSpace ℝ (Fin 3)))) ∈ c'.chart.source := c'.chart.map_target hover
   have hchart0 : c'.chart (c'.chart.symm (c.chart (0 : (EuclideanSpace ℝ (Fin 3))))) = c.chart (0 : (EuclideanSpace ℝ (Fin 3))) :=
     c'.chart.right_inv' hover
-  let e : (EuclideanSpace ℝ (Fin 3)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) := SeamOrientation.chartTangentEquiv c h0
-  let e' : (EuclideanSpace ℝ (Fin 3)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) := SeamOrientation.chartTangentEquiv c' hy0
+  let e : (EuclideanSpace ℝ (Fin 3)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) := ThreeManifold.ConnectedSum.chartTangentEquiv c h0
+  let e' : (EuclideanSpace ℝ (Fin 3)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) := ThreeManifold.ConnectedSum.chartTangentEquiv c' hy0
   let A : (EuclideanSpace ℝ (Fin 3)) →L[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
     mfderiv (𝓡 3) (𝓡 3) (fun z : (EuclideanSpace ℝ (Fin 3)) => c'.chart z) (c'.chart.symm (c.chart (0 : (EuclideanSpace ℝ (Fin 3)))))
   let B : (EuclideanSpace ℝ (Fin 3)) →L[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
@@ -105,12 +105,12 @@ theorem det_fderiv_chartTransition_pos (c c' : OrientedBallChart M)
   have hstep' : (Orientation.map (Fin 3) (e'.toLinearEquiv).symm)
       (M.orientation.orientation (c'.chart (c'.chart.symm (c.chart (0 : (EuclideanSpace ℝ (Fin 3)))))))
       = (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation :=
-    SeamOrientation.orientation_map_chartTangentEquiv_symm c' hy0
+    ThreeManifold.ConnectedSum.orientation_map_chartTangentEquiv_symm c' hy0
   have hT : Orientation.map (Fin 3)
       ((e.toLinearEquiv).trans (e'.toLinearEquiv).symm)
       ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
       (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation := by
-    rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans e.toLinearEquiv
+    rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_map_map_trans e.toLinearEquiv
       (e'.toLinearEquiv).symm ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation)]
     rw [hstep, ← hchart0]
     exact hstep'

@@ -20,15 +20,15 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_boundary_presentation_of_rimProduct_of_certificatePresentation
     (consumer : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ}
-      {E : BoundaryTori W n} (D : DecompositionCertificate W E), D.RimProduct →
-        Nonempty (RawGraphPresentation W) ∨
+      {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E), D.RimProduct →
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-            DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0))
+            DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0))
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
-    (B : NearlyCuspidalBoundary W g K δ) {E : BoundaryTori W B.count}
+    (B : NearlyCuspidalBoundary W g K δ) {E : Geometrization.GraphPresentation.BoundaryTori W B.count}
     (D : DecompositionCertificate W E) (hprod : D.RimProduct) :
-    ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
       ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
   rcases consumer W D hprod with hG | ⟨hclosed, -⟩
   · obtain ⟨G⟩ := hG

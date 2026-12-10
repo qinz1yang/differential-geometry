@@ -23,15 +23,14 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (inner_sharpFlat metricDiffAt raiseAt raiseAt_eq reLower
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (inner_sharpFlat metricDiffAt raiseAt raiseAt_eq reLower
   reLower_apply reLowerPair sharpFlat)
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 section NormedBase
@@ -52,7 +51,7 @@ variable {s : ℕ}
 omit [IsManifold I ∞ M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem fieldSub_eval
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) (v : Fin s -> TangentSpace I x) :
     (A - B) x v = A x v - B x v := by
   have h : (A - B) x = A x - B x := rfl
@@ -62,7 +61,7 @@ private theorem fieldSub_eval
 omit [IsManifold I ∞ M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem fieldAdd_eval
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) (v : Fin s -> TangentSpace I x) :
     (A + B) x v = A x v + B x v := by
   have h : (A + B) x = A x + B x := rfl
@@ -73,17 +72,17 @@ omit [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem metField0 (g : SmoothRiemannianMetric I M) (x : M)
     (u Z : TangentSpace I x) :
-    metricTensorField (I := I) g x (fun a : Fin 2 => if a = 0 then u else Z) =
+    MetricCompatibility.Tensor.metricTensorField (I := I) g x (fun a : Fin 2 => if a = 0 then u else Z) =
       g.inner x u Z := by
-  rw [metricTensorField_apply]; simp
+  rw [MetricCompatibility.Tensor.metricTensorField_apply]; simp
 
 omit [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem metField0_eval (g : SmoothRiemannianMetric I M) (x : M)
     (u Z : TangentSpace I x) :
-    Tensor0SSpace.eval (metricTensorField (I := I) g x)
+    Tensor0SSpace.eval (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
         (fun a : Fin 2 => if a = 0 then u else Z) = g.inner x u Z := by
-  change metricTensorField (I := I) g x (fun a : Fin 2 => if a = 0 then u else Z) = _
+  change MetricCompatibility.Tensor.metricTensorField (I := I) g x (fun a : Fin 2 => if a = 0 then u else Z) = _
   exact metField0 (I := I) g x u Z
 
 end Algebra
@@ -100,7 +99,7 @@ def lowOfComp (g : SmoothRiemannianMetric I M) {x : M}
     (b : Module.Basis Idx Real (TangentSpace I x))
     (c : Idx -> Idx -> Idx -> Idx -> Real) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
-  lowerTri (I := I) (metricTensorField (I := I) g x)
+  lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
     (quadOfComp (I := I) b
       (fun i j k l => b.repr (raiseAt (I := I) g x b (fun m : Idx => c i j k m)) l))
 
@@ -116,7 +115,7 @@ theorem lowOfComp_eval (g : SmoothRiemannianMetric I M) {x : M}
   have hv2 : (vec4 (I := I) (b i) (b j) (b k) (b l)) 2 = b k := rfl
   have hv3 : (vec4 (I := I) (b i) (b j) (b k) (b l)) 3 = b l := rfl
   rw [hv0, hv1, hv2, hv3, quadOfComp_basis, Module.Basis.sum_repr,
-    metField0_eval, DifferentialGeometry.TensorMetric.inner_raiseAt]
+    metField0_eval, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.inner_raiseAt]
 
 end Fiber
 
@@ -184,7 +183,7 @@ private theorem innerCurve_deriv (g : Real -> SmoothRiemannianMetric I M)
       (g r).inner x (V r) Z = ∑ k, b.repr (V r) k * (g r).inner x (b k) Z := by
     intro r
     rw [← metField0 (I := I) (g r) x (V r) Z,
-      tensor02_expand (I := I) (metricTensorField (I := I) (g r) x) b (V r) Z]
+      tensor02_expand (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g r) x) b (V r) Z]
     exact Finset.sum_congr rfl fun k _ => by rw [metField0]
   have hderiv : HasDerivAt (fun r : Real => ∑ k, b.repr (V r) k * (g r).inner x (b k) Z)
       (∑ k, (b.repr Vdot k * (g t).inner x (b k) Z +
@@ -201,7 +200,7 @@ private theorem innerCurve_deriv (g : Real -> SmoothRiemannianMetric I M)
     rw [Finset.sum_add_distrib]
     have hg : (∑ k, b.repr Vdot k * (g t).inner x (b k) Z) = (g t).inner x Vdot Z := by
       rw [← metField0 (I := I) (g t) x Vdot Z,
-        tensor02_expand (I := I) (metricTensorField (I := I) (g t) x) b Vdot Z]
+        tensor02_expand (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x) b Vdot Z]
       exact Finset.sum_congr rfl fun k _ => by rw [metField0]
     have hr : (∑ k, b.repr (V t) k * ((-2 : Real) * metricRicciAt (I := I) (g t) x
           (fun a : Fin 2 => if a = 0 then b k else Z))) =
@@ -274,7 +273,7 @@ theorem gap_deriv (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
       Tensor0SSpace.eval_sub,
       metricDiffAt]
     have hmet : Tensor0SSpace.eval
-        (metricTensorField (I := I) (g₁ t) x - metricTensorField (I := I) (g₂ t) x)
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x - MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x)
         (fun a : Fin 2 => if a = 0 then ((Rm2dot (v 0)) (v 1)) (v 2) else v 3) =
         (g₁ t).inner x (((Rm2dot (v 0)) (v 1)) (v 2)) (v 3) -
           (g₂ t).inner x (((Rm2dot (v 0)) (v 1)) (v 2)) (v 3) := by
@@ -310,7 +309,7 @@ def uhlRm2Vec (g : Real -> SmoothRiemannianMetric I M)
 
 omit [IsManifold I 2 M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uhlRm2_deriv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (g : Real -> SmoothRiemannianMetric I M)
     (basisAt : (y : M) -> Module.Basis Idx Real (TangentSpace I y))
     (Rm04 roughLapRm04 B : FourComp M Idx) (ricciOneUp : MatrixComp M Idx)
@@ -352,15 +351,15 @@ section
 variable {Idx : Type*} [Fintype Idx]
 
 def sdecFlux (g₁ g₂ : SmoothRiemannianMetric I M)
-    (Tf₂ P : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tf₂ P : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5 :=
   lapDiffFlux (I := I) g₁ g₂ Tf₂ -
-    reLowerPair (I := I) g₁ P (lapDiffFlux (I := I) g₁ g₂ (metricTensorField (I := I) g₂))
+    reLowerPair (I := I) g₁ P (lapDiffFlux (I := I) g₁ g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₂))
 
 def sdecRem (g₁ g₂ : SmoothRiemannianMetric I M) {x : M}
-    (P : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (P : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (b : Module.Basis Idx Real (TangentSpace I x))
     (R₀ : Idx -> Idx -> Idx -> Idx -> Real)
@@ -372,18 +371,18 @@ def sdecRem (g₁ g₂ : SmoothRiemannianMetric I M) {x : M}
         roughLap0SField (I := I) g₁ P) x -
     metricTraceFirstTwoField (I := I) (M := M) (s := 4) g₁
       (reLowerPair (I := I) g₁ (metricNabla0S (I := I) g₁ P)
-        (lapDiffFlux (I := I) g₁ g₂ (metricTensorField (I := I) g₂))) x
+        (lapDiffFlux (I := I) g₁ g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₂))) x
 
 omit [I.Boundaryless] in
 omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private theorem sdec_core
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
     (basisAt : (y : M) -> Module.Basis Idx Real (TangentSpace I y))
     (Rm04₁ roughLapRm04₁ B₁ : FourComp M Idx) (ricciOneUp₁ : MatrixComp M Idx)
     (Rm04₂ roughLapRm04₂ B₂ : FourComp M Idx) (ricciOneUp₂ : MatrixComp M Idx)
-    (Tf₁ Tf₂ Sfield : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tf₁ Tf₂ Sfield : Real -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     {a b : Real} (hreg : Set.Ioo a b ⊆ D.regular)
     (hev₁ : Riemann04BTensorWithRicciDriftEvolutionInFrameOn (D := D)
@@ -431,7 +430,7 @@ private theorem sdec_core
   classical
   intro t ht x
   have hnhds : D.carrier ∈ 𝓝 t := D.regular_mem_nhds (hreg ht)
-  set P : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  set P : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) 4 := Tf₁ t - Sfield t with hPdef
   have hPreal : ∀ y : M, P y =
       CovariantDerivative.riemannCurvature04At (I := I) (g₁ t) (metricCov (I := I) (g₂ t))
@@ -525,17 +524,17 @@ private theorem sdec_core
           roughLap0SField (I := I) (g₁ t) P) x v +
         (covDiv0SField (I := I) (g₁ t)
             (reLowerPair (I := I) (g₁ t) P
-              (lapDiffFlux (I := I) (g₁ t) (g₂ t) (metricTensorField (I := I) (g₂ t)))) x v +
+              (lapDiffFlux (I := I) (g₁ t) (g₂ t) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t)))) x v +
           metricTraceFirstTwoField (I := I) (M := M) (s := 4) (g₁ t)
             (reLowerPair (I := I) (g₁ t) (metricNabla0S (I := I) (g₁ t) P)
-              (lapDiffFlux (I := I) (g₁ t) (g₂ t) (metricTensorField (I := I) (g₂ t)))) x v) := by
+              (lapDiffFlux (I := I) (g₁ t) (g₂ t) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t)))) x v) := by
     rw [hlapG, fieldAdd_eval, fieldAdd_eval]
   have e3 : covDiv0SField (I := I) (g₁ t)
         (sdecFlux (I := I) (g₁ t) (g₂ t) (Tf₂ t) P) x v =
       covDiv0SField (I := I) (g₁ t) (lapDiffFlux (I := I) (g₁ t) (g₂ t) (Tf₂ t)) x v -
         covDiv0SField (I := I) (g₁ t)
           (reLowerPair (I := I) (g₁ t) P
-            (lapDiffFlux (I := I) (g₁ t) (g₂ t) (metricTensorField (I := I) (g₂ t)))) x v := by
+            (lapDiffFlux (I := I) (g₁ t) (g₂ t) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t)))) x v := by
     rw [sdecFlux, covDiv0SField_sub]
     exact fieldSub_eval (I := I) _ _ x v
   have e4 : sdecRem (I := I) (g₁ t) (g₂ t) P (basisAt x)
@@ -550,7 +549,7 @@ private theorem sdec_core
           roughLap0SField (I := I) (g₁ t) P) x v -
         metricTraceFirstTwoField (I := I) (M := M) (s := 4) (g₁ t)
           (reLowerPair (I := I) (g₁ t) (metricNabla0S (I := I) (g₁ t) P)
-            (lapDiffFlux (I := I) (g₁ t) (g₂ t) (metricTensorField (I := I) (g₂ t)))) x v := by
+            (lapDiffFlux (I := I) (g₁ t) (g₂ t) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t)))) x v := by
     change Tensor0SSpace.eval
       (sdecRem (I := I) (g₁ t) (g₂ t) P (basisAt x)
         (rmDotRem (I := I) (g₁ t) (g₂ t) (Tf₂ t) Rm04₁ Rm04₂ B₁ B₂
@@ -569,7 +568,7 @@ private theorem sdec_core
           (covDiv0SField (I := I) (g₁ t)
             (reLowerPair (I := I) (g₁ t) P
               (lapDiffFlux (I := I) (g₁ t) (g₂ t)
-                (metricTensorField (I := I) (g₂ t)))) x) v := by
+                (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t)))) x) v := by
     change covDiv0SField (I := I) (g₁ t)
         (sdecFlux (I := I) (g₁ t) (g₂ t) (Tf₂ t) P) x v = _
     exact e3
@@ -590,7 +589,7 @@ private theorem sdec_core
           (metricTraceFirstTwoField (I := I) (M := M) (s := 4) (g₁ t)
             (reLowerPair (I := I) (g₁ t) (metricNabla0S (I := I) (g₁ t) P)
               (lapDiffFlux (I := I) (g₁ t) (g₂ t)
-                (metricTensorField (I := I) (g₂ t)))) x) v := by
+                (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t)))) x) v := by
     change sdecRem (I := I) (g₁ t) (g₂ t) P (basisAt x)
         (rmDotRem (I := I) (g₁ t) (g₂ t) (Tf₂ t) Rm04₁ Rm04₂ B₁ B₂
           ricciOneUp₁ ricciOneUp₂ (fun m z => basisAt z m) t x)
@@ -616,9 +615,9 @@ private theorem sdec_core
   ring
 
 def sdecUflux (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
-    (Tf₁ Tf₂ Sfield : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tf₁ Tf₂ Sfield : Real -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (t : Real) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5 :=
   sdecFlux (I := I) (g₁ t) (g₂ t) (Tf₂ t) (Tf₁ t - Sfield t)
 
@@ -626,7 +625,7 @@ def sdecRemFam (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
     (basisAt : (y : M) -> Module.Basis Idx Real (TangentSpace I y))
     (Rm04₁ B₁ : FourComp M Idx) (ricciOneUp₁ : MatrixComp M Idx)
     (Rm04₂ roughLapRm04₂ B₂ : FourComp M Idx) (ricciOneUp₂ : MatrixComp M Idx)
-    (Tf₁ Tf₂ Sfield : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tf₁ Tf₂ Sfield : Real -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (t : Real) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
   sdecRem (I := I) (g₁ t) (g₂ t) (Tf₁ t - Sfield t) (basisAt x)
@@ -654,12 +653,12 @@ variable {Idx : Type*} [Fintype Idx]
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M] [CompactSpace M] in
 omit [SigmaCompactSpace M] in
 theorem sdec_of_uhlenbeck
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
     (basisAt : (y : M) -> Module.Basis Idx Real (TangentSpace I y))
     (Rm04₁ roughLapRm04₁ B₁ : FourComp M Idx) (ricciOneUp₁ : MatrixComp M Idx)
     (Rm04₂ roughLapRm04₂ B₂ : FourComp M Idx) (ricciOneUp₂ : MatrixComp M Idx)
-    (Tf₁ Tf₂ Sfield : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tf₁ Tf₂ Sfield : Real -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     {a b : Real} (hreg : Set.Ioo a b ⊆ D.regular)
     (hev₁ : Riemann04BTensorWithRicciDriftEvolutionInFrameOn (D := D)

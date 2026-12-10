@@ -13,7 +13,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Coordinates
+namespace DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P]
@@ -81,7 +81,7 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
     {alpha : P × ℝ → M} {b : ℝ}
     (halpha : ContMDiffAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I 2 alpha (0, b))
     (hexp : (fun z => alpha (z, b)) =ᶠ[𝓝 (0 : P)]
-      (fun z => DifferentialGeometry.Geometry.Riemannian.Exponential.expMap
+      (fun z => DifferentialGeometry.Geometry.Exponential.expMap
         g q (show TangentSpace I q from B z))) :
     alpha (0, b) = q ∧
       IsLocalDiffeomorphAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) 2
@@ -94,17 +94,17 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
       change B (0 : P) = (0 : E)
       exact B.map_zero
     exact hh.trans ((congrArg
-      (DifferentialGeometry.Geometry.Riemannian.Exponential.expMap g q) hzero).trans
-        (DifferentialGeometry.Geometry.Riemannian.Exponential.expMap_zero g q))
+      (DifferentialGeometry.Geometry.Exponential.expMap g q) hzero).trans
+        (DifferentialGeometry.Geometry.Exponential.expMap_zero g q))
   let ex : E → M := fun w =>
-    DifferentialGeometry.Geometry.Riemannian.Exponential.expMap
+    DifferentialGeometry.Geometry.Exponential.expMap
       g q (show TangentSpace I q from w)
   have hexMD : MDifferentiableAt 𝓘(ℝ, E) I ex 0 :=
-    (DifferentialGeometry.Geometry.Riemannian.Exponential.contMDiffAt_expMap g q
-      (DifferentialGeometry.Geometry.Riemannian.Exponential.zero_mem_expDomain g q)).mdifferentiableAt
+    (DifferentialGeometry.Geometry.Exponential.Smoothness.contMDiffAt_expMap g q
+      (DifferentialGeometry.Geometry.Exponential.zero_mem_expDomain g q)).mdifferentiableAt
         (by simp)
   have hexD : mfderiv 𝓘(ℝ, E) I ex 0 = ContinuousLinearMap.id ℝ E :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.mfderiv_expMap_at_zero g q
+    DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.mfderiv_expMap_at_zero g q
   let Blin : P →L[ℝ] E := B.toContinuousLinearMap
   have hBMD : MDifferentiableAt 𝓘(ℝ, P) 𝓘(ℝ, E) Blin 0 :=
     Blin.differentiableAt.mdifferentiableAt
@@ -121,4 +121,4 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
   rw [hsliced]
   exact B.bijective
 
-end DifferentialGeometry.Coordinates
+end DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem

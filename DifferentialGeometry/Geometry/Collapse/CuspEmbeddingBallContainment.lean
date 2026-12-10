@@ -50,8 +50,8 @@ private theorem isCompact_cusp_height_le (H : ℝ) :
   rw [← hrange]
   exact isCompact_range hf
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem metricPathELength_congr_path
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
     {γ γ' : ℝ → W.Carrier} {a b : ℝ} (heq : EqOn γ γ' (Icc a b)) :

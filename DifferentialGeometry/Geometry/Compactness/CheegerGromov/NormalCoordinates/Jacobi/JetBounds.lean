@@ -13,12 +13,12 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi
 
-open Geometry.Riemannian.CovariantDerivativeAlong
-open Geometry.Riemannian.Exponential
-open Geometry.Riemannian.Variation
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 universe u uE uH
 
@@ -95,7 +95,7 @@ theorem jacobi_jet_bound_step_le
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem sqrt_inner_add_smul_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (p : P.M) (u a : E) {r R U D : Real} :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -116,11 +116,11 @@ theorem sqrt_inner_add_smul_le
         (P.metric.inner p (u + r • a) (u + r • a)) <=
       Real.sqrt (P.metric.inner p u u) +
         Real.sqrt (P.metric.inner p (r • a) (r • a)) :=
-      Geometry.Riemannian.sqrt_inner_add_le (I := I) P.metric p u (r • a)
+      DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) P.metric p u (r • a)
     _ = Real.sqrt (P.metric.inner p u u) +
         |r| * Real.sqrt (P.metric.inner p a a) := by
       congr 1
-      exact Geometry.Riemannian.sqrt_inner_smul
+      exact DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul
         (I := I) P.metric p r (show TangentSpace I p from a)
     _ <= Real.sqrt (P.metric.inner p u u) + R * D := by
       gcongr
@@ -163,14 +163,14 @@ private theorem jacobi_force_bound
       ring
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_jacobi_pair_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
     {C0 : Real} (hC0 : 0 <= C0)
-    (h0 : HasCurvDerivBound (I := I) P 0 C0)
+    (h0 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 0 C0)
     (p : P.M) (u w : E) {b : Real} (hb : 0 < b) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -189,19 +189,19 @@ theorem intrinsic_jacobi_pair_le
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     letI : ConnectedSpace P.M := hconn
-    let hEnorm : Geometry.Riemannian.IsMetricNorm
+    let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
         (I := I) (M := P.M) P.metric := by
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) P.metric x v
     let γ : Real -> P.M :=
-      intrinsicGeodesic (I := I) P.metric hEnorm p u
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u
     let J : ∀ t : Real, TangentSpace I (γ t) :=
-      intrinsicJacobi (I := I) P.metric hEnorm p u w
+      Exponential.Variation.intrinsicJacobi (I := I) P.metric hEnorm p u w
     let U := Real.sqrt (P.metric.inner p u u)
     let K := C0 * U ^ 2
     (∀ t ∈ Icc (0 : Real) b,
@@ -232,30 +232,30 @@ theorem intrinsic_jacobi_pair_le
     P.riemBundle_cont (I := I)
   let _ : EMetricSpace P.M := P.emetricSpace (I := I)
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let _ : ConnectedSpace P.M := hconn
-  let hEnorm : Geometry.Riemannian.IsMetricNorm
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
       (I := I) (M := P.M) P.metric := by
     intro x v
     with_unfolding_all
       exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   let γ : Real -> P.M :=
-    intrinsicGeodesic (I := I) P.metric hEnorm p u
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u
   let J : ∀ t : Real, TangentSpace I (γ t) :=
-    intrinsicJacobi (I := I) P.metric hEnorm p u w
+    Exponential.Variation.intrinsicJacobi (I := I) P.metric hEnorm p u w
   let U := Real.sqrt (P.metric.inner p u u)
   let K := C0 * U ^ 2
   have hK : 0 <= K := by
     exact mul_nonneg hC0 (sq_nonneg U)
-  have hJacobian : IsJacobiAlong (I := I) P.metric γ J := by
-    change IsJacobiAlong (I := I) P.metric
-      (intrinsicGeodesic (I := I) P.metric hEnorm p
+  have hJacobian : Comparison.Variation.Jacobi.IsJacobiAlong (I := I) P.metric γ J := by
+    change Comparison.Variation.Jacobi.IsJacobiAlong (I := I) P.metric
+      (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p
         (show TangentSpace I p from u))
-      (intrinsicJacobi (I := I) P.metric hEnorm p
+      (Exponential.Variation.intrinsicJacobi (I := I) P.metric hEnorm p
         (show TangentSpace I p from u) (show TangentSpace I p from w))
-    exact Geometry.Riemannian.intrinsic_jacobi
+    exact Exponential.Variation.intrinsic_jacobi
       (I := I) P.metric hEnorm p u w
   have hODE : ∀ t ∈ Ico (0 : Real) b,
       Real.sqrt
@@ -269,18 +269,18 @@ theorem intrinsic_jacobi_pair_le
     let T : ∀ s : Real, TangentSpace I (γ s) :=
       fun s => curveVelocity (I := I) γ s
     let R : TangentSpace I (γ t) :=
-      Geometry.Riemannian.Variation.curvAlong
+      Comparison.Variation.Covariant.TwoParameterFields.curvAlong
         (I := I) P.metric γ J T T t
-    have hD2 := (isJacobiAlong_iff (I := I) P.metric γ J).mp hJacobian t
+    have hD2 := (Comparison.Variation.Jacobi.isJacobiAlong_iff (I := I) P.metric γ J).mp hJacobian t
     have hR :=
-      HasCurvDerivBound.curvature_along_le (I := I) P h0 γ J T T t
+      CheegerGromov.Pointed.Bounds.HasCurvDerivBound.curvature_along_le (I := I) P h0 γ J T T t
     have hspeedSq :
         P.metric.inner (γ t) (T t) (T t) =
           P.metric.inner p u u := by
       dsimp only [γ, T, curveVelocity]
       apply eq_of_heq
       exact heq_of_eq
-        (intrinsicGeodesic_speedSq_eq
+        (Exponential.intrinsicGeodesic_speedSq_eq
           (I := I) P.metric hEnorm p (show TangentSpace I p from u) t)
     have hspeed :
         Real.sqrt (P.metric.inner (γ t) (T t) (T t)) = U := by
@@ -300,19 +300,19 @@ theorem intrinsic_jacobi_pair_le
         dsimp only [K]
         ring
   simpa only [γ, J, U, K] using
-    (Geometry.Riemannian.VolumeComparison.intrinsicJacobi_pair
+    (Comparison.Volume.Intrinsic.intrinsicJacobi_pair
       (I := I) P.metric hEnorm p u w hK hb hODE)
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_mixed_jacobi_force_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
     {C0 C1 : Real} (hC0 : 0 <= C0) (hC1 : 0 <= C1)
-    (h0 : HasCurvDerivBound (I := I) P 0 C0)
-    (h1 : HasCurvDerivBound (I := I) P 1 C1)
+    (h0 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 0 C0)
+    (h1 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 1 C1)
     (p : P.M) (u a b : E) {t : Real} (ht : t ∈ Icc (0 : Real) 1) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -331,20 +331,20 @@ theorem intrinsic_mixed_jacobi_force_le
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     letI : ConnectedSpace P.M := hconn
-    let hEnorm : Geometry.Riemannian.IsMetricNorm
+    let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
         (I := I) (M := P.M) P.metric := by
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) P.metric x v
     let f : Real -> Real -> P.M := fun r s =>
       intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), s)
     let V : ∀ r s : Real, TangentSpace I (f r s) := fun r s =>
       intrinsicLaunchJ (I := I) P.metric hEnorm p u a b (r, s)
-    let F := Geometry.Riemannian.Variation.jacobianVarForce
+    let F := Comparison.Variation.Covariant.TwoParameterFields.jacobianVarForce
       (I := I) P.metric f V t
     let U := Real.sqrt (P.metric.inner p u u)
     let K := C0 * U ^ 2
@@ -371,26 +371,26 @@ theorem intrinsic_mixed_jacobi_force_le
     P.riemBundle_cont (I := I)
   let _ : EMetricSpace P.M := P.emetricSpace (I := I)
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let _ : ConnectedSpace P.M := hconn
-  let hEnorm : Geometry.Riemannian.IsMetricNorm
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
       (I := I) (M := P.M) P.metric := by
     intro x v
     with_unfolding_all
       exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   let f : Real -> Real -> P.M := fun r s =>
     intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), s)
   let V : ∀ r s : Real, TangentSpace I (f r s) := fun r s =>
     intrinsicLaunchJ (I := I) P.metric hEnorm p u a b (r, s)
-  let A := Geometry.Riemannian.Variation.varFst (I := I) f 0 t
-  let T := Geometry.Riemannian.Variation.varSnd (I := I) f 0 t
+  let A := Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f 0 t
+  let T := Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f 0 t
   let J := V 0 t
-  let KA := Geometry.Riemannian.Variation.covSnd (I := I) P.metric f
-    (fun r s => Geometry.Riemannian.Variation.varFst (I := I) f r s) 0 t
-  let DJ := Geometry.Riemannian.Variation.covSnd (I := I) P.metric f V 0 t
-  let F := Geometry.Riemannian.Variation.jacobianVarForce
+  let KA := Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f
+    (fun r s => Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f r s) 0 t
+  let DJ := Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f V 0 t
+  let F := Comparison.Variation.Covariant.TwoParameterFields.jacobianVarForce
     (I := I) P.metric f V t
   let L : TangentSpace I (f 0 t) -> Real := fun z =>
     Real.sqrt (P.metric.inner (f 0 t) z z)
@@ -426,11 +426,11 @@ theorem intrinsic_mixed_jacobi_force_le
           (max K 1) 0 t <= BB := by
     exact gronwallBound_mono (Real.sqrt_nonneg _) (by norm_num) hmaxK ht.2
   have hf0 :
-      f 0 t = intrinsicGeodesic (I := I) P.metric hEnorm p u t := by
+      f 0 t = Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u t := by
     simp only [f, intrinsicLaunch3, zero_smul, add_zero]
   have hLA : L A <= BA := by
     have hbound := (hpairA.1 t ht).trans hmonoA
-    rw [show A = intrinsicJacobi (I := I) P.metric hEnorm p u a t from
+    rw [show A = Exponential.Variation.intrinsicJacobi (I := I) P.metric hEnorm p u a t from
       intrinsicLaunchA_zero (I := I) P.metric hEnorm p u a b t]
     dsimp only [L]
     rw [hf0]
@@ -439,15 +439,15 @@ theorem intrinsic_mixed_jacobi_force_le
     have hbound := (hpairA.2 t ht).trans hmonoA
     rw [show KA =
         covDerivAlong (I := I) P.metric
-          (intrinsicGeodesic (I := I) P.metric hEnorm p u)
-          (intrinsicJacobi (I := I) P.metric hEnorm p u a) t from
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u)
+          (Exponential.Variation.intrinsicJacobi (I := I) P.metric hEnorm p u a) t from
       intrinsic_varFst_covariant_derivative_zero (I := I) P.metric hEnorm p u a b t]
     dsimp only [L]
     rw [hf0]
     simpa only [K] using hbound
   have hLJ : L J <= BB := by
     have hbound := (hpairB.1 t ht).trans hmonoB
-    rw [show J = intrinsicJacobi (I := I) P.metric hEnorm p u b t from
+    rw [show J = Exponential.Variation.intrinsicJacobi (I := I) P.metric hEnorm p u b t from
       intrinsicLaunchJ_zero (I := I) P.metric hEnorm p u a b t]
     dsimp only [L]
     rw [hf0]
@@ -456,8 +456,8 @@ theorem intrinsic_mixed_jacobi_force_le
     have hbound := (hpairB.2 t ht).trans hmonoB
     rw [show DJ =
         covDerivAlong (I := I) P.metric
-          (intrinsicGeodesic (I := I) P.metric hEnorm p u)
-          (intrinsicJacobi (I := I) P.metric hEnorm p u b) t from
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u)
+          (Exponential.Variation.intrinsicJacobi (I := I) P.metric hEnorm p u b) t from
       intrinsic_varSnd_covariant_derivative_zero (I := I) P.metric hEnorm p u a b t]
     dsimp only [L]
     rw [hf0]
@@ -466,12 +466,12 @@ theorem intrinsic_mixed_jacobi_force_le
       P.metric.inner (f 0 t) T T = P.metric.inner p u u := by
     let u0 : TangentSpace I p :=
       show TangentSpace I p from u + (0 : Real) • a + (0 : Real) • b
-    have hspeed := intrinsicGeodesic_speedSq_eq
+    have hspeed := Exponential.intrinsicGeodesic_speedSq_eq
       (I := I) P.metric hEnorm p u0 t
     calc
       P.metric.inner (f 0 t) T T =
           P.metric.inner p u0 u0 := by
-        dsimp only [T, f, u0, Geometry.Riemannian.Variation.varSnd,
+        dsimp only [T, f, u0, Comparison.Variation.Covariant.TwoParameterFields.varSnd,
           intrinsicLaunch3, curveVelocity]
         apply eq_of_heq
         exact heq_of_eq hspeed
@@ -495,15 +495,15 @@ theorem intrinsic_mixed_jacobi_force_le
     hLA hLT.le hLJ hLKA hLDJ hforce
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_mixed_jacobi_pair_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
     {C0 C1 : Real} (hC0 : 0 <= C0) (hC1 : 0 <= C1)
-    (h0 : HasCurvDerivBound (I := I) P 0 C0)
-    (h1 : HasCurvDerivBound (I := I) P 1 C1)
+    (h0 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 0 C0)
+    (h1 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 1 C1)
     (p : P.M) (u a b : E) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -522,23 +522,23 @@ theorem intrinsic_mixed_jacobi_pair_le
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     letI : ConnectedSpace P.M := hconn
-    let hEnorm : Geometry.Riemannian.IsMetricNorm
+    let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
         (I := I) (M := P.M) P.metric := by
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) P.metric x v
     let f : Real -> Real -> P.M := fun r s =>
       intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), s)
     let V : ∀ r s : Real, TangentSpace I (f r s) := fun r s =>
       intrinsicLaunchJ (I := I) P.metric hEnorm p u a b (r, s)
     let W : ∀ r s : Real, TangentSpace I (f r s) := fun r s =>
-      Geometry.Riemannian.Variation.covFst (I := I) P.metric f V r s
+      Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) P.metric f V r s
     let DW : ∀ s : Real, TangentSpace I (f 0 s) := fun s =>
-      Geometry.Riemannian.Variation.covSnd (I := I) P.metric f W 0 s
+      Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f W 0 s
     let U := Real.sqrt (P.metric.inner p u u)
     let K := C0 * U ^ 2
     let BA := gronwallBound (Real.sqrt (P.metric.inner p a a))
@@ -569,23 +569,23 @@ theorem intrinsic_mixed_jacobi_pair_le
     P.riemBundle_cont (I := I)
   let _ : EMetricSpace P.M := P.emetricSpace (I := I)
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let _ : ConnectedSpace P.M := hconn
-  let hEnorm : Geometry.Riemannian.IsMetricNorm
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
       (I := I) (M := P.M) P.metric := by
     intro x v
     with_unfolding_all
       exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   let f : Real -> Real -> P.M := fun r s =>
     intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), s)
   let V : ∀ r s : Real, TangentSpace I (f r s) := fun r s =>
     intrinsicLaunchJ (I := I) P.metric hEnorm p u a b (r, s)
   let W : ∀ r s : Real, TangentSpace I (f r s) := fun r s =>
-    Geometry.Riemannian.Variation.covFst (I := I) P.metric f V r s
+    Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) P.metric f V r s
   let DW : ∀ s : Real, TangentSpace I (f 0 s) := fun s =>
-    Geometry.Riemannian.Variation.covSnd (I := I) P.metric f W 0 s
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f W 0 s
   let U := Real.sqrt (P.metric.inner p u u)
   let K := C0 * U ^ 2
   let BA := gronwallBound (Real.sqrt (P.metric.inner p a a))
@@ -610,19 +610,19 @@ theorem intrinsic_mixed_jacobi_pair_le
   have hODE : ∀ t ∈ Ico (0 : Real) 1,
       Real.sqrt
           (P.metric.inner (f 0 t)
-            (Geometry.Riemannian.Variation.covSnd2
+            (Comparison.Variation.Covariant.TwoParameterFields.covSnd2
               (I := I) P.metric f W 0 t)
-            (Geometry.Riemannian.Variation.covSnd2
+            (Comparison.Variation.Covariant.TwoParameterFields.covSnd2
               (I := I) P.metric f W 0 t)) <=
         K * Real.sqrt (P.metric.inner (f 0 t) (W 0 t) (W 0 t)) +
           eps := by
     intro t ht
     have htc : t ∈ Icc (0 : Real) 1 := ⟨ht.1, ht.2.le⟩
-    let F := Geometry.Riemannian.Variation.jacobianVarForce
+    let F := Comparison.Variation.Covariant.TwoParameterFields.jacobianVarForce
       (I := I) P.metric f V t
-    let R := Geometry.Riemannian.Variation.jacobianCurv
+    let R := Comparison.Variation.Covariant.TwoParameterFields.jacobianCurv
       (I := I) P.metric f W 0 t
-    let T := Geometry.Riemannian.Variation.varSnd (I := I) f 0 t
+    let T := Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f 0 t
     let L : TangentSpace I (f 0 t) -> Real := fun z =>
       Real.sqrt (P.metric.inner (f 0 t) z z)
     have hforce : L F <= eps := by
@@ -633,12 +633,12 @@ theorem intrinsic_mixed_jacobi_pair_le
         P.metric.inner (f 0 t) T T = P.metric.inner p u u := by
       let u0 : TangentSpace I p :=
         show TangentSpace I p from u + (0 : Real) • a + (0 : Real) • b
-      have hspeed := intrinsicGeodesic_speedSq_eq
+      have hspeed := Exponential.intrinsicGeodesic_speedSq_eq
         (I := I) P.metric hEnorm p u0 t
       calc
         P.metric.inner (f 0 t) T T =
           P.metric.inner p u0 u0 := by
-          dsimp only [T, f, u0, Geometry.Riemannian.Variation.varSnd,
+          dsimp only [T, f, u0, Comparison.Variation.Covariant.TwoParameterFields.varSnd,
             intrinsicLaunch3, curveVelocity]
           apply eq_of_heq
           exact heq_of_eq hspeed
@@ -647,17 +647,17 @@ theorem intrinsic_mixed_jacobi_pair_le
       dsimp only [L, U]
       rw [hspeedSq]
     have hRraw :=
-      HasCurvDerivBound.curvature_along_le (I := I) P h0
+      CheegerGromov.Pointed.Bounds.HasCurvDerivBound.curvature_along_le (I := I) P h0
         (fun r : Real => f r t) (fun r : Real => W r t)
         (fun r : Real =>
-          Geometry.Riemannian.Variation.varSnd (I := I) f r t)
+          Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f r t)
         (fun r : Real =>
-          Geometry.Riemannian.Variation.varSnd (I := I) f r t) 0
+          Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f r t) 0
     have hR : L R <= K * L (W 0 t) := by
       have hmain :
           L R <= C0 * L (W 0 t) * L T * L T := by
-        simpa only [L, R, T, Geometry.Riemannian.Variation.jacobianCurv,
-          Geometry.Riemannian.Variation.curvAlong] using hRraw
+        simpa only [L, R, T, Comparison.Variation.Covariant.TwoParameterFields.jacobianCurv,
+          Comparison.Variation.Covariant.TwoParameterFields.curvAlong] using hRraw
       calc
         L R <= C0 * L (W 0 t) * L T * L T := hmain
         _ = K * L (W 0 t) := by
@@ -667,23 +667,23 @@ theorem intrinsic_mixed_jacobi_pair_le
     have hvar :=
       intrinsicLaunch_var_eq (I := I) P.metric hEnorm p u a b t
     have hD2 :
-        Geometry.Riemannian.Variation.covSnd2
+        Comparison.Variation.Covariant.TwoParameterFields.covSnd2
             (I := I) P.metric f W 0 t = F - R := by
       exact eq_sub_of_add_eq (by
         simpa only [f, V, W, F, R] using hvar)
     change L
-        (Geometry.Riemannian.Variation.covSnd2
+        (Comparison.Variation.Covariant.TwoParameterFields.covSnd2
           (I := I) P.metric f W 0 t) <=
       K * L (W 0 t) + eps
     rw [hD2, sub_eq_add_neg]
     calc
       L (F + -R) <= L F + L (-R) := by
-        exact Geometry.Riemannian.sqrt_inner_add_le
+        exact DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le
           (I := I) P.metric (f 0 t) F (-R)
       _ = L F + L R := by
         congr 1
         simpa only [L, neg_one_smul, abs_neg, abs_one, one_mul] using
-          (Geometry.Riemannian.sqrt_inner_smul
+          (DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul
             (I := I) P.metric (f 0 t) (-1 : Real) R)
       _ <= eps + K * L (W 0 t) := add_le_add hforce hR
       _ = K * L (W 0 t) + eps := add_comm _ _
@@ -705,7 +705,7 @@ theorem intrinsic_mixed_jacobi_pair_le
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
             (f q.1 q.2)
-            (Geometry.Riemannian.Variation.covSnd
+            (Comparison.Variation.Covariant.TwoParameterFields.covSnd
               (I := I) P.metric f W q.1 q.2) : TangentBundle I P.M)) := by
     simpa only [f, V, W] using
       intrinsicMixDeriv_smooth (I := I) P.metric hEnorm p u a b
@@ -729,7 +729,7 @@ theorem intrinsic_mixed_jacobi_pair_le
     dsimp only [DW]
     exact hDWjoint.comp hzero
   have hWzero : W 0 0 = 0 := by
-    dsimp only [W, f, V, Geometry.Riemannian.Variation.covFst]
+    dsimp only [W, f, V, Comparison.Variation.Covariant.TwoParameterFields.covFst]
     have hfield :
         (fun r : Real => intrinsicLaunchJ (I := I) P.metric hEnorm p u a b (r, 0)) =
           fun r : Real => mfderiv 𝓘(Real, Real) I
@@ -747,53 +747,53 @@ theorem intrinsic_mixed_jacobi_pair_le
   have hW0 :
       Real.sqrt
           (P.metric.inner
-            (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
             (W 0 0) (W 0 0)) <= 0 := by
     rw [hWzero]
     have hz : P.metric.inner
-        (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
+        (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
         (0 : TangentSpace I
-          (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)) 0 = 0 := by
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)) 0 = 0 := by
       rw [map_zero]
     calc
       Real.sqrt (P.metric.inner
-          (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
           (0 : TangentSpace I
-            (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)) 0) =
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)) 0) =
           Real.sqrt 0 := congrArg Real.sqrt hz
       _ <= 0 := by rw [Real.sqrt_zero]
   have hDW0 :
       Real.sqrt
           (P.metric.inner
-            (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
             (DW 0) (DW 0)) <= 0 := by
     rw [hDWzero]
     have hz : P.metric.inner
-        (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
+        (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
         (0 : TangentSpace I
-          (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)) 0 = 0 := by
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)) 0 = 0 := by
       rw [map_zero]
     calc
       Real.sqrt (P.metric.inner
-          (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)
           (0 : TangentSpace I
-            (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)) 0) =
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0)) 0) =
           Real.sqrt 0 := congrArg Real.sqrt hz
       _ <= 0 := by rw [Real.sqrt_zero]
-  have hf0 : f 0 = intrinsicGeodesic (I := I) P.metric hEnorm p u0 := by
+  have hf0 : f 0 = Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 := by
     funext v
     simp only [f, u0, intrinsicLaunch3]
   have hbounds :=
-    Geometry.Riemannian.VolumeComparison.intrinsicForce_pair
+    Comparison.Volume.Intrinsic.intrinsicForce_pair
       (I := I) P.metric hEnorm p u0 (fun t => W 0 t)
       hK heps (by norm_num : (0 : Real) < 1)
       (by simpa only [u0, f, intrinsicLaunch3] using hWslice)
       (by simpa only [u0, f, DW, W, intrinsicLaunch3,
-        Geometry.Riemannian.Variation.covSnd] using hDWslice)
+        Comparison.Variation.Covariant.TwoParameterFields.covSnd] using hDWslice)
       (by
         have h := hODE
-        simp only [Geometry.Riemannian.Variation.covSnd,
-          Geometry.Riemannian.Variation.covSnd2] at h ⊢
+        simp only [Comparison.Variation.Covariant.TwoParameterFields.covSnd,
+          Comparison.Variation.Covariant.TwoParameterFields.covSnd2] at h ⊢
         rw [hf0] at h
         exact h)
       hW0 hDW0
@@ -801,31 +801,31 @@ theorem intrinsic_mixed_jacobi_pair_le
     (∀ t ∈ Icc (0 : Real) 1,
       Real.sqrt
           (P.metric.inner
-            (intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
             (W 0 t) (W 0 t)) <=
         gronwallBound 0 (max K 1) eps t) ∧
       ∀ t ∈ Icc (0 : Real) 1,
         Real.sqrt
             (P.metric.inner
-              (intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
+              (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
               (covDerivAlong (I := I) P.metric
-                (intrinsicGeodesic (I := I) P.metric hEnorm p u0)
+                (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0)
                 (fun s => W 0 s) t)
               (covDerivAlong (I := I) P.metric
-                (intrinsicGeodesic (I := I) P.metric hEnorm p u0)
+                (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0)
                 (fun s => W 0 s) t)) <=
           gronwallBound 0 (max K 1) eps t
   exact hbounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem intrinsic_jacobi_jet_pair_le_of
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
     {C0 U eps delta : Real} (hC0 : 0 <= C0)
-    (h0 : HasCurvDerivBound (I := I) P 0 C0)
+    (h0 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 0 C0)
     (p : P.M) (u a b : E) (n : Nat) (r : Real) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -844,21 +844,21 @@ theorem intrinsic_jacobi_jet_pair_le_of
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     letI : ConnectedSpace P.M := hconn
-    let hEnorm : Geometry.Riemannian.IsMetricNorm
+    let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
         (I := I) (M := P.M) P.metric := by
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) P.metric x v
     let f : Real -> Real -> P.M := fun s t =>
       intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((s, 0), t)
     let W : forall s t : Real, TangentSpace I (f s t) := fun s t =>
       intrinsicLaunchJet (I := I) P.metric hEnorm p u a b n (s, t)
     let DW : forall t : Real, TangentSpace I (f r t) := fun t =>
-      Geometry.Riemannian.Variation.covSnd (I := I) P.metric f W r t
+      Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f W r t
     0 <= U ->
     Real.sqrt
         (P.metric.inner p (u + r • a) (u + r • a)) <= U ->
@@ -894,21 +894,21 @@ theorem intrinsic_jacobi_jet_pair_le_of
     P.riemBundle_cont (I := I)
   let _ : EMetricSpace P.M := P.emetricSpace (I := I)
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let _ : ConnectedSpace P.M := hconn
-  let hEnorm : Geometry.Riemannian.IsMetricNorm
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
       (I := I) (M := P.M) P.metric := by
     intro x v
     with_unfolding_all
       exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   let f : Real -> Real -> P.M := fun s t =>
     intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((s, 0), t)
   let W : forall s t : Real, TangentSpace I (f s t) := fun s t =>
     intrinsicLaunchJet (I := I) P.metric hEnorm p u a b n (s, t)
   let DW : forall t : Real, TangentSpace I (f r t) := fun t =>
-    Geometry.Riemannian.Variation.covSnd (I := I) P.metric f W r t
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f W r t
   dsimp only
   intro hU hspeed heps hres hW0 hDW0
   change Real.sqrt (P.metric.inner (f r 0) (W r 0) (W r 0)) <= delta at hW0
@@ -935,9 +935,9 @@ theorem intrinsic_jacobi_jet_pair_le_of
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M -> Type _))
             (f q.1 q.2)
-            (Geometry.Riemannian.Variation.covSnd
+            (Comparison.Variation.Covariant.TwoParameterFields.covSnd
               (I := I) P.metric f W q.1 q.2) : TangentBundle I P.M)) := by
-    exact Geometry.Riemannian.Variation.cov_snd_smooth
+    exact Comparison.Variation.Covariant.cov_snd_smooth
       (I := I) P.metric f W hWjoint
   let Q := (modelWithCornersSelf Real Real).prod
     (modelWithCornersSelf Real Real)
@@ -961,25 +961,25 @@ theorem intrinsic_jacobi_jet_pair_le_of
   have hODE : forall t, t ∈ Ico (0 : Real) 1 ->
       Real.sqrt
           (P.metric.inner (f r t)
-            (Geometry.Riemannian.Variation.covSnd2
+            (Comparison.Variation.Covariant.TwoParameterFields.covSnd2
               (I := I) P.metric f W r t)
-            (Geometry.Riemannian.Variation.covSnd2
+            (Comparison.Variation.Covariant.TwoParameterFields.covSnd2
               (I := I) P.metric f W r t)) <=
         K * Real.sqrt (P.metric.inner (f r t) (W r t) (W r t)) +
           eps := by
     intro t ht
-    let T := Geometry.Riemannian.Variation.varSnd (I := I) f r t
-    let R := Geometry.Riemannian.Variation.jacobianCurv
+    let T := Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f r t
+    let R := Comparison.Variation.Covariant.TwoParameterFields.jacobianCurv
       (I := I) P.metric f W r t
     let L : TangentSpace I (f r t) -> Real := fun z =>
       Real.sqrt (P.metric.inner (f r t) z z)
     have hspeedSq :
         P.metric.inner (f r t) T T = P.metric.inner p u0 u0 := by
       have hspeedEq :=
-        intrinsicGeodesic_speedSq_eq
+        Exponential.intrinsicGeodesic_speedSq_eq
           (I := I) P.metric hEnorm p u0 t
       dsimp only [T, f, u0, intrinsicLaunch3,
-        Geometry.Riemannian.Variation.varSnd, curveVelocity]
+        Comparison.Variation.Covariant.TwoParameterFields.varSnd, curveVelocity]
       apply eq_of_heq
       exact heq_of_eq hspeedEq
     have hLT : L T <= U := by
@@ -987,18 +987,18 @@ theorem intrinsic_jacobi_jet_pair_le_of
       rw [hspeedSq]
       simpa only [u0, zero_smul, add_zero] using hspeed
     have hRraw :=
-      HasCurvDerivBound.curvature_along_le (I := I) P h0
+      CheegerGromov.Pointed.Bounds.HasCurvDerivBound.curvature_along_le (I := I) P h0
         (fun v : Real => f r v) (fun v : Real => W r v)
         (fun v : Real =>
-          Geometry.Riemannian.Variation.varSnd (I := I) f r v)
+          Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f r v)
         (fun v : Real =>
-          Geometry.Riemannian.Variation.varSnd (I := I) f r v) t
+          Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f r v) t
     have hR : L R <= K * L (W r t) := by
       have hmain :
           L R <= C0 * L (W r t) * L T * L T := by
         simpa only [L, R, T,
-          Geometry.Riemannian.Variation.jacobianCurv,
-          Geometry.Riemannian.Variation.curvAlong] using hRraw
+          Comparison.Variation.Covariant.TwoParameterFields.jacobianCurv,
+          Comparison.Variation.Covariant.TwoParameterFields.curvAlong] using hRraw
       calc
         L R <= C0 * L (W r t) * L T * L T := hmain
         _ <= C0 * L (W r t) * U * U := by
@@ -1007,17 +1007,17 @@ theorem intrinsic_jacobi_jet_pair_le_of
           dsimp only [K]
           ring
     have hresEq :
-        Geometry.Riemannian.Variation.covSnd2
+        Comparison.Variation.Covariant.TwoParameterFields.covSnd2
               (I := I) P.metric f W r t + R =
           intrinsicJetResidual (I := I) P.metric hEnorm p u a b n (r, t) := by
       rfl
     have hD2 :
-        Geometry.Riemannian.Variation.covSnd2
+        Comparison.Variation.Covariant.TwoParameterFields.covSnd2
             (I := I) P.metric f W r t =
           intrinsicJetResidual (I := I) P.metric hEnorm p u a b n (r, t) - R :=
       eq_sub_of_add_eq hresEq
     change L
-        (Geometry.Riemannian.Variation.covSnd2
+        (Comparison.Variation.Covariant.TwoParameterFields.covSnd2
           (I := I) P.metric f W r t) <=
       K * L (W r t) + eps
     rw [hD2, sub_eq_add_neg]
@@ -1027,34 +1027,34 @@ theorem intrinsic_jacobi_jet_pair_le_of
             -R) <=
           L (intrinsicJetResidual (I := I) P.metric hEnorm p u a b n (r, t)) +
             L (-R) := by
-        exact Geometry.Riemannian.sqrt_inner_add_le
+        exact DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le
           (I := I) P.metric (f r t)
           (intrinsicJetResidual (I := I) P.metric hEnorm p u a b n (r, t)) (-R)
       _ = L (intrinsicJetResidual
             (I := I) P.metric hEnorm p u a b n (r, t)) + L R := by
         congr 1
         simpa only [L, neg_one_smul, abs_neg, abs_one, one_mul] using
-          (Geometry.Riemannian.sqrt_inner_smul
+          (DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul
             (I := I) P.metric (f r t) (-1 : Real) R)
       _ <= eps + K * L (W r t) := add_le_add (hres t ht) hR
       _ = K * L (W r t) + eps := add_comm _ _
-  have hfr : f r = intrinsicGeodesic (I := I) P.metric hEnorm p u0 := by
+  have hfr : f r = Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 := by
     funext v
     simp only [f, u0, intrinsicLaunch3]
   rw [hfr] at hW0
-  dsimp only [DW, Geometry.Riemannian.Variation.covSnd] at hDW0
+  dsimp only [DW, Comparison.Variation.Covariant.TwoParameterFields.covSnd] at hDW0
   rw [hfr] at hDW0
   have hbounds :=
-    Geometry.Riemannian.VolumeComparison.intrinsicForce_pair
+    Comparison.Volume.Intrinsic.intrinsicForce_pair
       (I := I) P.metric hEnorm p u0 (fun t => W r t)
       hK heps (by norm_num : (0 : Real) < 1)
       (by simpa only [u0, f, intrinsicLaunch3] using hWslice)
       (by simpa only [u0, f, DW, W, intrinsicLaunch3,
-        Geometry.Riemannian.Variation.covSnd] using hDWslice)
+        Comparison.Variation.Covariant.TwoParameterFields.covSnd] using hDWslice)
       (by
         have h := hODE
-        simp only [Geometry.Riemannian.Variation.covSnd,
-          Geometry.Riemannian.Variation.covSnd2] at h ⊢
+        simp only [Comparison.Variation.Covariant.TwoParameterFields.covSnd,
+          Comparison.Variation.Covariant.TwoParameterFields.covSnd2] at h ⊢
         rw [hfr] at h
         exact h)
       hW0 hDW0
@@ -1062,29 +1062,29 @@ theorem intrinsic_jacobi_jet_pair_le_of
     (∀ t ∈ Icc (0 : Real) 1,
       Real.sqrt
           (P.metric.inner
-            (intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
             (W r t) (W r t)) <=
         gronwallBound delta (max K 1) eps t) ∧
       ∀ t ∈ Icc (0 : Real) 1,
         Real.sqrt
             (P.metric.inner
-              (intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
+              (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
               (covDerivAlong (I := I) P.metric
-                (intrinsicGeodesic (I := I) P.metric hEnorm p u0)
+                (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0)
                 (fun s => W r s) t)
               (covDerivAlong (I := I) P.metric
-                (intrinsicGeodesic (I := I) P.metric hEnorm p u0)
+                (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0)
                 (fun s => W r s) t)) <=
           gronwallBound delta (max K 1) eps t
   exact hbounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_jacobi_jets_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
-    (hP : BoundedGeometry (I := I) P)
+    (hP : CheegerGromov.Pointed.Bounds.BoundedGeometry (I := I) P)
     (p : P.M) (u : E) {R U D : Real} (hD : 0 <= D) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -1103,14 +1103,14 @@ theorem intrinsic_jacobi_jets_le
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     letI : ConnectedSpace P.M := hconn
-    let hEnorm : Geometry.Riemannian.IsMetricNorm
+    let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
         (I := I) (M := P.M) P.metric := by
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) P.metric x v
     let leafNorm : E -> E -> IntrinsicJacobiJetAtom -> Real -> Real -> Real :=
       fun a b atom r t =>
@@ -1147,14 +1147,14 @@ theorem intrinsic_jacobi_jets_le
     P.riemBundle_cont (I := I)
   let _ : EMetricSpace P.M := P.emetricSpace (I := I)
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let _ : ConnectedSpace P.M := hconn
-  let hEnorm : Geometry.Riemannian.IsMetricNorm
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
       (I := I) (M := P.M) P.metric := by
     intro x v
     with_unfolding_all
       exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   dsimp only
   intro hu n
@@ -1209,8 +1209,8 @@ theorem intrinsic_jacobi_jets_le
               show TangentSpace I p from u + r • a + (0 : Real) • b
             change Real.sqrt
               (P.metric.inner
-                (intrinsicGeodesic (I := I) P.metric hEnorm p u0 0) b b) <= D
-            rw [intrinsicGeodesic_zero
+                (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 0) b b) <= D
+            rw [Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero
               (I := I) P.metric hEnorm p u0]
             exact hb)
       have hrate : 0 <= jacobiJetGrowthRate hP.C U := (jacobi_jet_growth_rate_pos hP.C U).le
@@ -1256,13 +1256,13 @@ theorem intrinsic_jacobi_jets_le
             change Real.sqrt
               (P.metric.inner
                 (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                (Geometry.Riemannian.Variation.covSnd
+                (Comparison.Variation.Covariant.TwoParameterFields.covSnd
                   (I := I) P.metric
                   (fun s t => intrinsicLaunch3
                     (I := I) P.metric hEnorm p u a b ((s, 0), t))
                   (fun s t => intrinsicLaunchJet
                     (I := I) P.metric hEnorm p u a b 0 (s, t)) r t)
-                (Geometry.Riemannian.Variation.covSnd
+                (Comparison.Variation.Covariant.TwoParameterFields.covSnd
                   (I := I) P.metric
                   (fun s t => intrinsicLaunch3
                     (I := I) P.metric hEnorm p u a b ((s, 0), t))
@@ -1312,7 +1312,7 @@ theorem intrinsic_jacobi_jets_le
           (jacobiJetAtomBound U (jacobiJetBound hP.C U D n))
           (fun atom => atom.atMost n)
           (fun k x v =>
-            HasCurvDerivBound.curv_op_n_le
+            CheegerGromov.Pointed.Bounds.HasCurvDerivBound.curv_op_n_le
               (I := I) P (hP.bound k) x v)
           (r, t)
         · intro atom hatom
@@ -1326,7 +1326,7 @@ theorem intrinsic_jacobi_jets_le
                 show TangentSpace I p from
                   u + r • a + (0 : Real) • b
               have hspeedSq :=
-                intrinsicGeodesic_speedSq_eq
+                Exponential.intrinsicGeodesic_speedSq_eq
                   (I := I) P.metric hEnorm p u0 t
               change Real.sqrt
                   (P.metric.inner
@@ -1344,20 +1344,20 @@ theorem intrinsic_jacobi_jets_le
                     ((IntrinsicJacobiJetAtom.pathT).eval
                       (I := I) P.metric hEnorm p u a b (r, t)) =
                   P.metric.inner p (u + r • a) (u + r • a) by
-                simp only [IntrinsicJacobiJetAtom.eval, intrinsicLaunch3, varSnd]
+                simp only [IntrinsicJacobiJetAtom.eval, intrinsicLaunch3, Comparison.Variation.Covariant.TwoParameterFields.varSnd]
                 change P.metric.inner
-                    (intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
+                    (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 t)
                     (mfderiv 𝓘(Real, Real) I
-                      (fun v => intrinsicGeodesic
+                      (fun v => Exponential.Intrinsic.Geodesic.intrinsicGeodesic
                         (I := I) P.metric hEnorm p u0 v) t 1)
                     (mfderiv 𝓘(Real, Real) I
-                      (fun v => intrinsicGeodesic
+                      (fun v => Exponential.Intrinsic.Geodesic.intrinsicGeodesic
                         (I := I) P.metric hEnorm p u0 v) t 1) =
                   P.metric.inner p (u + r • a) (u + r • a)
                 have hfun :
-                    (fun v => intrinsicGeodesic
+                    (fun v => Exponential.Intrinsic.Geodesic.intrinsicGeodesic
                       (I := I) P.metric hEnorm p u0 v) =
-                      intrinsicGeodesic (I := I) P.metric hEnorm p u0 := rfl
+                      Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) P.metric hEnorm p u0 := rfl
                 rw [hfun, hspeedSq]
                 simp only [u0, zero_smul, add_zero]]
               exact hspeed
@@ -1465,13 +1465,13 @@ theorem intrinsic_jacobi_jets_le
             change Real.sqrt
               (P.metric.inner
                 (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                (Geometry.Riemannian.Variation.covSnd
+                (Comparison.Variation.Covariant.TwoParameterFields.covSnd
                   (I := I) P.metric
                   (fun s t => intrinsicLaunch3
                     (I := I) P.metric hEnorm p u a b ((s, 0), t))
                   (fun s t => intrinsicLaunchJet
                     (I := I) P.metric hEnorm p u a b (n + 1) (s, t)) r t)
-                (Geometry.Riemannian.Variation.covSnd
+                (Comparison.Variation.Covariant.TwoParameterFields.covSnd
                   (I := I) P.metric
                   (fun s t => intrinsicLaunch3
                     (I := I) P.metric hEnorm p u a b ((s, 0), t))
@@ -1497,7 +1497,7 @@ theorem intrinsic_jacobi_jets_le
             (jacobi_jet_bound_le_succ hP.C U D n)
         · exact hnewTime t ht
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi
 
 end

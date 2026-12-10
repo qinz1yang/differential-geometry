@@ -12,8 +12,8 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison Set Filter Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal NNReal
@@ -28,12 +28,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
-      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+      ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
         ∀ (p : CutoffParameters)
           (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -50,7 +50,7 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
               (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                 (Fin.last (sliceHistory F s).eventCount) hl y)
               (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-              (x : standardCapWindow p.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
               B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
                 s.time - (sliceHistory F s).time j.succ ≤
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
@@ -79,7 +79,7 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
         ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ min 1 (ρ - (Real.sqrt 2)⁻¹ / 4 - r) → ∀ᶠ n in atTop,
           ∀ p ∈ riemannianBallOf (s n).metric (y n) (r / Real.sqrt (metricScalarAt (s n).metric (y n))),
             ENNReal.ofReal (v * (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier (s n).metric
                 (riemannianBallOf (s n).metric p (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))))))
     (hA2 : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -98,14 +98,14 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
         ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ min 1 (ρ - (Real.sqrt 2)⁻¹ / 4 - r) → ∀ᶠ n in atTop,
           ∀ p ∈ riemannianBallOf (s n).metric (y n) (r / Real.sqrt (metricScalarAt (s n).metric (y n))),
             ENNReal.ofReal (v * (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier (s n).metric
                 (riemannianBallOf (s n).metric p (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))))) →
-      (∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace ThreeSpace LM)
-          (_ : IsManifold ThreeModel ∞ LM) (_ : T2Space LM)
-          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f ∧
+      (∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM)
+          (_ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ LM) (_ : T2Space LM)
+          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f ∧
         ∃ φ : ∀ k, LM → (s (f k)).stage.Carrier,
           (∃ src : ℕ → Set LM, (∀ k, IsOpen (src k)) ∧ (∀ K : Set LM, IsCompact K → ∀ᶠ k in atTop, K ⊆ src k) ∧
-            (∀ k, x₀ ∈ src k) ∧ (∀ k, ContMDiffOn ThreeModel ThreeModel ∞ (φ k) (src k))) ∧
+            (∀ k, x₀ ∈ src k) ∧ (∀ k, ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k) (src k))) ∧
           (∀ k, φ k x₀ = y (f k)) ∧
           (∀ x : LM, riemannianEDistOf gL x₀ x < ENNReal.ofReal (ρ - (Real.sqrt 2)⁻¹ / 4)) ∧
           (∀ r : ℝ, r < ρ - (Real.sqrt 2)⁻¹ / 4 → IsCompact (riemannianClosedBallOf gL x₀ r)) ∧
@@ -145,14 +145,14 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
         ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ min 1 (ρ - (Real.sqrt 2)⁻¹ / 4 - r) → ∀ᶠ n in atTop,
           ∀ p ∈ riemannianBallOf (s n).metric (y n) (r / Real.sqrt (metricScalarAt (s n).metric (y n))),
             ENNReal.ofReal (v * (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 3) ≤
-              riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s n).stage.Carrier (s n).metric
                 (riemannianBallOf (s n).metric p (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))))) →
-      (∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace ThreeSpace LM)
-          (_ : IsManifold ThreeModel ∞ LM) (_ : T2Space LM)
-          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f ∧
+      (∃ (LM : Type u) (_ : TopologicalSpace LM) (_ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM)
+          (_ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ LM) (_ : T2Space LM)
+          (_ : SigmaCompactSpace LM) (gL : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel LM) (x₀ : LM) (f : ℕ → ℕ), StrictMono f ∧
         ∃ φ : ∀ k, LM → (s (f k)).stage.Carrier,
           (∃ src : ℕ → Set LM, (∀ k, IsOpen (src k)) ∧ (∀ K : Set LM, IsCompact K → ∀ᶠ k in atTop, K ⊆ src k) ∧
-            (∀ k, x₀ ∈ src k) ∧ (∀ k, ContMDiffOn ThreeModel ThreeModel ∞ (φ k) (src k))) ∧
+            (∀ k, x₀ ∈ src k) ∧ (∀ k, ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k) (src k))) ∧
           (∀ k, φ k x₀ = y (f k)) ∧
           (∀ x : LM, riemannianEDistOf gL x₀ x < ENNReal.ofReal (ρ - (Real.sqrt 2)⁻¹ / 4)) ∧
           (∀ r : ℝ, r < ρ - (Real.sqrt 2)⁻¹ / 4 → IsCompact (riemannianClosedBallOf gL x₀ r)) ∧
@@ -178,8 +178,8 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
         Tendsto (fun i => (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹ /
           (sliceSlab F (s i)).flow.scalar (s i).time (x i).val) atTop (𝓝 0) ∧
         ∃ (rho : ℝ) (_ : 0 < rho) (f : ℕ → ℕ) (_ : StrictMono f) (r : ℕ → ℝ) (_ : ∀ n, 0 < r n)
-          (_ : Tendsto r atTop (𝓝 rho)) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (Fc : PointedRiemannianConvergenceMaps
+          (_ : Tendsto r atTop (𝓝 rho)) (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (Fc : Convergence.PointedRiemannianConvergenceMaps
             ({ obj := fun i =>
                 { M := ((sliceSlab F (s i)).restrictIncoming le_rfl
                     (sliceSlab F (s i)).lt le_rfl).terminalRegularOpen
@@ -189,8 +189,8 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
                     ((sliceSlab F (s i)).endpointTerminalLimitMetric
                       ((sliceHistory F (s i)).stage
                         (Fin.last (sliceHistory F (s i)).eventCount))).metric } } :
-              PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-          (Mc : MetricConvergenceData Fc),
+              PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+          (Mc : Convergence.MetricConvergenceData Fc),
           (∀ n, Mc.domain n = CanonicalMetricCompactness.canonicalSourceData Fc n) ∧
           (∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho) ∧
           (∀ R : ℝ, 0 ≤ R → R < rho →
@@ -199,13 +199,13 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
             (scaleMetric ((sliceSlab F (s (f n))).flow.scalar (s (f n)).time (x (f n)).val)
               (zero_lt_one.trans_le (hQ (f n))) ((sliceSlab F (s (f n))).endpointTerminalLimitMetric ((sliceHistory F (s (f n))).stage (Fin.last (sliceHistory F (s (f n))).eventCount))).metric)
             (x (f n)) (r n) ⊆ Fc.target n) ∧
-          (∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ Fc.source n, ∀ v : TangentSpace ThreeModel y,
+          (∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ Fc.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
             (1 - ε) * Pl.metric.inner y v v ≤
               (scaleMetric ((sliceSlab F (s (f n))).flow.scalar (s (f n)).time (x (f n)).val)
                 (zero_lt_one.trans_le (hQ (f n)))
                 ((sliceSlab F (s (f n))).endpointTerminalLimitMetric ((sliceHistory F (s (f n))).stage (Fin.last (sliceHistory F (s (f n))).eventCount))).metric).inner (Fc.map n y)
-                (mfderiv ThreeModel ThreeModel (Fc.map n) y v)
-                (mfderiv ThreeModel ThreeModel (Fc.map n) y v)) ∧
+                (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fc.map n) y v)
+                (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fc.map n) y v)) ∧
           ∃ zz : ∀ n, ((sliceSlab F (s (f n))).restrictIncoming le_rfl (sliceSlab F (s (f n))).lt le_rfl).terminalRegularOpen,
           (∀ n, riemannianEDistOf
             (scaleMetric ((sliceSlab F (s (f n))).flow.scalar (s (f n)).time (x (f n)).val)
@@ -230,7 +230,7 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
               ENNReal.ofReal (σ i) →
             ∀ b : ℝ, 0 < b → b ≤ σ i →
               ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-                riemannianVolumeMeasure ThreeModel
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                   ((sliceSlab F (s i)).restrictIncoming le_rfl
                     (sliceSlab F (s i)).lt le_rfl).terminalRegularOpen
                   ((sliceSlab F (s i)).endpointTerminalLimitMetric

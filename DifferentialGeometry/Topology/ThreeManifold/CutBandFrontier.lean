@@ -23,15 +23,15 @@ noncomputable section
 open Set Function Relation
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
-abbrev TubeDomain := Sphere 2 × Icc (-2 : ℝ) 2
+abbrev TubeDomain := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc (-2 : ℝ) 2
 
 theorem exists_boundaryBijection_of_boundarySliceCorrespondence
     (e : DifferentialGeometry.Topology.ClosedCell 3 → TubeDomain) (he : Continuous e)
     {b : Icc (-2 : ℝ) 2}
-    (hbd : ∀ z : Sphere 2, e (DifferentialGeometry.Topology.sphereToClosedCell z) = (z, b)) :
-    ∃ φ : DifferentialGeometry.Topology.ClosedCell 3 → Sphere 2,
+    (hbd : ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, e (DifferentialGeometry.Topology.sphereToClosedCell z) = (z, b)) :
+    ∃ φ : DifferentialGeometry.Topology.ClosedCell 3 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       Continuous φ ∧
         Function.Bijective (φ ∘ DifferentialGeometry.Topology.sphereToClosedCell) := by
   refine ⟨fun x => (e x).1, continuous_fst.comp he, ?_, ?_⟩
@@ -65,10 +65,10 @@ abbrev Boundary := T.Index × Bool
 def boundaryLevel (b : Bool) : Icc (-2 : ℝ) 2 :=
   if b then ⟨1, by norm_num⟩ else ⟨-1, by norm_num⟩
 
-def boundarySphere (b : T.Boundary) : C(Sphere 2, M) :=
+def boundarySphere (b : T.Boundary) : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, M) :=
   (T.tube b.1).comp ⟨fun y => (y, boundaryLevel b.2), continuous_id.prodMk continuous_const⟩
 
-theorem boundarySphere_mem_core (b : T.Boundary) (y : Sphere 2) :
+theorem boundarySphere_mem_core (b : T.Boundary) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     T.boundarySphere b y ∈ T.core := by
   intro hm
   obtain ⟨a, z, hz, heq⟩ := by
@@ -83,7 +83,7 @@ theorem boundarySphere_mem_core (b : T.Boundary) (y : Sphere 2) :
   rcases b with ⟨b, side⟩
   cases side <;> simp [boundaryLevel] at hcoord <;> rcases hz with ⟨hlo, hhi⟩ <;> linarith
 
-def coreBoundarySphere (b : T.Boundary) : C(Sphere 2, T.core) :=
+def coreBoundarySphere (b : T.Boundary) : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, T.core) :=
   ⟨fun y => ⟨T.boundarySphere b y, T.boundarySphere_mem_core b y⟩,
     (T.boundarySphere b).continuous.subtype_mk _⟩
 
@@ -113,7 +113,7 @@ theorem coreBoundarySphere_disjoint {M : Type*} [TopologicalSpace M]
 theorem coreBoundarySphere_mem_boundary {M : Type*} [TopologicalSpace M]
     (T : TubeSystem M) [ChartedSpace (EuclideanHalfSpace 3) T.core]
     (hcore : (𝓡∂ 3).boundary T.core = ⋃ b, Set.range (T.coreBoundarySphere b))
-    (b : T.Boundary) (y : Sphere 2) :
+    (b : T.Boundary) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     T.coreBoundarySphere b y ∈ (𝓡∂ 3).boundary T.core := by
   rw [hcore]
   exact Set.mem_iUnion.mpr ⟨b, Set.mem_range_self y⟩
@@ -130,11 +130,11 @@ theorem core_eq_univ_of_isEmpty [IsEmpty T.Index] : T.core = univ := by
 
 theorem isPreconnected_closedBand (a : T.Index) :
     IsPreconnected (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) := by
-  let : PreconnectedSpace (Sphere 2) := isPreconnected_iff_preconnectedSpace.mp
-    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) 1)
+  let : PreconnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isPreconnected_iff_preconnectedSpace.mp
+    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
+      (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)
   let : PreconnectedSpace (Icc (-1 : ℝ) 1) := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
-  let j : Sphere 2 × Icc (-1 : ℝ) 1 → TubeDomain :=
+  let j : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc (-1 : ℝ) 1 → TubeDomain :=
     fun q => (q.1,⟨q.2.val,by constructor <;> linarith [q.2.property.1,q.2.property.2]⟩)
   have hj : Continuous j := continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
   have hr : range (T.tube a ∘ j) = T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
@@ -157,7 +157,7 @@ structure Capping {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
   coreEmbedding : Topology.IsEmbedding coreInclusion
   cap : T.Boundary → C(Topology.Manifold.ThreeBall, N)
   capEmbedding : ∀ b, Topology.IsEmbedding (cap b)
-  attaching : T.Boundary → Sphere 2 ≃ₜ Sphere 2
+  attaching : T.Boundary → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2
   boundary_eq : ∀ b y,
     cap b (Topology.Manifold.sphereToThreeBall y) = coreInclusion (T.coreBoundarySphere b (attaching b y))
   exhaustive : Set.range coreInclusion ∪ (⋃ b, Set.range (cap b)) = univ
@@ -273,17 +273,17 @@ theorem childCore_subset_retainedCore [CompactSpace E.tubes.core]
   exact ⟨q', hq'.symm⟩
 end CutCapTopology
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 end
 end cutCapTopology
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
@@ -628,4 +628,4 @@ theorem boundary_incidence_of_finite_ball_complement_component
 
 end
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem

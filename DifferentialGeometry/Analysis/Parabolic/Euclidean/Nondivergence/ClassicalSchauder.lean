@@ -507,7 +507,7 @@ open scoped NNReal RealInnerProductSpace
 
 open DifferentialGeometry.Analysis.Schauder
 
-abbrev ClassicalSchauder.Euc (n : Type*) := EuclideanSpace Real n
+abbrev Nondivergence.ClassicalSchauder.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
@@ -515,16 +515,16 @@ variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem parabolicFrozenMatrixOperator_eq_of_boundedContinuousFunction_jets
     (A : Matrix n n Real)
-    (u dtU : Real → BoundedContinuousFunction (ClassicalSchauder.Euc n) F)
+    (u dtU : Real → BoundedContinuousFunction (Nondivergence.ClassicalSchauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (ClassicalSchauder.Euc n) (ClassicalSchauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (ClassicalSchauder.Euc n)
-      (ClassicalSchauder.Euc n →L[Real] ClassicalSchauder.Euc n →L[Real] F))
-    (p : ParabolicPoint (ClassicalSchauder.Euc n))
+      BoundedContinuousFunction (Nondivergence.ClassicalSchauder.Euc n) (Nondivergence.ClassicalSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Nondivergence.ClassicalSchauder.Euc n)
+      (Nondivergence.ClassicalSchauder.Euc n →L[Real] Nondivergence.ClassicalSchauder.Euc n →L[Real] F))
+    (p : ParabolicPoint (Nondivergence.ClassicalSchauder.Euc n))
     (huTime : HasDerivAt u (dtU p.time) p.time)
-    (hu : ∀ x, HasFDerivAt (u p.time : ClassicalSchauder.Euc n → F) (du p.time x) x)
+    (hu : ∀ x, HasFDerivAt (u p.time : Nondivergence.ClassicalSchauder.Euc n → F) (du p.time x) x)
     (hdu : ∀ x, HasFDerivAt
-      (du p.time : ClassicalSchauder.Euc n → ClassicalSchauder.Euc n →L[Real] F) (d2u p.time x) x) :
+      (du p.time : Nondivergence.ClassicalSchauder.Euc n → Nondivergence.ClassicalSchauder.Euc n →L[Real] F) (d2u p.time x) x) :
     parabolicFrozenMatrixOperator A (fun t x ↦ u t x) p =
       dtU p.time p.space - matrixLap A (d2u p.time p.space) := by
   have htime : HasDerivAt (fun t ↦ u t p.space)
@@ -532,7 +532,7 @@ theorem parabolicFrozenMatrixOperator_eq_of_boundedContinuousFunction_jets
     exact ((BoundedContinuousFunction.evalCLM Real p.space).hasFDerivAt
       |>.comp_hasDerivAt p.time huTime).congr_of_eventuallyEq
         (Filter.Eventually.of_forall (fun _ => rfl))
-  have hspace : hessianCurryEquiv (ClassicalSchauder.Euc n) F
+  have hspace : hessianCurryEquiv (Nondivergence.ClassicalSchauder.Euc n) F
       (parabolicSpatialJet 2 (fun t x ↦ u t x) p) =
         d2u p.time p.space := by
     unfold parabolicSpatialJet
@@ -547,19 +547,19 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_classical_solution
     {alpha Kf Bf X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    (a : n → n → ParabolicPoint (ClassicalSchauder.Euc n) → Real)
-    (p0 : ParabolicPoint (ClassicalSchauder.Euc n))
+    (a : n → n → ParabolicPoint (Nondivergence.ClassicalSchauder.Euc n) → Real)
+    (p0 : ParabolicPoint (Nondivergence.ClassicalSchauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtU g : Real → BoundedContinuousFunction (ClassicalSchauder.Euc n) F)
+    (u dtU g : Real → BoundedContinuousFunction (Nondivergence.ClassicalSchauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (ClassicalSchauder.Euc n) (ClassicalSchauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (ClassicalSchauder.Euc n)
-      (ClassicalSchauder.Euc n →L[Real] ClassicalSchauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (Nondivergence.ClassicalSchauder.Euc n) (Nondivergence.ClassicalSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Nondivergence.ClassicalSchauder.Euc n)
+      (Nondivergence.ClassicalSchauder.Euc n →L[Real] Nondivergence.ClassicalSchauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : ClassicalSchauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Nondivergence.ClassicalSchauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : ClassicalSchauder.Euc n → ClassicalSchauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : Nondivergence.ClassicalSchauder.Euc n → Nondivergence.ClassicalSchauder.Euc n →L[Real] F) (d2u s x) x)
     (hg : ∀ s x, g s x = dtU s x -
       matrixLap (fun i j ↦ a i j p0) (d2u s x))
     (huCont : Continuous u) (hu0 : u 0 = 0)
@@ -584,7 +584,7 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_classical_solution
       spdHeatPotentialSchauderConst (fun i j ↦ a i j p0) hA alpha
         (Kf + X * parabolicMatrixFreezeHolderConst Ka omega)
         (Bf + X * parabolicMatrixFreezeSupConst omega) T := by
-  let Q : Set (ParabolicPoint (ClassicalSchauder.Euc n)) :=
+  let Q : Set (ParabolicPoint (Nondivergence.ClassicalSchauder.Euc n)) :=
     parabolicCylinder (Icc (0 : Real) S) Set.univ
   let A : Matrix n n Real := fun i j ↦ a i j p0
   let Kdefect := X * parabolicMatrixFreezeHolderConst Ka omega
@@ -608,7 +608,7 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_classical_solution
     intro r hr
     rw [BoundedContinuousFunction.norm_le (by positivity)]
     intro x
-    let p : ParabolicPoint (ClassicalSchauder.Euc n) := parabolicPoint r x
+    let p : ParabolicPoint (Nondivergence.ClassicalSchauder.Euc n) := parabolicPoint r x
     have hp : p ∈ Q := ⟨hr, Set.mem_univ x⟩
     have heq := hgfrozen hp
     calc

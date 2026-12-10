@@ -20,10 +20,8 @@ open scoped ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.CellAttachment
 
 abbrev ConnectedSumNeckCylinder :=
   CellBoundary 3 × unitInterval
@@ -728,4 +726,4 @@ theorem simplyConnectedSpace_connectedSumNeck_inter
           (CellBoundary 3) (Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ))))
   exact e.simplyConnectedSpace
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

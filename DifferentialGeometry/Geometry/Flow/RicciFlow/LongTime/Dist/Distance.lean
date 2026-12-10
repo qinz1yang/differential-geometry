@@ -12,33 +12,33 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Dist
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem rate_scaled_eq (ℓ R : ℝ) : 8 / (ℓ / Real.sqrt R) = 8 / ℓ * Real.sqrt R := by
   rw [div_div_eq_mul_div, mul_div_right_comm]
 
-theorem exists_distanceRate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u})
+theorem exists_distanceRate_of_endpointBounds (Hs : ℕ → EventData.ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
-    (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
       ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
     (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
     (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R : ℕ → ℝ) (hR : ∀ᶠ n in atTop, 0 < R n)
-    (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
     (records : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
-      GeometricCutoffRecord (Hs n) e (q n))
+      Surgery.Topology.GeometricCutoffRecord (Hs n) e (q n))
     (hOld : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       ((Hs n).event e).old = ((Hs n).event e).transition.trace.retainedCore)
     (hcan : ∀ n (e : Fin (Hs n).eventCount) (he : T₀ n ≤ (Hs n).time e.succ) b,
       ((records n e he).static b).hasCanonicalWindow)
     (hacc : ∀ n, (q n).modelAccuracy ≤ 1 / 2)
-    (hDm : ∀ n, StandardCap.transitionEnd + 10 < (q n).modelRadius)
+    (hDm : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius)
     (hT₀ : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀ n ≤ (s n : ℝ) - T / R n)
     (hgeom : ∀ D T : ℝ, 0 < D → 0 < T → ∃ ℓ K : ℝ, 0 < ℓ ∧ K * ℓ ^ 2 ≤ 1 ∧ ∀ᶠ n in atTop,
       (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
@@ -58,7 +58,7 @@ theorem exists_distanceRate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u})
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
@@ -66,23 +66,23 @@ theorem exists_distanceRate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u})
         ∀ (he : T₀ n ≤ (Hs n).time e.succ) b,
           (seedTrace n).point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
               ((records n e he).static b).window ''
-                {z : standardCapWindow (q n).modelRadius |
-                  ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+                {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (q n).modelRadius |
+                  ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
             tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
               ((records n e he).static b).window ''
-                {z : standardCapWindow (q n).modelRadius |
-                  ‖z.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
+                {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (q n).modelRadius |
+                  ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10}) ∧
       (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
           (v : ℝ) < t' → (Hs n).time e.castSucc < t' → t' < (Hs n).time e.succ →
-        ∀ z : ((Hs n).stage e.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+        ∀ z : ((Hs n).stage e.castSucc).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           (riemannianEDistOf ((Hs n).stageMetric e.castSucc t')
               ((seedTrace n).point e.castSucc h1 (e.castSucc_lt_succ.le.trans h2)) z <
               ENNReal.ofReal (ℓ / Real.sqrt (R n)) ∨
@@ -108,7 +108,7 @@ theorem exists_distanceRate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u})
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
@@ -143,11 +143,11 @@ theorem exists_distanceRate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u})
       hτ2 hτ3
     rwa [rate_scaled_eq] at h
 
-theorem distanceEstimate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
+theorem distanceEstimate_of_endpointBounds (Hs : ℕ → EventData.ObservedHistory.{u}) {A₀ : ℝ}
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (r : ℕ → ℝ)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
-    (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
       ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
     (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
     (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R : ℕ → ℝ) (hR : ∀ᶠ n in atTop, 0 < R n)
@@ -155,15 +155,15 @@ theorem distanceEstimate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u}) {A
       ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n))
       ((seedTrace n).point ((Hs n).activeStage (s n)) ((Hs n).activeStage_mono (has n))
         ((Hs n).activeStage_mono (hst n))) (A₀ * r n))
-    (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
     (records : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
-      GeometricCutoffRecord (Hs n) e (q n))
+      Surgery.Topology.GeometricCutoffRecord (Hs n) e (q n))
     (hOld : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       ((Hs n).event e).old = ((Hs n).event e).transition.trace.retainedCore)
     (hcan : ∀ n (e : Fin (Hs n).eventCount) (he : T₀ n ≤ (Hs n).time e.succ) b,
       ((records n e he).static b).hasCanonicalWindow)
     (hacc : ∀ n, (q n).modelAccuracy ≤ 1 / 2)
-    (hDm : ∀ n, StandardCap.transitionEnd + 10 < (q n).modelRadius)
+    (hDm : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q n).modelRadius)
     (hT₀ : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀ n ≤ (s n : ℝ) - T / R n)
     (hgeom : ∀ D T : ℝ, 0 < D → 0 < T → ∃ ℓ K : ℝ, 0 < ℓ ∧ K * ℓ ^ 2 ≤ 1 ∧ ∀ᶠ n in atTop,
       (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
@@ -183,7 +183,7 @@ theorem distanceEstimate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u}) {A
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
@@ -191,23 +191,23 @@ theorem distanceEstimate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u}) {A
         ∀ (he : T₀ n ≤ (Hs n).time e.succ) b,
           (seedTrace n).point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
               ((records n e he).static b).window ''
-                {z : standardCapWindow (q n).modelRadius |
-                  ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+                {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (q n).modelRadius |
+                  ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
             tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
               ((records n e he).static b).window ''
-                {z : standardCapWindow (q n).modelRadius |
-                  ‖z.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
+                {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (q n).modelRadius |
+                  ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10}) ∧
       (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
           (v : ℝ) < t' → (Hs n).time e.castSucc < t' → t' < (Hs n).time e.succ →
-        ∀ z : ((Hs n).stage e.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+        ∀ z : ((Hs n).stage e.castSucc).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           (riemannianEDistOf ((Hs n).stageMetric e.castSucc t')
               ((seedTrace n).point e.castSucc h1 (e.castSucc_lt_succ.le.trans h2)) z <
               ENNReal.ofReal (ℓ / Real.sqrt (R n)) ∨
@@ -221,7 +221,7 @@ theorem distanceEstimate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u}) {A
       ∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvs : v ≤ s n), (s n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
         ((Hs n).activeStage_mono hvs) x,
       ∀ hav : aSeed n ≤ v,
         riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage v) v)
@@ -233,11 +233,11 @@ theorem distanceEstimate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u}) {A
     (exists_distanceRate_of_endpointBounds Hs t p aSeed haT seedTrace s hst has y R hR q T₀ records hOld
       hcan hacc hDm hT₀ hgeom)
 
-theorem hwit_of_selection (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' : ℝ}
+theorem hwit_of_selection (Hs : ℕ → EventData.ObservedHistory.{u}) {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
-    (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
       ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
     (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
     (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ᶠ n in atTop, 0 < R n)
@@ -271,7 +271,7 @@ theorem hwit_of_selection (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' : ℝ}
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
@@ -289,11 +289,11 @@ theorem hwit_of_selection (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' : ℝ}
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ s n), (s n : ℝ) - T / R n ≤ v →
       (v : ℝ) < s n → (Hs n).time ((Hs n).activeStage v) < v →
-      ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
         ((Hs n).activeStage_mono hvt) x,
         4 * R n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
           (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1' C2'
+        ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1' C2'
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
           Wt.capTubeHasNeckChart eps := by
   intro D T hD hT
@@ -319,7 +319,7 @@ theorem hwit_of_selection (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' : ℝ}
     (seedTrace n) (y n) hRn hgn hθn.1 hwn hdist x hx v hvt hθv tr hq.le
   exact hW.1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Dist
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

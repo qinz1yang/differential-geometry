@@ -13,19 +13,19 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
 section Recovery
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {x : M}
 
-theorem hasMargins_mono {eps C1 C2 m m' : ℝ} {W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x}
+theorem hasMargins_mono {eps C1 C2 m m' : ℝ} {W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x}
     (h : W.HasMargins m') (hm : m ≤ m') : W.HasMargins m := by
   obtain ⟨hshape, hrad, hin, hout, hdeep⟩ := h
   have hsq : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr W.Q_pos
@@ -39,9 +39,9 @@ theorem hasMargins_mono {eps C1 C2 m m' : ℝ} {W : Geometry.Neck.SpatialCanonic
 
 theorem fineMargin_of_recovery {ηrec ηbad C1r C2r C1 C2 m m' : ℝ} (hη : ηrec ≤ ηbad)
     (hsmall : ηbad < 1 / 11) (hC1 : C1r ≤ C1) (hC2 : C2r ≤ C2) (hm : m ≤ m')
-    {W : Geometry.Neck.SpatialCanonicalWitness g ηrec C1r C2r x} (hc : W.capTubeHasNeckChart ηrec)
+    {W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ηrec C1r C2r x} (hc : W.capTubeHasNeckChart ηrec)
     (hW : W.HasMargins m') :
-    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g ηbad C1 C2 x,
+    ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ηbad C1 C2 x,
       W'.capTubeHasNeckChart ηbad ∧ W'.HasMargins m :=
   ⟨(W.monoEps hη hsmall).enlargeConstants hC1 hC2,
     (hc.mono_eps hη hsmall hη hsmall).enlarge_constants hC1 hC2,
@@ -50,42 +50,45 @@ theorem fineMargin_of_recovery {ηrec ηbad C1r C2r C1 C2 m m' : ℝ} (hη : ηr
 end Recovery
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηfine ηout C1 C2 m : ℝ} {k : ℕ}
 
-theorem frequently_not_fineMargin (D : E.BufferedFootprintData p q ηout C1 C2 m k)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.frequently_not_fineMargin (D : E.BufferedFootprintData p q ηout C1 C2 m k)
     (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2)) {C1out C2out : ℝ} (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out)
-    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
-    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n)) ηfine
+    ∃ᶠ n in atTop, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n)) ηfine
       C1 C2 p, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m := by
   intro h
-  exact hnot (spatialWitness_of_bufferedTransfer
-    (BufferedTransferData.ofFootprint D hle (h.mono fun _ hn => not_not.mp hn)) h1 h2)
+  exact hnot (EventData.MetricCutCapEvent.spatialWitness_of_bufferedTransfer
+    (EventData.MetricCutCapEvent.BufferedTransferData.ofFootprint D hle (h.mono fun _ hn => not_not.mp hn)) h1 h2)
 
 end MetricCutCapEvent
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem stageMetric_slab_heq {H : ObservedHistory.{u}} (i : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageMetric_slab_heq {H : EventData.ObservedHistory.{u}} (i : Fin H.eventCount)
     {t : Icc (0 : ℝ) H.horizon} (h0 : H.time i.castSucc ≤ t) (h1 : (t : ℝ) < H.time i.succ) :
     HEq (H.stageMetric (H.activeStage t) t) ((H.event i).incoming.flow.metric t) :=
-  (stageMetric_heq_of_idx H (H.activeStage_eq_castSucc i t h0 h1) _).trans
-    (heq_of_eq (stageMetric_castSucc_apply i _))
+  (EventData.ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_eq_castSucc i t h0 h1) _).trans
+    (heq_of_eq (EventData.ObservedHistory.stageMetric_castSucc_apply i _))
 
 end ObservedHistory
 
 namespace GeometricCutoffRecord
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : Surgery.Topology.CutoffParameters}
 
-theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.stage_class_localizedBad (R : Surgery.Topology.GeometricCutoffRecord H i p)
     {ηfine ηout C1 C2 m C1out C2out : ℝ} {k : ℕ} {Ctime : ℝ≥0}
     (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ηout C1out C2out
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.event i).outputMetric ηout C1out C2out
         ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart ηout)
     {y : (H.stageAt (H.stageTime i.succ)).Carrier}
     (seed : ∀ t : Icc (0 : ℝ) H.horizon, (H.stageAt t).Carrier) {L : ℝ} {D0 : ℝ≥0∞}
@@ -99,7 +102,7 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
               (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ)) y))))
     (hsel : ¬ H.HasSpatialCanonicalTimeControl ηout C1out C2out Ctime (H.stageTime i.succ) y) :
     LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1 C2 z,
+      (fun t z => ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1 C2 z,
         W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
       (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
       (fun t z => riemannianEDistOf (H.stageMetric (H.activeStage t) t) (seed t) z)
@@ -109,21 +112,21 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
   have hP : H.stageAt (H.stageTime i.succ) = H.stage i.succ :=
     congrArg H.stage (H.activeStage_stageTime i.succ)
   obtain ⟨q, hq⟩ : ∃ q : (H.stage i.succ).Carrier, HEq y q :=
-    ⟨cast (congrArg OrientedThreeStage.Carrier hP) y, (cast_heq _ _).symm⟩
+    ⟨cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hP) y, (cast_heq _ _).symm⟩
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
+    (EventData.ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
   rcases R.postCover q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
   · exact (R.false_of_stage_cap hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
   obtain ⟨D, hD⟩ := hfoot p' q hq hcross
-  have hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ηout C1out C2out q,
+  have hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.event i).outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout := fun hW =>
-    hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
+    hsel ((EventData.ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
       (Or.inl (H.boundary_of_stageTime i.succ))).mpr
-        ((ObservedHistory.spatial_iff_heq hP hg hq).mpr hW))
-  have hfreq := MetricCutCapEvent.frequently_not_fineMargin D hle h1 h2 hnot
-  have hRy := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
+        ((EventData.ObservedHistory.spatial_iff_heq hP hg hq).mpr hW))
+  have hfreq := EventData.MetricCutCapEvent.frequently_not_fineMargin D hle h1 h2 hnot
+  have hRy := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.metricScalarAt_eq_of_heq hP hg hq
   intro δ hδ ε hε
   have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.metric (D.v n)) p' /
       metricScalarAt (H.event i).outputMetric q - 1| < ε := by
@@ -138,9 +141,9 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
   have hPt : H.stageAt t = H.stage i.castSucc :=
     congrArg H.stage (H.activeStage_eq_castSucc i t ht0 ht1)
   obtain ⟨z, hz⟩ : ∃ z : (H.stageAt t).Carrier, HEq z p' :=
-    ⟨cast (congrArg OrientedThreeStage.Carrier hPt).symm p', cast_heq _ _⟩
-  have hsc := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hPt (ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
-  refine ⟨t, z, hn1, ht1, fun hW => hbad ((ObservedHistory.exists_witness_with_margins_slab_iff i ht0 ht1
+    ⟨cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hPt).symm p', cast_heq _ _⟩
+  have hsc := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.metricScalarAt_eq_of_heq hPt (EventData.ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
+  refine ⟨t, z, hn1, ht1, fun hW => hbad ((EventData.ObservedHistory.exists_witness_with_margins_slab_iff i ht0 ht1
     hz).mp hW), ?_, hn3 t z rfl hz⟩
   change |metricScalarAt (H.stageMetric (H.activeStage t) t) z / _ - 1| < ε
   rw [hsc, hRy]
@@ -148,4 +151,4 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

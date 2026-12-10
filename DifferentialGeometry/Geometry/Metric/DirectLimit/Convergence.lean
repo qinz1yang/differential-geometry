@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.SmoothSeqSystem
 
 open Filter Set
-open CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

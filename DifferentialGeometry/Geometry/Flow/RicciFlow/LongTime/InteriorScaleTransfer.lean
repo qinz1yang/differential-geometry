@@ -14,7 +14,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff ENNReal
 
@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime.LateCutFamily
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem cutPiece_normalized_transfer (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
@@ -32,12 +32,12 @@ theorem cutPiece_normalized_transfer (L : DifferentialGeometry.RicciFlow.LongTim
     (hD : ENNReal.ofReal 10 <
       distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p)
     (r : ℝ) (hr : 0 < r) (hr9 : r ≤ 9) :
-    (ENNReal.ofReal r < curvatureRadius (L.metric j C i) p →
+    (ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j C i) p →
       ∀ q ∈ riemannianBallOf (slices j).normalizedMetric
         (cutPieceMap (L.decomposition j C) i p).val r,
         SectionalBoundedBelowAt (slices j).normalizedMetric q (-(r ^ 2)⁻¹)) ∧
-    ballVolume (L.metric j C i) p r =
-      ballVolume (slices j).normalizedMetric (cutPieceMap (L.decomposition j C) i p).val r ∧
+    DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j C i) p r =
+      DifferentialGeometry.Geometry.Measure.ballVolume (slices j).normalizedMetric (cutPieceMap (L.decomposition j C) i p).val r ∧
     (∀ k : ℕ, ∀ q ∈ riemannianBallOf (L.metric j C i) p r,
       ∃ q' ∈ riemannianBallOf (slices j).normalizedMetric
         (cutPieceMap (L.decomposition j C) i p).val r,
@@ -53,18 +53,18 @@ theorem cutPiece_normalized_transfer (L : DifferentialGeometry.RicciFlow.LongTim
     lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (hr9.trans (by norm_num))) hD
   obtain ⟨hball, hscale, hvol, hnorm⟩ :=
     DifferentialGeometry.RicciFlow.LongTime.LateCutFamily.cutPiece_ball_tests L j C i p hd
-  have hRc : curvatureRadius ((slices j).componentMetric C) x =
-      curvatureRadius (slices j).normalizedMetric x.val :=
-    curvatureRadius_restrictOpen_of_isClosed (slices j).normalizedMetric U hU x
+  have hRc : CurvatureRadius.curvatureRadius ((slices j).componentMetric C) x =
+      CurvatureRadius.curvatureRadius (slices j).normalizedMetric x.val :=
+    CurvatureRadius.curvatureRadius_restrictOpen_of_isClosed (slices j).normalizedMetric U hU x
   have hedist : ∀ y : U, riemannianEDistOf ((slices j).componentMetric C) x y =
       riemannianEDistOf (slices j).normalizedMetric x.val y.val := fun y =>
     riemannianEDistOf_restrictOpen_of_isClosed (slices j).normalizedMetric U hU x y
   refine ⟨fun hlt q hq => ?_, ?_, fun k q hq => ?_⟩
-  · refine sectionalBoundedBelowAt_of_lt_curvatureRadius _ ?_ hq
+  · refine CurvatureRadius.sectionalBoundedBelowAt_of_lt_curvatureRadius _ ?_ hq
     rw [← hRc]
     exact hscale.mp hlt
   · rw [hvol]
-    exact Integral.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed (slices j).normalizedMetric U hU x r
+    exact Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed (slices j).normalizedMetric U hU x r
   · have hqc : cutPieceMap (L.decomposition j C) i q ∈
         riemannianBallOf ((slices j).componentMetric C) x r := by
       rw [← hball]; exact mem_image_of_mem _ hq

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.Restriction
 public section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry

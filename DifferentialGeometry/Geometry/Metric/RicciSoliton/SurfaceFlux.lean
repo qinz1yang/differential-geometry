@@ -16,8 +16,8 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -116,7 +116,7 @@ theorem normalizedGradientRicciSoliton_regularized_gradient_integral_eq_zero
     exact hd_smooth.inv₀ hd_ne
   let X := Connection.sectionSmul (I := I) (fun y : M => (d y)⁻¹)
     hphi_smooth (gradG (I := I) g f)
-  have hzero := integral_divergence_eq_zero_of_compact (I := I) g X
+  have hzero := Analysis.Integration.DivergenceTheorem.Global.integral_divergence_eq_zero_of_compact (I := I) g X
   have hpoint : ∀ y : M,
       divergenceG (I := I) g X y =
         ε * (1 - metricScalarAt (I := I) (M := M) g y) *

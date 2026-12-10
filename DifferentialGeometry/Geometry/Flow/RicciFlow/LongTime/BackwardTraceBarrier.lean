@@ -14,13 +14,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regularCrossing_of_budget {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem regularCrossing_of_budget {H : EventData.ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₀ B r : ℝ} (hC₀ : 0 < C₀)
     (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
@@ -37,7 +37,7 @@ theorem regularCrossing_of_budget {H : ObservedHistory.{u}} {j : Fin H.eventCoun
     nlinarith [mul_pos (sub_pos.mpr hbud) hr2]
   exact exists_regularCrossing_of_scalar_lt R hC₀ hr hscale hrc hnom q (lt_of_le_of_lt hq hlt)
 
-theorem ball_subset_interior_range {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem ball_subset_interior_range {H : EventData.ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₀ B r : ℝ} (hC₀ : 0 < C₀)
     (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
@@ -65,13 +65,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem strip_barrier (H : ObservedHistory.{u}) {p : CutoffParameters}
+theorem strip_barrier (H : EventData.ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {B C₀ r ρ : ℝ} (hC₀ : 0 < C₀) (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
     (hscale : ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
@@ -116,7 +116,7 @@ theorem strip_barrier (H : ObservedHistory.{u}) {p : CutoffParameters}
   exact hU.trans (ball_subset_interior_range (records i) hC₀ hr hbud (hscale i) (hrc i hwin)
     (hnom i hwin) _ hball)
 
-theorem strip_hbar (H : ObservedHistory.{u}) {p : CutoffParameters}
+theorem strip_hbar (H : EventData.ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {B C₀ r ρ : ℝ} (hC₀ : 0 < C₀) (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
     (hscale : ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
@@ -148,7 +148,7 @@ theorem strip_hbar (H : ObservedHistory.{u}) {p : CutoffParameters}
   exact strip_barrier H records hC₀ hr hbud hscale ha'e hea hrc hnom Y hBig i hf hl U
     (hU.trans fun q hq => lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal h20))
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem strip_barrier_slice (Hp : AnalyticSurgeryProfile F δ)

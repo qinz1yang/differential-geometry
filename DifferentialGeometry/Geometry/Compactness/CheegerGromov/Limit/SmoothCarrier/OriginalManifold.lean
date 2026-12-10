@@ -13,10 +13,10 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_smoothCarrier_metric_of_secondCountable
     {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ChartedSpace E X]
@@ -29,7 +29,7 @@ theorem exists_smoothCarrier_metric_of_secondCountable
       IsManifold.of_le (n := ((K + 1 : ℕ) : ℕ∞ω)) (by exact_mod_cast Nat.succ_pos K)
     ∀ G : ContMDiffRiemannianMetric 𝓘(ℝ, E) (K : ℕ∞ω) E
         (TangentSpace 𝓘(ℝ, E) : X → Type _),
-      ∃ (s : Set X) (A : SmoothCompatibleAtlas E X s),
+      ∃ (s : Set X) (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X s),
         s.Countable ∧
         A.IsCompatible (chartAt E : X → OpenPartialHomeomorph X E) (K + 1) ∧
         (∃ f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier A) X (K + 1),
@@ -86,7 +86,7 @@ theorem exists_smoothCarrier_metric_of_secondCountable
     IsManifold.of_le (n := ((K + 1 : ℕ) : ℕ∞ω))
       (by exact_mod_cast Nat.succ_le_succ hK)
   obtain ⟨s, hs, _, A, _, _, _, _, _, _, hA⟩ :=
-    exists_smoothCompatibleAtlas_of_lindelof (E := E) (X := X) (r := K + 1)
+    DifferentialGeometry.Topology.Manifold.exists_smoothCompatibleAtlas_of_lindelof (E := E) (X := X) (r := K + 1)
       (Nat.succ_pos K)
   have hto : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) (K + 1) (SmoothCarrier.toBase A) :=
     SmoothCarrier.contMDiff_toBase_of_chartAt A (chartAt E) (fun y => mem_range_self y) hA
@@ -119,4 +119,4 @@ theorem exists_smoothCarrier_metric_of_secondCountable
       isometry_toFun := fun x y => (hedist x y).symm }
   exact e.completeSpace_iff
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier

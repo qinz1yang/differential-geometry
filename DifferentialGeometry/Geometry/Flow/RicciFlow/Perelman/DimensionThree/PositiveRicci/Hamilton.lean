@@ -15,8 +15,8 @@ noncomputable section
 universe u uE uH
 
 namespace DifferentialGeometry
-namespace RicciFlow
-namespace HamiltonPositiveRicci
+namespace RicciFlow.Perelman.DimensionThree.PositiveRicci
+
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -49,8 +49,8 @@ theorem hamilton_positive_ricci
     (constant_positive_sectional_curvature_iff_spherical_space_form
       (I := I) (M := M) hM).1 hconst⟩
 
-end HamiltonPositiveRicci
-end RicciFlow
+
+end RicciFlow.Perelman.DimensionThree.PositiveRicci
 end DifferentialGeometry
 
 section Cover
@@ -74,7 +74,7 @@ theorem exists_spherical_cover_of_admits_positive_ricci
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p) ∧
       ∀ x : M, Finite (FundamentalGroup M x) := by
   exact exists_spherical_cover_of_admits_constant_positive_sectional_curvature hM
-    (DifferentialGeometry.RicciFlow.HamiltonPositiveRicci.hamilton_positive_ricci
+    (DifferentialGeometry.RicciFlow.Perelman.DimensionThree.PositiveRicci.hamilton_positive_ricci
       (I := 𝓡 3) (M := M) hM hpos).1
 
 end DifferentialGeometry.Geometry

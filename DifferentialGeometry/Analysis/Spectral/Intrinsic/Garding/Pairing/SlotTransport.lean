@@ -32,15 +32,13 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
@@ -48,9 +46,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -61,66 +59,66 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance slotPairTensorRSModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedAddCommGroup r s
 
 private local instance slotPairTensorRSModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedSpace r s
 
 private local instance slotPairTensorRSTotalSpaceTopology (r s : ℕ) :
     TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x)) :=
-  Tensor0SBundle.tensorRSBundleTopology r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleTopology r s
 
 private local instance slotPairTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  Tensor0SBundle.tensorRSBundleFiber r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleFiber r s
 
 omit [BoundarylessManifold I M] in
 theorem slot_pair_step (g : SmoothRiemannianMetric I M) (σ k : ℕ)
     (C : SmoothCcTensor g σ σ) (V : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (oneMinusConnLapSmoothIter (I := I) g 0 σ (k + 1) V).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 σ σ C V).toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 σ σ C V).toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
           (oneMinusConnLapSmoothIter (I := I) g 0 σ k V).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 σ σ C V).toFun +
-        tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 σ σ C V).toFun +
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) k
               (covGrad (I := I) (M := M) g 0 σ V) +
             ∑ i ∈ Finset.range k,
               oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i
                 (pointwiseTensorCurv (I := I) (M := M) g σ
                   (oneMinusConnLapSmoothIter (I := I) g 0 σ (k - 1 - i) V))).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 σ (σ + 1)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 σ (σ + 1)
               (covGrad (I := I) (M := M) g σ σ C) V +
-            ccOperatorFieldComp (I := I) (M := M) g 0 (σ + 1) (σ + 1)
-              (slotExtend (I := I) (M := M) g σ σ C)
+            DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + 1) (σ + 1)
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g σ σ C)
               (covGrad (I := I) (M := M) g 0 σ V)).toFun := by
   rw [oneMinusConnLapSmoothIter_succ]
   rw [oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
     (I := I) (M := M) g 0 σ]
   rw [DifferentialGeometry.Analysis.Spectral.covGrad_iterL (I := I) (M := M) g σ k V]
-  rw [covGrad_operatorFieldComposition_eq (I := I) (M := M) g 0 σ σ C V]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.covGrad_operatorFieldComposition_eq (I := I) (M := M) g 0 σ σ C V]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem l2_zero_left (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (0 : SmoothCcTensor g 0 σ).toFun Z.toFun = 0 := by
   rw [SmoothCcTensor.toFun_zero]
-  exact tensorL2Inner_zero_left (I := I) (M := M) g 0 σ Z.toFun
+  exact Integration.L2.Pairing.tensorL2Inner_zero_left (I := I) (M := M) g 0 σ Z.toFun
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem l2_add_left (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (A B Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ (A + B).toFun Z.toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ A.toFun Z.toFun +
-        tensorL2Inner (I := I) (M := M) g 0 σ B.toFun Z.toFun := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (A + B).toFun Z.toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ A.toFun Z.toFun +
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ B.toFun Z.toFun := by
   rw [SmoothCcTensor.toFun_add]
-  exact tensorL2Inner_add_left (I := I) (M := M) g 0 σ A.toFun B.toFun Z.toFun
+  exact Integration.L2.Pairing.tensorL2Inner_add_left (I := I) (M := M) g 0 σ A.toFun B.toFun Z.toFun
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A Z)
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) B Z)
 
@@ -128,11 +126,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem l2_add_right (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (Z A B : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (A + B).toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun A.toFun +
-        tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun B.toFun := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (A + B).toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun A.toFun +
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun B.toFun := by
   rw [SmoothCcTensor.toFun_add]
-  exact tensorL2Inner_add_right (I := I) (M := M) g 0 σ Z.toFun A.toFun B.toFun
+  exact Integration.L2.Pairing.tensorL2Inner_add_right (I := I) (M := M) g 0 σ Z.toFun A.toFun B.toFun
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) Z A)
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) Z B)
 
@@ -140,10 +138,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem l2_sum_left (g : SmoothRiemannianMetric I M) (σ c : ℕ)
     (f : ℕ → SmoothCcTensor g 0 σ) (Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (∑ i ∈ Finset.range c, f i).toFun Z.toFun =
       ∑ i ∈ Finset.range c,
-        tensorL2Inner (I := I) (M := M) g 0 σ (f i).toFun Z.toFun := by
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (f i).toFun Z.toFun := by
   induction c with
   | zero =>
       rw [Finset.range_zero, Finset.sum_empty, Finset.sum_empty]
@@ -155,14 +153,14 @@ private theorem l2_sum_left (g : SmoothRiemannianMetric I M) (σ c : ℕ)
 
 private def slotEnergy (g : SmoothRiemannianMetric I M) (σ k : ℕ)
     (C : SmoothCcTensor g σ σ) (V : SmoothCcTensor g 0 σ) : ℝ :=
-  tensorL2Inner (I := I) (M := M) g 0 σ
+  Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
     (oneMinusConnLapSmoothIter (I := I) g 0 σ k V).toFun
-    (ccOperatorFieldComp (I := I) (M := M) g 0 σ σ C V).toFun
+    (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 σ σ C V).toFun
 
 private def slotStage (g : SmoothRiemannianMetric I M) (σ m k : ℕ)
     (C : SmoothCcTensor g σ σ) (V : SmoothCcTensor g 0 σ) : ℝ :=
   slotEnergy (I := I) (M := M) g (σ + m) k
-    (slotExtendIter (I := I) (M := M) g σ σ m C)
+    (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g σ σ m C)
     (iteratedCovGrad (I := I) g 0 σ m V)
 
 omit [BoundarylessManifold I M] in
@@ -170,28 +168,28 @@ private theorem slot_step_exp (g : SmoothRiemannianMetric I M) (σ k : ℕ)
     (C : SmoothCcTensor g σ σ) (V : SmoothCcTensor g 0 σ) :
     slotEnergy (I := I) (M := M) g σ (k + 1) C V =
       slotEnergy (I := I) (M := M) g σ k C V +
-      tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
         (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) k
           (covGrad (I := I) (M := M) g 0 σ V)).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 σ (σ + 1)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 σ (σ + 1)
           (covGrad (I := I) (M := M) g σ σ C) V).toFun +
       slotEnergy (I := I) (M := M) g (σ + 1) k
-        (slotExtend (I := I) (M := M) g σ σ C)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g σ σ C)
         (covGrad (I := I) (M := M) g 0 σ V) +
       ∑ i ∈ Finset.range k,
-        tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g σ
               (oneMinusConnLapSmoothIter (I := I) g 0 σ (k - 1 - i) V))).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 σ (σ + 1)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 σ (σ + 1)
             (covGrad (I := I) (M := M) g σ σ C) V).toFun +
       ∑ i ∈ Finset.range k,
-        tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g σ
               (oneMinusConnLapSmoothIter (I := I) g 0 σ (k - 1 - i) V))).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + 1) (σ + 1)
-            (slotExtend (I := I) (M := M) g σ σ C)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + 1) (σ + 1)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g σ σ C)
             (covGrad (I := I) (M := M) g 0 σ V)).toFun := by
   rw [slotEnergy, slot_pair_step (I := I) (M := M) g σ k C V]
   rw [l2_add_left (I := I) (M := M) g (σ + 1)]
@@ -254,7 +252,7 @@ private def ShiftWin (g : SmoothRiemannianMetric I M)
     (cc : ℕ → ℝ) : Prop :=
   ∀ (V : SmoothCcTensor g 0 sigma) (p : ℕ),
     ‖iteratedCovGrad (I := I) g 0 c p
-      (ccOperatorFieldComp (I := I) (M := M) g 0 (sigma + m) c Phi
+      (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (sigma + m) c Phi
         (iteratedCovGrad (I := I) g 0 sigma m V))‖ ≤
       cc p * ∑ j ∈ Finset.range (p + m + 1),
         ‖iteratedCovGrad (I := I) g 0 sigma j V‖
@@ -268,7 +266,7 @@ private theorem app_shift_win (g : SmoothRiemannianMetric I M)
     exists_operatorFieldApplication_iteratedCovGrad_l2_window_bound
       (I := I) (M := M) g (σ + m) c Φ
   refine ⟨cc, hcc_nn, fun V p => ?_⟩
-  rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g (σ + m) c]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g (σ + m) c]
   refine le_trans (hcc (iteratedCovGrad (I := I) g 0 σ m V) p) ?_
   refine mul_le_mul_of_nonneg_left ?_ (hcc_nn p)
   have hshift := jet_shift_le (I := I) (M := M) g σ m (p + 1) V
@@ -287,7 +285,7 @@ private theorem shift_win_of_bdd (g : SmoothRiemannianMetric I M)
   obtain ⟨cc, hcc_nn, hcc⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) g (sigma + m) c Phi A B hB_nn hB
   refine ⟨cc, hcc_nn, fun t ht V p => ?_⟩
-  rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g (sigma + m) c]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g (sigma + m) c]
   refine le_trans (hcc t ht (iteratedCovGrad (I := I) g 0 sigma m V) p) ?_
   refine mul_le_mul_of_nonneg_left ?_ (hcc_nn p)
   have hshift := jet_shift_le (I := I) (M := M) g sigma m (p + 1) V
@@ -304,33 +302,33 @@ private theorem slot_iter_bdd (g : SmoothRiemannianMetric I M) (sigma : ℕ)
     ∀ m i t, t ∈ A → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g (sigma + m) ((sigma + m) + i) x
         ((iteratedCovGrad (I := I) g (sigma + m) (sigma + m) i
-          (slotExtendIter (I := I) (M := M) g sigma sigma m (C t))).toSection x) ≤
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t))).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ m * B i := by
   intro m
   induction m with
   | zero =>
       intro i t ht x
-      simpa only [slotExtendIter, Nat.add_zero, pow_zero, one_mul] using hB i t ht x
+      simpa only [Calculus.CovariantDerivative.OperatorApplication.slotExtendIter, Nat.add_zero, pow_zero, one_mul] using hB i t ht x
   | succ m ih =>
       intro i t ht x
       have hslot := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g
         (sigma + m) (sigma + m)
-        (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)) i x
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t)) i x
       have hprev := ih i t ht x
       calc
         riemannianFiberNormSq (I := I) (M := M) g
               (sigma + Nat.succ m) ((sigma + Nat.succ m) + i) x
               ((iteratedCovGrad (I := I) g (sigma + Nat.succ m)
                 (sigma + Nat.succ m) i
-                (slotExtendIter (I := I) (M := M) g sigma sigma
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma
                   (Nat.succ m) (C t))).toSection x) ≤
             (Module.finrank ℝ E : ℝ) *
               riemannianFiberNormSq (I := I) (M := M) g
                 (sigma + m) ((sigma + m) + i) x
                 ((iteratedCovGrad (I := I) g (sigma + m) (sigma + m) i
-                  (slotExtendIter (I := I) (M := M) g sigma sigma m
+                  (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m
                     (C t))).toSection x) := by
-              simpa only [slotExtendIter, Nat.add_succ] using hslot
+              simpa only [Calculus.CovariantDerivative.OperatorApplication.slotExtendIter, Nat.add_succ] using hslot
         _ ≤ (Module.finrank ℝ E : ℝ) *
               ((Module.finrank ℝ E : ℝ) ^ m * B i) :=
             mul_le_mul_of_nonneg_left hprev (by positivity)
@@ -343,13 +341,13 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
     (cC cD cE : ℕ → ℝ) (hcC_nn : ∀ p, 0 ≤ cC p)
     (hcD_nn : ∀ p, 0 ≤ cD p) (hcE_nn : ∀ p, 0 ≤ cE p)
     (hcC : ∀ t, t ∈ A → ShiftWin (I := I) (M := M) g σ m (σ + m)
-      (slotExtendIter (I := I) (M := M) g σ σ m (C t)) cC)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g σ σ m (C t)) cC)
     (hcD : ∀ t, t ∈ A → ShiftWin (I := I) (M := M) g σ m ((σ + m) + 1)
       (covGrad (I := I) (M := M) g (σ + m) (σ + m)
-        (slotExtendIter (I := I) (M := M) g σ σ m (C t))) cD)
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g σ σ m (C t))) cD)
     (hcE : ∀ t, t ∈ A → ShiftWin (I := I) (M := M) g σ (m + 1) ((σ + m) + 1)
-      (slotExtend (I := I) (M := M) g (σ + m) (σ + m)
-        (slotExtendIter (I := I) (M := M) g σ σ m (C t))) cE) :
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (σ + m) (σ + m)
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g σ σ m (C t))) cE) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t, t ∈ A → ∀ V : SmoothCcTensor g 0 σ,
       |slotStage (I := I) (M := M) g σ m (k + 1) (C t) V -
         slotStage (I := I) (M := M) g σ (m + 1) k (C t) V| ≤
@@ -359,21 +357,21 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
           ‖iteratedCovGrad (I := I) g 0 σ j V‖)) := by
   classical
   let Cm : α → SmoothCcTensor g (σ + m) (σ + m) := fun t =>
-    slotExtendIter (I := I) (M := M) g σ σ m (C t)
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g σ σ m (C t)
   let D : α → SmoothCcTensor g (σ + m) ((σ + m) + 1) := fun t =>
     covGrad (I := I) (M := M) g (σ + m) (σ + m) (Cm t)
   let E₁ : α → SmoothCcTensor g ((σ + m) + 1) ((σ + m) + 1) := fun t =>
-    slotExtend (I := I) (M := M) g (σ + m) (σ + m) (Cm t)
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (σ + m) (σ + m) (Cm t)
   obtain ⟨CZ, hCZ_nn, hCZ⟩ :=
     iterL_window_pair (I := I) (M := M) g σ (σ + m) k (k / 2)
       m m (m + k + 1) (m + k) (by omega) (by omega) (by omega)
       (fun _ => 1) cC (fun _ => zero_le_one) hcC_nn
   have hADEx : ∃ CAD : ℝ, 0 ≤ CAD ∧ ∀ t, t ∈ A →
       ∀ V : SmoothCcTensor g 0 σ,
-      |tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
         (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) k
           (iteratedCovGrad (I := I) g 0 σ (m + 1) V)).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
           (iteratedCovGrad (I := I) g 0 σ m V)).toFun| ≤
         CAD * ((∑ j ∈ Finset.range (m + k + 1),
             ‖iteratedCovGrad (I := I) g 0 σ j V‖) *
@@ -388,7 +386,7 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
       refine ⟨CAD, hCAD_nn, fun t ht V => ?_⟩
       have h := hCAD V
         (iteratedCovGrad (I := I) g 0 σ (m + 1) V)
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
           (iteratedCovGrad (I := I) g 0 σ m V))
         (fun p => jet_one_win (I := I) (M := M) g σ (m + 1) V p)
         (hcD t ht V)
@@ -403,7 +401,7 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
       refine ⟨CAD, hCAD_nn, fun t ht V => ?_⟩
       have h := hCAD V
         (iteratedCovGrad (I := I) g 0 σ (m + 1) V)
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
           (iteratedCovGrad (I := I) g 0 σ m V))
         (fun p => jet_one_win (I := I) (M := M) g σ (m + 1) V p)
         (hcD t ht V)
@@ -412,12 +410,12 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
   obtain ⟨CAD, hCAD_nn, hCAD⟩ := hADEx
   have hCDEx : ∀ i : ℕ, ∃ Ki : ℝ, 0 ≤ Ki ∧
       ∀ t, t ∈ A → ∀ (V : SmoothCcTensor g 0 σ), i < k →
-        |tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+        |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g (σ + m)
               (oneMinusConnLapSmoothIter (I := I) g 0 (σ + m) (k - 1 - i)
                 (iteratedCovGrad (I := I) g 0 σ m V)))).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
             (iteratedCovGrad (I := I) g 0 σ m V)).toFun| ≤
           Ki * ((∑ j ∈ Finset.range (m + k + 1),
               ‖iteratedCovGrad (I := I) g 0 σ j V‖) *
@@ -432,7 +430,7 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
       refine ⟨Ki, hKi_nn, fun t ht V _ => ?_⟩
       have h := hKi V
         (iteratedCovGrad (I := I) g 0 σ m V)
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t)
           (iteratedCovGrad (I := I) g 0 σ m V))
         (fun p => jet_one_win (I := I) (M := M) g σ m V p)
         (hcD t ht V)
@@ -442,12 +440,12 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
   choose KD hKD_nn hKD using hCDEx
   have hCEEx : ∀ i : ℕ, ∃ Ki : ℝ, 0 ≤ Ki ∧
       ∀ t, t ∈ A → ∀ (V : SmoothCcTensor g 0 σ), i < k →
-        |tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+        |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g (σ + m)
               (oneMinusConnLapSmoothIter (I := I) g 0 (σ + m) (k - 1 - i)
                 (iteratedCovGrad (I := I) g 0 σ m V)))).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t)
             (iteratedCovGrad (I := I) g 0 σ (m + 1) V)).toFun| ≤
           Ki * ((∑ j ∈ Finset.range (m + k + 1),
               ‖iteratedCovGrad (I := I) g 0 σ j V‖) *
@@ -462,7 +460,7 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
       refine ⟨Ki, hKi_nn, fun t ht V _ => ?_⟩
       have h := hKi V
         (iteratedCovGrad (I := I) g 0 σ m V)
-        (ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t)
           (iteratedCovGrad (I := I) g 0 σ (m + 1) V))
         (fun p => jet_one_win (I := I) (M := M) g σ m V p)
         (hcE t ht V)
@@ -492,17 +490,17 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
         (∑ j ∈ Finset.range (m + k + 2),
           ‖iteratedCovGrad (I := I) g 0 σ j V‖)) := by
     have h := hCZ V W
-      (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) (σ + m) (Cm t) W)
+      (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) (σ + m) (Cm t) W)
       (fun p => jet_one_win (I := I) (M := M) g σ m V p) (hcC t ht V)
     rw [show m + k + 1 + 1 = m + k + 2 from by omega] at h
     exact le_trans h (le_of_eq (by ring))
   have hAD := hCAD t ht V
   have hDsum : |∑ i ∈ Finset.range k,
-      tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
         (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g (σ + m)
             (oneMinusConnLapSmoothIter (I := I) g 0 (σ + m) (k - 1 - i) W))).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun| ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun| ≤
       (∑ i ∈ Finset.range k, KD i) *
         ((∑ j ∈ Finset.range (m + k + 1),
             ‖iteratedCovGrad (I := I) g 0 σ j V‖) *
@@ -513,11 +511,11 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
       (fun i hi => hKD i t ht V (Finset.mem_range.mp hi))) ?_
     rw [← Finset.sum_mul]
   have hEsum : |∑ i ∈ Finset.range k,
-      tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
         (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g (σ + m)
             (oneMinusConnLapSmoothIter (I := I) g 0 (σ + m) (k - 1 - i) W))).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t) W₁).toFun| ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t) W₁).toFun| ≤
       (∑ i ∈ Finset.range k, KE i) *
         ((∑ j ∈ Finset.range (m + k + 1),
             ‖iteratedCovGrad (I := I) g 0 σ j V‖) *
@@ -532,44 +530,44 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
   rw [hstep]
   have hcancel :
       slotEnergy (I := I) (M := M) g (σ + m) k (Cm t) W +
-        tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) k W₁).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun +
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun +
         slotStage (I := I) (M := M) g σ (m + 1) k (C t) V +
         (∑ i ∈ Finset.range k,
-          tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
             (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) i
               (pointwiseTensorCurv (I := I) (M := M) g (σ + m)
                 (oneMinusConnLapSmoothIter (I := I) g 0 (σ + m) (k - 1 - i) W))).toFun
-            (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun) +
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun) +
         (∑ i ∈ Finset.range k,
-          tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
             (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) i
               (pointwiseTensorCurv (I := I) (M := M) g (σ + m)
                 (oneMinusConnLapSmoothIter (I := I) g 0 (σ + m) (k - 1 - i) W))).toFun
-            (ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t) W₁).toFun)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t) W₁).toFun)
               -
         slotStage (I := I) (M := M) g σ (m + 1) k (C t) V =
       slotEnergy (I := I) (M := M) g (σ + m) k (Cm t) W +
-        tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) k W₁).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun +
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun +
         (∑ i ∈ Finset.range k,
-          tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
             (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) i
               (pointwiseTensorCurv (I := I) (M := M) g (σ + m)
                 (oneMinusConnLapSmoothIter (I := I) g 0 (σ + m) (k - 1 - i) W))).toFun
-            (ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun) +
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (σ + m) ((σ + m) + 1) (D t) W).toFun) +
         (∑ i ∈ Finset.range k,
-          tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((σ + m) + 1)
             (oneMinusConnLapSmoothIter (I := I) g 0 ((σ + m) + 1) i
               (pointwiseTensorCurv (I := I) (M := M) g (σ + m)
                 (oneMinusConnLapSmoothIter (I := I) g 0 (σ + m) (k - 1 - i) W))).toFun
-            (ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((σ + m) + 1) ((σ + m) + 1) (E₁ t)
               W₁).toFun) := by
     ring
   rw [hcancel]
-  refine le_trans (DeTurckCoefficients.abs_add_four_le _ _ _ _) ?_
+  refine le_trans (Intrinsic.DeTurckCoefficients.RHS.abs_add_four_le _ _ _ _) ?_
   exact le_trans (add_le_add (add_le_add (add_le_add hZ hAD) hDsum) hEsum)
     (le_of_eq (by ring))
 
@@ -583,11 +581,11 @@ private theorem slot_stage_bound (g : SmoothRiemannianMetric I M)
         (∑ j ∈ Finset.range (m + k + 2),
           ‖iteratedCovGrad (I := I) g 0 σ j V‖)) := by
   let Cm : SmoothCcTensor g (σ + m) (σ + m) :=
-    slotExtendIter (I := I) (M := M) g σ σ m C
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g σ σ m C
   let D : SmoothCcTensor g (σ + m) ((σ + m) + 1) :=
     covGrad (I := I) (M := M) g (σ + m) (σ + m) Cm
   let E₁ : SmoothCcTensor g ((σ + m) + 1) ((σ + m) + 1) :=
-    slotExtend (I := I) (M := M) g (σ + m) (σ + m) Cm
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (σ + m) (σ + m) Cm
   obtain ⟨cC, hcC_nn, hcC⟩ :=
     app_shift_win (I := I) (M := M) g σ m (σ + m) Cm
   obtain ⟨cD, hcD_nn, hcD⟩ :=
@@ -607,15 +605,15 @@ private theorem slot_main_uniform (g : SmoothRiemannianMetric I M)
     (hcC_nn : ∀ m p, 0 ≤ cC m p) (hcD_nn : ∀ m p, 0 ≤ cD m p)
     (hcE_nn : ∀ m p, 0 ≤ cE m p)
     (hcC : ∀ m t, t ∈ A → ShiftWin (I := I) (M := M) g sigma m
-      (sigma + m) (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)) (cC m))
+      (sigma + m) (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t)) (cC m))
     (hcD : ∀ m t, t ∈ A → ShiftWin (I := I) (M := M) g sigma m
       ((sigma + m) + 1)
       (covGrad (I := I) (M := M) g (sigma + m) (sigma + m)
-        (slotExtendIter (I := I) (M := M) g sigma sigma m (C t))) (cD m))
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t))) (cD m))
     (hcE : ∀ m t, t ∈ A → ShiftWin (I := I) (M := M) g sigma (m + 1)
       ((sigma + m) + 1)
-      (slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
-        (slotExtendIter (I := I) (M := M) g sigma sigma m (C t))) (cE m)) :
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t))) (cE m)) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t, t ∈ A → ∀ V : SmoothCcTensor g 0 sigma,
       |slotStage (I := I) (M := M) g sigma 0 n (C t) V -
         slotStage (I := I) (M := M) g sigma n 0 (C t) V| ≤
@@ -685,15 +683,15 @@ private theorem slot_main_bdd (g : SmoothRiemannianMetric I M)
   have hwin : ∀ m : ℕ, ∃ cC cD cE : ℕ → ℝ,
       (∀ p, 0 ≤ cC p) ∧ (∀ p, 0 ≤ cD p) ∧ (∀ p, 0 ≤ cE p) ∧
       (∀ t, t ∈ A → ShiftWin (I := I) (M := M) g sigma m (sigma + m)
-        (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)) cC) ∧
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t)) cC) ∧
       (∀ t, t ∈ A → ShiftWin (I := I) (M := M) g sigma m
         ((sigma + m) + 1)
         (covGrad (I := I) (M := M) g (sigma + m) (sigma + m)
-          (slotExtendIter (I := I) (M := M) g sigma sigma m (C t))) cD) ∧
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t))) cD) ∧
       (∀ t, t ∈ A → ShiftWin (I := I) (M := M) g sigma (m + 1)
         ((sigma + m) + 1)
-        (slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
-          (slotExtendIter (I := I) (M := M) g sigma sigma m (C t))) cE) := by
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t))) cE) := by
     intro m
     let BC : ℕ → ℝ := fun i => (Module.finrank ℝ E : ℝ) ^ m * B i
     have hBC_nn : ∀ i, 0 ≤ BC i := fun i =>
@@ -702,13 +700,13 @@ private theorem slot_main_bdd (g : SmoothRiemannianMetric I M)
         riemannianFiberNormSq (I := I) (M := M) g (sigma + m)
           ((sigma + m) + i) x
           ((iteratedCovGrad (I := I) g (sigma + m) (sigma + m) i
-            (slotExtendIter (I := I) (M := M) g sigma sigma m (C t))).toSection x) ≤
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t))).toSection x) ≤
           BC i := by
       intro i t ht x
       exact slot_iter_bdd (I := I) (M := M) g sigma C A B hB m i t ht x
     obtain ⟨cC, hcC_nn, hcC⟩ := shift_win_of_bdd (I := I) (M := M) g
       sigma m (sigma + m)
-      (fun t => slotExtendIter (I := I) (M := M) g sigma sigma m (C t))
+      (fun t => Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t))
       A BC hBC_nn hBC
     let BD : ℕ → ℝ := fun i => (Module.finrank ℝ E : ℝ) ^ m * B (i + 1)
     have hBD_nn : ∀ i, 0 ≤ BD i := fun i =>
@@ -718,15 +716,15 @@ private theorem slot_main_bdd (g : SmoothRiemannianMetric I M)
           (((sigma + m) + 1) + i) x
           ((iteratedCovGrad (I := I) g (sigma + m) ((sigma + m) + 1) i
             (covGrad (I := I) (M := M) g (sigma + m) (sigma + m)
-              (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))).toSection x) ≤
+              (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))).toSection x) ≤
           BD i := by
       intro i t ht x
-      rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M)]
+      rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M)]
       exact slot_iter_bdd (I := I) (M := M) g sigma C A B hB m (i + 1) t ht x
     obtain ⟨cD, hcD_nn, hcD⟩ := shift_win_of_bdd (I := I) (M := M) g
       sigma m ((sigma + m) + 1)
       (fun t => covGrad (I := I) (M := M) g (sigma + m) (sigma + m)
-        (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))
       A BD hBD_nn hBD
     let BE : ℕ → ℝ := fun i =>
       (Module.finrank ℝ E : ℝ) ^ (m + 1) * B i
@@ -736,23 +734,23 @@ private theorem slot_main_bdd (g : SmoothRiemannianMetric I M)
         riemannianFiberNormSq (I := I) (M := M) g ((sigma + m) + 1)
           (((sigma + m) + 1) + i) x
           ((iteratedCovGrad (I := I) g ((sigma + m) + 1) ((sigma + m) + 1) i
-            (slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
-              (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))).toSection x) ≤
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
+              (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))).toSection x) ≤
           BE i := by
       intro i t ht x
       change riemannianFiberNormSq (I := I) (M := M) g ((sigma + m) + 1)
           (((sigma + m) + 1) + i) x
           ((iteratedCovGrad (I := I) g ((sigma + m) + 1) ((sigma + m) + 1) i
-            (slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
-              (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))).toSection x) ≤
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
+              (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ (m + 1) * B i
       have h := slot_iter_bdd (I := I) (M := M) g sigma C A B hB
         (m + 1) i t ht x
-      simpa only [slotExtendIter, Nat.add_succ] using h
+      simpa only [Calculus.CovariantDerivative.OperatorApplication.slotExtendIter, Nat.add_succ] using h
     obtain ⟨cE, hcE_nn, hcE⟩ := shift_win_of_bdd (I := I) (M := M) g
       sigma (m + 1) ((sigma + m) + 1)
-      (fun t => slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
-        (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))
+      (fun t => DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (sigma + m) (sigma + m)
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))
       A BE hBE_nn hBE
     exact ⟨cC, cD, cE, hcC_nn, hcD_nn, hcE_nn, hcC, hcD, hcE⟩
   choose cC cD cE hcC_nn hcD_nn hcE_nn hcC hcD hcE using hwin
@@ -766,16 +764,16 @@ theorem slot_iterL_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
       riemannianFiberNormSq (I := I) (M := M) g (s + 1) ((s + 1) + i) x
         ((iteratedCovGrad (I := I) g (s + 1) (s + 1) i (C t)).toSection x) ≤ B i) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t, t ∈ A → ∀ U : SmoothCcTensor g 0 s,
-      |tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s
             (oneMinusConnLapSmoothIter (I := I) g 0 s n U)).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t)
             (covGrad (I := I) (M := M) g 0 s U)).toFun -
-        tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
           (iteratedCovGrad (I := I) g 0 (s + 1) n
             (covGrad (I := I) (M := M) g 0 s U)).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
-            (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n (C t))
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n (C t))
             (iteratedCovGrad (I := I) g 0 (s + 1) n
               (covGrad (I := I) (M := M) g 0 s U))).toFun| ≤
         K * ((∑ j ∈ Finset.range (n + 1),
@@ -789,11 +787,11 @@ theorem slot_iterL_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
     shift_win_of_bdd (I := I) (M := M) g s 1 (s + 1) C A B hB_nn hB
   have hKEx : ∀ i : ℕ, ∃ Ki : ℝ, 0 ≤ Ki ∧
       ∀ t, t ∈ A → ∀ (U : SmoothCcTensor g 0 s), i < n →
-        |tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+        |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g s
               (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t)
             (covGrad (I := I) (M := M) g 0 s U)).toFun| ≤
           Ki * ((∑ j ∈ Finset.range (n + 1),
               ‖iteratedCovGrad (I := I) g 0 s j U‖) *
@@ -808,14 +806,14 @@ theorem slot_iterL_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
       refine ⟨Ki, hKi_nn, fun t ht U _ => ?_⟩
       have hZwin : ∀ p,
           ‖iteratedCovGrad (I := I) g 0 (s + 1) p
-            (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t)
               (covGrad (I := I) (M := M) g 0 s U))‖ ≤
             cZ p * ∑ j ∈ Finset.range (p + 1 + 1),
               ‖iteratedCovGrad (I := I) g 0 s j U‖ := by
         intro p
         simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero, Nat.add_zero] using hcZ t ht U p
       have h := hKi U U
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t)
           (covGrad (I := I) (M := M) g 0 s U))
         (fun p => jet_one_win (I := I) (M := M) g s 0 U p) hZwin
       rw [show n + 1 + 1 = n + 2 from by omega] at h
@@ -858,56 +856,56 @@ theorem slot_iterL_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
       (Finset.sum_nonneg fun j _ => norm_nonneg _)
       (Finset.sum_nonneg fun j _ => norm_nonneg _)
   have hcurv : |∑ i ∈ Finset.range n,
-      tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g s
             (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun| ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun| ≤
       (∑ i ∈ Finset.range n, Ki i) * P := by
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
     refine le_trans (Finset.sum_le_sum
       (fun i hi => hKi i t ht U (Finset.mem_range.mp hi))) ?_
     rw [← Finset.sum_mul]
-  have hbase : tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+  have hbase : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
       (covGrad (I := I) (M := M) g 0 s
         (oneMinusConnLapSmoothIter (I := I) g 0 s n U)).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun =
+      (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun =
       slotStage (I := I) (M := M) g (s + 1) 0 n (C t) W +
         ∑ i ∈ Finset.range n,
-          tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
             (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
               (pointwiseTensorCurv (I := I) (M := M) g s
                 (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-            (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun := by
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun := by
     rw [DifferentialGeometry.Analysis.Spectral.covGrad_iterL (I := I) (M := M) g s n U,
       l2_add_left (I := I) (M := M) g (s + 1),
       l2_sum_left (I := I) (M := M) g (s + 1)]
     rfl
   have htop : slotStage (I := I) (M := M) g (s + 1) n 0 (C t) W =
-      tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
         (iteratedCovGrad (I := I) g 0 (s + 1) n W).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
-          (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n (C t))
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n (C t))
           (iteratedCovGrad (I := I) g 0 (s + 1) n W)).toFun := by
     simp only [slotStage, slotEnergy, oneMinusConnLapSmoothIter_zero]
   rw [show covGrad (I := I) (M := M) g 0 s U = W from rfl, hbase, ← htop]
   have hsplit :
       slotStage (I := I) (M := M) g (s + 1) 0 n (C t) W +
           (∑ i ∈ Finset.range n,
-            tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+            Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
               (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
                 (pointwiseTensorCurv (I := I) (M := M) g s
                   (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-              (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun) -
+              (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun) -
           slotStage (I := I) (M := M) g (s + 1) n 0 (C t) W =
         (slotStage (I := I) (M := M) g (s + 1) 0 n (C t) W -
           slotStage (I := I) (M := M) g (s + 1) n 0 (C t) W) +
           ∑ i ∈ Finset.range n,
-            tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+            Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
               (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
                 (pointwiseTensorCurv (I := I) (M := M) g s
                   (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-              (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun := by
+              (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun := by
     ring
   rw [hsplit]
   refine le_trans (abs_add_le _ _) ?_
@@ -916,16 +914,16 @@ theorem slot_iterL_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
 theorem slot_iterL_pair (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (C₀ : SmoothCcTensor g (s + 1) (s + 1)) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ U : SmoothCcTensor g 0 s,
-      |tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s
             (oneMinusConnLapSmoothIter (I := I) g 0 s n U)).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀
             (covGrad (I := I) (M := M) g 0 s U)).toFun -
-        tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
           (iteratedCovGrad (I := I) g 0 (s + 1) n
             (covGrad (I := I) (M := M) g 0 s U)).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
-            (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n C₀)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n C₀)
             (iteratedCovGrad (I := I) g 0 (s + 1) n
               (covGrad (I := I) (M := M) g 0 s U))).toFun| ≤
         K * ((∑ j ∈ Finset.range (n + 1),
@@ -936,7 +934,7 @@ theorem slot_iterL_pair (g : SmoothRiemannianMetric I M) (s n : ℕ)
   have hex : ∀ i : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g (s + 1) ((s + 1) + i) x
         ((iteratedCovGrad (I := I) g (s + 1) (s + 1) i C₀).toSection x) ≤ K :=
-    fun i => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g (s + 1)
+    fun i => Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g (s + 1)
       ((s + 1) + i) (iteratedCovGrad (I := I) g (s + 1) (s + 1) i C₀)
   choose B hB_nn hB using hex
   obtain ⟨K, hK_nn, hK⟩ := slot_iterL_uniform (I := I) (M := M) g s n (fun _ : Unit => C₀)

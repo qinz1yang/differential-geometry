@@ -16,19 +16,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -94,14 +93,14 @@ end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
+namespace DifferentialGeometry.Geometry.Collapse.BoundaryCircle
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
@@ -115,16 +114,16 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {M : BoundaryCompletion W g}
   {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-  {Φ : Slots P M F}
+  {Φ : BoundaryStage.Slots P M F}
   {Γ Sg eg : Fin 3 → ℝ}
-  {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
+  {DP : BoundaryStage.AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
   {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  {C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj}
+  {C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj}
 
-namespace CornerDiskPlane
 
-theorem exists_edgeDiskPlane {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) {p : W.Carrier} (hp : p ∈ Bs.source 1) :
+
+theorem exists_edgeDiskPlane {Bs : BoundaryStage.Bases C.toChain}
+    (WF : BoundaryStage.BoundarySmoothWholeFiberSpec C.toChain Bs) {p : W.Carrier} (hp : p ∈ Bs.source 1) :
     ∃ P : Submodule ℝ (TangentSpace W.model p), Module.finrank ℝ P = 2 ∧
       (∀ v ∈ P, mvfderiv W.model (C.toChain.stageMap 1) p v = 0) ∧
       ∀ G : W.Carrier → ℝ, MDifferentiableAt W.model 𝓘(ℝ, ℝ) G p →
@@ -150,7 +149,7 @@ theorem exists_edgeDiskPlane {Bs : Bases C.toChain}
     exact finrank_euclideanSpace_fin
   · intro v hv
     have hf₂ : MDifferentiableAt W.model
-        𝓘(ℝ, BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+        𝓘(ℝ, BoundaryAmbient (BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
           (Fin P.cusp.count))
         (C.toChain.stageMap 1) (φ (0, w₀)) :=
       ((Bs.parent.edgeParent_smooth (φ (0, w₀))
@@ -158,7 +157,7 @@ theorem exists_edgeDiskPlane {Bs : Bases C.toChain}
     have h := DifferentialGeometry.Geometry.Submanifold.mfderiv_eq_zero_of_mem_slicePlane
       hφd hf₂ (fun w => by rw [hf, hf]) v hv
     have h' : mvfderiv W.model (C.toChain.stageMap 1) (φ (0, w₀)) v =
-        mfderiv W.model 𝓘(ℝ, BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+        mfderiv W.model 𝓘(ℝ, BoundaryAmbient (BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
           (Fin P.cusp.count)) (C.toChain.stageMap 1) (φ (0, w₀)) v := rfl
     rw [h', h]
     rfl
@@ -170,6 +169,6 @@ theorem exists_edgeDiskPlane {Bs : Bases C.toChain}
     rw [h', h]
     rfl
 
-end CornerDiskPlane
 
-end DifferentialGeometry.Geometry.Collapse.BoundaryStage
+
+end DifferentialGeometry.Geometry.Collapse.BoundaryCircle

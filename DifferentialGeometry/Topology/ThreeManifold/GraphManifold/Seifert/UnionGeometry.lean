@@ -22,7 +22,7 @@ open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace BlockedPresentation
 
@@ -43,7 +43,7 @@ theorem pieceBoundaryTori_incompressible_of_isGood (B : BlockedPresentation W)
   exact hB i r x
 
 theorem incompressible_of_isGood {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood) :
+    (B : BlockedPresentation (Geometrization.carrier Q)) (hB : B.IsGood) :
     B.base.toTorusDecomposition.reconstructionAtlas.Incompressible
       B.base.toTorusDecomposition.reconstruction :=
   B.base.incompressible_toTorusDecomposition_of_ports
@@ -67,7 +67,7 @@ def transportInteriorGeometry {C : CompactCarrier.{u}} {D : CompactCarrier.{v}}
     (e.trans (Manifold.interiorAtlasDiffeomorph D.model ∞))
 
 def geometricDecompositionOfBlockGeometry {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
+    (B : BlockedPresentation (Geometrization.carrier Q)) (hB : B.IsGood)
     (G : ∀ i, (componentCarrier B.base.cutCarrier B.base.components i).InteriorGeometry ⊤) :
     GeometricDecomposition Q :=
   B.base.toTorusDecomposition.toGeometricDecomposition (B.incompressible_of_isGood hB)
@@ -126,7 +126,7 @@ theorem unionGeometry_piece_eq_top_of_count_one (C : CompactCarrier.{u})
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 def unfilledInteriorDiffeomorph (B : SeifertBlock W d) (h : d.fillingCount = 0) :
     B.presentation.cutCarrier.pieceInterior (B.presentation.components.piece (B.piece none))
@@ -157,14 +157,14 @@ namespace BlockedPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-private theorem unionGeometry_no_ownedSide (B : BlockedPresentation (NoCuts.carrier Q))
+private theorem unionGeometry_no_ownedSide (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     (s : B.base.OwnedSide i) : False := by
   have hc : (B.block i).presentation.externalCount = 0 :=
     (B.block i).externalCount_eq.trans h
   exact Fin.elim0 (hc ▸ (B.port i).symm s)
 
-private theorem unionGeometry_no_block (B : BlockedPresentation (NoCuts.carrier Q))
+private theorem unionGeometry_no_block (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     {x : B.base.cutCarrier.Carrier} (hx : x ∈ B.base.components.piece i)
     (j : Fin B.base.pairing.count) : x ∉ B.base.pairing.gluing.block j := by
@@ -179,7 +179,7 @@ private theorem unionGeometry_no_block (B : BlockedPresentation (NoCuts.carrier 
       exact (B.base.components.disjoint hn).le_bot ⟨B.base.right_owned j hb, hx⟩
     exact unionGeometry_no_ownedSide B i h ⟨.inr (.inl j), he⟩
 
-private theorem unionGeometry_saturated_piece (B : BlockedPresentation (NoCuts.carrier Q))
+private theorem unionGeometry_saturated_piece (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     {x y : B.base.cutCarrier.Carrier} (hx : x ∈ B.base.components.piece i)
     (he : B.base.cutMap x = B.base.cutMap y) : y ∈ B.base.components.piece i := by
@@ -187,7 +187,7 @@ private theorem unionGeometry_saturated_piece (B : BlockedPresentation (NoCuts.c
   · exact he ▸ hx
   · exact False.elim (unionGeometry_no_block B i h hx j hj)
 
-theorem unique_block_of_ports_eq_zero (B : BlockedPresentation (NoCuts.carrier Q))
+theorem unique_block_of_ports_eq_zero (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0) :
     B.base.components.count = 1 ∧ B.base.pairing.count = 0 := by
   let S : Set B.base.cutCarrier.Carrier := B.base.components.piece i
@@ -234,4 +234,4 @@ theorem unique_block_of_ports_eq_zero (B : BlockedPresentation (NoCuts.carrier Q
 
 end BlockedPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

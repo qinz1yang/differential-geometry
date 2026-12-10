@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold Topology ContDiff NNReal
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow
 
 variable {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -130,7 +130,7 @@ theorem exists_forall_lipschitzOn_closedBall_of_contMDiffOn
   refine ⟨r, hr, L, hlip, ?_⟩
   exact hF.continuousOn.mono (Set.prod_mono hsub Set.Subset.rfl)
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow
 
 end
 
@@ -139,7 +139,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped NNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow
 
 theorem lipschitzOn_integral_of_forall_lipschitzOn
     {V W X : Type*} [NormedAddCommGroup V]
@@ -168,26 +168,23 @@ theorem lipschitzOn_integral_of_forall_lipschitzOn
       rw [show (vol : ℝ) = μ.real Set.univ by rfl]
       ring
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow
 
 end
 
-open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Filter Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Filter Manifold MeasureTheory Set
 open scoped Manifold ENNReal NNReal Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -463,7 +460,7 @@ theorem harmonicMapFlowSpectralMassPointwise_lipschitzOn
         (Metric.closedBall 0 R) := by
   obtain ⟨R, hR, hmass⟩ := harmonicMapFlowSpectralMassPointwise_contMDiff (I := I) (M := M) q S
   obtain ⟨r, hr, L, hlip, _⟩ :=
-    DifferentialGeometry.Analysis.Calculus.exists_forall_lipschitzOn_closedBall_of_contMDiffOn
+    DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.exists_forall_lipschitzOn_closedBall_of_contMDiffOn
       (I := I) (M := M)
       (fun u x ↦ harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S u x) hR hmass
   exact ⟨r, hr, L, hlip⟩
@@ -496,12 +493,12 @@ theorem harmonicMapFlowSpectralMassOperator_lipschitzOn
       (I := I) (M := M) h
   obtain ⟨R, hR, hmass⟩ := harmonicMapFlowSpectralMassPointwise_contMDiff (I := I) (M := M) q S
   obtain ⟨r, hr, Lp, hpLip, hpCont⟩ :=
-    DifferentialGeometry.Analysis.Calculus.exists_forall_lipschitzOn_closedBall_of_contMDiffOn
+    DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.exists_forall_lipschitzOn_closedBall_of_contMDiffOn
       (I := I) (M := M)
       (fun u x ↦ harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S u x) hR hmass
   let vol : ℝ≥0 := ⟨μ.real Set.univ, measureReal_nonneg⟩
   refine ⟨r, hr, Lp * vol, ?_⟩
-  apply DifferentialGeometry.Integral.Measure.lipschitzOn_integral_of_forall_lipschitzOn
+  apply DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.lipschitzOn_integral_of_forall_lipschitzOn
     μ hpLip
   intro v hv
   exact integrableOn_univ.mp
@@ -523,7 +520,7 @@ theorem harmonicMapFlowMassFamily_lipschitzOn
         (Metric.closedBall 0 R) := by
   obtain ⟨R, hR, hmass⟩ := harmonicMapFlowSpectralMassPointwise_contMDiff (I := I) (M := M) q S
   obtain ⟨r, hr, Lp, hpLip, hpCont⟩ :=
-    DifferentialGeometry.Analysis.Calculus.exists_forall_lipschitzOn_closedBall_of_contMDiffOn
+    DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.exists_forall_lipschitzOn_closedBall_of_contMDiffOn
       (I := I) (M := M)
       (fun u x ↦ harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S u x) hR hmass
   let L : ℝ≥0 := Lp * B
@@ -551,7 +548,7 @@ theorem harmonicMapFlowMassFamily_lipschitzOn
   have hlip : LipschitzOnWith (Lp * vol)
       (harmonicMapFlowSpectralMassOperator (I := I) (M := M) q (g t) S)
       (Metric.closedBall 0 r) := by
-    apply DifferentialGeometry.Integral.Measure.lipschitzOn_integral_of_forall_lipschitzOn
+    apply DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.lipschitzOn_integral_of_forall_lipschitzOn
       μ hpLip
     intro v hv
     exact integrableOn_univ.mp
@@ -664,7 +661,7 @@ theorem harmonicMapFlowStateTime_continuousOn
     ∃ R : ℝ, 0 < R ∧
       ∀ (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ}, IsCompact K →
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-        (fun p : ℝ × M ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ u : EuclideanSpace ℝ {i // i ∈ S}, u ∈ Metric.ball 0 R →
       ∀ v w : EuclideanSpace ℝ {i // i ∈ S},
@@ -720,7 +717,7 @@ theorem harmonicMapFlowStateTime_continuousOn
       harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u w x (hmd x),
       harmonicMapFlowSpectralMassPointwise_apply, DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def]
   unfold harmonicMapFlowStateMass
-  apply integral_family_cont (I := I) (M := M) hK hgram
+  apply Integration.Measure.Family.integral_family_cont (I := I) (M := M) hK hgram
   have hspace : Continuous (fun x : M ↦
       q.inner
         (harmonicMapFlowAdd (I := I) (M := M) q
@@ -741,21 +738,18 @@ end
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped ENNReal Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -777,7 +771,7 @@ theorem harmonicMapFlowVolumeReal
     (g : ℝ → SmoothRiemannianMetric I M) {a b c : ℝ} (hcb : c < b)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
       (fun p : ℝ × M ↦
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧
       (∀ t ∈ Icc a c,
@@ -814,7 +808,7 @@ theorem harmonicMapFlowSpectralTime_continuousOn
     ∃ R : ℝ, 0 < R ∧
       ∀ (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ}, IsCompact K →
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-        (fun p : ℝ × M ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ u : EuclideanSpace ℝ {i // i ∈ S}, u ∈ Metric.ball 0 R →
         ContinuousOn
@@ -876,7 +870,7 @@ theorem exists_harmonic_map_flow_volume_equivalence_and_mass_operator_bounds
     (g : ℝ → SmoothRiemannianMetric I M) {a b c : ℝ} (hcb : c < b)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
       (fun p : ℝ × M ↦
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧
       (∀ t ∈ Icc a c,
@@ -940,7 +934,7 @@ theorem exists_harmonic_map_flow_volume_equivalence_and_mass_operator_bounds
         dsimp only [Rc]
         field_simp [ne_of_gt (show 0 < (L : ℝ) + 1 by positivity)]
   have hgramI : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     exact (hgram x₀ i j).mono fun p hp ↦

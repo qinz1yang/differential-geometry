@@ -13,6 +13,9 @@ public import DifferentialGeometry.Topology.Torus.LinearAutomorphism
 public import DifferentialGeometry.Analysis.Calculus.MonotoneQuotient
 public import DifferentialGeometry.Analysis.Calculus.RadialSmooth
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -26,9 +29,9 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-def normalT2IntervalDatum (q : ℤ) : SeifertData where
+def normalT2IntervalDatum (q : ℤ) : Seifert.Data.SeifertData where
   k := 3
   ports := 2
   cones := []
@@ -41,7 +44,7 @@ def normalT2IntervalDatum (q : ℤ) : SeifertData where
 
 instance normalT2IntervalDatum_fillingCount_neZero (q : ℤ) :
     NeZero (normalT2IntervalDatum q).fillingCount :=
-  ⟨by simp [normalT2IntervalDatum, SeifertData.fillingCount]⟩
+  ⟨by simp [normalT2IntervalDatum, Seifert.Data.SeifertData.fillingCount]⟩
 
 theorem normalT2IntervalDatum_fillingSlope (q : ℤ)
     (m : Fin (normalT2IntervalDatum q).fillingCount) :
@@ -50,7 +53,7 @@ theorem normalT2IntervalDatum_fillingSlope (q : ℤ)
   subst m
   rfl
 
-theorem normalT2IntervalShape (d : SeifertData) (h : d.ports = 2 ∧ d.cones = []) :
+theorem normalT2IntervalShape (d : Seifert.Data.SeifertData) (h : d.ports = 2 ∧ d.cones = []) :
     (d.k = 2 ∧ d.normals = [] ∧ d.fillingCount = 0) ∨
       (d.k = 3 ∧ ∃ q : ℤ, d.normals = [q] ∧ d.fillingCount = 1) := by
   have hcount := d.ports_add_length_add_length
@@ -58,12 +61,12 @@ theorem normalT2IntervalShape (d : SeifertData) (h : d.ports = 2 ∧ d.cones = [
   simp only [h.1, h.2, List.length_nil, add_zero] at hcount
   by_cases hn : d.normals.length = 0
   · have hnil := List.eq_nil_of_length_eq_zero hn
-    exact Or.inl ⟨by omega, hnil, by simp [SeifertData.fillingCount, h.2, hnil]⟩
+    exact Or.inl ⟨by omega, hnil, by simp [Seifert.Data.SeifertData.fillingCount, h.2, hnil]⟩
   · have hone : d.normals.length = 1 := by omega
     obtain ⟨q, hq⟩ := List.length_eq_one_iff.mp hone
-    exact Or.inr ⟨by omega, q, hq, by simp [SeifertData.fillingCount, h.2, hq]⟩
+    exact Or.inr ⟨by omega, q, hq, by simp [Seifert.Data.SeifertData.fillingCount, h.2, hq]⟩
 
-theorem normalT2IntervalDatum_eq (d : SeifertData) (q : ℤ)
+theorem normalT2IntervalDatum_eq (d : Seifert.Data.SeifertData) (q : ℤ)
     (hk : d.k = 3) (hp : d.ports = 2) (hc : d.cones = []) (hn : d.normals = [q]) :
     d = normalT2IntervalDatum q := by
   cases d with
@@ -78,7 +81,7 @@ theorem normalT2IntervalDatum_eq (d : SeifertData) (q : ℤ)
     subst normals
     rfl
 
-def normalT2IntervalUnfilledGeometry {W : CompactCarrier.{u}} {d : SeifertData}
+def normalT2IntervalUnfilledGeometry {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = [])
     (h0 : d.fillingCount = 0) : W.InteriorGeometry ⊤ :=
   unfilledT2IntervalGeometry C h0 (by
@@ -86,18 +89,18 @@ def normalT2IntervalUnfilledGeometry {W : CompactCarrier.{u}} {d : SeifertData}
     rw [h.1, h0, add_zero] at hc
     exact hc.symm)
 
-theorem normalT2IntervalUnfilledGeometry_model {W : CompactCarrier.{u}} {d : SeifertData}
+theorem normalT2IntervalUnfilledGeometry_model {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = [])
     (h0 : d.fillingCount = 0) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (normalT2IntervalUnfilledGeometry C h h0).model = ThurstonModel.euclidean := rfl
 
-theorem normalFillingSlope_fst (d : SeifertData) (hc : d.cones = [])
+theorem normalFillingSlope_fst (d : Seifert.Data.SeifertData) (hc : d.cones = [])
     (m : Fin d.fillingCount) : (d.fillingSlope m).1 = 1 := by
   induction m using Fin.addCases with
   | left c => exact Fin.elim0 (Fin.cast (congrArg List.length hc) c)
-  | right n => simp only [SeifertData.fillingSlope, Fin.append_right]
+  | right n => simp only [Seifert.Data.SeifertData.fillingSlope, Fin.append_right]
 
 def normalInnerPhase {k : ℕ} (j : Fin k) (q : ℤ) (z : planarOpen k) : Circle :=
   unitOf (z.val - planarCenter k j) ^ q
@@ -122,14 +125,14 @@ def normalInnerFibreShear {k : ℕ} (j : Fin k) (hj : j.val ≠ 0) (q : ℤ) :
   left_inv x := by simp
   right_inv y := by simp
   contMDiff_toFun := by
-    have h := (AnnulusStraightening.fibreRotate (normalInnerPhase j q)
+    have h := (Seifert.fibreRotate (normalInnerPhase j q)
       (normalInnerPhase_smooth j hj q) 1 (Or.inl rfl)).contMDiff
     exact h.congr (fun x => by
       change (x.1, normalInnerPhase j q x.1 * x.2) =
         (x.1, normalInnerPhase j q x.1 * x.2 ^ (1 : ℤ))
       rw [zpow_one])
   contMDiff_invFun := by
-    have h := (AnnulusStraightening.fibreRotate (normalInnerPhase j q)
+    have h := (Seifert.fibreRotate (normalInnerPhase j q)
       (normalInnerPhase_smooth j hj q) 1 (Or.inl rfl)).symm.contMDiff
     exact h.congr (fun x => by
       change (x.1, (normalInnerPhase j q x.1)⁻¹ * x.2) =
@@ -139,7 +142,7 @@ def normalInnerFibreShear {k : ℕ} (j : Fin k) (hj : j.val ≠ 0) (q : ℤ) :
 def normalInnerTubeMap {k : ℕ} (j : Fin k) (a : ℤ) (y : ℂ × Circle) : ℂ × Circle :=
   (planarCenter k j + (solidBasisExtension false false (-a) y).1 / 2, y.2)
 
-theorem normalInnerSeamModel {d : SeifertData} (m : Fin d.fillingCount)
+theorem normalInnerSeamModel {d : Seifert.Data.SeifertData} (m : Fin d.fillingCount)
     (hp : (d.fillingSlope m).1 = 1) (j : Fin d.k) (hj : j.val ≠ 0)
     (a b : ℤ) (hb : b - a * (d.fillingSlope m).2 = 1)
     (A : GL (Fin 2) ℤ)
@@ -282,9 +285,9 @@ theorem normalInnerTubeDiffeomorph_apply {k : ℕ} (j : Fin k) (a : ℤ) (y : �
 
 theorem normalConePoint_basis (c : ConeFilling) (hp : c.p = 1)
     (x : PlaneLift.{u} × Circle) :
-    (Merge.sectionFilling 0).conePoint (solidBasisLift false false (-c.a) x) =
+    (Seifert.sectionFilling 0).conePoint (solidBasisLift false false (-c.a) x) =
       c.conePoint x := by
-  rw [Merge.conePoint_sectionFilling]
+  rw [Seifert.conePoint_sectionFilling]
   change ((3 / 2 : ℝ) : ℂ) + (x.1.down * ((x.2 ^ (-c.a) : Circle) : ℂ)) / 6 = _
   rw [ConeFilling.conePoint, hp, pow_one]
   push_cast
@@ -292,15 +295,15 @@ theorem normalConePoint_basis (c : ConeFilling) (hp : c.p = 1)
 
 theorem normalConeFilled_basis_mem (c : ConeFilling) (hp : c.p = 1)
     (x : PlaneLift.{u} × Circle) :
-    solidBasisLift false false (-c.a) x ∈ (Merge.sectionFilling 0).filledSet ↔
+    solidBasisLift false false (-c.a) x ∈ (Seifert.sectionFilling 0).filledSet ↔
       x ∈ c.filledSet := by
-  change ConeFilling.filledFunction ((Merge.sectionFilling 0).conePoint
+  change ConeFilling.filledFunction ((Seifert.sectionFilling 0).conePoint
     (solidBasisLift false false (-c.a) x)) ≤ 0 ↔
       ConeFilling.filledFunction (c.conePoint x) ≤ 0
   rw [normalConePoint_basis c hp x]
 
 def normalConeFilledDiffeomorph (c : ConeFilling) (hp : c.p = 1) :
-    c.filledSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ (Merge.sectionFilling 0).filledSet.{u} where
+    c.filledSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ (Seifert.sectionFilling 0).filledSet.{u} where
   toFun x := ⟨solidBasisLift false false (-c.a) x.val,
     (normalConeFilled_basis_mem c hp x.val).mpr x.property⟩
   invFun y := ⟨(solidBasisLift false false (-c.a)).symm y.val,
@@ -310,13 +313,13 @@ def normalConeFilledDiffeomorph (c : ConeFilling) (hp : c.p = 1) :
   left_inv x := Subtype.ext ((solidBasisLift false false (-c.a)).symm_apply_apply x.val)
   right_inv y := Subtype.ext ((solidBasisLift false false (-c.a)).apply_symm_apply y.val)
   contMDiff_toFun := by
-    apply ((Merge.sectionFilling 0).filledAtlas.contMDiff_iff_subtype_val _).mpr
+    apply ((Seifert.sectionFilling 0).filledAtlas.contMDiff_iff_subtype_val _).mpr
     exact (solidBasisLift false false (-c.a)).contMDiff.comp
       c.filledAtlas.contMDiff_subtype_val
   contMDiff_invFun := by
     apply (c.filledAtlas.contMDiff_iff_subtype_val _).mpr
     exact (solidBasisLift false false (-c.a)).symm.contMDiff.comp
-      (Merge.sectionFilling 0).filledAtlas.contMDiff_subtype_val
+      (Seifert.sectionFilling 0).filledAtlas.contMDiff_subtype_val
 
 def normalConeAnnulusDiffeomorph (c : ConeFilling) (hp : c.p = 1) :
     c.filledCarrier.{u}.Carrier ≃ₘ⟮c.filledCarrier.{u}.model, annulusCircleCarrier.{u}.model⟯
@@ -983,7 +986,7 @@ theorem normalOuterRadialMap_local :
     exact div_ne_zero hd (Complex.ofReal_ne_zero.mpr hH.ne')
   have hloc := (normalOuterRadialNormalize_local ⟨z, hz⟩).comp 𝓘(ℝ, ℂ) ℂ
     ((normalOuterMobius (3 / 2 : ℂ)).isLocalDiffeomorphAt _ _ ∞ hsrc)
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hloc
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hloc
   filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hz] with w hw
   exact normalOuterRadialMap_factor (ne_of_gt (lt_of_le_of_lt
     (mul_nonneg (by norm_num) (norm_nonneg w))
@@ -1060,7 +1063,7 @@ theorem normalPlanarOpen_nonempty (k : ℕ) : Nonempty (planarOpen k) := by
     norm_num
   exact ⟨⟨2 * Complex.I, interior_mono hsub (hU.interior_eq.symm ▸ hm)⟩⟩
 
-def SeifertBlockCharts.productAmbient {W : CompactCarrier.{u}} {d : SeifertData}
+def BlockCharts.SeifertBlockCharts.productAmbient {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) :
     PartialDiffeomorph PlaneCircleModel W.model (planarOpen d.k × Circle) W.Carrier ∞ :=
   C.product.toPartialDiffeomorph.trans
@@ -1069,19 +1072,19 @@ def SeifertBlockCharts.productAmbient {W : CompactCarrier.{u}} {d : SeifertData}
         obtain ⟨z⟩ := normalPlanarOpen_nonempty d.k
         exact ⟨C.product (z, 1)⟩))
 
-theorem SeifertBlockCharts.productAmbient_source {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.productAmbient_source {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) : C.productAmbient.source = univ := by
   ext x
   change x ∈ univ ∧ C.product x ∈ univ ↔ x ∈ univ
   simp
 
-theorem SeifertBlockCharts.productAmbient_apply {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.productAmbient_apply {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (x : planarOpen d.k × Circle) :
     C.productAmbient x = (C.product x : W.Carrier) := by
   change C.productRegion.openPartialHomeomorphSubtypeCoe ⟨C.product x⟩ (C.product x) = _
   rw [TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_coe]
 
-theorem SeifertBlockCharts.productAmbient_target {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.productAmbient_target {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) : C.productAmbient.target = C.productRegion := by
   ext x
   constructor
@@ -1098,15 +1101,15 @@ theorem SeifertBlockCharts.productAmbient_target {W : CompactCarrier.{u}} {d : S
 section Compare
 
 universe v
-variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}} {d : Seifert.Data.SeifertData}
 
-def SeifertBlockCharts.comparisonPatch (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.comparisonPatch (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) : Option (Fin d.fillingCount) →
       PartialDiffeomorph W.model W'.model W.Carrier W'.Carrier ∞
   | none => C.productAmbient.symm.trans D.productAmbient
   | some m => (C.tube m).symm.trans (D.tube m)
 
-theorem SeifertBlockCharts.comparisonPatch_none_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_none_source (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) :
     (C.comparisonPatch D none).source = C.productRegion := by
   ext x
@@ -1115,7 +1118,7 @@ theorem SeifertBlockCharts.comparisonPatch_none_source (C : SeifertBlockCharts W
   rw [C.productAmbient_target, D.productAmbient_source]
   simp
 
-theorem SeifertBlockCharts.comparisonPatch_some_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_some_source (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (m : Fin d.fillingCount) (x : W.Carrier) :
     x ∈ (C.comparisonPatch D (some m)).source ↔
       x ∈ (C.tube m).target ∧ ‖((C.tube m).symm x).1‖ < 1 + D.ε := by
@@ -1123,7 +1126,7 @@ theorem SeifertBlockCharts.comparisonPatch_some_source (C : SeifertBlockCharts W
   rw [D.tube_source]
   rfl
 
-theorem SeifertBlockCharts.comparisonPatch_source_cover (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_source_cover (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (x : W.Carrier) (hx : x ∈ W.interior) :
     ∃ i, x ∈ (C.comparisonPatch D i).source := by
   rcases C.covers x hx with hp | ⟨m, hm⟩
@@ -1141,7 +1144,7 @@ theorem SeifertBlockCharts.comparisonPatch_source_cover (C : SeifertBlockCharts 
         rw [← C.tube_product_overlap m] at himage
         exact himage.2
       exact ⟨none, (C.comparisonPatch_none_source D).symm ▸ hp⟩
-theorem SeifertBlockCharts.comparisonPatch_none_tube (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_none_tube (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (hport : C.port = D.port)
     (hmatrix : ∀ m, C.matrix m = D.matrix m) (m : Fin d.fillingCount)
     (y : ℂ × Circle) (hc : y ∈ C.transitionDomain) (hd : y ∈ D.transitionDomain) :
@@ -1165,7 +1168,7 @@ theorem SeifertBlockCharts.comparisonPatch_none_tube (C : SeifertBlockCharts W d
     simp only [hport, hmatrix m]
   · simp only [hport, hmatrix m]
 
-theorem SeifertBlockCharts.comparisonPatch_product_tube (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_product_tube (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (hport : C.port = D.port)
     (hmatrix : ∀ m, C.matrix m = D.matrix m) (m : Fin d.fillingCount) (x : W.Carrier)
     (hp : x ∈ (C.comparisonPatch D none).source)
@@ -1192,7 +1195,7 @@ theorem SeifertBlockCharts.comparisonPatch_product_tube (C : SeifertBlockCharts 
   rw [(C.tube m).apply_symm_apply ht.1] at he
   exact he
 
-theorem SeifertBlockCharts.comparisonPatch_forward (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_forward (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (hport : C.port = D.port)
     (hmatrix : ∀ m, C.matrix m = D.matrix m)
     (i j : Option (Fin d.fillingCount)) (x : W.Carrier)
@@ -1215,12 +1218,12 @@ theorem SeifertBlockCharts.comparisonPatch_forward (C : SeifertBlockCharts W d)
         have hn := ((C.comparisonPatch_some_source D n x).mp hj).1
         exact False.elim (Set.disjoint_left.mp (C.disjoint hmn) hm hn)
 
-theorem SeifertBlockCharts.comparisonPatch_symm (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_symm (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (i : Option (Fin d.fillingCount)) :
     (C.comparisonPatch D i).symm = D.comparisonPatch C i := by
   cases i <;> rfl
 
-theorem SeifertBlockCharts.comparisonPatch_source_interior (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_source_interior (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (i : Option (Fin d.fillingCount)) :
     (C.comparisonPatch D i).source ⊆ W.pieceInterior ⊤ := by
   intro x hx
@@ -1232,7 +1235,7 @@ theorem SeifertBlockCharts.comparisonPatch_source_interior (C : SeifertBlockChar
   | some m =>
     exact C.tube_interior m (((C.comparisonPatch_some_source D m x).mp hx).1)
 
-def SeifertBlockCharts.compareInterior (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.compareInterior (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (hport : C.port = D.port)
     (hmatrix : ∀ m, C.matrix m = D.matrix m) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, W'.model⟯ W'.pieceInterior ⊤ := by
@@ -1614,37 +1617,37 @@ theorem normalAnnulusInnerUntwistCarrier_zero (q : ℤ) (t : Torus) :
 theorem normalConeFilledDiffeomorph_retained_zero (c : ConeFilling) (hp : c.p = 1)
     (t : Torus) :
     normalConeFilledDiffeomorph c hp (c.externalCollar.{u} 1 (t, halfZero)) =
-      (Merge.sectionFilling 0).externalCollar.{u} 1
+      (Seifert.sectionFilling 0).externalCollar.{u} 1
         (normalRetainedInnerTwist c.q t, halfZero) := by
   apply Subtype.ext
   apply Prod.ext
   · apply ULift.ext
     have he := normalConePoint_basis c hp (c.externalCollar.{u} 1 (t, halfZero)).val
     rw [c.conePoint_externalCollar_zero,
-      Merge.conePoint_sectionFilling] at he
-    have ht := (Merge.sectionFilling 0).conePoint_externalCollar_zero.{u} 1
+      Seifert.conePoint_sectionFilling] at he
+    have ht := (Seifert.sectionFilling 0).conePoint_externalCollar_zero.{u} 1
       (normalRetainedInnerTwist c.q t)
-    rw [Merge.conePoint_sectionFilling] at ht
+    rw [Seifert.conePoint_sectionFilling] at ht
     change (solidBasisLift false false (-c.a)
       (c.externalCollar.{u} 1 (t, halfZero)).val).1.down =
-        ((Merge.sectionFilling 0).externalCollar.{u} 1
+        ((Seifert.sectionFilling 0).externalCollar.{u} 1
         (normalRetainedInnerTwist c.q t, halfZero)).val.1.down
     change ((3 / 2 : ℝ) : ℂ) +
-      ((Merge.sectionFilling 0).externalCollar.{u} 1
+      ((Seifert.sectionFilling 0).externalCollar.{u} 1
         (normalRetainedInnerTwist c.q t, halfZero)).val.1.down / 6 =
           planarCircleMap 3 (ConeFilling.externalPort 1) t.1 at ht
     linear_combination (6 : ℂ) * he - (6 : ℂ) * ht
   · change (c.externalCollar.{u} 1 (t, halfZero)).val.2 =
-      ((Merge.sectionFilling 0).externalCollar.{u} 1
+      ((Seifert.sectionFilling 0).externalCollar.{u} 1
         (normalRetainedInnerTwist c.q t, halfZero)).val.2
     rw [c.externalCollar_apply_val 1 (zero_mem_halfCollarSource t),
-      (Merge.sectionFilling 0).externalCollar_apply_val 1
+      (Seifert.sectionFilling 0).externalCollar_apply_val 1
         (zero_mem_halfCollarSource (normalRetainedInnerTwist c.q t))]
     have hs (x : PlaneLift.{u} × Circle) : (c.coneLift x).2 =
         unitOf (x.1.down - (3 / 2 : ℂ)) ^ c.q * x.2 := by
       simp [ConeFilling.coneLift, ConeFilling.coneTorus, ConeFilling.liftMatrix,
         linearTorusMap, hp]
-    rw [hs, Merge.coneLift_snd_sectionFilling]
+    rw [hs, Seifert.coneLift_snd_sectionFilling]
     simp only [zpow_zero, one_mul]
     change unitOf ((planarCollar.{u} 3 (Or.inr rfl) 2
       (t.1, halfZero)).val.down - (3 / 2 : ℂ)) ^ c.q * t.2 =
@@ -1655,7 +1658,7 @@ theorem normalConeFilledDiffeomorph_retained_zero (c : ConeFilling) (hp : c.p = 
 theorem sectionCappingAnnulusProductDiffeomorph_inner_zero (t : Torus) :
     ElementaryPresentation.sectionCappingAnnulusProductDiffeomorph.{u} 0
       (planarCollar 2 (Or.inl rfl) 1 (t.1, halfZero), t.2) =
-        (Merge.sectionFilling 0).externalCollar.{u} 1 (t, halfZero) := by
+        (Seifert.sectionFilling 0).externalCollar.{u} 1 (t, halfZero) := by
   apply (ElementaryPresentation.sectionCappingDiffeomorph 0).symm.injective
   change (ElementaryPresentation.sectionCappingDiffeomorph 0).symm
     ((ElementaryPresentation.sectionCappingDiffeomorph 0)
@@ -1798,13 +1801,13 @@ theorem selectedPlanarOpenCast_symm {k l : ℕ} (h : k = l) :
   subst l
   rfl
 
-variable {W : CompactCarrier.{u}} {V : CompactCarrier.{v}} {d e : SeifertData}
+variable {W : CompactCarrier.{u}} {V : CompactCarrier.{v}} {d e : Seifert.Data.SeifertData}
 
-def SeifertBlockCharts.selectedFilledRegion (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.selectedFilledRegion (C : SeifertBlockCharts W d)
     (m : Fin d.fillingCount) : TopologicalSpace.Opens W.Carrier :=
   C.productRegion ⊔ ⟨(C.tube m).target, (C.tube m).open_target⟩
 
-def SeifertBlockCharts.selectedComparisonProduct (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.selectedComparisonProduct (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k) :
     PartialDiffeomorph W.model V.model W.Carrier V.Carrier ∞ :=
   C.productAmbient.symm.trans
@@ -1812,7 +1815,7 @@ def SeifertBlockCharts.selectedComparisonProduct (C : SeifertBlockCharts W d)
       ((selectedPlanarOpenCast hk).prodCongr
         (Diffeomorph.refl (𝓡 1) Circle ∞)).toPartialDiffeomorph D.productAmbient)
 
-theorem SeifertBlockCharts.selectedComparisonProduct_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonProduct_source (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k) :
     (C.selectedComparisonProduct D hk).source = C.productRegion := by
   ext x
@@ -1823,7 +1826,7 @@ theorem SeifertBlockCharts.selectedComparisonProduct_source (C : SeifertBlockCha
   rw [C.productAmbient_target, D.productAmbient_source]
   simp
 
-theorem SeifertBlockCharts.selectedComparisonProduct_target (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonProduct_target (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k) :
     (C.selectedComparisonProduct D hk).target = D.productRegion := by
   ext x
@@ -1833,7 +1836,7 @@ theorem SeifertBlockCharts.selectedComparisonProduct_target (C : SeifertBlockCha
   rw [D.productAmbient_target, C.productAmbient_source]
   simp
 
-theorem SeifertBlockCharts.selectedComparisonProduct_symm_apply
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonProduct_symm_apply
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (x : V.Carrier) :
     (C.selectedComparisonProduct D hk).symm x = D.selectedComparisonProduct C hk.symm x := by
@@ -1854,13 +1857,13 @@ theorem selectedSeamModel_eq (C : SeifertBlockCharts W d) (D : SeifertBlockChart
     congrArg Fin.val hp
   simp only [seamModel, hs, hA, planarCenter, planarRadius, hk, hj]
 
-def SeifertBlockCharts.selectedComparisonPatch (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.selectedComparisonPatch (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) :
     PartialDiffeomorph W.model V.model W.Carrier V.Carrier ∞ :=
   if b then (C.tube m).symm.trans (D.tube n) else C.selectedComparisonProduct D hk
 
-theorem SeifertBlockCharts.selectedComparisonPatch_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_source (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) (x : W.Carrier) :
     x ∈ (C.selectedComparisonPatch D hk m n b).source ↔
@@ -1874,7 +1877,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_source (C : SeifertBlockChart
     rw [D.tube_source]
     rfl
 
-theorem SeifertBlockCharts.selectedComparisonPatch_target (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_target (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) (x : V.Carrier) :
     x ∈ (C.selectedComparisonPatch D hk m n b).target ↔
@@ -1884,7 +1887,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_target (C : SeifertBlockChart
     rw [C.selectedComparisonProduct_target, D.selectedComparisonProduct_source]
   · rfl
 
-theorem SeifertBlockCharts.selectedComparisonPatch_symm_apply
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_symm_apply
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) (x : V.Carrier) :
     (C.selectedComparisonPatch D hk m n b).symm x =
@@ -1893,7 +1896,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_symm_apply
   · exact C.selectedComparisonProduct_symm_apply D hk x
   · rfl
 
-theorem SeifertBlockCharts.selectedComparisonPatch_source_cover
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_source_cover
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (x : W.Carrier) (hx : x ∈ C.selectedFilledRegion m) :
@@ -1914,7 +1917,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_source_cover
         exact himage.2
       exact ⟨false, (C.selectedComparisonPatch_source D hk m n false x).mpr hp⟩
 
-theorem SeifertBlockCharts.selectedComparisonProduct_tube
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonProduct_tube
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -1944,7 +1947,7 @@ theorem SeifertBlockCharts.selectedComparisonProduct_tube
       (seamModel e n (D.port (.inr n)) (D.matrix n) y).2
     exact congrArg Prod.snd (selectedSeamModel_eq C D hk m n hs hp hA y)
 
-theorem SeifertBlockCharts.selectedComparisonPatch_product_tube
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_product_tube
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -1974,7 +1977,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_product_tube
   rw [(C.tube m).apply_symm_apply htube.1] at he
   exact he
 
-theorem SeifertBlockCharts.selectedComparisonPatch_forward
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_forward
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -1989,7 +1992,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_forward
   · exact (C.selectedComparisonPatch_product_tube D hk m n hs hp hA x hb ha).symm
   · rfl
 
-theorem SeifertBlockCharts.selectedComparisonPatch_source_region
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_source_region
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) :
     (C.selectedComparisonPatch D hk m n b).source ⊆ C.selectedFilledRegion m := by
@@ -1999,7 +2002,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_source_region
   · exact Or.inl hx
   · exact Or.inr hx.1
 
-def SeifertBlockCharts.compareSelectedFilling
+def BlockCharts.SeifertBlockCharts.compareSelectedFilling
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2032,7 +2035,7 @@ def SeifertBlockCharts.compareSelectedFilling
       ((C.selectedComparisonPatch_target D hk m n a x).mp ha)
       ((C.selectedComparisonPatch_target D hk m n b x).mp hb)
 
-theorem SeifertBlockCharts.selectedFilledRegion_eq_wholeInterior
+theorem BlockCharts.SeifertBlockCharts.selectedFilledRegion_eq_wholeInterior
     (D : SeifertBlockCharts V e) (hf : e.fillingCount = 1) (n : Fin e.fillingCount) :
     D.selectedFilledRegion n = V.pieceInterior ⊤ := by
   apply TopologicalSpace.Opens.ext
@@ -2058,7 +2061,7 @@ def selectedCarrierOpenCast {A : CompactCarrier.{u}}
   subst V
   exact Diffeomorph.refl _ _ _
 
-def SeifertBlockCharts.compareSelectedFillingInterior
+def BlockCharts.SeifertBlockCharts.compareSelectedFillingInterior
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2089,7 +2092,7 @@ theorem selectedGlue_apply
   rw [gluePartialDiffeomorphs_apply (i := b) (hx := hxi)]
   exact partialDiffeomorphOnOpens_apply (f b) U R hU hR (htarget b) x hx
 
-theorem SeifertBlockCharts.compareSelectedFilling_apply
+theorem BlockCharts.SeifertBlockCharts.compareSelectedFilling_apply
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2107,7 +2110,7 @@ theorem selectedCarrierOpenCast_val {A : CompactCarrier.{u}}
   subst R
   rfl
 
-theorem SeifertBlockCharts.compareSelectedFillingInterior_apply
+theorem BlockCharts.SeifertBlockCharts.compareSelectedFillingInterior_apply
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2122,7 +2125,7 @@ theorem SeifertBlockCharts.compareSelectedFillingInterior_apply
       (C.compareSelectedFilling D hk m n hs hp hA x)).val = _
   rw [selectedCarrierOpenCast_val, C.compareSelectedFilling_apply D hk m n hs hp hA b x hx]
 
-theorem SeifertBlockCharts.compareSelectedFillingInterior_product
+theorem BlockCharts.SeifertBlockCharts.compareSelectedFillingInterior_product
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2168,7 +2171,7 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
         unitOf y.1 ^ (-q) * y.2 ^ b) := by
     dsimp [s, A]
     simp only [seamModel, normalT2IntervalDatum_fillingSlope, Int.natAbs_one,
-      pow_one, chartConventionUnit, PrimitiveSlope.val_unitOfDet,
+      pow_one, chartConventionUnit, DehnFilling.PrimitiveSlope.val_unitOfDet,
       chartConventionMatrix, linearTorusMap, Fin.val_zero, ite_true,
       planarCenter, planarRadius]
     rw [hunit]
@@ -3513,7 +3516,7 @@ def normalOuterInteriorDiffeomorph {W : CompactCarrier.{u}} {q : ℤ}
   exact (C.compareInterior D rfl (normalChartFilling_matrix C)).trans
     annulusCircleInteriorDiffeo
 
-def normalT2IntervalInteriorDiffeomorph {W : CompactCarrier.{u}} {d : SeifertData}
+def normalT2IntervalInteriorDiffeomorph {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = []) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, 𝓡 3⟯ TorusTimesLine := by
   classical
@@ -3553,15 +3556,15 @@ def normalT2IntervalInteriorDiffeomorph {W : CompactCarrier.{u}} {d : SeifertDat
           omega
         exact normalInnerTwoInteriorDiffeomorph D hp2
 
-def normalT2IntervalGeometry {W : CompactCarrier.{u}} {d : SeifertData}
+def normalT2IntervalGeometry {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = []) :
     W.InteriorGeometry ⊤ :=
   normalTorusIntervalGeometryOfDiffeomorph (normalT2IntervalInteriorDiffeomorph C h)
 
-theorem normalT2IntervalGeometry_model {W : CompactCarrier.{u}} {d : SeifertData}
+theorem normalT2IntervalGeometry_model {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = []) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (normalT2IntervalGeometry C h).model = ThurstonModel.euclidean := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

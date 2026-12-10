@@ -308,7 +308,7 @@ private theorem cylinderProduct_sphere_orthogonal
       (sphereMetric).inner (A x)
           (mfderiv (𝓡 2) (𝓡 2) A x v) (mfderiv (𝓡 2) (𝓡 2) A x w) =
         (sphereMetric).inner x v w) :
-    ∃ e : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient, sphereDiffeo (n := 2) e = A := by
+    ∃ e : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e = A := by
   let p : SphereTwo := cylinderProductSpherePoint
   let L : TangentSpace (𝓡 2) p ≃L[ℝ] TangentSpace (𝓡 2) (A p) :=
     A.mfderivToContinuousLinearEquiv (by decide) p
@@ -318,13 +318,13 @@ private theorem cylinderProduct_sphere_orthogonal
     with_unfolding_all exact hA p v w
   obtain ⟨e, hep, hde⟩ := ambient_iso_of_tan (E := SphereAmbient) (n := 2) p (A p) L hL
   refine ⟨e, ?_⟩
-  have hfun : (fun x : SphereTwo => sphereDiffeo (n := 2) e x) = fun x => A x := by
-    apply Riemannian.localIso_rigid (sphereMetric) (sphereMetric)
-      (sphereDiffeo (n := 2) e).isLocalDiffeomorph A.isLocalDiffeomorph
+  have hfun : (fun x : SphereTwo => DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e x) = fun x => A x := by
+    apply Geodesic.Naturality.LocalIsometry.localIso_rigid (sphereMetric) (sphereMetric)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e).isLocalDiffeomorph A.isLocalDiffeomorph
       (fun x v w => (roundInner_sphereDiffeo e x v w).symm)
       (fun x v w => (hA x v w).symm) p
     · apply Subtype.ext
-      simpa only [sphereDiffeo_coe] using hep
+      simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] using hep
     · apply ContinuousLinearMap.ext
       intro v
       with_unfolding_all exact hde v
@@ -334,7 +334,7 @@ private theorem cylinderProduct_sphere_orthogonal
 theorem cylinderDeck_exists_orthogonal_product :
     ∃ (e : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient) (epsilon c : ℝ),
       epsilon ^ 2 = 1 ∧ ∀ (x : SphereTwo) (s : ℝ),
-        Phi (x, s) = (sphereDiffeo (n := 2) e x, epsilon * s + c) := by
+        Phi (x, s) = (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e x, epsilon * s + c) := by
   obtain ⟨A, b, hA, hproduct, epsilon, c, hε, hb⟩ :=
     DifferentialGeometry.Geometry.Metric.Cylinder.isometry_eq_prod_sphere_isometry_line_affine Phi hdifferent hmetric
   obtain ⟨e, he⟩ := cylinderProduct_sphere_orthogonal A hA

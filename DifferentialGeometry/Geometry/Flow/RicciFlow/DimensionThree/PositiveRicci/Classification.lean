@@ -9,8 +9,7 @@ public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry
 
 set_option autoImplicit false
@@ -19,9 +18,9 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace HamiltonPositiveRicci
+namespace DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci
+
+
 
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Topology.ThreeManifold
@@ -41,7 +40,7 @@ theorem hamilton_constant_positive_sectional_curvature_of_injectivity_radius_bou
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -50,17 +49,17 @@ theorem hamilton_constant_positive_sectional_curvature_of_injectivity_radius_bou
     (hscalar : forall t : Real, t ∈ P.D.carrier →
       forall x : M, 0 < P.S.scalar t x)
     (hpinch : hamiltonPinchingEstimate (I := I) P)
-    (hinj : FlowScaleInjectivityBound (I := I)
-      (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow)) :
+    (hinj : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowScaleInjectivityBound (I := I)
+      (Compactness.hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow)) :
     admitsConstantPositiveSectionalCurvature (I := I) (M := M) := by
   classical
-  let X := hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
-  change FlowScaleInjectivityBound (I := I) X at hinj
+  let X := Compactness.hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
+  change DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowScaleInjectivityBound (I := I) X at hinj
   have hcpl : SeqMetricComplete (I := I) (X.atZero (I := I)) := by
     refine ⟨?_⟩
     intro k
     change MetricComplete (I := I) ((X.term k).atTime (I := I) 0)
-    dsimp only [MetricComplete, PointedFlowData.atTime]
+    dsimp only [MetricComplete, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.atTime]
     refine @complete_of_compact (X.term k).M ?_ ?_
     with_unfolding_all
       exact hM.1
@@ -72,13 +71,13 @@ theorem hamilton_constant_positive_sectional_curvature_of_injectivity_radius_bou
     change @ConnectedSpace (X.term k).M (X.term k).topology
     with_unfolding_all
       exact hM.2.1
-  let hderiv : FlowCompactnessBounds (I := I) X :=
-    hamiltonSourceCompactnessBounds (I := I) h0omega hM.1 P hD Q hsel hrm hwindow
-  let seed : MetricCompactSeed (I := I) (X.atZero (I := I)) :=
+  let hderiv : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowCompactnessBounds (I := I) X :=
+    Compactness.hamiltonSourceCompactnessBounds (I := I) h0omega hM.1 P hD Q hsel hrm hwindow
+  let seed : Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactSeed (I := I) (X.atZero (I := I)) :=
     metricCompactSeedOfBoundedGeometry (I := I) (X.atZero (I := I))
       hcpl hderiv.atZeroGeom hinj hconn
-  have hd : Nonempty (BoundedGeometryNormalChartData (I := I) (X.atZero (I := I)) seed.decay) :=
-    nonempty_bounded_geometry_normal_chart_data (I := I) (X.atZero (I := I))
+  have hd : Nonempty (Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) (X.atZero (I := I)) seed.decay) :=
+    Compactness.CheegerGromov.BoundedGeometry.NormalChart.nonempty_bounded_geometry_normal_chart_data (I := I) (X.atZero (I := I))
       hcpl hconn hderiv.atZeroGeom seed.decay seed.realizes
   let canon : CanonicalMetricCompactness (I := I) (X.atZero (I := I)) :=
     seed.higherRegularityCanonicalMetricCompactness (Classical.choice hd) hcpl hconn
@@ -88,22 +87,22 @@ theorem hamilton_constant_positive_sectional_curvature_of_injectivity_radius_bou
     simpa only [canon] using
       seed.higher_regularity_canonical_metric_compactness_connected (Classical.choice hd) hcpl hconn
   obtain ⟨d, hlimCpl⟩ :=
-    exists_hamilton_smooth_flow_limit_subsequence (I := I) h0omega hM.1 P hD Q hsel hrm
+    Compactness.exists_hamilton_smooth_flow_limit_subsequence (I := I) h0omega hM.1 P hD Q hsel hrm
       hwindow canon
   have hlimitConn :
       letI : TopologicalSpace d.limit.L.M := d.limit.L.topology
       ConnectedSpace d.limit.L.M :=
-    smooth_flow_limit_connected (I := I) d hcanonConn
+    Compactness.smooth_flow_limit_connected (I := I) d hcanonConn
   have hzero : (0 : Real) ∈ X.D.carrier := by
     change (0 : Real) ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0
     exact ⟨neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius), le_rfl⟩
   let mc := canon.compactness.compSubseq d.φ d.strictMono
-  exact constant_positive_sectional_curvature_of_smooth_cgh
+  exact Compactness.constant_positive_sectional_curvature_of_smooth_cgh
     (I := I) (M := M) h0omega hM P hD Q hsel hscalar hpinch
-    (hamiltonSourceLink (I := I) h0omega P hD Q hsel hwindow)
+    (Compactness.hamiltonSourceLink (I := I) h0omega P hD Q hsel hwindow)
     hzero d.limit.L mc.subseq mc.strictMono
-    (Classical.choice (smooth_flow_limit_converges (I := I) d)) hlimCpl hlimitConn
+    (Classical.choice (Compactness.smooth_flow_limit_converges (I := I) d)) hlimCpl hlimitConn
 
-end HamiltonPositiveRicci
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci

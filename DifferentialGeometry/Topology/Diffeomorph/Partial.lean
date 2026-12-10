@@ -11,12 +11,12 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Diffeomorph.PartialDiffeomorph
 
 variable {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q]
-  [ChartedSpace ThreeSpace P] [ChartedSpace ThreeSpace Q]
+  [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q]
 
 theorem partialDiffeomorph_injOn_of_subset_source_lift (F : PartialDiffeomorph ThreeModel ThreeModel P Q ∞)
     {s : Set P} (hs : s ⊆ F.source) : InjOn (F : P → Q) s := by
@@ -45,7 +45,7 @@ theorem partialDiffeomorph_image_frontier_of_subset_source_lift
 theorem exists_partialDiffeomorph_of_injective {f : Q → P}
     (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (hinj : Function.Injective f) (x : Q) :
     ∃ e : PartialDiffeomorph ThreeModel ThreeModel Q P ∞, e.source = Set.univ ∧ (e : Q → P) = f := by
-  obtain ⟨e, hs, -, hf'⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨e, hs, -, hf'⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hf.isLocalDiffeomorphOn Set.univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
   exact ⟨e, hs, hf'⟩
 
@@ -62,4 +62,4 @@ theorem isInteriorPoint_of_mem_target {E E' H H' M N : Type*} [NormedAddCommGrou
   change J.IsInteriorPoint (c (c.symm b)) at h
   rwa [e] at h
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Diffeomorph.PartialDiffeomorph

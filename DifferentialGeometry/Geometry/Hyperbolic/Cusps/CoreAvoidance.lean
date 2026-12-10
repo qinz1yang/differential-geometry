@@ -10,12 +10,12 @@ open scoped Manifold ContDiff Bundle ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
   (UniversalCover SemilocallySimplyConnectedSpace manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-local notation "B₃" => HyperbolicBoundary.BoundaryH 3
+local notation "B₃" => LorentzModel.Boundary.BoundaryH 3
 
 universe u v
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
@@ -33,12 +33,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt gTarget x X Y Y X =
       (-1 / 4 : ℝ) * (gTarget.inner x X X * gTarget.inner x Y Y - gTarget.inner x X Y * gTarget.inner x X Y))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem not_mem_axial_core_of_metric_approximation_in_cusp
     (Φ : PartialDiffeomorph I I M N ∞) (o : M) {R ε : ℝ} {p : ℕ}
     (hp : 1 ≤ p) (hε : ε ≤ 1 / 100)
-    (hΦ : PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g o R) p ε g gTarget) :
+    (hΦ : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g o R) p ε g gTarget) :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
     letI : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
@@ -83,12 +83,12 @@ theorem not_mem_axial_core_of_metric_approximation_in_cusp
       (iTarget : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := N))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let ρTarget := normalizedUniversalCoverDeckRepresentation gTarget hgTarget (-1 / 4)
         neg_one_div_four_lt_zero xTarget hsecTarget iTarget
       let ΓTarget := ((Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρTarget).range
-      ∀ {rSource : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range rSource)
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρTarget).range
+      ∀ {rSource : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range rSource)
         (ξSource : D.centers) (ξ η : B₃), ξ ≠ η → ∀ r : ℝ,
         8 * r < R →
         riemannianClosedBallOf g o (8 * r) ⊆
@@ -96,7 +96,7 @@ theorem not_mem_axial_core_of_metric_approximation_in_cusp
             {z : H₃ | Busemann.busemann ξSource.val z < D.level ξSource} →
         Φ o ∉ (normalizedUniversalCoverProjection gTarget hgTarget (-1 / 4) neg_one_div_four_lt_zero
           xTarget hsecTarget iTarget) ''
-            (AxisGeometry.axis ξ η ∩ OrbifoldThinRegions.thinRegion (by decide) ΓTarget r {ξ, η}) := by
+            (LorentzModel.Geodesic.axis ξ η ∩ LorentzModel.Orbifolds.thinRegion (by decide) ΓTarget r {ξ, η}) := by
   intro gN ĝ hĝ gTargetN ĝTarget hĝTarget i iTarget ρ σ ρTarget ΓTarget rSource D ξSource ξ η hne r hmargin hcollar hmem
   obtain ⟨y, ⟨hy, hthin⟩, hcenter⟩ := hmem
   obtain ⟨a, τ, γ, ha, ha2, hshort, hτeq, hτ, hT, hTbound, hshift, hγeq, hγ0,

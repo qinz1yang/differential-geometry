@@ -14,7 +14,6 @@ open scoped CompactlySupported ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 
 private theorem measurableSet_coneTrichotomy_exceptional : ∀ (n ℓ : ℕ) {X : Type} [NormedAddCommGroup X] [MeasurableSpace X] [BorelSpace X] (A : Set (EuclideanSpace ℝ (Fin (n + ℓ)))), IsCompact A → μHE[n] A < ∞ → ∀ δ : ℝ, 0 < δ → ∀ (α : X → EuclideanSpace ℝ (Fin (n + ℓ))) (F₁ F₂ : X → EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ))), Continuous α → Continuous (fun q : X × EuclideanSpace ℝ (Fin (n + ℓ)) ↦ F₁ q.1 q.2) → Continuous (fun q : X × EuclideanSpace ℝ (Fin (n + ℓ)) ↦ F₂ q.1 q.2) → MeasurableSet {ξ : X | α ξ ∈ A ∧ ¬ ((∀ c : ℝ, 0 < c → ∃ ε : ℝ, 0 < ε ∧ ∀ s : ℝ, 0 < s → s < ε → ∀ r : ℝ, 0 < r → r < δ → μHE[n] (A ∩ ({x | ‖F₁ ξ (x - α ξ)‖ < s * ‖F₂ ξ (x - α ξ)‖} ∩ Metric.ball (α ξ) r)) ≤ ENNReal.ofReal (c * (r * s) ^ n)) ∨ (∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μHE[n] (A ∩ ({x | ‖F₁ ξ (x - α ξ)‖ < s * ‖F₂ ξ (x - α ξ)‖} ∩ Metric.ball (α ξ) r))) ∨ ∃ b ∈ A, b ≠ (α ξ) ∧ dist b (α ξ) < δ ∧ F₁ ξ (b - α ξ) = 0)} := by
   intro n ℓ X _ _ _ A hA hAfin δ _hδ α F₁ F₂ hα hF₁ hF₂

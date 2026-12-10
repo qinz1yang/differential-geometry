@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_late_seed_record_scale
-    (histories : ℕ → ObservedHistory.{u}) (params : CutoffParameters)
+    (histories : ℕ → EventData.ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ n, ∀ e : Fin (histories n).eventCount,
       GeometricCutoffRecord (histories n) e params)
     (hdecay : Tendsto params.delta atTop (𝓝 0))
@@ -53,7 +53,7 @@ theorem exists_late_seed_record_scale
   nlinarith
 
 theorem crossed_event_mem_half_window
-    (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
+    (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     (hhalf : (t : ℝ) / 2 ≤ a) (e : Fin H.eventCount)
     (hf : H.activeStage a ≤ e.castSucc) (hl : e.succ ≤ H.activeStage t) :
     H.time e.succ ∈ Icc ((t : ℝ) / 2) t := by

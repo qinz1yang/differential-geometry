@@ -15,8 +15,8 @@ public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+
 
 noncomputable section
 
@@ -47,5 +47,5 @@ structure TangentMetricData
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData

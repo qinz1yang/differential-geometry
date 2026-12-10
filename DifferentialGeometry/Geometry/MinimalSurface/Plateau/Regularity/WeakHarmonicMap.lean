@@ -12,10 +12,8 @@ noncomputable section
 
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
@@ -95,7 +93,7 @@ theorem exists_weak_chart_variational_equation_of_disk_energy_minimizing_sequenc
   let A := pullbackMetricCoefficients g r
   let B := pullbackMetricCoefficients g Ψ
   have hUc : IsOpen Uc := chartTargetEuclid_isOpen p
-  have hΨ : ContMDiffOn 𝓘(ℝ, H) 𝓘(ℝ, E) ∞ Ψ Uc := Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm p
+  have hΨ : ContMDiffOn 𝓘(ℝ, H) 𝓘(ℝ, E) ∞ Ψ Uc := DifferentialGeometry.Analysis.Elliptic.contMDiffOn_chart_symm p
   have hβ : ContDiffOn ℝ ∞ β Uc := (hΦ.comp_contMDiffOn hΨ).contDiffOn
   have hB : ContDiffOn ℝ 1 B Uc :=
     (contDiffOn_pullback_metric_coefficients g hUc hΨ).of_le (by simp)
@@ -204,10 +202,8 @@ noncomputable section
 
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
@@ -268,7 +264,7 @@ theorem exists_weak_chart_harmonic_map_equation_of_disk_energy_minimizing_sequen
           DeGiorgi.weakGradientColumn hz x j =
             fderiv ℝ χ (v x) (DeGiorgi.weakGradientColumn hv x j)) ∧
         (∀ k, IntegrableOn (fun x => ∑ j : Fin 2, ∑ a, ∑ b,
-          chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+          Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
             (DeGiorgi.weakGradientColumn hz x j) a *
             (DeGiorgi.weakGradientColumn hz x j) b) (Metric.ball x₀ ρ)) ∧
         ∀ k (ζ : V → ℝ), ContDiff ℝ ∞ ζ → tsupport ζ ⊆ Metric.ball x₀ ρ →
@@ -276,7 +272,7 @@ theorem exists_weak_chart_harmonic_map_equation_of_disk_energy_minimizing_sequen
             (DeGiorgi.weakGradientColumn hz x j) k *
               fderiv ℝ ζ x (EuclideanSpace.single j 1)) =
             ∫ x in Metric.ball x₀ ρ, ζ x * (∑ j : Fin 2, ∑ a, ∑ b,
-              chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+              Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
                 (DeGiorgi.weakGradientColumn hz x j) a *
                 (DeGiorgi.weakGradientColumn hz x j) b) := by
   obtain ⟨ρ, hρ, hball, hzmap, hzc, hback, hz, hgradz, hEL⟩ :=
@@ -337,7 +333,7 @@ theorem exists_continuous_weak_chart_harmonic_map_of_disk_energy_minimizing_sequ
               DeGiorgi.weakGradientColumn hz x j =
                 fderiv ℝ χ (v x) (DeGiorgi.weakGradientColumn hv x j)) ∧
             (∀ k, IntegrableOn (fun x => ∑ j : Fin 2, ∑ a, ∑ b,
-              chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+              Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
                 (DeGiorgi.weakGradientColumn hz x j) a *
                 (DeGiorgi.weakGradientColumn hz x j) b) (Metric.ball x₀ ρ)) ∧
             ∀ k (ζ : V → ℝ), ContDiff ℝ ∞ ζ → tsupport ζ ⊆ Metric.ball x₀ ρ →
@@ -345,7 +341,7 @@ theorem exists_continuous_weak_chart_harmonic_map_of_disk_energy_minimizing_sequ
                 (DeGiorgi.weakGradientColumn hz x j) k *
                   fderiv ℝ ζ x (EuclideanSpace.single j 1)) =
                 ∫ x in Metric.ball x₀ ρ, ζ x * (∑ j : Fin 2, ∑ a, ∑ b,
-                  chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+                  Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
                     (DeGiorgi.weakGradientColumn hz x j) a *
                     (DeGiorgi.weakGradientColumn hz x j) b) := by
   obtain ⟨v, hv, hvc, hvw, hvK, hgrad, _⟩ :=

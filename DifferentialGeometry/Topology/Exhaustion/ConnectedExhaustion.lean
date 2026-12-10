@@ -9,13 +9,13 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Topology.ExhaustsByOpen
 
 open Set
 
 variable {X : Type*} [TopologicalSpace X]
 
-protected theorem ExhaustsByOpen.connectedComponentIn [PreconnectedSpace X] [LocallyConnectedSpace X]
+protected theorem connectedComponentIn [PreconnectedSpace X] [LocallyConnectedSpace X]
     {U : ℕ → Set X} (hU : ExhaustsByOpen U) (p : X) :
     ExhaustsByOpen (fun n => _root_.connectedComponentIn (U n) p) := by
   have hmono : Monotone (fun n => _root_.connectedComponentIn (U n) p) :=
@@ -57,11 +57,11 @@ protected theorem ExhaustsByOpen.connectedComponentIn [PreconnectedSpace X] [Loc
     hmono.directed_le
   exact ⟨n, fun m hm => hn.trans (hmono hm)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Topology.ExhaustsByOpen
 
 namespace CompactExhaustion
 
-open Set DifferentialGeometry.CheegerGromovCompactness
+open Set DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -88,7 +88,7 @@ end CompactExhaustion
 
 namespace DifferentialGeometry.Topology
 
-open Set DifferentialGeometry.CheegerGromovCompactness
+open Set DifferentialGeometry.Topology
 
 theorem connectedSpace_of_exhaustsByOpen_isConnected {M : Type*} [TopologicalSpace M]
     {U : ℕ → Set M} (hU : ExhaustsByOpen U) (hconn : ∀ k, IsConnected (U k)) :

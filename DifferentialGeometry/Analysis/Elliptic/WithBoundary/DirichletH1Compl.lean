@@ -10,11 +10,11 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -26,7 +26,7 @@ abbrev DirichletH1Compl.halfSpaceModel (n : ℕ) [NeZero n] :
 
 variable [T2Space M] [CompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 abbrev SmoothScalarDirichlet (g : SmoothRiemannianMetric (DirichletH1Compl.halfSpaceModel n) M) :=
   InteriorSmoothScalar g
@@ -109,10 +109,10 @@ theorem H1ComplDirichletToLp_injective
   rw [hv, inner_zero_left] at h
   exact h
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end

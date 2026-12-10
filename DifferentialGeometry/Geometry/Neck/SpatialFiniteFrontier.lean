@@ -14,17 +14,16 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_spatial_neck_first_frontier_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
         (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
         Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
@@ -35,7 +34,7 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
         (∃ i, (nk.map '' {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
         ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
-          (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+          (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
           ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
           (∃ q, h q ≤ 3) ∧ (∀ q, h q < 31 / 10) ∧
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
@@ -197,8 +196,8 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
 theorem exists_spatial_neck_return_deleting_frontier_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
         (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
         Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
@@ -214,7 +213,7 @@ theorem exists_spatial_neck_return_deleting_frontier_tolerance :
         (∃ i, (nk.map '' {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
         ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-          (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+          (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
           (∀ q, A (q, 0) = nk.map (q, f q)) ∧
           (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧
@@ -357,8 +356,8 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
           (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
@@ -371,7 +370,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
           (∀ i, Disjoint (range (fun q => nk.map (q, f q)))
             (range (fun q => (neck i).map (q, level i)))) →
           (∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
-          (∃ A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞,
+          (∃ A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞,
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t)) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
@@ -385,7 +384,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
             nk.map '' (univ ×ˢ Icc (1 : ℝ) 2) ⊆
               (A '' (univ ×ˢ Icc (0 : ℝ) 1)) \ W) ∨
           (∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-            (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+            (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
             (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧

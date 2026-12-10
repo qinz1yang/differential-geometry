@@ -12,9 +12,8 @@ noncomputable section
 
 open Set Filter
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 theorem convexOn_of_approximate_lower_support {D : Set ℝ} {f : ℝ → ℝ}
     (hD : Convex ℝ D) (hf : ContinuousOn f D)
@@ -114,6 +113,6 @@ theorem convexOn_of_approximate_lower_support {D : Set ℝ} {f : ℝ → ℝ}
   rw [hφ_second] at hnonpos
   linarith
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end

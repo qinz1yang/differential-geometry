@@ -10,13 +10,11 @@ public section
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 private theorem sum_update_succ {ι : Type*} [DecidableEq ι] (S : Finset ι) (v : ι → ℕ)
     (i : ι) (hi : i ∈ S) : (∑ j ∈ S, Function.update v i (v i + 1) j) = (∑ j ∈ S, v j) + 1 := by
@@ -32,7 +30,7 @@ private theorem sum_erase_cons_zero {r : ℕ} (p : Fin r) (v : Fin r → ℕ) :
   simp only [Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ, zero_add] at h1
   omega
 
-theorem CurvatureContraction.Admissible.derivative {w n a : ℕ} {A B : CurvatureContraction}
+theorem CurvatureContractions.CurvatureContraction.Admissible.derivative {w n a : ℕ} {A B : CurvatureContraction}
     (hA : A.Admissible w n a) (hB : B ∈ A.derivative) : B.Admissible (w + 1) (n + 1) (a + 1) := by
   cases A with
   | inner i j k =>
@@ -83,28 +81,28 @@ private theorem sum_erase_le_of_sum_le {r : ℕ} (p : Fin r) (v : Fin r → ℕ)
     (h : (∑ i, v i) ≤ w) : (∑ i ∈ Finset.univ.erase p, v i) ≤ w :=
   (Finset.sum_le_sum_of_subset (Finset.erase_subset p Finset.univ)).trans h
 
-private theorem curvature_forcing_increment_admissible (m : ℕ) (z : ℝ × CurvatureContraction)
-    (hz : z ∈ curvatureForcingIncrement m) : z.2.Admissible (m + 4) (m + 3) (m + 2) := by
-  simp only [curvatureForcingIncrement, List.mem_cons, List.not_mem_nil, or_false] at hz
+private theorem curvature_forcing_increment_admissible (m : ℕ) (z : ℝ × CurvatureContractions.CurvatureContraction)
+    (hz : z ∈ CurvatureContractions.curvatureForcingIncrement m) : z.2.Admissible (m + 4) (m + 3) (m + 2) := by
+  simp only [CurvatureContractions.curvatureForcingIncrement, List.mem_cons, List.not_mem_nil, or_false] at hz
   rcases hz with rfl | rfl | rfl | rfl | rfl | rfl
-  · dsimp only [CurvatureContraction.Admissible]; omega
-  · simp [CurvatureContraction.Admissible, Fin.sum_univ_two, Fin.forall_fin_succ]
+  · dsimp only [CurvatureContractions.CurvatureContraction.Admissible]; omega
+  · simp [CurvatureContractions.CurvatureContraction.Admissible, Fin.sum_univ_two, Fin.forall_fin_succ]
   all_goals
     refine ⟨sum_erase_le_of_sum_le _ _ ?_, ?_, by omega⟩
     · simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
       omega
     · simp [Fin.forall_fin_succ]
 
-theorem curvature_forcing_expansion_admissible (m : ℕ) (z : ℝ × CurvatureContraction)
-    (hz : z ∈ curvatureForcingExpansion m) : z.2.Admissible (m + 3) (m + 2) (m + 1) := by
+theorem curvature_forcing_expansion_admissible (m : ℕ) (z : ℝ × CurvatureContractions.CurvatureContraction)
+    (hz : z ∈ CurvatureContractions.curvatureForcingExpansion m) : z.2.Admissible (m + 3) (m + 2) (m + 1) := by
   induction m generalizing z with
   | zero =>
-    simp only [curvatureForcingExpansion, List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> dsimp only [CurvatureContraction.Admissible] <;> decide
+    simp only [CurvatureContractions.curvatureForcingExpansion, List.mem_cons, List.not_mem_nil, or_false] at hz
+    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> dsimp only [CurvatureContractions.CurvatureContraction.Admissible] <;> decide
   | succ m ih =>
-    simp only [curvatureForcingExpansion, List.mem_append] at hz
+    simp only [CurvatureContractions.curvatureForcingExpansion, List.mem_append] at hz
     rcases hz with hz | hz
-    · simp only [CurvatureContraction.derivativeExpansion, List.mem_flatMap, List.mem_map] at hz
+    · simp only [CurvatureContractions.CurvatureContraction.derivativeExpansion, List.mem_flatMap, List.mem_map] at hz
       obtain ⟨v, hv, A, hA, rfl⟩ := hz
       exact (ih v hv).derivative hA
     · exact curvature_forcing_increment_admissible m z hz
@@ -114,13 +112,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [I.Boundaryless] in
-theorem CurvatureTensorKind.field_succ (kind : CurvatureTensorKind)
-    (G : SolutionFamily (I := I) (M := M)) (m : ℕ) (t : ℝ) :
+theorem CurvatureContractions.CurvatureTensorKind.field_succ (kind : CurvatureTensorKind)
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (m : ℕ) (t : ℝ) :
     kind.field G (m + 1) t = covStep (G.metric t) (kind.arity + m) (kind.field G m t) := by
   cases kind <;> rfl
 
-theorem CurvatureContraction.differentiableAt_eval
-    (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) {J : Set ℝ}
+theorem CurvatureContractions.CurvatureContraction.differentiableAt_eval
+    (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (W : c.Field (I := I)) (t : ℝ) (ht : t ∈ J)
     (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, W y t⟩ : TangentBundle I M)))
@@ -148,8 +146,8 @@ theorem CurvatureContraction.differentiableAt_eval
     · subst i; simpa using hW x
     · simpa only [Function.update_of_ne hip] using hZ (v i) x
 
-theorem CurvatureContraction.ds_eval
-    (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) {J : Set ℝ}
+theorem CurvatureContractions.CurvatureContraction.ds_eval
+    (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (W : c.Field (I := I)) (t : ℝ) (ht : t ∈ J)
     (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, W y t⟩ : TangentBundle I M)))
@@ -259,8 +257,8 @@ theorem CurvatureContraction.ds_eval
     dsimp only [Z] at hv
     erw [hv i hi]
 
-theorem CurvatureContraction.differentiableAt_evalExpansion
-    (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) {J : Set ℝ}
+theorem CurvatureContractions.CurvatureContraction.differentiableAt_evalExpansion
+    (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (W : c.Field (I := I)) (t : ℝ) (ht : t ∈ J)
     (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, W y t⟩ : TangentBundle I M)))
@@ -271,8 +269,8 @@ theorem CurvatureContraction.differentiableAt_evalExpansion
   | cons z L ih =>
     exact ((z.2.differentiableAt_eval c G hc hi W t ht hW x).const_mul z.1).add ih
 
-theorem CurvatureContraction.ds_evalExpansion
-    (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) {J : Set ℝ}
+theorem CurvatureContractions.CurvatureContraction.ds_evalExpansion
+    (c : CurveMap M) (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (W : c.Field (I := I)) (t : ℝ) (ht : t ∈ J)
     (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, W y t⟩ : TangentBundle I M)))
@@ -302,6 +300,6 @@ theorem CurvatureContraction.ds_evalExpansion
     dsimp only [evalExpansion]
     ring
 
-variable [CompleteSpace E] [SigmaCompactSpace M] {D : RealTimeInterval} {a b s u : ℝ}
+variable [CompleteSpace E] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

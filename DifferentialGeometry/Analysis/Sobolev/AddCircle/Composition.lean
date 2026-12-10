@@ -10,6 +10,9 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ProductDifference
 
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 public section
 
 noncomputable section
@@ -20,22 +23,20 @@ namespace AddCircle
 
 open Set
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private theorem scalar0_ccOperatorFieldComp
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (S T : SmoothCcTensor g 0 0) (x : AddCircle (1 : ℝ)) :
-    TensorRSField.scalar0 (ccOperatorFieldComp g 0 0 0 S T).toSection x =
+    TensorRSField.scalar0 (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S T).toSection x =
       TensorRSField.scalar0 S.toSection x * TensorRSField.scalar0 T.toSection x := by
   let f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯ :=
     ⟨TensorRSField.scalar0 S.toSection, TensorRSField.scalar0_smooth S.toSection⟩
   have hS : scalarCc g f = S := SmoothCcTensor.ext_scalar0 (scalar0_scalarCc g f)
-  rw [← hS, operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
+  rw [← hS, DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
     scalar0_smul_cc, scalar0_scalarCc]
 
 private theorem scalar0_sum {ι : Type*}
@@ -59,7 +60,7 @@ private theorem parameterDerivativeCcTensor_scalarCompOn
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
     (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ U) :
     parameterDerivativeCcTensor g (SmoothCcTensor.scalarCompOn u F hF hu) =
-      ∑ i, ccOperatorFieldComp g 0 0 0
+      ∑ i, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0
         (SmoothCcTensor.scalarCompOn u
           (fun z => fderiv ℝ F z (Pi.single i 1))
           ((hF.fderiv_of_isOpen hU (by simp)).clm_apply contDiffOn_const) hu)
@@ -91,7 +92,7 @@ private theorem parameterDerivativeCcTensor_sub
     (S T : SmoothCcTensor g 0 0) :
     parameterDerivativeCcTensor g (S - T) =
       parameterDerivativeCcTensor g S - parameterDerivativeCcTensor g T := by
-  simp only [parameterDerivativeCcTensor, covGrad_sub, operatorFieldApplication_sub_right]
+  simp only [parameterDerivativeCcTensor, covGrad_sub, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_sub_right]
 
 private theorem scalar0_sub_norm_le_sum_hs {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -240,7 +241,7 @@ theorem exists_norm_comp_sub_le
         obtain ⟨P, hP, hp'⟩ := scalar_product_sub_hs_bound g (n + 1) (by simp)
         have hp (A B D T : SmoothCcTensor g 0 0) :
             ‖ccTensorToHs g 0 ((n : ℝ) + 1)
-              (ccOperatorFieldComp g 0 0 0 A B - ccOperatorFieldComp g 0 0 0 D T)‖ ≤
+              (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 A B - DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 D T)‖ ≤
               P * (‖ccTensorToHs g 0 ((n : ℝ) + 1) A‖ *
                 ‖ccTensorToHs g 0 ((n : ℝ) + 1) (B - T)‖ +
                 ‖ccTensorToHs g 0 ((n : ℝ) + 1) (A - D)‖ *
@@ -276,8 +277,8 @@ theorem exists_norm_comp_sub_le
             (mul_le_mul (hBi i) (hlo (fun j => u j - v j))
               (Finset.sum_nonneg (fun _ _ => norm_nonneg _)) hB₀)
         have hprod (i : ι) :
-            ‖L₁ (ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) -
-              ccOperatorFieldComp g 0 0 0 (Gv i) (parameterDerivativeCcTensor g (v i)))‖ ≤
+            ‖L₁ (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) -
+              DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gv i) (parameterDerivativeCcTensor g (v i)))‖ ≤
               P * (A₀ * (D * ‖L₂ (u i - v i)‖) +
                 (B₀ * d) * (D * ‖L₂ (v i)‖)) := by
           have h := hp (Gu i) (parameterDerivativeCcTensor g (u i))
@@ -288,8 +289,8 @@ theorem exists_norm_comp_sub_le
             (mul_le_mul (hdiff i) (hd (v i)) (norm_nonneg _) (mul_nonneg hB₀ hd₀))) hP)
         have hder : ‖L₁ (parameterDerivativeCcTensor g (Pu - Pv))‖ ≤ Q * d := by
           have heq : parameterDerivativeCcTensor g (Pu - Pv) =
-              ∑ i, (ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) -
-                ccOperatorFieldComp g 0 0 0 (Gv i) (parameterDerivativeCcTensor g (v i))) := by
+              ∑ i, (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) -
+                DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gv i) (parameterDerivativeCcTensor g (v i))) := by
             rw [parameterDerivativeCcTensor_sub]
             dsimp only [Pu, Pv]
             rw [parameterDerivativeCcTensor_scalarCompOn g u F hF hU,
@@ -297,8 +298,8 @@ theorem exists_norm_comp_sub_le
             exact (Finset.sum_sub_distrib _ _).symm
           rw [heq, map_sum]
           calc
-            _ ≤ ∑ i, ‖L₁ (ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) -
-                ccOperatorFieldComp g 0 0 0 (Gv i) (parameterDerivativeCcTensor g (v i)))‖ :=
+            _ ≤ ∑ i, ‖L₁ (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) -
+                DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gv i) (parameterDerivativeCcTensor g (v i)))‖ :=
               norm_sum_le _ _
             _ ≤ ∑ i, P * (A₀ * (D * ‖L₂ (u i - v i)‖) +
                 (B₀ * d) * (D * ‖L₂ (v i)‖)) := Finset.sum_le_sum (fun i _ => hprod i)
@@ -325,7 +326,7 @@ private theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_on_ball
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (F : (ι → ℝ) → ℝ) {U K : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
-    (c0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) (r : ℝ) :
+    (c0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) (r : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S T : ι → SmoothCcTensor g 0 0)
       (hS : ∀ x, (fun i => TensorRSField.scalar0 (S i).toSection x) ∈ K)
       (hT : ∀ x, (fun i => TensorRSField.scalar0 (T i).toSection x) ∈ K)
@@ -373,8 +374,8 @@ theorem exists_continuous_nemytskii
     let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
-    ∃ N : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)) →
-        TensorHs g 0 0 ((k : ℝ) + 1),
+    ∃ N : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)) →
+        Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1),
       ContinuousOn N {u | range (scalarH1PiToContinuous g (P u)) ⊆ U} ∧
       (∀ u, range (scalarH1PiToContinuous g (P u)) ⊆ U →
         ∀ x, scalarH1ToContinuous g (J (N u)) x =
@@ -393,7 +394,7 @@ theorem exists_continuous_nemytskii
   let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
   let A := (scalarH1PiToContinuous g).comp P
   let B := (scalarH1ToContinuous g).comp J
-  let e : (ι → SmoothCcTensor g 0 0) → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)) :=
+  let e : (ι → SmoothCcTensor g 0 0) → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)) :=
     fun S => WithLp.toLp 2 (fun i => ccTensorToHs g 0 ((k : ℝ) + 1) (S i))
   have ha (S : ι → SmoothCcTensor g 0 0) (x : AddCircle (1 : ℝ)) :
       A (e S) x = fun i => TensorRSField.scalar0 (S i).toSection x := by
@@ -410,10 +411,10 @@ theorem exists_continuous_nemytskii
     rw [tensorHsInclusion_ccTensorToHs, scalarH1ToContinuous_apply_ccTensorToHs]
   have hBinj : Function.Injective B := by
     intro S T hST
-    apply tensorHsInclusion_injective (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
+    apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     apply scalarH1ToContinuous_injective g
     exact hST
-  let comp (S : ι → SmoothCcTensor g 0 0) : TensorHs g 0 0 ((k : ℝ) + 1) :=
+  let comp (S : ι → SmoothCcTensor g 0 0) : Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1) :=
     if h : range (A (e S)) ⊆ U then
       ccTensorToHs g 0 ((k : ℝ) + 1) (SmoothCcTensor.scalarCompOn S F hF
         (fun x => by
@@ -427,7 +428,7 @@ theorem exists_continuous_nemytskii
           exact hS (mem_range_self x))) := by
     dsimp only [comp]
     rw [dite_eq_left hS]
-  have hbound : ∀ (K : Set (ι → ℝ)) (c0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
+  have hbound : ∀ (K : Set (ι → ℝ)) (c0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
       (r : ℝ), IsCompact K → K ⊆ U → ∃ C : ℝ, 0 ≤ C ∧ ∀ S T,
       (∀ x, A (e S) x ∈ K) → (∀ x, A (e T) x ∈ K) →
       e S ∈ Metric.ball c0 r → e T ∈ Metric.ball c0 r →

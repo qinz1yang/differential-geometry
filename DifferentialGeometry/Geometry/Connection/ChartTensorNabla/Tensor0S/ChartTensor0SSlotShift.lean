@@ -10,8 +10,8 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor0SPartialEval
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -23,8 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] in
@@ -56,7 +54,7 @@ lemma tensor0SPartialEval_apply_tangent (s : ℕ)
       Tensor0SSpace.eval (T b) (Fin.cons (Y b) vs) := by
   classical
   exact (Tensor0SSpace.eval_eq _ _).trans
-    ((TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+    ((Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
       (T := T b) (v0 := Y b) (vs := vs)).trans
         (Tensor0SSpace.eval_eq _ _).symm)
 

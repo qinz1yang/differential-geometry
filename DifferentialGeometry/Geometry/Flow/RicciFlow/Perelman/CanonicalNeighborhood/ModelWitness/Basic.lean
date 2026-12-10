@@ -13,7 +13,7 @@ section x_descaf_design_111_01
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 set_option autoImplicit false
 
@@ -23,7 +23,7 @@ noncomputable section
 
 universe u uE uH
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff ENNReal
 
 section Definitions
@@ -34,15 +34,15 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-def frozenBackwardCylinder (S : SolutionFamily (I := I) (M := M))
+def frozenBackwardCylinder (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x : M) (t A depth Q : Real) : Set (M × Real) :=
   riemannianClosedBallOf (I := I) (S.metric t) x (A / Real.sqrt Q) ×ˢ
     Set.Icc (t - depth / Q) t
 
 def FrozenBackwardCylinderAdmissible
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (t depth Q : Real) : Prop :=
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (t depth Q : Real) : Prop :=
   Set.Icc (t - depth / Q) t ⊆ D.carrier
 
 def PointedFlowNonnegativeCurvatureOperator
@@ -103,8 +103,8 @@ def PointedFlowNoncollapsedAllScales
     infer_instance
   letI : SigmaCompactSpace F.M := F.sigmaCompact
   letI : T2Space F.M := F.t2
-  ∀ (time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
-    (B : Perelman.FlowMetricBall (I := I) (M := F.M) F.S time),
+  ∀ (time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D)
+    (B : Noncollapsing.FlowMetricBall (I := I) (M := F.M) F.S time),
     B.IsSpatiallyKappaNoncollapsed kappa
 
 structure IsAncientKappaSolution (kappa : Real)
@@ -115,7 +115,7 @@ structure IsAncientKappaSolution (kappa : Real)
   connected :
     letI : TopologicalSpace F.M := F.topology
     ConnectedSpace F.M
-  complete : ∀ t ∈ D.carrier, MetricComplete (I := I) (F.atTime (I := I) t)
+  complete : ∀ t ∈ D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime (I := I) t)
   nonnegativeCurvatureOperator :
     ∀ t ∈ D.carrier, PointedFlowNonnegativeCurvatureOperator (I := I) F t
   globalScalarBound : ∃ C : Real, PointedFlowScalarBounded (I := I) F C
@@ -128,7 +128,7 @@ def modelDepth (eps : Real) : Real := eps⁻¹
 
 def modelOrder (eps : Real) : Nat := ⌈eps⁻¹⌉₊ + 1
 
-def rescaledMetric (S : SolutionFamily (I := I) (M := M)) (t Q : Real) (hQ : 0 < Q) :
+def rescaledMetric (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t Q : Real) (hQ : 0 < Q) :
     Real → SmoothRiemannianMetric I M :=
   fun s => scaleMetric (I := I) Q hQ (S.metric (parabolicTime t Q s))
 
@@ -145,13 +145,13 @@ structure ModelComparison (eps : Real)
   buffered_ball_subset :
     riemannianClosedBallOf (I := I) (h 0) p (modelRadius eps + 1) ⊆ F.source
   base_map : F p = x
-  pullback : Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  pullback : Real → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) 2
   pullback_apply : ∀ (s : Real) (y : N), y ∈ F.source → ∀ (v : Fin 2 → TangentSpace I y),
     pullback s y v =
       (ghat s).inner (F y)
         (mfderiv I I (F : N → M) y (v 0)) (mfderiv I I (F : N → M) y (v 1))
-  jet : Nat → Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  jet : Nat → Real → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) 2
   jet_zero : ∀ (s : Real) (y : N) (v : Fin 2 → TangentSpace I y),
     jet 0 s y v = pullback s y v - (h s).inner y (v 0) (v 1)
@@ -165,20 +165,20 @@ structure ModelComparison (eps : Real)
   cm_close : ∀ a b : Nat, a + 2 * b ≤ modelOrder eps →
     ∀ s ∈ Set.Icc (-(modelDepth eps)) (0 : Real),
       ∀ y ∈ riemannianClosedBallOf (I := I) (h 0) p (modelRadius eps),
-        tensor02CovDerivNormWith (I := I) a (jet b s) (h s) (h s) y ≤ eps
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a (jet b s) (h s) (h s) y ≤ eps
   source_capture :
     riemannianBallOf (I := I) (ghat 0) x (modelRadius eps - 1) ⊆ (F : N → M) '' F.source
 
 end ModelComparison
 
 structure KappaModelWitness (eps kappa : Real)
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (x : M) (t : Real) where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (x : M) (t : Real) where
   eps_pos : 0 < eps
   eps_lt_one : eps < 1
   time_mem : t ∈ D.carrier
   scalar_pos : 0 < S.scalar t x
   window_mem : Set.Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D.carrier
-  model : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval
+  model : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval
   model_ancient : IsAncientKappaSolution (I := I) kappa model
   model_scalar_base : PointedFlowScalarAtBase (I := I) model 1
   embedding :
@@ -203,23 +203,23 @@ structure KappaModelWitness (eps kappa : Real)
       model.basepoint x embedding
 
 def KappaModelWitness.IsOrientationPreserving {eps kappa : Real}
-    {S : SolutionFamily (I := I) (M := M)} {x : M} {t : Real}
-    (orient : ∀ P : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval,
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {x : M} {t : Real}
+    (orient : ∀ P : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       (letI : TopologicalSpace P.M := P.topology
        letI : ChartedSpace H P.M := P.charted
        PartialDiffeomorph I I P.M M (∞ : WithTop ℕ∞)) → Prop)
     (W : KappaModelWitness (I := I) eps kappa S D x t) : Prop :=
   orient W.model W.embedding
 
-def IsGoodPoint (eps kappa : Real) (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+def IsGoodPoint (eps kappa : Real) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (x : M) (t : Real) : Prop :=
   Nonempty (KappaModelWitness.{u, uE, uH} (I := I) eps kappa S D x t)
 
-def IsBadPoint (eps kappa : Real) (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+def IsBadPoint (eps kappa : Real) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (x : M) (t : Real) : Prop :=
   ¬ IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t
 
-def GoodSetOpen (eps kappa : Real) (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop :=
+def GoodSetOpen (eps kappa : Real) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) : Prop :=
   ∀ U : Set (M × Real), IsOpen U →
     (∀ q ∈ U, Set.Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.carrier) →
       IsOpen (U ∩ {q : M × Real | IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D q.1 q.2})
@@ -234,18 +234,18 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 def GoodPointDerivativeBounds (I : ModelWithCorners Real E H) (kappa : Real) : Prop :=
   ∃ epsStar CStar : Real, 0 < epsStar ∧ 0 ≤ CStar ∧
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
       [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-      {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-      (S : SolutionFamily (I := I) (M := M)) (x : M) (t eps : Real),
+      {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (x : M) (t eps : Real),
       0 < eps → eps ≤ epsStar →
       IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t →
         (∀ v : TangentSpace I x,
-            |scalarDifferential (I := I) S t x v| ≤
+            |Evolution.Curvature.scalarDifferential (I := I) S t x v| ≤
               2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
                 Real.sqrt ((S.metric t).inner x v v)) ∧
           |deriv (fun tau : Real => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2
@@ -258,7 +258,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 abbrev PointedFlowSqrtRmNormLeScalar
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (Cn : Real) : Prop :=
@@ -273,7 +273,7 @@ end x_descaf_design_111_01
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 set_option autoImplicit false
 
@@ -283,7 +283,7 @@ noncomputable section
 
 universe u uE uH
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff ENNReal
 
 section Definitions
@@ -294,12 +294,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
   [SigmaCompactSpace M] in
 theorem frozenBall_paraSolution
-    (S : SolutionFamily (I := I) (M := M)) (x : M) (t Q A : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (x : M) (t Q A : Real)
     (hQ : 0 < Q) :
     riemannianClosedBallOf (I := I)
         ((parabolicSolution (I := I) S t Q hQ).metric 0) x A =
@@ -321,7 +321,7 @@ theorem frozenBall_paraSolution
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
   [SigmaCompactSpace M] in
 theorem frozenBackwardCylinder_paraSolution
-    (S : SolutionFamily (I := I) (M := M)) (x : M) (t Q A depth : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (x : M) (t Q A depth : Real)
     (hQ : 0 < Q) :
     frozenBackwardCylinder (I := I) (parabolicSolution (I := I) S t Q hQ) x 0 A depth 1 =
       (fun p : M × Real => (p.1, parabolicTime t Q p.2)) ⁻¹'
@@ -367,8 +367,8 @@ theorem pointedFlowNoncollapsedAllScales_iff
     PointedFlowNoncollapsedAllScales (I := I) F kappa ↔
       PointedFlowSpatiallyKappaNoncollapsed (I := I) F kappa Set.univ := by
   simp only [PointedFlowNoncollapsedAllScales, PointedFlowSpatiallyKappaNoncollapsed,
-    Perelman.FlowMetricBall.IsSpatiallyKappaNoncollapsed,
-    Perelman.FlowMetricBall.IsSpatiallyRmControlled, Set.mem_univ, forall_const]
+    Noncollapsing.FlowMetricBall.IsSpatiallyKappaNoncollapsed,
+    Noncollapsing.FlowMetricBall.IsSpatiallyRmControlled, Set.mem_univ, forall_const]
 
 theorem pointedFlowNotFlat_of_scalar_ne_zero
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {t : Real} (ht : t ∈ D.carrier)
@@ -397,10 +397,10 @@ theorem pointedFlowNotFlat_of_scalar_ne_zero
   apply hx
   have hbound := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := I) (M := F.M)
     (F.S.metric t) x
-  have hrw : Real.sqrt (Tensor0SBundle.normSq0S (I := I) (F.S.metric t) x 4
+  have hrw : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (F.S.metric t) x 4
       (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (M := F.M)
         (F.S.metric t) x)) = 0 := by
-    have hz : Tensor0SBundle.normSq0S (I := I) (F.S.metric t) x 4
+    have hz : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (F.S.metric t) x 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (M := F.M)
           (F.S.metric t) x) = 0 := hzero
     rw [hz, Real.sqrt_zero]
@@ -433,7 +433,7 @@ theorem modelOrder_anti {delta eps : Real} (hd : 0 < delta) (hde : delta ≤ eps
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
   [SigmaCompactSpace M] in
 theorem rescaledMetric_eq_paraSolution
-    (S : SolutionFamily (I := I) (M := M)) (t Q : Real) (hQ : 0 < Q) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t Q : Real) (hQ : 0 < Q) :
     rescaledMetric (I := I) S t Q hQ = (parabolicSolution (I := I) S t Q hQ).metric := rfl
 
 section ModelComparison
@@ -467,7 +467,7 @@ def ModelComparison.mono {delta eps : Real} (hd : 0 < delta) (hde : delta ≤ ep
     have hball : y ∈ riemannianClosedBallOf (I := I) (h 0) p (modelRadius delta) :=
       riemannianClosedBallOf_mono (I := I) (h 0) p (modelRadius_anti hd hde) hy
     obtain ⟨hlow, hhigh⟩ := C.metric_equivalence s hwin y hball v
-    have hnn : 0 ≤ (h s).inner y v v := HasCurvDerivBound.inner_self_nonneg (I := I) (h s) y v
+    have hnn : 0 ≤ (h s).inner y v v := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg (I := I) (h s) y v
     have hgap : 0 ≤ (eps - delta) * (h s).inner y v v :=
       mul_nonneg (sub_nonneg.2 hde) hnn
     constructor
@@ -494,7 +494,7 @@ def ModelComparison.mono {delta eps : Real} (hd : 0 < delta) (hde : delta ≤ ep
 end ModelComparison
 
 def KappaModelWitness.mono {delta eps kappa : Real}
-    {S : SolutionFamily (I := I) (M := M)} {x : M} {t : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {x : M} {t : Real}
     (hde : delta ≤ eps) (heps : eps < 1)
     (W : KappaModelWitness (I := I) delta kappa S D x t) :
     KappaModelWitness (I := I) eps kappa S D x t where
@@ -530,7 +530,7 @@ def KappaModelWitness.mono {delta eps kappa : Real}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem isGoodPoint_mono {delta eps kappa : Real}
-    {S : SolutionFamily (I := I) (M := M)} {x : M} {t : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {x : M} {t : Real}
     (hde : delta ≤ eps) (heps : eps < 1)
     (hgood : IsGoodPoint.{u, uE, uH} (I := I) delta kappa S D x t) :
     IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t :=
@@ -546,24 +546,24 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem inverse_curvature_derivative_bounds
-    {S : SolutionFamily (I := I) (M := M)} {x : M} {t CStar : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {x : M} {t CStar : Real}
     (hR : 0 < S.scalar t x)
-    (hgrad : ∀ v : TangentSpace I x, |scalarDifferential (I := I) S t x v| ≤
+    (hgrad : ∀ v : TangentSpace I x, |Evolution.Curvature.scalarDifferential (I := I) S t x v| ≤
       2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
         Real.sqrt ((S.metric t).inner x v v))
     (htime : |deriv (fun tau : Real => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2) :
     (∀ v : TangentSpace I x,
-        1 / 2 * |scalarDifferential (I := I) S t x v| /
+        1 / 2 * |Evolution.Curvature.scalarDifferential (I := I) S t x v| /
             (S.scalar t x * Real.sqrt (S.scalar t x)) ≤
           CStar * Real.sqrt ((S.metric t).inner x v v)) ∧
       |deriv (fun tau : Real => S.scalar tau x) t| / S.scalar t x ^ 2 ≤ CStar := by
   refine ⟨fun v => ?_, (div_le_iff₀ (pow_pos hR 2)).2 htime⟩
   rw [DifferentialGeometry.Analysis.Real.inverse_root_gradient_bound_iff hR]
-  calc |scalarDifferential (I := I) S t x v|
+  calc |Evolution.Curvature.scalarDifferential (I := I) S t x v|
       ≤ 2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
           Real.sqrt ((S.metric t).inner x v v) := hgrad v
     _ = 2 * (CStar * Real.sqrt ((S.metric t).inner x v v)) *
@@ -575,7 +575,7 @@ section CurvatureBounds
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+  {I : ModelWithCorners ℝ E H} {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 theorem pointedFlow_rmNormSq_nonneg
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : Real) (y : F.M) :
@@ -588,7 +588,7 @@ theorem pointedFlow_rmNormSq_nonneg
     infer_instance
   let : SigmaCompactSpace F.M := F.sigmaCompact
   let : T2Space F.M := F.t2
-  exact Tensor0SBundle.normSq0S_nonneg (I := I) (F.S.metric t) y 4
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) (F.S.metric t) y 4
     (F.S.rm04 t y)
 
 theorem pointedFlowRmNormSqBounded_of_scalarBounded
@@ -623,7 +623,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem isAncientKappaSolution_of_limit
@@ -633,7 +633,7 @@ theorem isAncientKappaSolution_of_limit
     (hconn :
       letI : TopologicalSpace L.M := L.topology
       ConnectedSpace L.M)
-    (hcomplete : ∀ t ∈ D.carrier, MetricComplete (I := I) (L.atTime (I := I) t))
+    (hcomplete : ∀ t ∈ D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t))
     (hnonneg : ∀ t ∈ D.carrier, PointedFlowNonnegativeCurvatureOperator (I := I) L t)
     (hscalar : PointedFlowScalarBounded (I := I) L C)
     (hnc : PointedFlowNoncollapsedAllScales (I := I) L kappa)

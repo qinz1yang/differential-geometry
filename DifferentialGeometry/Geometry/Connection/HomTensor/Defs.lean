@@ -24,11 +24,10 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold Set IsManifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set IsManifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -135,21 +134,21 @@ noncomputable def homTensorRSCovariantDerivative (r a c : ℕ)
     [ContMDiffCovariantDerivative cov ∞] :
     CovariantDerivative I (HomTensorRSModel r a c ℝ E)
       (fun x : M => HomTensorRSSpace r a c I x) :=
-  HomConnection.homBundleCovariantDerivative I M
+  HomBundle.Basic.homBundleCovariantDerivative I M
     (TensorRSModel r a ℝ E) (fun x : M => TensorRSSpace r a I x)
     (TensorRSModel r c ℝ E) (fun x : M => TensorRSSpace r c I x)
-    (TensorRSNabla.tensorRSCovariantDerivative I M r a cov)
-    (TensorRSNabla.tensorRSCovariantDerivative I M r c cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov)
 
 noncomputable instance homTensorRSCovariantDerivative_contMDiff (r a c : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞] :
     ContMDiffCovariantDerivative (homTensorRSCovariantDerivative I M r a c cov) ∞ :=
-  HomConnection.homBundleCovariantDerivative_contMDiff I M
+  HomBundle.Basic.homBundleCovariantDerivative_contMDiff I M
     (TensorRSModel r a ℝ E) (fun x : M => TensorRSSpace r a I x)
     (TensorRSModel r c ℝ E) (fun x : M => TensorRSSpace r c I x)
-    (TensorRSNabla.tensorRSCovariantDerivative I M r a cov)
-    (TensorRSNabla.tensorRSCovariantDerivative I M r c cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov)
 
 omit [CompleteSpace E] in
 theorem homTensorRSCovariantDerivative_section_contMDiffOn (r a c : ℕ)
@@ -177,16 +176,16 @@ theorem homTensorRSCovariantDerivative_apply (r a c : ℕ)
     (x : M) (v : TangentSpace I x) :
     (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from
         homTensorRSCovariantDerivative I M r a c cov Ψ x v) (W x) =
-      TensorRSNabla.tensorRSCovariantDerivative I M r c cov
+      TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov
         (fun y =>
           (show TensorRSSpace r a I y →L[ℝ] TensorRSSpace r c I y from Ψ y) (W y)) x v -
       (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from Ψ x)
-        (TensorRSNabla.tensorRSCovariantDerivative I M r a cov W x v) :=
-  HomConnection.homBundleCovariantDerivative_apply I M
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov W x v) :=
+  HomBundle.Basic.homBundleCovariantDerivative_apply I M
     (TensorRSModel r a ℝ E) (fun x : M => TensorRSSpace r a I x)
     (TensorRSModel r c ℝ E) (fun x : M => TensorRSSpace r c I x)
-    (TensorRSNabla.tensorRSCovariantDerivative I M r a cov)
-    (TensorRSNabla.tensorRSCovariantDerivative I M r c cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov)
     Ψ W x v
 
 omit [CompleteSpace E] in
@@ -208,17 +207,17 @@ theorem homTensorRSCovariantDerivative_apply_of_mdifferentiableAt (r a c : ℕ)
         (E := fun z : M => TangentSpace I z) y (V_field y)) x) :
     (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from
         homTensorRSCovariantDerivative I M r a c cov Ψ x (V_field x)) (W x) =
-      TensorRSNabla.tensorRSCovariantDerivative I M r c cov
+      TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov
         (fun y =>
           (show TensorRSSpace r a I y →L[ℝ] TensorRSSpace r c I y from Ψ y) (W y))
           x (V_field x) -
       (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from Ψ x)
-        (TensorRSNabla.tensorRSCovariantDerivative I M r a cov W x (V_field x)) :=
-  HomConnection.homBundleCovariantDerivative_apply_of_mdifferentiableAt I M
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov W x (V_field x)) :=
+  HomBundle.Basic.homBundleCovariantDerivative_apply_of_mdifferentiableAt I M
     (TensorRSModel r a ℝ E) (fun y : M => TensorRSSpace r a I y)
     (TensorRSModel r c ℝ E) (fun y : M => TensorRSSpace r c I y)
-    (TensorRSNabla.tensorRSCovariantDerivative I M r a cov)
-    (TensorRSNabla.tensorRSCovariantDerivative I M r c cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov)
     Ψ hΨ hV hW
 
 end CovDeriv

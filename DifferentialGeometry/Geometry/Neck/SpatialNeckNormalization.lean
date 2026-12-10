@@ -26,14 +26,15 @@ import all Mathlib.Tactic.Ring.Common
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SpatialNeckCylinder spatialNeckScale spatialNeckScale_inv_sq)
+open DifferentialGeometry.Geometry.Metric.Product (SpatialNeckCylinder)
+open DifferentialGeometry.Geometry.Neck.SpatialNeck (spatialNeckScale)
+open DifferentialGeometry.Geometry.Neck (spatialNeckScale_inv_sq)
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
@@ -51,17 +52,17 @@ theorem two_mul_spatialNeckScale_sq_inv {E : Type uE} [NormedAddCommGroup E]
   ring
 
 theorem roundCylinderMetric_scalar_eq_one (x : SpatialNeckCylinder) :
-    metricScalarAt DifferentialGeometry.RicciFlow.Surgery.Topology.roundCylinderMetric x = 1 := by
+    metricScalarAt DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric x = 1 := by
   have h := @DifferentialGeometry.Geometry.Curvature.metricScalarAt_roundCylinder
     (EuclideanSpace ℝ (Fin 3)) _ _ 2 ⟨by simp⟩ x
-  rw [DifferentialGeometry.RicciFlow.Surgery.Topology.roundCylinderMetric_eq_geometry, h]
+  rw [DifferentialGeometry.Geometry.Neck.roundCylinderMetric_eq_geometry, h]
   norm_num
 
 theorem two_mul_spatialNeckScale_sq_inv_roundCylinder (x : SpatialNeckCylinder) :
     2 * ((spatialNeckScale
-      DifferentialGeometry.RicciFlow.Surgery.Topology.roundCylinderMetric x) ^ 2)⁻¹ = 1 := by
+      DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric x) ^ 2)⁻¹ = 1 := by
   rw [two_mul_spatialNeckScale_sq_inv
-      DifferentialGeometry.RicciFlow.Surgery.Topology.roundCylinderMetric x
+      DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric x
       (by rw [roundCylinderMetric_scalar_eq_one x]; norm_num),
     roundCylinderMetric_scalar_eq_one x]
 

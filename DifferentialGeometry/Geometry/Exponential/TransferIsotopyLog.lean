@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 set_option autoImplicit false
 
@@ -13,10 +13,10 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+variable (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
 
 def minimizingLog (z : M × M) : TangentBundle I M :=
   ⟨z.1, if h : Manifold.riemannianEDist I z.1 z.2 ≠ ⊤ then
@@ -70,8 +70,8 @@ theorem exists_contMDiffOn_minimizing_log_diagonal :
         Real.sqrt (g.inner z.1 w w) = (Manifold.riemannianEDist I z.1 z.2).toReal →
         minimizingLog g hEnorm z = (⟨z.1, w⟩ : TangentBundle I M) := by
   classical
-  let B : ∀ p : M, DiagonalInverseBranch g hEnorm p :=
-    fun p => standardDiagonalInverseBranch g hEnorm p
+  let B : ∀ p : M, DiagonalExponential.DiagonalInverseBranch g hEnorm p :=
+    fun p => DiagonalExponential.standardDiagonalInverseBranch g hEnorm p
   have htube : ∀ p : M, ∃ W ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧
       ∀ u : TangentBundle I M, u.proj ∈ W →
         tanLen g u < r → u ∈ (B p).hom.source :=
@@ -104,9 +104,9 @@ theorem exists_contMDiffOn_minimizing_log_diagonal :
     have heq := (B p).inv_eq_of_exp hs hexp
     have hmap := (B p).hom.map_source hs
     have hhom : (B p).hom (minimizingLog g hEnorm z) =
-        diagExp g hEnorm (minimizingLog g hEnorm z) := (B p).hom_eq hs
+        Variation.Smoothness.diagExp g hEnorm (minimizingLog g hEnorm z) := (B p).hom_eq hs
     rw [hhom] at hmap
-    have hd : diagExp g hEnorm (minimizingLog g hEnorm z) = z := by
+    have hd : Variation.Smoothness.diagExp g hEnorm (minimizingLog g hEnorm z) = z := by
       exact Prod.ext rfl hexp
     rw [hd] at hmap
     exact ⟨heq.symm, hmap⟩
@@ -128,15 +128,15 @@ theorem exists_contMDiffOn_minimizing_log_diagonal :
         exact (ENNReal.lt_ofReal_iff_toReal_lt hfin).mp hp.2)
     exact (hagree p z hp).1.trans ((B p).inv_eq_of_exp hs hexp)
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -185,4 +185,4 @@ theorem exists_transferLog_domain :
     exists_contMDiffOn_minimizing_log_diagonal (I := I) (M := M) g hEnorm
   exact ⟨N, hN, hdiag, hsm, fun z hz w hexp hlen => huniq z hz w hexp hlen⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

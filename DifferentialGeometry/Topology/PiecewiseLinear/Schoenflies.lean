@@ -758,7 +758,7 @@ theorem exists_isPLHomeomorphOn_delete_slab_cell (I : SchoenfliesInput)
   have hSlab := isPLSphere_frontier_slab_of_heightIndex_eq_zero K hK hS hdim hreg hconn
     ℓ hℓ hinj hzero hab hbelow habove
   have hKW : K.space ∩ ℓ ⁻¹' Icc a b ⊆ W :=
-    Topology.subset_of_isCompact_of_frontier_subset_open_convex
+    Analysis.Convex.subset_of_isCompact_of_frontier_subset_open_convex
       ((isPolyhedron_space K).isCompact.inter_right (isClosed_Icc.preimage ℓ.continuous))
       hW hWconv (hSlab.nonempty.mono hSW) hSW
   obtain ⟨H, hH, hfix, hfixS, himage⟩ := exists_isPLHomeomorphOn_sphere_surgery_of_convex I
@@ -952,7 +952,7 @@ theorem exists_isPLHomeomorphOn_frontier_closure_sdiff_of_convex (I : Schoenflie
     ∃ H : EuclideanSpace ℝ (Fin 3) ≃ₜ EuclideanSpace ℝ (Fin 3),
       IsPLHomeomorphOn H univ univ ∧ EqOn H id Wᶜ ∧ EqOn H id (closure (frontier P \ C)) ∧
       H '' frontier P = frontier (closure (P \ C)) := by
-  have hPW : P ⊆ W := Topology.subset_of_isCompact_of_frontier_subset_open_convex
+  have hPW : P ⊆ W := Analysis.Convex.subset_of_isCompact_of_frontier_subset_open_convex
     hP.isCompact hW hWconv (hS.nonempty.mono hSW) hSW
   have hpatchBd : frontier P ∩ C ⊆ frontier C := by
     rintro x ⟨hxP, hxC⟩
@@ -1699,7 +1699,7 @@ theorem isSimplyEmbedded_frontier_sublevel_of_heightIndex_eq_zero (I : Schoenfli
         obtain ⟨a, hqa, hap⟩ := exists_between hqp
         have hab : a < b := hap.trans_le hpb
         have hbelowA : ∃ x ∈ frontier K.space, ℓ x < a :=
-          (Topology.exists_mem_frontier_apply_lt_iff hcompact ℓ a).mpr
+          (Analysis.Convex.exists_mem_frontier_apply_lt_iff hcompact ℓ a).mpr
             ⟨q, K.vertices_subset_space hqK, hqa⟩
         have haboveA : ∃ x ∈ frontier K.space, a < ℓ x :=
           haboveB.imp fun _ hx => ⟨hx.1, hab.trans hx.2⟩
@@ -1786,10 +1786,10 @@ theorem isSimplyEmbedded_frontier_of_heightIndex_eq_zero (I : SchoenfliesInput)
   have hother : ∀ v ∈ K.vertices, v ≠ p → ℓ v < r :=
     fun v hv hvp => (hqmax v ⟨hv, hvp⟩).trans_lt hqr
   have hbelow : ∃ x ∈ frontier K.space, ℓ x < r :=
-    (Topology.exists_mem_frontier_apply_lt_iff hcompact ℓ r).mpr
+    (Analysis.Convex.exists_mem_frontier_apply_lt_iff hcompact ℓ r).mpr
       ⟨q, K.vertices_subset_space hq.1, hqr⟩
   have habove : ∃ x ∈ frontier K.space, r < ℓ x :=
-    (Topology.exists_mem_frontier_lt_apply_iff hcompact ℓ r).mpr
+    (Analysis.Convex.exists_mem_frontier_lt_apply_iff hcompact ℓ r).mpr
       ⟨p, K.vertices_subset_space hp, hrp⟩
   obtain ⟨-, -, -, -, g, hg, hgb⟩ := exists_isPLDiskDecomposition_fiber_of_heightIndex_eq_zero
     K hK hS (by simp) hreg hconn ℓ hℓ hinj hzero r hbelow habove

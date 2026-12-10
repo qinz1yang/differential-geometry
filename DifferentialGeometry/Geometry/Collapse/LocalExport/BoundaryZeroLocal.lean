@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -32,7 +32,7 @@ theorem BoundaryCollarWithProductOrSeparation.one_le_rank_of_small_scale
       ((P.cusp.collar i).toFun q) := by
   have hs := (P.adapted i (βs 1) γ L (ρ ((P.cusp.collar i).toFun q)) q (hρ _)
     hβ hβγ hγ1 hL hδβ hεβ hsmall hz2 hz98 h5 h95).1
-  exact @le_splittingRank.{u, 0} W.Carrier
+  exact @DifferentialGeometry.Geometry.Metric.Approximation.le_splittingRank.{u, 0} W.Carrier
     ((inducedMetricSpace g).rescale (ρ ((P.cusp.collar i).toFun q))⁻¹ (inv_pos.mpr (hρ _)))
     ((P.cusp.collar i).toFun q) βs 3 1 (by norm_num) hs
 
@@ -44,7 +44,7 @@ theorem BoundaryCollarWithProductOrSeparation.zeroBall_disjoint_enlargedCollar_o
     (hsmall : ∀ q ∈ cuspDomain, q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ βs 1 ^ 3 / (2000 * (1 + L)))
     (z : W.Carrier) (R V n : ℝ) (hV : 0 ≤ V) (hn : 300 * V < n)
-    (hR : R ≤ V * ρ z) (hscale : ENNReal.ofReal (n * ρ z) < curvatureRadius g z)
+    (hR : R ≤ V * ρ z) (hscale : ENNReal.ofReal (n * ρ z) < Curvature.CurvatureRadius.curvatureRadius g z)
     (hz : ENNReal.ofReal 10 < distanceToBoundary W g z)
     (hzero : ∃ y ∈ riemannianBallOf g z R,
       @scaledSplittingRank.{u, 0} W.Carrier (inducedMetricSpace g) ρ hρ βs y = 0) :

@@ -28,10 +28,10 @@ theorem canonicalMetric_riemannNormSq
     (sigma : ℝ) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     {t : ℝ} (ht : t ∈ canonicalTimeDomain sigma) (x : M) :
-    Tensor0SBundle.normSq0S
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         (canonicalMetric g f sigma hcomplete hsol ht) x 4
         (metricRm04At (canonicalMetric g f sigma hcomplete hsol ht) x) =
-      ((1 - sigma * t)⁻¹) ^ 2 * Tensor0SBundle.normSq0S g
+      ((1 - sigma * t)⁻¹) ^ 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g
         (canonicalFlowDiffeomorph g f sigma hcomplete hsol
           (canonicalFlowParameter sigma t) x) 4
         (metricRm04At g (canonicalFlowDiffeomorph g f sigma hcomplete hsol
@@ -42,24 +42,24 @@ theorem canonicalMetric_riemannNormSq
     (canonicalFlowParameter sigma t)
   let gt := scaleMetric (I := I) (1 - sigma * t)
     (mem_canonicalTimeDomain_iff.mp ht) g
-  have hpull : Tensor0SBundle.normSq0S (Diffeomorph.pullbackMetric gt Phi) x 4
-      (metricRm04At (Diffeomorph.pullbackMetric gt Phi) x) =
-        Tensor0SBundle.normSq0S gt (Phi x) 4 (metricRm04At gt (Phi x)) := by
-    obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis
-      (Diffeomorph.pullbackMetric gt Phi) x
-    apply DifferentialGeometry.CheegerGromovCompactness.normSq0S_pullback_eval_of_orthonormal
+  have hpull : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gt Phi) x 4
+      (metricRm04At (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gt Phi) x) =
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S gt (Phi x) 4 (metricRm04At gt (Phi x)) := by
+    obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gt Phi) x
+    apply DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.normSq0S_pullback_eval_of_orthonormal
       gt Phi x 4 basis hON
     intro slots
     simpa only [metricRm04_apply] using DifferentialGeometry.Geometry.Curvature.metricRm04_pullback_eval gt Phi x slots
-  change Tensor0SBundle.normSq0S (Diffeomorph.pullbackMetric gt Phi) x 4
-      (metricRm04At (Diffeomorph.pullbackMetric gt Phi) x) = _
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gt Phi) x 4
+      (metricRm04At (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gt Phi) x) = _
   rw [hpull]
-  change Tensor0SBundle.normSq0S
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
       (scaleMetric (I := I) (1 - sigma * t) (mem_canonicalTimeDomain_iff.mp ht) g)
       (Phi x) 4
       (metricRm04 (scaleMetric (I := I) (1 - sigma * t)
         (mem_canonicalTimeDomain_iff.mp ht) g) (Phi x)) = _
-  rw [metricRm_scale, Tensor0SBundle.normSq0S_scale, Tensor0SBundle.normSq0S_smul]
+  rw [metricRm_scale, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_scale, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]
   field_simp [(mem_canonicalTimeDomain_iff.mp ht).ne']
   rfl
 
@@ -68,9 +68,9 @@ theorem canonicalMetricFamily_riemannNormSq_le
     (sigma : ℝ) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     {c K : ℝ} (hc : 0 < 1 - sigma * c) (hK : 0 ≤ K)
-    (hbound : ∀ x : M, Tensor0SBundle.normSq0S g x 4 (metricRm04At g x) ≤ K)
+    (hbound : ∀ x : M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04At g x) ≤ K)
     {t : ℝ} (ht : t ∈ Icc 0 c) (x : M) :
-    Tensor0SBundle.normSq0S
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         (canonicalMetricFamily g f sigma hcomplete hsol t) x 4
         (metricRm04At (canonicalMetricFamily g f sigma hcomplete hsol t) x) ≤
       K / (min 1 (1 - sigma * c)) ^ 2 := by
@@ -101,9 +101,9 @@ theorem canonicalMetricFamily_curvature_bound_on_Icc
     (sigma : ℝ) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     {K c : ℝ} (hK : 0 ≤ K) (hscale : 0 < 1 - sigma * c)
-    (hbound : ∀ x : M, Tensor0SBundle.normSq0S g x 4 (metricRm04At g x) ≤ K) :
+    (hbound : ∀ x : M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04At g x) ≤ K) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ t ∈ Icc 0 c, ∀ x : M,
-      Tensor0SBundle.normSq0S
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
           (canonicalMetricFamily g f sigma hcomplete hsol t) x 4
           (metricRm04At (canonicalMetricFamily g f sigma hcomplete hsol t) x) ≤ R := by
   refine ⟨K / (min 1 (1 - sigma * c)) ^ 2, div_nonneg hK (sq_nonneg _), ?_⟩
@@ -116,9 +116,9 @@ theorem canonicalSolutionOn_riemannNormSq_le
     (sigma : ℝ) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     {c K : ℝ} (hc : 0 < 1 - sigma * c) (hK : 0 ≤ K)
-    (hbound : ∀ x : M, Tensor0SBundle.normSq0S g x 4 (metricRm04At g x) ≤ K)
+    (hbound : ∀ x : M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04At g x) ≤ K)
     {t : ℝ} (ht : t ∈ Icc 0 c) (x : M) :
-    Tensor0SBundle.normSq0S
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         ((canonicalSolutionOn g f sigma hcomplete hsol).metric t) x 4
         (metricRm04At
           ((canonicalSolutionOn g f sigma hcomplete hsol).metric t) x) ≤

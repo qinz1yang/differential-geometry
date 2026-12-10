@@ -22,23 +22,23 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-namespace CheegerGromovCompactness
+namespace Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-noncomputable def sourceRiemannianEDist (X : PointedFlowSeq (I := I)) (k : Nat) (t : Real) :
+noncomputable def sourceRiemannianEDist (X : Compactness.Foundations.PointedFlowSeq (I := I)) (k : Nat) (t : Real) :
     (X.term k).M -> (X.term k).M -> ℝ≥0∞ := by
   letI : TopologicalSpace (X.term k).M := (X.term k).topology
   letI : ChartedSpace H (X.term k).M := (X.term k).charted
   letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
   exact fun x y => riemannianEDistOf (I := I) ((X.term k).S.metric t) x y
 
-theorem sourceRiemannianEDist_self (X : PointedFlowSeq (I := I)) (k : Nat) (t : Real)
+theorem sourceRiemannianEDist_self (X : Compactness.Foundations.PointedFlowSeq (I := I)) (k : Nat) (t : Real)
     (x : (X.term k).M) : sourceRiemannianEDist (I := I) X k t x x = 0 :=
   letI : TopologicalSpace (X.term k).M := (X.term k).topology
   letI : ChartedSpace H (X.term k).M := (X.term k).charted
   letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
   riemannianEDistOf_self (I := I) ((X.term k).S.metric t) x
 
-theorem sourceRiemannianEDist_comm (X : PointedFlowSeq (I := I)) (k : Nat) (t : Real)
+theorem sourceRiemannianEDist_comm (X : Compactness.Foundations.PointedFlowSeq (I := I)) (k : Nat) (t : Real)
     (x y : (X.term k).M) :
     sourceRiemannianEDist (I := I) X k t x y = sourceRiemannianEDist (I := I) X k t y x :=
   letI : TopologicalSpace (X.term k).M := (X.term k).topology
@@ -46,7 +46,7 @@ theorem sourceRiemannianEDist_comm (X : PointedFlowSeq (I := I)) (k : Nat) (t : 
   letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
   riemannianEDistOf_comm (I := I) ((X.term k).S.metric t) x y
 
-theorem sourceRiemannianEDist_triangle (X : PointedFlowSeq (I := I)) (k : Nat) (t : Real)
+theorem sourceRiemannianEDist_triangle (X : Compactness.Foundations.PointedFlowSeq (I := I)) (k : Nat) (t : Real)
     (x y z : (X.term k).M) :
     sourceRiemannianEDist (I := I) X k t x z ≤
       sourceRiemannianEDist (I := I) X k t x y +
@@ -56,7 +56,7 @@ theorem sourceRiemannianEDist_triangle (X : PointedFlowSeq (I := I)) (k : Nat) (
   letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
   riemannianEDistOf_triangle (I := I) ((X.term k).S.metric t) x y z
 
-noncomputable def pointedRiemannianEDist (P : PointedRiemannianManifold (I := I)) :
+noncomputable def pointedRiemannianEDist (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)) :
     P.M -> P.M -> ℝ≥0∞ := by
   letI : TopologicalSpace P.M := P.topology
   letI : ChartedSpace H P.M := P.charted
@@ -64,7 +64,7 @@ noncomputable def pointedRiemannianEDist (P : PointedRiemannianManifold (I := I)
   exact fun x y => riemannianEDistOf (I := I) P.metric x y
 
 omit [FiniteDimensional Real E] [CompleteSpace E] in
-theorem pointedRiemannianEDist_comm (P : PointedRiemannianManifold (I := I)) (x y : P.M) :
+theorem pointedRiemannianEDist_comm (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)) (x y : P.M) :
     pointedRiemannianEDist (I := I) P x y = pointedRiemannianEDist (I := I) P y x :=
   letI : TopologicalSpace P.M := P.topology
   letI : ChartedSpace H P.M := P.charted
@@ -72,7 +72,7 @@ theorem pointedRiemannianEDist_comm (P : PointedRiemannianManifold (I := I)) (x 
   riemannianEDistOf_comm (I := I) P.metric x y
 
 omit [FiniteDimensional Real E] [CompleteSpace E] in
-theorem pointedRiemannianEDist_triangle (P : PointedRiemannianManifold (I := I))
+theorem pointedRiemannianEDist_triangle (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I))
     (x y z : P.M) :
     pointedRiemannianEDist (I := I) P x z ≤
       pointedRiemannianEDist (I := I) P x y +
@@ -83,9 +83,9 @@ theorem pointedRiemannianEDist_triangle (P : PointedRiemannianManifold (I := I))
   riemannianEDistOf_triangle (I := I) P.metric x y z
 
 theorem pointedRiemannianEDist_eq_of_tendsto_source
-    {X : PointedFlowSeq (I := I)} {P₁ P₂ : PointedRiemannianManifold (I := I)}
-    {subseq : Nat -> Nat} (Φ₁ : PointedCGHMaps (I := I) X P₁ subseq)
-    (Φ₂ : PointedCGHMaps (I := I) X P₂ subseq) (F : P₁.M -> P₂.M)
+    {X : Compactness.Foundations.PointedFlowSeq (I := I)} {P₁ P₂ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+    {subseq : Nat -> Nat} (Φ₁ : Compactness.Foundations.PointedCGHMaps (I := I) X P₁ subseq)
+    (Φ₂ : Compactness.Foundations.PointedCGHMaps (I := I) X P₂ subseq) (F : P₁.M -> P₂.M)
     (hΦ₁ : forall x y : P₁.M, Filter.Tendsto
       (fun k : Nat =>
         sourceRiemannianEDist (I := I) X (subseq k) 0 (Φ₁.map k x) (Φ₁.map k y))
@@ -167,7 +167,7 @@ theorem pointedRiemannianEDist_eq_of_tendsto_source
 
 namespace PointedRiemannianManifold
 
-def PointedlyIsometric (P₁ P₂ : PointedRiemannianManifold (I := I)) : Prop :=
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.PointedlyIsometric (P₁ P₂ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)) : Prop :=
   letI : TopologicalSpace P₁.M := P₁.topology
   letI : ChartedSpace H P₁.M := P₁.charted
   letI : IsManifold I ∞ P₁.M := P₁.smooth
@@ -177,21 +177,21 @@ def PointedlyIsometric (P₁ P₂ : PointedRiemannianManifold (I := I)) : Prop :
   letI : IsManifold I ∞ P₂.M := P₂.smooth
   exists F : P₁.M ≃ₘ⟮I, I⟯ P₂.M,
     F P₁.basepoint = P₂.basepoint ∧
-      Diffeomorph.pullbackMetricCross P₂.metric F = P₁.metric
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross P₂.metric F = P₁.metric
 
 omit [CompleteSpace E] in
-theorem pointedlyIsometric_refl (P : PointedRiemannianManifold (I := I)) :
-    PointedlyIsometric (I := I) P P :=
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.pointedlyIsometric_refl (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)) :
+    Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.PointedlyIsometric (I := I) P P :=
   letI : TopologicalSpace P.M := P.topology
   letI : ChartedSpace H P.M := P.charted
   letI : IsManifold I ∞ P.M := P.smooth
   letI : T2Space P.M := P.t2
   ⟨_root_.Diffeomorph.refl I P.M ∞, rfl,
-    Diffeomorph.pullbackMetricCross_refl (I := I) P.metric⟩
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl (I := I) P.metric⟩
 
 end PointedRiemannianManifold
 
-def RiemannianIsometrySmoothInput (P₁ P₂ : PointedRiemannianManifold (I := I)) : Prop :=
+def RiemannianIsometrySmoothInput (P₁ P₂ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)) : Prop :=
   letI : TopologicalSpace P₁.M := P₁.topology
   letI : ChartedSpace H P₁.M := P₁.charted
   letI : IsManifold I ∞ P₁.M := P₁.smooth
@@ -203,13 +203,13 @@ def RiemannianIsometrySmoothInput (P₁ P₂ : PointedRiemannianManifold (I := I
     (forall x y : P₁.M,
       pointedRiemannianEDist (I := I) P₂ (F x) (F y) =
         pointedRiemannianEDist (I := I) P₁ x y) ->
-    PointedRiemannianManifold.PointedlyIsometric (I := I) P₁ P₂
+    Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.PointedlyIsometric (I := I) P₁ P₂
 
-theorem PointedRiemannianManifold.pointedlyIsometric_of_tendsto_source
-    {X : PointedFlowSeq (I := I)} {P₁ P₂ : PointedRiemannianManifold (I := I)}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.pointedlyIsometric_of_tendsto_source
+    {X : Compactness.Foundations.PointedFlowSeq (I := I)} {P₁ P₂ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     (hinput : RiemannianIsometrySmoothInput (I := I) P₁ P₂)
-    {subseq : Nat -> Nat} (Φ₁ : PointedCGHMaps (I := I) X P₁ subseq)
-    (Φ₂ : PointedCGHMaps (I := I) X P₂ subseq) (F : P₁.M -> P₂.M)
+    {subseq : Nat -> Nat} (Φ₁ : Compactness.Foundations.PointedCGHMaps (I := I) X P₁ subseq)
+    (Φ₂ : Compactness.Foundations.PointedCGHMaps (I := I) X P₂ subseq) (F : P₁.M -> P₂.M)
     (hobj : Function.Bijective F) (hbase : F P₁.basepoint = P₂.basepoint)
     (hΦ₁ : forall x y : P₁.M, Filter.Tendsto
       (fun k : Nat =>
@@ -223,7 +223,7 @@ theorem PointedRiemannianManifold.pointedlyIsometric_of_tendsto_source
       (fun k : Nat =>
         sourceRiemannianEDist (I := I) X (subseq k) 0 (Φ₁.map k x) (Φ₂.map k (F x)))
       Filter.atTop (nhds 0)) :
-    PointedRiemannianManifold.PointedlyIsometric (I := I) P₁ P₂ :=
+    Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.PointedlyIsometric (I := I) P₁ P₂ :=
   letI : TopologicalSpace P₁.M := P₁.topology
   letI : ChartedSpace H P₁.M := P₁.charted
   letI : IsManifold I ∞ P₁.M := P₁.smooth
@@ -234,10 +234,10 @@ theorem PointedRiemannianManifold.pointedlyIsometric_of_tendsto_source
   hinput F hobj hbase
     (pointedRiemannianEDist_eq_of_tendsto_source (I := I) Φ₁ Φ₂ F hΦ₁ hΦ₂ hpair)
 
-def PointedCGHMaps.PointedlyIdentified
-    {X : PointedFlowSeq (I := I)} {P₁ P₂ : PointedRiemannianManifold (I := I)}
-    {subseq : Nat -> Nat} (Φ₁ : PointedCGHMaps (I := I) X P₁ subseq)
-    (Φ₂ : PointedCGHMaps (I := I) X P₂ subseq) : Prop :=
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps.PointedlyIdentified
+    {X : Compactness.Foundations.PointedFlowSeq (I := I)} {P₁ P₂ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+    {subseq : Nat -> Nat} (Φ₁ : Compactness.Foundations.PointedCGHMaps (I := I) X P₁ subseq)
+    (Φ₂ : Compactness.Foundations.PointedCGHMaps (I := I) X P₂ subseq) : Prop :=
   letI : TopologicalSpace P₁.M := P₁.topology
   letI : ChartedSpace H P₁.M := P₁.charted
   letI : IsManifold I ∞ P₁.M := P₁.smooth
@@ -247,23 +247,23 @@ def PointedCGHMaps.PointedlyIdentified
   letI : IsManifold I ∞ P₂.M := P₂.smooth
   exists F : P₁.M ≃ₘ⟮I, I⟯ P₂.M,
     F P₁.basepoint = P₂.basepoint ∧
-      Diffeomorph.pullbackMetricCross P₂.metric F = P₁.metric ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross P₂.metric F = P₁.metric ∧
       (forall x : P₁.M,
         Filter.Tendsto (fun k : Nat =>
           sourceRiemannianEDist (I := I) X (subseq k) 0
             (Φ₁.map k x) (Φ₂.map k (F x)))
           Filter.atTop (nhds 0))
 
-theorem PointedCGHMaps.pointedlyIdentified_refl
-    {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
-    {subseq : Nat -> Nat} (Φ : PointedCGHMaps (I := I) X P subseq) :
-    PointedlyIdentified (I := I) Φ Φ :=
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps.pointedlyIdentified_refl
+    {X : Compactness.Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+    {subseq : Nat -> Nat} (Φ : Compactness.Foundations.PointedCGHMaps (I := I) X P subseq) :
+    Compactness.Foundations.PointedCGHMaps.PointedlyIdentified (I := I) Φ Φ :=
   letI : TopologicalSpace P.M := P.topology
   letI : ChartedSpace H P.M := P.charted
   letI : IsManifold I ∞ P.M := P.smooth
   letI : T2Space P.M := P.t2
   ⟨_root_.Diffeomorph.refl I P.M ∞, rfl,
-    Diffeomorph.pullbackMetricCross_refl (I := I) P.metric,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl (I := I) P.metric,
     fun x => by
       have hzero : (fun k : Nat =>
           sourceRiemannianEDist (I := I) X (subseq k) 0
@@ -273,18 +273,18 @@ theorem PointedCGHMaps.pointedlyIdentified_refl
       rw [hzero]
       exact tendsto_const_nhds⟩
 
-noncomputable def SmoothCGHConverges.PointedlyIdentified
-    {X : PointedFlowSeq (I := I)} {L₁ L₂ : PointedFlowData (I := I) X.D}
-    {subseq : Nat -> Nat} (h₁ : SmoothCGHConverges (I := I) X L₁ subseq)
-    (h₂ : SmoothCGHConverges (I := I) X L₂ subseq) : Prop :=
-  PointedCGHMaps.PointedlyIdentified (I := I) h₁.spatial.maps h₂.spatial.maps
+noncomputable def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.PointedlyIdentified
+    {X : Compactness.Foundations.PointedFlowSeq (I := I)} {L₁ L₂ : Compactness.Foundations.PointedFlowData (I := I) X.D}
+    {subseq : Nat -> Nat} (h₁ : Compactness.Foundations.SmoothCGHConverges (I := I) X L₁ subseq)
+    (h₂ : Compactness.Foundations.SmoothCGHConverges (I := I) X L₂ subseq) : Prop :=
+  Compactness.Foundations.PointedCGHMaps.PointedlyIdentified (I := I) h₁.spatial.maps h₂.spatial.maps
 
-theorem SmoothCGHConverges.pointedlyIdentified_refl
-    {X : PointedFlowSeq (I := I)} {L : PointedFlowData (I := I) X.D} {subseq : Nat -> Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq) : h.PointedlyIdentified h :=
-  PointedCGHMaps.pointedlyIdentified_refl (I := I) h.spatial.maps
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.pointedlyIdentified_refl
+    {X : Compactness.Foundations.PointedFlowSeq (I := I)} {L : Compactness.Foundations.PointedFlowData (I := I) X.D} {subseq : Nat -> Nat}
+    (h : Compactness.Foundations.SmoothCGHConverges (I := I) X L subseq) : h.PointedlyIdentified h :=
+  Compactness.Foundations.PointedCGHMaps.pointedlyIdentified_refl (I := I) h.spatial.maps
 
-end CheegerGromovCompactness
+end Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 end DifferentialGeometry
 
@@ -296,18 +296,18 @@ set_option autoImplicit false
 universe u uE uH
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-theorem PointedCGHMaps.pointedlyIdentified_of_map_eq
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps.pointedlyIdentified_of_map_eq
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
     [FiniteDimensional Real E] [CompleteSpace E]
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners Real E H}
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
-    (Phi₁ Phi₂ : PointedCGHMaps (I := I) X P subseq)
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
+    (Phi₁ Phi₂ : Compactness.Foundations.PointedCGHMaps (I := I) X P subseq)
     (h : ∀ (k : Nat) (x : P.M), Phi₁.map k x = Phi₂.map k x) :
     Phi₁.PointedlyIdentified Phi₂ :=
   letI : TopologicalSpace P.M := P.topology
@@ -315,7 +315,7 @@ theorem PointedCGHMaps.pointedlyIdentified_of_map_eq
   letI : IsManifold I ∞ P.M := P.smooth
   letI : T2Space P.M := P.t2
   ⟨Diffeomorph.refl I P.M (∞ : WithTop ℕ∞), rfl,
-    Diffeomorph.pullbackMetricCross_refl (I := I) P.metric, fun x => by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl (I := I) P.metric, fun x => by
       have hzero : (fun k : Nat => sourceRiemannianEDist (I := I) X (subseq k) 0
           (Phi₁.map k x)
           (Phi₂.map k ((Diffeomorph.refl I P.M (∞ : WithTop ℕ∞)) x))) =
@@ -326,26 +326,26 @@ theorem PointedCGHMaps.pointedlyIdentified_of_map_eq
       rw [hzero]
       exact tendsto_const_nhds⟩
 
-theorem PointedCGHMaps.pointedlyIsometric_of_pointedlyIdentified
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps.pointedlyIsometric_of_pointedlyIdentified
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
     [FiniteDimensional Real E] [CompleteSpace E]
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners Real E H}
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P₁ P₂ : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
-    (Phi₁ : PointedCGHMaps (I := I) X P₁ subseq)
-    (Phi₂ : PointedCGHMaps (I := I) X P₂ subseq)
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P₁ P₂ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
+    (Phi₁ : Compactness.Foundations.PointedCGHMaps (I := I) X P₁ subseq)
+    (Phi₂ : Compactness.Foundations.PointedCGHMaps (I := I) X P₂ subseq)
     (h : Phi₁.PointedlyIdentified Phi₂) :
-    PointedRiemannianManifold.PointedlyIsometric (I := I) P₁ P₂ := by
+    Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.PointedlyIsometric (I := I) P₁ P₂ := by
   obtain ⟨F, hbase, hmetric, _⟩ := h
   exact ⟨F, hbase, hmetric⟩
 
-end CheegerGromovCompactness
+end Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 end DifferentialGeometry
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -358,43 +358,43 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
 
 theorem arcInterval_carrier_subset_ancient (T : Real) (hT : 0 < T) :
-    (arcInterval T).carrier ⊆ CanonicalNeighborhood.ancientTimeInterval.carrier := by
-  rw [CanonicalNeighborhood.ancientTimeInterval_carrier]
+    (arcInterval T).carrier ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+  rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
   exact arcInterval_carrier_subset_Iic T hT
 
 theorem arcInterval_regular_subset_ancient (T : Real) (hT : 0 < T) :
-    (arcInterval T).regular ⊆ CanonicalNeighborhood.ancientTimeInterval.regular := by
-  rw [arcInterval_regular hT, CanonicalNeighborhood.ancientTimeInterval_regular]
+    (arcInterval T).regular ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+  rw [arcInterval_regular hT, DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular]
   exact fun t ht => ht.2
 
 noncomputable def sameManifoldWindowRestrict
-    (L : PointedFlowData.{u, uE, uH} (I := I) CanonicalNeighborhood.ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (m : Nat) : PointedFlowData.{u, uE, uH} (I := I) (arcInterval (windowHorizon m)) :=
   L.timeRestrict (arcInterval (windowHorizon m))
     (arcInterval_carrier_subset_ancient (windowHorizon m) (windowHorizon_pos m))
     (arcInterval_regular_subset_ancient (windowHorizon m) (windowHorizon_pos m))
 
 @[simp] theorem sameManifoldWindowRestrict_atTime
-    (L : PointedFlowData.{u, uE, uH} (I := I) CanonicalNeighborhood.ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (m : Nat) (t : Real) :
     (sameManifoldWindowRestrict (I := I) L m).atTime t = L.atTime t := rfl
 
 def SameManifoldWindowLimitGlue (Y : SameManifoldFlowSeq.{u, uE, uH} I M)
     (hT : Tendsto Y.horizon atTop atTop) (phi : Nat → Nat)
-    (L : PointedFlowData.{u, uE, uH} (I := I) CanonicalNeighborhood.ancientTimeInterval) : Prop :=
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) : Prop :=
   ∀ m : Nat, Nonempty (SmoothCGHConverges (I := I) (Y.toFiniteArcFlowSeq.windowSeq hT m)
     (sameManifoldWindowRestrict (I := I) L m) (fun k => phi (m + k)))
 
 def SameManifoldWindowSliceGlue (Y : SameManifoldFlowSeq.{u, uE, uH} I M)
     (hT : Tendsto Y.horizon atTop atTop) (phi : Nat → Nat)
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : Prop :=
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : Prop :=
   ∀ m : Nat, Nonempty (PointedCGHMaps (I := I) (Y.toFiniteArcFlowSeq.windowSeq hT m) P
     (fun k => phi (m + k)))
 
 theorem sameManifoldWindowSliceGlue_of_limitGlue
     (Y : SameManifoldFlowSeq.{u, uE, uH} I M) (hT : Tendsto Y.horizon atTop atTop)
     (phi : Nat → Nat)
-    (L : PointedFlowData.{u, uE, uH} (I := I) CanonicalNeighborhood.ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (h : SameManifoldWindowLimitGlue Y hT phi L) :
     SameManifoldWindowSliceGlue Y hT phi (L.atTime 0) :=
   fun m => (h m).map fun c => c.spatial.maps
@@ -418,7 +418,7 @@ theorem exists_windowSliceLimit_pair_of_diffeomorphFamily
     (hbase : ∀ m k : Nat,
       Phi m k p = (Y.toFiniteArcFlowSeq.windowSeq hT m).basepoint (phi (m + k)))
     (m₁ m₂ : Nat) :
-    ∃ P : PointedRiemannianManifold.{u, uE, uH} (I := I),
+    ∃ P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I),
       Nonempty (PointedCGHMaps (I := I) (Y.toFiniteArcFlowSeq.windowSeq hT m₁) P
         (fun k => phi (m₁ + k))) ∧
       Nonempty (PointedCGHMaps (I := I) (Y.toFiniteArcFlowSeq.windowSeq hT m₂) P
@@ -430,9 +430,9 @@ theorem exists_windowSliceLimit_pair_of_diffeomorphFamily
 theorem sameManifoldWindowSliceConvergenceMaps_of_limitGlue
     (Y : SameManifoldFlowSeq.{u, uE, uH} I M)
     (hT : Tendsto Y.horizon atTop atTop) (phi : Nat → Nat) (t : Real)
-    (L : PointedFlowData.{u, uE, uH} (I := I) CanonicalNeighborhood.ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (h : SameManifoldWindowLimitGlue Y hT phi L) :
-    ∀ m : Nat, Nonempty (PointedRiemannianConvergenceMaps (I := I)
+    ∀ m : Nat, Nonempty (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I)
       ((Y.toFiniteArcFlowSeq.windowSeq hT m).atTime t) (L.atTime t) (fun k => phi (m + k))) :=
   fun m => (h m).map fun c => c.spatial.maps.atTimeSlice t
 
@@ -442,7 +442,7 @@ noncomputable def staticLineSameManifoldFlowSeq :
   horizon_pos n := by positivity
   basepoint _ := 0
   t2TangentBundle := inferInstance
-  solution n := SolutionFamily.const (euclideanMetric (E := Real))
+  solution n := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (euclideanMetric (E := Real))
   isSolution n := isSolutionOn_const_euclidean_real (arcInterval ((n : Real) + 1))
 
 theorem staticLineSameManifoldFlowSeq_horizon_tendsto :
@@ -462,9 +462,9 @@ theorem sameManifoldWindowSliceGlue_staticLine (phi : Nat → Nat) :
 
 def SameManifoldWindowLimitUniqueness (Y : SameManifoldFlowSeq.{u, uE, uH} I M)
     (hT : Tendsto Y.horizon atTop atTop) (phi : Nat → Nat) : Prop :=
-  ∀ (L₁ L₂ : PointedFlowData.{u, uE, uH} (I := I) CanonicalNeighborhood.ancientTimeInterval),
+  ∀ (L₁ L₂ : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
     SameManifoldWindowLimitGlue Y hT phi L₁ → SameManifoldWindowLimitGlue Y hT phi L₂ →
-      ∀ m : Nat, Nonempty (PointedRiemannianManifold.PointedlyIsometric (I := I)
+      ∀ m : Nat, Nonempty (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.PointedlyIsometric (I := I)
         ((sameManifoldWindowRestrict (I := I) L₁ m).atTime 0)
         ((sameManifoldWindowRestrict (I := I) L₂ m).atTime 0))
 
@@ -472,7 +472,7 @@ theorem sameManifoldWindowLimitUniqueness_of_pointedlyIdentified
     (Y : SameManifoldFlowSeq.{u, uE, uH} I M) (hT : Tendsto Y.horizon atTop atTop)
     (phi : Nat → Nat)
     (h : ∀ (L₁ L₂ : PointedFlowData.{u, uE, uH} (I := I)
-        CanonicalNeighborhood.ancientTimeInterval)
+        DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
       (c₁ : ∀ m : Nat, SmoothCGHConverges (I := I) (Y.toFiniteArcFlowSeq.windowSeq hT m)
         (sameManifoldWindowRestrict (I := I) L₁ m) (fun k => phi (m + k)))
       (c₂ : ∀ m : Nat, SmoothCGHConverges (I := I) (Y.toFiniteArcFlowSeq.windowSeq hT m)
@@ -486,53 +486,53 @@ theorem sameManifoldWindowLimitUniqueness_of_pointedlyIdentified
 omit [SigmaCompactSpace M] in
 def SameManifoldWindowLimitEquationInput (gInf : Real → SmoothRiemannianMetric I M) : Prop :=
   Nonempty (SameManifoldLimitEquationData (I := I) gInf
-    CanonicalNeighborhood.ancientTimeInterval)
+    DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 omit [SigmaCompactSpace M] in
 theorem exists_solutionOn_of_sameManifoldWindowLimitEquationInput
     (gInf : Real → SmoothRiemannianMetric I M)
     (h : SameManifoldWindowLimitEquationInput (I := I) gInf) :
-    ∃ S : SolutionFamily (I := I) (M := M),
-      IsSolutionOn (I := I) S (CanonicalNeighborhood.ancientTimeInterval) ∧
-        ∀ t : Real, t ∈ CanonicalNeighborhood.ancientTimeInterval.carrier →
+    ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M),
+      IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) ∧
+        ∀ t : Real, t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier →
           S.metric t = gInf t := by
   obtain ⟨H⟩ := h
   exact ⟨H.solution, H.isSolution, H.agrees⟩
 
 def SameManifoldWindowCanonicalSourceInput
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
-    (F : PointedRiemannianConvergenceMaps (I := I) X P subseq)
-    (C : MetricConvergenceData (I := I) F) : Prop :=
-  ∀ k : Nat, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) F k
+    {X : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I) X P subseq)
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) F) : Prop :=
+  ∀ k : Nat, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) F k
 
 theorem metricSourceConvergesOn_canonicalSourceData_of_input
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
-    {F : PointedRiemannianConvergenceMaps (I := I) X P subseq}
-    {C : MetricConvergenceData (I := I) F}
+    {X : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
+    {F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I) X P subseq}
+    {C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) F}
     (h : SameManifoldWindowCanonicalSourceInput F C) :
     letI : TopologicalSpace P.M := P.topology
     ∀ K : Set P.M, IsCompact K → ∀ p : Nat,
-      metricSourceConvergesOn (I := I) F
-        (CanonicalMetricCompactness.canonicalSourceData (I := I) F) K p := by
+      DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.metricSourceConvergesOn (I := I) F
+        (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) F) K p := by
   intro K hK p ε hε
   obtain ⟨k0, hk0⟩ := C.converges K hK p ε hε
   exact ⟨k0, fun k hk => by rw [← h k]; exact hk0 k hk⟩
 
 theorem exists_canonicalSourceInput_of_derivNormSupOn
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
-    (F : PointedRiemannianConvergenceMaps (I := I) X P subseq)
+    {X : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : Nat → Nat}
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I) X P subseq)
     (hconv :
       letI : TopologicalSpace P.M := P.topology
       ∀ K : Set P.M, IsCompact K → ∀ p : Nat, ∀ ε : Real, 0 < ε →
         ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
-          (CanonicalMetricCompactness.canonicalSourceData (I := I) F k).derivNormSupOn
+          (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) F k).derivNormSupOn
             (I := I) K p < ε) :
-    ∃ C : MetricConvergenceData (I := I) F, SameManifoldWindowCanonicalSourceInput F C :=
+    ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) F, SameManifoldWindowCanonicalSourceInput F C :=
   let ⟨C, hC, _⟩ :=
-    exists_metricConvergenceData_canonicalSourceData (I := I) F hconv
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.exists_metricConvergenceData_canonicalSourceData (I := I) F hconv
   ⟨C, hC⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -540,17 +540,18 @@ end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeModel ThreeSpace)
-open DifferentialGeometry.Geometry.Metric.Comparison (MetricComparisonOn)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
+open DifferentialGeometry.Geometry.Neck (MetricComparisonOn)
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 variable [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -558,8 +559,8 @@ variable [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 def SameManifoldWindowComparisonTowerInput
     (Y : SameManifoldFlowSeq.{u, 0, 0} ThreeModel M)
     (hT : Tendsto Y.horizon atTop atTop) (m : Nat) (phi : Nat → Nat)
-    (L : PointedFlowData.{u, 0, 0} (I := ThreeModel) CanonicalNeighborhood.ancientTimeInterval)
-    (F : PointedRiemannianConvergenceMaps (I := ThreeModel)
+    (L : PointedFlowData.{u, 0, 0} (I := ThreeModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := ThreeModel)
       ((Y.toFiniteArcFlowSeq.windowSeq hT m).atTime (I := ThreeModel) 0)
       (L.atTime (I := ThreeModel) 0) (fun k => phi (m + k))) : Prop :=
   ∀ K : Set L.M, IsCompact K → ∀ A : Real, 0 < A →
@@ -572,8 +573,8 @@ def SameManifoldWindowComparisonTowerInput
 theorem eventually_inner_bounds_of_windowComparisonTowerInput
     (Y : SameManifoldFlowSeq.{u, 0, 0} ThreeModel M)
     (hT : Tendsto Y.horizon atTop atTop) (m : Nat) (phi : Nat → Nat)
-    (L : PointedFlowData.{u, 0, 0} (I := ThreeModel) CanonicalNeighborhood.ancientTimeInterval)
-    (F : PointedRiemannianConvergenceMaps (I := ThreeModel)
+    (L : PointedFlowData.{u, 0, 0} (I := ThreeModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := ThreeModel)
       ((Y.toFiniteArcFlowSeq.windowSeq hT m).atTime (I := ThreeModel) 0)
       (L.atTime (I := ThreeModel) 0) (fun k => phi (m + k)))
     (h : SameManifoldWindowComparisonTowerInput Y hT m phi L F) :
@@ -601,8 +602,8 @@ theorem eventually_inner_bounds_of_windowComparisonTowerInput
 theorem exists_jet_bound_of_windowComparisonTowerInput
     (Y : SameManifoldFlowSeq.{u, 0, 0} ThreeModel M)
     (hT : Tendsto Y.horizon atTop atTop) (m : Nat) (phi : Nat → Nat)
-    (L : PointedFlowData.{u, 0, 0} (I := ThreeModel) CanonicalNeighborhood.ancientTimeInterval)
-    (F : PointedRiemannianConvergenceMaps (I := ThreeModel)
+    (L : PointedFlowData.{u, 0, 0} (I := ThreeModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := ThreeModel)
       ((Y.toFiniteArcFlowSeq.windowSeq hT m).atTime (I := ThreeModel) 0)
       (L.atTime (I := ThreeModel) 0) (fun k => phi (m + k)))
     (h : SameManifoldWindowComparisonTowerInput Y hT m phi L F) :
@@ -614,7 +615,7 @@ theorem exists_jet_bound_of_windowComparisonTowerInput
               (fun x : L.M => F.map k x) K (Set.Icc (-A) 0) order eta,
             ∀ (a b : Nat), a + 2 * b ≤ order → ∀ s : Real, s ∈ Set.Icc (-A) 0 →
               ∀ y : L.M, y ∈ K →
-                tensor02CovDerivNormWith (I := ThreeModel) a (C.jet b s)
+                DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := ThreeModel) a (C.jet b s)
                   (L.S.metric s) (L.S.metric s) y ≤ eta := by
   intro K hK A hA order eta heta
   filter_upwards [h K hK A hA order eta heta] with k hk

@@ -8,31 +8,19 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNo
 
 public section
 
-open DifferentialGeometry.TensorMetric
-  (dualTensorFrame
-    exists_tangent_orthonormalBasis_with_norm_sum
-    fiberNormSqComponent
-    fiberNormSqComponent_add
-    fiberNormSqComponent_smul
-    fiberNormSqComponent_sum
-    fiberNormSqSummand
-    fiberNormSqSummand_eq_component_sq
-    riemannianFiberNormSq
-    riemannianFiberNormSq_eq_sum_component_sq
-    riemannianFiberNormSq_nonneg
-    tensor_dualFrame_expansion)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (dualTensorFrame exists_tangent_orthonormalBasis_with_norm_sum riemannianFiberNormSq_eq_sum_component_sq tensor_dualFrame_expansion)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqComponent_add fiberNormSqComponent_smul fiberNormSqComponent_sum fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor
 
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -92,7 +80,7 @@ lemma sum_riemannianFiberNormSq_riemannOp_le_Cx
   have hParseval : (∑ a : Fin n, ∑ b : Fin n, cT (a, b) ^ 2) = F T :=
     (riemannianFiberNormSq_eq_sum_component_sq
       (I := I) (M := M) g x e hrepr T K₀).symm
-  have h := sum_sum_sq_apply_le_mul_sum_sum_sq_of_expand F L hF R hT hParseval
+  have h := Analysis.sum_sum_sq_apply_le_mul_sum_sum_sq_of_expand F L hF R hT hParseval
   change (∑ i : Fin n, ∑ j : Fin n, F (R i j T)) ≤
     (∑ i : Fin n, ∑ j : Fin n, ∑ a : Fin n, ∑ b : Fin n, F (R i j (d (a, b)))) * F T
   exact h
@@ -150,8 +138,8 @@ theorem exists_Cx_riemannianFiberNormSq_riemannOp_tensorCov_le
     _ = Cx * g.inner x v v * g.inner x w w *
             riemannianFiberNormSq (I := I) (M := M) g 0 2 x T := by ring
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor
 
 end

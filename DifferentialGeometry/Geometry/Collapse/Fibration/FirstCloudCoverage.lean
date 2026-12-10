@@ -10,6 +10,8 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
 public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleGram
 
+open DifferentialGeometry.Analysis.Calculus
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -18,7 +20,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -26,15 +28,15 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
 theorem rank_block {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)
-    {κ : Type*} [Fintype κ] (f : X → ℝ²) (F : X → BlockSpace (fun _ : κ => ℝ²))
-    (T : ℝ² →L[ℝ] BlockSpace (fun _ : κ => ℝ²)) (hT : ∀ z, ‖z‖ ≤ ‖T z‖) {C d e : ℝ}
+    {κ : Type*} [Fintype κ] (f : X → ℝ²) (F : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²))
+    (T : ℝ² →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) (hT : ∀ z, ‖z‖ ≤ ‖T z‖) {C d e : ℝ}
     (hTC : ‖T‖ ≤ C)
     (hlow : ∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w : TangentSpace 𝓘(ℝ, E3) q,
       c ^ 2 * g.inner q w w = 1 ∧ ‖mvfderiv 𝓘(ℝ, E3) f q w - ξ‖ ≤ d)
@@ -46,7 +48,7 @@ theorem rank_block {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (hde : d + e ≤ 1 / 5) (heC : e ≤ C) :
     let P := T.range.orthogonalProjectionOnto.comp (c • mvfderiv 𝓘(ℝ, E3) F q)
     Function.Surjective P ∧
-      (∀ v, ‖c • mvfderiv 𝓘(ℝ, E3) F q v - (P v : BlockSpace (fun _ : κ => ℝ²))‖ ≤
+      (∀ v, ‖c • mvfderiv 𝓘(ℝ, E3) F q v - (P v : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²))‖ ≤
         e * Real.sqrt (c ^ 2 * g.inner q v v)) ∧
       (∀ v, (∀ k, P k = 0 → g.inner q v k = 0) →
         1 / 2 * Real.sqrt (c ^ 2 * g.inner q v v) ≤ ‖P v‖) ∧
@@ -142,7 +144,7 @@ theorem firstCloud_localization
       P.circle.cutoff j q))
       (WithLp.toLp 2 (cgpCircleCoord P.toLocalChartFamily j hi p, (1 : ℝ))) < e' :=
     lt_of_mul_lt_mul_left hblk' hrj.le
-  obtain ⟨hζ, hv⟩ := norm_coordinate_sub_lt_of_block_dist he'0 (by linarith) hη hd
+  obtain ⟨hζ, hv⟩ := DifferentialGeometry.Geometry.Metric.norm_coordinate_sub_lt_of_block_dist he'0 (by linarith) hη hd
   have hloc := marker_localization_lt he'0.le he'1 le_rfl (show (7 : ℝ) ≤ 7 * 1 by norm_num)
   have hv' : ‖cgpCircleCoord P.toLocalChartFamily j hi q -
       cgpCircleCoord P.toLocalChartFamily j hi p‖ < 1 / 10 := hv.trans hloc
@@ -203,14 +205,14 @@ theorem firstCloud_full_marker
 theorem firstCloud_own_coordinate
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i) :
-    ∃ Pc : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ²,
+    ∃ Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ²,
       (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
-      (∀ (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (a : ℝ²) (m : ℝ),
+      (∀ (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (a : ℝ²) (m : ℝ),
         z (.inl j) = WithLp.toLp 2 (a, m) → Pc z = a) ∧
       ∀ q ∈ ball i (200 * ρ i), ‖cgpCircleCoord P.toLocalChartFamily i hi q‖ ≤ 8 →
         Pc ((ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero q) =
           cgpCircleCoord P.toLocalChartFamily i hi q := by
-  let Pc : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
+  let Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
     (WithLp.fstL 2 ℝ ℝ² ℝ).comp
       (PiLp.proj 2 (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ)) (.inl j))
   have hPc : ∀ z, Pc z = (z (.inl j)).fst := fun z => rfl
@@ -225,7 +227,7 @@ theorem firstCloud_own_coordinate
 theorem firstCloud_scaled_coverage
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
-    (Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hΦ : ContDiff ℝ 2 Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1)) {Cd eg : ℝ}
     (hCd : 0 ≤ Cd) (heg : 0 ≤ eg) (hD2 : ∀ a, ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ Cd)
     (hTG : ∀ x ∈ ball i (200 * ρ i), ‖cgpCircleCoord P.toLocalChartFamily i hi x‖ ≤ 8 →
@@ -295,7 +297,7 @@ theorem firstCloud_scaled_coverage
       change j' = i at hji
       subst hji
       exact hq8
-  have hk := hausdorffDist_coordinate_graph_coverage_le
+  have hk := DifferentialGeometry.Geometry.Metric.Approximation.hausdorffDist_coordinate_graph_coverage_le
     (fun q => (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero q)
     (cgpCircleCoord P.toLocalChartFamily i hi)
     {q | q ∈ ball i (200 * ρ i) ∧ ‖cgpCircleCoord P.toLocalChartFamily i hi q‖ ≤ 8}
@@ -317,7 +319,7 @@ theorem firstCloud_scaled_coverage
 theorem firstCloud_model_reference
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
-    (Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hΦ : Differentiable ℝ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1)) (a z : ℝ²) :
     ‖z‖ ≤ ‖fderiv ℝ Φ a z‖ := by
   obtain ⟨Pc, hP, hread, -⟩ := firstCloud_own_coordinate P hi j hji
@@ -340,7 +342,7 @@ theorem firstCloud_point
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
-    (Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hΦ : ContDiff ℝ 2 Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1)) {Cd Γ sg eg : ℝ}
     (hD2 : ∀ a, ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ Cd) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hCd : 0 < Cd) (hsgC : sg < Γ ^ 3 / (100 * Cd)) (heg : 0 < eg)
@@ -354,22 +356,22 @@ theorem firstCloud_point
       hausdorffEDist (cgpGlobalMap P.toLocalChartFamily P.zero ''
           circleCloudSet P.toLocalChartFamily P.zero 8 ∩
           ball (cgpGlobalMap P.toLocalChartFamily P.zero p)
-            (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
+            (DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
               (cgpGlobalMap P.toLocalChartFamily P.zero p) / Γ))
         ((AffineSubspace.mk' (cgpGlobalMap P.toLocalChartFamily P.zero p)
             (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p)).range :
-            Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+            Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball (cgpGlobalMap P.toLocalChartFamily P.zero p)
-            (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
+            (DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
               (cgpGlobalMap P.toLocalChartFamily P.zero p) / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
+        ENNReal.ofReal (Γ * DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
           (cgpGlobalMap P.toLocalChartFamily P.zero p)) := by
   have hri := hρ i
   have hTlow := firstCloud_model_reference P hi j hji Φ (hΦ.differentiable (by norm_num)) hown
     (cgpCircleCoord P.toLocalChartFamily i hi p)
   refine ⟨?_, ?_⟩
   · have hinj : Function.Injective (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p) :
-        ℝ² →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := by
+        ℝ² →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := by
       intro z w hzw
       have h := hTlow (z - w)
       have h0 : fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p) (z - w) = 0 := by
@@ -380,9 +382,9 @@ theorem firstCloud_point
     have h := LinearMap.finrank_range_of_inj hinj
     rw [finrank_euclideanSpace_fin] at h
     exact h
-  · have hrad : scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
+  · have hrad : DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
         (cgpGlobalMap P.toLocalChartFamily P.zero p) = sg * ρ p := by
-      rw [scaleRadius, cgpGlobalMap_scale]
+      rw [DifferentialGeometry.Geometry.Metric.scaleRadius, cgpGlobalMap_scale]
     rw [hrad]
     obtain ⟨hs1, hs2⟩ := scale_mem_of_dist_lt P.lipschitz_scale hΛ hri (mem_ball.mp hp) hΛ200
     have hrad2 := scaled_radius_bounds hsg.le hri hΓ (by linarith only [hs1] : 3 * ρ i / 4 ≤ ρ p)
@@ -401,7 +403,7 @@ theorem firstCloud_point
         change j' = i at hji
         subst hji
         exact le_trans hη (by norm_num)
-    exact hausdorffEDist_ball_le_of_scaled_coverage
+    exact DifferentialGeometry.Geometry.Metric.Approximation.hausdorffEDist_ball_le_of_scaled_coverage
       (cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 8)
       ((fun q => (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero q) ''
         circleCloudSet P.toLocalChartFamily P.zero 8)
@@ -413,7 +415,7 @@ theorem firstCloud_rank_point
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
-    (Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hΦ : ContDiff ℝ 2 Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1)) {eg : ℝ}
     (hD1 : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst) (heg1 : eg < 1 / 100)
     (hTGd : ∀ x ∈ ball i (200 * ρ i), ‖cgpCircleCoord P.toLocalChartFamily i hi x‖ ≤ 8 →
@@ -430,7 +432,7 @@ theorem firstCloud_rank_point
         ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q)
     Function.Surjective Pq ∧
       (∀ v, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
-          (Pq v : BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)) ∧
+          (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)) ∧
       (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
         1 / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
       ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v) := by

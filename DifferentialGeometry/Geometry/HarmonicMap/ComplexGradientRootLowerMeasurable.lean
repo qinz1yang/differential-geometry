@@ -13,8 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Geometry DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped ContDiff Manifold Topology Interval Matrix.Norms.Elementwise
 
 private def rootMeasurableEntry (i j : Fin 2) : (ℂ →L[ℝ] ℂ) →L[ℝ] ℝ :=
@@ -32,11 +32,11 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (_root_.DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
     {N : E} (hN : chartLeadingPlaneProjection g p x b N = 0)
     (hunit : chartGramBilin g p x N N = 1)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ w, L w = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ w, L w = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)) (c : ℂ)
     {m : ℕ} (hm : 1 ≤ m) {H : ℂ → ℝ}
     (hH : ContDiffAt ℝ 2 H 0) (hH0 : H 0 = 0) (hDH : fderiv ℝ H 0 = 0)

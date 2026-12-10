@@ -13,13 +13,13 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -39,7 +39,7 @@ theorem exists_finite_limit_chart_data
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -68,11 +68,11 @@ theorem exists_finite_limit_chart_data
         (∀ a, IsOpen (D a) ∧ Convex ℝ (D a) ∧ (σ a).source ⊆ D a ∧ ∀ i, D a ⊆ (d a i).source) ∧
         (∀ a c (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ ((σ a).trans (σ c).symm).source →
-          MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
           ∀ᶠ i in atTop, L ⊆ ((d a i).trans (d c i).symm).source) ∧
         (∀ a, ContDiffOn ℝ (K - 1 : ℕ) (b a) (D a) ∧
           ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S → S ⊆ D a →
-            MapCPConvergenceOn S (K - 1)
+            Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1)
               (fun i => pullbackMetricCoefficients (g (φ i)) (d a i)) (b a)) ∧
         (∀ a, ∀ u ∈ (σ a).source, ∀ v w : EuclideanSpace ℝ (Fin n),
           G.inner (σ a u)
@@ -84,10 +84,10 @@ theorem exists_finite_limit_chart_data
           TendstoUniformlyOn (fun i u => (F i).extendToWholeSpace (d a i u)) (σ a) atTop L) := by
   classical
   obtain ⟨rad, C, hrad, hC, hmain⟩ :=
-    exists_pointed_smooth_carrier_limit_of_curvature_bounds.{u} n K hn hK hr hv A hA
-  let P : ℕ → PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) := fun i =>
+    CheegerGromov.Limit.exists_pointed_smooth_carrier_limit_of_curvature_bounds.{u} n K hn hK hr hv A hA
+  let P : ℕ → CheegerGromov.Pointed.PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) := fun i =>
     { M := X i, basepoint := p i, metric := g i }
-  have hcomplete : ∀ i, MetricComplete (P i) := fun i =>
+  have hcomplete : ∀ i, CheegerGromov.Pointed.MetricComplete (P i) := fun i =>
     metricComplete_aligned (g i) (hmetric i) (p i)
   have hconn : ∀ i, letI : TopologicalSpace (P i).M := (P i).topology; ConnectedSpace (P i).M :=
     fun i => inferInstanceAs (ConnectedSpace (X i))
@@ -127,10 +127,10 @@ theorem exists_finite_limit_chart_data
     (riemMetricSpace_aligned_eq (g (φ (ν (τ i)))) (hmetric (φ (ν (τ i))))) (F (τ i))
   choose F₁ hF₁ using hFex
   let σ : Option (ℕ × ℕ) → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)) (SmoothCarrier 𝒜) K :=
+      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)) (CheegerGromov.Limit.SmoothCarrier 𝒜) K :=
     fun a => carrierChartParam 𝒜 (ψ a) a (κ a) (hchart a) (hreg a).1 (hreg a).2
-  refine ⟨fun i => φ (ν (τ i)), hφ.comp (hν.comp hτ), SmoothCarrier 𝒜, inferInstance,
-    inferInstance, inferInstance, G', SmoothCarrier.ofBase 𝒜 q, σ, fun a i => Φ a (τ i),
+  refine ⟨fun i => φ (ν (τ i)), hφ.comp (hν.comp hτ), CheegerGromov.Limit.SmoothCarrier 𝒜, inferInstance,
+    inferInstance, inferInstance, G', CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 q, σ, fun a i => Φ a (τ i),
     fun a => ball 0 (rad (a.elim 0 Prod.fst)), b, fun i => R (τ i), fun i => ε (τ i),
     fun i => (F₁ i).mapTargetIsometry (smoothCarrierOfBaseIsometryEquiv 𝒜),
     inferInstance, inferInstanceAs (ConnectedSpace Y), hRiemN, ?_,
@@ -141,7 +141,7 @@ theorem exists_finite_limit_chart_data
   · change (0 : EuclideanSpace ℝ (Fin n)) ∈ (ψ none).source
     rw [hψsrc none]
     exact mem_ball_self (div_pos (hrad _) (by norm_num))
-  · change SmoothCarrier.ofBase 𝒜 (ψ none 0) = SmoothCarrier.ofBase 𝒜 q
+  · change CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 (ψ none 0) = CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 q
     rw [hψ0 none, hq]
   · intro a
     refine ⟨isOpen_ball, convex_ball _ _, ?_, fun i => ?_⟩
@@ -165,7 +165,7 @@ theorem exists_finite_limit_chart_data
     let _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 Y :=
       IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
     have hT : MDifferentiable 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-        (SmoothCarrier.toBase 𝒜) := by
+        (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜) := by
       rw [← hf]
       exact f.mdifferentiable hK0
     exact carrierChartParam_inner 𝒜 hK (ψ a) a (κ a) (hchart a) (hreg a).1 (hreg a).2
@@ -192,7 +192,7 @@ theorem exists_finite_limit_chart_data
           (hi ⟨u, hLcb u hu⟩)
     · have key := hunif.comp (fun u : L => (⟨u, hLcb u u.2⟩ :
           closedBall (0 : EuclideanSpace ℝ (Fin n)) (rad (a.elim 0 Prod.fst) / 8)))
-      have e2 : ((σ a) ∘ Subtype.val : L → SmoothCarrier 𝒜) =
+      have e2 : ((σ a) ∘ Subtype.val : L → CheegerGromov.Limit.SmoothCarrier 𝒜) =
           fun u : L => smoothCarrierOfBaseIsometryEquiv 𝒜 (gg a ⟨u, hLcb u u.2⟩) :=
         funext fun u => congrArg (smoothCarrierOfBaseIsometryEquiv 𝒜) (hψg ⟨u, hLball u u.2⟩)
       have key₁ : TendstoUniformly
@@ -209,4 +209,4 @@ theorem exists_finite_limit_chart_data
         ((smoothCarrierOfBaseIsometryEquiv 𝒜).isometry.uniformContinuous.comp_tendstoUniformly
           key₁)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

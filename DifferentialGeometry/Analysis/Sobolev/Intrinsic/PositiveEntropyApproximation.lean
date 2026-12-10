@@ -14,11 +14,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
-open DifferentialGeometry.RicciFlow.Entropy
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
+open DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -48,7 +48,7 @@ theorem exists_pos_wform_of_weak
   · let : Nonempty M := hM
     obtain ⟨v, hv, hvmass, hvW⟩ := hG.exists_smooth_normalized_wform_le
       hdim hu hGn hmass hR tau (half_pos hδ)
-    have hvenergy := integrable_metric_energy_of_memLp g
+    have hvenergy := Intrinsic.integrable_metric_energy_of_memLp g
       (Equivalence.memLp_g_norm_gradFun_smooth g 2 hv)
     obtain ⟨w, hw, hwpos, hwmass, hwW⟩ := exists_pos_wform g hv hvmass
       hvenergy hR (C := 0) htau (half_pos hδ)

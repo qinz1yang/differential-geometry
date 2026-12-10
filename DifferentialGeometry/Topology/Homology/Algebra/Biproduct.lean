@@ -10,7 +10,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u v
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {k : Type u} [Ring k]
   (K L : ChainComplex (ModuleCat.{v} k) ℕ)
 
@@ -54,4 +54,4 @@ theorem homologyEulerChar_biprod
     (ShortComplex.Splitting.ofHasBinaryBiproduct K L).shortExact hK.2 hKL.2 hL.2
 
 end Field
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_antipodal_segment_through_of_cone_comparison
     {Y : Type*} [MetricSpace Y]
@@ -95,4 +95,4 @@ theorem exists_antipodal_segment_through_of_cone_comparison
   exact ⟨f, hf.continuous, hf0, hf1, hfd, hfc,
     α, β, hα, hβ, hα0, hα1, hβ0, hβ1, hleft, hright⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

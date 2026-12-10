@@ -6,36 +6,30 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorFi
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg
     riemannianFiberNormSq_add_le riemannianFiberNormSq_sub_le)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold ContDiff
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation
 
-open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
-namespace RicciFlow
-namespace IntrinsicSpectral
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower
+
+
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Metric.Contraction
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -98,7 +92,7 @@ theorem HasMoserTameBounds.const (g : SmoothRiemannianMetric I M) {r c : ℕ}
       HasMoserTameBounds (I := I) (M := M) g T A S X := by
   classical
   obtain ⟨K, hK0, hK⟩ :=
-    exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g r c X
+    Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g r c X
   refine ⟨fun n => covariantJetNormSq (I := I) (M := M) g n X, Real.sqrt K, fun T => ?_⟩
   refine ⟨Real.sqrt_nonneg _, fun x => ?_, fun n => ?_⟩
   · rw [Real.sq_sqrt hK0]
@@ -161,7 +155,7 @@ theorem HasMoserTameBounds.smul {g : SmoothRiemannianMetric I M} {r c : ℕ}
     HasMoserTameBounds (I := I) (M := M) g T (fun n => a ^ 2 * A n) (|a| * S) (a • X) := by
   refine ⟨mul_nonneg (abs_nonneg _) h.1, fun x => ?_, fun n => ?_⟩
   · rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-      DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul, mul_pow, sq_abs]
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul, mul_pow, sq_abs]
     exact mul_le_mul_of_nonneg_left (h.2.1 x) (sq_nonneg a)
   · rw [covariantJetNormSq_smul]
     have hT : (0 : ℝ) ≤ 1 + covariantJetNormSq (I := I) (M := M) g n T := by
@@ -188,15 +182,15 @@ private theorem norm_sq_le_of_riemannianFiberNormSq_le
   have hF : MeasureTheory.Integrable
       (fun x => K * riemannianFiberNormSq (I := I) (M := M) g a' b' x
         (Y.toSection x)) (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    (integrable_riemannianFiberNormSq_toSection
+    (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g a' b' Y).const_mul K
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g a b X _ hF h
   have hint : (∫ x, riemannianFiberNormSq (I := I) (M := M) g a' b' x
       (Y.toSection x) ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
       ‖Y‖ ^ 2 := by
     rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   rwa [MeasureTheory.integral_const_mul, hint] at hsq
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -208,17 +202,17 @@ private theorem covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le
     (X : SmoothCcTensor g a b) (Y : SmoothCcTensor g a' b') {K : ℝ}
     (h : ∀ (i : ℕ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g a (b + i) x
-        ((iteratedCovGrad (I := I) g a b i X).toSection x) ≤
+        ((CovariantGradient.iteratedCovGrad (I := I) g a b i X).toSection x) ≤
       K * riemannianFiberNormSq (I := I) (M := M) g a' (b' + i) x
-        ((iteratedCovGrad (I := I) g a' b' i Y).toSection x))
+        ((CovariantGradient.iteratedCovGrad (I := I) g a' b' i Y).toSection x))
     (n : ℕ) :
     covariantJetNormSq (I := I) (M := M) g n X ≤
       K * covariantJetNormSq (I := I) (M := M) g n Y := by
   unfold covariantJetNormSq
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum fun i _ =>
-    norm_sq_le_of_riemannianFiberNormSq_le (I := I) (M := M) g (iteratedCovGrad (I := I) g a b i X)
-      (iteratedCovGrad (I := I) g a' b' i Y) (h i)
+    norm_sq_le_of_riemannianFiberNormSq_le (I := I) (M := M) g (CovariantGradient.iteratedCovGrad (I := I) g a b i X)
+      (CovariantGradient.iteratedCovGrad (I := I) g a' b' i Y) (h i)
 
 theorem HasMoserTameBounds.operatorFieldComposition
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
@@ -229,13 +223,13 @@ theorem HasMoserTameBounds.operatorFieldComposition
         HasMoserTameBounds (I := I) (M := M) g T B U W →
         HasMoserTameBounds (I := I) (M := M) g T
           (fun n => C n * (U ^ 2 * A n + S ^ 2 * B n)) (S * U)
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) := by
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) := by
   obtain ⟨C, hC0, hC⟩ := operatorFieldComposition_hn_sup_bound (I := I) (M := M) g p r c
   refine ⟨C, hC0, ?_⟩
   intro T A B S U Φ W hΦ hW
   refine ⟨mul_nonneg hΦ.1 hW.1, fun x => ?_, fun n => ?_⟩
-  · rw [operatorFieldComposition_toSection (I := I) (M := M) g p r c Φ W x]
-    have h := riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g p r c x
+  · rw [OperatorField.operatorFieldComposition_toSection (I := I) (M := M) g p r c Φ W x]
+    have h := OperatorField.riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g p r c x
       (show TensorRSSpace r c I x from Φ.toSection x)
       (show TensorRSSpace p r I x from W.toSection x)
     have hΦx := hΦ.2.1 x
@@ -250,7 +244,7 @@ theorem HasMoserTameBounds.operatorFieldComposition
     simpa using h.trans hmul
   · have hjet := hC n Φ W S U hΦ.1 hW.1 hΦ.2.1 hW.2.1
     have hjet' : covariantJetNormSq (I := I) (M := M) g n
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
         C n * (U ^ 2 * covariantJetNormSq (I := I) (M := M) g n Φ +
           S ^ 2 * covariantJetNormSq (I := I) (M := M) g n W) := by
       simpa only [covariantJetNormSq] using hjet
@@ -289,18 +283,18 @@ theorem HasMoserTameBounds.slotExtend {g : SmoothRiemannianMetric I M} {r c : �
     HasMoserTameBounds (I := I) (M := M) g T
       (fun n => (Module.finrank ℝ E : ℝ) * A n)
       (Real.sqrt (Module.finrank ℝ E : ℝ) * S)
-      (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g r c Φ) := by
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) := by
   have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
   refine ⟨mul_nonneg (Real.sqrt_nonneg _) h.1, fun x => ?_, fun n => ?_⟩
   · have hpt := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g r c Φ 0 x
-    simp only [iteratedCovGrad_zero, Nat.add_zero] at hpt
+    simp only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero] at hpt
     have hsq : (Real.sqrt (Module.finrank ℝ E : ℝ) * S) ^ 2 =
         (Module.finrank ℝ E : ℝ) * S ^ 2 := by
       rw [mul_pow, Real.sq_sqrt hfr]
     rw [hsq]
     exact hpt.trans (mul_le_mul_of_nonneg_left (h.2.1 x) hfr)
   · have hstep := covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le (I := I) (M := M) g
-      (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g r c Φ) Φ
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r c Φ) Φ
       (fun i x => riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
         (I := I) (M := M) g r c Φ i x) n
     have hT : (0 : ℝ) ≤ 1 + covariantJetNormSq (I := I) (M := M) g n T := by
@@ -320,7 +314,7 @@ theorem HasMoserTameBounds.of_pointwise_and_jet_bounds
     (hsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g a b x
       (X.toSection x) ≤
       Cs * riemannianFiberNormSq (I := I) (M := M) g a' b' x (Y.toSection x))
-    (hjet : ∀ i : ℕ, ‖iteratedCovGrad (I := I) g a b i X‖ ^ 2 ≤
+    (hjet : ∀ i : ℕ, ‖CovariantGradient.iteratedCovGrad (I := I) g a b i X‖ ^ 2 ≤
       Cj i * covariantJetNormSq (I := I) (M := M) g i Y)
     (hY : HasMoserTameBounds (I := I) (M := M) g T A S Y) :
     HasMoserTameBounds (I := I) (M := M) g T
@@ -360,17 +354,17 @@ theorem HasMoserTameBounds.reindexContravariantSlots
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} {R : SmoothCcTensor g r c}
     (ρ : Equiv.Perm (Fin r)) (h : HasMoserTameBounds (I := I) (M := M) g T A S R) :
     HasMoserTameBounds (I := I) (M := M) g T A S
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.reindexCoefficientInputSlots
+      (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots
         (I := I) (M := M) g r c R ρ) := by
   have heq := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
     (I := I) (M := M) g r c R ρ
   refine ⟨h.1, fun x => ?_, fun n => ?_⟩
   · have hx := heq 0 x
-    simp only [iteratedCovGrad_zero, Nat.add_zero] at hx
+    simp only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero] at hx
     rw [hx]
     exact h.2.1 x
   · have hstep := covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le (I := I) (M := M) g
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.reindexCoefficientInputSlots
+      (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots
         (I := I) (M := M) g r c R ρ) R
       (fun i x => le_of_eq (by rw [heq i x, one_mul])) n
     rw [one_mul] at hstep
@@ -382,26 +376,26 @@ theorem HasMoserTameBounds.permuteCovariantSlots
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} {Φ : SmoothCcTensor g r c}
     (σ : Equiv.Perm (Fin c)) (h : HasMoserTameBounds (I := I) (M := M) g T A S Φ) :
     HasMoserTameBounds (I := I) (M := M) g T A S
-      (rsDomDomCongrSection (I := I) (M := M) g r c σ Φ) := by
+      (Tensor.rsDomDomCongrSection (I := I) (M := M) g r c σ Φ) := by
   have heq : ∀ (i : ℕ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g r (c + i) x
-        ((iteratedCovGrad (I := I) g r c i
-          (rsDomDomCongrSection (I := I) (M := M) g r c σ Φ)).toSection x) =
+        ((CovariantGradient.iteratedCovGrad (I := I) g r c i
+          (Tensor.rsDomDomCongrSection (I := I) (M := M) g r c σ Φ)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r (c + i) x
-        ((iteratedCovGrad (I := I) g r c i Φ).toSection x) := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g r c i Φ).toSection x) := by
     intro i x
     exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
       (I := I) (M := M) g r c σ Φ
-      (rsDomDomCongrSection (I := I) (M := M) g r c σ Φ)
+      (Tensor.rsDomDomCongrSection (I := I) (M := M) g r c σ Φ)
       (fun y d => by
-        rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
+        rw [Tensor.rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
   refine ⟨h.1, fun x => ?_, fun n => ?_⟩
   · have := heq 0 x
-    simp only [iteratedCovGrad_zero, Nat.add_zero] at this
+    simp only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero] at this
     rw [this]
     exact h.2.1 x
   · have hstep := covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le (I := I) (M := M) g
-      (rsDomDomCongrSection (I := I) (M := M) g r c σ Φ) Φ
+      (Tensor.rsDomDomCongrSection (I := I) (M := M) g r c σ Φ) Φ
       (fun i x => le_of_eq (by rw [heq i x, one_mul])) n
     rw [one_mul] at hstep
     exact hstep.trans (h.2.2 n)
@@ -413,7 +407,7 @@ section Core
 def IsControlledMetricPerturbation (g g₁ : SmoothRiemannianMetric I M)
     (P T : SmoothCcTensor g 0 2) (δ₀ : ℝ) : Prop :=
   (∃ δ : ℝ, 0 ≤ δ ∧ δ ≤ δ₀ ∧
-    gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g P) δ) ∧
+    DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g P) δ) ∧
   (∀ (x : M) (u v : TangentSpace I x),
     g₁.inner x u v = g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) ∧
   (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x (P.toSection x) ≤
@@ -441,34 +435,34 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem riemannianFiberNormSq_ccTensor02Symm_le (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g 0 2 j
+        ((CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
           (ccTensor02Symm (I := I) (M := M) g T)).toSection x) ≤
       1 * riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g 0 2 j T).toSection x) := by
-  have hsec : (iteratedCovGrad (I := I) g 0 2 j
+        ((CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T).toSection x) := by
+  have hsec : (CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
         (ccTensor02Symm (I := I) (M := M) g T)).toSection x =
-      (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g 0 2 j T).toSection x +
-        (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g 0 2 j
-          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection x := by
+      (1 / 2 : ℝ) • (CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T).toSection x +
+        (1 / 2 : ℝ) • (CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection x := by
     rw [iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g T j,
       SmoothCcTensor.toSection_add]
-    rw [show (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j T).toSection +
-        ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j
-          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection) x =
-        ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j T).toSection x +
-          ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j
-            (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection x from rfl]
+    rw [show (((1 / 2 : ℝ) • CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T).toSection +
+        ((1 / 2 : ℝ) • CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection) x =
+        ((1 / 2 : ℝ) • CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T).toSection x +
+          ((1 / 2 : ℝ) • CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
+            (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection x from rfl]
     rw [SmoothCcTensor.toSection_smul, SmoothCcTensor.toSection_smul]
     rfl
   rw [hsec, one_mul]
   refine le_trans (riemannianFiberNormSq_add_le
     (I := I) (M := M) g 0 (2 + j) x _ _) ?_
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g 0 (2 + j) x,
-    DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g 0 (2 + j) x,
-    riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul (I := I) (M := M) g 0 (2 + j) x,
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul (I := I) (M := M) g 0 (2 + j) x,
+    Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
       (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) T j x]
   nlinarith [riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (2 + j) x
-    ((iteratedCovGrad (I := I) g 0 2 j T).toSection x)]
+    ((CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T).toSection x)]
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem HasMoserTameBounds.symmetrization
@@ -484,7 +478,7 @@ theorem HasMoserTameBounds.symmetrization
   intro T hTsup
   refine ⟨mul_nonneg (Nat.cast_nonneg _) hδ₀0, fun x => ?_, fun n => ?_⟩
   · refine le_trans ?_ (hTsup x)
-    simpa only [iteratedCovGrad_zero, Nat.add_zero, one_mul] using
+    simpa only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero, one_mul] using
       riemannianFiberNormSq_ccTensor02Symm_le (I := I) (M := M) g T 0 x
   · rw [one_mul]
     have hj := covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le (I := I) (M := M) g (ccTensor02Symm (I := I) (M := M) g T) T
@@ -500,19 +494,19 @@ theorem HasMoserTameBounds.sharpFlatEndomorphism (g : SmoothRiemannianMetric I M
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (sharpFlatEndoCc (I := I) g g₁) := by
+          (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g g₁) := by
   classical
   have hkey : ∀ n : ℕ, ∃ Λ K : ℝ, 0 ≤ Λ ∧ 0 ≤ K ∧
       ∀ (T : SmoothCcTensor g 0 2) (g₁ : SmoothRiemannianMetric I M)
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 1 1 x
-            ((sharpFlatEndoCc (I := I) g g₁).toSection x) ≤ Λ ^ 2) ∧
-          covariantJetNormSq (I := I) (M := M) g n (sharpFlatEndoCc (I := I) g g₁) ≤
+            ((Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g g₁).toSection x) ≤ Λ ^ 2) ∧
+          covariantJetNormSq (I := I) (M := M) g n (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g g₁) ≤
             K * (1 + covariantJetNormSq (I := I) (M := M) g n P) := by
     intro n
     obtain ⟨Λ, Flow, hΛ, hFlow0, hFlow⟩ :=
-      sharpFlatEndoCc_lowOrder_jetL2_radiusFree (I := I) (M := M) g
+      DeTurckVectorField.sharpFlatEndoCc_lowOrder_jetL2_radiusFree (I := I) (M := M) g
         (2 * Module.finrank ℝ E + 10 + n) hδ₀
         (Λ₀ := (Module.finrank ℝ E : ℝ) * δ₀)
         (mul_nonneg (Nat.cast_nonneg _) hδ₀0)
@@ -533,31 +527,31 @@ theorem HasMoserTameBounds.slotInsertEndomorphism {g : SmoothRiemannianMetric I 
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (h : HasMoserTameBounds (I := I) (M := M) g T A S
-      (slotInsertEndoCc (I := I) (M := M) g 0 Λ)) :
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 0 Λ)) :
     HasMoserTameBounds (I := I) (M := M) g T
       (fun n => (Module.finrank ℝ E : ℝ) ^ s * A n)
       (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ s) * S)
-      (slotInsertEndoCc (I := I) (M := M) g s Λ) := by
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s Λ) := by
   have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ s := by positivity
   have hpt := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g s Λ
   refine ⟨mul_nonneg (Real.sqrt_nonneg _) h.1, fun x => ?_, fun n => ?_⟩
   · have hx := hpt 0 x
-    simp only [iteratedCovGrad_zero, Nat.add_zero] at hx
+    simp only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero] at hx
     have hsq : (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ s) * S) ^ 2 =
         (Module.finrank ℝ E : ℝ) ^ s * S ^ 2 := by
       rw [mul_pow, Real.sq_sqrt hfr]
     rw [hsq]
     exact hx.trans (mul_le_mul_of_nonneg_left (h.2.1 x) hfr)
   · have hstep := covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le (I := I) (M := M) g
-      (slotInsertEndoCc (I := I) (M := M) g s Λ)
-      (slotInsertEndoCc (I := I) (M := M) g 0 Λ)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s Λ)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 0 Λ)
       (fun i x => hpt i x) n
     calc
       covariantJetNormSq (I := I) (M := M) g n
-          (slotInsertEndoCc (I := I) (M := M) g s Λ) ≤
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s Λ) ≤
           (Module.finrank ℝ E : ℝ) ^ s *
             covariantJetNormSq (I := I) (M := M) g n
-              (slotInsertEndoCc (I := I) (M := M) g 0 Λ) := hstep
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 0 Λ) := hstep
       _ ≤ (Module.finrank ℝ E : ℝ) ^ s *
           (A n * (1 + covariantJetNormSq (I := I) (M := M) g n T)) :=
         mul_le_mul_of_nonneg_left (h.2.2 n) hfr
@@ -572,7 +566,7 @@ theorem HasMoserTameBounds.metricComparisonEndomorphismSlot
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (slotInsertEndoCc (I := I) (M := M) g s
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s
             (metricComparisonEndomorphismField (I := I) (M := M) g g₁)) := by
   obtain ⟨A, S, hwin⟩ :=
     HasMoserTameBounds.sharpFlatEndomorphism (I := I) (M := M) g hδ₀0 hδ₀
@@ -591,28 +585,28 @@ private lemma metricComparisonEndomorphism_unitModel
       ContinuousLinearMap.id ℝ (TangentSpace I x) := by
   apply ContinuousLinearMap.ext
   intro v
-  rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM,
+  rw [metricComparisonEndomorphism_apply, DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM,
     ContinuousLinearMap.id_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma slotInsertEndomorphism_add (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    slotInsertEndoCc (I := I) (M := M) g s (A + B) =
-      slotInsertEndoCc (I := I) (M := M) g s A +
-        slotInsertEndoCc (I := I) (M := M) g s B := by
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s (A + B) =
+      Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s A +
+        Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s B := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   apply ContinuousLinearMap.ext
   intro D
-  rw [show ((slotInsertEndoCc (I := I) (M := M) g s A +
-        slotInsertEndoCc (I := I) (M := M) g s B).toSection x) =
-      (slotInsertEndoCc (I := I) (M := M) g s A).toSection x +
-        (slotInsertEndoCc (I := I) (M := M) g s B).toSection x from by
+  rw [show ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s A +
+        Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s B).toSection x) =
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s A).toSection x +
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s B).toSection x from by
     rw [SmoothCcTensor.toSection_add]; rfl]
   rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
+  simp only [Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection]
   rw [show ((A + B) x) = A x + B x from by rw [ContMDiffSection.coe_add]; rfl]
   rw [slotInsertEndoFib_add_left, add_apply]
 
@@ -624,20 +618,20 @@ theorem HasMoserTameBounds.inverseMetricDifferenceSlot
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (slotInsertEndoCc (I := I) (M := M) g k
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g k
             (metricComparisonDifferenceEndomorphismField (I := I) g g₁)) := by
   obtain ⟨A, S, hwin⟩ := HasMoserTameBounds.sharpFlatEndomorphism (I := I) (M := M) g hδ₀0 hδ₀
   obtain ⟨AI, SI, hI⟩ := HasMoserTameBounds.const (I := I) (M := M) g
-    (slotInsertEndoCc (I := I) (M := M) g 0
+    (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 0
       (metricComparisonEndomorphismField (I := I) (M := M) g g))
   refine ⟨fun n => (Module.finrank ℝ E : ℝ) ^ k * (2 * (A n + AI n)),
     Real.sqrt ((Module.finrank ℝ E : ℝ) ^ k) *
       Real.sqrt (2 * S ^ 2 + 2 * SI ^ 2), ?_⟩
   intro T g₁ P hpert
-  have hdiff : slotInsertEndoCc (I := I) (M := M) g 0
+  have hdiff : Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 0
       (metricComparisonDifferenceEndomorphismField (I := I) g g₁) =
-      sharpFlatEndoCc (I := I) g g₁ -
-        slotInsertEndoCc (I := I) (M := M) g 0
+      Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g g₁ -
+        Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 0
           (metricComparisonEndomorphismField (I := I) (M := M) g g) := by
     rw [sharpFlatEndoCc_eq_insert_fullRaised (I := I) (M := M) g g₁,
       metricComparisonEndomorphismField_diff_split (I := I) (M := M) g g₁,
@@ -658,7 +652,7 @@ theorem HasMoserTameBounds.inverseMetricDifferenceCoefficient
           (inverseMetricDifferenceSlotCoefficient (I := I) g g₁) := by
   obtain ⟨A, S, hwin⟩ := HasMoserTameBounds.inverseMetricDifferenceSlot (I := I) (M := M) g 1 hδ₀0 hδ₀
   refine ⟨A, S, fun T g₁ P hpert => ?_⟩
-  rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) (M := M) g g₁]
+  rw [Integration.L2.Tensor.inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) (M := M) g g₁]
   exact hwin T g₁ P hpert
 
 end Core
@@ -683,15 +677,15 @@ theorem HasMoserTameBounds.deTurckMetricPrincipalDefectDifference
     traceHessianCoeff_sub_background_jetL2_le_inverseMetricDifferenceSlotCoefficient_jetL2
       (I := I) (M := M) g
   obtain ⟨CRp, hCRp0, hCRp⟩ :=
-    exists_ricciDeTurckPrincipalCoefficient_sub_pointwise_jet_bound
+    Intrinsic.DeTurck.PrincipalCometric.exists_ricciDeTurckPrincipalCoefficient_sub_pointwise_jet_bound
       (I := I) (M := M) g
   obtain ⟨CRj, hCRj0, hCRj⟩ :=
     ricciDeTurckPrincipalCoefficient_sub_jet_l2_sq_le
       (I := I) (M := M) g
   set ρA : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA with hρA
+    RicciLinearization.CovariantJetDecomposition.traceHessianSlotPerm⁻¹ * RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieSecondOrderDivSlotPermA with hρA
   set ρAT : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose with hρAT
+    RicciLinearization.CovariantJetDecomposition.traceHessianSlotPerm⁻¹ * RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieSecondOrderDivSlotPermATranspose with hρAT
   set ATH : ℕ → ℝ :=
     fun n => (∑ i ∈ Finset.range (n + 1), CTj i) * AG n with hATH
   set STH : ℝ := Real.sqrt (CTp 0) * SG with hSTH
@@ -704,11 +698,11 @@ theorem HasMoserTameBounds.deTurckMetricPrincipalDefectDifference
   intro T g₁ P hpert
   have hg := hG T g₁ P hpert
   have hTH : HasMoserTameBounds (I := I) (M := M) g T ATH STH
-      (traceHessianCoeff (I := I) (M := M) g g₁ -
-        traceHessianCoeff (I := I) (M := M) g g) := by
+      (RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g g₁ -
+        RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g g) := by
     refine HasMoserTameBounds.of_pointwise_and_jet_bounds (I := I) (M := M) (hCTp0 0) hCTj0 (fun x => ?_)
       (fun i => ?_) hg
-    · simpa only [iteratedCovGrad_zero, Nat.add_zero, Nat.zero_add,
+    · simpa only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero, Nat.zero_add,
         Finset.sum_range_one]
         using hCTp g₁ 0 x
     · simpa only [covariantJetNormSq] using hCTj g₁ i
@@ -717,18 +711,18 @@ theorem HasMoserTameBounds.deTurckMetricPrincipalDefectDifference
         ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g) := by
     refine HasMoserTameBounds.of_pointwise_and_jet_bounds (I := I) (M := M) (hCRp0 0) hCRj0 (fun x => ?_)
       (fun i => ?_) hg
-    · simpa only [iteratedCovGrad_zero, Nat.add_zero, Nat.zero_add,
+    · simpa only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero, Nat.zero_add,
         Finset.sum_range_one]
         using hCRp g₁ 0 x
     · simpa only [covariantJetNormSq] using hCRj g₁ i
   have hdev : deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g₁ -
       deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g =
-      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-          (traceHessianCoeff (I := I) (M := M) g g₁ -
-            traceHessianCoeff (I := I) (M := M) g g) ρA +
-        reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-          (traceHessianCoeff (I := I) (M := M) g g₁ -
-            traceHessianCoeff (I := I) (M := M) g g) ρAT) -
+      (Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+          (RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g g₁ -
+            RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g g) ρA +
+        Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+          (RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g g₁ -
+            RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g g) ρAT) -
       ((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g₁ -
           ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g) +
         (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g₁ -
@@ -776,13 +770,13 @@ theorem HasMoserTameBounds.cometricDoublePairTraceCoefficient
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (TensorSpectral.cometricDoublePairTraceCoefficient (I := I) (M := M) g g₁) := by
+          (RicciLinearization.PalatiniDecomposition.cometricDoublePairTraceCoefficient (I := I) (M := M) g g₁) := by
   obtain ⟨A2, S2, h2⟩ := HasMoserTameBounds.pureTrace (I := I) (M := M) g 2 hδ₀0 hδ₀
   obtain ⟨A4, S4, h4⟩ := HasMoserTameBounds.pureTrace (I := I) (M := M) g 4 hδ₀0 hδ₀
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 6 4 2
   refine ⟨fun n => C n * (S4 ^ 2 * A2 n + S2 ^ 2 * A4 n), S2 * S4, ?_⟩
   intro T g₁ P hpert
-  rw [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g g₁]
+  rw [RicciLinearization.PalatiniDecomposition.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g g₁]
   exact happ T A2 A4 S2 S4 _ _ (h2 T g₁ P hpert) (h4 T g₁ P hpert)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -799,9 +793,9 @@ theorem metricPerturbationPath_isControlledMetricPerturbation
     (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) {δ₀ δ : ℝ} (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ δ₀)
     (hδ_lt : δ < 1)
-    (hδg : gFibreOpBound (I := I) (M := M) g
+    (hδg : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
     (hTsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       (T.toSection x) ≤ ((Module.finrank ℝ E : ℝ) * δ₀) ^ 2)
@@ -814,7 +808,7 @@ theorem metricPerturbationPath_isControlledMetricPerturbation
   have hs2 : s ^ 2 ≤ 1 := by nlinarith
   have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-  have hP : gFibreOpBound (I := I) (M := M) g
+  have hP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
         (convexPerturbation (I := I) g T 0 s)) δ := by
     intro y v w
@@ -829,7 +823,7 @@ theorem metricPerturbationPath_isControlledMetricPerturbation
     fun y v w => metricPerturbationPath_inner_of_mem (I := I) g T 0 hδg hδZ hsmem y v w,
     fun x => ?_, fun n => ?_⟩
   · rw [convexPerturbation_zero, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-      Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
+      Pi.smul_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul]
     nlinarith [hTsup x, riemannianFiberNormSq_nonneg
       (I := I) (M := M) g 0 2 x (T.toSection x)]
   · rw [convexPerturbation_zero, covariantJetNormSq_smul]
@@ -837,6 +831,6 @@ theorem metricPerturbationPath_isControlledMetricPerturbation
 
 end LieDecomposition
 
-end IntrinsicSpectral
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation

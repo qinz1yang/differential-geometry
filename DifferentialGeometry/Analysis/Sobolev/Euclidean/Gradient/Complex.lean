@@ -428,7 +428,7 @@ theorem exists_complex_lp_columns_tendsto_of_tendsto_eLpNorm
   have hstrong' (j : Fin 2) : Tendsto (fun n => eLpNorm
       (fun z => D j n z - G j z) 2 μ) atTop (𝓝 0) := by
     have h := hstrong j
-    rw [restrict_ball_eq_restrict_closedBall_complex b] at h
+    rw [Integration.Measure.restrict_ball_eq_restrict_closedBall_complex b] at h
     exact h
   refine ⟨A, ?_, ?_⟩
   · intro j n

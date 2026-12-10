@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -41,7 +41,7 @@ theorem solidFill_norm_le (y : solidSet.{u}) :
   rw [norm_div, Complex.norm_ofNat]
   linarith
 
-namespace Drill
+namespace Decomposition
 
 variable {L W : CompactCarrier.{u}} {η : L.Carrier → W.Carrier}
   {φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model (PlaneLift.{u} × Circle) W.Carrier ∞}
@@ -88,7 +88,7 @@ theorem not_mem_closedTube_of_mem_interior (hη : Injective η)
   rw [← L.model.compl_boundary] at hz
   exact hz hzb
 
-end Drill
+end Decomposition
 
 def diffeomorphOfEqUniv {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -102,7 +102,7 @@ def diffeomorphOfEqUniv {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 theorem shellChart_closedBall_subset (t : Fin 2) :
@@ -176,9 +176,9 @@ theorem shellChart_closedBall_disjoint :
 end SphereCutCapped
 
 theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
-    {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+    {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h1 : DQ.count = 1)
-    (R : ∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
+    (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
     (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞)
     (hv : ∀ t, closedBall 0 2 ⊆ (v t).source)
     (hvI : ∀ t, (v t).target ⊆ (𝓡∂ 3).interior solidSet.{u}) :
@@ -197,7 +197,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
       (∀ t, (φ t).target ⊆ X.Q.interior) ∧
       Disjoint (φ 0 '' {p | ‖p.1.down‖ ≤ 1}) (φ 1 '' {p | ‖p.1.down‖ ≤ 1}) ∧
       L.kind = .withBoundary ∧ ConnectedSpace L.Carrier ∧
-      Nonempty (RawGraphPresentation L) ∧ IsSmoothEmbedding L.model X.Q.model ∞ η ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation L) ∧ IsSmoothEmbedding L.model X.Q.model ∞ η ∧
       (∀ x, Bijective (mfderiv L.model X.Q.model η x)) ∧
       range η = (⋃ t, φ t '' {p | ‖p.1.down‖ < 1})ᶜ ∧
       (∀ t, (Γ t).source = halfCollarSource) ∧
@@ -228,7 +228,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
   have : ConnectedSpace X.Q.Carrier := eU.surjective.connectedSpace eU.continuous
   have : PreconnectedSpace (DifferentialGeometry.Topology.componentCarrier X.Q DQ i0).Carrier :=
     hconn0.toPreconnectedSpace
-  obtain ⟨G⟩ := nonempty_rawGraphPresentation_of_carrierDiffeomorph (R i0) eU
+  obtain ⟨G⟩ := Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph (R i0) eU
   obtain ⟨φ₀, h3₀, hI₀, L₁, η₁, R₁, he₁, δ₁, hδ₁, O₁, -, hk₁, hc₁, hη₁, hr₁, hbij₁, hB₁, hO₁s,
     hO₁, hO₁t, -, hnew₁⟩ := exists_relativeRawAmbientExcision X.Q G
   have := hc₁
@@ -256,7 +256,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
   have hint₁ : ∀ z ∈ L₁.model.interior L₁.Carrier, z ∈ O₁.target := by
     intro z hz
     rw [hO₁t]
-    exact Drill.not_mem_closedTube_of_mem_interior hinj₁ hr₁ hB₁ hz
+    exact GraphManifold.Decomposition.not_mem_closedTube_of_mem_interior hinj₁ hr₁ hB₁ hz
   let ψ₁ := φ₁'.trans O₁.symm
   have hψ₁ : ∀ p ∈ φ₁'.source, ψ₁ p = η₁ (φ₁' p) := fun p hp =>
     PartialDiffeomorph.symm_apply_of_mem_target O₁ hO₁ (hint₁ _ (hI₁ (φ₁'.map_source hp)))
@@ -267,11 +267,11 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
   have hIψ₁ : ψ₁.target ⊆ X.Q.interior := by
     intro y hy
     obtain ⟨z, hz, rfl⟩ := htgt₁ y hy
-    exact Drill.mem_interior_of_mem_interior hinj₁ hB₁ hz
+    exact GraphManifold.Decomposition.mem_interior_of_mem_interior hinj₁ hB₁ hz
   have hoff₁ : ∀ y ∈ ψ₁.target, y ∉ φ₀ '' {p | ‖p.1.down‖ ≤ 1} := by
     intro y hy
     obtain ⟨z, hz, rfl⟩ := htgt₁ y hy
-    exact Drill.not_mem_closedTube_of_mem_interior hinj₁ hr₁ hB₁ hz
+    exact GraphManifold.Decomposition.not_mem_closedTube_of_mem_interior hinj₁ hr₁ hB₁ hz
   have himg₁ : ∀ {A : Set (PlaneLift.{u} × Circle)}, A ⊆ {p | ‖p.1.down‖ ≤ 3} →
       ψ₁ '' A = η₁ '' (φ₁' '' A) := by
     intro A hA
@@ -291,7 +291,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     · exact Or.inl h
     · right
       rw [hO₁s, mem_compl_iff, not_not] at h
-      have hb := Drill.mem_boundary_of_mem_closedTube hinj₁ hr₁ hB₁ h
+      have hb := GraphManifold.Decomposition.mem_boundary_of_mem_closedTube hinj₁ hr₁ hB₁ h
       rw [hO₂s]
       rintro ⟨p, hp, hpe⟩
       have hpi : φ₁' p ∈ L₁.model.interior L₁.Carrier := hI₁ (φ₁'.map_source (h3₁ (hle13 hp)))

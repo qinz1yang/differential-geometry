@@ -16,8 +16,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Topology ContDiff Manifold Interval InnerProductSpace
 open scoped Matrix.Norms.Elementwise
 
@@ -81,16 +81,16 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
     {a : ℂ} {p : M} (has : a ∈ s)
     (hchart : ∀ z ∈ s, U z ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p (U a) i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U a) i j : ℂ) * b i * b j) = 0)
     (N : E) (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ v, L v = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ v, L v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (v * b i).re))
     {m : ℕ} (hm : 1 ≤ m) (eRoot : OpenPartialHomeomorph ℂ ℂ)
     (he0 : (0 : ℂ) ∈ eRoot.target)

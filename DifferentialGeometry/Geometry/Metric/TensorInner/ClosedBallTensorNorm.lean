@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -24,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem closure_riemannianBallOf [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     [T2Space (TangentBundle I M)]
@@ -50,7 +50,7 @@ theorem closure_riemannianBallOf [I.Boundaryless] [NeZero (Module.finrank ℝ E)
     rintro _ ⟨v, hv, rfl⟩
     have hvR : Real.sqrt (g.inner p v v) < R := by
       simpa only [Metric.mem_ball, dist_zero_right, hnorm] using hv
-    have hd := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v
+    have hd := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v
       (show (0 : ℝ) ≤ 1 by norm_num)
     rw [intrinsicGeodesic_zero, ← expMapIntrinsic_def, sub_zero, mul_one] at hd
     exact hd.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hvR)
@@ -61,12 +61,12 @@ theorem closure_riemannianBallOf [I.Boundaryless] [NeZero (Module.finrank ℝ E)
       change riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal R
       exact hx.le
     exact closure_minimal hsub
-      (isClosed_le (continuous_riemannianEDist g p) continuous_const)
+      (isClosed_le (Comparison.Distance.continuous_riemannianEDist g p) continuous_const)
   · intro x hx
     have hfinite : riemannianEDist I p x ≠ ⊤ :=
       ne_top_of_le_ne_top ENNReal.ofReal_ne_top hx
     obtain ⟨v, hv, hlen⟩ :=
-      minExp_of_ne_top g hEnorm p x hfinite
+      Exponential.minExp_of_ne_top g hEnorm p x hfinite
     have hvclosed : v ∈ Metric.closedBall (0 : TangentSpace I p) R := by
       rw [Metric.mem_closedBall, dist_zero_right, hnorm, hlen]
       exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hx).trans_eq
@@ -101,8 +101,8 @@ theorem tensor02CovDerivNormWith_eq_on_closure
           (gcov.restrictOpen V) (gnorm.restrictOpen V) (⟨x, hx⟩ : V) := by rw [hrestrict]
       _ = _ := Convergence.tensor02CovDerivNormWith_restrictOpen0S V gcov gnorm B a ⟨x, hx⟩
   exact heq.closure
-    (Real.continuous_sqrt.comp (normSq0S_cont gnorm (tensor02CovDeriv A gcov a)))
-    (Real.continuous_sqrt.comp (normSq0S_cont gnorm (tensor02CovDeriv B gcov a)))
+    (Real.continuous_sqrt.comp (TensorInner.FiberMetric.normSq0S_cont gnorm (tensor02CovDeriv A gcov a)))
+    (Real.continuous_sqrt.comp (TensorInner.FiberMetric.normSq0S_cont gnorm (tensor02CovDeriv B gcov a)))
 
 theorem tensor02CovDerivNormWith_eq_on_riemannianClosedBall
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]
@@ -115,7 +115,7 @@ theorem tensor02CovDerivNormWith_eq_on_riemannianClosedBall
       (tensor02CovDerivNormWith a B gcov gnorm) (riemannianClosedBallOf g p R) := by
   rw [← closure_riemannianBallOf g hg p hR]
   exact tensor02CovDerivNormWith_eq_on_closure gcov gnorm A B
-    (isOpen_lt (continuous_riemannianEDist g p) continuous_const)
+    (isOpen_lt (Comparison.Distance.continuous_riemannianEDist g p) continuous_const)
     (fun x hx => hAB x (by
       change riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal R
       exact hx.le)) a

@@ -20,8 +20,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -32,8 +31,8 @@ noncomputable section
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem eventually_edge_centre_one_stratum {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -42,11 +41,11 @@ theorem eventually_edge_centre_one_stratum {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ),
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
@@ -74,11 +73,11 @@ theorem eventually_exists_edge_centre_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ),
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
@@ -90,7 +89,7 @@ theorem eventually_exists_edge_centre_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 
         ∀ j ∈ P.edge.centres, j ∉ scaledSplittingStratum.{0, 0} ρY hρY βY 0 →
         ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (Y i) (WithLp 2 (ℝ × Z))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (Y i) (WithLp 2 (ℝ × Z))
             ((mY i).rescale (ρY j)⁻¹ (inv_pos.mpr (hρY j))) _ j (WithLp.toLp 2 ((0 : ℝ), z))
               (βY 1))) →
         ∀ q : Y i, q ∈ ball j (100 * Δ * ρY j) → |P.edge.coord j q| ≤ 401 / 100 * Δ →
@@ -118,8 +117,8 @@ noncomputable section
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -155,7 +154,7 @@ theorem centre_exclusions
       (i ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1 →
         ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
             (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 ((0 : ℝ), z))
               (β 1)))) := by
   obtain ⟨-, hzero, hslim⟩ :=
@@ -175,8 +174,8 @@ noncomputable section
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -190,11 +189,11 @@ theorem eventually_edge_centre_mem_stratum_and_not_slim {Δ β₂ Λ₀ : ℝ} (
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
@@ -212,7 +211,7 @@ theorem eventually_edge_centre_mem_stratum_and_not_slim {Δ β₂ Λ₀ : ℝ} (
           j ∈ scaledSplittingStratum.{0, 0} ρY hρY βY 1 ∧
           ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
             Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-            Nonempty (@KleinerLottApprox (Y i) (WithLp 2 (ℝ × Z))
+            Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (Y i) (WithLp 2 (ℝ × Z))
               ((mY i).rescale (ρY j)⁻¹ (inv_pos.mpr (hρY j))) _ j (WithLp.toLp 2 ((0 : ℝ), z))
                 (βY 1))) ∧
           ∃ k ∈ P.edge.centres, k ∈ egpEdgeList P.toLocalChartFamily j ∧
@@ -244,8 +243,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -259,11 +258,11 @@ theorem eventually_exists_edge_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
@@ -320,8 +319,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -335,11 +334,11 @@ theorem eventually_replacementEdgeMarker {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
@@ -408,11 +407,11 @@ theorem eventually_replacementRegion_compact {Δ β₂ Λ₀ : ℝ} (hΔ : 100 �
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
@@ -465,8 +464,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -480,11 +479,11 @@ theorem eventually_four_piece_cover {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
@@ -549,8 +548,8 @@ end StageChainFourPieceCover
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -564,11 +563,11 @@ theorem eventually_edge_compact_domain_of_zero_excluded {Δ β₂ Λ₀ : ℝ} (
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
@@ -677,11 +676,11 @@ theorem eventually_four_piece_cover_of_zero_domain_union {Δ β₂ Λ₀ : ℝ} 
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),

@@ -12,7 +12,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -38,7 +38,7 @@ theorem eq_zero_of_relπ_eq_zero_of_isOpen {X : TopCat.{u}} {P Q : Set X} (hP : 
     have := isIso_relπ_empty R X n
     infer_instance
   have ha : relπ R X (P ∩ Q) n c = 0 := by
-    refine relMV_injective R hP hQ n h _ ?_ ?_
+    refine MayerVietoris.relMV_injective R hP hQ n h _ ?_ ?_
     · rw [← ModuleCat.comp_apply, relπ_comp_relativeHomologyMap_id R Set.inter_subset_left n, hcP]
     · rw [← ModuleCat.comp_apply, relπ_comp_relativeHomologyMap_id R Set.inter_subset_right n, hcQ]
   exact ((ModuleCat.mono_iff_injective (relπ R X (P ∩ Q) n)).1 hmono)
@@ -108,13 +108,13 @@ theorem pathConnectedSpace_of_homotopyEquiv_target {X Y : Type*} [TopologicalSpa
 theorem compactSpace_of_homotopyEquiv_sphere_of_one_le {n : ℕ} (hn : 1 ≤ n) {M : Type u}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     (e : M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) : CompactSpace M := by
-  have : PathConnectedSpace (unitSphere n) := Sphere.pathConnectedSpace_of_one_le hn
+  have : PathConnectedSpace (Spheres.unitSphere n) := Spheres.pathConnectedSpace_of_one_le hn
   have : PathConnectedSpace M := pathConnectedSpace_of_homotopyEquiv_target e
   have : ConnectedSpace M := inferInstance
   by_contra hM
   exact not_isZero_integerCoefficients ((isZero_singularHomology_of_not_compactSpace integerCoefficients hn hM).of_iso
-    (Sphere.singularHomologyTopIsoOfHomotopyEquivSphere integerCoefficients e (by omega)).symm)
+    (Spheres.singularHomologyTopIsoOfHomotopyEquivSphere integerCoefficients e (by omega)).symm)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

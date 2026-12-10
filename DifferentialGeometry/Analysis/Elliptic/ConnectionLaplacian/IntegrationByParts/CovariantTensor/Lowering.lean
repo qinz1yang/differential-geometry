@@ -6,14 +6,12 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (lowerAllUpperIndices lowerAllUpperIndices_apply)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (lowerAllUpperIndices lowerAllUpperIndices_apply)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
@@ -21,13 +19,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
-    DifferentialGeometry.TensorMetricLowering
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -102,12 +96,12 @@ lemma loweringIntertwiner (g : SmoothRiemannianMetric I M) (s : ℕ) :
 
 omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_covariantTensor
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (T v : SmoothCcTensor g 0 s) :
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (T v : Integration.L2.SmoothSections.SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s T).toFun
         (covGrad (I := I) (M := M) g 0 s v).toFun =
       - tensorL2Inner (I := I) (M := M) g 0 s
-          (rawTensorConnLapSmooth (I := I) g 0 s T).toFun v.toFun :=
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s T).toFun v.toFun :=
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap
     (I := I) (M := M) g s (loweringIntertwiner (I := I) (M := M) g s) T v
 

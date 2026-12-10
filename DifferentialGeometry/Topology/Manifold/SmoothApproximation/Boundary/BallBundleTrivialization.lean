@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTrivialization
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RegularSublevelFibreSmoothing
 
+open DifferentialGeometry.Topology.Manifold.RegularLevel
+
 public section
 
 set_option autoImplicit false

@@ -10,9 +10,9 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ContDiff Manifold _root_.Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 universe u uE uH
 
@@ -25,10 +25,10 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_density
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X P subseq)
+    (Phi : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
@@ -183,7 +183,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_density
   simpa only [F, f, μ, vol, volLim, red, redLim] using
     (tendsto_lintegral_filter_of_dominated_convergence' C hFMeas hBound hFin hLim)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
 
 end
 
@@ -192,9 +192,9 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
 
-open Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 universe u uE uH
 
@@ -212,14 +212,14 @@ private theorem chart_weighted_integral (g : SmoothRiemannianMetric I M) (alpha 
     (F : M → ENNReal) (w : E → ENNReal) {B : Set E}
     (hB : MeasurableSet B) (hBt : B ⊆ (extChartAt I alpha).target) :
     ∫⁻ y in (extChartAt I alpha).symm '' B,
-      w (extChartAt I alpha y) * F y ∂riemannianVolumeMeasure (I := I) (M := M) g =
+      w (extChartAt I alpha y) * F y ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g =
       ∫⁻ z in B, w z * (ENNReal.ofReal (chartDensity g alpha
         ((extChartAt I alpha).symm z)) * F ((extChartAt I alpha).symm z))
         ∂(modelHaar (E := E)) := by
-  have h := riemVol_param_lint g (PartialDiffeomorph.extChartAt I 1 alpha).symm
+  have h := Analysis.Integration.Measure.Parametric.riemVol_param_lint g (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 1 alpha).symm
     (fun y => w (extChartAt I alpha y) * F y) hB hBt
   refine h.trans (setLIntegral_congr_fun hB fun z hz => ?_)
-  change ENNReal.ofReal (paramDensity g (PartialDiffeomorph.extChartAt I 1 alpha).symm z) *
+  change ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity g (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 1 alpha).symm z) *
     (w (extChartAt I alpha ((extChartAt I alpha).symm z)) *
       F ((extChartAt I alpha).symm z)) = _
   rw [paramDensity_extChartAt_symm g alpha (hBt hz), (extChartAt I alpha).right_inv (hBt hz)]
@@ -231,14 +231,14 @@ section Source
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-variable {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+variable {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 private theorem eventually_source_weighted_integral
-    (Phi : PointedCGHMaps (I := I) X P subseq)
+    (Phi : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
@@ -261,7 +261,7 @@ private theorem eventually_source_weighted_integral
       let : SigmaCompactSpace (X.term (subseq (φ k))).M := (X.term (subseq (φ k))).sigmaCompact
       ∫⁻ y in (Phi.chartParametrization (φ k) alpha) '' B,
         w ((Phi.chartParametrization (φ k) alpha).symm y) * F k y
-          ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (φ k))).M)
+          ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (φ k))).M)
             ((X.term (subseq (φ k))).S.metric t) =
         ∫⁻ z in B, w z * (ENNReal.ofReal (chartDensity
           (gSeqExt Phi R bf hSrc (φ k) t) alpha ((extChartAt I alpha).symm z)) *
@@ -288,7 +288,7 @@ private theorem eventually_source_weighted_integral
       (extChartAt I alpha).symm ⁻¹' Phi.source (φ k)
     exact ⟨hBt hz, bf.grow_subset (φ k) (hGrow z hz)⟩
   obtain ⟨W, _, hGrowW, hOne⟩ := bf.chi_one (φ k)
-  have h := riemVol_param_lint ((X.term (subseq (φ k))).S.metric t)
+  have h := Analysis.Integration.Measure.Parametric.riemVol_param_lint ((X.term (subseq (φ k))).S.metric t)
     (Phi.chartParametrization (φ k) alpha)
     (fun y => w ((Phi.chartParametrization (φ k) alpha).symm y) * F k y)
     hBc.measurableSet hSource
@@ -311,10 +311,10 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_chartParametrization
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X P subseq)
+    (Phi : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
       let : IsManifold I ∞ P.M := P.smooth
@@ -383,11 +383,11 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_chartParametriza
         ∫⁻ y in (Phi.chartParametrization (co.φ k) alpha) '' B,
           w ((Phi.chartParametrization (co.φ k) alpha).symm y) *
             ENNReal.ofReal (density k y)
-            ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+            ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
               ((X.term (subseq (co.φ k))).S.metric t))
       atTop (nhds (∫⁻ y in (extChartAt I alpha).symm '' B,
         w (extChartAt I alpha y) * ENNReal.ofReal (densityLim y)
-          ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t))) := by
+          ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t))) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : IsManifold I ∞ P.M := P.smooth
@@ -410,6 +410,6 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_chartParametriza
   convert hResult using 1
   exact congrArg nhds hLimit
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
 
 end

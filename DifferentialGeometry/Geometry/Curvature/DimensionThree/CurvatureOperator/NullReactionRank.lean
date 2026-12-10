@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Matrix
 
 theorem ker_le_adjugate_ker_of_null_reaction

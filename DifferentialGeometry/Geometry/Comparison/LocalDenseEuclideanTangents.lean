@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_endpoint_representatives_of_intrinsic_eight_comparison
     {X ι : Type*} [MetricSpace X] [CompleteSpace X]
@@ -122,7 +122,7 @@ theorem PairedAngleComparison.exists_directions_of_intrinsic_eight_comparison
     exact (hpacket.cross q (mem_singleton q) j l hjl _ hs _ ht).trans_le
       (hbound (j, s) (l, t))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -133,7 +133,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped NNReal ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_local_rank_dense_paired_qualities_of_intrinsic_eight_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -276,7 +276,7 @@ theorem exists_local_rank_dense_paired_qualities_of_intrinsic_eight_comparison_a
         · exact Or.inr (congrArg Subtype.val hv)
       exact hp.cross q (mem_singleton q) i j hij u.val hu' v.val hv'
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -285,7 +285,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped NNReal ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_dense_euclidean_tangents_of_intrinsic_eight_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -385,13 +385,13 @@ theorem exists_dense_euclidean_tangents_of_intrinsic_eight_comparison_and_dimH
     (htangent q.val q.property).le v hvopp
     (fun i j hij => hvcross i j hij true true)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Set _root_.Metric Filter
 open scoped _root_.Topology
@@ -463,7 +463,7 @@ theorem exists_common_shortening_strut_neighborhood_of_euclidean_tangent
     (fun σ => σ.path) (fun σ => σ.length) (fun σ => σ.length_pos)
     (fun σ _ ht => σ.dist_base_path ⟨ht.1.le, ht.2⟩)
     (fun v hv ε hε => TangentCone.exists_representative_angle_lt e he v hv hε) hangle hS
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -474,7 +474,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped NNReal ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_dense_common_shortening_struts_of_intrinsic_eight_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X] [Nontrivial X]
@@ -537,6 +537,6 @@ theorem exists_dense_common_shortening_struts_of_intrinsic_eight_comparison_and_
   intro cap hcap
   exact exists_common_shortening_strut_neighborhood_of_euclidean_tangent hm hmn e he hcap
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end

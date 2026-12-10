@@ -24,6 +24,6 @@ inductive HyperbolicOrGraph (C : CompactCarrier.{u}) (D : C.Components)
     (i : Fin D.count)
   | hyperbolic (geometry : C.InteriorGeometry (D.piece i))
       (model_eq : isHyperbolicInteriorGeometry geometry)
-  | graph (presentation : RawGraphPresentation (componentCarrier C D i))
+  | graph (presentation : Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier C D i))
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

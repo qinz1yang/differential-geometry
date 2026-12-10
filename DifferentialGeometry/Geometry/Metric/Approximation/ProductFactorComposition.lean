@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X E Y W : Type*} [MetricSpace X] [MetricSpace E] [MetricSpace Y] [MetricSpace W]
 variable {p : X} {u : E} {q : Y} {o : W} {b s S : ℝ}
@@ -90,4 +90,4 @@ theorem product_factor_composition_estimates
     change dist (Q x) (WithLp.toLp 2 (z.fst, g.toFun y)) - dist (f.toFun x) t ≤ s at hpp
     linarith
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

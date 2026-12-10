@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem tail_records_bound
-    {Hs : ℕ → ObservedHistory.{u}} {ps : ℕ → CutoffParameters}
+    {Hs : ℕ → EventData.ObservedHistory.{u}} {ps : ℕ → CutoffParameters}
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_nonneg : ∀ m, 0 ≤ r m) (hr_anti : Antitone r)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
@@ -41,28 +41,28 @@ theorem tail_records_bound
     recs ha hpref hpres hrecent hkm
 
 theorem neckRadius_band (ps : ℕ → CutoffParameters) (r : ℕ → ℝ)
-    (hbefore : ∀ m t, t ≤ Surgery.PreparedSpatialChain.activation m →
+    (hbefore : ∀ m t, t ≤ History.PreparedSpatialChain.activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, Surgery.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, History.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (k m : ℕ) (hkm : k + 1 ≤ m) {t : ℝ}
-    (hleft : Surgery.PreparedSpatialChain.activation k < t) (hright : t ≤ Surgery.PreparedSpatialChain.activation (k + 1)) :
+    (hleft : History.PreparedSpatialChain.activation k < t) (hright : t ≤ History.PreparedSpatialChain.activation (k + 1)) :
     (ps m).neckRadius t = r (k + 1) := by
   induction m, hkm using Nat.le_induction with
   | base => exact hafter k t hleft
   | succ m hkm ih =>
-    exact (hbefore m t (hright.trans (Surgery.PreparedSpatialChain.activation_strictMono.monotone hkm))).trans ih
+    exact (hbefore m t (hright.trans (History.PreparedSpatialChain.activation_strictMono.monotone hkm))).trans ih
 
 theorem neckRadius_band_of_compat (q : CutoffParameters) (ps : ℕ → CutoffParameters)
     (r : ℕ → ℝ)
-    (hbefore : ∀ m t, t ≤ Surgery.PreparedSpatialChain.activation m →
+    (hbefore : ∀ m t, t ≤ History.PreparedSpatialChain.activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, Surgery.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, History.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.neckRadius t = (ps (n + 1)).neckRadius t)
-    (k : ℕ) {t : ℝ} (hleft : Surgery.PreparedSpatialChain.activation k < t) (hright : t ≤ Surgery.PreparedSpatialChain.activation (k + 1)) :
+    (k : ℕ) {t : ℝ} (hleft : History.PreparedSpatialChain.activation k < t) (hright : t ≤ History.PreparedSpatialChain.activation (k + 1)) :
     q.neckRadius t = r (k + 1) := by
   have hkt : (k : ℝ) < t := (nat_le_activation k).trans_lt hleft
   have hkceil : k ≤ Nat.ceil t := by exact_mod_cast hkt.le.trans (Nat.le_ceil t)
-  have ht0 : 0 ≤ t := (Surgery.PreparedSpatialChain.activation_pos k).le.trans hleft.le
+  have ht0 : 0 ≤ t := (History.PreparedSpatialChain.activation_pos k).le.trans hleft.le
   rw [hq (Nat.ceil t) t ⟨ht0, Nat.le_ceil t⟩]
   exact neckRadius_band ps r hbefore hafter k (Nat.ceil t + 1)
     (Nat.succ_le_succ hkceil) hleft hright
@@ -81,31 +81,31 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem recentCutoffSupply_of_tailBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem recentCutoffSupply_of_tailBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q) (r : ℕ → ℝ) (hr_pos : ∀ k, 0 < r k)
-    (hband : ∀ (k : ℕ) (t : ℝ), Surgery.PreparedSpatialChain.activation k < t → t ≤ Surgery.PreparedSpatialChain.activation (k + 1) →
+    (hband : ∀ (k : ℕ) (t : ℝ), History.PreparedSpatialChain.activation k < t → t ≤ History.PreparedSpatialChain.activation (k + 1) →
       q.neckRadius t = r (k + 1))
     (hrec : ∀ (k n : ℕ) (i : Fin (F.tower.history n).eventCount),
       Surgery.preparedSpatialHorizon k < (F.tower.history n).time i.succ →
       ∀ h, (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1)) :
     RecentCutoffSupply records := by
   intro η hη
-  refine ⟨Surgery.PreparedSpatialChain.activation (Nat.ceil η⁻¹ + 1), Surgery.PreparedSpatialChain.activation_pos _, ?_⟩
+  refine ⟨History.PreparedSpatialChain.activation (Nat.ceil η⁻¹ + 1), History.PreparedSpatialChain.activation_pos _, ?_⟩
   intro t ht n i hi h
   obtain ⟨k, hNk, hleft, hright⟩ := exists_activation_band (Nat.ceil η⁻¹) t ht
   have hafter : Surgery.preparedSpatialHorizon k < (F.tower.history n).time i.succ := by
-    have hhalf : Surgery.PreparedSpatialChain.activation k / 2 < t / 2 := by linarith
+    have hhalf : History.PreparedSpatialChain.activation k / 2 < t / 2 := by linarith
     exact ((fullHorizon_lt_half_activation k).trans hhalf).trans_le hi.1
   calc (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1) := hrec k n i hafter h
     _ ≤ η * r (k + 1) :=
         mul_le_mul_of_nonneg_right (cutoffFactor_le_of_ceil_le hη hNk) (hr_pos _).le
     _ = η * q.neckRadius t := by rw [hband k t hleft hright]
 
-theorem observationTail_of_fullTail {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem observationTail_of_fullTail {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q)
-    (Hs : ℕ → ObservedHistory.{u}) {ps : ℕ → CutoffParameters}
+    (Hs : ℕ → EventData.ObservedHistory.{u}) {ps : ℕ → CutoffParameters}
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_nonneg : ∀ m, 0 ≤ r m) (hr_anti : Antitone r)
     (hhor : ∀ m, (Hs m).horizon = Surgery.preparedSpatialHorizon m)
@@ -139,20 +139,20 @@ theorem observationTail_of_fullTail {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Nat.succ_le_succ hkn) j (by rw [hhor k, ← htime]; exact hafter)
   exact DifferentialGeometry.RicciFlow.Surgery.Topology.nominal_bound_of_samePresentation R _ _ hnom hfull
 
-theorem restrict_event_samePresentation (K : ObservedHistory.{u})
+theorem restrict_event_samePresentation (K : EventData.ObservedHistory.{u})
     (a : Icc (0 : ℝ) K.horizon) (i : Fin (K.restrict a).eventCount) :
     ((K.restrict a).event i).SamePresentation
       (K.event (Fin.castLE (Nat.le_of_lt_succ (K.activeStage a).isLt) i)) :=
-  MetricCutCapEvent.SamePresentation.refl _
+  EventData.MetricCutCapEvent.SamePresentation.refl _
 
-theorem exists_event_samePresentation_of_restrict {H K : ObservedHistory.{u}}
+theorem exists_event_samePresentation_of_restrict {H K : EventData.ObservedHistory.{u}}
     (a : Icc (0 : ℝ) K.horizon) (hsame : H.SamePresentation (K.restrict a))
     (i : Fin H.eventCount) :
     ∃ j : Fin K.eventCount, (H.event i).SamePresentation (K.event j) :=
   ⟨Fin.castLE (Nat.le_of_lt_succ (K.activeStage a).isLt) (Fin.cast hsame.count_eq i),
     (hsame.event_eq i).trans (restrict_event_samePresentation K a _)⟩
 
-theorem recentCutoffSupply_of_accuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem recentCutoffSupply_of_accuracy {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q) (hranti : AntitoneOn q.neckRadius (Ici 0))
     (haccuracy : ∀ u : ℝ, 0 ≤ u →
@@ -161,10 +161,10 @@ theorem recentCutoffSupply_of_accuracy {P : OrientedThreeStage.{u}} {g : P.Metri
   ⟨2 / ε, by positivity, fun _ ht n i hi h =>
     ((records n i).nominalRadius_lt_mul_of_accuracy_bound hranti haccuracy hε ht hi.1 h).le⟩
 
-theorem recentCutoffSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem recentCutoffSupply_of_chain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q)
-    (Hs : ℕ → ObservedHistory.{u}) (ps : ℕ → CutoffParameters)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ps : ℕ → CutoffParameters)
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_pos : ∀ k, 0 < r k) (hr_succ : ∀ m, r (m + 1) ≤ r m)
     (hhor : ∀ m, (Hs m).horizon = Surgery.preparedSpatialHorizon m)
@@ -175,9 +175,9 @@ theorem recentCutoffSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →
       ∀ h, (recs (k + 1) i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1))
-    (hbefore : ∀ m t, t ≤ Surgery.PreparedSpatialChain.activation m →
+    (hbefore : ∀ m t, t ≤ History.PreparedSpatialChain.activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, Surgery.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, History.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.neckRadius t = (ps (n + 1)).neckRadius t)
     (hbridge : ∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount),
       ∃ j : Fin (Hs (n + 1)).eventCount,

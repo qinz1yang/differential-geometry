@@ -11,8 +11,8 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -35,8 +35,8 @@ def covGradBundleEquiv (r s : ℕ) (x : M) :
     ((covGradModelEquiv (E := E) r s).trans
       (tensorRSSpaceContinuousLinearEquiv (I := I) r (s + 1) x).symm)
 
-end Tensor0SBundle
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 
 end

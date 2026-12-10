@@ -64,12 +64,12 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch
 
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Heat.Kernel
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -79,15 +79,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 theorem contMDiffOn_heatParametrix_joint
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source) (N : ℕ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -96,7 +96,7 @@ theorem contMDiffOn_heatParametrix_joint
   intro z hz
   have hV : IsOpen (B.dom ∩ B.inv ⁻¹' U) :=
     B.inv_contMDiffOn.continuousOn.isOpen_inter_preimage B.hom.open_target hU
-  have he := (contMDiffOn_branchEnergy B).contMDiffAt (B.hom.open_target.mem_nhds hz.2.1)
+  have he := (Comparison.Volume.contMDiffOn_branchEnergy B).contMDiffAt (B.hom.open_target.mem_nhds hz.2.1)
   have ha (k : ℕ) := (B.contMDiffOn_heatParametrixCoefficientInCoordinates hU hstar hsub k).contMDiffAt
     (hV.mem_nhds hz.2)
   have harg : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -117,7 +117,7 @@ theorem contMDiffOn_heatParametrix_joint
     (contMDiffAt_fst.pow k).mul ((ha k).comp z contMDiffAt_snd))
 
 theorem contMDiffOn_cutoffHeatParametrix_joint
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hs : ∀ q ∈ tsupport χ, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
       U ⊆ B.hom.source ∧ q ∈ B.dom ∩ B.inv ⁻¹' U) (N : ℕ) :
@@ -141,17 +141,17 @@ theorem contMDiffOn_cutoffHeatParametrix_joint
     exact contMDiffAt_const.congr_of_eventuallyEq hz0
 
 theorem cutoffHeatParametrix_isHeatForcedOnStationary
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hs : ∀ q ∈ tsupport χ, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
       U ⊆ B.hom.source ∧ q ∈ B.dom ∩ B.inv ⁻¹' U)
-    (N : ℕ) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (hD : D.carrier ⊆ Ioi 0) :
+    (N : ℕ) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (hD : D.carrier ⊆ Ioi 0) :
     DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary D g
       (B.cutoffHeatParametrixResidual χ N) (B.cutoffHeatParametrix χ N) where
   jointSmooth := (B.contMDiffOn_cutoffHeatParametrix_joint hχ hs N).mono
-    (prod_mono (D.regular_subset.trans hD) Subset.rfl)
+    (_root_.Set.prod_mono (D.regular_subset.trans hD) Subset.rfl)
   jointCont := (B.contMDiffOn_cutoffHeatParametrix_joint hχ hs N).continuousOn.mono
-    (prod_mono hD Subset.rfl)
+    (_root_.Set.prod_mono hD Subset.rfl)
   sliceSmooth t _ := B.contMDiff_cutoffHeatParametrix hχ hs N t
   equation t ht q := by
     have htpos := hD (D.regular_subset ht)
@@ -164,7 +164,7 @@ theorem cutoffHeatParametrix_isHeatForcedOnStationary
     exact sub_eq_iff_eq_add'.mp hres
 
 theorem contMDiffOn_cutoffHeatParametrixResidual_joint
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hs : ∀ q ∈ tsupport χ, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
       U ⊆ B.hom.source ∧ q ∈ B.dom ∩ B.inv ⁻¹' U) (N : ℕ) :
@@ -184,7 +184,7 @@ theorem contMDiffOn_cutoffHeatParametrixResidual_joint
   intro z hz
   exact (B.cutoffHeatParametrix_residual (hχ.of_le ENat.LEInfty.out) hs N hz.1 z.2).symm
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+end DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch
 end
 
 end BranchEvolution
@@ -196,10 +196,10 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Heat.Kernel
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
 
@@ -239,15 +239,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) {P K : Set M} {χ : M → ℝ} (N : ℕ) (T A : ℝ)
     (hA : 0 ≤ A)
     (hsource : ∀ p ∈ P, ∀ q ∈ tsupport χ, ∃ S : Set E, IsOpen S ∧ StarConvex ℝ 0 S ∧
@@ -255,16 +255,16 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
     (hχ : ∀ q ∈ tsupport χ, |χ q| ≤ A)
     (hlχ : ∀ q ∈ tsupport χ, |laplacian (leviCivitaConnection g) g χ q| ≤ A)
     (hcoeff : ∀ k ∈ Finset.range (N + 1), ∀ p ∈ P, ∀ q ∈ tsupport χ,
-      |heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
+      |Analysis.Heat.Parametrix.heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
         (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k q| ≤ A ∧
       |laplacian (leviCivitaConnection g) g
-        (heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
+        (Analysis.Heat.Parametrix.heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
           (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k) q| ≤ A ∧
       |g.inner q (gradientFun g χ q)
-        (gradientFun g (heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
+        (gradientFun g (Analysis.Heat.Parametrix.heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
           (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k) q)| ≤ A ∧
-      |g.inner q (gradientFun g χ q) (gradientFun g (branchEnergy g (B.fixed p)) q)| ≤ A)
-    {b : ℝ} (hb : 0 < b) (hgap : ∀ p ∈ P, ∀ q ∈ K, b ≤ branchEnergy g (B.fixed p) q)
+      |g.inner q (gradientFun g χ q) (gradientFun g (Inverse.branchEnergy g (B.fixed p)) q)| ≤ A)
+    {b : ℝ} (hb : 0 < b) (hgap : ∀ p ∈ P, ∀ q ∈ K, b ≤ Inverse.branchEnergy g (B.fixed p) q)
     (hvanish : ∀ q ∉ K, laplacian (leviCivitaConnection g) g χ q = 0 ∧ gradientFun g χ q = 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p ∈ P, ∀ t ∈ Ioc 0 T, ∀ q : M,
       |(B.fixed p).cutoffHeatParametrixResidual χ N t q| ≤
@@ -285,14 +285,14 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
   intro p hp t ht q
   have htr : 0 ≤ t ^ r := Real.rpow_nonneg ht.1.le r
   by_cases hq : q ∈ tsupport χ
-  · let a := heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
+  · let a := Analysis.Heat.Parametrix.heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
       (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0)
-    let G := (4 * Real.pi * t) ^ (-d / 2) * Real.exp (-branchEnergy g (B.fixed p) q / (2 * t))
+    let G := (4 * Real.pi * t) ^ (-d / 2) * Real.exp (-Inverse.branchEnergy g (B.fixed p) q / (2 * t))
     have hG : 0 ≤ G := mul_nonneg
       (Real.rpow_nonneg (mul_nonneg (by positivity) ht.1.le) _) (Real.exp_pos _).le
     have hN : N ∈ Finset.range (N + 1) := Finset.mem_range.mpr (Nat.lt_succ_self N)
     have hbound := hcoeff N hN p hp q hq
-    have he : 0 ≤ branchEnergy g (B.fixed p) q := by
+    have he : 0 ≤ Inverse.branchEnergy g (B.fixed p) q := by
       change 0 ≤ (1 / 2 : ℝ) * g.inner p
         ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm ((B.fixed p).inv q))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm ((B.fixed p).inv q))
@@ -320,11 +320,11 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
         have hg : |∑ k ∈ Finset.range (N + 1), t ^ k *
             g.inner q (gradientFun g χ q) (gradientFun g (a k) q)| ≤ A' :=
           abs_sum_pow_mul_le ht hA N _ (fun k hk => (hcoeff k hk p hp q hq).2.2.1)
-        exact hcomm t ht (branchEnergy g (B.fixed p) q)
+        exact hcomm t ht (Inverse.branchEnergy g (B.fixed p) q)
           (∑ k ∈ Finset.range (N + 1), t ^ k * a k q)
           (∑ k ∈ Finset.range (N + 1), t ^ k *
             g.inner q (gradientFun g χ q) (gradientFun g (a k) q))
-          (g.inner q (gradientFun g χ q) (gradientFun g (branchEnergy g (B.fixed p)) q))
+          (g.inner q (gradientFun g χ q) (gradientFun g (Inverse.branchEnergy g (B.fixed p)) q))
           (laplacian (leviCivitaConnection g) g χ q) (hgap p hp q hqK) ha hg
           (hbound.2.2.2.trans hAA') ((hlχ q hq).trans hAA')
       · obtain ⟨hl, hg⟩ := hvanish q hqK
@@ -334,7 +334,7 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
         -(χ q * G * t ^ N * laplacian (leviCivitaConnection g) g (a N) q) -
         ((B.fixed p).heatParametrix N t q * laplacian (leviCivitaConnection g) g χ q +
           2 * g.inner q (gradientFun g χ q) (gradientFun g ((B.fixed p).heatParametrix N t) q)) := by
-      dsimp only [ExponentialInverseBranch.cutoffHeatParametrixResidual, G, d, a]
+      dsimp only [Inverse.Branch.ExponentialInverseBranch.cutoffHeatParametrixResidual, G, d, a]
       ring
     rw [heq]
     calc
@@ -349,7 +349,7 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
     exact mul_nonneg (add_nonneg hCmain hCcomm) htr
 
 theorem exists_cutoffHeatParametrix_residual_le_rpow
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) (N : ℕ) (T : ℝ) :
     ∃ U : Set M, IsOpen U ∧ c ∈ U ∧ IsCompact (closure U) ∧
       (∀ p ∈ closure U, (0 : E) ∈ (B.fixed p).hom.source) ∧
@@ -392,15 +392,15 @@ theorem exists_cutoffHeatParametrix_residual_le_rpow
       (by simpa only [Real.norm_eq_abs] using hD q hq)).trans
         ((le_max_left D _).trans (le_max_right 1 _))
   have hcoeff : ∀ k ∈ Finset.range (N + 1), ∀ p ∈ closure U, ∀ q ∈ tsupport χ,
-      |heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
+      |Analysis.Heat.Parametrix.heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
         (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k q| ≤ A ∧
       |laplacian (leviCivitaConnection g) g
-        (heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
+        (Analysis.Heat.Parametrix.heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
           (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k) q| ≤ A ∧
       |g.inner q (gradientFun g χ q)
-        (gradientFun g (heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
+        (gradientFun g (Analysis.Heat.Parametrix.heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
           (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k) q)| ≤ A ∧
-      |g.inner q (gradientFun g χ q) (gradientFun g (branchEnergy g (B.fixed p)) q)| ≤ A := by
+      |g.inner q (gradientFun g χ q) (gradientFun g (Inverse.branchEnergy g (B.fixed p)) q)| ≤ A := by
     intro k hk p hp q hq
     obtain ⟨ha, hl, hg, he⟩ := hbound k (p, q) ⟨hp, hq⟩
     exact ⟨ha.trans (hCA k hk), hl.trans (hCA k hk), hg.trans (hCA k hk), he.trans (hCA k hk)⟩
@@ -412,7 +412,7 @@ theorem exists_cutoffHeatParametrix_residual_le_rpow
   exact hres p hp t ht q
 
 theorem exists_cutoffHeatParametrix_residual_le_mul_of_finrank_eq_two
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) (hn : Module.finrank ℝ E = 2) (T : ℝ) :
     ∃ U : Set M, IsOpen U ∧ c ∈ U ∧ IsCompact (closure U) ∧
       (∀ p ∈ closure U, (0 : E) ∈ (B.fixed p).hom.source) ∧
@@ -427,17 +427,17 @@ theorem exists_cutoffHeatParametrix_residual_le_mul_of_finrank_eq_two
   have h := B.exists_cutoffHeatParametrix_residual_le_rpow 2 T
   simpa only [hn, Nat.cast_ofNat, show (2 : ℝ) - 2 / 2 = 1 by norm_num, Real.rpow_one] using h
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 end
 
 end BranchResidualBound
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open scoped Manifold Topology ContDiff ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
-open DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch
+open DifferentialGeometry.Analysis.Heat.Kernel
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
@@ -448,8 +448,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [CompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -459,15 +459,15 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem tendsto_integral_heatKernel_mul_cutoffHeatParametrix
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hs : ∀ q ∈ tsupport χ, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
       U ⊆ B.hom.source ∧ q ∈ B.dom ∩ B.inv ⁻¹' U)
     (hχp : χ p = 1) (N : ℕ) {t : ℝ} (ht : 0 < t) (x : M) :
     Tendsto (fun s : ℝ => ∫ y, heatKernel g (t - s) x y *
-      B.cutoffHeatParametrix χ N s y ∂riemannianVolumeMeasure (I := I) (M := M) g)
+      B.cutoffHeatParametrix χ N s y ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
       (𝓝[>] 0) (𝓝 (heatKernel g t x p)) := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
   let K : ℝ → M → ℝ := B.cutoffHeatParametrix χ N
   let f : ℝ → M → ℝ := fun s y => heatKernel g (t - s) x y
   let f₀ : M → ℝ := heatKernel g t x
@@ -475,13 +475,13 @@ theorem tendsto_integral_heatKernel_mul_cutoffHeatParametrix
   have hcK (s : ℝ) : HasCompactSupport (K s) :=
     B.hasCompactSupport_cutoffHeatParametrix (HasCompactSupport.of_compactSpace χ) N s
   have hif (s : ℝ) {r : ℝ} (hr : 0 < r) : Integrable (fun y => K s y * heatKernel g r x y) μ := by
-    apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    apply DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       g _ ((hcK s).mul_right)
     exact (hKs s).mul ((continuousOn_heatKernel g).comp_continuous
       (continuous_const.prodMk (continuous_const.prodMk continuous_id)) (fun _ => ⟨hr, mem_univ _⟩))
   have hK : ∀ᶠ s in 𝓝[>] (0 : ℝ), Integrable (K s) μ :=
     Filter.Eventually.of_forall (fun s =>
-      DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         g (hKs s) (hcK s))
   have hifs : ∀ᶠ s in 𝓝[>] (0 : ℝ), Integrable (fun y => K s y * f s y) μ := by
     filter_upwards [mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds ht)] with s hst
@@ -504,22 +504,22 @@ theorem tendsto_integral_heatKernel_mul_cutoffHeatParametrix
 
 omit [T2Space (TangentBundle I M)] in
 private theorem cutoffHeatParametrix_sub_heatKernel_le_of_initial_pairing
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hs : ∀ q ∈ tsupport χ, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
       U ⊆ B.hom.source ∧ q ∈ B.dom ∩ B.inv ⁻¹' U)
     (N : ℕ) {t C : ℝ} (ht : 0 < t) (x : M)
     (hbound : ∀ s ∈ Ioc 0 t, ∀ y, |B.cutoffHeatParametrixResidual χ N s y| ≤ C)
     (hinit : Tendsto (fun s => ∫ y, heatKernel g (t - s) x y *
-      B.cutoffHeatParametrix χ N s y ∂riemannianVolumeMeasure (I := I) (M := M) g)
+      B.cutoffHeatParametrix χ N s y ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
       (𝓝[>] 0) (𝓝 (heatKernel g t x p))) :
     |B.cutoffHeatParametrix χ N t x - heatKernel g t x p| ≤ t * C := by
   have hcont := (B.contMDiffOn_cutoffHeatParametrixResidual_joint hχ hs N).continuousOn
-  let D : RealTimeInterval := RealTimeInterval.openInterval 0 (t + 1) t ⟨ht, by linarith⟩
+  let D : Analysis.TimeInterval.RealTimeInterval := Analysis.TimeInterval.RealTimeInterval.openInterval 0 (t + 1) t ⟨ht, by linarith⟩
   have hD : D.carrier ⊆ Ioi 0 := fun _ hs => hs.1
   have hu := B.cutoffHeatParametrix_isHeatForcedOnStationary hχ hs N D hD
   have hint : IntervalIntegrable (fun s => ∫ y, heatKernel g (t - s) x y *
-      B.cutoffHeatParametrixResidual χ N s y ∂riemannianVolumeMeasure (I := I) (M := M) g)
+      B.cutoffHeatParametrixResidual χ N s y ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
       volume 0 t := by
     apply intervalIntegrable_integral_heatKernel_mul_of_bounded
       (F := B.cutoffHeatParametrixResidual χ N) (C := C) g ht.le x
@@ -528,7 +528,7 @@ private theorem cutoffHeatParametrix_sub_heatKernel_le_of_initial_pairing
     simpa only [Real.norm_eq_abs] using hbound s ⟨hs.1, hs.2.le⟩ y
   have hreg : Ioo 0 t ⊆ D.regular := fun _ hs => ⟨hs.1, by linarith [hs.2]⟩
   have htD : t ∈ D.carrier := ⟨ht, by linarith⟩
-  have hf : ∀ s ∈ Ioo 0 t, ∀ᵐ y ∂riemannianVolumeMeasure (I := I) (M := M) g,
+  have hf : ∀ s ∈ Ioo 0 t, ∀ᵐ y ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g,
       ‖B.cutoffHeatParametrixResidual χ N s y‖ ≤ C := by
     intro s hs
     exact ae_of_all _ fun y => by simpa only [Real.norm_eq_abs] using hbound s ⟨hs.1, hs.2.le⟩ y
@@ -537,17 +537,17 @@ private theorem cutoffHeatParametrix_sub_heatKernel_le_of_initial_pairing
   simpa only [sub_zero, Real.norm_eq_abs] using h
 
 private theorem cutoffHeatParametrix_two_centre
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) (h0 : (0 : E) ∈ B.hom.source)
     (hn : Module.finrank ℝ E = 2) {χ : M → ℝ} (hχ : χ p = 1) {t : ℝ} (ht : 0 < t) :
     B.cutoffHeatParametrix χ 2 t p =
       1 / (4 * Real.pi * t) + metricScalarAt g p / (24 * Real.pi) +
-        t / (4 * Real.pi) * heatParametrixCoefficientInCoordinates g B.hom B.inv
+        t / (4 * Real.pi) * Analysis.Heat.Parametrix.heatParametrixCoefficientInCoordinates g B.hom B.inv
           (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) 2 p := by
   have ha₀ := (B.heatParametrixCoefficientInCoordinates_eventuallyEq h0 0).eq_of_nhds
   have ha₁ := (B.heatParametrixCoefficientInCoordinates_eventuallyEq h0 1).eq_of_nhds
-  rw [heatParametrixCoefficient_zero_centre] at ha₀
-  rw [heatParametrixCoefficient_one_centre] at ha₁
+  rw [Analysis.Heat.Parametrix.heatParametrixCoefficient_zero_centre] at ha₀
+  rw [Analysis.Heat.Parametrix.heatParametrixCoefficient_one_centre] at ha₁
   simp only [cutoffHeatParametrix, heatParametrix, hχ, branchEnergy_center B h0,
     neg_zero, zero_div, Real.exp_zero, mul_one, one_mul, Finset.sum_range_succ,
     Finset.sum_range_zero, zero_add, pow_zero, pow_one, ha₀, ha₁, hn]
@@ -557,7 +557,7 @@ private theorem cutoffHeatParametrix_two_centre
   ring
 
 theorem cutoffHeatParametrix_sub_heatKernel_le_of_residual_bound
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hs : ∀ q ∈ tsupport χ, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
       U ⊆ B.hom.source ∧ q ∈ B.dom ∩ B.inv ⁻¹' U)
@@ -567,11 +567,11 @@ theorem cutoffHeatParametrix_sub_heatKernel_le_of_residual_bound
   exact cutoffHeatParametrix_sub_heatKernel_le_of_initial_pairing B hχ hs N ht x hbound
     (B.tendsto_integral_heatKernel_mul_cutoffHeatParametrix hχ hs hχp N ht x)
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
+end DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch
 
-namespace DifferentialGeometry.Analysis.HeatEquation
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
@@ -582,8 +582,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [CompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -594,7 +594,7 @@ private theorem exists_heatKernel_diagonal_sub_leading_local_bound_of_isMetricNo
     (hn : Module.finrank ℝ E = 2) (T : ℝ) (c : M) :
     ∃ U : Set M, IsOpen U ∧ c ∈ U ∧ ∃ C : ℝ, 0 ≤ C ∧
       ∀ t ∈ Ioc 0 T, ∀ p ∈ U,
-        |heatKernel g t p p - 1 / (4 * Real.pi * t) -
+        |Heat.Kernel.heatKernel g t p p - 1 / (4 * Real.pi * t) -
           metricScalarAt g p / (24 * Real.pi)| ≤ t * C := by
   let B := standardDiagonalInverseBranch g hEnorm c
   obtain ⟨U, hU, hcU, _, hzero, χ, hχ, _, hχone, _, hsource, C, hC, hres⟩ :=
@@ -632,20 +632,20 @@ private theorem exists_heatKernel_diagonal_sub_leading_local_bound_of_isMetricNo
         mul_le_mul_of_nonneg_left haBound (div_nonneg ht.1.le (by positivity))
       _ = t * (A / (4 * Real.pi)) := by ring
   calc
-    |heatKernel g t p p - 1 / (4 * Real.pi * t) - metricScalarAt g p / (24 * Real.pi)| =
-        |(heatKernel g t p p - (B.fixed p).cutoffHeatParametrix χ 2 t p) +
+    |Heat.Kernel.heatKernel g t p p - 1 / (4 * Real.pi * t) - metricScalarAt g p / (24 * Real.pi)| =
+        |(Heat.Kernel.heatKernel g t p p - (B.fixed p).cutoffHeatParametrix χ 2 t p) +
           t / (4 * Real.pi) * a p| := by rw [hcentre]; congr 1; dsimp [a]; ring
-    _ ≤ |heatKernel g t p p - (B.fixed p).cutoffHeatParametrix χ 2 t p| +
+    _ ≤ |Heat.Kernel.heatKernel g t p p - (B.fixed p).cutoffHeatParametrix χ 2 t p| +
         |t / (4 * Real.pi) * a p| := abs_add_le _ _
     _ ≤ t * (C * |T|) + t * (A / (4 * Real.pi)) :=
       add_le_add (by rwa [abs_sub_comm]) htail
     _ = t * (C * |T| + A / (4 * Real.pi)) := by ring
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -653,14 +653,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem exists_heatKernel_diagonal_sub_leading_local_bound
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank ℝ E = 2) (T : ℝ) (c : M) :
     ∃ U : Set M, IsOpen U ∧ c ∈ U ∧ ∃ C : ℝ, 0 ≤ C ∧
       ∀ t ∈ Ioc 0 T, ∀ p ∈ U,
-        |heatKernel g t p p - 1 / (4 * Real.pi * t) -
+        |Heat.Kernel.heatKernel g t p p - 1 / (4 * Real.pi * t) -
           Geometry.Curvature.metricScalarAt g p / (24 * Real.pi)| ≤ t * C := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
@@ -670,4 +670,4 @@ theorem exists_heatKernel_diagonal_sub_leading_local_bound
   have hEnorm : IsMetricNorm g := isMetricNorm_of_riemannianBundle g
   exact exists_heatKernel_diagonal_sub_leading_local_bound_of_isMetricNorm g hEnorm hn T c
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix

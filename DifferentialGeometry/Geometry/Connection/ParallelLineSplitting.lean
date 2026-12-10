@@ -734,7 +734,7 @@ private theorem correctedFlowMap_isLocalDiffeomorphAt_one
   have hinv : (mfderiv ((perpModel g x (s x)).prod 𝓘(ℝ, ℝ)) I F (0, 0)).IsInvertible := by
     rw [hmf]
     exact ContinuousLinearMap.isInvertible_equiv
-  have hlocal := DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
+  have hlocal := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
     (n := (1 : WithTop ℕ∞)) le_rfl (by exact_mod_cast WithTop.one_ne_top)
     (hFSmooth.of_le (by exact_mod_cast le_top)) hinv
   change IsLocalDiffeomorphAt ((perpModel g x (s x)).prod 𝓘(ℝ, ℝ)) I 1
@@ -802,7 +802,7 @@ private theorem correctedFlowMap_isLocalDiffeomorphAt_infty
       rfl
     exact hderiv ▸ hmfInv
   obtain ⟨psi, hzeroPsi, -, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       hVopen hzeroV hFOnV hcoordInv
   exact ⟨psi, hzeroPsi, hEqPsi⟩
 
@@ -1045,7 +1045,7 @@ private theorem globalFlow_pairing_hasDerivAt
       (fun r : ℝ => g.inner (globalFlowDiffeomorph X hX hXcompact r y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y w))
-      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g
         (⟨fun z => X z, hX⟩ : Cₛ^∞⟮I; E, TangentSpace I⟯)
         (globalFlowDiffeomorph X hX hXcompact t y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact t : M → M) y v)
@@ -1081,13 +1081,13 @@ private theorem globalFlow_pairing_hasDerivAt
       exact ((contMDiff_fst.add contMDiff_const).sub contMDiff_const).prodMk contMDiff_snd
     exact (hflow.comp hinput).contMDiffOn
   have hshift :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt
+    DifferentialGeometry.Geometry.Metric.LieDerivative.flow_metric_pairing_hasDerivWithinAt
     (I := I) g (fun _ => Y) 2 fam hfamOde hfamJoint 1 (by norm_num) y v w
   have hshiftAt : HasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) y)
         (mfderiv I I (fam u : M → M) y v)
         (mfderiv I I (fam u : M → M) y w))
-      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g Y
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g Y
         ((fam 1 : M → M) y)
         (mfderiv I I (fam 1 : M → M) y v)
         (mfderiv I I (fam 1 : M → M) y w)) 1 :=
@@ -1099,7 +1099,7 @@ private theorem globalFlow_pairing_hasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) y)
         (mfderiv I I (fam u : M → M) y v)
         (mfderiv I I (fam u : M → M) y w))
-      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g Y
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g Y
         ((fam 1 : M → M) y)
         (mfderiv I I (fam 1 : M → M) y v)
         (mfderiv I I (fam 1 : M → M) y w)) (t - t + 1) := by
@@ -1153,7 +1153,7 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
       (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
       (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y w)
   have hhas : ∀ r : ℝ, HasDerivAt P
-      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g
         (⟨fun z => X z, hX⟩ : Cₛ^∞⟮I; E, TangentSpace I⟯)
         (globalFlowDiffeomorph X hX hXcompact r y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
@@ -1168,7 +1168,7 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
     have hrIcc : r ∈ Set.Icc a b := ⟨hr.1, le_of_lt hr.2⟩
     rw [(hhas r).hasDerivWithinAt.derivWithin
       ((uniqueDiffOn_Icc hablt) r hrIcc)]
-    rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+    rw [DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
     change
       g.inner _ ((leviCivitaConnection (I := I) g) X _ _) _ +
         g.inner _ _ ((leviCivitaConnection (I := I) g) X _ _) = 0

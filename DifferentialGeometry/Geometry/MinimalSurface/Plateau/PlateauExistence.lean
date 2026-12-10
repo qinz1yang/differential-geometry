@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Measure
 open Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -22,11 +22,11 @@ private theorem conformal_disk_producer_standard_model
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (γ : RegularLoop 𝓘(ℝ, E) M)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ.toContinuousLoop))
-    (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → M))
-    (himm : ∀ t : ℝ, loopVelocity (I := 𝓘(ℝ, E)) γ.toContinuousLoop t ≠ 0)
-    (hctr : Surgery.Topology.IsContractibleLoop γ.toContinuousLoop) :
+    (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) M)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ.toContinuousLoop))
+    (hemb : Topology.IsEmbedding (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M))
+    (himm : ∀ t : ℝ, DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := 𝓘(ℝ, E)) γ.toContinuousLoop t ≠ 0)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop γ.toContinuousLoop) :
     ∃ u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M), ∃ σ : SmoothWeaklyMonotoneCircleMap,
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧
       u.IsConformal g ∧ u.IsHarmonic g ∧
@@ -59,32 +59,32 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [compactQ : CompactSpace Q]
 
 theorem exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop (g : SmoothRiemannianMetric I Q)
-    (γ : RegularLoop I Q)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
-    (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))
-    (himm : ∀ t : ℝ, loopVelocity (I := I) γ.toContinuousLoop t ≠ 0)
-    (hctr : Surgery.Topology.IsContractibleLoop γ.toContinuousLoop) :
+    (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ.toContinuousLoop))
+    (hemb : Topology.IsEmbedding (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q))
+    (himm : ∀ t : ℝ, DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) γ.toContinuousLoop t ≠ 0)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop γ.toContinuousLoop) :
     ∃ u : SmoothDisk (I := I) (Q := Q), ∃ σ : SmoothWeaklyMonotoneCircleMap,
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧
       u.IsConformal g ∧ u.IsHarmonic g ∧
       ∀ v : SmoothDisk (I := I) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map := by
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
   let : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
-  let g' := Diffeomorph.pullbackMetricCross g Φ.symm
+  let g' := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm
   let γ' := γ.postcomposeDiffeomorph Φ
-  have hγ' : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ'.toContinuousLoop) :=
+  have hγ' : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ'.toContinuousLoop) :=
     Φ.contMDiff.comp hγ
-  have hemb' : Topology.IsEmbedding (γ' : Surgery.Topology.Circle → c.Q) :=
+  have hemb' : Topology.IsEmbedding (γ' : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → c.Q) :=
     Φ.toHomeomorph.isEmbedding.comp hemb
-  have himm' (t : ℝ) : loopVelocity (I := 𝓘(ℝ, E)) γ'.toContinuousLoop t ≠ 0 := by
+  have himm' (t : ℝ) : DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := 𝓘(ℝ, E)) γ'.toContinuousLoop t ≠ 0 := by
     rw [loopVelocity_postcomposeDiffeomorph Φ γ hγ]
     exact fun h => himm t ((DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_diffeomorph_eq_zero_iff
       Φ _).mp h)
-  have hctr' : Surgery.Topology.IsContractibleLoop γ'.toContinuousLoop :=
+  have hctr' : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop γ'.toContinuousLoop :=
     hctr.postcompose ⟨Φ, Φ.continuous⟩
   obtain ⟨u, σ, htrace, hconf, hharm, hmin⟩ :=
     conformal_disk_producer_standard_model g' γ' hγ' hemb' himm' hctr'
@@ -106,4 +106,4 @@ theorem exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop (g : Smo
         rw [DifferentialGeometry.Geometry.diskArea_pullbackMetricCross]
         congr 1
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

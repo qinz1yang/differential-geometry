@@ -4,16 +4,17 @@ public import DifferentialGeometry.Analysis.Calculus.UniformRelativeContinuity
 public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+
 public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -21,7 +22,7 @@ namespace DifferentialGeometry.Geometry
 universe u
 
 theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 < σ₀) :
-    ∀ ε > 0, ∃ θ > 0, ∀ {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+    ∀ ε > 0, ∃ θ > 0, ∀ {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
       [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
       (g : SmoothRiemannianMetric ThreeModel X) {p y : X} {r σ ε₁ : ℝ},
       0 < r →
@@ -29,10 +30,10 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
       σ₀ * r ≤ σ →
       riemannianEDistOf g p y + ENNReal.ofReal (2 * σ) ≤ ENNReal.ofReal r →
       ε₁ ≤ ε / 2 →
-      ENNReal.ofReal ((1 - ε₁) * modelVolume (-(r ^ 2)⁻¹) 3 σ) ≤ ballVolume g y σ →
+      ENNReal.ofReal ((1 - ε₁) * modelVolume (-(r ^ 2)⁻¹) 3 σ) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g y σ →
       riemannianBallOf g y (θ * r) ⊆ riemannianBallOf g p r ∧
         ∀ z ∈ riemannianBallOf g y (θ * r), ∀ b : ℝ, 0 < b → b ≤ θ * r →
-          ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume g z b := by
+          ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g z b := by
   intro ε hε
   obtain ⟨δ, hδ, hδ2, hratio⟩ :=
     DifferentialGeometry.Analysis.exists_mul_le_of_continuousOn_pos
@@ -50,7 +51,7 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
     exact (modelVolume_pos (by norm_num : 1 ≤ 3) hσpos
       ⟨hσpos.le, fun hpos => (not_lt_of_ge hK hpos).elim⟩).le
   have hyvol : ENNReal.ofReal ((1 - ε / 2) * modelVolume (-(r ^ 2)⁻¹) 3 σ) ≤
-      ballVolume g y σ := by
+      DifferentialGeometry.Geometry.Measure.ballVolume g y σ := by
     refine le_trans ?_ hvol
     apply ENNReal.ofReal_le_ofReal
     have hcoef : 1 - ε / 2 ≤ 1 - ε₁ := by linarith
@@ -107,7 +108,7 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
       _ < ENNReal.ofReal ρ + ENNReal.ofReal σ := ENNReal.add_lt_add hzy hq'
       _ = ENNReal.ofReal (σ + ρ) := by
           rw [← ENNReal.ofReal_add hρpos.le hσpos.le, add_comm]
-  have hmono : ballVolume g y σ ≤ ballVolume g z (σ + ρ) :=
+  have hmono : DifferentialGeometry.Geometry.Measure.ballVolume g y σ ≤ DifferentialGeometry.Geometry.Measure.ballVolume g z (σ + ρ) :=
     MeasureTheory.measure_mono hyz
   have hκ : (0 : ℝ) ≤ (r ^ 2)⁻¹ := by positivity
   have hBG := FILL910.localBishopGromov_cross_of_compact_three g z hκ hb
@@ -149,16 +150,16 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
       (DifferentialGeometry.Geometry.Comparison.modelVolume_neg_one_pos (by positivity))
   have hVb : euclideanUnitBallVolume 3 * b ^ 3 ≤ V b := by
     have h :=
-      DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+      DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
         (n := 3) (by norm_num) (q := 1 / r) hb.le
     have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
     rwa [hq] at h
   have hchain : ENNReal.ofReal ((1 - ε / 2) * V σ) * ENNReal.ofReal (V b) ≤
-      ENNReal.ofReal (V (σ + ρ)) * ballVolume g z b :=
+      ENNReal.ofReal (V (σ + ρ)) * DifferentialGeometry.Geometry.Measure.ballVolume g z b :=
     calc ENNReal.ofReal ((1 - ε / 2) * V σ) * ENNReal.ofReal (V b)
-        ≤ ballVolume g z (σ + ρ) * ENNReal.ofReal (V b) := by
+        ≤ DifferentialGeometry.Geometry.Measure.ballVolume g z (σ + ρ) * ENNReal.ofReal (V b) := by
           gcongr; exact hyvol.trans hmono
-      _ ≤ ENNReal.ofReal (V (σ + ρ)) * ballVolume g z b := hBG
+      _ ≤ ENNReal.ofReal (V (σ + ρ)) * DifferentialGeometry.Geometry.Measure.ballVolume g z b := hBG
   have hreal : V (σ + ρ) * ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤
       (1 - ε / 2) * V σ * V b := by
     have hω := euclideanUnitBallVolume_pos 3
@@ -177,7 +178,7 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
           nlinarith
   have hkey : ENNReal.ofReal (V (σ + ρ)) *
       ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤
-      ENNReal.ofReal (V (σ + ρ)) * ballVolume g z b := by
+      ENNReal.ofReal (V (σ + ρ)) * DifferentialGeometry.Geometry.Measure.ballVolume g z b := by
     rw [← ENNReal.ofReal_mul hVσρpos.le]
     refine le_trans ?_ hchain
     rw [← ENNReal.ofReal_mul (by nlinarith)]

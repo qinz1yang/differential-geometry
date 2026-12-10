@@ -10,7 +10,7 @@ noncomputable section
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.Toponogov
+namespace DifferentialGeometry.Topology.MetricSpace
 
 universe u
 
@@ -146,4 +146,4 @@ theorem AngleKernel.totallyBounded_iff_finset_angle_net (K : AngleKernel ι) :
     rw [_root_.dist_comm]
     exact hd
 
-end DifferentialGeometry.Toponogov
+end DifferentialGeometry.Topology.MetricSpace

@@ -6,11 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorP
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 set_option autoImplicit false
 
@@ -18,8 +15,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+
 
 open scoped Manifold ContDiff
 
@@ -33,9 +30,9 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 noncomputable def curvCovDerivStep
     (g : SmoothRiemannianMetric I M) (a : Nat)
     (A :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 4)) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 5) := by
   haveI : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -49,21 +46,21 @@ noncomputable def curvCovDerivStep
   let cov := DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g
   let hcov := DifferentialGeometry.Geometry.Curvature.metricCov_smooth (I := I) (M := M) g
   let hreg :=
-    Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
+    TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H)
       (I := I) (M := M) (a + 4) cov hcov A
   simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm, cov, hcov, hreg]
     using
-      Tensor0SBundle.totalNabla0S (𝕜 := Real) (E := E) (H := H)
+      TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (a + 4) cov A hreg
 
 noncomputable def curvCovDeriv
     (g : SmoothRiemannianMetric I M) :
     (k : Nat) ->
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (k + 4) :=
   Nat.rec
     (motive := fun k : Nat =>
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (k + 4))
     (by
       haveI : IsManifold I 1 M :=
@@ -88,7 +85,7 @@ theorem curvCovDeriv_succ
 
 private def curvEquiv : (m : Nat) → Fin (4 + m) ≃ Fin (m + 4)
   | 0 => Equiv.refl _
-  | (m + 1) => frontExtendEquiv (curvEquiv m)
+  | (m + 1) => TensorNabla.Naturality.frontExtendEquiv (curvEquiv m)
 
 omit [SigmaCompactSpace M] in
 private theorem curv_apply_iterCov
@@ -96,7 +93,7 @@ private theorem curv_apply_iterCov
     ∀ (m : Nat) (x : M) (v : Fin (m + 4) → TangentSpace I x),
       curvCovDeriv (I := I) (M := M) g m x v =
         (ContinuousMultilinearMap.domDomCongr (curvEquiv m)
-          ((iterCov (I := I) g 4
+          ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04
               (I := I) (M := M) g) m) x)) v := by
   intro m
@@ -111,7 +108,7 @@ private theorem curv_apply_iterCov
             MultilinearSection.domDomCongr
               (𝕜 := Real) (F := E) (IB := I) (E := TangentSpace I)
               (∞ : WithTop ℕ∞) (curvEquiv m)
-              (iterCov (I := I) g 4
+              (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 4
                 (DifferentialGeometry.Geometry.Curvature.metricRm04
                   (I := I) (M := M) g) m) := by
         refine DFunLike.ext _ _ (fun y => ?_)
@@ -120,10 +117,10 @@ private theorem curv_apply_iterCov
       have hstep :
           curvCovDerivStep (I := I) g m
               (curvCovDeriv (I := I) (M := M) g m) =
-            covStep (I := I) g (m + 4)
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (I := I) g (m + 4)
               (curvCovDeriv (I := I) (M := M) g m) := by
         refine DFunLike.ext _ _ (fun y => ?_)
-        rw [covStep_apply]
+        rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep_apply]
         rfl
       calc
         curvCovDeriv (I := I) (M := M) g (m + 1) x v =
@@ -131,28 +128,28 @@ private theorem curv_apply_iterCov
               (curvCovDeriv (I := I) (M := M) g m) x v :=
           congrArg (fun A => A x v)
             (curvCovDeriv_succ (I := I) (M := M) g m)
-        _ = covStep (I := I) g (m + 4)
+        _ = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (I := I) g (m + 4)
               (curvCovDeriv (I := I) (M := M) g m) x v :=
           congrArg (fun A => A x v) hstep
-        _ = covStep (I := I) g (m + 4)
+        _ = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (I := I) g (m + 4)
               (MultilinearSection.domDomCongr
                 (𝕜 := Real) (F := E) (IB := I) (E := TangentSpace I)
                 (∞ : WithTop ℕ∞) (curvEquiv m)
-                (iterCov (I := I) g 4
+                (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 4
                   (DifferentialGeometry.Geometry.Curvature.metricRm04
                     (I := I) (M := M) g) m)) x v :=
-          congrArg (fun A => covStep (I := I) g (m + 4) A x v) hfield
+          congrArg (fun A => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (I := I) g (m + 4) A x v) hfield
         _ = (MultilinearSection.domDomCongr
               (𝕜 := Real) (F := E) (IB := I) (E := TangentSpace I)
-              (∞ : WithTop ℕ∞) (frontExtendEquiv (curvEquiv m))
-              (covStep (I := I) g (4 + m)
-                (iterCov (I := I) g 4
+              (∞ : WithTop ℕ∞) (TensorNabla.Naturality.frontExtendEquiv (curvEquiv m))
+              (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (I := I) g (4 + m)
+                (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 4
                   (DifferentialGeometry.Geometry.Curvature.metricRm04
                     (I := I) (M := M) g) m))) x v :=
           congrArg (fun A => A x v)
-            (covStep_domDomCongr (I := I) g (curvEquiv m) _)
+            (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.covStep_domDomCongr (I := I) g (curvEquiv m) _)
         _ = (ContinuousMultilinearMap.domDomCongr (curvEquiv (m + 1))
-              ((iterCov (I := I) g 4
+              ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 4
                 (DifferentialGeometry.Geometry.Curvature.metricRm04
                   (I := I) (M := M) g) (m + 1)) x)) v := by
           rfl
@@ -160,31 +157,31 @@ private theorem curv_apply_iterCov
 omit [SigmaCompactSpace M] in
 theorem curvCovDeriv_normSq_eq
     (g : SmoothRiemannianMetric I M) (m : Nat) (x : M) :
-    normSq0S (I := I) g x (m + 4) (curvCovDeriv (I := I) (M := M) g m x) =
-      normSq0S (I := I) g x (4 + m)
-        ((iterCov (I := I) g 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (m + 4) (curvCovDeriv (I := I) (M := M) g m x) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (4 + m)
+        ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04
             (I := I) (M := M) g) m) x) := by
   classical
   have hfiber :
       curvCovDeriv (I := I) (M := M) g m x =
         ContinuousMultilinearMap.domDomCongr (curvEquiv m)
-          ((iterCov (I := I) g 4
+          ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04
               (I := I) (M := M) g) m) x) := by
     refine ContinuousMultilinearMap.ext (fun v => ?_)
     exact curv_apply_iterCov (I := I) (M := M) g m x v
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   have hinv :
-      MetricInverseInBasis (I := I) g x basis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
         (identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    have h' := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
     simpa [identityInvMetric, diagonalInvMetric] using h' i j
   rw [hfiber]
-  exact normSq0S_domDomCongr (I := I) g x basis hinv (curvEquiv m)
-    ((iterCov (I := I) g 4
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x basis hinv (curvEquiv m)
+    ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g 4
       (DifferentialGeometry.Geometry.Curvature.metricRm04
         (I := I) (M := M) g) m) x)
 
@@ -246,7 +243,7 @@ end PointwiseCurvature
 
 noncomputable def curvDerivNormSq
     (k : Nat) (g : SmoothRiemannianMetric I M) (x : M) : Real :=
-  Tensor0SBundle.normSq0S (I := I) g x (k + 4)
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (k + 4)
     (curvCovDeriv (I := I) (M := M) g k x)
 
 noncomputable def curvDerivNorm
@@ -261,8 +258,8 @@ theorem curv_apply_le
       curvDerivNorm (I := I) (M := M) k g x *
         ∏ a : Fin (k + 4), Real.sqrt (g.inner x (v a) (v a)) := by
   simpa [curvDerivNorm, curvDerivNormSq] using
-    (Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x (k + 4)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x (k + 4)
       (curvCovDeriv (I := I) (M := M) g k x) v)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives

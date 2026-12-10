@@ -12,7 +12,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped BigOperators
-open DifferentialGeometry.Analysis.Spectral
 
 variable {Idx : Type*} [Fintype Idx]
 

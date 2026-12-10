@@ -19,13 +19,12 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
   DifferentialGeometry.Topology.ThreeManifold.Surgery
   DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -44,21 +43,21 @@ private theorem initial_standard_cap_comparison_parameters
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {m : ℕ} {ζ : ℝ}
         (w : CanonicalStaticInsertionWitness d A hA D m ζ),
       N ≤ m → ζ ≤ ε₀ →
-      ∀ (J : RealTimeInterval), Icc 0 σ ⊆ J.carrier → Ioo 0 σ ⊆ J.regular →
-        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+      ∀ (J : Analysis.TimeInterval.RealTimeInterval), Icc 0 σ ⊆ J.carrier → Ioo 0 σ ⊆ J.regular →
+        ∀ L : SolutionBasic.SolutionFamily (I := Background.ThreeModel) (M := StaticCap.standardCapWindow D),
         IsSolutionOn L J → L.metric 0 = w.windowMetric →
-        (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
-          ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-            (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i
+        (∀ (p : StaticCap.standardCapWindow D) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)),
+          ContMDiffOn (𝓘(ℝ, ℝ).prod Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
+            (fun q : ℝ × StaticCap.standardCapWindow D =>
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i
                 j)
-            (Icc 0 σ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
-        (∀ j ≤ N, ∀ t ∈ Icc 0 σ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ 2 * r →
+            (Icc 0 σ ×ˢ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace Background.ThreeModel) p).baseSet)) →
+        (∀ j ≤ N, ∀ t ∈ Icc 0 σ, ∀ x : StaticCap.standardCapWindow D, ‖x.val‖ ≤ 2 * r →
           nablaKRm04NormSqIntrinsic L j t x ≤ C) →
         ∀ S : StandardSolution, ∀ t ∈ Icc 0 η,
-          metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-            (L.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
-            (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
+          metricDerivNormSupOn {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ r} N
+            (L.metric t) ((S.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+            (DifferentialGeometry.Geometry.Neck.standardCapMetric.restrictOpen (StaticCap.standardCapWindow D)) < ε := by
   obtain ⟨η₀, ε₀, hη₀, hη₀σ, hε₀, hε₀half, hcompare⟩ :=
     exists_uniform_initial_standard_cap_comparison D r (2 * r) σ ε
       (by linarith) hfit hσ hε N (fun _ => Real.sqrt C)
@@ -75,8 +74,8 @@ private theorem initial_standard_cap_comparison_parameters
     J hcarrier hregular L hL hzero hgram hcurv S t ht
   apply hcompare w hNm hζ J σ hσ.le le_rfl hcarrier hregular L hL hzero hgram
     (fun j hj s hs x hx => ?_) S t (by rw [min_eq_left hη₀σ];exact ⟨ht.1,ht.2.trans hη₀le⟩)
-  unfold curvDerivNorm
-  rw [curvNormSq_eq]
+  unfold CurvatureOperator.Derivatives.curvDerivNorm
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq]
   exact Real.sqrt_le_sqrt (hcurv j hj s hs x hx.le)
 
 theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
@@ -126,7 +125,7 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
       hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) :=
       isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained
         transitionEnd_pos hδ f hf hdisj R)).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal
       hrec d hmap hside w
@@ -136,22 +135,22 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
       (∀ x, InFixedHamiltonIveyRegion gRet a x) →
       (∀ x, metricScalarAt gRet x ≤ B * Q) →
       ∃ T : ℝ, τ < T ∧ ∃ H : FlowTo (scaleMetric Q (d b).scalar_pos gRet) T,
-        ∃ L : SolutionFamily (I := 𝓡 3) (M := standardCapWindow D),
-          IsSolutionOn L (RealTimeInterval.closedOpen 0 T H.time_pos) ∧ L.metric 0 = (w b).windowMetric ∧
-          (∀ t (x : standardCapWindow D) (v z : TangentSpace (𝓡 3) x),
+        ∃ L : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := StaticCap.standardCapWindow D),
+          IsSolutionOn L (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T H.time_pos) ∧ L.metric 0 = (w b).windowMetric ∧
+          (∀ t (x : StaticCap.standardCapWindow D) (v z : TangentSpace (𝓡 3) x),
             (L.metric t).inner x v z = (H.S.metric t).inner ((F ∘ (w b).window) x)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x v)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x z)) ∧
-          (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
+          (∀ (p : StaticCap.standardCapWindow D) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
-              (fun q : ℝ × standardCapWindow D =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2
+              (fun q : ℝ × StaticCap.standardCapWindow D =>
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (L.metric q.1) p q.2
                   i j)
               (Icc 0 τ ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) ∧
           ∀ S : StandardSolution, ∀ t ∈ Icc 0 τ,
-            metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-              (L.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
-              (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < εtarget := by
+            metricDerivNormSupOn {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ r} N
+              (L.metric t) ((S.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+              (DifferentialGeometry.Geometry.Neck.standardCapMetric.restrictOpen (StaticCap.standardCapWindow D)) < εtarget := by
   obtain ⟨σ, C, hσ, hC, hproduce⟩ :=
     exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative_bound
       N (64 * r) P B (mul_pos (by norm_num) hr) hP
@@ -172,7 +171,7 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
     hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained
       transitionEnd_pos hδ f hf hdisj R)).isOpen)
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal
     hrec d hmap hside w
@@ -189,15 +188,15 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
   · intro p i j
     exact (hgram p i j).mono (prod_mono (Icc_subset_Icc le_rfl hτσ) subset_rfl)
   · intro S t ht
-    have hcarrier : Icc 0 σ ⊆ (RealTimeInterval.closedOpen 0 T H.time_pos).carrier :=
+    have hcarrier : Icc 0 σ ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T H.time_pos).carrier :=
       fun s hs => ⟨hs.1, hs.2.trans_lt hσT⟩
-    have hregular : Ioo 0 σ ⊆ (RealTimeInterval.closedOpen 0 T H.time_pos).regular :=
+    have hregular : Ioo 0 σ ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T H.time_pos).regular :=
       fun s hs => ⟨hs.1, hs.2.trans hσT⟩
     exact hcompare (w b) ((Nat.le_add_right N 2).trans hm) heps _ hcarrier hregular L hL
       hLstart hgram
       (fun j hj s hs x hx => hcurv j hj s hs x (by nlinarith only [hr, hx])) S t ht
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end
 end FullMetricInitialComparisonSource
 
@@ -213,57 +212,57 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topol
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 universe u
 
-def FineCapRealization {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+def FineCapRealization {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) (D' : ℝ) (m' : ℕ) (ε' : ℝ) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
     (d : normalizedDatum E.terminal.metric x₀ δ k)
-    (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d
+    (w : DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d
       fixed.collarLength fixed.collar_pos D' m' ε')
-    (J : standardCapWindow D' → Q.Carrier),
-    IsSmoothEmbedding ThreeModel ThreeModel ∞ J ∧
+    (J : StaticCap.standardCapWindow D' → Q.Carrier),
+    IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J ∧
     metricScalarAt E.terminal.metric x₀ = S.neck.scale ∧
-    (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+    (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
       S.neck.scale * E.outputMetric.inner (J x)
-        (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z)) ∧
-    ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D',
-      ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x z)) ∧
+    ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow D',
+      ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       J x = S.inclusion (S.witness.cap z)
 
 namespace FineCapRealization
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+  {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
 theorem mono {S : E.PresentedStaticCap fixed D m ε b}
     {D' D'' ε' ε'' : ℝ} {m' m'' : ℕ} (h : FineCapRealization S D' m' ε')
     (hD'' : 0 < D'') (hDD : D'' ≤ D')
-    (hcap : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < D'' + 1)
+    (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D'' + 1)
     (hm : m'' ≤ m') (hε : ε' ≤ ε'') : FineCapRealization S D'' m'' ε'' := by
   obtain ⟨x₀, δ, k, d, w, J, hJ, hscale, hmetric, hcover⟩ := h
-  let hsub : standardCapWindow D'' ≤ standardCapWindow D' :=
+  let hsub : StaticCap.standardCapWindow D'' ≤ StaticCap.standardCapWindow D' :=
     fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1))
   refine ⟨x₀, δ, k, d, (w.weakenOrderAccuracy hm hε).restrictWindow hD'' hDD,
     J ∘ TopologicalSpace.Opens.inclusion hsub,
     hJ.comp (isSmoothEmbedding_opens_inclusion hsub) (by simp), hscale, ?_, ?_⟩
   · intro x v z
-    rw [DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
-      DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric]
+    rw [DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
+      DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric]
     refine (hmetric (TopologicalSpace.Opens.inclusion hsub x) v z).trans ?_
-    have hmd : MDifferentiableAt ThreeModel ThreeModel J
+    have hmd : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J
         (TopologicalSpace.Opens.inclusion hsub x) :=
       hJ.contMDiff.mdifferentiableAt (by simp)
-    have hmd' : MDifferentiableAt ThreeModel ThreeModel
+    have hmd' : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (TopologicalSpace.Opens.inclusion hsub) x :=
-      (contMDiff_inclusion (I := ThreeModel) (n := ∞) hsub).contMDiffAt.mdifferentiableAt
+      (contMDiff_inclusion (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (n := ∞) hsub).contMDiffAt.mdifferentiableAt
         (by decide : (∞ : WithTop ℕ∞) ≠ 0)
     rw [mfderiv_comp_apply x (f := TopologicalSpace.Opens.inclusion hsub) (g := J) hmd hmd' v,
       mfderiv_comp_apply x (f := TopologicalSpace.Opens.inclusion hsub) (g := J) hmd hmd' z,
-      mfderiv_opens_incl (I := ThreeModel) hsub x]
+      mfderiv_opens_incl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hsub x]
     rfl
   · intro z
     obtain ⟨x, hx, hpoint⟩ := hcover z
@@ -273,8 +272,8 @@ theorem mono {S : E.PresentedStaticCap fixed D m ε b}
 
 end FineCapRealization
 
-theorem fineCapRealization_of_sameCap {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    {E : MetricCutCapEvent P Q a s} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+theorem fineCapRealization_of_sameCap {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    {E : EventData.MetricCutCapEvent P Q a s} {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.RetainedBoundaryIndex} (S : E.PresentedStaticCap fixed D m ε b)
     {D' ε' : ℝ} {m' : ℕ} (S' : E.PresentedStaticCap fixed D' m' ε' b)
     (hS' : S'.hasCanonicalWindow) (hscale : S'.neck.scale = S.neck.scale)
@@ -289,13 +288,13 @@ theorem fineCapRealization_of_sameCap {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     obtain ⟨x, hx, hpoint⟩ := hcover z
     exact ⟨x, hx, hpoint.trans (hcap z)⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end
 end FineCapRealizationSource
 
 section WindowIntrinsicBallSource
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 set_option autoImplicit false
 noncomputable section
@@ -305,7 +304,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -318,52 +317,52 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_window_intrinsic_ball_control
     (w : CanonicalStaticInsertionWitness d A hA D m ε)
     (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
-    ∃ p : standardCapWindow D, p.val = 0 ∧
-      IsCompact {y : standardCapWindow D |
+    ∃ p : StaticCap.standardCapWindow D, p.val = 0 ∧
+      IsCompact {y : StaticCap.standardCapWindow D |
         riemannianEDistOf w.windowMetric p y ≤ ENNReal.ofReal (ρ / 4)} ∧
-      ({y : standardCapWindow D |
+      ({y : StaticCap.standardCapWindow D |
         riemannianEDistOf w.windowMetric p y ≤ ENNReal.ofReal (ρ / 4)} ⊆
-        {y : standardCapWindow D | ‖y.val‖ ≤ ρ}) ∧
-      (∀ x : standardCapWindow D, ‖x.val‖ ≤ ρ / 32 →
+        {y : StaticCap.standardCapWindow D | ‖y.val‖ ≤ ρ}) ∧
+      (∀ x : StaticCap.standardCapWindow D, ‖x.val‖ ≤ ρ / 32 →
         riemannianEDistOf w.windowMetric p x ≤ ENNReal.ofReal (ρ / 8)) := by
-  let p : standardCapWindow D := ⟨0, by
-    change ‖(0 : ThreeSpace)‖ < D + 1
+  let p : StaticCap.standardCapWindow D := ⟨0, by
+    change ‖(0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ < D + 1
     simp only [norm_zero]
     linarith⟩
-  have hid : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (@id (standardCapWindow D)) :=
-    (Diffeomorph.refl ThreeModel (standardCapWindow D) ∞).isLocalDiffeomorph
-  have hmodel : riemannianClosedBallOf StandardCap.metric p.val ρ = Metric.closedBall 0 ρ := by
+  have hid : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (@id (StaticCap.standardCapWindow D)) :=
+    (Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel (StaticCap.standardCapWindow D) ∞).isLocalDiffeomorph
+  have hmodel : riemannianClosedBallOf DifferentialGeometry.Geometry.Neck.metric p.val ρ = Metric.closedBall 0 ρ := by
     ext x
-    change riemannianEDistOf StandardCap.metric 0 x ≤ ENNReal.ofReal ρ ↔ dist x 0 ≤ ρ
+    change riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x ≤ ENNReal.ofReal ρ ↔ dist x 0 ≤ ρ
     rw [StandardCap.edist_zero, dist_zero_right, ENNReal.ofReal_le_ofReal_iff hρ.le]
-  have hsource : riemannianClosedBallOf StandardCap.metric p.val ρ ⊆ standardCapWindow D := by
+  have hsource : riemannianClosedBallOf DifferentialGeometry.Geometry.Neck.metric p.val ρ ⊆ StaticCap.standardCapWindow D := by
     intro x hx
     have hh : ‖x‖ ≤ ρ := by simpa only [hmodel, Metric.mem_closedBall, dist_zero_right] using hx
     change ‖x‖ < D + 1
     linarith
-  have hcpt : IsCompact (riemannianClosedBallOf StandardCap.metric p.val ρ) := by
+  have hcpt : IsCompact (riemannianClosedBallOf DifferentialGeometry.Geometry.Neck.metric p.val ρ) := by
     rw [hmodel]
     exact isCompact_closedBall 0 ρ
-  have hnorm (x : standardCapWindow D)
-      (hx : x.val ∈ riemannianClosedBallOf StandardCap.metric p.val ρ) : ‖x.val‖ ≤ ρ := by
+  have hnorm (x : StaticCap.standardCapWindow D)
+      (hx : x.val ∈ riemannianClosedBallOf DifferentialGeometry.Geometry.Neck.metric p.val ρ) : ‖x.val‖ ≤ ρ := by
     simpa only [hmodel, Metric.mem_closedBall, dist_zero_right] using hx
-  have hlow (x : standardCapWindow D)
-      (hx : x.val ∈ riemannianClosedBallOf StandardCap.metric p.val ρ)
-      (v : TangentSpace ThreeModel x) :
-      StandardCap.metric.inner x.val v v ≤ (2 : ℝ)^2 * w.windowMetric.inner (id x)
-        (mfderiv ThreeModel ThreeModel id x v) (mfderiv ThreeModel ThreeModel id x v) := by
+  have hlow (x : StaticCap.standardCapWindow D)
+      (hx : x.val ∈ riemannianClosedBallOf DifferentialGeometry.Geometry.Neck.metric p.val ρ)
+      (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+      DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤ (2 : ℝ)^2 * w.windowMetric.inner (id x)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel id x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel id x v) := by
     rw [mfderiv_id]
-    change StandardCap.metric.inner x.val v v ≤ 2^2 * w.windowMetric.inner x v v
+    change DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤ 2^2 * w.windowMetric.inner x v v
     have hb := (w.window_inner_bounds heps ((hnorm x hx).trans_lt hρD) v).1
     rw [standardCapMetric_eq_metric, SmoothRiemannianMetric.restrictOpen_inner] at hb
     have hn := metric_inner_self_nonneg w.windowMetric x v
     nlinarith
-  have hcap := ball_subset_image_of_metric_lower_on_opens w.windowMetric StandardCap.metric
-    (standardCapWindow D) id hid injective_id p hρ (by norm_num : (0 : ℝ) < 2)
+  have hcap := DifferentialGeometry.Geometry.Comparison.ball_subset_image_of_metric_lower_on_opens w.windowMetric DifferentialGeometry.Geometry.Neck.metric
+    (StaticCap.standardCapWindow D) id hid injective_id p hρ (by norm_num : (0 : ℝ) < 2)
     hcpt hsource hlow
-  have hsub : {y : standardCapWindow D |
+  have hsub : {y : StaticCap.standardCapWindow D |
       riemannianEDistOf w.windowMetric p y ≤ ENNReal.ofReal (ρ/4)} ⊆
-      {y : standardCapWindow D | ‖y.val‖ ≤ ρ} := by
+      {y : StaticCap.standardCapWindow D | ‖y.val‖ ≤ ρ} := by
     intro y hy
     have hy' : y ∈ riemannianBallOf w.windowMetric (id p) (ρ/2) :=
       hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < ρ/2)).mpr
@@ -372,21 +371,21 @@ theorem exists_window_intrinsic_ball_control
     change z = y at hzy
     subst y
     exact hnorm z hz
-  have hc : IsCompact {y : standardCapWindow D |
+  have hc : IsCompact {y : StaticCap.standardCapWindow D |
       riemannianEDistOf w.windowMetric p y ≤ ENNReal.ofReal (ρ/4)} :=
-    isCompact_riemannianClosedBallOf_of_metric_lower_on_opens w.windowMetric StandardCap.metric
-      (standardCapWindow D) id hid injective_id p hρ (by norm_num : (0 : ℝ) < 2)
+    DifferentialGeometry.Geometry.Comparison.isCompact_riemannianClosedBallOf_of_metric_lower_on_opens w.windowMetric DifferentialGeometry.Geometry.Neck.metric
+      (StaticCap.standardCapWindow D) id hid injective_id p hρ (by norm_num : (0 : ℝ) < 2)
       (by linarith : ρ/4 < ρ/2) hcpt hsource hlow
   refine ⟨p,rfl,hc,hsub,?_⟩
-  obtain ⟨q,hq,hinner⟩ := StandardCap.window_image_closedBall_subset_ball_of_metric_upper
+  obtain ⟨q,hq,hinner⟩ := DifferentialGeometry.Geometry.Neck.window_image_closedBall_subset_ball_of_metric_upper
     w.windowMetric (r := ρ/32) (R := ρ) (by positivity) (by linarith) hρD
     id hid injective_id (by
       intro x hx v
       rw [mfderiv_id]
-      change w.windowMetric.inner x v v ≤ 2 * StandardCap.metric.inner x.val v v
+      change w.windowMetric.inner x v v ≤ 2 * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v
       have hb := (w.window_inner_bounds heps (hx.trans_lt hρD) v).2
       rw [standardCapMetric_eq_metric, SmoothRiemannianMetric.restrictOpen_inner] at hb
-      have hn := metric_inner_self_nonneg StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
       nlinarith)
   have hqp : q = p := Subtype.ext hq
   subst q
@@ -395,6 +394,6 @@ theorem exists_window_intrinsic_ball_control
   change riemannianEDistOf w.windowMetric p x < ENNReal.ofReal (2*(ρ/32)) at hb
   exact hb.le.trans (ENNReal.ofReal_le_ofReal (by linarith))
 
-end DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
 end
 end WindowIntrinsicBallSource

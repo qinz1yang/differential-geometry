@@ -7,18 +7,21 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroSou
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
-open DifferentialGeometry.Geometry.Riemannian Bundle DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Comparison Bundle DifferentialGeometry.Geometry.Metric
 open Filter Set
 open scoped Topology Manifold ContDiff
 open scoped EuclideanSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 namespace DifferentialGeometry.Geometry.Collapse
 
 def dihedralZeroConeCarrier (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) : Type :=
@@ -34,7 +37,7 @@ theorem dihedralZeroConeClauses (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     Nonempty (RadialConeData (dihedralZeroConeBase ε hε b)) ∧
       ProperSpace (dihedralZeroConeCarrier ε hε b) ∧ ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R0 : ℝ,
       ∀ R : ℝ, ∀ hR : 0 < R, R0 ≤ R →
-        Nonempty (@KleinerLottApprox (dihedralModelCarrier b) (dihedralZeroConeCarrier ε hε b)
+        Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox (dihedralModelCarrier b) (dihedralZeroConeCarrier ε hε b)
           (modelMetric.rescale R⁻¹ (inv_pos.mpr hR)) (dihedralZeroConeMetric ε hε b)
           (dihedralModelBase b) (dihedralZeroConeBase ε hε b) τ) :=
   Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (dihedralModelCone ε hε b)))
@@ -54,7 +57,7 @@ theorem dihedralZeroUnitModel :
   ∀ (ε : ℝ) (hε : 0 < ε) (L : ℕ → ℝ) (hL : ∀ i, 0 < L i),
     Tendsto L atTop atTop → ∀ z : ℕ → dihedralZeroSource,
     ∃ b : Unit ⊕ ℝ, ∃ k : ℕ → ℕ, StrictMono k ∧
-      @PointedGHConverges (fun _i : ℕ => dihedralZeroSource)
+      @Approximation.PointedGHConverges (fun _i : ℕ => dihedralZeroSource)
         (fun i => (inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i)))).rescale
           (1 : ℝ)⁻¹ (by positivity))
         (dihedralModelCarrier b) (dihedralModelMetricSpace ε hε b)
@@ -67,8 +70,8 @@ theorem dihedralZeroUnitModel :
             (jm (l + i0)).source,
         ∀ K : Set (⟨Metric.ball (dihedralModelBase b) r, Metric.isOpen_ball⟩ :
           TopologicalSpace.Opens (dihedralModelCarrier b)),
-          IsCompact K → CheegerGromovCompactness.MetricCPConvergenceOn K 1
-            (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
+          IsCompact K → Convergence.MetricCPConvergenceOn K 1
+            (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
               (scaleMetric ((1 : ℝ)⁻¹ ^ 2) (by positivity)
                 (dihedralMetric ε (L (k (l + i0))) hε (hL (k (l + i0))))))
             ((dihedralModelMetric ε hε b).restrictOpen _)
@@ -196,11 +199,11 @@ theorem exists_dihedralZeroModelFamily_twoCentres :
   have hscale : sourceMetric.rescale (1 : ℝ)⁻¹ (by positivity) = sourceMetric := by
     simp only [inv_one, MetricSpace.rescale_one]
   have hmem (p : dihedralZeroSource)
-      (hp : @splittingRank.{0, 0} dihedralZeroSource sourceMetric p
+      (hp : @Approximation.SplittingRank.splittingRank.{0, 0} dihedralZeroSource sourceMetric p
         (fun _k => (1 / 1000 : ℝ)) 3 = 0) :
       p ∈ scaledSplittingStratum.{0, 0} (fun _p => (1 : ℝ)) (fun _p => by norm_num)
         (fun _k => (1 / 1000 : ℝ)) 0 := by
-    change @splittingRank.{0, 0} dihedralZeroSource
+    change @Approximation.SplittingRank.splittingRank.{0, 0} dihedralZeroSource
       (sourceMetric.rescale (1 : ℝ)⁻¹ (by positivity)) p (fun _k => (1 / 1000 : ℝ)) 3 = 0
     rw [hscale]
     exact hp

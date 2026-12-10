@@ -16,16 +16,16 @@ noncomputable section
 
 open Set Filter Function Manifold Bundle
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Comparison.Distance
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Boundary
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Interior
 
@@ -59,7 +59,7 @@ variable (g : SmoothRiemannianMetric W.model W.Carrier)
 
 private theorem distanceToBoundary_pos_of_mem_interior_aux (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {p : W.Carrier}
-    (hp : p ∈ W.model.interior W.Carrier) : 0 < distanceToBoundary W g p := by
+    (hp : p ∈ W.model.interior W.Carrier) : 0 < Collapse.distanceToBoundary W g p := by
   have : TopologicalSpace.MetrizableSpace W.Carrier := Manifold.metrizableSpace W.model W.Carrier
   have hzero : riemannianClosedBallOf g p 0 ⊆ W.model.interior W.Carrier := by
     intro x hx
@@ -69,10 +69,10 @@ private theorem distanceToBoundary_pos_of_mem_interior_aux (W : CompactCarrier.{
     have hd : edist p x = 0 := le_zero_iff.mp hx
     rwa [← eq_of_edist_eq_zero hd]
   simpa only [ENNReal.ofReal_zero] using
-    (ofReal_lt_distanceToBoundary_iff (W := W) (g := g) (r := 0)).mpr hzero
+    (Comparison.Volume.BishopGromovBoundaryBuffer.ofReal_lt_distanceToBoundary_iff (W := W) (g := g) (r := 0)).mpr hzero
 
 theorem exists_pos_ofReal_le_distanceToBoundary (x : W.pieceInterior ⊤) :
-    ∃ s : ℝ, 0 < s ∧ ENNReal.ofReal s ≤ distanceToBoundary W g x := by
+    ∃ s : ℝ, 0 < s ∧ ENNReal.ofReal s ≤ Collapse.distanceToBoundary W g x := by
   have hx : x.val ∈ W.model.interior W.Carrier := by
     rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W]
     exact x.property
@@ -86,9 +86,9 @@ variable [Nonempty (W.pieceInterior ⊤)]
 
 def interiorInclusion :
     PartialDiffeomorph (𝓡 3) W.model (W.pieceInterior ⊤) W.Carrier ∞ :=
-  partialDiffeomorphOfInjOn Subtype.val ⊤
-    (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff.contMDiffOn
-    (isLocalDiffeomorph_comp (isLocalDiffeomorph_pieceInterior_val W ⊤)
+  Collapse.partialDiffeomorphOfInjOn Subtype.val ⊤
+    (Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff.contMDiffOn
+    (isLocalDiffeomorph_comp (Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤)
       (isLocalDiffeomorph_subtype_val (I := 𝓡 3) ⊤))
     Subtype.val_injective.injOn
 
@@ -113,17 +113,17 @@ theorem val_interiorInclusion_symm {y : W.Carrier}
 
 theorem interiorInclusion_symm_isometric :
     ∀ x ∈ (interiorInclusion W).symm.source, ∀ v w : TangentSpace W.model x,
-      g.inner x v w = (pieceInteriorMetric W g ⊤).inner ((interiorInclusion W).symm x)
+      g.inner x v w = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner ((interiorInclusion W).symm x)
         (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x v)
         (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x w) :=
-  isometricOn_symm g (pieceInteriorMetric W g ⊤) (interiorInclusion W)
-    (fun z _ a b => pieceInteriorMetric_inner W g ⊤ z a b)
+  Comparison.Volume.BishopGromovBoundaryBuffer.isometricOn_symm g (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) (interiorInclusion W)
+    (fun z _ a b => Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric_inner W g ⊤ z a b)
 
 theorem interiorInclusion_symm_isometric_of_eq
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
-    (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
-    {x : W.Carrier} (hx : ENNReal.ofReal 5 < distanceToBoundary W g x) (v w : TangentSpace W.model x) :
+    (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ Collapse.distanceToBoundary W g x →
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
+    {x : W.Carrier} (hx : ENNReal.ofReal 5 < Collapse.distanceToBoundary W g x) (v w : TangentSpace W.model x) :
     ĝ.inner ((interiorInclusion W).symm x)
         (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x v)
         (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x w) = g.inner x v w := by
@@ -131,7 +131,7 @@ theorem interiorInclusion_symm_isometric_of_eq
     (lt_of_le_of_lt zero_le hx)
   have hsrc : x ∈ (interiorInclusion W).symm.source :=
     mem_interiorInclusion_target W hint
-  have hd : ENNReal.ofReal 5 ≤ distanceToBoundary W g ((interiorInclusion W).symm x) := by
+  have hd : ENNReal.ofReal 5 ≤ Collapse.distanceToBoundary W g ((interiorInclusion W).symm x) := by
     rw [val_interiorInclusion_symm W hint]
     exact hx.le
   rw [heq _ hd]
@@ -139,13 +139,13 @@ theorem interiorInclusion_symm_isometric_of_eq
 
 theorem image_val_riemannianBallOf_completion
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
-    (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+    (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ Collapse.distanceToBoundary W g x →
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (q : W.pieceInterior ⊤) {r : ℝ} (hr : 0 ≤ r)
-    (hq : ENNReal.ofReal (r + 5) ≤ distanceToBoundary W g q) :
+    (hq : ENNReal.ofReal (r + 5) ≤ Collapse.distanceToBoundary W g q) :
     Subtype.val '' riemannianBallOf ĝ q r = riemannianBallOf g q.val r := by
   set Φ := (interiorInclusion W).symm with hΦ
-  have h5 : ∀ x ∈ riemannianBallOf g q.val r, ENNReal.ofReal 5 < distanceToBoundary W g x :=
+  have h5 : ∀ x ∈ riemannianBallOf g q.val r, ENNReal.ofReal 5 < Collapse.distanceToBoundary W g x :=
     fun x hx => DifferentialGeometry.Geometry.Boundary.ofReal_add_lt_distanceToBoundary W g hr (by norm_num : (0 : ℝ) ≤ 5) hq hx
   have hint : ∀ x ∈ riemannianBallOf g q.val r, x ∈ W.model.interior W.Carrier :=
     fun x hx => DifferentialGeometry.Geometry.Boundary.mem_interior_of_distanceToBoundary_pos W g
@@ -161,19 +161,19 @@ theorem image_val_riemannianBallOf_completion
 
 theorem riemannianEDistOf_completion_eq
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
-    (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+    (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ Collapse.distanceToBoundary W g x →
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (q : W.pieceInterior ⊤) {r : ℝ} (hr : 0 ≤ r)
-    (hq : ENNReal.ofReal (r + 5) ≤ distanceToBoundary W g q) {x y : W.pieceInterior ⊤}
+    (hq : ENNReal.ofReal (r + 5) ≤ Collapse.distanceToBoundary W g q) {x y : W.pieceInterior ⊤}
     (hx : x ∈ riemannianBallOf ĝ q (r / 4)) (hy : y ∈ riemannianBallOf ĝ q (r / 4)) :
     riemannianEDistOf ĝ x y = riemannianEDistOf g x.val y.val := by
   set Φ := (interiorInclusion W).symm with hΦ
-  have h5 : ∀ z ∈ riemannianBallOf g q.val r, ENNReal.ofReal 5 < distanceToBoundary W g z :=
+  have h5 : ∀ z ∈ riemannianBallOf g q.val r, ENNReal.ofReal 5 < Collapse.distanceToBoundary W g z :=
     fun z hz => DifferentialGeometry.Geometry.Boundary.ofReal_add_lt_distanceToBoundary W g hr (by norm_num : (0 : ℝ) ≤ 5) hq hz
   have hsource : riemannianBallOf g q.val r ⊆ Φ.source := fun z hz =>
     mem_interiorInclusion_target W (DifferentialGeometry.Geometry.Boundary.mem_interior_of_distanceToBoundary_pos W g
       (lt_of_le_of_lt zero_le (h5 z hz)))
-  have hq4 : ENNReal.ofReal (r / 4 + 5) ≤ distanceToBoundary W g q :=
+  have hq4 : ENNReal.ofReal (r / 4 + 5) ≤ Collapse.distanceToBoundary W g q :=
     (ENNReal.ofReal_le_ofReal (by linarith)).trans hq
   have hball := image_val_riemannianBallOf_completion W g ĝ heq q (by linarith) hq4
   have hx' : x.val ∈ riemannianBallOf g q.val (r / 4) := hball ▸ ⟨x, hx, rfl⟩
@@ -184,14 +184,14 @@ theorem riemannianEDistOf_completion_eq
 
 private theorem riemannianEDistOf_val_eq_of_mem_quarterBall
     (x : W.pieceInterior ⊤) {s : ℝ}
-    (hsd : ENNReal.ofReal s ≤ distanceToBoundary W g x) {y z : W.pieceInterior ⊤}
+    (hsd : ENNReal.ofReal s ≤ Collapse.distanceToBoundary W g x) {y z : W.pieceInterior ⊤}
     (hy : y.val ∈ riemannianBallOf g x.val (s / 4))
     (hz : z.val ∈ riemannianBallOf g x.val (s / 4)) :
-    riemannianEDistOf g y.val z.val = riemannianEDistOf (pieceInteriorMetric W g ⊤) y z := by
+    riemannianEDistOf g y.val z.val = riemannianEDistOf (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) y z := by
   set Φ := (interiorInclusion W).symm with hΦ
   have hsource : riemannianBallOf g x.val s ⊆ Φ.source := fun w hw =>
-    mem_interiorInclusion_target W (riemannianBallOf_subset_interior W g hsd hw)
-  have h := DifferentialGeometry.Geometry.riemannianEDistOf_map_eq_of_isometricOn g (pieceInteriorMetric W g ⊤) Φ hsource
+    mem_interiorInclusion_target W (Collapse.riemannianBallOf_subset_interior W g hsd hw)
+  have h := DifferentialGeometry.Geometry.riemannianEDistOf_map_eq_of_isometricOn g (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) Φ hsource
     (fun w hw v => (interiorInclusion_symm_isometric W g w (hsource hw) v v).symm)
     hy hz
   rw [hΦ, interiorInclusion_symm_val W y, interiorInclusion_symm_val W z] at h
@@ -223,9 +223,9 @@ private theorem riemannianEDistOf_val_le_of_local
 
 theorem riemannianEDistOf_val_le_pieceInterior [ConnectedSpace W.Carrier]
     (a b : W.pieceInterior ⊤) :
-    riemannianEDistOf g a.val b.val ≤ riemannianEDistOf (pieceInteriorMetric W g ⊤) a b := by
+    riemannianEDistOf g a.val b.val ≤ riemannianEDistOf (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) a b := by
   have := connectedSpace_pieceInterior_top W
-  refine riemannianEDistOf_val_le_of_local W g (pieceInteriorMetric W g ⊤) ?_ a b
+  refine riemannianEDistOf_val_le_of_local W g (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) ?_ a b
   intro x
   obtain ⟨s, hs, hsd⟩ := exists_pos_ofReal_le_distanceToBoundary W g x
   let U : Set (W.pieceInterior ⊤) := Subtype.val ⁻¹' riemannianBallOf g x.val (s / 4)
@@ -242,7 +242,7 @@ theorem riemannianEDistOf_val_le_pieceInterior [ConnectedSpace W.Carrier]
 theorem riemannianEDistOf_val_le_completion [ConnectedSpace W.Carrier]
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (a b : W.pieceInterior ⊤) :
     riemannianEDistOf g a.val b.val ≤ riemannianEDistOf ĝ a b := by
   refine (riemannianEDistOf_val_le_pieceInterior W g a b).trans ?_
@@ -255,9 +255,9 @@ theorem riemannianEDistOf_val_le_completion [ConnectedSpace W.Carrier]
       (by
         rw [ENNReal.toReal_ofReal ENNReal.toReal_nonneg]
         exact lt_add_of_pos_right _ hε)
-  have hsub := Metric.riemannianBallOf_subset_of_inner_le_mul ĝ (pieceInteriorMetric W g ⊤) a
+  have hsub := Metric.riemannianBallOf_subset_of_inner_le_mul ĝ (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) a
     (r := r) (Q := 1) one_pos (fun q _ v => by rw [one_mul]; exact hle q v)
-  have hlt : riemannianEDistOf (pieceInteriorMetric W g ⊤) a b < ENNReal.ofReal r := by
+  have hlt : riemannianEDistOf (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤) a b < ENNReal.ofReal r := by
     have := hsub hb
     rwa [Real.sqrt_one, one_mul] at this
   refine hlt.le.trans (le_of_eq ?_)
@@ -268,7 +268,7 @@ end Inclusion
 
 end Interior
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Boundary
 
 namespace DifferentialGeometry.Geometry.Boundary
 
@@ -278,24 +278,24 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.interiorCharted
-  DifferentialGeometry.Geometry.Collapse.interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted
+  DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 theorem exists_complete_metric_eqOn_ge_of_isCompact
     (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) {a : ℝ} (ha : 0 < a) :
     ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤), ∃ O : Set (W.pieceInterior ⊤),
       DifferentialGeometry.RiemannianMetricComplete ĝ ∧ IsOpen O ∧
       {x : W.pieceInterior ⊤ | ENNReal.ofReal a ≤ distanceToBoundary W g x} ⊆ O ∧
-      (∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
+      (∀ x ∈ O, ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) ∧
       ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v := by
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v := by
   obtain ⟨ĝ, O, hcomplete, hO, hKO, heq, hle⟩ :=
-    exists_riemannianMetricComplete_eqOn_of_isCompact (pieceInteriorMetric W g ⊤)
+    exists_riemannianMetricComplete_eqOn_of_isCompact (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤)
       (isCompact_le_distanceToBoundary W g ha)
   exact ⟨ĝ, O, hcomplete, hO, hKO, heq, hle⟩
 
@@ -305,7 +305,7 @@ private theorem completion_distance_clauses
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hcomplete : DifferentialGeometry.RiemannianMetricComplete ĝ)
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) :
+      (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) :
     have := connectedSpace_pieceInterior_top W
     letI := inducedMetricSpace ĝ
     CompleteSpace (W.pieceInterior ⊤) ∧
@@ -329,12 +329,12 @@ theorem exists_complete_metric_eqOn_ge_distanceToBoundary
     ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤),
       DifferentialGeometry.RiemannianMetricComplete ĝ ∧
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal a ≤ distanceToBoundary W g x →
-        ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
+        ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) ∧
       (∃ O : Set (W.pieceInterior ⊤), IsOpen O ∧
         {x : W.pieceInterior ⊤ | ENNReal.ofReal a ≤ distanceToBoundary W g x} ⊆ O ∧
-        ∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
+        ∀ x ∈ O, ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) ∧
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
       (∀ [ConnectedSpace W.Carrier],
         have := connectedSpace_pieceInterior_top W
         letI := inducedMetricSpace ĝ
@@ -357,7 +357,7 @@ theorem nonempty_interiorOrientation (W : CompactCarrier.{u}) :
     W.orientation.restrictOpen (W.pieceInterior ⊤)
   have hdim : Module.finrank ℝ E3 = 3 := by simp
   let o₁ : ManifoldOrientation W.model (W.pieceInterior ⊤) (Module.finrank ℝ E3) :=
-    ConnectedSum.SeamOrientation.reindexManifoldOrientation W.model (finCongr hdim.symm) o₀
+    DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation W.model (finCongr hdim.symm) o₀
   let so := DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation
     W.model o₁
   let F := (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph W.model ∞
@@ -369,6 +369,6 @@ theorem nonempty_interiorOrientation (W : CompactCarrier.{u}) :
   obtain ⟨O, -⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
       (𝓡 3) so'
-  exact ⟨ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr hdim) O⟩
+  exact ⟨DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡 3) (finCongr hdim) O⟩
 
 end DifferentialGeometry.Geometry.Boundary

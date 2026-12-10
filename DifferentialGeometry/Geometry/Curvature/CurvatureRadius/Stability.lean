@@ -18,10 +18,10 @@ noncomputable section
 
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open Curvature DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 
 universe uE uH uM uF uH' uN
@@ -51,7 +51,7 @@ theorem exists_pos_curvatureRadius_close_of_pullback_metricDerivNorm_le
           metricDerivNorm k (localPullMetric h (fun y : U => Φ y) hΦ)
             (G.restrictOpen U) (G.restrictOpen U) x ≤ δ) →
         (∀ x ∈ K, ∀ v w : TangentSpace I x, LinearIndependent ℝ ![v, w] →
-          sectionalCurvature G (x : M) v w = -κ) →
+          Riemann.SectionalCurvature.sectionalCurvature G (x : M) v w = -κ) →
         curvatureRadius h (Φ p) ≠ ⊤ ∧
           |(curvatureRadius h (Φ p)).toReal - 1 / Real.sqrt κ| < ε := by
   obtain ⟨η, hη, _, hρ⟩ := exists_sectional_tolerance_curvatureRadius_close hκ hε
@@ -61,9 +61,9 @@ theorem exists_pos_curvatureRadius_close_of_pullback_metricDerivNorm_le
   intro E _ _ _ H _ I _ M _ _ _ _ F _ _ _ H' _ J _ N _ _ _ _ Φ U hU G h K p
     hΦ hdim hcapture hsmall hsec
   have hall (y : N) (hy : y ∈ riemannianBallOf h (Φ p) (1 / Real.sqrt κ)) :
-      SectionalBoundedBelowAt h y (-(κ + η)) ∧
+      Comparison.SectionalBoundedBelowAt h y (-(κ + η)) ∧
         ∀ v w : TangentSpace J y, LinearIndependent ℝ ![v, w] →
-          sectionalCurvature h y v w ≤ -(κ - η) := by
+          Riemann.SectionalCurvature.sectionalCurvature h y v w ≤ -(κ - η) := by
     obtain ⟨x, hx, rfl⟩ := hcapture hy
     exact hpinch E H I M F H' J N Φ U hU G h x (hsmall x hx) (hsec x hx)
   apply hρ F H' J N h (Φ p) (fun y hy => (hall y hy).1)
@@ -108,7 +108,7 @@ theorem exists_pos_curvatureRadius_close_of_raw_pullback_derivatives
                   (c • localPullInner h (Φ : M → N) y - G.inner y)).uncurryLeft) k x) ≤ δ) →
         (∀ x ∈ riemannianClosedBallOf G p (2 / Real.sqrt κ),
           ∀ v w : TangentSpace I x, LinearIndependent ℝ ![v, w] →
-            sectionalCurvature G x v w = -κ) →
+            Riemann.SectionalCurvature.sectionalCurvature G x v w = -κ) →
         curvatureRadius (scaleMetric c hc h) (Φ p) ≠ ⊤ ∧
           |(curvatureRadius (scaleMetric c hc h) (Φ p)).toReal - 1 / Real.sqrt κ| < ε := by
   obtain ⟨δρ, hδρ, hρ⟩ := exists_pos_curvatureRadius_close_of_pullback_metricDerivNorm_le hκ hε
@@ -134,7 +134,7 @@ theorem exists_pos_curvatureRadius_close_of_raw_pullback_derivatives
     (fun y => Φ.isLocalDiffeomorphAt I J ∞ (hU y.property))
   have hzero (x : M) (hx : x ∈ riemannianClosedBallOf G p (2 / Real.sqrt κ)) :=
     (hsmall x hx 0 (by omega)).trans (min_le_right _ _)
-  have hcapture0 := PartialDiffeomorph.riemannianBall_subset_image_of_metric_lower G
+  have hcapture0 := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBall_subset_image_of_metric_lower G
     (scaleMetric c hc h) Φ p (by norm_num : (0 : ℝ) < 3 / 2) hbuffer hcpt hsource
     (fun x hx v => by
       have hb := (scaled_pullback_inner_bounds_of_tensor0SFiberNorm_le G h
@@ -158,7 +158,7 @@ theorem exists_pos_curvatureRadius_close_of_raw_pullback_derivatives
     exact ⟨⟨x, hsource hxball⟩, hxball, hxy⟩
   apply hρ E H I M F H' J N Φ U hU G (scaleMetric c hc h) K pU hdim hcapture
   · intro x hx k hk
-    rw [metricDerivNorm_scaled_localPullMetric_eq_raw G h (Φ : M → N) U hΦ c hc k x]
+    rw [DerivativeNorm.metricDerivNorm_scaled_localPullMetric_eq_raw G h (Φ : M → N) U hΦ c hc k x]
     exact (hsmall x hx k hk).trans (min_le_left _ _)
   · intro x hx v w hvw
     exact hsec x hx v w hvw
@@ -179,12 +179,12 @@ theorem sectional_pinching_of_exact_cusp_model (G : SmoothRiemannianMetric I M) 
     (hconst : ∀ u v : TangentSpace I x,
       metricRm04StandardAt G x u v v u =
         -(1 / 4 : ℝ) * (G.inner x u u * G.inner x v v - (G.inner x u v) ^ 2)) :
-    SectionalBoundedBelowAt G x (-(1 / 2)) ∧
+    Comparison.SectionalBoundedBelowAt G x (-(1 / 2)) ∧
       ∀ u v : TangentSpace I x,
         metricRm04StandardAt G x u v v u ≤
           -((1 / 8 : ℝ) * (G.inner x u u * G.inner x v v - (G.inner x u v) ^ 2)) :=
   cusp_sectional_pinching_of_small_metric_derivatives G G x (by norm_num) hK
-    (fun k _ => (metricDerivNorm_self k G G x).le) hmodel hconst
+    (fun k _ => (DerivativeNorm.metricDerivNorm_self k G G x).le) hmodel hconst
 
 theorem curvatureRadius_lt_three_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (p : M) {ε K : ℝ} (hε : ε ≤ 1 / 4000) (hK : K ≤ 10)
@@ -225,4 +225,4 @@ theorem one_le_curvatureRadius_of_small_metric_derivatives
       Real.sq_sqrt (metric_inner_self_nonneg g q v)] at h2
   nlinarith
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

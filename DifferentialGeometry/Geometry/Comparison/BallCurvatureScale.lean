@@ -50,10 +50,10 @@ theorem exists_curvature_scale_of_ball_lower_bounds (g : ∀ i, SmoothRiemannian
     (p : ∀ i, X i) {L ε : ℕ → ℝ} (hL : Tendsto L atTop atTop) (hε0 : ∀ i, 0 ≤ ε i)
     (hε : Tendsto ε atTop (𝓝 0))
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
-      Riemannian.SectionalBoundedBelowAt (g i) y (-ε i)) :
+      Comparison.SectionalBoundedBelowAt (g i) y (-ε i)) :
     ∃ Hs : ℕ → ℝ, Tendsto Hs atTop atTop ∧ (∀ i, Hs i ≤ L i) ∧
       ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (Hs i),
-        Riemannian.SectionalBoundedBelowAt (g i) y (-(Hs i ^ 2)⁻¹) := by
+        Comparison.SectionalBoundedBelowAt (g i) y (-(Hs i ^ 2)⁻¹) := by
   obtain ⟨Hs, hHs, hHL, hHε⟩ :=
     DifferentialGeometry.Analysis.exists_tendsto_atTop_le_and_inv_sq_le (l := atTop) hL hε0 hε
   refine ⟨Hs, hHs, hHL, fun i y hy => ?_⟩

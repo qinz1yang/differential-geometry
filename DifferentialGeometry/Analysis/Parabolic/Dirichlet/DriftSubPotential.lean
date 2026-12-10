@@ -13,15 +13,15 @@ open scoped ContDiff InnerProductSpace Manifold RealInnerProductSpace Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator.WithBoundary
   (tangentSectionAction_grad_g_with_boundary_eq_inner)
-open DifferentialGeometry.Integral.DivergenceTheorem (tangentSectionAction)
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative (tangentSectionAction)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -70,7 +70,7 @@ noncomputable def dirichletDriftSubPotential
       (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
     (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯) :
     DirichletHs q 0 →L[ℝ] DirichletHs q (-1) :=
-  dirichletL2BilinearFormToHs q (dirichletDriftSubPotentialForm q Y a)
+  DirichletHs.dirichletL2BilinearFormToHs q (dirichletDriftSubPotentialForm q Y a)
 
 private theorem norm_dirichletDriftSubPotentialAdjoint_le
     (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
@@ -153,7 +153,7 @@ theorem norm_dirichletDriftSubPotential_le_of_bound
           (leviCivitaConnection (I := DriftSubPotential.halfSpaceModel n) q) Y x + a x| ≤ C) :
     ‖dirichletDriftSubPotential q Y a‖ ≤
       Real.sqrt B + C * ‖H1ComplDirichletToLp q‖ := by
-  exact (dirichletL2BilinearFormToHs_norm_le q
+  exact (DirichletHs.dirichletL2BilinearFormToHs_norm_le q
     (dirichletDriftSubPotentialForm q Y a)).trans
       (norm_dirichletDriftSubPotentialForm_le_of_bound q Y a hB hY hC hcoeff)
 
@@ -240,9 +240,9 @@ theorem dirichletHsNegOneEquivH1Dual_driftSubPotential
       (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
     (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     (u : DirichletHs q 0) :
-    dirichletHsNegOneEquivH1Dual q (dirichletDriftSubPotential q Y a u) =
+    DirichletHs.dirichletHsNegOneEquivH1Dual q (dirichletDriftSubPotential q Y a u) =
       dirichletDriftSubPotentialForm q Y a (dirichletHsZeroEquivL2 q u) := by
-  exact dirichletHsNegOneEquivH1Dual_l2BilinearFormToHs q
+  exact DirichletHs.dirichletHsNegOneEquivH1Dual_l2BilinearFormToHs q
     (dirichletDriftSubPotentialForm q Y a) u
 
 theorem dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth
@@ -251,7 +251,7 @@ theorem dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth
       (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
     (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     (u v : SmoothScalarDirichlet q) :
-    dirichletHsNegOneEquivH1Dual q
+    DirichletHs.dirichletHsNegOneEquivH1Dual q
         (dirichletDriftSubPotential q Y a
           ((dirichletHsZeroEquivL2 q).symm (smoothToLpDirichlet q u)))
         (smoothToH1ComplDirichlet q v) =
@@ -307,7 +307,7 @@ theorem dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth_right
       (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
     (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     (u : DirichletHs q 0) (v : SmoothScalarDirichlet q) :
-    dirichletHsNegOneEquivH1Dual q (dirichletDriftSubPotential q Y a u)
+    DirichletHs.dirichletHsNegOneEquivH1Dual q (dirichletDriftSubPotential q Y a u)
         (smoothToH1ComplDirichlet q v) =
       -∫ x, dirichletHsZeroEquivL2 q u x *
         (tangentSectionAction (I := DriftSubPotential.halfSpaceModel n) Y v.toFun x +

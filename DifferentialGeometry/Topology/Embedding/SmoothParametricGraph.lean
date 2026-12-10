@@ -27,7 +27,7 @@ private theorem isLocalDiffeomorphAt_of_contDiffOn_invertible
       hD ContinuousLinearEquiv.isOpen
   have hsm : ContMDiffOn 𝓘(ℝ, W) 𝓘(ℝ, W) ∞ A V :=
     (hA.mono inter_subset_left).contMDiffOn
-  apply DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty hV hsm
+  apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty hV hsm
     (fun y hy => ?_) ⟨z, hz, hinv⟩
   simpa only [writtenInExtChartAt, extChartAt_model_space_eq_id,
     PartialEquiv.refl_symm, PartialEquiv.refl_coe, Function.id_comp,

@@ -10,10 +10,9 @@ set_option autoImplicit false
 noncomputable section
 
 open MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -78,4 +77,4 @@ theorem riemannianVolumeDensity_close (gInf : SmoothRiemannianMetric I M) (η : 
     nlinarith only [this, hη]
   · linarith
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

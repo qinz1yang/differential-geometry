@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeckSideData
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -28,10 +28,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-  {p : N} {epsilon : ℝ} {W : SpatialNeckWitness h yStar p epsilon}
+
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+  {p : N} {epsilon : ℝ} {W : SpatialNeck.SpatialNeckWitness h yStar p epsilon}
   (D : SpatialNeckSideData W)
 
 theorem busemann_outward_ge (hEnorm : IsMetricNorm (I := I) h)
@@ -87,6 +87,6 @@ theorem busemann_outward_lt (hEnorm : IsMetricNorm (I := I) h)
   have hbound := D.busemann_outward_ge hEnorm hsmall hsec hc hq
   linarith
 
-end SpatialNeckSideData
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeckSideData

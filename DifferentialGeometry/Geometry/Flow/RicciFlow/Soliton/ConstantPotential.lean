@@ -65,6 +65,6 @@ theorem canonicalMetric_const
     {t : Real} (ht : t ∈ canonicalTimeDomain sigma) :
     canonicalMetric g (ContMDiffMap.const c) sigma hcomplete hsol ht =
       scaleMetric (1 - sigma * t) (mem_canonicalTimeDomain_iff.mp ht) g := by
-  rw [canonicalMetric, canonicalFlowDiffeomorph_const, Diffeomorph.pullbackMetric_refl]
+  rw [canonicalMetric, canonicalFlowDiffeomorph_const, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
 
 end DifferentialGeometry.RicciFlow.Soliton

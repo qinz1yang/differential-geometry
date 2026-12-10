@@ -20,13 +20,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 
@@ -86,7 +86,7 @@ def appendBoundaryTori {K : CompactCarrier.{u}} {n : ℕ}
     (hcd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (Γ : PartialDiffeomorph halfCollarModel K.model (Torus × EuclideanHalfSpace 1) K.Carrier ∞)
     (hΓs : Γ.source = halfCollarSource) (hΓb : ∀ t, K.model.IsBoundaryPoint (Γ (t, halfZero)))
-    (hΓd : ∀ j, Disjoint (c j).target Γ.target) : BoundaryTori K (n + 1) where
+    (hΓd : ∀ j, Disjoint (c j).target Γ.target) : Geometrization.GraphPresentation.BoundaryTori K (n + 1) where
   collar := Fin.lastCases Γ c
   source_eq j := by
     induction j using Fin.lastCases with
@@ -130,7 +130,7 @@ theorem appendBoundaryTori_image {K : CompactCarrier.{u}} {n : ℕ}
   have hcc : ∀ j, (appendBoundaryTori c hcs hcb hcd Γ hΓs hΓb hΓd).collar (Fin.castSucc j) =
       c j := fun j => by simp only [appendBoundaryTori, Fin.lastCases_castSucc]
   ext x
-  simp only [BoundaryTori.image, BoundaryTori.torusMap, mem_iUnion, mem_union, mem_range]
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, Geometrization.GraphPresentation.BoundaryTori.torusMap, mem_iUnion, mem_union, mem_range]
   constructor
   · rintro ⟨j, t, ht⟩
     induction j using Fin.lastCases with
@@ -177,11 +177,11 @@ theorem boundary_eq_of_embedding_relative {C K : CompactCarrier.{u}} {ι : K.Car
     exact hι he ▸ hy
 
 theorem exists_drilledCarrier_boundaryTori (C : CompactCarrier.{u}) {n : ℕ}
-    (E : BoundaryTori C n) (hE : C.model.boundary C.Carrier = E.image)
+    (E : Geometrization.GraphPresentation.BoundaryTori C n) (hE : C.model.boundary C.Carrier = E.image)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model (PlaneLift.{u} × Circle) C.Carrier ∞)
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
     (hI : φ.target ⊆ C.interior) :
-    ∃ (K : CompactCarrier.{u}) (ι : K.Carrier → C.Carrier) (EK : BoundaryTori K (n + 1))
+    ∃ (K : CompactCarrier.{u}) (ι : K.Carrier → C.Carrier) (EK : Geometrization.GraphPresentation.BoundaryTori K (n + 1))
       (δ : ℝ) (hδ : 0 < δ), δ ≤ 1 ∧
       IsSmoothEmbedding K.model C.model ∞ ι ∧
       range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ ∧
@@ -341,18 +341,18 @@ section Ports
 
 variable {C K : CompactCarrier.{u}} {n : ℕ}
 
-def drilledPort (E : BoundaryTori C n) (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
+def drilledPort (E : Geometrization.GraphPresentation.BoundaryTori C n) (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
     {δ : ℝ} (hδ : 0 < δ) (j : Fin n) :
     PartialDiffeomorph halfCollarModel K.model (Torus × EuclideanHalfSpace 1) K.Carrier ∞ :=
   (shrinkHalfCollar hδ (E.collar j)).trans O
 
-theorem drilledPort_source (E : BoundaryTori C n)
+theorem drilledPort_source (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞) {δ : ℝ} (hδ : 0 < δ)
     (hδ1 : δ ≤ 1) (hsO : ∀ j, (shrinkHalfCollar hδ (E.collar j)).target ⊆ O.source)
     (j : Fin n) : (drilledPort E O hδ j).source = halfCollarSource :=
   transportCollar_source O _ (shrinkHalfCollar_source hδ hδ1 (E.source_eq j)) (hsO j)
 
-theorem drilledPort_apply (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledPort_apply (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
     (hO : ∀ x, x ∈ O.source → ι (O x) = x) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hsO : ∀ j, (shrinkHalfCollar hδ (E.collar j)).target ⊆ O.source) (j : Fin n)
@@ -360,7 +360,7 @@ theorem drilledPort_apply (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     ι (drilledPort E O hδ j p) = shrinkHalfCollar hδ (E.collar j) p :=
   transportCollar_apply ι O hO _ (shrinkHalfCollar_source hδ hδ1 (E.source_eq j)) (hsO j) p hp
 
-theorem drilledPort_zero (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledPort_zero (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
     (hO : ∀ x, x ∈ O.source → ι (O x) = x) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hsO : ∀ j, (shrinkHalfCollar hδ (E.collar j)).target ⊆ O.source) (j : Fin n)
@@ -369,13 +369,13 @@ theorem drilledPort_zero (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     shrinkHalfCollar_apply, halfSpaceScale_halfZero]
   rfl
 
-theorem drilledPort_target (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledPort_target (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
     (hO : ∀ x, x ∈ O.source → ι (O x) = x) {δ : ℝ} (hδ : 0 < δ) (j : Fin n) {x : K.Carrier}
     (hx : x ∈ (drilledPort E O hδ j).target) : ι x ∈ (E.collar j).target :=
   shrinkHalfCollar_target_subset hδ (E.collar j) (transportCollar_target ι O hO _ hx)
 
-theorem drilledPort_boundary (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledPort_boundary (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
@@ -386,7 +386,7 @@ theorem drilledPort_boundary (E : BoundaryTori C n) {ι : K.Carrier → C.Carrie
   rw [drilledPort_zero E O hO hδ hδ1 hsO j t]
   exact E.boundary_zero j t
 
-theorem drilledPort_disjoint (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledPort_disjoint (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
     (hO : ∀ x, x ∈ O.source → ι (O x) = x) {δ : ℝ} (hδ : 0 < δ) :
     Pairwise fun i j => Disjoint (drilledPort E O hδ i).target (drilledPort E O hδ j).target := by
@@ -396,7 +396,7 @@ theorem drilledPort_disjoint (E : BoundaryTori C n) {ι : K.Carrier → C.Carrie
   exact Set.disjoint_left.mp (E.disjoint hij) (drilledPort_target E O hO hδ i hxi)
     (drilledPort_target E O hO hδ j hxj)
 
-def drilledBoundaryTori (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier} (hι : Injective ι)
+def drilledBoundaryTori (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier} (hι : Injective ι)
     {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
@@ -404,11 +404,11 @@ def drilledBoundaryTori (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier} (h
     (hsO : ∀ j, (shrinkHalfCollar hδ (E.collar j)).target ⊆ O.source)
     (Γ : PartialDiffeomorph halfCollarModel K.model (Torus × EuclideanHalfSpace 1) K.Carrier ∞)
     (hΓs : Γ.source = halfCollarSource) (hΓb : ∀ t, K.model.IsBoundaryPoint (Γ (t, halfZero)))
-    (hΓd : ∀ j, Disjoint (drilledPort E O hδ j).target Γ.target) : BoundaryTori K (n + 1) :=
+    (hΓd : ∀ j, Disjoint (drilledPort E O hδ j).target Γ.target) : Geometrization.GraphPresentation.BoundaryTori K (n + 1) :=
   appendBoundaryTori (drilledPort E O hδ) (drilledPort_source E O hδ hδ1 hsO)
     (drilledPort_boundary E hι hbK O hO hδ hδ1 hsO) (drilledPort_disjoint E O hO hδ) Γ hΓs hΓb hΓd
 
-theorem drilledBoundaryTori_castSucc (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledBoundaryTori_castSucc (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
@@ -421,7 +421,7 @@ theorem drilledBoundaryTori_castSucc (E : BoundaryTori C n) {ι : K.Carrier → 
       drilledPort E O hδ j := by
   simp only [drilledBoundaryTori, appendBoundaryTori, Fin.lastCases_castSucc]
 
-theorem drilledBoundaryTori_last (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledBoundaryTori_last (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
@@ -433,7 +433,7 @@ theorem drilledBoundaryTori_last (E : BoundaryTori C n) {ι : K.Carrier → C.Ca
     (drilledBoundaryTori E hι hbK O hO hδ hδ1 hsO Γ hΓs hΓb hΓd).collar (Fin.last n) = Γ := by
   simp only [drilledBoundaryTori, appendBoundaryTori, Fin.lastCases_last]
 
-private theorem drilledBoundaryTori_image (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+private theorem drilledBoundaryTori_image (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
@@ -447,7 +447,7 @@ private theorem drilledBoundaryTori_image (E : BoundaryTori C n) {ι : K.Carrier
         range fun t : Torus => Γ (t, halfZero) :=
   appendBoundaryTori_image _ _ _ _ _ _ _ _
 
-theorem drilledBoundaryTori_boundary (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledBoundaryTori_boundary (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) (newC : Torus → C.Carrier)
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ range newC)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
@@ -466,7 +466,7 @@ theorem drilledBoundaryTori_boundary (E : BoundaryTori C n) {ι : K.Carrier → 
     (fun j t => drilledPort E O hδ j (t, halfZero)) (drilledPort_zero E O hO hδ hδ1 hsO)
     newC (fun t => Γ (t, halfZero)) hnew hbC hbK
 
-theorem drilledBoundaryTori_disjoint_blocks (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+theorem drilledBoundaryTori_disjoint_blocks (E : Geometrization.GraphPresentation.BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)

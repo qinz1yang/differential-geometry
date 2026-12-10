@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.D
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -33,12 +32,12 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem e0Field_cost_any {Idx : Type*} [Fintype Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     StarSum2Cost (I := I) Idx S D t 0 (e0Field (I := I) S t)
       (12 * (Fintype.card Idx : Real) ^ 2) := by
   unfold e0Field
@@ -61,7 +60,7 @@ def rmBaseReact {Idx : Type*} [Fintype Idx]
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem e0Field_comp_any {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
       (S.metric t).inner x (basis i) (basis j) =
@@ -69,7 +68,7 @@ theorem e0Field_comp_any {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (m : Fin 4 -> Idx) :
     e0Field (I := I) S t x (fun p => basis (m p)) =
       rmBaseReact
-        (fun q => nablaKRm04Field (I := I) S t 0 x (fun p => basis (q p))) m := by
+        (fun q => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x (fun p => basis (q p))) m := by
   have hev :
       e0Field (I := I) S t x (fun p => basis (m p)) =
         -2 * starBaseField (I := I) S t 0 0 0 0 btPermE x (fun p => basis (m p))

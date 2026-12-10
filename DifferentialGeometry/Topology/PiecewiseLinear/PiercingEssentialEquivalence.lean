@@ -34,12 +34,12 @@ theorem piercing_generators_of_essential_second
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') {i : ℕ} (hi : i < cnt e)
     (hess : ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).2 '' Bb e) :
-    CarriesFundamentalGroupOnto (Pg e i) (Sp e) ∧
-      CarriesFundamentalGroupOnto (Pg e i) (Tp e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i) (Sp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i) (Tp e) ∧
       ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).1 '' Aa e := by
   obtain ⟨j, hj, hjS, -, hjess⟩ :=
     exists_piercing_circle_carrying_generators hprep hpack e
-  have hSp : CarriesFundamentalGroupOnto (Pg e i) (Sp e) := by
+  have hSp : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i) (Sp e) := by
     by_cases hij : i = j
     · exact hij ▸ hjS
     · obtain ⟨P, u, φ, -, hu, hφ, hφP, hband, hzero, hone⟩ :=

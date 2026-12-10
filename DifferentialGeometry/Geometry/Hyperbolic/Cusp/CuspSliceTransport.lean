@@ -13,10 +13,10 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapCompositio
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped ContinuousMap
 
 def cuspHeightPath (r s : EuclideanHalfSpace 1) : Path r s where

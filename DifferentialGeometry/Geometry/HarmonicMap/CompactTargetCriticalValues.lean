@@ -41,7 +41,7 @@ theorem IsMorreyDisk.compact_preimage_and_finite_critical_values_away_trace
     have hle : ‖(x : ℂ)‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
     by_contra hnot
     have hnorm : ‖(x : ℂ)‖ = 1 := le_antisymm hle (le_of_not_gt hnot)
-    obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hnorm
+    obtain ⟨θ, hθ⟩ := Calculus.exists_diskBoundary_eq_of_norm_eq_one hnorm
     have hxθ : diskBoundary θ = x := Subtype.ext hθ
     obtain ⟨σ, _, htrace⟩ := hq.trace
     have hvalue : q (diskBoundary θ) = γ (σ θ) :=

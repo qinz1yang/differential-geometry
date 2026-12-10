@@ -9,8 +9,7 @@ public import DifferentialGeometry.Geometry.Operator.JetComparison
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
+open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff InnerProductSpace BigOperators
@@ -73,11 +72,11 @@ theorem normalize_bivectorDifferentialAt_spec
   let q := bivectorDifferentialAt F x B
   have hq : ‖q‖ ^ 2 = h.inner x (gradFun h F x) (gradFun h F x) :=
     norm_sq_bivectorDifferentialAt h F x B hB
-  have heq : MetricUniformEquivalentOn {x} g h 2 :=
+  have heq : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn {x} g h 2 :=
     metricUniformEquivalentOn_of_metricDerivNorm_le_half {x} g h (by
       simpa using hmetric.trans hε)
   have hl := inner_gradFun_le_of_metricUniformEquivalentOn h g
-    (metricUniformEquivalentOn_symm heq) F (Set.mem_singleton x)
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_symm heq) F (Set.mem_singleton x)
   rw [hunit, ← hq] at hl
   have hq0 : q ≠ 0 := by
     intro hz

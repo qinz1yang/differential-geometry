@@ -10,14 +10,14 @@ noncomputable section
 open Bundle Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_metricSpace_closedBall
     (g : SmoothRiemannianMetric I M) (q : M) {r : ℝ} :
@@ -44,7 +44,7 @@ theorem exists_metricSpace_closedBall
   let m := EMetricSpace.toMetricSpace hfin
   exact ⟨m, rfl, fun _ _ => rfl⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance
 
 namespace DifferentialGeometry.Geometry.Metric
 

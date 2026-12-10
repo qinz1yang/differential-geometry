@@ -28,7 +28,7 @@ theorem IsPLHomeomorphInto.exists_cylinder_with_marked_meridian
     {f : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
     (hf : IsPLHomeomorphOn f (J ×ˢ Q) (frontier R.space)) (y : Q)
     {S : Set M} (hS : IsTopologicalSolidTorus S) (hRS : u '' R.space ⊆ S)
-    (hgen : CarriesFundamentalGroupOnto
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto
       ((u ∘ f) '' (J ×ˢ {(y : EuclideanSpace ℝ (Fin 3))})) S) :
     ∃ (g' : E × ℝ → EuclideanSpace ℝ (Fin 3))
       (q : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)),
@@ -135,7 +135,7 @@ theorem exists_marked_filling_meridian_disk
   obtain ⟨J, Q', f, p, hJ, hQ, hf, hp, hinj, hPg₀, hPg₁⟩ :=
     exists_marked_filling_boundary_coordinates hprep hpack e hi hj hij hiess hjess
       hF hu hC hRP hRT hfront
-  have hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {p 0})) (Sp e) := by
+  have hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {p 0})) (Sp e) := by
     rw [← hPg₀]
     exact (piercing_generators_of_essential_second hprep hpack e hi hiess).1
   have hRS := hRT.trans

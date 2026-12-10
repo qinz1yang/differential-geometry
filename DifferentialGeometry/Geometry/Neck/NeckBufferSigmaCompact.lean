@@ -6,11 +6,11 @@ public import DifferentialGeometry.Geometry.Neck.StaticCap
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
-instance instNeckBufferSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
+instance instNeckBufferSigmaCompact (δ : ℝ) : SigmaCompactSpace (StaticCap.neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
-      (neckBuffer δ).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen StaticCap.NeckCylinderModel
+      (StaticCap.neckBuffer δ).isOpen)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

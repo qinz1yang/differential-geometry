@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResi
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -13,26 +12,22 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace SmoothApproxSeqCauchySecondOrder
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidual
-open DifferentialGeometry.Analysis.Laplacian.SmoothFChartResidualBilinearBoundSecondOrder
-open DifferentialGeometry.Analysis.Laplacian.SmoothFChartResidualLinearity
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedMemWkpThreeSmooth
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThreeSmooth
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 private local instance : MeasurableSpace E := borel E
@@ -47,9 +42,9 @@ variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 theorem H1ComplToLp_memWkpChart_three_two
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2) :
     MemWkpChart (I := I) (M := M) 3 2
-      ((H1ComplToLp (I := I) (M := M) g u_h :
+      ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
   intro α
   exact chartPushed_memWkp_three_two_of_laplacianDomainPow_two
@@ -58,19 +53,19 @@ theorem H1ComplToLp_memWkpChart_three_two
 theorem exists_smoothApprox_chart
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ v : SmoothScalar g, wkpNormChart (I := I) (M := M) 3 2
-      (fun x => ((H1ComplToLp (I := I) (M := M) g u_h :
+      (fun x => ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
         v.toFun x) ≤ ENNReal.ofReal ε := by
   classical
-  set u : M → ℝ := ((H1ComplToLp (I := I) (M := M) g u_h :
+  set u : M → ℝ := ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) with hu_def
   have h_u_mem : MemWkpChart (I := I) (M := M) 3 2 u :=
     H1ComplToLp_memWkpChart_three_two (I := I) (M := M) g hu_h
   obtain ⟨w, hw_smooth, hw_le⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.contMDiff_dense_in_WkpChart_k
+    DifferentialGeometry.Analysis.Sobolev.Approximation.Density.contMDiff_dense_in_WkpChart_k
       (I := I) (M := M) 3 (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) h_u_mem hε
   refine ⟨⟨w, hw_smooth⟩, ?_⟩
@@ -79,7 +74,7 @@ theorem exists_smoothApprox_chart
 noncomputable def smoothApproxSeqWkpThree
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (n : ℕ) : SmoothScalar g :=
   (exists_smoothApprox_chart (I := I) (M := M) g hu_h
     (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1))).choose
@@ -87,10 +82,10 @@ noncomputable def smoothApproxSeqWkpThree
 theorem smoothApproxSeqWkpThree_wkpNormChart_le
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (n : ℕ) :
     wkpNormChart (I := I) (M := M) 3 2
-      (fun x => ((H1ComplToLp (I := I) (M := M) g u_h :
+      (fun x => ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
         (smoothApproxSeqWkpThree (I := I) (M := M) g hu_h n).toFun x) ≤
       ENNReal.ofReal (1 / ((n : ℝ) + 1)) :=
@@ -100,14 +95,14 @@ theorem smoothApproxSeqWkpThree_wkpNormChart_le
 theorem smoothApproxSeqWkpThree_wkpNormChart_diff_le
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (m n : ℕ) :
     wkpNormChart (I := I) (M := M) 3 2
       (fun x => (smoothApproxSeqWkpThree (I := I) (M := M) g hu_h m).toFun x -
         (smoothApproxSeqWkpThree (I := I) (M := M) g hu_h n).toFun x) ≤
       ENNReal.ofReal (1 / ((m : ℝ) + 1)) + ENNReal.ofReal (1 / ((n : ℝ) + 1)) := by
   classical
-  set u : M → ℝ := ((H1ComplToLp (I := I) (M := M) g u_h :
+  set u : M → ℝ := ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) with hu_def
   set vm : SmoothScalar g := smoothApproxSeqWkpThree (I := I) (M := M) g hu_h m
   set vn : SmoothScalar g := smoothApproxSeqWkpThree (I := I) (M := M) g hu_h n
@@ -119,10 +114,10 @@ theorem smoothApproxSeqWkpThree_wkpNormChart_diff_le
     H1ComplToLp_memWkpChart_three_two (I := I) (M := M) g hu_h
   have hp_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   have h_smooth_vm : MemWkpChart (I := I) (M := M) 3 2 vm.toFun :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.memWkpChart_of_contMDiff_k
+    DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.memWkpChart_of_contMDiff_k
       (I := I) (M := M) hp_one 3 vm.smooth
   have h_smooth_vn : MemWkpChart (I := I) (M := M) 3 2 vn.toFun :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.memWkpChart_of_contMDiff_k
+    DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.memWkpChart_of_contMDiff_k
       (I := I) (M := M) hp_one 3 vn.smooth
   have h_u_diff_vm : MemWkpChart (I := I) (M := M) 3 2 (fun x => u x - vm.toFun x) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart_sub
@@ -168,7 +163,7 @@ theorem smoothApproxSeqWkpThree_wkpNormChart_diff_le
 theorem smoothApproxSeq_smoothFChartResidual_wkpNorm_cauchy_w22
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2) :
     ∀ ε > 0, ∃ N, ∀ m n, N ≤ m → N ≤ n →
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 2 2
@@ -179,7 +174,7 @@ theorem smoothApproxSeq_smoothFChartResidual_wkpNorm_cauchy_w22
           smoothFChartResidual
             (I := I) (M := M) g α
             (smoothApproxSeqWkpThree (I := I) (M := M) g hu_h n) y)
-        (chartTargetEuclid (I := I) (M := M) α) ≤ ENNReal.ofReal ε := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) ≤ ENNReal.ofReal ε := by
   classical
   intro ε hε
   obtain ⟨C, hC_pos, hC_bound⟩ :=
@@ -216,15 +211,15 @@ theorem smoothApproxSeq_smoothFChartResidual_wkpNorm_cauchy_w22
             (I := I) (M := M) g α vm y -
           smoothFChartResidual
             (I := I) (M := M) g α vn y)
-        (chartTargetEuclid (I := I) (M := M) α) =
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) =
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 2 2
         (smoothFChartResidual
           (I := I) (M := M) g α vdiff)
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
     refine DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_congr_ae
       (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-      (chartTargetEuclid_isOpen (I := I) (M := M) α) ?_
+      (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α) ?_
     exact h_ae_sub.symm
   rw [h_wkp_eq]
   have h_bilinear := hC_bound vdiff
@@ -239,7 +234,7 @@ theorem smoothApproxSeq_smoothFChartResidual_wkpNorm_cauchy_w22
         (d := Module.finrank ℝ E) 2 2
         (smoothFChartResidual
           (I := I) (M := M) g α vdiff)
-        (chartTargetEuclid (I := I) (M := M) α) ≤
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) ≤
       ENNReal.ofReal C *
         (ENNReal.ofReal ((1 : ℝ) / ((m : ℝ) + 1)) +
           ENNReal.ofReal ((1 : ℝ) / ((n : ℝ) + 1))) := by
@@ -304,9 +299,9 @@ theorem smoothApproxSeq_smoothFChartResidual_wkpNorm_cauchy_w22
     field_simp
   rw [h_simp]
 
-end SmoothApproxSeqCauchySecondOrder
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq
 
 end

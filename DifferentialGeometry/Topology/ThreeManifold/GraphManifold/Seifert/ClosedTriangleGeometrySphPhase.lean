@@ -14,11 +14,11 @@ open Set Complex
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Sph
+
+
 
 def psiS (v z : ℂ) : ℝ := -arg (1 + conj v * z)
 
@@ -333,8 +333,8 @@ theorem two_mul_arg_one_add_vertexTwo_mul_vertexOne (hσ : σ.curv = .spherical)
 
 end Excess
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
@@ -30,7 +30,7 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 section FixedFrame
 
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 
 open scoped _root_.Matrix
 
@@ -63,7 +63,7 @@ private lemma fixedFrame_coord_eq
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 private lemma fixedFrame_metricComp_eq_sum
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin 3 → TangentSpace I x)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
@@ -100,7 +100,7 @@ private lemma fixedFrame_metricComp_eq_sum
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 private lemma fixedFrame_ginvP_eq_kd
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin 3 → TangentSpace I x)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
@@ -152,7 +152,7 @@ private lemma fixedFrame_ginvP_eq_kd
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma rm04Comp_expand
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin 3 → TangentSpace I x)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
@@ -173,7 +173,7 @@ private lemma rm04Comp_expand
     _ = ∑ J : Fin 4 → Fin 3,
           (∏ p : Fin 4, f.toMatrix e (J p) (slots4 a e0 b f0 p)) *
             S.rm04 t x (fun p : Fin 4 => f (J p)) :=
-          tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e
+          DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e
             (S.rm04 t x) (slots4 a e0 b f0)
     _ = ∑ J : Fin 4 → Fin 3,
           S.rm04 t x (fun p : Fin 4 => f (J p)) *
@@ -190,7 +190,7 @@ private lemma rm04Comp_expand
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma rm04Comp_expand_gen
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin 3 → TangentSpace I x)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
@@ -205,7 +205,7 @@ private lemma rm04Comp_expand_gen
         = ∑ J : Fin 4 → Fin 3,
             (∏ p : Fin 4, f.toMatrix e (J p) (H p)) *
               S.rm04 t x (fun p : Fin 4 => f (J p)) :=
-          tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e
+          DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e
             (S.rm04 t x) H
     _ = ∑ J : Fin 4 → Fin 3,
           S.rm04 t x (fun p : Fin 4 => f (J p)) *
@@ -290,34 +290,34 @@ private lemma sum4_fix_two
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma roughLapRm04_fixedFrame_pullback
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin 3 → TangentSpace I x)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
     (hP : ∀ i j : Fin 3, P j i = f.repr (e i) j)
     (horth : ∀ i j : Fin 3, (S.metric t).inner x (f i) (f j) = kd i j)
     (a b c d : Fin 3) :
-    metricTraceFirstTwo0SAt (I := I) (S.metric t) (nablaKRm04Field (I := I) S t 2 x)
+    metricTraceFirstTwo0SAt (I := I) (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)
         (vec4 (I := I) (e a) (e b) (e c) (e d)) =
       ∑ I0 : Fin 4 → Fin 3,
         (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-          tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
-            (identityInvMetric (Idx := Fin 3)) (nablaKRm04Field (I := I) S t 2 x))
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
+            (identityInvMetric (Idx := Fin 3)) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x))
             (fun i => f i) I0 := by
   classical
-  let Tt : Tensor0SSpace 4 I x :=
+  let Tt : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x :=
     metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-      (nablaKRm04Field (I := I) S t 2 x)
-  have hinv : MetricInverseInBasis (I := I) (S.metric t) x f
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x f
       (identityInvMetric (Idx := Fin 3)) := by
-    exact DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) (S.metric t) f horth
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) (S.metric t) f horth
   have hconv : metricTraceFirstTwo0SAt (I := I) (S.metric t)
-      (nablaKRm04Field (I := I) S t 2 x) (vec4 (I := I) (e a) (e b) (e c) (e d)) =
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x) (vec4 (I := I) (e a) (e b) (e c) (e d)) =
       Tt (vec4 (I := I) (e a) (e b) (e c) (e d)) := by
     rw [metricTrace0S2TensorInBasis_apply (I := I) f (identityInvMetric (Idx := Fin 3))
-      (nablaKRm04Field (I := I) S t 2 x) (vec4 (I := I) (e a) (e b) (e c) (e d))]
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x) (vec4 (I := I) (e a) (e b) (e c) (e d))]
     exact (metricTrace0S2InBasis_eq_metricTrace (I := I) (S.metric t) f
-      (identityInvMetric (Idx := Fin 3)) hinv (nablaKRm04Field (I := I) S t 2 x)
+      (identityInvMetric (Idx := Fin 3)) hinv (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)
       (vec4 (I := I) (e a) (e b) (e c) (e d))).symm
   have hvec : (vec4 (I := I) (e a) (e b) (e c) (e d)) =
       fun p : Fin 4 => e (slots4 a b c d p) := by
@@ -330,11 +330,11 @@ private lemma roughLapRm04_fixedFrame_pullback
     _ = ∑ J : Fin 4 → Fin 3,
           (∏ p : Fin 4, f.toMatrix e (J p) (slots4 a b c d p)) *
             Tt (fun p : Fin 4 => f (J p)) :=
-          tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e Tt
+          DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e Tt
             (slots4 a b c d)
     _ = ∑ I0 : Fin 4 → Fin 3,
           (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-            tensor0SComponent (I := I) Tt (fun i => f i) I0 := by
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) Tt (fun i => f i) I0 := by
           refine Finset.sum_congr rfl fun J _ => ?_
           have hprod :
               (∏ p : Fin 4, f.toMatrix e (J p) (slots4 a b c d p)) =
@@ -504,7 +504,7 @@ private lemma sum22_mul (G : Fin 3 → Fin 3 → ℝ) (H : Fin 3 → Fin 3 → �
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma uhlenbeckPair_ginv
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin 3 → TangentSpace I x)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
@@ -785,7 +785,7 @@ private lemma uhlenbeckPair_ginv
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 lemma uhlenbeckBTensorInFrame_fixedFrame_pullback
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (e : Fin 3 → TangentSpace I x)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -806,7 +806,7 @@ lemma uhlenbeckBTensorInFrame_fixedFrame_pullback
   have hrm : ∀ (u v w z : Fin 3),
       S.rm04 t x (vec4 (I := I) (f u) (f v) (f w) (f z)) = rm Rf u v w z := by
     intro u v w z
-    have h := rm04_ortho_basis_eq_dim3_rm (I := I) S t hdim f horth (slots4 u v w z)
+    have h := DifferentialGeometry.Geometry.Metric.Family.rm04_ortho_basis_eq_dim3_rm (I := I) S t hdim f horth (slots4 u v w z)
     calc
       S.rm04 t x (vec4 (I := I) (f u) (f v) (f w) (f z))
           = S.rm04 t x (fun p : Fin 4 => f (slots4 u v w z p)) := by
@@ -868,7 +868,7 @@ lemma uhlenbeckBTensorInFrame_fixedFrame_pullback
   ring
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (e : Fin 3 → TangentSpace I x)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -890,7 +890,7 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
   have hrm : ∀ (u v w z : Fin 3),
       S.rm04 t x (vec4 (I := I) (f u) (f v) (f w) (f z)) = rm Rf u v w z := by
     intro u v w z
-    have h := rm04_ortho_basis_eq_dim3_rm (I := I) S t hdim f horth (slots4 u v w z)
+    have h := DifferentialGeometry.Geometry.Metric.Family.rm04_ortho_basis_eq_dim3_rm (I := I) S t hdim f horth (slots4 u v w z)
     calc
       S.rm04 t x (vec4 (I := I) (f u) (f v) (f w) (f z))
           = S.rm04 t x (fun p : Fin 4 => f (slots4 u v w z p)) := by
@@ -903,14 +903,14 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
       S.ricciAt t x (vec2 (I := I) (e i) (e j)) =
         ∑ A : Fin 3, ∑ J : Fin 3, P A i * P J j * Rf A J := by
     intro i j
-    have hsum := tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f (S.ricciAt t x)
+    have hsum := DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f (S.ricciAt t x)
       (vec2 (I := I) (e i) (e j))
     rw [hsum]
     rw [sum_fin_two_fun (fun slots : Fin 2 → Fin 3 =>
-      component0S (I := I) f (S.ricciAt t x) slots *
+      DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) f (S.ricciAt t x) slots *
         ∏ a : Fin 2, f.coord (slots a) ((vec2 (I := I) (e i) (e j)) a))]
     refine Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun J _ => ?_
-    simp only [component0S]
+    simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S]
     have hc : (fun a : Fin 2 => f (if a = 0 then A else J)) =
         vec2 (I := I) (f A) (f J) := by
       funext a
@@ -928,15 +928,15 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
   have hRexp1 : ∀ (i : Fin 3) (E : Fin 3),
       S.ricciAt t x (vec2 (I := I) (e i) (f E)) = ∑ A : Fin 3, P A i * Rf A E := by
     intro i E
-    have hsum := tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f (S.ricciAt t x)
+    have hsum := DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f (S.ricciAt t x)
       (vec2 (I := I) (e i) (f E))
     rw [hsum]
     rw [sum_fin_two_fun (fun slots : Fin 2 → Fin 3 =>
-      component0S (I := I) f (S.ricciAt t x) slots *
+      DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) f (S.ricciAt t x) slots *
         ∏ a : Fin 2, f.coord (slots a) ((vec2 (I := I) (e i) (f E)) a))]
     refine Finset.sum_congr rfl fun A _ => ?_
     rw [Finset.sum_eq_single E]
-    · simp only [component0S]
+    · simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S]
       rw [show (fun a : Fin 2 => f (if a = 0 then A else E)) =
           vec2 (I := I) (f A) (f E) by
         funext a
@@ -952,7 +952,7 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
       rw [hcoord]
       ring
     · intro J _hJ hJE
-      simp only [component0S]
+      simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S]
       rw [show (fun a : Fin 2 => f (if a = 0 then A else J)) =
           vec2 (I := I) (f A) (f J) by
         funext a
@@ -974,17 +974,17 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
         ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3, P B v * P C w * P D z *
           S.rm04 t x (vec4 (I := I) (f E) (f B) (f C) (f D)) := by
     intro E v w z
-    have hsum := tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f (S.rm04 t x)
+    have hsum := DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f (S.rm04 t x)
       (vec4 (I := I) (f E) (e v) (e w) (e z))
     rw [hsum]
     rw [sum_fin_four_fun (fun I0 : Fin 4 → Fin 3 =>
-      component0S (I := I) f (S.rm04 t x) I0 *
+      DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) f (S.rm04 t x) I0 *
         ∏ a : Fin 4, f.coord (I0 a) ((vec4 (I := I) (f E) (e v) (e w) (e z)) a))]
     have hcol : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-          component0S (I := I) f (S.rm04 t x) (slots4 i j k l) *
+          DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) f (S.rm04 t x) (slots4 i j k l) *
             ∏ a : Fin 4, f.coord (slots4 i j k l a) ((vec4 (I := I) (f E) (e v) (e w) (e z)) a)) =
         ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-          component0S (I := I) f (S.rm04 t x) (slots4 E j k l) *
+          DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) f (S.rm04 t x) (slots4 E j k l) *
             ∏ a : Fin 4, f.coord (slots4 E j k l a) ((vec4 (I := I) (f E) (e v) (e w) (e z)) a) := by
       rw [Finset.sum_eq_single E]
       · intro J _hJ hJE
@@ -999,7 +999,7 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
     rw [hcol]
     refine Finset.sum_congr rfl fun B _ => Finset.sum_congr rfl fun C _ =>
       Finset.sum_congr rfl fun D _ => ?_
-    simp only [component0S]
+    simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S]
     rw [show (fun a : Fin 4 => f (slots4 E B C D a)) =
         vec4 (I := I) (f E) (f B) (f C) (f D) by
       funext a
@@ -1331,7 +1331,7 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
 
 end FixedFrame
 
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 
 private lemma sum_lin_comb (w A B1 B2 B3 B4 D : (Fin 4 → Fin 3) → ℝ) :
     (∑ J : Fin 4 → Fin 3, w J * A J)
@@ -1366,8 +1366,8 @@ private lemma sum_lin_comb (w A B1 B2 B3 B4 D : (Fin 4 → Fin 3) → ℝ) :
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem riemann_component_evolution_fixed_frame_matrixComp
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {t : D.RegularTime} {x : M}
     (hdim : ∀ y : M, Module.finrank Real (TangentSpace I y) = 3)
     (e : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -1379,7 +1379,7 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
     HasDerivWithinAt
       (fun s : Real => S.rm04 s x (vec4 (I := I) (e a) (e b) (e c) (e d)))
       (metricTraceFirstTwo0SAt (I := I) (S.metric (t : Real))
-          (nablaKRm04Field (I := I) S (t : Real) 2 x)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
         2 * (uhlenbeckBTensorInFrame gInv
               (solutionRm04CompInFrame (I := I) S.rm04 (fun a _ => e a))
@@ -1418,9 +1418,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
   have hbase : ∀ I0 : Fin 4 → Fin 3,
       HasDerivWithinAt
         (fun r : Real => S.rm04 r x (fun p : Fin 4 => f (I0 p)))
-        (tensor0SComponent (I := I)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
             (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S (t : Real) 2 x))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x))
             (fun i => f i) I0 +
           (-2 * (Bt (fun i j : Fin 3 =>
                   S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
@@ -1465,9 +1465,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
           S.rm04 r x (fun p : Fin 4 => f (J p)))
       (∑ J : Fin 4 → Fin 3,
         (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
-        (tensor0SComponent (I := I)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
             (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S (t : Real) 2 x))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x))
             (fun i => f i) J +
           (-2 * (Bt (fun i j : Fin 3 =>
                   S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
@@ -1655,16 +1655,16 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
             S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
             (I0 0) (I0 1) (I0 2) (I0 3) := hT3
   have hlap : metricTraceFirstTwo0SAt (I := I) (S.metric (t : Real))
-        (nablaKRm04Field (I := I) S (t : Real) 2 x)
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)
         (vec4 (I := I) (e a) (e b) (e c) (e d)) =
       ∑ I0 : Fin 4 → Fin 3,
         (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-          tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
             (identityInvMetric (Idx := Fin 3))
-            (nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0 := by
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0 := by
     exact hT1.trans rfl
   have hRHS : metricTraceFirstTwo0SAt (I := I) (S.metric (t : Real))
-        (nablaKRm04Field (I := I) S (t : Real) 2 x)
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)
         (vec4 (I := I) (e a) (e b) (e c) (e d)) -
       2 * (uhlenbeckBTensorInFrame gInv
             (solutionRm04CompInFrame (I := I) S.rm04 (fun a _ => e a))
@@ -1684,9 +1684,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
         (t : Real) x a b c d =
       (∑ I0 : Fin 4 → Fin 3,
           (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-            tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
               (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0) -
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0) -
         2 * ((∑ I0 : Fin 4 → Fin 3,
               (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
                 Bt (fun i j : Fin 3 =>
@@ -1714,7 +1714,7 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
               (I0 0) (I0 1) (I0 2) (I0 3)) := by
     rw [hlap, hB0, hB1, hB2, hB3, hdrift]
   have hEq : metricTraceFirstTwo0SAt (I := I) (S.metric (t : Real))
-        (nablaKRm04Field (I := I) S (t : Real) 2 x)
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)
         (vec4 (I := I) (e a) (e b) (e c) (e d)) -
       2 * (uhlenbeckBTensorInFrame gInv
             (solutionRm04CompInFrame (I := I) S.rm04 (fun a _ => e a))
@@ -1734,9 +1734,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
         (t : Real) x a b c d =
       ∑ I0 : Fin 4 → Fin 3,
         (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-          (tensor0SComponent (I := I)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
               (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-                (nablaKRm04Field (I := I) S (t : Real) 2 x))
+                (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x))
               (fun i => f i) I0 +
             (-2 * (Bt (fun i j : Fin 3 =>
                     S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
@@ -1756,9 +1756,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
     rw [hRHS]
     rw [sum_lin_comb (fun I0 : Fin 4 → Fin 3 =>
         ∏ p : Fin 4, P (I0 p) (slots4 a b c d p))
-        (fun I0 => tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
+        (fun I0 => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
           (identityInvMetric (Idx := Fin 3))
-          (nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0)
         (fun I0 => Bt (fun i j : Fin 3 =>
           S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
           (I0 0) (I0 1) (I0 2) (I0 3))
@@ -1778,9 +1778,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
       (fun r : Real => S.rm04 r x (vec4 (I := I) (e a) (e b) (e c) (e d)))
       (∑ I0 : Fin 4 → Fin 3,
         (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-        (tensor0SComponent (I := I)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
             (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S (t : Real) 2 x))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x))
             (fun i => f i) I0 +
           (-2 * (Bt (fun i j : Fin 3 =>
                   S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
@@ -1803,8 +1803,8 @@ private theorem riemann_component_evolution_fixed_frame_matrixComp
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (t : D.RegularTime) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (e : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -1817,7 +1817,7 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
       (IsModuleTopology.toContinuousSMul ℝ ℝ)
       (fun s : Real => S.rm04 s x (vec4 (I := I) (e a) (e b) (e c) (e d)))
       (metricTraceFirstTwo0SAt (I := I) (S.metric (t : Real))
-          (nablaKRm04Field (I := I) S (t : Real) 2 x)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
         2 * (uhlenbeckBTensorInFrame gInv
               (solutionRm04CompInFrame (I := I) S.rm04 (fun a _ => e a))
@@ -1854,9 +1854,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
   have hbase : ∀ I0 : Fin 4 → Fin 3,
       HasDerivWithinAt
         (fun r : ℝ => S.rm04 r x (fun p : Fin 4 => f (I0 p)))
-        (tensor0SComponent (I := I)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
             (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S (t : ℝ) 2 x))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x))
             (fun i => f i) I0 +
           (-2 * (Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
                   (I0 0) (I0 1) (I0 2) (I0 3) -
@@ -1891,9 +1891,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
       (fun r : ℝ => ∑ J : Fin 4 → Fin 3,
         (∏ p : Fin 4, P (J p) (slots4 a b c d p)) * S.rm04 r x (fun p : Fin 4 => f (J p)))
       (∑ J : Fin 4 → Fin 3, (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
-        (tensor0SComponent (I := I)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
             (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S (t : ℝ) 2 x))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x))
             (fun i => f i) J +
           (-2 * (Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
                   (J 0) (J 1) (J 2) (J 3) -
@@ -1912,7 +1912,7 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
   have hfin : HasDerivWithinAt
       (fun r : ℝ => solutionRm04CompInFrame (I := I) S.rm04 (fun a x => e a)
         r x a b c d)
-      (metricTraceFirstTwo0SAt (I := I) (S.metric (t : ℝ)) (nablaKRm04Field (I := I) S (t : ℝ) 2 x)
+      (metricTraceFirstTwo0SAt (I := I) (S.metric (t : ℝ)) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
         2 * (uhlenbeckBTensorInFrame (gInv)
               (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => e a))
@@ -1981,12 +1981,12 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
         unfold riemann04RicciDriftInFrame
         congr 1
       exact hA.trans hT3
-    have hlap : metricTraceFirstTwo0SAt (I := I) (S.metric (t : ℝ)) (nablaKRm04Field (I := I) S (t : ℝ) 2 x)
+    have hlap : metricTraceFirstTwo0SAt (I := I) (S.metric (t : ℝ)) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) =
         ∑ I0 : Fin 4 → Fin 3,
           (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-            tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S (t : ℝ) 2 x)) (fun i => f i) I0 := by
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x)) (fun i => f i) I0 := by
       exact hT1.trans rfl
     have hT2b := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim) e f P
       (gInv) hP horth hginv a b d c
@@ -2122,7 +2122,7 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
               simp only [Fin.prod_univ_four, slots4, Fin.isValue, Fin.reduceEq, reduceIte]
               rw [hσ13_0, hσ13_1, hσ13_2, hσ13_3]
               ring
-    have hRHS : metricTraceFirstTwo0SAt (I := I) (S.metric (t : ℝ)) (nablaKRm04Field (I := I) S (t : ℝ) 2 x)
+    have hRHS : metricTraceFirstTwo0SAt (I := I) (S.metric (t : ℝ)) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
         2 * (uhlenbeckBTensorInFrame (gInv)
               (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => e a))
@@ -2143,8 +2143,8 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
           (t : ℝ) x a b c d
         = (∑ I0 : Fin 4 → Fin 3,
             (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-              tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-                (nablaKRm04Field (I := I) S (t : ℝ) 2 x)) (fun i => f i) I0)
+              DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
+                (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x)) (fun i => f i) I0)
           - 2 * ((∑ I0 : Fin 4 → Fin 3,
                 (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
                   Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
@@ -2166,7 +2166,7 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
                 drift (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
                   (I0 0) (I0 1) (I0 2) (I0 3)) := by
       rw [hlap, hB0, hB1, hB2, hB3, hdrift]
-    have hEq : metricTraceFirstTwo0SAt (I := I) (S.metric (t : ℝ)) (nablaKRm04Field (I := I) S (t : ℝ) 2 x)
+    have hEq : metricTraceFirstTwo0SAt (I := I) (S.metric (t : ℝ)) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
         2 * (uhlenbeckBTensorInFrame (gInv)
               (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => e a))
@@ -2186,9 +2186,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
           (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => e a))
           (t : ℝ) x a b c d
         = ∑ I0 : Fin 4 → Fin 3, (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-            (tensor0SComponent (I := I)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
                 (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-                  (nablaKRm04Field (I := I) S (t : ℝ) 2 x))
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x))
                 (fun i => f i) I0 +
               (-2 * (Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
                       (I0 0) (I0 1) (I0 2) (I0 3) -
@@ -2202,8 +2202,8 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
                   (I0 0) (I0 1) (I0 2) (I0 3))) := by
       rw [hRHS]
       rw [sum_lin_comb (fun I0 : Fin 4 → Fin 3 => ∏ p : Fin 4, P (I0 p) (slots4 a b c d p))
-          (fun I0 => tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-            (nablaKRm04Field (I := I) S (t : ℝ) 2 x)) (fun i => f i) I0)
+          (fun I0 => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x)) (fun i => f i) I0)
           (fun I0 => Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j))) (I0 0) (I0 1) (I0 2) (I0 3))
           (fun I0 => Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j))) (I0 0) (I0 1) (I0 3) (I0 2))
           (fun I0 => Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j))) (I0 0) (I0 2) (I0 1) (I0 3))
@@ -2212,9 +2212,9 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
     have hdev : HasDerivWithinAt
         (fun r : ℝ => S.rm04 r x (vec4 (I := I) (e a) (e b) (e c) (e d)))
         (∑ I0 : Fin 4 → Fin 3, (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-          (tensor0SComponent (I := I)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
               (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
-                (nablaKRm04Field (I := I) S (t : ℝ) 2 x))
+                (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : ℝ) 2 x))
               (fun i => f i) I0 +
             (-2 * (Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
                     (I0 0) (I0 1) (I0 2) (I0 3) -
@@ -2232,8 +2232,8 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
   exact hfin
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.RicciFlow.riemann_component_evolution_fixed_frame
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (t : D.RegularTime) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (e : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -2246,7 +2246,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.riemann_component_evolution_fixed_
       (IsModuleTopology.toContinuousSMul ℝ ℝ)
       (fun s : Real => S.rm04 s x (vec4 (I := I) (e a) (e b) (e c) (e d)))
       (metricTraceFirstTwo0SAt (I := I) (S.metric (t : Real))
-          (nablaKRm04Field (I := I) S (t : Real) 2 x)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
         2 * (uhlenbeckBTensorInFrame (fun _ _ i j => gInv i j)
               (solutionRm04CompInFrame (I := I) S.rm04 (fun a _ => e a))
@@ -2272,15 +2272,15 @@ theorem _root_.DifferentialGeometry.RicciFlow.riemann_component_evolution_fixed_
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem solutionRm04CompInFrame_fixed_frame_evolution
     (T : ℝ) (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x)) :
     Riemann04BTensorWithRicciDriftEvolutionInFrameOn
-      (D := RealTimeInterval.closed 0 T hT.le)
+      (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le)
       (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a))
       (fun t x a b c d =>
-        metricTraceFirstTwo0SAt (I := I) (S.metric t) (nablaKRm04Field (I := I) S t 2 x)
+        metricTraceFirstTwo0SAt (I := I) (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)
           (vec4 (I := I) (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d)))
       (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
         (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)))

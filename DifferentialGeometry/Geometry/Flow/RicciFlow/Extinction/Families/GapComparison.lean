@@ -13,7 +13,6 @@ public section
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter intervalIntegral
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 open CurveShortening
@@ -26,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -53,7 +52,7 @@ theorem rfs_width_gap_comparison (B : RicciBackground (I := I) (M := Q) D a b)
     B.lt.le hrho hbound hcontinuous (fun t ht => (hrange t ht).1)
     (fun t ht => (hrange t ht).2) hCup hmu herror hup intervals hgap hDini
   convert hmain using 2
-  simp only [affineComparison, areaIntegratingFactor, halfScalarMinimum,
+  simp only [affineComparison, DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor, halfScalarMinimum,
     intervalIntegral.integral_div]
   ring_nf
 

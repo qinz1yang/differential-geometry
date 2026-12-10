@@ -15,7 +15,6 @@ open scoped ComplexConjugate
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem coneHeight_gt {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
     v.im < coneHeight v z := by

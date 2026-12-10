@@ -12,15 +12,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pathState_initial (H : ObservedHistory.{u})
+theorem pathState_initial (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hregular : H.time (H.activeStage t) < t.val)
     {y x : (H.stageAt t).Carrier}
@@ -30,7 +29,7 @@ theorem pathState_initial (H : ObservedHistory.{u})
       Real.sqrt (normSq0S (H.stageMetric (H.activeStage t) t) q 4
         (metricRm04At (H.stageMetric (H.activeStage t) t) q)) ≤ B)
     (γ : ℝ → (H.stageAt t).Carrier) (hγ0 : γ 0 = y) (hγ1 : γ 1 = x)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ)
     (hclip : ∀ z, γ z = γ (projIcc (0 : ℝ) 1 zero_le_one z))
     (hlen : metricPathELength (H.stageMetric (H.activeStage t) t) γ 0 1 ≤ ENNReal.ofReal (3 * r)) :
     Nonempty (PathState H a t hat.le Y x B r (H.activeStage t)) := by
@@ -42,7 +41,7 @@ theorem pathState_initial (H : ObservedHistory.{u})
     change γ z ∈ G.terminalRegularRegion
     rw [hfull]
     trivial⟩
-  have hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η :=
+  have hη : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η :=
     (contMDiff_subtypeVal_comp_iff G.terminalRegularOpen η).mp hγ
   have hL : L.metric = (H.stageMetric (H.activeStage t) t).restrictOpen G.terminalRegularOpen := by
     change (C.flow.metric t).restrictOpen G.terminalRegularOpen = _
@@ -95,7 +94,7 @@ theorem pathState_initial (H : ObservedHistory.{u})
   · intro i hf hl
     exact (not_le_of_gt i.castSucc_lt_succ (hl.trans hf)).elim
 
-theorem bounded_trace_of_seed_path (H : ObservedHistory.{u})
+theorem bounded_trace_of_seed_path (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hregular : H.time (H.activeStage t) < t.val)
     {y p : (H.stageAt t).Carrier}
@@ -110,7 +109,7 @@ theorem bounded_trace_of_seed_path (H : ObservedHistory.{u})
         (metricRm04At (H.stageMetric (H.activeStage v) v) q)) ≤ B)
     (hprotect : ∀ (i : Fin H.eventCount), H.activeStage a ≤ i.castSucc → i.succ ≤ H.activeStage t →
       ∀ γ : ℝ → (H.stage i.succ).Carrier,
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ →
       (∀ z, γ z = γ (projIcc (0 : ℝ) 1 zero_le_one z)) →
       (∀ z ∈ Icc (0 : ℝ) 1,
         Real.sqrt (normSq0S (H.event i).outputMetric (γ z) 4
@@ -118,7 +117,7 @@ theorem bounded_trace_of_seed_path (H : ObservedHistory.{u})
       ∀ q : (H.event i).incoming.terminalRegularOpen,
         (H.event i).RegularCrossing q.val (γ 0) →
       ∃ η : ℝ → (H.event i).incoming.terminalRegularOpen,
-        ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η ∧
+        ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η ∧
         (∀ z, η z = η (projIcc (0 : ℝ) 1 zero_le_one z)) ∧ η 0 = q ∧
         (∀ z ∈ Icc (0 : ℝ) 1, (H.event i).RegularCrossing (η z).val (γ z)) ∧
         metricPathELength (H.event i).terminal.metric η 0 1 =

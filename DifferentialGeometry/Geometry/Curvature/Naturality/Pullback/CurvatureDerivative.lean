@@ -13,8 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff
 
 variable {E F H G M N : Type*}
@@ -32,25 +31,25 @@ private local instance : CompleteSpace F := FiniteDimensional.completeSpace ℝ 
 theorem curvCovDeriv_pullbackMetric
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (k : ℕ) (x : M)
     (v : Fin (k + 4) → TangentSpace I x) :
-    curvCovDeriv (I := I) (M := M) (Diffeomorph.pullbackMetricCross g Phi) k x v =
+    curvCovDeriv (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) k x v =
       curvCovDeriv (I := J) (M := N) g k (Phi x)
         (fun i => mfderiv I J (Phi : M → N) x (v i)) := by
   revert x
   induction k with
   | zero =>
       intro x v
-      exact metricRm04_cross (I := I) (J := J) g Phi x v
+      exact DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricRm04_cross (I := I) (J := J) g Phi x v
   | succ k ih =>
       intro x v
       rw [curvCovDeriv_succ (I := I) (M := M)
-          (Diffeomorph.pullbackMetricCross g Phi) k,
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) k,
         curvCovDeriv_succ (I := J) (M := N) g k,
         curvStep_eq_covStep (I := I) (M := M)
-          (Diffeomorph.pullbackMetricCross g Phi) k,
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) k,
         curvStep_eq_covStep (I := J) (M := N) g k]
-      exact DifferentialGeometry.Geometry.Tensor.cov_step_pullback_metric g Phi
+      exact DifferentialGeometry.Geometry.Metric.Tensor.cov_step_pullback_metric g Phi
         (curvCovDeriv (I := I) (M := M)
-          (Diffeomorph.pullbackMetricCross g Phi) k)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) k)
         (curvCovDeriv (I := J) (M := N) g k) ih x v
 
 end DifferentialGeometry.Geometry.Curvature

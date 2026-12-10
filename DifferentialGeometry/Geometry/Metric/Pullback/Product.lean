@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph
 
 open Geometry
 
@@ -30,7 +30,7 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [IsManifold J ∞ N]
 variable [T2Space M] [T2Space N]
 
-theorem Diffeomorph.pullbackMetricCross_prodCongrCross
+theorem pullbackMetricCross_prodCongrCross
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace Real E']
     [FiniteDimensional Real E']
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace Real F']
@@ -43,17 +43,17 @@ theorem Diffeomorph.pullbackMetricCross_prodCongrCross
     [T2Space N']
     (g : SmoothRiemannianMetric I' M') (h : SmoothRiemannianMetric J' N')
     (Phi : M ≃ₘ⟮I, I'⟯ M') (Psi : N ≃ₘ⟮J, J'⟯ N') :
-    Diffeomorph.pullbackMetricCross (g.prod h) (Phi.prodCongrCross Psi) =
-      (Diffeomorph.pullbackMetricCross g Phi).prod
-        (Diffeomorph.pullbackMetricCross h Psi) := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod h) (Phi.prodCongrCross Psi) =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi).prod
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Psi) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hPhi : MDiffAt (Phi : M → M') x.1 :=
     Phi.contMDiff.mdifferentiableAt (by simp)
   have hPsi : MDiffAt (Psi : N → N') x.2 :=
     Psi.contMDiff.mdifferentiableAt (by simp)
-  unfold Diffeomorph.pullbackMetricCross SmoothRiemannianMetric.prod
-  unfold Diffeomorph.pullbackInnerCross localPullInner
+  unfold DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross SmoothRiemannianMetric.prod
+  unfold DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackInnerCross localPullInner
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.precomp_apply,
     add_apply, mfderiv_fst, mfderiv_snd]
   rw [Diffeomorph.coe_prodCongrCross]
@@ -61,7 +61,7 @@ theorem Diffeomorph.pullbackMetricCross_prodCongrCross
   simp [ContinuousLinearMap.prodMap]
   rfl
 
-theorem Diffeomorph.pullbackMetricCross_prodCongr
+theorem pullbackMetricCross_prodCongr
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace Real E']
     [FiniteDimensional Real E']
     {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners Real E' H'}
@@ -72,13 +72,13 @@ theorem Diffeomorph.pullbackMetricCross_prodCongr
     [T2Space N']
     (g : SmoothRiemannianMetric I' M') (h : SmoothRiemannianMetric J' N')
     (Phi : M ≃ₘ⟮I, I'⟯ M') (Psi : N ≃ₘ⟮J, J'⟯ N') :
-    Diffeomorph.pullbackMetricCross (g.prod h) (Phi.prodCongr Psi) =
-      (Diffeomorph.pullbackMetricCross g Phi).prod
-        (Diffeomorph.pullbackMetricCross h Psi) := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod h) (Phi.prodCongr Psi) =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi).prod
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Psi) := by
   simpa only [Diffeomorph.prodCongrCross_eq_prodCongr] using
     Diffeomorph.pullbackMetricCross_prodCongrCross g h Phi Psi
 
-theorem Diffeomorph.pullbackMetric_prodCongr
+theorem pullbackMetric_prodCongr
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Phi : M ≃ₘ⟮I, I⟯ M) (Psi : N ≃ₘ⟮J, J⟯ N) :
     Diffeomorph.pullbackMetric (g.prod h) (Phi.prodCongr Psi) =
@@ -87,4 +87,4 @@ theorem Diffeomorph.pullbackMetric_prodCongr
   simpa only [Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
     Diffeomorph.pullbackMetricCross_prodCongr g h Phi Psi
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph

@@ -15,7 +15,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -115,43 +115,43 @@ omit [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
 private theorem curvatureTwoFormBasisAt_pair_apply {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) (i p : Fin 3) :
     (curvatureTwoFormBasisAt (I := I) basis i)
-        ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
-          basis (Tensor.LinearAlgebra.bivectorIndex3 p).2] =
+        ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+          basis (Analysis.LinearAlgebra.bivectorIndex3 p).2] =
       if i = p then 1 else 0 := by
   have hpair :
-      ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
-        basis (Tensor.LinearAlgebra.bivectorIndex3 p).2] =
+      ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Analysis.LinearAlgebra.bivectorIndex3 p).2] =
         basis ∘ bivectorOrderEmbedding3 p := by
     funext a
     fin_cases p <;> fin_cases a <;>
-      simp [bivectorOrderEmbedding3, Tensor.LinearAlgebra.bivectorIndex3, Fin.succAbove]
+      simp [bivectorOrderEmbedding3, Analysis.LinearAlgebra.bivectorIndex3, Fin.succAbove]
   rw [hpair, curvatureTwoFormBasisAt_ordered_apply]
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
 private theorem curvatureTwoFormBasisAt_reversed_pair_apply {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) (i p : Fin 3) :
     (curvatureTwoFormBasisAt (I := I) basis i)
-        ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).2,
-          basis (Tensor.LinearAlgebra.bivectorIndex3 p).1] =
+        ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).2,
+          basis (Analysis.LinearAlgebra.bivectorIndex3 p).1] =
       -(if i = p then 1 else 0) := by
   have hswap := (curvatureTwoFormBasisAt (I := I) basis i).map_swap
-    (v := ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
-      basis (Tensor.LinearAlgebra.bivectorIndex3 p).2])
+    (v := ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+      basis (Analysis.LinearAlgebra.bivectorIndex3 p).2])
     (i := (0 : Fin 2)) (j := 1) (by decide)
   have hvector :
-      (![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
-        basis (Tensor.LinearAlgebra.bivectorIndex3 p).2] ∘ Equiv.swap 0 1) =
-        ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).2,
-          basis (Tensor.LinearAlgebra.bivectorIndex3 p).1] := by
+      (![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Analysis.LinearAlgebra.bivectorIndex3 p).2] ∘ Equiv.swap 0 1) =
+        ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).2,
+          basis (Analysis.LinearAlgebra.bivectorIndex3 p).1] := by
     funext a
     fin_cases a <;> rfl
   rw [hvector] at hswap
   change (curvatureTwoFormBasisAt (I := I) basis i)
-      ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).2,
-        basis (Tensor.LinearAlgebra.bivectorIndex3 p).1] =
+      ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).2,
+        basis (Analysis.LinearAlgebra.bivectorIndex3 p).1] =
     -(curvatureTwoFormBasisAt (I := I) basis i)
-      ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
-        basis (Tensor.LinearAlgebra.bivectorIndex3 p).2] at hswap
+      ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Analysis.LinearAlgebra.bivectorIndex3 p).2] at hswap
   rw [curvatureTwoFormBasisAt_pair_apply] at hswap
   exact hswap
 
@@ -169,7 +169,7 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
         (I := I) x basis A i j := by
   classical
   rw [curvatureOperatorPairingAt]
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 4 basis
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 4 basis
     (orthonormal_invBasis3 (I := I) g basis horth)]
   rw [curvatureKernel_sum_slots4]
   rw [DimensionThree.traceNormalizedCurvatureOperatorMatrixAt_apply]
@@ -186,13 +186,13 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
           (A : Tensor04At (I := I) (M := M) x)
           (curvatureKernelSlots4 p q r s) *
         component0S (I := I) basis
-          (Tensor0SSpace.product (twoFormTensorAt (I := I) a)
+          (TensorField.Tensor0SSpace.product (twoFormTensorAt (I := I) a)
             (twoFormTensorAt (I := I) b))
           (curvatureKernelSlots4 p q r s) =
         f p q r s := by
     intro p q r s
     unfold f
-    simp only [component0S_apply, Tensor0SSpace.product_apply,
+    simp only [component0S_apply, TensorField.Tensor0SSpace.product_apply,
       twoFormTensorAt_apply, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
     have h4 : (fun z : Fin 4 => basis (curvatureKernelSlots4 p q r s z)) =
         ![basis p, basis q, basis r, basis s] := by
@@ -221,7 +221,7 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
             (A : Tensor04At (I := I) (M := M) x)
             (curvatureKernelSlots4 p q r s) *
           component0S (I := I) basis
-            (Tensor0SSpace.product (twoFormTensorAt (I := I) a)
+            (TensorField.Tensor0SSpace.product (twoFormTensorAt (I := I) a)
               (twoFormTensorAt (I := I) b))
             (curvatureKernelSlots4 p q r s)) =
         ∑ p, ∑ q, ∑ r, ∑ s, f p q r s := by
@@ -240,7 +240,7 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
             (A : Tensor04At (I := I) (M := M) x)
             (curvatureKernelSlots4 p q r s) *
           component0S (I := I) basis
-            (Tensor0SSpace.product (twoFormTensorAt (I := I) a)
+            (TensorField.Tensor0SSpace.product (twoFormTensorAt (I := I) a)
               (twoFormTensorAt (I := I) b))
             (curvatureKernelSlots4 p q r s)) =
     2 * DimensionThree.curvatureOperatorMatrixAt (I := I) x basis A i j

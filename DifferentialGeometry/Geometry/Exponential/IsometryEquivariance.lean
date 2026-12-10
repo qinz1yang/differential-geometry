@@ -9,11 +9,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -23,10 +23,10 @@ omit [I.Boundaryless] in
 theorem pullbackMetric_eq_of_inner (g : SmoothRiemannianMetric I M) (F : M ≃ₘ⟮I, I⟯ M)
     (hF : ∀ p (v w : TangentSpace I p),
       g.inner (F p) (mfderiv I I F p v) (mfderiv I I F p w) = g.inner p v w) :
-    Diffeomorph.pullbackMetricCross g F = g := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g F = g := by
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   exact hF p v w
 
 theorem isGeodesic_comp_isometry (g : SmoothRiemannianMetric I M) (F : M ≃ₘ⟮I, I⟯ M)
@@ -34,14 +34,14 @@ theorem isGeodesic_comp_isometry (g : SmoothRiemannianMetric I M) (F : M ≃ₘ�
       g.inner (F p) (mfderiv I I F p v) (mfderiv I I F p w) = g.inner p v w)
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hg : IsGeodesic (I := I) g γ) :
     IsGeodesic (I := I) g (fun t => F (γ t)) := by
-  apply geodesic_mapCross g F γ hγ
+  apply Geodesic.Naturality.geodesic_mapCross g F γ hγ
   rwa [pullbackMetric_eq_of_inner g F hF]
 
 variable [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [RiemannianBundle (TangentSpace I : M → Type _)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem expMapIntrinsic_isometry
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
@@ -69,4 +69,4 @@ theorem expMapIntrinsic_isometry
     exact hcomp
   erw [heq, hv, h0]
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

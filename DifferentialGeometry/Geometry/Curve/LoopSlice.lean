@@ -11,7 +11,7 @@ public section
 noncomputable section
 
 open Bundle Manifold Set Filter Function
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
@@ -20,17 +20,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] in
 theorem contDiff_loopSlice {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
-    (z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : ContDiff ℝ ∞ (fun r : ℝ => γ r z) := by
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+    (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : ContDiff ℝ ∞ (fun r : ℝ => γ r z) := by
   obtain ⟨x, -, hx⟩ := DifferentialGeometry.Geometry.VectorField.exists_lift_mem_Icc z
-  have h : ContDiff ℝ ∞ (fun r : ℝ => γ r (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
+  have h : ContDiff ℝ ∞ (fun r : ℝ => γ r (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     hγ.comp (contDiff_id.prodMk contDiff_const)
   simpa only [hx] using h
 
 omit [FiniteDimensional ℝ E] in
 theorem hasMFDerivWithinAt_loopSlice_of_deriv_eq {γ : ℝ → ContinuousFreeLoop E}
-    {X : ℝ → E → E} {t : ℝ} {z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle} {s : Set ℝ}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+    {X : ℝ → E → E} {t : ℝ} {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle} {s : Set ℝ}
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (hX : X t (γ t z) = deriv (fun r : ℝ => γ r z) t) :
     HasMFDerivWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r : ℝ => γ r z) s t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z))) := by
@@ -43,32 +43,32 @@ theorem hasMFDerivWithinAt_loopSlice_of_deriv_eq {γ : ℝ → ContinuousFreeLoo
 
 omit [FiniteDimensional ℝ E] in
 theorem fderiv_slice_apply_zero_one_eq_deriv {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (q : ℝ × ℝ) :
-    fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q (0, 1) =
-      deriv (fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q.2 := by
+    fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q (0, 1) =
+      deriv (fun y : ℝ => γ q.1 (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q.2 := by
   have hΓ : DifferentiableAt ℝ
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q :=
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) q :=
     (hγ.differentiable (by norm_num)).differentiableAt
   have hin : HasFDerivAt (fun y : ℝ => (q.1, y)) (ContinuousLinearMap.inr ℝ ℝ ℝ) q.2 :=
     hasFDerivAt_prodMk_right q.1 q.2
   have hcomp := hΓ.hasFDerivAt.comp q.2 hin
-  have hslice : (fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) =
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ∘
+  have hslice : (fun y : ℝ => γ q.1 (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∘
         (fun y : ℝ => (q.1, y)) := rfl
   rw [← fderiv_apply_one_eq_deriv
-    (f := fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (x := q.2), hslice, hcomp.fderiv]
+    (f := fun y : ℝ => γ q.1 (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (x := q.2), hslice, hcomp.fderiv]
   simp [ContinuousLinearMap.comp_apply]
 
 omit [FiniteDimensional ℝ E] in
 theorem translation_velocity_eq {a b : ℝ} {v : E}
     {X : ℝ → (p : E) → TangentSpace 𝓘(ℝ, E) p}
-    (hX : ∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
+    (hX : ∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-        (fun s : ℝ => (ContinuousMap.const (DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (s • v))
-          (z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (Ici t) t
+        (fun s : ℝ => (ContinuousMap.const (DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (s • v))
+          (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (Ici t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (t • v)))) :
-    ∀ t ∈ Ico a b, ∀ _z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, X t (t • v) = v := by
+    ∀ t ∈ Ico a b, ∀ _z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, X t (t • v) = v := by
   intro t ht z
   have h1 : HasFDerivWithinAt (fun s : ℝ => s • v)
       ((1 : ℝ →L[ℝ] ℝ).smulRight v) (Ici t) t := by

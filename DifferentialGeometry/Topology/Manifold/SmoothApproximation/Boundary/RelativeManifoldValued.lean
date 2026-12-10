@@ -16,7 +16,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem eventually_forall_mem_of_isCompact_nhdsWithin {X : Type*} [TopologicalSpace X]
     {S : Set X} (hS : IsCompact S) {P : ℕ → X → Prop}

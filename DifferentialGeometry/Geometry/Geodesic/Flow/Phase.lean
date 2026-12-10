@@ -10,10 +10,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -24,7 +24,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_geodesicFlowPhase_eqOn
     (g : SmoothRiemannianMetric I M) {V : Opens (E × ℝ)} {ρ : E × ℝ → M}
     (hρ : ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) I ∞ ρ V)
-    (hgeo : ∀ q ∈ V, HasGeodesicEquationAt g (fun r => ρ (q.1, r)) q.2)
+    (hgeo : ∀ q ∈ V, Equation.HasGeodesicEquationAt g (fun r => ρ (q.1, r)) q.2)
     {v₀ : E} {a : ℝ} (hva : (v₀, a) ∈ V) :
     ∃ σ : E → TangentBundle I M, ∃ W : Opens E, ∃ ε : ℝ,
       v₀ ∈ W ∧ 0 < ε ∧ ContMDiffOn 𝓘(ℝ, E) I.tangent ∞ σ W ∧
@@ -144,17 +144,17 @@ theorem exists_geodesicFlowPhase_eqOn
         hρat.comp (f := fun t : ℝ => (v, t + a)) s
           (contMDiff_const.prodMk (contMDiff_id.add contMDiff_const)).contMDiffAt
       exact hh.contMDiffWithinAt
-    have hγgeo : IsGeodesicOn g γ (Metric.ball (0 : ℝ) ε) := by
+    have hγgeo : Equation.IsGeodesicOn g γ (Metric.ball (0 : ℝ) ε) := by
       intro s hs
-      have hshift : HasGeodesicEquationAt g (fun t => ρ (v, t + a)) s := by
-        simpa only [one_mul] using hasGeodesicEquationAt_comp_affine
+      have hshift : Equation.HasGeodesicEquationAt g (fun t => ρ (v, t + a)) s := by
+        simpa only [one_mul] using Equation.hasGeodesicEquationAt_comp_affine
           (c := 1) (d := a) (t := s)
           (by simpa only [one_mul] using hgeo (v, s + a) (hZ v hv s hs).2)
       have hev : γ =ᶠ[𝓝 s] (fun t : ℝ => ρ (v, t + a)) :=
         Eventually.of_forall (fun t => rfl)
-      exact HasGeodesicEquationAt.congr_of_eventuallyEq_at
+      exact Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
         hev.eq_of_nhds hev hshift
-    have hηgeo : IsGeodesicOn g η (Metric.ball (0 : ℝ) ε) := by
+    have hηgeo : Equation.IsGeodesicOn g η (Metric.ball (0 : ℝ) ε) := by
       intro s hs
       have hi := Bundle.ContMDiffRiemannianMetric.isGeodesicOnWithInitial_geodesicFlow
         g (σ v).proj (σ v).snd
@@ -207,7 +207,7 @@ theorem exists_geodesicFlowPhase_eqOn
     have hvelocity : (mfderiv 𝓘(ℝ) I η 0 (1 : ℝ) : E) =
         mfderiv 𝓘(ℝ) I γ 0 (1 : ℝ) :=
       hvη.trans ((hseed v (hZW hv)).2.trans hvγ.symm)
-    have heq := DifferentialGeometry.Geometry.Riemannian.Exponential.geo_eqOn_of_initial
+    have heq := DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.geo_eqOn_of_initial
       g Metric.isOpen_ball (convex_ball (0 : ℝ) ε).isPreconnected
       (Metric.mem_ball_self hε) hηgeo hγgeo hηcont hγsmooth.continuousOn
       hinitial hvelocity
@@ -249,7 +249,7 @@ theorem exists_geodesicFlowPhase_eqOn
           (mfderiv 𝓘(ℝ, E) I (fun u => ρ (u, r + a)) v w : E) :=
       eventually_of_mem (Metric.isOpen_ball.mem_nhds hball)
         (fun r hr => hmatchJac v hv r hr w)
-    have htransport := covDerivAlong_congr_curve g
+    have htransport := Derivative.covDerivAlong_congr_curve g
       (fun r : ℝ => mfderiv 𝓘(ℝ, E) I
         (fun u => (g.geodesicFlow (σ u) r).proj) v w)
       (fun r : ℝ => mfderiv 𝓘(ℝ, E) I
@@ -325,7 +325,7 @@ theorem isJacobiAt_geodesicFlowPhase
     (g : SmoothRiemannianMetric I M) {W : Opens E} {σ : E → TangentBundle I M}
     (hσ : ContMDiffOn 𝓘(ℝ, E) I.tangent ∞ σ W) {v : E} (hv : v ∈ W) :
     ∀ w : E, ∀ t : ℝ, (σ v, t) ∈ g.geodesicFlowDomain →
-      IsJacobiAt g (fun s => (g.geodesicFlow (σ v) s).proj)
+      Comparison.Variation.Jacobi.IsJacobiAt g (fun s => (g.geodesicFlow (σ v) s).proj)
         (fun s => mfderiv 𝓘(ℝ, E) I
           (fun u => (g.geodesicFlow (σ u) s).proj) v w) t ∧
       ContMDiffAt 𝓘(ℝ) I.tangent ∞
@@ -358,8 +358,8 @@ theorem isJacobiAt_geodesicFlowPhase
   have hdom : (η 0, t) ∈ g.geodesicFlowDomain := by
     rw [hη0]
     exact ht
-  have hjac := isJacobiAt_geodesicFlowVariation g η hη t hdom
-  have hcont := contMDiffAt_geodesicFlowVariation g η hη t hdom
+  have hjac := Comparison.Variation.Jacobi.isJacobiAt_geodesicFlowVariation g η hη t hdom
+  have hcont := Comparison.Variation.Jacobi.contMDiffAt_geodesicFlowVariation g η hη t hdom
   have hfield : (fun s : ℝ => (mfderiv 𝓘(ℝ) I
       (fun r : ℝ => (g.geodesicFlow (η r) s).proj) 0 (1 : ℝ) : E)) =ᶠ[𝓝 t]
       (fun s : ℝ => (mfderiv 𝓘(ℝ, E) I
@@ -390,4 +390,4 @@ theorem isJacobiAt_geodesicFlowPhase
   refine ⟨hjac.congr_of_eventuallyEq hfieldTB,
     hcont.congr_of_eventuallyEq hfieldTB.symm⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Flow

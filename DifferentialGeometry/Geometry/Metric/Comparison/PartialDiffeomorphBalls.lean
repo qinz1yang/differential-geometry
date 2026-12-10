@@ -8,7 +8,7 @@ public section
 open Manifold Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -65,9 +65,9 @@ theorem riemannianBall_subset_image_of_metric_lower
     change riemannianEDistOf h (Φ p) y ≤ ENNReal.ofReal d
     rw [hdeq]
   have hbdbr : b * d < b * r := mul_lt_mul_of_pos_left hdr hb
-  obtain ⟨hyt, hx⟩ := symm_mem_riemannianClosedBall_of_metric_lower g h Φ p
+  obtain ⟨hyt, hx⟩ := Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower g h Φ p
     hd hb (hbdbr.trans hbuffer) hcpt hsource hlower y hyclosed
   refine ⟨Φ.symm y, ?_, Φ.right_inv' hyt⟩
   exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hb hr)).mpr hbdbr)
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph

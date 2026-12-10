@@ -11,17 +11,14 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Perturbation
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 
@@ -160,22 +157,22 @@ theorem lowRegularityMetricRealization (g₀ : SmoothRiemannianMetric I M) {δ C
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ) :
     ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤
           lowRegularityStateRadius Ctop B1 ρ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ :=
-  metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ (lowRegularityStateRadius_le_P hP) hreal
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ :=
+  Intrinsic.MetricRealization.Reconstruction.metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ (lowRegularityStateRadius_le_P hP) hreal
 
 def boundedDeTurckRemainderOnLowerState (g₀ g_bg : SmoothRiemannianMetric I M) {δ Ctop B1 ρ P : ℝ}
     (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ) :
     lowerState (I := I) (M := M) g₀ 1 (lowRegularityStateRadius Ctop B1 ρ P) →
-      TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ) :=
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ) :=
   deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg (lowRegularityStateRadius_pos hCtop hB1 hρ hP) hδ
     (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
       hP.le hreal)
@@ -186,7 +183,7 @@ theorem exists_lowRegularity_solution_of_remainder_bounds (g₀ g_bg : SmoothRie
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     (hcont : Continuous
       (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal))
     (htame : ∀ u v : lowerState (I := I) (M := M) g₀ 1
@@ -194,21 +191,21 @@ theorem exists_lowRegularity_solution_of_remainder_bounds (g₀ g_bg : SmoothRie
       ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal u -
           boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal v‖ ≤
         Ctop * lowRegularityOuterRadius Ctop ρ P *
-            ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
           B0 *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-              ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - v.1)‖ +
           B1 *
-              (‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              (‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2))‖ +
-                ‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                ‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-              ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - v.1)‖)
     (hzero : ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
@@ -217,12 +214,12 @@ theorem exists_lowRegularity_solution_of_remainder_bounds (g₀ g_bg : SmoothRie
       (_hTτ : T ≤ lowRegularityTimeHorizon Ctop B0 B1 D ρ P),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
         (gforce : timeL2
-          (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
+          (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
         let field := maximalRegularityDuhamelSolutionField (I := I) (M := M)
           ((1 : ℕ) : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce
         u = maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce ∧
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce ∧
           (∀ᵐ t ∂(timeMeasure T),
             field t ∈ lowerState (I := I) (M := M) g₀ 1
               (lowRegularityStateRadius Ctop B1 ρ P)) ∧
@@ -266,18 +263,18 @@ theorem exists_lowRegularity_solution_of_remainder_bounds (g₀ g_bg : SmoothRie
       ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal u -
           boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal v‖ ≤
         (A : ℝ) * lowRegularityStateRadius Ctop B1 ρ P *
-            ‖(u : TensorHs (I := I) (M := M) g₀ 0 2
+            ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - (v : _)‖ +
           (B : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
               ((u : _) - (v : _))‖ +
           (C : ℝ) *
-              (‖(u : TensorHs (I := I) (M := M) g₀ 0 2
+              (‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2))‖ +
-                ‖(v : TensorHs (I := I) (M := M) g₀ 0 2
+                ‖(v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
               ((u : _) - (v : _))‖ := by
     intro u v
@@ -296,7 +293,7 @@ theorem exists_lowRegularity_solution_of_remainder_bounds (g₀ g_bg : SmoothRie
 
 structure IsLowRegularitySolutionAt (g₀ : SmoothRiemannianMetric I M)
     {δ Ctop B0 B1 D ρ P T : ℝ} (hT : 0 < T)
-    (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (fLo : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap : ℝ) : Prop where
   threshold_lt_one : δ < 1
   top_nonneg : 0 ≤ Ctop
@@ -306,7 +303,7 @@ structure IsLowRegularitySolutionAt (g₀ : SmoothRiemannianMetric I M)
   metric_realization : ∀ S : SmoothCcTensor g₀ 0 2,
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
       gFibreOpBound (I := I) (M := M) g₀
-        (ccTensorBilinSymm (I := I) g₀ S) δ
+        (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ S) δ
   threshold_nonneg : 0 ≤ δ
   threshold_le_third : δ ≤ 1 / 3
   smoothCore_continuous : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ threshold_lt_one
@@ -320,21 +317,21 @@ structure IsLowRegularitySolutionAt (g₀ : SmoothRiemannianMetric I M)
     ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ threshold_lt_one top_nonneg slope_nonneg outer_pos realize_pos metric_realization u -
         boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ threshold_lt_one top_nonneg slope_nonneg outer_pos realize_pos metric_realization v‖ ≤
       Ctop * lowRegularityOuterRadius Ctop ρ P *
-          ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+          ‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
             (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
         B0 *
-          ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-            ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - v.1)‖ +
         B1 *
-            (‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            (‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2))‖ +
-              ‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2))‖) *
-          ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-            ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - v.1)‖
   remainder_zero_bound : ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ threshold_lt_one top_nonneg slope_nonneg outer_pos realize_pos metric_realization
       ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
@@ -346,18 +343,18 @@ structure IsLowRegularitySolutionAt (g₀ : SmoothRiemannianMetric I M)
       (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
           (lowRegularityStateRadius_pos top_nonneg slope_nonneg outer_pos realize_pos).le)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
           fLo) t))
   stateRadius_le : lowRegularityStateRadius Ctop B1 ρ P ≤ Rcap
 
 def IsLowRegularitySolution (g₀ : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
-    (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T) : Prop :=
+    (fLo : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T) : Prop :=
   ∃ (δ Ctop B0 B1 D ρ P : ℝ) (hδ : δ < 1)
     (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ S) δ),
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ S) δ),
     0 ≤ δ ∧ δ ≤ 1 / 3 ∧
       Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ
         (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
@@ -370,21 +367,21 @@ def IsLowRegularitySolution (g₀ : SmoothRiemannianMetric I M) {T : ℝ} (hT : 
         ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal u -
             boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal v‖ ≤
           Ctop * lowRegularityOuterRadius Ctop ρ P *
-              ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
             B0 *
-              ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+              ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                 (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-                ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2)) - v.1)‖ +
             B1 *
-                (‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                (‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2))‖ +
-                  ‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                  ‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                     (((1 : ℕ) : ℝ) + 2))‖) *
-              ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+              ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                 (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-                ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2)) - v.1)‖) ∧
       ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
@@ -396,7 +393,7 @@ def IsLowRegularitySolution (g₀ : SmoothRiemannianMetric I M) {T : ℝ} (hT : 
           (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
               (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le)
             (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               fLo) t))
 
 theorem isLowRegularitySolution_of_remainder_bounds (g₀ : SmoothRiemannianMetric I M)
@@ -405,7 +402,7 @@ theorem isLowRegularitySolution_of_remainder_bounds (g₀ : SmoothRiemannianMetr
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ S) δ)
     (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ
       (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
@@ -417,34 +414,34 @@ theorem isLowRegularitySolution_of_remainder_bounds (g₀ : SmoothRiemannianMetr
       ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal u -
           boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal v‖ ≤
         Ctop * lowRegularityOuterRadius Ctop ρ P *
-            ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
           B0 *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-              ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - v.1)‖ +
           B1 *
-              (‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              (‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2))‖ +
-                ‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                ‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-              ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - v.1)‖)
     (hzero : ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
           (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le⟩‖ ≤ D)
     {T : ℝ} (hT : 0 < T) (hTτ : T ≤ lowRegularityTimeHorizon Ctop B0 B1 D ρ P)
-    (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (fLo : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (hball : ‖fLo‖ ≤ lowRegularityStateRadius Ctop B1 ρ P / 4)
     (hforce : fLo =ᵐ[timeMeasure T]
       (fun t => boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
             fLo) t))) :
     IsLowRegularitySolution (I := I) (M := M) g₀ hT fLo :=
   ⟨δ, Ctop, B0, B1, D, ρ, P, hδ, hCtop, hB1, hρ, hP, hreal, hδ0, hδ3, hcore,
@@ -456,7 +453,7 @@ theorem isLowRegularitySolutionAt_of_remainder_bounds (g₀ : SmoothRiemannianMe
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ S) δ)
     (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ
       (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
@@ -468,34 +465,34 @@ theorem isLowRegularitySolutionAt_of_remainder_bounds (g₀ : SmoothRiemannianMe
       ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal u -
           boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal v‖ ≤
         Ctop * lowRegularityOuterRadius Ctop ρ P *
-            ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
           B0 *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-              ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - v.1)‖ +
           B1 *
-              (‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              (‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2))‖ +
-                ‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                ‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-              ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - v.1)‖)
     (hzero : ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
           (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le⟩‖ ≤ D)
     {T : ℝ} (hT : 0 < T) (hTτ : T ≤ lowRegularityTimeHorizon Ctop B0 B1 D ρ P)
-    (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (fLo : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (hball : ‖fLo‖ ≤ lowRegularityStateRadius Ctop B1 ρ P / 4)
     (hforce : fLo =ᵐ[timeMeasure T]
       (fun t => boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
             fLo) t)))
     {Rcap : ℝ} (hcap : lowRegularityStateRadius Ctop B1 ρ P ≤ Rcap) :
     IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
@@ -505,7 +502,7 @@ theorem isLowRegularitySolutionAt_of_remainder_bounds (g₀ : SmoothRiemannianMe
 
 theorem IsLowRegularitySolutionAt.toIsLowRegularitySolution {g₀ : SmoothRiemannianMetric I M}
     {δ Ctop B0 B1 D ρ P T Rcap : ℝ} {hT : 0 < T}
-    {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
+    {fLo : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (h : IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
       (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT fLo Rcap) :
     IsLowRegularitySolution (I := I) (M := M) g₀ hT fLo :=
@@ -519,7 +516,7 @@ theorem exists_lowRegularity_remainder_bounds (hDim : Module.finrank ℝ E = 3)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ) :
     ∃ (Ctop B0 B1 D ρ : ℝ) (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ),
       0 ≤ B0 ∧
       Continuous
@@ -529,21 +526,21 @@ theorem exists_lowRegularity_remainder_bounds (hDim : Module.finrank ℝ E = 3)
         ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal u -
             boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal v‖ ≤
           Ctop * lowRegularityOuterRadius Ctop ρ P *
-              ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
             B0 *
-              ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+              ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                 (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-                ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2)) - v.1)‖ +
             B1 *
-                (‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                (‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2))‖ +
-                  ‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                  ‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                     (((1 : ℕ) : ℝ) + 2))‖) *
-              ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+              ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                 (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-                ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+                ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2)) - v.1)‖) ∧
       ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
@@ -571,8 +568,8 @@ theorem exists_lowRegularity_remainder_bounds (hDim : Module.finrank ℝ E = 3)
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤
           lowRegularityOuterRadius Ctop ρ P →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ := by
-    refine metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ ?_ hreal
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ := by
+    refine Intrinsic.MetricRealization.Reconstruction.metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ ?_ hreal
     have hhalf : lowRegularityOuterRadius Ctop ρ P ≤ P / 2 := by
       simpa only [lowRegularityOuterRadius] using
         (min_le_right (ρ / 2) (min (P / 2) (1 / (32 * (Ctop + 1))))).trans
@@ -658,7 +655,7 @@ structure HasLowRegularityBoundsAt (g₀ g_bg : SmoothRiemannianMetric I M)
   metric_realization : ∀ S : SmoothCcTensor g₀ 0 2,
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ K.realize →
       gFibreOpBound (I := I) (M := M) g₀
-        (ccTensorBilinSymm (I := I) g₀ S) K.threshold
+        (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ S) K.threshold
   remainder_continuous : Continuous
     (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
       K.slope_nonneg K.outer_pos K.realize_pos metric_realization)
@@ -669,21 +666,21 @@ structure HasLowRegularityBoundsAt (g₀ g_bg : SmoothRiemannianMetric I M)
         boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
           K.slope_nonneg K.outer_pos K.realize_pos metric_realization v‖ ≤
       K.top * lowRegularityOuterRadius K.top K.outer K.realize *
-          ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+          ‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
             (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
         K.base *
-          ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-            ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - v.1)‖ +
         K.slope *
-            (‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            (‖(u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2))‖ +
-              ‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2))‖) *
-          ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-            ((u.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ((u.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - v.1)‖
   remainder_zero_bound : ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
       K.slope_nonneg K.outer_pos K.realize_pos metric_realization
@@ -701,12 +698,12 @@ structure IsBackgroundLowRegularitySolution (g₀ g_bg : SmoothRiemannianMetric 
     {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
-      (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T) : Prop where
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T) : Prop where
   map_eq : u = maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-    (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce
   field_mem : ∀ᵐ t ∂(timeMeasure T),
     maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce t ∈
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce t ∈
       lowerState (I := I) (M := M) g₀ 1
         (lowRegularityStateRadius K.top K.slope K.outer K.realize)
   force_eq : gforce =ᵐ[timeMeasure T]
@@ -716,13 +713,13 @@ structure IsBackgroundLowRegularitySolution (g₀ g_bg : SmoothRiemannianMetric 
         (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos
           K.realize_pos).le)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
           gforce) t))
   trace_zero : timeH1.trace0 _ T u = 0
   pde : timeH1.timeDeriv _ T u =
     timeScaleLaplacian (I := I) (M := M) ((1 : ℕ) : ℝ)
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
         gforce) + gforce
   force_bound : ‖gforce‖ ≤
     lowRegularityStateRadius K.top K.slope K.outer K.realize / 4
@@ -733,7 +730,7 @@ theorem exists_background_lowRegularity_solution (g₀ g_bg : SmoothRiemannianMe
       (_ : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
         (gforce : timeL2
-          (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
+          (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
         IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hK hT u gforce := by
   intro T hT hTτ
   obtain ⟨u, gforce, hmap, hmem, hforce, htrace, hpde, hbound⟩ :=
@@ -742,6 +739,6 @@ theorem exists_background_lowRegularity_solution (g₀ g_bg : SmoothRiemannianMe
       hK.metric_realization hK.remainder_continuous hK.remainder_lipschitz hK.remainder_zero_bound hT hTτ
   exact ⟨u, gforce, hmap, hmem, hforce, htrace, hpde, hbound⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds
 
 end

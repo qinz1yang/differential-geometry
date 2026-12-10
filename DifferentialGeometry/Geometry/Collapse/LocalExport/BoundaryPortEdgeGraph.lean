@@ -12,17 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -168,7 +165,7 @@ theorem edge_graph_model {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
                 egpGraphConst) ∧
             (∀ a v : ℝ, ‖v‖ ≤ ‖fderiv ℝ (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c) a
                 v‖) ∧
-            (∀ a, blockRestrict (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+            (∀ a, DifferentialGeometry.Geometry.Metric.blockRestrict (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
               (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c a) =
                 edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c a) ∧
             ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord i x| ≤ 8 * Δ →

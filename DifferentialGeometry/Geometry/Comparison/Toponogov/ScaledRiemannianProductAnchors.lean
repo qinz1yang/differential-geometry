@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH u v
 
@@ -67,7 +67,7 @@ theorem exists_scaled_product_anchor_directions {L R τ : ℝ} (hL : 0 < L) (hR 
     exact ⟨hp, h1, ht, he, ha⟩
   obtain ⟨ε, hε, hεone, hετ, herror, hangle⟩ := hsmall.exists
   obtain ⟨s, hs, β₀, hβ₀, hparameters⟩ :=
-    exists_scaled_product_anchor_parameters hL (by linarith : 1 ≤ R) hε
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_scaled_product_anchor_parameters hL (by linarith : 1 ≤ R) hε
   refine ⟨β₀, hβ₀, ?_⟩
   intro β hβ hβsmall
   obtain ⟨k, hβk, hbuffer, hmetric⟩ := hparameters β hβ hβsmall

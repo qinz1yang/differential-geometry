@@ -21,7 +21,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 universe u
 
@@ -87,10 +87,10 @@ theorem exists_homeomorph_smooth_annulus_of_isClosedEmbedding
     rwa [OpenPartialHomeomorph.symm_symm, OpenPartialHomeomorph.symm_target] at this
   have hcsi : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞
       c.symm c.target := contMDiffOn_of_mem_maximalAtlas hcmax
-  have hF : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ)) (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞
+  have hF : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞
       Fm univ :=
     hcsm.comp hjsm fun q _ => hjc _ (j.map_source (hjs ▸ mem_univ q))
-  have hFi : ContMDiffOn (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
+  have hFi : ContMDiffOn (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
       Fm.symm Fm.target := by
     have hsub : Fm.target ⊆ c.target ∩ c.symm ⁻¹' j.target := by
       intro y hy

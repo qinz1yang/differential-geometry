@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -124,7 +124,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
   have hZ : ContDiffAt ℝ 2 Z ((0 : ℝ), t₀) :=
     (contMDiffAt_iff_contDiffAt.mp hZr).of_le (WithTop.coe_le_coe.mpr hr)
   have hflow : ∀ᶠ p in 𝓝 ((0 : ℝ), t₀), HasDerivAt (fun t => Z (p.1, t))
-      (DifferentialGeometry.MetricKoszul.metricSpray (g.chartInner q₀.proj) (Z p)) p.2 := by
+      (DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.metricSpray (g.chartInner q₀.proj) (Z p)) p.2 := by
     filter_upwards [hsrc] with p hp
     exact g.hasDerivAt_geodesicFlow_chart hr1 (hmem _) q₀ hp
   have hZ01 : (Z ((0 : ℝ), t₀)).1 = extChartAt I q₀.proj q₀.proj :=
@@ -245,4 +245,4 @@ theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain 
   rw [← hid]
   exact hfinal
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

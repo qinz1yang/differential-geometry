@@ -38,12 +38,11 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure MeasureTheory
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian MeasureTheory
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 private theorem retained_interior_inclusion_range
     {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
     [LocallyPathConnectedSpace M] {precision : ι → ℝ} {L : ℝ}
@@ -88,9 +87,9 @@ private local instance : CompactSpace CurvCap :=
   (closedBallUnitHomeomorph transitionEnd_pos).symm.compactSpace
 private local instance : ChartedSpace (EuclideanHalfSpace 3) CurvCap := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞ CurvCap := closedBall_isManifold transitionEnd_pos
-local instance FullMetricVolume.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricVolume.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance FullMetricVolume.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricVolume.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -162,7 +161,7 @@ theorem finiteFullPreparedMetric_old_volume_le [CompactSpace M] :
     let : SecondCountableTopology H := I.secondCountableTopology
     let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
     let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -181,11 +180,11 @@ theorem finiteFullPreparedMetric_old_volume_le [CompactSpace M] :
   let : CompactSpace CurvGQ := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
   let : SecondCountableTopology CurvGQ := ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) CurvGQ
   let : SigmaCompactSpace CurvGOld := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGOld).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGOld).isOpen)
   let : SecondCountableTopology H := I.secondCountableTopology
   let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let : CompactSpace CurvGRet :=
     (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
   let old := finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet
@@ -262,7 +261,7 @@ theorem finiteFullPreparedMetric_volume_le [CompactSpace M] :
     let : SecondCountableTopology H := I.secondCountableTopology
     let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
     let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -279,7 +278,7 @@ theorem finiteFullPreparedMetric_volume_le [CompactSpace M] :
   let : SecondCountableTopology H := I.secondCountableTopology
   let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -311,4 +310,4 @@ theorem finiteFullPreparedMetric_volume_le [CompactSpace M] :
         exact (finiteFullPreparedMetric_cap_volume I hδ f hf hdisj hs U g R hRet c hc
           x₀ order d₀ hOriginal hrec d hmap hside w b).le
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

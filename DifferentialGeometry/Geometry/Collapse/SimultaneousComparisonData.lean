@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualP
 public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
 public import DifferentialGeometry.Topology.MetricSpace.TriangleExcess
 
+open DifferentialGeometry.Geometry.Comparison
+
 public section
 
 set_option autoImplicit false
@@ -14,7 +16,6 @@ noncomputable section
 
 open Set Metric Real
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 

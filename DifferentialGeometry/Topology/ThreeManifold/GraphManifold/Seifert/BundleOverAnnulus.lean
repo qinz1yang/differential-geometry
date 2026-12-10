@@ -17,9 +17,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace AnnulusStraightening
+section
 
 def cexp (t : ℝ) : Circle := AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))
 
@@ -666,19 +666,18 @@ private theorem exists_straightening
     rw [hFeq, straightenLift_add_const, cexp_add_int]
     rfl
 
-end AnnulusStraightening
+end
 
-open AnnulusStraightening
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-def CircleFibration.restrictChart (F : CircleFibration C U)
+def restrictChart (F : Geometrization.GraphPresentation.CircleFibration C U)
     {V D : TopologicalSpace.Opens F.base.Carrier}
     (hD : D ≤ V) (τ : TopologicalSpace.Opens.comap F.projection V ≃ₘ⟮C.model,
-      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (V × Circle))
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (V × Circle))
     (hτ : ∀ x, (τ x).1.val = F.projection x.val) :
     TopologicalSpace.Opens.comap F.projection D ≃ₘ⟮C.model,
-      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (D × Circle) where
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (D × Circle) where
   toFun x := (⟨(τ (TopologicalSpace.Opens.inclusion
       (TopologicalSpace.Opens.comap_mono F.projection hD) x)).1.val, by
         rw [hτ]
@@ -713,49 +712,49 @@ def CircleFibration.restrictChart (F : CircleFibration C U)
       (contMDiff_inclusion (I := C.model) (TopologicalSpace.Opens.comap_mono F.projection hD))
     refine ContMDiff.prodMk ?_ (contMDiff_snd.comp hc)
     apply (ContMDiff.subtypeVal_comp_iff D _).mp
-    have h : ContMDiff C.model (SurfaceModel.model F.base.kind) ∞
+    have h : ContMDiff C.model (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞
         (fun x => (τ (TopologicalSpace.Opens.inclusion
           (TopologicalSpace.Opens.comap_mono F.projection hD) x)).1.val) :=
       contMDiff_subtype_val.comp (contMDiff_fst.comp hc)
     exact h
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-    have h : ContMDiff ((SurfaceModel.model F.base.kind).prod (𝓡 1)) C.model ∞
+    have h : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)) C.model ∞
         (fun q : D × Circle =>
           (τ.symm (TopologicalSpace.Opens.inclusion hD q.1, q.2)).val) :=
       contMDiff_subtype_val.comp (τ.symm.contMDiff.comp
         (((contMDiff_inclusion hD).comp contMDiff_fst).prodMk contMDiff_snd))
     exact h
 
-variable (F : CircleFibration C U) {V D : TopologicalSpace.Opens F.base.Carrier} (hD : D ≤ V)
+variable (F : Geometrization.GraphPresentation.CircleFibration C U) {V D : TopologicalSpace.Opens F.base.Carrier} (hD : D ≤ V)
   (τ : TopologicalSpace.Opens.comap F.projection V ≃ₘ⟮C.model,
-      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (V × Circle))
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (V × Circle))
   (hτ : ∀ x, (τ x).1.val = F.projection x.val)
 
-theorem CircleFibration.restrictChart_fst (x : TopologicalSpace.Opens.comap F.projection D) :
-    (CircleFibration.restrictChart F hD τ hτ x).1.val = F.projection x.val :=
+theorem restrictChart_fst (x : TopologicalSpace.Opens.comap F.projection D) :
+    (Seifert.restrictChart F hD τ hτ x).1.val = F.projection x.val :=
   hτ _
 
-theorem CircleFibration.restrictChart_snd (x : U) (hx : F.projection x ∈ D) :
-    (CircleFibration.restrictChart F hD τ hτ ⟨x, hx⟩).2 = (τ ⟨x, hD hx⟩).2 := rfl
+theorem restrictChart_snd (x : U) (hx : F.projection x ∈ D) :
+    (Seifert.restrictChart F hD τ hτ ⟨x, hx⟩).2 = (τ ⟨x, hD hx⟩).2 := rfl
 
-private theorem CircleFibration.restrictChart_apply (x : U) (hx : F.projection x ∈ D) :
-    CircleFibration.restrictChart F hD τ hτ ⟨x, hx⟩ = (⟨F.projection x, hx⟩, (τ ⟨x, hD hx⟩).2) :=
+private theorem restrictChart_apply (x : U) (hx : F.projection x ∈ D) :
+    Seifert.restrictChart F hD τ hτ ⟨x, hx⟩ = (⟨F.projection x, hx⟩, (τ ⟨x, hD hx⟩).2) :=
   Prod.ext (Subtype.ext (hτ _)) rfl
 
-structure AnnulusChartPair (F : CircleFibration C U) where
+structure AnnulusChartPair (F : Geometrization.GraphPresentation.CircleFibration C U) where
   inner : TopologicalSpace.Opens F.base.Carrier
   outer : TopologicalSpace.Opens F.base.Carrier
   covers : ∀ y, y ∈ inner ∨ y ∈ outer
   innerChart : TopologicalSpace.Opens.comap F.projection inner ≃ₘ⟮C.model,
-    (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (inner × Circle)
+    (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (inner × Circle)
   innerChart_fst : ∀ x, (innerChart x).1.val = F.projection x.val
   outerChart : TopologicalSpace.Opens.comap F.projection outer ≃ₘ⟮C.model,
-    (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (outer × Circle)
+    (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (outer × Circle)
   outerChart_fst : ∀ x, (outerChart x).1.val = F.projection x.val
-  coord : (Circle × ℝ) ≃ₘ⟮(𝓡 1).prod 𝓘(ℝ, ℝ), SurfaceModel.model F.base.kind⟯ ↥(inner ⊓ outer)
+  coord : (Circle × ℝ) ≃ₘ⟮(𝓡 1).prod 𝓘(ℝ, ℝ), Geometrization.GraphPresentation.SurfaceModel.model F.base.kind⟯ ↥(inner ⊓ outer)
   angle : F.base.Carrier → Circle
-  angle_smooth : ContMDiffOn (SurfaceModel.model F.base.kind) (𝓡 1) ∞ angle outer
+  angle_smooth : ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (𝓡 1) ∞ angle outer
   angle_coord : ∀ q, angle (coord q) = q.1
   isOpen_innerPart : ∀ s, IsOpen ((inner : Set F.base.Carrier) \
     (fun q => ((coord q : ↥(inner ⊓ outer)) : F.base.Carrier)) '' {q | s ≤ q.2})
@@ -777,11 +776,11 @@ def outerPart (s : ℝ) : TopologicalSpace.Opens F.base.Carrier :=
     P.isOpen_outerPart s⟩
 
 def overlapInner :=
-  CircleFibration.restrictChart F (inf_le_left : P.inner ⊓ P.outer ≤ P.inner) P.innerChart
+  Seifert.restrictChart F (inf_le_left : P.inner ⊓ P.outer ≤ P.inner) P.innerChart
   P.innerChart_fst
 
 def overlapOuter :=
-  CircleFibration.restrictChart F (inf_le_right : P.inner ⊓ P.outer ≤ P.outer) P.outerChart
+  Seifert.restrictChart F (inf_le_right : P.inner ⊓ P.outer ≤ P.outer) P.outerChart
   P.outerChart_fst
 
 def transition : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle) :=
@@ -792,8 +791,8 @@ private theorem transition_fst (u : (Circle × ℝ) × Circle) : ((transition (P
   change P.coord.symm ((overlapInner (P := P)) ((overlapOuter (P := P)).symm (P.coord u.1, u.2))).1 = u.1
   have h : ((overlapInner (P := P)) ((overlapOuter (P := P)).symm (P.coord u.1, u.2))).1 = P.coord u.1 := by
     apply Subtype.ext
-    rw [overlapInner, CircleFibration.restrictChart_fst]
-    have h2 := CircleFibration.restrictChart_fst F (inf_le_right : P.inner ⊓ P.outer ≤ P.outer)
+    rw [overlapInner, Seifert.restrictChart_fst]
+    have h2 := Seifert.restrictChart_fst F (inf_le_right : P.inner ⊓ P.outer ≤ P.outer)
       P.outerChart P.outerChart_fst ((overlapOuter (P := P)).symm (P.coord u.1, u.2))
     change ((overlapOuter (P := P)) ((overlapOuter (P := P)).symm (P.coord u.1, u.2))).1.val = _ at h2
     rw [Diffeomorph.apply_symm_apply] at h2
@@ -808,7 +807,7 @@ private theorem transition_snd (x : U) (hx : F.projection x ∈ P.inner ⊓ P.ou
   rw [Diffeomorph.apply_symm_apply]
   have h : ((⟨F.projection x, hx⟩ : ↥(P.inner ⊓ P.outer)), (P.outerChart ⟨x, hx.2⟩).2) =
       (overlapOuter (P := P)) ⟨x, hx⟩ :=
-    (CircleFibration.restrictChart_apply F (inf_le_right : P.inner ⊓ P.outer ≤ P.outer) P.outerChart
+    (Seifert.restrictChart_apply F (inf_le_right : P.inner ⊓ P.outer ≤ P.outer) P.outerChart
       P.outerChart_fst x hx).symm
   rw [h, Diffeomorph.symm_apply_apply]
   rfl
@@ -818,11 +817,11 @@ private theorem innerPart_le (s : ℝ) : (innerPart (P := P)) s ≤ P.inner := s
 private theorem outerPart_le (s : ℝ) : (outerPart (P := P)) s ≤ P.outer := sdiff_subset
 
 private def innerRestrict (s : ℝ) :=
-  CircleFibration.restrictChart F ((innerPart_le (P := P)) s) P.innerChart P.innerChart_fst
+  Seifert.restrictChart F ((innerPart_le (P := P)) s) P.innerChart P.innerChart_fst
 
 private def middleChart (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle)) :
     TopologicalSpace.Opens.comap F.projection (P.inner ⊓ P.outer) ≃ₘ⟮C.model,
-      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (↥(P.inner ⊓ P.outer) × Circle) :=
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (↥(P.inner ⊓ P.outer) × Circle) :=
   (overlapOuter (P := P)).trans ((P.coord.symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
     (Ψ.trans (P.coord.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))))
 
@@ -833,7 +832,7 @@ private theorem middleChart_apply (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fib
       (Ψ (P.coord.symm ⟨F.projection x, hx⟩, (P.outerChart ⟨x, hx.2⟩).2)).2) := by
   change (P.coord (Ψ (P.coord.symm ((overlapOuter (P := P)) ⟨x, hx⟩).1, ((overlapOuter (P := P)) ⟨x, hx⟩).2)).1,
     (Ψ (P.coord.symm ((overlapOuter (P := P)) ⟨x, hx⟩).1, ((overlapOuter (P := P)) ⟨x, hx⟩).2)).2) = _
-  rw [overlapOuter, CircleFibration.restrictChart_apply, hΨ, Diffeomorph.apply_symm_apply]
+  rw [overlapOuter, Seifert.restrictChart_apply, hΨ, Diffeomorph.apply_symm_apply]
 
 protected def rotation (s₂ : ℝ) (θ : Circle) : Circle := ((transition (P := P)) ((θ, s₂), 1)).2
 
@@ -842,7 +841,7 @@ private theorem contMDiff_rotation (s₂ : ℝ) : ContMDiff (𝓡 1) (𝓡 1) �
     ((contMDiff_id.prodMk contMDiff_const).prodMk contMDiff_const))
 
 private theorem contMDiff_angle_restrict (s : ℝ) :
-    ContMDiff (SurfaceModel.model F.base.kind) (𝓡 1) ∞
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (𝓡 1) ∞
       (fun y : (outerPart (P := P)) s => P.angle y.val) :=
   fun v => contMDiffAt_subtype_iff.mpr
     ((P.angle_smooth v ((outerPart_le (P := P)) s v.2)).contMDiffAt
@@ -850,8 +849,8 @@ private theorem contMDiff_angle_restrict (s : ℝ) :
 
 private def outerRotChart (s₂ : ℝ) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) :
     TopologicalSpace.Opens.comap F.projection ((outerPart (P := P)) s₂) ≃ₘ⟮C.model,
-      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (↥((outerPart (P := P)) s₂) × Circle) :=
-  (CircleFibration.restrictChart F ((outerPart_le (P := P)) s₂) P.outerChart P.outerChart_fst).trans
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (↥((outerPart (P := P)) s₂) × Circle) :=
+  (Seifert.restrictChart F ((outerPart_le (P := P)) s₂) P.outerChart P.outerChart_fst).trans
     (fibreRotate (fun y : (outerPart (P := P)) s₂ => P.rotation s₂ (P.angle y.val))
       (((contMDiff_rotation (P := P)) s₂).comp ((contMDiff_angle_restrict (P := P)) s₂)) ε hε)
 
@@ -860,7 +859,7 @@ private theorem outerRotChart_apply (s₂ : ℝ) (ε : ℤ) (hε : ε = 1 ∨ ε
     (outerRotChart (P := P)) s₂ ε hε ⟨x, hx⟩ = (⟨F.projection x, hx⟩,
       P.rotation s₂ (P.angle (F.projection x)) * (P.outerChart ⟨x, hx.1⟩).2 ^ ε) := by
   simp only [outerRotChart, Diffeomorph.coe_trans, Function.comp_apply, fibreRotate_apply]
-  rw [CircleFibration.restrictChart_apply]
+  rw [Seifert.restrictChart_apply]
 
 private theorem coord_symm_val (y : ↥(P.inner ⊓ P.outer)) : ((P.coord (P.coord.symm y)) : F.base.Carrier) =
     y.val := by
@@ -931,7 +930,7 @@ private def straightAtlas (hs : s₁ < s₂) : PrincipalAtlas F where
   chart_fst i x := by
     obtain ⟨x, hx⟩ := x
     fin_cases i
-    · exact CircleFibration.restrictChart_fst F _ P.innerChart P.innerChart_fst ⟨x, hx⟩
+    · exact Seifert.restrictChart_fst F _ P.innerChart P.innerChart_fst ⟨x, hx⟩
     · change ((middleChart (P := P)) Ψ ⟨x, hx⟩).1.val = _
       rw [middleChart_apply P Ψ hΨ x hx]
     · have hx' : F.projection x ∈ (outerPart (P := P)) s₂ := hx
@@ -969,7 +968,7 @@ private theorem straightAtlas_coboundary (hs : s₁ < s₂) (i j : Fin 3) (y : F
   rfl
 
 private def straightProduct (hs : s₁ < s₂) :
-    U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle :=
+    U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle :=
   ((straightAtlas (P := P)) Ψ hΨ hε hle hge hs).productOfCoboundary (h := 1)
     (by
       intro i j y hi hj
@@ -1003,7 +1002,7 @@ private theorem straightProduct_outer (hs : s₁ < s₂) (x : U) (h : F.projecti
 omit Ψ hΨ hε hle hge in
 private theorem exists_product (hs : s₁ < s₂) :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
-      ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
+      ∃ Φ : U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
         (∀ x, (Φ x).1 = F.projection x) ∧
         (∀ x (h : F.projection x ∈ (innerPart (P := P)) s₁), (Φ x).2 = (P.innerChart ⟨x, h.1⟩).2) ∧
         ∀ x (h : F.projection x ∈ (outerPart (P := P)) s₂),
@@ -1014,7 +1013,7 @@ private theorem exists_product (hs : s₁ < s₂) :
     (straightProduct_inner (P := P)) Ψ hΨ hε hle hge hs, (straightProduct_outer (P := P)) Ψ hΨ hε hle hge hs⟩
 
 private theorem symm_eq_innerChart_symm
-    (Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle)
+    (Φ : U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle)
     (hΦ : ∀ x, (Φ x).1 = F.projection x)
     (hin : ∀ x (h : F.projection x ∈ (innerPart (P := P)) s₁), (Φ x).2 = (P.innerChart ⟨x, h.1⟩).2)
     (y : F.base.Carrier) (hy : y ∈ (innerPart (P := P)) s₁) (f : Circle) :
@@ -1026,7 +1025,7 @@ private theorem symm_eq_innerChart_symm
   have h2 := hin x hxi
   rw [hx] at h2
   have hc : P.innerChart ⟨x, hxi.1⟩ = (⟨y, hy.1⟩, f) := by
-    rw [CircleFibration.chart_eq_mk F P.innerChart P.innerChart_fst x hxi.1, ← h2]
+    rw [Geometrization.GraphPresentation.CircleFibration.chart_eq_mk F P.innerChart P.innerChart_fst x hxi.1, ← h2]
     exact Prod.ext (Subtype.ext hpx) rfl
   have h3 : (⟨x, hxi.1⟩ : TopologicalSpace.Opens.comap F.projection P.inner) =
       P.innerChart.symm (⟨y, hy.1⟩, f) := by
@@ -1035,7 +1034,7 @@ private theorem symm_eq_innerChart_symm
 
 include hε in
 private theorem symm_eq_outerChart_symm
-    (Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle)
+    (Φ : U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle)
     (hΦ : ∀ x, (Φ x).1 = F.projection x)
     (hout : ∀ x (h : F.projection x ∈ (outerPart (P := P)) s₂),
       (Φ x).2 = P.rotation s₂ (P.angle (F.projection x)) * (P.outerChart ⟨x, h.1⟩).2 ^ ε)
@@ -1052,7 +1051,7 @@ private theorem symm_eq_outerChart_symm
   have h4 : (P.outerChart ⟨x, hxo.1⟩).2 = ((P.rotation s₂ (P.angle y))⁻¹ * f) ^ ε := by
     rw [h2', inv_mul_cancel_left, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign hε]
   have hc : P.outerChart ⟨x, hxo.1⟩ = (⟨y, hy.1⟩, ((P.rotation s₂ (P.angle y))⁻¹ * f) ^ ε) := by
-    rw [CircleFibration.chart_eq_mk F P.outerChart P.outerChart_fst x hxo.1, h4]
+    rw [Geometrization.GraphPresentation.CircleFibration.chart_eq_mk F P.outerChart P.outerChart_fst x hxo.1, h4]
     exact Prod.ext (Subtype.ext hpx) rfl
   have h3 : (⟨x, hxo.1⟩ : TopologicalSpace.Opens.comap F.projection P.outer) =
       P.outerChart.symm (⟨y, hy.1⟩, ((P.rotation s₂ (P.angle y))⁻¹ * f) ^ ε) := by
@@ -1064,7 +1063,7 @@ private theorem exists_product_ports (hs : s₁ < s₂)
     (hβ₁ : ∀ a, β₁ a ∈ (innerPart (P := P)) s₁) (hβ₂ : ∀ a, β₂ a ∈ (outerPart (P := P)) s₂)
     (e : Circle → Circle) (he : ContMDiff (𝓡 1) (𝓡 1) ∞ e)
     (hangle : ∀ a, P.angle (β₂ a) = e a.1) :
-    ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
+    ∃ Φ : U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
       (∀ x, (Φ x).1 = F.projection x) ∧
       ∃ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus, (∀ t, (ψ t).1 = t.1) ∧
         (∀ p : Torus × EuclideanHalfSpace 1, Φ.symm (β₁ (p.1.1, p.2), p.1.2) =
@@ -1086,7 +1085,7 @@ theorem exists_product_portCollars (hs : s₁ < s₂)
       col₁ p = ((P.innerChart.symm (⟨β₁ (p.1.1, p.2), (hβ₁ _).1⟩, p.1.2)).val : C.Carrier))
     (hcol₂ : ∀ p, p ∈ halfCollarSource →
       col₂ p = ((P.outerChart.symm (⟨β₂ (p.1.1, p.2), (hβ₂ _).1⟩, p.1.2)).val : C.Carrier)) :
-    ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
+    ∃ Φ : U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
       (∀ x, (Φ x).1 = F.projection x) ∧
       ∃ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus, (∀ t, (ψ t).1 = t.1) ∧
         (∀ p, p ∈ halfCollarSource →
@@ -1105,4 +1104,4 @@ end Atlas
 
 end AnnulusChartPair
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

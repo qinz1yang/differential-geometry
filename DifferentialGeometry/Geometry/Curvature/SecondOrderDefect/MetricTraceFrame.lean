@@ -4,16 +4,14 @@ public import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.Pointwi
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -22,11 +20,8 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -147,7 +142,7 @@ theorem metricTraceHessian_eq_gWeighted_firstSlot
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] in
 theorem thirdOrder_ricci_identity_firstSlot
-    (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
+    (g : SmoothRiemannianMetric I M) (T₀ : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2)
     {X Y : Π b : M, TangentSpace I b} {x : M}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
@@ -166,7 +161,7 @@ end MetricTraceAlgebra
 
 omit [BoundarylessManifold I M] in
 theorem secondCovGrad_globalL2Bound_of_pointwise_curvatureBound
-    (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
+    (g : SmoothRiemannianMetric I M) (T₀ : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
     (hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 x
           ((covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x) ≤
@@ -182,9 +177,9 @@ theorem secondCovGrad_globalL2Bound_of_pointwise_curvatureBound
           (covGrad (I := I) (M := M) g 0 2 T₀)).toFun ^ 2 ≤
       (2 + 3 * C₀ + 2 * C₀ ^ 2) *
         (tensorL2Norm (I := I) (M := M) g 0 2
-            (rawTensorConnLapSmooth (I := I) g 0 2 T₀).toFun ^ 2 +
+            (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T₀).toFun ^ 2 +
           tensorL2Norm (I := I) (M := M) g 0 2 T₀.toFun ^ 2) :=
-  secondCovGrad_l2NormSq_le_rawConnLap_of_pointwise_curv_bound (I := I) (M := M) g T₀ C₀ hC₀ hpt
+  ConnectionLaplacian.secondCovGrad_l2NormSq_le_rawConnLap_of_pointwise_curv_bound (I := I) (M := M) g T₀ C₀ hC₀ hpt
 
 section ChartInvGramBilinearTrace
 
@@ -200,7 +195,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 private noncomputable def coBchangeChartα (α : M) {b : M}
     (B : Fin (Module.finrank ℝ E) → TangentSpace I b) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-  Matrix.of fun i k => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b (B i)) k
+  Matrix.of fun i k => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b (B i)) k
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
@@ -209,22 +204,22 @@ private lemma decompose_in_chartBasisα (α : M) {b : M}
     (B : Fin (Module.finrank ℝ E) → TangentSpace I b) (i : Fin (Module.finrank ℝ E)) :
     B i = ∑ k : Fin (Module.finrank ℝ E),
       coBchangeChartα (I := I) α B i k •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b := by
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b := by
   classical
   have hrepr : trivToE (I := I) α b (B i) =
       ∑ k : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b (B i)) k •
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k : E) :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr (trivToE (I := I) α b (B i))).symm
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b (B i)) k •
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k : E) :=
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr (trivToE (I := I) α b (B i))).symm
   calc B i = trivFromE (I := I) α b (trivToE (I := I) α b (B i)) :=
             ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb (B i)).symm
     _ = trivFromE (I := I) α b
           (∑ k : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b (B i)) k •
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k : E)) := by rw [← hrepr]
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b (B i)) k •
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k : E)) := by rw [← hrepr]
     _ = ∑ k : Fin (Module.finrank ℝ E),
           coBchangeChartα (I := I) α B i k •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b := by
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b := by
           rw [map_sum]
           refine Finset.sum_congr rfl (fun k _ => ?_)
           rw [map_smul]
@@ -242,37 +237,37 @@ private lemma bilin_expand_chartBasisα {A : Type*} [AddCommGroup A] [Module ℝ
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         (coBchangeChartα (I := I) α B i k *
             coBchangeChartα (I := I) α B j l) •
-          Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) := by
+          Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) := by
   classical
   have hBi := decompose_in_chartBasisα (I := I) α hb B i
   have hBj := decompose_in_chartBasisα (I := I) α hb B j
   rw [show Hb (B i) = ∑ k : Fin (Module.finrank ℝ E),
         coBchangeChartα (I := I) α B i k •
-          Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) from by
+          Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) from by
     rw [show Hb (B i) = Hb (∑ k : Fin (Module.finrank ℝ E),
           coBchangeChartα (I := I) α B i k •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) from congrArg Hb hBi]
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) from congrArg Hb hBi]
     rw [map_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     exact Hb.map_smul _ _]
   rw [sum_apply]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [smul_apply]
-  rw [show Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) (B j) =
+  rw [show Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) (B j) =
         ∑ l : Fin (Module.finrank ℝ E),
           coBchangeChartα (I := I) α B j l •
-            Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) from by
-    rw [show Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) (B j) =
-          Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
+            Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) from by
+    rw [show Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) (B j) =
+          Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
             (∑ l : Fin (Module.finrank ℝ E),
               coBchangeChartα (I := I) α B j l •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) from
-      congrArg (Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) hBj]
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) from
+      congrArg (Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)) hBj]
     rw [map_sum]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [(Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)).map_smul]]
+    rw [(Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)).map_smul]]
   rw [Finset.smul_sum]
   refine Finset.sum_congr rfl (fun l _ => ?_)
   rw [smul_smul]
@@ -286,7 +281,7 @@ private lemma orthonormal_matrix_form_chartα
     (hB : ∀ i j : Fin (Module.finrank ℝ E),
       g.inner b (B i) (B j) = if i = j then (1 : ℝ) else 0) :
     coBchangeChartα (I := I) α B *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b *
           (coBchangeChartα (I := I) α B).transpose =
       (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) := by
   classical
@@ -295,19 +290,19 @@ private lemma orthonormal_matrix_form_chartα
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         coBchangeChartα (I := I) α B i k *
           coBchangeChartα (I := I) α B j l *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k l := by
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b k l := by
     rw [bilin_expand_chartBasisα (I := I) α hb (g.inner b) B i j]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [smul_eq_mul, ← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply (I := I) g α b k l, mul_assoc]
+    rw [smul_eq_mul, ← DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply (I := I) g α b k l, mul_assoc]
   rw [hB i j] at hg
   rw [Matrix.mul_apply]
   rw [show (∑ k, (coBchangeChartα (I := I) α B *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b) i k *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b) i k *
       (coBchangeChartα (I := I) α B).transpose k j) =
     ∑ k, ∑ l,
       coBchangeChartα (I := I) α B i l *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b l k *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b l k *
           coBchangeChartα (I := I) α B j k from
     Finset.sum_congr rfl (fun k _ => by
       rw [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul])]
@@ -336,7 +331,7 @@ private lemma sum_coBchangeChartα_eq_invGram
   set A : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
     coBchangeChartα (I := I) α B with hA_def
   set G : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b with hG_def
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b with hG_def
   have hAGA : A * G * A.transpose = 1 := by
     rw [hA_def, hG_def]; exact orthonormal_matrix_form_chartα (I := I) g α hb B hB
   have hAGA_right : A * (G * A.transpose) = 1 := by rw [← Matrix.mul_assoc]; exact hAGA
@@ -370,11 +365,11 @@ theorem orthonormal_basis_bilin_trace_chartα {A : Type*} [AddCommGroup A] [Modu
     ∑ i : Fin (Module.finrank ℝ E), Hb (B i) (B i) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         DifferentialGeometry.Geometry.Operator.chartInvGramMatrix (I := I) g α b k l •
-          Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) := by
+          Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) := by
   classical
-  let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g b).metric
+  let basis := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hb
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g b).metric
   let : InnerProductSpace.Core ℝ (TangentSpace I b) := D.toCore
   let : NormedAddCommGroup (TangentSpace I b) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I b) _ _ _ D.toCore
@@ -383,10 +378,10 @@ theorem orthonormal_basis_bilin_trace_chartα {A : Type*} [AddCommGroup A] [Modu
   have hg : ∀ v w : TangentSpace I b,
       g.inner b v w = Inner.inner ℝ v w := by
     intro v w
-    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g b) v w]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g b) v w]
     change D.inner v w = Inner.inner ℝ v w
-    exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
   have hON : Orthonormal ℝ B := by
     rw [orthonormal_iff_ite]
     intro i j
@@ -405,24 +400,24 @@ theorem orthonormal_basis_bilin_trace_chartα {A : Type*} [AddCommGroup A] [Modu
   have hmain := DifferentialGeometry.Geometry.Metric.bilinearTrace_eq_invGram_sum
     (W := A) β B basis hON hspan
   have hGram : Matrix.gram ℝ basis =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b := by
     ext k l
-    rw [Matrix.gram_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply,
-      DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+    rw [Matrix.gram_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply,
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
     exact hg _ _
   change (∑ i, (β (B i)) (B i)) =
     ∑ k, ∑ l, DifferentialGeometry.Geometry.Operator.chartInvGramMatrix (I := I) g α b k l •
-      Hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)
+      Hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b)
   rw [hmain]
   refine Finset.sum_congr rfl ?_
   intro k _
   refine Finset.sum_congr rfl ?_
   intro l _
   rw [hGram, DifferentialGeometry.Geometry.Operator.chartInvGramMatrix]
-  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply,
-    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply,
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
   rfl
 
 end ChartInvGramBilinearTrace

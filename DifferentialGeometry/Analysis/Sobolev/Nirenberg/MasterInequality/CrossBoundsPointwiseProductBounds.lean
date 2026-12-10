@@ -10,13 +10,10 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -684,7 +681,7 @@ private lemma fderiv_eta_sq_diffQuot_apply
       η x ^ 2 * diffQuot k h
         (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single k 1)) x := by
   have h_apply :=
-    DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.fderiv_eta_sq_times_diffQuot_apply
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.fderiv_eta_sq_times_diffQuot_apply
       (d := d) hη hu k k hh x
   exact h_apply
 
@@ -805,4 +802,4 @@ lemma fderiv_eta_sq_diffQuot_sq_bound
       (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single k 1)) x),
       sq_nonneg (diffQuot k h u x)]
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

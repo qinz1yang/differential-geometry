@@ -37,7 +37,7 @@ theorem exists_extension_from_finite_subcomplex {n : ℕ}
     (f : C(D.space, EuclideanSpace ℝ (Fin n))) :
     ∃ g : C(K.space, EuclideanSpace ℝ (Fin n)),
       ∀ x : D.space, g (subcomplexInclusion K D hDK x) = f x := by
-  let : CompactSpace D.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces D hD)
+  let : CompactSpace D.space := isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces D hD)
   let : TietzeExtension (EuclideanSpace ℝ (Fin n)) :=
     TietzeExtension.of_homeo (PiLp.homeomorph 2 (fun _ : Fin n => ℝ))
   have hi : Function.Injective (subcomplexInclusion K D hDK) := by
@@ -78,7 +78,7 @@ theorem exists_local_obstacle_approximation_on_subcomplex
       (∀ x ∈ B, e (G x) = a.approximation x) := by
   let A : Set K.space := Subtype.val ⁻¹' D.space
   have hD : D.faces.Finite := hK.subset hDK
-  have hA : IsClosed A := (isCompact_space_of_finite_faces D hD).isClosed.preimage continuous_subtype_val
+  have hA : IsClosed A := (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces D hD).isClosed.preimage continuous_subtype_val
   have hIspace := subcomplex_inf_space K D L hDK hLK
   let gD : C(D.space, EuclideanSpace ℝ (Fin n)) :=
     ⟨fun x => e (g (subcomplexInclusion K D hDK x)), e.continuousOn.comp_continuous
@@ -157,11 +157,11 @@ theorem exists_local_obstacle_preparation
     (hinj : InjOn (fun x : K.space => e (g x)) (Subtype.val ⁻¹' (L.space ∩ U))) :
     ∃ (P J D : SimplicialComplex ℝ E) (_hP : P.faces.Finite) (hspace : P.space = K.space),
       let κ : P.space ≃ₜ K.space := Homeomorph.setCongr hspace
-      simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      J.faces.Finite ∧ J.faces ⊆ P.faces ∧ J.space = L.space ∧ simplicialRefines J L ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
+      J.faces.Finite ∧ J.faces ⊆ P.faces ∧ J.space = L.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J L ∧
       D.faces.Finite ∧ D.faces ⊆ P.faces ∧ D.space ⊆ U ∧ A ⊆ D.space ∧
       (Subtype.val ⁻¹' A : Set P.space) ⊆ interior (Subtype.val ⁻¹' D.space) ∧
-      (∀ S C, FiniteSimplexExpansionIn K S C → FiniteSimplexExpansionIn P S C) ∧
+      (∀ S C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K S C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn P S C) ∧
       ∃ η : ℝ, 0 < η ∧ η ≤ R - r ∧
       ∃ fext : C(P.space, EuclideanSpace ℝ (Fin n)),
       (∀ x : P.space, x.val ∈ D.space → fext x = e (g (κ x))) ∧
@@ -176,7 +176,7 @@ theorem exists_local_obstacle_preparation
       (∀ x ∈ B, e (G x) = a.approximation x) := by
   obtain ⟨P, J, D, hP, hspace, href, hdim, hJ, hJP, hJs, hJref,
     hD, hDP, hDU, hAD, hAint, hexp⟩ :=
-    exists_subcomplex_neighborhood_preserving_expansions K L hK hLK hA hAK hU hAU hd
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.exists_subcomplex_neighborhood_preserving_expansions K L hK hLK hA hAK hU hAU hd
   let κ : P.space ≃ₜ K.space := Homeomorph.setCongr hspace
   let gP : C(P.space, M) := g.comp ⟨κ, κ.continuous⟩
   have hclosedA : IsClosed (Subtype.val ⁻¹' A : Set P.space) :=
@@ -240,13 +240,13 @@ structure LocalObstacleChartSetup (K L : SimplicialComplex ℝ E) (g : C(K.space
   region : SimplicialComplex ℝ E
   finite_faces : source.faces.Finite
   space : source.space = K.space
-  refines : simplicialRefines source K
+  refines : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines source K
   dimension : ∀ s ∈ source.faces, s.card ≤ d + 1
   fixed_faces : fixed.faces ⊆ source.faces
   fixed_space : fixed.space = L.space
-  fixed_refines : simplicialRefines fixed L
+  fixed_refines : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines fixed L
   region_faces : region.faces ⊆ source.faces
-  expansions : ∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn source A C
+  expansions : ∀ A C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn source A C
   error : ℝ
   error_pos : 0 < error
   error_le : error ≤ gap
@@ -281,7 +281,7 @@ theorem exists_local_obstacle_chart_setup
     (Z : Set E) (hZ : IsCompact Z)
     (hZcore : ∀ x : K.space, x.val ∈ Z → g x ∈ b.toBufferedChart.core)
     {ε : ℝ} (hε : 0 < ε) : Nonempty (LocalObstacleChartSetup K L g b Z d ε) := by
-  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   let S : Set K.space := Subtype.val ⁻¹' Z
   have hS : IsCompact S := (hZ.isClosed.preimage continuous_subtype_val).isCompact
   have himage : IsCompact (b.chart '' (g '' S)) :=
@@ -411,29 +411,29 @@ theorem correctedChart_obstacle_contains :
 
 variable (m : ObstaclePullbackModel S.approximation)
 
-def pullbackFixed : SimplicialComplex ℝ E := complexRestriction m.source S.fixed
+def pullbackFixed : SimplicialComplex ℝ E := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction m.source S.fixed
 
-def pullbackRegion : SimplicialComplex ℝ E := complexRestriction m.source S.region
+def pullbackRegion : SimplicialComplex ℝ E := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction m.source S.region
 
 def pullbackMap : C(m.source.space, M) :=
   S.map.comp ⟨Homeomorph.setCongr m.space, (Homeomorph.setCongr m.space).continuous⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem pullbackFixed_faces : (S.pullbackFixed m).faces ⊆ m.source.faces :=
-  complexRestriction_faces_subset _ _
+  DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset _ _
 
 omit [FiniteDimensional ℝ E] in
 theorem pullbackRegion_faces : (S.pullbackRegion m).faces ⊆ m.source.faces :=
-  complexRestriction_faces_subset _ _
+  DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset _ _
 
 omit [FiniteDimensional ℝ E] in
 theorem pullbackFixed_space : (S.pullbackFixed m).space = L.space :=
-  (complexRestriction_space_of_refines m.source S.source S.fixed m.refines m.space
+  (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines m.source S.source S.fixed m.refines m.space
     S.fixed_faces).trans S.fixed_space
 
 omit [FiniteDimensional ℝ E] in
 theorem pullbackRegion_space : (S.pullbackRegion m).space = S.region.space :=
-  complexRestriction_space_of_refines m.source S.source S.region m.refines m.space S.region_faces
+  DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines m.source S.source S.region m.refines m.space S.region_faces
 
 omit [FiniteDimensional ℝ E] in
 theorem pullbackMap_fixed (x : m.source.space) (hx : x.val ∈ L.space) :
@@ -461,7 +461,7 @@ theorem pullbackMap_hasAdaptedPiecewiseLinearCharts (h : hasAdaptedPiecewiseLine
     ⟨Homeomorph.setCongr (m.space.trans S.space),
       (Homeomorph.setCongr (m.space.trans S.space)).continuous⟩
   have hR := h.refine m.source (S.pullbackFixed m) (m.space.trans S.space)
-    ((complexRestriction_refines_right m.source S.fixed).trans S.fixed_refines)
+    ((DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right m.source S.fixed).trans S.fixed_refines)
     (S.pullbackFixed_space m).subset gR (fun _ => rfl)
   exact hR.withMap (S.pullbackMap m) (fun x hx =>
     S.pullbackMap_fixed m x ((S.pullbackFixed_space m).subset hx))

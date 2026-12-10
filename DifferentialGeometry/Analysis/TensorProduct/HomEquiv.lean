@@ -27,9 +27,9 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalar
 
 @[expose] public section
 
-namespace DifferentialGeometry.Tensor.Product
+namespace DifferentialGeometry.Analysis.TensorProduct
 
-open scoped Topology TensorProduct
+open scoped Topology _root_.TensorProduct
 
 noncomputable section
 
@@ -164,4 +164,4 @@ end TensorNorm
 
 end
 
-end DifferentialGeometry.Tensor.Product
+end DifferentialGeometry.Analysis.TensorProduct

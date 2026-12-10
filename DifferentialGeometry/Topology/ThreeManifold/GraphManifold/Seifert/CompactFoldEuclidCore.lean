@@ -20,7 +20,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def openHalfSeven : Set ℂ := {u | ‖u‖ < 7 / 2 ∧ 0 < u.im}
 
@@ -60,12 +60,12 @@ theorem outside_halfSeven {u : ℂ} (hu : u ∉ openHalfSeven) :
     have := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
     linarith [hvp.1]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -388,6 +388,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_foldCo
 
 end DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

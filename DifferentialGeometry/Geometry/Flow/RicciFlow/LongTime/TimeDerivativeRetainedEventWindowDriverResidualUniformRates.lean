@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowAvo
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -16,37 +15,36 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
-def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.Metric}
+def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
+    (q : Surgery.Topology.CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
     (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) → (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) →
     (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) → (∀ n : ℕ, n + 2 ≤ m₀ n) →
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)
@@ -54,7 +52,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -92,9 +90,9 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+        ∃ (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            GeometricCutoffRecord (K n).toHistory i (qK n)),
+            Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)),
           (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
             ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
               (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -109,7 +107,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt (σ n)).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
@@ -118,7 +116,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
               ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-              ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+              ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
                 ((Kh n).activeStage_mono hvt) x,
                 curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                   (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -128,7 +126,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates
                     (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))))) ∧
           ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
           ∃ (a₀K : ℕ → ℝ),
-          (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
             (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ δ₀ n) ∧
@@ -166,7 +164,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -189,7 +187,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
@@ -210,8 +208,8 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_of_sequenceRateEstimate {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_of_sequenceRateEstimate {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} (h : TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates F q records ε C1 C2 Ctime T₀ Qt) :
     TimeDerivativeDriverResidualEstimateWithRetainedEventWindow F q records ε C1 C2 Ctime T₀ Qt := by
@@ -241,11 +239,10 @@ theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_of_sequenceR
   intro n i hi b
   exact max_self_mul_le (hb n i hi b)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 end
 end
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -253,34 +250,33 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
-def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates {P : OrientedThreeStage.{u}} {g : P.Metric}
+def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
+    (q : Surgery.Topology.CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)
@@ -288,7 +284,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -326,9 +322,9 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+        ∃ (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            GeometricCutoffRecord (K n).toHistory i (qK n)),
+            Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)),
           (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
             ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
               (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -343,7 +339,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt (σ n)).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
@@ -352,7 +348,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
               ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-              ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+              ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
                 ((Kh n).activeStage_mono hvt) x,
                 curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                   (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -368,10 +364,10 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
             ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
               (hi : T₀K n ≤ ((K n).prefixAt (j n).castSucc).time i.succ)
               (hl : i.succ ≤ Fin.last ((K n).prefixAt (j n).castSucc).eventCount)
-              (A' : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
+              (A' : Surgery.Topology.BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
                 (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
               (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
-              (x : standardCapWindow (qK n).modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qK n).modelRadius),
               A'.point i.succ le_rfl hl =
                   (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static
                     b).window x ∧
@@ -380,7 +376,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
                   (1 - 1 / ((n : ℝ) + 2)) *
                     ((((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static
                       b).neck.scale)⁻¹) ∧
-          (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
             (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -418,7 +414,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -441,7 +437,7 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
@@ -462,8 +458,8 @@ def TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates 
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-theorem hslabK_of_tds {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Ctd : ℝ≥0}
+theorem hslabK_of_tds {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {Ctd : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctd)
     (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n) (T : ℕ → ℝ) (n : ℕ)
@@ -477,14 +473,14 @@ theorem hslabK_of_tds {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hTc : c n * T n / c n = T n := mul_div_cancel_left₀ _ (hc n).ne'
   have hQe : c n * (q.neckRadius (c n * T n) ^ 2)⁻¹ =
       ((q.rescale (c n) (hc n)).neckRadius (T n) ^ 2)⁻¹ :=
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (T n)).symm
+    (Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (T n)).symm
   have h := hslab0 n j₀
   beta_reduce at h
   rwa [hQe, hTc] at h
 
 theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_uniform_of_sequenceRates
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {q : Surgery.Topology.CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Ctd : ℝ≥0}
     (hε : 0 < ε) (hε' : ε < 1 / 11)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -493,7 +489,7 @@ theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_uniform_of_s
     (hCt : DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} ε ≤ Ctime)
     (h : TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates F q records ε C1 C2 Ctime T₀ Qt) :
     TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates F q records ε C1 C2 Ctime T₀ Qt := by
-  have hX := RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
+  have hX := Surgery.Topology.RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
   have e1 : DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε =
       Classical.choose (Classical.choose_spec hX) := by
     unfold DifferentialGeometry.RicciFlow.LongTime.csSeq
@@ -506,7 +502,7 @@ theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_uniform_of_s
   have hCt : Classical.choose hX ≤ Ctime := e2 ▸ hCt
   obtain ⟨-, -, hall⟩ := Classical.choose_spec (Classical.choose_spec hX)
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
-    hall Ctd (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one
+    hall Ctd (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) Surgery.Topology.RetainedCoreHistory.thetaCap_lt_one
   clear hall e1 e2
   have h' := h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))
@@ -560,7 +556,7 @@ theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_uniform_of_s
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ (σ n) := fun n =>
     ((K n).toHistory.event (j n)).incoming.derivativeBoundBefore_mono
       (le_min (htj n).le (Subtype.coe_le_coe.mpr (hsT n))) (hslabK n (j n))
-  refine RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
+  refine Surgery.Topology.RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
     (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) (D := fun n => (n : ℝ) + 1) j recK yG (fun _ => le_rfl)
     (fun _ => le_rfl) ?_
   exact hprod hC1 hC2 hCt σ hjt htj
@@ -581,15 +577,15 @@ theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_uniform_of_s
 
 theorem uniformTimeDerivativeDriverResidualEstimateWithRetainedEventWindow_of_sequenceRateEstimate {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : Surgery.Topology.CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Ctd : ℝ≥0},
       AntitoneOn q.neckRadius (Ici 0) →
       DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctd →
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates F q records ε C1 C2 Ctime T₀ Qt →
       TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates F q records ε C1 C2 Ctime T₀ Qt := by
-  have hX := RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
+  have hX := Surgery.Topology.RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
   have e2 : DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} ε = Classical.choose hX := by
     unfold DifferentialGeometry.RicciFlow.LongTime.ctSeq
     exact dite_eq_left ⟨hε, hε'⟩
@@ -598,13 +594,13 @@ theorem uniformTimeDerivativeDriverResidualEstimateWithRetainedEventWindow_of_se
   · exact e2.symm ▸ (Classical.choose_spec (Classical.choose_spec hX)).1
   · exact timeDerivativeDriverResidualEstimateWithRetainedEventWindow_uniform_of_sequenceRates hε hε' hanti hder h1 h2 h3 h
 
-theorem j10ResE2_of_hnot {K : ℕ → RetainedCoreHistory.{u}}
+theorem j10ResE2_of_hnot {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
-    {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {qK : ℕ → CutoffParameters}
+    {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {qK : ℕ → Surgery.Topology.CutoffParameters}
     {T₀K : ℕ → ℝ}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n)} {a₀K : ℕ → ℝ}
-    (ha : ∀ n, 0 < a₀K n) (hrad : ∀ n, StandardCap.transitionEnd + 10 < (qK n).modelRadius)
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)} {a₀K : ℕ → ℝ}
+    (ha : ∀ n, 0 < a₀K n) (hrad : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (qK n).modelRadius)
     (hT : ∀ n, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2)
     (hnot :
       (∀ (j : ∀ k, Fin (K k).eventCount) (_hjt : ∀ k, (K k).time (j k).castSucc < (σ k : ℝ))
@@ -613,10 +609,10 @@ theorem j10ResE2_of_hnot {K : ℕ → RetainedCoreHistory.{u}}
             ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
               (hi : T₀K n ≤ ((K n).prefixAt (j n).castSucc).time i.succ)
               (hl : i.succ ≤ Fin.last ((K n).prefixAt (j n).castSucc).eventCount)
-              (A' : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
+              (A' : Surgery.Topology.BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
                 (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
               (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
-              (x : standardCapWindow (qK n).modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qK n).modelRadius),
               A'.point i.succ le_rfl hl =
                   (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static
                     b).window x ∧
@@ -628,4 +624,4 @@ theorem j10ResE2_of_hnot {K : ℕ → RetainedCoreHistory.{u}}
     capWindowAvoidanceResidual K σ yK qK T₀K recordsK a₀K :=
   ⟨ha, hrad, hT, hnot⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

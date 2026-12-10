@@ -40,10 +40,7 @@ private theorem exists_Ioo_mem_subset_of_isOpen_ordConnected
 namespace PositiveSystem
 
 open DifferentialGeometry
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 universe u v
 
@@ -85,7 +82,7 @@ theorem kernel_rigidity_on_open_interval
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           reaction t x (A t x)) t) :
     let k := Module.finrank ℝ F - q
@@ -219,7 +216,7 @@ theorem exists_smooth_parallel_kernel_on_open_interval
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           reaction t x (A t x)) t) :
     ∀ t ∈ J, ∃ K : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞),
@@ -308,7 +305,7 @@ theorem kernel_time_constant_on_open_interval
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           reaction t x (A t x)) t)
     {x : M} {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :
@@ -368,10 +365,7 @@ end PositiveSystem
 namespace PositiveSystem
 
 open DifferentialGeometry
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 universe u₁ v₁
 
@@ -414,7 +408,7 @@ theorem reaction_kernel_annihilation_of_isPositive_on_open_interval
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           reaction t x (A t x)) t) :
     ∀ t ∈ J, ∀ x v, A t x v = 0 → reaction t x (A t x) v = 0 := by
@@ -459,7 +453,7 @@ theorem reaction_kernel_annihilation_of_commuting_on_open_interval
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           reaction t x (A t x)) t) :
     ∀ t ∈ J, ∀ x v, A t x v = 0 → reaction t x (A t x) v = 0 := by
@@ -486,10 +480,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 namespace PositiveSystem
 
 open DifferentialGeometry
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 universe u v
 
@@ -528,7 +519,7 @@ theorem kernel_isParallelSet_of_constant_range_rank
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           reaction t x (A t x)) t) :
     ∀ t ∈ Ioo a b,

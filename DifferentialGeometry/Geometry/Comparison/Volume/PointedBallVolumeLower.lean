@@ -61,11 +61,9 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -91,7 +89,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-  {subseq : ℕ → ℕ} {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
+  {subseq : ℕ → ℕ} {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
 local instance pointedBallLimitTopology : TopologicalSpace L.M := L.topology
 local instance pointedBallLimitCharted : ChartedSpace H L.M := L.charted
@@ -119,7 +117,7 @@ private local instance pointedBallSourceMeasurable (i : ℕ) : MeasurableSpace (
 private local instance pointedBallSourceBorel (i : ℕ) : BorelSpace (X.obj i).M := ⟨rfl⟩
 
 theorem pointed_ball_volume_lower_of_eventually
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete (I := I) L) (v : ℝ≥0∞)
     (hsource : ∀ s : ℝ, 0 < s → ∀ᶠ k : ℕ in atTop,
@@ -186,7 +184,7 @@ theorem pointed_ball_volume_lower_of_eventually
     (hk0 (max k0 k1) (Nat.le_max_left _ _))
 
 theorem pointed_ball_volume_lower_of_expanding_radii
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete (I := I) L)
     (hsourceComplete : SeqMetricComplete (I := I) X)

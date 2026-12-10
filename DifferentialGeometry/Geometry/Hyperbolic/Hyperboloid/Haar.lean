@@ -30,7 +30,7 @@ theorem exists_pos_map_haar_apply_symm_eq_smul_riemannianVolumeMeasure
     (μG : Measure G) [Measure.IsHaarMeasure μG] :
     ∃ c : ℝ≥0, 0 < c ∧
       Measure.map (fun g : G => Φ.symm g (origin : Hyperboloid E)) μG =
-        c • Integral.Measure.riemannianVolumeMeasure
+        c • Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
           𝓘(ℝ, E) (Hyperboloid E) riemannianMetric := by
   let _ : MulAction G (Hyperboloid E) :=
     MulAction.compHom (Hyperboloid E) Φ.symm.toMonoidHom
@@ -55,13 +55,13 @@ theorem exists_pos_map_haar_apply_symm_eq_smul_riemannianVolumeMeasure
     exact (IsometryEquiv.isCompact_setOf_dist_apply_le (origin : Hyperboloid E) 0).image
       Φ.continuous
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  let μ := Integral.Measure.riemannianVolumeMeasure
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
     𝓘(ℝ, E) (Hyperboloid E) (riemannianMetric (E := E))
-  let _ : SigmaFinite μ := Integral.Measure.riemannianVolumeMeasure_sigmaFinite riemannianMetric
+  let _ : SigmaFinite μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_sigmaFinite riemannianMetric
   let _ : IsFiniteMeasureOnCompacts μ :=
-    Integral.Measure.riemannianVolumeMeasure_isFiniteMeasureOnCompacts riemannianMetric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts riemannianMetric
   let _ : Measure.IsOpenPosMeasure μ :=
-    Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure riemannianMetric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure riemannianMetric
   let _ : SMulInvariantMeasure G (Hyperboloid E) μ := ⟨by
     intro g S hS
     exact (measurePreserving_isometryEquiv (Φ.symm g)).measure_preimage hS.nullMeasurableSet⟩
@@ -79,7 +79,7 @@ theorem hasFundamentalDomain_and_covolume_ne_top_map_of_fundamental_domain
     (Γ : Subgroup (Hyperboloid E ≃ᵢ Hyperboloid E)) [Countable Γ]
     {D : Set (Hyperboloid E)} (hD : MeasurableSet D)
     (hrep : ∀ x : Hyperboloid E, ∃! γ : Γ, γ • x ∈ D)
-    (hfin : Integral.Measure.riemannianVolumeMeasure
+    (hfin : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
       𝓘(ℝ, E) (Hyperboloid E) riemannianMetric D ≠ ⊤) :
     HasFundamentalDomain (Γ.map Φ.toMonoidHom) G μG ∧
       covolume (Γ.map Φ.toMonoidHom) G μG ≠ ⊤ := by
@@ -109,7 +109,7 @@ theorem hasFundamentalDomain_and_covolume_ne_top_map_of_fundamental_domain
     rfl
   obtain ⟨c, _, hc⟩ := exists_pos_map_haar_apply_symm_eq_smul_riemannianVolumeMeasure Φ μG
   exact MeasureTheory.hasFundamentalDomain_and_covolume_ne_top_of_map_eq_smul μG
-    (Integral.Measure.riemannianVolumeMeasure 𝓘(ℝ, E) (Hyperboloid E) riemannianMetric)
+    (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E) (Hyperboloid E) riemannianMetric)
     hp hequiv (c : ℝ≥0∞) ENNReal.coe_ne_top hc hD hrepΛ hfin
 
 end DifferentialGeometry.Hyperboloid

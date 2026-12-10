@@ -5,19 +5,18 @@ public import Mathlib.Analysis.InnerProductSpace.NormDet
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Matrix Set
 open scoped Matrix Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -62,10 +61,10 @@ def curveDensity (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
 
 end Gram
 
-end Variation
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
 end

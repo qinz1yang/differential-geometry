@@ -14,7 +14,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -25,14 +25,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 def tensor02Product {x : M}
     (A B : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x) :
     DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x :=
-  (tensor0SSpaceFiberContinuousLinearEquiv
+  (TensorField.tensor0SSpaceFiberContinuousLinearEquiv
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x).symm
     ((Bundle.continuousMultilinearMap.productFun
         (𝕜 := Real) (B := M) (F := E) (E := TangentSpace I)
         (s := 2) (q := 2) (x := x)
-        (tensor0SSpaceFiberContinuousLinearEquiv
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x A)
-        (tensor0SSpaceFiberContinuousLinearEquiv
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x B)).domDomCongr
       (Equiv.swap (1 : Fin 4) (2 : Fin 4)))
 
@@ -46,11 +46,11 @@ omit [FiniteDimensional Real E] in
   unfold tensor02Product
   change (ContinuousMultilinearMap.domDomCongr (Equiv.swap (1 : Fin 4) (2 : Fin 4))
       (Bundle.continuousMultilinearMap.productFun
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x A)
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x B))) v = _
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x A)
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x B))) v = _
   rw [ContinuousMultilinearMap.domDomCongr_apply]
   rw [Bundle.continuousMultilinearMap.product_fun_apply]
-  simp only [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+  simp only [TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
   have hswap0 : (Equiv.swap (1 : Fin 4) (2 : Fin 4)) 0 = 0 := by decide
   have hswap1 : (Equiv.swap (1 : Fin 4) (2 : Fin 4)) 1 = 2 := by decide
   have hswap2 : (Equiv.swap (1 : Fin 4) (2 : Fin 4)) 2 = 1 := by decide
@@ -144,7 +144,7 @@ theorem coordInner0S_tensor02Product_eq_sum
     (A B : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
     (R : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
-    coordInner0S (I := I) (x := x) 4 gInv R (tensor02Product (I := I) A B) basis =
+    FiberMetric.coordInner0S (I := I) (x := x) 4 gInv R (tensor02Product (I := I) A B) basis =
       ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         R (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             (basis i) (basis k) (basis j) (basis l)) *
@@ -156,7 +156,7 @@ theorem coordInner0S_tensor02Product_eq_sum
               B (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b)
                 (basis d))) := by
   classical
-  unfold coordInner0S tensor0SComponent
+  unfold FiberMetric.coordInner0S FiberMetric.tensor0SComponent
   rw [sumFin4Slot]
   refine Finset.sum_congr rfl fun i _ => ?_
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -207,4 +207,4 @@ theorem coordInner0S_tensor02Product_eq_sum
                 (basis d))) := by
           ring
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates

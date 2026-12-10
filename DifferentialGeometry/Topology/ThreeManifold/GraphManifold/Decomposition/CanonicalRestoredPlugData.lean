@@ -11,13 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
-open SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -36,7 +35,7 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3)
     (PlaneLift.{u} × Circle) M.Carrier ∞)
   (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
   (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-  (Γ : BoundaryTori K 1) (hK : K.kind = .withBoundary)
+  (Γ : Geometrization.GraphPresentation.BoundaryTori K 1) (hK : K.kind = .withBoundary)
   (hι : IsSmoothEmbedding K.model (𝓡 3) ∞ ι)
   (hr : range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
   (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
@@ -61,7 +60,7 @@ local notation "Bₜ" => E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 ha
   (fibrePlugCutSideEquiv.symm t)
 
 private theorem compressedGerm_unscaled {S : CompactCarrier.{u}}
-    (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier) (Ei : BoundaryTori S 1)
+    (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier) (Ei : Geometrization.GraphPresentation.BoundaryTori S 1)
     (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) {σ : ℝ} (hσ : 0 < σ)
     (hgc : ∀ p ∈ halfCollarSource,
       g (solidCollar 1 (p.1, halfSpaceScale hσ p.2)) =
@@ -166,4 +165,4 @@ theorem exists_canonicalRestoredPlugData :
   change (e0 _).val = c0.chart z.down.val at hbz
   exact hbz.trans (congrFun hchart z.down.val)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

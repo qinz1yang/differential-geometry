@@ -7,8 +7,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 
 noncomputable section
@@ -18,9 +16,7 @@ namespace Geometry
 namespace Connection
 
 open _root_.Bundle Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -42,15 +38,15 @@ theorem correction_eq_contr
   set F : Fin (Module.finrank Real E) → Fin (Module.finrank Real E) →
       Fin (Module.finrank Real E) → E :=
     fun i j k ↦
-      (chartChristoffel (I := I) g a i j k (extChartAt I a x) *
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) a x v) i *
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k with hF
+      (ChartBridge.Christoffel.chartChristoffel (I := I) g a i j k (extChartAt I a x) *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) a x v) i *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k with hF
   have hLHS :
       (∑ i, ∑ j, ∑ k,
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) a x v) i *
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j *
-                chartChristoffel (I := I) g a i j k (extChartAt I a x)) •
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) =
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) a x v) i *
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g a i j k (extChartAt I a x)) •
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) =
         ∑ i, ∑ j, ∑ k, F i j k := by
     refine Finset.sum_congr rfl (fun i _ ↦ Finset.sum_congr rfl (fun j _ ↦
       Finset.sum_congr rfl (fun k _ ↦ ?_)))
@@ -60,18 +56,18 @@ theorem correction_eq_contr
   have hRHS :
       (∑ k,
           (∑ i, ∑ j,
-              chartChristoffel (I := I) g a i j k (extChartAt I a x) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g a i j k (extChartAt I a x) *
                 chartCoord (E := E) i (trivToE (I := I) a x v) *
                 chartCoord (E := E) j Y) •
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) =
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) =
         ∑ i, ∑ j, ∑ k, F i j k := by
     have hstep :
         (∑ k,
             (∑ i, ∑ j,
-                chartChristoffel (I := I) g a i j k (extChartAt I a x) *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g a i j k (extChartAt I a x) *
                   chartCoord (E := E) i (trivToE (I := I) a x v) *
                   chartCoord (E := E) j Y) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) =
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) =
           ∑ k, ∑ i, ∑ j, F i j k := by
       refine Finset.sum_congr rfl (fun k _ ↦ ?_)
       rw [Finset.sum_smul]
@@ -102,10 +98,10 @@ theorem const_cov_eq_contr
       extChartAt_source, chartAt_self_eq]
     exact Set.mem_univ z
   have hfield :
-      DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z ((tangentSpaceModelContinuousLinearEquiv
+      DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z ((tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) z).symm w)) = W := by
     funext p
-    unfold TensorLieDeriv.tangentConstInChart
+    unfold TensorNabla.tangentConstInChart
     rw [TangentBundle.symmL_trivializationAt_eq_core
       (I := 𝓘(Real, E)) (b₀ := z) (b := p) (by
         rw [chartAt_self_eq]

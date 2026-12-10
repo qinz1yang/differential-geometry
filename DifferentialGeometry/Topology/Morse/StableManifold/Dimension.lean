@@ -13,8 +13,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Morse
 
-open DifferentialGeometry.Topology.IndexOnePartner (isThin)
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart recombine recombine_decompose)
+open DifferentialGeometry.Topology.Morse.Handle.Partners (isThin)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart recombine recombine_decompose)
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
@@ -86,9 +86,9 @@ theorem isThin_forall_flow_ne_level (hf : MorseStrip I f a b) (D : GradientLikeS
         simp only [L, w, dite_eq_left h2, dite_eq_left hi]
       · have h2 : ¬ ((i : ℕ) < k ∧ (i : ℕ) < kdn) := fun h => hi h.1
         simp only [L, dite_eq_right h2]
-        rw [← DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose
+        rw [← DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose
           (D.chart r hr).hk z, hzv]
-        simp only [DifferentialGeometry.Topology.Morse.CellAttachment.recombine, PiLp.zero_apply]
+        simp only [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine, PiLp.zero_apply]
         split_ifs with h
         · exact False.elim (hi h)
         · rfl
@@ -176,8 +176,8 @@ theorem isThin_forall_flow_ne_level_of_index_ge (hf : MorseStrip I f a b) (D : G
         omega
       · have hi : i.val < (D.chart r hr).k := by omega
         have := congrArg (fun v => v ⟨i.val, hi⟩) hz2
-        simp only [DifferentialGeometry.Topology.Morse.CellAttachment.negPart,
-          DifferentialGeometry.Topology.Morse.CellAttachment.negIdx] at this
+        simp only [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart,
+          DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negIdx] at this
         have hci : (Fin.castLE (D.chart r hr).hk ⟨i.val, hi⟩ : Fin n) = i := by ext; simp
         rw [hci] at this
         rw [this]
@@ -186,7 +186,7 @@ theorem isThin_forall_flow_ne_level_of_index_ge (hf : MorseStrip I f a b) (D : G
     · change Y w ∈ Metric.ball 0 (D.chart (rr j).1 (rr j).2).R'
       rw [hj, hYw, mem_ball_zero_iff]
       calc ‖z‖ ≤ morseNorm n z :=
-            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_piNorm_le z
+            DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_piNorm_le z
         _ ≤ morseNorm n y := hz1
         _ < D.rm r hr := hy1
         _ < (D.chart r hr).R' := D.rm_lt_R' r hr

@@ -11,8 +11,8 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 namespace DifferentialGeometry
 
 open Bundle Set IsManifold ContinuousLinearMap
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold _root_.Topology ContDiff
 
@@ -52,11 +52,11 @@ private theorem mdiffAt_const_mul {f : M → ℝ} {x : M} (c : ℝ)
   exact hf.mul (mdifferentiableAt_const (I := I) (I' := 𝓘(Real, Real)) (c := c) (x := x))
 
 omit [T2Space M] in
-private theorem TotalNabla0SRealizes.deriv_linear_combination {s : ℕ}
+private theorem Geometry.Curvature.Algebraic.deriv_linear_combination {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {α : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
-    {nablaAlpha : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {nablaAlpha : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)}
     (h : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov α nablaAlpha)
@@ -79,7 +79,7 @@ private theorem TotalNabla0SRealizes.deriv_linear_combination {s : ℕ}
   have hgdiff : ∀ k : ι, MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => α p (fun a : Fin s => V (perms k a) p)) x := by
     intro k
-    exact (tensor0SField_eval_smooth_slots_contMDiffAt (I := I) α
+    exact (DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (I := I) α
       (fun a : Fin s => V (perms k a)) x).mdifferentiableAt (by simp)
   have hgzero : (fun p : M => ∑ k : ι, c k * α p (fun a : Fin s => V (perms k a) p)) =ᶠ[𝓝 x]
       fun _ : M => (0 : Real) := by
@@ -206,7 +206,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -219,8 +219,8 @@ variable [T2Space M]
 
 theorem isAlgCurvForm_nabla
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
-    (nablaα : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
+    (nablaα : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
     (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 cov α nablaα)
     (hAlg : ∀ y : M, IsAlgCurvForm
       (fun X Y Z W : TangentSpace I y => tensor04StandardAt (I := I) (M := M) (α y) X Y Z W))
@@ -254,7 +254,7 @@ theorem isAlgCurvForm_nabla
     simpa [hU, s, d, f, hslots] using h
   have hmdiff_f : MDifferentiableAt I 𝓘(Real, Real) f x :=
     ContMDiffAt.mdifferentiableAt
-      (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V x)
+      (Connection.TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V x)
       (by simp)
   have hderiv_perm : ∀ (Wp : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
       (hW : (fun a : Fin 4 => Wp a x) = vec4 Y X Z W),
@@ -299,7 +299,7 @@ theorem isAlgCurvForm_nabla
         -mvfderiv (I := I) f x (U x) := by
       have hneg : mvfderiv (I := I) (fun p : M => -α p (fun a : Fin 4 => V a p)) x (U x) =
           -mvfderiv (I := I) f x (U x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x)
+        DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x)
       rw [← hfun01] at hneg
       simpa [f] using hneg
     have hβ : ∀ v : Fin 4 → TangentSpace I x, α x v + α x (v ∘ σ01) = 0 := by
@@ -318,7 +318,7 @@ theorem isAlgCurvForm_nabla
     have hsum01 : (∑ a : Fin 4, α x (Function.update s a (d a))) =
         -(∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V01 b x) a
           ((cov (fun p : M => V01 a p) x) (U x)))) := by
-      have hpair := DifferentialGeometry.Tensor.SlotAlgebra.sum_update_add_sum_update_comp_of_antisymm (α x) s d σ01
+      have hpair := DifferentialGeometry.Analysis.Multilinear.sum_update_add_sum_update_comp_of_antisymm (α x) s d σ01
         (by intro a; fin_cases a <;> simp [σ01]) hβ
       have hsimpa : (∑ a : Fin 4, α x (Function.update (s ∘ σ01) a (d (σ01 a)))) =
           ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V01 b x) a
@@ -370,7 +370,7 @@ theorem isAlgCurvForm_nabla
         -mvfderiv (I := I) f x (U x) := by
       have hneg : mvfderiv (I := I) (fun p : M => -α p (fun a : Fin 4 => V a p)) x (U x) =
           -mvfderiv (I := I) f x (U x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x)
+        DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x)
       rw [← hfun23] at hneg
       simpa [f] using hneg
     have hβ : ∀ v : Fin 4 → TangentSpace I x, α x v + α x (v ∘ σ23) = 0 := by
@@ -389,7 +389,7 @@ theorem isAlgCurvForm_nabla
     have hsum23 : (∑ a : Fin 4, α x (Function.update s a (d a))) =
         -(∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V23 b x) a
           ((cov (fun p : M => V23 a p) x) (U x)))) := by
-      have hpair := DifferentialGeometry.Tensor.SlotAlgebra.sum_update_add_sum_update_comp_of_antisymm (α x) s d σ23
+      have hpair := DifferentialGeometry.Analysis.Multilinear.sum_update_add_sum_update_comp_of_antisymm (α x) s d σ23
         (by intro a; fin_cases a <;> simp [σ23]) hβ
       have hsimpa : (∑ a : Fin 4, α x (Function.update (s ∘ σ23) a (d (σ23 a)))) =
           ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V23 b x) a
@@ -475,11 +475,11 @@ theorem isAlgCurvForm_nabla
       have hmd1 : MDifferentiableAt I 𝓘(Real, Real) f x := hmdiff_f
       have hmd2 : MDifferentiableAt I 𝓘(Real, Real) f2 x :=
         ContMDiffAt.mdifferentiableAt
-          (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V2 x)
+          (Connection.TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V2 x)
           (by simp)
       have hmd3 : MDifferentiableAt I 𝓘(Real, Real) f3 x :=
         ContMDiffAt.mdifferentiableAt
-          (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V3 x)
+          (Connection.TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V3 x)
           (by simp)
       have h12 := mvfderiv_add (I := I) (g := f) (g' := f2) (x := x) hmd1 hmd2
       have h123 := mvfderiv_add (I := I) (g := f + f2) (g' := f3) (x := x) (hmd1.add hmd2) hmd3
@@ -532,7 +532,7 @@ theorem isAlgCurvForm_nabla
       apply Finset.sum_congr rfl
       intro a _
       congr 1
-    have hpair := DifferentialGeometry.Tensor.SlotAlgebra.sum_update_add_sum_update_comp_of_antisymm_three_cycle (α x) s d τ
+    have hpair := DifferentialGeometry.Analysis.Multilinear.sum_update_add_sum_update_comp_of_antisymm_three_cycle (α x) s d τ
       (by intro a; fin_cases a <;> simp [τ]) hβ
     have hS : (∑ a : Fin 4, α x (Function.update s a (d a))) +
         (∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V2 b x) a
@@ -712,9 +712,9 @@ private theorem vec4_self_refl {x : M} (slots : Fin 4 → TangentSpace I x) :
 
 theorem isAlgCurvForm_nabla2
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
-    (nablaα : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
-    (nabla2α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 6)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
+    (nablaα : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
+    (nabla2α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 6)
     (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 cov α nablaα)
     (h2A : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 cov nablaα nabla2α)
     (hAlg : ∀ y : M, IsAlgCurvForm
@@ -772,7 +772,7 @@ theorem isAlgCurvForm_nabla2
         | succ a => rfl
       simp only [one_mul, hslotsPerm]
       exact hid y (slots 0) (fun a => slots a.succ)
-    have h := TotalNabla0SRealizes.deriv_linear_combination
+    have h := Algebraic.deriv_linear_combination
       (I := I) h2A (fun k => succPerm (perms k)) (fun _ => (1 : Real)) hid5 U1 W2 x
     have hslotsLift (k : ι) :
         (fun a : Fin 5 => W2 (succPerm (perms k) a) x) =

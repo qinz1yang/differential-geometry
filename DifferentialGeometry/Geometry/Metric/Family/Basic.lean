@@ -18,9 +18,9 @@ open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -33,13 +33,13 @@ namespace MetricConnectionFamily
 
 @[simp] theorem restrict_metric
     (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (D : RealTimeInterval) (t : Real) :
+    (D : Analysis.TimeInterval.RealTimeInterval) (t : Real) :
     (G.restrict D).metric t = G.metric t := by
   rfl
 
 @[simp] theorem restrict_connection
     (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (D : RealTimeInterval) (t : Real) :
+    (D : Analysis.TimeInterval.RealTimeInterval) (t : Real) :
     (G.restrict D).connection t = G.connection t := by
   rfl
 
@@ -48,34 +48,34 @@ end MetricConnectionFamily
 namespace MetricConnectionFamilyOn
 
 @[simp] theorem metricAt_eq
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
-    (t : RealTimeInterval.FlowTime D) :
+    (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D) :
     G.metricAt t = G.metric (t : Real) := by
   rfl
 
 @[simp] theorem connectionAt_eq
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
-    (t : RealTimeInterval.FlowTime D) :
+    (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D) :
     G.connectionAt t = G.connection (t : Real) := by
   rfl
 
 theorem metricCompatibleAt
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
-    (t : RealTimeInterval.FlowTime D) :
+    (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D) :
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) (G.connectionAt t)
       (G.metricAt t) := by
   exact G.metricCompatible t
 
 theorem metricCompatibleAt_regular
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
-    (t : RealTimeInterval.RegularTime D) :
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) :
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
       (G.connection (t : Real)) (G.metric (t : Real)) := by
-  exact G.metricCompatible (RealTimeInterval.regularToFlow t)
+  exact G.metricCompatible (Analysis.TimeInterval.RealTimeInterval.regularToFlow t)
 
 end MetricConnectionFamilyOn
 
@@ -304,7 +304,7 @@ theorem eval_continuous
         TotalSpace.mk' (Tensor0SModel s Real E)
           (E := fun x : M => Tensor0SSpace s I x) (b p) (T p)) := hA.comp hpull
     exact h
-  have hEval := TensorMultilinear.continuous_section_apply_base
+  have hEval := Multilinear.Bundle.continuous_section_apply_base
     (𝕜 := Real) (I := I) (M := M) (P := P) (n := s)
     b hb T hT v hv
   let h : Continuous (fun p : P => A (τ p) (b p) (fun i : Fin s => v i p)) := hEval
@@ -333,7 +333,7 @@ theorem tensor0SFamily_chartBasis_eval_continuousOn
     ContinuousOn
       (fun q : {t : Real // t ∈ K} × M =>
         A q.1.1 q.2
-          (fun k => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha (idx k) q.2))
+          (fun k => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha (idx k) q.2))
       {q : {t : Real // t ∈ K} × M |
         q.2 ∈ (trivializationAt E (TangentSpace I) alpha).baseSet} := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -342,9 +342,9 @@ theorem tensor0SFamily_chartBasis_eval_continuousOn
   have hslot : ∀ k : Fin s, Continuous
       (fun p : P =>
         Bundle.TotalSpace.mk' E p.1.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha (idx k) p.1.2)) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha (idx k) p.1.2)) := by
     intro k
-    exact (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) alpha (idx k)).continuousOn.comp_continuous
+    exact (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) alpha (idx k)).continuousOn.comp_continuous
       (continuous_snd.comp continuous_subtype_val) (fun p => p.2)
   exact hA.eval_continuous
     (P := P) (τ := fun p => p.1.1.1) (b := fun p => p.1.2)
@@ -379,7 +379,7 @@ theorem tensor0SFamily_quadCont
     intro i
     simpa [P, b, v] using (continuous_snd :
       Continuous (fun q : P => (q.2 : TangentBundle I M)))
-  have hEval := TensorMultilinear.continuous_section_apply_base
+  have hEval := Multilinear.Bundle.continuous_section_apply_base
     (𝕜 := Real) (I := I) (M := M) (P := P) (n := 2)
     b hb T hT v hv
   let h : Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
@@ -387,30 +387,30 @@ theorem tensor0SFamily_quadCont
   exact h
 
 theorem metricTensor_cont_restrict_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {K : Set Real}
+    {D : Analysis.TimeInterval.RealTimeInterval} {K : Set Real}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (hK : K ⊆ D.carrier) :
     tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
-      (fun t x => metricTensorField (I := I) (g_fam t) x) :=
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g_fam t) x) :=
   tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
     hG.metricTensor_cont hK
 
 theorem metricTensor_tangentBundle_cont_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {K : Set Real}
+    {D : Analysis.TimeInterval.RealTimeInterval} {K : Set Real}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (hK : K ⊆ D.carrier) :
     Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
       TotalSpace.mk' (Tensor0SModel 2 Real E)
         (E := fun x : M => Tensor0SSpace 2 I x) q.2.proj
-        (metricTensorField (I := I) (g_fam q.1.1) q.2.proj)) :=
+        (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g_fam q.1.1) q.2.proj)) :=
   tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
     (metricTensor_cont_restrict_of_metricFamilySmoothOn (I := I) (M := M)
       g_fam hG hK)
 
 theorem metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {K : Set Real}
+    {D : Analysis.TimeInterval.RealTimeInterval} {K : Set Real}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (hK : K ⊆ D.carrier) :
@@ -441,4 +441,4 @@ theorem metrics_eq_Ico_of_eq_Icc (g₁ g₂ : ℝ → SmoothRiemannianMetric I M
   have hat : a ≤ t := ht.1
   refine h ((t + b) / 2) ⟨by linarith, by linarith⟩ t ⟨hat, by linarith⟩
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

@@ -21,10 +21,10 @@ open scoped ENNReal Manifold ContDiff Topology
 namespace DifferentialGeometry.Toponogov
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -100,7 +100,7 @@ theorem riemannianDistance_le_sub_of_unitSpeed
         rw [uIcc_of_le hst] at hu
         exact hspeed hu
       _ = t - s := by simp
-  have hsq := riemannianEDistOf_toReal_sq_le_curveEnergy
+  have hsq := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_toReal_sq_le_curveEnergy
     (I := I) g hst hsmooth hspeedIntegrable
   rw [henergy] at hsq
   change riemannianDistance (I := I) g (beta s) (beta t) ^ 2 ≤
@@ -120,7 +120,7 @@ private theorem continuousOn_riemannianDistance_comp
     ContinuousOn (fun r : ℝ ↦ riemannianDistance (I := I) g p (beta r)) J := by
   have hed : Continuous (fun q : M ↦ riemannianEDistOf (I := I) g p q) := by
     simpa only [riemannianEDistOf] using
-      (continuous_riemannianEDist (I := I) g p)
+      (Comparison.Distance.continuous_riemannianEDist (I := I) g p)
   intro r hr
   unfold riemannianDistance
   have hcomp : ContinuousWithinAt

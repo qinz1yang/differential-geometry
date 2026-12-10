@@ -134,7 +134,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def pantsLower (z : ℂ) : ℝ := (z.re ^ 2 + z.im ^ 2 + 2) ^ 2 - 9 * z.re ^ 2
 
@@ -470,4 +470,4 @@ theorem sigNeg_chartHessianAt_saddleModel_pantsHeight_zero :
     isNondegenerateCriticalPointAt_pantsHeight_zero.1]
   exact sigNeg_chartHessianAt_pantsHeight_zero
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

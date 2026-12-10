@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Operator DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator

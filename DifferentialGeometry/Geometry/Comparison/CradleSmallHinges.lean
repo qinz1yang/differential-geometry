@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem hyperbolic_cosine_extension_identity {A H B C : ℝ}
     (hA : sinh A ≠ 0) (hH : sinh H ≠ 0) (hC : sinh C ≠ 0) :
@@ -47,8 +47,8 @@ theorem modelSideNegCurvature_extension_identity {κ a b h c : ℝ}
     rw [modelSideNegCurvature_zero_sq ha.le hb.le,
       modelSideNegCurvature_zero_sq hc.le hbh.le,
       comparisonAngleNegCurvature_zero, comparisonAngleNegCurvature_zero,
-      cos_pi_sub, cos_comparisonAngle ha hh hlower hupper,
-      cos_comparisonAngle hc hh hrotate hrotate']
+      cos_pi_sub, Toponogov.cos_comparisonAngle ha hh hlower hupper,
+      Toponogov.cos_comparisonAngle hc hh hrotate hrotate']
     field_simp
     ring
   · have hkpos : 0 < κ := lt_of_le_of_ne hκ (Ne.symm hk)
@@ -85,7 +85,7 @@ theorem modelSideNegCurvature_le_of_adjacent_comparisons {κ a b h c α β : ℝ
     _ ≤ modelSideNegCurvature κ a b α := modelSideNegCurvature_mono_angle hκ ha.le
       (hh.trans hhb).le (comparisonAngleNegCurvature_mem_Icc κ a h c).1 hα.2 hfirst
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -95,7 +95,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem modelSideNegCurvature_le_of_segment_germ_comparisons
     {X : Type*} [MetricSpace X] {κ a b h c : ℝ} (hκ : 0 ≤ κ)
@@ -123,9 +123,9 @@ theorem modelSideNegCurvature_le_of_segment_germ_comparisons
     (germComparisonAngle_mem_Icc _ _ _) (germComparisonAngle_mem_Icc _ _ _) hfirst
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem modelSideNegCurvature_cradle_step_le
     {X : Type*} [MetricSpace X] {κ h : ℝ} (hκ : 0 ≤ κ)
@@ -189,7 +189,7 @@ theorem dist_le_modelSideNegCurvature_of_between
   rw [← heq]
   exact (modelSideNegCurvature_mem_Icc hκ dist_nonneg dist_nonneg hθ).1
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -197,7 +197,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem endpointHingeComparison.cradle_modelSide_le
     {X : Type*} [MetricSpace X] {κ r h : ℝ} (hκ : 0 ≤ κ)
@@ -270,7 +270,7 @@ theorem endpointHingeComparison.cradle_modelSide_le
   exact modelSideNegCurvature_cradle_step_le hκ ha hh hhb σ hσ hσ0 hσv hc
     hΩ hcomp hp hτrad hτmin hfirst hsecond
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -280,17 +280,16 @@ open Set
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X] {p q : X}
 
 theorem exists_cradle_successor_of_modelSide_lt (H : MinimizingHinge p q)
     {κ ℓ : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ)
-    (hsmall : endpointHingeComparison κ p (2 * ℓ / 3))
+    (hsmall : DifferentialGeometry.Geometry.Comparison.endpointHingeComparison κ p (2 * ℓ / 3))
     (hjoins : ∀ z : X, dist z p + dist z q < ℓ →
       ∃ J : MinimizingHinge p q, J.center = z)
     (hlocal : ∀ z : X, dist z p + dist z q < ℓ →
-      ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω)
+      ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ z ∈ Ω)
     (hsorted : dist H.center p ≤ dist H.center q)
     (hsum : dist H.center p + dist H.center q < ℓ)
     (hbad : H.modelSide κ < dist p q) :
@@ -301,7 +300,7 @@ theorem exists_cradle_successor_of_modelSide_lt (H : MinimizingHinge p q)
       dist K.center q = dist H.center q - h ∧
       dist K.center p + dist K.center q < ℓ ∧
       K.modelSide κ ≤ H.modelSide κ ∧
-      comparisonAngleNegCurvature κ (dist H.center p) h (dist K.center p) ≤ H.germAngle κ := by
+      DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature κ (dist H.center p) h (dist K.center p) ≤ H.germAngle κ := by
   dsimp only
   let h := (2 * ℓ / 3 - dist H.center p) / 3
   have ha : 0 < dist H.center p := by
@@ -333,7 +332,7 @@ theorem exists_cradle_successor_of_modelSide_lt (H : MinimizingHinge p q)
       rw [hzp] at hx hq
       linarith
     exact (not_le_of_gt hbad)
-      (dist_le_modelSideNegCurvature_of_between hκ (H.germAngle_mem_Icc κ) hbetween)
+      (DifferentialGeometry.Geometry.Comparison.dist_le_modelSideNegCurvature_of_between hκ (H.germAngle_mem_Icc κ) hbetween)
   have hnewjoin : ∃ τ : Icc (0 : ℝ) (dist z p) → X,
       Isometry τ ∧ τ ⟨0, ⟨le_rfl, dist_nonneg⟩⟩ = z ∧
         τ ⟨dist z p, ⟨dist_nonneg, le_rfl⟩⟩ = p := by

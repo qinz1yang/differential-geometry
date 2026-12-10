@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem eventually_right_slope_lt_of_upper_support
     {f phi : ℝ → ℝ} {t d : ℝ}
@@ -61,4 +61,4 @@ theorem antitoneOn_of_upper_right_slope_nonpos
     image_le_affine_of_upper_right_slope_le (c := 0) (hf.mono hsub)
       hlocal y ⟨hxy, le_rfl⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Analysis.Calculus

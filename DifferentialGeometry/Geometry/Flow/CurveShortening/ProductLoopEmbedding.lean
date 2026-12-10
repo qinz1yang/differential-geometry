@@ -14,22 +14,22 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def QuotientProductAtlas.smoothLoopEmbedding
+def smoothLoopEmbedding
     (A : QuotientProductAtlas I M) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     letI := A.charts
-    Width.SmoothLoopEmbedding (I := I.prod 𝓘(ℝ, ℝ))
-      (Q := M × Surgery.Topology.Circle) (N + 2) := by
-  let κ : Surgery.Topology.Circle → ℂ := fun z =>
+    DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I.prod 𝓘(ℝ, ℝ))
+      (Q := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (N + 2) := by
+  let κ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → ℂ := fun z =>
     (AddCircle.homeomorphCircle one_ne_zero z : ℂ)
-  let φ : M × Surgery.Topology.Circle → EuclideanSpace ℝ (Fin N) × ℂ :=
+  let φ : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → EuclideanSpace ℝ (Fin N) × ℂ :=
     Prod.map e.map κ
   let L : (EuclideanSpace ℝ (Fin N) × ℂ) ≃L[ℝ]
       EuclideanSpace ℝ (Fin (N + 2)) :=
@@ -39,16 +39,16 @@ def QuotientProductAtlas.smoothLoopEmbedding
   have hκ : IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ κ :=
     DifferentialGeometry.Topology.is_smooth_embedding_homeomorph_circle
   have hκcoe : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
-      (fun t : ℝ => κ (t : Surgery.Topology.Circle)) :=
+      (fun t : ℝ => κ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     hκ.contMDiff.comp AddCircle.contMDiff_coe
   have hκcoe_injective (t : ℝ) : Function.Injective
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ)
-        (fun s : ℝ => κ (s : Surgery.Topology.Circle)) t) := by
+        (fun s : ℝ => κ (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) t) := by
     change Function.Injective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ)
-      (κ ∘ fun s : ℝ => (s : Surgery.Topology.Circle)) t)
+      (κ ∘ fun s : ℝ => (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) t)
     rw [mfderiv_comp t (hκ.contMDiff.mdifferentiableAt (by simp))
       (AddCircle.contMDiff_coe.mdifferentiableAt (by simp))]
-    exact ((hκ.isImmersion.isImmersionAt (t : Surgery.Topology.Circle)).mfderiv_injective
+    exact ((hκ.isImmersion.isImmersionAt (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)).mfderiv_injective
       (by simp)).comp (AddCircle.bijective_mfderiv_coe t).injective
   have hcover : ContMDiff (I.prod 𝓘(ℝ, ℝ))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℂ) ∞
@@ -61,7 +61,7 @@ def QuotientProductAtlas.smoothLoopEmbedding
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
     change Function.Injective (mfderiv (I.prod 𝓘(ℝ, ℝ))
       (𝓘(ℝ, EuclideanSpace ℝ (Fin N)).prod 𝓘(ℝ, ℂ))
-      (Prod.map e.map (fun t : ℝ => κ (t : Surgery.Topology.Circle))) p)
+      (Prod.map e.map (fun t : ℝ => κ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p)
     rw [mfderiv_prodMap (e.smooth.mdifferentiableAt (by simp))
       (hκcoe.mdifferentiableAt (by simp))]
     intro u v huv
@@ -74,7 +74,7 @@ def QuotientProductAtlas.smoothLoopEmbedding
       𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℂ) ∞ φ :=
     (isLocalDiffeomorph_productCoverProjection A).contMDiff_of_comp_of_surjective
       (surjective_productCoverProjection (M := M)) hcover
-  have hφ_injective (q : M × Surgery.Topology.Circle) : Function.Injective
+  have hφ_injective (q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : Function.Injective
       (mfderiv (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℂ) φ q) := by
     obtain ⟨p, rfl⟩ := surjective_productCoverProjection (M := M) q
     have h := hcover_injective p
@@ -100,16 +100,16 @@ def QuotientProductAtlas.smoothLoopEmbedding
         (hLφ.isImmersion.isImmersionAt q).mfderiv_injective (by simp) }
 
 @[simp]
-theorem QuotientProductAtlas.smoothLoopEmbedding_map
+theorem smoothLoopEmbedding_map
     (A : QuotientProductAtlas I M) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (q : M × Surgery.Topology.Circle) :
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     letI := A.charts
     (A.smoothLoopEmbedding e).map q =
       (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := N) (m := 2)).symm
         (e.map q.1, Complex.orthonormalBasisOneI.repr
           (AddCircle.homeomorphCircle one_ne_zero q.2 : ℂ)) := rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas
 
 end

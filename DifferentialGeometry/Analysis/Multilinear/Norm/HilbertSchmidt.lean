@@ -159,7 +159,7 @@ theorem opNorm_sq_le_sum_sq_basisEval
 
 end ContinuousMultilinearMap
 
-namespace DifferentialGeometry.Tensor
+namespace DifferentialGeometry.Analysis.Multilinear.Norm
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -220,6 +220,6 @@ theorem sum_sq_basisEval_le_of_apply_le_of_orthonormal
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_fun]
       norm_num
 
-end DifferentialGeometry.Tensor
+end DifferentialGeometry.Analysis.Multilinear.Norm
 
 end

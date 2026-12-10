@@ -11,7 +11,6 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Topology
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 namespace DifferentialGeometry.Homology
 open DifferentialGeometry.Topology
 

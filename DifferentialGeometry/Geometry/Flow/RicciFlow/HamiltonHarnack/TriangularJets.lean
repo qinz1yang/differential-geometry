@@ -17,7 +17,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle Geometry Geometry.Connection Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped Manifold ContDiff BigOperators
 
 variable {Idx : Type*}
@@ -28,7 +28,7 @@ def hamiltonTriangularA
   (1 / 2 : Real) * (S a b * W c - S a c * W b)
 
 def hamiltonTestJetDerivU
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (a b c : Idx) : Real :=
   (1 / 2 : Real) * (Ric a b * W c - Ric a c * W b) +
@@ -51,7 +51,7 @@ theorem hamiltonTriangularA_skew
   ring
 
 theorem hamiltonTestJetDerivU_skew
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (a b c : Idx) :
     hamiltonTestJetDerivU clock Ric h W a b c =
@@ -60,7 +60,7 @@ theorem hamiltonTestJetDerivU_skew
   ring
 
 theorem hamiltonTestJetDerivU_eq_triangularA
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (a b c : Idx) :
     hamiltonTestJetDerivU clock Ric h W a b c =
@@ -68,11 +68,11 @@ theorem hamiltonTestJetDerivU_eq_triangularA
         (fun i j => Ric i j + (1 / (2 * clock.elapsed) : Real) * h i j)
         W a b c := by
   unfold hamiltonTestJetDerivU hamiltonTriangularA
-  field_simp [HarnackClock.elapsed_ne_zero clock]
+  field_simp [Analysis.Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
   ring
 
 theorem hamiltonTriangularConnectionU_zero_of_testJet
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (a b c : Idx) :
     hamiltonTriangularConnectionU
@@ -89,14 +89,14 @@ theorem hamiltonTriangularConnectionW_zero_of_testJet
   exact hDW
 
 theorem hamiltonTestJetDerivU_clock_coefficient
-    (clock : HarnackClock) :
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) :
     (1 / (4 * clock.elapsed) : Real) =
       (1 / 2 : Real) * (1 / (2 * clock.elapsed) : Real) := by
-  field_simp [HarnackClock.elapsed_ne_zero clock]
+  field_simp [Analysis.Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
   ring
 
 theorem hamiltonTestJetDerivU_zero_of_zero_W
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h : Idx -> Idx -> Real) (a b c : Idx) :
     hamiltonTestJetDerivU clock Ric h (fun _ => 0) a b c = 0 := by
   unfold hamiltonTestJetDerivU
@@ -164,7 +164,7 @@ private theorem hamiltonTriangularA_sq_sum_le
 
 theorem hamiltonTestJetDerivU_sq_sum_le
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock) (Ric : Idx -> Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (Ric : Idx -> Idx -> Real)
     (W : Idx -> Real) (B : Real) (hB : 0 <= B)
     (hRic : forall a b, |Ric a b| <= B) :
     (∑ e, ∑ a, ∑ b,
@@ -215,7 +215,7 @@ theorem hamiltonTestJetDerivU_sq_sum_le
         have hx :
             2 * (1 / (2 * clock.elapsed)) ^ 2 =
               1 / (2 * clock.elapsed ^ 2) := by
-          field_simp [HarnackClock.elapsed_ne_zero clock]
+          field_simp [Analysis.Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
         dsimp [D]
         rw [← hx]
         nlinarith [sq_nonneg (B - 1 / (2 * clock.elapsed))]
@@ -224,7 +224,7 @@ theorem hamiltonTestJetDerivU_sq_sum_le
 
 private def hamiltonTestUCoordinate
     [Fintype Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real)
     (p : Real × (Idx -> Real)) (b c : Idx) : Real :=
@@ -235,7 +235,7 @@ private def hamiltonTestUCoordinate
 
 private def hamiltonTestWCoordinate
     [Fintype Idx]
-    (clock : HarnackClock) (W : Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (W : Idx -> Real)
     (D2W : Idx -> Idx -> Real)
     (p : Real × (Idx -> Real)) (b : Idx) : Real :=
   W b + (1 / 2 : Real) * (∑ a : Idx, (p.2 a) ^ 2 * D2W a b) +
@@ -244,7 +244,7 @@ private def hamiltonTestWCoordinate
 
 private theorem hamiltonTestUCoordinate_base
     [Fintype Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) (b c : Idx) :
     hamiltonTestUCoordinate clock Ric h U W D2U
@@ -253,14 +253,14 @@ private theorem hamiltonTestUCoordinate_base
 
 private theorem hamiltonTestWCoordinate_base
     [Fintype Idx]
-    (clock : HarnackClock) (W : Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (W : Idx -> Real)
     (D2W : Idx -> Idx -> Real) (b : Idx) :
     hamiltonTestWCoordinate clock W D2W (clock.time, 0) b = W b := by
   simp [hamiltonTestWCoordinate]
 
 private theorem hamiltonTestUCoordinate_contDiff
     [Fintype Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) :
     ContDiff Real (∞ : WithTop ℕ∞)
@@ -274,7 +274,7 @@ private theorem hamiltonTestUCoordinate_contDiff
 
 private theorem hamiltonTestWCoordinate_contDiff
     [Fintype Idx]
-    (clock : HarnackClock) (W : Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (W : Idx -> Real)
     (D2W : Idx -> Idx -> Real) :
     ContDiff Real (∞ : WithTop ℕ∞)
       (fun p => fun b => hamiltonTestWCoordinate clock W D2W p b) := by
@@ -285,7 +285,7 @@ private theorem hamiltonTestWCoordinate_contDiff
 
 private theorem hamiltonTestUCoordinate_spatial_formula
     [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) (e b c : Idx) (r : Real) :
     hamiltonTestUCoordinate clock Ric h U W D2U
@@ -297,7 +297,7 @@ private theorem hamiltonTestUCoordinate_spatial_formula
 
 private theorem hamiltonTestWCoordinate_spatial_formula
     [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock) (W : Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (W : Idx -> Real)
     (D2W : Idx -> Idx -> Real) (e b : Idx) (r : Real) :
     hamiltonTestWCoordinate clock W D2W
         (clock.time, fun a => if a = e then r else 0) b =
@@ -307,7 +307,7 @@ private theorem hamiltonTestWCoordinate_spatial_formula
 
 private theorem hamiltonTestUCoordinate_spatial_at
     [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) (e b c : Idx) (r : Real) :
     HasDerivAt
@@ -340,7 +340,7 @@ private theorem hamiltonTestUCoordinate_spatial_at
 
 private theorem hamiltonTestUCoordinate_spatial
     [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) (e b c : Idx) :
     HasDerivAt
@@ -351,7 +351,7 @@ private theorem hamiltonTestUCoordinate_spatial
 
 private theorem hamiltonTestWCoordinate_spatial_at
     [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock) (W : Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (W : Idx -> Real)
     (D2W : Idx -> Idx -> Real) (e b : Idx) (r : Real) :
     HasDerivAt
       (fun s : Real => hamiltonTestWCoordinate clock W D2W
@@ -380,7 +380,7 @@ private theorem hamiltonTestWCoordinate_spatial_at
 
 private theorem hamiltonTestWCoordinate_spatial
     [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock) (W : Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (W : Idx -> Real)
     (D2W : Idx -> Idx -> Real) (e b : Idx) :
     HasDerivAt
       (fun r : Real => hamiltonTestWCoordinate clock W D2W
@@ -388,7 +388,7 @@ private theorem hamiltonTestWCoordinate_spatial
   simpa using hamiltonTestWCoordinate_spatial_at clock W D2W e b 0
 
 private theorem hamiltonTestUCoordinate_spatialSecond
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) (e b c : Idx) (r : Real) :
     HasDerivAt
@@ -404,7 +404,7 @@ private theorem hamiltonTestWCoordinate_spatialSecond
 
 private theorem hamiltonTestUCoordinate_time
     [Fintype Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) (b c : Idx) :
     HasDerivAt
@@ -419,7 +419,7 @@ private theorem hamiltonTestUCoordinate_time
 
 private theorem hamiltonTestWCoordinate_time
     [Fintype Idx]
-    (clock : HarnackClock) (W : Idx -> Real)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (W : Idx -> Real)
     (D2W : Idx -> Idx -> Real) (b : Idx) :
     HasDerivAt
       (fun s : Real => hamiltonTestWCoordinate clock W D2W (s, 0) b)
@@ -449,7 +449,7 @@ private theorem hamiltonTestUCoordinate_heat
   simp [hamiltonTestUCoordinateHeat]
 
 private theorem hamiltonTestWCoordinate_heat
-    [Fintype Idx] (clock : HarnackClock) (W : Idx -> Real)
+    [Fintype Idx] (clock : Analysis.Multilinear.Alternating.HarnackClock) (W : Idx -> Real)
     (D2W : Idx -> Idx -> Real) (b : Idx) :
     hamiltonTestWCoordinateHeat
         (fun i => (∑ a : Idx, D2W a i) + (1 / clock.elapsed) * W i) D2W b =
@@ -458,7 +458,7 @@ private theorem hamiltonTestWCoordinate_heat
 
 private theorem hamiltonTestUCoordinate_skew
     [Fintype Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real)
     (hU : ∀ b c, U b c = -U c b)
@@ -490,7 +490,7 @@ private theorem hamiltonTestUCoordinate_skew
 
 private theorem hamilton_coordinate_test_jet_realization_with_spatial_second
     [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) (D2W : Idx -> Idx -> Real)
     (hU : ∀ b c, U b c = -U c b)
@@ -569,7 +569,7 @@ private theorem hamilton_coordinate_test_jet_realization_with_spatial_second
 
 private theorem hamilton_coordinate_test_jet_realization
     [Fintype Idx] [DecidableEq Idx]
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric h U : Idx -> Idx -> Real) (W : Idx -> Real)
     (hU : ∀ b c, U b c = -U c b) :
     ∃ (u : Real × (Idx -> Real) -> Idx -> Idx -> Real)
@@ -627,17 +627,17 @@ variable [IsManifold I ∞ M]
 private theorem hamilton_carrier_coordinate_test_jet_realization
     [Fintype Idx] [DecidableEq Idx]
     {x : M}
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (Ric h : Tensor0SBundle.Tensor0SSpace 2 I x)
-    (U : HamiltonHarnackTwoForm (TangentSpace I x))
+    (Ric h : TensorField.Tensor0SSpace 2 I x)
+    (U : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
     (W : StrongDual Real (TangentSpace I x)) :
     let RicCoord : Idx → Idx → Real := fun a b =>
-      Tensor0SBundle.component0S (I := I) basis Ric ![a, b]
+      Coordinates.component0S (I := I) basis Ric ![a, b]
     let hCoord : Idx → Idx → Real := fun a b =>
-      Tensor0SBundle.component0S (I := I) basis h ![a, b]
+      Coordinates.component0S (I := I) basis h ![a, b]
     let UCoord : Idx → Idx → Real := fun a b =>
-      HamiltonHarnackTwoForm.component (I := I) basis U a b
+      Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.component (I := I) basis U a b
     let WCoord : Idx → Real := fun a => W (basis a)
     ∃ (u : Real × (Idx → Real) → Idx → Idx → Real)
       (w : Real × (Idx → Real) → Idx → Real),
@@ -684,19 +684,19 @@ private theorem hamilton_carrier_coordinate_test_jet_realization
         (fun _ _ : Idx => (0 : Real)) a b = 0) := by
   dsimp only
   exact hamilton_coordinate_test_jet_realization clock
-    (fun a b => Tensor0SBundle.component0S (I := I) basis Ric ![a, b])
-    (fun a b => Tensor0SBundle.component0S (I := I) basis h ![a, b])
-    (fun a b => HamiltonHarnackTwoForm.component (I := I) basis U a b)
+    (fun a b => Coordinates.component0S (I := I) basis Ric ![a, b])
+    (fun a b => Coordinates.component0S (I := I) basis h ![a, b])
+    (fun a b => Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.component (I := I) basis U a b)
     (fun a => W (basis a))
-    (HamiltonHarnackTwoForm.component_skew (I := I) basis U)
+    (Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.component_skew (I := I) basis U)
 
 variable [FiniteDimensional Real E] [T2Space M]
 
 private def metricDualField
     (g : SmoothRiemannianMetric I M)
     (Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) :
-    Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1 :=
-  partialEval0SField (I := I) (metricTensorField (I := I) g) Y
+    Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1 :=
+  Curvature.Bochner.Tensor.Norm.partialEval0SField (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g) Y
 
 omit [T2Space M] in
 private theorem metricDualField_apply
@@ -705,8 +705,8 @@ private theorem metricDualField_apply
     (y : M) (Z : TangentSpace I y) :
     metricDualField (I := I) g Y y (fun _ : Fin 1 => Z) =
       g.inner y (Y y) Z := by
-  rw [metricDualField, partialEval0SField_apply, tensor0S_curry_apply_cons,
-    metricTensorField_apply]
+  rw [metricDualField, Curvature.Bochner.Tensor.Norm.partialEval0SField_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons,
+    MetricCompatibility.Tensor.metricTensorField_apply]
   simp only [Fin.cons_zero]
   rfl
 
@@ -716,18 +716,18 @@ private theorem metricDualField_totalNabla_apply
     (hmc : IsMetricCompatible (I := I) cov g)
     (Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (x : M) (X Z : TangentSpace I x) :
-    totalNabla0SFun (I := I) (M := M) 1 cov
+    Iterated.totalNabla0SFun (I := I) (M := M) 1 cov
         (metricDualField (I := I) g Y) x ![X, Z] =
       g.inner x ((cov (fun y : M => Y y) x) X) Z := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨Xsec, hXsec⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
-  have htotal := totalNabla0SFun_apply_section (I := I) 1 cov Xsec
+  have htotal := Iterated.totalNabla0SFun_apply_section (I := I) 1 cov Xsec
     (metricDualField (I := I) g Y) x (fun _ : Fin 1 => Z)
-  have hnabla := nabla_partialEval0S (I := I) cov
-    (metricTensorField (I := I) g)
-    (0 : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 3)
-    (zero_realizes_metric (I := I) cov g hmc) Xsec Y x
+  have hnabla := Curvature.Bochner.Tensor.Norm.nabla_partialEval0S (I := I) cov
+    (MetricCompatibility.Tensor.metricTensorField (I := I) g)
+    (0 : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 3)
+    (MetricCompatibility.Tensor.zero_realizes_metric (I := I) cov g hmc) Xsec Y x
   rw [metricDualField] at htotal
   have hslots : ![X, Z] = Fin.cons (Xsec x) (fun _ : Fin 1 => Z) := by
     funext i
@@ -735,7 +735,7 @@ private theorem metricDualField_totalNabla_apply
   rw [metricDualField]
   rw [hslots, htotal, hnabla, hXsec]
   rw [add_apply, freezeFirstTwoArgs0S_apply]
-  rw [tensor0S_curry_apply_cons, metricTensorField_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons, MetricCompatibility.Tensor.metricTensorField_apply]
   change (0 : Real) + g.inner x ((cov (fun y : M => Y y) x) X) Z = _
   exact zero_add _
 
@@ -744,7 +744,7 @@ private def raiseFirstTensorSlot
     (S : Tensor0SSpace (I := I) 2 x) :
     TangentSpace I x →L[Real] TangentSpace I x :=
   LinearMap.toContinuousLinearMap
-    ((cotangentSharpLinear (I := I) g x).comp
+    ((DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharpLinear (I := I) g x).comp
       ((tensor0SCurry (I := I) (M := M) 1 x) S).toLinearMap)
 
 omit [T2Space M] in
@@ -754,8 +754,8 @@ private theorem raiseFirstTensorSlot_pairing
     (X Z : TangentSpace I x) :
     g.inner x (raiseFirstTensorSlot (I := I) g S X) Z = S ![X, Z] := by
   rw [raiseFirstTensorSlot, LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply,
-    cotangentSharpLinear_apply, cotangentSharp_inner_eval]
-  have h := tensor0S_curry_apply_cons (I := I) 1 S X (fun _ : Fin 1 => Z)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharpLinear_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner_eval]
+  have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons (I := I) 1 S X (fun _ : Fin 1 => Z)
   have hslots : Fin.cons X (fun _ : Fin 1 => Z) = ![X, Z] := by
     funext i
     fin_cases i <;> rfl
@@ -767,8 +767,8 @@ private theorem exists_one_form_tensor_first_covariant_derivative_eq
     (g : SmoothRiemannianMetric I M)
     (hmc : IsMetricCompatible (I := I) cov g)
     (x : M) (S : Tensor0SSpace (I := I) 2 x) :
-    ∃ A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1,
-      A x = 0 ∧ totalNabla0SFun (I := I) (M := M) 1 cov A x = S := by
+    ∃ A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1,
+      A x = 0 ∧ Iterated.totalNabla0SFun (I := I) (M := M) 1 cov A x = S := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨Y, hY, hDY⟩ := exists_cov_eq_at (I := I) cov x 0
     (raiseFirstTensorSlot (I := I) g S)
@@ -794,16 +794,16 @@ private theorem exists_parallel_one_form_tensor
     (g : SmoothRiemannianMetric I M)
     (hmc : IsMetricCompatible (I := I) cov g)
     (x : M) (alpha : StrongDual Real (TangentSpace I x)) :
-    ∃ A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1,
+    ∃ A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1,
       (∀ Z : TangentSpace I x, A x (fun _ : Fin 1 => Z) = alpha Z) ∧
-      totalNabla0SFun (I := I) (M := M) 1 cov A x = 0 := by
+      Iterated.totalNabla0SFun (I := I) (M := M) 1 cov A x = 0 := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨Y, hY, hDY⟩ := exists_cov_zero_at (I := I) cov x
-    (Geometry.Operator.metricSharp (I := I) g x alpha)
+    (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha)
   refine ⟨metricDualField (I := I) g Y, ?_, ?_⟩
   · intro Z
     rw [metricDualField_apply, hY]
-    exact Geometry.Operator.inner_metricSharp (I := I) g x alpha Z
+    exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x alpha Z
   · apply tensor0SSpace_ext (I := I) 2 x
     intro v
     have hv : v = ![v 0, v 1] := by
@@ -814,16 +814,16 @@ private theorem exists_parallel_one_form_tensor
     simp
 
 private def normalizedWedgeTensorField
-    (A B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1) :
-    Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
+    (A B : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1) :
+    Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
   (1 / 2 : Real) •
-    (tensor0SFieldProduct ∞ A B -
-      Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
-        (tensor0SFieldProduct ∞ A B))
+    (Coordinates.tensor0SFieldProduct ∞ A B -
+      Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
+        (Coordinates.tensor0SFieldProduct ∞ A B))
 
 omit [T2Space M] in
 private theorem normalizedWedgeTensorField_apply
-    (A B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+    (A B : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (y : M) (X Y : TangentSpace I y) :
     normalizedWedgeTensorField (I := I) A B y ![X, Y] =
       (1 / 2 : Real) *
@@ -833,8 +833,8 @@ private theorem normalizedWedgeTensorField_apply
   simp only [ContMDiffSection.coe_smul, Pi.smul_apply,
     ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.smul_apply,
     Tensor0SSpace.sub_apply, smul_eq_mul]
-  rw [tensor0SField_product_apply, Tensor0SField.domDomCongr_apply,
-    Tensor0SSpace.domDomCongr_apply, tensor0SField_product_apply]
+  rw [Tensor0S.Algebra.tensor0SField_product_apply, Coordinates.Field.Tensor0SField.domDomCongr_apply,
+    Tensor0SSpace.domDomCongr_apply, Tensor0S.Algebra.tensor0SField_product_apply]
   have hAX : ![X, Y] ∘ Fin.castAdd 1 = fun _ : Fin 1 => X := by
     funext i
     fin_cases i
@@ -857,7 +857,7 @@ private theorem normalizedWedgeTensorField_apply
 
 omit [T2Space M] in
 private theorem normalizedWedgeTensorField_skew
-    (A B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+    (A B : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (y : M) (X Y : TangentSpace I y) :
     normalizedWedgeTensorField (I := I) A B y ![X, Y] =
       -normalizedWedgeTensorField (I := I) A B y ![Y, X] := by
@@ -868,21 +868,21 @@ private theorem totalNabla0SFun_product_one_one_apply
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (A B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+    (A B : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (x : M) (X Y Z : TangentSpace I x) :
-    totalNabla0SFun (I := I) (M := M) 2 cov
-        (tensor0SFieldProduct ∞ A B) x ![X, Y, Z] =
-      totalNabla0SFun (I := I) (M := M) 1 cov A x ![X, Y] *
+    Iterated.totalNabla0SFun (I := I) (M := M) 2 cov
+        (Coordinates.tensor0SFieldProduct ∞ A B) x ![X, Y, Z] =
+      Iterated.totalNabla0SFun (I := I) (M := M) 1 cov A x ![X, Y] *
           B x (fun _ : Fin 1 => Z) +
         A x (fun _ : Fin 1 => Y) *
-          totalNabla0SFun (I := I) (M := M) 1 cov B x ![X, Z] := by
+          Iterated.totalNabla0SFun (I := I) (M := M) 1 cov B x ![X, Z] := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
-  let hregA := totalNabla0S_regularity (I := I) 1 cov hcov A
-  let hregB := totalNabla0S_regularity (I := I) 1 cov hcov B
-  let nablaA := totalNabla0S (I := I) 1 cov A hregA
-  let nablaB := totalNabla0S (I := I) 1 cov B hregB
-  have hA := totalNabla0S_realizes (I := I) 1 cov A hregA
-  have hB := totalNabla0S_realizes (I := I) 1 cov B hregB
+  let hregA := Regularity.totalNabla0S_regularity (I := I) 1 cov hcov A
+  let hregB := Regularity.totalNabla0S_regularity (I := I) 1 cov hcov B
+  let nablaA := Iterated.totalNabla0S (I := I) 1 cov A hregA
+  let nablaB := Iterated.totalNabla0S (I := I) 1 cov B hregB
+  have hA := Iterated.totalNabla0S_realizes (I := I) 1 cov A hregA
+  have hB := Iterated.totalNabla0S_realizes (I := I) 1 cov B hregB
   obtain ⟨Xsec, hXsec⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   obtain ⟨Ysec, hYsec⟩ := ContMDiffSection.exists_eq_at
@@ -891,11 +891,11 @@ private theorem totalNabla0SFun_product_one_one_apply
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x Z
   let Vsec : Fin 2 → ContMDiffSection I E ∞ (TangentSpace I) :=
     ![Ysec, Zsec]
-  have hprod := nabla0SFun_product_eval (I := I) cov A B
+  have hprod := Tensor0S.Algebra.nabla0SFun_product_eval (I := I) cov A B
     nablaA nablaB hA hB Xsec Vsec x
-  rw [← totalNabla0SFun_apply_section (I := I) 2 cov Xsec
-    (tensor0SFieldProduct ∞ A B) x] at hprod
-  simp only [nablaA, nablaB, totalNabla0S_apply] at hprod
+  rw [← Iterated.totalNabla0SFun_apply_section (I := I) 2 cov Xsec
+    (Coordinates.tensor0SFieldProduct ∞ A B) x] at hprod
+  simp only [nablaA, nablaB, Iterated.totalNabla0S_apply] at hprod
   have hleft :
       (fun a : Fin 1 => Vsec (Fin.castAdd 1 a) x) =
         fun _ : Fin 1 => Y := by
@@ -931,11 +931,11 @@ private theorem normalizedWedgeTensorField_totalNabla_zero
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (A B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+    (A B : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (x : M)
-    (hA : totalNabla0SFun (I := I) (M := M) 1 cov A x = 0)
-    (hB : totalNabla0SFun (I := I) (M := M) 1 cov B x = 0) :
-    totalNabla0SFun (I := I) (M := M) 2 cov
+    (hA : Iterated.totalNabla0SFun (I := I) (M := M) 1 cov A x = 0)
+    (hB : Iterated.totalNabla0SFun (I := I) (M := M) 1 cov B x = 0) :
+    Iterated.totalNabla0SFun (I := I) (M := M) 2 cov
       (normalizedWedgeTensorField (I := I) A B) x = 0 := by
   apply tensor0SSpace_ext (I := I) 3 x
   intro v
@@ -943,19 +943,19 @@ private theorem normalizedWedgeTensorField_totalNabla_zero
     funext i
     fin_cases i <;> rfl
   rw [hv, normalizedWedgeTensorField]
-  rw [totalNabla0SFun_smul, sub_eq_add_neg,
-    show -Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
-        (tensor0SFieldProduct ∞ A B) =
-      (-1 : Real) • Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
-        (tensor0SFieldProduct ∞ A B) by simp,
-    totalNabla0SFun_add, totalNabla0SFun_smul]
+  rw [Iterated.totalNabla0SFun_smul, sub_eq_add_neg,
+    show -Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
+        (Coordinates.tensor0SFieldProduct ∞ A B) =
+      (-1 : Real) • Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
+        (Coordinates.tensor0SFieldProduct ∞ A B) by simp,
+    Iterated.totalNabla0SFun_add, Iterated.totalNabla0SFun_smul]
   rw [Tensor0SSpace.smul_apply, add_apply,
     Tensor0SSpace.smul_apply]
   rw [totalNabla0SFun_product_one_one_apply (I := I) cov hcov A B]
-  rw [totalNabla0SFun_domDomCongr, Tensor0SSpace.domDomCongr_apply]
+  rw [Naturality.totalNabla0SFun_domDomCongr, Tensor0SSpace.domDomCongr_apply]
   have hperm :
       (fun i => ![v 0, v 1, v 2]
-        (frontExtendEquiv (Equiv.swap (0 : Fin 2) 1) i)) =
+        (Naturality.frontExtendEquiv (Equiv.swap (0 : Fin 2) 1) i)) =
       ![v 0, v 2, v 1] := by
     funext i
     fin_cases i <;> rfl
@@ -968,31 +968,31 @@ private theorem normalizedWedgeTensorField_totalNabla_of_first_eq
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (A B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
+    (A B : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1)
     (x : M) (S : Tensor0SSpace (I := I) 2 x)
     (hA : A x = 0)
-    (hDA : totalNabla0SFun (I := I) (M := M) 1 cov A x = S)
-    (hDB : totalNabla0SFun (I := I) (M := M) 1 cov B x = 0)
+    (hDA : Iterated.totalNabla0SFun (I := I) (M := M) 1 cov A x = S)
+    (hDB : Iterated.totalNabla0SFun (I := I) (M := M) 1 cov B x = 0)
     (X Y Z : TangentSpace I x) :
-    totalNabla0SFun (I := I) (M := M) 2 cov
+    Iterated.totalNabla0SFun (I := I) (M := M) 2 cov
         (normalizedWedgeTensorField (I := I) A B) x ![X, Y, Z] =
       (1 / 2 : Real) *
         (S ![X, Y] * B x (fun _ : Fin 1 => Z) -
           S ![X, Z] * B x (fun _ : Fin 1 => Y)) := by
   rw [normalizedWedgeTensorField]
-  rw [totalNabla0SFun_smul, sub_eq_add_neg,
-    show -Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
-        (tensor0SFieldProduct ∞ A B) =
-      (-1 : Real) • Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
-        (tensor0SFieldProduct ∞ A B) by simp,
-    totalNabla0SFun_add, totalNabla0SFun_smul]
+  rw [Iterated.totalNabla0SFun_smul, sub_eq_add_neg,
+    show -Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
+        (Coordinates.tensor0SFieldProduct ∞ A B) =
+      (-1 : Real) • Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
+        (Coordinates.tensor0SFieldProduct ∞ A B) by simp,
+    Iterated.totalNabla0SFun_add, Iterated.totalNabla0SFun_smul]
   rw [Tensor0SSpace.smul_apply, add_apply,
     Tensor0SSpace.smul_apply]
   rw [totalNabla0SFun_product_one_one_apply (I := I) cov hcov A B]
-  rw [totalNabla0SFun_domDomCongr, Tensor0SSpace.domDomCongr_apply]
+  rw [Naturality.totalNabla0SFun_domDomCongr, Tensor0SSpace.domDomCongr_apply]
   have hperm :
       (fun i => ![X, Y, Z]
-        (frontExtendEquiv (Equiv.swap (0 : Fin 2) 1) i)) =
+        (Naturality.frontExtendEquiv (Equiv.swap (0 : Fin 2) 1) i)) =
       ![X, Z, Y] := by
     funext i
     fin_cases i <;> rfl
@@ -1006,30 +1006,30 @@ private theorem totalNabla0SFun_zero
     {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (x : M) :
-    totalNabla0SFun (I := I) (M := M) s cov
-      (0 : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s) x = 0 := by
-  let A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s := 0
-  have h := totalNabla0SFun_smul (I := I) cov (0 : Real) A x
+    Iterated.totalNabla0SFun (I := I) (M := M) s cov
+      (0 : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s) x = 0 := by
+  let A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s := 0
+  have h := Iterated.totalNabla0SFun_smul (I := I) cov (0 : Real) A x
   simpa [A] using h
 
 private theorem totalNabla0SFun_finset_sum
     {ι : Type*} {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (x : M) (S : Finset ι)
-    (A : ι → Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s) :
-    totalNabla0SFun (I := I) (M := M) s cov (∑ i ∈ S, A i) x =
-      ∑ i ∈ S, totalNabla0SFun (I := I) (M := M) s cov (A i) x := by
+    (A : ι → Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s) :
+    Iterated.totalNabla0SFun (I := I) (M := M) s cov (∑ i ∈ S, A i) x =
+      ∑ i ∈ S, Iterated.totalNabla0SFun (I := I) (M := M) s cov (A i) x := by
   classical
   induction S using Finset.induction_on with
   | empty => simp [totalNabla0SFun_zero (I := I) cov x]
   | @insert i S hi ih =>
       rw [Finset.sum_insert hi, Finset.sum_insert hi,
-        totalNabla0SFun_add, ih]
+        Iterated.totalNabla0SFun_add, ih]
 
 omit [T2Space M] in
 private theorem tensor0SField_sum_apply
     {ι : Type*} [Fintype ι] {s : ℕ}
-    (A : ι → Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
+    (A : ι → Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
     (x : M) (v : Fin s → TangentSpace I x) :
     (∑ i : ι, A i) x v = ∑ i : ι, A i x v := by
   classical
@@ -1039,7 +1039,7 @@ private theorem tensor0SField_sum_apply
 omit [T2Space M] in
 private theorem tensor0SField_smul_apply
     {s : ℕ} (c : Real)
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
     (x : M) (v : Fin s → TangentSpace I x) :
     (c • A) x v = c * A x v := by
   rw [ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply]
@@ -1051,10 +1051,10 @@ private theorem exists_parallel_two_form_tensor
       (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M)
     (hmc : IsMetricCompatible (I := I) cov g)
-    (x : M) (U₀ : HamiltonHarnackTwoForm (TangentSpace I x)) :
-    ∃ U : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2,
+    (x : M) (U₀ : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x)) :
+    ∃ U : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2,
       U x = U₀.toTensor0S ∧
-      totalNabla0SFun (I := I) (M := M) 2 cov U x = 0 ∧
+      Iterated.totalNabla0SFun (I := I) (M := M) 2 cov U x = 0 ∧
       ∀ y : M, ∀ X Y : TangentSpace I y,
         U y ![X, Y] = -U y ![Y, X] := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
@@ -1065,14 +1065,14 @@ private theorem exists_parallel_two_form_tensor
     fun i => (basis.coord i).toContinuousLinearMap
   choose A hAvalue hAnabla using fun i : Fin d =>
     exists_parallel_one_form_tensor (I := I) cov g hmc x (dual i)
-  let U : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
+  let U : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
     ∑ i : Fin d, ∑ j : Fin d,
       (U₀ ![basis i, basis j]) • normalizedWedgeTensorField (I := I) (A i) (A j)
   refine ⟨U, ?_, ?_, ?_⟩
-  · apply ext0S_basis (I := I) basis
+  · apply Coordinates.ext0S_basis (I := I) basis
     intro slots
-    simp only [U, component0S_apply,
-      HamiltonHarnackTwoForm.toTensor0S_apply]
+    simp only [U, Coordinates.component0S_apply,
+      Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.toTensor0S_apply]
     have hslotvec : (fun a => basis (slots a)) =
         ![basis (slots 0), basis (slots 1)] := by
       funext a
@@ -1118,7 +1118,7 @@ private theorem exists_parallel_two_form_tensor
     rw [totalNabla0SFun_finset_sum (I := I)]
     apply Finset.sum_eq_zero
     intro j _
-    rw [totalNabla0SFun_smul]
+    rw [Iterated.totalNabla0SFun_smul]
     rw [normalizedWedgeTensorField_totalNabla_zero
       (I := I) cov hcov (A i) (A j) x (hAnabla i) (hAnabla j)]
     simp
@@ -1145,16 +1145,16 @@ private theorem exists_spatial_test_tensor_fields
       (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M)
     (hmc : IsMetricCompatible (I := I) cov g)
-    (x : M) (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
+    (x : M) (U₀ : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
     (W₀ : StrongDual Real (TangentSpace I x))
     (S : Tensor0SSpace (I := I) 2 x) :
-    ∃ (U : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
-      (W : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
+    ∃ (U : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+      (W : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
       U x = U₀.toTensor0S ∧
       (∀ Z : TangentSpace I x, W x (fun _ : Fin 1 => Z) = W₀ Z) ∧
-      totalNabla0SFun (I := I) (M := M) 1 cov W x = 0 ∧
+      Iterated.totalNabla0SFun (I := I) (M := M) 1 cov W x = 0 ∧
       (∀ X Y Z : TangentSpace I x,
-        totalNabla0SFun (I := I) (M := M) 2 cov U x ![X, Y, Z] =
+        Iterated.totalNabla0SFun (I := I) (M := M) 2 cov U x ![X, Y, Z] =
           (1 / 2 : Real) * (S ![X, Y] * W₀ Z - S ![X, Z] * W₀ Y)) ∧
       ∀ y : M, ∀ X Y : TangentSpace I y,
         U y ![X, Y] = -U y ![Y, X] := by
@@ -1181,11 +1181,11 @@ private theorem exists_spatial_test_tensor_fields
   · change Upar x + wedge x = U₀.toTensor0S
     rw [hUparValue, hwedgeValue, add_zero]
   · intro X Y Z
-    change totalNabla0SFun (I := I) (M := M) 2 cov (Upar + wedge) x
+    change Iterated.totalNabla0SFun (I := I) (M := M) 2 cov (Upar + wedge) x
         ![X, Y, Z] = _
-    rw [totalNabla0SFun_add, add_apply, hUparNabla,
+    rw [Iterated.totalNabla0SFun_add, add_apply, hUparNabla,
       Tensor0SSpace.zero_apply, zero_add]
-    change totalNabla0SFun (I := I) (M := M) 2 cov
+    change Iterated.totalNabla0SFun (I := I) (M := M) 2 cov
         (normalizedWedgeTensorField (I := I) beta Wpar) x ![X, Y, Z] = _
     rw [normalizedWedgeTensorField_totalNabla_of_first_eq
       (I := I) cov hcov beta Wpar x S hbetaValue hbetaNabla hWparNabla X Y Z]
@@ -1203,11 +1203,11 @@ private theorem exists_spatial_test_tensor_fields
 
 omit [T2Space M] in
 private theorem tensor0SField_eq_neg_swap
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (hA : ∀ y : M, ∀ X Y : TangentSpace I y,
       A y ![X, Y] = -A y ![Y, X]) :
     A = (-1 : Real) •
-      Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1) A := by
+      Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1) A := by
   apply DFunLike.ext _ _
   intro y
   apply tensor0SSpace_ext (I := I) 2 y
@@ -1217,7 +1217,7 @@ private theorem tensor0SField_eq_neg_swap
     fin_cases i <;> rfl
   rw [hv]
   rw [ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply,
-    Tensor0SField.domDomCongr_apply,
+    Coordinates.Field.Tensor0SField.domDomCongr_apply,
     Tensor0SSpace.domDomCongr_apply]
   have hslots :
       (fun i => ![v 0, v 1] ((Equiv.swap (0 : Fin 2) 1) i)) =
@@ -1233,51 +1233,51 @@ private theorem totalNabla0S_eq_neg_domDomCongr
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
     (e : Equiv.Perm (Fin s))
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
-    (hA : A = (-1 : Real) • Tensor0SField.domDomCongr ∞ e A) :
-    let hreg := totalNabla0S_regularity (I := I) s cov hcov A
-    let nablaA := totalNabla0S (I := I) s cov A hreg
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
+    (hA : A = (-1 : Real) • Coordinates.Field.Tensor0SField.domDomCongr ∞ e A) :
+    let hreg := Regularity.totalNabla0S_regularity (I := I) s cov hcov A
+    let nablaA := Iterated.totalNabla0S (I := I) s cov A hreg
     nablaA = (-1 : Real) •
-      Tensor0SField.domDomCongr ∞ (frontExtendEquiv e) nablaA := by
+      Coordinates.Field.Tensor0SField.domDomCongr ∞ (Naturality.frontExtendEquiv e) nablaA := by
   dsimp only
   apply DFunLike.ext _ _
   intro y
-  rw [totalNabla0S_apply]
+  rw [Iterated.totalNabla0S_apply]
   conv_lhs => rw [hA]
-  rw [totalNabla0SFun_smul, totalNabla0SFun_domDomCongr]
+  rw [Iterated.totalNabla0SFun_smul, Naturality.totalNabla0SFun_domDomCongr]
   rw [ContMDiffSection.coe_smul, Pi.smul_apply,
-    Tensor0SField.domDomCongr_apply, totalNabla0S_apply]
+    Coordinates.Field.Tensor0SField.domDomCongr_apply, Iterated.totalNabla0S_apply]
 
 private theorem canonicalSecondNabla0S_eq_neg_domDomCongr
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (hA : A = (-1 : Real) •
-      Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1) A) :
-    let derivs := CanonicalSpatialDerivs0S.ofSmoothConnection
+      Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1) A) :
+    let derivs := Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
       (I := I) cov hcov A
     derivs.nabla2A = (-1 : Real) •
-      Tensor0SField.domDomCongr ∞
-        (frontExtendEquiv (frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)))
+      Coordinates.Field.Tensor0SField.domDomCongr ∞
+        (Naturality.frontExtendEquiv (Naturality.frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)))
         derivs.nabla2A := by
   dsimp only
-  let hreg1 := totalNabla0S_regularity (I := I) 2 cov hcov A
-  let nablaA := totalNabla0S (I := I) 2 cov A hreg1
+  let hreg1 := Regularity.totalNabla0S_regularity (I := I) 2 cov hcov A
+  let nablaA := Iterated.totalNabla0S (I := I) 2 cov A hreg1
   have hnablaA : nablaA = (-1 : Real) •
-      Tensor0SField.domDomCongr ∞
-        (frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)) nablaA :=
+      Coordinates.Field.Tensor0SField.domDomCongr ∞
+        (Naturality.frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)) nablaA :=
     totalNabla0S_eq_neg_domDomCongr (I := I) cov hcov
       (Equiv.swap (0 : Fin 2) 1) A hA
-  let hreg2 := totalNabla0S_regularity (I := I) 3 cov hcov nablaA
-  let nabla2A := totalNabla0S (I := I) 3 cov nablaA hreg2
+  let hreg2 := Regularity.totalNabla0S_regularity (I := I) 3 cov hcov nablaA
+  let nabla2A := Iterated.totalNabla0S (I := I) 3 cov nablaA hreg2
   have hnabla2A : nabla2A = (-1 : Real) •
-      Tensor0SField.domDomCongr ∞
-        (frontExtendEquiv (frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)))
+      Coordinates.Field.Tensor0SField.domDomCongr ∞
+        (Naturality.frontExtendEquiv (Naturality.frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)))
         nabla2A :=
     totalNabla0S_eq_neg_domDomCongr (I := I) cov hcov
-      (frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)) nablaA hnablaA
-  simpa only [CanonicalSpatialDerivs0S.ofSmoothConnection, hreg1, nablaA,
+      (Naturality.frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)) nablaA hnablaA
+  simpa only [Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection, hreg1, nablaA,
     hreg2, nabla2A] using hnabla2A
 
 private def canonicalRoughLap0SField
@@ -1286,11 +1286,11 @@ private def canonicalRoughLap0SField
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s) :
-    Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s :=
-  DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s) :
+    Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s :=
+  DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField
     (I := I) (M := M) g
-    (CanonicalSpatialDerivs0S.ofSmoothConnection
+    (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
       (I := I) cov hcov A).nabla2A
 
 private theorem canonicalRoughLap0SField_eq_neg_swap
@@ -1298,43 +1298,43 @@ private theorem canonicalRoughLap0SField_eq_neg_swap
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (hA : A = (-1 : Real) •
-      Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1) A) :
+      Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1) A) :
     canonicalRoughLap0SField (I := I) g cov hcov A =
-      (-1 : Real) • Tensor0SField.domDomCongr ∞
+      (-1 : Real) • Coordinates.Field.Tensor0SField.domDomCongr ∞
         (Equiv.swap (0 : Fin 2) 1)
         (canonicalRoughLap0SField (I := I) g cov hcov A) := by
   have hsecond := canonicalSecondNabla0S_eq_neg_domDomCongr
     (I := I) cov hcov A hA
   dsimp only at hsecond
   have htrace :=
-    Tensor.RSTensor.metricTraceFirstTwoField_domDomCongr_frontExtendEquiv
+    Connection.MetricTrace.metricTraceFirstTwoField_domDomCongr_frontExtendEquiv
       (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1)
-      (CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A
+      (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A
   calc canonicalRoughLap0SField (I := I) g cov hcov A
-      = Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g
-          (CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A :=
+      = Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g
+          (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A :=
         rfl
-    _ = Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g
-          ((-1 : Real) • Tensor0SField.domDomCongr ∞
-            (frontExtendEquiv (frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)))
-            (CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A) := by
+    _ = Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g
+          ((-1 : Real) • Coordinates.Field.Tensor0SField.domDomCongr ∞
+            (Naturality.frontExtendEquiv (Naturality.frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)))
+            (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A) := by
         exact congrArg
-          (fun B => Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g B)
+          (fun B => Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g B)
           hsecond
-    _ = (-1 : Real) • Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g
-          (Tensor0SField.domDomCongr ∞
-            (frontExtendEquiv (frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)))
-            (CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A) := by
-        exact Tensor.RSTensor.metricTraceFirstTwoField_smul (I := I) (M := M) g
+    _ = (-1 : Real) • Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g
+          (Coordinates.Field.Tensor0SField.domDomCongr ∞
+            (Naturality.frontExtendEquiv (Naturality.frontExtendEquiv (Equiv.swap (0 : Fin 2) 1)))
+            (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A) := by
+        exact Connection.MetricTrace.metricTraceFirstTwoField_smul (I := I) (M := M) g
           (-1 : Real) _
-    _ = (-1 : Real) • Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
-          (Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g
-            (CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A) := by
+    _ = (-1 : Real) • Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
+          (Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g
+            (Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) cov hcov A).nabla2A) := by
         exact congrArg
           (fun B => (-1 : Real) • B) htrace
-    _ = (-1 : Real) • Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
+    _ = (-1 : Real) • Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
           (canonicalRoughLap0SField (I := I) g cov hcov A) :=
         rfl
 
@@ -1343,7 +1343,7 @@ private theorem canonicalRoughLap0SField_skew
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (hA : ∀ y : M, ∀ X Y : TangentSpace I y,
       A y ![X, Y] = -A y ![Y, X])
     (y : M) (X Y : TangentSpace I y) :
@@ -1353,7 +1353,7 @@ private theorem canonicalRoughLap0SField_skew
     (I := I) g cov hcov A (tensor0SField_eq_neg_swap (I := I) A hA)
   conv_lhs => rw [hfield]
   rw [ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply,
-    Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
+    Coordinates.Field.Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   have hslots :
       (fun i => ![X, Y] ((Equiv.swap (0 : Fin 2) 1) i)) = ![Y, X] := by
     funext i
@@ -1362,21 +1362,21 @@ private theorem canonicalRoughLap0SField_skew
   ring
 
 private def skewProjection0SField
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2) :
-    Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2) :
+    Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
   (1 / 2 : Real) •
-    (A - Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1) A)
+    (A - Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1) A)
 
 omit [T2Space M] in
 private theorem skewProjection0SField_apply
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (y : M) (X Y : TangentSpace I y) :
     skewProjection0SField (I := I) A y ![X, Y] =
       (A y ![X, Y] - A y ![Y, X]) / 2 := by
   rw [skewProjection0SField]
   simp only [ContMDiffSection.coe_smul, Pi.smul_apply,
     ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.smul_apply,
-    Tensor0SSpace.sub_apply, Tensor0SField.domDomCongr_apply,
+    Tensor0SSpace.sub_apply, Coordinates.Field.Tensor0SField.domDomCongr_apply,
     Tensor0SSpace.domDomCongr_apply, smul_eq_mul]
   have hslots : (fun i => ![X, Y] ((Equiv.swap 0 1) i)) = ![Y, X] := by
     funext i
@@ -1386,7 +1386,7 @@ private theorem skewProjection0SField_apply
 
 omit [T2Space M] in
 private theorem skewProjection0SField_skew
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+    (A : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
     (y : M) (X Y : TangentSpace I y) :
     skewProjection0SField (I := I) A y ![X, Y] =
       -skewProjection0SField (I := I) A y ![Y, X] := by
@@ -1396,7 +1396,7 @@ private theorem skewProjection0SField_skew
 omit [T2Space M] in
 private theorem affineTensor0SField_contMDiff
     {s : ℕ}
-    (A B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
+    (A B : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
     (t₀ : Real) :
     ContMDiff (I.prod 𝓘(Real, Real))
       (I.prod 𝓘(Real, Tensor0SModel s Real E)) ∞
@@ -1446,7 +1446,7 @@ private theorem affineTensor0SField_contMDiff
 omit [T2Space M] in
 private theorem affineTensor0SField_hasDerivAt
     {s : ℕ}
-    (A B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
+    (A B : Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ s)
     (x : M) (t₀ : Real) (v : Fin s → TangentSpace I x) :
     HasDerivAt (fun t : Real => (A x + (t - t₀) • B x) v) (B x v) t₀ := by
   change HasDerivAt (fun t : Real => A x v + (t - t₀) * B x v) (B x v) t₀
@@ -1458,14 +1458,14 @@ private theorem hamilton_intrinsic_test_jet_realization
       (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M)
     (hmc : IsMetricCompatible (I := I) cov g)
-    (x : M) (clock : HarnackClock)
+    (x : M) (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric : Tensor0SSpace (I := I) 2 x)
-    (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
+    (U₀ : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
     (W₀ : StrongDual Real (TangentSpace I x)) :
     ∃ (U : Real →
-        Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+        Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
       (W : Real →
-        Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
+        Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
       ContMDiff (I.prod 𝓘(Real, Real))
         (I.prod 𝓘(Real, Tensor0SModel 2 Real E)) ∞
         (fun p : M × Real =>
@@ -1479,9 +1479,9 @@ private theorem hamilton_intrinsic_test_jet_realization
       U clock.time x = U₀.toTensor0S ∧
       (∀ Z : TangentSpace I x,
         W clock.time x (fun _ : Fin 1 => Z) = W₀ Z) ∧
-      totalNabla0SFun (I := I) (M := M) 1 cov (W clock.time) x = 0 ∧
+      Iterated.totalNabla0SFun (I := I) (M := M) 1 cov (W clock.time) x = 0 ∧
       (∀ X Y Z : TangentSpace I x,
-        totalNabla0SFun (I := I) (M := M) 2 cov (U clock.time) x
+        Iterated.totalNabla0SFun (I := I) (M := M) 2 cov (U clock.time) x
             ![X, Y, Z] =
           (1 / 2 : Real) * (Ric ![X, Y] * W₀ Z - Ric ![X, Z] * W₀ Y) +
           (1 / (4 * clock.elapsed) : Real) *
@@ -1491,24 +1491,24 @@ private theorem hamilton_intrinsic_test_jet_realization
       (∀ v : Fin 2 → TangentSpace I x,
         HasDerivAt (fun r : Real => U r x v)
           ((Geometry.Operator.roughLap0STensor (I := I) g
-              ((CanonicalSpatialDerivs0S.ofSmoothConnection
+              ((Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
                 (I := I) cov hcov (U clock.time)).nabla2A x) -
-            covariantEndomorphismAction0S (I := I) (U clock.time x)
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (I := I) (U clock.time x)
               (DifferentialGeometry.Geometry.Curvature.ricciEndAt
                 (I := I) g Ric).toContinuousLinearMap) v)
           clock.time) ∧
       ∀ v : Fin 1 → TangentSpace I x,
         HasDerivAt (fun r : Real => W r x v)
           ((Geometry.Operator.roughLap0STensor (I := I) g
-                ((CanonicalSpatialDerivs0S.ofSmoothConnection
+                ((Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
                   (I := I) cov hcov (W clock.time)).nabla2A x) +
               (1 / clock.elapsed : Real) • W clock.time x -
-            covariantEndomorphismAction0S (I := I) (W clock.time x)
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (I := I) (W clock.time x)
               (DifferentialGeometry.Geometry.Curvature.ricciEndAt
                 (I := I) g Ric).toContinuousLinearMap) v)
           clock.time := by
   let S : Tensor0SSpace (I := I) 2 x :=
-    Ric + (1 / (2 * clock.elapsed) : Real) • metricTensorField (I := I) g x
+    Ric + (1 / (2 * clock.elapsed) : Real) • MetricCompatibility.Tensor.metricTensorField (I := I) g x
   obtain ⟨Usp, Wsp, hUvalue, hWvalue, hDW, hDU, hUskew⟩ :=
     exists_spatial_test_tensor_fields (I := I) cov hcov g hmc x U₀ W₀ S
   let roughU := canonicalRoughLap0SField (I := I) g cov hcov Usp
@@ -1516,8 +1516,8 @@ private theorem hamilton_intrinsic_test_jet_realization
   let RicEnd :=
     (DifferentialGeometry.Geometry.Curvature.ricciEndAt
       (I := I) g Ric).toContinuousLinearMap
-  let UactionAt := covariantEndomorphismAction0S (I := I) (Usp x) RicEnd
-  let WactionAt := covariantEndomorphismAction0S (I := I) (Wsp x) RicEnd
+  let UactionAt := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (I := I) (Usp x) RicEnd
+  let WactionAt := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (I := I) (Wsp x) RicEnd
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨UactionRaw, hUactionRaw⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := Tensor0SModel 2 Real E)
@@ -1535,7 +1535,7 @@ private theorem hamilton_intrinsic_test_jet_realization
     rw [hv]
     simp only [Uaction]
     rw [skewProjection0SField_apply, hUactionRaw]
-    have hskew := covariantEndomorphismAction0S_two_skew
+    have hskew := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S_two_skew
       (I := I) (Usp x) RicEnd (hUskew x) (v 0) (v 1)
     simpa only [UactionAt] using
       (show
@@ -1544,10 +1544,10 @@ private theorem hamilton_intrinsic_test_jet_realization
   let Udot := roughU - Uaction
   let Wdot := roughW + (1 / clock.elapsed : Real) • Wsp - Waction
   let U : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
     fun r => Usp + (r - clock.time) • Udot
   let W : Real →
-      Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1 :=
+      Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1 :=
     fun r => Wsp + (r - clock.time) • Wdot
   have hUtime : U clock.time = Usp := by
     simp only [U, sub_self, zero_smul, add_zero]
@@ -1569,9 +1569,9 @@ private theorem hamilton_intrinsic_test_jet_realization
   · intro X Y Z
     rw [hUtime, hDU]
     simp only [S, add_apply, Tensor0SSpace.smul_apply,
-      metricTensorField_apply, smul_eq_mul]
+      MetricCompatibility.Tensor.metricTensorField_apply, smul_eq_mul]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    field_simp [HarnackClock.elapsed_ne_zero clock]
+    field_simp [Analysis.Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
     ring
   · intro r y X Y
     simp only [U, ContMDiffSection.coe_add, Pi.add_apply,
@@ -1592,7 +1592,7 @@ private theorem hamilton_intrinsic_test_jet_realization
     rw [hUdotAt] at htime
     simpa only [U, hUdotAt, roughU, canonicalRoughLap0SField,
       UactionAt, RicEnd,
-      DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply,
+      DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField_apply,
       Geometry.Operator.roughLap0STensor, ContMDiffSection.coe_add,
       ContMDiffSection.coe_sub,
       Pi.add_apply, ContMDiffSection.coe_smul, Pi.smul_apply,
@@ -1609,7 +1609,7 @@ private theorem hamilton_intrinsic_test_jet_realization
     rw [hWdotAt] at htime
     simpa only [W, hWdotAt, roughW, canonicalRoughLap0SField,
       WactionAt, RicEnd,
-      DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply,
+      DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField_apply,
       Geometry.Operator.roughLap0STensor, ContMDiffSection.coe_add,
       ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
       ContMDiffSection.coe_smul, Pi.smul_apply,
@@ -1622,16 +1622,16 @@ theorem hamilton_test_jet_realization
       (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M)
     (hmc : IsMetricCompatible (I := I) cov g)
-    (x : M) (clock : HarnackClock)
+    (x : M) (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric : Tensor0SSpace (I := I) 2 x)
-    (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
+    (U₀ : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
     (W₀ : StrongDual Real (TangentSpace I x)) :
     ∃ (U : ∀ (_ : Real) (y : M),
-        HamiltonHarnackTwoForm (TangentSpace I y))
+        Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I y))
       (U_tensor : Real →
-        Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
+        Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 2)
       (W : Real →
-        Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
+        Coordinates.Field.Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ 1),
       (∀ r : Real, ∀ y : M, (U r y).toTensor0S = U_tensor r y) ∧
       ContMDiff (I.prod 𝓘(Real, Real))
         (I.prod 𝓘(Real, Tensor0SModel 2 Real E)) ∞
@@ -1646,9 +1646,9 @@ theorem hamilton_test_jet_realization
       U clock.time x = U₀ ∧
       (∀ Z : TangentSpace I x,
         W clock.time x (fun _ : Fin 1 => Z) = W₀ Z) ∧
-      totalNabla0SFun (I := I) (M := M) 1 cov (W clock.time) x = 0 ∧
+      Iterated.totalNabla0SFun (I := I) (M := M) 1 cov (W clock.time) x = 0 ∧
       (∀ X Y Z : TangentSpace I x,
-        totalNabla0SFun (I := I) (M := M) 2 cov (U_tensor clock.time) x
+        Iterated.totalNabla0SFun (I := I) (M := M) 2 cov (U_tensor clock.time) x
             ![X, Y, Z] =
           (1 / 2 : Real) * (Ric ![X, Y] * W₀ Z - Ric ![X, Z] * W₀ Y) +
           (1 / (4 * clock.elapsed) : Real) *
@@ -1656,19 +1656,19 @@ theorem hamilton_test_jet_realization
       (∀ v : Fin 2 → TangentSpace I x,
         HasDerivAt (fun r : Real => U_tensor r x v)
           ((Geometry.Operator.roughLap0STensor (I := I) g
-              ((CanonicalSpatialDerivs0S.ofSmoothConnection
+              ((Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
                 (I := I) cov hcov (U_tensor clock.time)).nabla2A x) -
-            covariantEndomorphismAction0S (I := I) (U_tensor clock.time x)
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (I := I) (U_tensor clock.time x)
               (DifferentialGeometry.Geometry.Curvature.ricciEndAt
                 (I := I) g Ric).toContinuousLinearMap) v)
           clock.time) ∧
       ∀ v : Fin 1 → TangentSpace I x,
         HasDerivAt (fun r : Real => W r x v)
           ((Geometry.Operator.roughLap0STensor (I := I) g
-                ((CanonicalSpatialDerivs0S.ofSmoothConnection
+                ((Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
                   (I := I) cov hcov (W clock.time)).nabla2A x) +
               (1 / clock.elapsed : Real) • W clock.time x -
-            covariantEndomorphismAction0S (I := I) (W clock.time x)
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (I := I) (W clock.time x)
               (DifferentialGeometry.Geometry.Curvature.ricciEndAt
                 (I := I) g Ric).toContinuousLinearMap) v)
           clock.time := by
@@ -1677,17 +1677,17 @@ theorem hamilton_test_jet_realization
     hamilton_intrinsic_test_jet_realization
       (I := I) cov hcov g hmc x clock Ric U₀ W₀
   let U : ∀ (_ : Real) (y : M),
-      HamiltonHarnackTwoForm (TangentSpace I y) :=
-    fun r y => HamiltonHarnackTwoForm.ofTensor0S
+      Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I y) :=
+    fun r y => Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.ofTensor0S
       (I := I) (U_tensor r y) (hUskew r y)
   refine ⟨U, U_tensor, W, ?_, hUjoint, hWjoint, ?_, hWvalue,
     hDW, hDU, hUtime, hWtime⟩
   · intro r y
-    exact HamiltonHarnackTwoForm.toTensor0S_ofTensor0S
+    exact Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.toTensor0S_ofTensor0S
       (I := I) (U_tensor r y) (hUskew r y)
-  · apply HamiltonHarnackTwoForm.toTensor0S_injective (I := I)
+  · apply Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.toTensor0S_injective (I := I)
     rw [show (U clock.time x).toTensor0S = U_tensor clock.time x by
-      exact HamiltonHarnackTwoForm.toTensor0S_ofTensor0S
+      exact Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.toTensor0S_ofTensor0S
         (I := I) (U_tensor clock.time x) (hUskew clock.time x)]
     exact hUvalue
 

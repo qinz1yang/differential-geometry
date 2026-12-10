@@ -60,7 +60,7 @@ theorem isTracedRegion_of_scalar_bound_and_no_capWindowPoint
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
@@ -114,10 +114,10 @@ theorem isTracedRegion_of_scalar_bound_and_no_capWindowPoint
     have := le_max_left (1 / 4 : ℝ) (1 - c / (8 * T * Q))
     linarith
   obtain ⟨Cbirth, hCb, hB5⟩ := hB5 ((θ₁ + 1) / 2) hΘ0 (by linarith) (2 * Ctime)
-  set Dcap : ℝ := 2 * StandardCap.transitionEnd + Real.sqrt (8 * Q) *
+  set Dcap : ℝ := 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * Q) *
     Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A + 1 with hDcap
-  have hDs : StandardCap.transitionEnd < Dcap := by
-    have := StandardCap.transitionEnd_pos
+  have hDs : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap := by
+    have := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     have : 0 ≤ Real.sqrt (8 * Q) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
     linarith
@@ -191,7 +191,6 @@ end
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -199,7 +198,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -208,8 +206,8 @@ universe u
 
 namespace ObservedHistory
 
-theorem hscal_of_stopped_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T ρ : ℝ}
-    (Kh : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hscal_of_stopped_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T ρ : ℝ}
+    (Kh : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (Kh.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace Kh (Kh.activeStage aSeed) (Kh.activeStage Tn)
       (Kh.activeStage_mono haT) p)
@@ -256,12 +254,12 @@ theorem hscal_of_stopped_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cbal
   intro x hx w huw hwσ B v hwv hvσ
   have huw' : (uu : ℝ) ≤ w := huw
   have hdepth : (σ : ℝ) - w ≤ T / R := by linarith
-  exact scalar_le_two_mul_stopped_ceiling Kh haT hsT has seedTrace y L hR hgood hQb hstep
+  exact EventData.ObservedHistory.scalar_le_two_mul_stopped_ceiling Kh haT hsT has seedTrace y L hR hgood hQb hstep
     hwσ le_rfl (huS.trans huw) (huL.trans huw') hdepth (hball x hx) B
     (fun v' hwv' hv'σ => hstopX x hx w huw hwσ B v' hwv' hv'σ) v hwv hvσ
 
-theorem hscal_of_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb : ℝ}
-    (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hscal_of_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb : ℝ}
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -314,7 +312,7 @@ theorem hscal_of_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cba
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (Qb * R n) := by
   intro D T hD hT hstep
-  filter_upwards [scalar_le_two_mul_sameSlab_ceiling Kh Tn aSeed σ haT hsT has p seedTrace
+  filter_upwards [EventData.ObservedHistory.scalar_le_two_mul_sameSlab_ceiling Kh Tn aSeed σ haT hsT has p seedTrace
     y R L hR hL hgood hwin hdistW hQb D T hD hT hstep, hslabW T hT] with n hn hsl
   intro hball uu huu x hx w huw hwσ B v hwv hvσ
   have huw' : (uu : ℝ) ≤ w := huw
@@ -366,12 +364,12 @@ theorem isTracedRegion_of_extendAt_lateHamiltonIvey_ceiling
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
     (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
@@ -459,12 +457,12 @@ theorem isTracedRegion_of_extendAt_lateHamiltonIvey_sameSlabCeiling
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
     (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
@@ -516,7 +514,7 @@ theorem isTracedRegion_of_extendAt_lateHamiltonIvey_sameSlabCeiling
   isTracedRegion_of_extendAt_lateHamiltonIvey_ceiling hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale
     hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
     ((le_max_right _ _).trans hQb)
-    (ObservedHistory.hscal_of_sameSlab_ceiling Hs Tn aSeed ts haT hsT has pT seedTrace ys R L
+    (EventData.ObservedHistory.hscal_of_sameSlab_ceiling Hs Tn aSeed ts haT hsT has pT seedTrace ys R L
       hR hL hgood hwin hdistW hQb hslabW)
 
 end RetainedCoreHistory
@@ -526,7 +524,6 @@ end
 end
 
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -534,7 +531,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -543,8 +539,8 @@ universe u
 
 namespace ObservedHistory
 
-theorem scalar_le_two_mul_of_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball : ℝ}
-    (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_le_two_mul_of_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball : ℝ}
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -596,11 +592,11 @@ theorem scalar_le_two_mul_of_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ�
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Cball Cg) 1 * R n) :=
-  hscal_of_sameSlab_ceiling Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood hwin
+  EventData.ObservedHistory.hscal_of_sameSlab_ceiling Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood hwin
     hdistW le_rfl hslabW
 
-theorem scalar_le_two_mul_of_same_slab_ceiling_of_scalar_curvature_ge_eight_mul {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ}
-    (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_le_two_mul_of_same_slab_ceiling_of_scalar_curvature_ge_eight_mul {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ}
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -652,11 +648,11 @@ theorem scalar_le_two_mul_of_same_slab_ceiling_of_scalar_curvature_ge_eight_mul 
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Cball 8) 1 * R n) :=
-  scalar_le_two_mul_of_sameSlab_ceiling (Cg := 8) Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood
+  EventData.ObservedHistory.scalar_le_two_mul_of_sameSlab_ceiling (Cg := 8) Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood
     hwin hdistW hslabW
 
-theorem hscal_no {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ}
-    (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hscal_no {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ}
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -708,7 +704,7 @@ theorem hscal_no {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ}
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Cball 4) 1 * R n) :=
-  scalar_le_two_mul_of_sameSlab_ceiling (Cg := 4) Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood
+  EventData.ObservedHistory.scalar_le_two_mul_of_sameSlab_ceiling (Cg := 4) Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood
     hwin hdistW hslabW
 
 end ObservedHistory
@@ -752,12 +748,12 @@ theorem hsurvive_no
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
     (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
@@ -844,12 +840,12 @@ theorem isTracedRegion_of_sameSlabCeiling_and_no_capWindowPoint
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
     (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
@@ -899,7 +895,7 @@ theorem isTracedRegion_of_sameSlabCeiling_and_no_capWindowPoint
       (Hs n).isTracedRegion (ts n) (ys n) (A / Real.sqrt (R n)) (T / R n) (K * R n) :=
   hsurvive_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
     hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hRlim (le_max_right _ _)
-    (ObservedHistory.scalar_le_two_mul_of_sameSlab_ceiling Hs Tn aSeed ts haT hsT has pT seedTrace ys R L hR hL hgood
+    (EventData.ObservedHistory.scalar_le_two_mul_of_sameSlab_ceiling Hs Tn aSeed ts haT hsT has pT seedTrace ys R L hR hL hgood
       hwin hdistW hslabW)
 
 end RetainedCoreHistory

@@ -12,8 +12,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open scoped _root_.Manifold ContDiff
 
 section InnerProductModel
@@ -24,10 +24,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem scalar_eq_zero_of_redVolume_eq_one_of_innerProductSpace
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -52,10 +52,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem scalar_eq_zero_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -75,7 +75,7 @@ theorem scalar_eq_zero_of_redVolume_eq_one
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Phi := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U : SolutionFamily (I := J) (M := M) := S.pullback Phi.symm
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := M) := S.pullback Phi.symm
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :=
     ⟨by simpa using (NeZero.ne (Module.finrank ℝ E))⟩
   have hU : IsSolutionOn U D := hS.pullback S Phi.symm
@@ -87,8 +87,8 @@ theorem scalar_eq_zero_of_redVolume_eq_one
     intro sigma hsigma hreg
     obtain ⟨K, hK⟩ := hRm sigma hsigma hreg
     refine ⟨K, fun t ht z => ?_⟩
-    change normSq0S (Diffeomorph.pullbackMetricCross (S.metric t) Phi.symm) z 4
-      (metricRm04At (Diffeomorph.pullbackMetricCross (S.metric t) Phi.symm) z) ≤ K
+    change normSq0S (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Phi.symm) z 4
+      (metricRm04At (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Phi.symm) z) ≤ K
     rw [riemannNormSq_cross]
     exact hK t ht z
   have hvolU : redVolume U T x tau = 1 := by
@@ -97,11 +97,11 @@ theorem scalar_eq_zero_of_redVolume_eq_one
   have h := scalar_eq_zero_of_redVolume_eq_one_of_innerProductSpace
     U hU T hcomplete x hRmU hs hstau hslab hvolU y
   change (S.pullback Phi.symm).scalar (T - s) y = 0 at h
-  rw [SolutionFamily.pullback_scalar] at h
+  rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.pullback_scalar] at h
   exact h
 
 theorem redVolume_lt_one_of_scalar_ne_zero
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,

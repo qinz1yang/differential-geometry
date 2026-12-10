@@ -10,7 +10,7 @@ open Set Bundle
 open scoped Topology
 set_option autoImplicit false
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {m : ℕ} {B F : Type*} [TopologicalSpace B]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -43,4 +43,4 @@ theorem isCompatibleOrientation_trivial (B : Type*) [TopologicalSpace B]
   rw [Bundle.Trivial.continuousLinearEquivAt_trivialization]
   exact congrArg (fun q => q p) (Orientation.map_refl (Fin m))
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

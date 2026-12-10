@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_cloud_spectral_projection_jets
@@ -159,4 +159,4 @@ theorem exists_uniform_cloud_spectral_projection_jets
       (inv_nonneg.mpr hr₀.le) hclose hz ⟨B m, hB m⟩ hD j hj
     simpa only [w, ℓ, A, div_eq_mul_inv, inv_pow, mul_assoc] using h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

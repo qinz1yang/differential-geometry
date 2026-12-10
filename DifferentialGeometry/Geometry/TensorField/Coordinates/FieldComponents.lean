@@ -58,10 +58,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates
 
-open Bundle Module
+
+open _root_.Bundle Module
 open scoped Manifold BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -222,5 +222,5 @@ theorem extRS_basis_field
 
 end Mixed
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Coordinates

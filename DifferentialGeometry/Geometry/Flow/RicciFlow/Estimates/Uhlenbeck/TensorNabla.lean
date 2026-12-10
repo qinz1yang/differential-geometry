@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.BundleEquivalence
 public import DifferentialGeometry.Geometry.Operator.MetricTracePullback
 
+open DifferentialGeometry.Geometry.Connection.TensorNabla
+
 public section
 
 set_option autoImplicit false
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,8 +31,8 @@ variable [IsManifold I ∞ M] [T2Space M]
 theorem exists_uhlenbeck_tensor_covariantDerivative_intertwining
     [I.Boundaryless]
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     {s t : Real} (hs : 0 < s) (hst : s < t) (htT : t < T) :
     ∃ (φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
       (hφ : ContMDiff I (I.prod 𝓘(Real, E →L[Real] E)) ∞
@@ -49,8 +51,8 @@ theorem exists_uhlenbeck_tensor_covariantDerivative_intertwining
              (fun y => tensor0SPullbackCLE k (φ y).toLinearEquiv (A y))
              x (φ x X) tail =
            tensor0SPullbackCLE (k + 1) (φ x).toLinearEquiv
-             (totalNabla0SFun k cov A x) (Fin.cons X tail)) ∧
-      ∀ (k : Nat) (x : M) (A : Tensor0SSpace (k + 2) I x),
+             (Iterated.totalNabla0SFun k cov A x) (Fin.cons X tail)) ∧
+      ∀ (k : Nat) (x : M) (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (k + 2) I x),
         metricTraceFirstTwo0STensor (S.metric s)
             (tensor0SPullbackCLE (k + 2) (φ x).toLinearEquiv A) =
           tensor0SPullbackCLE k (φ x).toLinearEquiv

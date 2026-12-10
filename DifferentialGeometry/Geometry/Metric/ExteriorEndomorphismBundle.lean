@@ -89,7 +89,7 @@ theorem contMDiff_endomorphismTensor (k : ℕ) :
   let := isContMDiffRiemannianBundle (IB := IB) (n := n) F V k
   intro R hR
   let b := Module.finBasis ℝ F
-  rw [DifferentialGeometry.Tensor.Multilinear.contMDiff_multilinearSection_iff_coord V n b]
+  rw [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiff_multilinearSection_iff_coord V n b]
   intro σ x
   let e := trivializationAt F V x
   let Y (i : Fin (k + k)) := e.localFrame b (σ i)
@@ -102,7 +102,7 @@ theorem contMDiff_endomorphismTensor (k : ℕ) :
   have h := ((hR x).clm_bundle_apply hleft).inner_bundle hright
   apply h.congr_of_eventuallyEq
   filter_upwards [e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V x)] with y hy
-  rw [DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr]
+  rw [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr]
   change exteriorPower.endomorphismTensor k (R y)
       (fun i => e.symmL ℝ y (b (σ i))) = _
   rw [exteriorPower.endomorphismTensor_apply]

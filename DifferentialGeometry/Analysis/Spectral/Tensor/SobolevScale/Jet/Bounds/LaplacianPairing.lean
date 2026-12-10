@@ -18,8 +18,7 @@ open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,14 +30,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_pair_h5_h3
     (g : SmoothRiemannianMetric I M)
-    (T Y : SmoothCcTensor g 0 2) :
+    (T Y : Integration.L2.SmoothSections.SmoothCcTensor g 0 2) :
     |tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2
             (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
         (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-      ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ *
-        ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ := by
+      ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ *
+        ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ := by
   classical
   let LT := oneMinusConnLapSmooth (I := I) g 0 2 T
   let L2T := oneMinusConnLapSmooth (I := I) g 0 2 LT
@@ -57,7 +56,7 @@ theorem oneMinusConnLapSmooth_pair_h5_h3
           (smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) LY) : ℝ) := by
     rw [tensorL2Inner_eq_tsum_l2Coeff_cross
       (I := I) (M := M) g 2 L3T LY,
-      TensorHs.inner_def]
+      Tensor.SobolevScale.TensorHs.inner_def]
     refine tsum_congr (fun i => ?_)
     rw [smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff,
       hL2iter, hLYiter, hL3iter,
@@ -70,12 +69,12 @@ theorem oneMinusConnLapSmooth_pair_h5_h3
       tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
         (I := I) (M := M) g
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) T i 3]
-    unfold tensorSobolevWeight
+    unfold Tensor.SobolevScale.tensorSobolevWeight
     rw [Real.rpow_natCast]
     ring
   have hTnorm :
       ‖smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) L2T‖ =
-        ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ := by
+        ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ := by
     rw [norm_ccHs_eq_smoothHs]
     have h5 := smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
       (I := I) (M := M) g 3 T
@@ -92,7 +91,7 @@ theorem oneMinusConnLapSmooth_pair_h5_h3
     exact (h5'.trans h3').symm
   have hYnorm :
       ‖smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) LY‖ =
-        ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ := by
+        ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ := by
     rw [norm_ccHs_eq_smoothHs]
     have h3 := smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
       (I := I) (M := M) g 1 Y

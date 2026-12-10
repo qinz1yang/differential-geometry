@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -39,7 +39,7 @@ theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnega
       metricRicciAt (I := I) (M := M) g x (vec2 u u) ≤
         metricScalarAt (I := I) (M := M) g x / 2 := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x)
@@ -49,10 +49,10 @@ theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnega
   have huInner : Inner.inner Real u u = 1 := by
     calc
       Inner.inner Real u u = D.inner u u :=
-        MetricFiberData.toCore_inner D u u
+        DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D u u
       _ = g.inner x u u :=
-        TangentMetricData.realizes_inner
-          (tangentMetricData (I := I) g x) u u
+        DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) u u
       _ = 1 := hu
   have huON : Orthonormal Real ((↑) : ({u} : Set (TangentSpace I x)) →
       TangentSpace I x) := by
@@ -71,11 +71,11 @@ theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnega
   have hON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
-    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x)]
     change D.inner (basis i) (basis j) = _
-    rw [← MetricFiberData.toCore_inner D]
+    rw [← DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D]
     exact orthonormal_iff_ite.mp orthBasis.orthonormal i j
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := s)) := by
     have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
@@ -182,7 +182,7 @@ theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnega
     intro i _
     exact hRicBasis i i
   have hInner : D.inner u u = g.inner x u u :=
-    TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) u u
+    DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) u u
   have hbounds := algebraic_curvature_operator_ricci_bounds
     D R hRform hnonneg basis hON u
   have hRicU : metricRicciAt (I := I) (M := M) g x (vec2 u u) =
@@ -308,7 +308,7 @@ theorem metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     0 ≤ metricScalarAt (I := I) (M := M) g x := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x)
@@ -320,11 +320,11 @@ theorem metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
   have hON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
-    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x)]
     change D.inner (orthBasis i) (orthBasis j) = if i = j then (1 : Real) else 0
-    rw [← MetricFiberData.toCore_inner D]
+    rw [← DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D]
     exact orthBasis.inner_eq_ite i j
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
     metricInverseInBasis_of_orthonormal (I := I) g basis hON
   calc

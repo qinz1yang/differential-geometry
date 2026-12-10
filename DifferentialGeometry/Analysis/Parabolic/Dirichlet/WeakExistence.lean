@@ -11,10 +11,9 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal RealInnerProductS
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -24,9 +23,9 @@ variable {M : Type*} [TopologicalSpace M]
 
 omit [T2Space M] in
 private theorem exists_weak_evolution_coefficient_bounds
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hreg : K ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮modelWithCornersEuclideanHalfSpace n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (modelWithCornersEuclideanHalfSpace n) : M → Type _)⟯)
@@ -70,9 +69,9 @@ private theorem exists_weak_evolution_coefficient_bounds
 
 theorem exists_continuous_dirichlet_weak_evolution_solution
     {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := modelWithCornersEuclideanHalfSpace n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := modelWithCornersEuclideanHalfSpace n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮modelWithCornersEuclideanHalfSpace n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (modelWithCornersEuclideanHalfSpace n) : M → Type _)⟯)
@@ -83,9 +82,9 @@ theorem exists_continuous_dirichlet_weak_evolution_solution
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t)
-    (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) q)) :
+    (f₀ : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) q)) :
     ∃ u : timeL2 (H1ComplDirichlet q) T,
-      ∃ U : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) q),
+      ∃ U : ℝ → Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) q),
         ContinuousOn U (Icc (0 : ℝ) T) ∧
         (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
         U 0 = f₀ ∧

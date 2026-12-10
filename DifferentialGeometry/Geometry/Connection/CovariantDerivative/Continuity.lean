@@ -14,11 +14,9 @@ namespace DifferentialGeometry.Geometry.Connection
 open _root_.Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -29,8 +27,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [SigmaCompactSpace M] in
 theorem continuousOn_covDerivAlong_of_contMDiff
-    {D : RealTimeInterval} {g : Real → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : Real → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {τ : Real → Real} {α : Real → M}
     {Y : ∀ t, TangentSpace I (α t)} {K Ω : Set Real}
     (hτ : ContinuousOn τ K)
@@ -102,32 +100,32 @@ theorem continuousOn_covDerivAlong_of_contMDiff
   have hτt : ContinuousWithinAt τ K t := hτ t ht
   have hΓ (i j k : Fin (Module.finrank Real E)) :
       ContinuousWithinAt
-        (fun s ↦ chartChristoffel (I := I) (g (τ s))
+        (fun s ↦ ChartBridge.Christoffel.chartChristoffel (I := I) (g (τ s))
           (α t) i j k (u s)) K t := by
     have hu_mem : u t ∈ interior (extChartAt I (α t)).target := by
-      exact DifferentialGeometry.Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless (I := I) (α t)
+      exact DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless (I := I) (α t)
         ((extChartAt I (α t)).map_source
           (mem_extChartAt_source (I := I) (α t)))
     have hopen : IsOpen
         (D.regular ×ˢ interior (extChartAt I (α t)).target) :=
       D.regular_isOpen.prod isOpen_interior
-    have hraw := MetricFamilySmoothOn.chartChristoffelOnE_continuousOn
+    have hraw := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_continuousOn
       (I := I) (g_fam := g) hg
       (J := D.regular) (fun _ hs ↦ hs) D.regular_isOpen.uniqueDiffOn
       (α t) i j k
     have hrawAt : ContinuousAt
-        (fun p : Real × E ↦ chartChristoffel (I := I)
+        (fun p : Real × E ↦ ChartBridge.Christoffel.chartChristoffel (I := I)
           (g p.1) (α t) i j k p.2) (τ t, u t) :=
       hraw.continuousAt (hopen.mem_nhds ⟨htreg, hu_mem⟩)
     have hbase : ContinuousWithinAt (fun s : Real ↦ (τ s, u s)) K t :=
       hτt.prodMk hu.continuousWithinAt
     have hcomp : ContinuousWithinAt
-        ((fun p : Real × E ↦ chartChristoffel (I := I)
+        ((fun p : Real × E ↦ ChartBridge.Christoffel.chartChristoffel (I := I)
           (g p.1) (α t) i j k p.2) ∘
             fun s : Real ↦ (τ s, u s)) K t :=
       hrawAt.comp_continuousWithinAt (f := fun s : Real => (τ s, u s)) hbase
     change ContinuousWithinAt
-      (fun s : Real => chartChristoffel (I := I) (g (τ s))
+      (fun s : Real => ChartBridge.Christoffel.chartChristoffel (I := I) (g (τ s))
         (α t) i j k (u s)) K t at hcomp
     exact hcomp
   have hchrist : ContinuousWithinAt
@@ -139,9 +137,9 @@ theorem continuousOn_covDerivAlong_of_contMDiff
       tendsto_finsetSum (s := Finset.univ) (fun j _ ↦ ?_))).smul
       continuousWithinAt_const
     exact (((hΓ i j k).mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.continuous.continuousAt.comp_continuousWithinAt
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.continuous.continuousAt.comp_continuousWithinAt
         hdu.continuousWithinAt)).mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.continuous.continuousAt.comp_continuousWithinAt
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.continuous.continuousAt.comp_continuousWithinAt
         hrep.continuousWithinAt))
   have hchart : ContinuousWithinAt
       (fun s ↦ chartCovDerivAlong (I := I) (g (τ s))
@@ -152,7 +150,7 @@ theorem continuousOn_covDerivAlong_of_contMDiff
         (fun s ↦ chartCovDerivAlong (I := I) (g (τ s))
           (α t) α rep s) := by
       funext s
-      rw [chartCovDerivAlong_def]
+      rw [ParallelTransport.chartCovDerivAlong_def]
       rfl
     have hadd := hdrep.continuousWithinAt.add hchrist
     rw [hfun] at hadd
@@ -177,12 +175,12 @@ theorem continuousOn_covDerivAlong_of_contMDiff
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
             (α r) (Y r) : TangentBundle I M)) s :=
       (hY s hsΩ).contMDiffAt (hΩ.mem_nhds hsΩ)
-    have hYdiff := differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) hYS
-    have hinv := covDeriv_chartAt (I := I)
+    have hYdiff := ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) hYS
+    have hinv := ParallelTransport.Derivative.covDeriv_chartAt (I := I)
       (g (τ s)) α Y s (α t)
       (halphaS.mdifferentiableAt (by norm_num)) hs hYdiff
     have hbase : α s ∈ e.baseSet := by
-      simpa only [e, DifferentialGeometry.Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source] using hs
+      simpa only [e, DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] using hs
     have hcoord :
         (e (TotalSpace.mk' E (α s)
           (covDerivAlong (I := I) (g (τ s)) α Y s))).2 =

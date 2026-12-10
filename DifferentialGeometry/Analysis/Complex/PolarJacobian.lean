@@ -15,20 +15,20 @@ noncomputable section
 
 open Complex
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Analysis.Complex
 
 def negHalfArg (S R J : ℝ) : ℝ := Real.pi - 2 * Real.arctan (J / (S - R))
 
 theorem negHalfArg_cos {S R J : ℝ} (hS : 0 < S) (hSR : 0 < S - R) (h : R ^ 2 + J ^ 2 = S ^ 2) :
     Real.cos (negHalfArg S R J) = R / S := by
-  rw [negHalfArg, Real.cos_pi_sub, cos_two_arctan]
+  rw [negHalfArg, Real.cos_pi_sub, DifferentialGeometry.Geometry.Euclidean.cos_two_arctan]
   have hI : J ^ 2 = (S - R) * (S + R) := by linarith
   field_simp
   linear_combination (S - R) * hI
 
 theorem negHalfArg_sin {S R J : ℝ} (hS : 0 < S) (hSR : 0 < S - R) (h : R ^ 2 + J ^ 2 = S ^ 2) :
     Real.sin (negHalfArg S R J) = J / S := by
-  rw [negHalfArg, Real.sin_pi_sub, sin_two_arctan]
+  rw [negHalfArg, Real.sin_pi_sub, DifferentialGeometry.Geometry.Euclidean.sin_two_arctan]
   have hI : J ^ 2 = (S - R) * (S + R) := by linarith
   field_simp
   linear_combination (-J) * hI
@@ -36,35 +36,35 @@ theorem negHalfArg_sin {S R J : ℝ} (hS : 0 < S) (hSR : 0 < S - R) (h : R ^ 2 +
 theorem negHalfArg_polar {S R J : ℝ} (hS : 0 < S) (hSR : 0 < S - R)
     (h : R ^ 2 + J ^ 2 = S ^ 2) :
     (⟨R, J⟩ : ℂ) = (S : ℂ) * exp ((negHalfArg S R J : ℂ) * I) :=
-  polar_of_cos_sin hS (negHalfArg_cos hS hSR h) (negHalfArg_sin hS hSR h)
+  DifferentialGeometry.Geometry.Euclidean.polar_of_cos_sin hS (negHalfArg_cos hS hSR h) (negHalfArg_sin hS hSR h)
 
-theorem halfArg_mem (S R J : ℝ) : halfArg S R J ∈ Set.Ioo (-Real.pi) Real.pi := by
+theorem halfArg_mem (S R J : ℝ) : DifferentialGeometry.Geometry.Euclidean.halfArg S R J ∈ Set.Ioo (-Real.pi) Real.pi := by
   have h1 := Real.neg_pi_div_two_lt_arctan (J / (S + R))
   have h2 := Real.arctan_lt_pi_div_two (J / (S + R))
-  constructor <;> unfold halfArg <;> linarith
+  constructor <;> unfold DifferentialGeometry.Geometry.Euclidean.halfArg <;> linarith
 
 theorem negHalfArg_mem {S R J : ℝ} : negHalfArg S R J ∈ Set.Ioo 0 (2 * Real.pi) := by
   have h1 := Real.neg_pi_div_two_lt_arctan (J / (S - R))
   have h2 := Real.arctan_lt_pi_div_two (J / (S - R))
   constructor <;> unfold negHalfArg <;> linarith
 
-theorem halfArg_neg (S R J : ℝ) : halfArg S R (-J) = -halfArg S R J := by
-  simp [halfArg, neg_div, Real.arctan_neg]
+theorem halfArg_neg (S R J : ℝ) : DifferentialGeometry.Geometry.Euclidean.halfArg S R (-J) = -DifferentialGeometry.Geometry.Euclidean.halfArg S R J := by
+  simp [DifferentialGeometry.Geometry.Euclidean.halfArg, neg_div, Real.arctan_neg]
 
 theorem negHalfArg_neg (S R J : ℝ) :
     negHalfArg S R (-J) = 2 * Real.pi - negHalfArg S R J := by
   simp only [negHalfArg, neg_div, Real.arctan_neg]
   ring
 
-theorem halfArg_zero (S R : ℝ) : halfArg S R 0 = 0 := by
-  simp [halfArg]
+theorem halfArg_zero (S R : ℝ) : DifferentialGeometry.Geometry.Euclidean.halfArg S R 0 = 0 := by
+  simp [DifferentialGeometry.Geometry.Euclidean.halfArg]
 
 theorem negHalfArg_zero (S R : ℝ) : negHalfArg S R 0 = Real.pi := by
   simp [negHalfArg]
 
-theorem halfArg_pos {S R J : ℝ} (hSR : 0 < S + R) (hI : 0 < J) : 0 < halfArg S R J := by
+theorem halfArg_pos {S R J : ℝ} (hSR : 0 < S + R) (hI : 0 < J) : 0 < DifferentialGeometry.Geometry.Euclidean.halfArg S R J := by
   have : 0 < Real.arctan (J / (S + R)) := Real.arctan_pos.2 (div_pos hI hSR)
-  unfold halfArg
+  unfold DifferentialGeometry.Geometry.Euclidean.halfArg
   linarith
 
 theorem negHalfArg_lt_pi {S R J : ℝ} (hSR : 0 < S - R) (hI : 0 < J) :
@@ -75,7 +75,7 @@ theorem negHalfArg_lt_pi {S R J : ℝ} (hSR : 0 < S - R) (hI : 0 < J) :
 
 theorem hasDerivAt_halfArg {R J : ℝ → ℝ} {S R' I' t : ℝ} (hR : HasDerivAt R R' t)
     (hI : HasDerivAt J I' t) (hSR : 0 < S + R t) :
-    HasDerivAt (fun s => halfArg S (R s) (J s))
+    HasDerivAt (fun s => DifferentialGeometry.Geometry.Euclidean.halfArg S (R s) (J s))
       (2 * ((S + R t) * I' - J t * R') / ((S + R t) ^ 2 + J t ^ 2)) t := by
   have hd : HasDerivAt (fun s => S + R s) R' t := hR.const_add S
   have h := ((hI.div hd hSR.ne').arctan).const_mul 2
@@ -120,16 +120,16 @@ theorem negHalfArg_deriv_on {S R J R' I' : ℝ} (hS : 0 < S) (hI : J = 0) (hR : 
   field_simp
   ring
 
-theorem halfArg_neg_re (S R J : ℝ) : halfArg S (-R) J = Real.pi - negHalfArg S R J := by
-  unfold halfArg negHalfArg
+theorem halfArg_neg_re (S R J : ℝ) : DifferentialGeometry.Geometry.Euclidean.halfArg S (-R) J = Real.pi - negHalfArg S R J := by
+  unfold DifferentialGeometry.Geometry.Euclidean.halfArg negHalfArg
   rw [← sub_eq_add_neg]
   ring
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Analysis.Complex
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Geometry.Euclidean
 
 theorem halfArg_mem_Ico {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S + R) :
     0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
@@ -140,8 +140,8 @@ theorem halfArg_mem_Ico {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S + R) :
   constructor <;> linarith
 
 theorem negHalfArg_mem_Ioc {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S - R) :
-    0 < negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
-  unfold negHalfArg
+    0 < Analysis.Complex.negHalfArg S R J ∧ Analysis.Complex.negHalfArg S R J ≤ Real.pi := by
+  unfold Analysis.Complex.negHalfArg
   have h1 : 0 ≤ J / (S - R) := div_nonneg hJ hSR.le
   have h2 := Real.arctan_lt_pi_div_two (J / (S - R))
   have h3 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 h1
@@ -155,26 +155,25 @@ theorem halfArg_mem_Icc {S R J : ℝ} (hSR : 0 ≤ S + R) (hJ : 0 ≤ J) :
   constructor <;> linarith
 
 theorem negHalfArg_mem_Icc {S R J : ℝ} (hSR : 0 ≤ S - R) (hJ : 0 ≤ J) :
-    0 ≤ negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
-  unfold negHalfArg
+    0 ≤ Analysis.Complex.negHalfArg S R J ∧ Analysis.Complex.negHalfArg S R J ≤ Real.pi := by
+  unfold Analysis.Complex.negHalfArg
   have h1 := Real.arctan_lt_pi_div_two (J / (S - R))
   have h2 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR)
   constructor <;> linarith
 
 theorem halfArg_mem_Ioo {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 < J) :
     0 < halfArg S R J ∧ halfArg S R J < Real.pi :=
-  ⟨halfArg_pos hSR hJ, (halfArg_mem S R J).2⟩
+  ⟨Analysis.Complex.halfArg_pos hSR hJ, (Analysis.Complex.halfArg_mem S R J).2⟩
 
 theorem negHalfArg_mem_Ioo {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 < J) :
-    0 < negHalfArg S R J ∧ negHalfArg S R J < Real.pi :=
-  ⟨(negHalfArg_mem (S := S) (R := R) (J := J)).1, negHalfArg_lt_pi hSR hJ⟩
+    0 < Analysis.Complex.negHalfArg S R J ∧ Analysis.Complex.negHalfArg S R J < Real.pi :=
+  ⟨(Analysis.Complex.negHalfArg_mem (S := S) (R := R) (J := J)).1, Analysis.Complex.negHalfArg_lt_pi hSR hJ⟩
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.Geometry.Euclidean
+namespace DifferentialGeometry.Analysis.Complex
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Euclidean
 
 theorem halfArg_le_negHalfArg {S R J R' J' : ℝ} (hS : 0 < S) (hSR : 0 < S + R)
     (hSR' : 0 < S - R') (h : R ^ 2 + J ^ 2 = S ^ 2) (h' : R' ^ 2 + J' ^ 2 = S ^ 2)
@@ -218,4 +217,4 @@ theorem halfArg_lt_negHalfArg_of_re {S R J R' J' : ℝ} (hS : 0 < S) (hR : 0 < R
   unfold halfArg negHalfArg
   linarith
 
-end DifferentialGeometry.Geometry.Euclidean
+end DifferentialGeometry.Analysis.Complex

@@ -9,21 +9,20 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 set_option autoImplicit false
 
 noncomputable section
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
-open Set Filter DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open Set Filter DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff
 
 variable {E H N M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace N] [ChartedSpace H N]
   [IsManifold I ∞ N] [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
-def MetricComparisonOn.singleton
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+def singleton
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J) :
     MetricComparisonOn h g F U {t} order eps := by
@@ -56,11 +55,11 @@ def MetricComparisonOn.singleton
     · have heps : 0 ≤ eps :=
         (Real.sqrt_nonneg _).trans (C.close 0 0 (by omega) _ ht y hy)
       simp only [jet, ite_eq_right hb]
-      rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
+      rw [Bounds.tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
         covDerivOfField_zero_tensor]
       simpa only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
-        MetricFiberData.inner, map_zero, Real.sqrt_zero] using heps
+        DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero, Real.sqrt_zero] using heps
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
 end

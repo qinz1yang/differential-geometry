@@ -4,15 +4,17 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottAppr
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankExclusions
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 @[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Collapse.MetricRank
 
 theorem hasSplitting_halfplane_scaled {r b : ℝ} (hr : 0 < r) (hb : 0 ≤ b) {δ : ℝ}
     (hδ : 0 < δ) (hδ1 : δ < 1) :
-    @HasEuclideanSplitting.{0, 0} {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}
+    @SplittingRank.HasEuclideanSplitting.{0, 0} {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}
       ((inferInstance : MetricSpace {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}).rescale r⁻¹
         (inv_pos.mpr hr))
       ⟨EuclideanSpace.single (1 : Fin 2) b, by simpa using hb⟩ 1 δ := by
@@ -70,9 +72,9 @@ theorem betaRegister_two : betaRegister 2 = 1 / 10 := by norm_num [betaRegister]
 theorem betaRegister_three : betaRegister 3 = 3 / 20 := by norm_num [betaRegister]
 
 theorem real_line_scaledSplittingRank_one :
-    scaledSplittingRank.{0, 0} (fun _ : ℝ => (2 : ℝ)) (fun _ => two_pos) betaRegister 0 =
+    SplittingRankStrata.scaledSplittingRank.{0, 0} (fun _ : ℝ => (2 : ℝ)) (fun _ => two_pos) betaRegister 0 =
       1 := by
-  have h1 : @HasEuclideanSplitting.{0, 0} ℝ
+  have h1 : @SplittingRank.HasEuclideanSplitting.{0, 0} ℝ
       ((inferInstance : MetricSpace ℝ).rescale 2⁻¹ (inv_pos.mpr two_pos)) 0 1
       (betaRegister 1) := by
     rw [betaRegister_one]
@@ -92,9 +94,9 @@ private theorem euclidean_plane_scaled_dist (x y : EuclideanSpace ℝ (Fin 2)) :
   simp
 
 theorem euclidean_plane_scaledSplittingRank_two :
-    scaledSplittingRank.{0, 0} (fun _ : EuclideanSpace ℝ (Fin 2) => (2 : ℝ)) (fun _ => two_pos)
+    SplittingRankStrata.scaledSplittingRank.{0, 0} (fun _ : EuclideanSpace ℝ (Fin 2) => (2 : ℝ)) (fun _ => two_pos)
       betaRegister 0 = 2 := by
-  have h2 : @HasEuclideanSplitting.{0, 0} (EuclideanSpace ℝ (Fin 2))
+  have h2 : @SplittingRank.HasEuclideanSplitting.{0, 0} (EuclideanSpace ℝ (Fin 2))
       ((inferInstance : MetricSpace (EuclideanSpace ℝ (Fin 2))).rescale 2⁻¹
         (inv_pos.mpr two_pos)) 0 2 (betaRegister 2) := by
     rw [betaRegister_two]
@@ -104,7 +106,7 @@ theorem euclidean_plane_scaledSplittingRank_two :
     (fun x y _ _ => euclidean_plane_scaled_dist x y)
 
 theorem euclidean_plane_scaledSplittingRank_le_two :
-    scaledSplittingRank.{0, 0} (fun _ : EuclideanSpace ℝ (Fin 2) => (2 : ℝ)) (fun _ => two_pos)
+    SplittingRankStrata.scaledSplittingRank.{0, 0} (fun _ : EuclideanSpace ℝ (Fin 2) => (2 : ℝ)) (fun _ => two_pos)
       betaRegister 0 ≤ 2 :=
   scaledSplittingRank_le_two_of_planar_ball (εm := 0) (by rw [betaRegister_three])
     (by norm_num) (fun x => (2 : ℝ)⁻¹ • x) (fun x y _ _ => euclidean_plane_scaled_dist x y)
@@ -117,9 +119,9 @@ private theorem halfplane_scaled_dist (x y : HP) :
   simp
 
 theorem halfplane_boundary_scaledSplittingRank_one :
-    scaledSplittingRank.{0, 0} (fun _ : HP => (2 : ℝ)) (fun _ => two_pos) betaRegister
+    SplittingRankStrata.scaledSplittingRank.{0, 0} (fun _ : HP => (2 : ℝ)) (fun _ => two_pos) betaRegister
       ⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ = 1 := by
-  have h1 : @HasEuclideanSplitting.{0, 0} HP
+  have h1 : @SplittingRank.HasEuclideanSplitting.{0, 0} HP
       ((inferInstance : MetricSpace HP).rescale 2⁻¹ (inv_pos.mpr two_pos))
       ⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ 1 (betaRegister 1) := by
     rw [betaRegister_one]
@@ -132,7 +134,7 @@ theorem halfplane_boundary_scaledSplittingRank_one :
   simpa using mul_nonneg (inv_nonneg.mpr (by norm_num : (0 : ℝ) ≤ 2)) x.2
 
 theorem halfplane_boundary_scaledSplittingRank_le_one :
-    scaledSplittingRank.{0, 0} (fun _ : HP => (2 : ℝ)) (fun _ => two_pos) betaRegister
+    SplittingRankStrata.scaledSplittingRank.{0, 0} (fun _ : HP => (2 : ℝ)) (fun _ => two_pos) betaRegister
       ⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ ≤ 1 := by
   refine scaledSplittingRank_le_one_of_halfplane_boundary (εm := 0) (h := 1 / 100)
     (by rw [betaRegister_two]; norm_num) (by rw [betaRegister_three]) (by norm_num)
@@ -140,4 +142,4 @@ theorem halfplane_boundary_scaledSplittingRank_le_one :
     (fun x _ => ?_) (by norm_num) (by norm_num) (by simp) (by simp; norm_num)
   simpa using mul_nonneg (inv_nonneg.mpr (by norm_num : (0 : ℝ) ≤ 2)) x.2
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Collapse.MetricRank

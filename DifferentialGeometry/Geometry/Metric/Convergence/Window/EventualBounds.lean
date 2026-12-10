@@ -6,7 +6,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Window
 
 open Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -28,7 +28,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
         ∀ q ≤ p, ∀ x ∈ K,
           metricDerivNorm q (gSeq i s) (gSeq i t) gRef x ≤ L * |s - t|)
     (hcov : ∀ t ∈ Icc a b, ∀ q : ℕ, ∀ K : Set M, IsCompact K →
-      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
+      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
     (hlower : ∀ t ∈ Icc a b, ∀ x : M, ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ v : TangentSpace I x,
         c * gRef.inner x v v ≤ (gSeq i t).inner x v v) :
@@ -76,11 +76,11 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
         (mul_le_mul_of_nonneg_right (le_max_right _ _) (abs_nonneg _))
   have hbounded : ∀ rho : ℕ → ℕ, StrictMono rho → ∀ t ∈ Icc a b,
       ∀ q : ℕ, ∀ K : Set M, IsCompact K → ∃ C : ℝ,
-        ∀ i, ∀ x ∈ K, metricCovDerivNorm q (gSeq (rho i) t) gRef x ≤ C := by
+        ∀ i, ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (gSeq (rho i) t) gRef x ≤ C := by
     intro rho _hrho t ht q K hK
     obtain ⟨C, hc⟩ := hcov t ht q K hK
     obtain ⟨N, hN⟩ := eventually_atTop.mp hc
-    obtain ⟨C', hC'⟩ := cov_bdd_of_eventual hK q (fun i => gSeq i t) gRef ⟨N, C, hN⟩
+    obtain ⟨C', hC'⟩ := Convergence.CovariantDerivative.cov_bdd_of_eventual hK q (fun i => gSeq i t) gRef ⟨N, C, hN⟩
     exact ⟨C', fun i x hx => hC' (rho i) x hx⟩
   let T := {t : ℝ // t ∈ Icc a b}
   let _ : Nonempty T := ⟨⟨a, le_rfl, hab⟩⟩
@@ -109,7 +109,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
         ∀ q ≤ p, ∀ x ∈ K,
           metricDerivNorm q (gSeq i s) (gSeq i t) gRef x ≤ L * |s - t|)
     (hcov : ∀ t ∈ Icc a b, ∀ q : ℕ, ∀ K : Set M, IsCompact K →
-      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
+      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
     (hlower : ∀ t ∈ Icc a b, ∀ K : Set M, IsCompact K →
       ∃ c : ℝ, 0 < c ∧ ∀ᶠ i in atTop, ∀ x ∈ K, ∀ v : TangentSpace I x,
         c * gRef.inner x v v ≤ (gSeq i t).inner x v v) :
@@ -135,7 +135,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
         ∀ q ≤ p, ∀ x ∈ K,
           metricDerivNorm q (gSeq i s) (gSeq i t) gRef x ≤ L * |s - t|)
     (hcov : ∀ t ∈ Icc a b, ∀ q : ℕ, ∀ K : Set M, IsCompact K →
-      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
+      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
     (hlower : ∀ t ∈ Icc a b, ∃ c : ℝ, 0 < c ∧
       ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
         c * gRef.inner x v v ≤ (gSeq i t).inner x v v) :
@@ -149,4 +149,4 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
   obtain ⟨c, hc, hbound⟩ := hlower t ht
   exact ⟨c, hc, Filter.Eventually.of_forall fun i v => hbound i x v⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Window

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -14,21 +13,19 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Covariant
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma christoffelCorrection_eq_chartChristoffelContraction
@@ -40,15 +37,15 @@ private lemma christoffelCorrection_eq_chartChristoffelContraction
   rw [christoffelCorrection_apply, chartChristoffelContraction_def]
   set F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → E :=
     fun i j k =>
-      (chartChristoffel (I := I) g α i j k (extChartAt I α x) *
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v) i *
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k with hF
+      (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v) i *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k with hF
   have hLHS :
       (∑ i, ∑ j, ∑ k,
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v) i *
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j *
-                chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v) i *
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
         = ∑ i, ∑ j, ∑ k, F i j k := by
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
       Finset.sum_congr rfl (fun k _ => ?_)))
@@ -56,18 +53,18 @@ private lemma christoffelCorrection_eq_chartChristoffelContraction
   have hRHS :
       (∑ k,
           (∑ i, ∑ j,
-              chartChristoffel (I := I) g α i j k (extChartAt I α x) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) *
                 chartCoord (E := E) i (trivToE (I := I) α x v) *
                 chartCoord (E := E) j Y) •
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
         = ∑ i, ∑ j, ∑ k, F i j k := by
     have hstep1 :
         (∑ k,
             (∑ i, ∑ j,
-                chartChristoffel (I := I) g α i j k (extChartAt I α x) *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) *
                   chartCoord (E := E) i (trivToE (I := I) α x v) *
                   chartCoord (E := E) j Y) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
           = ∑ k, ∑ i, ∑ j, F i j k := by
       refine Finset.sum_congr rfl (fun k _ => ?_)
       rw [Finset.sum_smul]
@@ -83,7 +80,7 @@ private lemma christoffelCorrection_eq_chartChristoffelContraction
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma chartRepAt_restrict_eq_comp
     (γ : ℝ → M) (X : ∀ y : M, TangentSpace I y) (r₀ : ℝ) :
-    chartRepAt (I := I) γ (fun r => X (γ r)) r₀ =
+    ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt (I := I) γ (fun r => X (γ r)) r₀ =
       chartESectionRepr (I := I) (γ r₀) X ∘ γ := by
   funext s
   rfl
@@ -107,8 +104,8 @@ private lemma deriv_chartE_repr_comp_curve_eq
   have hf_diff : DifferentiableAt ℝ f (extChartAt I α (γ r₀)) :=
     differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hgood hX
   have hu_hd : HasDerivAt u (deriv u r₀) r₀ :=
-    ((contDiffAt_chartCurve (I := I) hγ r₀).differentiableAt (by simp)).hasDerivAt
-  have hxu : u r₀ = extChartAt I α (γ r₀) := by rw [hu_def, chartCurve_def]
+    ((ParallelTransport.Derivative.contDiffAt_chartCurve (I := I) hγ r₀).differentiableAt (by simp)).hasDerivAt
+  have hxu : u r₀ = extChartAt I α (γ r₀) := by rw [hu_def, ParallelTransport.chartCurve_def]
   have hcomp_hd : HasDerivAt (f ∘ u) (fderiv ℝ f (extChartAt I α (γ r₀)) (deriv u r₀)) r₀ := by
     have hf_hd : HasFDerivAt f (fderiv ℝ f (extChartAt I α (γ r₀))) (u r₀) := by
       rw [hxu]; exact hf_diff.hasFDerivAt
@@ -121,7 +118,7 @@ private lemma deriv_chartE_repr_comp_curve_eq
   have heq : (f ∘ u) =ᶠ[𝓝 r₀] chartESectionRepr (I := I) α X ∘ γ := by
     filter_upwards [hsrc_nhds] with s hs
     have hs' : γ s ∈ (extChartAt I α).source := hs
-    simp only [Function.comp_apply, hf_def, hu_def, chartCurve_def]
+    simp only [Function.comp_apply, hf_def, hu_def, ParallelTransport.chartCurve_def]
     rw [PartialEquiv.left_inv (extChartAt I α) hs']
   rw [← heq.deriv_eq]
   exact hcomp_hd.deriv
@@ -133,12 +130,12 @@ theorem covDerivAlong_eq_leviCivita_of_eventuallyEq [T2Space M] [I.Boundaryless]
     {X : Π x : M, TangentSpace I x} {V : ∀ s, TangentSpace I (γ s)}
     (hX : MDiffAt (T% X) (γ t))
     (hV : V =ᶠ[𝓝 t] (fun s => X (γ s))) :
-    covDerivAlong (I := I) g γ V t =
+    ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) g γ V t =
       (leviCivitaConnection (I := I) g).toFun X (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) := by
   classical
   set α : M := γ t with hα
-  set U : ℝ → E := chartRepAt (I := I) γ V t with hU
+  set U : ℝ → E := ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt (I := I) γ V t with hU
   set XE : E → E := chartESectionRepr (I := I) α X ∘ (extChartAt I α).symm with hXE
   have hgood : γ t ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [hα]
@@ -166,7 +163,7 @@ theorem covDerivAlong_eq_leviCivita_of_eventuallyEq [T2Space M] [I.Boundaryless]
       deriv (chartCurve (I := I) α γ) t := by
     have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t :=
       hγ.mdifferentiableAt (by norm_num)
-    have hbridge := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    have hbridge := ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       (I := I) (M := M) hmd α hsrcγ
     have hderiv : deriv (chartCurve (I := I) α γ) t =
         (fderiv ℝ ((extChartAt I α) ∘ γ) t : ℝ →L[ℝ] E) (1 : ℝ) := by
@@ -194,13 +191,13 @@ theorem covDerivAlong_eq_leviCivita_of_eventuallyEq [T2Space M] [I.Boundaryless]
     have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 ((extChartAt I α) ∘ γ) t :=
       hφ.comp t hγ
     exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hU_eq : chartRepAt (I := I) γ V t =ᶠ[𝓝 t]
+  have hU_eq : ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt (I := I) γ V t =ᶠ[𝓝 t]
       (fun s => XE (chartCurve (I := I) α γ s)) := by
     have hγcont : ContinuousAt γ t := hγ.continuousAt
     have hsrc : γ ⁻¹' (chartAt H α).source ∈ 𝓝 t :=
       hγcont.preimage_mem_nhds ((chartAt H α).open_source.mem_nhds hsrcγ)
     filter_upwards [hV, hsrc] with s hs hs0
-    rw [chartRepAt_apply, hXE, hs]
+    rw [ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt_apply, hXE, hs]
     change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ (γ s) (X (γ s)) =
       chartESectionRepr (I := I) α X ((extChartAt I α).symm (extChartAt I α (γ s)))
     have hsrc_s : γ s ∈ (extChartAt I α).source := by
@@ -208,9 +205,9 @@ theorem covDerivAlong_eq_leviCivita_of_eventuallyEq [T2Space M] [I.Boundaryless]
       exact hs0
     rw [chartE_section_repr_apply, (extChartAt I α).left_inv hsrc_s]
   have hU_t : U t = chartESectionRepr (I := I) α X (γ t) := by
-    rw [hU, chartRepAt_apply, hV.eq_of_nhds]
+    rw [hU, ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt_apply, hV.eq_of_nhds]
     rfl
-  have hchain : deriv (chartRepAt (I := I) γ V t) t =
+  have hchain : deriv (ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt (I := I) γ V t) t =
       (fderiv ℝ XE (extChartAt I α (γ t)))
         (deriv (chartCurve (I := I) α γ) t) := by
     rw [hU_eq.deriv_eq]
@@ -237,8 +234,8 @@ theorem covDerivAlong_eq_leviCivita_of_eventuallyEq [T2Space M] [I.Boundaryless]
           (chartESectionRepr (I := I) α X (γ t))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) =
       chartCovDerivAlong (I := I) g α γ U t := by
-    rw [hvel, hcorr, ← hchain, chartCovDerivAlong_def]
-  rw [covDerivAlong_def, hLC, hLC', hchartEq]
+    rw [hvel, hcorr, ← hchain, ParallelTransport.chartCovDerivAlong_def]
+  rw [ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong_def, hLC, hLC', hchartEq]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covDerivAlong_restrict_eq_leviCivita
@@ -246,7 +243,7 @@ theorem covDerivAlong_restrict_eq_leviCivita
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (X : ∀ y : M, TangentSpace I y) (r₀ : ℝ)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (hX : MDiffAt (T% X) (γ r₀)) :
-    covDerivAlong (I := I) g γ (fun r => X (γ r)) r₀ =
+    ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) g γ (fun r => X (γ r)) r₀ =
       (leviCivitaConnection (I := I) g) X (γ r₀) ((mfderiv 𝓘(ℝ, ℝ) I γ r₀ : ℝ →L[ℝ] _) (1 : ℝ)) := by
   classical
   set α : M := γ r₀ with hα_def
@@ -255,7 +252,7 @@ theorem covDerivAlong_restrict_eq_leviCivita
     self_mem_chartLeviCivitaGoodSet (I := I) (α := α)
   have hsrc : α ∈ (chartAt H α).source := mem_chart_source H α
   have hvel : trivToE (I := I) α α v = deriv (chartCurve (I := I) α γ) r₀ := by
-    have hbridge := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv
+    have hbridge := ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv
       (I := I) (M := M) (γ := γ) hγ α (t := r₀) hsrc
     rw [trivToE]
     rw [show v = (mfderiv 𝓘(ℝ, ℝ) I γ r₀ : ℝ →L[ℝ] _) (1 : ℝ) from rfl]
@@ -268,7 +265,7 @@ theorem covDerivAlong_restrict_eq_leviCivita
   have hchart := leviCivitaConnection_chart_apply (I := I) g α hgood hXmd v
   rw [hchart]
   rw [chartLeviCivita_apply (I := I) g α X hgood v]
-  rw [covDerivAlong_def, chartCovDerivAlong_def]
+  rw [ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong_def, ParallelTransport.chartCovDerivAlong_def]
   rw [chartRepAt_restrict_eq_comp (I := I) γ X r₀]
   rw [show (trivializationAt E (TangentSpace I) α).symmL ℝ α = trivFromE (I := I) α α from rfl]
   congr 1
@@ -282,7 +279,7 @@ theorem covDerivAlong_restrict_eq_leviCivita
     rw [christoffelCorrection_eq_chartChristoffelContraction (I := I) g α α
       (chartESectionRepr (I := I) α X α) v]
     rw [hvel]
-    rw [Function.comp_apply, ← hα_def, chartCurve_def, ← hα_def]
+    rw [Function.comp_apply, ← hα_def, ParallelTransport.chartCurve_def, ← hα_def]
   have hderiv :
       deriv (chartESectionRepr (I := I) α X ∘ γ) r₀ =
         fderiv ℝ (chartESectionRepr (I := I) α X ∘ (extChartAt I α).symm)
@@ -291,10 +288,10 @@ theorem covDerivAlong_restrict_eq_leviCivita
     exact deriv_chartE_repr_comp_curve_eq (I := I) γ X r₀ hγ hX
   rw [hderiv, hchris]
 
-end CovariantDerivativeAlong
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Covariant
 
 end

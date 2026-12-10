@@ -10,7 +10,7 @@ public section
 open Set Function
 open scoped Topology NNReal ENNReal
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Topology.Covering
 
 theorem LipschitzWith.of_locallyLipschitzOnWith_of_isometry_through
     {X Y : Type*} [PseudoMetricSpace X] [PseudoEMetricSpace Y]
@@ -102,4 +102,4 @@ theorem exists_isometryEquiv_eq_lift
   exact ⟨e, fun _ => rfl⟩
 
 end IsCoveringMap
-end DifferentialGeometry
+end DifferentialGeometry.Topology.Covering

@@ -15,8 +15,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,8 +23,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 
 section Marker
@@ -143,7 +142,7 @@ theorem reference_bounds_wide
     have hqiR : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball hri hq
     have h400 : |400 * Δ * 1| = 400 * Δ := by
       rw [mul_one, abs_of_pos (by positivity)]
-    obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_offset_lift X Bi
+    obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_offset_lift X Bi
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ q (400 * Δ * 1) (by
         change |400 * Δ * 1| + 2 * ((ρ i)⁻¹ * dist q i) + 5 * b < b⁻¹
         rw [h400]

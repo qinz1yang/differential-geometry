@@ -17,25 +17,27 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace TubeSystem
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type u} [TopologicalSpace M] (T : TubeSystem M)
 
 section Alignment
 
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
 end Alignment
 
 section CutChain
 
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
 structure PuncturedCoreCutChain (c : ConnectedComponents ↥T.core) where
   n : ℕ
@@ -51,7 +53,7 @@ structure PuncturedCoreCutChain (c : ConnectedComponents ↥T.core) where
   pathConnected_right : ∀ k, PathConnectedSpace ↥(W k ∩ R k)
   terminal : W n = T.puncturedCoreComponent c
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem simplyConnectedSpace_puncturedCoreComponent_of_cutChain
     {c : ConnectedComponents ↥T.core} (d : PuncturedCoreCutChain T c)
     (hbase : SimplyConnectedSpace ↥(d.W 0)) :
@@ -65,9 +67,10 @@ end CutChain
 
 end TubeSystem
 
-namespace SmoothCutCapTransition
+namespace Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 def HasPuncturedCoreCutChain : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
@@ -86,6 +89,6 @@ theorem childCoreSimplyConnectedOfParent_of_hasPuncturedCoreCutChain
   E.childCoreSimplyConnectedOfParent_of_componentwisePuncturedCoreOfParent
     (E.componentwisePuncturedCoreOfParent_of_hasPuncturedCoreCutChain h)
 
-end SmoothCutCapTransition
+end Surgery.SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

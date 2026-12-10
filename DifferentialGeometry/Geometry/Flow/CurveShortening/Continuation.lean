@@ -9,9 +9,8 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -21,17 +20,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M] [nonemptyM : Nonempty M]
   [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] t2M compactM nonemptyM hBoundary
   [SigmaCompactSpace M] in
 theorem compact_family_regular_homotopy_at_start
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P]
     (initial : P → SmoothImmersion (I := I) (M := M))
     (hinit : @Continuous P _ inferInstance (smoothImmersionTopology e) initial)
     (h : immersionContinuityIntoRegularLoops (I := I) (M := M)) :
-    ∃ homotopy : C(P × Icc a a, Width.RegularLoop I M),
+    ∃ homotopy : C(P × Icc a a, DifferentialGeometry.Topology.LoopSpace.RegularLoop I M),
       ∀ (p : P) (t : Icc a a) z, homotopy (p, t) z = (initial p).map z := by
   obtain ⟨loops, hloops⟩ := smooth_immersion_regular_family e initial hinit h
   exact ⟨loops.comp ⟨Prod.fst, continuous_fst⟩, fun p _ z => hloops p z⟩
@@ -40,7 +39,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] nonemptyM in
 theorem rfs_csf_family_dependence (B : SmoothMetricWindow (I := I) (M := M) D a b)
     {d : ℝ} (had : a < d) (hdb : d ≤ b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc a d))
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     letI := smoothImmersionTopology e
     ∃ U : Set (SmoothImmersion (I := I) (M := M)),
       IsOpen U ∧ SmoothImmersion.slice c hc.smooth hc.immersed a ⟨le_rfl, had.le⟩ ∈ U ∧
@@ -56,7 +55,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] nonemptyM in
 theorem compact_family_solution_continuous
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     {d : ℝ} (had : a < d) (hdb : d ≤ b)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P]
     (initial : P → SmoothImmersion (I := I) (M := M))
     (hinit : @Continuous P _ inferInstance (smoothImmersionTopology e) initial)
@@ -135,13 +134,13 @@ omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem compact_family_regular_homotopy
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     {d : ℝ} (had : a < d)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P]
     (solutions : P → CurveMap M)
     (hsol : ∀ p, (solutions p).IsSolutionOn B.family.metric (Icc a d))
     (hcont : @Continuous P (CurveMap M) inferInstance (smoothCylinderTopology e (Icc a d)) solutions)
     (hreg : immersionContinuityIntoRegularLoops (I := I) (M := M)) :
-    ∃ homotopy : C(P × Icc a d, Width.RegularLoop I M),
+    ∃ homotopy : C(P × Icc a d, DifferentialGeometry.Topology.LoopSpace.RegularLoop I M),
       ∀ (p : P) (t : Icc a d) z, homotopy (p, t) z = solutions p z t :=
   letI : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
   by
@@ -153,8 +152,8 @@ theorem compact_family_regular_homotopy
     refine ⟨⟨fun q => regularLoopOfImmersion (SmoothImmersion.slice (solutions q.1) (hsol q.1).smooth
       (hsol q.1).immersed q.2.1 q.2.2), ?_⟩, ?_⟩
     · exact (@Continuous.comp (P × Icc a d) (SmoothImmersion (I := I) (M := M))
-        (Width.RegularLoop I M) inferInstance (smoothImmersionTopology e)
-        (Width.regularLoopTopologicalSpace (I := I) (Q := M))
+        (DifferentialGeometry.Topology.LoopSpace.RegularLoop I M) inferInstance (smoothImmersionTopology e)
+        (DifferentialGeometry.Topology.LoopSpace.regularLoopTopologicalSpace (I := I) (Q := M))
         (fun q : P × Icc a d => SmoothImmersion.slice (solutions q.1) (hsol q.1).smooth
           (hsol q.1).immersed q.2.1 q.2.2) (regularLoopOfImmersion (I := I) (M := M)) (hreg N e)
         hbridge)
@@ -170,7 +169,7 @@ theorem CurveMap.exists_solution_extension
       extended.IsSolutionOn B.family.metric (Icc a u) ∧
       ∀ z t, t ∈ Icc a T → extended z t = c z t := by
   let : Nonempty M := ⟨c 0 a⟩
-  obtain ⟨N, ⟨e⟩⟩ := Width.smoothLoopEmbedding_exists (I := I) (Q := M)
+  obtain ⟨N, ⟨e⟩⟩ := DifferentialGeometry.Topology.LoopSpace.smoothLoopEmbedding_exists (I := I) (Q := M)
   have hcont : @Continuous Unit (CurveMap M) inferInstance
       (smoothCylinderTopology e (Icc a T)) (fun _ => c) :=
     @continuous_const Unit (CurveMap M) inferInstance
@@ -182,4 +181,4 @@ theorem CurveMap.exists_solution_extension
       (fun _ : Unit => c) hcont (fun _ => hc) ()
   exact ⟨u, hTu, hub, solutions ⟨(), hV⟩, hsol ⟨(), hV⟩, hagree ⟨(), hV⟩⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

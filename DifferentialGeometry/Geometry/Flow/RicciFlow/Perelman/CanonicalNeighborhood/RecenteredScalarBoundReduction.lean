@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -13,15 +12,14 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
@@ -72,7 +70,7 @@ def RecenteredSourceBound (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
         ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
           (X.term i).S.scalar s z ≤ A →
-          Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ D →
+          DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric s) z y ≤ D →
             (X.term i).S.scalar s y ≤ C
 
 theorem recentered_source_bound_of_canonical_beyondRadius {kappa sigma c : ℝ} {Phi : ℝ → ℝ}
@@ -87,7 +85,7 @@ def TerminalSliceScalarTransfer (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∃ eta : ℝ, 0 ≤ eta ∧ eta ≤ 1 / 4 ∧
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
-        (J : RealTimeInterval) (B : BackwardExtension L J),
+        (J : Analysis.TimeInterval.RealTimeInterval) (B : BackwardExtension L J),
         ∀ s : ℝ, s ∈ J.carrier → ∀ K : Set L.space.M, IsCompact K →
           ∀ᶠ i in Filter.atTop, ∀ y ∈ K,
             |B.solution.scalar s y -
@@ -96,7 +94,7 @@ def TerminalSliceScalarTransfer (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :
 
 theorem eventually_mem_backwardWindow {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} (B : BackwardExtension L J) {s : ℝ} (hs : s ∈ J.carrier) :
+    {J : Analysis.TimeInterval.RealTimeInterval} (B : BackwardExtension L J) {s : ℝ} (hs : s ∈ J.carrier) :
     ∀ᶠ i in Filter.atTop,
       s ∈ Set.Icc (-(X.depth (L.subseq (B.subseq i)) / 2)) 0 := by
   have hcomp := B.convergence (∅ : Set L.space.M) isCompact_empty s s le_rfl
@@ -115,40 +113,40 @@ theorem eventually_mem_backwardWindow {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
 
 theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} (B : BackwardExtension L J) {s : ℝ} (hs : s ∈ J.carrier)
+    {J : Analysis.TimeInterval.RealTimeInterval} (B : BackwardExtension L J) {s : ℝ} (hs : s ∈ J.carrier)
     {eps₀ rho : ℝ} (he₀ : 0 < eps₀) (he₁ : eps₀ ≤ 1 / 2) (hrho : 0 ≤ rho)
     {z y : L.space.M}
-    (hd : Geometry.Metric.metricDistance (B.solution.metric s) z y ≤ rho) :
+    (hd : DifferentialGeometry.Geometry.Neck.metricDistance (B.solution.metric s) z y ≤ rho) :
     ∀ᶠ i in Filter.atTop,
-      Geometry.Metric.metricDistance ((X.term (L.subseq (B.subseq i))).S.metric s)
+      DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (L.subseq (B.subseq i))).S.metric s)
           (L.maps.partialDiffeomorph (B.subseq i) z)
           (L.maps.partialDiffeomorph (B.subseq i) y) ≤
         Real.sqrt (1 + eps₀) * rho := by
   have hR : 0 < 12 * (rho + 1) := by linarith only [hrho]
-  have hrs : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) :=
+  have hrs : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B.solution.metric s) :=
     ⟨MetricComplete.complete { L.space with metric := B.solution.metric s }
       (B.complete s hs)⟩
   have hK : IsCompact
-      (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) z (12 * (rho + 1))) :=
+      (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B.solution.metric s) z (12 * (rho + 1))) :=
     RiemannianMetricComplete.closedEBall_isCompact hrs z (12 * (rho + 1))
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp
-    (B.convergence (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) z
+    (B.convergence (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B.solution.metric s) z
         (12 * (rho + 1))) hK s s le_rfl
       (by simpa only [Set.Icc_self, Set.singleton_subset_iff] using hs) 4 eps₀ he₀)
   filter_upwards [Filter.eventually_ge_atTop N] with i hi
   obtain ⟨-, hsrc, hne⟩ := hN i hi
   obtain ⟨C⟩ := hne
-  have hequiv : ∀ y' ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) z
-      (12 * (rho + 1)), ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y',
+  have hequiv : ∀ y' ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B.solution.metric s) z
+      (12 * (rho + 1)), ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y',
       (1 - eps₀) * (B.solution.metric s).inner y' v v ≤
           ((X.term (L.subseq (B.subseq i))).S.metric s).inner
             (L.maps.partialDiffeomorph (B.subseq i) y')
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ∧
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ∧
         ((X.term (L.subseq (B.subseq i))).S.metric s).inner
             (L.maps.partialDiffeomorph (B.subseq i) y')
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ≤
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ≤
           (1 + eps₀) * (B.solution.metric s).inner y' v v := by
     intro y' hy' v
     have heq := C.pullback_eq s y' hy' (fun _ => v)
@@ -173,12 +171,12 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
       mul_le_mul_of_nonneg_right h2 hR.le
     linarith only [hL, hRu, hrho]
   have : PreconnectedSpace L.space.M := L.connected.toPreconnectedSpace
-  have hfin : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) z y ≠ ⊤ :=
-    riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) z y
-  have hymem : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) z rho :=
+  have hfin : riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B.solution.metric s) z y ≠ ⊤ :=
+    riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B.solution.metric s) z y
+  have hymem : y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B.solution.metric s) z rho :=
     (ENNReal.le_ofReal_iff_toReal_le hfin hrho).mpr hd
-  have hzmem : z ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) z rho :=
-    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
+  have hzmem : z ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (B.solution.metric s) z rho :=
+    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       (B.solution.metric s) z z) hrho).mpr (by rw [riemannianEDistOf_self]; simpa using hrho)
   have hmain := (Geometry.Comparison.crossModel_toReal_transfer (h := B.solution.metric s)
     (g := (X.term (L.subseq (B.subseq i))).S.metric s)
@@ -193,10 +191,10 @@ theorem uniform_moving_slice_propagation_of_recenteredSourceBound_and_scalarTran
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A D : ℝ, 0 ≤ D → ∃ C : ℝ,
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
-          (J : RealTimeInterval) (B : BackwardExtension L J),
+          (J : Analysis.TimeInterval.RealTimeInterval) (B : BackwardExtension L J),
           ∀ s ∈ J.carrier, ∀ z y : L.space.M,
             B.solution.scalar s z ≤ A →
-            Geometry.Metric.metricDistance (B.solution.metric s) z y ≤ D →
+            DifferentialGeometry.Geometry.Neck.metricDistance (B.solution.metric s) z y ≤ D →
               B.solution.scalar s y ≤ C := by
   obtain ⟨e₁, he₁, hsrc⟩ := hsrc
   obtain ⟨e₂, he₂, htr⟩ := htr
@@ -245,7 +243,7 @@ theorem uniform_moving_slice_propagation_of_recenteredSourceBound_and_scalarTran
         (L.maps.partialDiffeomorph (B.subseq N) z) ≤ B.solution.scalar s z + eta := by
       linarith [(abs_le.mp hzabs).1]
     linarith
-  have hsrcd : Geometry.Metric.metricDistance ((X.term (L.subseq (B.subseq N))).S.metric s)
+  have hsrcd : DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (L.subseq (B.subseq N))).S.metric s)
       (L.maps.partialDiffeomorph (B.subseq N) z)
       (L.maps.partialDiffeomorph (B.subseq N) y) ≤ D + 1 :=
     le_trans hdist hsq
@@ -266,10 +264,10 @@ theorem uniform_moving_slice_propagation_of_canonical_beyondRadius_and_scalarTra
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A D : ℝ, 0 ≤ D → ∃ C : ℝ,
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
-          (J : RealTimeInterval) (B : BackwardExtension L J),
+          (J : Analysis.TimeInterval.RealTimeInterval) (B : BackwardExtension L J),
           ∀ s ∈ J.carrier, ∀ z y : L.space.M,
             B.solution.scalar s z ≤ A →
-            Geometry.Metric.metricDistance (B.solution.metric s) z y ≤ D →
+            DifferentialGeometry.Geometry.Neck.metricDistance (B.solution.metric s) z y ≤ D →
               B.solution.scalar s y ≤ C :=
   uniform_moving_slice_propagation_of_recenteredSourceBound_and_scalarTransfer
     (recentered_source_bound_of_canonical_beyondRadius hsigma hPhi hc hlocal hfar) htr

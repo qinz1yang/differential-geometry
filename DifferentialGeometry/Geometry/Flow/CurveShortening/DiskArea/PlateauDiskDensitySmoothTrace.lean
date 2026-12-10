@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
 section General
 
@@ -23,58 +23,58 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] in
 theorem contMDiff_loopLift_of_plateauDiskDensity
-    (g : SmoothRiemannianMetric I Q) (γ : Surgery.Topology.ContinuousFreeLoop Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
     (v : DiskCompetitor g γ) (h : PlateauDiskDensity (I := I) (Q := Q) g γ) :
-    ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ) := by
+    ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ) := by
   obtain ⟨w, hw, _⟩ := h v
-  exact (SmoothDisk.contMDiff_trace (w 0)).congr fun t =>
-    (hw 0 (t : Surgery.Topology.Circle)).symm
+  exact (MinimalSurface.Plateau.SmoothDisk.contMDiff_trace (w 0)).congr fun t =>
+    (hw 0 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)).symm
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
 theorem DiskSmoothExtension.contMDiff_trace {u : C(Disk, Q)} {U : ℂ → Q}
     (h : DiskSmoothExtension I u U) :
     ContMDiff 𝓘(ℝ, ℝ) I ∞
-      (fun t : ℝ => u (diskBoundary (t : Surgery.Topology.Circle))) := by
+      (fun t : ℝ => u (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
   obtain ⟨heq, N, _hN, hDN, hU⟩ := h
-  have hcomp := hU.comp_contMDiff contMDiff_diskBoundary_coe
-    (fun t => hDN (diskBoundary (t : Surgery.Topology.Circle)).property)
+  have hcomp := hU.comp_contMDiff MinimalSurface.Plateau.contMDiff_diskBoundary_coe
+    (fun t => hDN (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)).property)
   exact hcomp.congr fun t =>
-    (heq (diskBoundary (t : Surgery.Topology.Circle))).symm
+    (heq (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))).symm
 
 omit [FiniteDimensional ℝ E] in
 theorem not_hasDiskSmoothExtensionDensity_of_not_contMDiff
-    (g : SmoothRiemannianMetric I Q) (γ : Surgery.Topology.ContinuousFreeLoop Q)
-    (v : DiskCompetitor g γ) (hγ : ¬ ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ)) :
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
+    (v : DiskCompetitor g γ) (hγ : ¬ ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ)) :
     ¬ HasDiskSmoothExtensionDensity (I := I) (Q := Q) g γ := by
   intro h
   obtain ⟨vj, Uj, hdata, _⟩ := h v
   exact hγ ((DiskSmoothExtension.contMDiff_trace (hdata 0).1).congr fun t =>
-    ((hdata 0).2 (t : Surgery.Topology.Circle)).symm)
+    ((hdata 0).2 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)).symm)
 
 omit [FiniteDimensional ℝ E] in
 theorem not_plateauDiskDensity_of_not_contMDiff
-    (g : SmoothRiemannianMetric I Q) (γ : Surgery.Topology.ContinuousFreeLoop Q)
-    (v : DiskCompetitor g γ) (hγ : ¬ ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ)) :
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
+    (v : DiskCompetitor g γ) (hγ : ¬ ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ)) :
     ¬ PlateauDiskDensity (I := I) (Q := Q) g γ :=
   fun h => hγ (contMDiff_loopLift_of_plateauDiskDensity g γ v h)
 
 omit [FiniteDimensional ℝ E] in
 def HasSmoothLoopDiskSmoothExtensionDensity (g : SmoothRiemannianMetric I Q) : Prop :=
-  ∀ γ : Surgery.Topology.ContinuousFreeLoop Q, ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ) →
+  ∀ γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q, ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ) →
     HasDiskSmoothExtensionDensity (I := I) (Q := Q) g γ
 
 omit [FiniteDimensional ℝ E] in
 theorem plateauDiskDensity_of_hasSmoothLoopDiskSmoothExtensionDensity
     (g : SmoothRiemannianMetric I Q)
     (h : HasSmoothLoopDiskSmoothExtensionDensity (I := I) (Q := Q) g)
-    {γ : Surgery.Topology.ContinuousFreeLoop Q}
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ)) :
+    {γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q}
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ)) :
     PlateauDiskDensity (I := I) (Q := Q) g γ :=
   plateauDiskDensity_of_hasDiskSmoothExtensionDensity (I := I) (Q := Q) g γ (h γ hγ)
 
 omit [FiniteDimensional ℝ E] in
 theorem hasDiskSmoothExtensionDensity_of_subsingleton [Subsingleton Q] [Nonempty Q]
-    (g : SmoothRiemannianMetric I Q) (γ : Surgery.Topology.ContinuousFreeLoop Q) :
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) :
     HasDiskSmoothExtensionDensity (I := I) (Q := Q) g γ := by
   intro v
   let q : Q := Classical.arbitrary Q
@@ -101,7 +101,6 @@ end General
 
 section EuclideanLine
 
-open Surgery.Topology
 
 private def chordLineCurve (t : ℝ) : ℂ := (2 * Real.pi : ℂ) * (t : ℂ)
 
@@ -120,8 +119,8 @@ private theorem not_differentiableAt_chordCurveNorm :
   rw [h]
   exact DifferentialGeometry.Analysis.not_differentiableAt_norm_exp_two_pi_I_mul_sub_one
 
-def chordLengthLoop : Surgery.Topology.ContinuousFreeLoop ℝ :=
-  ⟨fun θ : Surgery.Topology.Circle => ‖(AddCircle.toCircle θ : ℂ) - 1‖,
+def chordLengthLoop : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop ℝ :=
+  ⟨fun θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => ‖(AddCircle.toCircle θ : ℂ) - 1‖,
     continuous_norm.comp
       ((continuous_subtype_val.comp AddCircle.continuous_toCircle).sub continuous_const)⟩
 
@@ -146,21 +145,21 @@ def chordLengthDiskCompetitor :
   ⟨⟨chordLengthDiskMap, chordLengthDiskMap_lipschitz⟩, fun _ => rfl⟩
 
 private theorem loopLift_chordLengthLoop :
-    loopLift chordLengthLoop = fun t : ℝ => ‖chordCurve t - 1‖ := by
+    DifferentialGeometry.Topology.LoopSpace.loopLift chordLengthLoop = fun t : ℝ => ‖chordCurve t - 1‖ := by
   funext t
-  change ‖((AddCircle.toCircle (t : Surgery.Topology.Circle) : _root_.Circle) : ℂ) - 1‖ =
+  change ‖((AddCircle.toCircle (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : _root_.Circle) : ℂ) - 1‖ =
     ‖chordCurve t - 1‖
-  rw [chordCurve, chordLineCurve, AddCircle.toCircle_apply_mk t, Circle.coe_exp]
+  rw [chordCurve, chordLineCurve, AddCircle.toCircle_apply_mk t, _root_.Circle.coe_exp]
   norm_num
 
 theorem not_contMDiff_loopLift_chordLengthLoop :
-    ¬ ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (loopLift chordLengthLoop) := by
+    ¬ ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift chordLengthLoop) := by
   intro h
-  have h1 : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (loopLift chordLengthLoop) 0 :=
+  have h1 : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift chordLengthLoop) 0 :=
     h.contMDiffAt (x := 0)
-  have h2 : ContDiffAt ℝ ∞ (loopLift chordLengthLoop) 0 :=
+  have h2 : ContDiffAt ℝ ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift chordLengthLoop) 0 :=
     contMDiffAt_iff_contDiffAt.mp h1
-  exact (show ¬ DifferentiableAt ℝ (loopLift chordLengthLoop) 0 from by
+  exact (show ¬ DifferentiableAt ℝ (DifferentialGeometry.Topology.LoopSpace.loopLift chordLengthLoop) 0 from by
       rw [loopLift_chordLengthLoop]
       exact not_differentiableAt_chordCurveNorm)
     (h2.differentiableAt (by simp))
@@ -179,4 +178,4 @@ theorem not_plateauDiskDensity_chordLengthLoop :
 
 end EuclideanLine
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea

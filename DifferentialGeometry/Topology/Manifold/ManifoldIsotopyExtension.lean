@@ -238,22 +238,22 @@ end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 open DifferentialGeometry.Topology.Manifold
   (exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radius) in
 theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radius_satisfiable :
-    ∃ (φ : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace ThreeSpace ∞)
-      (J : ℝ → Diffeomorph ThreeModel ThreeModel ThreeSpace ThreeSpace ∞),
+    ∃ (φ : PartialDiffeomorph Background.ThreeModel Background.ThreeModel ThreeSpace ThreeSpace ∞)
+      (J : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel ThreeSpace ThreeSpace ∞),
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ φ.source ∧
       (∀ x ∈ Metric.closedBall (0 : ThreeSpace) 1, J 1 (φ x) = φ x) ∧
       ∃ K : Set ThreeSpace, IsCompact K ∧ K ⊆ Set.univ ∧
         ∀ t y, y ∉ K → J t y = y ∧ (J t).symm y = y := by
-  have hcoe : ((Diffeomorph.refl ThreeModel ThreeSpace ∞).toPartialDiffeomorph :
+  have hcoe : ((Diffeomorph.refl Background.ThreeModel ThreeSpace ∞).toPartialDiffeomorph :
       ThreeSpace → ThreeSpace) = id := rfl
-  have hdet : (fderiv ℝ ((Diffeomorph.refl ThreeModel ThreeSpace ∞).toPartialDiffeomorph :
+  have hdet : (fderiv ℝ ((Diffeomorph.refl Background.ThreeModel ThreeSpace ∞).toPartialDiffeomorph :
       ThreeSpace → ThreeSpace) 0).det = 1 := by
     rw [hcoe, fderiv_id]
     change LinearMap.det (1 : ThreeSpace →ₗ[ℝ] ThreeSpace) = 1
@@ -261,20 +261,20 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radiu
   obtain ⟨J, -, -, -, hJact, K, hKc, hKV, hKfix⟩ :=
     exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radius
       (ρ := 1)
-      (Diffeomorph.refl ThreeModel ThreeSpace ∞).toPartialDiffeomorph
-      (Diffeomorph.refl ThreeModel ThreeSpace ∞).toPartialDiffeomorph
+      (Diffeomorph.refl Background.ThreeModel ThreeSpace ∞).toPartialDiffeomorph
+      (Diffeomorph.refl Background.ThreeModel ThreeSpace ∞).toPartialDiffeomorph
       (by norm_num) (fun _ _ => mem_univ _) (fun _ _ => mem_univ _)
       isOpen_univ (fun _ _ => mem_univ _) (fun _ _ => mem_univ _)
       (fun _ _ => mem_univ _) (by rw [hdet]; norm_num)
-  exact ⟨(Diffeomorph.refl ThreeModel ThreeSpace ∞).toPartialDiffeomorph, J,
+  exact ⟨(Diffeomorph.refl Background.ThreeModel ThreeSpace ∞).toPartialDiffeomorph, J,
     (fun _ _ => mem_univ _), hJact, K, hKc, hKV, hKfix⟩
 
 def ballChartIsotopicAwayFromCompactOnClosedBall {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] (b b' : BallChart 3 (𝓡 3) U) (C : Set U) (ρ : ℝ) : Prop :=
-  ∃ (J : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞) (K : Set U),
-    IsCompact K ∧ Disjoint K C ∧ J 0 = Diffeomorph.refl ThreeModel U ∞ ∧
-    ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞ (fun q : ℝ × U => J q.1 q.2) ∧
-    ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+  ∃ (J : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞) (K : Set U),
+    IsCompact K ∧ Disjoint K C ∧ J 0 = Diffeomorph.refl Background.ThreeModel U ∞ ∧
+    ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞ (fun q : ℝ × U => J q.1 q.2) ∧
+    ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => (J q.1).symm q.2) ∧
     (∀ t, Set.EqOn (J t) (id : U → U) Kᶜ) ∧
     (∀ t, Set.EqOn (J t).symm (id : U → U) Kᶜ) ∧
@@ -283,10 +283,10 @@ def ballChartIsotopicAwayFromCompactOnClosedBall {U : Type u} [TopologicalSpace 
 theorem ballChartIsotopicAwayFromCompactOnClosedBall_of_modelIsotopy {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [T2Space U]
     (b b' : BallChart 3 (𝓡 3) U) (C : Set U) (ρ : ℝ)
-    (D : ℝ → Diffeomorph ThreeModel ThreeModel ThreeSpace ThreeSpace ∞)
+    (D : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel ThreeSpace ThreeSpace ∞)
     (hDc : ContDiff ℝ ∞ (fun q : ℝ × ThreeSpace => D q.1 q.2))
     (hDi : ContDiff ℝ ∞ (fun q : ℝ × ThreeSpace => (D q.1).symm q.2))
-    (hD0 : D 0 = Diffeomorph.refl ThreeModel ThreeSpace ∞)
+    (hD0 : D 0 = Diffeomorph.refl Background.ThreeModel ThreeSpace ∞)
     {K : Set ThreeSpace} (hK : IsCompact K) (hKt : K ⊆ b'.chart.source)
     (hKfix : ∀ t z, z ∉ K → D t z = z ∧ (D t).symm z = z)
     (havoid : Disjoint (b'.chart '' K) C)
@@ -300,7 +300,7 @@ theorem ballChartIsotopicAwayFromCompactOnClosedBall_of_modelIsotopy {U : Type u
       b'.chart.contMDiffOn_toFun D hDc hDi hK hKt hKfix
   have hset : (b'.chart.symm.toOpenPartialHomeomorph.symm : OpenPartialHomeomorph ThreeSpace U) '' K
       = b'.chart '' K := rfl
-  have hJ0 : J 0 = Diffeomorph.refl ThreeModel U ∞ := by
+  have hJ0 : J 0 = Diffeomorph.refl Background.ThreeModel U ∞ := by
     apply Diffeomorph.ext
     intro y
     rw [(hJe 0 y).1]
@@ -349,7 +349,7 @@ theorem ballChartIsotopicAwayFromCompactOnClosedBall_of_closedBallComparison_and
         ∈ b'.chart.source ∩ b'.chart ⁻¹' Cᶜ) :
     ballChartIsotopicAwayFromCompactOnClosedBall b b' C ρ := by
   classical
-  let ψ : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace ThreeSpace ∞ :=
+  let ψ : PartialDiffeomorph Background.ThreeModel Background.ThreeModel ThreeSpace ThreeSpace ∞ :=
     b.chart.trans b'.chart.symm
   have hψcoe : (ψ : ThreeSpace → ThreeSpace)
       = fun y : ThreeSpace => b'.chart.symm (b.chart y) := rfl
@@ -396,8 +396,8 @@ theorem ballChartIsotopicAwayFromCompactOnClosedBall_of_closedBallComparison_and
   have hAV : A ⊆ Metric.thickening δ A := Metric.self_subset_thickening hδpos A
   have hVA : Metric.closedBall (0 : ThreeSpace) ρ ⊆ Metric.thickening δ A :=
     fun z hz => hAV (Or.inl (Or.inl hz))
-  let φ₁ : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace ThreeSpace ∞ :=
-    (Diffeomorph.refl ThreeModel ThreeSpace ∞).toPartialDiffeomorph
+  let φ₁ : PartialDiffeomorph Background.ThreeModel Background.ThreeModel ThreeSpace ThreeSpace ∞ :=
+    (Diffeomorph.refl Background.ThreeModel ThreeSpace ∞).toPartialDiffeomorph
   have hφ₁coe : (φ₁ : ThreeSpace → ThreeSpace) = id := rfl
   have hφ₁src : Metric.closedBall (0 : ThreeSpace) ρ ⊆ φ₁.source := fun _ _ => mem_univ _
   have hVψ : ψ '' Metric.closedBall (0 : ThreeSpace) ρ ⊆ Metric.thickening δ A :=
@@ -431,8 +431,8 @@ theorem ballChartIsotopicAwayFromCompactOnClosedBall_of_closedBallComparison_and
     exact hMact x hx
 
 theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
-    {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    [T2Space U] (o : ManifoldOrientation ThreeModel U 3) (b b' : OrientedBallEmbedding U o)
+    {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold Background.ThreeModel ∞ U]
+    [T2Space U] (o : ManifoldOrientation Background.ThreeModel U 3) (b b' : Reconstruction.OrientedBallEmbedding U o)
     (C : Set U)
     (hC : IsCompact C)
     (hdisj : Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C)
@@ -528,24 +528,24 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
   obtain ⟨G, KG, hKGc, hKGdisj, hG0, hGc, hGi, hGfix, hGfixi, hGact⟩ :=
     ballChartIsotopicAwayFromCompactOnClosedBall_of_closedBallComparison_and_tube
       b.toBallChart b'.toBallChart C hρpos hsrcρ hsrcρ' hC hcmpρ hdisjρ hdisjρ' hdet htube
-  set E : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞ := fun t => A (t * s) with hEdef
-  set Fm : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞ :=
+  set E : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞ := fun t => A (t * s) with hEdef
+  set Fm : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞ :=
     fun t => (Df (t * s)).symm with hFdef
-  set J : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞ :=
+  set J : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞ :=
     fun t => (E t).trans ((G t).trans (Fm t)) with hJdef
   have hJapply : ∀ t y, J t y = Fm t (G t (E t y)) := fun t y => rfl
-  have hJ0 : J 0 = Diffeomorph.refl ThreeModel U ∞ := by
+  have hJ0 : J 0 = Diffeomorph.refl Background.ThreeModel U ∞ := by
     apply Diffeomorph.ext
     intro y
     rw [hJapply, hEdef, hFdef]
     simp only [zero_mul, hA0, hG0, Diffeomorph.coe_refl, id_eq, hDf0]
     rfl
-  have hJc : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+  have hJc : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => J q.1 q.2) := by
-    have hm : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+    have hm : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) (𝓘(ℝ, ℝ).prod Background.ThreeModel) ∞
         (fun q : ℝ × U => (q.1 * s, q.2)) :=
       (contMDiff_fst.mul contMDiff_const).prodMk contMDiff_snd
-    have hEc : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    have hEc : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => E q.1 q.2) := by
       have h := hAc.comp hm
       have he : (fun q : ℝ × U => E q.1 q.2) = fun q : ℝ × U => A (q.1 * s) q.2 := by
@@ -553,7 +553,7 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
         rw [hEdef]
       rw [he]
       exact h
-    have hFc : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    have hFc : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => Fm q.1 q.2) := by
       have h := hDfi.comp hm
       have he : (fun q : ℝ × U => Fm q.1 q.2) =
@@ -562,11 +562,11 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
         rw [hFdef]
       rw [he]
       exact h
-    have hm1 : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+    have hm1 : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) (𝓘(ℝ, ℝ).prod Background.ThreeModel) ∞
         (fun q : ℝ × U => (q.1, E q.1 q.2)) := contMDiff_fst.prodMk hEc
-    have hinner : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    have hinner : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => G q.1 (E q.1 q.2)) := hGc.comp hm1
-    have hm2 : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+    have hm2 : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) (𝓘(ℝ, ℝ).prod Background.ThreeModel) ∞
         (fun q : ℝ × U => (q.1, G q.1 (E q.1 q.2))) := contMDiff_fst.prodMk hinner
     have h := hFc.comp hm2
     have he : (fun q : ℝ × U => J q.1 q.2) =
@@ -584,12 +584,12 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
     have hs := Diffeomorph.symm_apply_apply (J t) ((E t).symm ((G t).symm ((Fm t).symm y)))
     rw [h] at hs
     exact hs
-  have hJi : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+  have hJi : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => (J q.1).symm q.2) := by
-    have hm : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+    have hm : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) (𝓘(ℝ, ℝ).prod Background.ThreeModel) ∞
         (fun q : ℝ × U => (q.1 * s, q.2)) :=
       (contMDiff_fst.mul contMDiff_const).prodMk contMDiff_snd
-    have hEi : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    have hEi : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => (E q.1).symm q.2) := by
       have h := hAi.comp hm
       have he : (fun q : ℝ × U => (E q.1).symm q.2) =
@@ -598,7 +598,7 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
         rw [hEdef]
       rw [he]
       exact h
-    have hFi : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    have hFi : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => (Fm q.1).symm q.2) := by
       have h := hDfc.comp hm
       have he : (fun q : ℝ × U => (Fm q.1).symm q.2) =
@@ -608,11 +608,11 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
         rfl
       rw [he]
       exact h
-    have hm1 : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+    have hm1 : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) (𝓘(ℝ, ℝ).prod Background.ThreeModel) ∞
         (fun q : ℝ × U => (q.1, (Fm q.1).symm q.2)) := contMDiff_fst.prodMk hFi
-    have hinner : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    have hinner : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => (G q.1).symm ((Fm q.1).symm q.2)) := hGi.comp hm1
-    have hm2 : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+    have hm2 : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) (𝓘(ℝ, ℝ).prod Background.ThreeModel) ∞
         (fun q : ℝ × U => (q.1, (G q.1).symm ((Fm q.1).symm q.2))) :=
       contMDiff_fst.prodMk hinner
     have h := hEi.comp hm2
@@ -679,9 +679,9 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
     hJact⟩
 
 theorem orientedBallChartIsotopicAwayFromCompact_centerComparison_hypotheses_satisfiable
-    {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (b : OrientedBallEmbedding U o) :
-    ∃ (b' : OrientedBallEmbedding U o) (C : Set U), IsCompact C ∧
+    {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold Background.ThreeModel ∞ U]
+    (o : ManifoldOrientation Background.ThreeModel U 3) (b : Reconstruction.OrientedBallEmbedding U o) :
+    ∃ (b' : Reconstruction.OrientedBallEmbedding U o) (C : Set U), IsCompact C ∧
       b.chart '' Metric.closedBall (0 : ThreeSpace) 1 ⊆ b'.chart.target ∧
       Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C ∧
       Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C ∧

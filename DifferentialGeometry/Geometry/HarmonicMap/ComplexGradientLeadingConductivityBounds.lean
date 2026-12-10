@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
@@ -46,11 +46,11 @@ theorem chartLeadingPlaneProjection_conductivity_jet_bounds
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
     {N : E} (hN : chartLeadingPlaneProjection g p x b N = 0)
     (hunit : chartGramBilin g p x N N = 1)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ w, L w = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ w, L w = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)) (c : ℂ) :
     let Y : (ℂ × ℝ) × (ℂ →L[ℝ] ℝ) → E := fun q =>
       extChartAt 𝓘(ℝ, E) p x + L (q.1.1 - c) + q.1.2 • N
@@ -102,16 +102,16 @@ theorem chartLeadingPlaneProjection_conductivity_jet_bounds
   have hbaseD : ((c, (0 : ℝ)), (0 : ℂ →L[ℝ] ℝ)) ∈ D := by simpa [D, Y] using hchart
   have hG (i j : Fin 2) : ContDiffOn ℝ ∞ (fun q => G q i j) D := by
     have hcoeff (k l : Fin (Module.finrank ℝ E)) :
-        ContDiffOn ℝ ∞ (fun q => chartGramMatrix g p
+        ContDiffOn ℝ ∞ (fun q => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p
           ((extChartAt 𝓘(ℝ, E) p).symm (Y q)) k l) D :=
-      (Operator.chartGramOnE_contDiffOn g p k l).comp hY.contDiffOn (fun _ h => h)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn g p k l).comp hY.contDiffOn (fun _ h => h)
     have hcoord (k : Fin (Module.finrank ℝ E)) (i : Fin 2) :
-        ContDiffOn ℝ ∞ (fun q => (chartModelBasis E).equivFun (V q i) k) D :=
+        ContDiffOn ℝ ∞ (fun q => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun (V q i) k) D :=
       (chartCoordCLM E k).contDiff.comp_contDiffOn (hV i).contDiffOn
     have hsum := ContDiffOn.sum (fun k (_ : k ∈ Finset.univ) =>
       ContDiffOn.sum (fun l (_ : l ∈ Finset.univ) =>
         ((hcoeff k l).mul (hcoord k i)).mul (hcoord l j)))
-    simpa only [G, chartGramBilin_apply] using hsum
+    simpa only [G, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply] using hsum
   obtain ⟨κ, hκ, hgram⟩ :=
     chartLeadingPlaneProjection_lift_normal_gram g hsrc hb hnull hN hunit
   have hbaseG (i j : Fin 2) : G ((c, 0), 0) i j =

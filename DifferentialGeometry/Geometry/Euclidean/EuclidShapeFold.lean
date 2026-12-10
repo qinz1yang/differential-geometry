@@ -27,7 +27,7 @@ open Complex
 open scoped ComplexConjugate ContDiff
 
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Euclidean
 
 def compactOuterGerm (p : ℕ) (z : ℂ) : ℂ :=
   -(((7 / 2 - ‖z‖ ^ p / 2 : ℝ) : ℂ) * (conj z / ‖z‖) ^ p)
@@ -199,12 +199,11 @@ theorem outerGerm_real (p : ℕ) {a : ℝ} (ha : 0 < a) :
   push_cast
   ring
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Euclidean
 
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : EuclidShape)
 

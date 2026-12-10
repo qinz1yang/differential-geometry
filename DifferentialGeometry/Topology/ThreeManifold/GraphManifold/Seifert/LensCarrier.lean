@@ -23,7 +23,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Lens
 
@@ -164,7 +164,7 @@ private def lensCarrierSeamIndex : Fin (lensCarrierTorusPresentation p q hpq).pa
 
 private theorem exists_diffeomorph_lens_of_normalized_linearTwoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
     (M U : GL (Fin 2) ℤ) (hm : T.pairing.matching j = linearTorusDiffeomorph M)
     (hU : U • meridianSlope = meridianSlope) (hMU : M * U = lensMatrixUnit p q hpq) :
@@ -184,7 +184,7 @@ end Lens
 
 private theorem exists_orientedDiffeomorph_lens_of_nonzero_linearTwoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
     (M : GL (Fin 2) ℤ) (hm : T.pairing.matching j = linearTorusDiffeomorph M)
     (h10 : M.val 1 0 ≠ 0) :
@@ -208,10 +208,10 @@ private theorem exists_orientedDiffeomorph_lens_of_nonzero_linearTwoSolidTori
 
 theorem exists_orientedDiffeomorph_sphere_of_linearTwoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
     (M : GL (Fin 2) ℤ) (hm : T.pairing.matching j = linearTorusDiffeomorph M)
-    (hp : PrimitiveSlope.delta (torusUnit (T.pairing.matching j) • meridianSlope)
+    (hp : DehnFilling.PrimitiveSlope.delta (torusUnit (T.pairing.matching j) • meridianSlope)
       meridianSlope = 1) :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph Q.toClosedOrientedManifold
       standardThreeSphereLift.{u}.toClosedOrientedManifold) := by
@@ -237,7 +237,7 @@ theorem exists_orientedDiffeomorph_sphere_of_linearTwoSolidTori
     exact ⟨e.trans r⟩
 private theorem exists_orientedDiffeomorph_lens_of_nonzero_twoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
     (h10 : (torusUnit (T.pairing.matching j)).val 1 0 ≠ 0) :
     ∃ (p : ℕ) (hp : NeZero p) (q : ℤ) (hpq : IsCoprime (p : ℤ) q),
@@ -256,7 +256,7 @@ private theorem exists_orientedDiffeomorph_lens_of_nonzero_twoSolidTori
 
 private theorem isStandardFactor_of_nonzero_twoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
     (h10 : (torusUnit (T.pairing.matching j)).val 1 0 ≠ 0) : isStandardFactor Q := by
   obtain ⟨p, hp, q, hpq, _hpM, h⟩ :=
@@ -268,7 +268,7 @@ private theorem isStandardFactor_of_nonzero_twoSolidTori
     exact Or.inl ⟨G, ⟨e.trans g⟩⟩
 private theorem TorusPresentation.exists_seam_of_allSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (P : ∀ i, SolidTorusPiece T i) :
+    (T : TorusPresentation (Geometrization.carrier Q)) (P : ∀ i, SolidTorusPiece T i) :
     Nonempty (Fin T.pairing.count) := by
   let i : Fin T.components.count := ⟨0, T.components.count_pos⟩
   obtain ⟨s, _hs⟩ := (P i).port 0
@@ -280,10 +280,10 @@ private theorem TorusPresentation.exists_seam_of_allSolidTori
 
 theorem isStandardFactor_of_twoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) : isStandardFactor Q := by
   obtain ⟨j⟩ := T.exists_seam_of_allSolidTori P
-  by_cases hp : PrimitiveSlope.delta (torusUnit (T.pairing.matching j) • meridianSlope)
+  by_cases hp : DehnFilling.PrimitiveSlope.delta (torusUnit (T.pairing.matching j) • meridianSlope)
       meridianSlope = 0
   · obtain ⟨e⟩ := exists_orientedDiffeomorph_product_of_twoSolidTori T hc P j hp
     exact Or.inr ⟨e.1.trans sphereTwoTimesCircleModelCopy.equiv.symm,
@@ -295,4 +295,4 @@ theorem isStandardFactor_of_twoSolidTori
       rw [delta_smul_meridian_meridian, hz, Int.natAbs_zero]
     exact isStandardFactor_of_nonzero_twoSolidTori T hc P j h10
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

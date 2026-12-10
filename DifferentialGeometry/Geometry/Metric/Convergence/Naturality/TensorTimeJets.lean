@@ -8,10 +8,10 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossT
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -39,7 +39,7 @@ private theorem tensor02PullbackEquiv_apply (Φ : M ≃ₘ⟮I, J⟯ N) (x : M)
 
 omit [T2Space N] in
 private theorem iteratedDerivWithin_pullbackTensor02FieldCross
-    (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Tensor0SField (I := J) (M := N) ∞ 2)
+    (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Coordinates.Field.Tensor0SField (I := J) (M := N) ∞ 2)
     (b : ℕ) (x : M) {s : Set ℝ} (hs : UniqueDiffOn ℝ s) {t : ℝ} (ht : t ∈ s) :
     iteratedDerivWithin b (fun u => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A u) x) s t =
       tensor02PullbackEquiv Φ x (iteratedDerivWithin b (fun u => A u (Φ x)) s t) := by
@@ -56,8 +56,8 @@ private theorem iteratedDerivWithin_pullbackTensor02FieldCross
 
 omit [T2Space N] in
 theorem pullbackTensor02FieldCross_eq_iteratedDerivWithin
-    (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Tensor0SField (I := J) (M := N) ∞ 2)
-    (A' : Tensor0SField (I := J) (M := N) ∞ 2) (b : ℕ)
+    (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Coordinates.Field.Tensor0SField (I := J) (M := N) ∞ 2)
+    (A' : Coordinates.Field.Tensor0SField (I := J) (M := N) ∞ 2) (b : ℕ)
     {s : Set ℝ} (hs : UniqueDiffOn ℝ s) {t : ℝ} (ht : t ∈ s)
     (hA : ∀ y, A' y = iteratedDerivWithin b (fun u => A u y) s t) (x : M) :
     Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ A' x =
@@ -66,4 +66,4 @@ theorem pullbackTensor02FieldCross_eq_iteratedDerivWithin
   ext v
   rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, tensor02PullbackEquiv_apply, hA]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Naturality

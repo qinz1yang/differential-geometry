@@ -174,7 +174,7 @@ theorem joinedLoop_affine_arc_energy_and_norm_bound
   have hb₁ : b 1 = a 0 := by simpa [b] using ha₀.symm
   have haosc (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : ‖a t - a 0‖ ≤ Real.sqrt E := by
     apply Real.le_sqrt_of_sq_le
-    have h := Sobolev.norm_sub_sq_le_mul_dist_of_integral_deriv_sq_le ha (le_refl E)
+    have h := Calculus.Compactness.Interval.norm_sub_sq_le_mul_dist_of_integral_deriv_sq_le ha (le_refl E)
       ht (show (0 : ℝ) ∈ Icc 0 1 by norm_num)
     have ht1 : |t - 0| ≤ 1 := by rw [sub_zero, abs_of_nonneg ht.1]; exact ht.2
     exact h.trans ((mul_le_mul_of_nonneg_left ht1 hE).trans_eq (mul_one E))

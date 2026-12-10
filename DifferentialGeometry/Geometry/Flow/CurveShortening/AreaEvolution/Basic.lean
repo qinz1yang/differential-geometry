@@ -67,11 +67,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -80,35 +79,35 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace CurveMap
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem unitTangent_inner_self (c : CurveMap M)
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.unitTangent_inner_self (c : CurveMap M)
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
     (hi : c.ImmersedOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
     (g t).inner (c.lift x t) (c.unitTangent g x t) (c.unitTangent g x t) = 1 := by
   have hs := c.speed_pos g hi x t ht
   have hsquare : c.speed g x t ^ 2 = (g t).inner (c.lift x t) (c.X x t) (c.X x t) :=
     Real.sq_sqrt ((g t).pos (c.lift x t) (c.X x t) (hi x t ht)).le
-  simp only [unitTangent, map_smul, smul_apply, smul_eq_mul]
+  simp only [CurveMap.unitTangent, map_smul, smul_apply, smul_eq_mul]
   rw [← hsquare]
   field_simp [ne_of_gt hs]
 
 omit [CompleteSpace E] in
-theorem areaError_nonneg (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.areaError_nonneg (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) (t : ℝ) : 0 ≤ c.areaError g J t := by
   apply intervalIntegral.integral_nonneg_of_forall (by norm_num : (0 : ℝ) ≤ 1)
   intro x
   exact mul_nonneg (Real.sqrt_nonneg _) (c.speed_nonneg g x t)
 
 omit [CompleteSpace E] in
-theorem normalVelocityError_eq_zero (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.normalVelocityError_eq_zero (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (hc : c.IsSolutionOn g J) (x t : ℝ) (ht : t ∈ J) :
     c.normalVelocityError g J x t = 0 := by
-  simp [normalVelocityError, hc.equation x t ht]
+  simp [CurveMap.normalVelocityError, hc.equation x t ht]
 
 omit [CompleteSpace E] in
-theorem areaError_eq_zero (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.areaError_eq_zero (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (hc : c.IsSolutionOn g J) (t : ℝ) (ht : t ∈ J) :
     c.areaError g J t = 0 := by
-  simp [areaError, integral, normSq, c.normalVelocityError_eq_zero g hc _ t ht]
+  simp [CurveMap.areaError, CurveMap.integral, CurveMap.normSq, c.normalVelocityError_eq_zero g hc _ t ht]
 
 end CurveMap
 
@@ -118,27 +117,27 @@ variable [hBoundary : I.Boundaryless] [hT2 : T2Space M]
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
 theorem loopFamilyLeastArea_eq (g : ℝ → SmoothRiemannianMetric I M)
     (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) :
-    loopFamilyLeastArea g γ t = Geometry.Measure.Area.FreeLoop.leastArea (g t) (γ t) := rfl
+    Basic.loopFamilyLeastArea g γ t = DifferentialGeometry.Geometry.Measure.Area.leastArea (g t) (γ t) := rfl
 
 omit [CompleteSpace E] hNonempty in
 theorem loopFamilyLeastArea_nonneg (g : ℝ → SmoothRiemannianMetric I M)
     (γ : ℝ → ContinuousFreeLoop M) {J : Set ℝ}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J)
     (hctr : ∀ t ∈ J, IsContractibleLoop (γ t)) (t : ℝ) (ht : t ∈ J) :
-    0 ≤ loopFamilyLeastArea g γ t :=
-  Geometry.Measure.Area.FreeLoop.leastArea_nonneg (g t) (γ t) (hctr t ht)
-    ((regularLoopSlice γ hγ t ht).isLipschitz (g t))
+    0 ≤ Basic.loopFamilyLeastArea g γ t :=
+  DifferentialGeometry.Geometry.Measure.Area.leastArea_nonneg (g t) (γ t) (hctr t ht)
+    ((Basic.regularLoopSlice γ hγ t ht).isLipschitz (g t))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
 theorem loopFamilyLeastArea_eq_regularLeastAreaSlice
     (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → ContinuousFreeLoop M)
     {J : Set ℝ} (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J)
     (hctr : ∀ t ∈ J, IsContractibleLoop (γ t)) (t : ℝ) (ht : t ∈ J) :
-    loopFamilyLeastArea g γ t =
-      Geometry.Measure.Area.FreeLoop.regularLeastArea (g t) ⟨regularLoopSlice γ hγ t ht, hctr t ht⟩ := rfl
+    Basic.loopFamilyLeastArea g γ t =
+      DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (g t) ⟨Basic.regularLoopSlice γ hγ t ht, hctr t ht⟩ := rfl
 
 variable [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
 
@@ -159,9 +158,9 @@ theorem rfs_csf_boundary_isotopy (γ : ℝ → ContinuousFreeLoop M)
     γ hγ hi hemb t₀ ht₀
 
 omit [CompleteSpace E] hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
-theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval}
+theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJreg : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJreg : J ⊆ D.regular)
     (hJuniq : UniqueDiffOn ℝ J) (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
     (hi : c.ImmersedOn (I := I) J)
     (hκ : CurveMap.Field.SmoothOn (I := I) (c.curvatureVector g) J)
@@ -205,7 +204,7 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
       Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2) * c.speed g p.1 p.2)
       (Icc (0 : ℝ) 1 ×ˢ Icc a b) :=
     hint.mono (Set.prod_mono (subset_univ _) hJab)
-  refine (DifferentialGeometry.Integral.Measure.continuousOn_intervalIntegral_of_continuousOn_compact
+  refine (DifferentialGeometry.Analysis.Integration.Measure.Parametric.continuousOn_intervalIntegral_of_continuousOn_compact
     (P := ℝ) (W := ℝ) (K := Icc a b) (a := 0) (b := 1)
     (f := fun t x =>
       Real.sqrt (c.normSq g (c.normalVelocityError g J) x t) * c.speed g x t)
@@ -223,4 +222,4 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
   simp only [CurveMap.areaError, CurveMap.integral]
 
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution

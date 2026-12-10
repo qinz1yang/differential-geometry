@@ -18,10 +18,9 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -39,14 +38,14 @@ theorem curvDerivNorm_eq_of_local_pullback
     curvDerivNorm q g (x : M) = curvDerivNorm q h (Phi (x : M)) := by
   let V : TopologicalSpace.Opens N :=
     ⟨(Phi : M → N) '' (U : Set M), image_opens_isOpen Phi hU⟩
-  let e : U ≃ₘ⟮I, I⟯ V := PartialDiffeomorph.toOpensDiffeo Phi hU
-  have heq : g.restrictOpen U = Diffeomorph.pullbackMetricCross (h.restrictOpen V) e := by
+  let e : U ≃ₘ⟮I, I⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Phi hU
+  have heq : g.restrictOpen U = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen V) e := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    have hv := PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y v
-    have hw := PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y w
+    have hv := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y v
+    have hw := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y w
     exact (hmet y y.property v w).trans
       (congrArg₂ (fun v' w' => h.inner (Phi (y : M)) v' w') hv hw).symm
   rw [← curvDerivNorm_restrictOpen g U q x, heq,
@@ -54,14 +53,13 @@ theorem curvDerivNorm_eq_of_local_pullback
     curvDerivNorm_restrictOpen]
   rfl
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 open Set TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E F H G M N : Type*}
@@ -80,13 +78,13 @@ theorem curvDerivNorm_localPullMetric
   obtain ⟨Φ, hxΦ, hEq⟩ := hf x
   let U : Opens M := ⟨Φ.source, Φ.open_source⟩
   let V : Opens N := ⟨(Φ : M → N) '' (U : Set M), image_opens_isOpen Φ (Subset.rfl)⟩
-  let e : U ≃ₘ⟮I, J⟯ V := PartialDiffeomorph.toOpensDiffeo Φ Subset.rfl
+  let e : U ≃ₘ⟮I, J⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ Subset.rfl
   let xu : U := ⟨x, hxΦ⟩
   have hmetric : (localPullMetric g f hf).restrictOpen U =
-      Diffeomorph.pullbackMetricCross (g.restrictOpen V) e := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) e := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
     change (localPullMetric g f hf).inner (y : M)
       (show TangentSpace I (y : M) from v) (show TangentSpace I (y : M) from w) = _
@@ -96,14 +94,14 @@ theorem curvDerivNorm_localPullMetric
     have hde := hgerm.mfderiv_eq (I := I) (I' := J)
     rw [hgerm.eq_of_nhds, hde]
     exact congrArg₂ (fun v' w' => g.inner (Φ (y : M)) v' w')
-      (PartialDiffeomorph.mfderiv_toOpensDiffeo Φ Subset.rfl y v).symm
-      (PartialDiffeomorph.mfderiv_toOpensDiffeo Φ Subset.rfl y w).symm
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ Subset.rfl y v).symm
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ Subset.rfl y w).symm
   rw [← curvDerivNorm_restrictOpen (localPullMetric g f hf) U m xu, hmetric,
     DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross,
     curvDerivNorm_restrictOpen]
   exact congrArg (fun z => curvDerivNorm (I := J) m g z) (hEq hxΦ).symm
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 end
 
@@ -111,7 +109,7 @@ noncomputable section
 open Set Manifold TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -129,4 +127,4 @@ theorem curvDerivNorm_restrictOpenOfSubset {U V : Opens M} (hUV : U ≤ V)
     rw [localPullMetric_inner, mfderiv_opens_incl]
     rfl
   rw [heq, curvDerivNorm_localPullMetric]
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives

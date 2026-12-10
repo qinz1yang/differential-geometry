@@ -15,7 +15,6 @@ noncomputable section
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff NNReal
 
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem stageMetric_transport {A B : OrientedThreeStage.{u}} (h : A = B) {mA : A.Metric}
-    {mB : B.Metric} (hm : HEq mA mB) (Φ : (S : OrientedThreeStage.{u}) → S.Metric → Prop)
+theorem stageMetric_transport {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) {mA : A.Metric}
+    {mB : B.Metric} (hm : HEq mA mB) (Φ : (S : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) → S.Metric → Prop)
     (hA : Φ A mA) : Φ B mB := by
   subst h
   cases eq_of_heq hm
@@ -32,7 +31,7 @@ theorem stageMetric_transport {A B : OrientedThreeStage.{u}} (h : A = B) {mA : A
 
 section Key
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem postData_eq_history (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ : 0 ≤ τ)
     (hτn : τ ≤ (n : ℝ)) (j : Fin ((O.history n).eventCount + 1))
@@ -59,15 +58,15 @@ theorem postData_eq_history (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ
     rw [(O.observe τ hτ).activeStage_at_horizon] at h
     exact h
   have hmet := R.metric_heq (Fin.last (O.observe τ hτ).eventCount) τ hmemK
-  have hmet2 := (hmet.trans (ObservedHistory.stageMetric_heq_of_idx _ hL τ)).trans
+  have hmet2 := (hmet.trans (EventData.ObservedHistory.stageMetric_heq_of_idx _ hL τ)).trans
     ((O.history n).restrict_sliceMetric a ta)
   refine ⟨?_, ?_⟩
   · exact hs0.trans (hst.trans (hst2.trans (congrArg (O.history n).stage hact)))
-  · exact hm0.trans (hmet2.trans (ObservedHistory.stageMetric_heq_of_idx _ hact τ))
+  · exact hm0.trans (hmet2.trans (EventData.ObservedHistory.stageMetric_heq_of_idx _ hact τ))
 
 theorem postStage_metric_eq_history (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ : 0 ≤ τ)
     (hτn : τ ≤ (n : ℝ)) :
-    (⟨postStage O τ, postMetric O τ⟩ : Σ Q : OrientedThreeStage.{u}, Q.Metric) =
+    (⟨postStage O τ, postMetric O τ⟩ : Σ Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}, Q.Metric) =
       ⟨(O.history n).stage
           ((O.history n).activeStage ⟨τ, hτ, by rw [O.horizon_eq]; exact hτn⟩),
         (O.history n).stageMetric
@@ -79,7 +78,7 @@ end Key
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
 
 theorem sliceSlab_metric (s : RegularSlice F.observation) (τ : ℝ) :
     (sliceSlab F s).flow.metric τ =
@@ -92,7 +91,7 @@ theorem slice_activeStage (s : RegularSlice F.observation) (τ : ℝ)
     (F.observation.history (sliceIndex F s)).activeStage
       ⟨τ, ((F.tower.history (sliceIndex F s)).toHistory.time_nonneg _).trans h1, by
         rw [F.observation.horizon_eq]; exact h2.trans (Nat.le_ceil _)⟩ = sliceStage F s := by
-  apply ObservedHistory.activeStage_eq_of_maximal _ _ _ h1
+  apply EventData.ObservedHistory.activeStage_eq_of_maximal _ _ _ h1
   intro k hk
   exact (F.tower.history (sliceIndex F s)).toHistory.le_activeStage (sliceTime F s) k
     (hk.trans h2)
@@ -119,7 +118,7 @@ theorem sliceHistory_stage_last (s : RegularSlice F.observation) :
 
 theorem sliceSlab_metric_time (s : RegularSlice F.observation) :
     (sliceSlab F s).flow.metric s.time = s.metric := by
-  unfold RegularSlice.metric ObservedHistory.stageMetric
+  unfold RegularSlice.metric EventData.ObservedHistory.stageMetric
   simp only [Fin.lastCases_last]
   have h : s.history.time (Fin.last s.history.eventCount) < s.history.horizon := s.preceding
   rw [dite_eq_left_of_eq_true (eq_true h)]
@@ -129,7 +128,7 @@ end Slice
 
 section Profile
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem neckThreshold_mono (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {a b : ℝ}
@@ -143,12 +142,12 @@ theorem neckThreshold_mono (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
 theorem sliceSlab_canonical (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) :
     ∀ x, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < (sliceSlab F s).flow.scalar s.time x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((sliceSlab F s).flow.metric s.time)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((sliceSlab F s).flow.metric s.time)
           Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon := by
   obtain ⟨hst, hm⟩ := postData_slice F s s.time (slice_preceding F s).le le_rfl
   exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt m x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon)
     (Hp.canonical s.time s.positive.le)
 
@@ -185,10 +184,10 @@ theorem stage_scalar_deriv (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
   | last =>
     have hf : (F.tower.history n).time (Fin.last (F.tower.history n).eventCount) <
         (F.tower.history n).horizon := hkt.trans_le ht
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hf] at hq ⊢
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hf] at hq ⊢
     exact hP2.2 n hf y τ ⟨hτ.1, hτ.2.trans_le ht⟩ hq
   | cast i =>
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hq ⊢
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hq ⊢
     exact hP2.1 n i y τ ⟨hτ.1, hτ.2.trans_le (hnext i rfl)⟩ hq
 
 theorem slice_next (s : RegularSlice F.observation)
@@ -240,7 +239,7 @@ theorem sliceSlab_gradient (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
   obtain ⟨hst, hm⟩ := postData_slice F s τ hτ.1.le hτ.2.le
   have key := stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius τ ^ 2)⁻¹ < metricScalarAt m x →
-      ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel x, |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x, |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
         Hp.C2 * metricScalarAt m x * Real.sqrt (metricScalarAt m x) *
           Real.sqrt (m.inner x w w))
     (fun x hx w => by
@@ -300,13 +299,13 @@ theorem slice_pinching (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
         linarith [hτ.2]
       have hact : (F.observation.history n).activeStage
           ⟨τ, hτ0, by rw [F.observation.horizon_eq]; exact hτn⟩ = j.castSucc := by
-        apply ObservedHistory.activeStage_eq_of_maximal _ _ _ hτ.1
+        apply EventData.ObservedHistory.activeStage_eq_of_maximal _ _ _ hτ.1
         intro k hk
         have hlt : k < j.succ := (F.tower.history n).time_strictMono.lt_iff_lt.mp
           (hk.trans_lt hτ.2)
         exact Fin.le_castSucc_iff.mpr hlt
       have h := history_region Hp n τ hτ0 hτn j.castSucc hact x
-      rw [ObservedHistory.stageMetric_castSucc_apply] at h
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
       exact h
   refine ⟨phi, hadm, fun s => ⟨?_, ?_, ?_⟩⟩
   · exact RetainedCoreHistory.eventSlabsPinched_prefixAt _ _ (hall _)

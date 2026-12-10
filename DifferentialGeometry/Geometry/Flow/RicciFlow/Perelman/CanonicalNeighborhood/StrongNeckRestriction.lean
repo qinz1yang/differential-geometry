@@ -12,22 +12,22 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {U : TopologicalSpace.Opens M} {D : RealTimeInterval}
-  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {S' : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {U : TopologicalSpace.Opens M} {D : Analysis.TimeInterval.RealTimeInterval}
+  {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := U)}
   {eps t : ℝ} {x : U}
 
 def StrongNeck.restrictOpen (nk : StrongNeck S D eps (x : M) t)
     (hS : ∀ τ, S'.metric τ = (S.metric τ).restrictOpen U)
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U) :
     StrongNeck S' D eps x t := by
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   let F := nk.map.trans i.symm
   have hdom : univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ ⊆ F.source := by
@@ -46,17 +46,17 @@ def StrongNeck.restrictOpen (nk : StrongNeck S D eps (x : M) t)
     rw [hitarget]
     exact hmap ⟨y, hy, rfl⟩
   have hdf (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-      mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F y = mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map y := by
+      mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y = mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map y := by
     have hlocal : (fun z => (F z : M)) =ᶠ[𝓝 y] nk.map :=
       Filter.eventuallyEq_of_mem ((isOpen_univ.prod isOpen_Ioo).mem_nhds hy) hval
     have hFd := (F.contMDiffOn_toFun.contMDiffAt
       (F.open_source.mem_nhds (hdom hy))).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-    have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := Topology.Manifold.ThreeSpaceModel) U (F y)).mdifferentiableAt hFd
+    have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U (F y)).mdifferentiableAt hFd
     rw [mfderiv_subtype_val] at hcomp
-    have heq : mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (fun z => (F z : M)) y = mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map y :=
+    have heq : mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z => (F z : M)) y = mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map y :=
       hlocal.mfderiv_eq
     ext v
-    have hc : mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F y v :=
+    have hc : mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y v :=
       DFunLike.congr_fun hcomp v
     exact hc.symm.trans (DFunLike.congr_fun heq v)
   have hR : S'.scalar t x = S.scalar t (x : M) := by

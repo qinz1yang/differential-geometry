@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 
 noncomputable section
 
@@ -27,8 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -418,8 +417,8 @@ private lemma pairCLM_smoothToH1Compl
   have h := ContinuousLinearMap.extend_eq
     (pairSmoothCLMOnSmooth (I := I) (M := M) g X)
     (e := UniformSpace.Completion.toComplL)
-    (DifferentialGeometry.Analysis.Laplacian.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (DifferentialGeometry.Analysis.Laplacian.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
+    (DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
+    (DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
@@ -439,17 +438,17 @@ private lemma pairSmooth_eq_smoothToLp
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (v : SmoothScalar g) :
     pairSmooth (I := I) (M := M) g X v =
-      smoothToLp (I := I) (M := M) g
+      LaplacianDomain.smoothToLp (I := I) (M := M) g
         ⟨(fun x : M => g.inner x (X x) (gradFun (I := I) g v.toFun x)),
           pair_contMDiff (I := I) (M := M) g X v⟩ := by
   apply MeasureTheory.Lp.ext
   have h_lhs := pairSmooth_coeFn (I := I) (M := M) g X v
-  have h_rhs : ((smoothToLp (I := I) (M := M) g
+  have h_rhs : ((LaplacianDomain.smoothToLp (I := I) (M := M) g
         ⟨(fun x : M => g.inner x (X x) (gradFun (I := I) g v.toFun x)),
           pair_contMDiff (I := I) (M := M) g X v⟩ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
         M → ℝ) =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
       (fun x : M => g.inner x (X x) (gradFun (I := I) g v.toFun x)) := by
-    rw [smoothToLp_apply]
+    rw [LaplacianDomain.smoothToLp_apply]
     exact MemLp.coeFn_toLp
       ((⟨(fun x : M => g.inner x (X x) (gradFun (I := I) g v.toFun x)),
         pair_contMDiff (I := I) (M := M) g X v⟩ : SmoothScalar g).memLp_two)
@@ -462,7 +461,7 @@ theorem exists_gradInnerCLM
     ∃ T : H1Compl g →L[ℝ] Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g),
       (∀ u : SmoothScalar g,
         T (smoothToH1Compl (I := I) (M := M) g u) =
-          smoothToLp (I := I) (M := M) g
+          LaplacianDomain.smoothToLp (I := I) (M := M) g
             ⟨(fun x : M => g.inner x (X x) (gradFun (I := I) g u.toFun x)),
               by
                 exact DifferentialGeometry.Geometry.Operator.contMDiff_g_inner_of_smooth_sections

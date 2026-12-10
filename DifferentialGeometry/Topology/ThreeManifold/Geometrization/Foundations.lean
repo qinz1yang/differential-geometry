@@ -128,7 +128,7 @@ theorem exists_circleCut_of_boundary_eq_empty (W : CompactCarrier.{u}) [Connecte
       obtain ⟨w, hw⟩ := h
       exact ⟨w, by change e (f w) = y; rw [hw, e.apply_symm_apply]⟩
   obtain ⟨Ψ, φ, hΨ, h0, -, hper, hinj, hsurj, hchart⟩ :=
-    Ehresmann.CircleFibre.exists_circleCut (p ∘ e.symm) hp' hsub' (e ∘ f) hf' hr'
+    DifferentialGeometry.Topology.Ehresmann.exists_circleCut (p ∘ e.symm) hp' hsub' (e ∘ f) hf' hr'
   refine ⟨fun q => e.symm (Ψ q), φ, e.symm.contMDiff.comp hΨ, fun z => ?_, fun z s => ?_,
     fun α => ?_, fun α x => ?_, fun a b u v hb hbv => ?_⟩
   · change e.symm (Ψ (z, 0)) = f z
@@ -162,12 +162,12 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 theorem exists_rawGraphPresentation_of_carrierDiffeomorph {W W' : CompactCarrier.{u}}
-    [PreconnectedSpace W.Carrier] (G : RawGraphPresentation W)
+    [PreconnectedSpace W.Carrier] (G : GraphPresentation.RawGraphPresentation W)
     (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) :
-    ∃ G' : RawGraphPresentation W', ∃ h : G'.externalCount = G.externalCount,
+    ∃ G' : GraphPresentation.RawGraphPresentation W', ∃ h : G'.externalCount = G.externalCount,
       G'.components.count = G.components.count ∧ G'.pairing.count = G.pairing.count ∧
       ∀ i t, G'.external.torusMap i t = e (G.external.torusMap (Fin.cast h i) t) := by
   rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
@@ -176,13 +176,13 @@ theorem exists_rawGraphPresentation_of_carrierDiffeomorph {W W' : CompactCarrier
   · exact ⟨G.opposite.transport (W := W.opposite) e he, rfl, rfl, rfl, fun _ _ => rfl⟩
 
 theorem nonempty_rawGraphPresentation_of_carrierDiffeomorph {W W' : CompactCarrier.{u}}
-    [PreconnectedSpace W.Carrier] (G : RawGraphPresentation W)
+    [PreconnectedSpace W.Carrier] (G : GraphPresentation.RawGraphPresentation W)
     (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) :
-    Nonempty (RawGraphPresentation W') := by
+    Nonempty (GraphPresentation.RawGraphPresentation W') := by
   obtain ⟨G', -⟩ := exists_rawGraphPresentation_of_carrierDiffeomorph G e
   exact ⟨G'⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 end
 
@@ -205,7 +205,7 @@ def primeGeometricCertificate (P : ConnectedClosedOrientedManifold.{u} 3)
     factors_nonempty := by simp
     prime := by intro Q hQ; simpa only [List.mem_singleton.mp hQ] using hp
     reconstruction := ClosedOrientedManifold.OrientedDiffeomorph.refl _ }
-  geometricFactors i := by simpa using NoCuts.geometricDecomposition P G
+  geometricFactors i := by simpa using Geometrization.geometricDecomposition P G
 
 def elementaryGeometricStructure (P : ConnectedClosedOrientedManifold.{u} 3)
     (k : DifferentialGeometry.Geometry.ElementaryModel) (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)

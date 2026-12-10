@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embeddi
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.MultiplicationInclusion
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 public section
 
 noncomputable section
@@ -14,11 +16,10 @@ open scoped Manifold ContDiff BigOperators
 namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private theorem scalarH1ToContinuous_inclusion_scalarHsMul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {n : ℕ} (hn : 1 ≤ n) (u v : TensorHs g 0 0 (n : ℝ))
+    {n : ℕ} (hn : 1 ≤ n) (u v : Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ))
     (x : AddCircle (1 : ℝ)) :
     scalarH1ToContinuous g
         (tensorHsInclusion (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ))
@@ -38,12 +39,12 @@ private theorem scalarH1ToContinuous_inclusion_scalarHsMul
   have hprod := congrArg (fun w => scalarH1ToContinuous g (E₁ w) x) hmul
   have heval := scalarH1ToContinuous_scalarHsMul g (J u) (J v) x
   have h := hprod.trans heval
-  simpa only [J, E₁, ← tensorHsInclusion_trans_apply] using h
+  simpa only [J, E₁, ← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply] using h
 
 theorem iteratedDerivative_mul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n k : ℕ} (hn : 1 ≤ n)
-    (u v : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) :
+    (u v : Tensor.SobolevScale.TensorHs g 0 0 ((n + k : ℕ) : ℝ)) :
     iteratedParameterDerivativeHs g n k
         (scalarHsMul g (n + k) (by simpa using (show 1 ≤ n + k by omega)) u v) =
       ∑ j : Fin (k + 1), (k.choose (j : ℕ) : ℝ) •
@@ -57,8 +58,8 @@ theorem iteratedDerivative_mul
               (by exact_mod_cast Nat.add_le_add_left (Nat.sub_le k (j : ℕ)) n :
                 ((n + (k - (j : ℕ)) : ℕ) : ℝ) ≤ ((n + k : ℕ) : ℝ)) v)) := by
   classical
-  let jet : (j : ℕ) → j ≤ k → TensorHs g 0 0 ((n + k : ℕ) : ℝ) →
-      TensorHs g 0 0 (n : ℝ) :=
+  let jet : (j : ℕ) → j ≤ k → Tensor.SobolevScale.TensorHs g 0 0 ((n + k : ℕ) : ℝ) →
+      Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ) :=
     fun j hj w =>
       (iteratedParameterDerivativeHs g n j).comp
         (tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -71,24 +72,24 @@ theorem iteratedDerivative_mul
   let C := (scalarH1ToContinuous g).comp (tensorHsInclusion
     (g := g) (r := 0) (s := 0)
       (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ)))
-  let F := fun (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) (x : ℝ) =>
+  let F := fun (w : Tensor.SobolevScale.TensorHs g 0 0 ((n + k : ℕ) : ℝ)) (x : ℝ) =>
     scalarH1ToContinuous g (tensorHsInclusion
       (by exact_mod_cast hnk :
         (1 : ℝ) ≤ ((n + k : ℕ) : ℝ)) w) (x : AddCircle (1 : ℝ))
-  have hreg (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) : ContDiff ℝ k (F w) := by
+  have hreg (w : Tensor.SobolevScale.TensorHs g 0 0 ((n + k : ℕ) : ℝ)) : ContDiff ℝ k (F w) := by
     have h := contDiff_scalarH1ToContinuous g k (tensorHsInclusion
       (by push_cast; exact_mod_cast (show k + 1 ≤ n + k by omega) :
         (k : ℝ) + 1 ≤ ((n + k : ℕ) : ℝ)) w)
-    simpa only [F, ← tensorHsInclusion_trans_apply] using h
+    simpa only [F, ← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply] using h
   have hjet (j : ℕ) (hj : j ≤ k)
-      (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) (x : ℝ) :
+      (w : Tensor.SobolevScale.TensorHs g 0 0 ((n + k : ℕ) : ℝ)) (x : ℝ) :
       C (jet j hj w) (x : AddCircle (1 : ℝ)) = iteratedDeriv j (F w) x := by
     have h := congrFun (scalarH1ToContinuous_iteratedParameterDerivativeHs g hn j
       (tensorHsInclusion (by exact_mod_cast Nat.add_le_add_left hj n :
         ((n + j : ℕ) : ℝ) ≤ ((n + k : ℕ) : ℝ)) w)) x
     simpa only [jet, C, F, ContinuousLinearMap.comp_apply,
-      ← tensorHsInclusion_trans_apply] using h
-  apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
+      ← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply] using h
+  apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
     (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ))
   apply scalarH1ToContinuous_injective g
   apply ContinuousMap.ext

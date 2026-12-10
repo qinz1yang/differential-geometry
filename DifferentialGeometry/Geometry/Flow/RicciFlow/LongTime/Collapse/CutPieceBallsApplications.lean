@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime.LateCutFamily
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem cutPiece_ball_tests (L : LateCutFamily F K slices) (j : ℕ)
@@ -35,11 +35,11 @@ theorem cutPiece_ball_tests (L : LateCutFamily F K slices) (j : ℕ)
       distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p) :
     cutPieceMap (L.decomposition j C) i '' riemannianBallOf (L.metric j C i) p r =
         riemannianBallOf ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p) r ∧
-      (ENNReal.ofReal r < curvatureRadius (L.metric j C i) p ↔
+      (ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j C i) p ↔
         ENNReal.ofReal r <
-          curvatureRadius ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p)) ∧
-      ballVolume (L.metric j C i) p r =
-        ballVolume ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p) r ∧
+          CurvatureRadius.curvatureRadius ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p)) ∧
+      DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j C i) p r =
+        DifferentialGeometry.Geometry.Measure.ballVolume ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p) r ∧
       ∀ k : ℕ, ∀ q ∈ riemannianBallOf (L.metric j C i) p r,
         curvatureDerivativeNorm (L.metric j C i) k q =
           curvatureDerivativeNorm ((slices j).componentMetric C) k
@@ -70,10 +70,10 @@ theorem cutPiece_curvatureRadius_eq_of_lt (L : LateCutFamily F K slices) (j : �
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
     (p : ((L.decomposition j C).component i).Carrier)
-    (hlt : curvatureRadius (L.metric j C i) p <
+    (hlt : CurvatureRadius.curvatureRadius (L.metric j C i) p <
       distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p) :
-    curvatureRadius ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p) =
-      curvatureRadius (L.metric j C i) p :=
+    CurvatureRadius.curvatureRadius ((slices j).componentMetric C) (cutPieceMap (L.decomposition j C) i p) =
+      CurvatureRadius.curvatureRadius (L.metric j C i) p :=
   curvatureRadius_cutPieceMap_eq_of_lt _ _ i _ (L.induced j C i) hlt
 
 end DifferentialGeometry.RicciFlow.LongTime.LateCutFamily

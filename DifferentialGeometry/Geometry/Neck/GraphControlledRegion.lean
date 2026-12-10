@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 noncomputable section
 open Set Topology
 open scoped Manifold ContDiff
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Embedding
+open DifferentialGeometry.Topology.Manifold
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
@@ -139,7 +139,7 @@ theorem cylindricalChart.between_subset_controlled_of_signed_graph_collars
     change σ * (σ * (x : S² × ℝ).2) ∈ B ↔ (x : S² × ℝ).2 ∈ B
     rw [← mul_assoc, hsig, one_mul]
   have hmain :=
-    DifferentialGeometry.Topology.GraphCollar.between_subset_controlled_of_graph_collars
+    DifferentialGeometry.Topology.Embedding.between_subset_controlled_of_graph_collars
       ι hι hinj P₀ K₀ Q₀ P₁ K₁ Q₁ hP₀ hK₀ hQ₀ hP₁ hK₁ hQ₁ hcover₀ hcover₁
       hdisj₀ hdisj₁ O C.target Φ.toHomeomorph σ hσ a b c d ha hd hab hbc hcd B hB
       hBa hBd hsourceO (himage₀.trans hband0.symm) (himage₁.trans hband1.symm)
@@ -207,7 +207,7 @@ theorem cylindricalChart.endpoint_subset_controlled_and_inward_of_signed_graph_c
     change σ * (σ * (x : S² × ℝ).2) ∈ B ↔ (x : S² × ℝ).2 ∈ B
     rw [← mul_assoc, hsig, one_mul]
   have hmain :=
-    DifferentialGeometry.Topology.GraphCollar.graph_collar_separation
+    DifferentialGeometry.Topology.Embedding.graph_collar_separation
       ι hι hregular hconnected P K Q hP hK hQ hcover hdisj Sminus Splus hboundary
       hplusQ hinternal O C.target Φ.toHomeomorph σ hσ t₀ a b ha hb h₀a hab B hB
       hB₀ hBb hsourceO (hminus.trans hlevelT.symm) (hcollar.trans hband.symm)

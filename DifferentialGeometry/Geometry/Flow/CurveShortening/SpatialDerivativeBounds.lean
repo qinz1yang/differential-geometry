@@ -11,10 +11,9 @@ open scoped ContDiff
 
 open Set
 open scoped Manifold
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -25,7 +24,7 @@ private theorem exists_scalar_derivative_bound (c : CurveMap M)
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hambient : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
-      Real.sqrt (normSq0S (g t) (c.lift x t) (0 + j)
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) (c.lift x t) (0 + j)
         (iterCov (g t) 0 (Tensor0SField.fromScalarField ∞ f hf) j (c.lift x t))) ≤ C)
     (hjets : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
       Real.sqrt (c.normSq g (c.iteratedDs g j (c.unitTangent g)) x t) ≤ C)
@@ -62,8 +61,8 @@ private theorem exists_scalar_derivative_bound (c : CurveMap M)
 
 theorem exists_iteratedDeriv_comp_lift_bound [CompactSpace M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    (c : CurveMap M) {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    (c : CurveMap M) {D : Analysis.TimeInterval.RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {K J : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular) (hJK : J ⊆ K)
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (f : M → F) (hf : ContMDiff I 𝓘(ℝ, F) ∞ f)
@@ -85,10 +84,10 @@ theorem exists_iteratedDeriv_comp_lift_bound [CompactSpace M]
     (fun p => hmap p.1 p.2 p.2.property) (fun L => by
       have hLf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => L (f x)) := L.contMDiff.comp hf
       have hambient (j : ℕ) : ∃ C : ℝ, ∀ x t, t ∈ J →
-          Real.sqrt (normSq0S (g t) (c.lift x t) (0 + j)
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) (c.lift x t) (0 + j)
             (iterCov (g t) 0 (Tensor0SField.fromScalarField ∞ (fun x => L (f x)) hLf) j
               (c.lift x t))) ≤ C := by
-        obtain ⟨C, _, hb⟩ := DifferentialGeometry.Geometry.Tensor.exists_pos_bound_iterCov_scalar_on_compact
+        obtain ⟨C, _, hb⟩ := DifferentialGeometry.Geometry.Metric.Family.exists_pos_bound_iterCov_scalar_on_compact
           hg (fun x => L (f x)) hLf j hK isCompact_univ hKreg
         exact ⟨C, fun x t ht => hb t (hJK ht) (c.lift x t) (mem_univ _)⟩
       obtain ⟨C, hC, hb⟩ := exists_scalar_derivative_bound c g hc hi (fun x => L (f x)) hLf
@@ -96,14 +95,14 @@ theorem exists_iteratedDeriv_comp_lift_bound [CompactSpace M]
       exact ⟨C, hC, fun p => hb p.1 p.2 p.2.property⟩)
   exact ⟨C, hC, fun x t ht => hb (x, ⟨t, ht⟩)⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

@@ -34,20 +34,19 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Coordinates
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 abbrev OpenE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev OpenS2 := Metric.sphere (0 : OpenE3) 1
-local instance StaticOpenRetained.quotientChartedSpace {B : ℝ} {hB : 0 < B} : ChartedSpace OpenE3 (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticOpenRetained.quotientChartedSpace {B : ℝ} {hB : 0 < B} : ChartedSpace OpenE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance StaticOpenRetained.quotientIsManifold {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticOpenRetained.quotientIsManifold {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 def insertionQuotientCollarMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B) (hB : 0 < B) :
@@ -154,4 +153,4 @@ theorem staticWitness_openRetained (d : normalizedDatum g x₀ δ k)
           (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.oriented.controlledMap (Opens.inclusion (insertionCylinder_le_original s.properties.cut_fit) q) w) := by
   rw [s.properties.outMetric_eq]
   exact physicalInsertionMetric_openRetained d.oriented hA s.properties.cut_fit q hq v w
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

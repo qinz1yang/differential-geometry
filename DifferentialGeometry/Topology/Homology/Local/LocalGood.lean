@@ -11,7 +11,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -103,6 +103,6 @@ theorem singleton {n : ℕ} (hn : 1 ≤ n) (x : EuclideanSpaceULift.{u} n) :
 
 end localGood
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

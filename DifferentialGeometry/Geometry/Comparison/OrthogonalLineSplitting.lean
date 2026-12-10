@@ -13,7 +13,7 @@ section
 set_option autoImplicit false
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] {γ β δ : ℝ → X}
 
@@ -66,13 +66,13 @@ theorem lineSplitting_apply_of_lineCoordinate_eq_zero
     change lineTranslation hs hγ hsegments (-lineCoordinate γ x) x = x
     rw [hx, neg_zero, lineTranslation_zero]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 set_option autoImplicit false
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -167,4 +167,4 @@ theorem exists_oriented_euclidean_splitting {k : ℕ} {X : Type u} [MetricSpace 
             (WithLp.toLp 2 (PiLp.single 2 j t, 0)), z) = _
           rw [EuclideanSpace.finSuccProdIsometry_symm_single_castSucc]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

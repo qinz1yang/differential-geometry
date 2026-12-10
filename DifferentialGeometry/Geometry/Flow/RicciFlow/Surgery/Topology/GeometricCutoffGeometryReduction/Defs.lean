@@ -28,19 +28,19 @@ namespace CutCapTopology
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q] [TopologicalSpace D]
   [TopologicalSpace N]
 
-private theorem iUnion_range_cap_eq_empty (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.iUnion_range_cap_eq_empty (E : DifferentialGeometry.Topology.ThreeManifold.CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
     (⋃ b : E.tubes.Boundary, Set.range (E.capping.cap b)) = ∅ := by
   ext x
   simp only [Set.mem_iUnion, Set.mem_empty_iff_false, iff_false, not_exists]
   exact fun b => isEmptyElim b.1
 
-private theorem range_coreInclusion_eq_univ (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.range_coreInclusion_eq_univ (E : DifferentialGeometry.Topology.ThreeManifold.CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
     Set.range E.capping.coreInclusion = Set.univ := by
   have h := E.capping.exhaustive
-  rw [iUnion_range_cap_eq_empty E, Set.union_empty] at h
+  rw [DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.iUnion_range_cap_eq_empty E, Set.union_empty] at h
   exact h
 
-private theorem exists_notMem_retainedCore (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.exists_notMem_retainedCore (E : DifferentialGeometry.Topology.ThreeManifold.CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
     ∃ x : E.tubes.core, x ∉ E.retainedCore := by
   rcases E.nontrivial with h | h
   · exact isEmptyElim h.some
@@ -50,7 +50,7 @@ private theorem exists_notMem_retainedCore (E : CutCapTopology M Q D N) [IsEmpty
       intro y
       obtain ⟨n, hn⟩ := E.presentation.surjective y
       have hnmem : n ∈ Set.range E.capping.coreInclusion := by
-        rw [range_coreInclusion_eq_univ E]
+        rw [DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.range_coreInclusion_eq_univ E]
         exact Set.mem_univ n
       obtain ⟨x, hx⟩ := hnmem
       exact ⟨x, by change E.presentation (E.capping.coreInclusion x) = y; rw [hx]; exact hn⟩
@@ -60,13 +60,13 @@ private theorem exists_notMem_retainedCore (E : CutCapTopology M Q D N) [IsEmpty
     exact Sum.inr_ne_inl (hx.symm.trans hq)
 
 end CutCapTopology
-variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+variable (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
 
 theorem geometricCutoff_no_cuts_discard
     [IsEmpty (H.event i).transition.trace.tubes.Index] :
     ∃ x : (H.event i).transition.trace.tubes.core,
       x ∉ (H.event i).transition.trace.retainedCore :=
-  CutCapTopology.exists_notMem_retainedCore (H.event i).transition.trace
+  DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.exists_notMem_retainedCore (H.event i).transition.trace
 def canonicalNominalRadius {ι : Type*} (s : ι → ℝ) (h : Nonempty ι) : ℝ :=
   Real.sqrt ((s (Classical.choice h))⁻¹)
 theorem canonicalNominalRadius_sq {ι : Type*} {s : ι → ℝ} (hpos : ∀ a, 0 < s a)
@@ -94,13 +94,13 @@ theorem canonicalNominalRadius_eq_of_scale_eq_shape {ι : Type*} {s : ι → ℝ
   rw [canonicalNominalRadius, ← hsq, Real.sqrt_sq (le_of_lt (hpos hh))]
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
 
-def TubeBandHit (x : E.transition.trace.tubes.core) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.TubeBandHit (x : E.transition.trace.tubes.core) : Prop :=
   ∃ t : E.transition.trace.tubes.Index, x.1 ∈ E.transition.trace.tubes.tube t ''
-    {z : TubeDomain | (-2 : ℝ) < z.2.1 ∧ z.2.1 < 2}
+    {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | (-2 : ℝ) < z.2.1 ∧ z.2.1 < 2}
 
-theorem old_eq_retained_of_old_tubeBand
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.old_eq_retained_of_old_tubeBand
     (h : ∀ x ∈ E.transition.trace.retainedCore, E.TubeBandHit x → x ∈ E.old) :
     E.old = E.transition.trace.retainedCore := by
   refine Set.Subset.antisymm E.old_retained fun x hx => ?_
@@ -108,27 +108,27 @@ theorem old_eq_retained_of_old_tubeBand
   · exact h x hx hband
   · exact E.old_contains_outside x hx fun t ht => hband ⟨t, ht⟩
 
-theorem old_tubeBand_of_old_eq_retained (h : E.old = E.transition.trace.retainedCore) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.old_tubeBand_of_old_eq_retained (h : E.old = E.transition.trace.retainedCore) :
     ∀ x ∈ E.transition.trace.retainedCore, E.TubeBandHit x → x ∈ E.old := by
   intro x hx _
   rw [h]
   exact hx
 
-theorem old_eq_retained_of_isEmpty_index [IsEmpty E.transition.trace.tubes.Index] :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.old_eq_retained_of_isEmpty_index [IsEmpty E.transition.trace.tubes.Index] :
     E.old = E.transition.trace.retainedCore :=
   E.old_eq_retained_of_old_tubeBand fun _ _ hb => by
     obtain ⟨t, _⟩ := hb
     exact isEmptyElim t
 
 end MetricCutCapEvent
-structure GeometricCutoffGeometryFrontier (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+structure GeometricCutoffGeometryFrontier (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (parameters : CutoffParameters) where
   delta : (H.event i).transition.trace.tubes.Index → ℝ
   delta_le : ∀ α, delta α ≤ parameters.delta (H.time i.succ)
   order : (H.event i).transition.trace.tubes.Index → ℕ
   order_lower : ∀ α, max (parameters.modelOrder + 6)
     (2 * ⌊(delta α)⁻¹⌋₊ + 4) ≤ order α
-  neck : ∀ α, NormalizedNeck (H.event i).terminal.metric (delta α) (order α)
+  neck : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (delta α) (order α)
   scale_const : ∀ α β, (neck α).scale = (neck β).scale
   nominal_small : ∀ h, canonicalNominalRadius (fun α => (neck α).scale) h <
     (parameters.delta (H.time i.succ))^2 * parameters.neckRadius (H.time i.succ)
@@ -139,7 +139,7 @@ structure GeometricCutoffGeometryFrontier (H : ObservedHistory.{u}) (i : Fin H.e
   singular : (H.event i).incoming.SingularEndpoint
   buffer_disjoint : Pairwise fun α β =>
     Disjoint (Set.range (neck α).chart) (Set.range (neck β).chart)
-  tube_eq : ∀ α, ∀ x : TubeDomain, ∀ hx : (x.1, x.2.1) ∈ neckBuffer (delta α),
+  tube_eq : ∀ α, ∀ x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain, ∀ hx : (x.1, x.2.1) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta α),
     (H.event i).transition.trace.tubes.tube α x = ((neck α).chart ⟨(x.1, x.2.1), hx⟩).1
   protected_interior : ∀ x : (H.event i).incoming.terminalRegularOpen,
     metricScalarAt (H.event i).terminal.metric x ≤
@@ -156,7 +156,7 @@ structure GeometricCutoffGeometryFrontier (H : ObservedHistory.{u}) (i : Fin H.e
   one_retained_side : ∀ α,
     (H.event i).RetainedBoundary (α, true) ↔ ¬ (H.event i).RetainedBoundary (α, false)
   old_tube_band : ∀ x ∈ (H.event i).transition.trace.retainedCore,
-    MetricCutCapEvent.TubeBandHit (H.event i) x → x ∈ (H.event i).old
+    EventData.MetricCutCapEvent.TubeBandHit (H.event i) x → x ∈ (H.event i).old
   curvature_preserving : ∀ a : ℝ, 0 < a →
     (∀ x : (H.event i).incoming.terminalRegularOpen,
       InFixedHamiltonIveyRegion (H.event i).terminal.metric a x) →
@@ -173,7 +173,7 @@ structure GeometricCutoffGeometryFrontier (H : ObservedHistory.{u}) (i : Fin H.e
         (fun α => delta_le α) (fun α => order_lower α) b) b
 namespace GeometricCutoffGeometryFrontier
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 def toReduction (F : GeometricCutoffGeometryFrontier H i parameters) :
     GeometricCutoffFrontierReduction H i parameters where
@@ -240,7 +240,7 @@ end GeometricCutoffGeometryFrontier
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 def ofEmptyIndex [hindex : IsEmpty (H.event i).transition.trace.tubes.Index]
     (hsingular : (H.event i).incoming.SingularEndpoint)

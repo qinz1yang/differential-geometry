@@ -20,12 +20,12 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
 omit [I.Boundaryless] in
 private theorem cotangentCov_parallelTwoTensor_dual_eq_zero
     (g : SmoothRiemannianMetric I M)
-    {b : Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
+    {b : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
     (hb : ∀ x (u v w : TangentSpace I x),
       totalNabla0SFun 2 (leviCivitaConnection (I := I) g) b x ![u, v, w] = 0)
     {U : Set M}
@@ -70,7 +70,7 @@ private theorem cotangentCov_parallelTwoTensor_dual_eq_zero
       b x ![((leviCivitaConnection (I := I) g) X x u), Y x] +
         b x ![X x, ((leviCivitaConnection (I := I) g) Y x u)] := by
     have hnabla := htotal.symm.trans hzero
-    have heval := nabla0SFun_eval_C1_slots (𝕜 := ℝ) (E := E) (H := H) (I := I)
+    have heval := TensorNabla.Regularity.nabla0SFun_eval_C1_slots (𝕜 := ℝ) (E := E) (H := H) (I := I)
       (M := M) (leviCivitaConnection (I := I) g) Ufield V b x hV_at
     rw [heval] at hnabla
     have hsum : (∑ a : Fin 2,
@@ -124,7 +124,7 @@ omit [I.Boundaryless] in
 theorem totalNabla0SFun_metricTensorField_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (u v w : TangentSpace I x) :
-    totalNabla0SFun 2 (leviCivitaConnection (I := I) g) (metricTensorField (I := I) g) x
+    totalNabla0SFun 2 (leviCivitaConnection (I := I) g) (MetricCompatibility.Tensor.metricTensorField (I := I) g) x
       ![u, v, w] = 0 := by
   obtain ⟨Ufield, hUfieldx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x u
@@ -132,15 +132,15 @@ theorem totalNabla0SFun_metricTensorField_eq_zero
     funext i
     fin_cases i <;> simp [hUfieldx]
   rw [← hvec, totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H) (I := I)
-    (M := M) 2 (leviCivitaConnection (I := I) g) Ufield (metricTensorField (I := I) g) x ![v, w]]
-  have hzero := nabla_metric_zero (E := E) (H := H) (I := I) (M := M)
+    (M := M) 2 (leviCivitaConnection (I := I) g) Ufield (MetricCompatibility.Tensor.metricTensorField (I := I) g) x ![v, w]]
+  have hzero := MetricCompatibility.Tensor.nabla_metric_zero (E := E) (H := H) (I := I) (M := M)
     (leviCivitaConnection (I := I) g) g (leviCivitaConnection_isMetricCompatible (I := I) g) Ufield x
   rw [hzero]
   simp
 
 theorem exteriorDerivative_eq_zero_on_of_parallel_twoTensor_dual
     (g : SmoothRiemannianMetric I M)
-    {b : Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
+    {b : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
     (hb : ∀ x (u v w : TangentSpace I x),
       totalNabla0SFun 2 (leviCivitaConnection (I := I) g) b x ![u, v, w] = 0)
     {U : Set M}
@@ -176,7 +176,7 @@ theorem exteriorDerivative_eq_zero_on_of_parallel_twoTensor_dual
 
 theorem isClosed_parallelTwoTensor_dual_of_parallel_section
     (g : SmoothRiemannianMetric I M)
-    {b : Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
+    {b : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
     (hb : ∀ x (u v w : TangentSpace I x),
       totalNabla0SFun 2 (leviCivitaConnection (I := I) g) b x ![u, v, w] = 0)
     {X : Cₛ^∞⟮I; E, TangentSpace I⟯}

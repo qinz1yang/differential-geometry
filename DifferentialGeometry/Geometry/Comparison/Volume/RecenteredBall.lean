@@ -16,16 +16,16 @@ open scoped ContDiff ENNReal Manifold Topology
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -93,13 +93,13 @@ private theorem ballVolume_small_of_sectionalBoundedBelow
       riemannianEDistOf (g.restrictOpen C) pC z < _
     rw [edistOf_restrictOpen_connCompOpen]
   have hvolume (r : ℝ) :
-      Collapse.ballVolume (g.restrictOpen C) pC r = Collapse.ballVolume g p r := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (g.restrictOpen C) pC r = DifferentialGeometry.Geometry.Measure.ballVolume g p r := by
     let : MeasurableSpace M := borel M
     let : BorelSpace M := ⟨rfl⟩
     have hm := riemannianVolumeMeasure_restrictOpen_preimage_of_subset g C
       (isOpen_riemannianBallOf g p r).measurableSet
       (edistOf_ball_subset_connCompOpen g p r)
-    simpa only [Collapse.ballVolume, hball] using hm
+    simpa only [DifferentialGeometry.Geometry.Measure.ballVolume, hball] using hm
   have hsecC : ∀ z ∈ riemannianBallOf (g.restrictOpen C) pC R,
       SectionalBoundedBelowAt (g.restrictOpen C) z (-(q ^ 2)) := by
     intro z hz
@@ -246,8 +246,8 @@ end DifferentialGeometry.Geometry.Comparison.Volume
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 universe u
 
@@ -273,10 +273,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Comparison
@@ -286,7 +286,7 @@ universe u
 open DifferentialGeometry.Geometry.Comparison.Volume (ballVolume_small_of_sectionalBoundedBelow)
 
 theorem volume_lower_of_canonicalWitness_seed
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (hg : RiemannianMetricComplete g)
     {w y : M} {σ C κw ρ : ℝ} (hσ : 0 < σ)
@@ -340,7 +340,7 @@ theorem volume_lower_of_canonicalWitness_seed
     rw [ENNReal.ofReal_of_nonpos hle]
     exact bot_le
   · have hb := ballVolume_small_of_sectionalBoundedBelow (I := ThreeModel) (M := M) g hg
-      (by simp [ThreeSpace]) y (q := q) (w := κw / 8) (s := ρ) (R := σ / 50)
+      (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) y (q := q) (w := κw / 8) (s := ρ) (R := σ / 50)
       hq0 hρ hρD hsec hvolD
     have hqD : 2 * q * (σ / 50) = 3 * Real.sqrt (max C 1) / 25 := by
       dsimp only [q]

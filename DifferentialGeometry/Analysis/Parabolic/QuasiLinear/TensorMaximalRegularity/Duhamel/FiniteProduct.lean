@@ -29,8 +29,7 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -44,21 +43,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 def maximalRegularityDuhamelSolutionFieldPi (hT : 0 < T)
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
-    PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T) :=
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
+    PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T) :=
   WithLp.toLp 2 (fun i => maximalRegularityDuhamelSolutionField a hT (u₀ i) (F i))
 
 def maximalRegularityDuhamelSolutionFieldHa1Pi (hT : 0 < T)
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
-    PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T) :=
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
+    PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)) T) :=
   WithLp.toLp 2 (fun i => maximalRegularityDuhamelSolutionFieldHa1 a hT (u₀ i) (F i))
 
 theorem maximalRegularityDuhamelSolutionFieldPi_dist_le (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F F' : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F F' : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
     dist (maximalRegularityDuhamelSolutionFieldPi hT u₀ F)
         (maximalRegularityDuhamelSolutionFieldPi hT u₀ F') ≤ (1 + T) * dist F F' := by
   have hLip := PiLp.lipschitzWith_of_componentwise
@@ -75,8 +74,8 @@ theorem maximalRegularityDuhamelSolutionFieldPi_dist_le (hT : 0 < T)
 
 theorem maximalRegularityDuhamelSolutionFieldHa1Pi_dist_le (hT : 0 < T) (hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F F' : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F F' : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
     dist (maximalRegularityDuhamelSolutionFieldHa1Pi hT u₀ F)
         (maximalRegularityDuhamelSolutionFieldHa1Pi hT u₀ F') ≤
       (2 * Real.sqrt T) * dist F F' := by
@@ -93,34 +92,34 @@ theorem maximalRegularityDuhamelSolutionFieldHa1Pi_dist_le (hT : 0 < T) (hT1 : T
   exact hLip.dist_le_mul F F' 
 
 def maximalRegularityDuhamelMapPi (hT : 0 < T)
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
     PiLp 2 (fun _ : ι => MaximalRegularitySolutionSpace (I := I) (M := M)
       (g := g) (r := r) (s := s) a T) :=
   WithLp.toLp 2 (fun i => maximalRegularityDuhamelMap a hT (u₀ i) (F i))
 
 omit [Fintype ι] in
 theorem maximalRegularityDuhamelMapPi_trace (hT : 0 < T)
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) (i : ι) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) (i : ι) :
     timeH1.trace0 _ T (maximalRegularityDuhamelMapPi hT u₀ F i) =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith) (u₀ i) :=
   maximalRegularityDuhamelMap_trace0 hT (u₀ i) (F i)
 
 omit [Fintype ι] in
 theorem maximalRegularityDuhamelMapPi_timeDeriv (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) (i : ι) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) (i : ι) :
     timeH1.timeDeriv _ T (maximalRegularityDuhamelMapPi hT u₀ F i) =
       timeScaleLaplacian a (maximalRegularityDuhamelSolutionFieldPi hT u₀ F i) + F i :=
   maximalRegularityDuhamelMap_timeDeriv_eq hT h_compact (u₀ i) (F i)
 
 theorem maximalRegularityDuhamelMapPi_dist_le (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F F' : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F F' : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
     dist (maximalRegularityDuhamelMapPi hT u₀ F)
         (maximalRegularityDuhamelMapPi hT u₀ F') ≤ 2 * dist F F' := by
   have hLip := PiLp.lipschitzWith_of_componentwise
@@ -138,8 +137,8 @@ theorem maximalRegularityDuhamelMapPi_dist_le (hT : 0 < T)
 omit [Fintype ι] in
 theorem timeL2Inclusion_maximalRegularityDuhamelSolutionFieldPi
     [NeZero (Module.finrank ℝ E)] (hT : 0 < T) (hT1 : T ≤ 1)
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith))
@@ -161,8 +160,8 @@ theorem maximalRegularityDuhamelSolutionFieldPi_zero_zero
 omit [Fintype ι] in
 theorem maximalRegularityDuhamelSolutionFieldPi_sub (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
-    (F F' : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (F F' : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
     maximalRegularityDuhamelSolutionFieldPi hT u₀ F -
       maximalRegularityDuhamelSolutionFieldPi hT u₀ F' =
     maximalRegularityDuhamelSolutionFieldPi hT (fun _ => 0) (F - F') := by
@@ -174,17 +173,17 @@ theorem maximalRegularityDuhamelSolutionFieldPi_sub (hT : 0 < T)
   rw [maximalRegularityDuhamelSolutionField_sub hT h_compact,
     maximalRegularityDuhamelSolutionField]
   have hz : maximalRegularityHomogeneousSolutionField a T
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) = 0 := by
+      (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) = 0 := by
     apply norm_le_zero_iff.mp
     simpa only [norm_zero, mul_zero] using
       maximalRegularityHomogeneousSolutionField_norm_le
         (I := I) (M := M) h_compact
-        (0 : TensorHs (I := I) (M := M) g r s (a + 2)) hT.le
+        (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) hT.le
   rw [hz, zero_add]
 
 theorem maximalRegularityDuhamelSolutionFieldPi_inclusion_Ha1_ae_pointwise_le
     [NeZero (Module.finrank ℝ E)] (hT : 0 < T)
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)) :
     ∀ᵐ t ∂(timeMeasure T),
       ‖WithLp.toLp 2 (fun i : ι =>
         (timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
@@ -217,8 +216,7 @@ open MeasureTheory
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -232,32 +230,32 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 def maximalRegularityDuhamelVectorField (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
-    timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) T :=
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
+    timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) T :=
   (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)).symm
     (maximalRegularityDuhamelSolutionFieldPi hT u₀ (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F))
 
 def maximalRegularityDuhamelVectorFieldHa1 (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
-    timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 1))) T :=
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
+    timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1))) T :=
   (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)).symm
     (maximalRegularityDuhamelSolutionFieldHa1Pi hT u₀ (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F))
 
 def maximalRegularityDuhamelVectorMap (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
-    timeH1 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T :=
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
+    timeH1 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T :=
   timeH1.piLpEquiv.symm
     (maximalRegularityDuhamelMapPi hT u₀ (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F))
 
 theorem maximalRegularityDuhamelVectorMap_trace0 (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     timeH1.trace0 _ T (maximalRegularityDuhamelVectorMap hT u₀ F) =
       ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith)) u₀ := by
   apply PiLp.ext
   intro i
@@ -265,8 +263,8 @@ theorem maximalRegularityDuhamelVectorMap_trace0 (hT : 0 < T)
 
 theorem maximalRegularityDuhamelVectorField_dist_le (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F F' : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F F' : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     dist (maximalRegularityDuhamelVectorField hT u₀ F)
         (maximalRegularityDuhamelVectorField hT u₀ F') ≤ (1 + T) * dist F F' := by
   simpa only [maximalRegularityDuhamelVectorField, LinearIsometryEquiv.dist_map] using
@@ -275,8 +273,8 @@ theorem maximalRegularityDuhamelVectorField_dist_le (hT : 0 < T)
 
 theorem maximalRegularityDuhamelVectorFieldHa1_dist_le (hT : 0 < T) (hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F F' : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F F' : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     dist (maximalRegularityDuhamelVectorFieldHa1 hT u₀ F)
         (maximalRegularityDuhamelVectorFieldHa1 hT u₀ F') ≤
           (2 * Real.sqrt T) * dist F F' := by
@@ -285,8 +283,8 @@ theorem maximalRegularityDuhamelVectorFieldHa1_dist_le (hT : 0 < T) (hT1 : T ≤
       (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F) (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F')
 
 theorem maximalRegularityDuhamelVectorField_ae (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     (maximalRegularityDuhamelVectorField hT u₀ F : ℝ → _) =ᵐ[timeMeasure T]
       fun t => WithLp.toLp 2 (fun i => maximalRegularityDuhamelSolutionField a hT
         (u₀ i) ((Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F) i) t) :=
@@ -303,8 +301,8 @@ theorem maximalRegularityDuhamelVectorField_zero_zero
 
 theorem maximalRegularityDuhamelVectorField_sub (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F F' : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F F' : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     maximalRegularityDuhamelVectorField hT u₀ F -
       maximalRegularityDuhamelVectorField hT u₀ F' =
         maximalRegularityDuhamelVectorField hT 0 (F - F') := by
@@ -314,26 +312,26 @@ theorem maximalRegularityDuhamelVectorField_sub (hT : 0 < T)
 
 theorem norm_maximalRegularityDuhamelVectorField_zero_le
     [NeZero (Module.finrank ℝ E)] (hT : 0 < T)
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     ‖maximalRegularityDuhamelVectorField hT
-      (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) F‖ ≤
+      (0 : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) F‖ ≤
         (1 + T) * ‖F‖ := by
   have hc := DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
     (I := I) (M := M) g r s
   have h := maximalRegularityDuhamelVectorField_dist_le hT hc
-    (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) F 0
+    (0 : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) F 0
   simpa only [maximalRegularityDuhamelVectorField_zero_zero, dist_zero_right] using h
 
 theorem maximalRegularityDuhamelVectorMap_timeDeriv_eq (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     timeH1.timeDeriv _ T (maximalRegularityDuhamelVectorMap hT u₀ F) =
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorScaleLaplacian (I := I) (M := M) (g := g) (r := r) (s := s) a)).compLpL
           2 (timeMeasure T) (maximalRegularityDuhamelVectorField hT u₀ F) + F := by
   apply (Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s a)
+    (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (timeMeasure T)).injective
   rw [map_add, Lp.piLpEquiv_compLpL (𝕜 := ℝ), timeH1.timeDeriv_apply,
     maximalRegularityDuhamelVectorMap, timeH1.piLpEquiv_symm_deriv,
@@ -346,8 +344,8 @@ theorem maximalRegularityDuhamelVectorMap_timeDeriv_eq (hT : 0 < T)
 
 theorem maximalRegularityDuhamelVectorMap_dist_le (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F F' : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F F' : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     dist (maximalRegularityDuhamelVectorMap hT u₀ F)
         (maximalRegularityDuhamelVectorMap hT u₀ F') ≤ 2 * dist F F' := by
   simpa only [maximalRegularityDuhamelVectorMap, LinearIsometryEquiv.dist_map] using
@@ -356,10 +354,10 @@ theorem maximalRegularityDuhamelVectorMap_dist_le (hT : 0 < T)
 
 theorem timeL2Inclusion_maximalRegularityDuhamelVectorField
     [NeZero (Module.finrank ℝ E)] (hT : 0 < T) (hT1 : T ≤ 1)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith))).compLpL 2 (timeMeasure T)
           (maximalRegularityDuhamelVectorField hT u₀ F) =
         maximalRegularityDuhamelVectorFieldHa1 hT u₀ F := by
@@ -392,13 +390,13 @@ private theorem ae_piLpMap_norm_le_of_representatives
 
 theorem maximalRegularityDuhamelVectorField_Ha1_ae_pointwise_le
     [NeZero (Module.finrank ℝ E)] (hT : 0 < T)
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     ∀ᵐ t ∂(timeMeasure T),
       ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a + 1 ≤ a + 2 by linarith))
         (maximalRegularityDuhamelVectorField hT
-          (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) F t)‖ ≤
+          (0 : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) F t)‖ ≤
         Real.sqrt (1 + T) * ‖F‖ := by
   let G := Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F
   refine ae_piLpMap_norm_le_of_representatives (timeMeasure T)
@@ -418,8 +416,7 @@ open MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -434,29 +431,29 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 local instance : Module ℝ
-    (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s a) 2
+    (PiLp 2 (fun _ : ι => Lp (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) 2
       (timeMeasure T))) := by infer_instance
 local instance : Module ℝ
-    (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s (a + 2)) 2
+    (PiLp 2 (fun _ : ι => Lp (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) 2
       (timeMeasure T))) := by infer_instance
 
 def maximalRegularityVectorFieldL (a : ℝ) {T : ℝ} (hT : 0 ≤ T) :
-    timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T →L[ℝ]
-      timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) T :=
+    timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T →L[ℝ]
+      timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) T :=
   (Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))
+    (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (timeMeasure T)).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
     ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => maximalRegularitySolutionFieldL a hT)).comp
       (Lp.piLpEquiv (𝕜 := ℝ)
-        (X := fun _ : ι => TensorHs (I := I) (M := M) g r s a)
+        (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
         (timeMeasure T)).toContinuousLinearEquiv.toContinuousLinearMap)
 
 theorem maximalRegularityVectorFieldL_eq_duhamel (hT : 0 < T)
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     maximalRegularityVectorFieldL a hT.le F = maximalRegularityDuhamelVectorField hT
-      (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) F := by
+      (0 : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) F := by
   let e := Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T)
+    (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T)
   apply e.injective
   change e (e.symm _) = e (e.symm _)
   rw [e.apply_symm_apply, e.apply_symm_apply]
@@ -481,8 +478,7 @@ open MeasureTheory
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -495,15 +491,15 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem maximalRegularityDuhamelVectorField_toFunL2 (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith))).compLpL 2 (timeMeasure T)
           (maximalRegularityDuhamelVectorField hT u₀ F) =
         (maximalRegularityDuhamelVectorMap hT u₀ F).toFunL2 := by
   apply (Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s a)
+    (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (timeMeasure T)).injective
   rw [Lp.piLpEquiv_compLpL (𝕜 := ℝ)]
   simp only [maximalRegularityDuhamelVectorField, maximalRegularityDuhamelVectorMap,
@@ -520,7 +516,7 @@ noncomputable section
 open MeasureTheory Filter
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum TimeSobolev MaximalRegularity
 
 attribute [local instance] fact_one_le_two_ennreal
 
@@ -532,22 +528,22 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 local instance : Module ℝ
-    (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s a) 2
+    (PiLp 2 (fun _ : ι => Lp (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) 2
       (timeMeasure T))) := by infer_instance
 local instance : Module ℝ
-    (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s (a + 2)) 2
+    (PiLp 2 (fun _ : ι => Lp (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) 2
       (timeMeasure T))) := by infer_instance
 
 theorem strongPair_eq_duhamel_vector (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T)
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T)
-    (field : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s (a + 2))) T)
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T)
+    (u : timeH1 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T)
+    (field : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2))) T)
     (htrace : timeH1.trace0 _ T u =
-      ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)) u₀)
-    (hlink : (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    (hlink : (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith))).compLpL
           2 (timeMeasure T) field = u.toFunL2)
     (heq : timeH1.timeDeriv _ T u =
@@ -575,12 +571,12 @@ theorem strongPair_eq_duhamel_vector (hT : 0 < T)
       exact h
   constructor
   · apply (Lp.piLpEquiv (𝕜 := ℝ)
-      (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))
+      (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
       (timeMeasure T)).injective
     change _ = (Lp.piLpEquiv (𝕜 := ℝ)
-      (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T))
+      (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T))
       ((Lp.piLpEquiv (𝕜 := ℝ)
-        (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))
+        (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
         (timeMeasure T)).symm _)
     rw [LinearIsometryEquiv.apply_symm_apply]
     exact PiLp.ext fun i => (hparts i).1

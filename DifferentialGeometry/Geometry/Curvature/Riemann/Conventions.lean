@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -12,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -27,7 +26,7 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 theorem ricciFromRm13At_eq_contract_trace
     (Rm13 : Tensor13At (I := I) (M := M) x) :
     ricciFromRm13At (I := I) (M := M) Rm13 =
-      (contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
+      (TensorField.Algebra.contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
         (scalarOne0S (I := I) x) := by
   rfl
 
@@ -38,7 +37,7 @@ theorem rm04LowersRm13At_convention
     (h : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x Rm13 Rm04)
     (X Y Z W : TangentSpace I x) :
   Rm04 (vec4 X Y Z W) =
-      Rm13 (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) W))
+      Rm13 (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) W))
         (vec3 X Y Z) :=
   h X Y Z W
 
@@ -60,7 +59,7 @@ theorem ricciCompAt_ricciFromRm13At_eq_sum_invMetric_mul_rm04CompAt
     (I := I) g basis gInv hinv Rm13 Rm04 hLower i j
   simpa using h
 
-namespace Realized
+namespace Riemann
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -89,7 +88,7 @@ theorem rm04StandardRealizesConnection_convention
       g.inner x (W x) ((connectionRiemannCurvatureField (I := I) cov X Y Z) x) :=
   h X Y Z W x
 
-end Realized
+end Riemann
 
 namespace DimensionThree
 

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOp
 public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
 
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
@@ -14,16 +16,15 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,7 +35,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
-local instance FrameIndependentOperator.tensorRSRiemannianNormedAddCommGroup
+local instance RoughLaplacian.CurvatureOperator.FrameIndependentOperator.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
@@ -47,12 +48,12 @@ noncomputable def pureRSlot0BilinAt
   haveI : T2Space (TangentSpace I y) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I y) := inferInstanceAs (FiniteDimensional ℝ E)
   letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 m I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 m
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 m
   letI : NormedAddCommGroup (TensorRSSpace 0 m I y) :=
-    FrameIndependentOperator.tensorRSRiemannianNormedAddCommGroup 0 m y
+    RoughLaplacian.CurvatureOperator.FrameIndependentOperator.tensorRSRiemannianNormedAddCommGroup 0 m y
   LinearMap.toContinuousLinearMap
     { toFun := fun X => (riemannOp (tensorCov (I := I) g 0 m) y X v).comp
-        ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W y))
+        ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W y))
       map_add' := fun X X' => by
         ext Y
         simp only [ContinuousLinearMap.comp_apply, add_apply,
@@ -140,7 +141,7 @@ private lemma pureRGenuineEndoFib_eq_frozen_on_neighborhood
     pureRGenuineEndoFib (I := I) (M := M) g m W y =
       pureRFrozenEndoFib (I := I) (M := M) g m (smoothOrthoFrame (I := I) g x₀) W y := by
   rw [pureRGenuineEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m y) ?_
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m y) ?_
   exact pureRFrozenDirCLM_frame_independent (I := I) (M := M) g m W y
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g y i j)
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g x₀ hy i j)
@@ -224,10 +225,10 @@ private lemma pureRGenuineEndoFib_linear
   classical
   rw [pureRGenuineEndoFib, pureRGenuineEndoFib, pureRGenuineEndoFib]
   rw [pureRFrozenEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
-  rw [← map_smul (covGradBundleEquiv (I := I) (M := M) 0 m x) c₁,
-    ← map_smul (covGradBundleEquiv (I := I) (M := M) 0 m x) c₂,
-    ← map_add (covGradBundleEquiv (I := I) (M := M) 0 m x)]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
+  rw [← map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) c₁,
+    ← map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) c₂,
+    ← map_add (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x)]
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
   refine ContinuousLinearMap.ext (fun v => ?_)
   rw [add_apply, smul_apply,
     smul_apply,
@@ -253,7 +254,7 @@ private lemma pureRGenuineEndoFib_local
       pureRGenuineEndoFib (I := I) (M := M) g m W₂ x := by
   classical
   rw [pureRGenuineEndoFib, pureRGenuineEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
   refine ContinuousLinearMap.ext (fun v => ?_)
   rw [pureRFrozenDirCLM_apply, pureRFrozenDirCLM_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -262,7 +263,7 @@ private lemma pureRGenuineEndoFib_local
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem pureRGenuineDiffOp_isOrderZeroCurvFactor (g : SmoothRiemannianMetric I M) :
-    IsPointwiseLinearLocalOperator (I := I) (M := M) g
+    Operator.Tensor.IsPointwiseLinearLocalOperator (I := I) (M := M) g
       (pureRGenuineDiffOp (I := I) (M := M) g) where
   linear := by
     intro r c₁ c₂ W₁ W₂ x

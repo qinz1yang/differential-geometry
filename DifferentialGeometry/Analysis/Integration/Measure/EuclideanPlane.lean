@@ -95,7 +95,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -112,7 +112,7 @@ theorem measurePreserving_complex_plane_repr_closedBall (b : ℝ) :
       LinearIsometryEquiv.norm_map]
   simpa only [heq] using h
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
@@ -121,7 +121,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem restrict_ball_eq_restrict_closedBall_complex (b : ℝ) :
     volume.restrict (Metric.ball (0 : ℂ) b) =
@@ -134,7 +134,7 @@ theorem restrict_ball_eq_restrict_closedBall_complex (b : ℝ) :
   have hne : dist z (0 : ℂ) ≠ b := hz
   exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hne⟩
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
@@ -143,7 +143,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
@@ -178,6 +178,6 @@ theorem integral_comp_complex_plane_repr_ball (f : E → ℝ) (a : ℝ) :
   (measurePreserving_complex_plane_repr_ball a).integral_comp
     Complex.orthonormalBasisOneI.repr.toMeasurableEquiv.measurableEmbedding f
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end

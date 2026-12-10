@@ -11,7 +11,7 @@ noncomputable section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Integral
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem lintegral_exp_eq_inv_two_mul_of_map_eq_two_smul
     {N M' : Type*} [MeasurableSpace N] [MeasurableSpace M']
@@ -40,4 +40,4 @@ theorem lintegral_exp_eq_inv_two_mul_of_map_eq_two_smul
           rw [mul_assoc]
     _ = (2 : ENNReal)⁻¹ * ∫⁻ x, ENNReal.ofReal (Real.exp (-f x)) ∂ν := by rw [h2]
 
-end DifferentialGeometry.Analysis.Integral
+end DifferentialGeometry.Analysis.Integration.Measure

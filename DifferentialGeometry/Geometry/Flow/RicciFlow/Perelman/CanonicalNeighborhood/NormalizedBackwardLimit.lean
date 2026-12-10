@@ -10,15 +10,15 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_noncompact_backwardExtension_of_not_boundedAtDistance
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -31,19 +31,19 @@ theorem exists_noncompact_backwardExtension_of_not_boundedAtDistance
             (∀ i, 0 < r i) ∧
             Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop ∧
             Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
-            (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
-              Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint y < D ∧
+            (∀ i y, DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
+              DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint y < D ∧
               (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i)) ∧
             ∃ L : TerminalLimit ((X.reindex f hf).terminalCurvatureRescale x hQ),
               NoncompactSpace L.space.M ∧
               (∀ y : L.space.M, metricScalarAt L.space.metric y ≤ 2) ∧
               ∃ delta : ℝ, ∃ hd : 0 < delta,
                 Nonempty (BackwardExtension L
-                  (RealTimeInterval.closed (-delta) 0 (by linarith))) := by
+                  (Analysis.TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith))) := by
   obtain ⟨e₀, he₀, hterminal⟩ := exists_noncompact_terminalLimit_of_not_boundedAtDistance.{u} hkappa
   obtain ⟨e₁, he₁, hbackward⟩ := exists_backward_extension_of_model_curvature_bound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-      (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace])) hsigma hPhi
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (by simp [ThreeSpace])) hsigma hPhi
   refine ⟨min e₀ e₁, lt_min he₀ he₁, fun eps heps hle X hfail => ?_⟩
   obtain ⟨D, hD, f, hf, x, r, hQ, hr, hlarge, hQr, hcontrol, L, hnoncompact, hupper⟩ :=
     hterminal eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X hfail

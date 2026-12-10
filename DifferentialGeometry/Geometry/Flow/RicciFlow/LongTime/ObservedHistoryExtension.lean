@@ -27,20 +27,21 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section Congr
 
-theorem spatial_iff_heq {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
+theorem spatial_iff_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x')
     {eps C1 C2 : ℝ} :
     (∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps) ↔
@@ -84,7 +85,7 @@ theorem scalar_eq_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       (H.event i).outputMetric :=
     (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  exact DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
+  exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.metricScalarAt_eq_of_heq hP hg hq
 
 theorem ext_activeStage_val (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) :
@@ -103,7 +104,7 @@ theorem ext_lt_horizon (R : (K'.restrict a).SamePresentation K) (hext : (a : ℝ
 theorem ext_exists_point (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
     (z : (K.stageAt v).Carrier) : ∃ z' : (K'.stageAt v').Carrier, HEq z z' :=
-  ⟨cast (congrArg OrientedThreeStage.Carrier (stageAt_restrict_eq R v v' hvv)) z,
+  ⟨cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier (stageAt_restrict_eq R v v' hvv)) z,
     (cast_heq _ _).symm⟩
 
 theorem ext_good_of_good_interior (R : (K'.restrict a).SamePresentation K)
@@ -120,7 +121,7 @@ end Ident
 
 section Tower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : Surgery.Topology.RetainedCoreObservationTower P g)
 
 theorem tower_ext_lt_horizon (n : ℕ) :
     (n : ℝ) < (T.history (n + 1)).toHistory.horizon := by
@@ -137,16 +138,16 @@ theorem tower_good_of_good_succ (n : ℕ) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (z : ((T.history n).toHistory.stageAt v).Carrier) :
     (T.history n).toHistory.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
   have hbase : (T.history n).toHistory.horizon ≤ (n : ℝ) := by
-    simpa only [RetainedCoreHistory.toHistory] using (T.horizon_eq n).le
+    simpa only [Surgery.Topology.RetainedCoreHistory.toHistory] using (T.horizon_eq n).le
   have hvle : (v : ℝ) ≤ (T.history (n + 1)).toHistory.horizon :=
     v.2.2.trans (hbase.trans (tower_ext_lt_horizon T n).le)
   let v' : Icc (0 : ℝ) (T.history (n + 1)).toHistory.horizon := ⟨v, v.2.1, hvle⟩
   obtain ⟨z', hz⟩ := ext_exists_point (T.successor n) v v' rfl z
   exact hasSpatialCanonicalTimeControl_of_samePresentation_restrict (T.successor n) rfl hz
-    (hint v' (by simpa only [RetainedCoreHistory.toHistory, T.horizon_eq] using v.2.2) z')
+    (hint v' (by simpa only [Surgery.Topology.RetainedCoreHistory.toHistory, T.horizon_eq] using v.2.2) z')
 
 end Tower
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

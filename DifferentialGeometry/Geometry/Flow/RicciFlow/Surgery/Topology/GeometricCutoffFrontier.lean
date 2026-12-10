@@ -19,25 +19,25 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem mem_neckBuffer_of_pos_of_lt_one {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1)
-    (x : TubeDomain) : (x.1, x.2.1) ∈ neckBuffer δ := by
+    (x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain) : (x.1, x.2.1) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ := by
   have hinv : 1 < δ⁻¹ := by
     exact (one_lt_inv₀ h0).mpr h1
   obtain ⟨hlo, hhi⟩ := x.2.2
   exact ⟨by linarith, by linarith⟩
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 theorem tube_in_buffer_of_normalizedNeck
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}
     {order : (H.event i).transition.trace.tubes.Index → ℕ}
-    (neck : ∀ α, NormalizedNeck (H.event i).terminal.metric (delta α) (order α)) :
-    ∀ α, ∀ x : TubeDomain, (x.1, x.2.1) ∈ neckBuffer (delta α) :=
+    (neck : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (delta α) (order α)) :
+    ∀ α, ∀ x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain, (x.1, x.2.1) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta α) :=
   fun α x => mem_neckBuffer_of_pos_of_lt_one (neck α).delta_pos (neck α).delta_lt_one x
 
 theorem delta_pos_of_normalizedNeck
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}
     {order : (H.event i).transition.trace.tubes.Index → ℕ}
-    (neck : ∀ α, NormalizedNeck (H.event i).terminal.metric (delta α) (order α)) :
+    (neck : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (delta α) (order α)) :
     ∀ α, 0 < delta α :=
   fun α => (neck α).delta_pos
 
@@ -45,15 +45,15 @@ theorem nominal_pos_of_incomingBackwardNeck
     {nominalRadius : Nonempty (H.event i).transition.trace.tubes.Index → ℝ}
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}
     {order : (H.event i).transition.trace.tubes.Index → ℕ}
-    (neck : ∀ α, NormalizedNeck (H.event i).terminal.metric (delta α) (order α))
+    (neck : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (delta α) (order α))
     (backward : ∀ α, IncomingBackwardNeck H i (neck α) (nominalRadius ⟨α⟩)) :
     ∀ h, 0 < nominalRadius h := by
   intro h
   cases h with
   | intro α => exact (backward α).radius_pos
 
-theorem retained_terminal_of_old_eq_retained {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) (h : E.old = E.transition.trace.retainedCore) :
+theorem retained_terminal_of_old_eq_retained {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (h : E.old = E.transition.trace.retainedCore) :
     ∀ x ∈ E.transition.trace.retainedCore, x.1 ∈ E.incoming.terminalRegularRegion := by
   intro x hx
   rw [← h] at hx
@@ -71,16 +71,16 @@ theorem recenter_scale_of_presentedStaticCap
 
 def HasRecenterConstants (q : CutoffParameters) : Prop :=
   ∃ (c : ℝ) (δ₀ : ℝ), 4 ≤ c ∧ 0 < δ₀ ∧ q.recenterConstant = c ∧
-    (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (g : SmoothRiemannianMetric ThreeModel M) (k : ℕ), 2 ≤ k →
-      ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ N : NormalizedNeck g δ k, ∀ side : Bool,
-        Nonempty (NeckRecenteringFields g k δ c N side)) ∧
+    (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (k : ℕ), 2 ≤ k →
+      ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k, ∀ side : Bool,
+        Nonempty (DifferentialGeometry.Geometry.Neck.NeckRecenteringFields g k δ c N side)) ∧
     ∀ t, 0 ≤ t → q.delta t ≤ δ₀
 
 theorem exists_cutoffParameters_hasRecenterConstants (q₀ : CutoffParameters) :
     ∃ q : CutoffParameters, HasRecenterConstants q := by
-  obtain ⟨c, hc, δ₀, hδ₀, huniv⟩ := exists_neckRecenteringFields
+  obtain ⟨c, hc, δ₀, hδ₀, huniv⟩ := DifferentialGeometry.Geometry.Neck.exists_neckRecenteringFields
   have hhalf : 0 < δ₀ / 2 := by linarith
   refine ⟨{ delta := fun _ => min (δ₀ / 2) (1 / 2)
             neckRadius := fun _ => 1
@@ -102,16 +102,16 @@ theorem exists_cutoffParameters_hasRecenterConstants (q₀ : CutoffParameters) :
 theorem recenter_fields_of_recenterConstants (h : HasRecenterConstants.{u} parameters)
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}
     {order : (H.event i).transition.trace.tubes.Index → ℕ}
-    (neck : ∀ α, NormalizedNeck (H.event i).terminal.metric (delta α) (order α))
+    (neck : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (delta α) (order α))
     (horder : ∀ α, 2 ≤ order α)
     (hdelta : ∀ α, delta α ≤ parameters.delta (H.time i.succ)) :
     ∀ b : (H.event i).RetainedBoundaryIndex,
-      ∃ hbuffer : ∀ x : neckBuffer (parameters.recenterConstant * delta b.1.1),
-          (x.1.1, (if b.1.2 then (1 : ℝ) else -1) * (1 + x.1.2)) ∈ neckBuffer (delta b.1.1),
-      ∃ N' : NormalizedNeck (H.event i).terminal.metric
+      ∃ hbuffer : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (parameters.recenterConstant * delta b.1.1),
+          (x.1.1, (if b.1.2 then (1 : ℝ) else -1) * (1 + x.1.2)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta b.1.1),
+      ∃ N' : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric
           (parameters.recenterConstant * delta b.1.1) (order b.1.1),
         N'.sphereMark = (neck b.1.1).sphereMark ∧
-        (∀ x : neckBuffer (parameters.recenterConstant * delta b.1.1),
+        (∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (parameters.recenterConstant * delta b.1.1),
           N'.chart x = (neck b.1.1).chart
             ⟨(x.1.1, (if b.1.2 then (1 : ℝ) else -1) * (1 + x.1.2)), hbuffer x⟩) ∧
         |N'.scale / (neck b.1.1).scale - 1| ≤ parameters.recenterConstant * delta b.1.1 := by
@@ -128,7 +128,7 @@ theorem recenter_fields_of_recenterConstants (h : HasRecenterConstants.{u} param
   rw [hconst]
   exact ⟨hbuffer, N', hmark, hchart, hscale⟩
 
-structure GeometricCutoffFrontier (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+structure GeometricCutoffFrontier (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (parameters : CutoffParameters) where
   singular : (H.event i).incoming.SingularEndpoint
   nominalRadius : Nonempty (H.event i).transition.trace.tubes.Index → ℝ
@@ -140,11 +140,11 @@ structure GeometricCutoffFrontier (H : ObservedHistory.{u}) (i : Fin H.eventCoun
   order : (H.event i).transition.trace.tubes.Index → ℕ
   order_lower : ∀ α, max (parameters.modelOrder + 6)
     (2 * ⌊(delta α)⁻¹⌋₊ + 4) ≤ order α
-  neck : ∀ α, NormalizedNeck (H.event i).terminal.metric (delta α) (order α)
+  neck : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (delta α) (order α)
   scale_eq : ∀ α, (neck α).scale = ((nominalRadius ⟨α⟩) ^ 2)⁻¹
   buffer_disjoint : Pairwise fun α β =>
     Disjoint (Set.range (neck α).chart) (Set.range (neck β).chart)
-  tube_eq : ∀ α, ∀ x : TubeDomain, ∀ hx : (x.1, x.2.1) ∈ neckBuffer (delta α),
+  tube_eq : ∀ α, ∀ x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain, ∀ hx : (x.1, x.2.1) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta α),
     (H.event i).transition.trace.tubes.tube α x = ((neck α).chart ⟨(x.1, x.2.1), hx⟩).1
   backward : ∀ α, IncomingBackwardNeck H i (neck α) (nominalRadius ⟨α⟩)
   protected_interior : ∀ x : (H.event i).incoming.terminalRegularOpen,
@@ -174,13 +174,13 @@ structure GeometricCutoffFrontier (H : ObservedHistory.{u}) (i : Fin H.eventCoun
     |(static b).neck.scale / (neck b.1.1).scale - 1| ≤
       parameters.recenterConstant * delta b.1.1
   recenter_chart : ∀ b : (H.event i).RetainedBoundaryIndex,
-    ∀ x : neckBuffer (static b).delta,
-    ∀ hx : (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (delta b.1.1),
+    ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (static b).delta,
+    ∀ hx : (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta b.1.1),
       (static b).neck.chart x = (neck b.1.1).chart
         ⟨(x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)), hx⟩
   recenter_in_buffer : ∀ b : (H.event i).RetainedBoundaryIndex,
-    ∀ x : neckBuffer (static b).delta,
-      (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (delta b.1.1)
+    ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (static b).delta,
+      (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta b.1.1)
   old_eq_retained : (H.event i).old = (H.event i).transition.trace.retainedCore
   curvature_preserving : ∀ a : ℝ, 0 < a →
     (∀ x : (H.event i).incoming.terminalRegularOpen,

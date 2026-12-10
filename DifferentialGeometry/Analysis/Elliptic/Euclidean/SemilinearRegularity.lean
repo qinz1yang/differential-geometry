@@ -10,7 +10,7 @@ noncomputable section
 open Set Metric MeasureTheory
 open scoped ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 open DifferentialGeometry.Analysis.Schauder
 
 variable {d : ℕ} {ι : Type*} [Fintype ι]
@@ -58,7 +58,7 @@ theorem contDiffOn_of_semilinear_weak_laplacian
             (huN.fderiv_of_isOpen (m := (n + 1 : ℕ)) isOpen_ball le_rfl))
         have hCu' : HolderOnWith Cu α (iteratedFDeriv ℝ ((n + 1) + 1) u) (closedBall c t) := by
           exact hCu.mono hclosed
-        obtain ⟨Cf, hCf⟩ := exists_holderOnWith_iteratedFDeriv_firstJet_comp_on_closedBall
+        obtain ⟨Cf, hCf⟩ := WeakLaplacian.exists_holderOnWith_iteratedFDeriv_firstJet_comp_on_closedBall
           isOpen_ball huN ht hclosed hα hα1.le hCu' hU
           (fun x hx => huU (hsmall (hclosed hx))) hAfinite
         have hcomponent (i : ι) : ∃ C : ℝ≥0,
@@ -69,15 +69,15 @@ theorem contDiffOn_of_semilinear_weak_laplacian
             L.contDiff.comp_contDiffOn huN
           have hfi : ContDiffOn ℝ (n + 1 : ℕ) (fun x => f x i) (ball c s) :=
             L.contDiff.comp_contDiffOn hfN
-          obtain ⟨Kui, hKui⟩ := exists_holderOnWith_iteratedFDeriv_clm_comp isOpen_ball
+          obtain ⟨Kui, hKui⟩ := WeakLaplacian.exists_holderOnWith_iteratedFDeriv_clm_comp isOpen_ball
             hclosed huN hCu' L
-          obtain ⟨Kfi, hKfi⟩ := exists_holderOnWith_iteratedFDeriv_clm_comp isOpen_ball
+          obtain ⟨Kfi, hKfi⟩ := WeakLaplacian.exists_holderOnWith_iteratedFDeriv_clm_comp isOpen_ball
             hclosed hfN hCf L
-          exact exists_holder_iteratedFDeriv_add_two_of_weak_laplacian isOpen_ball hui hfi
+          exact WeakLaplacian.exists_holder_iteratedFDeriv_add_two_of_weak_laplacian isOpen_ball hui hfi
             ((hdiv i).restrict hsmall) hr hrt hclosed hα hα1 hKui hKfi
         choose C hC hHC using hcomponent
         have huNew : ContDiffOn ℝ (n + 1 + 2 : ℕ) u (ball c r) := contDiffOn_piLp' 2 hC
-        exact ⟨huNew, exists_holderOnWith_iteratedFDeriv_of_components isOpen_ball huNew
+        exact ⟨huNew, WeakLaplacian.exists_holderOnWith_iteratedFDeriv_of_components isOpen_ball huNew
           (fun i => ⟨C i, hHC i⟩)⟩
   rw [contDiffOn_infty]
   intro n x hx
@@ -89,7 +89,7 @@ theorem contDiffOn_of_semilinear_weak_laplacian
   exact (((hreg n r hr hrR).1.of_le (by exact_mod_cast (by omega : n ≤ n + 2))).contDiffAt
     (isOpen_ball.mem_nhds hxr)).contDiffWithinAt
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 end
 
@@ -104,7 +104,7 @@ open Set Filter MeasureTheory Metric
 open DifferentialGeometry.Analysis.Schauder
 open scoped Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 variable {d : ℕ} {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -183,17 +183,17 @@ theorem exists_contDiffOn_two_of_quadratic_weak_system
   have hsubc : closedBall (0 : V) (ρ / 2) ⊆ closedBall 0 ρ := hsub.trans ball_subset_closedBall
   have hresult (k : ι) : ∃ K : ℝ≥0, ContDiffOn ℝ 2 (fun x => z x k) (ball (0 : V) (ρ / 4)) ∧
       HolderOnWith K α (iteratedFDeriv ℝ 2 (fun x => z x k)) (ball (0 : V) (ρ / 4)) := by
-    have h := exists_holder_iteratedFDeriv_two_of_holder_weak_laplacian_on_ball
+    have h := WeakLaplacian.exists_holder_iteratedFDeriv_two_of_holder_weak_laplacian_on_ball
       isOpen_ball (hzρ k) (hFLp k) (hdivF k) (hGρ k) (half_pos hρ) hsub hα hα1
       ((hKu k).mono hsubc) ((hKF k).mono hsubc) (fun j => (hGH k j).mono hsubc)
     simpa only [show ρ / 2 / 2 = ρ / 4 by ring] using h
   choose K hK2 hKH using hresult
   have hz2 : ContDiffOn ℝ 2 z (ball (0 : V) (ρ / 4)) := contDiffOn_piLp' 2 hK2
-  obtain ⟨KH, hHess⟩ := exists_holderOnWith_iteratedFDeriv_of_components isOpen_ball hz2
+  obtain ⟨KH, hHess⟩ := WeakLaplacian.exists_holderOnWith_iteratedFDeriv_of_components isOpen_ball hz2
     (fun k => ⟨K k, hKH k⟩)
   exact ⟨ρ / 4, by positivity, by dsimp only [ρ]; linarith, hz2, KH, hHess⟩
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 end
 
@@ -208,7 +208,7 @@ open Set Filter MeasureTheory Metric
 open DifferentialGeometry.Analysis.Schauder
 open scoped Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 variable {d : ℕ} {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -296,7 +296,7 @@ theorem exists_contDiffOn_of_quadratic_weak_system
   exact contDiffOn_of_semilinear_weak_laplacian (hz2.mono hsub₀) hα hα1 (hHess.mono hsub₀)
     hT hzT (contDiffOn_quadratic_firstJet_source A hA) hdivS
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 end
 

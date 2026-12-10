@@ -13,10 +13,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,10 +24,10 @@ namespace BoundaryStage
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -47,7 +46,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace FacePartitionOfRows
+
 
 theorem face_partition_of_rows
     (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -107,17 +106,17 @@ theorem face_partition_of_rows
           Disjoint (C.toChain.cuspFront i) Kc.edgePiece) :=
 ⟨FacePartitionSupport.face_partition_part1 C hmap h0 hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt h1 h2 htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc er h3βc hβ2 hγ hγ34 hC hG6
       hG6c,
-    BoundaryStageChainWithBounds.cuspFace C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc
+    BoundaryStage.cuspFace C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc
       (CompactSlimChoice.isClosed_edgePiece Z Kc
-        (BoundaryStage.BoundaryRemovedRegionBuffer.M₁_subset_buffer C.toChain
+        (DifferentialGeometry.Geometry.Collapse.M₁_subset_buffer C.toChain
           (⋃ k, C.toChain.actualZeroDomain k)) hnρ hΔ hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2
         hσL hbη h3b hbH hLΛ hμΔ)
-      (BoundaryFacePartitionApplications.hdisk_of_partition C hmap h0 hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt h1 h2 htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc er h3βc hβ2 hγ hγ34 hC hG6
+      (Collapse.hdisk_of_partition C hmap h0 hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt h1 h2 htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc er h3βc hβ2 hγ hγ34 hC hG6
         hG6c)⟩
 
-end FacePartitionOfRows
 
-namespace PiecesRest
+
+
 
 theorem face_partition_of_rest
     (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -175,11 +174,11 @@ theorem face_partition_of_rest
         (∃ x ∈ Kc.remainder, C.toChain.cuspFront i =
             connectedComponentIn (frontier Kc.remainder) x ∧
           Disjoint (C.toChain.cuspFront i) Kc.edgePiece) :=
-FacePartitionOfRows.face_partition_of_rows C hmap h0 hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt h1 h2 htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc er hΔ hΛ hμ hτ hσc hn hT hσs
+BoundaryStage.face_partition_of_rows C hmap h0 hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt h1 h2 htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc er hΔ hΛ hμ hτ hσc hn hT hσs
     hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ h3βc hγ hγ34 hC hnρ
     (CompactSlimChoice.pieces_of_rest (C := C.toChain) Kc er hX1 hV hF hsat) hG6c
 
-end PiecesRest
+
 
 end BoundaryStage
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -17,7 +17,7 @@ private theorem handleDefining_axis {y : ModelSpace}
     sphereFirst (loopHandleChart y) = 0 := by
   rw [loopHandleChart_eq_modelSphere, sphereFirst_modelSphere 1 (norm_zoneChartMap_sq_le_two hy),
     zoneChartMap_apply]
-  have hzero : modelFirst (0 : ModelPlane) = 0 := by simp [modelFirst, modelPlaneComplex]
+  have hzero : SolidTorus.modelFirst (0 : ModelPlane) = 0 := by simp [SolidTorus.modelFirst, SolidTorus.modelPlaneComplex]
   rw [he, smul_zero, hzero]
 
 private theorem handleInverse_first_nonzero {z : loopCircleBase}

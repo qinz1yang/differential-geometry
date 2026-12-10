@@ -5,18 +5,16 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.CurvatureProfiles
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Neck
 
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open Filter
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Metric
 open scoped Manifold InnerProductSpace ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
 abbrev StandardCapCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -72,14 +70,14 @@ private theorem metric_inner_tangential_of_ne_zero {x v : StandardCapCurvature.E
 
 private theorem sectionalCurvature_radial_of_ne_zero {x v : StandardCapCurvature.E3} (hx : x ≠ 0)
     (hv : v ≠ 0) (hxv : ⟪x, v⟫_ℝ = 0) :
-    sectionalCurvature metric x x v = -deriv (deriv warpingFunction) ‖x‖ / warpingFunction ‖x‖ := by
+    Riemann.SectionalCurvature.sectionalCurvature metric x x v = -deriv (deriv warpingFunction) ‖x‖ / warpingFunction ‖x‖ := by
   have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
   have hnv : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
   have ha : warpingFunction ‖x‖ ≠ 0 := (warpingFunction_pos (norm_pos_iff.mpr hx)).ne'
   calc
     _ = metricRm04StandardAt metric x x v v x /
         (metric.inner x x x * metric.inner x v v - (metric.inner x x v) ^ 2) :=
-      sectionalCurvature_eq_metricRm04StandardAt_div metric x x v
+      Riemann.sectionalCurvature_eq_metricRm04StandardAt_div metric x x v
     _ = _ := by
       rw [metricRm04_radial_of_ne_zero hx hxv, metric_inner_radial, metric_inner_radial,
         metric_inner_tangential_of_ne_zero hx hxv, hxv, real_inner_self_eq_norm_sq,
@@ -89,7 +87,7 @@ private theorem sectionalCurvature_radial_of_ne_zero {x v : StandardCapCurvature
 
 theorem sectionalCurvature_radial_pos {x v : StandardCapCurvature.E3} (hx : x ≠ 0)
     (hL : ‖x‖ < transitionEnd) (hv : v ≠ 0) (hxv : ⟪x, v⟫_ℝ = 0) :
-    0 < sectionalCurvature metric x x v := by
+    0 < Riemann.SectionalCurvature.sectionalCurvature metric x x v := by
   rw [sectionalCurvature_radial_of_ne_zero hx hv hxv,
     ← radialSectionalValue_of_pos (norm_pos_iff.mpr hx)]
   exact radialSectionalValue_pos hL
@@ -109,10 +107,10 @@ theorem metricRm04_pos {x : StandardCapCurvature.E3} (hL : ‖x‖ < transitionE
 
 theorem sectionalCurvature_pos {x : StandardCapCurvature.E3} (hL : ‖x‖ < transitionEnd) (u v : StandardCapCurvature.E3)
     (hplane : metric.inner x u u * metric.inner x v v - (metric.inner x u v) ^ 2 ≠ 0) :
-    0 < sectionalCurvature metric x u v := by
+    0 < Riemann.SectionalCurvature.sectionalCurvature metric x u v := by
   have hpos : 0 < metric.inner x u u * metric.inner x v v - (metric.inner x u v) ^ 2 :=
-    (sectionalCurvatureDenominator_nonneg metric x u v).lt_of_ne' hplane
+    (Riemann.sectionalCurvatureDenominator_nonneg metric x u v).lt_of_ne' hplane
   exact (div_pos (metricRm04_pos hL u v hpos) hpos).trans_eq
-    (sectionalCurvature_eq_metricRm04StandardAt_div metric x u v).symm
+    (Riemann.sectionalCurvature_eq_metricRm04StandardAt_div metric x u v).symm
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

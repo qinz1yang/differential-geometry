@@ -11,11 +11,11 @@ noncomputable section
 
 open Set Metric Function
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 universe u v
 
-namespace PointedBallApprox
+
 
 theorem exists_kleinerLott_with_product_coordinates {Xs : Type u} [MetricSpace Xs]
     {p₀ : Xs} {β a c : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (ha : 0 ≤ a) (ha1 : a < 1)
@@ -29,7 +29,7 @@ theorem exists_kleinerLott_with_product_coordinates {Xs : Type u} [MetricSpace X
         ∃ x, dist x p₀ ≤ β⁻¹ + β ∧ Real.sqrt ((s - Φ x) ^ 2 + (c * dT t (τ x)) ^ 2) < β / 4)
     {Y : Type v} [MetricSpace Y] (φT : T → Y) (hφT : Surjective φT)
     (hdY : ∀ t t', dist (φT t) (φT t') = c * dT t t') :
-    ∃ f : KleinerLottApprox p₀ (WithLp.toLp 2 ((0 : ℝ), φT (τ p₀))) β,
+    ∃ f : KleinerLottApproximation.KleinerLottApprox p₀ (WithLp.toLp 2 ((0 : ℝ), φT (τ p₀))) β,
       (∀ x, (f.toFun x).fst = Φ x) ∧
         ∀ x, dist x p₀ ≤ β⁻¹ + β → (f.toFun x).snd = φT (τ x) := by
   have hd : ∀ (u u' : ℝ) (t t' : T),
@@ -80,6 +80,6 @@ theorem exists_kleinerLott_with_product_coordinates {Xs : Type u} [MetricSpace X
     rw [hto]
     rfl
 
-end PointedBallApprox
 
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

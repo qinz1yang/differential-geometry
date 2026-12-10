@@ -5,31 +5,32 @@ import all DifferentialGeometry.Geometry.Flow.CurveShortening.HigherDerivativeRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureContractions
 public import DifferentialGeometry.Geometry.Curvature.ContractionBounds
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
 @[expose] public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 variable [CompleteSpace E] [SigmaCompactSpace M] [I.Boundaryless]
-    {J : RealTimeInterval} {a b s u : ℝ}
+    {J : TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-theorem CurveMap.curvature_forcing_abs_le_of_lower_derivative_bounds
-    (B : RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+theorem curvature_forcing_abs_le_of_lower_derivative_bounds
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {m : ℕ} (hm : 2 ≤ m) {C D ρ : ℝ} (hC : 1 ≤ C) (hD : 1 ≤ D) (hρ : 1 ≤ ρ)
     (W : c.Field (I := I)) (hW : W.SmoothOn (I := I) (Icc s u)) (x t : ℝ) (ht : t ∈ Icc s u)
-    (hambient : ∀ (kind : CurvatureTensorKind) (j : ℕ), j ≤ m + 1 →
+    (hambient : ∀ (kind : CurvatureContractions.CurvatureTensorKind) (j : ℕ), j ≤ m + 1 →
       Real.sqrt (normSq0S (B.family.metric t) (c.lift x t) (kind.arity + j)
         (kind.field B.family j t (c.lift x t))) ≤ C)
     (hjets : ∀ j < m, Real.sqrt (c.normSq B.family.metric
@@ -59,25 +60,25 @@ theorem CurveMap.curvature_forcing_abs_le_of_lower_derivative_bounds
     | succ j =>
       rw [c.iteratedDs_unitTangent_succ]
       exact hjets j (by omega)
-  have hbound (A : CurvatureContraction) (hA : A.Admissible (m + 3) (m + 2) (m + 1)) :
+  have hbound (A : CurvatureContractions.CurvatureContraction) (hA : A.Admissible (m + 3) (m + 2) (m + 1)) :
       |A.eval c B.family W x t| ≤ Y := by
     have hh := A.abs_eval_le_of_lower_derivative_bounds c B.family W hm hC hD hρ x t hambient hZ hA
     dsimp only at hh
     rw [c.iteratedDs_unitTangent_succ g m, c.iteratedDs_unitTangent_succ g (m + 1)] at hh
     exact hh
-  have hsum (L : List (ℝ × CurvatureContraction))
+  have hsum (L : List (ℝ × CurvatureContractions.CurvatureContraction))
       (hL : ∀ z ∈ L, z.2.Admissible (m + 3) (m + 2) (m + 1)) :
-      |CurvatureContraction.evalExpansion c B.family W L x t| ≤ (L.map (fun z => |z.1|)).sum * Y := by
+      |CurvatureContractions.CurvatureContraction.evalExpansion c B.family W L x t| ≤ (L.map (fun z => |z.1|)).sum * Y := by
     induction L with
-    | nil => simp [CurvatureContraction.evalExpansion]
+    | nil => simp [CurvatureContractions.CurvatureContraction.evalExpansion]
     | cons z L ih =>
-      simp only [CurvatureContraction.evalExpansion, List.map_cons, List.sum_cons]
+      simp only [CurvatureContractions.CurvatureContraction.evalExpansion, List.map_cons, List.sum_cons]
       have hz : |z.1 * z.2.eval c B.family W x t| ≤ |z.1| * Y := by
         rw [abs_mul]
         exact mul_le_mul_of_nonneg_left (hbound z.2 (hL z List.mem_cons_self)) (abs_nonneg _)
       exact (abs_add_le _ _).trans ((add_le_add hz
         (ih (fun v hv => hL v (List.mem_cons_of_mem z hv)))).trans_eq (by ring))
-  have hfull := hsum (curvatureForcingExpansion m) (curvature_forcing_expansion_admissible m)
+  have hfull := hsum (CurvatureContractions.curvatureForcingExpansion m) (curvature_forcing_expansion_admissible m)
   have hforce := c.curvature_forcing_eq_expansion B hsu hwindow hc m W hW x t ht
   dsimp only
   rw [hforce]
@@ -86,12 +87,12 @@ theorem CurveMap.curvature_forcing_abs_le_of_lower_derivative_bounds
   dsimp only [curvatureForcingConstant, Y] at *
   nlinarith only [hY]
 
-theorem CurveMap.iteratedDs_curvature_evolution_le_of_lower_derivative_bounds
-    (B : RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+theorem iteratedDs_curvature_evolution_le_of_lower_derivative_bounds
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {m : ℕ} (hm : 2 ≤ m) {C D ρ : ℝ} (hC : 1 ≤ C) (hD : 1 ≤ D) (hρ : 1 ≤ ρ)
     (x t : ℝ) (ht : t ∈ Icc s u)
-    (hambient : ∀ (kind : CurvatureTensorKind) (j : ℕ), j ≤ m + 1 →
+    (hambient : ∀ (kind : CurvatureContractions.CurvatureTensorKind) (j : ℕ), j ≤ m + 1 →
       Real.sqrt (normSq0S (B.family.metric t) (c.lift x t) (kind.arity + j)
         (kind.field B.family j t (c.lift x t))) ≤ C)
     (hjets : ∀ j < m, Real.sqrt (c.normSq B.family.metric
@@ -125,9 +126,9 @@ theorem CurveMap.iteratedDs_curvature_evolution_le_of_lower_derivative_bounds
   change (g t).inner (c.lift x t) (c.Dt g (Icc s u) (V m) x t - V (m + 2) x t) (V m x t) ≤
     K * (ρ ^ (m + 3) + ρ ^ 2 * z + ρ * w) * z at hforceU
   have hRic : -(C * z ^ 2) ≤ B.family.ricciAt t (c.lift x t) (vec2 (V m x t) (V m x t)) := by
-    have hb := abs_apply_le_sqrt_normSq_mul_prod (g t) (c.lift x t) 2
+    have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (g t) (c.lift x t) 2
       (B.family.ricciAt t (c.lift x t)) (vec2 (V m x t) (V m x t))
-    have hRic0 := hambient CurvatureTensorKind.ricci 0 (by omega)
+    have hRic0 := hambient CurvatureContractions.CurvatureTensorKind.ricci 0 (by omega)
     change Real.sqrt (normSq0S (g t) (c.lift x t) 2 (B.family.ricciAt t (c.lift x t))) ≤ C at hRic0
     have hh := hb.trans (mul_le_mul_of_nonneg_right hRic0 (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _))
     have hsq : (∏ i : Fin 2, Real.sqrt ((g t).inner (c.lift x t)
@@ -151,4 +152,4 @@ theorem CurveMap.iteratedDs_curvature_evolution_le_of_lower_derivative_bounds
   rw [hp] at hforceU
   nlinarith only [hforceU, hRic, hRicρ, sq_nonneg (w - K * ρ * z), sq_nonneg (ρ ^ (m + 2) - K * ρ * z)]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

@@ -7,10 +7,8 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationTer
 
 open DifferentialGeometry.Analysis.Integration
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -20,9 +18,9 @@ namespace DifferentialGeometry.Geometry.Operator
 noncomputable section
 
 open Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped _root_.Manifold ContDiff
 
 variable {M : Type*}
@@ -34,12 +32,12 @@ variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance Formula.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance Scalar.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem first_variation_integral_eq_pre_integration_by_parts
     [T2Space M] [SigmaCompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {scalarCurvaturePath gradPotentialNormSqPath potentialPath :
       Real -> M -> Real}
     {s0 : Real}
@@ -70,7 +68,7 @@ theorem first_variation_integral_eq_pre_integration_by_parts
             (gradPotentialNormSqPath s0))
           (fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         fFunctionalPreIntegrationByPartsIntegrand scalarCurvature lapPotential
           potentialVariation metricVariationTrace
@@ -86,7 +84,7 @@ theorem first_variation_integral_eq_pre_integration_by_parts
             (gradPotentialNormSqPath s0))
           (fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0))
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0))
         =
       ∫ x,
         expNegPotentialDensity potential x *
@@ -94,8 +92,8 @@ theorem first_variation_integral_eq_pre_integration_by_parts
             potentialVariation metricVariationTrace
             metricVariationRicciHess weightedDivergenceTrace shiftedTrace x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (G.metric s0)) := by
-      simp only [volumeMeasureFamily, metricFamilyForMeasure,
-        riemannianMeasureFamily, hscalar0, hgrad0, hpotential0]
+      simp only [Analysis.Integration.Measure.Family.volumeMeasureFamily, Analysis.Integration.Measure.Family.metricFamilyForMeasure,
+        Analysis.Integration.Measure.Family.riemannianMeasureFamily, hscalar0, hgrad0, hpotential0]
       apply integral_congr_ae
       exact Filter.Eventually.of_forall
         (expWeightedIntegralVariationIntegrand_eq_preIntegrationByParts (M := M)
@@ -119,7 +117,7 @@ theorem first_variation_integral_eq_pre_integration_by_parts
 
 theorem closed_integral_eq_pre_integration_by_parts
     [T2Space M] [SigmaCompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {s0 : Real}
     {scalarCurvature lapPotential potential
       potentialVariation metricVariationTrace metricVariationRicciHess
@@ -138,7 +136,7 @@ theorem closed_integral_eq_pre_integration_by_parts
           metricVariationTrace
           (fFunctionalClosedBracket scalarCurvature lapPotential)
           closedBracketVariation x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         fFunctionalPreIntegrationByPartsIntegrand scalarCurvature lapPotential
           potentialVariation metricVariationTrace
@@ -152,7 +150,7 @@ theorem closed_integral_eq_pre_integration_by_parts
           metricVariationTrace
           (fFunctionalClosedBracket scalarCurvature lapPotential)
           closedBracketVariation x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0))
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0))
         =
       ∫ x,
         expNegPotentialDensity potential x *
@@ -160,8 +158,8 @@ theorem closed_integral_eq_pre_integration_by_parts
             potentialVariation metricVariationTrace
             metricVariationRicciHess weightedDivergenceTrace shiftedTrace x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (G.metric s0)) := by
-      simp only [volumeMeasureFamily, metricFamilyForMeasure,
-        riemannianMeasureFamily]
+      simp only [Analysis.Integration.Measure.Family.volumeMeasureFamily, Analysis.Integration.Measure.Family.metricFamilyForMeasure,
+        Analysis.Integration.Measure.Family.riemannianMeasureFamily]
       apply integral_congr_ae
       exact Filter.Eventually.of_forall
         (expWeightedClosedVariationIntegrand_eq_preIntegrationByParts (M := M)
@@ -185,7 +183,7 @@ theorem closed_integral_eq_pre_integration_by_parts
 
 theorem first_variation_eq_pre_integration_by_parts_of_closed_bracket
     [T2Space M] [SigmaCompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {scalarCurvaturePath gradPotentialNormSqPath potentialPath :
       Real -> M -> Real}
     {s0 : Real}
@@ -205,13 +203,13 @@ theorem first_variation_eq_pre_integration_by_parts_of_closed_bracket
             (gradPotentialNormSqPath s0))
           (fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
           (fFunctionalClosedBracket scalarCurvature lapPotential)
           closedBracketVariation x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0))
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0))
     (hclosed_variation :
       ∀ x : M,
         closedBracketVariation x =
@@ -224,7 +222,7 @@ theorem first_variation_eq_pre_integration_by_parts_of_closed_bracket
             (gradPotentialNormSqPath s0))
           (fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         fFunctionalPreIntegrationByPartsIntegrand scalarCurvature lapPotential
           potentialVariation metricVariationTrace
@@ -308,7 +306,7 @@ theorem bracketClosed_eventually
 
 theorem closedCompare
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {scalarCurvaturePath lapPotentialPath gradPotentialNormSqPath
       potentialPath : Real -> M -> Real}
     {s0 : Real}
@@ -322,13 +320,13 @@ theorem closedCompare
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
               (gradPotentialNormSqPath s) x
-          ∂(volumeMeasureFamily (I := I) (M := M) G s)) =ᶠ[nhds s0]
+          ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s)) =ᶠ[nhds s0]
         fun s : Real =>
           ∫ x,
             expNegPotentialDensity (potentialPath s) x *
               fFunctionalClosedBracket (scalarCurvaturePath s)
                 (lapPotentialPath s) x
-            ∂(volumeMeasureFamily (I := I) (M := M) G s))
+            ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s))
     (hscalar_deriv :
       ∀ x : M,
         HasDerivAt (fun s : Real => scalarCurvaturePath s x)
@@ -347,18 +345,18 @@ theorem closedCompare
           (potentialVariation x) s0)
     (htrace :
       ∀ x : M,
-        traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
+        Analysis.Integration.Measure.Family.traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
-      MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G))
+      Analysis.Integration.Measure.Family.MetricFamilyRegularAt (I := I)
+        (Analysis.Integration.Measure.Family.metricFamilyForMeasure (I := I) (M := M) G))
     (horig_regularity :
-      FunctionRegularAt
+      Analysis.Integration.Measure.Family.FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
               (gradPotentialNormSqPath s) x))
     (hclosed_regularity :
-      FunctionRegularAt
+      Analysis.Integration.Measure.Family.FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
@@ -373,14 +371,14 @@ theorem closedCompare
             (gradPotentialNormSqPath s0))
           (fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
           (fFunctionalClosedBracket scalarCurvature lapPotential)
           (fFunctionalClosedBracketVariation scalarCurvatureVariation
             lapPotentialVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0) := by
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0) := by
   have horig :=
     fFunctionalBaseIntegral_hasDerivAt_at (I := I) (M := M) G
       hscalar_deriv hgrad_deriv hpotential_deriv htrace hmetric_regularity horig_regularity
@@ -395,7 +393,7 @@ theorem closedCompare
             expNegPotentialDensity (potentialPath s) x *
               fFunctionalBracket (scalarCurvaturePath s)
                 (gradPotentialNormSqPath s) x
-            ∂(volumeMeasureFamily (I := I) (M := M) G s))
+            ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s))
         (∫ x,
           expWeightedIntegralVariationIntegrand
             (potentialPath s0) potentialVariation metricVariationTrace
@@ -403,7 +401,7 @@ theorem closedCompare
               (lapPotentialPath s0))
             (fFunctionalClosedBracketVariation scalarCurvatureVariation
               lapPotentialVariation) x
-          ∂(volumeMeasureFamily (I := I) (M := M) G s0))
+          ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0))
         s0 :=
     hclosed.congr_of_eventuallyEq hbase_eq
   have hderiv_eq := horig.unique hclosed_orig
@@ -415,7 +413,7 @@ theorem closedCompare
             (gradPotentialNormSqPath s0))
           (fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0))
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0))
         =
       ∫ x,
         expWeightedIntegralVariationIntegrand
@@ -424,7 +422,7 @@ theorem closedCompare
             (lapPotentialPath s0))
           (fFunctionalClosedBracketVariation scalarCurvatureVariation
             lapPotentialVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0) := hderiv_eq
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0) := hderiv_eq
     _ =
       ∫ x,
         expWeightedIntegralVariationIntegrand potential potentialVariation
@@ -432,12 +430,12 @@ theorem closedCompare
           (fFunctionalClosedBracket scalarCurvature lapPotential)
           (fFunctionalClosedBracketVariation scalarCurvatureVariation
             lapPotentialVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0) := by
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0) := by
         simp [hpotential0, hscalar0, hlap0]
 
 theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {scalarCurvaturePath lapPotentialPath gradPotentialNormSqPath
       potentialPath : Real -> M -> Real}
     {s0 : Real}
@@ -455,13 +453,13 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
               (gradPotentialNormSqPath s) x
-          ∂(volumeMeasureFamily (I := I) (M := M) G s)) =ᶠ[nhds s0]
+          ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s)) =ᶠ[nhds s0]
         fun s : Real =>
           ∫ x,
             expNegPotentialDensity (potentialPath s) x *
               fFunctionalClosedBracket (scalarCurvaturePath s)
                 (lapPotentialPath s) x
-            ∂(volumeMeasureFamily (I := I) (M := M) G s))
+            ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s))
     (hscalar_deriv :
       ∀ x : M,
         HasDerivAt (fun s : Real => scalarCurvaturePath s x)
@@ -480,18 +478,18 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
           (potentialVariation x) s0)
     (htrace :
       ∀ x : M,
-        traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
+        Analysis.Integration.Measure.Family.traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
-      MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G))
+      Analysis.Integration.Measure.Family.MetricFamilyRegularAt (I := I)
+        (Analysis.Integration.Measure.Family.metricFamilyForMeasure (I := I) (M := M) G))
     (horig_regularity :
-      FunctionRegularAt
+      Analysis.Integration.Measure.Family.FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
               (gradPotentialNormSqPath s) x))
     (hclosed_regularity :
-      FunctionRegularAt
+      Analysis.Integration.Measure.Family.FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
@@ -512,7 +510,7 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
             (gradPotentialNormSqPath s0))
           (fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         fFunctionalPreIntegrationByPartsIntegrand scalarCurvature lapPotential
           potentialVariation metricVariationTrace
@@ -528,7 +526,7 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
 
 theorem first_variation_eq_pre_integration_by_parts
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {scalarCurvaturePath lapPotentialPath gradPotentialNormSqPath
       potentialPath : Real -> M -> Real}
     {s0 : Real}
@@ -545,20 +543,20 @@ theorem first_variation_eq_pre_integration_by_parts
         AEMeasurable
           (fun x : M =>
             ENNReal.ofReal (expNegPotentialDensity (potentialPath s) x))
-          (volumeMeasureFamily (I := I) (M := M) G s))
+          (Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s))
     (hibp_near :
       ∀ᶠ s in nhds s0,
         (∫ x,
           fFunctionalBracket (scalarCurvaturePath s)
             (gradPotentialNormSqPath s) x
           ∂(expNegPotentialWeightedMeasure
-              (volumeMeasureFamily (I := I) (M := M) G s)
+              (Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s)
               (potentialPath s))) =
         ∫ x,
           fFunctionalClosedBracket (scalarCurvaturePath s)
             (lapPotentialPath s) x
           ∂(expNegPotentialWeightedMeasure
-              (volumeMeasureFamily (I := I) (M := M) G s)
+              (Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s)
               (potentialPath s)))
     (hscalar_deriv :
       ∀ x : M,
@@ -578,18 +576,18 @@ theorem first_variation_eq_pre_integration_by_parts
           (potentialVariation x) s0)
     (htrace :
       ∀ x : M,
-        traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
+        Analysis.Integration.Measure.Family.traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
-      MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G))
+      Analysis.Integration.Measure.Family.MetricFamilyRegularAt (I := I)
+        (Analysis.Integration.Measure.Family.metricFamilyForMeasure (I := I) (M := M) G))
     (horig_regularity :
-      FunctionRegularAt
+      Analysis.Integration.Measure.Family.FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
               (gradPotentialNormSqPath s) x))
     (hclosed_regularity :
-      FunctionRegularAt
+      Analysis.Integration.Measure.Family.FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
@@ -610,7 +608,7 @@ theorem first_variation_eq_pre_integration_by_parts
             (gradPotentialNormSqPath s0))
           (fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
+        ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         fFunctionalPreIntegrationByPartsIntegrand scalarCurvature lapPotential
           potentialVariation metricVariationTrace
@@ -621,7 +619,7 @@ theorem first_variation_eq_pre_integration_by_parts
   apply first_variation_eq_pre_integration_by_parts_of_weighted_divergence (I := I) (M := M) G hmeas0
   · exact bracketClosed_eventually
       (M := M)
-      (muPath := volumeMeasureFamily (I := I) (M := M) G)
+      (muPath := Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G)
       (scalarCurvaturePath := scalarCurvaturePath)
       (lapPotentialPath := lapPotentialPath)
       (gradPotentialNormSqPath := gradPotentialNormSqPath)
@@ -688,12 +686,12 @@ theorem fFunctionalFirstVariationFormula_of_trace_vector
           (riemannianVolumeMeasure (I := I) (M := M) g) potential))
     (hdivTrace :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.divergenceG
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG
             (I := I) g traceVec x =
           rawTrace x)
     (hactionTrace :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+        DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
             (I := I) traceVec potential x =
           actionTrace x)
     (hweighted :
@@ -799,7 +797,7 @@ theorem fFunctionalFirstVariationFormula_of_trace_vector
 theorem fFunctionalFirstVariationFormula_of_connection_trace_field
     [I.Boundaryless] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     {firstVariation : Real}
     {scalarCurvature lapPotential gradPotentialNormSq potential
@@ -844,12 +842,12 @@ theorem fFunctionalFirstVariationFormula_of_connection_trace_field
           (riemannianVolumeMeasure (I := I) (M := M) g) potential))
     (hdivTrace :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.divergenceG
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG
             (I := I) g (connTraceField (I := I) g A) x =
           rawTrace x)
     (hactionTrace :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+        DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
             (I := I) (connTraceField (I := I) g A) potential x =
           actionTrace x)
     (hweighted :
@@ -891,7 +889,7 @@ theorem fFunctionalFirstVariationFormula_of_connection_trace_field
 theorem fFunctionalFirstVariationFormula_of_connection_trace_components
     [I.Boundaryless] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     {firstVariation : Real}
     {scalarCurvature lapPotential gradPotentialNormSq potential
@@ -978,7 +976,7 @@ theorem fFunctionalFirstVariationFormula_of_connection_trace_components
 theorem fFunctionalFirstVariationFormula_of_christoffel_variation_components
     [I.Boundaryless] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (nablaChristoffelVariation :
       M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
@@ -1045,10 +1043,10 @@ theorem fFunctionalFirstVariationFormula_of_christoffel_variation_components
         mvfderiv (I := I) potential x (coordinateFrameAt (I := I) x p x) =
           gradPotential x p)
     (hzero : ∀ x : M, ∀ d i j : CoordinateIdx (𝕜 := Real) E,
-      inverseMetricCovDerivForMetricCompInFrame
+      MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame
         (I := I)
         (fun y : M => fun a b : CoordinateIdx (𝕜 := Real) E =>
-          inverseMetricFlatModelInChartComponent (I := I) g x a b
+          MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x a b
             (extChartAt I x y))
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x)
@@ -1059,7 +1057,7 @@ theorem fFunctionalFirstVariationFormula_of_christoffel_variation_components
         mvfderiv (I := I) (compFun (I := I) A x k i j) x
             (coordinateFrameAt (I := I) x d x) +
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame
+            Connection.christoffelSymbolInFrame
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k *
@@ -1069,7 +1067,7 @@ theorem fFunctionalFirstVariationFormula_of_christoffel_variation_components
                 (A x) (fun _ : Fin 1 => a)
                 (fun q : Fin 2 => if q = 0 then i else j)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame
+            Connection.christoffelSymbolInFrame
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
@@ -1079,7 +1077,7 @@ theorem fFunctionalFirstVariationFormula_of_christoffel_variation_components
                 (A x) (fun _ : Fin 1 => k)
                 (fun q : Fin 2 => if q = 0 then a else j)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame
+            Connection.christoffelSymbolInFrame
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
@@ -1089,10 +1087,10 @@ theorem fFunctionalFirstVariationFormula_of_christoffel_variation_components
                 (A x) (fun _ : Fin 1 => k)
                 (fun q : Fin 2 => if q = 0 then i else a)))
     (hGamma : ∀ x : M, ∀ d a k : CoordinateIdx (𝕜 := Real) E,
-      christoffelSymbolInFrame (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+      Connection.christoffelSymbolInFrame (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k =
-      christoffelSymbolInFrame (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+      Connection.christoffelSymbolInFrame (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x a d k)
     (hlap :
@@ -1147,10 +1145,10 @@ theorem fFunctionalFirstVariationFormula_of_christoffel_variation_components
 
 theorem fFunctionalFirstVariationFormula_of_metric_connection_family
     [I.Boundaryless] [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     {s0 : Real}
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (nablaChristoffelVariation :
       M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
@@ -1181,26 +1179,26 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
               (gradPotentialNormSqPath s0))
             (fFunctionalBracketVariation scalarCurvatureVariation
               gradPotentialNormSqVariation) x
-          ∂(volumeMeasureFamily (I := I) (M := M) G s0))
+          ∂(Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s0))
     (hmeas_near :
       ∀ᶠ s in nhds s0,
         AEMeasurable
           (fun x : M =>
             ENNReal.ofReal (expNegPotentialDensity (potentialPath s) x))
-          (volumeMeasureFamily (I := I) (M := M) G s))
+          (Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s))
     (hibp_near :
       ∀ᶠ s in nhds s0,
         (∫ x,
           fFunctionalBracket (scalarCurvaturePath s)
             (gradPotentialNormSqPath s) x
           ∂(expNegPotentialWeightedMeasure
-              (volumeMeasureFamily (I := I) (M := M) G s)
+              (Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s)
               (potentialPath s))) =
         ∫ x,
           fFunctionalClosedBracket (scalarCurvaturePath s)
             (lapPotentialPath s) x
           ∂(expNegPotentialWeightedMeasure
-              (volumeMeasureFamily (I := I) (M := M) G s)
+              (Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G s)
               (potentialPath s)))
     (hscalar_deriv :
       ∀ x : M,
@@ -1220,18 +1218,18 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
           (potentialVariation x) s0)
     (htrace :
       ∀ x : M,
-        traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
+        Analysis.Integration.Measure.Family.traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
-      MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G))
+      Analysis.Integration.Measure.Family.MetricFamilyRegularAt (I := I)
+        (Analysis.Integration.Measure.Family.metricFamilyForMeasure (I := I) (M := M) G))
     (horig_regularity :
-      FunctionRegularAt
+      Analysis.Integration.Measure.Family.FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
               (gradPotentialNormSqPath s) x))
     (hclosed_regularity :
-      FunctionRegularAt
+      Analysis.Integration.Measure.Family.FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
@@ -1284,10 +1282,10 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
         mvfderiv (I := I) potential x (coordinateFrameAt (I := I) x p x) =
           gradPotential x p)
     (hzero : ∀ x : M, ∀ d i j : CoordinateIdx (𝕜 := Real) E,
-      inverseMetricCovDerivForMetricCompInFrame
+      MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame
         (I := I)
         (fun y : M => fun a b : CoordinateIdx (𝕜 := Real) E =>
-          inverseMetricFlatModelInChartComponent (I := I) (G.metric s0) x a b
+          MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) (G.metric s0) x a b
             (extChartAt I x y))
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G.metric s0))
         (coordinateFrameAt (I := I) x)
@@ -1298,7 +1296,7 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
         mvfderiv (I := I) (compFun (I := I) A x k i j) x
             (coordinateFrameAt (I := I) x d x) +
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame
+            Connection.christoffelSymbolInFrame
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G.metric s0))
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k *
@@ -1308,7 +1306,7 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
                 (A x) (fun _ : Fin 1 => a)
                 (fun q : Fin 2 => if q = 0 then i else j)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame
+            Connection.christoffelSymbolInFrame
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G.metric s0))
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
@@ -1318,7 +1316,7 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
                 (A x) (fun _ : Fin 1 => k)
                 (fun q : Fin 2 => if q = 0 then a else j)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame
+            Connection.christoffelSymbolInFrame
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G.metric s0))
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
@@ -1328,11 +1326,11 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
                 (A x) (fun _ : Fin 1 => k)
                 (fun q : Fin 2 => if q = 0 then i else a)))
     (hGamma : ∀ x : M, ∀ d a k : CoordinateIdx (𝕜 := Real) E,
-      christoffelSymbolInFrame
+      Connection.christoffelSymbolInFrame
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G.metric s0))
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k =
-      christoffelSymbolInFrame
+      Connection.christoffelSymbolInFrame
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G.metric s0))
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x a d k)

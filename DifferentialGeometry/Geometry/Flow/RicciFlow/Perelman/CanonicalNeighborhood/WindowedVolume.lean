@@ -14,35 +14,35 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.Surgery
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 theorem windowedVolumeTransport
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S D x t)
-    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hbuffer : 2 * C1 ≤ modelRadius delta) (μ : ℝ)
     (hmodel : ENNReal.ofReal μ ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel W.model.M (W.model.S.metric 0) K.domain.carrier) :
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.model.M (W.model.S.metric 0) K.domain.carrier) :
     ENNReal.ofReal (Real.sqrt ((1 - delta) ^ 3) * μ /
         (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) := by
   let gm := W.model.S.metric 0
-  let V := riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) gm W.model.basepoint (modelRadius delta)
+  let V := riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) gm W.model.basepoint (modelRadius delta)
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hr : K.radius ≤ C1 := by
     simpa only [hbase, Real.sqrt_one, div_one] using K.radius_upper
@@ -50,7 +50,7 @@ theorem windowedVolumeTransport
     K.inside_ball.trans (riemannianBallOf_mono gm W.model.basepoint (by linarith))
   have hVopen : IsOpen V := isOpen_lt
     (continuous_riemannianEDist gm W.model.basepoint) continuous_const
-  have hVU : V ⊆ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) gm W.model.basepoint (modelRadius delta) :=
+  have hVU : V ⊆ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) gm W.model.basepoint (modelRadius delta) :=
     fun _ hy => (show riemannianEDistOf gm W.model.basepoint _ <
       ENNReal.ofReal (modelRadius delta) from hy).le
   have hVsrc : V ⊆ W.embedding.source :=
@@ -58,11 +58,11 @@ theorem windowedVolumeTransport
       (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
-  have hge := Geometry.Metric.Comparison.MetricComparisonOn.volume_image_ge W.embedding W.comparison ht0
+  have hge := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.volume_image_ge W.embedding W.comparison ht0
     W.eps_pos.le W.eps_lt_one hVopen hVU hVsrc K.domain.compact hKV
   simp only [rescaledMetric, parabolicTime_zero] at hge
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hscale := volume_scale_apply (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) W.scalar_pos
+  have hscale := volume_scale_apply (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) W.scalar_pos
     (S.metric t) (W.embedding '' K.domain.carrier)
   rw [hdim] at hscale hge
   have hpow : ENNReal.ofReal (Real.sqrt (S.scalar t x)) ^ 3 =
@@ -73,7 +73,7 @@ theorem windowedVolumeTransport
       Real.sqrt (S.scalar t x) ^ 2 * Real.sqrt (S.scalar t x) by ring,
       Real.sq_sqrt W.scalar_pos.le]
   have hchain : ENNReal.ofReal (Real.sqrt ((1 - delta) ^ 3) * μ) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) *
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) *
         ENNReal.ofReal (S.scalar t x * Real.sqrt (S.scalar t x)) := by
     rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
     exact (mul_le_mul' le_rfl hmodel).trans (hge.trans_eq (by rw [hscale, hpow, mul_comm]))
@@ -86,22 +86,22 @@ theorem windowedVolumeTransport
 
 theorem sourcedCanonicalDomainVolume {δ κ ε C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness δ κ S D x t)
-    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) ε C1 C2 W.model.basepoint 0)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) ε C1 C2 W.model.basepoint 0)
     (hbuffer : 2 * C1 ≤ modelRadius δ) :
     ENNReal.ofReal (Real.sqrt ((1 - δ)^3) * (κ * (C2⁻¹)^3) /
       (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) :=
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) :=
   windowedVolumeTransport W K hbuffer _
     (canonicalModelDomainVolume W.model W.model_ancient W.model_scalar_base K)
 
 theorem sourcedWholeComponentVolume {δ κ ε C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness δ κ S D x t)
-    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) ε C1 C2 W.model.basepoint 0)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) ε C1 C2 W.model.basepoint 0)
     (hδ : δ ≤ 1 / 2) (hbuffer : 2 * C1 ≤ modelRadius δ)
     (hwhole : K.domain.carrier = connectedComponent W.model.basepoint) :
     ENNReal.ofReal ((κ * (C2⁻¹)^3 / 4) /
       (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (connectedComponent x) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) (connectedComponent x) := by
   have hvol := sourcedCanonicalDomainVolume W K hbuffer
   rw [W.image_canonical_domain_eq_connectedComponent K hbuffer hwhole] at hvol
   refine (ENNReal.ofReal_le_ofReal ?_).trans hvol
@@ -119,19 +119,19 @@ theorem sourcedWholeComponentVolume {δ κ ε C1 C2 : ℝ} {x : M} {t : ℝ}
 
 theorem exists_ball_volume_from_kappa_model (κ Cm1 Cm2 Cs1 Cs2 : ℝ)
     (hκ : 0 < κ) (hCm2 : 0 < Cm2) :
-    ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier)}
+    ∃ k : ℝ, 0 < k ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
+      {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.Carrier)}
       {δ εm εs : ℝ} {x : P.Carrier} {t : ℝ}
       (W : WindowedModelWitness δ κ S D x t)
-      (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) εm Cm1 Cm2 W.model.basepoint 0)
-      (V : Geometry.Neck.SpatialCanonicalWitness (S.metric t) εs Cs1 Cs2 x),
+      (K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) εm Cm1 Cm2 W.model.basepoint 0)
+      (V : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.metric t) εs Cs1 Cs2 x),
       δ ≤ 1 / 2 → 2 * Cm1 ≤ modelRadius δ →
       K.domain.carrier = connectedComponent W.model.basepoint →
       V.domain.carrier = connectedComponent x →
       ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ 1 →
       ENNReal.ofReal (k * r ^ 3) ≤
-        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier (S.metric t)
+        riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier (S.metric t)
           (riemannianBallOf (S.metric t) x r) := by
   have hν : 0 < κ * (Cm2⁻¹)^3 / 4 := by positivity
   obtain ⟨k,hk,hball⟩ :=
@@ -142,4 +142,4 @@ theorem exists_ball_volume_from_kappa_model (κ Cm1 Cm2 Cs1 Cs2 : ℝ)
   rw [hVwhole]
   exact sourcedWholeComponentVolume W K hδ hbuffer hwhole
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -40,10 +40,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private theorem scalar_data_terminal_transport
-    {P Q D M : OrientedThreeStage.{u}}
-    (X : SmoothCutCapTransition P Q D M)
+    {P Q D M : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D M)
     (U V : TopologicalSpace.Opens P.Carrier) (hUV : U = V)
-    (g : SmoothRiemannianMetric ThreeModel U) (output : Q.Metric)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U) (output : Q.Metric)
     (i : C((X.retainedCoreOpens : Type u), U))
     (i' : C((X.retainedCoreOpens : Type u), V))
     (hi : ∀ x, (i x).1 = x.1.1) (hi' : ∀ x, (i' x).1 = x.1.1)
@@ -62,7 +62,7 @@ private theorem scalar_data_terminal_transport
   exact h
 
 theorem hasUniformDistanceScalar_translateRetainedCoreEvent
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     (h : E.toMetricCutCapEvent.HasUniformDistanceScalar C) :
     (translateRetainedCoreEvent E c).toMetricCutCapEvent.HasUniformDistanceScalar C := by
@@ -73,7 +73,7 @@ theorem hasUniformDistanceScalar_translateRetainedCoreEvent
     E.oldTerminal_eq (translateRetainedCoreEvent E c).oldTerminal_eq E.oldOutput h
 
 private theorem hasUniformDistanceScalar_of_retained_event_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s)
     {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}
     (hE : HEq E' E) (h : E.toMetricCutCapEvent.HasUniformDistanceScalar C) :
@@ -146,7 +146,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 structure ScaffoldState (p₀ : CutoffParameters)
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (ε : ℝ) (n : ℕ) where
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (ε : ℝ) (n : ℕ) where
   history : RetainedCoreHistory.{u}
   initial : InitialIdentification P g history.toHistory
   horizon_eq : history.horizon = (n : ℝ)
@@ -164,7 +164,7 @@ structure ScaffoldState (p₀ : CutoffParameters)
   noncollapsed : history.NoncollapsedBefore kappa ε history.horizon
 
 structure ScaffoldSuccessor {p₀ : CutoffParameters}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {ε : ℝ} {n : ℕ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {ε : ℝ} {n : ℕ}
     (L : ScaffoldState p₀ P g ε n) (R : ScaffoldState p₀ P g ε (n + 1)) : Prop where
   initial_prefix : L.initial.IsPrefixOf R.initial
   count_le : L.history.eventCount ≤ R.history.eventCount
@@ -180,7 +180,7 @@ structure ScaffoldSuccessor {p₀ : CutoffParameters}
     HEq (R.records (i.castLE count_le)).static (L.records i).static
 
 theorem all_record_fields_of_successors
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : RetainedCoreObservationTower P g) (p : ℕ → CutoffParameters)
     (R : ∀ n : ℕ, ∀ i : Fin (T.history n).eventCount,
       GeometricCutoffRecord (T.history n).toHistory i (p n))
@@ -249,7 +249,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 theorem eventually_mul_lt_raw_neck_scale_of_nominalRadius_le
-    (histories : ℕ → ObservedHistory.{u}) (q : CutoffParameters)
+    (histories : ℕ → EventData.ObservedHistory.{u}) (q : CutoffParameters)
     (records : ∀ n, ∀ i : Fin (histories n).eventCount,
       GeometricCutoffRecord (histories n) i q)
     (hdecay : Filter.Tendsto q.delta Filter.atTop (nhds (0 : ℝ)))
@@ -262,7 +262,7 @@ theorem eventually_mul_lt_raw_neck_scale_of_nominalRadius_le
       ∀ t : ℝ, T₀ ≤ t → ∀ n : ℕ,
       ∀ i : Fin (histories n).eventCount,
         (histories n).time i.succ ∈ Icc (t / 2) t →
-      ∀ {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ}
+      ∀ {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ}
         {b : ((histories n).event i).RetainedBoundaryIndex}
         (raw : ((histories n).event i).PresentedStaticCap fixed Dbig m ζ b),
         raw.neck.scale = ((records n i).static b).neck.scale →
@@ -317,7 +317,6 @@ noncomputable section
 open Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery
@@ -344,7 +343,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 universe u
 
 def activation (n : ℕ) : ℝ := (5 / 6 : ℝ) * 3 ^ n
@@ -362,7 +361,7 @@ theorem activation_strictMono : StrictMono activation := by
   rw [activation_succ]
   linarith [activation_pos n]
 
-end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 end
 
 end PreparedSpatialRecentCutoffSource

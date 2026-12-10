@@ -84,8 +84,8 @@ theorem riemannianCurveELength_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     _ = (C : ℝ≥0∞) * ENNReal.ofReal (b - a) := by
       rw [lintegral_const, Measure.restrict_apply_univ, Real.volume_Icc]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem riemannianCurveELength_eq_pathELength (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (a b : ℝ) :

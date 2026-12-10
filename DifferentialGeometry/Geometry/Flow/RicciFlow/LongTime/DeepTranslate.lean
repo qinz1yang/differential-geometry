@@ -14,7 +14,7 @@ open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -27,12 +27,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (castStageMap castStageMap_
 
 open DifferentialGeometry.RicciFlow.Surgery (translated_crossing_transport translated_metric_transport)
 
-def AffineEventPrefix.translateBackwardNeckDeep
+def _root_.DifferentialGeometry.RicciFlow.Surgery.AffineEventPrefix.translateBackwardNeckDeep
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
-    (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) (hc : 0 ≤ c)
+    (A : Surgery.AffineEventPrefix K J c offset (Fin.last K.eventCount)) (hc : 0 ≤ c)
     {i : Fin K.eventCount} {δ r θ : ℝ} {k : ℕ}
-    {N : NormalizedNeck (K.coreEvent i).terminal.metric δ k}
-    {N' : NormalizedNeck (J.coreEvent (A.eventIndex i)).terminal.metric δ k}
+    {N : StaticCap.NormalizedNeck (K.coreEvent i).terminal.metric δ k}
+    {N' : StaticCap.NormalizedNeck (J.coreEvent (A.eventIndex i)).terminal.metric δ k}
     (hneck : HEq N' N) (D : IncomingBackwardNeckDeep K.toHistory i N r θ) :
     IncomingBackwardNeckDeep J.toHistory (A.eventIndex i) N' r θ := by
   have hcount := A.count_eq
@@ -61,7 +61,7 @@ def AffineEventPrefix.translateBackwardNeckDeep
       A.eventIndex (old j hj ha) = j := by
     apply Fin.ext
     have := after j ha
-    simp only [AffineEventPrefix.eventIndex, old, Fin.val_mk]
+    simp only [Surgery.AffineEventPrefix.eventIndex, old, Fin.val_mk]
     omega
   have old_le (j : Fin J.eventCount) (hj : j.val ≤ (A.eventIndex i).val)
       (ha : J.time (A.eventIndex i).succ - θ * r ^ 2 < J.time j.succ) :
@@ -84,7 +84,7 @@ def AffineEventPrefix.translateBackwardNeckDeep
     linarith
   let deepChart (j : Fin J.eventCount) (hj : j.val ≤ (A.eventIndex i).val)
       (ha : J.time (A.eventIndex i).succ - θ * r ^ 2 < J.time j.succ) :
-      C(neckBuffer δ, (J.stage j.castSucc).Carrier) :=
+      C(StaticCap.neckBuffer δ, (J.stage j.castSucc).Carrier) :=
     castStageMap
       ((congrArg (fun l : Fin J.eventCount => J.stage l.castSucc)
         (index_old j hj ha)).symm.trans (A.stage_eq (old j hj ha).castSucc)).symm
@@ -143,7 +143,7 @@ def AffineEventPrefix.translateBackwardNeckDeep
     have hstagen : J.stage next.castSucc = K.stage next₀.castSucc :=
       (congrArg (fun l : Fin J.eventCount => J.stage l.castSucc) heqn).symm.trans
         (A.stage_eq next₀.castSucc)
-    have hev : HEq (J.coreEvent j) (translateRetainedCoreEvent (K.coreEvent j₀) c) :=
+    have hev : HEq (J.coreEvent j) (Surgery.translateRetainedCoreEvent (K.coreEvent j₀) c) :=
       (congr_arg_heq J.coreEvent heqj).symm.trans (A.event_heq j₀)
     have hstart : J.time j.castSucc = K.time j₀.castSucc + c :=
       (congrArg (fun l : Fin J.eventCount => J.time l.castSucc) heqj).symm.trans
@@ -195,7 +195,7 @@ def AffineEventPrefix.translateBackwardNeckDeep
       (congrArg (fun l : Fin J.eventCount => J.time l.castSucc) hindex).symm.trans
         (A.time_eq j₀.castSucc)
     have hend : J.time j.succ = K.time j₀.succ + c := old_time j hj ha
-    have hev : HEq (J.coreEvent j) (translateRetainedCoreEvent (K.coreEvent j₀) c) :=
+    have hev : HEq (J.coreEvent j) (Surgery.translateRetainedCoreEvent (K.coreEvent j₀) c) :=
       (congr_arg_heq J.coreEvent hindex).symm.trans (A.event_heq j₀)
     have hlo₀ : K.time j₀.castSucc ≤ K.time i.succ + r ^ 2 * v := by
       change J.time j.castSucc ≤ J.time (A.eventIndex i).succ + r ^ 2 * v at hlo
@@ -214,6 +214,6 @@ def AffineEventPrefix.translateBackwardNeckDeep
     exact (D.deep_metric_on_slab j₀ (old_le j hj ha) (old_left j hj ha)
       v hv hlo₀ hhi₀ x V W).trans (congrArg ((r ^ 2)⁻¹ * ·) hmetric.symm)
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

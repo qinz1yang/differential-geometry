@@ -97,7 +97,7 @@ theorem IsPLTorus.exists_firstHomology_equiv_prod_of_nonseparating {T G : Set E3
         e (integralSingularHomologyMap 1
           (⟨inclusion hGT, continuous_inclusion hGT⟩ : C(G, T)) a) = (a, 0) := by
   obtain ⟨J, Q, f, q, -, hQ, hf, hq, hfib⟩ :=
-    exists_product_chart_nonseparating hT hG hGT hnonsep
+    ThreeManifold.exists_product_chart_nonseparating hT hG hGT hnonsep
   obtain ⟨e, he⟩ := exists_homeomorph_pinned_product hf hq hfib hGT
   obtain ⟨eQ⟩ := hQ.nonempty_integralSingularHomology_one_equiv_int
   let _ : PathConnectedSpace G := isPathConnected_iff_pathConnectedSpace.mp hG.isPathConnected_one
@@ -132,7 +132,7 @@ theorem IsPLTorus.exists_homotopic_inclusion_in_complement {T G : Set E3}
         ((⟨inclusion sdiff_subset, continuous_inclusion sdiff_subset⟩ : C(↥(T \ G), T)).comp j)
         (⟨inclusion hGT, continuous_inclusion hGT⟩ : C(G, T)) := by
   obtain ⟨J, Q, f, q, -, hQ, hf, hq, hfib⟩ :=
-    exists_product_chart_nonseparating hT hG hGT hnonsep
+    ThreeManifold.exists_product_chart_nonseparating hT hG hGT hnonsep
   obtain ⟨e, he⟩ := exists_homeomorph_pinned_product hf hq hfib hGT
   obtain ⟨a, ha, b, hb, hab⟩ := exists_ne_mem_of_isPLSphere_one hQ
   have hne : ∃ q' : Q, q' ≠ (⟨q, hq⟩ : Q) := by

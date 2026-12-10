@@ -12,19 +12,19 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open DifferentialGeometry (SmoothRiemannianMetric)
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Stability
 
 universe u
 
 def localStabilityPointwiseVanishing
     (L : ℕ → ℝ) (v : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
+    (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m → ∀ ε : ℝ, 0 < ε →
     ∃ N : ℕ, ∀ i : ℕ, N ≤ i → ∀ r : ℝ, ∀ hr : r ≤ L i,
       ∀ u ∈ Set.Icc (0 : ℝ) (v i), ∀ a : ℕ, a ≤ m →
@@ -38,8 +38,8 @@ def IsLocalStabilityPointwiseVanishingInput : Prop :=
     ∀ (L : ℕ → ℝ) (_hLpos : ∀ i, 0 < L i) (_hLtop : Tendsto L atTop atTop)
       (v : ℕ → ℝ) (hv : ∀ i, 0 < v i) (_hvθ : ∀ i, v i ≤ θ)
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-      (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
-      (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
+      (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
+      (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
         curvatureNormSq ((ℓ i).metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -68,13 +68,13 @@ theorem metricDerivNorm_restrictOpenOfSubset_le_of_supOn_le
         (γ.restrictOpen (ModelBall r)) (γ.restrictOpen (ModelBall r)) x ≤ ε := by
   let : SigmaCompactSpace ↥(ModelBall L) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall L).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall L).isOpen)
   have hγ : γ.restrictOpen (ModelBall r) =
       (γ.restrictOpen (ModelBall L)).restrictOpenOfSubset (modelBall_mono hr) :=
     (SmoothRiemannianMetric.restrictOpen_flat (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) γ
       (modelBall_mono hr)).symm
   intro a ha x hx
-  rw [hγ, metricDerivNorm_flat (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (modelBall_mono hr) g
+  rw [hγ, DerivativeNorm.Flat.metricDerivNorm_flat (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (modelBall_mono hr) g
     (γ.restrictOpen (ModelBall L)) (γ.restrictOpen (ModelBall L)) a x]
   exact (le_csSup hbdd ⟨a, ha, TopologicalSpace.Opens.inclusion (modelBall_mono hr) x,
     hx, rfl⟩).trans hsup
@@ -82,7 +82,7 @@ theorem metricDerivNorm_restrictOpenOfSubset_le_of_supOn_le
 def localStabilityReferenceJetBounded
     (L : ℕ → ℝ) (v : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
+    (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, ∀ i : ℕ, ∀ u ∈ Set.Icc (0 : ℝ) (v i),
     BddAbove {s : ℝ | ∃ a : ℕ, a ≤ m ∧ ∃ x : ↥(ModelBall (L i)),
       (x : (EuclideanSpace ℝ (Fin 3))) ∈ A ∧
@@ -94,8 +94,8 @@ def IsLocalStabilityReferenceJetBoundedInput : Prop :=
     ∀ (L : ℕ → ℝ) (_hLpos : ∀ i, 0 < L i) (_hLtop : Tendsto L atTop atTop)
       (v : ℕ → ℝ) (hv : ∀ i, 0 < v i) (_hvθ : ∀ i, v i ≤ θ)
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-      (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
-      (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
+      (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
+      (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
         curvatureNormSq ((ℓ i).metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -106,7 +106,7 @@ def IsLocalStabilityReferenceJetBoundedInput : Prop :=
 theorem localStabilityPointwiseVanishing_of_vanishing_of_referenceJetBounded
     {L : ℕ → ℝ} {v : ℕ → ℝ}
     {γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3))}
-    {ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
+    {ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
     (hb : localStabilitySlabDerivativeBound L v γ ℓ)
     (hbdd : localStabilityReferenceJetBounded L v γ ℓ)
     (h : localStabilityConclusion L v γ ℓ) :
@@ -134,4 +134,4 @@ theorem isLocalStabilityInput_of_windowSlabInput_of_slabDerivativeBoundInput_of_
         (isLocalStabilityVanishingInput_of_windowSlabInput_of_slabDerivativeBoundInput
           hb hδ h θ hθ hθ1 K hK L hLpos hLtop v hv hvθ γ ℓ hsol hcurv hjet))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Stability

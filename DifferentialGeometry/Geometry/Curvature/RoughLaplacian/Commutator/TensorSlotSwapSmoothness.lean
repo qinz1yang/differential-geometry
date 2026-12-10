@@ -5,23 +5,17 @@ public import DifferentialGeometry.Geometry.Operator.TensorHom.SectionCalculus
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.TensorMultilinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -62,10 +56,10 @@ private theorem tangentBilinFlip_curry_apply_apply_contMDiff (r t : ℕ) :
     tensorRSBundleFiber r (t + 2)
   intro Z Yv Yu
   have hA :=
-    (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r (t + 1)).comp Z.contMDiff
+    (Reindexing.covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r (t + 1)).comp Z.contMDiff
   have h1 := ContMDiff.clm_bundle_apply (b := id) hA Yu.contMDiff
   have h2 :=
-    (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r t).comp h1
+    (Reindexing.covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r t).comp h1
   have h3 := ContMDiff.clm_bundle_apply (b := id) h2 Yv.contMDiff
   refine h3.congr ?_
   intro x
@@ -132,7 +126,7 @@ private theorem swapTwoCurryFib_apply_contMDiff (r t : ℕ) :
         (E := fun z : M => TensorRSSpace r (t + 1) I z) x
         (swapTwoCurryFib (I := I) (M := M) r t x (Z x) (Yv x))) := by
   intro Z Yv
-  exact covGradBundleEquiv_section_contMDiff (I := I) (M := M) r t
+  exact Operator.TensorHom.covGradBundleEquiv_section_contMDiff (I := I) (M := M) r t
     (fun x : M => tangentBilinFlip (I := I) (M := M)
       (curryLastTwoTensorSlots (I := I) (M := M) r t x (Z x)) (Yv x))
     (tangentBilinFlip_curry_apply_contMDiff (I := I) (M := M) r t Z Yv)
@@ -178,7 +172,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 omit [T2Space M] in
 private lemma swapTwoFib_fromCurry (r t : ℕ) (x : M)
     (T : TensorRSSpace r (t + 2) I x) :
-    covGradBundleEquiv (I := I) (M := M) r (t + 1) x
+    Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x
         (swapTwoCurryFib (I := I) (M := M) r t x T) =
       swapTwoFib (I := I) (M := M) r t x T :=
   (swapTwoFib_apply (I := I) (M := M) r t x T).symm
@@ -217,16 +211,16 @@ private theorem swapTwoFib_apply_contMDiff (r t : ℕ) :
   let := tensorRSBundleTopology (I := I) (M := M) r (t + 1)
   let := tensorRSBundleFiber (I := I) (M := M) r (t + 1)
   have hcomp : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r (t + 2) ℝ E)) ∞
-      ((covGradBundleSmoothEquiv (I := I) (M := M) r (t + 1)).toDiffeomorph ∘
+      ((Reindexing.covGradBundleSmoothEquiv (I := I) (M := M) r (t + 1)).toDiffeomorph ∘
         (fun x : M => (⟨x,
           swapTwoCurryFib (I := I) (M := M) r t x (Z x)⟩ :
           TotalSpace (E →L[ℝ] TensorRSModel r (t + 1) ℝ E)
             fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r (t + 1) I y))) :=
-    (covGradBundleSmoothEquiv (I := I) (M := M) r (t + 1)).toDiffeomorph.contMDiff.comp hΨ
+    (Reindexing.covGradBundleSmoothEquiv (I := I) (M := M) r (t + 1)).toDiffeomorph.contMDiff.comp hΨ
   refine hcomp.congr ?_
   intro x
   rw [Function.comp_apply,
-    covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) r (t + 1) x _]
+    Reindexing.covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) r (t + 1) x _]
   exact congrArg (TotalSpace.mk' (TensorRSModel r (t + 2) ℝ E) x)
     (swapTwoFib_fromCurry (I := I) (M := M) r t x (Z x))
 
@@ -245,7 +239,7 @@ theorem swapTwoFib_contMDiff (r t : ℕ) :
   exact swapTwoFib_apply_contMDiff (I := I) (M := M) r t Z
 
 noncomputable def swapTwoSec (r t : ℕ) :
-    HomTensorRSField (E := E) (M := M) r (t + 2) (t + 2) I where
+    Operator.TensorHom.HomTensorRSField (E := E) (M := M) r (t + 2) (t + 2) I where
   toFun := fun x : M => swapTwoFib (I := I) (M := M) r t x
   contMDiff_toFun := swapTwoFib_contMDiff (I := I) (M := M) r t
 

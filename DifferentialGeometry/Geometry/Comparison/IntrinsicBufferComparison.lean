@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 open Set Metric Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -155,4 +155,4 @@ theorem fourPointComparison_two_ball_of_local_256_buffer
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves o
     (by positivity : 0 < 256 * R) z).mpr (hlocal z z.property)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

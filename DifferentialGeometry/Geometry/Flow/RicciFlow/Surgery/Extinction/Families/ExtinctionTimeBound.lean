@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Fa
 
 public section
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 open DifferentialGeometry.Analysis.ODE
 
@@ -21,54 +20,54 @@ open scoped Topology ENNReal Manifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Surgery.Extinction.Width
 
 universe u
 
 namespace ObservedHistory
 
-theorem exists_observedComparisonRecord_of_historyWidth (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_observedComparisonRecord_of_historyWidth (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (parameters : CutoffParameters)
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
     {c A : ℝ} (hc : 0 < c) (hA : 0 ≤ A)
-    (hscalar : HistoryScalarLowerBound H c)
+    (hscalar : Extinction.Families.HistoryScalarLowerBound H c)
     (hinitial : historyWidth H h0 terminal (historyStageTime H 0) ≤ A)
     (hthr : extinctionThreshold c A < H.horizon) :
-    Nonempty (ObservedComparisonRecord H c A) :=
-  observedComparisonRecord_of_historyWidth_of_scalarLowerBound H h0 terminal hc
+    Nonempty (Extinction.Families.ObservedComparisonRecord H c A) :=
+  Extinction.Families.observedComparisonRecord_of_historyWidth_of_scalarLowerBound H h0 terminal hc
     ((extinctionThreshold_nonneg hc hA).trans_lt hthr) hscalar hinitial
     (fun t ht => historyWidth_continuousAt_of_not_event H h0 terminal t fun i hi => ht ⟨i, hi.symm⟩)
     (fun i _ => historyWidth_rightContinuousAt_event H h0 terminal i)
     (fun i => historyWidth_event_jump H parameters cutoff h0 terminal i)
 
-theorem isExtinctAtHorizon_of_historyWidth (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.isExtinctAtHorizon_of_historyWidth (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (parameters : CutoffParameters)
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     {c A : ℝ} (hc : 0 < c) (hA : 0 ≤ A)
-    (hscalar : HistoryScalarLowerBound H c)
+    (hscalar : Extinction.Families.HistoryScalarLowerBound H c)
     (hinitial : ∀ terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier,
       historyWidth H h0 terminal (historyStageTime H 0) ≤ A)
     (hthr : extinctionThreshold c A < H.horizon) :
     H.IsExtinctAtHorizon :=
   H.empty_of_uniform_records hthr fun terminal =>
-    exists_observedComparisonRecord_of_historyWidth H h0 parameters cutoff terminal hc hA hscalar
+    EventData.ObservedHistory.exists_observedComparisonRecord_of_historyWidth H h0 parameters cutoff terminal hc hA hscalar
       (hinitial terminal) hthr
 
-theorem not_nonempty_observedComparisonRecord_atZero (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.not_nonempty_observedComparisonRecord_atZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     {c A : ℝ} :
-    ¬ Nonempty (ObservedComparisonRecord (atZero P g) c A) :=
+    ¬ Nonempty (Extinction.Families.ObservedComparisonRecord (EventData.ObservedHistory.atZero P g) c A) :=
   fun h => (lt_irrefl (0 : ℝ)) h.some.hypotheses.horizon_pos
 
 end ObservedHistory
 
 namespace ObservationTower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem uniformRecordsAbove_of_historyWidth (T : ObservationTower P g)
     (h0 : ∀ (b : ℝ) (hb : 0 < b),
@@ -79,7 +78,7 @@ theorem uniformRecordsAbove_of_historyWidth (T : ObservationTower P g)
       ∀ i : Fin (T.observe b hb.le).eventCount,
         GeometricCutoffRecord (T.observe b hb.le) i (parameters b))
     {c A : ℝ} (hc : 0 < c) (hA : 0 ≤ A)
-    (hscalar : ∀ (b : ℝ) (hb : 0 < b), HistoryScalarLowerBound (T.observe b hb.le) c)
+    (hscalar : ∀ (b : ℝ) (hb : 0 < b), Extinction.Families.HistoryScalarLowerBound (T.observe b hb.le) c)
     (hinitial : ∀ (b : ℝ) (hb : 0 < b),
       ∀ terminal : ConnectedComponents ((T.observe b hb.le).stage
         (Fin.last (T.observe b hb.le).eventCount)).Carrier,
@@ -87,7 +86,7 @@ theorem uniformRecordsAbove_of_historyWidth (T : ObservationTower P g)
         (historyStageTime (T.observe b hb.le) 0) ≤ A) :
     T.UniformRecordsAbove c A :=
   fun b hb hlt terminal =>
-    ObservedHistory.exists_observedComparisonRecord_of_historyWidth (T.observe b hb.le) (h0 b hb)
+    EventData.ObservedHistory.exists_observedComparisonRecord_of_historyWidth (T.observe b hb.le) (h0 b hb)
       (parameters b) (cutoff b hb) terminal hc hA (hscalar b hb) (hinitial b hb terminal) hlt
 
 theorem towerExtinct_of_historyWidth (T : ObservationTower P g)
@@ -99,13 +98,13 @@ theorem towerExtinct_of_historyWidth (T : ObservationTower P g)
       ∀ i : Fin (T.observe b hb.le).eventCount,
         GeometricCutoffRecord (T.observe b hb.le) i (parameters b))
     {c A : ℝ} (hc : 0 < c) (hA : 0 ≤ A)
-    (hscalar : ∀ (b : ℝ) (hb : 0 < b), HistoryScalarLowerBound (T.observe b hb.le) c)
+    (hscalar : ∀ (b : ℝ) (hb : 0 < b), Extinction.Families.HistoryScalarLowerBound (T.observe b hb.le) c)
     (hinitial : ∀ (b : ℝ) (hb : 0 < b),
       ∀ terminal : ConnectedComponents ((T.observe b hb.le).stage
         (Fin.last (T.observe b hb.le).eventCount)).Carrier,
       historyWidth (T.observe b hb.le) (h0 b hb) terminal
         (historyStageTime (T.observe b hb.le) 0) ≤ A) :
-    towerExtinct T :=
+    Extinction.Families.towerExtinct T :=
   T.towerExtinct_of_uniformRecordsAbove
     (T.uniformRecordsAbove_of_historyWidth h0 parameters cutoff hc hA hscalar hinitial)
 
@@ -119,16 +118,16 @@ theorem observe_le_extinctionThreshold_of_nonempty (T : ObservationTower P g) {c
       hne.some
 
 theorem uniformRecordsAbove_of_scalarLowerBound
-    {P : OrientedThreeStage.{u}} [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
     {g : P.Metric} (T : ObservationTower P g)
     (parameters : ℝ → CutoffParameters)
     (cutoff : ∀ (b : ℝ) (hb : 0 < b),
       ∀ i : Fin (T.observe b hb.le).eventCount,
         GeometricCutoffRecord (T.observe b hb.le) i (parameters b))
     {c : ℝ} (hc : 0 < c)
-    (hscalar : ∀ (b : ℝ) (hb : 0 < b), HistoryScalarLowerBound (T.observe b hb.le) c) :
-    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass P.orientation),
-      T.UniformRecordsAbove c (familyMaximum g Γ₀.1) := by
+    (hscalar : ∀ (b : ℝ) (hb : 0 < b), Extinction.Families.HistoryScalarLowerBound (T.observe b hb.le) c) :
+    ∃ Γ₀ : DifferentialGeometry.Topology.LoopSpace.RegularRepresentative (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (Topology.positiveFreeContractibleClass P.orientation),
+      T.UniformRecordsAbove c (DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum g Γ₀.1) := by
   obtain ⟨Γ₀, hbound, _hscale, hhistory⟩ := rfs_initial_width_data P g
   refine ⟨Γ₀, ?_⟩
   refine T.uniformRecordsAbove_of_historyWidth
@@ -140,7 +139,7 @@ theorem uniformRecordsAbove_of_scalarLowerBound
     (cutoff b hb) terminal).2.1
 
 theorem uniformRecordsAbove_of_initialScalarLowerBound
-    {P : OrientedThreeStage.{u}} [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
     {g : P.Metric} (T : ObservationTower P g)
     (parameters : ℝ → CutoffParameters)
     (cutoff : ∀ (b : ℝ) (hb : 0 < b),
@@ -152,14 +151,14 @@ theorem uniformRecordsAbove_of_initialScalarLowerBound
         -3 / (2 * ((T.observe b hb.le).time 0 + c)) ≤
           DifferentialGeometry.Geometry.Curvature.metricScalarAt
             ((T.observe b hb.le).initialMetric 0) y) :
-    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass P.orientation),
-      T.UniformRecordsAbove c (familyMaximum g Γ₀.1) :=
+    ∃ Γ₀ : DifferentialGeometry.Topology.LoopSpace.RegularRepresentative (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (Topology.positiveFreeContractibleClass P.orientation),
+      T.UniformRecordsAbove c (DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum g Γ₀.1) :=
   T.uniformRecordsAbove_of_scalarLowerBound parameters cutoff hc fun b hb =>
     (DifferentialGeometry.RicciFlow.historyScalarLowerBound_of_history
       (cutoff b hb) hc (hscalar0 b hb)).1
 
 theorem towerExtinct_of_initialScalarLowerBound
-    {P : OrientedThreeStage.{u}} [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
     {g : P.Metric} (T : ObservationTower P g)
     (parameters : ℝ → CutoffParameters)
     (cutoff : ∀ (b : ℝ) (hb : 0 < b),
@@ -171,7 +170,7 @@ theorem towerExtinct_of_initialScalarLowerBound
         -3 / (2 * ((T.observe b hb.le).time 0 + c)) ≤
           DifferentialGeometry.Geometry.Curvature.metricScalarAt
             ((T.observe b hb.le).initialMetric 0) y) :
-    towerExtinct T :=
+    Extinction.Families.towerExtinct T :=
   (T.uniformRecordsAbove_of_initialScalarLowerBound parameters cutoff hc hscalar0).elim
     fun _ h => T.towerExtinct_of_uniformRecordsAbove h
 

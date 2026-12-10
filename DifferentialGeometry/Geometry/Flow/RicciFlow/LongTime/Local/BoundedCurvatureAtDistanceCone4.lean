@@ -51,13 +51,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u v
 
@@ -67,9 +66,9 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem isCompact_riemannianClosedBallOf_endpoint {P : OrientedThreeStage.{u}} {a b : ℝ}
+private theorem isCompact_riemannianClosedBallOf_endpoint {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     (A : P.ClosedSlab a b)
-    (g : SmoothRiemannianMetric ThreeModel
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
     (p : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (r : ℝ) :
     IsCompact (riemannianClosedBallOf g p r) := by
@@ -80,11 +79,11 @@ private theorem isCompact_riemannianClosedBallOf_endpoint {P : OrientedThreeStag
       change IsCompact (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
       rw [hU]
       exact isCompact_univ)
-  exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p)
+  exact (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g p)
     continuous_const).isCompact
 
-theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
-    (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
+    (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ m, ((H m).stage (Fin.last (H m).eventCount)).ClosedSlab
       ((H m).time (Fin.last (H m).eventCount)) (time m))
     (Ctime : ℝ≥0) (q : ℕ → ℝ)
@@ -94,7 +93,7 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
     {eps C1 C2 : ℝ} (hC2 : 1 ≤ C2)
     (U : ∀ m, Set ((H m).stage (Fin.last (H m).eventCount)).Carrier)
     (hW : ∀ m, ∀ z ∈ U m, q m < (A m).flow.scalar (time m) z →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A m).flow.metric (time m)) eps C1 C2 z,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A m).flow.metric (time m)) eps C1 C2 z,
         W.capTubeHasNeckChart eps)
     (hqy : ∀ᶠ m in atTop, q m < (A m).flow.scalar (time m) (y m).val)
     (hyU : ∀ᶠ m in atTop, (y m).val ∈ U m)
@@ -119,7 +118,7 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
             (scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m))
               ((A m).endpointTerminalLimitMetric ((H m).stage (Fin.last (H m).eventCount))).metric)
             (y m) (R + r),
-            Nonempty (BackwardPointTrace (H m).toHistory first
+            Nonempty (Surgery.Topology.BackwardPointTrace (H m).toHistory first
               (Fin.last (H m).eventCount) (Fin.le_last first) z.val)) ∧
           (H m).time first ≤ time m - θ / Q₂ m := by
     intro R hR hR1
@@ -138,7 +137,7 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
     filter_upwards [hqy, hyU] with m hm hmU
     refine ⟨isCompact_riemannianClosedBallOf_endpoint (A m) _ _ _, ?_,
       Fin.last (H m).eventCount, fun z _ =>
-        ⟨BackwardPointTrace.singleton (H m).toHistory _ z.val⟩, ?_⟩
+        ⟨Surgery.Topology.BackwardPointTrace.singleton (H m).toHistory _ z.val⟩, ?_⟩
     · intro z hz
       obtain ⟨Wm, _⟩ := hW _ _ hmU hm
       have hQ₂pos : 0 < Q₂ m := zero_lt_one.trans_le (hQ₂ m)
@@ -158,7 +157,7 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
       have hLz : metricScalarAt
           ((A m).endpointTerminalLimitMetric ((H m).stage (Fin.last (H m).eventCount))).metric z =
           (A m).flow.scalar (time m) z.val :=
-        metricScalarAt_restrictOpen _ _ _
+        RicciRestriction.metricScalarAt_restrictOpen _ _ _
       rw [hLz]
       have : (A m).flow.scalar (time m) z.val ≤ C2 * Q₂ m := by
         rw [hQ₂y]
@@ -168,10 +167,11 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
         div_le_div_of_nonneg_right hθθ₀ (zero_le_one.trans (hQ₂ m))
       linarith [hwindow m]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

@@ -16,7 +16,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,9 +44,9 @@ theorem volumeMeasurePreserving_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) :
     MeasurePreserving (Phi : M → N)
       (riemannianVolumeMeasure (I := I) (M := M)
-        (Diffeomorph.pullbackMetricCross g Phi))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi))
       (riemannianVolumeMeasure (I := J) (M := N) g) := by
-  have h := riemannianVolumeMeasure_pullback_cross (I := I) (J := J) g Phi
+  have h := Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross (I := I) (J := J) g Phi
   refine ⟨Phi.continuous.measurable, ?_⟩
   rw [h, Measure.map_map Phi.continuous.measurable Phi.symm.continuous.measurable]
   simp only [Function.comp_def, Phi.apply_symm_apply, Measure.map_id']

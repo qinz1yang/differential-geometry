@@ -21,15 +21,15 @@ namespace DifferentialGeometry.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem pullback_euclideanMetric_smul (Λ : LatticePeriods) (n : TorusGroup Λ) :
-    Diffeomorph.pullbackMetric (euclideanMetric (E := E3))
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (euclideanMetric (E := E3))
       (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) n) = euclideanMetric (E := E3) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   have hd : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) n) x =
       ContinuousLinearMap.id ℝ E3 := by
     rw [mfderiv_eq_fderiv]

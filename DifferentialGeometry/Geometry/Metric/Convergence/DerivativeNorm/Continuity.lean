@@ -13,12 +13,12 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Coordinates.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -33,7 +33,7 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [IsMan
 theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {d r : ℕ}
     (b : Module.Basis (Fin d) ℝ E) (p : M)
     (x : Q → M) (g : Q → SmoothRiemannianMetric I M)
-    (A : (q : Q) → Tensor0SSpace r I (x q))
+    (A : (q : Q) → TensorField.Tensor0SSpace r I (x q))
     (hx : ∀ q, x q ∈ (trivializationAt E (TangentSpace I) p).baseSet)
     (hg : ∀ i j, Continuous (fun q => (g q).inner (x q)
       ((trivializationAt E (TangentSpace I) p).localFrame b i (x q))
@@ -76,8 +76,8 @@ theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {d r : ℕ}
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [IsManifold I 2 M]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 theorem tensorFamily_frame_continuousOn {d r : ℕ} {J : Set ℝ}
-    {A : (t : ℝ) → (x : M) → Tensor0SSpace r I x}
-    (hA : tensor0SFamilyContinuousOnSet r J A) (p : M)
+    {A : (t : ℝ) → (x : M) → TensorField.Tensor0SSpace r I x}
+    (hA : Family.tensor0SFamilyContinuousOnSet r J A) (p : M)
     (b : Module.Basis (Fin d) ℝ E) (n : Fin r → Fin d) :
     ContinuousOn (fun q : ℝ × M => A q.1 q.2 (fun k =>
       (trivializationAt E (TangentSpace I) p).localFrame b (n k) q.2))
@@ -103,10 +103,10 @@ private theorem metricCovDeriv_frame_eq {d : ℕ}
     metricCovDeriv g gRef a x (fun k => frame (n k) x) =
       iterCovComp (I := I) frame
         (fun y => christoffelSymbolInFrame (leviCivitaConnection gRef) frame hframe y)
-        (frameComp0S (metricTensorField g) frame) a x (fun k => n (acEquiv a k)) := by
+        (frameComp0S (MetricCompatibility.Tensor.metricTensorField g) frame) a x (fun k => n (acEquiv a k)) := by
   rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
-    Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
-  exact (Convergence.iterCovComp_eq_iterCov gRef (metricTensorField g) frame hframe hU a hx _).symm
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply]
+  exact (Convergence.iterCovComp_eq_iterCov gRef (MetricCompatibility.Tensor.metricTensorField g) frame hframe hU a hx _).symm
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M] in
 private theorem metricDerivNorm_continuousOn_of_frame_components {d : ℕ}
@@ -121,9 +121,9 @@ private theorem metricDerivNorm_continuousOn_of_frame_components {d : ℕ}
     ContinuousOn (fun z : ℝ × M => metricDerivNorm a (g z.1) gInf gRef z.2)
       (T ×ˢ U) := by
   let e := trivializationAt E (TangentSpace I) x₀
-  have hRef : tensor0SFamilyContinuousOnSet 2 T
-      (fun _ x => metricTensorField gRef x) :=
-    (metricTensorField gRef).contMDiff.continuous.comp continuous_snd
+  have hRef : Family.tensor0SFamilyContinuousOnSet 2 T
+      (fun _ x => MetricCompatibility.Tensor.metricTensorField gRef x) :=
+    (MetricCompatibility.Tensor.metricTensorField gRef).contMDiff.continuous.comp continuous_snd
   have hc : Continuous (fun z : ↥(T ×ˢ U) =>
       normSq0S gRef z.1.2 (a + 2) (metricDiffCovDerivAt a (g z.1.1) gInf gRef z.1.2)) := by
     refine normSq_continuous_in_frame (I := I) (Q := ↥(T ×ˢ U)) b x₀
@@ -133,7 +133,7 @@ private theorem metricDerivNorm_continuousOn_of_frame_components {d : ℕ}
       have h := continuousOn_iff_continuous_domRestrict.mp
         ((tensorFamily_frame_continuousOn (I := I) hRef x₀ b ![i, j]).mono
           (show T ×ˢ U ⊆ T ×ˢ e.baseSet from fun _ hz => ⟨hz.1, hUb hz.2⟩))
-      simp only [metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h
+      simp only [MetricCompatibility.Tensor.metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h
       exact h
     · intro n
       exact continuousOn_iff_continuous_domRestrict.mp (hComp n)
@@ -150,8 +150,8 @@ theorem continuousOn_metricDerivNorm_of_smoothMetricFamily {d : ℕ}
   let e := trivializationAt E (TangentSpace I) q.2
   let frame := e.localFrame b
   obtain ⟨U, hU, hqU, hUb, V, hV, hqV, A, hA, hEq⟩ :=
-    SmoothMetricFamily.exists_covariantComponent_extension (I := I) b hg gRef q.2 hq.1 a
-  have hInf : tensor0SFamilyContinuousOnSet (a + 2) (V ∩ J)
+    Convergence.CovariantDerivative.exists_covariantComponent_extension (I := I) b hg gRef q.2 hq.1 a
+  have hInf : Family.tensor0SFamilyContinuousOnSet (a + 2) (V ∩ J)
       (fun _ x => metricCovDeriv gInf gRef a x) :=
     (metricCovDeriv gInf gRef a).contMDiff.continuous.comp continuous_snd
   have hlocal : ContinuousOn
@@ -215,4 +215,4 @@ theorem tendstoUniformlyOn_metricDerivNorm_of_smoothMetricFamily {d : ℕ}
   rw [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hnn]
   exact ht x hx
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm

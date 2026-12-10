@@ -6,7 +6,6 @@ public section
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,12 +13,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Window
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 open Filter _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -40,19 +38,19 @@ theorem derivNorm_le_cov_add
     [Module.Finite ℝ E]
     (a : Nat) (g h gRef : SmoothRiemannianMetric I M) (x : M) :
     metricDerivNorm (I := I) a g h gRef x <=
-      metricCovDerivNorm (I := I) a g gRef x + metricCovDerivNorm (I := I) a h gRef x := by
-  simp only [metricDerivNorm, metricDiffCovDerivAt, metricCovDerivNorm]
-  have hsplit : metricCovDeriv (I := I) g gRef a x - metricCovDeriv (I := I) h gRef a x
-      = metricCovDeriv (I := I) g gRef a x + -(metricCovDeriv (I := I) h gRef a x) :=
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a g gRef x + Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a h gRef x := by
+  simp only [metricDerivNorm, metricDiffCovDerivAt, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm]
+  have hsplit : Convergence.CovariantDerivative.metricCovDeriv (I := I) g gRef a x - Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a x
+      = Convergence.CovariantDerivative.metricCovDeriv (I := I) g gRef a x + -(Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a x) :=
     sub_eq_add_neg _ _
   rw [hsplit]
-  have hneg : Tensor0SBundle.normSq0S (I := I) gRef x (a + 2)
-        (-(metricCovDeriv (I := I) h gRef a x))
-      = Tensor0SBundle.normSq0S (I := I) gRef x (a + 2)
-        (metricCovDeriv (I := I) h gRef a x) :=
-    DifferentialGeometry.Tensor0SBundle.normSq0S_neg (I := I) gRef x (a + 2)
-      (metricCovDeriv (I := I) h gRef a x)
-  refine le_trans (DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le (I := I) gRef x (a + 2) _ _) ?_
+  have hneg : TensorInner.FiberMetric.normSq0S (I := I) gRef x (a + 2)
+        (-(Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a x))
+      = TensorInner.FiberMetric.normSq0S (I := I) gRef x (a + 2)
+        (Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a x) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_neg (I := I) gRef x (a + 2)
+      (Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a x)
+  refine le_trans (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.sqrt_normSq0S_add_le (I := I) gRef x (a + 2) _ _) ?_
   rw [hneg]
 
 omit [Module.Finite ℝ E] [I.Boundaryless] [IsManifold I 1 M] [IsManifold I 2 M]
@@ -101,7 +99,7 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_on_compacts_uniform
     (hbdd : forall rho : Nat -> Nat, StrictMono rho -> forall t, t ∈ Set.Icc beta psiT ->
       forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
         forall k : Nat, forall z, z ∈ K' ->
-          metricCovDerivNorm (I := I) q (gSeq (rho k) t) gRef z <= C)
+          Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (rho k) t) gRef z <= C)
     (hlow : forall rho : Nat -> Nat, StrictMono rho -> forall t, t ∈ Set.Icc beta psiT ->
       exists c : Real, 0 < c /\ forall (k : Nat) (x : M) (v : TangentSpace I x),
         c * gRef.inner x v v <= (gSeq (rho k) t).inner x v v) :
@@ -129,7 +127,7 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_on_compacts_uniform
       lt_of_le_of_lt
         (derivNorm_le_sup_sing (I := I) p (gSeq (phi m0) t) (gInf t) gRef z b hbp)
         (hm0 m0 le_rfl t ht)
-    have htri := metricDerivNorm_triangle (I := I) b (gSeq (phi k) t) (gSeq (phi m0) t)
+    have htri := Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) b (gSeq (phi k) t) (gSeq (phi m0) t)
       (gInf t) gRef z
     have hcov : metricDerivNorm (I := I) b (gSeq (phi k) t) (gSeq (phi m0) t) gRef z
         <= Cf b + Cf b :=
@@ -141,5 +139,5 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_on_compacts_uniform
       (Finset.le_sup' (fun b => Cf b + Cf b + 1) (Finset.mem_range.2 (Nat.lt_succ_of_le hbp)))
   exact lt_of_le_of_lt (le_csSup hbddAbove ⟨a, hap, x, hx, rfl⟩) (hk0 k hk t ht)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.Window

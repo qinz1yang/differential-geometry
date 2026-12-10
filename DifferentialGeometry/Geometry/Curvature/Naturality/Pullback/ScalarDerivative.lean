@@ -12,8 +12,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Function Manifold DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open Set Filter Function Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -21,13 +21,13 @@ namespace DifferentialGeometry.Geometry.Curvature
 universe u
 
 variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N] [T2Space N]
 
 theorem abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric
-    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
-    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {f : N → M}
-    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) {Q t s C : ℝ} (hQ : 0 < Q)
+    {h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N}
+    {G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {f : N → M}
+    (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f) {Q t s C : ℝ} (hQ : 0 < Q)
     (hC : 0 ≤ C)
     (heq : ∀ᶠ s' in 𝓝[Iic s] s,
       h s' = scaleMetric Q hQ (localPullMetric (G (t + s' / Q)) f hf))

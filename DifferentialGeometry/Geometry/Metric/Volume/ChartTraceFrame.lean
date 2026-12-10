@@ -22,16 +22,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 abbrev volumeTraceFrame :
     Fin (Module.finrank Real E) → (x : M) → TangentSpace I x :=
-  fun i x => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x
+  fun i x => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x
 
 abbrev volumeTraceInvMetricComponents
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
     M → Fin (Module.finrank Real E) → Fin (Module.finrank Real E) → Real :=
-  fun x i j => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹) i j
+  fun x i j => ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x)⁻¹) i j
 
 abbrev scalarCurvatureFromRicciInVolumeFrame
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    (Ric : DifferentialGeometry.RicciFlow.RicciTensorField (I := I) (M := M) Real) :
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
+    (Ric : DifferentialGeometry.Geometry.Metric.Family.RicciTensorField (I := I) (M := M) Real) :
     Real → M → Real :=
   fun t =>
     DifferentialGeometry.Geometry.Curvature.scalarCurvatureFromRicciTraceInFrame (I := I) (Ric t)

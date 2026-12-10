@@ -13,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff ComplexConjugate
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def pantsInversion (z : ℂ) : ℂ := (9 / 7 : ℂ) + (60 / 49 : ℂ) / (z - 9 / 7)
 
@@ -993,7 +993,7 @@ theorem pantsOuterHoleBoundaryParameter_isotopic (j : Fin 3) :
 open DifferentialGeometry.Topology.Manifold ElementaryPresentation
 
 theorem exists_boundaryMultiExtension_of_isotopic_identity {C : CompactCarrier} {k : ℕ}
-    (b : BoundaryTori C k) (f : Fin k → Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
+    (b : Geometrization.GraphPresentation.BoundaryTori C k) (f : Fin k → Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hf : ∀ j, IsotopicDiffeomorph (f j) (Diffeomorph.refl torusModel Torus ∞)) :
     ∃ Θ : C.Carrier ≃ₘ⟮C.model, C.model⟯ C.Carrier,
       ∀ j t s, s.val 0 ≤ 1 / 4 → Θ (b.collar j (t, s)) = b.collar j (f j t, s) := by
@@ -1155,4 +1155,4 @@ theorem exists_pantsIdentityGermPermutation (ρ : Fin 3 ≃ Fin 3) :
   · exact h02.trans h01
   · exact h01.trans (h02.trans h01)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

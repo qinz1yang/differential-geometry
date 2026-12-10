@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold Topology
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -124,39 +124,39 @@ theorem image_finiteOrderFlow_sublevel {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (hΨt : ∀ q ∈ O, mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G) Ψ q ((1 : ℝ), V q.1 q.2) = 0)
     (hBt : ∀ q ∈ O', mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) B q ((1 : ℝ), V q.1 q.2) = 0)
     (s t : ℝ) :
-    finiteOrderFlow V s t '' {x | Ψ (s, x) = 0 ∧ 0 ≤ B (s, x)} =
+    Analysis.ODE.finiteOrderFlow V s t '' {x | Ψ (s, x) = 0 ∧ 0 ≤ B (s, x)} =
         {x | Ψ (t, x) = 0 ∧ 0 ≤ B (t, x)} ∧
-      finiteOrderFlow V s t '' {x | Ψ (s, x) = 0 ∧ B (s, x) = 0} =
+      Analysis.ODE.finiteOrderFlow V s t '' {x | Ψ (s, x) = 0 ∧ B (s, x) = 0} =
         {x | Ψ (t, x) = 0 ∧ B (t, x) = 0} := by
-  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le hn
+  have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le hn
   have hmem : ∀ (a b : ℝ) (x : M),
       ((Ψ (a, x) = 0 ∧ 0 ≤ B (a, x)) →
-        (Ψ (b, finiteOrderFlow V a b x) = 0 ∧ 0 ≤ B (b, finiteOrderFlow V a b x))) ∧
+        (Ψ (b, Analysis.ODE.finiteOrderFlow V a b x) = 0 ∧ 0 ≤ B (b, Analysis.ODE.finiteOrderFlow V a b x))) ∧
       ((Ψ (a, x) = 0 ∧ B (a, x) = 0) →
-        (Ψ (b, finiteOrderFlow V a b x) = 0 ∧ B (b, finiteOrderFlow V a b x) = 0)) := by
+        (Ψ (b, Analysis.ODE.finiteOrderFlow V a b x) = 0 ∧ B (b, Analysis.ODE.finiteOrderFlow V a b x) = 0)) := by
     intro a b x
-    have hself := finiteOrderFlow_self V hW hK hsupp a x
-    have h := mem_trace_of_transport V (γ := fun τ => finiteOrderFlow V a τ x)
-      (hasMFDerivAt_finiteOrderFlow V hW hK hsupp a · x) hΨc hBc hO hO' hWO hbO' hΨd hBd
+    have hself := Analysis.ODE.finiteOrderFlow_self V hW hK hsupp a x
+    have h := mem_trace_of_transport V (γ := fun τ => Analysis.ODE.finiteOrderFlow V a τ x)
+      (Analysis.ODE.hasMFDerivAt_finiteOrderFlow V hW hK hsupp a · x) hΨc hBc hO hO' hWO hbO' hΨd hBd
       hΨt hBt (s := a) b
     simp only [hself] at h
     exact h
-  have hback : ∀ y : M, finiteOrderFlow V s t (finiteOrderFlow V t s y) = y := fun y => by
-    rw [finiteOrderFlow_trans V hW hK hsupp, finiteOrderFlow_self V hW hK hsupp]
+  have hback : ∀ y : M, Analysis.ODE.finiteOrderFlow V s t (Analysis.ODE.finiteOrderFlow V t s y) = y := fun y => by
+    rw [Analysis.ODE.finiteOrderFlow_trans V hW hK hsupp, Analysis.ODE.finiteOrderFlow_self V hW hK hsupp]
   refine ⟨?_, ?_⟩
   · ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact (hmem s t x).1 hx
     · intro hy
-      exact ⟨finiteOrderFlow V t s y, (hmem t s y).1 hy, hback y⟩
+      exact ⟨Analysis.ODE.finiteOrderFlow V t s y, (hmem t s y).1 hy, hback y⟩
   · ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact (hmem s t x).2 hx
     · intro hy
-      exact ⟨finiteOrderFlow V t s y, (hmem t s y).2 hy, hback y⟩
+      exact ⟨Analysis.ODE.finiteOrderFlow V t s y, (hmem t s y).2 hy, hback y⟩
 
 end Flow
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

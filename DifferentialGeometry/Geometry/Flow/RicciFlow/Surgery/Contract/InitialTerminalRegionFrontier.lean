@@ -11,34 +11,35 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 structure TerminalNeckFrontier (D : OneStepIncoming.{u})
-    (W : SmoothSphericalRegion D.stage) (ε : ℝ) where
+    (W : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage) (ε : ℝ) where
   chart : W.Boundary → DifferentialGeometry.Geometry.Neck.cylindricalChart
-    ThreeModel (M := D.slab.terminalRegularOpen)
+    DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M := D.slab.terminalRegularOpen)
   level : W.Boundary → ℝ
   level_mem : ∀ b, level b ∈ Icc (-4 : ℝ) 4
-  chart_domain : ∀ b (y : Sphere 2) t, t ∈ Icc (-101 : ℝ) 101 →
+  chart_domain : ∀ b (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) t, t ∈ Icc (-101 : ℝ) 101 →
     (y, t) ∈ (chart b).domain
-  boundary_eq : ∀ b (y : Sphere 2), ∀ hy : (y, level b) ∈ (chart b).domain,
+  boundary_eq : ∀ b (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2), ∀ hy : (y, level b) ∈ (chart b).domain,
     ((chart b).chart ⟨(y, level b), hy⟩ : D.slab.terminalRegularOpen).1 = (W.sphere b y).1
   metric_close : ∃ η : ℝ, η < ε ∧ ∀ b,
     (chart b).metricCloseOn D.terminal.metric η
       {z : (chart b).domain | (z.1.2 : ℝ) ∈ Icc (-101 : ℝ) 101}
   collar : ∀ b, DifferentialGeometry.Topology.SmoothTwoSidedCollar
-    (𝓡 2) ThreeModel (fun y : Sphere 2 => (W.sphere b y).1)
+    (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (W.sphere b y).1)
   collarSign : W.Boundary → ℝ
   collar_sign_unit : ∀ b, collarSign b = 1 ∨ collarSign b = -1
-  collar_chart : ∀ b (p : Sphere 2 ×
+  collar_chart : ∀ b (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ×
       DifferentialGeometry.Topology.symmetricOpenInterval (collar b).radius),
     ∃ hp : (p.1, level b + collarSign b * (p.2 : ℝ)) ∈ (chart b).domain,
       (collar b).toFun p =
         ((chart b).chart ⟨(p.1, level b + collarSign b * (p.2 : ℝ)), hp⟩ :
           D.slab.terminalRegularOpen).1
-  collar_region : ∀ b (p : Sphere 2 ×
+  collar_region : ∀ b (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ×
       DifferentialGeometry.Topology.symmetricOpenInterval (collar b).radius),
     (collar b).toFun p ∈ W.region ↔ (p.2 : ℝ) ≤ 0
 
@@ -54,7 +55,7 @@ structure InitialTerminalRegion (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
   component_iff_meets_low : ∀ c : ConnectedComponents D.slab.terminalRegularOpen,
     c ∈ component ↔ ∃ x : D.slab.terminalRegularOpen,
       ConnectedComponents.mk x = c ∧ metricScalarAt D.terminal.metric x ≤ (coreRadius ^ 2)⁻¹
-  core : {c // c ∈ component} → SmoothSphericalRegion D.stage
+  core : {c // c ∈ component} → DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage
   core_terminal : ∀ c, (core c).region ⊆ D.slab.terminalRegularRegion
   core_component : ∀ c (x : (core c).region),
     ConnectedComponents.mk (⟨x.1, core_terminal c x.2⟩ : D.slab.terminalRegularOpen) = c.1
@@ -62,14 +63,15 @@ structure InitialTerminalRegion (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
     ConnectedComponents.mk x = c.1 → metricScalarAt D.terminal.metric x ≤ (coreRadius ^ 2)⁻¹ →
       x.1 ∈ interior (core c).region
   neckFrontier : ∀ c, TerminalNeckFrontier D (core c) ε
-  boundary_scalar : ∀ c (b : (core c).Boundary) (y : Sphere 2),
+  boundary_scalar : ∀ c (b : (core c).Boundary) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
     metricScalarAt D.terminal.metric
       ⟨((core c).sphere b y).1, core_terminal c ((core c).sphere b y).2⟩ ≤
         Λ * (coreRadius ^ 2)⁻¹
 
 namespace TerminalNeckFrontier
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {D : OneStepIncoming.{u}} {W : SmoothSphericalRegion D.stage} {ε ε' : ℝ}
+variable {D : OneStepIncoming.{u}} {W : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage} {ε ε' : ℝ}
 
 def monoEpsilon (F : TerminalNeckFrontier D W ε) (hε : ε ≤ ε') :
     TerminalNeckFrontier D W ε' where
@@ -90,6 +92,7 @@ def monoEpsilon (F : TerminalNeckFrontier D W ε) (hε : ε ≤ ε') :
 end TerminalNeckFrontier
 
 namespace InitialTerminalRegion
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (R : InitialTerminalRegion D ε Λ)
 
@@ -290,4 +293,4 @@ theorem exists_terminalCorePresentationInput_of_reduction
   obtain ⟨τ, hτ, hS⟩ := exists_hasInitialSphericalFrontier_of_reduction h
   exact hasInitialSphericalFrontier_iff_exists_terminalCorePresentationInput.mp ⟨τ, hτ, hS⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

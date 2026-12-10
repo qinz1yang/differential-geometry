@@ -18,10 +18,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -29,10 +27,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -111,7 +109,7 @@ theorem edge_conorm (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 
   intro ξ hξ
   obtain ⟨u, hu, h9⟩ := hco ξ hξ
   refine ⟨u, hu, ?_⟩
-  rw [DifferentialGeometry.MetricGeometry.inner_fin_two, Comparison.Toponogov.edgeReferenceCoordinates_derivative hFc u 0,
+  rw [DifferentialGeometry.Geometry.Metric.Rank.inner_fin_two, Comparison.Toponogov.edgeReferenceCoordinates_derivative hFc u 0,
     Comparison.Toponogov.edgeReferenceCoordinates_derivative hFc u 1] at h9
   rw [hηfun]
   exact h9
@@ -158,7 +156,7 @@ theorem dt_quotient (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
   have hFd := S.mdifferentiableAt_edgeSmoothing j hd hη h1 h2
   have hρd : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) (fun z : W.pieceInterior ⊤ => S.rho z.val) q :=
     ((S.scale_spec.1 q.val).mdifferentiableAt (by simp)).comp q (mdifferentiableAt_val W q)
-  exact mvfderiv_div_apply (F := S.edgeSmoothing)
+  exact Operator.Gradient.mvfderiv_div_apply (F := S.edgeSmoothing)
     (ρ := fun z : W.pieceInterior ⊤ => S.rho z.val) hFd hρd (S.rho_pos q.val).ne' u
 
 theorem abs_dedgeSmoothing_le (hε0 : 0 ≤ ε) (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
@@ -172,7 +170,7 @@ theorem abs_dedgeSmoothing_le (hε0 : 0 ≤ ε) (j : S.EdgeIdx) {q : W.pieceInte
   have hFd := S.mdifferentiableAt_edgeSmoothing j hd hη h1 h2
   have hlip : LipschitzWith (Real.toNNReal (1 + ε)) S.edgeSmoothing :=
     S.family.edgeB.lipschitz_smoothing
-  exact Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf S.completion.metric
+  exact DifferentialGeometry.Geometry.Metric.Splitting.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf S.completion.metric
     (inducedMetricSpace_hmetric S.completion.metric) (by linarith) hlip hFd u
 
 theorem abs_rho_sub_le_of_dist_lt (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV : 0 ≤ V)
@@ -241,7 +239,7 @@ theorem edgeRatio_stageProj_one (j : S.EdgeIdx)
   have h : S.edgeVector j ((actualSlots S).stageProj 1 x) =
       S.edgeVector j x := by
     unfold BoundarySupplyCore.edgeVector BoundaryInteriorSlots.stageProj
-    simp only [blockVectorCLM_apply, blockRestrict_apply, hmem, ite_true]
+    simp only [blockVectorCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, hmem, ite_true]
   unfold BoundarySupplyCore.edgeRatio
   simp only [smul_apply, ContinuousLinearMap.comp_apply, h]
 
@@ -387,7 +385,7 @@ theorem dT_quotient (q : W.pieceInterior ⊤) (u : TangentSpace (𝓡 3) q) :
         C.toChain.height q.val * ((C.toChain.scale q.val) ^ 2)⁻¹ *
           mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ => C.toChain.scale z.val) q u := by
   let _ := inducedMetricSpace S.completion.metric
-  exact mvfderiv_div_apply (F := fun z : W.pieceInterior ⊤ => C.toChain.height z.val)
+  exact Operator.Gradient.mvfderiv_div_apply (F := fun z : W.pieceInterior ⊤ => C.toChain.height z.val)
     (ρ := fun z : W.pieceInterior ⊤ => C.toChain.scale z.val)
     (C.mdifferentiableAt_height q) (C.mdifferentiableAt_scale q)
     (C.scale_pos q.val).2.2.ne' u

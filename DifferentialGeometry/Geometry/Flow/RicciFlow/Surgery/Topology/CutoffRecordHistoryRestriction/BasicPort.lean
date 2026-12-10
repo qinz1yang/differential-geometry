@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Reta
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -24,7 +24,7 @@ variable (H : RetainedCoreHistory.{u})
 def restrictIncomingBackwardNeck
     (a : Icc (0 : ℝ) H.horizon) {i : Fin (H.restrict a).eventCount}
     {δ r : ℝ} {m : ℕ}
-    {neck : NormalizedNeck ((H.restrict a).toHistory.event i).terminal.metric δ m}
+    {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((H.restrict a).toHistory.event i).terminal.metric δ m}
     (N : IncomingBackwardNeck (H.prefixAt (H.toHistory.activeStage a)).toHistory i neck r) :
     IncomingBackwardNeck (H.restrict a).toHistory i neck r := by
   cases N
@@ -91,7 +91,7 @@ private theorem volume_ball_ge_of_noncollapsedBefore {κ ρ t₀ : ℝ} (hH : H.
           r ^ 4 * normSq0S (H.toHistory.event i).terminal.metric y 4
             (metricRm04At (H.toHistory.event i).terminal.metric y) ≤ 1) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stage last).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier
         (H.toHistory.stageMetric last τ)
         (riemannianBallOf (H.toHistory.stageMetric last τ) p r) := by
   subst hlast
@@ -163,11 +163,11 @@ theorem noncollapsedBefore_restrict (a : Icc (0 : ℝ) H.horizon) {κ ρ t₀ : 
 end RetainedCoreHistory
 
 theorem InitialIdentification.IsPrefixOf.restrict_right
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {H J : ObservedHistory.{u}}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H J : EventData.ObservedHistory.{u}}
     {IH : InitialIdentification P g H} {IJ : InitialIdentification P g J}
     (h : IH.IsPrefixOf IJ) (a : Icc (0 : ℝ) J.horizon) (ha : H.horizon ≤ (a : ℝ)) :
     IH.IsPrefixOf (IJ.restrict a) :=
-  ⟨ObservedHistory.IsPrefixOf.restrict_prefix h.1 (t := a) ha, h.2⟩
+  ⟨EventData.ObservedHistory.IsPrefixOf.restrict_prefix h.1 (t := a) ha, h.2⟩
 
 theorem RetainedCoreHistory.restrictRecords_preserves_old
     {H J : RetainedCoreHistory.{u}} {pH pJ : CutoffParameters}
@@ -189,7 +189,7 @@ theorem RetainedCoreHistory.restrictRecords_preserves_old
         HEq (J.restrictRecords a records (i.castLE hn')).neck (old i).neck ∧
         HEq (J.restrictRecords a records (i.castLE hn')).static (old i).static := by
   let L := (J.restrict a).toHistory
-  have hpL : H.toHistory.IsPrefixOf L := ObservedHistory.IsPrefixOf.restrict_prefix hp (t := a) ha
+  have hpL : H.toHistory.IsPrefixOf L := EventData.ObservedHistory.IsPrefixOf.restrict_prefix hp (t := a) ha
   have hn' : H.eventCount ≤ L.eventCount := by
     calc
       H.eventCount = (L.restrict ⟨H.horizon, H.horizon_nonneg, hpL.horizon_le⟩).eventCount :=
@@ -214,10 +214,10 @@ theorem history_control_restrict {H : RetainedCoreHistory.{u}}
     HistoryEventControl (H.restrict a) := by
   intro i
   exact event_control_transport
-    (ObservedHistory.restrict_stage_apply H.toHistory a i.castSucc).symm
-    (ObservedHistory.restrict_stage_apply H.toHistory a i.succ).symm
-    (ObservedHistory.restrict_time_apply H.toHistory a i.castSucc).symm
-    (ObservedHistory.restrict_time_apply H.toHistory a i.succ).symm
+    (EventData.ObservedHistory.restrict_stage_apply H.toHistory a i.castSucc).symm
+    (EventData.ObservedHistory.restrict_stage_apply H.toHistory a i.succ).symm
+    (EventData.ObservedHistory.restrict_time_apply H.toHistory a i.castSucc).symm
+    (EventData.ObservedHistory.restrict_time_apply H.toHistory a i.succ).symm
     (H.coreEvent (Fin.castLE (Nat.le_of_lt_succ (H.toHistory.activeStage a).isLt) i))
     (hH (Fin.castLE (Nat.le_of_lt_succ (H.toHistory.activeStage a).isLt) i))
 

@@ -19,7 +19,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def sphCanonF (τ x : ℝ) : ℝ := (x - τ) / (1 + x * τ)
 
@@ -76,22 +76,22 @@ namespace CompactShape
 variable {σ : CompactShape}
 
 def sphAngleOneAtOne (σ : CompactShape) (z : ℂ) : ℝ :=
-  halfArg (σ.sphModOne z) ((σ.sphBridgeOne z).re - 3 / 2) (σ.sphBridgeOne z).im
+  DifferentialGeometry.Geometry.Euclidean.halfArg (σ.sphModOne z) ((σ.sphBridgeOne z).re - 3 / 2) (σ.sphBridgeOne z).im
 
 def sphAngleTwoAtOne (σ : CompactShape) (z : ℂ) : ℝ :=
-  negHalfArg (σ.sphModOne z) ((σ.sphBridgeTwo z).re - 3 / 2) (σ.sphBridgeTwo z).im
+  Analysis.Complex.negHalfArg (σ.sphModOne z) ((σ.sphBridgeTwo z).re - 3 / 2) (σ.sphBridgeTwo z).im
 
 def sphAngleTwoAtTwo (σ : CompactShape) (z : ℂ) : ℝ :=
-  halfArg (σ.sphModTwo z) ((σ.sphBridgeTwo z).re + 3 / 2) (σ.sphBridgeTwo z).im
+  DifferentialGeometry.Geometry.Euclidean.halfArg (σ.sphModTwo z) ((σ.sphBridgeTwo z).re + 3 / 2) (σ.sphBridgeTwo z).im
 
 def sphAngleZeroAtTwo (σ : CompactShape) (z : ℂ) : ℝ :=
-  negHalfArg (σ.sphModTwo z) ((σ.sphBridgeZero z).re + 3 / 2) (σ.sphBridgeZero z).im
+  Analysis.Complex.negHalfArg (σ.sphModTwo z) ((σ.sphBridgeZero z).re + 3 / 2) (σ.sphBridgeZero z).im
 
 def sphAngleOneAtThree (σ : CompactShape) (z : ℂ) : ℝ :=
-  halfArg (σ.sphModThree z) (σ.sphBridgeOne z).re (σ.sphBridgeOne z).im
+  DifferentialGeometry.Geometry.Euclidean.halfArg (σ.sphModThree z) (σ.sphBridgeOne z).re (σ.sphBridgeOne z).im
 
 def sphAngleZeroAtThree (σ : CompactShape) (z : ℂ) : ℝ :=
-  negHalfArg (σ.sphModThree z) (σ.sphBridgeZero z).re (σ.sphBridgeZero z).im
+  Analysis.Complex.negHalfArg (σ.sphModThree z) (σ.sphBridgeZero z).re (σ.sphBridgeZero z).im
 
 theorem sphCanon_two_eq_F (u : ℂ) :
     σ.sphCanon 2 u = sphCanonF (σ.sphTau 2) ‖sphMoeb 0 u‖ := by
@@ -194,7 +194,7 @@ theorem one_add_vertexTwo_ne_of_domZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
 omit hs in
 theorem im_conj_vertexOne_mul (z : ℂ) :
     (conj σ.vertexOne * z).im = -(σ.sideTanOne * σ.wallSide 1 z) := by
-  rw [HypFold.wallSide_one_eq_neg_im, conj_vertexOne_sph, mul_assoc, Complex.im_ofReal_mul]
+  rw [CompactFoldHypShape.wallSide_one_eq_neg_im, conj_vertexOne_sph, mul_assoc, Complex.im_ofReal_mul]
   ring
 
 omit hs in
@@ -233,7 +233,7 @@ theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (fun u hu => sphCofBridgeOne_pos hs hu) (fun u hu => heron_sphBridgeOne hs hu)
     (by simpa [sphBridgeOne] using hpos)
   have e : (fun t => σ.sphAngleOneAtThree (sphCirc 0 z t)) = fun t =>
-      halfArg (σ.sphModThree (sphCirc 0 z t))
+      DifferentialGeometry.Geometry.Euclidean.halfArg (σ.sphModThree (sphCirc 0 z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) (σ.sphModThree (sphCirc 0 z t)) (σ.sphModOne (sphCirc 0 z t))
           (σ.wallSide 1 (sphCirc 0 z t)) (σ.sphCofBridgeOne (sphCirc 0 z t))).re - 0)
         (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) (σ.sphModThree (sphCirc 0 z t)) (σ.sphModOne (sphCirc 0 z t))
@@ -245,7 +245,7 @@ theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
   split_ifs with hw
   · have hζ : 0 < (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
       refine Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hz.1 ?_
-      rw [HypFold.wallSide_one_eq_neg_im] at hw
+      rw [CompactFoldHypShape.wallSide_one_eq_neg_im] at hw
       linarith
     have hw' : Real.sin σ.θ₃ * (z * I).re - Real.cos σ.θ₃ * (z * I).im =
         -(exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
@@ -298,7 +298,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZer
     (fun u hu => sphCofBridgeZero_pos hs hu) (fun u hu => heron_sphBridgeZero hs hu)
     (by simpa [sphBridgeZero] using hpos)
   have e : (fun t => σ.sphAngleZeroAtThree (sphCirc 0 z t)) = fun t =>
-      negHalfArg (σ.sphModThree (sphCirc 0 z t))
+      Analysis.Complex.negHalfArg (σ.sphModThree (sphCirc 0 z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) (σ.sphModThree (sphCirc 0 z t)) (σ.sphModTwo (sphCirc 0 z t))
           (σ.wallSide 0 (sphCirc 0 z t)) (σ.sphCofBridgeZero (sphCirc 0 z t))).re - 0)
         (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) (σ.sphModThree (sphCirc 0 z t)) (σ.sphModTwo (sphCirc 0 z t))
@@ -413,7 +413,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (fun u hu => by have := heron_sphBridgeTwo hs hu; linear_combination this)
     (by rw [← DifferentialGeometry.Geometry.Euclidean.twoCircle_swap]; simpa [sphBridgeTwo] using hpos)
   have e : (fun t => σ.sphAngleTwoAtTwo (sphCirc σ.vertexTwo z t)) = fun t =>
-      halfArg (σ.sphModTwo (sphCirc σ.vertexTwo z t))
+      DifferentialGeometry.Geometry.Euclidean.halfArg (σ.sphModTwo (sphCirc σ.vertexTwo z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) (σ.sphModTwo (sphCirc σ.vertexTwo z t))
           (σ.sphModOne (sphCirc σ.vertexTwo z t)) (σ.sphSideTwo (sphCirc σ.vertexTwo z t))
           (σ.sphCofBridgeTwo (sphCirc σ.vertexTwo z t))).re - -(3 / 2))
@@ -485,7 +485,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
     (fun u hu => by have := heron_sphBridgeZero hs hu; linear_combination this)
     (by rw [← DifferentialGeometry.Geometry.Euclidean.twoCircle_swap]; simpa [sphBridgeZero] using hpos)
   have e : (fun t => σ.sphAngleZeroAtTwo (sphCirc σ.vertexTwo z t)) = fun t =>
-      negHalfArg (σ.sphModTwo (sphCirc σ.vertexTwo z t))
+      Analysis.Complex.negHalfArg (σ.sphModTwo (sphCirc σ.vertexTwo z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 (σ.sphModTwo (sphCirc σ.vertexTwo z t))
           (σ.sphModThree (sphCirc σ.vertexTwo z t)) (σ.wallSide 0 (sphCirc σ.vertexTwo z t))
           (σ.sphCofBridgeZero (sphCirc σ.vertexTwo z t))).re - -(3 / 2))
@@ -605,7 +605,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (fun u hu => by have := heron_sphBridgeOne hs hu; linear_combination this)
     (by rw [← DifferentialGeometry.Geometry.Euclidean.twoCircle_swap]; simpa [sphBridgeOne] using hpos)
   have e : (fun t => σ.sphAngleOneAtOne (sphCirc σ.vertexOne z t)) = fun t =>
-      halfArg (σ.sphModOne (sphCirc σ.vertexOne z t))
+      DifferentialGeometry.Geometry.Euclidean.halfArg (σ.sphModOne (sphCirc σ.vertexOne z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 (σ.sphModOne (sphCirc σ.vertexOne z t))
           (σ.sphModThree (sphCirc σ.vertexOne z t)) (σ.wallSide 1 (sphCirc σ.vertexOne z t))
           (σ.sphCofBridgeOne (sphCirc σ.vertexOne z t))).re - 3 / 2)
@@ -638,7 +638,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
       exact (mul_eq_zero.1 key.symm).resolve_right hN.ne'
     have hre : 0 < (σ.rotOne z).re := by
       have hY : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0 := by
-        rw [HypFold.wallSide_one_eq_neg_im] at hw
+        rw [CompactFoldHypShape.wallSide_one_eq_neg_im] at hw
         linarith
       have hX0 := Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hz.1 hY
       have hXt := re_lt_of_pairDom_im_zero hz hY
@@ -725,7 +725,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (fun u hu => sphCofBridgeTwo_pos hs hu) (fun u hu => heron_sphBridgeTwo hs hu)
     (by simpa [sphBridgeTwo] using hpos)
   have e : (fun t => σ.sphAngleTwoAtOne (sphCirc σ.vertexOne z t)) = fun t =>
-      negHalfArg (σ.sphModOne (sphCirc σ.vertexOne z t))
+      Analysis.Complex.negHalfArg (σ.sphModOne (sphCirc σ.vertexOne z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) (σ.sphModOne (sphCirc σ.vertexOne z t))
           (σ.sphModTwo (sphCirc σ.vertexOne z t)) (σ.sphSideTwo (sphCirc σ.vertexOne z t))
           (σ.sphCofBridgeTwo (sphCirc σ.vertexOne z t))).re - 3 / 2)
@@ -802,4 +802,4 @@ end Spherical
 
 end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

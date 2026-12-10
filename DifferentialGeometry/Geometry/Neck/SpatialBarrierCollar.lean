@@ -15,14 +15,13 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_signed_germ_of_segment
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (b : ℝ) {a c : ℝ} (hac : a < c) (γ : ℝ → M) (hγ : ContinuousOn γ (Icc a c))
     (htarget : ∀ t ∈ Icc a c, γ t ∈ nk.map.target)
     (hbase : (nk.map.symm (γ a)).2 = b) {V : Set M}
@@ -55,8 +54,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_half_colla
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (ι : Type v) (p : ι → M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∀ i ∈ s, ∀ q : Sphere 2, ∀ d : ℝ, |d| < 1 / 100 →

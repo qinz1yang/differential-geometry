@@ -10,26 +10,26 @@ public section
 noncomputable section
 
 open Set MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-namespace SolutionFamily
-theorem continuousOn_volume (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
+
+theorem continuousOn_volume (S : SolutionFamily (I := I) (M := M)) (hS : RicciFlow.IsSolutionOn S D) :
     ContinuousOn (fun t => (riemannianVolumeMeasure I M (S.metric t) univ).toReal)
       D.carrier := by
-  have hi := continuousOn_integral_riemannianVolumeMeasure_of_compact_support
+  have hi := Analysis.Integration.Measure.Family.continuousOn_integral_riemannianVolumeMeasure_of_compact_support
     S.metric
     hS.smoothMetric.metricTensor_cont.continuousOn_chartGram
     (fun _ _ => (1 : ℝ)) continuousOn_const isCompact_univ
     (fun _ _ _ hx => (hx (mem_univ _)).elim)
   simpa only [integral_const, smul_eq_mul, mul_one, Measure.real_def] using hi
 
-end SolutionFamily
-end DifferentialGeometry.RicciFlow
+
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily

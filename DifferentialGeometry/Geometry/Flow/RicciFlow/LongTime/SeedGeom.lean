@@ -12,9 +12,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
-  DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open Set Manifold DifferentialGeometry
+  DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -37,8 +36,8 @@ theorem seed_geom (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     {R a : ℝ} (ha : 0 < a) (haR : a ≤ R / 8)
     (hRU : riemannianBallOf H.metric H.basepoint (2 * R) ⊆ (U : Set H.Carrier)) :
     riemannianBallOf gb (f H.basepoint) a ⊆ f '' riemannianBallOf H.metric H.basepoint (2 * R) ∧
-      ENNReal.ofReal (1 / 8) * ballVolume H.metric H.basepoint (a / 2) ≤
-        ballVolume gb (f H.basepoint) a ∧
+      ENNReal.ofReal (1 / 8) * DifferentialGeometry.Geometry.Measure.ballVolume H.metric H.basepoint (a / 2) ≤
+        DifferentialGeometry.Geometry.Measure.ballVolume gb (f H.basepoint) a ∧
       ∀ y ∈ riemannianBallOf H.metric H.basepoint (2 * R),
         f y ∈ riemannianBallOf gb (f H.basepoint) (4 * R) := by
   have hR : 0 < R := by linarith

@@ -14,20 +14,18 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.MetricGeometry
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -59,7 +57,7 @@ theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
       MapCPConvergenceOn L 1
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → M i) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
-        (chartCoeff G x))
+        (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε)
     (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
@@ -86,7 +84,7 @@ theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
     (hborder : ∀ i, ∀ a ∈ A i ∩ ball (j i q) (190 * Δ), (Q i a).snd ≤ τ * Δ)
     (hbordercover : ∀ i, ∀ t : ℝ, |t| ≤ 100 * Δ →
       ∃ a ∈ A i ∩ ball (j i q) (190 * Δ), dist (Q i a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
-    (hsec : ∀ i, ∀ z ∈ ball (j i q) (1000 * Δ), SectionalBoundedBelowAt (g i) z (-κs ^ 2))
+    (hsec : ∀ i, ∀ z ∈ ball (j i q) (1000 * Δ), Comparison.SectionalBoundedBelowAt (g i) z (-κs ^ 2))
     (hF : ∀ i x, |F i x - infDist x (A i)| < μ * Δ)
     (OF : ∀ i, Set (M i)) (hOF : ∀ i, IsOpen (OF i))
     (hCO : ∀ i, closedBall (j i q) (20 * Δ) ∩
@@ -101,7 +99,7 @@ theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
       Real.sqrt ((g i).inner y (gradFun (g i) (fun z => F i z / ρ i z) y - gradFun (g i) (F i) y)
         (gradFun (g i) (fun z => F i z / ρ i z) y - gradFun (g i) (F i) y)) ≤ 100 * Δ * Λ)
     (hHs : ∀ i, ∀ x ∈ ball (j i q) (20 * Δ), infDist x (A i) < 41 / 4 * Δ →
-      ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ (F i) (ρ i)) x)
+      ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Collapse.edgeRowHeight Δ (F i) (ρ i)) x)
     (hρ : ∀ i, LipschitzWith Λ (ρ i)) (hρp : ∀ i, ρ i (j i q) = 1)
     (hρs : ∀ i, ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (ρ i) (ball (j i q) (100 * Δ)))
     (Of : ∀ i, Set (M i)) (hOf : ∀ i, IsOpen (Of i))
@@ -114,11 +112,11 @@ theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
       intrinsicGeodesic (g i) (hEnorm i) x w (dist x x') = x' →
       |mvfderiv 𝓘(ℝ, E3) (f i) x w - (U i x' - U i x) / dist x x'| < σ) :
     ∀ᶠ i in atTop, Nonempty ({y : M i // y ∈ ball (j i q) (100 * Δ) ∧ f i y = 0 ∧
-        edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ} ≃ₜ ClosedCell 2) ∧
+        Collapse.edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ} ≃ₜ ClosedCell 2) ∧
       CompactSpace {y : M i // y ∈ ball (j i q) (100 * Δ) ∧ f i y = 0 ∧
-        edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ} ∧
+        Collapse.edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ} ∧
       ConnectedSpace {y : M i // y ∈ ball (j i q) (100 * Δ) ∧ f i y = 0 ∧
-        edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ} := by
+        Collapse.edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ} := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   filter_upwards [eventually_edgeSourceSlab_disk_bundle hk G hGnorm hGsec oN g hEnorm hmetric q j
     hexh hconv hdist hcover hcov e heq hΔ hσ hσ1 hε hε1 hμ hμ1 hτ hτ1 hΛ hκs hκsΔ Q A U F f ρ hU
@@ -134,10 +132,10 @@ theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
   obtain ⟨hφ, hc, hconn, -⟩ := hrest
   obtain ⟨φ⟩ := hφ
   let T := subtypeFibreHomeomorph O (B := ball (j i q) (100 * Δ)) (f := f i)
-    (H := edgeRowHeight Δ (F i) (ρ i)) (c := 4 * Δ)
+    (H := Collapse.edgeRowHeight Δ (F i) (ρ i)) (c := 4 * Δ)
     (fun y hy => _root_.Metric.ball_subset_ball (by linarith only [hΔ0]) (hOsub hy))
     (fun y hy hf hH => hslab y hy (by rw [hf, abs_zero]; positivity) hH)
   exact ⟨⟨((Diffeomorph.toHomeomorph φ).trans T).symm⟩, T.compactSpace,
     T.connectedSpace_iff.mp hconn⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

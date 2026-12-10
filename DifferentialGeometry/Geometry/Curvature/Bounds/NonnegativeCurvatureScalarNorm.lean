@@ -24,7 +24,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -36,7 +36,7 @@ theorem sqrt_metricRm_normSq_le_finrank_sq_mul_scalar
     (g : SmoothRiemannianMetric I M) (x : M)
     (hoperator : metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) ≤
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * metricScalarAt (I := I) g x := by
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
@@ -107,20 +107,20 @@ theorem sqrt_metricRm_normSq_le_finrank_sq_mul_scalar
     rw [hlast, hcross] at hplus hminus
     exact abs_le.mpr ⟨by linarith [hdiag i j, hdiag k l],
       by linarith [hdiag i j, hdiag k l]⟩
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
     have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
     simpa [identityInvMetric, diagonalInvMetric] using h i j
-  have hnorm : normSq0S (I := I) g x 4 Rm ≤ ((Module.finrank ℝ E : ℝ) ^ 2 * R) ^ 2 := by
+  have hnorm : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 Rm ≤ ((Module.finrank ℝ E : ℝ) ^ 2 * R) ^ 2 := by
     rw [normSq0S_identity_eq_sum_sq (I := I) g x 4 basis hinv]
     calc
       _ ≤ ∑ _a : Fin 4 → Fin (Module.finrank ℝ (TangentSpace I x)), R ^ 2 := by
         apply Finset.sum_le_sum
         intro a _
-        have hcomp : component0S (I := I) basis Rm a =
+        have hcomp : TensorField.Coordinates.component0S (I := I) basis Rm a =
             Rm (vec4 (basis (a 0)) (basis (a 1)) (basis (a 2)) (basis (a 3))) := by
-          rw [component0S_apply]
+          rw [TensorField.Coordinates.component0S_apply]
           congr 1
           funext b
           fin_cases b <;> simp [vec4]
@@ -137,11 +137,11 @@ theorem sqrt_metricRm_normSq_le_finrank_sq_mul_scalar
 theorem normSq_metricRm04_le_scalar_sq_of_ricci_nonnegative
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (hRic : RicciNonnegAt (I := I) (metricRicciAt (I := I) (M := M) g x)) :
-    normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x) ≤
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x) ≤
       100 ^ 2 * (metricScalarAt (I := I) (M := M) g x) ^ 2 := by
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
   obtain ⟨B, hB⟩ := exists_orthonormalBasisAt (I := I) g x hdimx
-  have hinv : MetricInverseInBasis (I := I) g x B delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x B delta3 :=
     orthonormal_invBasis3 (I := I) g B hB
   have hsymm : RicciSymAt (I := I) (metricRicciAt (I := I) (M := M) g x) :=
     ricciSym_of_basis (I := I) B _ (fun i j => metricRicciSymm (I := I) g B delta3 hinv i j)
@@ -156,12 +156,12 @@ theorem sqrt_normSq_metricRm04_le_hundred_mul_scalar_of_ricci_nonnegative
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (hRic : RicciNonnegAt (I := I) (metricRicciAt (I := I) (M := M) g x))
     (hscal : 0 ≤ metricScalarAt (I := I) (M := M) g x) :
-    Real.sqrt (normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x)) ≤
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x)) ≤
       100 * metricScalarAt (I := I) (M := M) g x := by
   have h := normSq_metricRm04_le_scalar_sq_of_ricci_nonnegative (I := I) g x hdim hRic
   have hsq : 100 ^ 2 * (metricScalarAt (I := I) (M := M) g x) ^ 2 =
       (100 * metricScalarAt (I := I) (M := M) g x) ^ 2 := by ring
-  calc Real.sqrt (normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x))
+  calc Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x))
       ≤ Real.sqrt (100 ^ 2 * (metricScalarAt (I := I) (M := M) g x) ^ 2) :=
         Real.sqrt_le_sqrt h
     _ = Real.sqrt ((100 * metricScalarAt (I := I) (M := M) g x) ^ 2) := by rw [hsq]

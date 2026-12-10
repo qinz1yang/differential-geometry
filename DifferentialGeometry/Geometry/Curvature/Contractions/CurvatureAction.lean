@@ -9,8 +9,7 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
 public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
 set_option autoImplicit false
 
@@ -18,7 +17,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 open scoped Manifold ContDiff BigOperators
 
@@ -82,7 +81,7 @@ theorem riemannCurvature13_apply_eq_riemannCurvature04_raise
     (Rm13 : Tensor13At (I := I) (M := M) x)
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (hLower : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x Rm13 Rm04)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+    (β : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (X Y Z : TangentSpace I x) :
     Rm13 β (vec3 (I := I) X Y Z) =
       Rm04 (vec4 (I := I) X Y Z (cotangentSharp (I := I) g x β)) := by
@@ -90,12 +89,12 @@ theorem riemannCurvature13_apply_eq_riemannCurvature04_raise
   rw [hL]
   have hβ :
       dualToCotangent (I := I)
-          ((tangentFlatLinear (I := I) g x) (cotangentSharp (I := I) g x β)) = β := by
+          ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (cotangentSharp (I := I) g x β)) = β := by
     refine cotangentToDualLinear_injective (I := I) (x := x) ?_
     rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply,
       cotangentToDual_dualToCotangent]
     ext X
-    rw [tangentFlatLinear_apply, cotangentToDual_apply,
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply, cotangentToDual_apply,
       cotangentSharp_inner_eval]
   rw [hβ]
 
@@ -138,7 +137,7 @@ theorem cotangentSharp_orthoBasis_expand
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j : Fin n,
       g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
+    (β : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
     cotangentSharp (I := I) g x β =
       ∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) • basis e := by
   classical
@@ -176,7 +175,7 @@ theorem curvatureAction0SAt_orthoBasis_eq_sum
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j : Fin n,
       g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (alpha : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (alpha : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (a c : Fin n) (sidx : Fin s → Fin n) :
     curvatureAction0SAt (I := I) Rm13 alpha (basis a) (basis c)
         (fun p => basis (sidx p)) =
@@ -213,14 +212,14 @@ theorem abs_curvatureAction0SAt_le
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j : Fin n,
       g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (alpha : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (alpha : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (a c : Fin n) (sidx : Fin s → Fin n) :
     |curvatureAction0SAt (I := I) Rm13 alpha (basis a) (basis c)
         (fun p => basis (sidx p))| ≤
       (s : Real) * (Fintype.card (Fin n) : Real) *
         (Real.sqrt (compNormSq4 (fun i j k l : Fin n =>
             Rm04 (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))) *
-          Real.sqrt (compNormSqMulti (fun idx : Fin s → Fin n =>
+          Real.sqrt (TensorField.Coordinates.compNormSqMulti (fun idx : Fin s → Fin n =>
             alpha (fun p => basis (idx p))))) := by
   classical
   set R : Fin n → Fin n → Fin n → Fin n → Real :=
@@ -228,7 +227,7 @@ theorem abs_curvatureAction0SAt_le
   set A : (Fin s → Fin n) → Real :=
     fun idx => alpha (fun p => basis (idx p)) with hA
   set NR : Real := Real.sqrt (compNormSq4 R) with hNR
-  set NA : Real := Real.sqrt (compNormSqMulti A) with hNA
+  set NA : Real := Real.sqrt (TensorField.Coordinates.compNormSqMulti A) with hNA
   have hNRnn : 0 ≤ NR := Real.sqrt_nonneg _
   have hNAnn : 0 ≤ NA := Real.sqrt_nonneg _
   rw [curvatureAction0SAt_orthoBasis_eq_sum (I := I) g Rm13 Rm04 hLower basis horth
@@ -243,7 +242,7 @@ theorem abs_curvatureAction0SAt_le
     refine Finset.sum_le_sum fun e _ => ?_
     rw [abs_mul]
     have hAbnd : |A (Function.update sidx q e)| ≤ NA := by
-      rw [hNA]; exact abs_le_sqrt_compNormSqMulti A (Function.update sidx q e)
+      rw [hNA]; exact TensorField.Coordinates.abs_le_sqrt_compNormSqMulti A (Function.update sidx q e)
     have hRbnd : |R a c (sidx q) e| ≤ NR := by
       rw [hNR]; exact abs_le_sqrt_compNormSq4 R a c (sidx q) e
     calc
@@ -268,7 +267,7 @@ theorem curvatureAction0SAt_eq_neg_sum_riemann04_raise
     {x : M} {s : ℕ}
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (hLower : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x (Rm13 x) Rm04)
-    (alpha : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (alpha : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (X Y : TangentSpace I x) (slots : Fin s → TangentSpace I x) :
     curvatureAction0SAt (I := I) Rm13 alpha X Y slots =
       -∑ q : Fin s,

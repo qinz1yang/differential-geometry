@@ -24,7 +24,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -33,7 +32,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 namespace DifferentialGeometry.Geometry.Collapse
 
 abbrev BoundaryAmbient (ι κ : Type) : Type :=
-  BlockSpace (fun _ : ι ⊕ κ => ℝ²)
+  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)
 
 def boundaryStageDomain (Δ : ℝ) : Fin 3 → ℝ :=
   ![10, 20 * Δ, 950000 * Δ]
@@ -44,12 +43,12 @@ namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -257,8 +256,8 @@ def interiorMapOn
     (Bscale : BoundaryScale W g w Λ)
     (F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM)
     (x : W.pieceInterior ⊤) :
-    BlockSpace (fun _ : BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) => ℝ²) :=
-  blockMap (intRadius M Bscale F) (intCutoff M Bscale F) (intCoord M Bscale F) x
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) => ℝ²) :=
+  DifferentialGeometry.Geometry.Metric.blockMap (intRadius M Bscale F) (intCutoff M Bscale F) (intCoord M Bscale F) x
 
 def intSlotW
     (M : BoundaryCompletion W g)
@@ -275,7 +274,7 @@ def interiorMapW
     (Bscale : BoundaryScale W g w Λ)
     (F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM)
     (y : W.Carrier) :
-    BlockSpace (fun _ : BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) => ℝ²) :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) => ℝ²) :=
   WithLp.toLp 2 fun t => intSlotW M Bscale F t y
 
 def boundaryOriginalMap
@@ -284,7 +283,7 @@ def boundaryOriginalMap
     (Bscale : BoundaryScale W g w Λ)
     (F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM)
     (y : W.Carrier) :
-    BlockSpace (fun _ : BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) ⊕
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BoundaryIntTag (M := M) (Bscale := Bscale) (F := F) ⊕
       Fin P.cusp.count => ℝ²) :=
   Collapse.boundaryOriginalMap P.toBoundaryCollar (interiorMapW M Bscale F) y
 

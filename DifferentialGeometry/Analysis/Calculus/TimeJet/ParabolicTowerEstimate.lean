@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology BigOperators
 namespace DifferentialGeometry.Analysis
@@ -48,7 +48,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem pair_regular (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+private theorem pair_regular (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T ε t : ℝ) (χ : ℝ → M → ℝ) (x : M) (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (u v : ℝ → M → ℝ)
     (hu_time : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
@@ -97,7 +97,7 @@ private theorem pair_regular (G : MetricConnectionFamily (I := I) (M := M) ℝ)
 variable [I.Boundaryless]
 
 theorem parabolic_tower_le_bound_of_gradient_le
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
     (w : ℕ → ℝ → M → ℝ) (N : ℕ) (c K : ℝ) (A : ℕ → ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K)
     (hwnonneg : ∀ k ≤ N + 1, ∀ t ∈ Icc 0 T, ∀ x, 0 ≤ w k t x)

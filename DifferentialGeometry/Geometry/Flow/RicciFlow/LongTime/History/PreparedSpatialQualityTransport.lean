@@ -11,22 +11,21 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 universe u
 
-namespace PreparedSpatialChain
-variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+
+variable {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
   (S : PreparedSpatialChain pBase C P g)
 
 theorem history_isPrefixOf_of_le (m n : ℕ) (hmn : m ≤ n) :
     (S.state m).history.toHistory.IsPrefixOf (S.state n).history.toHistory := by
   induction n, hmn using Nat.le_induction with
-  | base => exact ObservedHistory.IsPrefixOf.refl _
+  | base => exact EventData.ObservedHistory.IsPrefixOf.refl _
   | succ n _ ih => exact ih.trans (S.successor n).initial_prefix.1
 
 private theorem quality_state_records (m n : ℕ) (hmn : m ≤ n)
@@ -48,11 +47,11 @@ private theorem quality_state_records (m n : ℕ) (hmn : m ≤ n)
     exact ⟨hh.1.trans ih.1, hh.2.1.trans ih.2.1, hh.2.2.1.trans ih.2.2.1,
       hh.2.2.2.1.trans ih.2.2.2.1, hh.2.2.2.2.trans ih.2.2.2.2⟩
 
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (activation)
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (activation_strictMono)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain (activation)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain (activation_strictMono)
 
 private theorem quality_radius_lower_on_next_band (m k : ℕ) (hmk : m + 1 ≤ k)
-    (t : ℝ) (hleft : preparedSpatialHorizon m ≤ t) (hright : t ≤ activation (m + 1)) :
+    (t : ℝ) (hleft : Surgery.preparedSpatialHorizon m ≤ t) (hright : t ≤ activation (m + 1)) :
     (S.state (m + 1)).radius ≤ (S.state k).parameters.neckRadius t := by
   induction k, hmk using Nat.le_induction with
   | base =>
@@ -70,7 +69,7 @@ private theorem quality_native_birth_block
     (hoffset : ∀ n, (S.state (n + 1)).offset = (S.state n).history.eventCount)
     (m : ℕ) (i : Fin (S.state (m + 1)).native.eventCount) :
     let s := (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift
-    s ∈ Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) := by
+    s ∈ Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) := by
   let L := S.state m
   let R := S.state (m + 1)
   let j := R.affine.eventIndex i
@@ -78,7 +77,7 @@ private theorem quality_native_birth_block
     have hh := R.affine.stageIndex_time i.succ
     rw [R.affine.stageIndex_succ] at hh
     exact hh
-  change preparedSpatialHorizon m < R.native.time i.succ + R.shift ∧
+  change Surgery.preparedSpatialHorizon m < R.native.time i.succ + R.shift ∧
     R.native.time i.succ + R.shift ≤ (3 : ℝ) ^ m
   refine ⟨?_, ?_⟩
   · by_contra hnot
@@ -117,7 +116,7 @@ private theorem quality_observation_record_of_state
       (Nat.succ_le_succ hmn)
   let k : Fin H.eventCount := i.castLE hn
   have htimeK : (S.state (m + 1)).history.time i.succ = H.time k.succ :=
-    (quality_prefix_stage (S.history_isPrefixOf_of_le (m + 1) (n + 1)
+    (Surgery.quality_prefix_stage (S.history_isPrefixOf_of_le (m + 1) (n + 1)
       (Nat.succ_le_succ hmn)) hn i.succ).1
   have hreach : k.val < (H.restrict a).eventCount :=
     (H.toHistory.event_reached_iff a k).mp (htimeK.symm.trans_le htime)
@@ -129,14 +128,14 @@ private theorem quality_observation_record_of_state
     hrest.2.2.2.2.trans hfull.2.2.2.2⟩
   exact htimeK.symm
 
-private theorem quality_nat_le_horizon (m : ℕ) : (m : ℝ) ≤ preparedSpatialHorizon m := by
+private theorem quality_nat_le_horizon (m : ℕ) : (m : ℝ) ≤ Surgery.preparedSpatialHorizon m := by
   cases m with
-  | zero => simp [preparedSpatialHorizon]
+  | zero => simp [Surgery.preparedSpatialHorizon]
   | succ m =>
     have hh : m < (3 : ℕ) ^ m := by exact_mod_cast DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow m
     have hh' := Nat.succ_le_of_lt hh
     change ((m + 1 : ℕ) : ℝ) ≤ (3 : ℝ) ^ m
     exact_mod_cast hh'
 
-end PreparedSpatialChain
-end DifferentialGeometry.RicciFlow.Surgery
+
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain

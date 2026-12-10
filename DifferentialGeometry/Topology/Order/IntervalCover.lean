@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Analysis.Order
+namespace DifferentialGeometry.Topology.Order
 
 theorem window_cover {Φ : ℝ → Prop} {t D β : ℝ} (hβ : 0 < β) {N : ℕ} (hN0 : 0 < N)
     (hN : D ≤ N * β)
@@ -66,4 +66,4 @@ theorem ode_budget_geometric {β : ℝ} (hβ : 0 < β) (N : ℕ) :
   rw [hs]
   nlinarith
 
-end DifferentialGeometry.Analysis.Order
+end DifferentialGeometry.Topology.Order

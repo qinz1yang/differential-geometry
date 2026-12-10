@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -19,18 +18,18 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_uniform_neck_image_radius {beta alpha : ℝ}
     (hbeta : 0 < beta) (hba : beta < alpha) :
     ∃ R : ℝ, 0 < R ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (x : M) (t : ℝ) (nk : StrongNeck S D beta x t),
         ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
+          riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
             (rescaledMetric S t (S.scalar t x) nk.Q_pos 0) x (nk.map y) ≤ ENNReal.ofReal R := by
   obtain ⟨R, hR, hbound⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius hbeta hba
   refine ⟨R, hR, ?_⟩

@@ -33,7 +33,7 @@ theorem stage_step_contDiffAt_point (Q : Submodule ℝ H) [Q.HasOrthogonalProjec
   by_cases hp : f p ∈ tsupport ψ
   · have hxS := hloc hp
     exact adjustmentMap_contDiffAt_of_contDiffAt_projection Q
-      (hPsm _ hxS _ (stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior))
+      (hPsm _ hxS _ (DifferentialGeometry.Geometry.Metric.stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior))
       (hψsm hp)
   · exact adjustmentMap_contDiffAt_of_notMem Q Pst hp
 

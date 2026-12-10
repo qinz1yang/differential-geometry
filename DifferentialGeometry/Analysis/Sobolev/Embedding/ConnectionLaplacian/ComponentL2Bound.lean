@@ -6,16 +6,13 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartCompo
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 
-open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,9 +25,9 @@ variable
 section ReverseOrderZeroBridge
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -43,7 +40,7 @@ omit [BoundarylessManifold I M] in
 private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T : Integral.L2.SmoothCcTensor g r s)
+      ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         (eLpNorm (tensorChartComponentScalar (I := I) (M := M) g r s T α Idx Jdx) 2
@@ -54,7 +51,7 @@ private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
                   (((chartAtlasPOU I M α : M → ℝ)
                       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
                     |(iteratedFDeriv ℝ 0
-                          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+                          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
                             ∘ (extChartAt I α).symm
                             ∘ (toEuclidean (E := E)).symm)
                           y)
@@ -67,7 +64,7 @@ private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
   have hKα_compact : IsCompact Kα := (isClosed_tsupport _).isCompact
   have hKα_sub : Kα ⊆ (chartAt H α).source := chartAtlasPOU_isSubordinate I M α
   obtain ⟨Cbr, hCbr_pos, hCbr⟩ :=
-    eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of_subset
+    Sobolev.Manifold.Measure.eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of_subset
       (I := I) (M := M) g α hKα_compact hKα_sub (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (by decide : (2 : ℝ≥0∞) ≠ ⊤)
   refine ⟨Cbr ^ 2, sq_nonneg _, ?_⟩
@@ -97,7 +94,7 @@ private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
     rw [Real.norm_eq_abs, Real.norm_eq_abs]
     rw [show tensorChartComponentScalar (I := I) (M := M) g r s T α Idx Jdx x =
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-            tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx x from rfl,
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx x from rfl,
       hw_def, tensorChartComponentSqrtPou_apply]
     rw [abs_mul, abs_mul]
     refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
@@ -118,15 +115,15 @@ private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
         eLpNorm w 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
     eLpNorm_mono h_scalar_meas h_ptwise
   have h_bridge := hCbr (u := w) hw_meas hw_support
-  rw [show DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-        = DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g
+  rw [show DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+        = DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g
       from rfl] at h_bridge
   set lhsE : ℝ≥0∞ :=
     eLpNorm (tensorChartComponentScalar (I := I) (M := M) g r s T α Idx Jdx) 2
       (riemannianVolumeMeasure (I := I) (M := M) g) with hlhsE_def
   set chE : ℝ≥0∞ :=
-    eLpNorm (chartPushedRaw I α w) 2
+    eLpNorm (Integration.Measure.Chart.chartPushedRaw I α w) 2
       ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)) with hchE_def
   have h_lhsE_le : lhsE ≤ ENNReal.ofReal Cbr * chE :=
     le_trans h_scalar_le_w h_bridge
@@ -137,7 +134,7 @@ private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
             (((chartAtlasPOU I M α : M → ℝ)
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
               |(iteratedFDeriv ℝ 0
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+                    (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
                       ∘ (extChartAt I α).symm
                       ∘ (toEuclidean (E := E)).symm)
                     y)
@@ -157,18 +154,18 @@ omit [BoundarylessManifold I M] in
 theorem exists_sum_componentL2Norm_sq_le_tensorPouSobolevHsNormSq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : Integral.L2.SmoothCcTensor g r s,
-        (∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M),
+      ∀ T : Integration.L2.SmoothSections.SmoothCcTensor g r s,
+        (∑ α ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
             ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
               ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
                 ((MeasureTheory.eLpNorm
                     (tensorChartComponentScalar
                       (I := I) (M := M) g r s T α Idx Jdx) 2
-                    (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+                    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
                       (I := I) (M := M) g)).toReal) ^ 2) ≤
           C * (tensorPouSobolevHsNormSq (I := I) (M := M) g 0 T).toReal := by
   classical
-  set Sf : Finset M := DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+  set Sf : Finset M := DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
     (I := I) (M := M) with hSf_def
   choose Cα hCα_nn hCα using fun α (_ : α ∈ Sf) =>
     sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand (I := I) (M := M) (E := E) g r s α
@@ -184,7 +181,7 @@ theorem exists_sum_componentL2Norm_sq_le_tensorPouSobolevHsNormSq_zero
           (((chartAtlasPOU I M α : M → ℝ)
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
             |(iteratedFDeriv ℝ 0
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+                  (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
                     ∘ (extChartAt I α).symm
                     ∘ (toEuclidean (E := E)).symm)
                   y)
@@ -196,9 +193,9 @@ theorem exists_sum_componentL2Norm_sq_le_tensorPouSobolevHsNormSq_zero
       (Fin s → Fin (Module.finrank ℝ E)) → ℝ≥0∞ :=
     fun α Idx Jdx =>
       (MeasureTheory.eLpNorm
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar
+          (DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar
             (I := I) (M := M) g r s T α Idx Jdx) 2
-          (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
             (I := I) (M := M) g)) ^ 2 with hlhsEsq_def
   have h_perchart : ∀ α ∈ Sf, ∀ Idx Jdx,
       lhsEsq α Idx Jdx ≤ ENNReal.ofReal Cmax * summand α Idx Jdx := by
@@ -235,7 +232,7 @@ theorem exists_sum_componentL2Norm_sq_le_tensorPouSobolevHsNormSq_zero
                 (((chartAtlasPOU I M α : M → ℝ)
                     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
                   |(iteratedFDeriv ℝ j
-                        (tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
+                        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
                           ∘ (extChartAt I α).symm
                           ∘ (toEuclidean (E := E)).symm)
                         y)
@@ -275,9 +272,9 @@ theorem exists_sum_componentL2Norm_sq_le_tensorPouSobolevHsNormSq_zero
         ∑ α ∈ Sf, ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
             ((MeasureTheory.eLpNorm
-                (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar
+                (DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentScalar
                   (I := I) (M := M) g r s T α Idx Jdx) 2
-                (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+                (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
                   (I := I) (M := M) g)).toReal) ^ 2 := by
     rw [ENNReal.toReal_sum (fun α _ => ?_)]
     · refine Finset.sum_congr rfl (fun α _ => ?_)

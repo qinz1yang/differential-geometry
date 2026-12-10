@@ -11,14 +11,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereStrongCertificateOfAdapted :
-    StrongCertificate sphereW (BoundaryTori.empty sphereW) :=
+    StrongCertificate sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) :=
   strongCertificateOfAdapted (spherePreparedGraphManifoldRows sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData
 

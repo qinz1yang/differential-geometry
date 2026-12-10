@@ -7,17 +7,17 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public section
 
 set_option autoImplicit false
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem injective_seam_reparam {M : ConnectedClosedOrientedManifold.{u} 3}
-    (G : TorusPresentation (NoCuts.carrier M)) (k : Fin G.pairing.count) (e : Torus ≃ₜ Torus)
+    (G : TorusPresentation (Geometrization.carrier M)) (k : Fin G.pairing.count) (e : Torus ≃ₜ Torus)
     (f : C(Torus, M.Carrier)) (hf : ∀ x, f x = G.seamTorus k (e x))
     (hk : ∀ t, Function.Injective (FundamentalGroup.map (G.seamTorus k) t)) (y : Torus) :
     Function.Injective (FundamentalGroup.map f y) := by
@@ -29,7 +29,7 @@ theorem injective_seam_reparam {M : ConnectedClosedOrientedManifold.{u} 3}
 theorem hglue_of_presentation
     (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier)
-    (G : TorusPresentation (NoCuts.carrier ((slices j).stage.toClosedOrientedManifold.component C)))
+    (G : TorusPresentation (Geometrization.carrier ((slices j).stage.toClosedOrientedManifold.component C)))
     (hseam : ∀ s : Fin (L.decomposition j C).boundary.count, ∃ (k : Fin G.pairing.count)
       (e : Torus ≃ₜ Torus), ∀ x, (L.decomposition j C).reconstructionAtlas.torusInPrime
         (L.decomposition j C).reconstruction s x = G.seamTorus k (e x))

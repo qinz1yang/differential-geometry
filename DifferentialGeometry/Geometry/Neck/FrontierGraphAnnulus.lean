@@ -14,12 +14,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 theorem SpatialNeck.exists_outward_annulus_of_core_frontier_graph
     (nk : SpatialNeck g eps p) {K : Set M}
@@ -27,7 +26,7 @@ theorem SpatialNeck.exists_outward_annulus_of_core_frontier_graph
     (f : Sphere 2 → ℝ) (hf : ContMDiff SphereModel 𝓘(ℝ) ∞ f)
     (hsmall : ∀ q, |f q| < 11 / 10)
     (hfront : frontier K = range (fun q : Sphere 2 => nk.map (q, f q))) :
-    ∃ (b : ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
+    ∃ (b : ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
       (b = -2 ∨ b = 2) ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
       (∀ z t, A (z, t) = nk.map (z, f z + (b - f z) * t)) ∧
       (∀ z, A (z, 0) = nk.map (z, f z)) ∧

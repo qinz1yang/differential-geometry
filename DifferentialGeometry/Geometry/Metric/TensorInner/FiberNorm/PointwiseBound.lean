@@ -12,11 +12,11 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Function
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
-open SmoothRiemannianMetric (metricInnerOpNorm metricInnerOpNorm_nonneg)
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.SmoothRiemannianMetric (metricInnerOpNorm metricInnerOpNorm_nonneg)
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -147,7 +147,7 @@ lemma fiberNormSqSummand_le_pointwise_bound
       ContinuousMultilinearMap ℝ (fun _ : Fin s => TangentSpace I b) ℝ).le_opNorm
       (fun k => e (J k))
   have h_T_apply : ‖TomegaK‖ ≤ ‖T‖ * ‖omegaK‖ := by
-    have := tensorRSSpace_norm_apply_le (𝕜 := ℝ) (E := E) (I := I) (M := M)
+    have := TensorField.Norm.tensorRSSpace_norm_apply_le (𝕜 := ℝ) (E := E) (I := I) (M := M)
       (r := r) (s := s) (b := b) T omegaK
     simpa [hTomega_def] using this
   have h_omega_le : ‖omegaK‖ ≤ metricInnerOpNorm (I := I) (M := M) g b ^ r *
@@ -341,7 +341,7 @@ lemma exists_riemannianFiberNormSq_pointwise_bound
   rw [h_eq]
   exact riemannianFiberNormSq_sum_le_pointwise (I := I) (M := M) g r s b T n e
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
 end

@@ -14,11 +14,10 @@ noncomputable section
 
 open Set Function Metric Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 universe u
 
@@ -28,17 +27,17 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
-    {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
-    ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
-      T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} ∧
-        closedDensityFamilyAt K Wseq gseq T := by
+    (hg : ∀ m, Collapse.closedCollapseHypotheses (Wseq m) (gseq m) K A (Collapse.closedCounterexampleRatio (m + 2)))
+    {D : Collapse.ClosedEarlyData} (U : Collapse.ClosedCollapseThresholds D) :
+    ∃ T : Collapse.ClosedCollapseThresholds D, Collapse.ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
+      T.threeSplittingExclusionBound ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} ∧
+        Collapse.closedDensityFamilyAt K Wseq gseq T := by
   classical
-  obtain ⟨M, hst, hder, hor⟩ := exists_closedModel_sequence K A Wseq gseq hf hg
+  obtain ⟨M, hst, hder, hor⟩ := Collapse.exists_closedModel_sequence K A Wseq gseq hf hg
   have htend : Tendsto (fun m : ℕ => (m : ℝ) + 2) atTop atTop :=
     tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop
-  have hP := eventually_nonempty_localChartFamily_with_weak_edge_density_and_witness K hK (boundaryDerivativeConstant A K)
-    (fun C v _ hv _ => boundaryDerivativeConstant_pos hA C v hv)
+  have hP := LocalExport.eventually_nonempty_localChartFamily_with_weak_edge_density_and_witness K hK (Collapse.boundaryDerivativeConstant A K)
+    (fun C v _ hv _ => Collapse.boundaryDerivativeConstant_pos hA C v hv)
   obtain ⟨a₂, ha₂, hP⟩ := hP
   let C1 : ℝ → Prop := fun γ =>
     0 < γ ∧ γ < 1 / 10
@@ -133,7 +132,7 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
       exact one_pos
   let C5 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop := fun γ βc γc β₂ Δ σc ε μ τ
       s b' s' σ Λ =>
-    C4 γ βc γc β₂ Δ σc ε μ τ s b' s' ∧ (0 < σ ∧ σ ≤ a₂ ∧ σ ≤ threeSplittingExclusionThreshold.{0, 0}
+    C4 γ βc γc β₂ Δ σc ε μ τ s b' s' ∧ (0 < σ ∧ σ ≤ a₂ ∧ σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0}
         ∧ σ ≤ A0 γ βc γc β₂ Δ σc ε μ τ s b' s') ∧ (0 < Λ ∧ Δ * Λ * 2000000 ≤ 1 / 100 ∧ Λ < 1 /
         (1000000 * Δ) ∧ 100 * Δ * Λ ≤ 1 / 1000000 ∧ 2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ +
         3780 * τ) < γc / 1000 ∧ Λ < s' / (100000000 * Δ ^ 2) ∧ 100 * Δ * Λ ≤ 1 / 10 ^ 8)
@@ -202,7 +201,7 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
   let C8 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       Prop := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap =>
     C7 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs ∧ (β 2 = β₂ ∧ 0 < β 1 ∧ β 1 < BZ γ βc γc β₂ Δ σc
-        ε μ τ s b' s' σ Λ w b σs vs ∧ β 1 < 1 ∧ β 3 ≤ threeSplittingExclusionThreshold.{0, 0}) ∧ (β
+        ε μ τ s b' s' σ Λ w b σs vs ∧ β 1 < 1 ∧ β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0}) ∧ (β
         1 < ζ ∧ ζ < 1 ∧ 0 < cap)
   have hP8 : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (β : ℕ → ℝ) (ζ cap : ℝ) (hc : C8 γ
       βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap), _ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ
@@ -263,7 +262,7 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
         Classical.choice (hor m))
   choose V hV δ hδ hδδ' hev using hP9
   have hL : ∀ (σ Λ : ℝ) (hc : 0 < σ ∧ σ < 1 ∧ 0 < Λ), _ := fun σ Λ hc =>
-    eventually_has_two_dimensional_limit_model.{u} hc.1 hc.2.1 hc.2.2
+    Collapse.eventually_has_two_dimensional_limit_model.{u} hc.1 hc.2.1 hc.2.2
   choose wL hwL hL using hL
   let WL : ℝ → ℝ → ℝ := fun σ Λ => if hc : 0 < σ ∧ σ < 1 ∧ 0 < Λ then wL σ Λ hc else 1
   have WL_pos : ∀ σ Λ : ℝ, 0 < WL σ Λ := fun σ Λ => by
@@ -296,52 +295,52 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
       ℝ → ℝ → ℝ → ℕ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e Lmax =>
     if hc : CT γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e Lmax then TLd γ βc γc β₂ Δ σc
         ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e Lmax hc else 0
-  have hthr : (0 : ℝ) < threeSplittingExclusionThreshold.{0, 0} :=
-      threeSplittingExclusionThreshold_pos
-  let T : ClosedCollapseThresholds D := {
+  have hthr : (0 : ℝ) < Collapse.threeSplittingExclusionThreshold.{0, 0} :=
+      Collapse.threeSplittingExclusionThreshold_pos
+  let T : Collapse.ClosedCollapseThresholds D := {
     Nb := U.Nb, Nb_nonneg := U.Nb_nonneg, cw := U.cw, cw_nonneg := U.cw_nonneg
     circleUp := fun st θs θe θ₂ => min (U.circleUp st θs θe θ₂) (1 / 100)
     circleUp_pos := fun st θs θe θ₂ => lt_min (U.circleUp_pos st θs θe θ₂) (by norm_num)
-    threeSplittingExclusionBound := min U.threeSplittingExclusionBound threeSplittingExclusionThreshold.{0, 0}
+    threeSplittingExclusionBound := min U.threeSplittingExclusionBound Collapse.threeSplittingExclusionThreshold.{0, 0}
     threeSplittingExclusionBound_pos := lt_min U.threeSplittingExclusionBound_pos hthr
     β₂Up := fun st ci β₃ => min (U.β₂Up st ci β₃) (B0 ci.γ)
     β₂Up_pos := fun st ci β₃ => lt_min (U.β₂Up_pos st ci β₃) (B0_pos ci.γ)
     ΔLow := fun st ci β₃ β₂ => max (U.ΔLow st ci β₃ β₂) (max (D0 ci.γ ci.βc ci.γc) (504000 * (4000 /
         ci.γc) ^ 2))
     errorsUp := fun st ci ex => min (U.errorsUp st ci ex) (min (S0 ci.γ ci.βc ci.γc) (min (1 / 10 ^
-        10) (posOr (ci.γc / 8000))))
+        10) (Collapse.posOr (ci.γc / 8000))))
     errorsUp_pos := fun st ci ex => lt_min (U.errorsUp_pos st ci ex) (lt_min (S0_pos _ _ _) (lt_min
-        (by norm_num) (posOr_pos _)))
+        (by norm_num) (Collapse.posOr_pos _)))
     sectionUp := fun st ci ex co => min (U.sectionUp st ci ex co) (min (T0 ci.γ ci.βc ci.γc ex.β₂
-        ex.Δ) (min (posOr ((co.ε ^ 2 / 2800) ^ 2)) (posOr ((ci.γc / 4000) ^ 2 / 3780))))
+        ex.Δ) (min (Collapse.posOr ((co.ε ^ 2 / 2800) ^ 2)) (Collapse.posOr ((ci.γc / 4000) ^ 2 / 3780))))
     sectionUp_pos := fun st ci ex co => lt_min (U.sectionUp_pos st ci ex co) (lt_min (T0_pos _ _ _ _
-        _) (lt_min (posOr_pos _) (posOr_pos _)))
-    coarseBorderBound := fun st ci ex co bd => min (U.coarseBorderBound st ci ex co bd) (min (posOr (1 / (1000000 *
-        ex.Δ))) (posOr (bd.τ * ex.Δ / 1000000000)))
-    coarseBorderBound_pos := fun st ci ex co bd => lt_min (U.coarseBorderBound_pos st ci ex co bd) (lt_min (posOr_pos
-        _) (posOr_pos _))
+        _) (lt_min (Collapse.posOr_pos _) (Collapse.posOr_pos _)))
+    coarseBorderBound := fun st ci ex co bd => min (U.coarseBorderBound st ci ex co bd) (min (Collapse.posOr (1 / (1000000 *
+        ex.Δ))) (Collapse.posOr (bd.τ * ex.Δ / 1000000000)))
+    coarseBorderBound_pos := fun st ci ex co bd => lt_min (U.coarseBorderBound_pos st ci ex co bd) (lt_min (Collapse.posOr_pos
+        _) (Collapse.posOr_pos _))
     endpointUp := U.endpointUp, endpointUp_pos := U.endpointUp_pos
     σcolUp := fun st ci ex co bd wk s => min (U.σcolUp st ci ex co bd wk s) (min a₂ (min
-        threeSplittingExclusionThreshold.{0, 0} (A0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ co.qe co.ε bd.μ bd.τ
+        Collapse.threeSplittingExclusionThreshold.{0, 0} (A0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ co.qe co.ε bd.μ bd.τ
         s wk.b' wk.s')))
     σcolUp_pos := fun st ci ex co bd wk s => lt_min (U.σcolUp_pos st ci ex co bd wk s) (lt_min ha₂
         (lt_min hthr (A0_pos _ _ _ _ _ _ _ _ _ _ _ _)))
     I₁ := U.I₁, I₁_pos := U.I₁_pos
-    scaleUp := fun st ci ex er => min (U.scaleUp st ci ex er) (posOr (ci.γc / (1200000 *
+    scaleUp := fun st ci ex er => min (U.scaleUp st ci ex er) (Collapse.posOr (ci.γc / (1200000 *
         ex.Δ)))
-    scaleUp_pos := fun st ci ex er => lt_min (U.scaleUp_pos st ci ex er) (posOr_pos _)
+    scaleUp_pos := fun st ci ex er => lt_min (U.scaleUp_pos st ci ex er) (Collapse.posOr_pos _)
     wUp := fun st ci ex er Λ => min (U.wUp st ci ex er Λ) (min (W0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ
         er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol Λ) (WL er.σcol Λ))
     wUp_pos := fun st ci ex er Λ => lt_min (U.wUp_pos st ci ex er Λ) (lt_min (W0_pos _ _ _ _ _ _ _ _
         _ _ _ _ _ _) (WL_pos _ _))
-    splitUp := fun st ci ex er sc => min (U.splitUp st ci ex er sc) (min (posOr (er.s /
+    splitUp := fun st ci ex er sc => min (U.splitUp st ci ex er sc) (min (Collapse.posOr (er.s /
         100000)) (min (BC ci.γ ci.βc ci.γc ex.β₂ ex.Δ) (min (B1 ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe
-        er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s') (min (posOr (1 / (100 * ex.Δ))) (BD
+        er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s') (min (Collapse.posOr (1 / (100 * ex.Δ))) (BD
         ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol
         sc.Λ sc.w)))))
     splitUp_pos := fun st ci ex er sc => lt_min (U.splitUp_pos st ci ex er sc) (lt_min
-        (posOr_pos _) (lt_min (BC_pos _ _ _ _ _) (lt_min (B1_pos _ _ _ _ _ _ _ _ _ _ _ _)
-        (lt_min (posOr_pos _) (BD_pos _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)))))
+        (Collapse.posOr_pos _) (lt_min (BC_pos _ _ _ _ _) (lt_min (B1_pos _ _ _ _ _ _ _ _ _ _ _ _)
+        (lt_min (Collapse.posOr_pos _) (BD_pos _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)))))
     β₁Up := fun st ci ex er sc b => min (U.β₁Up st ci ex er sc b) (BZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ
         er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs
         er.co.ve)
@@ -349,27 +348,27 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
         _ _ _ _ _ _ _ _ _ _)
     T₀Low := fun st ci ex er sc b β₁ => max (U.T₀Low st ci ex er sc b β₁) (20 * LZ ci.γ ci.βc ci.γc
         ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b
-        er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀)
+        er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀)
     volumeScale := fun _ ci ex er sc b β₁ T₀ => VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
-        er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex)
+        er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex)
         er.co.ζ er.co.ε₀ T₀ er.co.e₀
     T₀_le_volumeScale := fun _ ci ex er sc b β₁ T₀ => by
       by_cases hc : C9 ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
-          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
+          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
           er.co.e₀
       · rw [show VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
-          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
+          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
           er.co.e₀ = V ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
-          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
+          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
           er.co.e₀ hc from dite_eq_left hc]
         exact hV _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hc
       · rw [show VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
-          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
+          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
           er.co.e₀ = T₀ from dite_eq_right hc]
     LmaxLow := U.LmaxLow
     tailLow := fun st ci ex er sc sp Lmax => max (U.tailLow st ci ex er sc sp Lmax) (TL ci.γ ci.βc
         ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w
-        sp.b er.co.qs er.co.ve (closedBetaByDimension sp.β₁ ex) er.co.ζ er.co.ε₀ sp.T₀ er.co.e₀ Lmax)
+        sp.b er.co.qs er.co.ve (Collapse.closedBetaByDimension sp.β₁ ex) er.co.ζ er.co.ε₀ sp.T₀ er.co.e₀ Lmax)
     H := fun m => (m : ℝ) + 2
     H_tendsto := htend }
   refine ⟨T, ?_, fun _ => rfl, min_le_right _ _, ?_⟩
@@ -380,14 +379,14 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
       fun _ _ _ _ _ => min_le_left _ _, fun _ _ _ _ _ => min_le_left _ _,
       fun _ _ _ _ _ _ => min_le_left _ _, fun _ _ _ _ _ _ _ => le_max_left _ _,
       fun _ _ _ _ _ _ _ => le_max_left _ _⟩
-  unfold closedDensityFamilyAt
+  unfold Collapse.closedDensityFamilyAt
   refine ⟨fun _ ci ex er sc b β₁ => ER ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ
-      er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ
+      er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex) er.co.ζ
       er.co.ε₀, fun _ ci ex er sc b β₁ => DP ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
-      er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ
+      er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex) er.co.ζ
       er.co.ε₀,
     fun _ ci ex er sc b β₁ => LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s
-        er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀,
+        er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (Collapse.closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀,
         fun R => ?_⟩
   have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos
   have hγc0 : 0 < R.later.circle.γc := R.later.γc_pos
@@ -399,28 +398,28 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
     R.later.ζ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hε8000 : R.later.err.co.ε < R.later.circle.γc / 8000 :=
     (R.later.ε_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans
-      (min_le_right _ _)))).trans_eq (posOr_eq (by positivity))
+      (min_le_right _ _)))).trans_eq (Collapse.posOr_eq (by positivity))
   have hroot : 504000 * (4000 / R.later.circle.γc) ^ 2 < R.later.excl.Δ :=
     (((le_max_right _ _).trans (le_max_right _ _)).trans ((le_max_right _ _).trans
       (le_max_right _ _))).trans_lt R.later.Δ_gt
   have hτε : R.later.err.bd.τ < (R.later.err.co.ε ^ 2 / 2800) ^ 2 :=
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
-      (min_le_left _ _))))).trans_eq (posOr_eq (by positivity))
+      (min_le_left _ _))))).trans_eq (Collapse.posOr_eq (by positivity))
   have hτγc : R.later.err.bd.τ < (R.later.circle.γc / 4000) ^ 2 / 3780 :=
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
-      (min_le_right _ _))))).trans_eq (posOr_eq (by positivity))
+      (min_le_right _ _))))).trans_eq (Collapse.posOr_eq (by positivity))
   have hΛγc : R.later.scale.Λ < R.later.circle.γc / (1200000 * R.later.excl.Δ) :=
-    (R.later.Λ_lt.trans_le (min_le_right _ _)).trans_eq (posOr_eq (by positivity))
-  have hβ1 : closedBetaByDimension R.later.split.β₁ R.later.excl 1 = R.later.split.β₁ := by simp [closedBetaByDimension]
-  have hβ2 : closedBetaByDimension R.later.split.β₁ R.later.excl 2 = R.later.excl.β₂ := by simp [closedBetaByDimension]
-  have hβ3 : closedBetaByDimension R.later.split.β₁ R.later.excl 3 = R.later.excl.β₃ := by simp [closedBetaByDimension]
+    (R.later.Λ_lt.trans_le (min_le_right _ _)).trans_eq (Collapse.posOr_eq (by positivity))
+  have hβ1 : Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl 1 = R.later.split.β₁ := by simp [Collapse.closedBetaByDimension]
+  have hβ2 : Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl 2 = R.later.excl.β₂ := by simp [Collapse.closedBetaByDimension]
+  have hβ3 : Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl 3 = R.later.excl.β₃ := by simp [Collapse.closedBetaByDimension]
   have hb100 : R.later.split.b < 1 / (100 * R.later.excl.Δ) :=
     (R.later.b_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))))).trans_eq
-      (posOr_eq (by positivity))
+      (Collapse.posOr_eq (by positivity))
   have h1 : C1 R.later.circle.γ := ⟨R.later.γ_pos, R.later.γ_lt.trans_le
     (((min_le_right _ _).trans (min_le_right _ _)).trans (by norm_num))⟩
   have h2 : C2 R.later.circle.γ R.later.circle.βc R.later.circle.γc := ⟨h1, R.later.βc_pos,
@@ -441,21 +440,21 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
     (R.later.μ_lt_hundred_millionth.trans (by norm_num)).le, hτ0,
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).le,
-    sqrt_lt_of_lt_sq_div hε0 hτ0.le hτε, (hε10.trans (by norm_num)).le, R.later.μ_lt_hundred_millionth.le⟩,
+    Collapse.sqrt_lt_of_lt_sq_div hε0 hτ0.le hτε, (hε10.trans (by norm_num)).le, R.later.μ_lt_hundred_millionth.le⟩,
     R.later.s_pos, R.later.s_lt_one_millionth.trans (by norm_num), R.later.s_lt_b',
     R.later.s_lt_s',
     (R.later.b'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).trans_eq
-      (posOr_eq (by positivity)),
+      (Collapse.posOr_eq (by positivity)),
     (R.later.s'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).trans_eq
-      (posOr_eq (by positivity)),
+      (Collapse.posOr_eq (by positivity)),
     (R.later.b'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _
         _)))).trans_eq
-      (posOr_eq (by positivity)),
+      (Collapse.posOr_eq (by positivity)),
     (R.later.s'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _
         _)))).trans_eq
-      (posOr_eq (by positivity))⟩
+      (Collapse.posOr_eq (by positivity))⟩
   have hσlt := R.later.σcol_lt
   have h5 : C5 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
@@ -469,11 +468,11 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
     R.later.Λ_pos, by linarith only [R.later.regScale_two],
     by
       have h := R.later.regScale_L
-      unfold closedLongLength at h
+      unfold Collapse.closedLongLength at h
       rw [lt_div_iff₀ (by positivity)]
       nlinarith only [h],
     (R.later.hundred_mul_Δ_mul_scale_lt.trans (by norm_num)).le,
-    c14_staged_budget hγc0 hε8000 hroot hΛγc hτ0.le hτγc,
+    Collapse.c14_staged_budget hγc0 hε8000 hroot hΛγc hτ0.le hτγc,
     R.later.scale_lt_s'.trans_eq (by norm_num), R.later.hundred_mul_Δ_mul_scale_lt.le⟩
   have h6 : C6 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
@@ -487,7 +486,7 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
       R.later.split.b R.later.err.co.qs R.later.err.co.ve := ⟨h6, ⟨R.later.b_pos,
     (hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))).trans_eq
-      (posOr_eq (by have := R.later.s_pos; positivity)),
+      (Collapse.posOr_eq (by have := R.later.s_pos; positivity)),
     hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       (min_le_left _ _)))),
     hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
@@ -502,7 +501,7 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
   have h8 : C8 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ := ⟨h7, ⟨hβ2, hβ1 ▸ R.later.β₁_pos,
     hβ1 ▸ R.later.β₁_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _)),
     hβ1 ▸ R.later.β₁_lt_β₂.trans (R.later.β₂_lt_one_millionth.trans (by norm_num)),
@@ -511,7 +510,7 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
   have h9 : C9 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ := ⟨h8,
       ⟨R.later.T₀_pos,
     (le_max_right _ _).trans ((le_max_right _ _).trans R.later.T₀_ge)⟩,
@@ -519,7 +518,7 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
   have hCT : CT R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax := ⟨h9,
       R.later.Lmax_pos,
     ⟨R.later.σcol_pos, R.later.σcol_lt_one, R.later.Λ_pos⟩, R.later.w_pos,
@@ -528,50 +527,50 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
   have eER : ER R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ = εr R.later.circle.γ R.later.circle.βc R.later.circle.γc
       R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
       R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
-      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
   have eDP : DP R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ = δ' R.later.circle.γ R.later.circle.βc R.later.circle.γc
       R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
       R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
-      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
   have eLZ : LZ R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ = Λ' R.later.circle.γ R.later.circle.βc R.later.circle.γc
       R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
       R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
-      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
   have eV : R.later.split.V = V R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂
       R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ
       R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ
-      R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
+      R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀
       R.later.err.co.e₀ h9 := R.later.V_eq.trans (dite_eq_left h9)
   have eTL : TL R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax = TLd
       R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax hCT :=
       dite_eq_left hCT
-  have hσthr : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0} := h5.2.1.2.2.1
-  have hβthr : R.later.excl.β₃ ≤ threeSplittingExclusionThreshold.{0, 0} := hβ3 ▸ h8.2.1.2.2.2.2
-  simp only [closedDensityFamilyOnTail]
+  have hσthr : R.later.err.σcol ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} := h5.2.1.2.2.1
+  have hβthr : R.later.excl.β₃ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} := hβ3 ▸ h8.2.1.2.2.2.2
+  simp only [Collapse.closedDensityFamilyOnTail]
   refine ⟨eER ▸ hεr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
     eER ▸ hεr4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
     eER ▸ hεrcap _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
@@ -580,31 +579,31 @@ theorem exists_closed_realization_with_weak_edge_density_and_witness (K : ℕ) (
     δ R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
         R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
         R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-        R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁
+        R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁
         R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ h9, hδ _
         _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h9,
     eDP ▸ hδδ' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h9, fun m hm => ?_⟩
   have hmT : TLd R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (Collapse.closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax hCT ≤ m :=
     (le_of_eq eTL.symm).trans ((le_max_right _ _).trans (R.later.tail_ge.trans hm))
   obtain ⟨⟨hwit, ρ, hρ, hwin, fam, hsel⟩, hlc⟩ :=
     hTLd _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hCT m hmT
-  refine ⟨M m, ?_, hlc, noThreeSplittingOnCollapseScaleWindow_of_metric_model R (M m) hσthr hβthr hlc⟩
+  refine ⟨M m, ?_, hlc, Collapse.noThreeSplittingOnCollapseScaleWindow_of_metric_model R (M m) hσthr hβthr hlc⟩
   rw [eER, eLZ]
-  exact nonempty_closedDensityFamilyInstance R (M m) eV ρ hρ hwin hwit fam hsel
+  exact Collapse.nonempty_closedDensityFamilyInstance R (M m) eV ρ hρ hwin hwit fam hsel
 
 theorem exists_closed_realization_with_witness (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
-    {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
-    ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
-      T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} ∧ witnessedClosedFamilyAt K Wseq gseq T := by
+    (hg : ∀ m, Collapse.closedCollapseHypotheses (Wseq m) (gseq m) K A (Collapse.closedCounterexampleRatio (m + 2)))
+    {D : Collapse.ClosedEarlyData} (U : Collapse.ClosedCollapseThresholds D) :
+    ∃ T : Collapse.ClosedCollapseThresholds D, Collapse.ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
+      T.threeSplittingExclusionBound ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} ∧ Collapse.witnessedClosedFamilyAt K Wseq gseq T := by
   obtain ⟨T, hTU, hH, hlc, h⟩ := exists_closed_realization_with_weak_edge_density_and_witness K hK A hA Wseq gseq hf hg U
   exact ⟨T, hTU, hH, hlc, h.to_witnessedClosedFamilyAt⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

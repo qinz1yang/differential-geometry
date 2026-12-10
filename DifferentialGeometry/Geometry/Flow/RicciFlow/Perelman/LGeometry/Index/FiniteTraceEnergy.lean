@@ -13,8 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set _root_.Bundle Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
@@ -49,8 +48,8 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (s : Fin (n + 2) → ℝ) (hs : Monotone s) (ha : 0 < s 0)
@@ -99,8 +98,8 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
           (1 - a ^ 2 / t ^ 2) * lRegularizedLagrangian (S i) T (alpha i) t) /
             (2 * (v - a) ^ 2) +
         ((S (Fin.last n)).metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
-          (lVelocity (I := I) (alpha (Fin.last n)) v)
-          (lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
   classical
   have : ∀ i, IsManifold I 1 (M i) :=
     fun i => IsManifold.of_le (n := ∞) (by decide)
@@ -193,8 +192,8 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
   simp only [Finset.sum_sub_distrib] at ht hQ hF
   rw [ht, hQ, hF] at hsum
   let speedSq := ((S (Fin.last n)).metric (T - v ^ 2)).inner
-    (alpha (Fin.last n) v) (lVelocity (I := I) (alpha (Fin.last n)) v)
-      (lVelocity (I := I) (alpha (Fin.last n)) v)
+    (alpha (Fin.last n) v) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v)
   have hLv : L (Fin.last n) v =
       (1 / 2 : ℝ) * speedSq + 2 * v ^ 2 * R (Fin.last n) v := by
     rfl

@@ -207,7 +207,7 @@ theorem complementMap_bijective (p : solidTorusSet.{0}) :
   exact (hloc.mfderivToContinuousLinearEquiv (by simp)).bijective.comp
     (solidTorusAtlas.mfderiv_subtypeVal_bijective p)
 
-def loopComplementVertex : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopComplementVertex : PieceEmbedding (Geometrization.carrier standardThreeSphereLift.{0}) where
   Piece := solidTorusSet.{0}
   map := fun p => complementChart p.val
   smooth := complementMap_smooth
@@ -242,18 +242,18 @@ theorem loopComplementVertex_range : Set.range loopComplementVertex.map =
       have hh := norm_sphereFirst_sq_add q
       rw [he, norm_zero, zero_pow (by decide), zero_add] at hh
       linarith
-    let z : EuclideanSpace ℝ (Fin 2) := modelPlaneComplex.symm (sphereSecond q)
+    let z : EuclideanSpace ℝ (Fin 2) := SolidTorus.modelPlaneComplex.symm (sphereSecond q)
     have hz : ‖z‖ ^ 2 ≤ 1 / 8 := by
       simpa only [z, LinearIsometryEquiv.norm_map] using hsec
     have hsource : ‖(2 : ℝ) • z‖ < 1 := by
       rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
       nlinarith [norm_nonneg z]
     let w : SphereCarrier.{0} := loopCircleCoordinates ((2 : ℝ) • z, unitOf (sphereFirst q))
-    have hwsec : sphereSecond w = modelPlaneComplex ((2 : ℝ) • z) :=
+    have hwsec : sphereSecond w = SolidTorus.modelPlaneComplex ((2 : ℝ) • z) :=
       loopCircleCoordinates_second hsource
     have hwheight : 0 ≤ cliffordHeight w := by
       have hh := norm_sphereSecond_sq_eq w
-      rw [hwsec, modelPlaneComplex.norm_map, norm_smul,
+      rw [hwsec, SolidTorus.modelPlaneComplex.norm_map, norm_smul,
         Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), mul_pow] at hh
       nlinarith
     have hwmem : sphereSwap w ∈ solidTorusSet.{0} := by

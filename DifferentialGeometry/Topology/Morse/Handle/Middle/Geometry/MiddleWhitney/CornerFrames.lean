@@ -19,7 +19,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -494,7 +494,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
           (AL y).mulVec (c' + ((w 0 - T y 0 ⬝ᵥ c') / (T y 0 ⬝ᵥ T y 0)) • T y 0) j := rfl
       rw [h1, Matrix.mulVec_add, Matrix.mulVec_smul, hALT0 y hy, smul_zero, add_zero, hc']
       rfl
-  obtain ⟨FL, hFLc, hFL⟩ := DifferentialGeometry.Bundle.exists_continuous_kernel_frame (s := (D.chart q hq).k - 1 - 1) (K := KD) hKDcpt hKDcvx BL hBLc hBLs
+  obtain ⟨FL, hFLc, hFL⟩ := DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.exists_continuous_kernel_frame (s := (D.chart q hq).k - 1 - 1) (K := KD) hKDcpt hKDcvx BL hBLc hBLs
     (by omega)
   have hFLT : ∀ y ∈ KD, ∀ i, T y 0 ⬝ᵥ FL y i = 0 := by
     intro y hy i
@@ -674,7 +674,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       rfl
   have hKΘcpt : IsCompact KΘ := isCompact_Icc
   have hKΘcvx : Convex ℝ KΘ := convex_Icc _ _
-  obtain ⟨FR, hFRc, hFR⟩ := DifferentialGeometry.Bundle.exists_continuous_kernel_frame (s := n - 1 - ℓ - 1) (K := KΘ) hKΘcpt hKΘcvx BR hBRc hBRs (by omega)
+  obtain ⟨FR, hFRc, hFR⟩ := DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.exists_continuous_kernel_frame (s := n - 1 - ℓ - 1) (K := KΘ) hKΘcpt hKΘcvx BR hBRc hBRs (by omega)
   have hBRϑ : ∀ y ∈ KA, BR (ϑ y) = Matrix.of (Fin.cons (hd y) (AR y)) := by
     intro y hy
     simp only [BR, hζϑ y hy]
@@ -745,11 +745,11 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     fun w hw => ((mem_leftSphere_iff_coord hf D hq hε hrmq hac hc₂.le hUL (hSgf w hw)).1
       (hSgSL w hw)).1
   let Lq : M → EuclideanSpace ℝ (Fin (D.chart q hq).k) := fun z =>
-    ModelField.negPartL (D.chart q hq).hk ((D.chart q hq).χ.symm (D.flow (c - (f q - ε)) z))
+    Morse.Strip.Foundations.negPartL (D.chart q hq).hk ((D.chart q hq).χ.symm (D.flow (c - (f q - ε)) z))
   have hLqSg : ∀ w : Fin (D.chart q hq).k → ℝ, w ≠ 0 →
       Lq (Sg w) = (Real.sqrt (2 * ε) / ‖(D.chart q hq).toE w‖) • (D.chart q hq).toE w := by
     intro w hw
-    simp only [Lq, Sg, hflow1, ModelField.negPartL_apply]
+    simp only [Lq, Sg, hflow1, Morse.Strip.Foundations.negPartL_apply]
     rw [(D.chart q hq).χ.left_inv ((D.chart q hq).hsrc _
       ((D.chart q hq).morseNorm_sphereParam_le hε.le hRq hw))]
     exact (D.chart q hq).negPart_sphereParam ε w
@@ -757,7 +757,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     ((D.chart q hq).χ '' Metric.ball 0 (D.chart q hq).R')
   have hOLqo : IsOpen OLq := (D.chart q hq).isOpen_image_ball.preimage (D.continuous_flow _)
   have hLqs : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin (D.chart q hq).k)) ∞ Lq OLq :=
-    (ModelField.negPartL (D.chart q hq).hk).contMDiff.comp_contMDiffOn
+    (Morse.Strip.Foundations.negPartL (D.chart q hq).hk).contMDiff.comp_contMDiffOn
       ((D.chart q hq).hχsymm.comp (D.contMDiff_flow _).contMDiffOn fun x hx => hx)
   have hSLOLq : ∀ x ∈ D.leftSphere q hq ε c, x ∈ OLq := by
     intro x hx
@@ -774,7 +774,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     have hzs : z ∈ (D.chart q hq).χ.source := (D.chart q hq).hsrc _
       ((D.chart q hq).morseNorm_le_R_of_mem_leftModelSphere hRq hz)
     have hL : Lq x = negPart (D.chart q hq).hk z := by
-      simp only [Lq, ModelField.negPartL_apply]
+      simp only [Lq, Morse.Strip.Foundations.negPartL_apply]
       rw [← hzx, (D.chart q hq).χ.left_inv hzs]
     obtain ⟨h1, h2⟩ := (D.chart q hq).sphereParam_of_mem hε hz
     refine ⟨by rw [hL]; exact h1, ?_⟩
@@ -1055,7 +1055,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
   have hcorner : ∀ (y : Fin 2 → ℝ) (w : Fin (D.chart q hq).k → ℝ), y ∈ KD → y ∈ KA →
       w ∈ D.sardZeros p hq ε c hp → Sg w = Wd.ψ y →
       SignType.sign (Omat y).det *
-        SignType.sign (SardData.matrix (D.sardMap p hq ε c ε hp) w).det =
+        SignType.sign (Morse.Handle.Middle.Configuration.matrix (D.sardMap p hq ε c ε hp) w).det =
         SignType.sign (Qm y).det := by
     intro y w hyD hyA hwZ hSgw
     obtain ⟨⟨hw0, hland⟩, -, hzero⟩ := hwZ
@@ -1070,7 +1070,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       have c4 := ((D.chart p hp).contMDiffAt_symm hland').comp w c3
       exact (contMDiffAt_iff_contDiffAt.1 c4).differentiableAt (by simp)
     have hv0 : posPart (D.chart p hp).hk (X w) ≠ 0 := by
-      apply ModelField.posPart_ne_zero_of_lt_nf (D.chart p hp).hk (c := f p)
+      apply Morse.Strip.Foundations.posPart_ne_zero_of_lt_nf (D.chart p hp).hk (c := f p)
       have hland2 : D.landing p hq ε c ε w ∈
           (D.chart p hp).χ '' {y | morseNorm n y ≤ (D.chart p hp).R} :=
         image_mono (fun y (hy : y ∈ {y | morseNorm n y < (D.chart p hp).R}) =>
@@ -1079,14 +1079,14 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
         GradientLikeStrip.f_landing hp hf hε hε hRq hc₁.le hc₂.le hU hw0']
       linarith only [hε]
     have hn0 : negPart (D.chart p hp).hk (X w) = 0 :=
-      (ModelField.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hv0).1 hzero
+      (Morse.Strip.Foundations.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hv0).1 hzero
     have hS : HasFDerivAt (D.sardMap p hq ε c ε hp)
         (‖posPart (D.chart p hp).hk (X w)‖ •
-          ((ModelField.negPartL (D.chart p hp).hk).comp (fderiv ℝ X w))) w := by
-      have h1 := (ModelField.hasFDerivAt_scaledNegativePart (D.chart p hp).hk hv0).comp w hXd.hasFDerivAt
+          ((Morse.Strip.Foundations.negPartL (D.chart p hp).hk).comp (fderiv ℝ X w))) w := by
+      have h1 := (Morse.Strip.Foundations.hasFDerivAt_scaledNegativePart (D.chart p hp).hk hv0).comp w hXd.hasFDerivAt
       refine h1.congr_fderiv ?_
       ext1 v'
-      simp [ModelField.scaledNegativePartDeriv_apply, hn0]
+      simp [Morse.Strip.Foundations.scaledNegativePartDeriv_apply, hn0]
     have hSray : fderiv ℝ (D.sardMap p hq ε c ε hp) w w = 0 := by
       have h1 : HasDerivAt (fun t : ℝ => D.sardMap p hq ε c ε hp (t • w))
           (fderiv ℝ (D.sardMap p hq ε c ε hp) w w) 1 := by
@@ -1099,16 +1099,16 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       have h4 : HasDerivAt (fun t : ℝ => D.sardMap p hq ε c ε hp (t • w)) 0 1 := by
         refine (hasDerivAt_const (1 : ℝ) (D.sardMap p hq ε c ε hp w)).congr_of_eventuallyEq ?_
         filter_upwards [lt_mem_nhds (show (0 : ℝ) < 1 by norm_num)] with t ht
-        change ModelField.scaledNegativePart _ ((D.chart p hp).χ.symm (D.landing p hq ε c ε (t • w))) =
-          ModelField.scaledNegativePart _ ((D.chart p hp).χ.symm (D.landing p hq ε c ε w))
+        change Morse.Strip.Foundations.scaledNegativePart _ ((D.chart p hp).χ.symm (D.landing p hq ε c ε (t • w))) =
+          Morse.Strip.Foundations.scaledNegativePart _ ((D.chart p hp).χ.symm (D.landing p hq ε c ε w))
         rw [D.landing_smul p hq ε c ε ht hw0']
       exact h1.unique h4
     have hRCd' : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin (D.chart p hp).k))
         (D.rightCoord p hp ε) (Sg w) := by rw [hSgw]; exact hRCd y hyA
     have hnhds : ∀ᶠ w' in 𝓝 w, w' ≠ 0 := isOpen_ne.mem_nhds hw0'
     have hRCSg : HasFDerivAt (fun w' => D.rightCoord p hp ε (Sg w'))
-        ((ModelField.negPartL (D.chart p hp).hk).comp (fderiv ℝ X w)) w := by
-      refine ((ModelField.negPartL _).hasFDerivAt.comp w hXd.hasFDerivAt).congr_of_eventuallyEq ?_
+        ((Morse.Strip.Foundations.negPartL (D.chart p hp).hk).comp (fderiv ℝ X w)) w := by
+      refine ((Morse.Strip.Foundations.negPartL _).hasFDerivAt.comp w hXd.hasFDerivAt).congr_of_eventuallyEq ?_
       filter_upwards [hnhds] with w' hw'
       change negPart (D.chart p hp).hk ((D.chart p hp).χ.symm
         (D.flow (f (Sg w') - (f p + ε)) (Sg w'))) = _
@@ -1116,7 +1116,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       rfl
     have hRCchain : ∀ v', dG _ (D.rightCoord p hp ε) (Wd.ψ y)
         (mfderiv 𝓘(ℝ, Fin (D.chart q hq).k → ℝ) I Sg w v') =
-        (ModelField.negPartL (D.chart p hp).hk) (fderiv ℝ X w v') := by
+        (Morse.Strip.Foundations.negPartL (D.chart p hp).hk) (fderiv ℝ X w v') := by
       intro v'
       have hA := (hRCd'.hasMFDerivAt.comp w
         ((hSgs w hw0').mdifferentiableAt (by simp)).hasMFDerivAt).mfderiv
@@ -1136,7 +1136,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       div_pos (Real.sqrt_pos.2 (mul_pos two_pos hε)) (norm_pos_iff.2 ((D.chart q hq).toE_ne_zero hw0'))
     rw [hO, Matrix.det_smul, sign_mul, sign_pow, sign_pos hκ, one_pow, one_mul, mul_comm,
       ← sign_mul, ← Matrix.det_mul]
-    obtain ⟨SM, hSM⟩ : ∃ M, M = SardData.matrix (D.sardMap p hq ε c ε hp) w := ⟨_, rfl⟩
+    obtain ⟨SM, hSM⟩ : ∃ M, M = Morse.Handle.Middle.Configuration.matrix (D.sardMap p hq ε c ε hp) w := ⟨_, rfl⟩
     rw [← hSM]
     have hProw : ∀ i j : Fin (D.chart q hq).k, (SM * Umat w u) i j =
         if (i : ℕ) = 0 then w ⬝ᵥ (fun k => Umat w u k j) else
@@ -1145,12 +1145,12 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       intro i j
       rw [Matrix.mul_apply]
       by_cases hi : (i : ℕ) = 0
-      · simp only [hSM, SardData.matrix, Matrix.of_apply, hi, ↓reduceIte, dotProduct]
+      · simp only [hSM, Morse.Handle.Middle.Configuration.matrix, Matrix.of_apply, hi, ↓reduceIte, dotProduct]
       · by_cases h2 : (i : ℕ) - 1 < (D.chart p hp).k
-        · simp only [hSM, SardData.matrix, Matrix.of_apply, hi, ↓reduceIte, h2, ↓reduceDIte]
+        · simp only [hSM, Morse.Handle.Middle.Configuration.matrix, Matrix.of_apply, hi, ↓reduceIte, h2, ↓reduceDIte]
           exact hlin ((EuclideanSpace.proj (⟨(i : ℕ) - 1, h2⟩ : Fin (D.chart p hp).k)).comp
             (fderiv ℝ (D.sardMap p hq ε c ε hp) w)) _
-        · simp only [hSM, SardData.matrix, Matrix.of_apply, hi, ↓reduceIte, h2, ↓reduceDIte,
+        · simp only [hSM, Morse.Handle.Middle.Configuration.matrix, Matrix.of_apply, hi, ↓reduceIte, h2, ↓reduceDIte,
             zero_mul, Finset.sum_const_zero]
     have hcol0 : ∀ j : Fin (D.chart q hq).k, (j : ℕ) = 0 → (fun k => Umat w u k j) = w := by
       intro j hj
@@ -1289,16 +1289,16 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
   have hcs₂ := hcorner ![1, 0] w₂ hy₂KD hy₂KA hw₂ Wd.corner₂.symm
   have hC₁ := hC1 ![-1, 0] hy₁KD hy₁KA
   have hC₂ := hC1 ![1, 0] hy₂KD hy₂KA
-  have hs₁' : SignType.sign (SardData.matrix (D.sardMap p hq ε c ε hp) w₁).det = 1 := by
+  have hs₁' : SignType.sign (Morse.Handle.Middle.Configuration.matrix (D.sardMap p hq ε c ε hp) w₁).det = 1 := by
     have h := hs₁
-    unfold sardSign SardData.sign at h
-    generalize SignType.sign (SardData.matrix (D.sardMap p hq ε c ε hp) w₁).det = σ at h ⊢
+    unfold sardSign Morse.Handle.Middle.Configuration.sign at h
+    generalize SignType.sign (Morse.Handle.Middle.Configuration.matrix (D.sardMap p hq ε c ε hp) w₁).det = σ at h ⊢
     revert h
     cases σ <;> decide
-  have hs₂' : SignType.sign (SardData.matrix (D.sardMap p hq ε c ε hp) w₂).det = -1 := by
+  have hs₂' : SignType.sign (Morse.Handle.Middle.Configuration.matrix (D.sardMap p hq ε c ε hp) w₂).det = -1 := by
     have h := hs₂
-    unfold sardSign SardData.sign at h
-    generalize SignType.sign (SardData.matrix (D.sardMap p hq ε c ε hp) w₂).det = σ at h ⊢
+    unfold sardSign Morse.Handle.Middle.Configuration.sign at h
+    generalize SignType.sign (Morse.Handle.Middle.Configuration.matrix (D.sardMap p hq ε c ε hp) w₂).det = σ at h ⊢
     revert h
     cases σ <;> decide
   have hOne : SignType.sign (Omat ![-1, 0]).det ≠ 0 := by

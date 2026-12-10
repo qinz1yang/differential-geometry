@@ -10,15 +10,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function _root_.Metric DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open Set Function _root_.Metric
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 

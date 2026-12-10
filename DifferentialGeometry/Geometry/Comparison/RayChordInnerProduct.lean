@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter InnerProductGeometry
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -87,7 +87,7 @@ theorem tendsto_metricComparisonAngle_lineRay (q v w : V) (hv : ‖v‖ = 1) (hw
     (isometry_lineRay q v hv) (isometry_lineRay q w hw) ha hb
   rwa [rayChordLimit_lineRay q v w hv hw, arccos_one_sub_norm_sub_sq_div_two hv hw] at h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Comparison
 
 section RayDensityInnerProduct
 
@@ -97,7 +97,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -124,7 +124,7 @@ theorem segments_of_convex {C : Set V} (hC : Convex ℝ C) (a b : C) :
       ← sub_smul, norm_smul, Real.norm_eq_abs, dist_eq_norm, norm_sub_rev, Real.dist_eq,
       mul_comm]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Comparison
 
 end
 

@@ -12,7 +12,6 @@ open DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn)
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -20,7 +19,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped BigOperators
 
 section ComponentRecursion
@@ -106,7 +105,6 @@ end OrthonormalReduction
 
 section TowerHeatInequality
 
-open _root_.DifferentialGeometry.Bundle
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -124,14 +122,14 @@ def towerReactionMulti
   nablaRmReactionMulti (level k) (star k)
 
 structure IteratedRmTowerOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (level : (k : ℕ) → Real → M → (Fin (4 + k) → Idx) → Real)
     (star : (k : ℕ) → Real → M → ℕ → (Fin (4 + k) → Idx) → Real)
     (w wLap : ℕ → Real → M → Real) : Prop where
   wDef : ∀ (k : ℕ) (t : Real) (x : M),
     w k t x = compNormSqMulti (level k t x)
   heatEq : ∀ (k : ℕ)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M),
     HasDerivWithinAt (fun s : Real => w k s x)
       (wLap k (t : Real) x +
@@ -146,7 +144,7 @@ structure IteratedRmTowerOn
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem abs_towerReactionMulti_le
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {level : (k : ℕ) → Real → M → (Fin (4 + k) → Idx) → Real}
     {star : (k : ℕ) → Real → M → ℕ → (Fin (4 + k) → Idx) → Real}
     {w wLap : ℕ → Real → M → Real}
@@ -163,13 +161,13 @@ theorem abs_towerReactionMulti_le
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem iteratedRmTower_heatBoundSharp
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {level : (k : ℕ) → Real → M → (Fin (4 + k) → Idx) → Real}
     {star : (k : ℕ) → Real → M → ℕ → (Fin (4 + k) → Idx) → Real}
     {w wLap : ℕ → Real → M → Real}
     (T : IteratedRmTowerOn (D := D) level star w wLap)
     (k : ℕ)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) :
     ∃ d : Real,
       HasDerivWithinAt (fun s : Real => w k s x) d D.carrier (t : Real) ∧
@@ -185,7 +183,7 @@ theorem iteratedRmTower_heatBoundSharp
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem iteratedRmTower_heatBound
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {level : (k : ℕ) → Real → M → (Fin (4 + k) → Idx) → Real}
     {star : (k : ℕ) → Real → M → ℕ → (Fin (4 + k) → Idx) → Real}
     {w wLap : ℕ → Real → M → Real}

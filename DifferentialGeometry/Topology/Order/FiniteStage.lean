@@ -14,7 +14,7 @@ open scoped Topology
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.StageIndex
+namespace DifferentialGeometry.Topology.Order
 
 variable {n : ℕ} {time : Fin (n + 1) → ℝ}
 
@@ -209,4 +209,4 @@ theorem stageAt_eventually_eq_right (ht : StrictMono time) (t : ℝ) :
         filter_upwards [self_mem_nhdsWithin] with s hs
         rw [stageAt_of_mem_Ici ht (hlast'.trans hs), stageAt_of_mem_Ici ht hlast']
 
-end DifferentialGeometry.Topology.StageIndex
+end DifferentialGeometry.Topology.Order

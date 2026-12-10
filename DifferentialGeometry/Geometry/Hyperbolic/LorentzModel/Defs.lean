@@ -16,7 +16,6 @@ public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 
 namespace DifferentialGeometry.Hyperbolic
 

@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow

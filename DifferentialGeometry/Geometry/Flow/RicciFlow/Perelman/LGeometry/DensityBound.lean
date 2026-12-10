@@ -14,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open MeasureTheory Set
 open scoped ContDiff ENNReal _root_.Manifold
 
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,10 +21,10 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem reduced_volume_density_le_exp_of_scalar_lower
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} {x : M} {Z : TangentSpace I x} {v C : ℝ}
     (hv : 0 < v) (hmin : (Z, v ^ 2) ∈ lMinDomain S D T x)
     (hscalar : ∀ s ∈ Icc (0 : ℝ) v,
@@ -41,7 +40,7 @@ theorem reduced_volume_density_le_exp_of_scalar_lower
     (C * v ^ 2 / 3) hlen
 
 theorem lRegularizedAction_lExp_ge_of_scalar_lower
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} {x : M} {Z : TangentSpace I x} {v C : ℝ}
     (hv : 0 < v) (hmin : (Z, v ^ 2) ∈ lMinDomain S D T x)
     (hscalar : ∀ s ∈ Icc (0 : ℝ) v,

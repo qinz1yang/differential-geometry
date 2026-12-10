@@ -14,32 +14,24 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace LaplacianDomainChartData
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1ComplFromDom
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearSmooth
-open DifferentialGeometry.Analysis.Laplacian.ChartPulledIntegralContinuity
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientH1LipschitzBound
-open DifferentialGeometry.Analysis.Laplacian.H1ComplToLpChartBridge
-open DifferentialGeometry.Analysis.Laplacian.H1ComplWeakPartialLimit
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainVariationalIdentity
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainVariationalIdentityIntegralForm
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 private local instance : MeasurableSpace E := borel E
@@ -77,14 +69,14 @@ private lemma extChartAtSymmGlobal_measurable (α : M) :
   exact ContinuousOn.measurable_piecewise
     (continuousOn_extChartAt_symm (I := I) α)
     continuousOn_const
-    (DifferentialGeometry.Integral.Measure.measurableSet_extChartAt_target
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.measurableSet_extChartAt_target
       (I := I) (M := M) α)
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
 private lemma chartPushedRaw_measurable (α : M) {F : M → ℝ}
     (hF_meas : Measurable F) :
-    Measurable (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F) := by
+    Measurable (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F) := by
   classical
   have h_extSymm_meas : Measurable (extChartAtSymmGlobal (I := I) (M := M) α) :=
     extChartAtSymmGlobal_measurable (I := I) (M := M) α
@@ -97,10 +89,10 @@ private lemma chartPushedRaw_measurable (α : M) {F : M → ℝ}
   have hCT_meas : MeasurableSet
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α
   have h_piecewise :
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F =
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F =
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α).piecewise
           (fun y : EuclN =>
@@ -111,7 +103,7 @@ private lemma chartPushedRaw_measurable (α : M) {F : M → ℝ}
     by_cases hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α
     · rw [Set.piecewise_eq_of_mem _ _ _ hy]
-      rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+      rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
         (I := I) (M := M) α F hy]
       have h_toE_symm_in : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
         rcases hy with ⟨w, hw_target, hwy⟩
@@ -120,7 +112,7 @@ private lemma chartPushedRaw_measurable (α : M) {F : M → ℝ}
         rw [h_eq]; exact hw_target
       rw [extChartAtSymmGlobal_eq_on_target (I := I) (M := M) α h_toE_symm_in]
     · rw [Set.piecewise_eq_of_notMem _ _ _ hy]
-      rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
+      rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_notMem
         (I := I) (M := M) α F hy]
   rw [h_piecewise]
   exact Measurable.piecewise hCT_meas h_comp measurable_const
@@ -129,7 +121,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma lintegral_chartLocalMeasure_le_lintegral_riemannianVolumeMeasure
     (g : SmoothRiemannianMetric I M) (α : M)
     {F : M → ℝ≥0∞} (hF : Measurable F) :
-    ∫⁻ x, F x ∂(chartLocalMeasure (I := I) g α) ≤
+    ∫⁻ x, F x ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) ≤
       ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   set Ftilde : M → ℝ≥0∞ := (chartAt H α).source.indicator F with hFtilde_def
@@ -138,18 +130,18 @@ private lemma lintegral_chartLocalMeasure_le_lintegral_riemannianVolumeMeasure
     Set.indicator_of_notMem hx _
   have h_chart_eq_μ :
       ∫⁻ x, Ftilde x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫⁻ x, Ftilde x ∂(chartLocalMeasure (I := I) g α) := by
+        ∫⁻ x, Ftilde x ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
     change ∫⁻ x, Ftilde x ∂(riemannianMeasure (I := I) g (chartAtlasPOU I M)) =
-      ∫⁻ x, Ftilde x ∂(chartLocalMeasure (I := I) g α)
+      ∫⁻ x, Ftilde x ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α)
     exact
-      riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn
+      Integration.Measure.Chart.riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn
       (I := I) (M := M) g α hFtilde_meas hFtilde_zero_off
   have h_off_zero :
-      (chartLocalMeasure (I := I) g α) ((chartAt H α).source)ᶜ = 0 :=
+      (Integration.Measure.Chart.chartLocalMeasure (I := I) g α) ((chartAt H α).source)ᶜ = 0 :=
     chartLocalMeasure_apply_of_disjoint_source (I := I) g α
       ((chartAt H α).open_source.measurableSet.compl)
       disjoint_compl_left
-  have h_ae_F_eq_Ftilde : F =ᵐ[chartLocalMeasure (I := I) g α] Ftilde := by
+  have h_ae_F_eq_Ftilde : F =ᵐ[Integration.Measure.Chart.chartLocalMeasure (I := I) g α] Ftilde := by
     rw [Filter.EventuallyEq, MeasureTheory.ae_iff]
     refine MeasureTheory.measure_mono_null ?_ h_off_zero
     intro x hx
@@ -162,8 +154,8 @@ private lemma lintegral_chartLocalMeasure_le_lintegral_riemannianVolumeMeasure
     · exact hxc
     · exfalso; apply hx; rw [hFtilde_def, Set.indicator_of_mem hxsrc]
   have h_chartLocal_F_eq_Ftilde :
-      ∫⁻ x, F x ∂(chartLocalMeasure (I := I) g α) =
-        ∫⁻ x, Ftilde x ∂(chartLocalMeasure (I := I) g α) :=
+      ∫⁻ x, F x ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) =
+        ∫⁻ x, Ftilde x ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) :=
     MeasureTheory.lintegral_congr_ae h_ae_F_eq_Ftilde
   rw [h_chartLocal_F_eq_Ftilde, ← h_chart_eq_μ]
   refine MeasureTheory.lintegral_mono fun x => ?_
@@ -175,11 +167,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma lintegral_density_chartPushedRaw_pow_le
     (g : SmoothRiemannianMetric I M) (α : M)
     {F : M → ℝ} (hF_meas : Measurable F) {p : ℝ} :
-    (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) *
+    (DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) *
       ∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
         ENNReal.ofReal (densityOnEuclid (I := I) g α y) *
-          ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F y‖ₑ ^ p
+          ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F y‖ₑ ^ p
         ∂(volume : Measure EuclN) ≤
       ∫⁻ x, ‖F x‖ₑ ^ p
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
@@ -187,13 +179,13 @@ private lemma lintegral_density_chartPushedRaw_pow_le
   have h_target_meas :
       MeasurableSet (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α
   have h_rewrite :
       ∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
           ENNReal.ofReal (densityOnEuclid (I := I) g α y) *
-            ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F y‖ₑ ^ p
+            ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F y‖ₑ ^ p
           ∂(volume : Measure EuclN) =
         ∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
@@ -201,32 +193,32 @@ private lemma lintegral_density_chartPushedRaw_pow_le
             ‖F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ ^ p
           ∂(volume : Measure EuclN) := by
     refine MeasureTheory.setLIntegral_congr_fun h_target_meas (fun y hy => ?_)
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I) (M := M) α F hy]
   rw [h_rewrite]
   have h_G_meas : Measurable (fun x : M => ‖F x‖ₑ ^ p) :=
     (hF_meas.eNorm).pow_const p
   have h_bridge :
-      ∫⁻ x, ‖F x‖ₑ ^ p ∂(chartLocalMeasure (I := I) g α) =
-      (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) *
+      ∫⁻ x, ‖F x‖ₑ ^ p ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) =
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) *
         ∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
           ENNReal.ofReal
-              (DifferentialGeometry.Integral.Measure.chartDensity g α
+              (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartDensity g α
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
             ‖F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ ^ p
           ∂(volume : Measure EuclN) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartLocalMeasure_lintegral_eq_chartTargetEuclid
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartLocalMeasure_lintegral_eq_chartTargetEuclid
       (I := I) (M := M) g α h_G_meas
   have h_density_eq : ∀ y : EuclN,
-      DifferentialGeometry.Integral.Measure.chartDensity g α
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartDensity g α
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
         densityOnEuclid (I := I) g α y := fun y => rfl
   have h_setLInt_eq :
       ∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
           ENNReal.ofReal
-              (DifferentialGeometry.Integral.Measure.chartDensity g α
+              (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartDensity g α
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
             ‖F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ ^ p
           ∂(volume : Measure EuclN) =
@@ -247,13 +239,13 @@ lemma chartPushedRaw_memLp_chartPulledWeighted
     (g : SmoothRiemannianMetric I M) (α : M)
     {F : M → ℝ} (hF_meas : Measurable F)
     (hF_memLp : MemLp F 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
-    MemLp (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F) 2
+    MemLp (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α)) := by
   classical
   have h_raw_meas : AEStronglyMeasurable
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F)
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F)
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α)) := by
@@ -265,25 +257,25 @@ lemma chartPushedRaw_memLp_chartPulledWeighted
   have hCT_meas :
       MeasurableSet (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α
   have h_two_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
   have h_two_ne_top : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
   have h_two_toReal : (2 : ℝ≥0∞).toReal = 2 := by norm_num
-  change eLpNorm (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F) 2 μ_w < ⊤
+  change eLpNorm (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F) 2 μ_w < ⊤
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal h_two_ne_zero h_two_ne_top h_raw_meas]
   rw [h_two_toReal]
   refine ENNReal.rpow_lt_top_of_nonneg (by positivity) ?_
-  show ∫⁻ y, ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ) ∂μ_w ≠
+  show ∫⁻ y, ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ) ∂μ_w ≠
     ⊤
   have h_lint_eq :
-      ∫⁻ y, ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ) ∂μ_w =
+      ∫⁻ y, ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ) ∂μ_w =
         ∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
           ENNReal.ofReal (densityOnEuclid (I := I) g α y) *
-            ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+            ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
           ∂(volume : Measure EuclN) := by
-    change ∫⁻ y, ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+    change ∫⁻ y, ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
         ∂((chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α)) = _
@@ -306,18 +298,18 @@ lemma chartPushedRaw_memLp_chartPulledWeighted
         ?_ ?_]
     · simp only [Pi.mul_apply]
     · refine ENNReal.measurable_ofReal.comp_aemeasurable ?_
-      exact (densityOnEuclid_continuousOn (I := I) g α).aemeasurable
+      exact (ChartBilinear.densityOnEuclid_continuousOn (I := I) g α).aemeasurable
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
           (I := I) (M := M) α).measurableSet
     · refine Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top
   rw [h_lint_eq]
   have h_c_E_pos : (0 : ℝ≥0∞) <
-      (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) := by
-    exact_mod_cast DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor_pos
-  have h_c_E_ne_zero : (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) ≠
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) := by
+    exact_mod_cast DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor_pos
+  have h_c_E_ne_zero : (DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) ≠
     0 :=
     ne_of_gt h_c_E_pos
-  have h_c_E_ne_top : (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) ≠
+  have h_c_E_ne_top : (DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) ≠
     ⊤ :=
     ENNReal.coe_ne_top
   have h_bound :=
@@ -366,7 +358,7 @@ lemma chartPushedRawLpFromLp_coeFn
         (chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α)]
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
         ((F : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
   unfold chartPushedRawLpFromLp
   exact MemLp.coeFn_toLp _
@@ -439,24 +431,24 @@ lemma chartPushedRawLpFromLp_tendsto
       (Lp.stronglyMeasurable F_lim).measurable
   have h_chart_eLp_tendsto :
       Tendsto (fun n =>
-        eLpNorm (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+        eLpNorm (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
           (fun x => ((F n : Lp ℝ 2 _) : M → ℝ) x - ((F_lim : Lp ℝ 2 _) : M → ℝ) x)) 2
           ((chartPulledWeightedMeasure (I := I) g α).restrict
             (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
               (I := I) (M := M) α))) atTop (𝓝 0) := by
     obtain ⟨C, _hC_nn, hC_bound⟩ :=
-      DifferentialGeometry.Integral.Measure.eLpNorm_chartPushedRaw_le
+      DifferentialGeometry.Analysis.Integration.Chart.Measure.eLpNorm_chartPushedRaw_le
         (I := I) (M := M) g α
     have hC_bound' : ∀ {F : M → ℝ}, Measurable F →
-        eLpNorm (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α F) 2
+        eLpNorm (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α F) 2
           ((chartPulledWeightedMeasure (I := I) g α).restrict
             (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
               (I := I) (M := M) α)) ≤
         ENNReal.ofReal C * eLpNorm F 2
           (riemannianVolumeMeasure (I := I) (M := M) g) := by
       intro F hF
-      simpa [DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl.chartPulledWeightedMeasure,
-        DifferentialGeometry.Analysis.Laplacian.MetricExtension.densityOnEuclid] using hC_bound hF
+      simpa [DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl.chartPulledWeightedMeasure,
+        DifferentialGeometry.Analysis.Elliptic.densityOnEuclid] using hC_bound hF
     have h_const_tendsto :
         Tendsto (fun n => ENNReal.ofReal C *
           eLpNorm
@@ -473,7 +465,7 @@ lemma chartPushedRawLpFromLp_tendsto
       dist (chartPushedRawLpFromLp (I := I) (M := M) g α (F n))
           (chartPushedRawLpFromLp (I := I) (M := M) g α F_lim) =
         ENNReal.toReal (eLpNorm
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+          (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
             (fun x => ((F n : Lp ℝ 2 _) : M → ℝ) x - ((F_lim : Lp ℝ 2 _) : M → ℝ) x)) 2
           ((chartPulledWeightedMeasure (I := I) g α).restrict
             (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -491,11 +483,11 @@ lemma chartPushedRawLpFromLp_tendsto
           (chartPulledWeightedMeasure (I := I) g α).restrict
             (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
               (I := I) (M := M) α)]
-        DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+        DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
           (fun x => ((F n : Lp ℝ 2 _) : M → ℝ) x - ((F_lim : Lp ℝ 2 _) : M → ℝ) x) := by
       filter_upwards [h_sub_aeEq, h_coe_n, h_coe_lim] with y hy_sub hy_n hy_lim
       rw [hy_sub, Pi.sub_apply, hy_n, hy_lim]
-      unfold DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
+      unfold DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw
       by_cases hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α
       · simp [hy]
@@ -505,14 +497,14 @@ lemma chartPushedRawLpFromLp_tendsto
       dist (chartPushedRawLpFromLp (I := I) (M := M) g α (F n))
         (chartPushedRawLpFromLp (I := I) (M := M) g α F_lim)) =
     (fun n => ENNReal.toReal (eLpNorm
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+        (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
           (fun x => ((F n : Lp ℝ 2 _) : M → ℝ) x - ((F_lim : Lp ℝ 2 _) : M → ℝ) x)) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α)))) from funext h_dist_eq]
   have h_toReal_tendsto :
       Tendsto (fun n => ENNReal.toReal (eLpNorm
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+        (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
           (fun x => ((F n : Lp ℝ 2 _) : M → ℝ) x - ((F_lim : Lp ℝ 2 _) : M → ℝ) x)) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -520,7 +512,7 @@ lemma chartPushedRawLpFromLp_tendsto
     have h_comp := (ENNReal.tendsto_toReal (by norm_num : (0 : ℝ≥0∞) ≠ ⊤)).comp
       h_chart_eLp_tendsto
     change Tendsto (ENNReal.toReal ∘ fun n => eLpNorm
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
         (fun x => ((F n : Lp ℝ 2 _) : M → ℝ) x -
           ((F_lim : Lp ℝ 2 _) : M → ℝ) x)) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
@@ -546,7 +538,7 @@ private lemma chartPulledIntegralCLM_density_ψ_smoothToLp_eq_setIntegral
       ∫ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α v.toFun y *
+          DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α v.toFun y *
           ψ y ∂(volume : Measure EuclN) := by
   classical
   have h_clm : chartPulledIntegralCLM (I := I) (M := M) g α
@@ -567,7 +559,7 @@ private lemma chartPulledIntegralCLM_density_ψ_smoothToLp_eq_setIntegral
   refine MeasureTheory.setIntegral_congr_fun
     (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α).measurableSet (fun y hy => ?_)
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
     (I := I) (M := M) α v.toFun hy]
   ring
 
@@ -659,11 +651,11 @@ lemma chartPushedRaw_aeEq_of_aeEq
     (g : SmoothRiemannianMetric I M) (α : M)
     {f₁ f₂ : M → ℝ} (hf₁ : Measurable f₁) (hf₂ : Measurable f₂)
     (h_ae : f₁ =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g] f₂) :
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f₁ =ᵐ[
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α f₁ =ᵐ[
         (chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α)]
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f₂ := by
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α f₂ := by
   classical
   set d : M → ℝ := fun x => f₁ x - f₂ x with hd_def
   have hd_meas : Measurable d := hf₁.sub hf₂
@@ -683,22 +675,22 @@ lemma chartPushedRaw_aeEq_of_aeEq
       (F := d) hd_meas (p := 2)
   rw [h_lint_d_zero] at h_bound
   have h_c_E_pos : (0 : ℝ≥0∞) <
-      (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) := by
-    exact_mod_cast DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor_pos
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) := by
+    exact_mod_cast DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor_pos
   have h_c_E_ne_zero :
-      (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) ≠ 0 :=
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) ≠ 0 :=
     ne_of_gt h_c_E_pos
   have h_set_lint_zero :
       ∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
         ENNReal.ofReal (densityOnEuclid (I := I) g α y) *
-          ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ)
+          ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ)
         ∂(volume : Measure EuclN) = 0 := by
-    have h_mul_eq : (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) *
+    have h_mul_eq : (DifferentialGeometry.Analysis.Integration.Measure.Chart.euclideanHaarFactor E : ℝ≥0∞) *
         (∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α,
           ENNReal.ofReal (densityOnEuclid (I := I) g α y) *
-            ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ)
+            ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ)
           ∂(volume : Measure EuclN)) = 0 := le_antisymm h_bound (zero_le)
     rcases mul_eq_zero.mp h_mul_eq with hzero | hzero
     · exact absurd hzero h_c_E_ne_zero
@@ -718,13 +710,13 @@ lemma chartPushedRaw_aeEq_of_aeEq
     exact ENNReal.ofReal_pos.mpr (densityOnEuclid_pos (I := I) g α hy)
   have h_aestrong :
       AEMeasurable (fun y : EuclN => ENNReal.ofReal (densityOnEuclid (I := I) g α y) *
-          ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ))
+          ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ))
       ((volume : Measure EuclN).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α)) := by
     refine AEMeasurable.mul ?_ ?_
     · refine (ENNReal.measurable_ofReal.comp_aemeasurable ?_)
-      exact (densityOnEuclid_continuousOn (I := I) g α).aemeasurable
+      exact (ChartBilinear.densityOnEuclid_continuousOn (I := I) g α).aemeasurable
         h_chartTarget_meas
     · refine AEMeasurable.pow_const ?_ _
       exact (chartPushedRaw_measurable (I := I) (M := M) α hd_meas).eNorm.aemeasurable
@@ -733,27 +725,27 @@ lemma chartPushedRaw_aeEq_of_aeEq
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α)),
       ENNReal.ofReal (densityOnEuclid (I := I) g α y) *
-        ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ) = 0 :=
+        ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ) = 0 :=
     (MeasureTheory.lintegral_eq_zero_iff' h_aestrong).mp h_set_lint_zero
   have h_chartPushed_d_zero :
       ∀ᵐ y ∂((volume : Measure EuclN).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α)),
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d y = 0 := by
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d y = 0 := by
     filter_upwards [h_integrand_ae_zero, h_density_pos_ae] with y hy h_pos
     rcases mul_eq_zero.mp hy with h | h
     · exact absurd h h_pos.ne'
-    · have h_enorm_zero : ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d y‖ₑ =
+    · have h_enorm_zero : ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d y‖ₑ =
         0 := by
-        have : (‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d y‖ₑ) ^ (2 : ℝ) =
-            ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ) := rfl
+        have : (‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d y‖ₑ) ^ (2 : ℝ) =
+            ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d y‖ₑ ^ (2 : ℝ) := rfl
         rw [this] at h
         have h_two_pos : (0 : ℝ) < 2 := by norm_num
         have h_rpow := ENNReal.rpow_eq_zero_iff.mp h
         rcases h_rpow with ⟨h1, _⟩ | ⟨_, h2⟩
         · exact h1
         · exact absurd h2 (by norm_num)
-      exact (eNorm_eq_zero (a := DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d
+      exact (eNorm_eq_zero (a := DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d
         y)).mp h_enorm_zero
   have h_abs_cts :
       (chartPulledWeightedMeasure (I := I) g α).restrict
@@ -778,17 +770,17 @@ lemma chartPushedRaw_aeEq_of_aeEq
   filter_upwards [h_chartPushed_d_zero_w] with y hy
   by_cases h_in_chart : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+  · rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I) (M := M) α d h_in_chart] at hy
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I) (M := M) α f₁ h_in_chart]
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I) (M := M) α f₂ h_in_chart]
     rw [hd_def] at hy
     linarith [sub_eq_zero.mp hy]
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
+  · rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_notMem
       (I := I) (M := M) α f₁ h_in_chart]
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_notMem
       (I := I) (M := M) α f₂ h_in_chart]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -814,7 +806,7 @@ theorem chartPulledIntegralCLM_density_ψ_eq_setIntegral
           ψ y ∂(volume : Measure EuclN) := by
   classical
   obtain ⟨v, h_v_tendsto⟩ :=
-    DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1ComplFromDom.exists_smooth_approx_seq_lp
+    DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.exists_smooth_approx_seq_lp
       (I := I) (M := M) g F
   have h_LHS_tendsto :
       Tendsto (fun n =>
@@ -841,7 +833,7 @@ theorem chartPulledIntegralCLM_density_ψ_eq_setIntegral
       ∫ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α (v n).toFun y *
+          DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α (v n).toFun y *
           ψ y ∂(volume : Measure EuclN) := fun n =>
     chartPulledIntegralCLM_density_ψ_smoothToLp_eq_setIntegral
       (I := I) (M := M) g α hψ hψ_cs hψ_support (v n)
@@ -854,7 +846,7 @@ theorem chartPulledIntegralCLM_density_ψ_eq_setIntegral
         (chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α)]
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α (v n).toFun := by
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α (v n).toFun := by
     intro n
     have h_coe := chartPushedRawLpFromLp_coeFn (I := I) (M := M) g α
       (smoothToLp (I := I) (M := M) g (v n))
@@ -872,7 +864,7 @@ theorem chartPulledIntegralCLM_density_ψ_eq_setIntegral
       ∫ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α (v n).toFun y *
+          DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α (v n).toFun y *
           ψ y ∂(volume : Measure EuclN) =
         ∫ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
@@ -885,7 +877,7 @@ theorem chartPulledIntegralCLM_density_ψ_eq_setIntegral
           ψ y ∂(volume : Measure EuclN) := by
     intro n
     rw [setIntegral_density_eq_integral_weighted (I := I) (M := M) g α
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α (v n).toFun) ψ]
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α (v n).toFun) ψ]
     rw [setIntegral_density_eq_integral_weighted (I := I) (M := M) g α
       ((chartPushedRawLpFromLp (I := I) (M := M) g α
         (smoothToLp (I := I) (M := M) g (v n)) :
@@ -1106,7 +1098,7 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_chartTarget
 
 noncomputable def chartBilinearH1ComplDataOfLaplacianDomain
     (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     ChartBilinearH1ComplData (I := I) (M := M) g α where
   uChart :=
     ((chartPushedLpFromLp (I := I) (M := M) g α
@@ -1116,7 +1108,7 @@ noncomputable def chartBilinearH1ComplDataOfLaplacianDomain
           (I := I) (M := M) α))) : EuclN → ℝ)
   fChart :=
     ((chartPushedRawLpFromLp (I := I) (M := M) g α
-      (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h) :
+      (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h) :
       Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))) : EuclN → ℝ)
@@ -1131,7 +1123,7 @@ noncomputable def chartBilinearH1ComplDataOfLaplacianDomain
       (H1ComplToLp (I := I) (M := M) g u_h))
   f_chart_memLp_weighted :=
     Lp.memLp (chartPushedRawLpFromLp (I := I) (M := M) g α
-      (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h))
+      (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h))
   weak_partial_locally_memLp := fun i K hK hK_in =>
     chartPushedWeakPartialLp_locally_memLp (I := I) (M := M) g α i u_h hK hK_in
   weak_partial_isWeakPartial := fun i => by
@@ -1187,7 +1179,7 @@ noncomputable def chartBilinearH1ComplDataOfLaplacianDomain
             (I := I) (M := M) α))
         (f := fun y : EuclN => ENNReal.ofReal (densityOnEuclid (I := I) g α y))
         (ENNReal.measurable_ofReal.comp_aemeasurable
-          ((densityOnEuclid_continuousOn (I := I) g α).aemeasurable h_meas))] at hA
+          ((ChartBilinear.densityOnEuclid_continuousOn (I := I) g α).aemeasurable h_meas))] at hA
       rw [Measure.restrict_apply' h_meas]
       rw [Measure.restrict_apply' h_meas] at hA
       refine MeasureTheory.measure_mono_null ?_ hA
@@ -1246,7 +1238,7 @@ noncomputable def chartBilinearH1ComplDataOfLaplacianDomain
       (I := I) (M := M) g α hu_h hψ hψ_cs hψ_support
     have h_partA := chartPulledIntegralCLM_density_ψ_eq_setIntegral
       (I := I) (M := M) g α hψ hψ_cs hψ_support
-      (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h)
+      (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h)
     rw [h_partA] at h_integralForm
     have h_u_chart_ae := chartPushedLpFromLp_coeFn (I := I) (M := M) g α
       (H1ComplToLp (I := I) (M := M) g u_h)
@@ -1284,7 +1276,7 @@ noncomputable def chartBilinearH1ComplDataOfLaplacianDomain
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartBilinearH1ComplData_of_laplacianDomain_u_chart_def
     (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α hu_h).uChart =
       ((chartPushedLpFromLp (I := I) (M := M) g α
         (H1ComplToLp (I := I) (M := M) g u_h) :
@@ -1295,7 +1287,7 @@ lemma chartBilinearH1ComplData_of_laplacianDomain_u_chart_def
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartBilinearH1ComplData_of_laplacianDomain_weak_partial_def
     (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i : Fin (Module.finrank ℝ E)) :
     (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α hu_h).weakPartial i =
       ((chartPushedWeakPartialLp (I := I) (M := M) g α i
@@ -1307,15 +1299,15 @@ lemma chartBilinearH1ComplData_of_laplacianDomain_weak_partial_def
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartBilinearH1ComplData_of_laplacianDomain_f_chart_def
     (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α hu_h).fChart =
       ((chartPushedRawLpFromLp (I := I) (M := M) g α
-        (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h) :
+        (Multiplication.leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h) :
         Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α))) : EuclN → ℝ) := rfl
 
-end LaplacianDomainChartData
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart

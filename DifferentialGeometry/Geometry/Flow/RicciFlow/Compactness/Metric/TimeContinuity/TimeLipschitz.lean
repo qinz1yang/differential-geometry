@@ -52,9 +52,9 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.RicciFlow.Compactness.Metric
   (exists_local_metric_time_lipschitz_before_terminal)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -64,7 +64,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 private theorem metric_time_lipschitz_on_closed_of_halfOpen
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (K : Set M) (p : ℕ) (L : ℝ)
@@ -83,8 +83,8 @@ private theorem metric_time_lipschitz_on_closed_of_halfOpen
     have hnorm (g : SmoothRiemannianMetric I M) :
         metricDerivNorm q (S.metric s) g R x = Real.sqrt
           (∑ slots : Fin (q + 2) → Fin (Module.finrank ℝ (TangentSpace I x)),
-            (component0S basis (metricCovDeriv (S.metric s) R q x) slots -
-              component0S basis (metricCovDeriv g R q x) slots) ^ 2) := by
+            (DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (S.metric s) R q x) slots -
+              DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv g R q x) slots) ^ 2) := by
       rw [metricDerivNorm, metricDiffCovDerivAt,
         normSq0S_identity_eq_sum_sq R x (q + 2) basis hinv]
       congr 1
@@ -112,13 +112,13 @@ private theorem metric_time_lipschitz_on_closed_of_halfOpen
       exact hright s ⟨hs.1, hsb⟩ x hx
   · subst s
     rcases ht.2.lt_or_eq with htb | htb
-    · rw [metricDerivNorm_symm, abs_sub_comm]
+    · rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm, abs_sub_comm]
       exact hright t ⟨ht.1, htb⟩ x hx
     · subst t
-      rw [metricDerivNorm_self, sub_self, abs_zero, mul_zero]
+      rw [DerivativeNorm.metricDerivNorm_self, sub_self, abs_zero, mul_zero]
 
 theorem exists_metric_time_lipschitz_constant_on_compact_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ico a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) (p : ℕ) :
@@ -133,7 +133,7 @@ theorem exists_metric_time_lipschitz_constant_on_compact_of_solution
       exists_local_metric_time_lipschitz_before_terminal S hS hab hslab
         (Ioo_subset_Ico_self.trans hregular) x
     obtain ⟨Cref, hCref, href⟩ :=
-      exists_metric_deriv_norm_reference_bound hUc (S.metric c) R p
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.exists_metric_deriv_norm_reference_bound hUc (S.metric c) R p
     let Clate := Cref * ∑ r ∈ Finset.range (p + 1), L r
     have hClate : 0 ≤ Clate :=
       mul_nonneg hCref (Finset.sum_nonneg fun r _ => hL r)
@@ -157,7 +157,7 @@ theorem exists_metric_time_lipschitz_constant_on_compact_of_solution
       R (closure U) p Clate hlateOpen
     have hearlyReg : Icc a c ⊆ D.regular :=
       fun t ht => hregular ⟨ht.1, ht.2.trans_lt hcb⟩
-    obtain ⟨Cearly, hCearly, hearly⟩ := exists_metric_time_lipschitz_constant_on_compact_regular
+    obtain ⟨Cearly, hCearly, hearly⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Time.exists_metric_time_lipschitz_constant_on_compact_regular
       (fun t => S.metric t) hS.smoothMetric hearlyReg R hUc p
     have hordered (q : ℕ) (hq : q ≤ p) (s : ℝ) (hs : s ∈ Icc a b)
         (t : ℝ) (ht : t ∈ Icc a b) (hst : s ≤ t) (y : M) (hy : y ∈ U) :
@@ -175,7 +175,7 @@ theorem exists_metric_time_lipschitz_constant_on_compact_of_solution
         metricDerivNorm q (S.metric s) (S.metric t) R y ≤
             metricDerivNorm q (S.metric s) (S.metric c) R y +
               metricDerivNorm q (S.metric c) (S.metric t) R y :=
-          metricDerivNorm_triangle q (S.metric s) (S.metric c) (S.metric t) R y
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle q (S.metric s) (S.metric c) (S.metric t) R y
         _ ≤ Cearly * |s - c| + Clate * |c - t| := add_le_add
           (hearly q hq s ⟨hs.1, hsc.le⟩ c ⟨hac.le, le_rfl⟩ y (subset_closure hy))
           (hlate q hq c ⟨le_rfl, hcb.le⟩ t ⟨hct.le, ht.2⟩ y (subset_closure hy))
@@ -189,7 +189,7 @@ theorem exists_metric_time_lipschitz_constant_on_compact_of_solution
     rcases le_total s t with hst | hts
     · exact hordered q hq s hs t ht hst y hy
     · have h := hordered q hq t ht s hs hts y hy
-      rwa [metricDerivNorm_symm, abs_sub_comm] at h
+      rwa [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm, abs_sub_comm] at h
   choose U L hU hxU hL hlip using hlocal
   obtain ⟨F, _, hcover⟩ := hK.elim_nhds_subcover U
     (fun x _ => (hU x).mem_nhds (hxU x))

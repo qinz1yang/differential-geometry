@@ -17,7 +17,7 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 
 section ThreeDimensional
@@ -37,27 +37,27 @@ theorem exists_spherical_cover_of_admits_constant_positive_sectional_curvature
   let : Inhabited M := Classical.inhabited_of_nonempty inferInstance
   let : LocallyPathConnectedSpace M :=
     ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) M
-  let : Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
-    Riemannian.Topology.manifold_semilocallySimplyConnectedSpace (I := 𝓡 3) (M := M)
+  let : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace (I := 𝓡 3) (M := M)
   let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
     ⟨by norm_num⟩
   obtain ⟨g, c, hc, hsec⟩ := hconst
   obtain ⟨d, _⟩ := sphereCover_one (A := EuclideanSpace ℝ (Fin 4)) (n := 3)
     (by norm_num) g c hc hsec (sphereBasisPt 0) (sphereBasisPt 1)
     (sphereBasisPt_ne (by decide)) (sphereBasisPt_ne_neg (by decide))
-  let p : SphereThree → M := Riemannian.Topology.UniversalCover.proj ∘ d
+  let p : SphereThree → M := DifferentialGeometry.Topology.Covering.UniversalCover.proj ∘ d
   have hp : IsCoveringMap p :=
-    (Riemannian.Topology.UniversalCover.proj_isCoveringMap (X := M)).comp_homeomorph
+    (DifferentialGeometry.Topology.Covering.UniversalCover.proj_isCoveringMap (X := M)).comp_homeomorph
       d.toHomeomorph
   have hproj : Function.Surjective
-      (Riemannian.Topology.UniversalCover.proj : Riemannian.Topology.UniversalCover M → M) := by
+      (DifferentialGeometry.Topology.Covering.UniversalCover.proj : DifferentialGeometry.Topology.Covering.UniversalCover M → M) := by
     let : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
     intro x
     exact ⟨⟨x, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath default x)⟩, rfl⟩
   have hs : Function.Surjective p := hproj.comp d.surjective
   have hl : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p :=
     DifferentialGeometry.isLocalDiffeomorph_comp
-      (Riemannian.Topology.UniversalCover.proj_localDiffeo (I := 𝓡 3) (M := M))
+      (DifferentialGeometry.Topology.Covering.UniversalCover.proj_localDiffeo (I := 𝓡 3) (M := M))
       d.isLocalDiffeomorph
   exact ⟨⟨p, hp, hs, hl⟩,
     finite_fundamentalGroup_of_compact_simplyConnected_cover p hp hs⟩
@@ -126,10 +126,10 @@ theorem exists_round_sphere_cover_and_volume_eq_of_constant_positive_sectional_c
   have hcard : ∀ x : M, {y | p y = x}.encard = (Nat.card (FundamentalGroup M x₀) : ℕ∞) := by
     intro z
     let : Finite (p ⁻¹' {z}) :=
-      Riemannian.Topology.UniversalCover.isCoveringMap_fibre_finite_of_compact hcover z
+      DifferentialGeometry.Topology.Covering.UniversalCover.isCoveringMap_fibre_finite_of_compact hcover z
     obtain ⟨y, hy⟩ := hsurj z
     have hc : (p ⁻¹' {z}).ncard = Nat.card (FundamentalGroup M z) :=
-      Nat.card_congr (Riemannian.Topology.UniversalCover.fibreEquivFundamentalGroup
+      Nat.card_congr (DifferentialGeometry.Topology.Covering.UniversalCover.fibreEquivFundamentalGroup
         hcover z (⟨y, hy⟩ : p ⁻¹' {z}))
     have he := Nat.card_congr
       (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected z x₀).toEquiv

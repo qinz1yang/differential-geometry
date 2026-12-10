@@ -13,8 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle Filter _root_.Manifold Set
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
@@ -23,8 +22,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 local instance pointedRicciLimitTopology : TopologicalSpace L.M := L.topology
@@ -74,21 +73,21 @@ private theorem canonicalRicci_restrict (k : ℕ)
     (x : MetricSourceDomain (I := I) Phi k) (v : TangentSpace I x) :
     ricciTensor (I := I) (L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)) x v v =
       ricciTensor (I := I) L.metric (x : L.M) v v := by
-  have h := DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) x v v
+  have h := DifferentialGeometry.Geometry.Curvature.RicciRestriction.ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) x v v
   erw [mfderiv_subtype_val_apply] at h
   exact h
 
 private theorem canonicalRicci_pullback (k : ℕ)
     (x : MetricSourceDomain (I := I) Phi k) (v : TangentSpace I x) :
     ricciTensor (I := I)
-        (Diffeomorph.pullbackMetric (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
           ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
           (metricSourceTargetDiffeomorph Phi k)) x v v =
       ricciTensor (I := I) (X.obj (subseq k)).metric (Phi.map k (x : L.M))
         (mfderiv I I (Phi.map k) (x : L.M) v)
         (mfderiv I I (Phi.map k) (x : L.M) v) := by
-  rw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback]
-  erw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen (X.obj (subseq k)).metric
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricciTensor_pullback]
+  erw [DifferentialGeometry.Geometry.Curvature.RicciRestriction.ricciTensor_restrictOpen (X.obj (subseq k)).metric
     (metricTargetOpenSubset Phi k) (metricSourceTargetDiffeomorph Phi k x)
     (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x v)
     (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x v)]
@@ -98,7 +97,7 @@ private theorem canonicalRicci_pullback (k : ℕ)
 theorem pointedRicci_tendsto_of_canonical_metric_convergence
     (hconv : ∀ K : Set L.M, IsCompact K →
       metricSourceConvergesOn (I := I) Phi
-        (CanonicalMetricCompactness.canonicalSourceData Phi) K 2)
+        (Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi) K 2)
     (x : L.M) (v : TangentSpace I x) :
     Tendsto (fun k => ricciTensor (I := I) (X.obj (subseq k)).metric (Phi.map k x)
       (mfderiv I I (Phi.map k) x v) (mfderiv I I (Phi.map k) x v))
@@ -129,15 +128,15 @@ theorem pointedRicci_tendsto_of_canonical_metric_convergence
   obtain ⟨hsource, hsup⟩ := hk0 k hk
   let xu : MetricSourceDomain (I := I) Phi k := ⟨x, hsource (Set.mem_singleton x)⟩
   let gU := L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)
-  let hU := Diffeomorph.pullbackMetric (I := I)
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k)
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Phi k {x}) :=
     metric_source_compact_set_is_compact (I := I) Phi k isCompact_singleton hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Phi k {x}) 2 hU gU gU < delta at hsup
-  have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
-    have ht := derivNorm_le_sup (I := I) hcompact ha
+  have hjet (a : ℕ) (ha : a ≤ 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
+    have ht := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact ha
       hU gU gU (x := xu) (Set.mem_singleton x)
     exact ht.trans hsup.le
   have hb := abs_ricciTensor_sub_le_of_metric_jets gU hU xu hd0.le hd1 hdn hjet v

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 theorem exists_homeomorph_of_boundary_isotopy
     {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]

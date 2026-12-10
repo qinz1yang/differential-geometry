@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -19,8 +18,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -33,11 +32,11 @@ structure SmoothStageChartSpec
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (circleChart : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (edgeChart : P.edge.finite_centres.toFinset → ℝ →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (slimChart : P.slim.finite_centres.toFinset → ℝ →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) : Prop where
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) : Prop where
   circle_smooth : ∀ j, ContDiffOn ℝ ∞ (C.laterTransport 0 ∘ circleChart j) (ball 0 (11 / 2 * 1))
   circle_param : ∀ j, ∀ b ∈ ball (0 : ℝ²) (11 / 2 * 1),
     C.laterTransport 0 (circleChart j b) ∈ C.finalBase 0 ∩ markedCondition
@@ -115,7 +114,7 @@ structure SmoothStageProjectionSpec
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Prop where
   domain_open : ∀ st, IsOpen (gafStageDomain5 P.toLocalChartAtlas st)
   contMDiff_stageProjection : ∀ st, ContMDiff 𝓘(ℝ, E3)
-    𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+    𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
     (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p))
   mapsTo_base : ∀ st, MapsTo (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
     (C.E p)) (gafStageDomain5 P.toLocalChartAtlas st) (C.finalBase st)
@@ -150,12 +149,12 @@ structure SmoothStageFibreSpec
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Prop where
-  fibre_whole : ∀ st {w₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)},
+  fibre_whole : ∀ st {w₀ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)},
     w₀ ∈ C.markedBase st →
     {p | C.stageMap st p ∈ C.markedBase st ∧
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀} =
       C.stageMap st ⁻¹' {w₀}
-  fibre_rf : ∀ st {w₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)},
+  fibre_rf : ∀ st {w₀ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)},
     w₀ ∈ C.markedBase st →
     {p | p ∈ C.carrier st ∧
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀} =
@@ -175,11 +174,11 @@ structure SmoothStageBasis
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Type where
   circleChart : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
   edgeChart : P.edge.finite_centres.toFinset → ℝ →
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
   slimChart : P.slim.finite_centres.toFinset → ℝ →
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
   charts : SmoothStageChartSpec C circleChart edgeChart slimChart
   later : SmoothStageLaterSpec C
   proj : SmoothStageProjectionSpec C
@@ -211,7 +210,7 @@ def circleChartedSpace (A : SmoothStageBasis C) : ChartedSpace ℝ² (C.finalBas
       (fun j => markedCondition (u j) (v j) (w j) ℓ) r
       (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov
   circleChartedSpace_of_chartData_R74
-    (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (↥(P.toLocalChartAtlas.circle.finite_centres.toFinset))
     (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
     (fun (j : P.toLocalChartAtlas.circle.finite_centres.toFinset) => ρ j.1)

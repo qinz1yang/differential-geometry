@@ -15,7 +15,6 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis.ODE
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -28,8 +27,8 @@ variable {M : Type*} [TopologicalSpace M]
   ⟨W ∩ η ⁻¹' ball 0 r, hη.isOpen_inter_preimage hW isOpen_ball⟩
 
 @[expose] def diskPreimageMap (W : Set M) (hW : IsOpen W) (η : M → F) (hη : ContinuousOn η W) (r : ℝ) :
-    diskPreimageOpens W hW η hη r → normedBallOpens (F := F) r :=
-  fun x => ⟨η x, mem_normedBallOpens_iff.mpr (by
+    diskPreimageOpens W hW η hη r → DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := F) r :=
+  fun x => ⟨η x, DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr (by
     have h := x.2.2
     rwa [mem_preimage, mem_ball, dist_zero_right] at h)⟩
 

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 
-structure PrescribedCuspMeridianTop {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure PrescribedCuspMeridianTop {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
   exterior : PersistentCuspExterior cores
   model : Fin cores.count
@@ -22,7 +22,7 @@ structure PrescribedCuspMeridianTop {P : OrientedThreeStage.{u}} {g : P.Metric}
   loop : freeLoop Torus
   embedded : Topology.IsEmbedding loop
   smooth : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop)
-  geodesic : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+  geodesic : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
     ((exterior.truncation model).cusp port).torusMetric (loopLift loop)
   primitive : ∃ e : FundamentalGroup Torus (loop 0) ≃*
       Multiplicative ℤ × Multiplicative ℤ, e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)
@@ -36,7 +36,7 @@ structure PrescribedCuspMeridianTop {P : OrientedThreeStage.{u}} {g : P.Metric}
   fills : ∀ t (ht : exterior.start ≤ t), ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
     diskTrace u = transported t ht ∧ Set.range u ⊆ exterior.region t
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 def prescribedCuspMeridianToTop (M : PrescribedCuspMeridian cores) :

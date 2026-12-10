@@ -3143,9 +3143,9 @@ theorem loopRepresentativeAlong_mem_iff_loopClassMeets_basedCircle
     (N : Subgroup (FundamentalGroup X x)) [N.Normal] :
     loopRepresentativeAlong q γ ∈ N ↔ loopClassMeets γ.val x N := by
   let l := loopRepresentativeAlong q γ
-  have hclass : FreeLoop.conjugacyClass γ.val x = ConjClasses.mk l :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q γ
-  have hl : l ∈ (FreeLoop.conjugacyClass γ.val x).carrier := by
+  have hclass : DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ.val x = ConjClasses.mk l :=
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q γ
+  have hl : l ∈ (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ.val x).carrier := by
     rw [hclass]
     exact ConjClasses.mem_carrier_iff_mk_eq.mpr rfl
   constructor
@@ -3153,7 +3153,7 @@ theorem loopRepresentativeAlong_mem_iff_loopClassMeets_basedCircle
     exact ⟨l, hl, hlN⟩
   · intro hmeet
     exact ((conjugacyClassMeets_iff_carrier_subset
-      (FreeLoop.conjugacyClass γ.val x) N).mp hmeet) hl
+      (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ.val x) N).mp hmeet) hl
 
 open Classical in
 theorem not_loopClassMeets_iff_loopRepresentativeAlong_not_mem_basedCircle
@@ -3171,10 +3171,10 @@ theorem loopRepresentativeAlong_mem_iff_loopClassMeets
     loopRepresentativeAlong q (⟨L, rfl⟩ : basedCircleLoop (L 0)) ∈ N ↔
       loopClassMeets L x N := by
   let l := loopRepresentativeAlong q (⟨L, rfl⟩ : basedCircleLoop (L 0))
-  have hclass : FreeLoop.conjugacyClass L x = ConjClasses.mk l :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q
+  have hclass : DifferentialGeometry.Topology.LoopSpace.conjugacyClass L x = ConjClasses.mk l :=
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q
       (⟨L, rfl⟩ : basedCircleLoop (L 0))
-  have hl : l ∈ (FreeLoop.conjugacyClass L x).carrier := by
+  have hl : l ∈ (DifferentialGeometry.Topology.LoopSpace.conjugacyClass L x).carrier := by
     rw [hclass]
     exact ConjClasses.mem_carrier_iff_mk_eq.mpr rfl
   constructor
@@ -3182,7 +3182,7 @@ theorem loopRepresentativeAlong_mem_iff_loopClassMeets
     exact ⟨l, hl, hlN⟩
   · intro hmeet
     exact ((conjugacyClassMeets_iff_carrier_subset
-      (FreeLoop.conjugacyClass L x) N).mp hmeet) hl
+      (DifferentialGeometry.Topology.LoopSpace.conjugacyClass L x) N).mp hmeet) hl
 
 open Classical in
 theorem not_loopClassMeets_iff_loopRepresentativeAlong_not_mem
@@ -3317,7 +3317,7 @@ theorem not_loopClassMeets_or_not_loopClassMeets_of_four_path_factorization
   have hproduct : s * t * u * p ∉ N := by
     rw [← hword]
     exact hrep
-  have hsplit := BoundaryWordElimination.notMem_or_notMem_of_caseFour hproduct
+  have hsplit := LoopTheorem.notMem_or_notMem_of_caseFour hproduct
   exact hsplit.imp
     (fun h => (not_loopClassMeets_iff_loopRepresentativeAlong_not_mem
       L₁ x N q₁).mpr (by rw [hword₁]; exact h))

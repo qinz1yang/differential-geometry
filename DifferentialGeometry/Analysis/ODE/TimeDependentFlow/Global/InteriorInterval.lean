@@ -9,12 +9,10 @@ public import Mathlib.Algebra.Order.Star.Real
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open Set Function Filter Bundle
 open scoped Topology Manifold ContDiff NNReal
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

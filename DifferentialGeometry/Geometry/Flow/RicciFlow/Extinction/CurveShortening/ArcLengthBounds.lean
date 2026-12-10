@@ -8,10 +8,8 @@ public section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -20,10 +18,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [T2Space M] [I.Boundaryless]
 
-variable [CompactSpace M] {D : RealTimeInterval} {a b : ℝ}
+variable [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_iteratedDs_unitTangent_bounds_on_Ico_of_curvature_le
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ}
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ}
     (haT : a < T) (hTb : T ≤ b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Ico a T)) {K : ℝ}
     (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K)
@@ -39,7 +37,7 @@ theorem exists_iteratedDs_unitTangent_bounds_on_Ico_of_curvature_le
       ⟨Real.sqrt (A m), fun x t ht => Real.sqrt_le_sqrt (hbound m x t ht)⟩)
 
 theorem exists_iterated_ds_curvatureSq_bounds_on_Ico_of_curvature_le
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ}
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ}
     (haT : a < T) (hTb : T ≤ b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Ico a T)) {K : ℝ}
     (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K)
@@ -54,4 +52,4 @@ theorem exists_iterated_ds_curvatureSq_bounds_on_Ico_of_curvature_le
     (fun x t ht => hc.immersed x t (hsub ht)) (fun m =>
       ⟨Real.sqrt (A m), fun x t ht => Real.sqrt_le_sqrt (hbound m x t ht)⟩)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

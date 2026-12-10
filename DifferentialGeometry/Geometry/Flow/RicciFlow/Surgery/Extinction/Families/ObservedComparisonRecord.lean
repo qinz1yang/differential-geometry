@@ -41,47 +41,48 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ENNReal Manifold ContDiff
 
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem historyWidth_eventJump_ereal (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+theorem historyWidth_eventJump_ereal (H : EventData.ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (cutoff : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
     (i : Fin H.eventCount) :
-    ((horizonExtend H.horizon H.horizon_nonneg (Extinction.Width.historyWidth H h0 terminal)
+    ((Extinction.Families.horizonExtend H.horizon H.horizon_nonneg (Extinction.Width.historyWidth H h0 terminal)
         (H.time i.succ) : ℝ) : EReal) ≤
-      liminf (fun s : ℝ => ((horizonExtend H.horizon H.horizon_nonneg
+      liminf (fun s : ℝ => ((Extinction.Families.horizonExtend H.horizon H.horizon_nonneg
         (Extinction.Width.historyWidth H h0 terminal) s : ℝ) : EReal))
         (𝓝[<] (H.time i.succ)) := by
   have he : H.time i.succ ∈ Ioc (0 : ℝ) H.horizon :=
-    ObservedHistory.eventTimes_subset_Ioc H ⟨i, rfl⟩
+    EventData.ObservedHistory.eventTimes_subset_Ioc H ⟨i, rfl⟩
   have hp : Extinction.Width.historyStageTime H i.succ =
       (⟨H.time i.succ, ⟨he.1.le, he.2⟩⟩ : Icc (0 : ℝ) H.horizon) :=
     Subtype.ext rfl
   have hbase := Extinction.Width.historyWidth_event_jump H parameters cutoff h0 terminal i
   rw [hp] at hbase
-  exact horizonExtend_eventJump_ereal H.horizon_nonneg
+  exact Extinction.Families.horizonExtend_eventJump_ereal H.horizon_nonneg
     (fun t => Extinction.Width.historyWidth_nonneg H h0 terminal t) he hbase
 
-def observedHistoryWidthValue (H : ObservedHistory.{u})
+def observedHistoryWidthValue (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) : ℝ → ℝ :=
-  horizonExtend H.horizon H.horizon_nonneg (Extinction.Width.historyWidth H h0 terminal)
+  Extinction.Families.horizonExtend H.horizon H.horizon_nonneg (Extinction.Width.historyWidth H h0 terminal)
 
-theorem observedHistoryWidthValue_apply (H : ObservedHistory.{u})
+theorem observedHistoryWidthValue_apply (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) H.horizon) :
     observedHistoryWidthValue H h0 terminal t =
       Extinction.Width.historyWidth H h0 terminal ⟨t, ht⟩ :=
-  horizonExtend_apply H.horizon_nonneg _ ht
+  Extinction.Families.horizonExtend_apply H.horizon_nonneg _ ht
 
-theorem observedHistoryWidthValue_initial (H : ObservedHistory.{u})
+theorem observedHistoryWidthValue_initial (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
@@ -90,9 +91,9 @@ theorem observedHistoryWidthValue_initial (H : ObservedHistory.{u})
   have hmem : (0 : ℝ) ∈ Icc (0 : ℝ) H.horizon := ⟨le_rfl, H.horizon_nonneg⟩
   have hstage : Extinction.Width.historyStageTime H 0 =
       (⟨0, hmem⟩ : Icc (0 : ℝ) H.horizon) := Subtype.ext H.time_zero
-  rw [observedHistoryWidthValue, horizonExtend_apply H.horizon_nonneg _ hmem, ← hstage]
+  rw [observedHistoryWidthValue, Extinction.Families.horizonExtend_apply H.horizon_nonneg _ hmem, ← hstage]
 
-theorem observedHistoryWidthValue_not_event_continuousAt (H : ObservedHistory.{u})
+theorem observedHistoryWidthValue_not_event_continuousAt (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -101,15 +102,15 @@ theorem observedHistoryWidthValue_not_event_continuousAt (H : ObservedHistory.{u
   Extinction.Width.historyWidth_continuousAt_of_not_event H h0 terminal t
     (fun i h => ht ⟨i, h.symm⟩)
 
-theorem observedHistoryWidthValue_nonneg (H : ObservedHistory.{u})
+theorem observedHistoryWidthValue_nonneg (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
     (t : ℝ) : 0 ≤ observedHistoryWidthValue H h0 terminal t :=
-  horizonExtend_nonneg H.horizon_nonneg _
+  Extinction.Families.horizonExtend_nonneg H.horizon_nonneg _
     (fun s => Extinction.Width.historyWidth_nonneg H h0 terminal s) t
 
-theorem observedComparisonRecord_of_historyWidth (H : ObservedHistory.{u})
+theorem observedComparisonRecord_of_historyWidth (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -136,38 +137,38 @@ theorem observedComparisonRecord_of_historyWidth (H : ObservedHistory.{u})
      hypotheses :=
        { c_pos := hc
          horizon_pos := hHpos
-         finite_events := ObservedHistory.eventTimes_finite H
-         events_subset := ObservedHistory.eventTimes_subset_Ioc H
+         finite_events := EventData.ObservedHistory.eventTimes_finite H
+         events_subset := EventData.ObservedHistory.eventTimes_subset_Ioc H
          nonneg := fun t ht => by
            rw [observedHistoryWidthValue_apply H h0 terminal ht]
            exact Extinction.Width.historyWidth_nonneg H h0 terminal ⟨t, ht⟩
          continuous := fun t ht htE =>
-           continuousWithinAt_horizonExtend_Icc H.horizon_nonneg ht
+           Extinction.Families.continuousWithinAt_horizonExtend_Icc H.horizon_nonneg ht
              (hcont ⟨t, ht⟩ htE)
          right_continuous := fun t ht => by
            by_cases htE : t ∈ H.eventTimes
            · obtain ⟨i, hi⟩ := htE
              have he0 : 0 ≤ H.time i.succ :=
-               (ObservedHistory.eventTimes_subset_Ioc H ⟨i, rfl⟩).1.le
+               (EventData.ObservedHistory.eventTimes_subset_Ioc H ⟨i, rfl⟩).1.le
              have hlt : H.time i.succ < H.horizon := hi.trans_lt ht.2
              have hp : Extinction.Width.historyStageTime H i.succ =
                  (⟨H.time i.succ, ⟨he0, hlt.le⟩⟩ : Icc (0 : ℝ) H.horizon) :=
                Subtype.ext rfl
              rw [← hi]
-             exact continuousWithinAt_horizonExtend_Ici H.horizon_nonneg
+             exact Extinction.Families.continuousWithinAt_horizonExtend_Ici H.horizon_nonneg
                ⟨he0, hlt⟩ (hp ▸ hrcont i hlt)
-           · refine (continuousAt_horizonExtend H.horizon_nonneg
+           · refine (Extinction.Families.continuousAt_horizonExtend H.horizon_nonneg
                (⟨ht.1, ht.2.le⟩ : t ∈ Icc (0 : ℝ) H.horizon)
                (hcont (⟨t, ⟨ht.1, ht.2.le⟩⟩ : Icc (0 : ℝ) H.horizon) htE)).continuousWithinAt
          incoming_jump := fun e he => by
            obtain ⟨i, hi⟩ := he
            have heIoc : H.time i.succ ∈ Ioc (0 : ℝ) H.horizon :=
-             ObservedHistory.eventTimes_subset_Ioc H ⟨i, rfl⟩
+             EventData.ObservedHistory.eventTimes_subset_Ioc H ⟨i, rfl⟩
            have hp : Extinction.Width.historyStageTime H i.succ =
                (⟨H.time i.succ, ⟨heIoc.1.le, heIoc.2⟩⟩ : Icc (0 : ℝ) H.horizon) :=
              Subtype.ext rfl
            rw [← hi]
-           exact horizonExtend_eventJump_ereal H.horizon_nonneg
+           exact Extinction.Families.horizonExtend_eventJump_ereal H.horizon_nonneg
              (fun t => Extinction.Width.historyWidth_nonneg H h0 terminal t) heIoc
              (hp ▸ hjump i)
          dini := hdini }
@@ -175,14 +176,14 @@ theorem observedComparisonRecord_of_historyWidth (H : ObservedHistory.{u})
        rw [observedHistoryWidthValue_initial H h0 terminal]
        exact hinitial }⟩
 
-def HistoryScalarLowerBound (H : ObservedHistory.{u}) (c : ℝ) : Prop :=
+def HistoryScalarLowerBound (H : EventData.ObservedHistory.{u}) (c : ℝ) : Prop :=
   ∀ t : Icc (0 : ℝ) H.horizon, t.1 ∉ H.eventTimes →
     ∀ x : (H.stage (Extinction.Width.historyStageAt H t)).Carrier,
       -3 / (2 * (t.1 + c)) ≤
         metricScalarAt (Extinction.Width.historyStageMetric H
           (Extinction.Width.historyStageAt H t) t.1) x
 
-theorem historyScalarLowerBound_half {H : ObservedHistory.{u}} {c : ℝ} (hc : 0 < c)
+theorem historyScalarLowerBound_half {H : EventData.ObservedHistory.{u}} {c : ℝ} (hc : 0 < c)
     (h : HistoryScalarLowerBound H c) {t : Icc (0 : ℝ) H.horizon}
     (ht : t.1 ∉ H.eventTimes) (x : (H.stage (Extinction.Width.historyStageAt H t)).Carrier) :
     -3 / (4 * (t.1 + c)) ≤
@@ -197,10 +198,11 @@ theorem historyScalarLowerBound_half {H : ObservedHistory.{u}} {c : ℝ} (hc : 0
   exact div_le_div_of_nonneg_right hb (by norm_num)
 
 namespace ObservedComparisonRecord
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {H : ObservedHistory.{u}} {c A : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {c A : ℝ}
 
 
 end ObservedComparisonRecord
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Families

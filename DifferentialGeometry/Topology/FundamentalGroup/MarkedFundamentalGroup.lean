@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 public section
 
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Topology CategoryTheory
+open CategoryTheory
 open scoped ContinuousMap
 noncomputable section
 universe u v w

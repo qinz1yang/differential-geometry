@@ -7,18 +7,20 @@ module
 public import DifferentialGeometry.Geometry.Affine.Crystallographic.Rigidity
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
 
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+
 @[expose] public section
 
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.CuspMaps
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary Horospherical MobiusBoundary
-open Busemann BusemannCocycle BoundaryStabilizer PseudoIsometry
-open CuspCrossSections CuspCorrespondence DifferentialGeometry.CrystallographicActions
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
+open DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary PseudoIsometry
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections DifferentialGeometry.Geometry.Affine.Crystallographic
 
 variable {n m : ℕ}
 
@@ -104,28 +106,28 @@ theorem CuspMap.image_horosphere {hn : 1 ≤ n} {P Q : Subgroup (PO n 1)}
 def CuspMap.boundaryHomeomorph {hn : 1 ≤ n} {P Q : Subgroup (PO n 1)}
     {f : P ≃* Q} {ξ η : BoundaryH n} (M : CuspMap hn f ξ η) :
     BoundaryH n ≃ₜ BoundaryH n :=
-  BoundaryHomeomorph.bExtHomeomorph M.forward_bound M.inverse_bound
+  LorentzModel.Boundary.bExtHomeomorph M.forward_bound M.inverse_bound
     M.coarse_inverse_bounds.1 M.coarse_inverse_bounds.2 hn
 
 theorem CuspMap.boundaryHomeomorph_converges {hn : 1 ≤ n} {P Q : Subgroup (PO n 1)}
     {f : P ≃* Q} {ξ η : BoundaryH n} (M : CuspMap hn f ξ η) (ζ : BoundaryH n) :
-    BoundaryTopology.ConvergesToBoundary
-      (fun k : ℕ => M.toEquiv (BoundaryTopology.geodesicRay ζ (k : ℝ)))
+    LorentzModel.Boundary.Topology.ConvergesToBoundary
+      (fun k : ℕ => M.toEquiv (LorentzModel.Boundary.Topology.geodesicRay ζ (k : ℝ)))
         (M.boundaryHomeomorph ζ) := by
   unfold CuspMap.boundaryHomeomorph
-  rw [BoundaryHomeomorph.bExtHomeomorph_apply]
+  rw [LorentzModel.Boundary.bExtHomeomorph_apply]
   simpa only [MorseStability.rayTo_basepointH_eq_geodesicRay] using
-    BoundaryExtension.bExt_spec
-      (BoundaryHomeomorph.gromovCauchy_image_ray M.forward_bound hn) ζ
+    LorentzModel.Boundary.bExt_spec
+      (LorentzModel.Boundary.gromovCauchy_image_ray M.forward_bound hn) ζ
 
 theorem CuspMap.boundaryHomeomorph_equivariant {hn : 1 ≤ n} {P Q : Subgroup (PO n 1)}
     {f : P ≃* Q} {ξ η : BoundaryH n} (M : CuspMap hn f ξ η) (g : P) (ζ : BoundaryH n) :
     M.boundaryHomeomorph ((poBoundaryMulAction hn).smul (g : PO n 1) ζ) =
       (poBoundaryMulAction hn).smul (f g : PO n 1) (M.boundaryHomeomorph ζ) := by
   unfold CuspMap.boundaryHomeomorph
-  simp only [BoundaryHomeomorph.bExtHomeomorph_apply]
-  exact BoundaryExtension.bExt_equivariant M.forward_bound
-    (BoundaryHomeomorph.gromovCauchy_image_ray M.forward_bound hn) hn M.equivariant g ζ
+  simp only [LorentzModel.Boundary.bExtHomeomorph_apply]
+  exact LorentzModel.Boundary.bExt_equivariant M.forward_bound
+    (LorentzModel.Boundary.gromovCauchy_image_ray M.forward_bound hn) hn M.equivariant g ζ
 
 theorem exists_normalized_cuspMap
     (P Q : Subgroup (PO (m + 1) 1)) (hP : IsDiscrete (SetLike.coe P))
@@ -136,12 +138,12 @@ theorem exists_normalized_cuspMap
     (hfixQ : ∀ g : Q,
       (poBoundaryMulAction (by omega)).smul (g : PO (m + 1) 1) ptInfty = ptInfty ∧
         poConfFactor (by omega) (g : PO (m + 1) 1) ptInfty = 1)
-    (hcoP : CoboundedOrbit (HorosphereGroups.affineAction P hfixP))
-    (hcoQ : CoboundedOrbit (HorosphereGroups.affineAction Q hfixQ))
+    (hcoP : CoboundedOrbit (HorosphericalGroups.affineAction P hfixP))
+    (hcoQ : CoboundedOrbit (HorosphericalGroups.affineAction Q hfixQ))
     (f : P ≃* Q) : Nonempty (CuspMap (by omega) f ptInfty ptInfty) := by
   let := poMulAction (by omega : 1 ≤ m + 1)
-  let ρ := HorosphereGroups.affineAction P hfixP
-  let σ := (HorosphereGroups.affineAction Q hfixQ).comp f.toMonoidHom
+  let ρ := HorosphericalGroups.affineAction P hfixP
+  let σ := (HorosphericalGroups.affineAction Q hfixQ).comp f.toMonoidHom
   have hcoσ : CoboundedOrbit σ := by
     obtain ⟨R, hR, hcover⟩ := hcoQ
     refine ⟨R, hR, fun x => ?_⟩
@@ -149,33 +151,33 @@ theorem exists_normalized_cuspMap
     refine ⟨f.symm g, ?_⟩
     simpa only [σ, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, f.apply_symm_apply] using hg
   have hpσ (B : ℝ) : {g : P | ‖σ g 0‖ ≤ B}.Finite :=
-    (HorosphereGroups.finite_affine_displacement Q hfixQ hQ B).preimage f.injective.injOn
-  obtain ⟨L, b, hL⟩ := AffineCrystallographic.exists_affine_intertwiner ρ σ
-    (HorosphereGroups.affineAction_injective P hfixP)
-    ((HorosphereGroups.affineAction_injective Q hfixQ).comp f.injective)
-    hcoP hcoσ (HorosphereGroups.finite_affine_displacement P hfixP hP) hpσ
-    (HorosphereGroups.virtuallyNilpotent_of_cobounded P hfixP hP hcoP)
+    (HorosphericalGroups.finite_affine_displacement Q hfixQ hQ B).preimage f.injective.injOn
+  obtain ⟨L, b, hL⟩ := DifferentialGeometry.Geometry.Affine.Crystallographic.exists_affine_intertwiner ρ σ
+    (HorosphericalGroups.affineAction_injective P hfixP)
+    ((HorosphericalGroups.affineAction_injective Q hfixQ).comp f.injective)
+    hcoP hcoσ (HorosphericalGroups.finite_affine_displacement P hfixP hP) hpσ
+    (HorosphericalGroups.virtuallyNilpotent_of_cobounded P hfixP hP hcoP)
   refine ⟨
-    { toEquiv := HoroballMaps.affineEquiv L b
-      error := Real.log (2 * HoroballMaps.distortion L)
-      inverseError := Real.log (2 * HoroballMaps.distortion L.symm)
-      forward_bound := HoroballMaps.affine_isPseudoIsometry L b
-      inverse_bound := HoroballMaps.affine_isPseudoIsometry L.symm (-L.symm b)
-      uniform_toFun := HoroballMaps.uniformContinuous_affine L b
-      uniform_invFun := HoroballMaps.uniformContinuous_affineEquiv_symm L b
+    { toEquiv := Horosphere.affineEquiv L b
+      error := Real.log (2 * Horosphere.distortion L)
+      inverseError := Real.log (2 * Horosphere.distortion L.symm)
+      forward_bound := Horosphere.affine_isPseudoIsometry L b
+      inverse_bound := Horosphere.affine_isPseudoIsometry L.symm (-L.symm b)
+      uniform_toFun := Horosphere.uniformContinuous_affine L b
+      uniform_invFun := Horosphere.uniformContinuous_affineEquiv_symm L b
       equivariant := ?_
       shift := 0
       busemann_map := ?_ }⟩
   · intro g X
     obtain ⟨⟨x, h, hh⟩, rfl⟩ := coordsEquiv.symm.surjective X
-    change HoroballMaps.affine L b
+    change Horosphere.affine L b
         ((g : PO (m + 1) 1) • ofCoords x h hh) =
-      (f g : PO (m + 1) 1) • HoroballMaps.affine L b (ofCoords x h hh)
-    rw [HorosphereGroups.affineAction_spec P hfixP, HoroballMaps.affine_ofCoords,
-      HoroballMaps.affine_ofCoords, HorosphereGroups.affineAction_spec Q hfixQ]
+      (f g : PO (m + 1) 1) • Horosphere.affine L b (ofCoords x h hh)
+    rw [HorosphericalGroups.affineAction_spec P hfixP, Horosphere.affine_ofCoords,
+      Horosphere.affine_ofCoords, HorosphericalGroups.affineAction_spec Q hfixQ]
     exact congrArg (fun y => ofCoords y h hh) (hL g x)
   · intro x
-    exact (HoroballMaps.busemann_lift (fun x => L x + b) x).trans (add_zero _).symm
+    exact (Horosphere.busemann_lift (fun x => L x + b) x).trans (add_zero _).symm
 
 theorem pseudoIsometry_smul_comp (hn : 1 ≤ n) (a b : PO n 1)
     {K C : ℝ} {Φ : HUpper n → HUpper n} (hΦ : IsPseudoIsometry K C Φ) :
@@ -249,18 +251,18 @@ theorem exists_cuspMap (hn : 1 ≤ n) (hdim : 3 ≤ n)
     have hr : 0 < ε / 2 := by linarith
     have hre : ε / 2 < ε := by linarith
     have hcΓ (x : HUpper (m + 1)) :=
-      OrbifoldStrata.closedSmallSubgroup_geometry hn Γ hre x (hgeom Γ hΓ x)
+      Orbifolds.closedSmallSubgroup_geometry hn Γ hre x (hgeom Γ hΓ x)
     have hcΛ (x : HUpper (m + 1)) :=
-      OrbifoldStrata.closedSmallSubgroup_geometry hn Λ hre x (hgeom Λ hΛ x)
-    obtain ⟨a, ha, hfixP, hcoP⟩ := @CuspCharts.exists_cobounded_chart m (by omega)
+      Orbifolds.closedSmallSubgroup_geometry hn Λ hre x (hgeom Λ hΛ x)
+    obtain ⟨a, ha, hfixP, hcoP⟩ := @Cusps.exists_cobounded_chart m (by omega)
       Γ hΓ hfdΓ hcovΓ (ε / 2) ε hr hre (hgeom Γ hΓ) ξ (hξ.thinRegion_nonempty hΓ hr hcΓ)
-    obtain ⟨b, hb, hfixQ, hcoQ⟩ := @CuspCharts.exists_cobounded_chart m (by omega)
+    obtain ⟨b, hb, hfixQ, hcoQ⟩ := @Cusps.exists_cobounded_chart m (by omega)
       Λ hΛ hfdΛ hcovΛ (ε / 2) ε hr hre (hgeom Λ hΛ) η (hη.thinRegion_nonempty hΛ hr hcΛ)
     let eP := (MulAut.conj a).subgroupMap (endStabilizer hn Γ {ξ})
     let eQ := (MulAut.conj b).subgroupMap (endStabilizer hn Λ {η})
     obtain ⟨M⟩ := exists_normalized_cuspMap _ _
-      (DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.isDiscrete_map_conj a (hΓ.mono inf_le_left))
-      (DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.isDiscrete_map_conj b (hΛ.mono inf_le_left))
+      (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.isDiscrete_map_conj a (hΓ.mono inf_le_left))
+      (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.isDiscrete_map_conj b (hΛ.mono inf_le_left))
       hfixP hfixQ hcoP hcoQ (eP.symm.trans (f.trans eQ))
     exact ⟨M.ofCharts hn f a b ha hb⟩
 
@@ -276,4 +278,4 @@ theorem exists_cuspMap_for_iso (hn : 1 ≤ n) (hdim : 3 ≤ n)
     (centerEquiv hn hdim Γ Λ hΓ hΛ hcovΓ hcovΛ f ξ).property
     (peripheralIso hn hdim Γ Λ hΓ hΛ hcovΓ hcovΛ f ξ)
 
-end DifferentialGeometry.CuspMaps
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

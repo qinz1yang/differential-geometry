@@ -13,18 +13,11 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Forcing
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -38,81 +31,81 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters) {Rcap T : ℝ}
+    (K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters) {Rcap T : ℝ}
     (hT : 0 < T) (hT1 : T ≤ 1)
     (solution : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
-    (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
-    (hlo : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT solution fLo Rcap) :
-    ∃ (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
+    (fLo : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (hlo : Background.Solution.IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT solution fLo Rcap) :
+    ∃ (fseq : ℕ → timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
       Tendsto fseq atTop (𝓝 fLo) ∧
       ∀ N : ℕ,
         timeL2EigenProj (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N (fseq N) =
             fseq N ∧
           (∀ᵐ t ∂(timeMeasure T),
             maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               (fseq N) t ∈
-              lowerState (I := I) (M := M) g₀ 1 (lowRegularityStateRadius K.top K.slope K.outer K.realize)) ∧
+              lowerState (I := I) (M := M) g₀ 1 (LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize)) ∧
           fseq N =ᵐ[timeMeasure T]
             (fun t => projNfun (I := I) (M := M) g₀ 1 N
-              (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+              (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
                 K.threshold_lt K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos hlo.metric_realization)
               (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
-                  (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
+                  (LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
                     K.outer_pos K.realize_pos).le)
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
                   (fseq N)) t)) ∧
           timeH1.trace0 _ T (maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ)
-              hT (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              hT (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               (fseq N)) = 0 ∧
           timeH1.timeDeriv _ T (maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ)
-              hT (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              hT (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               (fseq N)) =
             timeScaleLaplacian (I := I) (M := M) ((1 : ℕ) : ℝ)
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
                   (fseq N)) + fseq N ∧
-          ‖fseq N‖ ≤ lowRegularityStateRadius K.top K.slope K.outer K.realize / 4 := by
+          ‖fseq N‖ ≤ LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize / 4 := by
   classical
-  set R : ℝ := lowRegularityStateRadius K.top K.slope K.outer K.realize with hRdef
-  have hRpos : 0 < R := lowRegularityStateRadius_pos
+  set R : ℝ := LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize with hRdef
+  have hRpos : 0 < R := LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos
     K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos
-  have hQnn : 0 ≤ lowRegularityOuterRadius K.top K.outer K.realize :=
-    (lowRegularityOuterRadius_pos K.top_nonneg K.outer_pos K.realize_pos).le
-  set Nfun := boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+  have hQnn : 0 ≤ LowRegularity.Uniform.Bounds.lowRegularityOuterRadius K.top K.outer K.realize :=
+    (LowRegularity.Uniform.Bounds.lowRegularityOuterRadius_pos K.top_nonneg K.outer_pos K.realize_pos).le
+  set Nfun := LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
     K.threshold_lt K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos hlo.metric_realization
     with hNfundef
-  set A : ℝ≥0 := Real.toNNReal (K.top * lowRegularityOuterRadius K.top K.outer K.realize / R) with hAdef
+  set A : ℝ≥0 := Real.toNNReal (K.top * LowRegularity.Uniform.Bounds.lowRegularityOuterRadius K.top K.outer K.realize / R) with hAdef
   set B : ℝ≥0 := Real.toNNReal K.base with hBdef
   set C : ℝ≥0 := Real.toNNReal K.slope with hCdef
-  have hAarg : 0 ≤ K.top * lowRegularityOuterRadius K.top K.outer K.realize / R :=
+  have hAarg : 0 ≤ K.top * LowRegularity.Uniform.Bounds.lowRegularityOuterRadius K.top K.outer K.realize / R :=
     div_nonneg (mul_nonneg K.top_nonneg hQnn) hRpos.le
-  have hAcoe : (A : ℝ) = K.top * lowRegularityOuterRadius K.top K.outer K.realize / R :=
+  have hAcoe : (A : ℝ) = K.top * LowRegularity.Uniform.Bounds.lowRegularityOuterRadius K.top K.outer K.realize / R :=
     Real.coe_toNNReal _ hAarg
   have hBcoe : (B : ℝ) = K.base := Real.coe_toNNReal _ K.base_nonneg
   have hCcoe : (C : ℝ) = K.slope := Real.coe_toNNReal _ K.slope_nonneg
-  have hAR : (A : ℝ) * R = K.top * lowRegularityOuterRadius K.top K.outer K.realize := by
+  have hAR : (A : ℝ) * R = K.top * LowRegularity.Uniform.Bounds.lowRegularityOuterRadius K.top K.outer K.realize := by
     rw [hAcoe]
     exact div_mul_cancel₀ _ hRpos.ne'
   have hsmallA : (A : ℝ) * R ≤ 1 / 16 := by
-    rw [hAR]; exact lowRegularityOuterRadius_small K.top_nonneg
+    rw [hAR]; exact LowRegularity.Uniform.Bounds.lowRegularityOuterRadius_small K.top_nonneg
   have hsmallC : (C : ℝ) * R ≤ 1 / 16 := by
-    rw [hCcoe, hRdef]; exact lowRegularityStateRadius_small K.slope_nonneg
+    rw [hCcoe, hRdef]; exact LowRegularity.Uniform.Bounds.lowRegularityStateRadius_small K.slope_nonneg
   have hsingle : ∀ u u' : lowerState (I := I) (M := M) g₀ 1 R,
       ‖Nfun u - Nfun u'‖ ≤
         (A : ℝ) * R *
-            ‖(u : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) -
+            ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) -
               (u' : _)‖ +
           (B : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
               ((u : _) - (u' : _))‖ +
           (C : ℝ) *
-              (‖(u : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))‖ +
-                ‖(u' : TensorHs (I := I) (M := M) g₀ 0 2
+              (‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))‖ +
+                ‖(u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
               ((u : _) - (u' : _))‖ := by
     intro u u'
@@ -123,28 +116,28 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
     rw [hBcoe]
     exact le_trans hlo.time_le_horizon (le_trans (min_le_right _ _) (min_le_left _ _))
   have hex : ∀ N : ℕ,
-      ∃ gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T,
+      ∃ gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T,
         timeL2EigenProj (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N gforce =
             gforce ∧
           (∀ᵐ t ∂(timeMeasure T),
             maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               gforce t ∈ lowerState (I := I) (M := M) g₀ 1 R) ∧
           gforce =ᵐ[timeMeasure T]
             (fun t => projNfun (I := I) (M := M) g₀ 1 N Nfun
               (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1 hRpos.le)
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
                   gforce) t)) ∧
           timeH1.trace0 _ T (maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ)
-              hT (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              hT (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               gforce) = 0 ∧
           timeH1.timeDeriv _ T (maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ)
-              hT (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              hT (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               gforce) =
             timeScaleLaplacian (I := I) (M := M) ((1 : ℕ) : ℝ)
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
                   gforce) + gforce ∧
           ‖gforce‖ ≤ R / 4 := by
     intro N
@@ -162,15 +155,15 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
     · exact projForce_fixed (I := I) (M := M) g₀ 1 N gforce
         (fun t => aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1 hRpos.le)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce) t)
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce) t)
         hgE
   choose fseq hpack using hex
-  let field : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) T :=
+  let field : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T →
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) T :=
     fun f => maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) f
-  let F : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T :=
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) f
+  let F : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T →
+      timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T :=
     fun f => if hf : ∀ᵐ t ∂(timeMeasure T),
         field f t ∈ lowerState (I := I) (M := M) g₀ 1 R
       then nemytskiiTame (I := I) (M := M) g₀ 1 hRpos.le
@@ -278,7 +271,7 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
       _ ≤ (1 / 2 : ℝ) * ‖fseq N - fLo‖ :=
           mul_le_mul_of_nonneg_right hΛhalf (norm_nonneg _)
   have hconv : Tendsto fseq atTop (𝓝 fLo) := by
-    refine tendsto_of_projected_fixed_points
+    refine Analysis.FunctionalAnalysis.FixedPoint.tendsto_of_projected_fixed_points
       (P := fun N => timeL2EigenProj (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N)
       (F := F) (u := fLo) (uN := fseq)
       (fun x => timeL2EigenProj_tendsto (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T x)
@@ -287,12 +280,12 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
   exact ⟨fseq, hconv, hpack⟩
 
 theorem exists_galerkin_projected_forcing_sequence_with_mode_convergence_background (g₀ g_bg : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters) {Rcap T : ℝ}
+    (K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters) {Rcap T : ℝ}
     (hT : 0 < T) (hT1 : T ≤ 1)
     (solution : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
-    (fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
-    (hlo : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT solution fLo Rcap) :
-    ∃ (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
+    (fLo : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (hlo : Background.Solution.IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT solution fLo Rcap) :
+    ∃ (fseq : ℕ → timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
       Tendsto fseq atTop (𝓝 fLo) ∧
       (∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,
         Tendsto (fun N => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
@@ -304,30 +297,30 @@ theorem exists_galerkin_projected_forcing_sequence_with_mode_convergence_backgro
             fseq N ∧
           (∀ᵐ t ∂(timeMeasure T),
             maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               (fseq N) t ∈
-              lowerState (I := I) (M := M) g₀ 1 (lowRegularityStateRadius K.top K.slope K.outer K.realize)) ∧
+              lowerState (I := I) (M := M) g₀ 1 (LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize)) ∧
           fseq N =ᵐ[timeMeasure T]
             (fun t => projNfun (I := I) (M := M) g₀ 1 N
-              (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+              (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
                 K.threshold_lt K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos hlo.metric_realization)
               (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
-                  (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
+                  (LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
                     K.outer_pos K.realize_pos).le)
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
                   (fseq N)) t)) ∧
           timeH1.trace0 _ T (maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ)
-              hT (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              hT (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               (fseq N)) = 0 ∧
           timeH1.timeDeriv _ T (maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ)
-              hT (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+              hT (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
               (fseq N)) =
             timeScaleLaplacian (I := I) (M := M) ((1 : ℕ) : ℝ)
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
                   (fseq N)) + fseq N ∧
-          ‖fseq N‖ ≤ lowRegularityStateRadius K.top K.slope K.outer K.realize / 4 := by
+          ‖fseq N‖ ≤ LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize / 4 := by
   obtain ⟨fseq, hconv, hpack⟩ :=
     exists_galerkin_projected_forcing_sequence_background (I := I) (M := M) g₀ g_bg K hT hT1 solution fLo hlo
   refine ⟨fseq, hconv, fun i t ht => ?_, hpack⟩
@@ -340,6 +333,6 @@ theorem exists_galerkin_projected_forcing_sequence_with_mode_convergence_backgro
     (TensorEigenIdx.lambda (I := I) (M := M) i)
     (tensor_lambda_nonneg (I := I) (M := M) i) hmode ht
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Forcing
 
 end

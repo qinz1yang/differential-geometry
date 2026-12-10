@@ -14,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Filter MeasureTheory Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -25,12 +24,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_cont
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (alpha : Real → M)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
@@ -55,7 +54,7 @@ theorem lScalar_cont
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_int
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (alpha : Real → M)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
@@ -68,7 +67,7 @@ theorem lScalar_int
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_lower_compact
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
@@ -101,7 +100,7 @@ theorem lScalar_lower_compact
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_tendsto_compact
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier)
@@ -180,7 +179,7 @@ theorem lScalar_tendsto_compact
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 theorem lScalar_tendsto
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier)

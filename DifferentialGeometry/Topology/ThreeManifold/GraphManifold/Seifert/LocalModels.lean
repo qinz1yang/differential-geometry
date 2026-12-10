@@ -127,12 +127,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -163,15 +162,15 @@ end LocalCutSystem
 
 end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.LocalCutSystem
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation.LocalCutSystem
 
-namespace DifferentialGeometry.Topology.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace LocalCutSystem
 
-variable {W : CompactCarrier.{u}} {T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W}
+
+variable {W : CompactCarrier.{u}} {T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W}
   {k : CarrierModel}
 
 theorem exists_piecewise_presentation {R : ∀ i, TorusPresentation (T.Component i)}
@@ -211,9 +210,9 @@ theorem exists_piecewise_presentation {R : ∀ i, TorusPresentation (T.Component
     rw [Equiv.apply_symm_apply] at h3
     exact h1.trans h3
 
-end LocalCutSystem
 
-end DifferentialGeometry.Topology.TorusPresentation
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 end
 
@@ -228,11 +227,11 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm)
 
 universe uN
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {E H : Type} {N : Type uN} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N]
@@ -350,7 +349,7 @@ theorem exists_strip_of_radius (hdim : Module.finrank ℝ E = 2) {f : N → ℝ}
     (hck : c.k = 1) (hcO : c.χ '' Metric.ball 0 c.R' ⊆ f ⁻¹' Ioo a b) {r : ℝ} (hr : 0 < r)
     (hrR : 16 * r < c.R) (hra : a < f p - 2 * r ^ 2) (hrb : f p + 2 * r ^ 2 < b) :
     ∃ D : GradientLikeStrip (modelJ I hdim) f a b {p}, (ch D).k = 1 ∧ (ch D).r₀ = r ∧
-      8 * (ch D).r₀ ≤ rmD D ∧ a < f p - 2 * eps D ∧ f p + 2 * eps D < b := by
+      8 * (ch D).r₀ ≤ rmD D ∧ a < f p - 2 * SaddleSlabProof.eps D ∧ f p + 2 * SaddleSlabProof.eps D < b := by
   have hS := morseStrip_of_data hdim hf hab hreg hnd huniq hcpt
   set c' := chartWithRadius c hr (by linarith) with hc'
   have hcrit : ∀ x, x ∈ ({p} : Finset N) ↔
@@ -386,11 +385,11 @@ theorem exists_strip_of_radius (hdim : Module.finrank ℝ E = 2) {f : N → ℝ}
     hDc p (Finset.mem_singleton_self p)
   have hrm : rmD D = c.R / 2 := hDrm p (Finset.mem_singleton_self p)
   have hr₀D : (ch D).r₀ = r := by rw [hch]; rfl
-  have heps : eps D = r ^ 2 := by unfold eps; rw [hr₀D]
+  have heps : SaddleSlabProof.eps D = r ^ 2 := by unfold SaddleSlabProof.eps; rw [hr₀D]
   refine ⟨D, by rw [hch]; exact hck, hr₀D, by rw [hr₀D, hrm]; linarith, by rw [heps]; exact hra,
     by rw [heps]; exact hrb⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 end
 

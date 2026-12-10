@@ -25,7 +25,7 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Manifold
+namespace DifferentialGeometry.Topology.Manifold.Orientation
 
 universe u
 
@@ -43,7 +43,7 @@ structure OrientedBallChart (n : ℕ) (M : Topology.ClosedOrientedManifold.{u} n
       (standardOrientation x) =
       M.orientation.orientation (chart x)
 
-namespace BallChart
+section
 
 variable {n : ℕ}
 
@@ -98,7 +98,7 @@ def tangentEquiv {M : Type*} [TopologicalSpace M]
   IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv
     (PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 n) (𝓡 n) ∞ c.chart hx) (by simp)
 
-end BallChart
+end
 
 namespace OrientedBallChart
 
@@ -118,7 +118,7 @@ theorem orientation_eq_map_tangentEquiv (c : OrientedBallChart n M)
 
 end OrientedBallChart
 
-namespace OrientationMap
+section
 
 variable {n : ℕ}
 
@@ -129,7 +129,7 @@ theorem orientation_map_map_trans {A F G : Type*} [AddCommGroup A] [Module ℝ A
       Orientation.map (Fin n) f (Orientation.map (Fin n) e o) := by
   induction o using Module.Ray.ind with | h v hv => rfl
 
-end OrientationMap
+end
 
 namespace OrientedBallChart
 
@@ -138,9 +138,9 @@ variable {n : ℕ} {M M' : Topology.ClosedOrientedManifold.{u} n}
 theorem tangentEquiv_pullback (c' : OrientedBallChart n M')
     (Φ : Diffeomorph (𝓡 n) (𝓡 n) M.Carrier M'.Carrier ∞)
     {x : EuclideanSpace ℝ (Fin n)}
-    (hx : x ∈ (BallChart.pullback c'.toBallChart Φ).chart.source)
+    (hx : x ∈ (DifferentialGeometry.Topology.Manifold.Orientation.pullback c'.toBallChart Φ).chart.source)
     (hx' : x ∈ c'.chart.source) :
-    (BallChart.tangentEquiv (BallChart.pullback c'.toBallChart Φ) hx).toLinearEquiv =
+    (DifferentialGeometry.Topology.Manifold.Orientation.tangentEquiv (DifferentialGeometry.Topology.Manifold.Orientation.pullback c'.toBallChart Φ) hx).toLinearEquiv =
       (tangentEquiv c' hx').toLinearEquiv.trans
         (((Φ.symm).mfderivToContinuousLinearEquiv (by simp)
           (c'.chart x)).toLinearEquiv) := by
@@ -161,17 +161,17 @@ theorem tangentEquiv_pullback (c' : OrientedBallChart n M')
 theorem pullback_preserves_orientation (c' : OrientedBallChart n M')
     (Φ : Diffeomorph (𝓡 n) (𝓡 n) M.Carrier M'.Carrier ∞)
     (hΦ : Φ.preservesOrientation M.orientation M'.orientation) :
-    ∀ x, ∀ hx : x ∈ (BallChart.pullback c'.toBallChart Φ).chart.source,
+    ∀ x, ∀ hx : x ∈ (DifferentialGeometry.Topology.Manifold.Orientation.pullback c'.toBallChart Φ).chart.source,
       Orientation.map (Fin n)
-        (BallChart.tangentEquiv (BallChart.pullback c'.toBallChart Φ) hx).toLinearEquiv
+        (DifferentialGeometry.Topology.Manifold.Orientation.tangentEquiv (DifferentialGeometry.Topology.Manifold.Orientation.pullback c'.toBallChart Φ) hx).toLinearEquiv
         (standardOrientation x) =
-      M.orientation.orientation ((BallChart.pullback c'.toBallChart Φ).chart x) := by
+      M.orientation.orientation ((DifferentialGeometry.Topology.Manifold.Orientation.pullback c'.toBallChart Φ).chart x) := by
   intro x hx
-  have hx' := BallChart.mem_source_pullback c'.toBallChart Φ hx
+  have hx' := DifferentialGeometry.Topology.Manifold.Orientation.mem_source_pullback c'.toBallChart Φ hx
   have hchain := tangentEquiv_pullback c' Φ hx hx'
   have hsymm := Diffeomorph.preservesOrientation_symm hΦ
-  rw [BallChart.pullback_apply]
-  rw [hchain, OrientationMap.orientation_map_map_trans]
+  rw [DifferentialGeometry.Topology.Manifold.Orientation.pullback_apply]
+  rw [hchain, DifferentialGeometry.Topology.Manifold.Orientation.orientation_map_map_trans]
   rw [← orientation_eq_map_tangentEquiv c' hx']
   exact hsymm (c'.chart x)
 
@@ -186,8 +186,8 @@ theorem exists_orientedBallChart_pullback_of_preservesOrientation
     ∃ c : OrientedBallChart n M,
       ∀ x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 2,
         Φ (c.chart x) = c'.chart x :=
-  ⟨{ toBallChart := BallChart.pullback c'.toBallChart Φ
+  ⟨{ toBallChart := DifferentialGeometry.Topology.Manifold.Orientation.pullback c'.toBallChart Φ
      preserves_orientation := OrientedBallChart.pullback_preserves_orientation c' Φ hΦ },
-    fun x _ => BallChart.map_pullback c'.toBallChart Φ x⟩
+    fun x _ => DifferentialGeometry.Topology.Manifold.Orientation.map_pullback c'.toBallChart Φ x⟩
 
-end DifferentialGeometry.Geometry.Manifold
+end DifferentialGeometry.Topology.Manifold.Orientation

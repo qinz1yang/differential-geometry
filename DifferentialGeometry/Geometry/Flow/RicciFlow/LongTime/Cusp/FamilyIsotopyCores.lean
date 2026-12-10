@@ -16,7 +16,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem image_region_eq_of_ambient {L : LateCutFamily F K slices}
@@ -100,7 +100,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P₀ : OrientedThreeStage.{u}} {g : P₀.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P₀ g}
+variable {P₀ : EventData.OrientedThreeStage.{u}} {g : P₀.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P₀ g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem exists_ambient_of_smooth_cores {L : LateCutFamily F K slices}

@@ -24,21 +24,17 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartH2NonSmooth
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Elliptic
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -49,8 +45,8 @@ omit [CompleteSpace E] in
 theorem eigenvector_chartComponent_h2_quantitative
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (ι : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (ι : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
     (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
     {N : ℝ} (hN : 0 ≤ N) (h_fderiv_eta : ∀ x : EuclN, ‖fderiv ℝ η x‖ ≤ N)
@@ -71,18 +67,18 @@ theorem eigenvector_chartComponent_h2_quantitative
         ∃ g_ik : EuclN → ℝ,
           MemLp g_ik 2 ((volume : Measure EuclN).restrict Ω'') ∧
           DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k g_ik
-            ((eigenvectorTensorChartBilinearData (I := I) (M := M)
+            ((VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
               g r s ι α P₀).weakPartial i) Ω'' ∧
           eLpNorm g_ik 2 ((volume : Measure EuclN).restrict Ω'') ≤
             ENNReal.ofReal (C_geom i k * Real.sqrt (
               (∑ l : Fin (Module.finrank ℝ E),
-                (eLpNorm ((eigenvectorTensorChartBilinearData (I := I) (M := M)
+                (eLpNorm ((VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
                     g r s ι α P₀).weakPartial l) 2
                   ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2)
-              + (eLpNorm (eigenvectorTensorChartBilinearData (I := I) (M := M)
+              + (eLpNorm (VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
                     g r s ι α P₀).uChart 2
                   ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2
-              + (eLpNorm (eigenvectorTensorChartBilinearData (I := I) (M := M)
+              + (eLpNorm (VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
                     g r s ι α P₀).fChart 2
                   ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2)) := by
   classical
@@ -94,12 +90,12 @@ theorem eigenvector_chartComponent_h2_quantitative
       hΩ''_compact_closure h_room
   exact ⟨C_geom, hC_geom_nn,
     fun i k => hC_geom
-      (eigenvectorTensorChartBilinearData (I := I) (M := M)
+      (VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
         g r s ι α P₀) i k⟩
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component
 
 end

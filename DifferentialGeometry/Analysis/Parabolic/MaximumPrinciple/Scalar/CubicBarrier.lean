@@ -9,8 +9,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -219,11 +217,11 @@ theorem cubicBarrier_le_four_mul_sq
 theorem heat_subsolution_le_of_cubic_reaction
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {c0 Q0 T : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
     (hT0 : 0 ≤ T) (hTspan : T ≤ cubicDoublingTime c0 Q0)
     (u : Real -> M -> Real)
-    (hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed 0 T hT0) G
+    (hsub : IsHeatPotSubsolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT0) G
       (fun t x => c0 * Real.sqrt (u t x)) u)
     (hinit : ∀ x : M, u 0 x ≤ Q0 ^ 2) :
     ∀ t : Real, t ∈ Set.Icc 0 T -> ∀ x : M,

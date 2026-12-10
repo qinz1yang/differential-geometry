@@ -12,11 +12,11 @@ public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 noncomputable section
 
-open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Bundle DifferentialGeometry
 open Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -37,10 +37,10 @@ theorem metricRm04StdAt_of_pullback_on_opens
       metricRm04StandardAt h (Φ x : N)
         (mfderiv I I (Φ : U → V) x v) (mfderiv I I (Φ : U → V) x w)
         (mfderiv I I (Φ : U → V) x z) (mfderiv I I (Φ : U → V) x u) := by
-  have hm : g.restrictOpen U = Diffeomorph.pullbackMetric (h.restrictOpen V) Φ := by
+  have hm : g.restrictOpen U = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (h.restrictOpen V) Φ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [SmoothRiemannianMetric.restrictOpen_inner, Diffeomorph.pullbackMetric_inner,
+    rw [SmoothRiemannianMetric.restrictOpen_inner, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
     exact heq y v w
   have hr := metricRm04StandardAt_restrictOpen g U x v w z u
@@ -49,18 +49,18 @@ theorem metricRm04StdAt_of_pullback_on_opens
   simpa only [mfderiv_subtype_val_apply] using hr.symm.trans hp
 
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
-open _root_.DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+variable {N M : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric ThreeModel M} {h : SmoothRiemannianMetric ThreeModel N}
 
@@ -111,19 +111,18 @@ theorem metricScalarAt_eq_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel 
   rw [localPull_isoSource_eq e hiso] at h1
   exact h2.symm.trans h1
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature.LocalIsometry
 
 open _root_.Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
-open _root_.DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+variable {N M : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric ThreeModel M} {h : SmoothRiemannianMetric ThreeModel N}
 
@@ -146,9 +145,9 @@ theorem metricRm04At_eq_of_isometryOn (e : PartialDiffeomorph ThreeModel ThreeMo
       g.inner (e z) (mfderiv ThreeModel ThreeModel e z v) (mfderiv ThreeModel ThreeModel e z w) = h.inner z v w)
     {z : N} (hz : z ∈ e.source) (u : Fin 4 → TangentSpace ThreeModel z) :
     metricRm04At g (e z) (fun i => mfderiv ThreeModel ThreeModel e z (u i)) = metricRm04At h z u := by
-  have h1 := DifferentialGeometry.Geometry.Tensor.metricRm04At_localPullMetric h
+  have h1 := DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.metricRm04At_localPullMetric h
     (Subtype.val : isoSource e → N) (isLocalDiffeomorph_subtype_val _) ⟨z, hz⟩ u
-  have h2 := DifferentialGeometry.Geometry.Tensor.metricRm04At_localPullMetric g
+  have h2 := DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.metricRm04At_localPullMetric g
     (fun q : isoSource e => e q) (isLocalDiffeomorph_isoSource e) ⟨z, hz⟩ u
   rw [localPull_isoSource_eq e hiso] at h1
   calc metricRm04At g (e z) (fun i => mfderiv ThreeModel ThreeModel e z (u i))

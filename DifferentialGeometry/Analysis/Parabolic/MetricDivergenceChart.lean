@@ -39,7 +39,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Analysis.Parabolic
-open Tensor.Coordinates Integral.Measure Geometry.Operator
+open DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Analysis.Integration.Measure.Chart Geometry.Operator
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -106,7 +106,7 @@ variable {n : ℕ} [NeZero n]
   {H M : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-open Geometry.Curvature Laplacian.MetricExtension
+open Geometry.Curvature DifferentialGeometry.Analysis.Elliptic
 open scoped _root_.Matrix
 local instance instMeasurableSpaceMetricDivergenceChart : MeasurableSpace (EuclideanSpace ℝ (Fin n)) := borel (EuclideanSpace ℝ (Fin n))
 private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
@@ -114,8 +114,8 @@ private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin (Module.finran
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) → ℝ)
 
 theorem contDiffOn_of_chart_weak_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g) {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω₀ : Set (EuclideanSpace ℝ (Fin n))} (hΩ₀ : IsOpen Ω₀)
     (hΩ₀s : Ω₀ ⊆ interior (extChartAt I α).target) {U : ℝ × (EuclideanSpace ℝ (Fin n)) → ℝ}
     (hU : LocallyLipschitzOn (Ioo a b ×ˢ Ω₀) U)
@@ -161,10 +161,10 @@ theorem contDiffOn_of_chart_weak_equation
         (fun h => hz (hφs (tsupport_fderiv_apply_subset ℝ v h))), mul_zero]
     have h := hw φ hφ hφc hφs
     have hAc (i j) : ContinuousOn (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
-      ((weightedInvGramOnEuclid_family_contDiffOn (G :=
+      ((Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G :=
         { metric := g, connection := fun t => Geometry.Connection.leviCivitaConnection (g t),
           metricCompatible := fun t => Geometry.Connection.leviCivitaConnection_isMetricCompatible (g t) })
-        hG Subset.rfl α Subset.rfl i j).mono (prod_mono hreg hΩs)).continuousOn
+        hG Subset.rfl α Subset.rfl i j).mono (_root_.Set.prod_mono hreg hΩs)).continuousOn
     have hdl (i) : LocallyIntegrableOn (fun z => lineDeriv ℝ V z (0, EuclideanSpace.single i 1))
         (Ioo a b ×ˢ Ω) (volume.prod volume) := by
       apply (locallyIntegrableOn_iff (isOpen_Ioo.prod hΩ).isLocallyClosed).mpr

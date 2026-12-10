@@ -31,19 +31,16 @@ public import Mathlib.RingTheory.Derivation.Lie
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.RSTensor
+open Set Bundle Manifold DifferentialGeometry
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Neck.CurvatureExpression
 
-def CurvatureExpression.sumFin {s : ℕ} : (n : ℕ) →
+def sumFin {s : ℕ} : (n : ℕ) →
     (Fin n → CurvatureExpression s) → CurvatureExpression s
   | 0, _ => .zero s
   | n + 1, A => .add (A 0) (CurvatureExpression.sumFin n (fun q => A q.succ))
 
-def CurvatureExpression.binaryContraction (k a b : ℕ)
+def binaryContraction (k a b : ℕ)
     (e : Fin ((4 + a) + (4 + b)) ≃ Fin ((4 + k) + 4)) : CurvatureExpression (4 + k) :=
   .trace (.trace (.perm e (.product (.curvature a) (.curvature b))))
 
@@ -55,4 +52,4 @@ variable [CompleteSpace E]
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Neck.CurvatureExpression

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
 public section
 
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 set_option autoImplicit false
 
@@ -13,13 +13,13 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Hyperbolic
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Generic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -59,7 +59,7 @@ theorem exists_CkSmall_transfer_field_with_isotopy [ConnectedSpace M] (A : CkAtl
             (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : M,
               riemannianEDistOf g p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) := by
   obtain ⟨O, hO, hD2O, hOV, ρ, hρ, hmain⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
+    DifferentialGeometry.Geometry.Metric.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
       g hEnorm A hD1 hD2 hDD1 hD12 hD2A _hV hD2V k hk
   exact ⟨O, hO, hD2O, ρ, hρ, hmain⟩
 
@@ -101,4 +101,4 @@ theorem exists_CkSmall_transfer_field_with_isotopy_finiteVolumeHyperbolic (Hm : 
   withHyperbolicModelInstances% Hm as hE,
     exists_CkSmall_transfer_field_with_isotopy Hm.metric hE A hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

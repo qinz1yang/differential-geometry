@@ -5,13 +5,13 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.Hyperplane
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar.EdgeSubdivisionPoint
 
 open Set _root_.Geometry
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-namespace EdgeSubdivisionPoint
+
 
 variable {K : SimplicialComplex ℝ E} (d : EdgeSubdivisionPoint K)
 
@@ -32,7 +32,7 @@ theorem firstSimplex_inter_facet {V : Finset E} (hV : V ∈ K.faces)
     convexHull ℝ (d.firstSimplex V : Set E) ∩ convexHull ℝ ((V.erase i : Finset E) : Set E) =
       convexHull ℝ ((if i = d.a ∨ i = d.b then (V.erase d.a).erase i
         else insert d.p ((V.erase d.a).erase i) : Finset E) : Set E) := by
-  obtain ⟨f, hf⟩ := exists_affineMap_of_affineIndependent (K.indep hV)
+  obtain ⟨f, hf⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent (K.indep hV)
     (fun x : E => if x = i then (1 : ℝ) else 0)
   have hfp : f d.p = d.alpha * (if d.a = i then 1 else 0) +
       d.beta * (if d.b = i then 1 else 0) := by
@@ -129,8 +129,8 @@ theorem firstSimplex_inter_facet_other {V : Finset E} (hV : V ∈ K.faces)
 
 theorem firstSimplex_inter_roof {V B : Finset E} (hV : V ∈ K.faces)
     (ha : d.a ∈ V) (hb : d.b ∈ V) (hBV : B ⊆ V) (horder : d.b ∈ B → d.a ∈ B) :
-    simplexRoof V B ∩ convexHull ℝ (d.firstSimplex V : Set E) =
-      simplexRoof (d.firstSimplex V) (d.firstRoof B) := by
+    Expansion.simplexRoof V B ∩ convexHull ℝ (d.firstSimplex V : Set E) =
+      Expansion.simplexRoof (d.firstSimplex V) (d.firstRoof B) := by
   ext x
   constructor
   · rintro ⟨hx, hxfirst⟩
@@ -176,9 +176,9 @@ theorem secondSimplex_inter_firstSimplex {V : Finset E} (hV : V ∈ K.faces)
 
 theorem firstSimplex_inter_roof_union_second {V B : Finset E} (hV : V ∈ K.faces)
     (ha : d.a ∈ V) (hb : d.b ∈ V) (hBV : B ⊆ V) :
-    (simplexRoof V B ∪ convexHull ℝ (d.secondSimplex V : Set E)) ∩
+    (Expansion.simplexRoof V B ∪ convexHull ℝ (d.secondSimplex V : Set E)) ∩
         convexHull ℝ (d.firstSimplex V : Set E) =
-      simplexRoof (d.firstSimplex V) (insert d.b (d.firstRoof B)) := by
+      Expansion.simplexRoof (d.firstSimplex V) (insert d.b (d.firstRoof B)) := by
   ext x
   constructor
   · rintro ⟨hx, hxfirst⟩
@@ -222,15 +222,15 @@ def secondRoof (B : Finset E) : Finset E := insert d.a (d.reverse.firstRoof B)
 
 theorem secondSimplex_inter_roof_union_first {V B : Finset E} (hV : V ∈ K.faces)
     (ha : d.a ∈ V) (hb : d.b ∈ V) (hBV : B ⊆ V) :
-    (simplexRoof V B ∪ convexHull ℝ (d.firstSimplex V : Set E)) ∩
+    (Expansion.simplexRoof V B ∪ convexHull ℝ (d.firstSimplex V : Set E)) ∩
         convexHull ℝ (d.secondSimplex V : Set E) =
-      simplexRoof (d.secondSimplex V) (d.secondRoof B) :=
+      Expansion.simplexRoof (d.secondSimplex V) (d.secondRoof B) :=
   d.reverse.firstSimplex_inter_roof_union_second hV hb ha hBV
 
 theorem proper_firstRoof {V B : Finset E}
-    (hb : d.b ∈ V) (hB : ProperSimplexRoof V B)
+    (hb : d.b ∈ V) (hB : Expansion.ProperSimplexRoof V B)
     (horder : d.b ∈ B → d.a ∈ B) :
-    ProperSimplexRoof (d.firstSimplex V) (d.firstRoof B) := by
+    Expansion.ProperSimplexRoof (d.firstSimplex V) (d.firstRoof B) := by
   refine ⟨?_, ?_, ?_⟩
   · intro i hi
     rcases (d.mem_firstRoof B i).mp hi with ⟨hiB, hia, _⟩ | ⟨rfl, _⟩
@@ -248,9 +248,9 @@ theorem proper_firstRoof {V B : Finset E}
       simp [d.point_ne_right.symm]
 
 theorem proper_secondRoof {V B : Finset E} (hV : V ∈ K.faces)
-    (ha : d.a ∈ V) (hB : ProperSimplexRoof V B)
+    (ha : d.a ∈ V) (hB : Expansion.ProperSimplexRoof V B)
     (horder : d.b ∈ B → d.a ∈ B) :
-    ProperSimplexRoof (d.secondSimplex V) (d.secondRoof B) := by
+    Expansion.ProperSimplexRoof (d.secondSimplex V) (d.secondRoof B) := by
   refine ⟨?_, Finset.insert_nonempty _ _, ?_⟩
   · intro i hi
     rcases Finset.mem_insert.mp hi with rfl | hi
@@ -276,10 +276,10 @@ theorem proper_secondRoof {V B : Finset E} (hV : V ∈ K.faces)
       simp [d.point_ne_left, hpB, hbB]
 
 theorem stellar_attachments_ordered {A : Set E} {V B : Finset E} (hV : V ∈ K.faces)
-    (ha : d.a ∈ V) (hb : d.b ∈ V) (hattach : SimplexAttachment A V B)
+    (ha : d.a ∈ V) (hb : d.b ∈ V) (hattach : Expansion.SimplexAttachment A V B)
     (horder : d.b ∈ B → d.a ∈ B) :
-    SimplexAttachment A (d.firstSimplex V) (d.firstRoof B) ∧
-      SimplexAttachment (A ∪ convexHull ℝ (d.firstSimplex V : Set E))
+    Expansion.SimplexAttachment A (d.firstSimplex V) (d.firstRoof B) ∧
+      Expansion.SimplexAttachment (A ∪ convexHull ℝ (d.firstSimplex V : Set E))
         (d.secondSimplex V) (d.secondRoof B) ∧
       (A ∪ convexHull ℝ (d.firstSimplex V : Set E)) ∪
         convexHull ℝ (d.secondSimplex V : Set E) = A ∪ convexHull ℝ (V : Set E) := by
@@ -296,7 +296,7 @@ theorem stellar_attachments_ordered {A : Set E} {V B : Finset E} (hV : V ∈ K.f
   · have h := d.firstSimplex_inter_roof hV ha hb hattach.properRoof.subset horder
     rwa [← hattach.intersection, inter_assoc, inter_eq_right.mpr hsub₁] at h
   · have hi : A ∩ convexHull ℝ (d.secondSimplex V : Set E) =
-        simplexRoof V B ∩ convexHull ℝ (d.secondSimplex V : Set E) := by
+        Expansion.simplexRoof V B ∩ convexHull ℝ (d.secondSimplex V : Set E) := by
       rw [← hattach.intersection, inter_assoc, inter_eq_right.mpr hsub₂]
     rw [union_inter_distrib_right, hi, ← union_inter_distrib_right]
     exact d.secondSimplex_inter_roof_union_first hV ha hb hattach.properRoof.subset
@@ -306,11 +306,11 @@ theorem stellar_attachments_ordered {A : Set E} {V B : Finset E} (hV : V ∈ K.f
       (openSegment_subset_segment _ _ _ d.point_mem_openSegment)).symm
 
 theorem exists_stellar_shelling {A : Set E} {V B : Finset E} (hV : V ∈ K.faces)
-    (ha : d.a ∈ V) (hb : d.b ∈ V) (hattach : SimplexAttachment A V B) :
+    (ha : d.a ∈ V) (hb : d.b ∈ V) (hattach : Expansion.SimplexAttachment A V B) :
     ∃ V₁ B₁ V₂ B₂ : Finset E,
       V₁ ∈ d.subdivision.faces ∧ V₂ ∈ d.subdivision.faces ∧
-      SimplexAttachment A V₁ B₁ ∧
-      SimplexAttachment (A ∪ convexHull ℝ (V₁ : Set E)) V₂ B₂ ∧
+      Expansion.SimplexAttachment A V₁ B₁ ∧
+      Expansion.SimplexAttachment (A ∪ convexHull ℝ (V₁ : Set E)) V₂ B₂ ∧
       (A ∪ convexHull ℝ (V₁ : Set E)) ∪ convexHull ℝ (V₂ : Set E) =
         A ∪ convexHull ℝ (V : Set E) := by
   by_cases horder : d.b ∈ B → d.a ∈ B
@@ -323,8 +323,8 @@ theorem exists_stellar_shelling {A : Set E} {V B : Finset E} (hV : V ∈ K.faces
     exact ⟨_, _, _, _, d.right_piece_isFace hV ha hb, d.left_piece_isFace hV ha hb,
       hfirst, hsecond, hcover⟩
 
-theorem preserves_finite_expansion {A C : Set E} (h : FiniteSimplexExpansionIn K A C) :
-    FiniteSimplexExpansionIn d.subdivision A C := by
+theorem preserves_finite_expansion {A C : Set E} (h : Expansion.FiniteSimplexExpansionIn K A C) :
+    Expansion.FiniteSimplexExpansionIn d.subdivision A C := by
   induction h with
   | refl => exact .refl _
   | @snoc C V B h hV hattach ih =>
@@ -338,10 +338,10 @@ theorem preserves_finite_expansion {A C : Set E} (h : FiniteSimplexExpansionIn K
       · exact ih.snoc (d.old_face_isFace hV (Or.inl ha)) hattach
 
 theorem simplex_expansion_from_roof {V B : Finset E} (hV : V ∈ K.faces)
-    (hB : ProperSimplexRoof V B) :
-    FiniteSimplexExpansionIn d.subdivision (simplexRoof V B) (convexHull ℝ (V : Set E)) :=
-  d.preserves_finite_expansion (FiniteSimplexExpansionIn.simplex_of_properRoof hV hB)
+    (hB : Expansion.ProperSimplexRoof V B) :
+    Expansion.FiniteSimplexExpansionIn d.subdivision (Expansion.simplexRoof V B) (convexHull ℝ (V : Set E)) :=
+  d.preserves_finite_expansion (Expansion.FiniteSimplexExpansionIn.simplex_of_properRoof hV hB)
 
-end EdgeSubdivisionPoint
 
-end DifferentialGeometry.Topology.Engulfing
+
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar.EdgeSubdivisionPoint

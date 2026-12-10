@@ -16,8 +16,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Morse
 
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
-open DifferentialGeometry.Topology.IndexOnePartner (isEmbeddedOn isEmbeddedSlice)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
+open DifferentialGeometry.Topology.Morse.Handle.Partners (isEmbeddedOn isEmbeddedSlice)
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]

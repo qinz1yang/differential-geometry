@@ -19,20 +19,19 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
+   DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem hbirth
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -47,17 +46,17 @@ theorem hbirth
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     :
     ∀ {ε₀' c₀ : ℝ}, 0 < ε₀' → 0 < c₀ →
-      (∀ {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
+      (∀ {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
       pp.modelAccuracy ≤ ε₀' → 4 ≤ pp.modelOrder → ∀ (R : GeometricCutoffRecord H i pp)
-      (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < pp.modelRadius → c₀ * (R.static b).neck.scale ≤
         metricScalarAt (H.event i).outputMetric ((R.static b).window x)) →
       ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (Cb bH TH θH εH : ℝ), 0 < Cb ∧ 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -76,7 +75,7 @@ theorem hbirth
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -85,7 +84,7 @@ theorem hbirth
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -108,7 +107,7 @@ theorem hbirth
                 (metricRm04At
                   ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / (θ' * ρ) ^ 2)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ)) →
@@ -120,7 +119,7 @@ theorem hbirth
 
 theorem hshift
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -135,17 +134,17 @@ theorem hshift
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     :
     ∀ {ε₀' c₀ : ℝ}, 0 < ε₀' → 0 < c₀ →
-      (∀ {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
+      (∀ {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
       pp.modelAccuracy ≤ ε₀' → 4 ≤ pp.modelOrder → ∀ (R : GeometricCutoffRecord H i pp)
-      (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < pp.modelRadius → c₀ * (R.static b).neck.scale ≤
         metricScalarAt (H.event i).outputMetric ((R.static b).window x)) →
       ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -164,7 +163,7 @@ theorem hshift
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -173,7 +172,7 @@ theorem hshift
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -196,7 +195,7 @@ theorem hshift
                 (metricRm04At
                   ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / (θ' * ρ) ^ 2)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ)) →
@@ -208,7 +207,7 @@ theorem hshift
 
 theorem cap_scale_shift_forty_of_survival
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -223,17 +222,17 @@ theorem cap_scale_shift_forty_of_survival
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     :
     ∀ {ε₀' c₀ : ℝ}, 0 < ε₀' → 0 < c₀ →
-      (∀ {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
+      (∀ {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
       pp.modelAccuracy ≤ ε₀' → 4 ≤ pp.modelOrder → ∀ (R : GeometricCutoffRecord H i pp)
-      (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < pp.modelRadius → c₀ * (R.static b).neck.scale ≤
         metricScalarAt (H.event i).outputMetric ((R.static b).window x)) →
       ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -252,7 +251,7 @@ theorem cap_scale_shift_forty_of_survival
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -261,7 +260,7 @@ theorem cap_scale_shift_forty_of_survival
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -284,7 +283,7 @@ theorem cap_scale_shift_forty_of_survival
                 (metricRm04At
                   ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / (θ' * ρ / 40) ^ 2)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ / 40)) →
@@ -296,7 +295,7 @@ theorem cap_scale_shift_forty_of_survival
 
 theorem hTSwired
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -311,10 +310,10 @@ theorem hTSwired
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     :
-    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
       ∀ a₀ c₁ : ℝ, 0 < a₀ → 0 < c₁ →
       ∃ (bS TS T₀' ρ₀ K₀ θ₂ εT : ℝ), 0 < bS ∧ 0 < TS ∧ 0 < T₀' ∧ 0 < ρ₀ ∧ 0 < K₀ ∧ 0 < θ₂ ∧ 0 < εT ∧
       ∀ s : RegularSlice F.observation, TS ≤ s.time → ∀ T₀ : ℝ, TS ≤ T₀ → T₀ ≤ s.time →
@@ -334,7 +333,7 @@ theorem hTSwired
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -343,7 +342,7 @@ theorem hTSwired
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -354,7 +353,7 @@ theorem hTSwired
             ∃ yv : (s.history.stageAt v).Carrier,
               hasSmallParabolicCurvature s.history v yv (a₀ * (θ' * ρ)) ∧
               ENNReal.ofReal (c₁ * (a₀ * (θ' * ρ)) ^ 3) ≤
-                ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a₀ * (θ' * ρ)) ∧
+                DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a₀ * (θ' * ρ)) ∧
               ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
                   (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono
                     (show v ≤ sliceTop s from v.property.2)) q',
@@ -368,7 +367,7 @@ theorem hTSwired
 
 theorem traced_region_of_trace_and_ball
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -383,9 +382,9 @@ theorem traced_region_of_trace_and_ball
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
-    (hCapWin : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
+    (hCapWin : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
       ∀ s : RegularSlice F.observation, Tc ≤ s.time → ∀ T₀ : ℝ, Tc ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -399,11 +398,11 @@ theorem traced_region_of_trace_and_ball
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
-        ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
+        ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))
     :
-    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
           ∃ (bF TF K τ₁ τ₂ w₁ θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < w₁ ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
           ∀ (pp : CutoffParameters)
@@ -422,7 +421,7 @@ theorem traced_region_of_trace_and_ball
             (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
             (∀ q ∈ riemannianBallOf s.metric p ρ,
               SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-            ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+            ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
             (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
             ∀ q ∈ riemannianBallOf s.metric p ρ,
               ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -431,7 +430,7 @@ theorem traced_region_of_trace_and_ball
                 (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                   (Fin.last (sliceHistory F s).eventCount) hl q)
                 (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-                (x : standardCapWindow pp.modelRadius),
+                (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
                 B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
                   ‖x.val‖ < Dcap + 1 ∧
                   s.time - (sliceHistory F s).time j.succ ≤
@@ -448,7 +447,7 @@ theorem traced_region_of_trace_and_ball
                     (θ' * ρ / 40) (τ₂ * (θ' * ρ) ^ 2) (K * ((θ' * ρ) ^ 2)⁻¹)) ∧
                 (∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ θ' * ρ →
                   ENNReal.ofReal (w₁ * ρ' ^ 3) ≤
-                    ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ') :=
+                    DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ') :=
 by
   have hshift := @cap_scale_shift_forty_of_survival.{u} P g F δ Hp Ctime hP2 hFront
   have hball := hBall.{u} (P := P) (g := g) (F := F) (δ := δ) Hp
@@ -461,7 +460,7 @@ by
 theorem isTracedRegion_of_no_cap_window_at_high_scalar
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -476,9 +475,9 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
-    (hCapWin : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
+    (hCapWin : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
       ∀ s : RegularSlice F.observation, Tc ≤ s.time → ∀ T₀ : ℝ, Tc ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -492,11 +491,11 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
-        ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
+        ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))
     :
-    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
       ∃ (b T a τ C ε₀ : ℝ), 0 < b ∧ 0 < a ∧ 0 < τ ∧ 0 < C ∧ 0 < ε₀ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ T₀ : ℝ, T ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -515,7 +514,7 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -524,7 +523,7 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤

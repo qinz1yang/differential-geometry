@@ -8,15 +8,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Naturality
+
+
+
 
 open _root_.Bundle Filter Manifold Set
 open scoped _root_.Topology Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -37,8 +37,8 @@ private theorem geoEq_of_covVelocity_C2
       covDerivAlong (I := I) g gamma
         (fun s => (mfderiv 𝓘(ℝ, ℝ) I gamma s :
           ℝ →L[ℝ] TangentSpace I (gamma s)) (1 : ℝ)) t = 0) :
-    HasGeodesicEquationAt (I := I) g gamma t  := by
-  exact hasGeodesicEquationAt_of_covDerivAlong_velocity_eq_zero_of_contMDiffAt_two
+    Equation.HasGeodesicEquationAt (I := I) g gamma t  := by
+  exact Derivative.hasGeodesicEquationAt_of_covDerivAlong_velocity_eq_zero_of_contMDiffAt_two
     (I := I) g gamma t hgamma hzero
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)]
     [CompleteSpace E] [CompleteSpace F] in
@@ -51,9 +51,9 @@ theorem geoEq_mapCrossAt
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (t : ℝ)
     (hgamma : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ gamma t)
-    (hgeo : HasGeodesicEquationAt (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma t) :
-    HasGeodesicEquationAt (I := J) g (fun s => Phi (gamma s)) t := by
+    (hgeo : Equation.HasGeodesicEquationAt (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma t) :
+    Equation.HasGeodesicEquationAt (I := J) g (fun s => Phi (gamma s)) t := by
   let delta : ℝ → N := fun s => Phi (gamma s)
   have hdelta : ContMDiffAt 𝓘(ℝ, ℝ) J ∞ delta t :=
     Phi.contMDiff.contMDiffAt.comp t hgamma
@@ -63,17 +63,17 @@ theorem geoEq_mapCrossAt
   let W : ∀ s, TangentSpace J (delta s) :=
     fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)
   have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t := by
-    simpa [V] using differentiableAt_chartRepAt_curveVelocity (I := I) (γ := gamma) (t := t)
+    simpa [V] using Derivative.differentiableAt_chartRepAt_curveVelocity (I := I) (γ := gamma) (t := t)
       (hgamma.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))
   have hsourceZero : covDerivAlong (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       gamma V t = 0 := by
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
-      (I := I) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+    exact Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+      (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       gamma t
       (hgamma.of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))) hgeo
-  have hnat := covAlong_natCrossAt
+  have hnat := Naturality.covAlong_natCrossAt
     (I := I) (J := J) g Phi gamma V t hgamma hVdiff
   have htargetZero : covDerivAlong (I := J) g delta W t = 0 := by
     rw [← hnat, hsourceZero, map_zero]
@@ -131,10 +131,10 @@ theorem geoEq_of_mapCrossAt
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (t : ℝ)
     (hgamma : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ gamma t)
-    (hgeo : HasGeodesicEquationAt (I := J) g
+    (hgeo : Equation.HasGeodesicEquationAt (I := J) g
       (fun s => Phi (gamma s)) t) :
-    HasGeodesicEquationAt (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma t := by
+    Equation.HasGeodesicEquationAt (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma t := by
   let delta : ℝ → N := fun s => Phi (gamma s)
   have hdelta : ContMDiffAt 𝓘(ℝ, ℝ) J ∞ delta t :=
     Phi.contMDiff.contMDiffAt.comp t hgamma
@@ -144,9 +144,9 @@ theorem geoEq_of_mapCrossAt
   let W : ∀ s, TangentSpace J (delta s) :=
     fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)
   have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t := by
-    simpa [V] using differentiableAt_chartRepAt_curveVelocity (I := I) (γ := gamma) (t := t)
+    simpa [V] using Derivative.differentiableAt_chartRepAt_curveVelocity (I := I) (γ := gamma) (t := t)
       (hgamma.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))
-  have hnat := covAlong_natCrossAt
+  have hnat := Naturality.covAlong_natCrossAt
     (I := I) (J := J) g Phi gamma V t hgamma hVdiff
   have hgamma2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 gamma t :=
     hgamma.of_le
@@ -186,7 +186,7 @@ theorem geoEq_of_mapCrossAt
   have htargetVelocityZero : covDerivAlong (I := J) g delta
       (fun s => (mfderiv 𝓘(ℝ, ℝ) J delta s :
         ℝ →L[ℝ] TangentSpace J (delta s)) (1 : ℝ)) t = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+    Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := J) g delta t
       (hdelta.of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))) hgeo
@@ -196,7 +196,7 @@ theorem geoEq_of_mapCrossAt
   have hpushZero :
       mfderiv I J (Phi : M → N) (gamma t)
         (covDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma V t) = 0 := by
     rw [hnat, htargetZero]
   have hinj :
@@ -218,12 +218,12 @@ theorem geoEq_of_mapCrossAt
           TangentSpace J (Phi (gamma t)) => L w) hcoe
     exact hcoev.trans (hvw.trans hcoew.symm)
   have hsourceZero : covDerivAlong (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       gamma V t = 0 := by
     apply hinj
     rw [hpushZero, map_zero]
   exact geoEq_of_covVelocity_C2 (I := I)
-    (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
     gamma t hgamma2 (by simpa [V] using hsourceZero)
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)]
@@ -237,9 +237,9 @@ theorem geoEq_mapCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (t : ℝ)
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
-    (hgeo : HasGeodesicEquationAt (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma t) :
-    HasGeodesicEquationAt (I := J) g (fun s => Phi (gamma s)) t :=
+    (hgeo : Equation.HasGeodesicEquationAt (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma t) :
+    Equation.HasGeodesicEquationAt (I := J) g (fun s => Phi (gamma s)) t :=
   geoEq_mapCrossAt (I := I) (J := J) g Phi gamma t
     hgamma.contMDiffAt hgeo
 
@@ -253,9 +253,9 @@ theorem geodesic_mapCross
     [IsManifold J 1 N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
-    (hgeo : IsGeodesic (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma) :
-    IsGeodesic (I := J) g (fun s => Phi (gamma s)) :=
+    (hgeo : Equation.IsGeodesic (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma) :
+    Equation.IsGeodesic (I := J) g (fun s => Phi (gamma s)) :=
   fun t => geoEq_mapCross (I := I) (J := J) g Phi gamma t hgamma (hgeo t)
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)]
@@ -269,9 +269,9 @@ theorem geodesicOn_mapCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (s : Set ℝ)
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
-    (hgeo : IsGeodesicOn (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma s) :
-    IsGeodesicOn (I := J) g (fun t => Phi (gamma t)) s :=
+    (hgeo : Equation.IsGeodesicOn (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma s) :
+    Equation.IsGeodesicOn (I := J) g (fun t => Phi (gamma t)) s :=
   fun t ht => geoEq_mapCross (I := I) (J := J) g Phi gamma t hgamma (hgeo t ht)
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)]
@@ -285,13 +285,13 @@ theorem geodesicOn_mapLocal
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (s : Set ℝ) (hs : IsOpen s)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ gamma s)
-    (hgeo : IsGeodesicOn (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma s) :
-    IsGeodesicOn (I := J) g (fun t => Phi (gamma t)) s :=
+    (hgeo : Equation.IsGeodesicOn (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) gamma s) :
+    Equation.IsGeodesicOn (I := J) g (fun t => Phi (gamma t)) s :=
   fun t ht => geoEq_mapCrossAt (I := I) (J := J) g Phi gamma t
     (hgamma.contMDiffAt (hs.mem_nhds ht)) (hgeo t ht)
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Naturality

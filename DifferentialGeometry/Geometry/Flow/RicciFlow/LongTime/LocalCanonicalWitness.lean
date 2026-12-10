@@ -19,34 +19,35 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace OrientedThreeStage.ClosedSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P : OrientedThreeStage.{u}} {u σ : ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {u σ : ℝ}
 
-theorem closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ : ℝ}
     (hδ : 0 < δ) :
-    ∀ᶠ t in 𝓝[<] σ, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => S.flow.metric t)
-      (fun _ => S.flow.metric σ) (DifferentialGeometry.PartialDiffeomorph.refl
-        (I := ThreeModel) P.Carrier) univ {0} k δ) := by
+    ∀ᶠ t in 𝓝[<] σ, Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => S.flow.metric t)
+      (fun _ => S.flow.metric σ) (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl
+        (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier) univ {0} k δ) := by
   classical
-  have : IsManifold ThreeModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
-  have hmain : ∀ᶠ t in 𝓝[<] σ, Nonempty (MapMetricApproximationOn (I := ThreeModel)
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  have hmain : ∀ᶠ t in 𝓝[<] σ, Nonempty (DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       univ (min δ (1 / 2)) k (id : P.Carrier → P.Carrier)
       (S.flow.metric t) (S.flow.metric σ)) := by
     exact DifferentialGeometry.Geometry.Comparison.eventually_mapMetricApproximationOn_of_tendsto_metricDerivNorm
-      (I := ThreeModel) (M := P.Carrier) (l := 𝓝[<] σ)
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) (l := 𝓝[<] σ)
       (g := fun t => S.flow.metric t) (ginf := S.flow.metric σ)
       (k := k) (δ := δ) hδ (by
         intro j hj
-        refine Metric.tendstoUniformly_iff.mpr fun ε hε => ?_
+        refine _root_.Metric.tendstoUniformly_iff.mpr fun ε hε => ?_
         obtain ⟨d, hd, hb⟩ := S.smoothUpTo.terminal_convergence P S.lt isCompact_univ j hε
         filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht x
         have hnn : 0 ≤ metricDerivNorm j (S.flow.metric t) (S.flow.metric σ)
@@ -57,53 +58,53 @@ theorem closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ :
           hb t ht x (mem_univ x))
   filter_upwards [hmain] with t ht
   obtain ⟨D⟩ := ht
-  exact ⟨(Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation D {0}).mono
+  exact ⟨(DifferentialGeometry.Geometry.Neck.MetricComparisonOn.ofMapMetricApproximation D {0}).mono
     subset_rfl le_rfl (min_le_left _ _)⟩
 
-theorem mem_terminalRegularOpen (S : P.ClosedSlab u σ) (y : P.Carrier) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.mem_terminalRegularOpen (S : P.ClosedSlab u σ) (y : P.Carrier) :
     y ∈ (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen := by
   change y ∈ (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularRegion
   rw [S.terminalRegularRegion_eq_univ P]
   trivial
 
-theorem tendsto_scalar (S : P.ClosedSlab u σ) (y : P.Carrier) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.tendsto_scalar (S : P.ClosedSlab u σ) (y : P.Carrier) :
     Tendsto (fun t => metricScalarAt (S.flow.metric t) y) (𝓝[<] σ)
       (𝓝 (metricScalarAt (S.flow.metric σ) y)) := by
   have h := (S.endpointTerminalLimitMetric P).tendsto_metricScalarAt
     ⟨y, S.mem_terminalRegularOpen y⟩
   have he : metricScalarAt (S.endpointTerminalLimitMetric P).metric
       ⟨y, S.mem_terminalRegularOpen y⟩ = metricScalarAt (S.flow.metric σ) y :=
-    metricScalarAt_restrictOpen _ _ _
+    RicciRestriction.metricScalarAt_restrictOpen _ _ _
   rw [he] at h
   exact h
 
-theorem gradient_bound_of_eventually (S : P.ClosedSlab u σ) (y : P.Carrier) {C2 C2' : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.gradient_bound_of_eventually (S : P.ClosedSlab u σ) (y : P.Carrier) {C2 C2' : ℝ}
     (hC : C2 ≤ C2') (hQ : 0 ≤ metricScalarAt (S.flow.metric σ) y)
-    (hev : ∀ u' : TangentSpace ThreeModel y, ∀ᶠ t in 𝓝[<] σ,
-      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric t)) y u')| ≤
+    (hev : ∀ u' : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y, ∀ᶠ t in 𝓝[<] σ,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric t)) y u')| ≤
         C2 * metricScalarAt (S.flow.metric t) y *
           Real.sqrt (metricScalarAt (S.flow.metric t) y) *
           Real.sqrt ((S.flow.metric t).inner y u' u'))
-    (w : TangentSpace ThreeModel y) :
-    |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
+    (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :
+    |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
       C2' * metricScalarAt (S.flow.metric σ) y *
         Real.sqrt (metricScalarAt (S.flow.metric σ) y) *
         Real.sqrt ((S.flow.metric σ).inner y w w) := by
   set G := S.restrictIncoming le_rfl S.lt le_rfl
   set y' : G.terminalRegularOpen := ⟨y, S.mem_terminalRegularOpen y⟩
   have h1 := (S.endpointTerminalLimitMetric P).tendsto_scalar_differential y' w
-  have h1' : Tendsto (fun t => (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
+  have h1' : Tendsto (fun t => (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ)
       (metricScalarAt (S.flow.metric t)) y w)) (𝓝[<] σ)
-      (𝓝 (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)) := by
-    have hl := OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen G
+      (𝓝 (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)) := by
+    have hl := DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen G
       (S.flow.metric σ) y' w
-    have hlim : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
+    have hlim : (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ)
         (metricScalarAt (S.endpointTerminalLimitMetric P).metric) y' w) =
-        (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w) :=
+        (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w) :=
       hl
     rw [hlim] at h1
     refine h1.congr fun t => ?_
-    exact OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen G _ y' w
+    exact DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen G _ y' w
   have h2 := (S.endpointTerminalLimitMetric P).tendsto_inner y' w w
   have h2' : Tendsto (fun t => (S.flow.metric t).inner y w w) (𝓝[<] σ)
       (𝓝 ((S.flow.metric σ).inner y w w)) := h2
@@ -113,14 +114,14 @@ theorem gradient_bound_of_eventually (S : P.ClosedSlab u σ) (y : P.Carrier) {C2
   exact hlim.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC hQ) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
     {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
     (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
-    (hfine : ∀ᶠ t in 𝓝[<] σ, ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 y,
+    (hfine : ∀ᶠ t in 𝓝[<] σ, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 y,
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
     {C1out C2out : ℝ} (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric σ) ηout C1out C2out y,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric σ) ηout C1out C2out y,
       W.capTubeHasNeckChart ηout := by
   obtain ⟨t₀, W₀, -, -⟩ := hfine.exists
   have hf0 : 0 < ηfine := W₀.eps_pos
@@ -128,7 +129,7 @@ theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
   have hα : 0 < ηout / 2 := by linarith
   have hsmall : 2 * (ηout / 2) < 1 / 11 := by linarith
   obtain ⟨δ, hδ, hT⟩ :=
-    Geometry.Neck.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance (P := P.Carrier) hα
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance (P := P.Carrier) hα
       hsmall hm0 hm1 hC1 hC2 (half_pos hQ)
   have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.metric σ) y / 2 ≤
       metricScalarAt (S.flow.metric t) y :=
@@ -151,21 +152,21 @@ theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
       Real.sqrt (metricScalarAt (S.flow.metric t) y))).isCompact
   obtain ⟨Wo, hWo, -⟩ := hT (S.flow.metric t) y (W.monoEps hle hnt) hW'c hW'm hQt ⊤ hcpt
     (subset_univ _) P.Carrier (S.flow.metric σ)
-    (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) (subset_univ _)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier) (subset_univ _)
     Cmp C2out h2 hgrad
   have h2α : 2 * (ηout / 2) = ηout := by ring
   rw [← h2α]
   exact ⟨Wo.enlargeConstants h1 le_rfl, hWo.enlarge_constants h1 le_rfl⟩
 
-theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier) {η : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier) {η : ℝ}
     (hη : 0 < η) :
-    ∀ᶠ t in 𝓝[<] σ, riemannianEDistOf (I := ThreeModel) (S.flow.metric t) o y ≤
-      riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y + ENNReal.ofReal η := by
-  by_cases htop : riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y = ⊤
+    ∀ᶠ t in 𝓝[<] σ, riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric t) o y ≤
+      riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric σ) o y + ENNReal.ofReal η := by
+  by_cases htop : riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric σ) o y = ⊤
   · exact Eventually.of_forall fun t => by rw [htop, top_add]; exact le_top
-  set d := (riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y).toReal with hddef
+  set d := (riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric σ) o y).toReal with hddef
   have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
-  have hd : riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y = ENNReal.ofReal d :=
+  have hd : riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric σ) o y = ENNReal.ofReal d :=
     (ENNReal.ofReal_toReal htop).symm
   set ε := min (1 / 2) (η / (2 * (d + 1))) with hεdef
   have hε0 : 0 < ε := lt_min (by norm_num) (by positivity)
@@ -177,55 +178,55 @@ theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier)
     DifferentialGeometry.Analysis.sqrt_inv_sub_mul_lt_add_of_le hd0 hη hε0 hε1 (min_le_right _ _)
   filter_upwards [S.closedSlab_eventually_comparison 0 hε0] with t ⟨C⟩
   have hR : 0 < d + η := by positivity
-  have hlower : ∀ z ∈ riemannianClosedBallOf (I := ThreeModel) (S.flow.metric t) o (d + η),
-      ∀ v : TangentSpace ThreeModel z, (S.flow.metric t).inner z v v ≤
+  have hlower : ∀ z ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric t) o (d + η),
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z, (S.flow.metric t).inner z v v ≤
         L ^ 2 * (S.flow.metric σ).inner
-          ((DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) z)
-          (mfderiv ThreeModel ThreeModel
-            (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) z v)
-          (mfderiv ThreeModel ThreeModel
-            (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) z v) := by
+          ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier) z)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier) z v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier) z v) := by
     intro z _ v
     have heq := C.pullback_eq 0 z (mem_univ z) (fun _ => v)
     have hcm := (C.equivalence 0 rfl z (mem_univ z) v).1
     rw [heq] at hcm
     rw [hL2, ← div_eq_inv_mul, le_div_iff₀ (by linarith)]
     linarith
-  have hcap := DifferentialGeometry.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
+  have hcap := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
     (S.flow.metric t) (S.flow.metric σ)
-    (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) o hR hL0
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier) o hR hL0
     (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _).isCompact (fun _ _ => mem_univ _)
     hlower
-  have hy : y ∈ riemannianBallOf (I := ThreeModel) (S.flow.metric σ)
-      ((DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) o)
+  have hy : y ∈ riemannianBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric σ)
+      ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier) o)
       ((d + η) / L) := by
-    change riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y <
+    change riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric σ) o y <
       ENNReal.ofReal ((d + η) / L)
     rw [hd, ENNReal.ofReal_lt_ofReal_iff (by positivity), lt_div_iff₀ hL0]
     linarith
   obtain ⟨z, hz, hzy⟩ := hcap hy
   have hzy' : z = y := hzy
-  have hz' : riemannianEDistOf (I := ThreeModel) (S.flow.metric t) o y ≤
+  have hz' : riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric t) o y ≤
       ENNReal.ofReal (d + η) := hzy' ▸ hz
   refine hz'.trans ?_
   rw [hd, ENNReal.ofReal_add hd0 hη.le]
 
-theorem closedSlab_localizedBad (S : P.ClosedSlab u σ) {y o : P.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.closedSlab_localizedBad (S : P.ClosedSlab u σ) {y o : P.Carrier}
     {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
     (hQ : 0 < metricScalarAt (S.flow.metric σ) y) {C1out C2out : ℝ}
     (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out)
-    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric σ) ηout C1out C2out y,
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric σ) ηout C1out C2out y,
       W.capTubeHasNeckChart ηout) (L : ℝ) (hL : 0 < L) :
     LeftLocalizedBadAt (X := fun _ : ℝ => P.Carrier) (fun t : ℝ => t)
-      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 z,
+      (fun t z => ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 z,
         W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
       (fun t z => metricScalarAt (S.flow.metric t) z)
-      (fun t z => riemannianEDistOf (I := ThreeModel) (S.flow.metric t) o z)
+      (fun t z => riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric t) o z)
       σ (metricScalarAt (S.flow.metric σ) y) L
-      (riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y) := by
+      (riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric σ) o y) := by
   intro δ hδ ε hε
-  have hbad : ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 y,
+  have hbad : ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 y,
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m := by
     intro h
     exact hnot (S.spatialWitness_of_closedSlab hle hηout hC1 hC2 hm0 hm1 hQ
@@ -236,7 +237,7 @@ theorem closedSlab_localizedBad (S : P.ClosedSlab u σ) {y o : P.Carrier}
         ε := by
     have h := (S.tendsto_scalar y).div_const (metricScalarAt (S.flow.metric σ) y)
     rw [div_self hQ.ne'] at h
-    exact (Metric.tendsto_nhds.mp h ε hε).mono fun t ht => by
+    exact (_root_.Metric.tendsto_nhds.mp h ε hε).mono fun t ht => by
       rw [Real.dist_eq] at ht
       exact ht
   have hdist := S.closedSlab_eventually_edist_le o y
@@ -246,11 +247,11 @@ theorem closedSlab_localizedBad (S : P.ClosedSlab u σ) {y o : P.Carrier}
 
 end OrientedThreeStage.ClosedSlab
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 end
 end ClosedSlabLocalizationSource
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Analysis.Calculus
 
@@ -260,9 +261,6 @@ noncomputable section
 
 open Set Filter Function TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -271,10 +269,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M}
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_radiusConstant {eps C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x) :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.one_le_radiusConstant {eps C1 C2 : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x) :
     1 ≤ C1 := by
   have hsq : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr W.Q_pos
   have h := W.radius_lower.trans W.radius_upper
@@ -283,29 +281,30 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_radiusConstant {eps C1 
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 namespace OrientedThreeStage.ClosedSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P : OrientedThreeStage.{u}} {a σ : ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a σ : ℝ}
 
-theorem witness_of_frequently_positive (S : P.ClosedSlab a σ) {y : P.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.witness_of_frequently_positive (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (h1 : 2 * C1₁ ≤ C1) (h2 : 1000 * C2₁ ≤ C2)
     (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
-    (hgrad : ∀ w : TangentSpace ThreeModel y,
-      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
+    (hgrad : ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
         C2 * metricScalarAt (S.flow.metric σ) y *
           Real.sqrt (metricScalarAt (S.flow.metric σ) y) *
           Real.sqrt ((S.flow.metric σ).inner y w w))
-    (hpos : ∃ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
-      ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) :
-    ∃ W : SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
+    (hpos : ∃ᶠ t in 𝓝[<] σ, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
+      ∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc) :
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε := by
   obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδsec⟩ := exists_positiveDelta hC2₁ (half_pos hQ)
   have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.metric σ) y / 2 ≤
@@ -313,31 +312,31 @@ theorem witness_of_frequently_positive (S : P.ClosedSlab a σ) {y : P.Carrier}
     (S.tendsto_scalar y).eventually (eventually_ge_nhds (half_lt_self hQ))
   obtain ⟨t, ⟨W, hW⟩, ⟨C⟩, hlo⟩ :=
     (hpos.and_eventually ((S.closedSlab_eventually_comparison 2 hδ).and hlow)).exists
-  obtain ⟨W', hW', -, -⟩ := exists_positive_wholeComponent_transport hC1₁ hC2₁
+  obtain ⟨W', hW', -, -⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_positive_wholeComponent_transport hC1₁ hC2₁
     (half_pos hQ) hδ.le hδ1 hδθ hδK hδsec (S.flow.metric t) y W hW hlo
     (S.flow.metric σ)
-    (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier)
     le_rfl (fun _ _ => mem_univ _)
     (C.mono (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
   exact ⟨W', hW'⟩
 
-theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hη0 : 0 < η₁) (hηlt : η₁ < ε) (hεhalf : ε ≤ 1 / 2)
-    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (h1 : 2 * C1₁ ≤ C1) (h2 : 1000 * C2₁ ≤ C2)
     (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
-    (hgrad : ∀ w : TangentSpace ThreeModel y,
-      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
+    (hgrad : ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
         C2 * metricScalarAt (S.flow.metric σ) y *
           Real.sqrt (metricScalarAt (S.flow.metric σ) y) *
           Real.sqrt ((S.flow.metric σ).inner y w w))
-    (hround : ∃ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
-      ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R) :
-    ∃ W : SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
+    (hround : ∃ᶠ t in 𝓝[<] σ, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
+      ∃ wh R, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R) :
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε := by
   set order := ⌈ε⁻¹⌉₊ with horderdef
-  set K := Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) with hKdef
-  have hK : 0 < K := mul_pos (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order) (by positivity)
+  set K := Geometry.Metric.backgroundJetConstant DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order * ((order : ℝ) + 1) with hKdef
+  have hK : 0 < K := mul_pos (Geometry.Metric.backgroundJetConstant_pos DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace order) (by positivity)
   set epsc := (ε - η₁) / K with hepscdef
   have hepsc : 0 < epsc := div_pos (by linarith) hK
   have hge : K * epsc ≤ ε - η₁ := by
@@ -350,30 +349,30 @@ theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
   obtain ⟨t, ⟨W, hW⟩, ⟨C⟩, hlo⟩ := (hround.and_eventually
     ((S.closedSlab_eventually_comparison (max 2 order) hδ).and hlow)).exists
   have horderR : order ≤ ⌈η₁⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ hη0 hηlt.le)
-  obtain ⟨W', hW', -, -⟩ := Geometry.Metric.Comparison.exists_round_wholeComponent_transport hC1₁ hC2₁ (half_pos hQ)
+  obtain ⟨W', hW', -, -⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_round_wholeComponent_transport hC1₁ hC2₁ (half_pos hQ)
     hδ.le hδ1 hδθ hδK hδc (S.flow.metric t) y W hW hlo (S.flow.metric σ)
-    (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) (le_max_left _ _)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) P.Carrier) (le_max_left _ _)
     (fun _ _ => mem_univ _)
     (C.mono (subset_univ _) le_rfl le_rfl) order horderR
     hη0 hsmall (le_max_right _ _) hge le_rfl hεhalf h1 h2 hgrad
   exact ⟨W', hW'⟩
 
-theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2)
     (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε) :
-    ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
+    ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
       W.capTubeHasNeckChart η₁ := by
   intro hev
-  have hgood : ∀ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
+  have hgood : ∀ᶠ t in 𝓝[<] σ, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
       W.capTubeHasNeckChart η₁ := hev.mono fun _ hn => not_not.mp hn
   obtain ⟨t₀, W₀, -⟩ := hgood.exists
   have hη0 : 0 < η₁ := W₀.eps_pos
-  have hC1₁ : 1 ≤ C1₁ := one_le_radiusConstant W₀
+  have hC1₁ : 1 ≤ C1₁ := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.one_le_radiusConstant W₀
   have hC2₁ : 1 ≤ C2₁ := W₀.one_le_comparison_constant
   have hNle : neckModelTolerance (ε / 2) ≤ ε / 2 := neckModelTolerance_le _
   have hηlt : η₁ < ε := by linarith
@@ -384,7 +383,7 @@ theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
     filter_upwards [hgood] with t ht
     obtain ⟨W, -⟩ := ht
     exact W.gradient u'
-  by_cases hMG : ∀ᶠ t in 𝓝[<] σ, ∃ W' : SpatialCanonicalWitness (S.flow.metric t)
+  by_cases hMG : ∀ᶠ t in 𝓝[<] σ, ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t)
       (neckModelTolerance (ε / 2)) (max C1₁ 9 + Real.sqrt C2₁) (1200 * C2₁) y,
       W'.capTubeHasNeckChart (neckModelTolerance (ε / 2)) ∧
         W'.HasMargins (min (1 / 20) (1 / (10 * C1₁ * Real.sqrt C2₁)))
@@ -396,14 +395,14 @@ theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
       hQ hMG h1 (by linarith))
   · rw [not_eventually] at hMG
     have hwhole : ∃ᶠ t in 𝓝[<] σ,
-        (∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
-          ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) ∨
-        ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
-          ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R := by
+        (∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
+          ∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc) ∨
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
+          ∃ wh R, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R := by
       have hN : neckModelTolerance (ε / 2) < 1 / 11 := hNle.trans_lt (by linarith)
       refine (hMG.and_eventually hgood).mono fun t ht => ?_
       obtain ⟨hbad, W, hW⟩ := ht
-      rcases alt_posOrRound_of_not_fineMarginGood hη hN le_rfl le_rfl (min_le_left _ _)
+      rcases DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.alt_posOrRound_of_not_fineMarginGood hη hN le_rfl le_rfl (min_le_left _ _)
         (min_le_right _ _) hbad W hW with hp | hr
       · exact Or.inl ⟨W, hp⟩
       · exact Or.inr ⟨W, hr⟩
@@ -413,21 +412,21 @@ theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
     · exact hnot (S.witness_of_frequently_round hη0 hηlt (by linarith) hsmall hC1₁ hC2₁ h1'
         h2' hQ hgrad hr)
 
-theorem closedSlab_localizedBad_noMargin (S : P.ClosedSlab a σ) {y o : P.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.closedSlab_localizedBad_noMargin (S : P.ClosedSlab a σ) {y o : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2)
     (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε) (L : ℝ) (hL : 0 < L) :
     LeftLocalizedBadAt (X := fun _ : ℝ => P.Carrier) (fun t : ℝ => t)
-      (fun t z => ¬ ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ z,
+      (fun t z => ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ z,
         W.capTubeHasNeckChart η₁)
       (fun t z => metricScalarAt (S.flow.metric t) z)
-      (fun t z => riemannianEDistOf (I := ThreeModel) (S.flow.metric t) o z)
+      (fun t z => riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric t) o z)
       σ (metricScalarAt (S.flow.metric σ) y) L
-      (riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y) := by
+      (riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.flow.metric σ) o y) := by
   intro δ hδ ε' hε'
   have hbad := S.closedSlab_frequently_bad hε0 hε hη hsmall h1 h2 hQ hnot
   have hwin : ∀ᶠ t in 𝓝[<] σ, t ∈ Ioo (σ - δ) σ := Ioo_mem_nhdsLT (by linarith)
@@ -436,7 +435,7 @@ theorem closedSlab_localizedBad_noMargin (S : P.ClosedSlab a σ) {y o : P.Carrie
         ε' := by
     have h := (S.tendsto_scalar y).div_const (metricScalarAt (S.flow.metric σ) y)
     rw [div_self hQ.ne'] at h
-    exact (Metric.tendsto_nhds.mp h ε' hε').mono fun t ht => by
+    exact (_root_.Metric.tendsto_nhds.mp h ε' hε').mono fun t ht => by
       rw [Real.dist_eq] at ht
       exact ht
   have hdist := S.closedSlab_eventually_edist_le o y
@@ -447,21 +446,22 @@ theorem closedSlab_localizedBad_noMargin (S : P.ClosedSlab a σ) {y o : P.Carrie
 end OrientedThreeStage.ClosedSlab
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {H : ObservedHistory.{u}}
+variable {H : EventData.ObservedHistory.{u}}
 
-theorem exists_spatialCanonicalWitness_finalSlab_iff (h : H.time (Fin.last H.eventCount) < H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_spatialCanonicalWitness_finalSlab_iff (h : H.time (Fin.last H.eventCount) < H.horizon)
     {k : Fin (H.eventCount + 1)} (e : k = Fin.last H.eventCount) {τ : ℝ}
     {z : (H.stage k).Carrier} {z₀ : (H.stage (Fin.last H.eventCount)).Carrier} (hz : HEq z z₀)
     {η C1 C2 : ℝ} :
-    (∃ W : SpatialCanonicalWitness (H.stageMetric k τ) η C1 C2 z, W.capTubeHasNeckChart η) ↔
-      ∃ W : SpatialCanonicalWitness ((H.finalSlab h).flow.metric τ) η C1 C2 z₀,
+    (∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric k τ) η C1 C2 z, W.capTubeHasNeckChart η) ↔
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.finalSlab h).flow.metric τ) η C1 C2 z₀,
         W.capTubeHasNeckChart η := by
   subst e
   obtain rfl := eq_of_heq hz
-  rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)]
 
-theorem scalar_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
     {k : Fin (H.eventCount + 1)} (e : k = Fin.last H.eventCount) (τ : ℝ)
     {z : (H.stage k).Carrier} {z₀ : (H.stage (Fin.last H.eventCount)).Carrier}
     (hz : HEq z z₀) :
@@ -469,26 +469,26 @@ theorem scalar_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
       metricScalarAt ((H.finalSlab h).flow.metric τ) z₀ := by
   subst e
   obtain rfl := eq_of_heq hz
-  rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)]
 
-theorem edist_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.edist_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
     {k : Fin (H.eventCount + 1)} (e : k = Fin.last H.eventCount) (τ : ℝ)
     {o z : (H.stage k).Carrier} {o₀ z₀ : (H.stage (Fin.last H.eventCount)).Carrier}
     (ho : HEq o o₀) (hz : HEq z z₀) :
     riemannianEDistOf (H.stageMetric k τ) o z =
-      riemannianEDistOf (I := ThreeModel) ((H.finalSlab h).flow.metric τ) o₀ z₀ := by
+      riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((H.finalSlab h).flow.metric τ) o₀ z₀ := by
   subst e
   obtain rfl := eq_of_heq ho
   obtain rfl := eq_of_heq hz
-  rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)]
 
-theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hlocH_history (H : EventData.ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2) :
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
-        (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+        (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
         (σ : Icc (0 : ℝ) H.horizon) (hsT : σ ≤ Tn) (has : aSeed ≤ σ)
         (y : (H.stageAt σ).Carrier),
@@ -497,7 +497,7 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
         LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-          (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
+          (fun t z => ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             η₁ C1₁ C2₁ z, W.capTubeHasNeckChart η₁)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
           (fun t z => if h : aSeed ≤ t ∧ t ≤ Tn then
@@ -513,34 +513,34 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
   have hσle : H.time (Fin.last H.eventCount) ≤ (σ : ℝ) := by
     rw [hσ]
     exact H.time_le_horizon
-  have hσj : H.activeStage σ = Fin.last H.eventCount := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.activeStage_eq_last_of_time_last_le H σ hσle
+  have hσj : H.activeStage σ = Fin.last H.eventCount := DifferentialGeometry.RicciFlow.EventData.ObservedHistory.activeStage_eq_last_of_time_last_le H σ hσle
   obtain ⟨y₀, hy⟩ : ∃ y₀ : (H.stage (Fin.last H.eventCount)).Carrier, HEq y y₀ :=
     ⟨_, (cast_heq (congrArg (fun k => (H.stage k).Carrier) hσj) y).symm⟩
   obtain ⟨o₀, ho⟩ : ∃ o₀ : (H.stage (Fin.last H.eventCount)).Carrier,
       HEq (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
         (H.activeStage_mono hsT)) o₀ :=
     ⟨_, (cast_heq (congrArg (fun k => (H.stage k).Carrier) hσj) _).symm⟩
-  have hReq := scalar_eq hlast hσj (σ : ℝ) hy
-  have hDeq := edist_eq hlast hσj (σ : ℝ) ho hy
+  have hReq := EventData.ObservedHistory.scalar_eq hlast hσj (σ : ℝ) hy
+  have hDeq := EventData.ObservedHistory.edist_eq hlast hσj (σ : ℝ) ho hy
   have hQ : 0 < metricScalarAt ((H.finalSlab hlast).flow.metric σ) y₀ := by
     rw [← hReq]
     exact hR
-  have hnot : ¬ ∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric σ) ε C1 C2 y₀,
+  have hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric σ) ε C1 C2 y₀,
       W.capTubeHasNeckChart ε := by
     intro hW
-    refine hbad ⟨(exists_spatialCanonicalWitness_finalSlab_iff (τ := (σ : ℝ)) hlast hσj hy).mpr hW, fun _ hlt => ?_⟩
+    refine hbad ⟨(EventData.ObservedHistory.exists_spatialCanonicalWitness_finalSlab_iff (τ := (σ : ℝ)) hlast hσj hy).mpr hW, fun _ hlt => ?_⟩
     rw [hσ] at hlt
     exact absurd hlt (lt_irrefl _)
   have eR : metricScalarAt ((H.finalSlab hlast).flow.metric (σ : ℝ)) y₀ =
       metricScalarAt ((H.finalSlab hlast).flow.metric H.horizon) y₀ := by
     rw [hσ]
-  have eD : riemannianEDistOf (I := ThreeModel) ((H.finalSlab hlast).flow.metric (σ : ℝ))
-      o₀ y₀ = riemannianEDistOf (I := ThreeModel)
+  have eD : riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((H.finalSlab hlast).flow.metric (σ : ℝ))
+      o₀ y₀ = riemannianEDistOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         ((H.finalSlab hlast).flow.metric H.horizon) o₀ y₀ := by
     rw [hσ]
-  have eW : (∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric (σ : ℝ))
+  have eW : (∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric (σ : ℝ))
       ε C1 C2 y₀, W.capTubeHasNeckChart ε) ↔
-      ∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric H.horizon)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric H.horizon)
         ε C1 C2 y₀, W.capTubeHasNeckChart ε := by
     rw [hσ]
   have hQ' : 0 < metricScalarAt ((H.finalSlab hlast).flow.metric H.horizon) y₀ := by
@@ -570,17 +570,17 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
   have hth : t ≤ H.horizon := (ht2'.trans_eq hσ).le
   obtain ⟨tt, htt⟩ : ∃ tt : Icc (0 : ℝ) H.horizon, (tt : ℝ) = t := ⟨⟨t, ht0, hth⟩, rfl⟩
   subst htt
-  have httj : H.activeStage tt = Fin.last H.eventCount := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.activeStage_eq_last_of_time_last_le H tt htl.le
+  have httj : H.activeStage tt = Fin.last H.eventCount := DifferentialGeometry.RicciFlow.EventData.ObservedHistory.activeStage_eq_last_of_time_last_le H tt htl.le
   obtain ⟨z', hz⟩ : ∃ z' : (H.stageAt tt).Carrier, HEq z' z :=
     ⟨_, cast_heq (congrArg (fun k => (H.stage k).Carrier) httj.symm) z⟩
   have hcond : aSeed ≤ tt ∧ tt ≤ Tn := ⟨hta.le, (show tt ≤ σ from ht2'.le).trans hsT⟩
   have hpt : HEq (seedTrace.point (H.activeStage tt) (H.activeStage_mono hcond.1)
       (H.activeStage_mono hcond.2)) o₀ :=
-    (BackwardPointTrace.point_heq seedTrace (httj.trans hσj.symm) _ _ _ _).trans ho
-  have hWiff := exists_spatialCanonicalWitness_finalSlab_iff (η := η₁) (C1 := C1₁) (C2 := C2₁) (τ := (tt : ℝ)) hlast
+    (Surgery.Topology.BackwardPointTrace.point_heq seedTrace (httj.trans hσj.symm) _ _ _ _).trans ho
+  have hWiff := EventData.ObservedHistory.exists_spatialCanonicalWitness_finalSlab_iff (η := η₁) (C1 := C1₁) (C2 := C2₁) (τ := (tt : ℝ)) hlast
     httj hz
-  have hRt := scalar_eq hlast httj (tt : ℝ) hz
-  have hDt := edist_eq hlast httj (tt : ℝ) hpt hz
+  have hRt := EventData.ObservedHistory.scalar_eq hlast httj (tt : ℝ) hz
+  have hDt := EventData.ObservedHistory.edist_eq hlast httj (tt : ℝ) hpt hz
   refine ⟨tt, z', ?_, ht2', fun hW => hb (hWiff.mp hW), ?_, ?_⟩
   · exact (sub_le_sub_left (min_le_left δ
       ((σ : ℝ) - max (H.time (Fin.last H.eventCount)) (aSeed : ℝ))) _).trans_lt ht1'
@@ -593,16 +593,16 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
 
 end ObservedHistory
 
-theorem hlocH_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hlocH_of_transfers {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2) :
     ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
+      let H : EventData.ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
-        (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+        (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
         (σ : Icc (0 : ℝ) H.horizon) (hsT : σ ≤ Tn) (has : aSeed ≤ σ)
         (y : (H.stageAt σ).Carrier),
@@ -611,7 +611,7 @@ theorem hlocH_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
         LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-          (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
+          (fun t z => ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             η₁ C1₁ C2₁ z, W.capTubeHasNeckChart η₁)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
           (fun t z => if h : aSeed ≤ t ∧ t ≤ Tn then
@@ -624,24 +624,24 @@ theorem hlocH_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
               (H.activeStage_mono hsT)) y) := by
   intro nn cc hcc
-  exact ObservedHistory.hlocH_history _ hε0 hε hη hsmall h1 h2
+  exact EventData.ObservedHistory.hlocH_history _ hε0 hε hη hsmall h1 h2
 
-theorem hbd_hor_late_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbd_hor_late_of_transfers {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2)
     (hrerunF8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -669,14 +669,14 @@ theorem hbd_hor_late_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).horizon) → False) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -703,7 +703,7 @@ theorem hbd_hor_late_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (Kh k).horizon ∧
           (σ k : ℝ) = (Kh k).horizon) → False :=
-  ObservedHistory.hbd_hor_late (Ctime₁ := Ctime₁)
+  EventData.ObservedHistory.hbd_hor_late (Ctime₁ := Ctime₁)
     (hlocH_of_transfers F hε0 hε hη hsmall h1 h2) hrerunF8
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

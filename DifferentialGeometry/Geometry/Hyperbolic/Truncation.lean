@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfLine
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 open Manifold Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Hyperbolic

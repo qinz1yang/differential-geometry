@@ -12,16 +12,14 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffSq)
 
-open DifferentialGeometry.Tensor.Coordinates
-open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Elliptic DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -49,7 +47,7 @@ theorem forward_uniqueness_cutoff_energy_deriv_le_of_flux_remainder_bounds
       HasDerivWithinAt (fun s => (g₂ s).inner x v w)
         ((-2 : ℝ) * ricciTensor (I := I) (g₂ t) x v w) (Ici a) t)
     {t : ℝ} (ht : t ∈ Ioo a b)
-    (Q : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5)
+    (Q : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5)
     {C_U C_rem Λ BRic21 : ℝ}
     (hFlux : ∀ x ∈ tsupport (χ : M → ℝ), normSq0S (I := I) (g₁ t) x 5
       ((forwardUniquenessUflux (I := I) g₁ g₂ t - Q) x) ≤
@@ -76,11 +74,11 @@ theorem forward_uniqueness_cutoff_energy_deriv_le_of_flux_remainder_bounds
     let C_rest := C_R + 4 * n ^ 4 + 1 + δ * C_A + δ⁻¹ + Real.sqrt (n * Λric)
     let S := forwardUniquenessSfield (I := I) g₁ g₂ t
     let A := metricNabla0S (I := I) (g₁ t) S
-    let B := fun x => (covGradBundleEquiv (I := I) (M := M) 0 4 x
+    let B := fun x => (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 4 x
       ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
         (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-      (unitZeroSec (I := I) (M := M) x)
-    let μ := riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
+    let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
     deriv (fun s => ∫ x, χ x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ s x
       ∂riemannianMeasureFamily g₁ s) t ≤
       (C_rest + C_rem + 1 + (ε⁻¹ + 2) * C_U) *
@@ -96,11 +94,11 @@ theorem forward_uniqueness_cutoff_energy_deriv_le_of_flux_remainder_bounds
   let C_rest := C_R + 4 * n ^ 4 + 1 + δ * C_A + δ⁻¹ + Real.sqrt (n * Λric)
   let S := forwardUniquenessSfield (I := I) g₁ g₂ t
   let A := metricNabla0S (I := I) (g₁ t) S
-  let B := fun x => (covGradBundleEquiv (I := I) (M := M) 0 4 x
+  let B := fun x => (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 4 x
     ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
       (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-    (unitZeroSec (I := I) (M := M) x)
-  let μ := riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
   let U := forwardUniquenessUflux (I := I) g₁ g₂ t - Q
   let F := fun x => forwardUniquenessRem (I := I) g₁ g₂ t x +
     covDiv0SField (I := I) (g₁ t) Q x
@@ -219,7 +217,7 @@ theorem forward_uniqueness_cutoff_energy_deriv_le
       (metricNabla0S (I := I) (g₂ t) (metricNabla0S (I := I) (g₂ t)
         (CovariantDerivative.rm04Section (I := I) (g₂ t)
           (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t)))) x) ≤ B6g2)
-    (hBackground : ∀ x ∈ tsupport (χ : M → ℝ), normSq0S (I := I) (g₁ t) x 2 (metricTensorField (I := I) (g₂ t) x) ≤ Background)
+    (hBackground : ∀ x ∈ tsupport (χ : M → ℝ), normSq0S (I := I) (g₁ t) x 2 (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) ≤ Background)
     {Λric B₁ η ε δ : ℝ} (hη : 0 < η) (hε : 0 < ε) (hδ : 0 < δ)
     (hΛric : ∀ x ∈ tsupport (χ : M → ℝ),
       normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x) ≤ Λric)
@@ -248,11 +246,11 @@ theorem forward_uniqueness_cutoff_energy_deriv_le
     let C_U := 32 * n ^ 5 * BR2 + 8 * n ^ 10 * (BP * Background)
     let S := forwardUniquenessSfield (I := I) g₁ g₂ t
     let A := metricNabla0S (I := I) (g₁ t) S
-    let B := fun x => (covGradBundleEquiv (I := I) (M := M) 0 4 x
+    let B := fun x => (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 4 x
       ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
         (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-      (unitZeroSec (I := I) (M := M) x)
-    let μ := riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
+    let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
     deriv (fun s => ∫ x, χ x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ s x
       ∂riemannianMeasureFamily g₁ s) t ≤
       (C_rest + C_rem + 1 + (ε⁻¹ + 2) * C_U) *
@@ -279,9 +277,9 @@ theorem forward_uniqueness_cutoff_energy_deriv_le
       t x hB₂0 hBP0 hBackground0 (hBR2 x hx) hBP' (hBackground x hx)
   · intro x hx
     have hz : covDiv0SField (I := I) (g₁ t)
-        (0 : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5) = 0 := by
+        (0 : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5) = 0 := by
       simpa only [sub_self] using covDiv0SField_sub (I := I) (g₁ t)
-        (0 : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5) 0
+        (0 : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5) 0
     simpa [hz] using forward_uniqueness_remainder_norm_sq_le (I := I) g₁ g₂ t x
       hΛ0 (hΛ x hx) hCe (hEquiv x hx) (hBH x hx) (hBR1 x hx) (hBR2 x hx)
       (hBP x hx) (hBRic21 x hx) (hB5 x hx) (hB6 x hx) (hBP1 x hx) (hBP2 x hx)
@@ -334,7 +332,7 @@ theorem forward_uniqueness_corrected_cutoff_energy_deriv_le
       (metricNabla0S (I := I) (g₂ t) (metricNabla0S (I := I) (g₂ t)
         (CovariantDerivative.rm04Section (I := I) (g₂ t)
           (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t)))) x) ≤ B6g2)
-    (hBackground : ∀ x ∈ tsupport (χ : M → ℝ), normSq0S (I := I) (g₁ t) x 2 (metricTensorField (I := I) (g₂ t) x) ≤ Background)
+    (hBackground : ∀ x ∈ tsupport (χ : M → ℝ), normSq0S (I := I) (g₁ t) x 2 (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) ≤ Background)
     {Λric B₁ η ε δ : ℝ} (hη : 0 < η) (hε : 0 < ε) (hδ : 0 < δ)
     (hΛric : ∀ x ∈ tsupport (χ : M → ℝ),
       normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x) ≤ Λric)
@@ -363,11 +361,11 @@ theorem forward_uniqueness_corrected_cutoff_energy_deriv_le
       (16 * n ^ 18 * Ce ^ 8 + 32 * n ^ 19 * Ce ^ 6) * BR2g2 * BH
     let S := forwardUniquenessSfield (I := I) g₁ g₂ t
     let A := metricNabla0S (I := I) (g₁ t) S
-    let B := fun x => (covGradBundleEquiv (I := I) (M := M) 0 4 x
+    let B := fun x => (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 4 x
       ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight
         (unitScalarRSLiftSection (I := I) (M := M) (fun y => S y) x)))
-      (unitZeroSec (I := I) (M := M) x)
-    let μ := riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
+    let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
     deriv (fun s => ∫ x, χ x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ s x
       ∂riemannianMeasureFamily g₁ s) t ≤
       (C_rest + C_rem + 1 + (ε⁻¹ + 2) * (2 * C_U + 2 * C_V)) *
@@ -385,7 +383,7 @@ theorem forward_uniqueness_corrected_cutoff_energy_deriv_le
         (metricNabla0S (I := I) (g₂ t)
           (CovariantDerivative.rm04Section (I := I) (g₂ t)
             (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t))) x) ≤ Ce ^ 5 * B5 :=
-      (normSq0S_upper_le_of_equiv (I := I) (g₁ t) (g₂ t) x 5 hCe (hEquiv x hx) _).trans
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_upper_le_of_equiv (I := I) (g₁ t) (g₂ t) x 5 hCe (hEquiv x hx) _).trans
         (mul_le_mul_of_nonneg_left (hB5 x hx) (pow_nonneg (zero_le_one.trans hCe) 5))
     exact forward_uniqueness_corrected_flux_norm_sq_le (I := I) g₁ g₂ t x hCe (hEquiv x hx)
       (hBH x hx) (hBR2g2 x hx) hB5g2 (hBR2 x hx) (hBP x hx) (hBackground x hx)

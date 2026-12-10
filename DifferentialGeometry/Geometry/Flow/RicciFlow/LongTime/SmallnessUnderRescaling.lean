@@ -11,17 +11,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem smallAtTn_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
-    {hc : ∀ n, 0 < c n} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem smallAtTn_rescale {Ko : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {c : ℕ → ℝ}
+    {hc : ∀ n, 0 < c n} {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
-      GeometricCutoffRecord (Ko n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (p n))
     (N : DifferentialGeometry.RicciFlow.LongTime.CanonicalCurvatureHypotheses (fun n => (Ko n).toHistory))
     (hnomO : ∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h)
@@ -52,8 +52,8 @@ theorem smallAtTn_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → �
   rw [hnomO n i hi0 h, ← mul_div_assoc]
   exact div_le_div_of_nonneg_right h1 (Real.sqrt_pos.mpr hcn).le
 
-theorem deltaAtTn_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
-    {hc : ∀ n, 0 < c n} {p : ℕ → CutoffParameters}
+theorem deltaAtTn_rescale {Ko : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {c : ℕ → ℝ}
+    {hc : ∀ n, 0 < c n} {p : ℕ → Surgery.Topology.CutoffParameters}
     (N : DifferentialGeometry.RicciFlow.LongTime.CanonicalCurvatureHypotheses (fun n => (Ko n).toHistory))
     (hpδ : ∀ n, (p n).delta = N.params.delta)
     (hprc : ∀ n, (p n).recenterConstant = N.params.recenterConstant)
@@ -75,10 +75,10 @@ theorem deltaAtTn_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → �
   rw [((p n).rescale_eval (c n) (hc n) ((Ko n).time i.succ)).1]
   exact hδ n _ (by linarith)
 
-theorem hdistC_of_smallAtTn_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ)
-    (hc : ∀ n, 0 < c n) {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem hdistC_of_smallAtTn_rescale (Ko : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ)
+    (hc : ∀ n, 0 < c n) {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
-      GeometricCutoffRecord (Ko n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (p n))
     (N : DifferentialGeometry.RicciFlow.LongTime.CanonicalCurvatureHypotheses (fun n => (Ko n).toHistory))
     (hnomO : ∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h)
@@ -98,7 +98,7 @@ theorem hdistC_of_smallAtTn_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : 
       aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, (((Ko n).rescale (c n) (hc n)).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace ((Ko n).rescale (c n) (hc n)).toHistory (((Ko
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace ((Ko n).rescale (c n) (hc n)).toHistory (((Ko
       n).rescale (c n) (hc n)).toHistory.activeStage (aSeed n))
       (((Ko n).rescale (c n) (hc n)).toHistory.activeStage (Tn n)) (((Ko n).rescale (c n)
         (hc n)).toHistory.activeStage_mono (haT n)) (pT n))
@@ -129,7 +129,7 @@ theorem hdistC_of_smallAtTn_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : 
       ∀ (v : Icc (0 : ℝ) ((Ko n).rescale (c n) (hc n)).toHistory.horizon) (hav : aSeed n ≤ v)
         (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace ((Ko n).rescale (c n) (hc n)).toHistory (((Ko n).rescale (c
+      ∀ tr : Surgery.Topology.BackwardPointTrace ((Ko n).rescale (c n) (hc n)).toHistory (((Ko n).rescale (c
         n) (hc n)).toHistory.activeStage v) (((Ko n).rescale (c n) (hc
         n)).toHistory.activeStage (σ n))
           (((Ko n).rescale (c n) (hc n)).toHistory.activeStage_mono hvs) x,
@@ -165,4 +165,4 @@ theorem hdistC_of_smallAtTn_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : 
       hjt htT hhalf htime hRpos hRr hsel4
       (deltaAtTn_rescale N hpδ hprc hcT) (smallAtTn_rescale recordsK N hnomO hcT))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

@@ -24,8 +24,6 @@ import all Mathlib.Topology.Order.OrderClosed
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -34,8 +32,6 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Entropy
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -47,8 +43,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [BoundarylessManifold I M] in
 theorem exists_conjugateHeatPotentialOperator_bound_on_interval
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {h : Real}
     (hreg : ∀ s ∈ Set.Icc (0 : Real) h, (T : Real) - s ∈ D.regular) :
@@ -58,8 +54,8 @@ theorem exists_conjugateHeatPotentialOperator_bound_on_interval
       ∀ s ∈ Set.Icc (0 : Real) h,
         ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
   let : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 →L[Real]
-        TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0) :=
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 →L[Real]
+        Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   have hcont : ContinuousOn
       (fun s : Real ↦ conjugateHeatPotentialOperator (I := I) (M := M) S T s)
@@ -79,8 +75,8 @@ theorem exists_conjugateHeatPotentialOperator_bound_on_interval
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [BoundarylessManifold I M] in
 theorem conjCoeff_span
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     ∃ C : Real, 0 ≤ C ∧

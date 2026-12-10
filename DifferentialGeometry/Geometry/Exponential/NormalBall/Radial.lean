@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Sou
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -13,14 +12,13 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall
 
-open Set Bundle _root_.Manifold
+
+open Set _root_.Bundle _root_.Manifold
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -28,8 +26,8 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 theorem quadNormal_eq_bump_dist_sq
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (P : ProperMetricOn (I := I) Y) {p q : Y.M}
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (P : Compactness.CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) Y) {p q : Y.M}
     (f : ContDiffBump (0 : Real))
     (hR :
       letI : TopologicalSpace Y.M := Y.topology
@@ -44,7 +42,7 @@ theorem quadNormal_eq_bump_dist_sq
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : MetricSpace Y.M := P.ms
-    quadNormal Y.metric p f q = f ((dist p q) ^ 2) := by
+    Compactness.CheegerGromov.Gluing.Partition.quadNormal Y.metric p f q = f ((dist p q) ^ 2) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -52,9 +50,9 @@ theorem quadNormal_eq_bump_dist_sq
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : MetricSpace Y.M := P.ms
   have hlocal (hdist : dist p q < Real.sqrt f.rOut) :
-      quadNormal Y.metric p f q = f ((dist p q) ^ 2) := by
+      Compactness.CheegerGromov.Gluing.Partition.quadNormal Y.metric p f q = f ((dist p q) ^ 2) := by
     obtain ⟨v, hvtgt, _hvdom, hvlen, hqexp⟩ :=
-      properBallNormal (I := I) Y P hR (by
+      Compactness.CheegerGromov.Gluing.Source.properBallNormal (I := I) Y P hR (by
         rw [Metric.mem_ball, dist_comm]
         exact hdist)
     let ψ := normalChartAt (I := I) Y.metric p
@@ -71,7 +69,7 @@ theorem quadNormal_eq_bump_dist_sq
       exact ψ.toPartialEquiv.right_inv hvtgt
     have hquad_nonneg : 0 ≤ Y.metric.inner p v v :=
       DifferentialGeometry.metric_inner_self_nonneg (I := I) Y.metric p v
-    rw [quadNormal_of_mem Y.metric p f (by simpa only [ψ] using hqsrc)]
+    rw [Compactness.CheegerGromov.Gluing.Partition.quadNormal_of_mem Y.metric p f (by simpa only [ψ] using hqsrc)]
     rw [show normalChartAt (I := I) Y.metric p q = v by
       simpa only [ψ] using hchart]
     congr 1
@@ -81,11 +79,11 @@ theorem quadNormal_eq_bump_dist_sq
       _ = (dist p q) ^ 2 := by rw [hvlen]
   by_cases hdist : dist p q < Real.sqrt f.rOut
   · exact hlocal hdist
-  · have hquad : quadNormal Y.metric p f q = 0 := by
+  · have hquad : Compactness.CheegerGromov.Gluing.Partition.quadNormal Y.metric p f q = 0 := by
       by_contra hq0
-      have hsupp : q ∈ Function.support (quadNormal Y.metric p f) := by
+      have hsupp : q ∈ Function.support (Compactness.CheegerGromov.Gluing.Partition.quadNormal Y.metric p f) := by
         simpa only [Function.mem_support] using hq0
-      obtain ⟨v, hv, hqv⟩ := quadNormal_tsupport Y.metric p f hR
+      obtain ⟨v, hv, hqv⟩ := Compactness.CheegerGromov.Gluing.Partition.quadNormal_tsupport Y.metric p f hR
         (subset_tsupport _ hsupp)
       have hsmall : Real.sqrt (Y.metric.inner p v v) <
           metricCoerciveExpRadius (I := I) Y.metric p :=
@@ -101,13 +99,13 @@ theorem quadNormal_eq_bump_dist_sq
         hqv.symm.trans hsymm
       have hqsrc : q ∈ (normalChartAt (I := I) Y.metric p).source := by
         by_contra hnot
-        exact hq0 (quadNormal_of_notMem Y.metric p f hnot)
+        exact hq0 (Compactness.CheegerGromov.Gluing.Partition.quadNormal_of_notMem Y.metric p f hnot)
       have hfne : f (Y.metric.inner p
           (normalChartAt (I := I) Y.metric p q)
           (normalChartAt (I := I) Y.metric p q)) ≠ 0 := by
         intro hzero
         apply hq0
-        rw [quadNormal_of_mem Y.metric p f hqsrc, hzero]
+        rw [Compactness.CheegerGromov.Gluing.Partition.quadNormal_of_mem Y.metric p f hqsrc, hzero]
       have hchart : normalChartAt (I := I) Y.metric p q = v := by
         rw [hqexp, ← hsymm]
         exact (normalChartAt (I := I) Y.metric p).toPartialEquiv.right_inv hvtgt
@@ -121,7 +119,7 @@ theorem quadNormal_eq_bump_dist_sq
       have hstrict : Real.sqrt (Y.metric.inner p v v) < Real.sqrt f.rOut :=
         Real.sqrt_lt_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) Y.metric p v) hmem
       exact hdist (by
-        rw [hqexp, properExpDist (I := I) Y P p (hstrict.trans hR)]
+        rw [hqexp, Compactness.CheegerGromov.Gluing.Source.properExpDist (I := I) Y P p (hstrict.trans hR)]
         exact hstrict)
     have hsq : f.rOut ≤ (dist p q) ^ 2 := by
       have hge : Real.sqrt f.rOut ≤ dist p q := not_lt.mp hdist
@@ -137,5 +135,5 @@ theorem quadNormal_eq_bump_dist_sq
       linarith
     exact hquad.trans hf.symm
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Exponential.NormalBall

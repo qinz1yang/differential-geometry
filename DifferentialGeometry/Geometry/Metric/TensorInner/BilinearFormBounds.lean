@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner
 
 theorem sum_sq_le_card_mul_sq {ι : Type*} [Fintype ι] {f : ι → ℝ} {δ : ℝ}
     (hδ0 : 0 ≤ δ) (hf : ∀ i, |f i| ≤ δ) :
@@ -37,6 +37,6 @@ theorem sum_sq_bilinForm_orthonormalBasis_le {E : Type*} [NormedAddCommGroup E]
   rw [Fintype.card_prod, Fintype.card_fin] at h
   simpa only [Nat.cast_mul, pow_two] using h
 
-end DifferentialGeometry.TensorMetric
+end DifferentialGeometry.Geometry.Metric.TensorInner
 
 end

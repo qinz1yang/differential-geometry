@@ -69,9 +69,9 @@ def sphereTwoTimesCircleModelEquiv :
       (arrowFinContinuousLinearEquiv.trans (EuclideanSpace.equiv (Fin 3) ℝ).symm))
 
 abbrev sphereTwoTimesCircleModelCopy :
-    DifferentialGeometry.Geometry.Topology.StandardModelCopy ((𝓡 2).prod (𝓡 1))
+    DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy ((𝓡 2).prod (𝓡 1))
       SphereTwoTimesCircle (EuclideanSpace ℝ (Fin 3)) :=
-  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := (𝓡 2).prod (𝓡 1))
+  DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := (𝓡 2).prod (𝓡 1))
     (M := SphereTwoTimesCircle) sphereTwoTimesCircleModelEquiv
 
 theorem sphereTwoTimesCircleModelCopy_compactSpace :
@@ -97,7 +97,7 @@ theorem sphereTwoTimesCircleModelCopy_connectedSpace :
 noncomputable def sphereTwoTimesCircleSmoothOrientation :
     Manifold.SmoothOrientation ((𝓡 2).prod (𝓡 1)) SphereTwoTimesCircle :=
   Manifold.smoothOrientationOfManifoldOrientation ((𝓡 2).prod (𝓡 1))
-    (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation ((𝓡 2).prod (𝓡 1))
+    (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation ((𝓡 2).prod (𝓡 1))
       (finCongr sphereTwoTimesCircleOrientation.dimension_eq.symm)
       sphereTwoTimesCircleOrientation)
 
@@ -116,7 +116,7 @@ noncomputable def sphereTwoTimesCircleLiftSmoothOrientation :
 
 noncomputable def sphereTwoTimesCircleLiftOrientation :
     ManifoldOrientation (𝓡 3) sphereTwoTimesCircleModelCopy.Q 3 :=
-  ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3)
+  DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡 3)
     (finCongr DifferentialGeometry.Analysis.finrank_euclideanSpace_three)
     (Classical.choose
       (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation

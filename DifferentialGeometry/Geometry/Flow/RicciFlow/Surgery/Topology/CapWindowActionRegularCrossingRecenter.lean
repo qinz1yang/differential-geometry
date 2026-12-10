@@ -7,7 +7,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Geometr
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_small_cutoff_precis
 theorem exists_uniform_static_cap_scale_lower_bound_of_recenterConstant_mul_delta_le
     (ρ K : ℝ) (hρ : 0 < ρ) (hK : 0 < K) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (p : CutoffParameters),
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (p : CutoffParameters),
         p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2 →
         p.delta (H.time i.succ) ≤ δ₀ → p.neckRadius (H.time i.succ) ≤ ρ →
         ∀ R : GeometricCutoffRecord H i p,
@@ -61,7 +60,8 @@ theorem exists_uniform_static_cap_scale_lower_bound_of_recenterConstant_mul_delt
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -70,14 +70,14 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_inserted_cap_birth_of_re
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hρ : 0 < ρ) :
     ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, 0 < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       m₀ ≤ parameters.modelOrder → R₀ ≤ parameters.modelRadius →
       parameters.modelAccuracy ≤ ε₀ →
       (∀ j : Fin H.eventCount, parameters.recenterConstant * parameters.delta (H.time j.succ) ≤ 1 / 2) →
       (∀ j : Fin H.eventCount, parameters.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, parameters.neckRadius (H.time j.succ) ≤ ρ) →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
       ((records i).static b).hasCanonicalWindow →
@@ -94,7 +94,7 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_inserted_cap_birth_of_re
       0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
       t.val - v ^ 2 ≤ H.time i.succ →
       ∀ alpha : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (alpha j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t (alpha j)) volume
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
       (∀ j, ∀ s ∈ Ioo
@@ -121,8 +121,8 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_inserted_cap_birth_of_re
   have hQmin : 0 < Qmin := (one_div_pos.mpr ha₀).trans_le
     ((le_max_right _ _).trans (le_max_right _ _))
   obtain ⟨δscale, hδscale, hscale⟩ :=
-    exists_uniform_static_cap_scale_lower_bound_of_recenterConstant_mul_delta_le.{u} ρ Qmin hρ hQmin
-  refine ⟨m₀, R, ε₀, min δ₀ δscale, StandardCap.transitionEnd_pos.trans hR,
+    Surgery.Topology.exists_uniform_static_cap_scale_lower_bound_of_recenterConstant_mul_delta_le.{u} ρ Qmin hρ hQmin
+  refine ⟨m₀, R, ε₀, min δ₀ δscale, DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hR,
     hε₀, lt_min hδ₀ hδscale, ?_⟩
   intro H parameters hm hmodelRadius herror hpc hδ hρp records hfixed hscalarInitial
     i b hcanonical t hderiv p hball first hfirst hbirth v hv hvE hlower hstart
@@ -152,14 +152,14 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_nonregular_node_of_recen
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hρ : 0 < ρ) :
     ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, 0 < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       m₀ ≤ parameters.modelOrder → R₀ ≤ parameters.modelRadius →
       parameters.modelAccuracy ≤ ε₀ →
       (∀ j : Fin H.eventCount, parameters.recenterConstant * parameters.delta (H.time j.succ) ≤ 1 / 2) →
       (∀ j : Fin H.eventCount, parameters.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, parameters.neckRadius (H.time j.succ) ≤ ρ) →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ (t : Icc (0 : ℝ) H.horizon),
       (∀ (j : Fin (H.eventCount + 1)) (y : (H.stage j).Carrier),
@@ -172,7 +172,7 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_nonregular_node_of_recen
       ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
       0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
       ∀ alpha : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (alpha j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t (alpha j)) volume
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
       (∀ j, ∀ s ∈ Ioo
@@ -254,14 +254,14 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_nonregular_initial_point
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hρ : 0 < ρ) :
     ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, 0 < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       m₀ ≤ parameters.modelOrder → R₀ ≤ parameters.modelRadius →
       parameters.modelAccuracy ≤ ε₀ →
       (∀ j : Fin H.eventCount, parameters.recenterConstant * parameters.delta (H.time j.succ) ≤ 1 / 2) →
       (∀ j : Fin H.eventCount, parameters.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, parameters.neckRadius (H.time j.succ) ≤ ρ) →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ i : Fin H.eventCount,
       (∀ b : (H.event i).RetainedBoundaryIndex, ((records i).static b).hasCanonicalWindow) →
@@ -278,7 +278,7 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_nonregular_initial_point
       let hle : i.succ ≤ H.activeStage t :=
         H.le_activeStage t i.succ (by rw [← hstart]; exact sub_le_self _ (sq_nonneg v))
       ∀ alpha : (j : H.StageInterval i.succ (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (alpha j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t (alpha j)) volume
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
       (∀ j, ∀ s ∈ Ioo
@@ -339,21 +339,21 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_nonregular_initial_point
   rw [hclock]
   exact hlabel
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_contMDiff_family_action_lt)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_contMDiff_family_action_lt)
 
 theorem exists_uniform_regularCrossing_of_sum_stageRegularizedAction_lt_of_recenter_budget
     (A B E rTerm qDeriv a₀ ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hρ : 0 < ρ) :
     ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, 0 < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       m₀ ≤ parameters.modelOrder → R₀ ≤ parameters.modelRadius →
       parameters.modelAccuracy ≤ ε₀ →
       (∀ j : Fin H.eventCount, parameters.recenterConstant * parameters.delta (H.time j.succ) ≤ 1 / 2) →
       (∀ j : Fin H.eventCount, parameters.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, parameters.neckRadius (H.time j.succ) ≤ ρ) →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ (t : Icc (0 : ℝ) H.horizon),
       (∀ (j : Fin (H.eventCount + 1)) (y : (H.stage j).Carrier),
@@ -370,7 +370,7 @@ theorem exists_uniform_regularCrossing_of_sum_stageRegularizedAction_lt_of_recen
         ∀ x : (H.stage j.val).Carrier,
           -B ≤ metricScalarAt (H.stageMetric j.val (t.val - r ^ 2)) x) →
       ∀ alpha : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (alpha j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (alpha j)
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t (alpha j)) volume
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
@@ -448,14 +448,14 @@ theorem exists_uniform_regularCrossing_minimizer_of_regularizedCost_lt_of_recent
     (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hρ : 0 < ρ) :
     ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, 0 < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       m₀ ≤ parameters.modelOrder → R₀ ≤ parameters.modelRadius →
       parameters.modelAccuracy ≤ ε₀ →
       (∀ j : Fin H.eventCount, parameters.recenterConstant * parameters.delta (H.time j.succ) ≤ 1 / 2) →
       (∀ j : Fin H.eventCount, parameters.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, parameters.neckRadius (H.time j.succ) ≤ ρ) →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ (t : Icc (0 : ℝ) H.horizon),
       (∀ (j : Fin (H.eventCount + 1)) (y : (H.stage j).Carrier),
@@ -525,4 +525,4 @@ theorem exists_uniform_regularCrossing_minimizer_of_regularizedCost_lt_of_recent
     herror hpc hδ hρp records hfixed hscalarInitial t hderiv p hball first hle v hv hvE hpast
     hscalar gamma hgamma hint hrecent hnode hsmall i hf hl (hcanonical i hf hl), hmin⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

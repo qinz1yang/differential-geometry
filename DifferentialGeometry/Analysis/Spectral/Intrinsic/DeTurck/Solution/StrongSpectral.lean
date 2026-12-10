@@ -24,11 +24,9 @@ namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,24 +42,24 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 structure StrongSpectralSolution
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    (Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+    (Nfun : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
     (hLip : LipschitzWith L Nfun) {T : ℝ}
     (Phi : ℝ → SmoothCcTensor g₀ 0 2) where
-  force : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T
-  lowRegularity : timeH1 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T
-  highRegularity : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T
+  force : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T
+  lowRegularity : timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T
+  highRegularity : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T
   trace_zero : timeH1.trace0 _ T lowRegularity = 0
   scale_link :
     timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) highRegularity =
       timeH1.toTimeL2
-        (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T lowRegularity
+        (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T lowRegularity
   heat_eq : timeH1.timeDeriv _ T lowRegularity =
     timeScaleLaplacian (I := I) (M := M) (a : ℝ) highRegularity + force
   force_eq : force = nemytskii (I := I) (M := M) hLip highRegularity
   highRegularity_ae_eq :
-    (highRegularity : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+    (highRegularity : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
       =ᵐ[timeMeasure T] fun t =>
         smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi t)
   path_rep : ∀ t ∈ Icc (0 : ℝ) T,
@@ -71,11 +69,11 @@ attribute [-simp] StrongSpectralSolution.mk.sizeOf_spec
 
 noncomputable def strongSpectralSolutionOfSmoothPath
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun) {T : ℝ} (hT : 0 < T)
     (Phi : ℝ → SmoothCcTensor g₀ 0 2)
-    (D : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+    (D : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
     (hhi : MemLp
       (fun t => smoothCcToTensorHs (I := I) (M := M) g₀
         ((a : ℝ) + 2) (Phi t)) 2 (timeMeasure T))
@@ -96,24 +94,24 @@ noncomputable def strongSpectralSolutionOfSmoothPath
         Nfun (smoothCcToTensorHs (I := I) (M := M) g₀
           ((a : ℝ) + 2) (Phi t))) :
     StrongSpectralSolution (I := I) (M := M) (T := T) g₀ a Nfun hLip Phi := by
-  let Fhi : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) := fun t =>
+  let Fhi : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) := fun t =>
     smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi t)
-  let Flow : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) := fun t =>
+  let Flow : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) := fun t =>
     smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi t)
-  let hi : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T :=
+  let hi : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T :=
     hhi.toLp Fhi
-  let derivL2 : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+  let derivL2 : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
     hD.toLp D
-  let lo : timeH1 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+  let lo : timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
     timeH1.mk 0 derivL2
-  let force : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+  let force : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
     nemytskii (I := I) (M := M) hLip hi
   have hhiRep :
-      (hi : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+      (hi : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
         =ᵐ[timeMeasure T] Fhi := by
     simpa only [hi, Fhi] using hhi.coeFn_toLp
   have hDRep :
-      (derivL2 : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+      (derivL2 : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
         =ᵐ[timeMeasure T] D := by
     simpa only [derivL2] using hD.coeFn_toLp
   have hmem : ∀ᵐ t ∂(timeMeasure T), t ∈ Ioo (0 : ℝ) T := by
@@ -162,13 +160,13 @@ noncomputable def strongSpectralSolutionOfSmoothPath
     have hinclAE :
         ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) hi) =ᵐ[timeMeasure T]
-          fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) (hi t) :=
-      (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith)).coeFn_compLpL
           (p := 2) (μ := timeMeasure T) hi
     have hloAE :
-        ⇑(timeH1.toTimeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T lo)
+        ⇑(timeH1.toTimeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T lo)
             =ᵐ[timeMeasure T] lo.toFun := by
       rw [timeH1.toTimeL2_apply, timeH1.toFunL2]
       exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn
@@ -179,7 +177,7 @@ noncomputable def strongSpectralSolutionOfSmoothPath
       (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) (Phi t)
   · refine Lp.ext ?_
     have hderivAE :
-        ⇑(timeH1.timeDeriv (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T lo)
+        ⇑(timeH1.timeDeriv (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T lo)
             =ᵐ[timeMeasure T] D := by
       simpa only [lo, derivL2, timeH1.timeDeriv_mk] using hD.coeFn_toLp
     have hLap := timeScaleLaplacian_coeFn (I := I) (M := M) (τ := (a : ℝ)) hi
@@ -195,19 +193,19 @@ noncomputable def strongSpectralSolutionOfSmoothPath
 omit [BoundarylessManifold I M] in
 theorem smooth_paths_eq_of_strong_spectral_solutions
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun) {C₁ C₂ : ℝ≥0}
     (hsingle : ∀ (v v' :
-      TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖Nfun v - Nfun v'‖ ≤
         (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) v‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) v'‖ * ‖v - v'‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (v - v')‖)
     {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hsmall :
@@ -225,7 +223,7 @@ theorem smooth_paths_eq_of_strong_spectral_solutions
     d₁.heat_eq d₂.heat_eq d₁.force_eq d₂.force_eq hball₁ hball₂
   intro t ht
   have hu := congrArg
-    (fun u : timeH1 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T =>
+    (fun u : timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T =>
       u.toFun t) huniq.2.2
   change d₁.lowRegularity.toFun t = d₂.lowRegularity.toFun t at hu
   rw [d₁.path_rep t ht, d₂.path_rep t ht] at hu

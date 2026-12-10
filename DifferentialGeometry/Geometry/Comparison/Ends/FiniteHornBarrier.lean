@@ -14,19 +14,17 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem subend_contains_ball {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+theorem subend_contains_ball {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     (d : ℕ → ℝ) (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) (e : ℝ) :
     ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - e) * d i} ⊆ H.subend j := by
@@ -37,7 +35,7 @@ theorem subend_contains_ball {g : SmoothRiemannianMetric Topology.Manifold.Three
   exact ⟨0, fun x hx => hball x (lt_trans hx hi)⟩
 
 omit [SigmaCompactSpace W] in
-theorem subend_inside_ball {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+theorem subend_inside_ball {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     (d : ℕ → ℝ) {e : ℝ} (he : 0 < e) (i : ℕ) (hdi : 0 < d i) :
     ∃ j : ℕ, H.subend j ⊆
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i} := by
@@ -46,7 +44,7 @@ theorem subend_inside_ball {g : SmoothRiemannianMetric Topology.Manifold.ThreeSp
   exact ⟨j, fun x hx => hj x hx⟩
 
 omit [SigmaCompactSpace W] in
-theorem not_unrestricted_subend_radial_nesting {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
+theorem not_unrestricted_subend_radial_nesting {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
     (H : FiniteHorn g) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
     ¬ (∀ a b : ℝ, -1 < a → a < b → b < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
@@ -76,7 +74,7 @@ theorem not_unrestricted_subend_radial_nesting {g : SmoothRiemannianMetric Topol
 
 omit [SigmaCompactSpace W] in
 private theorem mem_range_of_mem_closure_subend
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) (i : ℕ)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) (i : ℕ)
     {z : UniformSpace.Completion W}
     (hz : z ∈ closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i))
     (hne : z ≠ H.endpoint) :
@@ -113,7 +111,7 @@ private theorem mem_range_of_mem_closure_subend
   · change dist z H.endpoint ≤ dist z H.endpoint / 2 at hzball
     linarith
 
-theorem finiteHorn_eventually_exists_endRay_through (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem finiteHorn_eventually_exists_endRay_through (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) (d : ℕ → ℝ) (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     {b : ℝ} :
     ∀ᶠ i in Filter.atTop, ∀ w : W,
@@ -136,7 +134,7 @@ theorem finiteHorn_eventually_exists_endRay_through (g : SmoothRiemannianMetric 
   exact ⟨a, by rw [← hlen]; exact ha, hlen⟩
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_isCompact_scaled_radial_annulus (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem finiteHorn_isCompact_scaled_radial_annulus (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length) (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     {a b : ℝ} (ha : 0 < a) :
@@ -204,25 +202,25 @@ theorem finiteHorn_isCompact_scaled_radial_annulus (g : SmoothRiemannianMetric T
   rw [hset]
   exact hpre
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [SigmaCompactSpace W] in
 private theorem geodesics_eqOn_of_common_germ
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) {f h : ℝ → W} {L q : ℝ}
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) {f h : ℝ → W} {L q : ℝ}
     (hq : q ∈ Ioo 0 L)
-    (hf : Geodesic.IsGeodesicOn g f (Ioo 0 L))
-    (hh : Geodesic.IsGeodesicOn g h (Ioo 0 L))
+    (hf : Geodesic.Equation.IsGeodesicOn g f (Ioo 0 L))
+    (hh : Geodesic.Equation.IsGeodesicOn g h (Ioo 0 L))
     (hfc : ContinuousOn f (Ioo 0 L)) (hhc : ContinuousOn h (Ioo 0 L))
     (hgerm : f =ᶠ[𝓝 q] h) : EqOn f h (Ioo 0 L) :=
-  Geodesic.IsGeodesicOn.eqOn_of_eventuallyEq g isOpen_Ioo isPreconnected_Ioo
+  Geodesic.Equation.IsGeodesicOn.eqOn_of_eventuallyEq g isOpen_Ioo isPreconnected_Ioo
     hf hh hfc hhc hq hgerm
 
 theorem endRay_unique_inward
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint, ∀ t : ℝ,
       0 < t → t < min a.length d → t ≤ b.length → a.point t = b.point t →
       ∀ s ∈ Ioc 0 t, a.point s = b.point s := by
-  obtain ⟨d, hd, hregular⟩ := DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_smooth_geodesic g H
+  obtain ⟨d, hd, hregular⟩ := DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.endRay_smooth_geodesic g H
   refine ⟨d, hd, ?_⟩
   intro a b t ht htd htb hcontact
   have hta : t < a.length := htd.trans_le (min_le_left _ _)
@@ -248,14 +246,14 @@ theorem endRay_unique_inward
   simpa only [ite_eq_left hs.2] using h.symm
 
 omit [SigmaCompactSpace W] in
-theorem twoScale_lower_bound {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+theorem twoScale_lower_bound {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Tendsto d atTop (nhds 0)) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ i in atTop,
       c ≤ metricScalarAt g (ray.point (d i)) * d i ^ 2 := by
   obtain ⟨c, hc, hlower⟩ := H.curvature_distance_lower
-  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H 0
+  obtain ⟨delta, hdelta, hball⟩ := Comparison.Ends.FiniteHorn.finiteHorn_ball_subset_subend g H 0
   refine ⟨c, hc, ?_⟩
   filter_upwards [(tendsto_order.1 hzero).2 delta hdelta] with i hi
   have hmem : ray.point (d i) ∈ H.subend 0 := by
@@ -265,8 +263,8 @@ theorem twoScale_lower_bound {g : SmoothRiemannianMetric Topology.Manifold.Three
   simpa only [ray.radial (d i) (hd i)] using hlower (ray.point (d i)) hmem
 
 omit [SigmaCompactSpace W] in
-theorem twoScale_comparison_of_upper_bound {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+theorem twoScale_comparison_of_upper_bound {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Tendsto d atTop (nhds 0))
     (hupper : ∃ C : ℝ, 0 < C ∧ ∀ᶠ i in atTop,
@@ -282,7 +280,7 @@ theorem twoScale_comparison_of_upper_bound {g : SmoothRiemannianMetric Topology.
 
 omit [SigmaCompactSpace W] in
 theorem exists_tendsto_curvature_radial_scale
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
     {B : ℝ} (hupper : ∀ᶠ i in atTop,
       metricScalarAt g (ray.point (d i)) * d i ^ 2 ≤ B) :
@@ -298,7 +296,7 @@ theorem exists_tendsto_curvature_radial_scale
 
 omit [SigmaCompactSpace W] in
 theorem metricScalarAt_tendsto_atTop_of_tendsto_endpoint
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     {α : Type v} {l : Filter α} {w : α → W}
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W)) l (nhds H.endpoint)) :
     Filter.Tendsto (fun i => metricScalarAt g (w i)) l Filter.atTop := by
@@ -311,7 +309,7 @@ theorem metricScalarAt_tendsto_atTop_of_tendsto_endpoint
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.EndRay.metricScalarAt_tendsto_atTop
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (a : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g) (a : EndRay H.endpoint)
     {α : Type v} {l : Filter α} {d : α → ℝ}
     (hd : ∀ᶠ i in l, d i ∈ Set.Ioc 0 a.length)
     (hzero : Filter.Tendsto d l (nhds 0)) :
@@ -327,7 +325,7 @@ attribute [local instance] FiniteHorn.ambientMetric
 
 omit [SigmaCompactSpace W] in
 theorem not_continuousAt_ambient_scalar_extension
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g)
     (f : H.ambient → ℝ) (j : ℕ)
     (hscalar : ∀ w ∈ H.subend j, f (H.inclusion w) = metricScalarAt g w) :
     ¬ ContinuousAt f H.ambientEnd := by
@@ -364,4 +362,4 @@ theorem not_continuousAt_ambient_scalar_extension
   rw [hscalar _ hmemi] at hsc
   exact (not_lt_of_ge hi.le) hsc
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn

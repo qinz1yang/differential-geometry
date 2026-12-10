@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ENNReal
 
@@ -36,10 +36,10 @@ theorem NearlyCuspidalBoundary.boundary_curvature_and_volume_bounds_of_pinching_
             (riemannianVolumeMeasure torusModel Topology.Torus (B.collar i).cusp.torusMetric)
               volume).withDensity (fun q => ENNReal.ofReal (Real.exp (-q.2))) S) :
     (∀ p, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
-        1 ≤ curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
-          ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a)) ∧
+        1 ≤ CurvatureRadius.curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
+          DifferentialGeometry.Geometry.Measure.ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a)) ∧
       (ConnectedSpace W.Carrier → ∀ p, distanceToBoundary W g p < ⊤ ∧
-        curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :=
+        CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :=
   ⟨fun _ hp => ⟨B.one_le_curvatureRadius_of_distanceToBoundary_le_ten hδ
       (fun i q hq hz u w => (hpinch i q hq hz u w).1) hp,
     B.ballVolume_le_of_distanceToBoundary_le_ten hδ hV hp⟩,
@@ -68,10 +68,10 @@ theorem boundary_curvature_and_volume_bounds_of_pinching_of_volume_transfer
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
       (∀ p, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
-        1 ≤ curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
-          ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a)) ∧
+        1 ≤ CurvatureRadius.curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
+          DifferentialGeometry.Geometry.Measure.ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a)) ∧
       (ConnectedSpace W.Carrier → ∀ p, distanceToBoundary W g p < ⊤ ∧
-        curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) := by
+        CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) := by
   obtain ⟨δ₁, hδ₁, hpin⟩ := hpinch
   refine ⟨min (1 / 100) δ₁, lt_min (by norm_num) hδ₁, fun W g K δ hK hδ0 hδ B => ?_⟩
   have hδa : δ ≤ 1 / 100 := hδ.trans (min_le_left _ _)

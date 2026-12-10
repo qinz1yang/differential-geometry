@@ -44,7 +44,7 @@ theorem quotientDiffeomorph_preservesOrientation_opposite
     (hsurj : Function.Surjective proj)
     (phi : E ≃ₗᵢ[ℝ] E)
     (o_s : ManifoldOrientation (𝓡 n) (sphere (0 : E) 1) n)
-    (hphi : (sphereDiffeo (n := n) phi).preservesOrientation o_s o_s.opposite)
+    (hphi : (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi).preservesOrientation o_s o_s.opposite)
     (o : ManifoldOrientation (𝓡 n) Q n)
     (o' : ManifoldOrientation (𝓡 n) Q' n)
     (hpos : ∀ x, Orientation.map (Fin n)
@@ -54,12 +54,12 @@ theorem quotientDiffeomorph_preservesOrientation_opposite
       (hloc'.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
       (o_s.orientation x) = o'.orientation (proj' x))
     (e : Diffeomorph (𝓡 n) (𝓡 n) Q Q' ∞)
-    (he : ∀ x, e (proj x) = proj' (sphereDiffeo (n := n) phi x)) :
+    (he : ∀ x, e (proj x) = proj' (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x)) :
     e.preservesOrientation o.opposite o' := by
   intro q
   obtain ⟨x, rfl⟩ := hsurj q
   generalize hy : e (proj x) = y
-  have hxy : y = proj' (sphereDiffeo (n := n) phi x) := by
+  have hxy : y = proj' (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x) := by
     rw [← hy]
     exact he x
   let L : TangentSpace (𝓡 n) (proj x) ≃ₗ[ℝ] TangentSpace (𝓡 n) y :=
@@ -68,11 +68,11 @@ theorem quotientDiffeomorph_preservesOrientation_opposite
   let Lπ : TangentSpace (𝓡 n) x ≃ₗ[ℝ] TangentSpace (𝓡 n) (proj x) :=
     (hloc.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
   let Ls : TangentSpace (𝓡 n) x ≃ₗ[ℝ]
-      TangentSpace (𝓡 n) (sphereDiffeo (n := n) phi x) :=
-    ((sphereDiffeo (n := n) phi).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
-  let Lπ' : TangentSpace (𝓡 n) (sphereDiffeo (n := n) phi x) ≃ₗ[ℝ]
-      TangentSpace (𝓡 n) (proj' (sphereDiffeo (n := n) phi x)) :=
-    (hloc'.mfderivToContinuousLinearEquiv (by simp) (sphereDiffeo (n := n) phi x)).toLinearEquiv
+      TangentSpace (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x) :=
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
+  let Lπ' : TangentSpace (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x) ≃ₗ[ℝ]
+      TangentSpace (𝓡 n) (proj' (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x)) :=
+    (hloc'.mfderivToContinuousLinearEquiv (by simp) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x)).toLinearEquiv
   have hL : ⇑L = ⇑(mfderiv (𝓡 n) (𝓡 n) (e : Q → Q') (proj x)) := by
     change ⇑((e.mfderivToContinuousLinearEquiv (by simp) (proj x)).toLinearEquiv) = _
     rw [ContinuousLinearEquiv.coe_toLinearEquiv]
@@ -82,13 +82,13 @@ theorem quotientDiffeomorph_preservesOrientation_opposite
     rw [ContinuousLinearEquiv.coe_toLinearEquiv]
     rfl
   have hLs : ⇑Ls = ⇑(mfderiv (𝓡 n) (𝓡 n)
-      ((sphereDiffeo (n := n) phi) : sphere (0 : E) 1 → sphere (0 : E) 1) x) := by
-    change ⇑(((sphereDiffeo (n := n) phi).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv) = _
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi) : sphere (0 : E) 1 → sphere (0 : E) 1) x) := by
+    change ⇑(((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv) = _
     rw [ContinuousLinearEquiv.coe_toLinearEquiv]
     rfl
   have hLπ' : ⇑Lπ' = ⇑(mfderiv (𝓡 n) (𝓡 n)
-      (proj' : sphere (0 : E) 1 → Q') (sphereDiffeo (n := n) phi x)) := by
-    change ⇑((hloc'.mfderivToContinuousLinearEquiv (by simp) (sphereDiffeo (n := n) phi x)).toLinearEquiv) = _
+      (proj' : sphere (0 : E) 1 → Q') (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x)) := by
+    change ⇑((hloc'.mfderivToContinuousLinearEquiv (by simp) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x)).toLinearEquiv) = _
     rw [ContinuousLinearEquiv.coe_toLinearEquiv]
     rfl
   have hproj_md : MDifferentiableAt (𝓡 n) (𝓡 n) (proj : sphere (0 : E) 1 → Q) x :=
@@ -96,14 +96,14 @@ theorem quotientDiffeomorph_preservesOrientation_opposite
   have he_md : MDifferentiableAt (𝓡 n) (𝓡 n) (e : Q → Q') (proj x) :=
     e.mdifferentiable (by simp) (proj x)
   have hs_md : MDifferentiableAt (𝓡 n) (𝓡 n)
-      ((sphereDiffeo (n := n) phi) : sphere (0 : E) 1 → sphere (0 : E) 1) x :=
-    (sphereDiffeo (n := n) phi).mdifferentiable (by simp) x
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi) : sphere (0 : E) 1 → sphere (0 : E) 1) x :=
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi).mdifferentiable (by simp) x
   have hproj'_md : MDifferentiableAt (𝓡 n) (𝓡 n) (proj' : sphere (0 : E) 1 → Q')
-      (sphereDiffeo (n := n) phi x) :=
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x) :=
     hloc'.mdifferentiable (by simp) _
   have hcomp : ((e : Q → Q') ∘ (proj : sphere (0 : E) 1 → Q)) =
       (proj' : sphere (0 : E) 1 → Q') ∘
-        ((sphereDiffeo (n := n) phi) : sphere (0 : E) 1 → sphere (0 : E) 1) :=
+        ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi) : sphere (0 : E) 1 → sphere (0 : E) 1) :=
     funext he
   have hlin : Lπ.trans L = Ls.trans Lπ' := by
     apply LinearEquiv.ext
@@ -114,13 +114,13 @@ theorem quotientDiffeomorph_preservesOrientation_opposite
       (g := (e : Q → Q')) he_md hproj_md v]
     rw [hcomp]
     exact mfderiv_comp_apply (x := x)
-      (f := ((sphereDiffeo (n := n) phi) : sphere (0 : E) 1 → sphere (0 : E) 1))
+      (f := ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi) : sphere (0 : E) 1 → sphere (0 : E) 1))
       (g := (proj' : sphere (0 : E) 1 → Q')) hproj'_md hs_md v
   change Orientation.map (Fin n) L (o.opposite.orientation (proj x)) =
-    o'.orientation (proj' (sphereDiffeo (n := n) phi x))
+    o'.orientation (proj' (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x))
   rw [ManifoldOrientation.opposite_orientation, Orientation.map_neg]
   have hmain : Orientation.map (Fin n) L (o.orientation (proj x)) =
-      - o'.orientation (proj' (sphereDiffeo (n := n) phi x)) := by
+      - o'.orientation (proj' (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x)) := by
     calc
       Orientation.map (Fin n) L (o.orientation (proj x))
           = Orientation.map (Fin n) L (Orientation.map (Fin n) Lπ (o_s.orientation x)) := by
@@ -130,12 +130,12 @@ theorem quotientDiffeomorph_preservesOrientation_opposite
       _ = Orientation.map (Fin n) (Ls.trans Lπ') (o_s.orientation x) := by rw [hlin]
       _ = Orientation.map (Fin n) Lπ' (Orientation.map (Fin n) Ls (o_s.orientation x)) :=
             DifferentialGeometry.orientation_map_trans Ls Lπ' (o_s.orientation x)
-      _ = Orientation.map (Fin n) Lπ' (-(o_s.orientation (sphereDiffeo (n := n) phi x))) := by
+      _ = Orientation.map (Fin n) Lπ' (-(o_s.orientation (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x))) := by
             rw [hphi x]
             rfl
-      _ = - Orientation.map (Fin n) Lπ' (o_s.orientation (sphereDiffeo (n := n) phi x)) := by
+      _ = - Orientation.map (Fin n) Lπ' (o_s.orientation (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x)) := by
             rw [Orientation.map_neg]
-      _ = - o'.orientation (proj' (sphereDiffeo (n := n) phi x)) := by rw [hpos' _]
+      _ = - o'.orientation (proj' (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) phi x)) := by rw [hpos' _]
   rw [hmain, neg_neg]
 
 end DifferentialGeometry.Geometry

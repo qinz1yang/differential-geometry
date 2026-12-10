@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparam
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Order.DenselyOrdered
 
+open DifferentialGeometry.Geometry.Metric.Product
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -18,7 +20,7 @@ open Manifold Set
 open scoped Manifold ContDiff _root_.Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 private local instance spatialTopologySphereConnected : ConnectedSpace SpatialNeckSphere := by
   apply Subtype.connectedSpace
@@ -28,11 +30,11 @@ private local instance spatialTopologySphereConnected : ConnectedSpace SpatialNe
   · norm_num
 
 private def spatialNeckLineHomeomorph (epsilon : ℝ) (hepsilon : 0 < epsilon) :
-    SpatialNeckCylinder ≃ₜ spatialNeckBuffer epsilon :=
+    SpatialNeckCylinder ≃ₜ SpatialNeck.spatialNeckBuffer epsilon :=
   (Topology.SphereSeparation.bicollarLineHomeomorph (A := SpatialNeckSphere) (epsilon⁻¹ + 1) (by positivity)).trans
     (Homeomorph.setCongr
       (s := {x : SpatialNeckCylinder | -(epsilon⁻¹ + 1) < x.2 ∧ x.2 < epsilon⁻¹ + 1})
-      (t := (spatialNeckBuffer epsilon : Set SpatialNeckCylinder)) (by
+      (t := (SpatialNeck.spatialNeckBuffer epsilon : Set SpatialNeckCylinder)) (by
       ext x
       change (-(epsilon⁻¹ + 1) < x.2 ∧ x.2 < epsilon⁻¹ + 1) ↔
         (-epsilon⁻¹ - 1 < x.2 ∧ x.2 < epsilon⁻¹ + 1)
@@ -41,7 +43,7 @@ private def spatialNeckLineHomeomorph (epsilon : ℝ) (hepsilon : 0 < epsilon) :
 private theorem spatialNeckLine_center (epsilon : ℝ) (hepsilon : 0 < epsilon)
     (y : SpatialNeckSphere) :
     spatialNeckLineHomeomorph epsilon hepsilon (y, 0) =
-      spatialNeckCentralPoint epsilon hepsilon y := by
+      SpatialNeck.spatialNeckCentralPoint epsilon hepsilon y := by
   apply Subtype.ext
   exact Topology.SphereSeparation.bicollarLineHomeomorph_center (epsilon⁻¹ + 1) (by positivity) y
 
@@ -61,7 +63,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-namespace SpatialNeckWitness
+namespace SpatialNeck.SpatialNeckWitness
 
 variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
@@ -123,7 +125,7 @@ theorem compact_end_sides_of_homotopic_disjoint
     [ConnectedSpace N] [LocallyConnectedSpace N] [NoncompactSpace N]
     (r : C(N, N)) (hr : ContinuousMap.Homotopic r (ContinuousMap.id N))
     (hdisjoint : Disjoint (range r) W.centralSphere)
-    (hends : ¬ DifferentialGeometry.Geometry.Topology.HasAtLeastEnds N 2) :
+    (hends : ¬ DifferentialGeometry.Topology.Ends.HasAtLeastEnds N 2) :
     ∃ B U : Set N,
       IsConnected B ∧ IsConnected U ∧ IsOpen B ∧ IsOpen U ∧ Disjoint B U ∧
       B ∪ U = W.centralSphereᶜ ∧
@@ -172,20 +174,19 @@ theorem compact_end_sides_of_homotopic_disjoint
   · exact Or.inl ⟨hneg B hn, hpos U hp⟩
   · exact Or.inr ⟨hneg U hn, hpos B hp⟩
 
-end SpatialNeckWitness
+end SpatialNeck.SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
 open Set
-open _root_.DifferentialGeometry.Topology.Manifold
-open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 omit [T2Space M] in
 theorem slab_subset_component (nk : SpatialNeck g eps x) {p w : M}

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -15,7 +14,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open scoped _root_.Manifold ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -27,31 +25,31 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M]
 omit [Module.Finite ℝ E] in
 theorem pinch_quotient_evolution_of_solution
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (hdim : forall (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     {epsilon : Real}
-    (hscalar : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hscalar : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       x,
       0 < S.scalar (t : Real) x) :
-    forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+    forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
       HasDerivWithinAt
         (fun s : Real =>
           DifferentialGeometry.Analysis.Parabolic.quotField (M := M)
-            (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
+            (traceFreeRicciNormSq S.scalar (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S))
             S.scalar (1 : Real) (2 - epsilon) s x)
-        (DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) (flowG (I := I) S)
-            (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
+        (DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
+            (traceFreeRicciNormSq S.scalar (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S))
             S.scalar (1 : Real) (2 - epsilon) (t : Real) x +
-          pinchEvolutionRHS (I := I) (flowG (I := I) S)
-            S.scalar (ricciNorm (I := I) S) (scalarGradientNormSq (I := I) S)
+          pinchEvolutionRHS (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
+            S.scalar (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S) (scalarGradientNormSq (I := I) S)
             (ricciGradientCouplingNormSq (I := I) S)
-            (cubicQ S.scalar (ricciNorm (I := I) S)
+            (cubicQ S.scalar (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S)
               (ricciCube (I := I) S))
             epsilon (t : Real) x)
         D.carrier
@@ -61,8 +59,8 @@ theorem pinch_quotient_evolution_of_solution
 omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_diagonal_frame_components
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    [CompleteSpace E] (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -127,8 +125,8 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_diagonal_frame_components
 omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_curvature_trace
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    [CompleteSpace E] (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -196,8 +194,8 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_curvature_trace
 omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_first_trace_frame
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    [CompleteSpace E] (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)

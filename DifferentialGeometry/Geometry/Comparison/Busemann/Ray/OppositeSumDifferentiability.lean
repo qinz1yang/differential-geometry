@@ -12,7 +12,7 @@ open Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 section SameLine
 
@@ -22,8 +22,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_busemann_mdifferentiable_of_opposite_sum_zero
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (hRic : ∀ y : M, ∀ v : TangentSpace I y, 0 ≤ ricciTensor g y v v)
@@ -75,6 +75,6 @@ theorem intrinsic_busemann_mdifferentiable_of_opposite_sum_zero
 
 end SameLine
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEd
 public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstComparisonList
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
 
+open DifferentialGeometry.Geometry.Collapse
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -15,12 +17,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -67,13 +66,13 @@ theorem exists_circle_centres_overlap_bound (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
         (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
       ∃ V : ℝ, P.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < P.δ' ∧
         ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -89,7 +88,7 @@ theorem exists_circle_centres_overlap_bound (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
                 (tsupport (L.edge.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard +
               (zeroMeetingList L.zero x 10).ncard ≤ activeSupportBound) ∧
           ∀ k ∈ zeroMeetingList L.zero x 10, ∀ k' ∈ zeroMeetingList L.zero x 10, k = k' := by
-  obtain ⟨P, hPt, hM, -, h⟩ := exists_staged_localChartFamily_of_requests K hK A hA t Rq
+  obtain ⟨P, hPt, hM, -, h⟩ := Collapse.LocalExport.exists_staged_localChartFamily_of_requests K hK A hA t Rq
   refine ⟨P, hPt, hM, P.meets_short_buffer_request, ?_⟩
   intro X _ _ _ _ g hmetric α hα hstand hder hor
   obtain ⟨V, hTV, δ, hδ, hδδ', -, -, hev⟩ := h X g hmetric α hα hstand hder hor
@@ -102,4 +101,4 @@ theorem exists_circle_centres_overlap_bound (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     P.γ_pos.le hx
   exact ⟨hrow.1, hrow.2.2.2.2.1⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration

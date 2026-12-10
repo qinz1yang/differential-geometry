@@ -8,10 +8,8 @@ noncomputable section
 open scoped ContDiff Manifold
 open Bundle
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 
-namespace DifferentialGeometry.Geometry.Gradient
+namespace DifferentialGeometry.Geometry.Operator.Gradient
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M]
@@ -54,4 +52,4 @@ theorem contMDiff_normalizedGradient (g : SmoothRiemannianMetric I M) (f : M →
     exact (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (h2 x)
   exact (hn.inv₀ (fun x ↦ (g.pos x _ (grad_ne_zero g f (hreg x))).ne')).smul_section hgrad
 
-end DifferentialGeometry.Geometry.Gradient
+end DifferentialGeometry.Geometry.Operator.Gradient

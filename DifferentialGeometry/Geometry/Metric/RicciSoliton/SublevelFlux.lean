@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Operator.ModelChange
 namespace DifferentialGeometry.Geometry
 
 open MeasureTheory Curvature Operator Topology.Morse
-open Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff
 
 noncomputable section
@@ -41,7 +41,7 @@ theorem gradientRicciSoliton_integral_scalar_eq_volume_sub_levelSet_flux_model_o
         (riemannianVolumeMeasure (I := I) (M := M) g).real {x | f x < a} -
       ∫ y : LevelSetSpace f a, Real.sqrt (normGradSqFun g f y.1)
         ∂(riemannianVolumeMeasure (I := 𝓘(ℝ, MorseModel m))
-          (M := LevelSetSpace f a) (levelSetMetric I g f a f.contMDiff hreg)) := by
+          (M := LevelSetSpace f a) (DifferentialGeometry.Geometry.Boundary.levelSetMetric I g f a f.contMDiff hreg)) := by
   let := manifoldLevelSetChartedSpace I f a f.contMDiff hreg
   let := manifoldLevelSetIsManifold I f a f.contMDiff hreg
   let : SigmaCompactSpace (LevelSetSpace f a) :=
@@ -69,7 +69,7 @@ theorem gradientRicciSoliton_integral_scalar_eq_volume_sub_levelSet_flux_model_o
       _ = _ := by
         rw [integral_const, measureReal_restrict_apply_univ, smul_eq_mul]
         ring
-  have hflux := integral_lt_sublevel_laplacian_eq_levelSet_normGrad_of_isCompact
+  have hflux := Analysis.Integration.DivergenceTheorem.integral_lt_sublevel_laplacian_eq_levelSet_normGrad_of_isCompact
     I g f a hreg hcompact
   change (∫ x in U, ΔG g f x ∂μ) = _ at hflux
   rw [hflux] at htrace
@@ -90,7 +90,7 @@ theorem normalizedGradientRicciSoliton_integral_scalar_eq_volume_sub_levelSet_fl
         (riemannianVolumeMeasure (I := I) (M := M) g).real {x | f x < a} -
       ∫ y : LevelSetSpace f a, Real.sqrt (normGradSqFun g f y.1)
         ∂(riemannianVolumeMeasure (I := 𝓘(ℝ, MorseModel m))
-          (M := LevelSetSpace f a) (levelSetMetric I g f a f.contMDiff hreg)) := by
+          (M := LevelSetSpace f a) (DifferentialGeometry.Geometry.Boundary.levelSetMetric I g f a f.contMDiff hreg)) := by
   simpa only [mul_one] using
     gradientRicciSoliton_integral_scalar_eq_volume_sub_levelSet_flux_model_of_isCompact
       h.2.1 a hreg hcompact
@@ -133,7 +133,7 @@ theorem gradientRicciSoliton_integral_scalar_eq_volume_sub_levelSet_flux_of_isCo
         (riemannianVolumeMeasure (I := I) (M := M) g).real {x | f x < a} -
       ∫ y : LevelSetSpace f a, Real.sqrt (normGradSqFun g f y.1)
         ∂(riemannianVolumeMeasure (I := 𝓘(ℝ, MorseModel m)) (M := LevelSetSpace f a)
-          (levelSetMetric J (g.transContinuousLinearEquiv e) f a hfJ hregJ)) := by
+          (DifferentialGeometry.Geometry.Boundary.levelSetMetric J (g.transContinuousLinearEquiv e) f a hfJ hregJ)) := by
   let e : E ≃L[ℝ] MorseModel (m + 1) :=
     ContinuousLinearEquiv.ofFinrankEq (hdim.trans (Module.finrank_fin_fun ℝ).symm)
   let J := I.transContinuousLinearEquiv e
@@ -157,7 +157,7 @@ theorem gradientRicciSoliton_integral_scalar_eq_volume_sub_levelSet_flux_of_isCo
   have hgrad : normGradSqFun (g.transContinuousLinearEquiv e) (fJ : M → ℝ) = normGradSqFun g f := by
     funext x
     exact normGradSqFun_transContinuousLinearEquiv g e f x (f.contMDiff.mdifferentiableAt (by simp))
-  have hvol := riemannianVolumeMeasure_transContinuousLinearEquiv g e
+  have hvol := Analysis.Integration.Measure.riemannianVolumeMeasure_transContinuousLinearEquiv g e
   have hn : Module.finrank ℝ (MorseModel (m + 1)) = Module.finrank ℝ E := by
     rw [hdim]
     exact Module.finrank_fin_fun ℝ
@@ -190,7 +190,7 @@ theorem normalizedGradientRicciSoliton_integral_scalar_eq_volume_sub_levelSet_fl
         (riemannianVolumeMeasure (I := I) (M := M) g).real {x | f x < a} -
       ∫ y : LevelSetSpace f a, Real.sqrt (normGradSqFun g f y.1)
         ∂(riemannianVolumeMeasure (I := 𝓘(ℝ, MorseModel m)) (M := LevelSetSpace f a)
-          (levelSetMetric J (g.transContinuousLinearEquiv e) f a hfJ hregJ)) := by
+          (DifferentialGeometry.Geometry.Boundary.levelSetMetric J (g.transContinuousLinearEquiv e) f a hfJ hregJ)) := by
   let m := Module.finrank ℝ E - 1
   have hdim : Module.finrank ℝ E = m + 1 :=
     (Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr (NeZero.ne (Module.finrank ℝ E)))).symm

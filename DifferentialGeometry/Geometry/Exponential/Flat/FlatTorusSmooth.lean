@@ -13,11 +13,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.ClosedSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -42,8 +41,8 @@ theorem riemannOp_eq_zero_of_flat (h : SmoothRiemannianMetric (𝓡 2) Z)
   rw [← hEq, hflat] at hpos
   exact lt_irrefl 0 hpos
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem nonempty_diffeomorph_torus_of_flat (o : ManifoldOrientation (𝓡 2) Z 2)
     (h : SmoothRiemannianMetric (𝓡 2) Z)
     (hflat : ∀ x (v w z u : TangentSpace (𝓡 2) x), metricRm04StandardAt h x v w z u = 0) :
@@ -62,4 +61,4 @@ theorem nonempty_diffeomorph_torus_of_flat (o : ManifoldOrientation (𝓡 2) Z 2
   exact nonempty_diffeomorph_addCircle_prod_of_flat (I := 𝓡 2) (by simp) o h hEg
     (riemannOp_eq_zero_of_flat h hflat)
 
-end DifferentialGeometry.Geometry.ClosedSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

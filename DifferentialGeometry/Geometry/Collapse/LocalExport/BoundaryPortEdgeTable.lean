@@ -10,20 +10,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -46,7 +44,7 @@ theorem stage_table_full_marker (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000
       (letI := inducedMetricSpace S.completion.metric
        dist x i.1 < 100 * Δ * S.rho i.1) →
       |S.edgeEta i.1 x| ≤ 8 * Δ → S.edgeHeightRaw x ≤ 8 * Δ →
-      ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
+      ‖(S.rho i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
         S.edgeModelOf i (sgnf i) (cf i) (S.edgeEta i.1 x)‖ < eg)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 100 * Δ * S.rho (jref x).1) ∧
@@ -65,7 +63,7 @@ theorem stage_table_full_marker (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000
               then rpre ⟨_, hpT⟩ else x₀)))).Nonempty →
         S.markerCLM m y = S.rho (S.markerCentre m) ∧
         ∀ v : ℝ, ((fderiv ℝ
-            (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+            (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.edgeStageModel sgnf cf (jref ⟨y, hy⟩).1)
           (S.edgeEta (jref ⟨y, hy⟩).1 (pre ⟨y, hy⟩)) v) (S.markerTag m)).snd = 0 := by
   intro εc σ' hε hσ hσε x₀ m hm p hp y hy hwin
@@ -112,7 +110,7 @@ theorem stage_table_zero_block (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 10000
               then rpre ⟨_, hpT⟩ else x₀)))).Nonempty →
         S.zeroBlockCLM k y = 0 ∧
         ∀ v : ℝ, (fderiv ℝ
-            (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+            (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.edgeStageModel sgnf cf (jref ⟨y, hy⟩).1)
           (S.edgeEta (jref ⟨y, hy⟩).1 (pre ⟨y, hy⟩)) v) (S.zeroTag k) = 0 := by
   intro εc σ' hε hσε x₀ k p hp hρp y hy hwin
@@ -157,10 +155,10 @@ theorem port_edge_interior_table {Γ sg eg : ℝ} (hΓ : 0 < Γ)
       0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
       S.SeparatedCollarZero →
       letI := inducedMetricSpace S.completion.metric
-      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-          BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
+      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
         (rpre : (actualSlots S).stageCloudEnlarged 1 → W.pieceInterior ⊤)
         (pre : (actualSlots S).stageCloud 1 → W.pieceInterior ⊤)
         (ref : (actualSlots S).stageCloud 1 → W.pieceInterior ⊤),
@@ -170,17 +168,17 @@ theorem port_edge_interior_table {Γ sg eg : ℝ} (hΓ : 0 < Γ)
       (∀ a ∈ S.stageCentres 1, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
         ∀ x : W.pieceInterior ⊤, (dist x a < 100 * Δ * S.rho a ∧ |S.edgeEta a x| ≤ 8 * Δ ∧
           S.edgeHeightRaw x ≤ 8 * Δ) →
-          Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x)) =
+          Pc a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn x)) =
             S.edgeEta a x) ∧
       (∀ a ∈ S.stageCentres 1, ∀ u,
-        blockRestrict (S.stageTags 1) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
+        DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
       (∀ a ∈ S.stageCentres 1, ∀ x : W.pieceInterior ⊤, (dist x a < 100 * Δ * S.rho a ∧
         |S.edgeEta a x| ≤ 8 * Δ ∧ S.edgeHeightRaw x ≤ 8 * Δ) →
-        ‖(S.rho a)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
+        ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
             (Kint a ∘ Ψ a) (S.edgeEta a x)‖ < eg ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x,
           ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (fun y => blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
+              (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
               fderiv ℝ (Kint a ∘ Ψ a) (S.edgeEta a x) (mvfderiv 𝓘(ℝ, E3) (S.edgeEta a) x
                 w)‖ ≤
             eg * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧

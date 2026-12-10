@@ -814,7 +814,7 @@ theorem isCombinatorialManifold_two_of_homeomorph_sphere_prod
       (isConnected_univ (α := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)).prod
         (isConnected_univ (α := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1))
   let _ : ConnectedSpace M := connectedSpace_iff_univ.mpr hprod
-  exact isCombinatorialManifold_two_of_homeomorph_closed_surface K ψ
+  exact Surface.Recognition.isCombinatorialManifold_two_of_homeomorph_closed_surface K ψ
 
 end Complex3
 

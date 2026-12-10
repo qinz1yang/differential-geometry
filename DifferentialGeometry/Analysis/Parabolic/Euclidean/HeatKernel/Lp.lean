@@ -10,11 +10,10 @@ noncomputable section
 open MeasureTheory
 open scoped RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace SpecialFunctions
+namespace DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel
 
-open DifferentialGeometry.Analysis.Parabolic.Euclidean
+
+
 
 variable {V : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -86,8 +85,8 @@ theorem heatKernel_pow_integral {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
       rw [mul_assoc]
     _ = _ := by rw [heatScale_factor (V := V) ht]
 
-end SpecialFunctions
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel
 
 end

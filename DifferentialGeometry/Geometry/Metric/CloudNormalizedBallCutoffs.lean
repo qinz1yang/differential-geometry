@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 section
 
 universe u
@@ -55,7 +55,7 @@ theorem exists_uniform_cloud_normalized_ballCutoff_bounds
   refine ⟨B, hB, ?_⟩
   intro H _ _ S T hST hS r P _ hdim rmin R δ hrmin hlower hupper hδ hδsmall hscale hcloud
   obtain ⟨I, hIS, hI, hdisj, hcover, hcount⟩ :=
-    DifferentialGeometry.MetricGeometry.exists_finite_disjoint_scale_cover_of_hausdorffEDist_le
+    DifferentialGeometry.Geometry.Metric.exists_finite_disjoint_scale_cover_of_hausdorffEDist_le
       S T hST hS r P hrmin hlower hupper hC hδ hδsmall hscale hcloud
   refine ⟨I, hI, hIS, hdisj, hcover, ?_⟩
   intro m x₀ hx₀ v hv j hj z hz
@@ -128,9 +128,9 @@ theorem exists_uniform_cloud_normalized_ballCutoff_bounds
     isOpen_ball hρ hr₀ hactiveI hscaleI hcoverI j hj z hz
 
 end
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 section
 
 universe u
@@ -245,4 +245,4 @@ theorem exists_uniform_large_cloud_normalized_ballCutoff_bounds
     nlinarith [mul_pos hbpos hi']
 
 end
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

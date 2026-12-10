@@ -9,7 +9,6 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Metric
 

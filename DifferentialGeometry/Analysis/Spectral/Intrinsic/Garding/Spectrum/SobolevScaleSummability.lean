@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -21,11 +20,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,7 +40,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 noncomputable def oneMinusConnLapSmooth
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     SmoothCcTensor g r s :=
-  T - rawTensorConnLapSmooth (I := I) g r s T
+  T - DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -54,7 +52,7 @@ omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
         rawTensorConnLap (I := I) g r s (fun z : M => T.toSection z) x := by
   unfold oneMinusConnLapSmooth
   rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    rawTensorConnLapSmooth_toSection_apply]
+    DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
 
 noncomputable def oneMinusConnLapSmoothIter
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -97,80 +95,80 @@ omit [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_toL2_inner_eq_h1_two
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) :
     ⟪((oneMinusConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :
-          TensorL2 0 2 g),
-        (v : TensorL2 0 2 g)⟫_ℝ =
-      ⟪smoothToTensorH1Compl (I := I) (M := M) g 0 2 ⟨T⟩,
-        smoothToTensorH1Compl (I := I) (M := M) g 0 2 ⟨v⟩⟫_ℝ := by
+          Integration.L2.Hilbert.TensorL2 0 2 g),
+        (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ =
+      ⟪H1Compl.smoothToTensorH1Compl (I := I) (M := M) g 0 2 ⟨T⟩,
+        H1Compl.smoothToTensorH1Compl (I := I) (M := M) g 0 2 ⟨v⟩⟫_ℝ := by
   have h_rhs :
-      ⟪smoothToTensorH1Compl (I := I) (M := M) g 0 2 ⟨T⟩,
-          smoothToTensorH1Compl (I := I) (M := M) g 0 2 ⟨v⟩⟫_ℝ =
-        ⟪(T : TensorL2 0 2 g), (v : TensorL2 0 2 g)⟫_ℝ +
+      ⟪H1Compl.smoothToTensorH1Compl (I := I) (M := M) g 0 2 ⟨T⟩,
+          H1Compl.smoothToTensorH1Compl (I := I) (M := M) g 0 2 ⟨v⟩⟫_ℝ =
+        ⟪(T : Integration.L2.Hilbert.TensorL2 0 2 g), (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ +
           ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     rw [smoothToTensorH1Compl_apply, smoothToTensorH1Compl_apply,
       UniformSpace.Completion.inner_coe, SmoothCcTensorH1.inner_def,
       tensorH1Inner_def]
-    rw [show tensorL2Inner (I := I) (M := M) g 0 2
+    rw [show Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
             (⟨T⟩ : SmoothCcTensorH1 g 0 2).toCcTensor.toFun
             (⟨v⟩ : SmoothCcTensorH1 g 0 2).toCcTensor.toFun =
-          ⟪(T : TensorL2 0 2 g), (v : TensorL2 0 2 g)⟫_ℝ by
+          ⟪(T : Integration.L2.Hilbert.TensorL2 0 2 g), (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ by
         rw [UniformSpace.Completion.inner_coe]
         exact (SmoothCcTensor.inner_def _ _).symm]
   rw [h_rhs]
   have h_dir :
       ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        tensorL2Inner (I := I) (M := M) g 0 (2 + 1)
-          (covGrad (I := I) (M := M) g 0 2 T).toFun
-          (covGrad (I := I) (M := M) g 0 2 v).toFun :=
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (2 + 1)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T).toFun
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 v).toFun :=
     (tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
       (I := I) (M := M) g 0 2 T v).symm
   have h_green :
-      tensorL2Inner (I := I) (M := M) g 0 (2 + 1)
-          (covGrad (I := I) (M := M) g 0 2 T).toFun
-          (covGrad (I := I) (M := M) g 0 2 v).toFun =
-        - tensorL2Inner (I := I) (M := M) g 0 2
-            (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun :=
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (2 + 1)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T).toFun
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 v).toFun =
+        - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun :=
     green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
       (I := I) (M := M) g T v
   have h_lhs :
       ⟪((oneMinusConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :
-            TensorL2 0 2 g),
-          (v : TensorL2 0 2 g)⟫_ℝ =
-        tensorL2Inner (I := I) (M := M) g 0 2
+            Integration.L2.Hilbert.TensorL2 0 2 g),
+          (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ =
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
             (oneMinusConnLapSmooth (I := I) g 0 2 T).toFun v.toFun := by
     rw [UniformSpace.Completion.inner_coe]
     exact SmoothCcTensor.inner_def _ _
   have h_l2_Tv :
-      ⟪(T : TensorL2 0 2 g), (v : TensorL2 0 2 g)⟫_ℝ =
-        tensorL2Inner (I := I) (M := M) g 0 2 T.toFun v.toFun := by
+      ⟪(T : Integration.L2.Hilbert.TensorL2 0 2 g), (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ =
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 T.toFun v.toFun := by
     rw [UniformSpace.Completion.inner_coe]
     exact SmoothCcTensor.inner_def _ _
   have h_split :
-      tensorL2Inner (I := I) (M := M) g 0 2
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 T).toFun v.toFun =
-        tensorL2Inner (I := I) (M := M) g 0 2 T.toFun v.toFun -
-          tensorL2Inner (I := I) (M := M) g 0 2
-            (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun := by
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 T.toFun v.toFun -
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun := by
     have h_coe :
         ⟪((oneMinusConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :
-              TensorL2 0 2 g),
-            (v : TensorL2 0 2 g)⟫_ℝ =
-          ⟪(T : TensorL2 0 2 g), (v : TensorL2 0 2 g)⟫_ℝ -
-            ⟪((rawTensorConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :
-                TensorL2 0 2 g),
-              (v : TensorL2 0 2 g)⟫_ℝ := by
+              Integration.L2.Hilbert.TensorL2 0 2 g),
+            (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ =
+          ⟪(T : Integration.L2.Hilbert.TensorL2 0 2 g), (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ -
+            ⟪((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :
+                Integration.L2.Hilbert.TensorL2 0 2 g),
+              (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ := by
       rw [show (oneMinusConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) =
-            T - rawTensorConnLapSmooth (I := I) g 0 2 T from rfl,
+            T - DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T from rfl,
         UniformSpace.Completion.coe_sub, inner_sub_left]
     rw [← h_lhs, h_coe]
-    rw [show ⟪(T : TensorL2 0 2 g), (v : TensorL2 0 2 g)⟫_ℝ =
-          tensorL2Inner (I := I) (M := M) g 0 2 T.toFun v.toFun by
+    rw [show ⟪(T : Integration.L2.Hilbert.TensorL2 0 2 g), (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ =
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 T.toFun v.toFun by
         rw [UniformSpace.Completion.inner_coe]; exact SmoothCcTensor.inner_def _ _]
-    rw [show ⟪((rawTensorConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :
-            TensorL2 0 2 g), (v : TensorL2 0 2 g)⟫_ℝ =
-          tensorL2Inner (I := I) (M := M) g 0 2
-            (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun by
+    rw [show ⟪((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :
+            Integration.L2.Hilbert.TensorL2 0 2 g), (v : Integration.L2.Hilbert.TensorL2 0 2 g)⟫_ℝ =
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun by
         rw [UniformSpace.Completion.inner_coe]; exact SmoothCcTensor.inner_def _ _]
   rw [h_lhs, h_split, h_l2_Tv, h_dir, h_green]
   ring
@@ -179,36 +177,36 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorParseval_l2Coeff_ofCompact_sq
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u : TensorL2 r s g) :
-    ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
-        (tensorL2Coeff (I := I) (M := M) h_compact u i) ^ 2 =
+    (u : Integration.L2.Hilbert.TensorL2 r s g) :
+    ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
+        (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) h_compact u i) ^ 2 =
       ‖u‖ ^ 2 := by
-  simpa only [tensorL2Coeff_eq_inner] using
+  simpa only [Tensor.SobolevScale.tensorL2Coeff_eq_inner] using
     HilbertBasis.tsum_sq_inner_eq_norm_sq
-      (tensorResolventHilbertEigenbasisSigma (I := I) (M := M) h_compact) u
+      (Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma (I := I) (M := M) h_compact) u
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_tensorSobolevWeight_of_even
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ)
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → ℝ)
     {a : ℝ} {k : ℕ} (hak : a ≤ (2 * k : ℕ))
-    (h2k : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
+    (h2k : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
       g r s =>
-      tensorSobolevWeight (I := I) (M := M) i (2 * k : ℕ) * (c i) ^ 2)) :
-    Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (2 * k : ℕ) * (c i) ^ 2)) :
+    Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r
       s =>
-      tensorSobolevWeight (I := I) (M := M) i a * (c i) ^ 2) := by
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * (c i) ^ 2) := by
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) h2k
-  · have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i a
+  · have hw : 0 ≤ Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a :=
+      Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a
     positivity
   · have hmono :
-        tensorSobolevWeight (I := I) (M := M) i a ≤
-          tensorSobolevWeight (I := I) (M := M) i (2 * k : ℕ) :=
-      tensorSobolevWeight_mono (I := I) (M := M) i hak
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a ≤
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (2 * k : ℕ) :=
+      Tensor.SobolevScale.Embedding.Inclusion.tensorSobolevWeight_mono (I := I) (M := M) i hak
     exact mul_le_mul_of_nonneg_right hmono (sq_nonneg _)
 
 end Spectral

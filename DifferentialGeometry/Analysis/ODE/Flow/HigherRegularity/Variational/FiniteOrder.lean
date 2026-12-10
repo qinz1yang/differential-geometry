@@ -647,7 +647,7 @@ theorem Z_eq_variationalLinearMapAt
   intro δ
   have h_Z_solution := isVariationalSolutionOn_apply (T := T) (Z := Z) hZ_initial hZ_deriv δ
   have h_var_solution := variationalSolutionFun_isSolution hT hM hMT hA_cont hA_bd δ
-  have h_eq := IsVariationalSolutionOn.unique_Icc hT hA_cont h_Z_solution h_var_solution
+  have h_eq := C1Regularity.unique_Icc hT hA_cont h_Z_solution h_var_solution
   have hZδ_t : Z t δ
       = variationalSolutionFun (f := f) (α := α) (t₀ := t₀) hT hM hMT hA_cont hA_bd δ t :=
     h_eq ht
@@ -840,7 +840,7 @@ section VariationalLinearMapCongr
 variable {f : ℝ → E → E} {α₁ α₂ : ℝ → E} {t₀ : ℝ}
 
 omit [CompleteSpace E] in
-theorem IsVariationalSolutionOn.congr_central
+theorem HigherRegularity.Variational.congr_central
     {T : ℝ} {δ : E} {y : ℝ → E}
     (hαeq : EqOn α₁ α₂ (Icc (t₀ - T) (t₀ + T)))
     (hy : IsVariationalSolutionOn f α₁ δ t₀ y (Icc (t₀ - T) (t₀ + T))) :
@@ -866,8 +866,8 @@ theorem variationalLinearMapAt_congr_central
   have h₂ := variationalSolutionFun_isSolution hT hM hMT hA_cont₂ hA_bd₂ δ
   have h₁' : IsVariationalSolutionOn f α₂ δ t₀
       (variationalSolutionFun hT hM hMT hA_cont₁ hA_bd₁ δ) (Icc (t₀ - T) (t₀ + T)) :=
-    IsVariationalSolutionOn.congr_central hαeq h₁
-  have h_eq := IsVariationalSolutionOn.unique_Icc hT hA_cont₂ h₁' h₂
+    HigherRegularity.Variational.congr_central hαeq h₁
+  have h_eq := C1Regularity.unique_Icc hT hA_cont₂ h₁' h₂
   rw [variationalLinearMapAt_apply, variationalLinearMapAt_apply]
   exact h_eq ht
 

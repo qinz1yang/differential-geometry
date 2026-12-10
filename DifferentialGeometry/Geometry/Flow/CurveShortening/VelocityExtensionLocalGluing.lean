@@ -12,11 +12,10 @@ open Bundle Manifold Set Filter
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E]
@@ -30,10 +29,10 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempt
   [SigmaCompactSpace M] in
 def LoopFamilyVelocityExtensionOn (γ : ℝ → ContinuousFreeLoop M) (a b : ℝ)
     (O : Set (ℝ × M)) (X : ℝ → (p : M) → TangentSpace I p) : Prop :=
-  (∀ t ∈ Ico a b, ∀ z : Surgery.Topology.Circle, (t, γ t z) ∈ O →
+  (∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, (t, γ t z) ∈ O →
     HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Ici t) t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z)))) ∧
-  ∀ t ∈ Ioc a b, ∀ z : Surgery.Topology.Circle, (t, γ t z) ∈ O →
+  ∀ t ∈ Ioc a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, (t, γ t z) ∈ O →
     HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Iic t) t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z)))
 
@@ -51,7 +50,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempt
   [SigmaCompactSpace M] in
 def LoopFamilyVelocityExtensionLocalCover (γ : ℝ → ContinuousFreeLoop M) (a b : ℝ) : Prop :=
   ∀ t ∈ Icc a b, ∀ x : ℝ,
-    LoopFamilyVelocityExtensionLocalAt (I := I) γ a b (t, γ t (x : Surgery.Topology.Circle))
+    LoopFamilyVelocityExtensionLocalAt (I := I) γ a b (t, γ t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] hBoundary hT2 hCompact
   hNonempty [SigmaCompactSpace M] in
@@ -59,7 +58,7 @@ theorem loopFamilyVelocityExtensionOn_value_unique {O O' : Set (ℝ × M)}
     {X X' : ℝ → (p : M) → TangentSpace I p}
     (hX : LoopFamilyVelocityExtensionOn (I := I) γ a b O X)
     (hX' : LoopFamilyVelocityExtensionOn (I := I) γ a b O' X')
-    {t : ℝ} (ht : t ∈ Ico a b) {z : Surgery.Topology.Circle}
+    {t : ℝ} (ht : t ∈ Ico a b) {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle}
     (hmem : (t, γ t z) ∈ O) (hmem' : (t, γ t z) ∈ O') :
     X t (γ t z) = X' t (γ t z) :=
   DifferentialGeometry.Geometry.hasMFDerivWithinAt_smulRight_value_unique (I := I)
@@ -71,7 +70,7 @@ theorem loopFamilyVelocityExtensionOn_value_unique' {O O' : Set (ℝ × M)}
     {X X' : ℝ → (p : M) → TangentSpace I p}
     (hX : LoopFamilyVelocityExtensionOn (I := I) γ a b O X)
     (hX' : LoopFamilyVelocityExtensionOn (I := I) γ a b O' X')
-    {t : ℝ} (ht : t ∈ Ioc a b) {z : Surgery.Topology.Circle}
+    {t : ℝ} (ht : t ∈ Ioc a b) {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle}
     (hmem : (t, γ t z) ∈ O) (hmem' : (t, γ t z) ∈ O') :
     X t (γ t z) = X' t (γ t z) :=
   DifferentialGeometry.Geometry.hasMFDerivWithinAt_smulRight_value_unique (I := I)
@@ -83,7 +82,7 @@ theorem loopFamilyVelocityExtension_of_localCover
     (h : LoopFamilyVelocityExtensionLocalCover (I := I) γ a b) :
     LoopFamilyVelocityExtension (I := I) a b γ := by
   classical
-  set F : ℝ × ℝ → ℝ × M := fun p => (p.2, γ p.2 (p.1 : Surgery.Topology.Circle)) with hF
+  set F : ℝ × ℝ → ℝ × M := fun p => (p.2, γ p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) with hF
   set P : Set (ℝ × ℝ) := Icc (0 : ℝ) 1 ×ˢ Icc a b with hP
   set K : Set (ℝ × M) := F '' P with hK
   have hFcont : ContinuousOn F P := by
@@ -141,7 +140,7 @@ theorem loopFamilyVelocityExtension_of_localCover
     have htIcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
     have hqK : (t, γ t z) ∈ K := by
       refine ⟨(x, t), ⟨hx, htIcc⟩, ?_⟩
-      change (t, γ t (x : Surgery.Topology.Circle)) = (t, γ t z)
+      change (t, γ t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = (t, γ t z)
       rw [hxz]
     obtain ⟨p, hps, hqp⟩ := mem_iUnion₂.mp (hs hqK)
     have hval : ∀ o, (t, γ t z) ∈ U o → Y o t (γ t z) = X p t (γ t z) := by
@@ -171,7 +170,7 @@ theorem loopFamilyVelocityExtension_of_localCover
     have htIcc : t ∈ Icc a b := ⟨ht.1.le, ht.2⟩
     have hqK : (t, γ t z) ∈ K := by
       refine ⟨(x, t), ⟨hx, htIcc⟩, ?_⟩
-      change (t, γ t (x : Surgery.Topology.Circle)) = (t, γ t z)
+      change (t, γ t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = (t, γ t z)
       rw [hxz]
     obtain ⟨p, hps, hqp⟩ := mem_iUnion₂.mp (hs hqK)
     have hval : ∀ o, (t, γ t z) ∈ U o → Y o t (γ t z) = X p t (γ t z) := by
@@ -245,4 +244,4 @@ theorem loopFamilyVelocityExtensionProperty_iff_localCover :
       loopFamilyVelocityExtensionLocalCover_of_velocityExtension (I := I) (h γ hγ hi hemb),
     fun h => loopFamilyVelocityExtensionProperty_of_localCover (I := I) h⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

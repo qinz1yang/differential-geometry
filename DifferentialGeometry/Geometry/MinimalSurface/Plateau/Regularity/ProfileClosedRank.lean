@@ -14,7 +14,6 @@ noncomputable section
 open Set Metric Manifold Bundle TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry

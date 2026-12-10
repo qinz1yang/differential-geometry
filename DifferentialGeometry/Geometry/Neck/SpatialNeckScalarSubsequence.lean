@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardSubsequence
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 
@@ -13,14 +13,14 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul
 open scoped Manifold ContDiff _root_.Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -32,9 +32,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I N]
 
 theorem SpatialNeckSideData.exists_scalar_bounded_subsequence
-    {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (D : ∀ i : ℕ, SpatialNeckSideData (W i))
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -51,7 +51,7 @@ theorem SpatialNeckSideData.exists_scalar_bounded_subsequence
     by_contra! hno
     have hcompact := isCompact_rayBusemannSublevel h hEnorm hsec
       (centers 0) (k := 0)
-    have heq : rayBusemannSublevel (centers 0) 0 = univ := by
+    have heq : SoulConvexCore.rayBusemannSublevel (centers 0) 0 = univ := by
       apply eq_univ_of_forall
       intro q c hc _hc0
       exact False.elim (hno c hc)
@@ -80,9 +80,9 @@ theorem SpatialNeckSideData.exists_scalar_bounded_subsequence
       (hcores (hphi (Nat.succ_pos n)).ne) (horder n)
 
 theorem exists_scalarBounded_spatialNeck_subsequence
-    {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h)
@@ -102,9 +102,9 @@ theorem exists_scalarBounded_spatialNeck_subsequence
     hsec.toNonnegative hcores' hescape
 
 theorem not_tendsto_scalar_of_disjoint_escaping_necks
-    {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h)
@@ -119,4 +119,4 @@ theorem not_tendsto_scalar_of_disjoint_escaping_necks
   rintro _ ⟨n, rfl⟩
   exact hbound n
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck

@@ -14,7 +14,6 @@ open Set Metric Topology Schoenflies
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Topology.PlanarJordan
 
 theorem exists_openPartialHomeomorph_ball_of_closedBall_embedding
     {S : Type*} [TopologicalSpace S] [ChartedSpace Plane S]

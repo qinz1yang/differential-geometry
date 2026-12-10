@@ -13,14 +13,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.Regularity
 
 open _root_.Bundle Set
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -41,7 +39,7 @@ theorem chartGramOnE_contDiffOn_of_contMDiffOn
       (J ×ˢ (Set.univ : Set M))) (α : M)
     (i j : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
-      (fun p : Real × E => chartGramOnE (I := I) (g p.1) α i j p.2)
+      (fun p : Real × E => Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2)
       (J ×ˢ interior (extChartAt I α).target) := by
   classical
   let e := trivializationAt E (TangentSpace I : M → Type _) α
@@ -88,11 +86,11 @@ theorem chartGram_jet_continuousOn_of_contMDiffOn
     ContinuousOn
       (fun q : Real × M =>
         iteratedFDeriv Real k
-          (chartGramOnE (I := I) (g q.1) α i j)
+          (Coordinates.chartGramOnE (I := I) (g q.1) α i j)
           (extChartAt I α q.2)) S := by
   have hF := chartGramOnE_contDiffOn_of_contMDiffOn (I := I) g hg α i j
   have hcore := (DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn
-    (G := fun t y => chartGramOnE (I := I) (g t) α i j y)
+    (G := fun t y => Coordinates.chartGramOnE (I := I) (g t) α i j y)
     isOpen_interior hF k).continuousOn
   have hΨcont : ContinuousOn (fun q : Real × M => (q.1, extChartAt I α q.2)) S :=
     continuous_fst.continuousOn.prodMk
@@ -114,11 +112,11 @@ theorem chartGramPartialOnE_contDiffOn_of_contMDiffOn
     (α : M) (m i j : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
       (fun p : Real × E =>
-        partialDeriv (E := E) m (chartGramOnE (I := I) (g p.1) α i j) p.2)
+        partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) (g p.1) α i j) p.2)
       (J ×ˢ interior (extChartAt I α).target) := by
   have hF := chartGramOnE_contDiffOn_of_contMDiffOn (I := I) g hg α i j
   have hfd := DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
-    (G := fun t y => chartGramOnE (I := I) (g t) α i j y)
+    (G := fun t y => Coordinates.chartGramOnE (I := I) (g t) α i j y)
     hJ isOpen_interior hF
   exact (hfd.clm_apply (contDiffOn_const (c := chartModelBasis E m))).congr fun _ _ => rfl
 
@@ -138,7 +136,7 @@ theorem chartInvGramOnE_contDiffOn_of_contMDiffOn
   classical
   let A : Real × E →
       Matrix (Fin (Module.finrank Real E)) (Fin (Module.finrank Real E)) Real :=
-    fun p => Matrix.of fun i j => chartGramOnE (I := I) (g p.1) α i j p.2
+    fun p => Matrix.of fun i j => Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2
   have hA : ∀ i j, ContDiffOn Real ∞ (fun p : Real × E => A p i j)
       (J ×ˢ interior (extChartAt I α).target) := by
     intro i j
@@ -152,11 +150,11 @@ theorem chartInvGramOnE_contDiffOn_of_contMDiffOn
       rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
       rwa [trivializationAt_baseSet_eq_chartAt_source]
     have hpos : 0 < (A p).det := by
-      rw [show A p = chartGramMatrix (I := I) (g p.1) α
+      rw [show A p = Coordinates.chartGramMatrix (I := I) (g p.1) α
           ((extChartAt I α).symm p.2) by
         ext i j
         rfl]
-      exact chartGramMatrix_det_pos (I := I) (g p.1) α hbase
+      exact Coordinates.chartGramMatrix_det_pos (I := I) (g p.1) α hbase
     exact ne_of_gt hpos
   have hinv := MetricFamilySmoothOn.matrixInv_entry_contDiffOn (A := A) hA hdet a b
   refine hinv.congr ?_
@@ -186,22 +184,22 @@ theorem chartChristoffelOnE_contDiffOn_of_contMDiffOn
       (J ×ˢ (Set.univ : Set M))) (hJ : UniqueDiffOn Real J)
     (α : M) (i j k : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
-      (fun p : Real × E => chartChristoffel (I := I) (g p.1) α i j k p.2)
+      (fun p : Real × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2)
       (J ×ˢ interior (extChartAt I α).target) := by
   classical
   rw [show (fun p : Real × E =>
-      chartChristoffel (I := I) (g p.1) α i j k p.2) =
+      ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2) =
       fun p : Real × E => (1 / 2 : Real) *
         ∑ l : Fin (Module.finrank Real E),
           chartInvGramOnE (I := I) (g p.1) α k l p.2 *
             (partialDeriv (E := E) i
-                (chartGramOnE (I := I) (g p.1) α l j) p.2 +
+                (Coordinates.chartGramOnE (I := I) (g p.1) α l j) p.2 +
               partialDeriv (E := E) j
-                (chartGramOnE (I := I) (g p.1) α l i) p.2 -
+                (Coordinates.chartGramOnE (I := I) (g p.1) α l i) p.2 -
               partialDeriv (E := E) l
-                (chartGramOnE (I := I) (g p.1) α i j) p.2) by
+                (Coordinates.chartGramOnE (I := I) (g p.1) α i j) p.2) by
     funext p
-    rw [chartChristoffel_def]
+    rw [ChartBridge.chartChristoffel_def]
     rfl]
   refine contDiffOn_const.mul (ContDiffOn.sum fun l _ => ?_)
   exact (chartInvGramOnE_contDiffOn_of_contMDiffOn (I := I) g hg α k l).mul
@@ -218,7 +216,7 @@ theorem chartChristoffelOnE_continuousOn_of_contMDiffOn
       (J ×ˢ (Set.univ : Set M))) (hJ : UniqueDiffOn Real J)
     (α : M) (i j k : Fin (Module.finrank Real E)) :
     ContinuousOn
-      (fun p : Real × E => chartChristoffel (I := I) (g p.1) α i j k p.2)
+      (fun p : Real × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2)
       (J ×ˢ interior (extChartAt I α).target) :=
   (chartChristoffelOnE_contDiffOn_of_contMDiffOn (I := I) g hg hJ α i j k).continuousOn
 
@@ -366,7 +364,7 @@ theorem gradient_continuousOn_of_contMDiffOn [I.Boundaryless]
     unfold gradChartLocal
     apply Finset.sum_congr rfl
     intro i _
-    rw [chartBasisVecFiber, Trivialization.symmL_apply _ hbase]
+    rw [Coordinates.Frame.chartBasisVecFiber, Trivialization.symmL_apply _ hbase]
   · intro q hq
     exact ⟨hq.1.1, hq.2.2⟩
 
@@ -407,7 +405,7 @@ private theorem leviCivitaLaplacianOnE_continuousOn
             (partialDeriv (E := E) i
                 (partialDeriv (E := E) j (scalarOnE (I := I) α ρ)) p.2 -
               ∑ k : Fin (Module.finrank Real E),
-                chartChristoffel (I := I) (g p.1) α i j k p.2 *
+                ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) α i j k p.2 *
                   partialDeriv (E := E) k (scalarOnE (I := I) α ρ) p.2))
       (J ×ˢ interior (extChartAt I α).target) := by
   classical
@@ -510,7 +508,7 @@ theorem leviCivitaLaplacian_continuousOn_of_contMDiffOn [I.Boundaryless] [T2Spac
 namespace MetricConnectionFamily
 
 omit [CompleteSpace E] in
-theorem heatOperatorWithDrift_continuousOn_of_contMDiffOn
+theorem _root_.DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily.heatOperatorWithDrift_continuousOn_of_contMDiffOn
     [I.Boundaryless] [T2Space M]
     (G : MetricConnectionFamily (I := I) (M := M) ℝ) {J : Set ℝ}
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -525,16 +523,16 @@ theorem heatOperatorWithDrift_continuousOn_of_contMDiffOn
       (J ×ˢ (Set.univ : Set M)))
     {ρ : M → ℝ} (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) :
     ContinuousOn (fun p : ℝ × M =>
-      heatOperatorWithDrift (I := I) G p.1 (X p.1) ρ p.2)
+      Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) ρ p.2)
       (J ×ˢ (Set.univ : Set M)) := by
   have hgrad := gradient_continuousOn_of_contMDiffOn G.metric hg hρ
   have hdrift : ContinuousOn (fun p : ℝ × M =>
-      driftTerm (I := I) G p.1 (X p.1) ρ p.2) (J ×ˢ (Set.univ : Set M)) := by
+      Family.driftTerm (I := I) G p.1 (X p.1) ρ p.2) (J ×ˢ (Set.univ : Set M)) := by
     intro p hp
     have hpair : ContinuousWithinAt
         (fun q : ℝ × M => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) q.2
           ((G.metric q.1).inner q.2 (X q.1 q.2)
-            (gradientAt (I := I) G q.1 ρ q.2)))
+            (Family.gradientAt (I := I) G q.1 ρ q.2)))
         (J ×ˢ (Set.univ : Set M)) p :=
       (hg.continuousOn p hp).clm_bundle_apply₂ (F₁ := E) (F₂ := E) (hX p hp) (hgrad p hp)
     simp only [FiberBundle.continuousWithinAt_totalSpace] at hpair
@@ -543,8 +541,8 @@ theorem heatOperatorWithDrift_continuousOn_of_contMDiffOn
     G.metric hg hJ hρ
   refine (hlap.add hdrift).congr ?_
   intro p hp
-  simp only [heatOperatorWithDrift, laplacianAt, hconn p.1 hp.1, Pi.add_apply]
+  simp only [Family.heatOperatorWithDrift, Family.laplacianAt, hconn p.1 hp.1, Pi.add_apply]
 
 end MetricConnectionFamily
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.Regularity

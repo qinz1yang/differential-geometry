@@ -38,7 +38,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology.Manifold
-open ThreeManifold.ConnectedSum.SeamOrientation
+open DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 
 private theorem orientation_map_or_map_neg_on
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -54,7 +54,7 @@ private theorem orientation_map_or_map_neg_on
   let oE := euclideanSmoothOrientation (EuclideanSpace ℝ (Fin 3)) stdOrientationModel
   let oM := smoothOrientationOfManifoldOrientation (𝓡 3)
     (reindexManifoldOrientation (𝓡 3) csIdx o)
-  have h := DifferentialGeometry.PartialDiffeomorph.tangentOrientationEquiv_eq_or_eq_neg_of_isPreconnected
+  have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentOrientationEquiv_eq_or_eq_neg_of_isPreconnected
     b oE oM hs hsource
   have hmap (x : (EuclideanSpace ℝ (Fin 3))) (hx : x ∈ s) :
       tangentOrientationEquiv

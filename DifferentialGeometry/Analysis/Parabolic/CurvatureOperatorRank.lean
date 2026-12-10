@@ -22,9 +22,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 
 private theorem reaction_null
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -148,7 +146,7 @@ theorem curvatureOperator_kernel_parallel_and_reaction_annihilated_of_constant_r
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t) :
     (∀ t ∈ Ioo a b,
@@ -194,7 +192,7 @@ theorem curvatureOperator_kernel_and_range_eq_of_constant_rank
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {x : M} {s t : ℝ} (hs : s ∈ Ioo a b) (ht : t ∈ Ioo a b) :
@@ -213,7 +211,7 @@ theorem curvatureOperator_kernel_and_range_eq_of_constant_rank
 
 theorem curvatureOperator_finrank_range_le_at_later_time
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -226,8 +224,8 @@ theorem curvatureOperator_finrank_range_le_at_later_time
         ℝ × M → TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -238,7 +236,7 @@ theorem curvatureOperator_finrank_range_le_at_later_time
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) (x y : M) :
@@ -274,7 +272,7 @@ theorem curvatureOperator_finrank_range_le_at_later_time
 
 theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -287,8 +285,8 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
         ℝ × M → TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -299,7 +297,7 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t) :
     (∀ t ∈ Ioc 0 T, ∀ x y,
@@ -323,7 +321,7 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
 
 theorem curvatureOperator_kernel_and_range_locally_constant_from_left
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -339,8 +337,8 @@ theorem curvatureOperator_kernel_and_range_locally_constant_from_left
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -351,7 +349,7 @@ theorem curvatureOperator_kernel_and_range_locally_constant_from_left
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) :
@@ -406,7 +404,7 @@ theorem curvatureOperator_kernel_and_range_locally_constant_from_left
 
 theorem curvatureOperator_deriv_annihilates_kernel_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -422,8 +420,8 @@ theorem curvatureOperator_deriv_annihilates_kernel_at_positive_time
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -434,7 +432,7 @@ theorem curvatureOperator_deriv_annihilates_kernel_at_positive_time
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) (x : M) (v : V x) (hv : A t x v = 0) :
@@ -450,7 +448,7 @@ theorem curvatureOperator_deriv_annihilates_kernel_at_positive_time
 
 theorem curvatureOperator_kernel_parallel_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -466,8 +464,8 @@ theorem curvatureOperator_kernel_parallel_at_positive_time
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -478,7 +476,7 @@ theorem curvatureOperator_kernel_parallel_at_positive_time
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) :
@@ -497,7 +495,7 @@ theorem curvatureOperator_kernel_parallel_at_positive_time
 
 theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -513,8 +511,8 @@ theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -525,7 +523,7 @@ theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) (x : M) (v : V x) (hv : A t x v = 0) :
@@ -565,7 +563,7 @@ theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
 theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
     (hF : Module.finrank ℝ F = 3)
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -581,8 +579,8 @@ theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -593,7 +591,7 @@ theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) (x : M) :
@@ -633,7 +631,7 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
       HasDerivWithinAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) (Ioc a b) t) :
     ∃ K : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞),
@@ -653,7 +651,7 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
   have hevolution' : ∀ x, HasDerivWithinAt (fun t ↦ A t x)
       (rawBundleEndomorphismConnLap (I := I) (g b) (cov b)
           (fun y ↦ A b y) x +
-        HomConnectionGen.homBundleCovariantDerivativeGen
+        HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V (cov b) (cov b) (fun y ↦ A b y) x (X b x) +
         Q x (A b x)) (Iic b) b := by
     intro x
@@ -692,9 +690,7 @@ noncomputable section
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 open CovariantDerivative
 open PositiveSystem
 open scoped ContDiff _root_.Manifold InnerProductSpace BigOperators
@@ -721,7 +717,7 @@ variable {V : M → Type uV} [TopologicalSpace (TotalSpace F V)]
 omit [CompleteSpace E] in
 theorem positive_time_rank_spreading
     [I.Boundaryless] [ConnectedSpace M] [Nonempty M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (cov : Real → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -758,7 +754,7 @@ theorem positive_time_rank_spreading
       deriv (fun s => A s x) t =
         rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y => A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y => A t y) x (X t x) +
           reaction t x (A t x)) :
     (∀ t ∈ Ioc 0 T, ∀ x y,
@@ -802,7 +798,7 @@ theorem positive_time_kernel_rigidity
       deriv (fun s => A s x) t =
         rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y => A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y => A t y) x (X t x) +
           reaction t x (A t x)) :
     And

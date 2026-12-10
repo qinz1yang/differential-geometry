@@ -11,8 +11,6 @@ noncomputable section
 
 open Set Bundle Manifold Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology
 
@@ -28,18 +26,18 @@ theorem gluedFamily_spatial_gram_jets
     (hG : ∀ (r : ℕ) (x₀ : E) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × E =>
-          iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+          iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
         (Icc 0 T ×ˢ interior (extChartAt 𝓘(ℝ, E) x₀).target))
     (hH : ∀ (r : ℕ) (x₀ : E) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × E =>
-          iteratedFDeriv ℝ r (chartGramOnE (H p.1) x₀ i j) p.2)
+          iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (H p.1) x₀ i j) p.2)
         (Icc 0 τ ×ˢ interior (extChartAt 𝓘(ℝ, E) x₀).target)) :
     ∀ (r : ℕ) (x₀ : E) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × E =>
           iteratedFDeriv ℝ r
-            (chartGramOnE (gluedFamily G H T p.1) x₀ i j) p.2)
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (gluedFamily G H T p.1) x₀ i j) p.2)
         (Icc 0 (T + τ) ×ˢ
           interior (extChartAt 𝓘(ℝ, E) x₀).target) := by
   intro r x₀ i j
@@ -53,7 +51,7 @@ theorem gluedFamily_spatial_gram_jets
   rw [htarget] at hGc hHc
   let f : ℝ × E → E [×r]→L[ℝ] ℝ := fun p =>
     iteratedFDeriv ℝ r
-      (chartGramOnE (gluedFamily G H T p.1) x₀ i j) p.2
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (gluedFamily G H T p.1) x₀ i j) p.2
   change ContinuousOn f (Icc 0 (T + τ) ×ˢ (univ : Set E))
   have hleftSlice (t : ℝ) (ht : t ∈ Icc 0 T) :
       gluedFamily G H T t = G t := by
@@ -81,9 +79,9 @@ theorem gluedFamily_spatial_gram_jets
     intro p hp
     change
       iteratedFDeriv ℝ r
-          (chartGramOnE (gluedFamily G H T p.1) x₀ i j) p.2 =
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (gluedFamily G H T p.1) x₀ i j) p.2 =
         iteratedFDeriv ℝ r
-          (chartGramOnE (H (p.1 - T)) x₀ i j) p.2
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (H (p.1 - T)) x₀ i j) p.2
     rw [gluedFamily_of_ge G H T hp.1.1]
   have hunion := hleft.union_of_isClosed hright
     (isClosed_Icc.prod isClosed_univ)
@@ -101,13 +99,13 @@ theorem gluedFamily_closed_regularity
       ∀ (r : ℕ) (x₀ : E) (i j : Fin (Module.finrank ℝ E)),
         ContinuousOn
           (fun p : ℝ × E =>
-            iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+            iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
           (Icc 0 T ×ˢ interior (extChartAt 𝓘(ℝ, E) x₀).target))
     (hHjets :
       ∀ (r : ℕ) (x₀ : E) (i j : Fin (Module.finrank ℝ E)),
         ContinuousOn
           (fun p : ℝ × E =>
-            iteratedFDeriv ℝ r (chartGramOnE (H p.1) x₀ i j) p.2)
+            iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (H p.1) x₀ i j) p.2)
           (Icc 0 τ ×ˢ interior (extChartAt 𝓘(ℝ, E) x₀).target))
     (hGright :
       ∀ t ∈ Ico 0 T, ∀ (x : E) (v w : TangentSpace 𝓘(ℝ, E) x),
@@ -125,12 +123,12 @@ theorem gluedFamily_closed_regularity
     (∀ (r : ℕ) (x₀ : E) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × E =>
-          iteratedFDeriv ℝ r (chartGramOnE (Q p.1) x₀ i j) p.2)
+          iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (Q p.1) x₀ i j) p.2)
         (Icc 0 (T + τ) ×ˢ
           interior (extChartAt 𝓘(ℝ, E) x₀).target)) ∧
     (∀ (x₀ : E) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Q p.1) x₀ p.2 i j)
+        (fun p : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (Q p.1) x₀ p.2 i j)
         (Icc 0 (T + τ) ×ˢ
           (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet)) ∧
     (∀ t ∈ Icc 0 (T + τ),

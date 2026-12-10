@@ -10,30 +10,30 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardMetricControl.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem initial_comparison
-    (S : SolutionFamily (I := 𝓡 3) (M := StandardMetricControl.E3)) (τ α K : ℝ) (hτ : 0 ≤ τ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3)) (τ α K : ℝ) (hτ : 0 ≤ τ)
     (hτα : τ ≤ α) (hK : 0 ≤ K)
-    (hpde : ∀ t ∈ Icc 0 τ, ∀ (x : StandardMetricControl.E3) (v w : TangentSpace (𝓡 3) x),
+    (hpde : ∀ t ∈ Icc 0 τ, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun r => (S.metric r).inner x v w)
         (-2 * ricciTensor (S.metric t) x v w) (Ici 0) t)
-    (hRm : ∀ t ∈ Icc 0 τ, ∀ x : StandardMetricControl.E3,
-      normSq0S (S.metric t) x 4 (nablaKRm04Field S t 0 x) ≤ K ^ 2) :
+    (hRm : ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
+      normSq0S (S.metric t) x 4 (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t 0 x) ≤ K ^ 2) :
     ∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ (S.metric 0) (S.metric t)
       (Real.exp (18 * K * α)) := by
   have hα : 0 ≤ α := hτ.trans hτα
   let Λ := Real.exp (18 * K * α)
   have hΛ : 1 ≤ Λ := Real.one_le_exp (by positivity)
-  have hric (t : ℝ) (ht : t ∈ Icc 0 τ) (x : StandardMetricControl.E3) (v : TangentSpace (𝓡 3) x) :
+  have hric (t : ℝ) (ht : t ∈ Icc 0 τ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3) (v : TangentSpace (𝓡 3) x) :
       |ricciTensor (S.metric t) x v v| ≤ (9 * K) * (S.metric t).inner x v v := by
-    have hh := ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hRm t ht x)
+    have hh := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hRm t ht x)
     simpa only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
       Real.sqrt_sq (hK), show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
   have hequiv (t : ℝ) (ht : t ∈ Icc 0 τ) :
@@ -63,24 +63,24 @@ theorem standard_metric_bounds_on_shorter_windows
       (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
       ∀ S : PartialStandardSolution, ∀ θ : ℝ, 0 ≤ θ → θ ≤ T →
         ENNReal.ofReal θ < S.lifetime →
-        (∀ t ∈ Icc 0 θ, ∀ x : StandardMetricControl.E3,
+        (∀ t ∈ Icc 0 θ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) →
         (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn univ
-          Geometry.Neck.StandardCap.metric (S.metric t) Λ) ∧
-        (∀ N : ℕ, ∀ t ∈ Icc 0 θ, ∀ x : StandardMetricControl.E3,
-          metricCovDerivNorm N (S.metric t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-        ∀ N : ℕ, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x : StandardMetricControl.E3,
-          metricDerivNorm N (S.metric s) (S.metric t) Geometry.Neck.StandardCap.metric x ≤
+          DifferentialGeometry.Geometry.Neck.metric (S.metric t) Λ) ∧
+        (∀ N : ℕ, ∀ t ∈ Icc 0 θ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
+          metricCovDerivNorm N (S.metric t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+        ∀ N : ℕ, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.Geometry.Neck.metric x ≤
             L N * |s - t| := by
   obtain ⟨A, _, hA⟩ := standard_initial_curvature_derivative_bounds
-  let V := fun N => completeCurvatureBoundOnSlab (Module.finrank ℝ StandardMetricControl.E3) N T K A
+  let V := fun N => completeCurvatureBoundOnSlab (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3) N T K A
   let κ := fun N => Real.sqrt (∑ k ∈ Finset.range (N + 1),
     (3 : ℝ) ^ ((2 + k) + 2) * (V N) ^ 2)
   have hκ (N : ℕ) : 0 ≤ κ N := Real.sqrt_nonneg _
   let Λ := Real.exp (18 * K * T)
   have hΛ : 1 ≤ Λ := Real.one_le_exp (by positivity)
   obtain ⟨C, L, hC, hL, hmetric⟩ := exists_uniform_shorter_initial_metric_time_bounds
-    (I := 𝓡 3) (M := StandardMetricControl.E3) T Λ hΛ κ hκ
+    (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3) T Λ hΛ κ hκ
   refine ⟨Λ, hΛ, C, L, hC, hL, ?_⟩
   intro S θ hθ hθα hθl hRm
   have hslab : Icc 0 θ ⊆ S.domain :=
@@ -90,22 +90,22 @@ theorem standard_metric_bounds_on_shorter_windows
     exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, (ENNReal.ofReal_le_ofReal hs.2.le).trans_lt hθl⟩
   have hgram := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric (Icc 0 θ)
-    (S.smooth.mono (prod_mono hslab subset_rfl))
+    (S.smooth.mono (_root_.Set.prod_mono hslab subset_rfl))
   have he := initial_comparison S.toSolutionOn θ T K hθ hθα hK
     (fun t ht => S.equation t (hslab ht))
     (fun t ht x => (Real.sqrt_le_iff.mp (hRm t ht x)).2)
-  have hjet (N k : ℕ) (hk : k ≤ N) (t : ℝ) (ht : t ∈ Icc 0 θ) (x : StandardMetricControl.E3) :
+  have hjet (N k : ℕ) (hk : k ≤ N) (t : ℝ) (ht : t ∈ Icc 0 θ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3) :
       Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k t x) ≤ V N := by
     have hh := curvature_bound_on_slab_of_complete_of_Ioo_regular θ hθ N K hK A
       (lifetimeInterval S.lifetime S.lifetime_pos) S.toSolutionOn S.isSolutionOn
       (S.complete 0 (hslab ⟨le_rfl, hθ⟩)) hslab hreg hgram
       (hRm) (fun j _ y => hA S j y) k hk t ht x
     exact hh.trans (completeCurvatureBoundOnSlab_mono_time _ N θ T K A hK hθ hθα)
-  have hShi (N : ℕ) : MovingShiBoundOn univ 0 θ (fun _ t => S.metric t) N (κ N) := by
+  have hShi (N : ℕ) : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn univ 0 θ (fun _ t => S.metric t) N (κ N) := by
     intro k hk _i t ht x _
     apply Real.sqrt_le_sqrt
     have hRm := (Real.sqrt_le_iff.mp (hjet N k hk t ht x)).2
-    have hh := ricTower_normSq_le S.toSolutionOn t k x
+    have hh := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le S.toSolutionOn t k x
     simp only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at hh
     apply (hh.trans (mul_le_mul_of_nonneg_left hRm (by positivity))).trans
     have hsum : (3 : ℝ) ^ ((2 + k) + 2) * (V N) ^ 2 ≤
@@ -117,7 +117,7 @@ theorem standard_metric_bounds_on_shorter_windows
   have hm := hmetric (lifetimeInterval S.lifetime S.lifetime_pos) θ hθ hθα hreg
     S.toSolutionOn S.isSolutionOn hgram he hShi
   have hecap : ∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn univ
-      Geometry.Neck.StandardCap.metric (S.metric t) Λ := by
+      DifferentialGeometry.Geometry.Neck.metric (S.metric t) Λ := by
     simpa only [PartialStandardSolution.toSolutionOn_metric, S.initial] using he
   refine ⟨hecap, ?_⟩
   simpa only [PartialStandardSolution.toSolutionOn_metric, S.initial] using hm
@@ -128,11 +128,11 @@ theorem standard_uniform_fixed_cap_metric_bounds :
       ∀ S : PartialStandardSolution, ∀ θ : ℝ, 0 ≤ θ → θ ≤ α →
         ENNReal.ofReal θ < S.lifetime →
         (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn univ
-          Geometry.Neck.StandardCap.metric (S.metric t) Λ) ∧
-        (∀ N : ℕ, ∀ t ∈ Icc 0 θ, ∀ x : StandardMetricControl.E3,
-          metricCovDerivNorm N (S.metric t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-        ∀ N : ℕ, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x : StandardMetricControl.E3,
-          metricDerivNorm N (S.metric s) (S.metric t) Geometry.Neck.StandardCap.metric x ≤
+          DifferentialGeometry.Geometry.Neck.metric (S.metric t) Λ) ∧
+        (∀ N : ℕ, ∀ t ∈ Icc 0 θ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
+          metricCovDerivNorm N (S.metric t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+        ∀ N : ℕ, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.Geometry.Neck.metric x ≤
             L N * |s - t| := by
   obtain ⟨α, hα, K, hK, hcurv⟩ := standard_uniform_initial_curvature_control
   obtain ⟨Λ, hΛ, C, L, hC, hL, hb⟩ :=
@@ -145,14 +145,14 @@ theorem standard_metric_bounds_before_endpoint
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ C L : ℕ → ℝ,
       (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
       ∀ S : PartialStandardSolution, ENNReal.ofReal T ≤ S.lifetime →
-        (∀ t ∈ Ico 0 T, ∀ x : StandardMetricControl.E3,
+        (∀ t ∈ Ico 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) →
         (∀ t ∈ Ico 0 T, MetricUniformEquivalentOn univ
-          Geometry.Neck.StandardCap.metric (S.metric t) Λ) ∧
-        (∀ N : ℕ, ∀ t ∈ Ico 0 T, ∀ x : StandardMetricControl.E3,
-          metricCovDerivNorm N (S.metric t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-        ∀ N : ℕ, ∀ s ∈ Ico 0 T, ∀ t ∈ Ico 0 T, ∀ x : StandardMetricControl.E3,
-          metricDerivNorm N (S.metric s) (S.metric t) Geometry.Neck.StandardCap.metric x ≤
+          DifferentialGeometry.Geometry.Neck.metric (S.metric t) Λ) ∧
+        (∀ N : ℕ, ∀ t ∈ Ico 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
+          metricCovDerivNorm N (S.metric t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+        ∀ N : ℕ, ∀ s ∈ Ico 0 T, ∀ t ∈ Ico 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl.E3,
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.Geometry.Neck.metric x ≤
             L N * |s - t| := by
   obtain ⟨Λ, hΛ, C, L, hC, hL, hb⟩ := standard_metric_bounds_on_shorter_windows T K hT hK
   refine ⟨Λ, hΛ, C, L, hC, hL, ?_⟩

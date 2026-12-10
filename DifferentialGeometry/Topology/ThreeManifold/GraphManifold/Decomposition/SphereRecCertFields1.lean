@@ -29,7 +29,7 @@ local instance closedCellDiskIsManifoldTrace : IsManifold (𝓡∂ 2) ∞ (Close
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
@@ -89,17 +89,17 @@ theorem ccV_sphereSide {c' : Fin D.sphereSeamCount} (hc : D.ccS c X DQ i c') (b 
     (D.sphereTarget_subset_compl hc.1 hT) (hc.2 ⟨_, hT, rfl⟩)
 
 theorem ccV_externalOwner
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i))) :
     D.ccV c X DQ i (D.externalOwner
-      (Fin.cast X.hn (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1)) := by
-  set ā := (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1
+      (Fin.cast X.hn (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1)) := by
+  set ā := (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1
   let t : Torus := (1, 1)
   have hx : E.torusMap (Fin.cast X.hn ā) t ∈ (E.collar (Fin.cast X.hn ā)).target :=
-    BoundaryTori.torusMap_mem_collar_target E _ t
+    Geometrization.GraphPresentation.BoundaryTori.torusMap_mem_collar_target E _ t
   have hpiece : X.transport '' (E.collar (Fin.cast X.hn ā)).target ⊆ DQ.piece i := by
     rw [X.transport_image_externalTarget]
-    have h := PortRestriction.target_subset_of_port X.capping.retained DQ i
-      (PortRestriction.componentPortEquiv X.capping.retained DQ i a)
+    have h := GraphManifold.Decomposition.target_subset_of_port X.capping.retained DQ i
+      (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a)
     simpa using h
   exact ccV_of_transport_mem (D.external_owned _ hx) (X.externalTarget_subset_compl _ hx)
     (hpiece ⟨_, hx, rfl⟩)
@@ -111,7 +111,7 @@ def ccSphereSide (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (b : Bool) :
   (ccEquiv _).symm ⟨D.sphereSide (ccEquiv _ c'').1 b, ccV_sphereSide (ccEquiv _ c'').2 b⟩
 
 def ccExternalOwner
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i))) :
     Fin (Nat.card {k // D.ccV c X DQ i k}) :=
   (ccEquiv _).symm ⟨_, ccV_externalOwner a⟩
 
@@ -172,7 +172,7 @@ end DecompositionCertificate
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {D : DecompositionCertificate W E}
   {c : Fin D.sphereSeamCount} {X : SphereCutCapped W (D.sphereSeam c) E} {DQ : X.Q.Components}
   {i : Fin DQ.count}
 
@@ -293,7 +293,7 @@ end DecompositionCertificate
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
   (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i → D.SideSphereInterval c b)
@@ -482,7 +482,7 @@ end DecompositionCertificate
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
   (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i → D.SideSphereInterval c b)
@@ -632,14 +632,14 @@ theorem cc_sphere_torus_seam_disjoint (d : Fin (Nat.card {c' // D.ccS c X DQ i c
     (D.torusTarget_subset_compl _) (D.sphere_torus_seam_disjoint _ _)).preimage _
 
 theorem componentTori_target_eq
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i))) :
     ((X.componentTori DQ i).collar a).target = Subtype.val ⁻¹' (X.transport ''
-      (E.collar (Fin.cast X.hn (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1)).target) := by
-  rw [PortRestriction.restrictComponent_collar_target, X.transport_image_externalTarget]
+      (E.collar (Fin.cast X.hn (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1)).target) := by
+  rw [GraphManifold.Decomposition.restrictComponent_collar_target, X.transport_image_externalTarget]
   rfl
 
 theorem cc_external_owned
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i))) :
     ((X.componentTori DQ i).collar a).target ⊆
       (D.ccVertex c X DQ i hcap (D.ccExternalOwner c X DQ i a)).image := by
   rw [componentTori_target_eq]
@@ -651,7 +651,7 @@ end DecompositionCertificate
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
   (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i → D.SideSphereInterval c b)
@@ -708,14 +708,14 @@ theorem cc_face_disjoint (f f' : Fin (Nat.card {f // D.ccF c X DQ i f})) (hne : 
     · rw [ccFaceKind, h2, ccKind_torusSeam]
 
 theorem range_componentTori_torusMap
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i))) :
     range ((X.componentTori DQ i).torusMap a) = Subtype.val ⁻¹' (X.transport ''
-      range (E.torusMap (Fin.cast X.hn (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1))) := by
+      range (E.torusMap (Fin.cast X.hn (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1))) := by
   rw [X.transport_image_range_torusMap]
-  exact range_eq_preimage_val (PortRestriction.restrictComponent_torusMap _ DQ i a)
+  exact range_eq_preimage_val (GraphManifold.Decomposition.restrictComponent_torusMap _ DQ i a)
 
 theorem cc_face_external (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i)))
     (h : D.ccFaceKind c X DQ i f = .external a) :
     D.ccFace c X DQ i f = range ((X.componentTori DQ i).torusMap a) ∧
       D.ccExternalOwner c X DQ i a = D.ccFaceOwner c X DQ i f := by
@@ -729,14 +729,14 @@ theorem cc_face_external (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
     exact Subtype.ext h2
 
 theorem cc_external_face
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i))) :
     ∃ f, D.ccFaceKind c X DQ i f = .external a := by
-  set a₀ := Fin.cast X.hn (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1
+  set a₀ := Fin.cast X.hn (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1
   obtain ⟨f, hf⟩ := D.external_face a₀
   have hown := (D.face_external f a₀ hf).2
   have hF : D.ccF c X DQ i f := ⟨(fun b h => by rw [hf] at h; cases h), hown ▸ ccV_externalOwner a⟩
   refine ⟨(ccEquiv _).symm ⟨f, hF⟩, ?_⟩
-  have hp : PortRestriction.portPiece X.capping.retained DQ (Fin.cast X.hn.symm a₀) = i :=
+  have hp : GraphManifold.Decomposition.portPiece X.capping.retained DQ (Fin.cast X.hn.symm a₀) = i :=
     portPiece_eq_of_face hF hf
   rw [ccFaceKind_symm, hf, ccKind_external hp]
   congr 1
@@ -815,7 +815,7 @@ end DecompositionCertificate
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 

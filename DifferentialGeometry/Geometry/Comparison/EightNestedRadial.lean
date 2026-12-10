@@ -9,7 +9,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Analysis.ODE
 
@@ -38,13 +38,13 @@ theorem comparisonAngleNegCurvature_le_of_cosh_interpolate {κ a A b c C : ℝ}
   simp only [comparisonAngleNegCurvature, ite_eq_right hκ.ne']
   exact Real.arccos_le_arccos hcosine
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 set_option autoImplicit false
 
 open Set Metric Real Topology
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem radial_prefix_mem_three_halves
     {X : Type*} [MetricSpace X] {o q x : X} {R : ℝ}
@@ -169,12 +169,12 @@ theorem exists_same_radial_lifts_intrinsic_8_buffer
   · intro u v
     exact hdist (Γ u) (Β v) (hγmem u) (hβmem v)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 open Set Metric Real Topology
 open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 variable (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
@@ -308,4 +308,4 @@ theorem modelSideNegCurvature_le_of_nested_radial_prefixes_intrinsic_8_buffer
         (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2 hangle
     _ = _ := modelSideNegCurvature_comparisonAngle hκ.le hspos htpos hlo hhi
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

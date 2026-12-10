@@ -160,8 +160,8 @@ theorem riemannianBallOf_scaleMetric
   exact ENNReal.mul_lt_mul_iff_right ha0 hatop
 
 open Set Bundle Manifold in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem isPathConnected_riemannianBallOf_of_approx
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r)
     (hX : ∀ x y : M, ∀ R : ENNReal, riemannianEDistOf (I := I) g x y < R →
@@ -181,8 +181,8 @@ theorem isPathConnected_riemannianBallOf_of_approx
   exact hbound t t.property
 
 open Set Bundle Manifold in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem isPathConnected_riemannianBallOf
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r) :
     IsPathConnected (riemannianBallOf g p r) := by
@@ -256,13 +256,13 @@ theorem subset_ball_of_scaled_tip_distance_bounds
 section MetricDistance
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ X]
 
 theorem metricDistance_ge_of_not_mem_riemannianBallOf [PreconnectedSpace X]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel X) {x y : X} {r : ℝ}
-    (h : y ∉ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) g x r) :
-    r ≤ metricDistance g x y :=
-  (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) g x y)).mp
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel X) {x y : X} {r : ℝ}
+    (h : y ∉ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x r) :
+    r ≤ Neck.metricDistance g x y :=
+  (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x y)).mp
     (not_lt.mp h)
 
 end MetricDistance
@@ -378,8 +378,8 @@ theorem local_ball_property_of_scaled_edist_le
   exact DifferentialGeometry.local_ball_property_of_edist_le hDQ hxy hloc'
 
 open Set Bundle Manifold MeasureTheory in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianBallOf_eq_of_eqOn_closedBall (g g' : SmoothRiemannianMetric I M)
     {W : Set M} {p : M} {R : ℝ}
     (hW : riemannianClosedBallOf (I := I) g p R ⊆ W)
@@ -441,8 +441,8 @@ section BallInnerComparison
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianBallOf_subset_of_inner_le_mul_on
     {E : Type _} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type _} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -464,7 +464,7 @@ theorem riemannianBallOf_subset_of_inner_le_mul_on
     rw [pathELength_eq_lintegral_mfderiv_Ioo]
     apply lintegral_congr
     intro s
-    exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm k (γ s) _
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm k (γ s) _
   obtain ⟨γ, h0, h1, hγ, hγlen⟩ : ∃ γ : ℝ → M, γ 0 = p ∧ γ 1 = z ∧
       ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 γ (Icc 0 1) ∧
       (letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩;

@@ -12,9 +12,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRims
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance rimsCarrierChartedSpace : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -24,11 +24,11 @@ local instance rims_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ Wc.Carrier :
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-theorem norm_sq_coords (c : rows.circle.Base) :
+theorem norm_sq_coords (c : SolidTorusRows.rows.circle.Base) :
     ‖vOf c‖ ^ 2 = vOf c 0 * vOf c 0 + vOf c 1 * vOf c 1 := by
-  rw [← real_inner_self_eq_norm_sq, DifferentialGeometry.MetricGeometry.inner_fin_two]
+  rw [← real_inner_self_eq_norm_sq, DifferentialGeometry.Geometry.Metric.Rank.inner_fin_two]
 
-theorem cusp_ball (c : rows.circle.Base) (hA : phiCusp c = 0)
+theorem cusp_ball (c : SolidTorusRows.rows.circle.Base) (hA : phiCusp c = 0)
     (hB : phiBall c ≤ 0) : phiBall c < 0 := by
   refine lt_of_le_of_ne hB fun h => ?_
   have hn := norm_sq_coords c
@@ -39,17 +39,17 @@ theorem cusp_ball (c : rows.circle.Base) (hA : phiCusp c = 0)
   simp only [phiCusp, gCusp] at hA
   nlinarith [sq_nonneg (vOf c 1)]
 
-theorem local_faces : ∀ c ∈ frontier rows.circle.cbase,
-    ∃ U : TopologicalSpace.Opens rows.circle.Base, c ∈ U ∧
-      ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
+theorem local_faces : ∀ c ∈ frontier SolidTorusRows.rows.circle.cbase,
+    ∃ U : TopologicalSpace.Opens SolidTorusRows.rows.circle.Base, c ∈ U ∧
+      ∃ (L : Finset Lab) (φ : Lab → SolidTorusRows.rows.circle.Base → ℝ),
         1 ≤ L.card ∧ L.card ≤ 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c = 0 ∧
-          {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧ φ f c' = 0} =
-            {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧
-              rows.circle.fibre c' ⊆ circleFaceSet rows.slimPieces rows.edge f}) ∧
+          {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧ φ f c' = 0} =
+            {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧
+              SolidTorusRows.rows.circle.fibre c' ⊆ circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) c =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
-        rows.circle.cbase ∩ (U : Set rows.circle.Base) =
+        SolidTorusRows.rows.circle.cbase ∩ (U : Set SolidTorusRows.rows.circle.Base) =
           {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} := by
   intro c hc
   obtain ⟨hcm, hact⟩ := frontier_active c hc
@@ -102,12 +102,12 @@ theorem local_faces : ∀ c ∈ frontier rows.circle.cbase,
       · intro hx
         exact ⟨hU.1.le, hU.2.le, hx⟩
 
-def rims : JunctionRimFacts (stageGeometry ballZeroDomainsL)
-    (cutChoice ballZeroDomainsL) rows where
+def rims : JunctionRimFacts (SolidTorusEdgeBase.stageGeometry ballZeroDomainsL)
+    (SolidTorusEdgeBase.cutChoice ballZeroDomainsL) SolidTorusRows.rows where
   rimBase := rimBase
   rimBase_smooth := rimBase_smooth
   rim_fibre c _ := rim_fibre c
   edge_region := edge_region
   local_faces := local_faces
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRims

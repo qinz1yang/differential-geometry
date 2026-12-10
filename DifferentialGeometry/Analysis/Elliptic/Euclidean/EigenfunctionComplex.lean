@@ -10,9 +10,8 @@ noncomputable section
 
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace ContDiff
-open DifferentialGeometry.Analysis.Spectral.Dirichlet
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -135,7 +134,7 @@ theorem exists_positive_first_eigenfunction_complex
     rw [e1, e2]
     exact h
   obtain ⟨ũ, μ, hu0, hũ, hpos, hμ, hN, hEq, hmin⟩ :=
-    _root_.DifferentialGeometry.Analysis.Spectral.Dirichlet.exists_positive_first_eigenfunction (d := 2) hΩ' hΩb' hΩc' hne' hU' hcl
+    _root_.DifferentialGeometry.Analysis.Elliptic.Euclidean.PositiveFirstEigenfunction.exists_positive_first_eigenfunction (d := 2) hΩ' hΩb' hΩc' hne' hU' hcl
       hρ's hW's hρ'pos hstab'
   have hΩ'mem : ∀ z ∈ Ω, T z ∈ Ω' := fun z hz => ⟨z, hz, rfl⟩
   have hũT : (ũ ∘ T) ∘ T.symm = ũ := by
@@ -190,4 +189,4 @@ theorem exists_positive_first_eigenfunction_complex
     rw [e0, e1, e2, e3] at h
     exact h
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean

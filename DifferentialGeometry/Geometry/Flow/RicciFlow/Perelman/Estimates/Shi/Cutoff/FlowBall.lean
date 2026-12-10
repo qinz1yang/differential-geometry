@@ -10,12 +10,12 @@ public import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Analysis.Parabolic
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
@@ -27,30 +27,30 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 def shiCutoff
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (s : Real) (y : M) : Real :=
   let d : Real := Module.finrank Real E
   let Λ : Real := d ^ 2 / B.radius ^ 2
-  DifferentialGeometry.Analysis.CutoffProfile.evalue
+  DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
     (ENNReal.ofReal (4 * Real.exp (Λ * s) / B.radius) *
       riemannianEDistOf (I := I) (S.metric s) B.center y)
 
 def shiCutoffError
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (T : Real) : Real :=
   let d : Real := Module.finrank Real E
   let Λ : Real := d ^ 2 / B.radius ^ 2
   let a : Real := 4 / B.radius
   let U : Real := Real.exp (Λ * T)
   let Csq := Classical.choose
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_sq
   let Cη := Classical.choose
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_bounds
   Csq * a ^ 2 * U ^ 2 +
     Cη * (2 * (d - 1) * a ^ 2 * U ^ 2 +
       a * U * Real.sqrt ((d - 1) * Λ) + a ^ 2 * U ^ 2)
@@ -58,8 +58,8 @@ def shiCutoffError
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem riemannianEDistOf_lt_of_shiCutoff_pos
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {s : Real} (hs : 0 ≤ s) {y : M}
     (hy : 0 < shiCutoff (I := I) B s y) :
     riemannianEDistOf (I := I) (S.metric s) B.center y <
@@ -79,7 +79,7 @@ theorem riemannianEDistOf_lt_of_shiCutoff_pos
   have hzlt : ENNReal.ofReal A * e < (2 : ENNReal) := by
     by_contra hz
     have hzero : shiCutoff (I := I) B s y = 0 := by
-      apply DifferentialGeometry.Analysis.CutoffProfile.evalue_zero_of_ge
+      apply DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_zero_of_ge
       simpa only [shiCutoff, d, Lambda, A, e] using le_of_not_gt hz
     linarith
   have hefin : e ≠ (⊤ : ENNReal) := by
@@ -120,13 +120,13 @@ theorem riemannianEDistOf_lt_of_shiCutoff_pos
 
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem mem_eball_of_shiCutoff_pos
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M]
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {s : Real} (hs : 0 ≤ s)
     (hEnorm : IsMetricNorm (I := I) (M := M) (S.metric s))
     {y : M} (hy : 0 < shiCutoff (I := I) B s y) :
@@ -142,8 +142,8 @@ private theorem mem_eball_of_shiCutoff_pos
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem shiCutoff_eq_one_of_riemannianEDistOf_le
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {s : Real} {y : M}
     (hy : riemannianEDistOf (I := I) (S.metric s) B.center y ≤
       ENNReal.ofReal (B.radius /
@@ -156,7 +156,7 @@ theorem shiCutoff_eq_one_of_riemannianEDistOf_le
   have hA : 0 < A :=
     div_pos (mul_pos (by norm_num) (Real.exp_pos _)) B.radius_pos
   dsimp only [shiCutoff]
-  apply DifferentialGeometry.Analysis.CutoffProfile.evalue_one_of_le
+  apply DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_one_of_le
   calc
     ENNReal.ofReal A *
           riemannianEDistOf (I := I) (S.metric s) B.center y ≤
@@ -174,8 +174,8 @@ theorem shiCutoff_eq_one_of_riemannianEDistOf_le
       norm_num
 
 def shiCutoffSupport
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) : Set M :=
   {x : M |
     riemannianEDistOf (I := I) (S.metric 0) B.center x ≤
@@ -183,8 +183,8 @@ def shiCutoffSupport
 
 theorem isCompact_shiCutoffSupport
     [NeZero (Module.finrank Real E)]
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time)
     (h0 : RiemannianMetricComplete (I := I) (S.metric 0)) :
     IsCompact (shiCutoffSupport (I := I) B) := by
@@ -194,9 +194,9 @@ theorem isCompact_shiCutoffSupport
 
 private theorem riemannianEDistOf_exp_bounds_on_shiCutoffSupport
     [NeZero (Module.finrank Real E)]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : Real}
     (hreg : Set.Ioo 0 T ⊆ D.regular)
@@ -307,9 +307,9 @@ private theorem riemannianEDistOf_exp_bounds_on_shiCutoffSupport
 
 private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
     [NeZero (Module.finrank Real E)]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : Real}
     (hreg : Set.Ioo 0 T ⊆ D.regular)
@@ -336,7 +336,7 @@ private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
     have hfixed : Continuous (fun y : M ↦
         riemannianEDistOf (I := I) (S.metric p.1) B.center y) := by
       unfold riemannianEDistOf
-      exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
+      exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist
         (I := I) (S.metric p.1) B.center
     exact hfixed.comp continuous_snd
   have hlo : Continuous (fun q : Real × M ↦
@@ -405,9 +405,9 @@ private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
 
 theorem continuousOn_shiCutoff
     [NeZero (Module.finrank Real E)]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : Real}
     (hreg : Set.Ioo 0 T ⊆ D.regular)
@@ -437,15 +437,15 @@ theorem continuousOn_shiCutoff
         (div_pos (mul_pos (by norm_num) (Real.exp_pos _)) B.radius_pos)))
       (fun _ _ ↦ Or.inr ENNReal.ofReal_ne_top)
   have hcomp :=
-    DifferentialGeometry.Analysis.CutoffProfile.continuous_evalue
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.continuous_evalue
       |>.comp_continuousOn harg
   simpa only [Function.comp_def, shiCutoff, Lambda, d] using hcomp
 
 private theorem shiCutoff_eq_zero_of_not_mem_support
     [NeZero (Module.finrank Real E)]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : Real} (ht : 0 ≤ t)
     (hreg : Set.Ioo 0 t ⊆ D.regular)
@@ -516,26 +516,26 @@ private theorem shiCutoff_eq_zero_of_not_mem_support
           by simpa only [mul_comm] using
             mul_le_mul_right hq' (ENNReal.ofReal a)
   dsimp only [shiCutoff, Lambda, d]
-  exact DifferentialGeometry.Analysis.CutoffProfile.evalue_zero_of_ge htwo
+  exact DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_zero_of_ge htwo
 
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem shiCutoff_mem_Icc
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (s : Real) (y : M) :
     shiCutoff (I := I) B s y ∈ Set.Icc (0 : Real) 1 := by
-  exact DifferentialGeometry.Analysis.CutoffProfile.evalue_mem_Icc _
+  exact DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_mem_Icc _
 
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem shiCutoff_center
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (s : Real) :
     shiCutoff (I := I) B s B.center = 1 := by
   dsimp only [shiCutoff]
-  apply DifferentialGeometry.Analysis.CutoffProfile.evalue_one_of_le
+  apply DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_one_of_le
   rw [riemannianEDistOf_self]
   simp only [mul_zero, zero_le_one]
 
@@ -543,8 +543,8 @@ omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem shiCutoffError_nonneg
     [NeZero (Module.finrank Real E)]
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (T : Real) :
     0 ≤ shiCutoffError (I := I) B T := by
   let d : Real := Module.finrank Real E
@@ -552,9 +552,9 @@ theorem shiCutoffError_nonneg
   let a : Real := 4 / B.radius
   let U : Real := Real.exp (Λ * T)
   let Csq := Classical.choose
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_sq
   let Cη := Classical.choose
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_bounds
   have hdNat : 0 < Module.finrank Real E := Nat.pos_of_ne_zero (NeZero.ne _)
   have hd : (1 : Real) ≤ d := by
     dsimp only [d]
@@ -565,10 +565,10 @@ theorem shiCutoffError_nonneg
   have hU : 0 ≤ U := (Real.exp_pos _).le
   have hCsq : 0 ≤ Csq :=
     (Classical.choose_spec
-      DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq).1
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_sq).1
   have hCη : 0 ≤ Cη :=
     (Classical.choose_spec
-      DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds).1
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_bounds).1
   have hfirst : 0 ≤ Csq * a ^ 2 * U ^ 2 :=
     mul_nonneg (mul_nonneg hCsq (sq_nonneg a)) (sq_nonneg U)
   have hinside :
@@ -587,10 +587,10 @@ theorem shiCutoffError_nonneg
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem nonempty_lowerSupport_center
     [NeZero (Module.finrank Real E)]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn S D) {time : RealTimeInterval.FlowTime D}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn S D) {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {T t : ℝ} (hregt : t ∈ D.regular) :
-    Nonempty (ParabolicCutoffLowerSupportAt (flowG S) T
+    Nonempty (ParabolicCutoffLowerSupportAt (DifferentialGeometry.Geometry.Metric.Family.flowG S) T
       (shiCutoffError B T) (shiCutoff B) t B.center) := by
   classical
   let d : ℝ := Module.finrank ℝ E
@@ -605,7 +605,7 @@ private theorem nonempty_lowerSupport_center
     obtain ⟨a, b, htab, hsub⟩ := D.exists_Icc_regular hregt
     exact DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric
       S.metric (Icc_mem_nhds htab.1 htab.2)
-      (metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+      (DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
         S.metric hS.smoothMetric (hsub.trans D.regular_subset)) B.center
   have hAcont : Continuous (fun p : ℝ × M => A p.1) := by
     dsimp only [A]
@@ -632,33 +632,33 @@ private theorem nonempty_lowerSupport_center
     lower_nhds := ?_
     time_diff := differentiableWithinAt_const 1
     space_diff_nhds := Eventually.of_forall fun _ => mdifferentiableAt_const
-    grad_diff := gradientFun_mdiffAt ((flowG S).metric t) contMDiff_const B.center
+    grad_diff := gradientFun_mdiffAt ((DifferentialGeometry.Geometry.Metric.Family.flowG S).metric t) contMDiff_const B.center
     grad_sq_le := ?_
     parabolic_le := ?_ }⟩
   · simpa only [phi] using (shiCutoff_center B t).symm
   · filter_upwards [hz_nhds] with p hp
     refine ⟨zero_le_one, ?_⟩
     dsimp only [phi, shiCutoff, d, Λ, z, A]
-    rw [DifferentialGeometry.Analysis.CutoffProfile.evalue_one_of_le hp.le]
-  · have hgradzero : gradientFun ((flowG S).metric t) (phi t) B.center = 0 :=
-      gradientFun_const ((flowG S).metric t) 1 B.center
+    rw [DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue_one_of_le hp.le]
+  · have hgradzero : gradientFun ((DifferentialGeometry.Geometry.Metric.Family.flowG S).metric t) (phi t) B.center = 0 :=
+      gradientFun_const ((DifferentialGeometry.Geometry.Metric.Family.flowG S).metric t) 1 B.center
     rw [hgradzero]
     simpa only [phi, map_zero, mul_one] using (shiCutoffError_nonneg B T)
   · simpa only [phi] using
-      (parabolic_const (G := flowG S) T
+      (parabolic_const (G := DifferentialGeometry.Geometry.Metric.Family.flowG S) T
         (fun _ y => (0 : TangentSpace I y)) 1 t B.center).le.trans
         (shiCutoffError_nonneg B T)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem nonempty_lowerSupport_of_ne_center
     [NeZero (Module.finrank Real E)]
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T t : Real} (hT : 0 < T)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
@@ -667,7 +667,7 @@ private theorem nonempty_lowerSupport_of_ne_center
     (hEnorm : IsMetricNorm (I := I) (M := M) (S.metric t))
     {x : M} (hOx : B.center ≠ x)
     (hxχ : 0 < shiCutoff (I := I) B t x) :
-    Nonempty (ParabolicCutoffLowerSupportAt (I := I) (flowG (I := I) S) T
+    Nonempty (ParabolicCutoffLowerSupportAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
       (shiCutoffError (I := I) B T) (shiCutoff (I := I) B) t x) := by
   classical
   let d : Real := Module.finrank Real E
@@ -675,9 +675,9 @@ private theorem nonempty_lowerSupport_of_ne_center
   let a : Real := 4 / B.radius
   let U : Real := Real.exp (Λ * T)
   let Csq := Classical.choose
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_sq
   let Cη := Classical.choose
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_bounds
   have hΛ : 0 ≤ Λ := div_nonneg (sq_nonneg d) (sq_nonneg B.radius)
   have ha : 0 < a := div_pos (by norm_num) B.radius_pos
   have heU : Real.exp (Λ * t) ≤ U := by
@@ -699,7 +699,7 @@ private theorem nonempty_lowerSupport_of_ne_center
     (DifferentialGeometry.eventually_riemannianEDistOf_ne_top
       (fun s => S.metric s) (S.metric t) hfin).filter_mono nhdsWithin_le_nhds
   have hx := mem_eball_of_shiCutoff_pos (I := I) B ht.1 hEnorm hxχ
-  obtain ⟨hρ⟩ := exists_ballFlow (I := I) hS B hB hT hreg ht htpos
+  obtain ⟨hρ⟩ := Perelman.exists_ballFlow (I := I) hS B hB hT hreg ht htpos
     htB hEnorm hOx hx
   have hr :
       (riemannianEDist I B.center x).toReal =
@@ -707,7 +707,7 @@ private theorem nonempty_lowerSupport_of_ne_center
     rw [riemannianEDistOf_eq_riemannianEDist
       (I := I) (S.metric t) hEnorm]
   have hχ : shiCutoff (I := I) B = fun s y =>
-      DifferentialGeometry.Analysis.CutoffProfile.evalue
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.evalue
         (ENNReal.ofReal (a * Real.exp (Λ * s)) *
           riemannianEDistOf (I := I) (S.metric s) B.center y) := by
     funext s y
@@ -715,37 +715,37 @@ private theorem nonempty_lowerSupport_of_ne_center
     congr 2
     ring_nf
   have hsq : ∀ s : Real,
-      deriv DifferentialGeometry.Analysis.CutoffProfile.value s ^ 2 ≤
-        Csq * DifferentialGeometry.Analysis.CutoffProfile.value s :=
+      deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value s ^ 2 ≤
+        Csq * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value s :=
     (Classical.choose_spec
-      DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq).2
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_sq).2
   have hη₁ : ∀ s : Real,
-      |deriv DifferentialGeometry.Analysis.CutoffProfile.value s| ≤ Cη :=
+      |deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value s| ≤ Cη :=
     (Classical.choose_spec
-      DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds).2.1
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_bounds).2.1
   have hη₂ : ∀ s : Real,
-      |deriv (deriv DifferentialGeometry.Analysis.CutoffProfile.value) s| ≤ Cη :=
+      |deriv (deriv DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.value) s| ≤ Cη :=
     (Classical.choose_spec
-      DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds).2.2
+      DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_bounds).2.2
   exact ⟨by
     simpa only [shiCutoffError, d, Λ, a, U, Csq, Cη] using
-      DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
+      Estimates.Distance.ScaledDistanceSupport.cutoffLowerSupport
         (I := I) ha.le heU hc hr hfin hfin_nhds
         (shiCutoff (I := I) B) hχ hsq hη₁ hη₂ hρ⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def shiParabolicCutoff
     [NeZero (Module.finrank Real E)]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn S D) {time : RealTimeInterval.FlowTime D}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn S D) {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Ioc 0 T ⊆ D.regular)
     (hTB : Icc 0 T ⊆ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ))
     (hcomplete : ∀ s ∈ Icc 0 T, RiemannianMetricComplete (S.metric s))
     (hshort : Real.exp
       (2 * ((Module.finrank ℝ E : ℝ) ^ 2 / B.radius ^ 2) * T) < 2) :
-    ParabolicCutoff (flowG S) T (shiCutoffError B T) where
+    ParabolicCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (shiCutoffError B T) where
   chi := shiCutoff B
   support := shiCutoffSupport B
   err_nonneg := shiCutoffError_nonneg B T
@@ -782,4 +782,4 @@ def shiParabolicCutoff
       exact nonempty_lowerSupport_of_ne_center hS B hB
         (htpos.trans_le ht.2) hreg ht htpos (hTB ht) hEnorm hOx hx
 
-end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall

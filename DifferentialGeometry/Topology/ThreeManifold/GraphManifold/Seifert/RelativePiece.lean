@@ -38,9 +38,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace TorusPresentation
+
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -85,7 +85,7 @@ def cutSystemOfKind (k : CarrierModel) (hk : T.cutCarrier.kind = k) : EmbeddedCu
     rw [recast_isBoundaryPoint_iff (T.Component j) k hk]
     have hb := congrArg (fun A : Set (T.Component j).Carrier => q ∈ A)
       (T.pieceBoundaryTori_image j)
-    dsimp only [BoundaryTori.image, BoundaryTori.torusMap] at hb
+    dsimp only [Geometrization.GraphPresentation.BoundaryTori.image, Geometrization.GraphPresentation.BoundaryTori.torusMap] at hb
     have he : (⋃ l, Set.range fun t =>
         recastPD (T.Component j) k hk ((T.pieceBoundaryTori j).collar l) (t, halfZero)) =
         (T.pieceBoundaryTori j).image := by
@@ -225,7 +225,7 @@ theorem exists_piecewisePresentation_of_kind (k : CarrierModel)
           S.seam (e (.inr ⟨i, j⟩)) p = T.pieceToCarrier i ((R i).seam j p)) ∧
         (∀ j, S.pairing.matching (e (.inl j)) = T.pairing.matching j) ∧
         (∀ i j, S.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) :=
-  _root_.DifferentialGeometry.Topology.TorusPresentation.LocalCutSystem.exists_piecewise_presentation fun i =>
+  _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_piecewise_presentation fun i =>
     LocalCutSystem.ofPresentation (R i) (hk i) (port i) (hcollar i)
 
 include hcollar in
@@ -239,7 +239,7 @@ theorem exists_piecewisePresentation_of_withBoundary (hT : T.cutCarrier.kind = .
           S.seam (e (.inr ⟨i, j⟩)) p = T.pieceToCarrier i ((R i).seam j p)) ∧
         (∀ j, S.pairing.matching (e (.inl j)) = T.pairing.matching j) ∧
         (∀ i j, S.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) := by
-  refine _root_.DifferentialGeometry.Topology.TorusPresentation.LocalCutSystem.exists_piecewise_presentation (k := .withBoundary) fun i => ?_
+  refine _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_piecewise_presentation (k := .withBoundary) fun i => ?_
   by_cases h : (R i).cutCarrier.kind = .withBoundary
   · exact LocalCutSystem.ofPresentation (R i) h (port i) (hcollar i)
   · exact LocalCutSystem.ofPiece hT (R i) ((R i).pairing_count_eq_zero_of_kind_ne h)
@@ -255,7 +255,7 @@ theorem exists_piecewisePresentation_of_ownedSide (hside : ∀ i, Nonempty (T.Ow
           S.seam (e (.inr ⟨i, j⟩)) p = T.pieceToCarrier i ((R i).seam j p)) ∧
         (∀ j, S.pairing.matching (e (.inl j)) = T.pairing.matching j) ∧
         (∀ i j, S.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) := by
-  refine _root_.DifferentialGeometry.Topology.TorusPresentation.LocalCutSystem.exists_piecewise_presentation
+  refine _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_piecewise_presentation
     (k := .withBoundary) fun i => ?_
   have h : (R i).cutCarrier.kind = .withBoundary := by
     obtain ⟨s⟩ := hside i
@@ -265,6 +265,6 @@ theorem exists_piecewisePresentation_of_ownedSide (hside : ∀ i, Nonempty (T.Ow
 
 end Assembly
 
-end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

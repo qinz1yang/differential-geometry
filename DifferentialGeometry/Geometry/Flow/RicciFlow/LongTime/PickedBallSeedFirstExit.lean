@@ -13,16 +13,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section WindowScal
 
-theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_le_two_mul_of_derivativeBound (H : EventData.ObservedHistory.{u})
     (j : Fin H.eventCount) {Ctime : ℝ≥0} {qcan : ℝ}
     (hder : (H.event j).incoming.DerivativeBoundBefore Ctime qcan (H.time j.succ))
     {v M s : ℝ} (hM : 0 < M) (hqcan : qcan ≤ M) (hv2 : v < H.time j.succ)
@@ -38,10 +39,10 @@ theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound (H : ObservedHistor
   rw [Real.dist_eq, Real.dist_eq, hsv'] at hd
   exact DifferentialGeometry.Analysis.Estimates.le_two_mul_of_abs_inv_max_sub_le hM hy hd hbud
 
-theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.windowScal_of_pickedTop (H : EventData.ObservedHistory.{u})
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (j : Fin H.eventCount) {Ctime : ℝ≥0} {qcan : ℝ}
     (hder : (H.event j).incoming.DerivativeBoundBefore Ctime qcan (H.time j.succ))
     {v q Λ A Rad β C : ℝ} (hv2 : v < H.time j.succ) (hq : 0 < q) (hΛ : 0 < Λ)
@@ -96,13 +97,13 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
     have hk : H.activeStage τI = j.castSucc :=
       H.activeStage_eq_castSucc j τI (hs0.le.trans hr.1) (lt_of_le_of_lt hr.2 hv2)
     have hfix := H.inFixedHamiltonIveyRegion_stage hpin τI j.castSucc hk y
-    rw [ObservedHistory.stageMetric_castSucc_apply] at hfix ⊢
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hfix ⊢
     have hsc : metricScalarAt ((H.event j).incoming.flow.metric r) y ≤ (2 * Λ) * q := by
       have h := hode y hy r hr
       change (H.event j).incoming.flow.scalar r y ≤ (2 * Λ) * q
       simpa only [mul_assoc] using h
     have hqr : 1 ≤ q * r := hqs.trans (mul_le_mul_of_nonneg_left hr.1 hq.le)
-    have h := sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ y ha₀ hr0 hq hqr (by positivity) hfix hsc
+    have h := EventData.ObservedHistory.sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ y ha₀ hr0 hq hqr (by positivity) hfix hsc
     have h' : Real.sqrt (normSq0S ((H.event j).incoming.flow.metric r) y 4
         (metricRm04At ((H.event j).incoming.flow.metric r) y)) ≤ Kr * q := h
     have hN := Real.sqrt_nonneg (normSq0S ((H.event j).incoming.flow.metric r) y 4
@@ -121,14 +122,14 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
     rw [sq, ← Real.exp_add]
     ring_nf
   have hQ : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.metric v) w
-      (A / Real.sqrt q), ∀ ξ : TangentSpace ThreeModel y,
+      (A / Real.sqrt q), ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       ((H.event j).incoming.flow.metric v).inner y ξ ξ ≤
         Real.exp (9 * Kr * β) ^ 2 * ((H.event j).incoming.flow.metric s).inner y ξ ξ := by
     intro y hy ξ
     have h := H.stageMetric_inner_le_exp_of_normSq_le j.castSucc y (a := s) (b := v) hs0.le
       hnext hvh (C := (Kr * q) ^ 2) (fun r hr => hrm y hy r hr) ⟨hsv, le_rfl⟩ ⟨le_rfl, hsv⟩ ξ
-    rw [ObservedHistory.stageMetric_castSucc_apply,
-      ObservedHistory.stageMetric_castSucc_apply] at h
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply,
+      EventData.ObservedHistory.stageMetric_castSucc_apply] at h
     refine h.trans (mul_le_mul_of_nonneg_right ?_ (metric_inner_self_nonneg _ _ _))
     rw [hexp, Real.sqrt_sq (mul_nonneg hKr0 hq.le), abs_of_nonneg (by linarith only [hsv])]
     apply Real.exp_le_exp.2
@@ -186,16 +187,16 @@ end WindowScal
 
 section SeedClosure
 
-theorem pickedBallWindowSeedAll_of_firstExit (K : RetainedCoreHistory.{u})
+theorem pickedBallWindowSeedAll_of_firstExit (K : Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) K.toHistory.horizon) (x : (K.toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+      Surgery.Topology.InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
         (a₀ + t) x)
     (j : Fin K.eventCount) (h1 : K.toHistory.activeStage aSeed ≤ j.castSucc)
     (h2 : j.castSucc ≤ K.toHistory.activeStage Tn) {Ctime : ℝ≥0} {qcan : ℝ}
@@ -242,16 +243,16 @@ theorem pickedBallWindowSeedAll_of_firstExit (K : RetainedCoreHistory.{u})
     (fun s hs1 hsv hs0 _ z hz => K.toHistory.windowScal_of_pickedTop ha₀ hpin j hder hv2 hq
       hΛ hqcan hbud hC1 hΛC hrad w x htop hx s hs1 hsv hs0 (hlate' s hs1) z hz)
 
-theorem pickedBallWindowSeed_of_firstExit (K : RetainedCoreHistory.{u})
+theorem pickedBallWindowSeed_of_firstExit (K : Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) K.toHistory.horizon) (x : (K.toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+      Surgery.Topology.InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
         (a₀ + t) x)
     (j : Fin K.eventCount) (h1 : K.toHistory.activeStage aSeed ≤ j.castSucc)
     (h2 : j.castSucc ≤ K.toHistory.activeStage Tn) {Ctime : ℝ≥0} {qcan : ℝ}
@@ -278,22 +279,22 @@ theorem pickedBallWindowSeed_of_firstExit (K : RetainedCoreHistory.{u})
     hv2 w hR hRq hΛ hqcan hbud hC1 hΛC hrad hRr hL hav hvT hlate hwv htop).toWindowSeed
 
 theorem pickedBallGrad_of_firstExit {Cg β : ℝ} {Cgrad : ℝ≥0}
-    (K : ℕ → RetainedCoreHistory.{u})
+    (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
     {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
-    {seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    {seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ)) (n : ℕ) {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) (K n).toHistory.horizon)
       (x : ((K n).toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage t) t)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage t) t)
         (a₀ + t) x)
     (j : Fin (K n).eventCount) (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j.castSucc)
     (h2 : j.castSucc ≤ (K n).toHistory.activeStage (Tn n)) {Ctime : ℝ≥0} {qcan : ℝ}
@@ -330,4 +331,4 @@ theorem pickedBallGrad_of_firstExit {Cg β : ℝ} {Cgrad : ℝ≥0}
 
 end SeedClosure
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

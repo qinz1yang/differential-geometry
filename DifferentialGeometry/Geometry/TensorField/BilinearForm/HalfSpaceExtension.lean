@@ -12,7 +12,7 @@ noncomputable section
 open Set Bundle DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Tensor
+namespace DifferentialGeometry.Geometry.TensorField.BilinearForm
 
 variable {E H S : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -42,4 +42,4 @@ theorem exists_contMDiffOn_bilinear_extension_across_cylinder_boundary
       TangentSpace (I.prod 𝓘(ℝ)) q →L[ℝ] ℝ)
     b hA hb q hq
 
-end DifferentialGeometry.Geometry.Tensor
+end DifferentialGeometry.Geometry.TensorField.BilinearForm

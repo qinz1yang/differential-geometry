@@ -19,7 +19,6 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -29,11 +28,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lMinCurve_c1
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (p : Fin m → M)
@@ -79,17 +78,16 @@ open DifferentialGeometry.Analysis.Parabolic
 
 open Set MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
+  [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lMinCurve_c1_of_absolutelyContinuousOnInterval
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a < b) (gamma : ℝ → M)
     (hgamma : Manifold.absolutelyContinuousOnInterval I gamma a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b)
@@ -102,14 +100,14 @@ theorem lMinCurve_c1_of_absolutelyContinuousOnInterval
     S hS T a b hab gamma hgamma hint D.regular D.regular_subset hreg
     (fun r hr => hreg r (Ioo_subset_Icc_self hr)) _ _ hmin
   · intro p
-    have hs := chartGramOp_smooth hS.smoothMetric p
+    have hs := DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_smooth hS.smoothMetric p
       (K := interior (extChartAt I p).target) Subset.rfl
     have hfd := hs.continuousOn_fderiv_of_isOpen
       (D.regular_isOpen.prod isOpen_interior) (by simp)
     have hc := ((ContinuousLinearMap.compL ℝ E (ℝ × E) (E →L[ℝ] E)).flip
       (ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn hfd
     exact hc.congr fun z hz =>
-      chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p hz.1 hz.2
+      DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p hz.1 hz.2
   · intro p
     exact (chartScalCov_smooth S hS p).continuousOn.congr fun z hz =>
       (chartScalCov_eq S hS p hz.1 hz.2).symm
@@ -127,7 +125,6 @@ open Function Set
 open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -137,10 +134,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lRegularizedMinC1On
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real)
     (a b : Real) (hab : a < b)
     (htime : Icc t0 t1 ⊆ D.carrier)

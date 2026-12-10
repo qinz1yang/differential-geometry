@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-namespace ContMDiffSection
+namespace Geometry.Bundle.Hom.ContMDiffSection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -89,7 +89,7 @@ private theorem chooseCompactlySupportedSection_eq
       Cₛ^∞⟮I; F, V⟯) x = v :=
   Classical.choose_spec (exists_compactlySupportedSection_eq_at (I := I) (F := F) (V := V) x v)
 
-end ContMDiffSection
+end Geometry.Bundle.Hom.ContMDiffSection
 
 namespace Bundle
 namespace Hom
@@ -110,13 +110,13 @@ variable {V₂ : M → Type*} [TopologicalSpace (TotalSpace F₂ V₂)]
   [FiberBundle F₂ V₂] [VectorBundle ℝ F₂ V₂]
 
 private noncomputable def localLinearMap
-    (T : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁) →
+    (T : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁) →
       Cₛ^∞⟮I; F₂, V₂⟯)
-    (hadd : ∀ s t : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁),
+    (hadd : ∀ s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁),
       T (s + t) = T s + T t)
-    (hsmul : ∀ (c : ℝ) (s : ContMDiffSection.compactlySupportedSections
+    (hsmul : ∀ (c : ℝ) (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections
       (I := I) (F := F₁) (V := V₁)), T (c • s) = c • T s)
-    (hloc : ∀ (s t : ContMDiffSection.compactlySupportedSections
+    (hloc : ∀ (s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections
       (I := I) (F := F₁) (V := V₁)) (x : M),
       (s : Cₛ^∞⟮I; F₁, V₁⟯) x = (t : Cₛ^∞⟮I; F₁, V₁⟯) x → T s x = T t x)
     (x : M) : V₁ x →L[ℝ] V₂ x :=
@@ -128,75 +128,75 @@ private noncomputable def localLinearMap
     (VectorBundle.continuousLinearEquivAt ℝ F₁ V₁ x).continuousSMul
   LinearMap.toContinuousLinearMap
     { toFun := fun v =>
-        T (ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x v) x
+        T (DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x v) x
       map_add' := by
         intro v w
-        have h : (ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁)
+        have h : (DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁)
             x (v + w) : Cₛ^∞⟮I; F₁, V₁⟯) x =
-            ((ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x v +
-              ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x w :
-              ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁)) :
+            ((DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x v +
+              DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x w :
+              DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁)) :
                 Cₛ^∞⟮I; F₁, V₁⟯) x := by
           rw [Submodule.coe_add, ContMDiffSection.coe_add, Pi.add_apply,
-            ContMDiffSection.chooseCompactlySupportedSection_eq,
-            ContMDiffSection.chooseCompactlySupportedSection_eq,
-            ContMDiffSection.chooseCompactlySupportedSection_eq]
+            DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection_eq,
+            DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection_eq,
+            DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection_eq]
         rw [hloc _ _ x h]
         have h' := congrArg (fun u : Cₛ^∞⟮I; F₂, V₂⟯ => u x)
-          (hadd (ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x v)
-            (ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x w))
+          (hadd (DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x v)
+            (DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x w))
         simpa only [ContMDiffSection.coe_add, Pi.add_apply] using h'
       map_smul' := by
         intro c v
-        have h : (ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁)
+        have h : (DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁)
             x (c • v) : Cₛ^∞⟮I; F₁, V₁⟯) x =
-            ((c • ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁)
-              x v : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁)) :
+            ((c • DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁)
+              x v : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁)) :
                 Cₛ^∞⟮I; F₁, V₁⟯) x := by
           rw [Submodule.coe_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-            ContMDiffSection.chooseCompactlySupportedSection_eq,
-            ContMDiffSection.chooseCompactlySupportedSection_eq]
+            DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection_eq,
+            DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection_eq]
         rw [hloc _ _ x h]
         have h' := congrArg (fun u : Cₛ^∞⟮I; F₂, V₂⟯ => u x)
-          (hsmul c (ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x v))
+          (hsmul c (DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x v))
         simpa only [ContMDiffSection.coe_smul, Pi.smul_apply, RingHom.id_apply] using h' }
 
 private theorem localLinearMap_apply
-    (T : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁) →
+    (T : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁) →
       Cₛ^∞⟮I; F₂, V₂⟯)
-    (hadd : ∀ s t : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁),
+    (hadd : ∀ s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁),
       T (s + t) = T s + T t)
-    (hsmul : ∀ (c : ℝ) (s : ContMDiffSection.compactlySupportedSections
+    (hsmul : ∀ (c : ℝ) (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections
       (I := I) (F := F₁) (V := V₁)), T (c • s) = c • T s)
-    (hloc : ∀ (s t : ContMDiffSection.compactlySupportedSections
+    (hloc : ∀ (s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections
       (I := I) (F := F₁) (V := V₁)) (x : M),
       (s : Cₛ^∞⟮I; F₁, V₁⟯) x = (t : Cₛ^∞⟮I; F₁, V₁⟯) x → T s x = T t x)
-    (s : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁))
+    (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁))
     (x : M) :
     T s x = localLinearMap T hadd hsmul hloc x ((s : Cₛ^∞⟮I; F₁, V₁⟯) x) := by
   change T s x =
-    T (ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x ((s : Cₛ^∞⟮I; F₁, V₁⟯) x)) x
+    T (DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection (I := I) (F := F₁) (V := V₁) x ((s : Cₛ^∞⟮I; F₁, V₁⟯) x)) x
   exact (hloc _ _ x
-    (ContMDiffSection.chooseCompactlySupportedSection_eq (I := I) (F := F₁) (V := V₁) x ((s : Cₛ^∞⟮I; F₁, V₁⟯) x))).symm
+    (DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.chooseCompactlySupportedSection_eq (I := I) (F := F₁) (V := V₁) x ((s : Cₛ^∞⟮I; F₁, V₁⟯) x))).symm
 
 theorem exists_contMDiff_homSection_of_additive_homogeneous_local
-    (T : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁) →
+    (T : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁) →
       Cₛ^∞⟮I; F₂, V₂⟯)
-    (hadd : ∀ s t : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁),
+    (hadd : ∀ s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁),
       T (s + t) = T s + T t)
-    (hsmul : ∀ (c : ℝ) (s : ContMDiffSection.compactlySupportedSections
+    (hsmul : ∀ (c : ℝ) (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections
       (I := I) (F := F₁) (V := V₁)), T (c • s) = c • T s)
-    (hloc : ∀ (s t : ContMDiffSection.compactlySupportedSections
+    (hloc : ∀ (s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections
       (I := I) (F := F₁) (V := V₁)) (x : M),
       (s : Cₛ^∞⟮I; F₁, V₁⟯) x = (t : Cₛ^∞⟮I; F₁, V₁⟯) x → T s x = T t x) :
     ∃ Θ : (x : M) → V₁ x →L[ℝ] V₂ x,
       ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) ∞
         (fun x => (⟨x, Θ x⟩ : TotalSpace (F₁ →L[ℝ] F₂)
           (fun x : M => V₁ x →L[ℝ] V₂ x))) ∧
-      ∀ (s : ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁))
+      ∀ (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I) (F := F₁) (V := V₁))
         (x : M), T s x = Θ x ((s : Cₛ^∞⟮I; F₁, V₁⟯) x) := by
   let Θ : (x : M) → V₁ x →L[ℝ] V₂ x := fun x => localLinearMap T hadd hsmul hloc x
-  have hΘ_apply : ∀ (s : ContMDiffSection.compactlySupportedSections
+  have hΘ_apply : ∀ (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections
       (I := I) (F := F₁) (V := V₁)) (x : M), T s x = Θ x ((s : Cₛ^∞⟮I; F₁, V₁⟯) x) := by
     intro s x
     exact localLinearMap_apply T hadd hsmul hloc s x

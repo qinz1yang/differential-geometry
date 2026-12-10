@@ -28,16 +28,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Compactness
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
-namespace CheegerGromovCompactness
+
 
 open scoped Manifold ContDiff _root_.Topology
-open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Connection.TensorNabla
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Calculus
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -183,7 +182,7 @@ theorem exists_family_bound (gRef : SmoothRiemannianMetric I M)
 omit [IsManifold I 2 M] in
 theorem fderiv_comp_le_tower
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -192,11 +191,11 @@ theorem fderiv_comp_le_tower
     (hKchart : Kc ⊆ (chartAt H x₀).source) :
     ∃ CV : Real, 0 ≤ CV ∧ ∀ y ∈ Kc, ∀ Cp Cp1 : Real,
       (∀ z ∈ Kc, Real.sqrt
-          (normSq0S (I := I) gRef z (p + 2) (covDerivOfField (I := I) gRef A0 p z)) ≤ Cp) →
+          (normSq0S (I := I) gRef z (p + 2) (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p z)) ≤ Cp) →
       (∀ z ∈ Kc, Real.sqrt
-          (normSq0S (I := I) gRef z (p + 3) (covDerivOfField (I := I) gRef A0 (p + 1) z)) ≤ Cp1) →
+          (normSq0S (I := I) gRef z (p + 3) (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) z)) ≤ Cp1) →
       ‖fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun z : M => (covDerivOfField (I := I) gRef A0 p) z (fun a => V a z)))
+          (fun z : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) z (fun a => V a z)))
         (extChartAt I x₀ y)‖ ≤ CV * (Cp1 + Cp) := by
   classical
   set n := Module.finrank Real E with hn
@@ -215,8 +214,8 @@ theorem fderiv_comp_le_tower
     ⟨fun y : M =>
       ((leviCivitaConnection (I := I) gRef) (fun q : M => V a q) y) ((σ i) y),
       by
-        simpa [TensorLieDeriv.covariantDerivVectorField] using
-          TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
+        simpa [TensorNabla.covariantDerivVectorField] using
+          TensorNabla.covariantDeriv_vectorField_contMDiff (I := I)
             (leviCivitaConnection (I := I) gRef) hcov (σ i) (V a)⟩
   obtain ⟨Dσ, hDσ0, hDσ⟩ := exists_family_bound (I := I) gRef hKc σ
   obtain ⟨DV, hDV0, hDV⟩ := exists_family_bound (I := I) gRef hKc V
@@ -241,13 +240,13 @@ theorem fderiv_comp_le_tower
     le_trans (mul_nonneg hCcoord0 (pow_nonneg hD0 _)) (le_max_left _ _), ?_⟩
   intro y hy Cp Cp1 hCp hCp1
   set CV := max (Ccoord * D ^ (p + 3)) (Ccoord * ((p + 2 : ℕ) * D ^ (p + 2))) with hCV
-  set f : M → Real := fun z : M => (covDerivOfField (I := I) gRef A0 p) z (fun a => V a z)
+  set f : M → Real := fun z : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) z (fun a => V a z)
     with hf
   have hCpnn : 0 ≤ Cp := le_trans (Real.sqrt_nonneg _) (hCp y hy)
   have hCp1nn : 0 ≤ Cp1 := le_trans (Real.sqrt_nonneg _) (hCp1 y hy)
   obtain ⟨bON, hbON⟩ := exists_orthonormalBasis (I := I) gRef y
   have hfmd : MDifferentiableAt I 𝓘(Real, Real) f y :=
-    covDerivOfField_eval_mdiffAt (I := I) gRef A0 p V y
+    Convergence.CovariantDerivative.covDerivOfField_eval_mdiffAt (I := I) gRef A0 p V y
   have hychart : y ∈ (chartAt H x₀).source := hKchart hy
   have hdir : ∀ i : Fin n,
       |fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x₀ f) (extChartAt I x₀ y) (bE i)|
@@ -261,31 +260,31 @@ theorem fderiv_comp_le_tower
       rw [(hσ i).self_of_nhdsSet y hy]
     have hdecomp :
         mvfderiv (I := I) f y (σ i y)
-          = (covDerivOfField (I := I) gRef A0 (p + 1)) y
+          = (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) y
               (Fin.cons (σ i y) (fun a : Fin (p + 2) => V a y))
             + ∑ a : Fin (p + 2),
-                (covDerivOfField (I := I) gRef A0 p) y
+                (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) y
                   (Function.update (fun b : Fin (p + 2) => V b y) a
                     (((leviCivitaConnection (I := I) gRef)
                       (fun q : M => V a q) y) (σ i y))) := by
       have key :
-          (covDerivOfField (I := I) gRef A0 (p + 1)) y
+          (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) y
               (Fin.cons (σ i y) (fun a : Fin (p + 2) => V a y))
             = mvfderiv (I := I) f y (σ i y)
               - ∑ a : Fin (p + 2),
-                  (covDerivOfField (I := I) gRef A0 p) y
+                  (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) y
                     (Function.update (fun b : Fin (p + 2) => V b y) a
                       (((leviCivitaConnection (I := I) gRef)
                         (fun q : M => V a q) y) (σ i y))) := by
-        rw [covDerivOfField_succ, metricCovDerivStep_apply,
-          Tensor0SBundle.totalNabla0SFun_apply_section,
-          Tensor0SBundle.nabla0SFun_eval_smooth_slots]
+        rw [Convergence.CovariantDerivative.covDerivOfField_succ, Convergence.CovariantDerivative.metricCovDerivStep_apply,
+          Iterated.totalNabla0SFun_apply_section,
+          Regularity.nabla0SFun_eval_smooth_slots]
       linarith [key]
     rw [hbridge, hdecomp]
     refine le_trans (abs_add_le _ _) ?_
     refine add_le_add ?_ ?_
-    · have hCS := abs_apply_le_sqrt_normSq0S (I := I) gRef y (p + 3) bON hbON
-        (covDerivOfField (I := I) gRef A0 (p + 1) y)
+    · have hCS := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) gRef y (p + 3) bON hbON
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) y)
         (Fin.cons (σ i y) (fun a : Fin (p + 2) => V a y))
       refine le_trans hCS ?_
       have hprod :
@@ -307,14 +306,14 @@ theorem fderiv_comp_le_tower
       exact le_of_eq rfl
     · refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
       have hterm : ∀ a : Fin (p + 2),
-          |(covDerivOfField (I := I) gRef A0 p) y
+          |(Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) y
               (Function.update (fun b : Fin (p + 2) => V b y) a
                 (((leviCivitaConnection (I := I) gRef)
                   (fun q : M => V a q) y) (σ i y)))|
             ≤ Cp * D ^ (p + 2) := by
         intro a
-        have hCS := abs_apply_le_sqrt_normSq0S (I := I) gRef y (p + 2) bON hbON
-          (covDerivOfField (I := I) gRef A0 p y)
+        have hCS := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) gRef y (p + 2) bON hbON
+          (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p y)
           (Function.update (fun b : Fin (p + 2) => V b y) a
             (((leviCivitaConnection (I := I) gRef)
               (fun q : M => V a q) y) (σ i y)))
@@ -371,7 +370,7 @@ omit [I.Boundaryless] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M
 omit [SigmaCompactSpace M] in
 theorem mvfderiv_tower_step
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -379,27 +378,27 @@ theorem mvfderiv_tower_step
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (q : M) :
     mvfderiv (I := I)
-        (fun z : M => (covDerivOfField (I := I) gRef A0 p) z (fun a => V a z)) q (X q)
-      = (covDerivOfField (I := I) gRef A0 (p + 1)) q
+        (fun z : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) z (fun a => V a z)) q (X q)
+      = (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) q
           (Fin.cons (X q) (fun a : Fin (p + 2) => V a q))
         + ∑ a : Fin (p + 2),
-            (covDerivOfField (I := I) gRef A0 p) q
+            (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q
               (Function.update (fun b : Fin (p + 2) => V b q) a
                 (((leviCivitaConnection (I := I) gRef)
                   (fun r : M => V a r) q) (X q))) := by
   have key :
-      (covDerivOfField (I := I) gRef A0 (p + 1)) q
+      (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) q
           (Fin.cons (X q) (fun a : Fin (p + 2) => V a q))
         = mvfderiv (I := I)
-            (fun z : M => (covDerivOfField (I := I) gRef A0 p) z (fun a => V a z)) q (X q)
+            (fun z : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) z (fun a => V a z)) q (X q)
           - ∑ a : Fin (p + 2),
-              (covDerivOfField (I := I) gRef A0 p) q
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q
                 (Function.update (fun b : Fin (p + 2) => V b q) a
                   (((leviCivitaConnection (I := I) gRef)
                     (fun r : M => V a r) q) (X q))) := by
-    rw [covDerivOfField_succ, metricCovDerivStep_apply,
-      Tensor0SBundle.totalNabla0SFun_apply_section,
-      Tensor0SBundle.nabla0SFun_eval_smooth_slots]
+    rw [Convergence.CovariantDerivative.covDerivOfField_succ, Convergence.CovariantDerivative.metricCovDerivStep_apply,
+      Iterated.totalNabla0SFun_apply_section,
+      Regularity.nabla0SFun_eval_smooth_slots]
   linarith [key]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [IsManifold I 1 M]
@@ -437,17 +436,17 @@ theorem writtenInExtChartAt_real_apply (x₀ : M) (g : M → Real) (z : E) :
   simp [writtenInExtChartAt, chartAt_self_eq]
 
 noncomputable def towerStep (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
     M → Real :=
-  fun q => (covDerivOfField (I := I) gRef A0 (p + 1)) q
+  fun q => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) q
       (Fin.cons (X q) (fun a : Fin (p + 2) => V a q))
     + ∑ a : Fin (p + 2),
-        (covDerivOfField (I := I) gRef A0 p) q
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q
           (Function.update (fun b : Fin (p + 2) => V b q) a
             (((leviCivitaConnection (I := I) gRef)
               (fun r : M => V a r) q) (X q)))
@@ -456,7 +455,7 @@ omit [IsManifold I 2 M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type 
 omit [SigmaCompactSpace M] in
 theorem fderiv_chartRep_eq_towerStep
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -467,10 +466,10 @@ theorem fderiv_chartRep_eq_towerStep
     (hσ : ∀ᶠ x in 𝓝ˢ Kc, σ x = tangentConstInChart (𝕜 := Real) (I := I) x₀ v x)
     (hKchart : Kc ⊆ (chartAt H x₀).source) {y : M} (hy : y ∈ Kc) :
     (fun z : E => fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w))) z v)
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w))) z v)
       =ᶠ[𝓝 (extChartAt I x₀ y)]
       writtenInExtChartAt I 𝓘(Real, Real) x₀ (towerStep (I := I) gRef A0 p V σ) := by
-  set f : M → Real := fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)
+  set f : M → Real := fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)
     with hf
   have hytarget : extChartAt I x₀ y ∈ (extChartAt I x₀).target :=
     (extChartAt I x₀).map_source (by rw [extChartAt_source]; exact hKchart hy)
@@ -495,7 +494,7 @@ theorem fderiv_chartRep_eq_towerStep
   have hzq : extChartAt I x₀ q = z := (extChartAt I x₀).right_inv hztarget
   have hbridge := mvfderiv_tangentConstInChart_eq_fderiv (I := I) (f := f)
     (x := x₀) (p := q) hqchart
-    (covDerivOfField_eval_mdiffAt (I := I) gRef A0 p V q) v
+    (Convergence.CovariantDerivative.covDerivOfField_eval_mdiffAt (I := I) gRef A0 p V q) v
   rw [hzq] at hbridge
   rw [← hbridge, ← hzσ, writtenInExtChartAt_real_apply, ← hq, hf]
   exact mvfderiv_tower_step (I := I) gRef A0 p V σ q
@@ -505,15 +504,15 @@ omit [I.Boundaryless] [IsManifold I 2 M]
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_eval_contMDiff
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
     ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun q : M => (covDerivOfField (I := I) gRef A0 p) q (fun a => V a q)) :=
-  fun x => covDerivOfField_eval_smoothAt (I := I) gRef A0
-    (fun W => Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+      (fun q : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q (fun a => V a q)) :=
+  fun x => Convergence.CovariantDerivative.covDerivOfField_eval_smoothAt (I := I) gRef A0
+    (fun W => Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
       (I := I) A0 W x) p V
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
@@ -540,43 +539,43 @@ theorem iterFDeriv_tower_le
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
     ∃ CV : Real, 0 ≤ CV ∧
-      ∀ A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
       ∀ y ∈ Kc,
       ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)))
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)))
         (extChartAt I x₀ y)‖ ≤ CV * ∑ q ∈ Finset.range (p + r + 1),
           Real.sqrt (normSq0S (I := I) gRef y (q + 2)
-            (covDerivOfField (I := I) gRef A0 q y)) := by
+            (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 q y)) := by
   induction r generalizing p V with
   | zero =>
       obtain ⟨D, hD0, hD⟩ := exists_family_bound (I := I) gRef hKc V
       refine ⟨D ^ (p + 2), pow_nonneg hD0 _, ?_⟩
       intro A0 y hy
       let b : ℕ → Real := fun q => Real.sqrt
-        (normSq0S (I := I) gRef y (q + 2) (covDerivOfField (I := I) gRef A0 q y))
+        (normSq0S (I := I) gRef y (q + 2) (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 q y))
       change _ ≤ D ^ (p + 2) * ∑ q ∈ Finset.range (p + 0 + 1), b q
       have hbnn : ∀ q, 0 ≤ b q := fun q => Real.sqrt_nonneg _
       rw [norm_iteratedFDeriv_zero]
       have hsymm : (extChartAt I x₀).symm (extChartAt I x₀ y) = y :=
         (extChartAt I x₀).left_inv (by rw [extChartAt_source]; exact hKchart hy)
       have hFz : writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w))
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w))
             (extChartAt I x₀ y)
-          = (covDerivOfField (I := I) gRef A0 p) y (fun a => V a y) := by
+          = (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) y (fun a => V a y) := by
         rw [writtenInExtChartAt_real_apply, hsymm]
       rw [hFz, Real.norm_eq_abs]
       obtain ⟨bON, hbON⟩ := exists_orthonormalBasis (I := I) gRef y
-      have hCS := abs_apply_le_sqrt_normSq0S (I := I) gRef y (p + 2) bON hbON
-        (covDerivOfField (I := I) gRef A0 p y) (fun a => V a y)
+      have hCS := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) gRef y (p + 2) bON hbON
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p y) (fun a => V a y)
       have hprod : (∏ a : Fin (p + 2), Real.sqrt (gRef.inner y (V a y) (V a y)))
           ≤ D ^ (p + 2) := by
         refine le_trans (Finset.prod_le_prod₀ (g := fun _ : Fin (p + 2) => D)
           (fun a _ => Real.sqrt_nonneg _) (fun a _ => hD a y hy)) (le_of_eq ?_)
         rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-      calc |(covDerivOfField (I := I) gRef A0 p y) (fun a => V a y)|
+      calc |(Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p y) (fun a => V a y)|
           ≤ Real.sqrt (normSq0S (I := I) gRef y (p + 2)
-              (covDerivOfField (I := I) gRef A0 p y))
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p y))
             * ∏ a : Fin (p + 2), Real.sqrt (gRef.inner y (V a y) (V a y)) := hCS
         _ ≤ b p * D ^ (p + 2) :=
             mul_le_mul le_rfl hprod
@@ -605,7 +604,7 @@ theorem iterFDeriv_tower_le
           ((leviCivitaConnection (I := I) gRef) (fun rr : M => V a rr) q)
             ((σ i) q),
           by
-            exact TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
+            exact TensorNabla.covariantDeriv_vectorField_contMDiff (I := I)
                 (leviCivitaConnection (I := I) gRef) hcov (σ i) (V a)⟩
       let Vf : Fin m → Fin (p + 3) → ContMDiffSection I E (∞ : WithTop ℕ∞)
           (TangentSpace I : M → Type _) := fun i => Fin.cons (σ i) V
@@ -649,13 +648,13 @@ theorem iterFDeriv_tower_le
           (add_nonneg (hCf0 i) (Finset.sum_nonneg (fun a _ => hCc0 i a)))), ?_⟩
       intro A0 y hy
       let b : ℕ → Real := fun q => Real.sqrt
-        (normSq0S (I := I) gRef y (q + 2) (covDerivOfField (I := I) gRef A0 q y))
+        (normSq0S (I := I) gRef y (q + 2) (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 q y))
       change _ ≤ (∑ i : Fin m, ‖c i‖ * (Cf i + ∑ a : Fin (p + 2), Cc i a)) *
         ∑ q ∈ Finset.range (p + (r + 1) + 1), b q
       have hbnn : ∀ q : ℕ, 0 ≤ b q := fun q => Real.sqrt_nonneg _
       set z : E := extChartAt I x₀ y with hzdef
       set F : E → Real := writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)) with hFdef
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)) with hFdef
       set S : Real := ∑ q ∈ Finset.range (p + (r + 1) + 1), b q with hSdef
       have hSnn : 0 ≤ S := Finset.sum_nonneg (fun q _ => hbnn q)
       have hcons : ∀ (i : Fin m) (q : M),
@@ -678,11 +677,11 @@ theorem iterFDeriv_tower_le
           writtenInExtChartAt I 𝓘(Real, Real) x₀ (towerStep (I := I) gRef A0 p V (σ i))
             = fun z' : E =>
                 (writtenInExtChartAt I 𝓘(Real, Real) x₀
-                  (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+                  (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
                     (fun a => Vf i a w))) z'
                 + ∑ a : Fin (p + 2),
                   (writtenInExtChartAt I 𝓘(Real, Real) x₀
-                    (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
+                    (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w
                       (fun bb => Vc i a bb w))) z' := by
         intro i; funext z'
         simp only [writtenInExtChartAt_real_apply, towerStep]
@@ -691,14 +690,14 @@ theorem iterFDeriv_tower_le
         · exact Finset.sum_congr rfl (fun a _ => by rw [hupd i a])
       have hcd_first : ∀ i : Fin m, ContDiffAt Real (∞ : WithTop ℕ∞)
           (writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
               (fun a => Vf i a w))) z :=
         fun i => contDiffAt_chartRep _
           (covDerivOfField_eval_contMDiff (I := I) gRef A0 (p + 1) (Vf i))
           x₀ (hKchart hy)
       have hcd_correction : ∀ (i : Fin m) (a : Fin (p + 2)), ContDiffAt Real (∞ : WithTop ℕ∞)
           (writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w
               (fun bb => (Function.update V a (W i a)) bb w))) z :=
         fun i a => contDiffAt_chartRep _
           (covDerivOfField_eval_contMDiff (I := I) gRef A0 p (Vc i a))
@@ -706,7 +705,7 @@ theorem iterFDeriv_tower_le
       have hcd_corrsum : ∀ i : Fin m, ContDiffAt Real (∞ : WithTop ℕ∞)
           (fun z' : E => ∑ a : Fin (p + 2),
             (writtenInExtChartAt I 𝓘(Real, Real) x₀
-              (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
+              (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w
                 (fun bb => Vc i a bb w))) z') z :=
         fun i => ContDiffAt.sum (fun a _ => hcd_correction i a)
       have hcd_g : ∀ i : Fin m, ContDiffAt Real (∞ : WithTop ℕ∞)
@@ -741,13 +740,13 @@ theorem iterFDeriv_tower_le
         intro i
         rw [hsplit i]
         have hfst : ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
               (fun a => Vf i a w))) z‖ ≤ Cf i * S := by
           have h := hCfb i A0 y hy
           rwa [hrange_f] at h
         have hcorr : ∀ a : Fin (p + 2),
             ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-              (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
+              (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w
                 (fun bb => Vc i a bb w))) z‖ ≤ Cc i a * S :=
           fun a => (hCcb i a A0 y hy).trans
             (mul_le_mul_of_nonneg_left hSc (hCc0 i a))
@@ -767,13 +766,13 @@ theorem iteratedFDeriv_comp_le_tower
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
     ∃ CV : Real, 0 ≤ CV ∧
-      ∀ A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
       ∀ y ∈ Kc, ∀ b : ℕ → Real,
       (∀ q : ℕ, ∀ z ∈ Kc, Real.sqrt
-          (normSq0S (I := I) gRef z (q + 2) (covDerivOfField (I := I) gRef A0 q z)) ≤ b q) →
+          (normSq0S (I := I) gRef z (q + 2) (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 q z)) ≤ b q) →
       ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)))
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)))
         (extChartAt I x₀ y)‖ ≤ CV * ∑ q ∈ Finset.range (p + r + 1), b q := by
   obtain ⟨CV, hCV0, hCV⟩ := iterFDeriv_tower_le (I := I) gRef hKc hKchart r p V
   refine ⟨CV, hCV0, ?_⟩
@@ -789,12 +788,12 @@ theorem metricComp_iter_le
     (x₀ : M) {Kc : Set M} (hKc : IsCompact Kc)
     (hKchart : Kc ⊆ (chartAt H x₀).source) (r : ℕ)
     (hbdd : ∀ q : ℕ, q ≤ r → ∃ C : Real, ∀ k : ι, ∀ z ∈ Kc,
-      metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
     ∃ Mr : Real, 0 ≤ Mr ∧ ∀ k : ι, ∀ y ∈ Kc,
       ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef
-            (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
         (extChartAt I x₀ y)‖ ≤ Mr := by
   classical
   obtain ⟨CV, hCV0, hCV⟩ :=
@@ -802,7 +801,7 @@ theorem metricComp_iter_le
   let C : ℕ → Real := fun q =>
     if hq : q ≤ r then Classical.choose (hbdd q hq) else 0
   have hC : ∀ q (hq : q ≤ r), ∀ k : ι, ∀ z ∈ Kc,
-      metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C q := by
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C q := by
     intro q hq k z hz
     simpa only [C, dite_eq_left hq] using (Classical.choose_spec (hbdd q hq)) k z hz
   let B : ℕ → Real := fun q => max (C q) 0
@@ -810,28 +809,28 @@ theorem metricComp_iter_le
     mul_nonneg hCV0 (Finset.sum_nonneg (fun q _ => le_max_right _ _)), ?_⟩
   intro k y hy
   let D : ℕ → Real := fun q =>
-    Classical.choose (metricCovDerivNorm_bddOn (I := I) hKc q (gSeq k) gRef)
+    Classical.choose (Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) hKc q (gSeq k) gRef)
   have hD : ∀ q : ℕ, ∀ z ∈ Kc,
-      metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ D q := by
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ D q := by
     intro q z hz
     exact (Classical.choose_spec
-      (metricCovDerivNorm_bddOn (I := I) hKc q (gSeq k) gRef)) z hz
+      (Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) hKc q (gSeq k) gRef)) z hz
   let b : ℕ → Real := fun q => if hq : q ≤ r then B q else max (D q) 0
   have hbnd : ∀ q : ℕ, ∀ z ∈ Kc, Real.sqrt
       (normSq0S (I := I) gRef z (q + 2)
-        (covDerivOfField (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) q z)) ≤ b q := by
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) q z)) ≤ b q := by
     intro q z hz
     have hcompeq : Real.sqrt (normSq0S (I := I) gRef z (q + 2)
-        (covDerivOfField (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) q z)) =
-        metricCovDerivNorm (I := I) q (gSeq k) gRef z := by
-      simp only [metricCovDerivNorm, metricCovDeriv_eq_covDerivOfField]
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) q z)) =
+        Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z := by
+      simp only [Convergence.CovariantDerivative.Bounds.metricCovDerivNorm, Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField]
     rw [hcompeq]
     by_cases hq : q ≤ r
     · exact le_trans (hC q hq k z hz) (by simp only [b, dite_eq_left hq, B]; exact le_max_left _ _)
     · exact le_trans (hD q z hz) (by simp only [b, dite_eq_right hq]; exact le_max_left _ _)
-  have hbound := hCV (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) y hy b hbnd
+  have hbound := hCV (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) y hy b hbnd
   have hsum : ∑ q ∈ Finset.range (r + 1), b q =
       ∑ q ∈ Finset.range (r + 1), B q := by
     refine Finset.sum_congr rfl fun q hqmem => ?_
@@ -839,8 +838,8 @@ theorem metricComp_iter_le
     simp only [b, dite_eq_left hq]
   calc
     ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef
-            (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
         (extChartAt I x₀ y)‖
         ≤ CV * ∑ q ∈ Finset.range (r + 1), b q := by
           simpa only [zero_add] using hbound
@@ -855,13 +854,13 @@ theorem chartGram_germ
     (i j : Fin (Module.finrank Real E))
     (σi σj : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (hσi : ∀ᶠ z in 𝓝ˢ Kc,
-      σi z = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z)
+      σi z = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z)
     (hσj : ∀ᶠ z in 𝓝ˢ Kc,
-      σj z = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) z) :
-    chartGramOnE (I := I) g x₀ i j =ᶠ[𝓝 (extChartAt I x₀ y)]
+      σj z = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) z) :
+    Coordinates.chartGramOnE (I := I) g x₀ i j =ᶠ[𝓝 (extChartAt I x₀ y)]
       writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) g) 0) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+          (MetricCompatibility.Tensor.metricTensorField (I := I) g) 0) w
             (fun a => (![σi, σj] : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
               (TangentSpace I : M → Type _)) a w)) := by
   have hysrc : y ∈ (extChartAt I x₀).source := by
@@ -876,28 +875,28 @@ theorem chartGram_germ
     have h := (continuousAt_extChartAt_symm'' (I := I) (x := x₀) hytgt).tendsto
     rwa [hxy] at h
   have hσi0 : ∀ᶠ q in 𝓝 y,
-      σi q = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) q :=
+      σi q = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) q :=
     hσi.filter_mono (nhds_le_nhdsSet hy)
   have hσj0 : ∀ᶠ q in 𝓝 y,
-      σj q = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) q :=
+      σj q = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) q :=
     hσj.filter_mono (nhds_le_nhdsSet hy)
   filter_upwards [htend.eventually hσi0, htend.eventually hσj0] with z hzi hzj
   simp only [writtenInExtChartAt_real_apply]
   set q : M := (extChartAt I x₀).symm z with hq
-  have hval : (covDerivOfField (I := I) gRef
-        (Tensor0SBundle.metricTensorField (I := I) g) 0) q
+  have hval : (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+        (MetricCompatibility.Tensor.metricTensorField (I := I) g) 0) q
         (fun a => (![σi, σj] : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
           (TangentSpace I : M → Type _)) a q) = g.inner q (σi q) (σj q) := by
-    have h0 : (covDerivOfField (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) g) 0) q
+    have h0 : (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+          (MetricCompatibility.Tensor.metricTensorField (I := I) g) 0) q
           (fun a => (![σi, σj] : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
             (TangentSpace I : M → Type _)) a q) =
-        (Tensor0SBundle.metricTensorField (I := I) g) q
+        (MetricCompatibility.Tensor.metricTensorField (I := I) g) q
           (fun a => (![σi, σj] : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
             (TangentSpace I : M → Type _)) a q) := rfl
-    rw [h0, Tensor0SBundle.metricTensorField_apply]
+    rw [h0, MetricCompatibility.Tensor.metricTensorField_apply]
     simp
-  rw [hval, hzi, hzj, chartGramOnE, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [hval, hzi, hzj, Coordinates.chartGramOnE, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   congr 1
 
 omit [IsManifold I 2 M] in
@@ -908,23 +907,23 @@ theorem chartGram_iter_le
     (x₀ : M) {Kc : Set M} (hKc : IsCompact Kc)
     (hKchart : Kc ⊆ (chartAt H x₀).source) (r : ℕ)
     (hbdd : ∀ q : ℕ, q ≤ r → ∃ C : Real, ∀ k : ι, ∀ z ∈ Kc,
-      metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C) :
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C) :
     ∃ C : Real, 0 ≤ C ∧ ∀ k : ι, ∀ y ∈ Kc,
       ∀ i j : Fin (Module.finrank Real E),
-      ‖iteratedFDeriv Real r (chartGramOnE (I := I) (gSeq k) x₀ i j)
+      ‖iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) (gSeq k) x₀ i j)
         (extChartAt I x₀ y)‖ ≤ C := by
   classical
   have hσex : ∀ i : Fin (Module.finrank Real E),
       ∃ σ : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
         ∀ᶠ z in 𝓝ˢ Kc,
-          σ z = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z :=
-    fun i => exists_section_eqOn_compact (I := I) x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) hKc hKchart
+          σ z = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z :=
+    fun i => exists_section_eqOn_compact (I := I) x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) hKc hKchart
   choose σ hσ using hσex
   have hM : ∀ p : Fin (Module.finrank Real E) × Fin (Module.finrank Real E),
       ∃ C : Real, 0 ≤ C ∧ ∀ k : ι, ∀ y ∈ Kc,
         ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w
                 (fun a => (![σ p.1, σ p.2] : Fin 2 →
                   ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) a w)))
           (extChartAt I x₀ y)‖ ≤ C := fun p =>
@@ -946,9 +945,9 @@ theorem chartJet_sub_le
     ∃ C : Real, 0 ≤ C ∧
       ∀ (u u' : SmoothRiemannianMetric I M) (y : M), y ∈ Kc →
         ∀ i j : Fin (Module.finrank Real E),
-          ‖iteratedFDeriv Real r (chartGramOnE (I := I) u x₀ i j)
+          ‖iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) u x₀ i j)
                 (extChartAt I x₀ y) -
-              iteratedFDeriv Real r (chartGramOnE (I := I) u' x₀ i j)
+              iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) u' x₀ i j)
                 (extChartAt I x₀ y)‖
             ≤ C * ∑ q ∈ Finset.range (r + 1),
                 metricDerivNorm (I := I) q u u' gRef y := by
@@ -956,15 +955,15 @@ theorem chartJet_sub_le
   have hσex : ∀ i : Fin (Module.finrank Real E),
       ∃ σ : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
         ∀ᶠ z in 𝓝ˢ Kc,
-          σ z = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z :=
-    fun i => exists_section_eqOn_compact (I := I) x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) hKc hKchart
+          σ z = tangentConstInChart (𝕜 := Real) (I := I) x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z :=
+    fun i => exists_section_eqOn_compact (I := I) x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) hKc hKchart
   choose σ hσ using hσex
   have hpair : ∀ p : Fin (Module.finrank Real E) × Fin (Module.finrank Real E),
       ∃ C : Real, 0 ≤ C ∧
         ∀ (u u' : SmoothRiemannianMetric I M) (y : M), y ∈ Kc →
-          ‖iteratedFDeriv Real r (chartGramOnE (I := I) u x₀ p.1 p.2)
+          ‖iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) u x₀ p.1 p.2)
                 (extChartAt I x₀ y) -
-              iteratedFDeriv Real r (chartGramOnE (I := I) u' x₀ p.1 p.2)
+              iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) u' x₀ p.1 p.2)
                 (extChartAt I x₀ y)‖
             ≤ C * ∑ q ∈ Finset.range (r + 1),
                 metricDerivNorm (I := I) q u u' gRef y := by
@@ -973,55 +972,55 @@ theorem chartJet_sub_le
       (I := I) gRef hKc hKchart r 0 ![σ p.1, σ p.2]
     refine ⟨C, hC0, ?_⟩
     intro u u' y hy
-    let A0 := Tensor0SBundle.metricTensorField (I := I) u -
-      Tensor0SBundle.metricTensorField (I := I) u'
+    let A0 := MetricCompatibility.Tensor.metricTensorField (I := I) u -
+      MetricCompatibility.Tensor.metricTensorField (I := I) u'
     have hbound := hC A0 y hy
     have hbound' : ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0 0) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0) w
           (fun a => (![σ p.1, σ p.2] : Fin 2 →
             ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) a w)))
         (extChartAt I x₀ y)‖
         ≤ C * ∑ q ∈ Finset.range (r + 1),
             metricDerivNorm (I := I) q u u' gRef y := by
       simpa only [zero_add, A0, metricDerivNorm, metricDiffCovDerivAt,
-        covDerivOfField_sub, ← metricCovDeriv_eq_covDerivOfField,
+        Convergence.CovariantDerivative.covDerivOfField_sub, ← Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField,
         ContMDiffSection.coe_sub, Pi.sub_apply] using hbound
     let Fu : E → Real := writtenInExtChartAt I 𝓘(Real, Real) x₀
-      (fun w : M => (covDerivOfField (I := I) gRef
-        (Tensor0SBundle.metricTensorField (I := I) u) 0) w
+      (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+        (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0) w
           (fun a => (![σ p.1, σ p.2] : Fin 2 →
             ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) a w))
     let Fu' : E → Real := writtenInExtChartAt I 𝓘(Real, Real) x₀
-      (fun w : M => (covDerivOfField (I := I) gRef
-        (Tensor0SBundle.metricTensorField (I := I) u') 0) w
+      (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+        (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0) w
           (fun a => (![σ p.1, σ p.2] : Fin 2 →
             ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) a w))
     let Fsub : E → Real := writtenInExtChartAt I 𝓘(Real, Real) x₀
-      (fun w : M => (covDerivOfField (I := I) gRef A0 0) w
+      (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0) w
         (fun a => (![σ p.1, σ p.2] : Fin 2 →
           ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) a w))
     have hFu : ContDiffAt Real (∞ : WithTop ℕ∞) Fu (extChartAt I x₀ y) :=
       contDiffAt_chartRep _
         (covDerivOfField_eval_contMDiff (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) u) 0 ![σ p.1, σ p.2])
+          (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 ![σ p.1, σ p.2])
         x₀ (hKchart hy)
     have hFu' : ContDiffAt Real (∞ : WithTop ℕ∞) Fu' (extChartAt I x₀ y) :=
       contDiffAt_chartRep _
         (covDerivOfField_eval_contMDiff (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) u') 0 ![σ p.1, σ p.2])
+          (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0 ![σ p.1, σ p.2])
         x₀ (hKchart hy)
     have hrep : Fu - Fu' = Fsub := by
       funext z
       change Fu z - Fu' z = Fsub z
       simp only [Fu, Fu', Fsub, writtenInExtChartAt_real_apply]
-      rw [show covDerivOfField (I := I) gRef A0 0 =
-          covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) u) 0 -
-            covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) u') 0 by
-        simpa only [A0] using covDerivOfField_sub (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) u)
-          (Tensor0SBundle.metricTensorField (I := I) u') 0]
+      rw [show Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0 =
+          Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 -
+            Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0 by
+        simpa only [A0] using Convergence.CovariantDerivative.covDerivOfField_sub (I := I) gRef
+          (MetricCompatibility.Tensor.metricTensorField (I := I) u)
+          (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0]
       rfl
     have hgu := chartGram_germ (I := I) gRef u x₀ hKchart hy p.1 p.2
       (σ p.1) (σ p.2) (hσ p.1) (hσ p.2)
@@ -1052,20 +1051,20 @@ private theorem gramPi_sub_le
     (u u' : SmoothRiemannianMetric I M) (x₀ : M) (z : E) (r : ℕ) (B : ℝ)
     (hB : 0 ≤ B)
     (hentry : ∀ i j : Fin (Module.finrank ℝ E),
-      ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) u x₀ i j) z -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) u' x₀ i j) z‖ ≤ B)
+      ‖iteratedFDeriv ℝ r (Coordinates.chartGramOnE (I := I) u x₀ i j) z -
+          iteratedFDeriv ℝ r (Coordinates.chartGramOnE (I := I) u' x₀ i j) z‖ ≤ B)
     (hz : z ∈ (extChartAt I x₀).target) :
     ‖iteratedFDeriv ℝ r (chartGramPi (I := I) u x₀) z -
         iteratedFDeriv ℝ r (chartGramPi (I := I) u' x₀) z‖ ≤ B := by
   classical
   have hsmooth (g : SmoothRiemannianMetric I M)
       (i j : Fin (Module.finrank ℝ E)) :
-      ContDiffAt ℝ ∞ (chartGramOnE (I := I) g x₀ i j) z :=
-    (chartGramOnE_contDiffOn (I := I) g x₀ i j).contDiffAt
+      ContDiffAt ℝ ∞ (Coordinates.chartGramOnE (I := I) g x₀ i j) z :=
+    (Coordinates.chartGramOnE_contDiffOn (I := I) g x₀ i j).contDiffAt
       ((isOpen_extChartAt_target (I := I) x₀).mem_nhds hz)
   have hrow (g : SmoothRiemannianMetric I M)
       (i : Fin (Module.finrank ℝ E)) :
-      ContDiffAt ℝ ∞ (fun w j => chartGramOnE (I := I) g x₀ i j w) z :=
+      ContDiffAt ℝ ∞ (fun w j => Coordinates.chartGramOnE (I := I) g x₀ i j w) z :=
     contDiffAt_pi' fun j => hsmooth g i j
   have hmat (g : SmoothRiemannianMetric I M) :
       ContDiffAt ℝ ∞ (chartGramPi (I := I) g x₀) z :=
@@ -1074,28 +1073,28 @@ private theorem gramPi_sub_le
     exact_mod_cast le_top
   have hsub :
       (chartGramPi (I := I) u x₀ - chartGramPi (I := I) u' x₀) =
-        fun w i j => chartGramOnE (I := I) u x₀ i j w -
-          chartGramOnE (I := I) u' x₀ i j w := rfl
+        fun w i j => Coordinates.chartGramOnE (I := I) u x₀ i j w -
+          Coordinates.chartGramOnE (I := I) u' x₀ i j w := rfl
   rw [← iteratedFDeriv_sub_apply ((hmat u).of_le hr) ((hmat u').of_le hr), hsub]
   have hrowSub : ∀ i : Fin (Module.finrank ℝ E),
       ContDiffAt ℝ (r : WithTop ℕ∞)
-        (fun w j => chartGramOnE (I := I) u x₀ i j w -
-          chartGramOnE (I := I) u' x₀ i j w) z :=
+        (fun w j => Coordinates.chartGramOnE (I := I) u x₀ i j w -
+          Coordinates.chartGramOnE (I := I) u' x₀ i j w) z :=
     fun i => ((hrow u i).sub (hrow u' i)).of_le hr
   rw [iteratedFDeriv_pi hrowSub le_rfl, ContinuousMultilinearMap.opNorm_pi,
     pi_norm_le_iff_of_nonneg hB]
   intro i
   have hentrySub : ∀ j : Fin (Module.finrank ℝ E),
       ContDiffAt ℝ (r : WithTop ℕ∞)
-        (fun w => chartGramOnE (I := I) u x₀ i j w -
-          chartGramOnE (I := I) u' x₀ i j w) z :=
+        (fun w => Coordinates.chartGramOnE (I := I) u x₀ i j w -
+          Coordinates.chartGramOnE (I := I) u' x₀ i j w) z :=
     fun j => ((hsmooth u i j).sub (hsmooth u' i j)).of_le hr
   rw [iteratedFDeriv_pi hentrySub le_rfl, ContinuousMultilinearMap.opNorm_pi,
     pi_norm_le_iff_of_nonneg hB]
   intro j
-  have hfun : (fun w => chartGramOnE (I := I) u x₀ i j w -
-      chartGramOnE (I := I) u' x₀ i j w) =
-      chartGramOnE (I := I) u x₀ i j - chartGramOnE (I := I) u' x₀ i j := rfl
+  have hfun : (fun w => Coordinates.chartGramOnE (I := I) u x₀ i j w -
+      Coordinates.chartGramOnE (I := I) u' x₀ i j w) =
+      Coordinates.chartGramOnE (I := I) u x₀ i j - Coordinates.chartGramOnE (I := I) u' x₀ i j := rfl
   rw [hfun, iteratedFDeriv_sub_apply ((hsmooth u i j).of_le hr)
     ((hsmooth u' i j).of_le hr)]
   exact hentry i j
@@ -1130,24 +1129,24 @@ theorem chartJet2_sub_le
   have hC₁C : C₁ ≤ C := (le_max_left C₁ C₂).trans (le_max_right C₀ _)
   have hC₂C : C₂ ≤ C := (le_max_right C₁ C₂).trans (le_max_right C₀ _)
   have hentry₀ : ∀ i j : Fin (Module.finrank ℝ E),
-      ‖iteratedFDeriv ℝ 0 (chartGramOnE (I := I) u x₀ i j) (extChartAt I x₀ y) -
-          iteratedFDeriv ℝ 0 (chartGramOnE (I := I) u' x₀ i j) (extChartAt I x₀ y)‖ ≤
+      ‖iteratedFDeriv ℝ 0 (Coordinates.chartGramOnE (I := I) u x₀ i j) (extChartAt I x₀ y) -
+          iteratedFDeriv ℝ 0 (Coordinates.chartGramOnE (I := I) u' x₀ i j) (extChartAt I x₀ y)‖ ≤
         C * S := by
     intro i j
     exact (h₀ u u' y hy i j).trans
       (mul_le_mul hC₀C (hsum 0 (by omega))
         (Finset.sum_nonneg fun q _ => Real.sqrt_nonneg _) hC)
   have hentry₁ : ∀ i j : Fin (Module.finrank ℝ E),
-      ‖iteratedFDeriv ℝ 1 (chartGramOnE (I := I) u x₀ i j) (extChartAt I x₀ y) -
-          iteratedFDeriv ℝ 1 (chartGramOnE (I := I) u' x₀ i j) (extChartAt I x₀ y)‖ ≤
+      ‖iteratedFDeriv ℝ 1 (Coordinates.chartGramOnE (I := I) u x₀ i j) (extChartAt I x₀ y) -
+          iteratedFDeriv ℝ 1 (Coordinates.chartGramOnE (I := I) u' x₀ i j) (extChartAt I x₀ y)‖ ≤
         C * S := by
     intro i j
     exact (h₁ u u' y hy i j).trans
       (mul_le_mul hC₁C (hsum 1 (by omega))
         (Finset.sum_nonneg fun q _ => Real.sqrt_nonneg _) hC)
   have hentry₂ : ∀ i j : Fin (Module.finrank ℝ E),
-      ‖iteratedFDeriv ℝ 2 (chartGramOnE (I := I) u x₀ i j) (extChartAt I x₀ y) -
-          iteratedFDeriv ℝ 2 (chartGramOnE (I := I) u' x₀ i j) (extChartAt I x₀ y)‖ ≤
+      ‖iteratedFDeriv ℝ 2 (Coordinates.chartGramOnE (I := I) u x₀ i j) (extChartAt I x₀ y) -
+          iteratedFDeriv ℝ 2 (Coordinates.chartGramOnE (I := I) u' x₀ i j) (extChartAt I x₀ y)‖ ≤
         C * S := by
     intro i j
     exact (h₂ u u' y hy i j).trans
@@ -1175,8 +1174,8 @@ theorem chartJet2_sub_le
       (mul_nonneg hC hS) hentry₂ hzTarget
   have hsmooth (g : SmoothRiemannianMetric I M)
       (i j : Fin (Module.finrank ℝ E)) :
-      ContDiffAt ℝ ∞ (chartGramOnE (I := I) g x₀ i j) (extChartAt I x₀ y) :=
-    (chartGramOnE_contDiffOn (I := I) g x₀ i j).contDiffAt
+      ContDiffAt ℝ ∞ (Coordinates.chartGramOnE (I := I) g x₀ i j) (extChartAt I x₀ y) :=
+    (Coordinates.chartGramOnE_contDiffOn (I := I) g x₀ i j).contDiffAt
       ((isOpen_extChartAt_target (I := I) x₀).mem_nhds hzTarget)
   have hmat (g : SmoothRiemannianMetric I M) :
       ContDiffAt ℝ ∞ (chartGramPi (I := I) g x₀) (extChartAt I x₀ y) :=
@@ -1195,10 +1194,10 @@ theorem chartGram_of_orders
     (x₀ : M) {Kc : Set M} (hKc : IsCompact Kc)
     (hKchart : Kc ⊆ (chartAt H x₀).source) (r : ℕ) (B : Real)
     (hbdd : ∀ k : ι, ∀ q : ℕ, q ≤ r →
-      MetricCovDerivOrderBoundOn (I := I) Kc q (gSeq k) gRef B) :
+      Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Kc q (gSeq k) gRef B) :
     ∃ C : Real, 0 ≤ C ∧ ∀ k : ι, ∀ y ∈ Kc,
       ∀ i j : Fin (Module.finrank Real E),
-      ‖iteratedFDeriv Real r (chartGramOnE (I := I) (gSeq k) x₀ i j)
+      ‖iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) (gSeq k) x₀ i j)
         (extChartAt I x₀ y)‖ ≤ C :=
   chartGram_iter_le (I := I) gRef gSeq x₀ hKc hKchart r
     (fun q hq => ⟨B, fun k z hz => hbdd k q hq z hz⟩)
@@ -1211,20 +1210,20 @@ theorem chartGram_pou_le
     (gSeq : ι → SmoothRiemannianMetric I M)
     (r : ℕ) (B : Real)
     (hbdd : ∀ k : ι, ∀ q : ℕ, q ≤ r →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gRef B) :
+      Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gRef B) :
     ∃ C : Real, 0 ≤ C ∧
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ y ∈ tsupport
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ i j : Fin (Module.finrank Real E),
-            ‖iteratedFDeriv Real r (chartGramOnE (I := I) (gSeq k) α i j)
+            ‖iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
               (extChartAt I α y)‖ ≤ C := by
   classical
   have hper : ∀ α : M, ∃ C : Real, 0 ≤ C ∧
       ∀ k : ι, ∀ y ∈ tsupport
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ i j : Fin (Module.finrank Real E),
-          ‖iteratedFDeriv Real r (chartGramOnE (I := I) (gSeq k) α i j)
+          ‖iteratedFDeriv Real r (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α y)‖ ≤ C := by
     intro α
     exact chartGram_of_orders (I := I) gRef gSeq α
@@ -1232,7 +1231,7 @@ theorem chartGram_pou_le
       (chartAtlasPOU_isSubordinate I M α)
       r B (fun k q hq y _hy => hbdd k q hq y (Set.mem_univ y))
   choose Cα hCα hbound using hper
-  let C : Real := ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), Cα α
+  let C : Real := ∑ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), Cα α
   have hC_nonneg : 0 ≤ C := by
     exact Finset.sum_nonneg fun α _ => hCα α
   refine ⟨C, hC_nonneg, ?_⟩
@@ -1252,13 +1251,13 @@ theorem chartGram_pou_bnd
     (gSeq : ι → SmoothRiemannianMetric I M)
     (B : Real)
     (hbdd : ∀ k : ι,
-      MetricCovDerivOrderBoundOn (I := I) Set.univ 0 (gSeq k) gRef B) :
+      Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 0 (gSeq k) gRef B) :
     ∃ C : Real, 0 ≤ C ∧
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ y ∈ tsupport
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ i j : Fin (Module.finrank Real E),
-            |chartGramOnE (I := I) (gSeq k) α i j (extChartAt I α y)| ≤ C := by
+            |Coordinates.chartGramOnE (I := I) (gSeq k) α i j (extChartAt I α y)| ≤ C := by
   classical
   obtain ⟨C, hC_nn, hC⟩ := chartGram_pou_le (I := I) gRef gSeq 0 B
     (fun k q hq => by
@@ -1277,34 +1276,34 @@ theorem chartGram_pou_d1
     (gSeq : ι → SmoothRiemannianMetric I M)
     (B : Real)
     (hbdd : ∀ k : ι, ∀ q : ℕ, q ≤ 1 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gRef B) :
+      Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gRef B) :
     ∃ Q : Real, 0 ≤ Q ∧
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ y ∈ tsupport
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ m i j : Fin (Module.finrank Real E),
-            |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) (gSeq k) α i j)
+            |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
               (extChartAt I α y)| ≤ Q := by
   classical
   obtain ⟨C, hC_nn, hC⟩ := chartGram_pou_le (I := I) gRef gSeq 1 B hbdd
-  let C_E : Real := ∑ m : Fin (Module.finrank Real E), ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m‖
+  let C_E : Real := ∑ m : Fin (Module.finrank Real E), ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m‖
   have hCE_nn : 0 ≤ C_E := Finset.sum_nonneg fun m _ => norm_nonneg _
   refine ⟨C * C_E, mul_nonneg hC_nn hCE_nn, ?_⟩
   intro α hα k y hy m i j
-  have hm_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m‖ ≤ C_E :=
-    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a))
+  have hm_le : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m‖ ≤ C_E :=
+    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a))
       (Finset.mem_univ m)
   rw [partialDeriv_eq_iteratedFDeriv_one]
   rw [← Real.norm_eq_abs]
   calc
-    ‖iteratedFDeriv Real 1 (chartGramOnE (I := I) (gSeq k) α i j)
-        (extChartAt I α y) ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m]‖
-        ≤ ‖iteratedFDeriv Real 1 (chartGramOnE (I := I) (gSeq k) α i j)
+    ‖iteratedFDeriv Real 1 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
+        (extChartAt I α y) ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m]‖
+        ≤ ‖iteratedFDeriv Real 1 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α y)‖ *
-          ∏ a : Fin 1, ‖(![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m] : Fin 1 → E) a‖ :=
+          ∏ a : Fin 1, ‖(![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m] : Fin 1 → E) a‖ :=
         ContinuousMultilinearMap.le_opNorm _ _
-    _ = ‖iteratedFDeriv Real 1 (chartGramOnE (I := I) (gSeq k) α i j)
-            (extChartAt I α y)‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m‖ := by simp
+    _ = ‖iteratedFDeriv Real 1 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
+            (extChartAt I α y)‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m‖ := by simp
     _ ≤ C * C_E := mul_le_mul (hC α hα k y hy i j) hm_le
       (norm_nonneg _) hC_nn
 
@@ -1316,18 +1315,18 @@ theorem chartGram_pou_d2
     (gSeq : ι → SmoothRiemannianMetric I M)
     (B : Real)
     (hbdd : ∀ k : ι, ∀ q : ℕ, q ≤ 2 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gRef B) :
+      Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gRef B) :
     ∃ Q : Real, 0 ≤ Q ∧
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ y ∈ tsupport
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ c m i j : Fin (Module.finrank Real E),
-            |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-                (chartGramOnE (I := I) (gSeq k) α i j)) (extChartAt I α y)| ≤ Q := by
+            |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+                (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)) (extChartAt I α y)| ≤ Q := by
   classical
   obtain ⟨C, hC_nn, hC⟩ := chartGram_pou_le (I := I) gRef gSeq 2 B hbdd
-  let C_E : Real := ∑ a : Fin (Module.finrank Real E), ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a‖
+  let C_E : Real := ∑ a : Fin (Module.finrank Real E), ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a‖
   have hCE_nn : 0 ≤ C_E := Finset.sum_nonneg fun a _ => norm_nonneg _
   refine ⟨C * (C_E * C_E), mul_nonneg hC_nn (mul_nonneg hCE_nn hCE_nn), ?_⟩
   intro α hα k y hy c m i j
@@ -1341,29 +1340,29 @@ theorem chartGram_pou_d2
   have hz_int : extChartAt I α y ∈ interior (extChartAt I α).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) α
       ((extChartAt I α).map_source hy_source)
-  have hcont : ContDiffAt Real ∞ (chartGramOnE (I := I) (gSeq k) α i j)
+  have hcont : ContDiffAt Real ∞ (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
       (extChartAt I α y) :=
-    ((chartGramOnE_contDiffOn (I := I) (gSeq k) α i j).mono interior_subset).contDiffAt
+    ((Coordinates.chartGramOnE_contDiffOn (I := I) (gSeq k) α i j).mono interior_subset).contDiffAt
       (isOpen_interior.mem_nhds hz_int)
-  have hc_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c‖ ≤ C_E :=
-    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a))
+  have hc_le : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c‖ ≤ C_E :=
+    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a))
       (Finset.mem_univ c)
-  have hm_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m‖ ≤ C_E :=
-    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a))
+  have hm_le : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m‖ ≤ C_E :=
+    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a))
       (Finset.mem_univ m)
   rw [partialDeriv_partialDeriv_eq_iteratedFDeriv_two _ hcont]
   rw [← Real.norm_eq_abs]
   calc
-    ‖iteratedFDeriv Real 2 (chartGramOnE (I := I) (gSeq k) α i j)
-        (extChartAt I α y) ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m]‖
-        ≤ ‖iteratedFDeriv Real 2 (chartGramOnE (I := I) (gSeq k) α i j)
+    ‖iteratedFDeriv Real 2 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
+        (extChartAt I α y) ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m]‖
+        ≤ ‖iteratedFDeriv Real 2 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α y)‖ *
           ∏ a : Fin 2,
-            ‖(![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m] : Fin 2 → E) a‖ :=
+            ‖(![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m] : Fin 2 → E) a‖ :=
         ContinuousMultilinearMap.le_opNorm _ _
-    _ = ‖iteratedFDeriv Real 2 (chartGramOnE (I := I) (gSeq k) α i j)
+    _ = ‖iteratedFDeriv Real 2 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α y)‖ *
-          (‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m‖) := by simp
+          (‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m‖) := by simp
     _ ≤ C * (C_E * C_E) := mul_le_mul (hC α hα k y hy i j)
       (mul_le_mul hc_le hm_le (norm_nonneg _) hCE_nn) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
       hC_nn
@@ -1376,19 +1375,19 @@ theorem chartGram_pou_d3
     (gSeq : ι → SmoothRiemannianMetric I M)
     (B : Real)
     (hbdd : ∀ k : ι, ∀ q : ℕ, q ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gRef B) :
+      Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gRef B) :
     ∃ Q : Real, 0 ≤ Q ∧
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : ι, ∀ y ∈ tsupport
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ d c m i j : Fin (Module.finrank Real E),
-            |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-                (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-                  (chartGramOnE (I := I) (gSeq k) α i j))) (extChartAt I α y)| ≤ Q := by
+            |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+                  (Coordinates.chartGramOnE (I := I) (gSeq k) α i j))) (extChartAt I α y)| ≤ Q := by
   classical
   obtain ⟨C, hC_nn, hC⟩ := chartGram_pou_le (I := I) gRef gSeq 3 B hbdd
-  let C_E : Real := ∑ a : Fin (Module.finrank Real E), ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a‖
+  let C_E : Real := ∑ a : Fin (Module.finrank Real E), ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a‖
   have hCE_nn : 0 ≤ C_E := Finset.sum_nonneg fun a _ => norm_nonneg _
   refine ⟨C * (C_E * (C_E * C_E)),
     mul_nonneg hC_nn (mul_nonneg hCE_nn (mul_nonneg hCE_nn hCE_nn)), ?_⟩
@@ -1403,39 +1402,39 @@ theorem chartGram_pou_d3
   have hz_int : extChartAt I α y ∈ interior (extChartAt I α).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) α
       ((extChartAt I α).map_source hy_source)
-  have hcont : ContDiffAt Real ∞ (chartGramOnE (I := I) (gSeq k) α i j)
+  have hcont : ContDiffAt Real ∞ (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
       (extChartAt I α y) :=
-    ((chartGramOnE_contDiffOn (I := I) (gSeq k) α i j).mono interior_subset).contDiffAt
+    ((Coordinates.chartGramOnE_contDiffOn (I := I) (gSeq k) α i j).mono interior_subset).contDiffAt
       (isOpen_interior.mem_nhds hz_int)
-  have hd_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) d‖ ≤ C_E :=
-    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a))
+  have hd_le : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) d‖ ≤ C_E :=
+    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a))
       (Finset.mem_univ d)
-  have hc_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c‖ ≤ C_E :=
-    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a))
+  have hc_le : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c‖ ≤ C_E :=
+    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a))
       (Finset.mem_univ c)
-  have hm_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m‖ ≤ C_E :=
-    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a))
+  have hm_le : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m‖ ≤ C_E :=
+    Finset.single_le_sum (fun a _ => norm_nonneg ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a))
       (Finset.mem_univ m)
   rw [partialDeriv_partialDeriv_partialDeriv_eq_iteratedFDeriv_three _ hcont]
   rw [← Real.norm_eq_abs]
   calc
-    ‖iteratedFDeriv Real 3 (chartGramOnE (I := I) (gSeq k) α i j)
+    ‖iteratedFDeriv Real 3 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
         (extChartAt I α y)
-        ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) d, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m]‖
-        ≤ ‖iteratedFDeriv Real 3 (chartGramOnE (I := I) (gSeq k) α i j)
+        ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) d, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m]‖
+        ≤ ‖iteratedFDeriv Real 3 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α y)‖ *
           ∏ a : Fin 3,
-            ‖(![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) d, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c,
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m] : Fin 3 → E) a‖ :=
+            ‖(![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) d, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c,
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m] : Fin 3 → E) a‖ :=
         ContinuousMultilinearMap.le_opNorm _ _
-    _ = ‖iteratedFDeriv Real 3 (chartGramOnE (I := I) (gSeq k) α i j)
+    _ = ‖iteratedFDeriv Real 3 (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
             (extChartAt I α y)‖ *
-          (‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) d‖ *
-            (‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m‖)) := by
+          (‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) d‖ *
+            (‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m‖)) := by
       simp [Fin.prod_univ_succ]
     _ ≤ C * (C_E * (C_E * C_E)) := by
-      have hprod : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) d‖ *
-          (‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m‖) ≤
+      have hprod : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) d‖ *
+          (‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m‖) ≤
             C_E * (C_E * C_E) :=
         mul_le_mul hd_le
           (mul_le_mul hc_le hm_le (norm_nonneg _) hCE_nn)
@@ -1448,15 +1447,15 @@ theorem metricComp_iteratedFDeriv_le
     (gRef : SmoothRiemannianMetric I M)
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hbdd : ∀ q : ℕ, ∀ K : Set M, IsCompact K → ∃ C : Real, ∀ k : ℕ, ∀ z ∈ K,
-      metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
     (x₀ : M) {Kc : Set M} (hKc : IsCompact Kc)
     (hKchart : Kc ⊆ (chartAt H x₀).source)
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (r : ℕ) :
     ∃ Mr : Real, 0 ≤ Mr ∧ ∀ k : ℕ, ∀ y ∈ Kc,
       ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef
-            (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
         (extChartAt I x₀ y)‖ ≤ Mr :=
   metricComp_iter_le (I := I) gRef gSeq x₀ hKc hKchart r
     (fun q _ => hbdd q Kc hKc) V
@@ -1466,15 +1465,15 @@ theorem metricComp_iter_refs
     (gRef : ℕ → SmoothRiemannianMetric I M)
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hbdd : ∀ r q : ℕ, q ≤ r → ∀ K : Set M, IsCompact K → ∃ C : Real,
-      ∀ k : ℕ, ∀ z ∈ K, metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C)
+      ∀ k : ℕ, ∀ z ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C)
     (x₀ : M) {Kc : Set M} (hKc : IsCompact Kc)
     (hKchart : Kc ⊆ (chartAt H x₀).source)
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (r : ℕ) :
     ∃ Mr : Real, 0 ≤ Mr ∧ ∀ k : ℕ, ∀ y ∈ Kc,
       ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) (gRef r)
-            (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) (gRef r)
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
         (extChartAt I x₀ y)‖ ≤ Mr := by
   classical
   obtain ⟨CV, hCV0, hCV⟩ :=
@@ -1482,7 +1481,7 @@ theorem metricComp_iter_refs
   let C : ℕ → Real := fun q =>
     if hq : q ≤ r then Classical.choose (hbdd r q hq Kc hKc) else 0
   have hC : ∀ q (hq : q ≤ r), ∀ k : ℕ, ∀ z ∈ Kc,
-      metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C q := by
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C q := by
     intro q hq
     dsimp only [C]
     rw [dite_eq_left hq]
@@ -1493,25 +1492,25 @@ theorem metricComp_iter_refs
     mul_nonneg hCV0 (Finset.sum_nonneg fun q _ => hB0 q), ?_⟩
   intro k y hy
   choose Cfix hCfix using fun q =>
-    metricCovDerivNorm_bddOn (I := I) hKc q (gSeq k) (gRef r)
+    Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) hKc q (gSeq k) (gRef r)
   let b : ℕ → Real := fun q => if q ≤ r then B q else max (Cfix q) 0
   have hbnd : ∀ q : ℕ, ∀ z ∈ Kc, Real.sqrt
       (normSq0S (I := I) (gRef r) z (q + 2)
-        (covDerivOfField (I := I) (gRef r)
-          (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) q z)) ≤ b q := by
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) (gRef r)
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) q z)) ≤ b q := by
     intro q z hz
     have hcompeq : Real.sqrt (normSq0S (I := I) (gRef r) z (q + 2)
-        (covDerivOfField (I := I) (gRef r)
-          (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) q z)) =
-        metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z := by
-      simp only [metricCovDerivNorm, metricCovDeriv_eq_covDerivOfField]
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) (gRef r)
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) q z)) =
+        Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z := by
+      simp only [Convergence.CovariantDerivative.Bounds.metricCovDerivNorm, Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField]
     rw [hcompeq]
     by_cases hq : q ≤ r
     · rw [show b q = B q by simp [b, hq]]
       exact le_trans (hC q hq k z hz) (le_max_left _ _)
     · rw [show b q = max (Cfix q) 0 by simp [b, hq]]
       exact le_trans (hCfix q z hz) (le_max_left _ _)
-  have hbound := hCV (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) y hy b hbnd
+  have hbound := hCV (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) y hy b hbnd
   have hsum : ∑ q ∈ Finset.range (r + 1), b q =
       ∑ q ∈ Finset.range (r + 1), B q := by
     apply Finset.sum_congr rfl
@@ -1520,8 +1519,8 @@ theorem metricComp_iter_refs
     simp [b, hqr]
   calc
     ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) (gRef r)
-          (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) (gRef r)
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)))
       (extChartAt I x₀ y)‖ ≤ CV * ∑ q ∈ Finset.range (0 + r + 1), b q := hbound
     _ = CV * ∑ q ∈ Finset.range (r + 1), B q := by
       rw [show 0 + r + 1 = r + 1 by omega, hsum]
@@ -1531,7 +1530,7 @@ theorem exists_chart_component_precompactness_family
     (gRef : SmoothRiemannianMetric I M)
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hbdd : ∀ q : ℕ, ∀ K : Set M, IsCompact K → ∃ C : Real, ∀ k : ℕ, ∀ z ∈ K,
-      metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
     (x₀ : M)
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     {K₀ : Set M} (hK₀ : IsCompact K₀) (hK₀chart : K₀ ⊆ (chartAt H x₀).source) :
@@ -1542,15 +1541,15 @@ theorem exists_chart_component_precompactness_family
       (∀ y ∈ K₀, χ (extChartAt I x₀ y) = 1) ∧
       (∀ k, Φ k = fun x : E => χ x *
         writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef
-            (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)) x) := by
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)) x) := by
   classical
   let target : Set E := (extChartAt I x₀).target
   have htarget : IsOpen target := isOpen_extChartAt_target (I := I) x₀
   let F : ℕ → E → Real := fun k =>
     writtenInExtChartAt I 𝓘(Real, Real) x₀
-      (fun w : M => (covDerivOfField (I := I) gRef
-        (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w))
+      (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w))
   have hF : ∀ k : ℕ, ContDiffOn Real (∞ : WithTop ℕ∞) (F k) target := by
     intro k z hz
     have hzsrc : (extChartAt I x₀).symm z ∈ (chartAt H x₀).source := by
@@ -1558,7 +1557,7 @@ theorem exists_chart_component_precompactness_family
       exact (extChartAt I x₀).map_target hz
     have hcd := contDiffAt_chartRep (I := I) _
       (covDerivOfField_eval_contMDiff (I := I) gRef
-        (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0 V) x₀ hzsrc
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0 V) x₀ hzsrc
     simpa only [F, (extChartAt I x₀).right_inv hz] using hcd.contDiffWithinAt
   have hFbd : ∀ r : ℕ, ∀ L : Set E, IsCompact L → L ⊆ target →
       ∃ M : Real, ∀ k : ℕ, ∀ x ∈ L, ‖iteratedFDeriv Real r (F k) x‖ ≤ M := by
@@ -1585,7 +1584,7 @@ theorem exists_chart_component_precompactness_family
     rintro z ⟨y, hy, rfl⟩
     exact (extChartAt I x₀).map_source (by rw [extChartAt_source]; exact hK₀chart hy)
   obtain ⟨_, _, χ, _, _, hχcd, _, hχK, hFcd, hFbd', _⟩ :=
-    exists_chart_smooth_convergence htarget F hF hFbd hK hKU
+    Compactness.exists_chart_smooth_convergence htarget F hF hFbd hK hKU
   refine ⟨fun k => fun x => χ x * F k x, χ, hFcd, ?_, ?_, ?_⟩
   · simpa only [F] using hFbd'
   · intro y hy
@@ -1598,32 +1597,32 @@ theorem exists_chart_cInfConvergence
     (gRef : SmoothRiemannianMetric I M)
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hbdd : ∀ q : ℕ, ∀ K : Set M, IsCompact K → ∃ C : Real, ∀ k : ℕ, ∀ z ∈ K,
-      metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
     (x₀ : M)
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     {K₀ : Set M} (hK₀ : IsCompact K₀) (hK₀chart : K₀ ⊆ (chartAt H x₀).source) :
     ∃ (φ : ℕ → ℕ) (Φinf : E → Real) (χ : E → Real),
       StrictMono φ ∧ ContDiff Real (∞ : WithTop ℕ∞) Φinf ∧
       (∀ y ∈ K₀, χ (extChartAt I x₀ y) = 1) ∧
-      MapCInfConvergenceOnCompacts Set.univ
+      MapConvergence.MapCInfConvergenceOnCompacts Set.univ
         (fun k => fun x : E => χ x *
           writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq (φ k))) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq (φ k))) 0) w
                 (fun a => V a w)) x) Φinf := by
   obtain ⟨Φ, χ, hΦcd, hΦbd, hχ1, hΦrel⟩ :=
     exists_chart_component_precompactness_family (I := I) gRef gSeq hbdd x₀ V hK₀ hK₀chart
   obtain ⟨φ, Φinf, hφ, hΦinf, hconv⟩ :=
-    exists_cInf_subseq Φ hΦcd
+    Compactness.exists_cInf_subseq Φ hΦcd
       (fun r K _ => by obtain ⟨M, hM⟩ := hΦbd r; exact ⟨M, fun k x _ => hM k x⟩)
   refine ⟨φ, Φinf, χ, hφ, hΦinf, hχ1, ?_⟩
   have hseq : (fun k => fun x : E => χ x *
       writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) (gSeq (φ k))) 0) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq (φ k))) 0) w
             (fun a => V a w)) x) = fun k => Φ (φ k) := by
     funext k; exact (hΦrel (φ k)).symm
   rw [hseq]; exact hconv
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.Compactness

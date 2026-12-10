@@ -7,8 +7,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreDesce
 public section
 
 attribute [local instance]
-  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
-  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
+  DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.coreCharts
+  DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.coreSmooth
 
 noncomputable section
 
@@ -21,9 +21,9 @@ universe u
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (E : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
 
-theorem coreInclusion_not_mem_cap_of_interior (x : E.trace.tubes.core)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.coreInclusion_not_mem_cap_of_interior (x : E.trace.tubes.core)
     (hx : (𝓡∂ 3).IsInteriorPoint x) (b : E.trace.tubes.Boundary) :
     E.trace.capping.coreInclusion x ∉ Set.range (E.trace.capping.cap b) := by
   intro h
@@ -39,7 +39,7 @@ theorem coreInclusion_not_mem_cap_of_interior (x : E.trace.tubes.core)
     exact Set.mem_iUnion.mpr ⟨b, y, heq⟩
   exact ((𝓡∂ 3).isInteriorPoint_iff_not_isBoundaryPoint x).mp hx hb
 
-theorem range_childCoreIntoParent_mem_nhds (c : ConnectedComponents Q.Carrier)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.range_childCoreIntoParent_mem_nhds (c : ConnectedComponents Q.Carrier)
     (x : E.ChildCore c) (hx : (𝓡∂ 3).IsInteriorPoint x.1) :
     Set.range (E.childCoreIntoParent c) ∈ 𝓝 (E.childCoreIntoParent c x) := by
   have hU : {z : E.trace.tubes.core | ConnectedComponents.mk z = E.childCoreComponent c} ∈
@@ -48,14 +48,14 @@ theorem range_childCoreIntoParent_mem_nhds (c : ConnectedComponents Q.Carrier)
       {z : E.trace.tubes.core | ConnectedComponents.mk z = E.childCoreComponent c} ∈
       𝓝 (x.1.1 : P.Carrier) :=
     DifferentialGeometry.Topology.immersion_image_mem_nhds
-      (E.core_induced.isImmersion.isImmersionAt x.1) (by simp [ThreeSpace]) hx hU
+      (E.core_induced.isImmersion.isImmersionAt x.1) (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) hx hU
   have hpre := (continuous_subtype_val.continuousAt
     (x := E.childCoreIntoParent c x)).preimage_mem_nhds hW
   apply Filter.mem_of_superset hpre
   rintro y ⟨z, hz, hzy⟩
   exact ⟨⟨z, hz⟩, Subtype.ext hzy⟩
 
-theorem exists_childCore_interior_point (c : ConnectedComponents Q.Carrier) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.exists_childCore_interior_point (c : ConnectedComponents Q.Carrier) :
     ∃ x : E.ChildCore c, (𝓡∂ 3).IsInteriorPoint x.1 := by
   let := E.childCoreCharts c
   obtain ⟨x, hx⟩ := E.childCore_interior_nonempty c
@@ -72,7 +72,7 @@ end SmoothCutCapTransition
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier}
 
@@ -81,7 +81,7 @@ namespace ComparisonSupport
 variable (K : G.ComparisonSupport c)
 
 private theorem localCollapse_mem_cap (b : G.ChildBoundary c)
-    (w : Sphere 2 × Icc (K.level b) 0) :
+    (w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc (K.level b) 0) :
     (G.static b.1).witness.collapse (K.collarParameter b w) ∈
       Set.range (G.static b.1).witness.cap := by
   let p := K.collarParameter b w
@@ -94,8 +94,8 @@ private theorem localCollapse_mem_cap (b : G.ChildBoundary c)
       exact w.2.2.2
     have hr := (G.static b.1).witness.radial_range ⟨(lt_of_not_ge htip).le, hz⟩
     have hball : (G.static b.1).witness.radial p.1.1.2 • p.1.1.1.1 ∈
-        standardCapClosedCore := by
-      rw [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right, norm_smul,
+        DifferentialGeometry.Geometry.Neck.StaticCap.standardCapClosedCore := by
+      rw [DifferentialGeometry.Geometry.Neck.StaticCap.standardCapClosedCore, Metric.mem_closedBall, dist_zero_right, norm_smul,
         norm_eq_of_mem_sphere, mul_one, Real.norm_eq_abs, abs_of_nonneg hr.1]
       exact hr.2
     rw [(G.static b.1).witness.collapse_radial p (lt_of_not_ge htip) hz hball]
@@ -178,7 +178,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace GeometricCutoffRecord.ComparisonSupport
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
@@ -202,7 +202,7 @@ theorem exists_smooth_survivor_lift (x : G.transition.ChildCore c)
     ∃ U : TopologicalSpace.Opens (G.Parent c).Carrier,
       G.transition.childCoreIntoParent c x ∈ U ∧
       ∃ σ : U → (H.event i).old,
-        ContMDiff ThreeModel (𝓡∂ 3) ∞ σ ∧
+        ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) ∞ σ ∧
         (∀ y, (σ y).1.1 = y.1.1) ∧
         (∀ y, (H.event i).oldOutput (σ y) = (K.canonicalWholeParentMap y.1).1) := by
   classical
@@ -222,7 +222,7 @@ theorem exists_smooth_survivor_lift (x : G.transition.ChildCore c)
         change Continuous ((fun q : (H.event i).old => q.1.1) ∘ σ)
         rw [hσcomp]
         exact continuous_subtype_val.comp continuous_subtype_val)
-  have hσsmooth : ContMDiff ThreeModel (𝓡∂ 3) ∞ σ := by
+  have hσsmooth : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel (𝓡∂ 3) ∞ σ := by
     rw [ContMDiff.iff_comp_isImmersion (H.event i).old_induced.isImmersion]
     refine ⟨hσcont, ?_⟩
     rw [hσcomp]

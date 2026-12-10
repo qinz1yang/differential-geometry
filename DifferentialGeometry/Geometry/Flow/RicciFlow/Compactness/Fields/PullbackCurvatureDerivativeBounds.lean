@@ -9,21 +9,21 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 open _root_.Bundle Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
   {subseq : ℕ → ℕ}
 
-theorem FlowMetricConvergenceData.exists_eventually_intrinsic_curvature_derivative_bound
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+theorem exists_eventually_intrinsic_curvature_derivative_bound
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -33,7 +33,7 @@ theorem FlowMetricConvergenceData.exists_eventually_intrinsic_curvature_derivati
     (hG : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
-      MetricFamilySmoothOn X.D co.gInf)
+      DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn X.D co.gInf)
     (hreg : Icc a b ⊆ X.D.regular)
     (hboundary : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -47,7 +47,7 @@ theorem FlowMetricConvergenceData.exists_eventually_intrinsic_curvature_derivati
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x ∈ K,
       Real.sqrt (normSq0S (gSeqExt Φ R bf hsrc (co.φ k) t) x (4 + j)
-        (iterCov (gSeqExt Φ R bf hsrc (co.φ k) t) 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (gSeqExt Φ R bf hsrc (co.φ k) t) 4
           (metricRm04 (gSeqExt Φ R bf hsrc (co.φ k) t)) j x)) ≤ C := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -60,7 +60,7 @@ theorem FlowMetricConvergenceData.exists_eventually_intrinsic_curvature_derivati
       Φ R bf hsrc co hG hreg hK (j + 2)
   have hcarrier : Icc a b ⊆ X.D.carrier := fun _ ht => X.D.regular_subset (hreg ht)
   obtain ⟨L, hL, hlimit⟩ :=
-    exists_metric_uniform_equivalent_on_compact_of_metricFamilySmoothOn
+    DifferentialGeometry.Geometry.Metric.Convergence.exists_metric_uniform_equivalent_on_compact_of_metricFamilySmoothOn
       co.gInf hG isCompact_Icc hcarrier hK R
   obtain ⟨N₂, hN₂⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
@@ -76,4 +76,4 @@ theorem FlowMetricConvergenceData.exists_eventually_intrinsic_curvature_derivati
   exact hbound (gSeqExt Φ R bf hsrc (co.φ k) t) x hx
     ((hN₂ k hk₂ t ht).2 x hx) (fun s hs => hN₁ k hk₁ t ht s hs x hx)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData

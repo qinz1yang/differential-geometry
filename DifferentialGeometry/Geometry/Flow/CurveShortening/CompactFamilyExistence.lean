@@ -12,20 +12,19 @@ noncomputable section
 
 open Set Filter
 open scoped ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_continuous_compact_solution_family_of_localUniformDependence
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     (hlocal : curveShorteningLocalUniformDependence (I := I) (M := M) B)
     (huniq : curveShorteningLocalUniqueness (I := I) (M := M) B)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] [CompactSpace P]
     (initial : P → SmoothImmersion (I := I) (M := M))
     (hcontinuous : @Continuous P _ inferInstance (smoothImmersionTopology e) initial) :
@@ -114,7 +113,7 @@ theorem exists_continuous_compact_solution_family_of_localUniformDependence
     exact Exists.elim (hsol p).1 (fun s hs =>
       ⟨hs.2.2.2.1.mono_Icc le_rfl hs.2.1 had, fun z => congrFun (hsol p).2 z⟩)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 end
@@ -123,18 +122,17 @@ section
 
 open Set
 open scoped ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval} {a b : ℝ}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_continuous_solution_family_of_compact
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] [CompactSpace P]
     (initial : P → SmoothImmersion (I := I) (M := M))
     (hcontinuous : @Continuous P _ inferInstance (smoothImmersionTopology e) initial) :
@@ -146,6 +144,6 @@ theorem exists_continuous_solution_family_of_compact
     (curveShorteningLocalUniformDependence_of_compact B)
     (curveShorteningLocalUniqueness_of_compact B) e initial hcontinuous
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end

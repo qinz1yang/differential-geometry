@@ -360,7 +360,7 @@ end DifferentialGeometry.Topology.PlanarJordan
 
 namespace Graph
 
-open Schoenflies DifferentialGeometry.Topology.PlanarJordan
+open Schoenflies
 open scoped Graph
 
 theorem IsDrawing.exists_homeomorph_radial_vertex_fan

@@ -18,10 +18,10 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 open DifferentialGeometry.Hyperbolic (HUpper)
-open Horospherical (Horizontal ofCoords)
-open CrystallographicActions (affine_eq_linear_add)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (Horizontal ofCoords)
+open DifferentialGeometry.Geometry.Affine.Crystallographic (affine_eq_linear_add)
 open DifferentialGeometry.Topology.Manifold (smoothOrientationOfManifoldOrientation
   pullbackSmoothOrientation smoothOrientation_eq_of_eq_at euclideanSmoothOrientation
   tangentOrientationEquiv tangentOrientationEquiv_trans tangentOrientationEquiv_symm
@@ -30,34 +30,34 @@ open DifferentialGeometry.Topology.Manifold (smoothOrientationOfManifoldOrientat
 universe u
 
 local instance Orientation.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
+  LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) Δ
 
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
 private def poSmulDiffeomorph (c : PO 3 1) : HUpper 3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ HUpper 3 where
-  toFun := (HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul c
-  invFun := (HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul c⁻¹
+  toFun := (LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul c
+  invFun := (LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul c⁻¹
   left_inv y := by
-    let _ : MulAction (PO 3 1) (HUpper 3) := HyperbolicAction.poMulAction (Nat.le_add_left 1 2)
+    let _ : MulAction (PO 3 1) (HUpper 3) := LorentzModel.poMulAction (Nat.le_add_left 1 2)
     exact inv_smul_smul c y
   right_inv y := by
-    let _ : MulAction (PO 3 1) (HUpper 3) := HyperbolicAction.poMulAction (Nat.le_add_left 1 2)
+    let _ : MulAction (PO 3 1) (HUpper 3) := LorentzModel.poMulAction (Nat.le_add_left 1 2)
     exact smul_inv_smul c y
-  contMDiff_toFun := HyperbolicAction.contMDiff_po_smul 2 ∞ c
-  contMDiff_invFun := HyperbolicAction.contMDiff_po_smul 2 ∞ c⁻¹
+  contMDiff_toFun := LorentzModel.contMDiff_po_smul 2 ∞ c
+  contMDiff_invFun := LorentzModel.contMDiff_po_smul 2 ∞ c⁻¹
 
 theorem det_pos_of_orientation (H : FiniteVolumeHyperbolicModel.{u})
     (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
     (a δ : PO 3 1) (hδ : δ ∈ Γ) (f : Horizontal 2 ≃ᵃⁱ[ℝ] Horizontal 2)
     (hf : ∀ (x : Horizontal 2) (h : ℝ) (hh : 0 < h),
-      (HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul (a * δ * a⁻¹)
+      (LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul (a * δ * a⁻¹)
         (ofCoords x h hh) = ofCoords (f x) h hh) :
     0 < LinearMap.det
       (f.linearIsometryEquiv.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2) := by
   classical
-  let _ : MulAction (PO 3 1) (HUpper 3) := HyperbolicAction.poMulAction (Nat.le_add_left 1 2)
+  let _ : MulAction (PO 3 1) (HUpper 3) := LorentzModel.poMulAction (Nat.le_add_left 1 2)
   let Ψ : (Horizontal 2 × ℝ) ≃ₘ⟮𝓘(ℝ, Horizontal 2 × ℝ), 𝓡 3⟯ HUpper 3 :=
     (Hyperboloid.horosphericalLogDiffeomorph 2).symm.trans (Hyperboloid.hUpperDiffeomorph 3).symm
   have hΨ : ∀ (x : Horizontal 2) (s : ℝ), Ψ (x, s) = ofCoords x (Real.exp s) (Real.exp_pos s) :=
@@ -97,7 +97,7 @@ theorem det_pos_of_orientation (H : FiniteVolumeHyperbolicModel.{u})
     fun v => (hT v).hasFDerivAt.differentiableAt.mdifferentiableAt
   have hTq : ∀ v, q (T v) = q v := fun v => hqT v.1 v.2
   let so := smoothOrientationOfManifoldOrientation (𝓡 3)
-    (Topology.ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3)
+    (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡 3)
       (finCongr H.orientation.dimension_eq.symm) H.orientation)
   have hdet := DifferentialGeometry.Topology.Manifold.det_pos_of_orientation_of_quotient_eq (I := 𝓡 3)
     hq.contMDiff hbij so hTdiff hTq 0

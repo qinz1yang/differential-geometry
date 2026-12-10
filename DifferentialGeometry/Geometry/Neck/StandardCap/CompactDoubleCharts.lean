@@ -36,14 +36,12 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 @[expose] public section
 
 noncomputable section
-open DifferentialGeometry.Geometry.Neck.StandardCap
 
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoubleCharts.S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 def capCoordinateDiffeomorph (R : ℝ) : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3) :=

@@ -164,9 +164,9 @@ theorem exists_vertexPreparation [T2Space M₁] [SecondCountableTopology M₁]
   have hSnBd (e w) (hw₀ : w ≠ (ends e).1) (hw₁ : w ≠ (ends e).2) :
       Disjoint (Sn e) (CpBd w) :=
     (htubeForeign e w hw₀ hw₁).mono (hSnO e) (hcp w).boundary_subset
-  have hgen (e) : CarriesFundamentalGroupOnto (Ab₀ e) (Tn e) ∧
-      CarriesFundamentalGroupOnto (Ab₁ e) (Tn e) ∧
-      CarriesFundamentalGroupOnto (Ab₀ e) (Sn e) := by
+  have hgen (e) : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₀ e) (Tn e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₁ e) (Tn e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₀ e) (Sn e) := by
     have hJ : (CpBd (ends e).1 ∩ CpBd (ends e).2).Nonempty := by
       obtain ⟨P, hP⟩ := (hcircle e).1
       obtain ⟨x, hx⟩ := hP.nonempty

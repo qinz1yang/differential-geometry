@@ -58,6 +58,8 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 
+open DifferentialGeometry.Geometry.Coordinates
+
 @[expose] public section
 
 section
@@ -66,7 +68,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 
@@ -260,7 +262,7 @@ theorem exists_cone_metric_coordinates_of_local_riemannian_distance_cone
       (mfderiv (L.prod 𝓘(ℝ, ℝ)) I phi (k, t)) _ (g.symm _) (hmixed k hk t ht) (hang k hk t ht) u v
         a b
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart
 
 end
 
@@ -338,12 +340,12 @@ private def radialSlicePartialCoordinate
   let k : K := Classical.choice inferInstance
   let : Nonempty (radialSliceTarget K) :=
     ⟨⟨(k.1, 0), k.2, Set.mem_univ _⟩⟩
-  exact PartialDiffeomorph.liftTargetOpen
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen
     (radialSliceCoordinate K f r0).toPartialDiffeomorph rfl
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open TopologicalSpace Set
 
@@ -520,7 +522,7 @@ theorem cone_chart_of_rectangular_metric
   exact cone_chart_of_rectangular_metric_of_surface_diffeomorph g K f J hJ r0 hr0 hpos phi hsource
     hmetric
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart
 
 end
 
@@ -532,7 +534,7 @@ noncomputable section
 open Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -568,7 +570,7 @@ theorem exists_cone_chart_of_riemannianEDistOf_cone
   · exact cone_chart_of_rectangular_metric hperp g Kopen ⟨J, hJ⟩ h0J
       (e x).1 (hpos x hx) hpositive phi hsource hmetric
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart
 
 end
 
@@ -577,7 +579,7 @@ end
 noncomputable section
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -601,4 +603,4 @@ theorem exists_cone_chart_of_coneDistance
           hdist x hx y hy) hdim hp
   exact ⟨U, hpU, hsource, hchart⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart

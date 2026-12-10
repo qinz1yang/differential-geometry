@@ -19,47 +19,47 @@ open Set Function TopologicalSpace
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 
-private local instance s16j_cylOpensSigma (V : Opens SpatialNeckCylinder) : SigmaCompactSpace V :=
+private local instance s16j_cylOpensSigma (V : Opens DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel V.isOpen)
 
 section CylinderIsometry
 
 def cylIso (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (a σ : ℝ)
-    (hσ : σ ^ 2 = 1) : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
-      SpatialNeckCylinder :=
+    (hσ : σ ^ 2 = 1) : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel⟯
+      DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder :=
   (cylinderAxialDiffeomorph (I := 𝓡 2) a σ hσ).trans (roundCylinderDiffeomorph (n := 2) e 0)
 
 theorem cylIso_apply (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
-    (a σ : ℝ) (hσ : σ ^ 2 = 1) (x : SpatialNeckCylinder) :
-    cylIso e a σ hσ x = (sphereDiffeo (n := 2) e x.1, a + σ * x.2) := by
+    (a σ : ℝ) (hσ : σ ^ 2 = 1) (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) :
+    cylIso e a σ hσ x = (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e x.1, a + σ * x.2) := by
   change roundCylinderDiffeomorph (n := 2) e 0 (cylinderAxialDiffeomorph (I := 𝓡 2) a σ hσ x) = _
   rw [roundCylinderDiffeomorph_apply, cylinderAxialDiffeomorph_apply, zero_add]
 
 theorem cylIso_mfderiv (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
-    (a σ : ℝ) (hσ : σ ^ 2 = 1) (x : SpatialNeckCylinder)
-    (v : TangentSpace SpatialNeckCylinderModel x) :
-    mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel (cylIso e a σ hσ) x v =
-      (mfderiv (𝓡 2) (𝓡 2) (sphereDiffeo (n := 2) e) x.1 v.1, σ * v.2) := by
+    (a σ : ℝ) (hσ : σ ^ 2 = 1) (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+    (v : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
+    mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (cylIso e a σ hσ) x v =
+      (mfderiv (𝓡 2) (𝓡 2) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e) x.1 v.1, σ * v.2) := by
   let A := cylinderAxialDiffeomorph (I := 𝓡 2) (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     a σ hσ
   let R := roundCylinderDiffeomorph (n := 2) e 0
-  change mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel (R ∘ A) x v = _
+  change mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (R ∘ A) x v = _
   rw [mfderiv_comp_apply x (R.contMDiff.mdifferentiableAt (by decide))
     (A.contMDiff.mdifferentiableAt (by decide)), cylinderAxialDiffeomorph_mfderiv]
   exact roundCylinderDiffeomorph_mfderiv (n := 2) e 0 (A x) _
 
 private theorem s16j_round_inv (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (a b : TangentSpace (𝓡 2) p) :
-    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner (sphereDiffeo (n := 2) e p)
-        (mfderiv (𝓡 2) (𝓡 2) (sphereDiffeo (n := 2) e) p a)
-        (mfderiv (𝓡 2) (𝓡 2) (sphereDiffeo (n := 2) e) p b) =
+    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e p)
+        (mfderiv (𝓡 2) (𝓡 2) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e) p a)
+        (mfderiv (𝓡 2) (𝓡 2) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e) p b) =
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner p a b := by
   rw [roundMetric_inner, roundMetric_inner, mfderiv_incl_sphereDiffeo,
     mfderiv_incl_sphereDiffeo, e.inner_map_map]
@@ -73,7 +73,7 @@ theorem localPullMetric_cylFam_cylIso {τ : ℝ} (hτ : τ < 1)
   intro x v w
   rw [localPullMetric_inner, cylFam_inner hτ, cylFam_inner hτ, cylIso_mfderiv,
     cylIso_mfderiv]
-  have h1 : (cylIso e a σ hσ x).1 = sphereDiffeo (n := 2) e x.1 := by
+  have h1 : (cylIso e a σ hσ x).1 = DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e x.1 := by
     rw [cylIso_apply]
   rw [h1]
   erw [s16j_round_inv e x.1 v.1 w.1]
@@ -83,32 +83,30 @@ end CylinderIsometry
 
 section FarWindow
 
-open DifferentialGeometry.RicciFlow.StandardCap in
-def cylBand (L : ℝ) : Opens SpatialNeckCylinder :=
+def cylBand (L : ℝ) : Opens DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder :=
   ⟨univ ×ˢ Ioo (-(L + 1)) (L + 1), isOpen_univ.prod isOpen_Ioo⟩
 
-open DifferentialGeometry.RicciFlow.StandardCap in
 private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1) (p : ℕ)
     {ε₁ : ℝ} (hε₁ : 0 < ε₁) (L : ℝ) :
     ∃ εc : ℝ, 0 < εc ∧ ∃ D₁ : ℝ, 0 < D₁ ∧
     ∀ (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ → ∀ x : EuclideanSpace ℝ (Fin 3), D₁ ≤ ‖x‖ →
     ∀ Dwin : ℝ, ‖x‖ + L + 1 ≤ Dwin + 1 →
-    ∃ (f : cylBand L → standardCapWindow Dwin)
-      (hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f),
+    ∃ (f : cylBand L → Neck.StaticCap.standardCapWindow Dwin)
+      (hf : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f),
       (∀ z, (f z).val = (‖x‖ + z.val.2) • Neck.StandardCap.pointedInitialRotation x z.val.1.val) ∧
-      ∀ g : SmoothRiemannianMetric ThreeModel (standardCapWindow Dwin),
+      ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Neck.StaticCap.standardCapWindow Dwin),
         (∀ i ≤ p, ∀ v, metricDerivNorm i g
-          ((Q.val.metric T).restrictOpen (standardCapWindow Dwin))
-          (Neck.StandardCap.metric.restrictOpen (standardCapWindow Dwin)) v < εc) →
+          ((Q.val.metric T).restrictOpen (Neck.StaticCap.standardCapWindow Dwin))
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.StaticCap.standardCapWindow Dwin)) v < εc) →
         ∀ q ≤ p, ∀ z, metricDerivNorm q (localPullMetric g f hf)
           ((cylFam T).restrictOpen (cylBand L))
           ((cylFam T).restrictOpen (cylBand L)) z ≤ ε₁ := by
   obtain ⟨Dref, hDref, hbound⟩ := exists_uniform_standard_metric_deriv_norm_reference_bound
     Θ hΘ0 hΘ p
   obtain ⟨δA, hδA, hδA1, hδAdim, hδAbud⟩ :=
-    exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p hε₁
+    Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p hε₁
   obtain ⟨δB, hδB, hδB1, hδBdim, hδBbud⟩ :=
-    exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p hδA
+    Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p hδA
   obtain ⟨Dg, hDg, hfar⟩ := StandardSolution.exists_far_radial_cylinder_close hΘ p hδB (L + 1)
   have hεc : 0 < δA / ((Dref + 1) * ((p : ℝ) + 1)) := by positivity
   refine ⟨_, hεc, max Dg (|L| + 2), lt_of_lt_of_le hDg (le_max_left _ _), ?_⟩
@@ -117,7 +115,7 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
   have hLabs := le_abs_self L
   obtain ⟨F, G, U, hF, -, hKU, hUs, hGU, hclose⟩ := hfar Q T hT x ((le_max_left _ _).trans hx)
   set Φ := Neck.StandardCap.initialPolarDiffeomorph (Neck.StandardCap.pointedInitialRotation x) ‖x‖ with hΦdef
-  have hFΦ : (F : SpatialNeckCylinder → EuclideanSpace ℝ (Fin 3)) = Φ := funext fun z => by
+  have hFΦ : (F : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder → EuclideanSpace ℝ (Fin 3)) = Φ := funext fun z => by
     rw [hF, hΦdef, Neck.StandardCap.initialPolarDiffeomorph_apply]
   have hpos : ∀ z : cylBand L, 0 < ‖x‖ + z.val.2 := fun z => by
     have h := z.2.2.1
@@ -125,34 +123,34 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
   have hsrc : ∀ z : cylBand L, z.val ∈ Φ.source := fun z => by
     rw [hΦdef, Neck.StandardCap.initialPolarDiffeomorph_source]
     exact hpos z
-  have hf0 : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞
+  have hf0 : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (fun z : cylBand L => Φ z.val) :=
     isLocalDiffeomorph_restrict_open (cylBand L) fun z =>
-      PartialDiffeomorph.isLocalDiffeomorphAt SpatialNeckCylinderModel ThreeModel ∞ Φ (hsrc z)
-  have hmem : ∀ z : cylBand L, Φ z.val ∈ standardCapWindow Dwin := fun z => by
+      PartialDiffeomorph.isLocalDiffeomorphAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ (hsrc z)
+  have hmem : ∀ z : cylBand L, Φ z.val ∈ Neck.StaticCap.standardCapWindow Dwin := fun z => by
     change ‖Φ z.val‖ < Dwin + 1
     rw [hΦdef, Neck.StandardCap.initialPolarDiffeomorph_norm _ _ (hpos z)]
     linarith [z.2.2.2]
-  let f : cylBand L → standardCapWindow Dwin := fun z => ⟨Φ z.val, hmem z⟩
-  have hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f :=
-    DifferentialGeometry.PartialDiffeomorph.isLocalDiffeomorph_codRestrict (standardCapWindow Dwin) hf0 hmem
+  let f : cylBand L → Neck.StaticCap.standardCapWindow Dwin := fun z => ⟨Φ z.val, hmem z⟩
+  have hf : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f :=
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isLocalDiffeomorph_codRestrict (Neck.StaticCap.standardCapWindow Dwin) hf0 hmem
   refine ⟨f, hf, fun z => Neck.StandardCap.initialPolarDiffeomorph_apply _ _ _, ?_⟩
   intro g hg q hq z
-  set Qw := (Q.val.metric T).restrictOpen (standardCapWindow Dwin) with hQw
+  set Qw := (Q.val.metric T).restrictOpen (Neck.StaticCap.standardCapWindow Dwin) with hQw
   have hVK : ∀ y : cylBand L,
-      y.val ∈ (univ : Set SpatialNeckSphere) ×ˢ Icc (-(L + 1)) (L + 1) :=
+      y.val ∈ (univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Icc (-(L + 1)) (L + 1) :=
     fun y => ⟨mem_univ _, y.2.2.1.le, y.2.2.2.le⟩
   have hQV : localPullMetric Qw f hf = G.restrictOpen (cylBand L) := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    have hd (a : TangentSpace SpatialNeckCylinderModel y) :
-        mfderiv SpatialNeckCylinderModel ThreeModel f y a =
-          mfderiv SpatialNeckCylinderModel (𝓡 3) F y.val a := by
-      have h1 := mfderiv_comp_apply (I := SpatialNeckCylinderModel) (I' := ThreeModel)
-        (I'' := ThreeModel) y ((isLocalDiffeomorph_subtype_val (standardCapWindow Dwin)
+    have hd (a : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel y) :
+        mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f y a =
+          mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (𝓡 3) F y.val a := by
+      have h1 := mfderiv_comp_apply (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (I'' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) y ((isLocalDiffeomorph_subtype_val (Neck.StaticCap.standardCapWindow Dwin)
           (f y)).mdifferentiableAt (by decide)) (hf.mdifferentiable (by decide) y) a
-      have h2 : ((Subtype.val : standardCapWindow Dwin → EuclideanSpace ℝ (Fin 3)) ∘ f) =
-          (F : SpatialNeckCylinder → EuclideanSpace ℝ (Fin 3)) ∘ Subtype.val := by
+      have h2 : ((Subtype.val : Neck.StaticCap.standardCapWindow Dwin → EuclideanSpace ℝ (Fin 3)) ∘ f) =
+          (F : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder → EuclideanSpace ℝ (Fin 3)) ∘ Subtype.val := by
         rw [hFΦ]
         rfl
       rw [mfderiv_subtype_val_apply] at h1
@@ -165,9 +163,9 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
   have ha : ∀ y : cylBand L, ∀ k ≤ p, metricDerivNorm k (localPullMetric g f hf)
       (localPullMetric Qw f hf) (localPullMetric Qw f hf) y ≤ δA := by
     intro y k hk
-    rw [metricDerivNorm_localPullMetric]
+    rw [DerivativeNorm.metricDerivNorm_localPullMetric]
     have hsum : (∑ i ∈ Finset.range (p + 1), metricDerivNorm i g Qw
-        (Neck.StandardCap.metric.restrictOpen (standardCapWindow Dwin)) (f y)) ≤
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.StaticCap.standardCapWindow Dwin)) (f y)) ≤
           ((p : ℝ) + 1) * (δA / ((Dref + 1) * ((p : ℝ) + 1))) := by
       calc _ ≤ ∑ _i ∈ Finset.range (p + 1), δA / ((Dref + 1) * ((p : ℝ) + 1)) :=
             Finset.sum_le_sum fun i hi =>
@@ -178,41 +176,40 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
         field_simp]
       rw [mul_div_assoc', div_le_iff₀ (by positivity)]
       nlinarith
-    exact (hbound (standardCapWindow Dwin) Q T hT g Qw k hk (f y)).trans
+    exact (hbound (Neck.StaticCap.standardCapWindow Dwin) Q T hT g Qw k hk (f y)).trans
       ((mul_le_mul_of_nonneg_left hsum hDref).trans hfin)
   set CV := (cylFam T).restrictOpen (cylBand L) with hCV
   have hb : ∀ y : cylBand L, ∀ k ≤ p,
       metricDerivNorm k (localPullMetric Qw f hf) CV CV y ≤ δB := by
     intro y k hk
-    rw [hQV, hCV, metricDerivNorm_restrictOpen]
+    rw [hQV, hCV, DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     exact (hclose k hk y.val (hVK y)).le
   have hc : ∀ y : cylBand L, ∀ k ≤ p, metricDerivNorm k CV
       (localPullMetric Qw f hf) (localPullMetric Qw f hf) y ≤ δA := fun y k hk =>
-    metric_deriv_norm_reference_change_le isOpen_univ CV (localPullMetric Qw f hf) CV p hδB.le
+    Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le isOpen_univ CV (localPullMetric Qw f hf) CV p hδB.le
       hδB1.le hδBdim hδBbud
-      (fun y' _ k' _ => by rw [metricDerivNorm_self]; exact hδB.le)
+      (fun y' _ k' _ => by rw [DerivativeNorm.metricDerivNorm_self]; exact hδB.le)
       (fun y' _ k' hk' => hb y' k' hk') y (mem_univ _) k hk
-  exact metric_deriv_norm_reference_change_le isOpen_univ (localPullMetric g f hf)
+  exact Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le isOpen_univ (localPullMetric g f hf)
     CV (localPullMetric Qw f hf) p hδA.le hδA1.le hδAdim hδAbud
     (fun y' _ k' hk' => ha y' k' hk') (fun y' _ k' hk' => hc y' k' hk') z (mem_univ _) q hq
 
-open DifferentialGeometry.RicciFlow.StandardCap in
 theorem exists_far_window_cylinder_close {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1) (p : ℕ)
     {ε₁ : ℝ} (hε₁ : 0 < ε₁) {L : ℝ} (hL : 0 ≤ L) :
     ∃ εc : ℝ, 0 < εc ∧ ∃ D₁ : ℝ, 0 < D₁ ∧
     ∀ (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ → ∀ x : EuclideanSpace ℝ (Fin 3), D₁ ≤ ‖x‖ →
     ∀ Dwin : ℝ, ‖x‖ + L + 1 ≤ Dwin + 1 →
-    ∃ (f : cylBand L → standardCapWindow Dwin)
-      (hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f),
+    ∃ (f : cylBand L → Neck.StaticCap.standardCapWindow Dwin)
+      (hf : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f),
       (∀ z, (f z).val = (‖x‖ + z.val.2) • Neck.StandardCap.pointedInitialRotation x z.val.1.val) ∧
-      ∀ g : SmoothRiemannianMetric ThreeModel (standardCapWindow Dwin),
+      ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Neck.StaticCap.standardCapWindow Dwin),
         (∀ i ≤ max p 2, ∀ v, metricDerivNorm i g
-          ((Q.val.metric T).restrictOpen (standardCapWindow Dwin))
-          (Neck.StandardCap.metric.restrictOpen (standardCapWindow Dwin)) v < εc) →
+          ((Q.val.metric T).restrictOpen (Neck.StaticCap.standardCapWindow Dwin))
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.StaticCap.standardCapWindow Dwin)) v < εc) →
         (∀ q ≤ p, ∀ z, metricDerivNorm q (localPullMetric g f hf)
           ((cylFam T).restrictOpen (cylBand L))
           ((cylFam T).restrictOpen (cylBand L)) z ≤ ε₁) ∧
-        ∀ hx : x ∈ standardCapWindow Dwin, |metricScalarAt g ⟨x, hx⟩ - (1 - T)⁻¹| ≤ ε₁ := by
+        ∀ hx : x ∈ Neck.StaticCap.standardCapWindow Dwin, |metricScalarAt g ⟨x, hx⟩ - (1 - T)⁻¹| ≤ ε₁ := by
   set c₀ := (2 * (1 - Θ))⁻¹ with hc₀
   have hc₀pos : 0 < c₀ := inv_pos.mpr (by linarith)
   set ε' := min (1 / 2) (ε₁ / (6 * (720 + c₀))) with hε'
@@ -248,4 +245,4 @@ theorem exists_far_window_cylinder_close {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ 
 
 end FarWindow
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

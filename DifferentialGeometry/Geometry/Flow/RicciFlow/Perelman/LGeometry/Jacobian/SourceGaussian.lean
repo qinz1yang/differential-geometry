@@ -16,8 +16,7 @@ open _root_.Bundle _root_.Matrix MeasureTheory
 open scoped ContDiff ENNReal _root_.Manifold RealInnerProductSpace
 
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 universe u uE uH
 
@@ -27,7 +26,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -35,46 +34,46 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 private theorem lSourceGram_eq_gramMatrixAt
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
     lSourceGram S T x =
-      DifferentialGeometry.TensorMetric.gramMatrixAt
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt
         (I := I) (M := M) (S.metric T) x := by
   ext i j
   simp only [lSourceGram, Matrix.of_apply,
-    DifferentialGeometry.TensorMetric.gramMatrixAt_apply,
-    DifferentialGeometry.TensorMetric.modelInnerAt_apply]
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt_apply,
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.modelInnerAt_apply]
   with_unfolding_all
     simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGram_posDef
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
     (lSourceGram S T x).PosDef := by
   rw [lSourceGram_eq_gramMatrixAt S T x]
-  exact DifferentialGeometry.TensorMetric.gramMatrixAt_posDef
+  exact DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt_posDef
     (I := I) (M := M) (S.metric T) x
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGram_quadraticForm
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) :
     inner Real (toEuclidean Z)
         (Matrix.toEuclideanCLM (n := Fin (Module.finrank Real E))
           (𝕜 := Real) (lSourceGram S T x) (toEuclidean Z)) =
       (S.metric T).inner x Z Z := by
   have hgram : lSourceGram S T x =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric T) x x := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric T) x x := by
     ext i j
     simp only [lSourceGram, Matrix.of_apply,
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
       DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self,
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
   have hS : (trivializationAt E (TangentSpace I) x).symmL ℝ x Z = Z := by
     change DifferentialGeometry.Geometry.Connection.trivFromE (I := I) x x Z = Z
     rw [DifferentialGeometry.Geometry.Connection.trivFromE_self_apply]
-    exact DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply
+    exact DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply
       (I := I) x Z
   rw [hgram, Matrix.inner_toEuclideanCLM]
   conv_rhs => rw [← hS]
@@ -82,7 +81,7 @@ theorem lSourceGram_quadraticForm
     (I := I) (M := M) (S.metric T) x Z).symm
 
 noncomputable def lSourceGaussian
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) : Real :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) : Real :=
   ((Real.pi : Real) ^
       ((Module.finrank Real E : Real) / 2))⁻¹ *
     lSourceDensity S T x *
@@ -93,7 +92,7 @@ noncomputable def lSourceGaussian
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGaussian_eq_metric_norm
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) :
     lSourceGaussian S T x Z =
       ((Real.pi : Real) ^
           ((Module.finrank Real E : Real) / 2))⁻¹ *
@@ -104,7 +103,7 @@ theorem lSourceGaussian_eq_metric_norm
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGaussian_mass
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
     ∫⁻ Z : E, ENNReal.ofReal (lSourceGaussian S T x Z)
       ∂(modelHaar (E := E)) = 1 := by
   classical

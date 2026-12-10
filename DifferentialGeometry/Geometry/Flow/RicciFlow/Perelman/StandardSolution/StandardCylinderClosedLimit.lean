@@ -33,34 +33,34 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 noncomputable section
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardCylinderClosedLimit.E3 := EuclideanSpace ℝ (Fin 3)
-local instance StandardCylinderClosedLimit.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNatCylinderPointedReference : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
-local instance instChartedSpaceStandardCylinderClosedLimit : ChartedSpace StandardCylinderClosedLimit.E3 cylinderPointedReference.M := cylinderPointedReference.charted
-local instance StandardCylinderClosedLimit.instT2SpaceMEuclideanSpaceRealFinOfNatNatCylinderPointedReference : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3 := EuclideanSpace ℝ (Fin 3)
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNatCylinderPointedReference : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
+local instance instChartedSpaceStandardCylinderClosedLimit : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3 cylinderPointedReference.M := cylinderPointedReference.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.instT2SpaceMEuclideanSpaceRealFinOfNatNatCylinderPointedReference : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
 local instance instIsManifoldStandardCylinderClosedLimit : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 local instance instSigmaCompactSpaceStandardCylinderClosedLimit : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
 
 private theorem interior_solution_of_closed_gram
-    (τ : ℝ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) CylinderReferenceInitialCharts.Q)
-    (hgram : ∀ (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
+    (τ : ℝ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q)
+    (hgram : ∀ (q : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × CylinderReferenceInitialCharts.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) q p.2 i j)
-        (Icc 0 τ ×ˢ (trivializationAt StandardCylinderClosedLimit.E3 (TangentSpace (𝓡 3)) q).baseSet))
-    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : CylinderReferenceInitialCharts.Q) (v w : TangentSpace (𝓡 3) q),
+        (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) q p.2 i j)
+        (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3 (TangentSpace (𝓡 3)) q).baseSet))
+    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (g s).inner q v w)
         (-2 * ricciTensor (g t) q v w) t)
     (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b ≤ τ) :
     IsSolutionOn
       ({ metric := g } :
-        SolutionFamily (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q)) (RealTimeInterval.closedOpen a b hab) := by
+        SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q)) (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) := by
   apply solutionOn_of_joint hab g
   · intro q i j
     exact (hgram q i j).mono (Set.prod_mono_left (by
@@ -71,11 +71,11 @@ private theorem interior_solution_of_closed_gram
 
 theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime) :
-    ∀ (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderClosedLimit.E3),
+    ∀ (S : ℕ → StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3),
       Tendsto (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal)
         atTop atTop →
       ∃ φ : ℕ → ℕ, StrictMono φ ∧
-        ∃ Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x)
+        ∃ Φ : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x)
             cylinderPointedReference φ,
           (∀ j : ℕ, ∃ hfit : transitionEnd + ((j : ℝ) + 1) ≤ ‖x (φ j)‖,
             Φ.partialDiffeomorph j = cylinderReferenceInitialMap
@@ -92,35 +92,35 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
                     (Geometry.Neck.StandardCap.pointedInitialRotation (x ((φ ∘ co.φ) k)))
                     ‖x ((φ ∘ co.φ) k)‖ ((co.φ k : ℝ) + 1) hfit) ∧
             co.gInf 0 = cylinderReferenceMetric ∧
-            Diffeomorph.pullbackMetricCross (co.gInf 0) cylinderReferenceCopy.equiv =
-              roundCylinderMetric (E := StandardCylinderClosedLimit.E3) (n := 2) ∧
+            DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (co.gInf 0) cylinderReferenceCopy.equiv =
+              roundCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3) (n := 2) ∧
             (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
-            (∀ (r : ℕ) (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
+            (∀ (r : ℕ) (q : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3)),
               ContinuousOn
-                (fun p : ℝ × StandardCylinderClosedLimit.E3 => iteratedFDeriv ℝ r
-                  (chartGramOnE (co.gInf p.1) q i j) p.2)
+                (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3 => iteratedFDeriv ℝ r
+                  (Coordinates.chartGramOnE (co.gInf p.1) q i j) p.2)
                 (Icc 0 τ ×ˢ interior (extChartAt (𝓡 3) q).target)) ∧
-            (∀ (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
+            (∀ (q : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                (fun p : ℝ × CylinderReferenceInitialCharts.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
-                (Icc 0 τ ×ˢ (trivializationAt StandardCylinderClosedLimit.E3 (TangentSpace (𝓡 3)) q).baseSet)) ∧
-            (∀ t ∈ Ioo 0 τ, ∀ (q : CylinderReferenceInitialCharts.Q) (v w : TangentSpace (𝓡 3) q),
+                (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
+                (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit.E3 (TangentSpace (𝓡 3)) q).baseSet)) ∧
+            (∀ t ∈ Ioo 0 τ, ∀ (q : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q) (v w : TangentSpace (𝓡 3) q),
               HasDerivAt (fun s => (co.gInf s).inner q v w)
                 (-2 * ricciTensor (co.gInf t) q v w) t) ∧
             (∀ (a b : ℝ) (_ha : 0 < a) (hab : a < b), b ≤ τ →
               IsSolutionOn
                 ({ metric := co.gInf } :
-                  SolutionFamily (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q)) (RealTimeInterval.closedOpen a b hab)) ∧
-            (∀ K : Set CylinderReferenceInitialCharts.Q, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
+                  SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q)) (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab)) ∧
+            (∀ K : Set DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
               ∃ k₀ : ℕ, ∀ k ≥ k₀,
                 K ⊆ Φ.source (co.φ k) ∧
                 ∀ t ∈ Icc 0 τ,
-                  (SourceDomainMetricData.ofRestrictPullback
+                  (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomainMetricData.ofRestrictPullback
                     (Φ := Φ) (k := co.φ k) (hsrc (co.φ k))
                     (fun _ => sourceMetricRestriction Φ cylinderReferenceMetric (co.φ k)) co.gInf).derivNormSupOn (I := 𝓡 3) K p t < ε) ∧
-            (∀ K : Set CylinderReferenceInitialCharts.Q, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
+            (∀ K : Set DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts.Q, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
               ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ q ∈ K,
-                metricDerivNorm a (co.gInf s) (co.gInf t) cylinderReferenceMetric q ≤
+                Convergence.metricDerivNorm a (co.gInf s) (co.gInf t) cylinderReferenceMetric q ≤
                   Lp * |s - t|) := by
   obtain ⟨Λ, hΛ, _C, _L, _hC, _hL, hb⟩ := standard_closed_reference_bounds τ hτ hlt
   intro S x hescape

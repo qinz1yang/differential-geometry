@@ -8,8 +8,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -30,7 +30,7 @@ theorem chartLeadingPlaneProjection_graph_equation_of_source_section
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
@@ -43,7 +43,7 @@ theorem chartLeadingPlaneProjection_graph_equation_of_source_section
     let Q := chartGramBilin g p (U a)
     let proj := chartLeadingPlaneProjection g p (U a) b
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let Y : ℂ → E := fun y => X a + lift (y - proj (X a)) + h y • N
     let dirs : Fin 2 → ℂ := ![1, Complex.I]

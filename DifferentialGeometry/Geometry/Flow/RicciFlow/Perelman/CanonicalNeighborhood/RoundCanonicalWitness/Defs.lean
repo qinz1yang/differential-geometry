@@ -64,25 +64,25 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-abbrev _root_.DifferentialGeometry.Geometry.Neck.RoundSphereThree := Sphere 3
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.RoundSphereThree := Sphere 3
 
-def _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeMetric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel RoundSphereThree :=
-  scaleMetric (I := Topology.Manifold.ThreeSpaceModel) 6 (by norm_num)
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.roundSphereThreeMetric : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.RoundSphereThree :=
+  scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 6 (by norm_num)
     (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
 
-instance _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeConnected : ConnectedSpace RoundSphereThree := by
+instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.roundSphereThreeConnected : ConnectedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.RoundSphereThree := by
   refine isConnected_iff_connectedSpace.mp ?_
   refine isConnected_sphere (E := EuclideanSpace ℝ (Fin 4)) ?_ 0 (r := 1) (by norm_num)
   rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
   norm_num
 
 def roundSphereThreeSolution :
-    SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree) :=
-  SolutionFamily.const roundSphereThreeMetric
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.RoundSphereThree) :=
+  DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.roundSphereThreeMetric
 
-def _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeCompactDomain : CompactDomain RoundSphereThree where
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.roundSphereThreeCompactDomain : CompactDomain DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.RoundSphereThree where
   carrier := Set.univ
   compact := isCompact_univ
   connected := isConnected_univ

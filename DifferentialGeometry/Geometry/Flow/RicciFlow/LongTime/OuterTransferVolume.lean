@@ -8,17 +8,16 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem abs_pullback_inner_sub_inner_le {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem abs_pullback_inner_sub_inner_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
@@ -30,11 +29,11 @@ theorem abs_pullback_inner_sub_inner_le {P : OrientedThreeStage.{u}} {g : P.Metr
       B.accuracy t * (B.model i).metric.inner p v v := by
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (B.model i).metric p
   have herr := B.buffer_error i t ht 0 (Nat.zero_le _) p hp
-  set E : Tensor0SSpace 2 (𝓡 3) p :=
+  set E : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 (𝓡 3) p :=
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
           ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (B.map i t ht) p -
             (B.model i).metric.inner p)).uncurryLeft with hE
-  change Real.sqrt (normSq0S (B.model i).metric p 2 E) < _ at herr
+  change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (B.model i).metric p 2 E) < _ at herr
   have hbound := abs_apply_le_sqrt_normSq0S (B.model i).metric p 2 basis hON E (fun _ => v)
   have heval : E (fun _ => v) =
       (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t)).inner
@@ -46,7 +45,7 @@ theorem abs_pullback_inner_sub_inner_le {P : OrientedThreeStage.{u}} {g : P.Metr
   rw [heval, hprod] at hbound
   exact hbound.trans (mul_le_mul_of_nonneg_right herr.le (metric_inner_self_nonneg _ _ _))
 
-theorem inner_le_pullback_inner {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem inner_le_pullback_inner {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
@@ -59,7 +58,7 @@ theorem inner_le_pullback_inner {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h := (abs_le.mp (abs_pullback_inner_sub_inner_le B i t ht p hp v)).1
   linarith
 
-theorem pullback_inner_le_inner {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem pullback_inner_le_inner {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
@@ -72,7 +71,7 @@ theorem pullback_inner_le_inner {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h := (abs_le.mp (abs_pullback_inner_sub_inner_le B i t ht p hp v)).2
   linarith
 
-theorem closedBall_subset_riemannianBallOf_of_le {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem closedBall_subset_riemannianBallOf_of_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
@@ -90,7 +89,7 @@ theorem closedBall_subset_riemannianBallOf_of_le {P : OrientedThreeStage.{u}} {g
   have : (B.accuracy t)⁻¹ + (B.accuracy t)⁻¹ = 2 * (B.accuracy t)⁻¹ := by ring
   rwa [this] at h3
 
-theorem riemannianBallOf_subset_image_closedBall {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem riemannianBallOf_subset_image_closedBall {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
@@ -123,16 +122,16 @@ theorem riemannianBallOf_subset_image_closedBall {P : OrientedThreeStage.{u}} {g
     rw [div_inv_eq_mul]
   rwa [hRL] at hcap
 
-theorem riemannianVolumeMeasure_image_le_of_inner_le {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem riemannianVolumeMeasure_image_le_of_inner_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
     {R : ℝ} (hRn : R ≤ (B.accuracy t)⁻¹) (hδ : B.accuracy t ≤ 1 / 4) :
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) (postStage F.observation t).Carrier
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (postStage F.observation t).Carrier
         (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t))
         (B.map i t ht '' riemannianClosedBallOf (B.model i).metric y R) ≤
       ENNReal.ofReal 2 *
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) (B.model i).Carrier
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (B.model i).Carrier
           (B.model i).metric (riemannianClosedBallOf (B.model i).metric y R) := by
   classical
   let : MeasurableSpace (B.model i).Carrier := borel _
@@ -142,13 +141,13 @@ theorem riemannianVolumeMeasure_image_le_of_inner_le {P : OrientedThreeStage.{u}
   let : MeasurableSpace (B.domain i t) := borel _
   have : BorelSpace (B.domain i t) := ⟨rfl⟩
   let : SigmaCompactSpace (B.domain i t) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (B.domain i t).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (B.domain i t).isOpen)
   obtain ⟨hf, hinj⟩ := isLocalDiffeomorph_and_injective B i t ht
   have hsub := closedBall_subset_riemannianBallOf_of_le B i t ht y hy hRn
   have hAU : riemannianClosedBallOf (B.model i).metric y R ⊆ (B.domain i t : Set _) :=
     fun x hx => B.buffer_domain i t ht (hsub hx)
   have hAclosed : IsClosed (riemannianClosedBallOf (B.model i).metric y R) :=
-    isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (B.model i).metric y) continuous_const
+    isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (B.model i).metric y) continuous_const
   have hSclosed : IsClosed ((Subtype.val : B.domain i t → _) ⁻¹'
       riemannianClosedBallOf (B.model i).metric y R) :=
     hAclosed.preimage continuous_subtype_val
@@ -206,13 +205,13 @@ theorem riemannianVolumeMeasure_image_le_of_inner_le {P : OrientedThreeStage.{u}
   rw [this]
   norm_num
 
-theorem ballVolume_le_of_ball_subset_image {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem ballVolume_le_of_ball_subset_image {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
     (hδ : B.accuracy t ≤ 1 / 4) {r : ℝ} (hr : 0 < r) (hr8 : r ^ 2 ≤ 8) :
-    ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t))
-        (B.map i t ht y) r ≤ ENNReal.ofReal 2 * ballVolume (B.model i).metric y 4 := by
+    DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t))
+        (B.map i t ht y) r ≤ ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume (B.model i).metric y 4 := by
   have hδpos := B.accuracy_pos t ht
   have hpos : 0 < 1 - B.accuracy t := by linarith
   have hsq : 0 < Real.sqrt (1 - B.accuracy t) := Real.sqrt_pos.mpr hpos
@@ -237,7 +236,7 @@ theorem ballVolume_le_of_ball_subset_image {P : OrientedThreeStage.{u}} {g : P.M
       riemannianBallOf (B.model i).metric y 4 := by
     intro x hx
     exact lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr hR4)
-  unfold ballVolume
+  unfold DifferentialGeometry.Geometry.Measure.ballVolume
   calc _ ≤ _ := MeasureTheory.measure_mono hcap
     _ ≤ _ := hvol
     _ ≤ _ := mul_le_mul' le_rfl (MeasureTheory.measure_mono hclosed)

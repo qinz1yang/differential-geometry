@@ -6,17 +6,15 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
     riemannianFiberNormSq_sum_le_card_mul)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -24,11 +22,8 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -128,9 +123,9 @@ omit [BoundarylessManifold I M] in
 theorem frozenFrameTrace_eq_rawTensorConnLap_fixedFrame
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x y : M) :
-    frozenFrameTrace (I := I) g r s T x y =
+    Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y =
       rawTensorConnLapFixedFrame (I := I) g r s (smoothOrthoFrame (I := I) g x) T y := by
-  rw [frozenFrameTrace_def, rawTensorConnLap_fixedFrame_def]
+  rw [Connection.Laplacian.frozenFrameTrace_def, rawTensorConnLap_fixedFrame_def]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [tensorSecondCovDeriv_def]
 
@@ -142,7 +137,7 @@ theorem frozenFrameTrace_eq_rawTensorConnLap_of_mem_neighborhood
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (x : M) {y : M} (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x) :
-    frozenFrameTrace (I := I) g r s T x y = rawTensorConnLap (I := I) g r s T y := by
+    Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y = rawTensorConnLap (I := I) g r s T y := by
   rw [frozenFrameTrace_eq_rawTensorConnLap_fixedFrame]
   exact (rawTensorConnLap_eq_fixedFrame_of_orthonormal (I := I) g r s T hT_total
     (B := smoothOrthoFrame (I := I) g x)
@@ -158,7 +153,7 @@ theorem rawTensorConnLap_eventuallyEq_frozenFrameTrace
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (x : M) :
     ∀ᶠ y in 𝓝 x, rawTensorConnLap (I := I) g r s T y =
-      frozenFrameTrace (I := I) g r s T x y := by
+      Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y := by
   filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x] with y hy
   exact (frozenFrameTrace_eq_rawTensorConnLap_of_mem_neighborhood (I := I) g r s T hT_total x hy).symm
 

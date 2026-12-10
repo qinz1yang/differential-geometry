@@ -17,9 +17,8 @@ open Set
 open scoped ContinuousMap
 open unitInterval
 
-namespace DifferentialGeometry.Topology.CellAttachment
+namespace DifferentialGeometry.Topology.VanKampen
 
-open DifferentialGeometry.Topology
 
 universe u
 
@@ -1029,4 +1028,4 @@ noncomputable def outerHomotopyEquiv
     }
     exact ⟨H.symm⟩
 
-end DifferentialGeometry.Topology.CellAttachment
+end DifferentialGeometry.Topology.VanKampen

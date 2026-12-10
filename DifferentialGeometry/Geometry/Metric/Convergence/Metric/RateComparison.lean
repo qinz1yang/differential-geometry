@@ -10,10 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open Bundle Filter Topology Set MeasureTheory
 open scoped Manifold ContDiff
 
@@ -28,11 +26,11 @@ theorem kInf_bounds_of_rate (g0 kInf : SmoothRiemannianMetric I M)
     (k : ℝ → SmoothRiemannianMetric I M) {t₀ Tst lam B β : ℝ} (ht₀ : t₀ < Tst) (hlam : 0 < lam)
     (hβ : 0 < β)
     (hlow : ∀ t ∈ Ico t₀ Tst, ∀ x (v : TangentSpace I x), lam * g0.inner x v v ≤ (k t).inner x v v)
-    (hbdd : ∀ t ∈ Ico t₀ Tst, ∀ x, ∀ q ≤ 2, metricCovDerivNorm q (k t) g0 x ≤ B)
+    (hbdd : ∀ t ∈ Ico t₀ Tst, ∀ x, ∀ q ≤ 2, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (k t) g0 x ≤ B)
     (hrate : ∀ t ∈ Ico t₀ Tst, ∀ q ≤ 2, ∀ x,
       metricDerivNorm q (k t) kInf g0 x ≤ B * (Tst - t) ^ β) :
     (∀ x (v : TangentSpace I x), lam / 2 * g0.inner x v v ≤ kInf.inner x v v) ∧
-      ∀ x, ∀ q ≤ 2, metricCovDerivNorm q kInf g0 x ≤ B + B * (Tst - t₀) ^ β := by
+      ∀ x, ∀ q ≤ 2, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q kInf g0 x ≤ B + B * (Tst - t₀) ^ β := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   constructor
   · intro x v
@@ -68,16 +66,16 @@ theorem kInf_bounds_of_rate (g0 kInf : SmoothRiemannianMetric I M)
     nlinarith
   · intro x q hq
     have ht : t₀ ∈ Ico t₀ Tst := ⟨le_rfl, ht₀⟩
-    have hsplit : metricCovDeriv kInf g0 q x =
-        metricCovDeriv (k t₀) g0 q x - metricDiffCovDerivAt q (k t₀) kInf g0 x := by
+    have hsplit : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv kInf g0 q x =
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (k t₀) g0 q x - metricDiffCovDerivAt q (k t₀) kInf g0 x := by
       rw [metricDiffCovDerivAt, sub_sub_cancel]
-    have h := sqrt_normSq0S_sub_le g0 x (q + 2) (metricCovDeriv (k t₀) g0 q x)
+    have h := sqrt_normSq0S_sub_le g0 x (q + 2) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (k t₀) g0 q x)
       (metricDiffCovDerivAt q (k t₀) kInf g0 x)
     rw [← hsplit] at h
     have h1 := hbdd t₀ ht x q hq
     have h2 := hrate t₀ ht q hq x
-    unfold metricCovDerivNorm
-    unfold metricCovDerivNorm at h1
+    unfold DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm
+    unfold DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm at h1
     unfold metricDerivNorm at h2
     linarith
 

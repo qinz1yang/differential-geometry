@@ -12,7 +12,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Relative
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -74,7 +74,7 @@ theorem epi_inclMap_zero_of_pathConnected (X : TopCat.{u}) (A : Set X) [PathConn
     rw [← inclMap_ε, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   rw [h]
   have : Epi (ε R (TopCat.of A)) :=
-    IsSplitEpi.epi _ (hf := ⟨⟨⟨εSection R (TopCat.of A), εSection_ε R (TopCat.of A)⟩⟩⟩)
+    IsSplitEpi.epi _ (hf := ⟨⟨⟨Spheres.εSection R (TopCat.of A), Spheres.εSection_ε R (TopCat.of A)⟩⟩⟩)
   infer_instance
 
 theorem isZero_relativeHomology_zero_of_pathConnected (X : TopCat.{u}) (A : Set X) [PathConnectedSpace X]
@@ -221,6 +221,6 @@ def relativeHomologyIsoOfSubtypeSubtype {B B' : Set X} (h : B ⊆ B') (A : Set X
 
 end nested
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Relative
 
 end

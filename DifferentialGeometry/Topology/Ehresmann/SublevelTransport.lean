@@ -240,7 +240,7 @@ private theorem exists_diffeomorph_sublevel_of_band_transport
           change (v • ((0 : E), (1 : ℝ)) + L w).2 = v
           rw [Prod.snd_add, Prod.smul_snd, hLw, smul_eq_mul, mul_one, add_zero]
       obtain ⟨U, hU, Xl, hXs, hXrel, hXzero⟩ :=
-        Geometry.Submersion.exists_local_vector_field_lift_of_surjective F hF Z' hZ' x₀ hsurj
+        DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective F hF Z' hZ' x₀ hsurj
       refine ⟨U, hU, Xl, hXs, fun x hx => ?_, fun x hx hz => ?_⟩
       · have h := hXrel x hx
         have h1 : mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) G x (Xl x) = 0 := by
@@ -274,7 +274,7 @@ private theorem exists_diffeomorph_sublevel_of_band_transport
         rw [mfderiv_snd]
         rfl
       obtain ⟨U, hU, Xl, hXs, hXrel, hXzero⟩ :=
-        Geometry.Submersion.exists_local_vector_field_lift_of_surjective (Prod.snd : M × ℝ → ℝ) contMDiff_snd Zβ hZβ
+        DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective (Prod.snd : M × ℝ → ℝ) contMDiff_snd Zβ hZβ
           x₀ hsurjS
       have hopen : IsOpen {x : M × ℝ | ε / 2 < |G x - c|} :=
         isOpen_lt continuous_const ((hG.continuous.sub continuous_const).abs)

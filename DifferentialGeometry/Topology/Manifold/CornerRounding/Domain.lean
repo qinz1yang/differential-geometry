@@ -68,7 +68,7 @@ theorem exists_isManifold_roundedComplement
           (modelWithCornersEuclideanHalfSpace (m + 1)).IsBoundaryPoint x ↔
             roundedMin ε (φ x.1) (ψ x.1) = 0) := by
   obtain ⟨hF, hreg, -⟩ := roundedMin_corner_rounding hφ hψ hφreg hψreg hband hε hεδ
-  exact Morse.exists_isManifold_sublevel (fun x => roundedMin ε (φ x) (ψ x)) 0 hF
+  exact DifferentialGeometry.Topology.Manifold.exists_isManifold_sublevel (fun x => roundedMin ε (φ x) (ψ x)) 0 hF
     (fun x hx hc => hreg x hx hc)
 
 end DifferentialGeometry.Topology.Manifold.CornerRounding

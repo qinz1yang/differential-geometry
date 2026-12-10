@@ -79,10 +79,10 @@ theorem exists_preservesOrientation_diffeomorph_apply_eq_of_mem_nhds {M : Type*}
     ∃ t ∈ 𝓝 x, ∀ z ∈ t, ∃ Φ : Diffeomorph (𝓡 3) (𝓡 3) M M ∞,
       Φ.preservesOrientation o o ∧ Φ x = z := by
   let φ : PartialDiffeomorph (𝓡 3) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) M (EuclideanSpace ℝ (Fin 3)) ∞ :=
-    DifferentialGeometry.PartialDiffeomorph.extChartAt (𝓡 3) ∞ x
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt (𝓡 3) ∞ x
   let e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)) := φ.toOpenPartialHomeomorph
   have hxsrc : x ∈ e.source := by
-    dsimp only [e, φ, DifferentialGeometry.PartialDiffeomorph.extChartAt]
+    dsimp only [e, φ, DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt]
     exact mem_extChartAt_source x
   obtain ⟨R, hRpos, hRsub⟩ : ∃ R : ℝ, 0 < R ∧ Metric.closedBall (e x) R ⊆ e.target := by
     obtain ⟨ρ, hρpos, hρsub⟩ :=
@@ -133,7 +133,7 @@ theorem exists_preservesOrientation_diffeomorph_apply_eq_of_mem_nhds {M : Type*}
     simp only [Set.mem_preimage, Metric.mem_ball, dist_eq_norm] at hzball
     exact hzball
   obtain ⟨D, hmove, hfix⟩ :=
-    DifferentialGeometry.Analysis.exists_compact_diffeomorph_translate_on_closedBall
+    DifferentialGeometry.Topology.Manifold.exists_compact_diffeomorph_translate_on_closedBall
       (e x) (e z) (r := 0) (R := R) le_rfl (by simpa using hznorm)
   have hD0 : D (e x) = e z := by
     have h := hmove (e x) (Metric.mem_closedBall_self le_rfl)

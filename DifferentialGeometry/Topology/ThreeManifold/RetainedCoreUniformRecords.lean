@@ -103,11 +103,11 @@ noncomputable section
 open Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 def UpperRightDiniSlopeBound (W : ℝ → ℝ) (c t : ℝ) : Prop :=
   ∃ m : ℝ, -3 / (4 * (t + c)) ≤ m ∧
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
       (W (t + h) - W t) / h ≤ -2 * Real.pi - m * W t + ε
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Topology.ThreeManifold

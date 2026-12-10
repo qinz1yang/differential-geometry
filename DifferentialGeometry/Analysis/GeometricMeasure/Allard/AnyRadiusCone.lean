@@ -20,7 +20,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
 open Varifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 private abbrev Amb (n ℓ : ℕ) := EuclideanSpace ℝ (Fin (n + ℓ))
 

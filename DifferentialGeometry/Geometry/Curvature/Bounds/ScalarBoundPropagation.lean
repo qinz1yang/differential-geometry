@@ -15,14 +15,13 @@ noncomputable section
 
 open Bundle Function Manifold MeasureTheory Set
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Topology.Manifold.Background
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature.Bounds
 
 theorem scalar_le_of_forward_ball_bound
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
     (g : ℝ → SmoothRiemannianMetric ThreeModel M) (R : ℝ → M → ℝ)
     {v b e Rn A A' Dd D' C1 Q η : ℝ}
@@ -67,11 +66,11 @@ theorem scalar_le_of_forward_ball_bound
   exact h1.trans (h2.trans (mul_le_mul_of_nonneg_right (by linarith) (by linarith)))
 
 theorem scalar_le_of_capWindow_dichotomy
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (CWP : M → Prop)
-    (U : TopologicalSpace.Opens ThreeSpace)
-    (model : SmoothRiemannianMetric (𝓡 3) ThreeSpace)
+    (U : TopologicalSpace.Opens DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+    (model : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     {Rn A D QB AB D1 r eta3 Cup Lc : ℝ}
     (hRn : 0 < Rn) (hA : 1 ≤ A) (hD : 0 < D) (hQB : 0 ≤ QB)
     (hCup : 0 < Cup) (hLc : 0 < Lc) (hAB : 2 * D * Real.sqrt A ≤ AB)
@@ -84,7 +83,7 @@ theorem scalar_le_of_capWindow_dichotomy
         (Ξ : U → M) (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
         (z0 : U), Injective Ξ ∧ Ξ z0 = w ∧ ‖z0.val‖ < D1 + 1 ∧
         IsCompact (riemannianClosedBallOf model z0.val r) ∧
-        riemannianClosedBallOf model z0.val r ⊆ (U : Set ThreeSpace) ∧
+        riemannianClosedBallOf model z0.val r ⊆ (U : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∧
         (∀ (h : SmoothRiemannianMetric (𝓡 3) U) (u : U),
           (∀ j : ℕ, j ≤ 2 →
             metricDerivNorm j h ref (model.restrictOpen U) u ≤ eta3) →
@@ -164,7 +163,7 @@ theorem scalar_le_of_capWindow_dichotomy
     have hslam : Real.sqrt lam ≤ Real.sqrt (2 * A) * Real.sqrt Rn := by
       rw [← Real.sqrt_mul (by positivity)]
       exact Real.sqrt_le_sqrt hlamA
-    have hcap := DifferentialGeometry.Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
+    have hcap := DifferentialGeometry.Geometry.Comparison.ball_subset_image_of_metric_lower_on_opens
       g model U Ξ hΞ hinj z0 hr0 (mul_pos hLc hsl) hcomp hsource ?_
     · have hxball : x ∈ riemannianBallOf g (Ξ z0) (r / (Lc * Real.sqrt lam)) := by
         change riemannianEDistOf g (Ξ z0) x <
@@ -223,4 +222,4 @@ theorem scalar_le_of_capWindow_dichotomy
       (mul_le_mul_of_nonneg_left hcoef hA0.le) hRn.le
     linarith only [h, hQL, hupper]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature.Bounds

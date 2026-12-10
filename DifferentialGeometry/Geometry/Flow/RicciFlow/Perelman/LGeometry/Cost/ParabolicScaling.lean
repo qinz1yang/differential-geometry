@@ -11,17 +11,16 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff Pointwise
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedCostC1_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R T a b : ℝ) (hR : 0 < R) (x y : M) :
     lRegularizedCostC1 (parabolicSolution S t0 R hR) (parabolicBackward t0 R T)
         (Real.sqrt R * a) (Real.sqrt R * b) x y =
@@ -55,7 +54,7 @@ theorem lRegularizedCostC1_parabolic
       exact hz
 
 theorem lCost_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R T tau : ℝ) (hR : 0 < R)
     (htau : 0 ≤ tau) (x y : M) :
     lCost (parabolicSolution S t0 R hR) (parabolicBackward t0 R T) x y (R * tau) =
@@ -66,7 +65,7 @@ theorem lCost_parabolic
     lRegularizedCostC1_parabolic S t0 R T 0 (Real.sqrt tau) hR x y
 
 theorem redLength_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R T tau : ℝ) (hR : 0 < R)
     (htau : 0 ≤ tau) (x y : M) :
     redLength (parabolicSolution S t0 R hR) (parabolicBackward t0 R T) x y (R * tau) =

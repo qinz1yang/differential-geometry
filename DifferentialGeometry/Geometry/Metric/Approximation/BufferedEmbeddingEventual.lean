@@ -28,17 +28,17 @@ noncomputable section
 open Set Filter Function Metric Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.Geometry.MetricSmoothing (chartCoeff)
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing (chartCoeff)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem eventually_buffered_embedding_of_eventual_curvature_bounds (k : ℕ) (hk : 2 ≤ k)
     {N : Type*} [MetricSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin k)) N]
@@ -58,7 +58,7 @@ theorem eventually_buffered_embedding_of_eventual_curvature_bounds (k : ℕ) (hk
     [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (q : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v₀ ≤ ballVolume (g i) (q i) r₀)
+    (q : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v₀ ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) (q i) r₀)
     (K : ℕ) (A : ℝ → ℝ)
     (hev : letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) :=
         ⟨by simpa using (show k ≠ 0 by omega)⟩
@@ -72,7 +72,7 @@ theorem eventually_buffered_embedding_of_eventual_curvature_bounds (k : ℕ) (hk
       (f i) (U i))
     (hconv : ∀ (z : N) (K : Set (EuclideanSpace ℝ (Fin k))), IsCompact K →
       K ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) z).target →
-      MapCPConvergenceOn K 2
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn K 2
         (fun i => pullbackMetricCoefficients (g i)
           (f i ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) z).symm))
         (chartCoeff G z))
@@ -87,7 +87,7 @@ theorem eventually_buffered_embedding_of_eventual_curvature_bounds (k : ℕ) (hk
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) :=
     ⟨by simpa using (show k ≠ 0 by omega)⟩
   obtain ⟨A', hA'pos, -, hA'⟩ :=
-    DifferentialGeometry.MetricGeometry.exists_uniform_curvature_bound_of_eventual K g hmetric q A hev
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.exists_uniform_curvature_bound_of_eventual K g hmetric q A hev
   refine eventually_buffered_embedding_of_basepoint_volume k hk G hn hG hr₀ hv₀ g hmetric q hvol
     ?_ f p hp U hUo hUK hm hf hconv hdist hrR
   intro S
@@ -99,4 +99,4 @@ theorem eventually_buffered_embedding_of_eventual_curvature_bounds (k : ℕ) (hk
     exact (ENNReal.ofReal_lt_ofReal_iff hS).2 (lt_of_lt_of_le (mem_ball.mp hy) (le_max_left _ _))
   exact hA' (max S 1) hS i 0 (Nat.zero_le K) y hy'
 
-end DifferentialGeometry.Geometry.Collapse.FiniteCategory
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventuallyLi
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -15,15 +14,15 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem pointwise_curvature_derivative_bound_of_capWindow_beyond_transition (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
@@ -37,9 +36,9 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_beyond_transition (Hp 
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∀ q ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric q ≤ C₀ / ρ ^ 2)
-    (hZC : ∀ Ctime' : ℝ≥0, hasUniformScalarTimeDerivativeBound Hp Ctime' → ∃ θ : ℝ, 0 < θ ∧ ∀ Dcap C0 : ℝ, StandardCap.transitionEnd < Dcap → 0 < C0 → ∀ K : ℕ, ∃ (B : ℕ → ℝ) (T : ℝ),
+    (hZC : ∀ Ctime' : ℝ≥0, hasUniformScalarTimeDerivativeBound Hp Ctime' → ∃ θ : ℝ, 0 < θ ∧ ∀ Dcap C0 : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap → 0 < C0 → ∀ K : ℕ, ∃ (B : ℕ → ℝ) (T : ℝ),
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ T₀ : ℝ, T ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -56,7 +55,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_beyond_transition (Hp 
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl y)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -80,7 +79,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_beyond_transition (Hp 
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -89,7 +88,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_beyond_transition (Hp 
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -107,7 +106,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_beyond_transition (Hp 
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           (∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
             s.history.isTracedRegion (sliceTop s) q' (2 * (a * ρ)) (τ * (a * ρ) ^ 2)
@@ -116,8 +115,8 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_beyond_transition (Hp 
   intro w hw Λ hΛ K
   obtain ⟨C₀, Tz, hC₀, hz⟩ := hZ0 w hw Λ hΛ
   obtain ⟨θ, hθ, hC⟩ := hZC Ctime hP2
-  set Dcap : ℝ := 1 + |StandardCap.transitionEnd| with hDcap
-  have hDcapT : StandardCap.transitionEnd < Dcap := by
+  set Dcap : ℝ := 1 + |DifferentialGeometry.Geometry.Neck.transitionEnd| with hDcap
+  have hDcapT : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap := by
     rw [hDcap]; exact lt_of_le_of_lt (le_abs_self _) (lt_one_add _)
   obtain ⟨B, T₂, hCs⟩ := hC Dcap C₀ hDcapT hC₀ K
   obtain ⟨b, T₁, a, τ, C, hb, ha, hτ, hCp, hT⟩ := hZT w hw Λ hΛ θ Dcap C₀ hθ hC₀
@@ -153,7 +152,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_beyond_transition (Hp 
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤

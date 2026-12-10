@@ -12,12 +12,11 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone
 
-open DifferentialGeometry.Tensor0SBundle
+
+
+
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Geometry.Curvature
 
@@ -29,11 +28,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 local instance parallelAlgebraicTensor04NormedAddCommGroup (x : M) :
     NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
-  Tensor0SBundle.tensor0SSpaceNormedAddCommGroup 4 x
+  TensorField.tensor0SSpaceNormedAddCommGroup 4 x
 
 local instance parallelAlgebraicTensor04NormedSpace (x : M) :
     NormedSpace Real (Tensor04At (I := I) (M := M) x) :=
-  Tensor0SBundle.tensor0SSpaceNormedSpace 4 x
+  TensorField.tensor0SSpaceNormedSpace 4 x
 
 noncomputable def parallelTransportAlgebraicCurvatureTensorCLEOnIcc
     [I.Boundaryless]
@@ -43,7 +42,7 @@ noncomputable def parallelTransportAlgebraicCurvatureTensorCLEOnIcc
     algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma 0) ≃L[Real]
       algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma L) :=
   algebraicCurvatureTensorPullbackCLE (I := I) (M := M)
-    (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_sectionalEval
@@ -58,11 +57,11 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_sectionalEval
           (I := I) g gamma hgamma hL A :
             algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma L)) :
           Tensor04At (I := I) (M := M) (gamma L))
-        (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL v)
-        (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL w) =
+        (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL v)
+        (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL w) =
       tensor04SectionalEval (I := I) (M := M)
         (A : Tensor04At (I := I) (M := M) (gamma 0)) v w := by
-  let e := parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL
   change tensor04SectionalEval (I := I) (M := M)
       ((algebraicCurvatureTensorPullbackCLE
         (I := I) (M := M) e.symm A :
@@ -84,7 +83,7 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_mem_sectionalNonnegati
         A ∈ algebraicSectionalNonnegativeCone (I := I) (M := M) :=
   algebraicCurvatureTensorPullbackCLE_mem_sectionalNonnegativeCone_iff
     (I := I) (M := M)
-      (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm A
+      (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm A
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicSectionalNonnegativeCone_map_parallelTransportOnIcc
@@ -101,7 +100,7 @@ theorem algebraicSectionalNonnegativeCone_map_parallelTransportOnIcc
         ProperCone Real
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma L))) :=
   algebraicSectionalNonnegativeCone_map_pullback (I := I) (M := M)
-    (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicSectionalNonnegative_dualZeroFace_map_parallelTransportOnIcc
@@ -119,9 +118,9 @@ theorem algebraicSectionalNonnegative_dualZeroFace_map_parallelTransportOnIcc
         ProperCone Real
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma L))).dualZeroFace
             (algebraicSectionalEvalCLM (I := I) (M := M)
-              (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL v)
-              (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL w))) := by
-  let e := parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL
+              (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL v)
+              (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL w))) := by
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL
   change (((algebraicSectionalNonnegativeCone (I := I) (M := M) :
       ProperCone Real
         (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma 0))).dualZeroFace
@@ -147,8 +146,8 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_mem_dualZeroFace_iff
         (I := I) g gamma hgamma hL A ∈
       (algebraicSectionalNonnegativeCone (I := I) (M := M)).dualZeroFace
         (algebraicSectionalEvalCLM (I := I) (M := M)
-          (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL v)
-          (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL w)) ↔
+          (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL v)
+          (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL w)) ↔
       A ∈ (algebraicSectionalNonnegativeCone (I := I) (M := M)).dualZeroFace
         (algebraicSectionalEvalCLM (I := I) (M := M) v w) := by
   rw [mem_algebraicSectionalNonnegative_dualZeroFace,
@@ -164,7 +163,7 @@ noncomputable def parallelTransportAlgebraicCurvatureTensorCLEBetween
     algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma a) ≃L[Real]
       algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma b) :=
   algebraicCurvatureTensorPullbackCLE (I := I) (M := M)
-    (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp]
@@ -180,11 +179,11 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEBetween_sectionalEval
           (I := I) g gamma hgamma hab A :
             algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma b)) :
           Tensor04At (I := I) (M := M) (gamma b))
-        (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab v)
-        (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab w) =
+        (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab v)
+        (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab w) =
       tensor04SectionalEval (I := I) (M := M)
         (A : Tensor04At (I := I) (M := M) (gamma a)) v w := by
-  let e := parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab
   change tensor04SectionalEval (I := I) (M := M)
       ((algebraicCurvatureTensorPullbackCLE
         (I := I) (M := M) e.symm A :
@@ -206,7 +205,7 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEBetween_mem_sectionalNonnega
         A ∈ algebraicSectionalNonnegativeCone (I := I) (M := M) :=
   algebraicCurvatureTensorPullbackCLE_mem_sectionalNonnegativeCone_iff
     (I := I) (M := M)
-      (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm A
+      (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm A
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicSectionalNonnegativeCone_map_parallelTransportBetween
@@ -223,7 +222,7 @@ theorem algebraicSectionalNonnegativeCone_map_parallelTransportBetween
         ProperCone Real
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma b))) :=
   algebraicSectionalNonnegativeCone_map_pullback (I := I) (M := M)
-    (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicSectionalNonnegative_dualZeroFace_map_parallelTransportBetween
@@ -241,9 +240,9 @@ theorem algebraicSectionalNonnegative_dualZeroFace_map_parallelTransportBetween
         ProperCone Real
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma b))).dualZeroFace
             (algebraicSectionalEvalCLM (I := I) (M := M)
-              (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab v)
-              (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab w))) := by
-  let e := parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab
+              (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab v)
+              (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab w))) := by
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab
   change (((algebraicSectionalNonnegativeCone (I := I) (M := M) :
       ProperCone Real
         (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma a))).dualZeroFace
@@ -269,8 +268,8 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEBetween_mem_dualZeroFace_iff
         (I := I) g gamma hgamma hab A ∈
       (algebraicSectionalNonnegativeCone (I := I) (M := M)).dualZeroFace
         (algebraicSectionalEvalCLM (I := I) (M := M)
-          (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab v)
-          (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab w)) ↔
+          (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab v)
+          (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab w)) ↔
       A ∈ (algebraicSectionalNonnegativeCone (I := I) (M := M)).dualZeroFace
         (algebraicSectionalEvalCLM (I := I) (M := M) v w) := by
   rw [mem_algebraicSectionalNonnegative_dualZeroFace,
@@ -278,7 +277,7 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEBetween_mem_dualZeroFace_iff
   rw [parallelTransportAlgebraicCurvatureTensorCLEBetween_mem_sectionalNonnegativeCone_iff]
   rw [parallelTransportAlgebraicCurvatureTensorCLEBetween_sectionalEval]
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone

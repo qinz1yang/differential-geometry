@@ -16,7 +16,7 @@ noncomputable section
 
 open Set Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse

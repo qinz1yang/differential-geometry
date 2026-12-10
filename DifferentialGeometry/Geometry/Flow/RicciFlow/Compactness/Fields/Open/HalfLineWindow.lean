@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 section
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -20,18 +20,18 @@ noncomputable section
 open Set Function Filter Bundle _root_.Manifold
 open scoped _root_.Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : Nat → Nat}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
 noncomputable def flowMetricConvergenceDataOfHalfLineWindow
     (R : letI : TopologicalSpace P.M := P.topology
@@ -52,7 +52,7 @@ noncomputable def flowMetricConvergenceDataOfHalfLineWindow
       letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ K : Set P.M, IsCompact K → ∀ p : Nat, ∀ ε : Real, 0 < ε →
         ∃ k₀ : Nat, ∀ k : Nat, k₀ ≤ k → ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-          metricDerivNormSupOn (I := I) K p
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K p
             (gSeqExt (I := I) Φ R bf hsrc (φ k) t) (gInf t) R < ε) :
     FlowMetricConvergenceData (I := I) Φ R bf hsrc (-(n : Real)) 0 where
   φ := φ
@@ -69,7 +69,7 @@ noncomputable def flowMetricConvergenceDataOfHalfLineWindow
     obtain ⟨k₀, hk₀⟩ := hconv K hK p ε hε
     exact ⟨k₀, fun k hk t ht a ha x hx =>
       lt_of_le_of_lt
-        (derivNorm_le_sup (I := I) (a := a) (p := p) hK ha
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) (a := a) (p := p) hK ha
           (gSeqExt (I := I) Φ R bf hsrc (φ k) t) (gInf t) R hx)
         (hk₀ k hk t ht)⟩
 
@@ -86,19 +86,19 @@ theorem halfLineWindow_gInf_pde
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-                sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-                sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -107,7 +107,7 @@ theorem halfLineWindow_gInf_pde
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     {t : Real} (hβt : β < t) (htψ : t < ψ)
     (x : P.M) (v w : letI : TopologicalSpace P.M := P.topology
@@ -132,7 +132,7 @@ theorem halfLineWindow_gInf_pde
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem halfLineWindow_metricComplete
     {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
-    {β ψ : Real} (hP : MetricComplete (I := I) P)
+    {β ψ : Real} (hP : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) P)
     (co : FlowMetricConvergenceData (I := I) Φ P.metric bf hsrc β ψ)
     {c : Real} (hc : 0 < c)
     (hseq : letI : TopologicalSpace P.M := P.topology
@@ -143,18 +143,18 @@ theorem halfLineWindow_metricComplete
           c * P.metric.inner x v v ≤
             (gSeqExt (I := I) Φ P.metric bf hsrc (co.φ k) t).inner x v v)
     {t : Real} (ht : t ∈ Set.Icc β ψ) :
-    MetricComplete (I := I)
-      ({ P with metric := co.gInf t } : PointedRiemannianManifold (I := I)) := by
+    Compactness.CheegerGromov.Pointed.MetricComplete (I := I)
+      ({ P with metric := co.gInf t } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  exact MetricComplete.complete_of_lower P hP (co.gInf t) c hc
+  exact Compactness.CheegerGromov.Pointed.MetricComplete.complete_of_lower P hP (co.gInf t) c hc
     (FlowMetricConvergenceData.lower_of (I := I) (Φ := Φ) co hseq t ht)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
 
 end
 
@@ -167,20 +167,20 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -195,20 +195,20 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -199,7 +199,7 @@ theorem CompactGraphFrame.carriesFundamentalGroupOnto
     {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (s : CompactSimplexIndex K 3) :
-    CarriesFundamentalGroupOnto (h '' compactSimplexRim s.1)
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (h '' compactSimplexRim s.1)
       (compactFaceTorus (compactVertexBallImage src f₁) s) := by
   obtain ⟨-, -, -, -, -, -, -, hrim, hnest, -, -⟩ := hgraph
   obtain ⟨S₁, S₂, hS₁, hS₂, hT, h₁T, hT₂, hshell, hspine⟩ := hnest s

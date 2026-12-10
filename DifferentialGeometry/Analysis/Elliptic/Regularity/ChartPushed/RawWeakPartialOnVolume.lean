@@ -16,23 +16,18 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartPushedRawWeakPartialOnVolume
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge
-open DifferentialGeometry.Analysis.Laplacian.H1ComplToLpChartBridge
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 private local instance : MeasurableSpace E := borel E
@@ -48,7 +43,7 @@ noncomputable def chartPushedRawPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     (j : Fin (Module.finrank ℝ E)) (v : SmoothScalar g) : EuclN → ℝ :=
   fun y =>
-    (fderiv ℝ (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α v.toFun) y)
+    (fderiv ℝ (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α v.toFun) y)
       (EuclideanSpace.single j 1)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
@@ -57,7 +52,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) (α : M)
     (j : Fin (Module.finrank ℝ E)) (v : SmoothScalar g) (y : EuclN) :
     chartPushedRawPartial (I := I) (M := M) g α j v y =
-      (fderiv ℝ (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α v.toFun) y)
+      (fderiv ℝ (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α v.toFun) y)
         (EuclideanSpace.single j 1) := rfl
 
 structure ChartPushedRawPartialLipschitz
@@ -68,22 +63,22 @@ structure ChartPushedRawPartialLipschitz
   memLp : ∀ v : SmoothScalar g,
     MemLp (chartPushedRawPartial (I := I) (M := M) g α j v) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α))
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
   bound : ∀ v : SmoothScalar g,
     eLpNorm (chartPushedRawPartial (I := I) (M := M) g α j v) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) ≤
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) ≤
       ENNReal.ofReal C * (‖v‖₊ : ℝ≥0∞)
   add : ∀ v w : SmoothScalar g,
     chartPushedRawPartial (I := I) (M := M) g α j (v + w) =ᵐ[
         (chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       fun y => chartPushedRawPartial (I := I) (M := M) g α j v y +
         chartPushedRawPartial (I := I) (M := M) g α j w y
   smul : ∀ (c : ℝ) (v : SmoothScalar g),
     chartPushedRawPartial (I := I) (M := M) g α j (c • v) =ᵐ[
         (chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       fun y => c * chartPushedRawPartial (I := I) (M := M) g α j v y
 
 noncomputable def chartPushedRawPartialLp
@@ -92,7 +87,7 @@ noncomputable def chartPushedRawPartialLp
     (hLip : ChartPushedRawPartialLipschitz (I := I) (M := M) g α j)
     (v : SmoothScalar g) :
     Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α)) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
   (hLip.memLp v).toLp _
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -103,9 +98,9 @@ omit [NeZero (Module.finrank ℝ E)] in
     (v : SmoothScalar g) :
     ((chartPushedRawPartialLp (I := I) (M := M) g α j hLip v :
         Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) : EuclN → ℝ) =ᵐ[
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) : EuclN → ℝ) =ᵐ[
         (chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       chartPushedRawPartial (I := I) (M := M) g α j v := by
   unfold chartPushedRawPartialLp
   exact MeasureTheory.MemLp.coeFn_toLp _
@@ -119,7 +114,7 @@ lemma norm_chartPushedRawPartialLp
     ‖chartPushedRawPartialLp (I := I) (M := M) g α j hLip v‖ =
       ENNReal.toReal (eLpNorm (chartPushedRawPartial (I := I) (M := M) g α j v) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) := by
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) := by
   unfold chartPushedRawPartialLp
   exact MeasureTheory.Lp.norm_toLp _ _
 
@@ -128,7 +123,7 @@ noncomputable def chartPushedRawPartialLpLin
     (hLip : ChartPushedRawPartialLipschitz (I := I) (M := M) g α j) :
     SmoothScalar g →ₗ[ℝ]
       Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) where
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) where
   toFun v := chartPushedRawPartialLp (I := I) (M := M) g α j hLip v
   map_add' v w := by
     classical
@@ -177,7 +172,7 @@ lemma norm_chartPushedRawPartialLpLin
     ‖chartPushedRawPartialLpLin (I := I) (M := M) g α j hLip v‖ =
       ENNReal.toReal (eLpNorm (chartPushedRawPartial (I := I) (M := M) g α j v) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) := by
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) := by
   rw [chartPushedRawPartialLpLin_apply]
   exact norm_chartPushedRawPartialLp (I := I) (M := M) g α j hLip v
 
@@ -186,7 +181,7 @@ noncomputable def chartPushedRawPartialCLM
     (hLip : ChartPushedRawPartialLipschitz (I := I) (M := M) g α j) :
     SmoothScalar g →L[ℝ]
       Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
   (chartPushedRawPartialLpLin (I := I) (M := M) g α j hLip).mkContinuous hLip.C
     (by
       intro v
@@ -196,7 +191,7 @@ noncomputable def chartPushedRawPartialCLM
       have h_norm_nn : (0 : ℝ) ≤ ‖v‖ := norm_nonneg _
       have h_lhs_finite : eLpNorm (chartPushedRawPartial (I := I) (M := M) g α j v) 2
           ((chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) ≠ ⊤ :=
+            (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) ≠ ⊤ :=
         (hLip.memLp v).ne
       have h_rhs_eq : ENNReal.ofReal hLip.C * (‖v‖₊ : ℝ≥0∞) =
           ENNReal.ofReal (hLip.C * ‖v‖) := by
@@ -221,7 +216,7 @@ noncomputable def H1ComplRawPartialCLM
     (hLip : ChartPushedRawPartialLipschitz (I := I) (M := M) g α j) :
     H1Compl g →L[ℝ]
       Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
   ContinuousLinearMap.extend
     (chartPushedRawPartialCLM (I := I) (M := M) g α j hLip)
     (smoothToH1Compl (I := I) (M := M) g)
@@ -246,7 +241,7 @@ noncomputable def chartPushedRawWeakPartialLp
     (hLip : ChartPushedRawPartialLipschitz (I := I) (M := M) g α j)
     (u_h : H1Compl g) :
     Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α)) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
   H1ComplRawPartialCLM (I := I) (M := M) g α j hLip u_h
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -277,16 +272,16 @@ theorem chartPushedRawWeakPartialLp_smoothToH1Compl_coeFn
     ((chartPushedRawWeakPartialLp (I := I) (M := M) g α j hLip
         (smoothToH1Compl (I := I) (M := M) g v) :
         Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) : EuclN → ℝ) =ᵐ[
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) : EuclN → ℝ) =ᵐ[
         (chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       chartPushedRawPartial (I := I) (M := M) g α j v := by
   rw [chartPushedRawWeakPartialLp_smoothToH1Compl]
   exact chartPushedRawPartialLp_coeFn (I := I) (M := M) g α j hLip v
 
-end ChartPushedRawWeakPartialOnVolume
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed
 
 end

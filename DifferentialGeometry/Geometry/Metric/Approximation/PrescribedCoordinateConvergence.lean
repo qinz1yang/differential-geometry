@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProdu
 
 public section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open Filter
 open scoped Topology
@@ -23,7 +23,7 @@ theorem eventually_prescribed_kleinerLott_approximation
       ∀ x : BallCarrier (p i) (R i), dist x.val (p i) ≤ S →
         dist (h i x.val) (e ((f i).toFun x)).fst ≤ η)
     {δ : ℝ} (hδ : 0 < δ) (hδone : δ < 1) :
-    ∀ᶠ i in atTop, ∃ ψ : KleinerLottApprox (p i) (e q) δ,
+    ∀ᶠ i in atTop, ∃ ψ : KleinerLottApproximation.KleinerLottApprox (p i) (e q) δ,
       ∀ x : X i, (ψ.toFun x).fst = h i x := by
   let S : ℝ := δ⁻¹ + δ
   have hS : 0 < S := by dsimp [S]; positivity
@@ -47,4 +47,4 @@ theorem eventually_prescribed_kleinerLott_approximation
     G.toKleinerLottWithFirstCoordinate_fst (h i)
       (F.replaceFirstCoordinate_fst (h i) (hp i) hF hE) hδ hδone hsmall hiS⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

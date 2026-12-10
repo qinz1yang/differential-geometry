@@ -38,10 +38,10 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.ProjectiveSpace
+namespace DifferentialGeometry.Topology.Covering
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open scoped Manifold ContDiff
+open DifferentialGeometry.Topology.ProjectiveSpace
+open scoped _root_.Manifold ContDiff
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Cylinder" => S × ℝ
@@ -57,7 +57,7 @@ def CylinderQuotientModels (pi : Cylinder → M) : Prop :=
   ((∃ d : (SphereAntipodalQuotient × ℝ) ≃ₘ⟮CI, I⟯ M,
       ∀ p : Cylinder, d (SphereAntipodalQuotient.productProjection p) = pi p) ∧
     (∀ d : Cylinder ≃ₜ Cylinder, pi ∘ d = pi ↔
-      d = Homeomorph.refl Cylinder ∨ d = cylinderAntipodalProductDiffeomorph.toHomeomorph)) ∨
+      d = Homeomorph.refl Cylinder ∨ d = ProjectiveSpace.cylinderAntipodalProductDiffeomorph.toHomeomorph)) ∨
   ((∃ d : CylinderDiagonalQuotient ≃ₘ⟮CI, I⟯ M,
       ∀ p : Cylinder, d (CylinderDiagonalQuotient.proj p) = pi p) ∧
     (∀ d : Cylinder ≃ₜ Cylinder, pi ∘ d = pi ↔
@@ -75,7 +75,7 @@ theorem cylinderQuotientModels_of_fibres
       (Module.one_lt_rank_of_one_lt_finrank (by simp :
         1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))
       (0 : EuclideanSpace ℝ (Fin 3)) 1)
-  let _ : Nonempty S := ⟨sphereEquator 0⟩
+  let _ : Nonempty S := ⟨ProjectiveSpace.sphereEquator 0⟩
   rcases hfibres with hsingle | hantipodal | hdiagonal
   · have hinj : Function.Injective pi := fun p q h => ((hsingle p q).mp h).symm
     refine Or.inl ⟨⟨hlocal.diffeomorphOfBijective ⟨hinj, hsurj⟩, fun _ => rfl⟩, ?_⟩
@@ -100,7 +100,7 @@ theorem cylinderQuotientModels_of_fibres
       rw [hD]
       exact hd p
     · exact Topology.Covering.covering_deck_iff_self_or_fibre_swap pi hcover
-        cylinderAntipodalProductDiffeomorph.toHomeomorph hantipodal
+        ProjectiveSpace.cylinderAntipodalProductDiffeomorph.toHomeomorph hantipodal
   · obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
       pi hlocal.contMDiff.continuous hlocal.isOpenMap hsurj hdiagonal
     obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
@@ -113,6 +113,6 @@ theorem cylinderQuotientModels_of_fibres
     · exact Topology.Covering.covering_deck_iff_self_or_fibre_swap pi hcover
         cylinderDiagonalDiffeomorph.toHomeomorph hdiagonal
 
-end DifferentialGeometry.ProjectiveSpace
+end DifferentialGeometry.Topology.Covering
 
 end

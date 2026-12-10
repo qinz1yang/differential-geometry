@@ -23,22 +23,22 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery (reserve_quality_of_same_prepared_class)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (reserve_quality_of_same_prepared_class)
 
 theorem exists_closedBirthConstants_strong
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
-    ∃ (fixed : StaticCapScaffold) (recenter : ℝ) (C : ClosedBirthConstants),
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ) (C : Surgery.ClosedBirthConstants),
       C.epsilon ≤ εStrong.{u} ∧
       (4 ≤ recenter ∧ ∃ (A : ℝ) (hA : 0 < A),
-        fixed = StaticCapScaffold.ofCollarLength A hA ∧
-        StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
-      PreparedDistanceClassProvider.{u} fixed recenter Cdist ∧
-      (∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+        fixed = DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.ofCollarLength A hA ∧
+        Surgery.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
+      Surgery.PreparedDistanceClassProvider.{u} fixed recenter Cdist ∧
+      (∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -50,18 +50,18 @@ theorem exists_closedBirthConstants_strong
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon) ∧
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
       ∃ (pBase : CutoffParameters)
-        (prepared : ClosedBirthPreparedClass pBase C P g 1)
-        (S : PreparedSpatialState pBase C P g 0 1),
+        (prepared : History.ClosedBirthPreparedClass pBase C P g 1)
+        (S : History.PreparedSpatialState pBase C P g 0 1),
         prepared.HasReserveQuality Dstar εReserve ∧
         S.prepared.HasReserveQuality Dstar εReserve ∧
         pBase.fixed = fixed ∧ pBase.recenterConstant = recenter ∧
@@ -77,8 +77,8 @@ theorem exists_closedBirthConstants_strong
         S.parameters.delta = (fun _ => (1 : ℝ) / 2) ∧
         (∀ t : ℝ, S.parameters.neckRadius t = S.radius) := by
   obtain ⟨Cdist, hCdist, fixed, recenter, hrecenter, prepareClass⟩ :=
-    exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars.{u}
-  obtain ⟨εbar, hεbar, uniform⟩ := exists_uniform_closed_birth_observation_estimate.{u}
+    Surgery.exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars.{u}
+  obtain ⟨εbar, hεbar, uniform⟩ := Surgery.exists_uniform_closed_birth_observation_estimate.{u}
   let ε : ℝ := min (min (min (εbar / 2) (1 / 200)) coneAccuracy) εStrong.{u}
   have hε : 0 < ε :=
     lt_min (lt_min (lt_min (by positivity) (by norm_num)) coneAccuracy_pos) fullNeckAccuracy_pos
@@ -93,7 +93,7 @@ theorem exists_closedBirthConstants_strong
   obtain ⟨C1, C2, C1s, C2s, Cs, τmin, Cbirth, Ctime, Cgrad,
     hC1, hC2, hC1s, hC2s, hCs, hτmin, hCbirth, analytic⟩ :=
     uniform ε hε hε11 hεbar'
-  let C : ClosedBirthConstants := {
+  let C : Surgery.ClosedBirthConstants := {
     epsilon := ε
     C1 := C1
     C2 := C2
@@ -117,7 +117,7 @@ theorem exists_closedBirthConstants_strong
   refine ⟨Cdist, hCdist, fixed, recenter, C, hstrong, hrecenter, prepareClass, analytic, ?_⟩
   intro P g
   obtain ⟨Qzero, hQzero, zeroBound, prepareInitial⟩ :=
-    exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
+    Noncollapsing.exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
       Dstar εReserve hDstar hεReserve
       Cdist fixed recenter prepareClass
       ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε
@@ -128,7 +128,7 @@ theorem exists_closedBirthConstants_strong
     hqcan, hqs, hqsC, hQbirth, hQall, hQallPos,
     hcap, hrec, extension, control⟩ := prepareInitial 1 one_pos
   obtain ⟨C1h, C2h, qh, hC1h, hC2h, hC1hb, hC2hb, hqh, hStrongV⟩ := hStrong
-  let prepared : ClosedBirthPreparedClass pBase C P g 1 := {
+  let prepared : History.ClosedBirthPreparedClass pBase C P g 1 := {
     parameters := pBase
     deltaBound := δb
     radiusBound := ρb
@@ -174,7 +174,7 @@ theorem exists_closedBirthConstants_strong
     ⟨hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩
   have hprepared : prepared.HasDistanceExtension Cdist := extension
   obtain ⟨S, hDistance, hS⟩ :=
-    exists_prepared_spatial_base_with_distance_scalars Cdist pBase C P g prepared rfl hprepared
+    History.PreparedSpatial.exists_prepared_spatial_base_with_distance_scalars Cdist pBase C P g prepared rfl hprepared
   have hSquality : S.prepared.HasReserveQuality Dstar εReserve := by
     rcases hS with ⟨_, _, hStage, hMetric, _, _, _, hPrepared, hShift, _⟩
     exact reserve_quality_of_same_prepared_class hStage.symm hMetric.symm
@@ -182,6 +182,6 @@ theorem exists_closedBirthConstants_strong
   exact ⟨pBase, prepared, S, hquality, hSquality,
     hfixed, hrc, rfl, hprepared, hDistance, hS⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

@@ -13,17 +13,16 @@ open scoped Manifold ContDiff Topology ENNReal Bundle
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Curvature
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {eps : ℝ} {p y : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {eps : ℝ} {p y : M}
 
 theorem SpatialNeck.image_slab_subset_of_ball_subset
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
     (q : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hy : nk.map (q, level) = y)
     {V : Set M}
     (hball : riemannianBallOf g y (1000 / Real.sqrt (metricScalarAt g y)) ⊆ V) :

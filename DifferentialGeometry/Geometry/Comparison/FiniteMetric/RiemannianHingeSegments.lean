@@ -27,7 +27,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -38,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -111,7 +111,7 @@ theorem inner_le_cos_comparisonAngle_of_points_of_three_le
   obtain ⟨u, v, hu, hv, hyu, hzv, h⟩ :=
     comparisonAngle_le_arccos_of_points_finite (r := 2) g le_rfl hnorm hsec hy hz
   refine ⟨u, v, hu, hv, hyu, hzv, ?_⟩
-  have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g o u v
+  have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g o u v
   rw [hu, hv, Real.sqrt_one, mul_one] at hcs
   obtain ⟨hlo, hhi⟩ := abs_le.mp hcs
   calc g.inner o u v = Real.cos (Real.arccos (g.inner o u v)) := (Real.cos_arccos hlo hhi).symm
@@ -119,4 +119,4 @@ theorem inner_le_cos_comparisonAngle_of_points_of_three_le
       Real.cos_le_cos_of_nonneg_of_le_pi (comparisonAngle_mem_Icc _ _ _).1
         (Real.arccos_le_pi _) h
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

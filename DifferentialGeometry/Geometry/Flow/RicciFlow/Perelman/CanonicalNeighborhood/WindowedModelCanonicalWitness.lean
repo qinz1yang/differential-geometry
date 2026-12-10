@@ -16,8 +16,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
@@ -30,12 +30,12 @@ theorem exists_uniform_canonicalWitness_with_cap_neck_charts_of_windowedModelWit
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 11) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
         IsSolutionOn S D → ∀ (delta : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness delta kappa S D x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          TangentOrientationSection W.model.M →
+          DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection W.model.M →
             ∃ K : CanonicalWitness S D alpha C C x t, K.capTubeHasNeckChart alpha := by
   obtain ⟨Cn, dn, hCn, hdn, hdn1, hnonround⟩ :=
     exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_charts.{u} ha hsmall 1

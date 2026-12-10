@@ -60,30 +60,28 @@ import all Mathlib.Topology.Order.OrderClosed
 public section
 
 noncomputable section
-open DifferentialGeometry.CheegerGromovCompactness
 
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
           (nk : SpatialNeck g eps p) (z : Cylinder),
           |z.2| + ρ < eps⁻¹ →
-          ENNReal.ofReal v ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M
+          ENNReal.ofReal v ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
             (scaleMetric (metricScalarAt g p) nk.Q_pos g)
             (riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) (nk.map z) ρ) := by
   obtain ⟨v, hv, hvol⟩ := Geometry.Measure.exists_pos_le_riemannianVolumeMeasure_roundCylinder_ball
@@ -102,7 +100,7 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
     intro y hy
     exact hsub (hy.trans (ENNReal.ofReal_le_ofReal (by linarith)))
   have hK : IsCompact K := nk.cylinder.isCompact_closedBall z (by positivity)
-  have hge := Metric.Comparison.MetricComparisonOn.volume_image_ge nk.map nk.comparison
+  have hge := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.volume_image_ge nk.map nk.comparison
     (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)) nk.eps_pos.le (by linarith [nk.eps_small])
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKsub
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
@@ -124,7 +122,7 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
   have himage : nk.map '' K ⊆ riemannianBallOf gn (nk.map z) ρ := by
     rintro _ ⟨y, hy, rfl⟩
     have hupper : ∀ q ∈ riemannianClosedBallOf h z ρ, ∀ v : TangentSpace CylinderModel q,
-        gn.inner (nk.map q) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map q v) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map q v) ≤
+        gn.inner (nk.map q) (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map q v) (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map q v) ≤
           (2 : ℝ)^2 * h.inner q v v := by
       intro q hq v
       have hh := (nk.comparison.equivalence 0 (by simp) q (hsub hq) v).2
@@ -152,18 +150,18 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
         ring
     _ ≤ ENNReal.ofReal (Real.sqrt ((1-eps)^3)) * riemannianVolumeMeasure CylinderModel Cylinder h K :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hreference
-    _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (nk.map '' K) := hge
-    _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) ρ) :=
+    _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M gn (nk.map '' K) := hge
+    _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) ρ) :=
       measure_mono himage
 
 theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
           (nk : SpatialNeck g eps p) (z : Cylinder) (r : ℝ),
           0 < r → r ≤ 1 → |z.2| + r < eps⁻¹ →
-          ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M
+          ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
             (scaleMetric (metricScalarAt g p) nk.Q_pos g)
             (riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) (nk.map z) r) := by
   obtain ⟨ν, hν, hvol⟩ :=
@@ -183,7 +181,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
     intro y hy
     exact hsub (hy.trans (ENNReal.ofReal_le_ofReal (by linarith only [hr])))
   have hK : IsCompact K := nk.cylinder.isCompact_closedBall z (by positivity)
-  have hge := Metric.Comparison.MetricComparisonOn.volume_image_ge nk.map nk.comparison
+  have hge := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.volume_image_ge nk.map nk.comparison
     (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)) nk.eps_pos.le (by linarith only [nk.eps_small])
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKsub
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
@@ -205,7 +203,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
   have himage : nk.map '' K ⊆ riemannianBallOf gn (nk.map z) r := by
     rintro _ ⟨y, hy, rfl⟩
     have hupper : ∀ q ∈ riemannianClosedBallOf h z r, ∀ v : TangentSpace CylinderModel q,
-        gn.inner (nk.map q) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map q v) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map q v) ≤
+        gn.inner (nk.map q) (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map q v) (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map q v) ≤
           (2 : ℝ)^2 * h.inner q v v := by
       intro q hq v
       have hh := (nk.comparison.equivalence 0 (by simp) q (hsub hq) v).2
@@ -233,21 +231,21 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
         ring
     _ ≤ ENNReal.ofReal (Real.sqrt ((1-eps)^3)) * riemannianVolumeMeasure CylinderModel Cylinder h K :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hreference
-    _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (nk.map '' K) := hge
-    _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) r) :=
+    _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M gn (nk.map '' K) := hge
+    _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) r) :=
       measure_mono himage
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 theorem exists_pos_le_normalizedNeck_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {δ eps : ℝ} {k : ℕ}
-          (N : NormalizedNeck g δ k), δ ≤ eps → eps < 1 / 11 → ⌈eps⁻¹⌉₊ ≤ k →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {δ eps : ℝ} {k : ℕ}
+          (N : StaticCap.NormalizedNeck g δ k), δ ≤ eps → eps < 1 / 11 → ⌈eps⁻¹⌉₊ ≤ k →
           ∀ {a : ℝ}, 0 < a → 2*a + ρ < eps⁻¹ →
           ∀ x ∈ riemannianClosedBallOf (scaleMetric N.scale N.scale_pos g) N.center a,
-            ENNReal.ofReal v ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M
+            ENNReal.ofReal v ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
               (scaleMetric N.scale N.scale_pos g)
               (riemannianBallOf (scaleMetric N.scale N.scale_pos g) x ρ) := by
   obtain ⟨v,hv,hvol⟩ := Geometry.Neck.exists_pos_le_spatialNeck_normalized_ball_volume.{u} hρ
@@ -279,12 +277,12 @@ theorem exists_pos_le_normalizedNeck_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
 theorem exists_pos_mul_cube_le_normalizedNeck_ball_volume :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {δ eps : ℝ} {k : ℕ}
-          (N : NormalizedNeck g δ k), δ ≤ eps → eps < 1 / 11 → ⌈eps⁻¹⌉₊ ≤ k →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {δ eps : ℝ} {k : ℕ}
+          (N : StaticCap.NormalizedNeck g δ k), δ ≤ eps → eps < 1 / 11 → ⌈eps⁻¹⌉₊ ≤ k →
           ∀ {a r : ℝ}, 0 < a → 0 < r → r ≤ 1 → 2*a + r < eps⁻¹ →
           ∀ x ∈ riemannianClosedBallOf (scaleMetric N.scale N.scale_pos g) N.center a,
-            ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M
+            ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
               (scaleMetric N.scale N.scale_pos g)
               (riemannianBallOf (scaleMetric N.scale N.scale_pos g) x r) := by
   obtain ⟨v,hv,hvol⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
@@ -331,11 +329,11 @@ private theorem sqrt_mul_radius_le_three_of_curvature_bound
 theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M},
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M},
           SpatialNeck g eps p → ∀ r : ℝ, 0 < r →
           r ^ 4 * normSq0S g p 4 (metricRm04At g p) ≤ 1 →
-          ENNReal.ofReal (κ * r ^ 3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M g (riemannianBallOf g p r) := by
+          ENNReal.ofReal (κ * r ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M g (riemannianBallOf g p r) := by
   obtain ⟨ν, hν, hvol⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
   refine ⟨ν / 27, by positivity, ?_⟩
   intro M _ _ _ _ _ g eps p nk r hr htest
@@ -354,7 +352,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
     apply (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
     linarith [nk.eps_small]
   have hnormalized : ENNReal.ofReal ((ν / 27) * ρ ^ 3) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (riemannianBallOf gn p ρ) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M gn (riemannianBallOf gn p ρ) := by
     by_cases hρ1 : ρ ≤ 1
     · have h0 := hvol nk (nk.center, 0) ρ hρ hρ1 (by simp only [abs_zero, zero_add]; exact hρ3.trans_lt hmargin)
       rw [nk.center_eq] at h0
@@ -370,7 +368,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
       calc
         ENNReal.ofReal ((ν / 27) * ρ ^ 3) ≤ ENNReal.ofReal ν :=
           ENNReal.ofReal_le_ofReal (by nlinarith)
-        _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (riemannianBallOf gn p 1) := by simpa only [one_pow, mul_one] using h0
+        _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M gn (riemannianBallOf gn p 1) := by simpa only [one_pow, mul_one] using h0
         _ ≤ _ := measure_mono (riemannianBallOf_mono gn p (lt_of_not_ge hρ1).le)
   have hball : riemannianBallOf gn p ρ = riemannianBallOf g p r :=
     riemannianBallOf_scaleMetric Q nk.Q_pos g p r
@@ -391,12 +389,12 @@ theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
 theorem exists_pos_le_spatialNeck_unit_slab_volume :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
         {B K : ℝ}, 1 ≤ B → metricScalarAt g p ≤ B →
           Real.sqrt (normSq0S g p 4 (metricRm04 g p)) ≤ K →
           ENNReal.ofReal (κ * (2 * (K + B + 1))⁻¹ ^ 3) ≤
-            riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M g (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
+            riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M g (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
   obtain ⟨κ, hκ, hvol⟩ := exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
   refine ⟨κ, hκ, ?_⟩
   intro M _ _ _ _ _ g eps p nk B K hB hQB hRm

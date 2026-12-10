@@ -19,54 +19,54 @@ open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem distance_lower_of_radial (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace)
     {D θ Λ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hΛ : 1 ≤ Λ)
     (hfar : ∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
       ⟪y, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖y‖ ^ 2 * g.inner y v v)
-    (hlow : ∀ y v : ThreeSpace, Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v)
-    (hup : ∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v)
+    (hlow : ∀ y v : ThreeSpace, DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ Λ * g.inner y v v)
+    (hup : ∀ y v : ThreeSpace, g.inner y v v ≤ Λ * DifferentialGeometry.Geometry.Neck.metric.inner y v v)
     {a b : ThreeSpace} (ha : ‖a‖ ≤ D) :
     riemannianEDistOf g a b ≠ ⊤ ∧
       Real.sqrt (1 - θ) * (‖b‖ - (D + 1 + Λ)) - 1 ≤ (riemannianEDistOf g a b).toReal := by
   refine ⟨?_, ?_⟩
   · exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top
-      (DifferentialGeometry.Geometry.Riemannian.riemannianEDistOf_le_of_quadratic_upper_bound
-        g Geometry.Neck.StandardCap.metric hΛ hup Geometry.Neck.StandardCap.edist_le_euclidean a b)
-  · exact DifferentialGeometry.Geometry.Riemannian.riemannianEDist_ge_of_radial_lower_bound
-      g Geometry.Neck.StandardCap.metric hθ0 hθ hΛ hfar hlow hup
-      (fun y v => Geometry.Neck.StandardCap.metric_inner_radial y v)
-      (fun y => (Geometry.Neck.StandardCap.metric_inner_radial y y).trans (real_inner_self_eq_norm_sq y))
+      (DifferentialGeometry.Geometry.Metric.riemannianEDistOf_le_of_quadratic_upper_bound
+        g DifferentialGeometry.Geometry.Neck.metric hΛ hup Geometry.Neck.StandardCap.edist_le_euclidean a b)
+  · exact DifferentialGeometry.Geometry.Metric.riemannianEDist_ge_of_radial_lower_bound
+      g DifferentialGeometry.Geometry.Neck.metric hθ0 hθ hΛ hfar hlow hup
+      (fun y v => DifferentialGeometry.Geometry.Neck.metric_inner_radial y v)
+      (fun y => (DifferentialGeometry.Geometry.Neck.metric_inner_radial y y).trans (real_inner_self_eq_norm_sq y))
       Geometry.Neck.StandardCap.edist_ne_top ha
 
 open _root_.Bundle in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem edist_radial_segment_le (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace)
     (e : ThreeSpace) {B s s' : ℝ} (hB : 0 ≤ B) (hss : s ≤ s')
     (hseg : ∀ r ∈ Icc s s', g.inner (r • e) e e ≤ B) :
     riemannianEDistOf g (s • e) (s' • e) ≤ ENNReal.ofReal (Real.sqrt B * (s' - s)) := by
-  exact DifferentialGeometry.Geometry.Riemannian.riemannianEDist_smul_le_of_inner_le g hB hss hseg
+  exact DifferentialGeometry.Geometry.Metric.riemannianEDist_smul_le_of_inner_le g hB hss hseg
 
 private theorem distance_upper_of_radial (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace)
     {D θ Λ : ℝ} (hD : 0 < D) (hθ0 : 0 ≤ θ) (hΛ : 1 ≤ Λ)
     (hfar : ∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + θ) * ‖y‖ ^ 2)
-    (hup : ∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v)
+    (hup : ∀ y v : ThreeSpace, g.inner y v v ≤ Λ * DifferentialGeometry.Geometry.Neck.metric.inner y v v)
     {a b : ThreeSpace} (ha : ‖a‖ ≤ D) :
     riemannianEDistOf g a b ≤
       ENNReal.ofReal (2 * Real.sqrt Λ * D + Real.sqrt (1 + θ) * max 0 (‖b‖ - D)) := by
-  exact DifferentialGeometry.Geometry.Riemannian.riemannianEDist_le_of_radial_upper_bound
-    g Geometry.Neck.StandardCap.metric hD hθ0 hΛ hfar hup Geometry.Neck.StandardCap.edist_le_euclidean ha
+  exact DifferentialGeometry.Geometry.Metric.riemannianEDist_le_of_radial_upper_bound
+    g DifferentialGeometry.Geometry.Neck.metric hD hθ0 hΛ hfar hup Geometry.Neck.StandardCap.edist_le_euclidean ha
 
 private theorem radial_neck_image_eq {eps r c : ℝ} (heps : 0 < eps) (hr : 1 < r) (hc : 0 < c)
-    (hc1 : c ≤ 1) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace) (F : NeckCylinder → ThreeSpace)
-    (hF : ∀ z : neckBuffer eps, F z.val = (r + c * z.val.2) • e z.val.1)
+    (hc1 : c ≤ 1) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace) (F : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → ThreeSpace)
+    (hF : ∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer eps, F z.val = (r + c * z.val.2) • e z.val.1)
     {S : Set ℝ} (hS : S ⊆ Icc (-1) 1) :
     F '' (univ ×ˢ S) = {y | (‖y‖ - r) / c ∈ S} := by
-  have hbuf (q : Sphere 2) {a : ℝ} (ha : a ∈ S) : (q, a) ∈ neckBuffer eps := by
+  have hbuf (q : Sphere 2) {a : ℝ} (ha : a ∈ S) : (q, a) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer eps := by
     have hi := inv_pos.mpr heps
     change -eps⁻¹ - 1 < a ∧ a < eps⁻¹ + 1
     constructor <;> linarith [(hS ha).1, (hS ha).2]
@@ -101,28 +101,28 @@ private theorem radial_neck_image_eq {eps r c : ℝ} (heps : 0 < eps) (hr : 1 < 
 private theorem exists_tip_spatialCanonicalWitness
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
     (hD : 0 < D) :
-    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace,
+    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace,
       (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
       (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-      (∀ y (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+      (∀ y (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
-      (∀ y v : ThreeSpace, Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
-      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v) →
+      (∀ y v : ThreeSpace, DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ Λ * g.inner y v v) →
+      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * DifferentialGeometry.Geometry.Neck.metric.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
         ⟪y, v⟫_ℝ ^ 2 * (1 - 1 / 100) ≤ ‖y‖ ^ 2 * g.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + 1 / 100) * ‖y‖ ^ 2) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : Geometry.Neck.SpatialNeck g eps y,
-        ∀ z : neckBuffer eps,
+        ∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer eps,
           nk.map z.val = (‖y‖ + c * z.val.2) • Geometry.Neck.StandardCap.pointedInitialRotation y z.val.1) →
       ∀ x : ThreeSpace, ‖x‖ ≤ D →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps := by
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps := by
   obtain ⟨κ, hκ, hvol⟩ := Geometry.Neck.exists_pos_le_spatialNeck_unit_slab_volume.{0}
   set V := κ * (2 * (K + B + 1))⁻¹ ^ 3 with hVdef
   set D₁ := D + 1 + Λ with hD₁
-  obtain ⟨r, hrdef⟩ : ∃ r : ℝ, r = StandardCap.transitionEnd + eps⁻¹ + 2 +
+  obtain ⟨r, hrdef⟩ : ∃ r : ℝ, r = DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 2 +
       4 * (Real.sqrt Λ * D) + 4 * D₁ + 11200 + D := ⟨_, rfl⟩
-  have hT := StandardCap.transitionEnd_pos
+  have hT := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hi : 0 < eps⁻¹ := inv_pos.mpr heps
   have hi11 : (11 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) heps).mpr (by linarith only [hsmall])
   have hsΛ : 0 ≤ Real.sqrt Λ := Real.sqrt_nonneg Λ
@@ -130,7 +130,7 @@ private theorem exists_tip_spatialCanonicalWitness
   have hD₁pos : D + 2 ≤ D₁ := by linarith only [hΛ, hD₁]
   have hrD : D ≤ r := by linarith only [hrdef, hT, hi, hSD, hD₁pos, hD]
   have hr1 : 1 < r := by linarith only [hrdef, hT, hi, hSD, hD₁pos, hD]
-  have hrend : StandardCap.transitionEnd + eps⁻¹ + 1 < r := by
+  have hrend : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r := by
     linarith only [hrdef, hSD, hD₁pos, hD]
   refine ⟨(r + 1) * Real.sqrt B, max 1 (max B (max K (max G V⁻¹))), le_max_left _ _, ?_⟩
   intro g hR hRm hG hlow hup hfar1 hfar2 hneck x hx
@@ -198,7 +198,7 @@ private theorem exists_tip_spatialCanonicalWitness
   have hclosedTube : IsClosed T := by
     rw [hTdef, himg hIcc]
     exact isClosed_Icc.preimage ((continuous_norm.sub continuous_const).div_const c)
-  let chain : Geometry.Neck.SpatialOrderedNeckChain g eps T :=
+  let chain : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialOrderedNeckChain g eps T :=
     { count := 1
       count_pos := one_pos
       centers := fun _ => p
@@ -215,7 +215,7 @@ private theorem exists_tip_spatialCanonicalWitness
         omega }
   have hxr : ‖x‖ < r := by
     linarith only [hx, hrdef, hT, hi, hSD, hD₁pos, hD]
-  let cap : Geometry.Neck.SpatialLocalCap g eps x K1.carrier :=
+  let cap : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x K1.carrier :=
     { core := K0
       core_inside := by
         rw [hK0, hK1, interior_closedBall _ hrc0]
@@ -288,7 +288,7 @@ private theorem exists_tip_spatialCanonicalWitness
     have h := mul_le_mul hα9 (show (11200 : ℝ) ≤ r + c - D₁ by linarith only [hrD₁, hc]) (by norm_num)
       (by linarith only [hα9])
     linarith only [h, hρdef]
-  have hdepth : ∀ y ∈ cap.tube, 10000 / Real.sqrt Q ≤ Geometry.Metric.metricDistance g x y := by
+  have hdepth : ∀ y ∈ cap.tube, 10000 / Real.sqrt Q ≤ DifferentialGeometry.Geometry.Neck.metricDistance g x y := by
     intro y hy
     rw [hcapTube] at hy
     have hy' := (hTmem y).mp hy
@@ -331,7 +331,7 @@ private theorem exists_tip_spatialCanonicalWitness
     rw [Metric.mem_closedBall, dist_zero_right]
     linarith only [hy.2]
   have hvolume := (hvol nk hB1 (hR p).2 (hRm p)).trans (MeasureTheory.measure_mono hslab)
-  let W : Geometry.Neck.SpatialCanonicalWitness g eps ((r + 1) * Real.sqrt B) C x :=
+  let W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps ((r + 1) * Real.sqrt B) C x :=
     { Q_pos := hQ
       eps_pos := heps
       eps_lt_one := hsmall.trans (by norm_num)
@@ -357,7 +357,7 @@ private theorem exists_tip_spatialCanonicalWitness
           exact (hR x).2.trans hCB
         exact ⟨hQC.trans (hR y).1, ((hR y).2.trans hCB).trans (le_mul_of_one_le_right hCp.le hQ1)⟩
       rm_bound := fun y _ => ((hRm y).trans hCK).trans (le_mul_of_one_le_right hCp.le hQ1)
-      alternative := Geometry.Neck.SpatialCanonicalAlternative.cap cap hdepth
+      alternative := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap cap hdepth
       volume := by
         intro _
         refine le_trans (ENNReal.ofReal_le_ofReal ?_) hvolume
@@ -376,31 +376,31 @@ private theorem exists_tip_spatialCanonicalWitness
         simpa only [mul_assoc] using h }
   refine ⟨W, ?_⟩
   intro cap2 depth2 heq
-  change Geometry.Neck.SpatialCanonicalAlternative.cap cap hdepth = _ at heq
+  change DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap cap hdepth = _ at heq
   cases heq
   exact ⟨_, nk, hcapTubeMap⟩
 
 private theorem exists_uniform_spatialCanonicalWitness_of_radial_far_region
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
     (hD : 0 < D) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace,
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace,
       (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
       (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-      (∀ y (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+      (∀ y (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
-      (∀ y v : ThreeSpace, Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
-      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v) →
+      (∀ y v : ThreeSpace, DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ Λ * g.inner y v v) →
+      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * DifferentialGeometry.Geometry.Neck.metric.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
         ⟪y, v⟫_ℝ ^ 2 * (1 - 1 / 100) ≤ ‖y‖ ^ 2 * g.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + 1 / 100) * ‖y‖ ^ 2) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : Geometry.Neck.SpatialNeck g eps y,
-        ∀ z : neckBuffer eps,
+        ∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer eps,
           nk.map z.val = (‖y‖ + c * z.val.2) • Geometry.Neck.StandardCap.pointedInitialRotation y z.val.1) →
-      ∀ x : ThreeSpace, ∃ W : Geometry.Neck.SpatialCanonicalWitness g eps C C x,
+      ∀ x : ThreeSpace, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C C x,
         W.capTubeHasNeckChart eps := by
   obtain ⟨C1, C2, hC2, htip⟩ := exists_tip_spatialCanonicalWitness heps hsmall B K G Λ D hΛ hD
-  obtain ⟨Cn, hCn, hneckW⟩ := Geometry.Neck.exists_uniform_spatialNeck_canonicalWitness.{0} B K G
+  obtain ⟨Cn, hCn, hneckW⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.exists_uniform_spatialNeck_canonicalWitness.{0} B K G
   set C := max 9 (max C1 (max C2 Cn)) with hCdef
   have h9 : (9 : ℝ) ≤ C := le_max_left _ _
   have hC1 : C1 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
@@ -419,7 +419,7 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts
     {eps Θ : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (hΘ : Θ < 1) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (S : StandardSolution) (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ),
       t ∈ Icc 0 Θ →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps := by
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps := by
   set Θp := max Θ 0 with hΘp
   have hΘp0 : 0 ≤ Θp := le_max_right _ _
   have hΘp1 : Θp < 1 := max_lt hΘ zero_lt_one
@@ -455,8 +455,8 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts
       rw [show (3 : ℝ) ^ 2 = 9 by norm_num]
       exact mul_le_mul_of_nonneg_left hrm (by norm_num)
     exact (le_abs_self _).trans (habs.trans hle)
-  have hG : ∀ y (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.val.metric t)) y v)| ≤
+  have hG : ∀ y (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.val.metric t)) y v)| ≤
         9 * Cd * Real.sqrt ((S.val.metric t).inner y v v) := by
     intro y v
     have h := Perelman.CanonicalNeighborhood.abs_scalarDifferential_le S.val.toSolutionOn t y v
@@ -470,14 +470,14 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts
     exact mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right hd (Real.sqrt_nonneg _)) (by norm_num)
   have hlow : ∀ y v : ThreeSpace,
-      Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * (S.val.metric t).inner y v v := by
+      DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ Λ * (S.val.metric t).inner y v v := by
     intro y v
     have h := ((hcmp S t htp).2 y v).1
     have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ
     rw [inv_mul_le_iff₀ hΛ0] at h
     exact h
   have hup : ∀ y v : ThreeSpace,
-      (S.val.metric t).inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v :=
+      (S.val.metric t).inner y v v ≤ Λ * DifferentialGeometry.Geometry.Neck.metric.inner y v v :=
     fun y v => ((hcmp S t htp).2 y v).2
   exact hstatic (S.val.metric t) hR hRm hG hlow hup
     (fun y hy => (hfar S t htp y hy).2.1) (fun y hy => (hfar S t htp y hy).2.2)

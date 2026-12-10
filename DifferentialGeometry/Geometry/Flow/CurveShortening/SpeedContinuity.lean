@@ -6,10 +6,9 @@ public import DifferentialGeometry.Geometry.Flow.CurveShortening.Basic
 public section
 
 open Set Bundle
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {F E : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
@@ -32,8 +31,8 @@ theorem immersedOn_closure_of_speed_lower_bound
 variable [FiniteDimensional ℝ E]
 
 theorem continuousOn_speed_of_leftInverse
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJ : J ⊆ D.carrier) {c : CurveMap M}
     (e : M → F) (r : F → M) {U : Set F} (hU : IsOpen U)
     (hr : ContMDiffOn 𝓘(ℝ, F) I 1 r U)
@@ -51,13 +50,13 @@ theorem continuousOn_speed_of_leftInverse
   have ht : Continuous (fun p : ↥(univ ×ˢ J) => (⟨p.1.2, p.2.2⟩ : J)) :=
     (show Continuous (fun p : ↥((univ : Set ℝ) ×ˢ J) => p.1.2) from
       continuous_snd.comp continuous_subtype_val).subtype_mk _
-  have hq := (metricTimeBundleQuad_cont_of_metricFamilySmoothOn g hG hJ).comp
+  have hq := (DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn g hG hJ).comp
     (ht.prodMk hXs)
   exact Real.continuous_sqrt.comp hq
 
 theorem immersedOn_Icc_of_leftInverse_of_speed_lower_bound
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {a T m : ℝ} (haT : a < T) (hJ : Icc a T ⊆ D.carrier)
     {c : CurveMap M} (e : M → F) (r : F → M) {U : Set F} (hU : IsOpen U)
     (hr : ContMDiffOn 𝓘(ℝ, F) I 1 r U)
@@ -78,4 +77,4 @@ theorem immersedOn_Icc_of_leftInverse_of_speed_lower_bound
   exact hspeed.comp (continuous_const.prodMk continuous_id).continuousOn
     (fun s hs => ⟨mem_univ x, hs⟩)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

@@ -7,7 +7,6 @@ public section
 
 set_option autoImplicit false
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology NNReal
 namespace DifferentialGeometry.RicciFlow
@@ -15,10 +14,10 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRampAct_slab_of_compact_chart
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (p : M) {A B : ℝ}
     (hreg : ∀ s ∈ Icc A B, T - s ^ 2 ∈ D.regular)
     {K : Set E} (hKc : IsCompact K)
@@ -38,7 +37,7 @@ theorem lRampAct_slab_of_compact_chart
     rintro _ ⟨s, hs, rfl⟩
     exact hreg s hs
   obtain ⟨Cg, hCg⟩ :=
-    chartGramOp_bound (I := I) hS.smoothMetric hJreg hJc p hKchart hKc
+    DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_bound (I := I) hS.smoothMetric hJreg hJc p hKchart hKc
   let Kman : Set M := (extChartAt I p).symm '' K
   have hKman : IsCompact Kman :=
     hKc.image_of_continuousOn

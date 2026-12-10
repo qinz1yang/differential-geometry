@@ -34,7 +34,7 @@ theorem exists_bounded_diffeomorph_eqOn_of_contDiffOn {d kmax : ℕ}
     (hleft : Set.LeftInvOn ψ φ U) (hright : Set.RightInvOn ψ φ V)
     {K : Set (EuclideanSpace ℝ (Fin d))} (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ (Ω Ω' : Set (EuclideanSpace ℝ (Fin d))) (_ : IsOpen Ω) (_ : IsOpen Ω')
-      (Φ : DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothDiffeoBoundedAtOrder
+      (Φ : DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder
         d Ω Ω' kmax),
       K ⊆ Ω ∧ closure Ω ⊆ U ∧ Set.EqOn Φ.toFun φ Ω := by
   classical

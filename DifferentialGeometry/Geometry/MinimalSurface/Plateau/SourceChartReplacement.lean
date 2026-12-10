@@ -72,8 +72,8 @@ def diskThroughSourceChart (u : C(closedDisk, M)) {n : WithTop ℕ∞}
     (u.continuous.comp diskRetraction_lipschitz.continuous).comp
       (e.contMDiffOn_toFun.continuousOn.mono hsrc).domRestrict⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 theorem diskThroughSourceChart_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
@@ -103,8 +103,8 @@ theorem diskThroughSourceChart_range
   rintro _ ⟨z, rfl⟩
   exact huW (mem_range_self (diskRetraction (e z)))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianDiskArea_diskThroughSourceChart
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
@@ -142,8 +142,8 @@ theorem riemannianDiskArea_diskThroughSourceChart
     _ = riemannianArea g (diskExtension u) (interior (e '' Metric.closedBall (0 : ℂ) 1)) := by rw [hint]
     _ = _ := setIntegral_congr_set (interior_ae_eq_of_null_frontier hnull)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_sourceChart_disk_replacement
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u d : C(closedDisk, M))
     {L C : ℝ≥0}

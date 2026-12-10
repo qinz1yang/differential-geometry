@@ -31,7 +31,6 @@ import all Mathlib.Topology.Separation.GDelta
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -46,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
 private theorem sphereDiffeo_one :
-    sphereDiffeo (E := E) (n := n) (1 : E ≃ₗᵢ[ℝ] E) =
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (E := E) (n := n) (1 : E ≃ₗᵢ[ℝ] E) =
       Diffeomorph.refl (𝓡 n) (sphere (0 : E) 1) ∞ := by
   apply Diffeomorph.ext
   intro x
@@ -54,8 +53,8 @@ private theorem sphereDiffeo_one :
   rfl
 
 private theorem sphereDiffeo_mul (e f : E ≃ₗᵢ[ℝ] E) :
-    sphereDiffeo (n := n) (e * f) =
-      (sphereDiffeo (n := n) f).trans (sphereDiffeo (n := n) e) := by
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (e * f) =
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) f).trans (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) := by
   apply Diffeomorph.ext
   intro x
   apply Subtype.ext
@@ -67,7 +66,7 @@ theorem exists_linearIsometryEquiv_of_localPullMetric_roundMetric_eq
     (hf : IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ f)
     (hmetric : localPullMetric (roundMetric (E := E) (n := n)) f hf = roundMetric) :
     ∃ e : E ≃ₗᵢ[ℝ] E,
-      (sphereDiffeo (n := n) e : sphere (0 : E) 1 → sphere (0 : E) 1) = f := by
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e : sphere (0 : E) 1 → sphere (0 : E) 1) = f := by
   classical
   have hfr : 1 < finrank ℝ E := by
     rw [show finrank ℝ E = n + 1 from Fact.out]
@@ -100,12 +99,12 @@ theorem exists_linearIsometryEquiv_of_localPullMetric_roundMetric_eq
     exact (hpres p v w).symm
   obtain ⟨e, hep, hde⟩ := ambient_iso_of_tan (E := E) (n := n) p (f p) L hL
   refine ⟨e, ?_⟩
-  apply Riemannian.localIso_rigid
+  apply Geodesic.Naturality.LocalIsometry.localIso_rigid
     (roundMetric (E := E) (n := n)) (roundMetric (E := E) (n := n))
-    (sphereDiffeo (n := n) e).isLocalDiffeomorph hf
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e).isLocalDiffeomorph hf
     (fun x v w => (roundInner_sphereDiffeo e x v w).symm) hpres p
   · apply Subtype.ext
-    simpa only [sphereDiffeo_coe] using hep
+    simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] using hep
   · ext v
     with_unfolding_all exact hde v
 
@@ -121,10 +120,10 @@ theorem orth_rep_of_iso
           (mfderiv (𝓡 n) (𝓡 n) (φ γ) x v)
           (mfderiv (𝓡 n) (𝓡 n) (φ γ) x w)) :
     ∃ ρ : Γ →* (E ≃ₗᵢ[ℝ] E),
-      ∀ γ, sphereDiffeo (n := n) (ρ γ) = φ γ := by
+      ∀ γ, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (ρ γ) = φ γ := by
   classical
   have hex (γ : Γ) :
-      ∃ e : E ≃ₗᵢ[ℝ] E, sphereDiffeo (n := n) e = φ γ := by
+      ∃ e : E ≃ₗᵢ[ℝ] E, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e = φ γ := by
     obtain ⟨e, he⟩ := exists_linearIsometryEquiv_of_localPullMetric_roundMetric_eq
       hn (φ γ).isLocalDiffeomorph (by
         apply SmoothRiemannianMetric.ext_inner
@@ -136,14 +135,14 @@ theorem orth_rep_of_iso
   let ρ : Γ →* (E ≃ₗᵢ[ℝ] E) :=
     { toFun := e
       map_one' := by
-        apply sphereDiffeo_inj (E := E) (n := n)
+        apply DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_inj (E := E) (n := n)
         rw [he]
         apply Diffeomorph.ext
         intro x
         rw [hone]
         exact DFunLike.congr_fun sphereDiffeo_one x
       map_mul' γ δ := by
-        apply sphereDiffeo_inj (E := E) (n := n)
+        apply DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_inj (E := E) (n := n)
         rw [sphereDiffeo_mul, he, he, he]
         apply Diffeomorph.ext
         exact hmul γ δ }

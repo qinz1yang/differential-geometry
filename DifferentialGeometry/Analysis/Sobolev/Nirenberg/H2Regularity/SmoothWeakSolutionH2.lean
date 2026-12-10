@@ -9,12 +9,11 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
   RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 
@@ -637,4 +636,4 @@ theorem local_smooth_solution
     (ENNReal.ofReal_le_ofReal_iff hC₀_RHS_nn).mp h_lint_g_sq_le
   exact h_int_le_C₀.trans (mul_le_mul_of_nonneg_right hC₀_le_C hRHS_real_nn)
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity

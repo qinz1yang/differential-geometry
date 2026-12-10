@@ -132,19 +132,19 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem vBlend_of_le {ρ : ℝ} (h : ρ ≤ 1) : vBlend ρ = 0 :=
+theorem vBlend_of_le {ρ : ℝ} (h : ρ ≤ 1) : MoveSplitCappedSideModelFamily.vBlend ρ = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
-theorem vBlend_of_ge {ρ : ℝ} (h : 2 ≤ ρ) : vBlend ρ = 1 :=
+theorem vBlend_of_ge {ρ : ℝ} (h : 2 ≤ ρ) : MoveSplitCappedSideModelFamily.vBlend ρ = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
 
 theorem vRadius_of_two_le (l : Fin 3) {ρ : ℝ} (h : 2 ≤ ρ) :
-    vRadius l ρ = hostRadius l.val (2 * (ρ - 3) / 3) := by
-  unfold vRadius hostRadius
+    MoveSplitCappedSideModelFamily.vRadius l ρ = MoveSplitCappedProfile.hostRadius l.val (2 * (ρ - 3) / 3) := by
+  unfold MoveSplitCappedSideModelFamily.vRadius MoveSplitCappedProfile.hostRadius
   by_cases hl : l.val = 0
   · simp only [hl, ↓reduceIte]
     ring
@@ -155,31 +155,31 @@ theorem vRadius_of_two_le (l : Fin 3) {ρ : ℝ} (h : 2 ≤ ρ) :
     ring
 
 theorem vRadius_eq_six_div {l : Fin 3} (hl : l.val ≠ 0) {ρ : ℝ} (h : 2 ≤ ρ) :
-    vRadius l ρ = 6 / ρ := by
-  simp only [vRadius, hl, ↓reduceIte, vBlend_of_ge h]
+    MoveSplitCappedSideModelFamily.vRadius l ρ = 6 / ρ := by
+  simp only [MoveSplitCappedSideModelFamily.vRadius, hl, ↓reduceIte, vBlend_of_ge h]
   ring
 
-theorem contDiffAt_vRadius (l : Fin 3) {ρ : ℝ} (hρ : 0 < ρ) : ContDiffAt ℝ ∞ (vRadius l) ρ := by
-  unfold vRadius
+theorem contDiffAt_vRadius (l : Fin 3) {ρ : ℝ} (hρ : 0 < ρ) : ContDiffAt ℝ ∞ (MoveSplitCappedSideModelFamily.vRadius l) ρ := by
+  unfold MoveSplitCappedSideModelFamily.vRadius
   by_cases hl : l.val = 0
   · simp only [hl, ↓reduceIte]
     exact (contDiffAt_const.sub contDiffAt_id).div_const 6
   · simp only [hl, ↓reduceIte]
-    have hb : ContDiff ℝ ∞ vBlend :=
+    have hb : ContDiff ℝ ∞ MoveSplitCappedSideModelFamily.vBlend :=
       Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const)
     exact ((contDiffAt_const.sub hb.contDiffAt).mul (contDiffAt_const.sub contDiffAt_id)).add
       (hb.contDiffAt.mul (contDiffAt_const.div contDiffAt_id hρ.ne'))
 
-theorem continuousOn_vRadius (l : Fin 3) : ContinuousOn (vRadius l) (Ici 0) := by
+theorem continuousOn_vRadius (l : Fin 3) : ContinuousOn (MoveSplitCappedSideModelFamily.vRadius l) (Ici 0) := by
   intro ρ hρ
   rcases eq_or_lt_of_le (mem_Ici.mp hρ) with h0 | hpos
   · subst h0
-    unfold vRadius
+    unfold MoveSplitCappedSideModelFamily.vRadius
     by_cases hl : l.val = 0
     · simp only [hl, ↓reduceIte]
       exact ((continuous_const.sub continuous_id).div_const 6).continuousWithinAt
     · simp only [hl, ↓reduceIte]
-      have heq : (fun ρ : ℝ => (1 - vBlend ρ) * (7 - ρ) + vBlend ρ * (6 / ρ)) =ᶠ[𝓝 0]
+      have heq : (fun ρ : ℝ => (1 - MoveSplitCappedSideModelFamily.vBlend ρ) * (7 - ρ) + MoveSplitCappedSideModelFamily.vBlend ρ * (6 / ρ)) =ᶠ[𝓝 0]
           fun ρ => 7 - ρ := by
         filter_upwards [Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num)] with y hy
         rw [vBlend_of_le (le_of_lt hy)]
@@ -187,16 +187,16 @@ theorem continuousOn_vRadius (l : Fin 3) : ContinuousOn (vRadius l) (Ici 0) := b
       exact (((continuous_const.sub continuous_id).continuousAt).congr heq.symm).continuousWithinAt
   · exact (contDiffAt_vRadius l hpos).continuousAt.continuousWithinAt
 
-theorem hasDerivAt_vBlend (ρ : ℝ) : HasDerivAt vBlend (deriv Real.smoothTransition (ρ - 1)) ρ := by
+theorem hasDerivAt_vBlend (ρ : ℝ) : HasDerivAt MoveSplitCappedSideModelFamily.vBlend (deriv Real.smoothTransition (ρ - 1)) ρ := by
   have h := ((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp) (ρ - 1)).hasDerivAt
   exact h.comp_sub_const ρ 1
 
-theorem strictAntiOn_vRadius (l : Fin 3) : StrictAntiOn (vRadius l) (Ici 0) := by
+theorem strictAntiOn_vRadius (l : Fin 3) : StrictAntiOn (MoveSplitCappedSideModelFamily.vRadius l) (Ici 0) := by
   refine strictAntiOn_of_deriv_neg (convex_Ici 0) (continuousOn_vRadius l) ?_
   intro ρ hρ
   rw [interior_Ici] at hρ
   have hρ0 : 0 < ρ := hρ
-  unfold vRadius
+  unfold MoveSplitCappedSideModelFamily.vRadius
   by_cases hl : l.val = 0
   · simp only [hl, ↓reduceIte]
     have h := ((hasDerivAt_id ρ).const_sub 21).div_const 6
@@ -206,44 +206,44 @@ theorem strictAntiOn_vRadius (l : Fin 3) : StrictAntiOn (vRadius l) (Ici 0) := b
     have hb := hasDerivAt_vBlend ρ
     have hd := ((hb.const_sub 1).mul ((hasDerivAt_id ρ).const_sub 7)).add
       (hb.mul ((hasDerivAt_const ρ (6 : ℝ)).div (hasDerivAt_id ρ) hρ0.ne'))
-    rw [show deriv (fun ρ => (1 - vBlend ρ) * (7 - ρ) + vBlend ρ * (6 / ρ)) ρ = _ from hd.deriv]
+    rw [show deriv (fun ρ => (1 - MoveSplitCappedSideModelFamily.vBlend ρ) * (7 - ρ) + MoveSplitCappedSideModelFamily.vBlend ρ * (6 / ρ)) ρ = _ from hd.deriv]
     simp only [id, Pi.div_apply, zero_mul, zero_sub, mul_neg, mul_one, neg_mul]
-    have hχ0 : 0 ≤ vBlend ρ := Real.smoothTransition.nonneg _
-    have hχ1 : vBlend ρ ≤ 1 := Real.smoothTransition.le_one _
-    have hd0 := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (ρ - 1)
+    have hχ0 : 0 ≤ MoveSplitCappedSideModelFamily.vBlend ρ := Real.smoothTransition.nonneg _
+    have hχ1 : MoveSplitCappedSideModelFamily.vBlend ρ ≤ 1 := Real.smoothTransition.le_one _
+    have hd0 := DifferentialGeometry.Topology.Morse.Attachment.ModelHandle.smoothTransition_deriv_nonneg (ρ - 1)
     have key : deriv Real.smoothTransition (ρ - 1) * (6 / ρ - (7 - ρ)) ≤ 0 := by
       by_cases h1 : ρ < 1
-      · rw [DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_zero_of_nonpos (ρ - 1) (by linarith), zero_mul]
+      · rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.Real.smoothTransition_deriv_zero_of_nonpos (ρ - 1) (by linarith), zero_mul]
       · by_cases h6 : 6 < ρ
-        · rw [DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_zero_of_one_le (ρ - 1) (by linarith), zero_mul]
+        · rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.Real.smoothTransition_deriv_zero_of_one_le (ρ - 1) (by linarith), zero_mul]
         · push Not at h1 h6
           apply mul_nonpos_of_nonneg_of_nonpos hd0
           rw [sub_nonpos, div_le_iff₀ hρ0]
           nlinarith
-    have hpos : 0 < (1 - vBlend ρ) + vBlend ρ * (6 / ρ ^ 2) := by
+    have hpos : 0 < (1 - MoveSplitCappedSideModelFamily.vBlend ρ) + MoveSplitCappedSideModelFamily.vBlend ρ * (6 / ρ ^ 2) := by
       have : 0 < 6 / ρ ^ 2 := by positivity
-      by_cases hχ : vBlend ρ = 1
+      by_cases hχ : MoveSplitCappedSideModelFamily.vBlend ρ = 1
       · rw [hχ]; linarith
-      · have : 0 < 1 - vBlend ρ := by
+      · have : 0 < 1 - MoveSplitCappedSideModelFamily.vBlend ρ := by
           rcases lt_or_eq_of_le hχ1 with h | h
           · linarith
           · exact absurd h hχ
         nlinarith
-    have e : -(deriv Real.smoothTransition (ρ - 1) * (7 - ρ)) + -(1 - vBlend ρ) +
-        (deriv Real.smoothTransition (ρ - 1) * (6 / ρ) + vBlend ρ * (-6 / ρ ^ 2)) =
+    have e : -(deriv Real.smoothTransition (ρ - 1) * (7 - ρ)) + -(1 - MoveSplitCappedSideModelFamily.vBlend ρ) +
+        (deriv Real.smoothTransition (ρ - 1) * (6 / ρ) + MoveSplitCappedSideModelFamily.vBlend ρ * (-6 / ρ ^ 2)) =
         deriv Real.smoothTransition (ρ - 1) * (6 / ρ - (7 - ρ)) -
-          ((1 - vBlend ρ) + vBlend ρ * (6 / ρ ^ 2)) := by
+          ((1 - MoveSplitCappedSideModelFamily.vBlend ρ) + MoveSplitCappedSideModelFamily.vBlend ρ * (6 / ρ ^ 2)) := by
       ring
     linarith [e, key, hpos]
 
-theorem two_le_vRadius (l : Fin 3) {ρ : ℝ} (h0 : 0 ≤ ρ) (h3 : ρ ≤ 3) : 2 ≤ vRadius l ρ := by
+theorem two_le_vRadius (l : Fin 3) {ρ : ℝ} (h0 : 0 ≤ ρ) (h3 : ρ ≤ 3) : 2 ≤ MoveSplitCappedSideModelFamily.vRadius l ρ := by
   have h := (strictAntiOn_vRadius l).antitoneOn (mem_Ici.mpr h0)
     (mem_Ici.mpr (by norm_num : (0 : ℝ) ≤ 3)) h3
-  have h3' : vRadius l 3 = hostRadius l.val 0 := by
+  have h3' : MoveSplitCappedSideModelFamily.vRadius l 3 = MoveSplitCappedProfile.hostRadius l.val 0 := by
     rw [vRadius_of_two_le l (by norm_num)]
     norm_num
-  have hR : 2 ≤ hostRadius l.val 0 := by
-    unfold hostRadius
+  have hR : 2 ≤ MoveSplitCappedProfile.hostRadius l.val 0 := by
+    unfold MoveSplitCappedProfile.hostRadius
     split_ifs <;> norm_num
   linarith
 
@@ -267,17 +267,17 @@ theorem nestedOn_of_deriv {c : ℝ → ℂ} {r : ℝ → ℝ} {c' : ℝ → ℂ}
     NestedOn c r (Icc a b) := by
   exact DifferentialGeometry.Analysis.nestedOn_of_norm_deriv_le hε hc hr hb
 
-theorem sideBlend_of_le {ρ : ℝ} (h : ρ ≤ 2) : sideBlend ρ = 0 :=
+theorem sideBlend_of_le {ρ : ℝ} (h : ρ ≤ 2) : MoveSplitCappedSideModelFamily.sideBlend ρ = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
-theorem sideBlend_of_ge {ρ : ℝ} (h : 5 / 2 ≤ ρ) : sideBlend ρ = 1 :=
+theorem sideBlend_of_ge {ρ : ℝ} (h : 5 / 2 ≤ ρ) : MoveSplitCappedSideModelFamily.sideBlend ρ = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
 
-theorem contDiff_sideBlend : ContDiff ℝ ∞ sideBlend :=
+theorem contDiff_sideBlend : ContDiff ℝ ∞ MoveSplitCappedSideModelFamily.sideBlend :=
   Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
 
 theorem hasDerivAt_sideBlend (ρ : ℝ) :
-    HasDerivAt sideBlend (2 * deriv Real.smoothTransition (2 * ρ - 4)) ρ := by
+    HasDerivAt MoveSplitCappedSideModelFamily.sideBlend (2 * deriv Real.smoothTransition (2 * ρ - 4)) ρ := by
   have h := ((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp)
     (2 * ρ - 4)).hasDerivAt
   have h2 := h.comp ρ (((hasDerivAt_id ρ).const_mul 2).sub_const 4)
@@ -286,19 +286,19 @@ theorem hasDerivAt_sideBlend (ρ : ℝ) :
   · ring
 
 theorem hasDerivAt_vRadius_two_mul (l : Fin 3) {ρ : ℝ} (hρ : 1 < ρ) :
-    HasDerivAt (fun x => vRadius l (2 * x)) (polarDeriv l ρ) ρ := by
-  have heq : (fun x => vRadius l (2 * x)) =ᶠ[𝓝 ρ]
+    HasDerivAt (fun x => MoveSplitCappedSideModelFamily.vRadius l (2 * x)) (MoveSplitCappedSideModelFamily.polarDeriv l ρ) ρ := by
+  have heq : (fun x => MoveSplitCappedSideModelFamily.vRadius l (2 * x)) =ᶠ[𝓝 ρ]
       fun x => if l.val = 0 then (21 - 2 * x) / 6 else 3 / x := by
     filter_upwards [Ioi_mem_nhds hρ] with x hx
     have hx' : 2 ≤ 2 * x := by have : (1 : ℝ) < x := hx; linarith
     by_cases hl : l.val = 0
-    · simp only [hl, ↓reduceIte, vRadius_zero_eq l hl]
+    · simp only [hl, ↓reduceIte, MoveSplitCappedSideModelFamily.vRadius_zero_eq l hl]
     · simp only [hl, ↓reduceIte, vRadius_eq_six_div hl hx']
       have : x ≠ 0 := by have : (1 : ℝ) < x := hx; linarith
       field_simp
       ring
   refine HasDerivAt.congr_of_eventuallyEq ?_ heq
-  unfold polarDeriv
+  unfold MoveSplitCappedSideModelFamily.polarDeriv
   by_cases hl : l.val = 0
   · simp only [hl, ↓reduceIte]
     have h := ((((hasDerivAt_id ρ).const_mul 2).const_sub 21).div_const 6)
@@ -315,7 +315,7 @@ theorem hasDerivAt_vRadius_two_mul (l : Fin 3) {ρ : ℝ} (hρ : 1 < ρ) :
     · simp only [id]
       field_simp
 
-namespace CollarData
+namespace MoveSplitCappedSideModelFamily.CollarData
 
 variable {l : Fin 3} (D : CollarData l)
 
@@ -512,7 +512,7 @@ theorem isLocalDiffeomorphAt_point {u : Circle} {ρ : ℝ} (h : ρ ∈ Ioc (1 : 
     D.contMDiff_famMu.contMDiffOn D.contDiffOn_famA (fun _ hρ => D.famA_lt hρ)
     ⟨h.1, by linarith⟩ hc' hr' (D.famR_pos ⟨by linarith [h.1], h.2⟩) hd
 
-end CollarData
+end MoveSplitCappedSideModelFamily.CollarData
 
 section Data
 
@@ -589,7 +589,7 @@ theorem inner_inside_aux (A ρ : ℝ) (hA : |A| = 3) (h2 : 2 ≤ ρ) (h3 : ρ �
   rw [← add_div, div_le_div_iff₀ hD (by linarith)]
   nlinarith
 
-def outerData (l : Fin 3) (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 / 2) : CollarData l where
+def outerData (l : Fin 3) (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 / 2) : MoveSplitCappedSideModelFamily.CollarData l where
   C ρ := ((A / (A ^ 2 - (5 / 2 + 1 / 6 * ρ) ^ 2) : ℝ) : ℂ)
   R ρ := (5 / 2 + 1 / 6 * ρ) / (1 * ((5 / 2 + 1 / 6 * ρ) ^ 2 - A ^ 2))
   a ρ := A / (5 / 2 + 1 / 6 * ρ)
@@ -644,7 +644,7 @@ def outerData (l : Fin 3) (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 / 2) : Coll
       div_lt_one (by linarith [hρ.1])]
     linarith [hρ.1]
 
-def innerData (l : Fin 3) (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3) : CollarData l where
+def innerData (l : Fin 3) (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3) : MoveSplitCappedSideModelFamily.CollarData l where
   C ρ := ((A / (A ^ 2 - (1 + (-1 / 6) * ρ) ^ 2) : ℝ) : ℂ)
   R ρ := (1 + (-1 / 6) * ρ) / (-1 * ((1 + (-1 / 6) * ρ) ^ 2 - A ^ 2))
   a ρ := (1 + (-1 / 6) * ρ) / A
@@ -737,16 +737,16 @@ theorem mobius_inner (A x u : ℂ) (hA : A ≠ 0) (hD : A ^ 2 - x ^ 2 ≠ 0) (h2
 
 theorem point_zeroData {l : Fin 3} (hl : l.val = 0) (c : ℝ) (hc : |c| = 3 / 2) {u : Circle}
     {ρ : ℝ} (h : 5 / 2 ≤ ρ) :
-    (zeroData l hl c hc).point (u, ρ) = c + ((1 + (-1 / 6) * ρ : ℝ) : ℂ) * (u : ℂ) := by
-  rw [CollarData.point_of_ge _ h]
-  simp only [zeroData, mul_zero, Circle.exp_zero, one_mul, blaschke_zero]
+    (MoveSplitCappedSideModelFamily.zeroData l hl c hc).point (u, ρ) = c + ((1 + (-1 / 6) * ρ : ℝ) : ℂ) * (u : ℂ) := by
+  rw [MoveSplitCappedSideModelFamily.CollarData.point_of_ge _ h]
+  simp only [MoveSplitCappedSideModelFamily.zeroData, mul_zero, Circle.exp_zero, one_mul, blaschke_zero]
 
 theorem point_outerData {l : Fin 3} (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 / 2) {u : Circle}
     {ρ : ℝ} (h : 5 / 2 ≤ ρ) (h4 : ρ < 4) :
     (outerData l hl A hA).point (u, ρ) =
       ((A : ℂ) + ((5 / 2 + 1 / 6 * ρ : ℝ) : ℂ) * (u : ℂ)⁻¹)⁻¹ := by
   have hA2 : A ^ 2 = 9 / 4 := by rw [← sq_abs, hA]; norm_num
-  rw [CollarData.point_of_ge _ h]
+  rw [MoveSplitCappedSideModelFamily.CollarData.point_of_ge _ h]
   have ha : |A / (5 / 2 + 1 / 6 * ρ)| < 1 := (outerData l hl A hA).a_lt ρ ⟨by linarith, h4⟩
   simp only [outerData, mul_zero, Circle.exp_zero, one_mul]
   rw [coe_blaschke ha, blaschkeVal]
@@ -782,7 +782,7 @@ theorem point_innerData {l : Fin 3} (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3) 
     {ρ : ℝ} (h : 5 / 2 ≤ ρ) (h4 : ρ < 4) :
     (innerData l hl A hA).point (u, ρ) = ((A : ℂ) + ((1 + (-1 / 6) * ρ : ℝ) : ℂ) * (u : ℂ))⁻¹ := by
   have hA2 : A ^ 2 = 9 := by rw [← sq_abs, hA]; norm_num
-  rw [CollarData.point_of_ge _ h]
+  rw [MoveSplitCappedSideModelFamily.CollarData.point_of_ge _ h]
   have ha : |(1 + (-1 / 6) * ρ) / A| < 1 := (innerData l hl A hA).a_lt ρ ⟨by linarith, h4⟩
   simp only [innerData, Circle.coe_mul, DifferentialGeometry.Analysis.coe_exp_pi]
   rw [coe_blaschke ha, blaschkeVal]
@@ -837,9 +837,9 @@ theorem abs_sidePort_inner {l : Fin 3} (hl : l.val ≠ 0) {t : Bool} (hp : (side
   fin_cases l <;> cases t <;> simp_all [sidePort, planarCenter]
   norm_num
 
-def sideData (l : Fin 3) (t : Bool) : CollarData l :=
+def sideData (l : Fin 3) (t : Bool) : MoveSplitCappedSideModelFamily.CollarData l :=
   if hl : l.val = 0 then
-    zeroData l hl (planarCenter 3 (sidePort l t)) (abs_planarCenter_sidePort_zero hl t)
+    MoveSplitCappedSideModelFamily.zeroData l hl (planarCenter 3 (sidePort l t)) (abs_planarCenter_sidePort_zero hl t)
   else if hp : (sidePort l t).val = 0 then
     outerData l hl (planarCenter 3 (sidePort l t) - planarCenter 3 l) (abs_sidePort_outer hl hp)
   else
@@ -847,26 +847,26 @@ def sideData (l : Fin 3) (t : Bool) : CollarData l :=
 
 theorem sideData_point_collar (l : Fin 3) (t : Bool) {u : Circle} {ρ : ℝ} (h : 5 / 2 ≤ ρ)
     (h4 : ρ < 4) : (sideData l t).point (u, ρ) =
-      hostInv l (planarCollarFormula 3 (sidePort l t) (((u⁻¹ : Circle) : ℂ), collarDepth ρ)) := by
+      hostInv l (planarCollarFormula 3 (sidePort l t) (((u⁻¹ : Circle) : ℂ), MoveSplitCappedSideModelFamily.collarDepth ρ)) := by
   unfold sideData
   split_ifs with hl hp
   · rw [point_zeroData hl _ _ h, hostInv_of_zero hl,
       planarCollarFormula_inner (by fin_cases l <;> cases t <;> simp_all [sidePort])]
-    simp only [collarDepth]
+    simp only [MoveSplitCappedSideModelFamily.collarDepth]
     push_cast
     ring
   · rw [point_outerData hl _ _ h h4, hostInv_of_ne hl, planarCollarFormula_outer hp,
       planarCenter_zero hp]
     congr 1
-    simp only [collarDepth]
+    simp only [MoveSplitCappedSideModelFamily.collarDepth]
     push_cast
     ring
   · rw [point_innerData hl _ _ h h4, hostInv_of_ne hl, planarCollarFormula_inner hp]
     congr 1
-    simp only [collarDepth]
+    simp only [MoveSplitCappedSideModelFamily.collarDepth]
     push_cast
     ring
 
 end Data
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

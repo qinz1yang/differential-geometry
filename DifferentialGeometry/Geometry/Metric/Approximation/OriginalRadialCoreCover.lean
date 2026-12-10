@@ -9,9 +9,8 @@ public section
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -27,39 +26,39 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
       20 * Λ' ≤ T → T ≤ U → ∀ (hlower : ∀ p, T * ρ p ≤ r p), (∀ p, r p ≤ U * ρ p) →
       ∃ I : Set X, I.Finite ∧
         (∀ i ∈ I, (ball i (r i) ∩
-            {q | @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}
+            {q | @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}
           ).Nonempty ∧
-          ∀ q, (ball q (r q) ∩ {q | @splittingRank.{u, 0} X
+          ∀ q, (ball q (r q) ∩ {q | @SplittingRank.splittingRank.{u, 0} X
               (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}).Nonempty →
             ball i (r i) ⊆ ball q (r q) → r q ≤ 2 * r i) ∧
         I.PairwiseDisjoint (fun i => ball i (r i)) ∧
         (∀ i ∈ I, ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i ∧ T / 20 ≤ r i / ρ q) ∧
-        {q | @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
+        {q | @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
           ⋃ i ∈ I, ball i (5 * r i) ∧
-        ((∀ i ∈ I, fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2) (ball i (21 * r i)) ∧
+        ((∀ i ∈ I, Comparison.fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2) (ball i (21 * r i)) ∧
             ∃ (C : Type v) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧ ∃ δ : ℝ,
-              δ < δ' ∧ Nonempty (@KleinerLottApprox X C
+              δ < δ' ∧ Nonempty (@KleinerLottApproximation.KleinerLottApprox X C
                 (m.rescale (r i)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos i)).trans_le (hlower i))))
                 mC i o δ)) →
           (∀ i ∈ I, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
             (∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-              ∃ (z : Z) (F : @KleinerLottApprox X
+              ∃ (z : Z) (F : @KleinerLottApproximation.KleinerLottApprox X
                 (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
                 (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) inferInstance
                 q (WithLp.toLp 2 (0, z)) (β 1)),
-                ∀ x : X, (@KleinerLottApprox.toFun X
+                ∀ x : X, (@KleinerLottApproximation.KleinerLottApprox.toFun X
                   (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
                   (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) inferInstance
                   q (WithLp.toLp 2 (0, z)) (β 1) F x).fst = WithLp.toLp 2
                     (Function.const (Fin 1) ((ρ q)⁻¹ * (dist i x - dist i q)))) ∧
-            @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0) ∧
-          {q | @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
+            @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0) ∧
+          {q | @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
             ⋃ i ∈ I, ball i (r i / 10)) := by
   obtain ⟨δstar, Λstar, hδstar, hΛstar, hproduce⟩ :=
     exists_original_radial_splitting_parameter.{u, v} (n := 3) (by decide) hβ hβone
   refine ⟨δstar, Λstar, hδstar, hΛstar, ?_⟩
   intro X m hcompact hsegments hdim r ρ hρ hρpos T U hT hTΛ hTU hlower hupper
-  let Z0 : Set X := {q | @splittingRank.{u, 0} X
+  let Z0 : Set X := {q | @SplittingRank.splittingRank.{u, 0} X
     (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}
   have hr (p : X) : 0 < r p := (mul_pos hT (hρpos p)).trans_le (hlower p)
   obtain ⟨I, hfin, hmax, hdisj, hlocal, hcover, hsmall⟩ :=
@@ -75,7 +74,7 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
       (MetricSpace.rescale_completeSpace_iff m (r i)⁻¹ hri).mpr inferInstance
     have hdim' : @dimH X (m.rescale (r i)⁻¹ hri).toEMetricSpace univ ≤ 3 := by
       rw [MetricSpace.rescale_dimH]; exact hdim
-    have hcomp : @fourPointComparison X (m.rescale (r i)⁻¹ hri) ((1 / 60) ^ 2)
+    have hcomp : @Comparison.fourPointComparison X (m.rescale (r i)⁻¹ hri) ((1 / 60) ^ 2)
         (@ball X (m.rescale (r i)⁻¹ hri).toPseudoMetricSpace i 21) := by
       have hb := MetricSpace.rescale_ball m (r i)⁻¹ hri i (21 * r i)
       have hc : (r i)⁻¹ * (21 * r i) = 21 := by
@@ -109,10 +108,10 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
     rw [heq] at hpack
     exact hpack)
   have hrank : ∀ i ∈ I, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
-      @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0 := by
+      @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0 := by
     intro i hi q hlo hhi
     obtain ⟨Z, mZ, z, F, hF⟩ := hshell i hi q hlo hhi
-    have hsplit : @HasEuclideanSplitting.{u, 0} X
+    have hsplit : @SplittingRank.HasEuclideanSplitting.{u, 0} X
         (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1 (β 1) := ⟨Z, mZ, z, ⟨F⟩⟩
     have h := @le_splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q)))
       q β 3 1 (by decide) hsplit
@@ -122,4 +121,4 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
   intro i hi z hz hshellz
   exact hrank i hi z hshellz.1 hshellz.2 hz
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

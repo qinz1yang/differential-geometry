@@ -56,7 +56,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure ConeShape where
   θ₁ : ℝ
@@ -440,4 +440,4 @@ theorem constK_eq_cones (h : 0 < σ.θ₂) :
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

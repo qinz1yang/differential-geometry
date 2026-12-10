@@ -15,10 +15,10 @@ noncomputable section
 
 open Bundle Filter Function Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section Gluing
 
@@ -300,8 +300,8 @@ end FiberScaling
 
 section NormalBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -336,7 +336,7 @@ omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
     normalExp_zero]
 
 theorem exists_normalFlow_diffeomorph
-    (hSne : S.Nonempty) (hScomp : IsCompact S) (hconv : IsTotallyConvex (I := I) g S)
+    (hSne : S.Nonempty) (hScomp : IsCompact S) (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅)
     {ε ℓ δ : ℝ} (hℓ : 0 < ℓ) (hδ : 0 < δ) (hδℓ : δ < ℓ) (hε : ℓ + δ < ε)
     (V : (x : M) → TangentSpace I x)
@@ -388,14 +388,14 @@ theorem exists_normalFlow_diffeomorph
   have hLs (z : NB) (hz : 0 < L z) : ContMDiffAt IN 𝓘(ℝ, ℝ) ∞ L z :=
     (Real.contDiffAt_sqrt (Real.sqrt_pos.mp hz).ne').contMDiffAt.comp z (hQ z)
   have hscale : ContMDiff (𝓘(ℝ, ℝ).prod IN) IN ∞ (fun z : ℝ × NB => scale z.1 z.2) :=
-    DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul
+    DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul
   have hone (z : NB) : scale 1 z = z := by
     cases z
     simp only [scale, one_smul]
   have hmul (r s : ℝ) (z : NB) : scale r (scale s z) = scale (r * s) z := by
     simp only [scale, smul_smul]
   have hlength (r : ℝ) (hr : 0 ≤ r) (z : NB) : L (scale r z) = r * L z :=
-    sqrt_gInner_smul_self (I := I) g z.proj.1 hr z.snd.1
+    Exponential.sqrt_gInner_smul_self (I := I) g z.proj.1 hr z.snd.1
   have hinc (q : M) (hq : ℓ ≤ Metric.infDist q S) (t : ℝ) (ht : 0 < t) :
       Metric.infDist q S < Metric.infDist (ϕ t q) S := by
     have hm := infDist_strictMonoOn_of_outward_integralCurve g hEnorm hScomp hSne V hV
@@ -418,4 +418,4 @@ theorem exists_normalFlow_diffeomorph
 
 end NormalBundle
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

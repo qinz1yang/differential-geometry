@@ -11,9 +11,9 @@ set_option autoImplicit false
 open Set Filter Manifold Bundle
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ConjugatePoint
 
-open VolumeComparison Variation Geodesic CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Variation DifferentialGeometry.Geometry.Comparison.Variation.Curve DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -42,7 +42,7 @@ theorem injective_mfderiv_expMap_of_minimising_geodesic
   let U : Set ℝ := {t | (show TangentSpace I p from t • u) ∈ expDomain (I := I) g p}
   have hU : IsOpen U := by
     have hopen : IsOpen {v : E | (show TangentSpace I p from v) ∈ expDomain (I := I) g p} :=
-      isOpen_expDomain (I := I) g p
+      Smoothness.isOpen_expDomain (I := I) g p
     exact hopen.preimage (continuous_id.smul (continuous_const : Continuous (fun _ : ℝ => u)))
   obtain ⟨η, S, hS, hconn, h0S, hLS, hη⟩ := smul_mem_expDomain_iff.mp hdom
   have hseg : uIcc (0 : ℝ) L ⊆ U := by
@@ -79,7 +79,7 @@ theorem injective_mfderiv_expMap_of_minimising_geodesic
     intro t ht
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at (hγeq t ht).eq_of_nhds
       (hγeq t ht) (hasGeodesicEquationAt_expMap_smul (I := I) g p u (hseg' ht))
-  have hJac t (ht : t ∈ Ioo (0 : ℝ) L) : IsJacobiAt (I := I) g γ J t :=
+  have hJac t (ht : t ∈ Ioo (0 : ℝ) L) : Comparison.Variation.Jacobi.IsJacobiAt (I := I) g γ J t :=
     (isJacobiAt_radialJacobiField (I := I) g p u z
       (hseg' (Ioo_subset_Icc_self ht))).congr_of_eventuallyEq
         (hfield t (Ioo_subset_Icc_self ht)).symm
@@ -87,11 +87,11 @@ theorem injective_mfderiv_expMap_of_minimising_geodesic
     rw [(hγeq 0 h0).eq_of_nhds]
     simp only [γr, zero_smul]
     exact expMap_zero (I := I) g p
-  have hvel0 : (curveVelocity (I := I) γ 0 : E) = u :=
+  have hvel0 : (Connection.ParallelTransport.curveVelocity (I := I) γ 0 : E) = u :=
     (congrArg (fun A : ℝ →L[ℝ] E => A (1 : ℝ)) (hγeq 0 h0).mfderiv_eq).trans
-      (radialCurve_launch_velocity (I := I) g p u)
-  have hunit0 : g.inner (γ 0) (curveVelocity (I := I) γ 0)
-      (curveVelocity (I := I) γ 0) = 1 := by
+      (GaussLemma.radialCurve_launch_velocity (I := I) g p u)
+  have hunit0 : g.inner (γ 0) (Connection.ParallelTransport.curveVelocity (I := I) γ 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ 0) = 1 := by
     rw [hvel0, hγ0]
     exact hunit
   have hJ0 : J 0 = 0 :=
@@ -107,7 +107,7 @@ theorem injective_mfderiv_expMap_of_minimising_geodesic
     exact (hJeq c hcc).eq_of_nhds.trans (hr.trans hA)
   have hDJ0 : covDerivAlong (I := I) g γ J 0 ≠ 0 := by
     have hD : (covDerivAlong (I := I) g γ J 0 : E) = z :=
-      (covDerivAlong_congr_curve (I := I) g J Jr (hγeq 0 h0) (hJeq 0 h0)).trans
+      (Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g J Jr (hγeq 0 h0) (hJeq 0 h0)).trans
         (covDerivAlong_radialJacobiField_zero (I := I) g p u z)
     intro hzero
     exact hzne (hD.symm.trans hzero)
@@ -128,7 +128,7 @@ theorem injective_mfderiv_expMap_of_minimising_geodesic
     rw [hlen]
     exact hmin η hη (hη0.trans hγ0)
       (hηL.trans (hγeq L ⟨hL.le, le_rfl⟩).eq_of_nhds)
-  exact jacobi_field_ne_zero_of_minimising_geodesic (I := I) g γ J hγ
+  exact Comparison.Variation.SecondVariation.jacobi_field_ne_zero_of_minimising_geodesic (I := I) g γ J hγ
     hJ.contMDiffOn isOpen_univ (subset_univ _) hgeo hJac hunit0 hminγ hc hJ0 hDJ0 hJc
 
 section ENorm
@@ -149,7 +149,7 @@ theorem injective_mfderiv_expMap_of_le_riemannianEDist
   classical
   have hzero : Function.Injective (mfderiv 𝓘(ℝ, E) I
       (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0) := by
-    rw [mfderiv_expMap_at_zero (I := I) g p]
+    rw [Smoothness.AtZero.mfderiv_expMap_at_zero (I := I) g p]
     exact Function.injective_id
   by_cases hx0 : x = 0
   · have heq : t • x = (0 : E) := by rw [hx0, smul_zero]
@@ -181,7 +181,7 @@ theorem injective_mfderiv_expMap_of_le_riemannianEDist
         (fun s => expMap (I := I) g p (show TangentSpace I p from s • u)) 0 ℓ ≤
           arcLength (I := I) g η 0 ℓ := by
     intro η hη hη0 hηℓ
-    exact arcLength_expMap_smul_le_of_le_riemannianEDist (I := I) g hEnorm p u hℓ.le hdom
+    exact MinimizingDomain.Length.arcLength_expMap_smul_le_of_le_riemannianEDist (I := I) g hEnorm p u hℓ.le hdom
       (by simpa only [hlu] using! hmin) hη hη0 hηℓ
   have hc : t * ℓ ∈ Ioo (0 : ℝ) ℓ := by
     constructor
@@ -195,4 +195,4 @@ theorem injective_mfderiv_expMap_of_le_riemannianEDist
 
 end ENorm
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.ConjugatePoint

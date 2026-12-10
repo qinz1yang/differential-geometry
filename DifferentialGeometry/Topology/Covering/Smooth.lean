@@ -8,7 +8,7 @@ noncomputable section
 open Function
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.Covering
 
 variable {E F G H K P : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -40,4 +40,4 @@ theorem contMDiff_of_continuous_of_comp_isLocalDiffeomorph
   fun x => contMDiffAt_of_continuousAt_of_comp_isLocalDiffeomorphAt
     (hp (g x)) hg.continuousAt (h x)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.Covering

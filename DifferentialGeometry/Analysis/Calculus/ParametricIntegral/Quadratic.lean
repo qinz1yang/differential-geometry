@@ -14,7 +14,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Calculus.Variation
 
 section Measurability
 
@@ -61,7 +61,7 @@ theorem hasDerivAt_integral_quadratic_form
   classical
   borelize F (F →L[ℝ] F →L[ℝ] ℝ) (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ))
   obtain ⟨δ₀, hδ₀, C, hC, hbounds⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.exists_compact_metric_range_bounds hV hA hK hKV P hP
+    DifferentialGeometry.Analysis.Calculus.Variation.exists_compact_metric_range_bounds hV hA hK hKV P hP
   let δ := min δ₀ 1
   have hδ : 0 < δ := lt_min hδ₀ zero_lt_one
   have hδ₀le : δ ≤ δ₀ := min_le_left _ _

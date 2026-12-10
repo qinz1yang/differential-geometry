@@ -14,11 +14,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Riemannian.BonnetMyers
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 open _root_.Bundle
 open scoped _root_.Manifold
@@ -44,7 +43,7 @@ theorem ricci_nonneg_of_sec
   let : NeZero (Module.finrank ℝ E) :=
     ⟨(Module.finrank_pos (R := ℝ) (M := E)).ne'⟩
   have hvpos : 0 < g.inner x v v := g.pos x v hv
-  obtain ⟨e, hON, hperp⟩ := exists_perp_pos (I := I) g x v hvpos
+  obtain ⟨e, hON, hperp⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g x v hvpos
   rw [← ricci_eq_sum_perp (I := I) g x v hvpos e hON hperp]
   refine Finset.sum_nonneg fun i _ ↦ ?_
   have hcurv :=
@@ -70,7 +69,7 @@ theorem ricci_pos_of_sec
     0 < ricciTensor (I := I) g x v v := by
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hvpos : 0 < g.inner x v v := g.pos x v hv
-  obtain ⟨e, hON, hperp⟩ := exists_perp_pos (I := I) g x v hvpos
+  obtain ⟨e, hON, hperp⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g x v hvpos
   calc
     0 < ∑ i : Fin (Module.finrank ℝ E - 1),
         g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) (e i) := by
@@ -101,7 +100,7 @@ theorem ricciLower_of_sec
   simpa only [zero_mul] using
     ricci_nonneg_of_sec (I := I) (M := M) g x (hsec x) v
 
-end DifferentialGeometry.Geometry.Riemannian.BonnetMyers
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 end
 
@@ -111,13 +110,9 @@ open DifferentialGeometry.Geometry.Curvature
 open Set Bundle Manifold MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -129,15 +124,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 attribute [local instance] borelMeasurableSpace
-attribute [local instance] VolumeDensity.instBorelSpace_differentialGeometry
+attribute [local instance] Exponential.instBorelSpace_differentialGeometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentBall_vol_lt_eucl
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (y : M) ↦ TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) {R : ℝ} (hR : 0 < R)
     (hd : 0 < Module.finrank ℝ E - 1)
     (hRicPos : ∀ (y : M) (u : TangentSpace I y), u ≠ 0 →
@@ -146,16 +141,16 @@ theorem segmentBall_vol_lt_eucl
         {y : M | riemannianEDist I x y < ENNReal.ofReal R}
       < (volume : Measure E) (Metric.ball (0 : E) R) := by
   exact lt_of_lt_of_le
-    (segmentBall_vol_lt (I := I) g hEnorm x hR hd hRicPos)
-    (le_of_eq (gBall_model_eucl (I := I) g x hR))
+    (Volume.Segment.Polar.segmentBall_vol_lt (I := I) g hEnorm x hR hd hRicPos)
+    (le_of_eq (Volume.Segment.Ball.gBall_model_eucl (I := I) g x hR))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentBall_lt_of_sec
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (y : M) ↦ TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) {R : ℝ} (hR : 0 < R)
     (hd : 0 < Module.finrank ℝ E - 1)
     (hsec : ∀ (y : M) (a b : TangentSpace I y),
@@ -167,6 +162,6 @@ theorem segmentBall_lt_of_sec
   segmentBall_vol_lt_eucl (I := I) g hEnorm x hR hd fun y _ hu ↦
     ricci_pos_of_sec (I := I) g y hd (hsec y) hu
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 end

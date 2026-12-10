@@ -15,8 +15,8 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Riemannian Riemannian.Variation
-open Riemannian.CovariantDerivativeAlong
+open Connection DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative DifferentialGeometry.Geometry.Comparison.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -45,7 +45,7 @@ theorem covariantAcceleration_compactSupportFlow
     have hv := congrArg (fun L : ℝ →L[ℝ] E => L (1 : ℝ)) hd
     change (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E) = (1 : ℝ) • X (γ s) at hv
     simpa only [one_smul] using hv
-  have hacc := covDerivAlong_eq_leviCivita_of_eventuallyEq g γ t
+  have hacc := Comparison.Variation.Covariant.covDerivAlong_eq_leviCivita_of_eventuallyEq g γ t
     (hγ.contMDiffAt.of_le (by simp))
     (hX.mdifferentiableAt (by simp)) (Eventually.of_forall hvelocity)
   exact hacc.trans (congrArg ((leviCivitaConnection (I := I) g).toFun X (γ t)) (hvelocity t))

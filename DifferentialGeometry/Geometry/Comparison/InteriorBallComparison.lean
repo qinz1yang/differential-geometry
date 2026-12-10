@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointComparison_ball_of_complete_buffer
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
@@ -46,7 +46,7 @@ theorem fourPointComparison_ball_of_complete_buffer
     have hb' : dist b o < R := hb
     linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -54,7 +54,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem endpointHingeComparison_of_embedded_256_buffer
     {X Y : Type*} [MetricSpace X] [CompleteSpace X] [MetricSpace Y] [LocallyCompactSpace Y]
@@ -112,6 +112,6 @@ theorem fourPointComparison_of_embedded_256_buffer
   exact (fourPointComparison_image_iff_of_dist_eq
     (fun a ha b hb => hdist a (hlarge a ha) b (hlarge b hb))).mpr hcomp
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end

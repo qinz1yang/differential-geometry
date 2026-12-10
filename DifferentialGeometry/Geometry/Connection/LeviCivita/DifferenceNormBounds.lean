@@ -8,11 +8,10 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold Set DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
@@ -45,7 +44,7 @@ theorem connectionDifferenceSq_le_of_bilinear_bound
   have hnorm (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       Real.sqrt (g₀.inner x (b i) (b i)) ≤ Real.sqrt C := Real.sqrt_le_sqrt (hbase i)
   have hcomp (slots : Fin 3 → Fin (Module.finrank ℝ (TangentSpace I x))) :
-      component0S (I := I) b (connectionDifferenceLowAt (I := I) g₁ g₂ x) slots ^ 2 ≤
+      TensorField.Coordinates.component0S (I := I) b (connectionDifferenceLowAt (I := I) g₁ g₂ x) slots ^ 2 ≤
         C ^ 3 * L ^ 2 := by
     let V := CovariantDerivative.difference (metricCov (I := I) g₁)
       (metricCov (I := I) g₂) x (b (slots 1)) (b (slots 0))
@@ -64,8 +63,8 @@ theorem connectionDifferenceSq_le_of_bilinear_bound
     have hpoint : (g₁.inner x V (b (slots 2))) ^ 2 ≤ C ^ 3 * L ^ 2 :=
       (hCS.trans (heq V).2).trans
         ((mul_le_mul_of_nonneg_left hsq hC0).trans_eq (by ring))
-    rw [component0S_apply]
-    change (Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x)
+    rw [TensorField.Coordinates.component0S_apply]
+    change (TensorField.Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x)
       (fun i => b (slots i))) ^ 2 ≤ _
     rw [connectionDifferenceLowAt_apply]
     exact hpoint

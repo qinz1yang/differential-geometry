@@ -330,10 +330,10 @@ theorem exists_tangent_orientation_of_simply_connected
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     [SimplyConnectedSpace M] (hdim : Module.finrank ℝ E = 3) :
     ∃ o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin 3),
-      DifferentialGeometry.VectorBundle.IsCompatibleOrientation
+      DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation
         (F := E) (TangentSpace 𝓘(ℝ, E)) o := by
   let : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace E M
-  exact DifferentialGeometry.VectorBundle.exists_compatible_orientation_of_simply_connected
+  exact DifferentialGeometry.Topology.Orientation.VectorBundle.exists_compatible_orientation_of_simply_connected
     (tangentBundleCore 𝓘(ℝ, E) M) hdim
 
 theorem exists_manifoldOrientation_of_compatibleOrientation
@@ -341,7 +341,7 @@ theorem exists_manifoldOrientation_of_compatibleOrientation
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] {n : ℕ}
     (hdim : Module.finrank ℝ E = n)
     (o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin n))
-    (ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation
+    (ho : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation
       (F := E) (TangentSpace 𝓘(ℝ, E)) o) :
     Nonempty (ManifoldOrientation (𝓘(ℝ, E)) M n) := by
   classical
@@ -397,10 +397,10 @@ theorem exists_manifoldOrientation_of_compatibleOrientation
     obtain ⟨hyU, hyS, hyneg⟩ := hU'sub hy
     have hyT : y ∈ t.baseSet := hU hyU
     have hmapy : Orientation.map (Fin n) (S.linearEquivAt ℝ y hyS) (o y) = -q := by
-      rw [htrans y hyT hyS, ← DifferentialGeometry.VectorBundle.map_orientation_trans_between,
+      rw [htrans y hyT hyS, ← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between,
         hqL y hyU, (Orientation.map_eq_neg_iff_det_neg q (C y).toLinearEquiv hcard).2 hyneg]
     have hmapx : Orientation.map (Fin n) (S.linearEquivAt ℝ x hxS) (o x) = -q := by
-      rw [htrans x hxT hxS, ← DifferentialGeometry.VectorBundle.map_orientation_trans_between,
+      rw [htrans x hxT hxS, ← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between,
         hqL x (mem_of_mem_nhds hUx),
         (Orientation.map_eq_neg_iff_det_neg q (C x).toLinearEquiv hcard).2 hneg]
     simp only [tangentChartEquiv]
@@ -415,10 +415,10 @@ theorem exists_manifoldOrientation_of_compatibleOrientation
     obtain ⟨hyU, hyS, hypos⟩ := hU'sub hy
     have hyT : y ∈ t.baseSet := hU hyU
     have hmapy : Orientation.map (Fin n) (S.linearEquivAt ℝ y hyS) (o y) = q := by
-      rw [htrans y hyT hyS, ← DifferentialGeometry.VectorBundle.map_orientation_trans_between,
+      rw [htrans y hyT hyS, ← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between,
         hqL y hyU, (Orientation.map_eq_iff_det_pos q (C y).toLinearEquiv hcard).2 hypos]
     have hmapx : Orientation.map (Fin n) (S.linearEquivAt ℝ x hxS) (o x) = q := by
-      rw [htrans x hxT hxS, ← DifferentialGeometry.VectorBundle.map_orientation_trans_between,
+      rw [htrans x hxT hxS, ← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between,
         hqL x (mem_of_mem_nhds hUx),
         (Orientation.map_eq_iff_det_pos q (C x).toLinearEquiv hcard).2 hpos]
     simp only [tangentChartEquiv]
@@ -429,7 +429,7 @@ theorem isCompatibleOrientation_of_manifoldOrientation
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ}
     (o : ManifoldOrientation I M n) :
-    DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
+    DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
       o.orientation := by
   intro x
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
@@ -450,7 +450,7 @@ theorem nonempty_manifoldOrientation_iff_exists_compatibleOrientation
     (hdim : Module.finrank ℝ E = n) :
     Nonempty (ManifoldOrientation 𝓘(ℝ, E) M n) ↔
       ∃ o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin n),
-        DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E)
+        DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E)
           (TangentSpace 𝓘(ℝ, E)) o := by
   constructor
   · rintro ⟨o⟩
@@ -466,7 +466,7 @@ theorem exists_manifoldOrientation_of_simply_connected
     Nonempty (ManifoldOrientation (𝓘(ℝ, E)) M n) := by
   let : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace E M
   obtain ⟨o, ho⟩ :=
-    DifferentialGeometry.VectorBundle.exists_compatible_orientation_of_simply_connected
+    DifferentialGeometry.Topology.Orientation.VectorBundle.exists_compatible_orientation_of_simply_connected
       (tangentBundleCore 𝓘(ℝ, E) M) hdim
   exact exists_manifoldOrientation_of_compatibleOrientation hdim o ho
 

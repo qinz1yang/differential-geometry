@@ -12,8 +12,8 @@ noncomputable section
 open Set Filter Bundle _root_.Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology (closedDisk freeLoop)
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff _root_.Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -58,7 +58,7 @@ private theorem sheet_flux_from_harmonic_reparametrization
     rw [← mfderivWithin_of_mem_nhds hS]
     exact hiF z (mem_of_mem_nhds hS)
   have hmean (z : openHalfDisk p r) :
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.inducedMeanTrace (openHalfDisk p r) g F
+      DifferentialGeometry.Geometry.MinimalSurface.Variation.inducedMeanTrace (openHalfDisk p r) g F
         hFinterior hiFinterior z = 0 := by
     let II : ℂ →L[ℝ] ℂ →L[ℝ] E :=
       secondFundamentalFormAmbientAt

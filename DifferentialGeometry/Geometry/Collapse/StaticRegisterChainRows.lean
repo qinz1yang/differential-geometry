@@ -13,8 +13,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +23,8 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace StageChain
 
@@ -43,7 +43,7 @@ def rowsHeight (C : StageChain P Kj Ξ Γ S eg c cw) : X → ℝ :=
   fun p => C.rowsAxis p / C.scale p
 
 def rowsStageMap (C : StageChain P Kj Ξ Γ S eg c cw) (j : Fin 3) :
-    X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
+    X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   fun p => (gafStageQ P.toLocalChartFamily P.zero j).starProjection (C.E p)
 
 end StageChain
@@ -52,7 +52,7 @@ section
 
 open Set Function Metric Filter
 open scoped ContDiff _root_.Topology
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Analysis
 
 theorem boundaryChain_choice (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < cadj)
     (hb : 0 ≤ bcut) (hκ : 0 < κ) (hL : 0 ≤ L₀) :
@@ -145,7 +145,7 @@ structure ClosedChainRowsSource (K : ℕ) {T : ClosedStaticThresholds (earlyData
     (R : ClosedStaticRegister (earlyDataShared K) T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   F : ClosedFamilyInstanceDensity K R M δ εr Λz
-  sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²) → M.X
+  sel : Fin 3 → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²) → M.X
   hsel : ∀ st, ∀ x ∈ gafCloudEnlarged F.family.toLocalChartFamily F.family.zero st,
     cgpProjMap F.family.toLocalChartFamily F.family.zero
       (gafStageTags F.family.toLocalChartFamily F.family.zero st) (sel st x) = x
@@ -161,7 +161,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 def adj (S : ClosedChainRowsSource K R M δ εr Λz) :
-    M.X → BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
+    M.X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
   S.chain.E
 
 def scale (S : ClosedChainRowsSource K R M δ εr Λz) : M.X → ℝ :=
@@ -174,7 +174,7 @@ def height (S : ClosedChainRowsSource K R M δ εr Λz) : M.X → ℝ :=
   S.chain.rowsHeight
 
 def stageMap (S : ClosedChainRowsSource K R M δ εr Λz) (j : Fin 3) :
-    M.X → BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
+    M.X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
   S.chain.rowsStageMap j
 
 theorem height_eq (S : ClosedChainRowsSource K R M δ εr Λz) :

@@ -11,12 +11,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff BigOperators Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,13 +26,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
 def curvatureQuadraticPairing (g : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin 8)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
   metricTraceFirstTwoField (I := I) (M := M) (s := 4) g
     (metricTraceFirstTwoField (I := I) (M := M) (s := 6) g
-      (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+      (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
         (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)))
 
 def curvatureQuadraticPairingPermutationZeroOneTwoThree : Equiv.Perm (Fin 8) :=
@@ -54,8 +52,8 @@ theorem curvatureQuadraticPairing_zero_one_two_three_component {Idx : Type*} [Fi
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (m : Fin 4 → Idx) :
     component0S (I := I) basis (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroOneTwoThree A B x) m =
@@ -78,31 +76,31 @@ theorem curvatureQuadraticPairing_zero_one_two_three_component {Idx : Type*} [Fi
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun q _ => ?_
   change gInv f r * (gInv e q *
-    Tensor0SSpace.eval
+    TensorField.Tensor0SSpace.eval
       ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr
         curvatureQuadraticPairingPermutationZeroOneTwoThree)
       (metricTraceInput (I := I) (basis e) (basis q)
         (metricTraceInput (I := I) (basis f) (basis r)
           (fun p => basis (m p))))) =
       (gInv f r * gInv e q *
-          Tensor0SSpace.eval (A x) (fun p => basis (![m 0, e, m 1, f] p))) *
-        Tensor0SSpace.eval (B x) (fun p => basis (![m 2, q, m 3, r] p))
+          TensorField.Tensor0SSpace.eval (A x) (fun p => basis (![m 0, e, m 1, f] p))) *
+        TensorField.Tensor0SSpace.eval (B x) (fun p => basis (![m 2, q, m 3, r] p))
   have hroute :
-      Tensor0SSpace.eval
+      TensorField.Tensor0SSpace.eval
           ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr
             curvatureQuadraticPairingPermutationZeroOneTwoThree)
           (metricTraceInput (I := I) (basis e) (basis q)
             (metricTraceInput (I := I) (basis f) (basis r)
               (fun p => basis (m p)))) =
-        Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)
+        TensorField.Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)
           (fun i =>
             metricTraceInput (I := I) (basis e) (basis q)
               (metricTraceInput (I := I) (basis f) (basis r)
                 (fun p => basis (m p)))
               (curvatureQuadraticPairingPermutationZeroOneTwoThree i)) := by
-    exact Tensor0SSpace.domDomCongr_apply (I := I)
+    exact TensorField.Tensor0SSpace.domDomCongr_apply (I := I)
       curvatureQuadraticPairingPermutationZeroOneTwoThree _ _
-  rw [hroute, tensor0SField_product_eval]
+  rw [hroute, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
   have hA :
       (fun i : Fin 8 =>
         metricTraceInput (I := I) (basis e) (basis q)
@@ -127,8 +125,8 @@ theorem curvatureQuadraticPairing_zero_one_three_two_component {Idx : Type*} [Fi
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (m : Fin 4 → Idx) :
     component0S (I := I) basis (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroOneThreeTwo A B x) m =
@@ -151,31 +149,31 @@ theorem curvatureQuadraticPairing_zero_one_three_two_component {Idx : Type*} [Fi
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun q _ => ?_
   change gInv f r * (gInv e q *
-    Tensor0SSpace.eval
+    TensorField.Tensor0SSpace.eval
       ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr
         curvatureQuadraticPairingPermutationZeroOneThreeTwo)
       (metricTraceInput (I := I) (basis e) (basis q)
         (metricTraceInput (I := I) (basis f) (basis r)
           (fun p => basis (m p))))) =
       (gInv f r * gInv e q *
-          Tensor0SSpace.eval (A x) (fun p => basis (![m 0, e, m 1, f] p))) *
-        Tensor0SSpace.eval (B x) (fun p => basis (![m 3, q, m 2, r] p))
+          TensorField.Tensor0SSpace.eval (A x) (fun p => basis (![m 0, e, m 1, f] p))) *
+        TensorField.Tensor0SSpace.eval (B x) (fun p => basis (![m 3, q, m 2, r] p))
   have hroute :
-      Tensor0SSpace.eval
+      TensorField.Tensor0SSpace.eval
           ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr
             curvatureQuadraticPairingPermutationZeroOneThreeTwo)
           (metricTraceInput (I := I) (basis e) (basis q)
             (metricTraceInput (I := I) (basis f) (basis r)
               (fun p => basis (m p)))) =
-        Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)
+        TensorField.Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)
           (fun i =>
             metricTraceInput (I := I) (basis e) (basis q)
               (metricTraceInput (I := I) (basis f) (basis r)
                 (fun p => basis (m p)))
               (curvatureQuadraticPairingPermutationZeroOneThreeTwo i)) := by
-    exact Tensor0SSpace.domDomCongr_apply (I := I)
+    exact TensorField.Tensor0SSpace.domDomCongr_apply (I := I)
       curvatureQuadraticPairingPermutationZeroOneThreeTwo _ _
-  rw [hroute, tensor0SField_product_eval]
+  rw [hroute, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
   have hA :
       (fun i : Fin 8 =>
         metricTraceInput (I := I) (basis e) (basis q)
@@ -200,8 +198,8 @@ theorem curvatureQuadraticPairing_zero_two_one_three_component {Idx : Type*} [Fi
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (m : Fin 4 → Idx) :
     component0S (I := I) basis (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroTwoOneThree A B x) m =
@@ -224,31 +222,31 @@ theorem curvatureQuadraticPairing_zero_two_one_three_component {Idx : Type*} [Fi
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun q _ => ?_
   change gInv f r * (gInv e q *
-    Tensor0SSpace.eval
+    TensorField.Tensor0SSpace.eval
       ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr
         curvatureQuadraticPairingPermutationZeroTwoOneThree)
       (metricTraceInput (I := I) (basis e) (basis q)
         (metricTraceInput (I := I) (basis f) (basis r)
           (fun p => basis (m p))))) =
       (gInv f r * gInv e q *
-          Tensor0SSpace.eval (A x) (fun p => basis (![m 0, e, m 2, f] p))) *
-        Tensor0SSpace.eval (B x) (fun p => basis (![m 1, q, m 3, r] p))
+          TensorField.Tensor0SSpace.eval (A x) (fun p => basis (![m 0, e, m 2, f] p))) *
+        TensorField.Tensor0SSpace.eval (B x) (fun p => basis (![m 1, q, m 3, r] p))
   have hroute :
-      Tensor0SSpace.eval
+      TensorField.Tensor0SSpace.eval
           ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr
             curvatureQuadraticPairingPermutationZeroTwoOneThree)
           (metricTraceInput (I := I) (basis e) (basis q)
             (metricTraceInput (I := I) (basis f) (basis r)
               (fun p => basis (m p)))) =
-        Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)
+        TensorField.Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)
           (fun i =>
             metricTraceInput (I := I) (basis e) (basis q)
               (metricTraceInput (I := I) (basis f) (basis r)
                 (fun p => basis (m p)))
               (curvatureQuadraticPairingPermutationZeroTwoOneThree i)) := by
-    exact Tensor0SSpace.domDomCongr_apply (I := I)
+    exact TensorField.Tensor0SSpace.domDomCongr_apply (I := I)
       curvatureQuadraticPairingPermutationZeroTwoOneThree _ _
-  rw [hroute, tensor0SField_product_eval]
+  rw [hroute, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
   have hA :
       (fun i : Fin 8 =>
         metricTraceInput (I := I) (basis e) (basis q)
@@ -273,8 +271,8 @@ theorem curvatureQuadraticPairing_zero_three_one_two_component {Idx : Type*} [Fi
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (m : Fin 4 → Idx) :
     component0S (I := I) basis (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroThreeOneTwo A B x) m =
@@ -297,31 +295,31 @@ theorem curvatureQuadraticPairing_zero_three_one_two_component {Idx : Type*} [Fi
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun q _ => ?_
   change gInv f r * (gInv e q *
-    Tensor0SSpace.eval
+    TensorField.Tensor0SSpace.eval
       ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr
         curvatureQuadraticPairingPermutationZeroThreeOneTwo)
       (metricTraceInput (I := I) (basis e) (basis q)
         (metricTraceInput (I := I) (basis f) (basis r)
           (fun p => basis (m p))))) =
       (gInv f r * gInv e q *
-          Tensor0SSpace.eval (A x) (fun p => basis (![m 0, e, m 3, f] p))) *
-        Tensor0SSpace.eval (B x) (fun p => basis (![m 1, q, m 2, r] p))
+          TensorField.Tensor0SSpace.eval (A x) (fun p => basis (![m 0, e, m 3, f] p))) *
+        TensorField.Tensor0SSpace.eval (B x) (fun p => basis (![m 1, q, m 2, r] p))
   have hroute :
-      Tensor0SSpace.eval
+      TensorField.Tensor0SSpace.eval
           ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr
             curvatureQuadraticPairingPermutationZeroThreeOneTwo)
           (metricTraceInput (I := I) (basis e) (basis q)
             (metricTraceInput (I := I) (basis f) (basis r)
               (fun p => basis (m p)))) =
-        Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)
+        TensorField.Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)
           (fun i =>
             metricTraceInput (I := I) (basis e) (basis q)
               (metricTraceInput (I := I) (basis f) (basis r)
                 (fun p => basis (m p)))
               (curvatureQuadraticPairingPermutationZeroThreeOneTwo i)) := by
-    exact Tensor0SSpace.domDomCongr_apply (I := I)
+    exact TensorField.Tensor0SSpace.domDomCongr_apply (I := I)
       curvatureQuadraticPairingPermutationZeroThreeOneTwo _ _
-  rw [hroute, tensor0SField_product_eval]
+  rw [hroute, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
   have hA :
       (fun i : Fin 8 =>
         metricTraceInput (I := I) (basis e) (basis q)
@@ -342,9 +340,9 @@ theorem curvatureQuadraticPairing_zero_three_one_two_component {Idx : Type*} [Fi
   simp only [mul_assoc]
 
 def curvatureQuadraticCombination (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
   (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroOneTwoThree A A - curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroOneThreeTwo A A) +
     (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroTwoOneThree A A - curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroThreeOneTwo A A)
@@ -354,8 +352,8 @@ theorem curvatureQuadraticCombination_component {Idx : Type*} [Fintype Idx] [Dec
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (m : Fin 4 → Idx) :
     component0S (I := I) basis (curvatureQuadraticCombination (I := I) g A x) m =
@@ -389,7 +387,7 @@ theorem curvatureQuadraticCombination_component {Idx : Type*} [Fintype Idx] [Dec
     (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroThreeOneTwo A A x) (fun p => basis (m p)) = _ at h4
   simp only [curvatureQuadraticCombination, component0S_apply, ContMDiffSection.coe_add,
     ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
-    add_apply, Tensor0SSpace.sub_apply]
+    add_apply, TensorField.Tensor0SSpace.sub_apply]
   rw [h1, h2, h3, h4]
   simp only [component0S_apply]
   ring
@@ -399,8 +397,7 @@ end DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -420,7 +417,7 @@ theorem curvatureQuadraticCombination_apply_isometry_basis
     (hinv : ∀ i j,
       (∑ k, hInv i k * h (b k) (b j)) = (if i = j then 1 else 0) ∧
       (∑ k, h (b i) (b k) * hInv k j) = (if i = j then 1 else 0))
-    (A : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4)
     (m : Fin 4 → Idx) :
     curvatureQuadraticCombination g A x (fun q => ι (b (m q))) =
       bComp hInv (fun a b' c d => A x (vec4 (ι (b a)) (ι (b b')) (ι (b c)) (ι (b d))))
@@ -433,7 +430,7 @@ theorem curvatureQuadraticCombination_apply_isometry_basis
           (m 0) (m 3) (m 1) (m 2) := by
   let basis := b.map ι.toLinearEquiv
   have hb (a : Idx) : basis a = ι (b a) := rfl
-  have hreal : MetricInverseInBasis (I := I) g x basis hInv := by
+  have hreal : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis hInv := by
     intro i j
     change (∑ k, hInv i k * g.inner x (basis k) (basis j)) = _ ∧
       (∑ k, g.inner x (basis i) (basis k) * hInv k j) = _
@@ -449,7 +446,7 @@ theorem curvatureQuadraticCombination_apply_isometry_basis
       bComp hInv R a b' c d =
         ∑ f, ∑ r, ∑ e, ∑ q, hInv f r * hInv e q * R a e b' f * R c q d r := by
     unfold bComp
-    rw [DifferentialGeometry.Tensor.SlotAlgebra.sum_rotate4_two]
+    rw [DifferentialGeometry.Analysis.Multilinear.sum_rotate4_two]
     refine Finset.sum_congr rfl fun f _ => ?_
     refine Finset.sum_congr rfl fun r _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_
@@ -465,7 +462,7 @@ end DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped Manifold ContDiff BigOperators RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -479,7 +476,7 @@ theorem curvatureQuadraticContraction_compContinuousLinearMap
     (g : SmoothRiemannianMetric I M) (x : M)
     (ι : F ≃L[ℝ] TangentSpace I x)
     (hι : ∀ v w, g.inner x (ι v) (ι w) = ⟪v, w⟫)
-    (A : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4) :
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4) :
     curvatureQuadraticContraction b
         ((A x).compContinuousLinearMap (fun _ => ι.toContinuousLinearMap)) =
       -((curvatureQuadraticPairing g curvatureQuadraticPairingPermutationZeroOneTwoThree A A x).compContinuousLinearMap
@@ -488,7 +485,7 @@ theorem curvatureQuadraticContraction_compContinuousLinearMap
   let basis := b.toBasis.map ι.toLinearEquiv
   let δ : Idx → Idx → ℝ := fun i j => if i = j then 1 else 0
   have hb (i : Idx) : basis i = ι (b i) := rfl
-  have hinv : MetricInverseInBasis g x basis δ := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis g x basis δ := by
     intro i j
     change (∑ k, δ i k * g.inner x (basis k) (basis j)) = _ ∧
       (∑ k, g.inner x (basis i) (basis k) * δ k j) = _
@@ -543,7 +540,7 @@ theorem curvatureQuadraticReactionTensor_compContinuousLinearMap
     (g : SmoothRiemannianMetric I M) (x : M)
     (ι : F ≃L[ℝ] TangentSpace I x)
     (hι : ∀ v w, g.inner x (ι v) (ι w) = ⟪v, w⟫)
-    (A : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4) :
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 4) :
     curvatureQuadraticReactionTensor
         ((A x).compContinuousLinearMap (fun _ => ι.toContinuousLinearMap)) =
       (-2 : ℝ) • (curvatureQuadraticCombination g A x).compContinuousLinearMap

@@ -15,14 +15,14 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ)
+variable (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ)
   (X : ℝ → (x : M) → TangentSpace I x) (u v : ℝ → M → ℝ) (t : ℝ) (x : M)
   (hu_time : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
   (hv_time : DifferentiableWithinAt ℝ (fun s => v s x) (Icc 0 T) t)
@@ -38,7 +38,7 @@ theorem parabolic_mul_local :
     parabolicOperatorWithDrift G T X (fun s y => u s y * v s y) t x =
       u t x * parabolicOperatorWithDrift G T X v t x +
         v t x * parabolicOperatorWithDrift G T X u t x -
-          2 * (G.metric t).inner x (gradientAt G t (u t) x) (gradientAt G t (v t) x) := by
+          2 * (G.metric t).inner x (Family.gradientAt G t (u t) x) (Family.gradientAt G t (v t) x) := by
   let U := gradientFun (I := I) (G.metric t) (u t)
   let V := gradientFun (I := I) (G.metric t) (v t)
   have he : gradientFun (I := I) (G.metric t) (fun y => u t y * v t y) =ᶠ[𝓝 x]
@@ -55,12 +55,12 @@ theorem parabolic_mul_local :
     exact congrArg (fun w => (⟨y, w⟩ : TotalSpace E (TangentSpace I))) hy
   have hcov := (G.connection t).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     hl hr univ_mem he
-  have hlap : laplacianAt G t (fun y => u t y * v t y) x =
-      u t x * laplacianAt G t (v t) x + v t x * laplacianAt G t (u t) x +
+  have hlap : Family.laplacianAt G t (fun y => u t y * v t y) x =
+      u t x * Family.laplacianAt G t (v t) x + v t x * Family.laplacianAt G t (u t) x +
         2 * (G.metric t).inner x (U x) (V x) := by
     calc
       _ = divergence (I := I) (G.connection t) (u t • V + v t • U) x := by
-        unfold laplacianAt laplacian divergence
+        unfold Family.laplacianAt laplacian divergence
         rw [hcov]
       _ = _ := by
         rw [divergence_add (G.connection t) inferInstance hfirst hsecond,
@@ -71,12 +71,12 @@ theorem parabolic_mul_local :
         have hv : mvfderiv (I := I) (v t) x (U x) = (G.metric t).inner x (V x) (U x) := by
           simpa only [mvfderiv, V] using (inner_gradientFun (G.metric t) (v t) x (U x)).symm
         rw [hu, hv, (G.metric t).symm x (V x) (U x)]
-        change u t x * laplacianAt G t (v t) x + (G.metric t).inner x (U x) (V x) +
-          (v t x * laplacianAt G t (u t) x + (G.metric t).inner x (U x) (V x)) = _
+        change u t x * Family.laplacianAt G t (v t) x + (G.metric t).inner x (U x) (V x) +
+          (v t x * Family.laplacianAt G t (u t) x + (G.metric t).inner x (U x) (V x)) = _
         ring
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift
   rw [derivWithin_fun_mul hu_time hv_time, hlap,
-    driftTerm_mul G t (X t) hu_space.self_of_nhds hv_space.self_of_nhds]
+    Family.driftTerm_mul G t (X t) hu_space.self_of_nhds hv_space.self_of_nhds]
   change _ = _ - 2 * (G.metric t).inner x (U x) (V x)
   ring
 
@@ -96,17 +96,17 @@ theorem parabolic_add_local :
     exact congrArg (fun w => (⟨y, w⟩ : TotalSpace E (TangentSpace I))) hy
   have hcov := (G.connection t).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     hl hr univ_mem he
-  have hlap : laplacianAt G t (fun y => u t y + v t y) x =
-      laplacianAt G t (u t) x + laplacianAt G t (v t) x := by
+  have hlap : Family.laplacianAt G t (fun y => u t y + v t y) x =
+      Family.laplacianAt G t (u t) x + Family.laplacianAt G t (v t) x := by
     calc
       _ = divergence (I := I) (G.connection t)
           (gradientFun (I := I) (G.metric t) (u t) + gradientFun (I := I) (G.metric t) (v t)) x := by
-        unfold laplacianAt laplacian divergence
+        unfold Family.laplacianAt laplacian divergence
         rw [hcov]
       _ = _ := divergence_add (G.connection t) inferInstance hu_grad hv_grad
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift
   rw [derivWithin_fun_add hu_time hv_time, hlap,
-    driftTerm_add G t (X t) hu_space.self_of_nhds hv_space.self_of_nhds]
+    Family.driftTerm_add G t (X t) hu_space.self_of_nhds hv_space.self_of_nhds]
   ring
 include hu_time hu_space hu_grad in
 theorem parabolic_time_mul_local (a : ℝ → ℝ) (a' : ℝ)
@@ -123,11 +123,11 @@ theorem parabolic_time_mul_local (a : ℝ → ℝ) (a' : ℝ)
   have hh := parabolic_mul_local G T X (fun s _ => a s) u t x
     ha.differentiableWithinAt hu_time has hu_space hag hu_grad
   have hp : parabolicOperatorWithDrift G T X (fun s _ => a s) t x = a' := by
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt
     rw [ha.derivWithin huniq, laplacian_const]
-    simp only [driftTerm, gradientAt, gradientFun_const, map_zero, zero_add, sub_zero]
+    simp only [Family.driftTerm, Family.gradientAt, gradientFun_const, map_zero, zero_add, sub_zero]
   rw [hp] at hh
-  simpa only [gradientAt, gradientFun_const, map_zero, zero_apply, mul_zero, sub_zero, mul_comm a' (u t x)] using hh
+  simpa only [Family.gradientAt, gradientFun_const, map_zero, zero_apply, mul_zero, sub_zero, mul_comm a' (u t x)] using hh
 
 include hu_time hu_space hu_grad in
 theorem parabolic_exp_rescale_local (b : ℝ)

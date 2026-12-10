@@ -21,7 +21,7 @@ open scoped Manifold ContDiff
 noncomputable section
 set_option autoImplicit false
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 namespace DifferentialGeometry.Geometry.Boundary
 
@@ -58,11 +58,11 @@ def attachingExtend (G : CollaredGluing I X ι)
   · exact (G.right i).carrier_subset_boundary ((G.attaching i) ⟨(y : X), h⟩).2
   · exact y.2
 
-def AttachingSmooth (G : CollaredGluing I X ι) [hI : HasSmoothBoundary E H I]
+def AttachingSmooth (G : CollaredGluing I X ι) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] : Prop :=
   ∀ i, ContMDiff hI.boundaryI hI.boundaryI ∞ (G.attachingExtend i)
 
-def IsSmoothGluing (G : CollaredGluing I X ι) [hI : HasSmoothBoundary E H I]
+def IsSmoothGluing (G : CollaredGluing I X ι) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] : Prop :=
   G.CollarOpenEmbedding ∧ G.AttachingSmooth
 

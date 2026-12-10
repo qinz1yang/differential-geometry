@@ -12,9 +12,7 @@ open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+open DifferentialGeometry.Analysis.FunctionalAnalysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -23,18 +21,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M]
 
 def lowerStateRS (g₀ : SmoothRiemannianMetric I M) (r s a : ℕ) (R : ℝ) :
-    Set (TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) :=
-  lowerBall (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+    Set (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) :=
+  lowerBall (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)) R
 
 theorem zero_mem_lowerRS (g₀ : SmoothRiemannianMetric I M) (r s a : ℕ)
     {R : ℝ} (hR : 0 ≤ R) :
-    (0 : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) ∈
+    (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) ∈
       lowerStateRS (I := I) (M := M) g₀ r s a R := by
   change
-    ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+    ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
         (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)
-        (0 : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖ ≤ R
+        (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖ ≤ R
   simpa only [map_zero, norm_zero] using hR
 
 end DifferentialGeometry.Analysis.Parabolic

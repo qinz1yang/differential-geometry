@@ -16,13 +16,13 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
-      ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
+      ∀ X : Compactness.Foundations.FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
       (∀ i, (X.interval i).carrier = Icc (-(2 * depth i)) 0) →
@@ -40,15 +40,15 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
-        (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
-      ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
-      ∀ conv : MetricConvergenceData maps,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
+      ∀ maps : Convergence.PointedRiemannianConvergenceMaps (X.atTime 0) L f,
+      ∀ conv : Convergence.MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
       ∀ W : TopologicalSpace.Opens L.M, ∀ x : ℕ → W,
       ∀ R : ℝ, 0 < R →
@@ -64,12 +64,12 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
       let H := fun n => scaleMetric (q n) (lt_of_lt_of_le zero_lt_one (hq n))
         (L.metric.restrictOpen W)
       Tendsto (fun n => q n / metricScalarAt L.metric (x (j n) : L.M)) atTop (𝓝 1) ∧
-      ∃ P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel,
+      ∃ P : PointedRiemannianManifold.{0, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
       ∃ hpath : PathConnectedSpace P.M,
       ∃ tau : ℝ, ∃ htau : 0 < tau,
-      ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M),
-      ∃ C : ℕ → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M W ∞,
-        IsSolutionOn S (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧ S.metric 0 = P.metric ∧
+      ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M),
+      ∃ C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M W ∞,
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)) ∧ S.metric 0 = P.metric ∧
         (∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ) ∧
         metricScalarAt P.metric P.basepoint = 1 ∧
         (∀ n, C n P.basepoint = x (j n)) ∧
@@ -80,13 +80,13 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
           ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
             ∀ a ∈ riemannianClosedBallOf P.metric P.basepoint r,
               ∀ b ∈ riemannianClosedBallOf P.metric P.basepoint r,
-                |Geometry.Metric.metricDistance (H n) (C n a) (C n b) - Geometry.Metric.metricDistance P.metric a b| < eta := by
+                |DifferentialGeometry.Geometry.Neck.metricDistance (H n) (C n a) (C n b) - DifferentialGeometry.Geometry.Neck.metricDistance P.metric a b| < eta := by
   obtain ⟨epsStar, hepsStar, hflow⟩ := exists_local_backward_limit_with_end_comparison.{u, u} hkappa
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X depth scale H0 S0 hH0 hS0 hdepth hscale
     hcarrier hregular hconnected orientation hcomplete hsource hnoncollapse hpinching hgood
     f L maps conv hcanonical W x R hR hQ hQlim hcompact
-  obtain ⟨k, hk, hq, hratio, hcmp⟩ := exists_scalar_rescaled_source_comparison
+  obtain ⟨k, hk, hq, hratio, hcmp⟩ := Convergence.exists_scalar_rescaled_source_comparison
     (X.atTime 0) f L maps conv hcanonical W x hR hQ hcompact
   let q := fun n => (X.term (f (k n))).S.scalar 0 (maps.partialDiffeomorph (k n) (x n : L.M))
   have hq1 (n) : 1 ≤ q n := hq n
@@ -114,8 +114,8 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
   rw [hYZ] at hflowY
   let H := fun n => scaleMetric (q (ell n)) (zero_lt_one.trans_le (hq1 (ell n)))
     (L.metric.restrictOpen W)
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) W ⟨x 0⟩
-  let B : ∀ n, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W (Z.term n).M ∞ :=
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) W ⟨x 0⟩
+  let B : ∀ n, PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W (Z.term n).M ∞ :=
     fun n => inc.trans (maps.partialDiffeomorph (k (ell n)))
   have hZmetric (n) : (Z.term n).S.metric 0 =
       scaleMetric (q (ell n)) (zero_lt_one.trans_le (hq1 (ell n)))
@@ -131,11 +131,11 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
     rw [hZmetric]
     exact (hcmp (ell n)).2.2.2.1
   have hBconv : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
-      ∀ y ∈ riemannianClosedBallOf (H n) (x (ell n)) R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      ∀ y ∈ riemannianClosedBallOf (H n) (x (ell n)) R, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
         (1 - eta) * (H n).inner y v v ≤ ((Z.term n).S.metric 0).inner (B n y)
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (B n) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (B n) y v) ∧
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (B n) y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (B n) y v) ∧
         ((Z.term n).S.metric 0).inner (B n y)
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (B n) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (B n) y v) ≤
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (B n) y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (B n) y v) ≤
             (1 + eta) * (H n).inner y v v := by
     intro eta heta
     have hlim : Tendsto (fun n : ℕ => 1 / ((ell n : ℝ) + 2)) atTop (𝓝 0) :=
@@ -158,7 +158,7 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
 theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
-      ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
+      ∀ X : Compactness.Foundations.FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
       (∀ i, (X.interval i).carrier = Icc (-(2 * depth i)) 0) →
@@ -168,15 +168,15 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
-        (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
-      ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
-      ∀ conv : MetricConvergenceData maps,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
+      ∀ maps : Convergence.PointedRiemannianConvergenceMaps (X.atTime 0) L f,
+      ∀ conv : Convergence.MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
       ∀ W : TopologicalSpace.Opens L.M, ∀ hW : PathConnectedSpace W,
       let _ : PathConnectedSpace W := hW
@@ -198,12 +198,12 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
       let H := fun n => scaleMetric (q n) (lt_of_lt_of_le zero_lt_one (hq n))
         (L.metric.restrictOpen W)
       Tendsto (fun n => q n / metricScalarAt L.metric (x (j n) : L.M)) atTop (𝓝 1) ∧
-      ∃ P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel,
+      ∃ P : PointedRiemannianManifold.{0, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
       ∃ hpath : PathConnectedSpace P.M,
       ∃ tau : ℝ, ∃ htau : 0 < tau,
-      ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M),
-      ∃ C : ℕ → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M W ∞,
-        IsSolutionOn S (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧ S.metric 0 = P.metric ∧
+      ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M),
+      ∃ C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M W ∞,
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)) ∧ S.metric 0 = P.metric ∧
         (∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ) ∧
         metricScalarAt P.metric P.basepoint = 1 ∧
         (∀ n, C n P.basepoint = x (j n)) ∧
@@ -214,7 +214,7 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
           ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
             ∀ a ∈ riemannianClosedBallOf P.metric P.basepoint r,
               ∀ b ∈ riemannianClosedBallOf P.metric P.basepoint r,
-                |Geometry.Metric.metricDistance (H n) (C n a) (C n b) - Geometry.Metric.metricDistance P.metric a b| < eta := by
+                |DifferentialGeometry.Geometry.Neck.metricDistance (H n) (C n a) (C n b) - DifferentialGeometry.Geometry.Neck.metricDistance P.metric a b| < eta := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_bounds.{u} hkappa
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -263,7 +263,7 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
 theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
-      ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
+      ∀ X : Compactness.Foundations.FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
       (∀ i, (X.interval i).carrier = Icc (-(2 * depth i)) 0) →
@@ -273,15 +273,15 @@ theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
-        (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
-      ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
-      ∀ conv : MetricConvergenceData maps,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
+      ∀ maps : Convergence.PointedRiemannianConvergenceMaps (X.atTime 0) L f,
+      ∀ conv : Convergence.MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
       ∀ W : TopologicalSpace.Opens L.M, ∀ hW : PathConnectedSpace W,
       let _ : PathConnectedSpace W := hW
@@ -318,7 +318,7 @@ theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa
   let A := fun n => (X.term (f (k n))).S.scalar 0
     (maps.partialDiffeomorph (k n) (x (j n) : L.M))
   have hA (n : ℕ) : 0 < A n := lt_of_lt_of_le zero_lt_one (hq n)
-  exact rescaled_end_cone_exclusion (L.metric.restrictOpen W) (fun _ _ => rfl)
+  exact Compactness.rescaled_end_cone_exclusion (L.metric.restrictOpen W) (fun _ _ => rfl)
     hcone.some x j hj A hA (fun n => metricScalarAt L.metric (x n : L.M))
     hQ hratio hc hlower hupper P hpath tau htau S (fun n y => C n y) hS hterminal
     hsec (by rw [hscalar]; norm_num) hbase r hr hK
@@ -327,7 +327,7 @@ theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa
 theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
-      ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
+      ∀ X : Compactness.Foundations.FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
       (∀ i, (X.interval i).carrier = Icc (-(2 * depth i)) 0) →
@@ -337,15 +337,15 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
-        (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
-      ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
-      ∀ conv : MetricConvergenceData maps,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
+      ∀ maps : Convergence.PointedRiemannianConvergenceMaps (X.atTime 0) L f,
+      ∀ conv : Convergence.MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
       ∀ hL : PathConnectedSpace L.M,
       let _ : PathConnectedSpace L.M := hL
@@ -353,7 +353,7 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
       let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
         (fun x y => riemannianEDistOf_ne_top L.metric x y)
       ∀ b alpha : ℝ, 0 < b → 0 < alpha → alpha < 1 / 2000000 →
-      (∀ (x : L.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
+      (∀ (x : L.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x),
         0 ≤ metricRm04StandardAt L.metric x v w w v) →
       ∀ g : C(Ico 0 b, L.M), Isometry g →
       Tendsto (fun t => metricScalarAt L.metric (g t))
@@ -391,17 +391,17 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
   obtain ⟨qW, delta, hdelta, _, _, hcompact, hcover, x, times, _, _, hx, _,
     hQ, hlower, hupper, hcone⟩ := hrest
   have hQ' : Tendsto (fun n => metricScalarAt L.metric (x n : L.M)) atTop atTop := by
-    simpa only [metricScalarAt_restrictOpen] using hQ
+    simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hQ
   have hlower' : ∀ᶠ n in atTop,
       ((2 * alpha)⁻¹) ^ 2 / 8 ≤ metricScalarAt L.metric (x n : L.M) *
         dist (x n : UniformSpace.Completion W) qW ^ 2 := by
     exact Eventually.of_forall fun n => by
-      simpa only [metricScalarAt_restrictOpen] using hlower n
+      simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hlower n
   have hupper' : ∃ B : ℝ, ∀ᶠ n in atTop,
       metricScalarAt L.metric (x n : L.M) *
         dist (x n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupper
-    exact ⟨B, by simpa only [metricScalarAt_restrictOpen] using hB⟩
+    exact ⟨B, by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hB⟩
   exact hexclude eps heps hle sigma hsigma Phi hPhi X depth scale H0 S0 hH0 hS0
     hdepth hscale hcarrier hregular hconnected orientation hcomplete hsource
     hnoncollapse hpinching hgood f L maps conv hcanonical W hW qW delta hdelta
@@ -411,7 +411,7 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
 theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
-      ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
+      ∀ X : Compactness.Foundations.FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
       (∀ i, (X.interval i).carrier = Icc (-(2 * depth i)) 0) →
@@ -421,15 +421,15 @@ theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hk
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
-        (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
-      ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
-      ∀ conv : MetricConvergenceData maps,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
+      ∀ maps : Convergence.PointedRiemannianConvergenceMaps (X.atTime 0) L f,
+      ∀ conv : Convergence.MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
       ∀ hL : PathConnectedSpace L.M,
       let _ : PathConnectedSpace L.M := hL
@@ -445,7 +445,7 @@ theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hk
       (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ t ∈ Icc 0 (ell n),
         riemannianEDistOf ((X.term (f n)).S.metric 0) (gamma n s) (gamma n t) =
           ENNReal.ofReal |s - t|) →
-      (∀ (x : L.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
+      (∀ (x : L.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x),
         0 ≤ metricRm04StandardAt L.metric x v w w v) →
       ∀ g : C(Ico 0 b, L.M), Isometry g →
       (∀ t : Ico 0 b,

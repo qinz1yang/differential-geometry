@@ -7,7 +7,6 @@ public section
 noncomputable section
 
 open Bundle CovariantDerivative
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -47,10 +46,10 @@ theorem rawBundleConnLap_eq_sum_hessian_of_orthonormal
       (∑ i : Fin (Module.finrank ℝ E),
         g.inner x (smoothOrthoFrame g x i x) u •
           smoothOrthoFrame g x i x) = u :=
-    orthonormal_tangent_expansion g x
+    DifferentialGeometry.Geometry.Metric.OrthonormalFrame.orthonormal_tangent_expansion g x
       (fun i => smoothOrthoFrame g x i x)
       (smoothOrthoFrame_orthonormal_at_center g x)
-  have hparse := parseval_family_sum_bilin_eq g x
+  have hparse := DifferentialGeometry.Geometry.Metric.OrthonormalFrame.parseval_family_sum_bilin_eq g x
     (W := fun i => smoothOrthoFrame g x i x) hframe e he C
   change (∑ i : Fin (Module.finrank ℝ E),
     C (smoothOrthoFrame g x i x) (smoothOrthoFrame g x i x)) =

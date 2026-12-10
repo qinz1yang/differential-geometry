@@ -15,26 +15,27 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 def PickedCenterNeighborhoodGuarded (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (Ct Cgrad : ℝ≥0)
-    (K : RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
+    (K : Surgery.Topology.RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stageAt σ).Carrier) : Prop :=
   ∀ (j' : Fin K.eventCount) (v : ℝ), K.time j'.castSucc < v → v < K.time j'.succ →
     (σ : ℝ) - Tc / Rn ≤ v → v ≤ σ →
   ∀ x₁ ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ) y
       (Dw / Real.sqrt Rn),
   ∀ (hjσ : j'.castSucc ≤ K.toHistory.activeStage σ)
-    (tr : BackwardPointTrace K.toHistory j'.castSucc (K.toHistory.activeStage σ) hjσ x₁),
+    (tr : Surgery.Topology.BackwardPointTrace K.toHistory j'.castSucc (K.toHistory.activeStage σ) hjσ x₁),
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) (Dc / Real.sqrt Rn),
     (qthr < (K.toHistory.event j').incoming.flow.scalar v x →
@@ -42,25 +43,25 @@ def PickedCenterNeighborhoodGuarded (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (
         ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
     (∀ v' ∈ Ioo (K.time j'.castSucc) v, v - θ / Rn ≤ v' →
       qthr < (K.toHistory.event j').incoming.flow.scalar v' x →
-      ScalarBackwardTimeGuard ((K.toHistory.event j').incoming.flow.scalar v) qthr Ct v v' x →
-      ∀ ξ : TangentSpace ThreeModel x,
-        |scalarDifferential (K.toHistory.event j').incoming.flow v' x ξ| ≤
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardTimeGuard ((K.toHistory.event j').incoming.flow.scalar v) qthr Ct v v' x →
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (K.toHistory.event j').incoming.flow v' x ξ| ≤
           Cgrad * (K.toHistory.event j').incoming.flow.scalar v' x *
             Real.sqrt ((K.toHistory.event j').incoming.flow.scalar v' x) *
             Real.sqrt (((K.toHistory.event j').incoming.flow.metric v').inner x ξ ξ)) ∧
     (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
       v - θ / Rn ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
       K.time j'.castSucc < τ → (τ : ℝ) < K.time j'.succ →
-      ScalarBackwardTimeGuard ((K.toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardTimeGuard ((K.toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz x →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
 theorem PickedCenterNeighborhood.guarded {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ}
-    (Ct : ℝ≥0) {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
+    (Ct : ℝ≥0) {Cgrad : ℝ≥0} {K : Surgery.Topology.RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier}
     (h : PickedCenterNeighborhood Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y) :
     PickedCenterNeighborhoodGuarded Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Ct Cgrad K σ y := by
@@ -71,7 +72,7 @@ theorem PickedCenterNeighborhood.guarded {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : �
 
 theorem canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_of_pickedCenter_guarded {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
     {Ct Cgrad : ℝ≥0}
-    {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
+    {K : Surgery.Topology.RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier} (hθ₀ : 0 ≤ θ₀) (hRn : 0 < Rn)
     (hPC : PickedCenterNeighborhoodGuarded Dw (Dd + Rad) Tc θ₀ Rn (Cg * Rn) ρ κ ε C1 C2 Ct
       Cgrad K σ y)
@@ -81,7 +82,7 @@ theorem canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_o
     (hx₁ : x₁ ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ) y
       (Dw / Real.sqrt Rn))
     (hjσ : j'.castSucc ≤ K.toHistory.activeStage σ)
-    (tr : BackwardPointTrace K.toHistory j'.castSucc (K.toHistory.activeStage σ) hjσ x₁)
+    (tr : Surgery.Topology.BackwardPointTrace K.toHistory j'.castSucc (K.toHistory.activeStage σ) hjσ x₁)
     (w : (K.stage j'.castSucc).Carrier)
     (hzw : riemannianEDistOf ((K.toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt Rn))
@@ -96,9 +97,9 @@ theorem canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_o
       ∀ v' ∈ Ioo (K.time j'.castSucc) v,
       v - θ₀ / (K.toHistory.event j').incoming.flow.scalar v w ≤ v' →
       Cg * Rn < (K.toHistory.event j').incoming.flow.scalar v' x →
-      ScalarBackwardTimeGuard ((K.toHistory.event j').incoming.flow.scalar v) (Cg * Rn) Ct v v' x →
-      ∀ ξ : TangentSpace ThreeModel x,
-        |scalarDifferential (K.toHistory.event j').incoming.flow v' x ξ| ≤
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardTimeGuard ((K.toHistory.event j').incoming.flow.scalar v) (Cg * Rn) Ct v v' x →
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (K.toHistory.event j').incoming.flow v' x ξ| ≤
           Cgrad * (K.toHistory.event j').incoming.flow.scalar v' x *
             Real.sqrt ((K.toHistory.event j').incoming.flow.scalar v' x) *
             Real.sqrt (((K.toHistory.event j').incoming.flow.metric v').inner x ξ ξ)) ∧
@@ -107,11 +108,11 @@ theorem canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_o
       K.time j'.castSucc < τ → (τ : ℝ) < K.time j'.succ →
       ∀ z ∈ riemannianBallOf ((K.toHistory.event j').incoming.flow.metric v) w
             (Rad / Real.sqrt ((K.toHistory.event j').incoming.flow.scalar v w)),
-      ScalarBackwardTimeGuard ((K.toHistory.event j').incoming.flow.scalar v) (Cg * Rn) Ct v τ z →
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardTimeGuard ((K.toHistory.event j').incoming.flow.scalar v) (Cg * Rn) Ct v τ z →
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)) := by
   have hθq : θ₀ / (K.toHistory.event j').incoming.flow.scalar v w ≤ θ₀ / Rn :=
@@ -153,20 +154,20 @@ theorem canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_o
       (hPC j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr z (hsub z hz)).2.2 τ (by linarith) hτ2 hτ3 hτ4 hg
         zz hzz b hb hbρ hctl⟩
 
-theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_guarded
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_guarded
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
-    {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
+    {ε : ℝ} (hεle : ε ≤ Surgery.Topology.coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
-    {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (htj : ∀ n, t n < (K n).time (j n).succ)
-    {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
+    {Q T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
-    (recordsF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
+    (recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n))
     {a₀ : ℕ → ℝ}
-    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
+    (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x)
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -190,7 +191,7 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_gu
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -205,7 +206,7 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_gu
           (Dw / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) + σ₁ / R n ≤ v →
-      ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+      ∀ tr : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
           ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono hvs) x,
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
@@ -227,7 +228,7 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_gu
           (Dw / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hvt : v ≤ σ n), (σ n : ℝ) + σ₁ / R n ≤ v →
         (v : ℝ) ≤ σ n + σ₂ / R n → (K n).toHistory.time ((K n).toHistory.activeStage v) < v →
-      ∀ tr₁ : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+      ∀ tr₁ : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
           ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono hvt) x₁,
         metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
@@ -251,20 +252,20 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_gu
               (tr₁.point ((K n).toHistory.activeStage v) le_rfl
                   ((K n).toHistory.activeStage_mono hvt)) w <
               ENNReal.ofReal (Dd / Real.sqrt (R n)) → CWP w →
-            ∃ (Ξ : standardCapWindow D₂ → ((K n).toHistory.stage
+            ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → ((K n).toHistory.stage
                 ((K n).toHistory.activeStage v)).Carrier)
-              (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+              (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
               Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dcap + 1 ∧
               ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
                 τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-                ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+                ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
-                    ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+                    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.slice_scalar_dichotomy_of_guardedKappaScalarWindow (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    EventData.ObservedHistory.slice_scalar_dichotomy_of_guardedKappaScalarWindow (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
       (kswGuarded hθ₀ hθ₀2) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord
       hscaleK hbirthA hpinchK0 hslabK (fun n => (K n).toHistory) rfl σ y R hσ hRpos hqR hT₀ Tn
       aSeed haT hsT has pT seedTrace L hL hwin ρV hρV A Dd hA hDd
@@ -279,49 +280,49 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_gu
   exact canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_of_pickedCenter_guarded hθ₀.le (hRpos n) hn j' v hv1 hv2 hvT (by linarith) x₁ hx₁
     hjσ tr w hzw hRw
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
 end GuardedPickT1
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 section GuardedPickSel
 
-variable {K : ℕ → RetainedCoreHistory.{u}}
+variable {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
   {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
   {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
   {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
-  {seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+  {seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
     ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
 theorem pickedCenterFootprintGuarded
-    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) {Dw Dc Tc θw Λ Cw Lc A r qthr : ℝ} {Ct : ℝ≥0} (hRn : 0 < R n) (hDc : 0 ≤ Dc)
     (hC20 : 0 ≤ C2) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
       (x : ((K n).toHistory.stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
+      Surgery.Topology.InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
         (a₀ + τ') x)
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
@@ -340,7 +341,7 @@ theorem pickedCenterFootprintGuarded
           (σ n)) (y n) (Dw / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - Tc / R n ≤ v →
-        ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+        ∀ tr : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
             ((K n).toHistory.activeStage (σ n)) ((K n).toHistory.activeStage_mono hvs) x,
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
               ((seedTrace n).point ((K n).toHistory.activeStage v)
@@ -372,7 +373,7 @@ theorem pickedCenterFootprintGuarded
     (hx₁ : x₁ ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
       (σ n)) (y n) (Dw / Real.sqrt (R n)))
     (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
-    (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage (σ n)) hjσ
+    (tr : Surgery.Topology.BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage (σ n)) hjσ
       x₁)
     (x : ((K n).stage j'.castSucc).Carrier)
     (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v)
@@ -380,7 +381,7 @@ theorem pickedCenterFootprintGuarded
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n))
     (τ : ℝ) (hτ1 : (K n).time j'.castSucc < τ) (hτ2 : τ ≤ v)
-    (hg : ScalarBackwardTimeGuard (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x) :
+    (hg : DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardTimeGuard (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x) :
     riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric τ)
         ((seedTrace n).point j'.castSucc h1 h2) x < ENNReal.ofReal (A * r) := by
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -419,7 +420,7 @@ theorem pickedCenterFootprintGuarded
         norm_num at hθ2
     have hCt1 : 0 < (Ct : ℝ) := lt_of_lt_of_le hCt0 hCt
     have hd0 : 0 ≤ v - τ := by linarith
-    unfold ScalarBackwardTimeGuard at hg
+    unfold DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardTimeGuard at hg
     have hguard : 2 * (Ct : ℝ) * Λ *
         max (R n) (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) * (v - τ) ≤ 1 := by
       calc
@@ -463,7 +464,7 @@ theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ q
           (σ n)) (y n) (Dw / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - Tc / R n ≤ v →
-        ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+        ∀ tr : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
             ((K n).toHistory.activeStage (σ n)) ((K n).toHistory.activeStage_mono hvs) x,
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
               ((seedTrace n).point ((K n).toHistory.activeStage v)
@@ -478,12 +479,12 @@ theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ q
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     (haS : (aSeed n : ℝ) ≤ (σ n : ℝ) - Tc / R n)
-    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (hC20 : 0 ≤ C2) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
       (x : ((K n).toHistory.stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
+      Surgery.Topology.InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
         (a₀ + τ') x)
     {Lc θw Λ Cw : ℝ} (hθw : 0 ≤ θw) (hDcL : L n / 4 + Dc ≤ Lc / 2) (hTLw : Tc + θw ≤ L n ^ 2)
     (haSw : (aSeed n : ℝ) ≤ (σ n : ℝ) - (Tc + θw) / R n)
@@ -501,10 +502,10 @@ theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ q
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hW : KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
+    (hW : PickedBallKappaSeed.KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
-    (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
+    (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnr : ∀ w : ℝ, (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
     (hclock : (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
@@ -516,7 +517,7 @@ theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ q
     (hx₁ : x₁ ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
       (σ n)) (y n) (Dw / Real.sqrt (R n)))
     (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
-    (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage (σ n)) hjσ
+    (tr : Surgery.Topology.BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage (σ n)) hjσ
       x₁)
     (x : ((K n).stage j'.castSucc).Carrier)
     (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v)
@@ -526,11 +527,11 @@ theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ q
     ∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon),
       v - θ / R n ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
       (K n).time j'.castSucc < τ → (τ : ℝ) < (K n).time j'.succ →
-      ScalarBackwardTimeGuard (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardTimeGuard (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
       ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz x →
       ∀ b : ℝ, 0 < b → b ≤ ρ → (K n).toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel ((K n).toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((K n).toHistory.stageAt τ).Carrier
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
             (riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
               zz b) := by
@@ -563,7 +564,7 @@ theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ q
     exact hd'
   have hd' : riemannianEDistOf ((K n).toHistory.stageMetric j'.castSucc τ)
       ((seedTrace n).point j'.castSucc h1 h2) x < ENNReal.ofReal (A * r) := by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact pickedCenterFootprintGuarded hgood n hRn hDc hC20 ha₀ hpin hsmall hclock hθw hDcL
       hTLw haSw hlatew hΛ hCgΛ hΛq hbud hθ2 hC1 hΛC hρC hRr hLw hρL hCt hdl haS O hO hdσ j' v
       hv1 hv2
@@ -575,7 +576,7 @@ theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ q
   exact h
 
 theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh
-    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) {Dw Dc Tc θ qthr ρ κ ℓ A r Tκ : ℝ} {nr : ℝ → ℝ} {Ct Cgrad : ℝ≥0}
     (hRn : 0 < R n) (hDc : 0 ≤ Dc) (hθ : 0 ≤ θ) (hℓ : 0 < ℓ)
@@ -586,7 +587,7 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh
           (σ n)) (y n) (Dw / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - Tc / R n ≤ v →
-        ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+        ∀ tr : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
             ((K n).toHistory.activeStage (σ n)) ((K n).toHistory.activeStage_mono hvs) x,
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
               ((seedTrace n).point ((K n).toHistory.activeStage v)
@@ -608,7 +609,7 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh
     (hC20 : 0 ≤ C2) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
       (x : ((K n).toHistory.stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
+      Surgery.Topology.InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
         (a₀ + τ') x)
     {Lc θw Λ Cw : ℝ} (hθw : 0 ≤ θw) (hDcL : L n / 4 + Dc ≤ Lc / 2) (hTLw : Tc + θw ≤ L n ^ 2)
     (haSw : (aSeed n : ℝ) ≤ (σ n : ℝ) - (Tc + θw) / R n)
@@ -621,10 +622,10 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh
       Lc)
     (hρL : Lc + 2 * (localPropagationRadius C2 / Real.sqrt (2 * Λ)) ≤ L n)
     (hCt : (Ctime : ℝ) ≤ Ct)
-    (hW : KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
+    (hW : PickedBallKappaSeed.KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
-    (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
+    (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnr : ∀ w : ℝ, (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
     (hclock : (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
@@ -691,7 +692,7 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh
     have hvv : 0 ≤ v - v' := by linarith [hv'.2]
     have hg' : 2 * (Ctime : ℝ) * max (((K n).toHistory.event j').incoming.flow.scalar v x) qthr *
         (v - v') ≤ 1 := by
-      unfold ScalarBackwardTimeGuard at hg
+      unfold DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardTimeGuard at hg
       have h2' := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hCt (by norm_num : (0 : ℝ) ≤ 2)) hMq) hvv
       linarith
@@ -712,4 +713,4 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh
 
 end GuardedPickSel
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

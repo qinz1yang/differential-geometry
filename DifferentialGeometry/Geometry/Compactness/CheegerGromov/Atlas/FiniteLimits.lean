@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Topology Set
 open scoped ContDiff
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -44,16 +44,16 @@ theorem exists_normalized_atlas_finite_subsequence
     ∃ (σ : ℕ → ℕ) (b : ι → E → E →L[ℝ] E →L[ℝ] ℝ), StrictMono σ ∧
       (∀ a, ContDiffOn ℝ (K - 1 : ℕ) (b a) (V a) ∧
         ∀ D : Set E, IsCompact D → D ⊆ V a →
-          MapCPConvergenceOn D (K - 1) (fun i => B a (σ i)) (b a)) ∧
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1) (fun i => B a (σ i)) (b a)) ∧
       (∀ j, ContDiffOn ℝ K (T j) (W j) ∧
         ∀ D : Set E, IsCompact D → D ⊆ W j →
-          MapCPConvergenceOn D K (fun i => Φ j (σ i)) (T j)) := by
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn D K (fun i => Φ j (σ i)) (T j)) := by
   have horder : K - 1 + 1 = K := Nat.sub_add_cancel hK
   have htransition : ∀ j, ∃ L : ℝ, ∀ᶠ i in atTop, ∀ r, r ≤ K + 1 →
       ∀ x ∈ W j, ‖iteratedFDeriv ℝ r (Φ j i) x‖ ≤ L := by
     intro j
     obtain ⟨Q, hQ, hQV, hmap⟩ := hbuffer j
-    refine MetricIsometry.exists_eventual_finite_isometry_jet_bound_of_compact_image
+    refine DifferentialGeometry.Geometry.Metric.Isometry.exists_eventual_finite_isometry_jet_bound_of_compact_image
       K (B (source j)) (B (target j)) (Φ j) (hW j) (hV (target j)) hQ hQV
       ((hB (source j)).mono fun _ hi => hi.mono (hWV j))
       (hB (target j)) (hΦ j) hmap ?_ (hsymm (target j)) ?_ ?_
@@ -67,7 +67,7 @@ theorem exists_normalized_atlas_finite_subsequence
       exact (hjets (source j)).mono fun _ hi x hx => hi q hq x (hWV j hx)
     · intro q _ hq
       exact (hjets (target j)).mono fun _ hi y hy => hi q hq y hy
-  apply exists_mixed_finite_order_subsequence_with_prescribed_limits (K - 1) K
+  apply Analysis.Calculus.Compactness.CountableFiniteJet.exists_mixed_finite_order_subsequence_with_prescribed_limits (K - 1) K
     hV hW B Φ T
   · simpa only [horder] using hB
   · exact hΦ
@@ -79,4 +79,4 @@ theorem exists_normalized_atlas_finite_subsequence
     exact ⟨L, hL.mono fun _ hi x hx => hi q hq x (hDW hx)⟩
   · exact hT
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas

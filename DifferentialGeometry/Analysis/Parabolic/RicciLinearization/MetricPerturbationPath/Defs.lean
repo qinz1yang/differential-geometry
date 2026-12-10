@@ -58,25 +58,20 @@ import all Mathlib.Topology.VectorBundle.Constructions
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
-    DifferentialGeometry.Analysis.Spectral.MetricRealization
+    DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Set Function MeasureTheory intervalIntegral Bundle DifferentialGeometry.Tensor0SBundle
+open Set Function MeasureTheory intervalIntegral Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Topology Manifold BigOperators ContDiff Matrix
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
-namespace RicciLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -88,10 +83,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 theorem ccTensorMultilinear_add (g : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g 0 2) (x : M) :
-    (ccTensorMultilinear (I := I) g (T + T') x : Tensor0SSpace 2 I x)
-      = (ccTensorMultilinear (I := I) g T x : Tensor0SSpace 2 I x)
-        + (ccTensorMultilinear (I := I) g T' x : Tensor0SSpace 2 I x) := by
-  unfold ccTensorMultilinear
+    (Mixed.ccTensorMultilinear (I := I) g (T + T') x : Tensor0SSpace 2 I x)
+      = (Mixed.ccTensorMultilinear (I := I) g T x : Tensor0SSpace 2 I x)
+        + (Mixed.ccTensorMultilinear (I := I) g T' x : Tensor0SSpace 2 I x) := by
+  unfold Mixed.ccTensorMultilinear
   rw [SmoothCcTensor.toSection_add]
   rfl
 
@@ -99,9 +94,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 theorem ccTensorModel_add (g : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g 0 2) (x : M) :
-    ccTensorModel (I := I) g (T + T') x =
-      ccTensorModel (I := I) g T x + ccTensorModel (I := I) g T' x := by
-  unfold ccTensorModel
+    Intrinsic.MetricRealization.Reconstruction.ccTensorModel (I := I) g (T + T') x =
+      Intrinsic.MetricRealization.Reconstruction.ccTensorModel (I := I) g T x + Intrinsic.MetricRealization.Reconstruction.ccTensorModel (I := I) g T' x := by
+  unfold Intrinsic.MetricRealization.Reconstruction.ccTensorModel
   rw [ccTensorMultilinear_add, Tensor0SSpace.toModel_add]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -110,7 +105,7 @@ theorem ccTensorBilinSymm_add (g : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
     ccTensorBilinSymm (I := I) g (T + T') x v w =
       ccTensorBilinSymm (I := I) g T x v w + ccTensorBilinSymm (I := I) g T' x v w := by
-  simp only [ccTensorBilinSymm_apply, ccTensorBilin_apply, ccTensorModel_add,
+  simp only [ccTensorBilinSymm_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, ccTensorModel_add,
     add_apply]
   ring
 
@@ -125,18 +120,18 @@ lemma ccTensorBilinSymm_convexPerturbation (g₀ : SmoothRiemannianMetric I M)
     ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) x v w =
       (1 - s) * ccTensorBilinSymm (I := I) g₀ T' x v w +
         s * ccTensorBilinSymm (I := I) g₀ T x v w := by
-  rw [convexPerturbation, ccTensorBilinSymm_add, ccTensorBilinSymm_smul,
-    ccTensorBilinSymm_smul]
+  rw [convexPerturbation, ccTensorBilinSymm_add, Intrinsic.MetricRealization.Reconstruction.ccTensorBilinSymm_smul,
+    Intrinsic.MetricRealization.Reconstruction.ccTensorBilinSymm_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem convexPerturbation_gFibreOpBound (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
-    metricCauchySchwarzBound (I := I) (M := M) g₀
+    DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s))
       ((1 - s) * δ' + s * δ) := by
   intro x v w
@@ -172,9 +167,9 @@ theorem convex_smallConstant_lt_one {δ δ' : ℝ} (hδ_lt : δ < 1) (hδ'_lt : 
 def realizedMetricPath (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     SmoothRiemannianMetric I M :=
   tensorSectionRealizeMetric (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s)
@@ -184,9 +179,9 @@ def realizedMetricPath (g₀ : SmoothRiemannianMetric I M)
 def realizedRicciPathValue (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (v w : TangentSpace I x) (s : ℝ) : ℝ :=
   ricciTensor (I := I)
     (realizedMetricPath (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
@@ -197,9 +192,9 @@ def realizedRicciPathValue (g₀ : SmoothRiemannianMetric I M)
 def linearizedRicciAt (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (v w : TangentSpace I x) (s₀ : ℝ) : ℝ :=
   deriv (realizedRicciPathValue (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x v w) s₀
 
@@ -207,11 +202,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 theorem convexPerturbation_gFibreOpBound_abs (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (s : ℝ) :
-    metricCauchySchwarzBound (I := I) (M := M) g₀
+    DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s))
       (|1 - s| * δ' + |s| * δ) := by
   intro x v w
@@ -235,8 +230,8 @@ theorem convexPerturbation_gFibreOpBound_abs (g₀ : SmoothRiemannianMetric I M)
 
 def metricPerturbationPathOnDomain (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (s : ℝ) (hs : |1 - s| * δ' + |s| * δ < 1) :
     SmoothRiemannianMetric I M :=
@@ -246,8 +241,8 @@ def metricPerturbationPathOnDomain (g₀ : SmoothRiemannianMetric I M)
 def metricPerturbationPathDomain {δ δ' : ℝ} : Set ℝ := {s : ℝ | |1 - s| * δ' + |s| * δ < 1}
 
 def metricPerturbationPath (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (s : ℝ) : SmoothRiemannianMetric I M :=
   if h : |1 - s| * δ' + |s| * δ < 1 then
@@ -256,19 +251,19 @@ def metricPerturbationPath (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcT
 
 def realizedRicciChartSum (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (x : M) (v w : TangentSpace I x) (s : ℝ) : ℝ :=
   ∑ i, ∑ k,
-    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i *
+    ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) k *
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) i *
       chartRicciTensor (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i k
         (extChartAt I x x)
 
 private local instance instCompleteSpaceE_keystone : CompleteSpace E :=
   FiniteDimensional.completeSpace ℝ E
 
-end RicciLinearization
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath

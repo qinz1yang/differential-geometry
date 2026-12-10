@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
@@ -25,7 +25,7 @@ variable (C1 C2 S : CompactCarrier.{u})
   (hS : S.kind = .withBoundary)
   [Nonempty C1.Carrier] [Nonempty C2.Carrier] [Nonempty S.Carrier]
   (B : MixedBoundaryCertificate C2) (ht : B.torusCount = 1)
-  (K : RelativeSphereCapping C2 S B) (E1 : BoundaryTori C1 1)
+  (K : RelativeSphereCapping C2 S B) (E1 : Geometrization.GraphPresentation.BoundaryTori C1 1)
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hr0 : ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2)
     (boundaryPortLeftCollar C1 C2 hC1 hC2 E1)
@@ -54,14 +54,14 @@ theorem boundaryCappingLeft_avoidsClosedCaps (x : C1.Carrier) :
     hr0 hr1).injective hz
   have hr := Quotient.exact he
   change (P0).gluing.rel (Sum.inr (B.sphere i (z, halfZero))) (Sum.inl x) at hr
-  rcases (TorusPairing.gluing_rel_iff (P0)
+  rcases (Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff (P0)
     (Sum.inr (B.sphere i (z, halfZero))) (Sum.inl x)).mp hr with he | ⟨j, t, h | h⟩
   · exact Sum.inr_ne_inl he
   · exact Sum.inr_ne_inl h.1
   · have he : B.sphere i (z, halfZero) =
         (boundaryCappingTori C2 B ht).torusMap 0 (f t) := Sum.inr_injective h.2
     unfold boundaryCappingTori at he
-    rw [BoundaryTori.torusMap_cast] at he
+    rw [Geometrization.GraphPresentation.BoundaryTori.torusMap_cast] at he
     have htor : B.tori.torusMap (Fin.cast ht.symm 0) (f t) ∈
         (B.tori.collar (Fin.cast ht.symm 0)).target :=
       (B.tori.collar (Fin.cast ht.symm 0)).map_source (by
@@ -91,7 +91,7 @@ theorem boundaryCappingLeft_memChartInterior
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -110,7 +110,7 @@ theorem restoredPlugCoreInterior
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
       (PlaneLift.{u} × Circle) M.Carrier ∞)
     (K : CompactCarrier.{u}) (hK : K.kind = .withBoundary)
-    (ι : K.Carrier → M.Carrier) (Γ : BoundaryTori K 1)
+    (ι : K.Carrier → M.Carrier) (Γ : Geometrization.GraphPresentation.BoundaryTori K 1)
     (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     let C := E.plugComponentCutCarrier h hlin d hs heq hc hn i
     let S := E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i
@@ -183,4 +183,4 @@ theorem restoredPlugCoreInterior
   exact (hcore _).trans ((congrArg H
     (boundaryCappingCore_left K C S hK rfl rfl B rfl Ki Γ f hr0 hr1 k)).trans (hleft k))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

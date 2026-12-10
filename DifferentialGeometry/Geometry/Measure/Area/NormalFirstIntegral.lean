@@ -17,8 +17,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -53,7 +52,7 @@ private theorem exists_disk_orthonormal_basis
     intro i j
     rw [← MetricFiberData.toCore_inner data]
     exact ob.inner_eq_ite i j
-  let metricData := tangentMetricData (I := 𝓘(ℝ, ℂ)) gD q
+  let metricData := TensorInner.Fiber.tangentMetricData (I := 𝓘(ℝ, ℂ)) gD q
   have hdim : Module.finrank ℝ ℂ = 2 := by
     rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
   obtain ⟨b, hb⟩ := @hBasis ℂ
@@ -61,7 +60,7 @@ private theorem exists_disk_orthonormal_basis
     (inferInstance : FiniteDimensional ℝ ℂ) metricData.metric hdim
   refine ⟨b, ?_⟩
   intro i j
-  exact (TangentMetricData.realizes_inner metricData (b i) (b j)).symm.trans (hb i j)
+  exact (TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner metricData (b i) (b j)).symm.trans (hb i j)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -134,13 +133,13 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
   intro X hX hXc hvelocity
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
   let G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M :=
-    fun t => Diffeomorph.pullbackMetric g (Φ t)
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)
   let Q : ℂ → ℝ := diskMapGramMetricVariationDensity G 0 U
-  let T := RealTimeInterval.univ 0
+  let T := Analysis.TimeInterval.RealTimeInterval.univ 0
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have hconstant : MetricFamilySmoothOn T (fun _ : ℝ => g) :=
-    metricFamilySmoothOn_stationary g T
-  have hfamily : MetricFamilySmoothOn T G :=
+  have hconstant : Family.MetricFamilySmoothOn T (fun _ : ℝ => g) :=
+    Family.metricFamilySmoothOn_stationary g T
+  have hfamily : Family.MetricFamilySmoothOn T G :=
     metricFamilySmoothOn_parameterPullback hconstant isOpen_univ
       (Diffeomorph.contMDiff_compactSupportFlow X hX hXc).contMDiffOn
       T rfl (fun _ _ => ⟨mem_univ _, mem_univ _⟩)

@@ -14,7 +14,7 @@ open CategoryTheory Opposite Simplicial
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 def simplexBoundarySet (n : ℕ) : Set (SimplexCategory.toTop.{u}.obj ⦋n⦌) :=
   {p | ∃ i : Fin (n + 1), (p.down : Convexity.StdSimplex ℝ (Fin (n + 1))).weights i = 0}
@@ -196,4 +196,4 @@ theorem range_toTopHomeo_boundary (n : ℕ) :
     refine ⟨x, ?_⟩
     exact congrArg ULift.down hx
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

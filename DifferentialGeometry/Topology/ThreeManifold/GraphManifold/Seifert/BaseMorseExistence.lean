@@ -68,7 +68,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Thin
 
@@ -146,7 +146,7 @@ private theorem exists_quadratic_chart_of_isInteriorPoint {H : Type} [Topologica
       (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) q q) =
       chartHessianAt (fun y => f ((extChartAt I p).symm y)) (extChartAt I p p) :=
     DifferentialGeometry.Morse.chartHessianAt_openRestriction I U f q
-  have hsum := DifferentialGeometry.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ hndU.2
+  have hsum := DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ hndU.2
   rw [hhess, finrank_euclideanSpace_fin] at hsum
   have hU : Nonempty U := ⟨q⟩
   let ι : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) I U M ∞ :=
@@ -203,17 +203,17 @@ end Levels
 
 section Assembly
 
-private theorem exists_baseMorseData_of_morse {B : CompactSurface.{0}} {r : B.Carrier → ℝ}
-    (hr : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ r) (hnonneg : ∀ x, 0 ≤ r x)
-    (hzero : ∀ x, r x = 0 ↔ (SurfaceModel.model B.kind).IsBoundaryPoint x)
-    (hcrit : ∀ x, IsCriticalPointAt (SurfaceModel.model B.kind) r x →
-      (SurfaceModel.model B.kind).IsInteriorPoint x ∧
-        IsNondegenerateCriticalPointAt (SurfaceModel.model B.kind) r x)
-    (hfin : {x | IsCriticalPointAt (SurfaceModel.model B.kind) r x}.Finite)
-    (hinj : InjOn r {x | IsCriticalPointAt (SurfaceModel.model B.kind) r x}) :
+private theorem exists_baseMorseData_of_morse {B : Geometrization.GraphPresentation.CompactSurface.{0}} {r : B.Carrier → ℝ}
+    (hr : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ r) (hnonneg : ∀ x, 0 ≤ r x)
+    (hzero : ∀ x, r x = 0 ↔ (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsBoundaryPoint x)
+    (hcrit : ∀ x, IsCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) r x →
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint x ∧
+        IsNondegenerateCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) r x)
+    (hfin : {x | IsCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) r x}.Finite)
+    (hinj : InjOn r {x | IsCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) r x}) :
     Nonempty (BaseMorseData B) := by
   classical
-  set I := SurfaceModel.model B.kind
+  set I := Geometrization.GraphPresentation.SurfaceModel.model B.kind
   set Cs := hfin.toFinset
   set Cv := Cs.image r
   have hmemCs (x : B.Carrier) : x ∈ Cs ↔ IsCriticalPointAt I r x := hfin.mem_toFinset
@@ -366,14 +366,14 @@ private theorem exists_baseMorseData_of_morse {B : CompactSurface.{0}} {r : B.Ca
       rw [hset, show χ.toOpenPartialHomeomorph 0 = p from hχ0] at h
       exact h
 
-private theorem exists_excellent (B : CompactSurface.{0}) :
-    ∃ r : B.Carrier → ℝ, ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ r ∧
-      (∀ x, 0 ≤ r x) ∧ (∀ x, r x = 0 ↔ (SurfaceModel.model B.kind).IsBoundaryPoint x) ∧
-      (∀ x, IsCriticalPointAt (SurfaceModel.model B.kind) r x →
-        (SurfaceModel.model B.kind).IsInteriorPoint x ∧
-          IsNondegenerateCriticalPointAt (SurfaceModel.model B.kind) r x) ∧
-      {x | IsCriticalPointAt (SurfaceModel.model B.kind) r x}.Finite ∧
-      InjOn r {x | IsCriticalPointAt (SurfaceModel.model B.kind) r x} := by
+private theorem exists_excellent (B : Geometrization.GraphPresentation.CompactSurface.{0}) :
+    ∃ r : B.Carrier → ℝ, ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ r ∧
+      (∀ x, 0 ≤ r x) ∧ (∀ x, r x = 0 ↔ (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsBoundaryPoint x) ∧
+      (∀ x, IsCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) r x →
+        (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint x ∧
+          IsNondegenerateCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) r x) ∧
+      {x | IsCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) r x}.Finite ∧
+      InjOn r {x | IsCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) r x} := by
   obtain ⟨⟨k, C, top, charts, smooth, t2, compact, sc⟩, conn⟩ := B
   cases k with
   | withBoundary =>
@@ -412,7 +412,7 @@ private theorem exists_excellent (B : CompactSurface.{0}) :
     exact iff_of_false (hgpos x (mem_univ x)).ne'
       (((𝓡 2).isInteriorPoint_iff_not_isBoundaryPoint x).mp (hint x))
 
-private theorem exists_baseMorseData_of_small (B : CompactSurface.{0}) :
+private theorem exists_baseMorseData_of_small (B : Geometrization.GraphPresentation.CompactSurface.{0}) :
     Nonempty (BaseMorseData B) := by
   obtain ⟨r, hr, hnn, hzero, hcrit, hfin, hinj⟩ := exists_excellent B
   exact exists_baseMorseData_of_morse hr hnn hzero hcrit hfin hinj
@@ -450,45 +450,45 @@ private theorem isCriticalPointAt_comp_diffeomorph_iff' {E H M E' H' N : Type*}
     simp only [IsCriticalPointAt, mfderiv_zero_of_not_mdifferentiableAt hf,
       mfderiv_zero_of_not_mdifferentiableAt hfc]
 
-private def shrinkSurface (B : CompactSurface.{u}) : CompactSurface.{0} :=
+private def shrinkSurface (B : Geometrization.GraphPresentation.CompactSurface.{u}) : Geometrization.GraphPresentation.CompactSurface.{0} :=
   letI : Small.{0} B.Carrier :=
-    ChartedSpace.small_of_compactSpace (SurfaceModel.Space B.kind) B.Carrier
+    ChartedSpace.small_of_compactSpace (Geometrization.GraphPresentation.SurfaceModel.Space B.kind) B.Carrier
   let h : Shrink.{0} B.Carrier ≃ₜ B.Carrier := (Shrink.homeomorph B.Carrier).symm
   letI := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := SurfaceModel.Space B.kind) h
+    (H := Geometrization.GraphPresentation.SurfaceModel.Space B.kind) h
   { kind := B.kind
     Carrier := Shrink.{0} B.Carrier
     charts := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace h
     smooth := DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := SurfaceModel.model B.kind) h
+      (I := Geometrization.GraphPresentation.SurfaceModel.model B.kind) h
     hausdorff := h.isEmbedding.t2Space
     compact := h.symm.compactSpace
     secondCountable := h.isInducing.secondCountableTopology
     connected := h.symm.surjective.connectedSpace h.symm.continuous }
 
-private instance instChartedSpaceShrink (B : CompactSurface.{u}) :
-    ChartedSpace (SurfaceModel.Space B.kind) (shrinkSurface B).Carrier :=
+private instance instChartedSpaceShrink (B : Geometrization.GraphPresentation.CompactSurface.{u}) :
+    ChartedSpace (Geometrization.GraphPresentation.SurfaceModel.Space B.kind) (shrinkSurface B).Carrier :=
   (shrinkSurface B).charts
 
-private instance instIsManifoldShrink (B : CompactSurface.{u}) :
-    IsManifold (SurfaceModel.model B.kind) ∞ (shrinkSurface B).Carrier :=
+private instance instIsManifoldShrink (B : Geometrization.GraphPresentation.CompactSurface.{u}) :
+    IsManifold (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (shrinkSurface B).Carrier :=
   (shrinkSurface B).smooth
 
-private def shrinkHomeomorph (B : CompactSurface.{u}) :
+private def shrinkHomeomorph (B : Geometrization.GraphPresentation.CompactSurface.{u}) :
     (shrinkSurface B).Carrier ≃ₜ B.Carrier :=
   letI : Small.{0} B.Carrier :=
-    ChartedSpace.small_of_compactSpace (SurfaceModel.Space B.kind) B.Carrier
+    ChartedSpace.small_of_compactSpace (Geometrization.GraphPresentation.SurfaceModel.Space B.kind) B.Carrier
   (Shrink.homeomorph B.Carrier).symm
 
-private def shrinkDiffeomorph (B : CompactSurface.{u}) :
-    Diffeomorph (SurfaceModel.model B.kind) (SurfaceModel.model B.kind)
+private def shrinkDiffeomorph (B : Geometrization.GraphPresentation.CompactSurface.{u}) :
+    Diffeomorph (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
       (shrinkSurface B).Carrier B.Carrier ∞ :=
   DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (shrinkHomeomorph B)
 
-theorem exists_baseMorseData (B : CompactSurface.{u}) : Nonempty (BaseMorseData B) := by
+theorem exists_baseMorseData (B : Geometrization.GraphPresentation.CompactSurface.{u}) : Nonempty (BaseMorseData B) := by
   classical
   obtain ⟨D₀⟩ := exists_baseMorseData_of_small (shrinkSurface B)
-  let I := SurfaceModel.model B.kind
+  let I := Geometrization.GraphPresentation.SurfaceModel.model B.kind
   let h := shrinkHomeomorph B
   let Φ := shrinkDiffeomorph B
   let f : B.Carrier → ℝ := fun x => D₀.f (h.symm x)
@@ -530,14 +530,14 @@ theorem exists_baseMorseData (B : CompactSurface.{u}) : Nonempty (BaseMorseData 
     have hc : IsCriticalPointAt I D₀.f (h.symm x) := (hcrit' x).mp hcx
     have hu := D₀.field_unit i (h.symm x) (abs_lt.mpr
       ⟨by linarith [hi.1, D₀.κ_pos], by linarith [hi.2, D₀.κ_pos]⟩)
-    have hz : mfderiv (SurfaceModel.model (shrinkSurface B).kind) 𝓘(ℝ, ℝ) D₀.f (h.symm x) = 0 :=
+    have hz : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model (shrinkSurface B).kind) 𝓘(ℝ, ℝ) D₀.f (h.symm x) = 0 :=
       hc
     rw [hz] at hu
     have h01 : (0 : ℝ) = 1 := hu
     norm_num at h01
   obtain ⟨V, hV, hVK⟩ := DifferentialGeometry.Topology.Morse.exists_unitSpeedVectorField_on_compact_of_interior
-    (E := EuclideanSpace ℝ (Fin 2)) (H := SurfaceModel.Space B.kind) (M := B.Carrier)
-    (SurfaceModel.model B.kind) hf hK hKint hKreg
+    (E := EuclideanSpace ℝ (Fin 2)) (H := Geometrization.GraphPresentation.SurfaceModel.Space B.kind) (M := B.Carrier)
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind) hf hK hKint hKreg
   refine ⟨{
     f := f
     smooth := hf
@@ -602,14 +602,14 @@ end Shrink
 
 namespace BaseMorseData
 
-variable {B : CompactSurface.{u}}
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}}
 
 private theorem exists_level_zero_eq (D : BaseMorseData B) {a : ℝ} (ha : 0 < a)
     (haD : a < D.level 0) :
     ∃ D' : BaseMorseData B, D'.f = D.f ∧ D'.crit = D.crit ∧ D'.level 0 = a ∧
       ∀ i, ∃ j, D'.level j = D.level i := by
   classical
-  let I := SurfaceModel.model B.kind
+  let I := Geometrization.GraphPresentation.SurfaceModel.model B.kind
   let level' : Fin (D.m + 1 + 1) → ℝ := Fin.cons a D.level
   have hmono : StrictMono level' := Fin.strictMono_cons.mpr
     ⟨fun j => haD.trans_le (D.level_strictMono.monotone (Fin.zero_le j)), D.level_strictMono⟩
@@ -647,8 +647,8 @@ private theorem exists_level_zero_eq (D : BaseMorseData B) {a : ℝ} (ha : 0 < a
       have h01 : (0 : ℝ) = 1 := hu
       norm_num at h01
   obtain ⟨V, hV, hVK⟩ := DifferentialGeometry.Topology.Morse.exists_unitSpeedVectorField_on_compact_of_interior
-    (E := EuclideanSpace ℝ (Fin 2)) (H := SurfaceModel.Space B.kind) (M := B.Carrier)
-    (SurfaceModel.model B.kind) D.smooth hK hKint hKreg
+    (E := EuclideanSpace ℝ (Fin 2)) (H := Geometrization.GraphPresentation.SurfaceModel.Space B.kind) (M := B.Carrier)
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind) D.smooth hK hKint hKreg
   refine ⟨{
     f := D.f
     smooth := D.smooth
@@ -703,4 +703,4 @@ private theorem exists_level_zero_eq (D : BaseMorseData B) {a : ℝ} (ha : 0 < a
 
 end BaseMorseData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

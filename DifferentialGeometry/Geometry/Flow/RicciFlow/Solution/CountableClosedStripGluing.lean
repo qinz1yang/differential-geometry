@@ -19,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem metric_eq_on_earlier_strip
     (depth : ℕ → ℝ) (hmono : Monotone depth)
-    (S : ℕ → SolutionFamily (I := I) (M := M))
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hnext : ∀ n, ∀ t ∈ Icc (-depth n) 0,
       (S (n + 1)).metric t = (S n).metric t)
     {n m : ℕ} (hnm : n ≤ m) {t : ℝ} (ht : t ∈ Icc (-depth n) 0) :
@@ -31,21 +31,21 @@ private theorem metric_eq_on_earlier_strip
 theorem exists_solution_of_coherent_closed_strips
     (depth : ℕ → ℝ) (hdepth : ∀ n, 0 < depth n) (hmono : Monotone depth)
     (hcofinal : Tendsto depth atTop atTop)
-    (S : ℕ → SolutionFamily (I := I) (M := M))
-    (hS : ∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le)))
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : ∀ n, IsSolutionOn (S n) (Analysis.TimeInterval.RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le)))
     (hnext : ∀ n, ∀ t ∈ Icc (-depth n) 0,
       (S (n + 1)).metric t = (S n).metric t) :
-    ∃ G : SolutionFamily (I := I) (M := M),
-      IsSolutionOn G (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
+    ∃ G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M),
+      IsSolutionOn G (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
       (∀ n, ∀ t ∈ Icc (-depth n) 0, G.metric t = (S n).metric t) ∧
-      (∀ n, IsSolutionOn G (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le))) ∧
+      (∀ n, IsSolutionOn G (Analysis.TimeInterval.RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le))) ∧
       G.metric 0 = (S 0).metric 0 := by
   classical
   have hcover (t : ℝ) : ∃ n : ℕ, -depth n < t := by
     obtain ⟨n,hn⟩ := (hcofinal.eventually_gt_atTop (-t)).exists
     exact ⟨n,by linarith⟩
   choose index hindex using hcover
-  let G : SolutionFamily (I := I) (M := M) :=
+  let G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := fun t => (S (index t)).metric t }
   have hmatch (n : ℕ) (t : ℝ) (ht : t ∈ Icc (-depth n) 0) :
       G.metric t = (S n).metric t := by
@@ -55,14 +55,14 @@ theorem exists_solution_of_coherent_closed_strips
       (le_max_left (index t) n) hi).symm.trans
         (metric_eq_on_earlier_strip depth hmono S hnext
           (le_max_right (index t) n) ht)
-  have hrestr (n : ℕ) : IsSolutionOn G (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le)) :=
+  have hrestr (n : ℕ) : IsSolutionOn G (Analysis.TimeInterval.RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le)) :=
     IsSolutionOn.congr_metric (g := (S n).metric) (h := G.metric)
       (hS n) (fun t ht => (hmatch n t ht).symm)
   refine ⟨G,?_,hmatch,hrestr,hmatch 0 0 ⟨neg_nonpos.mpr (hdepth 0).le,le_rfl⟩⟩
   apply isSolutionOn_of_local_time_restrictions G
   intro t ht
   refine ⟨Ioi (-depth (index t)),isOpen_Ioi,hindex t,
-    RealTimeInterval.closed (-depth (index t)) 0
+    Analysis.TimeInterval.RealTimeInterval.closed (-depth (index t)) 0
       (neg_nonpos.mpr (hdepth (index t)).le),?_,?_,hrestr (index t)⟩
   · intro u hu
     exact ⟨hu.2.le,hu.1⟩
@@ -74,16 +74,16 @@ variable [SigmaCompactSpace M]
 theorem exists_complete_solution_of_coherent_closed_strips
     (depth : ℕ → ℝ) (hdepth : ∀ n, 0 < depth n) (hmono : Monotone depth)
     (hcofinal : Tendsto depth atTop atTop)
-    (S : ℕ → SolutionFamily (I := I) (M := M))
-    (hS : ∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le)))
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : ∀ n, IsSolutionOn (S n) (Analysis.TimeInterval.RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le)))
     (hnext : ∀ n, ∀ t ∈ Icc (-depth n) 0,
       (S (n + 1)).metric t = (S n).metric t)
     (hcomplete : ∀ n, ∀ t ∈ Icc (-depth n) 0,
       RiemannianMetricComplete ((S n).metric t)) :
-    ∃ G : SolutionFamily (I := I) (M := M),
-      IsSolutionOn G (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
+    ∃ G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M),
+      IsSolutionOn G (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
       (∀ n, ∀ t ∈ Icc (-depth n) 0, G.metric t = (S n).metric t) ∧
-      (∀ n, IsSolutionOn G (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le))) ∧
+      (∀ n, IsSolutionOn G (Analysis.TimeInterval.RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le))) ∧
       G.metric 0 = (S 0).metric 0 ∧
       ∀ t ≤ 0, RiemannianMetricComplete (G.metric t) := by
   obtain ⟨G,hG,hmatch,hrestr,hzero⟩ :=

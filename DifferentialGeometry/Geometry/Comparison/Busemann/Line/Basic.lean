@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Filter Manifold Set Topology
 open scoped ENNReal Manifold
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry
+
+namespace Comparison.Busemann.Line
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,8 +26,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 section BusemannLine
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [ConnectedSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
@@ -57,7 +57,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 private theorem line_dist_real
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ)
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     ⦃s t : ℝ⦄ (hst : s ≤ t) :
     (riemannianEDist I (γ s) (γ t)).toReal = t - s := by
   rw [hγ.edist_eq hst, ENNReal.toReal_ofReal (sub_nonneg.mpr hst)]
@@ -66,9 +66,9 @@ namespace IsMinimizingLine
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
-theorem busemann_add_reverse_nonneg
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine.busemann_add_reverse_nonneg
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ) (x : M) :
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ) (x : M) :
     0 ≤ busemann (I := I) γ x +
       busemann (I := I) (fun t : ℝ ↦ γ (-t)) x := by
   have hlim : Tendsto
@@ -99,9 +99,9 @@ theorem busemann_add_reverse_nonneg
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
-theorem busemann_add_reverse_at_zero
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine.busemann_add_reverse_at_zero
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ) :
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ) :
     busemann (I := I) γ (γ 0) +
       busemann (I := I) (fun t : ℝ ↦ γ (-t)) (γ 0) = 0 := by
   have hpos : busemann (I := I) γ (γ 0) = 0 := by
@@ -112,9 +112,9 @@ theorem busemann_add_reverse_at_zero
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] in
-theorem busemann_add_reverse_on_line
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine.busemann_add_reverse_on_line
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ) (t : ℝ) :
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ) (t : ℝ) :
     busemann (I := I) γ (γ t) +
       busemann (I := I) (fun s : ℝ ↦ γ (-s)) (γ t) = 0 := by
   by_cases ht : 0 ≤ t
@@ -127,7 +127,7 @@ theorem busemann_add_reverse_on_line
       rw [Manifold.riemannianEDist_comm]
       simpa only [sub_zero] using line_dist_real (I := I) hγ ht
     have hupper := busemann_sub_le (I := I) hγ.negative_ray (γ t) (γ 0)
-    have hnonneg := busemann_add_reverse_nonneg (I := I) hγ (γ t)
+    have hnonneg := Geodesic.Minimizing.Line.IsMinimizingLine.busemann_add_reverse_nonneg (I := I) hγ (γ t)
     rw [hpos] at hnonneg
     rw [hneg_zero, hdist, sub_zero] at hupper
     linarith
@@ -141,7 +141,7 @@ theorem busemann_add_reverse_on_line
     have hdist : (riemannianEDist I (γ t) (γ 0)).toReal = -t := by
       simpa only [zero_sub] using line_dist_real (I := I) hγ ht'
     have hupper := busemann_sub_le (I := I) hγ.positive_ray (γ t) (γ 0)
-    have hnonneg := busemann_add_reverse_nonneg (I := I) hγ (γ t)
+    have hnonneg := Geodesic.Minimizing.Line.IsMinimizingLine.busemann_add_reverse_nonneg (I := I) hγ (γ t)
     rw [hneg] at hnonneg
     rw [hpos_zero, hdist, sub_zero] at hupper
     linarith
@@ -150,9 +150,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-theorem busemann_apply_line
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine.busemann_apply_line
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ) (t : ℝ) :
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ) (t : ℝ) :
     busemann (I := I) γ (γ t) = -t := by
   have hvalue (n : ℕ) (hn : t ≤ (n : ℝ)) : busemannApprox (I := I) γ n (γ t) = -t := by
     rw [busemannApprox, riemannianEDist_comm, hγ.edist_eq hn,
@@ -173,6 +173,6 @@ end IsMinimizingLine
 
 end BusemannLine
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+end Comparison.Busemann.Line
+
+end DifferentialGeometry.Geometry

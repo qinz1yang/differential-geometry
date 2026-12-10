@@ -27,8 +27,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
@@ -65,10 +64,10 @@ theorem rmDiffLowAt_standard (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
     rmDiffLowAt (I := I) g₁ g₂ x
         (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z W) =
       metricRm13At (I := I) g₁ x
-          (dualToCotangent (I := I) (tangentFlatLinear (I := I) g₁ x W))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g₁ x W))
           (DifferentialGeometry.Geometry.Curvature.vec3 (I := I) X Y Z) -
         metricRm13At (I := I) g₂ x
-          (dualToCotangent (I := I) (tangentFlatLinear (I := I) g₁ x W))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g₁ x W))
           (DifferentialGeometry.Geometry.Curvature.vec3 (I := I) X Y Z) := by
   have hsub : rmDiffLowAt (I := I) g₁ g₂ x
         (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z W) =
@@ -97,12 +96,12 @@ end Carriers
 section Norms
 
 def rmDiffSq (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) : Real :=
-  normSq0S (I := I) g₁ x 4 (rmDiffLowAt (I := I) g₁ g₂ x)
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (rmDiffLowAt (I := I) g₁ g₂ x)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rmDiffSq_def (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     rmDiffSq (I := I) g₁ g₂ x =
-      normSq0S (I := I) g₁ x 4 (rmDiffLowAt (I := I) g₁ g₂ x) := rfl
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (rmDiffLowAt (I := I) g₁ g₂ x) := rfl
 
 end Norms
 
@@ -113,10 +112,10 @@ variable [I.Boundaryless]
 omit [SigmaCompactSpace M] in
 theorem riemannCurvature04DiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
     {BP : Real}
-    (hP : normSq0S (I := I) g₁ x 4
+    (hP : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
       (CovariantDerivative.riemannCurvature04At (I := I) g₁
         (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x) ≤ BP) :
-    normSq0S (I := I) g₁ x 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
         (metricRm04At (I := I) g₁ x - metricRm04At (I := I) g₂ x) ≤
       2 * rmDiffSq (I := I) g₁ g₂ x +
         2 * (Module.finrank Real E : Real) ^ 6 * BP *
@@ -167,19 +166,19 @@ theorem riemannCurvature04DiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x 
     simp only [Tensor0SSpace.eval_sub] at hg
     rw [hg]
     ring
-  have hadd := normSq0S_add_le (I := I) g₁ x 4
+  have hadd := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_add_le (I := I) g₁ x 4
     (rmDiffLowAt (I := I) g₁ g₂ x)
     (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A)
-  have hlow := DifferentialGeometry.Tensor0SBundle.normSq0S_lowerTri_le (I := I) g₁
+  have hlow := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.normSq0S_lowerTri_le (I := I) g₁
     (metricDiffAt (I := I) g₁ g₂ x) A
   have hP' :
-      normSq0S (I := I) g₁ x 4
-          (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) ≤ BP := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
+          (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x) A) ≤ BP := by
     have heq :
-        lowerTri (I := I) (metricTensorField (I := I) g₁ x) A = P := by
+        lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x) A = P := by
       refine ContinuousMultilinearMap.ext fun v => ?_
       change Tensor0SSpace.eval
-          (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) v =
+          (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x) A) v =
         Tensor0SSpace.eval P v
       have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
         funext i
@@ -188,24 +187,24 @@ theorem riemannCurvature04DiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x 
       change Tensor0SSpace.eval P
         (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) = _ at hmix
       rw [hv, lowerTri_apply, hmix]
-      have hmetric := metricTensorField_apply (I := I) g₁ x
+      have hmetric := MetricCompatibility.Tensor.metricTensorField_apply (I := I) g₁ x
         (fun a : Fin 2 => if a = 0 then ((A (v 0)) (v 1)) (v 2) else v 3)
-      change Tensor0SSpace.eval (metricTensorField (I := I) g₁ x) _ = _ at hmetric
+      change Tensor0SSpace.eval (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x) _ = _ at hmetric
       exact hmetric
     rw [heq]
     exact hP
   have hmetric0 : 0 ≤ metricDiffSq (I := I) g₁ g₂ x := by
     rw [metricDiffSq_def]
-    exact normSq0S_nonneg (I := I) g₁ x 2 _
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g₁ x 2 _
   have hprod :
-      normSq0S (I := I) g₁ x 2 (metricDiffAt (I := I) g₁ g₂ x) *
-          normSq0S (I := I) g₁ x 4
-            (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) ≤
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 2 (metricDiffAt (I := I) g₁ g₂ x) *
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
+            (lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x) A) ≤
         metricDiffSq (I := I) g₁ g₂ x * BP := by
     rw [metricDiffSq_def]
-    exact mul_le_mul_of_nonneg_left hP' (normSq0S_nonneg (I := I) g₁ x 2 _)
+    exact mul_le_mul_of_nonneg_left hP' (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g₁ x 2 _)
   have hlow' :
-      normSq0S (I := I) g₁ x 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
           (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) ≤
         (Module.finrank Real E : Real) ^ 6 *
           (metricDiffSq (I := I) g₁ g₂ x * BP) := by
@@ -213,18 +212,18 @@ theorem riemannCurvature04DiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x 
     exact mul_le_mul_of_nonneg_left hprod (by positivity)
   rw [hsplit]
   calc
-    normSq0S (I := I) g₁ x 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
         (rmDiffLowAt (I := I) g₁ g₂ x +
           lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A)
-        ≤ 2 * normSq0S (I := I) g₁ x 4 (rmDiffLowAt (I := I) g₁ g₂ x) +
-          2 * normSq0S (I := I) g₁ x 4
+        ≤ 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (rmDiffLowAt (I := I) g₁ g₂ x) +
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
             (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) := hadd
     _ ≤ 2 * rmDiffSq (I := I) g₁ g₂ x +
           2 * ((Module.finrank Real E : Real) ^ 6 *
             (BP * metricDiffSq (I := I) g₁ g₂ x)) := by
       rw [rmDiffSq_def]
       have hscaled :
-          2 * normSq0S (I := I) g₁ x 4
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
               (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) ≤
             2 * ((Module.finrank Real E : Real) ^ 6 *
               (BP * metricDiffSq (I := I) g₁ g₂ x)) := by
@@ -241,9 +240,9 @@ theorem ricciDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
     (V : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x) {B : Real}
     (htr : metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x =
       metricTraceFirstTwo0STensor (I := I) g₁ V)
-    (hV : normSq0S (I := I) g₁ x 4 V ≤
+    (hV : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 V ≤
       rmDiffSq (I := I) g₁ g₂ x + B * metricDiffSq (I := I) g₁ g₂ x) :
-    normSq0S (I := I) g₁ x 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 2
         (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) ≤
       (Module.finrank Real E : Real) ^ 4 *
         (rmDiffSq (I := I) g₁ g₂ x + B * metricDiffSq (I := I) g₁ g₂ x) := by
@@ -253,13 +252,13 @@ theorem ricciDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
 
 omit [SigmaCompactSpace M] in
 theorem ricciDriftSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
-    normSq0S (I := I) g₁ x 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
         (ricciDrift (I := I) g₁ x - ricciDrift (I := I) g₂ x) ≤
       32 * (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g₁ x 2
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 2
             (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) *
-          normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x) +
-        normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x) +
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
           rmDiffSq (I := I) g₁ g₂ x) := by
   let U : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     lowerTri (I := I)
@@ -283,7 +282,7 @@ theorem ricciDriftSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     rw [lowerTri_apply]
     simp
   have hVeq : rmDiffLowAt (I := I) g₁ g₂ x =
-      lowerTri (I := I) (metricTensorField (I := I) g₁ x)
+      lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g₁ x)
         (riemannOp (metricCov (I := I) g₁) x - riemannOp (metricCov (I := I) g₂) x) := by
     rw [rmDiffLowAt, ← lowerTri_riemannOp_eq_riemannCurvature04At (I := I) g₁ g₁ x,
       ← lowerTri_riemannOp_eq_riemannCurvature04At (I := I) g₁ g₂ x,
@@ -292,18 +291,18 @@ theorem ricciDriftSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     (metricRicciAt (I := I) g₂ x)
     (riemannOp (metricCov (I := I) g₁) x - riemannOp (metricCov (I := I) g₂) x)
   rw [← hVeq, ← rmDiffSq_def] at hV0
-  have hU : normSq0S (I := I) g₁ x 4 (driftSlots (I := I) U) ≤
+  have hU : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (driftSlots (I := I) U) ≤
       16 * (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g₁ x 2
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 2
             (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) *
-          normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x)) := by
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x)) := by
     refine (driftSlotsSq_le (I := I) g₁ U).trans ?_
     rw [lowerTri_riemannOp_self_eq_metricRm04At] at hU0
     simpa only [mul_assoc] using
       mul_le_mul_of_nonneg_left hU0 (by norm_num : (0 : Real) ≤ 16)
-  have hV : normSq0S (I := I) g₁ x 4 (driftSlots (I := I) V) ≤
+  have hV : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (driftSlots (I := I) V) ≤
       16 * (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
           rmDiffSq (I := I) g₁ g₂ x) := by
     refine (driftSlotsSq_le (I := I) g₁ V).trans ?_
     simpa only [mul_assoc] using
@@ -312,23 +311,23 @@ theorem ricciDriftSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
       driftSlots (I := I) U + driftSlots (I := I) V := by
     rw [ricciDrift, ricciDrift, driftSlots_sub,
       DifferentialGeometry.Analysis.lowerTri_sub, driftSlots_add]
-  have houter := normSq0S_add_le (I := I) g₁ x 4
+  have houter := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_add_le (I := I) g₁ x 4
     (driftSlots (I := I) U) (driftSlots (I := I) V)
   rw [hdrift]
-  change normSq0S (I := I) g₁ x 4
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
       (driftSlots (I := I) U + driftSlots (I := I) V) ≤ _
   calc
-    normSq0S (I := I) g₁ x 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
         (driftSlots (I := I) U + driftSlots (I := I) V) ≤
-      2 * normSq0S (I := I) g₁ x 4 (driftSlots (I := I) U) +
-        2 * normSq0S (I := I) g₁ x 4 (driftSlots (I := I) V) := houter
+      2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (driftSlots (I := I) U) +
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (driftSlots (I := I) V) := houter
     _ ≤
       2 * (16 * (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g₁ x 2
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 2
             (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) *
-          normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x))) +
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x))) +
       2 * (16 * (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
           rmDiffSq (I := I) g₁ g₂ x)) := by
         exact add_le_add
           (mul_le_mul_of_nonneg_left hU (by norm_num))

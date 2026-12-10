@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (gramMatrixAt
     gramMatrixAt_inv_isHermitian
     gramMatrixAt_inv_posSemidef
@@ -28,26 +28,22 @@ open DifferentialGeometry.TensorMetric
     tensorInnerPointwise_symm
     tensorInnerPointwise_zero_left
     tensorInnerPointwise_zero_right)
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -66,9 +62,9 @@ noncomputable def tensorCovDerivPointwiseInner
     (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
       tensorInnerPointwise (I := I) (M := M) g r s x
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s T x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)))
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)))
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -82,11 +78,11 @@ lemma tensorCovDerivPointwiseInner_def
         (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           tensorInnerPointwise (I := I) (M := M) g r s x
             (TensorRSSpace.toModel
-              (tensorCovDerivAt (I := I) (M := M) g r s S x
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+              (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
             (TensorRSSpace.toModel
-              (tensorCovDerivAt (I := I) (M := M) g r s T x
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))) := rfl
+              (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T x
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))) := rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -127,11 +123,11 @@ lemma tensorCovDerivPointwiseInner_add_left
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl ?_
   intro j _
-  have hAdd : tensorCovDerivAt (I := I) (M := M) g r s (S₁ + S₂) x
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-      tensorCovDerivAt (I := I) (M := M) g r s S₁ x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) +
-        tensorCovDerivAt (I := I) (M := M) g r s S₂ x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) :=
-    tensorCovDerivAt_add (I := I) (M := M) g r s S₁ S₂ x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  have hAdd : CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s (S₁ + S₂) x
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+      CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S₁ x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) +
+        CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S₂ x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) :=
+    CovariantGradient.tensorCovDerivAt_add (I := I) (M := M) g r s S₁ S₂ x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
   rw [hAdd, TensorRSSpace.toModel_add, tensorInnerPointwise_add_left]
   ring
 
@@ -150,10 +146,10 @@ lemma tensorCovDerivPointwiseInner_smul_left
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl ?_
   intro j _
-  have hSmul : tensorCovDerivAt (I := I) (M := M) g r s (c • S) x
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-      c • tensorCovDerivAt (I := I) (M := M) g r s S x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) :=
-    tensorCovDerivAt_smul (I := I) (M := M) g r s c S x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  have hSmul : CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s (c • S) x
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+      c • CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) :=
+    CovariantGradient.tensorCovDerivAt_smul (I := I) (M := M) g r s c S x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
   rw [hSmul, TensorRSSpace.toModel_smul, tensorInnerPointwise_smul_left]
   ring
 
@@ -173,8 +169,8 @@ lemma tensorCovDerivPointwiseInner_nonneg
     simpa [Ginv] using gramMatrixAt_inv_posSemidef (I := I) (M := M) g x
   let v : Fin n → TensorRSModel r s ℝ E := fun i =>
     TensorRSSpace.toModel
-      (tensorCovDerivAt (I := I) (M := M) g r s S x
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+      (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
   let B : Matrix (Fin n) (Fin n) ℝ :=
     Matrix.of fun i j =>
       tensorInnerPointwise (I := I) (M := M) g r s x (v i) (v j)
@@ -236,7 +232,7 @@ lemma tensorCovDerivPointwiseInner_nonneg
 noncomputable def tensorH1Inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) : ℝ :=
-  tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun +
+  Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun +
     ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s S T x
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
@@ -247,13 +243,13 @@ lemma tensorH1Inner_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) :
     tensorH1Inner (I := I) (M := M) g r s S T =
-      tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun +
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun +
         ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s S T x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 end

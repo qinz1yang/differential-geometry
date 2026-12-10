@@ -14,26 +14,27 @@ noncomputable section
 open Set
 open scoped NNReal Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction (metricScalarAt_restrictOpen)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
 def HwinYoung (ε D₀ θ₀ Cu : ℝ) : Prop :=
-  ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw τw : ℝ),
+  ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw τw : ℝ),
     0 < Dw → θw < 1 →
     ∃ (Rw : ℝ) (mw : ℕ), Dw + 1 < Rw ∧
     ∀ qcan : ℝ, 0 < qcan →
     ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Rw ≤ p₀.modelRadius → mw ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
+    ∀ H : Surgery.Topology.RetainedCoreHistory.{u}, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory) →
       p₀.recenterConstant * δbound ≤ 1 / 2 →
-    ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+    ∀ (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
       Gk.flow.metric (H.time k) = H.initialMetric k →
@@ -44,36 +45,37 @@ def HwinYoung (ε D₀ θ₀ Cu : ℝ) : Prop :=
           ¬ H.CapWindowPoint records k y t D₀ θ₀ ∧ Gk.flow.scalar t y * (t - H.time k) < τw
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-structure WindowDatum (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
+structure _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.WindowDatum (H : Surgery.Topology.RetainedCoreHistory.{u}) {p : Surgery.Topology.CutoffParameters}
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (k : Fin (H.eventCount + 1)) (y : (H.stage k).Carrier) (t Dw θw : ℝ) where
   j : Fin H.eventCount
   hl : j.succ ≤ k
-  A : BackwardPointTrace H.toHistory j.succ k hl y
+  A : Surgery.Topology.BackwardPointTrace H.toHistory j.succ k hl y
   b : (H.toHistory.event j).RetainedBoundaryIndex
-  x : standardCapWindow p.modelRadius
+  x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius
   hx : A.point j.succ le_rfl hl = ((records j).static b).window x
   hnorm : ‖x.val‖ < Dw + 1
   htime : t - H.time j.succ ≤ θw * (((records j).static b).neck.scale)⁻¹
 
-variable {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
-  {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
+variable {H : Surgery.Topology.RetainedCoreHistory.{u}} {p : Surgery.Topology.CutoffParameters}
+  {records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H.toHistory i p}
   {k : Fin (H.eventCount + 1)} {y : (H.stage k).Carrier} {t Dw θw : ℝ}
 
-def WindowDatum.scale (d : H.WindowDatum records k y t Dw θw) : ℝ :=
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.WindowDatum.scale (d : H.WindowDatum records k y t Dw θw) : ℝ :=
   ((records d.j).static d.b).neck.scale
 
-theorem WindowDatum.scale_pos (d : H.WindowDatum records k y t Dw θw) :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.WindowDatum.scale_pos (d : H.WindowDatum records k y t Dw θw) :
     0 < d.scale :=
   ((records d.j).static d.b).neck.scale_pos
 
-theorem capWindowPoint_iff_nonempty_windowDatum :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.capWindowPoint_iff_nonempty_windowDatum :
     H.CapWindowPoint records k y t Dw θw ↔ Nonempty (H.WindowDatum records k y t Dw θw) :=
   ⟨fun ⟨j, hl, A, b, x, hx, hn, ht⟩ => ⟨⟨j, hl, A, b, x, hx, hn, ht⟩⟩,
     fun ⟨d⟩ => ⟨d.j, d.hl, d.A, d.b, d.x, d.hx, d.hnorm, d.htime⟩⟩
 
-theorem WindowDatum.late_or_far (d : H.WindowDatum records k y t Dw θw) {D₀ θ₀ : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.WindowDatum.late_or_far (d : H.WindowDatum records k y t Dw θw) {D₀ θ₀ : ℝ}
     (hnc : ¬ H.CapWindowPoint records k y t D₀ θ₀) :
     θ₀ * d.scale⁻¹ < t - H.time d.j.succ ∨
       (D₀ + 1 ≤ ‖d.x.val‖ ∧ t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹) := by
@@ -83,34 +85,35 @@ theorem WindowDatum.late_or_far (d : H.WindowDatum records k y t Dw θw) {D₀ �
     by_contra hx
     exact hnc ⟨d.j, d.hl, d.A, d.b, d.x, d.hx, not_le.mp hx, not_lt.mp hT⟩
 
-theorem WindowDatum.late_iff {d : H.WindowDatum records k y t Dw θw} {θ₀ : ℝ} :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.WindowDatum.late_iff {d : H.WindowDatum records k y t Dw θw} {θ₀ : ℝ} :
     θ₀ * d.scale⁻¹ < t - H.time d.j.succ ↔ θ₀ < d.scale * (t - H.time d.j.succ) := by
   rw [← div_eq_mul_inv, div_lt_iff₀ d.scale_pos, mul_comm]
 
 end RetainedCoreHistory
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem time_lt_of_le (H : ObservedHistory.{u}) {k first : Fin (H.eventCount + 1)} {s : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.time_lt_of_le (H : EventData.ObservedHistory.{u}) {k first : Fin (H.eventCount + 1)} {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (hle : first ≤ k) : H.time first < s :=
   (H.time_strictMono.monotone hle).trans_lt G.lt
 
-structure SurvivorNeckPackage (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
+structure _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SurvivorNeckPackage (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (first : Fin (H.eventCount + 1))
     (hle : first ≤ k) where
-  gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle)
+  gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hle)
   slab_eq : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
     ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
       gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ
   cur_eq : ∀ τ ∈ Ico (H.time k) s,
     gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)
   sol : IsSolutionOn ({ metric := gflow } :
-    SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle))
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle))
 
-variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {first : Fin (H.eventCount + 1)} {hle : first ≤ k}
 
-theorem nonempty_survivorNeckPackage (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.nonempty_survivorNeckPackage (H : EventData.ObservedHistory.{u})
     {k : Fin (H.eventCount + 1)} {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ k)
     (hinit : G.flow.metric (H.time k) = H.initialMetric k) :
@@ -119,18 +122,18 @@ theorem nonempty_survivorNeckPackage (H : ObservedHistory.{u})
     H.exists_backwardSurvivor_incomingSlab_flow first k hle G hinit
   exact ⟨⟨gflow, hslab, hcur, hsol⟩⟩
 
-def SurvivorNeckPackage.flow (P : H.SurvivorNeckPackage k G first hle) :
-    SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle) :=
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SurvivorNeckPackage.flow (P : H.SurvivorNeckPackage k G first hle) :
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorDomain first k hle) :=
   { metric := P.gflow }
 
-theorem SurvivorNeckPackage.full_of_strongNeck (P : H.SurvivorNeckPackage k G first hle)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SurvivorNeckPackage.full_of_strongNeck (P : H.SurvivorNeckPackage k G first hle)
     {eps t : ℝ} {y : (H.stage k).Carrier} (z : H.backwardSurvivorDomain first k hle)
     (hz : z.val = y) (htk : H.time k ≤ t) (hdepth : H.time first ≤ t - (G.flow.scalar t y)⁻¹)
-    (nk : StrongNeck P.flow (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)) eps z t) : H.HistoryStrongNeckFull k G eps y t :=
+    (nk : StrongNeck P.flow (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)) eps z t) : H.HistoryStrongNeckFull k G eps y t :=
   ⟨first, hle, H.time_lt_of_le G hle, P.gflow, htk, hdepth, P.slab_eq, P.cur_eq, P.sol, z,
     hz, ⟨nk⟩⟩
 
-theorem SurvivorNeckPackage.scalar_eq (P : H.SurvivorNeckPackage k G first hle) {t : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SurvivorNeckPackage.scalar_eq (P : H.SurvivorNeckPackage k G first hle) {t : ℝ}
     (ht : t ∈ Ico (H.time k) s) (z : H.backwardSurvivorDomain first k hle) :
     P.flow.scalar t z = G.flow.scalar t z.val := by
   change metricScalarAt (P.gflow t) z = metricScalarAt (G.flow.metric t) z.val
@@ -138,27 +141,27 @@ theorem SurvivorNeckPackage.scalar_eq (P : H.SurvivorNeckPackage k G first hle) 
 
 end ObservedHistory
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
+  {N : Type v} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E'] {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
     [IsManifold J ∞ Z] [T2Space Z]
-    {k : ℝ → SmoothRiemannianMetric J Z} {g₁ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
-    {g₂ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : Z → N} {V : Set Z} {times : Set ℝ}
-    {order : ℕ} {eps : ℝ} (C : Geometry.Metric.Comparison.MetricComparisonOn k g₁ F V times order eps)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞)
-    (hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-      (g₂ s).inner (e z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z w) = (g₁ s).inner z v w)
-    (hF : ∀ y ∈ V, MDifferentiableAt J Topology.Manifold.ThreeSpaceModel F y) (hV : ∀ y ∈ V, F y ∈ e.source) :
-    Geometry.Metric.Comparison.MetricComparisonOn k g₂ (fun y => e (F y)) V times order eps where
+    {k : ℝ → SmoothRiemannianMetric J Z} {g₁ : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N}
+    {g₂ : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : Z → N} {V : Set Z} {times : Set ℝ}
+    {order : ℕ} {eps : ℝ} (C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn k g₁ F V times order eps)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞)
+    (hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+      (g₂ s).inner (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z w) = (g₁ s).inner z v w)
+    (hF : ∀ y ∈ V, MDifferentiableAt J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y) (hV : ∀ y ∈ V, F y ∈ e.source) :
+    DifferentialGeometry.Geometry.Neck.MetricComparisonOn k g₂ (fun y => e (F y)) V times order eps where
   pullback := C.pullback
   pullback_eq s y hy v := by
-    have hc : mfderiv J Topology.Manifold.ThreeSpaceModel (fun y => e (F y)) y =
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e (F y)).comp (mfderiv J Topology.Manifold.ThreeSpaceModel F y) :=
+    have hc : mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun y => e (F y)) y =
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (F y)).comp (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y) :=
       mfderiv_comp y (e.mdifferentiableAt (by decide) (hV y hy)) (hF y hy)
     rw [C.pullback_eq s y hy v, hc, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.comp_apply, hiso s (F y) (hV y hy)]
@@ -168,26 +171,26 @@ def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   equivalence := C.equivalence
   close := C.close
 
-def strongNeckOfLocalPullback {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
-    {ι : N → M} (hι : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ ι) (hinj : Function.Injective ι)
+def strongNeckOfLocalPullback {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+    {ι : N → M} (hι : IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ ι) (hinj : Function.Injective ι)
     {eps t : ℝ} {x : N} (nk : StrongNeck (S.localPullback ι hι) D eps x t) :
     StrongNeck S D eps (ι x) t := by
-  have hex : ∃ e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞, e.source = univ ∧ (e : N → M) = ι := by
-    obtain ⟨e, hs, -, hf'⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  have hex : ∃ e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞, e.source = univ ∧ (e : N → M) = ι := by
+    obtain ⟨e, hs, -, hf'⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hι.isLocalDiffeomorphOn univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
     exact ⟨e, hs, hf'⟩
   have hspec := Classical.choose_spec hex
-  let buildStrongNeck_C12X : ∀ (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞),
+  let buildStrongNeck_C12X : ∀ (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞),
       (∀ y : N, y ∈ e.source) →
       ((e : N → M) = ι) →
       StrongNeck S D eps (ι x) t := by
     intro e hmem he
     have hQ : S.scalar t (ι x) = (S.localPullback ι hι).scalar t x :=
-      (SolutionFamily.localPullback_scalar S ι hι t x).symm
+      (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.localPullback_scalar S ι hι t x).symm
     have hQpos : 0 < S.scalar t (ι x) := hQ ▸ nk.Q_pos
-    let g₁ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N :=
+    let g₁ : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N :=
       rescaledMetric (S.localPullback ι hι) t ((S.localPullback ι hι).scalar t x) nk.Q_pos
-    let g₂ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M :=
+    let g₂ : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M :=
       rescaledMetric S t (S.scalar t (ι x)) hQpos
     have hres_rescaled_localPull_C12X : ∀ s, g₁ s = localPullMetric (g₂ s) ι hι := by
       intro s
@@ -196,18 +199,18 @@ def strongNeckOfLocalPullback {D : RealTimeInterval} {S : SolutionFamily (I := T
         localPullMetric (rescaledMetric S t (S.scalar t (ι x)) hQpos s) ι hι
       rw [DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rescaledMetric_congr_scale S t hQpos nk.Q_pos hQ]
       simp only [rescaledMetric]
-      rw [SolutionFamily.localPullback_metric]
+      rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.localPullback_metric]
       exact (DifferentialGeometry.localPullMetric_scaleMetric
         (S.metric (parabolicTime t ((S.localPullback ι hι).scalar t x) s)) ι hι
         ((S.localPullback ι hι).scalar t x) nk.Q_pos).symm
-    have hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-        (g₂ s).inner (e z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z w) =
+    have hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+        (g₂ s).inner (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z w) =
           (g₁ s).inner z v w := by
       intro s z _ v w
       rw [hres_rescaled_localPull_C12X s]
       rw [localPullMetric_inner]
       rw [he]
-    have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map y := fun y hy =>
+    have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map y := fun y hy =>
       nk.map.mdifferentiableAt (by decide) (nk.domain hy)
     refine
       { eps_pos := nk.eps_pos
@@ -233,15 +236,16 @@ def strongNeckOfLocalPullback {D : RealTimeInterval} {S : SolutionFamily (I := T
     (fun y => hspec.1.symm ▸ mem_univ y) hspec.2
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {first : Fin (H.eventCount + 1)} {hle : first ≤ k}
 
-theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first hle)
-    {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
-    [T2Space N] (Ξ : N → H.backwardSurvivorDomain first k hle) (hΞ : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ Ξ)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first hle)
+    {N : Type v} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
+    [T2Space N] (Ξ : N → H.backwardSurvivorDomain first k hle) (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Ξ)
     (hinj : Function.Injective Ξ) {q t₀ : ℝ} (hq : 0 < q) (ht₀ : t₀ ∈ Ico (H.time first) s)
-    {DS : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := N))
+    {DS : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := N))
     (hS : ∀ τ, S.metric τ = localPullMetric (scaleMetric q hq (P.gflow (t₀ + τ / q))) Ξ hΞ)
     {eps T : ℝ} {z : N} (nk : StrongNeck S DS eps z T) {y : (H.stage k).Carrier}
     (hyz : (Ξ z).val = y) (htk : H.time k ≤ t₀ + T / q) (hts : t₀ + T / q < s)
@@ -249,10 +253,10 @@ theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first h
     H.HistoryStrongNeckFull k G eps y (t₀ + T / q) := by
   have : SigmaCompactSpace (H.backwardSurvivorDomain first k hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorDomain first k hle).isOpen)
   set t := t₀ + T / q with ht
-  have ht₀D : t₀ ∈ (RealTimeInterval.closedOpen (H.time first) s
+  have ht₀D : t₀ ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s
       (H.time_lt_of_le G hle)).carrier := ht₀
   have hscal : P.flow.scalar t (Ξ z) = G.flow.scalar t y := by
     rw [P.scalar_eq ⟨htk, hts⟩, hyz]
@@ -265,7 +269,7 @@ theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first h
     rw [hSscal] at h
     exact (mul_pos_iff_of_pos_left (inv_pos.mpr hq)).mp h
   have hD : Icc (T - (S.scalar T z)⁻¹) T ⊆
-      (parabolicInterval (RealTimeInterval.closedOpen (H.time first) s
+      (parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s
         (H.time_lt_of_le G hle)) t₀ q ht₀D).carrier := by
     intro σ hσ
     change t₀ + σ / q ∈ Ico (H.time first) s
@@ -280,11 +284,11 @@ theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first h
       rw [parabolicSolution_metric, hS τ, localPullMetric_scaleMetric]
       rfl) hD
   let nk₂ := (nk₁.ofParabolic t₀ q hq ht₀D T).castTime (show parabolicTime t₀ q T = t from rfl)
-  let nk₃ : StrongNeck P.flow (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)) eps (Ξ z) t := Topology.strongNeckOfLocalPullback hΞ hinj nk₂
+  let nk₃ : StrongNeck P.flow (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)) eps (Ξ z) t := LongTime.strongNeckOfLocalPullback hΞ hinj nk₂
   exact P.full_of_strongNeck (Ξ z) hyz htk hdepth nk₃
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

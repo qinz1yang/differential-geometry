@@ -12,13 +12,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 open DifferentialGeometry.Geometry.Metric (exists_riemannianEDistOf_lt_of_mem_Icc)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -47,7 +46,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le
         1 ≤ q → Λ * q < S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -163,7 +162,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -325,7 +324,7 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open scoped NNReal
 open DifferentialGeometry.Geometry.Metric (exists_riemannianEDistOf_lt_of_mem_Icc)
 
@@ -487,7 +486,7 @@ theorem eventually_scalar_bounds_at_distance_extendAt_of_le_coneAccuracy
   have hsc := hscal n
   revert hsc
   generalize y n = y0
-  dsimp only [ObservedHistory.stageAt] at y0 ⊢
+  dsimp only [EventData.ObservedHistory.stageAt] at y0 ⊢
   revert y0
   generalize ((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory.activeStage (t n) =
     k at hk ⊢

@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.Homology
 variable {n : ℕ} [NeZero n] {M : Type} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M]
@@ -20,7 +20,7 @@ variable {n : ℕ} [NeZero n] {M : Type} [TopologicalSpace M]
 include hB hclopen
 
 theorem finiteHomologyType_relative_boundary_subset (K : Type) [Field K] :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of M) B (ModuleCat.of K K)) :=
   finiteHomologyType_relativeChainComplex (TopCat.of M) B K
     (finiteHomologyType_of_isClopen_boundary_subset (𝓡∂ n) K B hB hclopen)

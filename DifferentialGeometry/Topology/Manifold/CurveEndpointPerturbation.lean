@@ -11,10 +11,10 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.Manifold
 
 open Filter Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -252,4 +252,4 @@ theorem exists_contMDiff_two_endpoint_perturbation
     · simpa only [gammaRev, neg_neg] using hleftCenter (-s)
     · exact hrightCenter s
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.Manifold

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Exponen
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -13,15 +12,15 @@ noncomputable section
 
 universe uE uH
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+
+
+
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -39,7 +38,7 @@ variable [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 omit [NeZero (Module.finrank Real E)] in
 theorem normal_chart_at_cont_mdiff_at_infty
     (g : SmoothRiemannianMetric I M) (p : M) {v₀ : E}
-    (hv₀ : ‖v₀‖ < expMapC2Radius (I := I) g p) :
+    (hv₀ : ‖v₀‖ < GaussLemma.expMapC2Radius (I := I) g p) :
     ContMDiffAt I 𝓘(ℝ, E) ∞ (normalChartAt (I := I) g p)
       (expMap (I := I) g p (show TangentSpace I p from v₀)) := by
   classical
@@ -48,8 +47,8 @@ theorem normal_chart_at_cont_mdiff_at_infty
   set q : M := fexp v₀ with hq
   set χ : M → E := ⇑(extChartAt I q) with hχ
   have hf_cd : ContMDiffAt 𝓘(ℝ, E) I ∞ fexp v₀ :=
-    expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p hv₀
-  have hmem_ball : v₀ ∈ Metric.ball (0 : E) (expMapC2Radius (I := I) g p) := by
+    GaussLemma.expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p hv₀
+  have hmem_ball : v₀ ∈ Metric.ball (0 : E) (GaussLemma.expMapC2Radius (I := I) g p) := by
     rw [Metric.mem_ball, dist_zero_right]; exact hv₀
   have hf_diffeo : IsLocalDiffeomorphAt 𝓘(ℝ, E) I 1 fexp v₀ :=
     exponential_map_is_local_diffeomorph_on_ball (I := I) g p (le_refl _) ⟨v₀, hmem_ball⟩
@@ -90,7 +89,7 @@ theorem normal_chart_at_cont_mdiff_at_infty
   have hv₀_Φsource : v₀ ∈ Φ.source :=
     hF_cd.mem_toOpenPartialHomeomorph_source hF_fderiv hne
   have hv₀_source : v₀ ∈ (expMapDiffeo (I := I) g p).source := by
-    have h := ball_subset_normalChartAt_target (I := I) g p hv₀
+    have h := GaussLemma.ball_subset_normalChartAt_target (I := I) g p hv₀
     rwa [normalChartAt_target_eq] at h
   have hq_target : q ∈ (expMapDiffeo (I := I) g p).target := by
     have hev : expMapDiffeo (I := I) g p v₀ = q := by
@@ -139,14 +138,14 @@ theorem normal_chart_at_cont_mdiff_on_infty
     (g : SmoothRiemannianMetric I M) (p : M) :
     ContMDiffOn I 𝓘(ℝ, E) ∞ (normalChartAt (I := I) g p)
       ((fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M)) ''
-        Metric.ball (0 : E) (expMapC2Radius (I := I) g p)) := by
+        Metric.ball (0 : E) (GaussLemma.expMapC2Radius (I := I) g p)) := by
   rintro q ⟨v₀, hv₀ball, rfl⟩
   rw [Metric.mem_ball, dist_zero_right] at hv₀ball
   exact (normal_chart_at_cont_mdiff_at_infty (I := I) g p hv₀ball).contMDiffWithinAt
 
 end NormalChartInftySmooth
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.NormalCoordinates

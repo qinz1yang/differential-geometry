@@ -14,7 +14,6 @@ noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Metric.Comparison
 
@@ -25,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold J ∞ M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem metricPathELength_comp_le
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric J M)
@@ -274,7 +273,7 @@ theorem abs_edist_map_sub_le_of_metric_close
       change riemannianEDistOf gL O O < ENNReal.ofReal η
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr hη
-    have himg := DifferentialGeometry.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+    have himg := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
       gL h Φ (C := 1 / c) (A := a + η) (by positivity) hcpt' hsub' hlower hO
       (by rw [hR'_def, one_div_mul_eq_div]; linarith)
     have hmem : Φ x ∈ riemannianBallOf h (Φ O) (a + η) := by
@@ -320,25 +319,24 @@ theorem abs_edist_map_sub_le_of_metric_close
 
 namespace Comparison
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
-variable {g : SmoothRiemannianMetric ThreeSpaceModel M}
-variable {h : SmoothRiemannianMetric ThreeSpaceModel N}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+variable {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
+variable {h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N}
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem metricDistance_le_of_isometryOn
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
-    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+      g.inner (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z w) = h.inner z v w)
     {x : N} {R : ℝ} (hcpt : IsCompact (riemannianClosedBallOf h x R))
     (hsrc : riemannianClosedBallOf h x R ⊆ e.source) {y : N} (hy : y ∈ e.source)
     (hyR : e y ∈ riemannianBallOf g (e x) R) :
-    metricDistance h x y ≤ metricDistance g (e x) (e y) := by
+    Neck.metricDistance h x y ≤ Neck.metricDistance g (e x) (e y) := by
   have hlt : riemannianEDistOf g (e x) (e y) < ENNReal.ofReal R := hyR
   have hfin : riemannianEDistOf g (e x) (e y) ≠ ⊤ := ne_top_of_lt hlt
   let d := (riemannianEDistOf g (e x) (e y)).toReal
@@ -348,7 +346,7 @@ theorem metricDistance_le_of_isometryOn
     change riemannianEDistOf g (e x) (e y) ≤ ENNReal.ofReal d
     rw [show ENNReal.ofReal d = riemannianEDistOf g (e x) (e y) from
       ENNReal.ofReal_toReal hfin]
-  have hres := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
+  have hres := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
     h g e x (r := d) (L := 1) (R := R) hd (by norm_num) (by simpa using hdR) hcpt hsrc
     (fun z hz v => by
       rw [one_pow, one_mul]

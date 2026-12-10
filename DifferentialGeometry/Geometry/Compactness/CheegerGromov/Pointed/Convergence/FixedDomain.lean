@@ -7,7 +7,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -35,16 +35,16 @@ theorem metricCInfConvergenceOnCompacts_of_pointed_pullback
         (F.partialDiffeomorph (i + N) x)
         (mfderiv I I (F.partialDiffeomorph (i + N)) x v)
         (mfderiv I I (F.partialDiffeomorph (i + N)) x w)) :
-    MetricCInfConvergenceOnCompacts g (L.metric.restrictOpen U) (L.metric.restrictOpen U) := by
+    DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts g (L.metric.restrictOpen U) (L.metric.restrictOpen U) := by
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let e : L.M ≃ₘ⟮I, I⟯ L.M := _root_.Diffeomorph.refl I L.M ∞
   have hU (i : ℕ) : e '' (U : Set L.M) ⊆ F.source (i + N) := by
     rintro _ ⟨x, hx, rfl⟩
     exact hsource i hx
   have heq (i : ℕ) : g i =
       Geometry.Metric.immersionInducedMetric (X.obj (f (i + N))).metric
-        (DifferentialGeometry.CheegerGromovCompactness.pointedMaps_restrict_isSmoothEmbedding
+        (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedMaps_restrict_isSmoothEmbedding
           F e U (i + N) (hU i)).isImmersion := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -62,10 +62,10 @@ theorem metricCInfConvergenceOnCompacts_of_pointed_pullback
     exact (hmetric i x v w).trans
       (congrArg₂ (fun v' w' => (X.obj (f (i + N))).metric.inner
         (F.map (i + N) (x : L.M)) v' w') (hd v) (hd w)).symm
-  have hlimit : Diffeomorph.pullbackMetricCross L.metric e = L.metric := by
+  have hlimit : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e = L.metric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     change L.metric.inner x (mfderiv I I id x v) (mfderiv I I id x w) =
       L.metric.inner x v w
     rw [mfderiv_id]
@@ -75,7 +75,7 @@ theorem metricCInfConvergenceOnCompacts_of_pointed_pullback
     hK.image continuous_subtype_val
   obtain ⟨k0, hk0⟩ := C.converges _ hKimage p epsilon hepsilon
   refine ⟨k0, fun i hi => ?_⟩
-  have hs := DifferentialGeometry.CheegerGromovCompactness.canonicalSource_fixedDomain_sup_eq
+  have hs := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.canonicalSource_fixedDomain_sup_eq
     F e U (i + N) (hU i) K p
   have himage : e '' ((Subtype.val : U → L.M) '' K) =
       (Subtype.val : U → L.M) '' K := Set.image_id _
@@ -83,6 +83,6 @@ theorem metricCInfConvergenceOnCompacts_of_pointed_pullback
   rw [hs, ← hcanonical (i + N)]
   exact (hk0 (i + N) (by omega)).2
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

@@ -51,7 +51,7 @@ private theorem neighborhood_puncture_iff
 def puncturedVertexStarHomotopyEquiv :
     puncturedVertexOpenStar K p ≃ₕ (geometricLink K {p}).space :=
   (puncturedVertexStarHomeomorphism K p hp).toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex _ (convex_Ioo (0 : ℝ) 1)
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex _ (convex_Ioo (0 : ℝ) 1)
       ⟨1 / 2, by constructor <;> norm_num⟩)
 
 @[simp]
@@ -78,7 +78,7 @@ theorem eulerChar_puncturedVertexStar (k : Type u) [Field k] :
     (puncturedVertexStarHomotopyEquiv K p hp)
 
 theorem finiteHomologyType_localGeometricVertex (k : Type u) [Field k] :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of K.space)
         ({(⟨p, Geometry.SimplicialComplex.vertices_subset_space hp⟩ : K.space)}ᶜ : Set K.space)
         (ModuleCat.of k k)) := by
@@ -96,7 +96,7 @@ theorem finiteHomologyType_localGeometricVertex (k : Type u) [Field k] :
   let e := relativeChainIso (X := TopCat.of U) (Y := TopCat.of (vertexOpenStar K p))
     (ModuleCat.of k k) (vertexStarNeighborhoodHomeomorphism K p)
     (neighborhood_puncture_iff K p hp)
-  have hn := (DifferentialGeometry.HomologicalComplex.finiteHomologyType_iff_of_quasiIso e.hom).mpr hs
+  have hn := (DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType_iff_of_quasiIso e.hom).mpr hs
   exact (finiteHomologyType_puncturedNeighborhood_iff (TopCat.of K.space) U x hx k
     (isOpen_vertexOpenStar K p)).mp hn
 

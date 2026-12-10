@@ -12,11 +12,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
+
 
 open scoped Manifold ContDiff _root_.Topology BigOperators ENNReal
-open Bundle Manifold
+open _root_.Bundle Manifold
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -24,8 +24,8 @@ variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem MapMetricApproximationOn.image_metric_ball_subset
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
@@ -58,8 +58,8 @@ theorem MapMetricApproximationOn.image_metric_ball_subset
   rw [Metric.closedEBall_ofReal (mul_nonneg (Real.sqrt_nonneg _) hr.le)] at hyClosed
   exact Metric.closedBall_subset_ball hR hyClosed
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem MapMetricApproximationOn.image_metric_ball_subset_of_closedEBall_subset
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -84,8 +84,8 @@ theorem MapMetricApproximationOn.image_metric_ball_subset_of_closedEBall_subset
   exact (hdata.mono hK le_rfl hdata.eps_lt_one).image_metric_ball_subset
     (I := I) Φ hgnorm hhnorm hr hrr₂ hε0 hR hsub
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem PartialDiffeomorphMetricApproximation.ball_subset_image_closedBall
     {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -102,8 +102,8 @@ theorem PartialDiffeomorphMetricApproximation.ball_subset_image_closedBall
     (hx : x ∈ Metric.ball O r) (hmargin : Real.sqrt (1 + ε) * A + r < R)
     (D : PartialDiffeomorphMetricApproximation (I := I) (Metric.closedBall O R) ε p Φ g h) :
     Metric.ball ((Φ : M → N) x) A ⊆ (Φ : M → N) '' Metric.closedBall O R := by
-  refine PartialDiffeomorph.ball_subset_image_closedBall_of_enorm_mfderiv_symm_le
-    (PartialDiffeomorph.ofLE Φ (by decide)) (C := ⟨Real.sqrt (1 + ε), Real.sqrt_nonneg _⟩)
+  refine DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_enorm_mfderiv_symm_le
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Φ (by decide)) (C := ⟨Real.sqrt (1 + ε), Real.sqrt_nonneg _⟩)
     hcompact D.source_sub ?_ hx hmargin
   intro z hz w
   change ‖mfderiv I I (Φ.symm : N → M) z w‖ₑ ≤
@@ -112,7 +112,7 @@ theorem PartialDiffeomorphMetricApproximation.ball_subset_image_closedBall
       (mfderiv I I (Φ.symm : N → M) z w) (mfderiv I I (Φ.symm : N → M) z w) ≤
         (1 + ε) * h.inner z w w := by
     rw [← D.reverse.pullback_apply z hz (fun _ => w)]
-    exact (tensor_apply_bounds_of_metricTensorErrorNorm_le
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.tensor_apply_bounds_of_metricTensorErrorNorm_le
       D.reverse.pullback h (D.reverse.c0_small z hz) w).2
   calc
     ‖mfderiv I I (Φ.symm : N → M) z w‖ₑ =
@@ -127,5 +127,5 @@ theorem PartialDiffeomorphMetricApproximation.ball_subset_image_closedBall
         ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
     _ = ENNReal.ofReal (Real.sqrt (1 + ε)) * ‖w‖ₑ := by rw [hhnorm z w]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation

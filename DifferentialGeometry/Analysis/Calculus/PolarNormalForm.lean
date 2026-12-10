@@ -233,7 +233,7 @@ theorem exists_polar_normal_form {E : Type*} [NormedAddCommGroup E] [InnerProduc
     intro x hx y hy hxy
     rwa [hhS x (mem_sphere_zero_iff_norm.mp hx), hhS y (mem_sphere_zero_iff_norm.mp hy)] at hxy
   obtain ⟨φ, hφs, hφh⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
       hloc (isCompact_sphere _ _) (NormedSpace.sphere_nonempty.mpr zero_le_one) hinjS
   have hO₁ : IsOpen (W ∩ G ⁻¹' ball c (κ / 2)) :=
     hG.continuousOn.isOpen_inter_preimage hW isOpen_ball

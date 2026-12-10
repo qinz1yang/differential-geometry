@@ -10,9 +10,9 @@ noncomputable section
 
 open Bundle Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -65,7 +65,7 @@ theorem cover_Dx_contMDiff (c : ProductCurve M) (g : ℝ → SmoothRiemannianMet
     ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
       (fun x => (⟨c.coverLift x t, c.Dx g V x t⟩ :
         TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))) := by
-  have h := contMDiff_covDerivAlong (coverProductMetric (g t) 1 zero_lt_one)
+  have h := Connection.ParallelTransport.contMDiff_covDerivAlong (coverProductMetric (g t) 1 zero_lt_one)
     hV (m := ⊤) (by simp)
   apply h.congr
   intro x
@@ -113,4 +113,4 @@ theorem cover_iteratedDs_contMDiff (c : ProductCurve M)
     simp only [iteratedDs, Function.iterate_succ_apply']
     exact c.cover_Ds_contMDiff g lambda hlambda hc hi (c.iteratedDs g lambda m V) t ht ih
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

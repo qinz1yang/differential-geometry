@@ -8,7 +8,6 @@ public section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Set _root_.Bundle Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 variable {A E F H G X Y : Type*}
  [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -18,11 +17,11 @@ variable {A E F H G X Y : Type*}
  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G} [I.Boundaryless]
  [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
  [TopologicalSpace Y] [ChartedSpace G Y] [IsManifold J ∞ Y]
- {D : RealTimeInterval}
+ {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [IsManifold J ∞ Y] in
 theorem exists_lRegularizedGeodesicFamily_lift_to_time
-    (S : SolutionFamily (I := I) (M := X)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)) (hS : IsSolutionOn S D) (T : ℝ)
     (f : X → Y) (hf : IsLocalDiffeomorph I J ∞ f)
     {α : A × ℝ → Y} {V : Set A} {K : Set ℝ} {a0 : A} {s0 b : ℝ}
     (hV : IsOpen V) (hK : IsOpen K) (ha0 : a0 ∈ V) (hs0K : s0 ∈ K)
@@ -35,8 +34,8 @@ theorem exists_lRegularizedGeodesicFamily_lift_to_time
         ∃ β : A × ℝ → X,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ β (U ×ˢ C) ∧
           (∀ a ∈ U, f (β (a, s0)) = α (a, s0) ∧
-            mfderiv I J f (β (a, s0)) (lVelocity (I := I) (fun r => β (a, r)) s0) =
-              lVelocity (I := J) (fun r => α (a, r)) s0 ∧
+            mfderiv I J f (β (a, s0)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => β (a, r)) s0) =
+              DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) (fun r => α (a, r)) s0 ∧
             IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) C) ∧
           EqOn (fun r => β (a0, r)) η (C ∩ L) := by
   have hpoint : α (a0, s0) = f (η s0) := hcenter.self_of_nhds
@@ -48,8 +47,8 @@ theorem exists_lRegularizedGeodesicFamily_lift_to_time
     (((htheta (a, s0) ⟨ha, hsI⟩).contMDiffAt ((hU₀.prod isOpen_Ioo).mem_nhds ⟨ha, hsI⟩)).comp s0
       (contMDiffAt_const.prodMk contMDiffAt_id)).mdifferentiableAt (by simp)
   have hphase (a : A) (ha : a ∈ U₀) :
-      mfderiv I J f (theta (a, s0)) (lVelocity (I := I) (fun r => theta (a, r)) s0) =
-        lVelocity (I := J) (fun r => α (a, r)) s0 := by
+      mfderiv I J f (theta (a, s0)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => theta (a, r)) s0) =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) (fun r => α (a, r)) s0 := by
     have hgerm : f ∘ (fun r => theta (a, r)) =ᶠ[𝓝 s0] (fun r => α (a, r)) := by
       filter_upwards [isOpen_Ioo.mem_nhds hsI] with r hr
       exact hproj ⟨ha, hr⟩
@@ -71,7 +70,7 @@ theorem exists_lRegularizedGeodesicFamily_lift_to_time
           (1 : TangentSpace (modelWithCornersSelf ℝ ℝ) s0) := by
       rw [Function.comp_apply] at hder1
       convert hder1 using 1; rfl
-    unfold lVelocity
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     change (mfderiv I J f (theta (a, s0)))
         ((mfderiv (modelWithCornersSelf ℝ ℝ) I (fun r => theta (a, r)) s0)
           (1 : TangentSpace (modelWithCornersSelf ℝ ℝ) s0)) =
@@ -79,15 +78,15 @@ theorem exists_lRegularizedGeodesicFamily_lift_to_time
         (1 : TangentSpace (modelWithCornersSelf ℝ ℝ) s0)
     simpa only [Function.comp_apply, ContinuousLinearMap.comp_apply] using
       hcomp1.symm.trans hder1'
-  let ζ : A → TangentBundle I X := fun a => ⟨theta (a, s0), lVelocity (I := I) (fun r => theta (a, r)) s0⟩
+  let ζ : A → TangentBundle I X := fun a => ⟨theta (a, s0), DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => theta (a, r)) s0⟩
   have hζ : ContMDiffOn 𝓘(ℝ, A) I.tangent ∞ ζ U₀ :=
     (DifferentialGeometry.Geometry.contMDiffOn_curve_velocity_family hU₀ isOpen_Ioo htheta).comp
       (contMDiffOn_id.prodMk contMDiffOn_const) (fun a ha => ⟨ha, hsI⟩)
-  have hvel : lVelocity (I := I) η s0 = (ζ a0).2 := by
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) η s0 = (ζ a0).2 := by
     have hm := hphase a0 haU₀
-    have heq : lVelocity (I := J) (fun r => α (a0, r)) s0 =
-        mfderiv I J f (η s0) (lVelocity (I := I) η s0) := by
-      unfold lVelocity
+    have heq : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) (fun r => α (a0, r)) s0 =
+        mfderiv I J f (η s0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) η s0) := by
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       rw [hcenter.mfderiv_eq, mfderiv_comp s0 ((hf _).contMDiffAt.mdifferentiableAt (by simp)) (hη s0 hs0L).2.1]
       rfl
     rw [heq, htheta0] at hm

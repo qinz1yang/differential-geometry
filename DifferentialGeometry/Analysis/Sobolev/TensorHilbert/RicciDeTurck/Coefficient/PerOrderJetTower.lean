@@ -29,28 +29,22 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricS
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (linearizedRicciOrderZeroBaseCoeff linearizedRicciFirstOrderBaseCoeff ricciDeTurckPrincipalCoefficient
-    traceHessianCoeff)
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization (metricPerturbationPath)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition (linearizedRicciOrderZeroBaseCoeff linearizedRicciFirstOrderBaseCoeff traceHessianCoeff)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (ricciDeTurckPrincipalCoefficient)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath (metricPerturbationPath)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -80,11 +74,11 @@ theorem l2_of_pointwise_riemannianFiberNormSq_iteratedCovGrad_perOrder
     (C : SmoothCcTensor g₀ r 2) (Ki : ℝ)
     (hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ r (2 + i) x
-          ((iteratedCovGrad (I := I) g₀ r 2 i C).toSection x) ≤ Ki) :
-    ‖iteratedCovGrad (I := I) g₀ r 2 i C‖ ^ 2 ≤
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r 2 i C).toSection x) ≤ Ki) :
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r 2 i C‖ ^ 2 ≤
       Ki * (riemannianVolumeMeasure (I := I) (M := M) g₀ Set.univ).toReal :=
-  norm_le_of_pointwise_fiberNormSq_bound_rs (I := I) (M := M) g₀ r (2 + i)
-    (iteratedCovGrad (I := I) g₀ r 2 i C) Ki hpt
+  Integration.L2.Tensor.norm_le_of_pointwise_fiberNormSq_bound_rs (I := I) (M := M) g₀ r (2 + i)
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r 2 i C) Ki hpt
 
 end DifferentialGeometry.Analysis.Sobolev
 

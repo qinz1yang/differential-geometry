@@ -27,7 +27,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -173,7 +173,7 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
       exact ⟨hn.1 hz, hn.2 hz⟩)
     filter_upwards [hev] with n hn
     exact ⟨fun y hy => (hn y hy).1, fun y hy => (hn y hy).2⟩
-  · refine DifferentialGeometry.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
+  · refine DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
       (by rintro _ ⟨q, rfl⟩; exact hU q) ?_ hL ?_
     · rintro _ ⟨q, rfl⟩ D hD hDU
       exact (hlocal q D hD hDU).2

@@ -13,17 +13,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic (zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Spectral
   (eigenIdxFinset galerkinEnergy galerkinEnergy_continuousOn galerkinEnergy_nonneg)
@@ -38,81 +31,81 @@ variable
 
 theorem exists_uniform_higher_order_affine_bounds_at_background
     (g gBase : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters)
+    (K : Bounds.LowRegularityBoundParameters)
     {T Rcap : ℝ} {hT : 0 < T}
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := 0) (s := 2)
       ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
-      (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
-    (hsol : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
+    (hsol : Background.Solution.IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K hT
       u gforce Rcap)
     {fseq : ℕ → timeL2
-      (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T}
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T}
     (hUcont : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g N,
       ContinuousOn
-        (fun t => galerkinSolutionMode (I := I) (M := M) g fseq N t i)
+        (fun t => Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N t i)
         (Set.Icc (0 : ℝ) T))
     (hUderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
       ∀ i ∈ eigenIdxFinset (I := I) (M := M) g N,
       HasDerivWithinAt
-        (fun s => galerkinSolutionMode (I := I) (M := M) g fseq N s i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
-            galerkinSolutionMode (I := I) (M := M) g fseq N t i +
-          galerkinTameForce (I := I) (M := M) g 1
-            (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos).le
-            (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
+        (fun s => Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N s i)
+        (-(Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) *
+            Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N t i +
+          Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g 1
+            (Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos).le
+            (Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
               K.outer_pos K.realize_pos hsol.metric_realization)
             (eigenIdxFinset (I := I) (M := M) g N)
-            (galerkinSolutionMode (I := I) (M := M) g fseq N t) i)
+            (Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N t) i)
         (Set.Ici t) t)
-    (hUinit : ∀ N i, galerkinSolutionMode (I := I) (M := M) g fseq N 0 i = 0)
+    (hUinit : ∀ N i, Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N 0 i = 0)
     {Φ4 Φ5 Karm : ℝ} {Ca2 : ℕ → ℝ} {Ca1 : ℝ → ℕ → ℝ}
     (hE4 : ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M)
         (eigenIdxFinset (I := I) (M := M) g N)
-        (galerkinSolutionMode (I := I) (M := M) g fseq N) 4 t ≤ Φ4)
+        (Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N) 4 t ≤ Φ4)
     (hE5 : ∀ N : ℕ, ∫ t,
       galerkinEnergy (I := I) (M := M)
         (eigenIdxFinset (I := I) (M := M) g N)
-        (galerkinSolutionMode (I := I) (M := M) g fseq N) 5 t
+        (Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N) 5 t
         ∂(timeMeasure T) ≤ Φ5)
     (hKarm : 0 ≤ Karm)
     (hmass : ∀
-      (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-      (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+      (F : Finset (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+      (c : Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
       {R4 : ℝ},
       Real.sqrt (∑ i ∈ F,
-        tensorSobolevWeight (I := I) (M := M) i 4 * (c i) ^ 2) ≤ R4 →
+        Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4 * (c i) ^ 2) ≤ R4 →
       ∀ m : ℕ,
         Real.sqrt (∑ i ∈ F,
-          tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            ((galerkinActionVectorBackground (I := I) (M := M) g gBase
-              (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos).le
+          Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
+            ((Background.Forcing.galerkinActionVectorBackground (I := I) (M := M) g gBase
+              (Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos).le
               K.threshold_lt
-              (lowRegularityMetricRealization (I := I) (M := M) g
+              (Bounds.lowRegularityMetricRealization (I := I) (M := M) g
                 (Ctop := K.top) (B1 := K.slope) (ρ := K.outer)
                 K.realize_pos.le hsol.metric_realization) F c).coeff i) ^ 2) ≤
           Karm * (K.threshold / (1 - K.threshold) ^ 2 +
-              lowRegularityStateRadius K.top K.slope K.outer K.realize) *
+              Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize) *
             Real.sqrt (∑ i ∈ F,
-              tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + 2) *
+              Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + 2) *
                 (c i) ^ 2) +
           (Ca1 R4 m + Ca2 m *
               (1 + Real.sqrt (∑ i ∈ F,
-                tensorSobolevWeight (I := I) (M := M) i 5 * (c i) ^ 2))) *
+                Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 5 * (c i) ^ 2))) *
             Real.sqrt (∑ i ∈ F,
-              tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + 1) *
+              Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + 1) *
                 (c i) ^ 2))
     (habs : Karm * (K.threshold / (1 - K.threshold) ^ 2 +
-      lowRegularityStateRadius K.top K.slope K.outer K.realize) < 1 / 4) :
+      Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize) < 1 / 4) :
     ∀ k : ℕ, ∃ Φ : ℝ, ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M)
         (eigenIdxFinset (I := I) (M := M) g N)
-        (galerkinSolutionMode (I := I) (M := M) g fseq N)
+        (Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N)
         (5 + (k : ℝ)) t ≤ Φ := by
   classical
-  let U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    galerkinSolutionMode (I := I) (M := M) g fseq
+  let U : ℕ → ℝ → Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+    Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq
   let R4 : ℝ := Real.sqrt (max Φ4 0)
   have hE4cap : ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Real.sqrt (galerkinEnergy (I := I) (M := M)
@@ -179,14 +172,14 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
     have hfin := hE5 N
     rw [← hTint] at hfin
     linarith only [hsplit, hrest, hfin]
-  have hRpos : 0 < lowRegularityStateRadius K.top K.slope K.outer K.realize :=
-    lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos
-  let hrealR := lowRegularityMetricRealization (I := I) (M := M) g
+  have hRpos : 0 < Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize :=
+    Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos
+  let hrealR := Bounds.lowRegularityMetricRealization (I := I) (M := M) g
     (Ctop := K.top) (B1 := K.slope) (ρ := K.outer) K.realize_pos.le hsol.metric_realization
   obtain ⟨Cseed, hCseed, hseed⟩ := exists_zero_state_deTurck_remainder_spectral_bound (I := I) (M := M) g gBase
     hRpos K.threshold_lt hrealR hsol.smoothCore_continuous
   let α : ℝ := Karm * (K.threshold / (1 - K.threshold) ^ 2 +
-    lowRegularityStateRadius K.top K.slope K.outer K.realize)
+    Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize)
   have hα : 0 ≤ α := by
     dsimp only [α]
     exact mul_nonneg hKarm (add_nonneg
@@ -201,9 +194,9 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
   have hCrid : 0 ≤ Crid := mul_nonneg (by norm_num) (sq_nonneg B)
   have hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ eigenIdxFinset (I := I) (M := M) g N,
-          tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
-            (U N t i * galerkinTameForce (I := I) (M := M) g 1 hRpos.le
-              (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
+          Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
+            (U N t i * Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g 1 hRpos.le
+              (Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
                 K.outer_pos K.realize_pos hsol.metric_realization)
               (eigenIdxFinset (I := I) (M := M) g N) (U N t) i) ≤
         (2 * α + 1) * galerkinEnergy (I := I) (M := M)
@@ -219,26 +212,26 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
             (5 + (k : ℝ)) t) + 0 := by
     intro N t ht
     let F := eigenIdxFinset (I := I) (M := M) g N
-    let arm := galerkinActionVectorBackground (I := I) (M := M) g gBase hRpos.le K.threshold_lt hrealR F (U N t)
-    let seed := boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
+    let arm := Background.Forcing.galerkinActionVectorBackground (I := I) (M := M) g gBase hRpos.le K.threshold_lt hrealR F (U N t)
+    let seed := Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
       K.outer_pos K.realize_pos hsol.metric_realization
       ⟨0, zero_mem_lowerState (I := I) (M := M) g 1 hRpos.le⟩
-    let force := galerkinTameForce (I := I) (M := M) g 1 hRpos.le
-      (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
+    let force := Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g 1 hRpos.le
+      (Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
         K.outer_pos K.realize_pos hsol.metric_realization) F (U N t)
     have hsplit : ∀ i ∈ F, force i = arm.coeff i + seed.coeff i := by
       intro i hi
       dsimp only [force, arm, seed]
-      rw [galerkinForceTermBackground (I := I) (M := M) g gBase K.threshold_lt hsol.threshold_nonneg hsol.threshold_le_third
+      rw [Background.Forcing.galerkinForceTermBackground (I := I) (M := M) g gBase K.threshold_lt hsol.threshold_nonneg hsol.threshold_le_third
         K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos hsol.metric_realization hsol.smoothCore_continuous F (U N t) i,
         ite_eq_left hi]
-      simp only [galerkinActionVectorBackground]
+      simp only [Background.Forcing.galerkinActionVectorBackground]
       module
     have hstatRaw := hseed (5 + k) F
     have hstat : ∑ i ∈ F,
-        tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
+        Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
           (seed.coeff i) ^ 2 ≤ Cseed (5 + k) ^ 2 := by
-      simpa only [seed, boundedDeTurckRemainderOnLowerState, Nat.cast_add,
+      simpa only [seed, Bounds.boundedDeTurckRemainderOnLowerState, Nat.cast_add,
         Nat.cast_ofNat] using hstatRaw
     let E5 : ℝ := galerkinEnergy (I := I) (M := M) F (U N) 5 t
     let q : ℝ := Real.sqrt E5
@@ -256,19 +249,19 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
       nlinarith only [hy, sq_nonneg (A - B * (1 + q))]
     have hladder :
         Real.sqrt (∑ i ∈ F,
-          tensorSobolevWeight (I := I) (M := M) i ((5 + (k : ℝ)) - 1) *
+          Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((5 + (k : ℝ)) - 1) *
             (arm.coeff i) ^ 2) ≤
           α * Real.sqrt (∑ i ∈ F,
-            tensorSobolevWeight (I := I) (M := M) i ((5 + (k : ℝ)) + 1) *
+            Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((5 + (k : ℝ)) + 1) *
               (U N t i) ^ 2) +
           β * Real.sqrt (∑ i ∈ F,
-            tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
+            Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
               (U N t i) ^ 2) := by
       have haction :
-          galerkinActionVectorBackground (I := I) (M := M) g gBase
-              (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
+          Background.Forcing.galerkinActionVectorBackground (I := I) (M := M) g gBase
+              (Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
                 K.outer_pos K.realize_pos).le K.threshold_lt
-              (lowRegularityMetricRealization (I := I) (M := M) g
+              (Bounds.lowRegularityMetricRealization (I := I) (M := M) g
                 (Ctop := K.top) (B1 := K.slope) (ρ := K.outer)
                 K.realize_pos.le hsol.metric_realization) F (U N t) = arm := by
         rfl
@@ -279,7 +272,7 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
         show (5 + (k : ℝ)) + 1 = ((4 + k : ℕ) : ℝ) + 2 by push_cast; ring,
         show (5 + (k : ℝ)) = ((4 + k : ℕ) : ℝ) + 1 by push_cast; ring]
       exact hm
-    have hres := two_mul_sum_ladder_le (I := I) (M := M) F (5 + (k : ℝ))
+    have hres := Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz.TensorHeatEquation.two_mul_sum_ladder_le (I := I) (M := M) F (5 + (k : ℝ))
       (U N t) (fun i => arm.coeff i) (fun i => seed.coeff i) force
       (hCseed (5 + k)) (by norm_num : (0 : ℝ) < 1) hsplit hladder hstat
     have hE : 0 ≤ galerkinEnergy (I := I) (M := M) F (U N) (5 + (k : ℝ)) t :=
@@ -295,17 +288,17 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
     intro N
     unfold galerkinEnergy
     have hz : ∑ i ∈ eigenIdxFinset (I := I) (M := M) g N,
-        tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
+        Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
           U N 0 i ^ 2 = 0 := by
       refine Finset.sum_eq_zero fun i _ => ?_
       dsimp only [U]
       rw [hUinit N i]
       ring
     rw [hz]
-  refine galerkin_rider_bound_at (I := I) (M := M) (g := g)
+  refine Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkin_rider_bound_at (I := I) (M := M) (g := g)
     (r := 0) (s₀ := 2) (U := U)
-    (Fseq := fun N t => galerkinTameForce (I := I) (M := M) g 1 hRpos.le
-      (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
+    (Fseq := fun N t => Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g 1 hRpos.le
+      (Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
         K.outer_pos K.realize_pos hsol.metric_realization)
       (eigenIdxFinset (I := I) (M := M) g N) (U N t))
     (sseq := fun N => eigenIdxFinset (I := I) (M := M) g N)
@@ -318,6 +311,6 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
     (by simpa only [U] using hUcont) (by simpa only [U] using hUderiv)
     hclosure hinit
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting
 
 end

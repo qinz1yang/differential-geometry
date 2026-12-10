@@ -9,10 +9,9 @@ public section
 noncomputable section
 
 open Set Metric
-open DifferentialGeometry.Topology
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace
 
 private theorem displacement_eq_zero_of_dist_lt
     {ρ : ℝ → ℝ} {δ : loopCircle → ℝ}
@@ -97,9 +96,9 @@ theorem exists_relative_phase_radius
       exact max_eq_left ((min_le_left _ _).trans hfneg)
     simp [R, hcθ]
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LoopSpace
 
 theorem lipschitzOnWith_of_scalar_pieces
     {V Q : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [PseudoEMetricSpace Q]
@@ -134,4 +133,4 @@ theorem lipschitzOnWith_of_scalar_pieces
     · simpa only [edist_comm] using hcross y hy hyr x hx (le_of_not_ge hxr)
     · exact hout ⟨hx, le_of_not_ge hxr⟩ ⟨hy, le_of_not_ge hyr⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LoopSpace

@@ -12,9 +12,8 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -24,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 omit [CompleteSpace E] in
-theorem angle_le_of_curvature_le {g : SmoothRiemannianMetric I Q} {c : ProductCurve Q}
+theorem angle_le_of_curvature_le {g : SmoothRiemannianMetric I Q} {c : CurveShortening.ProductCurve Q}
     {lam t ell K : ℝ} (hlam : 0 < lam) (hell : 0 < ell) (hK : 0 < K)
     (hdeg : c.degree = 1) (hsm : c.SmoothOn (I := I) {t})
     (hramp : c.IsRampOn (fun _ => g) lam {t})
@@ -52,7 +51,7 @@ theorem angle_le_of_curvature_le {g : SmoothRiemannianMetric I Q} {c : ProductCu
       hcurv hy.1
     have hle : |c.angle (fun _ => g) lam y t - c.angle (fun _ => g) lam x t| ≤
         K * ∫ z in x..y, c.speed (fun _ => g) lam z t := by
-      simpa [ProductCurve.arcLength] using h
+      simpa [CurveShortening.ProductCurve.arcLength] using h
     have hneg := neg_le_abs
       (c.angle (fun _ => g) lam y t - c.angle (fun _ => g) lam x t)
     linarith
@@ -60,8 +59,8 @@ theorem angle_le_of_curvature_le {g : SmoothRiemannianMetric I Q} {c : ProductCu
       c.angle (fun _ => g) lam z t * c.speed (fun _ => g) lam z t) = lam := by
     have hshift := (c.angle_mul_speed_periodic (fun _ => g) lam hsm t ht).intervalIntegral_add_eq x 0
     rw [zero_add] at hshift
-    have hbase := productCurve_integral_angle_of_smoothOn c (fun _ => g) lam hlam hsm ht
-    rw [ProductCurve.integral, hdeg, Int.cast_one, one_mul] at hbase
+    have hbase := CurveShortening.productCurve_integral_angle_of_smoothOn c (fun _ => g) lam hlam hsm ht
+    rw [CurveShortening.ProductCurve.integral, hdeg, Int.cast_one, one_mul] at hbase
     calc (∫ z in x..(x + 1),
           c.angle (fun _ => g) lam z t * c.speed (fun _ => g) lam z t)
         = ∫ z in (0 : ℝ)..1,
@@ -79,7 +78,7 @@ theorem angle_le_of_curvature_le {g : SmoothRiemannianMetric I Q} {c : ProductCu
     (a := x) (b := x + 1) (K := K) (ell := ell) (lam := lam)
     (by linarith) hK hell hucont hvcont hvnn hunonneg hslope hmass hlen'
 
-end DifferentialGeometry.Geometry.CurveShortening
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -94,7 +93,7 @@ end CurveMap
 
 namespace ProductCurve
 
-variable (c : ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) (lambda : ℝ)
+variable (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) (lambda : ℝ)
 
 end ProductCurve
 
@@ -138,7 +137,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -147,7 +146,7 @@ theorem exists_lambda_ramp_angle_window
     (B : RicciBackground (I := I) (M := Q) D a b)
     (K ell eta : ℝ) (hK : 0 < K) (hell : 0 < ell) (heta : 0 < eta) :
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      ∀ lambda : ℝ, 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      ∀ lambda : ℝ, 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         (∀ t ∈ Icc a b, ell ≤ c.length B.family.metric lambda t) →
@@ -175,7 +174,7 @@ theorem exists_lambda_ramp_angle_window
     fun z => hcurv t ht z
   have hb : c.angle B.family.metric lambda x t ≤
       2 * lambda / ell + 2 * Real.sqrt (K * lambda) :=
-    DifferentialGeometry.Geometry.CurveShortening.angle_le_of_curvature_le
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.angle_le_of_curvature_le
       (g := B.family.metric t) (c := c) (lam := lambda) (t := t) (ell := ell) (K := K)
       hlambda hell hK hdeg hsmooth hramp' hlen' hcurv' x
   linarith [hb, hsmall lambda hlambda hle]

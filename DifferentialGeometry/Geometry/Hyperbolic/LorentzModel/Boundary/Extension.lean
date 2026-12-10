@@ -8,13 +8,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Asy
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal Filter
 
-namespace DifferentialGeometry.BoundaryExtension
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.BoundaryTopology
-open DifferentialGeometry.AsymptoticRays DifferentialGeometry.GromovBoundary
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+open DifferentialGeometry.AsymptoticRays
 open Matrix
 
 variable {n : ℕ}
@@ -87,27 +87,27 @@ theorem mk'_neg_eq_mk' (A : LorGrp n) :
       : PO n 1)
       = QuotientGroup.mk' _ A := by
   rw [QuotientGroup.mk'_eq_mk']
-  have hc : (⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n) ∈
+  have hc : (⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n) ∈
       Subgroup.center ↥(unitary (MatrixSum (Fin n) (Fin 1) ℝ)) :=
-    DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_center (n := n)
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_center (n := n)
   have hA0 : (-A : LorGrp n)
-      = (⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n) * A := by
+      = (⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n) * A := by
     apply Subtype.ext
     rw [Unitary.coe_neg, Submonoid.coe_mul]
     change -(A.val : MatrixSum (Fin n) (Fin 1) ℝ)
       = (-1 : MatrixSum (Fin n) (Fin 1) ℝ) * A.val
     rw [neg_one_mul]
-  refine ⟨(⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n)⁻¹, Subgroup.inv_mem _ hc, ?_⟩
+  refine ⟨(⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n)⁻¹, Subgroup.inv_mem _ hc, ?_⟩
   rw [hA0]
   have hc2 := Subgroup.mem_center_iff.mp (Subgroup.inv_mem _ hc) A
-  calc ((⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n) * A)
-        * (⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n)⁻¹
-      = (⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n)
-        * (A * (⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n)⁻¹) := mul_assoc _ _ _
-    _ = (⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n)
-        * ((⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n)⁻¹ * A) := by rw [hc2]
-    _ = ((⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n)
-        * (⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ : LorGrp n)⁻¹) * A := (mul_assoc _ _ _).symm
+  calc ((⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n) * A)
+        * (⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n)⁻¹
+      = (⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n)
+        * (A * (⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n)⁻¹) := mul_assoc _ _ _
+    _ = (⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n)
+        * ((⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n)⁻¹ * A) := by rw [hc2]
+    _ = ((⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n)
+        * (⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ : LorGrp n)⁻¹) * A := (mul_assoc _ _ _).symm
     _ = A := by rw [mul_inv_cancel, one_mul]
 
 theorem po_smul_rayTo (hn : 1 ≤ n) (g : PO n 1) (o : HUpper n) (ξ : BoundaryH n) (t : ℝ) :
@@ -155,7 +155,7 @@ theorem bExt_spec_rayTo {K C : ℝ} {Φ : HUpper n → HUpper n}
       GromovCauchy o (fun m : ℕ => Φ (rayTo o ξ (m : ℝ))))
     (o : HUpper n) (ξ : BoundaryH n) :
     ConvergesToBoundary (fun m : ℕ => Φ (rayTo o ξ (m : ℝ))) (bExt hGC ξ) := by
-  apply ConvergesToBoundary.of_bounded_dist
+  apply LorentzModel.Boundary.of_bounded_dist
     (B := K * Real.arcosh (max (- lorB basepointH.val o.val)
       ((lorB basepointH.val ξ.val / lorB o.val ξ.val
         + lorB o.val ξ.val / lorB basepointH.val ξ.val) / 2)) + C)
@@ -197,4 +197,4 @@ theorem bExt_equivariant {Γ Λ : Subgroup (PO n 1)} {f : Γ ≃* Λ} {K C : ℝ
     exact convergesToBoundary_smul hn (f γ : PO n 1) (bExt_spec hGC ξ)
   exact convergesToBoundary_unique h1 h2
 
-end DifferentialGeometry.BoundaryExtension
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

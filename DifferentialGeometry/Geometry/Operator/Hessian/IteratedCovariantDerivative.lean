@@ -14,13 +14,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff BigOperators
 
 universe u uE uH
@@ -38,8 +34,8 @@ theorem iterCov_zeroTensor_one_eq_duSec
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞) f)
     (hA : ∀ y, A y Fin.elim0 = f y) :
     iterCov (I := I) g 0 A 1 = duSec (I := I) f hf := by
-  apply Tensor0SBundle.totalNabla0SRealizes_unique (Metric.Convergence.iterCov_realizes (I := I) g A 0)
-  change TotalNabla0SRealizes (I := I) 0 (leviCivitaConnection (I := I) g)
+  apply TensorNabla.Naturality.totalNabla0SRealizes_unique (Metric.Convergence.iterCov_realizes (I := I) g A 0)
+  change TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 0 (leviCivitaConnection (I := I) g)
     A (duSec (I := I) f hf)
   intro X x slots
   have hslots : slots = Fin.elim0 := funext fun i => Fin.elim0 i
@@ -57,7 +53,7 @@ theorem iterCov_zeroTensor_one_eq_duSec
     exact (congrArg (A p) (Subsingleton.elim _ _)).trans (hA p)
   have hempty : (fun a => V a x) = (Fin.elim0 : Fin 0 → TangentSpace I x) :=
     Subsingleton.elim _ _
-  have hnabla := nabla0SFun_eval_smooth_slots (I := I)
+  have hnabla := TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (I := I)
     (leviCivitaConnection (I := I) g) X V A x
   simpa only [hempty, heval, Finset.univ_eq_empty, Finset.sum_empty, sub_zero] using
     hnabla.symm

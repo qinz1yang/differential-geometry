@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Canoni
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -13,20 +12,21 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem witness_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) (R L : ℝ)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
@@ -71,15 +71,15 @@ theorem witness_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : �
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) :=
-    (edist_stage_eq j hact τ _ xm _ x hs hxm).trans_le hd
+    (LongTime.Local.edist_stage_eq j hact τ _ xm _ x hs hxm).trans_le hd
   have hRm : Cg * R ≤ metricScalarAt (H.stageMetric (H.activeStage τI) τI) xm :=
-    hR.trans_eq (scalar_stage_eq j hact τ xm x hxm).symm
+    hR.trans_eq (LongTime.Local.scalar_stage_eq j hact τ xm x hxm).symm
   exact H.witness_of_stage j hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
 
 theorem gradient_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) (R L : ℝ)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
@@ -104,8 +104,8 @@ theorem gradient_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : �
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R))
-    (hR : Cg * R ≤ (H.event j).incoming.flow.scalar τ x) (ξ : TangentSpace ThreeModel x) :
-    |scalarDifferential (H.event j).incoming.flow τ x ξ| ≤
+    (hR : Cg * R ≤ (H.event j).incoming.flow.scalar τ x) (ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+    |Evolution.Curvature.scalarDifferential (H.event j).incoming.flow τ x ξ| ≤
       (C2'.toNNReal : ℝ) * (H.event j).incoming.flow.scalar τ x *
         Real.sqrt ((H.event j).incoming.flow.scalar τ x) *
         Real.sqrt (((H.event j).incoming.flow.metric τ).inner x ξ ξ) := by
@@ -114,6 +114,6 @@ theorem gradient_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : �
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient ξ
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

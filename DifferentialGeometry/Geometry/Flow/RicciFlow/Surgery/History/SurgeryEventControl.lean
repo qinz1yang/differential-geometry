@@ -36,25 +36,25 @@ section HistoryRestrictionBasicSource
 noncomputable section
 
 open Set TopologicalSpace Manifold
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure MeasureTheory
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian MeasureTheory
 open DifferentialGeometry DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.History
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.scalar_backwardPointTrace_eq_of_survivor_identity
-    (K : ObservedHistory.{u}) (tn a w : Icc (0 : ℝ) K.horizon) (haw : a ≤ w) (hwt : w ≤ tn)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_backwardPointTrace_eq_of_survivor_identity
+    (K : EventData.ObservedHistory.{u}) (tn a w : Icc (0 : ℝ) K.horizon) (haw : a ≤ w) (hwt : w ≤ tn)
     {R : ℝ} (hR : 0 < R) {W : Opens (K.stageAt tn).Carrier}
-    (h : ℝ → SmoothRiemannianMetric ThreeModel W)
+    (h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W)
     (f : (j : K.StageInterval (K.activeStage a) (K.activeStage tn)) → W →
       (K.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hcross : ∀ (i : Fin K.eventCount) (hi : K.activeStage a ≤ i.castSucc)
         (hl : i.succ ≤ K.activeStage tn), ∀ x : W,
       (K.event i).RegularCrossing (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
@@ -101,7 +101,7 @@ theorem exists_noncollapsedBefore_radius_enlargement
   let : BorelSpace (H.toHistory.stageAt t).Carrier := ⟨rfl⟩
   let g := H.toHistory.stageMetric (H.toHistory.activeStage t) t
   let μ : MeasureTheory.Measure (H.toHistory.stageAt t).Carrier :=
-    riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier g
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier g
   obtain ⟨κ', hκ', hκ'eq, hbound⟩ :=
     exists_noncollapsed_radius_enlargement_of_monotone_balls
       (μ := μ) 3 (fun q s => riemannianBallOf g q s)
@@ -121,9 +121,10 @@ theorem exists_noncollapsedBefore_radius_enlargement
     at hlarge
   simpa only [μ, g] using hlarge
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.History
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -132,10 +133,10 @@ theorem exists_compatible_common_flows_of_common_depth (H : ObservedHistory.{u})
     (h : ∀ k, H.isTracedRegion t p (ρ k) τ K) :
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), a.val = t.val - τ ∧
       ∃ (U : ℕ → TopologicalSpace.Opens (H.stageAt t).Carrier)
-        (S : ∀ k, SolutionFamily (I := ThreeModel) (M := U k)),
+        (S : ∀ k, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U k)),
         (∀ k, (U k : Set (H.stageAt t).Carrier) =
           riemannianBallOf (H.stageMetric (H.activeStage t) t) p (ρ k)) ∧
-        (∀ k, IsSolutionOn (S k) (RealTimeInterval.closed a.val t.val hat)) ∧
+        (∀ k, IsSolutionOn (S k) (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat)) ∧
         (∀ k, ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain (H.activeStage t) →
           (S k).metric v = (H.stageMetric (H.activeStage t) v).restrictOpen (U k)) ∧
         (∀ k, ∀ v ∈ Icc a.val t.val, ∀ x : U k,
@@ -168,18 +169,18 @@ theorem exists_stage_reducedAction_minimizer (H : ObservedHistory.{u})
     (hleft : H.time (H.activeStage t) < T - τ) (hright : T < t.val)
     (x y : (H.stage (H.activeStage t)).Carrier)
     (α₀ : ℝ → (H.stage (H.activeStage t)).Carrier)
-    (hα₀ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α₀)
+    (hα₀ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 α₀)
     (h₀ : α₀ 0 = x) (h₁ : α₀ (Real.sqrt τ) = y) :
     ∃ α : ℝ → (H.stage (H.activeStage t)).Carrier,
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ α ∧ α 0 = x ∧ α (Real.sqrt τ) = y ∧
-      isRegularizedAdmissible (squareRootReparametrization α) ∧
-      reducedAction (H.stageMetric (H.activeStage t)) T τ (squareRootReparametrization α) =
-        reducedLength (H.stageMetric (H.activeStage t)) T isRegularizedAdmissible x τ y := by
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ α ∧ α 0 = x ∧ α (Real.sqrt τ) = y ∧
+      LGeometry.Cost.isRegularizedAdmissible (squareRootReparametrization α) ∧
+      LGeometry.Cost.reducedAction (H.stageMetric (H.activeStage t)) T τ (squareRootReparametrization α) =
+        LGeometry.Cost.reducedLength (H.stageMetric (H.activeStage t)) T LGeometry.Cost.isRegularizedAdmissible x τ y := by
   have hreg : Icc (T - τ) T ⊆
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closed
         (H.time (H.activeStage t)) t.val ht.le).regular :=
     fun s hs => ⟨hleft.trans_le hs.1,hs.2.trans_lt hright⟩
-  obtain ⟨α,hα,h0,h1,hadm,hact⟩ := exists_reducedAction_minimizer_of_regular_interval
+  obtain ⟨α,hα,h0,h1,hadm,hact⟩ := LGeometry.Cost.exists_reducedAction_minimizer_of_regular_interval
     (H.closedPrefixAt t ht).flow (H.closedPrefixAt t ht).equation T τ hτ hreg x y α₀ hα₀ h₀ h₁
   have hmetric : (H.closedPrefixAt t ht).flow.metric = H.stageMetric (H.activeStage t) :=
     funext (H.closedPrefixAt_metric t ht)
@@ -191,13 +192,13 @@ theorem exists_stage_reducedAction_minimizer_at_scale (H : ObservedHistory.{u})
     (hleft : H.time (H.activeStage t) < T - r ^ 2) (hright : T < t.val)
     (x y : (H.stage (H.activeStage t)).Carrier)
     (α₀ : ℝ → (H.stage (H.activeStage t)).Carrier)
-    (hα₀ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α₀)
+    (hα₀ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 α₀)
     (h₀ : α₀ 0 = x) (h₁ : α₀ r = y) :
     ∃ α : ℝ → (H.stage (H.activeStage t)).Carrier,
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ α ∧ α 0 = x ∧ α r = y ∧
-      isRegularizedAdmissible (squareRootReparametrization α) ∧
-      reducedAction (H.stageMetric (H.activeStage t)) T (r ^ 2) (squareRootReparametrization α) =
-        reducedLength (H.stageMetric (H.activeStage t)) T isRegularizedAdmissible x (r ^ 2) y := by
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ α ∧ α 0 = x ∧ α r = y ∧
+      LGeometry.Cost.isRegularizedAdmissible (squareRootReparametrization α) ∧
+      LGeometry.Cost.reducedAction (H.stageMetric (H.activeStage t)) T (r ^ 2) (squareRootReparametrization α) =
+        LGeometry.Cost.reducedLength (H.stageMetric (H.activeStage t)) T LGeometry.Cost.isRegularizedAdmissible x (r ^ 2) y := by
   simpa only [Real.sqrt_sq hr.le] using H.exists_stage_reducedAction_minimizer
     t ht T (r ^ 2) (sq_pos_of_pos hr) hleft hright x y α₀ hα₀ h₀
     (by simpa only [Real.sqrt_sq hr.le] using h₁)
@@ -241,7 +242,7 @@ theorem isTracedRegion.recenter {H : ObservedHistory.{u}}
   rw [hem x p, riemannianEDistOf_comm] at hres
   exact hres
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
@@ -332,8 +333,8 @@ theorem extendAt_stageAt_iff (H : RetainedCoreHistory.{u})
     (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
-    (Q : ∀ K : OrientedThreeStage.{u},
-      SmoothRiemannianMetric ThreeModel K.Carrier → K.Carrier → Prop)
+    (Q : ∀ K : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u},
+      SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel K.Carrier → K.Carrier → Prop)
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
     (yh : ((H.extendAt hend G hG hat hts).toHistory.stageAt
       (H.extendAtTime hend G hG hat hts)).Carrier) (hy : HEq yh y) :
@@ -380,7 +381,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-def SurgeryEventControl {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+def SurgeryEventControl {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) : Prop :=
   E.incoming.SingularEndpoint ∧ E.transition.boundaryFrameReversing ∧
     E.toMetricCutCapEvent.poincareStandardDiscarded
@@ -389,7 +390,7 @@ def HistoryEventControl (H : RetainedCoreHistory.{u}) : Prop :=
   ∀ i, SurgeryEventControl (H.coreEvent i)
 
 theorem event_control_transport
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     (E : RetainedCoreEvent P Q a s) (h : SurgeryEventControl E) :
     SurgeryEventControl (RetainedCoreEvent.transport hP hQ ha hs E) := by
@@ -399,17 +400,17 @@ theorem event_control_transport
   cases hs
   exact h
 
-theorem event_control_translate {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem event_control_translate {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (h : SurgeryEventControl E) (c : ℝ) :
     SurgeryEventControl (translateRetainedCoreEvent E c) :=
   ⟨(translated_event_singular E c).mpr h.1,h.2⟩
 
-theorem controlled_event_geometry {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem controlled_event_geometry {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (h : SurgeryEventControl E) :
     DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry E.toMetricCutCapEvent :=
   DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry E.toMetricCutCapEvent h.2.1 h.2.2
 
-theorem history_control_append {Q : OrientedThreeStage.{u}}
+theorem history_control_append {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)

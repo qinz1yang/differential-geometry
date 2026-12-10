@@ -14,13 +14,11 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Set Filter
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -28,7 +26,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance instTopologicalSpaceScalarZero : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceScalarZero : ChartedSpace H F.M := F.charted
@@ -41,9 +39,9 @@ theorem scalar_slice_zero_of_nonnegative_slab
     (hnonnegative : ∀ s ∈ Set.Icc a b, ∀ y : F.M, 0 ≤ F.S.scalar s y)
     (x : F.M) (hzero : F.S.scalar t x = 0) :
     ∀ y : F.M, F.S.scalar t y = 0 := by
-  let S' : SolutionFamily (I := I) (M := F.M) := F.S.timeShift a
+  let S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := F.M) := F.S.timeShift a
   have hS' : IsSolutionOn (I := I) S' (D.timeShift a) := isSolutionOn_timeShift (I := I) F.isSolution a
-  let G : MetricConnectionFamily (I := I) (M := F.M) ℝ := flowG (I := I) S'
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := F.M) ℝ := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S'
   let T : ℝ := t - a
   have hT : 0 < T := by
     dsimp only [T]
@@ -69,7 +67,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
       refine ⟨by linarith only [hs.1], ?_⟩
       dsimp only [T] at hs
       linarith only [hs.2, htb]
-    simpa only [hu, S', SolutionFamily.timeShift_scalar] using hnonnegative (s + a) hsab z
+    simpa only [hu, S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using hnonnegative (s + a) hsab z
   have hu_time : ∀ s ∈ Set.Icc 0 T, 0 < s → ∀ z : F.M,
       DifferentiableWithinAt ℝ (fun q => u q z) (Set.Icc 0 T) s := by
     intro s hs _ z
@@ -85,7 +83,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
         (fun w : F.M => Bundle.TotalSpace.mk' E w
           (gradientFun (I := I) (G.metric s) (u s) w)) z := by
     intro s hs _ z
-    simpa only [hu, G, flowG, SolutionFamily.family_metric] using
+    simpa only [hu, G, DifferentialGeometry.Geometry.Metric.Family.flowG, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       hreg'.scalar_grad s (hslabcar hs) z
   have hu_super : ∀ s ∈ Set.Icc 0 T, 0 < s → ∀ z : F.M,
       0 ≤ parabolicOperatorWithDrift (I := I) G T
@@ -95,23 +93,23 @@ theorem scalar_slice_zero_of_nonnegative_slab
     have hderiv := scalarEvolution_of_isSolution (I := I) S' hS' G
       (fun _ => rfl) (fun _ => rfl) ⟨s, hsreg⟩ z
     have hderiv_eq : derivWithin (fun q => u q z) (Set.Icc 0 T) s =
-        laplacianAt (I := I) G s (u s) z +
+        Family.laplacianAt (I := I) G s (u s) z +
           2 * normSq0S (I := I) (S'.metric s) z 2 (S'.ricci s z) := by
       have h := hderiv.hasDerivAt ((D.timeShift a).regular_mem_nhds hsreg)
       have h2 := h.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT).uniqueDiffWithinAt hs)
       simpa only [hu] using h2
     rw [parabolicOperatorWithDrift_eq, hderiv_eq]
-    have hzero_drift : heatOperatorWithDrift (I := I) G s
+    have hzero_drift : Family.heatOperatorWithDrift (I := I) G s
         ((fun _ (y : F.M) => (0 : TangentSpace I y)) s) (u s) z =
-        laplacianAt (I := I) G s (u s) z := by
-      simp only [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt]
+        Family.laplacianAt (I := I) G s (u s) z := by
+      simp only [Family.heatOperatorWithDrift_zero_drift, Family.heatOperator_eq_laplacianAt]
     rw [hzero_drift]
     have hnorm : 0 ≤ 2 * normSq0S (I := I) (S'.metric s) z 2 (S'.ricci s z) :=
       mul_nonneg (by norm_num) (normSq0S_nonneg (I := I) _ z 2 _)
     linarith only [hnorm]
   have huT : ∀ z : F.M, u T z = F.S.scalar t z := by
     intro z
-    simp only [hu, S', T, SolutionFamily.timeShift_scalar]
+    simp only [hu, S', T, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar]
     congr 1
     ring
   have hmain : ∀ z : F.M, u T z = 0 := by
@@ -274,7 +272,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
         (gradientFun (I := I) (G.metric p.1) rho p.2)
         (gradientFun (I := I) (G.metric p.1) rho p.2)
       let ell : ℝ × F.M → ℝ := fun p =>
-        |heatOperatorWithDrift (I := I) G p.1
+        |Family.heatOperatorWithDrift (I := I) G p.1
           (fun y : F.M => (0 : TangentSpace I y)) rho p.2|
       have hKcompact : IsCompact K := by
         apply hcompactK.of_isClosed_subset
@@ -288,10 +286,10 @@ theorem scalar_slice_zero_of_nonnegative_slab
         exact h.mono (fun p hp => ⟨hp.1, Set.mem_univ p.2⟩)
       have hell_cont : ContinuousOn ell Sslab := by
         have hlap : ContinuousOn (fun p : ℝ × F.M =>
-            heatOperatorWithDrift (I := I) G p.1
+            Family.heatOperatorWithDrift (I := I) G p.1
               (fun y : F.M => (0 : TangentSpace I y)) rho p.2)
             (Set.Icc 0 T ×ˢ (Set.univ : Set F.M)) := by
-          simpa only [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt] using
+          simpa only [Family.heatOperatorWithDrift_zero_drift, Family.heatOperator_eq_laplacianAt] using
             G.laplacianAt_continuousOn hS'.smoothMetric hslabreg (uniqueDiffOn_Icc hT)
               (fun _ _ => rfl) hrho
         exact (hlap.abs).mono (fun p hp => ⟨hp.1, Set.mem_univ p.2⟩)
@@ -299,7 +297,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
           ∃ m B : ℝ, 0 < m ∧ 0 ≤ B ∧
             (∀ p ∈ Sslab, m ≤ qfun p) ∧
             (∀ p ∈ Sslab,
-              heatOperatorWithDrift (I := I) G p.1
+              Family.heatOperatorWithDrift (I := I) G p.1
                 (fun y : F.M => (0 : TangentSpace I y)) rho p.2 ≤ B) := by
         by_cases hKne : K.Nonempty
         · have hSne : Sslab.Nonempty := by
@@ -313,9 +311,9 @@ theorem scalar_slice_zero_of_nonnegative_slab
           intro p hp
           have habs := hpBmax hp
           have hself := le_abs_self
-            (heatOperatorWithDrift (I := I) G p.1
+            (Family.heatOperatorWithDrift (I := I) G p.1
               (fun y : F.M => (0 : TangentSpace I y)) rho p.2)
-          change |heatOperatorWithDrift (I := I) G p.1
+          change |Family.heatOperatorWithDrift (I := I) G p.1
               (fun y : F.M => (0 : TangentSpace I y)) rho p.2| ≤ ell pB at habs
           exact hself.trans habs
         · refine ⟨1, 0, by positivity, le_rfl, ?_, ?_⟩

@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem exists_parallel_curvatureOperatorImagePlane_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -34,7 +34,7 @@ theorem exists_parallel_curvatureOperatorImagePlane_at_later_time
     ∃ P : ContMDiffVectorSubbundle (I := I) (F := E) (V := TangentSpace I) (n := ∞),
       P.rank = 2 ∧
       (∀ x, P.fiber x =
-        (DifferentialGeometry.Tensor0SBundle.tangentMetricData (S.metric t) x).metric.orthogonal
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (S.metric t) x).metric.orthogonal
           (curvatureOperatorImageAnnihilatorAt (S.metric t) x
             ⟨metricRm04At (S.metric t) x,
               metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)) ∧

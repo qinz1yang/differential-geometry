@@ -11,8 +11,7 @@ noncomputable section
 
 open Set
 open scoped ContDiff
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negIdx posIdx)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negIdx posIdx)
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -82,15 +81,15 @@ theorem eq_of_saddle_one {y z : MorseModel 2} (hq : saddleQ y = saddleQ z)
 
 
 theorem modelField_one_apply_zero (r : ℝ) (y : MorseModel 2) :
-    ModelField.modelField 1 r y 0 = ModelField.theta r y * y 0 := by
-  simp [ModelField.modelField, ModelField.modelDesc]
+    Strip.Foundations.modelField 1 r y 0 = Strip.Foundations.theta r y * y 0 := by
+  simp [Strip.Foundations.modelField, Strip.Foundations.modelDesc]
 
 theorem modelField_one_apply_one (r : ℝ) (y : MorseModel 2) :
-    ModelField.modelField 1 r y 1 = -(ModelField.theta r y * y 1) := by
-  simp [ModelField.modelField, ModelField.modelDesc]
+    Strip.Foundations.modelField 1 r y 1 = -(Strip.Foundations.theta r y * y 1) := by
+  simp [Strip.Foundations.modelField, Strip.Foundations.modelDesc]
 
 theorem hasDerivAt_saddleK_curve {z : ℝ → MorseModel 2} {r t : ℝ}
-    (hz : HasDerivAt z (ModelField.modelField 1 r (z t)) t) :
+    (hz : HasDerivAt z (Strip.Foundations.modelField 1 r (z t)) t) :
     HasDerivAt (fun s => saddleK (z s)) 0 t := by
   have h0 := (hasDerivAt_pi.mp hz) 0
   have h1 := (hasDerivAt_pi.mp hz) 1
@@ -103,9 +102,9 @@ theorem hasDerivAt_saddleK_curve {z : ℝ → MorseModel 2} {r t : ℝ}
   · ring
 
 theorem hasDerivAt_saddleQ_curve {z : ℝ → MorseModel 2} {r t : ℝ}
-    (hz : HasDerivAt z (ModelField.modelField 1 r (z t)) t) :
+    (hz : HasDerivAt z (Strip.Foundations.modelField 1 r (z t)) t) :
     HasDerivAt (fun s => saddleQ (z s))
-      (-(ModelField.theta r (z t) * (z t 0 ^ 2 + z t 1 ^ 2))) t := by
+      (-(Strip.Foundations.theta r (z t) * (z t 0 ^ 2 + z t 1 ^ 2))) t := by
   have h0 := (hasDerivAt_pi.mp hz) 0
   have h1 := (hasDerivAt_pi.mp hz) 1
   rw [modelField_one_apply_zero] at h0
@@ -118,9 +117,9 @@ theorem hasDerivAt_saddleQ_curve {z : ℝ → MorseModel 2} {r t : ℝ}
     ring
 
 theorem theta_mul_normSq {r : ℝ} (hr : 0 < r) {y : MorseModel 2} (hy : r / 2 ≤ morseNorm 2 y) :
-    ModelField.theta r y * (y 0 ^ 2 + y 1 ^ 2) = 1 := by
+    Strip.Foundations.theta r y * (y 0 ^ 2 + y 1 ^ 2) = 1 := by
   rw [← morseNorm_sq_two]
-  exact ModelField.theta_mul_sq hr hy
+  exact Strip.Foundations.theta_mul_sq hr hy
 
 def footPt (ε σ t : ℝ) : MorseModel 2 := ![σ * Real.sqrt (2 * ε + t ^ 2), t]
 

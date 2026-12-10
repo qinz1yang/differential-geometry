@@ -11,19 +11,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 structure LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [hXc : CompleteSpace X] [SigmaCompactSpace X]
@@ -41,7 +38,7 @@ structure LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn (X : Type) [mX : Me
     let c := edgeB.chart j hj
     let Fs := edgeB.smoothing
     let A : Set X := closure
-      {y | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
+      {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
     let hMc : CompleteSpace X := hXc
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -93,7 +90,7 @@ structure LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn (X : Type) [mX : Me
     let η := (zero.zero c hc).radial
     let mr := mX.rescale R⁻¹ (inv_pos.mpr hR)
     let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
-    let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX) g
+    let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX) g
       hmetric hR
     let := mr.rescale lam hlam
     letI := (mr.rescale_completeSpace_iff lam hlam).mpr
@@ -118,7 +115,7 @@ structure LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn (X : Type) [mX : Me
           |mvfderiv (I := I3) ψ x u -
             ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ
   zero_curvature : ∀ c (hc : c ∈ zero.centres), ∀ y ∈ ball c (400 * (zero.zero c hc).radius),
-    SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * ((zero.zero c hc).radius)⁻¹ ^ 2))
+    Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * ((zero.zero c hc).radius)⁻¹ ^ 2))
 
 section Closed
 

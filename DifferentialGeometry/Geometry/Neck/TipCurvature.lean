@@ -36,51 +36,52 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Geometry.Metric
+
 @[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Bundle Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
 abbrev TipCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev TipCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev TipCurvature.S3 := Metric.sphere (0 : TipCurvature.E4) 1
 
 theorem metricRm04_tip (p : TipCurvature.S3) {x : TipCurvature.E3} (hxr : ‖x‖ < roundNormalRadius p)
-    (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapShift) (v w : TipCurvature.E3) :
+    (hxa : ‖x‖ < DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) (v w : TipCurvature.E3) :
     metricRm04StandardAt metric x v w w v =
       (1 / 2 : ℝ) * (metric.inner x v v * metric.inner x w w - (metric.inner x v w) ^ 2) := by
-  let U : Opens TipCurvature.E3 := ⟨Metric.ball 0 (min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapShift), Metric.isOpen_ball⟩
+  let U : Opens TipCurvature.E3 := ⟨Metric.ball 0 (min (roundNormalRadius p) DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift), Metric.isOpen_ball⟩
   let Φ := roundNormalDiffeomorph p
   have hU : (U : Set TipCurvature.E3) ⊆ Φ.source := by
     intro y hy
     apply ball_subset_roundNormalDiffeomorph_source p
     exact _root_.Metric.ball_subset_ball (min_le_left _ _) hy
   let V : Opens TipCurvature.S3 := ⟨Φ '' (U : Set TipCurvature.E3), image_opens_isOpen Φ hU⟩
-  let Ψ : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ V := PartialDiffeomorph.toOpensDiffeo Φ hU
+  let Ψ : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   let h : SmoothRiemannianMetric (𝓡 3) TipCurvature.S3 := scaleMetric 2 (by norm_num) roundMetric
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
   have hΦ : (Φ : TipCurvature.E3 → TipCurvature.S3) = roundNormalMap p := funext (roundNormalDiffeomorph_apply p)
   have hΨd (y : U) (u : TangentSpace (𝓡 3) y) :
       mfderiv (𝓡 3) (𝓡 3) (Ψ : U → V) y u =
         mfderiv (𝓡 3) (𝓡 3) (roundNormalMap p) (y : TipCurvature.E3) u := by
-    rw [show Ψ = PartialDiffeomorph.toOpensDiffeo Φ hU from rfl,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo, hΦ]
+    rw [show Ψ = DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU from rfl,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo, hΦ]
   have heq (y : U) (u z : TangentSpace (𝓡 3) y) :
       metric.inner (y : TipCurvature.E3) u z = h.inner (Ψ y : TipCurvature.S3)
         (mfderiv (𝓡 3) (𝓡 3) (Ψ : U → V) y u)
         (mfderiv (𝓡 3) (𝓡 3) (Ψ : U → V) y z) := by
-    have hy : ‖(y : TipCurvature.E3)‖ < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapShift := by
+    have hy : ‖(y : TipCurvature.E3)‖ < min (roundNormalRadius p) DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift := by
       simpa only [U, Opens.mem_mk, Metric.mem_ball, dist_zero_right] using y.property
     rw [hΨd, hΨd]
     change metric.inner (y : TipCurvature.E3) u z = 2 * roundMetric.inner (roundNormalMap p (y : TipCurvature.E3))
@@ -110,10 +111,10 @@ theorem metricRm04_tip (p : TipCurvature.S3) {x : TipCurvature.E3} (hxr : ‖x�
     _ = _ := by rw [hv, hw, hvw]; ring
 
 theorem sectionalCurvature_tip (p : TipCurvature.S3) {x : TipCurvature.E3}
-    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapShift) (v w : TipCurvature.E3)
+    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) (v w : TipCurvature.E3)
     (hvw : metric.inner x v v * metric.inner x w w - (metric.inner x v w) ^ 2 ≠ 0) :
-    sectionalCurvature metric x v w = 1 / 2 := by
-  exact (sectionalCurvature_eq_metricRm04StandardAt_div metric x v w).trans
+    Riemann.SectionalCurvature.sectionalCurvature metric x v w = 1 / 2 := by
+  exact (Riemann.sectionalCurvature_eq_metricRm04StandardAt_div metric x v w).trans
     ((congrArg (fun t : ℝ => t /
       (metric.inner x v v * metric.inner x w w - (metric.inner x v w) ^ 2))
       (metricRm04_tip p hxr hxa v w)).trans (mul_div_cancel_right₀ _ hvw))
@@ -128,9 +129,9 @@ theorem metricRm04_zero (v w : TipCurvature.E3) :
 
 theorem sectionalCurvature_zero (v w : TipCurvature.E3)
     (hvw : ⟪v, v⟫_ℝ * ⟪w, w⟫_ℝ - ⟪v, w⟫_ℝ ^ 2 ≠ 0) :
-    sectionalCurvature metric 0 v w = 1 / 2 := by
+    Riemann.SectionalCurvature.sectionalCurvature metric 0 v w = 1 / 2 := by
   let p : TipCurvature.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
   exact sectionalCurvature_tip p (x := 0) (by rw [norm_zero]; exact div_pos (roundNormalChart p).radius_pos (by norm_num))
     (by simpa using transitionStart_pos) v w (by simpa only [metric_inner_zero] using hvw)
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

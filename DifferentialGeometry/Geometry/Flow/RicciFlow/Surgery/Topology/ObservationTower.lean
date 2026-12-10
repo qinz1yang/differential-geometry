@@ -31,8 +31,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace ObservationTower
-open ObservedHistory
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+open EventData.ObservedHistory
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
 
 @[simp] theorem atIndex_horizon (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) :
     (T.atIndex n b hb hbn).horizon = b := rfl
@@ -111,7 +111,7 @@ theorem observeInitial_restrict_heq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h
     HEq ((T.observeInitial b hb).restrict ⟨a, ha, hab⟩).map (T.observeInitial a ha).map :=
   T.initial_heq (Nat.ceil a) (Nat.ceil b) (Nat.ceil_mono hab)
 
-private theorem eventTimes_subset_of_same {H K : ObservedHistory.{u}}
+private theorem eventTimes_subset_of_same {H K : EventData.ObservedHistory.{u}}
     (R : H.SamePresentation K) : H.eventTimes ⊆ K.eventTimes := by
   rintro t ⟨i, rfl⟩
   have he := R.time_eq i.succ
@@ -151,7 +151,7 @@ theorem eventTimes_finite (b : ℝ) (hb : 0 ≤ b) : (T.eventTimes ∩ Ioc 0 b).
   rw [T.eventTimes_inter b hb]
   exact Set.finite_range _
 
-theorem observe_unique (b : ℝ) (hb : 0 ≤ b) (H : ObservedHistory.{u})
+theorem observe_unique (b : ℝ) (hb : 0 ≤ b) (H : EventData.ObservedHistory.{u})
     (A : InitialIdentification P g H)
     (hH : ∀ n : ℕ, ∀ hn : b ≤ (n : ℝ),
       H.SamePresentation (T.atIndex n b hb hn))
@@ -243,7 +243,7 @@ theorem empty_no_later_events (a : ℝ) (ha : 0 ≤ a)
 end ObservationTower
 
 namespace InitialIdentification
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 theorem actualComponentDiffeomorph_coe (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier)
@@ -253,36 +253,36 @@ theorem actualComponentDiffeomorph_coe (A : InitialIdentification P g H)
 theorem actualComponentDiffeomorph_mfderiv (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier)
     (x : (P.component (A.sourceComponent c)).Carrier) :
-    mfderiv ThreeModel ThreeModel (A.actualComponentDiffeomorph c) x =
-      mfderiv ThreeModel ThreeModel A.map x.1 := by
+    mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.actualComponentDiffeomorph c) x =
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel A.map x.1 := by
   let U := P.componentOpen (A.sourceComponent c)
   let V := (H.stage 0).componentOpen c
-  let : ChartedSpace ThreeSpace U := (P.component (A.sourceComponent c)).charts
-  let : ChartedSpace ThreeSpace V := ((H.stage 0).component c).charts
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U := (P.component (A.sourceComponent c)).charts
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace V := ((H.stage 0).component c).charts
   let e := A.actualComponentDiffeomorph c
-  have he : MDifferentiableAt ThreeModel ThreeModel (e : U → V) x :=
+  have he : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (e : U → V) x :=
     e.contMDiff.contMDiffAt.mdifferentiableAt (by decide)
-  have hv : MDifferentiableAt ThreeModel ThreeModel (Subtype.val : V → (H.stage 0).Carrier)
-      (e x) := (contMDiff_subtype_val (I := ThreeModel) (n := ∞)).contMDiffAt.mdifferentiableAt (by decide)
-  have hu : MDifferentiableAt ThreeModel ThreeModel (Subtype.val : U → P.Carrier) x :=
-    (contMDiff_subtype_val (I := ThreeModel) (n := ∞)).contMDiffAt.mdifferentiableAt (by decide)
-  have hA : MDifferentiableAt ThreeModel ThreeModel A.map x.1 :=
+  have hv : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : V → (H.stage 0).Carrier)
+      (e x) := (contMDiff_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (n := ∞)).contMDiffAt.mdifferentiableAt (by decide)
+  have hu : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : U → P.Carrier) x :=
+    (contMDiff_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (n := ∞)).contMDiffAt.mdifferentiableAt (by decide)
+  have hA : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel A.map x.1 :=
     A.map.contMDiff.contMDiffAt.mdifferentiableAt (by decide)
   ext v
   have hl := DFunLike.congr_fun (mfderiv_comp x hv he) v
   have hr := DFunLike.congr_fun (mfderiv_comp x hA hu) v
-  have hvv := mfderiv_subtype_val_apply (I := ThreeModel) (M := (H.stage 0).Carrier)
-    V (e x) (mfderiv ThreeModel ThreeModel (e : U → V) x v)
-  have huv := mfderiv_subtype_val_apply (I := ThreeModel) (M := P.Carrier) U x v
+  have hvv := mfderiv_subtype_val_apply (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage 0).Carrier)
+    V (e x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (e : U → V) x v)
+  have huv := mfderiv_subtype_val_apply (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) U x v
   exact hvv.symm.trans (hl.symm.trans (hr.trans
-    (congrArg (fun w : ThreeSpace => mfderiv ThreeModel ThreeModel A.map x.1 w) huv)))
+    (congrArg (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel A.map x.1 w) huv)))
 theorem actualComponentDiffeomorph_metric (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier)
-    (x : (P.component (A.sourceComponent c)).Carrier) (v w : TangentSpace ThreeModel x) :
+    (x : (P.component (A.sourceComponent c)).Carrier) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     ((H.stage 0).componentMetric (H.initialMetric 0) c).inner
       (A.actualComponentDiffeomorph c x)
-      (mfderiv ThreeModel ThreeModel (A.actualComponentDiffeomorph c) x v)
-      (mfderiv ThreeModel ThreeModel (A.actualComponentDiffeomorph c) x w) =
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.actualComponentDiffeomorph c) x v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.actualComponentDiffeomorph c) x w) =
       (P.componentMetric g (A.sourceComponent c)).inner x v w := by
   have hv := DFunLike.congr_fun (A.actualComponentDiffeomorph_mfderiv c x) v
   have hw := DFunLike.congr_fun (A.actualComponentDiffeomorph_mfderiv c x) w
@@ -292,21 +292,21 @@ theorem actualComponentDiffeomorph_metric (A : InitialIdentification P g H)
 
 theorem actualComponentDiffeomorph_positive (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier) :
-    PreservesTangentOrientation (P.component (A.sourceComponent c)).orientation
+    DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation (P.component (A.sourceComponent c)).orientation
       ((H.stage 0).component c).orientation (A.actualComponentDiffeomorph c) := by
   refine ⟨(A.actualComponentDiffeomorph c).contMDiff, ?_⟩
   intro x
   obtain ⟨hbij, hpos⟩ := A.positive.2 x.1
   have hd := A.actualComponentDiffeomorph_mfderiv c x
   have hbij' : Function.Bijective
-      (mfderiv ThreeModel ThreeModel (A.actualComponentDiffeomorph c) x) := by
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.actualComponentDiffeomorph c) x) := by
     rw [hd]
     exact hbij
   refine ⟨hbij', ?_⟩
-  unfold PreservesTangentOrientationAt at hpos ⊢
+  unfold DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt at hpos ⊢
   have he : LinearEquiv.ofBijective
-      (mfderiv ThreeModel ThreeModel (A.actualComponentDiffeomorph c) x).toLinearMap hbij' =
-      LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel A.map x.1).toLinearMap hbij := by
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.actualComponentDiffeomorph c) x).toLinearMap hbij' =
+      LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel A.map x.1).toLinearMap hbij := by
     ext v
     exact DFunLike.congr_fun hd v
   change Orientation.map (Fin 3) _ (P.orientation.orientation x.1) =
@@ -320,12 +320,12 @@ theorem component_diffeomorph (A : InitialIdentification P g H)
     let Q₀ := (H.stage 0).component c
     letI : ConnectedSpace P₀.Carrier := P.component_connected (A.sourceComponent c)
     letI : ConnectedSpace Q₀.Carrier := (H.stage 0).component_connected c
-    ∃ e : P₀.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q₀.Carrier,
+    ∃ e : P₀.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q₀.Carrier,
       (∀ x : P₀.Carrier, (e x).1 = A.map x.1) ∧
-      PreservesTangentOrientation P₀.orientation Q₀.orientation e ∧
-      (∀ (x : P₀.Carrier) (v w : TangentSpace ThreeModel x),
+      DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation P₀.orientation Q₀.orientation e ∧
+      (∀ (x : P₀.Carrier) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         ((H.stage 0).componentMetric (H.initialMetric 0) c).inner (e x)
-          (mfderiv ThreeModel ThreeModel e x v) (mfderiv ThreeModel ThreeModel e x w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x w) =
         (P.componentMetric g (A.sourceComponent c)).inner x v w) ∧
       Topology.ThreeManifold.orientedDegree P₀.orientation Q₀.orientation ⟨e, e.continuous⟩ = 1 := by
   let P₀ := P.component (A.sourceComponent c)
@@ -353,11 +353,11 @@ theorem component_classes (A : InitialIdentification P g H)
     letI : ConnectedSpace Q₀.Carrier := (H.stage 0).component_connected c
     letI : SimplyConnectedSpace P₀.Carrier := hP (A.sourceComponent c)
     letI : SimplyConnectedSpace Q₀.Carrier := A.components_simplyConnected hP c
-    ∃ e : P₀.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q₀.Carrier,
+    ∃ e : P₀.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q₀.Carrier,
       (∀ x : P₀.Carrier, (e x).1 = A.map x.1) ∧
       (∀ p : P₀.Carrier, Topology.basedHomotopyMap ⟨e, e.continuous⟩ p
         (Topology.ThreeManifold.positiveHomotopyClass P₀.orientation p) = Topology.ThreeManifold.positiveHomotopyClass Q₀.orientation (e p)) ∧
-      FreeHomotopyClass.map (contractibleLoopPostcompose ⟨e, e.continuous⟩)
+      DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.map (DifferentialGeometry.Topology.Homotopy.LoopModel.contractibleLoopPostcompose ⟨e, e.continuous⟩)
         (Topology.positiveFreeContractibleClass P₀.orientation) = Topology.positiveFreeContractibleClass Q₀.orientation := by
   let P₀ := P.component (A.sourceComponent c)
   let Q₀ := (H.stage 0).component c
@@ -378,8 +378,8 @@ theorem component_classes (A : InitialIdentification P g H)
 end InitialIdentification
 
 namespace ObservationTower
-open ObservedHistory
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+open EventData.ObservedHistory
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
 
 theorem observe_simplyConnected
     (hP : ∀ c : ConnectedComponents P.Carrier, SimplyConnectedSpace (P.component c).Carrier)
@@ -412,9 +412,9 @@ theorem observe_finite_ancestry
       letI : SimplyConnectedSpace P.Carrier := hSC j (chain.component j)
       ∀ q : P.Carrier,
         Function.Injective (fun z : ℤ => Topology.ThreeManifold.positiveHomotopyClass P.orientation q ^ z) ∧
-        Topology.positiveFreeContractibleClass P.orientation ≠ FreeHomotopyClass.mk
-          (ContinuousMap.const (Sphere 2)
-            (⟨constantLoops q, isContractibleLoop_constant q⟩ : ContractibleContinuousLoop P.Carrier))) ∧
+        Topology.positiveFreeContractibleClass P.orientation ≠ DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk
+          (ContinuousMap.const (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
+            (⟨DifferentialGeometry.Topology.Homotopy.LoopModel.constantLoops q, DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q⟩ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContractibleContinuousLoop P.Carrier))) ∧
     (∀ j : Fin H.eventCount,
       let G := cutoff j
       let child := chain.component j.succ
@@ -429,7 +429,7 @@ theorem observe_finite_ancestry
         (∀ p : P.Carrier, Topology.basedHomotopyMap K.canonicalWholeParentMap p
           (Topology.ThreeManifold.positiveHomotopyClass P.orientation p) =
             Topology.ThreeManifold.positiveHomotopyClass Q.orientation (K.canonicalWholeParentMap p)) ∧
-        FreeHomotopyClass.map (contractibleLoopPostcompose K.canonicalWholeParentMap)
+        DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.map (DifferentialGeometry.Topology.Homotopy.LoopModel.contractibleLoopPostcompose K.canonicalWholeParentMap)
           (Topology.positiveFreeContractibleClass P.orientation) = Topology.positiveFreeContractibleClass Q.orientation) := by
   have ancestry := rfs_finite_ancestry (T.observe b hb) parameters cutoff
     ((T.observeInitial b hb).components_simplyConnected hP) terminal
@@ -449,16 +449,16 @@ theorem observe_initial_classes
     letI : ConnectedSpace Q₀.Carrier := (H.stage 0).component_connected c
     letI : SimplyConnectedSpace P₀.Carrier := hP (A.sourceComponent c)
     letI : SimplyConnectedSpace Q₀.Carrier := A.components_simplyConnected hP c
-    ∃ e : P₀.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q₀.Carrier,
+    ∃ e : P₀.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q₀.Carrier,
       (∀ x : P₀.Carrier, (e x).1 = A.map x.1) ∧
       (∀ p : P₀.Carrier, Topology.basedHomotopyMap ⟨e, e.continuous⟩ p
         (Topology.ThreeManifold.positiveHomotopyClass P₀.orientation p) = Topology.ThreeManifold.positiveHomotopyClass Q₀.orientation (e p)) ∧
-      FreeHomotopyClass.map (contractibleLoopPostcompose ⟨e, e.continuous⟩)
+      DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.map (DifferentialGeometry.Topology.Homotopy.LoopModel.contractibleLoopPostcompose ⟨e, e.continuous⟩)
         (Topology.positiveFreeContractibleClass P₀.orientation) = Topology.positiveFreeContractibleClass Q₀.orientation := by
   exact (T.observeInitial b hb).component_classes hP
     ((finiteAncestorChain (T.observe b hb) terminal).component 0)
 
-private theorem stage_component_transport_surjective {P Q : OrientedThreeStage.{u}}
+private theorem stage_component_transport_surjective {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (h : P = Q) : Function.Surjective
       (fun c : ConnectedComponents P.Carrier => (h ▸ c : ConnectedComponents Q.Carrier)) := by
   cases h
@@ -500,7 +500,7 @@ theorem observe_ancestry_restrict (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab
   intro j
   exact (R.finite_ancestry earlier terminalK hterminal j).trans (hf _)
 
-theorem mem_eventTimes_iff_mem_history_eventTimes {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem mem_eventTimes_iff_mem_history_eventTimes {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {T : ObservationTower P g} (n : ℕ) {u : ℝ} (hu0 : 0 < u) (hun : u ≤ (n : ℝ)) :
     u ∈ T.eventTimes ↔ u ∈ (T.history n).eventTimes := by
   have h1 := T.eventTimes_inter u hu0.le

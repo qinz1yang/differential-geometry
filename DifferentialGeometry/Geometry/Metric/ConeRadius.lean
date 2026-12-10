@@ -15,7 +15,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 private theorem exists_radial_anchor
     {M Y : Type*} [TopologicalSpace M] [TopologicalSpace Y]
@@ -48,7 +48,7 @@ theorem contMDiffOn_radius_of_riemannianEDistOf_cone
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun x => (e x).1) e.source := by
   intro p hp
   obtain ⟨U, hU, hpU, hsmooth⟩ :=
-    exists_open_contMDiff_riemannianEDistOf_sq g p
+    Comparison.Distance.exists_open_contMDiff_riemannianEDistOf_sq g p
   obtain ⟨b, hab, p1, hp1, hep1⟩ := exists_radial_anchor e hp hU hpU
   have hsq (z : M) (hz : z ∈ U) :
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun y => (riemannianEDistOf g y z).toReal ^ 2) p := by
@@ -87,9 +87,9 @@ theorem gradient_radius_normSq_eq_one_of_riemannianEDistOf_cone
     ((contMDiffOn_radius_of_riemannianEDistOf_cone g e hpos hdist p hp).contMDiffAt
       (e.open_source.mem_nhds hp)).mdifferentiableAt (by simp)
   obtain ⟨U, hU, hpU, hsquared⟩ :=
-    exists_open_contMDiff_riemannianEDistOf_sq g p
+    Comparison.Distance.exists_open_contMDiff_riemannianEDistOf_sq g p
   obtain ⟨V, hV, hpV, heikonal⟩ :=
-    exists_open_gradient_riemannianEDistOf_normSq_eq_one g p
+    Comparison.Distance.exists_open_gradient_riemannianEDistOf_normSq_eq_one g p
   obtain ⟨b, hab, p1, hp1, hep1⟩ := exists_radial_anchor e hp (hU.inter hV) ⟨hpU, hpV⟩
   have hb : 0 < b := (hpos p hp).trans hab
   have hne : p ≠ p1 := by
@@ -122,7 +122,7 @@ theorem gradient_radius_normSq_eq_one_of_riemannianEDistOf_cone
     rw [← hep1, ← hdist y hy p1 hp1.2] at h
     change b - (riemannianEDistOf g y p1).toReal ≤ (e y).1
     linarith
-  have hgrad := Geometry.Topology.gradientFun_eq_of_differentiable_lower_support
+  have hgrad := Comparison.Busemann.Ray.gradientFun_eq_of_differentiable_lower_support
     g hr (mdifferentiableAt_const.sub hd)
     (show b - (riemannianEDistOf g p p1).toReal = r p by rw [hbase]; dsimp [r]; ring) hsupport
   rw [hgrad]
@@ -136,7 +136,7 @@ theorem gradient_radius_normSq_eq_one_of_riemannianEDistOf_cone
     (by simpa only [riemannianEDistOf_comm g p1] using hd)
   simpa only [riemannianEDistOf_comm g p1] using h
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 end
 
@@ -146,7 +146,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Calculus
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -195,7 +195,7 @@ private theorem radial_curve_calibration
     {p : M} (hp : p ∈ e.source) :
     let f : ℝ → M := fun s => e.symm ((e p).1 + s, (e p).2)
     let v : E := mfderiv 𝓘(ℝ, ℝ) I f 0 1
-    ContMDiffAt 𝓘(ℝ, ℝ) I ∞ f 0 ∧ Geodesic.HasGeodesicEquationAt g f 0 ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) I ∞ f 0 ∧ Geodesic.Equation.HasGeodesicEquationAt g f 0 ∧
       g.inner p v v = 1 ∧ mvfderiv (I := I) (fun x => (e x).1) p v = 1 := by
   let r := (e p).1
   let u := (e p).2
@@ -217,7 +217,7 @@ private theorem radial_curve_calibration
       Metric.coneDistance_same_direction]
     congr 1
     ring
-  have hreg := contMDiffAt_and_geodesicEquationAt_of_metric_segment g hmetric f 0
+  have hreg := Geodesic.Minimizing.contMDiffAt_and_geodesicEquationAt_of_metric_segment g hmetric f 0
     hR (by simpa only [zero_add] using hfdist)
   have hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ p :=
     ((contMDiffOn_radius_of_coneDistance g hmetric e hpositive hdist).contMDiffAt
@@ -272,7 +272,7 @@ theorem gradient_radius_eq_radial_velocity_of_coneDistance
   have hvG : g.inner p v G = 1 := (g.symm p v G).trans hGv
   have hGGnn : 0 ≤ g.inner p G G := metric_inner_self_nonneg g p G
   have hGG : g.inner p G G ≤ 1 := by
-    have h := abs_mvfderiv_le_of_eventually_riemannian_distance_bound g ρ p 1 hρ hlip G
+    have h := Distance.abs_mvfderiv_le_of_eventually_riemannian_distance_bound g ρ p 1 hρ hlip G
     rw [← inner_gradientFun g ρ p G, abs_of_nonneg hGGnn, one_mul] at h
     have hs := Real.sq_sqrt hGGnn
     have hm := mul_self_le_mul_self hGGnn h
@@ -316,4 +316,4 @@ theorem gradient_radius_normSq_eq_one_of_coneDistance
   intro x hx y hy
   simpa only [← hmetric, edist_dist, ENNReal.toReal_ofReal dist_nonneg] using hdist x hx y hy
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

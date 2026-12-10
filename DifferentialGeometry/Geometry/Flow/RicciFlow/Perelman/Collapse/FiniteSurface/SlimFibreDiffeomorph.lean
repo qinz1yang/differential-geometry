@@ -36,22 +36,22 @@ noncomputable section
 open Bundle Set Filter Function Metric WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.SmoothApproximation
-open DifferentialGeometry.Coordinates DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
-  SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
-  SlimProductModel.instBundleN SlimProductModel.instRiemannianN SlimProductModel.instMetricW
-  SlimProductModel.instCompactW
+attribute [local instance] Collapse.SlimProductModel.instMetricN Collapse.SlimProductModel.instChartedN
+  Collapse.SlimProductModel.instManifoldN Collapse.SlimProductModel.instProperN Collapse.SlimProductModel.instConnectedN
+  Collapse.SlimProductModel.instBundleN Collapse.SlimProductModel.instRiemannianN Collapse.SlimProductModel.instMetricW
+  Collapse.SlimProductModel.instCompactW
 
-attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
-  SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
+attribute [local instance] Collapse.SlimSurfaceFactor.instMetricS Collapse.SlimSurfaceFactor.instChartedS
+  Collapse.SlimSurfaceFactor.instManifoldS Collapse.SlimSurfaceFactor.instBundleS Collapse.SlimSurfaceFactor.instRiemannianS
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -63,15 +63,15 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
 theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-    {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
-    {c : SlimChart g hEnorm Δ σ α} {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) (P : SlimProductModel c K)
-    (Q : SlimSurfaceFactor P) :
+    {c : Collapse.SlimChart g hEnorm Δ σ α} {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) (P : Collapse.SlimProductModel c K)
+    (Q : Collapse.SlimSurfaceFactor P) :
     let f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-    let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-      ⟨0, zero_mem_normedBallOpens (by positivity)⟩
+    let z₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+      ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (by positivity)⟩
     let _ := regularFiberChartedSpace f z₀
       (contMDiff_realSlabMap isOpen_ball
         (c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain)) _)
@@ -169,7 +169,7 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
       exact hker
     refine ⟨hinj, ?_⟩
     have hfin : Module.finrank ℝ (TangentSpace 𝓘(ℝ, P2) y) =
-        Module.finrank ℝ (TangentSpace (𝓡 2) (G y)) := finrank_splittingSurfaceModel_eq
+        Module.finrank ℝ (TangentSpace (𝓡 2) (G y)) := Collapse.finrank_splittingSurfaceModel_eq
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin
       (f := (mfderiv 𝓘(ℝ, P2) (𝓡 2) G y).toLinearMap)).mp hinj
   have hFcpt : CompactSpace F :=
@@ -185,7 +185,7 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
   · exact Or.inl ⟨Φs.trans Ψs⟩
   · exact Or.inr ⟨Φs.trans Ψt⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
 section x_descaf_design_111_21
 
@@ -196,22 +196,22 @@ noncomputable section
 open Bundle Set Filter Function Metric WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
-  SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
-  SlimProductModel.instBundleN SlimProductModel.instRiemannianN SlimProductModel.instMetricW
-  SlimProductModel.instCompactW
+attribute [local instance] Collapse.SlimProductModel.instMetricN Collapse.SlimProductModel.instChartedN
+  Collapse.SlimProductModel.instManifoldN Collapse.SlimProductModel.instProperN Collapse.SlimProductModel.instConnectedN
+  Collapse.SlimProductModel.instBundleN Collapse.SlimProductModel.instRiemannianN Collapse.SlimProductModel.instMetricW
+  Collapse.SlimProductModel.instCompactW
 
-attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
-  SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
+attribute [local instance] Collapse.SlimSurfaceFactor.instMetricS Collapse.SlimSurfaceFactor.instChartedS
+  Collapse.SlimSurfaceFactor.instManifoldS Collapse.SlimSurfaceFactor.instBundleS Collapse.SlimSurfaceFactor.instRiemannianS
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -224,12 +224,12 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-theorem SlimChart.zero_fibre_standard_type {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-    {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Collapse.SlimChart.zero_fibre_standard_type {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
-    (c : SlimChart g hEnorm Δ σ α) {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)
-    (P : SlimProductModel c K) (Q : SlimSurfaceFactor P) :
+    (c : Collapse.SlimChart g hEnorm Δ σ α) {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)
+    (P : Collapse.SlimProductModel c K) (Q : Collapse.SlimSurfaceFactor P) :
     letI := c.fibreChartedSpace le_rfl
       (Collapse.SlimChart.zeroPoint (lt_of_lt_of_le zero_lt_one hΔ))
     Nonempty ({x // c.slabMap (905 * 10 ^ 3 * Δ) x =
@@ -241,15 +241,15 @@ theorem SlimChart.zero_fibre_standard_type {g : SmoothRiemannianMetric 𝓘(ℝ,
     (Collapse.SlimChart.zeroPoint (lt_of_lt_of_le zero_lt_one hΔ))
   obtain ⟨-, h⟩ := slimSurfaceFactor_zeroFibre_diffeomorph hK hΔ P Q
   rcases h with ⟨⟨d⟩⟩ | ⟨⟨d⟩⟩
-  · exact Or.inl ⟨d.trans sphereClosureSphereDiffeomorph⟩
-  · exact Or.inr ⟨d.trans addTorusDiffeomorph⟩
+  · exact Or.inl ⟨d.trans Collapse.sphereClosureSphereDiffeomorph⟩
+  · exact Or.inr ⟨d.trans Collapse.addTorusDiffeomorph⟩
 
-theorem SlimChart.exists_standard_level_embedding {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-    {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Collapse.SlimChart.exists_standard_level_embedding {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
-    (c : SlimChart g hEnorm Δ σ α) {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)
-    (P : SlimProductModel c K) (Q : SlimSurfaceFactor P) :
+    (c : Collapse.SlimChart g hEnorm Δ σ α) {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)
+    (P : Collapse.SlimProductModel c K) (Q : Collapse.SlimSurfaceFactor P) :
     (∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ e : ClosureSphere.{u} → M,
       IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ e ∧
         range e = {x | x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = a}) ∨
@@ -266,7 +266,7 @@ theorem SlimChart.exists_standard_level_embedding {g : SmoothRiemannianMetric �
       ContMDiff 𝓘S 𝓘(ℝ, E3) ∞ ι ∧ Topology.IsEmbedding ι ∧
         (∀ y, Injective (mfderiv 𝓘S 𝓘(ℝ, E3) ι y)) ∧
         range ι = {x | x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = a} := fun a ha =>
-    c.exists_embedding_fibre hΔ0 ⟨a, mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; exact ha)⟩
+    c.exists_embedding_fibre hΔ0 ⟨a, DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; exact ha)⟩
   rcases c.zero_fibre_standard_type hK hΔ P Q with ⟨⟨d⟩⟩ | ⟨⟨d⟩⟩
   · refine Or.inl fun a ha => ?_
     obtain ⟨ι, hι, he, hi, hr⟩ := hemb a ha
@@ -276,6 +276,6 @@ theorem SlimChart.exists_standard_level_embedding {g : SmoothRiemannianMetric �
     obtain ⟨ι, hι, he, hi, hr⟩ := hemb a ha
     obtain ⟨h1, h2⟩ := IsSmoothEmbedding.comp_diffeomorph_symm ι hι he hi d
     exact ⟨ι ∘ d.symm, h1, h2.trans hr⟩
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 end
 end x_descaf_design_111_21

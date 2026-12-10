@@ -21,7 +21,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 section ChartSupportedDiffeomorph
 
-open Set Manifold
+open Set
 open scoped ContDiff
 
 variable {E F H M : Type*}
@@ -94,7 +94,7 @@ end ChartSupportedDiffeomorph
 
 section ChartSupportedIsotopy
 
-open Set Manifold
+open Set
 open scoped ContDiff
 
 variable {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -140,7 +140,7 @@ end ChartSupportedIsotopy
 
 section SphereRelativeIsotopy
 
-open Set Metric Filter Manifold
+open Set Metric Filter
 open scoped ContDiff
 
 theorem exists_sphere_isotopy_of_identity_near_point
@@ -180,7 +180,7 @@ end SphereRelativeIsotopy
 
 section SphereFixedPointIsotopy
 
-open Set Metric Filter Manifold
+open Set Metric Filter
 open scoped ContDiff
 
 theorem exists_sphere_isotopy_of_positive_fixed_point_chart
@@ -236,7 +236,7 @@ end SphereFixedPointIsotopy
 
 section SphereChartIsotopy
 
-open Set Metric Filter Manifold
+open Set Metric Filter
 open scoped ContDiff
 
 theorem exists_sphere_isotopy_of_positive_chart_derivative

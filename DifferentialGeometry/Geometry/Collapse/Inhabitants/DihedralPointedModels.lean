@@ -24,8 +24,8 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
-open DifferentialGeometry.Geometry.Riemannian Bundle
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Comparison Bundle
 open Filter Set
 open scoped Topology Manifold ContDiff
 open scoped EuclideanSpace
@@ -34,11 +34,11 @@ universe u
 section DihedralCylinderLimit
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
 open Set
 open scoped Manifold ContDiff NNReal ENNReal
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
 open private edistOf_localPullMetric_le from DifferentialGeometry.Geometry.Metric.DistancePullback
 open scoped EuclideanSpace
@@ -53,7 +53,7 @@ theorem dihedralCylinderImage_contains_middle (L : ℝ) (hL : 0 < L) (s : ℝ)
   have ht0 : 0 < 2 * L * p.2 := by rwa [haxis L] at hq0
   have htL : 2 * L * p.2 < L := by rwa [haxis L] at hqL
   let z := sphereCylinderRechartDiffeomorph
-    ((sphereDiffeo (n := 2) A).symm p.1, 2 * L * p.2 - s)
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).symm p.1, 2 * L * p.2 - s)
   refine ⟨z, ?_, ?_⟩
   · change -s < 2 * L * p.2 - s ∧ 2 * L * p.2 - s < L - s
     constructor <;> linarith
@@ -64,9 +64,9 @@ theorem dihedralCylinderImage_contains_middle (L : ℝ) (hL : 0 < L) (s : ℝ)
       rw [show s + (2 * L * p.2 - s) = 2 * L * p.2 by ring, mul_div_assoc]
       exact mul_div_cancel₀ p.2 (ne_of_gt (by positivity))
     change dihedralStandardPresentation.proj
-      ((sphereDiffeo (n := 2) A) ((sphereDiffeo (n := 2) A).symm p.1),
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).symm p.1),
         (s + (2 * L * p.2 - s)) / (2 * L)) = q
-    rw [(sphereDiffeo (n := 2) A).apply_symm_apply, hfrac]
+    rw [(DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).apply_symm_apply, hfrac]
     exact hp
 theorem dihedralCylinderMap_axis (L : ℝ) (hL : 0 < L) (s : ℝ)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
@@ -257,7 +257,7 @@ theorem dihedralCylinder_ball_image (ε L s r : ℝ) (hε : 0 < ε) (hL : 0 < L)
         change riemannianEDistOf gQ (jm n) q ≤ ENNReal.ofReal d
         rw [ENNReal.ofReal_toReal hfin]
       obtain ⟨hqt, hpre⟩ :=
-        DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
+        DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
           gM gQ jm n ENNReal.toReal_nonneg (by norm_num : (0 : ℝ) < 1)
           (by linarith : 1 * d < 2 * r) hcpt hsource
           (fun z hz v => by rw [one_pow, one_mul, hinner z hz v]) q hqD
@@ -276,7 +276,7 @@ theorem exists_dihedralCylinderPointedApprox (ε L s R δ : ℝ) (hε : 0 < ε) 
     let _targetMetric : MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       inducedMetricSpace (dihedralMetric ε L hε hL)
-    Nonempty (DifferentialGeometry.MetricGeometry.PointedBallApprox
+    Nonempty (DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
       (dihedralCylinderMap L hL s A
         (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)))
       (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) R δ) := by
@@ -306,7 +306,7 @@ theorem exists_dihedralCylinderPointedApprox (ε L s R δ : ℝ) (hε : 0 < ε) 
     rw [inducedMetricSpace_ball gM n, inducedMetricSpace_ball gQ (F n)]
     exact dihedralCylinder_ball_image ε L s (2 * R) hε hL (by positivity)
       (by linarith) (by linarith) A
-  let f : DifferentialGeometry.MetricGeometry.PointedBallApprox n (F n) (2 * R) (δ / 4) := {
+  let f : DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox n (F n) (2 * R) (δ / 4) := {
     error_pos := by positivity
     error_lt_radius := by linarith
     toFun := fun x => F x
@@ -337,7 +337,7 @@ theorem dihedralCylinder_pointedGH (ε : ℝ) (hε : 0 < ε) (L s : ℕ → ℝ)
     let targetMetrics : ∀ _i : ℕ, MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       fun i => inducedMetricSpace (dihedralMetric ε (L i) hε (hL i))
-    @DifferentialGeometry.MetricGeometry.PointedGHConverges
+    @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
       (fun _ : ℕ =>
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier)
       targetMetrics sphereCylinderRechart modelMetric
@@ -365,11 +365,10 @@ end DihedralCylinderLimit
 section DihedralEndLimit
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff NNReal ENNReal
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] dihedralEndSigma dihedralEndMetrizable dihedralEndRawConnected
 open private edistOf_localPullMetric_le from DifferentialGeometry.Geometry.Metric.DistancePullback
 open scoped EuclideanSpace
@@ -382,7 +381,7 @@ theorem dihedralEndImage_contains_half (L : ℝ) (hL : 0 < L) (b : Bool)
     q ∈ dihedralEndMap L hL b A '' dihedralEndDomain L := by
   obtain ⟨p, hp, ht, haxis⟩ := exists_dihedralCanonicalLift q
   let t := if b then L - 2 * L * p.2 else 2 * L * p.2
-  let z := sphereCylinderRechartDiffeomorph ((sphereDiffeo (n := 2) A).symm p.1, t)
+  let z := sphereCylinderRechartDiffeomorph ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).symm p.1, t)
   have ht0 : 0 ≤ t := by
     dsimp [t]
     cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> nlinarith [ht.1, ht.2]
@@ -396,9 +395,9 @@ theorem dihedralEndImage_contains_half (L : ℝ) (hL : 0 < L) (b : Bool)
     rwa [abs_of_nonneg ht0]
   · rw [dihedralEndMap_projection_formula]
     change dihedralStandardPresentation.proj
-      ((sphereDiffeo (n := 2) A) ((sphereDiffeo (n := 2) A).symm p.1),
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).symm p.1),
         (if b then L - t else t) / (2 * L)) = q
-    rw [(sphereDiffeo (n := 2) A).apply_symm_apply]
+    rw [(DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).apply_symm_apply]
     have hfrac : (if b then L - t else t) / (2 * L) = p.2 := by
       dsimp [t]
       cases b
@@ -486,7 +485,7 @@ theorem dihedralEnd_ball_image (ε L r : ℝ) (hε : 0 < ε) (hL : 0 < L) (b : B
   have htarget : riemannianBallOf gQ (jm p) (3 * r) ⊆ jm.target := by
     rw [hfun, htgt]
     exact dihedralEndTargetBall_image ε L (3 * r) hε hL b A p (by positivity) hmargin
-  have hinverse := DifferentialGeometry.PartialDiffeomorph.metric_upper_symm_of_metric_lower
+  have hinverse := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.metric_upper_symm_of_metric_lower
     jm gM gQ (V := jm.source) (L := 1) (fun _q hq => hq)
     (fun z _hz v => by
       rw [one_pow, one_mul, hfn]
@@ -531,7 +530,7 @@ theorem exists_dihedralEndPointedApprox (ε L R δ : ℝ) (hε : 0 < ε) (hL : 0
     let _targetMetric : MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       inducedMetricSpace (dihedralMetric ε L hε hL)
-    @Nonempty (DifferentialGeometry.MetricGeometry.PointedBallApprox (dihedralEndMap.{u} L hL b A p) p R δ) := by
+    @Nonempty (DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox (dihedralEndMap.{u} L hL b A p) p R δ) := by
   let gM := dihedralEndMetric ε hε
   let gQ := dihedralMetric.{u} ε L hε hL
   let : MetricSpace dihedralEndCarrier := inducedMetricSpace gM
@@ -555,7 +554,7 @@ theorem exists_dihedralEndPointedApprox (ε L R δ : ℝ) (hε : 0 < ε) (hL : 0
   have himage : F '' Metric.ball p (2 * R) = Metric.ball (F p) (2 * R) := by
     rw [inducedMetricSpace_ball gM p, inducedMetricSpace_ball gQ (F p)]
     exact dihedralEnd_ball_image ε L (2 * R) hε hL b A p (by positivity) (by linarith)
-  let f : DifferentialGeometry.MetricGeometry.PointedBallApprox p (F p) (2 * R) (δ / 4) := {
+  let f : DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox p (F p) (2 * R) (δ / 4) := {
     error_pos := by positivity
     error_lt_radius := by linarith
     toFun := fun x => F x
@@ -584,7 +583,7 @@ theorem dihedralEnd_pointedGH (ε : ℝ) (hε : 0 < ε) (L c : ℕ → ℝ) (hL 
     let targetMetrics : ∀ _i : ℕ, MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       fun i => inducedMetricSpace (dihedralMetric ε (L i) hε (hL i))
-    @DifferentialGeometry.MetricGeometry.PointedGHConverges
+    @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
       (fun _i : ℕ =>
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier)
       targetMetrics dihedralEndCarrier modelMetric
@@ -642,9 +641,9 @@ theorem dihedralEndLimitPartial_pullback_on (ε L : ℝ) (hε : 0 < ε) (hL : 0 
     (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s : ℝ)
     (U : TopologicalSpace.Opens dihedralEndCarrier)
     (hU : (U : Set dihedralEndCarrier) ⊆ (dihedralEndLimitPartial.{u} L hL b A σ s).source) :
-    PartialDiffeomorph.pullbackMetricOn (dihedralEndLimitPartial.{u} L hL b A σ s) U hU
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (dihedralEndLimitPartial.{u} L hL b A σ s) U hU
       (dihedralMetric ε L hε hL) =
-      (Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
         (dihedralOddShearDiffeomorph σ s)).restrictOpen U := by
   let jm := dihedralEndLimitPartial.{u} L hL b A σ s
   have hfn : (jm.toPartialEquiv : dihedralEndCarrier →
@@ -654,12 +653,12 @@ theorem dihedralEndLimitPartial_pullback_on (ε L : ℝ) (hε : 0 < ε) (hL : 0 
     rw [hfn]
     exact dihedralEndMovingMap_localDiffeomorph L hL b A σ s
   have hmetric : localPullMetric (dihedralMetric ε L hε hL) jm hjm =
-      Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
         (dihedralOddShearDiffeomorph σ s) := by
     simpa only [hfn] using dihedralEndMovingMap_metric_pullback.{u} ε L hε hL b A σ s
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
-  rw [PartialDiffeomorph.pullbackMetricOn_inner, SmoothRiemannianMetric.restrictOpen_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner, SmoothRiemannianMetric.restrictOpen_inner]
   have h := congrArg (fun g : SmoothRiemannianMetric (𝓡 3) dihedralEndCarrier =>
     g.inner (z : dihedralEndCarrier) v w) hmetric
   rw [localPullMetric_inner (I := 𝓡 3) (J := 𝓡 3) _ jm hjm (z : dihedralEndCarrier) v w] at h
@@ -667,8 +666,8 @@ theorem dihedralEndLimitPartial_pullback_on (ε L : ℝ) (hε : 0 < ε) (hL : 0 
 theorem dihedralEndShear_metricCInfConvergence (ε : ℝ) (hε : 0 < ε)
     (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s : ℕ → ℝ)
     (hs : Filter.Tendsto s Filter.atTop (nhds 0)) :
-    CheegerGromovCompactness.MetricCInfConvergenceOnCompacts
-      (fun i => Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
+    DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts
+      (fun i => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
         (dihedralOddShearDiffeomorph σ (s i)))
       (dihedralEndMetric ε hε) (dihedralEndMetric ε hε) := by
   intro K hK k δ hδ
@@ -694,8 +693,8 @@ theorem exists_dihedralEnd_nativeCharts (ε : ℝ) (hε : 0 < ε) (L c : ℕ →
         ∀ K : Set (⟨Metric.ball
           (dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, cInf))) r,
             Metric.isOpen_ball⟩ : TopologicalSpace.Opens dihedralEndCarrier),
-          IsCompact K → CheegerGromovCompactness.MetricCPConvergenceOn K 1
-            (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
+          IsCompact K → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 1
+            (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
               (dihedralMetric ε (L (l + i0)) hε (hL (l + i0))))
             ((dihedralEndMetric ε hε).restrictOpen _)
             ((dihedralEndMetric ε hε).restrictOpen _) := by
@@ -760,9 +759,9 @@ theorem exists_dihedralEnd_nativeCharts (ε : ℝ) (hε : 0 < ε) (L c : ℕ →
     intro i j hij
     exact Nat.add_lt_add_right hij i0
   have hconv := ((dihedralEndShear_metricCInfConvergence ε hε σ s hs).comp_subseq hshift).restrictOpen U
-  have heq : (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) U (hsub l)
+  have heq : (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) U (hsub l)
         (dihedralMetric ε (L (l + i0)) hε (hL (l + i0)))) =
-      (fun l => (Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
+      (fun l => (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)
         (dihedralOddShearDiffeomorph σ (s (l + i0)))).restrictOpen U) := by
     funext l
     exact dihedralEndLimitPartial_pullback_on ε (L (l + i0)) hε (hL (l + i0)) b (A (l + i0))
@@ -805,14 +804,14 @@ theorem dihedralInteriorPartial_pullback_on (ε L : ℝ) (hε : 0 < ε) (hL : 0 
     (U : TopologicalSpace.Opens sphereCylinderRechart)
     (hU : (U : Set sphereCylinderRechart) ⊆
       (dihedralInteriorPartial.{u} ε L hε hL s hs hsL A).source) :
-    PartialDiffeomorph.pullbackMetricOn (dihedralInteriorPartial.{u} ε L hε hL s hs hsL A) U hU
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (dihedralInteriorPartial.{u} ε L hε hL s hs hsL A) U hU
       (dihedralMetric.{u} ε L hε hL) =
       (dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen U := by
   obtain ⟨hjm, _hfun, hmetric, _hballs⟩ := dihedralInteriorPartial_data.{u} ε L hε hL s hs hsL A
   rw [← hmetric]
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
-  rw [PartialDiffeomorph.pullbackMetricOn_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner, SmoothRiemannianMetric.restrictOpen_inner,
     localPullMetric_inner (I := 𝓡 3) (J := 𝓡 3)
     _ _ hjm (z : sphereCylinderRechart) v w]
 
@@ -837,8 +836,8 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
     ∀ K : Set (⟨Metric.ball
       (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) r,
         Metric.isOpen_ball⟩ : TopologicalSpace.Opens sphereCylinderRechart),
-    IsCompact K → CheegerGromovCompactness.MetricCPConvergenceOn K 1
-      (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
+    IsCompact K → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 1
+      (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
         (dihedralMetric ε (L (l + i0)) hε (hL (l + i0))))
       ((dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen _)
       ((dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen _)) := by
@@ -873,7 +872,7 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
     (s (l + i0)) (hs (l + i0)) (hsL (l + i0)) (A (l + i0))
     ⟨Metric.ball n r, Metric.isOpen_ball⟩ (hsub l)
   dsimp only [jm]
-  rw [heq, CheegerGromovCompactness.metricDerivNormSupOn_self]
+  rw [heq, DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNormSupOn_self]
   exact hδ
 
 theorem dihedralAxisRange (L : ℝ) (hL : 0 < L)
@@ -928,7 +927,7 @@ theorem dihedralCanonicalFrames (L : ℝ) (hL : 0 < L)
           (sphereCylinderRechartDiffeomorph (σ, 0))) =
         sphereCylinderRechartDiffeomorph.symm (sphereCylinderRechartDiffeomorph p)
       rw [hphys, sphereCylinderRechartDiffeomorph.symm_apply_apply]
-      change ((sphereDiffeo (n := 2) A) σ, (dihedralAxis L x + 0) / (2 * L)) = p
+      change ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) σ, (dihedralAxis L x + 0) / (2 * L)) = p
       rw [hA, add_zero, hdiv]
     change dihedralProjection _ = x
     rw [hz]
@@ -978,7 +977,7 @@ theorem dihedralMovingGH :
     ∀ z : ℕ → (connectedSum projectiveThreeSpaceLift.{u}
       projectiveThreeSpaceLift.{u}).Carrier,
     ∃ k : ℕ → ℕ, StrictMono k ∧
-      (@DifferentialGeometry.MetricGeometry.PointedGHConverges
+      (@DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))
@@ -986,7 +985,7 @@ theorem dihedralMovingGH :
         (inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num)))
         (fun i => z (k i))
         (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) ∨
-      ∃ c : ℝ, 0 ≤ c ∧ @DifferentialGeometry.MetricGeometry.PointedGHConverges
+      ∃ c : ℝ, 0 ≤ c ∧ @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))
@@ -1067,8 +1066,8 @@ def dihedralNativeCharts {N : Type v} [TopologicalSpace N]
     ∃ hsub : ∀ l, ((⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N) : Set N)
       ⊆ (jm (l + i0)).source,
     ∀ K : Set (⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
-      IsCompact K → CheegerGromovCompactness.MetricCPConvergenceOn K 1
-        (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
+      IsCompact K → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 1
+        (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
           (dihedralMetric ε (L (l + i0)) hε (hL (l + i0))))
         (gN.restrictOpen _) (gN.restrictOpen _)
 
@@ -1082,7 +1081,7 @@ theorem dihedralMovingSmooth :
         (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
         (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))
         ε hε (fun i => L (k i)) (fun i => hL (k i)) (fun i => z (k i)) ∧
-      @DifferentialGeometry.MetricGeometry.PointedGHConverges
+      @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))
@@ -1094,7 +1093,7 @@ theorem dihedralMovingSmooth :
         (dihedralEndProjection
           (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, c)))
         ε hε (fun i => L (k i)) (fun i => hL (k i)) (fun i => z (k i)) ∧
-      @DifferentialGeometry.MetricGeometry.PointedGHConverges
+      @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))
@@ -1137,8 +1136,8 @@ theorem dihedralMovingSmooth :
     refine ⟨k, hk, Or.inr ⟨c, hc, ⟨jm, fun i => (ha i).trans (hA i b), hb⟩, ?_⟩⟩
     exact heq ▸ hg
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 abbrev dihedralModelCarrier : Unit ⊕ ℝ → Type
   | .inl _ => sphereCylinderRechart
   | .inr _ => dihedralEndCarrier
@@ -1183,7 +1182,7 @@ theorem dihedralModelRiemannian (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
   inducedMetricSpace_isRiemannianManifold (dihedralModelMetric ε hε b)
 theorem dihedralModelNorm (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     letI := dihedralModelBundle ε hε b
-    IsMetricNorm (I := 𝓡 3) (dihedralModelMetric ε hε b) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 3) (dihedralModelMetric ε hε b) :=
   isMetricNorm_of_smoothRiemannianMetric (dihedralModelMetric ε hε b)
 theorem dihedralModelComplete (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     DifferentialGeometry.RiemannianMetricComplete (dihedralModelMetric ε hε b) := by
@@ -1210,7 +1209,7 @@ theorem dihedralModelSectional (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ)
   cases b with
   | inl _ => exact dihedralCylinderModelSectional ε hε x
   | inr _ => exact dihedralEndMetric_sectional_nonneg ε hε x
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
 theorem dihedralModelCone :
   ∀ (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ),
@@ -1218,7 +1217,7 @@ theorem dihedralModelCone :
   ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
     ProperSpace C ∧ ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R0 : ℝ,
     ∀ R : ℝ, ∀ hR : 0 < R, R0 ≤ R →
-      Nonempty (@KleinerLottApprox (dihedralModelCarrier b) C
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox (dihedralModelCarrier b) C
         (modelMetric.rescale R⁻¹ (inv_pos.mpr hR)) mC (dihedralModelBase b) o τ) := by
   intro ε hε b
   let modelMetric : MetricSpace (dihedralModelCarrier b) := dihedralModelMetricSpace ε hε b
@@ -1234,7 +1233,7 @@ theorem dihedralIndexedMoving :
     ∀ z : ℕ → (connectedSum projectiveThreeSpaceLift.{u}
       projectiveThreeSpaceLift.{u}).Carrier,
     ∃ b : Unit ⊕ ℝ, ∃ k : ℕ → ℕ, StrictMono k ∧
-      @DifferentialGeometry.MetricGeometry.PointedGHConverges
+      @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))

@@ -16,11 +16,10 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -29,10 +28,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section EdgeLowerBBP
 
@@ -50,12 +49,12 @@ theorem EdgeFamilyOn.lift (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s 
         (ρ j)⁻¹ * dist y j < Rx + t + 4 * b := by
   have hrj := hρ j
   obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_edgeGraphCoordinate F hj
-  obtain ⟨f', hf'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split f
+  obtain ⟨f', hf'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_finOne_split f
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith
   have hξ : ‖(EuclideanSpace.single 0 1 : ℝ¹)‖ = 1 := by simp
-  obtain ⟨y, -, h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
+  obtain ⟨y, -, h1, h2, h3⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_unit_product_lift X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
     f' x Rx t hxR _ hξ ht hroom
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
@@ -426,7 +425,7 @@ theorem edge_unit_norm (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
   have hD4 := S.four_le_distanceToBoundary_of_edge_plateau hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he j
     hq hη hh
   have heq : ∀ y : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g y →
-      S.completion.metric.inner y = (pieceInteriorMetric W g ⊤).inner y := fun y hy =>
+      S.completion.metric.inner y = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner y := fun y hy =>
     S.completion.inner_eq_on_agree y (S.completion.far_subset_agree hy)
   have hr := S.rho_pos j.1
   have hgv := inner_mfderiv_val W g S.completion.metric heq q hD4 u u

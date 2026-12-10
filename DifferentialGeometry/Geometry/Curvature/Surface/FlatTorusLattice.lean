@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Metric Function
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 section Shift
 
@@ -234,4 +234,4 @@ theorem isCoveringMap_of_lattice_quotient {Ψ : V → X} (hcont : Continuous Ψ)
 
 end Covering
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

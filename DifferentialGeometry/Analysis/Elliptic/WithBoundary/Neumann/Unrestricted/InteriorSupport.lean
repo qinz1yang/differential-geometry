@@ -14,20 +14,19 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Neumann
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) :=
@@ -65,11 +64,11 @@ private theorem boundaryFaceSum_smoothSmul_grad_eq_zero_of_h_interior_support
       (I := InteriorSupport.halfSpaceModel n) g hh hh_int
   have hY_int : tsupport (Y : ∀ x, TangentSpace (InteriorSupport.halfSpaceModel n) x) ⊆
       (InteriorSupport.halfSpaceModel n).interior M :=
-    tsupport_smoothSmul_subset_interior (I := InteriorSupport.halfSpaceModel n) hf X hX_int
+    Integration.DivergenceTheorem.WithBoundary.Divergence.tsupport_smoothSmul_subset_interior (I := InteriorSupport.halfSpaceModel n) hf X hX_int
   have h_div_Y_zero :
-      ∫ x, divergenceGWithBoundary (I := InteriorSupport.halfSpaceModel n) g Y x
+      ∫ x, Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := InteriorSupport.halfSpaceModel n) g Y x
           ∂(riemannianVolumeMeasure (I := InteriorSupport.halfSpaceModel n) (M := M) g) = 0 :=
-    integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interior_support
+    Integration.DivergenceTheorem.WithBoundary.Divergence.integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interior_support
       (I := InteriorSupport.halfSpaceModel n) g Y hY_cs hY_int
   have h_stokes :=
     integral_divergence_with_boundary_eq_boundaryFaceSum (I := InteriorSupport.halfSpaceModel n) g Y
@@ -316,10 +315,10 @@ theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_of_interior_
   rw [unrestrictedNeumannResolvent_inner_eq_lpFunctional]
   rw [lpFunctionalCLMUnrestricted_apply]
 
-end Neumann
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
 
 end

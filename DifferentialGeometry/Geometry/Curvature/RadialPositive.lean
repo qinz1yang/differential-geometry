@@ -7,10 +7,10 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open scoped Manifold InnerProductSpace Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem metricRm04StdAt_radialBilinearField_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) {a : ℝ → ℝ} {x : E}
     (hg : (fun y : E => tangentBilinearFormToModel y (g.inner y)) =ᶠ[𝓝 x]
-      radialBilinearField a)
+      DifferentialGeometry.Geometry.Metric.radialBilinearField a)
     (ha : ContDiff ℝ ∞ a) (hx : x ≠ 0) (hapos : 0 < a ‖x‖)
     (hconc : deriv (deriv a) ‖x‖ < 0) (hslope : |deriv a ‖x‖| < 1) (u v : E)
     (hplane : 0 <
@@ -60,10 +60,10 @@ theorem metricRm04StdAt_radialBilinearField_pos
     div_pos (mul_pos (sq_pos_of_pos hapos)
       (sub_pos.mpr ((sq_lt_one_iff_abs_lt_one _).mpr hslope)))
       (pow_pos (norm_pos_iff.mpr hx) 4)
-  rw [metricRm04StdAt_radialBilinearField_plane g hg ha hx hapos.ne' u v]
+  rw [DifferentialGeometry.Geometry.Metric.metricRm04StdAt_radialBilinearField_plane g hg ha hx hapos.ne' u v]
   change 0 < _ * B + _ * D
   rcases hpos with hpos | hpos
   · exact add_pos_of_pos_of_nonneg (mul_pos hR hpos) (mul_nonneg hT.le hD)
   · exact add_pos_of_nonneg_of_pos (mul_nonneg hR.le hB) (mul_pos hT hpos)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature

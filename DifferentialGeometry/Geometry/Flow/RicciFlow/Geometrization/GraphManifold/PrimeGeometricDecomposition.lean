@@ -8,19 +8,19 @@ public section
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold
 
 theorem exists_geometric_decomposition_of_prime_rawGraphPresentation
     (P : ConnectedClosedOrientedManifold.{u} 3) (hP : IsPrime P)
-    (G : RawGraphPresentation (NoCuts.carrier P)) :
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier P)) :
     Nonempty (GeometricDecomposition P) :=
   exists_geometric_decomposition_of_prime_rawGraphPresentation_of_closedTriangle
-    ClosedTriangle.closedTriangleBlockGeometry P hP G
+    GraphManifold.Seifert.closedTriangleBlockGeometry P hP G
 
 theorem exists_prime_geometric_decomposition_of_pieceProfile
     (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
@@ -29,6 +29,6 @@ theorem exists_prime_geometric_decomposition_of_pieceProfile
     ∃ P : PrimeDecomposition M,
       ∀ i : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get i)) :=
   exists_prime_geometric_decomposition_of_pieceProfile_of_inputs
-    ClosedTriangle.closedTriangleBlockGeometry mixedSplit M D incompressible pieces
+    GraphManifold.Seifert.closedTriangleBlockGeometry mixedSplit M D incompressible pieces
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold

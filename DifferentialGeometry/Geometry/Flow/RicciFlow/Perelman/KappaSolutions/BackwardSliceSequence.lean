@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -20,7 +20,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance backwardSliceTopology : TopologicalSpace F.M := F.topology
 local instance backwardSliceCharted : ChartedSpace H F.M := F.charted
@@ -79,7 +79,7 @@ theorem backwardSliceSequence_scalar
     metricScalarAt (I := I) (M := F.M)
       ((backwardSliceSequence F tau htau q).obj i).metric x =
       tau i * F.S.scalar (-tau i) x := by
-  let S : SolutionFamily (I := I) (M := F.M) :=
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := F.M) :=
     ⟨fun _ => F.S.metric (-tau i)⟩
   have h := congrFun (congrFun (parabolicSolution_scalar (I := I)
     S 0 (tau i)⁻¹
@@ -122,7 +122,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem backwardSliceSequence_basepoint_map
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
     (k : ℕ) : Phi.map k L.basepoint = q (phi k) := Phi.basepoint_map k
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

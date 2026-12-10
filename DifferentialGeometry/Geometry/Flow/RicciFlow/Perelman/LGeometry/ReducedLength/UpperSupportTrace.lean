@@ -10,19 +10,18 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped BigOperators _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_contMDiffOn_redLength_upper_support_hess_trace_lt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (hreg : Icc (T - tau) T ⊆ D.regular)
@@ -45,7 +44,7 @@ theorem exists_contMDiffOn_redLength_upper_support_hess_trace_lt
           (∀ y ∈ U, redLength S T x y tau ≤ phi y) ∧
           gradientFun (I := I) (S.metric (T - tau)) phi
             (lExp S D T x Z tau) = (2 * Real.sqrt tau)⁻¹ •
-              lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) ∧
+              DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) ∧
           (∑ i : Fin (Module.finrank Real E),
             hessFun (I := I) (S.metric (T - tau)) phi (lExp S D T x Z tau)
               (P i (Real.sqrt tau)) (P i (Real.sqrt tau))) <
@@ -85,7 +84,7 @@ theorem exists_contMDiffOn_redLength_upper_support_hess_trace_lt
       |>.mdifferentiableAt (by simp)
   have hphigrad : gradientFun (I := I) (S.metric (T - tau)) phi
       (lExp S D T x Z tau) = (2 * b)⁻¹ •
-        lVelocity (I := I) (lRegularizedCurve S D T x Z) b := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b := by
     change gradientFun (I := I) (S.metric (T - tau)) ((2 * b)⁻¹ • F)
       (lExp S D T x Z tau) = _
     rw [gradientFun_const_smul _ _ hFdiff, hgrad]
@@ -109,8 +108,8 @@ theorem exists_contMDiffOn_redLength_upper_support_hess_trace_lt
         b * S.scalar (T - tau) (lExp S D T x Z tau) -
         lCost S T x (lExp S D T x Z tau) tau / (2 * tau) +
         (S.metric (T - tau)).inner (lExp S D T x Z tau)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z) b)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z) b) / (4 * b) +
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b) / (4 * b) +
         2 * b * epsilon) / (2 * b) =
       (1 / 2 : Real) * (S.metric (T - tau)).inner (lExp S D T x Z tau)
         (gradientFun (I := I) (S.metric (T - tau)) phi (lExp S D T x Z tau))

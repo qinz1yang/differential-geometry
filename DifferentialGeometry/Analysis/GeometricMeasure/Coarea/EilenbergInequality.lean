@@ -16,7 +16,6 @@ open scoped ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Coarea
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 private theorem hausdorffMeasure_exists_cover_tsum_le_add : ∀ {X : Type} [EMetricSpace X]
     [MeasurableSpace X] [BorelSpace X] (d : ℝ) (s : Set X) (r ε : ℝ≥0∞), 0 < r → ε ≠ 0 →

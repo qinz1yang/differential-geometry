@@ -13,10 +13,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem normSq_scalarHess_le_second_curvature
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
     normSq0S (S.metric t) x 2
       (hessianSec (I := I) (S.connection t)
         (metricCov_smooth (S.metric t))
@@ -36,7 +35,7 @@ theorem normSq_scalarHess_le_second_curvature
   let g := S.metric t
   let Ric := metricRicci (I := I) g
   have hHess := normSq_hessian_metricTrace_le g Ric x
-  have hRic := ricTower_normSq_le S t 2 x
+  have hRic := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le S t 2 x
   change normSq0S g x 4 (iterCov g 2 Ric 2 x) ≤
     (Module.finrank ℝ E : ℝ) ^ 6 * nablaKRm04NormSqIntrinsic S 2 t x at hRic
   change normSq0S g x 2
@@ -51,7 +50,7 @@ theorem normSq_scalarHess_le_second_curvature
     _ = _ := by ring
 
 theorem sqrt_normSq_scalarHess_le_second_curvature
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
     Real.sqrt (normSq0S (S.metric t) x 2
       (hessianSec (I := I) (S.connection t)
         (metricCov_smooth (S.metric t))
@@ -61,7 +60,7 @@ theorem sqrt_normSq_scalarHess_le_second_curvature
   let g := S.metric t
   let Ric := metricRicci (I := I) g
   have hHess := sqrt_normSq_hessian_metricTrace_le (I := I) g Ric x
-  have hRic := ricTower_normSq_le (I := I) S t 2 x
+  have hRic := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le (I := I) S t 2 x
   change normSq0S (I := I) g x 4 (iterCov (I := I) g 2 Ric 2 x) ≤
     (Module.finrank ℝ E : ℝ) ^ 6 *
       nablaKRm04NormSqIntrinsic (I := I) S 2 t x at hRic

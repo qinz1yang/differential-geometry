@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -25,8 +25,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -190,18 +190,18 @@ theorem uniform_edge_cutoff (C : StageChain P Kj Ξ Γ S eg c cw) :
       ρ p) ∧
     (∀ p, ‖gafHeightVector P.toLocalChartFamily P.zero (cgpGlobalMap P.toLocalChartFamily P.zero p)‖ =
         ρ p * cgpHeight P.toLocalChartFamily p *
-          (cgpEdgeH (cgpHeight P.toLocalChartFamily p / Δ) * cfsRamp edgeTransition (1 / 2) 1
+          (cgpEdgeH (cgpHeight P.toLocalChartFamily p / Δ) * Calculus.Cutoff.cfsRamp edgeTransition (1 / 2) 1
             (∑ j : P.toLocalChartFamily.edge.finite_centres.toFinset,
               P.toLocalChartFamily.edge.cutoff j.1 p)) ∧
       gafHeightMarker P.toLocalChartFamily P.zero (cgpGlobalMap P.toLocalChartFamily P.zero p) =
         ρ p * (cgpEdgeH (cgpHeight P.toLocalChartFamily p / Δ) *
-          cfsRamp edgeTransition (1 / 2) 1
+          Calculus.Cutoff.cfsRamp edgeTransition (1 / 2) 1
             (∑ j : P.toLocalChartFamily.edge.finite_centres.toFinset,
               P.toLocalChartFamily.edge.cutoff j.1 p))) ∧
     (∀ (j : P.edge.finite_centres.toFinset) p, p ∈ ball j.1 (100 * Δ * ρ j.1) →
       |P.edge.coord j.1 p| < 8 * Δ →
       P.edge.cutoff j.1 p =
-        1 - cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) ∧
+        1 - Calculus.Cutoff.cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) ∧
     (∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q) ∧
     (∀ (j : P.edge.finite_centres.toFinset) p, P.edge.cutoff j.1 p = 0 →
       |gafEdgeMarker P.toLocalChartFamily P.zero j (C.g₁ p)| ≤ ρ j.1 / 32) ∧
@@ -252,8 +252,8 @@ end
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC

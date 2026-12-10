@@ -16,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,13 +25,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem tendsto_lReducedJacobian_square_at_zero_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {sigma : Real}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (hbdd : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
@@ -165,11 +164,11 @@ private theorem tendsto_lReducedJacobian_square_at_zero_of_bdd
   rw [hfun, htarget] at hdiv
   exact hdiv
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem tendsto_lReducedJacobian_at_zero_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {sigma : Real}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (hbdd : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
@@ -199,11 +198,11 @@ theorem tendsto_lReducedJacobian_at_zero_of_bdd
     rw [Real.sq_sqrt htau.le]
   exact hlim.congr' heq.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tendsto_lReducedJacobian_at_zero
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {rho : Real}
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S D T x rho) :
     Tendsto
@@ -219,11 +218,11 @@ theorem tendsto_lReducedJacobian_at_zero
   exact D.regular_subset (lExpPosDom_regularity S T x Z
     ((mem_lMinDomain S T x Z sigma).mp hmin).1 ht)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace M] in
 theorem lReducedJacobian_le_gaussian_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {Z : TangentSpace I x} {sigma tau : ℝ}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x) (htau : 0 < tau) (hlt : tau < sigma)
     (hbdd : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
@@ -246,10 +245,10 @@ theorem lReducedJacobian_le_gaussian_of_bdd
       ⟨sq_pos_of_pos hs, hsSq.trans hlt⟩ ⟨htau, hlt⟩ hsSq.le
   exact ge_of_tendsto (tendsto_lReducedJacobian_square_at_zero_of_bdd S hS T x Z hmin hbdd) hle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_le_gaussian
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau)
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S D T x tau) :
@@ -270,19 +269,18 @@ end
 
 section
 open Set Filter Bundle
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff _root_.Topology
 namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
- [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+ [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tendsto_lReducedJacobian_left_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : TangentSpace I x} {tau : ℝ} (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (hnconj : ¬ IsLConjugate S D T x Z tau)
     (hbdd : BddBelow {a : ℝ | ∃ γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 γ ∧ γ 0 = x ∧
@@ -316,10 +314,10 @@ theorem tendsto_lReducedJacobian_left_of_bdd
   rw [heq tau htau le_rfl] at hlim
   exact hlim.congr' hevent
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_le_of_le_minimizing_time_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : TangentSpace I x} {σ τ : ℝ} (hmin : (Z, σ) ∈ lMinDomain S D T x)
     (hnconj : ¬ IsLConjugate S D T x Z σ) (hτ : 0 < τ) (hτσ : τ ≤ σ)
     (hbdd : BddBelow {a : ℝ | ∃ γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 γ ∧ γ 0 = x ∧
@@ -332,10 +330,10 @@ theorem lReducedJacobian_le_of_le_minimizing_time_of_bdd
   filter_upwards [self_mem_nhdsWithin, (eventually_gt_nhds hlt).filter_mono nhdsWithin_le_nhds] with s hs hts
   exact lRedJac_antitoneOn_of_bdd S hS T x hmin hbdd ⟨hτ, hlt⟩ ⟨hτ.trans hts, hs⟩ hts.le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_le_gaussian_at_minimizing_time_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {Z : TangentSpace I x} {tau : ℝ} (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (hnconj : ¬ IsLConjugate S D T x Z tau)
     (hbdd : BddBelow {a : ℝ | ∃ γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 γ ∧ γ 0 = x ∧

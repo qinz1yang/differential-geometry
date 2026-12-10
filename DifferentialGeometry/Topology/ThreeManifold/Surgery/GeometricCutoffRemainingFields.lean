@@ -18,27 +18,26 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-theorem twoBallCutCap_retainedBoundary_true (z : Sphere 2) :
+theorem twoBallCutCap_retainedBoundary_true (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∉ twoBallCutCap.retainedCore :=
   twoBallCutCap.capDiscarded_coreBoundarySphere_not_mem_retainedCore (PUnit.unit, true)
     twoBallCutCap_capDiscarded z
 
-theorem twoBallCutCap_retainedBoundary_false (z : Sphere 2) :
+theorem twoBallCutCap_retainedBoundary_false (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈ twoBallCutCap.retainedCore :=
   twoBallCutCap.capRetained_coreBoundarySphere_mem_retainedCore (PUnit.unit, false)
     twoBallCutCap_capRetained z
 
 theorem twoBallCutCap_one_retained_side :
-    (∀ z : Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∈
+    (∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∈
         twoBallCutCap.retainedCore) ↔
-      ¬ (∀ z : Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
+      ¬ (∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
         twoBallCutCap.retainedCore) :=
   ⟨fun h => absurd h (fun h' => twoBallCutCap_retainedBoundary_true Topology.SphericalCapping.sphereNorth (h' Topology.SphericalCapping.sphereNorth)),
     fun h => absurd (fun z => twoBallCutCap_retainedBoundary_false z) h⟩
@@ -47,4 +46,4 @@ namespace GeometricCutoffScaleFrontier
 
 end GeometricCutoffScaleFrontier
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

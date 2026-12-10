@@ -14,20 +14,20 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle RealizedFiniteHorn.metricSpace
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle RealizedFiniteHorn.metricSpace
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_and_injectivity
-    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -36,8 +36,8 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
             ∀ H : RealizedFiniteHorn X.toFlowSequence, ∀ x : ℕ → H.space,
               ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (x n),
                 ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-                  ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term (H.subseq j)).M),
-                    IsSolutionOn S (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)) ∧
+                  ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := (X.term (H.subseq j)).M),
+                    IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-(c / 6)) 0 (by linarith)) ∧
                     (∀ t, S.metric t =
                       scaleMetric (metricScalarAt H.metric (x n))
                         (zero_lt_one.trans_le (hQ n))
@@ -49,17 +49,17 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
                       y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / Real.sqrt 3) →
                       S.scalar t y ≤ 12 ∧
-                      Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1)) ∧
+                      Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1)) ∧
                     (∀ m : ℕ, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m (S.metric t) y ≤ B m) ∧
-                    let P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel :=
+                      CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m (S.metric t) y ≤ B m) ∧
+                    let P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel :=
                       { (X.term (H.subseq j)).atTime 0 with
                         basepoint := H.maps j (x n)
                         metric := S.metric 0 }
                     ∀ y ∈ riemannianClosedBallOf P.metric P.basepoint
-                      (c / (2 * Real.sqrt 3)), HasInjRadiusAt P y eta := by
+                      (c / (2 * Real.sqrt 3)), Bounds.HasInjRadiusAt P y eta := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   obtain ⟨epsSrc, c, C, hc, hepsSrc, hC, hsolutions⟩ :=
     RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds hmod
@@ -69,7 +69,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
   obtain ⟨B, hB, hsolutions'⟩ := hsolutions eps heps (hepsStar'.trans (min_le_left _ _)) sigma
     hsigma Phi hPhi
   obtain ⟨kappa', hkappa', hncX⟩ := hncAll Phi hPhi
-  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := Topology.Manifold.ThreeSpaceModel) hkappa'
+  obtain ⟨iota, hiota, hinj⟩ := DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.local_metric_injectivity (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) hkappa'
   let K : ℝ := C * (3 + 13 * Phi 1)
   have hK : 0 < K := mul_pos hC (by linarith [hPhi.pos 1])
   let r : ℝ := c / Real.sqrt 3
@@ -102,7 +102,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
     hthreshold n j ((le_max_left _ _).trans hj)
   refine ⟨S, hS, hmetric, hcomplete, hcenter, hcurv, hderiv, ?_⟩
   dsimp only
-  let P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel :=
+  let P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel :=
     { (X.term (H.subseq j)).atTime 0 with
       basepoint := H.maps j (x n)
       metric := S.metric 0 }
@@ -115,9 +115,9 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
     rw [hmetric0]
     exact hj0 j ((le_max_right _ _).trans hj) _ (zero_lt_one.trans_le (hQ n)) (H.maps j (x n))
   intro y hy
-  change HasInjRadiusAt P y (iota * rho)
+  change Bounds.HasInjRadiusAt P y (iota * rho)
   have hcontrol : ∀ z ∈ riemannianBallOf P.metric y rho,
-      rho ^ 4 * Tensor0SBundle.normSq0S P.metric z 4 (metricRm04At P.metric z) ≤ 1 := by
+      rho ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S P.metric z 4 (metricRm04At P.metric z) ≤ 1 := by
     intro z hz
     have hhalf : c / (2 * Real.sqrt 3) = r / 2 := by dsimp only [r]; ring
     have hy' : riemannianEDistOf P.metric P.basepoint y ≤ ENNReal.ofReal (r / 2) := by
@@ -135,8 +135,8 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
           congr 1
           ring
     have hbound := (hcurv z 0 ⟨by linarith, le_rfl⟩ hz').2
-    have hnonneg : 0 ≤ FlowMetricBall.rmNormSq S 0 z :=
-      Tensor0SBundle.normSq0S_nonneg _ _ _ _
+    have hnonneg : 0 ≤ Noncollapsing.FlowMetricBall.rmNormSq S 0 z :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg _ _ _ _
     have hnorm := (sq_le_sq₀ (Real.sqrt_nonneg _) hK.le).2 hbound
     rw [Real.sq_sqrt hnonneg] at hnorm
     exact (mul_le_mul_of_nonneg_left hnorm (pow_nonneg hrho.le 4)).trans hscaled
@@ -146,12 +146,12 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
     exact hrhoone.trans hsqrt
   have hvol := hnc y rho ⟨hrho, hscalej⟩ hrho hcontrol
   have hvol' : ENNReal.ofReal (kappa' * rho ^ Module.finrank ℝ ThreeSpace) ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M P.metric
         (riemannianBallOf P.metric y rho) := by
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using hvol
   have hcomplete0 : RiemannianMetricComplete P.metric :=
     hcomplete 0 ⟨by linarith, le_rfl⟩
-  exact hasInjRadiusAt_of_expMap_injOn P y (mul_pos hiota hrho)
+  exact Bounds.hasInjRadiusAt_of_expMap_injOn P y (mul_pos hiota hrho)
     (hinj P.M P.metric hcomplete0 y rho hrho hcontrol hvol')
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

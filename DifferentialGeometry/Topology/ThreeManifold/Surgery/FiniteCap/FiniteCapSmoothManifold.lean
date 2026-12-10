@@ -19,11 +19,11 @@ open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev FiniteCapAtlas.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 := EuclideanSpace ℝ (Fin 3)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 
-def modelThreeHomeomorph (hdim : Module.finrank ℝ E = 3) : H ≃ₜ FiniteCapAtlas.E3 :=
+def modelThreeHomeomorph (hdim : Module.finrank ℝ E = 3) : H ≃ₜ FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 :=
   (ModelWithCorners.diffeomorphEuclidean I hdim).toHomeomorph
 
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
@@ -34,7 +34,7 @@ variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
-def finiteCoreThreeChart (x : coreInteriorDomain f) : OpenPartialHomeomorph Q FiniteCapAtlas.E3 :=
+def finiteCoreThreeChart (x : coreInteriorDomain f) : OpenPartialHomeomorph Q FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 :=
   (finiteCoreOpenChart (H := H) hL hδ f hf hdisj x).transHomeomorph (modelThreeHomeomorph I hdim)
 
 theorem finiteCoreThreeChart_source (x : coreInteriorDomain f) :
@@ -50,7 +50,7 @@ theorem finiteCoreThreeChart_apply (x p : coreInteriorDomain f) :
       (finiteCoreInteriorMap hL hδ f (fun i => (hf i).injective) hdisj p)) = _
   rw [finiteCoreOpenChart_apply]
 
-def finiteCapAtlas : Set (OpenPartialHomeomorph Q FiniteCapAtlas.E3) :=
+def finiteCapAtlas : Set (OpenPartialHomeomorph Q FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3) :=
   range (finiteCoreThreeChart I hdim hL hδ f hf hdisj) ∪ range (finiteCapOpenChart hL hδ f hf hdisj)
 
 theorem finiteCapAtlas_covers (q : Q) :
@@ -63,25 +63,25 @@ theorem finiteCapAtlas_covers (q : Q) :
   · obtain ⟨b, hb⟩ := mem_iUnion.mp hq
     exact ⟨finiteCapOpenChart hL hδ f hf hdisj b, Or.inr ⟨b, rfl⟩, hb⟩
 
-@[instance_reducible] def finiteCapChartedSpace : ChartedSpace FiniteCapAtlas.E3 Q where
+@[instance_reducible] def finiteCapChartedSpace : ChartedSpace FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 Q where
   atlas := finiteCapAtlas I hdim hL hδ f hf hdisj
   chartAt q := Classical.choose (finiteCapAtlas_covers I hdim hL hδ f hf hdisj q)
   mem_chart_source q := (Classical.choose_spec (finiteCapAtlas_covers I hdim hL hδ f hf hdisj q)).2
   chart_mem_atlas q := (Classical.choose_spec (finiteCapAtlas_covers I hdim hL hδ f hf hdisj q)).1
 
 theorem finiteCapChartedSpace_atlas :
-    @ChartedSpace.atlas FiniteCapAtlas.E3 _ Q _ (finiteCapChartedSpace I hdim hL hδ f hf hdisj) =
+    @ChartedSpace.atlas FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 _ Q _ (finiteCapChartedSpace I hdim hL hδ f hf hdisj) =
       finiteCapAtlas I hdim hL hδ f hf hdisj := rfl
 
 theorem finiteCapQuotient_topological_properties [CompactSpace M] :
-    let : ChartedSpace FiniteCapAtlas.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     CompactSpace Q ∧ T2Space Q ∧ SecondCountableTopology Q ∧
       LocallyCompactSpace Q ∧ LocallyPathConnectedSpace Q := by
-  let : ChartedSpace FiniteCapAtlas.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : CompactSpace Q := finiteCapQuotient_compactSpace hL hδ f hf hdisj
   exact ⟨inferInstance, finiteCapQuotient_t2Space hL hδ f hf hdisj,
-    ChartedSpace.secondCountable_of_sigmaCompact FiniteCapAtlas.E3 Q,
-    ChartedSpace.locallyCompactSpace FiniteCapAtlas.E3 Q, ChartedSpace.locallyPathConnectedSpace FiniteCapAtlas.E3 Q⟩
+    ChartedSpace.secondCountable_of_sigmaCompact FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 Q,
+    ChartedSpace.locallyCompactSpace FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 Q, ChartedSpace.locallyPathConnectedSpace FiniteCap.FiniteCapSmoothManifold.FiniteCapAtlas.E3 Q⟩
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 end
 end FiniteCapAtlas
@@ -164,24 +164,24 @@ noncomputable section
 open Set Function TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev ModelThreeSmooth.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCap.FiniteCapSmoothManifold.ModelThreeSmooth.E3 := EuclideanSpace ℝ (Fin 3)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 
-def modelThreeDiffeomorph (hdim : Module.finrank ℝ E = 3) : H ≃ₘ⟮I, 𝓡 3⟯ ModelThreeSmooth.E3 where
+def modelThreeDiffeomorph (hdim : Module.finrank ℝ E = 3) : H ≃ₘ⟮I, 𝓡 3⟯ FiniteCap.FiniteCapSmoothManifold.ModelThreeSmooth.E3 where
   toEquiv := (modelThreeHomeomorph I hdim).toEquiv
   contMDiff_toFun := by
-    exact ((LinearEquiv.ofFinrankEq (R := ℝ) E ModelThreeSmooth.E3 (by simpa using hdim)).toContinuousLinearEquiv.contDiff.contMDiff).comp I.contMDiff
+    exact ((LinearEquiv.ofFinrankEq (R := ℝ) E FiniteCap.FiniteCapSmoothManifold.ModelThreeSmooth.E3 (by simpa using hdim)).toContinuousLinearEquiv.contDiff.contMDiff).comp I.contMDiff
   contMDiff_invFun := by
     have hs : ContMDiff 𝓘(ℝ, E) I ∞ I.symm := by
       rw [← contMDiffOn_univ, ← I.range_eq_univ]
       exact I.contMDiffOn_symm
-    exact hs.comp ((LinearEquiv.ofFinrankEq (R := ℝ) E ModelThreeSmooth.E3 (by simpa using hdim)).toContinuousLinearEquiv.symm.contDiff.contMDiff)
+    exact hs.comp ((LinearEquiv.ofFinrankEq (R := ℝ) E FiniteCap.FiniteCapSmoothManifold.ModelThreeSmooth.E3 (by simpa using hdim)).toContinuousLinearEquiv.symm.contDiff.contMDiff)
 
 theorem modelThreeDiffeomorph_apply (hdim : Module.finrank ℝ E = 3) (x : H) :
     modelThreeDiffeomorph I hdim x = modelThreeHomeomorph I hdim x := rfl
 
-theorem modelThreeDiffeomorph_symm_apply (hdim : Module.finrank ℝ E = 3) (x : ModelThreeSmooth.E3) :
+theorem modelThreeDiffeomorph_symm_apply (hdim : Module.finrank ℝ E = 3) (x : FiniteCap.FiniteCapSmoothManifold.ModelThreeSmooth.E3) :
     (modelThreeDiffeomorph I hdim).symm x = (modelThreeHomeomorph I hdim).symm x := rfl
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 end
@@ -411,7 +411,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev FiniteCapSmoothManifold.SmoothE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCap.SmoothE3 := EuclideanSpace ℝ (Fin 3)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
@@ -424,9 +424,9 @@ local notation "SmoothQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology
 
 theorem finiteCapQuotient_isManifold
     (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i)) :
-    let : ChartedSpace FiniteCapSmoothManifold.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCap.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsManifold (𝓡 3) ∞ SmoothQ := by
-  let : ChartedSpace FiniteCapSmoothManifold.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCap.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   apply isManifold_of_contDiffOn (𝓡 3) ∞ SmoothQ
   intro e e' he he'
   change e ∈ range (finiteCoreThreeChart I hdim hL hδ f hf hdisj) ∪ range (finiteCapOpenChart hL hδ f hf hdisj) at he
@@ -442,15 +442,15 @@ theorem finiteCapQuotient_isManifold
 
 omit [IsManifold I ∞ M] in
 theorem finiteCapQuotient_boundary_eq_empty :
-    let : ChartedSpace FiniteCapSmoothManifold.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCap.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     (𝓡 3).boundary SmoothQ = ∅ := by
-  let : ChartedSpace FiniteCapSmoothManifold.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCap.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   exact ModelWithCorners.Boundaryless.boundary_eq_empty
 
 theorem finiteCapQuotient_isManifold_of_immersion
     (hs : ∀ i, ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
     (hi : ∀ i x, Injective (mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (f i) x)) :
-    let : ChartedSpace FiniteCapSmoothManifold.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCap.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsManifold (𝓡 3) ∞ SmoothQ :=
   finiteCapQuotient_isManifold hdim hL hδ f hf hdisj (fun i =>
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv (f i) (hs i) (hi i)

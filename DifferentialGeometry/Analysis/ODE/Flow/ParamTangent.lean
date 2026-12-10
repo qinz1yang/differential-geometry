@@ -263,9 +263,9 @@ end Flow
 end ODE
 end Analysis
 
-namespace CheegerGromovCompactness
+namespace Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
-theorem MapCInfConvergenceOnCompacts.paramTangentInitial
+theorem paramTangentInitial
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -288,7 +288,7 @@ theorem MapCInfConvergenceOnCompacts.paramTangentInitial
     mapCInfConvergence_prodMk hA ha_convergence hderiv_convergence ha_cd haInf_cd
       hderiv_cd hderivInf_cd
 
-theorem MapCInfConvergenceOnCompacts.paramTangentVF
+theorem paramTangentVF
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -440,7 +440,7 @@ theorem MapCInfConvergenceOnCompacts.paramTangentVF
     rw [hpartial]
     rfl
 
-end CheegerGromovCompactness
+end Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 end DifferentialGeometry
 
 section

@@ -10,7 +10,7 @@ section
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.MetricSpace
 
 variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -47,7 +47,7 @@ theorem mem_frontier_relative_of_mem_frontier_image_closedBall
     rw [(isOpen_image_of_relatively_open_closedBall hS hsub).interior_eq]
     exact mem_image_of_mem Subtype.val hxS
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.MetricSpace
 
 end
 

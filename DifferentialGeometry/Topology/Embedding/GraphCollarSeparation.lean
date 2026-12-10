@@ -10,7 +10,7 @@ public section
 noncomputable section
 open Set Topology
 
-namespace DifferentialGeometry.Topology.GraphCollar
+namespace DifferentialGeometry.Topology.Embedding
 
 private theorem signed_interval_mem {B : Set ℝ} (hB : B.OrdConnected)
     (sigma : ℝ) (hsigma : sigma = 1 ∨ sigma = -1) {a b t : ℝ}
@@ -221,4 +221,4 @@ theorem graph_collar_separation
     · intro p t ht
       exact hin p (t0 + t) ⟨by linarith [ht.1], by linarith [ht.2]⟩
 
-end DifferentialGeometry.Topology.GraphCollar
+end DifferentialGeometry.Topology.Embedding

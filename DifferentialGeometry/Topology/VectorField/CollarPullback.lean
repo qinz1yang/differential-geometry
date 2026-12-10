@@ -60,7 +60,7 @@ theorem exists_nonvanishing_collar_pullback_strip
     change (V ((e q).val) : F) = 0 ↔ (V (c q.val) : F) = 0
     rw [he q]
   have hnonzero : IsOpen {q : S | W q ≠ 0} :=
-    (DifferentialGeometry.VectorBundle.isClosed_zeroSet ℝ hW.continuous).isOpen_compl
+    (DifferentialGeometry.Topology.VectorField.VectorBundle.isClosed_zeroSet ℝ hW.continuous).isOpen_compl
   obtain ⟨δ, hδ, hδε, hδS⟩ := DifferentialGeometry.Topology.exists_shorter_strip_image_subset
     (Fact.out : (0 : ℝ) < ε) continuous_id (S.isOpen.isOpenMap_subtype_val _ hnonzero)
     (fun p => ⟨⟨_, hS p⟩, fun hh => hzero p ((hz ⟨_, hS p⟩).mp hh), rfl⟩)

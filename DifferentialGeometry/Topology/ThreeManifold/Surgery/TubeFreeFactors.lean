@@ -39,8 +39,8 @@ section ChildCapGroupsMerge
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.Topology.ThreeManifold.EventData
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 universe u
 
 theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
@@ -53,7 +53,7 @@ theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
   let H := E.childCoreNeighborhoodHomotopyEquiv c hr hr1
   let : PathConnectedSpace (E.ChildCore c) := SmoothCutCapTransition.pathConnectedSpace_childCore E c
   let : PathConnectedSpace (E.childCoreNeighborhood c r) :=
-    ThreeManifold.pathConnectedSpace_of_homotopyEquiv H
+    VanKampen.pathConnectedSpace_of_homotopyEquiv H
   let : ∀ b : E.ChildCapBoundary c, SimplyConnectedSpace (E.childCapInterior c b) :=
     fun b => E.simplyConnectedSpace_childCapInterior c b
   let : ∀ b : E.ChildCapBoundary c,
@@ -89,7 +89,7 @@ theorem child_fundamentalGroup_card_eq_puncturedCore {P Q D N : OrientedThreeSta
   obtain ⟨e⟩ := child_fundamentalGroup_equiv_puncturedCore E c z y
   exact Nat.card_congr e.toEquiv
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 end ChildCapGroupsMerge
@@ -97,8 +97,8 @@ end ChildCapGroupsMerge
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.Topology.ThreeManifold.EventData
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 universe u
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

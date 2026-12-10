@@ -38,7 +38,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -50,8 +50,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -67,7 +67,7 @@ variable {Idx : Type*}
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x₀ : M) (t : Real)
     (hRm : DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
       (S.connection t) (S.rm13 t))
@@ -76,7 +76,7 @@ theorem solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
     (m : Fin 4 -> CoordinateIdx (𝕜 := Real) E) :
     solutionCurvatureComponents (I := I) S x₀ t x₀ m
       = ∑ p : CoordinateIdx (𝕜 := Real) E,
-          DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+          DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
             (S.connection t) x₀ (m 0) (m 1) (m 2) p
             * metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀ (m 3) p := by
   classical
@@ -89,19 +89,19 @@ theorem solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
     funext q; fin_cases q <;> rfl
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (S.connection t) (1 : WithTop ℕ∞) := by
-    simpa [SolutionFamily.connection, metricCov] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, metricCov] using
       DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
         (I := I) (M := M) (S.metric t)
   rw [solutionCurvatureComponents_apply, hvec,
-    SolutionFamily.rm04LowersRm13At S t x₀
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04LowersRm13At S t x₀
       (coordinateFrameAt (I := I) x₀ (m 0) x₀)
       (coordinateFrameAt (I := I) x₀ (m 1) x₀)
       (coordinateFrameAt (I := I) x₀ (m 2) x₀)
       (coordinateFrameAt (I := I) x₀ (m 3) x₀),
     DifferentialGeometry.Geometry.Curvature.eval_eq_christoffelCurvCoord
       (I := I) (S.connection t) hcov (S.rm13 t) x₀
-      (dualToCotangent (I := I)
-        ((tangentFlatLinear (I := I) (S.metric t) x₀)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) (S.metric t) x₀)
           (coordinateFrameAt (I := I) x₀ (m 3) x₀)))
       hRm hcurv (m 0) (m 1) (m 2)]
   refine Finset.sum_congr rfl fun p _ => ?_
@@ -110,8 +110,8 @@ theorem solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem solutionCurvatureComponents_hasDerivWithinAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt : Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
@@ -144,7 +144,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt
     (hcurv : ∀ s, s ∈ D.carrier ->
       DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureCoordAt (I := I)
         (S.connection s) x₀)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (m : Fin 4 -> CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real => solutionCurvatureComponents (I := I) S x₀ s x₀ m)
@@ -160,7 +160,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt
                   (coordinateFrameAt (I := I) x₀) t x d a b))
               (t : Real) x₀ (m 1) p (m 0) (m 2))
             * metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) (t : Real) x₀ (m 3) p
-          + DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+          + DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
               (S.connection (t : Real)) x₀ (m 0) (m 1) (m 2) p
             * ((-2 : Real) * ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) (t : Real)
               x₀ (m 3) p)))
@@ -169,14 +169,14 @@ theorem solutionCurvatureComponents_hasDerivWithinAt
   have hbase : ∀ s, s ∈ D.carrier ->
       solutionCurvatureComponents (I := I) S x₀ s x₀ m =
         ∑ p : CoordinateIdx (𝕜 := Real) E,
-          DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+          DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
             (S.connection s) x₀ (m 0) (m 1) (m 2) p
             * metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) s x₀ (m 3) p :=
     fun s hs => solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients S x₀ s (hRm s hs) (hcurv s hs) m
   have hterm : ∀ p ∈ (Finset.univ : Finset (CoordinateIdx (𝕜 := Real) E)),
       HasDerivWithinAt
         (fun s : Real =>
-          DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+          DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
             (S.connection s) x₀ (m 0) (m 1) (m 2) p
             * metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) s x₀ (m 3) p)
         ((christoffelVariationCovDerivCoordAt (I := I) (S.connection (t : Real))
@@ -190,7 +190,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt
                   (coordinateFrameAt (I := I) x₀) t x d a b))
               (t : Real) x₀ (m 1) p (m 0) (m 2))
             * metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) (t : Real) x₀ (m 3) p
-          + DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+          + DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
               (S.connection (t : Real)) x₀ (m 0) (m 1) (m 2) p
             * ((-2 : Real) * ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) (t : Real)
               x₀ (m 3) p))
@@ -209,9 +209,9 @@ theorem solutionCurvatureComponents_hasDerivWithinAt
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (X Y Z W : TangentSpace I x)
     {ricXZ' ricYZ' ricXW' ricYW' sc' : Real}
@@ -279,7 +279,7 @@ theorem solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three
             + (S.scalar σ x / 2)
               * ((S.metric σ).inner x X Z * (S.metric σ).inner x Y W
                   - (S.metric σ).inner x Y Z * (S.metric σ).inner x X W) :=
-    funext fun σ => rm04_eq_kulkarni_of_finrank_three (I := I) S σ x hdim X Y Z W
+    funext fun σ => DifferentialGeometry.Geometry.Metric.Family.rm04_eq_kulkarni_of_finrank_three (I := I) S σ x hdim X Y Z W
   rw [hfield]
   have hg : ∀ P Q : TangentSpace I x,
       HasDerivWithinAt (fun σ : Real => (S.metric σ).inner x P Q)
@@ -287,7 +287,7 @@ theorem solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three
         D.carrier (t : Real) := by
     intro P Q
     have h := hS.equation t x P Q
-    simpa [RicciAtFamily.toTensorField_apply] using h
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField_apply] using h
   have hd :=
     ((((((hXZ.neg.mul (hg Y W)).add ((hYZ.mul (hg X W)))).add (hXW.mul (hg Y Z))).sub
       (hYW.mul (hg X Z))).add
@@ -296,15 +296,15 @@ theorem solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three
   simp only [Pi.neg_apply, Pi.mul_apply, Pi.sub_apply]
   ring
 
-open DifferentialGeometry.Dim3Reaction in
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem scalarDot_ortho
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (scalarLap : Real -> M -> Real)
-    (hsc : ScalarEvolutionEquationOn (D := D) S.scalar scalarLap (ricciNorm (I := I) S))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (hsc : ScalarEvolutionEquationOn (D := D) S.scalar scalarLap (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
       (I := I) (S.metric (t : Real)) x basis)
@@ -321,8 +321,8 @@ theorem scalarDot_ortho
     (I := I) (S.metric (t : Real)) basis horth
   have hnorm :
       ricciNormAt (I := I) (S.ricciAt (t : Real) x) basis =
-        ricciNorm (I := I) S (t : Real) x := by
-    simpa [ricciNorm] using
+        DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (t : Real) x := by
+    simpa [DifferentialGeometry.Geometry.Metric.Family.ricciNorm] using
       (ricciNorm_inner (I := I) (S.metric (t : Real))
         (S.ricciAt (t : Real) x) basis hinv)
   rw [← hnorm]
@@ -334,18 +334,18 @@ theorem scalarDot_ortho
   unfold ricciNormAt normSq
   simp only [hcomp]
 
-open DifferentialGeometry.Dim3Reaction in
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricDot_ortho
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Fin 3 -> Fin 3 -> Real)
     (hlich : RicciLichnerowiczEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (hginv : forall i j : Fin 3, gInv (t : Real) x i j = (if i = j then (1 : Real) else 0))
     (R : Real -> Fin 3 -> Fin 3 -> Real)
     (hRdef : forall (s : Real) (i j : Fin 3),
@@ -376,12 +376,12 @@ theorem ricDot_ortho
   simp only [hsym j 0, hsym j 1, hsym j 2, hsym 0 i, hsym 1 i, hsym 2 i]
   ring
 
-open DifferentialGeometry.Dim3Reaction in
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem ricDot_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
@@ -408,15 +408,15 @@ theorem ricDot_of_solution
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis b)) =
         R (t : Real) a b := by
     intro a b
-    simpa [SolutionFamily.ricci,
-      SolutionFamily.ricciAt] using hRic a b
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using hRic a b
   have horthf : ∀ a b : Fin 3,
       (S.metric (t : Real)).inner x (basis a) (basis b) =
         (if a = b then (1 : Real) else 0) := by
     intro a b
     simpa [DifferentialGeometry.Geometry.Curvature.delta3] using horth a b
   have htr : S.scalar (t : Real) x = sc (R (t : Real)) := by
-    rw [scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) x horth]
+    rw [DifferentialGeometry.Geometry.Metric.Family.scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) x horth]
     unfold sc
     rw [hR (t : Real) 0 0, hR (t : Real) 1 1, hR (t : Real) 2 2]
   have hRm : ∀ a k b l : Fin 3,
@@ -425,30 +425,30 @@ theorem ricDot_of_solution
             (basis a) (basis k) (basis b) (basis l)) =
         rm (R (t : Real)) a k b l := by
     intro a k b l
-    rw [rm04_eq_kulkarni_of_finrank_three (I := I) S (t : Real) x hdim, htr]
+    rw [DifferentialGeometry.Geometry.Metric.Family.rm04_eq_kulkarni_of_finrank_three (I := I) S (t : Real) x hdim, htr]
     simp only [horthf, hRic]
     unfold rm kd
     ring
   have hinv :
-      MetricInverseInBasis (I := I) (S.metric (t : Real)) x basis
-        (identityInvMetric (Idx := Fin 3)) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric (t : Real)) x basis
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) :=
     by
       have hinv' :=
-        DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
           (I := I) (S.metric (t : Real)) basis horthf
-      unfold identityInvMetric diagonalInvMetric
+      unfold DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric
       exact hinv'
   have hreact :
       ricciReactAt (I := I) S (t : Real) x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis i) (basis j)) =
         -2 * Cc (R (t : Real)) i j - 2 * Rsq (R (t : Real)) i j := by
     rw [actualReact_comp (I := I) (M := M) S (t : Real) x basis
-      (identityInvMetric (Idx := Fin 3)) hinv i j]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) hinv i j]
     unfold DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt
       DifferentialGeometry.Geometry.Curvature.raised02CompAt
       DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt
       DifferentialGeometry.Geometry.Curvature.raisedSecondCompAt Cc Rsq
-    simp only [identityInvMetric, diagonalInvMetric, hRm, hRicSec,
+    simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hRm, hRicSec,
       Fin.sum_univ_three, Fin.isValue, Fin.reduceEq, reduceIte,
       ite_mul, mul_ite, one_mul, zero_mul, mul_zero, mul_one, add_zero, zero_add]
   have hpair := ricciPairDeriv (I := I) S hS t x (basis i) (basis j)
@@ -456,20 +456,20 @@ theorem ricDot_of_solution
       R s i j = S.ricci s x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis i) (basis j)) := by
     intro s
-    simpa [SolutionFamily.ricci,
-      SolutionFamily.ricciAt] using hR s i j
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using hR s i j
   have hpair' := hpair.congr (fun s _ => hRfun s) (hRfun (t : Real))
   refine hpair'.congr_deriv ?_
   rw [hreact]
   ring
 
-open DifferentialGeometry.Dim3Reaction in
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem rm04BaseEvolution_at
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (e : Fin 3 -> TangentSpace I x)
     (horth : forall i j : Fin 3,
@@ -498,7 +498,7 @@ theorem rm04BaseEvolution_at
   have hsym : forall i j : Fin 3, R (t : Real) i j = R (t : Real) j i := by
     intro i j
     rw [hR, hR]
-    exact SolutionFamily.ricciAt_symm (I := I) S (t : Real) x (e i) (e j)
+    exact DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm (I := I) S (t : Real) x (e i) (e j)
   have horthk : forall i j : Fin 3,
       (S.metric (t : Real)).inner x (e i) (e j) = kd i j := horth
   have hXZ := (hRicDot a c).congr (fun s _ => (hR s a c).symm) ((hR (t : Real) a c).symm)
@@ -509,10 +509,10 @@ theorem rm04BaseEvolution_at
     solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three (I := I) S hS t x hdim
       (e a) (e b) (e c) (e d) hXZ hYZ hXW hYW hScDot
   refine hbig.congr_deriv ?_
-  have hmatch := DifferentialGeometry.Dim3Reaction.reaction_match hsym a b c d
-  simp only [DifferentialGeometry.Dim3Reaction.kulkarniNomizuQuadratic, DifferentialGeometry.Dim3Reaction.QRic,
-    DifferentialGeometry.Dim3Reaction.quadraticRicciScalar, DifferentialGeometry.Dim3Reaction.Gg,
-    DifferentialGeometry.Dim3Reaction.Bsharp] at hmatch
+  have hmatch := DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.reaction_match hsym a b c d
+  simp only [DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.kulkarniNomizuQuadratic, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.QRic,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.quadraticRicciScalar, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Gg,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Bsharp] at hmatch
   simp only [horthk, htr]
   simp only [show forall (s : Real) (i j : Fin 3),
       S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (e i) (e j))
@@ -522,9 +522,9 @@ theorem rm04BaseEvolution_at
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem rmBaseDeriv_basis
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (x₀ : M)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (x₀ : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x₀))
     (V : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)
     (hD : forall a b c d : Fin 3, HasDerivWithinAt
@@ -532,13 +532,13 @@ theorem rmBaseDeriv_basis
         (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
           (basis a) (basis b) (basis c) (basis d)))
       (V a b c d) D.carrier (t : Real))
-    (m : Fin 4 -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+    (m : Fin 4 -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real => solutionCurvatureComponents (I := I) S x₀ s x₀ m)
       (∑ slots : Fin 4 -> Fin 3,
         V (slots 0) (slots 1) (slots 2) (slots 3) *
           ∏ a : Fin 4, basis.coord (slots a)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ (m a) x₀))
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀ (m a) x₀))
       D.carrier (t : Real) := by
   classical
   have hexp : (fun s : Real => solutionCurvatureComponents (I := I) S x₀ s x₀ m)
@@ -548,11 +548,11 @@ theorem rmBaseDeriv_basis
               (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
                 (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) (basis (slots 3))) *
             ∏ a : Fin 4, basis.coord (slots a)
-              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ (m a) x₀) := by
+              (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀ (m a) x₀) := by
     funext s
     rw [solutionCurvatureComponents_apply,
-      tensor0S_apply_eq_sum (I := I) basis (S.rm04 s x₀)
-        (fun q => DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ (m q) x₀)]
+      DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0S_apply_eq_sum (I := I) basis (S.rm04 s x₀)
+        (fun q => DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀ (m q) x₀)]
     refine Finset.sum_congr rfl fun slots _ => ?_
     have hvec :
         (fun a : Fin 4 => basis (slots a)) =
@@ -560,7 +560,7 @@ theorem rmBaseDeriv_basis
             (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) (basis (slots 3)) := by
       funext q
       fin_cases q <;> rfl
-    rw [component0S_apply, hvec]
+    rw [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, hvec]
   rw [hexp]
   refine HasDerivWithinAt.fun_sum ?_
   intro slots _
@@ -570,71 +570,71 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem knTermRealizes
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (2 + 2) (S.connection t)
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
-          (S.ricci t) (metricTensorField (I := I) (S.metric t))))
+        (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
+          (S.ricci t) (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t))))
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        (frontExtendEquiv e)
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 2 2)
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2)
-              (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.Naturality.frontExtendEquiv e)
+        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2)
+            (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2)
+              (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 2 (S.connection t) (S.ricci t)
-                (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                  2 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
-              (metricTensorField (I := I) (S.metric t)))
-          + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 2)
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
+                (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+                  2 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+          + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2)
+            (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
               (S.ricci t) 0))) :=
-  totalNabla0SRealizes_domDomCongr (I := I)
+  TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I)
     (S.connection t) e _ _
-    (nabla0S_product_realizes (I := I) (S.connection t)
-      (S.ricci t) (metricTensorField (I := I) (S.metric t)) _ 0
-      (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes (I := I) (S.connection t)
+      (S.ricci t) (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)) _ 0
+      (TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 (S.connection t) (S.ricci t) _)
-      (zero_realizes_metric (I := I) (S.connection t)
-        (S.metric t) (solution_isMetricCompatible (I := I) S t)))
+      (MetricCompatibility.Tensor.zero_realizes_metric (I := I) (S.connection t)
+        (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem knScalRealizes
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (2 + 2) (S.connection t)
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
-          (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+        (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
+          (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
             (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
             (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
-            (metricTensorField (I := I) (S.metric t)))
-          (metricTensorField (I := I) (S.metric t))))
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t))))
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        (frontExtendEquiv e)
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 2 2)
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2)
-              (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
+        (TensorNabla.Naturality.frontExtendEquiv e)
+        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2)
+            (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2)
+              (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
                 (DifferentialGeometry.Geometry.Operator.duSec (I := I)
                   (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-                (metricTensorField (I := I) (S.metric t)))
-              (metricTensorField (I := I) (S.metric t)))
-          + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 2)
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
-              (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+                (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+          + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2)
+            (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
+              (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
                 (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
                 (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
-                (metricTensorField (I := I) (S.metric t)))
+                (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
               0))) :=
-  totalNabla0SRealizes_domDomCongr (I := I)
+  TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I)
     (S.connection t) e _ _
-    (nabla0S_product_realizes (I := I) (S.connection t)
-      _ (metricTensorField (I := I) (S.metric t)) _ 0
-      (nabla_smul_metric (I := I) (M := M) (S.connection t)
-        (S.metric t) (solution_isMetricCompatible (I := I) S t)
+    (TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes (I := I) (S.connection t)
+      _ (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)) _ 0
+      (MetricCompatibility.Tensor.nabla_smul_metric (I := I) (M := M) (S.connection t)
+        (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)
         (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
         (DifferentialGeometry.Geometry.Operator.duSec (I := I)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
@@ -642,34 +642,34 @@ theorem knScalRealizes
           rw [DifferentialGeometry.Geometry.Operator.duSec_apply]
           exact DifferentialGeometry.Geometry.Operator.differential1FormFun_apply_eq_mvfderiv
             (I := I) (S.scalar t) x v))
-      (zero_realizes_metric (I := I) (S.connection t)
-        (S.metric t) (solution_isMetricCompatible (I := I) S t)))
+      (MetricCompatibility.Tensor.zero_realizes_metric (I := I) (S.connection t)
+        (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)))
 
 section KnField
 
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 noncomputable def knRicT
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
   Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
-    (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
-      (S.ricci t) (metricTensorField (I := I) (S.metric t)))
+    (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
+      (S.ricci t) (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
 
 noncomputable def knScalT
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
   Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
-    (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
-      (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+    (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
+      (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
         (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
-        (metricTensorField (I := I) (S.metric t)))
-      (metricTensorField (I := I) (S.metric t)))
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
 
 def knMiddleSlotSwap : Fin (2 + 2) ≃ Fin (2 + 2) := Equiv.swap 1 2
 def knE2 : Fin (2 + 2) ≃ Fin (2 + 2) := (Equiv.swap (1 : Fin (2 + 2)) 2).trans
@@ -680,7 +680,7 @@ def knE4 : Fin (2 + 2) ≃ Fin (2 + 2) :=
   ((Equiv.swap (3 : Fin (2 + 2)) 2).trans (Equiv.swap 1 3)).trans (Equiv.swap 0 1)
 
 noncomputable def knField
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
   ((-1 : Real) • knRicT (I := I) S t knMiddleSlotSwap + knRicT (I := I) S t knE2)
@@ -692,10 +692,10 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem knFieldRealizes
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     ∃ knField' : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (2 + 2 + 1),
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (2 + 2) (S.connection t) (knField (I := I) S t) knField' :=
   ⟨_, (((knTermRealizes (I := I) S t knMiddleSlotSwap).smul (-1 : Real)).add
         (knTermRealizes (I := I) S t knE2)).add
@@ -707,60 +707,60 @@ private theorem knFieldRealizes
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem duNablaRealizes
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       1 (S.connection t)
       (DifferentialGeometry.Geometry.Operator.duSec (I := I)
         (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-      (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 (S.connection t)
         (DifferentialGeometry.Geometry.Operator.duSec (I := I)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          1 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) _)) :=
-  totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+          1 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) _)) :=
+  TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.connection t) _ _
 
 noncomputable def knRicD
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2 + 1) :=
-  Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (frontExtendEquiv e)
-    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 2 2)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2)
-          (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Naturality.frontExtendEquiv e)
+    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2)
+        (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2)
+          (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 (S.connection t) (S.ricci t)
-            (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-              2 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
-          (metricTensorField (I := I) (S.metric t)))
-      + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 2)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
+            (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+              2 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+      + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2)
+        (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
           (S.ricci t) 0))
 
 noncomputable def knScalD
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2 + 1) :=
-  Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (frontExtendEquiv e)
-    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 2 2)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
+  Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Naturality.frontExtendEquiv e)
+    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2)
+        (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2)
+          (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
             (DifferentialGeometry.Geometry.Operator.duSec (I := I)
               (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-            (metricTensorField (I := I) (S.metric t)))
-          (metricTensorField (I := I) (S.metric t)))
-      + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 2)
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
-          (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+      + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2)
+        (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
+          (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
             (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
             (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
-            (metricTensorField (I := I) (S.metric t)))
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
           0))
 
 noncomputable def knFieldD
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2 + 1) :=
   ((-1 : Real) • knRicD (I := I) S t knMiddleSlotSwap + knRicD (I := I) S t knE2)
@@ -772,137 +772,137 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem knTerm2Realizes
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (2 + 2 + 1) (S.connection t)
       (knRicD (I := I) S t e)
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        (frontExtendEquiv (frontExtendEquiv e))
+        (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Naturality.frontExtendEquiv e))
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-            (frontExtendEquiv (leibnizLeftEquiv 2 2))
-            (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv (2 + 1) 2)
-                (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1 + 1) (q := 2)
-                  (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2))
+            (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv (2 + 1) 2)
+                (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1 + 1) (q := 2)
+                  (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                     (2 + 1) (S.connection t)
-                    (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+                    (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                       2 (S.connection t) (S.ricci t)
-                      (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                        2 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
-                    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      (2 + 1) (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) _))
-                  (metricTensorField (I := I) (S.metric t)))
-              + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv (2 + 1) 2)
-                (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
-                  (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+                      (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+                        2 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
+                    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+                      (2 + 1) (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) _))
+                  (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+              + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv (2 + 1) 2)
+                (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
+                  (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                     2 (S.connection t) (S.ricci t)
-                    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      2 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
+                    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+                      2 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
                   0))
           + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-            (frontExtendEquiv (leibnizRightEquiv 2 2))
-            (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 2 (2 + 1))
-                (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
-                  (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2))
+            (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 (2 + 1))
+                (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
+                  (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                     2 (S.connection t) (S.ricci t)
-                    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      2 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
+                    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+                      2 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
                   0)
-              + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 (2 + 1))
-                (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
+              + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 (2 + 1))
+                (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
                   (S.ricci t) 0)))) :=
-  totalNabla0SRealizes_domDomCongr (I := I)
-    (S.connection t) (frontExtendEquiv e) _ _
-    ((totalNabla0SRealizes_domDomCongr (I := I)
-        (S.connection t) (leibnizLeftEquiv 2 2) _ _
-        (nabla0S_product_realizes (I := I) (S.connection t)
-          _ (metricTensorField (I := I) (S.metric t)) _ 0
-          (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I)
+    (S.connection t) (TensorNabla.Naturality.frontExtendEquiv e) _ _
+    ((TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I)
+        (S.connection t) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2) _ _
+        (TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes (I := I) (S.connection t)
+          _ (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)) _ 0
+          (TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (2 + 1) (S.connection t) _ _)
-          (zero_realizes_metric (I := I) (S.connection t)
-            (S.metric t) (solution_isMetricCompatible (I := I) S t)))).add
-      (totalNabla0SRealizes_domDomCongr (I := I)
-        (S.connection t) (leibnizRightEquiv 2 2) _ _
-        (nabla0S_product_realizes (I := I) (S.connection t)
+          (MetricCompatibility.Tensor.zero_realizes_metric (I := I) (S.connection t)
+            (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)))).add
+      (TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I)
+        (S.connection t) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2) _ _
+        (TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes (I := I) (S.connection t)
           (S.ricci t) 0 _ 0
-          (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 (S.connection t) (S.ricci t) _)
-          (zero_realizes_nabla (I := I) (2 + 1) (S.connection t)))))
+          (MetricCompatibility.Tensor.zero_realizes_nabla (I := I) (2 + 1) (S.connection t)))))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem knScal2Realizes
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (2 + 2 + 1) (S.connection t)
       (knScalD (I := I) S t e)
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        (frontExtendEquiv (frontExtendEquiv e))
+        (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Naturality.frontExtendEquiv e))
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-            (frontExtendEquiv (leibnizLeftEquiv 2 2))
-            (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv (2 + 1) 2)
-                (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1 + 1) (q := 2)
-                  (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 1 2)
-                      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1 + 1) (q := 2)
-                        (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2))
+            (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv (2 + 1) 2)
+                (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1 + 1) (q := 2)
+                  (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 1 2)
+                      (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1 + 1) (q := 2)
+                        (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                           1 (S.connection t)
                           (DifferentialGeometry.Geometry.Operator.duSec (I := I)
                             (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-                          (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                            1 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) _))
-                        (metricTensorField (I := I) (S.metric t)))
-                    + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 1 2)
-                      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2 + 1)
+                          (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+                            1 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) _))
+                        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+                    + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 1 2)
+                      (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2 + 1)
                         (DifferentialGeometry.Geometry.Operator.duSec (I := I)
                           (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
                         0))
-                  (metricTensorField (I := I) (S.metric t)))
-              + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv (2 + 1) 2)
-                (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
+                  (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+              + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv (2 + 1) 2)
+                (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
                     (DifferentialGeometry.Geometry.Operator.duSec (I := I)
                       (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-                    (metricTensorField (I := I) (S.metric t)))
+                    (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
                   0))
           + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-            (frontExtendEquiv (leibnizRightEquiv 2 2))
-            (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 2 (2 + 1))
-                (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
+            (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2))
+            (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 (2 + 1))
+                (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
                     (DifferentialGeometry.Geometry.Operator.duSec (I := I)
                       (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-                    (metricTensorField (I := I) (S.metric t)))
+                    (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
                   0)
-              + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 (2 + 1))
-                (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
-                  (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+              + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 (2 + 1))
+                (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
                     (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
                     (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
-                    (metricTensorField (I := I) (S.metric t)))
+                    (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
                   0)))) :=
-  totalNabla0SRealizes_domDomCongr (I := I)
-    (S.connection t) (frontExtendEquiv e) _ _
-    ((totalNabla0SRealizes_domDomCongr (I := I)
-        (S.connection t) (leibnizLeftEquiv 2 2) _ _
-        (nabla0S_product_realizes (I := I) (S.connection t)
-          _ (metricTensorField (I := I) (S.metric t)) _ 0
-          (nabla0S_product_realizes (I := I) (S.connection t)
+  TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I)
+    (S.connection t) (TensorNabla.Naturality.frontExtendEquiv e) _ _
+    ((TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I)
+        (S.connection t) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2) _ _
+        (TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes (I := I) (S.connection t)
+          _ (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)) _ 0
+          (TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes (I := I) (S.connection t)
             (DifferentialGeometry.Geometry.Operator.duSec (I := I)
               (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-            (metricTensorField (I := I) (S.metric t)) _ 0
+            (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)) _ 0
             (duNablaRealizes (I := I) S t)
-            (zero_realizes_metric (I := I) (S.connection t)
-              (S.metric t) (solution_isMetricCompatible (I := I) S t)))
-          (zero_realizes_metric (I := I) (S.connection t)
-            (S.metric t) (solution_isMetricCompatible (I := I) S t)))).add
-      (totalNabla0SRealizes_domDomCongr (I := I)
-        (S.connection t) (leibnizRightEquiv 2 2) _ _
-        (nabla0S_product_realizes (I := I) (S.connection t)
+            (MetricCompatibility.Tensor.zero_realizes_metric (I := I) (S.connection t)
+              (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)))
+          (MetricCompatibility.Tensor.zero_realizes_metric (I := I) (S.connection t)
+            (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)))).add
+      (TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I)
+        (S.connection t) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2) _ _
+        (TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes (I := I) (S.connection t)
           _ 0 _ 0
-          (nabla_smul_metric (I := I) (M := M) (S.connection t)
-            (S.metric t) (solution_isMetricCompatible (I := I) S t)
+          (MetricCompatibility.Tensor.nabla_smul_metric (I := I) (M := M) (S.connection t)
+            (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)
             (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
             (DifferentialGeometry.Geometry.Operator.duSec (I := I)
               (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
@@ -911,23 +911,23 @@ theorem knScal2Realizes
               exact
                 DifferentialGeometry.Geometry.Operator.differential1FormFun_apply_eq_mvfderiv
                 (I := I) (S.scalar t) x v))
-          (zero_realizes_nabla (I := I) (2 + 1) (S.connection t)))))
+          (MetricCompatibility.Tensor.zero_realizes_nabla (I := I) (2 + 1) (S.connection t)))))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem knField_eq_rm04
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (hdim : forall x : M, Module.finrank Real (TangentSpace I x) = 3) :
     knField (I := I) S t = S.rm04 t := by
   classical
-  let _ := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let _ := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (s := 2 + 2)
   apply DFunLike.ext
   intro x
-  apply tensor0SSpace_ext (I := I) (2 + 2) x
+  apply DifferentialGeometry.Geometry.TensorField.tensor0SSpace_ext (I := I) (2 + 2) x
   intro v
-  change Tensor0SSpace.eval (knField (I := I) S t x) v =
-    Tensor0SSpace.eval (S.rm04 t x) v
+  change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (knField (I := I) S t x) v =
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (S.rm04 t x) v
   have hric : forall (w : Fin 2 -> TangentSpace I x) (a b : Fin 4),
       w 0 = v a -> w 1 = v b ->
       S.ricci t x w =
@@ -940,22 +940,22 @@ private theorem knField_eq_rm04
     fin_cases j
     · simpa [DifferentialGeometry.Geometry.Curvature.vec2] using h0
     · simpa [DifferentialGeometry.Geometry.Curvature.vec2] using h1
-  have hrm := rm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x (hdim x) v
-  change Tensor0SSpace.eval (S.rm04 t x) v = _ at hrm
+  have hrm := DifferentialGeometry.Geometry.Metric.Family.rm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x (hdim x) v
+  change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (S.rm04 t x) v = _ at hrm
   rw [hrm]
   have hricT (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
-      Tensor0SSpace.eval (knRicT (I := I) S t e x) v =
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (knRicT (I := I) S t e x) v =
         S.ricci t x ((fun i => v (e i)) ∘ Fin.castAdd 2) *
           (S.metric t).inner x
             (((fun i => v (e i)) ∘ Fin.natAdd 2) 0)
             (((fun i => v (e i)) ∘ Fin.natAdd 2) 1) := by
     rw [knRicT, Tensor0SField.domDomCongr_apply]
-    rw [Tensor0SSpace.eval_domDomCongr, tensor0SField_product_eval]
-    simp only [Tensor0SSpace.eval_eq]
-    rw [metricTensorField_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_domDomCongr, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
+    simp only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_eq]
+    rw [MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   have hscalT (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
-      Tensor0SSpace.eval (knScalT (I := I) S t e x) v =
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (knScalT (I := I) S t e x) v =
         S.scalar t x *
             (S.metric t).inner x
               (((fun i => v (e i)) ∘ Fin.castAdd 2) 0)
@@ -964,11 +964,11 @@ private theorem knField_eq_rm04
             (((fun i => v (e i)) ∘ Fin.natAdd 2) 0)
             (((fun i => v (e i)) ∘ Fin.natAdd 2) 1) := by
     rw [knScalT, Tensor0SField.domDomCongr_apply]
-    rw [Tensor0SSpace.eval_domDomCongr, tensor0SField_product_eval]
-    simp only [Tensor0SSpace.eval_eq]
-    rw [tensor0SField_smulByFun_apply,
-      Tensor0SSpace.smul_apply, smul_eq_mul, metricTensorField_apply,
-      metricTensorField_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_domDomCongr, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
+    simp only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_eq]
+    rw [DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SField_smulByFun_apply,
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, smul_eq_mul, MetricCompatibility.Tensor.metricTensorField_apply,
+      MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   have hE1 : (fun i : Fin (2 + 2) => v (knMiddleSlotSwap i)) =
       DifferentialGeometry.Geometry.Curvature.vec4
@@ -999,8 +999,8 @@ private theorem knField_eq_rm04
       simp [knE4, DifferentialGeometry.Geometry.Curvature.vec4,
         Equiv.swap_apply_def]
   unfold knField
-  simp only [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.eval_add,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.eval_smul, smul_eq_mul]
+  simp only [ContMDiffSection.coe_add, Pi.add_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_add,
+    ContMDiffSection.coe_smul, Pi.smul_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_smul, smul_eq_mul]
   rw [hricT knMiddleSlotSwap, hricT knE2, hricT knE3, hricT knE4,
     hscalT knMiddleSlotSwap, hscalT knE2]
   rw [hric _ 0 2 (by simp [knMiddleSlotSwap, Equiv.swap_apply_def])
@@ -1019,9 +1019,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaRm04Kn
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (hdim : forall x : M, Module.finrank Real (TangentSpace I x) = 3) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (2 + 2) (S.connection t) (S.rm04 t) (knFieldD (I := I) S t) := by
   rw [← knField_eq_rm04 (I := I) S t hdim]
   exact (((knTermRealizes (I := I) S t knMiddleSlotSwap).smul (-1 : Real)).add
@@ -1033,9 +1033,9 @@ theorem nablaRm04Kn
 
 noncomputable def rm04DerivsKn
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (hdim : forall x : M, Module.finrank Real (TangentSpace I x) = 3) :
-    CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (S.connection t) (S.rm04 t) :=
   ⟨knFieldD (I := I) S t, _,
     nablaRm04Kn (I := I) S t hdim,
@@ -1051,20 +1051,19 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem rm04Nab2Kn_eq
     [IsManifold I 1 M] [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3) :
     (rm04DerivsKn (I := I) S t hdim).nabla2A =
-      nablaKRm04Field (I := I) S t 2 := by
+      DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 := by
   let P := rm04DerivsKn (I := I) S t hdim
-  have hfirst : P.nablaA = nablaKRm04Field (I := I) S t 1 :=
-    totalNabla0SRealizes_unique P.first
-      (nablaKRm04Field_realizes (I := I) S t 0)
+  have hfirst : P.nablaA = DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 :=
+    TensorNabla.Naturality.totalNabla0SRealizes_unique P.first
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t 0)
   have hsecond := P.second
   rw [hfirst] at hsecond
-  exact totalNabla0SRealizes_unique hsecond
-    (nablaKRm04Field_realizes (I := I) S t 1)
+  exact TensorNabla.Naturality.totalNabla0SRealizes_unique hsecond
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t 1)
 
-open DifferentialGeometry.Integral.Connection in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I 1 M]
     [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem traceRicWit
@@ -1081,38 +1080,38 @@ private theorem traceRicWit
       (n := (∞ : WithTop ℕ∞)) 2) :
     metricTraceFirstTwoField (I := I) (M := M) gm
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-          (frontExtendEquiv (frontExtendEquiv e))
+          (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Naturality.frontExtendEquiv e))
           (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-              (frontExtendEquiv (leibnizLeftEquiv 2 2))
-              (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv (2 + 1) 2)
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1 + 1) (q := 2)
+              (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2))
+              (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv (2 + 1) 2)
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1 + 1) (q := 2)
                     A gf)
-                + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv (2 + 1) 2)
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
+                + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv (2 + 1) 2)
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
                     B 0))
             + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-              (frontExtendEquiv (leibnizRightEquiv 2 2))
-              (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 2 (2 + 1))
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
+              (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2))
+              (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 (2 + 1))
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
                     B 0)
-                + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 (2 + 1))
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
+                + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 (2 + 1))
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
                     C 0))))
       = Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
+          (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
             (metricTraceFirstTwoField (I := I) (M := M) gm A) gf) := by
   rw [metricTraceFirstTwoField_domDomCongr_frontExtendEquiv]
   congr 1
-  simp only [tensor0SField_product_zero, Tensor0SField.domDomCongr_zero,
+  simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SField_product_zero, Tensor0SField.domDomCongr_zero,
     add_zero]
   rw [Tensor0SField.domDomCongr_id_of_valPres (∞ : WithTop ℕ∞)
-      (frontExtendEquiv (leibnizLeftEquiv 2 2)) (by
+      (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2)) (by
     intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · simp
-    · rw [frontExtendEquiv_succ]
-      simp only [leibnizLeftEquiv, finCongr_apply, Fin.val_succ, Fin.val_cast])]
-  simp only [leibnizLeftEquiv]
+    · rw [TensorNabla.Naturality.frontExtendEquiv_succ]
+      simp only [TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv, finCongr_apply, Fin.val_succ, Fin.val_cast])]
+  simp only [TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv]
   rw [metricTraceFirstTwoField_product]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I 1 M]
@@ -1131,93 +1130,93 @@ private theorem traceScalWit
       (n := (∞ : WithTop ℕ∞)) 2) :
     metricTraceFirstTwoField (I := I) (M := M) gm
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-          (frontExtendEquiv (frontExtendEquiv e))
+          (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Naturality.frontExtendEquiv e))
           (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-              (frontExtendEquiv (leibnizLeftEquiv 2 2))
-              (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv (2 + 1) 2)
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1 + 1) (q := 2)
-                    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 1 2)
-                        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1 + 1) (q := 2)
+              (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2))
+              (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv (2 + 1) 2)
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1 + 1) (q := 2)
+                    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 1 2)
+                        (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1 + 1) (q := 2)
                           Hess gf)
-                      + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 1 2)
-                        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2 + 1)
+                      + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 1 2)
+                        (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2 + 1)
                           D1 0))
                     gf)
-                + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv (2 + 1) 2)
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
-                    (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
+                + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv (2 + 1) 2)
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
+                    (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
                       D1 gf)
                     0))
             + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-              (frontExtendEquiv (leibnizRightEquiv 2 2))
-              (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv 2 (2 + 1))
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
-                    (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
+              (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 2))
+              (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 (2 + 1))
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
+                    (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2)
                       D1 gf)
                     0)
-                + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 (2 + 1))
-                  (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
+                + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv 2 (2 + 1))
+                  (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
                     Sg 0))))
       = Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
-            (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 0) (q := 2)
+          (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
+            (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 0) (q := 2)
               (metricTraceFirstTwoField (I := I) (M := M) gm Hess) gf)
             gf) := by
   rw [metricTraceFirstTwoField_domDomCongr_frontExtendEquiv]
   congr 1
-  simp only [tensor0SField_product_zero, Tensor0SField.domDomCongr_zero,
+  simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SField_product_zero, Tensor0SField.domDomCongr_zero,
     add_zero]
   rw [Tensor0SField.domDomCongr_id_of_valPres (∞ : WithTop ℕ∞)
-      (frontExtendEquiv (leibnizLeftEquiv 2 2)) (by
+      (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv 2 2)) (by
     intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · simp
-    · rw [frontExtendEquiv_succ]
-      simp only [leibnizLeftEquiv, finCongr_apply, Fin.val_succ, Fin.val_cast])]
-  simp only [leibnizLeftEquiv]
+    · rw [TensorNabla.Naturality.frontExtendEquiv_succ]
+      simp only [TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv, finCongr_apply, Fin.val_succ, Fin.val_cast])]
+  simp only [TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv]
   rw [metricTraceFirstTwoField_product, metricTraceFirstTwoField_product]
 
 noncomputable def knRicLapT
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
   Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
-    (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
+    (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
       (metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
-        (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (2 + 1) (S.connection t)
-          (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 (S.connection t) (S.ricci t)
-            (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-              2 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
-          (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-            (2 + 1) (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) _)))
-      (metricTensorField (I := I) (S.metric t)))
+            (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+              2 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
+          (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+            (2 + 1) (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) _)))
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
 
 noncomputable def knScalLapT
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
   Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
-    (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 0) (q := 2)
+    (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
+      (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 0) (q := 2)
         (metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
-          (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             1 (S.connection t)
             (DifferentialGeometry.Geometry.Operator.duSec (I := I)
               (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-            (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-              1 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) _)))
-        (metricTensorField (I := I) (S.metric t)))
-      (metricTensorField (I := I) (S.metric t)))
+            (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+              1 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) _)))
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
 
 noncomputable def lapRm04Kn
     [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
   ((-1 : Real) • knRicLapT (I := I) S t knMiddleSlotSwap + knRicLapT (I := I) S t knE2)
@@ -1230,7 +1229,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem lapRm04Kn_apply
     [IsManifold I 1 M] [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (v : Fin 4 → TangentSpace I x) :
     lapRm04Kn (I := I) S t x v =
       -metricTraceFirstTwo0SAt (I := I) (S.metric t)
@@ -1260,7 +1259,7 @@ private theorem lapRm04Kn_apply
       (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (2 + 2)) :
       ((c • A) x) v = c * A x v := by
-    rw [ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply,
+    rw [ContMDiffSection.coe_smul, Pi.smul_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply,
       smul_eq_mul]
   have hricT (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
       knRicLapT (I := I) S t e x v =
@@ -1271,12 +1270,12 @@ private theorem lapRm04Kn_apply
             (((fun i => v (e i)) ∘ Fin.natAdd 2) 0)
             (((fun i => v (e i)) ∘ Fin.natAdd 2) 1) := by
     rw [knRicLapT, Tensor0SField.domDomCongr_apply]
-    change Tensor0SSpace.eval (Tensor0SSpace.domDomCongr _ e) v = _
-    rw [Tensor0SSpace.eval_domDomCongr, tensor0SField_product_eval]
-    simp only [Tensor0SSpace.eval_eq]
+    change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.domDomCongr _ e) v = _
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_domDomCongr, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
+    simp only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_eq]
     rw [
       metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
-      metricTensorField_apply]
+      MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   have hscalT (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
       knScalLapT (I := I) S t e x v =
@@ -1290,28 +1289,28 @@ private theorem lapRm04Kn_apply
             (((fun i => v (e i)) ∘ Fin.natAdd 2) 1) := by
     let rawHess : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
-      totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 (S.connection t)
         (duSec (I := I) (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          1 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) _)
+        (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+          1 (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t) _)
     have hHess : rawHess = scalarHessSec (I := I) S t := by
       simp only [rawHess, scalarHessSec, hessianSec]
     rw [knScalLapT, Tensor0SField.domDomCongr_apply]
-    change Tensor0SSpace.eval (Tensor0SSpace.domDomCongr _ e) v = _
-    rw [Tensor0SSpace.eval_domDomCongr, tensor0SField_product_eval,
-      tensor0SField_product_eval]
-    simp only [Tensor0SSpace.eval_eq]
+    change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.domDomCongr _ e) v = _
+    rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_domDomCongr, TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval,
+      TensorNabla.Tensor0S.Algebra.tensor0SField_product_eval]
+    simp only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_eq]
     have hzero :
         (((v ∘ e) ∘ Fin.castAdd 2) ∘ Fin.castAdd 2) =
           (Fin.elim0 : Fin 0 → TangentSpace I x) := Subsingleton.elim _ _
     rw [hzero]
     change ((metricTraceFirstTwoField (I := I) (M := M)
           (S.metric t) rawHess) x) Fin.elim0 *
-        ((metricTensorField (I := I) (S.metric t)) x) _ *
-        ((metricTensorField (I := I) (S.metric t)) x) _ = _
+        ((MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)) x) _ *
+        ((MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)) x) _ = _
     rw [hHess, metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
-      metricTensorField_apply, metricTensorField_apply]
+      MetricCompatibility.Tensor.metricTensorField_apply, MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   have hE1 : (fun i : Fin (2 + 2) => v (knMiddleSlotSwap i)) =
       vec4 (I := I) (v 0) (v 2) (v 1) (v 3) := by
@@ -1364,7 +1363,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem traceRm04Kn
     [IsManifold I 1 M] [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (hdim : forall x : M, Module.finrank Real (TangentSpace I x) = 3) :
     metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
         (rm04DerivsKn (I := I) S t hdim).nabla2A
@@ -1374,22 +1373,22 @@ theorem traceRm04Kn
   rw [traceRicWit, traceRicWit, traceRicWit, traceRicWit, traceScalWit, traceScalWit]
   rfl
 
-open DifferentialGeometry.Dim3Reaction in
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra in
 omit [IsManifold I 1 M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem roughRm04_comp
     [IsManifold I 1 M] [IsManifold I 2 M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : ∀ i j : Fin 3,
       (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (I0 : Fin 4 → Fin 3) :
-    tensor0SComponent (I := I)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
         (metricTrace0S2TensorInBasis (I := I) basis
-          (identityInvMetric (Idx := Fin 3))
-          (nablaKRm04Field (I := I) S t 2 x)) (fun i => basis i) I0 =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)) (fun i => basis i) I0 =
       -metricTraceFirstTwo0SAt (I := I) (S.metric t)
           (ricciNabla2WeakMaximumPrinciple (I := I) S t x)
           (vec2 (I := I) (basis (I0 0)) (basis (I0 2))) * kd (I0 1) (I0 3) +
@@ -1402,35 +1401,35 @@ theorem roughRm04_comp
         metricTraceFirstTwo0SAt (I := I) (S.metric t)
           (ricciNabla2WeakMaximumPrinciple (I := I) S t x)
           (vec2 (I := I) (basis (I0 1)) (basis (I0 3))) * kd (I0 0) (I0 2) +
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I)
-            (flowG (I := I) S) t (S.scalar t) x / 2 *
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I)
+            (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x / 2 *
           (kd (I0 0) (I0 2) * kd (I0 1) (I0 3) -
             kd (I0 1) (I0 2) * kd (I0 0) (I0 3)) := by
   classical
   let v : Fin 4 → TangentSpace I x := fun p => basis (I0 p)
-  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis
-      (identityInvMetric (Idx := Fin 3)) := by
-    have hinv' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) := by
+    have hinv' := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) (S.metric t) basis horth
-    unfold identityInvMetric diagonalInvMetric
+    unfold DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric
     exact hinv'
   have htrace :
-      tensor0SComponent (I := I)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
           (metricTrace0S2TensorInBasis (I := I) basis
-            (identityInvMetric (Idx := Fin 3))
-            (nablaKRm04Field (I := I) S t 2 x)) (fun i => basis i) I0 =
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)) (fun i => basis i) I0 =
         metricTraceFirstTwo0SAt (I := I) (S.metric t)
-          (nablaKRm04Field (I := I) S t 2 x) v := by
-    rw [tensor0SComponent_apply, metricTrace0S2TensorInBasis_apply]
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x) v := by
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent_apply, metricTrace0S2TensorInBasis_apply]
     exact metricTrace0S2InBasis_eq_metricTrace (I := I) (S.metric t)
-      basis (identityInvMetric (Idx := Fin 3)) hinv
-      (nablaKRm04Field (I := I) S t 2 x) v
+      basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) hinv
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x) v
   have hfield :
       metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
-          (nablaKRm04Field (I := I) S t 2) =
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2) =
         lapRm04Kn (I := I) S t := by
     rw [← rm04Nab2Kn_eq (I := I) S t hdim]
-    simpa [SolutionFamily.family_metric] using traceRm04Kn (I := I) S t hdim
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using traceRm04Kn (I := I) S t hdim
   have hpoint := congrArg (fun A => A x v) hfield
   simp only [metricTraceFirstTwoField_apply,
     metricTraceFirstTwo0STensor_apply] at hpoint
@@ -1440,12 +1439,12 @@ theorem roughRm04_comp
 
 end KnField
 
-open DifferentialGeometry.Dim3Reaction in
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem riemann_component_evolution_in_orthonormal_frame_of_solution
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (t : RealTimeInterval.RegularTime D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (hdim : ∀ y : M, Module.finrank Real (TangentSpace I y) = 3) :
     ∀ (y : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I y))
       (_horth : ∀ i j : Fin 3,
@@ -1454,10 +1453,10 @@ theorem riemann_component_evolution_in_orthonormal_frame_of_solution
       (I0 : Fin 4 → Fin 3),
       HasDerivWithinAt
         (fun r : Real => S.rm04 r y (fun p => basis (I0 p)))
-        (tensor0SComponent (I := I)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I)
             (metricTrace0S2TensorInBasis (I := I) basis
-              (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S (t : Real) 2 y))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 y))
             (fun i => basis i) I0 +
           (-2 * (Bt (fun i j => S.ricciAt (t : Real) y
                     (vec2 (I := I) (basis i) (basis j)))
@@ -1484,8 +1483,8 @@ theorem riemann_component_evolution_in_orthonormal_frame_of_solution
       (ricciNabla2WeakMaximumPrinciple (I := I) S (t : Real) y)
       (vec2 (I := I) (basis i) (basis j))
   let scalarLap : Real → M → Real := fun r z =>
-    DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I)
-      (flowG (I := I) S) r (S.scalar r) z
+    DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I)
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) r (S.scalar r) z
   let lapS : Real := scalarLap (t : Real) y
   have hRicDot : ∀ i j : Fin 3,
       HasDerivWithinAt (fun r : Real => R r i j)
@@ -1495,17 +1494,17 @@ theorem riemann_component_evolution_in_orthonormal_frame_of_solution
     exact ricDot_of_solution (I := I) S hS t y (hdim y) basis horth R
       (fun _ _ _ => rfl) i j
   have hscalar : ScalarEvolutionEquationOn (D := D) S.scalar scalarLap
-      (ricciNorm (I := I) S) := by
+      (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S) := by
     intro r z
-    simpa [scalarLap, ricciNorm] using
-      (scalarEvolution_of_isSolution (I := I) S hS (flowG (I := I) S)
+    simpa [scalarLap, DifferentialGeometry.Geometry.Metric.Family.ricciNorm] using
+      (scalarEvolution_of_isSolution (I := I) S hS (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
         (by intro _; rfl) (by intro _; rfl) r z)
   have hScDot : HasDerivWithinAt (fun r : Real => S.scalar r y)
       (lapS + 2 * normSq (R (t : Real))) D.carrier (t : Real) := by
     simpa [lapS] using scalarDot_ortho (I := I) S scalarLap hscalar t y horth
       (R (t : Real)) (fun _ _ => rfl)
   have htr : S.scalar (t : Real) y = sc (R (t : Real)) := by
-    rw [scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) y horth]
+    rw [DifferentialGeometry.Geometry.Metric.Family.scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) y horth]
     simp [R, sc]
   have hbase := rm04BaseEvolution_at (I := I) S hS t y (hdim y)
     (fun i => basis i) horth R (fun _ _ _ => rfl) lap lapS hRicDot hScDot htr
@@ -1526,14 +1525,14 @@ theorem riemann_component_evolution_in_orthonormal_frame_of_solution
   rw [hrough]
   ring
 
-open DifferentialGeometry.Dim3Reaction in
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (hdim : Module.finrank Real (TangentSpace I x₀) = 3)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x₀))
     (horthB : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
@@ -1548,11 +1547,11 @@ theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
     (roughLapRic : Real -> M -> Fin 3 -> Fin 3 -> Real)
     (hlich : RicciLichnerowiczEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (scalarLap : Real -> M -> Real)
-    (hsc : ScalarEvolutionEquationOn (D := D) S.scalar scalarLap (ricciNorm (I := I) S))
+    (hsc : ScalarEvolutionEquationOn (D := D) S.scalar scalarLap (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S))
     (R : Real -> Fin 3 -> Fin 3 -> Real)
     (hRdef : forall (s : Real) (i j : Fin 3),
       R s i j = ricciCompInFrame (I := I) S frame s x₀ i j)
-    (m : Fin 4 -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+    (m : Fin 4 -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real => solutionCurvatureComponents (I := I) S x₀ s x₀ m)
       (∑ slots : Fin 4 -> Fin 3,
@@ -1569,7 +1568,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
               - Bt (R (t : Real)) (slots 0) (slots 3) (slots 1) (slots 2))
           - drift (R (t : Real)) (slots 0) (slots 1) (slots 2) (slots 3)) *
           ∏ a : Fin 4, basis.coord (slots a)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ (m a) x₀))
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀ (m a) x₀))
       D.carrier (t : Real) := by
   classical
   have horthf : forall i j : Fin 3,
@@ -1581,7 +1580,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
   have hsym : forall i j : Fin 3, R (t : Real) i j = R (t : Real) j i := by
     intro i j
     rw [hRdef, hRdef]
-    exact SolutionFamily.ricciAt_symm (I := I) S (t : Real) x₀ (frame i x₀) (frame j x₀)
+    exact DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm (I := I) S (t : Real) x₀ (frame i x₀) (frame j x₀)
   have hRdefB : forall i j : Fin 3,
       R (t : Real) i j = S.ricciAt (t : Real) x₀
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis i) (basis j)) := by
@@ -1590,13 +1589,13 @@ theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
     unfold ricciCompInFrame
     rw [hframe0 i, hframe0 j]
   have htr : S.scalar (t : Real) x₀ = sc (R (t : Real)) := by
-    rw [scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) x₀ horthB]
+    rw [DifferentialGeometry.Geometry.Metric.Family.scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) x₀ horthB]
     unfold sc
     rw [hRdefB 0 0, hRdefB 1 1, hRdefB 2 2]
   have hkn : forall i k j l : Fin 3,
       DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 (t : Real)) frame x₀ i k j l
         = rm (R (t : Real)) i k j l :=
-    rm04_comp_kn_ortho (I := I) S Rm04 frame (t : Real) x₀ hdim hsec horthf (R (t : Real))
+    DifferentialGeometry.Geometry.Metric.Family.rm04_comp_kn_ortho (I := I) S Rm04 frame (t : Real) x₀ hdim hsec horthf (R (t : Real))
       (fun a b => by rw [hRdef]; rfl) htr
   have hRicDot := fun i j : Fin 3 =>
     ricDot_ortho (I := I) S Rm04 gInv frame roughLapRic hlich t x₀ hginv R hRdef hsym hkn i j
@@ -1612,7 +1611,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
 
 section Dim3Bridges
 
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 
 variable {N : Type*}
 

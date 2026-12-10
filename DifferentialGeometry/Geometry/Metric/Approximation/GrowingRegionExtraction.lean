@@ -10,9 +10,8 @@ set_option autoImplicit false
 open Set Metric Real Filter
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u
 variable {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, CompleteSpace (X i)]
@@ -25,12 +24,12 @@ theorem exists_pointed_limit_of_growing_local_geometry
     (hκ : ∀ i, 0 ≤ κ i) (hκzero : Tendsto κ atTop (𝓝 0)) (hρ : Tendsto ρ atTop atTop)
     (hdim : ∀ i, dimH (ball (p i) (ρ i)) ≤ n)
     (hlocal : ∀ i, ∀ z ∈ ball (p i) (ρ i),
-      ∃ Ω : Set (X i), IsOpen Ω ∧ fourPointComparison (κ i) Ω ∧ z ∈ Ω) :
+      ∃ Ω : Set (X i), IsOpen Ω ∧ Comparison.fourPointComparison (κ i) Ω ∧ z ∈ Ω) :
     ∃ (Y : Type) (m : MetricSpace Y),
       letI := m
       ∃ (q : Y) (φ : ℕ → ℕ), StrictMono φ ∧ CompleteSpace Y ∧ ProperSpace Y ∧
         PointedGHConverges (fun i => p (φ i)) q ∧
-        dimH (univ : Set Y) ≤ n ∧ fourPointComparison 0 (univ : Set Y) ∧
+        dimH (univ : Set Y) ≤ n ∧ Comparison.fourPointComparison 0 (univ : Set Y) ∧
         (∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -40,11 +39,11 @@ theorem exists_pointed_limit_of_growing_local_geometry
             t * (1 - t) * dist a b ^ 2 ≤ dist v z ^ 2) ∧
         ∀ R : ℝ, 0 < R → ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∃ T : Finset Y,
           (T.card : ℝ) ≤
-            (2 + 16 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * (R + 1))) ^ n *
+            (2 + 16 * (Comparison.pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * (R + 1))) ^ n *
               δ ^ (-(n : ℝ)) ∧
           (∀ y ∈ T, dist y q ≤ R) ∧
           ∀ y : Y, dist y q ≤ R → ∃ z ∈ T, dist y z < δ := by
-  let B : ℝ → ℝ := fun R => 4 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * R)
+  let B : ℝ → ℝ := fun R => 4 * (Comparison.pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * R)
   have hB : ∀ R : ℝ, 0 < R → 0 ≤ B R := by
     intro R hR
     dsimp [B]
@@ -70,7 +69,7 @@ theorem exists_pointed_limit_of_growing_local_geometry
   obtain ⟨T, hcard, hT, hnet⟩ := hnets R hR δ hδ hδone
   refine ⟨T, ?_, hT, hnet⟩
   have heq : 2 + 4 * B (R + 1) =
-      2 + 16 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * (R + 1)) := by
+      2 + 16 * (Comparison.pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * (R + 1)) := by
     dsimp [B]
     ring
   rwa [heq] at hcard
@@ -86,13 +85,13 @@ theorem exists_pointed_limit_of_growing_intrinsic_local_geometry
     (hlocal : ∀ i, ∀ z : ball (p i) (ρ i), ∃ Ω : Set (ball (p i) (ρ i)),
       @IsOpen (ball (p i) (ρ i))
         (intrinsicBallMetricSpace (hcurves i) (p i) (hρpos i)).toUniformSpace.toTopologicalSpace Ω ∧
-      @fourPointComparison (ball (p i) (ρ i))
+      @Comparison.fourPointComparison (ball (p i) (ρ i))
         (intrinsicBallMetricSpace (hcurves i) (p i) (hρpos i)) (κ i) Ω ∧ z ∈ Ω) :
     ∃ (Y : Type) (m : MetricSpace Y),
       letI := m
       ∃ (q : Y) (φ : ℕ → ℕ), StrictMono φ ∧ CompleteSpace Y ∧ ProperSpace Y ∧
         PointedGHConverges (fun i => p (φ i)) q ∧
-        dimH (univ : Set Y) ≤ n ∧ fourPointComparison 0 (univ : Set Y) ∧
+        dimH (univ : Set Y) ≤ n ∧ Comparison.fourPointComparison 0 (univ : Set Y) ∧
         (∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -102,13 +101,13 @@ theorem exists_pointed_limit_of_growing_intrinsic_local_geometry
             t * (1 - t) * dist a b ^ 2 ≤ dist v z ^ 2) ∧
         ∀ R : ℝ, 0 < R → ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∃ T : Finset Y,
           (T.card : ℝ) ≤
-            (2 + 16 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * (R + 1))) ^ n *
+            (2 + 16 * (Comparison.pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * (R + 1))) ^ n *
               δ ^ (-(n : ℝ)) ∧
           (∀ y ∈ T, dist y q ≤ R) ∧
           ∀ y : Y, dist y q ≤ R → ∃ z ∈ T, dist y z < δ := by
   apply exists_pointed_limit_of_growing_local_geometry p hn hcurves hκ hκzero hρ hdim
   intro i z hz
-  exact (exists_local_fourPointComparison_intrinsicBall_iff (hcurves i) (p i)
+  exact (Comparison.exists_local_fourPointComparison_intrinsicBall_iff (hcurves i) (p i)
     (hρpos i) ⟨z, hz⟩).mp (hlocal i ⟨z, hz⟩)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

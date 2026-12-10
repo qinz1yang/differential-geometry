@@ -61,7 +61,7 @@ theorem IsTopologicalSolidTorus.nonempty_integralSingularHomology_one_equiv_int
   let p : D := ⟨0, by simp [D]⟩
   let e : T ≃ₕ S := φ.toHomotopyEquiv.trans
     ((Homeomorph.prodComm D S).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex S (convex_closedBall _ _) p))
+      (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex S (convex_closedBall _ _) p))
   exact ⟨(integralSingularHomologyHomotopyEquiv 1 e).trans
     (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))⟩
 

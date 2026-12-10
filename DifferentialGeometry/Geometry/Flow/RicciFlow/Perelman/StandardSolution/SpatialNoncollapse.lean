@@ -42,6 +42,8 @@ public import DifferentialGeometry.Geometry.Metric.ConnectedComponentInjectivity
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InjectivityRadius
 public import DifferentialGeometry.Topology.Order.Interval
 
+open DifferentialGeometry.RicciFlow.Noncollapsing
+
 @[expose] public section
 
 @[expose] public section
@@ -51,14 +53,14 @@ open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-abbrev ScalarHarnack.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.ScalarHarnack.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem PartialStandardSolution.harnack_curvature_bound
     (S : PartialStandardSolution) :
     ∀ a b : ℝ, Icc a b ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular →
-      ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : ScalarHarnack.E3,
+      ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.ScalarHarnack.E3,
         normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x) ≤ C := by
   intro a b hab
   by_cases h : a ≤ b
@@ -74,7 +76,7 @@ private theorem PartialStandardSolution.harnack_curvature_bound
 
 private theorem PartialStandardSolution.scalar_time_mul_le_of_pos
     (S : PartialStandardSolution) {s t : ℝ}
-    (hs : 0 < s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : ScalarHarnack.E3) :
+    (hs : 0 < s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.ScalarHarnack.E3) :
     s * metricScalarAt (S.metric s) x ≤ t * metricScalarAt (S.metric t) x := by
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   have hregular : ∀ a : ℝ, 0 < a → a < s →
@@ -110,7 +112,7 @@ private theorem PartialStandardSolution.scalar_time_mul_le_of_pos
 
 theorem PartialStandardSolution.scalar_time_mul_le
     (S : PartialStandardSolution) {s t : ℝ}
-    (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : ScalarHarnack.E3) :
+    (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.ScalarHarnack.E3) :
     s * metricScalarAt (S.metric s) x ≤ t * metricScalarAt (S.metric t) x := by
   rcases hs.eq_or_lt with rfl | hs
   · rw [zero_mul]
@@ -119,7 +121,7 @@ theorem PartialStandardSolution.scalar_time_mul_le
   · exact S.scalar_time_mul_le_of_pos hs hst ht x
 
 theorem PartialStandardSolution.scalar_time_mul_monotoneOn
-    (S : PartialStandardSolution) (x : ScalarHarnack.E3) :
+    (S : PartialStandardSolution) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.ScalarHarnack.E3) :
     MonotoneOn (fun t : ℝ => t * metricScalarAt (S.metric t) x) S.domain := by
   intro s hs t ht hst
   exact S.scalar_time_mul_le
@@ -136,14 +138,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -153,14 +154,14 @@ variable {E F M : Type*}
   [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem fixed_terminal_ball_noncollapsed_complete
     (H K c : ℝ) (hH : 0 < H) (hK : 0 < K) (hc : 0 < c)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (time : RealTimeInterval.FlowTime D) (hT : 0 < (time : ℝ)) (hTH : (time : ℝ) ≤ H)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) (hT : 0 < (time : ℝ)) (hTH : (time : ℝ) ≤ H)
     (hnonneg : D.carrier ⊆ Ici (0 : ℝ))
     (hcarrier : Icc (0 : ℝ) (time : ℝ) ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) (time : ℝ) ⊆ D.regular)
@@ -184,8 +185,8 @@ theorem fixed_terminal_ball_noncollapsed_complete
     (isClosed_connectedComponent (x := B.center)).sigmaCompactSpace
   let : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := I) B.center
   let : T2Space (TangentBundle I C) := inferInstance
-  let SC : SolutionFamily (I := I) (M := C) := solutionOnRestrictOpen (I := I) S C
-  let BC : FlowMetricBall SC time := FlowMetricBall.onConnectedComponent B
+  let SC : SolutionBasic.SolutionFamily (I := I) (M := C) := solutionOnRestrictOpen (I := I) S C
+  let BC : FlowMetricBall SC time := StandardSolution.onConnectedComponent B
   have hSC : IsSolutionOn SC D := isSolutionOn_restrict_connCompOpen S hS B.center
   have hcompleteC : ∀ t ∈ Icc (0 : ℝ) (time : ℝ),
       RiemannianMetricComplete (I := I) (SC.metric t) := by
@@ -214,15 +215,15 @@ theorem fixed_terminal_ball_noncollapsed_complete
         (hcompleteC 0 ⟨le_rfl, hT.le⟩) p := by
     intro p
     exact (hInj (p : M)).trans
-      (intrinsicInjectivityRadiusOf_le_restrictOpen_connCompOpen (I := I)
+      (ConnectedComponentInjectivity.intrinsicInjectivityRadiusOf_le_restrictOpen_connCompOpen (I := I)
         (S.metric 0) (hcomplete 0 ⟨le_rfl, hT.le⟩) B.center p)
   obtain ⟨hballSlabC, hRmC⟩ :=
-    FlowMetricBall.fixed_terminal_rm_control_onConnectedComponent B hballSlab hRm
+    StandardSolution.fixed_terminal_rm_control_onConnectedComponent B hballSlab hRm
   have hBC : BC.IsKappaNoncollapsed
       (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E) H K c) :=
     fixed_terminal_ball_noncollapsed_connected H K c hH hK hc SC hSC time hT hTH
       hnonneg hcarrier hregular hcompleteC hboundedC hinitC hInjC BC hballSlabC hRmC
-  exact (FlowMetricBall.onConnectedComponent_noncollapsed_iff B
+  exact (StandardSolution.onConnectedComponent_noncollapsed_iff B
     (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E) H K c)).mp hBC
 
 end DifferentialGeometry.RicciFlow
@@ -235,11 +236,11 @@ end
 noncomputable section
 
 open Bundle Set DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -250,11 +251,11 @@ variable {E F M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F}
   [TopologicalSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 def FixedTerminalBallNoncollapsedBelowScale
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa rho : ℝ) : Prop :=
-  0 < rho ∧ ∀ (time : RealTimeInterval.FlowTime D) (B : FlowMetricBall S time),
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (kappa rho : ℝ) : Prop :=
+  0 < rho ∧ ∀ (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) (B : FlowMetricBall S time),
     B.radius ≤ rho →
     Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier →
     (∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ z ∈ B.set,
@@ -283,12 +284,12 @@ variable {E F M : Type*}
   [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem complete_bounded_geometry_noncollapsed_belowScale
     (H rho K c : ℝ) (hH : 0 < H) (hrho : 0 < rho) (hK : 0 < K) (hc : 0 < c)
     (T : ℝ) (hT : 0 < T) (hTH : T ≤ H)
-    (S : SolutionFamily (I := I) (M := M))
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)))
     (hcomplete : ∀ t ∈ Ico (0 : ℝ) T,
       RiemannianMetricComplete (I := I) (S.metric t))
@@ -302,7 +303,7 @@ theorem complete_bounded_geometry_noncollapsed_belowScale
     FixedTerminalBallNoncollapsedBelowScale S (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT))
       (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E) H K c) rho := by
   let D := lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)
-  have hD : D = RealTimeInterval.closedOpen 0 T hT := lifetimeInterval_ofReal T hT
+  have hD : D = Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT := lifetimeInterval_ofReal T hT
   refine ⟨hrho, ?_⟩
   intro time B _hrho hballSlab hRm
   have htime : (time : ℝ) ∈ Ico (0 : ℝ) T := by
@@ -341,8 +342,8 @@ end FiniteLifetime
 
 universe uE uF uM
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem complete_bounded_geometry_no_local_collapsing
     (n : ℕ) (hn : 2 ≤ n) (H rho K c : ℝ)
     (hH : 0 < H) (hrho : 0 < rho) (hK : 0 < K) (hc : 0 < c) :
@@ -356,7 +357,7 @@ theorem complete_bounded_geometry_no_local_collapsing
           (M : Type uM) [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
           [T2Space M] [SigmaCompactSpace M],
           ∀ (T : ℝ) (hT : 0 < T), T ≤ H →
-            ∀ (S : SolutionFamily (I := I) (M := M)),
+            ∀ (S : SolutionBasic.SolutionFamily (I := I) (M := M)),
               IsSolutionOn S (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)) →
               ∀ (hcomplete : ∀ t ∈ Ico (0 : ℝ) T,
                 RiemannianMetricComplete (I := I) (S.metric t)),
@@ -391,16 +392,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev StandardParabolicNoncollapse.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3 := EuclideanSpace ℝ (Fin 3)
 
 def parabolicCapCurvatureBound : ℝ :=
   Classical.choose (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)
@@ -420,19 +421,19 @@ theorem standardParabolicNoncollapseCoeff_pos : 0 < standardParabolicNoncollapse
       Geometry.Neck.StandardCap.exists_pos_le_intrinsicInjectivityRadius).1
   exact boundedGeometryNoncollapseCoeff_pos 3 1 _ _ zero_lt_one hK hc
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem standard_uniform_parabolic_noncollapse :
     Nonempty StandardSolution ∧ 0 < standardParabolicNoncollapseCoeff ∧
       ∀ S : PartialStandardSolution,
-        ∀ time : RealTimeInterval.FlowTime (lifetimeInterval S.lifetime S.lifetime_pos),
+        ∀ time : Analysis.TimeInterval.RealTimeInterval.FlowTime (lifetimeInterval S.lifetime S.lifetime_pos),
           (time : ℝ) < 1 → ∀ B : FlowMetricBall S.toSolutionOn time,
             B.radius ≤ 1 →
             Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ S.domain →
             (∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ z ∈ B.set,
               Real.sqrt (FlowMetricBall.rmNormSq S.toSolutionOn t z) ≤ (B.radius ^ 2)⁻¹) →
             B.IsKappaNoncollapsed standardParabolicNoncollapseCoeff := by
-  let : NeZero (Module.finrank ℝ StandardParabolicNoncollapse.E3) := ⟨by simp⟩
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3) := ⟨by simp⟩
   have hK : 0 < parabolicCapCurvatureBound :=
     (Classical.choose_spec
       (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)).1
@@ -465,19 +466,19 @@ theorem standard_uniform_parabolic_noncollapse :
     exact S.complete t
       ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mpr ⟨ht.1, htlife⟩)
   have hboundedT : ∀ b ∈ Ico (0 : ℝ) T, ∃ Q : ℝ,
-      ∀ t ∈ Icc (0 : ℝ) b, ∀ z : StandardParabolicNoncollapse.E3,
+      ∀ t ∈ Icc (0 : ℝ) b, ∀ z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3,
         Real.sqrt (FlowMetricBall.rmNormSq S' t z) ≤ Q := by
     obtain ⟨Q, _hQ, hbound⟩ := S.curvature_bound T hTpos.le hTlife
     intro b hb
     exact ⟨Q, fun t ht z => hbound t ⟨ht.1, ht.2.trans hb.2.le⟩ z⟩
-  have hinitT : ∀ z : StandardParabolicNoncollapse.E3,
+  have hinitT : ∀ z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3,
       Real.sqrt (FlowMetricBall.rmNormSq S' 0 z) ≤ parabolicCapCurvatureBound := by
     intro z
     change Real.sqrt (normSq0S (S.metric 0) z 4 (metricRm04 (S.metric 0) z)) ≤ _
     rw [S.initial]
     exact (Classical.choose_spec
       (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)).2 z
-  have hInjT : ∀ p : StandardParabolicNoncollapse.E3, ENNReal.ofReal parabolicCapInjectivityBound ≤
+  have hInjT : ∀ p : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3, ENNReal.ofReal parabolicCapInjectivityBound ≤
       intrinsicInjectivityRadiusOf (S'.metric 0)
         (hcompleteT 0 ⟨le_rfl, hTpos⟩) p := by
     intro p
@@ -487,10 +488,10 @@ theorem standard_uniform_parabolic_noncollapse :
         (Classical.choose_spec
           Geometry.Neck.StandardCap.exists_pos_le_intrinsicInjectivityRadius).2 p
   have hfixed := complete_bounded_geometry_noncollapsed_belowScale
-    (E := StandardParabolicNoncollapse.E3) (F := StandardParabolicNoncollapse.E3) (M := StandardParabolicNoncollapse.E3) 1 1 parabolicCapCurvatureBound
+    (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3) (F := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3) 1 1 parabolicCapCurvatureBound
     parabolicCapInjectivityBound zero_lt_one zero_lt_one hK hc T hTpos hT1
     S' hS' hcompleteT hboundedT hinitT hInjT
-  let timeD : RealTimeInterval.FlowTime D :=
+  let timeD : Analysis.TimeInterval.RealTimeInterval.FlowTime D :=
     ⟨(time : ℝ), (mem_lifetimeInterval_carrier (ENNReal.ofReal T)
       (ENNReal.ofReal_pos.mpr hTpos) (time : ℝ)).mpr
         ⟨htime.1, (ENNReal.ofReal_lt_ofReal_iff_of_nonneg htime.1).mpr htimeT⟩⟩
@@ -510,7 +511,7 @@ theorem standard_uniform_parabolic_noncollapse :
     exact hRm t ht z hz
   have hball := hfixed.2 timeD B' hradius hslabD hRmD
   change B.IsKappaNoncollapsed
-    (boundedGeometryNoncollapseCoeff (Module.finrank ℝ StandardParabolicNoncollapse.E3) 1
+    (boundedGeometryNoncollapseCoeff (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardParabolicNoncollapse.E3) 1
       parabolicCapCurvatureBound parabolicCapInjectivityBound) at hball
   simpa only [standardParabolicNoncollapseCoeff, finrank_euclideanSpace, Fintype.card_fin]
     using hball
@@ -525,14 +526,14 @@ end
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardScalarControl.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardScalarControl.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.normSq_rm_le_scalar_sq
-    (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain) (x : StandardScalarControl.E3) :
+    (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.StandardScalarControl.E3) :
     normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x) ≤
       100 ^ 2 * (metricScalarAt (S.metric t) x) ^ 2 := by
   exact DifferentialGeometry.Geometry.Curvature.normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
@@ -548,12 +549,12 @@ open Set
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman
-abbrev SpatialNoncollapse.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem PartialStandardSolution.sqrt_rm_le_scalar
-    (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain) (x : SpatialNoncollapse.E3) :
+    (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.E3) :
     Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤
       100 * metricScalarAt (S.metric t) x := by
   have hR := S.one_le_scalar t ht x
@@ -563,7 +564,7 @@ private theorem PartialStandardSolution.sqrt_rm_le_scalar
 
 private theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le_pos
     (S : PartialStandardSolution) {s t : ℝ}
-    (htpos : 0 < t) (ht : t ∈ S.domain) (hst : s ≤ t) (hs : t / 2 ≤ s) (x : SpatialNoncollapse.E3) :
+    (htpos : 0 < t) (ht : t ∈ S.domain) (hst : s ≤ t) (hs : t / 2 ≤ s) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.E3) :
     Real.sqrt (normSq0S (S.metric s) x 4 (metricRm04 (S.metric s) x)) ≤
       1800 * Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) := by
   have hspos : 0 < s := (half_pos htpos).trans_le hs
@@ -578,7 +579,7 @@ private theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le_pos
     nlinarith
   have hnorm := scalar_abs_le_rm (S.metric t) x
   have hd : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := by
-    change Module.finrank ℝ SpatialNoncollapse.E3 = 3
+    change Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.E3 = 3
     exact finrank_euclideanSpace_fin
   norm_num only [hd] at hnorm
   change |metricScalarAt (S.metric t) x| ≤ 9 * Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) at hnorm
@@ -587,7 +588,7 @@ private theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le_pos
 
 theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le
     (S : PartialStandardSolution) {s t : ℝ}
-    (ht : t ∈ S.domain) (hst : s ≤ t) (hs : t / 2 ≤ s) (x : SpatialNoncollapse.E3) :
+    (ht : t ∈ S.domain) (hst : s ≤ t) (hs : t / 2 ≤ s) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.E3) :
     Real.sqrt (normSq0S (S.metric s) x 4 (metricRm04 (S.metric s) x)) ≤
       1800 * Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) := by
   have ht0 := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht).1
@@ -606,11 +607,11 @@ private theorem shrink_volume_noncollapsed
     B.IsKappaNoncollapsed (κ * q ^ 3) := by
   refine ⟨mul_pos hB.1 (pow_pos hq _), ?_⟩
   have hvol := FlowMetricBall.volume_mono (FlowMetricBall.shrink_nested B hq hq1)
-  have hn : Module.finrank ℝ SpatialNoncollapse.E3 = 3 := finrank_euclideanSpace_fin
-  change ENNReal.ofReal (κ * q ^ 3) * ENNReal.ofReal B.radius ^ Module.finrank ℝ SpatialNoncollapse.E3 ≤ _
+  have hn : Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.E3 = 3 := finrank_euclideanSpace_fin
+  change ENNReal.ofReal (κ * q ^ 3) * ENNReal.ofReal B.radius ^ Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.E3 ≤ _
   rw [hn]
   have hsmall := hB.2
-  change ENNReal.ofReal κ * ENNReal.ofReal (q * B.radius) ^ Module.finrank ℝ SpatialNoncollapse.E3 ≤ _ at hsmall
+  change ENNReal.ofReal κ * ENNReal.ofReal (q * B.radius) ^ Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse.E3 ≤ _ at hsmall
   rw [hn, ENNReal.ofReal_mul hq.le, mul_pow] at hsmall
   rw [ENNReal.ofReal_mul hB.1.le, ENNReal.ofReal_pow hq.le, mul_assoc]
   exact hsmall.trans hvol

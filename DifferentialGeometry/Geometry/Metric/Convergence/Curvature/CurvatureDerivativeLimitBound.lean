@@ -18,9 +18,9 @@ namespace FILL910
 
 universe u
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -37,12 +37,12 @@ theorem curvDerivNormSq_zero_le_of_local_flow_limit
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (Kc : Set (V k)), IsCompact Kc → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ s ∈ Icc (-c k) 0,
-        metricDerivNormSupOn Kc p
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn Kc p
           (localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           (Gloc k s) (P.metric.restrictOpen (V k)) < η)
     {B : ℕ → ℝ} (hbound : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-c k) 0, ∀ x : W k n,
-      curvDerivNormSq 0 (h k n s) x ≤ B k) :
-    ∀ k, ∀ s ∈ Icc (-c k) 0, ∀ z : V k, curvDerivNormSq 0 (Gloc k s) z ≤ B k := by
+      CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) x ≤ B k) :
+    ∀ k, ∀ s ∈ Icc (-c k) 0, ∀ z : V k, CurvatureOperator.Derivatives.curvDerivNormSq 0 (Gloc k s) z ≤ B k := by
   intro k s hs z
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   obtain ⟨i0, hi0⟩ := eventually_atTop.mp
@@ -51,7 +51,7 @@ theorem curvDerivNormSq_zero_le_of_local_flow_limit
   let seq : ℕ → SmoothRiemannianMetric ThreeModel (V k) := fun i =>
     localPullMetric (h k (f (ψ (i + i0))) s) (φ k (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
       (hφ k (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-  have hconvU : MetricCInfConvergenceOnCompacts seq (Gloc k s) (P.metric.restrictOpen (V k)) := by
+  have hconvU : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts seq (Gloc k s) (P.metric.restrictOpen (V k)) := by
     intro K' hK' p η hη
     obtain ⟨j₀, hj₀⟩ := hconv k K' hK' p η hη
     refine ⟨j₀, fun i hi => ?_⟩
@@ -62,7 +62,7 @@ theorem curvDerivNormSq_zero_le_of_local_flow_limit
     intro i
     have h1 := (hi0 (i + i0) (by omega)).2 s hs
       (φ k (ψ (i + i0)) (hi0 (i + i0) (by omega)).1 z)
-    rw [← curvDerivNormSq_localPullMetric (h k (f (ψ (i + i0))) s)
+    rw [← CurvatureOperator.Derivatives.curvDerivNormSq_localPullMetric (h k (f (ψ (i + i0))) s)
       (φ k (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
       (hφ k (ψ (i + i0)) (hi0 (i + i0) (by omega)).1) 0 z,
       curvDerivNormSq_zero_eq_normSq0S_metricRm04At] at h1

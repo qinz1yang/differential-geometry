@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Inverse
 @[expose] public section
 
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -15,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -140,12 +139,12 @@ def ricciEndAt
     rw [ricciCovAt_add (I := I) Ric X Y]
     change
       cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I)
+          (InverseMetric.dualToCotangentLinear (I := I)
             (ricciCovAt (I := I) Ric X + ricciCovAt (I := I) Ric Y)) =
         cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric X)) +
+          (InverseMetric.dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric X)) +
           cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric Y))
+          (InverseMetric.dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric Y))
     rw [map_add, map_add]
   map_smul' := by
     intro c X
@@ -157,10 +156,10 @@ def ricciEndAt
     rw [ricciCovAt_smul (I := I) Ric c X]
     change
       cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I)
+          (InverseMetric.dualToCotangentLinear (I := I)
             (c • ricciCovAt (I := I) Ric X)) =
         c • cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric X))
+          (InverseMetric.dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric X))
     rw [map_smul, map_smul]
 
 structure RiemannFromRicci3DTraceDataAt

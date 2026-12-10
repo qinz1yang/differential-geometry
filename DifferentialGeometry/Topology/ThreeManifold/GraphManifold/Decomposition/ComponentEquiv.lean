@@ -21,7 +21,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -98,12 +98,12 @@ theorem wholeComponent_isPreconnected (s : Fin M.intervalCount ⊕ Fin M.circleC
     IsPreconnected (P.wholeComponent (M.componentEquiv s)) := by
   rcases s with i | j
   · rw [← M.intervalTriv_range i]
-    have : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
+    have : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.SolidTorus.closedCell_two_preconnectedSpace
     have : PreconnectedSpace (Icc (0 : ℝ) 1) :=
       Subtype.preconnectedSpace isPreconnected_Icc
     exact isPreconnected_range (M.intervalTriv i).smooth.continuous
   · rw [← M.circleTriv_range j]
-    have : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
+    have : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.SolidTorus.closedCell_two_preconnectedSpace
     exact isPreconnected_range (M.circleTriv_smooth j).continuous
 
 theorem wholeComponent_nonempty (s : Fin M.intervalCount ⊕ Fin M.circleCount) :

@@ -13,10 +13,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -24,8 +21,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Circle
 
@@ -106,7 +103,7 @@ theorem circle_support_scale_buffer
       ball j ((102 + 4 * R) * ρ j) ⊆ ball j (200 * ρ j) ∧
       ∀ x ∈ ball p (R * ρ p), (ball j (200 * ρ j))ᶜ.Nonempty →
         (200 - 102 - 4 * R) * ρ j ≤ infDist x (ball j (200 * ρ j))ᶜ :=
-  MetricGeometry.support_scale_buffer_of_lipschitz L.lipschitz_scale
+  DifferentialGeometry.Geometry.Metric.support_scale_buffer_of_lipschitz L.lipschitz_scale
     (hρ p) (hρ j) hR (by norm_num) (by rwa [Real.coe_toNNReal _ hΛ]) (by linarith)
     (L.circle.tsupport_cutoff_subset_closedBall hj) subset_rfl hmeet
 
@@ -129,7 +126,7 @@ theorem slim_support_scale_buffer
     rw [dite_eq_left hj]
     exact (L.slim.centre j hj).tsupport_cutoff_subset
   exact ⟨(L.slim.centre j hj).contMDiffOn_coord,
-    MetricGeometry.support_scale_buffer_of_lipschitz L.lipschitz_scale
+    DifferentialGeometry.Geometry.Metric.support_scale_buffer_of_lipschitz L.lipschitz_scale
       (hρ p) (hρ j) hR (by positivity) (by rwa [Real.coe_toNNReal _ hΛ]) hgap hS subset_rfl hmeet⟩
 
 end LocalChartFamilyWithEdgeFamilyOn

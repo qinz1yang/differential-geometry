@@ -12,13 +12,11 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
+namespace DifferentialGeometry.Geometry.Metric.DeTurck
+
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -127,12 +125,12 @@ theorem deTurckVF_frame_trace (g g_bg : SmoothRiemannianMetric I M) (x : M)
       g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
     (deTurckVF (I := I) g g_bg :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-      ∑ i : Fin (Module.finrank ℝ E), connectionDifference (I := I) g g_bg x (B i) (B i) := by
-  rw [deTurckVF_eq_orthoFrame_trace (I := I) g g_bg x]
+      ∑ i : Fin (Module.finrank ℝ E), ConnectionDifference.connectionDifference (I := I) g g_bg x (B i) (B i) := by
+  rw [ConnectionDifference.deTurckVF_eq_orthoFrame_trace (I := I) g g_bg x]
   exact frameDiag_indep (I := I) g x
     (fun i => smoothOrthoFrame (I := I) g x i x) B
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j) hB
-    (connectionDifference (I := I) g g_bg x)
+    (ConnectionDifference.connectionDifference (I := I) g g_bg x)
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem skewDiag_zero (g : SmoothRiemannianMetric I M) (x : M)
@@ -179,12 +177,12 @@ omit [InnerProductSpace ℝ E] [SigmaCompactSpace M] in
 theorem frameCorrection_vanish (g g_bg : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
-        connectionDifference (I := I) g g_bg x
+        ConnectionDifference.connectionDifference (I := I) g g_bg x
           ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
           (smoothOrthoFrame (I := I) g x i x) = 0 :=
   DifferentialGeometry.Geometry.Metric.sum_symm_bilinear_skew_eq_zero
-    (I := I) g x (connectionDifference (I := I) g g_bg x)
-    (fun u w => connectionDifference_symm (I := I) g g_bg x u w)
+    (I := I) g x (ConnectionDifference.connectionDifference (I := I) g g_bg x)
+    (fun u w => ConnectionDifference.connectionDifference_symm (I := I) g g_bg x u w)
     (B := fun i => smoothOrthoFrame (I := I) g x i x)
     (D := fun i => (leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j)
@@ -221,13 +219,13 @@ theorem deTurckVF_covDeriv_eq (g g_bg : SmoothRiemannianMetric I M) (x : M)
       ∑ i : Fin (Module.finrank ℝ E),
         (covDerivConnectionDifference (I := I) g_bg g (smoothExtensionTangent (I := I) x v)
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) x
-          + (connectionDifference (I := I) g g_bg x
-                (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
+          + (ConnectionDifference.connectionDifference (I := I) g g_bg x
+                (ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
                   (smoothOrthoFrame (I := I) g x i x)) v
-              - connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
-                  (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
-              - connectionDifference (I := I) g g_bg x
-                  (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
+              - ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
+                  (ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
+              - ConnectionDifference.connectionDifference (I := I) g g_bg x
+                  (ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
                   (smoothOrthoFrame (I := I) g x i x))) := by
   classical
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -282,21 +280,21 @@ theorem deTurckVF_covDeriv_eq (g g_bg : SmoothRiemannianMetric I M) (x : M)
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)) x v =
         (covDerivConnectionDifference (I := I) g_bg g (smoothExtensionTangent (I := I) x v)
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) x
-          + (connectionDifference (I := I) g g_bg x
-                (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
+          + (ConnectionDifference.connectionDifference (I := I) g g_bg x
+                (ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
                   (smoothOrthoFrame (I := I) g x i x)) v
-              - connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
-                  (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
-              - connectionDifference (I := I) g g_bg x
-                  (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
+              - ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
+                  (ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
+              - ConnectionDifference.connectionDifference (I := I) g g_bg x
+                  (ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x) v)
                   (smoothOrthoFrame (I := I) g x i x)))
-        + (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
+        + (ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
               ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
-            + connectionDifference (I := I) g g_bg x
+            + ConnectionDifference.connectionDifference (I := I) g g_bg x
                 ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
                 (smoothOrthoFrame (I := I) g x i x)) := by
     intro i
-    have hkey := connectionDifference_outerCovDeriv_eq (I := I) g g_bg
+    have hkey := ConnectionDifference.connectionDifference_outerCovDeriv_eq (I := I) g g_bg
       (X := smoothExtensionTangent (I := I) x v)
       (Y := smoothOrthoFrame (I := I) g x i) (Z := smoothOrthoFrame (I := I) g x i)
       (hBsm i) (hBsm i) x
@@ -308,28 +306,28 @@ theorem deTurckVF_covDeriv_eq (g g_bg : SmoothRiemannianMetric I M) (x : M)
     rw [hcov] at hkey
     linear_combination (norm := abel) hkey
   have hcorr2 : ∑ i : Fin (Module.finrank ℝ E),
-      connectionDifference (I := I) g g_bg x
+      ConnectionDifference.connectionDifference (I := I) g g_bg x
         ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
         (smoothOrthoFrame (I := I) g x i x) = 0 :=
     frameCorrection_vanish (I := I) g g_bg x v
   have hcorr1 : ∑ i : Fin (Module.finrank ℝ E),
-      connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
+      ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
         ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v) = 0 := by
     rw [Finset.sum_congr rfl
-      (fun i _ => connectionDifference_symm (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
+      (fun i _ => ConnectionDifference.connectionDifference_symm (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
         ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v))]
     exact hcorr2
   have hcorr : ∑ i : Fin (Module.finrank ℝ E),
-      (connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
+      (ConnectionDifference.connectionDifference (I := I) g g_bg x (smoothOrthoFrame (I := I) g x i x)
             ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
-          + connectionDifference (I := I) g g_bg x
+          + ConnectionDifference.connectionDifference (I := I) g g_bg x
               ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
               (smoothOrthoFrame (I := I) g x i x)) = 0 := by
     rw [Finset.sum_add_distrib, hcorr1, hcorr2, add_zero]
   rw [Finset.sum_congr rfl (fun i _ => hper i), Finset.sum_add_distrib,
     Finset.sum_add_distrib, hcorr, add_zero]
 
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.DeTurck
 
 end

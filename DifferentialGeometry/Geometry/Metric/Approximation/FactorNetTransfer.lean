@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 variable {X E Y : Type*} [MetricSpace X] [MetricSpace E] [MetricSpace Y]
 variable {p : X} {u : E} {q : Y} {R δ ε : ℝ}
@@ -34,4 +34,4 @@ theorem exists_internal_finset_net_factor
     exact ⟨w.snd, Finset.mem_image.mpr ⟨w, hw, rfl⟩,
       (WithLp.dist_snd_le (WithLp.toLp 2 (u, y)) w).trans_lt hd⟩
 
-end DifferentialGeometry.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

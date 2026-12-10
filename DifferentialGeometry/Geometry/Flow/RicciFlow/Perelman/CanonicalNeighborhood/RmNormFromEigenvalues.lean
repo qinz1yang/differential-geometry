@@ -18,8 +18,8 @@ universe u uE uH
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.CheegerGromovCompactness
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 section FlowForm
@@ -30,17 +30,17 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis) {a : Real}
     (ha : ∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
         ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
           (I := I) (S.metric t) x⟩ i| ≤ a) :
-    Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ 2 * Real.sqrt 3 * a :=
+    Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I) S t x) ≤ 2 * Real.sqrt 3 * a :=
   sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le (I := I) (S.metric t) x basis
     horth ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
       (I := I) (S.metric t) x⟩ ha
@@ -57,14 +57,14 @@ theorem exists_rmNormLeOfCurvatureOperatorBounds (I : ModelWithCorners Real E H)
     ∃ C : Real, 0 ≤ C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
         [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
         (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
         OrthonormalBasisAt (I := I) (S.metric t) x basis →
         ∀ a : Real,
           (∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
               ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
                 (I := I) (S.metric t) x⟩ i| ≤ a) →
-            Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ C * a := by
+            Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I) S t x) ≤ C * a := by
   refine ⟨2 * Real.sqrt 3, by positivity, ?_⟩
   intro M _ _ _ _ _ _ S t x basis horth a ha
   exact sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := I) S t x basis horth ha
@@ -79,16 +79,16 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-    (S : SolutionFamily (I := I) (M := M)) (hdim : Module.finrank Real E = 3)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hdim : Module.finrank Real E = 3)
     (t : Real) (x : M)
     (hnn : curvatureOperatorLowerBoundAt (I := I) (S.metric t) x
       ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
         (I := I) (S.metric t) x⟩ 0) :
-    Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ Real.sqrt 3 * S.scalar t x := by
+    Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I) S t x) ≤ Real.sqrt 3 * S.scalar t x := by
   have hdimT : Module.finrank Real (TangentSpace I x) = 3 := by
     calc Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
       _ = 3 := hdim
@@ -109,7 +109,7 @@ theorem sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
       fin_cases i <;> decide
     have hle := hanti hi
     linarith
-  have hscal := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt (I := I) S basis horth
+  have hscal := DifferentialGeometry.Geometry.Metric.Family.scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt (I := I) S basis horth
   rw [Fin.sum_univ_three] at hscal
   have hub : ∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
       ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
@@ -137,7 +137,7 @@ variable {H : Type uH} [TopologicalSpace H]
 theorem rmNormBoundedByScalarCurvature_of_finrank_three (I : ModelWithCorners Real E H)
     (hdim : Module.finrank Real E = 3) :
     ∃ C : Real, 0 ≤ C ∧
-      ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         (∀ t ∈ D.carrier,
           letI : TopologicalSpace F.M := F.topology
           letI : ChartedSpace H F.M := F.charted
@@ -187,8 +187,8 @@ theorem rmNormBoundedByScalarCurvature_of_finrank_three (I : ModelWithCorners Re
       tensor04StandardAt] using h
   have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := I) F.S hdim t x hnn
-  have hrm : F.rmNormSq (I := I) t x = FlowMetricBall.rmNormSq (I := I) F.S t x := by
-    simp [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq]
+  have hrm : F.rmNormSq (I := I) t x = Noncollapsing.FlowMetricBall.rmNormSq (I := I) F.S t x := by
+    simp [PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq]
   rw [hrm]
   exact hbound
 

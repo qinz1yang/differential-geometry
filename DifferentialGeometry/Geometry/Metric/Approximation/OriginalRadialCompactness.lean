@@ -12,9 +12,8 @@ set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
@@ -27,11 +26,11 @@ theorem exists_subsequence_original_radial_splittings
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
     (hdim : ∀ i, dimH (ball (o i) ((σ i)⁻¹)) ≤ n)
     (hlocal : ∀ i, ∀ z ∈ ball (o i) ((σ i)⁻¹),
-      ∃ Ω : Set (A i), IsOpen Ω ∧ fourPointComparison (σ i) Ω ∧ z ∈ Ω)
+      ∃ Ω : Set (A i), IsOpen Ω ∧ Comparison.fourPointComparison (σ i) Ω ∧ z ∈ Ω)
     (hσpos : ∀ i, 0 < σ i) (hσ : Tendsto σ atTop (𝓝 0))
     (hp : ∀ i, dist (o i) (aPlus i) = (σ i)⁻¹)
     (hm : ∀ i, dist (o i) (aMinus i) = (σ i)⁻¹)
-    (hopposite : ∀ i, Real.pi - σ i ≤ comparisonAngleNegCurvature (σ i)
+    (hopposite : ∀ i, Real.pi - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i)
       (dist (o i) (aPlus i)) (dist (o i) (aMinus i)) (dist (aPlus i) (aMinus i)))
     (hrad : ∀ i w, dist (o i) w + dist w (aPlus i) = dist (o i) (aPlus i) →
       dist (o i) w - σ i * dist (o i) w ≤ dist (p i) w - dist (p i) (o i))
@@ -39,7 +38,7 @@ theorem exists_subsequence_original_radial_splittings
     ∃ χ : ℕ → ℕ, StrictMono χ ∧
       ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
         ∃ z : Z, ∀ β : ℝ, 0 < β → β < 1 → ∀ᶠ i in atTop,
-          ∃ F : KleinerLottApprox (o (χ i))
+          ∃ F : KleinerLottApproximation.KleinerLottApprox (o (χ i))
             (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), z)) β,
             ∀ x : A (χ i), (F.toFun x).fst =
               WithLp.toLp 2 (Function.const (Fin 1)
@@ -74,8 +73,8 @@ theorem exists_subsequence_original_radial_splittings
   have hχ : StrictMono (φ ∘ ψ) := hφ.comp hψ
   have hσχ : Tendsto (fun i => σ (φ (ψ i))) atTop (𝓝 0) := hσ.comp hχ.tendsto_atTop
   have hradial := eventually_original_radial_error_lt
-    (lineSplitting hcomp (hγ 0) hsegments)
-    (lineSplitting_apply_line hcomp (hγ 0) hsegments)
+    (Comparison.lineSplitting hcomp (hγ 0) hsegments)
+    (Comparison.lineSplitting_apply_line hcomp (hγ 0) hsegments)
     f hR hε (fun i => p (φ (ψ i)))
     (fun T hT η hη => by
       have herror : Tendsto (fun i => σ (φ (ψ i)) * T) atTop (𝓝 0) := by
@@ -151,7 +150,7 @@ theorem exists_subsequence_original_radial_splittings
     intro j x hx
     have hj : j = (0 : Fin 1) := Subsingleton.elim j 0
     subst j
-    simpa only [lineSplitting_fst, hcoord] using hi.2 x hx
+    simpa only [Comparison.lineSplitting_fst, hcoord] using hi.2 x hx
   have hpRad : ∀ i, WithLp.toLp 2 (Function.const (Fin 1)
       (dist (p (φ (ψ i))) (o (φ (ψ i))) - dist (p (φ (ψ i))) (o (φ (ψ i))))) =
       (e (γ 0 0)).fst := by
@@ -167,4 +166,4 @@ theorem exists_subsequence_original_radial_splittings
   rw [he0] at h
   exact h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

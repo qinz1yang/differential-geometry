@@ -35,22 +35,21 @@ open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman
-abbrev StandardActionComparison.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance (U : TopologicalSpace.Opens StandardActionComparison.E3) : SigmaCompactSpace U :=
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLowerComparison.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLowerComparison.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 theorem exists_uniform_standard_metric_two_jet_reference_bound
     (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens StandardActionComparison.E3),
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLowerComparison.E3),
       ∀ t ∈ Icc 0 T, ∀ (G : SmoothRiemannianMetric (𝓡 3) U) (x : U) (q : ℕ), q ≤ 2 →
         metricDerivNorm q G ((Q.val.metric t).restrictOpen U)
           ((Q.val.metric t).restrictOpen U) x ≤
           D * ∑ j ∈ Finset.range 3, metricDerivNorm j G ((Q.val.metric t).restrictOpen U)
-            (Geometry.Neck.StandardCap.metric.restrictOpen U) x := by
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x := by
   obtain ⟨D, hD, hbound⟩ := exists_uniform_standard_metric_deriv_norm_reference_bound T hT hT1 2
   refine ⟨D, hD, ?_⟩
   intro Q U t ht G x q hq
@@ -58,10 +57,10 @@ theorem exists_uniform_standard_metric_two_jet_reference_bound
 
 theorem exists_uniform_standard_metric_scalar_lower_comparison
     (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens StandardActionComparison.E3)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLowerComparison.E3)
       (G : SmoothRiemannianMetric (𝓡 3) U), ∀ t ∈ Icc 0 T, ∀ x : U,
       (∀ j : ℕ, j ≤ 2 → metricDerivNorm j G ((Q.val.metric t).restrictOpen U)
-        (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ eta) →
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ eta) →
       (∀ v : TangentSpace (𝓡 3) x,
         (1 / 2) * ((Q.val.metric t).restrictOpen U).inner x v v ≤ G.inner x v v) ∧
       (1 / 2) * metricScalarAt ((Q.val.metric t).restrictOpen U) x ≤ metricScalarAt G x := by
@@ -92,7 +91,7 @@ theorem exists_uniform_standard_metric_scalar_lower_comparison
   have hjet : ∀ j : ℕ, j ≤ 2 → metricDerivNorm j G g g x ≤ delta := by
     intro j hj
     have hsum : (∑ k ∈ Finset.range 3, metricDerivNorm k G g
-        (Geometry.Neck.StandardCap.metric.restrictOpen U) x) ≤ 3 * eta := by
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x) ≤ 3 * eta := by
       calc
         _ ≤ ∑ _k ∈ Finset.range 3, eta := Finset.sum_le_sum fun k hk =>
           hjets k (by have := Finset.mem_range.mp hk; omega)
@@ -102,13 +101,13 @@ theorem exists_uniform_standard_metric_scalar_lower_comparison
   have hric : ∀ v : TangentSpace (𝓡 3) x,
       |ricciTensor g x v v| ≤ (9 * K) * g.inner x v v := by
     intro v
-    have hh := ricci_quadratic_form_bound_of_solution_curvature_bound
+    have hh := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       Q.val.toSolutionOn x.val v (Real.sqrt_le_iff.mp (hRm Q t ht x.val)).2
     simpa only [g, DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen,
       SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply,
       PartialStandardSolution.toSolutionOn_metric, finrank_euclideanSpace, Fintype.card_fin,
       Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num, Real.sqrt_sq hK] using hh
-  have hdiff := Geometry.Curvature.metricScalar_difference_le_relative_two_jets g G x hdelta.le
+  have hdiff := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.metricScalar_difference_le_relative_two_jets g G x hdelta.le
     (by linarith : delta ≤ 1) (by simpa using (show (3 : ℝ) * delta ≤ 1 / 2 by linarith))
     hjet hric
   have hdiff' : |metricScalarAt G x - metricScalarAt g x| ≤ B * delta := by
@@ -120,7 +119,7 @@ theorem exists_uniform_standard_metric_scalar_lower_comparison
       apply (le_div_iff₀ (by linarith : 0 < 1 - t)).mpr
       nlinarith [mul_nonneg hc.le ht.1]
     exact hcle.trans (by
-      simpa only [g, metricScalarAt_restrictOpen] using hscalar Q x.val t ⟨ht.1, ht1⟩)
+      simpa only [g, RicciRestriction.metricScalarAt_restrictOpen] using hscalar Q x.val t ⟨ht.1, ht1⟩)
   constructor
   · intro v
     have hb := DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le

@@ -12,22 +12,20 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle intervalIntegral
+open Bundle Manifold MeasureTheory Set Filter intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
-open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply ccTensorToHs deTurckMetricPrincipalDefectTotal oneMinusConnLapSmooth metricPrincipalDefectCurvCoeff)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (operatorFieldApply)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral (deTurckMetricPrincipalDefectTotal oneMinusConnLapSmooth metricPrincipalDefectCurvCoeff)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -55,9 +53,9 @@ theorem ricciDeTurck_remainder_path_pairing_h5_uniform_bound
                   ccTensorBilin (I := I) g T x v u)
               {delta : ℝ}, delta ≤ delta2 → 0 ≤ delta →
               ∀ (hdelta_lt : delta < 1)
-                (hdelta : gFibreOpBound (I := I) (M := M) g
+                (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                   (ccTensorBilinSymm (I := I) g T) delta)
-                (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+                (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                   (ccTensorBilinSymm (I := I) g
                     (0 : SmoothCcTensor g 0 2)) delta)
                 {R : ℝ}, 0 ≤ R → R ≤ R2 →
@@ -78,7 +76,7 @@ theorem ricciDeTurck_remainder_path_pairing_h5_uniform_bound
                     operatorFieldApply (I := I) (M := M) g 4 2 P2 HLT)
               let V := oneMinusConnLapSmooth (I := I) g 0 2
                 (oneMinusConnLapSmooth (I := I) g 0 2 LT)
-              2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
+              2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
                     (B02 + operatorFieldApply (I := I) (M := M) g 2 2 K0 LT).toFun| ≤
                 eta * ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ^ 2 +
                   G *
@@ -112,10 +110,10 @@ theorem ricciDeTurck_remainder_path_pairing_h5_uniform_bound
     (oneMinusConnLapSmooth (I := I) g 0 2 LT)
   let Js := fun s : ℝ =>
     let gs := metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s
-    let R0s := rhsDecomposition0 (I := I) (M := M) g gBase T hdelta hdeltaZ s
+    let R0s := Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.rhsDecomposition0 (I := I) (M := M) g gBase T hdelta hdeltaZ s
     let Qs := fun U : SmoothCcTensor g 0 2 =>
-      ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
+      Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
+        Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPairedPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s
     let Zs := operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) T
     let PairComms := oneMinusConnLapSmooth (I := I) g 0 2 Zs -
       operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T -
@@ -130,8 +128,8 @@ theorem ricciDeTurck_remainder_path_pairing_h5_uniform_bound
         operatorFieldApply (I := I) (M := M) g 4 2 Cs HLT) - Zs
   let Crosss := fun s : ℝ =>
     let Qs := fun U : SmoothCcTensor g 0 2 =>
-      ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
+      Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
+        Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPairedPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s
     operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T +
       operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) LT
   let f : ℝ → ℝ := fun s => Inner.inner ℝ V (Js s + Crosss s)
@@ -143,7 +141,7 @@ theorem ricciDeTurck_remainder_path_pairing_h5_uniform_bound
             ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
           ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 4)
   obtain ⟨hpair, hfInt⟩ :=
-    centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
+    Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
       (I := I) (M := M) g gBase T V hTsymm hdelta_lt hdelta hdeltaZ
   have hfInt' : IntervalIntegrable f volume 0 1 := by
     simpa only [f, Js, Crosss, V, LT, HT, HLT, K0] using hfInt
@@ -153,11 +151,11 @@ theorem ricciDeTurck_remainder_path_pairing_h5_uniform_bound
       SmoothCcTensor.inner_def] using
       hpointG T hTsymm hdelta_le hdelta0 hdelta hdeltaZ hs hR hRle hT2
   have hmain : 2 * |∫ s in (0 : ℝ)..1, f s| ≤ Cb :=
-    DifferentialGeometry.Analysis.Integral.two_mul_abs_intervalIntegral_le_of_pointwise_bound hfInt' hpointwise
-  change 2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
+    DifferentialGeometry.Analysis.Integration.Integral.two_mul_abs_intervalIntegral_le_of_pointwise_bound hfInt' hpointwise
+  change 2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
       (B02 + operatorFieldApply (I := I) (M := M) g 2 2 K0 LT).toFun| ≤ Cb
   calc
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
+    2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
         (B02 + operatorFieldApply (I := I) (M := M) g 2 2 K0 LT).toFun| =
         2 * |∫ s in (0 : ℝ)..1, f s| := by
       rw [← SmoothCcTensor.inner_def]
@@ -168,6 +166,6 @@ theorem ricciDeTurck_remainder_path_pairing_h5_uniform_bound
       exact congrArg (fun z : ℝ => 2 * |z|) hpair
     _ ≤ Cb := hmain
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
 end

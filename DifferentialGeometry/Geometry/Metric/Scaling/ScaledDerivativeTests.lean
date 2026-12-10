@@ -11,13 +11,13 @@ noncomputable section
 
 open Set Metric Bundle
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,7 +31,7 @@ theorem rescaled_rankTwo_tests_at_scale
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {Y : Type*} [MetricSpace Y] {q : M} {y₀ : Y}
     {β c A R ε : ℝ}
-    (F : DifferentialGeometry.MetricGeometry.KleinerLottApprox q
+    (F : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox q
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), y₀)) β)
     (ηc : M → EuclideanSpace ℝ (Fin 2))
     (htests : ∀ x ∈ ball q A, ∀ z ∈ ball q (c * R), c < dist x z →
@@ -54,4 +54,4 @@ theorem rescaled_rankTwo_tests_at_scale
     rw [hd, map_smul, smul_apply]
   simpa only [harg] using hmain
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Scaling

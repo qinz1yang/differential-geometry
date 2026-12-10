@@ -70,7 +70,7 @@ theorem exists_scalar_elliptic_coefficient_bounds_on_compact
 
 theorem exists_smooth_elliptic_coefficient_drift_bounds_on_compact
     {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
-    (B : Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm d Ω)
+    (B : Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm d Ω)
     {K : Set (EuclideanSpace ℝ (Fin d))} (hK : IsCompact K) :
     (∀ j : Fin d, ContDiff ℝ ∞ (fun x => ∑ i,
       fderiv ℝ (fun y => B.a y i j) x (EuclideanSpace.single i 1))) ∧

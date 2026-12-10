@@ -10,9 +10,9 @@ noncomputable section
 
 open Bundle Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -128,4 +128,4 @@ theorem boundaryPhaseJacobiLinear_jacobi (g : SmoothRiemannianMetric I N)
   exact ⟨(hJac t hdom).1.congr_of_eventuallyEq hfield,
     (hJac t hdom).2.congr_of_eventuallyEq hfield.symm⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry.Tensor
+namespace DifferentialGeometry.Geometry.TensorField.BundleTrivialization
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Norm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -253,6 +253,6 @@ theorem tensorRS_coordChangeL_continuousAt
   (tensorRS_coordChangeL_continuousOn (I := I) (M := M) r s α β).continuousAt
     (((chartAt H α).open_source.inter (chartAt H β).open_source).mem_nhds ⟨hxα, hxβ⟩)
 
-end DifferentialGeometry.Tensor
+end DifferentialGeometry.Geometry.TensorField.BundleTrivialization
 
 end

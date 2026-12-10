@@ -24,7 +24,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Analysis.Calculus (secondSlotFDeriv)
 
@@ -66,7 +66,7 @@ theorem hasDerivAt_comp_secondSlot {Q : E × E → ℝ} {a : E} {Z : ℝ → E �
   rw [hZ1] at h
   simpa only [secondSlotFDeriv] using h
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 
@@ -79,10 +79,10 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -136,7 +136,7 @@ theorem exists_ball_deriv2_sq_dist_pos
   set Q : E × E → ℝ := fun z => dist (κ.symm z.1) (κ.symm z.2) ^ 2 with hQdef
   set a₀ : E := κ x₀ with ha₀
   set G := g.chartInner x₀ with hG
-  set V : E × E → E × E := DifferentialGeometry.MetricKoszul.metricSpray G with hVdef
+  set V : E × E → E × E := DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.metricSpray G with hVdef
   set Θ : (E × E) × E → ℝ := fun w =>
     Analysis.Calculus.secondSlotFDerivFDeriv Q w.1 w.2 w.2 + Analysis.Calculus.secondSlotFDeriv Q w.1 (V (w.1.2, w.2)).2 with hΘ
   have hZ : ∀ (P : TangentBundle I M) (τ : ℝ), (g.geodesicFlow P τ).proj ∈ (chartAt H x₀).source →
@@ -158,7 +158,7 @@ theorem exists_ball_deriv2_sq_dist_pos
     rw [zero_add]
     exact_mod_cast hr1
   have hVc : ContinuousOn V (κ.target ×ˢ univ) :=
-    (DifferentialGeometry.MetricKoszul.metricSpray_contDiffOn_succ (n := 0)
+    (DifferentialGeometry.Geometry.Geodesic.Equation.metricSpray_contDiffOn_succ (n := 0)
       (isOpen_extChartAt_target x₀) ((g.contDiffOn_chartInner x₀).of_le hr01)
       (fun y hy => g.isCoercive_chartInner x₀ hy)).continuousOn
   have hΘc : ∀ ξ : E, ContinuousAt Θ (((a₀, a₀) : E × E), ξ) := by
@@ -276,7 +276,7 @@ theorem exists_ball_deriv2_sq_dist_pos
   have hhom : ∀ (z : E × E) (ξ : E) (s : ℝ), Θ (z, s • ξ) = s ^ 2 * Θ (z, ξ) := by
     intro z ξ s
     have hVs : V (z.2, s • ξ) = (s • (V (z.2, ξ)).1, (s * s) • (V (z.2, ξ)).2) :=
-      DifferentialGeometry.MetricKoszul.metricSpray_smul_snd G z.2 ξ s
+      DifferentialGeometry.Geometry.Geodesic.FiniteMetric.metricSpray_smul_snd G z.2 ξ s
     change Analysis.Calculus.secondSlotFDerivFDeriv Q z (s • ξ) (s • ξ) + Analysis.Calculus.secondSlotFDeriv Q z (V (z.2, s • ξ)).2 =
       s ^ 2 * (Analysis.Calculus.secondSlotFDerivFDeriv Q z ξ ξ + Analysis.Calculus.secondSlotFDeriv Q z (V (z.2, ξ)).2)
     rw [hVs]
@@ -463,4 +463,4 @@ theorem exists_shortInterpolation_midpoint_chart_of_contMDiff_three
     norm_num
   rwa [hcoef] at h
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

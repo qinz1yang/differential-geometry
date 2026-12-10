@@ -18,7 +18,7 @@ theorem IsTopologicalSolidTorus.nonempty_cap_sdiff_of_carrier
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {T D J C : Set M} {d : ℕ}
     (hT : IsTopologicalSolidTorus T) (hD : IsPLCellOn d D J)
-    (hcarry : CarriesFundamentalGroupOnto J T) (hJ : J.Nonempty) (hCT : C ⊆ T) :
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) (hJ : J.Nonempty) (hCT : C ⊆ T) :
     (D \ C).Nonempty := by
   by_contra hnone
   have hDC : D ⊆ C := by
@@ -36,8 +36,8 @@ theorem IsPLCellOn.exists_annular_band_with_carrier_trace {M : Type*}
     (hJL : Disjoint J L) (hJend : Disjoint J (A₀ ∪ A₁))
     (hLend : Disjoint L (A₀ ∪ A₁))
     (hT : IsTopologicalSolidTorus T) (hAT : A ⊆ T)
-    (hJcarry : CarriesFundamentalGroupOnto J T)
-    (hLcarry : CarriesFundamentalGroupOnto L T) :
+    (hJcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T)
+    (hLcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto L T) :
     ∃ (P : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
       (φ : (Fin 3 → ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)),
       IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧
@@ -171,8 +171,8 @@ theorem IsPLCellOn.inter_eq_annulus_of_carrier_ends {M : Type*}
     (hJL : Disjoint J L) (hJend : Disjoint J (A₀ ∪ A₁))
     (hLend : Disjoint L (A₀ ∪ A₁))
     (hT : IsTopologicalSolidTorus T) (hAT : A ⊆ T)
-    (hJcarry : CarriesFundamentalGroupOnto J T)
-    (hLcarry : CarriesFundamentalGroupOnto L T)
+    (hJcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T)
+    (hLcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto L T)
     (hF : IsAnnulusOn F J L) (hFA : F ⊆ A) (hFC : F ⊆ C)
     (hfront : frontier C ∩ B ⊆ F) (hCT : C ⊆ T) : B ∩ C = F := by
   have hJA : J ⊆ A := hF.first_subset.trans hFA

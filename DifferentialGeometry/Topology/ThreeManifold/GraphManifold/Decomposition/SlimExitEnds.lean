@@ -9,13 +9,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem slimPieceExit_isInterval {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem slimPieceExit_isInterval {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {Z : ZeroDomains W} {C : CuspCores W E} (x : SlimPieceExit Z C)
     (hx : (∃ a : SphereArcExit Z C, x = .sphereArc a) ∨ ∃ a : TorusArcExit Z C,
       x = .torusArc a) : slimModelIsInterval x.model := by
@@ -23,7 +23,7 @@ theorem slimPieceExit_isInterval {W : CompactCarrier.{0}} {n : ℕ} {E : Boundar
   · exact trivial
   · exact trivial
 
-theorem slimPieceExit_endData {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem slimPieceExit_endData {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {Z : ZeroDomains W} {Cu : CuspCores W E} {Amb : Type*} [NormedAddCommGroup Amb]
     [NormedSpace ℝ Amb] (q : W.Carrier → Amb) (src : Set W.Carrier) (g : ℝ → Amb)
     (Fs : Set Amb) (x : SlimPieceExit Z Cu)
@@ -51,7 +51,7 @@ theorem slimPieceExit_endData {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTo
   · exact ⟨hsl b, hiff b, hco b⟩
   · exact ⟨hsl b, hiff b, hco b⟩
 
-theorem exit_of_component {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem exit_of_component {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {A : SmoothDecompositionGeometry W E} {D : CutChoice A} {Bs : Type*} [TopologicalSpace Bs]
     {Dtot : Set Bs}
     (comp : Component D.D₃ ≃ Component Dtot) (Xe : SlimExit A D) {N : ℕ}

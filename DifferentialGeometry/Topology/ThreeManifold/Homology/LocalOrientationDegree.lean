@@ -20,11 +20,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 theorem euclideanStandardSimplexClass_generator_iff_exists_boundary_functional_eq_one :
-    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) ↔
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass.{u}) ↔
       ∃ ψ : DifferentialGeometry.Topology.integralSingularHomology 2
           ({(0 : DifferentialGeometry.Topology.liftedSphereSpace.{u} 1)}ᶜ :
             Set (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1)) →ₗ[ℤ] ℤ,
-        ψ DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u} = 1 := by
+        ψ DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexBoundaryClass.{u} = 1 := by
   constructor
   · intro h
     have hU : IsUnit
@@ -33,34 +33,34 @@ theorem euclideanStandardSimplexClass_generator_iff_exists_boundary_functional_e
           (DifferentialGeometry.Topology.integralSphereTopHomologyEquiv 1
             (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1)
             (DifferentialGeometry.Topology.liftedSphereSpace_finrank 1))
-          DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u}) :=
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass).mp h
+          DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexBoundaryClass.{u}) :=
+      (DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass).mp h
     obtain ⟨φ, -, hφ⟩ :=
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.isUnit_apply_iff_exists_surjective_functional
+      (DifferentialGeometry.Topology.ThreeManifold.isUnit_apply_iff_exists_surjective_functional
         ((DifferentialGeometry.Topology.integralPuncturedSpaceSphereHomologyEquiv
             (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 2).trans
           (DifferentialGeometry.Topology.integralSphereTopHomologyEquiv 1
             (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1)
             (DifferentialGeometry.Topology.liftedSphereSpace_finrank 1)))
-        DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u}).mp hU
+        DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexBoundaryClass.{u}).mp hU
     exact ⟨φ, hφ⟩
   · rintro ⟨ψ, hψ⟩
     exact Topology.euclideanStandardSimplexClass_generator_of_boundaryClass_functional_eq_one ψ hψ
 
 theorem euclideanStandardSimplexClass_generator_iff_puncturedBoundaryClass_generator :
-    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) ↔
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass.{u}) ↔
       Function.Bijective (fun z : ℤ => z •
         DifferentialGeometry.Topology.integralPuncturedSpaceSphereHomologyEquiv
           (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 2
-          DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u}) :=
-  (DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass).trans
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.isUnit_apply_iff_bijective_zsmul
+          DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexBoundaryClass.{u}) :=
+  (DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass).trans
+    (DifferentialGeometry.Topology.ThreeManifold.isUnit_apply_iff_bijective_zsmul
       (DifferentialGeometry.Topology.integralSphereTopHomologyEquiv 1
         (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1)
         (DifferentialGeometry.Topology.liftedSphereSpace_finrank 1))
       (DifferentialGeometry.Topology.integralPuncturedSpaceSphereHomologyEquiv
         (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 2
-        DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u}))
+        DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexBoundaryClass.{u}))
 
 def euclideanStandardSimplexBoundarySphereClass :
     DifferentialGeometry.Topology.integralSingularHomology 2
@@ -69,10 +69,10 @@ def euclideanStandardSimplexBoundarySphereClass :
       (DifferentialGeometry.Topology.liftedSphereHomeomorph.{u} 1).toHomotopyEquiv).symm
     (DifferentialGeometry.Topology.integralPuncturedSpaceSphereHomologyEquiv
       (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 2
-      DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u})
+      DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexBoundaryClass.{u})
 
 theorem euclideanStandardSimplexClass_generator_iff_isSphereHomologyGenerator :
-    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) ↔
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass.{u}) ↔
       DifferentialGeometry.Topology.IsSphereHomologyGenerator.{u} 1
         euclideanStandardSimplexBoundarySphereClass.{u} := by
   rw [DifferentialGeometry.Topology.isSphereHomologyGenerator_iff_bijective_zsmul]
@@ -81,38 +81,38 @@ theorem euclideanStandardSimplexClass_generator_iff_isSphereHomologyGenerator :
         (DifferentialGeometry.Topology.liftedSphereHomeomorph.{u} 1).toHomotopyEquiv).symm
         (DifferentialGeometry.Topology.integralPuncturedSpaceSphereHomologyEquiv
           (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 2
-          DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u}) := rfl
+          DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexBoundaryClass.{u}) := rfl
   rw [hdef]
   exact (euclideanStandardSimplexClass_generator_iff_puncturedBoundaryClass_generator).trans
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.bijective_zsmul_iff_of_linearEquiv
+    (DifferentialGeometry.Topology.ThreeManifold.bijective_zsmul_iff_of_linearEquiv
       (DifferentialGeometry.Topology.integralSingularHomologyHomotopyEquiv 2
         (DifferentialGeometry.Topology.liftedSphereHomeomorph.{u} 1).toHomotopyEquiv).symm
       (DifferentialGeometry.Topology.integralPuncturedSpaceSphereHomologyEquiv
         (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 2
-        DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u})).symm
+        DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexBoundaryClass.{u})).symm
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 theorem exists_unique_fundamentalClass_iff_exists_and_injective_localization
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) :
     (∃! z : Topology.IntegralHomology M 3, ∀ x : M,
-        DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) ↔
+        DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x) ↔
       (∃ z : Topology.IntegralHomology M 3, ∀ x : M,
-        DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) ∧
+        DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x) ∧
       Function.Injective (fun w : Topology.IntegralHomology M 3 =>
-        fun x : M => DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 w) := by
+        fun x : M => DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 w) := by
   constructor
   · rintro ⟨z, hz, huniq⟩
     refine ⟨⟨z, hz⟩, ?_⟩
     intro w w' hww
-    have hdiff : ∀ x : M, DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 (w - w') = 0 := by
+    have hdiff : ∀ x : M, DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 (w - w') = 0 := by
       intro x
-      have hx : DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 w = DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 w' :=
+      have hx : DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 w = DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 w' :=
         congrFun hww x
       rw [map_sub, hx, sub_self]
     have hzw : ∀ x : M,
-        DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 (z + (w - w')) = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x := by
+        DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 (z + (w - w')) = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x := by
       intro x
       rw [map_add, hdiff x, add_zero, hz x]
     have h1 : z + (w - w') = z := huniq _ hzw
@@ -122,22 +122,22 @@ theorem exists_unique_fundamentalClass_iff_exists_and_injective_localization
     exact sub_eq_zero.mp h0
   · rintro ⟨⟨z, hz⟩, hinj⟩
     exact ⟨z, hz, fun z' hz' => hinj (funext fun x => by
-      change DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z' = DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z
+      change DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z' = DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z
       rw [hz' x, hz x])⟩
 
 theorem bijective_zsmul_of_forall_absoluteToRelative_eq_and_injective
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) (z : Topology.IntegralHomology M 3)
-    (hz : ∀ y : M, DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y)
-    (hlocal : Function.Bijective (fun k : ℤ => k • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x))
-    (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3)) :
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x : M) (z : Topology.IntegralHomology M 3)
+    (hz : ∀ y : M, DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o y)
+    (hlocal : Function.Bijective (fun k : ℤ => k • DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x))
+    (hinj : Function.Injective (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3)) :
     Function.Bijective (fun k : ℤ => k • z) := by
   constructor
   · intro a b hab
     apply hlocal.1
-    have h := congrArg (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3) hab
+    have h := congrArg (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3) hab
     simpa only [map_zsmul, hz x] using h
   · intro w
-    obtain ⟨k, hk⟩ := hlocal.2 (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 w)
+    obtain ⟨k, hk⟩ := hlocal.2 (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 w)
     refine ⟨k, hinj ?_⟩
     rw [map_zsmul, hz x]
     exact hk
@@ -155,10 +155,10 @@ open Bundle Manifold Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
 open scoped Manifold ContDiff Simplicial
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 universe u
 variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
-  [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
+  [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N]
 
 private theorem orientation_map_comp_native
@@ -175,7 +175,7 @@ theorem orientedChartSimplex_map
     (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (he : PreservesTangentOrientation oM oN e)
     (x : M) (S : OrientedChartSimplex oM x) :
     ∃ S' : OrientedChartSimplex oN (e x), S'.simplex = (⟨e, e.continuous⟩ : C(M, N)).comp S.simplex := by
-  let chart : OpenPartialHomeomorph N ThreeSpace :=
+  let chart : OpenPartialHomeomorph N DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace :=
     e.symm.toHomeomorph.toOpenPartialHomeomorph.trans S.chart
   have hchart : MDifferentiableAt ThreeModel ThreeModel chart (e x) := by
     have h := S.differentiableAt.comp_of_eq (e x)
@@ -241,7 +241,7 @@ theorem orientedChartSimplex_map
     e (S.chart.symm (S.chart x + S.radius • positiveTetrahedron q))
   rw [e.symm_apply_apply]
 
-omit [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
+omit [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N] in
 private theorem degree_simplex_chain_map (f : C(M, N)) {n : ℕ}
     (s : C(Convexity.StdSimplex ℝ (Fin (n + 1)), M)) :
@@ -249,7 +249,7 @@ private theorem degree_simplex_chain_map (f : C(M, N)) {n : ℕ}
       Topology.singularSimplexChain (f.comp s) := by
   exact SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of M))
     (TopCat.toSSet.obj (TopCat.of N)) (TopCat.toSSet.map (TopCat.ofHom f))
-    SingularPair.integerCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
+    Homology.integerCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
 
 omit [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N] in
 theorem diffeomorph_punctured_mapsTo (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (x : M) :
@@ -296,12 +296,12 @@ private theorem local_simplex_class_natural
         (RelativeIntegralChains N ({e x}ᶜ)).homologyπ 3 := by
     rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
       HomologicalComplex.liftCycles_comp_cyclesMap]
-    apply congrArg (fun k : SingularPair.integerCoefficients ⟶ (RelativeIntegralChains N ({e x}ᶜ)).cycles 3 =>
+    apply congrArg (fun k : Homology.integerCoefficients ⟶ (RelativeIntegralChains N ({e x}ᶜ)).cycles 3 =>
       k ≫ (RelativeIntegralChains N ({e x}ᶜ)).homologyπ 3)
     apply (cancel_mono ((RelativeIntegralChains N ({e x}ᶜ)).iCycles 3)).1
     simp only [HomologicalComplex.liftCycles_i]
     exact local_simplex_chain_natural oM oN e x S S' hS
-  exact congrArg (fun k : SingularPair.integerCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
+  exact congrArg (fun k : Homology.integerCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
 
 theorem localOrientationClass_natural_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)

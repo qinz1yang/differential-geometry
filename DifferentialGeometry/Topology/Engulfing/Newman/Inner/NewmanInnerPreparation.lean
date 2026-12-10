@@ -69,7 +69,7 @@ theorem exists_newmanInnerModel_of_static_data
     Nonempty (NewmanInnerModel K L H F X raw Y.space p) := by
   classical
   let : CompactSpace K.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have h₀Cut : r₀ < rCut := (h₀B.trans hBU).trans hUC
   have h₀R : r₀ < a.chart.outerRadius := h₀Cut.trans (hCA.trans hAR)
   have hUR : rU < a.chart.outerRadius := hUC.trans (hCA.trans hAR)

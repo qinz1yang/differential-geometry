@@ -89,7 +89,7 @@ theorem exists_vertex_mem_openStar (K : Geometry.SimplicialComplex ℝ E) {x : E
     hx, notMem_avoidingUnion_of_mem_openSimplex K hu hxu hp⟩
 
 open Classical in
-theorem SimplicialComplex.subset_openStar_of_isPreconnected [FiniteDimensional ℝ E]
+theorem subset_openStar_of_isPreconnected [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E)
     (hKloc : LocallyFinite (fun s : K.faces =>
       (Subtype.val : K.space → E) ⁻¹' convexHull ℝ ((s : Finset E) : Set E)))

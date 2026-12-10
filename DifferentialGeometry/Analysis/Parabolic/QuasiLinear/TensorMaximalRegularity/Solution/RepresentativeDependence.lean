@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
+open TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -27,20 +27,20 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem norm_sub_le_of_continuousOn_duhamel_representatives
     (hT : 0 < T)
-    (F G : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
-    (W V : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
+    (F G : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (W V : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
     (hW : ContinuousOn W (Icc (0 : ℝ) T))
     (hV : ContinuousOn V (Icc (0 : ℝ) T))
     (hWF : W =ᵐ[timeMeasure T] fun t =>
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
         (maximalRegularityDuhamelVectorField hT 0 F t))
     (hVG : V =ᵐ[timeMeasure T] fun t =>
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
         (maximalRegularityDuhamelVectorField hT 0 G t)) :
     ∀ t ∈ Icc (0 : ℝ) T, ‖W t - V t‖ ≤ Real.sqrt (1 + T) * ‖F - G‖ := by
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
   have hsub : maximalRegularityDuhamelVectorField hT 0 F -
       maximalRegularityDuhamelVectorField hT 0 G =
@@ -61,18 +61,18 @@ theorem norm_sub_le_of_continuousOn_duhamel_representatives
 
 theorem tendstoUniformlyOn_continuousOn_duhamel_representatives
     {P : Type*} {l : Filter P} (hT : 0 < T)
-    (F₀ : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
-    (F : P → timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
-    (W₀ : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
-    (W : P → ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
+    (F₀ : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (F : P → timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (W₀ : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
+    (W : P → ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
     (hW₀ : ContinuousOn W₀ (Icc (0 : ℝ) T))
     (hW : ∀ p, ContinuousOn (W p) (Icc (0 : ℝ) T))
     (hpin₀ : W₀ =ᵐ[timeMeasure T] fun t =>
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
         (maximalRegularityDuhamelVectorField hT 0 F₀ t))
     (hpin : ∀ p, W p =ᵐ[timeMeasure T] fun t =>
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
         (maximalRegularityDuhamelVectorField hT 0 (F p) t))
     (hF : Tendsto F l (𝓝 F₀)) :

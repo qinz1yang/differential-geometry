@@ -10,18 +10,17 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem metric_inner_exp_bounds_of_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C s t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular) (x : M)
     (hRm : ∀ r ∈ Icc a b,
@@ -40,7 +39,7 @@ theorem metric_inner_exp_bounds_of_curvature_bound
           (S.metric r).inner x v v := by
     refine ⟨_, hpde r hr x v v, ?_⟩
     rw [abs_mul, abs_neg, abs_two]
-    have hric := ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hRm r hr)
+    have hric := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hRm r hr)
     nlinarith
   have hst := inner_le_exp_mul_inner_of_abs_deriv_le (fun r => S.metric r) x v hd hs ht
   have hts := inner_le_exp_mul_inner_of_abs_deriv_le (fun r => S.metric r) x v hd ht hs
@@ -54,7 +53,7 @@ theorem metric_inner_exp_bounds_of_curvature_bound
     _ = _ := by rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
 
 theorem metric_inner_le_reference_of_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric I M) {θ T A K t : ℝ} (hθT : θ ≤ T)
     (hcarrier : Icc 0 θ ⊆ D.carrier) (hregular : Ioo 0 θ ⊆ D.regular)
     (x : M) (hRm : ∀ r ∈ Icc 0 θ, nablaKRm04NormSqIntrinsic S 0 r x ≤ K)
@@ -64,7 +63,7 @@ theorem metric_inner_le_reference_of_curvature_bound
       (A * Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K * T)) * g.inner x v v := by
   have hsq : ∀ r ∈ Icc 0 θ, normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ K := by
     intro r hr
-    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hRm r hr
+    simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero] using hRm r hr
   have hcmp := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular x hsq
     ht ⟨le_rfl, ht.1.trans ht.2⟩ v).2
   rw [sub_zero, abs_of_nonneg ht.1] at hcmp
@@ -85,22 +84,21 @@ theorem metric_inner_le_reference_of_curvature_bound
 
 end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.RicciFlow.Estimates.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Estimates
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem inner_le_exp_two_mul_inner_of_normSq_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {t₀ τ b K : ℝ} (hK : 0 ≤ K)
     (hcarrier : Icc t₀ b ⊆ D.carrier) (hregular : Ioo t₀ b ⊆ D.regular)
     (hτ : t₀ ≤ τ) (hτb : τ ≤ b)
@@ -117,7 +115,7 @@ theorem inner_le_exp_two_mul_inner_of_normSq_le
   nlinarith
 
 theorem inner_le_exp_two_mul_inner_of_normSq_le_reverse
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {t₀ τ b K : ℝ} (hK : 0 ≤ K)
     (hcarrier : Icc t₀ b ⊆ D.carrier) (hregular : Ioo t₀ b ⊆ D.regular)
     (hτ : t₀ ≤ τ) (hτb : τ ≤ b)
@@ -133,4 +131,4 @@ theorem inner_le_exp_two_mul_inner_of_normSq_le_reverse
   push_cast
   nlinarith
 
-end DifferentialGeometry.RicciFlow.Estimates.IncomingSlab
+end DifferentialGeometry.RicciFlow.Estimates

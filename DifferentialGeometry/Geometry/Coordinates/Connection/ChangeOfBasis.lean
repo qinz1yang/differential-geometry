@@ -11,7 +11,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -39,12 +39,12 @@ theorem christoffelSymbolInFrame_change_basis
   have hcov : (cov (e.localFrame c j) x) (e.localFrame c i x) =
       ∑ a, ∑ d, (b.repr (c j) a * b.repr (c i) d) •
         (cov (e.localFrame b a) x) (e.localFrame b d x) := by
-    rw [localFrame_eq_sum_repr e b c j]
+    rw [Coordinates.Frame.localFrame_eq_sum_repr e b c j]
     rw [covariantDerivative_finset_sum_tangent cov Finset.univ _ _ hterm]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [cov.isCovariantDerivativeOnUniv.smul_const _ (hdiff a)]
     simp only [smul_apply]
-    rw [congrFun (localFrame_eq_sum_repr e b c i) x]
+    rw [congrFun (Coordinates.Frame.localFrame_eq_sum_repr e b c i) x]
     simp only [Finset.sum_apply, Pi.smul_apply, map_sum, map_smul, Finset.smul_sum,
       smul_smul]
   change e.localFrameCoeff I c k x
@@ -61,7 +61,7 @@ theorem christoffelSymbolInFrame_change_basis
       christoffelSymbolInFrame cov (e.localFrame b)
         (e.isLocalFrameOn_localFrame_baseSet I 1 b) x d a m) *
       e.localFrameCoeff I c k x (e.localFrame b m x) = _
-  rw [localFrame_coeff_localFrame e b c hx]
+  rw [Coordinates.Frame.localFrame_coeff_localFrame e b c hx]
   ring
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Connection

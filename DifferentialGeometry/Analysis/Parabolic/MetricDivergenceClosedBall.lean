@@ -194,8 +194,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -276,8 +276,8 @@ private theorem exists_local_contDiffOn_ae_eq_of_raw_metric_equation
     {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace n) M]
     [IsManifold (𝓡∂ n) ∞ M] [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (𝓡∂ n) M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (𝓡∂ n) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -310,12 +310,12 @@ private theorem exists_local_contDiffOn_ae_eq_of_raw_metric_equation
     filter_upwards [hKw, Measure.ae_ae_of_ae_prod hV,
       Measure.ae_ae_of_ae_prod (hP i)] with t ht hu hk
     exact (ht i).congr_ae (Filter.EventuallyEq.symm hu) (Filter.EventuallyEq.symm hk)
-  let G : MetricConnectionFamilyOn (I := 𝓡∂ n) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := 𝓡∂ n) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hAc (i j) : ContinuousOn (fun p => A p i j) (Icc a b ×ˢ Ω) :=
-    ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
+    ((Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg (subset_closure.trans hΩs))).continuousOn
   have hAK (i j) : LocallyIntegrableOn (fun p => A p i j * K p i)
       (Icc a b ×ˢ Ω) (volume.prod volume) := by
@@ -498,14 +498,14 @@ theorem weak_metric_divergence_comp_closedCell_chart
   have hρ (p : ℝ × EuStd) (hp : p.2 ∈ f ⁻¹' Ω) :
       densityOnEuclid (h p.1) β p.2 =
         |e.toAffineEquiv.linear.toLinearMap.det| * ρ (p.1, f p.2) := by
-    have hh := densityOnEuclid_closedCell_chart_pullback_eq_abs_det_mul
+    have hh := MetricExtension.ClosedBall.densityOnEuclid_closedCell_chart_pullback_eq_abs_det_mul
       (g p.1) α e he hβ (hΩ p.2 hp)
     simpa only [L, ContinuousLinearEquiv.apply_symm_apply] using hh
   have hA (p : ℝ × EuStd) (hp : p.2 ∈ f ⁻¹' Ω) :
       A' p = |e.toAffineEquiv.linear.toLinearMap.det| • (C⁻¹ * A (p.1, f p.2) * C⁻¹.transpose) := by
     ext i j
     simp only [Matrix.smul_apply, smul_eq_mul]
-    have hh := weightedInvGramOnEuclid_closedCell_chart_pullback_eq_congruence
+    have hh := MetricExtension.ClosedBall.weightedInvGramOnEuclid_closedCell_chart_pullback_eq_congruence
       (g p.1) α e he hβ (hΩ p.2 hp) i j
     simpa only [L, C, A, A', f, Matrix.of_apply, ContinuousLinearEquiv.apply_symm_apply] using hh
   have hz (p : ℝ × EuStd) (hp : p.2 ∉ f ⁻¹' Ω) (v : ℝ × EuStd) : fderiv ℝ φ p v = 0 := by
@@ -539,8 +539,8 @@ private theorem exists_local_contDiffOn_ae_eq_on_closedCell
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (m + 1))) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (α : M) (e : EuN ≃ᴬ[ℝ] EuN)
     (he : ∀ x : ClosedCell (m + 1), e x.val ∈ interior (extChartAt I α).target)
     {β : ClosedCell (m + 1)} (hβ : ‖β.val‖ < 1)
@@ -574,7 +574,7 @@ private theorem exists_local_contDiffOn_ae_eq_on_closedCell
       (fun x : ClosedCell (m + 1) => (extChartAt I α).symm (e x.val))
       (contMDiff_extChartAt_symm_comp_affine_closedCell α e he)
       (fun x => injective_mfderiv_extChartAt_symm_comp_affine_closedCell α e (he x))
-  have hh : MetricFamilySmoothOn D h := hG.of_pullback h
+  have hh : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D h := hG.of_pullback h
     (fun x : ClosedCell (m + 1) => (extChartAt I α).symm (e x.val))
     (contMDiff_extChartAt_symm_comp_affine_closedCell α e he) (fun _ _ _ _ => rfl)
   have hpre : s ⁻¹' (s '' Ω) = Ω := s.injective.preimage_image Ω
@@ -621,8 +621,8 @@ private theorem exists_local_contDiffOn_ae_eq_on_closedCell
           (fun i => K' p i)) j * fderiv ℝ φ p (0, EuclideanSpace.single j 1)
             ∂μ.prod (volume.restrict Ω) := by
     have hk (p : ℝ × EuStd) : (fun i => K' p i) =
-        (LinearMap.toMatrix (DifferentialGeometry.Tensor.Coordinates.chartModelBasis EuN)
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis EuN)
+        (LinearMap.toMatrix (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis EuN)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis EuN)
           e.toAffineEquiv.linear.toLinearMap).transpose *ᵥ (fun i => K (p.1, s p.2) i) := by
       have hk := adjoint_apply_eq_mulVec s.toContinuousAffineMap.contLinear (K (p.1, s p.2))
       dsimp only at hk
@@ -641,8 +641,8 @@ private theorem contDiffOn_of_metric_equation_succ
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (m + 1))) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ (toEuclidean : EuN ≃L[ℝ] EuStd) '' interior (extChartAt I α).target) :
@@ -735,12 +735,12 @@ private theorem contDiffOn_of_metric_equation_succ
       DeGiorgi.HasWeakGrad (fun z => K (t, z)) (fun z => U (t, z)) (s '' V) := by
     exact (hKw.filter_mono (ae_mono (Measure.restrict_mono htime le_rfl))).mono
       (fun t ht i => (ht i).restrict hVopen hVΩ)
-  let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hAc (i j) : ContinuousOn (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
-    ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
+    ((Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg hΩs)).continuousOn
   have hlocal : Ioo a₁ b₁ ×ˢ (s '' V) ⊆ Ioo a b ×ˢ Ω :=
     prod_mono (Ioo_subset_Icc_self.trans htime) hVΩ
@@ -803,8 +803,8 @@ theorem contDiffOn_of_homogeneous_metric_divergence_equation
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ (toEuclidean : EuN ≃L[ℝ] EuStd) '' interior (extChartAt I α).target) :
@@ -830,8 +830,8 @@ theorem metric_divergence_eq_of_homogeneous_weak_equation
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ (toEuclidean : EuN ≃L[ℝ] EuStd) '' interior (extChartAt I α).target) :
@@ -860,15 +860,15 @@ theorem metric_divergence_eq_of_homogeneous_weak_equation
     let : IsFiniteMeasure ((volume.prod volume).restrict B) :=
       isFiniteMeasure_restrict.mpr hBc.measure_lt_top.ne
     exact ((hK B hBc hB).eval_piLp i).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContDiffOn ℝ 1 ρ (Ioo a b ×ˢ Ω) :=
-    ((densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
+    ((Dirichlet.densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
       (prod_mono hreg (hΩs.trans (image_mono interior_subset)))).of_le (by simp)
   have hA (i j) : ContDiffOn ℝ 1 (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
-    ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
+    ((Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg hΩs)).of_le (by simp)
   have hweak (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
@@ -898,8 +898,8 @@ theorem contDiffOn_and_metric_divergence_eq_of_locallyLipschitzOn
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ (toEuclidean : EuN ≃L[ℝ] EuStd) '' interior (extChartAt I α).target) :

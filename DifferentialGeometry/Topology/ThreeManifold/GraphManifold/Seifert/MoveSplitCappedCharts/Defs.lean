@@ -14,10 +14,10 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
   (isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 def tubeFibre (e : ℤ) (s : Bool) (h : ℝ) : Circle :=
-  Circle.exp (e * (if s then 1 else -1) * hostTheta h)
+  Circle.exp (e * (if s then 1 else -1) * MoveSplitCappedProfile.hostTheta h)
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -63,8 +63,8 @@ theorem planeOf_sq_add (p : S2) : ‖planeOf p‖ ^ 2 + heightOf p ^ 2 = 1 := by
   rw [norm_eq_of_mem_sphere p, one_pow] at h
   exact h.symm
 
-theorem norm_planeOf (p : S2) : ‖planeOf p‖ = latRadius (heightOf p) := by
-  rw [latRadius, ← planeOf_sq_add p, add_sub_cancel_right, Real.sqrt_sq (norm_nonneg _)]
+theorem norm_planeOf (p : S2) : ‖planeOf p‖ = MoveSplitCappedProfile.latRadius (heightOf p) := by
+  rw [MoveSplitCappedProfile.latRadius, ← planeOf_sq_add p, add_sub_cancel_right, Real.sqrt_sq (norm_nonneg _)]
 
 theorem eq_of_planeOf_heightOf {p q : S2} (h1 : planeOf p = planeOf q)
     (h2 : heightOf p = heightOf q) : p = q := by
@@ -164,7 +164,7 @@ def capChart (s : Bool) : PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℂ) S2 ℂ ∞ 
       (fun w hw => coe_capPoint s (mem_ball_zero_iff.mp hw)) (coe_capPoint s hz')
 
 def bandPoint (q : ℝ × Circle) : S2 :=
-  if hq : |q.1| < 1 then ⟨splitCoords.symm (latRadius q.1 • (q.2 : ℂ), q.1), by
+  if hq : |q.1| < 1 then ⟨splitCoords.symm (MoveSplitCappedProfile.latRadius q.1 • (q.2 : ℂ), q.1), by
     rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg _) zero_le_one,
       norm_sq_splitCoords_symm, norm_smul, Circle.norm_coe, mul_one, Real.norm_eq_abs, sq_abs,
       latRadius_sq hq.le]
@@ -172,14 +172,14 @@ def bandPoint (q : ℝ × Circle) : S2 :=
   else northPole
 
 theorem coe_bandPoint {q : ℝ × Circle} (hq : |q.1| < 1) :
-    (bandPoint q : E3) = splitCoords.symm (latRadius q.1 • (q.2 : ℂ), q.1) := by
+    (bandPoint q : E3) = splitCoords.symm (MoveSplitCappedProfile.latRadius q.1 • (q.2 : ℂ), q.1) := by
   rw [bandPoint, dite_eq_left hq]
 
 theorem heightOf_bandPoint {q : ℝ × Circle} (hq : |q.1| < 1) : heightOf (bandPoint q) = q.1 := by
   rw [heightOf, coe_bandPoint hq, ContinuousLinearEquiv.apply_symm_apply]
 
 theorem planeOf_bandPoint {q : ℝ × Circle} (hq : |q.1| < 1) :
-    planeOf (bandPoint q) = latRadius q.1 • (q.2 : ℂ) := by
+    planeOf (bandPoint q) = MoveSplitCappedProfile.latRadius q.1 • (q.2 : ℂ) := by
   rw [planeOf, coe_bandPoint hq, ContinuousLinearEquiv.apply_symm_apply]
 
 theorem planeOf_ne_zero {p : S2} (hp : |heightOf p| < 1) : planeOf p ≠ 0 := by
@@ -202,7 +202,7 @@ def bandChart : PartialDiffeomorph (𝓡 2) (𝓘(ℝ, ℝ).prod (𝓡 1)) S2 (�
     have hp' : |heightOf p| < 1 := hp
     apply eq_of_planeOf_heightOf
     · rw [planeOf_bandPoint hp']
-      change latRadius (heightOf p) • (ThreeManifold.unitOf (planeOf p) : ℂ) = planeOf p
+      change MoveSplitCappedProfile.latRadius (heightOf p) • (ThreeManifold.unitOf (planeOf p) : ℂ) = planeOf p
       rw [← norm_planeOf]
       exact ThreeManifold.norm_smul_unitOf _
     · exact heightOf_bandPoint hp'
@@ -225,15 +225,15 @@ def bandChart : PartialDiffeomorph (𝓡 2) (𝓘(ℝ, ℝ).prod (𝓡 1)) S2 (�
     refine ThreeManifold.contMDiffOn_sphere_of_val (k := 2) hU ?_
     intro q hq
     have hq' : |q.1| < 1 := hq
-    have hr : ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × Circle => latRadius q.1) q :=
+    have hr : ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × Circle => MoveSplitCappedProfile.latRadius q.1) q :=
       (contDiffAt_latRadius hq').contMDiffAt.comp q contMDiffAt_fst
     have hu : ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞ (fun q : ℝ × Circle => (q.2 : ℂ)) q :=
       ThreeManifold.contMDiff_circle_coe.contMDiffAt.comp q contMDiffAt_snd
     have hpair : ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ × ℝ) ∞
-        (fun q : ℝ × Circle => (latRadius q.1 • (q.2 : ℂ), q.1)) q :=
+        (fun q : ℝ × Circle => (MoveSplitCappedProfile.latRadius q.1 • (q.2 : ℂ), q.1)) q :=
       (hr.smul hu).prodMk_space contMDiffAt_fst
     have hsm := ((splitCoords.symm : ℂ × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3)).contDiff.contMDiff
       _).comp q hpair
     exact hsm.contMDiffWithinAt.congr (fun q' hq' => coe_bandPoint hq') (coe_bandPoint hq')
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts

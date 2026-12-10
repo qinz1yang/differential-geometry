@@ -10,10 +10,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Evolution.Curvature
 
-open _root_.Bundle _root_.Manifold DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle _root_.Manifold DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped _root_.Manifold ContDiff BigOperators
 
 def polynomialArrayBound {ι σ : Type*} [Fintype ι] [Fintype σ]
@@ -64,48 +64,48 @@ private local instance jetPolynomialBoundC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem norm_le_curvatureJetPolynomialNormBound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) {x : M} {n r N : ℕ}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hON : ∀ i j, (S.metric t).inner x (basis i) (basis j) = if i = j then 1 else 0)
     (P : (Fin r → Fin n) → MvPolynomial (CurvatureJetPolynomialVariable n N) ℝ)
-    (A : Tensor0SSpace r I x)
-    (hP : ∀ slots, component0S (I := I) basis A slots =
+    (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x)
+    (hP : ∀ slots, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis A slots =
       MvPolynomial.eval (curvatureJetPolynomialValues S N t basis) (P slots))
     (C : ℕ → ℝ)
     (hjet : ∀ j ≤ N, curvDerivNorm (I := I) j (S.metric t) x ≤ C j) :
-    Real.sqrt (normSq0S (I := I) (S.metric t) x r A) ≤
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x r A) ≤
       curvatureJetPolynomialNormBound P C := by
   classical
-  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis
       (identityInvMetric (Idx := Fin n)) :=
     metricInverseInBasis_of_orthonormal (I := I) (S.metric t) basis hON
-  have hinvEq : basisInvMetric (I := I) (S.metric t) x basis =
+  have hinvEq : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (S.metric t) x basis =
       identityInvMetric (Idx := Fin n) :=
-    MetricInverseInBasis.unique (I := I) (S.metric t) x basis _ _
-      (basisInvMetric_isInverse (I := I) (S.metric t) x basis) hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.unique (I := I) (S.metric t) x basis _ _
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (S.metric t) x basis) hinv
   have hv (i : CurvatureJetPolynomialVariable n N) :
       |curvatureJetPolynomialValues S N t basis i| ≤ curvatureJetVariableBound n N C i := by
     cases i with
     | inl ij =>
-      change |basisInvMetric (I := I) (S.metric t) x basis ij.1 ij.2| ≤ 1
+      change |DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (S.metric t) x basis ij.1 ij.2| ≤ 1
       rw [hinvEq]
       by_cases h : ij.1 = ij.2 <;> simp [identityInvMetric, diagonalInvMetric, h]
     | inr js =>
       have hcomp := abs_apply_le_sqrt_normSq_mul_prod (I := I) (S.metric t) x (4 + js.1.val)
-        (nablaKRm04Field S t js.1.val x) (fun k => basis (js.2 k))
-      have hn : Real.sqrt (normSq0S (I := I) (S.metric t) x (4 + js.1.val)
-          (nablaKRm04Field S t js.1.val x)) =
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t js.1.val x) (fun k => basis (js.2 k))
+      have hn : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x (4 + js.1.val)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t js.1.val x)) =
           curvDerivNorm (I := I) js.1.val (S.metric t) x :=
-        congrArg Real.sqrt (curvNormSq_eq (I := I) S js.1.val t x).symm
-      have hc : |component0S (I := I) basis (nablaKRm04Field S t js.1.val x) js.2| ≤
+        congrArg Real.sqrt (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq (I := I) S js.1.val t x).symm
+      have hc : |DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t js.1.val x) js.2| ≤
           curvDerivNorm (I := I) js.1.val (S.metric t) x := by
-        simpa only [component0S_apply, hON, ite_true, Real.sqrt_one,
+        simpa only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, hON, ite_true, Real.sqrt_one,
           Finset.prod_const_one, mul_one, hn] using hcomp
       exact (hc.trans (hjet js.1.val (Nat.le_of_lt_succ js.1.isLt))).trans (le_max_right _ _)
   let W : ℝ := polynomialArrayBound P (curvatureJetVariableBound n N C)
   have hW : 0 ≤ W := polynomialArrayBound_nonneg P (curvatureJetVariableBound_nonneg n N C)
-  have hcomp (slots : Fin r → Fin n) : |component0S (I := I) basis A slots| ≤ W := by
+  have hcomp (slots : Fin r → Fin n) : |DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis A slots| ≤ W := by
     rw [hP slots]
     have hmain : |MvPolynomial.eval (curvatureJetPolynomialValues S N t basis) (P slots)| ≤
         Analysis.Calculus.polynomialCoefficientBound (P slots) (curvatureJetVariableBound n N C) := by
@@ -122,6 +122,6 @@ theorem norm_le_curvatureJetPolynomialNormBound
   simpa only [curvatureJetPolynomialNormBound, Fintype.card_fun, Fintype.card_fin,
     Nat.cast_pow, W] using hnorm
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Evolution.Curvature
 
 end

@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -50,7 +50,7 @@ end CircleRegion
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 def vertexSeamSide (c : {c : Fin D.torusSeamCount // D.IsVertexSeam c}) (b : Bool) :
     Fin D.vertexCount :=
@@ -72,7 +72,7 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (P : D.CyclePartition)
       (R : RegularCutData W (E.shrink hδ hδ1)),
       ∀ j, (∃ j', R.piece j = (P.roundedUnion j').toPieceFold) ∨
-        ∃ X : CompactCarrier.{u}, Nonempty (RawGraphPresentation X) ∧
+        ∃ X : CompactCarrier.{u}, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) ∧
           Nonempty (X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (R.piece j).Piece) := by
   classical
   obtain ⟨P⟩ := D.nonempty_cyclePartition hsph
@@ -186,7 +186,7 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
       · right
         refine ⟨i, t, ?_, ?_⟩
         · rw [ha]
-        · rw [BoundaryTori.shrink_torusMap]
+        · rw [Geometrization.GraphPresentation.BoundaryTori.shrink_torusMap]
           exact hx
       · left
         obtain ⟨t, ht⟩ := hxc
@@ -242,7 +242,7 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
       exact absurd hx.2 (Set.disjoint_left.mp
         (D.circ.pairwise_disjoint_range_roundedRegionPiece hjj) hx.1)
   have hext : W.model.boundary W.Carrier = (E.shrink hδ₀ hδ₁).image := by
-    rw [BoundaryTori.shrink_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_image]
     exact D.external_exhausted
   have hES : ∀ i c, Disjoint ((E.shrink hδ₀ hδ₁).collar i).target (S c).collar.target := by
     rintro i (c | l)
@@ -278,7 +278,7 @@ theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_ballHandleCyc
       (_hint : ∀ k, range (C.ball k).map ⊆ (W.interior : Set W.Carrier)),
       Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯
         C.union.Piece)) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨δ, hδ, hδ1, P, R, hR⟩ :=
     D.exists_regularCutData_of_badVertexCount_eq_zero hsph hbad hnz hslim
   refine exists_rawGraphPresentation_of_regularCutData R fun j => ?_

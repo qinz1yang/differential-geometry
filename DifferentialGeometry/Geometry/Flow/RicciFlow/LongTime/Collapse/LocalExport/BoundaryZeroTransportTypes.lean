@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,21 +13,18 @@ noncomputable section
 open Set Filter Bundle Metric Function Manifold
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -44,41 +40,41 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types :
       ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
-        (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
-        (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
-        (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
+        (B : ∀ n, Collapse.NearlyCuspidalBoundary (W n) (g n) K (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))),
+        (∀ n, Collapse.boundaryVolumeCollapsed (W n) (g n) (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))) →
+        (∀ n, curvatureDerivativesControlled (g n) K A (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤))
         (hcomp : ∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)),
-        (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-          (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
+        (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ Collapse.distanceToBoundary (W n) (g n) x →
+          (ĝ n).inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-          (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
+          (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         letI := inducedMetricSpace (ĝ n)
         ∀ (ρ : (W n).Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
-        (∀ p, ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
         (∀ (i : Fin (B n).count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
           ρ (((B n).collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
         ∃ (N C : (W n).pieceInterior ⊤ → Type) (_ : ∀ a, MetricSpace (N a))
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
-          ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
+          ∃ F : Collapse.ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) x},
           (∀ oM : ManifoldOrientation I3 ((W n).pieceInterior ⊤) 3, ∀ c (hc : c ∈ F.centres),
             ∀ t ∈ Icc (1 / 5 : ℝ) 2,
-              CompactModelSublevel oM (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
-              PointSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
-              CircleSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
-              ProjectiveSoulCoreSublevel (N (F.zero c hc).model)
+              Collapse.CompactModelSublevel oM (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
+              Collapse.PointSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
+              Collapse.CircleSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
+              Collapse.ProjectiveSoulCoreSublevel (N (F.zero c hc).model)
                 {x | (F.zero c hc).radial x ≤ t} ∨
-              KleinSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t}) ∧
+              Collapse.KleinSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t}) ∧
           (∀ z (hz : z ∈ F.centres),
             Subtype.val '' Metric.ball z (F.zero z hz).radius =
               riemannianBallOf (g n) z.val (F.zero z hz).radius) ∧
           (∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             T / 20 ≤ (F.zero c hc).radius / ρ q) ∧
           (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
-            SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
+            Comparison.SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -99,18 +95,18 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types :
             let η := (F.zero c hc).radial
             let mr := (inducedMetricSpace (ĝ n)).rescale R⁻¹ (inv_pos.mpr hR)
             let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (ĝ n)
-            let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale
+            let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale
               (m := inducedMetricSpace (ĝ n)) (ĝ n) (inducedMetricSpace_hmetric (ĝ n)) hR
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr
               (((inducedMetricSpace (ĝ n)).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
                 (riemannianMetricComplete_iff_inducedMetricSpace.mp (hcomp n)))
-            letI := radialScaledBundle gr lam hlam
+            letI := Collapse.radialScaledBundle gr lam hlam
             letI  : IsContinuousRiemannianBundle E3 (fun x : (W n).pieceInterior ⊤ => TangentSpace (𝓡 3) x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
-            letI := radialScaledManifold (m := mr) gr hmr lam hlam
+            letI := Collapse.radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)
-            ∃ hEnorm : IsMetricNorm h,
+            ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
               ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
                 ∃ (z : Zf) (κ : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
                 (∀ x, (κ.toFun x).fst = lam *
@@ -127,7 +123,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types :
                     ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ) ∧
           (∀ c (hc : c ∈ F.centres),
             ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius),
-            SectionalBoundedBelowAt (g n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
+            Comparison.SectionalBoundedBelowAt (g n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ F.centres),
             Subtype.val '' Metric.ball c (400 * (F.zero c hc).radius) =
               riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius) ∧
@@ -148,7 +144,7 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types :
             riemannianEDistOf (g n) c.val q ≤ ENNReal.ofReal (10 * (F.zero c hc).radius) →
             T / 20 ≤ (F.zero c hc).radius / ρ q := by
   obtain ⟨δ1, hδ1, hprod⟩ := eventually_zeroModelFamilyOn_certified_boundary_types
-  obtain ⟨δ2, hδ2, hpair⟩ := volume_and_curvature_data_at_scale.{0}
+  obtain ⟨δ2, hδ2, hpair⟩ := Collapse.volume_and_curvature_data_at_scale.{0}
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA β hβ hβ1 ζ cap hβζ hζone hcap
   obtain ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', hζΛ, hβΛ, h⟩ :=
@@ -176,24 +172,24 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types :
   intro ρ hρ hρc hρw hsmall
   obtain ⟨N, C, mN, cN, mC, o, F, htypes, hloc, hbuf, hsplit, hadapt⟩ := hn ρ hρ hρc hρw hsmall
   have hn0 : (0 : ℝ) < n := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3) hn3
-  have hbcp : ∀ p : (W n).Carrier, 0 < distanceToBoundary (W n) (g n) p →
-      n * (distanceToBoundary (W n) (g n) p).toReal /
-          ((distanceToBoundary (W n) (g n) p).toReal + 3) <
-        (distanceToBoundary (W n) (g n) p).toReal / ρ p := fun p hp =>
+  have hbcp : ∀ p : (W n).Carrier, 0 < Collapse.distanceToBoundary (W n) (g n) p →
+      n * (Collapse.distanceToBoundary (W n) (g n) p).toReal /
+          ((Collapse.distanceToBoundary (W n) (g n) p).toReal + 3) <
+        (Collapse.distanceToBoundary (W n) (g n) p).toReal / ρ p := fun p hp =>
     (hpair (W n) (g n) K _ (by omega)
-      (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
-      ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _)))
-      (B n) (hcoll n) (hder n) hA hn3 (boundaryCounterexampleRatio_succ_mul_le δ₀ n)
+      (Collapse.boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
+      ((Collapse.boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _)))
+      (B n) (hcoll n) (hder n) hA hn3 (Collapse.boundaryCounterexampleRatio_succ_mul_le δ₀ n)
       ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p (hρ p) (hρw p).le).2.2.2 hp
   have h510 : ENNReal.ofReal 5 < ENNReal.ofReal 10 :=
     (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
   have htr : ∀ c (hc : c ∈ F.centres), _ := fun c hc =>
-    zero_ball_transport (W n) (g n) (ĝ n) (heq n) ρ hρ hV0 hbcp hn8 c
+    Collapse.zero_ball_transport (W n) (g n) (ĝ n) (heq n) ρ hρ hV0 hbcp hn8 c
       (h510.trans (F.centres_subset hc)) (F.zero c hc).radius_pos (F.radius_mem c hc).2
   have hq400 : ∀ c (hc : c ∈ F.centres), ENNReal.ofReal (400 * (F.zero c hc).radius + 4) ≤
-      distanceToBoundary (W n) (g n) c := by
+      Collapse.distanceToBoundary (W n) (g n) c := by
     intro c hc
-    have hb := ofReal_buffer_lt_distanceToBoundary (W n) (g n) ρ hρ hbcp
+    have hb := Collapse.ofReal_buffer_lt_distanceToBoundary (W n) (g n) ρ hρ hbcp
       (C := 1600 * V / 3) (by positivity) (by linarith only [hV0, hn8]) c.val
       (h510.trans (F.centres_subset hc))
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hb.le
@@ -203,10 +199,10 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types :
     rw [he]
     linarith only [hR, hR0]
   refine ⟨N, C, mN, cN, mC, o, F, htypes, fun z hz => (htr z hz).1, hloc, hbuf, hsplit, hadapt,
-    fun c hc => zero_curvature_transport (W n) (g n) (ĝ n) (heq n)
+    fun c hc => Collapse.zero_curvature_transport (W n) (g n) (ĝ n) (heq n)
       (F.zero c hc).radius_pos.le (hq400 c hc) (hbuf c hc),
     fun c hc => ⟨(htr c hc).2.1, (htr c hc).2.2.1⟩, fun c hc q hq1 hq2 => ?_, ?_⟩
-  · exact zero_test_domains (inducedMetricSpace (ĝ n)) (F.zero c hc).radius_pos (hρ q) hq2
+  · exact Collapse.zero_test_domains (inducedMetricSpace (ĝ n)) (F.zero c hc).radius_pos (hρ q) hq2
       (hloc c hc q hq2) hTΛ hβΛ hζΛ
   · intro c hc q hq
     have hR0 := (F.zero c hc).radius_pos
@@ -224,4 +220,4 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types :
       exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hq
     exact hloc c hc q' hdist
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

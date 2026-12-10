@@ -11,28 +11,28 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 theorem radial_cusp_interior :
-    interior (range cuspToCarrier) = {p | -(1 / 4 : ℝ) < height p} := by
-  rw [cuspToCarrier_range]
+    interior (range RadialTorusCusp.cuspToCarrier) = {p | -(1 / 4 : ℝ) < height p} := by
+  rw [RadialTorusCusp.cuspToCarrier_range]
   exact height_interior_ge _ (by norm_num) (by norm_num)
 
 theorem radial_slim_interior :
-    interior (range slimToCarrier) =
+    interior (range RadialTorusSlim.slimToCarrier) =
       {p | -(1 / 2 : ℝ) < height p ∧ height p < -(1 / 4 : ℝ)} := by
-  rw [slimToCarrier_range]
+  rw [RadialTorusSlim.slimToCarrier_range]
   exact height_interior_band _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 theorem radial_slim_relative :
-    Topology.relInterior {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} (range slimToCarrier) =
+    Topology.relInterior {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} (range RadialTorusSlim.slimToCarrier) =
       {p | -(1 / 2 : ℝ) < height p ∧ height p ≤ -(1 / 4 : ℝ)} := by
-  rw [slimToCarrier_range]
+  rw [RadialTorusSlim.slimToCarrier_range]
   exact height_relInt_band _ _ (by norm_num) (by norm_num) (by norm_num)
 
 theorem radial_second_remainder :
     {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} \
-      Topology.relInterior {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} (range slimToCarrier) =
+      Topology.relInterior {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} (range RadialTorusSlim.slimToCarrier) =
         {p | height p ≤ -(1 / 2 : ℝ)} := by
   rw [radial_slim_relative]
   ext p
@@ -48,14 +48,14 @@ theorem radial_second_remainder :
       exact absurd hs (not_le.mpr h)
 
 theorem radial_first_remainder :
-    zeroCuspComplement radialZeros radialCuspCores =
+    zeroCuspComplement RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores =
       {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} := by
-  have hz : (⋃ i, range (radialZeros.piece i).map) = (∅ : Set carrier.Carrier) := by
+  have hz : (⋃ i, range (RadialTorusSlimCores.radialZeros.piece i).map) = (∅ : Set carrier.Carrier) := by
     ext p
     simp only [mem_iUnion, mem_range, mem_empty_iff_false, iff_false]
     rintro ⟨i, _, _⟩
     exact Fin.elim0 i
-  have hc : (⋃ b, range (radialCuspCores.piece b).map) = range cuspToCarrier := by
+  have hc : (⋃ b, range (RadialTorusCores.radialCuspCores.piece b).map) = range RadialTorusCusp.cuspToCarrier := by
     ext p
     constructor
     · intro hp
@@ -68,7 +68,7 @@ theorem radial_first_remainder :
   ext p
   simp only [mem_compl_iff, mem_ofPred_eq, not_lt]
 
-theorem radial_slim_union : radialSlims.union = range slimToCarrier := by
+theorem radial_slim_union : RadialTorusSlimCores.radialSlims.union = range RadialTorusSlim.slimToCarrier := by
   unfold SlimPieces.union
   ext p
   constructor
@@ -78,12 +78,12 @@ theorem radial_slim_union : radialSlims.union = range slimToCarrier := by
   · intro hp
     exact mem_iUnion.mpr ⟨(0 : Fin 1), hp⟩
 
-theorem radialSlimRegion_eq_height_le : slimExcisedRegion radialSlims =
+theorem radialSlimRegion_eq_height_le : slimExcisedRegion RadialTorusSlimCores.radialSlims =
     {p : carrier.Carrier | height p ≤ -(1 / 2 : ℝ)} := by
   unfold slimExcisedRegion
   rw [radial_first_remainder, radial_slim_union, radial_second_remainder]
 
-theorem radial_edge_height : radialEdgeBundle.edgePiece =
+theorem radial_edge_height : RadialEdgeBundle.radialEdgeBundle.edgePiece =
     {p : carrier.Carrier | height p ≤ -(3 / 4 : ℝ)} := by
   ext p
   constructor
@@ -94,7 +94,7 @@ theorem radial_edge_height : radialEdgeBundle.edgePiece =
     have hn : height p < 0 := lt_of_le_of_lt hp (by norm_num)
     exact ⟨⟨p, hn⟩, ⟨mem_univ _, hp⟩, rfl⟩
 
-theorem radial_edge_relative : Topology.relInterior (slimExcisedRegion radialSlims) radialEdgeBundle.edgePiece =
+theorem radial_edge_relative : Topology.relInterior (slimExcisedRegion RadialTorusSlimCores.radialSlims) RadialEdgeBundle.radialEdgeBundle.edgePiece =
     {p : carrier.Carrier | height p < -(3 / 4 : ℝ)} := by
   rw [radialSlimRegion_eq_height_le, radial_edge_height,
     height_relInt_le _ _ (by norm_num) (by norm_num) (by norm_num)]
@@ -105,7 +105,7 @@ theorem radial_edge_relative : Topology.relInterior (slimExcisedRegion radialSli
     change height p < -(3 / 4 : ℝ) at hp
     exact ⟨hp, le_trans hp.le (by norm_num)⟩
 
-theorem radialThirdRegion_eq_circleRegion : edgeExcisedRegion radialSlims radialEdgeBundle =
+theorem radialThirdRegion_eq_circleRegion : edgeExcisedRegion RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle =
     radialCircleBundle.region := by
   unfold edgeExcisedRegion
   rw [radial_edge_relative, radialSlimRegion_eq_height_le, radialCircleBundle_region]
@@ -113,7 +113,7 @@ theorem radialThirdRegion_eq_circleRegion : edgeExcisedRegion radialSlims radial
   simp only [mem_sdiff, mem_ofPred_eq, not_lt]
   exact and_comm
 
-theorem radialSlimRegion_frontier_eq_height : frontier (slimExcisedRegion radialSlims) =
+theorem radialSlimRegion_frontier_eq_height : frontier (slimExcisedRegion RadialTorusSlimCores.radialSlims) =
     {p : carrier.Carrier | height p = -(1 / 2 : ℝ)} := by
   rw [radialSlimRegion_eq_height_le]
   have hc : IsClosed {p : carrier.Carrier | height p ≤ -(1 / 2 : ℝ)} :=
@@ -127,4 +127,4 @@ theorem radialSlimRegion_frontier_eq_height : frontier (slimExcisedRegion radial
   · intro hp
     exact ⟨hp.le, hp.ge⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

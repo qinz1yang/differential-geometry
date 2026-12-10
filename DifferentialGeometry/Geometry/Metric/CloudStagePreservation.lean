@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
@@ -145,4 +145,4 @@ theorem adjustmentMap_preserves_coordinatePlane :
     smul_eq_mul, he00, he02, he20, he22] at h2
   norm_num at h2
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

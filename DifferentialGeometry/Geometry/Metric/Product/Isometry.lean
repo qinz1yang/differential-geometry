@@ -279,7 +279,7 @@ private theorem prod_fst_mfderiv_vertical_eq_zero
     (g : SmoothRiemannianMetric I M)
     {f : ℝ → ℝ} (hf : StrictConvexOn ℝ univ f)
     (Φ : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ), I.prod 𝓘(ℝ)⟯ (M × ℝ))
-    (hmetric : Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ))) Φ =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ))) Φ =
       g.prod (euclideanMetric (E := ℝ)))
     (hheight : ∀ x, f (Φ x).2 = f x.2) (y : M) (s a : ℝ) :
     (mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) Φ (y, s) (0, a)).1 = 0 := by
@@ -344,11 +344,11 @@ private theorem prod_fst_mfderiv_vertical_eq_zero
       have hZ1 : Z.1 = (T (0, a)).1 := rfl
       rw [hW1, hW2, hZ1]
       simp
-    have hpb : (Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ))) Φ).inner
+    have hpb : (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ))) Φ).inner
         (y, s) (v, 0) (0, a) = 0 := by
       rw [hmetric]
       exact hsrc
-    have hinner := Diffeomorph.pullbackMetric_inner (g.prod (euclideanMetric (E := ℝ))) Φ
+    have hinner := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (g.prod (euclideanMetric (E := ℝ))) Φ
       (y, s) (v, 0) (0, a)
     rw [hinner, htgt] at hpb
     exact hpb
@@ -366,11 +366,11 @@ theorem isometry_prod_real_eq_prodCongr_of_preserves_height
     {f : ℝ → ℝ} (hfconv : StrictConvexOn ℝ univ f)
     (hfmin : ∀ t, f 0 ≤ f t)
     (Φ : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ), I.prod 𝓘(ℝ)⟯ (M × ℝ))
-    (hmetric : Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ))) Φ =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ))) Φ =
       g.prod (euclideanMetric (E := ℝ)))
     (hheight : ∀ x, f (Φ x).2 = f x.2) :
     ∃ (φ : M ≃ₘ⟮I, I⟯ M) (ψ : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ),
-      Φ = φ.prodCongr ψ ∧ Diffeomorph.pullbackMetric g φ = g ∧
+      Φ = φ.prodCongr ψ ∧ DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g φ = g ∧
         (ψ = Diffeomorph.refl 𝓘(ℝ) ℝ ∞ ∨
           ψ = (ContinuousLinearEquiv.neg ℝ).toDiffeomorph) := by
   rcases isEmpty_or_nonempty M with hM | hM
@@ -379,7 +379,7 @@ theorem isometry_prod_real_eq_prodCongr_of_preserves_height
     · apply Diffeomorph.ext
       intro x
       exact isEmptyElim x.1
-    · rw [Diffeomorph.pullbackMetric_refl]
+    · rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
   · obtain ⟨y₀⟩ := hM
     have hsnd : ∀ (x : M × ℝ) (v : TangentSpace I x.1),
         (mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) Φ x
@@ -402,19 +402,19 @@ theorem isometry_prod_real_eq_prodCongr_of_preserves_height
         apply Diffeomorph.ext
         intro x
         exact hsplit x.1 x.2
-      rw [hΦ, Diffeomorph.pullbackMetric_prodCongr] at hmetric
+      rw [hΦ, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr] at hmetric
       apply SmoothRiemannianMetric.ext_inner
       intro y v w
       have h := congrArg (fun q : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ) =>
         q.inner (y, 0) (show TangentSpace (I.prod 𝓘(ℝ)) (y, 0) from (v, 0))
           (show TangentSpace (I.prod 𝓘(ℝ)) (y, 0) from (w, 0))) hmetric
       rw [SmoothRiemannianMetric.prod_inner, SmoothRiemannianMetric.prod_inner] at h
-      change (Diffeomorph.pullbackMetric g φ).inner y v w +
-          (Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) ψ).inner
+      change (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g φ).inner y v w +
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) ψ).inner
             (0 : ℝ) 0 0 =
         g.inner y v w + (euclideanMetric (E := ℝ)).inner (0 : ℝ) 0 0 at h
-      have hzψ : (Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) ψ).inner 0 0 0 = 0 := by
-        rw [Diffeomorph.pullbackMetric_inner]
+      have hzψ : (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) ψ).inner 0 0 0 = 0 := by
+        rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
         simp
       have hzE : (euclideanMetric (E := ℝ)).inner (0 : ℝ) 0 0 = 0 := by
         simp
@@ -440,14 +440,14 @@ theorem isometry_prod_real_eq_prodCongr_of_preserves_height
         linarith [hfmin (t / 2)]
       have hψ0 : ψ 0 = 0 := hfuniq (ψ 0) (hψf 0)
       have hψmetric :
-          Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) ψ =
+          DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) ψ =
             euclideanMetric := by
         apply SmoothRiemannianMetric.ext_inner
         intro r a b
         have h := congrArg (fun q : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ) =>
           q.inner (y₀, r) (show TangentSpace (I.prod 𝓘(ℝ)) (y₀, r) from (0, a))
             (show TangentSpace (I.prod 𝓘(ℝ)) (y₀, r) from (0, b))) hmetric
-        rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.prod_inner,
+        rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.prod_inner,
           SmoothRiemannianMetric.prod_inner] at h
         have hsnda : (mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) Φ (y₀, r) (0, a)).2 =
             mfderiv 𝓘(ℝ) 𝓘(ℝ) ψ r a := by
@@ -479,14 +479,14 @@ theorem isometry_prod_real_eq_prodCongr_of_preserves_height
             (show ℝ from (mfderiv 𝓘(ℝ) 𝓘(ℝ) ψ r) b) =
           inner ℝ (show ℝ from a) (show ℝ from b) at h
         rw [Real.inner_apply, Real.inner_apply] at h
-        rw [Diffeomorph.pullbackMetric_inner]
+        rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
         change inner ℝ (show ℝ from (mfderiv 𝓘(ℝ) 𝓘(ℝ) ψ r) a)
             (show ℝ from (mfderiv 𝓘(ℝ) 𝓘(ℝ) ψ r) b) =
           inner ℝ (show ℝ from a) (show ℝ from b)
         rw [Real.inner_apply, Real.inner_apply]
         simpa only [mul_comm] using h
       obtain ⟨ε, hε, haff⟩ :=
-        Diffeomorph.real_affine_of_pullbackMetric_eq_euclidean ψ hψmetric
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.real_affine_of_pullbackMetric_eq_euclidean ψ hψmetric
       have hψε : ∀ r, ψ r = ε * r := by
         intro r
         rw [haff r, hψ0]

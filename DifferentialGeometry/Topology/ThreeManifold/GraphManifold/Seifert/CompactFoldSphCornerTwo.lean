@@ -18,9 +18,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -265,6 +265,6 @@ theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
 
 end Spherical
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

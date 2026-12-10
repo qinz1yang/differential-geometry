@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped ContDiff Topology
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Normal
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ H] {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
@@ -49,7 +49,7 @@ theorem actualEmbeddingTangentCoordinate_eq (p x : Z)
     (DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv_symm_apply
       𝓘(ℝ, Fin k → ℝ) p x hx v).symm)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Normal
 
 namespace DifferentialGeometry.Geometry
 
@@ -67,7 +67,7 @@ def embeddingTangentCoordinates (k : ℕ) (Z : Set H)
 theorem embeddingTangentCoordinates_range (p x : Z)
     (hx : x ∈ (chartAt (Fin k → ℝ) p).source) :
     LinearMap.range (embeddingTangentCoordinates k Z p x).toLinearMap =
-      DifferentialGeometry.MetricGeometry.actualZeroSetTangentSpace k Z x := by
+      DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k Z x := by
   let D : (Fin k → ℝ) →L[ℝ] H :=
     mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) (Subtype.val : Z → H) x
   let e := DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv
@@ -79,7 +79,7 @@ theorem embeddingTangentCoordinates_range (p x : Z)
     change Function.Surjective (fun v => e.symm (l v))
     exact e.symm.surjective.comp l.surjective
   unfold embeddingTangentCoordinates
-  rw [DifferentialGeometry.MetricGeometry.actualEmbeddingTangentCoordinate_eq p x hx]
+  rw [DifferentialGeometry.Geometry.Normal.actualEmbeddingTangentCoordinate_eq p x hx]
   change LinearMap.range (D.toLinearMap.comp (e.symm.toLinearMap.comp l.toLinearMap)) = _
   exact LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr he)
 
@@ -88,7 +88,7 @@ theorem embeddingTangentCoordinates_injective
     (p x : Z) (hx : x ∈ (chartAt (Fin k → ℝ) p).source) :
     Function.Injective (embeddingTangentCoordinates k Z p x) := by
   unfold embeddingTangentCoordinates
-  rw [DifferentialGeometry.MetricGeometry.actualEmbeddingTangentCoordinate_eq p x hx]
+  rw [DifferentialGeometry.Geometry.Normal.actualEmbeddingTangentCoordinate_eq p x hx]
   exact ((hemb.isImmersion.mfderiv_injective (by simp) x).comp
     (DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv
       𝓘(ℝ, Fin k → ℝ) p x hx).symm.injective).comp
@@ -98,15 +98,15 @@ variable [FiniteDimensional ℝ H]
 
 def normalProjector (k : ℕ) (Z : Set H) [ChartedSpace (Fin k → ℝ) Z]
     (z : Z) : H →L[ℝ] H :=
-  (DifferentialGeometry.MetricGeometry.actualZeroSetTangentSpace k Z z)ᗮ.starProjection
+  (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k Z z)ᗮ.starProjection
 
 theorem normalProjector_eq_normalGram
     (hemb : IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H))
     (p x : Z) (hx : x ∈ (chartAt (Fin k → ℝ) p).source) :
     normalProjector k Z x =
-      DifferentialGeometry.MetricGeometry.normalGramProjector
+      DifferentialGeometry.Analysis.InnerProductSpace.normalGramProjector
         (embeddingTangentCoordinates k Z p x) := by
-  rw [DifferentialGeometry.MetricGeometry.normalGramProjector_eq_starProjection _
+  rw [DifferentialGeometry.Analysis.InnerProductSpace.normalGramProjector_eq_starProjection _
     (embeddingTangentCoordinates_injective hemb p x hx)]
   simp only [embeddingTangentCoordinates_range p x hx, normalProjector]
 
@@ -115,7 +115,7 @@ theorem contMDiff_normalProjector
     ContMDiff 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H →L[ℝ] H) ∞ (normalProjector k Z) ∧
       ∀ (p x : Z) (_hx : x ∈ (chartAt (Fin k → ℝ) p).source),
         normalProjector k Z x =
-          DifferentialGeometry.MetricGeometry.normalGramProjector
+          DifferentialGeometry.Analysis.InnerProductSpace.normalGramProjector
             (embeddingTangentCoordinates k Z p x) := by
   constructor
   · intro p
@@ -135,10 +135,10 @@ theorem contMDiff_normalProjector
     have hi := embeddingTangentCoordinates_injective hemb p p
       (mem_chart_source (Fin k → ℝ) p)
     have hg : ContDiffAt ℝ ∞
-        (DifferentialGeometry.MetricGeometry.normalGramProjector :
+        (DifferentialGeometry.Analysis.InnerProductSpace.normalGramProjector :
           (EuclideanSpace ℝ (Fin k) →L[ℝ] H) → H →L[ℝ] H)
         (embeddingTangentCoordinates k Z p p) :=
-      DifferentialGeometry.MetricGeometry.contDiffAt_normalGramProjector
+      DifferentialGeometry.Analysis.InnerProductSpace.contDiffAt_normalGramProjector
         contDiffAt_id hi
     apply (hg.contMDiffAt.comp p ha).congr_of_eventuallyEq
     filter_upwards [(chartAt (Fin k → ℝ) p).open_source.mem_nhds

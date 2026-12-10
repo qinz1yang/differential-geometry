@@ -13,19 +13,18 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.N
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,7 +41,7 @@ theorem exists_operatorFieldComposition_covariantJetNormSq_two_bound
         covariantJetNormSq (I := I) (M := M) g 2 Φ ≤ X ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 2 W ≤ Y ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
         (C * X * Y) ^ 2 := by
   obtain ⟨K, hK, happ⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g p r c
   let C : ℝ := Real.sqrt K
@@ -74,8 +73,8 @@ theorem exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound
         covariantJetNormSq (I := I) (M := M) g 2 WT ≤ WB ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 2 (WT - WU) ≤ WD ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g p r c ΦT WT -
-            ccOperatorFieldComp (I := I) (M := M) g p r c ΦU WU) ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c ΦT WT -
+            DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c ΦU WU) ≤
         (C * (FD * WB + FB * WD)) ^ 2 := by
   obtain ⟨C₀, hC₀, happ⟩ :=
     exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g p r c
@@ -84,9 +83,9 @@ theorem exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound
   intro ΦT ΦU WT WU FD FB WB WD hFD hFB hWB hWD
     hΦdiff hΦU hWT hWdiff
   let X : SmoothCcTensor g p c :=
-    ccOperatorFieldComp (I := I) (M := M) g p r c (ΦT - ΦU) WT
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c (ΦT - ΦU) WT
   let Y : SmoothCcTensor g p c :=
-    ccOperatorFieldComp (I := I) (M := M) g p r c ΦU (WT - WU)
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c ΦU (WT - WU)
   let x : ℝ := C₀ * FD * WB
   let y : ℝ := C₀ * FB * WD
   have hx0 : 0 ≤ x := mul_nonneg (mul_nonneg hC₀ hFD) hWB
@@ -96,9 +95,9 @@ theorem exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound
   have hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ y ^ 2 := by
     simpa only [Y, y] using happ ΦU (WT - WU) FB WD hFB hWD hΦU hWdiff
   have hsplit :
-      ccOperatorFieldComp (I := I) (M := M) g p r c ΦT WT -
-          ccOperatorFieldComp (I := I) (M := M) g p r c ΦU WU = X + Y := by
-    simp only [X, Y, operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
+      DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c ΦT WT -
+          DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c ΦU WU = X + Y := by
+    simp only [X, Y, DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_sub_left, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
     module
   rw [hsplit]
   refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y).trans ?_
@@ -123,8 +122,8 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 theorem exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -135,7 +134,7 @@ theorem exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound
         (∀ (x : M) (u v : TangentSpace I x),
           gm.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ →
         covariantJetNormSq (I := I) (M := M) g 2
             (ricciCometricFourTraceCoefficient (I := I) g gm) ≤ B ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, hbdd⟩ :=
@@ -146,7 +145,7 @@ theorem exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound
   refine ⟨ρ, B, hρ, Real.sqrt_nonneg _, ?_⟩
   intro P gm htie hPn
   have hF : covariantJetNormSq (I := I) (M := M) g 2
-      (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) ≤ C ^ 2 := by
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g gm) ≤ C ^ 2 := by
     rw [pure_eq]
     exact hbdd P gm htie hPn
   rw [ricciCometricFourTraceCoefficient_eq_reindex_combination

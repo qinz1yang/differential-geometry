@@ -19,13 +19,13 @@ open Set Topology Manifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 private theorem contMDiff_sphereToThreeBall :
     letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
@@ -35,27 +35,27 @@ private theorem contMDiff_sphereToThreeBall :
   let thisSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
   refine (ContMDiff.iff_comp_isImmersion E.ball_induced.isImmersion).mpr ?_
   exact ⟨Topology.Manifold.sphereToThreeBall.continuous,
-    (isSmoothEmbedding_coe_sphere (E := ThreeSpace) (n := 2)).contMDiff⟩
+    (isSmoothEmbedding_coe_sphere (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).contMDiff⟩
 
-private theorem injective_mfderiv_sphereToThreeBall (x : Sphere 2) :
+private theorem injective_mfderiv_sphereToThreeBall (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
     letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
     Function.Injective (mfderiv (𝓡 2) (𝓡∂ 3) Topology.Manifold.sphereToThreeBall x) := by
   let thisBall : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   let thisSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
-  have hinj := ((isSmoothEmbedding_coe_sphere (E := ThreeSpace) (n := 2)).isImmersion.isImmersionAt
+  have hinj := ((isSmoothEmbedding_coe_sphere (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).isImmersion.isImmersionAt
     x).mfderiv_injective (by simp)
-  have heq : (Subtype.val : Sphere 2 → ThreeSpace) =
-      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) ∘ Topology.Manifold.sphereToThreeBall := rfl
+  have heq : (Subtype.val : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∘ Topology.Manifold.sphereToThreeBall := rfl
   rw [heq, mfderiv_comp x (E.ball_induced.contMDiff.mdifferentiableAt (by simp))
     (E.contMDiff_sphereToThreeBall.mdifferentiableAt (by simp))] at hinj
   exact Function.Injective.of_comp hinj
 
 private theorem capBoundary_isSmoothEmbedding (b : E.trace.tubes.Boundary) :
-    IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (E.trace.capping.cap b ∘ Topology.Manifold.sphereToThreeBall) := by
+    IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (E.trace.capping.cap b ∘ Topology.Manifold.sphereToThreeBall) := by
   let thisBall : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   let thisSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
-  have hsm : ContMDiff (𝓡 2) ThreeModel ∞ (E.trace.capping.cap b ∘ Topology.Manifold.sphereToThreeBall) :=
+  have hsm : ContMDiff (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (E.trace.capping.cap b ∘ Topology.Manifold.sphereToThreeBall) :=
     (E.cap_smooth b).contMDiff.comp E.contMDiff_sphereToThreeBall
   refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
     (by simp) hsm ?_, ?_⟩
@@ -70,8 +70,8 @@ private theorem capBoundary_isSmoothEmbedding (b : E.trace.tubes.Boundary) :
 
 theorem childSeamSphere_isSmoothEmbedding (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) : E.seamSphereSmoothlyEmbedded c b := by
-  let thisChart : ChartedSpace ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
-  let thisSmooth : IsManifold ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
+  let thisChart : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
+  let thisSmooth : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
   let inclusion : SmoothCutCapTransition.ChildCarrier c → Q.Carrier ⊕ D.Carrier := fun q => Sum.inl q.1
   have heq : inclusion ∘ E.childSeamSphere c b =
       E.presentation ∘ (E.trace.capping.cap b.1 ∘ Topology.Manifold.sphereToThreeBall) := by
@@ -81,55 +81,55 @@ theorem childSeamSphere_isSmoothEmbedding (c : ConnectedComponents Q.Carrier)
     rw [E.presentation_eq]
     exact (congrArg (fun q : SmoothCutCapTransition.ChildCarrier c => (Sum.inl q.1 : Q.Carrier ⊕ D.Carrier))
       (E.childCap_boundary_eq c b y).symm).trans (E.childCapFun_eq c b _).symm
-  have hcomp : IsSmoothEmbedding (𝓡 2) ThreeModel ∞
+  have hcomp : IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (inclusion ∘ E.childSeamSphere c b) := by
     rw [heq]
     exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp
-      (𝓡 2) ThreeModel _ (E.capBoundary_isSmoothEmbedding b.1) E.presentation
-  have hsm : ContMDiff (𝓡 2) ThreeModel ∞ (E.childSeamSphere c b) := by
+      (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ (E.capBoundary_isSmoothEmbedding b.1) E.presentation
+  have hsm : ContMDiff (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (E.childSeamSphere c b) := by
     apply (ContMDiff.subtypeVal_comp_iff (Q.componentOpen c) _).mp
     exact contMDiff_of_contMDiff_inl hcomp.contMDiff
-  have hi : ContMDiff ThreeModel ThreeModel ∞ inclusion :=
+  have hi : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ inclusion :=
     ContMDiff.inl.comp (contMDiff_subtype_val (U := Q.componentOpen c))
   exact hcomp.of_comp (by simp) hsm hi
 
 theorem nonempty_smoothTwoSidedCollar_of_seamSphereSmoothlyEmbedded
     (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
     (h : E.seamSphereSmoothlyEmbedded c b) :
-    letI : ChartedSpace ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
-    letI : IsManifold ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
+    letI : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
     Nonempty (DifferentialGeometry.Topology.SmoothTwoSidedCollar
-      (𝓡 2) ThreeModel fun y : Sphere 2 => E.childSeamSphere c b y) := by
-  let thisChart : ChartedSpace ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
-  let thisSmooth : IsManifold ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
+      (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => E.childSeamSphere c b y) := by
+  let thisChart : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
+  let thisSmooth : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
   exact DifferentialGeometry.Topology.exists_smoothTwoSidedCollar_of_smoothSphereEmbedding
-    (fun y : Sphere 2 => E.childSeamSphere c b y) h
+    (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => E.childSeamSphere c b y) h
 
 theorem nonempty_twoSidedCollar_of_seamSphereSmoothlyEmbedded
     (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
     (h : E.seamSphereSmoothlyEmbedded c b) :
-    letI : ChartedSpace ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
-    letI : IsManifold ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
-    Nonempty (DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
-      fun y : Sphere 2 => E.childSeamSphere c b y) := by
-  let thisChart : ChartedSpace ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
-  let thisSmooth : IsManifold ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
+    letI : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
+    Nonempty (DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
+      fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => E.childSeamSphere c b y) := by
+  let thisChart : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
+  let thisSmooth : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
   obtain ⟨h⟩ := E.nonempty_smoothTwoSidedCollar_of_seamSphereSmoothlyEmbedded c b h
   exact ⟨DifferentialGeometry.Topology.SmoothTwoSidedCollar.toTwoSidedCollar h⟩
 
 theorem nonempty_smoothTwoSidedCollar_childSeamSphere
     (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    letI : ChartedSpace ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
-    letI : IsManifold ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
+    letI : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
     Nonempty (DifferentialGeometry.Topology.SmoothTwoSidedCollar
-      (𝓡 2) ThreeModel fun y : Sphere 2 => E.childSeamSphere c b y) :=
+      (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => E.childSeamSphere c b y) :=
   E.nonempty_smoothTwoSidedCollar_of_seamSphereSmoothlyEmbedded c b
     (E.childSeamSphere_isSmoothEmbedding c b)
 
 theorem nonempty_twoSidedCollar_childSeamSphere
     (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    Nonempty (DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
-      fun y : Sphere 2 => E.childSeamSphere c b y) :=
+    Nonempty (DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
+      fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => E.childSeamSphere c b y) :=
   E.nonempty_twoSidedCollar_of_seamSphereSmoothlyEmbedded c b
     (E.childSeamSphere_isSmoothEmbedding c b)
 
@@ -162,6 +162,6 @@ theorem childCoreCapCoverExists_of_childCoreCapCover
   intro c hpar
   exact hassembly c hpar (E.nonempty_twoSidedCollar_childSeamSphere c)
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

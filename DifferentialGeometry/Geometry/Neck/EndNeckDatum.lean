@@ -13,11 +13,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.RicciFlow.StandardCap
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 abbrev EndNeckDatum.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev EndNeckDatum.S2 := Metric.sphere (0 : EndNeckDatum.E3) 1
 local instance EndNeckDatum.instFactEqNatFinrankRealE3OfNat : Fact (Module.finrank ℝ EndNeckDatum.E3 = 3) := ⟨by simp⟩
@@ -81,15 +80,15 @@ theorem endNeckMap_norm {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
     (by simp only [shift, cylinderAxialDiffeomorph_apply, one_mul])
 
 theorem endNeckMap_scalar {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
-    (q : bufferedCylinder δ) : metricScalarAt StandardCap.metric (endNeckMap r δ q) = 1 := by
-  apply StandardCap.metricScalarAt_cylindrical
+    (q : bufferedCylinder δ) : metricScalarAt Neck.metric (endNeckMap r δ q) = 1 := by
+  apply Neck.metricScalarAt_cylindrical
   change transitionEnd ≤ ‖euclideanPolarMap (shift r δ q)‖
   rw [euclideanPolarMap_norm_of_pos (transitionEnd_pos.trans (shift_end hr q))]
   exact (shift_end hr q).le
 
 theorem end_tensor {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
     (q : bufferedCylinder δ) (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
-    StandardCap.metric.inner (endNeckMap r δ q)
+    Neck.metric.inner (endNeckMap r δ q)
       (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) (endNeckMap r δ) q v)
     (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) (endNeckMap r δ) q w) = (referenceMetric δ).inner q v w := by
   rw [end_derivative, end_derivative]
@@ -99,7 +98,7 @@ theorem end_tensor {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
   have hmetric := congrArg
     (fun g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (EndNeckDatum.S2 × ℝ) => g.inner (q : EndNeckDatum.S2 × ℝ) v w)
     (pullback_cylinderMetric_cylinderAxialDiffeomorph gS r 1 (by norm_num))
-  have hpull := Diffeomorph.pullbackMetric_inner (cylinderMetric gS)
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (cylinderMetric gS)
     (cylinderAxialDiffeomorph (I := 𝓡 2) r 1 (by norm_num))
     (q : EndNeckDatum.S2 × ℝ) v w
   have htransport := hpull.symm.trans hmetric
@@ -128,15 +127,15 @@ theorem end_tensor {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
 
 def endNeckDatum (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (side : Bool) :
-    normalizedDatum StandardCap.metric (r • (spherePoint : EndNeckDatum.E3)) δ k := by
+    normalizedDatum Neck.metric (r • (spherePoint : EndNeckDatum.E3)) δ k := by
   have hc : endNeckMap r δ (cylinderCenter δ hδ) = r • (spherePoint : EndNeckDatum.E3) := by
     rw [endNeckMap_apply]; simp only [cylinderCenter, add_zero]
-  have hscalar : metricScalarAt StandardCap.metric (r • (spherePoint : EndNeckDatum.E3)) = 1 := by
+  have hscalar : metricScalarAt Neck.metric (r • (spherePoint : EndNeckDatum.E3)) = 1 := by
     rw [← hc]; exact endNeckMap_scalar hr _
-  have hp : 0 < metricScalarAt StandardCap.metric (r • (spherePoint : EndNeckDatum.E3)) := by rw [hscalar]; norm_num
+  have hp : 0 < metricScalarAt Neck.metric (r • (spherePoint : EndNeckDatum.E3)) := by rw [hscalar]; norm_num
   have hloc := isLocalDiffeomorph_of_injective_mfderiv (endNeckMap r δ) (end_smooth r δ)
     (end_immersion hr) (by simp)
-  have he : pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric _ hp StandardCap.metric)
+  have he : pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric _ hp Neck.metric)
       (endNeckMap r δ) hloc (end_injective hr) = referenceMetric δ := by
     apply SmoothRiemannianMetric.ext_inner
     intro q v w
@@ -154,7 +153,7 @@ def endNeckDatum (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
       retainedSide := side
       error_lt := ?_ }
   change metricDerivENormSupOn (controlledCylinder δ) k
-    (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric _ hp StandardCap.metric)
+    (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric _ hp Neck.metric)
       (endNeckMap r δ) hloc (end_injective hr)) (referenceMetric δ) (referenceMetric δ) < _
   rw [he, metricDerivENormSupOn_self]
   exact ENNReal.ofReal_pos.mpr hδ
@@ -171,7 +170,7 @@ theorem endNeckDatum_normalizedMetric (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1
   rw [normalizedDatum.normalizedMetric_inner]
   have hc : endNeckMap r δ (cylinderCenter δ hδ) = r • (spherePoint : EndNeckDatum.E3) := by
     rw [endNeckMap_apply]; simp only [cylinderCenter, add_zero]
-  have hscalar : metricScalarAt StandardCap.metric (r • (spherePoint : EndNeckDatum.E3)) = 1 := by
+  have hscalar : metricScalarAt Neck.metric (r • (spherePoint : EndNeckDatum.E3)) = 1 := by
     rw [← hc]; exact endNeckMap_scalar hr _
   rw [hscalar, one_mul]
   exact end_tensor hr q v w
@@ -179,4 +178,4 @@ theorem endNeckDatum_normalizedMetric (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1
 theorem endNeckDatum_retainedSide (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (side : Bool) :
     (endNeckDatum r δ hδ hδ1 hr k side).retainedSide = side := rfl
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

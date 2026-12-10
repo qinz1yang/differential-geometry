@@ -6,14 +6,12 @@ public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Topology Metric
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Geometry.Connection.CovariantGradient
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 section NormedSpaceModel
 
@@ -52,6 +50,6 @@ omit [I.Boundaryless] in
 
 end NormedSpaceModel
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 end

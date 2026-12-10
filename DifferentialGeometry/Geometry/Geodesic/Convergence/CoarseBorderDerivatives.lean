@@ -27,13 +27,13 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Source
 
@@ -52,7 +52,7 @@ theorem exists_mem_finiteMinimizingDirectionsTo_of_riemannianEDistOf
     change edist a b = riemannianEDistOf g a b
     rw [edist_dist, hmetric]⟩
   exact (@ContMDiffRiemannianMetric.finiteMinimizingDirectionsTo_nonempty_isCompact _ _ _ _ _ _ _ _
-    _ _ _ _ _ hRB hRM ⊤ _ g le_top (isMetricNorm_of_riemannianBundle g) _ hS hSne x).1
+    _ _ _ _ _ hRB hRM ⊤ _ g le_top (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle g) _ hS hSne x).1
 
 end Source
 
@@ -250,7 +250,7 @@ theorem eventually_abs_mvfderiv_comp_sub_model_le [∀ i, CompleteSpace (M i)]
       ∃ a ∈ A i ∩ ball (j i q) (190 * Δ), dist (Q i a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
     (hsec : ∀ i, letI : RiemannianBundle (fun x : M i => TangentSpace I x) :=
         ⟨(g i).toRiemannianMetric⟩
-      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt
+      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt
         (g i) z (-k ^ 2))
     (hhgt : ∀ h' : ℝ, h < h' → ∀ᶠ i in atTop, ∀ x ∈ ball q (100 * Δ),
       |(Q i (j i x)).snd - dist (Φ x).snd z₀| ≤ h' * Δ)
@@ -316,7 +316,7 @@ theorem eventually_abs_mvfderiv_comp_sub_model_le [∀ i, CompleteSpace (M i)]
   have e2u := hcmpi x hxC u u
   rw [hdu, hvi.1] at e2u
   have e3 := hGgrad x ht hr1x hr2x v hv X
-  have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le G x (u - v) X
+  have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le G x (u - v) X
   have hGX := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G x X
   have hGu := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G x u
   set s := Real.sqrt (G.inner x X X) with hs
@@ -335,4 +335,4 @@ theorem eventually_abs_mvfderiv_comp_sub_model_le [∀ i, CompleteSpace (M i)]
 
 end Row
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

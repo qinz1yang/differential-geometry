@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open Set Filter Manifold Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set Filter Manifold Bundle DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric.Family
@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
 theorem eventually_comparison_of_window [CompactSpace M]
-    (G : ℝ → SmoothRiemannianMetric I M) (D : RealTimeInterval) (hG : MetricFamilySmoothOn D G)
+    (G : ℝ → SmoothRiemannianMetric I M) (D : Analysis.TimeInterval.RealTimeInterval) (hG : MetricFamilySmoothOn D G)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJD : J ⊆ D.carrier) {t₀ : ℝ} (ht₀ : t₀ ∈ J)
     (f : ℝ × M → M) (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ f (J ×ˢ univ))
     (hid : ∀ x, f (t₀, x) = x) {ε : ℝ} (hε : 0 < ε) :
@@ -29,7 +29,7 @@ theorem eventually_comparison_of_window [CompactSpace M]
             (mfderiv I I (fun x => f (s, x)) p w) ∧
       (G s).inner (f (s, p)) (mfderiv I I (fun x => f (s, x)) p w)
           (mfderiv I I (fun x => f (s, x)) p w) ≤ Real.exp ε * (G t₀).inner p w w := by
-  filter_upwards [DifferentialGeometry.Geometry.Curvature.eventually_uniform_pullback_comparison
+  filter_upwards [DifferentialGeometry.Geometry.Metric.Family.eventually_uniform_pullback_comparison
     (I := I) (M := M) G D hG hJ hJD ht₀ f hf hid hε] with s hs p w
   constructor
   · have hexp : Real.exp ε * Real.exp (-ε) = 1 := by

@@ -24,25 +24,25 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [CompactSpace M]
 
-private theorem exists_abs_ricciTensor_le {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+private theorem exists_abs_ricciTensor_le {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a b : ℝ} (hcar : Icc a b ⊆ D.carrier) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a b, ∀ z : M, ∀ ξ : TangentSpace I z,
       |ricciTensor (S.metric t) z ξ ξ| ≤ K * (S.metric t).inner z ξ ξ := by
-  obtain ⟨K, hK, hbound⟩ := exists_tensor_quadratic_bound_on_compact
+  obtain ⟨K, hK, hbound⟩ := DifferentialGeometry.Geometry.Metric.Family.exists_tensor_quadratic_bound_on_compact
     S.metric (fun t y => S.ricci t y) isCompact_Icc isCompact_univ
     (hS.smoothMetric.metricTensor_cont.mono hcar) (hS.ricciCont.mono hcar)
   refine ⟨K, hK, fun t ht z ξ => ?_⟩
   have hquad : tensorQuadraticForm (S.ricci t z) ξ = ricciTensor (S.metric t) z ξ ξ := by
-    simp only [tensorQuadraticForm, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [tensorQuadraticForm, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     convert metricRicciAt_apply_eq_ricciTensor (S.metric t) z ξ ξ using 2
     funext i
     fin_cases i <;> rfl
   rw [← hquad]
   exact hbound t ht z (mem_univ z) ξ
 
-theorem edist_lt_near_right_of_regular {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+theorem edist_lt_near_right_of_regular {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a b : ℝ} (hab : a < b) (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (p q : M) {X : ℝ≥0∞} (hX : riemannianEDistOf (S.metric b) p q < X) :
     ∃ s₁ : ℝ, s₁ < b ∧ ∀ s ∈ Icc s₁ b, riemannianEDistOf (S.metric s) p q < X := by

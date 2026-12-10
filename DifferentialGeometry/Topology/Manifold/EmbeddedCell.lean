@@ -14,9 +14,9 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open CellAttachment
+open DifferentialGeometry.Topology.VanKampen
 
-namespace EmbeddedCell
+namespace Manifold
 
 def embeddedCellInteriorImage {n : ℕ} {M : Type u}
     (c : ClosedCell n → M) : Set M :=
@@ -217,9 +217,9 @@ theorem fundamentalGroup_cellAdjunctionLower_bijective_of_three_le
   exact (fundamentalGroup_outerInclusion_bijective_everywhere_of_three_le hn φ hφ (k x)).comp
     (fundamentalGroup_outerLower_bijective n φ hφ x)
 
-end EmbeddedCell
+end Manifold
 
-open EmbeddedCell
+open DifferentialGeometry.Topology.Manifold
 
 theorem fundamental_group_embedded_cell_complement_inclusion_bijective
     {n : ℕ} (hn : 3 ≤ n) {M : Type u} [TopologicalSpace M] [T2Space M]

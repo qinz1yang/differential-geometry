@@ -5,8 +5,8 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 public section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Algebra
+
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
@@ -35,5 +35,5 @@ theorem tracePairing_basis_independent
       refine Finset.sum_congr rfl fun j _ => ?_
       exact hT (b'.coord j) (b' j)
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Algebra

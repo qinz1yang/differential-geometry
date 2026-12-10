@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
@@ -23,7 +23,7 @@ universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def PreparedGeometricObservationExtension
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
     (p₀ : CutoffParameters) (δb ρb : ℝ) : Prop :=
     ∀ (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (p : CutoffParameters)
@@ -49,10 +49,10 @@ def PreparedGeometricObservationExtension
       K.IsCanonicalCutoffRecordFamily pB δbound ρbound fine ∧
       (∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
       ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
         (_hrecK : RecordHypFar (5 / 4) K fine)
@@ -123,11 +123,11 @@ open Set
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 universe u
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 def ReservedBefore (ε C1 C2 ν q t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → q < G.flow.scalar t y →
@@ -241,7 +241,7 @@ theorem reservedContinuation_ball_volume_lower_bound {ε C1 C2 C1s C2s qcan qs �
       qs < G.flow.scalar t y → ∀ r : ℝ, 0 < r →
       r^4 * normSq0S (G.flow.metric t) y 4
         (metricRm04At (G.flow.metric t) y) ≤ 1 →
-      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier
+      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier
         (G.flow.metric t) (riemannianBallOf (G.flow.metric t) y r) := by
   have hend := canonicalBefore_end_of_continuation_reserved G N hN hNa hcont
   obtain ⟨k,hk,hball⟩ := exists_ball_volume_of_reservedCanonicalWitness.{u} ε C1s C2s ν hν

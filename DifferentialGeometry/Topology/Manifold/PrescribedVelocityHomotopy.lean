@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 
+open DifferentialGeometry.Geometry.Geodesic.Equation
+
 public section
 
 set_option autoImplicit false
@@ -24,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 theorem exists_homotopy_with_prescribed_initial_velocity
     (g : SmoothRiemannianMetric I M)
@@ -51,7 +53,7 @@ theorem exists_homotopy_with_prescribed_initial_velocity
   have hX : ContMDiff I.tangent I.tangent.tangent ∞
       (fun q : TangentBundle I M =>
         (⟨q, X q⟩ : TangentBundle I.tangent (TangentBundle I M))) := by
-    exact hpsi.smul_section (contMDiff_geodesicVectorField (I := I) g)
+    exact hpsi.smul_section (DifferentialGeometry.Geometry.Geodesic.Flow.contMDiff_geodesicVectorField (I := I) g)
   have hXc : IsCompact (tsupport X) := by
     change HasCompactSupport (psi • geodesicVectorField (I := I) g)
     exact hpsic.smul_right
@@ -156,7 +158,7 @@ theorem exists_homotopy_with_prescribed_initial_velocity
             geodesicVectorFieldChart (I := I) g (γ t) (c u) := by
           change psi (c u) • geodesicVectorField (I := I) g (c u) = _
           rw [hpsiu, one_smul]
-          exact (geodesicVectorFieldChart_eq_geodesicVectorField
+          exact (DifferentialGeometry.Geometry.Geodesic.Flow.geodesicVectorFieldChart_eq_geodesicVectorField
             (I := I) g (γ t) hsrcu).symm
         rw [hXu] at hu
         exact hu

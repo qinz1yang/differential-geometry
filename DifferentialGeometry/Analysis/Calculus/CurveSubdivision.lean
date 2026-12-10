@@ -62,7 +62,7 @@ theorem exists_strict_subdivision_positive_functionals
   let r' : Fin (m + 1) → ℝ := fun i => r i
   have hr'mono : Monotone r' := fun i j hij => hrmono hij
   obtain ⟨n, t, q, ht, _, ht0, htlast, hseg⟩ :=
-    DifferentialGeometry.Geometry.exists_strict_subdiv r' hr'mono
+    DifferentialGeometry.Topology.Order.exists_strict_subdiv r' hr'mono
   have hta : t 0 = a := ht0.trans hr0
   have htb : t (Fin.last n) = b := htlast.trans (hm m le_rfl)
   have hn : 0 < n := by

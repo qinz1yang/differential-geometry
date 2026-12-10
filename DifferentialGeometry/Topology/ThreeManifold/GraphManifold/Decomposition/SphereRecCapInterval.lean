@@ -59,7 +59,7 @@ theorem snd_eq_of_isBoundaryPoint_sphereIcc
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 section Interval
@@ -231,7 +231,7 @@ theorem exists_capUnion_ballPiece
         (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) x) :=
       ((isSmoothEmbedding_closedCell_inclusion 2).isImmersion.isImmersionAt _).mfderiv_injective
         (by simp)
-    exact DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective (V := EuclideanSpace ℝ (Fin 3)) hinjv
+    exact DifferentialGeometry.Analysis.FiniteDimensional.bijective_of_injective (V := EuclideanSpace ℝ (Fin 3)) hinjv
   have hfi : Injective f := by
     intro x y h
     have h' : A x.val = A y.val := D.symm.injective (Subtype.ext h)
@@ -315,7 +315,7 @@ end SphereCutCapped
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem face_subset_interior (f : Fin D.faceCount) (hf : ∀ i, D.faceKind f ≠ .external i) :
     D.face f ⊆ W.interior := by

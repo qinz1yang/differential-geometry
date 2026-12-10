@@ -16,7 +16,7 @@ open scoped InnerProductSpace Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -121,8 +121,8 @@ theorem ricci_eq_smul_metric_of_traceFreeRicciNormSq_eq_zero
     _ = l1 * g.inner x v w := by simp
     _ = (ricciEigenScalar3 l1 l2 l3 / 3) * g.inner x v w := by rw [hscalar_l1]
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology in
-theorem ricci_eq_of_normSq_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+open DifferentialGeometry.Topology.Manifold.Background in
+theorem ricci_eq_of_normSq_le {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (x : M)
     (h : normSq0S g x 2 (metricRicciAt g x) ≤ (metricScalarAt g x) ^ 2 / 3) :
@@ -132,11 +132,11 @@ theorem ricci_eq_of_normSq_le {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
   intro v w
   let Ric := metricRicciAt g x
   have hdimT : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
     simp
   have hsym : RicciSymAt (I := ThreeModel) Ric := fun X Y => metricRicciAt_symm g x X Y
   obtain ⟨basis, l1, l2, l3, horth, hdiag⟩ := ricciEigen3 (I := ThreeModel) g Ric hdimT hsym
-  have hinv : MetricInverseInBasis (I := ThreeModel) g x basis delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := ThreeModel) g x basis delta3 :=
     orthonormal_invBasis3 (I := ThreeModel) g basis horth
   have hdiagComp := hdiag.2
   simp only [ricciCompAt_apply] at hdiagComp
@@ -222,7 +222,7 @@ theorem constantPositiveSectionalCurvatureMetric_of_einstein_of_pos_scalar
       metricRicciAt_symm (I := I) g x
     rcases ricciEigen3 (I := I) g (metricRicciAt g x) hdimT hsym with
       ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩
-    have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
       orthonormal_invBasis3 (I := I) g basis horth
     exact dScalar_zero_ein3_at (I := I) g basis delta3 hinv hRic X
   rcases metricScalar_const_of_dScalar_zero (I := I) g hdScalar with ⟨R0, hR0_metric⟩

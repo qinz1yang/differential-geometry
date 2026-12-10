@@ -8,7 +8,6 @@ public import Mathlib.Topology.UniformSpace.OfCompactT2
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -29,8 +28,8 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem scalar_uniform
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {epsilon : Real} (hepsilon : 0 < epsilon) :
     ∀ᶠ t in 𝓝 (T : Real), ∀ x : M,

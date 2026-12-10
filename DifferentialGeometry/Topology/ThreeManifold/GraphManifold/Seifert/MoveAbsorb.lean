@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem kind_eq_withBoundary_of_isBoundaryPoint {C : CompactCarrier.{u}} {x : C.Carrier}
     (hx : C.model.IsBoundaryPoint x) : C.kind = .withBoundary := by
@@ -223,7 +223,7 @@ theorem IsAbsorbSeam.isConnected_region {j : Fin E.toTorus.pairing.count} {b : B
     (h : E.IsAbsorbSeam j b) (hext : ∀ i, E.toTorus.externalPiece i ∉ E.toTorus.seamPair j) :
     IsConnected (Set.range (E.toTorus.restrictMap (E.toTorus.seamPair j)) \
       E.toTorus.crossingSurface (E.toTorus.seamPair j)) :=
-  DifferentialGeometry.Topology.TorusPresentation.isConnected_region_seamPair E.toTorus j
+  DifferentialGeometry.Topology.ThreeManifold.isConnected_region_seamPair E.toTorus j
     (fun k hl hr => h.eq_of_internal (k := k) hl hr) hext
 
 variable (E)
@@ -334,12 +334,12 @@ theorem absorbContraction_card_ownedSide_last :
 end Absorb
 
 def absorbPresentation {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count) (b : Bool)
-    (h : E.IsAbsorbSeam j b) : TorusPresentation (NoCuts.carrier Q) :=
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (j : Fin E.toTorus.pairing.count) (b : Bool)
+    (h : E.IsAbsorbSeam j b) : TorusPresentation (Geometrization.carrier Q) :=
   E.absorbContraction j b h (TorusPresentation.externalPiece_not_mem_of_closed _ _)
 
 theorem absorbPresentation_pairing_count {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count) (b : Bool)
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (j : Fin E.toTorus.pairing.count) (b : Bool)
     (h : E.IsAbsorbSeam j b) : (E.absorbPresentation j b h).pairing.count + 1 = E.complexity :=
   E.absorbContraction_pairing_count j b h _
 
@@ -348,9 +348,9 @@ end ElementaryPresentation
 open ElementaryPresentation
 
 def AbsorbContractionElementary : Prop :=
-  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q))
+  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsAbsorbSeam j b),
-      ∃ E' : ElementaryPresentation (NoCuts.carrier Q),
+      ∃ E' : ElementaryPresentation (Geometrization.carrier Q),
         E'.complexity = (E.absorbPresentation j b h).pairing.count
 
 theorem moveAbsorb_of_absorbContractionElementary (hA : AbsorbContractionElementary.{u}) :
@@ -376,7 +376,7 @@ def ContractionRecollar : Prop :=
       Fintype.card ((E.toTorus.contract S hext hk hconn).OwnedSide
         (E.toTorus.contractLast S hext hk hconn)) = k →
       ∀ B : PlanarBase.{u} k, Nonempty ((B.surface.Carrier × Circle) ≃ₘ⟮
-        (SurfaceModel.model B.surface.kind).prod (𝓡 1),
+        (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
           (E.toTorus.contract S hext hk hconn).cutCarrier.model⟯
             (E.toTorus.contract S hext hk hconn).components.piece
               (E.toTorus.contractLast S hext hk hconn)) →
@@ -399,4 +399,4 @@ theorem moveAbsorb_of_mergedSolidTorus_of_contractionRecollar (hM : MergedSolidT
   moveAbsorb_of_absorbContractionElementary
     (absorbContractionElementary_of_mergedSolidTorus_of_contractionRecollar hM hR)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

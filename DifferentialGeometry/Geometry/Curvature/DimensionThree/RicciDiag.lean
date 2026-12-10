@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]

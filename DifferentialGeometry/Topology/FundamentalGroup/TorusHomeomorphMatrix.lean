@@ -8,7 +8,6 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Topology
 open scoped ContinuousMap Matrix
 
 namespace DifferentialGeometry.Topology

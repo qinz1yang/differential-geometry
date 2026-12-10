@@ -10,10 +10,9 @@ noncomputable section
 
 open Set Function Filter Manifold Bundle FiberBundle
 open scoped Topology Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -232,7 +231,7 @@ theorem covDerivAlong_mixed_eq_of_torsion_free
       (by simp)
   have hZL : zL =ᶠ[𝓝 s] secL := by
     filter_upwards [hopenL, hmdL] with r hr hmd
-    have h := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    have h := ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       (I := I) hmd p (t := t) hr
     have harg : (mfderiv 𝓘(ℝ, ℝ) I (fun v : ℝ => F r v) t) ot =
         (mfderiv 𝓘(ℝ, ℝ) I (fun v : ℝ => F r v) t)
@@ -240,7 +239,7 @@ theorem covDerivAlong_mixed_eq_of_torsion_free
     simpa [e, γL, ZL, zL, secL, Function.comp_def, harg] using h
   have hZR : zR =ᶠ[𝓝 t] secR := by
     filter_upwards [hopenR, hmdR] with r hr hmd
-    have h := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    have h := ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       (I := I) hmd p (t := s) hr
     have harg : (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F u r) s) os =
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F u r) s)
@@ -257,12 +256,12 @@ theorem covDerivAlong_mixed_eq_of_torsion_free
   have hLderiv : HasDerivAt secL
       (fderiv ℝ (fderiv ℝ (fun q : ℝ × ℝ => extChartAt I p (G q))) (s, t) (1, 0) (0, 1)) s := by
     simpa only [secL, fderiv_apply_one_eq_deriv] using
-      (TwoParameterDerivative.hasDerivAt_partial_snd (F := fun r v => extChartAt I p (G (r, v)))
+      (Comparison.Variation.Coordinates.hasDerivAt_partial_snd (F := fun r v => extChartAt I p (G (r, v)))
         s t (by simpa only [G] using hchart2))
   have hRderiv : HasDerivAt secR
       (fderiv ℝ (fderiv ℝ (fun q : ℝ × ℝ => extChartAt I p (G q))) (s, t) (0, 1) (1, 0)) t := by
     simpa only [secR, fderiv_apply_one_eq_deriv] using
-      (TwoParameterDerivative.hasDerivAt_partial_fst (F := fun u v => extChartAt I p (G (u, v)))
+      (Comparison.Variation.Coordinates.hasDerivAt_partial_fst (F := fun u v => extChartAt I p (G (u, v)))
         s t (by simpa only [G] using hchart2))
   have hsymm : fderiv ℝ (fderiv ℝ (fun q : ℝ × ℝ => extChartAt I p (G q))) (s, t) (1, 0) (0, 1) =
       fderiv ℝ (fderiv ℝ (fun q : ℝ × ℝ => extChartAt I p (G q))) (s, t) (0, 1) (1, 0) := by
@@ -356,7 +355,7 @@ theorem covDerivAlong_mixed_eq_of_leviCivita
     have hmdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t :=
       hslice_u_s.mdifferentiableAt (by decide)
     have hbridge :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := fun u : ℝ => F s u) hmdiff α (t := t) hsrc
     change (trivializationAt E (TangentSpace I) ((fun s : ℝ => F s t) 0)).continuousLinearMapAt ℝ
         ((fun s : ℝ => F s t) s) (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F s u) t (1 : ℝ))
@@ -375,7 +374,7 @@ theorem covDerivAlong_mixed_eq_of_leviCivita
     have hmdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F u v) 0 :=
       hslice_v_v.mdifferentiableAt (by decide)
     have hbridge :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := fun u : ℝ => F u v) hmdiff α (t := 0) hsrc
     change (trivializationAt E (TangentSpace I) ((fun v : ℝ => F 0 v) t)).continuousLinearMapAt ℝ
         ((fun v : ℝ => F 0 v) v) (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u v) 0 (1 : ℝ))
@@ -387,11 +386,11 @@ theorem covDerivAlong_mixed_eq_of_leviCivita
     exact hbridge
   have hchartL : chartCovDerivAlong (I := I) g ((fun s : ℝ => F s t) 0) (fun s : ℝ => F s t) repL 0
       = chartCovDerivAlong (I := I) g α (fun s : ℝ => F s t) secL 0 := by
-    rw [hfootL, chartCovDerivAlong_def, chartCovDerivAlong_def, hrepL_eq.deriv_eq,
+    rw [hfootL, ParallelTransport.chartCovDerivAlong_def, ParallelTransport.chartCovDerivAlong_def, hrepL_eq.deriv_eq,
       hrepL_eq.eq_of_nhds]
   have hchartR : chartCovDerivAlong (I := I) g ((fun v : ℝ => F 0 v) t) (fun v : ℝ => F 0 v) repR t
       = chartCovDerivAlong (I := I) g α (fun v : ℝ => F 0 v) secR t := by
-    rw [hfootR, chartCovDerivAlong_def, chartCovDerivAlong_def, hrepR_eq.deriv_eq,
+    rw [hfootR, ParallelTransport.chartCovDerivAlong_def, ParallelTransport.chartCovDerivAlong_def, hrepR_eq.deriv_eq,
       hrepR_eq.eq_of_nhds]
   have hcommute := commute_ds_dt_fixed_chart_of_contDiffAt_two (I := I) g F 0 t (by rw [← hα]; exact hF2)
   rw [show F (0 : ℝ) t = α from hα] at hcommute

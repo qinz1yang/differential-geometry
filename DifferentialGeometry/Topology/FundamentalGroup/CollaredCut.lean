@@ -13,7 +13,7 @@ public section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 theorem simplyConnectedSpace_or_preimage_of_isMulCommutative
     {X : Type*} [TopologicalSpace X] {D S Y : Set X}
@@ -73,4 +73,4 @@ theorem simplyConnectedSpace_or_preimage_of_isMulCommutative
   exact k.simplyConnectedSpace_or_of_closed_cover_of_isMulCommutative
     hcover hmeet hPcl hQcl s hcomm
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

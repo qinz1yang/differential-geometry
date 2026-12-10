@@ -14,7 +14,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.MetricSpray
 
-open DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
@@ -94,7 +94,7 @@ theorem hasDerivAt_inner_velocity_variation {B : E → E →L[ℝ] E →L[ℝ] �
     hB.hasFDerivAt.comp_hasDerivAt 0 hys
   have hQ := (hBs.clm_apply hηs).clm_apply hηs
   have hc := (hQ.congr_of_eventuallyEq hspeed.symm).unique hq
-  have hk := metricSpray_snd_apply B y₀ η₀ Y₀ hco
+  have hk := DifferentialGeometry.Geometry.Geodesic.FiniteMetric.metricSpray_snd_apply B y₀ η₀ Y₀ hco
   convert hP using 1
   simp only [add_apply] at hc ⊢
   have hZ0 : (y₀, η₀) = Z (0, t₀) := rfl

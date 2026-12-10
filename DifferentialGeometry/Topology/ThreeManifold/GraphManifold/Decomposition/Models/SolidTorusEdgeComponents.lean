@@ -11,20 +11,20 @@ noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable (Z : ZeroDomains Wc)
 
 theorem edgeModels_counts :
-    (edgeComponentModels Z).intervalCount = 1 ∧ (edgeComponentModels Z).circleCount = 0 :=
+    (SolidTorusEdgeBundle.edgeComponentModels Z).intervalCount = 1 ∧ (SolidTorusEdgeBundle.edgeComponentModels Z).circleCount = 0 :=
   ⟨rfl, rfl⟩
 
 theorem edgeHandle_endDisk (b : Bool) :
     edgeHandle.endDisk b =
-      (edgeBundle Z).disk ((edgeComponentModels Z).endpointEquiv ((0 : Fin 1), b)).1 :=
-  (edgeComponentModels Z).intervalTriv_disk (0 : Fin 1) (iccEnd b)
+      (SolidTorusEdgeBundle.edgeBundle Z).disk ((SolidTorusEdgeBundle.edgeComponentModels Z).endpointEquiv ((0 : Fin 1), b)).1 :=
+  (SolidTorusEdgeBundle.edgeComponentModels Z).intervalTriv_disk (0 : Fin 1) (iccEnd b)
 
 theorem edgeHandle_endDisks_disjoint :
     Disjoint (edgeHandle.endDisk false) (edgeHandle.endDisk true) := by
@@ -39,23 +39,23 @@ theorem edgeHandle_endDisks_disjoint :
 
 theorem edgeHandle_range :
     range edgeHandle.map =
-      (edgeBundle Z).wholeComponent
-        ((edgeComponentModels Z).componentEquiv (Sum.inl (0 : Fin 1))) :=
-  (edgeComponentModels Z).intervalTriv_range (0 : Fin 1)
+      (SolidTorusEdgeBundle.edgeBundle Z).wholeComponent
+        ((SolidTorusEdgeBundle.edgeComponentModels Z).componentEquiv (Sum.inl (0 : Fin 1))) :=
+  (SolidTorusEdgeBundle.edgeComponentModels Z).intervalTriv_range (0 : Fin 1)
 
-theorem edgePiece_eq_handle : (edgeBundle Z).edgePiece = range edgeHandle.map := by
+theorem edgePiece_eq_handle : (SolidTorusEdgeBundle.edgeBundle Z).edgePiece = range edgeHandle.map := by
   rw [edgeHandle_range Z]
   ext y
   constructor
   · rintro ⟨x, ⟨hc, hh⟩, rfl⟩
     refine ⟨x, ⟨?_, hh⟩, rfl⟩
-    change _ ∈ (cbaseComp.1)
-    rw [cbaseComp_val]
+    change _ ∈ (SolidTorusEdgeBundle.cbaseComp.1)
+    rw [SolidTorusEdgeBundle.cbaseComp_val]
     exact hc
   · rintro ⟨x, ⟨hc, hh⟩, rfl⟩
     refine ⟨x, ⟨?_, hh⟩, rfl⟩
-    have hc' : (edgeBundle Z).proj x ∈ cbaseComp.1 := hc
-    rw [cbaseComp_val] at hc'
+    have hc' : (SolidTorusEdgeBundle.edgeBundle Z).proj x ∈ SolidTorusEdgeBundle.cbaseComp.1 := hc
+    rw [SolidTorusEdgeBundle.cbaseComp_val] at hc'
     exact hc'
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

@@ -15,11 +15,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -74,7 +73,7 @@ theorem boundaryFlowJacobi_fiber_zero (g : SmoothRiemannianMetric I N) (p : N)
     rfl
   exact hvalue.trans hconstant
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section
 
@@ -86,13 +85,13 @@ open Bundle Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem boundary_normal_hessian
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (u a : E → ℝ)
     (ν : ∀ x : E, TangentSpace 𝓘(ℝ, E) x) (p : E)
@@ -130,8 +129,8 @@ theorem boundary_normal_hessian
   rw [hduality] at hcalc
   exact hcalc.trans (by dsimp only [vT, wT]; ring)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem boundary_hessian_negative_of_normal_derivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (u a : E → ℝ)
     (ν : ∀ x : E, TangentSpace 𝓘(ℝ, E) x) (p : E)
@@ -161,6 +160,6 @@ theorem boundary_hessian_negative_of_normal_derivative
   rw [hformula]
   exact neg_neg_of_pos (mul_pos hapos (hII v htangent hv))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end

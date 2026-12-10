@@ -20,18 +20,18 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
+  {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 theorem scalar_bounds_real {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 : 1 ≤ C2)
@@ -87,22 +87,22 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
     (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 10)
     (hδθ : δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2)) (hδK : 40 * δ ≤ C2 * Rlow)
     (hδsec : δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)))
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P) (x : P) {eps : ℝ}
-    (W : SpatialCanonicalWitness g eps C1 C2 x)
-    (hpos : ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) (hRx : Rlow ≤ metricScalarAt g x)
-    (g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞) {order : ℕ}
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P) (x : P) {eps : ℝ}
+    (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
+    (hpos : ∃ wh d sc, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc) (hRx : Rlow ≤ metricScalarAt g x)
+    (g' : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N) (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P N ∞) {order : ℕ}
     (horder : 2 ≤ order) (hsrc : connectedComponent x ⊆ F.source)
-    (C : Metric.Comparison.MetricComparisonOn (fun _ => g) (fun _ => g') F (connectedComponent x) {0} order δ)
+    (C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => g) (fun _ => g') F (connectedComponent x) {0} order δ)
     {eps' C1' C2' : ℝ} (heps0 : 0 < eps') (heps1 : eps' < 1) (hC1' : 2 * C1 ≤ C1')
     (hC2' : 1000 * C2 ≤ C2')
-    (hgrad : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (F x),
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
+    (hgrad : ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F x),
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
         C2' * metricScalarAt g' (F x) * Real.sqrt (metricScalarAt g' (F x)) *
           Real.sqrt (g'.inner (F x) v v)) :
-    ∃ W' : SpatialCanonicalWitness g' eps' C1' C2' (F x), W'.capTubeHasNeckChart eps' ∧
+    ∃ W' : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g' eps' C1' C2' (F x), W'.capTubeHasNeckChart eps' ∧
       W'.domain.carrier = connectedComponent (F x) ∧
-      ∃ wh d sc, W'.alternative = SpatialCanonicalAlternative.positive wh d sc := by
-  have : LocallyConnectedSpace P := ChartedSpace.locallyConnectedSpace ThreeSpace P
+      ∃ wh d sc, W'.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc := by
+  have : LocallyConnectedSpace P := ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P
   obtain ⟨whole, data, sec, hA⟩ := hpos
   set Q := metricScalarAt g x with hQdef
   have hQ : 0 < Q := hRlow.trans_le hRx
@@ -115,12 +115,12 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
   have hdomF : W.domain.carrier ⊆ F.source := whole ▸ hsrc
   have hxc : x ∈ connectedComponent x := mem_connectedComponent
   have hrmW : ∀ y ∈ connectedComponent x,
-      Real.sqrt (normSq0S (I := Topology.Manifold.ThreeSpaceModel) g y 4 (metricRm04At g y)) ≤ C2 * Q := by
+      Real.sqrt (normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y 4 (metricRm04At g y)) ≤ C2 * Q := by
     intro y hy
     have h := W.rm_bound y (whole ▸ hy)
     rwa [metricRm04_apply] at h
   have hrmW' : ∀ y ∈ (U : Set P),
-      Real.sqrt (normSq0S (I := Topology.Manifold.ThreeSpaceModel) g y 4 (metricRm04 g y)) ≤ C2 * Q :=
+      Real.sqrt (normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y 4 (metricRm04 g y)) ≤ C2 * Q :=
     fun y hy => W.rm_bound y (whole ▸ hy)
   have hscal : ∀ y ∈ connectedComponent x,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 1 / (2 * C2) * Q := by
@@ -158,14 +158,14 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
     exact OpenPartialHomeomorph.image_connectedComponent F.toOpenPartialHomeomorph hcK hsrc
-  have hin : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
+  have hin : riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent g' (F x) r'
-  have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) g' (F x) (2 * r') := by
+  have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
-    have hball : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) g x (8 * W.radius) ⊆ connectedComponent x :=
+    have hball : riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x (8 * W.radius) ⊆ connectedComponent x :=
       riemannianClosedBallOf_subset_connectedComponent g x _
-    have hcpt : IsCompact (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) g x (8 * W.radius)) :=
+    have hcpt : IsCompact (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by
       rw [Real.sqrt_le_left (by linarith only [hδ0])]
@@ -181,14 +181,14 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
         _ < (9 / 10) * (8 * W.radius) := by linarith only [hr0]
         _ ≤ Real.sqrt (1 - δ) * (8 * W.radius) :=
           mul_le_mul_of_nonneg_right hsm hRb.le
-    have htr := Metric.Comparison.crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 hδlt
+    have htr := DifferentialGeometry.Geometry.Metric.Convergence.crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 hδlt
       (by positivity : (0 : ℝ) ≤ 2 * W.radius) hcpt hball (hball.trans hsrc) hroom
     rintro _ ⟨y, hy, rfl⟩
     have hyb := W.inside_ball hy
     change riemannianEDistOf g x y < ENNReal.ofReal (2 * W.radius) at hyb
-    have hy2 : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) g x (2 * W.radius) := hyb.le
-    have hx2 : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) g x (2 * W.radius) := by
-      change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g x x ≤ _
+    have hy2 : y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x (2 * W.radius) := hyb.le
+    have hx2 : x ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x (2 * W.radius) := by
+      change riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x x ≤ _
       rw [riemannianEDistOf_self]
       exact zero_le
     have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_lt hyb
@@ -214,7 +214,7 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
     exact scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
       (W.scalar_bounds y hy).2 (hscal y (whole ▸ hy)) hQ'2 hQ'4
   have hrm : ∀ y ∈ (F : P → N) '' W.domain.carrier,
-      Real.sqrt (normSq0S (I := Topology.Manifold.ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
+      Real.sqrt (normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
     have hyc : y ∈ connectedComponent x := whole ▸ hy
     have hK : 40 * δ ≤ C2 * Q := hδK.trans (mul_le_mul_of_nonneg_left hRx hC2p.le)
@@ -236,35 +236,35 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
       _ ≤ (36 * C2) * Q' := mul_le_mul_of_nonneg_left hQ'2 (by positivity)
       _ ≤ C2' * Q' := mul_le_mul_of_nonneg_right (by linarith only [hC2', hC2]) hQ'.le
   have hvol : ENNReal.ofReal (C2'⁻¹ / (Q' * Real.sqrt Q')) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel N g' ((F : P → N) '' W.domain.carrier) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N g' ((F : P → N) '' W.domain.carrier) := by
     have hvolW : ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) ≤
-        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P g W.domain.carrier :=
+        riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P g W.domain.carrier :=
       W.volume (by rw [hA]; trivial)
-    have hV := Metric.Comparison.MetricComparisonOn.volume_image_ge F C rfl hδ0 hδlt U.isOpen subset_rfl
+    have hV := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.volume_image_ge F C rfl hδ0 hδlt U.isOpen subset_rfl
       hsrc W.domain.compact (le_of_eq whole)
-    have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_euclideanSpace_fin
+    have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := finrank_euclideanSpace_fin
     rw [hdim] at hV
     calc ENNReal.ofReal (C2'⁻¹ / (Q' * Real.sqrt Q'))
         ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (Q * Real.sqrt Q))) :=
           ENNReal.ofReal_le_ofReal (DifferentialGeometry.Analysis.Real.volume_lower_real hδ1 hQ hQ'2 hC2 hC2')
       _ = ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) :=
           ENNReal.ofReal_mul (Real.sqrt_nonneg _)
-      _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P g
+      _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P g
             W.domain.carrier := mul_le_mul' le_rfl hvolW
       _ ≤ _ := hV
   have hsec' : SecLower g' (C2'⁻¹ * Q') ((F : P → N) '' W.domain.carrier) := by
     rw [whole]
-    exact Metric.Comparison.secLower_image_of_comparison C U hsrc subset_rfl horder hδ0 hδhalf hδsec
+    exact RicciFlow.LongTime.secLower_image_of_comparison C U hsrc subset_rfl horder hδ0 hδhalf hδsec
       hC2 hC2' hRlow hRx hQ'4
       (by change SecLower g (C2⁻¹ * Q) (connectedComponent x); rw [← whole]; exact sec) hrmW'
   have hxint : F x ∈ interior (W.domain.map F hdomF).carrier := by
-    rw [CompactDomain.map_carrier, ← show F '' interior W.domain.carrier = interior (F '' W.domain.carrier) from
+    rw [Neck.CompactDomain.map_carrier, ← show F '' interior W.domain.carrier = interior (F '' W.domain.carrier) from
       F.toOpenPartialHomeomorph.image_interior_of_subset_source hdomF]
     exact ⟨x, W.center_inside, rfl⟩
-  let A' : SpatialCanonicalAlternative g' eps' C2' (F x) (W.domain.map F hdomF).carrier :=
-    SpatialCanonicalAlternative.positive himg (Classical.choice (positiveComponent_transport_of_partialDiffeomorph_lift data F
+  let A' : Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative g' eps' C2' (F x) (W.domain.map F hdomF).carrier :=
+    Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive himg (Classical.choice (Neck.positiveComponent_transport_of_partialDiffeomorph_lift data F
       hdomF)) hsec'
-  let W' : SpatialCanonicalWitness g' eps' C1' C2' (F x) :=
+  let W' : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g' eps' C1' C2' (F x) :=
     { Q_pos := hQ'
       eps_pos := heps0
       eps_lt_one := heps1
@@ -284,9 +284,10 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
   intro cap depth heq
   cases heq
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood
@@ -299,7 +300,7 @@ theorem exists_positiveDelta {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow)
       40 * δ ≤ C2 * Rlow ∧ δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)) := by
   have hC2p : 0 < C2 := by linarith
   have hA : 0 < 243 * (Rlow⁻¹ + 3 * C2) := by positivity
-  have hsec := Geometry.Metric.Comparison.secDelta_pos hC2 hRlow
+  have hsec := DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.secDelta_pos hC2 hRlow
   refine ⟨min (1 / 10) (min (1 / (2 * C2) / (243 * (Rlow⁻¹ + 3 * C2)))
     (min (C2 * Rlow / 40) (C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2))))),
     lt_min (by norm_num) (lt_min (by positivity) (lt_min (by positivity) hsec)),
@@ -316,35 +317,36 @@ theorem exists_positiveDelta {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow)
   · exact ((min_le_right _ _).trans (min_le_right _ _)).trans (min_le_right _ _)
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem wholeComponent_positive_transfer (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.wholeComponent_positive_transfer (E : EventData.MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
     {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s))
     (hQ : 0 < metricScalarAt E.outputMetric q) {ηfine C1 C2 : ℝ} (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)
-    (hfine : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.metric (v n))
-      ηfine C1 C2 p, ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc)
+    (hfine : ∀ᶠ n in atTop, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
+      ηfine C1 C2 p, ∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc)
     {ηout C1out C2out : ℝ} (hη0 : 0 < ηout) (hη1 : ηout < 1) (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out) :
-    ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout ∧ W.domain.carrier = connectedComponent q ∧
-      ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc := by
+      ∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc := by
   obtain ⟨J, hJ, hsub, -, -, hcmp⟩ := E.wholeComponent_survivor hcross
     (E.connectedComponent_subset_interior_old hcross htube)
   obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδsec⟩ := exists_positiveDelta hC2 (half_pos hQ)
   have hsc := E.scalar_tendsto_of_regularCrossing hcross hv hvt
   have hC : C2 ≤ C2out := by linarith
-  have hgrad : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel q,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
+  have hgrad : ∀ w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel q,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
         C2out * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
           Real.sqrt (E.outputMetric.inner q w w) := by
     intro w
     obtain ⟨u, hu1, hu2⟩ := E.gradient_tendsto_of_regularCrossing hcross hv hvt w
     have hev : ∀ᶠ n in atTop,
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ)
             (metricScalarAt (E.incoming.flow.metric (v n))) p u)| ≤
           C2 * metricScalarAt (E.incoming.flow.metric (v n)) p *
             Real.sqrt (metricScalarAt (E.incoming.flow.metric (v n)) p) *
@@ -362,9 +364,9 @@ theorem wholeComponent_positive_transfer (E : MetricCutCapEvent P Q a s) {p : P.
     hsc.eventually (eventually_ge_nhds (half_lt_self hQ))
   obtain ⟨n, ⟨W, hpos⟩, ⟨C⟩, hlo⟩ := (hfine.and (hcmpn.and hlow)).exists
   subst hJ
-  exact exists_positive_wholeComponent_transport hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_positive_wholeComponent_transport hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK
     hδsec _ p W hpos hlo E.outputMetric J le_rfl hsub C hη0 hη1 h1 h2 hgrad
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

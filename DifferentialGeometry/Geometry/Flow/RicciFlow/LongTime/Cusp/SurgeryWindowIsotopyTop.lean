@@ -17,7 +17,7 @@ universe u
 
 section Tpw
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem exists_tpw_Top (cores : PersistentHyperbolicCores F K)
     (M : PrescribedCuspMeridianTop cores) {τ₀ : ℝ} (hτ₀ : M.exterior.start < τ₀) :

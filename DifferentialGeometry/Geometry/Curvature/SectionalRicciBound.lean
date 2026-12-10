@@ -10,9 +10,8 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 namespace DifferentialGeometry.Geometry
 
@@ -41,7 +40,7 @@ theorem ricciBoundedBelow_of_orthonormal_sectional_bound
     simp only [map_smul, smul_apply, smul_eq_mul]
     rw [← hs2]
     field_simp
-  obtain ⟨e, hON, hperp⟩ := exists_perp_pos g x v hvpos
+  obtain ⟨e, hON, hperp⟩ := Variation.PerpendicularFrame.exists_perp_pos g x v hvpos
   have hbound (i : Fin (Module.finrank ℝ E - 1)) :
       k * g.inner x v v ≤ metricRm04StandardAt g x (e i) v v (e i) := by
     have heu : g.inner x (e i) u = 0 := by
@@ -73,9 +72,9 @@ theorem ricciBoundedBelow_of_orthonormal_sectional_bound
       intro i _
       rw [eq_inner_riem, g.symm]
 
-namespace Riemannian
+namespace Curvature
 
-open VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 theorem ricciBoundedBelowOn_of_sectionalBoundedBelowAt
     (g : SmoothRiemannianMetric I M) {S : Set M} {K : ℝ}
@@ -84,7 +83,7 @@ theorem ricciBoundedBelowOn_of_sectionalBoundedBelowAt
   intro q hq v
   exact ricci_lower_of_sectionalBoundedBelowAt g q (hsec q hq) v
 
-end Riemannian
+end Curvature
 
 theorem HasPositiveSectionalCurvature.exists_positive_ricci_bound [CompactSpace M]
     {g : SmoothRiemannianMetric I M} (hg : HasPositiveSectionalCurvature g)

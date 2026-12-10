@@ -20,7 +20,7 @@ namespace GeometricCutoffRecord
 
 theorem exists_scale_match :
     ∃ C : ℝ, 0 < C ∧
-    ∀ {H : ObservedHistory.{u}} {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
+    ∀ {H : EventData.ObservedHistory.{u}} {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
       (G₁ : GeometricCutoffRecord H e₁ parameters) (G₂ : GeometricCutoffRecord H e₂ parameters)
       (b : (H.event e₁).RetainedBoundaryIndex) (α : (H.event e₂).transition.trace.tubes.Index),
       (G₁.static b).hasCanonicalWindow → parameters.modelAccuracy ≤ 1 / 2 →
@@ -29,8 +29,8 @@ theorem exists_scale_match :
         H.time e₂.succ - H.time e₁.succ ≤ (G₂.nominalRadius ⟨α⟩) ^ 2 / 2 →
       ∀ (hn : H.time e₂.succ - (G₂.nominalRadius ⟨α⟩) ^ 2 <
           H.time (⟨e₁.val + 1, by omega⟩ : Fin H.eventCount).succ)
-        (w : neckBuffer (G₂.delta α)), |w.1.2| ≤ (G₂.delta α)⁻¹ →
-      ∀ x : standardCapWindow parameters.modelRadius, ‖x.val‖ < parameters.modelRadius →
+        (w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G₂.delta α)), |w.1.2| ≤ (G₂.delta α)⁻¹ →
+      ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow parameters.modelRadius, ‖x.val‖ < parameters.modelRadius →
         (G₂.backward α).stageChart ⟨e₁.val + 1, by omega⟩
             (by change e₁.val + 1 ≤ e₂.val; omega) hn w = (G₁.static b).window x →
         3 / 5 ≤ C * ((G₁.static b).neck.scale * (G₂.nominalRadius ⟨α⟩) ^ 2) := by
@@ -79,7 +79,7 @@ theorem exists_scale_match :
     rw [H.event_initial nx, H.event_output e₁]
     rfl
   obtain ⟨x₀, δ₀, k₀, d, wc, -, hmetric, -⟩ := hcan
-  have : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+  have : Fact (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3) := ⟨by simp⟩
   have hwin := hbound wc hε hm (H.event e₁).outputMetric (G₁.static b).window
     (G₁.static b).window_smooth (G₁.static b).neck.scale (G₁.static b).neck.scale_pos hmetric
     x hx

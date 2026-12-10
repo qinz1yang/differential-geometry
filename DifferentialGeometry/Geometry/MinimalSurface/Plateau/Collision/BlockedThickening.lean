@@ -364,7 +364,7 @@ theorem flatDisk_blockedThickening :
   carrier_compact := fun _ => by
     change IsCompact realizationImage
     rw [← realization_image]
-    exact (DifferentialGeometry.Topology.Engulfing.isCompact_space_of_finite_faces bipyramid
+    exact (DifferentialGeometry.Topology.PiecewiseLinear.Approximation.isCompact_space_of_finite_faces bipyramid
       flatDisk_thickeningOutput.A_finite).image_of_continuousOn
       flatDisk_thickeningOutput.h_cont
   interior_disjoint := fun i j hij => absurd (Subsingleton.elim i j) hij

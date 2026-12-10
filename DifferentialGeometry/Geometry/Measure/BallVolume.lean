@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Measure

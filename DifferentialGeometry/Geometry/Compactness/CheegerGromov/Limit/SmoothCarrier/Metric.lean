@@ -15,7 +15,7 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
 
 theorem enorm_tangent_eq_sqrt_inner {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] {n : ℕ∞ω}
@@ -105,14 +105,14 @@ theorem riemannianEDist_comp_le {E : Type*} [NormedAddCommGroup E] [NormedSpace 
 
 theorem SmoothCarrier.mfderiv_ofBase_comp_mfderiv_toBase {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {X : Type*} [MetricSpace X] {ι ι' : Type*}
-    (A : SmoothCompatibleAtlas E X ι) (φ : ι' → OpenPartialHomeomorph X E)
+    (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (φ : ι' → OpenPartialHomeomorph X E)
     (hcover : ∀ x, ∃ i, x ∈ (φ i).source) {r : ℕ} (hr : 1 ≤ r) (hA : A.IsCompatible φ r) :
-    letI := chartedSpaceOfOpenCover φ hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
     ∀ x : SmoothCarrier A,
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.ofBase A) (SmoothCarrier.toBase A x)).comp
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x) =
         ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, E) x) := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover φ hcover
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
   intro x
   have hr0 : ((r : ℕ) : ℕ∞ω) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   have h1 : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x :=
@@ -126,14 +126,14 @@ theorem SmoothCarrier.mfderiv_ofBase_comp_mfderiv_toBase {E : Type*} [NormedAddC
 
 theorem SmoothCarrier.mfderiv_toBase_comp_mfderiv_ofBase {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {X : Type*} [MetricSpace X] {ι ι' : Type*}
-    (A : SmoothCompatibleAtlas E X ι) (φ : ι' → OpenPartialHomeomorph X E)
+    (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (φ : ι' → OpenPartialHomeomorph X E)
     (hcover : ∀ x, ∃ i, x ∈ (φ i).source) {r : ℕ} (hr : 1 ≤ r) (hA : A.IsCompatible φ r) :
-    letI := chartedSpaceOfOpenCover φ hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
     ∀ y : X,
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) (SmoothCarrier.ofBase A y)).comp
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.ofBase A) y) =
         ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, E) y) := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover φ hcover
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
   intro y
   have hr0 : ((r : ℕ) : ℕ∞ω) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   have h1 : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.ofBase A) y :=
@@ -147,11 +147,11 @@ theorem SmoothCarrier.mfderiv_toBase_comp_mfderiv_ofBase {E : Type*} [NormedAddC
 
 theorem SmoothCarrier.exists_pullback_metric
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {X : Type*} [MetricSpace X] {ι ι' : Type*} (A : SmoothCompatibleAtlas E X ι)
+    {X : Type*} [MetricSpace X] {ι ι' : Type*} (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι)
     (φ : ι' → OpenPartialHomeomorph X E) (hcover : ∀ x, ∃ i, x ∈ (φ i).source)
     {K : ℕ} (hK : 1 ≤ K) (hA : A.IsCompatible φ K)
-    (hM : letI := chartedSpaceOfOpenCover φ hcover; IsManifold 𝓘(ℝ, E) K X) :
-    letI := chartedSpaceOfOpenCover φ hcover
+    (hM : letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover; IsManifold 𝓘(ℝ, E) K X) :
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
     letI := hM
     letI : IsManifold 𝓘(ℝ, E) 1 X := IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
     ∀ G : ContMDiffRiemannianMetric 𝓘(ℝ, E) ((K - 1 : ℕ) : ℕ∞ω) E
@@ -182,7 +182,7 @@ theorem SmoothCarrier.exists_pullback_metric
          (∀ x y : SmoothCarrier A,
             dist x y = dist (SmoothCarrier.toBase A x) (SmoothCarrier.toBase A y)) ∧
          (IsRiemannianManifold 𝓘(ℝ, E) X → IsRiemannianManifold 𝓘(ℝ, E) (SmoothCarrier A))) := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover φ hcover
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover φ hcover
   have : IsManifold 𝓘(ℝ, E) K X := hM
   have : IsManifold 𝓘(ℝ, E) 1 X := IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
   intro G
@@ -239,4 +239,4 @@ theorem SmoothCarrier.exists_pullback_metric
     ((IsRiemannianManifold.out (I := 𝓘(ℝ, E)) (self := hX) (SmoothCarrier.toBase A x)
       (SmoothCarrier.toBase A y)).trans (hedist x y).symm)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

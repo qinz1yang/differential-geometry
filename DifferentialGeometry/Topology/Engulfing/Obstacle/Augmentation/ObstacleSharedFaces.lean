@@ -19,13 +19,13 @@ omit [DecidableEq E] in
 theorem interpolateVertices_image_inter_face
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (w : E → F) (s t : K.faces) :
-    interpolateVertices K hK w '' (Subtype.val ⁻¹'
+    PiecewiseLinear.interpolateVertices K hK w '' (Subtype.val ⁻¹'
       convexHull ℝ ((s.val : Set E) ∩ (t.val : Set E))) =
         convexHull ℝ (w '' ((s.val : Set E) ∩ (t.val : Set E))) := by
   classical
   by_cases hne : (s.val ∩ t.val).Nonempty
   · simpa only [Finset.coe_inter] using
-      interpolateVertices_image_face K hK w
+      PiecewiseLinear.Approximation.interpolateVertices_image_face K hK w
         ⟨s.val ∩ t.val, K.down_closed s.property Finset.inter_subset_left hne⟩
   · have he : (s.val : Set E) ∩ (t.val : Set E) = ∅ := by
       rw [← Finset.coe_inter, Finset.not_nonempty_iff_eq_empty.mp hne]
@@ -42,7 +42,7 @@ theorem ObstacleAugmentation.shared_face_disjoint
     (w : EuclideanSpace ℝ (Fin a.ambientDimension) → EuclideanSpace ℝ (Fin n))
     (H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n))
     (hfixed : ∀ x : a.joint.space, x.val ∈ a.fixedImage.space →
-      correctedInterpolant a.joint a.joint_finite w H x = a.oldMap x)
+      PiecewiseLinear.Approximation.correctedInterpolant a.joint a.joint_finite w H x = a.oldMap x)
     (s t : Finset (EuclideanSpace ℝ (Fin a.ambientDimension)))
     (hs : s ∈ a.sourceImage.faces) (ht : t ∈ a.obstacleImage.faces)
     (X : Set (EuclideanSpace ℝ (Fin n)))
@@ -70,7 +70,7 @@ theorem ObstacleAugmentation.shared_face_disjoint
     calc
       f x = a.oldMap (a.sourceMap x) := (a.oldMap_source x).symm
       _ = a.oldMap y := congrArg a.oldMap hxy'
-      _ = correctedInterpolant a.joint a.joint_finite w H y :=
+      _ = PiecewiseLinear.Approximation.correctedInterpolant a.joint a.joint_finite w H y :=
         (hfixed y (a.obstacle_fixed hyO)).symm
       _ = H z := congrArg H hyz
   exact havoid x (by rw [hxy]; exact hys) hxL (hvalue.symm ▸ hzX)
@@ -81,7 +81,7 @@ theorem ObstacleAugmentation.shared_face_inter_subset
     (w : EuclideanSpace ℝ (Fin a.ambientDimension) → EuclideanSpace ℝ (Fin n))
     (H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n))
     (hfixed : ∀ x : a.joint.space, x.val ∈ a.fixedImage.space →
-      correctedInterpolant a.joint a.joint_finite w H x = a.oldMap x)
+      PiecewiseLinear.Approximation.correctedInterpolant a.joint a.joint_finite w H x = a.oldMap x)
     (s t : Finset (EuclideanSpace ℝ (Fin a.ambientDimension)))
     (hs : s ∈ a.sourceImage.faces) (ht : t ∈ a.obstacleImage.faces)
     (X roof : Set (EuclideanSpace ℝ (Fin n)))

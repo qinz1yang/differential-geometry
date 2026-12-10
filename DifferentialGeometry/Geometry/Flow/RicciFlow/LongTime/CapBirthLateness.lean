@@ -6,16 +6,15 @@ public import DifferentialGeometry.Analysis.Calculus.ScaleFromVolume
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter MeasureTheory Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -23,14 +22,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-def stageVolume {P : OrientedThreeStage.{u}} (g : P.Metric) : ℝ≥0∞ :=
-  riemannianVolumeMeasure ThreeModel P.Carrier g univ
+def stageVolume {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric) : ℝ≥0∞ :=
+  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g univ
 
-private theorem stageVolume_heq_P6EV {P Q : OrientedThreeStage.{u}} (h : P = Q)
+private theorem stageVolume_heq_P6EV {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q)
     {g : P.Metric} {k : Q.Metric} (hk : HEq g k) :
     stageVolume g = stageVolume k := by
   cases h
@@ -40,7 +39,7 @@ private theorem stageVolume_heq_P6EV {P Q : OrientedThreeStage.{u}} (h : P = Q)
 theorem exists_static_scale_volume_lower (q : CutoffParameters)
     (heps : q.modelAccuracy ≤ 1 / 2) :
     ∃ κ r : ℝ, 0 < κ ∧ 0 < r ∧
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
         (R : GeometricCutoffRecord H i q) (b : (H.event i).RetainedBoundaryIndex),
       (R.static b).hasCanonicalWindow →
       κ * (r / Real.sqrt (R.static b).neck.scale) ^ 3 ≤
@@ -56,24 +55,24 @@ theorem exists_static_scale_volume_lower (q : CutoffParameters)
   intro H i R b hcan
   let S := R.static b
   obtain ⟨_, _, _, _, w, _, hmetric, _⟩ := hcan
-  let p : standardCapWindow q.modelRadius :=
-    ⟨0, by change ‖(0 : ThreeSpace)‖ < q.modelRadius + 1; simpa using
+  let p : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius :=
+    ⟨0, by change ‖(0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ < q.modelRadius + 1; simpa using
       (show (0 : ℝ) < q.modelRadius + 1 by linarith [q.modelRadius_pos])⟩
-  have hbounds (x : standardCapWindow q.modelRadius) (hx : ‖x.val‖ < q.modelRadius)
-      (v : TangentSpace ThreeModel x) :
-      (1 / 4 : ℝ) * Geometry.Neck.StandardCap.metric.inner x.val v v ≤
+  have hbounds (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius) (hx : ‖x.val‖ < q.modelRadius)
+      (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+      (1 / 4 : ℝ) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤
         (scaleMetric S.neck.scale S.neck.scale_pos (H.initialMetric i.succ)).inner
-          (S.window x) (mfderiv ThreeModel ThreeModel S.window x v)
-          (mfderiv ThreeModel ThreeModel S.window x v) ∧
+          (S.window x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window x v) ∧
       (scaleMetric S.neck.scale S.neck.scale_pos (H.initialMetric i.succ)).inner
-          (S.window x) (mfderiv ThreeModel ThreeModel S.window x v)
-          (mfderiv ThreeModel ThreeModel S.window x v) ≤
-        4 * Geometry.Neck.StandardCap.metric.inner x.val v v := by
+          (S.window x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window x v) ≤
+        4 * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v := by
     have hb := w.window_inner_bounds heps hx v
-    simp only [SmoothRiemannianMetric.restrictOpen_inner, standardCapMetric_eq_metric] at hb
+    simp only [SmoothRiemannianMetric.restrictOpen_inner, DifferentialGeometry.Geometry.Neck.standardCapMetric_eq_metric] at hb
     rw [hmetric x v v, H.event_output i] at hb
     rw [scaleMetric_inner]
-    have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
+    have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
     constructor <;> nlinarith only [hb.1, hb.2, hn]
   have hv := hvol (H.initialMetric i.succ) S.window S.window_smooth
     S.neck.scale S.neck.scale_pos hbounds p (by simp [p]) r hr hr1 (by simpa [p] using hrD)
@@ -87,7 +86,7 @@ theorem exists_static_scale_volume_lower (q : CutoffParameters)
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal hκ.le,
     ENNReal.toReal_ofReal hfrac] using ht
 
-private theorem finite_stage_volumes_P6EV (T : ℕ → ObservedHistory.{u}) (N : ℕ) :
+private theorem finite_stage_volumes_P6EV (T : ℕ → EventData.ObservedHistory.{u}) (N : ℕ) :
     ∃ V : ℝ, 0 < V ∧ ∀ n, n ≤ N → ∀ j : Fin ((T n).eventCount + 1),
       (stageVolume ((T n).initialMetric j)).toReal ≤ V := by
   classical
@@ -108,7 +107,7 @@ private theorem finite_stage_volumes_P6EV (T : ℕ → ObservedHistory.{u}) (N :
   change v k j ≤ 1 + ∑ n, w n
   linarith only [hj, hk]
 
-theorem exists_early_output_volume_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_early_output_volume_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (B : ℝ) :
     ∃ V : ℝ, 0 < V ∧ ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ≤ B →
@@ -156,7 +155,7 @@ theorem exists_early_output_volume_bound {P : OrientedThreeStage.{u}} {g : P.Met
   rw [hv]
   exact hbound N le_rfl j'
 
-theorem exists_uniform_static_scale_lower {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_uniform_static_scale_lower {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -212,7 +211,7 @@ theorem exists_uniform_static_scale_lower {P : OrientedThreeStage.{u}} {g : P.Me
       (records n i) hΛδ le_rfl (hanti (by simp) ht0 ht0) b
     exact (min_le_right sE sL).trans hscale.le
 
-theorem young_cap_birth_late {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem young_cap_birth_late {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -235,7 +234,7 @@ theorem young_cap_birth_late {P : OrientedThreeStage.{u}} {g : P.Metric}
   constructor <;> linarith only [hage', hT1, hT2]
 
 theorem young_cap_birth_late_of_scrsPlus {pB : CutoffParameters}
-    {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {Γ : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower pB Γ P g Cdist cMax Dstar εReserve}
     (h : SameConstructionRetentionSupplyPlus T) (heps : pB.modelAccuracy ≤ 1 / 2) :

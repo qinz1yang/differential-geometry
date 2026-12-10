@@ -42,7 +42,7 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-namespace OppositeModel
+namespace ThreeManifold.ConnectedSum
 
 def negDiffeomorph : Diffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) ∞ where
   toEquiv :=
@@ -62,20 +62,20 @@ theorem neg_openPartialHomeomorph_apply (x : (EuclideanSpace ℝ (Fin 3))) :
 
 theorem mfderiv_affine_neg (x v : (EuclideanSpace ℝ (Fin 3))) :
     mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => (0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • y) x v = -v := by
-  rw [AffineModel.mfderiv_affineDiffeomorph]
+  rw [DifferentialGeometry.Topology.Manifold.mfderiv_affineDiffeomorph]
   exact neg_one_smul ℝ v
 
-end OppositeModel
+end ThreeManifold.ConnectedSum
 
 namespace BallChart
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
 
 def reflect (c : BallChart 3 (𝓡 3) M) : BallChart 3 (𝓡 3) M where
-  chart := (OppositeModel.negDiffeomorph.toPartialDiffeomorph).trans c.chart
+  chart := (ThreeManifold.ConnectedSum.negDiffeomorph.toPartialDiffeomorph).trans c.chart
   closedBall_subset_source := by
     intro x hx
-    change x ∈ ((OppositeModel.negDiffeomorph.toPartialDiffeomorph
+    change x ∈ ((ThreeManifold.ConnectedSum.negDiffeomorph.toPartialDiffeomorph
       ).toOpenPartialHomeomorph.trans c.chart.toOpenPartialHomeomorph).source
     rw [OpenPartialHomeomorph.trans_source]
     refine ⟨Set.mem_univ _, ?_⟩
@@ -94,7 +94,7 @@ omit [IsManifold (𝓡 3) ∞ M] in
 theorem reflect_source_subset (c : BallChart 3 (𝓡 3) M) {x : (EuclideanSpace ℝ (Fin 3))}
     (hx : x ∈ (c.reflect).chart.source) : -x ∈ c.chart.source := by
   have hx' := hx
-  change x ∈ ((OppositeModel.negDiffeomorph.toPartialDiffeomorph
+  change x ∈ ((ThreeManifold.ConnectedSum.negDiffeomorph.toPartialDiffeomorph
     ).toOpenPartialHomeomorph.trans c.chart.toOpenPartialHomeomorph).source at hx'
   rw [OpenPartialHomeomorph.trans_source] at hx'
   exact hx'.2
@@ -133,7 +133,7 @@ theorem reflect_boundaryMap_val (c : BallChart 3 (𝓡 3) M) (z : Metric.sphere 
 
 end BallChart
 
-namespace SeamOrientation
+namespace ThreeManifold.ConnectedSum
 
 theorem orientation_map_neg_tangent {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (y : M)
     (o : Orientation ℝ (TangentSpace (𝓡 3) y) (Fin 3)) :
@@ -156,7 +156,7 @@ theorem orientation_map_neg_tangent {M : Type*} [TopologicalSpace M] [ChartedSpa
   exact Orientation.map_negLinearEquiv_of_odd (R := ℝ)
     (E := TangentSpace (𝓡 3) y) o hcard hodd
 
-end SeamOrientation
+end ThreeManifold.ConnectedSum
 
 namespace BallChart
 
@@ -177,9 +177,9 @@ theorem reflect_chart_mfderiv_apply (c : BallChart 3 (𝓡 3) M) {x : (Euclidean
     mfderiv_comp (x := x) (f := fun y : (EuclideanSpace ℝ (Fin 3)) => (0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • y)
       (g := fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart y)
       (PartialDiffeomorph.mdifferentiableAt c.chart (by simp) (by simpa using hx))
-      ((AffineModel.affineDiffeomorph (0 : (EuclideanSpace ℝ (Fin 3))) (-1) (by norm_num)).mdifferentiable (by simp) x)
+      ((DifferentialGeometry.Topology.Manifold.affineDiffeomorph (0 : (EuclideanSpace ℝ (Fin 3))) (-1) (by norm_num)).mdifferentiable (by simp) x)
   have hv := DFunLike.congr_fun hcomp v
-  erw [ContinuousLinearMap.comp_apply, OppositeModel.mfderiv_affine_neg] at hv
+  erw [ContinuousLinearMap.comp_apply, ThreeManifold.ConnectedSum.mfderiv_affine_neg] at hv
   rw [map_neg] at hv
   rw [show (0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • x = -x from by simp] at hv
   simpa [neg_one_smul] using hv
@@ -196,30 +196,30 @@ def reflect (c : OrientedBallChart M) : OrientedBallChart M.opposite where
     intro x hx
     have hx' : -x ∈ c.toBallChart.chart.source := c.toBallChart.reflect_source_subset hx
     have hchain :
-        (SeamOrientation.ballChartTangentEquiv (c.toBallChart.reflect) hx).toLinearEquiv
-          = (SeamOrientation.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv.trans
+        (ThreeManifold.ConnectedSum.ballChartTangentEquiv (c.toBallChart.reflect) hx).toLinearEquiv
+          = (ThreeManifold.ConnectedSum.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv.trans
             (LinearEquiv.smulOfNeZero ℝ
               (TangentSpace (𝓡 3) (c.toBallChart.chart (-x))) (-1) (by norm_num)) := by
       refine LinearEquiv.ext fun v => ?_
       erw [LinearEquiv.trans_apply, LinearEquiv.smulOfNeZero_apply]
       exact BallChart.reflect_chart_mfderiv_apply c.toBallChart hx' (v := v)
-    change Orientation.map (Fin 3) (SeamOrientation.ballChartTangentEquiv
+    change Orientation.map (Fin 3) (ThreeManifold.ConnectedSum.ballChartTangentEquiv
         (c.toBallChart.reflect) hx).toLinearEquiv
-        (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)
+        (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x)
       = M.opposite.orientation.orientation ((c.toBallChart.reflect).chart x)
     rw [hchain]
-    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
-      (SeamOrientation.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv
+    erw [← DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_map_map_trans
+      (ThreeManifold.ConnectedSum.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv
       (LinearEquiv.smulOfNeZero ℝ
         (TangentSpace (𝓡 3) (c.toBallChart.chart (-x))) (-1) (by norm_num))
-      (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
-    rw [show ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x = ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (-x)
-      from ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation_eq x (-x)]
+      (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x)]
+    rw [show DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x = DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation (-x)
+      from DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation_eq x (-x)]
     erw [c.preserves_orientation (-x) hx']
     rw [show M.opposite.orientation = M.orientation.opposite from rfl]
     rw [show (M.orientation.opposite).orientation
         = fun y => -(M.orientation.orientation y) from rfl]
-    exact SeamOrientation.orientation_map_neg_tangent _ _
+    exact ThreeManifold.ConnectedSum.orientation_map_neg_tangent _ _
 
 theorem reflect_apply (c : OrientedBallChart M) (x : (EuclideanSpace ℝ (Fin 3))) :
     (c.reflect).toBallChart.chart x = c.toBallChart.chart (-x) := by

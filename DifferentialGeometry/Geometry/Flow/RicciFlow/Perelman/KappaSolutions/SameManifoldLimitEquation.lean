@@ -14,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Window
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -38,10 +38,10 @@ theorem nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor
     (hconv : forall (x : M) (v w : TangentSpace I x),
       Tendsto (fun k : Nat => ricciTensor (I := I) (hSeq k) x v w) atTop
         (nhds (ricciTensor (I := I) hInf x v w)))
-    (D : RealTimeInterval) :
+    (D : Analysis.TimeInterval.RealTimeInterval) :
     Nonempty (SameManifoldLimitEquationData (I := I) (fun _ : Real => hInf) D) :=
   ⟨SameManifoldLimitEquationData.ofSolution (I := I) D
-    (DifferentialGeometry.RicciFlow.SolutionFamily.const hInf)
+    (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const hInf)
     (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero hInf
       (DifferentialGeometry.Geometry.Metric.ricciTensor_eq_zero_of_tendsto_ricciTensor hric hconv) D)⟩
 
@@ -55,18 +55,18 @@ theorem nonempty_sameManifoldLimitEquationData_of_stationary_jet_convergence
     (hlowInf : forall (x : M) (ξ : TangentSpace I x),
       lam * gRef.inner x ξ ξ <= hInf.inner x ξ ξ)
     (hbddSeq : forall (k : Nat) (x : M) (a : Nat), a <= 2 ->
-      metricCovDerivNorm (I := I) a (hSeq k) gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (hSeq k) gRef x <= B)
     (hbddInf : forall (x : M) (a : Nat), a <= 2 ->
-      metricCovDerivNorm (I := I) a hInf gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a hInf gRef x <= B)
     (hconv : forall (x : M) (ε : Real), 0 < ε -> exists k0 : Nat,
       forall k : Nat, k0 <= k -> forall a : Nat, a <= 2 ->
-        metricDerivNorm (I := I) a (hSeq k) hInf gRef x < ε)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (hSeq k) hInf gRef x < ε)
     (hricFlat : forall (k : Nat) (x : M) (v w : TangentSpace I x),
       ricciTensor (I := I) (hSeq k) x v w = 0)
-    (D : RealTimeInterval) :
+    (D : Analysis.TimeInterval.RealTimeInterval) :
     Nonempty (SameManifoldLimitEquationData (I := I) (fun _ : Real => hInf) D) :=
   nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor hricFlat
-    (fun x v w => tendsto_ricciTensor_of_jetConvergence (I := I) gRef x hSeq hInf lam B
+    (fun x v w => DifferentialGeometry.Geometry.Metric.Convergence.Curvature.tendsto_ricciTensor_of_jetConvergence (I := I) gRef x hSeq hInf lam B
       hlam hB (fun k => hlowSeq k x) (hlowInf x) (fun k a ha => hbddSeq k x a ha)
       (hbddInf x) (hconv x) v w) D
 
@@ -139,8 +139,8 @@ theorem scaleLineMetric_not_solution (h : SmoothRiemannianMetric 𝓘(Real, Real
     rw [hagree]
     exact metricRicciAt_scaleLineMetric_eq_zero h (-1 / 2) x X X
   have heq := H.isSolution.equation ⟨-1 / 2, ht0⟩ x X X
-  rw [DifferentialGeometry.RicciFlow.RicciAtFamily.toTensorField_apply, hric0, mul_zero,
-    SolutionFamily.family_metric] at heq
+  rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField_apply, hric0, mul_zero,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] at heq
   have hcongr := heq.congr
     (fun y hy => by rw [H.agrees y hy])
     (by rw [hagree])
@@ -160,7 +160,7 @@ noncomputable def ancientMetricSubsequenceConst
   limit := fun _ : Real => h
   converges := by
     intro n K _ p ε hε
-    exact ⟨0, fun k _ t _ => by rw [metricDerivNormSupOn_self]; exact hε⟩
+    exact ⟨0, fun k _ t _ => by rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNormSupOn_self]; exact hε⟩
 
 noncomputable def ancientMetricSubsequenceScaleLineMetric
     (h : SmoothRiemannianMetric 𝓘(Real, Real) Real) :
@@ -171,14 +171,14 @@ noncomputable def ancientMetricSubsequenceScaleLineMetric
   limit := fun t : Real => scaleLineMetric h t
   converges := by
     intro n K _ p ε hε
-    exact ⟨0, fun k _ t _ => by rw [metricDerivNormSupOn_self]; exact hε⟩
+    exact ⟨0, fun k _ t _ => by rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNormSupOn_self]; exact hε⟩
 
 theorem nonempty_sameManifoldLimitEquationData_line
     (h : SmoothRiemannianMetric 𝓘(Real, Real) Real) :
     Nonempty (SameManifoldLimitEquationData (I := 𝓘(Real, Real)) (M := Real)
       (fun _ : Real => h) (arcInterval 1)) :=
   ⟨SameManifoldLimitEquationData.ofSolution (I := 𝓘(Real, Real)) (arcInterval 1)
-    (DifferentialGeometry.RicciFlow.SolutionFamily.const h)
+    (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const h)
     (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero h
       (fun x v w => ricciTensor_line_eq_zero h x v w) (arcInterval 1))⟩
 

@@ -13,12 +13,9 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -50,8 +47,8 @@ private theorem mul_error_le_of_bounds {A B S C N : ℝ}
     ((mul_le_mul_of_nonneg_left hSC hB).trans_eq (mul_assoc _ _ _).symm)
 
 theorem exists_dirichletWeakFormCompl_nirenberg_lower_bound
-    {T : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) T}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) T G.metric)
+    {T : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) T}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) T G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ T.regular)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -86,7 +83,7 @@ theorem exists_dirichletWeakFormCompl_nirenberg_lower_bound
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u) z)^2) ≤
       dirichletWeakFormCompl (G.metric t) (X t) (a t) Bx (hX t ht) hCg (hequiv t ht)
         Cv hCv0 hCvtop (hvol t ht) u
-        (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q * φ)
+        (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (G.metric t) q * φ)
           (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k s
             ((Metric.cthickening_mono hs (tsupport η)).trans hroom) u)) + C * ‖u‖^2 := by
   rcases And.intro
@@ -144,8 +141,8 @@ theorem exists_dirichletWeakFormCompl_nirenberg_lower_bound
     (mul_error_le_of_bounds hCa herr0 herr hCbar) _)
 
 theorem exists_uniform_dirichletWeakFormCompl_nirenberg_lower_bound
-    {T : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) T}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) T G.metric)
+    {T : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) T}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) T G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ T.regular)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -180,7 +177,7 @@ theorem exists_uniform_dirichletWeakFormCompl_nirenberg_lower_bound
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u) z)^2) ≤
       dirichletWeakFormCompl (G.metric t) (X t) (a t) Bx (hX t ht) hCg (hequiv t ht)
         Cv hCv0 hCvtop (hvol t ht) u
-        (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q * φ)
+        (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (G.metric t) q * φ)
           (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k s
             ((Metric.cthickening_mono hs (tsupport η)).trans hroom) u)) + C * ‖u‖^2 := by
   obtain ⟨δ, hδ, C, hC, hroom, hbound⟩ :=

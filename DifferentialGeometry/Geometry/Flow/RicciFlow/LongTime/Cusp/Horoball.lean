@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hperi_of_ambient {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hperi_of_ambient {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (j : ℕ)
     (hamb : ∀ (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) (y : Torus),
@@ -25,7 +25,7 @@ theorem hperi_of_ambient {P : OrientedThreeStage.{u}} {g : P.Metric}
       Function.Injective (FundamentalGroup.map ((L.truncation j i).boundary.boundaryMap q) y) :=
   fun i q y => injective_inner_of_composite _ _ _ (hamb i q y)
 
-theorem hperi {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hperi {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (j : ℕ) :
     ∀ (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) (y : Topology.Torus),

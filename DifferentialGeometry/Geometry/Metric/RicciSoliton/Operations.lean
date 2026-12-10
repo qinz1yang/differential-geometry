@@ -62,11 +62,11 @@ theorem gradientRicciSoliton_pullbackCross
     (h : gradientRicciSoliton (I := J) g f σ)
     (Φ : M ≃ₘ⟮I, J⟯ N) :
     gradientRicciSoliton (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
       (f.comp Φ.toContMDiffMap) σ := by
   intro x v w
   rw [Curvature.ricciTensor_pullbackCross, Operator.hessFun_pullbackCross,
-    Diffeomorph.pullbackMetricCross_inner]
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   exact h (Φ x) (mfderiv I J (Φ : M → N) x v)
     (mfderiv I J (Φ : M → N) x w)
 

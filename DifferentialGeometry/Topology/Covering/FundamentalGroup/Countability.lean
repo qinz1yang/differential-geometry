@@ -16,16 +16,16 @@ open Set Function
 noncomputable section
 
 namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace Topology.Covering.UniversalCover
+
+
+
 
 theorem uc_pi1_countable_basis_refinement
     (X : Type*) [TopologicalSpace X] [Nonempty X]
     [SecondCountableTopology X]
     [LocallyPathConnectedSpace X]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X] :
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace X] :
     ∃ B : ℕ → Set X,
       (∀ n, IsOpen (B n)) ∧
       (∀ n, IsPathConnected (B n)) ∧
@@ -179,7 +179,7 @@ theorem uc_pi1_countable_basis_refinement
     · intro V hV; exact hV.1
     · intro x W hxW hWopen
       obtain ⟨Wx, hWxNhd, hWxNull⟩ :=
-        DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace.out
+        DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace.out
           (X := X) x
       have hWxW : Wx ∩ W ∈ nhds x := Filter.inter_mem hWxNhd (hWopen.mem_nhds hxW)
       have hbasis := isOpen_isPathConnected_basis (x := x)
@@ -1107,7 +1107,7 @@ theorem exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
 theorem _root_.DifferentialGeometry.Topology.Covering.countable_fundamentalGroup
     (X : Type*) [TopologicalSpace X] [SecondCountableTopology X]
     [ConnectedSpace X] [LocallyPathConnectedSpace X]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace X]
     (x : X) : Countable (FundamentalGroup X x) := by
   classical
   obtain ⟨B, hBopen, hBpc, hBnull, hBbasis⟩ :=
@@ -1117,10 +1117,10 @@ theorem _root_.DifferentialGeometry.Topology.Covering.countable_fundamentalGroup
       X x B hBopen hBpc hBnull hBbasis
   exact hf.countable
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
+
+
+
+end Topology.Covering.UniversalCover
 end DifferentialGeometry
 
 end

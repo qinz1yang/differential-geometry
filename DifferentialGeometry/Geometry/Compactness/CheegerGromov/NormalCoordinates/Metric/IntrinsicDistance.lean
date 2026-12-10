@@ -9,7 +9,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped ContDiff Manifold Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -17,23 +17,23 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem IntrinsicBallChart.lipschitzOnWith_of_metric_bound
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+theorem lipschitzOnWith_of_metric_bound
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (p : M) {R s : ℝ} (c : IntrinsicBallChart (I := I) g hEnorm p R)
     (hsR : s < R) {C : ℝ≥0}
     (hmetric : ∀ z ∈ Metric.ball (0 : E) R, ∀ v : E,
-      intrinsicFrameMetric (I := I) g hEnorm p z v v ≤ (C : ℝ) ^ 2 * ‖v‖ ^ 2) :
+      Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z v v ≤ (C : ℝ) ^ 2 * ‖v‖ ^ 2) :
     LipschitzOnWith C c.hom (Metric.closedBall (0 : E) s) := by
   have hsub : Metric.closedBall (0 : E) s ⊆ Metric.ball 0 R :=
     Metric.closedBall_subset_ball hsR
-  have hexp := lipschitzOnWith_intrinsicFramedExp_of_metric_bound g hEnorm p
+  have hexp := Compactness.CheegerGromov.NormalCoordinates.Metric.lipschitzOnWith_intrinsicFramedExp_of_metric_bound g hEnorm p
     (r := s) (C := C) (fun z hz v => by
       apply (Real.sqrt_le_iff).mpr
       refine ⟨mul_nonneg C.coe_nonneg (norm_nonneg v), ?_⟩
@@ -42,12 +42,12 @@ theorem IntrinsicBallChart.lipschitzOnWith_of_metric_bound
   rw [c.hom_eq (hsub hx), c.hom_eq (hsub hy)]
   exact hexp hx hy
 
-theorem IntrinsicBallChart.riemannianEDist_lt_of_dist_lt
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+theorem riemannianEDist_lt_of_dist_lt
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (p : M) {R s r : ℝ} (c : IntrinsicBallChart (I := I) g hEnorm p R)
     (hsR : s < R) {C : ℝ≥0}
     (hmetric : ∀ z ∈ Metric.ball (0 : E) R, ∀ v : E,
-      intrinsicFrameMetric (I := I) g hEnorm p z v v ≤ (C : ℝ) ^ 2 * ‖v‖ ^ 2)
+      Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z v v ≤ (C : ℝ) ^ 2 * ‖v‖ ^ 2)
     {x y : E} (hx : x ∈ Metric.closedBall 0 s) (hy : y ∈ Metric.closedBall 0 s)
     (hxy : (C : ℝ) * dist x y < r) :
     riemannianEDist I (c.hom x) (c.hom y) < ENNReal.ofReal r := by
@@ -58,14 +58,14 @@ theorem IntrinsicBallChart.riemannianEDist_lt_of_dist_lt
   exact ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt
     (mul_nonneg C.coe_nonneg dist_nonneg) hxy) |>.mpr hxy
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end
 
 noncomputable section
 open Bundle Set Filter Manifold
 open scoped ContDiff Manifold Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 variable {E P H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -74,22 +74,22 @@ variable {E P H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   [∀ k, IsManifold I ∞ (M k)] [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [∀ k, PseudoEMetricSpace (M k)]
   [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
 
-theorem IntrinsicBallChart.eventually_riemannianEDist_lt_of_tendstoUniformlyOn
+theorem eventually_riemannianEDist_lt_of_tendstoUniformlyOn
     (g : ∀ k, SmoothRiemannianMetric I (M k))
-    (hEnorm : ∀ k, IsMetricNorm (I := I) (M := M k) (g k))
+    (hEnorm : ∀ k, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M k) (g k))
     (p : ∀ k, M k) {R s : ℝ}
     (c : ∀ k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (p k) R)
     (hsR : s < R) {C : ℝ≥0}
     (hmetric : ∀ᶠ k in atTop, ∀ z ∈ Metric.ball (0 : E) R, ∀ v : E,
-      intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ≤
+      Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ≤
         (C : ℝ) ^ 2 * ‖v‖ ^ 2)
     {ι : Type*} [Finite ι] {K : Set P}
     {Phi : ℕ → P → E} {xi : ℕ → P → ι → E} {center : P → E}
@@ -130,16 +130,16 @@ theorem IntrinsicBallChart.eventually_riemannianEDist_lt_of_tendstoUniformlyOn
       (add_lt_add (by simpa only [dist_comm] using hpk z hz) (hxk i z hz))
   nlinarith [C.coe_nonneg, dist_nonneg (x := Phi k z) (y := xi k z i)]
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end
 
 noncomputable section
 open Bundle Set Filter Manifold
 open scoped ContDiff Manifold Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E P H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -148,22 +148,22 @@ variable {E P H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   [∀ k, IsManifold I ∞ (M k)] [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [∀ k, PseudoEMetricSpace (M k)]
   [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
 
-theorem IntrinsicBallChart.eventually_riemannianEDist_lt_of_configuration_convergence
+theorem eventually_riemannianEDist_lt_of_configuration_convergence
     (g : ∀ k, SmoothRiemannianMetric I (M k))
-    (hEnorm : ∀ k, IsMetricNorm (I := I) (M := M k) (g k))
+    (hEnorm : ∀ k, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M k) (g k))
     (p : ∀ k, M k) {R s : ℝ}
     (c : ∀ k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (p k) R)
     (hsR : s < R) {C : ℝ≥0}
     (hmetric : ∀ᶠ k in atTop, ∀ z ∈ Metric.ball (0 : E) R, ∀ v : E,
-      intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ≤
+      Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ≤
         (C : ℝ) ^ 2 * ‖v‖ ^ 2)
     {ι : Type*} [Fintype ι] {U K : Set P}
     {Phi : ℕ → P → E} {configuration : ℕ → P → (ι → ℝ) × (ι → E)}
@@ -205,5 +205,5 @@ theorem IntrinsicBallChart.eventually_riemannianEDist_lt_of_configuration_conver
   exact IntrinsicBallChart.eventually_riemannianEDist_lt_of_tendstoUniformlyOn
     g hEnorm p c hsR hmetric hPhiU hxiU hK (continuousOn_const.add hcenter) hmap heps
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end

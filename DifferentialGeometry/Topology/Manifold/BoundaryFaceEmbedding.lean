@@ -16,7 +16,7 @@ open Set Function Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -55,9 +55,9 @@ theorem isSmoothEmbedding_boundary_opens {M : Type u} [TopologicalSpace M]
   let F : OpenPartialHomeomorph U (BoundaryManifold (𝓡∂ 3) M) :=
     U.openPartialHomeomorphSubtypeCoe inferInstance
   have hFs : F.source = univ := rfl
-  have hF : ContMDiffOn (𝓡 2) (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ F univ :=
+  have hF : ContMDiffOn (𝓡 2) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ F univ :=
     contMDiff_subtype_val.contMDiffOn
-  have hFi : ContMDiffOn (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡 2) ∞ F.symm F.target := by
+  have hFi : ContMDiffOn (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡 2) ∞ F.symm F.target := by
     intro y hy
     have hyU : y ∈ U := by
       have h := hy
@@ -65,7 +65,7 @@ theorem isSmoothEmbedding_boundary_opens {M : Type u} [TopologicalSpace M]
     have hfun : (fun z : U => F.symm z) = id := by
       funext z
       exact F.left_inv (mem_univ z)
-    have h1 : ContMDiffAt (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡 2) ∞
+    have h1 : ContMDiffAt (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡 2) ∞
         (fun z : U => F.symm z) ⟨y, hyU⟩ := by
       rw [hfun]
       exact contMDiffAt_id
@@ -74,8 +74,8 @@ theorem isSmoothEmbedding_boundary_opens {M : Type u} [TopologicalSpace M]
   apply IsImmersionOfComplement.isImmersion (F := ℝ)
   intro x
   set y := F x with hydef
-  let b := chartAt (HasSmoothBoundary.boundaryH (I := 𝓡∂ 3)) y
-  have hb : b ∈ IsManifold.maximalAtlas (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞
+  let b := chartAt (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryH (I := 𝓡∂ 3)) y
+  have hb : b ∈ IsManifold.maximalAtlas (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞
       (BoundaryManifold (𝓡∂ 3) M) := IsManifold.chart_mem_maximalAtlas y
   have hbeq : b = BoundaryManifold.boundaryChart (I := 𝓡∂ 3) y :=
     BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := 𝓡∂ 3) y
@@ -86,14 +86,14 @@ theorem isSmoothEmbedding_boundary_opens {M : Type u} [TopologicalSpace M]
   have hxα : x ∈ α.source := by
     rw [hαs]
     exact ⟨hFs ▸ mem_univ x, mem_chart_source _ y⟩
-  have hbsm : ContMDiffOn (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3))
-      (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ b b.source :=
+  have hbsm : ContMDiffOn (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3))
+      (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ b b.source :=
     contMDiffOn_of_mem_maximalAtlas hb
-  have hbsi : ContMDiffOn (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3))
-      (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ b.symm b.target :=
+  have hbsi : ContMDiffOn (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3))
+      (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ b.symm b.target :=
     contMDiffOn_symm_of_mem_maximalAtlas hb
   have hαmax : α ∈ IsManifold.maximalAtlas (𝓡 2) ∞ U := by
-    refine DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn α ?_ ?_
+    refine DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn α ?_ ?_
     · rw [hαs]
       exact hbsm.comp (hF.mono (subset_univ _)) fun z hz => hz.2
     · rw [hαt]

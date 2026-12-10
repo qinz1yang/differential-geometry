@@ -8,8 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.LipschitzDerivative
 
 public section
 
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -20,11 +18,8 @@ open scoped ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry
 namespace Geometry
-namespace Riemannian
+namespace Operator.Gradient
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,8 +27,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem grad_norm_le_lip_ne
     [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L : ℝ≥0} {x : M}
@@ -119,8 +114,8 @@ theorem grad_norm_sq_le_of_sqrt_lipschitz
     simp only [map_zero]
     exact mul_nonneg (by positivity) (hu x)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem lip_of_grad_norm_le_ne
     [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
     [SigmaCompactSpace M] [ConnectedSpace M]
@@ -175,7 +170,7 @@ theorem _root_.DifferentialGeometry.Geometry.Operator.norm_grad_eq_one_of_lipsch
     rfl
   have hcs : |g.inner x v u| ≤
       Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x u u) :=
-    abs_inner_le_sqrt_mul_sqrt (I := I) g x v u
+    DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g x v u
   have hlower : 1 ≤ Real.sqrt (g.inner x v v) := by
     rw [hpair, hu, Real.sqrt_one, mul_one, abs_neg, abs_one] at hcs
     exact hcs
@@ -184,7 +179,7 @@ theorem _root_.DifferentialGeometry.Geometry.Operator.norm_grad_eq_one_of_lipsch
   change g.inner x v v = 1
   rw [← Real.sq_sqrt hnonneg, hsqrt, one_pow]
 
-end Riemannian
+end Operator.Gradient
 end Geometry
 end DifferentialGeometry
 

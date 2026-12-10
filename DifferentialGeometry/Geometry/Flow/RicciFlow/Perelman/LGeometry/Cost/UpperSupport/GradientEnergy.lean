@@ -9,19 +9,18 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped BigOperators _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_trace_lt_energy
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (hreg : Icc (T - tau) T ⊆ D.regular)
@@ -44,7 +43,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_trace_lt_energy
           (∀ y ∈ U, lCost S T x y tau ≤ F y) ∧
           gradientFun (I := I) (S.metric (T - tau)) F
             (lExp S D T x Z tau) =
-              lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) ∧
+              DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) ∧
           (∑ i : Fin (Module.finrank Real E),
             hessFun (I := I) (S.metric (T - tau)) F (lExp S D T x Z tau)
               (P i (Real.sqrt tau)) (P i (Real.sqrt tau))) <
@@ -52,8 +51,8 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_trace_lt_energy
               Real.sqrt tau * S.scalar (T - tau) (lExp S D T x Z tau) -
               lCost S T x (lExp S D T x Z tau) tau / (2 * tau) +
               (S.metric (T - tau)).inner (lExp S D T x Z tau)
-                (lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))
-                (lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau)) /
+                (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))
+                (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau)) /
                   (4 * Real.sqrt tau) + epsilon := by
   let b : Real := Real.sqrt tau
   let gamma : Real → M := lRegularizedCurve S D T x Z
@@ -105,7 +104,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_trace_lt_energy
         b * S.scalar (T - b ^ 2) (gamma b) -
         lCost S T x (lExp S D T x Z tau) tau / (2 * b ^ 2) +
         (S.metric (T - b ^ 2)).inner (gamma b)
-          (lVelocity (I := I) gamma b) (lVelocity (I := I) gamma b) / (4 * b) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b) / (4 * b) := by
     change (Module.finrank Real E : Real) / b -
       2 * b * S.scalar (T - tau) (lExp S D T x Z tau) -
       lK S T gamma b / b ^ 2 = _
@@ -124,7 +123,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_trace_lt_energy
   exact hstrict
 
 theorem exists_contMDiffOn_lCost_upper_support_hess_trace_lt_energy
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (hreg : Icc (T - tau) T ⊆ D.regular)
@@ -152,8 +151,8 @@ theorem exists_contMDiffOn_lCost_upper_support_hess_trace_lt_energy
               Real.sqrt tau * S.scalar (T - tau) (lExp S D T x Z tau) -
               lCost S T x (lExp S D T x Z tau) tau / (2 * tau) +
               (S.metric (T - tau)).inner (lExp S D T x Z tau)
-                (lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))
-                (lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau)) /
+                (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))
+                (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau)) /
                   (4 * Real.sqrt tau) + epsilon := by
   obtain ⟨P, Omega, hOmega, hsegment, hPsm, hDP, hON,
       U, hUopen, hyU, F, hFsm, hcontact, hupper, hgrad, htrace⟩ :=

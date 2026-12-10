@@ -21,8 +21,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -61,7 +61,7 @@ theorem zeroLink_oneCore (Q : SelectedSmoothCore.{0, 0} A)
     (hle : {x | F x ≤ 0} = A) (hfr : {x | F x = 0} = frontier A) :
     ZeroLink e.toEquiv (oneCoreZero Q e hW F hFs hFr hle hfr) (fun _ : Unit => A)
       (fun _ => interior A) (fun _ => A) (fun _ => F) := by
-  refine DifferentialGeometry.Topology.GraphManifold.zero_link_of_exits e.toEquiv
+  refine DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.zero_link_of_exits e.toEquiv
     (oneCoreZero Q e hW F hFs hFr hle hfr)
     (fun _ : Unit => A) (fun _ => interior A) (fun _ => A) (fun _ => F) (finEquivOfFintype Unit)
     (fun _ => F) (fun _ => univ) ?_ ?_ ?_ ?_ (fun _ _ => rfl) (fun _ => rfl)
@@ -157,7 +157,7 @@ end SolidTorus
 
 section Mobius
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 local instance mobiusBundleSet_connected : ConnectedSpace mobiusBundleSet.{0} :=
   mobiusBundleCarrier_connectedSpace.{0}
@@ -176,9 +176,9 @@ def mobiusCore : SelectedSmoothCore.{0, 0} mobiusBundleSet.{0} :=
   .twistedIBundle mobiusBundleParam
     (Diffeomorph.refl mobiusBundleCarrier.{0}.model mobiusBundleCarrier.{0}.Carrier ∞)
 
-def mobiusId : mobiusLens.{0}.Carrier ≃ₘ⟮𝓡 3, (NoCuts.carrier mobiusLens.{0}).model⟯
+def mobiusId : mobiusLens.{0}.Carrier ≃ₘ⟮𝓡 3, (Geometrization.carrier mobiusLens.{0}).model⟯
     mobiusLens.{0}.Carrier :=
-  Diffeomorph.refl (NoCuts.carrier mobiusLens.{0}).model mobiusLens.{0}.Carrier ∞
+  Diffeomorph.refl (Geometrization.carrier mobiusLens.{0}).model mobiusLens.{0}.Carrier ∞
 
 theorem mobius_frontier :
     {x : mobiusLens.{0}.Carrier | mobiusBundleFunction x = 0} = frontier mobiusBundleSet.{0} := by
@@ -192,21 +192,21 @@ theorem mobius_frontier :
 
 theorem mobius_zeroLink :
     ZeroLink mobiusId.toEquiv
-      (oneCoreZero (W := NoCuts.carrier mobiusLens.{0}) mobiusCore mobiusId
+      (oneCoreZero (W := Geometrization.carrier mobiusLens.{0}) mobiusCore mobiusId
         (closedCarrier_boundary_eq_empty _) mobiusBundleFunction contMDiff_mobiusBundleFunction
         mobiusBundleFunction_regular rfl mobius_frontier)
       (fun _ : Unit => mobiusBundleSet.{0}) (fun _ => interior mobiusBundleSet.{0})
       (fun _ => mobiusBundleSet.{0}) (fun _ => mobiusBundleFunction) :=
-  zeroLink_oneCore (W := NoCuts.carrier mobiusLens.{0}) mobiusCore mobiusId
+  zeroLink_oneCore (W := Geometrization.carrier mobiusLens.{0}) mobiusCore mobiusId
     (closedCarrier_boundary_eq_empty _) mobiusBundleFunction contMDiff_mobiusBundleFunction
     mobiusBundleFunction_regular rfl mobius_frontier
 
-theorem mobius_model (j : Fin (oneCoreZero (W := NoCuts.carrier mobiusLens.{0})
+theorem mobius_model (j : Fin (oneCoreZero (W := Geometrization.carrier mobiusLens.{0})
         mobiusCore mobiusId (closedCarrier_boundary_eq_empty _) mobiusBundleFunction
         contMDiff_mobiusBundleFunction mobiusBundleFunction_regular rfl
         mobius_frontier).count) :
     ¬ mobiusCore.IsClosed ∧
-      (oneCoreZero (W := NoCuts.carrier mobiusLens.{0}) mobiusCore mobiusId
+      (oneCoreZero (W := Geometrization.carrier mobiusLens.{0}) mobiusCore mobiusId
         (closedCarrier_boundary_eq_empty _) mobiusBundleFunction contMDiff_mobiusBundleFunction
         mobiusBundleFunction_regular rfl mobius_frontier).model j =
         .inl (.twistedIBundle (Diffeomorph.refl mobiusBundleCarrier.{0}.model

@@ -111,9 +111,9 @@ theorem EmbeddedDisk.exists_reparametrization {S : NormalSystem E} (D : Embedded
 theorem EmbeddedDisk.not_loopClassMeets_boundaryLoop {S : NormalSystem E}
     [PathConnectedSpace S.boundaryNeighborhoodSpace] (D : EmbeddedDisk S) :
     ¬loopClassMeets D.boundaryLoop S.basepoint S.normalSubgroup := by
-  have hclass : FreeLoop.conjugacyClass D.boundaryLoop S.basepoint =
+  have hclass : DifferentialGeometry.Topology.LoopSpace.conjugacyClass D.boundaryLoop S.basepoint =
       normalSystemLoopConjugacyClass S.basepoint D.boundaryLoop D.connector :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong D.connector
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong D.connector
       (⟨D.boundaryLoop, rfl⟩ : basedCircleLoop (D.boundaryLoop 0))
   intro hmeet
   exact D.loopClass_avoids_normal (hclass ▸ hmeet)
@@ -179,16 +179,16 @@ theorem not_conjugacyClassMeets_of_not_conjugacyClassMeets_zpow {G : Type*} [Gro
 theorem EmbeddedDisk.not_loopClassMeets_paramLoop_of_conjugacyClass_eq_zpow
     {S : NormalSystem E} [PathConnectedSpace S.boundaryNeighborhoodSpace] (D : EmbeddedDisk S)
     (a : loopCircle ≃ₜ frontier D.domain) (n : ℤ)
-    (hpow : FreeLoop.conjugacyClass D.boundaryLoop S.basepoint =
-      ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative (D.paramLoop a) S.basepoint ^ n)) :
+    (hpow : DifferentialGeometry.Topology.LoopSpace.conjugacyClass D.boundaryLoop S.basepoint =
+      ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative (D.paramLoop a) S.basepoint ^ n)) :
     ¬loopClassMeets (D.paramLoop a) S.basepoint S.normalSubgroup := by
   have := S.normal
   have hbase : loopClassMeets (D.paramLoop a) S.basepoint S.normalSubgroup ↔
-      FreeLoop.fundamentalGroupRepresentative (D.paramLoop a) S.basepoint ∈ S.normalSubgroup :=
+      DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative (D.paramLoop a) S.basepoint ∈ S.normalSubgroup :=
     conjugacyClassMeets_mk_iff_mem _ _
   intro hmeet
   refine D.not_loopClassMeets_boundaryLoop ?_
-  change conjugacyClassMeets (FreeLoop.conjugacyClass D.boundaryLoop S.basepoint) S.normalSubgroup
+  change conjugacyClassMeets (DifferentialGeometry.Topology.LoopSpace.conjugacyClass D.boundaryLoop S.basepoint) S.normalSubgroup
   rw [hpow]
   exact (conjugacyClassMeets_mk_iff_mem _ _).mpr
     (S.normalSubgroup.zpow_mem (hbase.mp hmeet) n)
@@ -210,7 +210,7 @@ theorem EmbeddedDisk.not_loopClassMeets_paramLoop {S : NormalSystem E}
   obtain ⟨ρ, F, n, -, hfac, hF, hshift⟩ := D.exists_reparametrization_intShift a
   refine D.not_loopClassMeets_paramLoop_of_conjugacyClass_eq_zpow a n ?_
   rw [hfac]
-  exact FreeLoop.conjugacyClass_comp_of_lift_intShift (D.paramLoop a) ρ F F.continuous n
+  exact DifferentialGeometry.Topology.LoopSpace.conjugacyClass_comp_of_lift_intShift (D.paramLoop a) ρ F F.continuous n
     hF hshift S.basepoint
 
 theorem EmbeddedDisk.exists_param_boundaryLoop {S : NormalSystem E}

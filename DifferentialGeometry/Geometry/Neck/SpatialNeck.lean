@@ -17,6 +17,8 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import DifferentialGeometry.Geometry.Neck.SpatialNeck.Defs
 
+open DifferentialGeometry.Geometry.Neck.SpatialNeck
+
 public section
 
 set_option autoImplicit false
@@ -25,17 +27,17 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
 theorem spatialNeckCentralPoint_mem (epsilon : ℝ) (hepsilon : 0 < epsilon)
-    (y : SpatialNeckSphere) :
+    (y : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) :
     spatialNeckCentralPoint epsilon hepsilon y ∈ spatialNeckCentralDomain epsilon := rfl
 
 theorem spatialNeckCentralDomain_subset_core (epsilon : ℝ) (hepsilon : 0 < epsilon) :
@@ -50,11 +52,11 @@ theorem spatialNeckCentralDomain_subset_core (epsilon : ℝ) (hepsilon : 0 < eps
 theorem spatialNeckClosedCore_isCompact (epsilon : ℝ) :
     IsCompact (spatialNeckClosedCore epsilon) := by
   have hcompact : IsCompact
-      ((Set.univ : Set SpatialNeckSphere) ×ˢ Set.Icc (-epsilon⁻¹) epsilon⁻¹) :=
+      ((Set.univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Set.Icc (-epsilon⁻¹) epsilon⁻¹) :=
     isCompact_univ.prod isCompact_Icc
   have hsubset :
-      ((Set.univ : Set SpatialNeckSphere) ×ˢ Set.Icc (-epsilon⁻¹) epsilon⁻¹) ⊆
-        Set.range (Subtype.val : spatialNeckBuffer epsilon → SpatialNeckCylinder) := by
+      ((Set.univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Set.Icc (-epsilon⁻¹) epsilon⁻¹) ⊆
+        Set.range (Subtype.val : spatialNeckBuffer epsilon → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) := by
     intro x hx
     have hxlo : -epsilon⁻¹ ≤ x.2 := hx.2.1
     have hxhi : x.2 ≤ epsilon⁻¹ := hx.2.2
@@ -82,9 +84,9 @@ theorem spatialNeckScale_inv_sq (h : SmoothRiemannianMetric I N) (p : N)
   rw [spatialNeckScale, div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2),
     Real.sq_sqrt hscalar.le, inv_div]
 
-namespace SpatialNeckWitness
+namespace SpatialNeck.SpatialNeckWitness
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
 theorem centralMap_marked : W.centralMap yStar = p := W.marked
@@ -126,58 +128,55 @@ theorem centralMap_injective : Function.Injective W.centralMap := by
   exact congrArg (fun x : spatialNeckBuffer epsilon => x.1.1) hpoint
 
 theorem normalizedMetric_unique
-    (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon))
+    (g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (spatialNeckBuffer epsilon))
     (hg : ∀ (x : spatialNeckBuffer epsilon)
-      (V Z : TangentSpace SpatialNeckCylinderModel x),
+      (V Z : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x),
       g.inner x V Z = ((spatialNeckScale h p) ^ 2)⁻¹ * h.inner (W.embedding x)
-        (mfderiv SpatialNeckCylinderModel I W.embedding x V)
-        (mfderiv SpatialNeckCylinderModel I W.embedding x Z)) :
+        (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I W.embedding x V)
+        (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I W.embedding x Z)) :
     g = W.normalizedMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x V Z
   exact (hg x V Z).trans (W.normalized_inner x V Z).symm
 
 theorem differential_injective (x : spatialNeckBuffer epsilon) :
-    Function.Injective (mfderiv SpatialNeckCylinderModel I W.embedding x) := by
+    Function.Injective (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I W.embedding x) := by
   intro V Z hVZ
   apply sub_eq_zero.mp
   by_contra hnonzero
   have hpositive := W.normalizedMetric.pos x (V - Z) hnonzero
-  have hzero : mfderiv SpatialNeckCylinderModel I W.embedding x (V - Z) = 0 := by
+  have hzero : mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I W.embedding x (V - Z) = 0 := by
     rw [map_sub, hVZ, sub_self]
   rw [W.normalized_inner, hzero] at hpositive
   simp at hpositive
 
 theorem metricDerivNorm_lt (a : ℕ) (ha : a ≤ Nat.ceil epsilon⁻¹)
     (x : spatialNeckBuffer epsilon) (hx : x ∈ spatialNeckClosedCore epsilon) :
-    metricDerivNorm (I := SpatialNeckCylinderModel) a W.normalizedMetric
-      (unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon))
-      (unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)) x < epsilon :=
-  (derivNorm_le_sup (I := SpatialNeckCylinderModel)
+    metricDerivNorm (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) a W.normalizedMetric
+      (DifferentialGeometry.Geometry.Metric.Product.unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon))
+      (DifferentialGeometry.Geometry.Metric.Product.unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)) x < epsilon :=
+  (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel)
     (spatialNeckClosedCore_isCompact epsilon) ha W.normalizedMetric
-    (unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon))
-    (unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)) hx).trans_lt W.closeness
+    (DifferentialGeometry.Geometry.Metric.Product.unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon))
+    (DifferentialGeometry.Geometry.Metric.Product.unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)) hx).trans_lt W.closeness
 
-end SpatialNeckWitness
+end SpatialNeck.SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open Set MeasureTheory
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Measure
 
 theorem spatialNeck_ball_volume_lt {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M] [SigmaCompactSpace M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps < 1 / 100) :
     ballVolume g p (30 / Real.sqrt (metricScalarAt g p)) <
       ENNReal.ofReal ((30 / Real.sqrt (metricScalarAt g p)) ^ 3) := by
@@ -189,7 +188,7 @@ theorem spatialNeck_ball_volume_lt {M : Type*} [TopologicalSpace M]
   have hρpos : 0 < ρ := by positivity
   have hsρ : Real.sqrt Q * ρ = 30 := by rw [hρ]; field_simp
   have hdimM : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hscale := DifferentialGeometry.Geometry.Riemannian.ballVolume_scaleMetric_finrank Q nk.Q_pos g p ρ
+  have hscale := DifferentialGeometry.Geometry.Metric.Scaling.ballVolume_scaleMetric_finrank Q nk.Q_pos g p ρ
   rw [hdimM, hsρ] at hscale
   have hepspos := nk.eps_pos
   have hinv : (100 : ℝ) < eps⁻¹ := by
@@ -204,7 +203,7 @@ theorem spatialNeck_ball_volume_lt {M : Type*} [TopologicalSpace M]
   have hKV : K ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     rintro z ⟨-, hz1, hz2⟩
     exact ⟨mem_univ _, by linarith, by linarith⟩
-  have hle := Metric.Comparison.MetricComparisonOn.volume_image_le nk.map nk.comparison
+  have hle := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.volume_image_le nk.map nk.comparison
     (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)) hepspos.le (by linarith)
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKV
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
@@ -225,7 +224,7 @@ theorem spatialNeck_ball_volume_lt {M : Type*} [TopologicalSpace M]
   have hupper : ENNReal.ofReal (Real.sqrt Q) ^ 3 * ballVolume g p ρ ≤ ENNReal.ofReal 7680 := by
     rw [← hscale]
     calc ballVolume gn p 30
-        ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (nk.map '' K) := measure_mono hball
+        ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M gn (nk.map '' K) := measure_mono hball
       _ ≤ _ := hle
       _ = ENNReal.ofReal (Real.sqrt ((1 + eps) ^ 3) * (8 * Real.pi) * (60 - (-60))) := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _),

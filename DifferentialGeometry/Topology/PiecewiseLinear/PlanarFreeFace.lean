@@ -378,7 +378,7 @@ theorem exists_isPLBall_eraseTriangleComplex_with_intersections
           simp only [q, TriangleMesh.freeTriangleOrder, Equiv.swap_apply_left]
         rw [hq2, ← hRu]
         exact Finset.mem_map.mpr ⟨M.orderedVertex T hTfree.choose, hv, rfl⟩
-      have hi := TriangleMesh.inter_subset_freeTriangleBaseEdge_of_oneEdgeFree
+      have hi := PiecewiseLinear.inter_subset_freeTriangleBaseEdge_of_oneEdgeFree
         M T hTfree.choose hone R.2 hapex
       refine ⟨?_, ?_⟩
       · rw [← hRu, hintercard]
@@ -408,7 +408,7 @@ theorem exists_isPLBall_eraseTriangleComplex_with_intersections
         change {q 0, q 1} ⊆ u
         rw [← hbaseImage, ← hRu]
         exact Finset.map_subset_map.mpr hbase
-      have hi := TriangleMesh.inter_subset_freeTriangleBaseEdge_of_twoEdgeFree
+      have hi := PiecewiseLinear.inter_subset_freeTriangleBaseEdge_of_twoEdgeFree
         M (hsupport.symm ▸ hK) T hTfree.choose htwo R.2 hbase
       refine ⟨?_, fun _ => ?_⟩
       · rw [← hRu, hintercard]

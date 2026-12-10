@@ -14,20 +14,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function FiberBundle
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianChartAlphaMatrix
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.HessianChartInvariance
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -74,8 +73,8 @@ theorem chartHessian_contraction_comm
   have h_Gsymm : ∀ i k : Fin n, G i k = G k i := by
     intro i k
     change chartInvGramMatrix (I := I) g α x i k = chartInvGramMatrix (I := I) g α x k i
-    have hHerm : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).IsHermitian :=
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α x
+    have hHerm : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x).IsHermitian :=
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) g α x
     have hHermInv : (chartInvGramMatrix (I := I) g α x).IsHermitian := by
       unfold chartInvGramMatrix
       exact hHerm.inv
@@ -160,10 +159,10 @@ theorem chartHessian_contraction_comm
   rw [h_Gsymm k i, h_Gsymm l j]
   ring
 
-end HessianChartAlphaMatrix
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
 
 end
 
@@ -178,29 +177,23 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function FiberBundle
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianChartAlphaFrobenius
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.HessianLpClass
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
-open DifferentialGeometry.Analysis.Laplacian.HessianBridge
-open DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth
-open DifferentialGeometry.Analysis.Laplacian.HessianChartInvariance
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaMatrix
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -215,28 +208,28 @@ private noncomputable def chartAlphaCoBchange
     (α : M) (x : M) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   Matrix.of fun i k =>
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-      ((DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x : TangentSpace I x)) k
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x : TangentSpace I x)) k
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 @[simp] private lemma chartAlphaCoBchange_apply
     (α : M) (x : M) (i k : Fin (Module.finrank ℝ E)) :
     chartAlphaCoBchange (I := I) α x i k =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-        ((DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x : TangentSpace I x)) k := rfl
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x : TangentSpace I x)) k := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma chartBasisVecFiber_decompose_in_modelBasis
     (α : M) (x : M) (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x : TangentSpace I x) =
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x : TangentSpace I x) =
       ∑ k : Fin (Module.finrank ℝ E),
         chartAlphaCoBchange (I := I) α x i k •
-          DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k := by
   classical
-  have h := (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).sum_repr
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x : TangentSpace I x)
+  have h := (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).sum_repr
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x : TangentSpace I x)
   exact h.symm
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
@@ -291,38 +284,38 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 private lemma chartGramMatrix_alpha_eq_PGPt
     (g : SmoothRiemannianMetric I M) (α : M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartAlphaCoBchange (I := I) α x i k *
           chartAlphaCoBchange (I := I) α x j l *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k l := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x k l := by
   classical
   have hi := chartBasisVecFiber_decompose_in_modelBasis (I := I) α x i
   have hj := chartBasisVecFiber_decompose_in_modelBasis (I := I) α x j
   have h_expand :
-      g.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+      g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartAlphaCoBchange (I := I) α x i k *
           chartAlphaCoBchange (I := I) α x j l *
-          g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) := by
+          g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) := by
     conv_lhs => rw [hi, hj]
     exact clm_bilinear_expand_two_sums (I := I) (g.inner x) (Module.finrank ℝ E)
       (fun k => chartAlphaCoBchange (I := I) α x i k)
       (fun l => chartAlphaCoBchange (I := I) α x j l)
-      (fun k => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-      (fun l => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+      (fun k => DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+      (fun l => DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l)
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   rw [h_expand]
   refine Finset.sum_congr rfl ?_
   intro k _
   refine Finset.sum_congr rfl ?_
   intro l _
-  have h_inner : g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k l := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  have h_inner : g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x k l := by
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     rw [chartBasisVecFiber_self (I := I) x k]
     rw [chartBasisVecFiber_self (I := I) x l]
   rw [h_inner]
@@ -331,9 +324,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 private lemma chartGramMatrix_alpha_eq_PGPt_matrix
     (g : SmoothRiemannianMetric I M) (α : M) (x : M) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x =
       chartAlphaCoBchange (I := I) α x *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x *
         (chartAlphaCoBchange (I := I) α x).transpose := by
   classical
   ext i j
@@ -341,20 +334,20 @@ private lemma chartGramMatrix_alpha_eq_PGPt_matrix
   rw [Matrix.mul_apply]
   have h_inner : ∀ k : Fin (Module.finrank ℝ E),
       (chartAlphaCoBchange (I := I) α x *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x) i k *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x) i k *
         (chartAlphaCoBchange (I := I) α x).transpose k j =
       ∑ l : Fin (Module.finrank ℝ E),
         chartAlphaCoBchange (I := I) α x i l *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x l k *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x l k *
           chartAlphaCoBchange (I := I) α x j k := by
     intro k
     rw [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
   rw [show (∑ k, (chartAlphaCoBchange (I := I) α x *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x) i k *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x) i k *
         (chartAlphaCoBchange (I := I) α x).transpose k j) =
       ∑ k, ∑ l,
         chartAlphaCoBchange (I := I) α x i l *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x l k *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x l k *
           chartAlphaCoBchange (I := I) α x j k from
     Finset.sum_congr rfl (fun k _ => h_inner k)]
   rw [Finset.sum_comm]
@@ -369,21 +362,21 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 private lemma chartGramMatrix_alpha_isUnit
     (g : SmoothRiemannianMetric I M) (α : M) {x : M}
     (hx : x ∈ (chartAt H α).source) :
-    IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det := by
+    IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x).det := by
   have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [trivializationAt_baseSet_eq_chartAt_source]
     exact hx
-  have hpos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hbase
+  have hpos := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g α hbase
   exact isUnit_iff_ne_zero.mpr (ne_of_gt hpos.det_pos)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma chartGramMatrix_x_isUnit
     (g : SmoothRiemannianMetric I M) (x : M) :
-    IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x).det := by
+    IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x).det := by
   have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
-  have hpos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g x hbase
+  have hpos := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g x hbase
   exact isUnit_iff_ne_zero.mpr (ne_of_gt hpos.det_pos)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -394,21 +387,21 @@ private lemma chartAlphaCoBchange_isUnit
     IsUnit (chartAlphaCoBchange (I := I) α x).det := by
   classical
   have h_mat := chartGramMatrix_alpha_eq_PGPt_matrix (I := I) g α x
-  have h_det : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det =
+  have h_det : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x).det =
       (chartAlphaCoBchange (I := I) α x).det *
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x).det *
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x).det *
         (chartAlphaCoBchange (I := I) α x).transpose.det := by
     rw [h_mat]
     rw [Matrix.det_mul, Matrix.det_mul]
-  have h_det' : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det =
+  have h_det' : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x).det =
       (chartAlphaCoBchange (I := I) α x).det^2 *
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x).det := by
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x).det := by
     rw [h_det, Matrix.det_transpose]; ring
   have h_alpha := chartGramMatrix_alpha_isUnit (I := I) g α hx
   have h_x := chartGramMatrix_x_isUnit (I := I) g x
-  have h_alpha_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det ≠ 0 :=
+  have h_alpha_ne : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x).det ≠ 0 :=
     h_alpha.ne_zero
-  have h_x_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x).det ≠ 0 :=
+  have h_x_ne : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x).det ≠ 0 :=
     h_x.ne_zero
   rw [h_det'] at h_alpha_ne
   have hAne : (chartAlphaCoBchange (I := I) α x).det ≠ 0 := by
@@ -431,9 +424,9 @@ private lemma PT_chartInvGram_alpha_P_eq_chartInvGram_x
   set P : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
     chartAlphaCoBchange (I := I) α x with hP_def
   set Gα : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x with hGα_def
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x with hGα_def
   set Gx : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x with hGx_def
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x with hGx_def
   have h_GalphaPGP : Gα = P * Gx * P.transpose :=
     chartGramMatrix_alpha_eq_PGPt_matrix (I := I) g α x
   have h_Galpha_det : IsUnit Gα.det := chartGramMatrix_alpha_isUnit (I := I) g α hx
@@ -960,7 +953,7 @@ omit [SigmaCompactSpace M] in
 theorem smoothTensorPairingChart_eq_hessPairingChart_pullback
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     smoothTensorPairingChart (I := I) (M := M) g α φ v y =
       hessPairingChart (I := I) g φ
         (smoothScalarToContMDiffMap (I := I) (g := g) v)
@@ -988,10 +981,10 @@ theorem smoothTensorPairingChart_eq_hessPairingChart_pullback
   exact smoothTensorPairingChart_eq_hessPairingChart_of_gradVectorBridge
     (I := I) (M := M) g α φ v hy h_HS_add h_HS_sub h_swap_aux
 
-end HessianChartAlphaFrobenius
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
 
 end
 
@@ -1004,30 +997,23 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function FiberBundle
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianChartAlphaLp
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.HessianLpClass
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
-open DifferentialGeometry.Analysis.Laplacian.HessianBridge
-open DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth
-open DifferentialGeometry.Analysis.Laplacian.HessianChartInvariance
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaMatrix
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaFrobenius
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -1053,8 +1039,8 @@ theorem smoothTensorPairing_eq_hessPairingChart_on_chartSource
   have hx_target_ext : extChartAt I α x ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source hx_source_ext
   have h_toE_mem : (toEuclidean (E := E)) (extChartAt I α x) ∈
-      chartTargetEuclid (I := I) (M := M) α := by
-    unfold chartTargetEuclid
+      Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
+    unfold Sobolev.Chart.chartTargetEuclid
     simp only [Set.mem_image]
     exact ⟨extChartAt I α x, hx_target_ext, rfl⟩
   have h_bridge := smoothTensorPairingChart_eq_hessPairingChart_pullback
@@ -1069,14 +1055,14 @@ theorem smoothTensorPairing_eq_hessPairingChart_on_chartSource
 theorem pou_weighted_tensor_pairing_eq_hessPairingChart_pointwise
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     (v : SmoothScalar g) (x : M) :
-    ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothTensorPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) =
       hessPairingChart (I := I) g φ
         (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
   classical
-  have h_per_term : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  have h_per_term : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       (chartAtlasPOU I M α : M → ℝ) x *
         smoothTensorPairingChart (I := I) (M := M) g α φ v
           ((toEuclidean (E := E)) (extChartAt I α x)) =
@@ -1099,13 +1085,13 @@ theorem pou_weighted_tensor_pairing_eq_hessPairingChart_pointwise
         (I := I) (M := M) g α φ v h_x_chart
   rw [Finset.sum_congr rfl h_per_term]
   rw [← Finset.sum_mul]
-  rw [chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x]
+  rw [Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x]
   rw [one_mul]
 
-end HessianChartAlphaLp
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
 
 end
 
@@ -1116,31 +1102,23 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function FiberBundle
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianChartAlphaChristoffelDischarge
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.HessianLpClass
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
-open DifferentialGeometry.Analysis.Laplacian.HessianBridge
-open DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth
-open DifferentialGeometry.Analysis.Laplacian.HessianChartInvariance
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaMatrix
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaFrobenius
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaLp
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -1155,7 +1133,7 @@ def christoffelDischargeSmoothCase
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     Prop :=
   ∀ x : M,
-    ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothPairingChristoffelDiff (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) = 0
@@ -1165,7 +1143,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     christoffelDischargeSmoothCase (I := I) (M := M) g φ v ↔
       ∀ x : M,
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+        ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
             (chartAtlasPOU I M α : M → ℝ) x *
               smoothPairingChristoffelDiff (I := I) (M := M) g α φ v
                 ((toEuclidean (E := E)) (extChartAt I α x)) = 0 := Iff.rfl
@@ -1186,18 +1164,18 @@ theorem smoothEuclidHessianPairingChart_at_chartAt_eq_tensor_plus_diff
 theorem pou_weighted_euclid_pairing_decompose
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     (v : SmoothScalar g) (x : M) :
-    ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) =
       hessPairingChart (I := I) g φ
         (smoothScalarToContMDiffMap (I := I) (g := g) v) x +
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothPairingChristoffelDiff (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) := by
   classical
-  have h_per_term : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  have h_per_term : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       (chartAtlasPOU I M α : M → ℝ) x *
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) =
@@ -1221,7 +1199,7 @@ theorem pou_weighted_euclid_pairing_eq_hessPairingChart_pointwise_of_discharge
     (v : SmoothScalar g)
     (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v)
     (x : M) :
-    ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) =
@@ -1243,10 +1221,10 @@ theorem hessPairingMChartContribution_smoothCase_eq_weighted_chartLocal
           (u_h := smoothToH1Compl (I := I) (M := M) g v)
           ((toEuclidean (E := E)) (extChartAt I α x)) := rfl
 
-end HessianChartAlphaChristoffelDischarge
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
 
 end
 
@@ -1257,32 +1235,23 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function FiberBundle
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianBridgeSmoothLp
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.HessianLpClass
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
-open DifferentialGeometry.Analysis.Laplacian.HessianBridge
-open DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth
-open DifferentialGeometry.Analysis.Laplacian.HessianChartInvariance
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaMatrix
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaFrobenius
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaLp
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaChristoffelDischarge
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -1312,11 +1281,11 @@ theorem perChartAeTransferable_smoothCase
             (u_h := smoothToH1Compl (I := I) (M := M) g v) y ≠
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v y } with hbadSet_def
   have h_bad_null : ((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α)) badSet = 0 := h_chart_ae
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) badSet = 0 := h_chart_ae
   obtain ⟨N, h_bad_sub_N, hN_meas, hN_null_restricted⟩ :=
     exists_measurable_superset_of_null h_bad_null
   have hN_null : (volume : Measure EuclN)
-      (N ∩ chartTargetEuclid (I := I) (M := M) α) = 0 := by
+      (N ∩ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) = 0 := by
     rw [MeasureTheory.Measure.restrict_apply hN_meas] at hN_null_restricted
     exact hN_null_restricted
   have hpre_null := riemannianVolumeMeasure_pullback_null
@@ -1331,7 +1300,7 @@ theorem perChartAeTransferable_smoothCase
     by_contra h_not_in_N
     have h_y_in_target :
         (toEuclidean (E := E)) ((extChartAt I α) x) ∈
-          chartTargetEuclid (I := I) (M := M) α := by
+          Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
       refine ⟨(extChartAt I α) x, ?_, rfl⟩
       have h_source_ext : x ∈ (extChartAt I α).source := by
         rwa [extChartAt_source_eq_chartAt_source]
@@ -1358,7 +1327,7 @@ theorem perChartAeTransferable_smoothCase
     have h_pou_subord :
         tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
           (chartAt H α).source :=
-      DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
     have hx_notsupp : x ∉ tsupport
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := fun h => hx_source (h_pou_subord h)
     have hρ_zero : (chartAtlasPOU I M α : M → ℝ) x = 0 :=
@@ -1369,7 +1338,7 @@ theorem perChartAeTransferable_smoothCase
 def perChartAeTransferableSmoothCase
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     Prop :=
-  ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
     hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
       =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
@@ -1381,7 +1350,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma perChartAeTransferableSmoothCase_def
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     perChartAeTransferableSmoothCase (I := I) (M := M) g φ v ↔
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
           =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
@@ -1403,29 +1372,29 @@ theorem hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase_of_tran
     hessPairingMOnLapDom (I := I) (M := M) g φ
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
       =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
-      (fun x : M => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      (fun x : M => ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x))) := by
   classical
   have h_union_null :
       (riemannianVolumeMeasure (I := I) (M := M) g)
-        (⋃ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+        (⋃ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
           {x : M |
             hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x ≠
               (chartAtlasPOU I M α : M → ℝ) x *
                 smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
                   ((toEuclidean (E := E)) (extChartAt I α x))}) = 0 := by
-    have h_count : (chartAtlasPOUFinset (I := I) (M := M) : Set M).Countable :=
-      (chartAtlasPOUFinset (I := I) (M := M)).countable_toSet
+    have h_count : (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) : Set M).Countable :=
+      (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)).countable_toSet
     refine (MeasureTheory.measure_biUnion_null_iff h_count).mpr ?_
     intro α hα
     have h_ae := h_transfer α hα
     rw [Filter.EventuallyEq, MeasureTheory.ae_iff] at h_ae
     exact h_ae
   have h_all_ae : ∀ᵐ x ∂(riemannianVolumeMeasure (I := I) (M := M) g),
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
           (chartAtlasPOU I M α : M → ℝ) x *
@@ -1459,7 +1428,7 @@ theorem hessPairingMOnLapDom_aeEq_hessPairingChart_smoothCase_of_both
   have h_step1 := hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase_of_transferable
     (I := I) (M := M) g φ v h_transfer
   have h_pointwise : ∀ x : M,
-      (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      (∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x))) =
@@ -1476,7 +1445,7 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_both
     (h_transfer : perChartAeTransferableSmoothCase (I := I) (M := M) g φ v)
     (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
+        (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       hessPairingSmoothLp (I := I) (M := M) g φ v :=
   hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
     (I := I) (M := M) g φ v
@@ -1488,9 +1457,9 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_connector
     (h_transfer : perChartAeTransferableSmoothCase (I := I) (M := M) g φ v)
     (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_subset_laplacianDomain
+        (DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1
-          (Analysis.Laplacian.GradInnerLpIdentity.smoothToH1Compl_mem_laplacianDomainPow_two
+          (Regularity.GradInner.Laplacian.smoothToH1Compl_mem_laplacianDomainPow_two
             (I := I) (M := M) g v)) =
       hessPairingSmoothLp (I := I) (M := M) g φ v :=
   hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_both
@@ -1502,7 +1471,7 @@ theorem hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase
     hessPairingMOnLapDom (I := I) (M := M) g φ
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
       =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
-      (fun x : M => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      (fun x : M => ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x))) :=
@@ -1526,7 +1495,7 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_discharge
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
     (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
+        (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       hessPairingSmoothLp (I := I) (M := M) g φ v :=
   hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_both
     (I := I) (M := M) g φ v
@@ -1536,18 +1505,18 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_connector_of_dis
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
     (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_subset_laplacianDomain
+        (DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1
-          (Analysis.Laplacian.GradInnerLpIdentity.smoothToH1Compl_mem_laplacianDomainPow_two
+          (Regularity.GradInner.Laplacian.smoothToH1Compl_mem_laplacianDomainPow_two
             (I := I) (M := M) g v)) =
       hessPairingSmoothLp (I := I) (M := M) g φ v :=
   hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_connector
     (I := I) (M := M) g φ v
     (perChartAeTransferableSmoothCase_holds (I := I) (M := M) g φ v) h_discharge
 
-end HessianBridgeSmoothLp
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
 
 end

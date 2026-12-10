@@ -35,12 +35,11 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 
-open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -49,23 +48,18 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
+namespace DifferentialGeometry.Geometry.Operator.Tensor
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-  (metricCauchySchwarzBound ccTensorBilinSymm)
+open DifferentialGeometry.Geometry.Metric.Perturbation (metricCauchySchwarzBound)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev (ccTensorBilinSymm)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -237,7 +231,7 @@ theorem toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (g : Smooth
     (v : Fin 3 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (ccOperatorFieldComp (I := I) (M := M) g 1 2 3
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 2 3
             (termSlotEndoPassZeroCc (I := I) (M := M) g Term) W).toSection x) om) v =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om)
@@ -251,12 +245,12 @@ theorem toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (g : Smooth
   let vt : Fin 3 → TangentSpace I x :=
     fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i)
   have hcomp : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (ccOperatorFieldComp (I := I) (M := M) g 1 2 3
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 2 3
           (termSlotEndoPassZeroCc (I := I) (M := M) g Term) W).toSection x) om =
       (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
         (termSlotEndoPassZeroCc (I := I) (M := M) g Term).toSection x)
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om) := by
-    rw [operatorFieldComposition_toSection]
+    rw [OperatorField.operatorFieldComposition_toSection]
     rfl
   rw [hcomp, termSlotEndoPassZeroCc_toSection]
   change Tensor0SSpace.eval
@@ -280,7 +274,7 @@ theorem toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (g : Smooth
     ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om)
     (Matrix.vecTail fun k => vt ((finRotate 3) k))
   change Tensor0SSpace.eval
-      (slotInsertEndoFib (I := I) (M := M) (1 + 1) 0 x
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (1 + 1) 0 x
         ((Term x) (vt ((finRotate 3) 0)))
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om))
       (Matrix.vecTail fun k => vt ((finRotate 3) k)) =
@@ -316,27 +310,27 @@ private lemma exists_iteratedCovGrad_termSlotEndoPassZeroCc_toSection_eq
     ∃ τ : Equiv.Perm (Fin (3 + j)), ∀ (x : M) (d : Tensor0SSpace 2 I x),
       Tensor0SSpace.toModel
           ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (3 + j) I x from
-            (iteratedCovGrad (I := I) g 2 3 j
+            (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
               (termSlotEndoPassZeroCc (I := I) (M := M) g Term)).toSection x) d) =
         ContinuousMultilinearMap.domDomCongr τ
           (Tensor0SSpace.toModel
             ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (3 + j) I x from
-              (iteratedCovGrad (I := I) g 2 3 j
+              (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
                 (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)).toSection x) d)) := by
   induction j with
   | zero =>
     refine ⟨finRotate 3, fun x d => ?_⟩
-    rw [iteratedCovGrad_zero, iteratedCovGrad_zero, termSlotEndoPassZeroCc_toSection,
+    rw [CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_zero, termSlotEndoPassZeroCc_toSection,
       toModel_rsDomDomCongr_apply]
   | succ j ih =>
     obtain ⟨τ, hτ⟩ := ih
     refine ⟨Equiv.Perm.decomposeFin.symm (0, τ), fun x d => ?_⟩
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ]
+    rw [CovariantGradient.iteratedCovGrad_succ, CovariantGradient.iteratedCovGrad_succ]
     apply ContinuousMultilinearMap.ext
     intro v
     exact covGrad_rs_toModel_domDomCongr (I := I) (M := M) g 2 (3 + j) τ
-      (iteratedCovGrad (I := I) g 2 3 j (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term))
-      (iteratedCovGrad (I := I) g 2 3 j (termSlotEndoPassZeroCc (I := I) (M := M) g Term))
+      (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term))
+      (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j (termSlotEndoPassZeroCc (I := I) (M := M) g Term))
       hτ x d v
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
@@ -346,38 +340,38 @@ theorem riemannianFiberNormSq_iteratedCovGrad_termSlotEndoPassZeroCc_eq
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))
     (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 (3 + j) x
-        ((iteratedCovGrad (I := I) g 2 3 j
+        ((CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
           (termSlotEndoPassZeroCc (I := I) (M := M) g Term)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g 2 (3 + j) x
-        ((iteratedCovGrad (I := I) g 2 3 j
+        ((CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)).toSection x) := by
   classical
   obtain ⟨τ, hτ⟩ := exists_iteratedCovGrad_termSlotEndoPassZeroCc_toSection_eq
     (I := I) (M := M) g Term j
-  have hsec : (iteratedCovGrad (I := I) g 2 3 j
+  have hsec : (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
         (termSlotEndoPassZeroCc (I := I) (M := M) g Term)).toSection x =
       tensorRSDomDomCongr τ
-        ((iteratedCovGrad (I := I) g 2 3 j
+        ((CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)).toSection x) := by
     apply ContinuousLinearMap.ext
     intro d
     apply Tensor0SSpace.toModel_injective
     change Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (3 + j) I x from
-          (iteratedCovGrad (I := I) g 2 3 j
+          (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
             (termSlotEndoPassZeroCc (I := I) (M := M) g Term)).toSection x) d) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (3 + j) I x from
           tensorRSDomDomCongr τ
-            ((iteratedCovGrad (I := I) g 2 3 j
+            ((CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)).toSection x)) d)
     rw [toModel_rsDomDomCongr_apply]
     exact hτ x d
   rw [hsec]
   exact riemannianFiberNormSq_domDomCongr_covariant (I := I) (M := M) g 2 (3 + j) x τ _
 
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Operator.Tensor
 
 end

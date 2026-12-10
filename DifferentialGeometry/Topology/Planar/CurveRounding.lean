@@ -47,7 +47,7 @@ theorem exists_inscribed_rounding_injOn_interpolation_forall_width
   have hLip : LipschitzWith ⟨B, hB.le⟩ γ :=
     lipschitzWith_of_nnNorm_deriv_le (hγ.differentiable (by simp)) (fun t => by
       exact_mod_cast hbound t)
-  obtain ⟨η, hη, hstable⟩ := PeriodicCurve.exists_pos_forall_injOn_of_periodic
+  obtain ⟨η, hη, hstable⟩ := DifferentialGeometry.Topology.Embedding.exists_pos_forall_injOn_of_periodic
     hv hd hne hperiod hinj
   obtain ⟨δ, hδ, happrox⟩ :=
     DifferentialGeometry.Analysis.roundedPolygonalCurve.exists_uniform_deriv_approximation hd

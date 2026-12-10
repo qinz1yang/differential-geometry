@@ -102,7 +102,7 @@ theorem exists_contDiff_vector_field_eq_collar_velocity_supported
 
 end OpenPartialHomeomorph
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold
 
 theorem exists_isotopy_eq_collar_supported
     {F E : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -376,4 +376,4 @@ theorem exists_diffeomorph_family_eq_dilation_on_strip :
       (fun _ _ => trivial) (fun _ _ => trivial) (fun _ _ => trivial) (fun _ _ => trivial)
   exact ⟨Ψ, hΨ⟩
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold

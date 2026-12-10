@@ -11,10 +11,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Hs
+namespace DifferentialGeometry.Analysis.Sobolev.DirichletHs
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -26,8 +26,7 @@ abbrev DomainPowers.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 theorem one_le_two_mul_succ_cast (k : ℕ) :
     (1 : ℝ) ≤ ((2 * (k + 1) : ℕ) : ℝ) := by
@@ -198,7 +197,7 @@ theorem dirichletHsToLaplacianDomainPowSucc_bijective
   ⟨dirichletHsToLaplacianDomainPowSucc_injective g k,
     dirichletHsToLaplacianDomainPowSucc_surjective g k⟩
 
-end Hs
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.DirichletHs

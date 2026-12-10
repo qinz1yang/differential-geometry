@@ -16,7 +16,7 @@ set_option autoImplicit false
 open Set Filter Function
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
@@ -300,11 +300,10 @@ theorem scaleRadius_scaleBlockMap (ρ : E → ℝ) (σ : ℝ) (p : E) :
     scaleRadius 0 σ (scaleBlockMap ρ p) = σ * ρ p :=
   scaleRadius_blockMap (fun _ => rfl) (fun _ => rfl) σ p
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Collapse
 
 section General
 
@@ -514,7 +513,7 @@ theorem norm_mvfderiv_scaleBlock_le_of_lipschitz (g : SmoothRiemannianMetric I M
     ‖mvfderiv I (fun y => WithLp.toLp 2 ((ρ y * 1) • (0 : W), ρ y * 1)) x v‖ ≤
       Λ * Real.sqrt (g.inner x v v) :=
   norm_mvfderiv_scaleBlock_le hρ hρ0 v
-    (DifferentialGeometry.Geometry.Riemannian.Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf
+    (DifferentialGeometry.Geometry.Metric.Splitting.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf
       g hmetric hΛ hρL hρ v)
 
 end Lipschitz

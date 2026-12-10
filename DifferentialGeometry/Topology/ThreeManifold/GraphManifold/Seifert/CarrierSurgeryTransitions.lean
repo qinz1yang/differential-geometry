@@ -11,12 +11,11 @@ noncomputable section
 
 open Set Topology TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -135,4 +134,4 @@ theorem surgeryExternalCollar_seam_disjoint (P : TorusPairing C) {n : ℕ}
   · exact (he i (.inl j)).le_bot ⟨hx, hl⟩
   · exact (he i (.inr j)).le_bot ⟨hx, hr⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

@@ -43,7 +43,7 @@ import all Mathlib.Topology.Algebra.UniformMulAction
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
@@ -57,13 +57,11 @@ namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -74,7 +72,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 def deTurckSmoothRemainder (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
     SmoothCcTensor g₀ 0 2 :=
   { toSection :=
       (deTurckRHSSection (I := I) g_bg
@@ -82,13 +80,13 @@ def deTurckSmoothRemainder (g₀ g_bg : SmoothRiemannianMetric I M)
     hasCompactSupport :=
       (deTurckRHSSection (I := I) g_bg
         (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)).hasCompactSupport }
-  - rawTensorConnLapSmooth (I := I) g₀ 0 2 T
+  - DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T
 
 def smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2) :
-    TensorHs (I := I) (M := M) g₀ 0 2 σ where
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 σ where
   coeff i :=
-    tensorL2Coeff (I := I) (M := M)
+    Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
       (SmoothCcTensor.toL2 T) i
   weighted_summable :=
@@ -98,10 +96,10 @@ def smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
 omit [BoundarylessManifold I M] in
 @[simp] theorem smoothCcToTensorHs_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) :
     (smoothCcToTensorHs (I := I) (M := M) g₀ σ T).coeff i =
-      tensorL2Coeff (I := I) (M := M)
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
         (SmoothCcTensor.toL2 T) i :=
   rfl
@@ -109,11 +107,11 @@ omit [BoundarylessManifold I M] in
 omit [BoundarylessManifold I M] in
 @[simp] theorem smoothCcToTensorHs_zero (g₀ : SmoothRiemannianMetric I M) (σ : ℝ) :
     smoothCcToTensorHs (I := I) (M := M) g₀ σ (0 : SmoothCcTensor g₀ 0 2) = 0 := by
-  refine DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs.ext ?_
+  refine DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.ext ?_
   funext i
   rw [smoothCcToTensorHs_coeff]
   rw [show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _]
-  rw [tensorL2Coeff_eq_inner, inner_zero_right]
+  rw [Tensor.SobolevScale.tensorL2Coeff_eq_inner, inner_zero_right]
   rfl
 
 omit [BoundarylessManifold I M] in
@@ -127,8 +125,8 @@ omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_eq_ccToHs (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (S : SmoothCcTensor g 0 2) :
     smoothCcToTensorHs (I := I) (M := M) g σ S =
-      ccTensorToHs (I := I) (M := M) g 2 σ S :=
-  TensorHs.ext (funext fun _ => rfl)
+      Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 σ S :=
+  Tensor.SobolevScale.TensorHs.ext (funext fun _ => rfl)
 
 omit [BoundarylessManifold I M] in
 theorem norm_smoothCc_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
@@ -140,14 +138,14 @@ theorem norm_smoothCc_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
 
 omit [BoundarylessManifold I M] in
 theorem finiteEigenComboHs_eq (g₀ : SmoothRiemannianMetric I M)
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2 → ℝ) (σ : ℝ) :
     finiteEigenComboHs (I := I) (M := M) g₀ F c σ =
       smoothCcToTensorHs (I := I) (M := M) g₀ σ
         (finiteEigenCombo (I := I) (M := M) g₀ F c) := by
-  refine TensorHs.ext ?_
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
   rw [finiteEigenComboHs_coeff_eq, smoothCcToTensorHs_coeff,
     ← SmoothCcTensor.toL2_apply]
@@ -273,7 +271,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -283,7 +281,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem tensorHsCongr_smoothCc (g : SmoothRiemannianMetric I M) {a b : ℝ}
     (hab : a = b) (S : SmoothCcTensor g 0 2) :
-    tensorHsCongr (I := I) (M := M) g 0 2 hab
+    Tensor.SobolevScale.Basic.tensorHsCongr (I := I) (M := M) g 0 2 hab
         (smoothCcToTensorHs (I := I) (M := M) g a S) =
       smoothCcToTensorHs (I := I) (M := M) g b S := by
   cases hab

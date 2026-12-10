@@ -56,12 +56,12 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Topology.Covering.UniversalCover
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston.SphereLine
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
@@ -97,8 +97,8 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
     DifferentialGeometry.RiemannianMetricComplete.pullbackCross g idJ.symm hg
   let : LocallyPathConnectedSpace E3 := J.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace E3 M
-  let : Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
-    Riemannian.Topology.manifold_semilocallySimplyConnectedSpace (I := J)
+  let : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace (I := J)
   let : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   obtain ⟨N, topN, csN, mfdN, t2N, σN, h, hconn, hsc, hcompl, F, -, hiso⟩ :=
     exists_global_product_diffeomorph_of_parallel_line (I := J) (M := M) (m := 2) gJ hgJ S hS
@@ -110,11 +110,11 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
   let : SigmaCompactSpace N := σN
   let : ConnectedSpace N := hconn
   let : SimplyConnectedSpace N := hsc
-  have hprod : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) gJ) F =
+  have hprod : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (liftedMetric (I := J) gJ) F =
       h.prod (DifferentialGeometry.euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z u v
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
     have hflat : (DifferentialGeometry.euclideanMetric (E := ℝ)).inner z.2 u.2 v.2 = u.2 * v.2 := by
       change inner ℝ u.2 v.2 = _
       rw [RCLike.inner_apply]
@@ -129,7 +129,7 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
     have h1 := metricScalarAt_productMetric h (DifferentialGeometry.euclideanMetric (E := ℝ)) (y, (0 : ℝ))
     have h2 := metricScalarAt_eq_zero_of_finrank_le_one (DifferentialGeometry.euclideanMetric (E := ℝ))
       (by simp) (0 : ℝ)
-    have h3 := CheegerGromovCompactness.metricScalar_cross (liftedMetric (I := J) gJ) F
+    have h3 := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross (liftedMetric (I := J) gJ) F
       (y, (0 : ℝ))
     rw [hprod] at h3
     have h4 := metricScalarAt_lifted (I := J) gJ (F (y, 0))
@@ -146,33 +146,33 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
     rw [metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two h hdim2 x X Y Y X, hscalN,
       h.symm x Y X]
     ring
-  have hRic : Riemannian.BonnetMyers.RicciBoundedBelow h
+  have hRic : Comparison.BonnetMyers.RicciBoundedBelow h
       (((Module.finrank ℝ MM2 : ℝ) - 1) * 1) := by
     intro x v
     rw [ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two h hdim2, hscalN, hdim2]
     norm_num
   let : NeZero (Module.finrank ℝ MM2) := ⟨by rw [hdim2]; norm_num⟩
-  let : CompactSpace N := Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric h
+  let : CompactSpace N := Comparison.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric h
     hcompl (by rw [hdim2]) one_pos hRic
   obtain ⟨Φ, hΦ⟩ := exists_isometry_round_sphere_of_constant_positive_sectional_curvature
     (I := 𝓘(ℝ, MM2)) (M := N) (n := 2) (by norm_num) hdim2 h 1 one_pos hsecN
   let Φ' : N ≃ₘ⟮𝓘(ℝ, MM2), 𝓡 2⟯ SpatialNeckSphere := Φ
-  have hΦ' : Diffeomorph.pullbackMetricCross (roundMetric (E := E3) (n := 2)) Φ' = h := by
+  have hΦ' : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (roundMetric (E := E3) (n := 2)) Φ' = h := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     have hx := hΦ x v w
     rw [one_mul] at hx
     exact hx
-  have hround : Diffeomorph.pullbackMetricCross h Φ'.symm = roundMetric (E := E3) (n := 2) :=
-    Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hΦ'
+  have hround : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ'.symm = roundMetric (E := E3) (n := 2) :=
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hΦ'
   let A : SpatialNeckCylinder ≃ₘ⟮CI, 𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)⟯ (N × ℝ) :=
     Φ'.symm.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
   let Ψ := A.trans F
-  have hΨ : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) gJ) Ψ =
+  have hΨ : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (liftedMetric (I := J) gJ) Ψ =
       sphericalProductModelMetric := by
-    rw [← Diffeomorph.pullbackMetricCross_trans, hprod, Diffeomorph.pullbackMetricCross_prodCongr,
-      hround, Diffeomorph.pullbackMetricCross_refl, sphericalProductModelMetric_eq_prod]
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, hprod, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_prodCongr,
+      hround, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl, sphericalProductModelMetric_eq_prod]
   let f : SpatialNeckCylinder → M := fun x => proj (Ψ x)
   have hf0 : IsLocalDiffeomorph CI J ∞ f :=
     isLocalDiffeomorph_comp (proj_localDiffeo (I := J)) Ψ.isLocalDiffeomorph
@@ -184,7 +184,7 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
       (mfderiv J (𝓡 3) (id : M → M) (f x)).comp (mfderiv CI J f x) :=
     mfderiv_comp x (idJ.symm.mdifferentiable (by simp) (f x)) ((hf0 x).mdifferentiableAt (by simp))
   have hcompΨ : mfderiv CI J f x =
-      (mfderiv J J (proj : Riemannian.Topology.UniversalCover M → M) (Ψ x)).comp
+      (mfderiv J J (proj : DifferentialGeometry.Topology.Covering.UniversalCover M → M) (Ψ x)).comp
         (mfderiv CI J Ψ x) :=
     mfderiv_comp x (proj_hasMFDerivAt_id (I := J) (Ψ x)).mdifferentiableAt
       (Ψ.mdifferentiable (by simp) x)
@@ -194,7 +194,7 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
     (mfderiv CI J f x v) (mfderiv CI J f x w)
   change g.inner (f x) (morseEquivThree.symm (mfderiv CI J f x v))
     (morseEquivThree.symm (mfderiv CI J f x w)) = _
-  rw [← hJ, hcompΨ, ← hΨ, Diffeomorph.pullbackMetricCross_inner]
+  rw [← hJ, hcompΨ, ← hΨ, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   rfl
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston.SphereLine

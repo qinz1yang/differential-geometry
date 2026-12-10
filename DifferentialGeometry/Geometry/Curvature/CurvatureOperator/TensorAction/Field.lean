@@ -14,15 +14,15 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -43,11 +43,11 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] in
 lemma slotInsertEndoFib_zero (s : ℕ) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) (A : Tensor0SSpace (s + 1) I x) :
-    slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A =
+    SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm
         (((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) A).comp Λ) := by
   have hcurry : tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-      (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) =
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) =
       ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) A).comp Λ := by
     apply ContinuousLinearMap.ext
     intro v0
@@ -63,14 +63,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] in
 lemma slotInsertEndoFib_succ (s : ℕ) (j : Fin s) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) :
-    slotInsertEndoFib (I := I) (M := M) (s + 1) j.succ x Λ =
-      slotExtendPointwise (I := I) (M := M) s s x
-        (slotInsertEndoFib (I := I) (M := M) s j x Λ) := by
+    SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) j.succ x Λ =
+      OperatorField.Defs.Spectral.slotExtendPointwise (I := I) (M := M) s s x
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s j x Λ) := by
   apply ContinuousLinearMap.ext
   intro A
   have hcurry : tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-      (slotInsertEndoFib (I := I) (M := M) (s + 1) j.succ x Λ A) =
-      (slotInsertEndoFib (I := I) (M := M) s j x Λ).comp
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) j.succ x Λ A) =
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s j x Λ).comp
         ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) A) := by
     apply ContinuousLinearMap.ext
     intro v0
@@ -81,7 +81,7 @@ lemma slotInsertEndoFib_succ (s : ℕ) (j : Fin s) (x : M)
       tensor0S_curry_apply_eval]
     congr 1
     rw [Fin.cons_succ, ← Fin.cons_update]
-  rw [slotExtendFib_apply (I := I) (M := M) s s x, ← hcurry,
+  rw [OperatorField.Defs.Spectral.slotExtendFib_apply (I := I) (M := M) s s x, ← hcurry,
     ContinuousLinearEquiv.symm_apply_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
@@ -94,7 +94,7 @@ theorem slotInsertEndoFib_contMDiff (g : SmoothRiemannianMetric I M) :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel s s ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (TensorRSModel s s ℝ E)
           (E := fun z : M => TensorRSSpace s s I z) x
-          (TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) s k x (φ x)))) := by
+          (TensorRSSpace.ofCLM (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x (φ x)))) := by
   intro s
   induction s with
   | zero => exact fun k => k.elim0
@@ -105,11 +105,11 @@ theorem slotInsertEndoFib_contMDiff (g : SmoothRiemannianMetric I M) :
           apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
             (F₁ := Tensor0SModel (s + 1) ℝ E) (V₁ := fun z : M => Tensor0SSpace (s + 1) I z)
             (F₂ := Tensor0SModel (s + 1) ℝ E) (V₂ := fun z : M => Tensor0SSpace (s + 1) I z)
-            (φ := fun x => slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (φ x))
+            (φ := fun x => SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (φ x))
           intro Y
           have heq : (fun x : M => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
               (E := fun z : M => Tensor0SSpace (s + 1) I z) x
-              (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (φ x) (Y x))) =
+              (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (φ x) (Y x))) =
               (fun x : M => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
               (E := fun z : M => Tensor0SSpace (s + 1) I z) x
               ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm
@@ -145,30 +145,30 @@ theorem slotInsertEndoFib_contMDiff (g : SmoothRiemannianMetric I M) :
                   (E := fun z : M => TangentSpace I z) x (φ x (Z x))) :=
               ContMDiff.clm_bundle_apply (b := id) hφ Z.contMDiff
             exact ContMDiff.clm_bundle_apply (b := id) hcurriedY hinner
-          exact contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
+          exact OperatorField.Defs.Spectral.contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
             (fun x : M => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp (φ x)) hG
       | succ j =>
           have hIH := ih j φ hφ
           set Φ : SmoothCcTensor g s s :=
             { toSection :=
                 { toFun := fun x : M =>
-                    TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) s j x (φ x))
+                    TensorRSSpace.ofCLM (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s j x (φ x))
                   contMDiff_toFun := hIH }
               hasCompactSupport := HasCompactSupport.of_compactSpace _ } with hΦ_def
-          have hext := slotExtendFib_contMDiff (I := I) (M := M) g s s Φ
+          have hext := OperatorField.Defs.Spectral.slotExtendFib_contMDiff (I := I) (M := M) g s s Φ
           refine hext.congr ?_
           intro x
           rw [show TensorRSSpace.ofCLM
-                (slotInsertEndoFib (I := I) (M := M) (s + 1) (Fin.succ j) x (φ x)) =
-              slotExtendPointwise (I := I) (M := M) s s x
-                (slotInsertEndoFib (I := I) (M := M) s j x (φ x)) from
+                (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) (Fin.succ j) x (φ x)) =
+              OperatorField.Defs.Spectral.slotExtendPointwise (I := I) (M := M) s s x
+                (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s j x (φ x)) from
             slotInsertEndoFib_succ (I := I) (M := M) s j x (φ x)]
           rfl
 
 def curvatureTensorActionFib (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (u w : TangentSpace I x) :
     Tensor0SSpace s I x →L[ℝ] Tensor0SSpace s I x :=
-  -(∑ k : Fin s, slotInsertEndoFib (I := I) (M := M) s k x
+  -(∑ k : Fin s, SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x
       (riemannOp (leviCivitaConnection (I := I) g) x u w))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -435,7 +435,7 @@ private theorem curvatureTensorActionFib_contMDiff_apply
     ContMDiff.clm_bundle_apply (b := id) hR1 W.contMDiff
   let T : Fin s → Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯ :=
     fun k =>
-      { toFun := fun x : M => slotInsertEndoFib (I := I) (M := M) s k x
+      { toFun := fun x : M => SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x
           (riemannOp (leviCivitaConnection (I := I) g) x (U x) (W x)) (Y x)
         contMDiff_toFun := ContMDiff.clm_bundle_apply (b := id)
           (slotInsertEndoFib_contMDiff (I := I) (M := M) g s k
@@ -483,7 +483,7 @@ private theorem slotFreeCurvUCLM_contMDiff
     (F₂ := Tensor0SModel (s + 1) ℝ E) (V₂ := fun z : M => Tensor0SSpace (s + 1) I z)
     (φ := fun x => slotFreeCurvFirstCLM (I := I) (M := M) g s x (Y x))
   intro U
-  refine (contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
+  refine (OperatorField.Defs.Spectral.contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
     (fun x : M => slotFreeCurvSecondCLM (I := I) (M := M) g s x (Y x) (U x))
     (slotFreeCurvWCLM_contMDiff (I := I) (M := M) g s Y U)).congr ?_
   intro x
@@ -502,7 +502,7 @@ theorem slotFreeCurvOpFib_contMDiff (g : SmoothRiemannianMetric I M) (s : ℕ) :
     (F₂ := Tensor0SModel (s + 2) ℝ E) (V₂ := fun z : M => Tensor0SSpace (s + 2) I z)
     (φ := fun x => curvatureOperatorOnTensorFib (I := I) (M := M) g s x)
   intro Y
-  refine (contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
+  refine (OperatorField.Defs.Spectral.contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
     (fun x : M => slotFreeCurvFirstCLM (I := I) (M := M) g s x (Y x))
     (slotFreeCurvUCLM_contMDiff (I := I) (M := M) g s Y)).congr ?_
   intro x
@@ -581,7 +581,7 @@ theorem slotFreeCurvHomFib_contMDiff (g : SmoothRiemannianMetric I M) (s : ℕ) 
     rw [slotFreeCurvHomFib_apply, ContinuousLinearMap.comp_apply]]
 
 def curvatureOperatorOnTensorHomField (g : SmoothRiemannianMetric I M) (s : ℕ) :
-    HomTensorRSField (E := E) (M := M) 0 s (s + 2) I where
+    Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 s (s + 2) I where
   toFun := fun x : M => curvatureOperatorOnTensorHomFib (I := I) (M := M) g s x
   contMDiff_toFun := slotFreeCurvHomFib_contMDiff (I := I) (M := M) g s
 
@@ -593,30 +593,30 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_slotFreeCurvOpField_baseSlot_eval (g : SmoothRiemannianMetric I M) :
-    ∃ Θ : ∀ s : ℕ, HomTensorRSField (E := E) (M := M) 0 s (s + 2) I,
+    ∃ Θ : ∀ s : ℕ, Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 s (s + 2) I,
       ∀ (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) (u w : TangentSpace I x)
         (m : Fin s → TangentSpace I x),
         Tensor0SSpace.eval ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-            (homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 2) (Θ s) S).toSection x)
-            (unitZeroSec (I := I) (M := M) x))
+            (Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 2) (Θ s) S).toSection x)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
           (Fin.cons u (Fin.cons w m)) =
         - ∑ k : Fin s, Tensor0SSpace.eval
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-              S.toSection x) (unitZeroSec (I := I) (M := M) x))
+              S.toSection x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
           (Function.update m k (riemannOp (leviCivitaConnection (I := I) g) x u w (m k))) := by
   refine ⟨fun s => curvatureOperatorOnTensorHomField (I := I) (M := M) g s, fun s S x u w m => ?_⟩
   have hval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-      (homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 2)
+      (Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 2)
         (curvatureOperatorOnTensorHomField (I := I) (M := M) g s) S).toSection x)
-      (unitZeroSec (I := I) (M := M) x) =
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       curvatureOperatorOnTensorFib (I := I) (M := M) g s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from S.toSection x)
-          (unitZeroSec (I := I) (M := M) x)) := by
-    rw [show (homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 2)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) := by
+    rw [show (Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 s (s + 2)
         (curvatureOperatorOnTensorHomField (I := I) (M := M) g s) S).toSection x =
       (show TensorRSSpace 0 s I x →L[ℝ] TensorRSSpace 0 (s + 2) I x from
         curvatureOperatorOnTensorHomField (I := I) (M := M) g s x) (S.toSection x) from
-      homTensorRSFieldApply_toSection (I := I) (M := M) g 0 s (s + 2)
+      Operator.TensorHom.homTensorRSFieldApply_toSection (I := I) (M := M) g 0 s (s + 2)
         (curvatureOperatorOnTensorHomField (I := I) (M := M) g s) S x]
     rw [slotFreeCurvHomField_apply, slotFreeCurvHomFib_apply]
     rfl

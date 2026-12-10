@@ -23,7 +23,7 @@ def loopShift (d : ℝ) : C(loopCircle, loopCircle) :=
   ⟨fun t => t + (d : loopCircle), continuous_id.add continuous_const⟩
 
 theorem isWeaklyMonotoneOnce_loopShift (d : ℝ) :
-    IsWeaklyMonotoneOnce (loopShift d) := by
+    DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (loopShift d) := by
   refine ⟨fun t => t + d, continuous_id.add continuous_const, fun t => ?_,
     Or.inl ⟨fun a b hab => by linarith, fun t => by ring⟩⟩
   change ((t + d : ℝ) : loopCircle) = (t : loopCircle) + (d : loopCircle)
@@ -44,10 +44,10 @@ theorem rotation_exp_cancel_neg (d : ℝ) (z : ℂ) :
   rwa [neg_neg] at h
 
 theorem rotatedDiskMap_rotatedDiskMap_neg (w : C(closedDisk, N)) (d : ℝ) :
-    rotatedDiskMap (rotatedDiskMap w (Circle.exp (2 * Real.pi * -d)))
+    MinimalSurface.Plateau.Energy.rotatedDiskMap (MinimalSurface.Plateau.Energy.rotatedDiskMap w (Circle.exp (2 * Real.pi * -d)))
       (Circle.exp (2 * Real.pi * d)) = w := by
   ext z
-  rw [rotatedDiskMap_apply, rotatedDiskMap_apply]
+  rw [MinimalSurface.Plateau.Energy.rotatedDiskMap_apply, MinimalSurface.Plateau.Energy.rotatedDiskMap_apply]
   congr 1
   apply Subtype.ext
   exact rotation_exp_neg_cancel d z
@@ -65,16 +65,16 @@ theorem rotated_local_quasi_min (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ 
       (∀ z z', riemannianEDistOf g (w z) (w z') ≤ (Lw : ℝ≥0∞) * edist z z') →
       DiskWeakJordanTrace γ w →
       (∀ z : closedDisk, s ≤ dist (z : ℂ) c →
-        w z = rotatedDiskMap u (Circle.exp (2 * Real.pi * d)) z) →
+        w z = MinimalSurface.Plateau.Energy.rotatedDiskMap u (Circle.exp (2 * Real.pi * d)) z) →
       (∫ z in closedBall (0 : ℂ) 1 ∩ closedBall c s,
-        diskMapEnergyDensity g (diskExtension (rotatedDiskMap u (Circle.exp (2 * Real.pi * d))))
+        diskMapEnergyDensity g (diskExtension (MinimalSurface.Plateau.Energy.rotatedDiskMap u (Circle.exp (2 * Real.pi * d))))
           z) ≤
         Λ * ∫ z in closedBall (0 : ℂ) 1 ∩ closedBall c s,
           diskMapEnergyDensity g (diskExtension w) z := by
   intro c s w Lw hwL hwΓ hwout
   set ζ := Circle.exp (2 * Real.pi * d) with hζ
   set ζ' := Circle.exp (2 * Real.pi * -d) with hζ'
-  set w' := rotatedDiskMap w ζ' with hw'
+  set w' := MinimalSurface.Plateau.Energy.rotatedDiskMap w ζ' with hw'
   have hw'L := riemannian_lipschitz_rotatedDiskMap g hwL ζ'
   have hw'Γ : DiskWeakJordanTrace γ w' := by
     obtain ⟨σ, hσ, htr⟩ := hwΓ
@@ -82,7 +82,7 @@ theorem rotated_local_quasi_min (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ 
     ext θ
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
     change w' (diskBoundary (t : loopCircle)) = γ (σ ((t : loopCircle) + ((-d : ℝ) : loopCircle)))
-    rw [hw', rotatedDiskMap_diskBoundary]
+    rw [hw', MinimalSurface.Plateau.Energy.rotatedDiskMap_diskBoundary]
     have h := congrArg (fun f : freeLoop N => f ((-d + t : ℝ) : loopCircle)) htr
     change w (diskBoundary ((-d + t : ℝ) : loopCircle)) = γ (σ ((-d + t : ℝ) : loopCircle)) at h
     rw [h]
@@ -91,13 +91,13 @@ theorem rotated_local_quasi_min (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ 
     rfl
   have hw'out : ∀ z : closedDisk, s ≤ dist (z : ℂ) (rotation ζ c) → w' z = u z := by
     intro z hz
-    rw [hw', rotatedDiskMap_apply]
+    rw [hw', MinimalSurface.Plateau.Energy.rotatedDiskMap_apply]
     have hd : s ≤ dist (rotation ζ' (z : ℂ)) c := by
       have hiso := (rotation ζ').isometry.dist_eq (z : ℂ) (rotation ζ c)
       rw [hζ', hζ, rotation_exp_neg_cancel] at hiso
       rw [hζ']
       linarith
-    rw [hwout _ hd, rotatedDiskMap_apply]
+    rw [hwout _ hd, MinimalSurface.Plateau.Energy.rotatedDiskMap_apply]
     congr 1
     apply Subtype.ext
     exact rotation_exp_cancel_neg d z

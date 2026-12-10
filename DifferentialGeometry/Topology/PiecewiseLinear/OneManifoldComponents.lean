@@ -248,7 +248,7 @@ theorem pairwise_disjoint_graphComponentComplex_space
 theorem graphComponentComplex_space_isConnected (K : Geometry.SimplicialComplex ℝ E)
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) :
     IsConnected (graphComponentComplex K c).space :=
-  isConnected_space_of_edgeGraph_connected (graphComponentComplex K c)
+  DifferentialGeometry.Topology.SimplicialComplex.isConnected_space_of_edgeGraph_connected (graphComponentComplex K c)
     (edgeGraph_graphComponentComplex_connected K c)
 
 open Classical in

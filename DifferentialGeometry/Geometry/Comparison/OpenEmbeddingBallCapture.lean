@@ -11,7 +11,7 @@ noncomputable section
 open Set Manifold Function
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -84,7 +84,7 @@ theorem edistOf_map_le_of_metric_upper_on_opens
     have hb := hupper q hx v
     rw [hder, ← hmap q] at hb
     exact hb
-  have hd := Comparison.edistOf_map_le_of_metric_upper_on_ball
+  have hd := DifferentialGeometry.Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
     h g Φ p.val y.val hR hL (hsource.trans (by rw [hsrc])) hup hy
   rwa [hmap p, hmap y] at hd
 
@@ -114,4 +114,4 @@ theorem image_closedBall_subset_ball_of_metric_upper_on_opens
     _ < _ := (ENNReal.ofReal_lt_ofReal_iff (mul_pos (hL.trans hLc) hr)).mpr
       (mul_lt_mul_of_pos_right hLc hr)
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison

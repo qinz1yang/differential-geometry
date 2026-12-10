@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Topology
 open DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology.VectorBundle
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 
 namespace DifferentialGeometry.Geometry.Collapse
 

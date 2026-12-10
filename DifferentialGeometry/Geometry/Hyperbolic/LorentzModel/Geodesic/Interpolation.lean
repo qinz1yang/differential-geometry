@@ -14,13 +14,10 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 
-namespace DifferentialGeometry.HyperbolicConvexity
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
 open Matrix
 
 variable {n : ℕ}
@@ -199,4 +196,4 @@ theorem cosh_dist_geodFromTo {y y' : HUpper n} (hd : y ≠ y') (p : HUpper n) (t
   rw [lorB_add_right, lorB_smul_right, lorB_smul_right, hpu, cosh_dist p y, cosh_dist p y']
   ring
 
-end DifferentialGeometry.HyperbolicConvexity
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

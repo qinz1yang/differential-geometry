@@ -11,8 +11,8 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -23,7 +23,7 @@ universe u
 theorem seedStrip_gen (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hK : 0 < K)
     (hκ : 0 < κ) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
-      ∀ (N : ObservedHistory.{u}) {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
+      ∀ (N : EventData.ObservedHistory.{u}) {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ (v : Icc (0 : ℝ) N.horizon),
         (∀ v' : Icc (0 : ℝ) N.horizon, v' ≤ v → ∀ x,
           curvatureOperatorLowerBoundAt (N.stageMetric (N.activeStage v') v') x
@@ -35,7 +35,7 @@ theorem seedStrip_gen (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 
         (∀ z ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v) y r',
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage v) v) z ρ) →
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage v) v) z ρ) →
         (∃ (a : Icc (0 : ℝ) N.horizon) (hav : a ≤ v)
           (X : BackwardPointTrace N (N.activeStage a) (N.activeStage v) (N.activeStage_mono hav) y),
           (a : ℝ) = v - τ₁ * r' ^ 2 ∧
@@ -51,7 +51,7 @@ theorem seedStrip_gen (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
               (σ * r') ∧
             ENNReal.ofReal (wst * (σ * r') ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage w) w)
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
                 (σ * r') := by
   have hω : 0 < euclideanUnitBallVolume 3 := euclideanUnitBallVolume_pos 3
@@ -167,7 +167,7 @@ theorem seedStrip_gen (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 
       rw [le_div_iff₀ hKμpos]; linarith
     exact le_mul_of_one_le_right hKr this
   have hvol₀ : ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * (μ * r') ^ 3) ≤
-      ballVolume (N.stageMetric (N.activeStage v) v) y (μ * r') :=
+      DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage v) v) y (μ * r') :=
     hvol y (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ y hr') (μ * r') hρ0 hρ0r'
   have hmain := hseed N v y (μ * r') (K * (r' ^ 2)⁻¹) a₀ ha₀v X₀ hPhi hpin hρ0 rfl
     (fun w haw hwv => hG' w haw hwv) (fun w haw hwv => hsec' w haw hwv) hvol₀

@@ -6,19 +6,18 @@ public import DifferentialGeometry.Topology.Manifold.UniqueContinuation
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry
+
+
 
 open _root_.Bundle Filter _root_.Manifold Set TopologicalSpace
 open scoped _root_.Topology _root_.Manifold ContDiff
-open Geodesic Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -48,7 +47,7 @@ private theorem small_ray_data
             (show TangentSpace I q from a) := by
   classical
   obtain ⟨ρ₀, T, Φ, hρ₀, hT, hΦ_initial, hΦ_target, hΦ_phase, _⟩ :=
-    Exponential.exists_uniform_existence_interval (I := I) (g := g) (p := q)
+    ChartFlow.Orbit.exists_uniform_existence_interval (I := I) (g := g) (p := q)
   let t' : ℝ := T / 2
   have ht'_pos : 0 < t' := by
     dsimp [t']
@@ -70,7 +69,7 @@ private theorem small_ray_data
     rw [one_div, ← div_eq_inv_mul, div_lt_iff₀ ht'_pos]
     simpa [mul_comm] using ha
   let γ : ℝ → M := fun s =>
-    (Exponential.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb s).proj
+    (ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb s).proj
   let O : Set ℝ := Set.Ioo (-T / t') (T / t')
   have hratio : T / t' = 2 := by
     dsimp [t']
@@ -85,15 +84,15 @@ private theorem small_ray_data
     norm_num
   have hF_int :
       IsMIntegralCurveOn
-        (Exponential.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb)
-        (Geodesic.geodesicVectorFieldChart (I := I) g q) O := by
-    exact Exponential.chartFlowOrbitLiftRescaled_isMIntegralCurveOn_Ioo
+        (ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb)
+        (Equation.geodesicVectorFieldChart (I := I) g q) O := by
+    exact ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_isMIntegralCurveOn_Ioo
       (I := I) g q vb ht'_pos
       (hΦ_target vb hvb_ball) (hΦ_phase vb hvb_ball)
   have hF0 :
-      Exponential.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb 0 =
+      ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb 0 =
         (⟨q, a⟩ : TangentBundle I M) := by
-    rw [Exponential.chartFlowOrbitLiftRescaled_zero
+    rw [ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_zero
       (I := I) q vb t' (hΦ_initial vb hvb_ball), hvb_resc]
   have hcont : ContinuousOn γ O := by
     have hproj : Continuous (Bundle.TotalSpace.proj : TangentBundle I M → M) :=
@@ -103,14 +102,14 @@ private theorem small_ray_data
     intro s hs
     have hts :
         t' * s ∈ Set.Ioo (-T) T :=
-      Exponential.mul_mem_Ioo_of_pos_of_lt ht'_pos hs
+      ChartFlow.Rescaling.mul_mem_Ioo_of_pos_of_lt ht'_pos hs
     have hsrc :
         γ s ∈ (chartAt H q).source := by
-      exact Exponential.chartFlowOrbitLiftRescaled_proj_mem_chartAt_source
+      exact ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_mem_chartAt_source
         (I := I) q vb t' s
         (hΦ_target vb hvb_ball (t' * s) (Set.Ioo_subset_Icc_self hts))
     have hat : IsGeodesicAt (I := I) g γ s :=
-      ⟨q, Exponential.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb,
+      ⟨q, ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb,
         fun _ => rfl, hsrc, hF_int.isMIntegralCurveAt (isOpen_Ioo.mem_nhds hs)⟩
     exact hat.hasGeodesicEquationAt g
   have hstart : γ 0 = q := by
@@ -121,22 +120,22 @@ private theorem small_ray_data
     have hF_at :=
       hF_int.isMIntegralCurveAt (isOpen_Ioo.mem_nhds h0O)
     have hsrc0 :
-        (Exponential.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb 0).proj ∈
+        (ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb 0).proj ∈
           (chartAt H q).source := by
       rw [hF0]
       exact mem_chart_source H q
     have hmfd :=
-      Geodesic.IsMIntegralCurveAt.mfderiv_proj_one (I := I) hF_at hsrc0
+      Equation.IsMIntegralCurveAt.mfderiv_proj_one (I := I) hF_at hsrc0
     change mfderiv 𝓘(ℝ, ℝ) I
         (fun s =>
-          (Exponential.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb s).proj)
+          (ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ q t' vb s).proj)
         0 (1 : ℝ) = a
     rw [hmfd, hF0]
   have hend :
       γ 1 = expMap (I := I) g q
         (show TangentSpace I q from a) := by
     have h :=
-      Exponential.chartFlowOrbitLiftRescaled_proj_at_one
+      ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_at_one
         (I := I) g q vb ht'_pos ht'_lt
         (hΦ_initial vb hvb_ball) (hΦ_target vb hvb_ball)
         (hΦ_phase vb hvb_ball)
@@ -182,18 +181,18 @@ theorem localIso_eventually
       hγ0, hγv, hγ1⟩ := hray a ha
     have hgeo₁ : IsGeodesicOn (I := J) g'
         (fun t => f₁ (γ t)) O :=
-      Geodesic.geoOn_map_localIso (I := I) (J := J)
+      LocalIsometry.geoOn_map_localIso (I := I) (J := J)
         g g' hld₁ hpres₁ hO hcont hgeo
     have hgeo₂ : IsGeodesicOn (I := J) g'
         (fun t => f₂ (γ t)) O :=
-      Geodesic.geoOn_map_localIso (I := I) (J := J)
+      LocalIsometry.geoOn_map_localIso (I := I) (J := J)
         g g' hld₂ hpres₂ hO hcont hgeo
     have hcont₁ : ContinuousOn (fun t => f₁ (γ t)) O :=
       hld₁.contMDiff.continuous.comp_continuousOn hcont
     have hcont₂ : ContinuousOn (fun t => f₂ (γ t)) O :=
       hld₂.contMDiff.continuous.comp_continuousOn hcont
     have hγmd : MDifferentiableAt 𝓘(ℝ, ℝ) I γ 0 :=
-      (Geodesic.isGeodesicOn_contMDiffAt_infty
+      (Chart.isGeodesicOn_contMDiffAt_infty
         (I := I) g hO h0O hgeo hcont).mdifferentiableAt (by decide)
     have hmfd₁ :
         mfderiv 𝓘(ℝ, ℝ) J (fun t => f₁ (γ t)) 0 (1 : ℝ) =
@@ -236,7 +235,7 @@ theorem localIso_eventually
       rw [hγ0]
       exact hq
     have heq :=
-      Exponential.geo_eqOn_of_initial (I := J) g'
+      Intrinsic.Geodesic.geo_eqOn_of_initial (I := J) g'
         hO hOconn h0O hgeo₁ hgeo₂ hcont₁ hcont₂ hzero hvel
     have h1 := heq h1O
     simpa [hγ1] using h1
@@ -290,6 +289,6 @@ theorem localIso_rigid
         g g' hld₁ hld₂ hpres₁ hpres₂ q hq hdq)
     p hp hdp
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry

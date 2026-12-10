@@ -89,20 +89,20 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b s u : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 omit [SigmaCompactSpace M] in
 theorem map_ricciTangent_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
-    (G : SolutionFamily (I := I) (M := M)) (lambda : ℝ) (hlambda : 0 < lambda)
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (lambda : ℝ) (hlambda : 0 < lambda)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
     letI := A.charts
     letI := A.smoothManifold
@@ -113,7 +113,7 @@ theorem map_ricciTangent_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
   have hricci := quotientProduct_iterCov_ricci_apply A (G.metric t) lambda hlambda 0
     (c.coverLift x t) (fun _ => c.unitTangent G.metric lambda x t)
   dsimp only [CurveMap.ricciTangent, ProductCurve.ricciTangent, quotientProductFamily,
-    SolutionFamily.ricciAt]
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   rw [c.map_unitTangent_eq A G.metric lambda hlambda hc x t ht]
   have hricci' :
       (metricRicciAt (quotientProductMetric A (G.metric t) lambda hlambda)
@@ -136,7 +136,7 @@ theorem map_ricciTangent_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
   convert (he _).symm.trans hricci' using 1 <;>
     congr 1 <;> funext i <;> fin_cases i <;> rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 end
 end
@@ -149,7 +149,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -157,9 +157,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b s u : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 end
 end
@@ -172,7 +172,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -184,9 +184,9 @@ noncomputable def regularizedCurvature (c : ProductCurve M)
   Real.sqrt (c.curvatureSq g lambda x t + ε ^ 2)
 
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-  {D : RealTimeInterval} {a b s u : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 end
 end

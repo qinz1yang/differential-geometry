@@ -9,10 +9,9 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.O
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -54,7 +53,7 @@ theorem terminalRegularRegion_const (g : SmoothRiemannianMetric I M)
   apply top_unique
   intro x _
   let f : M → ℝ := fun y => Real.sqrt (normSq0S g y 4 (metricRm04 g y))
-  have hf : Continuous f := Real.continuous_sqrt.comp (DifferentialGeometry.Tensor.RSTensor.normSq0S_smooth g (metricRm04 g)).continuous
+  have hf : Continuous f := Real.continuous_sqrt.comp (DifferentialGeometry.Geometry.Connection.MetricTrace.normSq0S_smooth g (metricRm04 g)).continuous
   let U : Opens M := ⟨{y | f y < f x + 1}, isOpen_lt hf continuous_const⟩
   refine ⟨U, ?_, a, ⟨le_rfl, has⟩, f x + 1, ?_, ?_⟩
   · change f x < f x + 1; linarith
@@ -73,4 +72,4 @@ theorem isTerminalLimitMetric_const (g : SmoothRiemannianMetric I M) (a s : ℝ)
   intro K _ j
   simpa only [metricDerivENormSupOn_self] using
     (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ≥0∞)) (𝓝[<] s) (𝓝 0))
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric

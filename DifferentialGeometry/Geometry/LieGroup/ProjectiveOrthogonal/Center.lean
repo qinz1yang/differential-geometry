@@ -17,11 +17,10 @@ public import DifferentialGeometry.Analysis.Integration.Measure.FundamentalDomai
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open MeasureTheory
 open scoped ENNReal Pointwise
 
-namespace DifferentialGeometry.ProjectiveOrthogonalGroup.Center
+namespace DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 variable {n : ℕ}
 
@@ -582,4 +581,4 @@ theorem t2Space_orbitQuotient (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   have := properlyDiscontinuousSMul_of_discrete hn Γ disc
   infer_instance
 
-end DifferentialGeometry.ProjectiveOrthogonalGroup.Center
+end DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal

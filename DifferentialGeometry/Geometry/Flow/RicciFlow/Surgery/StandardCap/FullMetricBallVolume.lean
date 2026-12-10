@@ -6,19 +6,20 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Stat
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap
+
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure MeasureTheory
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FullMetricBallVolume.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
-abbrev FullMetricBallVolume.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBallVolume.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBallVolume.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricBallVolume.EuclideanAmbientSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -62,12 +63,12 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_volume_ge [SigmaCompactSpac
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (ρ / 4)) ≤
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace DifferentialGeometry.Geometry.Neck.metric (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (scaleMetric Q (d b).scalar_pos gRet)
         (riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (F ((w b).data.tip)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -76,7 +77,7 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_volume_ge [SigmaCompactSpac
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
   dsimp only
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
@@ -102,18 +103,18 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := 𝓡 3) (M := CurvGRet)),
+    ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := CurvGRet)),
       IsSolutionOn S Δ → S.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
       Icc 0 T ⊆ Δ.carrier → Ioo 0 T ⊆ Δ.regular →
       (∀ t ∈ Icc 0 T, ∀ x : CurvGRet,
-        Real.sqrt (Tensor0SBundle.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
       ∀ t ∈ Icc 0 T,
         ENNReal.ofReal (Real.exp (-(27 * K * T))) * (ENNReal.ofReal (1 / 4 : ℝ) *
-          riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
+          riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace DifferentialGeometry.Geometry.Neck.metric
             (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (Real.exp (-(9 * K * T)) * ρ / 4))) ≤
         riemannianVolumeMeasure (𝓡 3) CurvGRet (S.metric t)
           (riemannianBallOf (S.metric t) (F ((w b).data.tip)) ρ) := by
@@ -123,7 +124,7 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
@@ -138,7 +139,7 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
     U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps
       (mul_pos (Real.exp_pos _) hρ) hsmall
   have hinit : ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace DifferentialGeometry.Geometry.Neck.metric
         (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (Real.exp (-(9 * K * T)) * ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (S.metric 0)
         (riemannianBallOf (S.metric 0) (F ((w b).data.tip))
@@ -170,11 +171,11 @@ private theorem captured_ball_volume_lower_bound
     ((ENNReal.add_lt_add_left hdist hy).trans_le hcapture)
 
 private theorem standard_cap_ball_volume_pos {ρ : ℝ} (hρ : 0 < ρ) :
-    0 < (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
+    0 < (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace DifferentialGeometry.Geometry.Neck.metric
       (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) ρ)).toReal := by
-  let μ := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
-  let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure StandardCap.metric
-  let _ : IsFiniteMeasureOnCompacts μ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts StandardCap.metric
+  let μ := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace DifferentialGeometry.Geometry.Neck.metric
+  let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure DifferentialGeometry.Geometry.Neck.metric
+  let _ : IsFiniteMeasureOnCompacts μ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts DifferentialGeometry.Geometry.Neck.metric
   apply ENNReal.toReal_pos
   · apply ne_of_gt
     exact (Metric.isOpen_ball.measure_pos μ ⟨0, Metric.mem_ball_self hρ⟩).trans_le
@@ -203,19 +204,19 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let ν := Real.exp (-(27 * K * T)) / 4 *
-      (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
+      (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace DifferentialGeometry.Geometry.Neck.metric
         (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (Real.exp (-(9 * K * T)) * ρ / 4))).toReal / Rmax ^ 3
     0 < ν ∧
-    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := 𝓡 3) (M := CurvGRet)),
+    ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := CurvGRet)),
       IsSolutionOn S Δ → S.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
       Icc 0 T ⊆ Δ.carrier → Ioo 0 T ⊆ Δ.regular →
       (∀ t ∈ Icc 0 T, ∀ x : CurvGRet,
-        Real.sqrt (Tensor0SBundle.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
       ∀ t ∈ Icc 0 T, ∀ q : CurvGRet, ∀ r : ℝ, 0 < r → r ≤ Rmax →
         riemannianEDistOf (S.metric t) q (F ((w b).data.tip)) + ENNReal.ofReal ρ ≤
           ENNReal.ofReal r →
@@ -228,9 +229,9 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
   dsimp only
-  let V := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
+  let V := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace DifferentialGeometry.Geometry.Neck.metric
     (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (Real.exp (-(9 * K * T)) * ρ / 4))
   have hV : 0 < V.toReal := standard_cap_ball_volume_pos (by positivity)
   have hv : 0 < Real.exp (-(27 * K * T)) / 4 * V.toReal := mul_pos (by positivity) hV
@@ -258,7 +259,7 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
 
 section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
 theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
  [SigmaCompactSpace M]
@@ -270,12 +271,12 @@ theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric (Metric.closedBall p.val (ρ / 4)) ≤
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace DifferentialGeometry.Geometry.Neck.metric (Metric.closedBall p.val (ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (scaleMetric Q (d b).scalar_pos gRet)
         (riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (F ((w b).window p)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -284,7 +285,7 @@ theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
   dsimp only
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
@@ -333,7 +334,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
       let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
       let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
@@ -350,7 +351,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
   let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
   dsimp only
   intro p hp r hr hr1 hmargin
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -372,7 +373,7 @@ end
 
 section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
 theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow (R₀ : ℝ) :
     ∃ ν : ℝ, 0 < ν ∧
@@ -406,16 +407,16 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
       let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
       let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-      ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := 𝓡 3)
+      ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := 𝓡 3)
         (M := finiteCapRetained transitionEnd_pos hδ f hf hdisj R)),
         IsSolutionOn S Δ → S.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
       ∀ T K : ℝ, 0 ≤ T → 0 ≤ K → Icc 0 T ⊆ Δ.carrier → Ioo 0 T ⊆ Δ.regular →
         (∀ t ∈ Icc 0 T, ∀ x : finiteCapRetained transitionEnd_pos hδ f hf hdisj R,
-          Real.sqrt (Tensor0SBundle.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
       ∀ t ∈ Icc 0 T, ∀ p : standardCapWindow D, ‖p.val‖ ≤ R₀ →
       ∀ r : ℝ, 0 < r → r ≤ 1 → ‖p.val‖ + r < D →
         ENNReal.ofReal (Real.exp (-(54 * K * T)) * ν) * ENNReal.ofReal r ^ 3 ≤
@@ -434,7 +435,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
   let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
   dsimp only
   intro Δ S hS hstart T K hT hK hcarrier hregular hRm t ht p hp r hr hr1 hmargin
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
@@ -485,7 +486,7 @@ theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
       let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       ∀ q : finiteCapRetained transitionEnd_pos hδ f hf hdisj R,
         q ∉ interior (range (finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R)) →
@@ -512,7 +513,7 @@ theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
   let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
   dsimp only
   intro q hq
   obtain ⟨b, x, hx, himage⟩ := finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
@@ -529,7 +530,7 @@ end
 
 section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
 theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscaled (R₀ : ℝ) :
     ∃ ν : ℝ, 0 < ν ∧
@@ -563,7 +564,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
       let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
       let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
@@ -584,7 +585,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
   let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
   dsimp only
   intro p hp r hr hr1 hmargin
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -630,7 +631,7 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
       let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       ∀ (q : finiteCapRetained transitionEnd_pos hδ f hf hdisj R) (r : ℝ), 0 < r →
         (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
@@ -655,7 +656,7 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
   dsimp only
   intro q r hr hscale
   have hscale2 (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}) :
@@ -704,7 +705,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ q : finiteCapRetained transitionEnd_pos hδ f hf hdisj R,
         (∀ r : ℝ, 0 < r → r ≤ r₀ → ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
@@ -727,7 +728,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
   dsimp only
   let scales : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℝ :=
     fun b => Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)))
@@ -791,7 +792,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       ∃ r₀ : ℝ, 0 < r₀ ∧
         ∀ (q : finiteCapRetained transitionEnd_pos hδ f hf hdisj R) (r : ℝ), 0 < r → r ≤ r₀ →
@@ -811,7 +812,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
   dsimp only
   obtain ⟨r₀, hr₀, hballs⟩ := hbound I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal
     hrec d hmap hside w heps hD
@@ -823,4 +824,4 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
 
 end
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

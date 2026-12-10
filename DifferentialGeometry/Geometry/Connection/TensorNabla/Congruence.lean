@@ -102,7 +102,7 @@ end InnerProduct
 
 end CovariantDerivative
 
-namespace DifferentialGeometry.HomConnectionGen
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
 
 open CovariantDerivative
 
@@ -131,9 +131,9 @@ theorem homBundleCovariantDerivativeGen_apply_congr
     (hA : MDifferentiableAt I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂))
       (fun y => (⟨y, A y⟩ : TotalSpace (F₁ →L[ℝ] F₂)
         (fun y => V₁ y →L[ℝ] V₂ y))) x) (X : TangentSpace I x) :
-    DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂
+    DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂
       D₁ D₂ A x X =
-    DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂
+    DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂
       C₁ C₂ A x X := by
   apply ContinuousLinearMap.ext
   intro v
@@ -142,16 +142,16 @@ theorem homBundleCovariantDerivativeGen_apply_congr
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
     (n := (⊤ : ℕ∞)) x X
   rw [← hY, ← hZ,
-    DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+    DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M F₁ V₁ F₂ V₂ D₁ D₂ A hA Z.mdifferentiableAt Y.mdifferentiableAt,
-    DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+    DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M F₁ V₁ F₂ V₂ C₁ C₂ A hA Z.mdifferentiableAt Y.mdifferentiableAt,
     hDC₁ Y Y.mdifferentiableAt,
     hDC₂ (fun y => A y (Y y)) (hA.clm_bundle_apply Y.mdifferentiableAt)]
 
 end Hom
 
-end DifferentialGeometry.HomConnectionGen
+end DifferentialGeometry.Geometry.Connection.TensorNabla
 
 namespace CovariantDerivative
 
@@ -183,7 +183,7 @@ theorem selfAdjoint_apply_congr
   intro A X
   apply Subtype.ext
   rw [selfAdjoint_subtypeVal D hD, selfAdjoint_subtypeVal C hC]
-  apply DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_congr D C D C hDC hDC
+  apply DifferentialGeometry.Geometry.Connection.TensorNabla.homBundleCovariantDerivativeGen_apply_congr D C D C hDC hDC
   exact (((S.contMDiff_section_iff A).mp A.contMDiff) x).mdifferentiableAt (by simp)
 
 end SelfAdjoint

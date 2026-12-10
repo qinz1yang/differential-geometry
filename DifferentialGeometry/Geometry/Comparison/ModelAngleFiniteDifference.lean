@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem abs_sub_add_cos_comparisonAngleNegCurvature_one_le
     {a A r t c : ℝ} (ha : 0 < a) (har : a ≤ r) (hrA : r ≤ A)
@@ -86,7 +86,7 @@ theorem abs_dist_sub_add_cos_comparisonAngleNegCurvature_one_le
     rw [dist_comm y x] at this
     linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -94,7 +94,7 @@ set_option autoImplicit false
 
 open Real Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -132,7 +132,7 @@ theorem abs_comparisonAngleNegCurvature_sub_le_of_balanced_coordinates
     (comparisonAngleNegCurvature_mem_Icc _ _ _ _)
     (comparisonAngleNegCurvature_mem_Icc _ _ _ _) hcos
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -141,7 +141,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -219,5 +219,5 @@ theorem comparisonAngleNegCurvature_complement_bounds
   · linarith [(abs_le.mp hru).1, (abs_le.mp hrv).1]
   · linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end

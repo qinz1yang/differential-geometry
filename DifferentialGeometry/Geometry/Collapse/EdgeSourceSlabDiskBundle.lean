@@ -256,7 +256,7 @@ theorem edgeSourceSlab_disk_bundle_of_compact_slab
         (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ H y = 4 * Δ := by
   exact edgeSourceSlab_disk_bundle_of_model hW hW9 hh h4 hb hrange hΔ hr Θ jN O hU hf hH hval
     hrow hpair hQ hQw henc
-    (isCompact_slab_preimage_of_subset_compact (O := O) (f := f) (H := H) (β := β) (e := 4 * Δ)
+    (Compactness.isCompact_slab_preimage_of_subset_compact (O := O) (f := f) (H := H) (β := β) (e := 4 * Δ)
       hC hCO (hf.continuousOn.mono hCO) (hH.continuousOn.mono hCO) hslab)
     ha₀ h0 hb₀
 

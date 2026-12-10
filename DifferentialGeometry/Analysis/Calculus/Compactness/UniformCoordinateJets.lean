@@ -35,7 +35,7 @@ section
 namespace DifferentialGeometry.Analysis.Calculus
 
 open Filter Set _root_.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.Compactness
 open scoped ContDiff
 
 variable {E F : Type*}

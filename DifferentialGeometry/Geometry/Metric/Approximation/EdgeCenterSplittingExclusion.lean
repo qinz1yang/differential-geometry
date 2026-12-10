@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 
@@ -50,7 +50,7 @@ variable {X : Type u} [m : MetricSpace X]
 
 theorem not_hasEuclideanSplitting_two_of_isEdgePoint {p : X} {Δ b s β : ℝ}
     (hedge : isEdgePoint.{u, v} p Δ b s) (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hβ : β < 1 / 1000000) : ¬ HasEuclideanSplitting.{u, w} p 2 β := by
+    (hβ : β < 1 / 1000000) : ¬ SplittingRank.HasEuclideanSplitting.{u, w} p 2 β := by
   rintro ⟨Y, mY, q, ⟨F⟩⟩
   let := mY
   have hpos : 0 < b ∧ 0 < s := by
@@ -133,7 +133,7 @@ theorem not_scaled_two_splitting_of_scaled_edge (ρ : X → ℝ) (hρ : ∀ x, 0
     {Δ b s β : ℝ}
     (hedge : @isEdgePoint.{u, v} X (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p Δ b s)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) (hβ : β < 1 / 1000000) :
-    ¬ @HasEuclideanSplitting.{u, w} X (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 β :=
+    ¬ @SplittingRank.HasEuclideanSplitting.{u, w} X (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 β :=
   @not_hasEuclideanSplitting_two_of_isEdgePoint X (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p)))
     p Δ b s β hedge hb hs hβ
 
@@ -141,7 +141,7 @@ theorem scaledSplittingRank_ne_two_of_scaled_edge (ρ : X → ℝ) (hρ : ∀ x,
     {Δ b s : ℝ} (β : ℕ → ℝ)
     (hedge : @isEdgePoint.{u, v} X (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p Δ b s)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) (hβ : β 2 < 1 / 1000000) :
-    scaledSplittingRank.{u, w} ρ hρ β p ≠ 2 := by
+    SplittingRankStrata.scaledSplittingRank.{u, w} ρ hρ β p ≠ 2 := by
   intro hrank
   have h := (scaledSplittingRank_eq_iff.mp hrank).2.1 (by norm_num)
   exact not_scaled_two_splitting_of_scaled_edge.{u, v, w} ρ hρ hedge hb hs hβ h
@@ -154,4 +154,4 @@ theorem plane_origin_not_isEdgePoint {Δ b s : ℝ} (hb : b < 1 / 1000000) (hs :
       ((IsometryEquiv.refl (WithLp 2 (ℝ × ℝ))).toKleinerLottApprox rfl
         (by norm_num : (0 : ℝ) < 1 / 2000000) (by norm_num)))
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

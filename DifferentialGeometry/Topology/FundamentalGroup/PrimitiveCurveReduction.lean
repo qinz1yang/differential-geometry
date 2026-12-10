@@ -44,7 +44,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry
 namespace DifferentialGeometry.Topology
 
 def coprimeNormalizer (p q a b : ℤ) (hab : a * p + b * q = 1) :

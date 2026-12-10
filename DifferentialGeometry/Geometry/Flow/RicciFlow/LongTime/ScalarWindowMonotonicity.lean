@@ -18,15 +18,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem window_claim_mono (H : ObservedHistory.{u}) (top a : Icc (0 : ℝ) H.horizon)
+theorem window_claim_mono (H : EventData.ObservedHistory.{u}) (top a : Icc (0 : ℝ) H.horizon)
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
       (H.activeStage_mono hat) x0)

@@ -29,7 +29,7 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
 section Cross
 
@@ -64,8 +64,8 @@ end Cross
 
 section Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -158,8 +158,8 @@ theorem splittingProductMetric_riemannianEDist
   intro p q
   let Ψ := splittingProductDiffeomorph g hr hnorm e
   have hΨ : edist (Ψ p) (Ψ q) = edist (toLp 2 p) (toLp 2 q) := by
-    rw [splittingProductDiffeomorph_apply g hr hnorm e p,
-      splittingProductDiffeomorph_apply g hr hnorm e q]
+    rw [Approximation.splittingProductDiffeomorph_apply g hr hnorm e p,
+      Approximation.splittingProductDiffeomorph_apply g hr hnorm e q]
     exact (splittingFactorProductEquiv e).edist_eq _ _
   have hM : riemannianEDist I (Ψ p) (Ψ q) = edist (toLp 2 p) (toLp 2 q) := by
     rw [← IsRiemannianManifold.out (I := I), hΨ]
@@ -176,4 +176,4 @@ theorem splittingProductMetric_riemannianEDist
 
 end Splitting
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

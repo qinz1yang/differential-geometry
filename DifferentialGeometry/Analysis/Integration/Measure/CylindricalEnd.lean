@@ -49,7 +49,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ENNReal BigOperators
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem exists_pos_subset_cylindricalCore_measure_compl_lt
     {ι X : Type*} [Finite ι] [TopologicalSpace X]
@@ -59,8 +59,8 @@ theorem exists_pos_subset_cylindricalCore_measure_compl_lt
     (he : ∀ i, _root_.Topology.IsClosedEmbedding (e i))
     (μ : Measure X) (hfinite : ∀ i, μ (range (e i)) ≠ ⊤)
     {B : Set X} (hB : IsCompact B) {ε : ℝ≥0∞} (hε : 0 < ε) :
-    ∃ R : ℝ, 0 < R ∧ B ⊆ cylindricalCore e (fun _ => R) ∧
-      μ ((cylindricalCore e (fun _ => R))ᶜ) < ε := by
+    ∃ R : ℝ, 0 < R ∧ B ⊆ DifferentialGeometry.Topology.cylindricalCore e (fun _ => R) ∧
+      μ ((DifferentialGeometry.Topology.cylindricalCore e (fun _ => R))ᶜ) < ε := by
   classical
   let _ := Fintype.ofFinite ι
   have hsum : Tendsto (fun R : ℝ => ∑ i, μ (e i '' {p | R ≤ p.2.val}))
@@ -81,8 +81,8 @@ theorem exists_pos_subset_cylindricalCore_measure_compl_lt
     change R < p.2.val at hp
     exact hp.not_ge (hb i p (hpx.symm ▸ hx))
   · calc
-      μ ((cylindricalCore e (fun _ => R))ᶜ) = μ (⋃ i, e i '' {p | R < p.2.val}) := by
-        rw [cylindricalCore, compl_compl]
+      μ ((DifferentialGeometry.Topology.cylindricalCore e (fun _ => R))ᶜ) = μ (⋃ i, e i '' {p | R < p.2.val}) := by
+        rw [DifferentialGeometry.Topology.cylindricalCore, compl_compl]
       _ ≤ ∑ i, μ (e i '' {p | R < p.2.val}) := measure_iUnion_fintype_le μ _
       _ ≤ ∑ i, μ (e i '' {p | R ≤ p.2.val}) :=
         Finset.sum_le_sum (fun i _ => measure_mono (image_mono (by
@@ -92,7 +92,7 @@ theorem exists_pos_subset_cylindricalCore_measure_compl_lt
           exact hp.le)))
       _ < ε := hm
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 

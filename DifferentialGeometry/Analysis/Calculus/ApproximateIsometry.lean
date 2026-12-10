@@ -23,7 +23,7 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -115,9 +115,9 @@ private theorem hessian_bound_of_metric_isometry
       one_ne_zero).hasFDerivAt
   have hEq (u v : E) :
       fderiv ℝ (fderiv ℝ f) x u v =
-        A (MetricKoszul.koszulVec hBco (fderiv ℝ B x) u v) -
-          MetricKoszul.koszulVec hCco (fderiv ℝ C (f x)) (A u) (A v) := by
-    have hh := MetricIsometry.isom_second_eq B C f (fderiv ℝ f)
+        A (DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hBco (fderiv ℝ B x) u v) -
+          DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hCco (fderiv ℝ C (f x)) (A u) (A v) := by
+    have hh := DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.isom_second_eq B C f (fderiv ℝ f)
       (fderiv ℝ B x) (fderiv ℝ C (f x)) e (fderiv ℝ (fderiv ℝ f) x)
       (hB.differentiableAt one_ne_zero).hasFDerivAt
       (hC.differentiableAt one_ne_zero).hasFDerivAt hfd hfdd hmetric he.symm
@@ -125,19 +125,19 @@ private theorem hessian_bound_of_metric_isometry
     have he_apply (w : E) : e w = A w :=
       congrArg (fun T : E →L[ℝ] E => T w) he
     simpa only [he_apply] using hh
-  have hKB (u v : E) : ‖MetricKoszul.koszulVec hBco (fderiv ℝ B x) u v‖ ≤
+  have hKB (u v : E) : ‖DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hBco (fderiv ℝ B x) u v‖ ≤
       (mu⁻¹ * ((3 / 2 : ℝ) * DB)) * ‖u‖ * ‖v‖ := by
-    simpa only [mul_assoc] using MetricKoszul.koszul_vec_norm_le hBco hmu
+    simpa only [mul_assoc] using DifferentialGeometry.Geometry.Geodesic.Equation.koszul_vec_norm_le hBco hmu
       (fun w => by simpa only [pow_two, mul_assoc] using hBlower w)
       (fderiv ℝ B x) hDB (trilinear_norm_le _ hdB) u v
-  have hKC (u v : E) : ‖MetricKoszul.koszulVec hCco (fderiv ℝ C (f x)) u v‖ ≤
+  have hKC (u v : E) : ‖DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hCco (fderiv ℝ C (f x)) u v‖ ≤
       (mu⁻¹ * ((3 / 2 : ℝ) * DC)) * ‖u‖ * ‖v‖ := by
-    simpa only [mul_assoc] using MetricKoszul.koszul_vec_norm_le hCco hmu
+    simpa only [mul_assoc] using DifferentialGeometry.Geometry.Geodesic.Equation.koszul_vec_norm_le hCco hmu
       (fun w => by simpa only [pow_two, mul_assoc] using hClower w)
       (fderiv ℝ C (f x)) hDC (trilinear_norm_le _ hdC) u v
   change ‖fderiv ℝ (fderiv ℝ f) x‖ ≤
     L * (mu⁻¹ * ((3 / 2 : ℝ) * DB)) + (mu⁻¹ * ((3 / 2 : ℝ) * DC)) * L ^ 2
-  apply MetricIsometry.op_norm₂_le _ (by
+  apply DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.op_norm₂_le _ (by
     dsimp [L]
     exact add_nonneg
       (mul_nonneg (Real.sqrt_nonneg _)
@@ -147,8 +147,8 @@ private theorem hessian_bound_of_metric_isometry
   intro u v
   rw [hEq]
   calc
-    _ ≤ ‖A (MetricKoszul.koszulVec hBco (fderiv ℝ B x) u v)‖ +
-        ‖MetricKoszul.koszulVec hCco (fderiv ℝ C (f x)) (A u) (A v)‖ :=
+    _ ≤ ‖A (DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hBco (fderiv ℝ B x) u v)‖ +
+        ‖DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hCco (fderiv ℝ C (f x)) (A u) (A v)‖ :=
       norm_sub_le _ _
     _ ≤ L * ((mu⁻¹ * ((3 / 2 : ℝ) * DB)) * ‖u‖ * ‖v‖) +
         (mu⁻¹ * ((3 / 2 : ℝ) * DC)) * (L * ‖u‖) * (L * ‖v‖) := by

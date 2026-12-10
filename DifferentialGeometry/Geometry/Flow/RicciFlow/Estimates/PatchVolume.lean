@@ -8,8 +8,8 @@ public import DifferentialGeometry.Geometry.Measure.MetricComparison
 
 noncomputable section
 open Set Function Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
 
@@ -21,7 +21,7 @@ variable {E F H H' M N : Type*}
   [I.Boundaryless] [J.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N] [SigmaCompactSpace N]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -29,7 +29,7 @@ local instance instMeasurableSpacePatchVolume : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_preimage_ge_of_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Injective f)
     {a b K : ℝ} (hK : 0 ≤ K) (hcarrier : Icc a b ⊆ D.carrier)

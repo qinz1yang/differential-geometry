@@ -10,12 +10,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Thurston
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
@@ -24,7 +21,7 @@ namespace DifferentialGeometry.Geometry
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-local notation "CI" => SpatialNeckCylinderModel
+local notation "CI" => DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 local notation "MM3" => DifferentialGeometry.Topology.Morse.MorseModel 3
 
@@ -33,10 +30,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M]
 
 theorem geometrizes_of_sectional_nonneg
     (P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Riemannian.SectionalBoundedBelow g 0) :
+    (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Comparison.SectionalBoundedBelow g 0) :
     DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
-  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_nonnegative_of_classification DifferentialGeometry.Geometry.closedNonnegativeClassification
-    DifferentialGeometry.Topology.ThreeManifold.flatStructurePrime
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.geometrizes_of_nonnegative_of_classification DifferentialGeometry.Geometry.closedNonnegativeClassification
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.flatStructurePrime
     sphericalProductStandardConnectedSum
     P g hsec
 

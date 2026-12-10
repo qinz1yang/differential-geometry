@@ -10,11 +10,11 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Produ
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -115,11 +115,11 @@ theorem covariantTimeDerivWithin_smul {s : ℕ} {x : M}
     _ = _ := congrArg (fun U : Tensor0SSpace s I x => f' • T t + f t • (U + ricciTimeCorrection (g t) (T t))) he.symm
 
 theorem ricciTimeCorrection_metric (g : SmoothRiemannianMetric I M) (x : M) :
-    ricciTimeCorrection g (metricTensorField g x) = (2 : ℝ) • metricRicciAt g x := by
+    ricciTimeCorrection g (Connection.MetricCompatibility.Tensor.metricTensorField g x) = (2 : ℝ) • metricRicciAt g x := by
   apply tensor0SSpace_ext 2 x
   intro v
   rw [ricciTimeCorrection_apply]
-  simp only [Fin.sum_univ_two, metricTensorField_apply, Function.update_self,
+  simp only [Fin.sum_univ_two, Connection.MetricCompatibility.Tensor.metricTensorField_apply, Function.update_self,
     Function.update_of_ne (by decide : (1 : Fin 2) ≠ 0),
     Function.update_of_ne (by decide : (0 : Fin 2) ≠ 1), Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [inner_ricciSharp, inner_ricciSharp_right, ricciTensor_symm g x (v 1) (v 0)]
@@ -134,26 +134,26 @@ theorem hasDerivWithinAt_metric_of_ricciFlow (g : ℝ → SmoothRiemannianMetric
     (hflow : ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun r => (g r).inner x v w)
         (-2 * ricciTensor (g t) x v w) J t) :
-    HasDerivWithinAt (fun r => metricTensorField (g r) x)
+    HasDerivWithinAt (fun r => Connection.MetricCompatibility.Tensor.metricTensorField (g r) x)
       ((-2 : ℝ) • metricRicciAt (g t) x) J t := by
   apply hasDerivWithinAt_tensor0S_of_eval
   intro v
   have hv : v = vec2 (v 0) (v 1) := by ext i; fin_cases i <;> rfl
   have he : metricRicciAt (g t) x v = ricciTensor (g t) x (v 0) (v 1) :=
     (congrArg (metricRicciAt (g t) x) hv).trans (metricRicciAt_apply_eq_ricciTensor (g t) x (v 0) (v 1))
-  simpa only [metricTensorField_apply, Tensor0SSpace.smul_apply, smul_eq_mul, he] using hflow (v 0) (v 1)
+  simpa only [Connection.MetricCompatibility.Tensor.metricTensorField_apply, Tensor0SSpace.smul_apply, smul_eq_mul, he] using hflow (v 0) (v 1)
 
 theorem covariantTimeDerivWithin_metric (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) (t : ℝ) (hJ : UniqueDiffWithinAt ℝ J t) (x : M)
     (hflow : ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun r => (g r).inner x v w)
         (-2 * ricciTensor (g t) x v w) J t) :
-    covariantTimeDerivWithin g (fun r => metricTensorField (g r) x) J t = 0 := by
+    covariantTimeDerivWithin g (fun r => Connection.MetricCompatibility.Tensor.metricTensorField (g r) x) J t = 0 := by
   have hd := hasDerivWithinAt_metric_of_ricciFlow g J t x hflow
-  have he : derivWithin (fun r => metricTensorField (g r) x) J t = (-2 : ℝ) • metricRicciAt (g t) x :=
+  have he : derivWithin (fun r => Connection.MetricCompatibility.Tensor.metricTensorField (g r) x) J t = (-2 : ℝ) • metricRicciAt (g t) x :=
     hd.derivWithin hJ
-  change derivWithin (fun r => metricTensorField (g r) x) J t + ricciTimeCorrection (g t) (metricTensorField (g t) x) = 0
-  exact (congrArg (fun U : Tensor0SSpace 2 I x => U + ricciTimeCorrection (g t) (metricTensorField (g t) x)) he).trans (by
+  change derivWithin (fun r => Connection.MetricCompatibility.Tensor.metricTensorField (g r) x) J t + ricciTimeCorrection (g t) (Connection.MetricCompatibility.Tensor.metricTensorField (g t) x) = 0
+  exact (congrArg (fun U : Tensor0SSpace 2 I x => U + ricciTimeCorrection (g t) (Connection.MetricCompatibility.Tensor.metricTensorField (g t) x)) he).trans (by
     rw [ricciTimeCorrection_metric]
     module)
 
@@ -366,4 +366,4 @@ theorem covariantTimeDerivWithin_product {s q : ℕ} {x : M}
 
 end Product
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric

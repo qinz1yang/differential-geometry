@@ -11,19 +11,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -37,28 +36,28 @@ theorem eventually_zero_slim_edge_pieces {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
         (gY : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (Y i))
         (hmY : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b)),
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : Y i), ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p) →
+      (∀ i (p : Y i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (gY i) p) →
       ∀ᶠ i in atTop, ∀ (ρY : Y i → ℝ) (hρY : ∀ y, 0 < ρY y),
-        (∀ p, firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
-          ρY p ≤ 2 * firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
+        (∀ p, Comparison.Volume.firstVolumeScale (gY i) p w / 2 ≤ ρY p ∧
+          ρY p ≤ 2 * Comparison.Volume.firstVolumeScale (gY i) p (w / (2 * (1 + 2 * Λ₀⁻¹) ^ 3))) →
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
-        βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
+        βY 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         (hμ : μ ≤ 1 / 10 ^ 8) → (hτ : τ ≤ 1 / 10 ^ 8) → (hσc : σc ≤ 1 / 10 ^ 12) →
         μ * Δ < 1 / 10 ^ 4 → (hεr : εr < 1 / 2) → e ≤ 1 / 1000 → (hK : 5 ≤ K) →
-        ∀ P : LocalChartFamilyWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : Collapse.LocalChartFamilyWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ)
-          (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
+          (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
             cadj),
         (hc : c 2 < 1 / 100000) →
-        (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
+        (hϑ : 100 * (Collapse.gafDerivativeBound + 1) * (1 + Collapse.gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
           1 / 1000000) → (hε0 : 0 ≤ ε) → (hε : ε < 1) → (hb' : b * (1000 * Δ) ≤ 1) →
         (hγc : 0 < γc) → (hγc1 : γc ≤ 1 / 100) → (hβc1 : βc ≤ 1 / 100000) →
-        ∀ A : SmoothStageBasis C.toChain,
+        ∀ A : Collapse.SmoothStageBasis C.toChain,
         ∀ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
           (hD : D₃.carrier = K₃.carrier ∩ C.slimC3) →
           (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -78,7 +77,7 @@ theorem eventually_zero_slim_edge_pieces {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
           ∃ hcpt : IsCompact (C.edgeA K₃ Δ),
             type_of% (C.zero_slim_edge_pieces A hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε hμ hτ
               (hσc.trans (by norm_num)) hb' hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hK hcpt) := by
-  refine (eventually_edge_compact_domain_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀).elim ?_
+  refine (Collapse.eventually_edge_compact_domain_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀).elim ?_
   intro Lc h₁
   refine h₁.elim ?_
   intro η₀ h₂
@@ -110,4 +109,4 @@ theorem eventually_zero_slim_edge_pieces {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
   exact ⟨hcpt, C.zero_slim_edge_pieces A hεr hΔ2 hc hϑ hε0 hε hμ hτ (hσc.trans (by norm_num)) hb' hγc
     hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hK hcpt⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration

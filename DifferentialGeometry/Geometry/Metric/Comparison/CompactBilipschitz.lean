@@ -22,7 +22,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
@@ -35,8 +35,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance compactBilipschitzMeasurableM : MeasurableSpace M := borel M
 private local instance compactBilipschitzBorelM : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_riemannianEDistOf_le_of_compact [CompactSpace M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
     ∃ d : ℝ, ∀ x y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal d := by
@@ -114,7 +114,7 @@ theorem exists_riemannianEDistOf_diffeomorph_le
     ∃ L : ℝ≥0, ∀ x y : M,
       riemannianEDistOf g (Phi x) (Phi y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y := by
   obtain ⟨c, hc, hlow⟩ := DifferentialGeometry.metric_lower_on (I := I) (M := M)
-    (K := Set.univ) isCompact_univ g (Diffeomorph.pullbackMetricCross g Phi)
+    (K := Set.univ) isCompact_univ g (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi)
   have hquad : ∀ x (v : TangentSpace I x),
       g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v) ≤
         c⁻¹ * g.inner x v v := by
@@ -122,7 +122,7 @@ theorem exists_riemannianEDistOf_diffeomorph_le
     have h1 : c * g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v) ≤
         g.inner x v v := by
       have h := hlow x (Set.mem_univ x) v
-      rwa [Diffeomorph.pullbackMetricCross_inner] at h
+      rwa [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at h
     calc g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v)
         = c⁻¹ * (c * g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v)) := by
           field_simp

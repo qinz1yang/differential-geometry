@@ -17,9 +17,8 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -33,10 +32,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lActBranch_upper_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -91,7 +90,7 @@ theorem lActBranch_upper_of_bdd
   simpa only [hright] using hle'
 
 theorem lActBranch_upper_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -124,7 +123,7 @@ theorem lActBranch_upper_of_rm
       x y)
 
 theorem lCost_nondiff_two_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) {Z W : TangentSpace I x} {tau : ℝ}
     (hZmin : (Z, tau) ∈ lMinDomain S D T x)
@@ -153,7 +152,7 @@ theorem lCost_nondiff_two_of_bdd
         simpa only [y] using lActBranch_upper_of_bdd S hS T x Z tau hZdom hZconj hbdd
       touch := by
         simpa only [y, hZdom] using lActBranch_touch S hS T x Z tau hZmin hZconj
-      velocity := lVelocity (I := I) (lRegularizedCurve S D T x Z) b
+      velocity := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b
       mfderiv_branch := (lActBranch_hasMFDerivAt S hS T x Z tau hZdom hZconj).mfderiv }
   have hbddW : ∀ᶠ y in nhds (lExp S D T x W tau),
       BddBelow {r : ℝ | ∃ gamma : ℝ → M,
@@ -180,28 +179,28 @@ theorem lCost_nondiff_two_of_bdd
           lCost S T x (lExp S D T x Z tau) tau
         rw [hpos]
         simpa only [hWdom] using lActBranch_touch S hS T x W tau hWmin hWconj
-      velocity := lVelocity (I := I) (lRegularizedCurve S D T x W) b
+      velocity := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) b
       mfderiv_branch := by
         change mfderiv I (modelWithCornersSelf ℝ ℝ)
           (lActBranch S hS T x W tau hWdom hWconj) (lExp S D T x Z tau) =
           LinearMap.toContinuousLinearMap
-            (Geometry.Operator.metricFlatMap (S.metric (T - tau))
+            (DifferentialGeometry.Geometry.Metric.metricFlatMap (S.metric (T - tau))
               (lExp S D T x Z tau)
-              (lVelocity (I := I) (lRegularizedCurve S D T x W) (Real.sqrt tau)))
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) (Real.sqrt tau)))
         rw [hpos]
         exact (lActBranch_hasMFDerivAt S hS T x W tau hWdom hWconj).mfderiv }
   have hvelNe : hZbranch.velocity ≠ hWbranch.velocity := by
     rcases (mem_lExpPosDom S T x Z tau).1 hZdom with ⟨_htau, _hZtau, hZb⟩
     rcases (mem_lExpPosDom S T x W tau).1 hWdom with ⟨_hWtau, _hWtau0, hWb⟩
-    change lVelocity (I := I) (lRegularizedCurve S D T x Z) b ≠
-      lVelocity (I := I) (lRegularizedCurve S D T x W) b
+    change DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b ≠
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) b
     apply lRegularizedCurve_endpoint_velocity_ne_of_initialVector_ne_of_endpoint_eq
       S hS T x hZb hWb hZW
     simpa only [b, lExp] using hpos
   exact not_differentiableAt_value_of_two_minimizing_branches hZbranch hWbranch hvelNe
 
 theorem lCost_nondiff_two_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M) {Z W : TangentSpace I x} {tau : ℝ}
     (hZmin : (Z, tau) ∈ lMinDomain S D T x)
@@ -243,10 +242,9 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold Topology ContDiff
@@ -259,7 +257,7 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -267,7 +265,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lCost_nondiff_null_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
@@ -280,7 +278,7 @@ theorem lCost_nondiff_null_of_rm
     riemannianVolumeMeasure (I := I) (M := M) g
       {y : M | ¬ MDifferentiableAt I (modelWithCornersSelf ℝ ℝ)
         (fun z : M ↦ lCost S T x z tau) y} = 0 := by
-  apply DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_nondiff_null
+  apply DifferentialGeometry.Analysis.Calculus.Rademacher.riemannianVolumeMeasure_nondiff_null
     (I := I) g (fun z : M ↦ lCost S T x z tau)
   intro p
   exact lCost_chart_lip_of_rm (I := I) S hS K T hg x tau
@@ -288,7 +286,7 @@ theorem lCost_nondiff_null_of_rm
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] in
 theorem lMinimizingVector_nonunique_image_null_on_of_locallyLipschitz
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M) (tau : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M) (tau : ℝ)
     {U : Set M} (hU : IsOpen U)
     (hlip : ∀ p : M, LocallyLipschitzOn ((extChartAt I p).target ∩ (extChartAt I p).symm ⁻¹' U)
       ((fun y : M => lCost S T x y tau) ∘ (extChartAt I p).symm))
@@ -302,7 +300,7 @@ theorem lMinimizingVector_nonunique_image_null_on_of_locallyLipschitz
         (W, tau) ∈ lMinDomain S D T x ∧ lExp S D T x Z tau = y ∧ lExp S D T x W tau = y} = 0 := by
   refine measure_mono_null ?_
     (measure_union_null
-      (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_nondiff_null_on g
+      (DifferentialGeometry.Analysis.Calculus.Rademacher.riemannianVolumeMeasure_nondiff_null_on g
         (fun y : M => lCost S T x y tau) hU hlip)
       (lConjugateImage_null S hS T x tau g))
   rintro y ⟨hyU, Z, W, hZW, hZ, hW, hZy, hWy⟩
@@ -316,7 +314,7 @@ theorem lMinimizingVector_nonunique_image_null_on_of_locallyLipschitz
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] in
 theorem lMinimizingVector_nonunique_image_null_of_locallyLipschitz
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M) (tau : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M) (tau : ℝ)
     (hlip : ∀ p : M, LocallyLipschitzOn (extChartAt I p).target
       ((fun y : M => lCost S T x y tau) ∘ (extChartAt I p).symm))
     (hbdd : ∀ Z : TangentSpace I x, (Z, tau) ∈ lMinDomain S D T x →
@@ -333,7 +331,7 @@ theorem lMinimizingVector_nonunique_image_null_of_locallyLipschitz
   simpa only [mem_univ, true_and] using hn
 
 theorem lCutMulti_null_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))

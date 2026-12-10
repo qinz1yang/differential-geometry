@@ -13,7 +13,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open Set Filter Function Manifold DifferentialGeometry DifferentialGeometry.Analysis
+open Set Filter Function Manifold DifferentialGeometry
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry

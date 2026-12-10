@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
@@ -22,7 +22,7 @@ theorem metricDerivNorm_self {N : Type u} [TopologicalSpace N] [ChartedSpace H N
     [T2Space N] [IsManifold I ∞ N] (g R : SmoothRiemannianMetric I N) (q : ℕ) (x : N) :
     metricDerivNorm (I := I) q g g R x = 0 := by
   unfold metricDerivNorm metricDiffCovDerivAt
-  simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S]
+  simp [TensorInner.FiberMetric.normSq0S, TensorInner.FiberMetric.inner0S]
 
 theorem ckComp_abstract (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [T2Space N]

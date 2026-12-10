@@ -11,9 +11,9 @@ public section
 
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+namespace DifferentialGeometry.Topology.Morse
 
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open DifferentialGeometry.Topology.Handle
 
 noncomputable section
@@ -56,10 +56,10 @@ private theorem interior_range_cell_chart
 
 private theorem morseNormalForm_zero_eq {n : ℕ} (c : ℝ) (y : MorseModel n) :
     morseNormalForm (Nat.zero_le n) c y = c + morseNorm n y ^ 2 / 2 := by
-  rw [morseNormalForm_split, negPart_bot, norm_zero, zero_pow (by omega), sub_zero]
+  rw [morseNormalForm_split, Attachment.negPart_bot, norm_zero, zero_pow (by omega), sub_zero]
   have hp : posPart (Nat.zero_le n) y = WithLp.toLp 2 y := by
     apply (EuclideanSpace.equiv (Fin n) ℝ).injective
-    exact posPart_bot y
+    exact Attachment.posPart_bot y
   rw [hp]
   dsimp only [morseNorm]
   ring
@@ -68,7 +68,7 @@ private theorem exists_smooth_ball_of_morseChart_zero
     {n : ℕ} [NeZero n] {H : Type} [TopologicalSpace H]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel n) H} [I.Boundaryless] [IsManifold I ∞ M]
-    {f : M → ℝ} {c r : ℝ} (data : MorseChart n 0 (Nat.zero_le n) c I f)
+    {f : M → ℝ} {c r : ℝ} (data : Attachment.ManifoldHandle.MorseChart n 0 (Nat.zero_le n) c I f)
     (hr : 0 < r) (hR : 2 * r < data.R) (hR' : 2 * r < data.smoothRadius) :
     ∃ e : ClosedCell n → M,
       Manifold.IsSmoothEmbedding (modelWithCornersEuclideanHalfSpace ((n - 1) + 1)) I ∞ e ∧
@@ -244,13 +244,13 @@ private theorem exists_smooth_ball_of_morseChart_zero
 
 end
 
-end DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+end DifferentialGeometry.Topology.Morse
 
 namespace DifferentialGeometry.Topology.Morse
 
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open DifferentialGeometry.Topology.Handle
-open ManifoldCellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 
 noncomputable section
 
@@ -314,7 +314,7 @@ end DifferentialGeometry.Topology.Morse
 
 namespace DifferentialGeometry.Topology.Morse
 
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open DifferentialGeometry.Topology.Handle
 
 noncomputable section

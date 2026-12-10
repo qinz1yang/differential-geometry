@@ -11,7 +11,6 @@ open scoped Convolution
 
 namespace DifferentialGeometry.Analysis.Sobolev.Tools.Mollification
 
-open DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ}
 

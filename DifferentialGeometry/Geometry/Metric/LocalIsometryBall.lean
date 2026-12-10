@@ -40,16 +40,16 @@ theorem riemannianEDistOf_eq_of_localPullMetric_of_ball_subset
   let V : TopologicalSpace.Opens N :=
     ⟨(jm : M → N) '' (U : Set M),
       DifferentialGeometry.image_opens_isOpen jm (U := U) subset_rfl⟩
-  let D := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo jm (U := U) subset_rfl
-  have hmet : gM.restrictOpen U = Diffeomorph.pullbackMetricCross (gQ.restrictOpen V) D := by
+  let D := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo jm (U := U) subset_rfl
+  have hmet : gM.restrictOpen U = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gQ.restrictOpen V) D := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
-    rw [SmoothRiemannianMetric.restrictOpen_inner, Diffeomorph.pullbackMetricCross_inner,
+    rw [SmoothRiemannianMetric.restrictOpen_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
     have hm := congrArg (fun g : SmoothRiemannianMetric I M => g.inner (z : M) v w) hmetric
     rw [localPullMetric_inner (I := I) (J := J) gQ jm hjm (z : M) v w] at hm
-    rw [DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z v,
-      DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z w]
+    rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z v,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z w]
     exact hm.symm
   have hxU : x ∈ U := hsource (hx.trans ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
     (by linarith)))

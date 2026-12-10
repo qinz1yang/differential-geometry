@@ -47,7 +47,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -68,10 +68,10 @@ def IsParallelAlongFinite {n : ℕ∞ω}
   ∀ t ∈ s, ∀ q : M, c t ∈ (chartAt H q).source →
     HasDerivWithinAt
       (fun τ => (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (⟨c τ, V τ⟩ : TangentBundle I M)).2)
-      (-(DifferentialGeometry.MetricKoszul.raisedKoszulOp (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (c t)))
-          (fderiv ℝ (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q (c t)))
+      (-(DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.raisedKoszulOp (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q (c t)))
+          (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q (c t)))
           (derivWithin (fun τ => extChartAt I q (c τ)) s t)
           (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (⟨c t, V t⟩ : TangentBundle I M)).2))
       s t
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

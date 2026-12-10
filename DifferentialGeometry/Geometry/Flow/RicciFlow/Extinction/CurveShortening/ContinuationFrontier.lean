@@ -8,7 +8,6 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -19,7 +18,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M]
   [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [SigmaCompactSpace M] compactM nonemptyM hBoundary in
 theorem curveShorteningContinuation_iff_terminalClosure_and_extension
@@ -39,8 +38,8 @@ theorem curveShorteningContinuation_iff_terminalClosure_and_extension
       exact hext hTb
   · rintro ⟨hclose, hext⟩ T haT hTb c hc K hK hcurv
     obtain ⟨closed, hsol, hagr⟩ := hclose T haT hTb c K hK hc hcurv
-    exact ⟨SmoothImmersion.slice closed hsol.smooth hsol.immersed T ⟨haT.le, le_rfl⟩,
-      fun N e => CurveMap.tendsto_slice_of_terminalClosure e haT hsol hagr hc.smooth hc.immersed,
+    exact ⟨DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.slice closed hsol.smooth hsol.immersed T ⟨haT.le, le_rfl⟩,
+      fun N e => DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.tendsto_slice_of_terminalClosure e haT hsol hagr hc.smooth hc.immersed,
       ⟨closed, hsol, hagr, fun z => rfl⟩,
       fun hlt => hext T haT hlt c K hK hc hcurv⟩
 
@@ -48,13 +47,13 @@ omit [SigmaCompactSpace M] compactM nonemptyM hBoundary in
 theorem curveShorteningExtension_of_terminalClosure_and_localWindow
     (B : RicciBackground (I := I) (M := M) D a b)
     (hclose : curveShorteningTerminalClosure (I := I) (M := M) B)
-    (hwin : curveShorteningLocalWindow (I := I) (M := M) B.toSmoothMetricWindow)
-    (huniq : curveShorteningLocalUniqueness (I := I) (M := M) B.toSmoothMetricWindow)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+    (hwin : DifferentialGeometry.Geometry.Flow.CurveShortening.curveShorteningLocalWindow (I := I) (M := M) B.toSmoothMetricWindow)
+    (huniq : DifferentialGeometry.Geometry.Flow.CurveShortening.curveShorteningLocalUniqueness (I := I) (M := M) B.toSmoothMetricWindow)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     curveShorteningExtension (I := I) (M := M) B := by
   intro T haT hTb c K hK hc hcurv
   obtain ⟨closed, hsol, hagr⟩ := hclose T haT hTb.le c K hK hc hcurv
-  exact exists_extension_of_localWindow B.toSmoothMetricWindow e haT hTb hc
+  exact DifferentialGeometry.Geometry.Flow.CurveShortening.exists_extension_of_localWindow B.toSmoothMetricWindow e haT hTb hc
     ⟨closed, hsol, hagr⟩ hwin huniq
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

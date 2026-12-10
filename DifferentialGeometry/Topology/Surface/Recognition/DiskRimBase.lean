@@ -50,7 +50,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 section Disks
 

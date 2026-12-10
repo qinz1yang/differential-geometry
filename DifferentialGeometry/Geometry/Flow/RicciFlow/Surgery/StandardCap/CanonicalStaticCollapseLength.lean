@@ -20,17 +20,15 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold TopologicalSpace Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
-abbrev CanonicalStaticCollapseLength.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCollapseLength.E3 := EuclideanSpace ℝ (Fin 3)
 local instance instChartedSpaceCanonicalStaticCollapseLength {B : ℝ} {hB : 0 < B} :
-    ChartedSpace CanonicalStaticCollapseLength.E3 (InsertionQuotient hB) :=
+    ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCollapseLength.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldCanonicalStaticCollapseLength {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -113,4 +111,4 @@ theorem CanonicalStaticInsertionWitness.collapse_length_of_toNormalizedNeck
   rw [hpath] at hp
   exact hp
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

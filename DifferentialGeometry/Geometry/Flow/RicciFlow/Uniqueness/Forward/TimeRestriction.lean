@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Set DifferentialGeometry.Tensor0SBundle
+open Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem metric_eq_on_closedOpen_of_complete_forward_uniqueness_on_closed
     {a b : ℝ} (hab : a < b)
     (S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-      (D := RealTimeInterval.closedOpen a b hab))
+      (D := Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab))
     (hbound₁ : ∀ c ∈ Ioo a b, ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (S₁.solution.metric t) x 4
         (metricRm04At (S₁.solution.metric t) x) ≤ C)
@@ -31,7 +31,7 @@ theorem metric_eq_on_closedOpen_of_complete_forward_uniqueness_on_closed
         (metricRm04At (S₂.solution.metric t) x) ≤ C)
     (hunique : ∀ c, (hac : a < c) → c < b →
       ∀ T₁ T₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-        (D := RealTimeInterval.closed a c hac.le),
+        (D := Analysis.TimeInterval.RealTimeInterval.closed a c hac.le),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a c, ∀ x : M,
         normSq0S (T₁.solution.metric t) x 4
           (metricRm04At (T₁.solution.metric t) x) ≤ C) →
@@ -46,9 +46,9 @@ theorem metric_eq_on_closedOpen_of_complete_forward_uniqueness_on_closed
   intro t ht
   obtain ⟨c, htc, hcb⟩ := exists_between ht.2
   have hac : a < c := ht.1.trans_lt htc
-  let D' := RealTimeInterval.closed a c hac.le
+  let D' := Analysis.TimeInterval.RealTimeInterval.closed a c hac.le
   let restrict (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-      (D := RealTimeInterval.closedOpen a b hab)) :
+      (D := Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab)) :
       CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D') := {
     solution := S.solution
     isSolution := isSolutionOn_timeRestrict S.isSolution

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.Fix
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 public import DifferentialGeometry.Topology.Manifold.PrescribedVelocityHomotopy
 
+open DifferentialGeometry.Geometry.Geodesic.Equation
+
 public section
 
 noncomputable section
@@ -13,14 +15,14 @@ noncomputable section
 open Bundle Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
+
+
+
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -42,8 +44,8 @@ theorem exists_var_pair
         (E := (TangentSpace I : M → Type _)) (gamma t) (W t) :
           TangentBundle I M))) :
     ∃ fV fW : Real → Real → M,
-      IsSmoothVariation (I := I) fV ∧
-      IsSmoothVariation (I := I) fW ∧
+      Coordinates.IsSmoothVariation (I := I) fV ∧
+      Coordinates.IsSmoothVariation (I := I) fW ∧
       (∀ t, fV 0 t = gamma t) ∧
       (∀ t, fW 0 t = gamma t) ∧
       (∀ t ∈ uIcc a b,
@@ -71,7 +73,7 @@ theorem exists_var_pair
   have hX : ContMDiff I.tangent I.tangent.tangent ∞
       (fun q : TangentBundle I M ↦
         (⟨q, X q⟩ : TangentBundle I.tangent (TangentBundle I M))) := by
-    exact hpsi.smul_section (contMDiff_geodesicVectorField (I := I) g)
+    exact hpsi.smul_section (Geodesic.Flow.contMDiff_geodesicVectorField (I := I) g)
   have hXc : IsCompact (tsupport X) := by
     change HasCompactSupport (psi • geodesicVectorField (I := I) g)
     exact hpsic.smul_right
@@ -93,7 +95,7 @@ theorem exists_var_pair
         (fun t ↦ (TotalSpace.mk' E
           (E := (TangentSpace I : M → Type _)) (gamma t) (Q t) :
             TangentBundle I M))) :
-      IsSmoothVariation (I := I) (f Q) := by
+      Coordinates.IsSmoothVariation (I := I) (f Q) := by
     have hin : ContMDiff
         (𝓘(Real, Real).prod 𝓘(Real, Real))
         (𝓘(Real, Real).prod I.tangent) (8 : Nat)
@@ -153,7 +155,7 @@ theorem exists_var_pair
           geodesicVectorFieldChart (I := I) g (gamma t) (c u) := by
         change psi (c u) • geodesicVectorField (I := I) g (c u) = _
         rw [hpsiu, one_smul]
-        exact (geodesicVectorFieldChart_eq_geodesicVectorField
+        exact (Geodesic.Flow.geodesicVectorFieldChart_eq_geodesicVectorField
           (I := I) g (gamma t) hsrcu).symm
       rw [hXu] at hu
       exact hu
@@ -200,7 +202,7 @@ theorem exists_var_pair
     simp only [initial, hVW]
   simp only [f, hinit]
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

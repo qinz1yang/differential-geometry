@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 namespace DifferentialGeometry.Topology
@@ -82,8 +82,8 @@ private theorem sardAgree_rescale_core {f : M → ℝ} (hf : ContMDiff I 𝓘(�
       morseNormalForm (D.chart p hp).hk (f p) y' ≤ f p + ε →
       f x₀ = f p + ε → D.flow τ x₀ = (D.chart p hp).χ y' →
       x₀ ∈ (D.chart p hp).χ '' {z | morseNorm n z < D.rm p hp} ∧
-        ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm x₀) =
-          ModelField.scaledNegativePart (D.chart p hp).hk y' := by
+        Morse.Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm x₀) =
+          Morse.Strip.Foundations.scaledNegativePart (D.chart p hp).hk y' := by
   have hrmp0 := D.rm_pos p hp
   intro y' x₀ τ hB hv hlevel hfx₀ hτ
   obtain ⟨t, ht0, hft, hball, -⟩ := exists_exit_asc (D := D) hf hp hε hB hv hlevel
@@ -100,16 +100,16 @@ private theorem sardAgree_rescale_core {f : M → ℝ} (hf : ContMDiff I 𝓘(�
     rw [uIcc_of_ge (by linarith only [ht0])] at hs
     exact image_mono hsub (hball s hs)
   have hy'rm : morseNorm n y' < D.rm p hp := by
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk y'
-    have h2 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split
+    have h2 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split
       (D.chart p hp).hk (f p) y'
     refine lt_of_pow_lt_pow_left₀ 2 hrmp0.le ?_
     linarith only [h1, h2, hlevel, hB]
-  obtain ⟨l, hl0, -, -, hscale⟩ := CrossField.model_flow_scaling D hp hy'rm hmem
+  obtain ⟨l, hl0, -, -, hscale⟩ := Morse.Cancellation.Crossing.model_flow_scaling D hp hy'rm hmem
   refine ⟨hx₀ ▸ hmem (-t) right_mem_uIcc, ?_⟩
   rw [hx₀, hscale]
-  simp only [ModelField.scaledNegativePart, Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_smul,
+  simp only [Morse.Strip.Foundations.scaledNegativePart, Morse.Attachment.ModelCell.negPart_recombine, Morse.Attachment.ModelCell.posPart_recombine, norm_smul,
     Real.norm_eq_abs, abs_inv, abs_of_pos hl0, smul_smul]
   congr 1
   field_simp
@@ -117,7 +117,7 @@ private theorem sardAgree_rescale_core {f : M → ℝ} (hf : ContMDiff I 𝓘(�
 private theorem sardAgree_rescale_parts : ∀ (k₁ k₂ : ℕ) (h : k₁ = k₂) (h₁ : k₁ ≤ n) (h₂ : k₂ ≤ n) (y : Fin n → ℝ),
     ‖negPart h₁ y‖ = ‖negPart h₂ y‖ ∧ ‖posPart h₁ y‖ = ‖posPart h₂ y‖ ∧
     (negPart h₁ y = 0 ↔ negPart h₂ y = 0) ∧ (posPart h₁ y = 0 ↔ posPart h₂ y = 0) ∧
-    ∀ j, (ModelField.scaledNegativePart h₁ y).ofLp j = (ModelField.scaledNegativePart h₂ y).ofLp (Fin.cast h j) := by
+    ∀ j, (Morse.Strip.Foundations.scaledNegativePart h₁ y).ofLp j = (Morse.Strip.Foundations.scaledNegativePart h₂ y).ofLp (Fin.cast h j) := by
   intro k₁ k₂ h h₁ h₂ y
   subst h
   exact ⟨rfl, rfl, Iff.rfl, Iff.rfl, fun j => rfl⟩
@@ -143,7 +143,7 @@ private theorem sardAgree_rescale_forward {f g : M → ℝ}
     (hgflow : g (D'.flow T' xq') = g p + ε')
     (horbit : ∀ s, ∃ s₂, D'.flow s₂ xq' = D.flow s x₀)
     (hwL : x₀ ∈ (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R})
-    (hJ : ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm x₀) = 0) :
+    (hJ : Morse.Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm x₀) = 0) :
     ∃ z', D'.flow T' xq' = (D.chart p hp).χ z' ∧
       negPart (D.chart p hp).hk z' = 0 ∧ ‖posPart (D.chart p hp).hk z'‖ ^ 2 = 2 * ε' := by
   have hrmp0 := D.rm_pos p hp
@@ -154,13 +154,13 @@ private theorem sardAgree_rescale_forward {f g : M → ℝ}
     rw [← hy₀L, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc _ hy₀R.le)]
   have hfy := (D.chart p hp).hnorm y₀ hy₀R.le
   rw [hy₀L, hfx₀,
-    DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hfy
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hfy
   have hv0 : posPart (D.chart p hp).hk y₀ ≠ 0 := by
     intro h
     rw [h, norm_zero] at hfy
     linarith only [hfy, hε, sq_nonneg ‖negPart (D.chart p hp).hk y₀‖]
   have hu0 : negPart (D.chart p hp).hk y₀ = 0 :=
-    (ModelField.scaledNegativePart_eq_zero_iff _ hv0).1 (by rw [← hsy]; exact hJ)
+    (Morse.Strip.Foundations.scaledNegativePart_eq_zero_iff _ hv0).1 (by rw [← hsy]; exact hJ)
   rw [hu0, norm_zero] at hfy
   have hvn2 : ‖posPart (D.chart p hp).hk y₀‖ ^ 2 = 2 * ε := by linarith only [hfy]
   have hvn : ‖posPart (D.chart p hp).hk y₀‖ = Real.sqrt (2 * ε) := by
@@ -170,11 +170,11 @@ private theorem sardAgree_rescale_forward {f g : M → ℝ}
   have hsê : Real.sqrt (2 * ε) • ê = posPart (D.chart p hp).hk y₀ := by
     rw [hê, smul_smul, ← hvn, mul_inv_cancel₀ (norm_ne_zero_iff.2 hv0), one_smul]
   have hy₀eq : y₀ = recombine (D.chart p hp).hk 0 (Real.sqrt (2 * ε) • ê) := by
-    conv_lhs => rw [← DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose
+    conv_lhs => rw [← DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose
       (D.chart p hp).hk y₀]
     rw [hu0, hsê]
   have hlt : Real.sqrt (2 * ε) < D.rm p hp := (Real.sqrt_lt' hrmp0).2 (by linarith only [hrmp, hε])
-  obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_stable D hp hê1
+  obtain ⟨s, -, hs⟩ := (Morse.Cancellation.Crossing.flow_ray_stable D hp hê1
     (Real.sqrt_pos.2 (by linarith only [hε])) hlt).2 (Real.sqrt (2 * ε'))
     ⟨Real.sqrt_pos.2 (by linarith only [hε']), Real.sqrt_le_sqrt (by linarith only [hεε'])⟩
   set z' := recombine (D.chart p hp).hk 0 (Real.sqrt (2 * ε') • ê) with hz'
@@ -182,12 +182,12 @@ private theorem sardAgree_rescale_forward {f g : M → ℝ}
     rw [← hy₀L, hy₀eq]
     exact hs
   obtain ⟨s₂, hs₂⟩ := horbit s
-  have hz'u : negPart (D.chart p hp).hk z' = 0 := Morse.CellAttachment.negPart_recombine _ _ _
+  have hz'u : negPart (D.chart p hp).hk z' = 0 := Morse.Attachment.ModelCell.negPart_recombine _ _ _
   have hz'v : ‖posPart (D.chart p hp).hk z'‖ ^ 2 = 2 * ε' := by
-    rw [hz', Morse.CellAttachment.posPart_recombine, norm_smul, hê1, mul_one, Real.norm_eq_abs,
+    rw [hz', Morse.Attachment.ModelCell.posPart_recombine, norm_smul, hê1, mul_one, Real.norm_eq_abs,
       sq_abs, Real.sq_sqrt (by linarith only [hε'])]
   have hz'n : morseNorm n z' ^ 2 = 2 * ε' := by
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk, hz'u, hz'v, norm_zero]
     simp only [pow_two, zero_mul, zero_add]
   have hz'R : morseNorm n z' < (D'.chart p hp).R :=
@@ -195,7 +195,7 @@ private theorem sardAgree_rescale_forward {f g : M → ℝ}
   obtain ⟨hn1, hn2, -, -, -⟩ := sardAgree_rescale_parts _ _ hkp (D'.chart p hp).hk (D.chart p hp).hk z'
   have hgz : g ((D.chart p hp).χ z') = g p + ε' := by
     have := (D'.chart p hp).hnorm z' hz'R.le
-    rw [hχp, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hn1, hn2,
+    rw [hχp, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hn1, hn2,
       hz'u, hz'v, norm_zero] at this
     rw [this]
     ring
@@ -305,7 +305,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       intro r
       simp only [MorseNormalChart.sphereParam, hê, smul_smul, div_eq_mul_inv]
     have hlt : Real.sqrt (2 * ε) < D.rm q hq := (Real.sqrt_lt' hrmq0).2 (by linarith only [hrmq, hε])
-    obtain ⟨s, hs, hfl⟩ := (CrossField.flow_ray_unstable D hq hê1
+    obtain ⟨s, hs, hfl⟩ := (Morse.Cancellation.Crossing.flow_ray_unstable D hq hê1
       (Real.sqrt_pos.2 (by linarith only [hε])) hlt).2 (Real.sqrt (2 * ε'))
       ⟨Real.sqrt_pos.2 (by linarith only [hε']), Real.sqrt_le_sqrt (by linarith only [hεε'])⟩
     refine ⟨s, hs, ?_⟩
@@ -346,7 +346,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       simpa using this
   have hFWD : ∀ w : Fin (D.chart q hq).k → ℝ, w ≠ 0 →
       D.landing p hq ε c ε w ∈ (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R} →
-      ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c ε w)) = 0 →
+      Morse.Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c ε w)) = 0 →
       ∃ z', D'.landing p hq ε' c' ε' (w ∘ Fin.cast hkq) = (D.chart p hp).χ z' ∧
         negPart (D.chart p hp).hk z' = 0 ∧ ‖posPart (D.chart p hp).hk z'‖ ^ 2 = 2 * ε' := by
     intro w hw hwL hJ
@@ -364,7 +364,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
     · rintro ⟨⟨hw0, hwL⟩, hJ⟩
       obtain ⟨z', hz'L, hz'u, hz'v⟩ := hFWD w hw0 hwL hJ
       have hz'n : morseNorm n z' ^ 2 = 2 * ε' := by
-        rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+        rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
           (D.chart p hp).hk, hz'u, hz'v, norm_zero]
         simp only [pow_two, zero_mul, zero_add]
       have hz'R : morseNorm n z' < (D'.chart p hp).R :=
@@ -375,7 +375,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       · rw [hz'L, hχp, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc z'
           (lt_of_pow_lt_pow_left₀ 2 (D.chart p hp).R_pos.le (by rw [hz'n]; linarith only [hεε', hrmp, hRp2, hε'])).le)]
         have := (sardAgree_rescale_parts _ _ hkp (D'.chart p hp).hk (D.chart p hp).hk z').2.2.1.2 hz'u
-        simp only [ModelField.scaledNegativePart, this, smul_zero]
+        simp only [Morse.Strip.Foundations.scaledNegativePart, this, smul_zero]
     · rintro ⟨⟨hw'0, hL'mem⟩, hJ'⟩
       have hw0 : w ≠ 0 := (hcast0 w).1 hw'0
       obtain ⟨y', hy'R, hy'L⟩ := hL'mem
@@ -384,27 +384,27 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       have hgy := (D'.chart p hp).hnorm y' hy'R.le
       obtain ⟨hn1, hn2, hn3, hn4, -⟩ := sardAgree_rescale_parts _ _ hkp (D'.chart p hp).hk (D.chart p hp).hk y'
       rw [hy'L, hLg w hw0,
-        DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hn1, hn2] at hgy
+        DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hn1, hn2] at hgy
       have hv : posPart (D.chart p hp).hk y' ≠ 0 := by
         intro h
         rw [h, norm_zero] at hgy
         linarith only [hgy, hε', sq_nonneg ‖negPart (D.chart p hp).hk y'‖]
       have hv' : posPart (D'.chart p hp).hk y' ≠ 0 := fun h => hv (hn4.1 h)
       have hu' : negPart (D'.chart p hp).hk y' = 0 :=
-        (ModelField.scaledNegativePart_eq_zero_iff _ hv').1 (by rw [← hsy']; exact hJ')
+        (Morse.Strip.Foundations.scaledNegativePart_eq_zero_iff _ hv').1 (by rw [← hsy']; exact hJ')
       have hu : negPart (D.chart p hp).hk y' = 0 := hn3.1 hu'
       rw [hu, norm_zero] at hgy
       obtain ⟨τ, hτ⟩ := hOR' w hw0
       have hτ' : D.flow τ (D.landing p hq ε c ε w) = (D.chart p hp).χ y' := by
         rw [hτ, ← hy'L, hχp]
       obtain ⟨hmemL, hJeq⟩ := hCORE y' _ τ (by rw [hu, norm_zero]; linarith only [hrmp, hε]) hv
-        (by rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hu,
+        (by rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hu,
           norm_zero]; linarith only [hgy, hεε']) (hLf w hw0) hτ'
       refine ⟨⟨hw0, image_mono (s := {z | morseNorm n z < D.rm p hp})
         (t := {z | morseNorm n z < (D.chart p hp).R})
         (fun z (hz : morseNorm n z < D.rm p hp) => lt_of_lt_of_le hz hRp) hmemL⟩, ?_⟩
       rw [hJeq]
-      simp only [ModelField.scaledNegativePart, hu, smul_zero]
+      simp only [Morse.Strip.Foundations.scaledNegativePart, hu, smul_zero]
   have hloc : ∀ w ∈ D.sardDom p hq ε c ε hp, D.sardMap p hq ε c ε hp w = 0 →
       ∀ᶠ v in 𝓝 w, v ∘ Fin.cast hkq ∈ D'.sardDom p hq ε' c' ε' hp ∧
         ∀ j, (D'.sardMap p hq ε' c' ε' hp (v ∘ Fin.cast hkq)).ofLp j =
@@ -429,7 +429,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
     have hWo : IsOpen ((D.chart p hp).χ '' W₀) :=
       ((D.chart p hp).χ.isOpen_image_iff_of_subset_source hW₀s).2 hW₀o
     have hz'n : morseNorm n z' ^ 2 = 2 * ε' := by
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+      rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
         (D.chart p hp).hk, hz'u, hz'v, norm_zero]
       simp only [pow_two, zero_mul, zero_add]
     have hz'W : z' ∈ W₀ := by
@@ -462,19 +462,19 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       obtain ⟨hn1, hn2, -, -, hJc⟩ := sardAgree_rescale_parts _ _ hkp (D'.chart p hp).hk (D.chart p hp).hk y'
       have hgy := (D'.chart p hp).hnorm y' (hy'W.1.le.trans (min_le_right _ _))
       rw [hχp, ← hy'L', hLg v hv0,
-        DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hn1, hn2] at hgy
+        DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hn1, hn2] at hgy
       obtain ⟨τ, hτ⟩ := hOR' v hv0
       rw [hy'L'] at hτ
       obtain ⟨-, hJeq⟩ := hCORE y' _ τ hy'W.2.1 hy'W.2.2
-        (by rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
+        (by rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split]
             linarith only [hgy, hεε'])
         (hLf v hv0) hτ
-      change (ModelField.scaledNegativePart (D'.chart p hp).hk ((D'.chart p hp).χ.symm
+      change (Morse.Strip.Foundations.scaledNegativePart (D'.chart p hp).hk ((D'.chart p hp).χ.symm
           (D'.landing p hq ε' c' ε' (v ∘ Fin.cast hkq)))).ofLp j =
-        (ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm
+        (Morse.Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm
           (D.landing p hq ε c ε v))).ofLp (Fin.cast hkp j)
       rw [hy'L', hχp, (D.chart p hp).χ.left_inv (hW₀s hy'W), hJc j, hJeq]
-  exact SardData.congr_data hkq hkp hU hzero hloc
+  exact Morse.Handle.Middle.Configuration.congr_data hkq hkp hU hzero hloc
 
 theorem sardAgree_of_flow_agree {f : M → ℝ} (D D' : GradientLikeStrip I f a b crit)
     (hchart : ∀ x hx, D'.chart x hx = D.chart x hx) {ε : ℝ} {p q : M} (hp : p ∈ crit)
@@ -494,8 +494,8 @@ theorem sardAgree_of_flow_agree {f : M → ℝ} (D D' : GradientLikeStrip I f a 
     subst h
     exact ⟨rfl, Iff.rfl⟩
   have hgenp : ∀ (d d' : MorseNormalChart I f p) (_ : d' = d) (hl : d'.k = d.k) (z : M)
-      (j : Fin d'.k), ModelField.scaledNegativePart d'.hk (d'.χ.symm z) j =
-        ModelField.scaledNegativePart d.hk (d.χ.symm z) (Fin.cast hl j) := by
+      (j : Fin d'.k), Morse.Strip.Foundations.scaledNegativePart d'.hk (d'.χ.symm z) j =
+        Morse.Strip.Foundations.scaledNegativePart d.hk (d.χ.symm z) (Fin.cast hl j) := by
     intro d d' h hl z j
     subst h
     rfl
@@ -568,7 +568,7 @@ theorem sardAgree_of_flow_agree {f : M → ℝ} (D D' : GradientLikeStrip I f a 
       ext j
       rw [h j, h0]
       rfl
-  exact SardData.congr_data hk hl hU
+  exact Morse.Handle.Middle.Configuration.congr_data hk hl hU
     (fun w => ⟨fun h => ⟨(hdom w).1.1 h.1, (hSzero w h.1).2 h.2⟩,
       fun h => ⟨(hdom w).1.2 h.1, (hSzero w ((hdom w).1.2 h.1)).1 h.2⟩⟩)
     (fun w hw _ => Filter.mem_of_superset (hU.mem_nhds hw)
@@ -616,23 +616,23 @@ theorem exists_shrink_field {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
         rw [Real.sq_sqrt hε₁.le] at h2
         linarith only [h2, hε₁]
       let g : (Fin n → ℝ) → ℝ := fun y =>
-        ModelField.theta (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y /
-          ModelField.theta (D₁.chart p hp).r₀ y
+        Morse.Strip.Foundations.theta (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y /
+          Morse.Strip.Foundations.theta (D₁.chart p hp).r₀ y
       let h : (Fin n → ℝ) → ℝ := fun y => g y - 1
       have hgc : ContDiff ℝ ∞ g :=
-        (ModelField.contDiff_theta hr).div (ModelField.contDiff_theta hr₀)
-          fun y => (ModelField.theta_pos hr₀ y).ne'
+        (Morse.Strip.Foundations.contDiff_theta hr).div (Morse.Strip.Foundations.contDiff_theta hr₀)
+          fun y => (Morse.Strip.Foundations.theta_pos hr₀ y).ne'
       have hhc : ContDiff ℝ ∞ h := hgc.sub contDiff_const
       have hgpos : ∀ y, 0 < g y := fun y =>
-        div_pos (ModelField.theta_pos hr y) (ModelField.theta_pos hr₀ y)
+        div_pos (Morse.Strip.Foundations.theta_pos hr y) (Morse.Strip.Foundations.theta_pos hr₀ y)
       have hh0 : ∀ y, (D₁.chart p hp).r₀ / 2 ≤ morseNorm n y → h y = 0 := by
         intro y hy
-        have ht : ModelField.theta (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y =
-            ModelField.theta (D₁.chart p hp).r₀ y := by
-          rw [ModelField.theta_eq hr (by linarith only [hy, hle]), ModelField.theta_eq hr₀ hy]
+        have ht : Morse.Strip.Foundations.theta (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y =
+            Morse.Strip.Foundations.theta (D₁.chart p hp).r₀ y := by
+          rw [Morse.Strip.Foundations.theta_eq hr (by linarith only [hy, hle]), Morse.Strip.Foundations.theta_eq hr₀ hy]
         change g y - 1 = 0
         simp only [g]
-        rw [ht, div_self (ModelField.theta_pos hr₀ y).ne', sub_self]
+        rw [ht, div_self (Morse.Strip.Foundations.theta_pos hr₀ y).ne', sub_self]
       set K : Set (Fin n → ℝ) := {y | morseNorm n y ≤ (D₁.chart p hp).r₀ / 2} with hKdef
       have hKc : IsCompact K := isCompact_morseNorm_le _
       have hKb : K ⊆ Metric.ball 0 (D₁.chart p hp).R' := half_r₀_ball_subset (D := D₁)
@@ -673,18 +673,18 @@ theorem exists_shrink_field {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
             lt_of_le_of_lt (show morseNorm n y ≤ _ from hyK) (half_r₀_lt_rm (D := D₁))
           have hmod := D₁.model p hp y hyrm
           have hshr : shrinkY (D := D₁) p hp (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y =
-              h y • ModelField.modelField (D₁.chart p hp).k (D₁.chart p hp).r₀ y := by
-            have := (ModelField.theta_pos hr₀ y).ne'
-            have e : (g y - 1) * ModelField.theta (D₁.chart p hp).r₀ y =
-                ModelField.theta (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y -
-                  ModelField.theta (D₁.chart p hp).r₀ y := by
+              h y • Morse.Strip.Foundations.modelField (D₁.chart p hp).k (D₁.chart p hp).r₀ y := by
+            have := (Morse.Strip.Foundations.theta_pos hr₀ y).ne'
+            have e : (g y - 1) * Morse.Strip.Foundations.theta (D₁.chart p hp).r₀ y =
+                Morse.Strip.Foundations.theta (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y -
+                  Morse.Strip.Foundations.theta (D₁.chart p hp).r₀ y := by
               simp only [g]
               field_simp
-            change ModelField.theta (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y •
-                ModelField.modelDesc (D₁.chart p hp).k y -
-              ModelField.theta (D₁.chart p hp).r₀ y • ModelField.modelDesc (D₁.chart p hp).k y =
-              (g y - 1) • (ModelField.theta (D₁.chart p hp).r₀ y •
-                ModelField.modelDesc (D₁.chart p hp).k y)
+            change Morse.Strip.Foundations.theta (min (D₁.chart p hp).r₀ (Real.sqrt ε₁)) y •
+                Morse.Strip.Foundations.modelDesc (D₁.chart p hp).k y -
+              Morse.Strip.Foundations.theta (D₁.chart p hp).r₀ y • Morse.Strip.Foundations.modelDesc (D₁.chart p hp).k y =
+              (g y - 1) • (Morse.Strip.Foundations.theta (D₁.chart p hp).r₀ y •
+                Morse.Strip.Foundations.modelDesc (D₁.chart p hp).k y)
             rw [smul_smul, e, sub_smul]
           have hcomp := mfderiv_comp (I' := 𝓘(ℝ, Fin n → ℝ)) ((D₁.chart p hp).χ y)
             ((D₁.chart p hp).mdifferentiableAt_chart ((D₁.chart p hp).symm_mem_ball hxB))
@@ -712,9 +712,9 @@ theorem exists_shrink_field {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
               h y • D₁.V ((D₁.chart p hp).χ y) := by
             rw [hshr]
             calc (mfderiv 𝓘(ℝ, Fin n → ℝ) I (D₁.chart p hp).χ y)
-                  (h y • ModelField.modelField (D₁.chart p hp).k (D₁.chart p hp).r₀ y)
+                  (h y • Morse.Strip.Foundations.modelField (D₁.chart p hp).k (D₁.chart p hp).r₀ y)
                 = h y • (mfderiv 𝓘(ℝ, Fin n → ℝ) I (D₁.chart p hp).χ y)
-                    (ModelField.modelField (D₁.chart p hp).k (D₁.chart p hp).r₀ y) :=
+                    (Morse.Strip.Foundations.modelField (D₁.chart p hp).k (D₁.chart p hp).r₀ y) :=
                   ContinuousLinearMap.map_smul _ _ _
               _ = h y • D₁.V ((D₁.chart p hp).χ y) := by rw [← hmod, h3]; rfl
           rw [shrunkV, addPush_apply, MorseNormalChart.push_apply_chart _ hyB, hpush]
@@ -800,12 +800,12 @@ theorem leftSphereMap_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
       D'.leftSphereMap q μ ε' t y = D.leftSphereMap q μ ε t y := by
   intro y hy
   obtain ⟨φ, hφc, ⟨m, M₀, hm, hφb⟩, hV⟩ := hresc
-  have hA : ∀ k₁ : ℕ, k₁ = μ → (Handle.reidx y : Fin k₁ → ℝ) ≠ 0 := by
+  have hA : ∀ k₁ : ℕ, k₁ = μ → (Morse.Handle.Middle.Configuration.reidx y : Fin k₁ → ℝ) ≠ 0 := by
     rintro k₁ rfl h
     apply hy
     ext j
     have := congrFun h j
-    simpa [Handle.reidx] using this
+    simpa [Morse.Handle.Middle.Configuration.reidx] using this
   have hB : ∀ (F : M → ℝ) (c : MorseNormalChart I F q) (w : Fin c.k → ℝ) (δ : ℝ),
       c.sphereParam δ w =
         recombine c.hk (Real.sqrt (2 * δ) • (‖c.toE w‖⁻¹ • c.toE w)) 0 := by
@@ -819,24 +819,24 @@ theorem leftSphereMap_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
     rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ h]
   have hG : ∀ (k₁ k₂ : ℕ) (h₁ : k₁ ≤ n) (h₂ : k₂ ≤ n), k₁ = k₂ → ∀ δ : ℝ,
       recombine h₁ ((Real.sqrt (2 * δ) /
-          ‖(EuclideanSpace.equiv (Fin k₁) ℝ).symm (Handle.reidx y)‖) •
-          (EuclideanSpace.equiv (Fin k₁) ℝ).symm (Handle.reidx y)) 0 =
+          ‖(EuclideanSpace.equiv (Fin k₁) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y)‖) •
+          (EuclideanSpace.equiv (Fin k₁) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y)) 0 =
         recombine h₂ ((Real.sqrt (2 * δ) /
-          ‖(EuclideanSpace.equiv (Fin k₂) ℝ).symm (Handle.reidx y)‖) •
-          (EuclideanSpace.equiv (Fin k₂) ℝ).symm (Handle.reidx y)) 0 := by
+          ‖(EuclideanSpace.equiv (Fin k₂) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y)‖) •
+          (EuclideanSpace.equiv (Fin k₂) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y)) 0 := by
     rintro k₁ k₂ h₁ h₂ rfl δ
     rfl
   set d := D.chart q hq with hd
   set d' := D'.chart q hq with hd'
   have hχq := (hχ q hq).1
   have hkq := (hχ q hq).2
-  have hC : ∀ δ : ℝ, d'.sphereParam δ (Handle.reidx y) = d.sphereParam δ (Handle.reidx y) :=
+  have hC : ∀ δ : ℝ, d'.sphereParam δ (Morse.Handle.Middle.Configuration.reidx y) = d.sphereParam δ (Morse.Handle.Middle.Configuration.reidx y) :=
     fun δ => hG _ _ _ _ hkq δ
-  have hw : (Handle.reidx y : Fin d.k → ℝ) ≠ 0 := hA _ hμ
-  have hw' : (Handle.reidx y : Fin d'.k → ℝ) ≠ 0 := hA _ (hkq.trans hμ)
-  set x₀ := d.χ (d.sphereParam ε (Handle.reidx y)) with hx₀
-  set x₀' := d.χ (d.sphereParam ε' (Handle.reidx y)) with hx₀'
-  have hx₀'' : d'.χ (d'.sphereParam ε' (Handle.reidx y)) = x₀' := by
+  have hw : (Morse.Handle.Middle.Configuration.reidx y : Fin d.k → ℝ) ≠ 0 := hA _ hμ
+  have hw' : (Morse.Handle.Middle.Configuration.reidx y : Fin d'.k → ℝ) ≠ 0 := hA _ (hkq.trans hμ)
+  set x₀ := d.χ (d.sphereParam ε (Morse.Handle.Middle.Configuration.reidx y)) with hx₀
+  set x₀' := d.χ (d.sphereParam ε' (Morse.Handle.Middle.Configuration.reidx y)) with hx₀'
+  have hx₀'' : d'.χ (d'.sphereParam ε' (Morse.Handle.Middle.Configuration.reidx y)) = x₀' := by
     rw [hC, hχq]
   have hfq : f q ∈ Ioo a b := D.inStrip q hq d.p_mem_image_ball
   have hgq : g q ∈ Ioo a b := D'.inStrip q hq d'.p_mem_image_ball
@@ -856,11 +856,11 @@ theorem leftSphereMap_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
   have hsqpos' : 0 < Real.sqrt (2 * ε') := Real.sqrt_pos.2 (by linarith only [hε'])
   have horbit : ∃ τ : ℝ, x₀' = D.flow τ x₀ := by
     rcases le_total ε' ε with hle | hle
-    · obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_unstable D hq (hnorm1 f d _ hw) hsqpos
+    · obtain ⟨s, -, hs⟩ := (Morse.Cancellation.Crossing.flow_ray_unstable D hq (hnorm1 f d _ hw) hsqpos
         hsq).2 (Real.sqrt (2 * ε')) ⟨hsqpos', Real.sqrt_le_sqrt (by linarith only [hle])⟩
       refine ⟨-s, ?_⟩
       rw [hx₀, hx₀', hB f d, hB f d, hs]
-    · obtain ⟨s, -, hs⟩ := (CrossField.flow_ray_unstable D' hq (hnorm1 g d' _ hw')
+    · obtain ⟨s, -, hs⟩ := (Morse.Cancellation.Crossing.flow_ray_unstable D' hq (hnorm1 g d' _ hw')
         hsqpos' hsq').2 (Real.sqrt (2 * ε)) ⟨hsqpos, Real.sqrt_le_sqrt (by linarith only [hle])⟩
       rw [← hB g d', ← hB g d', hx₀'', hC, hχq] at hs
       obtain ⟨σ, -, -, hσs, hσ⟩ := exists_reparam D' D hφc hm hφb hV x₀'
@@ -927,16 +927,16 @@ theorem leftSphere_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
       let y : EuclideanSpace ℝ (Fin (D.chart q hq).k) :=
         (EuclideanSpace.equiv (Fin (D.chart q hq).k) ℝ).symm
           (fun j => if h : (j : ℕ) < (D₀.chart q hq).k then w ⟨j, h⟩ else 0)
-      have hry : (Handle.reidx y : Fin (D₀.chart q hq).k → ℝ) = w := by
+      have hry : (Morse.Handle.Middle.Configuration.reidx y : Fin (D₀.chart q hq).k → ℝ) = w := by
         funext i
         have hi : (i : ℕ) < (D.chart q hq).k := hk ▸ i.isLt
-        simp [Handle.reidx, y, hi]
+        simp [Morse.Handle.Middle.Configuration.reidx, y, hi]
       refine ⟨y, ?_, ?_⟩
       · intro hy0
         apply hw
         rw [← hry, hy0]
         funext i
-        simp [Handle.reidx]
+        simp [Morse.Handle.Middle.Configuration.reidx]
       · rw [hry, hzw]
     · rintro ⟨y, hy, rfl⟩
       refine ⟨_, ⟨_, (D₀.chart q hq).sphereParam_mem_leftModelSphere hε₀.le ?_, rfl⟩, rfl⟩
@@ -945,7 +945,7 @@ theorem leftSphere_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
       ext j
       have hj : (j : ℕ) < (D₀.chart q hq).k := hk.symm ▸ j.isLt
       have := congrFun h0 ⟨j, hj⟩
-      simpa [Handle.reidx] using this
+      simpa [Morse.Handle.Middle.Configuration.reidx] using this
   rw [key D' hε' ((hχ q hq).2), key D hε rfl]
   refine Set.image_congr ?_
   intro y hy
@@ -985,7 +985,7 @@ theorem rightSphere_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, 
       obtain ⟨y, hy, hyx⟩ := hx
       refine ⟨t - (h p + δ), y, ⟨?_, hy.1⟩, hyx⟩
       have h1 := (E.chart p hp).morseNorm_sq_of_mem_rightModelSphere hy
-      have h2 := ModelField.morseNorm_nonneg y
+      have h2 := Morse.Strip.Foundations.morseNorm_nonneg y
       have h3 := E.rm_pos p hp
       nlinarith only [h1, h2, h3, hδrm]
     · rintro ⟨hxt, hxc⟩
@@ -1020,8 +1020,8 @@ theorem rightSphere_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, 
         refine ⟨y, ⟨?_, hneg⟩, hyx⟩
         have hlev : h (E.flow s w) ≤ h (E.flow (-T) w) := f_flow_antitone (D := E) hh w hs
         rw [hw, E.flow_neg_flow, hzlev, ← hw, ← hyx, d.hnorm y (hy'.le.trans (E.hrm p hp).2),
-          DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hneg, norm_zero] at hlev
-        have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart d.hk y
+          DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hneg, norm_zero] at hlev
+        have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart d.hk y
         rw [hneg, norm_zero] at h1
         refine MorseNormalChart.morseNorm_le_sqrt_of_sq_le ?_
         nlinarith only [hlev, h1]
@@ -1056,7 +1056,7 @@ theorem rightSphere_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, 
         obtain ⟨y, hy, hyx⟩ := hsK
         have hγs : d.χ.symm (E.flow s w) = y := by
           rw [← hyx, d.χ.left_inv (d.hsrc y (hy.1.trans (hsqrt.le.trans (E.hrm p hp).2)))]
-        have hneg := ModelField.negPart_eq_zero_of_right d.hk d.hr₀ hγ
+        have hneg := Morse.Strip.Foundations.negPart_eq_zero_of_right d.hk d.hr₀ hγ
           (by rw [hγs]; exact hy.2) hss' s' (left_mem_Icc.2 hss')
         exact hbound s' ((le_max_right _ _).trans hs'.1) (hODE s' (left_mem_Icc.2 hss')) hneg
       have hzK : z ∈ d.χ '' K := by
@@ -1066,7 +1066,7 @@ theorem rightSphere_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, 
       obtain ⟨y, hy, hyz⟩ := hzK
       refine ⟨y, ⟨hy.2, ?_⟩, hyz⟩
       have := hzlev
-      rw [← hyz, d.hnorm y (hy.1.trans (hsqrt.le.trans (E.hrm p hp).2)), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
+      rw [← hyz, d.hnorm y (hy.1.trans (hsqrt.le.trans (E.hrm p hp).2)), DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split,
         hy.2, norm_zero] at this
       norm_num at this
       linarith
@@ -1110,40 +1110,40 @@ theorem leftSphereHit_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
     (hε' : 0 < ε') (hrm : 2 * ε < D.rm q hq ^ 2) (hrm' : 2 * ε' < D'.rm q hq ^ 2)
     (ht : t < f q - ε) (ht' : t < g q - ε') (hsub : ∀ z, g z ≤ t ↔ f z ≤ t)
     (hreach : ∀ y : EuclideanSpace ℝ (Fin μ), y ≠ 0 → ∃ s, 0 ≤ s ∧
-      f (D.flow s ((D.chart q hq).χ ((D.chart q hq).sphereParam ε (Handle.reidx y)))) ≤ t) :
+      f (D.flow s ((D.chart q hq).χ ((D.chart q hq).sphereParam ε (Morse.Handle.Middle.Configuration.reidx y)))) ≤ t) :
     ∀ y : EuclideanSpace ℝ (Fin μ), y ≠ 0 →
       D'.leftSphereHit q μ ε' t y = D.leftSphereHit q μ ε t y := by
   intro y hy
-  have hspEq : ∀ δ : ℝ, (D'.chart q hq).sphereParam δ (Handle.reidx y) =
-      (D.chart q hq).sphereParam δ (Handle.reidx y) := by
+  have hspEq : ∀ δ : ℝ, (D'.chart q hq).sphereParam δ (Morse.Handle.Middle.Configuration.reidx y) =
+      (D.chart q hq).sphereParam δ (Morse.Handle.Middle.Configuration.reidx y) := by
     intro δ
     have key : ∀ (k₁ k₂ : ℕ) (h₁ : k₁ ≤ n) (h₂ : k₂ ≤ n), k₁ = k₂ →
         recombine h₁ ((Real.sqrt (2 * δ) /
-            ‖(EuclideanSpace.equiv (Fin k₁) ℝ).symm (Handle.reidx y)‖) •
-          (EuclideanSpace.equiv (Fin k₁) ℝ).symm (Handle.reidx y)) 0 =
+            ‖(EuclideanSpace.equiv (Fin k₁) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y)‖) •
+          (EuclideanSpace.equiv (Fin k₁) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y)) 0 =
         recombine h₂ ((Real.sqrt (2 * δ) /
-            ‖(EuclideanSpace.equiv (Fin k₂) ℝ).symm (Handle.reidx y)‖) •
-          (EuclideanSpace.equiv (Fin k₂) ℝ).symm (Handle.reidx y)) 0 := by
+            ‖(EuclideanSpace.equiv (Fin k₂) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y)‖) •
+          (EuclideanSpace.equiv (Fin k₂) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y)) 0 := by
       rintro k₁ k₂ h₁ h₂ rfl
       rfl
     exact key _ _ _ _ (hχ q hq).2
-  have hstart : ∀ δ : ℝ, (D'.chart q hq).χ ((D'.chart q hq).sphereParam δ (Handle.reidx y)) =
-      (D.chart q hq).χ ((D.chart q hq).sphereParam δ (Handle.reidx y)) := by
+  have hstart : ∀ δ : ℝ, (D'.chart q hq).χ ((D'.chart q hq).sphereParam δ (Morse.Handle.Middle.Configuration.reidx y)) =
+      (D.chart q hq).χ ((D.chart q hq).sphereParam δ (Morse.Handle.Middle.Configuration.reidx y)) := by
     intro δ
     rw [hspEq δ, (hχ q hq).1]
   unfold leftSphereHit
   simp only [hq, ↓reduceDIte]
   rw [hstart ε']
-  set x₀ := (D.chart q hq).χ ((D.chart q hq).sphereParam ε (Handle.reidx y)) with hx₀
-  set x₁ := (D.chart q hq).χ ((D.chart q hq).sphereParam ε' (Handle.reidx y)) with hx₁
-  have hwne : ∀ (k : ℕ), k = μ → (Handle.reidx y : Fin k → ℝ) ≠ 0 := by
+  set x₀ := (D.chart q hq).χ ((D.chart q hq).sphereParam ε (Morse.Handle.Middle.Configuration.reidx y)) with hx₀
+  set x₁ := (D.chart q hq).χ ((D.chart q hq).sphereParam ε' (Morse.Handle.Middle.Configuration.reidx y)) with hx₁
+  have hwne : ∀ (k : ℕ), k = μ → (Morse.Handle.Middle.Configuration.reidx y : Fin k → ℝ) ≠ 0 := by
     rintro k rfl h0
     apply hy
     ext j
     have h := congrFun h0 j
-    simpa [Handle.reidx, j.isLt] using h
-  have hw : (Handle.reidx y : Fin (D.chart q hq).k → ℝ) ≠ 0 := hwne _ hμ
-  have hw' : (Handle.reidx y : Fin (D'.chart q hq).k → ℝ) ≠ 0 :=
+    simpa [Morse.Handle.Middle.Configuration.reidx, j.isLt] using h
+  have hw : (Morse.Handle.Middle.Configuration.reidx y : Fin (D.chart q hq).k → ℝ) ≠ 0 := hwne _ hμ
+  have hw' : (Morse.Handle.Middle.Configuration.reidx y : Fin (D'.chart q hq).k → ℝ) ≠ 0 :=
     hwne _ ((hχ q hq).2.trans hμ)
   have hrmpos : 0 < D.rm q hq := D.rm_pos q hq
   have hrmpos' : 0 < D'.rm q hq := D'.rm_pos q hq
@@ -1206,21 +1206,21 @@ theorem leftSphereHit_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
     by_contra hle
     exact absurd (csInf_le hAbdd ⟨hr0, not_lt.1 hle⟩) (not_le.2 hrs)
   have hDdesc : D.descend t x₀ = D.flow s₁ x₀ := hdesc f D x₀ s₁ hs₁A.1 hs₁A.2 hbefore
-  set ŵ := (D.chart q hq).toE (Handle.reidx y) with hŵ
+  set ŵ := (D.chart q hq).toE (Morse.Handle.Middle.Configuration.reidx y) with hŵ
   have hŵne : ‖ŵ‖ ≠ 0 := norm_ne_zero_iff.2 ((D.chart q hq).toE_ne_zero hw)
   set u := ‖ŵ‖⁻¹ • ŵ with hu
   have hu1 : ‖u‖ = 1 := by
     rw [hu, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hŵne]
-  have hsp : ∀ δ : ℝ, (D.chart q hq).sphereParam δ (Handle.reidx y) =
+  have hsp : ∀ δ : ℝ, (D.chart q hq).sphereParam δ (Morse.Handle.Middle.Configuration.reidx y) =
       recombine (D.chart q hq).hk (Real.sqrt (2 * δ) • u) 0 := by
     intro δ
     simp only [MorseNormalChart.sphereParam, hu, smul_smul, div_eq_mul_inv, hŵ]
-  set ŵ' := (D'.chart q hq).toE (Handle.reidx y) with hŵ'
+  set ŵ' := (D'.chart q hq).toE (Morse.Handle.Middle.Configuration.reidx y) with hŵ'
   have hŵne' : ‖ŵ'‖ ≠ 0 := norm_ne_zero_iff.2 ((D'.chart q hq).toE_ne_zero hw')
   set u' := ‖ŵ'‖⁻¹ • ŵ' with hu'
   have hu1' : ‖u'‖ = 1 := by
     rw [hu', norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hŵne']
-  have hsp' : ∀ δ : ℝ, (D'.chart q hq).sphereParam δ (Handle.reidx y) =
+  have hsp' : ∀ δ : ℝ, (D'.chart q hq).sphereParam δ (Morse.Handle.Middle.Configuration.reidx y) =
       recombine (D'.chart q hq).hk (Real.sqrt (2 * δ) • u') 0 := by
     intro δ
     simp only [MorseNormalChart.sphereParam, hu', smul_smul, div_eq_mul_inv, hŵ']
@@ -1228,7 +1228,7 @@ theorem leftSphereHit_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
     rcases lt_or_ge ε' ε with hlt | hle
     · have hsq : 0 < Real.sqrt (2 * ε) := Real.sqrt_pos.2 (by linarith only [hε])
       have hsqrm : Real.sqrt (2 * ε) < D.rm q hq := (Real.sqrt_lt' hrmpos).2 hrm
-      obtain ⟨-, h2⟩ := CrossField.flow_ray_unstable D hq hu1 hsq hsqrm
+      obtain ⟨-, h2⟩ := Morse.Cancellation.Crossing.flow_ray_unstable D hq hu1 hsq hsqrm
       obtain ⟨s, hs0, hflow⟩ := h2 (Real.sqrt (2 * ε'))
         ⟨Real.sqrt_pos.2 (by linarith only [hε']), Real.sqrt_le_sqrt (by linarith only [hlt])⟩
       rw [← hsp, ← hsp, ← hx₀, ← hx₁] at hflow
@@ -1238,7 +1238,7 @@ theorem leftSphereHit_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
       linarith only [h3, htfx₀]
     · have hsq : 0 < Real.sqrt (2 * ε') := Real.sqrt_pos.2 (by linarith only [hε'])
       have hsqrm : Real.sqrt (2 * ε') < D'.rm q hq := (Real.sqrt_lt' hrmpos').2 hrm'
-      obtain ⟨-, h2⟩ := CrossField.flow_ray_unstable D' hq hu1' hsq hsqrm
+      obtain ⟨-, h2⟩ := Morse.Cancellation.Crossing.flow_ray_unstable D' hq hu1' hsq hsqrm
       obtain ⟨s, hs0, hflow⟩ := h2 (Real.sqrt (2 * ε))
         ⟨Real.sqrt_pos.2 (by linarith only [hε]), Real.sqrt_le_sqrt (by linarith only [hle])⟩
       rw [← hsp', ← hsp', hstart, hstart, ← hx₀, ← hx₁] at hflow
@@ -1479,8 +1479,8 @@ theorem noCommon_sameLevel (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       rw [heq]
       exact ⟨w', mem_ball_of_morseNorm_lt (hw'lt.trans (D.rm_lt_R' q hq)), rfl⟩
     have hfz' : f q - ε < f (D.flow s ((D.chart p hp).χ w)) := by
-      rw [heq, (D.chart q hq).hnorm w' (hw'lt.le.trans (D.hrm q hq).2), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
-      have := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart (D.chart q hq).hk w'
+      rw [heq, (D.chart q hq).hnorm w' (hw'lt.le.trans (D.hrm q hq).2), DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split]
+      have := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart (D.chart q hq).hk w'
       nlinarith only [this, hw', hw'lt, hrmq, hrmq0, hε, sq_nonneg ‖posPart (D.chart q hq).hk w'‖]
     by_cases hu : negPart (D.chart p hp).hk w = 0
     · obtain ⟨z, hz, hzx⟩ := flow_mem_of_negPart_eq_zero (D := D) hp hwlt hu hs
@@ -1488,11 +1488,11 @@ theorem noCommon_sameLevel (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
           (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
         ⟨z, mem_ball_of_morseNorm_lt (hz.1.trans_lt (hwlt.trans (D.rm_lt_R' p hp))), hzx⟩
       exact Set.disjoint_left.1 (D.disjoint p hp q hq hpq) hmemp hmemq
-    · have hsplit := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk w
+    · have hsplit := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk w
       have hball : 2 * ε + 2 * ‖posPart (D.chart p hp).hk w‖ ^ 2 < D.rm p hp ^ 2 := by
         nlinarith only [hsplit, hw, hrmp, hε, hrmp0, sq_nonneg ‖negPart (D.chart p hp).hk w‖]
       have hlevel : f p - ε ≤ morseNormalForm (D.chart p hp).hk (f p) w := by
-        rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
+        rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split]
         nlinarith only [hsplit, hw, sq_nonneg ‖posPart (D.chart p hp).hk w‖]
       obtain ⟨t, ht0, hft, hin, -⟩ := exists_exit_desc (D := D) hf hp hε hball hu hlevel
       rcases le_or_gt s t with hst | hts
@@ -1510,10 +1510,10 @@ theorem noCommon_sameLevel (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
   have hw0 : morseNorm n w < rx := hw
   have hw'0 : morseNorm n w' < ry := hw'
   have hw2 : morseNorm n w ^ 2 < 2 * ε := by
-    have h0 := ModelField.morseNorm_nonneg w
+    have h0 := Morse.Strip.Foundations.morseNorm_nonneg w
     nlinarith only [hw0, hrx, h0]
   have hw'2 : morseNorm n w' ^ 2 < 2 * ε := by
-    have h0 := ModelField.morseNorm_nonneg w'
+    have h0 := Morse.Strip.Foundations.morseNorm_nonneg w'
     nlinarith only [hw'0, hry, h0]
   rcases le_or_gt 0 s with hs | hs
   · exact key x hx y hy hxy hlev w w' hw2 hw'2 s hs heq.symm
@@ -1678,7 +1678,7 @@ theorem exists_move_core {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) {
       rw [hφ₁V x, smul_smul, inv_mul_cancel₀ (hφ₁pos x).ne', one_smul]
     rw [e, map_smul, hμV x hx, smul_zero]
   obtain ⟨ρ₂, hρ₂, hρ₂', -, hρ₂id, hρ₂maps₃, hρ₂tr⟩ :=
-    MonotoneShift.exists_translationShift (c₀ := u + ε) (c₁ := v - ε) (lo := s₀ - ε)
+    Morse.Cancellation.Setup.exists_translationShift (c₀ := u + ε) (c₁ := v - ε) (lo := s₀ - ε)
       (hi := s₀ + ε) (d := t - s₀) (lt_min (by linarith only [hs₀u, hε]) (by linarith only [htu, hε]))
       (max_lt (by linarith only [hs₀v, hε]) (by linarith only [htv, hε])) (by linarith only [hε])
   have h₃ : u < u + ε ∧ v - ε < v := ⟨lt_add_of_pos_right u hε, sub_lt_self v hε⟩
@@ -1771,7 +1771,7 @@ theorem exists_move_core {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) {
   clear hfs hεr hρ hρsq hρrm hρR hρR' hε₁8 h2ε
     hμ hμ01 hμV hμVE hμconst hμcrit hρ₂ hρ₂' hρ₂maps hρ₂maps₃ h₃ hRn hrmn hEχ hEr₀
     hρmle hρmle'
-  refine ⟨Rearrange.rearranged f μ ρ₂, hmodW, hstrip,
+  refine ⟨Morse.Rearrangement.rearranged f μ ρ₂, hmodW, hstrip,
     ⟨fun x _ => hcritIff x, fun x _ hc => hidxEq x hc⟩, ?_, ?_, D', ?_, ?_, ε₁, hε₁, hε₁ε, ?_⟩
   · intro x hxS
     have hxc := hS x hxS

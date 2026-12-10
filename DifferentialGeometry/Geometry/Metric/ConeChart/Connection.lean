@@ -16,10 +16,10 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
@@ -78,9 +78,9 @@ theorem fderiv_coneForm_apply
 theorem koszulCov_coneForm_radial
     {h : V → V →L[ℝ] V →L[ℝ] ℝ} {z : ℝ × V}
     (hh : DifferentiableAt ℝ h z.2) (v u : ℝ × V) :
-    MetricKoszul.koszulCov (fderiv ℝ (coneForm h) z) v (1, 0) u =
+    Geodesic.Equation.koszulCov (fderiv ℝ (coneForm h) z) v (1, 0) u =
       z.1 * h z.2 v.2 u.2 := by
-  rw [MetricKoszul.koszul_cov_apply]
+  rw [Geodesic.Equation.koszul_cov_apply]
   simp only [fderiv_coneForm_apply hh, map_zero,
     zero_apply, mul_zero, zero_add, add_zero, mul_one, sub_zero]
   ring
@@ -88,7 +88,7 @@ theorem koszulCov_coneForm_radial
 theorem koszulCov_coneForm_radial_eq
     {h : V → V →L[ℝ] V →L[ℝ] ℝ} {z : ℝ × V}
     (hh : DifferentiableAt ℝ h z.2) (hr : z.1 ≠ 0) (v : ℝ × V) :
-    MetricKoszul.koszulCov (fderiv ℝ (coneForm h) z) v (1, 0) =
+    Geodesic.Equation.koszulCov (fderiv ℝ (coneForm h) z) v (1, 0) =
       coneForm h z (0, z.1⁻¹ • v.2) := by
   apply ContinuousLinearMap.ext
   intro u
@@ -176,4 +176,4 @@ theorem leviCivita_coneEuler_of_coneForm
   change z.1 • (0, z.1⁻¹ • vModel.2) + vModel.1 • (1, (0 : V)) = vModel
   ext <;> simp [smul_smul, hr]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart

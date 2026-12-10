@@ -47,13 +47,13 @@ open Set Complex
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SphLayout
 
-namespace ClosedTriangle
 
-namespace Sph
 
-namespace SphLayout
+
+
+
 
 variable {K : SphDatum} (L : SphLayout K)
 
@@ -132,7 +132,7 @@ theorem f_of_mem_discTwo {z : ℂ} (hz : z ∈ L.discTwo) :
   K.D.f_apexTwo z (L.mem_apexDisc_two hz)
 
 theorem f_of_mem_discThree {z : ℂ} (hz : z ∈ L.discThree) (h0 : z ≠ 0) :
-    z ∈ K.D.U ∧ K.D.f z = compactOuterGerm K.σ.p₃ z :=
+    z ∈ K.D.U ∧ K.D.f z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm K.σ.p₃ z :=
   K.D.f_outer z (norm_pos_iff.2 h0) (lt_of_lt_of_le hz L.radThree_le_apex)
 
 theorem pow_le_of_lt_half {w : ℂ} (hw : ‖w‖ < 1 / 2) (p : ℕ) (hp : 2 ≤ p) :
@@ -168,7 +168,7 @@ theorem re_apexTwo_lt {z : ℂ} (hz : z ∈ L.discTwo) : (CompactShape.sphApexTw
 
 theorem norm_f_of_discThree {z : ℂ} (hz : z ∈ L.discThree) (h0 : z ≠ 0) :
     3 ≤ ‖K.D.f z‖ := by
-  rw [(L.f_of_mem_discThree hz h0).2, compactOuterGerm, norm_neg, norm_mul, Complex.norm_real,
+  rw [(L.f_of_mem_discThree hz h0).2, DifferentialGeometry.Geometry.Euclidean.compactOuterGerm, norm_neg, norm_mul, Complex.norm_real,
     norm_pow, norm_div, Complex.norm_conj, Complex.norm_real, norm_norm,
     div_self (norm_ne_zero_iff.mpr h0), one_pow, mul_one]
   have hn : ‖z‖ ^ K.σ.p₃ ≤ 1 :=
@@ -291,10 +291,10 @@ theorem f_main_props {z : ℂ} (hm : z ∈ L.mainSet) :
   · obtain ⟨hV, h1, h2, -, -⟩ := L.patchTwo_spec z h
     exact ⟨hnorm 2 hV h0 (L.patchTwo_out z h), hre _ (Or.inr (Or.inr ⟨h1, h2⟩))⟩
 
-end SphLayout
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SphLayout

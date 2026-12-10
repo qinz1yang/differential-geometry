@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.MetricSpace
 
 theorem continuousOn_of_norm_sub_le_rpow
     {X Y : Type*} [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y]
@@ -29,4 +29,4 @@ theorem continuousOn_of_norm_sub_le_rpow
     exact hn
   exact hh.continuousOn hα
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.MetricSpace

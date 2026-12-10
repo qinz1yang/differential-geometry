@@ -21,9 +21,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 section Calculus
@@ -32,7 +32,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance temporalActionTopology : TopologicalSpace F.M := F.topology
 local instance temporalActionCharted : ChartedSpace H F.M := F.charted
@@ -59,7 +59,7 @@ private theorem continuousOn_lVelocity_real_parameter_family
       (fun q : Real × Real ↦
         (Bundle.TotalSpace.mk' E (E := TangentSpace I)
           (alpha q)
-          (lVelocity (I := I) (fun s ↦ alpha (q.1, s)) q.2) :
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ alpha (q.1, s)) q.2) :
             TangentBundle I F.M)) (V ×ˢ K) := by
   let J := 𝓘(Real, Real).prod 𝓘(Real, Real)
   let U := V ×ˢ K
@@ -110,13 +110,13 @@ private theorem continuousOn_lVelocity_real_parameter_family
       mfderiv 𝓘(Real, Real) I (fun z : Real ↦ alpha (z, q.2)) q.1 (0 : Real) = 0 :=
     (mfderiv 𝓘(Real, Real) I (fun z : Real ↦ alpha (z, q.2)) q.1).map_zero
   change Bundle.TotalSpace.mk' E (E := TangentSpace I) (alpha q)
-      (lVelocity (I := I) (fun s ↦ alpha (q.1, s)) q.2) =
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ alpha (q.1, s)) q.2) =
     tangentMapWithin J I alpha U
       (Bundle.TotalSpace.mk' (Real × Real) q ((0 : Real), (1 : Real)))
   simp only [tangentMapWithin, hwithin]
   refine Bundle.TotalSpace.ext rfl ?_
   exact heq_of_eq (by
-    simpa only [lVelocity, hzero, zero_add] using hsplit.symm)
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, hzero, zero_add] using hsplit.symm)
 
 omit [I.Boundaryless] in
 private theorem continuous_lRegularizedLagrangian_real_parameter
@@ -124,13 +124,13 @@ private theorem continuous_lRegularizedLagrangian_real_parameter
     (halpha : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I 1 alpha) :
     Continuous (fun z : ℝ × ℝ => lRegularizedLagrangian F.S 0
       (fun s => alpha (z.1, s)) z.2) := by
-  let timeLift : ℝ × ℝ → {t : ℝ // t ∈ ancientTimeInterval.carrier} :=
+  let timeLift : ℝ × ℝ → {t : ℝ // t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier} :=
     fun z => ⟨0 - z.2 ^ 2, by
-      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
         neg_nonpos.mpr (sq_nonneg z.2)⟩
   let velocityLift : ℝ × ℝ → TangentBundle I F.M := fun z =>
     Bundle.TotalSpace.mk' E (E := TangentSpace I) (alpha z)
-      (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
   have htime : Continuous timeLift :=
     (continuous_const.sub (continuous_snd.pow 2)).subtype_mk _
   have hvel : Continuous velocityLift := by
@@ -140,26 +140,26 @@ private theorem continuous_lRegularizedLagrangian_real_parameter
   have hbase : Continuous alpha := halpha.continuous
   have hquad : Continuous
       (metricTimeBundleQuad (I := I) (M := F.M) F.S.metric
-        ancientTimeInterval.carrier) :=
-    metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+        DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier) :=
+    DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
       (I := I) (M := F.M) F.S.metric F.isSolution.smoothMetric
-      (K := ancientTimeInterval.carrier) (fun _ ht => ht)
+      (K := DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier) (fun _ ht => ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun z : ℝ × ℝ =>
       (F.S.metric (0 - z.2 ^ 2)).inner (alpha z)
-        (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
-        (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)) := hkin0
-  let hSc : ScalarContinuousOn (I := I) (M := F.M) F.S ancientTimeInterval := ⟨F.isSolution.scalarCont⟩
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)) := hkin0
+  let hSc : ScalarContinuousOn (I := I) (M := F.M) F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval := ⟨F.isSolution.scalarCont⟩
   have hscalarBase : Continuous
-      (fun z : {t : ℝ // t ∈ ancientTimeInterval.carrier} × F.M =>
+      (fun z : {t : ℝ // t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier} × F.M =>
         F.S.scalar z.1.1 z.2) := hSc.continuous_subtype
   have hscalar0 := hscalarBase.comp (htime.prodMk hbase)
   have hscalar : Continuous (fun z : ℝ × ℝ =>
       F.S.scalar (0 - z.2 ^ 2) (alpha z)) := hscalar0
   have hlag : Continuous (fun z : ℝ × ℝ =>
       (1 / 2 : ℝ) * (F.S.metric (0 - z.2 ^ 2)).inner (alpha z)
-        (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
-        (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2) +
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (z.1, s)) z.2) +
       2 * z.2 ^ 2 * F.S.scalar (0 - z.2 ^ 2) (alpha z)) :=
     (continuous_const.mul hkin).add
       ((continuous_const.mul (continuous_snd.pow 2)).mul hscalar)
@@ -177,7 +177,7 @@ private theorem continuous_lRegularizedLagrangian_exponential_reparametrization
 private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrization
     (gamma : ℝ → F.M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
     {c b : ℝ} (hc : 0 < c) (hcb : c < b)
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 gamma (Icc c b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 gamma (Icc c b)) :
     HasDerivAt
       (fun u : ℝ => lRegularizedAction F.S 0
         (fun s => gamma (c + Real.exp (-u) * (s - c))) c b)
@@ -190,14 +190,14 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
   have hfzero : f 0 = gamma := by
     funext s
     simp only [f, neg_zero, Real.exp_zero, one_mul, add_sub_cancel]
-  have hfix : lVelocity (I := I) (fun u => f u c) 0 = 0 := by
+  have hfix : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f u c) 0 = 0 := by
     have heq : (fun u => f u c) = fun _ => gamma c := by
       funext u
       simp only [f, sub_self, mul_zero, add_zero]
-    rw [heq, lVelocity, mfderiv_const]
+    rw [heq, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
-  have hvelocity : lVelocity (I := I) (fun u => f u b) 0 =
-      (-(b - c)) • lVelocity (I := I) gamma b := by
+  have hvelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f u b) 0 =
+      (-(b - c)) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b := by
     let r : ℝ → ℝ := fun u => c + Real.exp (-u) * (b - c)
     have hrzero : r 0 = b := by simp only [r, neg_zero, Real.exp_zero, one_mul, add_sub_cancel]
     have hr : HasDerivAt r (-(b - c)) 0 := by
@@ -208,19 +208,19 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
     have h := Geometry.Metric.lVelocity_comp_of_hasDerivAt
       (hgamma.contMDiffAt.mdifferentiableAt (by simp) :
         MDifferentiableAt 𝓘(ℝ, ℝ) I gamma (r 0)) hr
-    have h' : lVelocity (I := I) (gamma ∘ r) 0 =
-        (-(b - c)) • lVelocity (I := I) gamma b := by
+    have h' : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (gamma ∘ r) 0 =
+        (-(b - c)) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b := by
       exact h.trans (congrArg (fun t : ℝ => (-(b - c)) •
-        (lVelocity (I := I) gamma t : E)) hrzero)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma t : E)) hrzero)
     exact h'
-  have hregular : ∀ s ∈ uIcc c b, 0 - s ^ 2 ∈ ancientTimeInterval.regular := by
+  have hregular : ∀ s ∈ uIcc c b, 0 - s ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
     intro s hs
     rw [uIcc_of_le hcb.le] at hs
-    rw [ancientTimeInterval_regular, mem_Iio, zero_sub]
+    rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, mem_Iio, zero_sub]
     exact neg_neg_of_pos (sq_pos_of_pos (hc.trans_le hs.1))
   have hfirst := lRegularizedAction_first_variation F.S F.isSolution 0 f hf c b hregular
   have heuler : (∫ s in c..b, lRegularizedEulerPair F.S 0 gamma s
-      (lVelocity (I := I) (fun u => f u s) 0)) = 0 := by
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f u s) 0)) = 0 := by
     calc
       _ = ∫ _s in c..b, (0 : ℝ) := by
         apply intervalIntegral.integral_congr
@@ -230,10 +230,10 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
       _ = 0 := intervalIntegral.integral_zero
   rw [hfzero] at hfirst
   have hzero : (F.S.metric (0 - c ^ 2)).inner (gamma c)
-      (0 : E) (lVelocity (I := I) gamma c) = 0 := by
+      (0 : E) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c) = 0 := by
     let B : E →L[ℝ] E →L[ℝ] ℝ := (F.S.metric (0 - c ^ 2)).inner (gamma c)
-    change B 0 (lVelocity (I := I) gamma c) = 0
-    exact congrArg (fun L : E →L[ℝ] ℝ => L (lVelocity (I := I) gamma c)) B.map_zero
+    change B 0 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c) = 0
+    exact congrArg (fun L : E →L[ℝ] ℝ => L (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c)) B.map_zero
   have hfixed : HasDerivAt (fun u => lRegularizedAction F.S 0 (f u) c b)
       (-(b - c) * lRegularizedSpeedSq F.S 0 gamma b) 0 := by
     simp only [hfix, hvelocity, sub_zero, heuler,
@@ -241,7 +241,7 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
     apply hfirst.congr_deriv
     change -(b - c) * lRegularizedSpeedSq F.S 0 gamma b -
       (F.S.metric (0 - c ^ 2)).inner (gamma c) (0 : E)
-        (lVelocity (I := I) gamma c) =
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c) =
       -(b - c) * lRegularizedSpeedSq F.S 0 gamma b
     rw [hzero, sub_zero]
   exact hfixed
@@ -249,7 +249,7 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
 theorem hasDerivAt_lRegularizedAction_exponential_reparametrization_of_ancient
     (gamma : ℝ → F.M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
     {c b : ℝ} (hc : 0 < c) (hcb : c < b)
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 gamma (Icc c b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 gamma (Icc c b)) :
     HasDerivAt
       (fun u : ℝ => lRegularizedAction F.S 0
         (fun s => gamma (c + Real.exp (-u) * (s - c))) c
@@ -276,7 +276,7 @@ theorem hasDerivAt_lRegularizedAction_exponential_reparametrization_of_ancient
       (lRegularizedLagrangian F.S 0 (f u)) volume a d :=
     (Continuous.uncurry_left (f := fun u s => lRegularizedLagrangian F.S 0 (f u) s)
       u hlag).intervalIntegrable a d
-  have h := DifferentialGeometry.Analysis.Calculus.hasDerivAt_parametric_integral_right
+  have h := DifferentialGeometry.Analysis.Integration.Integral.hasDerivAt_parametric_integral_right
     hlag.continuousAt
     (by simpa only [lRegularizedAction, hgzero] using hfixed)
     hg (Filter.Eventually.of_forall fun u => hint u c (g 0))
@@ -294,7 +294,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance temporalInnerTopology : TopologicalSpace F.M := F.topology
 local instance temporalInnerCharted : ChartedSpace H F.M := F.charted
@@ -339,8 +339,8 @@ private theorem exists_lCost_time_upper_support_exponential_of_ancient_of_innerP
   have hspan (u : ℝ) : c < g u := by
     dsimp only [g]
     exact lt_add_of_pos_right c (mul_pos (Real.exp_pos u) (sub_pos.mpr hc.2))
-  have hback (s : ℝ) : 0 - s ^ 2 ∈ ancientTimeInterval.carrier := by
-    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+  have hback (s : ℝ) : 0 - s ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
       neg_nonpos.mpr (sq_nonneg s)
   have hint (a e : ℝ) : IntervalIntegrable
       (lRegularizedLagrangian F.S 0 alpha) volume a e :=
@@ -385,7 +385,7 @@ private theorem exists_lCost_time_upper_support_exponential_of_ancient_of_innerP
     unfold lRegularizedSpeedSq
     rw [hgammaVel]
     exact congrArg (fun x : F.M => (F.S.metric (0 - b ^ 2)).inner x
-      (lVelocity (I := I) alpha b) (lVelocity (I := I) alpha b)) hpoint
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b)) hpoint
   have hgammaL : lRegularizedLagrangian F.S 0 gamma b =
       lRegularizedLagrangian F.S 0 alpha b := by
     change (1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 gamma b +
@@ -408,7 +408,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance temporalTransferTopology : TopologicalSpace F.M := F.topology
 local instance temporalTransferCharted : ChartedSpace H F.M := F.charted
@@ -473,9 +473,9 @@ section
 
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Comparison
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -483,12 +483,12 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-local instance AncientCostTimeLowerBound.topology : TopologicalSpace F.M := F.topology
-local instance AncientCostTimeLowerBound.charted : ChartedSpace H F.M := F.charted
-local instance AncientCostTimeLowerBound.smooth : IsManifold I ∞ F.M := F.smooth
-local instance AncientCostTimeLowerBound.c1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio.AncientCostTimeLowerBound.topology : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio.AncientCostTimeLowerBound.charted : ChartedSpace H F.M := F.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio.AncientCostTimeLowerBound.smooth : IsManifold I ∞ F.M := F.smooth
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio.AncientCostTimeLowerBound.c1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 private local instance lowerT2 : T2Space F.M := F.t2
 private local instance lowerSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -506,9 +506,9 @@ private theorem ancient_metric_inner_antitone
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) (F.S.metric r) y).mpr
     intro n c a b
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator r (hr.2.le.trans ht) y n c a b
-  exact CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
+  exact Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior
     F.S F.isSolution (fun _ hr ↦ hr.2.trans ht)
     (fun _ hr ↦ hr.2.trans_le ht) hRic x v
     ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩ hst
@@ -523,7 +523,7 @@ private theorem ancient_lRegularizedAction_nonneg
   intro r _hr
   have hR : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) :=
     (hC (0 - r ^ 2) (by
-      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
         neg_nonpos.mpr (sq_nonneg r)) (alpha r)).1
   exact add_nonneg
     (mul_nonneg (by norm_num) (lRegularizedSpeedSq_nonneg F.S 0 alpha r))
@@ -537,8 +537,8 @@ private theorem ancient_lRegularizedLagrangian_intervalIntegrable
     apply (lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha).comp
       (continuous_const.prodMk continuous_id).continuousOn
     intro r _hr
-    change 0 - r ^ 2 ∈ ancientTimeInterval.carrier
-    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+    change 0 - r ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
       neg_nonpos.mpr (sq_nonneg r)
   exact hcont.intervalIntegrable
 
@@ -555,21 +555,21 @@ private theorem ancient_minimizer_tail_edist_le
   have hE := integrableOn_inner_mfderiv_self_of_contMDiffOn g
     (halpha.contMDiffOn : ContMDiffOn 𝓘(ℝ, ℝ) I 1 alpha (Icc a b))
   have href : IntervalIntegrable
-      (fun r ↦ g.inner (alpha r) (lVelocity (I := I) alpha r)
-        (lVelocity (I := I) alpha r)) volume a b := by
+      (fun r ↦ g.inner (alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r)) volume a b := by
     apply IntegrableOn.intervalIntegrable
-    simpa only [uIcc_of_le hab, lVelocity] using hE
+    simpa only [uIcc_of_le hab, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hE
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   have hcoerc := lRegularizedAction_ge_reference_energy_add_constant F.S 0 alpha g
     a b 1 0 hab (fun r hr ↦ by
       simp only [one_mul, zero_sub]
-      exact ancient_metric_inner_antitone F hF (alpha r) (lVelocity alpha r)
+      exact ancient_metric_inner_antitone F hF (alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha r)
         (neg_nonpos.mpr (sq_nonneg r)) (neg_nonpos.mpr (sq_nonneg a))
         (neg_le_neg ((sq_le_sq₀ ha.le (ha.le.trans hr.1)).mpr hr.1)))
     (fun r _hr ↦ by
       have hR : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) :=
         (hC (0 - r ^ 2) (by
-          simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+          simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
             neg_nonpos.mpr (sq_nonneg r)) (alpha r)).1
       exact mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg r)) hR)
     href (ancient_lRegularizedLagrangian_intervalIntegrable F alpha halpha a b)
@@ -577,7 +577,7 @@ private theorem ancient_minimizer_tail_edist_le
     simp only [one_div, zero_mul, add_zero, intervalIntegral.integral_const_mul] at hcoerc
     have hcoerc' : (1 / 2 : ℝ) * curveEnergy g alpha a b ≤
         lRegularizedAction F.S 0 alpha a b := by
-      simpa only [curveEnergy, lVelocity, one_div] using hcoerc
+      simpa only [curveEnergy, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, one_div] using hcoerc
     linarith
   have hadd := lRegularizedAction_add F.S 0 alpha 0 a b
     (ancient_lRegularizedLagrangian_intervalIntegrable F alpha halpha 0 a)
@@ -612,7 +612,7 @@ private theorem ancient_sqrt_lCost_le_mul_of_le
   have hscalar : ∀ r ∈ Icc 0 (b ^ 2), ∀ x : F.M, 0 ≤ F.S.scalar (0 - r) x := by
     intro r hr x
     exact (hC (0 - r) (by
-      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
         neg_nonpos.mpr hr.1) x).1
   have hscalarA : ∀ r ∈ Icc 0 (a ^ 2), ∀ x : F.M, 0 ≤ F.S.scalar (0 - r) x := by
     intro r hr x
@@ -659,8 +659,8 @@ section
 
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 section Scalar
@@ -670,7 +670,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance timeRatioTopology : TopologicalSpace F.M := F.topology
 local instance timeRatioCharted : ChartedSpace H F.M := F.charted
@@ -688,23 +688,23 @@ private theorem ancient_scalar_le_of_time_le
     obtain ⟨r, hr, x, hx⟩ := hF.notFlat
     exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.metric r) x
       (by norm_num : 0 < 4) (F.S.rm04 r x) hx⟩
-  have hcomplete : ∀ r ∈ ancientTimeInterval.regular,
+  have hcomplete : ∀ r ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular,
       RiemannianMetricComplete (I := I) (F.S.metric r) :=
-    fun r hr => ⟨hF.complete r (ancientTimeInterval.regular_subset hr)⟩
-  have hR : ∀ r ∈ ancientTimeInterval.regular, ∀ x : F.M,
+    fun r hr => ⟨hF.complete r (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset hr)⟩
+  have hR : ∀ r ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular, ∀ x : F.M,
       metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric r) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro r hr x
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
     have h := hF.nonnegativeCurvatureOperator r
-      (ancientTimeInterval.regular_subset hr) x n c v w
+      (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset hr) x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   apply hamilton_ancient_scalar_two_time F.S F.isSolution hcomplete
     (ancientKappa_regularSlabBound_finrank F hF) hR hst
   intro r hr
-  simpa only [ancientTimeInterval_regular, mem_Iio] using hr.trans_lt ht
+  simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, mem_Iio] using hr.trans_lt ht
 
 end Scalar
 
@@ -715,7 +715,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance timeRatioInnerTopology : TopologicalSpace F.M := F.topology
 local instance timeRatioInnerCharted : ChartedSpace H F.M := F.charted
@@ -741,7 +741,7 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
     F hF alpha halpha ha.le (fun r hr => hgeo r ⟨hr.1, hr.2.le⟩)
   rw [hcost, hend] at henergy
   have hspeed := metric_inner_self_nonneg (F.S.metric (-(a ^ 2))) (alpha a)
-    (lVelocity (I := I) alpha a)
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha a)
   dsimp only [lRegularizedLagrangian] at henergy
   rw [zero_sub, hend] at henergy
   rw [hend] at hspeed
@@ -749,9 +749,9 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
       3 * lCost F.S 0 p q (a ^ 2) := by
     nlinarith only [henergy, mul_nonneg ha.le hspeed]
   obtain ⟨K, hK⟩ := ancientKappa_rmNormSqBounded_finrank F hF
-  have hback : ∀ r ∈ Icc (0 : ℝ) b, 0 - r ^ 2 ∈ ancientTimeInterval.carrier := by
+  have hback : ∀ r ∈ Icc (0 : ℝ) b, 0 - r ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
     intro r _
-    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
       neg_nonpos.mpr (sq_nonneg r)
   have hRm : ∃ B : ℝ, ∀ t ∈ Icc (0 - b ^ 2) 0, ∀ y : F.M,
       normSq0S (I := I) (F.S.metric t) y 4 (F.S.rm04 t y) ≤ B :=
@@ -760,14 +760,14 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
       lRegularizedAction F.S 0 alpha 0 a +
         lRegularizedAction F.S 0 (fun _ : ℝ => q) a b :=
     lCost_le_join_on_carrier_of_bounded_rm
-      (I := I) (M := F.M) (D := ancientTimeInterval) F.S F.isSolution 0 b ha hab
+      (I := I) (M := F.M) (D := DifferentialGeometry.Geometry.Neck.ancientTimeInterval) F.S F.isSolution 0 b ha hab
       alpha (fun _ : ℝ => q) halpha.contMDiffOn contMDiffOn_const hend hback hRm
   rw [hstart, hcost, hend] at hjoin
   have hlag : lRegularizedLagrangian F.S 0 (fun _ => q) =
       fun r : ℝ => 2 * r ^ 2 * F.S.scalar (-(r ^ 2)) q := by
     funext r
-    have hvel : lVelocity (I := I) (fun _ : ℝ => q) r = 0 := by
-      simp only [lVelocity, mfderiv_const]
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun _ : ℝ => q) r = 0 := by
+      simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
       rfl
     simp only [lRegularizedLagrangian, hvel, map_zero, mul_zero, zero_add, zero_sub]
   have hleft : IntervalIntegrable
@@ -776,7 +776,7 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
     apply lRegLag_integrable_on_carrier F.S F.isSolution.smoothMetric
       ⟨F.isSolution.scalarCont⟩ 0 a b (fun _ => q) contMDiff_const
     intro r _
-    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
       neg_nonpos.mpr (sq_nonneg r)
   have hright : IntervalIntegrable
       (fun r : ℝ => 2 * r ^ 2 * F.S.scalar (-(a ^ 2)) q) volume a b := by
@@ -811,7 +811,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance timeRatioTransferTopology : TopologicalSpace F.M := F.topology
 local instance timeRatioTransferCharted : ChartedSpace H F.M := F.charted
@@ -874,7 +874,7 @@ section
 
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -883,11 +883,11 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-local instance AncientCostTimeContinuity.topology : TopologicalSpace F.M := F.topology
-local instance AncientCostTimeContinuity.charted : ChartedSpace H F.M := F.charted
-local instance AncientCostTimeContinuity.smooth : IsManifold I ∞ F.M := F.smooth
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio.AncientCostTimeContinuity.topology : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio.AncientCostTimeContinuity.charted : ChartedSpace H F.M := F.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio.AncientCostTimeContinuity.smooth : IsManifold I ∞ F.M := F.smooth
 private local instance t2 : T2Space F.M := F.t2
 private local instance sigma : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -904,7 +904,7 @@ private theorem ancient_lCost_continuousOn
     apply lCost_nonneg_of_scalar_nonneg F.S 0 (sq_nonneg a)
     intro r hr x
     exact (hC (0 - r) (by
-      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
         neg_nonpos.mpr hr.1) x).1
   have hkpos : ∀ a, 0 < a → ∀ b, 0 < k a b := by
     intro a ha b
@@ -928,7 +928,7 @@ private theorem ancient_lCost_continuousOn
   have hupper : ∀ a b, 0 < a → a ≤ b → a ^ 3 * f b ≤ b ^ 3 * f a := by
     intro a b ha hab
     exact ancient_lCost_mul_cube_le_of_le F hF p q ha hab
-  exact DifferentialGeometry.Analysis.continuousOn_of_cube_and_sqrt_bounds
+  exact DifferentialGeometry.Topology.Continuous.continuousOn_of_cube_and_sqrt_bounds
     hf hkcont hkdiag hlower hupper
 
 private theorem ancient_redLength_continuousOn_time
@@ -950,7 +950,7 @@ section
 
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -958,7 +958,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance AncientReducedLengthTimeRatio.ratioTopology : TopologicalSpace F.M := F.topology
 local instance AncientReducedLengthTimeRatio.ratioCharted : ChartedSpace H F.M := F.charted
@@ -1040,7 +1040,7 @@ theorem ancient_redLength_le_mul_time_ratio
     apply lCost_nonneg_of_scalar_nonneg F.S 0 h₁.le
     intro r hr x
     exact (hC (0 - r) (by
-      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
         neg_nonpos.mpr hr.1) x).1
   rcases le_total tau₁ tau₂ with h₁₂ | h₂₁
   · have hratio : 1 ≤ tau₂ / tau₁ := (le_div_iff₀ h₁).mpr (by simpa using h₁₂)

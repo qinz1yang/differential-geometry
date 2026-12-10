@@ -35,6 +35,9 @@ public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Collapse.EdgeDisk
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -45,7 +48,7 @@ section MoveEdgeDiskApplications
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+namespace DifferentialGeometry.Geometry.Collapse
 
 theorem edgeHeight_value_of_adjustedScale {ρ s A P R c₃ κ Δ : ℝ} (hR : 0 < R)
     (hρR : 99 / 100 < ρ / R) (hs : |s - ρ| ≤ κ * ρ) (hA : |A - P| < c₃ * ρ) (ht0 : 0 ≤ P / ρ)
@@ -86,26 +89,26 @@ theorem adjustedScale_slow_const {ε : ℝ} (hε : |ε| ≤ 1) (x : ℝ) :
       by first | (rw [fderiv_const_apply, norm_zero, zero_div])⟩) x
   exact ⟨h.2.1, h.2.2⟩
 
-end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+end DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Geometry.Collapse
 
 theorem loop_cycle_decomposition :
     ∃ (C : Type) (n : C → ℕ), Finite C ∧ (∀ c, 0 < n c) ∧
       ∃ (vtx : (Σ c, Fin (n c)) ≃ Unit) (edg : (Σ c, Fin (n c)) ≃ Unit),
         ∀ c k, s((fun _ : Unit => ()) (edg ⟨c, k⟩), (fun _ : Unit => ()) (edg ⟨c, k⟩)) =
           s(vtx ⟨c, k⟩, vtx ⟨c, finRotate (n c) k⟩) :=
-  Combinatorics.exists_cycle_decomposition_of_degree_two (fun _ : Unit => ()) (fun _ : Unit => ()) (by decide)
+  DifferentialGeometry.Topology.Combinatorics.exists_cycle_decomposition_of_degree_two (fun _ : Unit => ()) (fun _ : Unit => ()) (by decide)
 
 theorem parallel_pair_cycle_decomposition :
     ∃ (C : Type) (n : C → ℕ), Finite C ∧ (∀ c, 0 < n c) ∧
       ∃ (vtx : (Σ c, Fin (n c)) ≃ Bool) (edg : (Σ c, Fin (n c)) ≃ Bool),
         ∀ c k, s((fun _ : Bool => false) (edg ⟨c, k⟩), (fun _ : Bool => true) (edg ⟨c, k⟩)) =
           s(vtx ⟨c, k⟩, vtx ⟨c, finRotate (n c) k⟩) :=
-  Combinatorics.exists_cycle_decomposition_of_degree_two (fun _ : Bool => false) (fun _ : Bool => true)
+  DifferentialGeometry.Topology.Combinatorics.exists_cycle_decomposition_of_degree_two (fun _ : Bool => false) (fun _ : Bool => true)
     (by decide)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Geometry.Collapse
 
 end MoveEdgeDiskApplications
 
@@ -118,10 +121,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -175,28 +178,28 @@ end MoveEdgeDiskCollarApplications
 section MoveEdgeCapPlane
 
 open Bundle Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
-open DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
-open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
 open scoped Manifold ContDiff Topology InnerProductSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
   capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
   capSurfaceSigma capSurfaceMetricSpace capSurfaceEDist capSurfaceDist
   capSurfaceUniform capSurfaceEMetric capSurfacePseudo
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.Inhabitants.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
-open DifferentialGeometry.RicciFlow.StandardCap
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
+open DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Collapse
 
 def physicalRadius (z : E2) : ℝ := capExampleEpsilon * ‖z‖
 
@@ -398,7 +401,7 @@ theorem centredPlane_ball_cover (x : E3) (R : ℝ) (hR : 0 < R)
 
 noncomputable def actualPlaneKleinerLott (x : E3)
     (hx : 100 + capExampleEpsilon * transitionEnd < axisRadius x) :
-    DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
+    DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
   refine ⟨by norm_num, by norm_num, centredPlane x, ?_, ?_, ?_⟩
   · exact sub_self _
   · intro y hy z hz
@@ -427,23 +430,23 @@ noncomputable def actualPlaneKleinerLott (x : E3)
 
 theorem planeComparison_local (p x y : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
     (hx : x ∈ Metric.ball p (100 * Δ)) (hy : y ∈ Metric.ball x 100) :
-    DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1 y = centredPlane x y := by
+    DifferentialGeometry.Geometry.Metric.Approximation.planeComparisonMap physicalPlane p x Δ 1 y = centredPlane x y := by
   have hm : y ∈ Metric.ball p (200 * Δ) := by
     have ht := dist_triangle y x p
     change dist x p < 100 * Δ at hx
     change dist y x < 100 at hy
     change dist y p < 200 * Δ
     linarith
-  rw [DifferentialGeometry.MetricGeometry.planeComparisonMap_of_mem hm, inv_one, one_smul]
+  rw [DifferentialGeometry.Geometry.Metric.Approximation.planeComparisonMap_of_mem hm, inv_one, one_smul]
   rfl
 
 noncomputable def actualPlaneComparisonKleinerLott (p x : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
     (hxball : x ∈ Metric.ball p (100 * Δ))
     (hx : 100 + capExampleEpsilon * transitionEnd < axisRadius x) :
-    DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
+    DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
   let K := actualPlaneKleinerLott x hx
   refine ⟨by norm_num, by norm_num,
-    DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1, ?_, ?_, ?_⟩
+    DifferentialGeometry.Geometry.Metric.Approximation.planeComparisonMap physicalPlane p x Δ 1, ?_, ?_, ?_⟩
   · rw [planeComparison_local p x x Δ hΔ hxball (by simp)]
     exact K.basepoint
   · intro y hy z hz
@@ -461,7 +464,7 @@ noncomputable def actualPlaneComparisonKleinerLott (p x : E3) (Δ : ℝ) (hΔ : 
       norm_num at hv
       linarith
     obtain ⟨z, hz, he⟩ := centredPlane_ball_cover x 100 (by norm_num) hrad v hv'
-    have hm : v ∈ (DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1) ''
+    have hm : v ∈ (DifferentialGeometry.Geometry.Metric.Approximation.planeComparisonMap physicalPlane p x Δ 1) ''
         Metric.ball x (1 / 100 : ℝ)⁻¹ := by
       refine ⟨z, ?_, ?_⟩
       · norm_num
@@ -490,14 +493,14 @@ theorem internal_collar_margin (x : E3) (hx : capExampleDelta / 10 ≤ capExampl
 noncomputable def capCollarPlaneKleinerLott (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
-    DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) :=
+    DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) :=
   actualPlaneComparisonKleinerLott p x capExampleDelta
     (by linarith [capExampleDelta_large]) hxball (internal_collar_margin x hx)
 
 noncomputable def capCollarPlaneKleinerLottNative (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
-    @DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
+    @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100) := by
   have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
@@ -509,13 +512,13 @@ noncomputable def capCollarPlaneKleinerLottNative (p x : E3)
 theorem exists_capCollarPlaneKleinerLott_native (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
-    ∃ Φ : @DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
+    ∃ Φ : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100),
-    ∀ y : E3, @DifferentialGeometry.MetricGeometry.KleinerLottApprox.toFun E3 (WithLp 2 (ℝ × ℝ))
+    ∀ y : E3, @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.toFun E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100) Φ y =
-      DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x capExampleDelta 1 y := by
+      DifferentialGeometry.Geometry.Metric.Approximation.planeComparisonMap physicalPlane p x capExampleDelta 1 y := by
   have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
       capExampleMetricSpace := by
     simp
@@ -540,14 +543,14 @@ theorem realCollarPoint_height : capExampleF realCollarPoint = capExampleDelta /
     (by linarith [capExampleDelta_height_error])
 
 theorem realCollarPoint_nativeKleinerLott :
-    Nonempty (@DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
+    Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       realCollarPoint (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100)) := by
   have hd : 0 < capExampleDelta := by linarith [capExampleDelta_large]
   exact ⟨capCollarPlaneKleinerLottNative realCollarPoint realCollarPoint
     (Metric.mem_ball_self (by positivity)) (by rw [realCollarPoint_height]; linarith)⟩
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
+end DifferentialGeometry.Geometry.Collapse
 
 end MoveEdgeCapPlane
 
@@ -558,13 +561,12 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Surface
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold

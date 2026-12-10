@@ -37,7 +37,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +49,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -89,7 +88,7 @@ theorem StageChainWithAdjustmentBound.circle_fibre {cadj : ℝ}
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
     (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2)
-    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas) :
     ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ⊆
         interior (⋃ k : P.zero.finite_centres.toFinset,
@@ -255,8 +254,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -273,11 +272,11 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 def slimBs (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.toChain.finalBase 2 ∩ slimRatio P.toLocalChartAtlas
 
 def slimParam (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
-    ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
+    ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   Classical.choose (C.toChain.finalBase_slim_chart C.rough j)
 
 end StageChainWithPlanes
@@ -294,8 +293,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -369,7 +368,7 @@ def slimAtlas (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
 
 theorem mem_finalBase_of_slimPatch (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.toChain.slimPatch j) : w ∈ C.toChain.finalBase 2 :=
   ⟨w, mem_iUnion.mpr ⟨j, hw⟩, rfl⟩
 
@@ -419,7 +418,7 @@ theorem slimSlabImage_subset_slimBs (C : StageChainWithPlanes P Kj Ξ Γ S eg c 
   exact (C.slim_param_coord i hY).1.1
 
 theorem exists_compact_base_cover (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    {F : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} (hF : F.Finite) :
+    {F : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} (hF : F.Finite) :
     ∃ (n : ℕ) (c' : Fin n → P.slim.finite_centres.toFinset) (a b' : Fin n → ℝ),
       (∀ r, a r < b' r ∧ Icc (a r) (b' r) ⊆ C.slimAtlas.dom (c' r) ∧
         C.slimParam (c' r) (a r) ∉ F ∧ C.slimParam (c' r) (b' r) ∉ F) ∧
@@ -481,11 +480,11 @@ theorem isOpen_slimSource (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c c
 theorem slim_relOpen (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) {W : Set X}
     (hWU : W ⊆ (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (C.toChain.E p)) ⁻¹' C.slimBs) (hW : IsOpen W) :
-    ∃ O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen O ∧
+    ∃ O : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen O ∧
       O ∩ C.slimBs =
         (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ''
           W := by
-  have hloc : ∀ p ∈ W, ∃ O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+  have hloc : ∀ p ∈ W, ∃ O : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
       IsOpen O ∧ (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈ O ∧
       O ∩ C.slimBs ⊆
         (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ''
@@ -541,16 +540,16 @@ theorem exists_compact_base_cover_and_open_map
     {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    {F : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} (hF : F.Finite) :
+    {F : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))} (hF : F.Finite) :
     IsOpen ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (C.toChain.E p)) ⁻¹' C.slimBs) ∧
     (∀ W : Set X, W ⊆ (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
         (C.toChain.E p)) ⁻¹' C.slimBs → IsOpen W →
-      ∃ O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen O ∧
+      ∃ O : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen O ∧
         O ∩ C.slimBs =
           (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ''
             W) ∧
-    ∃ K' : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+    ∃ K' : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
       IsCompact K' ∧ K' ⊆ C.slimBs ∧
       C.toChain.slimSlabImage ⊆
         Subtype.val '' interior (Subtype.val ⁻¹' K' : Set C.slimBs) := by
@@ -571,8 +570,8 @@ noncomputable section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -587,7 +586,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 def zspBaseFun
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (k : P.zero.finite_centres.toFinset) :
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
   fun y => ((y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 / (y (.inr (.inr (.inr (.inl k))))).snd -
     2 / 5
 
@@ -597,20 +596,20 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz}
 
 def slimMap (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
-    X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
+    X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)
 
 def zeroUnion (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) : Set X :=
   ⋃ k : P.zero.finite_centres.toFinset, zspDomain P.toLocalChartFamily P.zero k C.E
 
 def slimFacePoints (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   ⋃ k : P.zero.finite_centres.toFinset, C.slimMap ''
     (frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∩
       C.slimMap ⁻¹' C.slimBs)
 
 def slimC3 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.slimMap '' ((interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' C.slimBs)
 
 end StageChainWithPlanes
@@ -622,8 +621,8 @@ end StageChainSlimZeroFacesDefs
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -719,7 +718,7 @@ theorem slim_face_chart (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw 
     exact hzero
 
 theorem slim_fibre (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hεr : εr < 1 / 2)
-    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.slimBs) :
     C.slimMap ⁻¹' {w} ⊆ interior C.zeroUnion ∨
       C.slimMap ⁻¹' {w} ⊆ (interior C.zeroUnion)ᶜ := by
@@ -767,7 +766,7 @@ theorem slim_saturated (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw c
           Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs) ⊆
         C.slimFacePoints := by
   have honto : ∀ w ∈ C.slimBs, ∃ p, C.slimMap p = w := by
-    have honto' := fun (w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    have honto' := fun (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (hw : w ∈ C.slimBs) => C.toStageChainWithPlanes.slim_onto w hw.1
     intro w hw
     simpa only [StageChainWithPlanes.slimMap] using honto' w hw

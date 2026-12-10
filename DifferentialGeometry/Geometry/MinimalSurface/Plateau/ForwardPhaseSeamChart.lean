@@ -72,8 +72,7 @@ noncomputable section
 
 open Set Filter Function Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -245,8 +244,8 @@ theorem exists_regular_forward_phase_seam_chart
     (hFinner : ∀ z : ℂ, ‖z‖ ≤ r →
       diskExtension F z = diskExtension aForward ((r⁻¹ : ℝ) • z))
     (hFmiddle : ∀ z : ℂ, r ≤ ‖z‖ → ‖z‖ ≤ b →
-      diskExtension F z = diskExtension q (ForwardPhaseAnnulus.map r b hφ hp z)) :
-    let H := ForwardPhaseAnnulus.map r b hφ hp
+      diskExtension F z = diskExtension q (Calculus.Interpolation.map r b hφ hp z)) :
+    let H := Calculus.Interpolation.map r b hφ hp
     ∃ (t₀ α : ℝ) (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞),
       t₀ ∈ Ioo (0 : ℝ) 1 ∧ 0 < deriv φ t₀ ∧ 0 < α ∧
       (∀ z : ℂ, χ z = r • Complex.diskBoundaryChart
@@ -328,16 +327,16 @@ theorem exists_regular_forward_phase_seam_chart
     rw [norm_smul, Real.norm_of_nonneg hr.le, hpnorm, mul_one]
     exact hr
   have hHsmooth : ContDiffOn ℝ ∞ H {z : ℂ | z ≠ 0} :=
-    ForwardPhaseAnnulus.contDiffOn_map r b hφ hp
+    Calculus.Interpolation.contDiffOn_map r b hφ hp
   have hHbij : Bijective (fderiv ℝ H (r • p)) :=
-    ForwardPhaseAnnulus.bijective_fderiv_map_at_inner hr hrb hφ hp htpos
+    Calculus.Interpolation.bijective_fderiv_map_at_inner hr hrb hφ hp htpos
   obtain ⟨VH, hVH, hpVH, hVHne, hVHrank⟩ :=
     forward_bijective_neighborhood isOpen_ne_zero hHsmooth hrpne hHbij
   have hHpoint : H (r • p) = r • B (φ t₀) := by
-    change ForwardPhaseAnnulus.map r b hφ hp
+    change Calculus.Interpolation.map r b hφ hp
       (r • (AddCircle.toCircle (t₀ : loopCircle) : ℂ)) = _
-    rw [ForwardPhaseAnnulus.map_pos_smul_toCircle r b hφ hp hr]
-    simp only [ForwardPhaseAnnulus.phaseLift, ForwardPhaseAnnulus.cutoff_eq_one hrb le_rfl,
+    rw [Calculus.Interpolation.map_pos_smul_toCircle r b hφ hp hr]
+    simp only [Calculus.Interpolation.phaseLift, Calculus.Interpolation.cutoff_eq_one hrb le_rfl,
       sub_self, zero_mul, zero_add, one_mul]
     rfl
   let c := Complex.diskBoundaryChart p hpnorm
@@ -356,7 +355,7 @@ theorem exists_regular_forward_phase_seam_chart
     κ.contMDiffOn_toFun.continuousOn.continuousAt (κ.open_source.mem_nhds hκ0)
   have hκne : κ 0 ≠ 0 := by rw [hκpoint]; exact hrpne
   have hHκc : ContinuousAt (H ∘ κ) 0 :=
-    (ForwardPhaseAnnulus.contDiffAt_map r b hφ hp hκne).continuousAt.comp hκc
+    (Calculus.Interpolation.contDiffAt_map r b hφ hp hκne).continuousAt.comp hκc
   have hnear : ∀ᶠ z in 𝓝 (0 : ℂ), z ∈ κ.source ∧ c z ∈ VA ∧
       κ z ∈ VH ∧ H (κ z) ∈ VO ∧ r / 2 < ‖κ z‖ ∧ ‖κ z‖ < b := by
     have hcVA : c 0 ∈ VA := by rw [hcpoint]; exact hpVA
@@ -486,7 +485,7 @@ theorem exists_regular_forward_phase_seam_chart
     rw [hχvalue, norm_smul, Real.norm_of_nonneg hr.le]
     simpa only [mul_one] using mul_lt_mul_of_pos_left hn hr
   have hOuterNorm (z : ℂ) : ‖ψOuter z‖ = ‖χ (conj z)‖ :=
-    ForwardPhaseAnnulus.norm_map r b hφ hp _
+    Calculus.Interpolation.norm_map r b hφ hp _
   have hOuterUpper (z : ℂ) (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
       ‖ψOuter z‖ < b := by
     rw [hOuterNorm]

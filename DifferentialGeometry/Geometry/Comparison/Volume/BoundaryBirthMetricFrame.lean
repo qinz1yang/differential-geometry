@@ -13,13 +13,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -45,7 +45,7 @@ theorem exists_boundary_common_metric_frame (g : SmoothRiemannianMetric I M) (p 
           (∀ q ∈ V, (ρ q : M) = (extChartAt I p).symm
             (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
             ∀ w : E,
-              IsJacobiAt k (fun t => ρ (q.1, t))
+              Variation.Jacobi.IsJacobiAt k (fun t => ρ (q.1, t))
                 (fun t => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 t w) q.2 ∧
               ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                 (fun t => (⟨ρ (q.1, t), boundaryJointJacobiLinear
@@ -144,7 +144,7 @@ theorem exists_boundary_common_metric_frame (g : SmoothRiemannianMetric I M) (p 
     ext i j
     exact hgram q hq (e i) (e j)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 
@@ -156,13 +156,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -188,7 +188,7 @@ theorem exists_boundary_common_density_limit (g : SmoothRiemannianMetric I M) (p
           (∀ q ∈ V, (ρ q : M) = (extChartAt I p).symm
             (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
             ∀ w : E,
-              IsJacobiAt k (fun t => ρ (q.1, t))
+              Variation.Jacobi.IsJacobiAt k (fun t => ρ (q.1, t))
                 (fun t => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 t w) q.2 ∧
               ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                 (fun t => (⟨ρ (q.1, t), boundaryJointJacobiLinear
@@ -242,7 +242,7 @@ theorem exists_boundary_common_density_limit (g : SmoothRiemannianMetric I M) (p
   exact (boundaryPoleJacobiLinear_density_div_sq_tendsto G (extChartAt I p p)
     v e hON).congr' heq.symm
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 

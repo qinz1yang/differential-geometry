@@ -10,27 +10,24 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamo
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Bundle Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -47,8 +44,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     RiemannianBundle (fun x : M => TangentSpace I x) :=
   ⟨q.toRiemannianMetric⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 @[reducible] noncomputable def harmonicMapFlowEMetric
     (q : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -64,8 +61,8 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [CompactSpace M]
   [T2Space M] [BoundarylessManifold I M] [SigmaCompactSpace M]
   [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem harmonicMapFlowEnorm
     (q : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -78,8 +75,8 @@ theorem harmonicMapFlowEnorm
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 noncomputable def harmonicMapFlowDiagExp
     (q : SmoothRiemannianMetric I M) : TangentBundle I M → M × M := by
   letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -89,8 +86,8 @@ noncomputable def harmonicMapFlowDiagExp
   letI : PseudoEMetricSpace M := harmonicMapFlowEMetric (I := I) q
   exact diagExp (I := I) q (harmonicMapFlowEnorm (I := I) q)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [BoundarylessManifold I M] [ConnectedSpace M] in
 theorem harmonicMapFlowDiagExp_cd_zero
     (q : SmoothRiemannianMetric I M) (x : M) (n : ℕ) :
@@ -105,7 +102,7 @@ theorem harmonicMapFlowDiagExp_cd_zero
   change ContMDiffAt I.tangent (I.prod I) (n : ℕ∞)
     (diagExp (I := I) q (harmonicMapFlowEnorm (I := I) q))
     (⟨x, (0 : E)⟩ : TangentBundle I M)
-  exact diagExp_contMDiffAt_zero (I := I)
+  exact DifferentialGeometry.Geometry.Exponential.Variation.diagExp_contMDiffAt_zero (I := I)
     q (harmonicMapFlowEnorm (I := I) q) x n
 
 noncomputable def harmonicMapFlowAdd
@@ -123,8 +120,8 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   change harmonicMapFlowUnknownLinearMap (I := I) q x 0 = 0
   exact map_zero _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [BoundarylessManifold I M] [ConnectedSpace M] in
 @[simp] theorem harmonicMapFlowAdd_zero
     (q : SmoothRiemannianMetric I M) :
@@ -135,15 +132,15 @@ omit [BoundarylessManifold I M] [ConnectedSpace M] in
   let : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
     Bundle.instIsContinuousRiemannianBundle q.toContinuousRiemannianMetric
   let : PseudoEMetricSpace M := harmonicMapFlowEMetric (I := I) q
-  have hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
       (I := I) (M := M) q := by
     with_unfolding_all
       exact harmonicMapFlowEnorm (I := I) q
   change (diagExp (I := I) q hEnorm
       (⟨x, harmonicMapFlowUnknown (I := I) q (0 : SmoothCcTensor q 0 1) x⟩ :
         TangentBundle I M)).2 = x
-  rw [harmonicMapFlowUnknown_zero, diagExp_snd,
-    expMapIntrinsic_zero (I := I) q hEnorm x]
+  rw [harmonicMapFlowUnknown_zero, DifferentialGeometry.Geometry.Exponential.Variation.diagExp_snd,
+    DifferentialGeometry.Geometry.Exponential.expMapIntrinsic_zero (I := I) q hEnorm x]
 
 omit [BoundarylessManifold I M] [ConnectedSpace M] in
 @[simp] theorem harmonicMapFlowAdd_zero_mdifferentiableAt
@@ -184,7 +181,7 @@ theorem harmonicMapFlowSpectralLaunch_contMDiff
         (fun p : EuclideanSpace ℝ {i // i ∈ S} × M =>
           TotalSpace.mk' E p.2
             (p.1 j • harmonicMapFlowUnknown (I := I) q
-              (eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) p.2)) := by
+              (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) p.2)) := by
     intro j
     have hc : ContMDiff
         (𝓘(ℝ, EuclideanSpace ℝ {i // i ∈ S}).prod I) 𝓘(ℝ, ℝ)
@@ -201,9 +198,9 @@ theorem harmonicMapFlowSpectralLaunch_contMDiff
         (fun p : EuclideanSpace ℝ {i // i ∈ S} × M =>
           TotalSpace.mk' E p.2
             (harmonicMapFlowUnknown (I := I) q
-              (eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) p.2)) :=
+              (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) p.2)) :=
       (harmonicMapFlowUnknownSec (I := I) q
-        (eigenvectorSmooth (I := I) (M := M) q 0 1 j.1)).contMDiff.comp
+        (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.eigenvectorSmooth (I := I) (M := M) q 0 1 j.1)).contMDiff.comp
           contMDiff_snd
     simpa only [EuclideanSpace.coe_proj] using hc.smul_bundle hs
   have hsum : ContMDiff
@@ -212,7 +209,7 @@ theorem harmonicMapFlowSpectralLaunch_contMDiff
       (fun p : EuclideanSpace ℝ {i // i ∈ S} × M =>
         TotalSpace.mk' E p.2
           (∑ j : {i // i ∈ S}, p.1 j • harmonicMapFlowUnknown (I := I) q
-            (eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) p.2)) := by
+            (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) p.2)) := by
     exact ContMDiff.sum_bundle (F := E) contMDiff_snd Finset.univ
       (fun j _ => hterm j)
   refine hsum.congr (fun p => ?_)
@@ -220,7 +217,7 @@ theorem harmonicMapFlowSpectralLaunch_contMDiff
   apply congrArg (TotalSpace.mk' E p.2)
   change harmonicMapFlowUnknownLinearMap (I := I) q p.2
       (∑ j : {i // i ∈ S},
-        p.1 j • eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) = _
+        p.1 j • Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) = _
   rw [map_sum]
   apply Finset.sum_congr rfl
   intro j _

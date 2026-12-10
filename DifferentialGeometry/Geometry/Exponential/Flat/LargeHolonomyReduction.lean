@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -82,4 +82,4 @@ theorem affineFree_card_twentyFour_normalEight (G : Subgroup (E3 ≃ᵃⁱ[ℝ] 
       (by rw [hc]; norm_num)
   · exact ⟨K, hn, h, h2⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

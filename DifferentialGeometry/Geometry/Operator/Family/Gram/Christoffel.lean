@@ -12,12 +12,10 @@ noncomputable section
 open Filter Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
-open Analysis.Parabolic.TensorSpectral
-open Geometry.Operator
-open Riemannian.AlongCurve
-open Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -26,22 +24,22 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M]
 
-private lemma chartGramOp_eq_sum {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) (p : M)
+private lemma chartGramOp_eq_sum {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) (p : M)
     (z : Real × E) (u v : E) :
     inner Real (chartGramOp (I := I) G p z u) v =
       ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
-        chartGramOnE (I := I) (G.metric z.1) p i j z.2 *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric z.1) p i j z.2 *
           chartCoord (E := E) i u * chartCoord (E := E) j v := by
   rw [chartGramOp, IsCoercive.gramCLM_apply,
     InnerProductSpace.continuousLinearMapOfBilin_apply]
-  simpa only [chartGramOnE_def, chartCoord_def, Module.Basis.equivFun_apply] using
-    (DifferentialGeometry.Tensor.Coordinates.chartGramBilin_apply (I := I) (M := M) (G.metric z.1) p
+  simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, chartCoord_def, Module.Basis.equivFun_apply] using
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply (I := I) (M := M) (G.metric z.1) p
       ((extChartAt I p).symm z.2) u v)
 
-theorem chartGram_spatial {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGram_spatial {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (p : M) {t : Real} {y : E} (ht : t ∈ D.regular)
     (hy : y ∈ interior (extChartAt I p).target) (q w : E) :
     (1 / 2 : Real) *
@@ -99,7 +97,7 @@ theorem chartGram_spatial {D : RealTimeInterval}
     hline.congr_of_eventuallyEq hcurve_eq
   have hcurve_zero : chartCurve (I := I) p gamma 0 = y := by
     simpa [line] using hcurve_eq.eq_of_nhds
-  have hcov := chartGramAlongCurve_hasDerivAt_covariant
+  have hcov := Connection.ParallelTransport.chartGramAlongCurve_hasDerivAt_covariant
     (I := I) (g := G.metric t) p gamma (fun _ => q) (fun _ => q)
     (uPrime := fun _ => w) (Vprime := fun _ => 0) (Wprime := fun _ => 0)
     hcurve (hcurve_zero.symm ▸ hy)
@@ -110,13 +108,13 @@ theorem chartGram_spatial {D : RealTimeInterval}
       chartChristoffelContraction (I := I) (G.metric t) p w q y = christ := rfl
   have hsum_left :
       (∑ l : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
-        chartGramOnE (I := I) (G.metric t) p l j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric t) p l j y *
           chartCoord (E := E) l christ * chartCoord (E := E) j q) =
         inner Real (chartGramOp (I := I) G p (t, y) christ) q := by
     exact (chartGramOp_eq_sum (I := I) G p (t, y) christ q).symm
   have hsum_right :
       (∑ i : Fin (Module.finrank Real E), ∑ l : Fin (Module.finrank Real E),
-        chartGramOnE (I := I) (G.metric t) p i l y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric t) p i l y *
           chartCoord (E := E) i q * chartCoord (E := E) l christ) =
         inner Real (chartGramOp (I := I) G p (t, y) q) christ := by
     exact (chartGramOp_eq_sum (I := I) G p (t, y) q christ).symm
@@ -140,7 +138,7 @@ theorem chartGram_spatial {D : RealTimeInterval}
         (fun s => chartGramAlongCurve (I := I) (G.metric t) p gamma
           (fun _ => q) (fun _ => q) s) := by
     filter_upwards [hcurve_eq] with s hs
-    rw [chartGramAlongCurve_def, hs]
+    rw [Connection.ParallelTransport.chartGramAlongCurve_def, hs]
     exact chartGramOp_eq_sum (I := I) G p (t, line s) q q
   have hcov_line := hcov'.congr_of_eventuallyEq hfun
   have hderiv := hscalar_line'.unique hcov_line
@@ -148,4 +146,4 @@ theorem chartGram_spatial {D : RealTimeInterval}
   rw [chartChristoffelContraction_symm (I := I) (G.metric t) p q w y]
   linarith
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram

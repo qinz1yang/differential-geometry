@@ -23,14 +23,14 @@ noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -121,9 +121,9 @@ theorem integral_dirichletEnergy_eq_of_partialIsometry
   have hmeas : AEMeasurable Φ.symm (μN.restrict Φ.target) :=
     Φ.contMDiffOn_invFun.continuousOn.aemeasurable Φ.open_target.measurableSet
   have hvol : μ.restrict Φ.source = Measure.map Φ.symm (μN.restrict Φ.target) := by
-    have h := riemannianVolumeMeasure_partialIsometry (I := I) (M := M) (J := J) (N := N)
-      g gN (PartialDiffeomorph.ofLE Φ (by simp)) hiso
-    simpa only [PartialDiffeomorph.ofLE, PartialDiffeomorph.symm, μ, μN] using h
+    have h := Integration.Measure.riemannianVolumeMeasure_partialIsometry (I := I) (M := M) (J := J) (N := N)
+      g gN (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Φ (by simp)) hiso
+    simpa only [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE, PartialDiffeomorph.symm, μ, μN] using h
   calc
     (∫ x, A x ∂μ) = ∫ x in Φ.source, A x ∂μ :=
       (setIntegral_eq_integral_of_forall_compl_eq_zero hAoff).symm
@@ -140,11 +140,11 @@ theorem integral_dirichletEnergy_eq_of_partialIsometry
       exact h
     _ = ∫ y, B y ∂μN := setIntegral_eq_integral_of_forall_compl_eq_zero hBoff
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 end
 end
 
@@ -153,7 +153,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry Set MeasureTheory
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology
 
 local notation "D" =>
@@ -169,7 +169,7 @@ private local instance : BorelSpace C := ⟨rfl⟩
 private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 theorem integral_stability_closedCell_pullback_of_compact_tests
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D)
@@ -217,4 +217,4 @@ theorem integral_stability_closedCell_pullback_of_compact_tests
   rw [← henergy]
   exact hstable e he hec
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

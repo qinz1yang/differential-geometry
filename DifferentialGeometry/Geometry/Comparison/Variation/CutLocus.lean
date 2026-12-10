@@ -72,7 +72,7 @@ structure IsMinimizingBranch (g : SmoothRiemannianMetric I M) (F : M → Real) (
   touch : branch y = F y
   velocity : TangentSpace I y
   mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
-    LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)
+    LinearMap.toContinuousLinearMap (DifferentialGeometry.Geometry.Metric.metricFlatMap g y velocity)
 
 namespace IsMinimizingBranch
 
@@ -84,7 +84,7 @@ omit [I.Boundaryless] in
     {upper : F ≤ᶠ[nhds y] branch} {touch : branch y = F y}
     {velocity : TangentSpace I y}
     {mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
-      LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)} :
+      LinearMap.toContinuousLinearMap (DifferentialGeometry.Geometry.Metric.metricFlatMap g y velocity)} :
     (mk branch differentiableAt upper touch velocity mfderiv_branch).branch = branch := rfl
 
 omit [I.Boundaryless] in
@@ -93,7 +93,7 @@ omit [I.Boundaryless] in
     {upper : F ≤ᶠ[nhds y] branch} {touch : branch y = F y}
     {velocity : TangentSpace I y}
     {mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
-      LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)} :
+      LinearMap.toContinuousLinearMap (DifferentialGeometry.Geometry.Metric.metricFlatMap g y velocity)} :
     (mk branch differentiableAt upper touch velocity mfderiv_branch).velocity = velocity := rfl
 
 end IsMinimizingBranch
@@ -111,14 +111,14 @@ theorem not_differentiableAt_value_of_two_minimizing_branches
     hZ.upper hW.upper hZ.touch hW.touch ?_
   intro heq
   apply hne
-  have hflat : Geometry.Operator.metricFlatMap g y hZ.velocity =
-      Geometry.Operator.metricFlatMap g y hW.velocity := by
+  have hflat : DifferentialGeometry.Geometry.Metric.metricFlatMap g y hZ.velocity =
+      DifferentialGeometry.Geometry.Metric.metricFlatMap g y hW.velocity := by
     ext v
     have h := congrArg (fun L : TangentSpace I y →L[Real] Real => L v) heq
     rw [hZ.mfderiv_branch, hW.mfderiv_branch] at h
-    change (Geometry.Operator.metricFlatMap g y hZ.velocity) v =
-      (Geometry.Operator.metricFlatMap g y hW.velocity) v at h
+    change (DifferentialGeometry.Geometry.Metric.metricFlatMap g y hZ.velocity) v =
+      (DifferentialGeometry.Geometry.Metric.metricFlatMap g y hW.velocity) v at h
     exact h
-  exact (Geometry.Operator.metricFlatMap g y).injective hflat
+  exact (DifferentialGeometry.Geometry.Metric.metricFlatMap g y).injective hflat
 
 end DifferentialGeometry

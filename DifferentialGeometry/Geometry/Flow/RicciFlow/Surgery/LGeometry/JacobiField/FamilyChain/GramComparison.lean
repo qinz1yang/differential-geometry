@@ -14,36 +14,37 @@ noncomputable section
 open Set Filter Bundle Matrix
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u
 
-private theorem ricciAt_congr_point {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X]
-    (S : SolutionFamily (I := ThreeModel) (M := X)) (t : ℝ) {p q : X} (h : p = q)
-    (a b : TangentSpace ThreeModel p) (a' b' : TangentSpace ThreeModel q)
-    (ha : (a : ThreeSpace) = a') (hb : (b : ThreeSpace) = b') :
+private theorem ricciAt_congr_point {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X]
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X)) (t : ℝ) {p q : X} (h : p = q)
+    (a b : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) (a' b' : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q)
+    (ha : (a : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = a') (hb : (b : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = b') :
     S.ricciAt t p (vec2 a b) = S.ricciAt t q (vec2 a' b') := by
   subst h
   rw [show a = a' from ha, show b = b' from hb]
 
-private theorem inner_smul_left_real {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) (x : N) (c : ℝ)
-    (a b : TangentSpace ThreeModel x) : g.inner x (c • a) b = c * g.inner x a b := by
+private theorem inner_smul_left_real {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel N) (x : N) (c : ℝ)
+    (a b : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) : g.inner x (c • a) b = c * g.inner x a b := by
   rw [map_smul]
   rfl
 
-private theorem lGramDeriv_eq_of_eq {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X]
-    (S : SolutionFamily (I := ThreeModel) (M := X)) (T : ℝ) {ι : Type*} (γ : ℝ → X)
-    (Y : ι → ∀ q, TangentSpace ThreeModel (γ q)) (τ c : ℝ)
-    (C : ι → TangentSpace ThreeModel (γ τ))
-    (hC : ∀ i, covDerivAlong (I := ThreeModel) (S.metric (T - τ)) γ (Y i) τ = c • C i) :
+private theorem lGramDeriv_eq_of_eq {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X]
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X)) (T : ℝ) {ι : Type*} (γ : ℝ → X)
+    (Y : ι → ∀ q, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ q)) (τ c : ℝ)
+    (C : ι → TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ τ))
+    (hC : ∀ i, covDerivAlong (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric (T - τ)) γ (Y i) τ = c • C i) :
     lGramDeriv S T γ Y τ = c • ((Matrix.of fun i j => (S.metric (T - τ)).inner (γ τ) (C i)
         (Y j τ)) + (Matrix.of fun i j => (S.metric (T - τ)).inner (γ τ) (C i)
         (Y j τ)).transpose) +
@@ -60,36 +61,37 @@ variable {H : ObservedHistory.{u}} {first last fst : Fin (H.eventCount + 1)} {hl
   {Z₀ : H.historyLExpDomain hle T w p}
 
 namespace LFamilyChain
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {ch : H.LFamilyChain hle hfst T w v p Z₀}
-  {P : Fin (Module.finrank ℝ ThreeSpace) → ch.toLWindowChain.Field}
+  {P : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ch.toLWindowChain.Field}
 
-private theorem isHistoryLJacobi_jacobiField (i : Fin (Module.finrank ℝ ThreeSpace)) :
+private theorem isHistoryLJacobi_jacobiField (i : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :
     ch.toLWindowChain.IsHistoryLJacobi (ch.jacobiField i) := by
   refine ⟨fun k hk s hs => ?_, ch.isGlued_jacobiField i, ch.isGlued_covDerivField_jacobiField i⟩
   obtain ⟨a, b, ha, hb, hJ⟩ := ch.isLRegularizedJacobi_jacobiField i hk
   rw [uIcc_of_le (ch.lt k hk).le] at hs
   exact hJ s ⟨ha.trans_le hs.1, hs.2.trans_lt hb⟩
 
-private theorem isGlued_scaled (hP : ch.IsAdaptedFrame P) (l : Fin (Module.finrank ℝ ThreeSpace))
+private theorem isGlued_scaled (hP : ch.IsAdaptedFrame P) (l : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
     (b : ℝ) : ch.toLWindowChain.IsGlued (fun k s => (s / b) • P l k s) := by
   intro k hk
   have h := hP.2.1 l k hk
-  change (mfderiv ThreeModel ThreeModel ((ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)))
-      (ch.γ k (ch.c (k + 1))) ((ch.c (k + 1) / b) • P l k (ch.c (k + 1))) : ThreeSpace) =
-    mfderiv ThreeModel ThreeModel ((ch.W (k + 1)).f (ch.top hk)) (ch.γ (k + 1) (ch.c (k + 1)))
+  change (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)))
+      (ch.γ k (ch.c (k + 1))) ((ch.c (k + 1) / b) • P l k (ch.c (k + 1))) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+    mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((ch.W (k + 1)).f (ch.top hk)) (ch.γ (k + 1) (ch.c (k + 1)))
       ((ch.c (k + 1) / b) • P l (k + 1) (ch.c (k + 1)))
   rw [map_smul, map_smul]
   exact congrArg _ h
 
 private theorem contMDiff_of_mem_span {G : Set ch.toLWindowChain.Field}
-    (hG : ∀ Y ∈ G, ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞
-      (fun t => (TotalSpace.mk' ThreeSpace (ch.γ k t) (Y k t) :
-        TangentBundle ThreeModel (ch.W k).X)))
+    (hG : ∀ Y ∈ G, ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞
+      (fun t => (TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (ch.γ k t) (Y k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)))
     {Y : ch.toLWindowChain.Field} (hY : Y ∈ Submodule.span ℝ G) :
-    ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞
-      (fun t => (TotalSpace.mk' ThreeSpace (ch.γ k t) (Y k t) :
-        TangentBundle ThreeModel (ch.W k).X)) := by
+    ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞
+      (fun t => (TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (ch.γ k t) (Y k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)) := by
   induction hY using Submodule.span_induction with
   | mem x hx => exact hG x hx
   | zero => exact fun k _ t => Geometry.Bundle.contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt
@@ -100,9 +102,9 @@ private theorem contMDiff_of_mem_span {G : Set ch.toLWindowChain.Field}
 
 private theorem trace_inv_gram_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
     (hli : LinearIndependent ℝ fun i => ch.jacobiField i (ch.n - 1) v)
-    (hnn : ∀ V : ch.toLWindowChain.Field, (∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8
-      (fun t => (TotalSpace.mk' ThreeSpace (ch.γ k t) (V k t) :
-        TangentBundle ThreeModel (ch.W k).X))) → ch.toLWindowChain.IsGlued V → V 0 0 = 0 →
+    (hnn : ∀ V : ch.toLWindowChain.Field, (∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent 8
+      (fun t => (TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (ch.γ k t) (V k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X))) → ch.toLWindowChain.IsGlued V → V 0 0 = 0 →
       V (ch.n - 1) v = 0 → 0 ≤ ch.toLWindowChain.historyLIndex V V) :
     trace ((Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
         (ch.γ (ch.n - 1) v) (ch.jacobiField i (ch.n - 1) v) (ch.jacobiField i' (ch.n - 1) v))⁻¹ *
@@ -113,11 +115,11 @@ private theorem trace_inv_gram_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv
   have hcn : ch.c ch.n = v := ch.c_n
   have hON := hP.2.2
   rw [hcn] at hON
-  let Y : Fin (Module.finrank ℝ ThreeSpace) → ch.toLWindowChain.Field :=
+  let Y : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ch.toLWindowChain.Field :=
     fun l k s => (s / v) • P l k s
   have hsm : ∀ X ∈ range ch.jacobiField ∪ range Y, ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ)
-      ThreeModel.tangent ∞ (fun t => (TotalSpace.mk' ThreeSpace (ch.γ k t) (X k t) :
-        TangentBundle ThreeModel (ch.W k).X)) := by
+      DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞ (fun t => (TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (ch.γ k t) (X k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)) := by
     rintro X (⟨i, rfl⟩ | ⟨l, rfl⟩) k hk
     · exact ch.contMDiff_jacobiField i hk
     · exact ch.contMDiff_scaled hP l hk v
@@ -130,14 +132,14 @@ private theorem trace_inv_gram_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv
     rw [hli.span_eq_top_of_card_eq_finrank (by rw [Fintype.card_fin]; rfl)]
     exact Submodule.mem_top
   refine ch.toLWindowChain.trace_inv_gram_mul_boundaryForm_le_sum_historyLIndex ch.jacobiField Y
-    isHistoryLJacobi_jacobiField (fun l k hk s _ => differentiableAt_chartRepAt_of_contMDiff_two
-      (I := ThreeModel) ((ch.contMDiff_scaled hP l hk v).of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) s)
+    isHistoryLJacobi_jacobiField (fun l k hk s _ => DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiff_two
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((ch.contMDiff_scaled hP l hk v).of_le (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.natCast_le_infty 2)) s)
     (fun l => isGlued_scaled hP l v) ?_ ?_ (fun i => ch.jacobiField_zero hn i) (fun l => ?_) hspan
     (fun l l' => by rw [hYv, hYv]; exact hON l l')
   · intro X hX X' hX' k hk
     exact intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff (ch.W k).S (ch.W k).solution
-      T _ _ (ch.γ k) _ _ ((hsm X hX k hk).of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2))
-      ((hsm X' hX' k hk).of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) fun s hs => by
+      T _ _ (ch.γ k) _ _ ((hsm X hX k hk).of_le (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.natCast_le_infty 2))
+      ((hsm X' hX' k hk).of_le (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.natCast_le_infty 2)) fun s hs => by
         obtain ⟨a, b, ha, hb, hreg⟩ := ch.regular_of_mem_piece hk
         rw [uIcc_of_le (ch.lt k hk).le] at hs
         exact hreg s ⟨ha.trans_le hs.1, hs.2.trans_lt hb⟩
@@ -146,7 +148,7 @@ private theorem trace_inv_gram_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv
       rintro _ (⟨i, rfl⟩ | ⟨l, rfl⟩)
       · exact ch.isGlued_jacobiField i
       · exact isGlued_scaled hP l v
-    exact hnn X (fun k hk => (contMDiff_of_mem_span hsm hX k hk).of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 8))
+    exact hnn X (fun k hk => (contMDiff_of_mem_span hsm hX k hk).of_le (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.natCast_le_infty 8))
       (ch.toLWindowChain.isGlued_of_mem_span hG hX) hX0 hXv
   · change (0 / v) • P l 0 0 = 0
     rw [zero_div, zero_smul]
@@ -166,67 +168,67 @@ theorem mem_K_last (hn : 0 < ch.n) : v ∈ ch.K (ch.n - 1) := by
 
 theorem lGram_last (hn : 0 < ch.n) (hv : 0 < v) :
     lGram (ch.W (ch.n - 1)).S T (fun q => ch.β (ch.n - 1) (Z₀.1, Real.sqrt q))
-      (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q))
-        Z₀.1 (chartModelBasis ThreeSpace i)) (v ^ 2) =
+      (fun i q => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q))
+        Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i)) (v ^ 2) =
       Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
         (ch.γ (ch.n - 1) v) (ch.jacobiField i (ch.n - 1) v) (ch.jacobiField i' (ch.n - 1) v) := by
   have hsq : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.le
   have hpt : ch.β (ch.n - 1) (Z₀.1, Real.sqrt (v ^ 2)) = ch.γ (ch.n - 1) v := by
     rw [hsq]; exact ch.curve _ v (ch.mem_K_last hn)
   have hone := (ch.bump_last hn).self_of_nhds
-  have hFd : ∀ i, (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel
-      (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2))) Z₀.1 (chartModelBasis ThreeSpace i) :
-        ThreeSpace) = ch.jacobiField i (ch.n - 1) v := by
+  have hFd : ∀ i, (mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2))) Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i) :
+        DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = ch.jacobiField i (ch.n - 1) v := by
     intro i
     rw [hsq]
-    change _ = ch.bump (ch.n - 1) v • ch.familyDeriv (ch.n - 1) (chartModelBasis ThreeSpace i) v
+    change _ = ch.bump (ch.n - 1) v • ch.familyDeriv (ch.n - 1) (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i) v
     rw [hone, one_smul]
     rfl
   ext i i'
   exact DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ hpt _ _ _ _ (hFd i) (hFd i')
 
 private theorem covDerivAlong_last (hn : 0 < ch.n) (hv : 0 < v)
-    (i : Fin (Module.finrank ℝ ThreeSpace)) :
-    (covDerivAlong (I := ThreeModel) ((ch.W (ch.n - 1)).S.metric (T - v ^ 2))
+    (i : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :
+    (covDerivAlong (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((ch.W (ch.n - 1)).S.metric (T - v ^ 2))
       (fun q => ch.β (ch.n - 1) (Z₀.1, Real.sqrt q))
-      (fun q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q))
-        Z₀.1 (chartModelBasis ThreeSpace i)) (v ^ 2) : ThreeSpace) =
+      (fun q => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q))
+        Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i)) (v ^ 2) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
       (1 / (2 * v)) •
-        (ch.toLWindowChain.covDerivField (ch.jacobiField i) (ch.n - 1) v : ThreeSpace) := by
+        (ch.toLWindowChain.covDerivField (ch.jacobiField i) (ch.n - 1) v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
   set k₀ := ch.n - 1 with hk₀
   have hsq : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.le
   have hvK := ch.mem_K_last hn
   have hone := ch.bump_last hn
   set g := (ch.W k₀).S.metric (T - v ^ 2) with hg
-  have hJ := isLRegularizedJacobi_mfderiv_of_contMDiffOn (ch.W k₀).S T (ch.isOpen_V k₀)
+  have hJ := Surgery.LGeometry.Jacobian.isLRegularizedJacobi_mfderiv_of_contMDiffOn (ch.W k₀).S T (ch.isOpen_V k₀)
     (ch.isOpen_K k₀) (ch.smooth k₀) (ch.family k₀) (ch.mem_V k₀)
-    (chartModelBasis ThreeSpace i) v hvK
+    (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i) v hvK
   have hsqrt := Real.hasDerivAt_sqrt (pow_pos hv 2).ne'
-  have hcomp := covDerivAlong_comp (I := ThreeModel) g (fun r => ch.β k₀ (Z₀.1, r))
-    (fun r => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k₀ (Z, r)) Z₀.1
-      (chartModelBasis ThreeSpace i)) Real.sqrt (v ^ 2) (by rw [hsq]; exact hJ.1)
+  have hcomp := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_comp (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g (fun r => ch.β k₀ (Z₀.1, r))
+    (fun r => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun Z => ch.β k₀ (Z, r)) Z₀.1
+      (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i)) Real.sqrt (v ^ 2) (by rw [hsq]; exact hJ.1)
     (by rw [hsq]; exact hJ.2.1) hsqrt.differentiableAt
   rw [hsqrt.deriv, hsq] at hcomp
   rw [hcomp]
-  have hc := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-    (I := ThreeModel) g (fun r => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel
-      (fun Z => ch.β k₀ (Z, r)) Z₀.1 (chartModelBasis ThreeSpace i)) (ch.jacobiField i k₀)
+  have hc := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g (fun r => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (fun Z => ch.β k₀ (Z, r)) Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i)) (ch.jacobiField i k₀)
     (t := v) (Filter.eventually_of_mem ((ch.isOpen_K k₀).mem_nhds hvK) fun r hr =>
       ch.curve _ r hr)
     (by
       filter_upwards [hone] with r hr
-      change _ = ch.bump k₀ r • ch.familyDeriv k₀ (chartModelBasis ThreeSpace i) r
+      change _ = ch.bump k₀ r • ch.familyDeriv k₀ (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i) r
       rw [hr, one_smul]
       rfl)
   rw [hsq]
-  change (1 / (2 * v)) • (covDerivAlong (I := ThreeModel) g _ _ v : ThreeSpace) = _
+  change (1 / (2 * v)) • (covDerivAlong (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g _ _ v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = _
   rw [hc]
   rfl
 
 private theorem lGramDeriv_last (hn : 0 < ch.n) (hv : 0 < v) :
     lGramDeriv (ch.W (ch.n - 1)).S T (fun q => ch.β (ch.n - 1) (Z₀.1, Real.sqrt q))
-      (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q))
-        Z₀.1 (chartModelBasis ThreeSpace i)) (v ^ 2) =
+      (fun i q => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q))
+        Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i)) (v ^ 2) =
       (1 / (2 * v)) • ((Matrix.of fun i i' => ch.toLWindowChain.boundaryForm (ch.jacobiField i)
           (ch.n - 1) v (ch.jacobiField i' (ch.n - 1) v)) +
         (Matrix.of fun i i' => ch.toLWindowChain.boundaryForm (ch.jacobiField i)
@@ -237,32 +239,32 @@ private theorem lGramDeriv_last (hn : 0 < ch.n) (hv : 0 < v) :
   have hpt : ch.β (ch.n - 1) (Z₀.1, Real.sqrt (v ^ 2)) = ch.γ (ch.n - 1) v := by
     rw [hsq]; exact ch.curve _ v (ch.mem_K_last hn)
   have hone := (ch.bump_last hn).self_of_nhds
-  have hFd : ∀ i, (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel
-      (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2))) Z₀.1 (chartModelBasis ThreeSpace i) :
-        ThreeSpace) = ch.jacobiField i (ch.n - 1) v := by
+  have hFd : ∀ i, (mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2))) Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i) :
+        DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = ch.jacobiField i (ch.n - 1) v := by
     intro i
     rw [hsq]
-    change _ = ch.bump (ch.n - 1) v • ch.familyDeriv (ch.n - 1) (chartModelBasis ThreeSpace i) v
+    change _ = ch.bump (ch.n - 1) v • ch.familyDeriv (ch.n - 1) (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i) v
     rw [hone, one_smul]
     rfl
   rw [lGramDeriv_eq_of_eq _ T _ _ (v ^ 2) (1 / (2 * v))
-    (fun i => (ch.toLWindowChain.covDerivField (ch.jacobiField i) (ch.n - 1) v : ThreeSpace))
+    (fun i => (ch.toLWindowChain.covDerivField (ch.jacobiField i) (ch.n - 1) v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
     (fun i => ch.covDerivAlong_last hn hv i)]
   have hN : (Matrix.of fun i j => ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
       (ch.β (ch.n - 1) (Z₀.1, Real.sqrt (v ^ 2)))
-      (ch.toLWindowChain.covDerivField (ch.jacobiField i) (ch.n - 1) v : ThreeSpace)
-      (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2)))
-        Z₀.1 (chartModelBasis ThreeSpace j))) =
+      (ch.toLWindowChain.covDerivField (ch.jacobiField i) (ch.n - 1) v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+      (mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2)))
+        Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace j))) =
       Matrix.of fun i i' => ch.toLWindowChain.boundaryForm (ch.jacobiField i)
         (ch.n - 1) v (ch.jacobiField i' (ch.n - 1) v) := by
     ext i j
     exact DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ hpt _ _ _ _ rfl (hFd j)
   have hR : (Matrix.of fun i j => (ch.W (ch.n - 1)).S.ricciAt (T - v ^ 2)
       (ch.β (ch.n - 1) (Z₀.1, Real.sqrt (v ^ 2)))
-      (vec2 (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel
-        (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2))) Z₀.1 (chartModelBasis ThreeSpace i))
-        (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel
-        (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2))) Z₀.1 (chartModelBasis ThreeSpace j)))) =
+      (vec2 (mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2))) Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i))
+        (mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2))) Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace j)))) =
       Matrix.of fun i i' => (ch.W (ch.n - 1)).S.ricciAt (T - v ^ 2) (ch.γ (ch.n - 1) v)
         (vec2 (ch.jacobiField i (ch.n - 1) v) (ch.jacobiField i' (ch.n - 1) v)) := by
     ext i j
@@ -295,17 +297,17 @@ private theorem half_trace_le_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
     (hli : LinearIndependent ℝ fun i => ch.jacobiField i (ch.n - 1) v)
-    (hnn : ∀ V : ch.toLWindowChain.Field, (∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8
-      (fun t => (TotalSpace.mk' ThreeSpace (ch.γ k t) (V k t) :
-        TangentBundle ThreeModel (ch.W k).X))) → ch.toLWindowChain.IsGlued V → V 0 0 = 0 →
+    (hnn : ∀ V : ch.toLWindowChain.Field, (∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent 8
+      (fun t => (TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (ch.γ k t) (V k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X))) → ch.toLWindowChain.IsGlued V → V 0 0 = 0 →
       V (ch.n - 1) v = 0 → 0 ≤ ch.toLWindowChain.historyLIndex V V) :
     (1 / 2) * trace ((lGram (ch.W (ch.n - 1)).S T (fun q => ch.β (ch.n - 1) (Z₀.1, Real.sqrt q))
-        (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel
-          (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q)) Z₀.1 (chartModelBasis ThreeSpace i))
+        (fun i q => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q)) Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i))
           (v ^ 2))⁻¹ *
       lGramDeriv (ch.W (ch.n - 1)).S T (fun q => ch.β (ch.n - 1) (Z₀.1, Real.sqrt q))
-        (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel
-          (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q)) Z₀.1 (chartModelBasis ThreeSpace i))
+        (fun i q => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q)) Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i))
           (v ^ 2)) ≤
       lRegularizedLagrangian (ch.W (ch.n - 1)).S T (ch.γ (ch.n - 1)) v / (4 * v ^ 2) -
         (∑ k ∈ Finset.range ch.n,
@@ -314,12 +316,12 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
   let k₀ := ch.n - 1
   let g := (ch.W k₀).S.metric (T - v ^ 2)
   let x := ch.γ k₀ v
-  let G : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
+  let G : Matrix (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) ℝ :=
     Matrix.of fun i i' => g.inner x (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v)
-  let N : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
+  let N : Matrix (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) ℝ :=
     Matrix.of fun i i' => ch.toLWindowChain.boundaryForm (ch.jacobiField i) k₀ v
       (ch.jacobiField i' k₀ v)
-  let Rm : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
+  let Rm : Matrix (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) ℝ :=
     Matrix.of fun i i' => (ch.W k₀).S.ricciAt (T - v ^ 2) x
       (vec2 (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v))
   have hmain : trace (G⁻¹ * N) ≤ 2 * ∑ l, ch.toLWindowChain.historyLIndex
@@ -335,25 +337,25 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
     rw [hli.span_eq_top_of_card_eq_finrank (by rw [Fintype.card_fin]; rfl)]
     exact Submodule.mem_top
   have hRtr : trace (G⁻¹ * Rm) = (ch.W k₀).S.scalar (T - v ^ 2) x := by
-    have hRm' : Rm = Matrix.of fun i i' => ricciTensor (I := ThreeModel) g x
+    have hRm' : Rm = Matrix.of fun i i' => ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g x
         (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v) := by
       ext i j
-      exact metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) g x _ _
+      exact metricRicciAt_apply_eq_ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g x _ _
     have h := _root_.trace_inv_gram_mul_eq_sum_orthonormal
       (ContinuousLinearMap.toLinearMap₁₂ (g.inner x))
-      (ContinuousLinearMap.toLinearMap₁₂ (ricciTensor (I := ThreeModel) g x))
+      (ContinuousLinearMap.toLinearMap₁₂ (ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g x))
       (fun i => ch.jacobiField i k₀ v) (fun l => P l k₀ v) hspan hON
     rw [hRm']
     refine h.trans ?_
     rw [← (ch.W k₀).S.sum_ricciAt_orthonormal_eq_scalar (T - v ^ 2) x (fun l => P l k₀ v) hON]
     exact Finset.sum_congr rfl fun l _ =>
-      (metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) g x _ _).symm
+      (metricRicciAt_apply_eq_ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g x _ _).symm
   have hsum := sum_historyLIndex hP hn hv
   rw [ch.c_n] at hsum
   simp only [energy] at hsum
   rw [hsum] at hmain
-  have htrace := congrArg₂ (fun A B : Matrix (Fin (Module.finrank ℝ ThreeSpace))
-      (Fin (Module.finrank ℝ ThreeSpace)) ℝ => trace (A⁻¹ * B))
+  have htrace := congrArg₂ (fun A B : Matrix (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
+      (Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) ℝ => trace (A⁻¹ * B))
     (ch.lGram_last hn hv) (ch.lGramDeriv_last hn hv)
   change _ = trace (G⁻¹ * ((1 / (2 * v)) • (N + N.transpose) + (2 : ℝ) • Rm)) at htrace
   rw [half_trace_le_matrix G N Rm _ hGs, hRtr] at htrace
@@ -366,4 +368,4 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
 
 end LFamilyChain
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

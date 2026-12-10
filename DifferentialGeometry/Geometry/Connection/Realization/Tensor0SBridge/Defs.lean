@@ -9,10 +9,10 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Tensor0SNabla
+namespace DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
+
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -34,7 +34,7 @@ noncomputable def curriedSection {s : ℕ} (T : Π x : M, Tensor0SSpace (s+1) I 
     Π x : M, TangentSpace I x →L[ℝ] Tensor0SSpace s I x :=
   fun x => tensor0SCurry (I := I) (M := M) s x (T x)
 
-end Tensor0SNabla
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
 end

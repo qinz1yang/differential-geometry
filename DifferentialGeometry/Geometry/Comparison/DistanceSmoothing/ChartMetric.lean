@@ -14,19 +14,18 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Seminorm
 
@@ -51,7 +50,7 @@ theorem metricFormAt_symm (g : SmoothRiemannianMetric I M) (b : M) (v w : E) :
 theorem abs_metricFormAt_le (g : SmoothRiemannianMetric I M) (b : M) (v w : E) :
     |metricFormAt g b v w| ≤
       Real.sqrt (metricFormAt g b v v) * Real.sqrt (metricFormAt g b w w) :=
-  abs_inner_le_sqrt_mul_sqrt g b v w
+  DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g b v w
 
 theorem sqrt_metricFormAt_add_le (g : SmoothRiemannianMetric I M) (b : M) (v w : E) :
     Real.sqrt (metricFormAt g b (v + w) (v + w)) ≤
@@ -141,7 +140,7 @@ theorem eventually_chart_metric_comparison (g : SmoothRiemannianMetric I M) (b :
     Metric.continuousOn_metric_inner g (b := fun p : M × E => p.1)
       (continuousOn_trivializationAt_symm b) (continuousOn_trivializationAt_symm b)
   let K : Set E := {w : E | metricFormAt g b w w = 1}
-  have hK : IsCompact K := gUnitSphere_isCompact g b
+  have hK : IsCompact K := Exponential.gUnitSphere_isCompact g b
   have hκpos : 0 < κ := lt_trans zero_lt_one hκ
   have htube : ∀ᶠ z in 𝓝 b, ∀ w ∈ K, κ⁻¹ < Φ (z, w) ∧ Φ (z, w) < κ := by
     refine hK.eventually_forall_of_forall_eventually fun w hw => ?_
@@ -215,7 +214,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
   have hfin : riemannianEDist I x x' ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top x x'
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x x' hfin
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm x x' hfin
   rw [riemannianEDist_toReal_eq_dist_of_isRiemannian, ← hD] at hlen
   set γ := intrinsicGeodesic g hEnorm x v with hγ
   have hγ0 : γ 0 = x := intrinsicGeodesic_zero g hEnorm x v
@@ -224,7 +223,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
     rw [← hlen, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g x v)]
   have hγV : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ Metric.ball b ε := by
     intro t ht
-    have h := intrinsicGeodesic_riemannianEDist_le g hEnorm x v ht.1
+    have h := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm x v ht.1
     rw [← IsRiemannianManifold.out (I := I), edist_dist, hlen, intrinsicGeodesic_zero] at h
     have h' := (ENNReal.ofReal_le_ofReal_iff (mul_nonneg dist_nonneg (sub_nonneg.mpr ht.1))).mp h
     have hxt : dist x (γ t) ≤ D := by
@@ -265,7 +264,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
       rw [hw', hφ, ← TangentBundle.continuousLinearMapAt_trivializationAt hsrc]
       exact e.symmL_continuousLinearMapAt hbase _
     have hspeed : g.inner (γ t) (e.symmL ℝ (γ t) w') (e.symmL ℝ (γ t) w') = D ^ 2 := by
-      rw [hT, intrinsicGeodesic_speedSq_eq g hEnorm x v t, hvv]
+      rw [hT, Exponential.intrinsicGeodesic_speedSq_eq g hEnorm x v t, hvv]
     have hcmp := (hz.2 w').1
     rw [hspeed] at hcmp
     have hNw : metricSeminormAt g b w' ≤ κ * D := by
@@ -377,7 +376,7 @@ theorem exists_ball_dist_chart_symm_le (g : SmoothRiemannianMetric I M)
   have := (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hκpos.le (apply_nonneg _ _))).mp hfinal
   rwa [hv, map_sub_rev] at this
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -386,8 +385,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem sqrt_finite_inner_sub_le_arccos {n : ℕ∞ω}

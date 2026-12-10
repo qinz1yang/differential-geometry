@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X : Type*} [mX : MetricSpace X] {p : X} {q : Ici (0 : ℝ)} {ε δ c L : ℝ}
 
@@ -174,4 +174,4 @@ theorem exists_strong_edge_ray_model (f : KleinerLottApprox p q ε) (a : X)
   let : MetricSpace X := mX.rescale c hc0
   exact ⟨hD, g, hDlarge, g.basepoint, hg⟩
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

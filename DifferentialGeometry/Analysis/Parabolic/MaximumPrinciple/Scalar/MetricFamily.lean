@@ -13,7 +13,6 @@ noncomputable section
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -30,10 +29,10 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_of_metricFamilySmo
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -50,7 +49,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_of_metricFamilySmo
         gradientFun (I := I) (G.metric t) (u t) y) x)
     (hu_super : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        laplacianAt (I := I) G t (u t) x)
+        Family.laplacianAt (I := I) G t (u t) x)
     {y : M} (hy : u T y = 0) :
     ∀ t ∈ Set.Icc 0 T, ∀ x : M, u t x = 0 := by
   exact scalar_strong_maximum_principle_time_dependent_metric (I := I)
@@ -64,10 +63,10 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_positive_of_metric
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -84,7 +83,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_positive_of_metric
         gradientFun (I := I) (G.metric t) (u t) y) x)
     (hu_super : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        laplacianAt (I := I) G t (u t) x)
+        Family.laplacianAt (I := I) G t (u t) x)
     {t : Real} (ht : t ∈ Set.Icc 0 T) {x : M} (hx : 0 < u t x)
     (y : M) :
     0 < u T y := by
@@ -99,10 +98,10 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_potential_of_
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -120,7 +119,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_potential_of_
         gradientFun (I := I) (G.metric t) (u t) y) x)
     (hu_super : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        laplacianAt (I := I) G t (u t) x - V t x * u t x)
+        Family.laplacianAt (I := I) G t (u t) x - V t x * u t x)
     (hV : ∀ t ∈ Set.Icc 0 T, ∀ x : M, L ≤ V t x)
     {y : M} (hy : u T y = 0) :
     ∀ t ∈ Set.Icc 0 T, ∀ x : M, u t x = 0 := by
@@ -135,10 +134,10 @@ theorem scalar_strong_maximum_principle_with_potential_positive_of_metricFamilyS
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -156,7 +155,7 @@ theorem scalar_strong_maximum_principle_with_potential_positive_of_metricFamilyS
         gradientFun (I := I) (G.metric t) (u t) y) x)
     (hu_super : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        laplacianAt (I := I) G t (u t) x - V t x * u t x)
+        Family.laplacianAt (I := I) G t (u t) x - V t x * u t x)
     (hV : ∀ t ∈ Set.Icc 0 T, ∀ x : M, L ≤ V t x)
     {t : Real} (ht : t ∈ Set.Icc 0 T) {x : M} (hx : 0 < u t x)
     (y : M) :
@@ -172,10 +171,10 @@ theorem scalar_strong_maximum_principle_with_drift_and_potential_of_metricFamily
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -183,7 +182,7 @@ theorem scalar_strong_maximum_principle_with_drift_and_potential_of_metricFamily
     (hdrift : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        driftTerm (I := I) G p.1 (X p.1) rho p.2)
+        Family.driftTerm (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) T))
     (V : Real → M → Real) (L : Real)
     (u : Real → M → Real)
@@ -215,10 +214,10 @@ theorem scalar_strong_maximum_principle_with_drift_and_potential_positive_of_met
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -226,7 +225,7 @@ theorem scalar_strong_maximum_principle_with_drift_and_potential_positive_of_met
     (hdrift : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        driftTerm (I := I) G p.1 (X p.1) rho p.2)
+        Family.driftTerm (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) T))
     (V : Real → M → Real) (L : Real)
     (u : Real → M → Real)
@@ -259,10 +258,10 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_of_metr
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -270,7 +269,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_of_metr
     (hdrift : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        driftTerm (I := I) G p.1 (X p.1) rho p.2)
+        Family.driftTerm (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) T))
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
@@ -300,10 +299,10 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_positiv
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -311,7 +310,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_positiv
     (hdrift : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        driftTerm (I := I) G p.1 (X p.1) rho p.2)
+        Family.driftTerm (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) T))
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)

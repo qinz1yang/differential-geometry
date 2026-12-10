@@ -17,14 +17,14 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -155,7 +155,7 @@ theorem projectedSliceCovDerivAlong_commute
   have hsecond (v : ℝ) : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin d → ℝ) ∞
       (fun u => f u v) :=
     hf.comp (contMDiff_id.prodMk contMDiff_const)
-  have hfM : IsSmoothVariation (I := I) (fun s u => (f s u).1) :=
+  have hfM : Variation.Coordinates.IsSmoothVariation (I := I) (fun s u => (f s u).1) :=
     (hi.comp hf).of_le
       (WithTop.coe_le_coe.mpr (le_top : (8 : ℕ∞) ≤ (⊤ : ℕ∞)))
   have hcomm := commute_ds_dt_intrinsic (I := I) g (fun s u => (f s u).1) hfM t
@@ -444,13 +444,13 @@ theorem projectedSliceCovDerivAlong_restrict
     calc
       trivToE (I := I) p.1 p.1 (mfderiv 𝓘(ℝ, ℝ) I δ t 1) =
           fderiv ℝ ((extChartAt I p.1) ∘ δ) t 1 :=
-        MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+        Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
           hδd p.1 (mem_chart_source H p.1)
       _ = deriv (AlongCurve.chartCurve (I := I) p.1 δ) t :=
         fderiv_apply_one_eq_deriv
   have hcorr : christoffelCorrection (I := I) g p.1 p.1 (R p)
       (mfderiv 𝓘(ℝ, Fin d → ℝ) I (Subtype.val : S → M) p v) =
-      Geodesic.chartChristoffelContraction (I := I) g p.1
+      Geodesic.Equation.chartChristoffelContraction (I := I) g p.1
         (deriv (AlongCurve.chartCurve (I := I) p.1 δ) t) (R p)
         (AlongCurve.chartCurve (I := I) p.1 δ t) := by
     rw [correction_eq_contr, hvelcoord]
@@ -460,10 +460,10 @@ theorem projectedSliceCovDerivAlong_restrict
         (DR v +
           christoffelCorrection (I := I) g p.1 p.1 (R p)
             (mfderiv 𝓘(ℝ, Fin d → ℝ) I (Subtype.val : S → M) p v)) := by
-    rw [covDerivAlong_def, AlongCurve.chartCovDerivAlong_def]
+    rw [covDerivAlong_def, ParallelTransport.chartCovDerivAlong_def]
     change trivFromE (I := I) p.1 p.1
         (deriv (R ∘ γ) t +
-          Geodesic.chartChristoffelContraction (I := I) g p.1
+          Geodesic.Equation.chartChristoffelContraction (I := I) g p.1
             (deriv (AlongCurve.chartCurve (I := I) p.1 δ) t) (R p)
             (AlongCurve.chartCurve (I := I) p.1 δ t)) = _
     rw [hRder, hcorr]
@@ -589,7 +589,7 @@ theorem projectedSliceCovariantDerivative_isMetricCompatibleOn [I.Boundaryless]
   let _ := embeddedSlice_isManifold hS
   dsimp only
   intro Y Z p hY hZ _ v
-  obtain ⟨γ, hγ, _, hγ0, hγv⟩ := exists_smooth_curve
+  obtain ⟨γ, hγ, _, hγ0, hγv⟩ := Variation.Curve.exists_smooth_curve
     (I := 𝓘(ℝ, Fin d → ℝ)) p v Set.univ isOpen_univ (Set.mem_univ p)
   subst p
   let f : S → ℝ := fun q => (inducedSliceMetric g hS).inner q (Y q) (Z q)
@@ -660,7 +660,7 @@ theorem projectedSliceCovDerivAlong_eq_covDerivAlong [I.Boundaryless]
   let _ := embeddedSlice_isManifold hS
   dsimp only
   intro γ V t hγ hV
-  apply SmoothRiemannianMetric.eq_of_inner_eq (inducedSliceMetric g hS)
+  apply LeviCivita.Koszul.eq_of_inner_eq (inducedSliceMetric g hS)
   intro ζ
   obtain ⟨Z, hZt⟩ := ContMDiffSection.exists_eq_at
     (I := 𝓘(ℝ, Fin d → ℝ)) (n := (⊤ : ℕ∞)) (F := Fin d → ℝ)
@@ -678,7 +678,7 @@ theorem projectedSliceCovDerivAlong_eq_covDerivAlong [I.Boundaryless]
       covDerivAlong (I := 𝓘(ℝ, Fin d → ℝ)) (inducedSliceMetric g hS) γ W t := by
     rw [projectedSliceCovDerivAlong_restrict g hS γ (fun q => Z q) t hγ hZ,
       projectedSliceCovariantDerivative_eq_leviCivita g hS (fun q => Z q) (γ t) hZ]
-    exact (covDerivAlong_eq_leviCivita_of_eventuallyEq
+    exact (Variation.Covariant.covDerivAlong_eq_leviCivita_of_eventuallyEq
       (inducedSliceMetric g hS) γ t hγ hZ (Filter.EventuallyEq.rfl)).symm
   have hp := projectedSliceCovDerivAlong_metric_compat_of_mdifferentiableAt
     g hS γ V W t hγ hV hW
@@ -744,7 +744,7 @@ theorem embeddedSlice_inclusion_covDerivAlong_dim_zero
       (Subtype.val : S → M) (γ s) (V s)) = fun s => (0 : TangentSpace I (γ s).1) := by
     funext s
     rw [hV s, map_zero]
-  rw [hcov, map_zero, hpush, covDerivAlong_zero]
+  rw [hcov, map_zero, hpush, Derivative.covDerivAlong_zero]
 
 end InducedMetric
 
@@ -759,8 +759,8 @@ variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M')]
 
 theorem embeddedSlice_inclusion_projectedCovDerivAlong
-    (g : SmoothRiemannianMetric I M') (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M'} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    (g : SmoothRiemannianMetric I M') (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
+    {S : Set M'} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -787,8 +787,8 @@ theorem embeddedSlice_inclusion_projectedCovDerivAlong
       γ hγ V hV t)
 
 theorem embeddedSlice_inclusion_covDerivAlong
-    (g : SmoothRiemannianMetric I M') (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M'} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    (g : SmoothRiemannianMetric I M') (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
+    {S : Set M'} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -820,7 +820,7 @@ theorem embeddedSlice_inclusion_covDerivAlong
 
 end TotalConvex
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 end
 end
 
@@ -830,14 +830,14 @@ noncomputable section
 
 open Bundle Filter Function Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -850,8 +850,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space (TangentBundle I M)]
 
 theorem embeddedSlice_inclusion_preservesGeodesics
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -866,7 +866,7 @@ theorem embeddedSlice_inclusion_preservesGeodesics
   change ∀ (γ : ℝ → S) (t : ℝ), IsGeodesicAt gS γ t →
     IsGeodesicAt g (Subtype.val ∘ γ) t
   intro γ t hγ
-  obtain ⟨η, hη, hηgeo, heq⟩ := exists_contMDiff_representative_of_isGeodesicAt gS hγ
+  obtain ⟨η, hη, hηgeo, heq⟩ := Geodesic.exists_contMDiff_representative_of_isGeodesicAt gS hγ
   have hi : ContMDiff IB I ∞ (Subtype.val : S → M) :=
     embeddedSlice_inclusion_contMDiff hS
   have hηM : ContMDiff 𝓘(ℝ, ℝ) I ∞ (Subtype.val ∘ η) := hi.comp hη
@@ -892,21 +892,21 @@ theorem embeddedSlice_inclusion_preservesGeodesics
       (hη.mdifferentiableAt (by simp)) (1 : ℝ)).symm
   have hηMgeo : IsGeodesicAt g (Subtype.val ∘ η) t := by
     obtain ⟨U, hU, htU, _hcont, hgeo⟩ :=
-      (isGeodesicAt_iff_exists_isGeodesicOn gS η t).mp hηgeo
-    apply (isGeodesicAt_iff_exists_isGeodesicOn g (Subtype.val ∘ η) t).mpr
+      (Geodesic.isGeodesicAt_iff_exists_isGeodesicOn gS η t).mp hηgeo
+    apply (Geodesic.isGeodesicAt_iff_exists_isGeodesicOn g (Subtype.val ∘ η) t).mpr
     refine ⟨U, hU, htU, hηM.continuous.continuousOn, ?_⟩
     intro s hs
-    have hzero := (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+    have hzero := (Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       (I := IB) gS η s hη).mpr (hgeo s hs)
     have hinc := embeddedSlice_inclusion_covDerivAlong g hEnorm hconv hclosed hB
       η hη (fun r => mfderiv 𝓘(ℝ, ℝ) IB η r (1 : ℝ)) hV s
     rw [hzero, map_zero, hpush] at hinc
-    exact (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+    exact (Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       (I := I) g (Subtype.val ∘ η) s hηM).mp hinc.symm
-  apply isGeodesicAt_congr_of_eventuallyEq g hηMgeo
+  apply Geodesic.isGeodesicAt_congr_of_eventuallyEq g hηMgeo
   filter_upwards [heq.symm] with s hs
   exact congrArg Subtype.val hs
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

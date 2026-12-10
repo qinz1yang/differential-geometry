@@ -57,7 +57,7 @@ theorem exists_generic_loop_family_approximation_of_contMDiff
   let Z : Set (ℝ × AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) :=
     {q | q ∈ K ∧ c (q.1, q.2.1) = c (q.1, q.2.2)}
   obtain ⟨t, charts, pairCharts, ρ, U, A, B, hK, hlocal, hcover⟩ :=
-    DifferentialGeometry.Manifold.exists_finite_loop_family_coincidence_cover (a := a) (b := b) hc hδ
+    DifferentialGeometry.Topology.LoopSpace.exists_finite_loop_family_coincidence_cover (a := a) (b := b) hc hδ
   change IsCompact K at hK
   change Z ⊆ ⋃ i ∈ t, interior (A i) at hcover
   choose hρ hρcompact hρbound hU hUi hUcompact hA hAU hpairCharts hB hsupp hlB hrB hBchart hcut using hlocal
@@ -75,7 +75,7 @@ theorem exists_generic_loop_family_approximation_of_contMDiff
   let ι := {i // i ∈ t}
   have hfootprint : IsCompact (l '' K ∪ r '' K) := (hK.image hl).union (hK.image hr)
   obtain ⟨β, hβ, _, hβclose, hβjets, hβtrans⟩ :=
-    DifferentialGeometry.Manifold.exists_loop_family_perturbation_transverse_on_finite_union
+    DifferentialGeometry.Topology.LoopSpace.exists_loop_family_perturbation_transverse_on_finite_union
       hdim e he hemb.isInducing
       (ι := ι) (fun i => charts i.1) (fun i => pairCharts i.1) (fun i => ρ i.1)
       (fun i => U i.1) (fun i => A i.1) (fun i => B i.1)

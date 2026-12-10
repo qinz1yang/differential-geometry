@@ -21,14 +21,13 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold _root_.Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -62,7 +61,7 @@ theorem crossRm1Chart_jointContMDiffWithinAt
             (metricCov (I := I) (gC p.1))
             (metricCov_smooth (I := I) (gC p.1))) p.2
           (fun a : Fin 5 =>
-            chartBasisVecFiber (I := I) x₀ (K a) p.2))
+            Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (K a) p.2))
       (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
   apply DifferentialGeometry.Geometry.Coordinates.contMDiffWithinAt_metricNabla_chartComponents
     (I := I) gD
@@ -71,7 +70,7 @@ theorem crossRm1Chart_jointContMDiffWithinAt
     x₀ hgramD
   · intro L r hr
     simpa only [CovariantDerivative.rm04Section_apply] using
-      (riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ hgramL hgramC L hr)
+      (ChartCurvature.riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ hgramL hgramC L hr)
   · exact ht
 
 theorem crossRm2Chart_jointContMDiffWithinAt
@@ -99,7 +98,7 @@ theorem crossRm2Chart_jointContMDiffWithinAt
               (metricCov (I := I) (gC p.1))
               (metricCov_smooth (I := I) (gC p.1)))) p.2
           (fun a : Fin 6 =>
-            chartBasisVecFiber (I := I) x₀ (K a) p.2))
+            Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (K a) p.2))
       (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
   apply DifferentialGeometry.Geometry.Coordinates.contMDiffWithinAt_metricNabla_chartComponents
     (I := I) gD
@@ -112,13 +111,13 @@ theorem crossRm2Chart_jointContMDiffWithinAt
       hgramL hgramC hgramD L hr
   · exact ht
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family
 
 namespace DifferentialGeometry.Geometry.Metric.Family
 
-open DifferentialGeometry.TensorMetric (metricDiffSq)
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (metricDiffSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -135,11 +134,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem metricDiffSq_slabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       metricDiffSq (I := I) (g₁ t) (g₂ t) x ≤ B := by
@@ -153,31 +152,31 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem metricNormSq_slabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
-      normSq0S (I := I) (g₁ t) x 2 (metricTensorField (I := I) (g₂ t) x) ≤ B :=
-  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) g₁ (fun t x => metricTensorField (I := I) (g₂ t) x) hgram₁
-    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.metricChart_jointContMDiffWithinAt (I := I) g₂ x₀ (hgram₂ x₀) K ht)
+      normSq0S (I := I) (g₁ t) x 2 (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) ≤ B :=
+  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) g₁ (fun t x => MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) hgram₁
+    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.metricChart_jointContMDiffWithinAt (I := I) g₂ x₀ (hgram₂ x₀) K ht)
 
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rm04_slabSup (gN gL gC : Real → SmoothRiemannianMetric I M)
     (hgramN : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gN p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gN p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramL : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gL p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gL p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramC : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gC p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gC p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (I := I) (gN t) x 4
@@ -186,18 +185,18 @@ theorem rm04_slabSup (gN gL gC : Real → SmoothRiemannianMetric I M)
   DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) gN
     (fun t x => CovariantDerivative.riemannCurvature04At (I := I) (gL t)
       (metricCov (I := I) (gC t)) (metricCov_smooth (I := I) (gC t)) x) hgramN
-    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ (hgramL x₀) (hgramC x₀) K ht)
+    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ (hgramL x₀) (hgramC x₀) K ht)
 
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciNormSq_slabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₂ t) x) ≤ B := by
@@ -212,11 +211,11 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaRic_slabSup (gN gC : Real → SmoothRiemannianMetric I M)
     (hgramN : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gN p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gN p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramC : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gC p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gC p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (I := I) (gN t) x 3
@@ -229,7 +228,7 @@ theorem nablaRic_slabSup (gN gC : Real → SmoothRiemannianMetric I M)
         (CovariantDerivative.ricciSection (I := I)
           (metricCov (I := I) (gC t)) (metricCov_smooth (I := I) (gC t))) x)
     hgramN
-    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.nablaRic_chart_jointContMDiffOn (I := I) gC x₀ (hgramC x₀) K ht)
+    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.nablaRic_chart_jointContMDiffOn (I := I) gC x₀ (hgramC x₀) K ht)
 
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -237,19 +236,19 @@ theorem crossRm1_slabSup
     (gN gL gC gD : Real → SmoothRiemannianMetric I M)
     (hgramN : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gN p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gN p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramL : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gL p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gL p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramC : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gC p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gC p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramD : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gD p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gD p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (I := I) (gN t) x 5
@@ -265,7 +264,7 @@ theorem crossRm1_slabSup
           (metricCov_smooth (I := I) (gC t))))
     hgramN
     (fun x₀ K _ ht =>
-      DifferentialGeometry.Geometry.Curvature.crossRm1Chart_jointContMDiffWithinAt (I := I) gL gC gD x₀
+      DifferentialGeometry.Geometry.Metric.Family.crossRm1Chart_jointContMDiffWithinAt (I := I) gL gC gD x₀
         (hgramL x₀) (hgramC x₀) (hgramD x₀) K ht)
 
 
@@ -274,19 +273,19 @@ theorem crossRm2_slabSup
     (gN gL gC gD : Real → SmoothRiemannianMetric I M)
     (hgramN : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gN p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gN p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramL : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gL p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gL p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramC : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gC p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gC p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgramD : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gD p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gD p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (I := I) (gN t) x 6
@@ -304,7 +303,7 @@ theorem crossRm2_slabSup
             (metricCov_smooth (I := I) (gC t)))))
     hgramN
     (fun x₀ K _ ht =>
-      DifferentialGeometry.Geometry.Curvature.crossRm2Chart_jointContMDiffWithinAt (I := I) gL gC gD x₀
+      DifferentialGeometry.Geometry.Metric.Family.crossRm2Chart_jointContMDiffWithinAt (I := I) gL gC gD x₀
         (hgramL x₀) (hgramC x₀) (hgramD x₀) K ht)
 
 
@@ -312,11 +311,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem exists_metric_le_mul_on_compact_time (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ Λ : Real, 0 ≤ Λ ∧ ∀ t ∈ Icc a c, ∀ (x : M) (v : TangentSpace I x),
       (g₁ t).inner x v v ≤ Λ * (g₂ t).inner x v v := by
@@ -334,11 +333,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem exists_metric_equiv_on_compact_time (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ C : Real, 1 ≤ C ∧ ∀ t ∈ Icc a c, ∀ (x : M) (v : TangentSpace I x),
       C⁻¹ * (g₁ t).inner x v v ≤ (g₂ t).inner x v v ∧

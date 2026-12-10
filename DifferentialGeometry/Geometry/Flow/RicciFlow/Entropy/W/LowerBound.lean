@@ -54,8 +54,7 @@ noncomputable section
 
 open MeasureTheory Set
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev
 open scoped _root_.Manifold ContDiff ENNReal
 

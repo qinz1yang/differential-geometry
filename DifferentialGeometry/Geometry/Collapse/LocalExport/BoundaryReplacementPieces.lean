@@ -17,19 +17,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -170,14 +170,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Comparison.Distance
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -208,7 +208,7 @@ end Generic
 
 section Carrier
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.original_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -216,7 +216,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.original_replacement {Δ :
       (g : SmoothRiemannianMetric W.model W.Carrier)
       (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
     ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -278,7 +278,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.isCompact_edgePiece_locali
       (g : SmoothRiemannianMetric W.model W.Carrier)
       (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
     ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -358,19 +358,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 open Classical in
 def edgeReplacementScale (Δ : ℝ) : ℝ :=
@@ -390,7 +390,7 @@ theorem constants_spec {Δ : ℝ} (hΔ : 2 ≤ Δ) :
       (g : SmoothRiemannianMetric W.model W.Carrier)
       (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
     ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <

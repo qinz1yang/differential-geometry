@@ -10,12 +10,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
-  (chartBasisVecFiber chartGramMatrix chartGramMatrix_apply)
+open DifferentialGeometry.Geometry.Coordinates.Frame (chartBasisVecFiber)
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramMatrix chartGramMatrix_apply)
 open scoped Manifold _root_.Topology ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -35,8 +33,8 @@ theorem connChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     connectionDifferenceLowAt (I := I) g₁ g₂ x
         (fun a : Fin 3 => chartBasisVecFiber (I := I) α (K a) x) =
       ∑ m : Fin (Module.finrank ℝ E),
-        (chartChristoffel (I := I) g₁ α (K 0) (K 1) m (extChartAt I α x) -
-            chartChristoffel (I := I) g₂ α (K 0) (K 1) m (extChartAt I α x)) *
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α (K 0) (K 1) m (extChartAt I α x) -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α (K 0) (K 1) m (extChartAt I α x)) *
           chartGramMatrix (I := I) g₁ α x m (K 2) := by
   classical
   have hd := IsCovariantDerivativeOn.difference_apply
@@ -66,13 +64,13 @@ theorem connChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g₂ α (K 0) (K 1) hx,
     ← Finset.sum_sub_distrib]
   rw [show (∑ m : Fin (Module.finrank ℝ E),
-        (chartChristoffel (I := I) g₁ α (K 0) (K 1) m (extChartAt I α x) •
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α (K 0) (K 1) m (extChartAt I α x) •
             chartBasisVecFiber (I := I) α m x -
-          chartChristoffel (I := I) g₂ α (K 0) (K 1) m (extChartAt I α x) •
+          ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α (K 0) (K 1) m (extChartAt I α x) •
             chartBasisVecFiber (I := I) α m x)) =
       ∑ m : Fin (Module.finrank ℝ E),
-        (chartChristoffel (I := I) g₁ α (K 0) (K 1) m (extChartAt I α x) -
-            chartChristoffel (I := I) g₂ α (K 0) (K 1) m (extChartAt I α x)) •
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g₁ α (K 0) (K 1) m (extChartAt I α x) -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g₂ α (K 0) (K 1) m (extChartAt I α x)) •
           chartBasisVecFiber (I := I) α m x from
     Finset.sum_congr rfl fun m _ => (sub_smul _ _ _).symm]
   have hsum : ∀ (c : Fin (Module.finrank ℝ E) → ℝ)

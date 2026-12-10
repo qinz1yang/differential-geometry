@@ -9,10 +9,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev FiniteCapConnectedFibers.E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Cap (L : ℝ) := {x : FiniteCapConnectedFibers.E3 // ‖x‖ ≤ L}
+private abbrev FiniteCap.FiniteCapComponentIncidence.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev Cap (L : ℝ) := {x : FiniteCap.FiniteCapComponentIncidence.E3 // ‖x‖ ≤ L}
 
 private theorem isConnected_union_iUnion_attached {X J : Type*} [TopologicalSpace X]
     (B : Set X) (C : J → Set X) (hB : IsConnected B) (hC : ∀ j, IsConnected (C j))
@@ -62,8 +62,8 @@ theorem isConnected_finiteCapComponentLabel_fiber (c : ConnectedComponents (cutC
   let J := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b = ConnectedComponents.mk p}
   let C : J → Set FiberQ := fun b => range (fun x : Cap L => cap ⟨b.val, x⟩)
   have hB : IsConnected B := isConnected_connectedComponent.image core (continuous_adjunctionLower _ _).continuousOn
-  have hcapSet : IsConnected {x : FiniteCapConnectedFibers.E3 | ‖x‖ ≤ L} := by
-    simpa only [Metric.closedBall, dist_zero_right] using (Metric.isConnected_closedBall (x := (0 : FiniteCapConnectedFibers.E3)) hL.le)
+  have hcapSet : IsConnected {x : FiniteCap.FiniteCapComponentIncidence.E3 | ‖x‖ ≤ L} := by
+    simpa only [Metric.closedBall, dist_zero_right] using (Metric.isConnected_closedBall (x := (0 : FiniteCap.FiniteCapComponentIncidence.E3)) hL.le)
   let : ConnectedSpace (Cap L) := isConnected_iff_connectedSpace.mp hcapSet
   have hC : ∀ j, IsConnected (C j) := by
     intro j

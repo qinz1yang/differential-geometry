@@ -41,25 +41,22 @@ import all Mathlib.Topology.Metrizable.Basic
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -74,7 +71,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 abbrev ScalarH2Core (g : SmoothRiemannianMetric I M) :=
-  TensorHs.finiteSupportSubmodule
+  Tensor.SobolevScale.TensorHs.finiteSupportSubmodule
     (I := I) (M := M) (g := g) (r := 0) (s := 0) 2
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
@@ -84,9 +81,9 @@ theorem toRS0_sub {x : M} (A B : Tensor0SSpace 0 I x) :
       Tensor0SSpace.toTensorRSSpace A - Tensor0SSpace.toTensorRSSpace B := by
   apply ContinuousLinearMap.ext
   intro c
-  change (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • (A - B) =
-    (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • A -
-      (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • B
+  change (Coordinates.tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • (A - B) =
+    (Coordinates.tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • A -
+      (Coordinates.tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • B
   exact smul_sub _ _ _
 
 noncomputable def lapDiffSec
@@ -105,7 +102,7 @@ theorem lapDiffSec_apply
     (v : ScalarH2Core (I := I) (M := M) g) (x : M) :
     (lapDiffSec (I := I) (M := M) g h v).toSection x =
       Tensor0SSpace.toTensorRSSpace
-        ((Tensor0SNabla.tensor0Iso I M x).symm
+        ((DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x).symm
           (ΔG (I := I) h ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x -
             ΔG (I := I) g ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x)) := by
   simp only [lapDiffSec, LinearMap.sub_apply, LinearMap.comp_apply,
@@ -129,7 +126,7 @@ theorem lapDiffSec_apply
 
 noncomputable def lapDiffCore
     (g h : SmoothRiemannianMetric I M) :
-    ScalarH2Core (I := I) (M := M) g →ₗ[Real] TensorL2 0 0 g :=
+    ScalarH2Core (I := I) (M := M) g →ₗ[Real] Integration.L2.Hilbert.TensorL2 0 0 g :=
   (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 0)).toLinearMap.comp
     (lapDiffSec (I := I) (M := M) g h)
 
@@ -149,42 +146,42 @@ theorem lapDiffCore_pair
       (SmoothCcTensor.toL2
         (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2)) = _
   rw [SmoothCcTensor.inner_toL2, SmoothCcTensor.inner_def]
-  unfold tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Inner
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only [SmoothCcTensor.toFun_apply]
   rw [lapDiffSec_apply (I := I) (M := M) q h v x]
   have hrepr_x :
       (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2).toSection x =
-        (Tensor0SField.fromScalarField ∞
+        (Coordinates.Field.Tensor0SField.fromScalarField ∞
           (reprScalar0 (I := I) (M := M) w.1 w.2)
           (reprScalar0_smooth (I := I) (M := M) w.1 w.2)).toTensorRSField ∞ x := by
     exact congrArg (fun T => T x)
       (repr_eq_lift (I := I) (M := M) w.1 w.2).symm
-  rw [hrepr_x, Tensor0SField.toRS0_eq,
+  rw [hrepr_x, Coordinates.Field.Tensor0SField.toRS0_eq,
     inner_toRS0_zero (I := I) (M := M) q x]
   have hlap :
-      (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x)
-        ((Tensor0SNabla.tensor0Iso I M x).symm
+      (Coordinates.tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x)
+        ((DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x).symm
           (ΔG (I := I) h ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x -
             ΔG (I := I) q ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x)) =
         ΔG (I := I) h ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x -
           ΔG (I := I) q ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x := by
-    change Tensor0SNabla.tensor0Iso I M x
-      ((Tensor0SNabla.tensor0Iso I M x).symm _) = _
+    change DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x
+      ((DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x).symm _) = _
     rw [ContinuousLinearEquiv.apply_symm_apply]
     rfl
   have hrepr :
-      (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x)
-        (Tensor0SField.fromScalarField ∞
+      (Coordinates.tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x)
+        (Coordinates.Field.Tensor0SField.fromScalarField ∞
           (reprScalar0 (I := I) (M := M) w.1 w.2)
           (reprScalar0_smooth (I := I) (M := M) w.1 w.2) x) =
         reprScalar0 (I := I) (M := M) w.1 w.2 x := by
     rw [Tensor0SSpace.evalScalar_apply]
     change Tensor0SSpace.toModel
-      (Tensor0SField.fromScalarField ∞
+      (Coordinates.Field.Tensor0SField.fromScalarField ∞
         (reprScalar0 (I := I) (M := M) w.1 w.2)
         (reprScalar0_smooth (I := I) (M := M) w.1 w.2) x) Fin.elim0 = _
-    exact Tensor0SField.fromScalarField_apply ∞
+    exact Coordinates.Field.Tensor0SField.fromScalarField_apply ∞
       (reprScalar0 (I := I) (M := M) w.1 w.2)
       (reprScalar0_smooth (I := I) (M := M) w.1 w.2) x Fin.elim0
   rw [hlap, hrepr]
@@ -202,7 +199,7 @@ theorem lapDiffCore_sq
   rw [SmoothCcTensor.norm_toL2, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun (I := I) (M := M) g 0 0
       (lapDiffSec (I := I) (M := M) g h v)]
-  unfold tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Inner
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only [SmoothCcTensor.toFun_apply]
   rw [lapDiffSec_apply (I := I) (M := M) g h v x]
@@ -215,17 +212,17 @@ theorem lapDiffCore_norm
       ∀ (h : SmoothRiemannianMetric I M)
         (v : ScalarH2Core (I := I) (M := M) g),
         (Module.finrank Real E : Real) *
-            CheegerGromovCompactness.metricDerivNormSupOn
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
               (I := I) Set.univ 1 h g g <= (1 / 2 : Real) →
           ‖lapDiffCore (I := I) (M := M) g h v‖ <=
             Real.sqrt C *
-              |CheegerGromovCompactness.metricDerivNormSupOn
+              |DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
                 (I := I) Set.univ 1 h g g| * ‖v‖ := by
   obtain ⟨C, hC, henergy⟩ := lapDiff_energy_le (I := I) (M := M) g
   refine ⟨C, hC, ?_⟩
   intro h v hsmall
   let rho : Real :=
-    CheegerGromovCompactness.metricDerivNormSupOn
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
       (I := I) Set.univ 1 h g g
   have hsq :
       ‖lapDiffCore (I := I) (M := M) g h v‖ ^ 2 <=
@@ -243,7 +240,7 @@ theorem lapDiffCore_norm
 
 noncomputable def lapDiffOp
     (g h : SmoothRiemannianMetric I M) :
-    TensorHs (I := I) (M := M) g 0 0 2 →L[Real] TensorL2 0 0 g :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 2 →L[Real] Integration.L2.Hilbert.TensorL2 0 0 g :=
   (lapDiffCore (I := I) (M := M) g h).extendOfNorm
     (ScalarH2Core (I := I) (M := M) g).subtype
 
@@ -251,17 +248,17 @@ theorem lapDiffOp_apply_scalarH2Core
     (g h : SmoothRiemannianMetric I M)
     (v : ScalarH2Core (I := I) (M := M) g)
     (hsmall : (Module.finrank Real E : Real) *
-        CheegerGromovCompactness.metricDerivNormSupOn
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
           (I := I) Set.univ 1 h g g <= (1 / 2 : Real)) :
     lapDiffOp (I := I) (M := M) g h v.1 =
       lapDiffCore (I := I) (M := M) g h v := by
   obtain ⟨C, hC, hbound⟩ := lapDiffCore_norm (I := I) (M := M) g
   let B : Real := Real.sqrt C *
-    |CheegerGromovCompactness.metricDerivNormSupOn
+    |DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
       (I := I) Set.univ 1 h g g|
   have hdense :
       DenseRange (ScalarH2Core (I := I) (M := M) g).subtype :=
-    (tensorHsFiniteSupportSubmodule_dense
+    (Tensor.SobolevScale.Embedding.tensorHsFiniteSupportSubmodule_dense
       (I := I) (M := M) (g := g) (r := 0) (s := 0) (σ := 2)).denseRange_val
   apply LinearMap.extendOfNorm_eq hdense
   refine ⟨B, ?_⟩
@@ -273,22 +270,22 @@ theorem lapDiffOp_norm
     ∃ C : Real, 0 <= C ∧
       ∀ (h : SmoothRiemannianMetric I M),
         (Module.finrank Real E : Real) *
-            CheegerGromovCompactness.metricDerivNormSupOn
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
               (I := I) Set.univ 1 h g g <= (1 / 2 : Real) →
           ‖lapDiffOp (I := I) (M := M) g h‖ <=
             Real.sqrt C *
-              |CheegerGromovCompactness.metricDerivNormSupOn
+              |DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
                 (I := I) Set.univ 1 h g g| := by
   obtain ⟨C, hC, hbound⟩ := lapDiffCore_norm (I := I) (M := M) g
   refine ⟨C, hC, ?_⟩
   intro h hsmall
   let B : Real := Real.sqrt C *
-    |CheegerGromovCompactness.metricDerivNormSupOn
+    |DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
       (I := I) Set.univ 1 h g g|
   have hB : 0 <= B := by positivity
   have hdense :
       DenseRange (ScalarH2Core (I := I) (M := M) g).subtype :=
-    (tensorHsFiniteSupportSubmodule_dense
+    (Tensor.SobolevScale.Embedding.tensorHsFiniteSupportSubmodule_dense
       (I := I) (M := M) (g := g) (r := 0) (s := 0) (σ := 2)).denseRange_val
   apply LinearMap.opNorm_extendOfNorm_le hdense hB
   intro w

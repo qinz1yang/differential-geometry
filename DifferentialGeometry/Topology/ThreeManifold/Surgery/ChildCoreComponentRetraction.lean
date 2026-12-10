@@ -25,7 +25,7 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -33,14 +33,14 @@ namespace TubeSystem
 
 section Component
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
 def puncturedCoreComponent (c : ConnectedComponents ↥T.core) : Set ↥T.puncturedCore :=
   {u | ConnectedComponents.mk ⟨T.coreFun ((1 : I), (u : M)),
     T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c}
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem mem_puncturedCoreComponent_of_mem_connectedComponents
     {c : ConnectedComponents ↥T.core} {x : ↥T.core} (hx : ConnectedComponents.mk x = c) :
     (⟨(x : M), T.core_subset_puncturedCore x.2⟩ : ↥T.puncturedCore) ∈
@@ -54,7 +54,7 @@ theorem mem_puncturedCoreComponent_of_mem_connectedComponents
         T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c)).mpr
     ((congrArg ConnectedComponents.mk h).trans hx)
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreFun_mem_puncturedCoreComponent {c : ConnectedComponents ↥T.core} (s : I)
     {u : ↥T.puncturedCore} (h : u ∈ T.puncturedCoreComponent c) :
     (⟨T.coreFun (s, (u : M)), T.coreFun_mem_puncturedCore u.2⟩ : ↥T.puncturedCore) ∈
@@ -83,7 +83,7 @@ noncomputable def coreComponentInclusion (c : ConnectedComponents ↥T.core) :
       fun v => T.mem_puncturedCoreComponent_of_mem_connectedComponents v.2
 
 noncomputable def coreComponentRetraction
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     (c : ConnectedComponents ↥T.core) :
     C(↥(T.puncturedCoreComponent c), ComponentCarrier c) where
   toFun u := ⟨⟨T.coreFun ((1 : I), (u.1 : M)),
@@ -105,9 +105,9 @@ noncomputable def coreComponentRetraction
       ConnectedComponents.mk ⟨T.coreFun ((1 : I), (u : M)),
         T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c)).mp u.2
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreComponentRetraction_comp_coreComponentInclusion
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     (c : ConnectedComponents ↥T.core) :
     (coreComponentRetraction T hsm c).comp (coreComponentInclusion T c) =
       ContinuousMap.id (ComponentCarrier c) := by
@@ -115,7 +115,7 @@ theorem coreComponentRetraction_comp_coreComponentInclusion
   exact T.coreFun_eq_self_of_mem_core v.1.2 1
 
 noncomputable def coreComponentHomotopy
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     (c : ConnectedComponents ↥T.core) :
     ContinuousMap.Homotopy (ContinuousMap.id ↥(T.puncturedCoreComponent c))
       ((coreComponentInclusion T c).comp (coreComponentRetraction T hsm c)) where
@@ -141,33 +141,33 @@ noncomputable def coreComponentHomotopy
     apply Subtype.ext
     rfl
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreComponentInclusion_comp_coreComponentRetraction_homotopic_id
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     (c : ConnectedComponents ↥T.core) :
     ((coreComponentInclusion T c).comp (coreComponentRetraction T hsm c)).Homotopic
       (ContinuousMap.id ↥(T.puncturedCoreComponent c)) :=
   ⟨(coreComponentHomotopy T hsm c).symm⟩
 
 noncomputable def puncturedCoreComponentHomotopyEquivCoreComponent
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     (c : ConnectedComponents ↥T.core) :
     ↥(T.puncturedCoreComponent c) ≃ₕ ComponentCarrier c :=
   (Topology.VanKampen.homotopyEquivOfRetraction (coreComponentInclusion T c) (coreComponentRetraction T hsm c)
     (coreComponentRetraction_comp_coreComponentInclusion T hsm c)
     (coreComponentInclusion_comp_coreComponentRetraction_homotopic_id T hsm c)).symm
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem simplyConnectedSpace_puncturedCoreComponent_iff_coreComponent
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     (c : ConnectedComponents ↥T.core) :
     SimplyConnectedSpace ↥(T.puncturedCoreComponent c) ↔
       SimplyConnectedSpace (ComponentCarrier c) :=
   (puncturedCoreComponentHomotopyEquivCoreComponent T hsm c).simplyConnectedSpace_iff
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem simplyConnectedSpace_coreComponent_of_puncturedCoreComponent
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     (c : ConnectedComponents ↥T.core)
     (h : SimplyConnectedSpace ↥(T.puncturedCoreComponent c)) :
     SimplyConnectedSpace (ComponentCarrier c) :=
@@ -177,9 +177,9 @@ end Component
 
 end TubeSystem
 
-namespace SmoothCutCapTransition
+namespace Surgery.SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem simplyConnectedSpace_childCore_of_puncturedCoreComponent
     (c : ConnectedComponents Q.Carrier)
@@ -247,6 +247,6 @@ theorem child_simplyConnected_of_childCarrierCoreCapCover
     (E.childCarrierOpenCover_of_childCarrierCoreCapCover hd
       fun c _ => E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c (hpc c)) c
 
-end SmoothCutCapTransition
+end Surgery.SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

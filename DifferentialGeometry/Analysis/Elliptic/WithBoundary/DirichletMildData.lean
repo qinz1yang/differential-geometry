@@ -14,15 +14,15 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -30,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev DirichletHeatSemigroup.halfSpaceModel (n : ℕ) [NeZero n] :
+abbrev DirichletMildData.DirichletHeatSemigroup.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -38,32 +38,32 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def dirichletHeatSemigroup
-    (g : SmoothRiemannianMetric (DirichletHeatSemigroup.halfSpaceModel n) M) :
+    (g : SmoothRiemannianMetric (DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) M) :
     BoundedC0Semigroup
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g)) :=
+      (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g)) :=
   abstractSpectralBoundedC0Semigroup (dirichletLaplacianHilbertBasis g)
     (fun i => dirichletLaplacianEigenvalue_nonneg i)
 
 @[simp] theorem dirichletHeatSemigroup_apply
-    (g : SmoothRiemannianMetric (DirichletHeatSemigroup.halfSpaceModel n) M) (t : ℝ) :
+    (g : SmoothRiemannianMetric (DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) M) (t : ℝ) :
     dirichletHeatSemigroup g t =
       abstractSpectralSemigroup (dirichletLaplacianHilbertBasis g)
         (fun i => dirichletLaplacianEigenvalue_nonneg i) t :=
   rfl
 
 def dirichletHeatDuhamel
-    (g : SmoothRiemannianMetric (DirichletHeatSemigroup.halfSpaceModel n) M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
-    (F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
+    (g : SmoothRiemannianMetric (DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
+    (F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
     (t : ℝ) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g) :=
+    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g) :=
   abstractSpectralDuhamel (dirichletLaplacianHilbertBasis g)
     (fun i => dirichletLaplacianEigenvalue_nonneg i) u₀ F t
 
 theorem dirichletHeatDuhamel_repr_apply
-    (g : SmoothRiemannianMetric (DirichletHeatSemigroup.halfSpaceModel n) M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
-    {F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g)}
+    (g : SmoothRiemannianMetric (DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
+    {F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g)}
     (hF : Continuous F) {t : ℝ} (ht : 0 ≤ t)
     (i : DirichletLaplacianEigenIndex g) :
     ((dirichletLaplacianHilbertBasis g).repr
@@ -80,23 +80,23 @@ theorem dirichletHeatDuhamel_repr_apply
     (fun i => dirichletLaplacianEigenvalue_nonneg i) u₀ hF ht i
 
 theorem dirichletHeat_mild_solution_exists
-    (g : SmoothRiemannianMetric (DirichletHeatSemigroup.halfSpaceModel n) M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
-    (F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
+    (g : SmoothRiemannianMetric (DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
+    (F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
     (hF : Continuous F) :
     ∃ T : ℝ, ∃ u : ℝ →
-      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g),
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g),
       DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
         (dirichletHeatSemigroup g) u₀ F T u := by
   exact DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_linear_tensor_parabolic_mild_solution
     (dirichletHeatSemigroup g) u₀ F hF
 
 theorem dirichletHeat_mild_solution_unique
-    (g : SmoothRiemannianMetric (DirichletHeatSemigroup.halfSpaceModel n) M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
-    (F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
+    (g : SmoothRiemannianMetric (DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
+    (F : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g))
     {T : ℝ} {u v : ℝ →
-      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHeatSemigroup.halfSpaceModel n) (M := M) g)}
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.DirichletHeatSemigroup.halfSpaceModel n) (M := M) g)}
     (hu : DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
       (dirichletHeatSemigroup g) u₀ F T u)
     (hv : DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
@@ -105,11 +105,11 @@ theorem dirichletHeat_mild_solution_unique
   intro t ht
   rw [hu.2.2.2 t ht, hv.2.2.2 t ht]
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end
 end
@@ -120,15 +120,15 @@ open Bundle Manifold MeasureTheory Set Filter Topology
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -253,8 +253,8 @@ theorem dirichletHeat_mild_solution_exists_unique_on_Icc
   intro v hv
   exact dirichletHeat_mild_solution_unique g u₀ F hu hv
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

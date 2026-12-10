@@ -9,12 +9,13 @@ public import Mathlib.MeasureTheory.Integral.MeanInequalities
 public import Mathlib.MeasureTheory.Function.L2Space
 public import DifferentialGeometry.Geometry.Curvature.ArcLengthEnergy
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening
+
 public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -82,7 +83,7 @@ private theorem curveMap_energy_nonneg (c : CurveMap M) (g : ℝ → SmoothRiema
 
 variable [compactM : CompactSpace M] [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 
 omit [SigmaCompactSpace M] compactM nonemptyM hBoundary in

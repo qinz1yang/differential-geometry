@@ -3,24 +3,23 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferLocal
 
+open DifferentialGeometry.Geometry.Metric.Pullback
+
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem bufferedMap_exists_partialDiffeomorph {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem bufferedMap_exists_partialDiffeomorph {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (z : (B.model i).Carrier)
     (hz : z ∈ B.domain i t) :
@@ -32,7 +31,7 @@ theorem bufferedMap_exists_partialDiffeomorph {P : OrientedThreeStage.{u}} {g : 
   have hinjOn : Set.InjOn (fun x : B.domain i t => B.map i t ht x) univ :=
     fun x _ y _ h => hinj h
   obtain ⟨d, hd, -, hfun⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (I := 𝓡 3) (J := 𝓡 3) (f := fun x : B.domain i t => B.map i t ht x)
       (U := univ) (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨⟨z, hz⟩, trivial⟩ hinjOn
   let e := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3)
@@ -58,7 +57,7 @@ theorem bufferedMap_exists_partialDiffeomorph {P : OrientedThreeStage.{u}} {g : 
     rw [hdx, he_apply]
   exact ⟨Φ, hsource, hval⟩
 
-theorem exists_metric_pullbackGerm_and_sectionalBoundedBelow_iff {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_metric_pullbackGerm_and_sectionalBoundedBelow_iff {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation t).Carrier)
@@ -110,7 +109,7 @@ theorem exists_metric_pullbackGerm_and_sectionalBoundedBelow_iff {P : OrientedTh
     ext a b
     rw [hiso w hwO a b, localPullInner_apply, hev.mfderiv_eq, hΦ w hwU]
     rfl
-  · have h := CheegerGromovCompactness.sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
+  · have h := Naturality.Pullback.sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 

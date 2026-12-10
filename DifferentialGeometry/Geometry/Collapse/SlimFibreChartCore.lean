@@ -15,7 +15,7 @@ section MoveSlimFibreChart
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,15 +25,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 structure SlimZeroLevelChart (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) (Δ σ : ℝ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (Δ σ : ℝ)
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β)
     extends SlimChart g hEnorm Δ σ α where
@@ -50,20 +50,17 @@ end MoveSlimFibreChart
 
 section MoveSlimFibreChartApplications
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 open Set Filter Function Metric Bundle WithLp Manifold
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.ExactSplitting
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)

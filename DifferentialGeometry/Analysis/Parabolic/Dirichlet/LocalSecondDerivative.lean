@@ -13,11 +13,10 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -29,8 +28,8 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem exists_local_dirichlet_second_weak_derivative_of_timeH1
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a ≤ b) (hreg : Icc a b ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -74,14 +73,14 @@ theorem exists_local_dirichlet_second_weak_derivative_of_timeH1
   obtain ⟨δ, hδ, C, _, hroom, hbound⟩ :=
     exists_local_dirichlet_nirenberg_integral_Icc_bound hG hab hreg q α hΩ hΩc hΩs
       φ hφ hη hηc hηs hηb hlam hcoer hac hdb
-  exact DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet.exists_lp_second_weak_derivative_of_local_diffQuot_bound_restrict q α hΩ hΩc hΩs
+  exact DifferentialGeometry.Analysis.Elliptic.WithBoundary.exists_lp_second_weak_derivative_of_local_diffQuot_bound_restrict q α hΩ hΩc hΩs
     (Icc c d) v (hη.of_le (by simp)) hηc hΩ₀ hηone hδ hroom
     (fun k h _ hh => hbound v f ℓ β w hwmass hwderiv hpair hsource k h hh)
 
 omit [T2Space M] [CompactSpace M] in
 private theorem exists_uniform_inv_gram_sum_lower_bound
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
     {K : Set EuStd} (hKc : IsCompact K)
     (hKs : K ⊆ chartTargetEuclid (I := I_hs) α) :
@@ -104,8 +103,8 @@ private theorem exists_uniform_inv_gram_sum_lower_bound
   ring
 
 theorem exists_local_dirichlet_second_weak_derivative_of_timeH1_interior
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a ≤ b) (hreg : Icc a b ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -163,8 +162,8 @@ theorem exists_local_dirichlet_second_weak_derivative_of_timeH1_interior
     (fun z hz => hηone z (Metric.self_subset_cthickening (closure Ω₀) (subset_closure hz)))
 
 theorem exists_local_dirichlet_second_weak_derivative_of_timeH1_of_measure_eq_volume
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a ≤ b) (hreg : Icc a b ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -216,14 +215,12 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -257,14 +254,14 @@ theorem ae_memWkp_succ_of_cutoff_gradient
   have hallv := ae_all_iff.mpr hv
   have hallW := ae_all_iff.mpr hW
   filter_upwards [hallv, hallW] with t hvt hWt
-  apply DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet.memWkp_succ_chartInverse_of_cutoff_localWeakPartial q α hΩ hΩc hΩs hΩ₁ hsub (u t)
+  apply DifferentialGeometry.Analysis.Elliptic.WithBoundary.memWkp_succ_chartInverse_of_cutoff_localWeakPartial q α hΩ hΩc hΩs hΩ₁ hsub (u t)
     (fun i => (H1ComplDirichletToLp q (v i t) : M → ℝ)) hηone hvt
   intro i
   exact hWt i
 
 theorem ae_memWkp_three_of_cutoff_gradient_timeH1
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b c d : ℝ} (hab : a ≤ b) (hreg : Icc a b ⊆ D.regular)
     (hac : a < c) (hdb : d < b)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω Ω₁ : Set EuStd}

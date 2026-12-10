@@ -8,9 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor0SBundle.Tensor0SSpace
+namespace DifferentialGeometry.Geometry.TensorField.Tensor0SSpace
 
-open Bundle
+open _root_.Bundle
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -40,9 +40,9 @@ theorem product_apply {r s : ℕ} {x : M}
     tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
   rfl
 
-end DifferentialGeometry.Tensor0SBundle.Tensor0SSpace
+end DifferentialGeometry.Geometry.TensorField.Tensor0SSpace
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
@@ -64,7 +64,7 @@ noncomputable def productContinuousLinearMap (p q : ℕ) :
     (ContinuousMultilinearMap.smulRightL 𝕜 (fun _ : Fin p => E) (Tensor0SModel q 𝕜 E))
 
 theorem productContinuousLinearMap_apply (p q : ℕ)
-    (A : Tensor0SBundle.Tensor0SModel p 𝕜 E) (B : Tensor0SBundle.Tensor0SModel q 𝕜 E) :
+    (A : TensorField.Tensor0SModel p 𝕜 E) (B : TensorField.Tensor0SModel q 𝕜 E) :
     productContinuousLinearMap (E := E) p q A B =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := 𝕜) (F := E) p q A B := by
   rw [productContinuousLinearMap]
@@ -78,20 +78,20 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
 noncomputable def rightProductContinuousLinearMap {p q : ℕ} (x : M)
-    (κ : Tensor0SBundle.Tensor0SSpace q I x) :
-    Tensor0SBundle.Tensor0SSpace p I x →L[𝕜] Tensor0SBundle.Tensor0SSpace (p + q) I x :=
-  (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) (p + q)
+    (κ : TensorField.Tensor0SSpace q I x) :
+    TensorField.Tensor0SSpace p I x →L[𝕜] TensorField.Tensor0SSpace (p + q) I x :=
+  (TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) (p + q)
       x).symm.toContinuousLinearMap.comp
     (((Tensor0SModel.productContinuousLinearMap (E := E) p q).flip
-        (Tensor0SBundle.Tensor0SSpace.toModel κ)).comp
-      (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) p x).toContinuousLinearMap)
+        (TensorField.Tensor0SSpace.toModel κ)).comp
+      (TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) p x).toContinuousLinearMap)
 
 theorem rightProductContinuousLinearMap_apply {p q : ℕ} (x : M)
-    (κ : Tensor0SBundle.Tensor0SSpace q I x) (D : Tensor0SBundle.Tensor0SSpace p I x) :
+    (κ : TensorField.Tensor0SSpace q I x) (D : TensorField.Tensor0SSpace p I x) :
     rightProductContinuousLinearMap (I := I) x κ D =
-      Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := 𝕜) (I := I) (x := x)
+      TensorField.Tensor0SSpace.ofModel (𝕜 := 𝕜) (I := I) (x := x)
         (Bundle.continuousMultilinearMap.modelProduct (𝕜 := 𝕜) (F := E) p q
-          (Tensor0SBundle.Tensor0SSpace.toModel D) (Tensor0SBundle.Tensor0SSpace.toModel κ)) := by
+          (TensorField.Tensor0SSpace.toModel D) (TensorField.Tensor0SSpace.toModel κ)) := by
   rw [rightProductContinuousLinearMap]
   simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearEquiv.coe_coe, ContinuousLinearMap.flip_apply]
@@ -100,4 +100,4 @@ theorem rightProductContinuousLinearMap_apply {p q : ℕ} (x : M)
 
 end Tensor0SSpace
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.TensorField

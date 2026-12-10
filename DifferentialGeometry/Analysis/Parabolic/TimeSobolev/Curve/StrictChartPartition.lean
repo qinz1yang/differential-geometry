@@ -57,7 +57,7 @@ theorem exists_strict_chart_partition
           (Icc (0 : Real) (partitionIntervalLength s i))) := by
   classical
   obtain ⟨k, s, q, hs, hq, hfirst, hlast, hseg⟩ :=
-    DifferentialGeometry.Geometry.exists_strict_subdiv t htmono
+    DifferentialGeometry.Topology.Order.exists_strict_subdiv t htmono
   let p' : Fin k → M := fun i ↦ p (q i)
   have hlen (i : Fin k) : partitionIntervalLength s i = partitionIntervalLength t (q i) := by
     simp only [partitionIntervalLength, (hseg i).1, (hseg i).2]

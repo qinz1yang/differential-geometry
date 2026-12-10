@@ -14,7 +14,7 @@ noncomputable section
 open MeasureTheory Metric Set
 open scoped Convolution Pointwise
 
-namespace DifferentialGeometry.Analysis.Convolution
+namespace DifferentialGeometry.Analysis.Sobolev.Tools.Mollification
 
 theorem tsupport_convolution_subset_cthickening
     {G : Type*} [NormedAddCommGroup G] [MeasurableSpace G]
@@ -33,7 +33,7 @@ theorem tsupport_convolution_subset_cthickening
   have ha' : a ∈ Metric.closedBall (0 : G) ε := hg (subset_closure ha)
   simpa only [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_right, sub_zero] using ha'
 
-end DifferentialGeometry.Analysis.Convolution
+end DifferentialGeometry.Analysis.Sobolev.Tools.Mollification
 end
 end
 
@@ -61,7 +61,7 @@ theorem tsupport_mollifyEps_subset_cthickening {ε : ℝ} (hε : 0 < ε) (u : E 
         (ContinuousLinearMap.lsmul ℝ ℝ) (volume : Measure E) :=
     funext (mollifyEps_eq_convolution_swap hε u)
   rw [heq]
-  exact DifferentialGeometry.Analysis.Convolution.tsupport_convolution_subset_cthickening
+  exact DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.tsupport_convolution_subset_cthickening
     (μ := (volume : Measure E)) (f := u) (g := mollifierEps hε)
     (mollifierEps_tsupport_subset_closedBall_eps hε)
 

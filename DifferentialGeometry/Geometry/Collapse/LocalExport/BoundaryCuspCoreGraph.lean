@@ -17,7 +17,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Analysis
   DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -75,11 +75,11 @@ theorem abs_deriv_coreCutoff_le (t : ℝ) : |deriv coreCutoff t| ≤ 80 := by
       Real.smoothTransition (83 / 2 - t) + Real.smoothTransition (t - 77 / 2) *
         (-deriv Real.smoothTransition (83 / 2 - t)) := (h1.mul h2).deriv
   rw [hd]
-  have a1 := Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (t - 77 / 2)
-  have a2 := Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (83 / 2 - t)
-  have b1 := DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_le_forty
+  have a1 := DifferentialGeometry.Topology.Morse.Attachment.ModelHandle.smoothTransition_deriv_nonneg (t - 77 / 2)
+  have a2 := DifferentialGeometry.Topology.Morse.Attachment.ModelHandle.smoothTransition_deriv_nonneg (83 / 2 - t)
+  have b1 := DifferentialGeometry.Topology.Morse.Attachment.Real.smoothTransition_deriv_le_forty
     (t - 77 / 2)
-  have b2 := DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_le_forty
+  have b2 := DifferentialGeometry.Topology.Morse.Attachment.Real.smoothTransition_deriv_le_forty
     (83 / 2 - t)
   have c1 := Real.smoothTransition.nonneg (t - 77 / 2)
   have c2 := Real.smoothTransition.nonneg (83 / 2 - t)

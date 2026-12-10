@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap
 
 universe u
@@ -18,7 +18,7 @@ universe u
 open DifferentialGeometry.Topology (inclusionInjective injective_inclusion_trans)
 
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] TorusPresentation.locallyPathConnectedSpace_carrier
 
@@ -88,7 +88,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
         ⟨hnegA (G.levelNeg_mem_negHalf j t), hnegC (G.levelNeg_mem_negHalf j t)⟩
       have hf₁ : ∀ t, G.levelPos j t ∈ A ∩ C := fun t =>
         ⟨hposA (G.levelPos_mem_posHalf j t), hposC (G.levelPos_mem_posHalf j t)⟩
-      have hX := IncInj.union_of_hnn hAo hCo hApc (G.isPathConnected_seamCollar j) hN
+      have hX := DifferentialGeometry.Topology.FundamentalGroup.union_of_hnn hAo hCo hApc (G.isPathConnected_seamCollar j) hN
         (G.isOpen_negHalf j) (G.isOpen_posHalf j) (G.disjoint_negHalf_posHalf j)
         (G.isPathConnected_negHalf j) (G.isPathConnected_posHalf j) (G.levelNeg j)
         (G.levelPos j) hf₀ hf₁ t₀ (G.levelNeg_mem_negHalf j t₀) (G.levelPos_mem_posHalf j t₀)
@@ -155,7 +155,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
         G.posHalf_subset_gap j (hCB ▸ hy)
       have hf1 : ∀ t, G.levelPos j t ∈ C ∩ B := fun t =>
         ⟨hposC (G.levelPos_mem_posHalf j t), hposB (G.levelPos_mem_posHalf j t)⟩
-      have h1 := IncInj.union_of_amalgam hCo hBo (G.isPathConnected_seamCollar j) hBpc
+      have h1 := DifferentialGeometry.Topology.FundamentalGroup.union_of_amalgam hCo hBo (G.isPathConnected_seamCollar j) hBpc
         (hCB ▸ G.isPathConnected_posHalf j) (G.levelPos j) hf1 t₀
         (surjective_toSubset_of_isClopen hsub1 hcl1 (G.levelPos j) hf1 t₀
           (G.bijective_gapLevel_pos j t₀).2) hcolPos hiPos
@@ -176,7 +176,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
         G.negHalf_subset_gap j (hAV ▸ hy)
       have hf2 : ∀ t, G.levelNeg j t ∈ A ∩ (C ∪ B) := fun t =>
         ⟨hnegA (G.levelNeg_mem_negHalf j t), Or.inl (hnegC (G.levelNeg_mem_negHalf j t))⟩
-      have h2 := IncInj.union_of_amalgam hAo (hCo.union hBo) hApc hCBpc
+      have h2 := DifferentialGeometry.Topology.FundamentalGroup.union_of_amalgam hAo (hCo.union hBo) hApc hCBpc
         (hAV ▸ G.isPathConnected_negHalf j) (G.levelNeg j) hf2 t₀
         (surjective_toSubset_of_isClopen hsub2 hcl2 (G.levelNeg j) hf2 t₀
           (G.bijective_gapLevel_neg j t₀).2) hiNeg (InjInto.mono Set.subset_union_left h1.1 hcolNeg)

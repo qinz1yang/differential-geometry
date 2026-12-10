@@ -21,7 +21,7 @@ noncomputable section
 open Filter Metric Set
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Analysis.Convex
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : E → ℝ} {L : ℝ≥0} {G H : E}
@@ -228,4 +228,4 @@ theorem existsUnique_superadditive_unit_ball_maximizer [FiniteDimensional ℝ E]
       ‖G‖ = D (‖G‖⁻¹ • G) := hvalue.symm
       _ ≤ D U := hU.2 _ hunit.le
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Analysis.Convex

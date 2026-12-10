@@ -15,10 +15,10 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem eventually_lt_comparisonAngle_of_compact_riemannian_distance_lenses
     {M : Type*} [TopologicalSpace M]
-    [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (hcomplete : RiemannianMetricComplete g)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g)
     {K : Set M} (hK : IsCompact K)
@@ -37,7 +37,7 @@ theorem eventually_lt_comparisonAngle_of_compact_riemannian_distance_lenses
       (riemannianEDistOf g y z).toReal (riemannianEDistOf g p z).toReal) :
     ∀ᶠ i in atTop, θ < comparisonAngle r r (c i) := by
   let : TopologicalSpace.MetrizableSpace M :=
-    Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
+    Manifold.metrizableSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   let : RegularSpace M := inferInstance
   let : PseudoMetricSpace M := g.toPseudoMetricSpace
   exact eventually_lt_comparisonAngle_of_compact_distance_lenses hK y p z u v c hr

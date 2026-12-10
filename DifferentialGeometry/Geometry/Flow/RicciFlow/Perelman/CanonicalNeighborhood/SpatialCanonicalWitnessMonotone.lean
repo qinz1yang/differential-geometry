@@ -30,18 +30,18 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
 
 def SpatialOrderedNeckChain.monoEps {eps eps' : ℝ} {V : Set M}
     (c : SpatialOrderedNeckChain g eps V) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
@@ -81,7 +81,7 @@ def SpatialLocalCap.monoEps {eps eps' : ℝ} {x : M} {U : Set M}
   outer_boundary := C.outer_boundary
   boundary_eq := C.boundary_eq
   boundaries_disjoint := C.boundaries_disjoint
-  chain := DifferentialGeometry.Geometry.Neck.SpatialOrderedNeckChain.monoEps C.chain heps hsmall
+  chain := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialOrderedNeckChain.monoEps C.chain heps hsmall
   coreBoundaryMap := C.coreBoundaryMap
   core_boundary_eq := C.core_boundary_eq
 
@@ -90,7 +90,7 @@ def SpatialRoundComponent.monoEps {eps eps' : ℝ} {x : M} {U : Set M}
     SpatialRoundComponent g eps' x U := by
   letI : TopologicalSpace R.Z := R.topology
   letI : ChartedSpace ThreeSpace R.Z := R.charted
-  letI : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
+  letI : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ R.Z := R.smooth
   letI : T2Space R.Z := R.t2
   letI : CompactSpace R.Z := R.compact
   letI : ConnectedSpace R.Z := R.connected
@@ -111,7 +111,7 @@ def SpatialRoundComponent.monoEps {eps eps' : ℝ} {x : M} {U : Set M}
       target_eq := R.target_eq
       center_eq := R.center_eq
       Q_pos := R.Q_pos
-      comparison := Metric.Comparison.MetricComparisonOn.mono R.comparison (subset_refl _)
+      comparison := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.mono R.comparison (subset_refl _)
         (Nat.ceil_mono (inv_anti₀ hpos heps)) heps
       metric_bounds := R.metric_bounds }
 
@@ -119,16 +119,16 @@ def SpatialCanonicalAlternative.monoEps {eps eps' C : ℝ} {x : M} {U : Set M}
     (A : SpatialCanonicalAlternative g eps C x U) (hpos : 0 < eps) (heps : eps ≤ eps')
     (hsmall : eps' < 1 / 11) : SpatialCanonicalAlternative g eps' C x U := by
   cases A with
-  | neck data => exact .neck (DifferentialGeometry.Geometry.Neck.SpatialLocalNeck.monoEps data heps hsmall)
-  | cap data deep => exact .cap (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.monoEps data heps hsmall) deep
+  | neck data => exact .neck (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalNeck.monoEps data heps hsmall)
+  | cap data deep => exact .cap (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.monoEps data heps hsmall) deep
   | positive whole data sec => exact SpatialCanonicalAlternative.positive whole data sec
-  | round whole data => exact .round whole (DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.monoEps data hpos heps)
+  | round whole data => exact .round whole (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponent.monoEps data hpos heps)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem SpatialCanonicalAlternative.monoEps_requiresVolume {eps eps' C : ℝ} {x : M}
     {U : Set M} (A : SpatialCanonicalAlternative g eps C x U) (hpos : 0 < eps)
     (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
-    (DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.monoEps A hpos heps hsmall).requiresVolume = A.requiresVolume := by
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.monoEps A hpos heps hsmall).requiresVolume = A.requiresVolume := by
   cases A <;> rfl
 
 def SpatialCanonicalWitness.monoEps {eps eps' C1 C2 : ℝ} {x : M}
@@ -146,20 +146,20 @@ def SpatialCanonicalWitness.monoEps {eps eps' C1 C2 : ℝ} {x : M}
   inside_ball := W.inside_ball
   scalar_bounds := W.scalar_bounds
   rm_bound := W.rm_bound
-  alternative := DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.monoEps W.alternative W.eps_pos heps hsmall
+  alternative := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.monoEps W.alternative W.eps_pos heps hsmall
   volume := by
     intro hv
     exact W.volume (by
-      simpa only [DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.monoEps_requiresVolume] using hv)
+      simpa only [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.monoEps_requiresVolume] using hv)
   gradient := W.gradient
 
 theorem SpatialCanonicalWitness.capTubeHasNeckChart.mono_eps {eps eps' C1 C2 alpha alpha' : ℝ}
     {x : M} {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.capTubeHasNeckChart alpha)
     (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) (halpha : alpha ≤ alpha')
     (halpha' : alpha' < 1 / 11) :
-    (DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.monoEps W heps hsmall).capTubeHasNeckChart alpha' := by
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.monoEps W heps hsmall).capTubeHasNeckChart alpha' := by
   intro cap depth heq
-  change DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.monoEps W.alternative W.eps_pos heps hsmall = SpatialCanonicalAlternative.cap cap depth
+  change DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.monoEps W.alternative W.eps_pos heps hsmall = SpatialCanonicalAlternative.cap cap depth
     at heq
   cases halt : W.alternative with
   | neck data =>
@@ -167,9 +167,9 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.mono_eps {eps eps' C1 C2 alp
     cases heq
   | cap data deep =>
     rw [halt] at heq
-    change SpatialCanonicalAlternative.cap (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.monoEps data heps hsmall) deep =
+    change SpatialCanonicalAlternative.cap (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.monoEps data heps hsmall) deep =
       SpatialCanonicalAlternative.cap cap depth at heq
-    have hcap : DifferentialGeometry.Geometry.Neck.SpatialLocalCap.monoEps data heps hsmall = cap :=
+    have hcap : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.monoEps data heps hsmall = cap :=
       SpatialCanonicalAlternative.cap.inj heq
     subst cap
     obtain ⟨v, nk, hnk⟩ := h data deep halt
@@ -182,7 +182,7 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.mono_eps {eps eps' C1 C2 alp
     rw [halt] at heq
     cases heq
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

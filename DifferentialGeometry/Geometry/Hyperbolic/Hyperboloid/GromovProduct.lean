@@ -63,7 +63,7 @@ private theorem expProduct_eq_div (x y : Hyperboloid E) :
 
 private theorem time_le_exp (x : Hyperboloid E) : x.time ≤ Real.exp (dist origin x) := by
   rw [← cosh_dist_origin]
-  exact GromovBoundary.cosh_le_exp dist_nonneg
+  exact DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.cosh_le_exp dist_nonneg
 
 private theorem exp_le_two_time (x : Hyperboloid E) : Real.exp (dist origin x) ≤ 2 * x.time := by
   rw [← cosh_dist_origin]
@@ -92,7 +92,7 @@ private theorem kernel_le_four_expProduct (x y : Hyperboloid E) :
     _ = 4 * Real.cosh (dist x y) * (x.time * y.time) := by ring
     _ ≤ 4 * Real.exp (dist x y) * (x.time * y.time) :=
       mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left (GromovBoundary.cosh_le_exp dist_nonneg) (by norm_num))
+        (mul_le_mul_of_nonneg_left (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.cosh_le_exp dist_nonneg) (by norm_num))
         (mul_pos x.time_pos y.time_pos).le
 
 private theorem expProduct_triangle (x y z : Hyperboloid E) :

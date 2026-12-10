@@ -101,7 +101,7 @@ private theorem exists_partialDiffeomorph_level_rectification
     rw [hbase u hu, hbase v hv] at he
     exact Prod.ext rfl (hβinj hu hv he)
   obtain ⟨C, hKC, hCF⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hF hK hne hFi
   have hHid : EqOn (fun p => (f (F p), p.2)) id K := by
     rintro ⟨t, u⟩ ⟨ht, hu⟩
@@ -110,7 +110,7 @@ private theorem exists_partialDiffeomorph_level_rectification
     change (f (F (a, u)), u) = (a, u)
     rw [hbase u hu, hlevel u hu]
   obtain ⟨A, hKA, hAH⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hH hK hne (by intro p hp q hq he; simpa only [hHid hp, hHid hq, id_eq] using he)
   have hAK (p : ℝ × ℝ) (hp : p ∈ K) : A p = p := (congrFun hAH p).trans (hHid hp)
   have hAiK (p : ℝ × ℝ) (hp : p ∈ K) : A.symm p = p := by
@@ -137,7 +137,7 @@ private theorem exists_partialDiffeomorph_level_rectification
     subst t
     exact ⟨hKΨ ⟨rfl, hu⟩, by change Ψ (a, u) ∈ O; rw [hΨbase u hu]; exact hβO ⟨u, hu, rfl⟩⟩
   obtain ⟨D, hDs, hDt, hDΨ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (f := Ψ) (U := W) (fun p => Ψ.isLocalDiffeomorphAt _ _ _ p.property.1) hW
     (hne.mono hKW) (Ψ.toPartialEquiv.injOn.mono inter_subset_left)
   refine ⟨D, hDs ▸ hKW, ?_, ?_, ?_, ?_⟩

@@ -125,10 +125,10 @@ theorem exists_blockLift (i : Fin F.count) (φ : CuspHalfSpace → M.Carrier)
     rw [← hb p hp, ← hL'v p hp]; rfl
   refine ⟨L', hL', hb', fun t => ?_, ?_, ?_⟩
   · exact (hL'v _ (hzd t)).trans (hside t)
-  · exact Manifold.isEmbedding_lift (W₀ := NoCuts.carrier M)
+  · exact Manifold.isEmbedding_lift (W₀ := Geometrization.carrier M)
       (cutPieceMap (cutPresentation M F).toTorusDecomposition j) L' φ
       (contMDiff_cutPieceMap _ j) hL' hb' hφe
-  · exact Manifold.immersion_lift (W₀ := NoCuts.carrier M)
+  · exact Manifold.immersion_lift (W₀ := Geometrization.carrier M)
       (cutPieceMap (cutPresentation M F).toTorusDecomposition j) L' φ
       (contMDiff_cutPieceMap _ j) hL' hb' hφi
 
@@ -191,7 +191,7 @@ theorem nearlyCuspidal_of_collars
     (hsm : ∀ i, ContMDiffOn halfCollarModel (𝓡 3) ∞ (φ i) cuspDomain)
     (hemb : ∀ i, _root_.Topology.IsEmbedding (fun p : cuspDomain => φ i p))
     (himm : ∀ i, ∀ p ∈ cuspDomain, Function.Injective (mfderiv halfCollarModel (𝓡 3) (φ i) p))
-    (herr : ∀ i, cuspMetricErrorBound (W := NoCuts.carrier M) g K δ (H i) (φ i))
+    (herr : ∀ i, cuspMetricErrorBound (W := Geometrization.carrier M) g K δ (H i) (φ i))
     (hdiam : ∀ i (x y : Torus), riemannianEDistOf (H i).torusMetric x y ≤ ENNReal.ofReal D₀) :
     Nonempty (NearlyCuspidalBoundary ((cutPresentation M F).toTorusDecomposition.component j)
       (Geometry.Metric.Pullback.cutMetric g (cutPresentation M F).toTorusDecomposition j) K
@@ -233,7 +233,7 @@ theorem nearlyCuspidal_of_collars
     obtain ⟨i, -⟩ := hcover x hx
     exact ⟨i⟩
   exact ncb_of_lifts D₀ hD₀ (fun i : ownedIdx F j => H i.1) L' hsm' hemb' himm'
-    (fun i => cuspMetricErrorBound_transfer (W₀ := NoCuts.carrier M) g
+    (fun i => cuspMetricErrorBound_transfer (W₀ := Geometrization.carrier M) g
       (cutPieceMap (cutPresentation M F).toTorusDecomposition j) (contMDiff_cutPieceMap _ j)
       (Geometry.Metric.Pullback.cutMetric g (cutPresentation M F).toTorusDecomposition j)
       (Geometry.Metric.Pullback.isInducedCutMetric_cutMetric g _ j) K δ (H i.1) (L' i) (φ i.1) (hsm' i) (hb' i)
@@ -261,7 +261,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
@@ -270,7 +270,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem ncb_stage {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     (D : TruncatedCutData B.toCores t)
@@ -324,7 +324,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
@@ -333,7 +333,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem ncb_slice {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     (D : TruncatedCutData B.toCores t)
@@ -346,7 +346,7 @@ theorem ncb_slice {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.
     (hdiam : ∀ (c : Fin B.toCores.count) (q : Fin (D.base c).count) (x y : Torus),
       riemannianEDistOf ((D.truncation c).cusp q).torusMetric x y ≤
         ENNReal.ofReal (Real.exp (-D.level / 2) * Dm))
-    {Q : OrientedThreeStage.{u}} (h : postStage F.observation t = Q) (m : Q.Metric)
+    {Q : EventData.OrientedThreeStage.{u}} (h : postStage F.observation t = Q) (m : Q.Metric)
     (hm : HEq (postMetric F.observation t) m)
     (C : ConnectedComponents Q.Carrier)
     (dec : TorusDecomposition (Q.toClosedOrientedManifold.component C))
@@ -355,7 +355,7 @@ theorem ncb_slice {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.
       Disjoint
         ((fun x => ((dec.reconstruction.val (dec.boundary.quotientMap x)).val : Q.Carrier)) ''
           (dec.carrier.pieceInterior (dec.components.piece i) : Set _))
-        ((fun x => cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) h)
+        ((fun x => cast (congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier) h)
             (B.toCores.map c t ht ((D.truncation c).inclusion x))) ''
           ((D.truncation c).core.interior : Set _)))
     (hne : (dec.component i).model.boundary (dec.component i).Carrier ≠ ∅) :
@@ -388,8 +388,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
 open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
@@ -398,7 +398,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem eventually_nearlyCuspidalBoundary_of_bufferedPersistentCores {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem eventually_nearlyCuspidalBoundary_of_bufferedPersistentCores {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (B : BufferedPersistentCores F (K + 4))

@@ -29,7 +29,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -140,7 +140,7 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
   have hf : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ f :=
     AddCircle.isSmoothEmbedding_diffeomorphCircle_plane
   obtain ⟨Φ, hΦ, hΦi, hΦ0, htrack, Kc, -, hKc, hfix⟩ :=
-    DifferentialGeometry.Topology.PeriodicCurve.exists_compactly_supported_ambient_isotopy_of_increasing_lift
+    DifferentialGeometry.Topology.Embedding.exists_compactly_supported_ambient_isotopy_of_increasing_lift
       hf hF hper hpos isOpen_compl_singleton
       (show range f ⊆ ({0} : Set ℂ)ᶜ from by
         rintro _ ⟨θ, rfl⟩
@@ -367,7 +367,7 @@ theorem det_mfderiv_closedDiskConjReflection_center :
 theorem closedDiskConjReflection_not_preservesOrientation (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2) :
     ¬ closedDiskConjReflection.preservesOrientation o o := by
   intro h
-  have hpos := (preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o (closedCellCenter 2)
+  have hpos := (SolidTorus.preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o (closedCellCenter 2)
     closedDiskConjReflection_center).mp h
   rw [det_mfderiv_closedDiskConjReflection_center] at hpos
   norm_num at hpos

@@ -13,18 +13,18 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem CurveMap.IsSolutionOn.exists_reparametrization_parabolic_equation
+theorem exists_reparametrization_parabolic_equation
     {c : CurveMap M} {g : ℝ → SmoothRiemannianMetric I M}
-    {D : RealTimeInterval} {b : ℝ} (hb : 0 < b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {b : ℝ} (hb : 0 < b)
     (hc : c.IsSolutionOn (I := I) g (Icc 0 b))
-    (hG : MetricFamilySmoothOn D g) (hJD : Icc (0 : ℝ) b ⊆ D.regular) :
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (hJD : Icc (0 : ℝ) b ⊆ D.regular) :
     ∃ τ > 0, τ ≤ b ∧ ∃ P : CircleReparametrization (Icc 0 τ),
       (∀ z, P.map 0 z = z) ∧
         let d : CurveMap M := fun z t => c (P.map t z) t
@@ -104,7 +104,7 @@ theorem CurveMap.IsSolutionOn.exists_reparametrization_parabolic_equation
   exact (hc.mono_Icc le_rfl hτb hτ).parabolic_equation_reparam
     P h (uniqueDiffOn_Icc hτ) hinner hparametric
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn
 
 end
 
@@ -114,18 +114,18 @@ open Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem CurveMap.IsSolutionOn.exists_reparametrization_parabolic_equation_on_Icc
+theorem exists_reparametrization_parabolic_equation_on_Icc
     {c : CurveMap M} {g : ℝ → SmoothRiemannianMetric I M}
-    {D : RealTimeInterval} {a b : ℝ} (hab : a < b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (hab : a < b)
     (hc : c.IsSolutionOn (I := I) g (Icc a b))
-    (hG : MetricFamilySmoothOn D g) (hJD : Icc a b ⊆ D.regular) :
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (hJD : Icc a b ⊆ D.regular) :
     ∃ τ > 0, a + τ ≤ b ∧ ∃ P : CircleReparametrization (Icc a (a + τ)),
       (∀ z, P.map a z = z) ∧
         let d : CurveMap M := fun z t => c (P.map t z) t
@@ -185,6 +185,6 @@ theorem CurveMap.IsSolutionOn.exists_reparametrization_parabolic_equation_on_Icc
       neg_add_cancel_right] at h ⊢
     exact h
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.IsSolutionOn
 
 end

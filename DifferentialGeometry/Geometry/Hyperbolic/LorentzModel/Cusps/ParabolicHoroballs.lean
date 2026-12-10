@@ -8,18 +8,20 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ParabolicRegions
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
 
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+
 @[expose] public section
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.ParabolicHoroballs
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary
-open Busemann BusemannCocycle BoundaryFixedPoints BoundaryStabilizer
-open Horospherical MobiusBoundary TranslationLattices ParabolicRegions
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations TranslationLattices ParabolicRegions
 
 variable {m : ℕ}
 

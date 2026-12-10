@@ -31,22 +31,22 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-theorem BaseMorseData.f_projection_eq_zero_iff (F : CircleFibration C U) (D : BaseMorseData F.base)
+theorem BaseMorseData.f_projection_eq_zero_iff (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
     (x : U) : D.f (F.projection x) = 0 ↔ C.model.IsBoundaryPoint x.val := by
   rw [D.eq_zero_iff]
   exact (_root_.DifferentialGeometry.Topology.Fibration.isBoundaryPoint_iff_isBoundaryPoint_projection
-      (IE := C.model) (IB := SurfaceModel.model F.base.kind) (IF := 𝓡 1)
+      (IE := C.model) (IB := Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (IF := 𝓡 1)
       (E := U) (B := F.base.Carrier) (π := F.projection)
       (V := F.neighborhood (F.projection x)) (Φ := F.trivialization (F.projection x))
       (F.projection_trivialization (F.projection x)) (F.mem_neighborhood (F.projection x))).symm.trans
     (C.model.isBoundaryPoint_iff_isBoundaryPoint_val (u := U) (x := x))
 
-theorem LiftedBicollar.lt_one_of_lt_width {F : CircleFibration C U}
-    {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+theorem LiftedBicollar.lt_one_of_lt_width {F : Geometrization.GraphPresentation.CircleFibration C U}
+    {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (Circle × ℝ) F.base.Carrier ∞} (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1})
     (L : LiftedBicollar F c) {s : ℝ} (hs : |s| < L.width) : -1 < s ∧ s < 1 := by
   have h := L.mem_source 1 L.reach (by rw [abs_of_pos (L.width_pos.trans L.width_lt_reach)])
@@ -55,8 +55,8 @@ theorem LiftedBicollar.lt_one_of_lt_width {F : CircleFibration C U}
   have h3 := L.width_lt_reach
   constructor <;> linarith [abs_lt.mp hs]
 
-theorem LiftedBicollar.f_projection_flow {F : CircleFibration C U} (D : BaseMorseData F.base)
-    {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+theorem LiftedBicollar.f_projection_flow {F : Geometrization.GraphPresentation.CircleFibration C U} (D : BaseMorseData F.base)
+    {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (Circle × ℝ) F.base.Carrier ∞} (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) {ℓ : ℝ}
     (hf : ∀ t s, -1 < s → s < 1 → D.f (c (t, s)) = ℓ + D.κ * s) (L : LiftedBicollar F c)
     {x : U} {θ : Circle} {s r : ℝ} (hx : F.projection x = c (θ, s)) (hs : |s| < L.width)
@@ -72,17 +72,17 @@ theorem LiftedBicollar.f_projection_flow {F : CircleFibration C U} (D : BaseMors
     (c := fun q : Circle × ℝ => c q) (θ := θ) (x := x) (s := s) (r := r) (κ := D.κ)
     L.projection_flow hx (L.baseFlow_apply θ s r hs hsr) hf'
 
-theorem BaseMorseData.mfderiv_f_projection_ne_zero (F : CircleFibration C U)
+theorem BaseMorseData.mfderiv_f_projection_ne_zero (F : Geometrization.GraphPresentation.CircleFibration C U)
     (D : BaseMorseData F.base) {x : U} (hx : D.f (F.projection x) ≤ D.level 0) :
     mfderiv C.model 𝓘(ℝ, ℝ) (fun y => D.f (F.projection y)) x ≠ 0 := by
   intro h
   have hc : mfderiv C.model 𝓘(ℝ, ℝ) (fun y => D.f (F.projection y)) x =
-      (mfderiv (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) D.f (F.projection x)).comp
-        (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection x) :=
+      (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) D.f (F.projection x)).comp
+        (mfderiv C.model (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.projection x) :=
     mfderiv_comp x (D.smooth.mdifferentiableAt (by simp)) (F.smooth.mdifferentiableAt (by simp))
   apply D.mfderiv_ne_zero_of_le hx
   ext v
-  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration.surjective_mfderiv_projection F x v
+  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration.surjective_mfderiv_projection F x v
   have h1 := congrArg (fun L => L w) (hc.symm.trans h)
   simpa using h1
 
@@ -246,7 +246,7 @@ end NormalField
 
 section PortSetup
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   (D : BaseMorseData F.base)
 
 def portHeight (x : U) : ℝ := D.f (F.projection x)
@@ -267,19 +267,19 @@ theorem isInteriorPoint_of_portHeight_pos {x : U} (hx : 0 < portHeight F D x) :
 
 theorem isCompact_portHeight (α β : ℝ) :
     IsCompact {x : U | portHeight F D x ∈ Icc α β} :=
-  CircleFibration.isCompact_preimage F (isClosed_Icc.preimage D.smooth.continuous)
+  Geometrization.GraphPresentation.CircleFibration.isCompact_preimage F (isClosed_Icc.preimage D.smooth.continuous)
 
 theorem mfderiv_portHeight_ne_zero_of {x : U}
-    (hx : mfderiv (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) D.f (F.projection x) ≠ 0) :
+    (hx : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) D.f (F.projection x) ≠ 0) :
     mfderiv C.model 𝓘(ℝ, ℝ) (portHeight F D) x ≠ 0 := by
   intro h
   have hc : mfderiv C.model 𝓘(ℝ, ℝ) (portHeight F D) x =
-      (mfderiv (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) D.f (F.projection x)).comp
-        (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection x) :=
+      (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) D.f (F.projection x)).comp
+        (mfderiv C.model (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.projection x) :=
     mfderiv_comp x (D.smooth.mdifferentiableAt (by simp)) (F.smooth.mdifferentiableAt (by simp))
   apply hx
   ext v
-  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration.surjective_mfderiv_projection F x v
+  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration.surjective_mfderiv_projection F x v
   exact congrArg (fun L => L w) (hc.symm.trans h)
 
 theorem mfderiv_portHeight_ne_zero {x : U} (hx : portHeight F D x < D.level 0 + 2 * D.κ) :
@@ -586,7 +586,7 @@ theorem contMDiff_portBump (hsrc : e.source = halfCollarSource) {a M : ℝ} (ha 
     filter_upwards [hK.isOpen_compl.mem_nhds hxK] with y hy
     exact portBump_eq_zero_of_not_mem e ha hy
 
-variable (F : CircleFibration C U) (D : BaseMorseData F.base)
+variable (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
 
 def portField (a M : ℝ) (z : ℝ → ℝ) (V : (x : U) → TangentSpace C.model x) (x : U) :
     TangentSpace C.model x :=
@@ -672,7 +672,7 @@ section FieldDerivative
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
-  (F : CircleFibration C U) (D : BaseMorseData F.base)
+  (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
 
 def heightRate (x : U) (v : TangentSpace C.model x) : ℝ :=
   mfderiv C.model 𝓘(ℝ, ℝ) (portHeight F D) x v
@@ -778,7 +778,7 @@ section CollarConstants
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
-  (F : CircleFibration C U) (D : BaseMorseData F.base)
+  (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
 
 theorem portHeight_collar_zero
     (hb : ∀ t, C.model.IsBoundaryPoint (e (t, halfZero)).val) (t : Torus) :
@@ -870,8 +870,8 @@ end CollarConstants
 
 section LiftGenerator
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} {F : CircleFibration C U}
-  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} {F : Geometrization.GraphPresentation.CircleFibration C U}
+  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞} (L : LiftedBicollar F c)
 
 def liftGenerator (x : U) : TangentSpace C.model x :=
@@ -1001,8 +1001,8 @@ theorem bandProfile_eq_zero {w s : ℝ} (hw : 0 < w) (hs : w ≤ |s|) : bandProf
   · rw [Real.smoothTransition.zero_of_nonpos (x := (w - s) / (w / 2))
       (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), zero_mul]
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
-  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
+  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞)
 
 open Classical in
@@ -1057,7 +1057,7 @@ theorem contMDiff_bandCutoff (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) {w : �
   by_cases hx : F.projection x ∈ c.target
   · have h1 : ContMDiffAt C.model 𝓘(ℝ, ℝ) ∞
         (fun y => bandProfile w (c.symm (F.projection y)).2) x := by
-      have hs : ContMDiffAt (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ c.symm
+      have hs : ContMDiffAt (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ c.symm
           (F.projection x) := c.contMDiffOn_invFun.contMDiffAt (c.open_target.mem_nhds hx)
       exact (contDiff_bandProfile w).contMDiff.contMDiffAt.comp x
         (contMDiffAt_snd.comp x (hs.comp x (F.smooth x)))
@@ -1087,8 +1087,8 @@ section PortVectorField
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
-  (F : CircleFibration C U) (D : BaseMorseData F.base)
-  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+  (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
+  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞} (L : LiftedBicollar F c)
 
 theorem exists_of_portBump_ne_zero {a M : ℝ} (ha : 0 < a) {x : U} (hx : portBump e a M x ≠ 0) :
@@ -1186,8 +1186,8 @@ section PortVectorFieldRates
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
-  (F : CircleFibration C U) (D : BaseMorseData F.base)
-  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+  (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
+  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞} (L : LiftedBicollar F c)
   {a M a₀ μ ν w : ℝ} {V₀ : (x : U) → TangentSpace C.model x}
 
@@ -1255,8 +1255,8 @@ section PortVectorFieldValues
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
-  (F : CircleFibration C U) (D : BaseMorseData F.base)
-  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+  (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
+  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞} (L : LiftedBicollar F c)
   {a M a₀ μ ν w : ℝ} {V₀ : (x : U) → TangentSpace C.model x}
 
@@ -1343,7 +1343,7 @@ variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
   {Y : (x : U) → TangentSpace C.model x} {Φ : ℝ → U → U}
 
-theorem hasDerivAt_height_flow (F : CircleFibration C U) (D : BaseMorseData F.base)
+theorem hasDerivAt_height_flow (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
     (hΦY : ∀ x, IsMIntegralCurve (fun t => Φ t x) Y) (x : U) (t : ℝ) :
     HasDerivAt (fun t => portHeight F D (Φ t x)) (heightRate F D (Φ t x) (Y (Φ t x))) t := by
   have h := DifferentialGeometry.Manifold.hasDerivWithinAt_scalar_comp_integralCurve
@@ -1351,7 +1351,7 @@ theorem hasDerivAt_height_flow (F : CircleFibration C U) (D : BaseMorseData F.ba
     ((contMDiff_portHeight F D).mdifferentiableAt (x := Φ t x) (by simp))
   exact hasDerivWithinAt_univ.mp h
 
-theorem monotone_height_flow (F : CircleFibration C U) (D : BaseMorseData F.base)
+theorem monotone_height_flow (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
     (hΦY : ∀ x, IsMIntegralCurve (fun t => Φ t x) Y)
     (hr : ∀ x, 0 ≤ heightRate F D x (Y x)) (x : U) :
     Monotone fun t => portHeight F D (Φ t x) := by
@@ -1532,7 +1532,7 @@ variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
     Y (e (p, Manifold.halfSpaceOneLift s)) =
       collarNormalField e (e (p, Manifold.halfSpaceOneLift s)))
   (hint : ∀ p s, a < s → s < b → C.model.IsInteriorPoint (e (p, Manifold.halfSpaceOneLift s)))
-  (ha : 0 < a) (hab : 2 * a < b) {F : CircleFibration C U} {D : BaseMorseData F.base}
+  (ha : 0 < a) (hab : 2 * a < b) {F : Geometrization.GraphPresentation.CircleFibration C U} {D : BaseMorseData F.base}
   (hmono : ∀ x, Monotone fun t => portHeight F D (Φ t x)) {a₁ μ : ℝ} (ha₁ : 2 * a < a₁)
   (ha₁b : a₁ < b) (hμ₁ : ∀ p, μ ≤ portHeight F D (e (p, Manifold.halfSpaceOneLift a₁)))
   (hμ₂ : ∀ p, portHeight F D (e (p, Manifold.halfSpaceOneLift (2 * a))) < μ)
@@ -2044,8 +2044,8 @@ end PieceOpen
 section TopIdentity
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-  {F : CircleFibration C U} (D : BaseMorseData F.base)
-  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+  {F : Geometrization.GraphPresentation.CircleFibration C U} (D : BaseMorseData F.base)
+  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞} (L : LiftedBicollar F c)
   (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1})
   (hcf : ∀ t s, -1 < s → s < 1 → D.f (c (t, s)) = D.level 0 + D.κ * s)
@@ -2167,7 +2167,7 @@ section PortArrival
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
-  {F : CircleFibration C U} (D : BaseMorseData F.base)
+  {F : Geometrization.GraphPresentation.CircleFibration C U} (D : BaseMorseData F.base)
 
 theorem exists_rate_lower_bound {Y : (x : U) → TangentSpace C.model x}
     (hY : ContMDiff C.model C.model.tangent ∞ (fun x => (⟨x, Y x⟩ : TangentBundle C.model U)))
@@ -2267,21 +2267,21 @@ section PortPiece
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-def collarRegion (F : CircleFibration C U) (D : BaseMorseData F.base)
+def collarRegion (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
     (c₀ : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞) :
     Set C.Carrier :=
   connectedComponentIn {y | ∃ h : y ∈ U, D.f (F.projection ⟨y, h⟩) ≤ D.level 0}
     (c₀ (1, halfZero))
 
-def topPoint {B : CompactSurface} (D : BaseMorseData B) [Fact (0 < D.level 0)] :
+def topPoint {B : Geometrization.GraphPresentation.CompactSurface} (D : BaseMorseData B) [Fact (0 < D.level 0)] :
     Icc (0 : ℝ) (D.level 0) :=
   ⟨D.level 0, (Fact.out : 0 < D.level 0).le, le_rfl⟩
 
 theorem exists_portPiece
     (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
-    (hsrc : e.source = halfCollarSource) {F : CircleFibration C U} (D : BaseMorseData F.base)
+    (hsrc : e.source = halfCollarSource) {F : Geometrization.GraphPresentation.CircleFibration C U} (D : BaseMorseData F.base)
     [Fact (0 < D.level 0)]
-    {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+    {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (Circle × ℝ) F.base.Carrier ∞} (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1})
     (hcf : ∀ t s, -1 < s → s < 1 → D.f (c (t, s)) = D.level 0 + D.κ * s)
     (L : LiftedBicollar F c) {Y : (x : U) → TangentSpace C.model x} {Φ : ℝ → U → U}
@@ -2519,12 +2519,12 @@ section OldPortCollarPiece
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F.base)
+theorem exists_oldPortCollarPiece (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
     [Fact (0 < D.level 0)]
     (c₀ : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hsrc : c₀.source = halfCollarSource) (hb : ∀ t, C.model.IsBoundaryPoint (c₀ (t, halfZero)))
     (hown : c₀.target ⊆ U)
-    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind) (Circle × ℝ)
+    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ)
       F.base.Carrier ∞) (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1})
     (hcf : ∀ t s, -1 < s → s < 1 → D.f (c (t, s)) = D.level 0 + D.κ * s)
     (htie : ∃ (θ₀ : Circle) (x : U), F.projection x = c (θ₀, 0) ∧ x.val ∈ collarRegion F D c₀)
@@ -2677,4 +2677,4 @@ theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F
 
 end OldPortCollarPiece
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

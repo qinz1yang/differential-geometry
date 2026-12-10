@@ -4,19 +4,18 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzen
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,53 +29,53 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ 
 
 omit [BoundarylessManifold I M] in
 lemma tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner_covariantTensor
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s S).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun =
       - tensorL2Inner (I := I) (M := M) g 0 s
-          (rawTensorConnLapSmooth (I := I) g 0 s S).toFun S.toFun :=
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toFun S.toFun :=
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_covariantTensor (I := I) (M := M) g s S S
 
 omit [BoundarylessManifold I M] in
 theorem covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s) :
     tensorL2Norm (I := I) (M := M) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s S).toFun ^ 2 ≤
       tensorL2Norm (I := I) (M := M) g 0 s
-          (rawTensorConnLapSmooth (I := I) g 0 s S).toFun *
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toFun *
         tensorL2Norm (I := I) (M := M) g 0 s S.toFun := by
   have hgreen :
       ‖(covGrad (I := I) (M := M) g 0 s S)‖ ^ 2 =
-        -inner ℝ (rawTensorConnLapSmooth (I := I) g 0 s S) S := by
-    rw [SmoothCcTensor.norm_def, SmoothCcTensor.inner_def]
+        -inner ℝ (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S) S := by
+    rw [Integration.L2.SmoothSections.SmoothCcTensor.norm_def, Integration.L2.SmoothSections.SmoothCcTensor.inner_def]
     rw [tensorL2Norm_sq_toFun (I := I) (M := M) g 0 (s + 1)
       (covGrad (I := I) (M := M) g 0 s S)]
     exact tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner_covariantTensor
       (I := I) (M := M) g s S
   have h :=
     @DifferentialGeometry.Analysis.InnerProductSpace.norm_sq_le_norm_mul_norm_of_inner_eq_neg
-      (SmoothCcTensor g 0 (s + 1))
-      (DifferentialGeometry.Integral.L2.instSeminormedAddCommGroup)
-      (SmoothCcTensor g 0 s)
-      (DifferentialGeometry.Integral.L2.instSeminormedAddCommGroup)
-      (DifferentialGeometry.Integral.L2.instInnerProductSpace)
+      (Integration.L2.SmoothSections.SmoothCcTensor g 0 (s + 1))
+      (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.instSeminormedAddCommGroup)
+      (Integration.L2.SmoothSections.SmoothCcTensor g 0 s)
+      (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.instSeminormedAddCommGroup)
+      (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.instInnerProductSpace)
       (covGrad (I := I) (M := M) g 0 s S) S
-      (rawTensorConnLapSmooth (I := I) g 0 s S) hgreen
-  rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-    SmoothCcTensor.norm_def] at h
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S) hgreen
+  rw [Integration.L2.SmoothSections.SmoothCcTensor.norm_def, Integration.L2.SmoothSections.SmoothCcTensor.norm_def,
+    Integration.L2.SmoothSections.SmoothCcTensor.norm_def] at h
   exact h
 
 omit [BoundarylessManifold I M] in
 theorem secondCovGrad_l2NormSq_le_of_cross_bound
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g 0 s)
     (Ccross : ℝ) (hCcross : 0 ≤ Ccross)
     (hcross :
       -tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-            (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
                 (covGrad (I := I) (M := M) g 0 s S) -
               covGrad (I := I) (M := M) g 0 s
-                (rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
+                (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
             (covGrad (I := I) (M := M) g 0 s S).toFun ≤
         Ccross *
           (tensorL2Norm (I := I) (M := M) g 0 (s + 1)
@@ -89,7 +88,7 @@ theorem secondCovGrad_l2NormSq_le_of_cross_bound
           (covGrad (I := I) (M := M) g 0 s S)).toFun ^ 2 ≤
       (2 + 2 * Ccross) *
         (tensorL2Norm (I := I) (M := M) g 0 s
-            (rawTensorConnLapSmooth (I := I) g 0 s S).toFun ^ 2 +
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toFun ^ 2 +
           tensorL2Norm (I := I) (M := M) g 0 s S.toFun ^ 2) := by
   classical
   set nHess : ℝ := tensorL2Norm (I := I) (M := M) g 0 (s + 1 + 1)
@@ -98,7 +97,7 @@ theorem secondCovGrad_l2NormSq_le_of_cross_bound
   set nGrad : ℝ := tensorL2Norm (I := I) (M := M) g 0 (s + 1)
     (covGrad (I := I) (M := M) g 0 s S).toFun with hnGrad_def
   set nLap : ℝ := tensorL2Norm (I := I) (M := M) g 0 s
-    (rawTensorConnLapSmooth (I := I) g 0 s S).toFun with hnLap_def
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toFun with hnLap_def
   set nS : ℝ := tensorL2Norm (I := I) (M := M) g 0 s S.toFun with hnS_def
   have : 0 ≤ nGrad := tensorL2Norm_nonneg (I := I) (M := M) g 0 (s + 1) _
   have : 0 ≤ nLap := tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
@@ -107,10 +106,10 @@ theorem secondCovGrad_l2NormSq_le_of_cross_bound
       nHess ^ 2 =
         nLap ^ 2 -
           tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-            (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
                 (covGrad (I := I) (M := M) g 0 s S) -
               covGrad (I := I) (M := M) g 0 s
-                (rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
+                (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
             (covGrad (I := I) (M := M) g 0 s S).toFun := by
     rw [hnHess_def, hnLap_def]
     exact weitzenbock_integrated_covGrad_l2_normSq (I := I) (M := M) g s S
@@ -120,10 +119,10 @@ theorem secondCovGrad_l2NormSq_le_of_cross_bound
   have hstep1 : nHess ^ 2 ≤ nLap ^ 2 + Ccross * (nGrad ^ 2 + nS * nGrad) := by
     have hcross' :
         - tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-              (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+              (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
                   (covGrad (I := I) (M := M) g 0 s S) -
                 covGrad (I := I) (M := M) g 0 s
-                  (rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
+                  (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toFun
               (covGrad (I := I) (M := M) g 0 s S).toFun ≤
           Ccross * (nGrad ^ 2 + nS * nGrad) := by
       rw [hnGrad_def, hnS_def]; exact hcross

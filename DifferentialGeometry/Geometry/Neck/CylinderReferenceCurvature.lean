@@ -42,7 +42,7 @@ theorem sqrt_inner_ricciSharp_cylinderReferenceMetric_le {s : ℝ} (hs : s ≤ 0
   calc
     _ = Real.sqrt (g.inner y ((2 * (1 - s))⁻¹ • u) ((2 * (1 - s))⁻¹ • u)) := by rw [he]
     _ = |(2 * (1 - s))⁻¹| * Real.sqrt (g.inner y u u) :=
-      DifferentialGeometry.Geometry.Riemannian.sqrt_inner_smul g y _ u
+      DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul g y _ u
     _ ≤ (1 / 2) * Real.sqrt (g.inner y v v) :=
       mul_le_mul hcoef hn (Real.sqrt_nonneg _) (by norm_num)
 

@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] {M : Type u} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_component_ae_limit_chart_energy_density_le
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -60,7 +60,7 @@ theorem exists_component_ae_limit_chart_energy_density_le
         let e := Complex.orthonormalBasisOneI.repr.symm
         ∃ hw : ∀ i, ∀ k : Fin m,
             DeGiorgi.MemW1pWitness 2 (fun x => P i (v (e x)) k) (ball 0 1),
-          let D := chartPartitionEnergyDensity gC L Φ (fun i => χ i)
+          let D := Analysis.Sobolev.Manifold.ChartEnergy.chartPartitionEnergyDensity gC L Φ (fun i => χ i)
             ρ.toPartitionOfUnity (fun x => v (e x)) hw
           (∀ x, 0 ≤ D x) ∧ Integrable D (volume.restrict (ball 0 1)) ∧
             (∫ x in ball 0 1, D x) ≤ b := by

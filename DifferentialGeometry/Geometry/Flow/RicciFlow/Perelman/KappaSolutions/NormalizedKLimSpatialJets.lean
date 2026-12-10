@@ -10,8 +10,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -21,32 +20,32 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
 
-local instance normalizedJetsTopology {D : RealTimeInterval}
+local instance normalizedJetsTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance normalizedJetsCharted {D : RealTimeInterval}
+local instance normalizedJetsCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance normalizedJetsSmooth {D : RealTimeInterval}
+local instance normalizedJetsSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance normalizedJetsC1 {D : RealTimeInterval}
+local instance normalizedJetsC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance normalizedJetsT2 {D : RealTimeInterval}
+local instance normalizedJetsT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance normalizedJetsSigma {D : RealTimeInterval}
+private local instance normalizedJetsSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance normalizedJetsTangentT2 {D : RealTimeInterval}
+private local instance normalizedJetsTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
 theorem exists_normalized_klim_spatial_jet_constants
     (hdim : Module.finrank ℝ E = 3) (kappa : ℝ) :
     ∃ K : ℝ → ℝ, (∀ A, 0 < K A) ∧
-      ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A : ℝ, 0 ≤ A → ∀ s : ℝ, s ≤ 0 → ∀ m : ℕ, ∀ y : F.M,
           riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
             ENNReal.ofReal A →
-          curvDerivNorm (I := I) m (F.S.metric s) y ≤
+          CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (F.S.metric s) y ≤
             shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A := by
   obtain ⟨C, hC, hbound⟩ :=
     exists_normalized_klim_local_curvature_constants (I := I) hdim kappa
@@ -63,7 +62,7 @@ theorem exists_normalized_klim_spatial_jet_constants
   have hacar : s - 1 ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using ha
   have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric (s - 1)) :=
-    ⟨MetricComplete.complete (I := I) (F.atTime (I := I) (s - 1))
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (F.atTime (I := I) (s - 1))
       (hK.complete (s - 1) hacar)⟩
   have hball : IsCompact {z : F.M |
       riemannianEDistOf (I := I) (F.S.metric (s - 1)) y z ≤
@@ -73,7 +72,7 @@ theorem exists_normalized_klim_spatial_jet_constants
   have hcurv : ∀ q ∈ Set.Icc (s - 1) s, ∀ z : F.M,
       riemannianEDistOf (I := I) (F.S.metric (s - 1)) y z ≤
         ENNReal.ofReal (Real.sqrt K / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 (F.S.metric q) z ≤ K ^ 2 := by
+          CurvatureOperator.Derivatives.curvDerivNormSq (I := I) 0 (F.S.metric q) z ≤ K ^ 2 := by
     intro q hq z hz
     rw [houter] at hz
     have hterminal := klim_buffered_ball_subset F hK ha hA zero_le_one
@@ -92,11 +91,11 @@ theorem exists_normalized_klim_spatial_jet_constants
   have hcenter : riemannianEDistOf (I := I) (F.S.metric (s - 1)) y y ≤
       ENNReal.ofReal (Real.sqrt K / (2 * Real.sqrt K)) :=
     (riemannianEDistOf_self (I := I) (F.S.metric (s - 1)) y).le.trans bot_le
-  have hb := shi_local_curvDerivNorm_terminal_of_solution_jets F.S F.isSolution
+  have hb := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets F.S F.isSolution
     hK.dimension_ge_two (a := s - 1) (b := s) (K := K) (R := Real.sqrt K)
     (by linarith) hKpos hsqrt hcarrier hregular y hball hcurv
     m s ⟨by linarith, le_rfl⟩ y hcenter
-  change curvDerivNorm (I := I) m (F.S.metric s) y ≤
+  change CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (F.S.metric s) y ≤
     shiLocalUniformBound 3 m K (Real.sqrt K) * K
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
 

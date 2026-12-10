@@ -8,11 +8,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Sphere.TwoHandle
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def firstHandle : Fin sphereAdapted.edges.handleCount :=
   ⟨0, by rw [← sphereCertificate_handleCount, sphereCertificate_twoHandles]; decide⟩
@@ -84,4 +84,4 @@ theorem firstRimFullTarget :
           (sphereCertificate.1.handleCorner firstHandle false)).target) :=
   sphereAdapted.labelled.target_full firstHandle false
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Sphere.TwoHandle
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

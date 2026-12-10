@@ -8,12 +8,12 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -53,7 +53,7 @@ theorem exists_physical_chart_projection_of_small_arcTotalCurvature (c : Product
   have hpq : p ≤ q := hx₀.1.trans hx₀.2
   have hV := c.physical_unitTangent_contMDiff g lambda hlambda hc hi t ht
   have hZ (x : ℝ) (hx : x ∈ Icc p q) : ContDiffAt ℝ 1 Z x :=
-    A.contDiff.contDiffAt.comp x (contDiffAt_chartRepAtBase β ((hV x).of_le (by simp)) (hβ x hx))
+    A.contDiff.contDiffAt.comp x (Connection.ParallelTransport.Derivative.contDiffAt_chartRepAtBase β ((hV x).of_le (by simp)) (hβ x hx))
   have hlow (x : ℝ) (hx : x ∈ Icc p q) : 1 ≤ C * ‖Z x‖ := by
     have h := hlower x hx (V x)
     rw [c.physical_unitTangent_inner_self g lambda hlambda hc hi t ht x,
@@ -120,4 +120,4 @@ theorem exists_physical_chart_projection_of_small_arcTotalCurvature (c : Product
   apply le_trans ((div_le_iff₀ (by positivity : 0 < 2 * C)).mpr ?_) hproj
   nlinarith only [hlen]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

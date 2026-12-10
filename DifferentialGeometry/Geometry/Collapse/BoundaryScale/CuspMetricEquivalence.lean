@@ -9,8 +9,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +52,7 @@ theorem CuspEmbedding.abs_pullback_inner_sub_le {W : CompactCarrier.{u}}
         (mfderiv halfCollarModel W.model e.toFun p w) - e.cusp.metric.inner p v w| ≤
       δ * Real.sqrt (e.cusp.metric.inner p v v) * Real.sqrt (e.cusp.metric.inner p w w) := by
   have h0 := e.metric_error 0 (Nat.zero_le _) p hp
-  change tensor0SFiberNorm e.cusp.metric p 2 (cuspMetricError g e.cusp e.toFun p) ≤ δ at h0
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm e.cusp.metric p 2 (cuspMetricError g e.cusp e.toFun p) ≤ δ at h0
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := halfCollarModel) e.cusp.metric p
   have hb := abs_apply_le_sqrt_normSq0S (I := halfCollarModel) e.cusp.metric p 2 basis hON
     (cuspMetricError g e.cusp e.toFun p) (vec2 v w)

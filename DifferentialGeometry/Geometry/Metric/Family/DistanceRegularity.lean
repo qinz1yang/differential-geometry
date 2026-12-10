@@ -51,8 +51,8 @@ theorem exists_lipschitzOnWith_riemannianEDistOf_toReal_of_le_exp_mul
     (fun t p q => riemannianEDistOf_comm (g t) p q)
     hcmp hx hy hfinite
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lipschitzOnWith_riemannianEDistOf_toReal_of_le_exp_mul_of_contMDiffOn
     (g : ℝ → SmoothRiemannianMetric I M) {a b K : ℝ}
     (hcmp : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ p q : M,

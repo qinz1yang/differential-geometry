@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -63,7 +62,7 @@ theorem pointwise_scalar_ratio_bound :
   constructor <;> linarith only [hfit, hi, neg_abs_le p.val.2, le_abs_self p.val.2]
 
 def pointwiseNormalizedDatum (e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] PointwiseRecentering.E3)
-    (he : sphereDiffeo (n := 2) e spherePoint = p.val.1) :
+    (he : SphereOrthogonalAction.sphereDiffeo (n := 2) e spherePoint = p.val.1) :
     normalizedDatum g (Φ p) d k := by
   have hratio := pointwise_scalar_ratio_bound g Φ hΦ hinj hm q hq hk hηsmall herr p hd hfit
   have hb := scaled_error_lt_of_abs_sub_one_le hη hηsmall hratio
@@ -92,12 +91,12 @@ def pointwiseNormalizedDatum (e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] Pointwi
   convert pointwiseChart_center Φ e p.val.1 he p.val.2 hd hfit hBL using 1
 
 theorem pointwiseNormalizedDatum_map (e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] PointwiseRecentering.E3)
-    (he : sphereDiffeo (n := 2) e spherePoint = p.val.1) :
+    (he : SphereOrthogonalAction.sphereDiffeo (n := 2) e spherePoint = p.val.1) :
     (pointwiseNormalizedDatum g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hd1
       hfit hBL hηd e he).map = pointwiseChart Φ e p.val.2 hfit hBL := rfl
 
 theorem pointwiseNormalizedDatum_retainedSide (e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] PointwiseRecentering.E3)
-    (he : sphereDiffeo (n := 2) e spherePoint = p.val.1) :
+    (he : SphereOrthogonalAction.sphereDiffeo (n := 2) e spherePoint = p.val.1) :
     (pointwiseNormalizedDatum g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hd1
       hfit hBL hηd e he).retainedSide = true := rfl
 
@@ -130,7 +129,7 @@ theorem exists_pointwise_recentering :
         ∀ (p : openCylinder L) (d : ℝ), 0 < d → d < 1 →
         ∀ (hfit : |p.val.2| + d⁻¹ + 1 ≤ B) (hBL : B < L), c * η < d →
           ∃ e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] PointwiseRecentering.E3, LinearMap.det e.toLinearMap = 1 ∧
-            sphereDiffeo (n := 2) e spherePoint = p.val.1 ∧
+            SphereOrthogonalAction.sphereDiffeo (n := 2) e spherePoint = p.val.1 ∧
             ∃ D : normalizedDatum g (Φ p) d k,
               D.map = pointwiseChart Φ e p.val.2 hfit hBL ∧ D.retainedSide = true ∧
               |metricScalarAt g (Φ p) / q - 1| ≤ c * η := by

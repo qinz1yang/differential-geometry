@@ -12,8 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -33,7 +32,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -59,7 +58,7 @@ theorem hessianSec_leviCivita_hasDerivAt
         (leviCivitaConnection_contMDiffCovariantDerivativeLocally (g r)) (f r) (hfs r) x slots)
       ((hessianSec (I := I) (leviCivitaConnection (g t))
           (leviCivitaConnection_contMDiffCovariantDerivativeLocally (g t)) ft hft x -
-        bilinearCovectorComp (I := I) (leviCivitaVariation g t x)
+        TensorField.bilinearCovectorComp (I := I) (leviCivitaVariation g t x)
           (duSec (I := I) (f t) (hfs t) x)) slots) t := by
   exact DifferentialGeometry.Geometry.Connection.hasDerivAt_hessianSec_leviCivita
     g h t hg hgs f hfs ft hft hf ht x slots

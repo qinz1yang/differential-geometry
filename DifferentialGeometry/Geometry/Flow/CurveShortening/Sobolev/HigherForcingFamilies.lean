@@ -20,7 +20,7 @@ open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
 open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (exists_tendsto_forcing_successor_of_coefficient_lift scalarSobolevPiInclusion)
 
-open DifferentialGeometry.Analysis.Parabolic (exists_tendsto_sobolev_principal_coefficient_Lp_top_of_projection)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev (exists_tendsto_sobolev_principal_coefficient_Lp_top_of_projection)
 open DifferentialGeometry.Analysis.Parabolic (exists_continuousOn_selected_coefficient_family)
 
 
@@ -34,13 +34,13 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
+open Analysis.Parabolic.TimeSobolev Analysis.Parabolic.QuasiLinear Analysis.Parabolic.MaximalRegularity
 open AddCircle
 
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.vectorTensorHsNormedSpace
 
 abbrev sobolevForcingSuccessorTendsto.{u_1} : Prop :=
   ∀ {X : Type u_1} {n : ℕ} {l : Filter X}
@@ -53,9 +53,9 @@ abbrev sobolevForcingSuccessorTendsto.{u_1} : Prop :=
     (force : X → timeL2 (CircleHsPi g (Fin n) ((k + 2 : ℕ) : ℝ)) T)
     (W : X → ℝ → CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ))
     (hW : ∀ x, ContinuousOn (W x) (Icc 0 T))
-    (a : X → timeL2 (TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
     (b : X → timeL2 (CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) T)
-    (aTop₁ : X → Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (aTop₁ : X → Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
     (Ch Cl : X → ℝ≥0)
     (hforce : Tendsto force l (𝓝 (force x₀)))
     (hfHigh : Tendsto fHigh l (𝓝 (fHigh x₀)))
@@ -67,17 +67,17 @@ abbrev sobolevForcingSuccessorTendsto.{u_1} : Prop :=
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hdiffusion : ContDiffOn ℝ ∞ diffusion S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
+      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1),
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
         ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by exact_mod_cast (show 1 ≤ k + 3 by omega) : ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let P := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let P := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; linarith : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-    let K := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let K := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
     let R := circleHsPiInclusion g (Fin n)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
@@ -90,11 +90,11 @@ abbrev sobolevForcingSuccessorTendsto.{u_1} : Prop :=
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
     let J₀ := (circleFirstJet (ι := Fin n) g).comp (circleHsPiCongr g (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let Aphys := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let Aphys := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
         (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
     let U := fun x => maximalRegularityDuhamelVectorField hT 0 (force x)
-    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
+    DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
     (∀ x, R (fHigh x) = (f x).val) →
     (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ) →
     (∀ x, (fun t => Aphys (a x t)) =ᵐ[timeMeasure T]
@@ -114,19 +114,19 @@ abbrev sobolevForcingSuccessorTendsto.{u_1} : Prop :=
       (Vnext : X → timeL2 (CircleHsPi g (Fin n) (((k + 3 : ℕ) : ℝ) + 2)) T)
       (Wnext : X → ℝ → CircleHsPi g (Fin n) (((k + 2 : ℕ) : ℝ) + 2)),
       (∀ x, (ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
-        (F := fun _ : Fin n => TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) 2 (fun _ : Fin n => J)).compLpL
+        (E := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
+        (F := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) 2 (fun _ : Fin n => J)).compLpL
         2 (timeMeasure T) (forceNext x) = force x) ∧
       (∀ x, Vnext x = maximalRegularityDuhamelVectorField hT 0 (forceNext x)) ∧
       (∀ x, ContinuousOn (Wnext x) (Icc 0 T)) ∧
       (∀ x t, t ∈ Icc 0 T →
         ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2))
-        (F := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) 2 (fun _ : Fin n => K) (Wnext x t) = W x t) ∧
+        (E := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2))
+        (F := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) 2 (fun _ : Fin n => K) (Wnext x t) = W x t) ∧
       (∀ x, Wnext x =ᵐ[timeMeasure T]
         fun t => ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 (((k + 3 : ℕ) : ℝ) + 2))
-        (F := fun _ : Fin n => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2)) 2 (fun _ : Fin n => P) (Vnext x t)) ∧
+        (E := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 (((k + 3 : ℕ) : ℝ) + 2))
+        (F := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2)) 2 (fun _ : Fin n => P) (Vnext x t)) ∧
       (∀ x, ∀ᵐ t ∂timeMeasure T, ∀ i,
         tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((k + 3 : ℕ) : ℝ) (Vnext x t i) +
           forceNext x t i = scalarHsMul g (k + 3) (by simp) (a x t)
@@ -146,14 +146,14 @@ theorem exists_tendsto_sobolev_forcing_successor_timeShift.{u_1} : sobolevForcin
     (hF := hforce) (hf := hfHigh) (ha := ha) (hb := hb) (hWlim := hWlim)
     (haToplim := haTop₁lim)
     (hcoeffLift := fun Wnext hWnext hWproject hWnextlim =>
-      _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_principal_coefficient_Lp_top_of_projection
+      _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.exists_tendsto_sobolev_principal_coefficient_Lp_top_of_projection
         (X := X) (n := n) (l := l) g k T x₀ σ hσ fref f fHigh W Wnext
         hWnext hfHigh hWnextlim a diffusion drift hdiffusion hS alpha reaction
         hcoeff hf hgood haPhysical hWproject)
     hWU hPDE haTop₁ hCh hCl hChlt hCllt
 
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev
 
 end
 
@@ -162,13 +162,13 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
+open Analysis.Parabolic.TimeSobolev Analysis.Parabolic.QuasiLinear Analysis.Parabolic.MaximalRegularity
 open AddCircle
 
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.vectorTensorHsNormedSpace
 
 abbrev sobolevForcingSuccessorSelectedTendsto.{u_1} : Prop :=
   ∀ {X : Type u_1} {n : ℕ} {l : Filter X}
@@ -183,9 +183,9 @@ abbrev sobolevForcingSuccessorSelectedTendsto.{u_1} : Prop :=
     (forceSelected : X → timeL2 (CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) T)
     (Wselected : X → ℝ → CircleHsPi g (Fin n) (((k + 2 : ℕ) : ℝ) + 2))
     (hW : ∀ x, ContinuousOn (W x) (Icc 0 T))
-    (a : X → timeL2 (TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
     (b : X → timeL2 (CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) T)
-    (aTop₁ : X → Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (aTop₁ : X → Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
     (Ch Cl : X → ℝ≥0)
     (hforce : Tendsto force l (𝓝 (force x₀)))
     (hfHigh : Tendsto fHigh l (𝓝 (fHigh x₀)))
@@ -197,17 +197,17 @@ abbrev sobolevForcingSuccessorSelectedTendsto.{u_1} : Prop :=
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hdiffusion : ContDiffOn ℝ ∞ diffusion S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
+      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1),
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
         ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by exact_mod_cast (show 1 ≤ k + 3 by omega) : ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let P := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let P := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; linarith : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-    let K := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let K := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
     let R := circleHsPiInclusion g (Fin n)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
@@ -220,11 +220,11 @@ abbrev sobolevForcingSuccessorSelectedTendsto.{u_1} : Prop :=
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
     let J₀ := (circleFirstJet (ι := Fin n) g).comp (circleHsPiCongr g (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let Aphys := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let Aphys := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
         (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
     let U := fun x => maximalRegularityDuhamelVectorField hT 0 (force x)
-    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
+    DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
     (∀ x, R (fHigh x) = (f x).val) →
     (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ) →
     (∀ x, (fun t => Aphys (a x t)) =ᵐ[timeMeasure T]
@@ -241,19 +241,19 @@ abbrev sobolevForcingSuccessorSelectedTendsto.{u_1} : Prop :=
       ‖parameterPrincipalOperatorH0Pi (ι := Fin n) g (A (a x t))‖ ≤ Cl x) →
     (∀ x, (Ch x : ℝ) < 1) → (∀ x, (Cl x : ℝ) < 1) →
     (∀ x, (ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
-        (F := fun _ : Fin n => TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) 2 (fun _ : Fin n => J)).compLpL
+        (E := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
+        (F := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) 2 (fun _ : Fin n => J)).compLpL
       2 (timeMeasure T) (forceSelected x) = force x) →
     (∀ x t, t ∈ Icc 0 T →
       ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2))
-        (F := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) 2 (fun _ : Fin n => K) (Wselected x t) = W x t) →
+        (E := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2))
+        (F := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) 2 (fun _ : Fin n => K) (Wselected x t) = W x t) →
     let Vselected := fun x => maximalRegularityDuhamelVectorField hT 0 (forceSelected x)
     (∀ x, ContinuousOn (Wselected x) (Icc 0 T)) ∧
     (∀ x, Wselected x =ᵐ[timeMeasure T]
       fun t => ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 (((k + 3 : ℕ) : ℝ) + 2))
-        (F := fun _ : Fin n => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2)) 2 (fun _ : Fin n => P) (Vselected x t)) ∧
+        (E := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 (((k + 3 : ℕ) : ℝ) + 2))
+        (F := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2)) 2 (fun _ : Fin n => P) (Vselected x t)) ∧
     (∀ x, ∀ᵐ t ∂timeMeasure T, ∀ i,
       tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((k + 3 : ℕ) : ℝ) (Vselected x t i) +
         forceSelected x t i = scalarHsMul g (k + 3) (by simp) (a x t)
@@ -272,13 +272,13 @@ theorem sobolev_forcing_successor_tendsto_timeShift.{u_1} : sobolevForcingSucces
       a b aTop₁ Ch Cl hforce hfHigh ha hb hWlim haTop₁lim diffusion drift hdiffusion hS
       alpha reaction hcoeff hf hgood haPhysical hWU hPDE haTop₁ hCh hCl hChlt hCllt
   let JV := ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
-        (F := fun _ : Fin n => TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) 2 (fun _ : Fin n => J)
+        (E := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
+        (F := fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) 2 (fun _ : Fin n => J)
   have hJV : Function.Injective JV := by
     intro u v huv
     apply PiLp.ext
     intro i
-    apply tensorHsInclusion_injective
+    apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective
       (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
         ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
     exact congrArg (fun z => z i) huv
@@ -292,7 +292,7 @@ theorem sobolev_forcing_successor_tendsto_timeShift.{u_1} : sobolevForcingSucces
     have hp := (hWproject x t ht).trans (hWSelected x t ht).symm
     apply PiLp.ext
     intro i
-    apply tensorHsInclusion_injective
+    apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective
       (by push_cast; linarith only : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
     exact congrArg (fun z => z i) hp
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -308,7 +308,7 @@ theorem sobolev_forcing_successor_tendsto_timeShift.{u_1} : sobolevForcingSucces
   · exact (hWnextlim.congr (Eventually.of_forall heqW)).congr_right (heqW x₀)
 
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev
 
 end
 
@@ -317,13 +317,13 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
+open Analysis.Parabolic.TimeSobolev Analysis.Parabolic.QuasiLinear Analysis.Parabolic.MaximalRegularity
 open AddCircle
 
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.vectorTensorHsNormedSpace
 
 abbrev sobolevSuccessorCoefficientsContinuousOnTimeShift.{u_1} : Prop :=
   ∀ {X : Type u_1} [TopologicalSpace X] {n : ℕ} {D : Set X}
@@ -340,15 +340,15 @@ abbrev sobolevSuccessorCoefficientsContinuousOnTimeShift.{u_1} : Prop :=
     (hdiffusion : ContDiffOn ℝ ∞ diffusion S)
     (hdrift : ContDiffOn ℝ ∞ drift S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
+      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1)
     (F₂ : X → timeL2 (CircleHsPi g (Fin n) ((2 : ℕ) : ℝ)) T)
     (W₂ : X → ℝ → CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1))
     (W₃ : X → ℝ → CircleHsPi g (Fin n) ((3 : ℕ) : ℝ))
-    (a₂ : X → timeL2 (TensorHs g 0 0 ((2 : ℕ) : ℝ)) T)
+    (a₂ : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((2 : ℕ) : ℝ)) T)
     (b₂ : X → timeL2 (CircleHsPi g (Fin n) ((2 : ℕ) : ℝ)) T)
-    (aTop₁ : X → Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (aTop₁ : X → Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
     (force : X → timeL2 (CircleHsPi g (Fin n) ((k + 2 : ℕ) : ℝ)) T)
     (W : X → ℝ → CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ))
     (hforceCont : ContinuousOn force D)
@@ -359,11 +359,11 @@ abbrev sobolevSuccessorCoefficientsContinuousOnTimeShift.{u_1} : Prop :=
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
     let J₀ := (circleFirstJet (ι := Fin n) g).comp (circleHsPiCongr g (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ))
-    let E₁ := tensorHsCongrL g 0 0
+    let E₁ := Tensor.SobolevScale.Basic.tensorHsCongrL g 0 0
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
+    DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
     (∀ x, circleHsPiInclusion g (Fin n)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         ((1 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2) (H x) = (f x).val) →
@@ -397,23 +397,23 @@ abbrev sobolevSuccessorCoefficientsContinuousOnTimeShift.{u_1} : Prop :=
     (∀ x t, t ∈ Icc 0 T → circleHsPiInclusion g (Fin n)
       (by exact_mod_cast (show 3 ≤ k + 3 by omega) :
         ((3 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ)) (W x t) = W₃ x t) →
-    ∃ (a : X → timeL2 (TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
+    ∃ (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
       (b : X → timeL2 (CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) T),
       let U := fun x => maximalRegularityDuhamelVectorField hT 0 (force x)
       let L := circleHsPiInclusion g (Fin n)
         (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
           ((1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
-      let K := tensorHsInclusion (g := g) (r := 0) (s := 0)
+      let K := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
-      let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+      let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
           ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-      let P := tensorHsInclusion (g := g) (r := 0) (s := 0)
+      let P := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-      let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+      let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by exact_mod_cast (show 1 ≤ k + 3 by omega) :
           ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-      let Aphys := tensorHsInclusion (g := g) (r := 0) (s := 0)
+      let Aphys := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
           (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
       (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ) ∧
@@ -440,21 +440,21 @@ theorem exists_sobolev_successor_coefficients_continuousOn_timeShift.{u_1} : sob
   let L := circleHsPiInclusion g (Fin n)
     (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
       ((1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
-  let K := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let K := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by push_cast; linarith only : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
-  let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
       ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-  let P := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let P := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-  let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by exact_mod_cast (show 1 ≤ k + 3 by omega) :
       ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
   have hLW (x : X) (t : ℝ) (ht : t ∈ Icc 0 T) : L (W x t) = W₂ x t := by
     rw [← hW₃₂ x t ht, ← hWW₃ x t ht]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hgood (x : X) : -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧
       ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ := by
@@ -486,11 +486,11 @@ theorem exists_sobolev_successor_coefficients_continuousOn_timeShift.{u_1} : sob
     filter_upwards [hWU x] with t ht
     intro i
     exact congrArg (fun z => z i) ht
-  let Aphys := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let Aphys := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
       (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-  have hE₁A (v : TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) : E₁ (Aphys v) = A v := by
-    have h := tensorHsCongrL_incl (g := g) (r := 0) (s := 0)
+  have hE₁A (v : Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) : E₁ (Aphys v) = A v := by
+    have h := Tensor.SobolevScale.Basic.tensorHsCongrL_incl (g := g) (r := 0) (s := 0)
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
       (rfl : ((k + 3 : ℕ) : ℝ) = ((k + 3 : ℕ) : ℝ))
       (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
@@ -498,7 +498,7 @@ theorem exists_sobolev_successor_coefficients_continuousOn_timeShift.{u_1} : sob
       (by exact_mod_cast (show 1 ≤ k + 3 by omega) :
         ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
     simpa only [E₁, Aphys, A, ContinuousLinearMap.comp_apply,
-      tensorHsCongrL_refl, ContinuousLinearMap.id_apply] using congrArg (fun L => L v) h
+      Tensor.SobolevScale.Basic.tensorHsCongrL_refl, ContinuousLinearMap.id_apply] using congrArg (fun L => L v) h
   have haTop (x : X) : aTop₁ x =ᵐ[timeMeasure T] fun t => A (a x t) := by
     filter_upwards [haTop₁ x, haPhysical x, ae_restrict_mem measurableSet_Icc]
       with t hat hpt htt
@@ -544,15 +544,15 @@ abbrev sobolevForcingSuccessorContinuousOnTimeShift.{u_1} : Prop :=
     (hdiffusion : ContDiffOn ℝ ∞ diffusion S)
     (hdrift : ContDiffOn ℝ ∞ drift S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
+      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1)
     (F₂ : X → timeL2 (CircleHsPi g (Fin n) ((2 : ℕ) : ℝ)) T)
     (W₂ : X → ℝ → CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1))
     (W₃ : X → ℝ → CircleHsPi g (Fin n) ((3 : ℕ) : ℝ))
-    (a₂ : X → timeL2 (TensorHs g 0 0 ((2 : ℕ) : ℝ)) T)
+    (a₂ : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((2 : ℕ) : ℝ)) T)
     (b₂ : X → timeL2 (CircleHsPi g (Fin n) ((2 : ℕ) : ℝ)) T)
-    (aTop₁ : X → Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (aTop₁ : X → Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
     (haTop₁cont : ContinuousOn aTop₁ D)
     (force : X → timeL2 (CircleHsPi g (Fin n) ((k + 2 : ℕ) : ℝ)) T)
     (W : X → ℝ → CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ))
@@ -564,11 +564,11 @@ abbrev sobolevForcingSuccessorContinuousOnTimeShift.{u_1} : Prop :=
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
     let J₀ := (circleFirstJet (ι := Fin n) g).comp (circleHsPiCongr g (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ))
-    let E₁ := tensorHsCongrL g 0 0
+    let E₁ := Tensor.SobolevScale.Basic.tensorHsCongrL g 0 0
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
+    DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
     (∀ x, circleHsPiInclusion g (Fin n)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         ((1 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2) (H x) = (f x).val) →
@@ -627,14 +627,14 @@ theorem exists_sobolev_forcing_successor_continuousOn_timeShift.{u_1} : sobolevF
   let L := circleHsPiInclusion g (Fin n)
     (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
       ((1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
-  let K := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let K := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by push_cast; linarith only : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
-  let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
       ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-  let P := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let P := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-  let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by exact_mod_cast (show 1 ≤ k + 3 by omega) :
       ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
   obtain ⟨a, b, hgood, haPhysical, hWUi, haTop, hCh, hCl, hPDE, hAB⟩ :=
@@ -712,7 +712,7 @@ theorem exists_sobolev_forcing_successor_continuousOn_timeShift.{u_1} : sobolevF
     rw [hqt, hrt, hjt]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   · intro x
     exact E.continuous.comp_continuousOn (hWnCont x)
@@ -722,13 +722,13 @@ theorem exists_sobolev_forcing_successor_continuousOn_timeShift.{u_1} : sobolevF
     rw [ht]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   · intro x t ht
     rw [← hWW₃ x t ht, ← hWn x t ht]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   · intro x₀ hx₀
     exact (hlimits x₀ hx₀).2.2.2.1
@@ -736,7 +736,7 @@ theorem exists_sobolev_forcing_successor_continuousOn_timeShift.{u_1} : sobolevF
     exact E.uniformContinuous.comp_tendstoUniformlyOn (hlimits x₀ hx₀).2.2.2.2.2
 
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev
 
 end
 
@@ -745,13 +745,13 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
+open Analysis.Parabolic.TimeSobolev Analysis.Parabolic.QuasiLinear Analysis.Parabolic.MaximalRegularity
 open AddCircle
 
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.vectorTensorHsNormedSpace
 
 abbrev sobolevForcingFamilyContinuousOnTimeShift.{u_1} : Prop :=
   ∀ {X : Type u_1} [TopologicalSpace X] {n : ℕ} {D : Set X}
@@ -767,7 +767,7 @@ abbrev sobolevForcingFamilyContinuousOnTimeShift.{u_1} : Prop :=
     (hdiffusion : ContDiffOn ℝ ∞ diffusion S)
     (hdrift : ContDiffOn ℝ ∞ drift S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
+      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1)
     (F₂ : X → timeL2 (CircleHsPi g (Fin n) ((2 : ℕ) : ℝ)) T)
@@ -776,20 +776,20 @@ abbrev sobolevForcingFamilyContinuousOnTimeShift.{u_1} : Prop :=
     (W₃ : X → ℝ → CircleHsPi g (Fin n) ((3 : ℕ) : ℝ))
     (hW₃ : ∀ x, ContinuousOn (W₃ x) (Icc 0 T))
     (hW₃lim : ∀ x₀ ∈ D, TendstoUniformlyOn W₃ (W₃ x₀) (𝓝[D] x₀) (Icc 0 T))
-    (a₂ : X → timeL2 (TensorHs g 0 0 ((2 : ℕ) : ℝ)) T)
+    (a₂ : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((2 : ℕ) : ℝ)) T)
     (b₂ : X → timeL2 (CircleHsPi g (Fin n) ((2 : ℕ) : ℝ)) T)
-    (aTop₁ : X → Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (aTop₁ : X → Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
     (haTop₁cont : ContinuousOn aTop₁ D),
     let K₀ := circleHsPiInclusion g (Fin n)
       (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
     let J₀ := (circleFirstJet (ι := Fin n) g).comp (circleHsPiCongr g (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ))
-    let E₁ := tensorHsCongrL g 0 0
+    let E₁ := Tensor.SobolevScale.Basic.tensorHsCongrL g 0 0
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
+    DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
     (∀ k x, circleHsPiInclusion g (Fin n)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         ((1 : ℕ) : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ) + 2) (initial k x) = (f x).val) →
@@ -845,11 +845,11 @@ theorem exists_sobolev_forcing_family_continuousOn_timeShift.{u_1} : sobolevForc
       rw [ht]
       apply PiLp.ext
       intro i
-      exact tensorHsInclusion_refl_apply _
+      exact Tensor.SobolevScale.Embedding.tensorHsInclusion_refl_apply _
     · intro x t ht
       apply PiLp.ext
       intro i
-      exact tensorHsInclusion_refl_apply _
+      exact Tensor.SobolevScale.Embedding.tensorHsInclusion_refl_apply _
   | succ k hk =>
     obtain ⟨force, W, hforce₂, hW, hWU, hWW₃, hforceCont, hWlim⟩ := hk
     exact exists_sobolev_forcing_successor_continuousOn_timeShift
@@ -860,6 +860,6 @@ theorem exists_sobolev_forcing_family_continuousOn_timeShift.{u_1} : sobolevForc
       hCh₁ hCl₁ hPDE₂ hforce₂ hWU hWW₃
 
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev
 
 end

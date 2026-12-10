@@ -14,14 +14,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.Mov
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
-namespace DifferentialGeometry.RecurrentBoundaryRigidity
+namespace DifferentialGeometry.Geometry.Hyperbolic.Rigidity
 
-open HyperbolicBoundary Horospherical EuclideanBoundary GeodesicFlow
-open BoundaryChartAction BoundaryChartConformal MovingFrameTensor
-open LorentzGenerators DifferentialGeometry.HomogeneousSpaceMeasure RecurrentFrames
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary GeodesicFlow
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality MovingFrameTensor
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics
 
 variable {m : ℕ}
 
@@ -48,7 +47,7 @@ theorem exists_mobius_of_ae_conformal (hm : 1 ≤ m)
     (ν : Measure (FrameQuotient Γ)) [IsFiniteMeasure ν]
     (hright : ∀ g : IsometryGroup m, MeasurePreserving (right Γ g) ν ν)
     (hnull : ∀ U : Set (FrameQuotient Γ), MeasurableSet U →
-      (ν U = 0 ↔ volume (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ ⁻¹' U) = 0))
+      (ν U = 0 ↔ volume (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ ⁻¹' U) = 0))
     (ψ : BoundaryH (m + 1) ≃ₜ BoundaryH (m + 1))
     (ρ : Γ → IsometryGroup m) (F : Horizontal m → Horizontal m)
     (hFchart : ∀ x, embed (F x) = ψ (embed x))
@@ -73,9 +72,9 @@ theorem exists_mobius_of_ae_conformal (hm : 1 ≤ m)
   have hH : HasFDerivAt H A 0 :=
     hg.2.1.hasFDerivAt.comp 0 (differentiableAt_chartAction g hg.1).hasFDerivAt
   have hA : IsConformalMap A := hg.2.2.comp (isConformalMap_fderiv_chartAction g hg.1)
-  obtain ⟨r, hr⟩ := DifferentialGeometry.LiouvilleBoundary.realizedByPo_similarity_of_isConformalMap hA (0 : Horizontal m)
+  obtain ⟨r, hr⟩ := DifferentialGeometry.Geometry.Conformal.Euclidean.realizedByPo_similarity_of_isConformalMap hA (0 : Horizontal m)
   have hrE (x : Horizontal m) : r • embed x = embed (A x) := by
-    have h := hr (DifferentialGeometry.LiouvilleBoundary.eucEquiv x)
+    have h := hr (DifferentialGeometry.Geometry.Conformal.Euclidean.eucEquiv x)
     simp only [ContinuousLinearEquiv.symm_apply_apply, add_zero] at h
     exact h
   let y : Horizontal m := H 0
@@ -83,7 +82,7 @@ theorem exists_mobius_of_ae_conformal (hm : 1 ≤ m)
     fun j => (γ j : IsometryGroup m) * g * GeodesicFlow.diagonal (-(k j : ℝ))
   let b : ℕ → IsometryGroup m := fun j =>
     GeodesicFlow.diagonal (k j : ℝ) * translation (fun i => (-y) i) * (ρ (γ j))⁻¹
-  apply BoundaryBlowupCompactness.exists_mobius_of_normalized_limit hm ψ r (s := s) (b := b) hs
+  apply RescalingCompactness.exists_mobius_of_normalized_limit hm ψ r (s := s) (b := b) hs
   intro x
   have ht : Tendsto (fun j => Real.exp (-(k j : ℝ))) atTop (𝓝 (0 : ℝ)) :=
     Real.tendsto_exp_neg_atTop_nhds_zero.comp
@@ -101,7 +100,7 @@ theorem exists_mobius_of_ae_conformal (hm : 1 ≤ m)
     simp only [b, s, mul_smul]
     rw [heq (γ j), inv_smul_smul, hdiag,
       ← embed_chartAction g hj, ← hFchart]
-    rw [BoundaryMeasure.translation_embed, hdiag]
+    rw [LorentzModel.Boundary.Measure.translation_embed, hdiag]
     simp only [H, sub_eq_add_neg]
   have hlimit := continuous_embed.tendsto (A x) |>.comp (tendsto_rescaled_at_zero H hH hk x)
   have hlimit' : Tendsto (fun j => embed (Real.exp (k j : ℝ) •
@@ -110,4 +109,4 @@ theorem exists_mobius_of_ae_conformal (hm : 1 ≤ m)
     exact hlimit
   exact hlimit'.congr' he.symm
 
-end DifferentialGeometry.RecurrentBoundaryRigidity
+end DifferentialGeometry.Geometry.Hyperbolic.Rigidity

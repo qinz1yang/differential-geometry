@@ -11,7 +11,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instSpace : NormedSpace ℝ V]
@@ -97,4 +97,4 @@ theorem affineTranslationModule_bounded_finite (G : Subgroup (V ≃ᵃⁱ[ℝ] V
   · simpa using hv.2
   · simp
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

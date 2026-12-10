@@ -8,7 +8,7 @@ public section
 noncomputable section
 
 open Filter Set
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator

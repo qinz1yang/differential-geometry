@@ -56,7 +56,7 @@ theorem exists_global_gradient_potential_of_parallel_section
       g (totalNabla0SFun_metricTensorField_eq_zero g)
       (X := X) hparallel (theta := theta)
       (fun y v => by
-        simp [theta, DifferentialGeometry.Tensor0SBundle.metricTensorField_apply])
+        simp [theta, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply])
       htheta
   obtain ⟨f, hf, hdf⟩ :=
     DifferentialGeometry.DifferentialForm.exists_global_potential alpha halpha
@@ -236,7 +236,7 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y r) x v)
         (mfderiv I I
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y r) x w))
-      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X
         (DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x t)
         (mfderiv I I
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y t) x v)
@@ -281,13 +281,13 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
     intro q _
     rfl
   have hshift :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt
+    DifferentialGeometry.Geometry.Metric.LieDerivative.flow_metric_pairing_hasDerivWithinAt
       (I := I) g (fun _ => X) 2 fam hfamOde hfamJoint 1 (by norm_num) x v w
   have hshiftAt : HasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) x)
         (mfderiv I I (fam u : M → M) x v)
         (mfderiv I I (fam u : M → M) x w))
-      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X
         ((fam 1 : M → M) x)
         (mfderiv I I (fam 1 : M → M) x v)
         (mfderiv I I (fam 1 : M → M) x w)) 1 :=
@@ -299,7 +299,7 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) x)
         (mfderiv I I (fam u : M → M) x v)
         (mfderiv I I (fam u : M → M) x w))
-      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X
         ((fam 1 : M → M) x)
         (mfderiv I I (fam 1 : M → M) x v)
         (mfderiv I I (fam 1 : M → M) x w)) (t - t + 1) := by
@@ -370,7 +370,7 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
     have h := globalIntegralCurve_pairing_hasDerivAt
       g X hcomplete r x v w
     apply h.congr_deriv
-    rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+    rw [DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
     rw [hparallel, hparallel]
     simp
   have hzero : DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x 0 = x :=
@@ -804,7 +804,7 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
     { toEquiv := e
       contMDiff_toFun := hforward
       contMDiff_invFun := hbackward }
-  let G := Diffeomorph.pullbackMetricCross g F
+  let G := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g F
   let h := G.sliceFst 0
   have hGcomplete : RiemannianMetricComplete
       (I := (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ)) G :=
@@ -960,7 +960,7 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
               (show TangentSpace (J.prod 𝓘(ℝ, ℝ)) (y, 0) from (u, 0)))
             ((mfderiv (J.prod 𝓘(ℝ, ℝ)) I (fun w => F w) (y, 0))
               (show TangentSpace (J.prod 𝓘(ℝ, ℝ)) (y, 0) from (v, 0))) := by
-          exact Diffeomorph.pullbackMetricCross_inner g F (y, 0)
+          exact DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g F (y, 0)
             (show TangentSpace (J.prod 𝓘(ℝ, ℝ)) (y, 0) from (u, 0))
             (show TangentSpace (J.prod 𝓘(ℝ, ℝ)) (y, 0) from (v, 0))
         _ = g.inner y.1 du dv := by

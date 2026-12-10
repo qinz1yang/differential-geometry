@@ -4,8 +4,6 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -15,15 +13,11 @@ open scoped Manifold Topology ContDiff
 open TangentBundle
   (chartFiberCoord chartFiberCoord_self_zero extChartAt_tangent_zero_apply_chartFiber)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Integral.Measure
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -37,15 +31,15 @@ variable [riemannianBundle : RiemannianBundle (fun (x : M) ↦ TangentSpace I x)
 section DiagExp
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def diagExp
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) :
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g) :
     TangentBundle I M → M × M :=
-  fun u => (u.proj, expMapIntrinsic (I := I) g hEnorm u.proj u.snd)
+  fun u => (u.proj, Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm u.proj u.snd)
 
 end DiagExp
 
@@ -62,7 +56,7 @@ def chartFlowVelocityCoordMap
 
 end CoordMap
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Variation.Smoothness

@@ -20,17 +20,16 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_regional_edgeFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc < γc / 1000)
     (hγc : 0 < γc) (hγc1 : γc < 1 / 100) :
@@ -62,7 +61,7 @@ theorem exists_regional_edgeFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-        Nonempty (@KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
       (∀ p ∈ U₁, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
         SectionalBoundedBelowAt g z (-(κ₀ / ρ p) ^ 2)) →
       (∀ p ∈ U₁, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
@@ -126,7 +125,7 @@ theorem exists_regional_edgeFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc
     intro a b
     change edist a b = riemannianEDistOf g a b
     rw [edist_dist, hmetric]
-  have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓘(ℝ, E3)) g := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle g
   have instM1 : IsManifold 𝓘(ℝ, E3) 1 X := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have instT2 : T2Space (TangentBundle 𝓘(ℝ, E3) X) := inferInstance
   have hsmall : ((Real.toNNReal Λ : NNReal) : ℝ) * Δ ≤ 1 / 100 := by
@@ -134,10 +133,10 @@ theorem exists_regional_edgeFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc
     nlinarith only [hΛΔ]
   let Es : Set X := {a | a ∈ U₁ ∧
     @isEdgePoint.{0, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s}
-  let N : Set X := {p | p ∈ U₂ ∧ p ∈ scaledSplittingStratum.{0, 0} ρ hρpos β 1 ∧
+  let N : Set X := {p | p ∈ U₂ ∧ p ∈ SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρpos β 1 ∧
     ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))}
   have hN : ∀ p ∈ N, ∃ q ∈ Es, dist p q < Δ * ρ q := by
     rintro p ⟨hpU, hpS, hns⟩
@@ -145,7 +144,7 @@ theorem exists_regional_edgeFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc
     have hnonslim : letI := mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         ∀ (A : Type) [MetricSpace A] (a : A), Bornology.IsBounded (univ : Set A) →
           diam (univ : Set A) < 1000 * Δ →
-          ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)) := by
+          ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)) := by
       intro A mA a hbdd hdiam hne
       exact hns ⟨A, mA, a, hbdd, hdiam, hne⟩
     obtain ⟨a, ha, hd⟩ := (hdens X g hmetric (Real.toNNReal Λ) ρ hρpos hρlip

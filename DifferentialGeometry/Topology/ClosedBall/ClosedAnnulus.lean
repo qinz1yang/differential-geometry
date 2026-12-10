@@ -11,7 +11,7 @@ public section
 noncomputable section
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.ClosedBall
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -84,4 +84,4 @@ theorem isConnected_norm_band (hrank : 1 < Module.rank ℝ E)
     IsConnected {x : E | ‖x‖ ∈ Icc a b} := by
   exact isConnected_preimage_norm hrank (isConnected_Icc hab) (fun _ hx => ha.le.trans hx.1)
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.ClosedBall

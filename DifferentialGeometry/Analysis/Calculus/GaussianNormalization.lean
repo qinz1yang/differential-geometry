@@ -12,7 +12,7 @@ section
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -51,4 +51,4 @@ theorem locallyLipschitzOn_exp_gaussian_normalization
   simpa only [sub_eq_add_neg, neg_div, neg_mul, add_assoc] using
     locallyLipschitzOn_exp_neg_add hf hc
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Calculus

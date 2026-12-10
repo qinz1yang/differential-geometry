@@ -3,13 +3,15 @@ module
 public import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
+open DifferentialGeometry.Analysis
+
 @[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Manifold
 
 theorem exists_compact_diffeomorph_translate_on_closedBall
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -181,7 +183,7 @@ theorem exists_compact_diffeomorph_scale_at
     rw [hstep] at hsymm
     exact hsymm
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -192,10 +194,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem exists_diffeomorph_apply_eq_of_mem_nhds (x : M) :
     ∃ t ∈ 𝓝 x, ∀ z ∈ t, ∃ Φ : Diffeomorph I I M M ∞, Φ x = z := by
   let φ : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞ :=
-    DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ x
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ x
   let e : OpenPartialHomeomorph M E := φ.toOpenPartialHomeomorph
   have hxsrc : x ∈ e.source := by
-    dsimp only [e, φ, DifferentialGeometry.PartialDiffeomorph.extChartAt]
+    dsimp only [e, φ, DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt]
     exact mem_extChartAt_source x
   obtain ⟨R, hRpos, hRsub⟩ : ∃ R : ℝ, 0 < R ∧ closedBall (e x) R ⊆ e.target := by
     obtain ⟨ρ, hρpos, hρsub⟩ := Metric.mem_nhds_iff.mp (e.open_target.mem_nhds (e.map_source hxsrc))
@@ -209,7 +211,7 @@ theorem exists_diffeomorph_apply_eq_of_mem_nhds (x : M) :
   · have hznorm : ‖e z - e x‖ < R := by
       simpa only [Set.mem_preimage, mem_ball, dist_eq_norm] using hzball
     obtain ⟨D, hmove, hfix⟩ :=
-      DifferentialGeometry.Analysis.exists_compact_diffeomorph_translate_on_closedBall
+      DifferentialGeometry.Topology.Manifold.exists_compact_diffeomorph_translate_on_closedBall
         (e x) (e z) (r := 0) (R := R) le_rfl (by simpa using hznorm)
     have hD0 : D (e x) = e z := by
       have h := hmove (e x) (mem_closedBall_self le_rfl)
@@ -282,7 +284,7 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_same_germ
   have hRr : r < R := by rw [hRdef]; linarith [le_max_left r (c * r)]
   have hcr : c * r < R := by rw [hRdef]; linarith [le_max_right r (c * r)]
   obtain ⟨H, hHexact, hHfix⟩ :=
-    DifferentialGeometry.Analysis.exists_compact_diffeomorph_scale_at (φ₀ 0) hrpos hcpos hRr hcr
+    DifferentialGeometry.Topology.Manifold.exists_compact_diffeomorph_scale_at (φ₀ 0) hrpos hcpos hRr hcr
   have hkey : ∀ x ∈ closedBall (0 : E) 2, H (ε₀ • A₀ x + φ₀ 0) = ε₁ • A₁ x + φ₁ 0 := by
     intro x hx
     have hmem : ε₀ • A₀ x + φ₀ 0 ∈ closedBall (φ₀ 0) r := by

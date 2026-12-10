@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
 
@@ -35,7 +34,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 def tangentGraphApproximation
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (eg : ℝ)
-    (Ψ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (η : X → ℝ²)
+    (Ψ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (η : X → ℝ²)
     (c : X) : Prop :=
   ∀ x ∈ ball c (200 * ρ c), ‖η x‖ ≤ 8 →
     ‖(ρ c)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x - Ψ (η x)‖ < eg ∧
@@ -47,13 +46,13 @@ def tangentGraphApproximation
 def tcpNormalSpec
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (eg : ℝ)
-    (W : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (i q : X) :
+    (W : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (i q : X) :
     Prop :=
   let Pq := W.orthogonalProjectionOnto.comp
     ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q)
   Function.Surjective Pq ∧
   (∀ v, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
-      (Pq v : BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)) ∧
+      (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)) ∧
   (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
     1 / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
   ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)
@@ -61,7 +60,7 @@ def tcpNormalSpec
 def egpNormalSpec
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (eg : ℝ)
-    (W : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (i q : X) :
+    (W : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (i q : X) :
     Prop :=
   (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
     ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
@@ -81,13 +80,13 @@ def egpNormalSpec
 def sgpNormalSpec
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (eg : ℝ)
-    (W : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (i q : X) :
+    (W : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (i q : X) :
     Prop :=
   let Pq := W.orthogonalProjectionOnto.comp ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
     (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
   Function.Surjective Pq ∧
   (∀ v, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-      (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+      (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤
     eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)) ∧
   (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
     1 / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -97,7 +96,7 @@ open Classical in
 structure FirstStagePlanes
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (Γ sg eg : ℝ) extends
-    StagePlaneData X (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ²
+    StagePlaneData X (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ²
       P.toLocalChartFamily.circle.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) where
   Ac : P.toLocalChartFamily.circle.finite_centres.toFinset →
@@ -111,7 +110,7 @@ structure FirstStagePlanes
   model_eq : ∀ a, model a = tcpModelGraph P.toLocalChartFamily P.zero a.1
     (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
     (Ac a) (cc a) (scalarLinearCoefficient a) (c1 a) (Bτ a) (cτ a)
-  prune_eq : ∀ a, prune a = blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ a.1))
+  prune_eq : ∀ a, prune a = DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ a.1))
   coord_eq : ∀ a, coord a =
     cgpCircleCoord P.toLocalChartFamily a.1 ((Set.Finite.mem_toFinset _).mp a.2)
   model_bounds : ∀ a u, ‖fderiv ℝ (prune a ∘ model a) u‖ ≤ tcpGraphConst ∧
@@ -128,14 +127,14 @@ structure FirstStagePlanes
   dimension : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
     Module.finrank ℝ (toStagePlaneData.plane x) = gafStageDim 0 ∧
       toStagePlaneData.plane x ≤ gafStageQ P.toLocalChartFamily P.zero 0
-  cloudy : ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+  cloudy : ∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
     (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) (sel x) =
         x) →
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 0 ∩ ball x (sg * ρ (sel x) / Γ))
         ((AffineSubspace.mk' x (toStagePlaneData.plane x) :
-            Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+            Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))
   normal : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0),
     ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x →
@@ -144,8 +143,8 @@ structure FirstStagePlanes
     toStagePlaneData.plane x ≤ LinearMap.ker ((blockMarkerCLM
       (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (cgpScaleTag P.toLocalChartFamily P.zero) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)
   small_pp : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ q,
     cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q = x →
     ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
@@ -153,14 +152,14 @@ structure FirstStagePlanes
       toStagePlaneData.plane x ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)
 
 open Classical in
 structure EdgeStagePlanes
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (Γ sg eg : ℝ) extends
-    StagePlaneData X (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ
+    StagePlaneData X (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ
       P.toLocalChartFamily.edge.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) where
   sgn : P.toLocalChartFamily.edge.finite_centres.toFinset → GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ
@@ -173,7 +172,7 @@ structure EdgeStagePlanes
   model_bounds : ∀ a u, ‖fderiv ℝ (prune a ∘ model a) u‖ ≤ egpGraphConst ∧
     ‖fderiv ℝ (fderiv ℝ (prune a ∘ model a)) u‖ ≤ egpGraphConst
   model_lower : ∀ a u (v : ℝ), ‖v‖ ≤ ‖fderiv ℝ (prune a ∘ model a) u v‖
-  model_mem_Q : ∀ a u, blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
+  model_mem_Q : ∀ a u, DifferentialGeometry.Geometry.Metric.blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
     ((prune a ∘ model a) u) = (prune a ∘ model a) u
   model_tg : ∀ a, ∀ x ∈ ball a.1 (100 * Δ * ρ a.1), |coord a x| ≤ 8 * Δ →
     cgpHeight P.toLocalChartFamily x ≤ 8 * Δ →
@@ -195,14 +194,14 @@ structure EdgeStagePlanes
   dimension : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
     Module.finrank ℝ (toStagePlaneData.plane x) = gafStageDim 1 ∧
       toStagePlaneData.plane x ≤ gafStageQ P.toLocalChartFamily P.zero 1
-  cloudy : ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+  cloudy : ∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
     (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) (sel x) =
         x) →
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 1 ∩ ball x (sg * ρ (sel x) / Γ))
         ((AffineSubspace.mk' x (toStagePlaneData.plane x) :
-            Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+            Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))
   normal : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1), ∀ q : X,
     cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x →
@@ -214,14 +213,14 @@ structure EdgeStagePlanes
       toStagePlaneData.plane x ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)
 
 open Classical in
 structure SlimStagePlanes
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (Γ sg eg : ℝ) extends
-    StagePlaneData X (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ
+    StagePlaneData X (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ
       P.toLocalChartFamily.slim.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) where
   sgn : P.toLocalChartFamily.slim.finite_centres.toFinset → X → ℝ
@@ -236,7 +235,7 @@ structure SlimStagePlanes
   zsgn_le : ∀ a k, |zsgn a k| ≤ 1
   model_bounds : ∀ a u, ‖fderiv ℝ (prune a ∘ model a) u‖ ≤ sgpGraphBound ∧
     ‖fderiv ℝ (fderiv ℝ (prune a ∘ model a)) u‖ ≤ sgpGraphBound
-  model_mem_Q : ∀ a u, blockRestrict (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
+  model_mem_Q : ∀ a u, DifferentialGeometry.Geometry.Metric.blockRestrict (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
     ((prune a ∘ model a) u) = (prune a ∘ model a) u
   model_tg : ∀ a, ∀ x ∈ ball a.1 (10 ^ 6 * Δ * ρ a.1), |coord a x| ≤ 8 * 10 ^ 5 * Δ →
     ‖(ρ a.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) x -
@@ -258,14 +257,14 @@ structure SlimStagePlanes
   dimension : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
     Module.finrank ℝ (toStagePlaneData.plane x) = gafStageDim 2 ∧
       toStagePlaneData.plane x ≤ gafStageQ P.toLocalChartFamily P.zero 2
-  cloudy : ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+  cloudy : ∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
     (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) (sel x) =
         x) →
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 2 ∩ ball x (sg * ρ (sel x) / Γ))
         ((AffineSubspace.mk' x (toStagePlaneData.plane x) :
-            Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+            Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))
   normal : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2),
     ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q = x →
@@ -277,8 +276,8 @@ structure SlimStagePlanes
       toStagePlaneData.plane x ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)
 
 section Exits
 
@@ -286,12 +285,12 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
   e T V vs ζ Λz} {Γ sg eg : ℝ}
 
 theorem FirstStagePlanes.to_first_test_pps (A : FirstStagePlanes P Γ sg eg) :
-    ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+    ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       Module.finrank ℝ (plane x) = gafStageDim 0 ∧
         plane x ≤ gafStageQ P.toLocalChartFamily P.zero 0) ∧
-    (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+    (∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
       (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
         cgpProjMap P.toLocalChartFamily P.zero
           (gafStageTags P.toLocalChartFamily P.zero 0) (sel x) = x) →
@@ -299,7 +298,7 @@ theorem FirstStagePlanes.to_first_test_pps (A : FirstStagePlanes P Γ sg eg) :
         hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 0 ∩
             ball x (sg * ρ (sel x) / Γ))
           ((AffineSubspace.mk' x (plane x) :
-              Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+              Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
@@ -308,7 +307,7 @@ theorem FirstStagePlanes.to_first_test_pps (A : FirstStagePlanes P Γ sg eg) :
         (cgpGlobalMap P.toLocalChartFamily P.zero) q)
       Function.Surjective Pq ∧
       (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
-          (Pq v : BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+          (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
       (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
         1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
       ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
@@ -316,8 +315,8 @@ theorem FirstStagePlanes.to_first_test_pps (A : FirstStagePlanes P Γ sg eg) :
       plane x ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpScaleTag P.toLocalChartFamily P.zero) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) ∧
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) ∧
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q =
         x →
@@ -326,8 +325,8 @@ theorem FirstStagePlanes.to_first_test_pps (A : FirstStagePlanes P Γ sg eg) :
         plane x ≤ LinearMap.ker ((blockMarkerCLM
           (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
   by
     refine ⟨A.toStagePlaneData.plane, A.dimension, A.cloudy, ?_, A.scale_zero, A.small_pp⟩
     intro x hx
@@ -337,12 +336,12 @@ theorem FirstStagePlanes.to_first_test_pps (A : FirstStagePlanes P Γ sg eg) :
     exact A.normal x hx q hq
 
 theorem EdgeStagePlanes.to_edge_test_pp (A : EdgeStagePlanes P Γ sg eg) :
-    ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+    ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       Module.finrank ℝ (plane x) = gafStageDim 1 ∧
         plane x ≤ gafStageQ P.toLocalChartFamily P.zero 1) ∧
-    (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+    (∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
       (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
         cgpProjMap P.toLocalChartFamily P.zero
           (gafStageTags P.toLocalChartFamily P.zero 1) (sel x) = x) →
@@ -350,7 +349,7 @@ theorem EdgeStagePlanes.to_edge_test_pp (A : EdgeStagePlanes P Γ sg eg) :
         hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 1 ∩
             ball x (sg * ρ (sel x) / Γ))
           ((AffineSubspace.mk' x (plane x) :
-              Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+              Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∃ i ∈ P.edge.centres,
       ∀ q : X,
@@ -381,8 +380,8 @@ theorem EdgeStagePlanes.to_edge_test_pp (A : EdgeStagePlanes P Γ sg eg) :
         plane x ≤ LinearMap.ker ((blockMarkerCLM
           (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
   by
     refine ⟨(A.toStagePlaneData).plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
     intro x hx
@@ -393,12 +392,12 @@ theorem EdgeStagePlanes.to_edge_test_pp (A : EdgeStagePlanes P Γ sg eg) :
     exact A.normal x hx q hq
 
 theorem SlimStagePlanes.to_slim_test_pp (A : SlimStagePlanes P Γ sg eg) :
-    ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+    ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       Module.finrank ℝ (plane x) = gafStageDim 2 ∧
         plane x ≤ gafStageQ P.toLocalChartFamily P.zero 2) ∧
-    (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+    (∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
       (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
         cgpProjMap P.toLocalChartFamily P.zero
           (gafStageTags P.toLocalChartFamily P.zero 2) (sel x) = x) →
@@ -406,7 +405,7 @@ theorem SlimStagePlanes.to_slim_test_pp (A : SlimStagePlanes P Γ sg eg) :
         hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 2 ∩
             ball x (sg * ρ (sel x) / Γ))
           ((AffineSubspace.mk' x (plane x) :
-              Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+              Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
@@ -416,7 +415,7 @@ theorem SlimStagePlanes.to_slim_test_pp (A : SlimStagePlanes P Γ sg eg) :
         (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
       Function.Surjective Pq ∧
       (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+          (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤
         eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
       (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
         1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -429,8 +428,8 @@ theorem SlimStagePlanes.to_slim_test_pp (A : SlimStagePlanes P Γ sg eg) :
         plane x ≤ LinearMap.ker ((blockMarkerCLM
           (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
   by
     refine ⟨A.toStagePlaneData.plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
     intro x hx

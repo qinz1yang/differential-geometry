@@ -180,9 +180,9 @@ open scoped ContDiff ENNReal Topology
 namespace DeGiorgi
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -271,7 +271,7 @@ section
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis
@@ -443,7 +443,7 @@ section
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis

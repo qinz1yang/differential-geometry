@@ -8,23 +8,23 @@ public import DifferentialGeometry.Topology.Separation.Basic
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Event
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 def neckSlab (R : GeometricCutoffRecord H i p) (b : (H.event i).RetainedBoundaryIndex)
     (S : Set ℝ) : Set (H.stage i.castSucc).Carrier :=
-  {x | ∃ y : neckBuffer (R.static b).delta, y.1.2 ∈ S ∧ ((R.static b).neck.chart y).1 = x}
+  {x | ∃ y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta, y.1.2 ∈ S ∧ ((R.static b).neck.chart y).1 = x}
 
 theorem isOpen_neckSlab (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {S : Set ℝ} (hS : IsOpen S) :
     IsOpen (neckSlab R b S) := by
-  have h1 : IsOpen {y : neckBuffer (R.static b).delta | y.1.2 ∈ S} :=
+  have h1 : IsOpen {y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta | y.1.2 ∈ S} :=
     hS.preimage (continuous_snd.comp continuous_subtype_val)
   have h2 : neckSlab R b S =
       Subtype.val '' ((R.static b).neck.chart '' {y | y.1.2 ∈ S}) := by
@@ -42,8 +42,8 @@ theorem isCompact_neckSlab (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {S : Set ℝ} (hS : IsCompact S)
     (hSb : S ⊆ Ioo (-((R.static b).delta)⁻¹ - 1) (((R.static b).delta)⁻¹ + 1)) :
     IsCompact (neckSlab R b S) := by
-  have himg : Subtype.val '' {y : neckBuffer (R.static b).delta | y.1.2 ∈ S} =
-      (univ : Set (Sphere 2)) ×ˢ S := by
+  have himg : Subtype.val '' {y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta | y.1.2 ∈ S} =
+      (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ S := by
     ext ⟨v, z⟩
     constructor
     · rintro ⟨y, hy, hyv⟩
@@ -51,7 +51,7 @@ theorem isCompact_neckSlab (R : GeometricCutoffRecord H i p)
       exact ⟨mem_univ _, hy⟩
     · rintro ⟨-, hz⟩
       exact ⟨⟨(v, z), (hSb hz).1, (hSb hz).2⟩, hz, rfl⟩
-  have hc : IsCompact {y : neckBuffer (R.static b).delta | y.1.2 ∈ S} := by
+  have hc : IsCompact {y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta | y.1.2 ∈ S} := by
     refine Topology.IsInducing.subtypeVal.isCompact_iff.2 ?_
     exact himg ▸ isCompact_univ.prod hS
   have h2 : neckSlab R b S =
@@ -84,9 +84,9 @@ theorem neckSlab_below_not_mem_core (R : GeometricCutoffRecord H i p)
 
 theorem neckSlab_fifty_eq_orig (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hcol : 50 < ((R.static b).delta)⁻¹) :
-    neckSlab R b {50} = {x | ∃ y' : neckBuffer (R.delta b.1.1),
+    neckSlab R b {50} = {x | ∃ y' : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta b.1.1),
       y'.1.2 = (if b.1.2 then (1 : ℝ) else -1) * 51 ∧ ((R.neck b.1.1).chart y').1 = x} := by
-  have key : ∀ (w w' : neckBuffer (R.delta b.1.1)), w.1 = w'.1 →
+  have key : ∀ (w w' : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta b.1.1)), w.1 = w'.1 →
       ((R.neck b.1.1).chart w).1 = ((R.neck b.1.1).chart w').1 := fun w w' h => by
     rw [Subtype.ext h]
   ext x
@@ -101,7 +101,7 @@ theorem neckSlab_fifty_eq_orig (R : GeometricCutoffRecord H i p)
     · rw [R.recenter_chart b y hbuf]
   · rintro ⟨y', hy', rfl⟩
     have hδ : 0 < (R.static b).delta := (R.static b).neck.delta_pos
-    have hmem : ((y'.1.1, (50 : ℝ)) : NeckCylinder) ∈ neckBuffer (R.static b).delta := by
+    have hmem : ((y'.1.1, (50 : ℝ)) : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta := by
       have := inv_pos.mpr hδ
       constructor <;> simp only <;> linarith
     refine ⟨⟨_, hmem⟩, rfl, ?_⟩
@@ -124,7 +124,7 @@ theorem retained_frontier (R : GeometricCutoffRecord H i p)
   obtain ⟨q₀, hq₀, rfl⟩ := hx
   by_cases hcb : ∃ a, (q₀ : (H.stage i.castSucc).Carrier) ∈
       (H.event i).transition.trace.tubes.tube a ''
-        {z : TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1}
+        {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1}
   · obtain ⟨a, z, ⟨hz1, hz2⟩, hzq⟩ := hcb
     have hq0core : (q₀ : (H.stage i.castSucc).Carrier) ∈
         (H.event i).transition.trace.tubes.core := q₀.2
@@ -133,16 +133,16 @@ theorem retained_frontier (R : GeometricCutoffRecord H i p)
       push Not at hne
       exact hq0core (mem_iUnion.2 ⟨a, z, ⟨lt_of_le_of_ne hz1 (Ne.symm hne.2),
         lt_of_le_of_ne hz2 hne.1⟩, hzq⟩)
-    obtain ⟨side, hside⟩ : ∃ side : Bool, z.2 = TubeSystem.boundaryLevel side := by
+    obtain ⟨side, hside⟩ : ∃ side : Bool, z.2 = DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel side := by
       rcases hlev with h | h
-      · exact ⟨true, Subtype.ext (by simp [TubeSystem.boundaryLevel, h])⟩
-      · exact ⟨false, Subtype.ext (by simp [TubeSystem.boundaryLevel, h])⟩
+      · exact ⟨true, Subtype.ext (by simp [DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel, h])⟩
+      · exact ⟨false, Subtype.ext (by simp [DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel, h])⟩
     have hz2' : z.2.1 = if side then (1 : ℝ) else -1 := by
       have := congrArg Subtype.val hside
-      cases side <;> simpa [TubeSystem.boundaryLevel] using this
+      cases side <;> simpa [DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel] using this
     have hsph : (H.event i).transition.trace.tubes.coreBoundarySphere (a, side) z.1 = q₀ := by
       apply Subtype.ext
-      change (H.event i).transition.trace.tubes.tube a (z.1, TubeSystem.boundaryLevel side) = _
+      change (H.event i).transition.trace.tubes.tube a (z.1, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel side) = _
       rw [← hside]
       exact hzq
     have hret : (H.event i).RetainedBoundary (a, side) := by
@@ -151,19 +151,19 @@ theorem retained_frontier (R : GeometricCutoffRecord H i p)
         rw [hsph]
         exact (hold _).1 hq₀
       intro y'
-      exact CutCapTopology.capRetained_coreBoundarySphere_mem_retainedCore _ (a, side)
-        (CutCapTopology.capRetained_of_coreBoundarySphere_mem_retainedCore _ (a, side) z.1 h0) y'
+      exact DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capRetained_coreBoundarySphere_mem_retainedCore _ (a, side)
+        (DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.capRetained_of_coreBoundarySphere_mem_retainedCore _ (a, side) z.1 h0) y'
     have hδ : 0 < (R.static ⟨(a, side), hret⟩).delta :=
       (R.static ⟨(a, side), hret⟩).neck.delta_pos
-    have hmem : ((z.1, (0 : ℝ)) : NeckCylinder) ∈
-        neckBuffer (R.static ⟨(a, side), hret⟩).delta := by
+    have hmem : ((z.1, (0 : ℝ)) : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) ∈
+        DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static ⟨(a, side), hret⟩).delta := by
       have := inv_pos.mpr hδ
       constructor <;> simp only <;> linarith
     refine ⟨⟨(a, side), hret⟩, ⟨(z.1, 0), hmem⟩, rfl, ?_⟩
     have hbuf := R.recenter_in_buffer ⟨(a, side), hret⟩ ⟨(z.1, 0), hmem⟩
     have hchart := R.recenter_chart ⟨(a, side), hret⟩ ⟨(z.1, 0), hmem⟩ hbuf
     have hE := R.tube_eq a z (R.tube_in_buffer a z)
-    have key : ∀ (w w' : neckBuffer (R.delta a)), w.1 = w'.1 →
+    have key : ∀ (w w' : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta a)), w.1 = w'.1 →
         ((R.neck a).chart w).1 = ((R.neck a).chart w').1 := fun w w' h => by
       rw [Subtype.ext h]
     rw [hchart, ← hzq, hE]
@@ -174,14 +174,14 @@ theorem retained_frontier (R : GeometricCutoffRecord H i p)
   · exfalso
     apply hnot
     have hclosedBand : ∀ a, IsClosed ((H.event i).transition.trace.tubes.tube a ''
-        {z : TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1}) := by
+        {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1}) := by
       intro a
-      have hc : IsCompact {z : TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1} :=
+      have hc : IsCompact {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1} :=
         ((isClosed_le continuous_const (continuous_subtype_val.comp continuous_snd)).inter
           (isClosed_le (continuous_subtype_val.comp continuous_snd) continuous_const)).isCompact
       exact (hc.image ((H.event i).transition.trace.tubes.tube a).continuous).isClosed
     have hWopen : IsOpen (⋃ a, (H.event i).transition.trace.tubes.tube a ''
-        {z : TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1})ᶜ :=
+        {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1})ᶜ :=
       (isClosed_iUnion_of_finite hclosedBand).isOpen_compl
     have hretOpen : IsOpen (H.event i).transition.trace.retainedCore := by
       have : (H.event i).transition.trace.retainedCore =
@@ -199,7 +199,7 @@ theorem retained_frontier (R : GeometricCutoffRecord H i p)
       ((hretOpen.isClosed_compl.isCompact).image continuous_subtype_val).isClosed
     have hxW : (q₀ : (H.stage i.castSucc).Carrier) ∈
         (⋃ a, (H.event i).transition.trace.tubes.tube a ''
-          {z : TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1})ᶜ := fun h => hcb (mem_iUnion.1 h)
+          {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | -1 ≤ z.2.1 ∧ z.2.1 ≤ 1})ᶜ := fun h => hcb (mem_iUnion.1 h)
     have hxZ : (q₀ : (H.stage i.castSucc).Carrier) ∉ Subtype.val ''
         {q : (H.event i).transition.trace.tubes.core |
           q ∉ (H.event i).transition.trace.retainedCore} := by

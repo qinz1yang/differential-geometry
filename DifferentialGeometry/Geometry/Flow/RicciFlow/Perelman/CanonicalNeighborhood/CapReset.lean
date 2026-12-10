@@ -13,7 +13,6 @@ public section
 section x_descaf_design_111_12
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 
@@ -23,11 +22,11 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc t : ℝ} {p y : M} {U : Set M}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.image_slab_subset_cap_core_of_center_in_slab
@@ -107,7 +106,6 @@ end
 end x_descaf_design_111_12
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 
@@ -117,11 +115,11 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc t : ℝ} {p : M} {U W : Set M}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.quarter_band_subset_cap_core_sdiff_of_outward_graph
@@ -186,11 +184,11 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ}
 
 theorem not_exists_monotone_singleton_cap_resets_in_compact
@@ -226,11 +224,11 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ}
 
 theorem finite_singleton_cap_resets_in_compact
@@ -273,11 +271,11 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ}
 
 theorem not_exists_monotone_anchored_singleton_cap_resets
@@ -323,11 +321,11 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ}
 
 theorem finite_singleton_cap_resets_of_monotone_regions
@@ -373,11 +371,11 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps beta epsc C1 C2 t : ℝ} {p : M} {W : Set M}
 
 theorem CanonicalWitness.exists_singleton_cap_reset_with_capCore
@@ -395,7 +393,7 @@ theorem CanonicalWitness.exists_singleton_cap_reset_with_capCore
     (hout : ∃ r > 0, ∀ a, 0 < a → a < r → oldneck.map (oldneck.center, a) ∉ W)
     (hnested : W ⊆ cap.core.carrier) :
     ∃ (V : CompactDomain M) (v : M) (neck : SpatialNeck (S.metric t) eps v),
-      Nonempty (CapCore V.carrier) ∧
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V.carrier) ∧
       V.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       W ⊆ V.carrier ∧ cap.core.carrier ⊆ V.carrier ∧ V.carrier ⊆ witness.domain.carrier ∧
       frontier V.carrier = range (fun q : Sphere 2 => neck.map (q, 1 / 2)) ∧
@@ -405,7 +403,7 @@ theorem CanonicalWitness.exists_singleton_cap_reset_with_capCore
   obtain ⟨v, nk, hmap⟩ := hchart cap hdepth htag
   obtain ⟨V, hV, _, hVU, hVfront⟩ :=
     cap.exists_truncated_compactDomain (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
-  have hmodel : Nonempty (CapCore V.carrier) := by
+  have hmodel : Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V.carrier) := by
     rw [hV]
     exact cap.nonempty_capCore_truncated_core (by norm_num : (1 / 2 : ℝ) ∈ Icc 0 1)
   refine ⟨V, v, nk.toSpatialNeck, hmodel, hV, ?_, ?_, hVU, ?_, ?_, ?_, ?_⟩
@@ -470,7 +468,7 @@ theorem CanonicalWitness.exists_connected_singleton_cap_reset_with_capCore
     (hout : ∃ r > 0, ∀ a, 0 < a → a < r → oldneck.map (oldneck.center, a) ∉ W)
     (hnested : W ⊆ cap.core.carrier) :
     ∃ (V : CompactDomain M) (v : M) (neck : SpatialNeck (S.metric t) eps v),
-      Nonempty (CapCore V.carrier) ∧ IsConnected (interior V.carrier) ∧
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V.carrier) ∧ IsConnected (interior V.carrier) ∧
       V.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       W ⊆ V.carrier ∧ cap.core.carrier ⊆ V.carrier ∧ V.carrier ⊆ witness.domain.carrier ∧
       frontier V.carrier = range (fun q : Sphere 2 => neck.map (q, 1 / 2)) ∧

@@ -10,8 +10,7 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval
 
 theorem CuspIncompressibility.conformalHarmonic_elliptic_height_difference
@@ -38,7 +37,7 @@ theorem CuspIncompressibility.conformalHarmonic_elliptic_height_difference
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧

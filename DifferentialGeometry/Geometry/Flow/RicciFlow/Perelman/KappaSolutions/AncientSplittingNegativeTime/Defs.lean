@@ -13,10 +13,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -54,7 +53,7 @@ def NegativeTimeUniversalCoverSplitting : Prop :=
     let _ : T2Space G.M := G.t2
     let _ : SigmaCompactSpace G.M := G.sigmaCompact
     ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t < 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+      (∀ t : ℝ, t < 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
       (∀ t : ℝ, t < 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
       (∀ y : G.M, 0 < G.S.scalar 0 y) ∧
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,

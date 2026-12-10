@@ -27,7 +27,7 @@ local instance closedCellDiskIsManifoldRim : IsManifold (𝓡∂ 2) ∞ (ClosedC
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {D : DecompositionCertificate W E}
   {c : Fin D.sphereSeamCount} {X : SphereCutCapped W (D.sphereSeam c) E} {DQ : X.Q.Components}
   {i : Fin DQ.count}
 
@@ -249,7 +249,7 @@ theorem image_eq_preimage_val_on {Q : CompactCarrier.{u}} {DQ : Q.Components} {i
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
   (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i → D.SideSphereInterval c b)
@@ -314,9 +314,9 @@ theorem cc_rim_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
   rw [(ccEquiv _).injective (Subtype.ext h1), h2]
 
 theorem externalTarget_trace_disjoint
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i)))
     {B : Set W.Carrier} (hB : B ⊆ (D.sphereSeam c).zeroSphereᶜ)
-    (h : Disjoint (E.collar (Fin.cast X.hn (PortRestriction.componentPortEquiv
+    (h : Disjoint (E.collar (Fin.cast X.hn (GraphManifold.Decomposition.componentPortEquiv
       X.capping.retained DQ i a).1)).target B) :
     Disjoint ((X.componentTori DQ i).collar a).target
       (Subtype.val ⁻¹' (X.transport '' B) : Set (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier) := by
@@ -324,14 +324,14 @@ theorem externalTarget_trace_disjoint
   exact (X.disjoint_transport_image (X.externalTarget_subset_compl _) hB h).preimage _
 
 theorem cc_external_region_disjoint
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i))) :
     Disjoint ((X.componentTori DQ i).collar a).target (D.ccCirc c X DQ i).region := by
   rw [region_ccCirc]
   exact D.externalTarget_trace_disjoint c X DQ i a D.region_subset_compl
     (D.external_region_disjoint _)
 
 theorem cc_external_handle_disjoint
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i)))
     (h : Fin (Nat.card {h // D.ccH c X DQ i h})) :
     Disjoint ((X.componentTori DQ i).collar a).target (range (D.ccHandle c X DQ i h).map) := by
   rw [range_ccHandle]
@@ -339,7 +339,7 @@ theorem cc_external_handle_disjoint
     (D.external_handle_disjoint _ _)
 
 theorem cc_external_edgeCircle_disjoint
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i)))
     (e : Fin (Nat.card {e // D.ccE c X DQ i e})) :
     Disjoint ((X.componentTori DQ i).collar a).target
       (range (D.ccEdgeCircle c X DQ i e).piece.map) := by
@@ -348,7 +348,7 @@ theorem cc_external_edgeCircle_disjoint
     (D.external_edgeCircle_disjoint _ _)
 
 theorem cc_external_torusSeam_disjoint
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i)))
     (d : Fin (Nat.card {d // D.ccT c X DQ i d})) :
     Disjoint ((X.componentTori DQ i).collar a).target (D.ccTorusSeam c X DQ i d).collar.target := by
   rw [ccTorusSeam_target]
@@ -356,7 +356,7 @@ theorem cc_external_torusSeam_disjoint
     (D.external_torusSeam_disjoint _ _)
 
 theorem cc_external_sphereSeam_disjoint
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i)))
     (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) :
     Disjoint ((X.componentTori DQ i).collar a).target (D.ccSphereSeam c X DQ i d).collar.target := by
   rw [ccSphereSeam_target]
@@ -364,7 +364,7 @@ theorem cc_external_sphereSeam_disjoint
     (D.external_sphereSeam_disjoint _ _)
 
 theorem cc_rim_external_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i))) :
     Disjoint (D.ccRimChart c X DQ i h b).target ((X.componentTori DQ i).collar a).target := by
   rw [ccRimChart_target]
   exact (D.externalTarget_trace_disjoint c X DQ i a (rimTarget_subset_compl _ _)
@@ -416,7 +416,7 @@ end DecompositionCertificate
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 

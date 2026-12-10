@@ -268,7 +268,7 @@ theorem IsPolyhedron.exists_isPLHomeomorphOn_Icc_subset_of_isPreconnected
     exact L.down_closed hs (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
   let a : L.vertices := ⟨x, hv 0⟩
   let b : L.vertices := ⟨y, hv 1⟩
-  obtain ⟨p, hp⟩ := (edgeGraph_preconnected_of_isPreconnected_space L
+  obtain ⟨p, hp⟩ := (DifferentialGeometry.Topology.SimplicialComplex.edgeGraph_preconnected_of_isPreconnected_space L
     (hLspace.symm ▸ hconn)).exists_isPath a b
   have hpos : 0 < p.length := by
     by_contra h

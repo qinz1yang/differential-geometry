@@ -46,15 +46,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -65,14 +59,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 noncomputable instance harnackTwoFormModelFiniteDimensional :
-    FiniteDimensional Real (HamiltonHarnackTwoForm E) := by
+    FiniteDimensional Real (Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm E) := by
   let _ : FiniteDimensional Real
       (ContinuousMultilinearMap Real (fun _ : Fin 2 ↦ E) Real) :=
-    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional 2
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_finiteDimensional 2
   exact FiniteDimensional.of_injective
     ContinuousAlternatingMap.toContinuousMultilinearMapLinear
     ContinuousAlternatingMap.toContinuousMultilinearMap_injective
 
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric

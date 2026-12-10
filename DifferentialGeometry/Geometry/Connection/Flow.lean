@@ -7,11 +7,9 @@ public section
 open Bundle Manifold Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,11 +26,11 @@ theorem covDerivAlong_mfderiv_curveAt_eq_zero_of_parallel
     (hpar : ∀ x : M,
       (leviCivitaConnection (I := I) g).toFun (fun y : M ↦ X y) x = 0)
     (x : M) (v : TangentSpace I x) (t : ℝ) :
-    covDerivAlong (I := I) g
+    ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) g
       (fun s ↦ curveAt (fun y : M ↦ X y) hcomplete x s)
       (fun s ↦ mfderiv I I
         (fun y ↦ curveAt (fun z : M ↦ X z) hcomplete y s) x v) t = 0 := by
   rw [covDerivAlong_mfderiv_curveAt_leviCivita, hpar]
   rfl
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection

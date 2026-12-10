@@ -18,13 +18,12 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Tensor0SRiemannianBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle
 
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -95,18 +94,18 @@ theorem tensor0SRiemannianInner_diagonal_continuous
       tensor0SRiemannianInnerCLM (I := I) (M := M) g s b v v) =
       (fun v : Tensor0SSpace s I b =>
         covariantTensorInnerPointwise (I := I) (M := M) s g b
-          (Tensor0SBundle.Tensor0SSpace.toModel
+          (TensorField.Tensor0SSpace.toModel
             (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b) v)
-          (Tensor0SBundle.Tensor0SSpace.toModel
+          (TensorField.Tensor0SSpace.toModel
             (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b) v)) := by
     funext v
     rw [tensor0SRiemannianInnerCLM_apply, innerBundleCLM_apply]
   rw [heq]
   have htoM : Continuous
       (fun v : Tensor0SSpace s I b =>
-        Tensor0SBundle.Tensor0SSpace.toModel
+        TensorField.Tensor0SSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b) v) :=
-    Tensor0SBundle.Tensor0SSpace.toModel_continuous
+    TensorField.Tensor0SSpace.toModel_continuous
       (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b)
   exact (innerModel_diagonal_continuous (I := I) (M := M) g s b).comp htoM
 
@@ -121,9 +120,9 @@ private lemma tensor0SRiemannianInner_diagonal_clm_apply
     (T : Tensor0SSpace s I b) :
     tensor0SRiemannianInnerCLM (I := I) (M := M) g s b T T =
       covariantTensorInnerPointwise (I := I) (M := M) s g b
-        (Tensor0SBundle.Tensor0SSpace.toModel
+        (TensorField.Tensor0SSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b) T)
-        (Tensor0SBundle.Tensor0SSpace.toModel
+        (TensorField.Tensor0SSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b) T) := by
   rw [tensor0SRiemannianInnerCLM_apply, innerBundleCLM_apply]
 
@@ -152,7 +151,7 @@ theorem tensor0SRiemannianInner_isVonNBounded
       {v : Tensor0SSpace s I b |
         tensor0SRiemannianInnerCLM (I := I) (M := M) g s b v v < 1} := by
   set e : Tensor0SSpace s I b ≃L[ℝ] Tensor0SModel s ℝ E :=
-    Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv
+    TensorField.tensor0SSpaceContinuousLinearEquiv
       (𝕜 := ℝ) (E := E) (I := I) (M := M) s b with he_def
   have hModel := innerModel_diagonal_sublevel_isVonNBounded
     (I := I) (M := M) g s b
@@ -171,7 +170,7 @@ theorem tensor0SRiemannianInner_isVonNBounded
       rw [Set.mem_ofPred_eq, tensor0SRiemannianInner_diagonal_clm_apply]
       have hRound : (e (e.symm T) : _) = T := e.apply_symm_apply T
       have hToModel :
-          Tensor0SBundle.Tensor0SSpace.toModel
+          TensorField.Tensor0SSpace.toModel
             (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b)
             ((e.symm.toContinuousLinearMap :
               Tensor0SModel s ℝ E →L[ℝ] Tensor0SSpace s I b) T) = T := hRound
@@ -204,14 +203,13 @@ noncomputable def tensor0SRiemannianMetric
   isVonNBounded := fun b =>
     tensor0SRiemannianInner_isVonNBounded (I := I) (M := M) g s b
 
-end Tensor0SRiemannianBundle
-end Tensor
-end DifferentialGeometry
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
 
-open DifferentialGeometry.Tensor.Tensor0SRiemannianBundle
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle
+
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -221,8 +219,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 @[reducible]
 noncomputable def tensor0SRiemannianBundle
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
-    Bundle.RiemannianBundle (fun b : M => Tensor0SSpace s I b) :=
+    Bundle.RiemannianBundle (fun b : M => TensorField.Tensor0SSpace s I b) :=
   ⟨tensor0SRiemannianMetric (I := I) (M := M) g s⟩
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle

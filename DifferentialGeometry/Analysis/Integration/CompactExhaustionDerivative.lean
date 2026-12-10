@@ -65,7 +65,7 @@ theorem eventually_mvfderiv_eq_zero_of_compactExhaustion
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [MeasurableSpace M] [BorelSpace M]
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Operator
 
 theorem tendsto_integral_normSq0S_differential_mul_of_compactExhaustion
     (K : CompactExhaustion M) (g : SmoothRiemannianMetric I M)

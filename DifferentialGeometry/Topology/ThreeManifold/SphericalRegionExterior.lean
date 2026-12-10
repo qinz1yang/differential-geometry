@@ -21,14 +21,14 @@ public import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
 noncomputable section
 
 open Set Bundle Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-structure ExteriorRegions {P : OrientedThreeStage.{u}} (C : SmoothSphericalRegion P) where
+structure ExteriorRegions {P : EventData.OrientedThreeStage.{u}} (C : SmoothSphericalRegion P) where
   exterior : C.Boundary → SmoothSphericalRegion P
   cover : C.region ∪ (⋃ b, (exterior b).region) = univ
   intersection : ∀ b, (exterior b).region ∩ C.region =
@@ -41,7 +41,7 @@ structure ExteriorRegions {P : OrientedThreeStage.{u}} (C : SmoothSphericalRegio
         (Subtype.val : C.region → P.Carrier) '' Set.range (C.sphere b)
   disjoint : Pairwise fun b c => Disjoint (exterior b).region (exterior c).region
 
-theorem nonempty_exteriorRegions_of_region_eq_univ (P : OrientedThreeStage.{u})
+theorem nonempty_exteriorRegions_of_region_eq_univ (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) [IsEmpty C.Boundary] (hregion : C.region = univ) :
     Nonempty (ExteriorRegions C) := by
   refine ⟨?_⟩
@@ -56,7 +56,7 @@ theorem nonempty_exteriorRegions_of_region_eq_univ (P : OrientedThreeStage.{u})
     exact isEmptyElim b
   rw [hemp, Set.union_empty]
 
-theorem rfs_exterior_branches_of_side_data (P : OrientedThreeStage.{u})
+theorem rfs_exterior_branches_of_side_data (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P)
     (side : C.Boundary → SmoothSphericalRegion P)
     (hinter : ∀ b, (side b).region ∩ C.region =
@@ -72,7 +72,7 @@ theorem rfs_exterior_branches_of_side_data (P : OrientedThreeStage.{u})
     Nonempty (ExteriorRegions C) :=
   ⟨⟨side, hcover, hinter, hbdry, hdisj⟩⟩
 
-theorem rfs_exterior_branches_of_boundary_sides (P : OrientedThreeStage.{u})
+theorem rfs_exterior_branches_of_boundary_sides (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P)
     (side : C.Boundary → Set P.Carrier)
     (hopen : ∀ b, IsOpen (side b))
@@ -182,14 +182,14 @@ theorem rfs_exterior_branches_of_boundary_sides (P : OrientedThreeStage.{u})
       (fun b => ⟨(C.sphere b DifferentialGeometry.Topology.sphereTwoNorth).1,
         DifferentialGeometry.Topology.sphereTwoNorth, rfl⟩)
 
-theorem exterior_branch_eq_of_mem (P : OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
+theorem exterior_branch_eq_of_mem (P : EventData.OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
     (E : ExteriorRegions C)
     {b d : C.Boundary} {x : P.Carrier} (hb : x ∈ (E.exterior b).region)
     (hd : x ∈ (E.exterior d).region) : b = d := by
   by_contra hne
   exact Set.disjoint_left.mp (E.disjoint hne) hb hd
 
-theorem exists_exterior_of_notMem_region (P : OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
+theorem exists_exterior_of_notMem_region (P : EventData.OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
     (E : ExteriorRegions C)
     {x : P.Carrier} (hx : x ∉ C.region) : ∃ b, x ∈ (E.exterior b).region := by
   have h : x ∈ C.region ∪ ⋃ b, (E.exterior b).region := by
@@ -199,28 +199,28 @@ theorem exists_exterior_of_notMem_region (P : OrientedThreeStage.{u}) (C : Smoot
   · exact absurd h' hx
   · exact Set.mem_iUnion.mp h'
 
-theorem exterior_inter_region_subset_sphere (P : OrientedThreeStage.{u})
+theorem exterior_inter_region_subset_sphere (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (E : ExteriorRegions C) (b : C.Boundary) :
     (E.exterior b).region ∩ C.region ⊆
       (Subtype.val : C.region → P.Carrier) '' Set.range (C.sphere b) := by
   intro x hx
   rwa [E.intersection b] at hx
 
-theorem nonempty_boundary_of_region_ne_univ (P : OrientedThreeStage.{u})
+theorem nonempty_boundary_of_region_ne_univ (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (E : ExteriorRegions C) (h : C.region ≠ univ) :
     Nonempty C.Boundary := by
   by_contra h'
   have : IsEmpty C.Boundary := not_nonempty_iff.mp h'
   exact h (by have hc := E.cover; rw [Set.iUnion_of_empty, Set.union_empty] at hc; exact hc)
 
-theorem exists_exterior_not_subset_region (P : OrientedThreeStage.{u})
+theorem exists_exterior_not_subset_region (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (E : ExteriorRegions C) (h : C.region ≠ univ) :
     ∃ b, ¬ (E.exterior b).region ⊆ C.region := by
   obtain ⟨x, hx⟩ := (Set.ne_univ_iff_exists_notMem C.region).mp h
   obtain ⟨b, hb⟩ := exists_exterior_of_notMem_region P C E hx
   exact ⟨b, fun hsub => hx (hsub hb)⟩
 
-theorem exists_unique_exterior_of_notMem_region (P : OrientedThreeStage.{u})
+theorem exists_unique_exterior_of_notMem_region (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (E : ExteriorRegions C) {x : P.Carrier} (hx : x ∉ C.region) :
     ∃! b, x ∈ (E.exterior b).region :=
   ⟨Classical.choose (exists_exterior_of_notMem_region P C E hx),
@@ -228,14 +228,14 @@ theorem exists_unique_exterior_of_notMem_region (P : OrientedThreeStage.{u})
     fun _ hd => exterior_branch_eq_of_mem P C E hd
       (Classical.choose_spec (exists_exterior_of_notMem_region P C E hx))⟩
 
-theorem nonempty_smoothTwoSidedCollar_of_region (P : OrientedThreeStage.{u})
+theorem nonempty_smoothTwoSidedCollar_of_region (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (b : C.Boundary) :
     Nonempty (DifferentialGeometry.Topology.SmoothTwoSidedCollar
-      (𝓡 2) ThreeModel (fun y : Sphere 2 => (C.sphere b y).1)) :=
+      (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y : Sphere 2 => (C.sphere b y).1)) :=
   DifferentialGeometry.Topology.exists_smoothTwoSidedCollar_of_smoothSphereEmbedding
     (fun y : Sphere 2 => (C.sphere b y).1) (C.sphere_smooth b)
 
-theorem interiorImage_subset_compl_sphere (P : OrientedThreeStage.{u})
+theorem interiorImage_subset_compl_sphere (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (b : C.Boundary) :
     letI := C.charts
     letI := C.smooth
@@ -253,7 +253,7 @@ theorem interiorImage_subset_compl_sphere (P : OrientedThreeStage.{u})
       (ModelWithCorners.disjoint_interior_boundary
         (I := (𝓡∂ 3)) (M := C.region)).le_bot ⟨hne ▸ hp, hmem⟩
 
-theorem interiorImage_subset_side_of_union (P : OrientedThreeStage.{u})
+theorem interiorImage_subset_side_of_union (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (b : C.Boundary) {B D : Set P.Carrier}
     (hBopen : IsOpen B) (hDopen : IsOpen D) (hdisjoint : Disjoint B D)
     (hunion : (Set.range (fun y : Sphere 2 => (C.sphere b y).1))ᶜ = B ∪ D) :
@@ -266,11 +266,11 @@ theorem interiorImage_subset_side_of_union (P : OrientedThreeStage.{u})
   C.interior_connected.isPreconnected.subset_or_subset hBopen hDopen hdisjoint
     (hunion ▸ interiorImage_subset_compl_sphere P C b)
 
-theorem interiorImage_subset_collar_side (P : OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
+theorem interiorImage_subset_collar_side (P : EventData.OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
     [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
     [LocallyPathConnectedSpace P.Carrier]
     (b : C.Boundary)
-    (h : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
+    (h : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (fun y : Sphere 2 => (C.sphere b y).1)) :
     letI := C.charts
     letI := C.smooth
@@ -287,7 +287,7 @@ theorem interiorImage_subset_collar_side (P : OrientedThreeStage.{u}) (C : Smoot
     h.toTwoSidedCollar.complement_eq_negativeSide_union_positiveSide
 
 theorem exists_chartedSpace_closure_component_of_surgery_sphere
-    (P : OrientedThreeStage.{0}) [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P)
+    (P : EventData.OrientedThreeStage.{0}) [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P)
     (b : C.Boundary)
     (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (fun y : Sphere 2 => (C.sphere b y).1))
     (p : ((Set.range fun y : Sphere 2 => (C.sphere b y).1)ᶜ : Set P.Carrier)) :
@@ -300,12 +300,12 @@ theorem exists_chartedSpace_closure_component_of_surgery_sphere
       ∀ q : (closure (Subtype.val '' connectedComponent p) : Set P.Carrier),
         (𝓡∂ 3).IsBoundaryPoint q ↔
           (q : P.Carrier) ∈ Set.range (fun y : Sphere 2 => (C.sphere b y).1) :=
-  DifferentialGeometry.Topology.ThreeManifold.exists_chartedSpace_closure_component_of_smoothSphereEmbedding
+  DifferentialGeometry.Topology.VanKampen.exists_chartedSpace_closure_component_of_smoothSphereEmbedding
     (M := P.Carrier) he p
 
-theorem smoothSphericalRegion_of_collar_side (P : OrientedThreeStage.{u})
+theorem smoothSphericalRegion_of_collar_side (P : EventData.OrientedThreeStage.{u})
     {e : Sphere 2 → P.Carrier}
-    (he : IsSmoothEmbedding (𝓡 2) ThreeModel ∞ e)
+    (he : IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ e)
     {B : Set P.Carrier} (hBopen : IsOpen B) (hBconn : IsConnected B)
     (hBclosure : closure B = B ∪ Set.range e)
     (normalChart : ∀ x : Sphere 2,
@@ -321,7 +321,7 @@ theorem smoothSphericalRegion_of_collar_side (P : OrientedThreeStage.{u})
       hBopen hBclosure normalChart
   have hcompact : IsCompact (closure B) := isClosed_closure.isCompact
   have hconn : IsConnected (closure B) := hBconn.closure
-  have hinduced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+  have hinduced : IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (Subtype.val : ↥(closure B) → P.Carrier) :=
     DifferentialGeometry.Topology.SphereSeparation.sideClosure_inclusion_isSmoothEmbedding
       hBopen hBclosure normalChart
@@ -334,7 +334,7 @@ theorem smoothSphericalRegion_of_collar_side (P : OrientedThreeStage.{u})
   let sphereMap : PUnit → C(Sphere 2, ↥(closure B)) := fun _ =>
     ⟨fun y => ⟨e y, hsphere y⟩, Continuous.subtype_mk he.contMDiff.continuous _⟩
   have hsphereMap_apply (b : PUnit) (y : Sphere 2) : (sphereMap b y).1 = e y := rfl
-  have hsphere_smooth : ∀ b, IsSmoothEmbedding (𝓡 2) ThreeModel ∞
+  have hsphere_smooth : ∀ b, IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (fun y : Sphere 2 => (sphereMap b y).1) := fun b => he
   have hbdy : (𝓡∂ 3).boundary (closure B) = ⋃ b, Set.range (sphereMap b) := by
     have himg := DifferentialGeometry.Topology.SphereSeparation.sideClosure_boundary_image
@@ -378,17 +378,17 @@ theorem smoothSphericalRegion_of_collar_side (P : OrientedThreeStage.{u})
 
 end DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion
 
 universe u
 
-noncomputable def SmoothSphericalRegion.interiorImage (P : OrientedThreeStage.{u})
+noncomputable def interiorImage (P : EventData.OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) : Set P.Carrier :=
   letI := C.charts
   letI := C.smooth
   (Subtype.val : C.region → P.Carrier) '' (𝓡∂ 3).interior C.region
 
-theorem SmoothSphericalRegion.region_eq_interiorImage_union_spheres {P : OrientedThreeStage.{u}}
+theorem region_eq_interiorImage_union_spheres {P : EventData.OrientedThreeStage.{u}}
     (C : SmoothSphericalRegion P) :
     C.region = C.interiorImage ∪ (⋃ b, Set.range (fun y : Sphere 2 => (C.sphere b y).1)) :=
   letI := C.charts
@@ -408,7 +408,7 @@ theorem SmoothSphericalRegion.region_eq_interiorImage_union_spheres {P : Oriente
       (Set.range_comp (Subtype.val : C.region → P.Carrier) (⇑(C.sphere b))).symm
   himg.symm.trans hgoal
 
-theorem SmoothSphericalRegion.interiorImage_subset_region {P : OrientedThreeStage.{u}}
+theorem interiorImage_subset_region {P : EventData.OrientedThreeStage.{u}}
     (C : SmoothSphericalRegion P) : C.interiorImage ⊆ C.region :=
   letI := C.charts
   letI := C.smooth
@@ -416,20 +416,20 @@ theorem SmoothSphericalRegion.interiorImage_subset_region {P : OrientedThreeStag
     obtain ⟨p, -, rfl⟩ := hx
     exact p.2
 
-theorem SmoothSphericalRegion.isOpen_interiorImage {P : OrientedThreeStage.{u}}
+theorem isOpen_interiorImage {P : EventData.OrientedThreeStage.{u}}
     (C : SmoothSphericalRegion P) : IsOpen C.interiorImage :=
   letI := C.charts
   letI := C.smooth
   by
     have h := DifferentialGeometry.Topology.Manifold.isOpen_image_interior_of_isImmersion
-      (I := (𝓡∂ 3)) (J := ThreeModel) C.induced.isImmersion (by rfl)
+      (I := (𝓡∂ 3)) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) C.induced.isImmersion (by rfl)
     simpa only [SmoothSphericalRegion.interiorImage] using h
 
-theorem SmoothSphericalRegion.interiorImage_subset_interior {P : OrientedThreeStage.{u}}
+theorem interiorImage_subset_interior {P : EventData.OrientedThreeStage.{u}}
     (C : SmoothSphericalRegion P) : C.interiorImage ⊆ interior C.region :=
   interior_maximal C.interiorImage_subset_region C.isOpen_interiorImage
 
-theorem SmoothSphericalRegion.closure_interiorImage_eq_region {P : OrientedThreeStage.{u}}
+theorem closure_interiorImage_eq_region {P : EventData.OrientedThreeStage.{u}}
     (C : SmoothSphericalRegion P) : closure C.interiorImage = C.region :=
   letI := C.charts
   letI := C.smooth
@@ -439,7 +439,7 @@ theorem SmoothSphericalRegion.closure_interiorImage_eq_region {P : OrientedThree
     rw [SmoothSphericalRegion.interiorImage]
     exact h.trans C.compact.isClosed.closure_eq
 
-theorem SmoothSphericalRegion.frontier_subset_spheres {P : OrientedThreeStage.{u}}
+theorem frontier_subset_spheres {P : EventData.OrientedThreeStage.{u}}
     (C : SmoothSphericalRegion P) :
     frontier C.region ⊆ ⋃ b, Set.range (fun y : Sphere 2 => (C.sphere b y).1) :=
   letI := C.charts
@@ -456,13 +456,13 @@ theorem SmoothSphericalRegion.frontier_subset_spheres {P : OrientedThreeStage.{u
     · exact absurd (C.interiorImage_subset_interior h) hx.2
     · exact h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-structure SphericalSide {P : OrientedThreeStage.{u}} (C : SmoothSphericalRegion P)
+structure SphericalSide {P : EventData.OrientedThreeStage.{u}} (C : SmoothSphericalRegion P)
     (b : C.Boundary) where
   outer : Set P.Carrier
   inner : Set P.Carrier
@@ -479,7 +479,7 @@ structure SphericalSide {P : OrientedThreeStage.{u}} (C : SmoothSphericalRegion 
 
 namespace SphericalSide
 
-variable {P : OrientedThreeStage.{u}} {C : SmoothSphericalRegion P} {b : C.Boundary}
+variable {P : EventData.OrientedThreeStage.{u}} {C : SmoothSphericalRegion P} {b : C.Boundary}
 
 theorem outer_subset_compl (d : SphericalSide C b) :
     d.outer ⊆ (Set.range (fun y : Sphere 2 => (C.sphere b y).1))ᶜ :=
@@ -607,7 +607,7 @@ theorem exists_nhds_inter_compl_region_subset (d : SphericalSide C b) (y : Spher
 
 end SphericalSide
 
-theorem exists_sphericalSide (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
+theorem exists_sphericalSide (P : EventData.OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P) (b : C.Boundary) :
     Nonempty (SphericalSide C b) := by
   classical
@@ -644,12 +644,12 @@ theorem exists_sphericalSide (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carr
       (hregion U V hUVdisj (hUVunion ▸ Set.subset_union_left) hVclosure hW) hUVunion
       hUclosure hVclosure hW⟩
 
-noncomputable def sphericalSide (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
+noncomputable def sphericalSide (P : EventData.OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P) (b : C.Boundary) :
     SphericalSide C b :=
   Classical.choice (exists_sphericalSide P C b)
 
-theorem exists_exteriorRegions (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
+theorem exists_exteriorRegions (P : EventData.OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P) :
     Nonempty (DifferentialGeometry.Topology.ThreeManifold.ExteriorRegions C) := by
   classical

@@ -30,7 +30,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -38,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -171,7 +171,7 @@ private theorem infDist_frontier_step_of_inner_pos
   have hlpos : 0 < infDist x (frontier C) :=
     (isClosed_frontier.notMem_iff_infDist_pos hfne).1 (fun hf => hf.2 hx)
   have hc1 : g.inner x u e ≤ 1 := by
-    have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g x u e
+    have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g x u e
     rw [hu, he, Real.sqrt_one, mul_one] at hcs
     exact (abs_le.mp hcs).2
   obtain ⟨hseg, hτ⟩ := dist_infDist_expMap_smul_of_foot g hr2 hnorm hu hfoot
@@ -233,7 +233,7 @@ private theorem infDist_frontier_step_of_inner_pos
         hmin _ ⟨hspos.le, hsl⟩
       have hge : h ≤ dist (g.expMap (⟨x, min l (h * c) • u⟩ : TangentBundle I M)) z := by
         rw [dist_comm]; linarith
-      exact Topology.hinge_foot_start_false hspos hh0 hc hge hshc hhinge
+      exact Nonnegative.hinge_foot_start_false hspos hh0 hc hge hshc hhinge
     · exact hposi
   have ht₀l : t₀ < l := by linarith
   rcases eq_or_lt_of_le hrrnn with hr0 | hrrpos
@@ -299,7 +299,7 @@ private theorem infDist_frontier_step_of_inner_pos
     have hinge1 : dist τ₀ z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
       dist_sq_le_hinge_finite g hr2 hnorm hsec x ht₀pos hh0 hu he hxt₀ hxz
     rw [hτ₀z] at hinge1
-    have ht₀ge : h * c ≤ t₀ := Topology.hinge_foot_mul_le ht₀pos hinge1 hpyth
+    have ht₀ge : h * c ≤ t₀ := Nonnegative.hinge_foot_mul_le ht₀pos hinge1 hpyth
     have hfoot₀ : g.expMap (⟨τ₀, infDist τ₀ (frontier C) • V⟩ : TangentBundle I M) ∈ frontier C := by
       rw [hψt₀, hfwd (l - t₀), show t₀ + (l - t₀) = l by ring]
       exact hfoot
@@ -441,7 +441,7 @@ private theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finr
   have hlpos : 0 < infDist x (frontier C) :=
     (isClosed_frontier.notMem_iff_infDist_pos hfne).1 (fun hf => hf.2 hx)
   have hc1 : g.inner x u e ≤ 1 := by
-    have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g x u e
+    have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g x u e
     rw [hu, he, Real.sqrt_one, mul_one] at hcs
     exact (abs_le.mp hcs).2
   obtain ⟨hseg, hτ⟩ := dist_infDist_expMap_smul_of_foot g hr hnorm hu hfoot
@@ -503,7 +503,7 @@ private theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finr
         hmin _ ⟨hspos.le, hsl⟩
       have hge : h ≤ dist (g.expMap (⟨x, min l (h * c) • u⟩ : TangentBundle I M)) z := by
         rw [dist_comm]; linarith
-      exact Topology.hinge_foot_start_false hspos hh0 hc hge hshc hhinge
+      exact Nonnegative.hinge_foot_start_false hspos hh0 hc hge hshc hhinge
     · exact hposi
   have ht₀l : t₀ < l := by linarith
   rcases eq_or_lt_of_le hrrnn with hr0 | hrrpos
@@ -569,7 +569,7 @@ private theorem infDist_frontier_step_of_inner_pos_of_shift [NeZero (Module.finr
     have hinge1 : dist τ₀ z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
       dist_sq_le_hinge_finite g hr hnorm hsec x ht₀pos hh0 hu he hxt₀ hxz
     rw [hτ₀z] at hinge1
-    have ht₀ge : h * c ≤ t₀ := Topology.hinge_foot_mul_le ht₀pos hinge1 hpyth
+    have ht₀ge : h * c ≤ t₀ := Nonnegative.hinge_foot_mul_le ht₀pos hinge1 hpyth
     have hfoot₀ : g.expMap (⟨τ₀, infDist τ₀ (frontier C) • V⟩ : TangentBundle I M) ∈ frontier C := by
       rw [hψt₀, hfwd (l - t₀), show t₀ + (l - t₀) = l by ring]
       exact hfoot
@@ -599,6 +599,6 @@ theorem infDist_frontier_step_of_shift [NeZero (Module.finrank ℝ E)]
   · exact infDist_frontier_step_of_inner_nonpos_of_shift g hr hnorm hsec hshiftC hx hu hfoot he hc
   · exact infDist_frontier_step_of_inner_pos_of_shift g hr hnorm hsec hshiftC hx hu hfoot he hc
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

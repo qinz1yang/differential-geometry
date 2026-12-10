@@ -11,21 +11,23 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Noncollapsing
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-def regularMinimizerEndpoints (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.regularMinimizerEndpoints (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B v : ℝ) (p : (H.stage last).Carrier) : Set (H.stage first).Carrier :=
   {q | ∃ α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-    (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) ∧
     α ⟨last, hle, le_rfl⟩ 0 = p ∧ α ⟨first, le_rfl, hle⟩ v = q ∧
     (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
@@ -38,33 +40,34 @@ def regularMinimizerEndpoints (first last : Fin (H.eventCount + 1)) (hle : first
 end ObservedHistory
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (H : RetainedCoreHistory.{u})
+variable (H : Surgery.Topology.RetainedCoreHistory.{u})
 
-def reducedVolume (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier) (T v : ℝ) : ℝ≥0∞ :=
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.reducedVolume (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier) (T v : ℝ) : ℝ≥0∞ :=
   let first := H.toHistory.activeStage (projIcc 0 H.horizon H.horizon_nonneg (T - v ^ 2))
   if hle : first ≤ k then
     Filter.limsup (fun B : ℝ =>
       ∫⁻ q in H.toHistory.regularMinimizerEndpoints first k hle T B v p,
         H.toHistory.regularizedDensity first k hle T B v p q
-        ∂riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+        ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
           (H.toHistory.stageMetric first (T - v ^ 2))) Filter.atTop
   else 0
 
-def NoncollapsedAboveBefore (κ r₀ ρ t₀ : ℝ) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.NoncollapsedAboveBefore (κ r₀ ρ t₀ : ℝ) : Prop :=
   ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ),
     (t : ℝ) ≤ t₀ → r₀ ≤ r → r ≤ ρ → H.toHistory.isParabolicallyRmControlledBall t p r →
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
         (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
         (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r)
 
-def ReducedVolumeBoundedBelowBefore (c r₀ ρ t₀ : ℝ) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.ReducedVolumeBoundedBelowBefore (c r₀ ρ t₀ : ℝ) : Prop :=
   ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ),
     (t : ℝ) ≤ t₀ → r₀ ≤ r → r ≤ ρ → H.toHistory.isParabolicallyRmControlledBall t p r →
     ENNReal.ofReal c ≤ H.reducedVolume (H.toHistory.activeStage t) p t (Real.sqrt t)
 
-def TerminalNoncollapsedAboveBefore (hend : H.time (Fin.last H.eventCount) = H.horizon)
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.TerminalNoncollapsedAboveBefore (hend : H.time (Fin.last H.eventCount) = H.horizon)
     {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -73,7 +76,7 @@ def TerminalNoncollapsedAboveBefore (hend : H.time (Fin.last H.eventCount) = H.h
     (H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG).NoncollapsedAboveBefore
       κ r₀ ρ T
 
-def TerminalReducedVolumeBoundedBelowBefore
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.TerminalReducedVolumeBoundedBelowBefore
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -82,7 +85,7 @@ def TerminalReducedVolumeBoundedBelowBefore
     (H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG).ReducedVolumeBoundedBelowBefore
       c r₀ ρ T
 
-theorem noncollapsedBefore_min_of_noncollapsedAboveBefore {κ₁ κ₂ r₀ ρ t₀ : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.noncollapsedBefore_min_of_noncollapsedAboveBefore {κ₁ κ₂ r₀ ρ t₀ : ℝ}
     (habove : H.NoncollapsedAboveBefore κ₁ r₀ ρ t₀) (hbelow : H.NoncollapsedBefore κ₂ r₀ t₀) :
     H.NoncollapsedBefore (min κ₁ κ₂) ρ t₀ := by
   have hκ₁ : ENNReal.ofReal (min κ₁ κ₂) ≤ ENNReal.ofReal κ₁ :=
@@ -103,23 +106,23 @@ theorem noncollapsedBefore_min_of_noncollapsedAboveBefore {κ₁ κ₂ r₀ ρ t
 end RetainedCoreHistory
 
 def HistoryReducedVolumeMonotone : Prop :=
-  ∀ (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier)
+  ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier)
     (T v₁ v₂ : ℝ), T ∈ H.toHistory.stageDomain k → 0 < v₁ → v₁ ≤ v₂ → v₂ ^ 2 ≤ T →
     H.reducedVolume k p T v₂ ≤ H.reducedVolume k p T v₁
 
 def HistoryReducedVolumeLocalUpperBound : Prop :=
   ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ η : ℝ, 0 < η → ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 ∧
-    ∀ (H : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) H.toHistory.horizon)
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) H.toHistory.horizon)
       (p : (H.toHistory.stageAt t).Carrier) (r : ℝ),
       H.toHistory.isParabolicallyRmControlledBall t p r →
       H.reducedVolume (H.toHistory.activeStage t) p t (σ * r) ≤
         ENNReal.ofReal (C₀ / (σ * r) ^ 3) *
-          riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
             (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
             (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r) +
         ENNReal.ofReal η
 
-def HistoryReducedVolumeInitialLowerBound (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+def HistoryReducedVolumeInitialLowerBound (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     Prop :=
   ∀ (B ε C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ),
     0 < B → 0 < ε → ε < 1 / 11 → 1 ≤ C1 → 1 ≤ C2 → 0 < τmin →
@@ -127,10 +130,10 @@ def HistoryReducedVolumeInitialLowerBound (P₀ : OrientedThreeStage.{u}) (g₀ 
   ∃ c : ℝ, 0 < c ∧
   ∀ qcan r₀ : ℝ, 0 < qcan → 0 < r₀ →
   ∃ (δmax ρmax εcap Dcap : ℝ) (mcap : ℕ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ (H : RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
       H.EventSlabsPinched phi →
       (∀ j : Fin H.eventCount,
         H.EventSlabsCanonical ε C1 C2 qcan τmin j.castSucc →
@@ -153,7 +156,7 @@ def HistoryReducedVolumeInitialLowerBound (P₀ : OrientedThreeStage.{u}) (g₀ 
           G.GradientBoundBefore Cgrad qcan t₀ →
           H.TerminalReducedVolumeBoundedBelowBefore hH.2.1 G hG.2 c r₀ ε t₀
 
-def SmallScaleNoncollapsingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+def SmallScaleNoncollapsingThroughSurgery (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     Prop :=
   ∀ (B ε C1 C2 C1s C2s τmin : ℝ) (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ) (κ₁ : ℝ),
     0 < B → 0 < ε → ε < 1 / 11 → 1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < τmin →
@@ -162,10 +165,10 @@ def SmallScaleNoncollapsingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ 
   ∀ qcan qs : ℝ, 0 < qcan → qcan ≤ qs →
   ∃ (r₀ δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
     0 < r₀ ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ (H : RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound),
       H.EventSlabsPinched phi →
       (∀ j : Fin H.eventCount,
         H.EventSlabsCanonical ε C1 C2 qcan τmin j.castSucc →
@@ -194,17 +197,18 @@ def SmallScaleNoncollapsingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ 
           H.TerminalNoncollapsedBefore hH.2.1 G hG.2 κ r₀ t₀
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (H : RetainedCoreHistory.{u})
+variable (H : Surgery.Topology.RetainedCoreHistory.{u})
 
-theorem noncollapsedAboveBefore_of_reducedVolume_bounds {c C₀ σ r₀ ρ t₀ : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.noncollapsedAboveBefore_of_reducedVolume_bounds {c C₀ σ r₀ ρ t₀ : ℝ}
     (hc : 0 < c) (hC₀ : 0 < C₀) (hσ : 0 < σ) (hσ1 : σ ≤ 1)
     (hmono : HistoryReducedVolumeMonotone.{u})
     (hupper : ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier)
       (r : ℝ), H.toHistory.isParabolicallyRmControlledBall t p r →
       H.reducedVolume (H.toHistory.activeStage t) p t (σ * r) ≤
         ENNReal.ofReal (C₀ / (σ * r) ^ 3) *
-          riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
             (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
             (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r) +
         ENNReal.ofReal (c / 2))
@@ -223,11 +227,11 @@ theorem noncollapsedAboveBefore_of_reducedVolume_bounds {c C₀ σ r₀ ρ t₀ 
 end RetainedCoreHistory
 
 theorem noncollapsingThroughSurgery_of_reducedVolume_of_smallScale
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (hmono : HistoryReducedVolumeMonotone.{u})
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (hmono : HistoryReducedVolumeMonotone.{u})
     (hupper : HistoryReducedVolumeLocalUpperBound.{u})
     (hlower : HistoryReducedVolumeInitialLowerBound P₀ g₀)
     (hsmall : SmallScaleNoncollapsingThroughSurgery P₀ g₀) :
-    NoncollapsingThroughSurgery P₀ g₀ := by
+    Surgery.Topology.NoncollapsingThroughSurgery P₀ g₀ := by
   intro B ε C1 C2 C1s C2s τmin Ctime Cgrad phi hB hε hε' hC1 hC2 hC1s hC2s hτ hphi
   obtain ⟨C₀, hC₀, hU⟩ := hupper
   obtain ⟨c, hc, hL⟩ := hlower B ε C1 C2 τmin Ctime Cgrad phi hB hε hε' hC1 hC2 hτ hphi
@@ -257,13 +261,13 @@ theorem noncollapsingThroughSurgery_of_reducedVolume_of_smallScale
   · intro s G hG hpG hcan hder hgrad hspat t₀ ht₀ hcb hdb hgb hsb
     have habove : H.TerminalNoncollapsedAboveBefore hH.2.1 G hG.2
         (c * σ ^ 3 / (2 * C₀)) r₀ ε t₀ := fun T hT hTs hTt =>
-      RetainedCoreHistory.noncollapsedAboveBefore_of_reducedVolume_bounds _ hc hC₀ hσ hσ1
+      Surgery.Topology.RetainedCoreHistory.noncollapsedAboveBefore_of_reducedVolume_bounds _ hc hC₀ hσ hσ1
         hmono (hUσ _) (hl.2 s G hG hpG hcan hder hgrad t₀ ht₀ hcb hdb hgb T hT hTs hTt)
     have hbelow := hs.2 s G hG hpG hcan hder hgrad hspat t₀ ht₀ hcb hdb hgb hsb habove
     exact fun T hT hTs hTt =>
-      RetainedCoreHistory.noncollapsedBefore_min_of_noncollapsedAboveBefore _
+      Surgery.Topology.RetainedCoreHistory.noncollapsedBefore_min_of_noncollapsedAboveBefore _
         (habove T hT hTs hTt) (hbelow T hT hTs hTt)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Noncollapsing
 
 end

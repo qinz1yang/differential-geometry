@@ -11,9 +11,9 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Hessian
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open Bundle
 open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Submanifold
@@ -31,7 +31,7 @@ theorem inner_self_eq_sq_of_normal (g : SmoothRiemannianMetric I M) (q : M)
     (hn : g.inner q n n = 1) (hnL : ∀ a, g.inner q n (L a) = 0)
     (hDL : ∀ a, g.inner q D (L a) = 0) :
     g.inner q D D = g.inner q D n ^ 2 := by
-  let md := DifferentialGeometry.Tensor0SBundle.tangentMetricData (I := I) g q
+  let md := DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g q
   let _ : InnerProductSpace.Core ℝ (TangentSpace I q) := md.metric.toCore
   let _ : NormedAddCommGroup (TangentSpace I q) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I q) _ _ _ md.metric.toCore
@@ -40,27 +40,27 @@ theorem inner_self_eq_sq_of_normal (g : SmoothRiemannianMetric I M) (q : M)
   let _ : FiniteDimensional ℝ (TangentSpace I q) := inferInstanceAs (FiniteDimensional ℝ E)
   have hL' : ∀ a, a ≠ 0 → 0 < ⟪L a, L a⟫_ℝ := by
     intro a ha
-    rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-      DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner]
+    rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner]
     exact hL a ha
   have hn' : ⟪n, n⟫_ℝ = 1 := by
-    rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-      DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner]
+    rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner]
     exact hn
   have hnL' : ∀ a, ⟪n, L a⟫_ℝ = 0 := by
     intro a
-    rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-      DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner]
+    rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner]
     exact hnL a
   have hDL' : ∀ a, ⟪D, L a⟫_ℝ = 0 := by
     intro a
-    rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-      DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner]
+    rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner]
     exact hDL a
   have h := DifferentialGeometry.Analysis.InnerProductSpace.inner_self_eq_sq_of_normal
     L hL' hdim n D hn' hnL' hDL'
-  rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-    DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner] at h
+  rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner] at h
   exact h
 
 end LinearAlgebra
@@ -88,7 +88,7 @@ theorem inner_acceleration_comp_mfderiv_eq_zero
   have h1 := secondFundamentalFormAmbientAt_diagonal_along_curve gN gM hι γ hγ t
   have h0 : covariantAcceleration gN γ t = 0 := by
     rw [covariantAcceleration_def]
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two gN γ t
+    exact ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two gN γ t
       ((hγ t).of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))) (hgeo t)
   rw [secondFundamentalFormDiagonalAlongCurve_def, h0, map_zero, sub_zero,
     covariantAcceleration_def] at h1
@@ -124,13 +124,13 @@ theorem inner_gradFun_acceleration_eq_neg_hessFun (g : SmoothRiemannianMetric I 
         (gradFun g ρ (β s))) :=
     (gradFun_contMDiff_total g hρ).comp hβ
   have hGd : DifferentiableAt ℝ (chartRepAt (I := I) β (fun s => gradFun g ρ (β s)) t) t :=
-    differentiableAt_chartRepAt_of_contMDiff_two
+    ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiff_two
       (htot.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))) t
   have hVd : DifferentiableAt ℝ
       (chartRepAt (I := I) β (fun s => mfderiv 𝓘(ℝ, ℝ) I β s 1) t) t :=
-    differentiableAt_chartRepAt_curveVelocity
+    ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity
       ((hβ t).of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
-  have hder := Variation.inner_deriv_at (by simp : (1 : WithTop ℕ∞) ≤ ∞) g β
+  have hder := Comparison.Variation.FirstVariation.inner_deriv_at (by simp : (1 : WithTop ℕ∞) ≤ ∞) g β
     (fun s => gradFun g ρ (β s)) (fun s => mfderiv 𝓘(ℝ, ℝ) I β s 1) t (hβ t) hGd hVd
   rw [hzero] at hder
   have h0 := hder.unique (hasDerivAt_const t (0 : ℝ))
@@ -138,7 +138,7 @@ theorem inner_gradFun_acceleration_eq_neg_hessFun (g : SmoothRiemannianMetric I 
       (fun x => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) x (gradFun g ρ x))
       (β t) :=
     ((gradFun_contMDiff_total g hρ) (β t)).mdifferentiableAt (by simp)
-  have hLC := covDerivAlong_restrict_eq_leviCivita g β (gradFun g ρ) t hβ hX
+  have hLC := Comparison.Variation.Covariant.covDerivAlong_restrict_eq_leviCivita g β (gradFun g ρ) t hβ hX
   have hH := hessFun_eq_cov_grad g hρ (β t) (mfderiv 𝓘(ℝ, ℝ) I β t 1)
     (mfderiv 𝓘(ℝ, ℝ) I β t 1)
   rw [hLC] at h0

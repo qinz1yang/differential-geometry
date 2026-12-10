@@ -12,17 +12,17 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Analysis DifferentialGeometry
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 
 section Coordinates
@@ -84,7 +84,7 @@ end Coordinates
 
 section Transport
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -122,7 +122,7 @@ theorem contMDiff_extend_zero_of_tsupport_subset_transportBall
       _ = ENNReal.ofReal (dist j x) := edist_dist j x
       _ = ENNReal.ofReal (dist x j) := congrArg ENNReal.ofReal (dist_comm j x)
       _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hxr.le
-  exact Manifold.contMDiff_extend_zero_pieceInterior W hKc.isCompact
+  exact Geometrization.contMDiff_extend_zero_pieceInterior W hKc.isCompact
     (W.pieceInterior ⊤).isOpen hKsub subset_rfl hsupp' hf.contMDiffOn
 
 end Transport

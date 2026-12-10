@@ -177,7 +177,7 @@ theorem nagumo_mapsTo_of_contDiffOn
       pushForwardVectorField e f t y ∈ posTangentConeAt (e '' C) y := by
     intro t ht y hy
     obtain ⟨x, hx, rfl⟩ := hy
-    simpa using ContinuousLinearEquiv.mapsTo_posTangentConeAt e (htangent t ht x hx)
+    simpa using InvariantSet.mapsTo_posTangentConeAt e (htangent t ht x hx)
   have hf' : ContDiffOn ℝ 1 (Function.uncurry (pushForwardVectorField e f))
       (Icc a b ×ˢ univ) := by
     apply e.contDiff.comp_contDiffOn

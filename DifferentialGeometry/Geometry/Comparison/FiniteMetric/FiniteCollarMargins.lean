@@ -14,10 +14,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Limit
 
@@ -55,7 +55,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem inner_le_of_mem_inwardMinimizingDirections_of_finite
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) {n q : M}
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) {n q : M}
     {Z : TangentSpace I q} {c : ℝ}
     (hZ : ∀ w ∈ ContMDiffRiemannianMetric.finiteMinimizingDirectionsTo g {n} q, g.inner q Z w ≤ c)
     {w : TangentSpace I q} (hw : w ∈ inwardMinimizingDirections g hEnorm n q) :

@@ -14,8 +14,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -23,8 +23,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 def WindowedModelWitness.parabolicComparison
     (hS : IsSolutionOn S D) {delta kappa : ℝ} {x : M} {t : ℝ}
@@ -32,7 +32,7 @@ def WindowedModelWitness.parabolicComparison
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (c : ℝ) (hc : delta < c) (p : ℕ) (hp : p ≤ modelOrder delta) :
-    Geometry.Metric.Comparison.MetricComparisonOn
+    DifferentialGeometry.Geometry.Neck.MetricComparisonOn
       (rescaledMetric W.model.S 0 c (W.eps_pos.trans hc))
       (rescaledMetric S t (c * S.scalar t x) (mul_pos (W.eps_pos.trans hc) W.scalar_pos))
       W.embedding
@@ -63,7 +63,7 @@ def WindowedModelWitness.parabolicComparison
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [rescaledMetric, scaleMetric_inner, ht, mul_assoc]
-  change Geometry.Metric.Comparison.MetricComparisonOn
+  change DifferentialGeometry.Geometry.Neck.MetricComparisonOn
     (fun s => scaleMetric c hcpos (W.model.S.metric (parabolicTime 0 c s)))
     (rescaledMetric S t (c * S.scalar t x) (mul_pos hcpos W.scalar_pos))
     W.embedding
@@ -77,12 +77,12 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
     (W : WindowedModelWitness delta kappa S D x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
-    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1)
     (p : ℕ) (hp : p ≤ modelOrder delta) {y : W.model.M} (hy : y ∈ K.domain.carrier) :
     ∃ hQ : 0 < S.scalar t (W.embedding y),
-      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
+      Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
         (rescaledMetric W.model.S 0 (S.scalar t (W.embedding y) / S.scalar t x)
           (div_pos hQ W.scalar_pos))
         (rescaledMetric S t (S.scalar t (W.embedding y)) hQ)
@@ -124,7 +124,7 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
   have hg : rescaledMetric S t (c * S.scalar t x) (mul_pos hcpos W.scalar_pos) =
       rescaledMetric S t (S.scalar t (W.embedding y)) hQ := by
     congr 1
-  change Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric W.model.S 0 c hcpos)
+  change Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric W.model.S 0 c hcpos)
     (rescaledMetric S t (S.scalar t (W.embedding y)) hQ) W.embedding
     (riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius delta))
     (Icc (-1 : ℝ) 0) p ((max 1 (Real.sqrt (2 * C2))) ^ p * delta))

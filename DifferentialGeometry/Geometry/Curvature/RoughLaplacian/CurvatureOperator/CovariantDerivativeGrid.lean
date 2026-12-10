@@ -8,27 +8,22 @@ import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.Cu
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,7 +45,7 @@ private lemma pureRFrozenSlot0_covGrad_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M)
     (i : Fin (Module.finrank ℝ E)) :
-    (covGradBundleEquiv (I := I) (M := M) 0 s x).symm
+    (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x).symm
         ((covGrad (I := I) (M := M) g 0 s S).toSection x) (B i x) =
       covApply (tensorCov (I := I) g 0 s) (B i) (fun y : M => S.toSection y) x := by
   rw [covGrad_toSection_apply (I := I) (M := M) g 0 s S x,
@@ -70,7 +65,7 @@ private lemma pureRFrozenDiffOp0_eq_fixedFramePureRSection
   change pureRFrozenEndoFib (I := I) (M := M) g s B (covGrad (I := I) (M := M) g 0 s S) x =
     (fixedFramePureRSection (I := I) (M := M) g s S B hB).toSection x
   rw [fixedFramePureRSection_toSection, pureRFrozenEndoFib, genuineCurvPureRFibFixedFrame]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 s x) ?_
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x) ?_
   refine ContinuousLinearMap.ext (fun v => ?_)
   rw [pureRFrozenDirCLM_apply, pureRDirCLMFixedFrame, sum_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -141,14 +136,14 @@ theorem exists_GcurvSection_iteratedCovGrad_grid_bound (g : SmoothRiemannianMetr
               ((iteratedCovGrad g 0 s (i + 1) S).toSection x) := by
   classical
   obtain ⟨kappa, hkappa_nn, hkappa⟩ := exists_proportional_pureRGenuineDiffOp (I := I) (M := M) g
-  refine ⟨fun s' k => Real.sqrt ((4 : ℝ) ^ k * gridWindowSum kappa 0 (s' + 1) k),
+  refine ⟨fun s' k => Real.sqrt ((4 : ℝ) ^ k * Analysis.Calculus.CovariantDerivative.BilinearLeibniz.gridWindowSum kappa 0 (s' + 1) k),
     fun _ k => Real.sqrt_nonneg _, fun s S k x => ?_⟩
-  have hcsq : (Real.sqrt ((4 : ℝ) ^ k * gridWindowSum kappa 0 (s + 1) k)) ^ 2 =
-      (4 : ℝ) ^ k * gridWindowSum kappa 0 (s + 1) k := by
+  have hcsq : (Real.sqrt ((4 : ℝ) ^ k * Analysis.Calculus.CovariantDerivative.BilinearLeibniz.gridWindowSum kappa 0 (s + 1) k)) ^ 2 =
+      (4 : ℝ) ^ k * Analysis.Calculus.CovariantDerivative.BilinearLeibniz.gridWindowSum kappa 0 (s + 1) k := by
     rw [Real.sq_sqrt]
-    exact mul_nonneg (by positivity) (gridWindowSum_nonneg hkappa_nn 0 (s + 1) k)
+    exact mul_nonneg (by positivity) (Analysis.Calculus.CovariantDerivative.gridWindowSum_nonneg hkappa_nn 0 (s + 1) k)
   have hgrid :=
-    DifferentialGeometry.Analysis.Spectral.DiffBilinOp.exists_riemannianFiberNormSq_iteratedCovGrad_singleSum_le_at
+    DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.DiffBilinOp.exists_riemannianFiberNormSq_iteratedCovGrad_singleSum_le_at
     (g := g)
     (op := fun p r W => pureRGenuineDiffOp (I := I) (M := M) g p r W)
     (fun p r W => covGrad_pureRGenuineDiffOp_eq (I := I) (M := M) g p r W)
@@ -158,7 +153,7 @@ theorem exists_GcurvSection_iteratedCovGrad_grid_bound (g : SmoothRiemannianMetr
   rw [pureRGenuineDiffOp0_eq_GcurvSection (I := I) (M := M) g s S] at hgrid
   have hsum := Finset.sum_congr
     (congrArg Finset.range (Nat.add_comm k 1))
-    (fun q _ => riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop
+    (fun q _ => Analysis.Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop
       (I := I) (M := M) g s q S x)
   exact hgrid.trans (le_of_eq
     (congrArg₂ (fun (a b : ℝ) => a * b) hcsq.symm hsum))

@@ -9,7 +9,7 @@ public section
 
 section Approximation_PiecewiseApproximationBody
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 open Set Metric _root_.Topology _root_.Geometry
 
@@ -25,7 +25,7 @@ theorem exists_piecewise_affine_generalPosition_approximation {n : ℕ}
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (g : C(K.space, EuclideanSpace ℝ (Fin n))) {ε : ℝ} (hε : 0 < ε) :
     ∃ (L : SimplicialComplex ℝ E) (hL : L.faces.Finite) (hspace : L.space = K.space),
-      simplicialRefines L K ∧ ∃ w : E → EuclideanSpace ℝ (Fin n),
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ ∃ w : E → EuclideanSpace ℝ (Fin n),
         (∀ s : Finset E, (s : Set E) ⊆ L.vertices → s.card ≤ n + 1 →
           AffineIndependent ℝ (fun v : s => w v)) ∧
         ∀ x : L.space,
@@ -40,7 +40,7 @@ theorem exists_piecewise_affine_generalPosition_approximation {n : ℕ}
   obtain ⟨δ, hδ, hgδ⟩ := Metric.uniformContinuous_iff.mp
     (CompactSpace.uniformContinuous_of_continuous g.continuous)
     (ε / 2) hε2
-  obtain ⟨L, hL, hspace, href, hmesh, -⟩ := exists_fine_subdivision_of_face_card_le K hK hd hδ
+  obtain ⟨L, hL, hspace, href, hmesh, -⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.exists_fine_subdivision_of_face_card_le K hK hd hδ
   let e : L.space ≃ₜ K.space := Homeomorph.setCongr hspace
   let gL : C(L.space, EuclideanSpace ℝ (Fin n)) := g.comp ⟨e, e.continuous⟩
   have hosc (s : L.faces) (x y : L.space)
@@ -60,7 +60,7 @@ theorem exists_piecewise_affine_generalPosition_approximation_of_face_card_le {n
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1)
     (g : C(K.space, EuclideanSpace ℝ (Fin n))) {ε : ℝ} (hε : 0 < ε) :
     ∃ (L : SimplicialComplex ℝ E) (hL : L.faces.Finite) (hspace : L.space = K.space),
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
       ∃ w : E → EuclideanSpace ℝ (Fin n),
         (∀ s : Finset E, (s : Set E) ⊆ L.vertices → s.card ≤ n + 1 →
           AffineIndependent ℝ (fun v : s => w v)) ∧
@@ -76,7 +76,7 @@ theorem exists_piecewise_affine_generalPosition_approximation_of_face_card_le {n
         (hd t ht)
   exact ⟨L, hL, hspace, href, hface, w, hgp, hw⟩
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 end Approximation_PiecewiseApproximationBody
 

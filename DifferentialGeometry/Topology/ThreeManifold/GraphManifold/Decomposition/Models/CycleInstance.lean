@@ -24,7 +24,7 @@ def cycleInstanceModel : ModelCycleNormalForm.{0} 2 (1 / 16) :=
   modelCycleNormalForm (by norm_num) (by norm_num) (by norm_num)
 
 def cycleInstanceBall (k : Fin 2) :
-    PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
+    PieceEmbedding (Geometrization.carrier standardThreeSphereLift.{0}) where
   Piece := ClosedCell 3
   map := cycleInstanceModel.ball k
   smooth := cycleInstanceModel.ball_smooth k
@@ -32,14 +32,14 @@ def cycleInstanceBall (k : Fin 2) :
   injective := cycleInstanceModel.ball_injective k
 
 def cycleInstanceHandle (k : Fin 2) :
-    EdgeHandle (NoCuts.carrier standardThreeSphereLift.{0}) where
+    EdgeHandle (Geometrization.carrier standardThreeSphereLift.{0}) where
   map := cycleInstanceModel.handle k
   smooth := cycleInstanceModel.handle_smooth k
   mfderiv_bijective := cycleInstanceModel.handle_mfderiv k
   injective := cycleInstanceModel.handle_injective k
   interior := by intro q hq; exact BoundarylessManifold.isInteriorPoint
 
-def cycleInstanceUnion : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
+def cycleInstanceUnion : PieceEmbedding (Geometrization.carrier standardThreeSphereLift.{0}) where
   Piece := solidTorusSet.{0}
   map := Subtype.val
   smooth := contMDiff_solidTorus_val
@@ -282,7 +282,7 @@ private theorem cycleInstanceHandle_endImage (k : Fin 2) (b : Bool) :
   · rintro ⟨x, rfl⟩
     exact ⟨(x, iccEnd b), rfl, rfl⟩
 
-def standardBallHandleCycle : BallHandleCycle (NoCuts.carrier standardThreeSphereLift.{0}) where
+def standardBallHandleCycle : BallHandleCycle (Geometrization.carrier standardThreeSphereLift.{0}) where
   len := 2
   len_pos := by norm_num
   ball := cycleInstanceBall

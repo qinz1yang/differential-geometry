@@ -52,7 +52,7 @@ theorem IsPLSphere.exists_isPLHomeomorphOn_disk_of_subset_fiber {J : Set E}
     change e (π x) ∈ W
     rw [(hfixed x).mpr (hJr hx)]
     exact hJW hx
-  have hAW : A ⊆ e ⁻¹' W := Topology.subset_of_isCompact_of_frontier_subset_open_convex
+  have hAW : A ⊆ e ⁻¹' W := Analysis.Convex.subset_of_isCompact_of_frontier_subset_open_convex
     hA.isPolyhedron.isCompact (hW.preimage e.continuous_of_finiteDimensional)
     (hWconv.affine_preimage e) ((hJ.nonempty.image π).mono hJW') (hfront.trans_le hJW')
   obtain ⟨u, hu⟩ := hA

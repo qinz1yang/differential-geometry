@@ -91,11 +91,11 @@ def hUpperIsometryEquiv (n : ℕ) : DifferentialGeometry.Hyperbolic.HUpper n ≃
     ((hUpperIsometryEquiv n).symm x).val (Sum.inr i) = x.time := rfl
 
 @[simp] theorem hUpperIsometryEquiv_basepointH (n : ℕ) :
-    hUpperIsometryEquiv n DifferentialGeometry.HyperbolicFaithful.basepointH = origin := by
+    hUpperIsometryEquiv n DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.basepointH = origin := by
   apply Hyperboloid.ext
   apply PiLp.ext
   intro i
-  change DifferentialGeometry.HyperbolicFaithful.eTime (Sum.inl i) = 0
-  exact DifferentialGeometry.HyperbolicFaithful.eTime_apply_inl i
+  change DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.eTime (Sum.inl i) = 0
+  exact DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.eTime_apply_inl i
 
 end DifferentialGeometry.Hyperboloid

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveMetric
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 

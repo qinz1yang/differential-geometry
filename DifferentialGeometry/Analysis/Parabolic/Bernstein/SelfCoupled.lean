@@ -27,7 +27,7 @@ variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 namespace DifferentialGeometry.Analysis.Parabolic
 
 structure ParabolicSelfCoupledLowerSupportAt
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T A : Real)
     (Λ : Real → M → Real)
     (χ : Real → M → Real)
@@ -55,7 +55,7 @@ structure ParabolicSelfCoupledLowerSupportAt
       (fun _ y => (0 : TangentSpace I y)) phi t x ≤ Λ t x
 
 theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T A c C t₀ : Real} {Λ χ F : Real → M → Real} {x₀ : M}
     (low : ParabolicSelfCoupledLowerSupportAt (I := I) G T A Λ χ t₀ x₀)
     (ht₀ : t₀ ∈ Set.Icc 0 T) (ht₀pos : 0 < t₀) (hC : 0 ≤ C)
@@ -126,9 +126,9 @@ theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
     filter_upwards [heq] with z hz
     exact congrArg (fun q =>
       (⟨z, q⟩ : TotalSpace E (TangentSpace I : M → Type _))) hz
-  have hlap_nonpos : laplacianAt (I := I) G t₀
+  have hlap_nonpos : Family.laplacianAt (I := I) G t₀
       (fun y : M => low.phi t₀ y * F t₀ y) x₀ ≤ 0 :=
-    laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint (I := I) G t₀
+    Family.laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint (I := I) G t₀
       hspace_max BoundarylessManifold.isInteriorPoint
       hprod_sp.self_of_nhds hprod_sp hprod_grad
   have hgrad_zero : gradientFun (I := I) (G.metric t₀)
@@ -153,13 +153,13 @@ theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
   have hpara_nonneg : 0 ≤ parabolicOperatorWithDrift (I := I) G T
       (fun _ y => (0 : TangentSpace I y))
       (fun s y => low.phi s y * F s y) t₀ x₀ := by
-    have hheat : heatOperatorWithDrift (I := I) G t₀
+    have hheat : Family.heatOperatorWithDrift (I := I) G t₀
         (fun y : M => (0 : TangentSpace I y))
         (fun y : M => low.phi t₀ y * F t₀ y) x₀ =
-          laplacianAt (I := I) G t₀
+          Family.laplacianAt (I := I) G t₀
             (fun y : M => low.phi t₀ y * F t₀ y) x₀ := by
-      unfold heatOperatorWithDrift
-      rw [driftTerm_zero_drift]
+      unfold Family.heatOperatorWithDrift
+      rw [Family.driftTerm_zero_drift]
       ring
     rw [parabolicOperatorWithDrift_eq, hheat]
     exact sub_nonneg.mpr (hlap_nonpos.trans hderiv_nonneg)
@@ -167,7 +167,7 @@ theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
     (fun _ y => (0 : TangentSpace I y)) low.phi F t₀ x₀
     low.time_diff hF_time hphi_sp hF_space low.grad_diff hF_grad
   rw [hprod_rule] at hpara_nonneg
-  simp only [gradientAt_eq] at hpara_nonneg
+  simp only [Family.gradientAt_eq] at hpara_nonneg
   have hpF : low.phi t₀ x₀ • gradientFun (I := I) (G.metric t₀) (F t₀) x₀ =
       -(F t₀ x₀ • gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀) := by
     rw [eq_neg_iff_add_eq_zero, ← gradientFun_mul (I := I) (G.metric t₀)

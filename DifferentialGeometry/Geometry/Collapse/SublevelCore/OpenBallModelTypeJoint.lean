@@ -54,14 +54,12 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -80,23 +78,23 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit crM in
 theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
-    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
+    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, Comparison.SectionalBoundedBelowAt g x 0)
     (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
     (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
     (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
-    (hGH : PointedGHConverges (fun i => j i n) n)
+    (hGH : Approximation.PointedGHConverges (fun i => j i n) n)
     (hC1 : ∀ r : ℝ, 0 < r → ∃ i₀ : ℕ, ∃ hsub : ∀ k,
       ((⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N) : Set N) ⊆
         (j (k + i₀)).source,
       ∀ C : Set (⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
         IsCompact C → MetricCPConvergenceOn C 1
-          (fun k => PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
+          (fun k => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
           (g.restrictOpen _) (g.restrictOpen _))
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsecM : ∀ i, ∀ y ∈ Metric.ball (j i n) (Hb i),
-      SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
+      Comparison.SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
@@ -117,7 +115,7 @@ theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
         change IsCompact (Metric.ball n (D + 1) : Set N)
         rw [hUuniv]
         exact isCompact_univ)
-    have hq := (metricCPConvergenceOn_zero_of_one hUc (hconv univ hUc)).eventually_quadratic_bounds
+    have hq := (Geodesic.Convergence.metricCPConvergenceOn_zero_of_one hUc (hconv univ hUc)).eventually_quadratic_bounds
       hUc (by norm_num : (0 : ℝ) < 3)
     have hupk : ∀ᶠ k in atTop, ∀ z (v : TangentSpace I z),
         (gSeq (k + i₀)).inner (j (k + i₀) z) (mfderiv I I (j (k + i₀) : N → M (k + i₀)) z v)
@@ -125,7 +123,7 @@ theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
       filter_upwards [hq] with k hk z v
       have hz : z ∈ Metric.ball n (D + 1) := by rw [hUuniv]; exact mem_univ z
       have h := (hk ⟨z, hz⟩ (mem_univ _) v).2
-      have hp := PartialDiffeomorph.pullbackMetricOn_inner (j (k + i₀))
+      have hp := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner (j (k + i₀))
         (⟨Metric.ball n (D + 1), Metric.isOpen_ball⟩ : TopologicalSpace.Opens N) (hsub k)
         (gSeq (k + i₀)) ⟨z, hz⟩ v v
       have hr : (g.restrictOpen (⟨Metric.ball n (D + 1), Metric.isOpen_ball⟩ :

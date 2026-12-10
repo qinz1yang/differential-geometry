@@ -17,13 +17,13 @@ public section
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.FrameTensorDynamics
 
-open DifferentialGeometry.HomogeneousSpaceMeasure DifferentialGeometry.HomogeneousSpaceDynamics
-open GeodesicFlow LorentzGenerators MovingFrameTensor
+open DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient DifferentialGeometry.Analysis.Ergodic
+open GeodesicFlow DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 section Contraction
 

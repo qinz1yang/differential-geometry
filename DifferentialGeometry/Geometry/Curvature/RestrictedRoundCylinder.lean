@@ -7,8 +7,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -24,7 +23,7 @@ theorem ricciSharp_restricted_roundCylinder
     rw [show Module.finrank ℝ E = n + 1 from Fact.out]
     omega)
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ((𝓡 n).prod 𝓘(ℝ)) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ((𝓡 n).prod 𝓘(ℝ)) U.isOpen)
   have h := ricciSharp_restrictOpen (roundCylinderMetric (E := E) (n := n)) U x v
   rw [mfderiv_subtype_val] at h
   exact h.trans (ricciSharp_roundCylinder (E := E) (n := n) (x : Metric.sphere (0 : E) 1 × ℝ) v)
@@ -46,7 +45,7 @@ theorem ricciSharp_restricted_roundCylinder_difference_bound
     rw [show Module.finrank ℝ E = 2 + 1 from Fact.out]
     norm_num)
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ((𝓡 2).prod 𝓘(ℝ)) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ((𝓡 2).prod 𝓘(ℝ)) U.isOpen)
   let gC := roundCylinderMetric (E := E) (n := 2)
   let gRef := gC.restrictOpen U
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))

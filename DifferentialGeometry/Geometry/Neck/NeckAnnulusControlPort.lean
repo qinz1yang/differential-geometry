@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -17,45 +16,45 @@ open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def capRadialDerivativeConstant : ℝ≥0 := Classical.choose Neck.exists_capRadialCoordinates_bound
 
-theorem capRadialDerivativeConstant_bound (x : ThreeSpace) (hx : x ∈ Neck.capSeamAnnulus)
-    (v : ThreeSpace) :
-    Real.sqrt (roundCylinderMetric.inner (Neck.capRadialCoordinates x)
-      (mfderiv ThreeModel NeckCylinderModel Neck.capRadialCoordinates x v)
-      (mfderiv ThreeModel NeckCylinderModel Neck.capRadialCoordinates x v)) ≤
+theorem capRadialDerivativeConstant_bound (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (hx : x ∈ Neck.capSeamAnnulus)
+    (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    Real.sqrt (StaticCap.roundCylinderMetric.inner (Neck.capRadialCoordinates x)
+      (mfderiv Background.ThreeModel StaticCap.NeckCylinderModel Neck.capRadialCoordinates x v)
+      (mfderiv Background.ThreeModel StaticCap.NeckCylinderModel Neck.capRadialCoordinates x v)) ≤
         capRadialDerivativeConstant * ‖v‖ :=
   (Classical.choose_spec Neck.exists_capRadialCoordinates_bound).2 x hx v
 
-def capSeamOpen : TopologicalSpace.Opens ThreeSpace :=
-  ⟨{x | |‖x‖ - Neck.StandardCap.standardCapL| < 2 * Neck.capSeamWidth},
+def capSeamOpen : TopologicalSpace.Opens DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace :=
+  ⟨{x | |‖x‖ - DifferentialGeometry.Geometry.Neck.standardCapL| < 2 * Neck.capSeamWidth},
     isOpen_lt ((continuous_norm.sub continuous_const).abs) continuous_const⟩
 
-theorem capSeamOpen_subset_annulus : (capSeamOpen : Set ThreeSpace) ⊆ Neck.capSeamAnnulus := by
+theorem capSeamOpen_subset_annulus : (capSeamOpen : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ⊆ Neck.capSeamAnnulus := by
   intro x hx
   obtain ⟨hlo, hhi⟩ := abs_lt.mp
-    (show |‖x‖ - Neck.StandardCap.standardCapL| < 2 * Neck.capSeamWidth from hx)
+    (show |‖x‖ - DifferentialGeometry.Geometry.Neck.standardCapL| < 2 * Neck.capSeamWidth from hx)
   constructor <;> linarith
 
-theorem capSeamBall_subset {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = Neck.StandardCap.standardCapL) :
-    Metric.ball x₀ Neck.capSeamWidth ⊆ (capSeamOpen : Set ThreeSpace) := by
+theorem capSeamBall_subset {x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hx₀ : ‖x₀‖ = DifferentialGeometry.Geometry.Neck.standardCapL) :
+    Metric.ball x₀ Neck.capSeamWidth ⊆ (capSeamOpen : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
   intro x hx
-  change |‖x‖ - Neck.StandardCap.standardCapL| < 2 * Neck.capSeamWidth
+  change |‖x‖ - DifferentialGeometry.Geometry.Neck.standardCapL| < 2 * Neck.capSeamWidth
   rw [← hx₀]
   have h := (abs_norm_sub_norm_le x x₀).trans_lt
     (by simpa only [dist_eq_norm] using (Metric.mem_ball.mp hx))
   linarith [Neck.capSeamWidth_pos]
 
-namespace NormalizedNeck
+namespace StaticCap.NormalizedNeck
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric Background.ThreeModel M} {δ : ℝ} {k : ℕ}
   (N : NormalizedNeck g δ k)
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -65,9 +64,9 @@ private theorem capRadialCoordinates_mem_closedTest (x : capSeamOpen) :
       (Neck.capRadialCoordinates x.val).2 ≤ δ⁻¹ := by
   have hinv : 1 < δ⁻¹ := (one_lt_inv₀ N.delta_pos).mpr N.delta_lt_one
   have hx := abs_lt.mp
-    (show |‖x.val‖ - Neck.StandardCap.standardCapL| < 2 * Neck.capSeamWidth from x.property)
+    (show |‖x.val‖ - DifferentialGeometry.Geometry.Neck.standardCapL| < 2 * Neck.capSeamWidth from x.property)
   have ha := Neck.capSeamWidth_le_one
-  change -δ⁻¹ ≤ ‖x.val‖ - Neck.StandardCap.standardCapL ∧ ‖x.val‖ - Neck.StandardCap.standardCapL ≤ δ⁻¹
+  change -δ⁻¹ ≤ ‖x.val‖ - DifferentialGeometry.Geometry.Neck.standardCapL ∧ ‖x.val‖ - DifferentialGeometry.Geometry.Neck.standardCapL ≤ δ⁻¹
   constructor <;> linarith
 
 def annulusLift (x : capSeamOpen) : neckBuffer δ :=
@@ -76,15 +75,15 @@ def annulusLift (x : capSeamOpen) : neckBuffer δ :=
     constructor <;> linarith [h.1, h.2]⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem annulusLift_smooth : ContMDiff ThreeModel NeckCylinderModel ∞ N.annulusLift := by
+theorem annulusLift_smooth : ContMDiff Background.ThreeModel NeckCylinderModel ∞ N.annulusLift := by
   apply (ContMDiff.subtypeVal_comp_iff (neckBuffer δ) N.annulusLift).mp
   intro x
   have hx := Neck.capSeamAnnulus_ne_zero (capSeamOpen_subset_annulus x.property)
   exact ((Neck.capRadialCoordinates_smooth x.val hx).contMDiffAt
     (isOpen_compl_singleton.mem_nhds hx)).comp x contMDiff_subtype_val.contMDiffAt
 
-def annulusPoint : ThreeSpace → M :=
-  Function.extend (Subtype.val : capSeamOpen → ThreeSpace)
+def annulusPoint : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → M :=
+  Function.extend (Subtype.val : capSeamOpen → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     (N.chart ∘ N.annulusLift) (fun _ => N.center)
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -93,13 +92,13 @@ theorem annulusPoint_apply (x : capSeamOpen) :
   Subtype.val_injective.extend_apply _ _ x
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem annulusPoint_boundary (y : Sphere 2) :
-    N.annulusPoint (Neck.StandardCap.standardCapL • (y : ThreeSpace)) = N.boundaryPoint y := by
-  have hL : 0 < Neck.StandardCap.standardCapL := by
-    rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
-    exact StandardCap.transitionEnd_pos
-  have hx : Neck.StandardCap.standardCapL • (y : ThreeSpace) ∈ capSeamOpen := by
-    change |‖Neck.StandardCap.standardCapL • (y : ThreeSpace)‖ - Neck.StandardCap.standardCapL| < 2 * Neck.capSeamWidth
+theorem annulusPoint_boundary (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
+    N.annulusPoint (DifferentialGeometry.Geometry.Neck.standardCapL • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) = N.boundaryPoint y := by
+  have hL : 0 < DifferentialGeometry.Geometry.Neck.standardCapL := by
+    rw [DifferentialGeometry.Geometry.Neck.standardCapL_eq_transitionEnd]
+    exact Neck.transitionEnd_pos
+  have hx : DifferentialGeometry.Geometry.Neck.standardCapL • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ capSeamOpen := by
+    change |‖DifferentialGeometry.Geometry.Neck.standardCapL • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ - DifferentialGeometry.Geometry.Neck.standardCapL| < 2 * Neck.capSeamWidth
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hL, norm_eq_of_mem_sphere y,
       mul_one, sub_self, abs_zero]
     exact mul_pos (by norm_num) Neck.capSeamWidth_pos
@@ -112,13 +111,13 @@ theorem annulusPoint_boundary (y : Sphere 2) :
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_retained (x : neckRetainedCollar δ)
-    (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen)
+    (hx : (DifferentialGeometry.Geometry.Neck.standardCapL + x.val.2) • (x.val.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ capSeamOpen)
     (hbuffer : x.val ∈ neckBuffer δ) :
-    N.annulusPoint ((Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+    N.annulusPoint ((DifferentialGeometry.Geometry.Neck.standardCapL + x.val.2) • (x.val.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) =
       N.chart ⟨x.val, hbuffer⟩ := by
-  have hL : 0 < Neck.StandardCap.standardCapL := by
-    rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
-    exact StandardCap.transitionEnd_pos
+  have hL : 0 < DifferentialGeometry.Geometry.Neck.standardCapL := by
+    rw [DifferentialGeometry.Geometry.Neck.standardCapL_eq_transitionEnd]
+    exact Neck.transitionEnd_pos
   rw [N.annulusPoint_apply ⟨_, hx⟩]
   apply congrArg N.chart
   apply Subtype.ext
@@ -129,7 +128,7 @@ theorem annulusPoint_retained (x : neckRetainedCollar δ)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_smooth :
-    ContMDiffOn ThreeModel ThreeModel ∞ N.annulusPoint capSeamOpen := by
+    ContMDiffOn Background.ThreeModel Background.ThreeModel ∞ N.annulusPoint capSeamOpen := by
   have h := contMDiffOn_extend_from_open capSeamOpen (N.chart ∘ N.annulusLift)
     (fun _ => N.center) isOpen_univ
     (N.chart_smooth.contMDiff.comp N.annulusLift_smooth).contMDiffOn
@@ -138,26 +137,26 @@ theorem annulusPoint_smooth :
   exact ⟨⟨x, hx⟩, mem_univ _, rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem annulusLift_mfderiv (x : capSeamOpen) (v : ThreeSpace) :
-    (mfderiv ThreeModel NeckCylinderModel N.annulusLift x v :
+private theorem annulusLift_mfderiv (x : capSeamOpen) (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    (mfderiv Background.ThreeModel NeckCylinderModel N.annulusLift x v :
       EuclideanSpace ℝ (Fin 2) × ℝ) =
-        mfderiv ThreeModel NeckCylinderModel Neck.capRadialCoordinates x.val v := by
+        mfderiv Background.ThreeModel NeckCylinderModel Neck.capRadialCoordinates x.val v := by
   have hsub := mfderiv_comp_apply x
     ((contMDiff_subtype_val (I := NeckCylinderModel) (U := neckBuffer δ)
       (n := ∞)).mdifferentiableAt (x := N.annulusLift x) (by decide))
     (N.annulusLift_smooth.mdifferentiableAt (x := x) (by decide)) v
   rw [mfderiv_subtype_val_apply] at hsub
-  have hrestrict := congrArg (fun D : ThreeSpace →L[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ) => D v)
-    (mfderiv_restrict_open (I := ThreeModel) (J := NeckCylinderModel)
+  have hrestrict := congrArg (fun D : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ) => D v)
+    (mfderiv_restrict_open (I := Background.ThreeModel) (J := NeckCylinderModel)
       Neck.capRadialCoordinates capSeamOpen x)
   have heq := hsub.symm.trans hrestrict
   simpa only using! heq
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem annulusPoint_mfderiv (x : capSeamOpen) (v : ThreeSpace) :
-    mfderiv ThreeModel ThreeModel N.annulusPoint x.val v =
-      mfderiv NeckCylinderModel ThreeModel N.chart (N.annulusLift x)
-        (mfderiv ThreeModel NeckCylinderModel N.annulusLift x v) := by
+private theorem annulusPoint_mfderiv (x : capSeamOpen) (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    mfderiv Background.ThreeModel Background.ThreeModel N.annulusPoint x.val v =
+      mfderiv NeckCylinderModel Background.ThreeModel N.chart (N.annulusLift x)
+        (mfderiv Background.ThreeModel NeckCylinderModel N.annulusLift x v) := by
   have hrestrict : (fun y : capSeamOpen => N.annulusPoint y.val) =
       N.chart ∘ N.annulusLift := funext N.annulusPoint_apply
   have h := mfderiv_comp_apply x
@@ -172,18 +171,18 @@ def annulusDerivativeConstant : ℝ≥0 :=
       (Real.sqrt_nonneg _)⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
+theorem annulusPoint_speed_le (x : capSeamOpen) (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
     Real.sqrt (g.inner (N.annulusPoint x.val)
-      (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)
-      (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)) ≤
+      (mfderiv Background.ThreeModel Background.ThreeModel N.annulusPoint x.val v)
+      (mfderiv Background.ThreeModel Background.ThreeModel N.annulusPoint x.val v)) ≤
         N.annulusDerivativeConstant * ‖v‖ := by
   let : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
   let : IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
     IsManifold.of_le (n := ∞) (by decide)
-  let : IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let V := mfderiv ThreeModel NeckCylinderModel N.annulusLift x v
-  let W := mfderiv ThreeModel NeckCylinderModel Neck.capRadialCoordinates x.val v
-  let Z := mfderiv ThreeModel ThreeModel N.annulusPoint x.val v
+  let : IsManifold Background.ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let V := mfderiv Background.ThreeModel NeckCylinderModel N.annulusLift x v
+  let W := mfderiv Background.ThreeModel NeckCylinderModel Neck.capRadialCoordinates x.val v
+  let Z := mfderiv Background.ThreeModel Background.ThreeModel N.annulusPoint x.val v
   let rδ := roundCylinderMetric.restrictOpen (neckBuffer δ)
   have hcore : N.annulusLift x ∈ neckClosedTest δ :=
     N.capRadialCoordinates_mem_closedTest x
@@ -195,8 +194,8 @@ theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
       roundCylinderMetric.inner (Neck.capRadialCoordinates x.val) W W := by
     dsimp only [rδ, V, W]
     change roundCylinderMetric.inner (Neck.capRadialCoordinates x.val)
-      (mfderiv ThreeModel NeckCylinderModel N.annulusLift x v)
-      (mfderiv ThreeModel NeckCylinderModel N.annulusLift x v) = _
+      (mfderiv Background.ThreeModel NeckCylinderModel N.annulusLift x v)
+      (mfderiv Background.ThreeModel NeckCylinderModel N.annulusLift x v) = _
     erw [N.annulusLift_mfderiv x v]
   rw [href, N.normalized_inner] at hb
   dsimp only [V, W] at hb
@@ -226,8 +225,8 @@ theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
     (Real.sqrt_sq (mul_nonneg N.annulusDerivativeConstant.coe_nonneg (norm_nonneg v)))
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem annulusPoint_edist_le {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = Neck.StandardCap.standardCapL)
-    {x y : ThreeSpace} (hx : x ∈ Metric.ball x₀ Neck.capSeamWidth)
+theorem annulusPoint_edist_le {x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hx₀ : ‖x₀‖ = DifferentialGeometry.Geometry.Neck.standardCapL)
+    {x y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hx : x ∈ Metric.ball x₀ Neck.capSeamWidth)
     (hy : y ∈ Metric.ball x₀ Neck.capSeamWidth) :
     riemannianEDistOf g (N.annulusPoint x) (N.annulusPoint y) ≤
       (N.annulusDerivativeConstant : ℝ≥0∞) * edist x y := by
@@ -237,5 +236,5 @@ theorem annulusPoint_edist_le {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = Neck.Sta
   intro p hp v
   exact N.annulusPoint_speed_le ⟨p, capSeamBall_subset hx₀ hp⟩ v
 
-end NormalizedNeck
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end StaticCap.NormalizedNeck
+end DifferentialGeometry.Geometry.Neck

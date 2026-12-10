@@ -9,7 +9,7 @@ public section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [ProperSpace X]
 variable (hs : fourPointComparison 0 (univ : Set X)) {γ : ℝ → X} (hγ : Isometry γ)
@@ -31,4 +31,4 @@ theorem eventually_abs_dist_line_sub_lineCoordinate_lt (B : ℝ) {η : ℝ} (hη
   (lineSplitting hs hγ hsegments).eventually_abs_dist_aligned_line_sub_lt
     (lineSplitting_apply_line hs hγ hsegments) B hη
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

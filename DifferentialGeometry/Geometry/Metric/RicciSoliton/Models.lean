@@ -25,11 +25,10 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Curvature.DimensionTwo
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -106,20 +105,20 @@ private lemma gaussianPotential_chartHessianTensor
 private lemma gaussianPotential_hessFun_eq (x : E) :
     hessFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
         (gaussianPotential (E := E)) x =
-      (1 / 2 : Real) • metricFlatLinear (I := 𝓘(Real, E))
+      (1 / 2 : Real) • DifferentialGeometry.Geometry.Metric.metricFlatLinear (I := 𝓘(Real, E))
         (euclideanMetric (E := E)) x := by
-  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
+  apply Module.Basis.ext (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x)
   intro i
-  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
+  apply Module.Basis.ext (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x)
   intro j
   rw [hessFun_basis_apply, gaussianPotential_chartHessianTensor]
   change (1 / 2 : Real) * inner Real (chartModelBasis E i) (chartModelBasis E j) =
     (1 / 2 : Real) * (euclideanMetric (E := E)).inner x
-      (centeredChartTangentBasis (I := 𝓘(Real, E)) x i)
-      (centeredChartTangentBasis (I := 𝓘(Real, E)) x j)
+      (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x i)
+      (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x j)
   rw [DifferentialGeometry.euclideanMetric_inner,
-    centeredChartTangentBasis_apply, centeredChartTangentBasis_apply,
-    centeredChartTangentEquiv_symm_apply, centeredChartTangentEquiv_symm_apply]
+    Coordinates.Frame.centeredChartTangentBasis_apply, Coordinates.Frame.centeredChartTangentBasis_apply,
+    Coordinates.Frame.centeredChartTangentEquiv_symm_apply, Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
   rfl
 
 theorem gaussianPotential_hessian
@@ -363,16 +362,16 @@ theorem roundTwoSphereShrinkerMetric_scalarCurvature
 theorem roundTwoSphereShrinkerMetric_sectionalCurvature_pos
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1)
     {v w : TangentSpace (𝓡 2) x} (hvw : LinearIndependent ℝ ![v, w]) :
-    0 < (MetricSmoothing.SmoothRiemannianMetric.toMetric2
+    0 < (DifferentialGeometry.Geometry.Metric.Approximation.toMetric2
       roundTwoSphereShrinkerMetric).sectionalCurvature x v w := by
-  rw [MetricSmoothing.sectionalCurvature_toMetric2,
+  rw [DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_toMetric2,
     Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_def,
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
-    DifferentialGeometry.Geometry.Riemannian.metricRm04StandardAt_sectional_eq_of_finrank_eq_two
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_def,
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
+    DifferentialGeometry.Geometry.Curvature.DimensionTwo.metricRm04StandardAt_sectional_eq_of_finrank_eq_two
       roundTwoSphereShrinkerMetric finrank_euclideanSpace_fin x v w,
     roundTwoSphereShrinkerMetric_scalarCurvature x]
-  have hden := DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
+  have hden := DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
     roundTwoSphereShrinkerMetric x v w hvw
   exact div_pos (mul_pos (by norm_num) hden) hden
 
@@ -570,7 +569,7 @@ theorem isGaussianGradientRicciSoliton_scaleMetric
   · rintro ⟨hone, Ψ, b, hmetric, hpotential⟩
     refine ⟨hσ, Ψ, b, ?_, hpotential⟩
     calc
-      Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
           scaleMetric (I := I) 1 hone
             (scaleMetric (I := I) σ hσ g) := hmetric
       _ = scaleMetric (I := I) σ hσ g := by
@@ -580,7 +579,7 @@ theorem isGaussianGradientRicciSoliton_scaleMetric
   · rintro ⟨hσ', Ψ, b, hmetric, hpotential⟩
     refine ⟨zero_lt_one, Ψ, b, ?_, hpotential⟩
     calc
-      Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
           scaleMetric (I := I) σ hσ' g := hmetric
       _ = scaleMetric (I := I) 1 zero_lt_one
           (scaleMetric (I := I) σ hσ g) := by
@@ -592,7 +591,7 @@ theorem isGaussianGradientRicciSoliton_euclidean :
     isGaussianGradientRicciSoliton
       (euclideanMetric (E := E)) (gaussianPotential (E := E)) 1 := by
   refine ⟨zero_lt_one, _root_.Diffeomorph.refl 𝓘(Real, E) E ∞, 0, ?_, ?_⟩
-  · rw [Diffeomorph.pullbackMetricCross_refl]
+  · rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [scaleMetric_inner]
@@ -747,12 +746,12 @@ theorem roundTwoSphereShrinkerMetric_not_flat :
   let x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := Classical.arbitrary _
   obtain ⟨v, w, hvw⟩ :=
     exists_linearIndependent_pair_of_finrank_eq_two (I := 𝓡 2) finrank_euclideanSpace_fin x
-  have hden := sectionalCurvatureDenominator_pos_of_linearIndependent
+  have hden := Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
     roundTwoSphereShrinkerMetric x v w hvw
   have h := metricRm04StandardAt_sectional_eq_of_finrank_eq_two
     roundTwoSphereShrinkerMetric finrank_euclideanSpace_fin x v w
   rw [hflat x v w w v, roundTwoSphereShrinkerMetric_scalarCurvature x] at h
-  have hz : sectionalCurvatureDenominator (I := 𝓡 2) roundTwoSphereShrinkerMetric x v w = 0 := by
+  have hz : Riemann.SectionalCurvature.sectionalCurvatureDenominator (I := 𝓡 2) roundTwoSphereShrinkerMetric x v w = 0 := by
     linarith
   exact hden.ne' hz
 

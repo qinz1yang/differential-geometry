@@ -13,7 +13,7 @@ noncomputable section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Integration.Measure
+namespace DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition
 
 theorem volume_preimage_eq_zero_of_contDiffOn_left_inv {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -59,7 +59,7 @@ theorem quasiMeasurePreserving_of_contDiffOn_bijection {E : Type*}
   rw [hset]
   exact hpre
 
-end DifferentialGeometry.Analysis.Integration.Measure
+end DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition
 
 end
 
@@ -154,7 +154,7 @@ lemma chartTransitionEuclid_preimage_overlap_null
     (volume : Measure EuclN)
         (chartTransitionEuclid (I := I) (M := M) γ α ⁻¹' s ∩
           chartOverlapEuclid (I := I) (M := M) γ α) = 0 :=
-  DifferentialGeometry.Analysis.Integration.Measure.volume_preimage_eq_zero_of_contDiffOn_left_inv
+  DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.volume_preimage_eq_zero_of_contDiffOn_left_inv
     (U := chartOverlapEuclid (I := I) (M := M) γ α)
     (V := chartOverlapEuclid (I := I) (M := M) α γ)
     (phi := chartTransitionEuclid (I := I) (M := M) γ α)
@@ -203,7 +203,7 @@ private theorem chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
     rw [chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) γ α
       (chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) α γ hy)]
     exact chartTransitionEuclid_left_inv (I := I) (M := M) α γ hy
-  exact DifferentialGeometry.Analysis.Integration.Measure.quasiMeasurePreserving_of_contDiffOn_bijection
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.quasiMeasurePreserving_of_contDiffOn_bijection
     (chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α)
     hpsi hmap hleft
 

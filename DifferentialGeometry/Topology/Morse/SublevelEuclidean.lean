@@ -136,7 +136,7 @@ def manifoldSublevelEuclideanBoundaryHomeomorph (f : M → ℝ) (a : ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg
-    Integral.DivergenceTheorem.WithBoundary.BoundaryManifold
+    DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold
       (modelWithCornersEuclideanHalfSpace (m + 1)) (SublevelSpace f a) ≃ₜ LevelSetSpace f a := by
   letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg
   exact

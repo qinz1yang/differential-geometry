@@ -9,12 +9,9 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.VectorField
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -58,9 +55,9 @@ set_option backward.isDefEq.respectTransparency false in
 omit [CompleteSpace E] [CompleteSpace F] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem normSq0S_prod_of_forall_fst
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (x : M × N) (s : ℕ) (T : Tensor0SSpace s (I.prod J) x) (T' : Tensor0SSpace s I x.1)
+    (x : M × N) (s : ℕ) (T : TensorField.Tensor0SSpace s (I.prod J) x) (T' : TensorField.Tensor0SSpace s I x.1)
     (hT : ∀ slots : Fin s → TangentSpace (I.prod J) x, T slots = T' (fun i => (slots i).1)) :
-    normSq0S (g.prod h) x s T = normSq0S g x.1 s T' := by
+    TensorInner.FiberMetric.normSq0S (g.prod h) x s T = TensorInner.FiberMetric.normSq0S g x.1 s T' := by
   classical
   obtain ⟨b₁, hb₁⟩ := exists_orthonormal_basis g x.1
   obtain ⟨b₂, hb₂⟩ := exists_orthonormal_basis h x.2
@@ -101,7 +98,7 @@ theorem normSq0S_prod_of_forall_fst
       (metricInverseInBasis_identity_of_orthonormal (g.prod h) b hb),
     normSq0S_identity_eq_sum_sq g x.1 s b₁
       (metricInverseInBasis_identity_of_orthonormal g b₁ hb₁)]
-  simp only [component0S_apply]
+  simp only [TensorField.Coordinates.component0S_apply]
   let e : (Fin s → Fin (Module.finrank ℝ (TangentSpace I x.1))) →
       (Fin s → Fin (Module.finrank ℝ (TangentSpace I x.1)) ⊕
         Fin (Module.finrank ℝ (TangentSpace J x.2))) :=
@@ -137,4 +134,4 @@ theorem normSq0S_prod_of_forall_fst
       exact congrArg Prod.fst (b_inl (t k))
     rw [h1]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

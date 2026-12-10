@@ -14,9 +14,8 @@ set_option autoImplicit false
 
 open Set Metric Filter MeasureTheory
 open scoped Topology ENNReal NNReal
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v
 
@@ -30,11 +29,11 @@ private theorem exists_rank_packet_near_of_dimH_gt
     (hcurves : ∀ a b : Z, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → Z, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
-    (hcomp : fourPointComparison 0 (univ : Set Z))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Z))
     {n : ℕ} (hdimlo : (n : ℝ≥0∞) < dimH (univ : Set Z))
     (hdimhi : dimH (univ : Set Z) ≤ n + 1)
     (x : Z) {r ε : ℝ} (hr : 0 < r) (hε : 0 < ε) :
-    ∃ z ∈ ball x r, ∃ a b : Fin (n + 1) → Z, PairedAngleComparison ε {z} a b := by
+    ∃ z ∈ ball x r, ∃ a b : Fin (n + 1) → Z, Comparison.PairedAngleComparison ε {z} a b := by
   classical
   have : Nontrivial Z := by
     by_contra h
@@ -42,10 +41,10 @@ private theorem exists_rank_packet_near_of_dimH_gt
     have hz : dimH (univ : Set Z) = 0 := (Set.subsingleton_univ).dimH_zero
     rw [hz] at hdimlo
     exact (not_lt_of_ge (by positivity : (0 : ℝ≥0∞) ≤ n)) hdimlo
-  have hlocal : ∀ z : Z, ∃ Ω : Set Z, IsOpen Ω ∧ fourPointComparison 1 Ω ∧ z ∈ Ω :=
+  have hlocal : ∀ z : Z, ∃ Ω : Set Z, IsOpen Ω ∧ Comparison.fourPointComparison 1 Ω ∧ z ∈ Ω :=
     fun _ => ⟨univ, isOpen_univ, hcomp.of_zero (by norm_num), mem_univ _⟩
   obtain ⟨m, _hm, hd, _, hp⟩ :=
-    exists_global_rank_paired_angle_comparison_of_local_comparison_and_dimH
+    Comparison.exists_global_rank_paired_angle_comparison_of_local_comparison_and_dimH
       hcurves (n := n + 1) (by simpa only [Nat.cast_add, Nat.cast_one] using hdimhi) hlocal
   have hmlo : n < m := by
     rw [hd] at hdimlo
@@ -66,8 +65,8 @@ private theorem eventually_normalizedHausdorffMeasure_ball_lower_bound_of_dimH
     (hcurves : ∀ i, ∀ a b : Z i, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → Z i, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
-    (hcomp : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, fourPointComparison 1 (ball (p i) R))
-    (hcompX : fourPointComparison 0 (univ : Set Y))
+    (hcomp : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, Comparison.fourPointComparison 1 (ball (p i) R))
+    (hcompX : Comparison.fourPointComparison 0 (univ : Set Y))
     {n : ℕ} (hdimlo : (n : ℝ≥0∞) < dimH (univ : Set Y))
     (hdimhi : dimH (univ : Set Y) ≤ n + 1) :
     ∃ v : ℝ, 0 < v ∧ ∀ᶠ i in atTop,
@@ -196,8 +195,8 @@ theorem dimH_le_of_vanishing_normalizedHausdorffMeasure {n : ℕ}
     (hcurves : ∀ i, ∀ a b : X i, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X i, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
-    (hcompare : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, fourPointComparison 1 (ball (p i) R))
-    (hcomp : fourPointComparison 0 (univ : Set Y))
+    (hcompare : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, Comparison.fourPointComparison 1 (ball (p i) R))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Y))
     (hdim : dimH (univ : Set Y) ≤ n + 1)
     (hvolume : Tendsto (fun i => normalizedHausdorffMeasure (n + 1) (ball (p i) 2)) atTop (𝓝 0)) :
     dimH (univ : Set Y) ≤ n := by
@@ -213,8 +212,8 @@ theorem dimH_le_two_of_vanishing_normalizedHausdorffMeasure
     (hcurves : ∀ i, ∀ a b : X i, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X i, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
-    (hcompare : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, fourPointComparison 1 (ball (p i) R))
-    (hcomp : fourPointComparison 0 (univ : Set Y))
+    (hcompare : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, Comparison.fourPointComparison 1 (ball (p i) R))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Y))
     (hdim : dimH (univ : Set Y) ≤ 3)
     (hvolume : Tendsto (fun i => normalizedHausdorffMeasure 3 (ball (p i) 2)) atTop (𝓝 0)) :
     dimH (univ : Set Y) ≤ 2 := by
@@ -227,4 +226,4 @@ theorem dimH_le_two_of_vanishing_normalizedHausdorffMeasure
   exact dimH_le_of_vanishing_normalizedHausdorffMeasure (n := 2)
     h hcurves hcompare hcomp hdim' hvolume'
 
-end DifferentialGeometry.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

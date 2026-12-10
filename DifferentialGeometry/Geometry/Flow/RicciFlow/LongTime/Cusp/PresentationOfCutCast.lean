@@ -13,10 +13,10 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem exists_homeo_of_eq {X Y : OrientedThreeStage.{u}} (h : X = Y) :
+theorem exists_homeo_of_eq {X Y : EventData.OrientedThreeStage.{u}} (h : X = Y) :
     ∃ φ : X.Carrier ≃ₜ Y.Carrier,
       ∀ (S : Set X.Carrier) (T : Set Y.Carrier), HEq S T → φ '' S = T := by
   subst h

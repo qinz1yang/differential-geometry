@@ -8,7 +8,7 @@ public section
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -20,13 +20,13 @@ variable {E F H H' M N : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] {J : ModelWithCorners ℝ F H'}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [FiniteDimensional ℝ F] [T2Space N] in
 theorem isCompact_intrinsic_closedBall_of_localPullMetric_terminal
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ u ∈ Icc a b, ∀ x : M,
@@ -45,7 +45,7 @@ theorem isCompact_intrinsic_closedBall_of_localPullMetric_terminal
   have hclosed : IsClosed {x : M | riemannianEDistOf (S.metric t) p x ≤ r} := by
     apply isClosed_le ?_ continuous_const
     unfold riemannianEDistOf
-    exact Geometry.Riemannian.continuous_riemannianEDist (S.metric t) p
+    exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric t) p
   apply hK.of_isClosed_subset hclosed
   intro x hx
   have hbound := (riemannianEDistOf_exp_bounds_of_curvature_bound S hS hcarrier hregular hRm
@@ -68,7 +68,7 @@ theorem isCompact_intrinsic_closedBall_of_localPullMetric_terminal
 theorem riemannianEDistOf_exp_bounds_on_localPullMetric_terminal_ball
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ r ∈ Icc a b, ∀ x : M,

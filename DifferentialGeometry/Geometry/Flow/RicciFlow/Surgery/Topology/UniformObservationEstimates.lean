@@ -18,7 +18,6 @@ section UniversalSpatialCanonicalContinuation
 
 
 open Set
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -30,7 +29,7 @@ theorem exists_universal_spatialCanonicalContinuation :
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), 1 ≤ C1 → 1 ≤ C2 → 0 < τmin →
   ∃ C1s C2s Cs : ℝ, 1 ≤ C1s ∧ 1 ≤ C2s ∧ 1 ≤ Cs ∧
-  ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
+  ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric),
   ∀ B : ℝ, 0 < B →
   ∀ (κ : ℝ) (phi : ℝ → ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
   ∃ q₄ : ℝ, 0 < q₄ ∧
@@ -170,7 +169,7 @@ theorem exists_uniform_observation_estimates :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
     ∃ (C1 C2 C1s C2s Cs τmin : ℝ) (Ctime Cgrad : ℝ≥0),
       1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 1 ≤ Cs ∧ 0 < τmin ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
     ∃ (qcan qs δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
       0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
       0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
@@ -206,7 +205,7 @@ theorem exists_uniform_observation_estimates :
   intro P g B κ hB hκ
   have hB1 : 0 < B + 1 := by linarith
   obtain ⟨phi, δP, ρP, εP, hphi, hδP, hρP, hεP, hP⟩ :=
-    pinchingThroughSurgery P g (B + 1) hB1
+    Pinching.pinchingThroughSurgery P g (B + 1) hB1
   obtain ⟨q₄, _, hS⟩ := hS P g (B + 1) hB1 κ phi hκ hphi
   obtain ⟨qcan, δt, ρt, εt, Dt, mt, hq₄, hqcan, hδt, hρt, hεt, hDt, hT⟩ :=
     hT P g (B + 1) hB1 C1s C2s Cs hC1s hC2s hCs κ phi hκ hphi q₄

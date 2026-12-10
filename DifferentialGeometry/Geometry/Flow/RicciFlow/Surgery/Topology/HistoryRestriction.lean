@@ -12,7 +12,8 @@ noncomputable section
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -53,11 +54,12 @@ theorem activeStage_before_next (t : Icc (0 : ℝ) H.horizon)
   change (H.activeStage t).val + 1 ≤ (H.activeStage t).val at hle
   omega
 
-abbrev stageAt (t : Icc (0 : ℝ) H.horizon) : OrientedThreeStage.{u} :=
+abbrev stageAt (t : Icc (0 : ℝ) H.horizon) : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} :=
   H.stage (H.activeStage t)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open scoped _root_.Manifold ContDiff
 variable {P : OrientedThreeStage} {g : ℝ → P.Metric} {J K : Set ℝ}
@@ -74,7 +76,7 @@ theorem MetricSmoothUpTo.mono (hg : P.MetricSmoothUpTo g J) (hK : K ⊆ J) :
     (b : ℝ) (hab : a < b) (hbs : b < s) : P.ClosedSlab a b where
   lt := hab
   flow := G.flow
-  equation := isSolutionOn_timeRestrict (D' := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed a b hab.le) G.equation
+  equation := RicciFlow.isSolutionOn_timeRestrict (D' := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) G.equation
     (fun _ ht => ⟨ht.1, ht.2.trans_lt hbs⟩)
     (fun _ ht => ⟨ht.1, ht.2.trans hbs⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans_lt hbs⟩)
@@ -83,13 +85,14 @@ def ClosedSlab.closedPrefix {a b : ℝ} (G : P.ClosedSlab a b)
     (c : ℝ) (hac : a < c) (hcb : c ≤ b) : P.ClosedSlab a c where
   lt := hac
   flow := G.flow
-  equation := isSolutionOn_timeRestrict (D' := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed a c hac.le) G.equation
+  equation := RicciFlow.isSolutionOn_timeRestrict (D' := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closed a c hac.le) G.equation
     (fun _ ht => ⟨ht.1, ht.2.trans hcb⟩)
     (fun _ ht => ⟨ht.1, ht.2.trans_le hcb⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans hcb⟩)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -227,20 +230,21 @@ theorem closedPrefixAt_metric (t : Icc (0 : ℝ) H.horizon)
     finalSlab := fun h => H.closedPrefixAt t h
     final_initial := fun h => H.closedPrefixAt_initial t h }
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
 
 @[expose] def eventTimes : Set ℝ := Set.range (fun i : Fin H.eventCount => H.time i.succ)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 @[expose] def restrict (A : InitialIdentification P g H) (t : Icc (0 : ℝ) H.horizon) :
     InitialIdentification P g (H.restrict t) where
@@ -257,7 +261,8 @@ noncomputable section
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -313,8 +318,9 @@ theorem activeStage_le_castSucc (i : Fin H.eventCount)
   exact absurd (lt_of_lt_of_le ht ((H.time_strictMono.monotone hsk).trans
     (H.activeStage_time_le t))) (lt_irrefl _)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -365,12 +371,12 @@ theorem edist_congr_idx {m m' : Fin (H.eventCount + 1)}
   cases hb
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 @[simp] theorem restrict_map (A : InitialIdentification P g H) (t : Icc (0 : ℝ) H.horizon) :
     (A.restrict t).map = A.map := rfl

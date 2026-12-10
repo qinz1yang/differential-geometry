@@ -11,17 +11,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem prefixDt_rescale {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {C : ℝ≥0}
+theorem prefixDt_rescale {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {C : ℝ≥0}
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius C)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (m : ℕ) {c : ℝ} (hc : 0 < c)
     (j : Fin (F.tower.history m).eventCount) {t : ℝ}
@@ -31,7 +30,7 @@ theorem prefixDt_rescale {P : OrientedThreeStage.{u}} {g : P.Metric}
         (c * (q.neckRadius (c * t) ^ 2)⁻¹) j.castSucc ∧
       (((F.tower.history m).rescale c hc).toHistory.event j).incoming.DerivativeBoundBefore C
         (c * (q.neckRadius (c * t) ^ 2)⁻¹) t := by
-  rw [RetainedCoreHistory.rescale_time] at hjt htj
+  rw [Surgery.Topology.RetainedCoreHistory.rescale_time] at hjt htj
   have hjt' : (F.tower.history m).time j.castSucc < c * t := by
     rw [div_lt_iff₀ hc] at hjt
     linarith
@@ -44,8 +43,8 @@ theorem prefixDt_rescale {P : OrientedThreeStage.{u}} {g : P.Metric}
     hc h2
   rwa [mul_div_cancel_left₀ t hc.ne'] at h
 
-theorem prefixDt_rescale_seq {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {C : ℝ≥0}
+theorem prefixDt_rescale_seq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {C : ℝ≥0}
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius C)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     {j : ∀ n, Fin (F.tower.history (ind n)).eventCount} {t : ℕ → ℝ}
@@ -58,13 +57,13 @@ theorem prefixDt_rescale_seq {P : OrientedThreeStage.{u}} {g : P.Metric}
   ⟨fun n => (prefixDt_rescale hTD hanti (ind n) (hc n) (j n) (hjt n) (htj n).le).1,
     fun n => (prefixDt_rescale hTD hanti (ind n) (hc n) (j n) (hjt n) (htj n).le).2⟩
 
-theorem ceilK_eq (q : CutoffParameters) {c : ℝ} (hc : 0 < c) (Tno : ℝ) :
+theorem ceilK_eq (q : Surgery.Topology.CutoffParameters) {c : ℝ} (hc : 0 < c) (Tno : ℝ) :
     ((q.rescale c hc).neckRadius (Tno / c) ^ 2)⁻¹ = c * (q.neckRadius Tno ^ 2)⁻¹ := by
   rw [_root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (q := q) (c := c) hc (Tno / c),
     mul_div_cancel₀ Tno hc.ne']
 
-theorem prefixDt_rescale_seq_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {C : ℝ≥0}
+theorem prefixDt_rescale_seq_Tn {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {C : ℝ≥0}
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius C)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     {j : ∀ n, Fin (F.tower.history (ind n)).eventCount} {t : ℕ → ℝ}
@@ -84,11 +83,11 @@ theorem prefixDt_rescale_seq_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
         (j n).castSucc)).trans (hjt n).le
     exact mul_le_mul_of_nonneg_left (inv_sq_neckRadius_le hanti
       (mul_nonneg (hc n).le ht0) (mul_le_mul_of_nonneg_left (htT n) (hc n).le)) (hc n).le
-  exact ⟨fun n e he => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
-    fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
+  exact ⟨fun n e he => DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
+    fun n => DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
 
-theorem hpre_of_supply_tower_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Ctime : ℝ≥0}
+theorem hpre_of_supply_tower_Tn {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {Ctime : ℝ≥0}
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     {j : ∀ n, Fin (F.tower.history (ind n)).eventCount} {t : ℕ → ℝ}
@@ -110,7 +109,7 @@ theorem hpre_of_supply_tower_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hle : ∀ n, c n * (q.neckRadius (c n * Tn n) ^ 2)⁻¹ ≤
       max ((n : ℝ) + 1) ((q.neckRadius (c n * Tn n) / Real.sqrt (c n)) ^ 2)⁻¹ :=
     fun n => (heq n) ▸ le_max_right _ _
-  exact ⟨fun n e he => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
-    fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
+  exact ⟨fun n e he => DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
+    fun n => DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

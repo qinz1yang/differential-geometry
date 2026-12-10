@@ -18,15 +18,14 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHil
 
 noncomputable section
 
-open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold MeasureTheory Set Filter Bundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
-open DifferentialGeometry.Integral.Measure
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -41,10 +40,10 @@ private local instance : BorelSpace M := ⟨rfl⟩
 abbrev TensorL2
     [T2Space M] [SigmaCompactSpace M]
     (r s : ℕ) (g : SmoothRiemannianMetric I M) : Type _ :=
-  UniformSpace.Completion (SmoothCcTensor g r s)
+  UniformSpace.Completion (SmoothSections.SmoothCcTensor g r s)
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
 end

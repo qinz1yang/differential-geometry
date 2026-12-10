@@ -59,7 +59,7 @@ theorem exists_smoothTwoSidedCollar_of_attached_slab
       have haone : a ≤ 1 := by dsimp [a]; have := min_le_right r 1; linarith
       exact False.elim (hout q a ⟨ha, haone⟩ (interior_subset ((h q a ⟨ha, har⟩).2)))
   let O : TopologicalSpace.Opens (N × ℝ) := ⟨P.source, P.open_source⟩
-  let Φ := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo P
+  let Φ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo P
     (U := O) (Subset.rfl)
   obtain ⟨c, hcr, hstrip, hmap⟩ :=
     exists_smoothTwoSidedCollar_of_product_chart_graph O _ Φ (fun _ => 0)

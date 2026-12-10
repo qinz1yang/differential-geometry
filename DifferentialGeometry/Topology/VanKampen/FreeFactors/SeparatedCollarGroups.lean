@@ -11,11 +11,10 @@ noncomputable section
 open Set
 open scoped ContinuousMap
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold
 namespace DifferentialGeometry.Topology
 universe u v
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
-  {e : S → X} (c : TwoSidedCollar e)
+  {e : S → X} (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e)
 
 theorem collar_sides_disjoint [Nonempty S]
     (hsep : ConnectedComponents.mk c.negativePoint ≠ ConnectedComponents.mk c.positivePoint) :
@@ -111,7 +110,7 @@ theorem pathConnectedSpace_positiveSide [CompactSpace S] [Nonempty S]
 theorem isFreeFactor_negativeSide [CompactSpace S] [SimplyConnectedSpace S]
     [T2Space X] [ConnectedSpace X] [LocallyPathConnectedSpace X]
     (hsep : ConnectedComponents.mk c.negativePoint ≠ ConnectedComponents.mk c.positivePoint)
-    (x : c.negativeSide) : DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup c.negativeSide x)
+    (x : c.negativeSide) : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup c.negativeSide x)
       (FundamentalGroup X x.val) := by
   let : PathConnectedSpace c.negativeSide := pathConnectedSpace_negativeSide c
   let : PathConnectedSpace c.positiveSide := pathConnectedSpace_positiveSide c
@@ -125,7 +124,7 @@ theorem isFreeFactor_negativeSide [CompactSpace S] [SimplyConnectedSpace S]
 theorem isFreeFactor_positiveSide [CompactSpace S] [SimplyConnectedSpace S]
     [T2Space X] [ConnectedSpace X] [LocallyPathConnectedSpace X]
     (hsep : ConnectedComponents.mk c.negativePoint ≠ ConnectedComponents.mk c.positivePoint)
-    (x : c.positiveSide) : DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup c.positiveSide x)
+    (x : c.positiveSide) : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup c.positiveSide x)
       (FundamentalGroup X x.val) := by
   let : PathConnectedSpace c.negativeSide := pathConnectedSpace_negativeSide c
   let : PathConnectedSpace c.positiveSide := pathConnectedSpace_positiveSide c
@@ -164,8 +163,8 @@ theorem pathConnectedSpace_complement_of_same_sides [CompactSpace S] [ConnectedS
 
 theorem component_freeFactor_of_image {Y : Set X} (x : Y) (A : Set X)
     (hA : Subtype.val '' connectedComponent x = A)
-    (hfree : ∀ a : A, DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup A a) (FundamentalGroup X a.val)) :
-    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (connectedComponent x) ⟨x, mem_connectedComponent⟩)
+    (hfree : ∀ a : A, DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup A a) (FundamentalGroup X a.val)) :
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup (connectedComponent x) ⟨x, mem_connectedComponent⟩)
       (FundamentalGroup X x.val) := by
   let E : ↥(connectedComponent x) ≃ₜ A :=
     (_root_.Topology.IsEmbedding.subtypeVal.homeomorphImage (connectedComponent x)).trans
@@ -178,7 +177,7 @@ theorem component_freeFactor_of_image {Y : Set X} (x : Y) (A : Set X)
 include c in
 theorem isFreeFactor_collar_component [CompactSpace S] [SimplyConnectedSpace S]
     [T2Space X] [ConnectedSpace X] [LocallyPathConnectedSpace X] (x : ((Set.range e)ᶜ : Set X)) :
-    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (connectedComponent x) ⟨x, mem_connectedComponent⟩)
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup (connectedComponent x) ⟨x, mem_connectedComponent⟩)
       (FundamentalGroup X x.val) := by
   classical
   by_cases hsep : ConnectedComponents.mk c.negativePoint ≠ ConnectedComponents.mk c.positivePoint

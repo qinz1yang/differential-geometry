@@ -27,7 +27,7 @@ theorem finiteHomologyType_of_openCover
   let φ := smallChainMap X (twoSetFamily X s t) (ModuleCat.of k k)
   let : QuasiIso φ := quasiIso_smallChainMap X _ _
     (twoSetFamily_open X s t hs ht) (twoSet_cover_all X s t hcover)
-  exact (DifferentialGeometry.HomologicalComplex.finiteHomologyType_iff_of_quasiIso φ).mp
+  exact (DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType_iff_of_quasiIso φ).mp
     (finiteHomologyType_twoSetSmall X s t k hfs hft hfi)
 
 theorem eulerChar_openCover
@@ -39,7 +39,7 @@ theorem eulerChar_openCover
   let φ := smallChainMap X (twoSetFamily X s t) (ModuleCat.of k k)
   let : QuasiIso φ := quasiIso_smallChainMap X _ _
     (twoSetFamily_open X s t hs ht) (twoSet_cover_all X s t hcover)
-  have h := DifferentialGeometry.HomologicalComplex.homologyEulerChar_eq_of_quasiIso φ
+  have h := DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.homologyEulerChar_eq_of_quasiIso φ
   change ((smallSingularSimplices X (twoSetFamily X s t) : SSet).chainComplex
     (ModuleCat.of k k)).homologyEulerChar = eulerChar k X at h
   rw [← h]

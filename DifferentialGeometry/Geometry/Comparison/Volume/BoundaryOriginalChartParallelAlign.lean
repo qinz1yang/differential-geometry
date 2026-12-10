@@ -11,12 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.VectorField
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   [FiniteDimensional ℝ E₁]
@@ -62,10 +62,10 @@ theorem partialIsometry_pullback_parallel_on_target
     simpa only [T, tangentMap, q, γ, V] using hcomp
   have hsource : γ t ∈ Φ.source := Φ.map_target' ht
   have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I₁ γ t :=
-    (mdifferentiableAt_tangentField_iff.mp
+    (Connection.ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mp
       (hVbundle.mdifferentiableAt (by norm_num))).1
   have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I₁) γ V t) t :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two hVbundle
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two hVbundle
   have hcurve : (fun s => Φ (γ s)) =ᶠ[𝓝 t] δ := by
     filter_upwards [hδ.continuousAt.preimage_mem_nhds
       (Φ.open_target.mem_nhds ht)] with s hs
@@ -103,7 +103,7 @@ theorem partialIsometry_pullback_parallel_on_target
         ((hpoint.symm ▸ W s : TangentSpace I₂ (Φ (γ s))) : E₂)
       exact hfieldVec.trans hcastVec.symm
     exact hfield0
-  have hparallel' := covDerivAlong_congr_curve (I := I₂) h
+  have hparallel' := Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I₂) h
     (γ := fun s => Φ (γ s)) (γ' := δ) W' W
     hcurve hWvec
   have hparallel'' := covDerivAlong_congr_of_eventuallyEq (I := I₂) h
@@ -112,6 +112,6 @@ theorem partialIsometry_pullback_parallel_on_target
     g h Φ hmet γ V hsource hγ hVdiff).mpr
       (hparallel''.trans (hparallel'.trans hparallel))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

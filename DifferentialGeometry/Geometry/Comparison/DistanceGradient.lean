@@ -18,12 +18,12 @@ open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open _root_.Metric
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,8 +31,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -45,7 +45,7 @@ theorem infDist_upper_support_of_isClosed (g : SmoothRiemannianMetric I M)
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ ρ q ∧ ρ q = Metric.infDist q Y ∧
       (∀ᶠ y in 𝓝 q, Metric.infDist y Y ≤ ρ y) ∧
       u ∈ minimizingDirectionsTo g hEnorm Y q ∧ gradientFun g ρ q = -u := by
-  have : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  have : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
   obtain ⟨y₀, hy₀, hd⟩ := hY.exists_infDist_eq_dist hYne q
   have hsingle : Metric.infDist q {y₀} = Metric.infDist q Y := by
     rw [Metric.infDist_singleton, hd]
@@ -104,7 +104,7 @@ private theorem smoothing_upper_support_derivative_le
   filter_upwards [nhdsWithin_le_nhds hupperγ, self_mem_nhdsWithin] with t ht hpos
   have ht0 : 0 < t := hpos
   have hdist : dist (γ t) x ≤ t := by
-    have hd := (lipschitzWith_one_intrinsicGeodesic g hEnorm x w hw).dist_le_mul t 0
+    have hd := (Busemann.Ray.CalibratedCoray.lipschitzWith_one_intrinsicGeodesic g hEnorm x w hw).dist_le_mul t 0
     simpa only [γ, intrinsicGeodesic_zero, NNReal.coe_one, one_mul, Real.dist_eq,
       sub_zero, abs_of_pos ht0] using hd
   have hb := (abs_le.mp (hdiff (γ t) x)).2
@@ -126,7 +126,7 @@ theorem exists_minimizingDirection_smoothing_derivative_bound
       ∀ w : TangentSpace I x, g.inner x w w = 1 →
         |mvfderiv (I := I) F x w + g.inner x u w| ≤ ε := by
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hgrad⟩ :=
-    DifferentialGeometry.Geometry.Collapse.infDist_upper_support_of_isClosed g hEnorm hY hYne hx
+    DifferentialGeometry.Geometry.Comparison.infDist_upper_support_of_isClosed g hEnorm hY hYne hx
   have hρd := hρ.mdifferentiableAt (by simp)
   have hder (w : TangentSpace I x) : mvfderiv (I := I) ρ x w = -g.inner x u w := by
     rw [← inner_gradientFun, hgrad, map_neg, neg_apply]
@@ -139,4 +139,4 @@ theorem exists_minimizingDirection_smoothing_derivative_bound
   rw [hder, map_neg, map_neg] at hminus
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

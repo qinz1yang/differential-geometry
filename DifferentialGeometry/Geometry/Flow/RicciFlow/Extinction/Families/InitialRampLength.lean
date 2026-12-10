@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -22,7 +22,7 @@ theorem initialRamp_speed_eq (g : SmoothRiemannianMetric I Q)
     (initialRamp γ).speed (fun _ => g) lambda x t =
       Real.sqrt (g.inner (loopLift γ x) (loopVelocity (I := I) γ x)
         (loopVelocity (I := I) γ x) + lambda ^ 2) := by
-  rw [ProductCurve.speed, ProductCurve.inner, initialRamp_X_snd, mul_one, mul_one]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner, initialRamp_X_snd, mul_one, mul_one]
   rfl
 
 theorem initialRamp_speed_le (g : SmoothRiemannianMetric I Q)
@@ -61,7 +61,7 @@ theorem initialRamp_length_le (g : SmoothRiemannianMetric I Q)
     (hq.sqrt.intervalIntegrable_of_Icc zero_le_one) intervalIntegrable_const,
     intervalIntegral.integral_const] at hle
   simp only [sub_zero, one_smul] at hle
-  rw [ProductCurve.length, ProductCurve.integral]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral]
   simp only [one_mul]
   change (∫ x in (0 : ℝ)..1, (initialRamp γ).speed (fun _ => g) lambda x t) ≤ _
   convert hle using 1

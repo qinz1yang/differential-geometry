@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open scoped Topology ContDiff Manifold Matrix
 
 namespace DifferentialGeometry.Geometry
@@ -33,13 +33,13 @@ private theorem chartMetricBilin_contDiffOn
   classical
   have heq (z : Z) : chartMetricBilin g a (X z) (V z) (W z) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        Operator.chartGramOnE g a i j (X z) * chartCoord (E := E) i (V z) *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g a i j (X z) * chartCoord (E := E) i (V z) *
           chartCoord (E := E) j (W z) := by
     rw [chartMetricBilin_apply]
     exact inner_eq_chartGramOnE_bilinear_on_baseSet g a (V z) (W z)
   simp_rw [heq]
   refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
-  have hG := ((Operator.chartGramOnE_contDiffOn g a i j).of_le hn).comp hX hchart
+  have hG := ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn g a i j).of_le hn).comp hX hchart
   have hVi : ContDiffOn ℝ n (fun z => chartCoord (E := E) i (V z)) s :=
     (chartCoordCLM E i).contDiff.comp_contDiffOn hV
   have hWj : ContDiffOn ℝ n (fun z => chartCoord (E := E) j (W z)) s :=
@@ -60,8 +60,8 @@ private theorem chartChristoffelContraction_contDiffOn
   refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
   have hΓ := ((Operator.chartChristoffel_contDiffOn_interior g a i j k).of_le hn).comp hX
     (fun z hz => by rw [(isOpen_extChartAt_target a).interior_eq]; exact hchart hz)
-  have hVi := ((chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hV
-  have hWj := ((chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hW
+  have hVi := ((Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hV
+  have hWj := ((Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hW
   exact (hΓ.mul hVi).mul hWj
 
 omit [FiniteDimensional ℝ E] in

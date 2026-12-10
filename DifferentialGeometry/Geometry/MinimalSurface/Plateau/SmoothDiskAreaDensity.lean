@@ -43,7 +43,7 @@ theorem diskMapCovariantPartial_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
     funext t
     exact diskMapPartial_const q (z + t • v) w
   rw [h]
-  exact DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong_zero
+  exact DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_zero
     (I := 𝓘(ℝ, E)) g (fun _ : ℝ => q) 0
 
 theorem diskMapTension_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : M) (z : ℂ) :
@@ -110,7 +110,7 @@ def SmoothDisksAreAreaDenseAt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 
 def SmoothDisksAreAreaDenseForWeakTracesAt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) : Prop :=
-  ∀ (σ : C(loopCircle, loopCircle)), IsWeaklyMonotoneOnce σ →
+  ∀ (σ : C(loopCircle, loopCircle)), DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ →
     ∀ v ∈ spanningDiskCompetitors g (γ.comp σ),
       ∃ vj : ℕ → C(closedDisk, M),
         (∀ j, DiskSmoothUpToBoundary (E := E) (vj j) ∧ diskTrace (vj j) = γ) ∧

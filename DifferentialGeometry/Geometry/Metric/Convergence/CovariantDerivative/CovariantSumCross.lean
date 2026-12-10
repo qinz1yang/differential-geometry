@@ -11,20 +11,18 @@ public import Mathlib.RingTheory.TotallySplit
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff BigOperators Matrix MatrixOrder
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 section MatrixDet
 
@@ -107,10 +105,10 @@ omit [T2Space M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem exists_g_onbasis (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x),
       (∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) ∧
-        MetricInverseInBasis (I := I) g x basis
-          (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+        TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+          (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
@@ -123,27 +121,27 @@ private theorem exists_g_onbasis (g : SmoothRiemannianMetric I M) (x : M) :
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-    rw [← TangentMetricData.realizes_inner
-      (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
+    rw [← TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (TensorInner.Fiber.tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
     change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
     rw [← hinner]; exact ob.inner_eq_ite i j
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
     intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+    constructor <;> simp [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
   exact ⟨basis, hON, hinv⟩
 
 omit [T2Space M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem sqrt_covariant_tensor_norm_sq_zero (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
-    Real.sqrt (normSq0S (I := I) g x s (0 : Tensor0SBundle.Tensor0SSpace s I x)) = 0 := by
+    Real.sqrt (normSq0S (I := I) g x s (0 : TensorField.Tensor0SSpace s I x)) = 0 := by
   classical
   obtain ⟨basis, _, hinv⟩ := exists_g_onbasis (I := I) g x
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
+  rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
   rw [show (∑ slots : Fin s → Fin (Module.finrank Real (TangentSpace I x)),
-      (component0S (I := I) basis (0 : Tensor0SBundle.Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
+      (TensorField.Coordinates.component0S (I := I) basis (0 : TensorField.Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
   · exact Real.sqrt_zero
   · refine Finset.sum_eq_zero (fun slots _ => ?_)
-    rw [component0S_apply]; simp
+    rw [TensorField.Coordinates.component0S_apply]; simp
 
 noncomputable def Dtower (n : ℕ) (q : ℝ) (r : ℕ) (Racc : ℕ → ℝ) : ℕ → ℝ
   | 0 => 1
@@ -165,7 +163,7 @@ theorem Dtower_nonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc : ℕ �
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem sqrt_normSq_iterCov_le_of_metricUniformEquivalent
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (x : M) {Λ Λ' : ℝ} (Racc : ℕ → ℝ) (hRnn : ∀ m, 0 ≤ Racc m)
     (hEq : MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
@@ -233,8 +231,8 @@ theorem sqrt_normSq_iterCov_le_of_metricUniformEquivalent
               + Real.sqrt (normSq0S (I := I) g₂ x (r + N + 1) b)
               + Real.sqrt (normSq0S (I := I) g₂ x (r + N + 1) c) := by
         rw [hidx]
-        refine le_trans (sqrt_normSq0S_add_le (I := I) g₂ (a + b) c basis hinv) ?_
-        exact add_le_add (sqrt_normSq0S_add_le (I := I) g₂ a b basis hinv) (le_refl _)
+        refine le_trans (DerivativeNorm.sqrt_normSq0S_add_le (I := I) g₂ (a + b) c basis hinv) ?_
+        exact add_le_add (DerivativeNorm.sqrt_normSq0S_add_le (I := I) g₂ a b basis hinv) (le_refl _)
       have hboundB :
           Real.sqrt (normSq0S (I := I) g₂ x (r + N + 1) b) ≤
             Racc N * (SN + Real.sqrt (normSq0S (I := I) g₂ x (r + N + 1) a)) := by
@@ -291,7 +289,7 @@ theorem sqrt_normSq_iterCov_le_of_metricUniformEquivalent
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem telescoping_covariant_derivative_difference_accumulation_one (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) :
     telescAccum (I := I) g₁ g₂ r T 1 = diffStep (I := I) g₁ g₂ r T := by
   have hunfold : telescAccum (I := I) g₁ g₂ r T 1
@@ -303,7 +301,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem sqrt_normSq_iterCov_two_le_of_metricUniformEquivalent
     [I.Boundaryless] [CompactSpace M]
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
     (x : M) {Λ Λ' Λ'' : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
@@ -357,45 +355,45 @@ theorem chartGram_quad_le_of_equiv
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
     (x₀ x : M) (v : Fin (Module.finrank ℝ E) → ℝ) :
-    v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v ≤
-      Λ * (v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v) := by
-  have hg₀ : v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v =
-      g₀.inner x (∑ i, v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-        (∑ j, v j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x) := by
-    rw [← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g₀ x₀ x v, star_trivial]
-  have hgB : v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v =
-      gBase.inner x (∑ i, v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-        (∑ j, v j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x) := by
-    rw [← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) gBase x₀ x v, star_trivial]
+    v ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v ≤
+      Λ * (v ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v) := by
+  have hg₀ : v ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v =
+      g₀.inner x (∑ i, v i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+        (∑ j, v j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x) := by
+    rw [← DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g₀ x₀ x v, star_trivial]
+  have hgB : v ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v =
+      gBase.inner x (∑ i, v i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+        (∑ j, v j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x) := by
+    rw [← DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) gBase x₀ x v, star_trivial]
   rw [hg₀, hgB]
   exact (hEq.2 x (Set.mem_univ x)
-    (∑ i, v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)).2
+    (∑ i, v i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)).2
 
 theorem chartDensity_cross_le
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
     (x₀ : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    chartDensity (I := I) g₀ x₀ x ≤
-      Real.sqrt (Λ ^ Module.finrank ℝ E) * chartDensity (I := I) gBase x₀ x := by
+    Analysis.Integration.Measure.Chart.chartDensity (I := I) g₀ x₀ x ≤
+      Real.sqrt (Λ ^ Module.finrank ℝ E) * Analysis.Integration.Measure.Chart.chartDensity (I := I) gBase x₀ x := by
   have hΛpos : 0 < Λ := lt_of_lt_of_le zero_lt_one hEq.1
-  have hA : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).PosSemidef :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g₀ x₀ hx).posSemidef
-  have hB : (Λ • DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x).PosDef :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) gBase x₀ hx).smul hΛpos
+  have hA : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).PosSemidef :=
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g₀ x₀ hx).posSemidef
+  have hB : (Λ • DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gBase x₀ x).PosDef :=
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) gBase x₀ hx).smul hΛpos
   have hAB : ∀ v : Fin (Module.finrank ℝ E) → ℝ,
-      v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v ≤
-        v ⬝ᵥ (Λ • DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v := by
+      v ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v ≤
+        v ⬝ᵥ (Λ • DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v := by
     intro v
     rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
     exact chartGram_quad_le_of_equiv (I := I) gBase g₀ hEq x₀ x v
-  have hdet : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).det ≤
-      Λ ^ Module.finrank ℝ E * (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x).det := by
+  have hdet : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).det ≤
+      Λ ^ Module.finrank ℝ E * (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gBase x₀ x).det := by
     have h := det_le_of_posSemidef_le hA hB hAB
     rwa [Matrix.det_smul, Fintype.card_fin] at h
-  change Real.sqrt ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).det) ≤
+  change Real.sqrt ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).det) ≤
     Real.sqrt (Λ ^ Module.finrank ℝ E) *
-      Real.sqrt ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x).det)
+      Real.sqrt ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gBase x₀ x).det)
   rw [← Real.sqrt_mul (pow_nonneg hΛpos.le _)]
   exact Real.sqrt_le_sqrt hdet
 
@@ -423,15 +421,15 @@ theorem volumeMeasure_cross_le
   classical
   have vsum : ∀ (g : SmoothRiemannianMetric I M) (F : M → ℝ≥0∞), Measurable F →
       ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
+        ∑ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
           ENNReal.ofReal ((chartAtlasPOU I M α : M → ℝ) x) * F x
-            ∂(chartLocalMeasure (I := I) g α) := by
+            ∂(Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
     intro g F hF
     rw [riemannianVolumeMeasure_def,
       riemannianMeasure_lintegral_eq (I := I) g (chartAtlasPOU I M) hF]
     refine tsum_eq_sum (fun α hα => ?_)
     have hz : ∀ x : M, (chartAtlasPOU I M α : M → ℝ) x = 0 :=
-      fun x => chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
+      fun x => Analysis.Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
     simp only [hz, ENNReal.ofReal_zero, zero_mul, lintegral_zero]
   have hbase : ∀ (α : M), ∀ x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y),
       x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -440,8 +438,8 @@ theorem volumeMeasure_cross_le
     exact (chartAtlasPOU_isSubordinate I M) α hx
   have lintComp : ∀ (q h : SmoothRiemannianMetric I M),
       (∀ (α : M), ∀ x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y),
-        chartDensity (I := I) h α x ≤
-          Real.sqrt (Λ ^ Module.finrank ℝ E) * chartDensity (I := I) q α x) →
+        Analysis.Integration.Measure.Chart.chartDensity (I := I) h α x ≤
+          Real.sqrt (Λ ^ Module.finrank ℝ E) * Analysis.Integration.Measure.Chart.chartDensity (I := I) q α x) →
       ∀ (F : M → ℝ≥0∞), Measurable F →
         ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) h) ≤
           ENNReal.ofReal (Real.sqrt (Λ ^ Module.finrank ℝ E)) *
@@ -452,12 +450,12 @@ theorem volumeMeasure_cross_le
     exact chart_lintegral_le (I := I) (M := M) q h α
       (Real.sqrt (Λ ^ Module.finrank ℝ E)) (Real.sqrt_nonneg _) (hdens α) hF
   have hdens_fwd : ∀ (α : M), ∀ x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y),
-      chartDensity (I := I) g₀ α x ≤
-        Real.sqrt (Λ ^ Module.finrank ℝ E) * chartDensity (I := I) gBase α x :=
+      Analysis.Integration.Measure.Chart.chartDensity (I := I) g₀ α x ≤
+        Real.sqrt (Λ ^ Module.finrank ℝ E) * Analysis.Integration.Measure.Chart.chartDensity (I := I) gBase α x :=
     fun α _ hx => chartDensity_cross_le (I := I) gBase g₀ hEq α (hbase α _ hx)
   have hdens_rev : ∀ (α : M), ∀ x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y),
-      chartDensity (I := I) gBase α x ≤
-        Real.sqrt (Λ ^ Module.finrank ℝ E) * chartDensity (I := I) g₀ α x :=
+      Analysis.Integration.Measure.Chart.chartDensity (I := I) gBase α x ≤
+        Real.sqrt (Λ ^ Module.finrank ℝ E) * Analysis.Integration.Measure.Chart.chartDensity (I := I) g₀ α x :=
     fun α _ hx =>
       chartDensity_cross_le (I := I) g₀ gBase
         (metricUniformEquivalentOn_symm (I := I) hEq) α (hbase α _ hx)
@@ -477,5 +475,5 @@ theorem volumeMeasure_cross_le
 
 end VolumeMeasure
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

@@ -18,7 +18,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,8 +28,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M]
 
 theorem exists_common_solution_subsequence_on_open_sets_of_terminal_convergence
-    (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → Analysis.TimeInterval.RealTimeInterval)
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n))
     (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
@@ -39,20 +39,20 @@ theorem exists_common_solution_subsequence_on_open_sets_of_terminal_convergence
       (fun i => (S n i).metric (b n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∀ n : ℕ,
       ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (b n) = R n ∧
-        IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
+        IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n)) (Analysis.TimeInterval.RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
         ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (a n) (b n),
             metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g t) (R n) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
   refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n rho => ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (b n) = R n ∧
-      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
+      IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n)) (Analysis.TimeInterval.RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
       ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (a n) (b n),
           metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
@@ -87,8 +87,8 @@ theorem exists_common_solution_subsequence_on_open_sets_of_terminal_convergence
     simpa only [Nat.sub_add_cancel (show m ≤ i by omega)] using h
 
 theorem exists_common_metric_subsequence_on_open_sets_of_terminal_convergence
-    (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → Analysis.TimeInterval.RealTimeInterval)
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n))
     (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
@@ -98,7 +98,7 @@ theorem exists_common_metric_subsequence_on_open_sets_of_terminal_convergence
       (fun i => (S n i).metric (b n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∀ n : ℕ,
       ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (b n) = R n ∧

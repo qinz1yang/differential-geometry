@@ -15,8 +15,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -78,13 +78,13 @@ theorem eventually_pullback_inner_le_of_isCompact {r : ℕ∞} (hr : 1 ≤ r)
     nlinarith
   obtain ⟨xI, -, φ₁, hφ₁, hx₁⟩ := hC.tendsto_subseq hxC
   obtain ⟨YI, φ₂, hφ₂, hYlim⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_subseq_tendsto_tangentBundle_of_inner_le
+    DifferentialGeometry.Geometry.Geodesic.Convergence.exists_subseq_tendsto_tangentBundle_of_inner_le
       hr G hx₁ (fun k => Y (φ₁ k)) (B := 1) (fun k => (hYunit _).le)
   have hσ : Tendsto (fun k => ψ (φ₁ (φ₂ k))) atTop atTop :=
     (hψ.comp (hφ₁.comp hφ₂)).tendsto_atTop
-  have hT3 := DifferentialGeometry.Geometry.Riemannian.Geodesic.tendsto_pullback_inner_of_tendsto
+  have hT3 := DifferentialGeometry.Geometry.Geodesic.Convergence.tendsto_pullback_inner_of_tendsto
     hr G g hK j hexh hconv hσ hYlim hYlim
-  have hT2 := DifferentialGeometry.Geometry.Riemannian.Geodesic.tendsto_inner_of_tendsto_tangentBundle
+  have hT2 := DifferentialGeometry.Geometry.Geodesic.Convergence.tendsto_inner_of_tendsto_tangentBundle
     hr G hYlim hYlim
   have hunit : G.inner xI YI YI = 1 :=
     tendsto_nhds_unique hT2 (tendsto_const_nhds.congr fun k => (hYunit _).symm)

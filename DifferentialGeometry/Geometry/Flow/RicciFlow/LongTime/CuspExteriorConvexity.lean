@@ -14,13 +14,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Topology
@@ -30,7 +28,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -40,7 +38,7 @@ universe u
 
 namespace PersistentHyperbolicCores
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem map_isLocalDiffeomorph_on_open
@@ -76,7 +74,7 @@ theorem metricDerivNorm_normalized_pullback_lt
         (C.map_isLocalDiffeomorph_on_open i t ht U hU))
       ((C.model i).metric.restrictOpen U)
       ((C.model i).metric.restrictOpen U) x < C.accuracy t := by
-  rw [metricDerivNorm_scaled_localPullMetric_eq_raw (C.model i).metric
+  rw [DerivativeNorm.metricDerivNorm_scaled_localPullMetric_eq_raw (C.model i).metric
     (postMetric F.observation t) (C.map i t ht) U
     (C.map_isLocalDiffeomorph_on_open i t ht U hU)
     t⁻¹ (inv_pos.mpr (C.start_pos.trans_le ht)) k x]
@@ -160,7 +158,7 @@ theorem hessFun_postMetric_eq_normalized_pullback_of_germ
           (fun y : U => C.map i t ht y)
           (C.map_isLocalDiffeomorph_on_open i t ht U hU)) σ x v w := by
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
   rw [C.hessFun_normalized_pullback_eq i t ht U hU σ x]
   rw [DifferentialGeometry.Geometry.Connection.hessFun_congr _ hσ]
   exact (hessFun_localPull (postMetric F.observation t)
@@ -205,7 +203,7 @@ end PersistentHyperbolicCores
 end DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
+open DifferentialGeometry.Geometry.Hyperbolic.Cusp
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold
 
@@ -214,7 +212,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem PersistentCuspExterior.exists_compact_cusp_postMetric_hessian_tolerance
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {C : PersistentHyperbolicCores F K} (E : PersistentCuspExterior C)
     (i : Fin C.count) (j : Fin (E.truncation i).count)
@@ -284,7 +282,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem PersistentCuspExterior.exists_uniform_cusp_postMetric_hessian_tolerance
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {C : PersistentHyperbolicCores F K} (E : PersistentCuspExterior C)
     (d : ∀ p : Σ i : Fin C.count, Fin (E.truncation i).count,
@@ -358,7 +356,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem PersistentCuspExterior.exists_eventual_convex_profiles
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (C : PersistentHyperbolicCores F K) (E : PersistentCuspExterior C) (tmin : ℝ) :
     ∃ a : ℝ, 0 < a ∧ ∃ T : ℝ, ∃ hstart : E.start ≤ T,

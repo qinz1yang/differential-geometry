@@ -18,8 +18,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -32,30 +31,30 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 private local instance tensor0SModelNormedSpace_local {s : ℕ} :
-    NormedSpace ℝ (Tensor0SModel s ℝ E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace (𝕜 := Real) (E := E) s
+    NormedSpace ℝ (DifferentialGeometry.Geometry.TensorField.Tensor0SModel s ℝ E) :=
+  DifferentialGeometry.Geometry.TensorField.tensor0SModelNormedSpace (𝕜 := Real) (E := E) s
 
 private local instance tensor0SModelNormedAddCommGroup_local {s : ℕ} :
-    NormedAddCommGroup (Tensor0SModel s ℝ E) := inferInstance
+    NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.Tensor0SModel s ℝ E) := inferInstance
 
 section Fields
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 def nablaRm04NormSqIntrinsic
-    (S : SolutionFamily (I := I) (M := M)) : Real -> M -> Real :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) : Real -> M -> Real :=
   fun t x => normSq0S (I := I) (S.metric t) x 5 (nablaRm04Field (I := I) S t x)
 
 def nabla2Rm04NormSqIntrinsic
-    (S : SolutionFamily (I := I) (M := M)) : Real -> M -> Real :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) : Real -> M -> Real :=
   fun t x => normSq0S (I := I) (S.metric t) x 6 (nabla2Rm04Field (I := I) S t x)
 
 def nablaRm04ReactionIntrinsic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real -> M -> Idx -> Idx -> Real)
     (ric : Real -> M -> Idx -> Idx -> Real)
-    (Tdot : Real -> (x : M) -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    (Tdot : Real -> (x : M) -> DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 5 x) : Real -> M -> Real :=
   fun t x =>
     metricVariationContract (gInv t x) (ric t x)
@@ -82,22 +81,22 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaRm04NormHeatEquationOn_intrinsic
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real -> M -> Idx -> Idx -> Real)
     (ric : Real -> M -> Idx -> Idx -> Real)
     (Xb : (x : M) -> Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
-    (du : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (du : Real -> DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (normSecond : Real -> (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
     (nablaRmNormLap : Real -> M -> Real)
-    (Tdot : Real -> (x : M) -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    (Tdot : Real -> (x : M) -> DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 5 x)
     (hinv : ∀ (t : Real) (x : M),
-      MetricInverseInBasis (I := I) (S.metric t) x (basis x) (gInv t x))
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x (basis x) (gInv t x))
     (hfields : ∀ x : M, SmoothBasisFieldsAt (I := I) (basis x) (Xb x))
     (hdu : ∀ t : Real,
       DuFieldRealizes (I := I)
@@ -110,7 +109,7 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
       nablaRmNormLap t x =
         metricTrace0S2InBasis (I := I) (basis x) (gInv t x)
           (normSecond t x) Fin.elim0)
-    (hT : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hT : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M) (I0 : Fin 5 -> Idx),
       HasDerivWithinAt
         (fun r : Real =>
@@ -118,7 +117,7 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
             (fun i => basis x i) I0)
         (tensor0SComponent (I := I) (Tdot (t : Real) x) (fun i => basis x i) I0)
         D.carrier (t : Real))
-    (hgInvDt : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgInvDt : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M) (i j : Idx),
       HasDerivWithinAt (fun r : Real => gInv r x i j)
         (2 * (∑ p : Idx, ∑ q : Idx,
@@ -133,7 +132,7 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
   intro t x
   have hmc : IsMetricCompatible (I := I)
       (S.connection (t : Real)) (S.metric (t : Real)) :=
-    solution_isMetricCompatible (I := I) S (t : Real)
+    DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S (t : Real)
   have hdt :=
     hasDerivWithinAt_normSq0S_of_metric_variation (I := I)
       (s := 5) (x := x) (u := D.carrier) (t := (t : Real))
@@ -153,7 +152,7 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
       (fun I0 => rfl)
       (fun i j => rfl)
   have hsplit :=
-    tensorNormBochnerSplit_mc (I := I) (s := 5)
+    Bochner.Tensor.Norm.tensorNormBochnerSplit_mc (I := I) (s := 5)
       (cov := S.connection (t : Real))
       (g := S.metric (t : Real))
       hmc (basis := basis x) (gInv := gInv (t : Real) x) (hinv t x)
@@ -177,7 +176,7 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
       inner0S (I := I) (S.metric (t : Real)) x 5 (Tdot (t : Real) x - roughT) Rm =
         inner0S (I := I) (S.metric (t : Real)) x 5 (Tdot (t : Real) x) Rm -
           inner0S (I := I) (S.metric (t : Real)) x 5 roughT Rm := by
-    simp only [inner0S, MetricFiberData.inner, map_sub, LinearMap.sub_apply]
+    simp only [inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_sub, LinearMap.sub_apply]
   rw [hsub]
   ring
 
@@ -190,7 +189,7 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04NormSqIntrinsic_nonneg
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     0 ≤ nabla2Rm04NormSqIntrinsic (I := I) S t x := by
   unfold nabla2Rm04NormSqIntrinsic
   rw [normSq0S_eq_inner]
@@ -202,23 +201,23 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaRm04NormHeatBoundOn_intrinsic
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real -> M -> Idx -> Idx -> Real)
     (ric : Real -> M -> Idx -> Idx -> Real)
     (Xb : (x : M) -> Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
-    (du : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (du : Real -> DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (normSecond : Real -> (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
     (nablaRmNormLap : Real -> M -> Real)
-    (Tdot : Real -> (x : M) -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    (Tdot : Real -> (x : M) -> DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 5 x)
     (cReact : Real)
     (hinv : ∀ (t : Real) (x : M),
-      MetricInverseInBasis (I := I) (S.metric t) x (basis x) (gInv t x))
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x (basis x) (gInv t x))
     (hfields : ∀ x : M, SmoothBasisFieldsAt (I := I) (basis x) (Xb x))
     (hdu : ∀ t : Real,
       DuFieldRealizes (I := I)
@@ -231,7 +230,7 @@ theorem nablaRm04NormHeatBoundOn_intrinsic
       nablaRmNormLap t x =
         metricTrace0S2InBasis (I := I) (basis x) (gInv t x)
           (normSecond t x) Fin.elim0)
-    (hT : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hT : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M) (I0 : Fin 5 -> Idx),
       HasDerivWithinAt
         (fun r : Real =>
@@ -239,13 +238,13 @@ theorem nablaRm04NormHeatBoundOn_intrinsic
             (fun i => basis x i) I0)
         (tensor0SComponent (I := I) (Tdot (t : Real) x) (fun i => basis x i) I0)
         D.carrier (t : Real))
-    (hgInvDt : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgInvDt : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M) (i j : Idx),
       HasDerivWithinAt (fun r : Real => gInv r x i j)
         (2 * (∑ p : Idx, ∑ q : Idx,
           gInv (t : Real) x i p * gInv (t : Real) x j q * ric (t : Real) x p q))
         D.carrier (t : Real))
-    (hreact_bound : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hreact_bound : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       nablaRm04ReactionIntrinsic (I := I) S basis gInv ric Tdot (t : Real) x ≤
         cReact *

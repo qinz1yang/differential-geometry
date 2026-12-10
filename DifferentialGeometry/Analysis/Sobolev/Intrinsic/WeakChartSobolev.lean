@@ -18,11 +18,10 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -68,30 +67,30 @@ private lemma tsupport_chartPullback_subset [T2Space M]
 omit [IsManifold I ∞ M] in
 private lemma scalarOnE_chartPullback
     (α : M) (ψ : Eucl → ℝ) {y : E} (hy : y ∈ (extChartAt I α).target) :
-    scalarOnE (I := I) α (Chart.chartPullback I α ψ) y = ψ (toEuclidean y) := by
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α (Chart.chartPullback I α ψ) y = ψ (toEuclidean y) := by
   have hyM : (extChartAt I α).symm y ∈ (chartAt H α).source := by
     simpa only [extChartAt_source_eq_chartAt_source] using (extChartAt I α).map_target hy
-  rw [scalarOnE, Chart.chartPullback_apply_of_mem α ψ hyM, (extChartAt I α).right_inv hy]
+  rw [DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE, Chart.chartPullback_apply_of_mem α ψ hyM, (extChartAt I α).right_inv hy]
 
 omit [IsManifold I ∞ M] in
 private lemma partialDeriv_scalarOnE_chartPullback [I.Boundaryless]
     (α : M) {ψ : Eucl → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (i : Fin (Module.finrank ℝ E)) {y : E} (hy : y ∈ (extChartAt I α).target) :
-    partialDeriv i (scalarOnE (I := I) α (Chart.chartPullback I α ψ)) y =
+    Multilinear.Coordinates.partialDeriv i (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α (Chart.chartPullback I α ψ)) y =
       fderiv ℝ ψ (toEuclidean y) (EuclideanSpace.single i 1) := by
-  have heq : scalarOnE (I := I) α (Chart.chartPullback I α ψ) =ᶠ[𝓝 y]
+  have heq : DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α (Chart.chartPullback I α ψ) =ᶠ[𝓝 y]
       (fun z => ψ (toEuclidean z)) := by
     filter_upwards [(isOpen_extChartAt_target (I := I) α).mem_nhds hy] with z hz
     exact scalarOnE_chartPullback α ψ hz
   have hd := (hψ.differentiable (by simp) (toEuclidean y)).hasFDerivAt.comp y
     (toEuclidean (E := E)).hasFDerivAt
-  rw [partialDeriv, heq.fderiv_eq]
-  change fderiv ℝ (ψ ∘ toEuclidean (E := E)) y (chartModelBasis E i) = _
+  rw [Multilinear.Coordinates.partialDeriv, heq.fderiv_eq]
+  change fderiv ℝ (ψ ∘ toEuclidean (E := E)) y (Multilinear.Coordinates.chartModelBasis E i) = _
   rw [hd.fderiv]
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-    chartModelBasis_apply, ContinuousLinearEquiv.apply_symm_apply]
+    Multilinear.Coordinates.chartModelBasis_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-theorem HasWeakRiemannianGradLp.hasWeakPartialDeriv_chartPushedRaw
+theorem Lp.HasWeakRiemannianGradLp.hasWeakPartialDeriv_chartPushedRaw
     [CompactSpace M] [T2Space M] [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -100,50 +99,50 @@ theorem HasWeakRiemannianGradLp.hasWeakPartialDeriv_chartPushedRaw
       (riemannianVolumeMeasure I M g))
     (α : M) (i : Fin (Module.finrank ℝ E)) :
     DeGiorgi.HasWeakPartialDeriv i
-      (Chart.chartPushedRaw I α (fun x => g.inner x (G x) (chartBasisVecFiber (I := I) α i x)))
-      (Chart.chartPushedRaw I α u) (Chart.chartTargetEuclid (I := I) α) := by
+      (Integration.Measure.Chart.chartPushedRaw I α (fun x => g.inner x (G x) (chartBasisVecFiber (I := I) α i x)))
+      (Integration.Measure.Chart.chartPushedRaw I α u) (Chart.chartTargetEuclid (I := I) α) := by
   intro ψ hψ hψc hψs
   have hφ := Chart.chartPullback_contMDiff α hψ hψc hψs
   have hφs := tsupport_chartPullback_subset α hψc hψs
   have hpair := hG.chart_pairing hu hGn α i hφ hφs
   have hmeas : MeasurableEmbedding (toEuclidean (E := E)) :=
     (toEuclidean (E := E)).toHomeomorph.toMeasurableEquiv.measurableEmbedding
-  have hpres : MeasurePreserving (toEuclidean (E := E)) (modelHaar (E := E)) volume :=
-    ⟨hmeas.measurable, map_toEuclidean_modelHaar_eq_volume⟩
+  have hpres : MeasurePreserving (toEuclidean (E := E)) (Integration.Measure.Chart.modelHaar (E := E)) volume :=
+    ⟨hmeas.measurable, Integration.Measure.Chart.map_toEuclidean_modelHaar_eq_volume⟩
   have htransport (F : Eucl → ℝ) :
       (∫ z in Chart.chartTargetEuclid (I := I) α, F z) =
-        ∫ y in (extChartAt I α).target, F (toEuclidean y) ∂modelHaar (E := E) :=
+        ∫ y in (extChartAt I α).target, F (toEuclidean y) ∂Integration.Measure.Chart.modelHaar (E := E) :=
     hpres.setIntegral_image_emb hmeas F (extChartAt I α).target
   rw [htransport, htransport]
   have hleft_eq : (∫ y in (extChartAt I α).target,
-      Chart.chartPushedRaw I α u (toEuclidean y) *
-        fderiv ℝ ψ (toEuclidean y) (EuclideanSpace.single i 1) ∂modelHaar (E := E)) =
-      ∫ y in (extChartAt I α).target, scalarOnE (I := I) α u y *
-        partialDeriv i (scalarOnE (I := I) α (Chart.chartPullback I α ψ)) y ∂modelHaar (E := E) := by
+      Integration.Measure.Chart.chartPushedRaw I α u (toEuclidean y) *
+        fderiv ℝ ψ (toEuclidean y) (EuclideanSpace.single i 1) ∂Integration.Measure.Chart.modelHaar (E := E)) =
+      ∫ y in (extChartAt I α).target, DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u y *
+        Multilinear.Coordinates.partialDeriv i (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α (Chart.chartPullback I α ψ)) y ∂Integration.Measure.Chart.modelHaar (E := E) := by
     apply setIntegral_congr_fun (measurableSet_extChartAt_target (I := I) α)
     intro y hy
     have hyE : toEuclidean y ∈ Chart.chartTargetEuclid (I := I) α := ⟨y, hy, rfl⟩
     dsimp only
-    rw [Chart.chartPushedRaw_apply_of_mem α u hyE,
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem α u hyE,
       ContinuousLinearEquiv.symm_apply_apply, partialDeriv_scalarOnE_chartPullback α hψ i hy]
     rfl
   have hright_eq : (∫ y in (extChartAt I α).target,
-      Chart.chartPushedRaw I α (fun x => g.inner x (G x) (chartBasisVecFiber (I := I) α i x))
-        (toEuclidean y) * ψ (toEuclidean y) ∂modelHaar (E := E)) =
+      Integration.Measure.Chart.chartPushedRaw I α (fun x => g.inner x (G x) (chartBasisVecFiber (I := I) α i x))
+        (toEuclidean y) * ψ (toEuclidean y) ∂Integration.Measure.Chart.modelHaar (E := E)) =
       ∫ y in (extChartAt I α).target,
         g.inner ((extChartAt I α).symm y) (G ((extChartAt I α).symm y))
           (chartBasisVecFiber (I := I) α i ((extChartAt I α).symm y)) *
-            scalarOnE (I := I) α (Chart.chartPullback I α ψ) y ∂modelHaar (E := E) := by
+            DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α (Chart.chartPullback I α ψ) y ∂Integration.Measure.Chart.modelHaar (E := E) := by
     apply setIntegral_congr_fun (measurableSet_extChartAt_target (I := I) α)
     intro y hy
     have hyE : toEuclidean y ∈ Chart.chartTargetEuclid (I := I) α := ⟨y, hy, rfl⟩
     dsimp only
-    rw [Chart.chartPushedRaw_apply_of_mem α _ hyE, ContinuousLinearEquiv.symm_apply_apply,
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem α _ hyE, ContinuousLinearEquiv.symm_apply_apply,
       scalarOnE_chartPullback α ψ hy]
   rw [hleft_eq, hright_eq]
   linarith only [hpair]
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
 end
 
@@ -158,10 +157,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private lemma memLp_of_withDensity_lower_bound
     {A : Type*} [MeasurableSpace A] {μ : Measure A} {w : A → ℝ≥0∞}
@@ -200,30 +198,30 @@ theorem memLp_scalarOnE_of_support [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (α : M) {f : M → ℝ} {p : ℝ≥0∞}
     (hf : MemLp f p (riemannianVolumeMeasure I M g))
     (hsupp : tsupport f ⊆ (chartAt H α).source) :
-    MemLp (scalarOnE (I := I) α f) p
-      ((modelHaar (E := E)).restrict (extChartAt I α).target) := by
+    MemLp (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α f) p
+      ((Integration.Measure.Chart.modelHaar (E := E)).restrict (extChartAt I α).target) := by
   classical
   have hzero : ∀ x, x ∉ (chartAt H α).source → f x = 0 := by
     intro x hx
     exact image_eq_zero_of_notMem_tsupport (fun h => hx (hsupp h))
-  have hchart : MemLp f p (chartLocalMeasure g α) := by
-    have hlocal : MemLp f p ((chartLocalMeasure g α).restrict (chartAt H α).source) := by
-      rw [← Chart.volume_restrict_eq g α]
+  have hchart : MemLp f p (Integration.Measure.Chart.chartLocalMeasure g α) := by
+    have hlocal : MemLp f p ((Integration.Measure.Chart.chartLocalMeasure g α).restrict (chartAt H α).source) := by
+      rw [← Integration.Measure.Chart.volume_restrict_eq g α]
       exact hf.restrict _
     apply ((memLp_indicator_iff_restrict (chartAt H α).open_source.measurableSet.nullMeasurableSet).2 hlocal).ae_eq
     filter_upwards [] with x
     by_cases hx : x ∈ (chartAt H α).source
     · exact Set.indicator_of_mem hx f
     · rw [Set.indicator_of_notMem hx, hzero x hx]
-  let ν := (modelHaar (E := E)).restrict (extChartAt I α).target
-  let w : E → ℝ≥0∞ := fun y => ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y))
-  have hweighted : MemLp (scalarOnE (I := I) α f) p (ν.withDensity w) := by
+  let ν := (Integration.Measure.Chart.modelHaar (E := E)).restrict (extChartAt I α).target
+  let w : E → ℝ≥0∞ := fun y => ENNReal.ofReal (Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm y))
+  have hweighted : MemLp (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α f) p (ν.withDensity w) := by
     exact hchart.comp_of_map
       ((aemeasurable_extChartAt_symm_restrict_target (I := I) (E := E) α).mono_ac
         (withDensity_absolutelyContinuous ν w))
   let K := (extChartAt I α) '' tsupport f
-  obtain ⟨hK, hKT⟩ := Chart.image_extChartAt_tsupport_compact_subset_target (I := I) hsupp
-  have hzeroK : ∀ᵐ y ∂ν, y ∉ K → scalarOnE (I := I) α f y = 0 := by
+  obtain ⟨hK, hKT⟩ := Integration.Measure.Chart.image_extChartAt_tsupport_compact_subset_target (I := I) hsupp
+  have hzeroK : ∀ᵐ y ∂ν, y ∉ K → DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α f y = 0 := by
     filter_upwards [ae_restrict_mem (measurableSet_extChartAt_target (I := I) α)] with y hy
     intro hyK
     change f ((extChartAt I α).symm y) = 0
@@ -232,7 +230,7 @@ theorem memLp_scalarOnE_of_support [CompactSpace M] [T2Space M]
     apply hyK
     exact ⟨(extChartAt I α).symm y, hfK, (extChartAt I α).right_inv hy⟩
   by_cases hKne : K.Nonempty
-  · obtain ⟨c, hc, hbound⟩ := Chart.exists_inf_chartDensity_on_compact g α hK hKne hKT
+  · obtain ⟨c, hc, hbound⟩ := Integration.Measure.Chart.exists_inf_chartDensity_on_compact g α hK hKne hKT
     exact memLp_of_withDensity_lower_bound hK.measurableSet
       (ENNReal.ofReal_ne_zero_iff.mpr hc) ENNReal.ofReal_ne_top
       (fun y hy => ENNReal.ofReal_le_ofReal (hbound y hy)) hweighted hzeroK
@@ -245,12 +243,12 @@ theorem memLp_chartPushedRaw_of_support [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (α : M) {f : M → ℝ} {p : ℝ≥0∞}
     (hf : MemLp f p (riemannianVolumeMeasure I M g))
     (hsupp : tsupport f ⊆ (chartAt H α).source) :
-    MemLp (Chart.chartPushedRaw I α f) p
+    MemLp (Integration.Measure.Chart.chartPushedRaw I α f) p
       (volume.restrict (Chart.chartTargetEuclid (I := I) α)) := by
   have hmeas : MeasurableEmbedding (toEuclidean (E := E)) :=
     (toEuclidean (E := E)).toHomeomorph.toMeasurableEquiv.measurableEmbedding
-  have hpres : MeasurePreserving (toEuclidean (E := E)) (modelHaar (E := E)) volume :=
-    ⟨hmeas.measurable, map_toEuclidean_modelHaar_eq_volume⟩
+  have hpres : MeasurePreserving (toEuclidean (E := E)) (Integration.Measure.Chart.modelHaar (E := E)) volume :=
+    ⟨hmeas.measurable, Integration.Measure.Chart.map_toEuclidean_modelHaar_eq_volume⟩
   unfold Chart.chartTargetEuclid
   rw [← (hpres.restrict_image_emb hmeas (extChartAt I α).target).map_eq,
     hmeas.memLp_map_measure_iff]
@@ -258,10 +256,10 @@ theorem memLp_chartPushedRaw_of_support [CompactSpace M] [T2Space M]
   filter_upwards [ae_restrict_mem (measurableSet_extChartAt_target (I := I) α)] with y hy
   have hyE : toEuclidean y ∈ Chart.chartTargetEuclid (I := I) α := ⟨y, hy, rfl⟩
   dsimp only [Function.comp_apply]
-  rw [Chart.chartPushedRaw_apply_of_mem α f hyE, ContinuousLinearEquiv.symm_apply_apply]
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem α f hyE, ContinuousLinearEquiv.symm_apply_apply]
   rfl
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
 end
 
@@ -274,11 +272,10 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -290,7 +287,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem MemW1pIntrinsicLp.memWkpChart [CompactSpace M] [T2Space M] [I.Boundaryless]
+theorem Lp.MemW1pIntrinsicLp.memWkpChart [CompactSpace M] [T2Space M] [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {u : M → ℝ} (hu : MemW1pIntrinsicLp g p u) :
     Chart.MemWkpChart (I := I) 1 p u := by
@@ -316,8 +313,8 @@ theorem MemW1pIntrinsicLp.memWkpChart [CompactSpace M] [T2Space M] [I.Boundaryle
       Function.notMem_support.mp (fun h => hx (support_gradFun_subset g ρ h))
     dsimp only [V]
     rw [hρx, hgrad, zero_smul, smul_zero, add_zero]
-  obtain ⟨χ, hχ, _hχrange, hχone, hχs⟩ := Chart.exists_chart_cutoff (I := I) α
-  have hraw : DeGiorgi.MemW1p p (Chart.chartPushedRaw I α v)
+  obtain ⟨χ, hχ, _hχrange, hχone, hχs⟩ := Sobolev.Manifold.Algebra.exists_chart_cutoff (I := I) α
+  have hraw : DeGiorgi.MemW1p p (Integration.Measure.Chart.chartPushedRaw I α v)
       (Chart.chartTargetEuclid (I := I) α) := by
     refine ⟨memLp_chartPushedRaw_of_support g α hv hvs, fun i => ?_⟩
     let T := trivializationAt E (TangentSpace I) α
@@ -345,14 +342,14 @@ theorem MemW1pIntrinsicLp.memWkpChart [CompactSpace M] [T2Space M] [I.Boundaryle
       apply hx
       dsimp only [a]
       rw [hVzero x hxρ, map_zero, zero_apply]
-    refine ⟨Chart.chartPushedRaw I α a, memLp_chartPushedRaw_of_support g α ha has, ?_⟩
+    refine ⟨Integration.Measure.Chart.chartPushedRaw I α a, memLp_chartPushedRaw_of_support g α ha has, ?_⟩
     exact hV.hasWeakPartialDeriv_chartPushedRaw
       (memLp_one_iff_integrable.mp (hv.mono_exponent hp))
       (memLp_one_iff_integrable.mp (hVn.mono_exponent hp)) α i
   apply Euclidean.MemWkp.one_iff_memW1p.mpr
   apply (Euclidean.MemW1p_congr_ae ?_).mp hraw
-  filter_upwards [ae_restrict_mem (Chart.chartTargetEuclid_measurableSet (I := I) α)] with y hy
-  rw [Chart.chartPushedRaw_apply_of_mem α v hy]
+  filter_upwards [ae_restrict_mem (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) α)] with y hy
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem α v hy]
   rfl
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

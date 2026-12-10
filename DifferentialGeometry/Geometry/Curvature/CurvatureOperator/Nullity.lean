@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 
@@ -32,7 +32,7 @@ private theorem tensor04_apply_basis_eq_zero_of_mem_curvatureOperatorImageAnnihi
     {v : TangentSpace I x}
     (hv : v ∈ curvatureOperatorImageAnnihilatorAt (I := I) g x A)
     (i j : Fin n) (w : TangentSpace I x) :
-    (A : Tensor0SSpace 4 I x) ![basis i,basis j,v,w] = 0 := by
+    (A : TensorField.Tensor0SSpace 4 I x) ![basis i,basis j,v,w] = 0 := by
   let a := ContinuousAlternatingMap.elementaryCovector basis.cDualBasis ![i,j]
   have hmem : curvatureOperatorEndomorphismAt (I := I) g x A a ∈
       curvatureOperatorImageAt (I := I) g x A := ⟨a, rfl⟩
@@ -46,7 +46,7 @@ private theorem tensor04_apply_basis_eq_zero_of_mem_curvatureOperatorImageAnnihi
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor04_apply_eq_zero_of_basis {Idx : Type*} (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (A : Tensor0SSpace 4 I x) (v w a b : TangentSpace I x)
+    (A : TensorField.Tensor0SSpace 4 I x) (v w a b : TangentSpace I x)
     (hA : ∀ i j, A ![basis i, basis j, v, w] = 0) :
     A ![a, b, v, w] = 0 := by
   classical
@@ -150,7 +150,7 @@ theorem tensor04StdAt_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
     {v : TangentSpace I x}
     (hv : v ∈ curvatureOperatorImageAnnihilatorAt (I := I) g x A)
     (a b w : TangentSpace I x) :
-    tensor04StandardAt (A : Tensor0SSpace 4 I x) a b v w = 0 :=
+    tensor04StandardAt (A : TensorField.Tensor0SSpace 4 I x) a b v w = 0 :=
   (mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero g x A v).mp
     hv a b w
 

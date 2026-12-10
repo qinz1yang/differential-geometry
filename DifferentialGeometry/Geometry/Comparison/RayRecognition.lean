@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 
@@ -61,4 +61,4 @@ theorem exists_line_or_ray_isometry_of_isometric_ray_of_dimH_le_one
   exact exists_line_or_ray_isometry_of_isometric_ray_of_open_segments
     le_rfl hcomp hsegments hopen hγ
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

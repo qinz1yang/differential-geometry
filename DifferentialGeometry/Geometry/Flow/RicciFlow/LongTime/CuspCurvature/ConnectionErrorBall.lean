@@ -10,13 +10,13 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem PersistentHyperbolicCores.ballError_eq (cores : PersistentHyperbolicCores F K)
     (i : Fin cores.count) (t : ℝ) (ht : cores.start ≤ t) (hacc : cores.accuracy t < 1) :
@@ -57,7 +57,7 @@ theorem PersistentHyperbolicCores.connection_difference_ball
         Real.sqrt ((cores.refMetric i t).inner x w w) := by
   have hpos : 0 < cores.accuracy t := cores.accuracy_pos t ht
   have hk : ∀ k : ℕ, k ≤ 1 →
-      tensor0SFiberNorm (cores.refMetric i t) x (2 + k)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm (cores.refMetric i t) x (2 + k)
         (iteratedMetricCovariantDerivative (cores.refMetric i t) 2
           (fun z : ↥(cores.ballOpen i t) =>
             ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) z) ℝ).symm.toContinuousLinearMap

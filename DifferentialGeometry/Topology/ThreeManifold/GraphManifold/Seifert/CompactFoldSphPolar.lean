@@ -19,9 +19,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -138,7 +138,7 @@ theorem sphBridgeTwo_eq_polar_one {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     exact (norm_sphBridgeTwo hs hz).1
   have hsq := Complex.polar_of_norm_sub (σ.sphBridgeTwo z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re] at hsq
-  exact Complex.eq_of_polar (negHalfArg_polar (sphModOne_pos hs z) hpos hsq)
+  exact Complex.eq_of_polar (Analysis.Complex.negHalfArg_polar (sphModOne_pos hs z) hpos hsq)
 
 theorem sphBridgeTwo_eq_polar_two {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (hpos : 0 < σ.sphModTwo z + ((σ.sphBridgeTwo z).re + 3 / 2)) :
@@ -162,7 +162,7 @@ theorem sphBridgeZero_eq_polar_two {z : ℂ} (hz : z ∈ σ.sphDomZero)
     exact (norm_sphBridgeZero hs hz).2
   have hsq := Complex.polar_of_norm_sub (σ.sphBridgeZero z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_neg_eq_add] at hsq
-  exact Complex.eq_of_polar_add (negHalfArg_polar (sphModTwo_pos hs z) hpos hsq)
+  exact Complex.eq_of_polar_add (Analysis.Complex.negHalfArg_polar (sphModTwo_pos hs z) hpos hsq)
 
 theorem sphBridgeOne_eq_polar_three {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (hpos : 0 < σ.sphModThree z + (σ.sphBridgeOne z).re) :
@@ -188,7 +188,7 @@ theorem sphBridgeZero_eq_polar_three {z : ℂ} (hz : z ∈ σ.sphDomZero)
   have hsq := Complex.polar_of_norm_sub (σ.sphBridgeZero z) ((0 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_zero] at hsq
   exact Complex.eq_of_polar_zero
-    (negHalfArg_polar (sphModThree_pos (sphCanon_bounds_zero hs hz).2) hpos hsq)
+    (Analysis.Complex.negHalfArg_polar (sphModThree_pos (sphCanon_bounds_zero hs hz).2) hpos hsq)
 
 theorem sphAngleOneAtOne_le_sphAngleTwoAtOne {z : ℂ} (hz1 : z ∈ σ.sphDomOne)
     (hz2 : z ∈ σ.sphDomTwo) (hpos1 : 0 < σ.sphModOne z + ((σ.sphBridgeOne z).re - 3 / 2))
@@ -209,7 +209,7 @@ theorem sphAngleOneAtOne_le_sphAngleTwoAtOne {z : ℂ} (hz1 : z ∈ σ.sphDomOne
     rw [sphBridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeTwo z)
     positivity
-  exact Geometry.Euclidean.halfArg_le_negHalfArg (sphModOne_pos hs z) hpos1 hpos2 hn1 hn2 hI1 hI2
+  exact Analysis.Complex.halfArg_le_negHalfArg (sphModOne_pos hs z) hpos1 hpos2 hn1 hn2 hI1 hI2
     (by linarith)
 
 theorem sphAngleTwoAtTwo_le_sphAngleZeroAtTwo {z : ℂ} (hz2 : z ∈ σ.sphDomTwo)
@@ -233,7 +233,7 @@ theorem sphAngleTwoAtTwo_le_sphAngleZeroAtTwo {z : ℂ} (hz2 : z ∈ σ.sphDomTw
     rw [sphBridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeZero z)
     positivity
-  exact Geometry.Euclidean.halfArg_le_negHalfArg (sphModTwo_pos hs z) hpos2 hpos0 hn2 hn0 hI2 hI0
+  exact Analysis.Complex.halfArg_le_negHalfArg (sphModTwo_pos hs z) hpos2 hpos0 hn2 hn0 hI2 hI0
     (by linarith)
 
 theorem sphAngleOneAtThree_le_sphAngleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.sphDomOne)
@@ -257,7 +257,7 @@ theorem sphAngleOneAtThree_le_sphAngleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.sphD
     rw [sphBridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeZero z)
     positivity
-  exact Geometry.Euclidean.halfArg_le_negHalfArg (sphModThree_pos (sphCanon_bounds_one hs hz1).2)
+  exact Analysis.Complex.halfArg_le_negHalfArg (sphModThree_pos (sphCanon_bounds_one hs hz1).2)
     hpos1 hpos0 hn1 hn0 hI1 hI0 hre
 
 theorem contDiffAt_rotOne_sph {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0) :
@@ -342,14 +342,14 @@ theorem sphAngleOneAtOne_refl_one (z : ℂ) :
   have hm : σ.sphModOne (σ.refl 1 z) = σ.sphModOne z := by
     rw [sphModOne, sphModOne, sphCanon_refl_one_zero hs]
   rw [sphAngleOneAtOne, sphAngleOneAtOne, hm, sphBridgeOne_refl_one hs, conj_re, conj_im,
-    halfArg_neg]
+    Analysis.Complex.halfArg_neg]
 
 theorem sphAngleOneAtThree_refl_one (z : ℂ) :
     σ.sphAngleOneAtThree (σ.refl 1 z) = -σ.sphAngleOneAtThree z := by
   have hm : σ.sphModThree (σ.refl 1 z) = σ.sphModThree z := by
     rw [sphModThree, sphModThree, sphCanon_refl_one_two]
   rw [sphAngleOneAtThree, sphAngleOneAtThree, hm, sphBridgeOne_refl_one hs, conj_re, conj_im,
-    halfArg_neg]
+    Analysis.Complex.halfArg_neg]
 
 theorem sphAngleTwoAtOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (h1 : 1 + conj σ.vertexOne * z ≠ 0) :
@@ -357,7 +357,7 @@ theorem sphAngleTwoAtOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
   have hm : σ.sphModOne (σ.refl 2 z) = σ.sphModOne z := by
     rw [sphModOne, sphModOne, sphCanon_refl_two_zero hs hz h1]
   rw [sphAngleTwoAtOne, sphAngleTwoAtOne, hm, sphBridgeTwo_refl_two hs hz h1, conj_re, conj_im,
-    negHalfArg_neg]
+    Analysis.Complex.negHalfArg_neg]
 
 theorem sphAngleTwoAtTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (h1 : 1 + conj σ.vertexOne * z ≠ 0) :
@@ -365,24 +365,24 @@ theorem sphAngleTwoAtTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
   have hm : σ.sphModTwo (σ.refl 2 z) = σ.sphModTwo z := by
     rw [sphModTwo, sphModTwo, sphCanon_refl_two_one hs hz]
   rw [sphAngleTwoAtTwo, sphAngleTwoAtTwo, hm, sphBridgeTwo_refl_two hs hz h1, conj_re, conj_im,
-    halfArg_neg]
+    Analysis.Complex.halfArg_neg]
 
 theorem sphAngleZeroAtTwo_refl_zero (z : ℂ) :
     σ.sphAngleZeroAtTwo (σ.refl 0 z) = 2 * Real.pi - σ.sphAngleZeroAtTwo z := by
   have hm : σ.sphModTwo (σ.refl 0 z) = σ.sphModTwo z := by
     rw [sphModTwo, sphModTwo, sphCanon_refl_zero_one hs]
   rw [sphAngleZeroAtTwo, sphAngleZeroAtTwo, hm, sphBridgeZero_refl_zero hs, conj_re, conj_im,
-    negHalfArg_neg]
+    Analysis.Complex.negHalfArg_neg]
 
 theorem sphAngleZeroAtThree_refl_zero (z : ℂ) :
     σ.sphAngleZeroAtThree (σ.refl 0 z) = 2 * Real.pi - σ.sphAngleZeroAtThree z := by
   have hm : σ.sphModThree (σ.refl 0 z) = σ.sphModThree z := by
     rw [sphModThree, sphModThree, sphCanon_refl_zero_two]
   rw [sphAngleZeroAtThree, sphAngleZeroAtThree, hm, sphBridgeZero_refl_zero hs, conj_re, conj_im,
-    negHalfArg_neg]
+    Analysis.Complex.negHalfArg_neg]
 
 end Spherical
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

@@ -11,7 +11,6 @@ open Set
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X] {p q : X}
 
@@ -23,11 +22,11 @@ theorem exists_hinge_with_forward_right (H : MinimizingHinge p q) (κ : ℝ)
     (hτp : τ ⟨dist (H.right ⟨h, ⟨hh.le, hhb.le⟩⟩) p, ⟨dist_nonneg, le_rfl⟩⟩ = p) :
     ∃ K : MinimizingHinge p q,
       K.center = H.right ⟨h, ⟨hh.le, hhb.le⟩⟩ ∧
-      K.germAngle κ = germComparisonAngle κ (IccExtend dist_nonneg τ)
+      K.germAngle κ = DifferentialGeometry.Geometry.Comparison.germComparisonAngle κ (IccExtend dist_nonneg τ)
         (fun t => IccExtend dist_nonneg H.right (h + t)) ∧
-      K.modelSide κ = modelSideNegCurvature κ
+      K.modelSide κ = DifferentialGeometry.Geometry.Comparison.modelSideNegCurvature κ
         (dist (H.right ⟨h, ⟨hh.le, hhb.le⟩⟩) p) (dist H.center q - h)
-        (germComparisonAngle κ (IccExtend dist_nonneg τ)
+        (DifferentialGeometry.Geometry.Comparison.germComparisonAngle κ (IccExtend dist_nonneg τ)
           (fun t => IccExtend dist_nonneg H.right (h + t))) := by
   let z := H.right ⟨h, ⟨hh.le, hhb.le⟩⟩
   have hzq : dist z q = dist H.center q - h := by
@@ -48,15 +47,15 @@ theorem exists_hinge_with_forward_right (H : MinimizingHinge p q) (κ : ℝ)
     rw [hzq, show h + (dist H.center q - h) = dist H.center q by ring,
       IccExtend_right, H.right_end]
   let K : MinimizingHinge p q := ⟨z, τ, ρ, hτ, hρ, hτ0, hρ0, hτp, hρq⟩
-  have hangle : K.germAngle κ = germComparisonAngle κ (IccExtend dist_nonneg τ)
+  have hangle : K.germAngle κ = DifferentialGeometry.Geometry.Comparison.germComparisonAngle κ (IccExtend dist_nonneg τ)
       (fun t => IccExtend dist_nonneg H.right (h + t)) := by
-    apply germComparisonAngle_congr_on (r := 1) (s := dist z q) zero_lt_one
+    apply DifferentialGeometry.Geometry.Comparison.germComparisonAngle_congr_on (r := 1) (s := dist z q) zero_lt_one
       (by rw [hzq]; exact sub_pos.mpr hhb) (fun _ _ => rfl)
     intro t ht
     exact IccExtend_of_mem _ ρ ⟨ht.1.le, ht.2⟩
   refine ⟨K, rfl, hangle, ?_⟩
   rw [modelSide, hangle]
-  change modelSideNegCurvature κ (dist z p) (dist z q) _ = _
+  change DifferentialGeometry.Geometry.Comparison.modelSideNegCurvature κ (dist z p) (dist z q) _ = _
   rw [hzq]
 
 end Metric.MinimizingHinge

@@ -5,15 +5,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayTwoLe
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -27,10 +25,10 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem twoLevelTime_of_coreCount_and_coreExclusion (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem twoLevelTime_of_coreCount_and_coreExclusion (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -70,13 +68,13 @@ theorem twoLevelTime_of_coreCount_and_coreExclusion (P : OrientedThreeStage.{u})
           ∃ (hf : H.activeStage a ≤ e.castSucc)
             (hl : e.succ ≤ H.activeStage t)
             (b : (H.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            DifferentialGeometry.Geometry.Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             ((records n e).static b).window z =
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀)
     (hCE : ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -86,8 +84,8 @@ theorem twoLevelTime_of_coreCount_and_coreExclusion (P : OrientedThreeStage.{u})
           (pp : ((F.tower.history n).toHistory.stage e.succ).Carrier),
           ((F.tower.history n).toHistory.event e).RegularCrossing pm pp →
           ∀ (b : ((F.tower.history n).toHistory.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd → ((records n e).static b).window z ≠ pp) :
+            (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd → ((records n e).static b).window z ≠ pp) :
     HSpineTwoLevelTime.{u} P g :=
   spine_two_level_time_of_neck_ray P g (trace_window_of_crossing_control P g hCC hCE)
 

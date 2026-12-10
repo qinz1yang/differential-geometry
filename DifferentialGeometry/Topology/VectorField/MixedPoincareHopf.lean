@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Filter Manifold TopologicalSpace
 open scoped ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.VectorField
 
 theorem mixedPoincareHopf
@@ -34,8 +34,8 @@ theorem mixedPoincareHopf
   | zero =>
         let I := 𝓡∂ 1
         let B := BoundaryManifold I M
-        let J := HasSmoothBoundary.boundaryModel I
-        let _ : J.Boundaryless := HasSmoothBoundary.boundaryIBoundaryless
+        let J := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I
+        let _ : J.Boundaryless := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryIBoundaryless
         let _ : IsManifold J ∞ B := BoundaryManifold.isManifold (I := I)
         have hK : IsCompact (I.boundary M) := (I.isClosed_boundary (n := ∞) (by simp)).isCompact
         let _ : CompactSpace B := isCompact_iff_compactSpace.mp hK
@@ -78,15 +78,15 @@ theorem mixedPoincareHopf
             (q.val.1 ∉ A → DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc q.val.2 (W q).2 < 0)
           rw [hh]
           exact ⟨fun hp => mul_pos ha (hin q.val.1 hp), fun hp => mul_neg_of_pos_of_neg ha (hout q.val.1 hp)⟩
-        let _ : Subsingleton (HasSmoothBoundary.boundaryE I) := by
+        let _ : Subsingleton (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryE I) := by
           change Subsingleton (EuclideanSpace ℝ (Fin 0))
           infer_instance
         exact mixedPoincareHopf_one_of_collar J hδ hδε Y hY e hi V hV hVf hVi hVI hWn A hs K
   | succ d =>
         let I := 𝓡∂ (d + 2)
         let B := BoundaryManifold I M
-        let J := HasSmoothBoundary.boundaryModel I
-        let _ : J.Boundaryless := HasSmoothBoundary.boundaryIBoundaryless
+        let J := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I
+        let _ : J.Boundaryless := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryIBoundaryless
         let _ : IsManifold J ∞ B := BoundaryManifold.isManifold (I := I)
         have hK : IsCompact (I.boundary M) := (I.isClosed_boundary (n := ∞) (by simp)).isCompact
         let _ : CompactSpace B := isCompact_iff_compactSpace.mp hK
@@ -147,10 +147,10 @@ theorem mixedPoincareHopf_one
     (K : Type) [Field K] :
     interiorIndexSum (𝓡∂ 1) V hVf hVi hVI =
       DifferentialGeometry.Homology.eulerChar K (TopCat.of M) - DifferentialGeometry.Homology.eulerChar K (TopCat.of A) := by
-  let J := HasSmoothBoundary.boundaryModel (𝓡∂ 1)
-  let _ : J.Boundaryless := HasSmoothBoundary.boundaryIBoundaryless
+  let J := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ 1)
+  let _ : J.Boundaryless := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryIBoundaryless
   let _ : IsManifold J ∞ (BoundaryManifold (𝓡∂ 1) M) := BoundaryManifold.isManifold (I := 𝓡∂ 1)
-  let _ : Subsingleton (HasSmoothBoundary.boundaryE (𝓡∂ 1)) := by
+  let _ : Subsingleton (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryE (𝓡∂ 1)) := by
     change Subsingleton (EuclideanSpace ℝ (Fin 0))
     infer_instance
   let _ : DiscreteTopology (BoundaryManifold (𝓡∂ 1) M) :=

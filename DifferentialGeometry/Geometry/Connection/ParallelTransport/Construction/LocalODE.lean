@@ -14,20 +14,18 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_christoffel_clm_continuous_on_compact [I.Boundaryless]
@@ -57,19 +55,19 @@ theorem chart_christoffel_clm_continuous_on_compact [I.Boundaryless]
       Continuous fun v : E => chartCoord (E := E) i v := by
     intro i
     have heq : (fun v : E => chartCoord (E := E) i v)
-        = fun v : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun v i := by
+        = fun v : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun v i := by
       funext v
       simp [chartCoord, Module.Basis.equivFun_apply]
     rw [heq]
-    have hef : Continuous fun v : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun v :=
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun.toLinearMap).continuous_of_finiteDimensional
+    have hef : Continuous fun v : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun v :=
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.toLinearMap).continuous_of_finiteDimensional
     exact (continuous_apply i).comp hef
   have hΓ : ∀ i j k : Fin (Module.finrank ℝ E),
       ContinuousOn (fun t : ℝ =>
-        chartChristoffel (I := I) g α i j k (chartCurve (I := I) α γ t))
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (chartCurve (I := I) α γ t))
         (Set.Icc a b) := by
     intro i j k
-    have hsm : ContinuousOn (chartChristoffel (I := I) g α i j k)
+    have hsm : ContinuousOn (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
         (interior (extChartAt I α).target) :=
       (chartChristoffel_contDiffOn_interior (I := I) g α i j k).continuousOn
     exact hsm.comp hγ hcurve_int
@@ -77,11 +75,11 @@ theorem chart_christoffel_clm_continuous_on_compact [I.Boundaryless]
     ∑ k : Fin (Module.finrank ℝ E),
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k
               (chartCurve (I := I) α γ t) *
             chartCoord (E := E) i (uPrime t) *
             chartCoord (E := E) j w) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k with hF_def
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k with hF_def
   have hEq : ∀ t ∈ Set.Icc a b,
       chartChristoffelContractionRightCLM (I := I) g α (uPrime t)
           (chartCurve (I := I) α γ t) w = F t := by
@@ -179,7 +177,7 @@ theorem parallel_local_uniqueness_on_Icc [I.Boundaryless]
   · intro t ht
     simpa [A] using hY₂ t ht
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction

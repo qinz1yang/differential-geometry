@@ -25,7 +25,7 @@ open Set Metric Filter MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry
 open scoped Topology ContDiff InnerProductSpace ComplexConjugate Matrix.Norms.Elementwise
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity
 
 private theorem branch_weak_laplacian_mono
     {Ω Θ : Set ℂ} (hΘΩ : Θ ⊆ Ω) (v S : ℂ → ℝ)
@@ -89,7 +89,7 @@ theorem exists_branch_deck_isothermal_weak_equation
     (hlower : ∀ z ∈ Ω, ∀ v : ℂ, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤
       ⟪v, complexPlaneMatrixOperator (K z) v⟫_ℝ)
     (hw : ContDiffOn ℝ 2 w Ω) (hw0 : w 0 = 0) (hDw0 : fderiv ℝ w 0 = 0)
-    (hpde : ∀ z ∈ Ω, planarScalarOperator K beta c w z = 0) :
+    (hpde : ∀ z ∈ Ω, Analysis.planarScalarOperator K beta c w z = 0) :
     ∃ e : OpenPartialHomeomorph ℂ ℂ,
       0 ∈ e.source ∧ e.source ⊆ Ω ∧ e 0 = 0 ∧
       ContDiffOn ℝ 1 e e.source ∧ ContDiffOn ℝ 1 e.symm e.target ∧
@@ -110,17 +110,17 @@ theorem exists_branch_deck_isothermal_weak_equation
   have hKentry (i j : Fin 2) : ContDiffOn ℝ 1 (fun z => K z i j) Ω :=
     (contDiffOn_pi.mp ((contDiffOn_pi.mp hK) i)) j
   obtain ⟨e, he0, heΩ, hezero, he, hei, hedet, heprincipal⟩ :=
-    exists_c1_isothermal_principal_chart hΩ h0 K hKentry
+    Analysis.exists_c1_isothermal_principal_chart hΩ h0 K hKentry
       (fun z hz => branch_principal_posDef (hsymm z hz) (hlower z hz)) hdetK
   refine ⟨e, he0, heΩ, hezero, he, hei, hedet, ?_⟩
   intro d v B q
   have hwsource : ContDiffOn ℝ 2 w e.source := hw.mono heΩ
   have hweak (φ : ℂ → ℝ) (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ)
       (hs : tsupport φ ⊆ e.source) :=
-    planarScalarOperator_zero_weak_divergence e.open_source K beta c
+    Analysis.planarScalarOperator_zero_weak_divergence e.open_source K beta c
       (fun i j => (hKentry i j).mono heΩ) hwsource
       (fun z hz => hpde z (heΩ hz)) φ hφ hc hs
-  obtain ⟨hv, hsame, hvweak⟩ := planar_weak_divergence_pushforward K d c w e
+  obtain ⟨hv, hsame, hvweak⟩ := Analysis.planar_weak_divergence_pushforward K d c w e
     (hwsource.of_le (by norm_num)) he hei hedet heprincipal (by
       intro φ hφ hc hs
       simpa only [d, Finset.sum_mul] using hweak φ hφ hc hs)
@@ -189,16 +189,16 @@ theorem exists_branch_deck_analytic_inverse_gauge
     ∃ R : ℝ, 0 < R ∧ closedBall (0 : ℂ) R ⊆ Ω ∧
       ∃ A : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ),
         Measurable A ∧
-        (∀ z ∈ Ω, A z (planarGradientSection v z) =
+        (∀ z ∈ Ω, A z (Analysis.planarGradientSection v z) =
           (-((fderiv ℝ v z (B z) + q z * v z : ℝ) : ℂ) / 4,
-            conj (planarComplexGradient v z))) ∧
+            conj (Analysis.planarComplexGradient v z))) ∧
         (∀ z, ‖A z‖ ≤ b₀ / 2 + q₀ / 4 + 1) ∧
         ∃ P : C(closedBall (0 : ℂ) R, (ℂ × ℂ) →L[ℂ] (ℂ × ℂ)),
           (∀ z : closedBall (0 : ℂ) R, IsUnit (P z)) ∧
           let P₀ : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>
-            1 + diskCauchyIntegral (fun w : closedBall (0 : ℂ) R => A w * P w) z
+            1 + Analysis.diskCauchyIntegral (fun w : closedBall (0 : ℂ) R => A w * P w) z
           (∀ z : closedBall (0 : ℂ) R, P₀ z = P z) ∧
-          AnalyticOnNhd ℂ (fun z => Ring.inverse (P₀ z) (planarGradientSection v z))
+          AnalyticOnNhd ℂ (fun z => Ring.inverse (P₀ z) (Analysis.planarGradientSection v z))
             (ball (0 : ℂ) (R / 2)) ∧
           ((∀ᶠ z in 𝓝 (0 : ℂ), v z = 0) ∨
             ∃ ρ : ℝ, 0 < ρ ∧ ball (0 : ℂ) ρ ⊆ ball (0 : ℂ) (R / 2) ∧
@@ -214,7 +214,7 @@ theorem exists_branch_deck_analytic_inverse_gauge
   let C : ℝ := b₀ / 2 + q₀ / 4 + 1
   have hC : 0 < C := by dsimp [C]; positivity
   obtain ⟨A, hAmeas, hAeq, hAbound, _hAzero⟩ :=
-    exists_measurable_planarGradientSection_weak_coefficient hΩ hv hB hq hb₀ hq₀ hBbound hqbound
+    Analysis.exists_measurable_planarGradientSection_weak_coefficient hΩ hv hB hq hb₀ hq₀ hBbound hqbound
   obtain ⟨r, hr, hrΩ⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (hΩ.mem_nhds h0)
   let R : ℝ := min r (1 / (16 * (C + 1)))
   have hR : 0 < R := lt_min hr (by positivity)
@@ -231,7 +231,7 @@ theorem exists_branch_deck_analytic_inverse_gauge
       0 R hR (fun z : closedBall (0 : ℂ) R => A z) hAR C hC.le
       (Eventually.of_forall (fun z => hAbound z)) hk
   let P₀ : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>
-    1 + diskCauchyIntegral (fun w : closedBall (0 : ℂ) R => A w * P w) z
+    1 + Analysis.diskCauchyIntegral (fun w : closedBall (0 : ℂ) R => A w * P w) z
   let S : ℂ → ℝ := fun z => fderiv ℝ v z (B z) + q z * v z
   let δ : ℝ := (4 * R * C) / (1 - 4 * R * C)
   have hden : 0 < 1 - 4 * R * C := by linarith only [hk]
@@ -252,13 +252,13 @@ theorem exists_branch_deck_analytic_inverse_gauge
       ∫ z in ball (0 : ℂ) R, S z * φ z := by
     intro φ hφ hc hs
     exact branch_weak_laplacian_mono hballΩ v S hweak φ (hφ.of_le (by simp)) hc hs
-  obtain ⟨hcontinuous, hintegral⟩ := planarGradientSection_inverse_gauge_weak_equation
+  obtain ⟨hcontinuous, hintegral⟩ := Analysis.planarGradientSection_inverse_gauge_weak_equation
     0 R hR P P₀ A hPrep hAmeas.aestronglyMeasurable hδ0 hδ hC.le hnear₀ hAbound
     (fun φ hφ hc hs => (hPweak φ hφ hc hs).2) v S (hv.mono hballΩ) hSR hscalar
     (fun z hz => hAeq z (hballΩ hz))
-  have hanalytic : AnalyticOnNhd ℂ (fun z => Ring.inverse (P₀ z) (planarGradientSection v z))
+  have hanalytic : AnalyticOnNhd ℂ (fun z => Ring.inverse (P₀ z) (Analysis.planarGradientSection v z))
       (ball (0 : ℂ) (R / 2)) := by
-    apply analyticOnNhd_of_continuousOn_of_integral_realTestDbar_smul_eq_zero isOpen_ball hcontinuous
+    apply Analysis.analyticOnNhd_of_continuousOn_of_integral_realTestDbar_smul_eq_zero isOpen_ball hcontinuous
     intro φ hφ hc hs
     have hφc : ContDiff ℝ ∞ (fun z => (φ z : ℂ)) :=
       Complex.ofRealCLM.contDiff.comp hφ
@@ -266,7 +266,7 @@ theorem exists_branch_deck_analytic_inverse_gauge
       hc.comp_left (f := φ) (g := fun x : ℝ => (x : ℂ)) (by simp)
     have hh := hintegral (fun z => (φ z : ℂ)) hφc hcC
       ((tsupport_comp_subset Complex.ofReal_zero φ).trans hs)
-    have heq (z : ℂ) := complexDbar_ofReal (hφ.differentiable (by simp) z)
+    have heq (z : ℂ) := Analysis.complexDbar_ofReal (hφ.differentiable (by simp) z)
     simpa only [heq] using hh
   have hsmallR : ball (0 : ℂ) (R / 2) ⊆ closedBall (0 : ℂ) R :=
     (ball_subset_ball (half_le_self hR.le)).trans ball_subset_closedBall
@@ -277,7 +277,7 @@ theorem exists_branch_deck_analytic_inverse_gauge
   by_cases hgerm : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0
   · exact Or.inl hgerm
   · apply Or.inr
-    simpa only [sub_zero] using exists_finite_nodal_arcs_of_analytic_inverse_gauge
+    simpa only [sub_zero] using Analysis.exists_finite_nodal_arcs_of_analytic_inverse_gauge
       isOpen_ball (mem_ball_self (half_pos hR)) (hv.mono (hsmallR.trans hRΩ))
       (hPcontinuous.mono hsmallR) (hPunit 0 (mem_closedBall_self hR.le))
       (hanalytic 0 (mem_ball_self (half_pos hR))) hgerm hv0 hDv0
@@ -433,7 +433,7 @@ theorem exists_branch_deck_c1_nodal_chart
     (hlower : ∀ z ∈ Ω, ∀ v : ℂ, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤
       ⟪v, complexPlaneMatrixOperator (K z) v⟫_ℝ)
     (hw : ContDiffOn ℝ 2 w Ω) (hw0 : w 0 = 0) (hDw0 : fderiv ℝ w 0 = 0)
-    (hpde : ∀ z ∈ Ω, planarScalarOperator K beta c w z = 0)
+    (hpde : ∀ z ∈ Ω, Analysis.planarScalarOperator K beta c w z = 0)
     (hbeta : ∀ j, Measurable (fun z : Ω => beta z j))
     (hc : Measurable (fun z : Ω => c z))
     {b₀ c₀ : ℝ} (hb₀ : 0 ≤ b₀) (hc₀ : 0 ≤ c₀)
@@ -492,4 +492,4 @@ theorem exists_branch_deck_c1_nodal_chart
       (((ball_subset_ball (half_le_self hR.le)).trans ball_subset_closedBall).trans
         (hRball.trans hballT))
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity

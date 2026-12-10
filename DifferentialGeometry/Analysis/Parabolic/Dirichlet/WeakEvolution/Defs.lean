@@ -13,11 +13,9 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -31,9 +29,9 @@ abbrev WeakEvolution.halfSpaceModel (n : ℕ) [NeZero n] :
 
 def IsWeakEvolutionSolution
     {q : SmoothRiemannianMetric (WeakEvolution.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := WeakEvolution.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := WeakEvolution.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeakEvolution.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeakEvolution.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮WeakEvolution.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (WeakEvolution.halfSpaceModel n) : M → Type _)⟯)
@@ -41,7 +39,7 @@ def IsWeakEvolutionSolution
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := WeakEvolution.halfSpaceModel n) G.metric t x| ≤ Bv)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := WeakEvolution.halfSpaceModel n) G.metric t x| ≤ Bv)
     (f₀ : Lp ℝ 2
       (riemannianVolumeMeasure (I := WeakEvolution.halfSpaceModel n) (M := M) q))
     (u : timeL2 (H1ComplDirichlet q) T) : Prop :=

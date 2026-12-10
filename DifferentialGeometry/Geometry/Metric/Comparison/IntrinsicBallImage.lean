@@ -12,10 +12,10 @@ set_option autoImplicit false
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianBallOf_subset_image_of_metric_lower
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -53,7 +53,7 @@ theorem riemannianBallOf_subset_image_of_metric_lower
   rw [← hgball] at hcompact hsub
   rw [← hgball, ← hhball]
   refine eball_subset_image_closedEBall_of_enorm_mfderiv_symm_le
-    (ofLE Φ (by decide)) (C := ⟨C, hC⟩) hcompact hsub ?_ ?_ hmargin
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Φ (by decide)) (C := ⟨C, hC⟩) hcompact hsub ?_ ?_ hmargin
   · intro z hz w
     obtain ⟨y, hy, hyz⟩ := hz
     have hyS : y ∈ Φ.source := hsub hy
@@ -89,8 +89,8 @@ theorem riemannianBallOf_subset_image_of_metric_lower
     rw [edist_comm]
     exact hx
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isCompact_riemannianClosedBallOf_of_metric_upper
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -164,7 +164,7 @@ theorem isCompact_riemannianClosedBallOf_of_metric_upper
     apply himage
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (hr.trans_lt hrA)).mpr hrA)
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -207,7 +207,7 @@ theorem ball_subset_image_of_metric_lower
         mul_le_mul_of_nonneg_left hb (inv_nonneg.mpr hpos.le)
   have hmargin' : (Real.sqrt (1 - δ))⁻¹ * A + r < R := by
     simpa only [inv_mul_eq_div] using hmargin
-  have key := DifferentialGeometry.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+  have key := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
     h g Φ (O := basepoint) (x := q) (r := r) (R := R) (A := A)
     (C := (Real.sqrt (1 - δ))⁻¹) (inv_nonneg.mpr (Real.sqrt_nonneg _)) hcompact
     (hsrc ▸ hRU) (fun z hz v => by

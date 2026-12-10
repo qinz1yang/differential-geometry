@@ -17,13 +17,12 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -61,9 +60,9 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian_of_complete {β : �
         (g : SmoothRiemannianMetric I M), RiemannianMetricComplete (I := I) g → ∀ p : M,
       (∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
       letI m := inducedMetricSpace g
-      ∀ {δ o : ℝ}, KleinerLottApprox p o δ → δ < δℓ →
+      ∀ {δ o : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ → δ < δℓ →
       ∀ q ∈ ball p 1, ∀ (lam : ℝ) (hlam : 0 < lam), Λℓ ≤ lam →
-        @HasEuclideanSplitting.{u, 0} M (m.rescale lam hlam) q 1 β := by
+        @SplittingRank.HasEuclideanSplitting.{u, 0} M (m.rescale lam hlam) q 1 β := by
   obtain ⟨δℓ, Λℓ, hδℓ, hΛℓ, hK⟩ := exists_line_unit_ball_splitting_parameter.{u}
     (n := Module.finrank ℝ E) (Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)) hβ hβone
   refine ⟨δℓ, Λℓ, hδℓ, hΛℓ, ?_⟩
@@ -84,6 +83,6 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian_of_complete {β : �
 
 end Inputs
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
 end

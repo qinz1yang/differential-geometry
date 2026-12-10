@@ -10,7 +10,7 @@ open Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold.EventData
 universe u
 
 theorem translated_terminal_region {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -37,14 +37,14 @@ theorem translated_terminal_open {P : OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem translated_convergence {P : OrientedThreeStage.{u}}
     (U V : TopologicalSpace.Opens P.Carrier) (hUV : U = V)
-    (g : ℝ → P.Metric) (m : SmoothRiemannianMetric ThreeModel U)
+    (g : ℝ → P.Metric) (m : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
     (a s c : ℝ)
     (h : ∀ K : Set U, IsCompact K → ∀ j ε, 0 < ε → ∃ d ∈ Ico a s,
       ∀ t ∈ Ioo d s, ∀ x ∈ K,
-        CheegerGromovCompactness.metricDerivNorm j ((g t).restrictOpen U) m m x < ε) :
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j ((g t).restrictOpen U) m m x < ε) :
     ∀ K : Set V, IsCompact K → ∀ j ε, 0 < ε → ∃ d ∈ Ico (a+c) (s+c),
       ∀ t ∈ Ioo d (s+c), ∀ x ∈ K,
-        CheegerGromovCompactness.metricDerivNorm j ((g (t-c)).restrictOpen V)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j ((g (t-c)).restrictOpen V)
           (hUV ▸ m) (hUV ▸ m) x < ε := by
   cases hUV
   intro K hK j ε hε

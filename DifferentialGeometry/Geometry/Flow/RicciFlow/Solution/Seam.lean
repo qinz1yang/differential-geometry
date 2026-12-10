@@ -31,13 +31,13 @@ private theorem metric_inner_hasDerivWithinAt_of_joint_ricciFlow
     (ht : t ∈ Icc a b) (x : M) (v w : TangentSpace I x) :
     HasDerivWithinAt (fun s => (g s).inner x v w)
       (-2 * ricciTensor (I := I) (g t) x v w) (Icc a b) t := by
-  let S : SolutionFamily (I := I) (M := M) :=
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := g }
-  have hS : IsSolutionOn S (RealTimeInterval.closed a b hab.le) :=
-    isSolutionOn_of_joint_metric (RealTimeInterval.closed a b hab.le) (uniqueDiffOn_Icc hab)
+  have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) :=
+    isSolutionOn_of_joint_metric (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) (uniqueDiffOn_Icc hab)
       g hg (fun s hs x v w => (hpde s hs x v w).hasDerivWithinAt)
   have hd := metric_inner_hasDerivWithinAt_on_closed_interval S hS hab subset_rfl subset_rfl ht x v w
-  simpa only [S, SolutionFamily.ricciAt,
+  simpa only [S, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor] using hd
 
 variable (gL gR : ℝ → SmoothRiemannianMetric I M) {a c b : ℝ} (ha : a < c) (hb : c < b)
@@ -103,8 +103,8 @@ theorem metric_inner_hasDerivAt_ite_of_ricciFlow {t : ℝ} (ht : t ∈ Ioo a b)
 include ha hb hL hR hpdeL hpdeR hmatch in
 theorem isSolutionOn_ite_of_ricciFlow :
     IsSolutionOn ({ metric := fun t => if t ≤ c then gL t else gR t } :
-      SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a b (ha.trans hb).le) := by
-  apply isSolutionOn_of_joint_metric (RealTimeInterval.closed a b (ha.trans hb).le)
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closed a b (ha.trans hb).le) := by
+  apply isSolutionOn_of_joint_metric (Analysis.TimeInterval.RealTimeInterval.closed a b (ha.trans hb).le)
     (uniqueDiffOn_Icc (ha.trans hb)) (fun t => if t ≤ c then gL t else gR t)
     (metricCLMSection_jointContMDiffOn_ite_of_ricciFlow gL gR ha hb hL hR hpdeL hpdeR hmatch)
   intro t ht x v w

@@ -14,16 +14,15 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
+   DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem barrier_on_slice_prefix {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem barrier_on_slice_prefix {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) {T₀ θ Dc r τ K c₀ : ℝ} {pp : CutoffParameters}
     (records : ∀ i : Fin (sliceHistory F s).eventCount,
       T₀ - θ ≤ (sliceHistory F s).time i.succ →
@@ -36,12 +35,12 @@ theorem barrier_on_slice_prefix {P : OrientedThreeStage.{u}} {g : P.Metric} {F :
       (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
       ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
         ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-          (x : standardCapWindow pp.modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
           ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dc + 1)
     (hscale : ∀ (j : Fin (sliceHistory F s).eventCount)
       (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
       (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
       c₀ * ((records j hj).static b).neck.scale ≤
         metricScalarAt ((sliceHistory F s).toHistory.event j).outputMetric
           (((records j hj).static b).window x))
@@ -62,7 +61,7 @@ theorem barrier_on_slice_prefix {P : OrientedThreeStage.{u}} {g : P.Metric} {F :
           (metricRm04At
             ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / r ^ 2)
       (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
       ((records j hj).static b).window x ∈
         riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
           (B.point j.succ le_rfl (Fin.le_last _)) (20 * r) →
@@ -76,7 +75,7 @@ theorem barrier_on_slice_prefix {P : OrientedThreeStage.{u}} {g : P.Metric} {F :
       (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
         (Fin.last (sliceHistory F s).eventCount) hl z)
       (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
         ‖x.val‖ < Dc + 2 ∧
         s.time - (sliceHistory F s).time j.succ ≤
@@ -119,7 +118,7 @@ theorem barrier_on_slice_prefix {P : OrientedThreeStage.{u}} {g : P.Metric} {F :
     hUb hU hs hz' hc
 
 theorem barrier_on_tower_trace
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation)
     {l : Icc (0 : ℝ) s.history.horizon} (hlt : l ≤ sliceTop s) {r τ K : ℝ}
     (hl : l.val ≤ s.time - τ * r ^ 2)
@@ -236,9 +235,9 @@ private theorem hTS_S150_time_window_bounds
       _ = θ := one_mul θ
   exact ⟨hτK, hτ9, hexp0, hτr⟩
 
-theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem exists_small_parabolic_ball_of_birth_shift {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -253,16 +252,16 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     (hshift : ∀ {ε₀' c₀ : ℝ}, 0 < ε₀' → 0 < c₀ →
-      (∀ {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
+      (∀ {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
       pp.modelAccuracy ≤ ε₀' → 4 ≤ pp.modelOrder → ∀ (R : GeometricCutoffRecord H i pp)
-      (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < pp.modelRadius → c₀ * (R.static b).neck.scale ≤
         metricScalarAt (H.event i).outputMetric ((R.static b).window x)) →
       ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -281,7 +280,7 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -290,7 +289,7 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -313,7 +312,7 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
                 (metricRm04At
                   ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / (θ' * ρ) ^ 2)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ)) →
@@ -322,7 +321,7 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
             s.time - (sliceHistory F s).time j.succ < τ * (θ' * ρ) ^ 2 →
             40 * (θ' * ρ) * Real.sqrt ((records j hj).static b).neck.scale ≤ 1)
     :
-    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
       ∀ a₀ c₁ : ℝ, 0 < a₀ → 0 < c₁ →
       ∃ (bS TS T₀' ρ₀ K₀ θ₂ εT : ℝ), 0 < bS ∧ 0 < TS ∧ 0 < T₀' ∧ 0 < ρ₀ ∧ 0 < K₀ ∧ 0 < θ₂ ∧ 0 < εT ∧
       ∀ s : RegularSlice F.observation, TS ≤ s.time → ∀ T₀ : ℝ, TS ≤ T₀ → T₀ ≤ s.time →
@@ -342,7 +341,7 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -351,7 +350,7 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -362,7 +361,7 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
             ∃ yv : (s.history.stageAt v).Carrier,
               hasSmallParabolicCurvature s.history v yv (a₀ * (θ' * ρ)) ∧
               ENNReal.ofReal (c₁ * (a₀ * (θ' * ρ)) ^ 3) ≤
-                ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a₀ * (θ' * ρ)) ∧
+                DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a₀ * (θ' * ρ)) ∧
               ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
                   (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono
                     (show v ≤ sliceTop s from v.property.2)) q',
@@ -379,7 +378,7 @@ theorem exists_small_parabolic_ball_of_birth_shift {P : OrientedThreeStage.{u}} 
   obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius Hp Λ 1 (by linarith only [hΛ]) one_pos
   obtain ⟨bH, TH, θH, εH, hbH, hθH, hεH, hHs⟩ :=
     hshift hε₀' hc₀ hscaleR w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap K₀S hK₀S
-  have hte := StandardCap.transitionEnd_pos
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hD3 : 3 < Dcap := by linarith only [hte, hDcap]
   set K₁ : ℝ := K₀S + K₀S / (c₀ * θ) with hK₁
   have hK₁pos : 0 < K₁ := by positivity

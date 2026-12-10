@@ -121,7 +121,7 @@ private theorem bijective_map_inclusion_of_cell {Y : Type*} [TopologicalSpace Y]
   let c' : ClosedCell 3 → Z' := fun z => ⟨c z, hrange ⟨z, rfl⟩⟩
   have hc' : Injective c' := fun a b h => hc (congrArg Subtype.val h)
   have hcont' : Continuous c' := hcont.subtype_mk _
-  have hint : ThreeManifold.embeddedCellInteriorImage c' =
+  have hint : VanKampen.embeddedCellInteriorImage c' =
       Subtype.val ⁻¹' (c '' {z | ‖z.val‖ < 1}) := by
     ext y
     constructor
@@ -129,15 +129,15 @@ private theorem bijective_map_inclusion_of_cell {Y : Type*} [TopologicalSpace Y]
       exact ⟨cellInteriorInclusion 3 a, a.2, rfl⟩
     · rintro ⟨d, hd, hdy⟩
       exact ⟨d, ⟨⟨d.val, hd⟩, rfl⟩, Subtype.ext hdy⟩
-  have hopen' : IsOpen (ThreeManifold.embeddedCellInteriorImage c') := by
+  have hopen' : IsOpen (VanKampen.embeddedCellInteriorImage c') := by
     rw [hint]
     exact hopen.preimage continuous_subtype_val
-  have hmem (y : Z') : y ∈ ThreeManifold.embeddedCellComplement c' ↔ y.val ∈ Z := by
+  have hmem (y : Z') : y ∈ VanKampen.embeddedCellComplement c' ↔ y.val ∈ Z := by
     rw [hcompl y.val y.2]
-    change y ∉ ThreeManifold.embeddedCellInteriorImage c' ↔ _
+    change y ∉ VanKampen.embeddedCellInteriorImage c' ↔ _
     rw [hint]
     rfl
-  let φ : Z ≃ₜ ThreeManifold.embeddedCellComplement c' :=
+  let φ : Z ≃ₜ VanKampen.embeddedCellComplement c' :=
     { toFun := fun z => ⟨⟨z.val, hZ z.2⟩, (hmem _).mpr z.2⟩
       invFun := fun y => ⟨y.val.val, (hmem y.val).mp y.2⟩
       left_inv := fun _ => rfl
@@ -145,14 +145,14 @@ private theorem bijective_map_inclusion_of_cell {Y : Type*} [TopologicalSpace Y]
       continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
       continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
   have : PathConnectedSpace Z := isPathConnected_iff_pathConnectedSpace.mp hpc
-  have : PathConnectedSpace (ThreeManifold.embeddedCellComplement c') :=
+  have : PathConnectedSpace (VanKampen.embeddedCellComplement c') :=
     φ.surjective.pathConnectedSpace φ.continuous
   have hfac : (⟨inclusion hZ, continuous_inclusion hZ⟩ : C(Z, Z')) =
-      (ThreeManifold.embeddedCellComplementInclusion c').comp (φ : C(Z, _)) := by
+      (VanKampen.embeddedCellComplementInclusion c').comp (φ : C(Z, _)) := by
     ext z
     rfl
   rw [hfac, fundamentalGroup_map_comp]
-  exact (ThreeManifold.fundamentalGroup_embeddedCellComplementInclusion_bijective c' hc' hcont'
+  exact (VanKampen.fundamentalGroup_embeddedCellComplementInclusion_bijective c' hc' hcont'
     hopen' (φ x)).comp (bijective_fundamentalGroupMap_homeomorph φ x)
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}

@@ -13,9 +13,9 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -221,4 +221,4 @@ theorem exists_fibreRoot_hypersurface [FiniteDimensional ℝ E] [I.Boundaryless]
       contMDiff_invFun := hinv }
   exact ⟨β, fun x => rfl, h, hh, hhb, fun s => rfl⟩
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

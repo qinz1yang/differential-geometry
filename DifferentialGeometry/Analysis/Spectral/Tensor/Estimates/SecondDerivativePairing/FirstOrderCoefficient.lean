@@ -7,23 +7,20 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Boc
 
 public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -35,12 +32,12 @@ variable
 
 omit [BoundarylessManifold I M] in
 theorem one_minus_connection_laplacian_squared_pairing_h3_h1_bound
-    (g : SmoothRiemannianMetric I M) (W A : SmoothCcTensor g 0 2) :
+    (g : SmoothRiemannianMetric I M) (W A : Integration.L2.SmoothSections.SmoothCcTensor g 0 2) :
     |tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 W)).toFun A.toFun| ≤
-      ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ *
-        ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) A‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ *
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) A‖ := by
   simpa [Function.iterate_succ, Function.iterate_zero] using
     abs_inner_oneMinusConnLap_pow_le (I := I) (M := M) g 2 2 (by norm_num) W A
 
@@ -50,44 +47,44 @@ theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
     (hact₀ : IsCurvAction0 (I := I) (M := M) g 2 K₀)
     (hact₁ : IsCurvAction0 (I := I) (M := M) g 3 K₁)
     (hB₀ : 0 ≤ B₀) (hB₁ : 0 ≤ B₁)
-    (Φ : SmoothCcTensor g 4 2)
+    (Φ : Integration.L2.SmoothSections.SmoothCcTensor g 4 2)
     (hΦ₀ : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 4 2 x
         (Φ.toSection x) ≤ B₀ ^ 2)
     (hΦ₁ : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 4 3 x
         ((covGrad (I := I) (M := M) g 4 2 Φ).toSection x) ≤ B₁ ^ 2)
-    (W : SmoothCcTensor g 0 2) :
+    (W : Integration.L2.SmoothSections.SmoothCcTensor g 0 2) :
     |tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 W)).toFun
-        (operatorFieldApply (I := I) (M := M) g 4 2 Φ
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Φ
           (iteratedCovGrad (I := I) g 0 2 2 W)).toFun| ≤
       B₀ * h2CovsumC K₀ *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖ ^ 2 +
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖ ^ 2 +
         B₁ * h2CovsumC K₀ *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖ +
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ *
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖ +
         Real.sqrt (Module.finrank ℝ E) * B₀ * h3CovsumC K₀ K₁ *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ ^ 2 := by
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ ^ 2 := by
   classical
-  let L : SmoothCcTensor g 0 2 :=
+  let L : Integration.L2.SmoothSections.SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2 W
-  let V : SmoothCcTensor g 0 2 :=
+  let V : Integration.L2.SmoothSections.SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2 L
-  let D₂ : SmoothCcTensor g 0 4 :=
+  let D₂ : Integration.L2.SmoothSections.SmoothCcTensor g 0 4 :=
     iteratedCovGrad (I := I) g 0 2 2 W
-  let A : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 4 2 Φ D₂
-  let Y₁ : SmoothCcTensor g 0 3 :=
-    operatorFieldApply (I := I) (M := M) g 4 3
+  let A : Integration.L2.SmoothSections.SmoothCcTensor g 0 2 :=
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Φ D₂
+  let Y₁ : Integration.L2.SmoothSections.SmoothCcTensor g 0 3 :=
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 3
       (covGrad (I := I) (M := M) g 4 2 Φ) D₂
-  let Y₀ : SmoothCcTensor g 0 3 :=
-    operatorFieldApply (I := I) (M := M) g 5 3
-      (slotExtend (I := I) (M := M) g 4 2 Φ)
+  let Y₀ : Integration.L2.SmoothSections.SmoothCcTensor g 0 3 :=
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 5 3
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 4 2 Φ)
       (covGrad (I := I) (M := M) g 0 4 D₂)
-  let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖
+  let x : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖
+  let y : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖
   let C₂ : ℝ := h2CovsumC K₀
   let C₃ : ℝ := h3CovsumC K₀ K₁
   let d : ℝ := Module.finrank ℝ E
@@ -101,7 +98,7 @@ theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
     rw [show (1 : ℕ) = 0 + 1 from rfl,
       oneMinusConnLapSmoothIter_succ,
       oneMinusConnLapSmoothIter_zero,
-      SmoothCcTensor.norm_toL2] at heven
+      Integration.L2.SmoothSections.SmoothCcTensor.norm_toL2] at heven
     rw [show (((2 * (0 + 1) : ℕ) : ℝ)) = 2 by norm_num] at heven
     simpa only [L, x, Nat.reduceMul, Nat.cast_ofNat,
       norm_ccHs_eq_smoothHs] using heven.symm
@@ -113,7 +110,7 @@ theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
         ‖covGrad (I := I) (M := M) g 0 2 L‖ ^ 2 := by
       simpa only [y, L, Nat.reduceMul, Nat.reduceAdd, Nat.cast_ofNat,
         norm_ccHs_eq_smoothHs, oneMinusConnLapSmoothIter_succ,
-        oneMinusConnLapSmoothIter_zero, SmoothCcTensor.norm_toL2] using hodd
+        oneMinusConnLapSmoothIter_zero, Integration.L2.SmoothSections.SmoothCcTensor.norm_toL2] using hodd
     apply (sq_le_sq₀ (norm_nonneg _) hy).mp
     rw [hodd']
     exact le_add_of_nonneg_left (sq_nonneg _)
@@ -151,7 +148,7 @@ theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
     exact h.trans (mul_le_mul_of_nonneg_left hD₂ hB₁)
   have hslot : ∀ p : M,
       riemannianFiberNormSq (I := I) (M := M) g 5 3 p
-          ((slotExtend (I := I) (M := M) g 4 2 Φ).toSection p) ≤
+          ((DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 4 2 Φ).toSection p) ≤
         (sd * B₀) ^ 2 := by
     intro p
     rw [riemannianFiberNormSq_slotExtend_eq (I := I) (M := M) g 4 2 Φ p]
@@ -165,7 +162,7 @@ theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
   have hY₀ : ‖Y₀‖ ≤ (sd * B₀) * (C₃ * y) := by
     have h := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g 5 3
-      (slotExtend (I := I) (M := M) g 4 2 Φ)
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 4 2 Φ)
       (covGrad (I := I) (M := M) g 0 4 D₂)
       (sd * B₀) (mul_nonneg hsd hB₀) hslot
     exact h.trans (mul_le_mul_of_nonneg_left hD₃
@@ -173,21 +170,21 @@ theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
   have hgradA :
       covGrad (I := I) (M := M) g 0 2 A = Y₁ + Y₀ := by
     dsimp only [A, Y₁, Y₀]
-    exact covGrad_operatorFieldApply_eq (I := I) (M := M) g 4 2 Φ D₂
+    exact DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.covGrad_operatorFieldApply_eq (I := I) (M := M) g 4 2 Φ D₂
   have hsplit := oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
     (I := I) (M := M) g 0 2 L A
   change tensorL2Inner (I := I) (M := M) g 0 2 V.toFun A.toFun = _ at hsplit
   have hadd := tensorL2Inner_add_right (I := I) (M := M) g 0 3
     (covGrad (I := I) (M := M) g 0 2 L).toFun Y₁.toFun Y₀.toFun
-    (SmoothCcTensor.integrable_inner_cross (I := I) (M := M)
+    (Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross (I := I) (M := M)
       (covGrad (I := I) (M := M) g 0 2 L) Y₁)
-    (SmoothCcTensor.integrable_inner_cross (I := I) (M := M)
+    (Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross (I := I) (M := M)
       (covGrad (I := I) (M := M) g 0 2 L) Y₀)
-  rw [hgradA, SmoothCcTensor.toFun_add, hadd] at hsplit
+  rw [hgradA, Integration.L2.SmoothSections.SmoothCcTensor.toFun_add, hadd] at hsplit
   have hp₀ :
       |tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun| ≤
         x * (B₀ * (C₂ * x)) := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M) L A]
+    rw [← Integration.L2.SmoothSections.SmoothCcTensor.inner_def (I := I) (M := M) L A]
     exact (abs_real_inner_le_norm L A).trans (by
       rw [hL]
       exact mul_le_mul_of_nonneg_left hA hx)
@@ -195,7 +192,7 @@ theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
       |tensorL2Inner (I := I) (M := M) g 0 3
           (covGrad (I := I) (M := M) g 0 2 L).toFun Y₁.toFun| ≤
         y * (B₁ * (C₂ * x)) := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M)
+    rw [← Integration.L2.SmoothSections.SmoothCcTensor.inner_def (I := I) (M := M)
       (covGrad (I := I) (M := M) g 0 2 L) Y₁]
     exact (abs_real_inner_le_norm
       (covGrad (I := I) (M := M) g 0 2 L) Y₁).trans
@@ -204,7 +201,7 @@ theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
       |tensorL2Inner (I := I) (M := M) g 0 3
           (covGrad (I := I) (M := M) g 0 2 L).toFun Y₀.toFun| ≤
         y * ((sd * B₀) * (C₃ * y)) := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M)
+    rw [← Integration.L2.SmoothSections.SmoothCcTensor.inner_def (I := I) (M := M)
       (covGrad (I := I) (M := M) g 0 2 L) Y₀]
     exact (abs_real_inner_le_norm
       (covGrad (I := I) (M := M) g 0 2 L) Y₀).trans

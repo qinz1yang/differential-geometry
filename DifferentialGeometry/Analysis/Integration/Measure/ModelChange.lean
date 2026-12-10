@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
 @[expose] public section
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open scoped _root_.Manifold ContDiff
 
@@ -23,12 +23,12 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_transContinuousLinearEquiv
     (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) :
-    riemannianVolumeMeasure
+    Riemannian.riemannianVolumeMeasure
         (I := I.transContinuousLinearEquiv e) (M := M) (g.transContinuousLinearEquiv e) =
-      riemannianVolumeMeasure (I := I) (M := M) g := by
+      Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
   rw [SmoothRiemannianMetric.transContinuousLinearEquiv, riemannianVolumeMeasure_pullback_cross]
   exact MeasureTheory.Measure.map_id
 
 end
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

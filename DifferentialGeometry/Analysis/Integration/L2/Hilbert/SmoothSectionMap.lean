@@ -10,15 +10,14 @@ public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 
 noncomputable section
 
-open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold MeasureTheory Set Filter Bundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2
 
-open DifferentialGeometry.Integral.Measure
+namespace Hilbert
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -37,18 +36,18 @@ section SimpLemmas
 variable [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
-theorem toL2_sub (S T : SmoothCcTensor g r s) :
-    (toL2 (g := g) (r := r) (s := s)) (S - T) =
-      (toL2 (g := g) (r := r) (s := s)) S -
-        (toL2 (g := g) (r := r) (s := s)) T :=
+theorem _root_.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2_sub (S T : SmoothSections.SmoothCcTensor g r s) :
+    (SmoothSections.SmoothCcTensor.toL2 (g := g) (r := r) (s := s)) (S - T) =
+      (SmoothSections.SmoothCcTensor.toL2 (g := g) (r := r) (s := s)) S -
+        (SmoothSections.SmoothCcTensor.toL2 (g := g) (r := r) (s := s)) T :=
   ContinuousLinearMap.map_sub _ _ _
 
 end SimpLemmas
 
 end SmoothCcTensor
 
-end L2
-end Integral
-end DifferentialGeometry
+end Hilbert
+
+end DifferentialGeometry.Analysis.Integration.L2
 
 end

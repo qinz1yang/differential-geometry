@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.DimensionTwo
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -26,8 +26,8 @@ theorem hasPositiveSectionalCurvature_of_forall_metricScalarAt_pos_of_finrank_eq
   intro x v w hvw
   have hpos := sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
     (I := I) g hdim x (hscalar x) v w hvw
-  rw [sectionalCurvature_eq_metricRm04StandardAt_div (I := I) g x v w] at hpos
+  rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div (I := I) g x v w] at hpos
   exact (div_pos_iff_of_pos_right
     (DifferentialGeometry.Geometry.gram_determinant_pos (I := I) g x v w hvw)).mp hpos
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.DimensionTwo

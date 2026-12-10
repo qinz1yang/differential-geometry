@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Boundary.SurfaceMeasure
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
@@ -30,19 +30,19 @@ private local instance instMeasurableSpaceM : MeasurableSpace M := borel M
 private local instance instBorelSpaceM : BorelSpace M := ⟨rfl⟩
 local instance instMeasurableSpaceBoundary :
     MeasurableSpace
-      (BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) :=
+      (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) :=
   borel _
 private local instance instBorelSpaceBoundary :
     BorelSpace
-      (BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) := ⟨rfl⟩
+      (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) := ⟨rfl⟩
 
 def boundaryRestrict (u : M → ℝ) :
-    BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M → ℝ :=
+    DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M → ℝ :=
   fun x => u (x : M)
 
 omit [IsManifold (𝓡∂ n) ∞ M] in
 @[simp] lemma boundaryRestrict_apply (u : M → ℝ)
-    (x : BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) :
+    (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) :
     boundaryRestrict (n := n) (M := M) u x = u (x : M) := rfl
 
 omit [IsManifold (𝓡∂ n) ∞ M] in
@@ -72,7 +72,7 @@ theorem boundaryRestrict_aestronglyMeasurable
 
 instance instCompactSpaceBoundaryManifold [CompactSpace M] :
     CompactSpace
-      (BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) := by
+      (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) := by
   have hOne : (∞ : WithTop ℕ∞) ≠ 0 := by
     intro h
     have h' : ((⊤ : ℕ∞) : WithTop ℕ∞) = ((0 : ℕ∞) : WithTop ℕ∞) := h
@@ -179,12 +179,12 @@ theorem boundaryRestrict_eLpNorm_le_of_continuous
       (boundaryRestrict_aestronglyMeasurable (n := n) (M := M) g hu) hC⟩
 
 def boundaryTrace (u : M → ℝ) :
-    BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M → ℝ :=
+    DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M → ℝ :=
   boundaryRestrict (n := n) (M := M) u
 
 omit [IsManifold (𝓡∂ n) ∞ M] in
 @[simp] lemma boundaryTrace_apply (u : M → ℝ)
-    (x : BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) :
+    (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) :
     boundaryTrace (n := n) (M := M) u x = u (x : M) := rfl
 
 omit [IsManifold (𝓡∂ n) ∞ M] in
@@ -196,7 +196,7 @@ omit [IsManifold (𝓡∂ n) ∞ M] in
 theorem boundaryTrace_eq_restrict_of_continuous
     {u : M → ℝ} :
     boundaryTrace (n := n) (M := M) u =
-      fun x : BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M =>
+      fun x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M =>
         u (x : M) := rfl
 
 omit [IsManifold (𝓡∂ n) ∞ M] in
@@ -338,16 +338,16 @@ theorem inclEuclidean_apply_eq_zero_of_tsupport_subset_openHalfSpace
       tsupport u ⊆ openHalfSpaceEuclid (n := n))
     (x' : EuclideanSpace ℝ (Fin (n - 1))) :
     u
-        (EuclideanHalfSpaceInstance.inclEuclidean
+        (DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean
           n x') =
       0 := by
   refine zero_on_boundary_of_tsupport_subset_openHalfSpace
     (n := n) h_support ?_
   change
-    (EuclideanHalfSpaceInstance.inclEuclidean
+    (DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean
         n x') 0 = 0
   exact
-    EuclideanHalfSpaceInstance.inclEuclidean_zero_coord
+    DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean_zero_coord
       n x'
 
 theorem inclEuclidean_apply_eq_zero_of_tsupport_subset_interiorHalfSpace
@@ -357,16 +357,16 @@ theorem inclEuclidean_apply_eq_zero_of_tsupport_subset_interiorHalfSpace
       tsupport u ⊆ interiorHalfSpaceEuclid (n := n) Ω)
     (x' : EuclideanSpace ℝ (Fin (n - 1))) :
     u
-        (EuclideanHalfSpaceInstance.inclEuclidean
+        (DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean
           n x') =
       0 := by
   refine zero_on_boundaryHyperplane_of_tsupport_subset_interiorHalfSpace
     (n := n) (Ω := Ω) (u := u) h_support ?_
   change
-    (EuclideanHalfSpaceInstance.inclEuclidean
+    (DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean
         n x') 0 = 0
   exact
-    EuclideanHalfSpaceInstance.inclEuclidean_zero_coord
+    DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean_zero_coord
       n x'
 
 theorem eLpNorm_trace_eq_zero_of_tsupport_subset_openHalfSpace
@@ -378,13 +378,13 @@ theorem eLpNorm_trace_eq_zero_of_tsupport_subset_openHalfSpace
     eLpNorm
         (fun x' : EuclideanSpace ℝ (Fin (n - 1)) =>
           u
-            (EuclideanHalfSpaceInstance.inclEuclidean
+            (DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean
               n x'))
         p μ = 0 := by
   have h_zero :
       (fun x' : EuclideanSpace ℝ (Fin (n - 1)) =>
         u
-          (EuclideanHalfSpaceInstance.inclEuclidean
+          (DifferentialGeometry.Geometry.Boundary.Model.inclEuclidean
             n x')) =
       (fun _ : EuclideanSpace ℝ (Fin (n - 1)) => (0 : ℝ)) :=
     funext fun x' =>

@@ -12,23 +12,23 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Bundle Manifold TopologicalSpace DifferentialGeometry.Tensor0SBundle
+open Set Function Filter Bundle Manifold TopologicalSpace DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.OpenMetricConvergenceData
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : Nat → Nat}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
-namespace OpenMetricConvergenceData
+
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem metric_convergence
@@ -38,19 +38,19 @@ theorem metric_convergence
       SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
-    (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
+    (hD : X.D = Analysis.TimeInterval.RealTimeInterval.openInterval a b t₀ ht₀)
     (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀) :
-    MetricInnerPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
+    Foundations.MetricInnerPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
   intro t ht x v w
   have htOpen : t ∈ Set.Ioo a b := by
-    simpa only [hD, RealTimeInterval.openInterval] using ht
-  obtain ⟨n, hn⟩ := RealTimeInterval.exists_window_nhds ht₀ htOpen
-  have htWin : t ∈ RealTimeInterval.openWindow a b t₀ n :=
+    simpa only [hD, Analysis.TimeInterval.RealTimeInterval.openInterval] using ht
+  obtain ⟨n, hn⟩ := Analysis.TimeInterval.RealTimeInterval.exists_window_nhds ht₀ htOpen
+  have htWin : t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n :=
     mem_of_mem_nhds hn
-  simp only [Function.comp_apply, PointedCGHMaps.compSubseq_map]
+  simp only [Function.comp_apply, Foundations.PointedCGHMaps.compSubseq_map]
   convert FlowMetricConvergenceData.metric_convergence_at (I := I) Φ R bf hsrc
-    (RealTimeInterval.openWindowLeft a t₀ n)
-    (RealTimeInterval.openWindowRight b t₀ n)
+    (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+    (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n)
     (OpenMetricConvergenceData.atWindow Φ co n) htWin x v w using 1
   · funext k
     rfl
@@ -64,27 +64,27 @@ theorem ricci_convergence
     {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
-    (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
+    (hD : X.D = Analysis.TimeInterval.RealTimeInterval.openInterval a b t₀ ht₀)
     (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (cLow : Nat → Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real,
-        t ∈ RealTimeInterval.openWindow a b t₀ n →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-                sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-                sourceDomCharted (I := I) Φ k
+        t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n →
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -92,21 +92,21 @@ theorem ricci_convergence
         letI : IsManifold I ∞ P.M := P.smooth
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real),
-        t ∈ RealTimeInterval.openWindow a b t₀ n →
+        t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
-    MetricRicciPullbackTendsto (I := I)
+    Foundations.MetricRicciPullbackTendsto (I := I)
       (Φ.compSubseq co.φ co.strictMono) co.gInf := by
   intro t ht x v w
   have htOpen : t ∈ Set.Ioo a b := by
-    simpa only [hD, RealTimeInterval.openInterval] using ht
-  obtain ⟨n, hn⟩ := RealTimeInterval.exists_window_nhds ht₀ htOpen
-  have htWin : t ∈ RealTimeInterval.openWindow a b t₀ n :=
+    simpa only [hD, Analysis.TimeInterval.RealTimeInterval.openInterval] using ht
+  obtain ⟨n, hn⟩ := Analysis.TimeInterval.RealTimeInterval.exists_window_nhds ht₀ htOpen
+  have htWin : t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n :=
     mem_of_mem_nhds hn
   convert FlowMetricConvergenceData.ricci_convergence_at (I := I) Φ R bf hsrc htgt
-      (RealTimeInterval.openWindowLeft a t₀ n)
-      (RealTimeInterval.openWindowRight b t₀ n) (cLow n) (hcLow n)
+      (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+      (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n) (cLow n) (hcLow n)
       (fun k s hs ↦ hbound n k s hs) (fun q ↦ hcovTail n q)
       (OpenMetricConvergenceData.atWindow Φ co n) htWin x v w using 1
   all_goals rfl
@@ -118,27 +118,27 @@ theorem scalar_convergence
       SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
-    (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
+    (hD : X.D = Analysis.TimeInterval.RealTimeInterval.openInterval a b t₀ ht₀)
     (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (cLow : Nat → Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real,
-        t ∈ RealTimeInterval.openWindow a b t₀ n →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-                sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-                sourceDomCharted (I := I) Φ k
+        t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n →
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -146,11 +146,11 @@ theorem scalar_convergence
         letI : IsManifold I ∞ P.M := P.smooth
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real),
-        t ∈ RealTimeInterval.openWindow a b t₀ n →
+        t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
-    FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
+    Foundations.FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
       (fun k t x ↦
         letI : TopologicalSpace (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).topology
@@ -179,15 +179,15 @@ theorem scalar_convergence
         metricScalarAt (I := I) (co.gInf t) x) := by
   intro t ht x
   have htOpen : t ∈ Set.Ioo a b := by
-    simpa only [hD, RealTimeInterval.openInterval] using ht
-  obtain ⟨n, hn⟩ := RealTimeInterval.exists_window_nhds ht₀ htOpen
-  have htWin : t ∈ RealTimeInterval.openWindow a b t₀ n :=
+    simpa only [hD, Analysis.TimeInterval.RealTimeInterval.openInterval] using ht
+  obtain ⟨n, hn⟩ := Analysis.TimeInterval.RealTimeInterval.exists_window_nhds ht₀ htOpen
+  have htWin : t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n :=
     mem_of_mem_nhds hn
-  simpa only [Function.comp_apply, PointedCGHMaps.compSubseq, PointedCGHMaps.map,
+  simpa only [Function.comp_apply, Foundations.PointedCGHMaps.compSubseq, Foundations.PointedCGHMaps.map,
     OpenMetricConvergenceData.atWindow] using
     FlowMetricConvergenceData.scalar_convergence_at (I := I) Φ R bf hsrc htgt
-      (RealTimeInterval.openWindowLeft a t₀ n)
-      (RealTimeInterval.openWindowRight b t₀ n) (cLow n) (hcLow n)
+      (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+      (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n) (cLow n) (hcLow n)
       (fun k s hs ↦ hbound n k s hs) (fun q ↦ hcovTail n q)
       (OpenMetricConvergenceData.atWindow Φ co n) htWin x
 
@@ -198,27 +198,27 @@ theorem ricNorm_convergence
       SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b)
-    (hD : X.D = RealTimeInterval.openInterval a b t₀ ht₀)
+    (hD : X.D = Analysis.TimeInterval.RealTimeInterval.openInterval a b t₀ ht₀)
     (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (cLow : Nat → Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real,
-        t ∈ RealTimeInterval.openWindow a b t₀ n →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-                sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-                sourceDomCharted (I := I) Φ k
+        t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n →
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -226,11 +226,11 @@ theorem ricNorm_convergence
         letI : IsManifold I ∞ P.M := P.smooth
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real),
-        t ∈ RealTimeInterval.openWindow a b t₀ n →
+        t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
-    FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
+    Foundations.FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
       (fun k t x ↦
         letI : TopologicalSpace (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).topology
@@ -246,7 +246,7 @@ theorem ricNorm_convergence
           (X.term ((subseq ∘ co.φ) k)).sigmaCompact
         letI : T2Space (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).t2
-        DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+        DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
           (X.term ((subseq ∘ co.φ) k)).S t x)
       (fun t x ↦
         letI : TopologicalSpace P.M := P.topology
@@ -261,19 +261,19 @@ theorem ricNorm_convergence
           (metricRicci (I := I) (co.gInf t) x)) := by
   intro t ht x
   have htOpen : t ∈ Set.Ioo a b := by
-    simpa only [hD, RealTimeInterval.openInterval] using ht
-  obtain ⟨n, hn⟩ := RealTimeInterval.exists_window_nhds ht₀ htOpen
-  have htWin : t ∈ RealTimeInterval.openWindow a b t₀ n :=
+    simpa only [hD, Analysis.TimeInterval.RealTimeInterval.openInterval] using ht
+  obtain ⟨n, hn⟩ := Analysis.TimeInterval.RealTimeInterval.exists_window_nhds ht₀ htOpen
+  have htWin : t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n :=
     mem_of_mem_nhds hn
-  simpa only [Function.comp_apply, PointedCGHMaps.compSubseq, PointedCGHMaps.map,
+  simpa only [Function.comp_apply, Foundations.PointedCGHMaps.compSubseq, Foundations.PointedCGHMaps.map,
     OpenMetricConvergenceData.atWindow] using
     FlowMetricConvergenceData.ricNorm_convergence_at (I := I) Φ R bf hsrc htgt
-      (RealTimeInterval.openWindowLeft a t₀ n)
-      (RealTimeInterval.openWindowRight b t₀ n) (cLow n) (hcLow n)
+      (Analysis.TimeInterval.RealTimeInterval.openWindowLeft a t₀ n)
+      (Analysis.TimeInterval.RealTimeInterval.openWindowRight b t₀ n) (cLow n) (hcLow n)
       (fun k s hs ↦ hbound n k s hs) (fun q ↦ hcovTail n q)
       (OpenMetricConvergenceData.atWindow Φ co n) htWin x
 
-end OpenMetricConvergenceData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.OpenMetricConvergenceData

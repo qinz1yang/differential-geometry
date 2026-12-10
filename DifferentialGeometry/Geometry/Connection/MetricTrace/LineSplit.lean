@@ -10,11 +10,11 @@ open DifferentialGeometry.Geometry.Curvature
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RSTensor
+namespace DifferentialGeometry.Geometry.Connection.MetricTrace
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,7 +30,7 @@ theorem trace_eq_line_add
     (Z : TangentSpace I x)
     (V : ι → TangentSpace I x)
     (H :
-      Tensor0SSpace
+      TensorField.Tensor0SSpace
         (𝕜 := Real) (E := E) (H := Hm)
         (I := I) (M := M) 2 x)
     (hZ : 0 < g.inner x Z Z)
@@ -145,7 +145,7 @@ theorem trace_eq_line_add
   have hspan : Submodule.span ℝ (Set.range V) =
       LinearMap.BilinForm.orthogonal b (Submodule.span ℝ {Z}) :=
     Submodule.eq_of_le_of_finrank_eq hVle (hVdim.trans hWdim.symm)
-  obtain ⟨basis, hbasisON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hbasisON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   have htraceON : metricTracePair0SAt (I := I) g H =
       ∑ i, Hb (basis i) (basis i) := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
@@ -160,4 +160,4 @@ theorem trace_eq_line_add
 
 end
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.Connection.MetricTrace

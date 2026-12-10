@@ -21,7 +21,7 @@ namespace Curvature
 
 open scoped BigOperators _root_.Manifold ContDiff
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -94,7 +94,7 @@ theorem riemann_quad_le [BoundarylessManifold I M]
             (Real.sqrt (g.inner q V V)) ^ 2 := by ring
       _ = g.inner q J J * g.inner q V V := by
         rw [Real.sq_sqrt hJJ, Real.sq_sqrt hVV]
-  have hCS := abs_apply_le_sqrt_normSq0S
+  have hCS := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S
     (I := I) g q 4 basis hON
     (metricRm04At (I := I) (M := M) g q)
     (vec4 (I := I) J V V J)
@@ -152,18 +152,18 @@ theorem riemannOp_sq_le
     exact mul_nonneg
       (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
       (sq_nonneg _)
-  rw [DifferentialGeometry.Geometry.Riemannian.inner_self_eq_sum_sq
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq
     (I := I) g q hcard basis hON Rv]
   calc
     (∑ i : Idx, (g.inner q (basis i) Rv) ^ 2) <=
         ∑ _i : Idx, B ^ 2 := by
       apply Finset.sum_le_sum
       intro i _hi
-      have hCS := abs_apply_le_sqrt_normSq0S
+      have hCS := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S
         (I := I) g q 4 basis hON
         (metricRm04At (I := I) (M := M) g q)
         (vec4 (I := I) J V V (basis i))
-      have hprod := Riemannian.VolumeComparison.prod_sqrt_gInner_vec4_le
+      have hprod := Comparison.Volume.Radial.prod_sqrt_gInner_vec4_le
         (I := I) g basis hON J V i
       have habs : |g.inner q (basis i) Rv| <= B := by
         rw [← eq_inner (I := I) g q J V (basis i)]
@@ -199,12 +199,12 @@ theorem sqrt_inner_riemannOp_le [BoundarylessManifold I M]
       Real.sqrt (normSq0S g x 4 (metricRm04At g x)) *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) * Real.sqrt (g.inner x u u) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
   let V := riemannOp (leviCivitaConnection g) x v w u
-  have h := abs_apply_le_sqrt_normSq0S g x 4 basis hON (metricRm04At g x) (vec4 v w u V)
+  have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S g x 4 basis hON (metricRm04At g x) (vec4 v w u V)
   have he : metricRm04At g x (vec4 v w u V) = g.inner x V V :=
     (metricRm04StandardAt_apply g x v w u V).symm.trans
-      (DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp g x v w u V)
+      (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp g x v w u V)
   rw [he, abs_of_nonneg (DifferentialGeometry.metric_inner_self_nonneg g x V)] at h
   have hp : (∏ a : Fin 4, Real.sqrt (g.inner x (vec4 v w u V a) (vec4 v w u V a))) =
       Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) *
@@ -225,7 +225,7 @@ end DifferentialGeometry
 namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped _root_.Manifold ContDiff
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -258,7 +258,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped BigOperators _root_.Manifold ContDiff
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -281,10 +281,10 @@ theorem normSq0S_metricRm04At_le_of_riemannOp_norm_le
   let _ : CompleteSpace E := inferInstance
   classical
   have hC' : 0 ≤ C := hC
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g z
-  have hinv : MetricInverseInBasis (I := I) g z basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I z)))) :=
-    metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g z
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g z basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I z)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hbound : ∀ v : Fin 4 → TangentSpace I z,
       |metricRm04At (I := I) g z v| ≤
         C * ∏ k, Real.sqrt (g.inner z (v k) (v k)) := by
@@ -292,7 +292,7 @@ theorem normSq0S_metricRm04At_le_of_riemannOp_norm_le
     have heq : metricRm04At (I := I) g z v =
         g.inner z (v 3)
           (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2)) := by
-      erw [← DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
+      erw [← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
         (v 0) (v 1) (v 2) (v 3)]
       change metricRm04At (I := I) g z v =
         metricRm04At (I := I) g z (vec4 (v 0) (v 1) (v 2) (v 3))
@@ -308,7 +308,7 @@ theorem normSq0S_metricRm04At_le_of_riemannOp_norm_le
             Real.sqrt (g.inner z
               (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2))
               (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2))) :=
-            Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _
+            DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _
       _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
             (C * Real.sqrt (g.inner z (v 0) (v 0)) *
               Real.sqrt (g.inner z (v 1) (v 1)) *
@@ -318,10 +318,10 @@ theorem normSq0S_metricRm04At_le_of_riemannOp_norm_le
       _ = C * ∏ k : Fin 4, Real.sqrt (g.inner z (v k) (v k)) := by
             rw [Fin.prod_univ_four]
             ring
-  have hsum := DifferentialGeometry.Tensor.sum_sq_basisEval_le_of_apply_le_of_orthonormal
+  have hsum := DifferentialGeometry.Analysis.Multilinear.Norm.sum_sq_basisEval_le_of_apply_le_of_orthonormal
     (E := TangentSpace I z) (ι := Fin (Module.finrank ℝ (TangentSpace I z)))
     basis (g.inner z) hON (metricRm04At (I := I) g z) hbound
-  rw [normSq0S_identity_eq_sum_sq (I := I) g z 4 basis hinv
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g z 4 basis hinv
     (metricRm04At (I := I) g z)]
   refine le_trans hsum ?_
   have hfr : Module.finrank ℝ (TangentSpace I z) = Module.finrank ℝ E := rfl

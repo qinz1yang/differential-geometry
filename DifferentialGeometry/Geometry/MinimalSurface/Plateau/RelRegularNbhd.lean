@@ -240,7 +240,7 @@ theorem relative_regular_nbhd_spine [T2Space M] {f : C(closedDisk, M)} {F : ℂ 
   obtain ⟨Ab, P, Hm, hfin, hman, hsub, hLsub, hnhds, hPc, hPm, hPfix, hHc, hH0, hH1, hHfix,
     hHm⟩ := exists_derivedNbhd_collapse A L hprep.A_finite hprep.A_manifold hLA
   obtain ⟨g, hgc, hgm, hgh, hhg⟩ := exists_continuousOn_leftInverse
-    (DifferentialGeometry.Topology.Engulfing.isCompact_space_of_finite_faces A hprep.A_finite) hprep.h_cont hprep.h_inj
+    (DifferentialGeometry.Topology.PiecewiseLinear.Approximation.isCompact_space_of_finite_faces A hprep.A_finite) hprep.h_cont hprep.h_inj
   have hrange : Set.range f = h '' L.space := hprep.range_eq
   have hNbA : h '' Ab.space ⊆ h '' A.space := image_mono hsub
   have hgNb : MapsTo g (h '' Ab.space) Ab.space := by
@@ -259,7 +259,7 @@ theorem relative_regular_nbhd_spine [T2Space M] {f : C(closedDisk, M)} {F : ℂ 
     exact image_mono hLsub
   refine ⟨h '' Ab.space, fun y => h (P (g y)), ?_, hNbA⟩
   refine IsRelRegularNbhd.of_collapse
-    ((DifferentialGeometry.Topology.Engulfing.isCompact_space_of_finite_faces Ab hfin).image_of_continuousOn (hprep.h_cont.mono hsub))
+    ((DifferentialGeometry.Topology.PiecewiseLinear.Approximation.isCompact_space_of_finite_faces Ab hfin).image_of_continuousOn (hprep.h_cont.mono hsub))
     ⟨N, Ab, h, hfin, hman, hprep.h_cont.mono hsub, hprep.h_inj.mono hsub, rfl⟩ ?_ ?_ hLN ?_ ?_ ?_
     (fun p => h (Hm (p.1, g p.2))) ?_ ?_ ?_ ?_ ?_
   · intro θ

@@ -18,7 +18,7 @@ namespace DifferentialGeometry
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-theorem IsLocalDiffeomorphAt.of_eventuallyEq
+theorem Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -70,7 +70,7 @@ theorem isLocalDiffeomorphAt_invFunOn {E F H H' M N : Type*}
     Φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source hS inter_subset_left
   have hfx : f x = Φ x := hEq hxΦ
   have hmem : f x ∈ Φ '' (Φ.source ∩ W) := ⟨x, ⟨hxΦ, hx⟩, hfx.symm⟩
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     (Φ.symm.isLocalDiffeomorphAt _ _ ∞ (show f x ∈ Φ.target from hfx ▸ Φ.map_source hxΦ))
   filter_upwards [hT.mem_nhds hmem] with y hy
   obtain ⟨a, ⟨ha, haW⟩, rfl⟩ := hy
@@ -80,7 +80,7 @@ theorem isLocalDiffeomorphAt_invFunOn {E F H H' M N : Type*}
   rw [e1]
   exact (Φ.left_inv ha).symm
 
-theorem OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn
+theorem Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -96,7 +96,7 @@ theorem OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn
      contMDiffOn_toFun := he,
      contMDiffOn_invFun := he' }, hx, fun _ _ => rfl⟩
 
-theorem IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+theorem Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -168,7 +168,7 @@ theorem IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       exact hinj h1 hzU (by rw [hg_of ⟨hloc.localInverse z, hzU, hrep⟩, hrep])
     exact (heq.contMDiffAt_iff.mpr hloc.contMDiffAt_localInverse).contMDiffWithinAt
 
-theorem IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+theorem Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -218,7 +218,7 @@ theorem isLocalDiffeomorphAt_of_partialDiffeomorph_comp_eq {E E' E'' H H' H'' X 
   have h2 : IsLocalDiffeomorphAt I K ∞ c (A.symm (A p)) := by
     rw [e]
     exact c.isLocalDiffeomorphAt _ _ _ hpc
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (h1.comp _ _ h2)
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (h1.comp _ _ h2)
   have hopen : IsOpen (A.target ∩ A.symm ⁻¹' c.source) :=
     A.toOpenPartialHomeomorph.isOpen_inter_preimage_symm c.open_source
   have hmem : A p ∈ A.target ∩ A.symm ⁻¹' c.source := by

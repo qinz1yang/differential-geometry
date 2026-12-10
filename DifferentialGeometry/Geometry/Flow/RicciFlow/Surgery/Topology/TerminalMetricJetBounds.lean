@@ -65,10 +65,11 @@ section
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -78,7 +79,7 @@ theorem IncomingSlab.metric_inner_bounds_on_tail
     (G : P.IncomingSlab a s) {c K : ℝ} (hc : c ∈ Ico a s) (hK : 0 ≤ K)
     (U : Set P.Carrier)
     (hcurv : ∀ y ∈ U, ∀ t ∈ Ico c s, G.riemannNorm t y ≤ K) :
-    ∀ t ∈ Ico c s, ∀ y ∈ U, ∀ v : TangentSpace ThreeModel y,
+    ∀ t ∈ Ico c s, ∀ y ∈ U, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       Real.exp (-(18 * K * (s - c))) * (G.flow.metric c).inner y v v ≤
           (G.flow.metric t).inner y v v ∧
         (G.flow.metric t).inner y v v ≤
@@ -92,15 +93,15 @@ theorem IncomingSlab.metric_inner_bounds_on_tail
     have he := Real.sq_sqrt hn
     change Real.sqrt (normSq0S (G.flow.metric r) y 4 (G.flow.rm04 r y)) ≤ K at hb
     nlinarith [Real.sqrt_nonneg (normSq0S (G.flow.metric r) y 4 (G.flow.rm04 r y))]
-  have hcmp := metric_inner_exp_bounds_of_curvature_bound G.flow G.equation
+  have hcmp := RicciFlow.metric_inner_exp_bounds_of_curvature_bound G.flow G.equation
     (a := c) (b := t) (C := K ^ 2)
     (fun r hr => ⟨hc.1.trans hr.1, hr.2.trans_lt ht.2⟩)
     (fun r hr => ⟨hc.1.trans_lt hr.1, hr.2.trans ht.2⟩)
     y hsq ⟨ht.1, le_rfl⟩ ⟨le_rfl, ht.1⟩ v
-  have heq : 2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (K ^ 2) * |t - c| =
+  have heq : 2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt (K ^ 2) * |t - c| =
       18 * K * (t - c) := by
     rw [Real.sqrt_sq hK, abs_of_nonneg (sub_nonneg.mpr ht.1)]
-    norm_num [ThreeSpace]
+    norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [heq] at hcmp
   have htime : 18 * K * (t - c) ≤ 18 * K * (s - c) :=
     mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le c) (by positivity)
@@ -113,7 +114,7 @@ theorem IncomingSlab.metric_inner_bounds_on_tail
 theorem IncomingSlab.exists_terminalRegular_metric_bounds
     (G : P.IncomingSlab a s) {x : P.Carrier} (hx : x ∈ G.terminalRegularRegion) :
     ∃ (U : Set P.Carrier) (c K : ℝ), IsOpen U ∧ x ∈ U ∧ c ∈ Ico a s ∧ 0 ≤ K ∧
-      ∀ t ∈ Ico c s, ∀ y ∈ U, ∀ v : TangentSpace ThreeModel y,
+      ∀ t ∈ Ico c s, ∀ y ∈ U, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         Real.exp (-(18 * K * (s - c))) * (G.flow.metric c).inner y v v ≤
             (G.flow.metric t).inner y v v ∧
           (G.flow.metric t).inner y v v ≤
@@ -121,7 +122,7 @@ theorem IncomingSlab.exists_terminalRegular_metric_bounds
   obtain ⟨U, hU, hxU, c, hc, K, hK, hcurv⟩ := hx
   exact ⟨U, c, K, hU, hxU, hc, hK, G.metric_inner_bounds_on_tail hc hK U hcurv⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 end
 end
 
@@ -133,29 +134,30 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.RicciFlow.Estimates.Shi.Derivatives
   (shi_local_curvDerivNorm_terminal_of_solution_jets)
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_riemannianClosedBall_subset_open
     (g : P.Metric) {O : Set P.Carrier} (hO : IsOpen O) {x : P.Carrier} (hx : x ∈ O) :
     ∃ r : ℝ, 0 < r ∧ riemannianClosedBallOf g x r ⊆ O := by
-  let _ : RiemannianBundle (fun y : P.Carrier => TangentSpace ThreeModel y) :=
+  let _ : RiemannianBundle (fun y : P.Carrier => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :=
     ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace
-      (fun y : P.Carrier => TangentSpace ThreeModel y) :=
+  let _ : IsContinuousRiemannianBundle DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+      (fun y : P.Carrier => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   let _ : PseudoEMetricSpace P.Carrier :=
-    PseudoEMetricSpace.ofRiemannianMetric ThreeModel P.Carrier
+    PseudoEMetricSpace.ofRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier
   obtain ⟨ε, hε, hball⟩ := EMetric.mem_nhds_iff.mp (hO.mem_nhds hx)
   obtain ⟨r, -, hr, hrε⟩ := ENNReal.lt_iff_exists_real_btwn.mp hε
   refine ⟨r, ENNReal.ofReal_pos.mp hr, ?_⟩
@@ -172,7 +174,7 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
       IsOpen U ∧ x ∈ U ∧ IsCompact (closure U) ∧ closure U ⊆ G.terminalRegularRegion ∧
       c ∈ Ico a s ∧ (∀ m, 0 ≤ C m) ∧
       ∀ m : ℕ, ∀ t ∈ Ico c s, ∀ y ∈ U,
-        curvDerivNorm m (G.flow.metric t) y ≤ C m := by
+        CurvatureOperator.Derivatives.curvDerivNorm m (G.flow.metric t) y ≤ C m := by
   obtain ⟨O, hO, hxO, t₀, ht₀, K, hK, hcurv⟩ := hx
   obtain ⟨t₁, ht₀₁, ht₁s⟩ := exists_between ht₀.2
   obtain ⟨c, ht₁c, hcs⟩ := exists_between ht₁s
@@ -204,7 +206,7 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
     · exact isClosed_le (continuous_riemannianEDist (G.flow.metric t₁) x) continuous_const
   have hclosureO : closure U ⊆ O := hclosureball.trans hballO
   let C : ℕ → ℝ := fun m =>
-    shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (s - t₁)) R * K₁ /
+    RicciFlow.shiLocalUniformBound (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) m (K₁ * (s - t₁)) R * K₁ /
       Real.sqrt (c - t₁) ^ m
   refine ⟨U, c, C, hU, hxU, isClosed_closure.isCompact, ?_,
     ⟨hat₁.le.trans ht₁c.le, hcs⟩, ?_, ?_⟩
@@ -212,14 +214,14 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
     exact ⟨O, hO, hclosureO hy, t₀, ht₀, K, hK, hcurv⟩
   · intro m
     exact div_nonneg
-      (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK₁.le)
+      (mul_nonneg (RicciFlow.shiLocalUniformBound_nonneg _ _ _ _) hK₁.le)
       (pow_nonneg (Real.sqrt_nonneg _) _)
   · intro m t ht y hy
     have ht₁t : t₁ < t := ht₁c.trans_le ht.1
-    have hcarrier : Icc t₁ t ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier := by
+    have hcarrier : Icc t₁ t ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier := by
       intro u hu
       exact ⟨hat₁.le.trans hu.1, hu.2.trans_lt ht.2⟩
-    have hregular : Ico t₁ t ⊆ (RealTimeInterval.closedOpen a s G.lt).regular := by
+    have hregular : Ico t₁ t ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular := by
       intro u hu
       exact ⟨hat₁.trans_le hu.1, hu.2.trans ht.2⟩
     have hball : IsCompact {z : P.Carrier |
@@ -230,12 +232,12 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
     have hcurvSq : ∀ u ∈ Icc t₁ t, ∀ z : P.Carrier,
         riemannianEDistOf (G.flow.metric t₁) x z ≤
           ENNReal.ofReal (R / Real.sqrt K₁) →
-        curvDerivNormSq 0 (G.flow.metric u) z ≤ K₁ ^ 2 := by
+        CurvatureOperator.Derivatives.curvDerivNormSq 0 (G.flow.metric u) z ≤ K₁ ^ 2 := by
       intro u hu z hz
       rw [hrad] at hz
       have hzO : z ∈ O := hballO hz
       have hu' : u ∈ Ico t₀ s := ⟨ht₀₁.le.trans hu.1, hu.2.trans_lt ht.2⟩
-      have hroot : Real.sqrt (curvDerivNormSq 0 (G.flow.metric u) z) ≤ K₁ := by
+      have hroot : Real.sqrt (CurvatureOperator.Derivatives.curvDerivNormSq 0 (G.flow.metric u) z) ≤ K₁ := by
         change G.riemannNorm u z ≤ K₁
         exact (hcurv z hzO u hu').trans (by dsimp [K₁]; linarith)
       exact (Real.sqrt_le_iff.mp hroot).2
@@ -243,42 +245,43 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
         ENNReal.ofReal (R / (2 * Real.sqrt K₁)) := by
       rw [hhalf]
       exact hy.le
-    have hshi : curvDerivNorm m (G.flow.metric t) y ≤
-        shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (t - t₁)) R * K₁ /
+    have hshi : CurvatureOperator.Derivatives.curvDerivNorm m (G.flow.metric t) y ≤
+        RicciFlow.shiLocalUniformBound (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) m (K₁ * (t - t₁)) R * K₁ /
           Real.sqrt (t - t₁) ^ m :=
       shi_local_curvDerivNorm_terminal_of_solution_jets G.flow G.equation
-        (by simp [ThreeSpace] : 2 ≤ Module.finrank ℝ ThreeSpace)
+        (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] : 2 ≤ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
         ht₁t hK₁ hR hcarrier hregular x hball hcurvSq m t ⟨ht₁t, le_rfl⟩ y hyhalf
     apply hshi.trans
-    change _ ≤ shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m
+    change _ ≤ RicciFlow.shiLocalUniformBound (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) m
       (K₁ * (s - t₁)) R * K₁ / Real.sqrt (c - t₁) ^ m
     have hnum :
-        shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (t - t₁)) R * K₁ ≤
-          shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (s - t₁)) R * K₁ :=
+        RicciFlow.shiLocalUniformBound (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) m (K₁ * (t - t₁)) R * K₁ ≤
+          RicciFlow.shiLocalUniformBound (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) m (K₁ * (s - t₁)) R * K₁ :=
       mul_le_mul_of_nonneg_right
-      (shiLocalUniformBound_mono (Module.finrank ℝ ThreeSpace) m hR
+      (RicciFlow.shiLocalUniformBound_mono (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) m hR
         (mul_nonneg hK₁.le (sub_pos.mpr ht₁t).le)
         (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le t₁) hK₁.le)) hK₁.le
     apply (div_le_div_of_nonneg_right hnum
       (pow_nonneg (Real.sqrt_nonneg _) m)).trans
     apply div_le_div_of_nonneg_left
-      (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK₁.le)
+      (mul_nonneg (RicciFlow.shiLocalUniformBound_nonneg _ _ _ _) hK₁.le)
       (pow_pos (Real.sqrt_pos.mpr htc) m)
     exact pow_le_pow_left₀ (Real.sqrt_nonneg _)
       (Real.sqrt_le_sqrt (sub_le_sub_right ht.1 t₁)) m
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 end
 end
 
 noncomputable section
 
 open Bundle Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -290,37 +293,37 @@ theorem IncomingSlab.metric_jet_bounds_of_curvature_derivative_tail
     (hequiv : ∀ t ∈ Ico c s, MetricUniformEquivalentOn U gRef (G.flow.metric t) B)
     (N : ℕ) (A : ℕ → ℝ)
     (hcurv : ∀ m ≤ N, ∀ t ∈ Ico c s, ∀ x ∈ U,
-      curvDerivNorm m (G.flow.metric t) x ≤ A m) :
+      CurvatureOperator.Derivatives.curvDerivNorm m (G.flow.metric t) x ≤ A m) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ r ≤ N, ∀ t ∈ Ico c s, ∀ x ∈ K,
       metricCovDerivNorm r (G.flow.metric t) gRef x ≤ C := by
   classical
   let gSeq : ℕ → ℝ → P.Metric := fun _ t => G.flow.metric t
   obtain ⟨KShi, hKShi, hShiOf⟩ :=
-    exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
-      (I := ThreeModel) (M := P.Carrier) N A
-  obtain ⟨initialC, hinitC, hinit⟩ := exists_metricCovDerivNorm_bound (G.flow.metric c) gRef
+    RicciFlow.exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) N A
+  obtain ⟨initialC, hinitC, hinit⟩ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.exists_metricCovDerivNorm_bound (G.flow.metric c) gRef
   have heqW : ∀ ψ ∈ Ico c s,
       MetricUniformEquivalentOnWindow U c ψ gRef gSeq (fun _ => B) := by
     intro ψ hψ i t ht
     exact hequiv t ⟨ht.1, ht.2.trans_lt hψ.2⟩
-  have hshiW : ∀ ψ ∈ Ico c s, MovingShiBoundOn U c ψ gSeq N KShi := by
+  have hshiW : ∀ ψ ∈ Ico c s, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn U c ψ gSeq N KShi := by
     intro ψ hψ
     exact hShiOf gSeq U c ψ (fun m hm i t ht x hx =>
       hcurv m hm t ⟨ht.1, ht.2.trans_lt hψ.2⟩ x hx)
   have hev : ∀ ψ ∈ Ico c s, ∀ q : ℕ, 1 ≤ q → q ≤ N →
       ∀ i : ℕ, ∀ x ∈ U, ∀ t ∈ Icc c ψ,
-        ∀ v : Fin (q + 2) → TangentSpace ThreeModel x,
-          HasDerivAt (fun r : ℝ => metricCovDeriv (gSeq i r) gRef q x v)
-            (((-2 : ℝ) • nablaRicReal gSeq gRef q i t x) v) t := by
+        ∀ v : Fin (q + 2) → TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+          HasDerivAt (fun r : ℝ => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (gSeq i r) gRef q x v)
+            (((-2 : ℝ) • DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.nablaRicReal gSeq gRef q i t x) v) t := by
     intro ψ hψ q _ _ i x _
-    exact (hevComp_of_solutions (I := ThreeModel) (β := c) (ψ := ψ) (N := q)
-      (fun _ => RealTimeInterval.closedOpen a s G.lt) (fun _ => G.flow)
+    exact (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.hevComp_of_solutions (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (β := c) (ψ := ψ) (N := q)
+      (fun _ => Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt) (fun _ => G.flow)
       (fun _ => G.equation) (fun _ _ => rfl)
       (fun _ t ht => ⟨hac.trans_le ht.1, ht.2.trans_lt hψ.2⟩)
-      (fun _ p hp V x₀ => solutionTowerSwap_regularity gRef G.flow G.equation q
-        (fun {_} ht => (RealTimeInterval.closedOpen a s G.lt).regular_isOpen.mem_nhds ht)
+      (fun _ p hp V x₀ => DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTowerSwap_regularity gRef G.flow G.equation q
+        (fun {_} ht => (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular_isOpen.mem_nhds ht)
         p hp V x₀)) i x
-  have hp := covOrder_Ico_tail hK hU hKU N B hB KShi hKShi initialC hinitC (s - c)
+  have hp := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.covOrder_Ico_tail hK hU hKU N B hB KShi hKShi initialC hinitC (s - c)
     (fun _ => B) heqW (fun _ _ => le_rfl) hshiW hev
     (fun q _ _ _ x _ => hinit q x) (fun t ht => by
       rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
@@ -332,9 +335,9 @@ theorem IncomingSlab.metric_jet_bounds_of_curvature_derivative_tail
     by_cases hr : r ≤ N
     · by_cases hr0 : r = 0
       · subst r
-        refine ⟨B * Real.sqrt (Module.finrank ℝ ThreeSpace), by positivity, ?_⟩
+        refine ⟨B * Real.sqrt (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), by positivity, ?_⟩
         intro _ t ht x hx
-        exact covOrder_zero_le (G.flow.metric t) gRef (hequiv t ht) x (hKU hx)
+        exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covOrder_zero_le (G.flow.metric t) gRef (hequiv t ht) x (hKU hx)
       · obtain ⟨C, hC⟩ := hp r (Nat.one_le_iff_ne_zero.mpr hr0) hr
         exact ⟨max C 0, le_max_right _ _, fun _ t ht x hx =>
           (hC 0 t ht x hx).trans (le_max_left _ _)⟩
@@ -353,7 +356,7 @@ theorem IncomingSlab.exists_terminalRegular_fixed_reference_metric_jets
       (∀ t ∈ Ico c s,
         MetricUniformEquivalentOn (closure V) (G.flow.metric a) (G.flow.metric t) B) ∧
       (∀ q t, t ∈ Ico c s → ∀ y ∈ closure V,
-        curvDerivNorm q (G.flow.metric t) y ≤ A q) ∧
+        CurvatureOperator.Derivatives.curvDerivNorm q (G.flow.metric t) y ≤ A q) ∧
       (∀ N r, r ≤ N → ∀ t ∈ Ico c s, ∀ y ∈ closure V,
         metricCovDerivNorm r (G.flow.metric t) (G.flow.metric a) y ≤ C N) := by
   classical
@@ -362,7 +365,7 @@ theorem IncomingSlab.exists_terminalRegular_fixed_reference_metric_jets
   obtain ⟨c, hc₀c, hcs⟩ := exists_between hc₀.2
   have hac : a < c := hc₀.1.trans_lt hc₀c
   have hcurv' : ∀ q t, t ∈ Ico c s → ∀ y ∈ U,
-      curvDerivNorm q (G.flow.metric t) y ≤ A q :=
+      CurvatureOperator.Derivatives.curvDerivNorm q (G.flow.metric t) y ≤ A q :=
     fun q t ht y hy => hcurv q t ⟨hc₀c.le.trans ht.1, ht.2⟩ y hy
   have heq := G.metric_inner_bounds_on_tail ⟨hac.le, hcs⟩ (hA 0) U
     (fun y hy t ht => hcurv' 0 t ht y hy)
@@ -375,7 +378,7 @@ theorem IncomingSlab.exists_terminalRegular_fixed_reference_metric_jets
     refine ⟨hB₁, fun y hy v => ?_⟩
     have h := heq t ht y hy v
     simpa only [B₁, Real.exp_neg] using h
-  obtain ⟨B₀, hB₀, heq₀⟩ := equivOn_compact (I := ThreeModel) isCompact_univ
+  obtain ⟨B₀, hB₀, heq₀⟩ := DifferentialGeometry.Geometry.Metric.Convergence.equivOn_compact (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) isCompact_univ
     (G.flow.metric a) (G.flow.metric c)
   have heqAll : ∀ t ∈ Ico c s,
       MetricUniformEquivalentOn U (G.flow.metric a) (G.flow.metric t) (B₀ * B₁) := by
@@ -429,4 +432,4 @@ theorem IncomingSlab.eventually_metric_jets_on_compact_regularRegion
   exact (hjets x t (ht x hxF) r hr y hyV).trans
     (Finset.single_le_sum (fun x _ => hC x) hxF)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

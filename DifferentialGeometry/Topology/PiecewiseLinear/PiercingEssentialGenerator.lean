@@ -33,8 +33,8 @@ theorem piercing_generators_of_essential_first
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') {i : ℕ} (hi : i < cnt e)
     (hess : ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).1 '' Aa e) :
-    CarriesFundamentalGroupOnto (Pg e i) (Sp e) ∧
-      CarriesFundamentalGroupOnto (Pg e i) (Tp e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i) (Sp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i) (Tp e) ∧
       ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).2 '' Bb e := by
   have hann := (piercing_annuli hprep hpack e).1
   have hgen := piercing_generators hprep hpack e
@@ -98,8 +98,8 @@ theorem exists_piercing_circle_carrying_generators
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
-    ∃ i < cnt e, CarriesFundamentalGroupOnto (Pg e i) (Sp e) ∧
-      CarriesFundamentalGroupOnto (Pg e i) (Tp e) ∧
+    ∃ i < cnt e, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i) (Sp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i) (Tp e) ∧
       ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).2 '' Bb e := by
   obtain ⟨i, hi, -, hess⟩ :=
     exists_piercing_circle_essential_in_first_annulus hprep hpack e

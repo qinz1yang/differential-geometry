@@ -15,7 +15,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
@@ -24,10 +23,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -58,10 +57,10 @@ theorem slot_eq_of_stageMap_eq {st : Fin 3} {t : S.IntTag} (ht : t ∈ Φ.stageT
   have h1 := congrArg (fun v : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) =>
     v (Sum.inl t)) h
   simp only [BoundaryStageChain.stageMap] at h1
-  change blockRestrict (Φ.stageTagsAug st) (C.E q) (Sum.inl t) =
-    blockRestrict (Φ.stageTagsAug st) (C.E p) (Sum.inl t) at h1
-  rwa [BoundaryInteriorSlots.stageTagsAug, blockRestrict_disjSum_inl ht,
-    blockRestrict_disjSum_inl ht] at h1
+  change DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTagsAug st) (C.E q) (Sum.inl t) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTagsAug st) (C.E p) (Sum.inl t) at h1
+  rwa [BoundaryInteriorSlots.stageTagsAug, DifferentialGeometry.Geometry.Metric.BlockMap.blockRestrict_disjSum_inl ht,
+    DifferentialGeometry.Geometry.Metric.BlockMap.blockRestrict_disjSum_inl ht] at h1
 
 def zeroFace (k : S.ZeroIdx) : Set W.Carrier :=
   {p | 9 / 10 * S.zeroRadius k ≤ (C.E p (Sum.inl (S.zeroTag k))).snd ∧
@@ -95,9 +94,9 @@ theorem zero_base_function {st : Fin 3} {k : S.ZeroIdx}
         (C.stageMap st p (Sum.inl (S.zeroTag k))).snd - 2 / 5 =
       ((C.E p (Sum.inl (S.zeroTag k))).fst : ℝ²) 0 /
         (C.E p (Sum.inl (S.zeroTag k))).snd - 2 / 5 := by
-  change ((blockRestrict (Φ.stageTagsAug st) (C.E p) (Sum.inl (S.zeroTag k))).fst : ℝ²) 0 /
-        (blockRestrict (Φ.stageTagsAug st) (C.E p) (Sum.inl (S.zeroTag k))).snd - 2 / 5 = _
-  rw [BoundaryInteriorSlots.stageTagsAug, blockRestrict_disjSum_inl ht]
+  change ((DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTagsAug st) (C.E p) (Sum.inl (S.zeroTag k))).fst : ℝ²) 0 /
+        (DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTagsAug st) (C.E p) (Sum.inl (S.zeroTag k))).snd - 2 / 5 = _
+  rw [BoundaryInteriorSlots.stageTagsAug, DifferentialGeometry.Geometry.Metric.BlockMap.blockRestrict_disjSum_inl ht]
 
 end BoundaryStageChain
 

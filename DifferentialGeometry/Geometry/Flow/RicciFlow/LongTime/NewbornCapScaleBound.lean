@@ -18,7 +18,7 @@ universe u
 
 theorem exists_bornCap_scale_le_four_mul :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+      ∀ {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p : (H.stageAt t).Carrier}
         (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
           (H.activeStage_mono hat) p)
@@ -26,7 +26,7 @@ theorem exists_bornCap_scale_le_four_mul :
         (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params),
         params.modelAccuracy ≤ ε₀ → 2 ≤ params.modelOrder →
         (∀ e b, ((records e).static b).hasCanonicalWindow) →
-        StandardCap.transitionEnd + 10 < params.modelRadius →
+        DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius →
         ∀ {ε C1 C2 q M s : ℝ} {Ctime : ℝ≥0}, 0 < M → q ≤ M →
         (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
           s < (v : ℝ) → (v : ℝ) < t →
@@ -38,8 +38,8 @@ theorem exists_bornCap_scale_le_four_mul :
         Ctime * M * ((t : ℝ) - s) ≤ 1 / 2 →
         ∀ (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc)
           (hl : e.succ ≤ H.activeStage t), s ≤ H.time e.succ →
-          ∀ b (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+          ∀ b (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 →
             ((records e).static b).window z =
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl →
             ((records e).static b).neck.scale ≤ 4 * M := by

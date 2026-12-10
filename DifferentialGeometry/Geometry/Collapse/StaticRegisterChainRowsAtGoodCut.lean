@@ -13,23 +13,22 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem closed_rows_at_of_exits {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (D : ClosedCutChoice S) (O : ClosedExitsOver D) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAt S D Rw :=
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), ClosedRowsLinkAt S D Rw :=
   exists_rows_link_of_geometricExports S O.toExports
 
 theorem closed_rows_at_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
@@ -38,7 +37,7 @@ theorem closed_rows_at_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataS
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (D : ClosedCutChoice S) (Htail : ClosedCutDecompositionFacts D)
     (Hrows : RemainingRowExits S D) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAt S D Rw := by
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), ClosedRowsLinkAt S D Rw := by
   obtain ⟨O⟩ := Hrows.exits Htail
   exact closed_rows_at_of_exits S D O
 
@@ -95,9 +94,9 @@ theorem exists_rows_link_of_numerics {K : ℕ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (N : ClosedRowsNumerics R εr) (Htail : ClosedCutDecompositionFactsForAllChoices S)
     (Hrows : RemainingRowExits S (S.goodCut N.strategy_below N.eps_lt)) :
-    ∃ Rw : Rows W (BoundaryTori.empty W),
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
       ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
-      Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
+      Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W)) := by
   obtain ⟨Rw, L⟩ := closed_rows_at_of_rows S
     (S.goodCut N.strategy_below N.eps_lt) (Htail.facts _) Hrows
   exact ⟨Rw, L, exists_strongCertificate_of_rows Rw⟩

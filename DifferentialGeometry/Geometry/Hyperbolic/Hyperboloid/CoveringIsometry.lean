@@ -30,7 +30,7 @@ theorem exists_isometryEquiv_eq_lift
     (spaceHomeomorph (E := E)).symm.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace (Hyperboloid F) :=
     (spaceHomeomorph (E := F)).symm.locallyPathConnectedSpace
-  exact DifferentialGeometry.IsCoveringMap.exists_isometryEquiv_eq_lift
+  exact DifferentialGeometry.Topology.Covering.IsCoveringMap.exists_isometryEquiv_eq_lift
     (hthroughX := fun x y hxy => exists_isometry_through hxy)
     (hthroughY := fun x y hxy => exists_isometry_through hxy)
     q p hq hp hqball hpball a f hcomm

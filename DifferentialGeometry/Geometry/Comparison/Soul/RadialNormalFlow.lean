@@ -15,11 +15,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,8 +27,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -40,7 +40,7 @@ theorem exists_smooth_infDist_tube
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     {S : Set M} (hSne : S.Nonempty) (hScomp : IsCompact S)
-    (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : relBoundary I S = ∅) :
     ∃ ε > 0,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun q => (Metric.infDist q S) ^ 2)
         {q | Metric.infDist q S < ε} ∧
@@ -96,7 +96,7 @@ theorem exists_smooth_unit_infDist_gradient_tube
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     {S : Set M} (hSne : S.Nonempty) (hScomp : IsCompact S)
-    (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : relBoundary I S = ∅) :
     ∃ ε > 0,
       ContMDiffOn I I.tangent ∞
         (T% fun q => gradientFun g (fun x => Metric.infDist x S) q)
@@ -105,7 +105,7 @@ theorem exists_smooth_unit_infDist_gradient_tube
         g.inner q (gradientFun g (fun x => Metric.infDist x S) q)
           (gradientFun g (fun x => Metric.infDist x S) q) = 1 ∧
         ∀ u : TangentSpace I q, g.inner q u u = 1 →
-          Riemannian.Exponential.intrinsicGeodesic g hEnorm q u (Metric.infDist q S) ∈ S →
+          Exponential.Intrinsic.Geodesic.intrinsicGeodesic g hEnorm q u (Metric.infDist q S) ∈ S →
           g.inner q (gradientFun g (fun x => Metric.infDist x S) q) u = -1 := by
   obtain ⟨ε, hε, _, hd⟩ := exists_smooth_infDist_tube g hEnorm hsec hSne hScomp hconv hB
   have hU : IsOpen {q : M | 0 < Metric.infDist q S ∧ Metric.infDist q S < ε} :=
@@ -115,7 +115,7 @@ theorem exists_smooth_unit_infDist_gradient_tube
     (fun _ hq => hq.1)
   exact ⟨ε, hε, hgrad, fun q hq0 hqε => hout q ⟨hq0, hqε⟩⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 end
 end
 
@@ -126,14 +126,14 @@ open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -207,7 +207,7 @@ theorem isMIntegralCurveOn_intrinsicGeodesic_of_infDist
       exact hcal s hs
     exact (hasDerivAt_id t).congr_of_eventuallyEq heq
   have hgrad := gradient_infDist_eq_unit_curve_velocity g hEnorm hS hSne hγt
-    (ha.trans_lt hqt.1) hdt ((intrinsicGeodesic_speedSq_eq g hEnorm p v t).trans hv) hderiv
+    (ha.trans_lt hqt.1) hdt ((Exponential.intrinsicGeodesic_speedSq_eq g hEnorm p v t).trans hv) hderiv
   have heq : mfderiv 𝓘(ℝ, ℝ) I γ t = (1 : ℝ →L[ℝ] ℝ).smulRight (V (γ t)) := by
     apply ContinuousLinearMap.ext
     intro u
@@ -249,7 +249,7 @@ theorem exists_smooth_infDist_normal_radial_data
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     {S : Set M} (hSne : S.Nonempty) (hScomp : IsCompact S)
-    (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : relBoundary I S = ∅) :
     ∃ ε > 0,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun q => Metric.infDist q S)
         {q | 0 < Metric.infDist q S ∧ Metric.infDist q S < ε} ∧
@@ -274,7 +274,7 @@ theorem exists_smooth_infDist_normal_radial_data
   let z : NB := ⟨p, t • v⟩
   have hlen : Real.sqrt (g.inner z.proj.1 z.snd.1 z.snd.1) = t := by
     change Real.sqrt (g.inner p.1 (t • v.1) (t • v.1)) = t
-    rw [sqrt_gInner_smul_self g p.1 ht.le v.1, hv, Real.sqrt_one, mul_one]
+    rw [Exponential.sqrt_gInner_smul_self g p.1 ht.le v.1, hv, Real.sqrt_one, mul_one]
   have hz : z ∈ Φ.source := by
     rw [hsource]
     change Real.sqrt (g.inner z.proj.1 z.snd.1 z.snd.1) < r
@@ -286,4 +286,4 @@ theorem exists_smooth_infDist_normal_radial_data
   rw [expMapIntrinsic_smul_eq_intrinsicGeodesic] at h
   exact h.symm
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

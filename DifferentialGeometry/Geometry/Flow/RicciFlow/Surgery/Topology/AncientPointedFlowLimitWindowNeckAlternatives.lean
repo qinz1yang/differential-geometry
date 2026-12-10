@@ -15,11 +15,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open TopologicalSpace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe w
 
@@ -32,18 +31,18 @@ universe v
 private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) {C : ℝ} (hC : 1 ≤ C) {a : ℝ} (ha : 0 < a) :
     ∃ R delta ε : ℝ, 0 < R ∧ 0 < delta ∧ 0 < ε ∧ ε ≤ a / 8 ∧
-      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M),
+      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M),
         RiemannianMetricComplete g → ∀ (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace ThreeSpace Wm] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Wm]
-        [T2Space Wm] [SigmaCompactSpace Wm] (hm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Wm) (φ : V → Wm)
-        (hφ : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ φ), Function.Injective φ → ∀ x : V,
+        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Wm] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Wm]
+        [T2Space Wm] [SigmaCompactSpace Wm] (hm : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Wm) (φ : V → Wm)
+        (hφ : IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ φ), Function.Injective φ → ∀ x : V,
         metricScalarAt g (x : M) = a →
         riemannianClosedBallOf g (x : M) (2 * R) ⊆ V →
-        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
           (g.restrictOpen V).inner y v v ≤ 2 * (localPullMetric hm φ hφ).inner y v v) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ r : ℕ,
-          r ≤ ⌈(2 * alpha)⁻¹⌉₊ → CheegerGromovCompactness.metricDerivNorm r
+          r ≤ ⌈(2 * alpha)⁻¹⌉₊ → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm r
             (g.restrictOpen V) (localPullMetric hm φ hφ) (localPullMetric hm φ hφ) y ≤ delta) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) →
           |metricScalarAt (g.restrictOpen V) y - metricScalarAt (localPullMetric hm φ hφ) y| <
@@ -66,7 +65,7 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
   set r₁ := 2 * C' * a with hr₁_def
   have hr₀ : 0 < r₀ := by positivity
   obtain ⟨D, δ, η, hD, hδ, hη, hNT⟩ :=
-    Geometry.Neck.exists_neck_transfer_of_edist_lt (r₀ := r₀) (r₁ := r₁) halpha hsmall hr₀
+    Surgery.Topology.exists_neck_transfer_of_edist_lt (r₀ := r₀) (r₁ := r₁) halpha hsmall hr₀
   set ε := min η (a / (8 * C')) with hε_def
   have hε : 0 < ε := lt_min hη (by positivity)
   have hεη : ε ≤ η := min_le_left _ _
@@ -95,7 +94,7 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
     exact zero_le
   have hax : |a - metricScalarAt hm (φ x)| < ε := by
     have := hscal x hxball
-    rwa [CheegerGromovCompactness.metricScalarAt_restrictOpen, metricScalarAt_localPull,
+    rwa [RicciRestriction.metricScalarAt_restrictOpen, metricScalarAt_localPull,
       hxa] at this
   have hz_lo : 7 * a / 8 < metricScalarAt hm (φ x) := by
     linarith only [hεa', (abs_lt.mp hax).2]
@@ -147,10 +146,10 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
     · have hwK : (w : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) :=
         riemannianClosedBallOf_mono _ _ (by linarith only [hR]) hwball
       have hw_sc := hscal w hwK
-      rw [CheegerGromovCompactness.metricScalarAt_restrictOpen, metricScalarAt_localPull,
+      rw [RicciRestriction.metricScalarAt_restrictOpen, metricScalarAt_localPull,
         hwv] at hw_sc
       rw [hxa]
-      exact Geometry.Neck.le_four_mul_of_near_neck_scalars ha hC' hax hzC hw_sc hvr0 hεa
+      exact Surgery.Topology.le_four_mul_of_near_neck_scalars ha hC' hax hzC hw_sc hvr0 hεa
     · obtain ⟨z, hzdef⟩ : ∃ z, z = metricScalarAt hm (φ x) := ⟨_, rfl⟩
       rw [← hzdef] at hdist hsa hz_lo
       have hz0 : 0 < z := by linarith only [ha, hz_lo]
@@ -170,7 +169,7 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
         linarith only [hrrd, hRd, hR]
       have hsub : riemannianClosedBallOf g (x : M) rr ⊆ V :=
         (riemannianClosedBallOf_mono _ _ hrrR).trans hball
-      have hcap := DifferentialGeometry.Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
+      have hcap := DifferentialGeometry.Geometry.Comparison.ball_subset_image_of_metric_lower_on_opens
         hm g V φ hφ hinj x hrr hs2 (RiemannianMetricComplete.closedEBall_isCompact hg (x : M) rr)
         hsub (fun y hy v' => by
           have h1 := hquad y (riemannianClosedBallOf_mono _ _ hrrR hy) v'
@@ -214,31 +213,31 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
       linarith only [h2, h3, h4, h5]
 
 private local instance opensSigmaCompactWindow {Y : Type*} [TopologicalSpace Y]
-    [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel U.isOpen)
 
 theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11)
-    {X : PointedRiemannianSeq.{w, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
-    (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    (F : Convergence.PointedRiemannianConvergenceMaps X P f) (Cd : Convergence.MetricConvergenceData F)
     (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hPc : MetricComplete P) (hconn : ConnectedSpace P.M) {V : ℕ → Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} (hVF : ∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j)
     {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (φ k j hj)}
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
     (hWF : ∀ k, ∀ᶠ j in atTop, ((W k (f j) : Set (X.obj (f j)).M)) ⊆ F.target j)
     {T : ℝ} {c : ℕ → ℝ} (hcmono : Monotone c) (hcT : ∀ s ∈ Ioc (-T) 0, ∃ k, -c k < s)
-    {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
+    {G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     {σ : ℝ → ℕ → ℝ}
     (hconvσ : ∀ s ∈ Ioc (-T) 0, ∀ k : ℕ, -c k < s → ∀ (K : Set (V k)), IsCompact K →
       ∀ p : ℕ, ∀ η : ℝ, 0 < η → ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
         σ s (f (ψ i)) ∈ Icc (-c k) 0 ∧
-        metricDerivNormSupOn K p
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
           (localPullMetric (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     (hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t)) {E : ℕ → Set ℝ}
@@ -286,14 +285,14 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
     exact zero_le
   have hs_k : -c k < s := lt_of_le_of_lt (neg_le_neg (hcmono (le_max_right _ _))) hk₂
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
-  let seq : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (V k) := fun i =>
+  let seq : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (V k) := fun i =>
     if hi : N k ≤ ψ i then
       localPullMetric (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi) (hφ k (ψ i) hi)
     else (G s).restrictOpen (V k)
   have hseq_eq : ∀ i (hi : N k ≤ ψ i),
       seq i = localPullMetric (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi) (hφ k (ψ i) hi) :=
     fun i hi => dite_eq_left hi
-  have hconvk : MetricCInfConvergenceOnCompacts seq
+  have hconvk : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts seq
       ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) := by
     intro K hK p η hη
     obtain ⟨j₀, hj₀⟩ := hconvσ s hs k hs_k K hK p η hη
@@ -329,7 +328,7 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
   have hunif := (hconvk Kbig hKbig 2).tendstoUniformlyOn_metricScalarAt hKbig
   have hquad := (hconvk Kbig hKbig 0).eventually_quadratic_bounds hKbig
     (show (0 : ℝ) < 1 / 2 by norm_num)
-  have hjet := Geometry.Neck.eventually_metricDerivNorm_swap_le hconvk hKbig
+  have hjet := Compactness.CheegerGromov.Pointed.Convergence.eventually_metricDerivNorm_swap_le hconvk hKbig
     ⌈(2 * alpha)⁻¹⌉₊ hδ
   have hkr : (0 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) / 2 := by positivity
   have himage := F.eventually_image_closed_ball_subset Cd href hPc P.basepoint hkr
@@ -355,7 +354,7 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
     exact riemannianClosedBallOf_mono _ _ (by linarith) h1
   have hzpos : a / 2 < metricScalarAt (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi xk) := by
     have h1 := hsc xk hxself
-    rw [Real.dist_eq, hseq, metricScalarAt_localPull, metricScalarAt_restrictOpen] at h1
+    rw [Real.dist_eq, hseq, metricScalarAt_localPull, RicciRestriction.metricScalarAt_restrictOpen] at h1
     have h2 := (abs_lt.mp h1).2
     have h3 : metricScalarAt (G s) x = a := rfl
     linarith
@@ -366,7 +365,7 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
   swap
   · refine (hcptP ?_).elim
     have : LocallyConnectedSpace (W k (f (ψ i))) :=
-      ChartedSpace.locallyConnectedSpace ThreeSpace _
+      ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace _
     let e := (F.partialDiffeomorph (ψ i)).toOpenPartialHomeomorph
     have hZo : IsOpen (Subtype.val '' connectedComponent (φ k (ψ i) hi xk) :
         Set (X.obj (f (ψ i))).M) :=
@@ -395,4 +394,4 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
     hneck
   exact hcases.imp_right Or.inl
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology

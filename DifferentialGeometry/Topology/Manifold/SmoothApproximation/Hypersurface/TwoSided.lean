@@ -12,9 +12,9 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison.Soul
 
 theorem le_deriv_of_slope_le {F : ℝ → ℝ} {s : Set ℝ} (hs : IsOpen s) {c : ℝ}
     (hslope : ∀ u ∈ s, ∀ v ∈ s, u ≤ v → c * (v - u) ≤ F v - F u) {t : ℝ} (ht : t ∈ s)
@@ -107,4 +107,4 @@ theorem exists_smooth_hypersurface_two_sided {d : ℕ} (hdim : Module.finrank �
   · linarith [(hhb s).1]
   · linarith [(hhb s).2]
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -26,8 +25,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
 private theorem sum_g_inner_T_self_eq_invGram_sum
@@ -41,8 +38,8 @@ private theorem sum_g_inner_T_self_eq_invGram_sum
       ∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x k l *
-            g.inner x (T ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k))
-              (T ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)) := by
+            g.inner x (T ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k))
+              (T ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)) := by
   classical
   set Hb : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
     (((g.inner x).comp T).flip.comp T).flip with hHb_def
@@ -71,11 +68,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2S
 private lemma g_inner_centeredBasis_eq_chartGram
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
-    g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j := by
+    g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i)
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) j) =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x i j := by
   classical
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   rw [chartBasisVecFiber_self (I := I) x i]
   rw [chartBasisVecFiber_self (I := I) x j]
 
@@ -83,13 +80,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2S
 private lemma g_inner_centeredBasis_first_decomp
     (g : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) (n : Fin (Module.finrank ℝ E)) :
-    g.inner x v ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) n) =
+    g.inner x v ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) n) =
       ∑ p : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v p *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p n := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v p *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p n := by
   classical
   set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x with hb_def
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x with hb_def
   have hv_eq : v = ∑ p : Fin (Module.finrank ℝ E), b.repr v p • b p :=
     (Module.Basis.sum_repr b v).symm
   rw [show g.inner x v =
@@ -114,7 +111,7 @@ theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
       chartHessFrobeniusSq (I := I) g f x := by
   classical
   set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x with hb_def
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x with hb_def
   set T : TangentSpace I x →L[ℝ] TangentSpace I x :=
     (leviCivitaConnection (I := I) g).toFun
       (fun b => gradFun (I := I) g f b) x with hT_def

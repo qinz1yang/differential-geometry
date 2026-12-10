@@ -13,18 +13,18 @@ noncomputable section
 
 open Set Metric Bundle Manifold DifferentialGeometry.Analysis
 open scoped Manifold ContDiff ENNReal Topology RealInnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM
 
@@ -77,7 +77,7 @@ theorem exists_coarse_edge_reference_parameters_uniform {β ε R : ℝ}
             (if i = j then 1 else 0)| < ε ^ 2 / 40 + 2 * ε + ε ^ 2) ∧
         ∀ q : ℝ, (hq : 99 / 100 ≤ q) → q ≤ 101 / 100 →
           (letI := mM.rescale q⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq));
-            ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+            ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
               ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ q y)
     := by
   obtain ⟨s₀, hs₀, ν₀, hν₀, hparams⟩ :=
@@ -237,7 +237,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
         (∀ y ∈ ball x (100 * q),
           ‖χ y - planeReferenceIsometry (planeComparisonMap Q p x Δ q y)‖ < γ) ∧
         (letI := mM.rescale q⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq));
-          ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+          ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
             ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ q y)
     := by
   let ε := min (γ / 100000000 : ℝ) (ι / 2)

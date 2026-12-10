@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped _root_.Topology _root_.Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {X : Type*} [TopologicalSpace X] {a b c : X}
 
@@ -164,4 +164,4 @@ theorem changeBasepointDiffeomorph_trans {c : M} (γ : Path.Homotopic.Quotient b
     (changeBasepointDiffeomorph I γ).toHomeomorph = changeBasepointHomeomorph γ := rfl
 
 end Smooth
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

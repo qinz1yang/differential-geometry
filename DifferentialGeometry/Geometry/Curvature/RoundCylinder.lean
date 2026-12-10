@@ -10,7 +10,6 @@ public section
 noncomputable section
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -25,14 +24,14 @@ theorem ricciTensor_roundCylinder (x : Metric.sphere (0 : E) 1 × ℝ)
   exact (ricciTensor_cylinderMetric _ x v w).trans
     ((ricciTensor_scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := n))
       x.1 v.1 w.1).trans
-        (ricciTensor_roundSphere x.1 v.1 w.1))
+        (DifferentialGeometry.Geometry.Metric.Sphere.Round.ricciTensor_roundSphere x.1 v.1 w.1))
 
 theorem ricciSharp_roundCylinder (x : Metric.sphere (0 : E) 1 × ℝ)
     (v : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) x) :
     ricciSharp (roundCylinderMetric (E := E) (n := n)) x v =
       ((((n : ℝ) - 1) / 2) • v.1, (0 : ℝ)) := by
   let g := roundCylinderMetric (E := E) (n := n)
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq g
   intro w
   rw [inner_ricciSharp, ricciTensor_roundCylinder]
   change _ = (cylinderMetric (scaleMetric 2 (by norm_num)
@@ -77,14 +76,14 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
+namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
 theorem metricCurvatureOperatorRankAt_roundCylinder
     (x : Metric.sphere (0 : E) 1 × ℝ) :
-    metricCurvatureOperatorRankAt
+    DimensionThree.metricCurvatureOperatorRankAt
       (Geometry.Metric.roundCylinderMetric (E := E) (n := 2)) x (by
         change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3
         simp [Module.finrank_prod]) = 1 := by
@@ -107,7 +106,7 @@ theorem metricCurvatureOperatorRankAt_roundCylinder
     rw [hs]
     norm_num
   rw [hprod, metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank]
-  exact curvatureOperatorImageAt_finrank_prod_real_eq_one_of_scalar_ne_zero
+  exact DimensionThree.curvatureOperatorImageAt_finrank_prod_real_eq_one_of_scalar_ne_zero
     g (by simp) x hscalar
 
 theorem curvatureOperatorImageAt_finrank_roundCylinder
@@ -122,4 +121,4 @@ theorem curvatureOperatorImageAt_finrank_roundCylinder
       simp [Module.finrank_prod])
   exact h.symm.trans (metricCurvatureOperatorRankAt_roundCylinder x)
 
-end DifferentialGeometry.Geometry.Curvature.DimensionThree
+end DifferentialGeometry.Geometry.Curvature

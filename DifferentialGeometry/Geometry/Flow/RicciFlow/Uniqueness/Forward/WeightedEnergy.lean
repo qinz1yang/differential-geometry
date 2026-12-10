@@ -11,12 +11,12 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -87,7 +87,7 @@ theorem forward_unique_on_Ioo_of_uniform_bounds_of_weighted_energy_tendsto_zero
   intro t ht
   exact metric_eq_of_weighted_energy_zero (I := I) g₁ g₂ η (hη t ht) (hden t ht) (hzero t ht)
 
-local instance WeightedEnergy.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance Uniqueness.Forward.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem forward_unique_on_Ioo_of_uniform_bounds_of_dominated_density_tendsto_zero

@@ -14,9 +14,9 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped NNReal ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-open Set Metric Filter
+open Set Filter
 open _root_.Topology
 
 variable {X ι : Type*} [MetricSpace X] [Finite ι] {q : X} [HasAnglesAt q]
@@ -106,7 +106,7 @@ theorem exists_common_shortening_angle_pattern
       by_cases hk : κ = 0
       · subst κ
         simp only [comparisonAngleNegCurvature_zero]
-        exact tendsto_comparisonAngle (a0 := dist q ((σ i).path s))
+        exact Toponogov.tendsto_comparisonAngle (a0 := dist q ((σ i).path s))
           (b0 := dist q ((σ j).path s))
           ((continuous_id.dist continuous_const).continuousAt.tendsto)
           ((continuous_id.dist continuous_const).continuousAt.tendsto)
@@ -148,7 +148,7 @@ theorem exists_common_shortening_angle_pattern
     · intro x hx
       exact hball (by exact (show dist x q < ρ from hx).trans hρr)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 namespace Metric.TangentCone
 
@@ -169,7 +169,7 @@ theorem angularObstruction_of_pointed_isometry
 
 end Metric.TangentCone
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_local_integer_dimH_and_angularObstruction_of_intrinsic_eight_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -272,4 +272,4 @@ theorem exists_local_integer_dimH_and_angularObstruction_of_intrinsic_eight_comp
       (dist u.val (a none)) (dist u.val (a (some j)))
       (dist (a none) (a (some j)))).trans_le hb
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

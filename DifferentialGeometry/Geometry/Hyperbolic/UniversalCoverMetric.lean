@@ -9,7 +9,7 @@ open scoped Manifold ContDiff Bundle
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -18,8 +18,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem image_ball_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -76,8 +76,8 @@ theorem image_ball_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiemann
   exact UniversalCover.image_ball_proj_of_isometryEquiv gN
     (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i) x r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isCoveringMap_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -131,8 +131,8 @@ theorem isCoveringMap_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiem
   exact UniversalCover.proj_isCoveringMap.comp_homeomorph
     (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i).toHomeomorph
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitzWith_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),

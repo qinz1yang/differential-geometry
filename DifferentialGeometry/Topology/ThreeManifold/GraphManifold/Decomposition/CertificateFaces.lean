@@ -58,7 +58,7 @@ end EdgeHandle
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem boundaryImage_eq_iUnion_face (k : Fin D.vertexCount) :
     (D.vertex k).boundaryImage = ⋃ (f : Fin D.faceCount) (_ : D.faceOwner f = k), D.face f :=

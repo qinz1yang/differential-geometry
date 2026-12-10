@@ -7,11 +7,11 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Topology.FiberBundle
 
-open Bundle Set Topology
+open Bundle Set _root_.Topology
 
-instance FiberBundle.t2Space_totalSpace
+instance t2Space_totalSpace
     {B F : Type*} [TopologicalSpace B] [TopologicalSpace F]
     {E : B → Type*} [TopologicalSpace (Bundle.TotalSpace F E)] [∀ b, TopologicalSpace (E b)]
     [FiberBundle F E] [T2Space B] [T2Space F] :
@@ -36,4 +36,4 @@ instance FiberBundle.t2Space_totalSpace
       hV.preimage (FiberBundle.continuous_proj F E), hxU, hyV, ?_⟩
     exact hUV.preimage _
 
-end DifferentialGeometry
+end DifferentialGeometry.Topology.FiberBundle

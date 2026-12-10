@@ -16,10 +16,10 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev.Chart
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Geometry.Operator.WithBoundary
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {n : ℕ} [NeZero n]
@@ -203,7 +203,7 @@ theorem exists_timeH1_chartPullback
   have hEt : e.symm '' K ⊆ (extChartAt I_hs α).target := by
     rintro z ⟨y, hy, rfl⟩
     have hy' := hKt hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I_hs) (M := M)] at hy'
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I_hs) (M := M)] at hy'
     exact hy'
   have hKM : IsCompact K_M :=
     (hK.image e.symm.continuous).image_of_continuousOn

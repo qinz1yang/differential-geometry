@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -20,7 +20,7 @@ variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
 theorem kleinerLott_of_scaled_surjective {M T : Type*} [m : MetricSpace M] [MetricSpace T]
     {c : ℝ} (hc : 0 < c) (e : M → T) (he : ∀ x y, dist (e x) (e y) = c * dist x y)
     (hs : Function.Surjective e) {p : M} {q : T} (hp : e p = q) {δ : ℝ} (hδ : 0 < δ)
-    (hδ1 : δ < 1) : Nonempty (@KleinerLottApprox M T (m.rescale c hc) _ p q δ) := by
+    (hδ1 : δ < 1) : Nonempty (@KleinerLottApproximation.KleinerLottApprox M T (m.rescale c hc) _ p q δ) := by
   let _ : MetricSpace M := m.rescale c hc
   have hd : ∀ x y : M, dist x y = c * @dist M m.toDist x y := fun x y => rfl
   refine ⟨⟨hδ, hδ1, e, hp, fun x _ x' _ => ?_, fun y hy => ?_⟩⟩
@@ -33,7 +33,7 @@ theorem kleinerLott_of_scaled_surjective {M T : Type*} [m : MetricSpace M] [Metr
     have hi : e x' ∈ e '' Metric.ball p δ⁻¹ := ⟨x', hm, rfl⟩
     exact (Metric.infDist_le_dist_of_mem hi).trans (by simpa only [dist_self] using hδ.le)
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 variable {p : X} {q : Y} {δ R : ℝ}
 
@@ -246,7 +246,7 @@ def toClosedBall (f : KleinerLottApprox p q δ)
     change dist y (f.toFun x) < 3 * δ
     linarith [f.error_pos]
 
-end KleinerLottApprox
+end KleinerLottApproximation.KleinerLottApprox
 
 theorem prod_punit_dist {A : Type*} [NormedAddCommGroup A] (a b : WithLp 2 (A × PUnit.{1})) :
     dist a b = ‖a.fst - b.fst‖ := by
@@ -264,14 +264,14 @@ noncomputable def kleinerLottApproxOfThinChart {X : Type*} [m : MetricSpace X] {
       ‖ell q - ell q'‖ ≤ dist q q' ∧ dist q q' ≤ ‖ell q - ell q'‖ + D)
     (hD : D ≤ R * δ)
     (hcov : ∀ u : A, ‖u‖ < R * δ⁻¹ → ∃ q ∈ ball p (R * δ⁻¹), ell q = u) :
-    @KleinerLottApprox X (WithLp 2 (A × PUnit.{1})) (m.rescale R⁻¹ (inv_pos.mpr hR)) _ p
+    @KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (A × PUnit.{1})) (m.rescale R⁻¹ (inv_pos.mpr hR)) _ p
       (WithLp.toLp 2 ((0 : A), PUnit.unit)) δ := by
   have hRi := inv_pos.mpr hR
   have hball : ∀ x : X, R⁻¹ * dist x p < δ⁻¹ → x ∈ ball p (R * δ⁻¹) := by
     intro x hx
     rw [mem_ball]
     rwa [inv_mul_lt_iff₀ hR] at hx
-  refine @KleinerLottApprox.mk X (WithLp 2 (A × PUnit.{1})) (m.rescale R⁻¹ hRi) _ p _ δ hδ hδ1
+  refine @KleinerLottApproximation.KleinerLottApprox.mk X (WithLp 2 (A × PUnit.{1})) (m.rescale R⁻¹ hRi) _ p _ δ hδ hδ1
     (fun x => WithLp.toLp 2 (R⁻¹ • ell x, PUnit.unit)) ?_ ?_ ?_
   · simp [hp]
   · intro x hx x' hx'
@@ -315,7 +315,7 @@ variable {p : X} {q : Y} {δ : ℝ}
 
 noncomputable def toKleinerLott
     (f : PointedBallApprox p q (δ⁻¹ + δ) (δ / 4))
-    (hδ : 0 < δ) (hδone : δ < 1) : KleinerLottApprox p q δ := by
+    (hδ : 0 < δ) (hδone : δ < 1) : KleinerLottApproximation.KleinerLottApprox p q δ := by
   classical
   let F : X → Y := fun x => if hx : dist x p < δ⁻¹ then
     f.toFun ⟨x, by linarith⟩ else q
@@ -347,7 +347,7 @@ end PointedBallApprox
 theorem exists_reals_dist_close_to_one :
     ∃ x₀ x₁ : ℝ, |x₀| < 20 / 3 ∧ |x₁| < 20 / 3 ∧ |dist x₀ x₁ - 1| < 3 / 4 ∧
       |x₀| < 1 + 9 / 20 ∧ |x₁| < 2 + 9 / 20 := by
-  let f : KleinerLottApprox (0 : ℝ) (0 : ℝ) (3 / 20) :=
+  let f : KleinerLottApproximation.KleinerLottApprox (0 : ℝ) (0 : ℝ) (3 / 20) :=
     { error_pos := by norm_num
       error_lt_one := by norm_num
       toFun := id
@@ -373,4 +373,4 @@ theorem exists_reals_dist_close_to_one :
     simp at this
     linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

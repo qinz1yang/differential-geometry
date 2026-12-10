@@ -39,7 +39,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Bundle
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,8 +47,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [SimplyConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def hyperbolicComparisonIsometryEquiv (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (p : M)
     (hR : ∀ (q : M) (X Y Z : TangentSpace I q),
@@ -76,7 +76,7 @@ def hyperbolicComparisonIsometryEquiv (g : SmoothRiemannianMetric I M)
   intro i
   let F := hyperbolicComparison g hg p i
   have hlocal := isLocalDiffeomorph_hyperbolicComparison g hg p hR i
-  have hcover : IsCoveringMap F := isCoveringMap_of_complete
+  have hcover : IsCoveringMap F := DifferentialGeometry.Geometry.Metric.LocalIsometry.isCoveringMap_of_complete
     Hyperboloid.riemannianMetric g hlocal Hyperboloid.riemannianMetric_complete
       (fun x v w => (hyperbolicComparison_inner g hg p hR i x v w).symm)
   let _ : PathConnectedSpace (Hyperboloid E) :=
@@ -86,10 +86,10 @@ def hyperbolicComparisonIsometryEquiv (g : SmoothRiemannianMetric I M)
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let Φ : Hyperboloid E ≃ₘ⟮𝓘(ℝ, E), I⟯ M := hcover.diffeomorphSc hlocal
   have hΦ : ⇑Φ = F := IsCoveringMap.coe_diffeomorph_sc hcover hlocal
-  have hpull : Diffeomorph.pullbackMetricCross g Φ = Hyperboloid.riemannianMetric := by
+  have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ = Hyperboloid.riemannianMetric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner, hΦ]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hΦ]
     exact hyperbolicComparison_inner g hg p hR i x v w
   refine { toEquiv := Φ.toEquiv, isometry_toFun := ?_ }
   intro x y
@@ -97,8 +97,8 @@ def hyperbolicComparisonIsometryEquiv (g : SmoothRiemannianMetric I M)
   rw [← Geometry.Metric.edistOf_pullbackMetricCross g Φ x y, hpull,
     Hyperboloid.riemannianEDistOf_eq_edist]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hyperbolicComparisonIsometryEquiv_apply (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (p : M)
     (hR : ∀ (q : M) (X Y Z : TangentSpace I q),
@@ -127,8 +127,8 @@ theorem hyperbolicComparisonIsometryEquiv_apply (g : SmoothRiemannianMetric I M)
   intro i x
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem hyperbolicComparisonIsometryEquiv_origin (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (p : M)
     (hR : ∀ (q : M) (X Y Z : TangentSpace I q),
@@ -158,8 +158,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   rw [hyperbolicComparisonIsometryEquiv_apply, hyperbolicComparison_apply,
     Hyperboloid.expMapIntrinsicOriginDiffeomorph_symm_apply, Hyperboloid.origin_space,
     smul_zero, map_zero]
-  let hnorm : IsMetricNorm (I := I) g :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
-  rw [← expMap_eq_expMapIntrinsic g hnorm, expMap_zero]
+  let hnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
+  rw [← Intrinsic.expMap_eq_expMapIntrinsic g hnorm, expMap_zero]
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

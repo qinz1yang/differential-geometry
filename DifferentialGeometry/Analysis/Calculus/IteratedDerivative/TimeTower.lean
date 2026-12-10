@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-open Set DifferentialGeometry.Tensor0SBundle
+open Set DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

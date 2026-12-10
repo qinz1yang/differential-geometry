@@ -36,16 +36,13 @@ set_option autoImplicit false
 open Set Metric Bundle Manifold MeasureTheory
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 section SimultaneousOriginalRadialComparison
 
 open Set Metric Real Bundle Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,10 +53,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 theorem exists_simultaneous_original_radial_comparison {σ β : ℝ}
     (hσ : 0 < σ) (hσone : σ < 1) (hβ : 0 < β) (hβone : β < 1) :
@@ -71,7 +68,7 @@ theorem exists_simultaneous_original_radial_comparison {σ β : ℝ}
         [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M), IsMetricNorm g → ∀ p : M,
-      (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
+      (∀ y ∈ ball p 400, Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
       ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
       ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δstar →
       ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
@@ -95,13 +92,13 @@ theorem exists_simultaneous_original_radial_comparison {σ β : ℝ}
                   inferInstance q (WithLp.toLp 2 (0, z₀)) β F x).fst 0 ≤ lam * dist q x) ∧
             ∃ a b : M, dist q a = σ⁻¹ / lam ∧ dist q b = σ⁻¹ / lam ∧
               dist q a + dist a p = dist q p ∧ dist q b + dist b z = dist q z ∧
-              Real.pi - σ < comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
+              Real.pi - σ < Comparison.comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
                 (lam * dist a b)
  := by
   obtain ⟨θ, hθ, hθone, -, hannular⟩ :=
-    exists_simultaneous_original_annular_strainers (I := I) hσ hσone
+    Comparison.exists_simultaneous_original_annular_strainers (I := I) hσ hσone
   obtain ⟨δ₀, Λ₀, hδ₀, hΛ₀, hradial⟩ :=
-    exists_original_radial_splitting_parameter_riemannian (I := I) hβ hβone
+    Approximation.exists_original_radial_splitting_parameter_riemannian (I := I) hβ hβone
   let δσ := min (1 / 600 : ℝ) (min (1 / 60) ((1 - cos θ) / 600))
   let Λσ := max (20 * σ⁻¹) (max ((1 / 60) / sqrt σ) 2)
   have hcos : 0 < 1 - cos θ := by
@@ -144,8 +141,8 @@ end SimultaneousOriginalRadialComparison
 
 namespace DifferentialGeometry.MetricGeometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 universe u v uE uH
 

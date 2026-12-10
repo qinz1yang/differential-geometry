@@ -8,7 +8,6 @@ set_option autoImplicit false
 
 open Set Filter Topology Metric
 open UniformSpace (Completion)
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace Metric.SpaceOfDirections
 
@@ -16,13 +15,13 @@ variable {X : Type*} [MetricSpace X] {p : X} [HasAnglesAt p]
 
 theorem dist_add_dist_add_dist_le_two_pi_of_local_fourPointComparison
     {κ : ℝ} (hκ : 0 ≤ κ) {Ω : Set X} (hΩ : IsOpen Ω)
-    (hcomp : fourPointComparison κ Ω) (hp : p ∈ Ω)
+    (hcomp : DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω) (hp : p ∈ Ω)
     (a b c : SpaceOfDirections p) :
     dist a b + dist b c + dist c a ≤ 2 * Real.pi := by
   have heq (σ τ : GeodesicRepresentative p) :
-      germComparisonAngle κ σ.path τ.path = dist σ.direction τ.direction := by
+      DifferentialGeometry.Geometry.Comparison.germComparisonAngle κ σ.path τ.path = dist σ.direction τ.direction := by
     exact tendsto_nhds_unique
-      (tendsto_germComparisonAngle_of_local_fourPointComparison hκ
+      (DifferentialGeometry.Geometry.Comparison.tendsto_germComparisonAngle_of_local_fourPointComparison hκ
         σ.length_pos τ.length_pos hΩ hcomp hp
         (fun _ ht => σ.dist_base_path ⟨ht.1.le, ht.2⟩)
         (fun _ ht => τ.dist_base_path ⟨ht.1.le, ht.2⟩)
@@ -42,7 +41,7 @@ theorem dist_add_dist_add_dist_le_two_pi_of_local_fourPointComparison
     obtain ⟨σ, rfl⟩ := SeparationQuotient.surjective_mk a
     obtain ⟨τ, rfl⟩ := SeparationQuotient.surjective_mk b
     obtain ⟨υ, rfl⟩ := SeparationQuotient.surjective_mk c
-    have h := germComparisonAngle_sum_le_two_pi_of_local_fourPointComparison
+    have h := DifferentialGeometry.Geometry.Comparison.germComparisonAngle_sum_le_two_pi_of_local_fourPointComparison
       (ι := GeodesicRepresentative p) hκ
       (L := fun σ => σ.length) (fun σ => σ.length_pos) hΩ hcomp hp
       (γ := fun σ => σ.path)

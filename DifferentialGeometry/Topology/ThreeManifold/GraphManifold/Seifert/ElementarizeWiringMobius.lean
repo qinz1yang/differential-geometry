@@ -15,14 +15,14 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem elementarizeOnSubCollar_of_mobiusBranch
-    (hMD3 : ∀ (B : CompactSurface.{u}) (D : BaseMorseData B), ∃ D' : BaseMorseData B,
+    (hMD3 : ∀ (B : Geometrization.GraphPresentation.CompactSurface.{u}) (D : BaseMorseData B), ∃ D' : BaseMorseData B,
       D'.f = D.f ∧ D'.crit = D.crit ∧ D'.m = D.m ∧ D'.κ ≤ D.κ ∧
       (∀ i : Fin (D'.m + 1), ∃ j : Fin (D.m + 1), D'.level i = D.level j) ∧
       ∃ P : PlanarDecomposition D'.core,
-        (∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+        (∀ c, ∃ cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
           (Circle × ℝ) B.Carrier ∞,
           cB.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
             ∀ t s, -1 < s → s < 1 → (P.cut c (t, s)).val = cB (t, s)) ∧
@@ -31,15 +31,15 @@ theorem elementarizeOnSubCollar_of_mobiusBranch
             (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
               Classical.choose (D'.exists_levelBicollar 0 hx₀) (σ t, s))
     (hMD5 : ∀ {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-      (F : CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
+      (F : Geometrization.GraphPresentation.CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
       (_hι : Manifold.IsSmoothEmbedding
-        (SurfaceModel.model M.surface.kind) (SurfaceModel.model F.base.kind) ∞ ι)
-      (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind) (Circle × ℝ)
+        (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+      (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ)
         F.base.Carrier ∞)
       (_hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
       (_hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
         ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
-      (_hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
+      (_hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
       (L : LiftedBicollar F c),
       ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
         Function.Injective χ ∧
@@ -68,4 +68,4 @@ theorem elementarizeOnSubCollar_of_mobiusBranch
     (fun p hp => ((E.pieceMap_collar (.inr (.inr (Fin.cast hE1.symm 0))) hp).trans
       (E.toTorus.marked_collar (Fin.cast hE1.symm 0) p hp)).trans (hEc p hp)) hMD5
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -38,7 +38,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -69,7 +69,7 @@ private theorem rm04_eq_zero_of_image_finrank_eq_zero
   exact hmem
 
 theorem curvatureOperatorImageAt_finrank_eq_one_of_line [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {a b : ℝ} (hab : a < b)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Icc a b, ∀ x,
@@ -99,7 +99,7 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_line [ConnectedSpace M]
     omega
 
 theorem exists_surface_product_on_closed_interval_of_line [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {a b : ℝ} (hab : a < b)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Icc a b, ∀ x,
@@ -120,7 +120,7 @@ theorem exists_surface_product_on_closed_interval_of_line [SimplyConnectedSpace 
             ∃ (h : ℝ → SmoothRiemannianMetric (𝓡 2) N)
               (Phi : (N × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), I⟯ M),
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧
-              (∀ t ∈ Icc a b, Diffeomorph.pullbackMetricCross (S.metric t) Phi =
+              (∀ t ∈ Icc a b, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Phi =
                 (h t).prod (euclideanMetric (E := ℝ))) ∧
               (∀ t ∈ Icc a b, RiemannianMetricComplete (h t)) ∧
               ∀ t ∈ Ioc a b, ∀ y : N, 0 < metricScalarAt (h t) y := by
@@ -131,13 +131,13 @@ theorem exists_surface_product_on_closed_interval_of_line [SimplyConnectedSpace 
 
 section UniversalCover
 
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 
 variable [ConnectedSpace M] [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 theorem exists_universalCover_surface_product_on_closed_interval_of_line
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {a b : ℝ} (hab : a < b)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Icc a b, ∀ x,
@@ -159,7 +159,7 @@ theorem exists_universalCover_surface_product_on_closed_interval_of_line
               (Phi : (N × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), I⟯ UniversalCover M),
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧
               (∀ t ∈ Icc a b,
-                Diffeomorph.pullbackMetricCross (S.universalCover.metric t) Phi =
+                DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.universalCover.metric t) Phi =
                   (h t).prod (euclideanMetric (E := ℝ))) ∧
               (∀ t ∈ Icc a b, RiemannianMetricComplete (h t)) ∧
               ∀ t ∈ Ioc a b, ∀ y : N, 0 < metricScalarAt (h t) y := by

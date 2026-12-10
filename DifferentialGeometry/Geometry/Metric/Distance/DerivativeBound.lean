@@ -15,16 +15,16 @@ open scoped Topology ContDiff Manifold NNReal
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -71,12 +71,12 @@ theorem mvfderiv_sub_le_of_upper_lipschitz (g : SmoothRiemannianMetric I M)
     exact h.eventually hupper
   filter_upwards [nhdsWithin_le_nhds hnear, self_mem_nhdsWithin] with t ht htpos
   have hdist : dist (γ t) q ≤ √(g.inner q v v) * t := by
-    have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q v
+    have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q v
       (le_of_lt (show (0 : ℝ) < t from htpos))
     change riemannianEDist I (γ 0) (γ t) ≤ _ at h
     rw [hγ0, sub_zero] at h
     have h' := ENNReal.toReal_mono ENNReal.ofReal_ne_top h
-    rw [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I),
+    rw [Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I),
       ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (le_of_lt htpos))] at h'
     rwa [dist_comm]
   rw [hγ0]
@@ -90,20 +90,20 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Geometry.Collapse
-namespace DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Comparison.Soul
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -120,7 +120,7 @@ theorem sub_mul_le_mvfderiv_of_lipschitz_sub_dist (g : SmoothRiemannianMetric I 
     rw [Metric.infDist_singleton]
     exact dist_pos.mpr hpq.symm
   obtain ⟨ρ, u, hρ, hval, hup, hu, hend, hgrad⟩ :=
-    DifferentialGeometry.Geometry.Topology.infDist_upper_support (I := I) g hEnorm
+    DifferentialGeometry.Geometry.Comparison.Soul.infDist_upper_support (I := I) g hEnorm
       isCompact_singleton (singleton_nonempty p) q hq
   rw [Metric.infDist_singleton] at hval
   have hdq : Metric.infDist q ({p} : Set M) = dist p q := by
@@ -169,4 +169,4 @@ theorem inner_gradientFun_pos_of_lipschitz_sub_dist (g : SmoothRiemannianMetric 
   have h := sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpq hF hlip hZB hdir
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Soul
+end DifferentialGeometry.Geometry.Metric.Distance

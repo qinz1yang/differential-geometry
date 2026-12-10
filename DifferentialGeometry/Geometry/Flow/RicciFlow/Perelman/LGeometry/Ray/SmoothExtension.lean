@@ -14,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -25,14 +24,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_isLRegularizedCurveOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
@@ -65,7 +64,7 @@ theorem lRegularizedCurve_isLRegularizedCurveOn
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lRegularizedDomain_smoothClamp
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     ∃ rho : Real → Real, ContDiff Real ∞ rho ∧
@@ -87,7 +86,7 @@ theorem exists_lRegularizedDomain_smoothClamp
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lRegularizedDomain_smoothGerm_in
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z)
     (U : Set Real) (hU : IsOpen U)
@@ -112,7 +111,7 @@ theorem exists_lRegularizedDomain_smoothGerm_in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lRegularizedDomain_smoothGerm
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     ∃ rho : Real → Real, ∃ a d : Real,
@@ -126,12 +125,12 @@ theorem exists_lRegularizedDomain_smoothGerm
       (fun s _hs ↦ Set.mem_univ s)
   exact ⟨rho, a, d, ha0, hbd, hrho, hrho_id, hrho_deriv, hrho_dom⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedJacobiField_smoothClamp
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z V : TangentSpace I x) {b : Real}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
@@ -184,12 +183,12 @@ theorem exists_lRegularizedJacobiField_smoothClamp
   rw [hrho_id hs]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedJacobiField_smoothGerm_in
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z V : TangentSpace I x) {b : Real}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z)
@@ -248,12 +247,12 @@ theorem exists_lRegularizedJacobiField_smoothGerm_in
   rw [hrho_id hs]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedJacobiField_smoothGerm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z V : TangentSpace I x) {b : Real}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :

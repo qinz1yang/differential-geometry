@@ -16,8 +16,7 @@ open scoped Topology Manifold ContDiff ENNReal EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 theorem collarPath_bounds {x z : ThreeSpace} {R m τ : ℝ}
     (hxR : ‖x‖ ≤ R) (hzR : ‖z‖ ≤ R) (hm1 : 1 ≤ m) (hmx : m ≤ ‖x‖) (hmz : m ≤ ‖z‖)
@@ -30,13 +29,13 @@ theorem collarPath_bounds {x z : ThreeSpace} {R m τ : ℝ}
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 theorem collar_axial_segment_edist_le (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times) (hsource : U ⊆ F.source)
     (p : Sphere 2) {a b : ℝ} (hsegment : ∀ u ∈ uIcc a b, (p, u) ∈ U) :
     riemannianEDistOf (g 0) (F (p, a)) (F (p, b)) ≤
@@ -52,7 +51,7 @@ theorem collar_axial_segment_edist_le (C : CylinderReference)
     have hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun u : ℝ => ((p, u) : Cylinder))
         (Set.Icc a b) :=
       hconst.prodMk hid
-    have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1
+    have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1
         ((F : Cylinder → M) ∘ (fun u : ℝ => ((p, u) : Cylinder))) (Set.Icc a b) :=
       (F.contMDiffOn_toFun.of_le (by simp)).comp hgamma fun u hu => hsource (hU u hu)
     have hedge := edistOf_le_metricPathELength (g 0) hab hFgamma
@@ -76,10 +75,10 @@ theorem collar_axial_segment_edist_le (C : CylinderReference)
     simpa only [abs_of_nonneg (sub_nonneg.mpr hba)] using hh
 
 theorem collar_axial_edist_le (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ}
     {order : ℕ} {eps R : ℝ} {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times) (hsource : U ⊆ F.source)
     (hslab : Set.univ ×ˢ Set.Icc (-R) R ⊆ U) (p : Sphere 2) {k : ℝ}
     (hk : k ∈ Set.Icc (-R) R) :
@@ -95,10 +94,10 @@ theorem collar_axial_edist_le (C : CylinderReference)
     (collar_axial_segment_edist_le C g F cmp hmetric heps hzero hsource p hsegment)
 
 theorem collar_crossing_length_lower (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times)
     (hsource : U ⊆ F.source) {gamma : ℝ → Cylinder} {a b : ℝ} (hab : a ≤ b)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc a b))
@@ -111,21 +110,21 @@ theorem collar_crossing_length_lower (C : CylinderReference)
       (DifferentialGeometry.Geometry.Metric.Collar.collar_pathELength_bounds
         C g F cmp hmetric heps hzero hsource hgamma hU).1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem pathELength_add_metricPathELength (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+private theorem pathELength_add_metricPathELength (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (gamma : ℝ → M) {a s b : ℝ} (has : a ≤ s) (hsb : s ≤ b) :
     metricPathELength g gamma a s + metricPathELength g gamma s b =
       metricPathELength g gamma a b := by
-  let : RiemannianBundle (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+  let : RiemannianBundle (fun x : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :=
     ⟨g.toRiemannianMetric⟩
   exact Manifold.pathELength_add has hsb
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.collar_return_length_lower (C : Geometry.Neck.CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (F : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
     {U : Set Geometry.Neck.Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Geometry.Neck.Cylinder}
-    (cmp : Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times)
     (hsource : U ⊆ F.source) {gamma : ℝ → Geometry.Neck.Cylinder}
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) Geometry.Neck.CylinderModel 1 gamma (Icc (0 : ℝ) 1))
@@ -154,10 +153,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.collar_return_length_lower (C 
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_fixed_collar_shortening_constants :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : Geometry.Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Geometry.Neck.Cylinder)
-      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-      (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
+      (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+      (F : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
       (U : Set Geometry.Neck.Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
-      Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+      DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       (∀ y : Sphere 2, (y, 0) ∈ U) → ∀ (gamma : ℝ → Geometry.Neck.Cylinder),
       ContMDiffOn 𝓘(ℝ, ℝ) Geometry.Neck.CylinderModel 1 gamma (Icc (0 : ℝ) 1) →
@@ -166,7 +165,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_fixed_collar_shortening
       (∃ s ∈ Icc (0 : ℝ) 1, H₀ ≤ |(gamma s).2|) →
       ∃ shortcut : ℝ → M,
         shortcut 0 = F (gamma 0) ∧ shortcut 1 = F (gamma 1) ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 shortcut (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 shortcut (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, shortcut s ∈ F '' (univ ×ˢ ({0} : Set ℝ))) ∧
         metricPathELength (g 0) shortcut 0 1 + ENNReal.ofReal (1 / 2 : ℝ) <
           metricPathELength (g 0) ((F : Geometry.Neck.Cylinder → M) ∘ gamma) 0 1 := by

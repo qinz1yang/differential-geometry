@@ -38,8 +38,8 @@ theorem exists_essential_subfamily_motion
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
     ∃ I : Set (Fin (cnt e)), I.Nonempty ∧
-      (∀ j : Fin (cnt e), CarriesFundamentalGroupOnto (Pg e j.val) (Sp e) → j ∈ I) ∧
-      (∀ j : I, CarriesFundamentalGroupOnto (Pg e j.1.val) (Sp e)) ∧
+      (∀ j : Fin (cnt e), DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e j.val) (Sp e) → j ∈ I) ∧
+      (∀ j : I, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e j.1.val) (Sp e)) ∧
       ∃ (K : Set M₂) (ψ : M₂ ≃ₜ M₂), IsCompact K ∧ K ⊆ interior (Sp e) ∧ EqOn ψ id Kᶜ ∧
         IsPLOn 3 3 ψ (interior (G (ends e).1 '' Cc (ends e).1)) ∧
         Disjoint K (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) ∧

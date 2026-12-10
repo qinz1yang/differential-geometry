@@ -17,11 +17,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Bundle Manifold InnerProductGeometry Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -31,8 +31,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem fourPointComparison_sq_of_sectional_lower_bound_on_eight_ball
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
@@ -55,11 +55,11 @@ private theorem fourPointComparison_sq_of_sectional_lower_bound_on_eight_ball
   change dist x o < R at hx
   have hR : 0 < R := dist_nonneg.trans_lt hx
   have hpos (a : M) (hax : a ≠ x) : 0 < dist x a := dist_pos.mpr hax.symm
-  obtain ⟨u, hu, hua⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x a
+  obtain ⟨u, hu, hua⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm x a
     (by rw [hd]; exact hpos a hax)
-  obtain ⟨v, hv, hvb⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x b
+  obtain ⟨v, hv, hvb⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm x b
     (by rw [hd]; exact hpos b hbx)
-  obtain ⟨w, hw, hwc⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x c
+  obtain ⟨w, hw, hwc⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm x c
     (by rw [hd]; exact hpos c hcx)
   rw [hd] at hua hvb hwc
   have hangle (A B : M) (hA : A ∈ Metric.ball o R) (hB : B ∈ Metric.ball o R)
@@ -90,11 +90,11 @@ private theorem fourPointComparison_sq_of_sectional_lower_bound_on_eight_ball
       let P := intrinsicGeodesic g hEnorm x U s
       let Q := intrinsicGeodesic g hEnorm x V t
       have hxs : dist x P = s := by
-        have h := unit_intrinsic_subsegment_dist g hEnorm x U hU
+        have h := Toponogov.unit_intrinsic_subsegment_dist g hEnorm x U hU
           (dist x A) s (hpos A hAx) hs.1 hs.2 hminA
         rwa [hd] at h
       have hxt : dist x Q = t := by
-        have h := unit_intrinsic_subsegment_dist g hEnorm x V hV
+        have h := Toponogov.unit_intrinsic_subsegment_dist g hEnorm x V hV
           (dist x B) t (hpos B hBx) ht.1 ht.2 hminB
         rwa [hd] at h
       have hyreal : dist P y + dist y Q = dist P Q := by
@@ -113,7 +113,7 @@ private theorem fourPointComparison_sq_of_sectional_lower_bound_on_eight_ball
       have h := dist_triangle y x o
       rw [dist_comm y x] at h
       linarith [hx, hs.2, ht.2]
-    have h := hyperbolicComparisonAngle_le_arccos_inner_of_sectional_lower_bound_on_minimizing_lenses
+    have h := Toponogov.hyperbolicComparisonAngle_le_arccos_inner_of_sectional_lower_bound_on_minimizing_lenses
       g hEnorm x U V hk (hpos A hAx) (hpos B hBx) hU hV hminA hminB hlens
     rw [hUA, hVB, hd] at h
     have hn (Z : TangentSpace I x) (hZ : g.inner x Z Z = 1) : ‖Z‖ = 1 := by
@@ -122,7 +122,7 @@ private theorem fourPointComparison_sq_of_sectional_lower_bound_on_eight_ball
       rw [hZ, Real.sqrt_one]
     rw [comparisonAngleNegCurvature, ite_eq_right (pow_ne_zero 2 hk.ne'), Real.sqrt_sq hk.le]
     have hinner : inner ℝ U V = g.inner x U V := hEnorm.inner_eq x U V
-    simpa only [hyperbolicComparisonAngle, hyperbolicComparisonCosine, angle, hinner,
+    simpa only [Toponogov.hyperbolicComparisonAngle, Toponogov.hyperbolicComparisonCosine, angle, hinner,
       hn U hU, hn V hV, one_mul, div_one] using h
   have hab := hangle a b ha hb hax hbx u v hu hv hua hvb
   have hbc := hangle b c hb hc hbx hcx v w hv hw hvb hwc
@@ -132,8 +132,8 @@ private theorem fourPointComparison_sq_of_sectional_lower_bound_on_eight_ball
   rw [angle_comm w u] at hca
   linarith
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem fourPointComparison_of_sectional_lower_bound_on_eight_ball
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
@@ -159,7 +159,7 @@ theorem fourPointComparison_of_sectional_lower_bound_on_eight_ball
     have hlim (A B : M) (hA : A ≠ x) (hB : B ≠ x) :
         Tendsto (fun K : ℝ => comparisonAngleNegCurvature K
           (dist x A) (dist x B) (dist A B)) (𝓝[>] 0)
-          (𝓝 (comparisonAngle (dist x A) (dist x B) (dist A B))) :=
+          (𝓝 (Toponogov.comparisonAngle (dist x A) (dist x B) (dist A B))) :=
       tendsto_comparisonAngleNegCurvature_zero hid tendsto_const_nhds tendsto_const_nhds
         tendsto_const_nhds (hpos.mono fun _ h => h.le)
         (dist_pos.mpr hA.symm) (dist_pos.mpr hB.symm)
@@ -234,7 +234,7 @@ theorem eventually_fourPointComparison_rescaled_ball_buffer
     (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
     (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
     (p i) (inv_nonneg.mpr (sq_nonneg _)) fun y hy =>
-      DifferentialGeometry.Geometry.Collapse.sectionalBoundedBelowAt_rescaled_ball
+      DifferentialGeometry.Geometry.Curvature.CurvatureRadius.sectionalBoundedBelowAt_rescaled_ball
         (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
         y (_root_.Metric.ball_subset_ball hi hy)
 
@@ -259,18 +259,18 @@ theorem eventually_fourPointComparison_rescaled_ball
     (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
     (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
     (p i) zero_le_one fun y hy =>
-      (DifferentialGeometry.Geometry.Collapse.sectionalBoundedBelowAt_rescaled_ball
+      (DifferentialGeometry.Geometry.Curvature.CurvatureRadius.sectionalBoundedBelowAt_rescaled_ball
         (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
         y (_root_.Metric.ball_subset_ball ((le_max_right _ _).trans hi) hy)).mono hκ
 
 end Sequence
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -293,4 +293,4 @@ theorem fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt
         rw [inducedMetricSpace_ball g o (8 * R)] at hy
         exact (hsec y hy).mono (by linarith))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

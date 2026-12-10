@@ -91,7 +91,7 @@ theorem IsMetricCompatible.multilinear {cov : CovariantDerivative I F V}
     let _ : ∀ x, InnerProductSpace ℝ (V x →L[ℝ] Bundle.continuousMultilinearMap ℝ k F V x) :=
       fun x => Bundle.instInnerProductSpaceReal
         (E := fun x => V x →L[ℝ] Bundle.continuousMultilinearMap ℝ k F V x) x
-    have hH := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isMetricCompatible
+    have hH := DifferentialGeometry.Geometry.Connection.MetricCompatibility.homBundleCovariantDerivativeGen_isMetricCompatible
       cov hcov (CovariantDerivative.multilinear cov k) hk
     have he : ContMDiff (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => F) ℝ))
         (I.prod 𝓘(ℝ, F →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)) 1

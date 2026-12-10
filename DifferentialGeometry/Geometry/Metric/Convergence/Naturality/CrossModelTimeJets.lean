@@ -12,8 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open _root_.Bundle Set
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -38,8 +38,8 @@ theorem mixedTensorJetNorm_pullbackCross [SigmaCompactSpace M]
     (gcov gnorm : ℝ → SmoothRiemannianMetric J N)
     (a q : ℕ) {t : ℝ} (ht : t ∈ times) (x : M) :
     tensor02CovDerivNormWith a (A q t)
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross (gcov t) Phi)
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross (gnorm t) Phi) x =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gcov t) Phi)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gnorm t) Phi) x =
       tensor02CovDerivNormWith a (B q t) (gcov t) (gnorm t) (Phi x) :=
   tensor02CovDerivNormWith_pullbackCross (gcov t) (gnorm t) Phi (A q t) (B q t)
     (DifferentialGeometry.Geometry.Metric.Pullback.timeTensorJets_pullbackCross Phi htimes A B hA hB hzero q ht) a x

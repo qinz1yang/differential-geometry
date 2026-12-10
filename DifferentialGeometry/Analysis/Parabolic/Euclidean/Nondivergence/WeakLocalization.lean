@@ -13,7 +13,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence
 
 variable {d : ℕ}
 
@@ -41,7 +41,7 @@ theorem hasWeakPartialDeriv_second_mul_cutoff_univ
           (EuclideanSpace.single j 1) * u x)
       (fun x => η x * gk x + fderiv ℝ η x (EuclideanSpace.single k 1) * u x)
       univ := by
-  refine ⟨hasWeakPartialDeriv_mul_cutoff_univ hΩ hu hgk k hfirst_k hη hηc hηs, ?_⟩
+  refine ⟨Sobolev.hasWeakPartialDeriv_mul_cutoff_univ hΩ hu hgk k hfirst_k hη hηc hηs, ?_⟩
   let Dη : Fin d → E → ℝ := fun i x => fderiv ℝ η x (EuclideanSpace.single i 1)
   have hDη (i : Fin d) : ContDiff ℝ (⊤ : ℕ∞) (Dη i) :=
     (hη.fderiv_right (by simp)).clm_apply contDiff_const
@@ -64,8 +64,8 @@ theorem hasWeakPartialDeriv_second_mul_cutoff_univ
     simpa only [Measure.restrict_univ, smul_eq_mul] using
       (hv.continuous_smul_of_tsupport_subset hΩ.measurableSet hξ hξc hξs).locallyIntegrable
         (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have hleft := hasWeakPartialDeriv_mul_cutoff_univ hΩ hgk hgjk j hsecond hη hηc hηs
-  have hright := hasWeakPartialDeriv_mul_cutoff_univ hΩ hu hgj j hfirst_j
+  have hleft := Sobolev.hasWeakPartialDeriv_mul_cutoff_univ hΩ hgk hgjk j hsecond hη hηc hηs
+  have hright := Sobolev.hasWeakPartialDeriv_mul_cutoff_univ hΩ hu hgj j hfirst_j
     (hDη k) (hDηc k) (hDηs k)
   have hsum := hleft.add hright
     (hlocal hgk hη.continuous hηc hηs)
@@ -79,7 +79,7 @@ theorem hasWeakPartialDeriv_second_mul_cutoff_univ
   simp only [Pi.add_apply, Dη]
   ring
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence
 end
 end
 
@@ -124,7 +124,7 @@ theorem hasWeakPartialDeriv_nondivergence_cutoff
       vt =ᵐ[volume] fun x => a x * vxx x + residual x := by
   dsimp only
   have ht := hasWeakPartialDeriv_mul_cutoff_univ hΩ hu hdtU it htime hη hηc hηs
-  have hs := hasWeakPartialDeriv_second_mul_cutoff_univ hΩ hu hdu hdu hd2u
+  have hs := Nondivergence.hasWeakPartialDeriv_second_mul_cutoff_univ hΩ hu hdu hdu hd2u
     ix ix hspace hspace hsecond hη hηc hηs
   refine ⟨ht, hs.1, ?_, ?_⟩
   · convert hs.2 using 1

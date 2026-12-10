@@ -57,7 +57,7 @@ theorem IsPLHomeomorphInto.inter_nonempty_cylindrical_meridian_of_carrier
     (hf : IsCylindricalDiagram f P S) {u : EuclideanSpace ℝ (Fin 3) → M}
     (hu : IsPLHomeomorphInto 3 u V) (hSV : S ⊆ V)
     (hS : IsTopologicalSolidTorus (u '' S)) {J : Set M}
-    (hJ : IsCompact J) (hne : J.Nonempty) (hgen : CarriesFundamentalGroupOnto J (u '' S)) :
+    (hJ : IsCompact J) (hne : J.Nonempty) (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J (u '' S)) :
     (J ∩ u '' (f '' (P ×ˢ {(0 : ℝ)}))).Nonempty := by
   by_contra hnone
   have hdis : Disjoint J (u '' (f '' (P ×ˢ {(0 : ℝ)}))) :=

@@ -175,7 +175,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem planarCenter_two (n : Fin 2) : planarCenter 2 n = 0 := by
   simp [planarCenter]
@@ -469,7 +469,7 @@ section Product
 variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {i : Fin T.components.count}
 
 def annulusBaseDiffeomorph (P : ProductFibredPiece T i 2) :
-    planarSet.{u} 2 ≃ₘ⟮𝓡∂ 2, SurfaceModel.model P.base.surface.kind⟯ P.base.surface.Carrier :=
+    planarSet.{u} 2 ≃ₘ⟮𝓡∂ 2, Geometrization.GraphPresentation.SurfaceModel.model P.base.surface.kind⟯ P.base.surface.Carrier :=
   (planarBase.{u} 2 (Or.inl rfl)).isSmoothEmbedding.diffeomorphOfRangeEq P.base.isSmoothEmbedding
     (by rw [(planarBase.{u} 2 (Or.inl rfl)).range_embedding, P.base.range_embedding])
 
@@ -736,4 +736,4 @@ theorem exists_annulus_longCollar (P : ProductFibredPiece T i 2) {nf nn : Fin 2}
 
 end Product
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -21,12 +21,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem initial_laplacian_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T R : ℝ} (hT : 0 < T) (hR : 0 < R)
     (hslab : Icc 0 T ⊆ D.carrier) (hreg : Ioc 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric q.1) x₀ q.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (p : M)
@@ -48,7 +48,7 @@ private theorem initial_laplacian_bound
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-private def cutoffMonoError {G : MetricConnectionFamily (I := I) (M := M) ℝ}
+private def cutoffMonoError {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ}
     {T e e' : ℝ} (cut : ShiFixedCutoff G T e) (hee : e ≤ e') : ShiFixedCutoff G T e' where
   chi := cut.chi
   support := cut.support
@@ -72,12 +72,12 @@ private theorem initial_curvature_derivative_bound_of_unit_curvature_bounded_hor
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
       [IsManifold I ∞ X] [T2Space X] [SigmaCompactSpace X],
-      ∀ (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := X)),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)),
       ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
       Icc 0 θ ⊆ D.carrier → Ioc 0 θ ⊆ D.regular →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun q : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun q : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (S.metric q.1) x₀ q.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ p : X,
@@ -109,7 +109,7 @@ private theorem initial_curvature_derivative_bound_of_unit_curvature_bounded_hor
   have hCconn : 0 ≤ Cconnθ := shiLocalCconn_nonneg _ _
   have hHb0 : 0 ≤ Hbθ := shiLocalFirstDerivativeConst_nonneg _ _ _ _ _
   have hsec : ∀ y : X, riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal R →
-      Geometry.Riemannian.SectionalBoundedBelowAt (S.metric 0) y (-1) := by
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (S.metric 0) y (-1) := by
     intro y hy
     apply sectionalBoundedBelowAt_of_curvature_bound S zero_le_one y
     simpa only [one_pow] using hu 0 ⟨le_rfl,hθ.le⟩ y hy
@@ -118,7 +118,7 @@ private theorem initial_curvature_derivative_bound_of_unit_curvature_bounded_hor
     (a := 32) (r₁ := 3*R/4) (r₂ := R) p hθ le_rfl hslab hreg hgram hball
     (by norm_num) hsec hu (by positivity) (by linarith) le_rfl hClap hCconn
     (hlap (3*R/4) ⟨by linarith,by linarith⟩)
-  have hcut : ∀ k : Fin N, ∃ fc : ShiFixedCutoff (flowG S) θ (eps k),
+  have hcut : ∀ k : Fin N, ∃ fc : ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) θ (eps k),
       (∀ t : ℝ, ∀ x : X, riemannianEDistOf (S.metric 0) p x ≤
         ENNReal.ofReal (shiLocalRadius R (k.val+1)) → fc.chi t x = 1) ∧
       fc.support ⊆ {x : X | riemannianEDistOf (S.metric 0) p x <
@@ -171,12 +171,12 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball_bounde
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
       [IsManifold I ∞ X] [T2Space X] [SigmaCompactSpace X],
-      ∀ (D : RealTimeInterval)
-      (S : SolutionFamily (I := I) (M := X)), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
       Icc 0 θ ⊆ D.carrier → Ioc 0 θ ⊆ D.regular →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ p : X,
@@ -225,7 +225,7 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball_bounde
       simp only [P, parabolicSolution, parabolicTime, zero_div, zero_add]
     have hpgram : ∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun q : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun q : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (P.metric q.1) x₀ q.2 i j)
           (Icc 0 (c*θ) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
       intro x₀ i j
@@ -241,7 +241,7 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball_bounde
       apply hh.congr
       intro q _
       simp only [Function.comp_def, P, parabolicSolution,
-        parabolicTime, zero_add, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+        parabolicTime, zero_add, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
         scaleMetric_inner, Pi.mul_apply]
     have hball (r : ℝ) : {y : X | riemannianEDistOf (P.metric 0) p y ≤
         ENNReal.ofReal (Real.sqrt c*r)} =

@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff
 
 section RealProfiles
 
@@ -1464,4 +1464,4 @@ theorem norm_fderiv_bufferedEdgeCutoff_le {χ : ℝ → ℝ} (hχ : ContDiff ℝ
 
 end Bounds
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Analysis.Calculus.Cutoff

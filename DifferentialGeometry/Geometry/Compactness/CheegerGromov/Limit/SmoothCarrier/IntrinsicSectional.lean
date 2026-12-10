@@ -12,12 +12,12 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-theorem SmoothCarrier.sectionalCurvature_toBase_of_pullback
+theorem sectionalCurvature_toBase_of_pullback
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : Type*} [MetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 3 X]
-    {ι : Type*} (A : SmoothCompatibleAtlas E X ι)
+    {ι : Type*} (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι)
     (hA : A.IsCompatible (chartAt E : X → OpenPartialHomeomorph X E) 3)
     {n m : ℕ∞ω}
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) n E
@@ -45,12 +45,12 @@ theorem SmoothCarrier.sectionalCurvature_toBase_of_pullback
   exact ContMDiffRiemannianMetric.sectionalCurvature_eq_of_pullback G' G hm hn f
     (fun q a b => hG' q a b) x v w
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem SmoothCarrier.exists_pullback_metric_with_sectional_curvature_of_chartAt
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem exists_pullback_metric_with_sectional_curvature_of_chartAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : Type*} [MetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 3 X]
-    {ι : Type*} (A : SmoothCompatibleAtlas E X ι) (K s r : ℕ)
+    {ι : Type*} (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (K s r : ℕ)
     (hrK : r ≤ K) (hrs : r + 1 ≤ s) (hr : 2 ≤ r)
     (hA : A.IsCompatible (chartAt E : X → OpenPartialHomeomorph X E) s)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) (K : ℕ∞ω) E
@@ -97,7 +97,7 @@ theorem SmoothCarrier.exists_pullback_metric_with_sectional_curvature_of_chartAt
   exact SmoothCarrier.sectionalCurvature_toBase_of_pullback A hA3 G G'
     (by exact_mod_cast hr.trans hrK) (by exact_mod_cast hr) hG'
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
 end
 
@@ -108,13 +108,12 @@ noncomputable section
 open Set Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-open DifferentialGeometry.Analysis
 
-theorem SmoothCarrier.sectionalCurvature_nonneg_of_chart_coefficients
+theorem sectionalCurvature_nonneg_of_chart_coefficients
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {X : Type*} [MetricSpace X] {ι : Type*} (A : SmoothCompatibleAtlas E X ι)
+    {X : Type*} [MetricSpace X] {ι : Type*} (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι)
     {m : ℕ∞ω}
     (G' : ContMDiffRiemannianMetric 𝓘(ℝ, E) m E
       (TangentSpace 𝓘(ℝ, E) : SmoothCarrier A → Type _))
@@ -124,7 +123,7 @@ theorem SmoothCarrier.sectionalCurvature_nonneg_of_chart_coefficients
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j).symm y v)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j).symm y w) = c j y v w)
     (hsign : ∀ j, ∀ y ∈ (A.chart j).target, ∀ v w : E,
-      0 ≤ coefficientSectional (c j) y v w)
+      0 ≤ Curvature.Coordinates.MetricJet.coefficientSectional (c j) y v w)
     (x : SmoothCarrier A) (v w : TangentSpace 𝓘(ℝ, E) x) :
     0 ≤ G'.sectionalCurvature x v w := by
   let _ : IsManifold 𝓘(ℝ, E) 3 (SmoothCarrier A) :=
@@ -146,6 +145,6 @@ theorem SmoothCarrier.sectionalCurvature_nonneg_of_chart_coefficients
       contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas hθ }
   exact ⟨e, c j, hx, fun y hy => hreal j y hy, fun y hy => hsign j y hy⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
 end

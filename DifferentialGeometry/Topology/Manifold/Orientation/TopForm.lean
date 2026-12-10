@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.VectorBundle.Orientation.TopForm
 
 public section
 
-open Set Bundle Module DifferentialGeometry.ContinuousAlternatingMap
+open Set Bundle Module DifferentialGeometry.Analysis.Multilinear.Alternating
 open scoped Manifold ContDiff Topology
 set_option autoImplicit false
 noncomputable section
@@ -20,18 +20,18 @@ variable {m : ℕ} {E H M : Type*}
 
 theorem exists_continuous_tangentTopForm (hm : finrank ℝ E = m)
     (o : ∀ x : M, _root_.Orientation ℝ (TangentSpace I x) (Fin m))
-    (ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I) o) :
+    (ho : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I) o) :
     ∃ η : ∀ x : M, TangentSpace I x [⋀^Fin m]→L[ℝ] ℝ,
       Continuous (fun x => TotalSpace.mk' (E [⋀^Fin m]→L[ℝ] ℝ) x (η x)) ∧
       (∀ x, η x ≠ 0) ∧ ∀ x, η x ∈ positiveForms (o x) := by
   obtain ⟨η, hη, hpos⟩ :=
-    DifferentialGeometry.VectorBundle.exists_continuous_topForm_of_isCompatibleOrientation
+    DifferentialGeometry.Topology.Orientation.VectorBundle.exists_continuous_topForm_of_isCompatibleOrientation
       I (TangentSpace I) hm o ho
   exact ⟨η, hη, fun x => ne_zero_of_mem_positiveForms (hpos x), hpos⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem isCompatibleOrientation_model (p : _root_.Orientation ℝ E (Fin m)) :
-    DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E))
+    DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E))
       (fun _ : E => p) := by
   intro x
   let t := trivializationAt E (TangentSpace 𝓘(ℝ, E)) x

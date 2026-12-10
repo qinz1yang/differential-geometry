@@ -13,7 +13,7 @@ noncomputable section
 
 open Function Module
 
-namespace DifferentialGeometry.Tensor.LinearAlgebra
+namespace DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 
 variable {F V E : Type*} [AddCommGroup F] [Module ℝ F] [AddCommGroup V] [Module ℝ V]
   [AddCommGroup E] [Module ℝ E] {ιF ιV ιE : Type*}
@@ -120,4 +120,4 @@ theorem existsUnique_splitInducedOrientation {bF : Basis ιF ℝ F} {σ : ιF �
       simpa only [neg_neg] using congrArg Neg.neg hne
     exact ho''.trans hne'
 
-end DifferentialGeometry.Tensor.LinearAlgebra
+end DifferentialGeometry.Analysis.LinearAlgebra.Orientation

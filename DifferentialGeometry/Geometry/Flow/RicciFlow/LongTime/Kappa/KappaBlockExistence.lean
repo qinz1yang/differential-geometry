@@ -11,13 +11,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory renaming
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory renaming
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles
     → closedPoleSupport_C11Q6,
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests
@@ -27,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_blockData_nrBridge (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_blockData_nrBridge (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
@@ -106,7 +103,7 @@ theorem exists_blockData_nrBridge (P : OrientedThreeStage.{u}) (g : P.Metric) :
     (fun j X _ ℓ hℓ => budgetChoice_dominating P g hΛ Γ.Ctime j X hℓ.rNext_pos)
     hstep X₀ hX₀ hhist hrad₀
   obtain ⟨TW, -, hQ⟩ := htower
-  let W : ∀ n, PreparedSpatialStepRetention (TW.toChain.state n) (TW.toChain.state (n + 1))
+  let W : ∀ n, History.PreparedSpatial.PreparedSpatialStepRetention (TW.toChain.state n) (TW.toChain.state (n + 1))
       (TW.toChain.accuracy n) (1 / ((n : ℝ) + 2)) (TW.request n).epsCut (TW.request n).Dcut
       (TW.request n).mcut := fun n => Classical.choice (TW.extension n).retention
   have hraw := TW.toChain.exists_surgery_with_retained_raw_caps (fun n => (TW.inv n).distance)

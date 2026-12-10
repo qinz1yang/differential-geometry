@@ -16,7 +16,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Normal
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ H] {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
@@ -52,7 +52,7 @@ theorem actualNormalProjector_eq_normalGram
     (hemb : IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H))
     (p x : Z) (hx : x ∈ (chartAt (Fin k → ℝ) p).source) :
     actualZeroSetNormalProjector k Z x =
-      normalGramProjector (actualEmbeddingTangentCoordinates k Z p x) := by
+      Analysis.InnerProductSpace.normalGramProjector (actualEmbeddingTangentCoordinates k Z p x) := by
   exact (DifferentialGeometry.Geometry.contMDiff_normalProjector hemb).2 p x hx
 
 theorem contMDiff_actualZeroSetNormalProjector
@@ -60,4 +60,4 @@ theorem contMDiff_actualZeroSetNormalProjector
     ContMDiff 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H →L[ℝ] H) ∞
       (actualZeroSetNormalProjector k Z) := by
   exact (DifferentialGeometry.Geometry.contMDiff_normalProjector hemb).1
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Normal

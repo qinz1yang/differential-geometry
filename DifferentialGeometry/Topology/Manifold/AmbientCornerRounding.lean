@@ -165,12 +165,12 @@ theorem exists_homeomorph_smoothAbs_corner
       have hl := ((e.isLocalDiffeomorphAt _ _ ∞ hxs).comp _ _
         (DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_prod_smoothAbsCorner hε hp)).comp
         _ _ (e.symm.isLocalDiffeomorphAt _ _ ∞ ht)
-      apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hl)
+      apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hl)
       filter_upwards [e.open_source.mem_nhds hxs] with y hy
       exact hH y hy
     · have hxC : x ∉ e.symm '' ((univ : Set P) ×ˢ closedBall (0 : ℝ × ℝ) ε) :=
         fun h => hxs (hCs h)
-      apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+      apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (hg := (Diffeomorph.refl I M ∞).isLocalDiffeomorph x)
       filter_upwards [hC.isClosed.isOpen_compl.mem_nhds hxC] with y hy
       exact hfix hy

@@ -8,21 +8,16 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolume
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 
 open Set Filter TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -47,7 +42,7 @@ theorem exists_global_diffeomorph_of_smoothEmbedding_ckErr :
               riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η :=
   exists_isometry_close_of_ckErr_and_truncation_count_le.{u, u}
 
-theorem exists_late_cut_family_of_enhanced {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_late_cut_family_of_enhanced {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hadm : LongTime.hasEnhancedAdmissibilityFull F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)

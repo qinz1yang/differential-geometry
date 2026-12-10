@@ -5,10 +5,10 @@ public import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
 
 public section
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
 
 variable {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (PO n 1)} {r : ℝ}
   (D : FiniteCuspTruncation hn Γ r) (hΓ : IsDiscrete (SetLike.coe Γ))
@@ -38,10 +38,10 @@ theorem closure_interior_cylindricalCore (R : D.centers → ℝ) (hR : ∀ ξ, 0
 
 theorem isConnected_interior_cylindricalCore (R : D.centers → ℝ) (hR : ∀ ξ, 0 < R ξ) :
     IsConnected (interior (Topology.cylindricalCore (fun ξ ↦ D.horoballCylinderMap hΓ ξ) R)) := by
-  let : PathConnectedSpace (HUpper n) := HyperbolicGeodesic.pathConnectedSpace hn
+  let : PathConnectedSpace (HUpper n) := Geodesic.pathConnectedSpace hn
   let : Finite D.centers := D.finite_centers
   exact Topology.isConnected_interior_cylindricalCore (fun ξ ↦ D.horoballCylinderMap hΓ ξ)
     (D.horoballCylinderMap_isClosedEmbedding hΓ) (D.isOpen_image_horoballCylinderMap_pos hΓ)
     (D.pairwise_disjoint_range_horoballCylinderMap hΓ) R hR
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

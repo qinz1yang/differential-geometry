@@ -7,7 +7,6 @@ public section
 
 section
 open Set Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -16,11 +15,11 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lRegularizedAction_join_lt_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a c b : ℝ) (hac : a < c) (hcb : c < b)
     (α β : ℝ → M)
@@ -65,8 +64,8 @@ theorem exists_lRegularizedAction_join_lt_on_carrier
   simpa only [haction] using hn
 
 theorem exists_lRegularizedAction_join_lt_on_carrier_of_contMDiff
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a c b : ℝ) (hac : a ≤ c) (hcb : c ≤ b)
     (α β : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α) (hβ : ContMDiff 𝓘(ℝ, ℝ) I 1 β)
@@ -95,7 +94,6 @@ end
 
 section
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -104,11 +102,11 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lRegularizedAction_finite_join_lt_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D) (T : ℝ)
     (n : ℕ) (hn : 0 < n) (t : ℕ → ℝ) (β : ℕ → ℝ → M)
     (ht : ∀ k < n, t k ≤ t (k + 1))

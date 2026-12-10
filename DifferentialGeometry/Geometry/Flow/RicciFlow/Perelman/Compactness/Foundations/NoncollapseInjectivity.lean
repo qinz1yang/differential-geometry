@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.NoncollapseInjectivity
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.ExponentialDecay
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering
+
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
@@ -16,17 +18,16 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow
+namespace Perelman.Compactness.Foundations
 
-open _root_.Bundle _root_.Manifold MeasureTheory Metric Set
+open _root_.Bundle _root_.Manifold MeasureTheory _root_.Metric Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -36,9 +37,9 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 namespace PointedFlowData
 
-def baseFlowBall
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (F : PointedFlowData.{u, uE, uH} (I := I) D)
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.baseFlowBall
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
     (hzero : 0 ∈ D.carrier) (r : Real) (hr : 0 < r) :
     letI : TopologicalSpace F.M := F.topology
     letI : ChartedSpace H F.M := F.charted
@@ -51,7 +52,7 @@ def baseFlowBall
       infer_instance
     letI : SigmaCompactSpace F.M := F.sigmaCompact
     letI : T2Space F.M := F.t2
-    DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+    DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
       F.S ⟨0, hzero⟩ := by
   letI : TopologicalSpace F.M := F.topology
   letI : ChartedSpace H F.M := F.charted
@@ -69,8 +70,8 @@ def baseFlowBall
 end PointedFlowData
 
 structure IsFlowNoncollapsingScaleBound
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    (V : FlowNoncollapsingScale (I := I) X) : Prop where
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    (V : Compactness.Foundations.FlowNoncollapsingScale (I := I) X) : Prop where
   curvature : ∀ i : Nat,
     letI : TopologicalSpace (X.term i).M := (X.term i).topology
     letI : ChartedSpace H (X.term i).M := (X.term i).charted
@@ -83,7 +84,7 @@ structure IsFlowNoncollapsingScaleBound
       infer_instance
     letI : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
     letI : T2Space (X.term i).M := (X.term i).t2
-    (PointedFlowData.baseFlowBall (I := I) (X.term i)
+    (Compactness.Foundations.PointedFlowData.baseFlowBall (I := I) (X.term i)
       V.zero_mem V.radius V.radius_pos).IsRmControlled
   noncollapsed : ∀ i : Nat,
     letI : TopologicalSpace (X.term i).M := (X.term i).topology
@@ -97,28 +98,28 @@ structure IsFlowNoncollapsingScaleBound
       infer_instance
     letI : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
     letI : T2Space (X.term i).M := (X.term i).t2
-    (PointedFlowData.baseFlowBall (I := I) (X.term i)
+    (Compactness.Foundations.PointedFlowData.baseFlowBall (I := I) (X.term i)
       V.zero_mem V.radius V.radius_pos).IsKappaNoncollapsed V.kappa
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def flowInjOfVol
-    (X : PointedFlowSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) (X.atZero (I := I)))
+    (X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I))
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) (X.atZero (I := I)))
     (hconn : ∀ i : Nat,
       letI : TopologicalSpace ((X.atZero (I := I)).obj i).M :=
         ((X.atZero (I := I)).obj i).topology
       ConnectedSpace ((X.atZero (I := I)).obj i).M)
-    (hgeom : SeqBoundedGeometry (I := I) (X.atZero (I := I)))
-    (V : FlowNoncollapsingScale (I := I) X)
+    (hgeom : Compactness.CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) (X.atZero (I := I)))
+    (V : Compactness.Foundations.FlowNoncollapsingScale (I := I) X)
     (hvol : IsFlowNoncollapsingScaleBound (I := I) V) :
-    FlowScaleInjectivityBound (I := I) X := by
+    Compactness.Foundations.FlowScaleInjectivityBound (I := I) X := by
   classical
   letI : MeasurableSpace E := borel E
   letI : BorelSpace E := ⟨rfl⟩
-  let Y : PointedRiemannianSeq.{u, uE, uH} (I := I) :=
+  let Y : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) :=
     X.atZero (I := I)
-  let hctrl := exists_intr_control (I := I) Y hcomplete hconn hgeom
+  let hctrl := Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.exists_intr_control (I := I) Y hcomplete hconn hgeom
   let rCtrl : Real := hctrl.choose
   have hrCtrl : 0 < rCtrl := hctrl.choose_spec.1
   have hcontrol := hctrl.choose_spec.2
@@ -224,14 +225,14 @@ noncomputable def flowInjOfVol
     (Y.obj i).emetricSpace (I := I)
   have : IsRiemannianManifold I (Y.obj i).M := ⟨fun _ _ => rfl⟩
   let : CompleteSpace (Y.obj i).M :=
-    MetricComplete.complete (I := I) (Y.obj i) hcomplete'
+    Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (Y.obj i) hcomplete'
   let : ConnectedSpace (Y.obj i).M := hconn i
   let hEnorm : ∀ (y : (Y.obj i).M) (w : TangentSpace I y),
       ‖w‖ₑ =
         ENNReal.ofReal (Real.sqrt ((Y.obj i).metric.inner y w w)) := by
     intro y w
     with_unfolding_all
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) (Y.obj i).metric y w
   have hsCtrl : s < rCtrl := by
     have hsle : s ≤ rCtrl / 10 := min_le_left _ _
@@ -279,10 +280,10 @@ noncomputable def flowInjOfVol
     exact (hcontrol i (Y.obj i).basepoint).2
       ⟨z.1, _root_.Metric.ball_subset_ball hfiveCtrl.le z.2⟩
   have hRm :
-      Rm04GlobalBound (I := I) (M := (Y.obj i).M)
+      Comparison.Volume.Ball.Rm04GlobalBound (I := I) (M := (Y.obj i).M)
         (Y.obj i).metric K := by
     intro y
-    exact (rm04Bound_of_seq (I := I) hgeom i y).trans (by
+    exact (Compactness.CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) hgeom i y).trans (by
       dsimp only [K]
       linarith)
   have hRic :
@@ -302,8 +303,8 @@ noncomputable def flowInjOfVol
         ricciLower_of_rm (I := I) (Y.obj i).metric
           (by
             simpa only [n,
-              Geometry.Riemannian.VolumeComparison.Rm04GlobalBound] using
-              rm04Bound_of_seq (I := I) hgeom i)
+              Comparison.Volume.Ball.Rm04GlobalBound] using
+              Compactness.CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) hgeom i)
       have hq2 : q ^ 2 = (n : Real) ^ 2 * K := by
         dsimp only [q]
         rw [mul_pow, Real.sq_sqrt hK.le]
@@ -330,9 +331,9 @@ noncomputable def flowInjOfVol
   have hno :
       ∀ z, z ∈ Metric.ball (0 : E) (2 * s) → z ≠ 0 →
         ∀ t, t ∈ Ioo (0 : Real) 1 →
-          ¬ IsConjVec (I := I) (Y.obj i).metric hEnorm
+          ¬ ConjugatePoint.IsConjVec (I := I) (Y.obj i).metric hEnorm
             (Y.obj i).basepoint
-            ((t • normalFrame (I := I) (Y.obj i).metric
+            ((t • Exponential.NormalCoordinates.normalFrame (I := I) (Y.obj i).metric
               (Y.obj i).basepoint z :
               TangentSpace I (Y.obj i).basepoint) : E) := by
     intro z hz hz0 t ht
@@ -346,7 +347,7 @@ noncomputable def flowInjOfVol
         _ < 2 * s := hz
         _ < rCtrl := htwoCtrl
     have hraw :=
-      intrinsicFrame_not_conj (I := I) (Y.obj i).metric hEnorm
+      Exponential.Intrinsic.Framed.intrinsicFrame_not_conj (I := I) (Y.obj i).metric hEnorm
         (Y.obj i).basepoint (t • z) (c := (1 / 2 : Real)) (by norm_num)
         (fun v => (hmetricCtrl (t • z) htz v).1)
     simpa only [map_smul] using hraw
@@ -357,7 +358,7 @@ noncomputable def flowInjOfVol
         riemannianEDist I (Y.obj i).basepoint y <
           ENNReal.ofReal s}
   let P : ENNReal :=
-    intrinsicPullVol (I := I) (Y.obj i).metric hEnorm
+    InjectivityRadius.intrinsicPullVol (I := I) (Y.obj i).metric hEnorm
       (Y.obj i).basepoint (2 * s)
   have hVxRaw :
       Vx ≤
@@ -372,20 +373,20 @@ noncomputable def flowInjOfVol
               riemannianEDist I (Y.obj i).basepoint y <
                 ENNReal.ofReal (2 * s)} := by
         exact measure_mono
-          (edistBall_mono (I := I) (Y.obj i).basepoint
+          (Comparison.Volume.Segment.edistBall_mono (I := I) (Y.obj i).basepoint
             (by linarith : s ≤ 2 * s))
       _ ≤
           (volume : Measure
             (EuclideanSpace Real (Fin n))).toSphere Set.univ *
               ENNReal.ofReal modelTwo := by
         simpa only [modelTwo, d, n] using
-          (segmentBall_vol_le_euclidean (I := I) (Y.obj i).metric hEnorm
+          (Comparison.Volume.Segment.Ball.segmentBall_vol_le_euclidean (I := I) (Y.obj i).metric hEnorm
             (Y.obj i).basepoint hq (by positivity : 0 < 2 * s) hRic)
   have hPraw :
       P ≤ (volume : Measure E).toSphere Set.univ *
         ENNReal.ofReal modelTwo := by
     simpa only [P, modelTwo, d, n] using
-      (intrinsicPullVol_le_hyperbolic (I := I) (Y.obj i).metric hEnorm
+      (InjectivityRadius.intrinsicPullVol_le_hyperbolic (I := I) (Y.obj i).metric hEnorm
         (Y.obj i).basepoint hq (by positivity : 0 < 2 * s) hno hRic)
   have hsphereBEq :
       (volume : Measure
@@ -425,7 +426,7 @@ noncomputable def flowInjOfVol
       Vlarge * ENNReal.ofReal modelSmall ≤
         ENNReal.ofReal modelLarge * Vx := by
     simpa only [Vlarge, Vx, modelSmall, modelLarge, d, n] using
-      (segmentBall_vol_rel (I := I) (Y.obj i).metric hEnorm
+      (Comparison.Volume.Segment.Polar.segmentBall_vol_rel (I := I) (Y.obj i).metric hEnorm
         (Y.obj i).basepoint hq hs hsLarge hRic)
   have hNC :
       ENNReal.ofReal V.kappa *
@@ -468,10 +469,10 @@ noncomputable def flowInjOfVol
     (ENNReal.ofReal_le_iff_le_toReal hVxFin).2 hlowReal
   have hcgt :
       ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
-        intrinsicInjRadius (I := I) (Y.obj i).metric hEnorm
+        Comparison.InjectivityRadius.intrinsicInjRadius (I := I) (Y.obj i).metric hEnorm
           (Y.obj i).basepoint := by
     simpa only [Vx, P, two_mul] using
-      (intrinsicInjRadius_ge_cheeger_gromov_taylor (I := I) (K := K) (R := 5 * s)
+      (InjectivityRadius.intrinsicInjRadius_ge_cheeger_gromov_taylor (I := I) (K := K) (R := 5 * s)
         (r₀ := s) (s := s) (Y.obj i).metric hEnorm
         (Y.obj i).basepoint hK (by positivity) hfivePi hRm hlocalFive
         hs (InjectivityRadius.add_two_mul_lt_five_mul_of_pos hs) (InjectivityRadius.lt_five_mul_div_four_of_pos hs))
@@ -485,8 +486,8 @@ noncomputable def flowInjOfVol
       (by
         gcongr)
       hDen
-  simpa only [Y, PointedRiemannianManifold.intrinsicInjRadius] using
+  simpa only [Y, Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.intrinsicInjRadius] using
     hratio.trans hcgt
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Perelman.Compactness.Foundations
+end DifferentialGeometry.Geometry.Flow.RicciFlow

@@ -11,10 +11,8 @@ public import DifferentialGeometry.Analysis.Matrix.ContDiff
 public section
 
 open Set Function Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff Topology BigOperators
 
 set_option autoImplicit false
@@ -39,7 +37,7 @@ theorem metricCLMSection_jointContMDiffOn_of_chartGram_Ioo
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -57,7 +55,7 @@ theorem metricCLMSection_jointContMDiffOn_of_chartGram_Ioo
   have hgram_sh : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gsh p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gsh p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) (b - a) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     have hmaps : Set.MapsTo (fun p : ℝ × M => (p.1 + a, p.2))
@@ -66,7 +64,7 @@ theorem metricCLMSection_jointContMDiffOn_of_chartGram_Ioo
       rintro ⟨s, m⟩ ⟨hs, hm⟩
       exact ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, hm⟩
     exact (hgram x₀ i j).comp haddC.contMDiffOn hmaps
-  have hsh := metricCLMSection_jointContMDiffOn_of_chartGram (I := I) gsh (b - a) hgram_sh
+  have hsh := Family.metricCLMSection_jointContMDiffOn_of_chartGram (I := I) gsh (b - a) hgram_sh
   have hmaps2 : Set.MapsTo (fun p : ℝ × M => (p.1 - a, p.2))
       (Set.Ioo a b ×ˢ (Set.univ : Set M))
       (Set.Ioo (0 : ℝ) (b - a) ×ˢ (Set.univ : Set M)) := by
@@ -110,7 +108,7 @@ theorem chartGram_iteratedFDeriv_jointContinuousOn_of_contMDiffOn
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {Sp : Set (ℝ × M)}
     (hSp : Sp ⊆ Set.Ioo a b ×ˢ chartLeviCivitaGoodSet (I := I) α)
@@ -118,7 +116,7 @@ theorem chartGram_iteratedFDeriv_jointContinuousOn_of_contMDiffOn
     ContinuousOn
       (fun q : ℝ × M =>
         iteratedFDeriv ℝ k
-          (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g q.1) α i j)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g q.1) α i j)
           (extChartAt I α q.2)) Sp := by
   have hF := chartGramOnE_jointContDiffOn (I := I) g a b α hsmooth i j
   have hUopen : IsOpen (Set.Ioo a b ×ˢ interior ((extChartAt I α).target)) :=
@@ -143,7 +141,7 @@ theorem metricFrameComp_jointContMDiffOn_of_chartGram
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {Idx : Type} (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u) (i j : Idx) :
@@ -186,18 +184,18 @@ theorem cartesianInverseMetric_contDiffOn
     ContDiffOn ℝ ∞ (fun p : ℝ × E => chartInvGramMatrix (g p.1) p.2 p.2 i j)
       (K ×ˢ (univ : Set E)) := by
   let A : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun p => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) (g p.1) p.2 p.2
+    fun p => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) (g p.1) p.2 p.2
   have hA : ∀ a b, ContDiffOn ℝ ∞ (fun p => A p a b) (K ×ˢ (univ : Set E)) := by
     intro a b
-    have hpair := (hg.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a))).clm_apply
-      (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b))
+    have hpair := (hg.clm_apply (contDiffOn_const (c := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E a))).clm_apply
+      (contDiffOn_const (c := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E b))
     apply hpair.congr
     intro p _
-    simp only [A, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, TangentBundle.symmL_model_space]
+    simp only [A, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber, TangentBundle.symmL_model_space]
     rfl
   have hdet : ∀ p ∈ K ×ˢ (univ : Set E), (A p).det ≠ 0 := by
     intro p _
-    exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g p.1) p.2
+    exact ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (g p.1) p.2
       (FiberBundle.mem_baseSet_trivializationAt' p.2))
   have hfull := DifferentialGeometry.Analysis.contDiffOn_matrix_inv_of_det_ne_zero hA hdet
   change ContDiffOn ℝ ∞ (fun p : ℝ × E => (A p)⁻¹ i j) (K ×ˢ (univ : Set E))

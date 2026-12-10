@@ -14,10 +14,10 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Analysis (affineSliceCoeff affineSliceCoeff_apply
-  coefficientSectional_affineSliceCoeff coefficientSectional_transition_cross)
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul (affineSliceCoeff affineSliceCoeff_apply coefficientSectional_affineSliceCoeff)
+open DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet (coefficientSectional_transition_cross)
 
 theorem finrank_eq_of_local_rightInverse {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -174,7 +174,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   have hWo : IsOpen W := c.open_target.preimage (continuous_const.add J.continuous)
   have hWU : MapsTo (fun z : D => a₀ + J z) W c.target := fun z hz => hz
   have htg' : ∀ z ∈ W, ∀ X u : D, ∃ Z : D,
-      MetricKoszul.raisedKoszulOp (C (a₀ + J z)) (fderiv ℝ C (a₀ + J z)) (J X) (J u) = J Z := by
+      Geodesic.Equation.MetricSpray.raisedKoszulOp (C (a₀ + J z)) (fderiv ℝ C (a₀ + J z)) (J X) (J u) = J Z := by
     intro z hz X u
     have hy : c.symm (a₀ + J z) ∈ c.source := c.toPartialEquiv.map_target hz
     have hyS : c.symm (a₀ + J z) ∈ S := (himage.symm_apply_mem_iff hz).2 (hJA z)
@@ -186,7 +186,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     have h1 := (Submodule.starProjection_apply_eq_zero_iff Dᗮ).mp h0
     rw [Submodule.orthogonal_orthogonal] at h1
     exact ⟨⟨_, h1⟩, rfl⟩
-  set ψ := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, EB) 3 s₀ with hψ
+  set ψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt 𝓘(ℝ, EB) 3 s₀ with hψ
   have hψs₀ : s₀ ∈ ψ.source := mem_extChartAt_source s₀
   have hψl : ∀ p ∈ ψ.source, ψ.symm (ψ p) = p := fun p hp => ψ.toPartialEquiv.left_inv hp
   have hcl : ∀ x ∈ c.source, c.symm (c x) = x := fun x hx => c.toPartialEquiv.left_inv hx
@@ -194,7 +194,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   set u₀ : EB := ψ s₀ with hu₀def
   have hps : ψ.symm u₀ = s₀ := hψl s₀ hψs₀
   refine (gS.sectionalCurvature_eq_coefficientSectional hm ψ hψs₀ v w).trans ?_
-  set c3 := DifferentialGeometry.PartialDiffeomorph.ofLE c h3r with hc3
+  set c3 := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE c h3r with hc3
   refine Eq.trans ?_ (g.sectionalCurvature_eq_coefficientSectional
     (le_trans (by norm_num) (le_self_add.trans' h3r)) c3 hx₀c
     (mfderiv 𝓘(ℝ, EB) I b s₀ v) (mfderiv 𝓘(ℝ, EB) I b s₀ w)).symm
@@ -335,7 +335,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     (b := fun y => (gS.inner (ψ.symm y) : EB →L[ℝ] EB →L[ℝ] ℝ).bilinearComp
       (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y : EB →L[ℝ] EB)
       (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y : EB →L[ℝ] EB))
-    hUo hWo (DifferentialGeometry.Analysis.contDiffOn_affineSliceCoeff hC2 a₀ J hWU) hCAsymm hCAco
+    hUo hWo (DifferentialGeometry.Geometry.Comparison.FiniteSoul.contDiffOn_affineSliceCoeff hC2 a₀ J hWU) hCAsymm hCAco
     hΦ₀d hΦUW hinv hpull hu₀U (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ s₀ v)
     (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ s₀ w)).trans ?_
   refine (coefficientSectional_affineSliceCoeff c.open_target hC2 hCsymm hCco a₀ hJinj hWo hWU htg'
@@ -356,8 +356,8 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
         mfderiv I 𝓘(ℝ, E) c x₀ (mfderiv 𝓘(ℝ, EB) I b s₀ a) := fun a => key s₀ hps a rfl
   have hpt : a₀ + J (Φ₀ u₀) = a₀ :=
     (hΦeq u₀ hu₀U).trans (congrArg (fun p => c (b p)) hps)
-  exact (congrArg (fun z => DifferentialGeometry.Analysis.coefficientSectional C z _ _) hpt).trans
-    (congrArg₂ (DifferentialGeometry.Analysis.coefficientSectional C a₀) (hJv v) (hJv w))
+  exact (congrArg (fun z => DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional C z _ _) hpt).trans
+    (congrArg₂ (DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional C a₀) (hJv v) (hJv w))
 
 end Pointwise
 
@@ -371,8 +371,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
   {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -495,9 +495,9 @@ theorem finite_core_sublevel_enclosure {M : Type*} [MetricSpace M] [ChartedSpace
 
 end CoreEnclosure
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -505,8 +505,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -530,4 +530,4 @@ theorem exists_inducedMetric_sectional_nonneg
   obtain ⟨gS, hin, hsecS⟩ := exists_inducedMetric_sectional_eq g hr hnorm hS htg b hb hbS hbinv
   exact ⟨gS, hin, fun s v w => (hsecS s v w).symm ▸ hsec _ _ _⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

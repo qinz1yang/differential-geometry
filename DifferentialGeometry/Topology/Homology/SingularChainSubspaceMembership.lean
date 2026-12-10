@@ -17,7 +17,6 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
@@ -43,7 +42,7 @@ theorem singularSimplexChain_apply_one_eq_integralSimplexChain (n : ℕ)
       integralSimplexChain n ((integralSingularSimplexEquiv n X).symm σ) := rfl
 
 theorem integralCoefficients_smul_apply {N : ModuleCat.{0} ℤ} (c : ℤ)
-    (f : SingularPair.integerCoefficients.{0} ⟶ N) (x : SingularPair.integerCoefficients.{0}) :
+    (f : Homology.integerCoefficients.{0} ⟶ N) (x : Homology.integerCoefficients.{0}) :
     (c • f) x = c • f x := by
   simp only [ModuleCat.hom_smul, LinearMap.smul_apply]
 

@@ -25,23 +25,23 @@ theorem constantPositiveSectionalCurvatureMetric_iff [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) :
     constantPositiveSectionalCurvatureMetric g ↔
       ∃ c : ℝ, 0 < c ∧ ∀ x (v w : TangentSpace I x),
-        LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g x v w = c := by
+        LinearIndependent ℝ ![v, w] → Riemann.SectionalCurvature.sectionalCurvature g x v w = c := by
   constructor
   · rintro ⟨c, hc, hsec⟩
     refine ⟨c, hc, fun x v w hLI => ?_⟩
     have hden : 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-      simpa only [Riemannian.sectionalCurvatureDenominator_def]
-        using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
-    rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div, hsec x v w]
+      simpa only [Riemann.sectionalCurvatureDenominator_def]
+        using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
+    rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div, hsec x v w]
     field_simp [ne_of_gt hden]
   · rintro ⟨c, hc, hsec⟩
     refine ⟨c, hc, fun x v w => ?_⟩
     by_cases hLI : LinearIndependent ℝ ![v, w]
     · have hden : 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-        simpa only [Riemannian.sectionalCurvatureDenominator_def]
-          using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
+        simpa only [Riemann.sectionalCurvatureDenominator_def]
+          using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
       have hcurv := hsec x v w hLI
-      rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div] at hcurv
+      rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hcurv
       field_simp [ne_of_gt hden] at hcurv
       linarith
     · rw [Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent g x v w hLI]

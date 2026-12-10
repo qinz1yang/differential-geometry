@@ -11,20 +11,18 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -55,14 +53,14 @@ theorem exists_ric_trace
       have hmc : IsMetricCompatible (I := I) cov g := by
         exact leviCivitaConnection_isMetricCompatible (I := I) g
       have hRm := Metric.Convergence.iterCov_realizes (I := I) g Rm k
-      have hreindex := totalNabla0SRealizes_domDomCongr (I := I) cov e _ _ hRm
+      have hreindex := TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I) cov e _ _ hRm
       have htrace := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
         (s := 2 + k) cov g hmc _ _ hreindex
       rw [← he] at htrace
       have hric := Metric.Convergence.iterCov_realizes (I := I) g
         (metricTraceCovariantFourField (I := I) (M := M) g Rm) k
-      have hout := Tensor0SBundle.totalNabla0SRealizes_unique (I := I) hric htrace
-      refine ⟨(frontExtendEquiv e).trans (traceNablaShuffle (2 + k)), ?_⟩
+      have hout := TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hric htrace
+      refine ⟨(TensorNabla.Naturality.frontExtendEquiv e).trans (traceNablaShuffle (2 + k)), ?_⟩
       rw [← Tensor0SField.domDomCongr_trans]
       exact hout
 
@@ -71,10 +69,10 @@ theorem iterRic_normSq_le
     (g : SmoothRiemannianMetric I M)
     (Rm : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (k : Nat) (x : M) :
-    normSq0S (I := I) g x (2 + k)
+    TensorInner.FiberMetric.normSq0S (I := I) g x (2 + k)
         (iterCov (I := I) g 2 (metricTraceCovariantFourField (I := I) (M := M) g Rm) k x) <=
       (Module.finrank Real E : Real) ^ ((2 + k) + 2) *
-        normSq0S (I := I) g x (4 + k) (iterCov (I := I) g 4 Rm k x) := by
+        TensorInner.FiberMetric.normSq0S (I := I) g x (4 + k) (iterCov (I := I) g 4 Rm k x) := by
   classical
   obtain ⟨e, he⟩ := exists_ric_trace (I := I) g Rm k
   rw [he]
@@ -82,21 +80,21 @@ theorem iterRic_normSq_le
     ((Tensor0SField.domDomCongr (I := I) (∞ : WithTop ℕ∞) e
       (iterCov (I := I) g 4 Rm k)) x)
   rw [Tensor0SField.domDomCongr_apply] at htrace
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    have h' := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h' i j
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h' i j
   have hperm :
-      normSq0S (I := I) g x ((2 + k) + 2)
+      TensorInner.FiberMetric.normSq0S (I := I) g x ((2 + k) + 2)
           ((iterCov (I := I) g 4 Rm k x).domDomCongr e) =
-        normSq0S (I := I) g x (4 + k) (iterCov (I := I) g 4 Rm k x) :=
-    normSq0S_domDomCongr (I := I) g x basis hinv e
+        TensorInner.FiberMetric.normSq0S (I := I) g x (4 + k) (iterCov (I := I) g 4 Rm k x) :=
+    TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x basis hinv e
       (iterCov (I := I) g 4 Rm k x)
   rw [metricTraceFirstTwoField_apply]
   exact htrace.trans_eq
     (congrArg (fun z => (Module.finrank Real E : Real) ^ ((2 + k) + 2) * z) hperm)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric

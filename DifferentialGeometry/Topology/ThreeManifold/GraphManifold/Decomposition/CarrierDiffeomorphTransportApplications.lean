@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -22,19 +22,19 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_rawGraphPresentation_solidTorusCarrier_opposite :
-    ∃ G : RawGraphPresentation solidTorusCarrier.{u}.opposite,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation solidTorusCarrier.{u}.opposite,
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 1 :=
   exists_rawGraphPresentation_of_solidTorus_diffeomorph (W := solidTorusCarrier.{u}.opposite)
     (Diffeomorph.refl solidTorusCarrier.{u}.model solidTorusCarrier.{u}.Carrier ∞)
 
 theorem exists_rawGraphPresentation_mobiusBundleCarrier_opposite :
-    ∃ G : RawGraphPresentation mobiusBundleCarrier.{u}.opposite,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation mobiusBundleCarrier.{u}.opposite,
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 1 :=
   exists_rawGraphPresentation_of_twistedIBundle_diffeomorph (W := mobiusBundleCarrier.{u}.opposite)
     (Diffeomorph.refl mobiusBundleCarrier.{u}.model mobiusBundleCarrier.{u}.Carrier ∞)
 
 theorem exists_rawGraphPresentation_annulusCircleCarrier_opposite :
-    ∃ G : RawGraphPresentation annulusCircleCarrier.{u}.opposite,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation annulusCircleCarrier.{u}.opposite,
       ∃ h : G.externalCount = annulusRawPresentation.{u}.externalCount,
         G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 2 ∧
         ∀ i t, G.external.torusMap i t =

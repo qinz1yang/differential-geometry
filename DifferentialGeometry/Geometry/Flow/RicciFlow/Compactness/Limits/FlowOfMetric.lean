@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundatio
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -16,7 +15,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits
 namespace RicciFlow
 
 universe u uE uH
@@ -33,7 +32,7 @@ variable [IsManifold I 1 M]
 
 end RicciFlow
 
-namespace CheegerGromovCompactness
+
 
 universe u uE uH
 
@@ -43,8 +42,8 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
 def flowOfMetric
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (g :
       letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -64,8 +63,8 @@ def flowOfMetric
         infer_instance
       DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
         ({ metric := g } :
-          DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := P.M)) D) :
-    PointedFlowData.{u, uE, uH} (I := I) D where
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M)) D) :
+    Foundations.PointedFlowData.{u, uE, uH} (I := I) D where
   M := P.M
   topology := P.topology
   charted := P.charted
@@ -87,12 +86,12 @@ def flowOfMetric
       change IsManifold I ∞ P.M
       infer_instance
     ({ metric := g } :
-      DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := P.M))
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M))
   isSolution := hsol
 
 theorem flowOfMetric_atTime
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (g :
       letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
@@ -112,7 +111,7 @@ theorem flowOfMetric_atTime
         infer_instance
       DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
         ({ metric := g } :
-          DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := P.M)) D)
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M)) D)
     (t : Real)
     (h : g t = P.metric) :
     (flowOfMetric (I := I) D P g hsol).atTime t = P := by
@@ -126,8 +125,8 @@ theorem flowOfMetric_atTime
          t2 := P.t2
          t2TangentBundle := P.t2TangentBundle
          basepoint := P.basepoint
-         metric := m } : PointedRiemannianManifold.{u, uE, uH} (I := I)))
+         metric := m } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)))
     h
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits

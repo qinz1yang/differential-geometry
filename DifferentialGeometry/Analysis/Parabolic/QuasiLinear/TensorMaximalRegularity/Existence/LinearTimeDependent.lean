@@ -9,7 +9,7 @@ noncomputable section
 open MeasureTheory Filter
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence
 
 variable {X Y Z W : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -20,21 +20,21 @@ variable {X Y Z W : Type*}
 
 omit [CompleteSpace W] in
 private theorem timeResponse_forcing_norm_le
-    (L : timeL2 W T →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
+    (L : TimeSobolev.timeL2 W T →L[ℝ] TimeSobolev.timeL2 Z T) (J : Z →L[ℝ] Y)
     (B : ℝ) (hL : ‖L‖ ≤ B)
-    (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
-    (A2 : ℝ → Z →L[ℝ] W) (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
-    (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → Y →L[ℝ] W) (hA1 : MemLp A1 2 (timeMeasure T))
-    (f0 f : timeL2 W T)
+    (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂TimeSobolev.timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
+    (A2 : ℝ → Z →L[ℝ] W) (hA2 : AEStronglyMeasurable A2 (TimeSobolev.timeMeasure T))
+    (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂TimeSobolev.timeMeasure T, ‖A2 t‖ ≤ C2)
+    (A1 : ℝ → Y →L[ℝ] W) (hA1 : MemLp A1 2 (TimeSobolev.timeMeasure T))
+    (f0 f : TimeSobolev.timeL2 W T)
     (hsmall : (C2 : ℝ) * B + C * ‖hA1.toLp A1‖ < 1)
-    (hf : f = timeOp A2 hA2 C2 hC2 (L f) + DifferentialGeometry.Analysis.Parabolic.timeResponse L J C hC A1 hA1 f + f0) :
+    (hf : f = TimeSobolev.timeOp A2 hA2 C2 hC2 (L f) + DifferentialGeometry.Analysis.Parabolic.timeResponse L J C hC A1 hA1 f + f0) :
     ‖f‖ ≤ ‖f0‖ / (1 - ((C2 : ℝ) * B + C * ‖hA1.toLp A1‖)) := by
-  have hprincipal : ‖timeOp A2 hA2 C2 hC2 (L f)‖ ≤ ((C2 : ℝ) * B) * ‖f‖ := by
+  have hprincipal : ‖TimeSobolev.timeOp A2 hA2 C2 hC2 (L f)‖ ≤ ((C2 : ℝ) * B) * ‖f‖ := by
     calc
-      _ ≤ ‖timeOp A2 hA2 C2 hC2‖ * ‖L f‖ := (timeOp A2 hA2 C2 hC2).le_opNorm _
+      _ ≤ ‖TimeSobolev.timeOp A2 hA2 C2 hC2‖ * ‖L f‖ := (TimeSobolev.timeOp A2 hA2 C2 hC2).le_opNorm _
       _ ≤ (C2 : ℝ) * (B * ‖f‖) :=
-        mul_le_mul (timeOp_norm_le A2 hA2 C2 hC2)
+        mul_le_mul (TimeSobolev.timeOp_norm_le A2 hA2 C2 hC2)
           ((L.le_opNorm f).trans (mul_le_mul_of_nonneg_right hL (norm_nonneg f)))
           (norm_nonneg _) C2.coe_nonneg
       _ = _ := (mul_assoc (C2 : ℝ) B ‖f‖).symm
@@ -43,9 +43,9 @@ private theorem timeResponse_forcing_norm_le
     DifferentialGeometry.Analysis.Parabolic.timeResponse_norm_le L J C hC A1 hA1 f
   have hnorm : ‖f‖ ≤ ((C2 : ℝ) * B + C * ‖hA1.toLp A1‖) * ‖f‖ + ‖f0‖ := by
     calc
-      ‖f‖ = ‖timeOp A2 hA2 C2 hC2 (L f) + DifferentialGeometry.Analysis.Parabolic.timeResponse L J C hC A1 hA1 f + f0‖ :=
+      ‖f‖ = ‖TimeSobolev.timeOp A2 hA2 C2 hC2 (L f) + DifferentialGeometry.Analysis.Parabolic.timeResponse L J C hC A1 hA1 f + f0‖ :=
         congrArg norm hf
-      _ ≤ (‖timeOp A2 hA2 C2 hC2 (L f)‖ + ‖DifferentialGeometry.Analysis.Parabolic.timeResponse L J C hC A1 hA1 f‖) + ‖f0‖ :=
+      _ ≤ (‖TimeSobolev.timeOp A2 hA2 C2 hC2 (L f)‖ + ‖DifferentialGeometry.Analysis.Parabolic.timeResponse L J C hC A1 hA1 f‖) + ‖f0‖ :=
         (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
       _ ≤ _ := by
         simpa only [add_mul] using add_le_add (add_le_add hprincipal hdrift) (le_refl ‖f0‖)
@@ -53,10 +53,9 @@ private theorem timeResponse_forcing_norm_le
   rw [mul_sub, mul_one, mul_comm ‖f‖]
   exact (sub_le_iff_le_add').mpr hnorm
 
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
@@ -67,28 +66,28 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-abbrev LinearTimeDependent.HsPi (a : ℝ) := PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)
+abbrev TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (a : ℝ) := PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
 
 theorem exists_unique_vector_forcing_of_l2_coefficients
     (hT : 0 < T)
-    (A2 : ℝ → LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (f0 : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (f0 : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
     (hsmall : (C2 : ℝ) * (1 + T) + Real.sqrt (1 + T) * ‖hA1.toLp A1‖ < 1) :
-    ∃! f : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T,
+    ∃! f : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T,
       ∀ᵐ t ∂timeMeasure T,
         f t = A2 t (maximalRegularityDuhamelVectorField hT 0 f t) +
-          A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a + 1 ≤ a + 2 by linarith))
               (maximalRegularityDuhamelVectorField hT 0 f t)) + f0 t := by
   let L := maximalRegularityVectorFieldL (ι := ι) (g := g) (r := r) (s := s) a hT.le
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (I := I) (M := M) (g := g) (r := r) (s := s)
     (show a + 1 ≤ a + 2 by linarith))
   let B : ℝ≥0 := ⟨1 + T, by linarith⟩
@@ -124,25 +123,25 @@ theorem exists_unique_vector_forcing_of_l2_coefficients
 
 theorem vector_forcing_norm_le_of_l2_coefficients
     (hT : 0 < T)
-    (A2 : ℝ → LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (f0 : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (f0 : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
     (hsmall : (C2 : ℝ) * (1 + T) + Real.sqrt (1 + T) * ‖hA1.toLp A1‖ < 1)
-    (f : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (f : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
     (hf : ∀ᵐ t ∂timeMeasure T,
         f t = A2 t (maximalRegularityDuhamelVectorField hT 0 f t) +
-          A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a + 1 ≤ a + 2 by linarith))
               (maximalRegularityDuhamelVectorField hT 0 f t)) + f0 t) :
     ‖f‖ ≤ ‖f0‖ / (1 - ((C2 : ℝ) * (1 + T) + Real.sqrt (1 + T) * ‖hA1.toLp A1‖)) := by
   let L := maximalRegularityVectorFieldL (ι := ι) (g := g) (r := r) (s := s) a hT.le
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (I := I) (M := M) (g := g) (r := r) (s := s)
     (show a + 1 ≤ a + 2 by linarith))
   let C : ℝ≥0 := ⟨Real.sqrt (1 + T), Real.sqrt_nonneg _⟩
@@ -162,7 +161,7 @@ theorem vector_forcing_norm_le_of_l2_coefficients
       DifferentialGeometry.Analysis.Parabolic.timeResponse_ae L J C hC A1 hA1 f] with t ht hout hadd h2 h1
     rw [hout, Pi.add_apply, hadd, Pi.add_apply, h2, h1, hfield]
     exact ht
-  exact timeResponse_forcing_norm_le L J (1 + T) hL C hC
+  exact TensorMaximalRegularity.Existence.timeResponse_forcing_norm_le L J (1 + T) hL C hC
     A2 hA2 C2 hC2 A1 hA1 f0 f hsmall heq
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -172,7 +171,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum TimeSobolev MaximalRegularity
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -183,20 +182,20 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 theorem memLp_affine_heatVectorField
     (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (A2 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (A2 : ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (A1 : ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (f0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
+    (f0 : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
     MemLp (fun t => A2 t (heatVectorField a T u₀ t) +
-      A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
           (heatVectorField a T u₀ t)) + f0 t) 2 (timeMeasure T) := by
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
   let w := heatVectorTrace hT.le hc u₀
   have hwc : ContinuousOn w (Icc (0 : ℝ) T) := heatVectorTrace_continuousOn hT.le hc u₀
@@ -217,18 +216,18 @@ theorem memLp_affine_heatVectorField
 theorem exists_heat_vector_residual
     (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (A2 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (A2 : ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (A1 : ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (f0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
-    ∃ F0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T,
+    (f0 : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
+    ∃ F0 : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T,
       F0 =ᵐ[timeMeasure T] fun t => A2 t (heatVectorField a T u₀ t) +
-        A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
             (heatVectorField a T u₀ t)) + f0 t := by
   have hmem := memLp_affine_heatVectorField hT hc u₀ A2 hA2 C2 hC2 A1 hA1 f0
@@ -242,7 +241,6 @@ open MeasureTheory Filter
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -256,31 +254,31 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem exists_unique_heat_vector_forcing_of_l2_coefficients
     (hT : 0 < T)
-    (u₀ : LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
-    (A2 : ℝ → LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (u₀ : TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
+    (A2 : ℝ → TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (f0 : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (f0 : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
     (hsmall : (C2 : ℝ) * (1 + T) + Real.sqrt (1 + T) * ‖hA1.toLp A1‖ < 1) :
-    ∃! f : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T,
+    ∃! f : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T,
       ∀ᵐ t ∂timeMeasure T,
         f t = A2 t (heatDuhamelVectorField hT u₀ f t) +
-          A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a + 1 ≤ a + 2 by linarith))
               (heatDuhamelVectorField hT u₀ f t)) + f0 t := by
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (I := I) (M := M) (g := g) (r := r) (s := s)
     (show a + 1 ≤ a + 2 by linarith))
   let U := heatVectorField a T u₀
   have hc := DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
     (I := I) (M := M) g r s
   obtain ⟨F0, hF0⟩ := exists_heat_vector_residual hT hc u₀ A2 hA2 C2 hC2 A1 hA1 f0
-  have heq (f : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+  have heq (f : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
       (∀ᵐ t ∂timeMeasure T, f t = A2 t (heatDuhamelVectorField hT u₀ f t) +
         A1 t (J (heatDuhamelVectorField hT u₀ f t)) + f0 t) ↔
       (∀ᵐ t ∂timeMeasure T, f t = A2 t (maximalRegularityDuhamelVectorField hT 0 f t) +
@@ -310,32 +308,32 @@ theorem exists_unique_heat_vector_forcing_of_l2_coefficients
 
 theorem exists_heat_vector_evolution_of_l2_coefficients
     (hT : 0 < T)
-    (u₀ : LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
-    (A2 : ℝ → LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (u₀ : TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
+    (A2 : ℝ → TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (f0 : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (f0 : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
     (hsmall : (C2 : ℝ) * (1 + T) + Real.sqrt (1 + T) * ‖hA1.toLp A1‖ < 1) :
-    ∃ f : timeL2 (LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T,
+    ∃ f : timeL2 (TensorMaximalRegularity.Existence.LinearTimeDependent.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T,
       (∀ᵐ t ∂timeMeasure T,
         (heatDuhamelVectorEvolution hT u₀ f).deriv t =
           ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorScaleLaplacian
             (I := I) (M := M) (g := g) (r := r) (s := s) a)
               (heatDuhamelVectorField hT u₀ f t) +
           A2 t (heatDuhamelVectorField hT u₀ f t) +
-          A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          A1 t (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a + 1 ≤ a + 2 by linarith))
               (heatDuhamelVectorField hT u₀ f t)) + f0 t) ∧
       timeH1.trace0 _ T (heatDuhamelVectorEvolution hT u₀ f) =
-        ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 1 by linarith)) u₀ ∧
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith))).compLpL 2 (timeMeasure T)
           (heatDuhamelVectorField hT u₀ f) =

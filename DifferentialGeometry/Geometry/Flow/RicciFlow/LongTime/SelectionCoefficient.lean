@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -16,8 +15,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -26,8 +23,8 @@ universe u
 
 namespace ObservedHistory
 
-theorem hwit_hderiv_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hwit_hderiv_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -71,7 +68,7 @@ theorem hwit_hderiv_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg :
         ((Kh n).activeStage_mono hvt) x,
         Cg * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+        ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
           Wt.capTubeHasNeckChart eps) ∧
     (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
@@ -116,7 +113,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-private theorem exists_trace_of_stage_eq_Cg_Cg (H : ObservedHistory.{u})
+private theorem exists_trace_of_stage_eq_Cg_Cg (H : EventData.ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
@@ -127,7 +124,7 @@ private theorem activeStage_eq_of_mem_slab_Cg_Cg (K : RetainedCoreHistory.{u})
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
     K.toHistory.activeStage τ = j.castSucc :=
   (K.toHistory.mem_stageDomain_iff τ j.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+    simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
 private theorem mem_ball_of_incoming_Cg (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
@@ -139,7 +136,7 @@ private theorem mem_ball_of_incoming_Cg (K : RetainedCoreHistory.{u}) (j : Fin K
   subst hm
   obtain rfl := eq_of_heq hx
   obtain rfl := eq_of_heq hy
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
 private theorem scalar_of_incoming_Cg (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
@@ -149,26 +146,26 @@ private theorem scalar_of_incoming_Cg (K : RetainedCoreHistory.{u}) (j : Fin K.e
       (K.toHistory.event j).incoming.flow.scalar v z := by
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
 private theorem witness_of_stage_Cg (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) {ε C1 C2 : ℝ}
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
-    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
+    (h : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
       W.capTubeHasNeckChart ε) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v) ε C1 C2 z,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_castSucc_apply] at h
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
 end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hW_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hW_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -202,7 +199,7 @@ theorem hW_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
       ∀ x ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
           (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       Cg * R n < ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
             (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) eps C1' C2' x,
           W.capTubeHasNeckChart eps := by
   intro Rad
@@ -229,7 +226,7 @@ theorem hW_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
   rw [hσ n] at hw
   exact hw
 
-theorem hgrad_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hgrad_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -285,8 +282,8 @@ theorem hgrad_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} 
       ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
       t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
       Cg * R n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
-      ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
           (C2'.toNNReal : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x *
             Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar v x) *
             Real.sqrt

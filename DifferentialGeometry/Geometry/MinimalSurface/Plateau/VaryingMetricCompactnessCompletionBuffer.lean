@@ -52,7 +52,7 @@ theorem exists_completion_buffer [T3Space M] [SecondCountableTopology M]
   have hWcl : closure (W : Set M) ⊆ closure V := closure_mono hWV
   refine ⟨W, canonicalPositiveDomainMetric G hδ W hW, O, hOo, hCO, hOW, hWcl.trans hVB,
     hVc.of_isClosed_subset isClosed_closure hWcl, ?_, ?_, ?_⟩
-  · exact PositiveDomainCharts.homogeneouslyRegularMetric_positive_domain
+  · exact DifferentialGeometry.Geometry.Metric.Conformal.homogeneouslyRegularMetric_positive_domain
       G hδ W hW (hVc.of_isClosed_subset isClosed_closure hWcl) _
       (canonicalPositiveDomainMetric_inner G hδ W hW) hdim
   · intro x v

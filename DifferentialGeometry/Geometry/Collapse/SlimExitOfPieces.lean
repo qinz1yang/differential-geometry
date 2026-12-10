@@ -12,16 +12,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Geometry.Collapse
 
 universe v w
 
-theorem exists_slimExit_of_exits {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem exists_slimExit_of_exits {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {A : SmoothDecompositionGeometry W E} {D : CutChoice A} {X : Type v}
     {H : Type w} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H} {ψ : X ≃ W.Carrier}
     {q : X → H} {ι : A.slim.Base → H}
@@ -82,7 +82,7 @@ theorem exists_slimExit_of_exits {W : CompactCarrier.{0}} {n : ℕ} {E : Boundar
   · rw [hexit]
     exact (hxl j).2
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 

@@ -8,12 +8,13 @@ set_option autoImplicit false
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.History
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem event_index_lt_of_isPrefix
-    {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K)
+    {H K : EventData.ObservedHistory.{u}} (h : H.IsPrefixOf K)
     (j : Fin K.eventCount) (hj : K.time j.succ ≤ H.horizon) :
     j.val < H.eventCount := by
   let a : Icc (0 : ℝ) K.horizon :=
@@ -26,7 +27,7 @@ theorem event_index_lt_of_isPrefix
   omega
 
 theorem exists_prefix_containing_events_before
-    {H : ℕ → ObservedHistory.{u}}
+    {H : ℕ → EventData.ObservedHistory.{u}}
     (hmono : ∀ m n, m ≤ n → (H m).IsPrefixOf (H n))
     (hhorizon : ∀ n, (H n).horizon = (n : ℝ))
     (T : ℝ) :
@@ -50,4 +51,4 @@ theorem exists_prefix_containing_events_before
     apply Fin.ext
     simpa using congrArg Fin.val hi
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.History

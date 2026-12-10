@@ -9,9 +9,9 @@ noncomputable section
 open MeasureTheory Set Metric
 open scoped ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 
 variable {d : ℕ}
 
@@ -42,7 +42,7 @@ theorem integral_weight_mul_nirenbergTestFunction_eq
       -∫ x, (Sobolev.translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
         (η x ^ 2 * diffQuot k h v x) := by
   rw [integral_mul_nirenbergTestFunction_eq hau hv hη hηc k h]
-  simp only [NirenbergEuclidean.diffQuot_mul]
+  simp only [H2Regularity.diffQuot_mul]
 
 theorem integral_self_nirenbergTestFunction_eq_neg_integral_sq
     {u η : E → ℝ} (hu : MemLp u 2 volume)
@@ -84,7 +84,7 @@ private theorem weighted_diffQuot_coercivity_pointwise
   have hsq : b^2 * s^2 ≤ A^2 * s^2 := by
     apply mul_le_mul_of_nonneg_right _ (sq_nonneg s)
     simpa only [sq_abs] using (sq_le_sq₀ (abs_nonneg b) hA).mpr (hda hη)
-  have hy := DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds.two_abs_mul_le_eps_sq_add
+  have hy := DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.two_abs_mul_le_eps_sq_add
     r (b * s) lam hlam
   have hab : -(abs r * abs (b * s)) ≤ b * s * r := by
     have ht := neg_abs_le (b * s * r)
@@ -130,7 +130,7 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge
         simpa only [pow_two] using (hηc.mul_right : HasCompactSupport (fun x => η x * η x))
       exact hηsq.fun_mul (memLp_diffQuot_two k h hu)
     have ht := (memLp_diffQuot_two k h hau).integrable_mul hsq
-    exact ht.congr (Filter.Eventually.of_forall fun x => by simp [NirenbergEuclidean.diffQuot_mul])
+    exact ht.congr (Filter.Eventually.of_forall fun x => by simp [H2Regularity.diffQuot_mul])
   rw [integral_weight_mul_nirenbergTestFunction_eq hau hu hη hηc k h, neg_neg]
   calc
     _ = ∫ x, (lam / 2 * (η x * diffQuot k h u x)^2 -
@@ -186,7 +186,7 @@ theorem integral_weight_mul_nirenbergTestFunction_eq_local
       -∫ x, (Sobolev.translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
         (η x ^ 2 * diffQuot k h v x) := by
   rw [integral_mul_nirenbergTestFunction_eq_local hΩ hau hv hη hηc k h hηs]
-  simp only [NirenbergEuclidean.diffQuot_mul]
+  simp only [H2Regularity.diffQuot_mul]
 
 theorem integral_self_nirenbergTestFunction_eq_neg_integral_sq_local
     {Ω : Set E} (hΩ : MeasurableSet Ω) {u η : E → ℝ}
@@ -256,4 +256,4 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge_local
     by_cases hx : x ∈ Ω <;> simp [hx]
   rwa [hleft] at ht
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -17,7 +17,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 abbrev Rows.CircleFace (Rw : Rows W E) : Type u :=
   CircleFaceLabel Rw.slim.ResidualFace Rw.edge.EdgeBaseComponent
@@ -52,7 +52,7 @@ structure GlobalFaceFunctions (Rw : Rows W E) where
       fn (actualFace.symm (.horizontal (Rw.junctions.horizontal e))) c =
         -(Rw.labelledTubes.chart e c).2
 
-structure Prepared (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure Prepared (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) where
   rows : Rows W E
   globalFaces : GlobalFaceFunctions rows
 

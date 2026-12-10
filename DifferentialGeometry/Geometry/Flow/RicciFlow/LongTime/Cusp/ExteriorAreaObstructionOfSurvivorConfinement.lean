@@ -16,7 +16,6 @@ noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
@@ -25,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_survivor_confinement
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
@@ -69,7 +68,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_survivor_confinement
       M.loop M.transported M.prescribed ht₀ hreg) hconfW
 
 theorem hasExteriorAreaObstructionAfter_of_survivor_confinement
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)

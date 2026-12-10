@@ -18,9 +18,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+
 
 def hcirc (v z : ℂ) (t : ℝ) : ℂ := mobInv v (Complex.diskMoebius v z * exp ((t : ℂ) * I))
 
@@ -36,7 +36,7 @@ theorem hcirc_zero : hcirc v z 0 = z := by
     mobInv_mob (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv hz)]
 
 theorem norm_hcirc_lt_one (t : ℝ) : ‖hcirc v z t‖ < 1 :=
-  norm_mobInv_lt_one hv (Complex.norm_diskMoebius_mul_exp_lt hv hz t)
+  CompactFoldHypTriangle.norm_mobInv_lt_one hv (Complex.norm_diskMoebius_mul_exp_lt hv hz t)
 
 theorem mob_hcirc (t : ℝ) : Complex.diskMoebius v (hcirc v z t) = Complex.diskMoebius v z * exp ((t : ℂ) * I) :=
   mob_mobInv (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv).ne
@@ -156,6 +156,6 @@ theorem hasDerivAt_norm_mob_hcirc {v z a : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖
   refine h.congr_of_eventuallyEq ?_
   exact Eventually.of_forall fun t => norm_mob_hcirc_other hv hz ha t
 
-end HypFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

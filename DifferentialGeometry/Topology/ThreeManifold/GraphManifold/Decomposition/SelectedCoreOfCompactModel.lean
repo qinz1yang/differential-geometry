@@ -27,7 +27,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))

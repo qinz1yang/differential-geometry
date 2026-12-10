@@ -40,14 +40,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.QuaternionPrism
-open DifferentialGeometry.Geometry.QuaternionPrismAxisSign
-open DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
-open DifferentialGeometry.Geometry.QuaternionPrismHopfInvariance
-open DifferentialGeometry.Geometry.QuaternionPrismQuotientAction
-open DifferentialGeometry.Geometry.QuaternionProjective
-open DifferentialGeometry.Geometry.QuaternionAmbientHopf
-open DifferentialGeometry.Topology.ThreeManifold.QuaternionSpaceForm
+open DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
@@ -55,17 +48,17 @@ attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_compl
 
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw
+namespace DifferentialGeometry.Geometry.Thurston
 
 noncomputable def prismHopfRawPresentation (n : ℕ) [NeZero n] :
-    RawGraphPresentation (NoCuts.carrier (spaceForm n).manifold) :=
-  RawGraphPresentation.ofClosedCircleFibration (spaceForm n).manifold
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier (spaceForm n).manifold) :=
+  Geometrization.GraphPresentation.RawGraphPresentation.ofClosedCircleFibration (spaceForm n).manifold
     (prismHopfCircleFibration n)
 
 universe u
 
 theorem prismHopfRawPresentation_ulift (n : ℕ) [NeZero n] :
-    Nonempty (RawGraphPresentation (NoCuts.carrier
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier
       ((spaceForm n).manifold.ulift.{0, u}))) :=
   nonempty_rawGraphPresentation_transport_universe
     (ClosedOrientedManifold.uliftDiffeomorph.{0, u}
@@ -74,4 +67,4 @@ theorem prismHopfRawPresentation_ulift (n : ℕ) [NeZero n] :
       (spaceForm n).manifold.toClosedOrientedManifold)
     ⟨prismHopfRawPresentation n⟩
 
-end DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw
+end DifferentialGeometry.Geometry.Thurston

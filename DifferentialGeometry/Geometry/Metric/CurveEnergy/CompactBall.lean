@@ -17,14 +17,14 @@ noncomputable section
 open Set Manifold Bundle
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiff_minimizer_in_riemannianClosedBall
     (g : SmoothRiemannianMetric I M) (p q : M) {R : ℝ}
     (hR : riemannianEDistOf g p q < ENNReal.ofReal R)
@@ -75,15 +75,15 @@ theorem exists_contMDiff_minimizer_in_riemannianClosedBall
       g hcompact hδ hfinite htrap
   exact ⟨γ, hγ, hzero, hend, hstay, hspeed⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiff_curve_energy_eq_of_isCompact_riemannianClosedBall
     (g : SmoothRiemannianMetric I M) (p q : M) {R a b : ℝ} (hab : a < b)
     (hR : riemannianEDistOf g p q < ENNReal.ofReal R)
     (hcompact : IsCompact (riemannianClosedBallOf g p R)) :
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α a = p ∧ α b = q ∧
       MapsTo α (Icc a b) (riemannianClosedBallOf g p R) ∧
-      curveEnergy g α a b = (riemannianEDistOf g p q).toReal ^ 2 / (b - a) := by
+      Comparison.curveEnergy g α a b = (riemannianEDistOf g p q).toReal ^ 2 / (b - a) := by
   obtain ⟨γ, hγ, hzero, hone, hstay, hspeed⟩ :=
     exists_contMDiff_minimizer_in_riemannianClosedBall g p q hR hcompact
   let τ : ℝ → ℝ := fun t => (t - a) / (b - a)
@@ -118,8 +118,8 @@ theorem exists_contMDiff_curve_energy_eq_of_isCompact_riemannianClosedBall
       (mfderiv 𝓘(ℝ, ℝ) I γ (τ t) 1) (mfderiv 𝓘(ℝ, ℝ) I γ (τ t) 1) = _
     rw [hspeed (τ t) (hτmap ht)]
     simp only [div_eq_mul_inv, inv_pow, mul_comm]
-  have hi : curveEnergy g α a b = ∫ _t in a..b, (riemannianEDistOf g p q).toReal ^ 2 / (b - a) ^ 2 := by
-    unfold curveEnergy
+  have hi : Comparison.curveEnergy g α a b = ∫ _t in a..b, (riemannianEDistOf g p q).toReal ^ 2 / (b - a) ^ 2 := by
+    unfold Comparison.curveEnergy
     apply intervalIntegral.integral_congr
     intro t ht
     exact hconstant t (by simpa only [uIcc_of_le hab.le] using ht)
@@ -127,4 +127,4 @@ theorem exists_contMDiff_curve_energy_eq_of_isCompact_riemannianClosedBall
   simp only [smul_eq_mul]
   field_simp
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.CurveEnergy

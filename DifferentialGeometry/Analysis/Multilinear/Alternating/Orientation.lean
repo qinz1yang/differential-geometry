@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Module
 
-namespace DifferentialGeometry.ContinuousAlternatingMap
+namespace DifferentialGeometry.Analysis.Multilinear.Alternating
 
 variable {m : ℕ} {E : Type*}
 
@@ -88,4 +88,4 @@ theorem nonempty_positiveForms (hm : finrank ℝ E = m) (o : Orientation ℝ E (
 
 end Normed
 
-end DifferentialGeometry.ContinuousAlternatingMap
+end DifferentialGeometry.Analysis.Multilinear.Alternating

@@ -17,10 +17,8 @@ noncomputable section
 
 open Bundle Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
@@ -33,10 +31,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegInit_shrink_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (Z : ℕ → TangentSpace I x) (B : ℕ → ℝ)
@@ -79,7 +77,7 @@ theorem lRegInit_shrink_of_rm
     lRegularizedCurve_c1On (I := I) S hS T x (Z n) (hdom n)
   have hE (n : ℕ) : IntegrableOn
       (fun s ↦ (S.metric T).inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s))
       (Icc (0 : ℝ) (B n)) :=
     lRegCurve_reference_integrable (S.metric T) (hcurve n)
   have hkinInt (n : ℕ) :
@@ -141,7 +139,7 @@ theorem lRegInit_shrink_of_rm
     lScalarGradient_bound_on_compact S hS hslab hCpt
   let C : ℝ := max Cg P
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg P)
-  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I)
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.twoTensorQuadBound_of_solutions (I := I)
     (fun _ : ℕ ↦ S) univ (T - R ^ 2) T K
     (fun _ t ht y _ ↦ hRm t ht y)
   let e : ℝ := Real.exp ((1 + 2 * C * R ^ 2 + 4 * C * R) * R)
@@ -162,12 +160,12 @@ theorem lRegInit_shrink_of_rm
       · intro s hs
         have hy : alpha n s ∈ Cpt := himage n ⟨s, hs, rfl⟩
         have h := hgrad (T - s ^ 2) (hback n s hs) (alpha n s) hy
-          (lVelocity (I := I) (alpha n) s)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)
         exact h.trans (mul_le_mul_of_nonneg_right (le_max_left Cg P)
           (Real.sqrt_nonneg _))
       · intro s hs
         have h := hquad.2 0 (T - s ^ 2) (hback n s hs)
-          (alpha n s) (mem_univ _) (lVelocity (I := I) (alpha n) s)
+          (alpha n s) (mem_univ _) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)
         exact h.trans (mul_le_mul_of_nonneg_right (le_max_right Cg P)
           (lRegularizedSpeedSq_nonneg (I := I) S T (alpha n) s))
       · exact hkinBound n
@@ -219,14 +217,14 @@ theorem lRegInit_shrink_of_rm
       _ = b * Qinit := by
         dsimp only [Qinit]
         ring
-  let c : ℝ := metricCoerciveConst (I := I) (S.metric T) x
-  have hc : 0 < c := metricCoerciveConst_pos (I := I) (S.metric T) x
+  let c : ℝ := DifferentialGeometry.Geometry.Exponential.GaussLemma.metricCoerciveConst (I := I) (S.metric T) x
+  have hc : 0 < c := DifferentialGeometry.Geometry.Exponential.GaussLemma.metricCoerciveConst_pos (I := I) (S.metric T) x
   let den : ℝ := 4 * c
   have hden : 0 < den := mul_pos (by norm_num) hc
   have hnorm (n : ℕ) : ‖(Z n : E)‖ ≤ Real.sqrt (Qinit / den) := by
     have hcoerc : c * ‖(Z n : E)‖ ^ 2 ≤
         (S.metric T).inner x (Z n) (Z n) :=
-      metricCoerciveConst_le (I := I) (S.metric T) x (Z n)
+      DifferentialGeometry.Geometry.Exponential.GaussLemma.metricCoerciveConst_le (I := I) (S.metric T) x (Z n)
     have hscaled : den * ‖(Z n : E)‖ ^ 2 ≤ Qinit := by
       calc
         den * ‖(Z n : E)‖ ^ 2 = 4 * (c * ‖(Z n : E)‖ ^ 2) := by
@@ -258,8 +256,7 @@ noncomputable section
 
 open Bornology Bundle Filter Set Topology
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -273,10 +270,10 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lInj_eventually_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
@@ -495,9 +492,8 @@ noncomputable section
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
@@ -510,7 +506,7 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -518,7 +514,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]
     [SigmaCompactSpace M] in
 private theorem original_inj_min_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -533,7 +529,7 @@ private theorem original_inj_min_nonconj
     lMinVec_nconj_lt_of_rm S hS K T x hmin hlt hK⟩
 
 theorem lRedJac_mul_src_contOn_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
@@ -569,9 +565,9 @@ theorem lRedJac_mul_src_contOn_of_rm
     ((mem_lMinDomain S T x Z tau).mp (hmin Z hZ).1).1
   have hden : ContinuousOn (fun Z : E ↦ lExpDensity S D T x Z tau) U := by
     have hpd : ContinuousOn
-        (paramDensity (I := I) (S.metric (T - tau)) Ψ) U := by
+        (Analysis.Integration.Measure.Parametric.paramDensity (I := I) (S.metric (T - tau)) Ψ) U := by
       simpa only [hΨsource] using
-        paramDensity_contOn (I := I) (S.metric (T - tau)) Ψ
+        Analysis.Integration.Measure.Parametric.paramDensity_contOn (I := I) (S.metric (T - tau)) Ψ
     apply hpd.congr
     intro Z hZ
     exact (paramDensity_eq_lExpDensity_of_eqOn S T x tau Ψ hΨmap Z
@@ -621,7 +617,7 @@ theorem lRedJac_mul_src_contOn_of_rm
 variable [ConnectedSpace M]
 
 theorem redVolume_zero_lim_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)

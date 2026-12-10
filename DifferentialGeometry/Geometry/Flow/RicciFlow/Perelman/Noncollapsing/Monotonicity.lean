@@ -23,32 +23,32 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 theorem kappa_noncollapsed_below_scale_mono
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {kappa rho rho' : Real}
-    (hS : KappaNoncollapsedBelowScale S D kappa rho)
+    (hS : Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho)
     (hrho' : 0 < rho') (hscale : rho' ≤ rho) :
-    KappaNoncollapsedBelowScale S D kappa rho' :=
+    Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho' :=
   ⟨hrho', fun t B hBrho' hB => hS.2 t B (hBrho'.trans hscale) hB⟩
 
 theorem kappa_noncollapsed_below_scale_of_kappa_le
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {kappa kappa' rho : Real}
-    (hS : KappaNoncollapsedBelowScale S D kappa' rho)
+    (hS : Noncollapsing.KappaNoncollapsedBelowScale S D kappa' rho)
     (hkappa : 0 < kappa) (hkappa_le : kappa ≤ kappa') :
-    KappaNoncollapsedBelowScale S D kappa rho :=
+    Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho :=
   ⟨hS.1, fun t B hBrho hB =>
     ⟨hkappa, (mul_le_mul' (ENNReal.ofReal_le_ofReal hkappa_le) le_rfl).trans
       (hS.2 t B hBrho hB).2⟩⟩
 
 theorem no_local_collapsing_mono
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {rho rho' : Real}
-    (hS : NoLocalCollapsing S D rho)
+    (hS : Noncollapsing.NoLocalCollapsing S D rho)
     (hrho' : 0 < rho') (hscale : rho' ≤ rho) :
-    NoLocalCollapsing S D rho' :=
+    Noncollapsing.NoLocalCollapsing S D rho' :=
   let ⟨kappa, hkappa, hbelow⟩ := hS
   ⟨kappa, hkappa, kappa_noncollapsed_below_scale_mono hbelow hrho' hscale⟩
 

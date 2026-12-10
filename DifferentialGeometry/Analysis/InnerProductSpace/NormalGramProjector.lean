@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 noncomputable section
 open Set
 open scoped ContDiff
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {E H X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -71,4 +71,4 @@ theorem normalGramProjector_identity : normalGramProjector (ContinuousLinearMap.
   rw [normalGramProjector_eq_starProjection _ Function.injective_id]
   simp
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Analysis.InnerProductSpace

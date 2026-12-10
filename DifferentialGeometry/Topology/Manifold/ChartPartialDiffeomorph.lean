@@ -26,7 +26,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 def extChartAtPartialDiffeomorph (n : ℕ∞ω) [IsManifold I n M] (x : M) :
     PartialDiffeomorph I 𝓘(𝕜, E) M E n :=
-  DifferentialGeometry.PartialDiffeomorph.extChartAt I n x
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I n x
 
 theorem isLocalDiffeomorphAt_of_contDiffOn_of_bijective {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -71,7 +71,7 @@ theorem isLocalDiffeomorphAt_of_bijective_of_isInteriorPoint {E E' H M : Type*}
   have hcs : IsLocalDiffeomorphAt 𝓘(ℝ, E') I ∞ c.symm ((c ∘ f) x) :=
     c.symm.isLocalDiffeomorphAt 𝓘(ℝ, E') I ∞ (c.map_source hfx)
   have hcomp := hgl.comp I M hcs
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
   filter_upwards [hVo.mem_nhds hxV] with y hy
   exact (c.left_inv hy.2).symm
 
@@ -142,7 +142,7 @@ private theorem isLocalDiffeomorphAt_of_bijective_in_charts {f : S' → M'} {U :
   have hcMs : IsLocalDiffeomorphAt 𝓘(ℝ, F') J' ∞ cM.symm (G (cS x)) :=
     cM.symm.isLocalDiffeomorphAt _ _ _ hGx
   have htot := ((cS.isLocalDiffeomorphAt _ _ _ hxS).comp _ _ hGloc).comp _ _ hcMs
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ htot
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ htot
   filter_upwards [cS.open_source.mem_nhds hxS,
     hf.continuousOn.continuousAt (hU.mem_nhds hxU) |>.preimage_mem_nhds
       (cM.open_source.mem_nhds hxM)] with y hy hyM

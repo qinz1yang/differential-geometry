@@ -9,16 +9,14 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependen
 
 public section
 
-open DifferentialGeometry.RicciFlow.Pullback
 
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.DeTurck
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Connection
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -137,8 +135,8 @@ theorem ricci_gauge_of_dt
     (g₀ g_bg : SmoothRiemannianMetric I M) {T : ℝ}
     (g_DT : ℝ → SmoothRiemannianMetric I M)
     (hDT : Analysis.Parabolic.QuasiLinear.IsQuasilinearMetricParabolicSolution (I := I)
-      (deTurckRicciRHS (I := I) g_bg) g₀ T g_DT)
-    (hJ : JointChartGramSmooth (I := I) T g_DT) :
+      (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg) g₀ T g_DT)
+    (hJ : Analysis.Parabolic.DeTurckRicci.Regularity.JointChartGramSmooth (I := I) T g_DT) :
     ∃ Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M),
       Φ_fam 0 = _root_.Diffeomorph.refl I M ∞ ∧
       (∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
@@ -147,18 +145,18 @@ theorem ricci_gauge_of_dt
           ((1 : ℝ →L[ℝ] ℝ).smulRight
             (-(deTurckVF (I := I) (g_DT t) g_bg ((Φ_fam t : M → M) x))))) ∧
       ∃ g_RF : ℝ → SmoothRiemannianMetric I M,
-        (∀ s : ℝ, g_RF s = Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) ∧
+        (∀ s : ℝ, g_RF s = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) ∧
         g_RF 0 = g₀ ∧
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
             (fun p : ℝ × M =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_RF p.1) x₀ p.2 i j)
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_RF p.1) x₀ p.2 i j)
             (Set.Ico (0 : ℝ) T ×ˢ
               (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContinuousOn
             (fun p : ℝ × M =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_RF p.1) x₀ p.2 i j)
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_RF p.1) x₀ p.2 i j)
             (Set.Ico (0 : ℝ) T ×ˢ
               (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
         ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
@@ -167,7 +165,7 @@ theorem ricci_gauge_of_dt
             (Set.Ici 0) t := by
   obtain ⟨hT, hinit, hderiv⟩ := hDT
   obtain ⟨hreg, hsmooth, hgram, -, hgramE, hC2⟩ :=
-    deTurckRicci_chartRegularity_of_jointChartGramSmooth
+    Analysis.Parabolic.DeTurckRicci.Regularity.deTurckRicci_chartRegularity_of_jointChartGramSmooth
       (I := I) g_bg T g_DT hJ
   obtain ⟨Φ_fam, hΦ0, hΦode, hΦorbit0, hΦmfderiv0, hΦjoint⟩ :=
     exists_conjugatingDiffeomorphismFamily (I := I) g_DT g_bg T hT hsmooth
@@ -181,9 +179,9 @@ theorem ricci_gauge_of_dt
     conjugating_flow_pullback_metric_hasDerivWithinAt
       (I := I) g_DT g_bg T Φ_fam hderiv hΦode hreg hgram
   refine ⟨Φ_fam, hΦ0, hΦode,
-    fun s => Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s), fun _ => rfl, ?_, ?_, ?_, ?_⟩
-  · change Diffeomorph.pullbackMetric (g_DT 0) (Φ_fam 0) = g₀
-    rw [hΦ0, Diffeomorph.pullbackMetric_refl, hinit]
+    fun s => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s), fun _ => rfl, ?_, ?_, ?_, ?_⟩
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT 0) (Φ_fam 0) = g₀
+    rw [hΦ0, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl, hinit]
   · exact hgramRF
   · intro x₀ i j
     exact (hgramRF x₀ i j).continuousOn
@@ -191,13 +189,13 @@ theorem ricci_gauge_of_dt
     rcases eq_or_lt_of_le ht.1 with hzero | hpos
     · subst t
       have hcont :=
-        gfam_inner_continuous_on
+        Analysis.Parabolic.DeTurckRicci.gfam_inner_continuous_on
           (I := I) g_DT T Φ_fam x v w hgramE hΦorbit hΦtotal
       have hric : ContinuousOn
           (fun s : ℝ => ricciTensor (I := I)
-            (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w)
           (Set.Ico 0 T) :=
-        ricci_gfam_continuous_on
+        Analysis.Parabolic.DeTurckRicci.ricci_gfam_continuous_on
           (I := I) g_DT T Φ_fam x v w hC2 hΦorbit hΦtotal
       have h0mem : (0 : ℝ) ∈ Set.Ico (0 : ℝ) T := ⟨le_rfl, hT⟩
       exact DifferentialGeometry.Analysis.hasDerivWithinAt_Ici_of_continuousWithinAt hT

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory Function
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal Real
 
 namespace DifferentialGeometry.Geometry.Measure
@@ -81,9 +81,9 @@ theorem contMDiffOn_one_torusAngleParam :
 
 theorem riemannianVolumeMeasure_torus_eq_setLIntegral (gT : SmoothRiemannianMetric torusModel Topology.Torus)
     {B : Set Topology.Torus} (hB : MeasurableSet[borel Topology.Torus] B) :
-    riemannianVolumeMeasure torusModel Topology.Torus gT B =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus gT B =
       ∫⁻ u in torusAngleParam ⁻¹' B ∩ torusAngleDomain,
-        ENNReal.ofReal (paramDensity gT torusAngleParam u) ∂(modelHaar (E := E₂)) := by
+        ENNReal.ofReal (paramDensity gT torusAngleParam u) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E₂)) := by
   have hmeas : MeasurableSet (torusAngleParam ⁻¹' B ∩ torusAngleDomain) :=
     (measurable_torusAngleParam hB).inter measurableSet_torusAngleDomain
   conv_lhs => rw [← image_preimage_inter_torusAngleDomain B]
@@ -95,9 +95,9 @@ theorem continuous_paramDensity_torusAngleParam (gT : SmoothRiemannianMetric tor
   continuousOn_univ.mp (continuousOn_paramDensity gT isOpen_univ contMDiffOn_one_torusAngleParam)
 
 theorem riemannianVolumeMeasure_torus_eq_map (gT : SmoothRiemannianMetric torusModel Topology.Torus) :
-    riemannianVolumeMeasure torusModel Topology.Torus gT =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus gT =
       @Measure.map E₂ Topology.Torus (borel E₂) (borel Topology.Torus) torusAngleParam
-        (((modelHaar (E := E₂)).restrict torusAngleDomain).withDensity
+        (((Analysis.Integration.Measure.Chart.modelHaar (E := E₂)).restrict torusAngleDomain).withDensity
           fun u => ENNReal.ofReal (paramDensity gT torusAngleParam u)) := by
   ext B hB
   rw [Measure.map_apply measurable_torusAngleParam hB,

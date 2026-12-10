@@ -20,7 +20,7 @@ theorem IsTopologicalCellWithInterior.mem_inside_image_boundary
     {D I : Set E3} (hD : IsTopologicalCellWithInterior 2 D I)
     {Ψ : E3 → Schoenflies.Plane} (hΨc : ContinuousOn Ψ D) (hΨi : InjOn Ψ D)
     {P : E3} (hP : P ∈ I) : Ψ P ∈ Schoenflies.inside (Ψ '' (D \ I)) :=
-  DifferentialGeometry.Topology.IsTopologicalCellWithInterior.mem_inside_image_boundary
+  DifferentialGeometry.Topology.PiecewiseLinear.mem_inside_image_boundary
     hD hΨc hΨi hP
 
 theorem IsPseudoCell.exists_innermost_disk_of_noncentral_trace
@@ -136,7 +136,7 @@ theorem IsPseudoCell.exists_innermost_disk_of_noncentral_trace
       obtain ⟨x, hx, rfl⟩ := hy
       exact hr.bijOn.mapsTo hx.1
   · rintro ⟨DJ, DJint, hDJ, hDJD, hrim', hPDJ⟩
-    have h := DifferentialGeometry.Topology.IsTopologicalCellWithInterior.mem_inside_image_boundary
+    have h := DifferentialGeometry.Topology.PiecewiseLinear.mem_inside_image_boundary
       hDJ (hΨc.mono (hDJD.trans hDcE)) (hΨi.mono (hDJD.trans hDcE)) hPDJ
     rw [hrim'] at h
     exact hgood h

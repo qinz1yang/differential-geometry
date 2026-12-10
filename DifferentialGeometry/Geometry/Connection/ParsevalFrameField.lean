@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -120,7 +119,7 @@ theorem exists_smooth_parseval_frame_family (g : SmoothRiemannianMetric I M) :
           congr 1
           ring
         rw [Finset.sum_congr rfl (fun i _ => hstep i), ← Finset.smul_sum,
-          orthonormal_tangent_expansion (I := I) (M := M) g x
+          DifferentialGeometry.Geometry.Metric.OrthonormalFrame.orthonormal_tangent_expansion (I := I) (M := M) g x
             (fun i => smoothOrthoFrame (I := I) g (k : M) i x) horth u]
         congr 1
         rw [hc_def]

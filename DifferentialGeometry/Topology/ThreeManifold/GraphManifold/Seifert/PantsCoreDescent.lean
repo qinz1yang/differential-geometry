@@ -128,7 +128,7 @@ noncomputable section
 open UpperHalfPlane Matrix DifferentialGeometry.Geometry
 open scoped MatrixGroups ComplexConjugate ContDiff Topology Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -413,7 +413,7 @@ theorem range_coreFold {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ Hyper
         Complex.conj_conj]
 
 def coreFoldMap (F : ℂ → ℂ) (p : ModelCoordinates) : ℂ × Circle :=
-  (coreFold F (logPoint p), Circle.exp (2 * Real.pi * p 2))
+  (coreFold F (Hyperbolic.logPoint p), Circle.exp (2 * Real.pi * p 2))
 
 theorem coreFoldMap_smul {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
     (γ : pantsGroup × Multiplicative ℤ) (p : ModelCoordinates) :
@@ -447,9 +447,9 @@ theorem injective_coreQuotientMap {F : ℂ → ℂ}
   apply Quot.sound
   refine MulAction.orbitRel_apply.2 (MulAction.mem_orbit_iff.2
     ⟨(⟨γ⁻¹, inv_mem hγ⟩, Multiplicative.ofAdd m), ?_⟩)
-  change logCoords ((γ⁻¹ : SL(2, ℤ)) • logPoint q) (q 2 + ((Multiplicative.toAdd
+  change Hyperbolic.logCoords ((γ⁻¹ : SL(2, ℤ)) • Hyperbolic.logPoint q) (q 2 + ((Multiplicative.toAdd
     (Multiplicative.ofAdd m) : ℤ) : ℝ)) = p
-  rw [← hγp, inv_smul_smul, toAdd_ofAdd, ← hp2, logCoords_logPoint]
+  rw [← hγp, inv_smul_smul, toAdd_ofAdd, ← hp2, Hyperbolic.logCoords_logPoint]
 
 theorem range_coreQuotientMap {F : ℂ → ℂ}
     (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
@@ -460,8 +460,8 @@ theorem range_coreQuotientMap {F : ℂ → ℂ}
   constructor
   · rintro ⟨q, rfl⟩
     obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
-    change planarFunction 3 (coreFold F (logPoint p)) < 0
-    have h : coreFold F (logPoint p) ∈ Set.range (coreFold F) := ⟨logPoint p, rfl⟩
+    change planarFunction 3 (coreFold F (Hyperbolic.logPoint p)) < 0
+    have h : coreFold F (Hyperbolic.logPoint p) ∈ Set.range (coreFold F) := ⟨Hyperbolic.logPoint p, rfl⟩
     rw [range_coreFold hreal hbij] at h
     exact h
   · intro hy
@@ -469,25 +469,25 @@ theorem range_coreQuotientMap {F : ℂ → ℂ}
       rw [range_coreFold hreal hbij]
       exact mem_pantsImage.1 hy
     obtain ⟨z, hz⟩ := h
-    refine ⟨Quotient.mk'' (logCoords z (liftAngle 0 (y.2 : ℂ))), Prod.ext ?_ ?_⟩
-    · change coreFold F (logPoint (logCoords z _)) = y.1
-      rw [logPoint_logCoords, hz]
-    · change Circle.exp (2 * Real.pi * logCoords z (liftAngle 0 (y.2 : ℂ)) 2) = y.2
-      rw [logCoords_two]
+    refine ⟨Quotient.mk'' (Hyperbolic.logCoords z (liftAngle 0 (y.2 : ℂ))), Prod.ext ?_ ?_⟩
+    · change coreFold F (Hyperbolic.logPoint (Hyperbolic.logCoords z _)) = y.1
+      rw [Hyperbolic.logPoint_logCoords, hz]
+    · change Circle.exp (2 * Real.pi * Hyperbolic.logCoords z (liftAngle 0 (y.2 : ℂ)) 2) = y.2
+      rw [Hyperbolic.logCoords_two]
       exact circleExp_liftAngle 0 y.2
 
 theorem contDiff_coreFold_logPoint {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
     (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
       ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
-    ContDiff ℝ ∞ (fun p : ModelCoordinates => coreFold F (logPoint p)) := by
-  have h : (fun p : ModelCoordinates => coreFold F (logPoint p)) =
-      (fun v : ℂ => coreFold F (ofComplex v)) ∘ (fun p : ModelCoordinates => (logPoint p : ℂ)) :=
+    ContDiff ℝ ∞ (fun p : ModelCoordinates => coreFold F (Hyperbolic.logPoint p)) := by
+  have h : (fun p : ModelCoordinates => coreFold F (Hyperbolic.logPoint p)) =
+      (fun v : ℂ => coreFold F (ofComplex v)) ∘ (fun p : ModelCoordinates => (Hyperbolic.logPoint p : ℂ)) :=
     funext fun p => by simp only [Function.comp_apply, ofComplex_apply]
   rw [h]
   exact contDiff_iff_contDiffAt.2 fun p =>
-    (contDiffAt_coreFold_ofComplex hU hΔU hF hwall (logPoint p).im_pos).comp p
-      contDiff_coe_logPoint.contDiffAt
+    (contDiffAt_coreFold_ofComplex hU hΔU hF hwall (Hyperbolic.logPoint p).im_pos).comp p
+      Hyperbolic.contDiff_coe_logPoint.contDiffAt
 
 theorem contMDiff_coreFoldMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
@@ -509,7 +509,7 @@ theorem contMDiff_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U
     (contMDiff_coreFoldMap hU hΔU hF hwall)
 
 def coreFoldPlane (F : ℂ → ℂ) (p : ModelCoordinates) : ℂ × ℂ :=
-  (coreFold F (logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
+  (coreFold F (Hyperbolic.logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
 
 theorem injective_fderiv_coreFoldPlane {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
@@ -517,13 +517,13 @@ theorem injective_fderiv_coreFoldPlane {F : ℂ → ℂ} {U : Set ℂ} (hU : IsO
       ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
     (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0) (p : ModelCoordinates) :
     Function.Injective (fderiv ℝ (coreFoldPlane F) p) := by
-  have hu : 0 < ((logPoint p : ℂ)).im := (logPoint p).im_pos
+  have hu : 0 < ((Hyperbolic.logPoint p : ℂ)).im := (Hyperbolic.logPoint p).im_pos
   have hd1 :=
     ((contDiffAt_coreFold_ofComplex hU hΔU hF hwall hu).differentiableAt (by decide)).hasFDerivAt
-  have h1 : HasFDerivAt (fun q : ModelCoordinates => coreFold F (logPoint q))
-      ((fderiv ℝ (fun v : ℂ => coreFold F (ofComplex v)) (logPoint p)).comp
-        (logPointDeriv p)) p :=
-    (hd1.comp p (hasFDerivAt_logPoint p)).congr_of_eventuallyEq
+  have h1 : HasFDerivAt (fun q : ModelCoordinates => coreFold F (Hyperbolic.logPoint q))
+      ((fderiv ℝ (fun v : ℂ => coreFold F (ofComplex v)) (Hyperbolic.logPoint p)).comp
+        (Hyperbolic.logPointDeriv p)) p :=
+    (hd1.comp p (Hyperbolic.hasFDerivAt_logPoint p)).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun q => by simp [ofComplex_apply])
   have hθ := (Complex.ofRealCLM.hasFDerivAt.comp p
     ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).hasFDerivAt.const_mul
@@ -537,9 +537,9 @@ theorem injective_fderiv_coreFoldPlane {F : ℂ → ℂ} {U : Set ℂ} (hU : IsO
   obtain ⟨hv1, hv2⟩ := hv
   have hv2' : v 2 = 0 := by simpa [Complex.exp_ne_zero, Real.pi_ne_zero] using hv2
   rw [ContinuousLinearMap.comp_apply] at hv1
-  have hl : logPointDeriv p v = 0 :=
+  have hl : Hyperbolic.logPointDeriv p v = 0 :=
     injective_fderiv_coreFold hU hΔU hF hwall hdet hu (hv1.trans (map_zero _).symm)
-  rw [logPointDeriv_apply] at hl
+  rw [Hyperbolic.logPointDeriv_apply] at hl
   have hre : v 0 = 0 := by simpa using congrArg Complex.re hl
   have him : (Complex.exp ((p 1 : ℝ) : ℂ)).re = 0 ∨ v 1 = 0 := by
     simpa using congrArg Complex.im hl
@@ -619,4 +619,4 @@ theorem pantsQuotientDiffeo_of_core {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen
   exact ⟨himg ▸ DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage
     (coreQuotientMap hreal) hloc (injective_coreQuotientMap hreal hbij.injOn him hwim)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

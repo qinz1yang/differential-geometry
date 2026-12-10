@@ -90,7 +90,7 @@ theorem exists_uniform_hole_filling_energy [T3Space M]
   obtain ⟨L, hL⟩ := hV.lipschitz Ghat
   have hΓW : ∀ θ, Γ θ ∈ (W : Set M) := by
     intro θ
-    obtain ⟨θ', hθ'⟩ := IsWeaklyMonotoneOnce.surjective hσ θ
+    obtain ⟨θ', hθ'⟩ := DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.surjective hσ θ
     have h := congrArg (fun f : freeLoop M => f θ') htr
     change u (diskBoundary θ') = Γ (σ θ') at h
     rw [← hθ', ← h]

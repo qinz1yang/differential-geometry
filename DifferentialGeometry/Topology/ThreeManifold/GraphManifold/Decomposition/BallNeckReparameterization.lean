@@ -15,17 +15,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance BallNeckReparameterization.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance Decomposition.BallNeckReparameterization.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance BallNeckReparameterization.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance Decomposition.BallNeckReparameterization.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 theorem inner_stereoNorth_symm_south (x : EuclideanSpace ℝ (Fin 2)) :

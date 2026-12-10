@@ -10,12 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory renaming
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory renaming
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles
     → closedPoleSupport_C11Q4
 
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem tracedMin_le_of_eventContact {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
+theorem tracedMin_le_of_eventContact {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (Cderiv : ℝ≥0) (H : EventData.ObservedHistory.{u}) (identification : InitialIdentification P g H)
     (parameters : CutoffParameters) (records : ∀ j, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) {r A ϱ₀ : ℝ}
     (hA : 1 ≤ A) (hT : 2 * r ^ 2 < t.val) (hseed : H.isParabolicallyRmControlledBall t p r)
@@ -115,7 +114,7 @@ theorem tracedMin_le_of_eventContact {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hmain ((H.activeStage t).val - (H.activeStage aSeed).val) (H.activeStage aSeed)
     (by omega) (r / Real.sqrt 2) (div_pos hr hs2) le_rfl (by rw [hb2]; linarith)
 
-theorem weightedMinBoundEnd_of_event {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem weightedMinBoundEnd_of_event {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -124,7 +123,7 @@ theorem weightedMinBoundEnd_of_event {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
@@ -135,7 +134,7 @@ theorem weightedMinBoundEnd_of_event {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t), (b : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
           (H.activeStage_mono hbt) p,
@@ -176,7 +175,7 @@ theorem two_le_eventLevelE {A : ℝ} (hA : 0 ≤ A) : 2 ≤ eventLevelE A := by
   unfold eventLevelE
   linarith
 
-theorem seedTrace_isRmControlled {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+theorem seedTrace_isRmControlled {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ} (hsmall : hasSmallParabolicCurvature H t p r)
     {aSeed : Icc (0 : ℝ) H.horizon} (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
@@ -202,15 +201,16 @@ theorem seedTrace_isRmControlled {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.
 
 end DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock)
 
-theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventLowSublevelContact_of_nodeData {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
     (parameters : CutoffParameters) (records : ∀ j, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) {r A : ℝ}
@@ -235,14 +235,14 @@ theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.
   obtain ⟨hE, hR, hQ, hRho, hEge, hRle, hball, hdelta, hneck, hlater, hderiv, hcaps, hfit⟩ := hN
   obtain ⟨Dcap, εcap, ncap, S, hD, hn, hε, hcan, hscale⟩ := hcaps
   have hex := closedPoleSupport_C11Q4.{u} (windowBarrierA₀ P g)
-    (max parameters.recenterConstant 1) (StandardCap.transitionEnd + 10) Cderiv ha₀
+    (max parameters.recenterConstant 1) (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) Cderiv ha₀
     (lt_of_lt_of_le one_pos (le_max_right _ 1)) (le_add_of_nonneg_right (by norm_num))
   have hreq := Classical.choose_spec hex
   obtain ⟨hRequest, hWindow, -⟩ := hreq
   have hReqI := hRequest (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i) hE hR hQ hRho
   obtain ⟨-, hεreq, -, hDreq, -, -⟩ := hReqI
   have hεhalf : εcap ≤ 1 / 2 := hε.trans hεreq
-  have hDlarge : StandardCap.transitionEnd + 10 < Dcap := hDreq.trans_le hD
+  have hDlarge : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < Dcap := hDreq.trans_le hD
   have hHI := (H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hfixed hscalar).1
   have hscalarSt (j : Fin (H.eventCount + 1)) (s : ℝ) (hs : s ∈ H.stageDomain j)
       (y : (H.stage j).Carrier) :
@@ -287,7 +287,7 @@ theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.
         t.val 0 k pole qc) (hB : Lc ≤ nodeA i)
       (c : (H.event i).RetainedBoundaryIndex) :
       qc ∉ (S c).window ''
-        {z : standardCapWindow Dcap | ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
+        {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
     obtain ⟨_hu, _huv, _hupper, _hpast, curve, hCurveC1, hCurveInt,
       hCurvePole, hCurveEnd, hCurveNodes, hCurveSum⟩ := hCurve
     have hsmall : (∑ j : H.StageInterval i.succ (H.activeStage t),
@@ -309,7 +309,7 @@ theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.
       nodeA i := by
     rw [hSum]
     nlinarith only [hL, hfit, hr]
-  have hEP := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock H parameters records
+  have hEP := DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock H parameters records
     t p x r k (nodeA i) (nodeR i) hr hk.le hk2 hseed hR hRle hball hSeedBudget aSeed hSeedTime
     hSeedClock seedTrace htrace i hl hevent S hcan hEndpoint gamma hC1 hInt hPole hNodes
     hsmallGamma
@@ -317,15 +317,15 @@ theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.
   exact ⟨hfSeed, Dcap, εcap, ncap, S, hcan, hεhalf, hDlarge, O, z, hOin, hOout,
     hzout.trans hEnd, hO, hz⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (eventLowSublevelContact_of_nodeData)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (eventLowSublevelContact_of_nodeData)
 
-theorem eventContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventContact_of_nodeData {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -334,7 +334,7 @@ theorem eventContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
@@ -345,7 +345,7 @@ theorem eventContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t), (b : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
           (H.activeStage_mono hbt) p,
@@ -361,7 +361,7 @@ theorem eventContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
     t p x (le_max_right A 1) (isParabolicallyRmControlledBall_of_seed hsmall) b hbt hb
     seedTrace (seedTrace_isRmControlled hsmall hbt hb seedTrace) hN'
 
-theorem weightedMinBoundEnd_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem weightedMinBoundEnd_of_nodeData {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -370,7 +370,7 @@ theorem weightedMinBoundEnd_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metr
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →

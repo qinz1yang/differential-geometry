@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.RoundedDouble
+namespace DifferentialGeometry.Topology.Double.Rounded
 
 open Set _root_.Topology
 
@@ -97,4 +97,4 @@ theorem boundaryBandHomeomorph_zero {δ η : ℝ} (hη : 0 ≤ η) (hηδ : η ^
     simpa only [hzero] using hΦ0 (by simpa only [hzero] using hmem) x
   · rfl
 
-end DifferentialGeometry.Topology.RoundedDouble
+end DifferentialGeometry.Topology.Double.Rounded

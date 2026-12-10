@@ -11,7 +11,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 namespace DifferentialGeometry.Topology
@@ -599,7 +599,7 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     apply hU _ (Ioo_subset_Icc_self ht1) p hp
     refine ⟨t • y, ?_, rfl⟩
     change morseNorm n (t • y) < (D.chart p hp).r₀
-    rw [CancelModel.morseNorm_smul, abs_of_pos ht2.1]
+    rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos ht2.1]
     have hr₀ := (D.chart p hp).hr₀
     calc t * morseNorm n y ≤ t * (D.chart p hp).r₀ := mul_le_mul_of_nonneg_left hy' ht2.1.le
       _ < (D.chart p hp).r₀ := by
@@ -751,7 +751,7 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       (∀ z ∈ Gi '' Ki, ∃ s ∈ Sph i, f s = c ∧ ∃ σ : ℝ, |σ| ≤ κ / 2 ∧ z = D.flow σ s) ∧
       (∀ s ∈ Sph i, f s = c → ∀ σ : ℝ, |σ| ≤ κ / 2 → D.flow σ s ∈ Gi '' Ki) := by
     rintro (⟨q, hq⟩ | ⟨p, hp⟩)
-    · refine gen q hq _ ((ModelField.recombineL (D.chart q hq).hk).comp
+    · refine gen q hq _ ((Morse.Strip.Foundations.recombineL (D.chart q hq).hk).comp
         (ContinuousLinearMap.inl ℝ _ _)) ((D.chart q hq).leftModelSphere ε) (f q - ε - c)
         ?_ ?_ ?_
       · intro y hy
@@ -759,15 +759,15 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
           ((D.chart q hq).morseNorm_le_R_of_mem_leftModelSphere (hεR q hq) hy)
       · intro y hy
         refine ⟨negPart (D.chart q hq).hk y, hy.2, ?_⟩
-        change ModelField.recombineL (D.chart q hq).hk (negPart (D.chart q hq).hk y, 0) = y
-        rw [ModelField.recombineL_apply, ← hy.1,
-          DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose]
+        change Morse.Strip.Foundations.recombineL (D.chart q hq).hk (negPart (D.chart q hq).hk y, 0) = y
+        rw [Morse.Strip.Foundations.recombineL_apply, ← hy.1,
+          DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose]
       · intro u hu
-        change ModelField.recombineL (D.chart q hq).hk (u, 0) ∈ _
-        rw [ModelField.recombineL_apply]
-        exact ⟨Morse.CellAttachment.posPart_recombine _ _ _, by
-          rw [Morse.CellAttachment.negPart_recombine]; exact hu⟩
-    · refine gen p hp _ ((ModelField.recombineL (D.chart p hp).hk).comp
+        change Morse.Strip.Foundations.recombineL (D.chart q hq).hk (u, 0) ∈ _
+        rw [Morse.Strip.Foundations.recombineL_apply]
+        exact ⟨Morse.Attachment.ModelCell.posPart_recombine _ _ _, by
+          rw [Morse.Attachment.ModelCell.negPart_recombine]; exact hu⟩
+    · refine gen p hp _ ((Morse.Strip.Foundations.recombineL (D.chart p hp).hk).comp
         (ContinuousLinearMap.inr ℝ _ _)) ((D.chart p hp).rightModelSphere ε) (f p + ε - c)
         ?_ ?_ ?_
       · intro y hy
@@ -775,14 +775,14 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
           ((D.chart p hp).morseNorm_le_R_of_mem_rightModelSphere (hεR p hp) hy)
       · intro y hy
         refine ⟨posPart (D.chart p hp).hk y, hy.2, ?_⟩
-        change ModelField.recombineL (D.chart p hp).hk (0, posPart (D.chart p hp).hk y) = y
-        rw [ModelField.recombineL_apply, ← hy.1,
-          DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose]
+        change Morse.Strip.Foundations.recombineL (D.chart p hp).hk (0, posPart (D.chart p hp).hk y) = y
+        rw [Morse.Strip.Foundations.recombineL_apply, ← hy.1,
+          DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose]
       · intro u hu
-        change ModelField.recombineL (D.chart p hp).hk (0, u) ∈ _
-        rw [ModelField.recombineL_apply]
-        exact ⟨Morse.CellAttachment.negPart_recombine _ _ _, by
-          rw [Morse.CellAttachment.posPart_recombine]; exact hu⟩
+        change Morse.Strip.Foundations.recombineL (D.chart p hp).hk (0, u) ∈ _
+        rw [Morse.Strip.Foundations.recombineL_apply]
+        exact ⟨Morse.Attachment.ModelCell.negPart_recombine _ _ _, by
+          rw [Morse.Attachment.ModelCell.posPart_recombine]; exact hu⟩
   choose Gm Ωm Km hΩm hKm hKΩ hGm hcov1 hcov2 using hex
   let s : Finset Ix := (Finset.univ.filter (fun q : {q // q ∈ crit} => q.1 ∈ L)).disjSum
     (Finset.univ.filter (fun p : {p // p ∈ crit} => p.1 ∈ R))
@@ -1503,24 +1503,24 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     (hpa : a < f p - max ε ε') (hpc : f p < c)
     (hU : ∀ y, f y ∈ Icc a (f p - ε) → ∀ x hx, y ∉ D.smallBall x hx)
     (hU' : ∀ y, g y ∈ Icc a (g p - ε') → ∀ x hx, y ∉ D'.smallBall x hx)
-    (gD : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk μ)))
+    (gD : Homology.relativeHomology Homology.integerCoefficients (TopCat.of (ULift (Disk μ)))
       (ULift.down ⁻¹' diskSphere μ) μ) :
-    Handle.discClass (f ⁻¹' Icc a c) (f ⁻¹' {a}) (D'.leftDiscMap p μ ε' a) gD =
-      Handle.discClass (f ⁻¹' Icc a c) (f ⁻¹' {a}) (D.leftDiscMap p μ ε a) gD := by
+    Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a c) (f ⁻¹' {a}) (D'.leftDiscMap p μ ε' a) gD =
+      Morse.Handle.Middle.Homology.discClass (f ⁻¹' Icc a c) (f ⁻¹' {a}) (D.leftDiscMap p μ ε a) gD := by
   subst hμ
   obtain ⟨φ, hφc, ⟨m, M₀, hm, hφb⟩, hφV⟩ := hφ
   have hk := (D.chart p hp).hk
   let Ch : ℝ → EuclideanSpace ℝ (Fin (D.chart p hp).k) → M := fun r y =>
     (D.chart p hp).χ (recombine (D.chart p hp).hk (r • y) 0)
   have hreidx : ∀ y : EuclideanSpace ℝ (Fin (D.chart p hp).k),
-      (EuclideanSpace.equiv (Fin (D.chart p hp).k) ℝ).symm (Handle.reidx y) = y := by
+      (EuclideanSpace.equiv (Fin (D.chart p hp).k) ℝ).symm (Morse.Handle.Middle.Configuration.reidx y) = y := by
     intro y
     ext i
-    simp [Handle.reidx]
+    simp [Morse.Handle.Middle.Configuration.reidx]
   have hconv : ∀ (h : M → ℝ) (e : MorseNormalChart I h p), e.χ = (D.chart p hp).χ →
       e.k = (D.chart p hp).k → ∀ (r : ℝ) (y : EuclideanSpace ℝ (Fin (D.chart p hp).k)),
-      e.χ (recombine e.hk (r • e.toE (Handle.reidx y)) 0) = Ch r y ∧
-      e.χ (e.sphereParam r (Handle.reidx y)) = Ch (Real.sqrt (2 * r) / ‖y‖) y := by
+      e.χ (recombine e.hk (r • e.toE (Morse.Handle.Middle.Configuration.reidx y)) 0) = Ch r y ∧
+      e.χ (e.sphereParam r (Morse.Handle.Middle.Configuration.reidx y)) = Ch (Real.sqrt (2 * r) / ‖y‖) y := by
     intro h e he hke r y
     obtain ⟨k', hk', hkidx', χ', R, R', r₀, hr₀, hr₀R, hRR', hχ0, hball, hsrc, hnorm, hχs,
       hχsymm⟩ := e
@@ -1542,10 +1542,10 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
   have hmn : ∀ u : EuclideanSpace ℝ (Fin (D.chart p hp).k),
       morseNorm n (recombine (D.chart p hp).hk u 0) = ‖u‖ := by
     intro u
-    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    have h := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk (recombine (D.chart p hp).hk u 0)
-    rw [Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero] at h
-    exact (sq_eq_sq₀ (ModelField.morseNorm_nonneg _) (norm_nonneg _)).1 (by rw [h]; ring)
+    rw [Morse.Attachment.ModelCell.negPart_recombine, Morse.Attachment.ModelCell.posPart_recombine, norm_zero] at h
+    exact (sq_eq_sq₀ (Morse.Strip.Foundations.morseNorm_nonneg _) (norm_nonneg _)).1 (by rw [h]; ring)
   have hnfgen : ∀ (h : M → ℝ) (e : MorseNormalChart I h p), e.χ = (D.chart p hp).χ →
       e.k = (D.chart p hp).k → ∀ u : EuclideanSpace ℝ (Fin (D.chart p hp).k), ‖u‖ ≤ e.R →
       recombine (D.chart p hp).hk u 0 ∈ (D.chart p hp).χ.source ∧
@@ -1557,8 +1557,8 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     subst he hke
     refine ⟨hsrc _ (by rw [hmn]; exact hu), ?_⟩
     rw [hnorm _ (by rw [hmn]; exact hu),
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero]
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split,
+      Morse.Attachment.ModelCell.negPart_recombine, Morse.Attachment.ModelCell.posPart_recombine, norm_zero]
     ring
   have hRD : Real.sqrt (2 * ε) ≤ (D.chart p hp).R := by
     have h1 := (D.hrm p hp).2
@@ -1592,10 +1592,10 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
   have hRcont : Continuous (fun u : EuclideanSpace ℝ (Fin (D.chart p hp).k) =>
       recombine (D.chart p hp).hk u 0) := by
     have : (fun u : EuclideanSpace ℝ (Fin (D.chart p hp).k) => recombine (D.chart p hp).hk u 0) =
-        fun u => ModelField.recombineL (D.chart p hp).hk (u, 0) :=
-      funext fun u => (ModelField.recombineL_apply _ _ _).symm
+        fun u => Morse.Strip.Foundations.recombineL (D.chart p hp).hk (u, 0) :=
+      funext fun u => (Morse.Strip.Foundations.recombineL_apply _ _ _).symm
     rw [this]
-    exact (ModelField.recombineL (D.chart p hp).hk).continuous.comp
+    exact (Morse.Strip.Foundations.recombineL (D.chart p hp).hk).continuous.comp
       (continuous_id.prodMk continuous_const)
   have hChc : ContinuousOn (fun u : EuclideanSpace ℝ (Fin (D.chart p hp).k) =>
       (D.chart p hp).χ (recombine (D.chart p hp).hk u 0)) {u | ‖u‖ ≤ Real.sqrt (2 * η)} :=
@@ -1943,10 +1943,10 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     have hlow : ε ≤ η + t * (ε - η) := by
       simpa only [add_comm] using (sub_le_iff_le_add.1 h2)
     exact ⟨hε.trans_le hlow, add_le_of_nonpos_right h1, hlow⟩
-  refine (Handle.discClass_eq_of_homotopy (f ⁻¹' Icc a c) (f ⁻¹' {a})
+  refine (Morse.Handle.Middle.Homology.discClass_eq_of_homotopy (f ⁻¹' Icc a c) (f ⁻¹' {a})
     (D'.leftDiscMap p (D.chart p hp).k ε' a) (D.leftDiscMap p (D.chart p hp).k η a)
     (fun t y => D'.leftDiscMap p (D.chart p hp).k (ε' + t * (η - ε')) a y) ?_ ?_ ?_ ?_ ?_ gD).trans
-    (Handle.discClass_eq_of_homotopy (f ⁻¹' Icc a c) (f ⁻¹' {a})
+    (Morse.Handle.Middle.Homology.discClass_eq_of_homotopy (f ⁻¹' Icc a c) (f ⁻¹' {a})
     (D.leftDiscMap p (D.chart p hp).k η a) (D.leftDiscMap p (D.chart p hp).k ε a)
     (fun t y => D.leftDiscMap p (D.chart p hp).k (η + t * (ε - η)) a y) ?_ ?_ ?_ ?_ ?_ gD)
   · simp only [hD'disc]
@@ -3746,7 +3746,7 @@ theorem mem_rightSphere_iff_coord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : G
     rw [← hyw, (D.chart p hp).χ.left_inv hsrc] at h0
     refine ⟨y, ⟨h0, ?_⟩, hyw⟩
     have hf1 := (D.chart p hp).hnorm y hle
-    rw [hyw, hw, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, h0, norm_zero] at hf1
+    rw [hyw, hw, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, h0, norm_zero] at hf1
     linarith
 
 theorem mem_leftSphere_iff_coord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
@@ -3797,7 +3797,7 @@ theorem mem_leftSphere_iff_coord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
     refine ⟨y, ⟨hpos, ?_⟩, hyw⟩
     have hn := (D.chart q hq).hnorm y ((show morseNorm n y < D.rm q hq from hy).le.trans
       (D.hrm q hq).2)
-    rw [hyw, hTlev, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
+    rw [hyw, hTlev, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split,
       hpos, norm_zero] at hn
     linarith only [hn]
 

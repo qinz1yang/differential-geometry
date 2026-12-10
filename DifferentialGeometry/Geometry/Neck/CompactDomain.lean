@@ -25,16 +25,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
   (closedSlab closedSlab_eq_image isCompact_closedSlab isConnected_closedSlab
     closure_interior_closedSlab exists_boundary_chart_closedSlab_image)
 
 private theorem frontier_image_univ_prod_Icc
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     {a b : ℝ} (hab : a ≤ b)
-    (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (Φ : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     (hsub : Set.univ ×ˢ Set.Icc a b ⊆ Φ.source)
     (hci : IsClosed (Φ '' (Set.univ ×ˢ Set.Icc a b))) :
     frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) = Φ '' (Set.univ ×ˢ ({a, b} : Set ℝ)) := by
@@ -65,7 +64,7 @@ private theorem frontier_image_univ_prod_Icc
 
 theorem exists_compactDomain_of_cylinder_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
-    (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞) {a b : ℝ} (hab : a < b)
+    (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞) {a b : ℝ} (hab : a < b)
     (hsrc : univ ×ˢ Icc a b ⊆ F.source) :
     ∃ K : CompactDomain M, K.carrier = F '' (univ ×ˢ Icc a b) := by
   let U : Set Cylinder := univ ×ˢ Ioo a b
@@ -110,13 +109,13 @@ theorem exists_compactDomain_of_cylinder_slab
 
 theorem exists_compact_domain_diagonal_slab_with_cap_core
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) :
     ∃ K : CompactDomain M,
-      K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
-      Nonempty (CapCore K.carrier) := by
+      K.carrier = d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) := by
   have hr : d '' closedSlab L =
-      d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) := by
+      d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) := by
     rw [closedSlab_eq_image]
     rfl
   let K : CompactDomain M :=
@@ -129,22 +128,22 @@ theorem exists_compact_domain_diagonal_slab_with_cap_core
           closure_interior_closedSlab hL]
       boundary_chart := fun x hx => exists_boundary_chart_closedSlab_image d hL x hx }
   refine ⟨K, hr, ?_⟩
-  change Nonempty (CapCore (d '' closedSlab L))
+  change Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore (d '' closedSlab L))
   rw [hr]
   exact DifferentialGeometry.Topology.ThreeManifold.nonempty_cap_core_diagonal_slab d hL
 
 theorem exists_compact_domain_diagonal_slab_with_cap_core_around_point
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) (p : Cylinder) (hp : |p.2| < L) :
     ∃ K : CompactDomain M,
-      K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
-      Nonempty (CapCore K.carrier) ∧
-      d (Geometry.cylinderDiagonalQuotientMap p) ∈ interior K.carrier := by
+      K.carrier = d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧
+      d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p) ∈ interior K.carrier := by
   obtain ⟨K,hK,hcore⟩ := exists_compact_domain_diagonal_slab_with_cap_core d hL
   refine ⟨K,hK,hcore,?_⟩
   rw [hK]
-  exact (Geometry.Metric.Cylinder.CylinderDiagonalQuotient.mem_interior_image_slab_iff d L p).2 hp
+  exact (DifferentialGeometry.Geometry.Metric.RicciSoliton.mem_interior_image_slab_iff d L p).2 hp
 
 section
 
@@ -157,7 +156,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 def CompactDomain.ofSphereSides
     {A : Set M}
-    (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
+    (he : Manifold.IsSmoothEmbedding SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ e)
     (d : SphereSides A) (hA : Set.range e = A) : CompactDomain M where
   carrier := closure d.compactSide
   compact := d.isCompact_closure_compactSide
@@ -175,7 +174,7 @@ def CompactDomain.ofSphereSides
       subst A
       exact compactSideNormalChart_nonempty he d z
     obtain ⟨c⟩ := hcharts
-    let φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞ :=
+    let φ : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞ :=
       { c.base.normalForm.codChart.toPartialEquiv with
         open_source := c.base.normalForm.codChart.open_source
         open_target := c.base.normalForm.codChart.open_target
@@ -186,7 +185,7 @@ def CompactDomain.ofSphereSides
     let L : ThreeSpace ≃L[ℝ] ThreeSpace :=
       (c.base.normalForm.equiv.symm.trans c.orientation.tangentNormalEquiv).trans
         (ContinuousLinearEquiv.neg ℝ)
-    let F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞ :=
+    let F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ThreeSpace ∞ :=
       (DifferentialGeometry.Topology.PartialDiffeomorph.restrict φ
         c.base.neighborhood c.base.isOpen_neighborhood).trans
           L.toDiffeomorph.toPartialDiffeomorph
@@ -205,7 +204,7 @@ def CompactDomain.ofSphereSides
 
 @[simp] theorem CompactDomain.ofSphereSides_carrier
     {A : Set M}
-    (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
+    (he : Manifold.IsSmoothEmbedding SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ e)
     (d : SphereSides A) (hA : Set.range e = A) :
     (CompactDomain.ofSphereSides he d hA).carrier = closure d.compactSide := rfl
 
@@ -214,8 +213,8 @@ end
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 namespace SpatialNeck
 

@@ -14,25 +14,21 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,14 +38,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 def spectralCoeff (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u₀ : TensorL2 r s g) :
-    TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-  tensorL2Coeff (I := I) (M := M)
+    Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+  Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) u₀
 
 @[simp] lemma spectralCoeff_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (u₀ : TensorL2 r s g) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (u₀ : TensorL2 r s g) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     spectralCoeff (I := I) (M := M) g r s u₀ i =
-      tensorL2Coeff (I := I) (M := M)
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
         u₀ i := rfl
 
@@ -59,7 +55,7 @@ theorem tensorHeatSemigroupHs_support_eq (g : SmoothRiemannianMetric I M) (r s :
       Function.support (spectralCoeff (I := I) (M := M) g r s u₀) := by
   apply Set.ext
   intro i
-  have hexp : Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) ≠ 0 :=
+  have hexp : Real.exp (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * t) ≠ 0 :=
     ne_of_gt (Real.exp_pos _)
   rw [Function.mem_support, Function.mem_support, tensorHeatSemigroupHs_coeff,
     spectralCoeff_apply]
@@ -76,7 +72,7 @@ theorem tensorHeatSemigroupHs_finite_support_of_finite
 def heatOutputSmoothRepr (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g)
     (hu₀_fs : (Function.support (spectralCoeff (I := I) (M := M) g r s u₀)).Finite) :
-    SmoothCcTensor g r s :=
+    Integration.L2.SmoothSections.SmoothCcTensor g r s :=
   tensorHsSmoothRepr (I := I) (M := M)
     (tensorHeatSemigroupHs (I := I) (M := M) g r s 0 ht u₀)
     (tensorHeatSemigroupHs_finite_support_of_finite (I := I) (M := M) g r s 0 ht u₀ hu₀_fs)
@@ -106,7 +102,7 @@ theorem heatOutputSmoothRepr_memWtwokTwo (g : SmoothRiemannianMetric I M) (r s :
 theorem exists_smooth_heatOutput_representative (g : SmoothRiemannianMetric I M)
     (r s : ℕ) {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g)
     (hu₀_fs : (Function.support (spectralCoeff (I := I) (M := M) g r s u₀)).Finite) :
-    ∃ T : SmoothCcTensor g r s,
+    ∃ T : Integration.L2.SmoothSections.SmoothCcTensor g r s,
       (T : TensorL2 r s g) =
           tensorHeatSemigroup (I := I) (M := M) g r s t u₀ ∧
         ∀ k : ℕ, MemWtwokTwo (I := I) (M := M) g k T :=
@@ -117,16 +113,16 @@ theorem exists_smooth_heatOutput_representative (g : SmoothRiemannianMetric I M)
 theorem spectralSmooth_realizesAsSmooth_of_finite_support
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
     (h_mem : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
-      ∃ v : TensorHs (I := I) (M := M) g r s σ,
-        tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
+      ∃ v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ,
+        Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) g r s) hσ v = u)
-    (hu_fs : ∀ v : TensorHs (I := I) (M := M) g r s 0,
-        tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
+    (hu_fs : ∀ v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 0,
+        Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) g r s) (le_refl (0 : ℝ)) v = u →
           (Function.support v.coeff).Finite) :
-    ∃ T : SmoothCcTensor g r s, (T : TensorL2 r s g) = u := by
+    ∃ T : Integration.L2.SmoothSections.SmoothCcTensor g r s, (T : TensorL2 r s g) = u := by
   obtain ⟨v₀, hv₀⟩ := h_mem 0 (le_refl (0 : ℝ))
   have hv₀_fs : (Function.support v₀.coeff).Finite := hu_fs v₀ hv₀
   refine ⟨tensorHsSmoothRepr (I := I) (M := M) v₀ hv₀_fs, ?_⟩
@@ -139,7 +135,7 @@ def heatOutputBilinSymm (g : SmoothRiemannianMetric I M)
     (hu₀_fs : (Function.support (spectralCoeff (I := I) (M := M) g 0 2 u₀)).Finite)
     (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  ccTensorBilinSymm (I := I) g
+  TensorHilbertSobolev.ccTensorBilinSymm (I := I) g
     (heatOutputSmoothRepr (I := I) (M := M) g 0 2 ht u₀ hu₀_fs) x
 
 theorem exists_smooth_metric_of_heatOutput_small
@@ -147,7 +143,7 @@ theorem exists_smooth_metric_of_heatOutput_small
     {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 0 2 g)
     (hu₀_fs : (Function.support (spectralCoeff (I := I) (M := M) g 0 2 u₀)).Finite)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
       (heatOutputBilinSymm (I := I) g ht u₀ hu₀_fs) δ') :
     ∃ g' : SmoothRiemannianMetric I M,
       ∀ (x : M) (v w : TangentSpace I x),
@@ -156,9 +152,9 @@ theorem exists_smooth_metric_of_heatOutput_small
   exists_smooth_metric_of_smooth_tensor_small (I := I) g
     (heatOutputSmoothRepr (I := I) (M := M) g 0 2 ht u₀ hu₀_fs) hδ'_lt hδ'
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
 end

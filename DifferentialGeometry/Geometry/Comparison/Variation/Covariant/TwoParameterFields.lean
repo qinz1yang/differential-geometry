@@ -14,10 +14,10 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Covariant
+
+
+
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,9 +28,9 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -39,15 +39,15 @@ theorem cov_curvAlong
     (g : SmoothRiemannianMetric I M) (γ : Real → M)
     (X Y Z : ∀ s : Real, TangentSpace I (γ s)) (t : Real) :
     covDerivAlong (I := I) g γ
-        (fun s : Real => curvAlong (I := I) g γ X Y Z s) t =
-      curvDerivAlong (I := I) g γ X Y Z t +
-        curvAlong (I := I) g γ
+        (fun s : Real => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t +
+        TwoParameterFields.curvAlong (I := I) g γ
           (fun s : Real => covDerivAlong (I := I) g γ X s) Y Z t +
-        curvAlong (I := I) g γ X
+        TwoParameterFields.curvAlong (I := I) g γ X
           (fun s : Real => covDerivAlong (I := I) g γ Y s) Z t +
-        curvAlong (I := I) g γ X Y
+        TwoParameterFields.curvAlong (I := I) g γ X Y
           (fun s : Real => covDerivAlong (I := I) g γ Z s) t := by
-  unfold curvDerivAlong
+  unfold TwoParameterFields.curvDerivAlong
   abel
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -70,7 +70,7 @@ theorem curvAlong_smooth
     ContMDiff 𝓘(Real, Real) I.tangent ∞
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
-          (γ s) (curvAlong (I := I) g γ X Y Z s) : TangentBundle I M)) := by
+          (γ s) (TwoParameterFields.curvAlong (I := I) g γ X Y Z s) : TangentBundle I M)) := by
   let _ : NormedAddCommGroup (E →L[Real] E) :=
     ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace Real (E →L[Real] E) :=
@@ -126,7 +126,7 @@ theorem curvAlong_smooth
       (ϕ := fun s =>
         (riemannOp (leviCivitaConnection (I := I) g) (γ s)) (X s) (Y s))
       (v := Z) hR2 hZ
-  simpa only [curvAlong] using hR3
+  simpa only [TwoParameterFields.curvAlong] using hR3
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem jacobianCurv_smooth
@@ -145,14 +145,14 @@ theorem jacobianCurv_smooth
       I.tangent ∞
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
-          (f q.1 q.2) (varSnd (I := I) f q.1 q.2) : TangentBundle I M))) :
+          (f q.1 q.2) (TwoParameterFields.varSnd (I := I) f q.1 q.2) : TangentBundle I M))) :
     ContMDiff
       ((modelWithCornersSelf Real Real).prod
         (modelWithCornersSelf Real Real))
       I.tangent ∞
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
-          (f q.1 q.2) (jacobianCurv (I := I) g f V q.1 q.2) :
+          (f q.1 q.2) (TwoParameterFields.jacobianCurv (I := I) g f V q.1 q.2) :
             TangentBundle I M)) := by
   let _ : NormedAddCommGroup (E →L[Real] E) :=
     ContinuousLinearMap.toNormedAddCommGroup
@@ -182,7 +182,7 @@ theorem jacobianCurv_smooth
     Prod.normedSpace
   let F : Real × Real -> M := fun q => f q.1 q.2
   let T : ∀ q : Real × Real, TangentSpace I (F q) :=
-    fun q => varSnd (I := I) f q.1 q.2
+    fun q => TwoParameterFields.varSnd (I := I) f q.1 q.2
   have hF :
       ContMDiff
         ((modelWithCornersSelf Real Real).prod
@@ -221,7 +221,7 @@ theorem jacobianCurv_smooth
         (riemannOp (leviCivitaConnection (I := I) g) (F q))
           (V q.1 q.2) (T q))
       (v := T) hR2 hT
-  simpa only [F, T, jacobianCurv, curvAlong] using hR3
+  simpa only [F, T, TwoParameterFields.jacobianCurv, TwoParameterFields.curvAlong] using hR3
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -242,27 +242,27 @@ theorem curvDeriv_smul_left
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z s) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ (fun s => f s • X s) Y Z t =
-      f t • curvDerivAlong (I := I) g γ X Y Z t := by
-  have hXdiff := chartRep_diff (I := I) γ X hX t
+    TwoParameterFields.curvDerivAlong (I := I) g γ (fun s => f s • X s) Y Z t =
+      f t • TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t := by
+  have hXdiff := ParallelTransport.Derivative.chartRep_diff (I := I) γ X hX t
   have hRsm := curvAlong_smooth (I := I) g γ X Y Z hγ hX hY hZ
   have hRdiff :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X Y Z s) hRsm t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) hRsm t
   have hlead :
       (fun s : Real =>
-        curvAlong (I := I) g γ (fun r => f r • X r) Y Z s) =
-        fun s : Real => f s • curvAlong (I := I) g γ X Y Z s := by
+        TwoParameterFields.curvAlong (I := I) g γ (fun r => f r • X r) Y Z s) =
+        fun s : Real => f s • TwoParameterFields.curvAlong (I := I) g γ X Y Z s := by
     funext s
-    simp only [curvAlong, map_smul, smul_apply]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_smul, smul_apply]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_smulFun (I := I) g γ f
-    (fun s => curvAlong (I := I) g γ X Y Z s) t
+  rw [ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ f
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) t
     hf hRdiff]
-  unfold curvAlong
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_smulFun (I := I) g γ f X t
+  rw [ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ f X t
     hf hXdiff]
   simp only [map_add, map_smul,
     add_apply, smul_apply]
@@ -287,27 +287,27 @@ theorem curvDeriv_smul_mid
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z s) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ X (fun s => f s • Y s) Z t =
-      f t • curvDerivAlong (I := I) g γ X Y Z t := by
-  have hYdiff := chartRep_diff (I := I) γ Y hY t
+    TwoParameterFields.curvDerivAlong (I := I) g γ X (fun s => f s • Y s) Z t =
+      f t • TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t := by
+  have hYdiff := ParallelTransport.Derivative.chartRep_diff (I := I) γ Y hY t
   have hRsm := curvAlong_smooth (I := I) g γ X Y Z hγ hX hY hZ
   have hRdiff :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X Y Z s) hRsm t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) hRsm t
   have hlead :
       (fun s : Real =>
-        curvAlong (I := I) g γ X (fun r => f r • Y r) Z s) =
-        fun s : Real => f s • curvAlong (I := I) g γ X Y Z s := by
+        TwoParameterFields.curvAlong (I := I) g γ X (fun r => f r • Y r) Z s) =
+        fun s : Real => f s • TwoParameterFields.curvAlong (I := I) g γ X Y Z s := by
     funext s
-    simp only [curvAlong, map_smul, smul_apply]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_smul, smul_apply]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_smulFun (I := I) g γ f
-    (fun s => curvAlong (I := I) g γ X Y Z s) t
+  rw [ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ f
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) t
     hf hRdiff]
-  unfold curvAlong
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_smulFun (I := I) g γ f Y t
+  rw [ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ f Y t
     hf hYdiff]
   simp only [map_add, map_smul,
     add_apply, smul_apply]
@@ -332,27 +332,27 @@ theorem curvDeriv_smul_right
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z s) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ X Y (fun s => f s • Z s) t =
-      f t • curvDerivAlong (I := I) g γ X Y Z t := by
-  have hZdiff := chartRep_diff (I := I) γ Z hZ t
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y (fun s => f s • Z s) t =
+      f t • TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t := by
+  have hZdiff := ParallelTransport.Derivative.chartRep_diff (I := I) γ Z hZ t
   have hRsm := curvAlong_smooth (I := I) g γ X Y Z hγ hX hY hZ
   have hRdiff :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X Y Z s) hRsm t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) hRsm t
   have hlead :
       (fun s : Real =>
-        curvAlong (I := I) g γ X Y (fun r => f r • Z r) s) =
-        fun s : Real => f s • curvAlong (I := I) g γ X Y Z s := by
+        TwoParameterFields.curvAlong (I := I) g γ X Y (fun r => f r • Z r) s) =
+        fun s : Real => f s • TwoParameterFields.curvAlong (I := I) g γ X Y Z s := by
     funext s
-    simp only [curvAlong, map_smul]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_smul]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_smulFun (I := I) g γ f
-    (fun s => curvAlong (I := I) g γ X Y Z s) t
+  rw [ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ f
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) t
     hf hRdiff]
-  unfold curvAlong
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_smulFun (I := I) g γ f Z t
+  rw [ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ f Z t
     hf hZdiff]
   simp only [map_add, map_smul]
   module
@@ -379,35 +379,35 @@ theorem curvDeriv_add_left
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z s) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ (fun s => X s + X' s) Y Z t =
-      curvDerivAlong (I := I) g γ X Y Z t +
-        curvDerivAlong (I := I) g γ X' Y Z t := by
-  have hXdiff := chartRep_diff (I := I) γ X hX t
-  have hX'diff := chartRep_diff (I := I) γ X' hX' t
+    TwoParameterFields.curvDerivAlong (I := I) g γ (fun s => X s + X' s) Y Z t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t +
+        TwoParameterFields.curvDerivAlong (I := I) g γ X' Y Z t := by
+  have hXdiff := ParallelTransport.Derivative.chartRep_diff (I := I) γ X hX t
+  have hX'diff := ParallelTransport.Derivative.chartRep_diff (I := I) γ X' hX' t
   have hRsm := curvAlong_smooth (I := I) g γ X Y Z hγ hX hY hZ
   have hRsm' := curvAlong_smooth (I := I) g γ X' Y Z hγ hX' hY hZ
   have hRdiff :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X Y Z s) hRsm t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) hRsm t
   have hRdiff' :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X' Y Z s) hRsm' t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X' Y Z s) hRsm' t
   have hlead :
       (fun s : Real =>
-        curvAlong (I := I) g γ (fun r => X r + X' r) Y Z s) =
+        TwoParameterFields.curvAlong (I := I) g γ (fun r => X r + X' r) Y Z s) =
         fun s : Real =>
-          curvAlong (I := I) g γ X Y Z s +
-            curvAlong (I := I) g γ X' Y Z s := by
+          TwoParameterFields.curvAlong (I := I) g γ X Y Z s +
+            TwoParameterFields.curvAlong (I := I) g γ X' Y Z s := by
     funext s
-    simp only [curvAlong, map_add, add_apply]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_add, add_apply]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_add (I := I) g γ
-    (fun s => curvAlong (I := I) g γ X Y Z s)
-    (fun s => curvAlong (I := I) g γ X' Y Z s) t hRdiff hRdiff']
-  unfold curvAlong
+  rw [ParallelTransport.Derivative.covDerivAlong_add (I := I) g γ
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s)
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X' Y Z s) t hRdiff hRdiff']
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_add (I := I) g γ X X' t hXdiff hX'diff]
+  rw [ParallelTransport.Derivative.covDerivAlong_add (I := I) g γ X X' t hXdiff hX'diff]
   simp only [map_add, add_apply]
   abel
 
@@ -433,35 +433,35 @@ theorem curvDeriv_add_mid
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z s) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ X (fun s => Y s + Y' s) Z t =
-      curvDerivAlong (I := I) g γ X Y Z t +
-        curvDerivAlong (I := I) g γ X Y' Z t := by
-  have hYdiff := chartRep_diff (I := I) γ Y hY t
-  have hY'diff := chartRep_diff (I := I) γ Y' hY' t
+    TwoParameterFields.curvDerivAlong (I := I) g γ X (fun s => Y s + Y' s) Z t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t +
+        TwoParameterFields.curvDerivAlong (I := I) g γ X Y' Z t := by
+  have hYdiff := ParallelTransport.Derivative.chartRep_diff (I := I) γ Y hY t
+  have hY'diff := ParallelTransport.Derivative.chartRep_diff (I := I) γ Y' hY' t
   have hRsm := curvAlong_smooth (I := I) g γ X Y Z hγ hX hY hZ
   have hRsm' := curvAlong_smooth (I := I) g γ X Y' Z hγ hX hY' hZ
   have hRdiff :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X Y Z s) hRsm t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) hRsm t
   have hRdiff' :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X Y' Z s) hRsm' t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y' Z s) hRsm' t
   have hlead :
       (fun s : Real =>
-        curvAlong (I := I) g γ X (fun r => Y r + Y' r) Z s) =
+        TwoParameterFields.curvAlong (I := I) g γ X (fun r => Y r + Y' r) Z s) =
         fun s : Real =>
-          curvAlong (I := I) g γ X Y Z s +
-            curvAlong (I := I) g γ X Y' Z s := by
+          TwoParameterFields.curvAlong (I := I) g γ X Y Z s +
+            TwoParameterFields.curvAlong (I := I) g γ X Y' Z s := by
     funext s
-    simp only [curvAlong, map_add, add_apply]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_add, add_apply]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_add (I := I) g γ
-    (fun s => curvAlong (I := I) g γ X Y Z s)
-    (fun s => curvAlong (I := I) g γ X Y' Z s) t hRdiff hRdiff']
-  unfold curvAlong
+  rw [ParallelTransport.Derivative.covDerivAlong_add (I := I) g γ
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s)
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y' Z s) t hRdiff hRdiff']
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_add (I := I) g γ Y Y' t hYdiff hY'diff]
+  rw [ParallelTransport.Derivative.covDerivAlong_add (I := I) g γ Y Y' t hYdiff hY'diff]
   simp only [map_add, add_apply]
   abel
 
@@ -487,35 +487,35 @@ theorem curvDeriv_add_right
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z' s) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ X Y (fun s => Z s + Z' s) t =
-      curvDerivAlong (I := I) g γ X Y Z t +
-        curvDerivAlong (I := I) g γ X Y Z' t := by
-  have hZdiff := chartRep_diff (I := I) γ Z hZ t
-  have hZ'diff := chartRep_diff (I := I) γ Z' hZ' t
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y (fun s => Z s + Z' s) t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t +
+        TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z' t := by
+  have hZdiff := ParallelTransport.Derivative.chartRep_diff (I := I) γ Z hZ t
+  have hZ'diff := ParallelTransport.Derivative.chartRep_diff (I := I) γ Z' hZ' t
   have hRsm := curvAlong_smooth (I := I) g γ X Y Z hγ hX hY hZ
   have hRsm' := curvAlong_smooth (I := I) g γ X Y Z' hγ hX hY hZ'
   have hRdiff :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X Y Z s) hRsm t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) hRsm t
   have hRdiff' :=
-    chartRep_diff (I := I) γ
-      (fun s => curvAlong (I := I) g γ X Y Z' s) hRsm' t
+    ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z' s) hRsm' t
   have hlead :
       (fun s : Real =>
-        curvAlong (I := I) g γ X Y (fun r => Z r + Z' r) s) =
+        TwoParameterFields.curvAlong (I := I) g γ X Y (fun r => Z r + Z' r) s) =
         fun s : Real =>
-          curvAlong (I := I) g γ X Y Z s +
-            curvAlong (I := I) g γ X Y Z' s := by
+          TwoParameterFields.curvAlong (I := I) g γ X Y Z s +
+            TwoParameterFields.curvAlong (I := I) g γ X Y Z' s := by
     funext s
-    simp only [curvAlong, map_add]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_add]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_add (I := I) g γ
-    (fun s => curvAlong (I := I) g γ X Y Z s)
-    (fun s => curvAlong (I := I) g γ X Y Z' s) t hRdiff hRdiff']
-  unfold curvAlong
+  rw [ParallelTransport.Derivative.covDerivAlong_add (I := I) g γ
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s)
+    (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z' s) t hRdiff hRdiff']
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_add (I := I) g γ Z Z' t hZdiff hZ'diff]
+  rw [ParallelTransport.Derivative.covDerivAlong_add (I := I) g γ Z Z' t hZdiff hZ'diff]
   simp only [map_add]
   abel
 
@@ -524,26 +524,26 @@ theorem curvDeriv_congr
     (g : SmoothRiemannianMetric I M) (γ : Real -> M)
     {X X' Y Y' Z Z' : ∀ s, TangentSpace I (γ s)} {t : Real}
     (hX : X =ᶠ[𝓝 t] X') (hY : Y =ᶠ[𝓝 t] Y') (hZ : Z =ᶠ[𝓝 t] Z') :
-    curvDerivAlong (I := I) g γ X Y Z t =
-      curvDerivAlong (I := I) g γ X' Y' Z' t := by
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X' Y' Z' t := by
   have hR :
-      (fun s => curvAlong (I := I) g γ X Y Z s) =ᶠ[𝓝 t]
-        fun s => curvAlong (I := I) g γ X' Y' Z' s := by
+      (fun s => TwoParameterFields.curvAlong (I := I) g γ X Y Z s) =ᶠ[𝓝 t]
+        fun s => TwoParameterFields.curvAlong (I := I) g γ X' Y' Z' s := by
     filter_upwards [hX, hY, hZ] with s hXs hYs hZs
-    simp only [curvAlong]
+    simp only [TwoParameterFields.curvAlong]
     rw [hXs, hYs, hZs]
   have hDX :=
-    covDerivAlong_congr_of_eventuallyEq (I := I) g γ hX
+    ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g γ hX
   have hDY :=
-    covDerivAlong_congr_of_eventuallyEq (I := I) g γ hY
+    ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g γ hY
   have hDZ :=
-    covDerivAlong_congr_of_eventuallyEq (I := I) g γ hZ
+    ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g γ hZ
   have hXt : X t = X' t := hX.self_of_nhds
   have hYt : Y t = Y' t := hY.self_of_nhds
   have hZt : Z t = Z' t := hZ.self_of_nhds
-  unfold curvDerivAlong
-  rw [covDerivAlong_congr_of_eventuallyEq (I := I) g γ hR]
-  unfold curvAlong
+  unfold TwoParameterFields.curvDerivAlong
+  rw [ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g γ hR]
+  unfold TwoParameterFields.curvAlong
   simp only
   rw [hDX, hDY, hDZ, hXt, hYt, hZt]
 
@@ -566,8 +566,8 @@ theorem curvDeriv_sum_left
       (fun u : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ u) (Z u) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ (fun u => ∑ i ∈ s, X i u) Y Z t =
-      ∑ i ∈ s, curvDerivAlong (I := I) g γ (X i) Y Z t := by
+    TwoParameterFields.curvDerivAlong (I := I) g γ (fun u => ∑ i ∈ s, X i u) Y Z t =
+      ∑ i ∈ s, TwoParameterFields.curvDerivAlong (I := I) g γ (X i) Y Z t := by
   classical
   let _ (u : Real) : NormedAddCommGroup
       (TangentSpace I (γ u) →L[Real] TangentSpace I (γ u)) :=
@@ -585,28 +585,28 @@ theorem curvDeriv_sum_left
     ContinuousLinearMap.toNormedSpace
   have hXdiff :
       ∀ i ∈ s, DifferentiableAt Real (chartRepAt (I := I) γ (X i) t) t :=
-    fun i hi => chartRep_diff (I := I) γ (X i) (hX i hi) t
+    fun i hi => ParallelTransport.Derivative.chartRep_diff (I := I) γ (X i) (hX i hi) t
   have hRdiff :
       ∀ i ∈ s, DifferentiableAt Real
         (chartRepAt (I := I) γ
-          (fun u => curvAlong (I := I) g γ (X i) Y Z u) t) t := by
+          (fun u => TwoParameterFields.curvAlong (I := I) g γ (X i) Y Z u) t) t := by
     intro i hi
-    exact chartRep_diff (I := I) γ
-      (fun u => curvAlong (I := I) g γ (X i) Y Z u)
+    exact ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun u => TwoParameterFields.curvAlong (I := I) g γ (X i) Y Z u)
       (curvAlong_smooth (I := I) g γ (X i) Y Z hγ (hX i hi) hY hZ) t
   have hlead :
       (fun u : Real =>
-        curvAlong (I := I) g γ (fun v => ∑ i ∈ s, X i v) Y Z u) =
-        fun u : Real => ∑ i ∈ s, curvAlong (I := I) g γ (X i) Y Z u := by
+        TwoParameterFields.curvAlong (I := I) g γ (fun v => ∑ i ∈ s, X i v) Y Z u) =
+        fun u : Real => ∑ i ∈ s, TwoParameterFields.curvAlong (I := I) g γ (X i) Y Z u := by
     funext u
-    simp only [curvAlong, map_sum, sum_apply]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_sum, sum_apply]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_sum (I := I) g γ s
-    (fun i u => curvAlong (I := I) g γ (X i) Y Z u) t hRdiff]
-  unfold curvAlong
+  rw [ParallelTransport.Derivative.covDerivAlong_sum (I := I) g γ s
+    (fun i u => TwoParameterFields.curvAlong (I := I) g γ (X i) Y Z u) t hRdiff]
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_sum (I := I) g γ s X t hXdiff]
+  rw [ParallelTransport.Derivative.covDerivAlong_sum (I := I) g γ s X t hXdiff]
   simp only [map_sum, sum_apply,
     Finset.sum_sub_distrib]
 
@@ -630,8 +630,8 @@ theorem curvDeriv_sum_mid
       (fun u : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ u) (Z u) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ X (fun u => ∑ i ∈ s, Y i u) Z t =
-      ∑ i ∈ s, curvDerivAlong (I := I) g γ X (Y i) Z t := by
+    TwoParameterFields.curvDerivAlong (I := I) g γ X (fun u => ∑ i ∈ s, Y i u) Z t =
+      ∑ i ∈ s, TwoParameterFields.curvDerivAlong (I := I) g γ X (Y i) Z t := by
   classical
   let _ (u : Real) : NormedAddCommGroup
       (TangentSpace I (γ u) →L[Real] TangentSpace I (γ u)) :=
@@ -641,28 +641,28 @@ theorem curvDeriv_sum_mid
     ContinuousLinearMap.toNormedSpace
   have hYdiff :
       ∀ i ∈ s, DifferentiableAt Real (chartRepAt (I := I) γ (Y i) t) t :=
-    fun i hi => chartRep_diff (I := I) γ (Y i) (hY i hi) t
+    fun i hi => ParallelTransport.Derivative.chartRep_diff (I := I) γ (Y i) (hY i hi) t
   have hRdiff :
       ∀ i ∈ s, DifferentiableAt Real
         (chartRepAt (I := I) γ
-          (fun u => curvAlong (I := I) g γ X (Y i) Z u) t) t := by
+          (fun u => TwoParameterFields.curvAlong (I := I) g γ X (Y i) Z u) t) t := by
     intro i hi
-    exact chartRep_diff (I := I) γ
-      (fun u => curvAlong (I := I) g γ X (Y i) Z u)
+    exact ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun u => TwoParameterFields.curvAlong (I := I) g γ X (Y i) Z u)
       (curvAlong_smooth (I := I) g γ X (Y i) Z hγ hX (hY i hi) hZ) t
   have hlead :
       (fun u : Real =>
-        curvAlong (I := I) g γ X (fun v => ∑ i ∈ s, Y i v) Z u) =
-        fun u : Real => ∑ i ∈ s, curvAlong (I := I) g γ X (Y i) Z u := by
+        TwoParameterFields.curvAlong (I := I) g γ X (fun v => ∑ i ∈ s, Y i v) Z u) =
+        fun u : Real => ∑ i ∈ s, TwoParameterFields.curvAlong (I := I) g γ X (Y i) Z u := by
     funext u
-    simp only [curvAlong, map_sum, sum_apply]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_sum, sum_apply]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_sum (I := I) g γ s
-    (fun i u => curvAlong (I := I) g γ X (Y i) Z u) t hRdiff]
-  unfold curvAlong
+  rw [ParallelTransport.Derivative.covDerivAlong_sum (I := I) g γ s
+    (fun i u => TwoParameterFields.curvAlong (I := I) g γ X (Y i) Z u) t hRdiff]
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_sum (I := I) g γ s Y t hYdiff]
+  rw [ParallelTransport.Derivative.covDerivAlong_sum (I := I) g γ s Y t hYdiff]
   simp only [map_sum, sum_apply,
     Finset.sum_sub_distrib]
 
@@ -685,33 +685,33 @@ theorem curvDeriv_sum_right
       (fun u : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ u) (Z i u) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ X Y (fun u => ∑ i ∈ s, Z i u) t =
-      ∑ i ∈ s, curvDerivAlong (I := I) g γ X Y (Z i) t := by
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y (fun u => ∑ i ∈ s, Z i u) t =
+      ∑ i ∈ s, TwoParameterFields.curvDerivAlong (I := I) g γ X Y (Z i) t := by
   classical
   have hZdiff :
       ∀ i ∈ s, DifferentiableAt Real (chartRepAt (I := I) γ (Z i) t) t :=
-    fun i hi => chartRep_diff (I := I) γ (Z i) (hZ i hi) t
+    fun i hi => ParallelTransport.Derivative.chartRep_diff (I := I) γ (Z i) (hZ i hi) t
   have hRdiff :
       ∀ i ∈ s, DifferentiableAt Real
         (chartRepAt (I := I) γ
-          (fun u => curvAlong (I := I) g γ X Y (Z i) u) t) t := by
+          (fun u => TwoParameterFields.curvAlong (I := I) g γ X Y (Z i) u) t) t := by
     intro i hi
-    exact chartRep_diff (I := I) γ
-      (fun u => curvAlong (I := I) g γ X Y (Z i) u)
+    exact ParallelTransport.Derivative.chartRep_diff (I := I) γ
+      (fun u => TwoParameterFields.curvAlong (I := I) g γ X Y (Z i) u)
       (curvAlong_smooth (I := I) g γ X Y (Z i) hγ hX hY (hZ i hi)) t
   have hlead :
       (fun u : Real =>
-        curvAlong (I := I) g γ X Y (fun v => ∑ i ∈ s, Z i v) u) =
-        fun u : Real => ∑ i ∈ s, curvAlong (I := I) g γ X Y (Z i) u := by
+        TwoParameterFields.curvAlong (I := I) g γ X Y (fun v => ∑ i ∈ s, Z i v) u) =
+        fun u : Real => ∑ i ∈ s, TwoParameterFields.curvAlong (I := I) g γ X Y (Z i) u := by
     funext u
-    simp only [curvAlong, map_sum]
-  unfold curvDerivAlong
+    simp only [TwoParameterFields.curvAlong, map_sum]
+  unfold TwoParameterFields.curvDerivAlong
   rw [hlead]
-  rw [covDerivAlong_sum (I := I) g γ s
-    (fun i u => curvAlong (I := I) g γ X Y (Z i) u) t hRdiff]
-  unfold curvAlong
+  rw [ParallelTransport.Derivative.covDerivAlong_sum (I := I) g γ s
+    (fun i u => TwoParameterFields.curvAlong (I := I) g γ X Y (Z i) u) t hRdiff]
+  unfold TwoParameterFields.curvAlong
   simp only
-  rw [covDerivAlong_sum (I := I) g γ s Z t hZdiff]
+  rw [ParallelTransport.Derivative.covDerivAlong_sum (I := I) g γ s Z t hZdiff]
   simp only [map_sum, Finset.sum_sub_distrib]
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
@@ -725,7 +725,7 @@ private lemma covDeriv_coord_at
         (covDerivAlong (I := I) g γ V t) =
       chartCovDerivAlong (I := I) g β γ
         (chartRepAtBase (I := I) β γ V) t := by
-  have hinv := covDeriv_chartAt (I := I) g γ V t β hγ hβ hV
+  have hinv := ParallelTransport.Derivative.covDeriv_chartAt (I := I) g γ V t β hγ hβ hV
   rw [← hinv]
   have hmem :
       γ t ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
@@ -891,7 +891,7 @@ private lemma gammaContr_contDiffAt
     contDiffAt_const
   have hΓbase :
       ContDiffAt Real ∞
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel
           (I := I) g α i j k)
         (R q₀) :=
     (DifferentialGeometry.Geometry.Operator.chartChristoffel_contDiffOn_interior
@@ -900,7 +900,7 @@ private lemma gammaContr_contDiffAt
   have hΓ :
       ContDiffAt Real (n : WithTop ℕ∞)
         (fun q : Real × Real =>
-          DifferentialGeometry.Geometry.Operator.chartChristoffel
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel
             (I := I) g α i j k (R q))
         q₀ :=
     (hΓbase.of_le
@@ -909,40 +909,40 @@ private lemma gammaContr_contDiffAt
       ContDiffAt Real (n : WithTop ℕ∞)
         (fun q : Real × Real => chartCoord (E := E) i (P q)) q₀ := by
     rw [show (fun q : Real × Real => chartCoord (E := E) i (P q)) =
-      chartCoordCLM (E := E) i ∘ P by
+      Coordinates.chartCoordCLM (E := E) i ∘ P by
         funext q
         rfl]
-    exact (chartCoordCLM (E := E) i).contDiff.contDiffAt.comp q₀ hP
+    exact (Coordinates.chartCoordCLM (E := E) i).contDiff.contDiffAt.comp q₀ hP
   have hQj :
       ContDiffAt Real (n : WithTop ℕ∞)
         (fun q : Real × Real => chartCoord (E := E) j (Q q)) q₀ := by
     rw [show (fun q : Real × Real => chartCoord (E := E) j (Q q)) =
-      chartCoordCLM (E := E) j ∘ Q by
+      Coordinates.chartCoordCLM (E := E) j ∘ Q by
         funext q
         rfl]
-    exact (chartCoordCLM (E := E) j).contDiff.contDiffAt.comp q₀ hQ
+    exact (Coordinates.chartCoordCLM (E := E) j).contDiff.contDiffAt.comp q₀ hQ
   exact (hΓ.mul hPi).mul hQj
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem centeredChartTangentEquiv_riemannOp
     (g : SmoothRiemannianMetric I M) (x : M) (S T V : E) :
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x
         ((riemannOp (leviCivitaConnection (I := I) g) x)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm S)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm T)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm V)) =
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).symm S)
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).symm T)
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).symm V)) =
       (riemannOp (leviCivitaConnection (I := I) g) x) S T V := by
-  rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply,
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply,
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
-  simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply,
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply,
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
+  simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
     tangentSpaceModelContinuousLinearEquiv_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem cov_commute_curv
     (g : SmoothRiemannianMetric I M) (f : Real → Real → M)
-    (hf : IsSmoothVariation (I := I) f)
+    (hf : Coordinates.IsSmoothVariation (I := I) f)
     (V : ∀ s t : Real, TangentSpace I (f s t)) (t : Real)
     (hV2 : ContDiffAt Real 2
       (fun q : Real × Real =>
@@ -990,7 +990,7 @@ theorem cov_commute_curv
       ContDiffAt Real 2 (fun q : Real × Real => Y q.1 q.2) (0, t) := by
     simpa only [Y, β] using hV2
   have hfixed :=
-    chartCovDerivAlong_commutator_eq_riemannOp_on_variation
+    Coordinates.chartCovDerivAlong_commutator_eq_riemannOp_on_variation
       (I := I) g f hf Y 0 t hY2
   have hsliceL : ∀ s : Real,
       ContMDiff (modelWithCornersSelf Real Real) I (8 : Nat)
@@ -1104,13 +1104,13 @@ theorem cov_commute_curv
       chartRepAtBase (I := I) β (fun s : Real => f s t) innerL =
         chartRepAt (I := I) (fun s : Real => f s t) innerL 0 := by
     rw [hβ]
-    exact chartRepAtBase_foot (I := I)
+    exact ParallelTransport.Derivative.chartRepAtBase_foot (I := I)
       (fun s : Real => f s t) innerL 0
   have hbaseR :
       chartRepAtBase (I := I) β (fun v : Real => f 0 v) innerR =
         chartRepAt (I := I) (fun v : Real => f 0 v) innerR t := by
     rw [hβ]
-    exact chartRepAtBase_foot (I := I)
+    exact ParallelTransport.Derivative.chartRepAtBase_foot (I := I)
       (fun v : Real => f 0 v) innerR t
   have houterCoordL :
       (trivializationAt E (TangentSpace I) β).continuousLinearMapAt
@@ -1125,7 +1125,7 @@ theorem cov_commute_curv
       chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun s : Real => f s t) innerL 0 β htransverse hsrcβ
         houterL
-    rw [hbaseL, chartCovDerivAlong_def, hrepOuterL.deriv_eq,
+    rw [hbaseL, ParallelTransport.chartCovDerivAlong_def, hrepOuterL.deriv_eq,
       hrepOuterL.eq_of_nhds] at hcoord
     exact hcoord
   have houterCoordR :
@@ -1141,7 +1141,7 @@ theorem cov_commute_curv
       chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun v : Real => f 0 v) innerR t β hcentral hsrcβ
         houterR
-    rw [hbaseR, chartCovDerivAlong_def, hrepOuterR.deriv_eq,
+    rw [hbaseR, ParallelTransport.chartCovDerivAlong_def, hrepOuterR.deriv_eq,
       hrepOuterR.eq_of_nhds] at hcoord
     exact hcoord
   have hfootCLM : ∀ x : TangentSpace I (f 0 t),
@@ -1161,7 +1161,7 @@ theorem cov_commute_curv
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun s : Real => f s t) 0 (1 : Real) : E) := by
     have hbridge :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := fun s : Real => f s t)
         (htransverse.mdifferentiableAt (by norm_num))
         (f 0 t) (mem_chart_source H (f 0 t))
@@ -1177,7 +1177,7 @@ theorem cov_commute_curv
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun v : Real => f 0 v) t (1 : Real) : E) := by
     have hbridge :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := fun v : Real => f 0 v)
         (hcentral.mdifferentiableAt (by norm_num))
         (f 0 t) (mem_chart_source H (f 0 t))
@@ -1312,7 +1312,7 @@ theorem cov_snd_mdiff_at
   have hUint : U (s, t) ∈ interior (extChartAt I β).target := by
     have htarget : extChartAt I β (F (s, t)) ∈ (extChartAt I β).target :=
       (extChartAt I β).map_source (by
-        rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+        rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
           (I := I)]
         exact hsrcβ)
     rw [(isOpen_extChartAt_target (I := I) β).interior_eq]
@@ -1330,7 +1330,7 @@ theorem cov_snd_mdiff_at
           fun v : Real ↦ extChartAt I β (f q.1 v) := by
       intro q
       rfl
-    simpa only [Z, dY, dU, U, Y, F, chartCovDerivAlong_def,
+    simpa only [Z, dY, dU, U, Y, F, ParallelTransport.chartCovDerivAlong_def,
       hchartCurve, Function.comp_def, fderiv_apply_one_eq_deriv] using hadd
   have hWev : ∀ᶠ q in 𝓝 (s, t), ContMDiffAt
       ((modelWithCornersSelf Real Real).prod
@@ -1632,7 +1632,7 @@ theorem cov_snd_smooth
         extChartAt I β (F q₀) ∈ (extChartAt I β).target :=
       (extChartAt I β).map_source
         (by
-          rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+          rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
             (I := I)]
           exact hsrcβ)
     rw [(isOpen_extChartAt_target (I := I) β).interior_eq]
@@ -1655,7 +1655,7 @@ theorem cov_snd_smooth
         dY q + chartChristoffelContraction (I := I) g β (dU q) (Y q) (U q)) by
       funext q
       rcases q with ⟨s, t⟩
-      simp only [Z, dY, dU, U, F, chartCovDerivAlong_def,
+      simp only [Z, dY, dU, U, F, ParallelTransport.chartCovDerivAlong_def,
         fderiv_apply_one_eq_deriv]
       rw [show chartCurve (I := I) β (fun v : Real => f s v) =
         (fun v : Real => extChartAt I β (f s v)) by rfl]]
@@ -1864,7 +1864,7 @@ theorem cov_commute_at
       ← chartedSpaceSelf_prod]
     exact hcomp
   have hfixed :=
-    CovariantDerivativeCommutator.commutator_eq_chartRiemannCLM (I := I) g f Y s t hF2 hY2
+    Coordinates.commutator_eq_chartRiemannCLM (I := I) g f Y s t hF2 hY2
   rw [← DifferentialGeometry.Geometry.Connection.riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
         (I := I) g (f s t)
         (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita
@@ -2027,32 +2027,32 @@ theorem cov_commute_at
     exact hcov
   have hΓ : ∀ i j k : Fin (Module.finrank Real E),
       DifferentiableAt Real
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel
           (I := I) g β i j k)
         (extChartAt I β (f s t)) := by
     intro i j k
     rw [hβ]
-    exact ChristoffelRegularity.chartChristoffel_differentiableAt_self (I := I) g β i j k
+    exact Coordinates.chartChristoffel_differentiableAt_self (I := I) g β i j k
   have houterL : DifferentiableAt Real
       (chartRepAt (I := I) (fun u : Real ↦ f u t) innerL s) s := by
     refine hrepOuterL.differentiableAt_iff.mpr ?_
     exact
-      (TwoParameterCovariantDerivative.hasDerivAt_innerW (I := I) g β f Y s t hF2 hY2 hΓ).differentiableAt
+      (Coordinates.hasDerivAt_innerW (I := I) g β f Y s t hF2 hY2 hΓ).differentiableAt
   have houterR : DifferentiableAt Real
       (chartRepAt (I := I) (fun v : Real ↦ f s v) innerR t) t := by
     refine hrepOuterR.differentiableAt_iff.mpr ?_
     exact
-      (TwoParameterCovariantDerivative.hasDerivAt_innerW_snd (I := I) g β f Y s t hF2 hY2 hΓ).differentiableAt
+      (Coordinates.hasDerivAt_innerW_snd (I := I) g β f Y s t hF2 hY2 hΓ).differentiableAt
   have hbaseL :
       chartRepAtBase (I := I) β (fun u : Real ↦ f u t) innerL =
         chartRepAt (I := I) (fun u : Real ↦ f u t) innerL s := by
     rw [hβ]
-    exact chartRepAtBase_foot (I := I) (fun u : Real ↦ f u t) innerL s
+    exact ParallelTransport.Derivative.chartRepAtBase_foot (I := I) (fun u : Real ↦ f u t) innerL s
   have hbaseR :
       chartRepAtBase (I := I) β (fun v : Real ↦ f s v) innerR =
         chartRepAt (I := I) (fun v : Real ↦ f s v) innerR t := by
     rw [hβ]
-    exact chartRepAtBase_foot (I := I) (fun v : Real ↦ f s v) innerR t
+    exact ParallelTransport.Derivative.chartRepAtBase_foot (I := I) (fun v : Real ↦ f s v) innerR t
   have houterCoordL :
       (trivializationAt E (TangentSpace I) β).continuousLinearMapAt
           Real (f s t)
@@ -2064,7 +2064,7 @@ theorem cov_commute_at
     have hcoord := covDeriv_coord_at (I := I) g
       (fun u : Real ↦ f u t) innerL s β
       (hcurveL.mdifferentiableAt (by norm_num)) hsrcβ houterL
-    rw [hbaseL, chartCovDerivAlong_def, hrepOuterL.deriv_eq,
+    rw [hbaseL, ParallelTransport.chartCovDerivAlong_def, hrepOuterL.deriv_eq,
       hrepOuterL.eq_of_nhds] at hcoord
     exact hcoord
   have houterCoordR :
@@ -2078,7 +2078,7 @@ theorem cov_commute_at
     have hcoord := covDeriv_coord_at (I := I) g
       (fun v : Real ↦ f s v) innerR t β
       (hcurveR.mdifferentiableAt (by norm_num)) hsrcβ houterR
-    rw [hbaseR, chartCovDerivAlong_def, hrepOuterR.deriv_eq,
+    rw [hbaseR, ParallelTransport.chartCovDerivAlong_def, hrepOuterR.deriv_eq,
       hrepOuterR.eq_of_nhds] at hcoord
     exact hcoord
   have hfootCLM : ∀ x : TangentSpace I (f s t),
@@ -2098,7 +2098,7 @@ theorem cov_commute_at
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun u : Real ↦ f u t) s (1 : Real) : E) := by
     have hbridge :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := fun u : Real ↦ f u t)
         (hcurveL.mdifferentiableAt (by norm_num))
         (f s t) (mem_chart_source H (f s t))
@@ -2113,7 +2113,7 @@ theorem cov_commute_at
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun v : Real ↦ f s v) t (1 : Real) : E) := by
     have hbridge :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := fun v : Real ↦ f s v)
         (hcurveR.mdifferentiableAt (by norm_num))
         (f s t) (mem_chart_source H (f s t))
@@ -2146,7 +2146,7 @@ theorem cov_commute_at
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem cov_commute_smooth
     (g : SmoothRiemannianMetric I M) (f : Real → Real → M)
-    (hf : IsSmoothVariation (I := I) f)
+    (hf : Coordinates.IsSmoothVariation (I := I) f)
     (V : ∀ s t : Real, TangentSpace I (f s t)) (t : Real)
     (hV : ContMDiff
       ((modelWithCornersSelf Real Real).prod
@@ -2341,26 +2341,26 @@ theorem cov_commute_smooth
   have hF2 :
       ContDiffAt Real 2
         (fun q : Real × Real => extChartAt I β (f q.1 q.2)) (0, t) :=
-    (chartPulled_contDiffAt_infty (I := I) f hf β 0 t hsrcβ).of_le
+    (FirstVariation.chartPulled_contDiffAt_infty (I := I) f hf β 0 t hsrcβ).of_le
       (by norm_cast)
   have hΓ : ∀ i j k : Fin (Module.finrank Real E),
       DifferentiableAt Real
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel
           (I := I) g β i j k)
         (extChartAt I β (f 0 t)) := by
     intro i j k
     rw [hβ]
-    exact ChristoffelRegularity.chartChristoffel_differentiableAt_self (I := I) g β i j k
+    exact Coordinates.chartChristoffel_differentiableAt_self (I := I) g β i j k
   have houterL : DifferentiableAt Real
       (chartRepAt (I := I) (fun s : Real => f s t) innerL 0) 0 := by
     refine hrepOuterL.differentiableAt_iff.mpr ?_
     exact
-      (TwoParameterCovariantDerivative.hasDerivAt_innerW (I := I) g β f Y 0 t hF2 hY2 hΓ).differentiableAt
+      (Coordinates.hasDerivAt_innerW (I := I) g β f Y 0 t hF2 hY2 hΓ).differentiableAt
   have houterR : DifferentiableAt Real
       (chartRepAt (I := I) (fun v : Real => f 0 v) innerR t) t := by
     refine hrepOuterR.differentiableAt_iff.mpr ?_
     exact
-      (TwoParameterCovariantDerivative.hasDerivAt_innerW_snd (I := I) g β f Y 0 t hF2 hY2 hΓ).differentiableAt
+      (Coordinates.hasDerivAt_innerW_snd (I := I) g β f Y 0 t hF2 hY2 hΓ).differentiableAt
   exact
     cov_commute_curv (I := I) g f hf V t hV2 hinnerL hinnerR
       houterL houterR
@@ -2368,7 +2368,7 @@ theorem cov_commute_smooth
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem cov_snd2_commute
     (g : SmoothRiemannianMetric I M) (f : Real → Real → M)
-    (hf : IsSmoothVariation (I := I) f)
+    (hf : Coordinates.IsSmoothVariation (I := I) f)
     (V : ∀ s t : Real, TangentSpace I (f s t))
     (hV : ContMDiff
       ((modelWithCornersSelf Real Real).prod
@@ -2378,13 +2378,13 @@ theorem cov_snd2_commute
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (f q.1 q.2) (V q.1 q.2) : TangentBundle I M)))
     (t : Real) :
-    covFst (I := I) g f (fun s v => covSnd2 (I := I) g f V s v) 0 t =
-      covSnd (I := I) g f
+    TwoParameterFields.covFst (I := I) g f (fun s v => TwoParameterFields.covSnd2 (I := I) g f V s v) 0 t =
+      TwoParameterFields.covSnd (I := I) g f
           (fun s v =>
-            covSndFst (I := I) g f V s v +
-              varCurv (I := I) g f V s v) 0 t +
-        varCurv (I := I) g f
-          (fun s v => covSnd (I := I) g f V s v) 0 t := by
+            TwoParameterFields.covSndFst (I := I) g f V s v +
+              TwoParameterFields.varCurv (I := I) g f V s v) 0 t +
+        TwoParameterFields.varCurv (I := I) g f
+          (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t := by
   have hDt :
       ContMDiff
         ((modelWithCornersSelf Real Real).prod
@@ -2393,130 +2393,130 @@ theorem cov_snd2_commute
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
             (f q.1 q.2)
-            (covSnd (I := I) g f V q.1 q.2) : TangentBundle I M)) := by
-    simpa only [covSnd] using cov_snd_smooth (I := I) g f V hV
+            (TwoParameterFields.covSnd (I := I) g f V q.1 q.2) : TangentBundle I M)) := by
+    simpa only [TwoParameterFields.covSnd] using cov_snd_smooth (I := I) g f V hV
   have hcomm1 : ∀ v : Real,
-      covFstSnd (I := I) g f V 0 v -
-        covSndFst (I := I) g f V 0 v =
-      varCurv (I := I) g f V 0 v := by
+      TwoParameterFields.covFstSnd (I := I) g f V 0 v -
+        TwoParameterFields.covSndFst (I := I) g f V 0 v =
+      TwoParameterFields.varCurv (I := I) g f V 0 v := by
     intro v
-    simpa only [covFstSnd, covSndFst, varCurv, covFst, covSnd,
-      varFst, varSnd, curvAlong] using
+    simpa only [TwoParameterFields.covFstSnd, TwoParameterFields.covSndFst, TwoParameterFields.varCurv, TwoParameterFields.covFst, TwoParameterFields.covSnd,
+      TwoParameterFields.varFst, TwoParameterFields.varSnd, TwoParameterFields.curvAlong] using
       cov_commute_smooth (I := I) g f hf V v hV
   have hfield :
-      (fun v : Real => covFstSnd (I := I) g f V 0 v) =
+      (fun v : Real => TwoParameterFields.covFstSnd (I := I) g f V 0 v) =
       fun v : Real =>
-        covSndFst (I := I) g f V 0 v +
-          varCurv (I := I) g f V 0 v := by
+        TwoParameterFields.covSndFst (I := I) g f V 0 v +
+          TwoParameterFields.varCurv (I := I) g f V 0 v := by
     funext v
     have hv := hcomm1 v
     linear_combination (norm := module) hv
   have hcomm2 :
-      covFstSnd (I := I) g f
-          (fun s v => covSnd (I := I) g f V s v) 0 t -
-        covSndFst (I := I) g f
-          (fun s v => covSnd (I := I) g f V s v) 0 t =
-      varCurv (I := I) g f
-        (fun s v => covSnd (I := I) g f V s v) 0 t := by
-    simpa only [covFstSnd, covSndFst, varCurv, covFst, covSnd,
-      varFst, varSnd, curvAlong] using
+      TwoParameterFields.covFstSnd (I := I) g f
+          (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t -
+        TwoParameterFields.covSndFst (I := I) g f
+          (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t =
+      TwoParameterFields.varCurv (I := I) g f
+        (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t := by
+    simpa only [TwoParameterFields.covFstSnd, TwoParameterFields.covSndFst, TwoParameterFields.varCurv, TwoParameterFields.covFst, TwoParameterFields.covSnd,
+      TwoParameterFields.varFst, TwoParameterFields.varSnd, TwoParameterFields.curvAlong] using
       cov_commute_smooth (I := I) g f hf
-        (fun s v => covSnd (I := I) g f V s v) t hDt
+        (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) t hDt
   have houter :
-      covSndFst (I := I) g f
-          (fun s v => covSnd (I := I) g f V s v) 0 t =
-        covSnd (I := I) g f
+      TwoParameterFields.covSndFst (I := I) g f
+          (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t =
+        TwoParameterFields.covSnd (I := I) g f
           (fun s v =>
-            covSndFst (I := I) g f V s v +
-              varCurv (I := I) g f V s v) 0 t := by
+            TwoParameterFields.covSndFst (I := I) g f V s v +
+              TwoParameterFields.varCurv (I := I) g f V s v) 0 t := by
     change
       covDerivAlong (I := I) g (fun v : Real => f 0 v)
-          (fun v : Real => covFstSnd (I := I) g f V 0 v) t =
+          (fun v : Real => TwoParameterFields.covFstSnd (I := I) g f V 0 v) t =
         covDerivAlong (I := I) g (fun v : Real => f 0 v)
           (fun v : Real =>
-            covSndFst (I := I) g f V 0 v +
-              varCurv (I := I) g f V 0 v) t
+            TwoParameterFields.covSndFst (I := I) g f V 0 v +
+              TwoParameterFields.varCurv (I := I) g f V 0 v) t
     rw [hfield]
   rw [houter] at hcomm2
   change
-    covFstSnd (I := I) g f
-        (fun s v => covSnd (I := I) g f V s v) 0 t =
-      covSnd (I := I) g f
+    TwoParameterFields.covFstSnd (I := I) g f
+        (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t =
+      TwoParameterFields.covSnd (I := I) g f
           (fun s v =>
-            covSndFst (I := I) g f V s v +
-              varCurv (I := I) g f V s v) 0 t +
-        varCurv (I := I) g f
-          (fun s v => covSnd (I := I) g f V s v) 0 t
+            TwoParameterFields.covSndFst (I := I) g f V s v +
+              TwoParameterFields.varCurv (I := I) g f V s v) 0 t +
+        TwoParameterFields.varCurv (I := I) g f
+          (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t
   linear_combination (norm := module) hcomm2
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem cov_varCurv
     (g : SmoothRiemannianMetric I M) (f : Real → Real → M)
     (V : ∀ s t : Real, TangentSpace I (f s t)) (s t : Real) :
-    covSnd (I := I) g f
-        (fun r v => varCurv (I := I) g f V r v) s t =
-      curvDerivAlong (I := I) g (fun v : Real => f s v)
-          (fun v : Real => varFst (I := I) f s v)
-          (fun v : Real => varSnd (I := I) f s v)
+    TwoParameterFields.covSnd (I := I) g f
+        (fun r v => TwoParameterFields.varCurv (I := I) g f V r v) s t =
+      TwoParameterFields.curvDerivAlong (I := I) g (fun v : Real => f s v)
+          (fun v : Real => TwoParameterFields.varFst (I := I) f s v)
+          (fun v : Real => TwoParameterFields.varSnd (I := I) f s v)
           (fun v : Real => V s v) t +
-        curvAlong (I := I) g (fun v : Real => f s v)
+        TwoParameterFields.curvAlong (I := I) g (fun v : Real => f s v)
           (fun v : Real =>
-            covSnd (I := I) g f
-              (fun r w => varFst (I := I) f r w) s v)
-          (fun v : Real => varSnd (I := I) f s v)
+            TwoParameterFields.covSnd (I := I) g f
+              (fun r w => TwoParameterFields.varFst (I := I) f r w) s v)
+          (fun v : Real => TwoParameterFields.varSnd (I := I) f s v)
           (fun v : Real => V s v) t +
-        curvAlong (I := I) g (fun v : Real => f s v)
-          (fun v : Real => varFst (I := I) f s v)
+        TwoParameterFields.curvAlong (I := I) g (fun v : Real => f s v)
+          (fun v : Real => TwoParameterFields.varFst (I := I) f s v)
           (fun v : Real =>
-            covSnd (I := I) g f
-              (fun r w => varSnd (I := I) f r w) s v)
+            TwoParameterFields.covSnd (I := I) g f
+              (fun r w => TwoParameterFields.varSnd (I := I) f r w) s v)
           (fun v : Real => V s v) t +
-        curvAlong (I := I) g (fun v : Real => f s v)
-          (fun v : Real => varFst (I := I) f s v)
-          (fun v : Real => varSnd (I := I) f s v)
-          (fun v : Real => covSnd (I := I) g f V s v) t := by
-  simpa only [covSnd, varCurv] using
+        TwoParameterFields.curvAlong (I := I) g (fun v : Real => f s v)
+          (fun v : Real => TwoParameterFields.varFst (I := I) f s v)
+          (fun v : Real => TwoParameterFields.varSnd (I := I) f s v)
+          (fun v : Real => TwoParameterFields.covSnd (I := I) g f V s v) t := by
+  simpa only [TwoParameterFields.covSnd, TwoParameterFields.varCurv] using
     cov_curvAlong (I := I) g (fun v : Real => f s v)
-      (fun v : Real => varFst (I := I) f s v)
-      (fun v : Real => varSnd (I := I) f s v)
+      (fun v : Real => TwoParameterFields.varFst (I := I) f s v)
+      (fun v : Real => TwoParameterFields.varSnd (I := I) f s v)
       (fun v : Real => V s v) t
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem cov_jacobianCurv
     (g : SmoothRiemannianMetric I M) (f : Real → Real → M)
     (V : ∀ s t : Real, TangentSpace I (f s t)) (s t : Real) :
-    covFst (I := I) g f
-        (fun r v => jacobianCurv (I := I) g f V r v) s t =
-      curvDerivAlong (I := I) g (fun r : Real => f r t)
+    TwoParameterFields.covFst (I := I) g f
+        (fun r v => TwoParameterFields.jacobianCurv (I := I) g f V r v) s t =
+      TwoParameterFields.curvDerivAlong (I := I) g (fun r : Real => f r t)
           (fun r : Real => V r t)
-          (fun r : Real => varSnd (I := I) f r t)
-          (fun r : Real => varSnd (I := I) f r t) s +
-        curvAlong (I := I) g (fun r : Real => f r t)
-          (fun r : Real => covFst (I := I) g f V r t)
-          (fun r : Real => varSnd (I := I) f r t)
-          (fun r : Real => varSnd (I := I) f r t) s +
-        curvAlong (I := I) g (fun r : Real => f r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t) s +
+        TwoParameterFields.curvAlong (I := I) g (fun r : Real => f r t)
+          (fun r : Real => TwoParameterFields.covFst (I := I) g f V r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t) s +
+        TwoParameterFields.curvAlong (I := I) g (fun r : Real => f r t)
           (fun r : Real => V r t)
           (fun r : Real =>
-            covFst (I := I) g f
-              (fun a v => varSnd (I := I) f a v) r t)
-          (fun r : Real => varSnd (I := I) f r t) s +
-        curvAlong (I := I) g (fun r : Real => f r t)
+            TwoParameterFields.covFst (I := I) g f
+              (fun a v => TwoParameterFields.varSnd (I := I) f a v) r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t) s +
+        TwoParameterFields.curvAlong (I := I) g (fun r : Real => f r t)
           (fun r : Real => V r t)
-          (fun r : Real => varSnd (I := I) f r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t)
           (fun r : Real =>
-            covFst (I := I) g f
-              (fun a v => varSnd (I := I) f a v) r t) s := by
-  simpa only [covFst, jacobianCurv] using
+            TwoParameterFields.covFst (I := I) g f
+              (fun a v => TwoParameterFields.varSnd (I := I) f a v) r t) s := by
+  simpa only [TwoParameterFields.covFst, TwoParameterFields.jacobianCurv] using
     cov_curvAlong (I := I) g (fun r : Real => f r t)
       (fun r : Real => V r t)
-      (fun r : Real => varSnd (I := I) f r t)
-      (fun r : Real => varSnd (I := I) f r t) s
+      (fun r : Real => TwoParameterFields.varSnd (I := I) f r t)
+      (fun r : Real => TwoParameterFields.varSnd (I := I) f r t) s
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem cov_snd2_expand
     (g : SmoothRiemannianMetric I M) (f : Real → Real → M)
-    (hf : IsSmoothVariation (I := I) f)
+    (hf : Coordinates.IsSmoothVariation (I := I) f)
     (V : ∀ s t : Real, TangentSpace I (f s t))
     (hV : ContMDiff
       ((modelWithCornersSelf Real Real).prod
@@ -2526,28 +2526,28 @@ theorem cov_snd2_expand
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (f q.1 q.2) (V q.1 q.2) : TangentBundle I M)))
     (t : Real) :
-    covFst (I := I) g f (fun s v => covSnd2 (I := I) g f V s v) 0 t =
-      covSnd2 (I := I) g f
-          (fun s v => covFst (I := I) g f V s v) 0 t +
-        curvDerivAlong (I := I) g (fun v : Real => f 0 v)
-          (fun v : Real => varFst (I := I) f 0 v)
-          (fun v : Real => varSnd (I := I) f 0 v)
+    TwoParameterFields.covFst (I := I) g f (fun s v => TwoParameterFields.covSnd2 (I := I) g f V s v) 0 t =
+      TwoParameterFields.covSnd2 (I := I) g f
+          (fun s v => TwoParameterFields.covFst (I := I) g f V s v) 0 t +
+        TwoParameterFields.curvDerivAlong (I := I) g (fun v : Real => f 0 v)
+          (fun v : Real => TwoParameterFields.varFst (I := I) f 0 v)
+          (fun v : Real => TwoParameterFields.varSnd (I := I) f 0 v)
           (fun v : Real => V 0 v) t +
-        curvAlong (I := I) g (fun v : Real => f 0 v)
+        TwoParameterFields.curvAlong (I := I) g (fun v : Real => f 0 v)
           (fun v : Real =>
-            covSnd (I := I) g f
-              (fun s w => varFst (I := I) f s w) 0 v)
-          (fun v : Real => varSnd (I := I) f 0 v)
+            TwoParameterFields.covSnd (I := I) g f
+              (fun s w => TwoParameterFields.varFst (I := I) f s w) 0 v)
+          (fun v : Real => TwoParameterFields.varSnd (I := I) f 0 v)
           (fun v : Real => V 0 v) t +
-        curvAlong (I := I) g (fun v : Real => f 0 v)
-          (fun v : Real => varFst (I := I) f 0 v)
+        TwoParameterFields.curvAlong (I := I) g (fun v : Real => f 0 v)
+          (fun v : Real => TwoParameterFields.varFst (I := I) f 0 v)
           (fun v : Real =>
-            covSnd (I := I) g f
-              (fun s w => varSnd (I := I) f s w) 0 v)
+            TwoParameterFields.covSnd (I := I) g f
+              (fun s w => TwoParameterFields.varSnd (I := I) f s w) 0 v)
           (fun v : Real => V 0 v) t +
         (2 : Real) •
-          varCurv (I := I) g f
-            (fun s v => covSnd (I := I) g f V s v) 0 t := by
+          TwoParameterFields.varCurv (I := I) g f
+            (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t := by
   have hDt :=
     cov_snd_smooth (I := I) g f V hV
   have hDr :=
@@ -2560,21 +2560,21 @@ theorem cov_snd2_expand
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
             (f q.1 q.2)
-            (covFstSnd (I := I) g f V q.1 q.2) :
+            (TwoParameterFields.covFstSnd (I := I) g f V q.1 q.2) :
               TangentBundle I M)) := by
     rw [show (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (f q.1 q.2) (covFstSnd (I := I) g f V q.1 q.2) : TangentBundle I M)) =
+          (f q.1 q.2) (TwoParameterFields.covFstSnd (I := I) g f V q.1 q.2) : TangentBundle I M)) =
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (f q.1 q.2)
           (covDerivAlong (I := I) g (fun s : Real => f s q.2)
-            (fun s : Real => covSnd (I := I) g f V s q.2) q.1) :
+            (fun s : Real => TwoParameterFields.covSnd (I := I) g f V s q.2) q.1) :
               TangentBundle I M)) by
         funext q
         rfl]
     exact cov_fst_smooth (I := I) g f
-      (fun s v => covSnd (I := I) g f V s v) hDt
+      (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) hDt
   have hSndFst :
       ContMDiff
         ((modelWithCornersSelf Real Real).prod
@@ -2583,102 +2583,102 @@ theorem cov_snd2_expand
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
             (f q.1 q.2)
-            (covSndFst (I := I) g f V q.1 q.2) :
+            (TwoParameterFields.covSndFst (I := I) g f V q.1 q.2) :
               TangentBundle I M)) := by
     rw [show (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (f q.1 q.2) (covSndFst (I := I) g f V q.1 q.2) : TangentBundle I M)) =
+          (f q.1 q.2) (TwoParameterFields.covSndFst (I := I) g f V q.1 q.2) : TangentBundle I M)) =
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (f q.1 q.2)
           (covDerivAlong (I := I) g (fun v : Real => f q.1 v)
-            (fun v : Real => covFst (I := I) g f V q.1 v) q.2) :
+            (fun v : Real => TwoParameterFields.covFst (I := I) g f V q.1 v) q.2) :
               TangentBundle I M)) by
         funext q
         rfl]
     exact cov_snd_smooth (I := I) g f
-      (fun s v => covFst (I := I) g f V s v) hDr
+      (fun s v => TwoParameterFields.covFst (I := I) g f V s v) hDr
   have hFSdiff :
       DifferentiableAt Real
         (chartRepAt (I := I) (fun v : Real => f 0 v)
-          (fun v : Real => covFstSnd (I := I) g f V 0 v) t) t :=
+          (fun v : Real => TwoParameterFields.covFstSnd (I := I) g f V 0 v) t) t :=
     chartRep_snd_diff (I := I) f
-      (fun s v => covFstSnd (I := I) g f V s v) hFstSnd 0 t
+      (fun s v => TwoParameterFields.covFstSnd (I := I) g f V s v) hFstSnd 0 t
   have hSFdiff :
       DifferentiableAt Real
         (chartRepAt (I := I) (fun v : Real => f 0 v)
-          (fun v : Real => covSndFst (I := I) g f V 0 v) t) t :=
+          (fun v : Real => TwoParameterFields.covSndFst (I := I) g f V 0 v) t) t :=
     chartRep_snd_diff (I := I) f
-      (fun s v => covSndFst (I := I) g f V s v) hSndFst 0 t
+      (fun s v => TwoParameterFields.covSndFst (I := I) g f V s v) hSndFst 0 t
   have hcomm1 : ∀ v : Real,
-      covFstSnd (I := I) g f V 0 v -
-        covSndFst (I := I) g f V 0 v =
-      varCurv (I := I) g f V 0 v := by
+      TwoParameterFields.covFstSnd (I := I) g f V 0 v -
+        TwoParameterFields.covSndFst (I := I) g f V 0 v =
+      TwoParameterFields.varCurv (I := I) g f V 0 v := by
     intro v
-    simpa only [covFstSnd, covSndFst, varCurv, covFst, covSnd,
-      varFst, varSnd, curvAlong] using
+    simpa only [TwoParameterFields.covFstSnd, TwoParameterFields.covSndFst, TwoParameterFields.varCurv, TwoParameterFields.covFst, TwoParameterFields.covSnd,
+      TwoParameterFields.varFst, TwoParameterFields.varSnd, TwoParameterFields.curvAlong] using
       cov_commute_smooth (I := I) g f hf V v hV
   have hRfield :
-      (fun v : Real => varCurv (I := I) g f V 0 v) =
+      (fun v : Real => TwoParameterFields.varCurv (I := I) g f V 0 v) =
         fun v : Real =>
-          covFstSnd (I := I) g f V 0 v -
-            covSndFst (I := I) g f V 0 v := by
+          TwoParameterFields.covFstSnd (I := I) g f V 0 v -
+            TwoParameterFields.covSndFst (I := I) g f V 0 v := by
     funext v
     exact (hcomm1 v).symm
   have hRdiff :
       DifferentiableAt Real
         (chartRepAt (I := I) (fun v : Real => f 0 v)
-          (fun v : Real => varCurv (I := I) g f V 0 v) t) t := by
+          (fun v : Real => TwoParameterFields.varCurv (I := I) g f V 0 v) t) t := by
     rw [hRfield]
     have hrepSub :
         chartRepAt (I := I) (fun v : Real => f 0 v)
             (fun v : Real =>
-              covFstSnd (I := I) g f V 0 v -
-                covSndFst (I := I) g f V 0 v) t =
+              TwoParameterFields.covFstSnd (I := I) g f V 0 v -
+                TwoParameterFields.covSndFst (I := I) g f V 0 v) t =
           fun v : Real =>
             chartRepAt (I := I) (fun w : Real => f 0 w)
-                (fun w : Real => covFstSnd (I := I) g f V 0 w) t v -
+                (fun w : Real => TwoParameterFields.covFstSnd (I := I) g f V 0 w) t v -
               chartRepAt (I := I) (fun w : Real => f 0 w)
-                (fun w : Real => covSndFst (I := I) g f V 0 w) t v := by
+                (fun w : Real => TwoParameterFields.covSndFst (I := I) g f V 0 w) t v := by
       funext v
       rw [chartRepAt_apply, chartRepAt_apply, chartRepAt_apply, map_sub]
     rw [hrepSub]
     exact hFSdiff.sub hSFdiff
   have hsplit :
-      covSnd (I := I) g f
+      TwoParameterFields.covSnd (I := I) g f
           (fun s v =>
-            covSndFst (I := I) g f V s v +
-              varCurv (I := I) g f V s v) 0 t =
-        covSnd (I := I) g f
-            (fun s v => covSndFst (I := I) g f V s v) 0 t +
-          covSnd (I := I) g f
-            (fun s v => varCurv (I := I) g f V s v) 0 t := by
-    simpa only [covSnd] using
-      covDerivAlong_add (I := I) g (fun v : Real => f 0 v)
-        (fun v : Real => covSndFst (I := I) g f V 0 v)
-        (fun v : Real => varCurv (I := I) g f V 0 v)
+            TwoParameterFields.covSndFst (I := I) g f V s v +
+              TwoParameterFields.varCurv (I := I) g f V s v) 0 t =
+        TwoParameterFields.covSnd (I := I) g f
+            (fun s v => TwoParameterFields.covSndFst (I := I) g f V s v) 0 t +
+          TwoParameterFields.covSnd (I := I) g f
+            (fun s v => TwoParameterFields.varCurv (I := I) g f V s v) 0 t := by
+    simpa only [TwoParameterFields.covSnd] using
+      ParallelTransport.Derivative.covDerivAlong_add (I := I) g (fun v : Real => f 0 v)
+        (fun v : Real => TwoParameterFields.covSndFst (I := I) g f V 0 v)
+        (fun v : Real => TwoParameterFields.varCurv (I := I) g f V 0 v)
         t hSFdiff hRdiff
   have hraw := cov_snd2_commute (I := I) g f hf V hV t
   rw [hsplit, cov_varCurv (I := I) g f V 0 t] at hraw
   have hlead :
-      covSnd (I := I) g f
-          (fun s v => covSndFst (I := I) g f V s v) 0 t =
-        covSnd2 (I := I) g f
-          (fun s v => covFst (I := I) g f V s v) 0 t := rfl
+      TwoParameterFields.covSnd (I := I) g f
+          (fun s v => TwoParameterFields.covSndFst (I := I) g f V s v) 0 t =
+        TwoParameterFields.covSnd2 (I := I) g f
+          (fun s v => TwoParameterFields.covFst (I := I) g f V s v) 0 t := rfl
   have hlast :
-      curvAlong (I := I) g (fun v : Real => f 0 v)
-          (fun v : Real => varFst (I := I) f 0 v)
-          (fun v : Real => varSnd (I := I) f 0 v)
-          (fun v : Real => covSnd (I := I) g f V 0 v) t =
-        varCurv (I := I) g f
-          (fun s v => covSnd (I := I) g f V s v) 0 t := rfl
+      TwoParameterFields.curvAlong (I := I) g (fun v : Real => f 0 v)
+          (fun v : Real => TwoParameterFields.varFst (I := I) f 0 v)
+          (fun v : Real => TwoParameterFields.varSnd (I := I) f 0 v)
+          (fun v : Real => TwoParameterFields.covSnd (I := I) g f V 0 v) t =
+        TwoParameterFields.varCurv (I := I) g f
+          (fun s v => TwoParameterFields.covSnd (I := I) g f V s v) 0 t := rfl
   rw [hlead, hlast] at hraw
   linear_combination (norm := module) hraw
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem jacobi_var_eq
     (g : SmoothRiemannianMetric I M) (f : Real → Real → M)
-    (hf : IsSmoothVariation (I := I) f)
+    (hf : Coordinates.IsSmoothVariation (I := I) f)
     (V : ∀ s t : Real, TangentSpace I (f s t))
     (hV : ContMDiff
       ((modelWithCornersSelf Real Real).prod
@@ -2688,51 +2688,51 @@ theorem jacobi_var_eq
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (f q.1 q.2) (V q.1 q.2) : TangentBundle I M)))
     (hJacobian : ∀ s : Real,
-      IsJacobiAlong (I := I) g (fun v : Real => f s v)
+      Variation.Jacobi.IsJacobiAlong (I := I) g (fun v : Real => f s v)
         (fun v : Real => V s v))
     (hGeo : ∀ s : Real, IsGeodesic (I := I) g (fun v : Real => f s v))
     (t : Real) :
-    covSnd2 (I := I) g f
-          (fun s v => covFst (I := I) g f V s v) 0 t +
-        jacobianCurv (I := I) g f
-          (fun s v => covFst (I := I) g f V s v) 0 t =
-      jacobianVarForce (I := I) g f V t := by
+    TwoParameterFields.covSnd2 (I := I) g f
+          (fun s v => TwoParameterFields.covFst (I := I) g f V s v) 0 t +
+        TwoParameterFields.jacobianCurv (I := I) g f
+          (fun s v => TwoParameterFields.covFst (I := I) g f V s v) 0 t =
+      TwoParameterFields.jacobianVarForce (I := I) g f V t := by
   have hJacobianEq : ∀ s : Real,
-      covSnd2 (I := I) g f V s t =
-        - jacobianCurv (I := I) g f V s t := by
+      TwoParameterFields.covSnd2 (I := I) g f V s t =
+        - TwoParameterFields.jacobianCurv (I := I) g f V s t := by
     intro s
     have hj :=
-      jacobi_d2_eq (I := I) g (fun v : Real => f s v)
+      Variation.Jacobi.jacobi_d2_eq (I := I) g (fun v : Real => f s v)
         (fun v : Real => V s v) ((hJacobian s) t)
-    simpa only [covSnd2, covSnd, jacobianCurv, curvAlong, varSnd,
-      curveVelocity] using hj
+    simpa only [TwoParameterFields.covSnd2, TwoParameterFields.covSnd, TwoParameterFields.jacobianCurv, TwoParameterFields.curvAlong, TwoParameterFields.varSnd,
+      ParallelTransport.curveVelocity] using hj
   have hJacobianField :
-      (fun s : Real => covSnd2 (I := I) g f V s t) =
-        fun s : Real => - jacobianCurv (I := I) g f V s t := by
+      (fun s : Real => TwoParameterFields.covSnd2 (I := I) g f V s t) =
+        fun s : Real => - TwoParameterFields.jacobianCurv (I := I) g f V s t := by
     funext s
     exact hJacobianEq s
   have hJacobianDeriv :
-      covFst (I := I) g f
-          (fun s v => covSnd2 (I := I) g f V s v) 0 t =
-        - covFst (I := I) g f
-          (fun s v => jacobianCurv (I := I) g f V s v) 0 t := by
+      TwoParameterFields.covFst (I := I) g f
+          (fun s v => TwoParameterFields.covSnd2 (I := I) g f V s v) 0 t =
+        - TwoParameterFields.covFst (I := I) g f
+          (fun s v => TwoParameterFields.jacobianCurv (I := I) g f V s v) 0 t := by
     change
       covDerivAlong (I := I) g (fun s : Real => f s t)
-          (fun s : Real => covSnd2 (I := I) g f V s t) 0 =
+          (fun s : Real => TwoParameterFields.covSnd2 (I := I) g f V s t) 0 =
         - covDerivAlong (I := I) g (fun s : Real => f s t)
-          (fun s : Real => jacobianCurv (I := I) g f V s t) 0
+          (fun s : Real => TwoParameterFields.jacobianCurv (I := I) g f V s t) 0
     rw [hJacobianField]
     have hneg :=
-      covDerivAlong_smul (I := I) g (fun s : Real => f s t)
-        (-1 : Real) (fun s : Real => jacobianCurv (I := I) g f V s t) 0
+      ParallelTransport.Derivative.covDerivAlong_smul (I := I) g (fun s : Real => f s t)
+        (-1 : Real) (fun s : Real => TwoParameterFields.jacobianCurv (I := I) g f V s t) 0
     simpa only [neg_one_smul] using hneg
   have hAcomm :
-      covFst (I := I) g f
-          (fun s v => varSnd (I := I) f s v) 0 t =
-        covSnd (I := I) g f
-          (fun s v => varFst (I := I) f s v) 0 t := by
-    simpa only [covFst, covSnd, varFst, varSnd] using
-      commute_ds_dt_intrinsic (I := I) g f hf t
+      TwoParameterFields.covFst (I := I) g f
+          (fun s v => TwoParameterFields.varSnd (I := I) f s v) 0 t =
+        TwoParameterFields.covSnd (I := I) g f
+          (fun s v => TwoParameterFields.varFst (I := I) f s v) 0 t := by
+    simpa only [TwoParameterFields.covFst, TwoParameterFields.covSnd, TwoParameterFields.varFst, TwoParameterFields.varSnd] using
+      FirstVariation.commute_ds_dt_intrinsic (I := I) g f hf t
   have hcentral2 :
       ContMDiffAt (modelWithCornersSelf Real Real) I 2
         (fun v : Real => f 0 v) t := by
@@ -2749,28 +2749,28 @@ theorem jacobi_var_eq
       hf
     exact (hjoint.comp hincl).contMDiffAt.of_le (by norm_num)
   have hTzero :
-      covSnd (I := I) g f
-          (fun s v => varSnd (I := I) f s v) 0 t = 0 := by
-    simpa only [covSnd, varSnd] using
-      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+      TwoParameterFields.covSnd (I := I) g f
+          (fun s v => TwoParameterFields.varSnd (I := I) f s v) 0 t = 0 := by
+    simpa only [TwoParameterFields.covSnd, TwoParameterFields.varSnd] using
+      ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
         (I := I) g (fun v : Real => f 0 v) t hcentral2
           ((hGeo 0).hasGeodesicEquationAt t)
   have hExp := cov_snd2_expand (I := I) g f hf V hV t
   have hzeroTerm :
-      curvAlong (I := I) g (fun v : Real => f 0 v)
-          (fun v : Real => varFst (I := I) f 0 v)
+      TwoParameterFields.curvAlong (I := I) g (fun v : Real => f 0 v)
+          (fun v : Real => TwoParameterFields.varFst (I := I) f 0 v)
           (fun v : Real =>
-            covSnd (I := I) g f
-              (fun s w => varSnd (I := I) f s w) 0 v)
+            TwoParameterFields.covSnd (I := I) g f
+              (fun s w => TwoParameterFields.varSnd (I := I) f s w) 0 v)
           (fun v : Real => V 0 v) t = 0 := by
-    unfold curvAlong
+    unfold TwoParameterFields.curvAlong
     change
       (DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
-          (varFst (I := I) f 0 t)
-          (covSnd (I := I) g f
-            (fun s v => varSnd (I := I) f s v) 0 t)
+          (TwoParameterFields.varFst (I := I) f 0 t)
+          (TwoParameterFields.covSnd (I := I) g f
+            (fun s v => TwoParameterFields.varSnd (I := I) f s v) 0 t)
           (V 0 t) = 0
     rw [hTzero, map_zero]
     rfl
@@ -2778,78 +2778,78 @@ theorem jacobi_var_eq
   simp only [add_zero] at hExp
   have hJcurv := cov_jacobianCurv (I := I) g f V 0 t
   have hKterm :
-      curvAlong (I := I) g (fun r : Real => f r t)
-          (fun r : Real => covFst (I := I) g f V r t)
-          (fun r : Real => varSnd (I := I) f r t)
-          (fun r : Real => varSnd (I := I) f r t) 0 =
-        jacobianCurv (I := I) g f
-          (fun s v => covFst (I := I) g f V s v) 0 t := rfl
+      TwoParameterFields.curvAlong (I := I) g (fun r : Real => f r t)
+          (fun r : Real => TwoParameterFields.covFst (I := I) g f V r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t) 0 =
+        TwoParameterFields.jacobianCurv (I := I) g f
+          (fun s v => TwoParameterFields.covFst (I := I) g f V s v) 0 t := rfl
   have hslot2 :
-      curvAlong (I := I) g (fun r : Real => f r t)
+      TwoParameterFields.curvAlong (I := I) g (fun r : Real => f r t)
           (fun r : Real => V r t)
           (fun r : Real =>
-            covFst (I := I) g f
-              (fun a v => varSnd (I := I) f a v) r t)
-          (fun r : Real => varSnd (I := I) f r t) 0 =
-        curvAlong (I := I) g (fun v : Real => f 0 v)
+            TwoParameterFields.covFst (I := I) g f
+              (fun a v => TwoParameterFields.varSnd (I := I) f a v) r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t) 0 =
+        TwoParameterFields.curvAlong (I := I) g (fun v : Real => f 0 v)
           (fun v : Real => V 0 v)
           (fun v : Real =>
-            covSnd (I := I) g f
-              (fun s w => varFst (I := I) f s w) 0 v)
-          (fun v : Real => varSnd (I := I) f 0 v) t := by
-    unfold curvAlong
+            TwoParameterFields.covSnd (I := I) g f
+              (fun s w => TwoParameterFields.varFst (I := I) f s w) 0 v)
+          (fun v : Real => TwoParameterFields.varSnd (I := I) f 0 v) t := by
+    unfold TwoParameterFields.curvAlong
     change
       (DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (V 0 t)
-          (covFst (I := I) g f
-            (fun a v => varSnd (I := I) f a v) 0 t)
-          (varSnd (I := I) f 0 t) =
+          (TwoParameterFields.covFst (I := I) g f
+            (fun a v => TwoParameterFields.varSnd (I := I) f a v) 0 t)
+          (TwoParameterFields.varSnd (I := I) f 0 t) =
         (DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (V 0 t)
-          (covSnd (I := I) g f
-            (fun s w => varFst (I := I) f s w) 0 t)
-          (varSnd (I := I) f 0 t)
+          (TwoParameterFields.covSnd (I := I) g f
+            (fun s w => TwoParameterFields.varFst (I := I) f s w) 0 t)
+          (TwoParameterFields.varSnd (I := I) f 0 t)
     rw [hAcomm]
   have hslot3 :
-      curvAlong (I := I) g (fun r : Real => f r t)
+      TwoParameterFields.curvAlong (I := I) g (fun r : Real => f r t)
           (fun r : Real => V r t)
-          (fun r : Real => varSnd (I := I) f r t)
+          (fun r : Real => TwoParameterFields.varSnd (I := I) f r t)
           (fun r : Real =>
-            covFst (I := I) g f
-              (fun a v => varSnd (I := I) f a v) r t) 0 =
-        curvAlong (I := I) g (fun v : Real => f 0 v)
+            TwoParameterFields.covFst (I := I) g f
+              (fun a v => TwoParameterFields.varSnd (I := I) f a v) r t) 0 =
+        TwoParameterFields.curvAlong (I := I) g (fun v : Real => f 0 v)
           (fun v : Real => V 0 v)
-          (fun v : Real => varSnd (I := I) f 0 v)
+          (fun v : Real => TwoParameterFields.varSnd (I := I) f 0 v)
           (fun v : Real =>
-            covSnd (I := I) g f
-              (fun s w => varFst (I := I) f s w) 0 v) t := by
-    unfold curvAlong
+            TwoParameterFields.covSnd (I := I) g f
+              (fun s w => TwoParameterFields.varFst (I := I) f s w) 0 v) t := by
+    unfold TwoParameterFields.curvAlong
     change
       (DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (V 0 t)
-          (varSnd (I := I) f 0 t)
-          (covFst (I := I) g f
-            (fun a v => varSnd (I := I) f a v) 0 t) =
+          (TwoParameterFields.varSnd (I := I) f 0 t)
+          (TwoParameterFields.covFst (I := I) g f
+            (fun a v => TwoParameterFields.varSnd (I := I) f a v) 0 t) =
         (DifferentialGeometry.Geometry.Curvature.riemannOp
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (V 0 t)
-          (varSnd (I := I) f 0 t)
-          (covSnd (I := I) g f
-            (fun s w => varFst (I := I) f s w) 0 t)
+          (TwoParameterFields.varSnd (I := I) f 0 t)
+          (TwoParameterFields.covSnd (I := I) g f
+            (fun s w => TwoParameterFields.varFst (I := I) f s w) 0 t)
     rw [hAcomm]
   rw [hKterm, hslot2, hslot3] at hJcurv
   rw [hExp, hJcurv] at hJacobianDeriv
-  unfold jacobianVarForce
+  unfold TwoParameterFields.jacobianVarForce
   linear_combination (norm := module) hJacobianDeriv
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Covariant

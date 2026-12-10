@@ -60,7 +60,7 @@ instance instProperSpaceL2Prod [ProperSpace E] [ProperSpace X] :
 
 end WithLp
 
-namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 variable {E X Y : Type*} [MetricSpace E] [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R ε : ℝ}
@@ -105,9 +105,9 @@ theorem l2Product_fst (f : PointedBallApprox p q R ε) (u : E) (hεR : 3 * ε < 
     (x : BallCarrier (WithLp.toLp 2 (u, p)) R) :
     ((f.l2Product u hεR).toFun x).fst = x.val.fst := rfl
 
-end DifferentialGeometry.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
-namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 variable {E : Type*} {X : ℕ → Type*} {Y : Type*}
 variable [MetricSpace E] [∀ i, MetricSpace (X i)] [MetricSpace Y]
@@ -124,4 +124,4 @@ theorem l2Product (h : PointedGHConverges p q) (u : E) :
   rw [he] at hf
   exact ⟨hf⟩
 
-end DifferentialGeometry.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

@@ -8,22 +8,22 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.CheegerGromovCompactness (PointedFlowData)
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations (PointedFlowData)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section Orientation
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
 
 private def negOrientation (o : TangentOrientationSection M) : TangentOrientationSection M where
   orientation x := -o.orientation x
@@ -35,12 +35,12 @@ private theorem isOpen_setOf_orientation_eq (o₁ o₂ : TangentOrientationSecti
     IsOpen {x | o₁.orientation x = o₂.orientation x} := by
   rw [isOpen_iff_forall_mem_open]
   intro x hx
-  have hb : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt ThreeSpace (TangentSpace ThreeModel) x
+  have hb : x ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel) x).baseSet :=
+    FiberBundle.mem_baseSet_trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel) x
   obtain ⟨U₁, hU₁, hx₁, hs₁, h₁⟩ := o₁.locally_constant x x hb
   obtain ⟨U₂, hU₂, hx₂, hs₂, h₂⟩ := o₂.locally_constant x x hb
   refine ⟨U₁ ∩ U₂, fun y hy => ?_, hU₁.inter hU₂, hx₁, hx₂⟩
-  apply (Orientation.map (Fin 3) (DifferentialGeometry.RicciFlow.Surgery.Topology.tangentChartEquiv M x y (hs₁ hy.1))).injective
+  apply (Orientation.map (Fin 3) (DifferentialGeometry.Topology.Manifold.Background.tangentChartEquiv M x y (hs₁ hy.1))).injective
   have hx' : o₁.orientation x = o₂.orientation x := hx
   rw [h₁ y hy.1, hx']
   exact (h₂ y hy.2).symm
@@ -75,7 +75,7 @@ private theorem orientation_eq_or_eq_neg [PreconnectedSpace M]
     have hx : x ∈ {x | o₁.orientation x = o₂.orientation x} := by rw [h]; exact mem_univ x
     exact hx
 
-variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold ThreeModel ∞ N]
 
 private theorem exists_preserves_of_preconnected [PreconnectedSpace M]
     (o₀ o : TangentOrientationSection M) (oN : TangentOrientationSection N) (f : N → M)
@@ -100,11 +100,10 @@ private theorem exists_preserves_of_preconnected [PreconnectedSpace M]
 
 end Orientation
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Neck
 
 section WitnessGeometry
 
@@ -113,8 +112,8 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.exists_toRestrictOpen_orientation
     {U : TopologicalSpace.Opens M} [PreconnectedSpace U]
@@ -122,14 +121,14 @@ theorem WindowedModelWitness.exists_toRestrictOpen_orientation
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
       (modelRadius eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
-    (hO : ∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y),
+    (hO : ∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y),
       PreservesTangentOrientationAt oN o W.embedding y hf)
     (oU : TangentOrientationSection U) :
     ∃ oN' : TangentOrientationSection W.model.M,
       ∀ y ∈ (W.toRestrictOpen hU).embedding.source,
-        ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
+        ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
           PreservesTangentOrientationAt oN' oU (W.toRestrictOpen hU).embedding y hf :=
-  exists_preserves_of_preconnected (o.restrictOpen U) oU oN _ _
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_preserves_of_preconnected (o.restrictOpen U) oU oN _ _
     (W.toRestrictOpen_preservesTangentOrientationAt hU o oN hO)
 
 end WitnessGeometry

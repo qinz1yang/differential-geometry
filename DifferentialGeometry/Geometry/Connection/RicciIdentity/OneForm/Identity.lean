@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

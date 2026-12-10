@@ -28,7 +28,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -39,8 +39,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -56,7 +56,7 @@ theorem sq_dist_le_point_on_side_ball_finite
     (haz : dist a z = t * dist a b) (hzb : dist z b = (1 - t) * dist a b) :
     (1 - t) * dist v a ^ 2 + t * dist v b ^ 2 - t * (1 - t) * dist a b ^ 2 ≤ dist v z ^ 2 :=
   quadratic_side_comparison_of_fourPointComparison
-    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
+    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.Comparison.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
     ha hb hz hv ht haz hzb
 
 theorem convexOn_sq_sub_sq_dist_ball_finite
@@ -71,7 +71,7 @@ theorem convexOn_sq_sub_sq_dist_ball_finite
     {q : M} (hq : q ∈ Metric.ball o R) :
     ConvexOn ℝ J (fun t => t ^ 2 - dist q (σ t) ^ 2) :=
   convexOn_sq_sub_sq_dist_of_fourPointComparison
-    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
+    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.Comparison.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
     hJ hσ hmem hq
 
 theorem comparisonAngle_expMap_antitone_ball_finite
@@ -91,7 +91,7 @@ theorem comparisonAngle_expMap_antitone_ball_finite
   obtain ⟨hγrad, hγmin⟩ := g.dist_expMap_smul_eq_of_dist_eq hr hnorm hu hminA
   obtain ⟨hβrad, hβmin⟩ := g.dist_expMap_smul_eq_of_dist_eq hr hnorm hv hminB
   have h := comparisonAngleNegCurvature_antitone_on_segments le_rfl
-    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
+    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.Comparison.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
     (Metric.mem_ball_self hR)
     (γ := fun s => g.expMap (⟨o, s • u⟩ : TangentBundle I M))
     (β := fun t => g.expMap (⟨o, t • v⟩ : TangentBundle I M))
@@ -123,4 +123,4 @@ theorem convexOn_sq_sub_sq_dist_expMap_ball_of_three_le
   rw [Metric.mem_ball, dist_comm]
   exact (hrad t ht).trans_lt (ht.2.trans_lt haR)
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

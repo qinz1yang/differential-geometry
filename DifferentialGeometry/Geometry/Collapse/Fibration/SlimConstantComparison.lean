@@ -15,8 +15,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -24,8 +24,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
@@ -120,12 +120,12 @@ theorem slim_lift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
   have hrj := hρ j
   let Sj := L.slim.centre j hj
   let _ := Sj.instZ
-  obtain ⟨f', hf'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Sj.split
+  obtain ⟨f', hf'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_finOne_split Sj.split
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith
   have hξ : ‖(EuclideanSpace.single 0 1 : ℝ¹)‖ = 1 := by simp
-  obtain ⟨y, -, h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Sj.Z (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
+  obtain ⟨y, -, h1, h2, h3⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_unit_product_lift X Sj.Z (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
     Sj.instZ 1 j Sj.z (β 1) f' x Rx t hxR _ hξ ht hroom
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
@@ -621,7 +621,7 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
   let Ai := P'.circleAdapted i hi
   let Sj := P'.slim.centre j hj
   let _ := Sj.instZ
-  obtain ⟨f, hf⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Sj.split
+  obtain ⟨f, hf⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_finOne_split Sj.split
   obtain ⟨A, hA, hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j) hratio.1
     hratio.2 (by rw [dist_comm]; exact hdist) hsec₁ hno Sj.Z Ai.Y Sj.instZ Ai.instY Sj.z Ai.a (β 1)
     (β 2) hbη hβ2σ f Ai.split

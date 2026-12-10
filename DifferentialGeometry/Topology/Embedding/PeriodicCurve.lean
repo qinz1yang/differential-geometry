@@ -6,7 +6,7 @@ public section
 
 open Set Metric
 
-namespace DifferentialGeometry.Topology.PeriodicCurve
+namespace DifferentialGeometry.Topology.Embedding
 
 theorem exists_uniform_separation
     {E : Type*} [NormedAddCommGroup E] {γ : ℝ → E}
@@ -125,4 +125,4 @@ theorem exists_pos_forall_injOn_of_periodic
     intro heq
     simp only [heq, map_zero, lt_self_iff_false] at h
 
-end DifferentialGeometry.Topology.PeriodicCurve
+end DifferentialGeometry.Topology.Embedding

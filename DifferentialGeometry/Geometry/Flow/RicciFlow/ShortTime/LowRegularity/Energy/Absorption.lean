@@ -9,16 +9,8 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Energy
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 theorem energyLadder_absorption_coefficient_le {Ctop Kr2 Kr1 Kcap A B δ R : ℝ}
     (hA : Ctop * Kcap ≤ A) (hB : Kr2 + Kr1 ≤ B)
@@ -92,6 +84,6 @@ theorem exists_energy_ladder_absorption_constants (hDim : Module.finrank ℝ E =
     ⟨C4, Kr25, Kr15, K4, h4, hA4le, hB5le⟩,
     ⟨κ, hκ, hκle⟩⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Energy
 
 end

@@ -286,13 +286,13 @@ instance SmoothVectorBundle.continuousMultilinearMap :
 
 end smooth
 
-namespace DifferentialGeometry.Tensor.Multilinear
+namespace DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 noncomputable section
 
 open _root_.Bundle Set
 
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
@@ -427,9 +427,8 @@ end smooth
 
 end
 
-end DifferentialGeometry.Tensor.Multilinear
+end DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
-open DifferentialGeometry.Tensor.Multilinear
 
 noncomputable section
 
@@ -758,7 +757,7 @@ variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
 noncomputable instance instFiniteDimensional (s : ℕ) (x : B) :
     FiniteDimensional 𝕜 (Bundle.continuousMultilinearMap 𝕜 s F E x) := by
   have : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) :=
-    continuousMultilinearMap_finiteDimensional s
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_finiteDimensional s
   exact (continuousLinearEquivAt (F := F) (E := E) s x).symm.toLinearEquiv.finiteDimensional
 
 @[simp]
@@ -766,13 +765,12 @@ theorem finrank_eq (s : ℕ) (x : B) :
     Module.finrank 𝕜 (Bundle.continuousMultilinearMap 𝕜 s F E x) =
     (Module.finrank 𝕜 F) ^ s := by
   rw [(continuousLinearEquivAt (F := F) (E := E) s x).toLinearEquiv.finrank_eq,
-      finrank_continuousMultilinearMap s]
+      DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.finrank_continuousMultilinearMap s]
 
 end Bundle.continuousMultilinearMap
 
 end
 
-open DifferentialGeometry.Tensor.Multilinear
 
 noncomputable section
 namespace DifferentialGeometry
@@ -833,14 +831,14 @@ noncomputable def fromScalarField
       (fun _ : Fin 0 => E x) (f x), by
     let d := Module.finrank 𝕜 F
     let b : Module.Basis (Fin d) 𝕜 F := Module.finBasis 𝕜 F
-    refine (contMDiff_multilinearSection_iff_coord E n b _).mpr fun σ x₀ => ?_
-    have hcoord : ∀ x, (continuousMultilinearMapBasis b 0).repr
+    refine (DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiff_multilinearSection_iff_coord E n b _).mpr fun σ x₀ => ?_
+    have hcoord : ∀ x, (DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b 0).repr
         (trivializationAt (MLF 0)
           (fun x => Bundle.continuousMultilinearMap 𝕜 0 F E x) x₀
           ⟨x, ContinuousMultilinearMap.constOfIsEmpty 𝕜
             (fun _ : Fin 0 => E x) (f x)⟩).2 σ = f x := by
       intro x
-      simp_rw [continuousMultilinearMap_basis_repr]
+      simp_rw [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr]
       rfl
     simp_rw [hcoord]
     exact hf.contMDiffAt⟩
@@ -863,7 +861,7 @@ theorem toScalarField_contMDiff
     ContMDiff IB 𝓘(𝕜) n α.toScalarField := by
   let d := Module.finrank 𝕜 F
   let b : Module.Basis (Fin d) 𝕜 F := Module.finBasis 𝕜 F
-  have hα := ((contMDiff_multilinearSection_iff_coord E n b
+  have hα := ((DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiff_multilinearSection_iff_coord E n b
     (fun x => (α.toFun x : Bundle.continuousMultilinearMap 𝕜 0 F E x))).mp α.contMDiff)
   intro x₀
   refine (hα Fin.elim0 x₀).congr_of_eventuallyEq ?_
@@ -872,7 +870,7 @@ theorem toScalarField_contMDiff
     (mem_baseSet_trivializationAt _ _ x₀)
   filter_upwards [hbase] with x _
   simp only [toScalarField]
-  simp_rw [continuousMultilinearMap_basis_repr]
+  simp_rw [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr]
   exact congrArg (α.toFun x) (Subsingleton.elim _ _)
 
 omit [ContMDiffVectorBundle n F E IB] in

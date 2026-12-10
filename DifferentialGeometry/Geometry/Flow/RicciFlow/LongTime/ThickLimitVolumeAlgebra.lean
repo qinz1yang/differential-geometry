@@ -16,14 +16,14 @@ universe u
 
 section Algebra
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem scalar_of_ricciEq (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
+theorem scalar_of_ricciEq (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (c : ℝ)
     (h : RicciEqualsMetricMultiple g c) (p : M) :
     metricScalarAt g p = 3 * c := by
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel p) = 3 := finrank_euclideanSpace_fin
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) = 3 := finrank_euclideanSpace_fin
   obtain ⟨basis, -, -, -, horth, -⟩ := exists_orthonormal_curvature_eigenframe g p hdim
   have hON : ∀ i j, g.inner p (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
@@ -35,42 +35,42 @@ theorem scalar_of_ricciEq (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
   ring
 
 omit [SigmaCompactSpace M] in
-theorem ricciEq_constSec (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
+theorem ricciEq_constSec (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (c : ℝ)
     (h : RicciEqualsMetricMultiple g c) :
     hasConstantSectionalCurvature g (c / 2) := by
   intro p v w hvw
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel p) = 3 := finrank_euclideanSpace_fin
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) = 3 := finrank_euclideanSpace_fin
   have hS := scalar_of_ricciEq g c h p
-  have hEin : ∀ v w : TangentSpace ThreeModel p,
+  have hEin : ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
       metricRicciAt g p (vec2 v w) = (metricScalarAt g p / 3) * g.inner p v w := by
     intro v w
     rw [metricRicciAt_apply_eq_ricciTensor, h, hS]
     ring
   have hRm := metricRm04StdAt_eq_scalar_div_six_of_finrank_eq_three_of_einstein g p hdim hEin v w
-  have hden := Geometry.Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g p v w hvw
-  rw [Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div, hRm, hS]
-  simp only [Geometry.Riemannian.sectionalCurvatureDenominator_def] at hden
+  have hden := DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g p v w hvw
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div, hRm, hS]
+  simp only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] at hden
   field_simp
   ring
 
 end Algebra
 
-theorem volumeDeficit_of_ricci {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem volumeDeficit_of_ricci {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F)
     (hric : ∀ Q : UnscathedParabolicLimit F, ∀ s ∈ Q.timeInterval,
       letI : TopologicalSpace Q.Carrier := Q.topology
-      letI : ChartedSpace ThreeSpace Q.Carrier := Q.charts
-      letI : IsManifold ThreeModel ∞ Q.Carrier := Q.smooth
+      letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q.Carrier := Q.charts
+      letI : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Q.Carrier := Q.smooth
       letI : T2Space Q.Carrier := Q.hausdorff
       letI : SigmaCompactSpace Q.Carrier := Q.sigmaCompact
       RicciEqualsMetricMultiple (Q.metric s) (-(2 * s)⁻¹)) :
     VolumeDeficitHyperbolicLimit H hdec hneg := by
   intro Q s hs
   let : TopologicalSpace Q.Carrier := Q.topology
-  let : ChartedSpace ThreeSpace Q.Carrier := Q.charts
-  let : IsManifold ThreeModel ∞ Q.Carrier := Q.smooth
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q.Carrier := Q.charts
+  let : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Q.Carrier := Q.smooth
   let : T2Space Q.Carrier := Q.hausdorff
   let : SigmaCompactSpace Q.Carrier := Q.sigmaCompact
   have h := hric Q s hs

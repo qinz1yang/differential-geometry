@@ -11,18 +11,17 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Connection
 
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Geometry.Operator.Curvature
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 open DifferentialGeometry.Analysis.Sobolev
 
@@ -74,41 +73,41 @@ theorem gradSlot_cov_eval
     (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-          (covGrad (I := I) (M := M) g₀ 2 4
+          (CovariantGradient.covGrad (I := I) (M := M) g₀ 2 4
             (gradSlotCurvCoeff (I := I) (M := M) g₀)).toSection x) A)
         (Fin.cons d (Fin.cons u (Fin.cons w m))) =
       - ∑ k : Fin 2, Tensor0SSpace.toModel A
           (Function.update m k
             (nablaRiemannOp (I := I) g₀ x d u w (m k))) := by
-  have h := covGrad_toSection_apply_eval (I := I) (M := M) g₀ 2 4
+  have h := CovariantGradient.covGrad_toSection_apply_eval (I := I) (M := M) g₀ 2 4
     (gradSlotCurvCoeff (I := I) (M := M) g₀) x A
     (Fin.cons d (Fin.cons u (Fin.cons w m)))
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-        (covGrad (I := I) (M := M) g₀ 2 4
+        (CovariantGradient.covGrad (I := I) (M := M) g₀ 2 4
           (gradSlotCurvCoeff (I := I) (M := M) g₀)).toSection x) A)
       (Fin.cons d (Fin.cons u (Fin.cons w m))) =
     Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        tensorCovDerivAt (I := I) (M := M) g₀ 2 4
+        CovariantGradient.tensorCovDerivAt (I := I) (M := M) g₀ 2 4
           (gradSlotCurvCoeff (I := I) (M := M) g₀) x d) A)
       (Fin.cons u (Fin.cons w m)) at h
   rw [h]
   change Tensor0SSpace.toModel
       (TensorRSSpace.toCLM
-        (tensorCovDerivAt (I := I) (M := M) g₀ 2 4
+        (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g₀ 2 4
           (gradSlotCurvCoeff (I := I) (M := M) g₀) x (show E from d)) A)
       (Fin.cons u (Fin.cons w m)) = _
-  rw [tensorCovDerivAt_def]
+  rw [CovariantGradient.tensorCovDerivAt_def]
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        TensorRSNabla.tensorRSCovariantDerivative I M 2 4
+        TensorNabla.TensorRS.tensorRSCovariantDerivative I M 2 4
           (leviCivitaConnection (I := I) g₀)
           (slotFreeOpCc (I := I) (M := M) g₀ 2).toSection x d) A)
       (Fin.cons u (Fin.cons w m)) = _
   change Tensor0SSpace.eval
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        TensorRSNabla.tensorRSCovariantDerivative I M 2 4
+        TensorNabla.TensorRS.tensorRSCovariantDerivative I M 2 4
           (leviCivitaConnection (I := I) g₀)
           (slotFreeOpCc (I := I) (M := M) g₀ 2).toSection x d) A)
       (Fin.cons u (Fin.cons w m)) =
@@ -120,19 +119,19 @@ theorem gradSlot_cov_eval
 omit [SigmaCompactSpace M] in
 theorem gradSlotCurv_spec
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) :
-    iteratedCovGrad (I := I) g₀ 0 2 2 S -
-        domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-          (iteratedCovGrad (I := I) g₀ 0 2 2 S) =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4
+    CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S -
+        Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) =
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4
         (gradSlotCurvCoeff (I := I) (M := M) g₀) S := by
   classical
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀
+  apply Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀
   intro x
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) g₀ 4 _ _ x, sub_apply,
-    domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-      (iteratedCovGrad (I := I) g₀ 0 2 2 S) x,
+  rw [DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_sub (I := I) g₀ 4 _ _ x, sub_apply,
+    Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x,
     ContinuousMultilinearMap.domDomCongr_apply]
   set Xs : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x (v 0),
@@ -152,27 +151,27 @@ theorem gradSlotCurv_spec
     rw [hXx, hYx, hm_def]
     funext i
     fin_cases i <;> rfl
-  have h1 : unitModel (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x v =
+  have h1 : Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x v =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Xs b) (fun b => Ys b)
             (fun y : M => S.toSection y) x)
-          (unitZeroSec (I := I) (M := M) x)) m := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
     conv_lhs => rw [hv_eq]
-    rw [unitModel]
+    rw [Tensor.CovGrad.UnitModel.unitModel]
     exact tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval
       (I := I) (M := M) g₀ 2 S Xs.contMDiff Ys.contMDiff x m
-  have h2 : unitModel (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x
+  have h2 : Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x
         (fun i => v ((Equiv.swap (0 : Fin 4) 1) i)) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Ys b) (fun b => Xs b)
             (fun y : M => S.toSection y) x)
-          (unitZeroSec (I := I) (M := M) x)) m := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
     rw [hv_swap]
-    rw [unitModel]
+    rw [Tensor.CovGrad.UnitModel.unitModel]
     exact tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval
       (I := I) (M := M) g₀ 2 S Ys.contMDiff Xs.contMDiff x m
   have h3 : tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Xs b) (fun b => Ys b)
@@ -188,42 +187,42 @@ theorem gradSlotCurv_spec
   have h4 : Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Xs b) (fun b => Ys b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) m -
+            (fun y : M => S.toSection y) x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m -
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Ys b) (fun b => Xs b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) m =
+            (fun y : M => S.toSection y) x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           riemannSec (tensorCov (I := I) g₀ 0 2) (fun b => Xs b) (fun b => Ys b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) m := by
+            (fun y : M => S.toSection y) x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
     change Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Xs b) (fun b => Ys b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) m -
+            (fun y : M => S.toSection y) x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m -
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Ys b) (fun b => Xs b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) m =
+            (fun y : M => S.toSection y) x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           riemannSec (tensorCov (I := I) g₀ 0 2) (fun b => Xs b) (fun b => Ys b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) m
+            (fun y : M => S.toSection y) x) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m
     have h3eval := congrArg
       (fun L : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x =>
-        Tensor0SSpace.eval (L (unitZeroSec (I := I) (M := M) x)) m) h3
+        Tensor0SSpace.eval (L (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m) h3
     simpa only [sub_apply, Tensor0SSpace.eval_sub] using h3eval
   have h5 := riemannSec_tensorCov_apply_eval (I := I) (M := M) g₀ 0 2 Xs Ys
-    S.toSection (unitZeroSec (I := I) (M := M)) x m
+    S.toSection (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M)) x m
   have h6 : riemannSec
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀))
-      (fun b => Xs b) (fun b => Ys b) (fun b => unitZeroSec (I := I) (M := M) b) x = 0 :=
+      (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀))
+      (fun b => Xs b) (fun b => Ys b) (fun b => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) x = 0 :=
     riemannSec_tensor0SCov_zero_eq_zero (I := I) g₀ Xs Ys
-      (fun b => unitZeroSec (I := I) (M := M) b)
+      (fun b => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b)
       (contMDiff_unitZeroSection (I := I) (M := M)) x
   have h7 := riemannSec_tensorCov_baseSlot_eval (I := I) (M := M) g₀ 2 Xs Ys
     (fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from S.toSection b)
-      (unitZeroSec (I := I) (M := M) b))
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b))
     (contMDiff_unitEvalSection (I := I) (M := M) g₀ 2 S) x m
   have h8 : ∀ u : TangentSpace I x, baseSlotCurv (I := I) g₀ Xs Ys x u =
       riemannOp (leviCivitaConnection (I := I) g₀) x (v 0) (v 1) u := by
@@ -236,7 +235,7 @@ theorem gradSlotCurv_spec
     rw [smoothExtensionTangent_eq (I := I) x u, hXx, hYx]
   have h9 := slotFreeCurvOpFib_apply_eval (I := I) (M := M) g₀ 2 x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from S.toSection x)
-      (unitZeroSec (I := I) (M := M) x)) (v 0) (v 1) m
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (v 0) (v 1) m
   have hv0 : v = Fin.cons (v 0) (Fin.cons (v 1) m) := by
     rw [hm_def]
     funext i
@@ -244,15 +243,15 @@ theorem gradSlotCurv_spec
   rw [h1, h2, h4, h5, h6, map_zero]
   change Tensor0SSpace.eval
       (riemannSec
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀))
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀))
         (fun b => Xs b) (fun b => Ys b)
         (fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
-          S.toSection b) (unitZeroSec (I := I) (M := M) b)) x) m -
+          S.toSection b) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b)) x) m -
     Tensor0SSpace.eval (0 : Tensor0SSpace 2 I x) m = _
   rw [Tensor0SSpace.eval_zero, sub_zero, h7]
   rw [Finset.sum_congr rfl (fun k _ => by rw [h8 (m k)])]
   rw [← h9]
-  conv_rhs => rw [unitModel, hv0]
+  conv_rhs => rw [Tensor.CovGrad.UnitModel.unitModel, hv0]
   rfl
 
 omit [SigmaCompactSpace M] in
@@ -260,11 +259,11 @@ theorem gradSlot_sub_eq_curv
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : SmoothCcTensor g₀ 2 4,
       ∀ S : SmoothCcTensor g₀ 0 2,
-        iteratedCovGrad (I := I) g₀ 0 2 2 S -
-            domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4 C S :=
+        CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S -
+            Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) =
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4 C S :=
   ⟨gradSlotCurvCoeff (I := I) (M := M) g₀,
     gradSlotCurv_spec (I := I) (M := M) g₀⟩
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Geometry.Operator.Curvature

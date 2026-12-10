@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 

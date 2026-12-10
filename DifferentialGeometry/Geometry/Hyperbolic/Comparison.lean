@@ -6,22 +6,20 @@ public import DifferentialGeometry.Topology.Manifold.Embedding
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection
 open Set TopologicalSpace
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -111,4 +109,4 @@ theorem comparison
     (fun j hj p hp => hck j hj p (riemannianBallOf_mono H.metric H.basepoint (by linarith) hp))
   exact ⟨e, he, he', hiso, hsmO, hdist, hclose⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

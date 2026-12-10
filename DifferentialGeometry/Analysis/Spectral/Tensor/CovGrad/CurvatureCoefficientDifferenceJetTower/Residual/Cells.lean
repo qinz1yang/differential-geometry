@@ -10,34 +10,27 @@ public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 
 public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-  (gFibreOpBound ccTensorBilinSymm ccTensorBilin ccTensorBilin_apply ccTensorModel
-    ccTensorMultilinear ccTensorBilinSymm_contMDiff ccTensorBilinSymm_apply ccTensorBilinSymm_symm)
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Perturbation (gFibreOpBound)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev (ccTensorBilinSymm ccTensorBilin ccTensorBilinSymm_contMDiff ccTensorBilinSymm_apply ccTensorBilinSymm_symm)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction (ccTensorBilin_apply ccTensorModel)
+open DifferentialGeometry.Geometry.TensorField.Mixed (ccTensorMultilinear)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,7 +40,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 
-namespace CurvatureCoefficientDifferenceJetTower
+
 
 private theorem productTerm_integral_tame_le_of_continuous
     {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -359,13 +352,12 @@ private theorem productTerm_integral_tame_le_of_continuous
             _ = Mbar ^ (7 * i) * R ^ 2 := by rw [← mul_assoc, e3]
             _ ≤ (i : ℝ) * Mbar ^ (7 * i) * R ^ 2 := e5
 
-end CurvatureCoefficientDifferenceJetTower
 
-open CurvatureCoefficientDifferenceJetTower
+
 
 section TopOrderSeparatedResidualIntegrator
 
-namespace CurvatureCoefficientDifferenceJetTower
+
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
@@ -376,22 +368,22 @@ theorem productTerm_integral_tame_le_ordS
     (i : ℕ) (hi1 : 1 ≤ i)
     {Λ : ℝ} (hΛ_nn : 0 ≤ Λ)
     (hΛsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 s x (u.toSection x) ≤ Λ ^ 2)
-    (hNi : ‖iteratedCovGrad (I := I) g₀ 0 s i u‖ ≤ R)
+    (hNi : ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s i u‖ ≤ R)
     {C : ℝ} (hC_nn : 0 ≤ C)
     (hGNP : ∀ j : ℕ, 0 < j → j < i →
       (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + j) x
-              ((iteratedCovGrad (I := I) g₀ 0 s j u).toSection x)) ^ ((i : ℝ) / (j : ℝ))
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s j u).toSection x)) ^ ((i : ℝ) / (j : ℝ))
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((j : ℝ) / (i : ℝ)) ≤
         C * Λ ^ (2 * (1 - (j : ℝ) / (i : ℝ))) * R ^ (2 * (j : ℝ) / (i : ℝ)))
     (n : ℕ) (hn_le : n ≤ i) (e : Fin n → ℕ) (he : ∑ m, e m = i) :
     MeasureTheory.Integrable
         (fun x => ∏ m : Fin n,
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 s (e m) u).toSection x))
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s (e m) u).toSection x))
         (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
       (∫ x, ∏ m : Fin n,
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 s (e m) u).toSection x)
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s (e m) u).toSection x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
         (i : ℝ) * (max Λ (max C 1)) ^ (7 * i) * R ^ 2 := by
   classical
@@ -405,31 +397,31 @@ theorem productTerm_integral_tame_le_ordS
   have : IsFiniteMeasure μ := by rw [hμ]; infer_instance
   have hnn : ∀ (j : ℕ) (x : M),
       0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 s j u).toSection x) :=
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s j u).toSection x) :=
     fun j x => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (s + j) x _
   have hcont : ∀ j : ℕ, Continuous (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + j) x
-      ((iteratedCovGrad (I := I) g₀ 0 s j u).toSection x)) := by
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s j u).toSection x)) := by
     intro j
-    have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M)
-      (iteratedCovGrad (I := I) g₀ 0 s j u)
+    have hc := Integration.L2.SmoothSections.SmoothCcTensor.continuous_inner_self (I := I) (M := M)
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s j u)
     refine hc.congr (fun x => ?_)
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ 0 (s + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 s j u).toSection x),
-      ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M)
-        (iteratedCovGrad (I := I) g₀ 0 s j u) x]
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s j u).toSection x),
+      ← Integration.L2.SmoothSections.SmoothCcTensor.toFun_apply (I := I) (M := M)
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s j u) x]
   have hintFi : (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + i) x
-      ((iteratedCovGrad (I := I) g₀ 0 s i u).toSection x) ∂μ) ≤ R ^ 2 := by
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s i u).toSection x) ∂μ) ≤ R ^ 2 := by
     have heq : (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 s i u).toSection x) ∂μ) =
-        ‖iteratedCovGrad (I := I) g₀ 0 s i u‖ ^ 2 := by
-      rw [SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g₀ 0 s i u), hμ]
-      exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + i)
-        ((iteratedCovGrad (I := I) g₀ 0 s i u).toSection)).symm
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s i u).toSection x) ∂μ) =
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s i u‖ ^ 2 := by
+      rw [SmoothCcTensor.norm_def (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s i u), hμ]
+      exact (Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + i)
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s i u).toSection)).symm
     rw [heq]
     exact pow_le_pow_left₀ (norm_nonneg _) hNi 2
   exact productTerm_integral_tame_le_of_continuous μ
     (fun j x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + j) x
-      ((iteratedCovGrad (I := I) g₀ 0 s j u).toSection x))
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 s j u).toSection x))
     hnn hcont hR i hi1 hΛ_nn hΛsup hintFi hC_nn hGNP n hn_le e he
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -439,26 +431,26 @@ theorem cappedTopLayerCell_integral_le
     {Lam : ℝ} (hLam_nn : 0 ≤ Lam)
     (hΛsup_low : ∀ (m : ℕ), m ≤ 2 → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 m P).toSection x) ≤ Lam ^ 2)
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 m P).toSection x) ≤ Lam ^ 2)
     (Cgn : ℕ → ℝ) (hCgn_nn : ∀ k, 0 ≤ Cgn k)
     (hGNv : ∀ (i₀ : ℕ), 1 ≤ i₀ → ∀ (j : ℕ), 0 < j → j < i₀ →
       (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((2 + 2) + j) x
-              ((iteratedCovGrad (I := I) g₀ 0 (2 + 2) j
-                (iteratedCovGrad (I := I) g₀ 0 2 2 P)).toSection x)) ^ ((i₀ : ℝ) / (j : ℝ))
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) j
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)).toSection x)) ^ ((i₀ : ℝ) / (j : ℝ))
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((j : ℝ) / (i₀ : ℝ)) ≤
         Cgn i₀ * Lam ^ (2 * (1 - (j : ℝ) / (i₀ : ℝ))) *
-          ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-            (iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ (2 * (j : ℝ) / (i₀ : ℝ)))
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ (2 * (j : ℝ) / (i₀ : ℝ)))
     (i n : ℕ) (e : Fin n → ℕ) (hn : n ≤ i + 2)
     (he_sum : ∑ m, e m = i + 2) (he_cap : ∀ m, e m ≤ i + 1)
     (MBv : ℝ) (hMBv1 : 1 ≤ MBv) (hMBv_Lam : Lam ≤ MBv)
     (hMBv_vol : ((riemannianVolumeMeasure (I := I) (M := M) g₀) Set.univ).toReal ≤ MBv)
     (hMBv_Cgn : ∀ k, k ≤ i → Cgn k ≤ MBv) :
     (∫ x, ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
       (((i : ℝ) + 2) * MBv ^ (9 * (i + 2))) *
-        (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
+        (1 + ∑ j ∈ Finset.range (i + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
   classical
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
@@ -471,31 +463,31 @@ theorem cappedTopLayerCell_integral_le
   have hMBv_nn : 0 ≤ MBv := le_trans zero_le_one hMBv1
   have hLam2_nn : 0 ≤ Lam ^ 2 := sq_nonneg _
   set Wsum : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
-    ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hWsum
+    ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hWsum
   have hWsum1 : 1 ≤ Wsum := by
     rw [hWsum]
     have := Finset.sum_nonneg (fun j (_ : j ∈ Finset.range (i + 2)) =>
-      sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j P‖))
+      sq_nonneg (‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖))
     linarith
   have hWsum_nn : 0 ≤ Wsum := le_trans zero_le_one hWsum1
   set F : M → ℝ := fun x => ∏ m : Fin n,
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) with hF
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) with hF
   have hfac_nn : ∀ (m : Fin n) (x : M),
       0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) :=
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) :=
     fun m x => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + e m) x _
   have hfac_cont : ∀ m : Fin n, Continuous (fun x =>
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
     intro m
-    have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M)
-      (iteratedCovGrad (I := I) g₀ 0 2 (e m) P)
+    have hc := Integration.L2.SmoothSections.SmoothCcTensor.continuous_inner_self (I := I) (M := M)
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P)
     refine hc.congr (fun x => ?_)
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x),
-      ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M)
-        (iteratedCovGrad (I := I) g₀ 0 2 (e m) P) x]
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x),
+      ← Integration.L2.SmoothSections.SmoothCcTensor.toFun_apply (I := I) (M := M)
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P) x]
   have hF_int : MeasureTheory.Integrable F μ := by
     have hcp : Continuous F := by
       rw [hF]; exact continuous_finsetProd _ (fun m _ => hfac_cont m)
@@ -510,10 +502,10 @@ theorem cappedTopLayerCell_integral_le
     exact ⟨fun h => h.2, fun h => ⟨Finset.mem_univ m, h⟩⟩
   have hlowbnd : ∀ (x : M),
       (∏ m ∈ low, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ≤ Lam ^ (2 * low.card) := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ≤ Lam ^ (2 * low.card) := by
     intro x
     calc (∏ m ∈ low, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
         ≤ ∏ _m ∈ low, Lam ^ 2 := by
           apply Finset.prod_le_prod₀ (fun m _ => hfac_nn m x)
           intro m hm
@@ -556,92 +548,92 @@ theorem cappedTopLayerCell_integral_le
       exact Equiv.sum_comp (Finset.equivFin high).symm (fun m : {m // m ∈ high} => e ↑m - 2)
     have hcongr_local : ∀ (x : M) (n₁ n₂ : ℕ), n₁ = n₂ →
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + n₁) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 n₁ P).toSection x) =
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 n₁ P).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + n₂) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 n₂ P).toSection x) := by
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 n₂ P).toSection x) := by
       intro x n₁ n₂ h; subst h; rfl
     have hcellprod : ∀ x : M,
         (∏ m ∈ high, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) =
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) =
         ∏ m' : Fin high.card,
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((2 + 2) + e' m') x
-            ((iteratedCovGrad (I := I) g₀ 0 (2 + 2) (e' m')
-              (iteratedCovGrad (I := I) g₀ 0 2 2 P)).toSection x) := by
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) (e' m')
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)).toSection x) := by
       intro x
       rw [← Finset.prod_coe_sort high (fun m =>
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)),
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)),
         ← Equiv.prod_comp (Finset.equivFin high).symm
           (fun m : {m // m ∈ high} =>
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e ↑m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e ↑m) P).toSection x))]
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e ↑m) P).toSection x))]
       refine Finset.prod_congr rfl (fun m' _ => ?_)
       symm
-      rw [riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 (e' m') P x]
+      rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 (e' m') P x]
       exact hcongr_local x (2 + e' m') (e ((ι m' : Fin n))) (by
         have := hge3' m'; simp only [he']; omega)
     have hΛsup_v2 : ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 2) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 2 P).toSection x) ≤ Lam ^ 2 :=
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P).toSection x) ≤ Lam ^ 2 :=
       hΛsup_low 2 (le_refl 2)
     have htmpl := productTerm_integral_tame_le_ordS (I := I) (M := M) g₀ (2 + 2)
-      (iteratedCovGrad (I := I) g₀ 0 2 2 P)
-      (norm_nonneg (iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-        (iteratedCovGrad (I := I) g₀ 0 2 2 P)))
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)
+      (norm_nonneg (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)))
       i₀ hi₀_ge1 hLam_nn hΛsup_v2 (le_refl _) (hCgn_nn i₀) (hGNv i₀ hi₀_ge1)
       high.card hn'_le e' he'_sum
     have hhigh_int : MeasureTheory.Integrable
         (fun x => ∏ m ∈ high, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) μ := by
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) μ := by
       have hcp : Continuous (fun x => ∏ m ∈ high,
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) :=
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) :=
         continuous_finsetProd _ (fun m _ => hfac_cont m)
       exact hcp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-    have hnorm_int : ∀ (s' : ℕ) (w : Integral.L2.SmoothCcTensor g₀ 0 s'),
+    have hnorm_int : ∀ (s' : ℕ) (w : Integration.L2.SmoothSections.SmoothCcTensor g₀ 0 s'),
         (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 s' x (w.toSection x) ∂μ) = ‖w‖ ^ 2 := by
       intro s' w
       rw [SmoothCcTensor.norm_def w, hμ]
-      exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 s'
+      exact (Integration.L2.Tensor.tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 s'
         (w.toSection)).symm
     have hhigh_le : (∫ x, ∏ m ∈ high,
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) ∂μ) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) ∂μ) ≤
         (i₀ : ℝ) * (max Lam (max (Cgn i₀) 1)) ^ (7 * i₀) *
-          ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-            (iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2 := by
       rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hcellprod)]
       exact htmpl.2
-    have hRsq_le : ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-        (iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2 ≤ Wsum := by
-      have e1 : ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-          (iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2 =
+    have hRsq_le : ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2 ≤ Wsum := by
+      have e1 : ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2 =
           ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((2 + 2) + i₀) x
-            ((iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-              (iteratedCovGrad (I := I) g₀ 0 2 2 P)).toSection x) ∂μ :=
-        (hnorm_int ((2 + 2) + i₀) (iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-          (iteratedCovGrad (I := I) g₀ 0 2 2 P))).symm
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)).toSection x) ∂μ :=
+        (hnorm_int ((2 + 2) + i₀) (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P))).symm
       have e2 : (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((2 + 2) + i₀) x
-            ((iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-              (iteratedCovGrad (I := I) g₀ 0 2 2 P)).toSection x) ∂μ) =
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)).toSection x) ∂μ) =
           ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + i₀)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P).toSection x) ∂μ := by
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P).toSection x) ∂μ := by
         apply MeasureTheory.integral_congr_ae
         refine Filter.Eventually.of_forall (fun x => ?_)
-        exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 i₀ P x
+        exact Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 i₀ P x
       have e3 : (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + i₀)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P).toSection x) ∂μ) =
-          ‖iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P‖ ^ 2 :=
-        hnorm_int (2 + (2 + i₀)) (iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P)
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P).toSection x) ∂μ) =
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P‖ ^ 2 :=
+        hnorm_int (2 + (2 + i₀)) (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P)
       have hmem : 2 + i₀ ∈ Finset.range (i + 2) := Finset.mem_range.mpr (by omega)
-      have hle_sum : ‖iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P‖ ^ 2 ≤
-          ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
+      have hle_sum : ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (2 + i₀) P‖ ^ 2 ≤
+          ∑ j ∈ Finset.range (i + 2), ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
         Finset.single_le_sum
-          (f := fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)
+          (f := fun j => ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)
           (fun j _ => sq_nonneg _) hmem
       rw [e1, e2, e3, hWsum]; linarith
-    have hRsq_nn : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-        (iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2 := sq_nonneg _
+    have hRsq_nn : 0 ≤ ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2 := sq_nonneg _
     have hmax_nn : 0 ≤ max Lam (max (Cgn i₀) 1) :=
       le_trans hLam_nn (le_max_left _ _)
     have hmax1 : (1 : ℝ) ≤ max Lam (max (Cgn i₀) 1) :=
@@ -654,44 +646,44 @@ theorem cappedTopLayerCell_integral_le
     have hLampow_nn : 0 ≤ Lam ^ (2 * low.card) := pow_nonneg hLam_nn _
     have hsplit : ∀ x : M, F x =
         (∏ m ∈ high, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) *
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) *
         (∏ m ∈ low, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
       intro x
       rw [hF, hhigh, hlow]
       exact (Finset.prod_filter_mul_prod_filter_not Finset.univ (fun m => 3 ≤ e m)
         (fun m => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))).symm
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))).symm
     have hFbnd : ∀ x : M, F x ≤ Lam ^ (2 * low.card) *
         (∏ m ∈ high, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
       intro x
       rw [hsplit x]
       have hhnn : 0 ≤ ∏ m ∈ high, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) :=
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) :=
         Finset.prod_nonneg (fun m _ => hfac_nn m x)
       calc (∏ m ∈ high, _) * (∏ m ∈ low, _)
           ≤ (∏ m ∈ high, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) * Lam ^ (2 * low.card) :=
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) * Lam ^ (2 * low.card) :=
             mul_le_mul_of_nonneg_left (hlowbnd x) hhnn
         _ = Lam ^ (2 * low.card) * (∏ m ∈ high, _) := by ring
     have hfinal : (∫ x, F x ∂μ) ≤ Lam ^ (2 * low.card) *
         ((i₀ : ℝ) * (max Lam (max (Cgn i₀) 1)) ^ (7 * i₀) *
-          ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-            (iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2) := by
       calc (∫ x, F x ∂μ)
           ≤ ∫ x, Lam ^ (2 * low.card) *
               (∏ m ∈ high, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ∂μ :=
+                ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ∂μ :=
             MeasureTheory.integral_mono hF_int (hhigh_int.const_mul _) hFbnd
         _ = Lam ^ (2 * low.card) * ∫ x, ∏ m ∈ high,
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) ∂μ :=
+                ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) ∂μ :=
             MeasureTheory.integral_const_mul _ _
         _ ≤ Lam ^ (2 * low.card) *
               ((i₀ : ℝ) * (max Lam (max (Cgn i₀) 1)) ^ (7 * i₀) *
-                ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2) :=
+                ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2) :=
             mul_le_mul_of_nonneg_left hhigh_le hLampow_nn
     refine le_trans hfinal ?_
     have hLL : Lam ^ (2 * low.card) ≤ MBv ^ (2 * (i + 2)) :=
@@ -707,8 +699,8 @@ theorem cappedTopLayerCell_integral_le
       rw [← pow_add]; congr 1; ring
     calc Lam ^ (2 * low.card) *
           ((i₀ : ℝ) * (max Lam (max (Cgn i₀) 1)) ^ (7 * i₀) *
-            ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
-              (iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2)
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 (2 + 2) i₀
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P)‖ ^ 2)
         ≤ MBv ^ (2 * (i + 2)) *
             (((i : ℝ) + 2) * MBv ^ (7 * (i + 2)) * Wsum) := by
           apply mul_le_mul hLL _ (by positivity) (by positivity)
@@ -728,7 +720,7 @@ theorem cappedTopLayerCell_integral_le
       intro x
       rw [hF]
       calc (∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
           ≤ ∏ _m : Fin n, Lam ^ 2 := by
             apply Finset.prod_le_prod₀ (fun m _ => hfac_nn m x)
             intro m _; exact hΛsup_low (e m) (hallow m) x
@@ -767,12 +759,12 @@ theorem cappedTopLayerCell_integral_le
           apply mul_le_mul_of_nonneg_left hWsum1 (by positivity)
       _ = (((i : ℝ) + 2) * MBv ^ (9 * (i + 2))) * Wsum := by ring
 
-end CurvatureCoefficientDifferenceJetTower
+
 
 end TopOrderSeparatedResidualIntegrator
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual
 
 end

@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -77,4 +77,4 @@ theorem affineFree_unitPole_stabilizer_order_cases (G : Subgroup (E3 ≃ᵃⁱ[�
   · omega
   · exact h
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

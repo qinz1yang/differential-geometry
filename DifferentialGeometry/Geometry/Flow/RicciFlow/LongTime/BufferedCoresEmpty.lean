@@ -22,13 +22,13 @@ universe u v
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 def BufferedPersistentCores.ofEmpty
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hempty : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ (t : ℝ) (ht : 0 < t), T ≤ t →
       ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
-        curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p =
+        DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p =
           ENNReal.ofReal r →
         ENNReal.ofReal (w * r ^ 3) ≤
-          ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p r →
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p r →
         False) :
     BufferedPersistentCores F K :=
   let T : ℝ → ℝ := fun w => if h : 0 < w then Classical.choose (hempty w h) else 0
@@ -74,13 +74,13 @@ def BufferedPersistentCores.ofEmpty
     buffer_error := fun i => i.elim0 }
 
 theorem BufferedPersistentCores.ofEmpty_count
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hempty : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ (t : ℝ) (ht : 0 < t), T ≤ t →
       ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
-        curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p =
+        DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p =
           ENNReal.ofReal r →
         ENNReal.ofReal (w * r ^ 3) ≤
-          ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p r →
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p r →
         False) :
     (LongTime.BufferedPersistentCores.ofEmpty F K hempty).count = 0 := rfl
 
@@ -163,7 +163,7 @@ theorem commonSpeedAccuracy {ι : Type*} [Finite ι] {T : ℝ} (hT : 0 < T)
     exact hb.trans (half_lt_self ha)
 
 theorem commonAccuracy_physical
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     {ι : Type v} [Finite ι] (H : ι → FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (T₀ : ℝ)
     (domain : ∀ i, ℝ → Set (H i).Carrier)
     (f : ∀ i (t : ℝ), T₀ ≤ t → (H i).Carrier → (postStage F.observation t).Carrier)

@@ -18,11 +18,9 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Collar
-open DifferentialGeometry.Topology.Manifold.Attachment
 
 private noncomputable def connectedSumNeckHomeomorphDoubleMappingCylinder
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -56,7 +54,7 @@ theorem connectedSumNeck_homeomorph_adjunctionSpace_of_collar
       ℓ (fun b => r (glue b)) hℓ hφr hℓinj hφrinj c hc hzero hopen
   exact ⟨(connectedSumNeckHomeomorphDoubleMappingCylinder ℓ r glue).trans e⟩
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen
 
 namespace DifferentialGeometry.Topology
 
@@ -145,11 +143,9 @@ theorem adjunctionSpace_homeomorph_of_piece_homeomorph
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Collar
-open DifferentialGeometry.Topology.Manifold.Attachment
 
 theorem exists_collar_of_smoothEmbeddedClosedThreeCellWithCollar
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -219,7 +215,7 @@ def EmbeddedCellChartIdentification {M : Type u} [TopologicalSpace M]
   ∃ e : B.complement ≃ₜ c.Punctured,
     ∀ b : CellBoundary 3,
       e (B.boundaryMap b) =
-        c.boundaryMap (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo b)
+        c.boundaryMap (VanKampen.cellBoundaryThreeHomeomorphSphereTwo b)
 
 def EmbeddedCellAttachingCompatibility {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
@@ -229,7 +225,7 @@ def EmbeddedCellAttachingCompatibility {N : Type u} [TopologicalSpace N]
   ∃ e : B.complement ≃ₜ d.Punctured,
     ∀ b : CellBoundary 3,
       e (B.boundaryMap (glue b)) =
-        d.boundaryMap (a (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo b))
+        d.boundaryMap (a (VanKampen.cellBoundaryThreeHomeomorphSphereTwo b))
 
 theorem embeddedCellChartIdentification_smoothEmbeddedClosedThreeCellWithCollarOfBallChart
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -242,8 +238,8 @@ theorem embeddedCellAttachingCompatibility_smoothEmbeddedClosedThreeCellWithColl
     [IsManifold (𝓡 3) ∞ N] (d : BallChart 3 (𝓡 3) N)
     (a : SphereTwo ≃ₜ SphereTwo) :
     EmbeddedCellAttachingCompatibility (smoothEmbeddedClosedThreeCellWithCollarOfBallChart d)
-      (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.trans
-        (a.trans CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.symm))
+      (VanKampen.cellBoundaryThreeHomeomorphSphereTwo.trans
+        (a.trans VanKampen.cellBoundaryThreeHomeomorphSphereTwo.symm))
       d a :=
   ⟨ballChartCellComplementHomeomorph d, fun _ => Subtype.ext rfl⟩
 
@@ -303,7 +299,7 @@ theorem embeddedCellConnectedSum_homeomorph_connectedSumQuotient
     (A' := SphereTwo) (B' := c.Punctured) (X' := d.Punctured)
     BM.boundaryMap (fun b => BN.boundaryMap (glue b))
     c.boundaryMap (fun z => d.boundaryMap (a z))
-    CellAttachment.cellBoundaryThreeHomeomorphSphereTwo eM eN heM heN
+    VanKampen.cellBoundaryThreeHomeomorphSphereTwo eM eN heM heN
   exact ⟨hneck.trans (hpiece.trans (Homeomorph.refl _))⟩
 
 theorem exists_embeddedCellConnectedSum_homeomorph_connectedSum
@@ -312,17 +308,17 @@ theorem exists_embeddedCellConnectedSum_homeomorph_connectedSum
     (BN : SmoothEmbeddedClosedThreeCellWithCollar N.Carrier)
     (hM : EmbeddedCellChartIdentification BM (orientedBallChart M).toBallChart)
     (hN : EmbeddedCellAttachingCompatibility BN
-      (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.trans
+      (VanKampen.cellBoundaryThreeHomeomorphSphereTwo.trans
         (boundaryAttachment.1.toHomeomorph.trans
-          CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.symm))
+          VanKampen.cellBoundaryThreeHomeomorphSphereTwo.symm))
       (orientedBallChart N).toBallChart boundaryAttachment.1.toHomeomorph) :
     Nonempty (EmbeddedCellConnectedSum BM BN
-      (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.trans
+      (VanKampen.cellBoundaryThreeHomeomorphSphereTwo.trans
         (boundaryAttachment.1.toHomeomorph.trans
-          CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.symm)) ≃ₜ
+          VanKampen.cellBoundaryThreeHomeomorphSphereTwo.symm)) ≃ₜ
       (connectedSum M N).Carrier) :=
   embeddedCellConnectedSum_homeomorph_connectedSumQuotient BM BN _
     (orientedBallChart M).toBallChart (orientedBallChart N).toBallChart
     boundaryAttachment.1.toHomeomorph hM hN
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

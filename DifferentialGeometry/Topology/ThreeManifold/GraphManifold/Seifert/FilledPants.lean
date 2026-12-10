@@ -85,11 +85,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open DifferentialGeometry.Topology.FundamentalGroup in
 theorem torusMapMatrix_linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
-    torusMapMatrix ⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ = A := by
+    DehnFilling.torusMapMatrix ⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ = A := by
   have h : (⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ : C(Torus, Torus)) =
       torusFst ^ A 0 0 * (torusFst.comp torusSwap) ^ A 0 1 * (torusSwap.comp torusFst) ^ A 1 0 *
         (torusSwap.comp (torusFst.comp torusSwap)) ^ A 1 1 := by
@@ -287,7 +287,7 @@ theorem filledReversing :
     o).symm.trans (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans
       (D (c.rightCollarMatched q0)).symm R.symm o)))
 
-abbrev filledPairing : TorusPairing c.filledCutCarrier.{u} where
+abbrev filledPairing : Geometrization.GraphPresentation.TorusPairing c.filledCutCarrier.{u} where
   count := 1
   gluing := c.gluing
   leftParam _ := c.leftParam
@@ -634,7 +634,7 @@ def filledSolidPiece : SolidTorusPiece c.filledPresentation.{u} 1 where
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp, Subsingleton.elim j 0]
     rfl
 
-theorem torusMatrix_matching : torusMatrix c.matching = c.matchingMatrix :=
+theorem torusMatrix_matching : DehnFilling.torusMatrix c.matching = c.matchingMatrix :=
   torusMatrix_linearTorusDiffeomorph c.matchingUnit
 
 theorem gcd_eq_one : Int.gcd (c.p : ℤ) c.q = 1 := by
@@ -643,7 +643,7 @@ theorem gcd_eq_one : Int.gcd (c.p : ℤ) c.q = 1 := by
 
 end ConeFilling
 
-abbrev oneConeData (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1) : SeifertData where
+abbrev oneConeData (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1) : Seifert.Data.SeifertData where
   k := 3
   ports := 2
   cones := [(p, q)]
@@ -721,12 +721,12 @@ def filledBlock (hp : 2 ≤ c.p) :
     (Fin.ext (c.eq_zero_of_fillingCount hp m).symm)
   solid_port m := congrArg Sum.inl (Fin.ext (c.eq_zero_of_fillingCount hp m).symm)
   slope m := by
-    rw [meridianSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff,
+    rw [meridianSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.mk_eq_mk_iff,
       c.fillingSlope_oneConeData hp m]
     right
-    change ((c.p : ℤ), c.q) = -smulVec (torusMatrix c.matching) (1, 0)
+    change ((c.p : ℤ), c.q) = -DehnFilling.smulVec (DehnFilling.torusMatrix c.matching) (1, 0)
     rw [torusMatrix_matching]
-    simp [smulVec, matchingMatrix, reflectMatrix, chartMatrix, Matrix.mul_apply,
+    simp [DehnFilling.smulVec, matchingMatrix, reflectMatrix, chartMatrix, Matrix.mul_apply,
       Fin.sum_univ_two]
 
 theorem filledBlock_isGoodBlock (hp : 2 ≤ c.p) : (c.filledBlock.{u} hp).IsGoodBlock :=
@@ -753,4 +753,4 @@ theorem oneConeBlock_isGoodBlock (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.g
     (oneConeBlock.{u} p q hp hpq).IsGoodBlock :=
   (coneFillingOf p q hp hpq).filledBlock_isGoodBlock hp
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

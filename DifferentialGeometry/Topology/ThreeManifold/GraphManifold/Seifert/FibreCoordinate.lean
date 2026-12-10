@@ -209,6 +209,9 @@ import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.IntermediateValue
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
+open DifferentialGeometry.Topology.Manifold
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -220,7 +223,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
@@ -230,12 +233,12 @@ structure FibreCoordinate (F : CircleFibration C U)
     ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (V × Circle)
   fst_eq : ∀ x, ((toDiffeo x).1).val = F.projection x.val
 
-def CircleFibration.totalOrientation (F : CircleFibration C U)
+def totalOrientation (F : CircleFibration C U)
     (V : TopologicalSpace.Opens F.base.Carrier) :
     ManifoldOrientation C.model (TopologicalSpace.Opens.comap F.projection V) 3 :=
   (C.orientation.restrictOpen U).restrictOpen (TopologicalSpace.Opens.comap F.projection V)
 
-def CircleFibration.productOrientation (F : CircleFibration C U)
+def productOrientation (F : CircleFibration C U)
     (V : TopologicalSpace.Opens F.base.Carrier)
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) V 2) :
     ManifoldOrientation ((SurfaceModel.model F.base.kind).prod (𝓡 1)) (V × Circle) 3 :=
@@ -245,8 +248,8 @@ def CircleFibration.productOrientation (F : CircleFibration C U)
 def FibreCoordinate.IsPositive {F : CircleFibration C U} {V : TopologicalSpace.Opens F.base.Carrier}
     (τ : FibreCoordinate F V) (o : ManifoldOrientation (SurfaceModel.model F.base.kind) V 2) :
     Prop :=
-  τ.toDiffeo.preservesOrientation (CircleFibration.totalOrientation F V)
-    (CircleFibration.productOrientation F V o)
+  τ.toDiffeo.preservesOrientation (Seifert.totalOrientation F V)
+    (Seifert.productOrientation F V o)
 
 def circleInvDiffeo : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle where
   toEquiv := Equiv.inv Circle
@@ -373,13 +376,13 @@ def ofTrivialization (F : CircleFibration C U) (b : F.base.Carrier) :
   ⟨F.trivialization b, F.projection_trivialization b⟩
 
 def restrict (τ : FibreCoordinate F V) (hWV : W ≤ V) : FibreCoordinate F W :=
-  ⟨CircleFibration.restrictChart F hWV τ.toDiffeo τ.fst_eq,
-    CircleFibration.restrictChart_fst F hWV τ.toDiffeo τ.fst_eq⟩
+  ⟨Seifert.restrictChart F hWV τ.toDiffeo τ.fst_eq,
+    Seifert.restrictChart_fst F hWV τ.toDiffeo τ.fst_eq⟩
 
 theorem angle_restrict (τ : FibreCoordinate F V) (hWV : W ≤ V) (x : U)
     (hx : F.projection x ∈ W) : (τ.restrict hWV).angle x = τ.angle x := by
   rw [angle_of_mem _ x hx, τ.angle_of_mem x (hWV hx)]
-  exact CircleFibration.restrictChart_snd F hWV τ.toDiffeo τ.fst_eq x hx
+  exact Seifert.restrictChart_snd F hWV τ.toDiffeo τ.fst_eq x hx
 
 theorem symm_restrict (τ : FibreCoordinate F V) (hWV : W ≤ V) (q : W × Circle) :
     ((τ.restrict hWV).toDiffeo.symm q).val =
@@ -440,12 +443,12 @@ variable {F : CircleFibration C U} {V : TopologicalSpace.Opens F.base.Carrier}
 theorem conjMap_preservesOrientation
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) V 2) :
     ((Diffeomorph.refl (SurfaceModel.model F.base.kind) V ∞).prodCongr
-      circleInvDiffeo).preservesOrientation (CircleFibration.productOrientation F V o)
-      (CircleFibration.productOrientation F V o).opposite := by
+      circleInvDiffeo).preservesOrientation (Seifert.productOrientation F V o)
+      (Seifert.productOrientation F V o).opposite := by
   have h := Diffeomorph.prodCongr_preservesOrientation (by norm_num) le_rfl
     (Diffeomorph.refl (SurfaceModel.model F.base.kind) V ∞) circleInvDiffeo
     (Diffeomorph.preservesOrientation_refl o) circleInvDiffeo_preservesOrientation
-  unfold CircleFibration.productOrientation
+  unfold Seifert.productOrientation
   rw [DifferentialGeometry.productOrientation_right_opposite]
   exact h
 
@@ -458,8 +461,8 @@ theorem exists_isPositive [ConnectedSpace V] (τ : FibreCoordinate F V)
     ∃ τ' : FibreCoordinate F V, τ'.IsPositive o ∧ (τ' = τ ∨ τ' = τ.conj) := by
   have : ConnectedSpace (TopologicalSpace.Opens.comap F.projection V) := τ.connectedSpace_comap
   rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
-      τ.toDiffeo (CircleFibration.totalOrientation F V)
-      (CircleFibration.productOrientation F V o) with h | h
+      τ.toDiffeo (Seifert.totalOrientation F V)
+      (Seifert.productOrientation F V o) with h | h
   · exact ⟨τ, h, Or.inl rfl⟩
   · refine ⟨τ.conj, ?_, Or.inr rfl⟩
     have h1 := Diffeomorph.preservesOrientation_opposite h
@@ -474,18 +477,18 @@ section Locality
 
 variable {F : CircleFibration C U} {V W : TopologicalSpace.Opens F.base.Carrier}
 
-def CircleFibration.baseProductOrientation (F : CircleFibration C U)
+def baseProductOrientation (F : CircleFibration C U)
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2) :
     ManifoldOrientation ((SurfaceModel.model F.base.kind).prod (𝓡 1))
       (F.base.Carrier × Circle) 3 :=
   DifferentialGeometry.productOrientation (SurfaceModel.model F.base.kind) (𝓡 1) (by norm_num)
     le_rfl o circleOrientation
 
-theorem CircleFibration.productOrientation_restrictOpen (F : CircleFibration C U)
+theorem productOrientation_restrictOpen (F : CircleFibration C U)
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
     (V : TopologicalSpace.Opens F.base.Carrier) (q : V × Circle) :
-    (CircleFibration.productOrientation F V (o.restrictOpen V)).orientation q =
-      (CircleFibration.baseProductOrientation F o).orientation (q.1.val, q.2) := by
+    (Seifert.productOrientation F V (o.restrictOpen V)).orientation q =
+      (Seifert.baseProductOrientation F o).orientation (q.1.val, q.2) := by
   have hc2 : Fintype.card (Fin 2) =
       Module.finrank ℝ (TangentSpace (SurfaceModel.model F.base.kind) q.1.val) := by
     rw [Fintype.card_fin]
@@ -561,11 +564,11 @@ theorem FibreCoordinate.isPositive_of_local
     change (τ.toDiffeo x).2 = (τ'.toDiffeo x').2
     rw [← τ.angle_of_mem x.val x.2, ← τ'.angle_of_mem x'.val x'.2]
     exact heq.eq_of_nhds
-  have hP : (CircleFibration.productOrientation F V (o.restrictOpen V)).orientation
-      (τ.toDiffeo x) = (CircleFibration.productOrientation F W (o.restrictOpen W)).orientation
+  have hP : (Seifert.productOrientation F V (o.restrictOpen V)).orientation
+      (τ.toDiffeo x) = (Seifert.productOrientation F W (o.restrictOpen W)).orientation
         (τ'.toDiffeo x') := by
-    rw [CircleFibration.productOrientation_restrictOpen F o V (τ.toDiffeo x),
-      CircleFibration.productOrientation_restrictOpen F o W (τ'.toDiffeo x'), hpt]
+    rw [Seifert.productOrientation_restrictOpen F o V (τ.toDiffeo x),
+      Seifert.productOrientation_restrictOpen F o W (τ'.toDiffeo x'), hpt]
   change Orientation.map (Fin 3) ((τ.toDiffeo.mfderivToContinuousLinearEquiv (by simp)
     x).toLinearEquiv) ((C.orientation.restrictOpen U).orientation x.val) = _
   rw [hL, hP]
@@ -583,7 +586,6 @@ end Locality
 
 section FibreOrientation
 
-open AnnulusStraightening
 
 def realLineOrientation : ManifoldOrientation 𝓘(ℝ, ℝ) ℝ 1 where
   dimension_eq := Module.finrank_self ℝ
@@ -769,7 +771,6 @@ end FibreOrientation
 
 section FlowNormalize
 
-open AnnulusStraightening
 
 def collarBump (ε s : ℝ) : ℝ :=
   cutoff (-(ε / 2)) (-(ε / 4)) s * cutoff (-(ε / 2)) (-(ε / 4)) (-s)
@@ -1105,7 +1106,6 @@ end FlowNormalize
 
 section Glue
 
-open AnnulusStraightening
 
 variable {F : CircleFibration C U} {V V₁ V₂ : TopologicalSpace.Opens F.base.Carrier}
 
@@ -1119,7 +1119,7 @@ theorem orientation_map_ambient
     (hL : ∀ v, L v = mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
       (fun y : U => (F.projection y, τ.angle y)) x v) :
     Orientation.map (Fin 3) L ((C.orientation.restrictOpen U).orientation x) =
-      (CircleFibration.baseProductOrientation F o).orientation (F.projection x, τ.angle x) := by
+      (Seifert.baseProductOrientation F o).orientation (F.projection x, τ.angle x) := by
   let x' : TopologicalSpace.Opens.comap F.projection V := ⟨x, hx⟩
   have hLe : L = (τ.toDiffeo.mfderivToContinuousLinearEquiv (by simp) x').toLinearEquiv :=
     LinearEquiv.ext fun v => by
@@ -1127,7 +1127,7 @@ theorem orientation_map_ambient
       change _ = mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) τ.toDiffeo x' v
       rw [τ.mfderiv_toDiffeo_apply x' v]
   have h := hτ x'
-  rw [CircleFibration.productOrientation_restrictOpen] at h
+  rw [Seifert.productOrientation_restrictOpen] at h
   have hpt : (((τ.toDiffeo x').1.val, (τ.toDiffeo x').2) : F.base.Carrier × Circle) =
       (F.projection x, τ.angle x) :=
     Prod.ext (τ.fst_eq x') (τ.angle_of_mem x hx).symm
@@ -1143,7 +1143,7 @@ theorem isPositive_of_ambient
       (∀ v, L v = mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
         (fun y : U => (F.projection y, τ.angle y)) x v) →
       Orientation.map (Fin 3) L ((C.orientation.restrictOpen U).orientation x) =
-        (CircleFibration.baseProductOrientation F o).orientation (F.projection x, τ.angle x)) :
+        (Seifert.baseProductOrientation F o).orientation (F.projection x, τ.angle x)) :
     τ.IsPositive (o.restrictOpen V) := by
   intro x'
   have hx := h x'.val x'.2 (τ.toDiffeo.mfderivToContinuousLinearEquiv (by simp) x').toLinearEquiv
@@ -1153,7 +1153,7 @@ theorem isPositive_of_ambient
   have hpt : (((τ.toDiffeo x').1.val, (τ.toDiffeo x').2) : F.base.Carrier × Circle) =
       (F.projection x'.val, τ.angle x'.val) :=
     Prod.ext (τ.fst_eq x') (τ.angle_of_mem x'.val x'.2).symm
-  rw [CircleFibration.productOrientation_restrictOpen, hpt]
+  rw [Seifert.productOrientation_restrictOpen, hpt]
   exact hx
 
 theorem orientation_map_fibrewise_lift
@@ -1170,10 +1170,10 @@ theorem orientation_map_fibrewise_lift
       (fun y : U => (F.projection y, θ y)) x v) :
     G' ≠ 0 ∧
       (0 < G' → Orientation.map (Fin 3) L ((C.orientation.restrictOpen U).orientation x) =
-        (CircleFibration.baseProductOrientation F o).orientation
+        (Seifert.baseProductOrientation F o).orientation
           (F.projection x, cexp (Gs t₀))) ∧
       (G' < 0 → Orientation.map (Fin 3) L ((C.orientation.restrictOpen U).orientation x) =
-        -(CircleFibration.baseProductOrientation F o).orientation
+        -(Seifert.baseProductOrientation F o).orientation
           (F.projection x, cexp (Gs t₀))) := by
   set b := F.projection x
   let hb : Circle → Circle := fun z => h (b, z)
@@ -1189,14 +1189,14 @@ theorem orientation_map_fibrewise_lift
       (fun y : U => (F.projection y, τ.angle y)) x v :=
     fun v => τ.mfderiv_toDiffeo_apply ⟨x, hx⟩ v
   have hpoint : ∀ {z w : Circle}, z = w →
-      (CircleFibration.baseProductOrientation F o).orientation (b, z) =
-        (CircleFibration.baseProductOrientation F o).orientation (b, w) := by
+      (Seifert.baseProductOrientation F o).orientation (b, z) =
+        (Seifert.baseProductOrientation F o).orientation (b, w) := by
     intro z w hzw
     cases hzw
     rfl
   have hLaO :
       Orientation.map (Fin 3) La ((C.orientation.restrictOpen U).orientation x) =
-        (CircleFibration.baseProductOrientation F o).orientation (b, cexp t₀) :=
+        (Seifert.baseProductOrientation F o).orientation (b, cexp t₀) :=
     (τ.orientation_map_ambient o hτ x hx La hLa).trans (hpoint hz)
   let M : (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) ≃ₗ[ℝ]
       (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) := La.symm.trans L
@@ -1256,7 +1256,7 @@ theorem orientation_map_fibrewise_lift
   have htransport :
       Orientation.map (Fin 3) L ((C.orientation.restrictOpen U).orientation x) =
         Orientation.map (Fin 3) M
-          ((CircleFibration.baseProductOrientation F o).orientation (b, cexp t₀)) := by
+          ((Seifert.baseProductOrientation F o).orientation (b, cexp t₀)) := by
     rw [hLM]
     exact (DifferentialGeometry.orientation_map_trans La M
       ((C.orientation.restrictOpen U).orientation x)).trans
@@ -1272,7 +1272,7 @@ theorem orientation_map_fibrewise_lift
     have hop :
         (DifferentialGeometry.productOrientation (SurfaceModel.model F.base.kind) (𝓡 1)
           (by norm_num) le_rfl o circleOrientation.opposite).orientation (b, cexp (Gs t₀)) =
-            -(CircleFibration.baseProductOrientation F o).orientation (b, cexp (Gs t₀)) := by
+            -(Seifert.baseProductOrientation F o).orientation (b, cexp (Gs t₀)) := by
       rw [← DifferentialGeometry.productOrientation_right_opposite, ManifoldOrientation.opposite_orientation]
       rfl
     exact htransport.trans (hM.trans hop)
@@ -1289,7 +1289,7 @@ theorem orientation_map_of_angle_eventuallyEq {W : TopologicalSpace.Opens F.base
     (hL : ∀ v, L v = mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
       (fun y : U => (F.projection y, θ y)) x v) :
     Orientation.map (Fin 3) L ((C.orientation.restrictOpen U).orientation x) =
-      (CircleFibration.baseProductOrientation F o).orientation (F.projection x, θ x) := by
+      (Seifert.baseProductOrientation F o).orientation (F.projection x, θ x) := by
   have hev : (fun y : U => (F.projection y, θ y)) =ᶠ[𝓝 x]
       fun y : U => (F.projection y, τ'.angle y) :=
     hθ.mono fun y hy => congrArg (Prod.mk (F.projection y)) hy
@@ -2068,4 +2068,4 @@ end FibreCoordinate
 
 end Glue
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

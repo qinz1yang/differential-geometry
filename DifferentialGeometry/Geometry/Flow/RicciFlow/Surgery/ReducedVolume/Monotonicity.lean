@@ -31,20 +31,21 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ENNReal ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
 variable {H : ObservedHistory.{u}}
 
@@ -120,11 +121,11 @@ private theorem regularizedDensity_historyLExp_le_of_scalar_lower
 
 private theorem exists_mem_historyLExpDomain_eqOn_of_commonFlow
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {T v : ℝ} (hv : 0 < v)
-    {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X]
-    [T2Space X] [SigmaCompactSpace X] {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
+    {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X]
+    [T2Space X] [SigmaCompactSpace X] {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (f : (j : H.StageInterval first last) → X → (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hinj : ∀ j, Function.Injective (f j))
     (hcross : ∀ (i : Fin H.eventCount) (hl : first ≤ i.castSucc) (hh : i.succ ≤ last) (z : X),
       (H.event i).RegularCrossing (f ⟨i.castSucc, hl, i.castSucc_lt_succ.le.trans hh⟩ z)
@@ -135,8 +136,8 @@ private theorem exists_mem_historyLExpDomain_eqOn_of_commonFlow
       ∀ s ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
         S.metric (T - s ^ 2) = localPullMetric (H.stageMetric j.val (T - s ^ 2)) (f j) (hf j))
     {p : (H.stage last).Carrier} {x : X} (hx : f ⟨last, hle, le_rfl⟩ x = p)
-    {Zx : TangentSpace ThreeModel x} {Z : TangentSpace ThreeModel p}
-    (hZ : mfderiv ThreeModel ThreeModel (f ⟨last, hle, le_rfl⟩) x Zx = Z)
+    {Zx : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x} {Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p}
+    (hZ : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f ⟨last, hle, le_rfl⟩) x Zx = Z)
     (hdom : v ∈ lRegularizedDomain S D T x Zx) :
     ∃ hZd : Z ∈ H.historyLExpDomain hle T v p, ∀ j : H.StageInterval first last,
       EqOn (H.historyLCurve hle T v p ⟨Z, hZd⟩ j) (f j ∘ lRegularizedCurve S D T x Zx)
@@ -184,15 +185,15 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
           (H.historyMinDomain hle t B (σ * r) p ∩
             {Z | Real.sqrt ((H.stageMetric (H.activeStage t) t).inner p Z Z) ≤ R})),
           H.regularizedDensity _ _ hle t B (σ * r) p q
-          ∂riemannianVolumeMeasure ThreeModel
+          ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (H.stage (H.activeStage (projIcc 0 H.horizon H.horizon_nonneg
               (t - (σ * r) ^ 2)))).Carrier (H.stageMetric _ (t - (σ * r) ^ 2)) ≤
         ENNReal.ofReal ((4 * Real.pi) ^ (-(3 : ℝ) / 2) * Real.exp 36 / (σ * r) ^ 3) *
-          riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
             (H.stageMetric (H.activeStage t) t)
             (riemannianBallOf (H.stageMetric (H.activeStage t) t) p r) := by
   obtain ⟨σ₀, hσ₀, hσ₀1, hG6⟩ :=
-    exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound.{u, 0, 0} (I := ThreeModel) R
+    exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound.{u, 0, 0} (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) R
   refine ⟨σ₀ / 2, by positivity, by linarith only [hσ₀1], ?_⟩
   intro H t p r B hball ht hfloor
   have hr : 0 < r := hball.1
@@ -210,7 +211,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     H.exists_common_flow_past_time_of_parabolicallyRmControlledBall t p r hball ht
   subst hpU
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have ha0 : (0 : ℝ) ≤ t - r ^ 2 := ha ▸ a.2.1
   have hproj : ((projIcc 0 H.horizon H.horizon_nonneg (t - v ^ 2) : Icc (0 : ℝ) H.horizon) : ℝ) =
       t - v ^ 2 := by
@@ -227,14 +228,14 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     H.activeStage_mono (show (a : ℝ) ≤ _ by rw [hproj, ha]; linarith only [hv2])
   let f' : (j : H.StageInterval first last) → U → (H.stage j.val).Carrier :=
     fun j => f ⟨j.val, haf.trans j.2.1, j.2.2⟩
-  have hf' : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f' j) := fun j => hf _
+  have hf' : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f' j) := fun j => hf _
   have hinj' : ∀ j, Function.Injective (f' j) := fun j => hinj _
   have hcross' : ∀ (i : Fin H.eventCount) (hl : first ≤ i.castSucc) (hh : i.succ ≤ last) (z : U),
       (H.event i).RegularCrossing (f' ⟨i.castSucc, hl, i.castSucc_lt_succ.le.trans hh⟩ z)
         (f' ⟨i.succ, hl.trans i.castSucc_lt_succ.le, hh⟩ z) :=
     fun i hl hh z => hcross i (haf.trans hl) hh z
   have hreg : ∀ s ∈ Icc 0 v, (t : ℝ) - s ^ 2 ∈
-      (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
+      (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
     fun s hs => show (t : ℝ) - s ^ 2 ∈ Ioo (a : ℝ) t₁ from
       ⟨by rw [ha]; linarith only [hv2, pow_le_pow_left₀ hs.1 hs.2 2],
         by linarith only [htt₁, sq_nonneg s]⟩
@@ -253,21 +254,21 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
         by linarith only [htt₁, sq_nonneg s]⟩
       (H.mapsTo_regularizedStage_Ioo t 0 v j.val hs)
   have hfv : f' ⟨last, hle, le_rfl⟩ = Subtype.val := funext hfx
-  have hZ : ∀ Z : TangentSpace ThreeModel pU,
-      mfderiv ThreeModel ThreeModel (f' ⟨last, hle, le_rfl⟩) pU Z = Z := fun Z => by
+  have hZ : ∀ Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel pU,
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f' ⟨last, hle, le_rfl⟩) pU Z = Z := fun Z => by
     rw [hfv]
-    exact mfderiv_subtype_val_apply (I := ThreeModel) U pU Z
+    exact mfderiv_subtype_val_apply (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) U pU Z
   have hregG6 : Ioo ((t : ℝ) - (r / 2) ^ 2) (t : ℝ) ⊆
-      (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
+      (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
     fun s hs => show s ∈ Ioo (a : ℝ) t₁ from
       ⟨by rw [ha]; nlinarith only [pow_pos hr 2, hs.1], hs.2.trans htt₁⟩
   have htreg : (t : ℝ) ∈
-      (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
+      (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
     show (t : ℝ) ∈ Ioo (a : ℝ) t₁ from ⟨by rw [ha]; linarith only [pow_pos hr 2], htt₁⟩
   have hcpt : IsCompact {y : U | riemannianEDistOf (S.metric t) pU y ≤
       ENNReal.ofReal (r / 2 / 2)} := by
     refine hK.of_isClosed_subset
-      (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist _ pU) continuous_const) ?_
+      (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ pU) continuous_const) ?_
     intro y hy
     have hd : riemannianEDistOf (H.stageMetric last t) (pU : (H.stageAt t).Carrier) y ≤
         ENNReal.ofReal (r / 2) := by
@@ -283,20 +284,20 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     exact (Subtype.ext hky : k = y) ▸ hk
   have hRmG6 : ∀ τ ∈ Icc ((t : ℝ) - (r / 2) ^ 2) (t : ℝ), ∀ y : U,
       riemannianEDistOf (S.metric t) pU y < ENNReal.ofReal (r / 2) →
-        (r / 2) ^ 4 * FlowMetricBall.rmNormSq S τ y ≤ 1 := by
+        (r / 2) ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S τ y ≤ 1 := by
     intro τ hτ y _
     have h := hRm τ ⟨by rw [ha]; nlinarith only [pow_pos hr 2, hτ.1], hτ.2⟩ y
-    have hn := Tensor0SBundle.normSq0S_nonneg (S.metric τ) y 4 (S.rm04 τ y)
-    unfold FlowMetricBall.rmNormSq
-    have he : (r / 2) ^ 4 * Tensor0SBundle.normSq0S (S.metric τ) y 4 (S.rm04 τ y) =
-        (r ^ 4 * Tensor0SBundle.normSq0S (S.metric τ) y 4 (S.rm04 τ y)) / 16 := by
+    have hn := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (S.metric τ) y 4 (S.rm04 τ y)
+    unfold Noncollapsing.FlowMetricBall.rmNormSq
+    have he : (r / 2) ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric τ) y 4 (S.rm04 τ y) =
+        (r ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric τ) y 4 (S.rm04 τ y)) / 16 := by
       ring
     rw [he]
     linarith only [h, mul_nonneg (pow_nonneg hr.le 4) hn]
-  have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
+  have hfin : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by
     rw [finrank_euclideanSpace_fin]
     norm_num
-  set C : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / r ^ 2 with hCdef
+  set C : ℝ := (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 / r ^ 2 with hCdef
   have hCv : C * v ^ 2 / 3 ≤ 9 := by
     have : C * v ^ 2 ≤ 9 := by
       rw [hCdef, hfin, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
@@ -318,7 +319,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
             (Real.sq_sqrt h0).symm
         _ ≤ R ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hZR 2
     have hdom : v ∈ lRegularizedDomain S
-        (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z := by
+        (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z := by
       have h := (hG6 S hS t (r / 2) pU (by positivity) hregG6 htreg hcpt hRmG6 Z hZR').1
       rwa [show σ₀ * (r / 2) = v by rw [hvdef]; ring] at h
     obtain ⟨hZd, heqOn⟩ := exists_mem_historyLExpDomain_eqOn_of_commonFlow hle hv S hS f' hf'
@@ -327,7 +328,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
       H.regularizedStageEnd_eq_of_mem_stageDomain hv.le hlower
     have hb := H.regularizedStage_bounds le_rfl hv.le hupper0 hlower ⟨first, le_rfl, hle⟩
     have himg := heqOn ⟨first, le_rfl, hle⟩ ⟨hb.2.1.trans_eq hEnd, hEnd.ge⟩
-    refine ⟨?_, ⟨lRegularizedCurve S (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z v, mem_univ _, ?_⟩⟩
+    refine ⟨?_, ⟨lRegularizedCurve S (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z v, mem_univ _, ?_⟩⟩
     · refine (regularizedDensity_historyLExp_le_of_scalar_lower hv hfloor ⟨Z, hZd0⟩ hZm
         (C := C) fun j s hs => ?_).trans ?_
       · obtain ⟨hs0, hsv⟩ := hsbound j s hs
@@ -336,7 +337,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
           ← metricScalarAt_localPull (H.stageMetric j.val (t - s ^ 2)) (f' j) (hf' j),
           ← hmetric' j s hs]
         have hbound := scalar_abs_le_div_sq_of_rm_bound (S.metric (t - s ^ 2))
-          (lRegularizedCurve S (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z s) hr.ne'
+          (lRegularizedCurve S (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z s) hr.ne'
           (hRm (t - s ^ 2)
             ⟨by rw [ha]; linarith only [hv2, pow_le_pow_left₀ hs0.le hsv.le 2],
               by linarith only [sq_nonneg s]⟩ _)
@@ -344,21 +345,21 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
       · exact ENNReal.ofReal_le_ofReal (exp_density_exponent_le hv hCv)
     · exact himg.symm
   have hslab : Icc ((t : ℝ) - r ^ 2) (t : ℝ) ⊆
-      (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).carrier :=
+      (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).carrier :=
     fun s hs => show s ∈ Icc (a : ℝ) t₁ from ⟨by rw [ha]; exact hs.1, hs.2.trans htt₁.le⟩
   have hreg8 : Ioo ((t : ℝ) - r ^ 2) (t : ℝ) ⊆
-      (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
+      (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
     fun s hs => show s ∈ Ioo (a : ℝ) t₁ from ⟨by rw [ha]; exact hs.1, hs.2.trans htt₁⟩
-  have hvol8 := riemannianVolumeMeasure_le_exp_cube_mul_of_parabolic_rmNormSq_le hS hr hslab
+  have hvol8 := Noncollapsing.riemannianVolumeMeasure_le_exp_cube_mul_of_parabolic_rmNormSq_le hS hr hslab
     hreg8 MeasurableSet.univ (fun u hu y _ => hRm u ⟨by rw [ha]; exact hu.1, hu.2⟩ y)
     (subset_refl univ) (s := (t : ℝ) - v ^ 2)
     ⟨by linarith only [hv2], by linarith only [sq_nonneg v]⟩
     ⟨by linarith only [sq_nonneg r], le_rfl⟩
-  have hmet : ∀ (x : U) (w₁ w₂ : TangentSpace ThreeModel x),
+  have hmet : ∀ (x : U) (w₁ w₂ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (S.metric ((t : ℝ) - v ^ 2)).inner x w₁ w₂ =
         (H.stageMetric first ((t : ℝ) - v ^ 2)).inner (f' ⟨first, le_rfl, hle⟩ x)
-          (mfderiv ThreeModel ThreeModel (f' ⟨first, le_rfl, hle⟩) x w₁)
-          (mfderiv ThreeModel ThreeModel (f' ⟨first, le_rfl, hle⟩) x w₂) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f' ⟨first, le_rfl, hle⟩) x w₁)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f' ⟨first, le_rfl, hle⟩) x w₂) := by
     intro x w₁ w₂
     rw [hSmetric ⟨first, haf, hle⟩ ((t : ℝ) - v ^ 2)
       ⟨by rw [ha]; linarith only [hv2], by linarith only [htt₁, sq_nonneg v]⟩ hlower,
@@ -366,30 +367,30 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
   have hiso := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     (S.metric ((t : ℝ) - v ^ 2)) (H.stageMetric first ((t : ℝ) - v ^ 2))
     (f' ⟨first, le_rfl, hle⟩) (hf' _) (hinj' _) hmet MeasurableSet.univ
-  have hball : riemannianVolumeMeasure ThreeModel U (S.metric t) univ =
-      riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier (H.stageMetric last t)
+  have hball : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (S.metric t) univ =
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier (H.stageMetric last t)
         (riemannianBallOf (H.stageMetric last t) (pU : (H.stageAt t).Carrier) r) := by
-    have h : riemannianVolumeMeasure ThreeModel U ((H.stageMetric last t).restrictOpen U)
+    have h : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U ((H.stageMetric last t).restrictOpen U)
         (Subtype.val ⁻¹' (U : Set (H.stageAt t).Carrier)) =
-          riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier (H.stageMetric last t) U :=
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier (H.stageMetric last t) U :=
       Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset _ U
         U.isOpen.measurableSet subset_rfl
     rw [Subtype.coe_preimage_self] at h
     rw [hSt, h, hU]
-  calc _ ≤ c * riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+  calc _ ≤ c * riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
           (H.stageMetric first ((t : ℝ) - v ^ 2))
           (H.historyLExp hle t v (pU : (H.stageAt t).Carrier) '' (Subtype.val ⁻¹'
             (H.historyMinDomain hle t B v (pU : (H.stageAt t).Carrier) ∩
               {Z | Real.sqrt ((H.stageMetric last t).inner (pU : (H.stageAt t).Carrier) Z Z) ≤
                 R}))) :=
-        Analysis.Measure.setLIntegral_le_mul_measure_of_forall_le _ fun q hq => (hpt q hq).1
-    _ ≤ c * riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+        Analysis.Integration.Measure.setLIntegral_le_mul_measure_of_forall_le _ fun q hq => (hpt q hq).1
+    _ ≤ c * riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
           (H.stageMetric first ((t : ℝ) - v ^ 2)) (f' ⟨first, le_rfl, hle⟩ '' univ) :=
         mul_le_mul' le_rfl (measure_mono fun q hq => (hpt q hq).2)
-    _ = c * riemannianVolumeMeasure ThreeModel U (S.metric ((t : ℝ) - v ^ 2)) univ := by
+    _ = c * riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (S.metric ((t : ℝ) - v ^ 2)) univ := by
         rw [hiso]
-    _ ≤ c * (ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 3)) *
-          riemannianVolumeMeasure ThreeModel U (S.metric t) univ) :=
+    _ ≤ c * (ENNReal.ofReal (Real.exp ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 3)) *
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (S.metric t) univ) :=
         mul_le_mul' le_rfl hvol8
     _ = _ := by
         rw [hball, ← mul_assoc, hc, ← ENNReal.ofReal_mul (by positivity), hfin]
@@ -398,7 +399,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
           rw [← Real.exp_add]; norm_num]
         ring
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 
 end CoreEstimateSource
@@ -409,21 +410,22 @@ section VolumeGrowthSource
 noncomputable section
 
 open Set Filter MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.ReducedVolume
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {a b : ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
 
 private local instance : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 
-theorem OrientedThreeStage.ClosedSlab.antitoneOn_exp_mul_volume
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.antitoneOn_exp_mul_volume
     (G : P.ClosedSlab a b) (K : ℝ)
     (hscalar : ∀ t ∈ Icc a b, ∀ x : P.Carrier,
       -K ≤ metricScalarAt (G.flow.metric t) x) :
@@ -431,8 +433,8 @@ theorem OrientedThreeStage.ClosedSlab.antitoneOn_exp_mul_volume
       (fun t : ℝ => Real.exp (-K * t) *
         (riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.metric t) univ).toReal)
       (Icc a b) := by
-  have hcontV := SolutionFamily.continuousOn_volume G.flow G.equation
-  apply DifferentialGeometry.Integral.Measure.antitoneOn_exp_mul_volume_of_scalar_lower_bound
+  have hcontV := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.continuousOn_volume G.flow G.equation
+  apply DifferentialGeometry.Analysis.Integration.Measure.Family.antitoneOn_exp_mul_volume_of_scalar_lower_bound
     (mu := fun t =>
       riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.metric t))
     (V := fun t =>
@@ -447,7 +449,7 @@ theorem OrientedThreeStage.ClosedSlab.antitoneOn_exp_mul_volume
     simp only [integral_const, smul_eq_mul, mul_one, Measure.real_def]
   · intro t ht
     have hti : t ∈ Ioo a b := by simpa only [interior_Icc] using ht
-    have hreg : t ∈ (RealTimeInterval.closed a b G.lt.le).regular :=
+    have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closed a b G.lt.le).regular :=
       ⟨hti.1, hti.2⟩
     exact G.flow.hasDerivAt_volume G.equation hreg
   · intro t ht
@@ -462,7 +464,7 @@ theorem OrientedThreeStage.ClosedSlab.antitoneOn_exp_mul_volume
     exact (metricScalar_smooth (G.flow.metric t)).continuous.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
 
-theorem OrientedThreeStage.ClosedSlab.exp_mul_volume_le_endpoint
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.exp_mul_volume_le_endpoint
     (G : P.ClosedSlab a b) (K : ℝ)
     (hscalar : ∀ t ∈ Icc a b, ∀ x : P.Carrier,
       -K ≤ metricScalarAt (G.flow.metric t) x) :
@@ -474,7 +476,7 @@ theorem OrientedThreeStage.ClosedSlab.exp_mul_volume_le_endpoint
   intro t ht
   exact G.antitoneOn_exp_mul_volume K hscalar ⟨le_rfl, G.lt.le⟩ ⟨ht.1, ht.2⟩ ht.1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.ReducedVolume
 end
 
 end VolumeGrowthSource
@@ -484,30 +486,32 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.ReducedVolume
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-private local instance : MeasurableSpace ThreeSpace := borel ThreeSpace
+private local instance : MeasurableSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
 
-private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
+private local instance : BorelSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := ⟨rfl⟩
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {H : ObservedHistory.{u}} {first last k : Fin (H.eventCount + 1)} {T B v₁ v₂ : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {first last k : Fin (H.eventCount + 1)} {T B v₁ v₂ : ℝ}
   {p : (H.stage last).Carrier}
 
-theorem lintegral_image_historyMinDomain_le_of_lt {hle : first ≤ last} (hkl : k ≤ last)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.lintegral_image_historyMinDomain_le_of_lt {hle : first ≤ last} (hkl : k ≤ last)
     (hfk : first ≤ k)
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
@@ -515,50 +519,50 @@ theorem lintegral_image_historyMinDomain_le_of_lt {hle : first ≤ last} (hkl : 
     (hk : T - v₁ ^ 2 ∈ H.stageDomain k) :
     ∫⁻ q in H.historyLExp hle T v₂ p '' (Subtype.val ⁻¹' H.historyMinDomain hle T B v₂ p),
         H.regularizedDensity first last hle T B v₂ p q
-        ∂riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+        ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
           (H.stageMetric first (T - v₂ ^ 2)) ≤
       ∫⁻ q in H.regularMinimizerEndpoints k last hkl T B v₁ p,
         H.regularizedDensity k last hkl T B v₁ p q
-        ∂riemannianVolumeMeasure ThreeModel (H.stage k).Carrier (H.stageMetric k (T - v₁ ^ 2)) := by
+        ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage k).Carrier (H.stageMetric k (T - v₁ ^ 2)) := by
   classical
   have hv₂ : 0 < v₂ := hv₁.trans h12
-  set K : Set ThreeSpace := H.historyMinDomain hle T B v₂ p with hKdef
+  set K : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := H.historyMinDomain hle T B v₂ p with hKdef
   rcases K.eq_empty_or_nonempty with hK0 | ⟨Z₀, hZ₀⟩
   · have : Subtype.val ⁻¹' H.historyMinDomain hle T B v₂ p =
         (∅ : Set (H.historyLExpDomain hle T v₂ p)) := by
       ext Z
       simp only [mem_preimage, mem_empty_iff_false, iff_false]
       intro hZ
-      exact (hK0 ▸ hZ : Z.1 ∈ (∅ : Set ThreeSpace))
+      exact (hK0 ▸ hZ : Z.1 ∈ (∅ : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
     rw [this, image_empty, Measure.restrict_empty, lintegral_zero_measure]
     exact bot_le
   have hZ₀d : Z₀ ∈ H.historyLExpDomain hle T v₂ p :=
-    historyMinDomain_subset_historyLExpDomain hZ₀
+    EventData.ObservedHistory.historyMinDomain_subset_historyLExpDomain hZ₀
   have hZ₀₁ : Z₀ ∈ H.historyLExpDomain hkl T v₁ p :=
-    mem_historyLExpDomain_of_le hfk hkl hv₁ h12.le hk hZ₀d
+    EventData.ObservedHistory.mem_historyLExpDomain_of_le hfk hkl hv₁ h12.le hk hZ₀d
   obtain ⟨U₂, hU₂, hKU₂, hU₂d, ⟨f₂, hf₂, hf₂eq⟩, -⟩ :=
-    exists_isOpen_superset_historyMinDomain_subset_historyLExpDomain (hle := hle) (p := p)
+    EventData.ObservedHistory.exists_isOpen_superset_historyMinDomain_subset_historyLExpDomain (hle := hle) (p := p)
       hv₂ hT hfloor (H.historyLExp hle T v₂ p ⟨Z₀, hZ₀d⟩)
   obtain ⟨U₁, hU₁, hKU₁, hU₁d, ⟨f₁, hf₁, hf₁eq⟩, -⟩ :=
-    exists_isOpen_superset_historyMinDomain_subset_historyLExpDomain (hle := hkl) (p := p)
+    EventData.ObservedHistory.exists_isOpen_superset_historyMinDomain_subset_historyLExpDomain (hle := hkl) (p := p)
       hv₁ hT hfloor (H.historyLExp hkl T v₁ p ⟨Z₀, hZ₀₁⟩)
   have hKK₁ : K ⊆ H.historyMinDomain hkl T B v₁ p :=
-    historyMinDomain_subset_of_le hfloor hkl hv₁ h12.le hk
-  have hKm : @MeasurableSet ThreeSpace (borel ThreeSpace) K :=
-    measurableSet_historyMinDomain hv₂ hT hfloor
+    EventData.ObservedHistory.historyMinDomain_subset_of_le hfloor hkl hv₁ h12.le hk
+  have hKm : @MeasurableSet DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) K :=
+    EventData.ObservedHistory.measurableSet_historyMinDomain hv₂ hT hfloor
   have himg₂ : H.historyLExp hle T v₂ p '' (Subtype.val ⁻¹' K) = f₂ '' K := by
     ext q
     constructor
     · rintro ⟨Z, hZ, rfl⟩
       exact ⟨Z.1, hZ, hf₂eq Z.1 Z.2⟩
     · rintro ⟨Z, hZ, rfl⟩
-      exact ⟨⟨Z, historyMinDomain_subset_historyLExpDomain hZ⟩, hZ,
-        (hf₂eq Z (historyMinDomain_subset_historyLExpDomain hZ)).symm⟩
+      exact ⟨⟨Z, EventData.ObservedHistory.historyMinDomain_subset_historyLExpDomain hZ⟩, hZ,
+        (hf₂eq Z (EventData.ObservedHistory.historyMinDomain_subset_historyLExpDomain hZ)).symm⟩
   have himg₁ : f₁ '' K ⊆ H.regularMinimizerEndpoints k last hkl T B v₁ p := by
     rintro _ ⟨Z, hZ, rfl⟩
     have hZd := hU₁d (hKU₁ (hKK₁ hZ))
     rw [hf₁eq Z hZd]
-    exact (image_historyMinDomain_subset_of_le hfloor hkl hv₁ h12.le hk
+    exact (EventData.ObservedHistory.image_historyMinDomain_subset_of_le hfloor hkl hv₁ h12.le hk
       ⟨⟨Z, hZd⟩, hZ, rfl⟩).1
   have hinj : InjOn f₁ K := by
     intro Z hZ Z' hZ' hEq
@@ -566,35 +570,35 @@ theorem lintegral_image_historyMinDomain_le_of_lt {hle : first ≤ last} (hkl : 
     have hZd' := hU₁d (hKU₁ (hKK₁ hZ'))
     rw [hf₁eq Z hZd, hf₁eq Z' hZd'] at hEq
     exact congrArg Subtype.val
-      (injOn_historyLExp_of_lt_of_mem_Ico hkl hfloor hT hv₁ h12 hk hZ hZ' hEq)
+      (EventData.ObservedHistory.injOn_historyLExp_of_lt_of_mem_Ico hkl hfloor hT hv₁ h12 hk hZ hZ' hEq)
   have hpt : ∀ Z ∈ K,
-      ENNReal.ofReal (paramDensity (H.stageMetric first (T - v₂ ^ 2)) f₂ Z) *
+      ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (H.stageMetric first (T - v₂ ^ 2)) f₂ Z) *
           H.regularizedDensity first last hle T B v₂ p (f₂ Z) ≤
-        ENNReal.ofReal (paramDensity (H.stageMetric k (T - v₁ ^ 2)) f₁ Z) *
+        ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (H.stageMetric k (T - v₁ ^ 2)) f₁ Z) *
           H.regularizedDensity k last hkl T B v₁ p (f₁ Z) := by
     intro Z hZ
     have hZd₂ : Z ∈ H.historyLExpDomain hle T v₂ p := hU₂d (hKU₂ hZ)
     have hZ₁m : Z ∈ H.historyMinDomain hkl T B v₁ p := hKK₁ hZ
     have hZd₁ : Z ∈ H.historyLExpDomain hkl T v₁ p :=
-      mem_historyLExpDomain_of_le hfk hkl hv₁ h12.le hk hZd₂
-    have hJ₂ : paramDensity (H.stageMetric first (T - v₂ ^ 2)) f₂ Z =
+      EventData.ObservedHistory.mem_historyLExpDomain_of_le hfk hkl hv₁ h12.le hk hZd₂
+    have hJ₂ : Analysis.Integration.Measure.Parametric.paramDensity (H.stageMetric first (T - v₂ ^ 2)) f₂ Z =
         H.historyLJacobianDensity hle T v₂ p ⟨Z, hZd₂⟩ ⟨first, le_rfl, hle⟩ v₂ := by
-      refine paramDensity_eq_historyLJacobianDensity_of_eventuallyEq (Z₀ := ⟨Z, hZd₂⟩)
+      refine EventData.ObservedHistory.paramDensity_eq_historyLJacobianDensity_of_eventuallyEq (Z₀ := ⟨Z, hZd₂⟩)
         ⟨first, le_rfl, hle⟩ v₂ ?_
       filter_upwards [hU₂.mem_nhds (hKU₂ hZ)] with W hW
-      rw [hf₂eq W (hU₂d hW), historyLCurveMap_of_mem _ _ (hU₂d hW)]
+      rw [hf₂eq W (hU₂d hW), EventData.ObservedHistory.historyLCurveMap_of_mem _ _ (hU₂d hW)]
       rfl
-    have hJ₁ : paramDensity (H.stageMetric k (T - v₁ ^ 2)) f₁ Z =
+    have hJ₁ : Analysis.Integration.Measure.Parametric.paramDensity (H.stageMetric k (T - v₁ ^ 2)) f₁ Z =
         H.historyLJacobianDensity hkl T v₁ p ⟨Z, hZd₁⟩ ⟨k, le_rfl, hkl⟩ v₁ := by
-      refine paramDensity_eq_historyLJacobianDensity_of_eventuallyEq (Z₀ := ⟨Z, hZd₁⟩)
+      refine EventData.ObservedHistory.paramDensity_eq_historyLJacobianDensity_of_eventuallyEq (Z₀ := ⟨Z, hZd₁⟩)
         ⟨k, le_rfl, hkl⟩ v₁ ?_
       filter_upwards [hU₁.mem_nhds (hKU₁ hZ₁m)] with W hW
-      rw [hf₁eq W (hU₁d hW), historyLCurveMap_of_mem _ _ (hU₁d hW)]
+      rw [hf₁eq W (hU₁d hW), EventData.ObservedHistory.historyLCurveMap_of_mem _ _ (hU₁d hW)]
       rfl
     have hsrc := H.historyLSourceDensity_pos (T := T) (p := p)
-    have e₂ := ofReal_historyReducedJacobian_eq hfloor hv₂ (Z₀ := ⟨Z, hZd₂⟩) hZ
-    have e₁ := ofReal_historyReducedJacobian_eq hfloor hv₁ (Z₀ := ⟨Z, hZd₁⟩) hZ₁m
-    have hmono := historyReducedJacobian_le_of_le hfloor hfk hkl hv₁ h12.le hk
+    have e₂ := EventData.ObservedHistory.ofReal_historyReducedJacobian_eq hfloor hv₂ (Z₀ := ⟨Z, hZd₂⟩) hZ
+    have e₁ := EventData.ObservedHistory.ofReal_historyReducedJacobian_eq hfloor hv₁ (Z₀ := ⟨Z, hZd₁⟩) hZ₁m
+    have hmono := EventData.ObservedHistory.historyReducedJacobian_le_of_le hfloor hfk hkl hv₁ h12.le hk
       ⟨Z, hZd₂⟩ hZ
     have key (J s : ℝ) (hs : 0 < s) (d : ℝ≥0∞) :
         ENNReal.ofReal J * d = ENNReal.ofReal s * (ENNReal.ofReal (J / s) * d) := by
@@ -604,26 +608,27 @@ theorem lintegral_image_historyMinDomain_le_of_lt {hle : first ≤ last} (hkl : 
       key (H.historyLJacobianDensity hkl T v₁ p ⟨Z, hZd₁⟩ ⟨k, le_rfl, hkl⟩ v₁) _ hsrc, ← e₂, ← e₁]
     exact mul_le_mul' le_rfl (ENNReal.ofReal_le_ofReal hmono)
   rw [himg₂]
-  calc _ ≤ ∫⁻ Z in K, ENNReal.ofReal (paramDensity (H.stageMetric first (T - v₂ ^ 2)) f₂ Z) *
-          H.regularizedDensity first last hle T B v₂ p (f₂ Z) ∂(modelHaar (E := ThreeSpace)) :=
-        lintegral_image_le_lintegral_paramDensity_mul _ hU₂ hKm hKU₂ hf₂ _
-    _ ≤ ∫⁻ Z in K, ENNReal.ofReal (paramDensity (H.stageMetric k (T - v₁ ^ 2)) f₁ Z) *
-          H.regularizedDensity k last hkl T B v₁ p (f₁ Z) ∂(modelHaar (E := ThreeSpace)) :=
+  calc _ ≤ ∫⁻ Z in K, ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (H.stageMetric first (T - v₂ ^ 2)) f₂ Z) *
+          H.regularizedDensity first last hle T B v₂ p (f₂ Z) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :=
+        Analysis.Integration.Measure.Parametric.lintegral_image_le_lintegral_paramDensity_mul _ hU₂ hKm hKU₂ hf₂ _
+    _ ≤ ∫⁻ Z in K, ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (H.stageMetric k (T - v₁ ^ 2)) f₁ Z) *
+          H.regularizedDensity k last hkl T B v₁ p (f₁ Z) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :=
         setLIntegral_mono' hKm hpt
     _ ≤ ∫⁻ q in f₁ '' K, H.regularizedDensity k last hkl T B v₁ p q
-          ∂riemannianVolumeMeasure ThreeModel (H.stage k).Carrier
+          ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage k).Carrier
             (H.stageMetric k (T - v₁ ^ 2)) :=
-        lintegral_paramDensity_mul_le_lintegral_image _ hU₁ hKm
+        Analysis.Integration.Measure.Parametric.lintegral_paramDensity_mul_le_lintegral_image _ hU₁ hKm
           (fun Z hZ => hKU₁ (hKK₁ hZ)) hf₁ hinj _
     _ ≤ _ := lintegral_mono_set himg₁
 
 end ObservedHistory
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (H : RetainedCoreHistory.{u})
+variable (H : Surgery.Topology.RetainedCoreHistory.{u})
 
-theorem reducedVolume_le_of_lt_of_mem_Ico (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.reducedVolume_le_of_lt_of_mem_Ico (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier)
     {T v₁ v₂ : ℝ} (hT : T ∈ Ico (H.toHistory.time k) (H.toHistory.stageEndTime k))
     (hTk : T ∈ H.toHistory.stageDomain k) (hv₁ : 0 < v₁) (h12 : v₁ < v₂) (hv₂T : v₂ ^ 2 ≤ T) :
     H.reducedVolume k p T v₂ ≤ H.reducedVolume k p T v₁ := by
@@ -645,21 +650,21 @@ theorem reducedVolume_le_of_lt_of_mem_Ico (k : Fin (H.eventCount + 1)) (p : (H.s
     rwa [hv'] at h
   have hv₁T : v₁ ^ 2 ≤ T := (pow_le_pow_left₀ hv₁.le h12.le 2).trans hv₂T
   have hT0 : T - (0 : ℝ) ^ 2 ∈ H.toHistory.stageDomain k := by simpa using hTk
-  have hle₂ := ObservedHistory.first_le_of_mem_stageDomain le_rfl hv₂.le
+  have hle₂ := EventData.ObservedHistory.first_le_of_mem_stageDomain le_rfl hv₂.le
     (hmem v₂ hv₂.le hv₂T) hT0
-  have hle₁ := ObservedHistory.first_le_of_mem_stageDomain le_rfl hv₁.le
+  have hle₁ := EventData.ObservedHistory.first_le_of_mem_stageDomain le_rfl hv₁.le
     (hmem v₁ hv₁.le hv₁T) hT0
-  have hfk := ObservedHistory.first_le_of_mem_stageDomain hv₁.le h12.le
+  have hfk := EventData.ObservedHistory.first_le_of_mem_stageDomain hv₁.le h12.le
     (hmem v₂ hv₂.le hv₂T) (hmem v₁ hv₁.le hv₁T)
   rw [hb B₀ (le_max_left _ _) k p T v₂ hle₂ hv₂ hT,
     hb'' B₀ ((le_max_right _ _).trans (le_max_right _ _)) k p T v₁ hle₁]
-  exact ObservedHistory.lintegral_image_historyMinDomain_le_of_lt hle₁ hfk hfloor hT hv₁ h12
+  exact EventData.ObservedHistory.lintegral_image_historyMinDomain_le_of_lt hle₁ hfk hfloor hT hv₁ h12
     (hmem v₁ hv₁.le hv₁T)
 
 end RetainedCoreHistory
 
 theorem historyReducedVolumeMonotone_holds :
-    HistoryReducedVolumeMonotone.{u} := by
+    Noncollapsing.HistoryReducedVolumeMonotone.{u} := by
   intro H k p T v₁ v₂ hT hv₁ h12 hv₂T
   rcases h12.eq_or_lt with rfl | h12
   · exact le_rfl
@@ -671,4 +676,4 @@ theorem historyReducedVolumeMonotone_holds :
     (H.mem_Ico_extendHorizon_of_mem_stageDomain hT' G hG hT)
     (H.stageDomain_extendHorizon hT'.le G hG k hT) hv₁ h12 hv₂T
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.ReducedVolume

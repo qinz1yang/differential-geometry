@@ -11,9 +11,9 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable (σ : CompactShape)
 
@@ -623,6 +623,6 @@ theorem ne_of_mem_openTriangle {z : ℂ} (hz : z ∈ σ.openTriangle) :
     rw [wallSide_zero_eq, vertexTwo_eq_real, ofReal_im] at this
     exact lt_irrefl 0 this
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

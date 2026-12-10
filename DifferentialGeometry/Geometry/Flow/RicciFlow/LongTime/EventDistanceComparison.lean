@@ -23,7 +23,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace Manifold DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
+   DifferentialGeometry.Geometry.Metric
   DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -32,7 +32,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem terminal_edist_le_output_of_survivor_ball
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount) {ρ : ℝ}
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) {ρ : ℝ}
     (x y : H.backwardSurvivorDomain i.castSucc i.succ i.castSucc_lt_succ.le)
     (hball : riemannianBallOf (H.initialMetric i.succ) x.val ρ ⊆
       H.backwardSurvivorDomain i.castSucc i.succ i.castSucc_lt_succ.le)
@@ -51,9 +51,9 @@ theorem terminal_edist_le_output_of_survivor_ball
   have hm : H.backwardSurvivorMap i.castSucc i.succ i.castSucc_lt_succ.le
       i.succ i.castSucc_lt_succ.le le_rfl = Subtype.val :=
     funext (H.backwardSurvivorMap_last i.castSucc i.succ i.castSucc_lt_succ.le)
-  have hinner (z : U) (v : TangentSpace ThreeModel z) :
+  have hinner (z : U) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) :
       (H.event i).terminal.metric.inner (f z)
-        (mfderiv ThreeModel ThreeModel f z v) (mfderiv ThreeModel ThreeModel f z v) =
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z v) =
       ((H.initialMetric i.succ).restrictOpen U).inner z v v := by
     have hh := H.backwardSurvivorMap_metric_crossing i.castSucc i.succ
       i.castSucc_lt_succ.le i le_rfl le_rfl z v v

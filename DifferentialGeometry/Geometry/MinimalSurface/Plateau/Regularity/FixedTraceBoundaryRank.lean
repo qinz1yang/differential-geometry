@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem SmoothDiskExtension.exists_regular_signed_trace_lift
     {γ : freeLoop M} {u : C(closedDisk, M)} {U : ℂ → M}
     (hU : SmoothDiskExtension (E := E) u U) (hγ : IsSmoothEmbeddedLoop (E := E) γ)
-    {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
+    {σ : C(loopCircle, loopCircle)} (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ)
     (htrace : diskTrace u = γ.comp σ)
     (hrank : ∀ z ∈ sphere (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
@@ -28,7 +28,7 @@ theorem SmoothDiskExtension.exists_regular_signed_trace_lift
       (∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle)) ∧
       ((Monotone ψ ∧ (∀ t, ψ (t + 1) = ψ t + 1) ∧ ∀ t, 0 < deriv ψ t) ∨
        (Antitone ψ ∧ (∀ t, ψ (t + 1) = ψ t - 1) ∧ ∀ t, deriv ψ t < 0)) := by
-  have hσ' : IsWeaklyMonotoneOnce σ := hσ
+  have hσ' : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ := hσ
   obtain ⟨ψ, hψc, hlift, _⟩ := hσ
   have hψ : ContDiff ℝ ∞ ψ :=
     hγ.contDiff_weakTraceLift hU.smoothUpToBoundary htrace hψc hlift

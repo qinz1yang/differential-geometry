@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -18,7 +18,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_capRelocationTarget_inter_interior {Q : CompactCarrier.{u}}
-    (R : RawGraphPresentation Q) :
+    (R : Geometrization.GraphPresentation.RawGraphPresentation Q) :
     ∃ (j : Fin R.components.count) (b : (R.fibration j).base.Carrier),
       IsOpen (capRelocationTarget R j b ∩ Q.interior) ∧
         (capRelocationTarget R j b ∩ Q.interior).Nonempty := by
@@ -31,7 +31,7 @@ theorem sphereTwoTimesCircle_capRelocationTarget_inter_interior :
     ∃ (j : Fin sphereTwoTimesCircleUliftRawGraphPresentation.{u}.components.count)
       (b : (sphereTwoTimesCircleUliftRawGraphPresentation.{u}.fibration j).base.Carrier),
       (capRelocationTarget sphereTwoTimesCircleUliftRawGraphPresentation.{u} j b ∩
-        (NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u}).interior).Nonempty := by
+        (Geometrization.carrier sphereTwoTimesCircleLift.ulift.{0, u}).interior).Nonempty := by
   obtain ⟨j, b, -, h⟩ := exists_capRelocationTarget_inter_interior
     sphereTwoTimesCircleUliftRawGraphPresentation.{u}
   exact ⟨j, b, h⟩

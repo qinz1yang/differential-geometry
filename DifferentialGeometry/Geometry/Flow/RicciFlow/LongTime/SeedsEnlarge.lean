@@ -10,9 +10,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
 
@@ -20,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem enlarged_rm_bound_of_seed (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
@@ -31,7 +30,7 @@ theorem enlarged_rm_bound_of_seed (Hp : DifferentialGeometry.RicciFlow.LongTime.
         T₀ ≤ (u : ℝ) → r ≤ ρ₀ * Real.sqrt u →
         DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H u y (a * r) →
         ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-          ballVolume (H.stageMetric (H.activeStage u) u) y (a * r) →
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage u) u) y (a * r) →
         ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage u) u) y (20 * r),
           Real.sqrt (normSq0S (H.stageMetric (H.activeStage u) u) q 4
             (metricRm04At (H.stageMetric (H.activeStage u) u) q)) ≤ K₀ / r ^ 2 := by
@@ -77,7 +76,7 @@ theorem enlarged_rm_bound_of_seed (Hp : DifferentialGeometry.RicciFlow.LongTime.
   have hacc : ∀ s ∈ Icc ((u : ℝ) / 2) u, δ s < Hp.largerBallAccuracy A s :=
     fun s hs => Hp.largerBallAccuracy_on_late_half_interval hA hTu hs
   have hvol' : ENNReal.ofReal (A⁻¹ * (a * r) ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage u) u) y (a * r) := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage u) u) y (a * r) := by
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hvol
     exact mul_le_mul_of_nonneg_right hAc (by positivity)
   have hqA : q ∈ riemannianBallOf (H.stageMetric (H.activeStage u) u) y (A * (a * r)) := by

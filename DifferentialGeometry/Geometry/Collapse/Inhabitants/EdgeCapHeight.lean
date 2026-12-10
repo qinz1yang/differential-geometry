@@ -7,18 +7,14 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
+open DifferentialGeometry DifferentialGeometry.Geometry
 open Bundle
 open DifferentialGeometry.Analysis
 open scoped Manifold ContDiff
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 def capRadialProfile (r : ℝ) : ℝ := r * (1 - edgeHeightProfile r)
 theorem capRadialProfile_smooth : ContDiff ℝ ∞ capRadialProfile :=
@@ -70,7 +66,7 @@ theorem capCollarHeight_sublevel {ε : ℝ} (hε : 0 < ε) {R : ℝ} (hR : 9 * �
         mul_nonneg (mul_nonneg hε.le (norm_nonneg x)) hp.1]
     exact ⟨fun _ => hd, fun _ => hu.trans hd⟩
 
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck
 
 def capExampleDelta : ℝ := 100000000 + 10000 * capExampleEpsilon * (transitionEnd + 1)
 theorem capExampleDelta_large : 100000000 ≤ capExampleDelta := by
@@ -96,7 +92,7 @@ theorem capCollarHeight_le_radius (ε : ℝ) (hε : 0 ≤ ε) (x : E2) :
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
   capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.Inhabitants.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
 def capExampleF (x : E3) : ℝ :=
   capCollarHeight capExampleEpsilon (capProductCoordinates.symm x).2
@@ -142,4 +138,4 @@ theorem capExample_open_slab_bound (x : E3)
   have ht := capExample_distance_axis_zero x
   linarith
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

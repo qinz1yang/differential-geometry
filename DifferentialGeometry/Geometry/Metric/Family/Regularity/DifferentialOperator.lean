@@ -10,14 +10,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 open _root_.Bundle Set
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -33,7 +31,7 @@ namespace MetricFamilySmoothOn
 
 omit [CompleteSpace E] in
 private theorem metric_joint_contMDiffOn
-    {D : RealTimeInterval} {g : Real → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : Real → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set Real} (hJreg : J ⊆ D.regular) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -46,7 +44,7 @@ private theorem metric_joint_contMDiffOn
 
 omit [CompleteSpace E] in
 theorem chartGramMatrix_contDiffOn
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJ : J ⊆ D.regular) (α : M)
@@ -58,7 +56,7 @@ theorem chartGramMatrix_contDiffOn
 
 omit [CompleteSpace E] in
 theorem chartGramMatrix_continuousOn
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJ : J ⊆ D.regular) (α : M)
@@ -71,7 +69,7 @@ theorem chartGramMatrix_continuousOn
 
 omit [CompleteSpace E] in
 theorem gradient_continuousOn
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {J : Set Real} (hJreg : J ⊆ D.regular)
@@ -87,7 +85,7 @@ theorem gradient_continuousOn
 
 omit [CompleteSpace E] in
 private theorem gradientNormSqOnE_continuousOn
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {J : Set Real} (hJreg : J ⊆ D.regular)
@@ -96,19 +94,19 @@ private theorem gradientNormSqOnE_continuousOn
       (fun p : Real × E =>
         ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramOnE (I := I) (g_fam p.1) α i j p.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α ρ) p.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α ρ) p.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α ρ) p.2 *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α ρ) p.2)
       (J ×ˢ interior (extChartAt I α).target) := by
   classical
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
   exact ((chartInvGramOnE_continuousOn (I := I) hG hJreg α i j).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J j)).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J i)
+    (Regularity.scalarPartialOnE_continuousOn (I := I) α hρ J j)).mul
+    (Regularity.scalarPartialOnE_continuousOn (I := I) α hρ J i)
 
 omit [CompleteSpace E] in
 private theorem leviCivitaLaplacianOnE_continuousOn
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn Real J)
@@ -117,24 +115,24 @@ private theorem leviCivitaLaplacianOnE_continuousOn
       (fun p : Real × E =>
         ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramOnE (I := I) (g_fam p.1) α i j p.2 *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α ρ)) p.2 -
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α ρ)) p.2 -
               ∑ k : Fin (Module.finrank Real E),
-                chartChristoffel (I := I) (g_fam p.1) α i j k p.2 *
-                  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α ρ) p.2))
+                ChartBridge.Christoffel.chartChristoffel (I := I) (g_fam p.1) α i j k p.2 *
+                  DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α ρ) p.2))
       (J ×ˢ interior (extChartAt I α).target) := by
   classical
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
   refine (chartInvGramOnE_continuousOn (I := I) hG hJreg α i j).mul ?_
-  refine (scalarSecondPartialOnE_continuousOn (I := I) α hρ J i j).sub ?_
+  refine (Regularity.scalarSecondPartialOnE_continuousOn (I := I) α hρ J i j).sub ?_
   refine continuousOn_finsetSum _ fun k _ => ?_
   exact (chartChristoffelOnE_continuousOn (I := I) hG hJreg hJ α i j k).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J k)
+    (Regularity.scalarPartialOnE_continuousOn (I := I) α hρ J k)
 
 omit [CompleteSpace E] in
 theorem gradient_norm_sq_continuousOn [I.Boundaryless]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {J : Set Real} (hJreg : J ⊆ D.regular)
@@ -178,7 +176,7 @@ theorem gradient_norm_sq_continuousOn [I.Boundaryless]
 
 omit [CompleteSpace E] in
 theorem leviCivitaLaplacian_continuousOn [I.Boundaryless] [T2Space M]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn Real J)
@@ -225,7 +223,7 @@ namespace MetricConnectionFamily
 omit [CompleteSpace E] in
 theorem gradientAt_continuousOn
     (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular)
     {ρ : M → Real}
@@ -233,12 +231,12 @@ theorem gradientAt_continuousOn
     ContinuousOn
       (fun p : Real × M =>
         (TotalSpace.mk' E p.2
-          (gradientAt (I := I) G p.1 ρ p.2) : TangentBundle I M))
+          (Family.gradientAt (I := I) G p.1 ρ p.2) : TangentBundle I M))
       (J ×ˢ (Set.univ : Set M)) := by
   have h := MetricFamilySmoothOn.gradient_continuousOn
     (I := I) (g_fam := G.metric) hG hJreg hρ
   have hfun : (fun p : Real × M =>
-      (TotalSpace.mk' E p.2 (gradientAt (I := I) G p.1 ρ p.2) : TangentBundle I M)) =
+      (TotalSpace.mk' E p.2 (Family.gradientAt (I := I) G p.1 ρ p.2) : TangentBundle I M)) =
       fun p : Real × M =>
         (TotalSpace.mk' E p.2 (gradFun (I := I) (G.metric p.1) ρ p.2) : TangentBundle I M) := by
     funext p
@@ -249,7 +247,7 @@ theorem gradientAt_continuousOn
 omit [CompleteSpace E] in
 theorem gradient_norm_sq_continuousOn [I.Boundaryless]
     (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular)
     {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ) :
@@ -266,27 +264,27 @@ theorem gradient_norm_sq_continuousOn [I.Boundaryless]
 omit [CompleteSpace E] in
 theorem laplacianAt_continuousOn [I.Boundaryless] [T2Space M]
     (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn Real J)
     (hconn : ∀ t ∈ J,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
     {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ) :
-    ContinuousOn (fun p : Real × M => laplacianAt (I := I) G p.1 ρ p.2)
+    ContinuousOn (fun p : Real × M => Family.laplacianAt (I := I) G p.1 ρ p.2)
       (J ×ˢ (Set.univ : Set M)) := by
   have hlevi := MetricFamilySmoothOn.leviCivitaLaplacian_continuousOn
     (I := I) (g_fam := G.metric) hG hJreg hJ hρ
   refine hlevi.congr ?_
   intro p hp
-  change laplacianAt (I := I) G p.1 ρ p.2 =
+  change Family.laplacianAt (I := I) G p.1 ρ p.2 =
     laplacian (I := I) (leviCivitaConnection (I := I) (G.metric p.1))
       (G.metric p.1) ρ p.2
-  rw [laplacianAt_eq, hconn p.1 hp.1]
+  rw [Family.laplacianAt_eq, hconn p.1 hp.1]
 
 omit [CompleteSpace E] in
 theorem heatOperatorWithDrift_continuousOn [I.Boundaryless] [T2Space M]
     (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn Real J)
     (hconn : ∀ t ∈ J,
@@ -294,21 +292,21 @@ theorem heatOperatorWithDrift_continuousOn [I.Boundaryless] [T2Space M]
     (X : Real → (x : M) → TangentSpace I x)
     {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
     (hdrift : ContinuousOn (fun p : Real × M =>
-      driftTerm (I := I) G p.1 (X p.1) ρ p.2)
+      Family.driftTerm (I := I) G p.1 (X p.1) ρ p.2)
       (J ×ˢ (Set.univ : Set M))) :
     ContinuousOn (fun p : Real × M =>
-      heatOperatorWithDrift (I := I) G p.1 (X p.1) ρ p.2)
+      Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) ρ p.2)
       (J ×ˢ (Set.univ : Set M)) := by
   have h := (G.laplacianAt_continuousOn hG hJreg hJ hconn hρ).add hdrift
   change ContinuousOn (fun p : Real × M =>
-    laplacianAt (I := I) G p.1 ρ p.2 + driftTerm (I := I) G p.1 (X p.1) ρ p.2)
+    Family.laplacianAt (I := I) G p.1 ρ p.2 + Family.driftTerm (I := I) G p.1 (X p.1) ρ p.2)
       (J ×ˢ (Set.univ : Set M)) at h
   exact h
 
 omit [CompleteSpace E] in
 theorem driftTerm_continuousOn
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJreg : J ⊆ D.regular)
     (X : ℝ → (x : M) → TangentSpace I x)
@@ -317,7 +315,7 @@ theorem driftTerm_continuousOn
       (J ×ˢ (Set.univ : Set M)))
     {rho : M → ℝ} (hrho : ContMDiff I 𝓘(ℝ, ℝ) ∞ rho) :
     ContinuousOn (fun p : ℝ × M =>
-      driftTerm (I := I) G p.1 (X p.1) rho p.2)
+      Family.driftTerm (I := I) G p.1 (X p.1) rho p.2)
       (J ×ˢ (Set.univ : Set M)) := by
   intro p hp
   have hmetric := (hG.metricCLMSmoothAt (t := p.1) (x := p.2)
@@ -327,7 +325,7 @@ theorem driftTerm_continuousOn
   have hpair : ContinuousWithinAt
       (fun q : ℝ × M => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) q.2
         ((G.metric q.1).inner q.2 (X q.1 q.2)
-          (gradientAt (I := I) G q.1 rho q.2)))
+          (Family.gradientAt (I := I) G q.1 rho q.2)))
       (J ×ˢ (Set.univ : Set M)) p :=
     hmetric.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (hX p hp) hgrad
   simp only [FiberBundle.continuousWithinAt_totalSpace] at hpair
@@ -335,4 +333,4 @@ theorem driftTerm_continuousOn
 
 end MetricConnectionFamily
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

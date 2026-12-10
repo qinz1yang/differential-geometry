@@ -19,11 +19,9 @@ noncomputable section
 open Bundle Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Operator.ExponentialWarpedProduct
+namespace DifferentialGeometry.Geometry.Operator.Hessian
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -168,4 +166,4 @@ theorem inner_grad_exp_neg_height_sub_one
   congr 1
   ring
 
-end DifferentialGeometry.Geometry.Operator.ExponentialWarpedProduct
+end DifferentialGeometry.Geometry.Operator.Hessian

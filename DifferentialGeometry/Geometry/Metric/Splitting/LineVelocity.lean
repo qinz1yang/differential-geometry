@@ -16,10 +16,10 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-open DifferentialGeometry.Geometry.ExactSplitting
+open DifferentialGeometry.Geometry.Metric.Splitting
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -49,7 +49,7 @@ theorem hasMFDerivAt_splitting_line
     have hmem : (w : TangentSpace I x) ∈ G.finiteMinimizingDirectionsTo
         {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x := by
       refine ⟨hw1, ?_⟩
-      rw [infDist_singleton, DifferentialGeometry.Geometry.Collapse.dist_splitting_shift Φ x hℓ.le]
+      rw [infDist_singleton, DifferentialGeometry.Geometry.Metric.Splitting.dist_splitting_shift Φ x hℓ.le]
       erw [hline ℓ hℓ.le]
       rw [smul_eq_mul, mul_one]
       exact mem_singleton _
@@ -153,7 +153,7 @@ theorem hasDerivAt_comp_splitting_line
     have hmem : (w : TangentSpace I x) ∈ G.finiteMinimizingDirectionsTo
         {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x := by
       refine ⟨hw1, ?_⟩
-      rw [infDist_singleton, DifferentialGeometry.Geometry.Collapse.dist_splitting_shift Φ x hℓ.le]
+      rw [infDist_singleton, DifferentialGeometry.Geometry.Metric.Splitting.dist_splitting_shift Φ x hℓ.le]
       erw [hline ℓ hℓ.le]
       rw [smul_eq_mul, mul_one]
       exact mem_singleton _

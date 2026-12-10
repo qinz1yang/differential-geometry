@@ -20,9 +20,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Matrix
 open scoped Manifold Topology ContDiff ENNReal Matrix BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -62,8 +62,8 @@ theorem hasDerivAt_chartDensityFamily_eq_half_trace_inv_mul
         Real.sqrt (chartGramMatrixFamily (I := I) g_fam x₀ x t).det) t := by
   have hpos : 0 < (chartGramMatrixFamily (I := I) g_fam x₀ x t).det := by
     simpa [chartGramMatrixFamily_apply] using
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g_fam t) x₀ hx
-  have hderiv := hasDerivAt_sqrt_det_eq_half_trace_inv_mul
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (g_fam t) x₀ hx
+  have hderiv := Jacobian.hasDerivAt_sqrt_det_eq_half_trace_inv_mul
     (G := chartGramMatrixFamily (I := I) g_fam x₀ x)
     (G' := Gprime) (t := t) hEntries hpos
   have hfun :
@@ -97,11 +97,11 @@ theorem MetricFamilyRegularAt.of_chartGram_timeDeriv
         (∀ t x,
           x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet →
             HasDerivAt
-              (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ x i j)
+              (fun s : ℝ => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ x i j)
               (D t x) t) ∧
         ContinuousOn
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
           (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) ∧
         ContinuousOn
           (fun p : ℝ × M => D p.1 p.2)
@@ -122,7 +122,7 @@ theorem MetricFamilyRegularAt.of_chartGram_timeDeriv
     rcases h x₀ i j with ⟨D, hD_deriv, -, hD_cont⟩
     refine continuousOn_deriv_of_hasDerivAt_eq_continuousOn
       (S := Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)
-      (f := fun t x => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam t) x₀ x i j)
+      (f := fun t x => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x₀ x i j)
       (D := D) ?_ hD_cont
     intro p hp
     exact hD_deriv p.1 p.2 hp.2
@@ -148,15 +148,15 @@ theorem FunctionRegularAt_const (c : ℝ) :
 theorem FunctionRegularAt_one :
     FunctionRegularAt (fun _ : ℝ => fun _ : M => (1 : ℝ)) :=
   FunctionRegularAt_const (M := M) 1
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Family
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -164,7 +164,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open Bundle Manifold Set MeasureTheory Matrix
 open scoped Manifold Topology ContDiff ENNReal Matrix BigOperators
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates.Frame DifferentialGeometry.Geometry.TensorField
   DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 
 theorem traceTimeDerivMetric_eq_neg_two_metricTrace
@@ -177,29 +177,29 @@ theorem traceTimeDerivMetric_eq_neg_two_metricTrace
       (-2 : ℝ) * metricTracePair0SAt (I := I) (g_fam t) Q := by
   classical
   have htrace : traceTimeDerivMetric (I := I) g_fam t x =
-      Matrix.trace ((chartGramMatrix (I := I) (g_fam t) x x)⁻¹ *
+      Matrix.trace ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x x)⁻¹ *
         (Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
-          deriv (fun r : ℝ => chartGramMatrix (I := I) (g_fam r) x x i j) t)) :=
+          deriv (fun r : ℝ => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam r) x x i j) t)) :=
     traceTimeDerivMetric_eq (I := I) g_fam t x
   have hdG : (Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
-        deriv (fun r : ℝ => chartGramMatrix (I := I) (g_fam r) x x i j) t) =
+        deriv (fun r : ℝ => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam r) x x i j) t) =
       Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
         (-2 : ℝ) * Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
           else chartBasisVecFiber (I := I) x j x) := by
     ext i j
-    simpa only [Matrix.of_apply, chartGramMatrix_apply] using
+    simpa only [Matrix.of_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply] using
       (hg (chartBasisVecFiber (I := I) x i x) (chartBasisVecFiber (I := I) x j x)).deriv
   have hInvSymm : ∀ i j : Fin (Module.finrank ℝ E),
-      ((chartGramMatrix (I := I) (g_fam t) x x)⁻¹) j i =
-        ((chartGramMatrix (I := I) (g_fam t) x x)⁻¹) i j := by
+      ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x x)⁻¹) j i =
+        ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x x)⁻¹) i j := by
     intro i j
-    have hHerm := (chartGramMatrix_isHermitian (I := I) (g_fam t) x x).inv
+    have hHerm := (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) (g_fam t) x x).inv
     simpa only [star_trivial] using hHerm.apply i j
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
   have hscalar : metricTracePair0SAt (I := I) (g_fam t) Q =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((chartGramMatrix (I := I) (g_fam t) x x)⁻¹) i j *
+        ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x x)⁻¹) i j *
           Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
             else chartBasisVecFiber (I := I) x j x) := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I) (g_fam t) (chartBasisFamily (I := I) x hx) _
@@ -209,23 +209,23 @@ theorem traceTimeDerivMetric_eq_neg_two_metricTrace
     rfl
   rw [htrace, hdG]
   calc
-    Matrix.trace ((chartGramMatrix (I := I) (g_fam t) x x)⁻¹ *
+    Matrix.trace ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x x)⁻¹ *
         (Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
           (-2 : ℝ) * Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
             else chartBasisVecFiber (I := I) x j x))) =
         Matrix.trace ((Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
             (-2 : ℝ) * Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
               else chartBasisVecFiber (I := I) x j x)) *
-          (chartGramMatrix (I := I) (g_fam t) x x)⁻¹) := by
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x x)⁻¹) := by
       rw [Matrix.trace_mul_comm]
     _ = ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ((-2 : ℝ) * Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
             else chartBasisVecFiber (I := I) x j x)) *
-            ((chartGramMatrix (I := I) (g_fam t) x x)⁻¹) j i := by
+            ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x x)⁻¹) j i := by
       simp [Matrix.trace, Matrix.mul_apply]
     _ = (-2 : ℝ) * (∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            ((chartGramMatrix (I := I) (g_fam t) x x)⁻¹) i j *
+            ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x x)⁻¹) i j *
               Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
                 else chartBasisVecFiber (I := I) x j x)) := by
       simp_rw [hInvSymm]
@@ -236,6 +236,6 @@ theorem traceTimeDerivMetric_eq_neg_two_metricTrace
       ring
     _ = (-2 : ℝ) * metricTracePair0SAt (I := I) (g_fam t) Q := by rw [hscalar]
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Family

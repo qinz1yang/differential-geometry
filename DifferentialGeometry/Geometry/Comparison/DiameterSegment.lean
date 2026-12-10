@@ -47,7 +47,7 @@ theorem dist_add_dist_eq_of_outside_diameter_segment
 
 end Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -110,4 +110,4 @@ theorem dist_eq_abs_sub_of_outside_diameter_segment
   exact dist_eq_abs_sub_of_common_opposite hκ hcomp
     (mem_univ p) (mem_univ x) (mem_univ y) (mem_univ z) hzp hxz hyz
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

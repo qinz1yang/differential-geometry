@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature
 open Set
 open scoped Manifold ContDiff ENNReal

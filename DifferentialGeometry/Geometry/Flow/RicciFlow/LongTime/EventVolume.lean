@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -21,13 +21,13 @@ section EventVolumeTopologySource
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
 
 def retainedPts : Set P.Carrier := Subtype.val '' E.transition.trace.retainedCore
 
@@ -96,8 +96,8 @@ theorem offTubeRetained_subset_old :
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem offTube_image [LocallyConnectedSpace P.Carrier] : ∃ T : Set Q.Carrier,
-    riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric T ≤
-      riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric T ≤
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
         {y | y.1 ∈ offTubeRetained E} ∧
     ∀ z : E.old, z.1.1 ∉ tubeClosure E → E.oldOutput z ∈ T := by
   let W : TopologicalSpace.Opens E.incoming.terminalRegularOpen :=
@@ -114,7 +114,7 @@ theorem offTube_image [LocallyConnectedSpace P.Carrier] : ∃ T : Set Q.Carrier,
       intro x hx
       exact interior_maximal (offTubeRetained_subset_old E) (isOpen_offTubeRetained E) hx
     obtain ⟨F, hsource, _, hold, hmetric⟩ := E.exists_survivor_partialDiffeomorph W x₀ hW
-    let F₁ : PartialDiffeomorph ThreeModel ThreeModel E.incoming.terminalRegularOpen Q.Carrier 1 :=
+    let F₁ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen Q.Carrier 1 :=
       { F.toPartialEquiv with
         open_source := F.open_source
         open_target := F.open_target
@@ -122,7 +122,7 @@ theorem offTube_image [LocallyConnectedSpace P.Carrier] : ∃ T : Set Q.Carrier,
         contMDiffOn_invFun := F.contMDiffOn_invFun.of_le (by norm_num) }
     let : MeasurableSpace E.incoming.terminalRegularOpen := borel _
     have : BorelSpace E.incoming.terminalRegularOpen := ⟨rfl⟩
-    have hvol := riemannianVolumeMeasure_image_of_partialIsometry E.terminal.metric E.outputMetric F₁
+    have hvol := Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry E.terminal.metric E.outputMetric F₁
       (A := (W : Set E.incoming.terminalRegularOpen))
       (fun x hx v w => by
         change x ∈ F.source at hx
@@ -146,27 +146,27 @@ section EventVolumeRecordSource
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (R : GeometricCutoffRecord H i parameters)
 
-def chartPt (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2) (z : ℝ)
-    (h : (y, z) ∈ neckBuffer (R.delta α)) : (H.stage i.castSucc).Carrier :=
+def chartPt (α : (H.event i).transition.trace.tubes.Index) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (z : ℝ)
+    (h : (y, z) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)) : (H.stage i.castSucc).Carrier :=
   ((R.neck α).chart ⟨(y, z), h⟩).1
 
-theorem tube_eq_chartPt (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2)
+theorem tube_eq_chartPt (α : (H.event i).transition.trace.tubes.Index) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (z : ℝ) (hz : z ∈ Icc (-2 : ℝ) 2) :
     (H.event i).transition.trace.tubes.tube α (y, ⟨z, hz⟩) =
       chartPt R α y z (R.tube_in_buffer α (y, ⟨z, hz⟩)) :=
   R.tube_eq α _ _
 
-theorem chartPt_injective (α : (H.event i).transition.trace.tubes.Index) {y y' : Sphere 2}
-    {z z' : ℝ} {h : (y, z) ∈ neckBuffer (R.delta α)} {h' : (y', z') ∈ neckBuffer (R.delta α)}
+theorem chartPt_injective (α : (H.event i).transition.trace.tubes.Index) {y y' : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2}
+    {z z' : ℝ} {h : (y, z) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)} {h' : (y', z') ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)}
     (he : chartPt R α y z h = chartPt R α y' z' h') : y = y' ∧ z = z' := by
   have h1 : (R.neck α).chart ⟨(y, z), h⟩ = (R.neck α).chart ⟨(y', z'), h'⟩ := Subtype.ext he
   have h2 := (R.neck α).chart_smooth.isEmbedding.injective h1
@@ -174,15 +174,15 @@ theorem chartPt_injective (α : (H.event i).transition.trace.tubes.Index) {y y' 
   exact ⟨congrArg Prod.fst h3, congrArg Prod.snd h3⟩
 
 theorem chartPt_ne_of_ne {α β : (H.event i).transition.trace.tubes.Index} (hαβ : α ≠ β)
-    {y y' : Sphere 2} {z z' : ℝ} {h : (y, z) ∈ neckBuffer (R.delta α)}
-    {h' : (y', z') ∈ neckBuffer (R.delta β)} :
+    {y y' : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2} {z z' : ℝ} {h : (y, z) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)}
+    {h' : (y', z') ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta β)} :
     chartPt R α y z h ≠ chartPt R β y' z' h' := by
   intro he
   have h1 : (R.neck α).chart ⟨(y, z), h⟩ = (R.neck β).chart ⟨(y', z'), h'⟩ := Subtype.ext he
   exact Set.disjoint_left.mp (R.buffer_disjoint hαβ) ⟨_, rfl⟩ ⟨_, h1.symm⟩
 
-theorem chartPt_mem_core (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2)
-    (z : ℝ) (h : (y, z) ∈ neckBuffer (R.delta α)) (hz : 1 ≤ |z|) :
+theorem chartPt_mem_core (α : (H.event i).transition.trace.tubes.Index) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
+    (z : ℝ) (h : (y, z) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)) (hz : 1 ≤ |z|) :
     chartPt R α y z h ∈ (H.event i).transition.trace.tubes.core := by
   intro hmem
   have hmem' := mem_iUnion.mp hmem
@@ -201,8 +201,8 @@ theorem chartPt_mem_core (α : (H.event i).transition.trace.tubes.Index) (y : Sp
     · rw [abs_of_neg hz0] at hz; linarith
   · exact chartPt_ne_of_ne R hβα hxe'
 
-theorem seg (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sphere 2)
-    (z : ℝ) (h : (y, z) ∈ neckBuffer (R.delta α))
+theorem seg (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
+    (z : ℝ) (h : (y, z) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α))
     (hσ : σ = true → 1 ≤ z) (hσ' : σ = false → z ≤ -1) :
     chartPt R α y z h ∈ (H.event i).transition.trace.tubes.core ∧
     (chartPt R α y z h ∈ retainedPts (H.event i) →
@@ -222,7 +222,7 @@ theorem seg (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sph
       rw [this, mem_uIcc] at hw
       have hw' : 1 ≤ w := by rcases hw with hw | hw <;> linarith [hw.1, hw.2]
       exact ⟨by rw [abs_of_pos (by linarith)]; exact hw', fun _ => hw', by simp⟩
-  have hbuf : ∀ w ∈ uIcc lvl z, (y, w) ∈ neckBuffer (R.delta α) := by
+  have hbuf : ∀ w ∈ uIcc lvl z, (y, w) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α) := by
     intro w hw
     have hl : |lvl| = 1 := by by_cases hs : σ <;> simp [lvl, hs]
     have h1 : -(R.delta α)⁻¹ - 1 < z := h.1
@@ -231,14 +231,14 @@ theorem seg (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sph
     have hl2 : lvl ≤ 1 := by by_cases hs : σ <;> simp [lvl, hs]
     rw [mem_uIcc] at hw
     constructor <;> rcases hw with hw | hw <;> linarith [hw.1, hw.2]
-  let φ : Sphere 2 × uIcc lvl z → (H.stage i.castSucc).Carrier := fun w =>
+  let φ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × uIcc lvl z → (H.stage i.castSucc).Carrier := fun w =>
     chartPt R α w.1 w.2.1 (hbuf w.2.1 w.2.2)
   have hφ : Continuous φ := by
-    have : Continuous fun w : Sphere 2 × uIcc lvl z =>
-        (⟨(w.1, w.2.1), hbuf w.2.1 w.2.2⟩ : neckBuffer (R.delta α)) :=
+    have : Continuous fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × uIcc lvl z =>
+        (⟨(w.1, w.2.1), hbuf w.2.1 w.2.2⟩ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)) :=
       Continuous.subtype_mk (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)) _
     exact continuous_subtype_val.comp ((R.neck α).chart.continuous.comp this)
-  have : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+  have : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
       (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
   have : PreconnectedSpace (uIcc lvl z) := isPreconnected_iff_preconnectedSpace.mp isPreconnected_uIcc
@@ -252,10 +252,10 @@ theorem seg (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sph
   have hlmem : lvl ∈ uIcc lvl z := left_mem_uIcc
   have hb : ((H.event i).transition.trace.tubes.coreBoundarySphere (α, σ) y').1 =
       φ (y', ⟨lvl, hlmem⟩) := by
-    have hlev : ((TubeSystem.boundaryLevel σ : Icc (-2 : ℝ) 2) : ℝ) = lvl := by
-      cases σ <;> simp [TubeSystem.boundaryLevel, lvl]
-    change (H.event i).transition.trace.tubes.tube α (y', TubeSystem.boundaryLevel σ) = _
-    rw [tube_eq_chartPt R α y' _ (TubeSystem.boundaryLevel σ).2]
+    have hlev : ((DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel σ : Icc (-2 : ℝ) 2) : ℝ) = lvl := by
+      cases σ <;> simp [DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel, lvl]
+    change (H.event i).transition.trace.tubes.tube α (y', DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel σ) = _
+    rw [tube_eq_chartPt R α y' _ (DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel σ).2]
     simp only [φ, hlev]
   have hrt := conn_retained (H.event i) hT hTc (x := chartPt R α y z h)
     (y := φ (y', ⟨lvl, hlmem⟩)) ⟨(y, ⟨z, hzmem⟩), hx0.symm⟩ ⟨(y', ⟨lvl, hlmem⟩), rfl⟩ hret
@@ -282,8 +282,8 @@ theorem inv_static_delta (b : (H.event i).RetainedBoundaryIndex) :
   nlinarith
 
 theorem recenter_buf (b : (H.event i).RetainedBoundaryIndex)
-    (q : neckBuffer (R.static b).delta) :
-    (q.1.1, retainedSign b * (1 + q.1.2)) ∈ neckBuffer (R.delta b.1.1) := by
+    (q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta) :
+    (q.1.1, retainedSign b * (1 + q.1.2)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta b.1.1) := by
   have h3 := inv_static_delta R b
   have h1 : -((R.static b).delta)⁻¹ - 1 < q.1.2 := q.2.1
   have h2 : q.1.2 < ((R.static b).delta)⁻¹ + 1 := q.2.2
@@ -295,7 +295,7 @@ theorem recenter_buf (b : (H.event i).RetainedBoundaryIndex)
   constructor <;> linarith [hab.1, hab.2]
 
 theorem static_chart_eq (b : (H.event i).RetainedBoundaryIndex)
-    (q : neckBuffer (R.static b).delta) :
+    (q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta) :
     (((R.static b).neck.chart q) : (H.event i).incoming.terminalRegularOpen).1 =
       chartPt R b.1.1 q.1.1 (retainedSign b * (1 + q.1.2)) (recenter_buf R b q) := by
   have := R.recenter_chart b q (recenter_buf R b q)
@@ -304,7 +304,7 @@ theorem static_chart_eq (b : (H.event i).RetainedBoundaryIndex)
   rfl
 
 theorem band_not_offTube (b : (H.event i).RetainedBoundaryIndex)
-    (q : neckBuffer (R.static b).delta) (hq : q ∈ capBandBuf (R.static b)) :
+    (q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta) (hq : q ∈ capBandBuf (R.static b)) :
     ((R.static b).neck.chart q : (H.event i).incoming.terminalRegularOpen).1 ∉
       offTubeRetained (H.event i) := by
   rintro ⟨hnt, hret⟩
@@ -373,8 +373,8 @@ theorem isCompact_band (b : (H.event i).RetainedBoundaryIndex) :
     IsCompact (band R b) :=
   (isCompact_capBandBuf (R.static b)).image (R.static b).neck.chart.continuous
 
-theorem chartPt_congr (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2) {z z' : ℝ}
-    (h : (y, z) ∈ neckBuffer (R.delta α)) (h' : (y, z') ∈ neckBuffer (R.delta α)) (hz : z = z') :
+theorem chartPt_congr (α : (H.event i).transition.trace.tubes.Index) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {z z' : ℝ}
+    (h : (y, z) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)) (h' : (y, z') ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta α)) (hz : z = z') :
     chartPt R α y z h = chartPt R α y z' h' := by
   subst hz; rfl
 
@@ -428,9 +428,9 @@ theorem cover (q : (H.stage i.succ).Carrier) :
         rw [← habs] at this
         exact (abs_le.mp this).2
       have hδ1 := one_lt_inv_delta (R.static b)
-      let x' : neckRetainedCollar (R.static b).delta :=
+      let x' : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta :=
         ⟨(y, retainedSign b * zz - 1), by linarith, by linarith⟩
-      have hx'buf : x'.1 ∈ neckBuffer (R.static b).delta := by
+      have hx'buf : x'.1 ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta := by
         have := inv_pos.mpr (R.static b).neck.delta_pos
         exact ⟨by have := x'.2.1; linarith, by have := x'.2.2; linarith⟩
       have hpt : ((R.static b).retainedPoint x').1.1 = x.1 := by
@@ -463,7 +463,7 @@ theorem cover (q : (H.stage i.succ).Carrier) :
     obtain ⟨p, hp⟩ := hb'
     have hpq : tr.presentation (tr.capping.cap b' p) = Sum.inl q := hpres _ hp.symm
     have : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
-      ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
+      ((convex_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1).isConnected ⟨0, by simp⟩)
     have hpc : IsPreconnected (tr.presentation '' range (tr.capping.cap b')) :=
       (isPreconnected_range (tr.capping.cap b').continuous).image _
         tr.presentation.continuous.continuousOn
@@ -506,16 +506,16 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem event_volume_le_compact {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem event_volume_le_compact {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (R : GeometricCutoffRecord H i parameters) :
     ∃ K : Set (H.event i).incoming.terminalRegularOpen, IsCompact K ∧
-      riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ ≤
-        riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ ≤
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
           (H.event i).terminal.metric K := by
   classical
-  have : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+  have : Fact (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3) := ⟨by simp⟩
   have hLC : LocallyPathConnectedSpace (H.stage i.castSucc).Carrier :=
-    DifferentialGeometry.Topology.ThreeManifold.Surgery.originalModel_locallyPathConnected ThreeModel (by simp [ThreeSpace])
+    DifferentialGeometry.Topology.ThreeManifold.Surgery.originalModel_locallyPathConnected DifferentialGeometry.Topology.Manifold.Background.ThreeModel (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   obtain ⟨T, hTvol, hT⟩ := offTube_image (H.event i)
   let X := (H.event i).incoming.terminalRegularOpen
   let : MeasurableSpace X := borel X
@@ -537,18 +537,18 @@ theorem event_volume_le_compact {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     rcases cover R q with ⟨z, hz, rfl⟩ | ⟨b, hb⟩
     · exact Or.inl (hT z hz)
     · exact Or.inr (mem_iUnion.mpr ⟨b, hb⟩)
-  have h1 : riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ ≤
-      riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric T +
+  have h1 : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ ≤
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric T +
         ∑' b : (H.event i).RetainedBoundaryIndex,
-          riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
             ((R.static b).inclusion '' ((R.static b).witness.collapse '' capBandDom (R.static b))) :=
     (measure_mono hcov).trans ((measure_union_le _ _).trans
       (add_le_add le_rfl (measure_iUnion_le _)))
   have h2 : ∑' b : (H.event i).RetainedBoundaryIndex,
-        riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
           ((R.static b).inclusion '' ((R.static b).witness.collapse '' capBandDom (R.static b))) ≤
       ∑' b : (H.event i).RetainedBoundaryIndex,
-        riemannianVolumeMeasure ThreeModel X (H.event i).terminal.metric (band R b) :=
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel X (H.event i).terminal.metric (band R b) :=
     tsum_le_tsum fun b => collapse_volume_le_band (R.static b)
   have hBmeas : ∀ b, MeasurableSet (band R b) := fun b =>
     (isCompact_band R b).isClosed.measurableSet
@@ -562,9 +562,9 @@ theorem event_volume_le_compact {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     intro y hy hyB
     obtain ⟨b, q, hq, rfl⟩ := mem_iUnion.mp hyB
     exact band_not_offTube R b q hq hy
-  have h3 : riemannianVolumeMeasure ThreeModel X (H.event i).terminal.metric W₁ +
-        ∑' b, riemannianVolumeMeasure ThreeModel X (H.event i).terminal.metric (band R b) =
-      riemannianVolumeMeasure ThreeModel X (H.event i).terminal.metric (W₁ ∪ B) := by
+  have h3 : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel X (H.event i).terminal.metric W₁ +
+        ∑' b, riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel X (H.event i).terminal.metric (band R b) =
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel X (H.event i).terminal.metric (W₁ ∪ B) := by
     rw [measure_union hWB hBm, measure_iUnion hdisj hBmeas]
   have hsub : W₁ ∪ B ⊆ K := by
     refine union_subset_union_left _ ?_
@@ -572,8 +572,8 @@ theorem event_volume_le_compact {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     obtain ⟨z, hz, hze⟩ := offTubeRetained_subset_old (H.event i) hy
     exact ⟨⟨z, hz⟩, Subtype.ext (by rw [(H.event i).oldTerminal_eq]; exact hze)⟩
   calc _ ≤ _ := h1
-    _ ≤ riemannianVolumeMeasure ThreeModel X (H.event i).terminal.metric W₁ +
-        ∑' b, riemannianVolumeMeasure ThreeModel X (H.event i).terminal.metric (band R b) :=
+    _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel X (H.event i).terminal.metric W₁ +
+        ∑' b, riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel X (H.event i).terminal.metric (band R b) :=
       add_le_add hTvol h2
     _ = _ := h3
     _ ≤ _ := measure_mono hsub

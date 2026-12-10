@@ -32,8 +32,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem tangentTwoJacobian_changeOfFrame (g : SmoothRiemannianMetric I M) {x : M}
     (v w : TangentSpace I x) (a b c d : ℝ) :
     tangentTwoJacobian g (a • v + b • w) (c • v + d • w) =
@@ -50,7 +50,7 @@ theorem tangentTwoJacobian_comp_complex (g : SmoothRiemannianMetric I M) {x : M}
     congr 1
     simp [Complex.real_smul, Complex.re_add_im]
   rw [hv (A 1), hv (A Complex.I), tangentTwoJacobian_changeOfFrame,
-    DifferentialGeometry.Geometry.complex_linearMap_det]
+    DifferentialGeometry.Analysis.LinearAlgebra.complex_linearMap_det]
   simp only [ContinuousLinearMap.coe_coe, mul_comm]
 
 set_option backward.isDefEq.respectTransparency false in

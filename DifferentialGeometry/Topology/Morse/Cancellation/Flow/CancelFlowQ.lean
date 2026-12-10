@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
 public import DifferentialGeometry.Analysis.ODE.Linear
 
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
+
 @[expose] public section
 
 open Set Filter
@@ -10,10 +12,10 @@ open Set Filter
 namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -38,8 +40,8 @@ theorem qNormProductSq_eq_uq (y : Fin n → ℝ) : c.qNormProductSq y = uq c.d.h
   unfold qNormProductSq; rw [norm_negPart_sq c.d.hk c.hkq]
 
 theorem continuous_qNormProductSq : Continuous c.qNormProductSq :=
-  ((ModelField.negPartL c.d.hk).continuous.norm.pow 2).mul
-    ((ModelField.posPartL c.d.hk).continuous.norm.pow 2)
+  ((Morse.Strip.Foundations.negPartL c.d.hk).continuous.norm.pow 2).mul
+    ((Morse.Strip.Foundations.posPartL c.d.hk).continuous.norm.pow 2)
 
 def rζ (y : Fin n → ℝ) : ℝ := -c.ε₂ + Real.sqrt (c.ε₂ ^ 2 + c.qNormProductSq y)
 
@@ -128,7 +130,7 @@ theorem continuousAt_ζhat (y : Fin n → ℝ) : ContinuousAt c.ζhat y := by
     have : Tendsto (fun z => Real.sqrt (c.rζ z)) (𝓝 y) (𝓝 (Real.sqrt (c.rζ y))) :=
       (c.continuous_rζ.sqrt).continuousAt
     rwa [c.rζ_eq_zero_of_qNormProductSq_eq_zero hQ, Real.sqrt_zero] at this
-  · have hcont : Continuous (posPart c.d.hk) := (ModelField.posPartL c.d.hk).continuous
+  · have hcont : Continuous (posPart c.d.hk) := (Morse.Strip.Foundations.posPartL c.d.hk).continuous
     have h1 : ContinuousAt (fun z => Real.sqrt (c.rζ z) * ‖posPart c.d.hk z‖⁻¹) y :=
       (c.continuous_rζ.sqrt).continuousAt.mul
         ((hcont.norm.continuousAt).inv₀ (norm_ne_zero_iff.2 hv))
@@ -363,7 +365,7 @@ theorem qTransverseWeight_eq_zero_of_σ_uq_nonpos {y : Fin n → ℝ} (hy : mors
   k.qTransverseWeight_of_notMem fun hT => absurd (c.σ_uq_pos_of_mem_orientedChartTube hy hT) (not_lt.2 h)
 
 theorem qCancellationField_eq (y : Fin n → ℝ) :
-    k.qCancellationField y = (1 - 2 * k.qReversalWeight y) • ModelField.modelField c.d.k c.d.r₀ y + k.qPerturbationField y +
+    k.qCancellationField y = (1 - 2 * k.qReversalWeight y) • Morse.Strip.Foundations.modelField c.d.k c.d.r₀ y + k.qPerturbationField y +
       (2 * (c.lam * k.qTransverseWeight y)) • c.qRestrictedTransverseField y := by
   classical
   unfold qCancellationField
@@ -376,7 +378,7 @@ theorem qCancellationField_eq (y : Fin n → ℝ) :
     module
 
 def qDampingCoefficient (y : Fin n → ℝ) : ℝ :=
-  ModelField.theta c.d.r₀ y * (1 - 2 * k.qReversalWeight y) +
+  Morse.Strip.Foundations.theta c.d.r₀ y * (1 - 2 * k.qReversalWeight y) +
     2 * (c.lam * k.qTransverseWeight y) * (c.κ (c.d.χ y) * c.bq y)
 
 theorem qPerturbationField_eq (y : Fin n → ℝ) : k.qPerturbationField y =
@@ -386,24 +388,24 @@ theorem posPart_qCancellationField {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 <
     posPart c.d.hk (k.qCancellationField y) = (-k.qDampingCoefficient y) • posPart c.d.hk y := by
   classical
   rw [k.qCancellationField_eq]
-  simp only [← ModelField.posPartL_apply]
+  simp only [← Morse.Strip.Foundations.posPartL_apply]
   simp only [ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
-  simp only [ModelField.posPartL_apply, ModelField.posPart_modelField]
+  simp only [Morse.Strip.Foundations.posPartL_apply, Morse.Strip.Foundations.posPart_modelField]
   rw [k.qPerturbationField_eq]
-  simp only [← ModelField.posPartL_apply]
+  simp only [← Morse.Strip.Foundations.posPartL_apply]
   simp only [ContinuousLinearMap.map_smul]
-  simp only [ModelField.posPartL_apply, c.posPart_e₀', smul_zero, add_zero]
+  simp only [Morse.Strip.Foundations.posPartL_apply, c.posPart_e₀', smul_zero, add_zero]
   by_cases hT : c.d.χ y ∈ c.orientedChartTube
   · rw [c.posPart_qRestrictedTransverseField_of_mem hy hT]
     simp only [qDampingCoefficient]
     module
-  · rw [c.qRestrictedTransverseField_of_notMem hT, CancelModel.posPart_zero, smul_zero]
+  · rw [c.qRestrictedTransverseField_of_notMem hT, Morse.Cancellation.Setup.posPart_zero, smul_zero]
     simp only [qDampingCoefficient, k.qTransverseWeight_of_notMem hT]
     module
 
 theorem uq_qCancellationField {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 * c.ε) :
     uq c.d.hk c.hkq (k.qCancellationField y) =
-      ModelField.theta c.d.r₀ y * uq c.d.hk c.hkq y * (1 - 2 * k.qReversalWeight y) -
+      Morse.Strip.Foundations.theta c.d.r₀ y * uq c.d.hk c.hkq y * (1 - 2 * k.qReversalWeight y) -
         c.σ * c.m' * (βq c.d.hk c.hkq k.δ k.τ c.σ y * ψq c.d.hk c.hkq c.uA c.uB y) +
         2 * (c.lam * k.qTransverseWeight y) * ((-(c.κ (c.d.χ y) * c.bq' y)) * uq c.d.hk c.hkq y) := by
   classical
@@ -415,7 +417,7 @@ theorem uq_qCancellationField {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 * 
 
 theorem qDampingCoefficient_pos {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 * c.ε) : 0 < k.qDampingCoefficient y := by
   classical
-  have hθ := ModelField.theta_pos c.d.hr₀ y
+  have hθ := Morse.Strip.Foundations.theta_pos c.d.hr₀ y
   have hlam := c.lam_pos
   unfold qDampingCoefficient
   by_cases hT : c.d.χ y ∈ c.orientedChartTube
@@ -437,7 +439,7 @@ theorem qDampingCoefficient_pos {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 
     have hB0 := k.qTransverseWeight_nonneg y
     have hlm := c.lam_mul
     rcases le_or_gt (k.qReversalWeight y) (1 / 2) with hCle | hCgt
-    · have h1 : 0 ≤ (1 - 2 * k.qReversalWeight y) * ModelField.theta c.d.r₀ y := by
+    · have h1 : 0 ≤ (1 - 2 * k.qReversalWeight y) * Morse.Strip.Foundations.theta c.d.r₀ y := by
         apply mul_nonneg _ hθ.le; linarith
       have h2 : 0 ≤ 2 * (c.lam * k.qTransverseWeight y) * (c.κ (c.d.χ y) * c.bq y) := by positivity
       rcases lt_or_eq_of_le h1 with h1 | h1
@@ -453,17 +455,17 @@ theorem qDampingCoefficient_pos {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 
     · have hBc1 : k.qTransverseWeight y = 1 :=
         k.qTransverseWeight_eq_one_of_qReversalWeight_ne_zero (by intro h; rw [h] at hCgt; linarith)
       rw [hBc1]
-      have h6 : (2 * k.qReversalWeight y - 1) * (ModelField.theta c.d.r₀ y * morseNorm n y ^ 2) ≤ 1 * 1 :=
+      have h6 : (2 * k.qReversalWeight y - 1) * (Morse.Strip.Foundations.theta c.d.r₀ y * morseNorm n y ^ 2) ≤ 1 * 1 :=
         mul_le_mul (by linarith) hθy (by positivity) (by norm_num)
       have h7 : 2 * c.lam * 1 * (2 * (c.ε₂ - c.η)) ≤
           2 * c.lam * c.κ (c.d.χ y) * ‖negPart c.d.hk y‖ ^ 2 :=
         mul_le_mul (mul_le_mul_of_nonneg_left hκ (by positivity)) hu2
           (by linarith [c.ε₂_sub_η_pos]) (by positivity)
-      have key : 0 < (ModelField.theta c.d.r₀ y * (1 - 2 * k.qReversalWeight y) +
+      have key : 0 < (Morse.Strip.Foundations.theta c.d.r₀ y * (1 - 2 * k.qReversalWeight y) +
           2 * (c.lam * 1) * (c.κ (c.d.χ y) * c.bq y)) * morseNorm n y ^ 2 := by
-        have e : (ModelField.theta c.d.r₀ y * (1 - 2 * k.qReversalWeight y) +
+        have e : (Morse.Strip.Foundations.theta c.d.r₀ y * (1 - 2 * k.qReversalWeight y) +
             2 * (c.lam * 1) * (c.κ (c.d.χ y) * c.bq y)) * morseNorm n y ^ 2 =
-            -((2 * k.qReversalWeight y - 1) * (ModelField.theta c.d.r₀ y * morseNorm n y ^ 2)) +
+            -((2 * k.qReversalWeight y - 1) * (Morse.Strip.Foundations.theta c.d.r₀ y * morseNorm n y ^ 2)) +
               2 * c.lam * c.κ (c.d.χ y) * (c.bq y * morseNorm n y ^ 2) := by ring
         rw [e, hb']
         linarith
@@ -472,10 +474,10 @@ theorem qDampingCoefficient_pos {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 
     simp only [mul_zero, zero_mul, sub_zero, mul_one, add_zero]
     exact hθ
 
-theorem qDampingCoefficient_le {Kθ : ℝ} {y : Fin n → ℝ} (hθ : ModelField.theta c.d.r₀ y ≤ Kθ) :
+theorem qDampingCoefficient_le {Kθ : ℝ} {y : Fin n → ℝ} (hθ : Morse.Strip.Foundations.theta c.d.r₀ y ≤ Kθ) :
     k.qDampingCoefficient y ≤ Kθ + 4 * c.lam := by
   unfold qDampingCoefficient
-  have h1 := ModelField.theta_pos c.d.hr₀ y
+  have h1 := Morse.Strip.Foundations.theta_pos c.d.hr₀ y
   have hC0 := k.qReversalWeight_nonneg y
   have hB0 := k.qTransverseWeight_nonneg y
   have hB1 := k.qTransverseWeight_le_one y
@@ -484,7 +486,7 @@ theorem qDampingCoefficient_le {Kθ : ℝ} {y : Fin n → ℝ} (hθ : ModelField
   have hb0 := c.bq_nonneg y
   have hb1 := c.bq_le_one y
   have hlam := c.lam_pos
-  have e1 : ModelField.theta c.d.r₀ y * (1 - 2 * k.qReversalWeight y) ≤ Kθ := by nlinarith
+  have e1 : Morse.Strip.Foundations.theta c.d.r₀ y * (1 - 2 * k.qReversalWeight y) ≤ Kθ := by nlinarith
   have e2 : c.κ (c.d.χ y) * c.bq y ≤ 2 := by nlinarith
   have e3 : 2 * (c.lam * k.qTransverseWeight y) * (c.κ (c.d.χ y) * c.bq y) ≤ 2 * c.lam * 2 := by
     have : 2 * (c.lam * k.qTransverseWeight y) ≤ 2 * c.lam := by nlinarith
@@ -571,8 +573,8 @@ include hy hb
 
 theorem hasDerivAt_posPart_qCancellationField {t : ℝ} (ht : t ∈ Icc t₀ t₁) :
     HasDerivAt (fun s => posPart c.d.hk (y s)) ((-k.qDampingCoefficient (y t)) • posPart c.d.hk (y t)) t := by
-  have := (ModelField.posPartL c.d.hk).hasFDerivAt.comp_hasDerivAt t (hy t ht)
-  rw [ModelField.posPartL_apply, k.posPart_qCancellationField (hb t ht)] at this
+  have := (Morse.Strip.Foundations.posPartL c.d.hk).hasFDerivAt.comp_hasDerivAt t (hy t ht)
+  rw [Morse.Strip.Foundations.posPartL_apply, k.posPart_qCancellationField (hb t ht)] at this
   exact this
 
 theorem hasDerivAt_normSq_posPart_qCancellationField {t : ℝ} (ht : t ∈ Icc t₀ t₁) :
@@ -587,7 +589,7 @@ theorem hasDerivAt_uq_qCancellationField {t : ℝ} (ht : t ∈ Icc t₀ t₁) :
     HasDerivAt (fun s => uq c.d.hk c.hkq (y s)) (uq c.d.hk c.hkq (k.qCancellationField (y t))) t := by
   have hk1 : c.d.k = 1 := c.hkq
   exact hasDerivAt_pi.1 (hy t ht)
-    (DifferentialGeometry.Topology.Morse.CellAttachment.negIdx c.d.hk ⟨0, by omega⟩)
+    (DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negIdx c.d.hk ⟨0, by omega⟩)
 
 theorem hasDerivAt_qNormProductSq_qCancellationField {t : ℝ} (ht : t ∈ Icc t₀ t₁) :
     HasDerivAt (fun s => c.qNormProductSq (y s)) (k.qNormProductRate (y t)) t := by
@@ -610,7 +612,7 @@ theorem antitoneOn_qNormProductSq_qCancellationField (hσ : ∀ s ∈ Icc t₀ t
   antitoneOn_Icc_of_hasDerivAt_nonpos (fun _ ht => k.hasDerivAt_qNormProductSq_qCancellationField hy hb ht)
     fun t ht => k.qNormProductRate_nonpos (hσ t ht)
 
-theorem σ_uq_nonpos_qCancellationField {Kθ : ℝ} (hθ : ∀ s ∈ Icc t₀ t₁, ModelField.theta c.d.r₀ (y s) ≤ Kθ)
+theorem σ_uq_nonpos_qCancellationField {Kθ : ℝ} (hθ : ∀ s ∈ Icc t₀ t₁, Morse.Strip.Foundations.theta c.d.r₀ (y s) ≤ Kθ)
     (h0 : c.σ * uq c.d.hk c.hkq (y t₀) ≤ 0) :
     ∀ s ∈ Icc t₀ t₁, c.σ * uq c.d.hk c.hkq (y s) ≤ 0 := by
   refine nonpos_of_deriv_le_mul (h := fun s => c.σ * uq c.d.hk c.hkq (y s))
@@ -619,7 +621,7 @@ theorem σ_uq_nonpos_qCancellationField {Kθ : ℝ} (hθ : ∀ s ∈ Icc t₀ t�
   rw [k.uq_qCancellationField (hb t ht)]
   have hσ2 := c.σ_sq
   set u := uq c.d.hk c.hkq (y t) with hu
-  set θ := ModelField.theta c.d.r₀ (y t) with hθdef
+  set θ := Morse.Strip.Foundations.theta c.d.r₀ (y t) with hθdef
   set βψ := βq c.d.hk c.hkq k.δ k.τ c.σ (y t) * ψq c.d.hk c.hkq c.uA c.uB (y t) with hβψ
   set B := k.qTransverseWeight (y t)
   set C := k.qReversalWeight (y t)
@@ -628,7 +630,7 @@ theorem σ_uq_nonpos_qCancellationField {Kθ : ℝ} (hθ : ∀ s ∈ Icc t₀ t�
       θ * (c.σ * u) * (1 - 2 * C) - c.m' * βψ - 2 * (c.lam * B) * κb * (c.σ * u) := by
     linear_combination (-(c.m' * βψ)) * hσ2
   rw [e]
-  have hθ0 : 0 < θ := ModelField.theta_pos c.d.hr₀ _
+  have hθ0 : 0 < θ := Morse.Strip.Foundations.theta_pos c.d.hr₀ _
   have hC0 := k.qReversalWeight_nonneg (y t)
   have h1 : θ * (c.σ * u) * (1 - 2 * C) ≤ θ * (c.σ * u) :=
     mul_le_of_le_one_right (mul_nonneg hθ0.le hpos) (by linarith)
@@ -642,7 +644,7 @@ theorem σ_uq_nonpos_qCancellationField {Kθ : ℝ} (hθ : ∀ s ∈ Icc t₀ t�
   linarith
 
 theorem exists_smul_posPart_qCancellationField {Kθ : ℝ}
-    (hθ : ∀ s ∈ Icc t₀ t₁, ModelField.theta c.d.r₀ (y s) ≤ Kθ) :
+    (hθ : ∀ s ∈ Icc t₀ t₁, Morse.Strip.Foundations.theta c.d.r₀ (y s) ≤ Kθ) :
     ∀ s ∈ Icc t₀ t₁, ∃ m : ℝ, 0 < m ∧ posPart c.d.hk (y s) = m • posPart c.d.hk (y t₀) := by
   let v : ℝ → EuclideanSpace ℝ (Fin (n - c.d.k)) := fun s => posPart c.d.hk (y s)
   have hv : ∀ t ∈ Icc t₀ t₁, HasDerivAt v ((-k.qDampingCoefficient (y t)) • v t) t := by
@@ -673,7 +675,7 @@ theorem exists_smul_posPart_qCancellationField {Kθ : ℝ}
     exact ⟨m, hm, hvm⟩
 
 theorem exists_smul_ζhat_qCancellationField {Kθ : ℝ}
-    (hθ : ∀ s ∈ Icc t₀ t₁, ModelField.theta c.d.r₀ (y s) ≤ Kθ)
+    (hθ : ∀ s ∈ Icc t₀ t₁, Morse.Strip.Foundations.theta c.d.r₀ (y s) ≤ Kθ)
     (hσ : ∀ s ∈ Icc t₀ t₁, 0 ≤ c.σ * uq c.d.hk c.hkq (y s)) :
     ∀ s ∈ Icc t₀ t₁, ∃ a : ℝ, 0 ≤ a ∧ a ≤ 1 ∧ c.ζhat (y s) = a • c.ζhat (y t₀) ∧
       (c.qNormProductSq (y s) < c.qNormProductSq (y t₀) → 0 < c.qNormProductSq (y t₀) → a < 1) := by
@@ -715,7 +717,7 @@ theorem exists_smul_ζhat_qCancellationField {Kθ : ℝ}
         exact Real.sqrt_lt_sqrt hr0 (c.rζ_lt_of_qNormProductSq_lt hlt)
 
 theorem qAxialDefect_le_qCancellationField (hk : k.Good) {Kθ : ℝ}
-    (hθ : ∀ s ∈ Icc t₀ t₁, ModelField.theta c.d.r₀ (y s) ≤ Kθ)
+    (hθ : ∀ s ∈ Icc t₀ t₁, Morse.Strip.Foundations.theta c.d.r₀ (y s) ≤ Kθ)
     (hσ : ∀ s ∈ Icc t₀ t₁, 0 ≤ c.σ * uq c.d.hk c.hkq (y s)) (hQ : c.qNormProductSq (y t₀) ≤ k.qNormProductBound) :
     ∀ s ∈ Icc t₀ t₁, c.qAxialDefect (y s) ≤ c.qAxialDefect (y t₀) := by
   intro s hs
@@ -727,7 +729,7 @@ theorem qAxialDefect_le_qCancellationField (hk : k.Good) {Kθ : ℝ}
   · exact hk.sheetAxialDefect_smul_le (k.norm_ζhat_lt_δ''_of_qNormProductSq_le hk hQ) h ha1
 
 theorem qAxialDefect_lt_qCancellationField (hk : k.Good) {Kθ : ℝ}
-    (hθ : ∀ s ∈ Icc t₀ t₁, ModelField.theta c.d.r₀ (y s) ≤ Kθ)
+    (hθ : ∀ s ∈ Icc t₀ t₁, Morse.Strip.Foundations.theta c.d.r₀ (y s) ≤ Kθ)
     (hσ : ∀ s ∈ Icc t₀ t₁, 0 ≤ c.σ * uq c.d.hk c.hkq (y s)) (hQ : c.qNormProductSq (y t₀) ≤ k.qNormProductBound)
     (hQ0 : 0 < c.qNormProductSq (y t₀)) {s : ℝ} (hs : s ∈ Icc t₀ t₁) (hlt : c.qNormProductSq (y s) < c.qNormProductSq (y t₀)) :
     c.qAxialDefect (y s) < c.qAxialDefect (y t₀) := by
@@ -976,11 +978,11 @@ theorem σ_uq_qCancellationField_neg_axis {y : Fin n → ℝ} (hy : morseNorm n 
   have hb' : c.bq' y = 0 := by unfold bq'; rw [hv, norm_zero]; simp
   rw [hb', mul_zero, neg_zero, zero_mul, mul_zero, add_zero]
   have hσ2 := c.σ_sq
-  have hθ := ModelField.theta_pos c.d.hr₀ y
+  have hθ := Morse.Strip.Foundations.theta_pos c.d.hr₀ y
   have hm := c.hm_q y
   have hm0 := c.m'_pos
   set u := uq c.d.hk c.hkq y with hu
-  set θ := ModelField.theta c.d.r₀ y with hθdef
+  set θ := Morse.Strip.Foundations.theta c.d.r₀ y with hθdef
   set βψ := βq c.d.hk c.hkq k.δ k.τ c.σ y * ψq c.d.hk c.hkq c.uA c.uB y with hβψ
   have e : c.σ * (θ * u * (1 - 2 * k.qReversalWeight y) - c.σ * c.m' * βψ) =
       θ * (c.σ * u) * (1 - 2 * k.qReversalWeight y) - c.m' * βψ := by

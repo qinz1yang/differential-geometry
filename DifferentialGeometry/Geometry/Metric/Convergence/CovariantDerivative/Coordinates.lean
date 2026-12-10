@@ -6,20 +6,19 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -36,10 +35,10 @@ theorem metricCovDeriv_succ_apply_section
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) (slots : Fin (a + 2) → TangentSpace I x) :
     metricCovDeriv (I := I) h gRef (a + 1) x (Fin.cons (X x) slots) =
-      Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (a + 2) (leviCivitaConnection (I := I) gRef) X
         (metricCovDeriv (I := I) h gRef a) x slots := by
-  rw [metricCovDeriv_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
+  rw [metricCovDeriv_succ, metricCovDerivStep_apply, TensorNabla.Iterated.totalNabla0SFun_apply_section]
 
 omit [IsManifold I 1 M] in
 omit [I.Boundaryless] in
@@ -49,10 +48,10 @@ theorem metricCovDeriv_succ_component_coordFrame
     (I0 : Fin (a + 3) → CoordinateIdx (𝕜 := Real) E) :
     component0S (I := I) (coordinateFrameAtToBasis (I := I) x)
         (metricCovDeriv (I := I) h gRef (a + 1) x) I0 =
-      coordDeriv0SAt (I := I) (coordinateFrameAt (I := I) x (I0 0)) x
+      NablaComponents.coordDeriv0SAt (I := I) (coordinateFrameAt (I := I) x (I0 0)) x
           (metricCovDeriv (I := I) h gRef a) (Fin.tail I0)
         - ∑ p : Fin (a + 2), ∑ k : CoordinateIdx (𝕜 := Real) E,
-            christoffelAlongInFrame (leviCivitaConnection (I := I) gRef)
+            Connection.christoffelAlongInFrame (leviCivitaConnection (I := I) gRef)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x
               (coordinateFrameAt (I := I) x (I0 0) x) (Fin.tail I0 p) k *
@@ -76,19 +75,19 @@ theorem metricCovDeriv_succ_component_coordFrame
     · rw [Fin.cons_zero, hsecx (I0 0)]
     · rw [Fin.cons_succ]; rfl
   have hcd :
-      coordDeriv0SAt (I := I) (fun y : M => sec (I0 0) y) x
+      NablaComponents.coordDeriv0SAt (I := I) (fun y : M => sec (I0 0) y) x
           (fun y : M => metricCovDeriv (I := I) h gRef a y) (Fin.tail I0) =
-        coordDeriv0SAt (I := I) (coordinateFrameAt (I := I) x (I0 0)) x
+        NablaComponents.coordDeriv0SAt (I := I) (coordinateFrameAt (I := I) x (I0 0)) x
           (metricCovDeriv (I := I) h gRef a) (Fin.tail I0) := by
-    simp only [coordDeriv0SAt]
+    simp only [NablaComponents.coordDeriv0SAt]
     rw [hsecx (I0 0)]
   rw [hslots,
     metricCovDeriv_succ_apply_section (I := I) h gRef a (sec (I0 0)) x
       (fun p : Fin (a + 2) => coordinateFrameAt (I := I) x (Fin.tail I0 p) x),
-    nabla0SFun_eval_coordFrame (I := I) (leviCivitaConnection (I := I) gRef)
+    NablaComponents.nabla0SFun_eval_coordFrame (I := I) (leviCivitaConnection (I := I) gRef)
       (sec (I0 0)) (metricCovDeriv (I := I) h gRef a) x (Fin.tail I0)]
   simp only [hsecx]
   rw [hcd]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

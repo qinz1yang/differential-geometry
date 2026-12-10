@@ -12,7 +12,7 @@ open scoped ENNReal ContDiff Manifold
 
 namespace DifferentialGeometry.Analysis.Sobolev.Chart
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

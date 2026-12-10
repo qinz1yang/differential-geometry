@@ -63,6 +63,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypRadii
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -72,9 +74,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+
 
 theorem hyp_gap_bound {τ e X Y : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he0 : 0 < e) (he : 2 * e ≤ τ)
     (hY0 : 0 ≤ Y) (hY : 64 * Y ≤ τ * (1 - τ ^ 2)) (hX1 : X < 1)
@@ -378,7 +380,7 @@ theorem cofMin_pos : 0 < cofMin σ := by
 
 omit h in
 theorem sinMin_pos : 0 < sinMin σ :=
-  lt_min (Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (Geometry.Euclidean.EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
+  lt_min (Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (Geometry.Euclidean.EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
 
 omit h in
 theorem sinMin_le_one' : sinMin σ ≤ 1 := le_trans (min_le_left _ _) (_root_.Real.sin_le_one _)
@@ -470,7 +472,7 @@ theorem hypLayout_params :
   have hc2 := layoutScale_le_cof_two h
   have ho := outerEnd_pos h
   have hτ3 := tauThree_pos h
-  have hsin1 := Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
+  have hsin1 := Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
   have hsin1' := _root_.Real.sin_le_one σ.θ₁
   have hsin2' := _root_.Real.sin_le_one σ.θ₂
   have hsin2 := Geometry.Euclidean.EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
@@ -508,12 +510,12 @@ theorem normSq_tauTwo_ne_one : normSq (tauTwo σ : ℂ) ≠ 1 := by
   nlinarith only [tauTwo_pos h, tauTwo_lt_one (σ := σ)]
 
 theorem norm_pChart_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖pChart σ z‖ < 1 :=
-  DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one (norm_rotTwo_lt_one h hz)
+  DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one (CompactFoldHypShape.norm_rotTwo_lt_one h hz)
 
 theorem rotTwo_eq_mob_pChart {z : ℂ} (hz : ‖z‖ < 1) :
     σ.rotTwo z = Complex.diskMoebius (-(tauTwo σ : ℂ)) (pChart σ z) := by
-  rw [pChart, ← mobInv_eq_mob_neg, mobInv_mob (normSq_tauTwo_ne_one h)
-    (one_sub_conj_mul_ne_zero (tauTwo_norm_lt_one h) (norm_rotTwo_lt_one h hz))]
+  rw [pChart, ← CompactFoldHypTriangle.mobInv_eq_mob_neg, mobInv_mob (normSq_tauTwo_ne_one h)
+    (one_sub_conj_mul_ne_zero (tauTwo_norm_lt_one h) (CompactFoldHypShape.norm_rotTwo_lt_one h hz))]
 
 theorem hd_one_eq_pChart {z : ℂ} (hz : ‖z‖ < 1) :
     hd σ 1 z = ‖Complex.diskMoebius (-(tauTwo σ : ℂ)) (pChart σ z)‖ := by
@@ -540,8 +542,8 @@ theorem sideOneTwo_comp :
 theorem mob_sideOneTwo_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
     Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z) = Complex.diskMoebius (tauOne σ : ℂ) (pChart σ z) := by
   have hZ := norm_pChart_lt_one h hz
-  have ht0 := sideOneTwo_pos h
-  have ht1 := sideOneTwo_lt_one h
+  have ht0 := CompactFoldHypShape.sideOneTwo_pos h
+  have ht1 := CompactFoldHypShape.sideOneTwo_lt_one h
   have h20 := tauTwo_pos h
   have h21 := tauTwo_lt_one (σ := σ)
   have hab : 1 - CompactShape.sphTOneTwo σ * tauTwo σ ≠ 0 := by nlinarith only [ht0, ht1, h20, h21]
@@ -573,39 +575,39 @@ theorem mob_sideOneTwo_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem hd_zero_eq_pChart {z : ℂ} (hz : ‖z‖ < 1) :
     hd σ 0 z = ‖Complex.diskMoebius (tauOne σ : ℂ) (pChart σ z)‖ := by
-  rw [← norm_rotOne_eq_hd h, rotOne_eq_mob_rotTwo h hz, norm_mul, Complex.norm_neg_exp_ofReal_mul_I, one_mul,
+  rw [← norm_rotOne_eq_hd h, CompactFoldHypShape.rotOne_eq_mob_rotTwo h hz, norm_mul, Complex.norm_neg_exp_ofReal_mul_I, one_mul,
     mob_sideOneTwo_rotTwo h hz]
 
 theorem re_mob_tauOne_pChart_nonpos {z : ℂ} (hz : z ∈ σ.triangle) :
     (Complex.diskMoebius (tauOne σ : ℂ) (pChart σ z)).re ≤ 0 := by
-  have hz1 := norm_lt_one_of_mem h hz
-  have hs := sector_one h hz
-  have hr := Complex.re_exp_neg_mul_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
-  rw [exp_neg_mul_rotOne h hz1, mob_sideOneTwo_rotTwo h hz1, neg_re] at hr
+  have hz1 := CompactFoldHypShape.norm_lt_one_of_mem h hz
+  have hs := CompactFoldHypShape.sector_one h hz
+  have hr := Complex.re_exp_neg_mul_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
+  rw [CompactFoldHypShape.exp_neg_mul_rotOne h hz1, mob_sideOneTwo_rotTwo h hz1, neg_re] at hr
   linarith only [hr]
 
 theorem re_mob_neg_tauTwo_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (Complex.diskMoebius (-(tauTwo σ : ℂ)) (pChart σ z)).re := by
-  have hz1 := norm_lt_one_of_mem h hz
-  have hs := sector_two h hz
+  have hz1 := CompactFoldHypShape.norm_lt_one_of_mem h hz
+  have hs := CompactFoldHypShape.sector_two h hz
   rw [← rotTwo_eq_mob_pChart h hz1]
   exact Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
 
 theorem im_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (pChart σ z).im := by
-  have hz1 := norm_lt_one_of_mem h hz
-  have hW := norm_rotTwo_lt_one h hz1
+  have hz1 := CompactFoldHypShape.norm_lt_one_of_mem h hz
+  have hW := CompactFoldHypShape.norm_rotTwo_lt_one h hz1
   have e := Complex.diskMoebius_im_ofReal_mul_normSq (tauTwo σ) (σ.rotTwo z)
   have hN : 0 < normSq (1 - (tauTwo σ : ℂ) * σ.rotTwo z) :=
     normSq_pos.2 (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero (tauTwo_pos h) tauTwo_lt_one hW)
   have hq : 0 ≤ 1 - tauTwo σ ^ 2 := by nlinarith only [tauTwo_pos h, tauTwo_lt_one (σ := σ)]
-  have hi := (sector_two h hz).1
+  have hi := (CompactFoldHypShape.sector_two h hz).1
   have : 0 ≤ (pChart σ z).im * normSq (1 - (tauTwo σ : ℂ) * σ.rotTwo z) := by
     rw [pChart, e]; exact mul_nonneg hq hi
   exact (mul_nonneg_iff_of_pos_right hN).1 this
 
 theorem lensCoord_eq_pChart {z : ℂ} (hz : ‖z‖ < 1) :
     lensCoord σ z = 2 * (pChart σ z).im / (1 - normSq (pChart σ z)) :=
-  (Complex.im_diskMoebius_div_one_sub_normSq (tauTwo_pos h) tauTwo_lt_one (norm_rotTwo_lt_one h hz)).symm
+  (Complex.im_diskMoebius_div_one_sub_normSq (tauTwo_pos h) tauTwo_lt_one (CompactFoldHypShape.norm_rotTwo_lt_one h hz)).symm
 
 theorem coreUnit_pos : 0 < coreUnit σ := by
   have := layoutScale_pos h
@@ -632,7 +634,7 @@ theorem coreUnit_small : 1024 * coreUnit σ ≤ 1 := by
 theorem coreUnit_le_sin_one : 1024 * coreUnit σ ≤ tauOne σ * Real.sin σ.θ₁ := by
   have h1 := layoutScale_le_sin_one h
   have h2 := mul_le_mul_of_nonneg_right (tauMin_le_one (σ := σ))
-    (Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)).le
+    (Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)).le
   unfold coreUnit; linarith only [h1, h2]
 
 theorem coreUnit_le_sin_two : 1024 * coreUnit σ ≤ tauTwo σ * Real.sin σ.θ₂ := by
@@ -665,7 +667,7 @@ theorem pChart_small {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -coreUnit σ ≤ c
     (h1 : -coreUnit σ ≤ canon σ 1 z) (hl : lensCoord σ z ≤ 32 * coreUnit σ) :
     |(pChart σ z).re| ≤ 2 * coreUnit σ ∧ 0 ≤ (pChart σ z).im ∧
       (pChart σ z).im ≤ 16 * coreUnit σ := by
-  have hz1 := norm_lt_one_of_mem h hz
+  have hz1 := CompactFoldHypShape.norm_lt_one_of_mem h hz
   have hZ := norm_pChart_lt_one h hz1
   have hu := coreUnit_pos h
   have hY0 := im_pChart_nonneg h hz
@@ -708,7 +710,7 @@ theorem canon_one_le_norm_pChart {z : ℂ} (hz : ‖z‖ < 1) : canon σ 1 z ≤
 
 theorem norm_ge_of_pChart {z : ℂ} (hz : z ∈ σ.triangle) :
     tauThree σ - ‖pChart σ z‖ ≤ ‖z‖ := by
-  have hz1 := norm_lt_one_of_mem h hz
+  have hz1 := CompactFoldHypShape.norm_lt_one_of_mem h hz
   have hs := canon_zero_add_two_nonneg h hz
   have hc := canon_zero_le_norm_pChart h hz1
   rw [canon_two_eq] at hs
@@ -719,15 +721,15 @@ theorem norm_pChartInv_aux {w : ℂ} (hw : ‖w‖ < 1) :
     ‖-(exp (-((σ.θ₂ : ℂ) * I)) * mobInv (tauTwo σ : ℂ) w)‖ < 1 := by
   rw [norm_neg, norm_mul, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
     Complex.norm_exp_ofReal_mul_I, one_mul]
-  exact norm_mobInv_lt_one (tauTwo_norm_lt_one h) hw
+  exact CompactFoldHypTriangle.norm_mobInv_lt_one (tauTwo_norm_lt_one h) hw
 
 theorem norm_pChartInv_lt_one {w : ℂ} (hw : ‖w‖ < 1) : ‖pChartInv σ w‖ < 1 :=
-  norm_mobInv_lt_one (norm_vertexTwo_lt_one h) (norm_pChartInv_aux h hw)
+  CompactFoldHypTriangle.norm_mobInv_lt_one (CompactFoldHypShape.norm_vertexTwo_lt_one h) (norm_pChartInv_aux h hw)
 
 theorem pChart_pChartInv {w : ℂ} (hw : ‖w‖ < 1) : pChart σ (pChartInv σ w) = w := by
   have hy := norm_pChartInv_aux h hw
-  rw [pChart, rotTwo_eq_mul_mob h, pChartInv, mob_mobInv (normSq_vertexTwo_ne_one h)
-    (one_add_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hy)]
+  rw [pChart, CompactFoldHypShape.rotTwo_eq_mul_mob h, pChartInv, mob_mobInv (CompactFoldHypShape.normSq_vertexTwo_ne_one h)
+    (one_add_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexTwo_lt_one h) hy)]
   rw [show -exp ((σ.θ₂ : ℂ) * I) * -(exp (-((σ.θ₂ : ℂ) * I)) * mobInv (tauTwo σ : ℂ) w) =
       (exp ((σ.θ₂ : ℂ) * I) * exp (-((σ.θ₂ : ℂ) * I))) * mobInv (tauTwo σ : ℂ) w by ring,
     Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
@@ -735,23 +737,23 @@ theorem pChart_pChartInv {w : ℂ} (hw : ‖w‖ < 1) : pChart σ (pChartInv σ 
     (one_add_conj_mul_ne_zero (tauTwo_norm_lt_one h) hw)
 
 theorem pChartInv_pChart {z : ℂ} (hz : ‖z‖ < 1) : pChartInv σ (pChart σ z) = z := by
-  have hW := norm_rotTwo_lt_one h hz
+  have hW := CompactFoldHypShape.norm_rotTwo_lt_one h hz
   rw [pChartInv, pChart, mobInv_mob (normSq_tauTwo_ne_one h)
-    (one_sub_conj_mul_ne_zero (tauTwo_norm_lt_one h) hW), exp_neg_mul_rotTwo h, neg_neg]
-  exact mobInv_mob (normSq_vertexTwo_ne_one h)
-    (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)
+    (one_sub_conj_mul_ne_zero (tauTwo_norm_lt_one h) hW), CompactFoldHypShape.exp_neg_mul_rotTwo h, neg_neg]
+  exact mobInv_mob (CompactFoldHypShape.normSq_vertexTwo_ne_one h)
+    (one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexTwo_lt_one h) hz)
 
 theorem norm_mob_pChart {p z : ℂ} (hp : ‖p‖ < 1) (hz : ‖z‖ < 1) :
     ‖Complex.diskMoebius (pChart σ p) (pChart σ z)‖ = ‖Complex.diskMoebius p z‖ := by
-  have hp' := norm_rotTwo_lt_one h hp
-  have hz' := norm_rotTwo_lt_one h hz
+  have hp' := CompactFoldHypShape.norm_rotTwo_lt_one h hp
+  have hz' := CompactFoldHypShape.norm_rotTwo_lt_one h hz
   rw [pChart, pChart, Complex.norm_diskMoebius_cocycle (normSq_tauTwo_ne_one h)
     (one_sub_conj_mul_ne_zero (tauTwo_norm_lt_one h) hp')
     (one_sub_conj_mul_ne_zero (tauTwo_norm_lt_one h) hz')
-    (one_sub_conj_mul_ne_zero hp' hz'), rotTwo_eq_mul_mob h, rotTwo_eq_mul_mob h,
+    (one_sub_conj_mul_ne_zero hp' hz'), CompactFoldHypShape.rotTwo_eq_mul_mob h, CompactFoldHypShape.rotTwo_eq_mul_mob h,
     Complex.diskMoebius_mul_mul (Complex.norm_neg_exp_ofReal_mul_I _), norm_mul, Complex.norm_neg_exp_ofReal_mul_I, one_mul]
-  have hv := norm_vertexTwo_lt_one h
-  exact Complex.norm_diskMoebius_cocycle (normSq_vertexTwo_ne_one h) (one_sub_conj_mul_ne_zero hv hp)
+  have hv := CompactFoldHypShape.norm_vertexTwo_lt_one h
+  exact Complex.norm_diskMoebius_cocycle (CompactFoldHypShape.normSq_vertexTwo_ne_one h) (one_sub_conj_mul_ne_zero hv hp)
     (one_sub_conj_mul_ne_zero hv hz) (one_sub_conj_mul_ne_zero hp hz)
 
 theorem norm_hypCoreChartCenter : ‖hypCoreChartCenter σ‖ = 12 * coreUnit σ := by
@@ -794,7 +796,7 @@ theorem window_mem_core {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -(hypLayout σ)
     (h1 : -(hypLayout σ).e ≤ canon σ 1 z) (hlo : (hypLayout σ).β ≤ lensCoord σ z)
     (hhi : lensCoord σ z ≤ (hypLayout σ).β') :
     ‖Complex.diskMoebius (hypCoreCenter σ) z‖ < hypCoreRadius σ - hypCoreMargin σ := by
-  have hz1 := norm_lt_one_of_mem h hz
+  have hz1 := CompactFoldHypShape.norm_lt_one_of_mem h hz
   have hZ := norm_pChart_lt_one h hz1
   have hu := coreUnit_pos h
   have hu1 := coreUnit_small (σ := σ)
@@ -889,7 +891,7 @@ theorem wallSide_two_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1) (hY : 0 < (pChart
   have hN2 : 0 < normSq (1 - σ.eps * conj σ.vertexTwo * z) := by
     rw [CompactShape.eps_of_hyp _ h]
     apply normSq_pos.2
-    simpa using one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz
+    simpa using one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexTwo_lt_one h) hz
   exact mul_pos him hN2
 
 omit h in
@@ -923,7 +925,7 @@ theorem wallSide_zero_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     (hX : |(pChart σ z).re| < 8 * coreUnit σ) (hY0 : 0 < (pChart σ z).im)
     (hY : (pChart σ z).im < 20 * coreUnit σ) : 0 < σ.wallSide 0 z := by
   have hZ := norm_pChart_lt_one h hz
-  have e := rotTwo_rot_im_mul_normSq h z
+  have e := CompactFoldHypShape.rotTwo_rot_im_mul_normSq h z
   have e2 := Complex.im_exp_mul_diskMoebius_neg σ.θ₂ (tauTwo σ) (pChart σ z)
   rw [← rotTwo_eq_mob_pChart h hz] at e2
   have hk := sin_bound_aux (tauTwo_pos h) tauTwo_lt_one (coreUnit_pos h) hX hY0 hY
@@ -945,10 +947,10 @@ theorem wallSide_zero_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     linarith
   have hN2 : 0 < normSq (1 - σ.vertexTwo * z) := by
     apply normSq_pos.2
-    have := one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz
+    have := one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexTwo_lt_one h) hz
     rwa [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at this
-  have ht := sideTwoThree_lt_one h
-  have ht0 := sideTwoThree_pos h
+  have ht := CompactFoldHypShape.sideTwoThree_lt_one h
+  have ht0 := CompactFoldHypShape.sideTwoThree_pos h
   have hq : 0 < 1 - CompactShape.sideTanTwo σ ^ 2 := by nlinarith only [ht0, ht]
   have h3 := mul_neg_of_neg_of_pos hneg hN2
   rw [e] at h3
@@ -958,14 +960,14 @@ theorem wallSide_one_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     (hX : |(pChart σ z).re| < 8 * coreUnit σ) (hY0 : 0 < (pChart σ z).im)
     (hY : (pChart σ z).im < 20 * coreUnit σ) : 0 < σ.wallSide 1 z := by
   have hZ := norm_pChart_lt_one h hz
-  have e := rotOne_im_mul_normSq h hz
+  have e := CompactFoldHypShape.rotOne_im_mul_normSq h hz
   have e2 := Complex.im_exp_mul_diskMoebius σ.θ₁ (tauOne σ) (pChart σ z)
-  rw [← mob_sideOneTwo_rotTwo h hz, ← rotOne_eq_mob_rotTwo h hz] at e2
+  rw [← mob_sideOneTwo_rotTwo h hz, ← CompactFoldHypShape.rotOne_eq_mob_rotTwo h hz] at e2
   have hk := sin_bound_aux (tauOne_pos h) tauOne_lt_one (coreUnit_pos h) hX hY0 hY
-    (Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (_root_.Real.sin_le_one _)
-    (Geometry.Euclidean.EuclidShape.cos_nonneg_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (Real.cos_le_one _) (coreUnit_le_sin_one h)
+    (Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (_root_.Real.sin_le_one _)
+    (Geometry.Euclidean.EuclidShape.cos_nonneg_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (Real.cos_le_one _) (coreUnit_le_sin_one h)
   have hXa : (pChart σ z).re ≤ |(pChart σ z).re| := le_abs_self _
-  have hs := Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
+  have hs := Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
   have hm : (pChart σ z).re * (1 + tauOne σ ^ 2) * Real.sin σ.θ₁ ≤
       |(pChart σ z).re| * (1 + tauOne σ ^ 2) * Real.sin σ.θ₁ :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hXa (add_nonneg zero_le_one (sq_nonneg _))) hs.le
@@ -977,9 +979,9 @@ theorem wallSide_one_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     have := mul_nonpos_of_nonpos_of_nonneg hn hN.le
     linarith
   have hN2 : 0 < normSq (1 - conj σ.vertexOne * z) :=
-    normSq_pos.2 (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)
-  have ht := sideOneThree_lt_one h
-  have ht0 := sideOneThree_pos h
+    normSq_pos.2 (one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexOne_lt_one h) hz)
+  have ht := CompactFoldHypShape.sideOneThree_lt_one h
+  have ht0 := CompactFoldHypShape.sideOneThree_pos h
   have hq : 0 < 1 - CompactShape.sideTanOne σ ^ 2 := by nlinarith only [ht0, ht]
   have h3 := mul_pos hpos hN2
   rw [e] at h3
@@ -1106,6 +1108,6 @@ theorem norm_gt_of_lensRegion {z : ℂ} (hz : z ∈ σ.triangle)
 
 end Hyp
 
-end HypFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

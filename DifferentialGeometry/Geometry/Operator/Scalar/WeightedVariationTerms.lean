@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
 
 open DifferentialGeometry.Analysis.Integration
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -15,9 +14,6 @@ namespace DifferentialGeometry.Geometry.Operator
 noncomputable section
 
 open Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
 variable {M : Type*}

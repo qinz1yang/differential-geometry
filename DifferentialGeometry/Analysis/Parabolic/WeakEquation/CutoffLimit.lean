@@ -92,7 +92,7 @@ end
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 open Filter MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -121,15 +121,15 @@ theorem integrable_and_tendsto_integral_integral_parabolic_test_residual_prod_ze
       AEStronglyMeasurable (fun t => ∫ x, χ i x * w (t, x) ∂ν t) μ)
     (hfluxSpatial : ∀ᶠ i in l, ∀ᵐ t ∂μ,
       Integrable (fun x => η t *
-        (w (t, x) * (g t).inner x (X t x) (gradientFun (g t) (χ i) x))) (ν t))
+        (w (t, x) * (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (χ i) x))) (ν t))
     (hfluxTime : ∀ᶠ i in l, Integrable (fun t => η t *
-      (∫ x, w (t, x) * (g t).inner x (X t x) (gradientFun (g t) (χ i) x) ∂ν t)) μ)
+      (∫ x, w (t, x) * (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (χ i) x) ∂ν t)) μ)
     (hfluxZero : Tendsto (fun i => ∫ t, η t *
-      (∫ x, w (t, x) * (g t).inner x (X t x) (gradientFun (g t) (χ i) x) ∂ν t) ∂μ)
+      (∫ x, w (t, x) * (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (χ i) x) ∂ν t) ∂μ)
       l (𝓝 0)) :
     let R := fun (i : ι) (t : ℝ) (x : M) => w (t, x) *
       (deriv (fun s => η s * χ i x) t +
-        (g t).inner x (X t x) (gradientFun (g t) (fun y => η t * χ i y) x))
+        (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (fun y => η t * χ i y) x))
     (∀ᶠ i in l, (∀ᵐ t ∂μ, Integrable (R i t) (ν t)) ∧
       Integrable (fun t => ∫ x, R i t x ∂ν t) μ) ∧
       Tendsto (fun i => ∫ t, ∫ x, R i t x ∂ν t ∂μ) l (𝓝 0) := by
@@ -170,7 +170,7 @@ theorem integrable_and_tendsto_integral_integral_parabolic_test_residual_prod_ze
           (∫ t, deriv η t * (∫ x, χ i x * w (t, x) ∂ν t) ∂μ) +
             ∫ t, η t *
               (∫ x, w (t, x) * (g t).inner x (X t x)
-                (gradientFun (g t) (χ i) x) ∂ν t) ∂μ := by
+                (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (χ i) x) ∂ν t) ∂μ := by
     filter_upwards [hmassSpatial, hfluxSpatial, hmassTime, hfluxTime]
       with i hiMassSpatial hiFluxSpatial hiMassTime hiFluxTime
     exact integrable_and_integral_integral_parabolic_test_residual_prod μ ν g w X η (χ i)
@@ -183,9 +183,9 @@ theorem integrable_and_tendsto_integral_integral_parabolic_test_residual_prod_ze
   have heq : (fun i =>
       (∫ t, deriv η t * (∫ x, χ i x * w (t, x) ∂ν t) ∂μ) +
         ∫ t, η t *
-          (∫ x, w (t, x) * (g t).inner x (X t x) (gradientFun (g t) (χ i) x) ∂ν t) ∂μ)
+          (∫ x, w (t, x) * (g t).inner x (X t x) (DifferentialGeometry.Geometry.Operator.gradientFun (g t) (χ i) x) ∂ν t) ∂μ)
       =ᶠ[l] (fun i => ∫ t, ∫ x, R i t x ∂ν t ∂μ) :=
     hsplit.mono fun _ hi => hi.2.2.symm
   simpa only [zero_add] using Filter.Tendsto.congr' heq hsum
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation

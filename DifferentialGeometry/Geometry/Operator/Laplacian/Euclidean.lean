@@ -10,7 +10,7 @@ public section
 noncomputable section
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry.Geometry
@@ -20,20 +20,20 @@ private lemma euclidean_chartHessian_apply
     {F : E → ℝ} {z : E} (hF : ContDiffAt ℝ 2 F z)
     (i j : Fin (Module.finrank ℝ E)) :
     chartHessianTensor (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) z F i j z =
-      fderiv ℝ (fderiv ℝ F) z (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) := by
+      fderiv ℝ (fderiv ℝ F) z (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) := by
   have hfd : DifferentiableAt ℝ (fderiv ℝ F) z :=
     (hF.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   simp only [chartHessianTensor_def, chartChristoffel_euclideanMetric,
     Pi.zero_apply, zero_mul, Finset.sum_const_zero, sub_zero,
     chartIteratedPartialDeriv_def,
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
   rw [extChartAt_model_space_eq_id]
   simp only [PartialEquiv.refl_coe, id_eq]
-  have hscalar : DifferentialGeometry.Tensor.Coordinates.scalarOnE
+  have hscalar : DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
       (I := 𝓘(ℝ, E)) z F = F := by
     funext y
-    simp [DifferentialGeometry.Tensor.Coordinates.scalarOnE_def]
+    simp [DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_def]
   rw [hscalar]
   change (fderiv ℝ (fun y => fderiv ℝ F y (chartModelBasis E j)) z)
       (chartModelBasis E i) = _
@@ -47,8 +47,8 @@ private lemma euclidean_laplacian_chart_formula
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) z z i j *
           fderiv ℝ (fderiv ℝ F) z
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) := by
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) := by
   have h := laplacian_comp_extChartAt (I := 𝓘(ℝ, E))
     (euclideanMetric (E := E)) z (mem_chart_source E z) hF
   rw [extChartAt_model_space_eq_id] at h
@@ -68,23 +68,23 @@ theorem laplacian_euclideanMetric
   let hbase : z ∈ (trivializationAt E (TangentSpace I) z).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' z
   let B : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I z) :=
-    chartBasisFamily (I := I) z hbase
+    Coordinates.Frame.chartBasisFamily (I := I) z hbase
   let GInv : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j => chartInvGramMatrix (I := I) g z z i j
-  have hB : ∀ i, B i = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+  have hB : ∀ i, B i = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
       (I := I) z i z := by
     intro i
-    exact chartBasisFamily_apply (I := I) z hbase i
-  have hB_model : ∀ i, B i = DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i := by
+    exact Coordinates.Frame.chartBasisFamily_apply (I := I) z hbase i
+  have hB_model : ∀ i, B i = DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i := by
     intro i
     rw [hB i, chartBasisVecFiber_self,
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
   have hgram : ∀ k l, g.inner z (B k) (B l) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g z z k l := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g z z k l := by
     intro k l
     rw [hB k, hB l]
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply
       (I := I) g z z k l).symm
   have hinv : MetricInverseInBasis (I := I) g z B GInv := by
     intro i j
@@ -104,7 +104,7 @@ theorem laplacian_euclideanMetric
   have htrace : LinearMap.trace ℝ (TangentSpace I z) A =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         GInv i j * H (B i) (B j) := by
-    rw [linearMap_trace_eq_sum_inv_inner_apply (I := I) g z B GInv hinv A]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.linearMap_trace_eq_sum_inv_inner_apply (I := I) g z B GInv hinv A]
     apply Finset.sum_congr rfl
     intro i _
     apply Finset.sum_congr rfl

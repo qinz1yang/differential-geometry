@@ -13,9 +13,9 @@ public section
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 
@@ -30,18 +30,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem differential_norm (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
     normSq0S g x 1 (differential1FormFun (I := I) f x) = normGradSqFun g f x := by
-  have hsharp : cotangentSharp g x (differential1FormFun (I := I) f x) = gradientFun g f x := by
-    apply tangentFlatLinear_injective g x
+  have hsharp : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp g x (differential1FormFun (I := I) f x) = gradientFun g f x := by
+    apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective g x
     ext v
-    change g.inner x (cotangentSharp g x (differential1FormFun (I := I) f x)) v =
+    change g.inner x (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp g x (differential1FormFun (I := I) f x)) v =
       g.inner x (gradientFun g f x) v
-    rw [cotangentSharp_inner, cotangentToDual_apply]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
     exact differential1FormFun_apply_eq_inner_gradientFun g f x v
-  rw [normSq0S_eq_inner, inner0S_one_eq_cotangent, cotangentInner_eq_sharp, hsharp]
+  rw [normSq0S_eq_inner, inner0S_one_eq_cotangent, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_sharp, hsharp]
   rfl
 
 private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hreg : Icc 0 T ⊆ D.regular)
     (hcomplete : RiemannianMetricComplete (S.metric 0))
     (hcurv : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc 0 T, ∀ x,
@@ -57,7 +57,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
   obtain ⟨K, hK, hcurv⟩ := hcurv
   have hslab : Icc 0 T ⊆ D.carrier := hreg.trans D.regular_subset
   let N : ℝ → M → ℝ := fun t => normGradSqFun (S.metric t) f
-  let G := flowG S
+  let G := DifferentialGeometry.Geometry.Metric.Family.flowG S
   have hNcont : ContinuousOn (fun p : ℝ × M => N p.1 p.2) (Icc 0 T ×ˢ univ) :=
     hS.smoothMetric.gradient_norm_sq_continuousOn hreg hf
   have hNspace (t : ℝ) : ContMDiff I 𝓘(ℝ, ℝ) ∞ (N t) :=
@@ -73,11 +73,11 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
     have h := Geometry.hasDerivAt_normGradSq (x := x) (t := t) S.metric (fun _ => f) (fun _ => 0)
       (S.ricci t x) ?_ ?_
     · rw [gradientFun_const, map_zero, zero_apply, mul_zero, add_zero] at h
-      simp only [hslots, SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
+      simp only [hslots, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
         metricRicciAt_apply_eq_ricciTensor, gradient_eq_gradFun] at h
       exact h
     · intro v w
-      simpa only [hslots, SolutionFamily.family_metric, SolutionFamily.ricci_apply] using metricDerivAt S hS ⟨t, hreg ht⟩ x v w
+      simpa only [hslots, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply] using metricDerivAt S hS ⟨t, hreg ht⟩ x v w
     · intro v
       simpa [mvfderiv] using hasDerivAt_const t (mvfderiv (I := I) f x v)
   have hpar (t : ℝ) (ht : t ∈ Icc 0 T) (x : M) :
@@ -90,7 +90,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
     simp only [gradient_eq_gradFun] at hbochner
     have hnonneg := normSq0S_nonneg (S.metric t) x 2
       (hessianSec (metricCov (S.metric t)) (metricCov_smooth (S.metric t)) f hf x)
-    rw [parabolicOperatorWithDrift_eq, heatOperatorWithDrift_zero_drift,
+    rw [parabolicOperatorWithDrift_eq, Family.heatOperatorWithDrift_zero_drift,
       (hderiv t ht x).hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t ht)]
     change 2 * ricciTensor (S.metric t) x _ _ -
       laplacian (leviCivitaConnection (S.metric t)) (S.metric t) (N t) x ≤ 0
@@ -100,7 +100,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
   have hL : 0 ≤ L := by dsimp [L]; positivity
   have heq := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
     (metricPDE_Icc S hS hslab (Ioo_subset_Icc_self.trans hreg))
-    (fun t ht x v => ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hcurv t ht x))
+    (fun t ht x v => DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hcurv t ht x))
   have hbound (t : ℝ) (ht : t ∈ Icc 0 T) (x : M) : N t x ≤ Real.exp (2 * L * T) * c := by
     have hmetric (v : TangentSpace I x) : (S.metric 0).inner x v v ≤
         Real.exp (2 * L * T) * (S.metric t).inner x v v := by
@@ -111,7 +111,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
       exact h.trans (mul_le_mul_of_nonneg_right
         (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2 (by positivity)))
         (DifferentialGeometry.metric_inner_self_nonneg (S.metric t) x v))
-    have hn := normSq0S_one_le_of_metric_le (S.metric 0) (S.metric t) x
+    have hn := DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_one_le_of_metric_le (S.metric 0) (S.metric t) x
       (Real.exp_pos _).le hmetric (differential1FormFun (I := I) f x)
     simpa only [differential_norm, hinitial] using hn
   have hcut := nonempty_shi_barrier_cutoff_data_of_solution S hS hT hslab
@@ -125,12 +125,12 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
       (fun x => by change normGradSqFun _ _ _ - c ≤ 0; rw [hinitial, sub_self])
       (fun t ht x => sub_le_sub_right (hbound t ht x) c) _ hcut
     intro t ht _ x
-    rw [parabolicOperatorWithDrift_eq, heatOperatorWithDrift_zero_drift,
+    rw [parabolicOperatorWithDrift_eq, Family.heatOperatorWithDrift_zero_drift,
       ((hderiv t ht x).sub_const c).hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t ht)]
     change _ - laplacian (leviCivitaConnection (S.metric t)) (S.metric t) (fun y => N t y - c) x ≤ 0
     rw [laplacian_sub_const _ _ c (fun y => (hNspace t).mdifferentiableAt (by simp))]
     have h := hpar t ht x
-    rw [parabolicOperatorWithDrift_eq, heatOperatorWithDrift_zero_drift,
+    rw [parabolicOperatorWithDrift_eq, Family.heatOperatorWithDrift_zero_drift,
       (hderiv t ht x).hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t ht)] at h
     exact h
   intro t ht x
@@ -148,7 +148,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
   simpa only [N, hinitial] using hm ⟨le_rfl, hT.le⟩ ht ht.1
 
 theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a ≤ b) (hreg : Icc a b ⊆ D.regular)
     (hcomplete : RiemannianMetricComplete (S.metric a))
     (hcurv : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a b, ∀ x,
@@ -171,7 +171,7 @@ theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative
   have hregU : Icc 0 (b - a) ⊆ (D.timeShift a).regular :=
     fun t ht => hreg (hsub t ht)
   have hc : RiemannianMetricComplete (U.metric 0) := by
-    simpa only [U, SolutionFamily.timeShift_metric, zero_add] using hcomplete
+    simpa only [U, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add] using hcomplete
   have hcurvU : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc 0 (b - a), ∀ x,
       normSq0S (U.metric t) x 4 (U.rm04 t x) ≤ K := by
     obtain ⟨K, hK, hb⟩ := hcurv
@@ -179,13 +179,13 @@ theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative
   have h := normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero U hU
     (sub_pos.mpr hab) hregU hc hcurvU (fun t ht => hRic (t + a) (hsub t ht)) hf
     (fun t ht => hharmonic (t + a) (hsub t ht))
-    (by simpa only [U, SolutionFamily.timeShift_metric, zero_add] using hinitial)
+    (by simpa only [U, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add] using hinitial)
   intro t ht x
   have htx := h (t - a) ⟨sub_nonneg.mpr ht.1, sub_le_sub_right ht.2 a⟩ x
-  simpa only [U, SolutionFamily.timeShift_metric, sub_add_cancel] using htx
+  simpa only [U, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, sub_add_cancel] using htx
 
 theorem covariantDerivative_gradFun_eq_zero_on_slab_of_harmonic_of_ricci_nonnegative
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a ≤ b) (hreg : Icc a b ⊆ D.regular)
     (hcomplete : RiemannianMetricComplete (S.metric a))
     (hcurv : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a b, ∀ x,

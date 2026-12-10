@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology DifferentialGeometry.Manifold
+open DifferentialGeometry.Manifold
 
 theorem nonempty_diffeomorph_sphereTwo_of_homeomorph {k : ℕ} (hk : k = 2) {S : Type*}
     [TopologicalSpace S] [T2Space S] [ChartedSpace (Fin k → ℝ) S]

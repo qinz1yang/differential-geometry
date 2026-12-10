@@ -17,8 +17,8 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem tendsto_of_riemannianEDistOf (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {ι : Type*} {l : Filter ι} {f : ι → M} {x : M}
     (h : ∀ ε : ℝ≥0∞, 0 < ε → ∀ᶠ i in l, riemannianEDistOf G (f i) x < ε) :

@@ -12,35 +12,35 @@ open scoped ContDiff
 namespace DifferentialGeometry.Analysis
 
 noncomputable def descendingIntervalProfile (a b x : ℝ) : ℝ :=
-  CutoffProfile.value (1 + (x - a) / (b - a))
+  Calculus.Cutoff.Profile.value (1 + (x - a) / (b - a))
 
 noncomputable def intervalPlateauProfile (a b c d x : ℝ) : ℝ :=
   descendingIntervalProfile (-b) (-a) (-x) * descendingIntervalProfile c d x
 
 theorem contDiff_descendingIntervalProfile (a b : ℝ) :
     ContDiff ℝ ∞ (descendingIntervalProfile a b) :=
-  CutoffProfile.contDiff.comp (contDiff_const.add ((contDiff_id.sub contDiff_const).div_const (b - a)))
+  Calculus.Cutoff.Profile.contDiff.comp (contDiff_const.add ((contDiff_id.sub contDiff_const).div_const (b - a)))
 
 theorem descendingIntervalProfile_mem_Icc (a b x : ℝ) :
-    descendingIntervalProfile a b x ∈ Icc 0 1 := CutoffProfile.mem_Icc _
+    descendingIntervalProfile a b x ∈ Icc 0 1 := Calculus.Cutoff.Profile.mem_Icc _
 
 theorem descendingIntervalProfile_one {a b x : ℝ} (hab : a < b) (hx : x ≤ a) :
     descendingIntervalProfile a b x = 1 := by
-  apply CutoffProfile.one_of_le_one
+  apply Calculus.Cutoff.Profile.one_of_le_one
   have : (x - a) / (b - a) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hx) (sub_pos.mpr hab).le
   linarith
 
 theorem descendingIntervalProfile_zero {a b x : ℝ} (hab : a < b) (hx : b ≤ x) :
     descendingIntervalProfile a b x = 0 := by
-  apply CutoffProfile.zero_of_two_le
+  apply Calculus.Cutoff.Profile.zero_of_two_le
   have : 1 ≤ (x - a) / (b - a) := (le_div_iff₀ (sub_pos.mpr hab)).mpr (by linarith)
   linarith
 
 theorem antitone_descendingIntervalProfile {a b : ℝ} (hab : a < b) :
     Antitone (descendingIntervalProfile a b) := by
   intro x y hxy
-  apply CutoffProfile.antitone_value
+  apply Calculus.Cutoff.Profile.antitone_value
   linarith [div_le_div_of_nonneg_right (sub_le_sub_right hxy a) (sub_pos.mpr hab).le]
 
 theorem contDiff_intervalPlateauProfile (a b c d : ℝ) :
@@ -82,7 +82,7 @@ theorem eq_one_of_mul_eq_one {u v : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) (hv : v �
 
 theorem descendingIntervalProfile_lt_one {a b x : ℝ} (hab : a < b) (hx : a < x) :
     descendingIntervalProfile a b x < 1 := by
-  apply CutoffProfile.value_lt_one
+  apply Calculus.Cutoff.Profile.value_lt_one
   have : 0 < (x - a) / (b - a) := div_pos (by linarith) (by linarith)
   linarith
 

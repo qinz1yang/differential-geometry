@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExample
 
 public section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open PointedBallApprox
 
@@ -78,4 +78,4 @@ theorem exists_controlled_common_limit_isometry
       ⟨(f (φ i)).toFun x, hxJ⟩) (e ((f (φ i)).toFun x))
   linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -13,18 +13,19 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Noncollapsing
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem noncollapsing_through_surgery (P₀ : OrientedThreeStage.{u})
+theorem noncollapsing_through_surgery (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric) :
-    NoncollapsingThroughSurgery P₀ g₀ :=
+    Surgery.Topology.NoncollapsingThroughSurgery P₀ g₀ :=
   noncollapsingThroughSurgery_of_reducedVolume_of_smallScale P₀ g₀
-    (historyReducedVolumeMonotone_holds.{u}) (historyReducedVolumeLocalUpperBound_holds.{u})
-    (historyReducedVolumeInitialLowerBound_holds P₀ g₀)
-    (smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace P₀ g₀)
+    (ReducedVolume.historyReducedVolumeMonotone_holds.{u}) (ReducedVolume.historyReducedVolumeLocalUpperBound_holds.{u})
+    (Surgery.Topology.historyReducedVolumeInitialLowerBound_holds P₀ g₀)
+    (Surgery.Topology.smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace P₀ g₀)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Noncollapsing
 
 end

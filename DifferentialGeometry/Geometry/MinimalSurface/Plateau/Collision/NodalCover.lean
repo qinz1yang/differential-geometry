@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Filter Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.PiecewiseLinear
 open scoped Topology Manifold ContDiff NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry

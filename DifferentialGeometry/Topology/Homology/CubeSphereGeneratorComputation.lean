@@ -13,7 +13,6 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem intLinearEquiv_apply_eq_mul (e : ℤ ≃ₗ[ℤ] ℤ) (z : ℤ) :
     e z = z * e 1 := by

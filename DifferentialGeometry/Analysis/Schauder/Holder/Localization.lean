@@ -10,7 +10,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Schauder.Holder
 
 def bufferedBallHolderConst
     (alpha C B delta : NNReal) : NNReal :=
@@ -21,7 +21,7 @@ theorem bufferedBallHolderConst_def
     bufferedBallHolderConst alpha C B delta =
       C + 2 * B / delta ^ (alpha : Real) := rfl
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Schauder.Holder
 
 end
 
@@ -30,7 +30,7 @@ end
 noncomputable section
 
 open Set
-open DifferentialGeometry.Analysis.Calculus (bufferedBallHolderConst bufferedBallHolderConst_def)
+open DifferentialGeometry.Analysis.Schauder.Holder (bufferedBallHolderConst bufferedBallHolderConst_def)
 open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Schauder

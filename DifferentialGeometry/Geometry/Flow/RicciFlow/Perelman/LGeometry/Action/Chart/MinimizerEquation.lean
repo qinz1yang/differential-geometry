@@ -18,10 +18,8 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 universe u uE uH
 
@@ -31,24 +29,24 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lChartAction_minimizer_acceleration_eq
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     (hreg : ∀ r ∈ Icc (0 : Real) L,
       T - (a + r) ^ 2 ∈ D.regular)
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
-    (hmin : IsLocalMinOn (lChartAction S D T a p) (sameTimeEnds u) u) :
+    (hmin : IsLocalMinOn (lChartAction S D T a p) (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds u) u) :
     ∀ r ∈ Ioo (0 : Real) L,
       let alpha : Real → M := fun s =>
         (extChartAt I p).symm (u.toFun (s - a))
       covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
-          alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
+          alpha (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (a + r) =
         lRegularizedAccel S T (a + r) (alpha (a + r))
-          (lVelocity (I := I) alpha (a + r)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (a + r)) := by
   obtain ⟨q, P, hqcont, hqae, hu1, huder, hP1, hPeq, hPder⟩ :=
     lChartAction_minimizer_momentum_contDiffOn_one (I := I) S hS T a p hL u hreg hchart hmin
   have hEuler :=
@@ -84,7 +82,7 @@ theorem lChartAction_minimizer_acceleration_eq
       ((2 : Real) • lChartForceRepresentative (I := I) S D T a p u q r) r :=
     hPAt.hasDerivAt.congr_deriv hPDeriv
   let mom : Real → E := fun s =>
-    chartGramOp (I := I) (S.family D) p
+    Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
       (T - (a + s) ^ 2, u.toFun s) (q s)
   have hPmom : P =ᶠ[nhds r] fun s => (2 : Real) • mom s := by
     exact hPeq.eventuallyEq_of_mem hIcc
@@ -138,7 +136,7 @@ theorem lChartAction_minimizer_acceleration_eq
       interior (extChartAt I p).target := by
     simpa only [z, har] using hchart hrcc
   have hphase := lPhase_accel (I := I) S T p z (a + r) hz hzpos
-  have hvel : EqOn (fun s => lVelocity (I := I) alpha s) A
+  have hvel : EqOn (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) A
       (Ioo a (a + L)) := by
     intro s hs
     have hsLocal : s - a ∈ Ioo (0 : Real) L := by
@@ -163,20 +161,20 @@ theorem lChartAction_minimizer_acceleration_eq
       exact h.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
     have hzchart : (z s).1 ∈ interior (extChartAt I p).target := by
       simpa only [z] using hchart hscc
-    change lVelocity (I := I) (lPhaseCurve (I := I) p z) s =
+    change DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) p z) s =
       lPhaseVelocity (I := I) p z s
     exact lPhase_velocity (I := I) p z s hzs hzchart
   have harIoo : a + r ∈ Ioo a (a + L) := by
     constructor <;> linarith [hr.1, hr.2]
-  have hfield : (fun s => lVelocity (I := I) alpha s) =ᶠ[nhds (a + r)] A :=
+  have hfield : (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) =ᶠ[nhds (a + r)] A :=
     hvel.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds harIoo)
   change covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
-      alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
+      alpha (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (a + r) =
     lRegularizedAccel S T (a + r) (alpha (a + r))
-      (lVelocity (I := I) alpha (a + r))
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (a + r))
   calc
     covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
-        alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
+        alpha (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (a + r) =
       covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
         alpha A (a + r) :=
       covDerivAlong_congr_of_eventuallyEq
@@ -184,7 +182,7 @@ theorem lChartAction_minimizer_acceleration_eq
     _ = lRegularizedAccel S T (a + r) (alpha (a + r)) (A (a + r)) := by
       simpa only [alpha, A] using hphase
     _ = lRegularizedAccel S T (a + r) (alpha (a + r))
-        (lVelocity (I := I) alpha (a + r)) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (a + r)) := by
       rw [hfield.eq_of_nhds]
 
 end DifferentialGeometry.RicciFlow.Perelman
@@ -203,10 +201,8 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 universe u uE uH
 
@@ -216,31 +212,31 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     {J : Set Real} (hJ : J ⊆ D.carrier)
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hreg : ∀ r ∈ Ioo (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
+      (fun y : E => Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hScalFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) p (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
-    (hmin : IsLocalMinOn (lChartAction S D T a p) (sameTimeEnds u) u) :
+    (hmin : IsLocalMinOn (lChartAction S D T a p) (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds u) u) :
     ∀ r ∈ Ioo (0 : Real) L,
       let alpha : Real → M := fun s =>
         (extChartAt I p).symm (u.toFun (s - a))
       covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
-          alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
+          alpha (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (a + r) =
         lRegularizedAccel S T (a + r) (alpha (a + r))
-          (lVelocity (I := I) alpha (a + r)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (a + r)) := by
   obtain ⟨q, P, hqcont, hqae, hu1, huder, hP1, hPeq, hPder⟩ :=
     lChartAction_minimizer_momentum_contDiffOn_one_of_spatial_derivatives (I := I) S hS T a p hL u
       hJ htime hreg hGramFd hScalFd hchart hmin
@@ -248,7 +244,7 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
       (Ioo (0 : Real) L) :=
     (contDiff_const.sub ((contDiff_const.add contDiff_id).pow 2)).contDiffOn
   have hq1 : ContDiffOn Real 1 q (Ioo (0 : Real) L) := by
-    exact contDiffOn_chart_velocity_of_momentum hS.smoothMetric p
+    exact Operator.Family.Gram.contDiffOn_chart_velocity_of_momentum hS.smoothMetric p
       (fun r : Real => T - (a + r) ^ 2) u.toFun q P htau (hu1.mono Ioo_subset_Icc_self) (hP1.mono Ioo_subset_Icc_self) hreg
       (fun r hr => hchart ⟨hr.1.le, hr.2.le⟩)
       (fun r hr => hPeq ⟨hr.1.le, hr.2.le⟩)
@@ -277,7 +273,7 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
       ((2 : Real) • lChartForceRepresentative (I := I) S D T a p u q r) r :=
     hPAt.hasDerivAt.congr_deriv hPDeriv
   let mom : Real → E := fun s =>
-    chartGramOp (I := I) (S.family D) p
+    Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
       (T - (a + s) ^ 2, u.toFun s) (q s)
   have hPmom : P =ᶠ[nhds r] fun s => (2 : Real) • mom s := by
     exact hPeq.eventuallyEq_of_mem hIcc
@@ -331,7 +327,7 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
       interior (extChartAt I p).target := by
     simpa only [z, har] using hchart hrcc
   have hphase := lPhase_accel (I := I) S T p z (a + r) hz hzpos
-  have hvel : EqOn (fun s => lVelocity (I := I) alpha s) A
+  have hvel : EqOn (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) A
       (Ioo a (a + L)) := by
     intro s hs
     have hsLocal : s - a ∈ Ioo (0 : Real) L := by
@@ -356,20 +352,20 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
       exact h.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
     have hzchart : (z s).1 ∈ interior (extChartAt I p).target := by
       simpa only [z] using hchart hscc
-    change lVelocity (I := I) (lPhaseCurve (I := I) p z) s =
+    change DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) p z) s =
       lPhaseVelocity (I := I) p z s
     exact lPhase_velocity (I := I) p z s hzs hzchart
   have harIoo : a + r ∈ Ioo a (a + L) := by
     constructor <;> linarith [hr.1, hr.2]
-  have hfield : (fun s => lVelocity (I := I) alpha s) =ᶠ[nhds (a + r)] A :=
+  have hfield : (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) =ᶠ[nhds (a + r)] A :=
     hvel.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds harIoo)
   change covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
-      alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
+      alpha (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (a + r) =
     lRegularizedAccel S T (a + r) (alpha (a + r))
-      (lVelocity (I := I) alpha (a + r))
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (a + r))
   calc
     covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
-        alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
+        alpha (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (a + r) =
       covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
         alpha A (a + r) :=
       covDerivAlong_congr_of_eventuallyEq
@@ -377,7 +373,7 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
     _ = lRegularizedAccel S T (a + r) (alpha (a + r)) (A (a + r)) := by
       simpa only [alpha, A] using hphase
     _ = lRegularizedAccel S T (a + r) (alpha (a + r))
-        (lVelocity (I := I) alpha (a + r)) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (a + r)) := by
       rw [hfield.eq_of_nhds]
 
 end DifferentialGeometry.RicciFlow.Perelman

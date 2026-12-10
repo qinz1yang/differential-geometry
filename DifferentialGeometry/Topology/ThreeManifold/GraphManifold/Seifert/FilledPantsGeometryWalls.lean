@@ -126,9 +126,9 @@ noncomputable section
 open Set Complex Filter
 open scoped Topology ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace TwoConeFold
+
 
 open ConeShape
 
@@ -209,7 +209,7 @@ theorem vertexTwo_mem_triangle' (hθ : 0 < σ.θ₂) : σ.vertexTwo ∈ σ.trian
     unfold centre
     nlinarith [Real.sin_sq_add_cos_sq σ.θ₂]
 
-namespace Fold
+namespace FilledPantsGeometryWalls
 
 variable {σ} (D : σ.FoldData) {p₁ p₂ : ℕ} (hθ₁ : σ.θ₁ * p₁ = Real.pi)
   (hθ₂ : σ.θ₂ * p₂ = Real.pi)
@@ -700,8 +700,8 @@ theorem im_f_pos_of_interior {z : ℂ} (hz : z ∈ σ.triangle) (hint : ∀ i, 0
   · obtain ⟨i, hi⟩ := exists_wall_of_im_f_eq_zero D hz h.symm
     linarith [hint i]
 
-end Fold
+end FilledPantsGeometryWalls
 
-end TwoConeFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

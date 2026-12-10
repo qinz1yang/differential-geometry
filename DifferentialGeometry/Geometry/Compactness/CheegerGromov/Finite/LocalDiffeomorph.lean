@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -35,7 +35,7 @@ theorem isLocalDiffeomorphAt_of_norm_fderiv_sub_id_lt {K : ℕ} (hK : 1 ≤ K) {
   have hm : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c x).IsInvertible := by
     rw [mfderiv_eq_fderiv]
     exact hinv
-  exact DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv hK'
+  exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv hK'
     (by exact_mod_cast ENat.natCast_ne_top K)
     (contMDiffAt_iff_contDiffAt.mpr hc) hm
 
@@ -82,7 +82,7 @@ theorem isLocalDiffeomorphAt_of_chart_fderiv_near_id {K : ℕ} (hK : 1 ≤ K)
     change F y = d (d.symm (F (σ (σ.symm y))))
     rw [hy']
     exact (d.right_inv hyd).symm
-  exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev hcomp
+  exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev hcomp
 
 end Pointwise
 
@@ -96,13 +96,13 @@ theorem eventually_isLocalDiffeomorphOn_of_chart_convergence
     (hF : ∀ i, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) K (F i) W)
     {L : Set E} (hLW : L ⊆ σ.source ∩ σ ⁻¹' W)
     (hcap : ∀ᶠ i in atTop, MapsTo (F i ∘ σ) L (d i).target)
-    (hcoord : MapCPConvergenceOn L 1 (fun i x => (d i).symm (F i (σ x))) id) :
+    (hcoord : Analysis.Calculus.MapConvergence.MapCPConvergenceOn L 1 (fun i x => (d i).symm (F i (σ x))) id) :
     ∀ᶠ i in atTop, IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) K (F i) (σ '' L) := by
   obtain ⟨k0, hk0⟩ := hcoord (1 / 2) (by norm_num)
   filter_upwards [hcap, eventually_ge_atTop k0] with i hcapi hi
   rintro ⟨_, x, hxL, rfl⟩
   have hb := hk0 i hi 1 le_rfl x hxL
-  rw [mapDerivNorm, norm_iteratedFDeriv_one] at hb
+  rw [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_one] at hb
   exact isLocalDiffeomorphAt_of_chart_fderiv_near_id hK σ (d i) hW (hF i) (hLW hxL).1
     (hLW hxL).2 (hcapi hxL) (lt_of_le_of_lt hb (by norm_num))
 
@@ -116,10 +116,10 @@ theorem eventually_isInvertible_mfderiv_of_chart_convergence
     (hF : ∀ i, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) K (F i) W)
     {L : Set E} (hLW : L ⊆ σ.source ∩ σ ⁻¹' W)
     (hcap : ∀ᶠ i in atTop, MapsTo (F i ∘ σ) L (d i).target)
-    (hcoord : MapCPConvergenceOn L 1 (fun i x => (d i).symm (F i (σ x))) id) :
+    (hcoord : Analysis.Calculus.MapConvergence.MapCPConvergenceOn L 1 (fun i x => (d i).symm (F i (σ x))) id) :
     ∀ᶠ i in atTop, ∀ y ∈ σ '' L, (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (F i) y).IsInvertible := by
   filter_upwards [eventually_isLocalDiffeomorphOn_of_chart_convergence hK σ d F hW hF hLW hcap
     hcoord] with i hi y hy
   exact (hi ⟨y, hy⟩).isInvertible_mfderiv (by exact_mod_cast Nat.one_le_iff_ne_zero.mp hK)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

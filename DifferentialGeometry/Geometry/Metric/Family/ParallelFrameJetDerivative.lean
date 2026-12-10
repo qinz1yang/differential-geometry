@@ -10,10 +10,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open _root_.Bundle _root_.Manifold Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle _root_.Manifold Filter Set DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -22,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M]
 
 theorem mvfderiv_nablaKRm04Field_frameComp {n : ℕ}
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (k : ℕ) (x : M) (w : TangentSpace I x)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (k : ℕ) (x : M) (w : TangentSpace I x)
     (V : Fin n → (y : M) → TangentSpace I y) (τ : Fin (4 + k) → Fin n)
     (hVpar : ∀ a, ((S.connection t) (V a) x) w = 0)
     (hVs : ∀ a, ContMDiffAt I (I.prod 𝓘(ℝ, E)) 1
@@ -51,6 +50,6 @@ theorem mvfderiv_nablaKRm04Field_frameComp {n : ℕ}
   rw [Finset.sum_eq_zero (fun a _ => hzero a), sub_zero] at hstep
   exact hstep.symm
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Family
 
 end

@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem actualCloud_contributor_marker_locality
     {M H E A : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -160,4 +160,4 @@ theorem prunedProjection_coordinatePlane_kills_normal :
   change coord 1 (actualCloudPrunedProjection V R 0 (e 0 + e 1)) = 0 at hmem
   rwa [hcoord] at hmem
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

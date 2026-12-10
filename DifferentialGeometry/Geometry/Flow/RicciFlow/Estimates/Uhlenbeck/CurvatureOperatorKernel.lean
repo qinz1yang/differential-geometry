@@ -16,8 +16,8 @@ namespace DifferentialGeometry.RicciFlow
 open Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,7 +29,7 @@ variable [IsManifold I ∞ M] [T2Space M]
 
 noncomputable def uhlenbeckEndomorphismLinearEquivAt
     {T : Real}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -50,7 +50,7 @@ noncomputable def uhlenbeckEndomorphismLinearEquivAt
 theorem uhlenbeckPulledRm04At_eq_pullback
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     {T : Real}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -81,7 +81,7 @@ theorem uhlenbeckPulledRm04At_eq_pullback
 theorem curvatureOperatorKernelAt_map_uhlenbeckEndomorphism
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     {T : Real}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -119,7 +119,7 @@ omit [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckEndomorphism_parallelTransport_intertwining
     [I.Boundaryless]
     {T : Real}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -162,8 +162,8 @@ theorem exists_uhlenbeck_curvatureOperatorKernel_intertwining
     [I.Boundaryless]
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     {s t : Real} (hs : 0 < s) (hst : s < t) (htT : t < T) :
     ∃ (phi : ∀ x : M, TangentSpace I x ≃ₗ[Real] TangentSpace I x)
       (hphi : ContMDiff (I.prod 𝓘(Real, E)) (I.prod 𝓘(Real, E)) ∞

@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -19,12 +21,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Index
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W) (i : Fin T.components.count)
-  {B : CompactSurface.{u}} {D : BaseMorseData B} (P : MobiusCore D)
+  {B : Geometrization.GraphPresentation.CompactSurface.{u}} {D : BaseMorseData B} (P : MobiusCore D)
   (S : EmbeddedPieceSystem mobiusBundleCarrier.{u})
 
 abbrev MIdx : Type := P.pieces.PlanarPieceIndex ⊕ (P.pieces.MobiusPieceIndex × Fin S.count) ⊕ T.OwnedSide i
@@ -93,7 +95,7 @@ theorem col_inj {s s' : T.OwnedSide i} {l l' : Fin 2}
 end Index
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {i : Fin T.components.count}
-  {F : CircleFibration T.cutCarrier (T.components.piece i)} {D : BaseMorseData F.base}
+  {F : Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i)} {D : BaseMorseData F.base}
   {P : MobiusCore D} [Fact (0 < D.level 0)] (Wd : MixedWiringData T i F P)
   (S : EmbeddedPieceSystem mobiusBundleCarrier.{u}) (e₀ : Fin S.externalCount)
   (hS1 : ∀ e, e = e₀)
@@ -139,7 +141,7 @@ theorem kind_mem (x : MIdx T i P S) : mkind T i P S x ∈ ({1, 2, 3} : Finset �
     decide
 
 theorem smooth_map (x : MIdx T i P S) :
-    ContMDiff ((SurfaceModel.model (Wd.base S hδ hδ1 hδ0 x).surface.kind).prod (𝓡 1))
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (Wd.base S hδ hδ1 hδ0 x).surface.kind).prod (𝓡 1))
       T.cutCarrier.model ∞ (Wd.map S hδ hδ1 hδ0 x) := by
   rcases x with j | a | s
   · exact Wd.smoothΦ j
@@ -147,12 +149,12 @@ theorem smooth_map (x : MIdx T i P S) :
   · exact contMDiff_collarPieceMap (D.level 0) (Wd.smoothK s)
 
 theorem bijective_map (x : MIdx T i P S) (q) :
-    Bijective (mfderiv ((SurfaceModel.model (Wd.base S hδ hδ1 hδ0 x).surface.kind).prod (𝓡 1))
+    Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (Wd.base S hδ hδ1 hδ0 x).surface.kind).prod (𝓡 1))
       T.cutCarrier.model (Wd.map S hδ hδ1 hδ0 x) q) := by
   rcases x with j | a | s
   · exact Wd.bijΦ j q
   · have key : ∀ q' : (S.base a.2).surface.Carrier × Circle,
-        Bijective (mfderiv ((SurfaceModel.model (S.base a.2).surface.kind).prod (𝓡 1))
+        Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (S.base a.2).surface.kind).prod (𝓡 1))
           T.cutCarrier.model (Wd.χ a.1 ∘ S.map a.2) q') := by
       intro q'
       rw [mfderiv_comp q' ((Wd.smoothχ a.1).mdifferentiableAt (by simp))
@@ -519,7 +521,7 @@ theorem port_collar (e : T.OwnedSide i) (p : Torus × EuclideanHalfSpace 1)
 
 include hδ1 in
 theorem external_local (e : T.OwnedSide i) (t : Torus) :
-    IsLocalDiffeomorphAt ((SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
+    IsLocalDiffeomorphAt ((Geometrization.GraphPresentation.SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
       (𝓡 1)) T.cutCarrier.model ∞
       (collarPieceMap (D.level 0) (Wd.K e))
       (((planarBase.{u} 2 (Or.inl rfl)).shrink (WiringData.eta_pos_of D hδ)
@@ -536,13 +538,13 @@ theorem external_local (e : T.OwnedSide i) (t : Torus) :
     (trivCollar (S := (planarBase.{u} 2 (Or.inl rfl)).surface)
       (((planarBase.{u} 2 (Or.inl rfl)).shrink (WiringData.eta_pos_of D hδ)
         (Wd.eta_le hδ0)).collar 0)
-      (Diffeomorph.refl ((SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
+      (Diffeomorph.refl ((Geometrization.GraphPresentation.SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
         (𝓡 1)) ((planarBase.{u} 2 (Or.inl rfl)).surface.Carrier × Circle) ∞))
     c (p := (t, halfZero)) ?_ ?_ ?_
   · have hA := trivCollar_source (S := (planarBase.{u} 2 (Or.inl rfl)).surface)
       (((planarBase.{u} 2 (Or.inl rfl)).shrink (WiringData.eta_pos_of D hδ)
         (Wd.eta_le hδ0)).source_eq 0)
-      (Diffeomorph.refl ((SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
+      (Diffeomorph.refl ((Geometrization.GraphPresentation.SurfaceModel.model (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod
         (𝓡 1)) ((planarBase.{u} 2 (Or.inl rfl)).surface.Carrier × Circle) ∞)
     rw [hA]
     exact zero_mem_halfCollarSource t
@@ -794,28 +796,28 @@ def blockData :
 
 end MixedWiringData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}}
 
 theorem exists_componentRefinement_mobius (T : TorusPresentation W) (i : Fin T.components.count)
-    (F : CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
+    (F : Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
     (P : MobiusCore D) (S : EmbeddedPieceSystem mobiusBundleCarrier.{u})
     (e₀ : Fin S.externalCount) (hS1 : ∀ e, e = e₀)
     (hSc : ∀ p, p ∈ halfCollarSource → S.map (S.externalSide e₀).1
       ((S.base _).collar (S.externalSide e₀).2 (p.1.1, p.2), p.1.2) = mobiusExternalCollar p)
     (hMD5 : ∀ {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-      (F : CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
+      (F : Geometrization.GraphPresentation.CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
       (_hι : Manifold.IsSmoothEmbedding
-        (SurfaceModel.model M.surface.kind) (SurfaceModel.model F.base.kind) ∞ ι)
-      (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind) (Circle × ℝ)
+        (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+      (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ)
         F.base.Carrier ∞)
       (_hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
       (_hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
         ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
-      (_hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
+      (_hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
       (L : LiftedBicollar F c),
       ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
         Function.Injective χ ∧
@@ -834,4 +836,4 @@ theorem exists_componentRefinement_mobius (T : TorusPresentation W) (i : Fin T.c
     ⟨(Wd.blockData S e₀ hS1 hSc hδ hδ1 hδ0).toComponentRefinement (portEquiv T i hδ hδ1)
       fun e p hp => Wd.port_collar hδ hδ1 hδ0 e p hp⟩⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

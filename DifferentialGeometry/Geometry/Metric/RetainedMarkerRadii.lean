@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem scale_comparison_of_retained_marker {P X I : Type*}
     (f : P → X) (ρ : P → ℝ) (marker : I → X → ℝ) (R : I → ℝ)
@@ -81,4 +81,4 @@ theorem scale_bounds_on_closedBall {P : Type*} [PseudoMetricSpace P]
   have hb : |ρ q - ρ p| ≤ ρ p / 4 := by nlinarith
   exact ⟨by linarith [(abs_le.mp hb).1], by linarith [(abs_le.mp hb).2]⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 open Filter Set
 open scoped _root_.Manifold ContDiff NNReal _root_.Topology
@@ -28,7 +28,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-theorem PointedRiemannianConvergenceMaps.exists_lipschitz_subseq_limit
+theorem exists_lipschitz_subseq_limit
     [PreconnectedSpace P.M]
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
@@ -98,4 +98,4 @@ theorem PointedRiemannianConvergenceMaps.exists_lipschitz_subseq_limit
   change |a (psi i) x - a (psi i) y| ≤ (K : ℝ) * dist x y * L
   nlinarith only [hh]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

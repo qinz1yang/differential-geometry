@@ -10,9 +10,9 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -31,4 +31,4 @@ theorem tensor0S_hasDerivWithinAt_of_components {n r : ℕ} {x : M}
     (fun slots => by
       simpa [Module.Basis.coord_apply, tensor0SBasis_repr] using hA slots)
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.TensorField.Coordinates

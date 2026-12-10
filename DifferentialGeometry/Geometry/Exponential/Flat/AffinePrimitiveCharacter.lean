@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry.Geometry.FlatSurface
+open DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 

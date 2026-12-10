@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRe
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -17,11 +16,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -76,7 +73,7 @@ lemma iteratedFDeriv_tensorRepr_opNorm_le_sum_iteratedFDeriv_components
           tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
               ((extChartAt I α).symm y) •
             tensorChartBasisElement (E := E) r s Idx Jdx
-    exact tensorRSModel_eq_sum_basis (E := E) r s _
+    exact DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s _
   have hc : ∀ p, ContDiffAt ℝ N (c p) (extChartAt I α b) :=
     fun p => tensorChartComponentRaw_chartPulled_contDiffAt
       (I := I) (M := M) g r s T α p.1 p.2 N hb_chart
@@ -119,7 +116,7 @@ theorem iteratedFDeriv_tensorRSChartE_section_repr_opNorm_le_sum
   classical
   set K_basis : ℝ := tensorChartBasisNormConstant (E := E) r s with hK_basis_def
   have hK_basis_nn : 0 ≤ K_basis :=
-    tensorChartBasisNormConstant_nonneg (E := E) r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisNormConstant_nonneg (E := E) r s
   refine ⟨K_basis, hK_basis_nn, ?_⟩
   intro b hb_chart
   refine le_trans
@@ -133,7 +130,7 @@ theorem iteratedFDeriv_tensorRSChartE_section_repr_opNorm_le_sum
   intro Jdx _
   rw [mul_comm K_basis _]
   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-  exact tensorChartBasisElement_norm_le (E := E) r s Idx Jdx
+  exact DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisElement_norm_le (E := E) r s Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem iteratedFDeriv_three_tensorRSChartE_section_repr_opNorm_le_sum

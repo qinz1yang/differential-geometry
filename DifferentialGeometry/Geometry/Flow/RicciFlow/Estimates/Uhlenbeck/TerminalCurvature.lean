@@ -29,12 +29,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Estimates.Uhlenbeck
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Matrix BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -49,7 +48,7 @@ private local instance terminalUhlenbeckC3 : IsManifold I 3 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem solution_uhlenbeckCurvatureMatrix_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
@@ -67,30 +66,30 @@ theorem solution_uhlenbeckCurvatureMatrix_continuousWithinAt_terminal
     have h := solution_nablaKRm04_eval_continuousWithinAt_terminal
       S hS hab hslab hreg 0 x
       (vec4 (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l))
-    simpa only [nablaKRm04Field_zero, tensor04StandardAt] using
+    simpa only [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, tensor04StandardAt] using
       h.mono Set.Iio_subset_Iic_self
   refine continuousWithinAt_pi.mpr fun i => continuousWithinAt_pi.mpr fun j => ?_
   change ContinuousWithinAt
     (fun t => ∑ p : Fin 3, ∑ q : Fin 3, ∑ r : Fin 3, ∑ s : Fin 3,
-      iota t x (Tensor.LinearAlgebra.bivectorIndex3 i).1 p * iota t x (Tensor.LinearAlgebra.bivectorIndex3 i).2 q *
-        iota t x (Tensor.LinearAlgebra.bivectorIndex3 j).2 r * iota t x (Tensor.LinearAlgebra.bivectorIndex3 j).1 s *
+      iota t x (Analysis.LinearAlgebra.bivectorIndex3 i).1 p * iota t x (Analysis.LinearAlgebra.bivectorIndex3 i).2 q *
+        iota t x (Analysis.LinearAlgebra.bivectorIndex3 j).2 r * iota t x (Analysis.LinearAlgebra.bivectorIndex3 j).1 s *
         tensor04StandardAt (S.rm04 t x)
           (basisAt x p) (basisAt x q) (basisAt x r) (basisAt x s)) (Set.Iio b) b
   refine tendsto_finsetSum _ fun p _ => tendsto_finsetSum _ fun q _ =>
     tendsto_finsetSum _ fun r _ => tendsto_finsetSum _ fun s _ => ?_
-  exact ((((hiota (Tensor.LinearAlgebra.bivectorIndex3 i).1 p).mul
-    (hiota (Tensor.LinearAlgebra.bivectorIndex3 i).2 q)).mul (hiota (Tensor.LinearAlgebra.bivectorIndex3 j).2 r)).mul
-      (hiota (Tensor.LinearAlgebra.bivectorIndex3 j).1 s)).mul (hRm p q r s)
+  exact ((((hiota (Analysis.LinearAlgebra.bivectorIndex3 i).1 p).mul
+    (hiota (Analysis.LinearAlgebra.bivectorIndex3 i).2 q)).mul (hiota (Analysis.LinearAlgebra.bivectorIndex3 j).2 r)).mul
+      (hiota (Analysis.LinearAlgebra.bivectorIndex3 j).1 s)).mul (hRm p q r s)
 
 theorem exists_uhlenbeckFrame_with_terminal_curvature_continuity
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x)) :
     ∃ iota : MatrixComp M (Fin 3),
       (∀ x a k, iota 0 x a k = if a = k then 1 else 0) ∧
       (∀ x, ContinuousOn (fun t => iota t x) (Set.Icc 0 T)) ∧
-      FrameRicciODEInFrameOn (D := RealTimeInterval.closed 0 T hT.le) iota
+      FrameRicciODEInFrameOn (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le) iota
         (uhlenbeckRupOfSolution S (solutionInverseMetricComponents S basisAt)
           (fun a x => basisAt x a)) ∧
       (∀ t ∈ Set.Icc 0 T, ∀ x a b,
@@ -112,14 +111,14 @@ theorem exists_uhlenbeckFrame_with_terminal_curvature_continuity
       hT S hS basisAt x i j)
     (fun x v w => ricciAt_continuousOn_time hT S hS x v w)
     frame (fun a k => if a = k then 1 else 0)
-  have hODE : FrameRicciODEInFrameOn (D := RealTimeInterval.closed 0 T hT.le)
+  have hODE : FrameRicciODEInFrameOn (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le)
       iota (uhlenbeckRupOfSolution S gInv frame) := by
     intro t x a k
     exact (hderiv (t : ℝ) ⟨t.2.1.le, t.2.2⟩ x a k).mono (fun _ hs => hs.1)
   have hcompat := ricciOneUpCompatible_of_inverseMetric S gInv frame
     (fun t x i j => solutionInverseMetricComponents_mul_metric S basisAt t x i j)
     (fun t x i j => solutionInverseMetricComponents_symm S basisAt t x i j)
-  have hmetric : MetricCompRicciFlowInFrameOn (D := RealTimeInterval.closed 0 T hT.le)
+  have hmetric : MetricCompRicciFlowInFrameOn (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le)
       (metricCompInFrame S frame) (ricciCompInFrame S frame) := by
     intro t x i j
     exact DifferentialGeometry.RicciFlow.metricCompInFrame_hasDerivWithinAt S hS frame t x i j
@@ -143,7 +142,7 @@ theorem exists_uhlenbeckFrame_with_terminal_curvature_continuity
     exact continuousWithinAt_pi.mp (continuousWithinAt_pi.mp hc i) j
 
 theorem solution_uhlenbeckCurvatureKernel_endpoint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
@@ -188,6 +187,6 @@ theorem solution_uhlenbeckCurvatureKernel_endpoint
   exact ⟨hgen.1, hgen.2,
     curvatureOperator_rank_trichotomy_of_null_reaction (A b) hself hgen.2⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Estimates.Uhlenbeck
 
 end

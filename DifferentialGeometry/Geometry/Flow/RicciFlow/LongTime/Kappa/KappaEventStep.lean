@@ -21,12 +21,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory renaming
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory renaming
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles
     → closedPoleSupport_C11Q4,
   traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_closed_poles
@@ -37,17 +36,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def kappaEventRequest (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ)
+def kappaEventRequest (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ)
     (Cderiv : ℝ≥0) : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ :=
   Classical.choose (closedPoleSupport_C11Q4.{u} (windowBarrierA₀ P₀ g₀) (max c 1)
-    (StandardCap.transitionEnd + 10) Cderiv (windowBarrierA₀_spec P₀ g₀).1
+    (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) Cderiv (windowBarrierA₀_spec P₀ g₀).1
     (lt_of_lt_of_le one_pos (le_max_right c 1)) (le_add_of_nonneg_right (by norm_num)))
 
 def eventLevelE (A : ℝ) : ℝ :=
   Real.exp (cutoffBarrierConst A / 2 + 32 / Real.sqrt 2)
 
-def EventNodeData (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Cderiv : ℝ≥0)
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+def EventNodeData (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Cderiv : ℝ≥0)
+    (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
     (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier) (r A : ℝ)
     (nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ) : Prop :=
@@ -81,7 +80,7 @@ def EventNodeData (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Cderiv :
       ∀ c, (S c).neck.scale = ((records i).static c).neck.scale) ∧
     (eventLevelE A + 1) * r ≤ nodeA i
 
-def EventLowSublevelContact (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+def EventLowSublevelContact (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
     (a₀ : ℝ) (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) (r A : ℝ)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -101,20 +100,20 @@ def EventLowSublevelContact (H : ObservedHistory.{u}) (parameters : CutoffParame
         (S : ∀ c : (H.event i).RetainedBoundaryIndex,
           (H.event i).PresentedStaticCap parameters.fixed Dcap ncap εcap c),
         (∀ c, (S c).hasCanonicalWindow) ∧ εcap ≤ 1 / 2 ∧
-        StandardCap.transitionEnd + 10 < Dcap ∧
+        DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < Dcap ∧
         ∃ O z : (H.event i).old,
           O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl) ∧
           (H.event i).oldOutput O = seedTrace.point i.succ hfPost hl ∧
           (H.event i).oldOutput z = q ∧
           (∀ c, (H.event i).oldOutput O ∉ (S c).window ''
-            {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
+            {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10}) ∧
           (∀ c, (H.event i).oldOutput z ∉ (S c).window ''
-            {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+            {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
 
 theorem cutoffBarrierConst_nonneg {A : ℝ} (hA : 0 ≤ A) : 0 ≤ cutoffBarrierConst A := by
   unfold cutoffBarrierConst
-  apply DifferentialGeometry.Analysis.SingularBarrier.bound_nonneg
-  nlinarith [sq_nonneg DifferentialGeometry.Analysis.CutoffProfile.derivBound]
+  apply DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound_nonneg
+  nlinarith [sq_nonneg DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound]
 
 theorem clock_exponent_le {C r k : ℝ} (hC : 0 ≤ C) (hr : 0 < r) (hk : 0 ≤ k)
     (hhalf : k ^ 2 ≤ r ^ 2 / 2) :
@@ -137,7 +136,7 @@ theorem clock_exponent_le {C r k : ℝ} (hC : 0 ≤ C) (hr : 0 < r) (hk : 0 ≤ 
       mul_le_mul_of_nonneg_left hkr (by norm_num : (0 : ℝ) ≤ 32)
   linarith
 
-theorem exists_entry_clock (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem exists_entry_clock (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (i : Fin H.eventCount) {k : ℝ} (hk : 0 < k) (hevent : t.val - k ^ 2 = H.time i.succ) :
     ∃ a : ℝ, 0 < a ∧ a < k ∧ t.val - a ^ 2 < H.stageEndTime i.succ := by
   have hcases : H.time i.succ < H.stageEndTime i.succ ∨ i.succ = Fin.last H.eventCount := by
@@ -161,8 +160,8 @@ theorem exists_entry_clock (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizo
     DifferentialGeometry.Analysis.Real.exists_lt_sq_of_lt_sq hk hclock
   exact ⟨a, ha, hak, by linarith⟩
 
-theorem tracedMin_le_of_stageStart {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
+theorem tracedMin_le_of_stageStart {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (H : EventData.ObservedHistory.{u}) (identification : InitialIdentification P g H)
     (parameters : CutoffParameters) (records : ∀ j, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) {r A ϱ₀ : ℝ}
     (hA : 1 ≤ A) (hT : 2 * r ^ 2 < t.val) (hseed : H.isParabolicallyRmControlledBall t p r)
@@ -186,9 +185,9 @@ theorem tracedMin_le_of_stageStart {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hc4 : 0 < parameters.recenterConstant :=
     lt_of_lt_of_le (by norm_num) parameters.recenterConstant_ge_four
   have hex := halfClockSupport_C11Q4.{u} (windowBarrierA₀ P g) parameters.recenterConstant
-    StandardCap.transitionEnd 0 hspec.1 hc4 le_rfl
+    DifferentialGeometry.Geometry.Neck.transitionEnd 0 hspec.1 hc4 le_rfl
   obtain ⟨request, -, hSupport⟩ := hex
-  have hDP := ObservedHistory.distinct_pole_initial_minimum_receives_pole_stage_continuation
+  have hDP := EventData.ObservedHistory.distinct_pole_initial_minimum_receives_pole_stage_continuation
     (windowBarrierA₀ P g) parameters.recenterConstant 0 hspec.1 request hSupport H
     parameters records le_rfl hinit.1 hinit.2 t p x r A hr hA hT hseed aSeed hSeedTime
     hSeedClock seedTrace ϱ₀ c (DifferentialGeometry.Analysis.sq_le_half_of_le hc0.le hc) hage htest hdist
@@ -198,8 +197,8 @@ theorem tracedMin_le_of_stageStart {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hne, -, hle⟩ := h1
   exact DifferentialGeometry.Analysis.le_coe_of_untopD_le hne hle
 
-theorem tracedMin_le_of_birth {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
+theorem tracedMin_le_of_birth {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (Cderiv : ℝ≥0) (H : EventData.ObservedHistory.{u}) (identification : InitialIdentification P g H)
     (parameters : CutoffParameters) (records : ∀ j, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) {r A : ℝ}
     (hA : 1 ≤ A) (hT : 2 * r ^ 2 < t.val) (hseed : H.isParabolicallyRmControlledBall t p r)
@@ -224,7 +223,7 @@ theorem tracedMin_le_of_birth {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hspec := windowBarrierA₀_spec P g
   have hinit := hspec.2.1 H identification
   have hex := closedPoleSupport_C11Q4.{u} (windowBarrierA₀ P g)
-    (max parameters.recenterConstant 1) (StandardCap.transitionEnd + 10) Cderiv hspec.1
+    (max parameters.recenterConstant 1) (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) Cderiv hspec.1
     (lt_of_lt_of_le one_pos (le_max_right _ 1)) (le_add_of_nonneg_right (by norm_num))
   have hreq := Classical.choose_spec hex
   obtain ⟨hRequest, hWindow, hSupport⟩ := hreq
@@ -234,7 +233,7 @@ theorem tracedMin_le_of_birth {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hN := hnode i hactive.symm.le hwin
   obtain ⟨hE, hR, hQ, hRho, hEge, hRle, hball, hdelta, hneck, -, -, hcaps, hfit⟩ := hN
   obtain ⟨Dcap, εcap, ncap, S, hDcap, hncap, hεcap, hcan, hscale⟩ := hcaps
-  have hB := ObservedHistory.distinct_pole_birth_minimum_receives_first_incoming_stage
+  have hB := EventData.ObservedHistory.distinct_pole_birth_minimum_receives_first_incoming_stage
     (windowBarrierA₀ P g) (max parameters.recenterConstant 1) Cderiv hspec.1
     (kappaEventRequest P g parameters.recenterConstant Cderiv) hRequest hWindow hSupport
     H parameters records (le_max_left _ _) hinit.1 hinit.2 t p x r A hr hA hT hseed hdist
@@ -248,8 +247,8 @@ theorem tracedMin_le_of_birth {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hne, -, hle⟩ := h1
   exact DifferentialGeometry.Analysis.le_coe_of_untopD_le hne hle
 
-theorem tracedMin_le_of_eventStep {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
+theorem tracedMin_le_of_eventStep {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (Cderiv : ℝ≥0) (H : EventData.ObservedHistory.{u}) (identification : InitialIdentification P g H)
     (parameters : CutoffParameters) (records : ∀ j, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) {r A : ℝ}
     (hA : 1 ≤ A) (hT : 2 * r ^ 2 < t.val) (hseed : H.isParabolicallyRmControlledBall t p r)
@@ -356,7 +355,7 @@ theorem tracedMin_le_of_eventStep {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hmono := H.time_strictMono.monotone hsucc
     linarith
   have hex := closedPoleSupport_C11Q4.{u} (windowBarrierA₀ P g)
-    (max parameters.recenterConstant 1) (StandardCap.transitionEnd + 10) Cderiv hspec.1
+    (max parameters.recenterConstant 1) (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) Cderiv hspec.1
     (lt_of_lt_of_le one_pos (le_max_right _ 1)) (le_add_of_nonneg_right (by norm_num))
   have hreq := Classical.choose_spec hex
   obtain ⟨-, -, hSupport⟩ := hreq

@@ -7,16 +7,15 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem PersistentHyperbolicCores.abs_pullback_inner_sub_le
     (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
@@ -30,7 +29,7 @@ theorem PersistentHyperbolicCores.abs_pullback_inner_sub_le
       cores.accuracy t * Real.sqrt ((cores.model i).metric.inner p v v) *
         Real.sqrt ((cores.model i).metric.inner p w w) := by
   have h0 := cores.metric_error i t ht 0 (Nat.zero_le _) p hp
-  have hA := _root_.DifferentialGeometry.Tensor0SBundle.abs_apply_le_of_tensor0SFiberNorm_lt (I := 𝓡 3) (cores.model i).metric p
+  have hA := _root_.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_of_tensor0SFiberNorm_lt (I := 𝓡 3) (cores.model i).metric p
     ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (cores.map i t ht) p -
       (cores.model i).metric.inner p) (cores.accuracy t) h0 v w
   simpa [localPullInner_apply] using hA

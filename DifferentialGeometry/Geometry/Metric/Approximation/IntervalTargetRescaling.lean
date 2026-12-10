@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X : Type*} [mX : MetricSpace X] {p : X} {C L s δ c : ℝ}
 
@@ -178,4 +178,4 @@ theorem exists_recenterRescaleInterval_strict (hC : 0 ≤ C)
   let : MetricSpace X := mX.rescale c hc
   exact ⟨L, hL, hLH, rfl, g, g.basepoint, hg⟩
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

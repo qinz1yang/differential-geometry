@@ -13,13 +13,12 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Comparison
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem neckAxialBound_holds : NeckAxialBound.{u} := by
   obtain ⟨V, hV, hax⟩ := collarAxialBound_exists
@@ -39,8 +38,8 @@ theorem neckAxialBound_holds : NeckAxialBound.{u} := by
     neck.cylinder.metric neck.comparison rfl neck.eps_pos.le heps1 (by simp) neck.domain
     hslab p k hk
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem neckCoreDiameterBound_holds : NeckCoreDiameterBound.{u} := by
   obtain ⟨D, hD, hsec⟩ := collarSectionDiameter_exists
   obtain ⟨V, hV, hax⟩ := collarAxialBound_exists
@@ -66,9 +65,9 @@ theorem neckCoreDiameterBound_holds : NeckCoreDiameterBound.{u} := by
     neck.cylinder.metric neck.comparison rfl neck.eps_pos.le heps1 (by simp) neck.domain hU
     vx.1 vx.2
     (abs_le.mpr hvx.2)
-  let g0 : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M :=
+  let g0 : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M :=
     rescaledMetric S t (S.scalar t x) neck.Q_pos 0
-  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) :=
+  let : Bundle.RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) :=
     ⟨g0.toRiemannianMetric⟩
   have hwV : riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
       (neck.map (wx.1, 0)) (neck.map wx) ≤ ENNReal.ofReal V :=

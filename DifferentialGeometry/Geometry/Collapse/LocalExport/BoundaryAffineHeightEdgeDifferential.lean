@@ -24,15 +24,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Normalized
 
@@ -68,7 +68,7 @@ theorem differential_normalized_sign (g : SmoothRiemannianMetric I M)
     (x : M) (hx : x ∈ ball p r) :
     ∃ θ' < θ, ∀ u : TangentSpace I x,
       |mvfderiv I U x u - a * mvfderiv I φc x u| ≤ θ' * Real.sqrt (g.inner x u u) := by
-  obtain ⟨ψ', hψ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split ψ
+  obtain ⟨ψ', hψ'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_finOne_split ψ
   set A : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
     a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)) with hAdef
   have hA := DifferentialGeometry.Analysis.sign_row_comp_adjoint ha
@@ -286,8 +286,8 @@ theorem edge_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
   have hjU : j ∈ U₁ := hEU hj
   obtain ⟨Y, mY, q, f, hc0, hval, hlipc, hdiffc, htestc⟩ := E.exists_split_test hj hσc0
   have hsec := F.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hσL j hjU
-  have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν :=
-    @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
+  have hno : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν :=
+    @DifferentialGeometry.Geometry.Metric.Approximation.not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j Δ b s ν (E.strong j hj) hb6 hs6 hν1
   have hr1 : ρ j / ρ j = 1 := div_self hρj.ne'
   obtain ⟨a, ha, hlin⟩ := hk X g hmetric ρ hρ j j hsec hno (by rw [hr1]; norm_num)

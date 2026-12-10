@@ -12,8 +12,7 @@ set_option autoImplicit false
 
 open Bundle Filter Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -27,10 +26,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lMinVec_lim_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : ℕ → TangentSpace I x}
@@ -189,7 +188,7 @@ theorem lMinVec_lim_of_bdd
     _ = lCost S T x (lExp S D T x Z₀ tau) tau := hcostEq
 
 theorem measurableSet_lMinDomain_slice_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (tau : ℝ)
     (hbdd : ∀ y : M,
@@ -242,7 +241,7 @@ theorem measurableSet_lMinDomain_slice_of_bdd
       hA.measurableSet
 
 theorem measurableSet_lMinDomain_slice_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     (hRm : ∀ tau : ℝ, 0 < tau →

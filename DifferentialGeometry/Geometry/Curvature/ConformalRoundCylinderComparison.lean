@@ -20,9 +20,8 @@ noncomputable section
 open scoped _root_.Manifold ContDiff
 
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis
 open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
@@ -170,12 +169,12 @@ private theorem abs_hessFun_restricted_height_comp_le
   have hn : h.inner x N N = ‖c‖ ^ 2 := bivectorNormalAt_inner_self h x B hB c
   have ha := restricted_height_directional_sq_le U h x ε hε hsmall B hB c
   change (mvfderiv ConformalRoundCylinderComparison.CylinderModel u x N) ^ 2 ≤ 2 * ‖c‖ ^ 2 at ha
-  have heq : MetricUniformEquivalentOn {x} g h 2 :=
+  have heq : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn {x} g h 2 :=
     metricUniformEquivalentOn_of_metricDerivNorm_le_half {x} g h (by
       simpa using (hj 0 (by norm_num)).trans hε)
   have hgN : g.inner x N N ≤ 2 * ‖c‖ ^ 2 := by
     simpa only [hn] using
-      ((metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
+      ((Convergence.CovariantDerivative.metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
   have hH : |hessFun h u x N N| ≤ 24 * ε * ‖c‖ ^ 2 := by
     have hb := abs_hessFun_sub_le_of_small_metric_derivatives
       g h u hu x ε hε hj N N

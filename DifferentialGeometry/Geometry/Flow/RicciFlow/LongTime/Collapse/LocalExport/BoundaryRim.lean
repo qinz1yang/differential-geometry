@@ -11,37 +11,36 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
-  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {δn : ℝ} {n : ℕ} {B : Collapse.NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-  {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
+  {S : Collapse.BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {DP : Collapse.BoundaryAugmentedPlaneModel S (Collapse.actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryStageChainWithBounds
 
-variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+variable (C : Collapse.BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem boundary_rows_of_decomposition_of_rim_estimate
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.boundary_rows_of_decomposition_of_rim_estimate
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -53,15 +52,15 @@ theorem boundary_rows_of_decomposition_of_rim_estimate
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
-    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (Collapse.edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ Collapse.edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ Collapse.edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ) :
-    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
-      BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
-      ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+    ∃ dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain,
+      Collapse.BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
+      ∃ Et : Geometrization.GraphPresentation.BoundaryTori W S.boundaryCollar.cusp.count,
         (∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) ∧
-        ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw := by
+        ∃ Rw : Rows W Et, Collapse.BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw := by
   exact C.boundary_rows_of_decomposition hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε
     hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs
     hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0
@@ -70,7 +69,7 @@ theorem boundary_rows_of_decomposition_of_rim_estimate
       (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 include C in
-theorem exists_rimProductDecompositionCertificate
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.exists_rimProductDecompositionCertificate
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -82,11 +81,11 @@ theorem exists_rimProductDecompositionCertificate
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
-    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (Collapse.edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ Collapse.edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ Collapse.edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ) :
-    ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori W S.boundaryCollar.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i := by
   exact C.boundary_graph_presentation_of_decomposition hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc
@@ -97,7 +96,7 @@ theorem exists_rimProductDecompositionCertificate
       (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 include C in
-theorem exists_boundaryDecomposition_with_rimProductCertificate
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.exists_boundaryDecomposition_with_rimProductCertificate
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -109,15 +108,15 @@ theorem exists_boundaryDecomposition_with_rimProductCertificate
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
-    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (Collapse.edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ Collapse.edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ Collapse.edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ) :
-    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
-      BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
-      ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+    ∃ dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain,
+      Collapse.BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
+      ∃ Et : Geometrization.GraphPresentation.BoundaryTori W S.boundaryCollar.cusp.count,
         (∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) ∧
-        ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw ∧
+        ∃ Rw : Rows W Et, Collapse.BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw ∧
           Nonempty (StrongCertificate W Et) := by
   exact C.boundary_certificate_of_decomposition hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc
     hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs
@@ -128,4 +127,4 @@ theorem exists_boundaryDecomposition_with_rimProductCertificate
 
 end BoundaryStageChainWithBounds
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

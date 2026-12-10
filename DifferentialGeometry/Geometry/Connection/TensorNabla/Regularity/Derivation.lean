@@ -23,10 +23,10 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCova
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity
 
-open Bundle Set DifferentialGeometry.TensorLieDeriv
+
+open _root_.Bundle Set DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -205,7 +205,7 @@ theorem covariantDerivative_modelInChart_center_eq_fderiv_plus_connection
 
 omit [CompleteSpace 𝕜] in
 private theorem tensor0SModelInChart_apply_modelSlots_center {s : ℕ}
-    (A : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (A : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) s x)
     (V : Fin s -> (x : M) -> TangentSpace I x) (x₀ : M) :
     tensor0SModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -235,7 +235,7 @@ private theorem tensor0SModelInChart_apply_modelSlots_center {s : ℕ}
 
 omit [CompleteSpace 𝕜] in
 private theorem tensor0SModelInChart_apply_update_modelSlot_center {s : ℕ}
-    (A : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (A : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) s x)
     (V : Fin s -> (x : M) -> TangentSpace I x)
     (W : (x : M) -> TangentSpace I x) (x₀ : M) (a : Fin s) :
@@ -280,7 +280,7 @@ private theorem tensor0SModelInChart_apply_update_modelSlot_center {s : ℕ}
 omit [CompleteSpace 𝕜] in
 private theorem fderivWithin_tensor0S_eval_modelSlots_center_eq_mvfderiv {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (V : Fin s -> (x : M) -> TangentSpace I x) (x₀ : M)
     (hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
@@ -326,7 +326,7 @@ private theorem fderivWithin_tensor0S_eval_modelSlots_center_eq_mvfderiv {s : �
 omit [CompleteSpace 𝕜] in
 private theorem fderivWithin_localTensor0S_eval_modelSlots_center_eq_mvfderiv {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (β : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (β : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) s x)
     (V : Fin s -> (x : M) -> TangentSpace I x) (x₀ : M)
     (hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
@@ -372,9 +372,9 @@ private theorem fderivWithin_localTensor0S_eval_modelSlots_center_eq_mvfderiv {s
 omit [CompleteSpace 𝕜] in
 private theorem fderivWithin_tensorRS_eval_modelSlots_center_eq_mvfderiv {r s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
-    (β : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (β : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x)
     (V : Fin s -> (x : M) -> TangentSpace I x) (x₀ : M)
     (hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
@@ -392,8 +392,8 @@ private theorem fderivWithin_tensorRS_eval_modelSlots_center_eq_mvfderiv {r s : 
           (extChartAt I x₀ x₀)) =
       mvfderiv (I := I) (fun p : M => (T p (β p)) (fun a : Fin s => V a p))
         x₀ (X x₀) := by
-  let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
-  let : NormedSpace 𝕜 (Tensor0SModel r 𝕜 E) := inferInstance
+  let := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
+  let : NormedSpace 𝕜 (TensorField.Tensor0SModel r 𝕜 E) := inferInstance
   let φ : E -> 𝕜 :=
     fun y : E =>
       (tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
@@ -415,11 +415,11 @@ private theorem fderivWithin_tensorRS_eval_modelSlots_center_eq_mvfderiv {r s : 
       simpa [TangentBundle.trivializationAt_baseSet, extChartAt_source] using hleft
     simp only [φ, f, writtenInExtChartAt, Function.comp_apply, ext_chart_model_space_apply]
     unfold tensorRSModelInChart tensorRSModelAt
-    rw [TensorRSSpace.trivializationAt_apply]
+    rw [TensorField.TensorRSSpace.trivializationAt_apply]
     · congr 2
       · unfold tensor0SModelInChart tensor0SModelAt
-        let eβ := trivializationAt (Tensor0SModel r 𝕜 E)
-          (fun x => Tensor0SSpace r I x) x₀
+        let eβ := trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+          (fun x => TensorField.Tensor0SSpace r I x) x₀
         let p := (extChartAt I x₀).symm y
         have hbaseβ : p ∈ eβ.baseSet := hbase
         change eβ.symmL 𝕜 p ((eβ ⟨p, β p⟩).2) = β p
@@ -439,12 +439,12 @@ private theorem fderivWithin_tensorRS_eval_modelSlots_center_eq_mvfderiv {r s : 
 noncomputable def localCovariantDerivTensor0SAt (r : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (β : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (β : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x)
-    (x₀ : M) : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r x₀ := by
-  letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
-  exact (trivializationAt (Tensor0SModel r 𝕜 E)
-      (fun x => Tensor0SSpace r I x) x₀).symm x₀
+    (x₀ : M) : TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r x₀ := by
+  letI := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
+  exact (trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+      (fun x => TensorField.Tensor0SSpace r I x) x₀).symm x₀
     (covariantDerivTensor0SModelWithin (𝕜 := 𝕜) (E := E) r
       (vectorFieldModelPullbackWithin (I := I) x₀ (fun x => X x))
       (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
@@ -455,7 +455,7 @@ noncomputable def localCovariantDerivTensor0SAt (r : ℕ)
 theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (β : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (β : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x)
     (V : Fin r -> (x : M) -> TangentSpace I x) (x₀ : M)
     (hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
@@ -497,12 +497,12 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
     rw [extChartAt_to_inv]
     exact e.symmL_continuousLinearMapAt
       (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
-  let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
+  let := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
   classical
   let y₀ : E := extChartAt I x₀ x₀
   let Xmodel : E :=
     vectorFieldModelPullbackWithin (I := I) x₀ (fun x => X x) y₀
-  let βm : E -> Tensor0SModel (𝕜 := 𝕜) (E := E) r :=
+  let βm : E -> TensorField.Tensor0SModel (𝕜 := 𝕜) (E := E) r :=
     tensor0SModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x₀ β
   let Vm : Fin r -> E -> E :=
@@ -511,7 +511,7 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
     connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀ y₀
   let slots : Fin r -> E := fun a => Vm a y₀
   have hprod :=
-    fderivWithin_tensor0SModel_eval_slots
+    TensorNabla.Model.fderivWithin_tensor0SModel_eval_slots
       (𝕜 := 𝕜) (E := E) (s := r) βm Vm (Set.range I) y₀ Xmodel
       hβmodel hVmodel
       (I.uniqueDiffOn y₀
@@ -548,9 +548,9 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
         (vectorFieldModelPullbackWithin (I := I) x₀ (fun x => X x))
         (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
         βm (Set.range I) y₀) slots := by
-    let eβ := trivializationAt (Tensor0SModel r 𝕜 E)
-      (fun x => Tensor0SSpace r I x) x₀
-    let Mβ : Tensor0SModel r 𝕜 E :=
+    let eβ := trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+      (fun x => TensorField.Tensor0SSpace r I x) x₀
+    let Mβ : TensorField.Tensor0SModel r 𝕜 E :=
       covariantDerivTensor0SModelWithin (𝕜 := 𝕜) (E := E) r
         (vectorFieldModelPullbackWithin (I := I) x₀ (fun x => X x))
         (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
@@ -562,7 +562,7 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
           (localCovariantDerivTensor0SAt
             (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X β x₀)
             (fun a : Fin r => V a x₀) := by
-      have h := Tensor0SSpace.trivializationAt_apply
+      have h := TensorField.Tensor0SSpace.trivializationAt_apply
         (𝕜 := 𝕜) (I := I) (x₀ := x₀) (x := x₀) r
         (localCovariantDerivTensor0SAt
           (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X β x₀)
@@ -576,8 +576,8 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
       unfold localCovariantDerivTensor0SAt
       change (eβ ⟨x₀, eβ.symm x₀ Mβ⟩).2 = Mβ
       rw [eβ.apply_mk_symm
-        (mem_baseSet_trivializationAt (Tensor0SModel r 𝕜 E)
-          (fun x => Tensor0SSpace r I x) x₀)]
+        (mem_baseSet_trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+          (fun x => TensorField.Tensor0SSpace r I x) x₀)]
     calc
       (localCovariantDerivTensor0SAt
         (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X β x₀)
@@ -611,7 +611,7 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
     _ =
       fderivWithin 𝕜 βm (Set.range I) y₀ Xmodel slots -
         ∑ a : Fin r, βm y₀ (Function.update slots a (Γ (slots a))) := by
-          simp [covariantDeriv_tensor0SModelWithin_apply_slots, βm, Xmodel, Γ, slots, y₀]
+          simp [TensorNabla.Model.covariantDeriv_tensor0SModelWithin_apply_slots, βm, Xmodel, Γ, slots, y₀]
     _ =
       mvfderiv (I := I) (fun p : M => β p (fun a : Fin r => V a p))
           x₀ (X x₀) -
@@ -635,29 +635,29 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
 
 omit [CompleteSpace 𝕜] in
 private theorem tensorRSModelInChart_apply_modelSlots_center {r s : ℕ}
-    (A : (x : M) -> TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (A : (x : M) -> TensorField.TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r s x)
-    (βm : Tensor0SModel r 𝕜 E) (slots : Fin s -> E) (x₀ : M) :
-    letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
+    (βm : TensorField.Tensor0SModel r 𝕜 E) (slots : Fin s -> E) (x₀ : M) :
+    letI := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
     (tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s x₀ A (extChartAt I x₀ x₀) βm) slots =
       (A x₀
-        ((trivializationAt (Tensor0SModel r 𝕜 E)
-          (fun x => Tensor0SSpace r I x) x₀).symmL 𝕜 x₀ βm))
+        ((trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+          (fun x => TensorField.Tensor0SSpace r I x) x₀).symmL 𝕜 x₀ βm))
         (fun a : Fin s =>
           (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL 𝕜 x₀
             (slots a)) := by
-  let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
+  let := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
   rw [tensorRSModelInChart, extChartAt_to_inv]
-  exact TensorRSSpace.trivializationAt_apply
+  exact TensorField.TensorRSSpace.trivializationAt_apply
     (𝕜 := 𝕜) (I := I) (x₀ := x₀) (x := x₀) r s
     (FiberBundle.mem_baseSet_trivializationAt' x₀) (A x₀) βm slots
 
 omit [CompleteSpace 𝕜] in
 private theorem tensorRSModelInChart_apply_update_modelOutputSlot_center {r s : ℕ}
-    (A : (x : M) -> TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (A : (x : M) -> TensorField.TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r s x)
-    (β : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (β : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x)
     (V : Fin s -> (x : M) -> TangentSpace I x)
     (W : (x : M) -> TangentSpace I x) (x₀ : M) (a : Fin s) :
@@ -686,18 +686,18 @@ private theorem tensorRSModelInChart_apply_update_modelOutputSlot_center {r s : 
     rw [extChartAt_to_inv]
     exact e.symmL_continuousLinearMapAt
       (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
-  let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
+  let := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
   rw [tensorRSModelInChart_apply_modelSlots_center]
   have hβ :
-      (trivializationAt (Tensor0SModel r 𝕜 E)
-        (fun x => Tensor0SSpace r I x) x₀).symmL 𝕜 x₀
+      (trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+        (fun x => TensorField.Tensor0SSpace r I x) x₀).symmL 𝕜 x₀
           (tensor0SModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
             (M := M) r x₀ β (extChartAt I x₀ x₀)) =
         β x₀ := by
     unfold tensor0SModelInChart tensor0SModelAt
     rw [extChartAt_to_inv]
-    let eβ := trivializationAt (Tensor0SModel r 𝕜 E)
-      (fun x => Tensor0SSpace r I x) x₀
+    let eβ := trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+      (fun x => TensorField.Tensor0SSpace r I x) x₀
     change eβ.symmL 𝕜 x₀ ((eβ ⟨x₀, β x₀⟩).2) = β x₀
     have hcoord : (eβ ⟨x₀, β x₀⟩).2 = eβ.continuousLinearMapAt 𝕜 x₀ (β x₀) := by
       rw [Bundle.Trivialization.continuousLinearMapAt_apply]
@@ -729,7 +729,7 @@ private theorem tensorRSModelInChart_apply_update_modelOutputSlot_center {r s : 
 theorem localCovDeriv0S_sub {r : ℕ}
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (β : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (β : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x)
     (V : Fin r -> (x : M) -> TangentSpace I x) (x₀ : M)
     (hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
@@ -819,9 +819,9 @@ theorem localCovDeriv0S_sub {r : ℕ}
 theorem nablaRSFun_eval_moving {r s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
-    (β : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (β : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x)
     (V : Fin s -> (x : M) -> TangentSpace I x) (x₀ : M)
     (hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
@@ -865,15 +865,15 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
     rw [extChartAt_to_inv]
     exact e.symmL_continuousLinearMapAt
       (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
-  let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
+  let := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
   classical
   let y₀ : E := extChartAt I x₀ x₀
   let Xmodel : E :=
     vectorFieldModelPullbackWithin (I := I) x₀ (fun x => X x) y₀
-  let Tm : E -> TensorRSModel r s 𝕜 E :=
+  let Tm : E -> TensorField.TensorRSModel r s 𝕜 E :=
     tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r s x₀ (fun x => T x)
-  let βm : E -> Tensor0SModel r 𝕜 E :=
+  let βm : E -> TensorField.Tensor0SModel r 𝕜 E :=
     tensor0SModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x₀ β
   let Vm : Fin s -> E -> E :=
@@ -891,19 +891,19 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
         contMDiffWithinAt_extChartAt_symm_range_self
           (I := I) (n := (∞ : WithTop ℕ∞)) x₀
     have hmodel_center :
-        ContMDiffAt I 𝓘(𝕜, TensorRSModel r s 𝕜 E) (∞ : WithTop ℕ∞)
+        ContMDiffAt I 𝓘(𝕜, TensorField.TensorRSModel r s 𝕜 E) (∞ : WithTop ℕ∞)
           (fun x : M => tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H)
             (I := I) (M := M) r s x₀ x (T x))
           ((extChartAt I x₀).symm y₀) := by
       simpa [tensorRSModelAt, y₀, extChartAt_to_inv] using hcd
     have hcomp := ContMDiffAt.comp_contMDiffWithinAt
       (I := 𝓘(𝕜, E)) (I' := I)
-      (I'' := 𝓘(𝕜, TensorRSModel r s 𝕜 E))
+      (I'' := 𝓘(𝕜, TensorField.TensorRSModel r s 𝕜 E))
       (x := y₀) hmodel_center hsymm
     have hdiff := hcomp.contDiffWithinAt.differentiableWithinAt (by simp)
     let hdiff' : DifferentiableWithinAt 𝕜 Tm (Set.range I) y₀ := hdiff
     exact hdiff'
-  have hprod := covariantDeriv_tensorRSModelWithin_eval_derivation
+  have hprod := TensorNabla.Model.covariantDeriv_tensorRSModelWithin_eval_derivation
     (𝕜 := 𝕜) (E := E) (r := r) (s := s)
     Tm βm Vm
     (vectorFieldModelPullbackWithin (I := I) x₀ (fun x => X x))
@@ -943,13 +943,13 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
           (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
           Tm (Set.range I) y₀ (βm y₀)) slots := by
     have hβcenter :
-        (trivializationAt (Tensor0SModel r 𝕜 E)
-          (fun x => Tensor0SSpace r I x) x₀).symmL 𝕜 x₀ (βm y₀) =
+        (trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+          (fun x => TensorField.Tensor0SSpace r I x) x₀).symmL 𝕜 x₀ (βm y₀) =
           β x₀ := by
       unfold βm tensor0SModelInChart tensor0SModelAt
       rw [extChartAt_to_inv]
-      let eβ := trivializationAt (Tensor0SModel r 𝕜 E)
-        (fun x => Tensor0SSpace r I x) x₀
+      let eβ := trivializationAt (TensorField.Tensor0SModel r 𝕜 E)
+        (fun x => TensorField.Tensor0SSpace r I x) x₀
       change eβ.symmL 𝕜 x₀ ((eβ ⟨x₀, β x₀⟩).2) = β x₀
       have hcoord : (eβ ⟨x₀, β x₀⟩).2 = eβ.continuousLinearMapAt 𝕜 x₀ (β x₀) := by
         rw [Bundle.Trivialization.continuousLinearMapAt_apply]
@@ -958,7 +958,7 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
       rw [hcoord]
       exact eβ.symmL_continuousLinearMapAt (R := 𝕜)
         (FiberBundle.mem_baseSet_trivializationAt' x₀) (β x₀)
-    let F : (p : M) -> TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H)
+    let F : (p : M) -> TensorField.TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H)
         (I := I) (M := M) r s p := fun p =>
       nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s cov X T p
@@ -974,9 +974,9 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
       dsimp only [y₀]
       rw [extChartAt_to_inv]
       dsimp only [F]
-      unfold nablaRSFun TensorLieDeriv.mcovariantDerivTensorRSFromConnection
-        TensorLieDeriv.mcovariantDerivTensorRSWithinFromConnection
-      rw [TensorLieDeriv.modelAt_mcovariantDeriv]
+      unfold nablaRSFun TensorNabla.mcovariantDerivTensorRSFromConnection
+        TensorNabla.mcovariantDerivTensorRSWithinFromConnection
+      rw [RawDefs.modelAt_mcovariantDeriv]
       simp only [Tm, Set.preimage_univ, Set.univ_inter]
       rfl
     calc
@@ -1067,9 +1067,9 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
 theorem nablaRSFun_connection_difference_apply {r s : ℕ}
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
-    (β : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+    (β : (x : M) -> TensorField.Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r x)
     (V : Fin s -> (x : M) -> TangentSpace I x) (x₀ : M)
     (hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
@@ -1169,7 +1169,7 @@ theorem nablaRSFun_connection_difference_apply {r s : ℕ}
 private theorem localCovariantDerivTensor0SAt_eq_nabla0SFun {r : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (x₀ : M) :
     localCovariantDerivTensor0SAt
@@ -1177,9 +1177,9 @@ private theorem localCovariantDerivTensor0SAt_eq_nabla0SFun {r : ℕ}
       (fun x => α x) x₀ =
       nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X α x₀ := by
   simp only [localCovariantDerivTensor0SAt, nabla0SFun,
-    TensorLieDeriv.mcovariantDerivTensor0SFromConnection,
-    TensorLieDeriv.mcovariantDerivTensor0SWithinFromConnection,
-    TensorLieDeriv.mcovariantDerivTensor0SWithin,
+    TensorNabla.mcovariantDerivTensor0SFromConnection,
+    TensorNabla.mcovariantDerivTensor0SWithinFromConnection,
+    TensorNabla.mcovariantDerivTensor0SWithin,
     Set.preimage_univ, Set.univ_inter]
   rfl
 
@@ -1187,7 +1187,7 @@ theorem nabla0SFun_eval_coordFrame_moving {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (V : Fin s -> (x : M) -> TangentSpace I x)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x₀ : M)
     (hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
@@ -1227,5 +1227,5 @@ theorem nabla0SFun_eval_coordFrame_moving {s : ℕ}
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (r := s) cov X (fun x => α x) V x₀ hpair hβmodel hV hVmodel hcoord
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity

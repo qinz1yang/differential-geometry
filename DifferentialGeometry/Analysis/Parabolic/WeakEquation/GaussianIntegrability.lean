@@ -47,9 +47,8 @@ open scoped ContDiff ENNReal Manifold
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -64,8 +63,8 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 
 private theorem integrable_toEuclidean_chartGaussianResidual
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn (I := I) D g) (α : M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) D g) (α : M)
     {a b : ℝ} (hreg : Icc a b ⊆ D.regular)
     {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩt : closure Ω ⊆ chartTargetEuclid (I := I) α)
@@ -83,19 +82,19 @@ private theorem integrable_toEuclidean_chartGaussianResidual
             (EuclideanSpace.single j 1) *
           fderiv ℝ φ q (0, EuclideanSpace.single i 1)))
       ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) := by
-  let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContinuousOn (fun q : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => densityOnEuclid (I := I) (g q.1) α q.2)
       (Icc a b ×ˢ closure Ω) :=
-    (densityOnEuclid_family_continuousOn (G := G) hg hreg α).mono
-      (prod_mono Subset.rfl hΩt)
+    (Dirichlet.densityOnEuclid_family_continuousOn (G := G) hg hreg α).mono
+      (_root_.Set.prod_mono Subset.rfl hΩt)
   have hA (i j : Fin (Module.finrank ℝ E)) :
       ContinuousOn (fun q : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => invGramOnEuclid (I := I) (g q.1) α i j q.2)
         (Icc a b ×ˢ closure Ω) :=
-    (invGramOnEuclid_family_continuousOn (G := G) hg hreg α i j).mono
-      (prod_mono Subset.rfl hΩt)
+    (Dirichlet.invGramOnEuclid_family_continuousOn (G := G) hg hreg α i j).mono
+      (_root_.Set.prod_mono Subset.rfl hΩt)
   have htime : Integrable
       (fun q : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => densityOnEuclid (I := I) (g q.1) α q.2 *
         u (q.1, (toEuclidean (E := E)).symm q.2) * fderiv ℝ φ q (1, 0))
@@ -110,7 +109,7 @@ private theorem integrable_toEuclidean_chartGaussianResidual
       (hρ.mul hu.continuousOn).mul htest
     rw [Measure.prod_restrict]
     exact (hc.integrableOn_compact (isCompact_Icc.prod hΩc)).mono_set
-      (prod_mono Subset.rfl subset_closure)
+      (_root_.Set.prod_mono Subset.rfl subset_closure)
   have hterm (i j : Fin (Module.finrank ℝ E)) : Integrable
       (fun q : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => densityOnEuclid (I := I) (g q.1) α q.2 *
         u (q.1, (toEuclidean (E := E)).symm q.2) *
@@ -143,7 +142,7 @@ private theorem integrable_toEuclidean_chartGaussianResidual
         ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) := by
       rw [Measure.prod_restrict]
       exact (hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩc)
-        (measurableSet_Icc.prod hΩ.measurableSet) (prod_mono Subset.rfl subset_closure))
+        (measurableSet_Icc.prod hΩ.measurableSet) (_root_.Set.prod_mono Subset.rfl subset_closure))
     apply (memLp_one_iff_integrable.mp (hdf.fun_mul (r := 1) hcMem)).congr
     exact Filter.Eventually.of_forall fun q =>
       (mul_left_comm _ _ _).trans (mul_assoc _ _ _).symm
@@ -176,8 +175,8 @@ private theorem integrable_toEuclidean_chartGaussianResidual
   exact Filter.Eventually.of_forall fun q => (mul_add _ _ _).symm
 
 theorem integrable_chartGaussianResidual_of_locallyLipschitzOn
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn (I := I) D g) (α : M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) D g) (α : M)
     {a b : ℝ} (hreg : Icc a b ⊆ D.regular)
     {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩt : closure Ω ⊆ chartTargetEuclid (I := I) α)

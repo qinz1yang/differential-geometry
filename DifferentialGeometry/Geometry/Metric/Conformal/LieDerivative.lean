@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry
 
 open _root_.Bundle
 open Connection (leviCivitaConnection)
-open DifferentialGeometry.Integral.DivergenceTheorem (tangentSectionAction)
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative (tangentSectionAction)
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -26,7 +26,7 @@ variable [T2Space M] [BoundarylessManifold I M]
 private theorem lieDerivMetric_apply_sections
     (g : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    RicciFlow.DeTurck.lieDerivMetric g X x (Y x) (Z x) =
+    DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric g X x (Y x) (Z x) =
       tangentSectionAction X (fun y => g.inner y (Y y) (Z y)) x -
         g.inner x (VectorField.mlieBracket I X Y x) (Z x) -
         g.inner x (Y x) (VectorField.mlieBracket I X Z x) := by
@@ -38,7 +38,7 @@ private theorem lieDerivMetric_apply_sections
   have hZ := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
     (Connection.leviCivitaConnection_torsion_eq_zero g)
     (x := x) X.mdifferentiableAt Z.mdifferentiableAt
-  rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+  rw [DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
   change tangentSectionAction X (fun y => g.inner y (Y y) (Z y)) x = _ at hm
   rw [hm, ← hY, ← hZ]
   simp only [map_sub, sub_apply]
@@ -65,8 +65,8 @@ theorem lieDerivMetric_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (x : M) (v w : TangentSpace I x) :
-    RicciFlow.DeTurck.lieDerivMetric (conformalMetric g u) X x v w =
-      Real.exp (2 * u x) * RicciFlow.DeTurck.lieDerivMetric g X x v w +
+    DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (conformalMetric g u) X x v w =
+      Real.exp (2 * u x) * DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric g X x v w +
         2 * tangentSectionAction X u x * (conformalMetric g u).inner x v w := by
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
     (I := I) (n := (⊤ : ℕ∞)) (F := E) (V := TangentSpace I) x v
@@ -77,7 +77,7 @@ theorem lieDerivMetric_conformalMetric
   have hcoeff : ContMDiff I 𝓘(Real) ∞ (fun y : M => Real.exp (2 * u y)) :=
     Real.contDiff_exp.contMDiff.comp (contMDiff_const.mul u.contMDiff)
   have hpair := Operator.contMDiff_g_inner_of_smooth_sections g Y Z
-  rw [Integral.DivergenceTheorem.tangent_mul X
+  rw [DifferentialGeometry.Geometry.Operator.tangent_mul X
     (hcoeff.mdifferentiableAt (by simp)) (hpair.mdifferentiableAt (by simp)),
     tangentSectionAction_exp_two_mul]
   ring

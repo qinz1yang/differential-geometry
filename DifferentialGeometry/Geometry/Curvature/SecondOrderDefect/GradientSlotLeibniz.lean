@@ -10,14 +10,12 @@ public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameCur
 open Bundle Manifold
 open scoped ContDiff
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -25,11 +23,8 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -135,7 +130,7 @@ theorem frozenFrameTrace_section_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        (frozenFrameTrace (I := I) g r s T x y)) := by
+        (Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y)) := by
   classical
   have hsummand : ∀ i : Fin (Module.finrank ℝ E),
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -152,13 +147,13 @@ theorem frozenFrameTrace_section_contMDiff
     (fun i _ => hsummand i)
   have hpt : (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        (frozenFrameTrace (I := I) g r s T x y)) =
+        (Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y)) =
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
         (∑ i : Fin (Module.finrank ℝ E),
           tensorSecondCovDeriv (I := I) g r s
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y)) := by
-    funext y; rw [frozenFrameTrace_def]
+    funext y; rw [Connection.Laplacian.frozenFrameTrace_def]
   rw [hpt]
   exact hsum
 
@@ -209,17 +204,17 @@ theorem covDeriv_frozenFrameTrace_eq_sum
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (x : M) (v : TangentSpace I x) :
     (tensorCov (I := I) g r s).toFun
-        (fun y : M => frozenFrameTrace (I := I) g r s T x y) x v =
+        (fun y : M => Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y) x v =
       ∑ i : Fin (Module.finrank ℝ E),
         (tensorCov (I := I) g r s).toFun
           (fun y : M => tensorSecondCovDeriv (I := I) g r s
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) x v := by
   classical
-  have hfrozen : (fun y : M => frozenFrameTrace (I := I) g r s T x y) =
+  have hfrozen : (fun y : M => Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y) =
       (fun y : M => ∑ i : Fin (Module.finrank ℝ E),
         tensorSecondCovDeriv (I := I) g r s
           (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) := by
-    funext y; rw [frozenFrameTrace_def]
+    funext y; rw [Connection.Laplacian.frozenFrameTrace_def]
   rw [hfrozen]
   have hσ : ∀ i : Fin (Module.finrank ℝ E),
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
@@ -250,7 +245,7 @@ theorem covDeriv_rawConnLap_eq_frozenFrameTrace_sum
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) x v := by
   classical
   have hagree : ∀ᶠ y in 𝓝 x, rawTensorConnLap (I := I) g r s T y =
-      frozenFrameTrace (I := I) g r s T x y :=
+      Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y :=
     rawTensorConnLap_eventuallyEq_frozenFrameTrace (I := I) g r s T hT x
   have hLap : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -258,11 +253,11 @@ theorem covDeriv_rawConnLap_eq_frozenFrameTrace_sum
     (rawTensorConnLap_contMDiff (I := I) g r s T hT).mdifferentiable (by norm_num) x
   have hFrozen : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y (frozenFrameTrace (I := I) g r s T x y)) x :=
+        (E := fun z : M => TensorRSSpace r s I z) y (Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y)) x :=
     (frozenFrameTrace_section_contMDiff (I := I) g r s hT x).mdifferentiable (by norm_num) x
   have hcongr := tensorRSCovariantDerivative_congr_of_eventuallyEq (I := I) g r s
     (σ := fun y : M => rawTensorConnLap (I := I) g r s T y)
-    (σ' := fun y : M => frozenFrameTrace (I := I) g r s T x y)
+    (σ' := fun y : M => Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y)
     hagree hLap hFrozen
   rw [show (tensorCov (I := I) g r s).toFun
         (fun y : M => rawTensorConnLap (I := I) g r s T y) x v =
@@ -297,24 +292,24 @@ theorem covGradBundleEquiv_covDeriv_rawConnLap_eq_sum
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (x : M) :
-    covGradBundleEquiv (I := I) (M := M) r s x
+    Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
         ((tensorCov (I := I) g r s).toFun
           (fun y : M => rawTensorConnLap (I := I) g r s T y) x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        covGradBundleEquiv (I := I) (M := M) r s x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           ((tensorCov (I := I) g r s).toFun
             (fun y : M => tensorSecondCovDeriv (I := I) g r s
               (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) x) := by
   rw [covDerivMap_rawConnLap_eq_frozenFrameTrace_sum (I := I) g r s hT x]
-  exact map_sum (covGradBundleEquiv (I := I) (M := M) r s x) _ _
+  exact map_sum (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x) _ _
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGrad_rawConnLap_toSection_eq_frame_sum
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (covGrad (I := I) (M := M) g 0 2
-        (rawTensorConnLapSmooth (I := I) g 0 2 T₀)).toSection x =
+        (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T₀)).toSection x =
       ∑ i : Fin (Module.finrank ℝ E),
-        covGradBundleEquiv (I := I) (M := M) 0 2 x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 2 x
           ((tensorCov (I := I) g 0 2).toFun
             (fun y : M => tensorSecondCovDeriv (I := I) g 0 2
               (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
@@ -324,10 +319,10 @@ theorem covGrad_rawConnLap_toSection_eq_frame_sum
         (E := fun z : M => TensorRSSpace 0 2 I z) y (T₀.toSection y)) :=
     T₀.toSection.contMDiff
   rw [covGrad_toSection_apply (I := I) (M := M) g 0 2
-    (rawTensorConnLapSmooth (I := I) g 0 2 T₀) x]
-  rw [show (fun y : M => (rawTensorConnLapSmooth (I := I) g 0 2 T₀).toSection y) =
+    (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T₀) x]
+  rw [show (fun y : M => (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T₀).toSection y) =
       (fun y : M => rawTensorConnLap (I := I) g 0 2 (fun z : M => T₀.toSection z) y) from by
-    funext y; rw [rawTensorConnLapSmooth_toSection_apply]]
+    funext y; rw [Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]]
   exact covGradBundleEquiv_covDeriv_rawConnLap_eq_sum (I := I) g 0 2 hT x
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -338,7 +333,7 @@ theorem covGradRoughLapCurv_toSection_eq_frame_sum
         (tensorSecondCovDeriv (I := I) g 0 3
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (fun y : M => (covGrad (I := I) (M := M) g 0 2 T₀).toSection y) x -
-          covGradBundleEquiv (I := I) (M := M) 0 2 x
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 2 x
             ((tensorCov (I := I) g 0 2).toFun
               (fun y : M => tensorSecondCovDeriv (I := I) g 0 2
                 (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)

@@ -68,7 +68,7 @@ theorem courant_lebesgue_equicontinuity (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     ∃ η : ℝ, 0 < η ∧ ∀ (u : C(closedDisk, M)) (Q : ℂ → M), SmoothDiskExtension (E := E) u Q →
       (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapEnergyDensity g (diskExtension u) z) ≤ Λ →
       (∀ j, diskTrace u (θ j) = Γ (θ j)) →
-      ∀ σ : C(loopCircle, loopCircle), IsWeaklyMonotoneOnce σ → diskTrace u = Γ.comp σ →
+      ∀ σ : C(loopCircle, loopCircle), DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ → diskTrace u = Γ.comp σ →
       ∀ s t : loopCircle, dist s t < η → dist (σ s) (σ t) < ε := by
   have hpi := Real.pi_pos
   obtain ⟨g₁, hg₁, hgap⟩ := exists_pos_gap hθ
@@ -168,7 +168,7 @@ theorem courant_lebesgue_equicontinuity_varying
     (huB : ∀ n, range (u n) ⊆ B) (huθ : ∀ n j, diskTrace (u n) (θ j) = Γ (θ j))
     {Λ : ℝ} (hΛ0 : 0 ≤ Λ) (hΛ : ∀ n, riemannianDiskArea (Gn n) (u n) ≤ Λ) {ε : ℝ} (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ᶠ n in atTop, ∀ σ : C(loopCircle, loopCircle),
-      IsWeaklyMonotoneOnce σ → diskTrace (u n) = Γ.comp σ →
+      DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ → diskTrace (u n) = Γ.comp σ →
       ∀ s t : loopCircle, dist s t < η → dist (σ s) (σ t) < ε := by
   obtain ⟨η, hη, hmain⟩ := courant_lebesgue_equicontinuity G hΓ.embedding θ hθ
     (Λ := 2 * Λ) (by linarith) hε

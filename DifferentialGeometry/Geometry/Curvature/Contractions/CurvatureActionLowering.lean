@@ -4,8 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
 
 public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
 set_option autoImplicit false
 
@@ -13,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -32,7 +31,7 @@ theorem curvatureAction0SAt_eq_rm04 {s : ℕ}
     (Rm13 : Tensor13Section (I := I) (M := M))
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (hLower : Rm04LowersRm13At (I := I) g x (Rm13 x) Rm04)
-    (S : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (S : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (X Y : TangentSpace I x) (slots : Fin s -> TangentSpace I x) :
     curvatureAction0SAt (I := I) Rm13 S X Y slots =
       -∑ q : Fin s, ∑ p : Idx,

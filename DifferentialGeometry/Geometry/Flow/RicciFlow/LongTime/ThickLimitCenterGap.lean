@@ -11,22 +11,21 @@ public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Abstract
 
-variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
-  [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
+variable {V : Type*} [TopologicalSpace V] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace V]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 
-theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric ThreeModel V)
-    (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
-    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
+theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V)
+    (L : ℕ → ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hEx : 0 < Ex)
+    (hS : IsSolutionOn (flowOn g) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
+    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     {K : Set V} (hK : IsCompact K)
     (hconv : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0, ∀ y ∈ K, ∀ a : ℕ, a ≤ 2 →
@@ -39,12 +38,12 @@ theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (fun ε hε => by
       obtain ⟨N, hN⟩ := hconv ε hε
       exact ⟨N, fun n hn s hs y hy => hN n hn s hs y hy 0 (by norm_num)⟩)
-  have hreg : Icc s₁ s₂ ⊆ (RealTimeInterval.closed (-θ) 0 (by linarith)).regular := by
+  have hreg : Icc s₁ s₂ ⊆ (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (by linarith)).regular := by
     intro r hr
     exact ⟨lt_of_lt_of_le hs₁ hr.1, lt_of_le_of_lt hr.2 hs₂⟩
-  obtain ⟨B₀, hB₀, hB⟩ := exists_metricCovDerivNorm_bound_on_compact_regular g hS.smoothMetric
+  obtain ⟨B₀, hB₀, hB⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Time.exists_metricCovDerivNorm_bound_on_compact_regular g hS.smoothMetric
     hreg (g 0) hK 2
-  obtain ⟨C, hC, hdiff⟩ := exists_abs_metricScalarAt_sub_le (g 0) hK lam (B₀ + 1) hlam
+  obtain ⟨C, hC, hdiff⟩ := Curvature.exists_abs_metricScalarAt_sub_le (g 0) hK lam (B₀ + 1) hlam
   obtain ⟨N₂, hN₂⟩ := hconv (min 1 (η / (4 * C))) (by positivity)
   refine ⟨max N₁ N₂, fun n hn s hs y hy => ?_⟩
   have hsθ : s ∈ Icc (-θ) 0 := ⟨by linarith [hs.1], by linarith [hs.2]⟩
@@ -54,7 +53,7 @@ theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric ThreeModel V)
       min 1 (η / (4 * C)) := fun z hz a ha => hN₂ n hn₂ s hsθ z hz a ha
   have h := hdiff (L n s) (g s) (fun z hz ξ => (hN₁ n hn₁ s hsθ z hz ξ).1)
     (fun z hz ξ => (hN₁ n hn₁ s hsθ z hz ξ).2)
-    (fun z hz a ha => (covNorm_le_add a (L n s) (g s) (g 0) z).trans
+    (fun z hz a ha => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add a (L n s) (g s) (g 0) z).trans
       (add_le_add (hB a ha s hs z hz) ((hsmall z hz a ha).le.trans (min_le_left _ _))))
     (fun z hz a ha => (hB a ha s hs z hz).trans (by linarith)) y hy
   have hsum : ∑ q ∈ Finset.range 3, metricDerivNorm q (L n s) (g s) (g 0) y ≤
@@ -152,7 +151,7 @@ end Real
 
 section Slices
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem exists_regularSlice_mem_Ioo (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hab : a < b) : ∃ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice O, s.time ∈ Ioo a b := by
@@ -169,18 +168,18 @@ end Slices
 
 section Gap
 
-variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
-  [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
-variable {P : OrientedThreeStage.{u}} {g₀ : P.Metric}
+variable {V : Type*} [TopologicalSpace V] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace V]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P.Metric}
 
 local instance measurableSpaceV : MeasurableSpace V := borel V
 private local instance borelV_O7 : BorelSpace V := ⟨rfl⟩
 
-theorem scalar_lower_limit (g : ℝ → SmoothRiemannianMetric ThreeModel V)
-    (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex c : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
+theorem scalar_lower_limit (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V)
+    (L : ℕ → ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V) {θ Ex c : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex) (hc : 0 ≤ c)
-    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
-    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
+    (hS : IsSolutionOn (flowOn g) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
+    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
       ∀ y ∈ K, ∀ a : ℕ, a ≤ 2 → metricDerivNorm a (L n s) (g s) (g 0) y < ε)
@@ -202,11 +201,11 @@ theorem scalar_lower_limit (g : ℝ → SmoothRiemannianMetric ThreeModel V)
 
 theorem scalar_upper_limit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (g : ℝ → SmoothRiemannianMetric ThreeModel V)
-    (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V)
+    (L : ℕ → ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
-    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
+    (hS : IsSolutionOn (flowOn g) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
+    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
       ∀ y ∈ K, ∀ a : ℕ, a ≤ 2 → metricDerivNorm a (L n s) (g s) (g 0) y < ε)
@@ -215,7 +214,7 @@ theorem scalar_upper_limit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
       ∀ B : Set V, MeasurableSet B → ∀ κ : ℝ, 0 ≤ κ →
       (∀ y ∈ B, κ ≤ metricScalarAt (L n s) y +
         3 * t n / (2 * (t n * (1 + s) + Hp.scalarShift))) →
-      Real.sqrt (t n) * κ * (riemannianVolumeMeasure ThreeModel V (L n s) B).toReal ≤
+      Real.sqrt (t n) * κ * (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (L n s) B).toReal ≤
         metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s))) Hp.scalarShift
           (t n * (1 + s))) :
     ∀ s ∈ Ioo (-θ) 0, ∀ y, metricScalarAt (g s) y ≤ -3 / (2 * (1 + s)) := by
@@ -270,19 +269,19 @@ theorem scalar_upper_limit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     rw [hs₁def, hs₂def] at hs
     constructor <;> linarith only [hrδ, hδ', hs.1, hs.2]
-  have : LocallyCompactSpace ThreeSpace := ThreeModel.locallyCompactSpace
-  have : LocallyCompactSpace V := ChartedSpace.locallyCompactSpace ThreeSpace V
+  have : LocallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := DifferentialGeometry.Topology.Manifold.Background.ThreeModel.locallyCompactSpace
+  have : LocallyCompactSpace V := ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace V
   obtain ⟨K, hKn, hKU, hK⟩ := local_compact_nhds hU
   obtain ⟨B, hBdef⟩ : ∃ x : Set V, x = interior K := ⟨_, rfl⟩
   have hy₀B : y₀ ∈ B := hBdef ▸ mem_interior_iff_mem_nhds.mpr hKn
   have hBK : B ⊆ K := hBdef ▸ interior_subset
   have hBopen : IsOpen B := hBdef ▸ isOpen_interior
   have hBmeas : MeasurableSet B := hBopen.measurableSet
-  have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure ThreeModel V (g 0)) :=
+  have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (g 0)) :=
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (g 0)
-  have : (riemannianVolumeMeasure ThreeModel V (g 0)).IsOpenPosMeasure :=
+  have : (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (g 0)).IsOpenPosMeasure :=
     riemannianVolumeMeasure_isOpenPosMeasure (g 0)
-  have hvB0 : 0 < (riemannianVolumeMeasure ThreeModel V (g 0) B).toReal := by
+  have hvB0 : 0 < (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (g 0) B).toReal := by
     apply ENNReal.toReal_pos
     · exact (hBopen.measure_pos _ ⟨y₀, hy₀B⟩).ne'
     · exact ((measure_mono hBK).trans_lt hK.measure_lt_top).ne
@@ -292,22 +291,22 @@ theorem scalar_upper_limit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
     (K := K) (fun ε hε => by
       obtain ⟨N, hN⟩ := hconv K hK ε hε
       exact ⟨N, fun n hn s hs y hy => hN n hn s hs y hy 0 (by norm_num)⟩)
-  obtain ⟨v₀, hv₀⟩ : ∃ x : ℝ, x = (riemannianVolumeMeasure ThreeModel V (g 0) B).toReal /
-    Real.sqrt (lam⁻¹ ^ Module.finrank ℝ ThreeSpace) := ⟨_, rfl⟩
+  obtain ⟨v₀, hv₀⟩ : ∃ x : ℝ, x = (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (g 0) B).toReal /
+    Real.sqrt (lam⁻¹ ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨_, rfl⟩
   have hv₀pos : 0 < v₀ := by
     rw [hv₀]
     exact div_pos hvB0 (Real.sqrt_pos.mpr (pow_pos (inv_pos.mpr hlam) _))
   have hvol : ∀ n ≥ N₀, ∀ s ∈ Icc (-θ) 0,
-      v₀ ≤ (riemannianVolumeMeasure ThreeModel V (L n s) B).toReal := by
+      v₀ ≤ (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (L n s) B).toReal := by
     intro n hn s hs
-    have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure ThreeModel V (L n s)) :=
+    have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (L n s)) :=
       riemannianVolumeMeasure_isFiniteMeasureOnCompacts (L n s)
     have hcmp := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
       (L n s) (g 0) (inv_pos.mpr hlam) hBmeas (fun x hx v => by
         have := (hN₀ n hn s hs x (hBK hx) v).1
         rw [inv_mul_eq_div, le_div_iff₀ hlam]
         simpa only [mul_comm] using this)
-    have hfin : riemannianVolumeMeasure ThreeModel V (L n s) B ≠ ⊤ :=
+    have hfin : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (L n s) B ≠ ⊤ :=
       ((measure_mono hBK).trans_lt hK.measure_lt_top).ne
     have h2 := (ENNReal.toReal_le_toReal
       ((measure_mono hBK).trans_lt hK.measure_lt_top).ne
@@ -437,11 +436,11 @@ theorem scalar_upper_limit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
 
 theorem ricci_limit_of_realizations {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (g : ℝ → SmoothRiemannianMetric ThreeModel V)
-    (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V)
+    (L : ℕ → ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V) {θ Ex : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)))
-    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
+    (hS : IsSolutionOn (flowOn g) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)))
+    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
       ∀ y ∈ K, ∀ a : ℕ, a ≤ 2 → metricDerivNorm a (L n s) (g s) (g 0) y < ε)
@@ -452,7 +451,7 @@ theorem ricci_limit_of_realizations {F : DifferentialGeometry.RicciFlow.Surgery.
       ∀ B : Set V, MeasurableSet B → ∀ κ : ℝ, 0 ≤ κ →
       (∀ y ∈ B, κ ≤ metricScalarAt (L n s) y +
         3 * t n / (2 * (t n * (1 + s) + Hp.scalarShift))) →
-      Real.sqrt (t n) * κ * (riemannianVolumeMeasure ThreeModel V (L n s) B).toReal ≤
+      Real.sqrt (t n) * κ * (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel V (L n s) B).toReal ≤
         metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s))) Hp.scalarShift
           (t n * (1 + s))) :
     ∀ s ∈ Icc (-θ) 0, RicciEqualsMetricMultiple (g s) (-(2 * (1 + s))⁻¹) := by

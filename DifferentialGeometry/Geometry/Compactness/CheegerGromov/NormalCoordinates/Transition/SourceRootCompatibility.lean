@@ -12,9 +12,9 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,26 +23,26 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   [∀ k, IsManifold I ∞ (M k)] [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [∀ k, RiemannianBundle (fun x : M k ↦ TangentSpace I x)]
   [∀ k, PseudoEMetricSpace (M k)] [∀ k, IsRiemannianManifold I (M k)]
   [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k ↦ TangentSpace I x)]
 
-theorem IntrinsicBallChart.eventually_eqOn_recentered_hom_of_invVelocity_roots
+theorem eventually_eqOn_recentered_hom_of_invVelocity_roots
     (g : ∀ k, SmoothRiemannianMetric I (M k))
-    (hEnorm : ∀ k, IsMetricNorm (I := I) (M := M k) (g k))
+    (hEnorm : ∀ k, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M k) (g k))
     (p q : ∀ k, M k) {rho : ℝ} (hrho : 0 < rho)
     (c : ∀ k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (p k) rho)
     (d : ∀ k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (q k) rho)
     (hell₁ : ∀ k, ∀ z ∈ Metric.ball (0 : E) rho, ∀ v : E,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ∧
-      intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ≤ 2 * ‖v‖ ^ 2)
+      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ∧
+      Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ≤ 2 * ‖v‖ ^ 2)
     (hell₂ : ∀ k, ∀ z ∈ Metric.ball (0 : E) rho, ∀ v : E,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) (g k) (hEnorm k) (q k) z v v ∧
-      intrinsicFrameMetric (I := I) (g k) (hEnorm k) (q k) z v v ≤ 2 * ‖v‖ ^ 2)
+      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (q k) z v v ∧
+      Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (q k) z v v ≤ 2 * ‖v‖ ^ 2)
     (hnear : ∀ᶠ k in atTop, edist (q k) (p k) < ENNReal.ofReal (rho / 4))
     {J : E → E}
     (hJ : MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (rho / 2))
@@ -64,7 +64,7 @@ theorem IntrinsicBallChart.eventually_eqOn_recentered_hom_of_invVelocity_roots
         Metric.closedBall (0 : E × E) ε₁ ⊆ (e₁ k).target ∧
         ContDiffOn ℝ ∞ ((e₁ k).symm : E × E → E × E) (e₁ k).target ∧
         (∀ z ∈ (e₁ k).source,
-          (cc k).pair (e₁ k z) = Exponential.diagExp (g k) (hEnorm k) ((cc k).tangent z)) ∧
+          (cc k).pair (e₁ k z) = Variation.Smoothness.diagExp (g k) (hEnorm k) ((cc k).tangent z)) ∧
         ∀ z ∈ (e₁ k).source,
           z.1 ∈ Metric.ball (0 : E) (cc k).radius ∧
           (e₁ k z).1 ∈ Metric.ball (0 : E) (cc k).radius ∧
@@ -73,7 +73,7 @@ theorem IntrinsicBallChart.eventually_eqOn_recentered_hom_of_invVelocity_roots
         Metric.closedBall (0 : E × E) ε₂ ⊆ (e₂ k).target ∧
         ContDiffOn ℝ ∞ ((e₂ k).symm : E × E → E × E) (e₂ k).target ∧
         (∀ z ∈ (e₂ k).source,
-          (dd k).pair (e₂ k z) = Exponential.diagExp (g k) (hEnorm k) ((dd k).tangent z)) ∧
+          (dd k).pair (e₂ k z) = Variation.Smoothness.diagExp (g k) (hEnorm k) ((dd k).tangent z)) ∧
         ∀ z ∈ (e₂ k).source,
           z.1 ∈ Metric.ball (0 : E) (dd k).radius ∧
           (e₂ k z).1 ∈ Metric.ball (0 : E) (dd k).radius ∧
@@ -97,9 +97,9 @@ theorem IntrinsicBallChart.eventually_eqOn_recentered_hom_of_invVelocity_roots
         (cc k).hom (xi₁ k (J z) i) = points k z i ∧
         (dd k).hom (xi₂ k z i) = points k z i) →
       (∀ᶠ k in atTop, ∀ z ∈ W₂,
-        invVelocitySum (e₂ k) (weights₂ z) (xi₂ k z) (Phi₂ k z) = 0) →
+        Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.invVelocitySum (e₂ k) (weights₂ z) (xi₂ k z) (Phi₂ k z) = 0) →
       (∀ᶠ k in atTop, ∀ z ∈ W₁, ∀ y, dist y (z - a) < rTube →
-        invVelocitySum (e₁ k) (weights₁ z) (xi₁ k z) y = 0 → y = Phi₁ k z) →
+        Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.invVelocitySum (e₁ k) (weights₁ z) (xi₁ k z) y = 0 → y = Phi₁ k z) →
       ∀ᶠ k in atTop, EqOn (fun z => (cc k).hom (Phi₁ k (J z)))
         (fun z => (dd k).hom (Phi₂ k z)) K := by
   intro nc nd cc dd e₁ e₂ q₁ q₂ qInner ε₁ ε₂ rTube hq₁ hq₂ hqInner hrTube hstage₁ hstage₂
@@ -171,7 +171,7 @@ theorem IntrinsicBallChart.eventually_eqOn_recentered_hom_of_invVelocity_roots
     rw [(dd k).diagonal_inverse_fst (e₂ k) (hstage₂ k).2.2.2.2.1
       (hstage₂ k).2.2.2.2.2 (hpair i₀)] at hf
     exact ⟨by simpa only [Metric.mem_ball, dist_zero_right] using hn hz, hf, hpair⟩
-  apply Exponential.eventually_eqOn_of_chart_invVelocity_roots g hEnorm cc dd e₁ e₂
+  apply Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.eventually_eqOn_of_chart_invVelocity_roots g hEnorm cc dd e₁ e₂
     (Eventually.of_forall fun k => (hstage₁ k).1)
     (Eventually.of_forall fun k => (hstage₂ k).1)
     (Eventually.of_forall fun k => (hstage₁ k).2.1)
@@ -189,7 +189,7 @@ theorem IntrinsicBallChart.eventually_eqOn_recentered_hom_of_invVelocity_roots
   · filter_upwards [hreceiving] with k hk z hz v
     exact ((hmetric₁ k).recenter_inv (g k) a hr₁ (hball₁ k) (hk z hz).1 v).1
   · filter_upwards [hdonor] with k hk z hz v
-    exact (NormalBallChart.MetricEquivOn.recenter (g k) b hr₂ (hball₂ k)
+    exact (NormalBall.NormalBallChart.MetricEquivOn.recenter (g k) b hr₂ (hball₂ k)
       (fun w hw => hmetric₂ k w (hball₂ k hw)) _ (hk z hz).2.1 v).1
   · filter_upwards [hcloseOriginal] with k hk z hz
     change dist (-a + (c k).hom.symm ((d k).hom (b + Phi₂ k z))) (J z - a) < rTube
@@ -214,5 +214,5 @@ theorem IntrinsicBallChart.eventually_eqOn_recentered_hom_of_invVelocity_roots
     exact hdonor.mono fun k hk z hz _ => (hk z hz).2.2 i
   · exact hroot.mono fun k hk z hz => hk z (hKW₂ hz)
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end

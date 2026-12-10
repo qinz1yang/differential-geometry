@@ -19,18 +19,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
-open _root_.Bundle _root_.Manifold MeasureTheory Metric Set
+
+open _root_.Bundle _root_.Manifold MeasureTheory _root_.Metric Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -50,5 +43,5 @@ structure FlowNoncollapsingScale
   radius : Real
   radius_pos : 0 < radius
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations

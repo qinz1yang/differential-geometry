@@ -10,8 +10,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -38,7 +38,7 @@ theorem riemannianCurveCurvature_scaleMetric [FiniteDimensional ℝ E] (c : ℝ)
     unfold riemannianCurveUnitTangent
     rw [riemannianCurveSpeed_scaleMetric, mul_inv, mul_smul]
   unfold riemannianCurveCurvature
-  rw [hT, covDerivAlong_smul, covDerivAlong_scale, riemannianCurveSpeed_scaleMetric,
+  rw [hT, ParallelTransport.Derivative.covDerivAlong_smul, ParallelTransport.Derivative.covDerivAlong_scale, riemannianCurveSpeed_scaleMetric,
     smul_smul, smul_smul]
   have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
   have h2 : Real.sqrt c * Real.sqrt c = c := Real.mul_self_sqrt hc.le
@@ -133,7 +133,7 @@ theorem sqrt_curvature_perturbation [FiniteDimensional ℝ E] [T2Space M]
     Real.sqrt (ĝ.inner (γ t) (riemannianCurveCurvature ĝ γ t) (riemannianCurveCurvature ĝ γ t)) ≤
       Real.sqrt Λ * (W + A * V * V) / riemannianCurveSpeed ĝ γ t ^ 2 := by
   have hγd : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t := (hγ t).mdifferentiableAt (by simp)
-  have hacc := covDerivAlong_norm_le_of_connection_bound g ĝ γ
+  have hacc := ParallelTransport.Derivative.covDerivAlong_norm_le_of_connection_bound g ĝ γ
     (fun s => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ s 1) t hγd hΛ hA hmetric hconnection hvelocity
     hvelocity hderivative
   refine (sqrt_curvature_le_acceleration ĝ hγ hi t).trans ?_

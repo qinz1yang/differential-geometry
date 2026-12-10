@@ -16,16 +16,15 @@ public import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConne
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Geometry.VectorField
 
 noncomputable section
 
 open Manifold Set Filter Bundle CovariantDerivative
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -311,7 +310,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem compactlySupportedSmoothFunctions_memLp
     [T2Space M] [SigmaCompactSpace M]
@@ -594,8 +593,8 @@ theorem compactlySupportedSmoothFunctions_dense_image_in_Lp
 
 end LpDensity
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2
 
 end

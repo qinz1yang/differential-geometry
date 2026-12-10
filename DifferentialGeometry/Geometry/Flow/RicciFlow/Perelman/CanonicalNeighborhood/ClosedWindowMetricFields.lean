@@ -11,9 +11,7 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -22,18 +20,18 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem metricTensor_contDiffOn_time
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (x : M) :
     ContDiffOn ℝ ∞ (fun t => metricTensorField (S.metric t) x) (Icc c b) :=
-  metricTensorField_contDiffOn_time S.metric (Icc c b)
+  DifferentialGeometry.Geometry.Metric.Family.metricTensorField_contDiffOn_time S.metric (Icc c b)
     (solution_metricCLMSection_contMDiffOn_closed S hS hac hcb hslab hreg) x
 
 theorem exists_closedWindow_metric_time_fields
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) :
-    ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
+    ∃ B : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2,
       (∀ t, B 0 t = metricTensorField (S.metric t)) ∧
       ∀ q t, t ∈ Icc c b → ∀ x,
         B q t x = iteratedDerivWithin q

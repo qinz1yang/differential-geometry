@@ -10,9 +10,9 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -21,14 +21,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem SectionalBoundedBelowAt.mono {g : SmoothRiemannianMetric I M} {x : M}
+theorem mono {g : SmoothRiemannianMetric I M} {x : M}
     {K K' : ℝ} (h : SectionalBoundedBelowAt g x K') (hKK' : K ≤ K') :
     SectionalBoundedBelowAt g x K := by
   intro v w
   have hG := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v w
   exact (mul_le_mul_of_nonneg_right hKK' (sub_nonneg.mpr hG)).trans (h v w)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt
 
 section
 
@@ -38,15 +38,15 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [groupE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E] [rankE : NeZero (Module.finrank ℝ E)]
@@ -141,6 +141,6 @@ theorem local_hinge_for_ported_smooth_arms
   exact comparisonAngle_le_arccos_inner_smooth_of_sectional_nonneg_on_ball
     g hEnorm o u v ha hb hR hu hv hminA hminB hsec
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison
 end
 end

@@ -44,7 +44,7 @@ noncomputable section
 open DifferentialGeometry Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V]
@@ -104,4 +104,4 @@ theorem deck_isometry_of_metric_derivative (g : SmoothRiemannianMetric I M) (p :
   intro x v
   exact (metric_deck_derivative_norm g p hp hmetric γ⁻¹ x v).le
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

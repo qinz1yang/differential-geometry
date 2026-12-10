@@ -21,20 +21,16 @@ open scoped Topology
 namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology BigOperators
 
 universe u uE uH
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 namespace Convergence
 
@@ -44,8 +40,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 local instance pointedNoncollapseLimitTopology : TopologicalSpace L.M := L.topology
@@ -113,7 +109,7 @@ private local instance pointedNCApproxBorel (k : ℕ) : BorelSpace (X.obj k).M :
 theorem exists_pointed_inverse_capture_at
     (C : MetricConvergenceData Φ)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
-    (hcomplete : MetricComplete (I := I) L) (z : L.M)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) L) (z : L.M)
     {s epsilon : ℝ} (hs : 0 ≤ s) (hepsilon : 0 < epsilon) :
     IsCompact (riemannianClosedBallOf L.metric z ((1 + epsilon) * s)) ∧
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
@@ -122,7 +118,7 @@ theorem exists_pointed_inverse_capture_at
           (Φ.partialDiffeomorph k).symm y ∈
             riemannianClosedBallOf L.metric z ((1 + epsilon) * s) := by
   have hc : RiemannianMetricComplete (I := I) L.metric :=
-    ⟨MetricComplete.complete (I := I) L hcomplete⟩
+    ⟨Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) L hcomplete⟩
   have hcpt (r : ℝ) : IsCompact (riemannianClosedBallOf L.metric z r) :=
     RiemannianMetricComplete.closedEBall_isCompact hc z r
   refine ⟨hcpt _, ?_⟩
@@ -155,12 +151,12 @@ end Convergence
 
 
 theorem metricSourceCapture_of_metricConvergenceData
-    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps X P f}
     (C : MetricConvergenceData F)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
-    (hcomplete : MetricComplete P) : MetricSourceCapture F := by
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete P) : MetricSourceCapture F := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   intro r hr
   obtain ⟨_, k₀, hk₀⟩ := Convergence.exists_pointed_inverse_capture_at

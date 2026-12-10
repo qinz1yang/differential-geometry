@@ -56,21 +56,19 @@ end ContinuousMultilinearMap
 end
 end
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 
 open Bundle
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open scoped Manifold ContDiff BigOperators ENNReal
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open scoped _root_.Manifold ContDiff BigOperators ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -379,7 +377,7 @@ theorem exists_tensorPouSobolevHsNorm_le_mul_tensorPouSobolevNorm
   intro T
   have hpou_ne_top :
       tensorPouSobolevNorm (I := I) (M := M) g k T ≠ ⊤ :=
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.tensorPouSobolevNorm_ne_top
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.tensorPouSobolevNorm_ne_top
       (I := I) (M := M) g k T
   rw [tensorPouSobolevNorm_eq, tensorPouSobolevHsNorm_eq]
   set tsumPou : ℝ≥0∞ :=

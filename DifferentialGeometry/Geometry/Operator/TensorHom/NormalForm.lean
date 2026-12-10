@@ -3,27 +3,25 @@ module
 public import DifferentialGeometry.Geometry.Operator.TensorHom.SectionCalculus
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+open DifferentialGeometry.Geometry.Connection.OperatorField
+
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_sum_le_card_mul)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Connection
+namespace DifferentialGeometry.Geometry.Operator.TensorHom
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -226,7 +224,7 @@ theorem exists_jet_bound_of_covariantOperatorNormalForm (g : SmoothRiemannianMet
       ≤ (p + 1 : ℝ) * ((∑ k ∈ Finset.range (p + 1), C k) * ∑ k ∈ Finset.range (p + 1), a k) :=
         mul_le_mul_of_nonneg_left hCa_le (by positivity)
     _ = (p + 1 : ℝ) * (∑ k ∈ Finset.range (p + 1), C k) * ∑ k ∈ Finset.range (p + 1), a k := by ring
-end Connection
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Operator.TensorHom
 end

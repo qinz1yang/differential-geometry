@@ -17,7 +17,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 variable {X : _root_.SSet.{u}} (A B : X.Subcomplex)
   {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
@@ -31,14 +31,14 @@ theorem unionChainSquare :
   exact ((_root_.SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R).map_isPushout sq.isPushout
 
 abbrev unionChainShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
-  DifferentialGeometry.ShortComplex.pushoutShortComplex (unionChainSquare A B R)
+  DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex (unionChainSquare A B R)
 
 theorem unionChainShortExact : (unionChainShortComplex A B R).ShortExact := by
   have : Mono (_root_.SSet.chainComplexMap
       (_root_.SSet.Subcomplex.homOfLE (show A ⊓ B ≤ A from inf_le_left)) R) := by
     unfold _root_.SSet.chainComplexMap
     infer_instance
-  exact DifferentialGeometry.ShortComplex.pushoutShortExact (unionChainSquare A B R)
+  exact DifferentialGeometry.Topology.Homology.Algebra.pushoutShortExact (unionChainSquare A B R)
 
 def unionRelativeChainIso :
     cokernel (_root_.SSet.chainComplexMap
@@ -60,4 +60,4 @@ theorem unionRelativeChainIso_projection :
         (_root_.SSet.Subcomplex.homOfLE (show B ≤ A ⊔ B from le_sup_right)) R) :=
   cokernel.π_desc _ _ _
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

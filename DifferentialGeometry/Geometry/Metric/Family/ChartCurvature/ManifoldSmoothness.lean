@@ -20,13 +20,11 @@ noncomputable section
 open Set Function Bundle
 open scoped Topology Manifold BigOperators ContDiff Matrix
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Metric.Defs
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -35,8 +33,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 namespace MetricFamilySmoothOn
 
-theorem chartGramFamilyJointSmoothOn
-    {D : RealTimeInterval}
+theorem _root_.DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartGramFamilyJointSmoothOn
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (α : M) :
@@ -50,8 +48,8 @@ variable [I.Boundaryless]
 
 omit [I.Boundaryless] in
 open scoped Matrix.Norms.Elementwise in
-theorem chartInvGramMatrix_jointContMDiffOn
-    {D : RealTimeInterval}
+theorem _root_.DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramMatrix_jointContMDiffOn
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (α : M) (i j : Fin (Module.finrank ℝ E)) :
@@ -59,7 +57,7 @@ theorem chartInvGramMatrix_jointContMDiffOn
       (fun p : M × ℝ => chartInvGramMatrix (I := I) (g_fam p.2) α p.1 i j)
       ((chartAt H α).source ×ˢ D.regular) := by
   let A := fun (p : M × ℝ) (k l : Fin (Module.finrank ℝ E)) =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.2) α p.1 k l
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam p.2) α p.1 k l
   have hA : ContMDiffOn (I.prod 𝓘(ℝ))
       𝓘(ℝ, (Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ)) ∞ A
       ((chartAt H α).source ×ˢ D.regular) := by
@@ -72,22 +70,22 @@ theorem chartInvGramMatrix_jointContMDiffOn
       (contMDiffOn_snd.prodMk contMDiffOn_fst) (fun p hp => ⟨hp.2, hp.1⟩)
   intro p hp
   have hdet : Matrix.det (A p) ≠ 0 := ne_of_gt
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g_fam p.2) α hp.1)
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (g_fam p.2) α hp.1)
   have hinv := DifferentialGeometry.Analysis.contDiffAt_inv_of_entries
     (fun B : (Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ) => B)
     (fun k l => (contDiff_pi.mp (contDiff_pi.mp contDiff_id k) l)) hdet i j
   exact hinv.contMDiffAt.comp_contMDiffWithinAt p (hA p hp)
 
-theorem chartChristoffel_comp_extChartAt_jointContMDiffOn
-    {D : RealTimeInterval}
+theorem _root_.DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffel_comp_extChartAt_jointContMDiffOn
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (α : M) (i j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ =>
-        chartChristoffel (I := I) (g_fam p.2) α i j k (extChartAt I α p.1))
+        ChartBridge.Christoffel.chartChristoffel (I := I) (g_fam p.2) α i j k (extChartAt I α p.1))
       ((chartAt H α).source ×ˢ D.regular) := by
-  have hGram := chartGramFamilyJointSmoothOn (I := I) g_fam hG α
+  have hGram := MetricFamilySmoothOn.chartGramFamilyJointSmoothOn (I := I) g_fam hG α
   have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
       ((chartAt H α).source ×ˢ D.regular) := by
@@ -104,7 +102,7 @@ theorem chartChristoffel_comp_extChartAt_jointContMDiffOn
       ((extChartAt I α).map_source hxsrc)
   have hentry := chartChristoffel_joint_contDiffAt (I := I) (fun t => g_fam t) α hGram i j k ht hy
   have hentryM : ContMDiffAt 𝓘(ℝ, ℝ × E) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartChristoffel (I := I) (g_fam r.1) α i j k r.2)
+      (fun r : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g_fam r.1) α i j k r.2)
       (p.2, extChartAt I α p.1) :=
     hentry.contMDiffAt
   have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × E) ∞
@@ -116,14 +114,14 @@ theorem chartChristoffel_comp_extChartAt_jointContMDiffOn
   have hcomp := hentryM.comp_contMDiffWithinAt p hmoveAt
   change ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
     (fun q : M × ℝ =>
-      chartChristoffel (I := I) (g_fam q.2) α i j k (extChartAt I α q.1))
+      ChartBridge.Christoffel.chartChristoffel (I := I) (g_fam q.2) α i j k (extChartAt I α q.1))
     ((chartAt H α).source ×ˢ D.regular) p at hcomp
   exact hcomp
 
 end MetricFamilySmoothOn
 
 theorem contDiffOn_two_metric_inner_variation_field
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (f : Real → Real → M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hf : IsSmoothVariation (I := I) f) (u : Real) :
@@ -142,7 +140,7 @@ theorem contDiffOn_two_metric_inner_variation_field
         (TotalSpace.mk' E (E := TangentSpace I) (f u tau)
           (lVelocity (I := I) (fun v : Real => f v tau) u) :
             TangentBundle I M)) := by
-    have hbase := velocity_totalSpace_contMDiff
+    have hbase := Comparison.Variation.Curve.velocity_totalSpace_contMDiff
       (I := I) (M := M) (fun a b : Real => f b a) hswap
     have hcomp := hbase.comp
       (contMDiff_id.prodMk contMDiff_const : ContMDiff 𝓘(Real, Real)
@@ -185,7 +183,7 @@ theorem contDiffOn_two_metric_inner_variation_field
           (E := fun y => TangentSpace I y →L[Real]
             TangentSpace I y →L[Real] Real)
           (f u q.2) ((S.metric (T - q.1)).inner (f u q.2))) p := by
-    simpa only [SolutionFamily.family_metric, Function.comp_def] using
+    simpa only [SolutionBasic.SolutionFamily.family_metric, Function.comp_def] using
       (hmetric₀.of_le (by
         change (↑(2 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
         exact WithTop.coe_le_coe.mpr le_top)).comp p harg
@@ -220,4 +218,4 @@ theorem contDiffOn_two_metric_inner_variation_field
     exact hscalar
   exact hcd.contDiffWithinAt
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.ChartCurvature

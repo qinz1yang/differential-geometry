@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.Poly
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Subcomplex
 
 open Set _root_.Geometry Metric _root_.Topology
 
@@ -17,7 +17,7 @@ theorem face_subset_of_lineMap_centroid_mem (K : SimplicialComplex ℝ E)
     {x : E} (hx : x ∈ convexHull ℝ (s : Set E)) {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1)
     (hy : AffineMap.lineMap x (s.centroid ℝ id) a ∈ convexHull ℝ (t : Set E)) : s ⊆ t := by
   classical
-  obtain ⟨A, hA⟩ := exists_affineMap_of_affineIndependent (K.indep hs)
+  obtain ⟨A, hA⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent (K.indep hs)
     (fun z : E => if z ∈ t then (0 : ℝ) else 1)
   have hnonneg : ∀ z ∈ convexHull ℝ (s : Set E), 0 ≤ A z := by
     apply convexHull_min _ ((convex_Ici (0 : ℝ)).affine_preimage A)
@@ -49,10 +49,10 @@ theorem face_subset_of_lineMap_centroid_mem (K : SimplicialComplex ℝ E)
     rw [hA z hz]
     split_ifs <;> simp_all
   have hcst : s.centroid ℝ id ∈ convexHull ℝ ((s ∩ t : Finset E) : Set E) := by
-    rw [← hfilter, ← convexHull_inter_affine_zero_of_nonneg s A
+    rw [← hfilter, ← Stellar.convexHull_inter_affine_zero_of_nonneg s A
       (fun z hz => hnonneg z (subset_convexHull ℝ _ hz))]
     exact ⟨hc, hAc⟩
-  apply face_subset_of_centroid_mem K hs ht
+  apply PiecewiseLinear.Polyhedral.Maps.face_subset_of_centroid_mem K hs ht
   exact convexHull_mono (show (s ∩ t : Finset E) ⊆ t from Finset.inter_subset_right) hcst
 
 omit [DecidableEq E] in
@@ -96,4 +96,4 @@ theorem face_mem_subcomplex_of_mem_interior (K J : SimplicialComplex ℝ E)
   have hst := face_subset_of_lineMap_centroid_mem K hs (hJK ht) hxs ha ha1 hyt
   exact J.down_closed ht hst (K.nonempty_of_mem_faces hs)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Subcomplex

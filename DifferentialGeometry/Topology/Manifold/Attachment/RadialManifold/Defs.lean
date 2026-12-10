@@ -29,8 +29,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold IsManifold TopologicalSpace Function
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Handle
 
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 

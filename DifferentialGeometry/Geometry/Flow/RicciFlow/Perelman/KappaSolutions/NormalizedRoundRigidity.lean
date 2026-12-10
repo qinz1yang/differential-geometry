@@ -18,8 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -27,7 +26,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance pinchingRigidityTopology : TopologicalSpace F.M := F.topology
 local instance pinchingRigidityCharted : ChartedSpace H F.M := F.charted
@@ -67,8 +66,8 @@ private theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
     intro x X Y
     let g := F.S.metric 0
     obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-      ricciEigen3 g (F.S.ricciAt 0 x) hdim (SolutionFamily.ricciAt_symm F.S 0 x)
-    have htrace := SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := 0) (x := x) (basis := basis) horth
+      ricciEigen3 g (F.S.ricciAt 0 x) hdim (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm F.S 0 x)
+    have htrace := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := 0) (x := x) (basis := basis) horth
     have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt 0 x)) i j =
         ((-F.S.scalar 0 x) / 3) * delta3 i j := by
       rw [ricciCompAt_apply]
@@ -88,7 +87,7 @@ private theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
   refine ⟨T, hT, D, e, fun t ht => ?_⟩
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [hmetric t ht, scaleMetric_inner, scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+  rw [hmetric t ht, scaleMetric_inner, scaleMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   rw [hQ x v w]
   change ((T - t) / T) * (F.S.metric 0).inner x v w =
     (4 * (T - t)) * (k * (F.S.metric 0).inner x v w)
@@ -109,9 +108,8 @@ open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -119,7 +117,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance pastHomothetyTopology : TopologicalSpace F.M := F.topology
 local instance pastHomothetyCharted : ChartedSpace H F.M := F.charted
@@ -174,7 +172,7 @@ private theorem backward_homothetic_einstein3
       fin_cases i <;> rfl
     rw [hv, Tensor0SSpace.smul_apply, metricTensor0S_apply]
     exact hcoef _ _
-  have htrace := SolutionFamily.scalar_apply F.S s x
+  have htrace := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply F.S s x
   rw [hRic, metricTracePair0SAt_smul, metricTracePair0SAt_metric, hdim] at htrace
   have hscalar : F.S.scalar s x = 3 / (2 * (T - s)) := by
     calc
@@ -249,8 +247,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -258,7 +255,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance normalizedRoundTopology : TopologicalSpace F.M := F.topology
 local instance normalizedRoundCharted : ChartedSpace H F.M := F.charted
@@ -280,7 +277,7 @@ theorem round_of_curvatureNormalizedFlow_round
       ⟨y, (D.sectionAt y).mem_baseNeighborhood⟩⟩
   let _ : CompactSpace D.Q := hsurj.compactSpace D.proj_smooth.continuous
   have hcompact : CompactSpace F.M := e.symm.surjective.compactSpace e.symm.continuous
-  let g : SmoothRiemannianMetric I F.M := Diffeomorph.pullbackMetricCross D.gQuot e
+  let g : SmoothRiemannianMetric I F.M := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross D.gQuot e
   let Tpast : ℝ := T / Q + t0
   have hTpast : t0 < Tpast := by
     have hpos := div_pos hT hQ

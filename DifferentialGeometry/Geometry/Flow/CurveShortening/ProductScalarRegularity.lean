@@ -9,19 +9,18 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem inner_X_self_contDiffOn (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (lambda : ℝ) {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hreg : J ⊆ D.regular)
     (hc : c.SmoothOn (I := I) J) :
     ContDiffOn ℝ ∞
@@ -38,7 +37,7 @@ theorem inner_X_self_contDiffOn (c : ProductCurve M)
 
 theorem speed_contDiffOn (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ}
     (hJ : UniqueDiffOn ℝ J) (hreg : J ⊆ D.regular)
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J) :
@@ -54,7 +53,7 @@ theorem speed_contDiffOn (c : ProductCurve M)
 
 theorem angle_contDiffOn (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ}
     (hJ : UniqueDiffOn ℝ J) (hreg : J ⊆ D.regular)
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J) :
@@ -68,4 +67,4 @@ theorem angle_contDiffOn (c : ProductCurve M)
   exact ((contDiffOn_const (c := lambda)).mul hinv |>.mul hy).congr
     fun p _ => c.angle_eq g lambda p.1 p.2
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

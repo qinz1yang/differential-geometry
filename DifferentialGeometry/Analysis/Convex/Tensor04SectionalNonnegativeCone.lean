@@ -12,9 +12,8 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Analysis.Convex
-open DifferentialGeometry.Analysis.InnerProductSpace
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -10,27 +10,20 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal Pointwise
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace SubstitutionDischargeIBP
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeSmoothApprox
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeIBPExpand
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -84,7 +77,7 @@ private lemma F_ij_memLp_restrict
   have h_thick_meas : MeasurableSet (Metric.cthickening |h| K_0) :=
     h_thick_compact.measurableSet
   obtain ⟨C, hC_nn, hC_bd⟩ :=
-    weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j h_thick_compact h_thick
+    Regularity.ChartBilinear.weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j h_thick_compact h_thick
   have hwp_lp : MemLp (D.weakPartial i) 2
       ((volume : Measure EuclN).restrict (Metric.cthickening |h| K_0)) :=
     D.weak_partial_locally_memLp i (Metric.cthickening |h| K_0) h_thick_compact
@@ -162,7 +155,7 @@ lemma memLp_indicator_uChart_of_cthickening_subset
   have h_thick_meas : MeasurableSet (Metric.cthickening |h| K_0) :=
     h_thick_compact.measurableSet
   refine (MeasureTheory.memLp_indicator_iff_restrict h_thick_meas.nullMeasurableSet).mpr ?_
-  exact memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+  exact Regularity.ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
     D.u_chart_memLp_weighted h_thick_compact h_thick_meas h_thick
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -946,7 +939,7 @@ theorem variational_identity_after_ibp_of_compact_support
   exact variational_identity_after_ibp (I := I) (M := M) D
     k h_expanded h_ibp_per_ij h_principal_integrable h_principal_integrable_after
 
-end SubstitutionDischargeIBP
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge

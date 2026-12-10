@@ -16,10 +16,8 @@ open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -30,31 +28,31 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem phase_of_germ
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     {r : Real} {alpha beta : Real → M} {v : Real → E}
     (hcurve : alpha =ᶠ[𝓝 r] beta)
     (hv : v =ᶠ[𝓝 r]
       chartRepAtBase (I := I) x beta
-        (fun s ↦ lVelocity (I := I) beta s))
+        (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s))
     (hsrc : beta r ∈ (chartAt H x).source)
     (hsol :
       MDifferentiableAt (modelWithCornersSelf Real Real) I beta r ∧
         DifferentiableAt Real
           (chartRepAt (I := I) beta
-            (fun s ↦ lVelocity (I := I) beta s) r) r ∧
+            (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s) r) r ∧
         covDerivAlong (I := I) (S.metric (T - r ^ 2)) beta
-            (fun s ↦ lVelocity (I := I) beta s) r =
-          lRegularizedAccel S T r (beta r) (lVelocity (I := I) beta r)) :
+            (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s) r =
+          lRegularizedAccel S T r (beta r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta r)) :
     HasDerivAt
       (fun s ↦ (chartCurve (I := I) x alpha s, v s))
       (lPhaseField S T x r (chartCurve (I := I) x alpha r, v r)) r := by
   let X : ∀ s, TangentSpace I (beta s) :=
-    fun s ↦ lVelocity (I := I) beta s
+    fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s
   let zbeta : Real → E × E := fun s ↦
     (chartCurve (I := I) x beta s, chartRepAtBase (I := I) x beta X s)
   let zalpha : Real → E × E := fun s ↦
@@ -77,7 +75,7 @@ private theorem phase_of_germ
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem regularityAt_of_punct
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T c : Real)
     (alpha : Real → M) (v : Real → E)
     (hreg : T - c ^ 2 ∈ D.regular)
@@ -94,13 +92,13 @@ private theorem regularityAt_of_punct
     MDifferentiableAt (modelWithCornersSelf Real Real) I alpha c ∧
       DifferentiableAt Real
         (chartRepAt (I := I) alpha
-          (fun s ↦ lVelocity (I := I) alpha s) c) c ∧
+          (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) c) c ∧
       covDerivAlong (I := I) (S.metric (T - c ^ 2)) alpha
-          (fun s ↦ lVelocity (I := I) alpha s) c =
-        lRegularizedAccel S T c (alpha c) (lVelocity (I := I) alpha c) := by
+          (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) c =
+        lRegularizedAccel S T c (alpha c) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha c) := by
   let x : M := alpha c
   let X : ∀ r, TangentSpace I (alpha r) :=
-    fun r ↦ lVelocity (I := I) alpha r
+    fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r
   let q : Real → E := chartCurve (I := I) x alpha
   have hqpunct : ∀ᶠ r in 𝓝[≠] c, HasDerivAt q (v r) r := by
     filter_upwards [hphasepunct] with r hr
@@ -134,24 +132,24 @@ private theorem regularityAt_of_punct
       Filter.Eventually.filter_mono nhdsWithin_le_nhds hsrc]
       with r hqr hmdr hrsrc
     have hbridge :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) hmdr x hrsrc
     have hderiv : deriv ((extChartAt I x) ∘ alpha) r = v r := by
       have h := hqr.deriv
       change deriv ((extChartAt I x) ∘ alpha) r = v r at h
       exact h
     rw [fderiv_apply_one_eq_deriv, hderiv] at hbridge
-    simpa only [q, X, chartCurve, chartRepAtBase_apply, lVelocity] using hbridge
+    simpa only [q, X, chartCurve, chartRepAtBase_apply, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hbridge
   have hrep_c : chartRepAtBase (I := I) x alpha X c = v c := by
     have hbridge :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) hmdiff x hxc
     have hderiv : deriv ((extChartAt I x) ∘ alpha) c = v c := by
       have h := hqder.deriv
       change deriv ((extChartAt I x) ∘ alpha) c = v c at h
       exact h
     rw [fderiv_apply_one_eq_deriv, hderiv] at hbridge
-    simpa only [q, X, chartCurve, chartRepAtBase_apply, lVelocity] using hbridge
+    simpa only [q, X, chartCurve, chartRepAtBase_apply, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hbridge
   have hrep :
       (fun r ↦ chartRepAtBase (I := I) x alpha X r) =ᶠ[𝓝 c] v :=
     eventuallyEq_nhds_of_eventuallyEq_nhdsNE hrep_punct hrep_c
@@ -176,7 +174,7 @@ private theorem regularityAt_of_punct
       change DifferentiableAt Real v c at h
       exact h
     exact hv.congr_of_eventuallyEq (by
-      simpa only [X, x, chartRepAtBase_foot] using hrep)
+      simpa only [X, x, ParallelTransport.Derivative.chartRepAtBase_foot] using hrep)
   have hphase := lPhase_accel (I := I) S T x z c hzder hzc
   have hvelEq : ∀ᶠ r in 𝓝 c,
       (lPhaseVelocity (I := I) x z r : E) = (X r : E) := by
@@ -193,7 +191,7 @@ private theorem regularityAt_of_punct
     exact congrArg (fun A : TangentSpace I (alpha r) ↦ (A : E))
       ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
-    DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := I) (S.metric (T - c ^ 2))
       (lPhaseVelocity (I := I) x z) X hcurve hvelEq
   refine ⟨hmdiff, hveldiff, ?_⟩
@@ -210,12 +208,12 @@ private theorem regularityAt_of_punct
       (fun A : TangentSpace I (lPhaseCurve (I := I) x z c) ↦ (A : E)) hphase
   rw [hphaseE, hcurve.self_of_nhds, hvelEq.self_of_nhds]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedExtOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) (gamma : Real → M)
     (hc1 : ContMDiffOn (modelWithCornersSelf Real Real) I 1 gamma (Icc a b))
@@ -224,10 +222,10 @@ theorem exists_lRegularizedExtOn
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s =
-          lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s)) :
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+          lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s)) :
     ∃ alpha : Real → M,
       EqOn alpha gamma (Icc a b) ∧
         ∃ e : Real, 0 < e ∧
@@ -236,10 +234,10 @@ theorem exists_lRegularizedExtOn
             MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s ∧
             DifferentiableAt Real
               (chartRepAt (I := I) alpha
-                (fun r ↦ lVelocity (I := I) alpha r) s) s ∧
+                (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s ∧
             covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-                (fun r ↦ lVelocity (I := I) alpha r) s =
-              lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
+                (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
+              lRegularizedAccel S T s (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
   classical
   let xa : M := gamma a
   let xb : M := gamma b
@@ -367,9 +365,9 @@ theorem exists_lRegularizedExtOn
     have hunion := hleft.union hright
     simpa only [Iic_union_Ici, continuousWithinAt_univ] using hunion
   let Xeta : ∀ s, TangentSpace I (eta s) :=
-    fun s ↦ lVelocity (I := I) eta s
+    fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta s
   let Xtheta : ∀ s, TangentSpace I (theta s) :=
-    fun s ↦ lVelocity (I := I) theta s
+    fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) theta s
   let veta : Real → E := chartRepAtBase (I := I) xa eta Xeta
   let vtheta : Real → E := chartRepAtBase (I := I) xb theta Xtheta
   have heta_source_a : eta a ∈ (chartAt H xa).source := by
@@ -380,19 +378,19 @@ theorem exists_lRegularizedExtOn
     exact hgb_source0
   have veta_diff : DifferentiableAt Real veta a := by
     simpa only [veta, Xeta] using
-      chartRep_base_diff (I := I) eta Xeta a xa heta_a.1 heta_source_a heta_a.2.1
+      ParallelTransport.Derivative.chartRep_base_diff (I := I) eta Xeta a xa heta_a.1 heta_source_a heta_a.2.1
   have vtheta_diff : DifferentiableAt Real vtheta b := by
     simpa only [vtheta, Xtheta] using
-      chartRep_base_diff (I := I) theta Xtheta b xb htheta_b.1
+      ParallelTransport.Derivative.chartRep_base_diff (I := I) theta Xtheta b xb htheta_b.1
         htheta_source_b htheta_b.2.1
   have veta_a : veta a = va a := by
-    change trivToE (I := I) xa (eta a) (lVelocity (I := I) eta a) = va a
+    change trivToE (I := I) xa (eta a) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta a) = va a
     rw [heta0, hetaVelocity]
     simp only [Aa]
     exact (trivializationAt E (TangentSpace (I)) (xa)).continuousLinearMapAt_symmL (R := ℝ)
       (FiberBundle.mem_baseSet_trivializationAt' xa) (va a)
   have vtheta_b : vtheta b = vb b := by
-    change trivToE (I := I) xb (theta b) (lVelocity (I := I) theta b) = vb b
+    change trivToE (I := I) xb (theta b) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) theta b) = vb b
     rw [htheta0, hthetaVelocity]
     simp only [Ab]
     exact (trivializationAt E (TangentSpace (I)) (xb)).continuousLinearMapAt_symmL (R := ℝ)
@@ -480,20 +478,20 @@ theorem exists_lRegularizedExtOn
         simp only [alpha, ite_eq_right (not_lt_of_ge hs.1.le), ite_eq_left hs.2.le]
       have hvgerm : vA =ᶠ[𝓝 r]
           chartRepAtBase (I := I) xa gamma
-            (fun s ↦ lVelocity (I := I) gamma s) := by
+            (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) := by
         filter_upwards [Ioo_mem_nhds har' hrda] with s hs
         simp only [vA, ite_eq_right (not_lt_of_ge hs.1.le)]
         have hsfull : s ∈ Ioo a b := ⟨hs.1, hs.2.trans_le hda_le⟩
         have hsdata := hsol s hsfull
         have hs_source := hda_source ⟨hs.1.le, hs.2.le⟩
         have hbridge :=
-          DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+          DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
             (I := I) (M := M) hsdata.1 xa hs_source
         have hmem : Icc a da ∈ 𝓝 s := Icc_mem_nhds hs.1 hs.2
         rw [fderiv_apply_one_eq_deriv, ← derivWithin_of_mem_nhds hmem] at hbridge
         have hbridge' := hbridge.symm
         change derivWithin qa (Icc a da) s = _ at hbridge'
-        simpa only [va, chartRepAtBase_apply, lVelocity] using hbridge'
+        simpa only [va, chartRepAtBase_apply, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hbridge'
       have hr_source := hda_source ⟨har'.le, hrda.le⟩
       simpa only [halpha_a, xa] using
         phase_of_germ (I := I) S T xa hrgerm hvgerm hr_source
@@ -539,20 +537,20 @@ theorem exists_lRegularizedExtOn
         simp only [alpha, ite_eq_right (not_lt_of_ge hs.1.le), ite_eq_left hs.2.le]
       have hvgerm : vB =ᶠ[𝓝 r]
           chartRepAtBase (I := I) xb gamma
-            (fun s ↦ lVelocity (I := I) gamma s) := by
+            (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) := by
         filter_upwards [Ioo_mem_nhds hdbr hrb'] with s hs
         simp only [vB, ite_eq_left hs.2.le]
         have hsfull : s ∈ Ioo a b := ⟨lt_of_le_of_lt ha_db hs.1, hs.2⟩
         have hsdata := hsol s hsfull
         have hs_source := hdb_source ⟨hs.1.le, hs.2.le⟩
         have hbridge :=
-          DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+          DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
             (I := I) (M := M) hsdata.1 xb hs_source
         have hmem : Icc db b ∈ 𝓝 s := Icc_mem_nhds hs.1 hs.2
         rw [fderiv_apply_one_eq_deriv, ← derivWithin_of_mem_nhds hmem] at hbridge
         have hbridge' := hbridge.symm
         change derivWithin qb (Icc db b) s = _ at hbridge'
-        simpa only [vb, chartRepAtBase_apply, lVelocity] using hbridge'
+        simpa only [vb, chartRepAtBase_apply, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hbridge'
       have hr_source := hdb_source ⟨hdbr.le, hrb'.le⟩
       simpa only [halpha_b, xb] using
         phase_of_germ (I := I) S T xb hrgerm hvgerm hr_source
@@ -594,10 +592,10 @@ theorem exists_lRegularizedExtOn
         MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) alpha
-            (fun r ↦ lVelocity (I := I) alpha r) s) s ∧
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s ∧
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-            (fun r ↦ lVelocity (I := I) alpha r) s =
-          lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
+          lRegularizedAccel S T s (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
     intro s hs
     refine ⟨hreg s hs, ?_⟩
     rcases eq_or_lt_of_le hs.1 with rfl | has
@@ -667,12 +665,12 @@ theorem exists_lRegularizedExtOn
     exact lRegularizedData_congr (I := I) S T s heq ⟨hsRegularity, hthetaSolution s hlocal⟩
   exact hclosed s ⟨le_of_not_gt hsa, le_of_not_gt hbs⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedExt
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) (gamma : Real → M)
     (hc1 : ContMDiffOn (modelWithCornersSelf Real Real) I 1 gamma (Icc a b))
@@ -681,10 +679,10 @@ theorem exists_lRegularizedExt
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s =
-          lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s)) :
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+          lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s)) :
     ∃ alpha : Real → M,
       EqOn alpha gamma (Icc a b) ∧
         ∀ s ∈ Icc a b,
@@ -692,10 +690,10 @@ theorem exists_lRegularizedExt
             MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s ∧
             DifferentiableAt Real
               (chartRepAt (I := I) alpha
-                (fun r ↦ lVelocity (I := I) alpha r) s) s ∧
+                (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s ∧
             covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-                (fun r ↦ lVelocity (I := I) alpha r) s =
-              lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
+                (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
+              lRegularizedAccel S T s (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
   obtain ⟨alpha, halpha, e, he, hsolOpen⟩ :=
     exists_lRegularizedExtOn (I := I) S hS T a b hab gamma hc1 hreg hsol
   refine ⟨alpha, halpha, fun s hs ↦ hsolOpen s ?_⟩

@@ -15,9 +15,9 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -149,7 +149,7 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
     (hcont : ∀ z ∈ σ.triangle \ {0}, ContinuousAt F z)
     (hreal : ∀ i, ∀ z ∈ σ.triangle, z ≠ 0 → σ.wallSide i z = 0 → (F z).im = 0)
     (hv1 : F σ.vertexOne = 3 / 2) (hv2 : F σ.vertexTwo = -(3 / 2)) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
-    (hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = compactOuterGerm σ.p₃ z)
+    (hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z)
     {u : ℂ} (hu : u ∈ basePlusSeven) (him' : u.im = 0) :
     ∃ z ∈ σ.triangle \ {0}, F z = u := by
   have hcomp : ∀ {g : ℝ → ℂ} {a b : ℝ}, ContinuousOn g (Icc a b) →
@@ -208,7 +208,7 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
         _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
     have hFt : (F (g t)).re = 7 / 2 - a ^ σ.p₃ / 2 := by
       rw [hgerm _ (hgm t ⟨le_rfl, ht1⟩).1.1 (by rw [hnt]; exact ha0) (by rw [hnt]; exact haρ),
-        hgt, outerGerm_ray σ.θ₃_mul ha0, ofReal_re]
+        hgt, DifferentialGeometry.Geometry.Euclidean.outerGerm_ray σ.θ₃_mul ha0, ofReal_re]
     have hF1 : (F (g 1)).re = 3 / 2 := by
       norm_num [hg, hv1]
     obtain ⟨s, hs', hsu⟩ := intermediate_value_Icc' ht1
@@ -254,7 +254,7 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
       rw [hgt, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     have hFt : (F (g t)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by
       rw [hgerm _ (hgm t ⟨le_rfl, ht1⟩).1.1 (by rw [hnt]; exact ha0) (by rw [hnt]; exact haρ),
-        hgt, DifferentialGeometry.Topology.ThreeManifold.Seifert.outerGerm_real σ.p₃ ha0, ofReal_re]
+        hgt, DifferentialGeometry.Geometry.Euclidean.outerGerm_real σ.p₃ ha0, ofReal_re]
     have hF1 : (F (g 1)).re = -(3 / 2) := by
       norm_num [hg, hv2]
     obtain ⟨s, hs', hsu⟩ := intermediate_value_Icc ht1
@@ -286,7 +286,7 @@ theorem sphBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
     (hreal : ∀ i, ∀ z ∈ σ.triangle, z ≠ 0 → σ.wallSide i z = 0 → (F z).im = 0)
     (hinj : InjOn F (σ.triangle \ {0})) (hmaps : MapsTo F (σ.triangle \ {0}) basePlusSeven)
     (hv1 : F σ.vertexOne = 3 / 2) (hv2 : F σ.vertexTwo = -(3 / 2)) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
-    (hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = compactOuterGerm σ.p₃ z) :
+    (hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z) :
     BijOn F (σ.triangle \ {0}) basePlusSeven := by
   set Ti := {z : ℂ | ∀ i, 0 < σ.wallSide i z} with hTi_def
   have hTi : ∀ z ∈ Ti, z ∈ σ.triangle \ {0} := fun z hz =>
@@ -339,7 +339,7 @@ theorem sphBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
       have hz1 := norm_le_one_of_mem_sph hs hz.1
       have hpow : ‖z‖ ^ σ.p₃ ≤ ‖z‖ := pow_le_of_le_one (norm_nonneg _) hz1
         (by have := σ.two_le_p₃; omega)
-      have e := norm_compactOuterGerm hz.2 (p := σ.p₃) (by linarith)
+      have e := DifferentialGeometry.Geometry.Euclidean.norm_compactOuterGerm hz.2 (p := σ.p₃) (by linarith)
       rw [← hgerm z hz.1 hz0 (by linarith only [hlt, hδρ])] at e
       have h1 : ‖F z‖ < m := hfN
       rw [e, hm] at h1
@@ -446,7 +446,7 @@ theorem sphFold_bijOn
   obtain ⟨η, hη, hηb⟩ := Metric.continuousAt_iff.1 hr σ.sphCoreMargin hm0
   have hog := (sphParams hs).2.2.2.2.2.2.2.1
   set ρ₀ := min η σ.sphOuterGermRadius with hρ₀
-  have hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = compactOuterGerm σ.p₃ z := by
+  have hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z := by
     intro z hz hz0 hzρ
     have hd : dist z 0 < η := by
       rw [dist_zero_right]
@@ -487,6 +487,6 @@ theorem exists_sphFoldCore_bijOn {G : Set ℂ} (hGo : IsOpen G)
 
 end Spherical
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

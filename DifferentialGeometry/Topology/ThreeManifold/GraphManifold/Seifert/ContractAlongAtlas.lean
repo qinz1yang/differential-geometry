@@ -13,10 +13,9 @@ set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {E H M X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [TopologicalSpace X] [ChartedSpace H M]
@@ -151,7 +150,7 @@ theorem alongPullback_isBoundaryPoint_iff (x : X) :
 universe u
 
 theorem exists_along_seam_chart {W : CompactCarrier.{u}}
-    (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) {x : W.Carrier}
+    (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) {x : W.Carrier}
     (hx : x ∈ (T.seam k).target) (positive : Bool) :
     ∃ φ : PartialDiffeomorph W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
       W.Carrier (EuclideanSpace ℝ (Fin 3)) ∞,
@@ -180,12 +179,12 @@ theorem exists_along_seam_chart {W : CompactCarrier.{u}}
       exact neg_ne_zero.mpr (mfderiv_signedCollarModel_snd_ne_zero p)
     simpa using hchart (-Prod.snd) contMDiff_snd.neg hreg
 
-def alongSeamHalfRange {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W)
+def alongSeamHalfRange {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W)
     (k : Fin T.pairing.count) (positive : Bool) : Set W.Carrier :=
   {y | y ∈ (T.seam k).target ∧
     0 ≤ if positive then ((T.seam k).symm y).2 else -((T.seam k).symm y).2}
 
-def alongSeamHalfAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W)
+def alongSeamHalfAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W)
     (k : Fin T.pairing.count) (positive : Bool) :
     SmoothBoundaryAtlas W.model 3 (T.alongSeamHalfRange k positive) where
   ambientChart x := (T.exists_along_seam_chart k x.property.1 positive).choose
@@ -196,7 +195,7 @@ def alongSeamHalfAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topolo
     exact and_iff_right (hchart.2.1 hy)
 
 theorem alongSeamHalfAtlas_isBoundaryPoint_iff {W : CompactCarrier.{u}}
-    (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) (positive : Bool)
+    (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) (positive : Bool)
     (x : T.alongSeamHalfRange k positive) :
     letI := (T.alongSeamHalfAtlas k positive).toChartedSpace
     (modelWithCornersEuclideanHalfSpace 3).IsBoundaryPoint x ↔
@@ -208,7 +207,7 @@ theorem alongSeamHalfAtlas_isBoundaryPoint_iff {W : CompactCarrier.{u}}
   cases positive <;> simp
 
 def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
-    (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) :
+    (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) :
     halfCollarSource ≃ₜ T.alongSeamHalfRange k false where
   toFun p := ⟨T.seam k (p.val.1, -(p.val.2.val 0)), by
     have hs := T.mem_seam_source k (DifferentialGeometry.Topology.ThreeManifold.neg_halfCoord_mem_signedCollarSource p.property)
@@ -254,7 +253,7 @@ private theorem alongPos_mem_signedCollarSource (t : Torus) {a : ℝ}
   ⟨lt_of_lt_of_le (by norm_num) h0, h1⟩
 
 def alongRightAmbientHomeomorph {W : CompactCarrier.{u}}
-    (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) :
+    (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) :
     halfCollarSource ≃ₜ T.alongSeamHalfRange k true where
   toFun p := ⟨T.seam k ((T.pairing.matching k).symm p.val.1, p.val.2.val 0), by
     have hs := T.mem_seam_source k
@@ -305,7 +304,7 @@ def alongRightAmbientHomeomorph {W : CompactCarrier.{u}}
     exact ((T.pairing.matching k).contMDiff.continuous.comp (continuous_fst.comp hs)).prodMk
       (Manifold.continuous_lift.comp (continuous_snd.comp hs))
 
-def alongInteriorAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W)
+def alongInteriorAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W)
     (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
     (hext : ∀ i, T.externalPiece i ∉ S) :
     SmoothBoundaryAtlas W.model 3 (T.alongInteriorRange S K) where
@@ -322,7 +321,7 @@ def alongInteriorAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topolo
     exact iff_of_true (hc.2.1 hy) (hc.2.2 y hy).le
 
 theorem alongInteriorAtlas_isInteriorPoint {W : CompactCarrier.{u}}
-    (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W)
+    (T : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W)
     (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
     (hext : ∀ i, T.externalPiece i ∉ S) (x : T.alongInteriorRange S K) :
     letI := (T.alongInteriorAtlas S K hext).toChartedSpace
@@ -423,4 +422,4 @@ theorem alongPullback_contMDiffOn_of_comp (g : N → Q) (U : Set N)
 
 end MapsCriterion
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

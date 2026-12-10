@@ -26,19 +26,19 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.HorosphereProjection
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open BusemannCocycle (poConfFactor)
-open AsymptoticRays (rayTo rayTo_zero)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann (poConfFactor)
+open DifferentialGeometry.AsymptoticRays (rayTo rayTo_zero)
 
 section
 
 variable {n : ℕ} (hn : 1 ≤ n) (P : Subgroup (PO n 1)) (ξ : BoundaryH n)
 
-local notation "Q" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMap.subAction hn P)
+local notation "Q" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMaps.subAction hn P)
 
 theorem quotientRay_zero
     (hfix : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : PO n 1) ξ = ξ) (q : Q) :
@@ -66,14 +66,14 @@ end
 
 variable {m : ℕ} (P : Subgroup (PO (m + 1) 1))
 
-local instance : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction (by omega) P
+local instance : MulAction P (HUpper (m + 1)) := EquivariantMaps.subAction (by omega) P
 
 local instance : ContinuousConstSMul P (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
 
 local instance (r : ℕ∞ω) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) r P (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m r (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m r (γ : PO (m + 1) 1)⟩
 
 variable [ProperlyDiscontinuousSMul P (HUpper (m + 1))]
   [IsCancelSMul P (HUpper (m + 1))]
@@ -113,7 +113,7 @@ theorem contMDiff_quotientBusemann
     MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := P)
       (M := HUpper (m + 1)) (n := r) I
   refine hπ.contMDiff_of_comp_of_surjective Quotient.mk_surjective ?_
-  simpa only [Function.comp_def, quotientBusemann_mk] using Busemann.contMDiff_busemann ξ r
+  simpa only [Function.comp_def, quotientBusemann_mk] using Horosphere.contMDiff_busemann ξ r
 
 theorem contMDiff_quotientRay
     (hfix : ∀ γ : P, (poBoundaryMulAction (by omega)).smul (γ : PO (m + 1) 1) ξ = ξ)
@@ -180,8 +180,8 @@ theorem mfderiv_quotientBusemann_ne_zero
       ((contMDiff_quotientBusemann P ξ hhor ∞).mdifferentiable (by simp) (π p))
       (hπ.contMDiff.mdifferentiable (by simp) p)
     intro hz
-    apply Busemann.mfderiv_busemann_ne_zero ξ p
+    apply Horosphere.mfderiv_busemann_ne_zero ξ p
     change mfderiv I 𝓘(ℝ, ℝ) (quotientBusemann (by omega) P ξ hhor ∘ π) p = 0
     rw [hd, hz, ContinuousLinearMap.zero_comp]
 
-end DifferentialGeometry.HorosphereProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

@@ -54,7 +54,7 @@ theorem normedProdRescale_apply (c : ℝ) (hc : 0 < c) (u : E) (x : WithLp 2 (E 
 
 end IsometryEquiv
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {E A X : Type*} [normE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
     [mA : MetricSpace A] [mX : MetricSpace X] {p : X} {q : A} {ε δ c : ℝ}
@@ -87,4 +87,4 @@ theorem recenterRescaleNormedProduct_apply
     (c • ((f.toFun x).fst + -(f.toFun a).fst), (f.toFun x).snd) = _
   rw [sub_eq_add_neg]
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

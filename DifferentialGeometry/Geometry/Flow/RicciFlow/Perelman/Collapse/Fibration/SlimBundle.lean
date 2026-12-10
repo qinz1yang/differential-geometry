@@ -16,20 +16,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -39,33 +37,33 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace StageChainWithPlanes
 
-variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : Collapse.LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 end StageChainWithPlanes
 
 namespace StageChainWithAdjustmentBound
 
-variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : Collapse.LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem slim_whole_fibre_standard (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.slim_whole_fibre_standard (C : Collapse.StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
-    (w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hW : w ∈ C.toChain.finalBase 2)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
-    (hm : 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+    (hm : 9 / 10 * ρ i.1 < Collapse.blockMarkerCLM (V := fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inl i)) w)
-    (hr : ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i))
+    (hr : ‖Collapse.blockVectorCLM (V := fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i))
         w‖ < 4 * (10 ^ 5 * Δ) *
-      blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) w) :
-    IsConnected ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
+      Collapse.blockMarkerCLM (V := fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) w) :
+    IsConnected ((fun p => (Collapse.gafStageQ P.toLocalChartFamily P.zero 2).starProjection
         (C.toChain.E p)) ⁻¹' {w}) ∧
       ((∃ f : ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ f ∧
-          range f = (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
+          range f = (fun p => (Collapse.gafStageQ P.toLocalChartFamily P.zero 2).starProjection
             (C.toChain.E p)) ⁻¹' {w}) ∨
         (∃ f : Topology.Torus → X, IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ f ∧
-          range f = (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
+          range f = (fun p => (Collapse.gafStageQ P.toLocalChartFamily P.zero 2).starProjection
             (C.toChain.E p)) ⁻¹' {w})) := by
   obtain ⟨ha, heq, -, hconn⟩ :=
     C.toStageChainWithPlanes.slim_whole_fibre C.c_two_lt w hW i hm hr
@@ -75,7 +73,7 @@ theorem slim_whole_fibre_standard (C : StageChainWithAdjustmentBound P Kj Ξ Γ 
 
 end StageChainWithAdjustmentBound
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration
 end
 end SlimWholeFibre
 
@@ -85,21 +83,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -112,7 +108,7 @@ namespace StageChainWithAdjustmentBound
 
 section Submersion
 
-variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : Collapse.LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {cadj : ℝ}
 
 end Submersion
@@ -120,12 +116,12 @@ end Submersion
 section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem standard_whole_fibre
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (hK : 5 ≤ K) {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.standard_whole_fibre
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (hK : 5 ≤ K) {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.slimBs) :
     Nonempty (StandardWholeSurfaceFibre C.slimSubmersion (𝓡 2) ClosureSphere.{0} w) ∨
       Nonempty (StandardWholeSurfaceFibre C.slimSubmersion torusModel Torus w) := by
@@ -136,8 +132,8 @@ theorem standard_whole_fibre
   · exact Or.inl ⟨⟨f, hf, hfr⟩⟩
   · exact Or.inr ⟨⟨f, hf, hfr⟩⟩
 
-theorem slim_arc_product
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.slim_arc_product
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) (a : SmoothEmbeddedBaseArc C.slimBs) :
     (∃ F₀ : StandardWholeSurfaceFibre C.slimSubmersion (𝓡 2) ClosureSphere.{0}
         (a.toFun 0), Nonempty (WholeSurfaceIntervalProduct C.slimSubmersion a F₀)) ∨
@@ -150,8 +146,8 @@ theorem slim_arc_product
   · obtain ⟨F₀⟩ := h
     exact Or.inr ⟨F₀, exists_standard_surface_interval_product C.slimSubmersion a F₀⟩
 
-theorem exists_slim_bundle
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.exists_slim_bundle
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
     ∃ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
@@ -184,9 +180,9 @@ end StageChainWithAdjustmentBound
 section Consumer
 
 theorem exists_slim_bundle_map {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
     ∃ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
@@ -209,4 +205,4 @@ theorem exists_slim_bundle_map {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cad
 
 end Consumer
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration

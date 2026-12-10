@@ -16,17 +16,16 @@ open scoped Topology Manifold ContDiff ENNReal EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Metric.Collar
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem _root_.DifferentialGeometry.Geometry.Neck.CylinderReference.transverse_length_le (C : CylinderReference)
     (z : ℝ) {gamma : ℝ → Sphere 2} {a b : ℝ}
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) SphereModel 1 gamma (Icc a b)) :
@@ -53,8 +52,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.CylinderReference.transverse_l
   rw [hder, hinner,
     Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_roundSphere_path_length_bound :
     ∃ B : ℝ, 0 < B ∧ ∀ x y : Sphere 2,
       ∃ gamma : ℝ → Sphere 2, gamma 0 = x ∧ gamma 1 = y ∧
@@ -73,10 +72,10 @@ theorem exists_roundSphere_path_length_bound :
       (by norm_num : (0 : ℝ) ≤ 1))
   let p : Sphere 2 := Classical.arbitrary _
   have hfinite (x y : Sphere 2) : Manifold.riemannianEDist SphereModel x y ≠ ⊤ :=
-    Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := SphereModel) x y
+    DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top (I := SphereModel) x y
   have hcont : Continuous (fun x : Sphere 2 => (Manifold.riemannianEDist SphereModel p x).toReal) := by
     have hc : Continuous (fun x : Sphere 2 => Manifold.riemannianEDist SphereModel p x) :=
-      (Geometry.Riemannian.Exponential.continuous_riemannianEDist_to (I := SphereModel) p).congr
+      (DifferentialGeometry.Geometry.Exponential.continuous_riemannianEDist_to (I := SphereModel) p).congr
         (fun _ => Manifold.riemannianEDist_comm)
     apply continuous_iff_continuousAt.mpr
     intro x
@@ -99,18 +98,18 @@ theorem exists_roundSphere_path_length_bound :
       rw [two_mul, ENNReal.ofReal_add (le_max_right _ _) (le_max_right _ _)]
     _ < _ := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith)
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] in
 theorem exists_transverse_shortcuts_uniform_in_manifold :
     ∃ D : ℝ, 0 < D ∧ ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M], ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M], ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
-      Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+      Neck.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
       (∀ y : Sphere 2, (y, z) ∈ U) → ∀ x y : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (x, z) ∧ gamma 1 = F (y, z) ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ ({z} : Set ℝ))) ∧
         metricPathELength (g 0) gamma 0 1 ≤ ENNReal.ofReal D := by
   obtain ⟨B, hB, hpaths⟩ := exists_roundSphere_path_length_bound
@@ -142,24 +141,23 @@ end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric.Collar
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Neck
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 theorem exists_uniform_transverse_shortcuts :
     ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+      (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
-      Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+      Neck.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
       (∀ y : Sphere 2, (y, z) ∈ U) → ∀ x y : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (x, z) ∧ gamma 1 = F (y, z) ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ ({z} : Set ℝ))) ∧
         metricPathELength (g 0) gamma 0 1 ≤ ENNReal.ofReal D := by
   obtain ⟨D, hD, hshortcuts⟩ :=

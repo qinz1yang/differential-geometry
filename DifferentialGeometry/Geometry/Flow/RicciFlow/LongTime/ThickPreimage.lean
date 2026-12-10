@@ -14,7 +14,7 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open Set Manifold TopologicalSpace
 open scoped Manifold ContDiff ENNReal
 
@@ -43,9 +43,9 @@ theorem basepoint_preimage (H H' : FiniteVolumeHyperbolicModel.{u})
       (∀ p ∈ riemannianBallOf H.metric H.basepoint R, Geometry.Hyperbolic.ckErr H H'.metric 1 f 0 p < 1 / 8) →
       ∃ p₀ ∈ riemannianBallOf H.metric H.basepoint (16 * (D + 1)), f p₀ = H'.basepoint := by
   classical
-  set V₀ := ballVolume H.metric H.basepoint (1 / 2) with hV₀
-  have : (Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric).IsOpenPosMeasure :=
-    Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure H.metric
+  set V₀ := DifferentialGeometry.Geometry.Measure.ballVolume H.metric H.basepoint (1 / 2) with hV₀
+  have : (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric).IsOpenPosMeasure :=
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure H.metric
   have hV₀pos : 0 < V₀ := (Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (1 / 2)).measure_pos _
     ⟨H.basepoint, by
       change riemannianEDistOf H.metric H.basepoint H.basepoint < ENNReal.ofReal (1 / 2)
@@ -81,7 +81,7 @@ theorem basepoint_preimage (H H' : FiniteVolumeHyperbolicModel.{u})
   have : T3Space H'.Carrier := inferInstance
   obtain ⟨-, hvol, -⟩ := seed_geom H H'.metric f U₀ hf₀ hinj hlow hup (R := 8) (a := 1)
     one_pos (by norm_num) (riemannianBallOf_mono _ _ (by linarith))
-  have hthick : ENNReal.ofReal w ≤ ballVolume H'.metric (f H.basepoint) 1 := by
+  have hthick : ENNReal.ofReal w ≤ DifferentialGeometry.Geometry.Measure.ballVolume H'.metric (f H.basepoint) 1 := by
     refine le_trans ?_ hvol
     calc ENNReal.ofReal w ≤ ENNReal.ofReal ((1 / 8) * V₀.toReal) :=
           ENNReal.ofReal_le_ofReal (min_le_right _ _)

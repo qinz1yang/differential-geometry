@@ -10,7 +10,7 @@ noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery
@@ -23,8 +23,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
   (terminal_curvature_normSq_eq_of_samePresentation)
 
 private theorem regularCrossing_iff_of_samePresentation_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {E : EventData.MetricCutCapEvent P Q a s} {F : EventData.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F)
     {p : P.Carrier} {q : Q.Carrier} {p' : P'.Carrier} {q' : Q'.Carrier}
     (hp : HEq p p') (hq : HEq q q') :
@@ -40,7 +40,7 @@ private theorem regularCrossing_iff_of_samePresentation_heq
   exact regularCrossing_iff_of_samePresentation R p q
 
 private theorem controlled_ball_of_samePresentation
-    {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
+    {H K : EventData.ObservedHistory.{u}} (R : H.SamePresentation K)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (q : (K.stageAt ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩).Carrier)
     (hpq : HEq q p) (r : ℝ)
@@ -61,10 +61,10 @@ private theorem controlled_ball_of_samePresentation
   subst stages'
   have hqp : q = p := eq_of_heq hpq
   subst q
-  let L : ObservedHistory.{u} :=
+  let L : EventData.ObservedHistory.{u} :=
     ⟨T, hT, n, times, htimes, hzero, hlast, stages, initialH,
       eventsH, hinitialH, houtputH, finalH, hfinalH⟩
-  let K : ObservedHistory.{u} :=
+  let K : EventData.ObservedHistory.{u} :=
     ⟨T, hT', n, times, htimes', hzero', hlast', stages, initialK,
       eventsK, hinitialK, houtputK, finalK, hfinalK⟩
   change L.SamePresentation K at R
@@ -114,7 +114,7 @@ private theorem controlled_ball_of_samePresentation
     exact hA.2 i hf hl
 
 theorem isParabolicallyRmControlledBall_iff_of_samePresentation
-    {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
+    {H K : EventData.ObservedHistory.{u}} (R : H.SamePresentation K)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (q : (K.stageAt ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩).Carrier)
     (hpq : HEq q p) (r : ℝ) :

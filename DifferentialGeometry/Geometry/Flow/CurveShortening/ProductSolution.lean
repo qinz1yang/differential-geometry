@@ -3,14 +3,16 @@ module
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCoveringDerivative
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSliceSmoothness
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
+
 public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -35,7 +37,7 @@ theorem map_Ds_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
   let _ := A.smoothManifold
   have hfield := mdifferentiableAt_tangentField_iff.mp
     (hV.contMDiffAt.mdifferentiableAt (by simp) (x := x))
-  have hn := covDerivAlong_map_of_eq_localPullMetric
+  have hn := Connection.ParallelTransport.Naturality.covDerivAlong_map_of_eq_localPullMetric
     (quotientProductMetric A (g t) lambda hlambda)
     (isLocalDiffeomorph_productCoverProjection A) (coverProductMetric (g t) lambda hlambda)
     (quotientProductMetric_localPull A (g t) lambda hlambda)
@@ -190,4 +192,4 @@ theorem map_iteratedDs_curvature_normSq (c : ProductCurve M) (A : QuotientProduc
       (c.coverProjection_lift x t)
   exact (he _).symm.trans (hinner.trans hcover)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

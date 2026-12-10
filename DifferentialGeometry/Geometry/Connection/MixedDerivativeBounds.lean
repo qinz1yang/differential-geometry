@@ -12,9 +12,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 @[expose] public section
 
 open Bundle Manifold Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff BigOperators Topology
 
 set_option autoImplicit false
@@ -51,12 +50,12 @@ theorem frameComp0S_metricLoweredConnectionDifferenceField_swap_eq_contrTail
               (m 0) (m 1) (m 2) -
             christoffelSymbolInFrame (leviCivitaConnection G) frame hframe x
               (m 0) (m 1) (m 2))
-        (frameComp0S (metricTensorField G) frame x) idx := by
+        (frameComp0S (MetricCompatibility.Tensor.metricTensorField G) frame x) idx := by
   classical
   have hmd := ((hframe.contMDiffOn (idx 1)).contMDiffAt (hu.mem_nhds hx)).mdifferentiableAt
     (show (1 : WithTop ℕ∞) ≠ 0 by simp)
   rw [frameComp0S_apply]
-  change G.inner x (RicciFlow.DeTurck.connectionDifference g G x
+  change G.inner x (Connection.ConnectionDifference.connectionDifference g G x
     (frame (idx (Equiv.swap (0 : Fin 3) 1 0)) x)
     (frame (idx (Equiv.swap (0 : Fin 3) 1 1)) x))
     (frame (idx (Equiv.swap (0 : Fin 3) 1 2)) x) = _
@@ -66,11 +65,11 @@ theorem frameComp0S_metricLoweredConnectionDifferenceField_swap_eq_contrTail
     ((CovariantDerivative.difference (leviCivitaConnection g)
       (leviCivitaConnection G) x (frame (idx 1) x)) (frame (idx 0) x))
     (frame (idx 2) x) = _
-  rw [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifference_expansion _ _ frame hframe hx,
+  rw [DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolDifference_expansion _ _ frame hframe hx,
     map_sum, sum_apply, contrTail_apply]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
-  rw [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifferenceInFrame_eq_sub _ _ frame hframe
+  rw [DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolDifferenceInFrame_eq_sub _ _ frame hframe
     (idx 0) (idx 1) d hmd]
   change _ * G.inner x (frame d x) (frame (idx 2) x) =
     _ * G.inner x (frame (idx 2) x) (frame d x)
@@ -98,11 +97,11 @@ private theorem component_tower_le_lowered
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
   let chr := fun y => christoffelSymbolInFrame (leviCivitaConnection G) frame hf y
   let F := frameComp0S (metricLoweredConnectionDifferenceField G g) frame
-  let B := frameComp0S (metricTensorField G) frame
+  let B := frameComp0S (MetricCompatibility.Tensor.metricTensorField G) frame
   let A := Metric.Convergence.akCompField e g G basis
-  have hinv : MetricInverseInBasis G x (hf.toBasisAt hx)
-      (identityInvMetric (Idx := Idx)) := by
-    apply metricInverseInBasis_identity_of_orthonormal
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis G x (hf.toBasisAt hx)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) := by
+    apply DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal
     intro i j
     simpa only [IsLocalFrameOn.toBasisAt_coe] using hON i j
   have hcomp : ∀ y ∈ e.baseSet,
@@ -122,8 +121,8 @@ private theorem component_tower_le_lowered
       Metric.Convergence.iterCovComp_congr_on e.open_baseSet frame chr hcomp m x hx]
   have hzero : ∀ s, compL2 (iterCovComp (I := I) frame chr B (s + 1) x) = 0 := by
     intro s
-    rw [Metric.Convergence.compL2_tower_eq G (metricTensorField G) frame hf e.open_baseSet hx hinv (s + 1),
-      ← metricCovDerivNorm_eq_iterCov G G (s + 1) (hf.toBasisAt hx) hinv,
+    rw [Metric.Convergence.compL2_tower_eq G (MetricCompatibility.Tensor.metricTensorField G) frame hf e.open_baseSet hx hinv (s + 1),
+      ← DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricCovDerivNorm_eq_iterCov G G (s + 1) (hf.toBasisAt hx) hinv,
       covNorm_self_succ]
   have htop := Metric.Convergence.compL2_contrTail_topU_le e.open_baseSet frame chr
     (fun d => Metric.Convergence.frame_e_mdiffOn e basis d)
@@ -153,7 +152,7 @@ private theorem component_tower_le_lowered
 
 private theorem forward_step_bound (G g : SmoothRiemannianMetric I M)
     {r : ℕ} (hr : 0 < r)
-    (S : Tensor0SField (I := I) (n := (∞ : WithTop ℕ∞)) r)
+    (S : TensorField.Coordinates.Field.Tensor0SField (I := I) (n := (∞ : WithTop ℕ∞)) r)
     (x : M) (l : ℕ) (a : ℝ)
     (hA : ∀ c, c ≤ l → Real.sqrt (normSq0S G x (3 + c)
       (iterCov G 3 (metricLoweredConnectionDifferenceField G g) c x)) ≤ a) :
@@ -177,9 +176,9 @@ private theorem forward_step_bound (G g : SmoothRiemannianMetric I M)
   let Fg := fun y => iterCovComp (I := I) frame chrg F 1 y
   let FG := fun y => iterCovComp (I := I) frame chrG F 1 y
   have hx : x ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I) x
-  have hinv : MetricInverseInBasis G x (hf.toBasisAt hx)
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) := by
-    apply metricInverseInBasis_identity_of_orthonormal
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis G x (hf.toBasisAt hx)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ E))) := by
+    apply DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal
     intro i j
     simpa only [IsLocalFrameOn.toBasisAt_coe] using hON i j
   have hframe := fun d => Metric.Convergence.frame_e_mdiffOn e basis d
@@ -255,7 +254,7 @@ private theorem forward_step_bound (G g : SmoothRiemannianMetric I M)
 
 private theorem mixed_actual_bound (G g : SmoothRiemannianMetric I M)
     {r : ℕ} (hr : 0 < r)
-    (T : Tensor0SField (I := I) (n := (∞ : WithTop ℕ∞)) r)
+    (T : TensorField.Coordinates.Field.Tensor0SField (I := I) (n := (∞ : WithTop ℕ∞)) r)
     (x : M) (j : ℕ) (a b : ℝ) (ha : 0 ≤ a)
     (hA : ∀ s, s < j → Real.sqrt (normSq0S G x (3 + s)
       (iterCov G 3 (metricLoweredConnectionDifferenceField G g) s x)) ≤ a)
@@ -299,7 +298,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_mixed_iterCov_bound
     (r j : ℕ) (hr : 0 < r) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ∃ C > 0, ∀ (G g : SmoothRiemannianMetric I M)
-      (T : Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) (q : M),
+      (T : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) (q : M),
       (∀ s, s < j → Real.sqrt (normSq0S G q (3 + s)
         (iterCov G 3 (metricLoweredConnectionDifferenceField G g) s q)) ≤ a) →
       (∀ s, s ≤ j → Real.sqrt (normSq0S G q (r + s) (iterCov G r T s q)) ≤ b) →
@@ -351,7 +350,7 @@ theorem exists_mixed_iterCov_bound_on_opens
     (r j : ℕ) (hr : 0 < r) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ∃ C > 0, ∀ (U : Opens E)
       (G g : SmoothRiemannianMetric 𝓘(ℝ, E) U)
-      (T : Tensor0SField (I := 𝓘(ℝ, E)) (M := U) (n := (∞ : WithTop ℕ∞)) r) (q : U),
+      (T : TensorField.Coordinates.Field.Tensor0SField (I := 𝓘(ℝ, E)) (M := U) (n := (∞ : WithTop ℕ∞)) r) (q : U),
       (∀ s, s < j → Real.sqrt (normSq0S G q (3 + s)
         (iterCov G 3 (metricLoweredConnectionDifferenceField G g) s q)) ≤ a) →
       (∀ s, s ≤ j → Real.sqrt (normSq0S G q (r + s) (iterCov G r T s q)) ≤ b) →

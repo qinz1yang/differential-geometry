@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Geometry
 universe u
 
 theorem scalar_le_mul_of_minimizing_segment_level
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M)
     {a b Λ C : ℝ} {γ : ℝ → M} (hab : a ≤ b) (hΛ : 0 < Λ)
     (hmin : ∀ v ∈ Icc a b, ∀ w ∈ Icc a b,

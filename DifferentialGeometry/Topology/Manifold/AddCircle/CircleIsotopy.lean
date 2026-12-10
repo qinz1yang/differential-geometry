@@ -69,7 +69,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology Manifold
+open DifferentialGeometry Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold.AddCircle
@@ -316,7 +316,7 @@ theorem not_preservesOrientation_of_neg_lift (o : ManifoldOrientation (𝓡 1) C
   have hfz₀ : f z₀ = z₀ := by
     have h := congrArg C hψfix
     simpa only [ψ, Diffeomorph.apply_symm_apply] using h
-  have hdetf := (ThreeManifold.GraphManifold.preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o z₀ hfz₀).mp hf
+  have hdetf := (ThreeManifold.SolidTorus.preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o z₀ hfz₀).mp hf
   have hmdψ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ψ (t₀ : AddCircle (1 : ℝ)) :=
     ((C.symm.contMDiff.comp (f.contMDiff.comp C.contMDiff)).mdifferentiableAt (by simp))
   have hmdC : ∀ w, MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 1) C w :=

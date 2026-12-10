@@ -250,7 +250,7 @@ end
 
 open Set Topology Schoenflies unitInterval
 
-namespace DifferentialGeometry.Topology.PlanarJordan
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem exists_isArcBetween_sdiff_subset_inside {K : Set Plane} (hK : IsJordanCurve K)
     {p q : Plane} (hp : p ∈ K) (hq : q ∈ K) (hpq : p ≠ q) :
@@ -259,7 +259,7 @@ theorem exists_isArcBetween_sdiff_subset_inside {K : Set Plane} (hK : IsJordanCu
     isOpen_univ (subset_univ K)
   have hD := PiecewiseLinear.isPLBall_closure_inside_of_isPLSphere_one he
   have hfr : frontier (closure (inside (e '' K))) = e '' K :=
-    frontier_closure_inside (isJordanCurve_image e hK)
+    PlanarJordan.frontier_closure_inside (PlanarJordan.isJordanCurve_image e hK)
   have hep : e p ∈ frontier (closure (inside (e '' K))) := by
     rw [hfr]
     exact mem_image_of_mem e hp
@@ -268,7 +268,7 @@ theorem exists_isArcBetween_sdiff_subset_inside {K : Set Plane} (hK : IsJordanCu
     exact mem_image_of_mem e hq
   obtain ⟨A, hA⟩ := hD.exists_isCrosscut hep heq (e.injective.ne hpq)
   refine ⟨e.symm '' A, ?_, ?_⟩
-  · simpa only [Homeomorph.symm_apply_apply] using isArcBetween_image e.symm hA.arc
+  · simpa only [Homeomorph.symm_apply_apply] using PlanarJordan.isArcBetween_image e.symm hA.arc
   · rintro _ ⟨⟨z, hz, rfl⟩, hzpq⟩
     have hz' : z ∈ A \ {e p, e q} := by
       refine ⟨hz, ?_⟩
@@ -305,20 +305,20 @@ theorem false_of_isCutPair_of_inside_subset {S J S₁ S₂ A₁ A₂ : Set Plane
     exact h₃.2 (hcutJ.inter_eq.subset ⟨h₃.1, h₄.1⟩)
   obtain ⟨P, hP, hPS⟩ := exists_isArcBetween_sdiff_subset_inside hS
     (hcutS.fst_subset hcutS.fst.left_mem) (hcutS.fst_subset hcutS.fst.right_mem) h₁₂
-  obtain ⟨hcover, -, -, -⟩ := crosscut_regions hS hP hcutS hPS
+  obtain ⟨hcover, -, -, -⟩ := PlanarJordan.crosscut_regions hS hP hcutS hPS
   obtain ⟨Q, hQ, hQK⟩ := exists_isArcBetween_sdiff_subset_inside
-    (isJordanCurve_cut_arc_union hP hcutS hPS) (Or.inl h₃S) (Or.inl h₄S) h₃₄
+    (PlanarJordan.isJordanCurve_cut_arc_union hP hcutS hPS) (Or.inl h₃S) (Or.inl h₄S) h₃₄
   have hQS : Q \ {y₃, y₄} ⊆ inside S \ P := fun z hz => by
     rw [hcover]
     exact Or.inl (hQK hz)
   have hQJ : Q \ {y₃, y₄} ⊆ inside J \ P := fun z hz => ⟨hSJ (hQS hz).1, (hQS hz).2⟩
   have hPJ : P \ {y₁, y₂} ⊆ inside J := hPS.trans hSJ
-  have hside₂ := arc_diff_subset_crosscut_side hJ hP hcutJ.symm hPJ hQ hQJ h₄
+  have hside₂ := PlanarJordan.arc_diff_subset_crosscut_side hJ hP hcutJ.symm hPJ hQ hQJ h₄
   have hQJ' : Q \ {y₄, y₃} ⊆ inside J \ P := by
     rw [pair_comm]
     exact hQJ
-  have hside₁ := arc_diff_subset_crosscut_side hJ hP hcutJ hPJ hQ.reverse hQJ' h₃
-  obtain ⟨-, hdis, -, -⟩ := crosscut_regions hJ hP hcutJ hPJ
+  have hside₁ := PlanarJordan.arc_diff_subset_crosscut_side hJ hP hcutJ hPJ hQ.reverse hQJ' h₃
+  obtain ⟨-, hdis, -, -⟩ := PlanarJordan.crosscut_regions hJ hP hcutJ hPJ
   obtain ⟨z, hzQ, hz⟩ := not_subset.mp hQ.not_subset_pair
   have hz' : z ∉ ({y₄, y₃} : Set Plane) := by
     rw [pair_comm]
@@ -669,4 +669,4 @@ theorem exists_matching_of_inside_subset {S J : Set Plane} (hS : IsJordanCurve S
     rw [hF] at hx
     simp at hx
 
-end DifferentialGeometry.Topology.PlanarJordan
+end DifferentialGeometry.Topology.PiecewiseLinear

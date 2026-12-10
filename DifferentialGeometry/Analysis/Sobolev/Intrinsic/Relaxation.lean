@@ -16,10 +16,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
 
 universe u uE uH
 
@@ -34,7 +33,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
 structure EntropyTest (g : SmoothRiemannianMetric I M) where
   value : M → ℝ
@@ -101,18 +100,17 @@ lemma hasWeakRiemannianGradLp_gradFun_of_contMDiff [I.Boundaryless]
     hasWeakRiemannianGradLp_of_smooth (I := I) (M := M)
       (DifferentialGeometry.Analysis.Sobolev.Intrinsic.hasWeakRiemannianGrad_grad_g_of_contMDiff
         (I := I) (M := M) g hu)
-  refine DifferentialGeometry.Analysis.Sobolev.IntrinsicH1Lp.hasWeakRiemannianGradLp_congr_ae
+  refine DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.hasWeakRiemannianGradLp_congr_ae
     (I := I) (M := M) (g := g) (u := u) (u' := u) (G := G₀)
     (G' := fun x => DifferentialGeometry.Geometry.Operator.gradFun g u x)
     (Filter.EventuallyEq.refl _ u) ?_ hbase
   filter_upwards with x
   exact DifferentialGeometry.Geometry.Operator.grad_g_apply (I := I) g ⟨u, hu⟩ x
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-namespace DifferentialGeometry.Analysis.Sobolev.Entropy
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 private lemma exists_entropyTest_approx [I.Boundaryless] [Nonempty M]
     (g : SmoothRiemannianMetric I M)
@@ -134,7 +132,7 @@ private lemma exists_entropyTest_approx [I.Boundaryless] [Nonempty M]
       (DifferentialGeometry.Analysis.Sobolev.Equivalence.memLp_g_norm_gradFun_smooth
         (I := I) (M := M) g 2 hv)
   obtain ⟨v', hv', hv'pos, hv'mass, hbound'⟩ :=
-    DifferentialGeometry.RicciFlow.Entropy.exists_pos_wform (I := I) (M := M) g
+    DifferentialGeometry.Geometry.Metric.exists_pos_wform (I := I) (M := M) g
       hv hmass hvgradi hRc (C := 0) (tau := tau) (δ := eps / 2) htau.le
       (by linarith : 0 < eps / 2)
   have hv'2 : MemLp v' 2 (riemannianVolumeMeasure I M g) :=
@@ -242,9 +240,9 @@ theorem muSobolev_eq_muSmooth [I.Boundaryless]
         exact iInf_of_empty _
       rw [h1, h2]
 
-end DifferentialGeometry.Analysis.Sobolev.Entropy
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
 omit [CompleteSpace E] in
 theorem exists_entropyTest_of_contMDiff [I.Boundaryless]
@@ -269,6 +267,6 @@ theorem exists_entropyTest_of_contMDiff [I.Boundaryless]
            nonnegative := Filter.Eventually.of_forall fun x => (hpos x).le
            normalized := hmass }, rfl⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
 end EntropyFunctional

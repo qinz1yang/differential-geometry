@@ -39,28 +39,26 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -74,10 +72,10 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem trace_eq_basis_repr_sum (G : E →ₗ[ℝ] E) :
     ∑ i : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (G ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (G ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i =
       LinearMap.trace ℝ E G := by
   classical
-  rw [LinearMap.trace_eq_matrix_trace ℝ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E), Matrix.trace]
+  rw [LinearMap.trace_eq_matrix_trace ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E), Matrix.trace]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Matrix.diag_apply, LinearMap.toMatrix_apply]
 
@@ -88,7 +86,7 @@ private theorem cometricLmodel_finBasis_inner_eq_kronecker (g₁ : SmoothRiemann
     g₁.inner x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
           (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k))))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) j)) =
       if j = k then 1 else 0 := by
@@ -96,13 +94,13 @@ private theorem cometricLmodel_finBasis_inner_eq_kronecker (g₁ : SmoothRiemann
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   change g₁.inner x
       (e.symm ((cometricLmodel (I := I) g₁ x)
-        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+        (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
           ((Module.finBasis ℝ E).cDualBasis k))))
       (e.symm ((Module.finBasis ℝ E) j)) = _
   change g₁.inner x
       (inverseMetricSharpFib (I := I) g₁ x
-        ((Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (I := I) 1 x).symm
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+        ((DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (I := I) 1 x).symm
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k))))
       (e.symm ((Module.finBasis ℝ E) j)) = _
   rw [inverseMetricSharpFib_inner, cotangentToDualLinear_apply, cotangentToDual_apply]
@@ -123,7 +121,7 @@ theorem trace_eq_cometricLmodel_pairing_sum (g₁ : SmoothRiemannianMetric I M) 
         g₁.inner x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
             (G (cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)))))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
             ((Module.finBasis ℝ E) k)) =
@@ -132,7 +130,7 @@ theorem trace_eq_cometricLmodel_pairing_sum (g₁ : SmoothRiemannianMetric I M) 
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   set d : Fin (Module.finrank ℝ E) → E := fun k =>
     cometricLmodel (I := I) g₁ x
-      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+      (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
         ((Module.finBasis ℝ E).cDualBasis k)) with hd
   set ε : Fin (Module.finrank ℝ E) → Module.Dual ℝ E := fun k =>
     { toFun := fun m => g₁.inner x (e.symm m) (e.symm ((Module.finBasis ℝ E) k))
@@ -162,7 +160,7 @@ theorem trace_eq_cometricLmodel_pairing_sum (g₁ : SmoothRiemannianMetric I M) 
   have htot : ∀ {m₁ m₂ : E}, (∀ k, ε k m₁ = ε k m₂) → m₁ = m₂ := by
     intro m₁ m₂ hm
     apply e.symm.injective
-    apply SmoothRiemannianMetric.eq_of_inner_eq g₁ (x := x)
+    apply LeviCivita.Koszul.eq_of_inner_eq g₁ (x := x)
     intro ζ
     have hζ : e ζ = ∑ k : Fin (Module.finrank ℝ E),
         (Module.finBasis ℝ E).repr (e ζ) k • (Module.finBasis ℝ E) k :=
@@ -198,15 +196,15 @@ theorem trace_eq_cometricLmodel_pairing_sum (g₁ : SmoothRiemannianMetric I M) 
       (fun k => B.flip ((Module.finBasis ℝ E) k)) := by
     rw [← hεB]
     exact hdual
-  have hmain := linearMap_trace_eq_sum_bilin_dualBasis
+  have hmain := DifferentialGeometry.Geometry.Metric.TensorInner.linearMap_trace_eq_sum_bilin_dualBasis
     (Module.finBasis ℝ E) G B d hdualB
   simpa only [B, LinearMap.mk₂_apply] using hmain.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-def PrincipalEndomorphismTrace.unitModelTangent (g : SmoothRiemannianMetric I M) (s : ℕ)
+def unitModelTangent (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g 0 s) (x : M) (m : Fin s → TangentSpace I x) : ℝ :=
-  unitModel (I := I) (M := M) g s W x
+  UnitModel.unitModel (I := I) (M := M) g s W x
     (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -214,9 +212,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 private lemma unitModelTangent_eq_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ) (W : SmoothCcTensor g 0 s)
     (x : M) (m : Fin s → TangentSpace I x) :
-    PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g s W x m =
-      Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g s W x) m := by
-  rw [PrincipalEndomorphismTrace.unitModelTangent, unitModel, unitEvalSection_apply]
+    SectionDifference.unitModelTangent (I := I) (M := M) g s W x m =
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g s W x) m := by
+  rw [SectionDifference.unitModelTangent, UnitModel.unitModel, unitEvalSection_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -224,11 +222,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 private lemma unitModelTangent_update_add
     (g : SmoothRiemannianMetric I M) (s : ℕ) (W : SmoothCcTensor g 0 s)
     (x : M) (m : Fin s → TangentSpace I x) (i : Fin s) (u v : TangentSpace I x) :
-    PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g s W x (Function.update m i (u + v)) =
-      PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g s W x (Function.update m i u) +
-        PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g s W x (Function.update m i v) := by
+    SectionDifference.unitModelTangent (I := I) (M := M) g s W x (Function.update m i (u + v)) =
+      SectionDifference.unitModelTangent (I := I) (M := M) g s W x (Function.update m i u) +
+        SectionDifference.unitModelTangent (I := I) (M := M) g s W x (Function.update m i v) := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
-  let A := unitModel (I := I) (M := M) g s W x
+  let A := UnitModel.unitModel (I := I) (M := M) g s W x
   change A (fun j => e (Function.update m i (u + v) j)) =
     A (fun j => e (Function.update m i u j)) +
       A (fun j => e (Function.update m i v j))
@@ -244,10 +242,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 private lemma unitModelTangent_update_smul
     (g : SmoothRiemannianMetric I M) (s : ℕ) (W : SmoothCcTensor g 0 s)
     (x : M) (m : Fin s → TangentSpace I x) (i : Fin s) (c : ℝ) (u : TangentSpace I x) :
-    PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g s W x (Function.update m i (c • u)) =
-      c • PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g s W x (Function.update m i u) := by
+    SectionDifference.unitModelTangent (I := I) (M := M) g s W x (Function.update m i (c • u)) =
+      c • SectionDifference.unitModelTangent (I := I) (M := M) g s W x (Function.update m i u) := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
-  let A := unitModel (I := I) (M := M) g s W x
+  let A := UnitModel.unitModel (I := I) (M := M) g s W x
   change A (fun j => e (Function.update m i (c • u) j)) =
     c • A (fun j => e (Function.update m i u j))
   rw [show (fun j => e (Function.update m i (c • u) j)) =
@@ -349,17 +347,17 @@ def alignedPrincipalCorrectionVec (g₀ g₁ : SmoothRiemannianMetric I M)
       (-(LinearMap.toContinuousLinearMap
         { toFun := fun w => cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)
-            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w v)
           map_add' := by
             intro w w'
-            rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (w + w') v =
-              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v +
-                RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w' v from by rw [map_add]; rfl]
+            rw [show DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (w + w') v =
+              DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w v +
+                DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w' v from by rw [map_add]; rfl]
             rw [map_add]
           map_smul' := by
             intro c w
-            rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • w) v =
-              c • RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v from by rw [map_smul]; rfl]
+            rw [show DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (c • w) v =
+              c • DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w v from by rw [map_smul]; rfl]
             rw [map_smul]; rfl } : TangentSpace I x →L[ℝ] ℝ)))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -408,22 +406,22 @@ private lemma g1Principal_splitC
   rw [show ((-(LinearMap.toContinuousLinearMap
         { toFun := fun w => cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)
-            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w v)
           map_add' := by
             intro w w'
-            rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (w + w') v =
-              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v +
-                RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w' v from by rw [map_add]; rfl]
+            rw [show DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (w + w') v =
+              DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w v +
+                DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w' v from by rw [map_add]; rfl]
             rw [map_add]
           map_smul' := by
             intro c w
-            rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • w) v =
-              c • RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v from by rw [map_smul]; rfl]
+            rw [show DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (c • w) v =
+              c • DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w v from by rw [map_smul]; rfl]
             rw [map_smul]; rfl } : TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x)) w)
               =
       -(cotangentToCLM (I := I)
         (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)) from rfl]
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x w v)) from rfl]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
@@ -437,33 +435,33 @@ private lemma alignedPrincipalEndoC_inner_secondKoszul
           (alignedPrincipalEndo (I := I) (M := M) g₀ g₁ Z Y x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x v))) ζ =
       (1 / 2 : ℝ) *
-          (PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x
+          (SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x
               ![v, Z x, Y x, ζ]
-            + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 S) x
+            + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x
                 ![v, Y x, Z x, ζ]
-            - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 S) x
+            - SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x
                 ![v, ζ, Z x, Y x])
         + (1 / 2 : ℝ) *
-          (PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-              (covGrad (I := I) (M := M) g₀ 0 2 S) x
+          (SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+              (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
               ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v, Y x, ζ]
-            + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-                (covGrad (I := I) (M := M) g₀ 0 2 S) x
+            + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+                (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
                 ![Z x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v, ζ]
-            + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-                (covGrad (I := I) (M := M) g₀ 0 2 S) x
+            + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+                (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
                 ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v, Z x, ζ]
-            + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-                (covGrad (I := I) (M := M) g₀ 0 2 S) x
+            + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+                (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
                 ![Y x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v, ζ]
-            - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-                (covGrad (I := I) (M := M) g₀ 0 2 S) x
+            - SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+                (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
                 ![ζ, (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v, Y x]
-            - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-                (covGrad (I := I) (M := M) g₀ 0 2 S) x
+            - SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+                (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
                 ![ζ, Z x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v]) := by
   classical
   let Xf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
@@ -484,53 +482,53 @@ def secondKoszulFrameRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (Z Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) : ℝ :=
   (1 / 2 : ℝ) *
     ∑ k : Fin (Module.finrank ℝ E),
-      (PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-          (covGrad (I := I) (M := M) g₀ 0 2 S) x
+      (SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+          (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
           ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                 (cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k)))), Y x,
             (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)]
-        + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-            (covGrad (I := I) (M := M) g₀ 0 2 S) x
+        + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+            (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
             ![Z x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                  (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)))),
               (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)]
-        + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-            (covGrad (I := I) (M := M) g₀ 0 2 S) x
+        + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+            (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
             ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                  (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)))), Z x,
               (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)]
-        + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-            (covGrad (I := I) (M := M) g₀ 0 2 S) x
+        + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+            (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
             ![Y x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                  (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)))),
               (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)]
-        - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-            (covGrad (I := I) (M := M) g₀ 0 2 S) x
+        - SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+            (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
             ![(tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k),
               (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                  (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)))), Y x]
-        - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
-            (covGrad (I := I) (M := M) g₀ 0 2 S) x
+        - SectionDifference.unitModelTangent (I := I) (M := M) g₀ 3
+            (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x
             ![(tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k), Z x,
               (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                  (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))))])
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
@@ -540,10 +538,10 @@ private lemma alignedPrincipalEndoC_trace_eq
       smoothCcTensorBilinForm (I := I) g₀ S b u w = g₁.inner b u w - g₀.inner b u w)
     (Z Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     LinearMap.trace ℝ E (alignedPrincipalEndo (I := I) (M := M) g₀ g₁ Z Y x) =
-      unitModel (I := I) (M := M) g₀ 2
-          (operatorFieldApply (I := I) (M := M) g₀ 4 2
+      UnitModel.unitModel (I := I) (M := M) g₀ 2
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
             (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁)
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
               (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![Z x, Y x] i))
         + secondKoszulFrameRemainder (I := I) (M := M) g₀ g₁ S Z Y x := by
   classical
@@ -561,7 +559,7 @@ private lemma alignedPrincipalEndoC_trace_eq
   rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun k _ => ?_
   let d := cometricLmodel (I := I) g₁ x
-    (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+    (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
       ((Module.finBasis ℝ E).cDualBasis k))
   let b := (Module.finBasis ℝ E) k
   have h := alignedPrincipalEndoC_inner_secondKoszul (I := I) (M := M) g₀ g₁ S hbil Z Y x
@@ -572,11 +570,11 @@ private lemma alignedPrincipalEndoC_trace_eq
 def alignedPrincipalCorrectionTrace (g₀ g₁ : SmoothRiemannianMetric I M)
     (Z Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E),
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
       (tangentSpaceModelContinuousLinearEquiv (I := I) x
         (alignedPrincipalCorrectionVec (I := I) (M := M) g₀ g₁ Z Y x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) i
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) i
 
 def palatiniTracedPrincipalRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (Z Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) : ℝ :=
@@ -590,7 +588,7 @@ theorem palatini_tracedPrincipal_eq_combinedTrace
       smoothCcTensorBilinForm (I := I) g₀ S b u w = g₁.inner b u w - g₀.inner b u w)
     (Z Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     (∑ i : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
@@ -598,17 +596,17 @@ theorem palatini_tracedPrincipal_eq_combinedTrace
                 (fun b => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x
                     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) :
+                      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) :
                 TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x))))) i) =
-      unitModel (I := I) (M := M) g₀ 2
-          (operatorFieldApply (I := I) (M := M) g₀ 4 2
+      UnitModel.unitModel (I := I) (M := M) g₀ 2
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
             (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁)
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
               (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![Z x, Y x] i))
         + palatiniTracedPrincipalRemainder (I := I) (M := M) g₀ g₁ S Z Y x := by
   classical
   have hsumeq : (∑ i : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
@@ -616,20 +614,20 @@ theorem palatini_tracedPrincipal_eq_combinedTrace
                 (fun b => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x
                     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) :
+                      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) :
                 TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x))))) i) =
       ∑ i : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-            (alignedPrincipalEndo (I := I) (M := M) g₀ g₁ Z Y x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i
-          + (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+            (alignedPrincipalEndo (I := I) (M := M) g₀ g₁ Z Y x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i
+          + (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (alignedPrincipalCorrectionVec (I := I) (M := M) g₀ g₁ Z Y x
                   ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) i) := by
+                    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) i) := by
     refine Finset.sum_congr rfl fun i _ => ?_
     let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
     have hsplit := g1Principal_splitC (I := I) (M := M) g₀ g₁ Z Y x
-      (e.symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+      (e.symm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
     unfold g1PrincipalVec at hsplit
     have hsplitE := congrArg e hsplit
     rw [hsplitE]
@@ -662,8 +660,8 @@ private theorem zSlotPerm_apply :
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> decide
 
 noncomputable def ricciPrincipalCoefficientPerturbationDoubleTraceModel
-    (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E) :
-    Tensor0SBundle.Tensor0SModel 4 ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel 2 ℝ E :=
+    (L : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E →L[ℝ] E) :
+    DifferentialGeometry.Geometry.TensorField.Tensor0SModel 4 ℝ E →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E :=
   (1 / 2 : ℝ) •
     ((modelDoubleTrace (E := E) 2 L).comp
           ((ContinuousMultilinearMap.domDomCongrₗᵢ ℝ E ℝ
@@ -677,20 +675,20 @@ noncomputable def ricciPrincipalCoefficientPerturbationDoubleTraceModel
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply
-    (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
-    (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (m : Fin 2 → E) :
+    (L : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E →L[ℝ] E)
+    (D : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 4 ℝ E) (m : Fin 2 → E) :
     ricciPrincipalCoefficientPerturbationDoubleTraceModel (E := E) L D m =
       (1 / 2 : ℝ) *
         ∑ k : Fin (Module.finrank ℝ E),
-          (D ![m 0, L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (D ![m 0, L (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                   ((Module.finBasis ℝ E).cDualBasis k)), m 1, (Module.finBasis ℝ E) k]
-            + D ![m 0, m 1, L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            + D ![m 0, m 1, L (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)), (Module.finBasis ℝ E) k]
             - D ![m 0, (Module.finBasis ℝ E) k, L
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)), m 1]) := by
   classical
-  have hcongr_eq : ∀ (σ : Equiv.Perm (Fin 4)) (D' : Tensor0SBundle.Tensor0SModel 4 ℝ E),
+  have hcongr_eq : ∀ (σ : Equiv.Perm (Fin 4)) (D' : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 4 ℝ E),
       (ContinuousMultilinearMap.domDomCongrₗᵢ ℝ E ℝ
           σ).toContinuousLinearEquiv.toContinuousLinearMap D' =
         ContinuousMultilinearMap.domDomCongr σ D' := by
@@ -699,20 +697,20 @@ theorem ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply
     rfl
   have htrace : ∀ (σ : Equiv.Perm (Fin 4)) (tup : Fin (Module.finrank ℝ E) → Fin 4 → E)
       (_htup : ∀ k, (fun j =>
-        (![L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+        (![L (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)), (Module.finBasis ℝ E) k, m 0, m 1] :
           Fin 4 → E) (σ j)) = tup k),
       modelDoubleTrace (E := E) 2 L
           (ContinuousMultilinearMap.domDomCongr σ D) m =
         ∑ k : Fin (Module.finrank ℝ E), D (tup k) := by
     intro σ tup htup
-    rw [modelDoubleTrace_apply (E := E) 2 L _ m]
+    rw [DifferentialGeometry.Geometry.Metric.Contraction.modelDoubleTrace_apply (E := E) 2 L _ m]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [show (Fin.cons (L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+    rw [show (Fin.cons (L (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
           (Fin.cons ((Module.finBasis ℝ E) k) m) : Fin 4 → E) =
-        ![L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+        ![L (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)), (Module.finBasis ℝ E) k, m 0, m 1] from by
       funext j; fin_cases j <;> rfl]
     rw [← htup k]
@@ -724,7 +722,7 @@ theorem ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     hcongr_eq, hcongr_eq, hcongr_eq]
   rw [htrace koszulZSlotPerm1
-    (fun k => ![m 0, L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+    (fun k => ![m 0, L (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)), m 1, (Module.finBasis ℝ E) k]) (by
         intro k
         funext j
@@ -732,7 +730,7 @@ theorem ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply
           simp only [koszulZSlotPerm1, Fin.isValue, Equiv.trans_apply, Equiv.swap_apply_def] <;>
             rfl)]
   rw [htrace koszulZSlotPerm2
-    (fun k => ![m 0, m 1, L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+    (fun k => ![m 0, m 1, L (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)), (Module.finBasis ℝ E) k]) (by
         intro k
         funext j
@@ -740,7 +738,7 @@ theorem ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply
           simp only [koszulZSlotPerm2, Fin.isValue, Equiv.trans_apply, Equiv.swap_apply_def] <;>
             rfl)]
   rw [htrace koszulZSlotPerm3 (fun k => ![m 0, (Module.finBasis ℝ E) k,
-        L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+        L (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)), m 1]) (by
         intro k
         funext j
@@ -749,52 +747,52 @@ theorem ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
 
 noncomputable def ricciDeTurckPrincipalCoefficientZSlotFib (g₁ : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x :=
-  (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) 2 x).symm.toContinuousLinearMap.comp
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x :=
+  (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) 2 x).symm.toContinuousLinearMap.comp
     ((ricciPrincipalCoefficientPerturbationDoubleTraceModel (E := E) (cometricLmodel (I := I) g₁ x)).comp
-      (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) 4 x).toContinuousLinearMap)
+      (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) 4 x).toContinuousLinearMap)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem ricciDeTurckPrincipalCoefficientZFib_toModel (g₁ : SmoothRiemannianMetric I M) (x : M)
-    (D : Tensor0SBundle.Tensor0SSpace 4 I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x D) =
+    (D : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x) :
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x D) =
       ricciPrincipalCoefficientPerturbationDoubleTraceModel (E := E) (cometricLmodel (I := I) g₁ x)
-        (Tensor0SBundle.Tensor0SSpace.toModel D) := rfl
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem ricciDeTurckPrincipalCoefficientZFib_contMDiff (g₁ : SmoothRiemannianMetric I M) :
-    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 4 2 ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 4 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 4 2 I z) x
+    ContMDiff I (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 4 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 4 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 4 2 I z) x
         (ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x)) := by
   classical
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-    (F₁ := Tensor0SBundle.Tensor0SModel 4 ℝ E)
-      (V₁ := fun x : M => Tensor0SBundle.Tensor0SSpace 4 I x)
-    (F₂ := Tensor0SBundle.Tensor0SModel 2 ℝ E)
-      (V₂ := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x)
+    (F₁ := DifferentialGeometry.Geometry.TensorField.Tensor0SModel 4 ℝ E)
+      (V₁ := fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
+    (F₂ := DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+      (V₂ := fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (φ := fun x => ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x)
   intro Y
   have hreindex : ∀ (ρ : Equiv.Perm (Fin 4))
-      (Z : ∀ x : M, Tensor0SBundle.Tensor0SSpace 4 I x)
-      (_hZ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 4 ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 4 ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace 4 I z) x (Z x))),
-      ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 4 ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 4 ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace 4 I z) x
-          (Tensor0SBundle.Tensor0SSpace.ofModel
+      (Z : ∀ x : M, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
+      (_hZ : ContMDiff I (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.Tensor0SModel 4 ℝ E)) ∞
+        (fun x : M => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 4 ℝ E)
+          (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I z) x (Z x))),
+      ContMDiff I (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.Tensor0SModel 4 ℝ E)) ∞
+        (fun x : M => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 4 ℝ E)
+          (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I z) x
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
             (ContinuousMultilinearMap.domDomCongr ρ
-              (Tensor0SBundle.Tensor0SSpace.toModel (Z x))))) := by
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Z x))))) := by
     intro ρ Z hZ
     refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
       (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-      (fun x => (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+      (fun x => (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
           (ContinuousMultilinearMap.domDomCongr ρ
-            (Tensor0SBundle.Tensor0SSpace.toModel (Z x))) :
-            Tensor0SBundle.Tensor0SSpace 4 I x))).mpr ?_
+            (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Z x))) :
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x))).mpr ?_
     have hZcoord := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
       (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
       (fun x => Z x)).mp hZ
@@ -804,50 +802,50 @@ theorem ricciDeTurckPrincipalCoefficientZFib_contMDiff (g₁ : SmoothRiemannianM
     rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
     with_unfolding_all
       change (ContinuousMultilinearMap.domDomCongr ρ
-          (Tensor0SBundle.Tensor0SSpace.toModel (Z x)))
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Z x)))
           (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
             ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
               ((Module.finBasis ℝ E) (τ j)))) = _
       rw [ContinuousMultilinearMap.domDomCongr_apply]
       rfl
   have hcdt : ∀ (ρ : Equiv.Perm (Fin 4)),
-      ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) x
-          ((show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
+      ContMDiff I (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)) ∞
+        (fun x : M => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+          (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I z) x
+          ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
               cometricDoubleTraceFib (I := I) g₁ 2 x)
-            (Tensor0SBundle.Tensor0SSpace.ofModel
+            (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
               (ContinuousMultilinearMap.domDomCongr ρ
-                (Tensor0SBundle.Tensor0SSpace.toModel (Y x)))))) := by
+                (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Y x)))))) := by
     intro ρ
     exact ContMDiff.clm_bundle_apply (b := id)
-      (cometricDoubleTraceFib_contMDiff (I := I) g₁ 2) (hreindex ρ (fun x => Y x) Y.contMDiff)
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_contMDiff (I := I) g₁ 2) (hreindex ρ (fun x => Y x) Y.contMDiff)
   have hcomb := (((hcdt koszulZSlotPerm1).add_section (hcdt koszulZSlotPerm2)).sub_section
     (hcdt koszulZSlotPerm3)).const_smul_section (a := (1 / 2 : ℝ))
   refine hcomb.congr (fun x => ?_)
   have hfib : ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x (Y x) =
       (1 / 2 : ℝ) •
-        (((show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
+        (((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
                 cometricDoubleTraceFib (I := I) g₁ 2 x)
-              (Tensor0SBundle.Tensor0SSpace.ofModel
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
                 (ContinuousMultilinearMap.domDomCongr koszulZSlotPerm1
-                  (Tensor0SBundle.Tensor0SSpace.toModel (Y x))))
-            + (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
+                  (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Y x))))
+            + (show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
                 cometricDoubleTraceFib (I := I) g₁ 2 x)
-                (Tensor0SBundle.Tensor0SSpace.ofModel
+                (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
                   (ContinuousMultilinearMap.domDomCongr koszulZSlotPerm2
-                    (Tensor0SBundle.Tensor0SSpace.toModel (Y x)))))
-          - (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
+                    (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Y x)))))
+          - (show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
               cometricDoubleTraceFib (I := I) g₁ 2 x)
-              (Tensor0SBundle.Tensor0SSpace.ofModel
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
                 (ContinuousMultilinearMap.domDomCongr koszulZSlotPerm3
-                  (Tensor0SBundle.Tensor0SSpace.toModel (Y x))))) := by
-    apply Tensor0SBundle.Tensor0SSpace.toModel_injective
+                  (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Y x))))) := by
+    apply DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_injective
     beta_reduce
     rw [ricciDeTurckPrincipalCoefficientZFib_toModel]
-    simp only [Tensor0SBundle.Tensor0SSpace.toModel_smul, Tensor0SBundle.Tensor0SSpace.toModel_sub,
-      Tensor0SBundle.Tensor0SSpace.toModel_add, cometricDoubleTraceFib_toModel,
-      Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
+    simp only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_smul, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_sub,
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_add, DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_toModel,
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_ofModel]
     rw [ricciPrincipalCoefficientPerturbationDoubleTraceModel]
     rw [smul_apply, sub_apply,
       add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
@@ -857,14 +855,14 @@ theorem ricciDeTurckPrincipalCoefficientZFib_contMDiff (g₁ : SmoothRiemannianM
       ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv]
     rfl
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
-  exact congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) x t) hfib.symm
+  exact congrArg (fun t => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+    (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I z) x t) hfib.symm
 
 noncomputable def ricciDeTurckPrincipalCoefficientZSlot (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 4 2 where
   toSection :=
     { toFun := fun x : M =>
-        (show Tensor0SBundle.TensorRSSpace 4 2 I x from ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁
+        (show DifferentialGeometry.Geometry.TensorField.TensorRSSpace 4 2 I x from ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁
           x)
       contMDiff_toFun := ricciDeTurckPrincipalCoefficientZFib_contMDiff (I := I) g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
@@ -873,7 +871,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 @[simp] theorem ricciDeTurckPrincipalCoefficientZ_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁).toSection x =
-      (show Tensor0SBundle.TensorRSSpace 4 2 I x from ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x)
+      (show DifferentialGeometry.Geometry.TensorField.TensorRSSpace 4 2 I x from ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x)
         := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -881,33 +879,33 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem ricciDeTurckPrincipalCoefficientZ_operatorFieldApplication_eq_combinedTrace
     (g₀ g₁ : SmoothRiemannianMetric I M) (W : SmoothCcTensor g₀ 0 4)
     (x : M) (v : Fin 2 → TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
+    UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
           (ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁) W) x
             (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) =
       (1 / 2 : ℝ) *
         ∑ k : Fin (Module.finrank ℝ E),
-          (unitModel (I := I) (M := M) g₀ 4 W x
+          (UnitModel.unitModel (I := I) (M := M) g₀ 4 W x
               ![tangentSpaceModelContinuousLinearEquiv (I := I) x (v 0),
                 cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                  (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k)),
                 tangentSpaceModelContinuousLinearEquiv (I := I) x (v 1),
                 (Module.finBasis ℝ E) k]
-            + unitModel (I := I) (M := M) g₀ 4 W x
+            + UnitModel.unitModel (I := I) (M := M) g₀ 4 W x
                 ![tangentSpaceModelContinuousLinearEquiv (I := I) x (v 0),
                   tangentSpaceModelContinuousLinearEquiv (I := I) x (v 1),
                   cometricLmodel (I := I) g₁ x
-                    (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                    (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                       ((Module.finBasis ℝ E).cDualBasis k)), (Module.finBasis ℝ E) k]
-            - unitModel (I := I) (M := M) g₀ 4 W x
+            - UnitModel.unitModel (I := I) (M := M) g₀ 4 W x
                 ![tangentSpaceModelContinuousLinearEquiv (I := I) x (v 0),
                   (Module.finBasis ℝ E) k, cometricLmodel (I := I) g₁ x
-                    (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                    (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                       ((Module.finBasis ℝ E).cDualBasis k)),
                   tangentSpaceModelContinuousLinearEquiv (I := I) x (v 1)]) := by
   exact ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply (E := E) (cometricLmodel (I := I) g₁ x)
-    (unitModel (I := I) (M := M) g₀ 4 W x)
+    (UnitModel.unitModel (I := I) (M := M) g₀ 4 W x)
     (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i))
 
 def secondCovGradZSlotCovec (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -915,20 +913,20 @@ def secondCovGradZSlotCovec (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTen
     TangentSpace I x →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
     { toFun := fun ζ => (1 / 2 : ℝ) *
-        (PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ]
-          + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ]
-          - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x])
+        (SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ]
+          + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ]
+          - SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x])
       map_add' := by
         intro ζ ζ'
-        have h1 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ + ζ'] =
-            PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ] +
-              PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ'] := by
+        have h1 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ + ζ'] =
+            SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ] +
+              SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ'] := by
           rw [show (![V x, e, W x, ζ + ζ'] : Fin 4 → TangentSpace I x) =
               Function.update ![V x, e, W x, ζ] 3 (ζ + ζ') from by
                 funext j; fin_cases j <;> rfl,
@@ -937,12 +935,12 @@ def secondCovGradZSlotCovec (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTen
               ![V x, e, W x, ζ] from by funext j; fin_cases j <;> rfl,
             show (Function.update ![V x, e, W x, ζ] 3 ζ' : Fin 4 → TangentSpace I x) =
               ![V x, e, W x, ζ'] from by funext j; fin_cases j <;> rfl]
-        have h2 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ + ζ'] =
-            PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ] +
-              PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ'] := by
+        have h2 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ + ζ'] =
+            SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ] +
+              SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ'] := by
           rw [show (![V x, W x, e, ζ + ζ'] : Fin 4 → TangentSpace I x) =
               Function.update ![V x, W x, e, ζ] 3 (ζ + ζ') from by
                 funext j; fin_cases j <;> rfl,
@@ -951,12 +949,12 @@ def secondCovGradZSlotCovec (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTen
               ![V x, W x, e, ζ] from by funext j; fin_cases j <;> rfl,
             show (Function.update ![V x, W x, e, ζ] 3 ζ' : Fin 4 → TangentSpace I x) =
               ![V x, W x, e, ζ'] from by funext j; fin_cases j <;> rfl]
-        have h3 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ + ζ', e, W x] =
-            PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x] +
-              PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ', e, W x] := by
+        have h3 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ + ζ', e, W x] =
+            SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x] +
+              SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ', e, W x] := by
           rw [show (![V x, ζ + ζ', e, W x] : Fin 4 → TangentSpace I x) =
               Function.update ![V x, ζ, e, W x] 1 (ζ + ζ') from by
                 funext j; fin_cases j <;> rfl,
@@ -968,30 +966,30 @@ def secondCovGradZSlotCovec (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTen
         rw [h1, h2, h3]; ring
       map_smul' := by
         intro c ζ
-        have h1 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, c • ζ] =
-            c • PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ] := by
+        have h1 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, c • ζ] =
+            c • SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ] := by
           rw [show (![V x, e, W x, c • ζ] : Fin 4 → TangentSpace I x) =
               Function.update ![V x, e, W x, ζ] 3 (c • ζ) from by
                 funext j; fin_cases j <;> rfl,
             unitModelTangent_update_smul,
             show (Function.update ![V x, e, W x, ζ] 3 ζ : Fin 4 → TangentSpace I x) =
               ![V x, e, W x, ζ] from by funext j; fin_cases j <;> rfl]
-        have h2 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, c • ζ] =
-            c • PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ] := by
+        have h2 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, c • ζ] =
+            c • SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ] := by
           rw [show (![V x, W x, e, c • ζ] : Fin 4 → TangentSpace I x) =
               Function.update ![V x, W x, e, ζ] 3 (c • ζ) from by
                 funext j; fin_cases j <;> rfl,
             unitModelTangent_update_smul,
             show (Function.update ![V x, W x, e, ζ] 3 ζ : Fin 4 → TangentSpace I x) =
               ![V x, W x, e, ζ] from by funext j; fin_cases j <;> rfl]
-        have h3 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, c • ζ, e, W x] =
-            c • PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x] := by
+        have h3 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, c • ζ, e, W x] =
+            c • SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x] := by
           rw [show (![V x, c • ζ, e, W x] : Fin 4 → TangentSpace I x) =
               Function.update ![V x, ζ, e, W x] 1 (c • ζ) from by
                 funext j; fin_cases j <;> rfl,
@@ -1009,12 +1007,12 @@ private lemma zPrincipalCovec_apply (g₀ : SmoothRiemannianMetric I M) (S : Smo
     (V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (e ζ : TangentSpace I x) :
     secondCovGradZSlotCovec (I := I) (M := M) g₀ S V W x e ζ =
       (1 / 2 : ℝ) *
-        (PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ]
-          + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ]
-          - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x]) := rfl
+        (SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ]
+          + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ]
+          - SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x]) := rfl
 
 omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1026,12 +1024,12 @@ private lemma zPrincipalCovec_add (g₀ : SmoothRiemannianMetric I M) (S : Smoot
   ext ζ
   rw [add_apply, zPrincipalCovec_apply, zPrincipalCovec_apply,
     zPrincipalCovec_apply]
-  have h1 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e + e', W x, ζ] =
-      PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-          (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ] +
-        PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-          (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e', W x, ζ] := by
+  have h1 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e + e', W x, ζ] =
+      SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ] +
+        SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e', W x, ζ] := by
     rw [show (![V x, e + e', W x, ζ] : Fin 4 → TangentSpace I x) =
         Function.update ![V x, e, W x, ζ] 1 (e + e') from by funext j; fin_cases j <;> rfl,
       unitModelTangent_update_add,
@@ -1041,12 +1039,12 @@ private lemma zPrincipalCovec_add (g₀ : SmoothRiemannianMetric I M) (S : Smoot
       show (Function.update ![V x, e, W x, ζ] 1 e' : Fin 4 → TangentSpace I x) = ![V x, e', W x, ζ]
         from by
         funext j; fin_cases j <;> rfl]
-  have h2 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e + e', ζ] =
-      PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-          (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ] +
-        PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-          (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e', ζ] := by
+  have h2 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e + e', ζ] =
+      SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ] +
+        SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e', ζ] := by
     rw [show (![V x, W x, e + e', ζ] : Fin 4 → TangentSpace I x) =
         Function.update ![V x, W x, e, ζ] 2 (e + e') from by funext j; fin_cases j <;> rfl,
       unitModelTangent_update_add,
@@ -1056,12 +1054,12 @@ private lemma zPrincipalCovec_add (g₀ : SmoothRiemannianMetric I M) (S : Smoot
       show (Function.update ![V x, W x, e, ζ] 2 e' : Fin 4 → TangentSpace I x) = ![V x, W x, e', ζ]
         from by
         funext j; fin_cases j <;> rfl]
-  have h3 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e + e', W x] =
-      PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-          (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x] +
-        PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-          (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e', W x] := by
+  have h3 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e + e', W x] =
+      SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x] +
+        SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e', W x] := by
     rw [show (![V x, ζ, e + e', W x] : Fin 4 → TangentSpace I x) =
         Function.update ![V x, ζ, e, W x] 2 (e + e') from by funext j; fin_cases j <;> rfl,
       unitModelTangent_update_add,
@@ -1081,30 +1079,30 @@ private lemma zPrincipalCovec_smul (g₀ : SmoothRiemannianMetric I M) (S : Smoo
       c • secondCovGradZSlotCovec (I := I) (M := M) g₀ S V W x e := by
   ext ζ
   rw [smul_apply, zPrincipalCovec_apply, zPrincipalCovec_apply]
-  have h1 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, c • e, W x, ζ] =
-      c • PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ] := by
+  have h1 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, c • e, W x, ζ] =
+      c • SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ] := by
     rw [show (![V x, c • e, W x, ζ] : Fin 4 → TangentSpace I x) =
         Function.update ![V x, e, W x, ζ] 1 (c • e) from by funext j; fin_cases j <;> rfl,
       unitModelTangent_update_smul,
       show (Function.update ![V x, e, W x, ζ] 1 e : Fin 4 → TangentSpace I x) = ![V x, e, W x, ζ]
         from by
         funext j; fin_cases j <;> rfl]
-  have h2 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, c • e, ζ] =
-      c • PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ] := by
+  have h2 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, c • e, ζ] =
+      c • SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ] := by
     rw [show (![V x, W x, c • e, ζ] : Fin 4 → TangentSpace I x) =
         Function.update ![V x, W x, e, ζ] 2 (c • e) from by funext j; fin_cases j <;> rfl,
       unitModelTangent_update_smul,
       show (Function.update ![V x, W x, e, ζ] 2 e : Fin 4 → TangentSpace I x) = ![V x, W x, e, ζ]
         from by
         funext j; fin_cases j <;> rfl]
-  have h3 : PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, c • e, W x] =
-      c • PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x] := by
+  have h3 : SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, c • e, W x] =
+      c • SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x] := by
     rw [show (![V x, ζ, c • e, W x] : Fin 4 → TangentSpace I x) =
         Function.update ![V x, ζ, e, W x] 2 (c • e) from by funext j; fin_cases j <;> rfl,
       unitModelTangent_update_smul,
@@ -1178,12 +1176,12 @@ private lemma alignedPrincipalEndoCZ_inner (g₀ g₁ : SmoothRiemannianMetric I
           (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x e))) ζ =
       (1 / 2 : ℝ) *
-        (PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ]
-          + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ]
-          - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x]) := by
+        (SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, e, W x, ζ]
+          + SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x, e, ζ]
+          - SectionDifference.unitModelTangent (I := I) (M := M) g₀ 4
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, ζ, e, W x]) := by
   change g₁.inner x (inverseMetricSharpFib (I := I) g₁ x
     (dualToCotangent (I := I)
       ((secondCovGradZSlotCovec (I := I) (M := M) g₀ S V W x e :
@@ -1198,21 +1196,21 @@ lemma alignedPrincipalEndo_metricPerturbation_trace_eq (g₀ g₁ : SmoothRieman
     (S : SmoothCcTensor g₀ 0 2)
     (V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     LinearMap.trace ℝ E (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x) =
-      unitModel (I := I) (M := M) g₀ 2
-          (operatorFieldApply (I := I) (M := M) g₀ 4 2
+      UnitModel.unitModel (I := I) (M := M) g₀ 2
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
             (ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁)
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
               (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![V x, W x] i)) := by
   classical
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   rw [← trace_eq_cometricLmodel_pairing_sum (I := I) (M := M) g₁ x
     (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x)]
   rw [ricciDeTurckPrincipalCoefficientZ_operatorFieldApplication_eq_combinedTrace
-    (I := I) (M := M) g₀ g₁ (iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x]]
+    (I := I) (M := M) g₀ g₁ (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S) x ![V x, W x]]
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   let d := cometricLmodel (I := I) g₁ x
-    (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+    (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
       ((Module.finBasis ℝ E).cDualBasis k))
   let b := (Module.finBasis ℝ E) k
   have h := alignedPrincipalEndoCZ_inner (I := I) (M := M) g₀ g₁ S V W x
@@ -1235,32 +1233,32 @@ theorem alignedPrincipalEndo_sub_metricPerturbation_inner (g₀ g₁ : SmoothRie
             - alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x
                 (tangentSpaceModelContinuousLinearEquiv (I := I) x e))) ζ =
       (1 / 2 : ℝ) *
-        (Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-            (covGrad (I := I) (M := M) g₀ 0 2 S) x)
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
+            (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x)
             ![(leviCivitaConnection (I := I) g₀).toFun
                 (fun b => (⟨smoothExtensionTangent (I := I) x e,
                   smoothExtensionTangent_contMDiff (I := I) x e⟩ :
                     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x (V x), W x, ζ]
-          + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-              (covGrad (I := I) (M := M) g₀ 0 2 S) x)
+          + DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
+              (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x)
               ![e, (leviCivitaConnection (I := I) g₀).toFun (fun b => W b) x (V x), ζ]
-          + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-              (covGrad (I := I) (M := M) g₀ 0 2 S) x)
+          + DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
+              (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x)
               ![(leviCivitaConnection (I := I) g₀).toFun (fun b => W b) x (V x), e, ζ]
-          + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-              (covGrad (I := I) (M := M) g₀ 0 2 S) x)
+          + DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
+              (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x)
               ![W x, (leviCivitaConnection (I := I) g₀).toFun
                 (fun b => (⟨smoothExtensionTangent (I := I) x e,
                   smoothExtensionTangent_contMDiff (I := I) x e⟩ :
                     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x (V x), ζ]
-          - Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-              (covGrad (I := I) (M := M) g₀ 0 2 S) x)
+          - DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
+              (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x)
               ![ζ, (leviCivitaConnection (I := I) g₀).toFun
                 (fun b => (⟨smoothExtensionTangent (I := I) x e,
                   smoothExtensionTangent_contMDiff (I := I) x e⟩ :
                     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x (V x), W x]
-          - Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-              (covGrad (I := I) (M := M) g₀ 0 2 S) x)
+          - DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
+              (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) x)
               ![ζ, e, (leviCivitaConnection (I := I) g₀).toFun (fun b => W b) x (V x)]) := by
   classical
   set ei : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
@@ -1276,22 +1274,22 @@ theorem alignedPrincipalEndo_sub_metricPerturbation_inner (g₀ g₁ : SmoothRie
 def palatiniTracedPrincipalZRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) : ℝ :=
   (∑ i : Fin (Module.finrank ℝ E),
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
       (alignedPrincipalEndo (I := I) (M := M) g₀ g₁
           (⟨smoothExtensionTangent (I := I) x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)),
+              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)),
             smoothExtensionTangent_contMDiff (I := I) x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))⟩)
+              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))⟩)
           W x (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x))
-        - alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i)
+        - alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i)
   + (∑ i : Fin (Module.finrank ℝ E),
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
       (tangentSpaceModelContinuousLinearEquiv (I := I) x
         (alignedPrincipalCorrectionVec (I := I) (M := M) g₀ g₁
           (⟨smoothExtensionTangent (I := I) x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)),
+              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)),
             smoothExtensionTangent_contMDiff (I := I) x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))⟩)
+              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))⟩)
           W x (V x))) i)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
@@ -1299,7 +1297,7 @@ theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     (∑ i : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
@@ -1308,15 +1306,15 @@ theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                     (⟨smoothExtensionTangent (I := I) x
                         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)),
+                          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)),
                       smoothExtensionTangent_contMDiff (I := I) x
                         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))⟩) W b)) x (V x) :
+                          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))⟩) W b)) x (V x) :
                 TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x))))) i) =
-      unitModel (I := I) (M := M) g₀ 2
-          (operatorFieldApply (I := I) (M := M) g₀ 4 2
+      UnitModel.unitModel (I := I) (M := M) g₀ 2
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
             (ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁)
-            (iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
               (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![V x, W x] i))
         + palatiniTracedPrincipalZRemainder (I := I) (M := M) g₀ g₁ S V W x := by
   classical
@@ -1324,7 +1322,7 @@ theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace
   rw [← trace_eq_basis_repr_sum (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x)]
   rw [palatiniTracedPrincipalZRemainder]
   have hsumeq : ∀ i : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
@@ -1333,50 +1331,50 @@ theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                     (⟨smoothExtensionTangent (I := I) x
                         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)),
+                          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)),
                       smoothExtensionTangent_contMDiff (I := I) x
                         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))⟩) W b)) x (V x) :
+                          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))⟩) W b)) x (V x) :
                 TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x))))) i =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-            (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i
-          + ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+            (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i
+          + ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (alignedPrincipalEndo (I := I) (M := M) g₀ g₁
                   (⟨smoothExtensionTangent (I := I) x
                       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)),
+                        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)),
                     smoothExtensionTangent_contMDiff (I := I) x
                       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))⟩) W x
+                        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))⟩) W x
                     (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x))
-                - alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+                - alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
                   i
-            + (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            + (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (tangentSpaceModelContinuousLinearEquiv (I := I) x
                   (alignedPrincipalCorrectionVec (I := I) (M := M) g₀ g₁
                     (⟨smoothExtensionTangent (I := I) x
                         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)),
+                          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)),
                       smoothExtensionTangent_contMDiff (I := I) x
                         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))⟩) W x (V x))) i) := by
+                          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))⟩) W x (V x))) i) := by
     intro i
     let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
     set ei : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-      ⟨smoothExtensionTangent (I := I) x (e.symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)),
-        smoothExtensionTangent_contMDiff (I := I) x (e.symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))⟩ with hei
+      ⟨smoothExtensionTangent (I := I) x (e.symm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)),
+        smoothExtensionTangent_contMDiff (I := I) x (e.symm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))⟩ with hei
     have hsplit := g1Principal_splitC (I := I) (M := M) g₀ g₁ ei W x (V x)
     unfold g1PrincipalVec at hsplit
     have hsplitE := congrArg e hsplit
     rw [hsplitE]
     rw [map_add, map_add, Finsupp.add_apply, ← alignedPrincipalEndoC_apply]
-    rw [show (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    rw [show (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (alignedPrincipalEndo (I := I) (M := M) g₀ g₁ ei W x (e (V x))) i =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) i
-        + (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+          (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) i
+        + (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (alignedPrincipalEndo (I := I) (M := M) g₀ g₁ ei W x (e (V x))
-              - alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+              - alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
                 i from by
       rw [map_sub, Finsupp.sub_apply]
       ring]
@@ -1384,9 +1382,9 @@ theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace
   rw [Finset.sum_congr rfl fun i _ => hsumeq i]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 
 end

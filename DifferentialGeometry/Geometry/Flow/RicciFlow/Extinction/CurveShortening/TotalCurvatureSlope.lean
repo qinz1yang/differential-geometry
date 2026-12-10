@@ -10,7 +10,6 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -63,12 +62,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [CompactSpace M] [Nonempty M] in
-theorem ProductCurve.length_upper_right_slope
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length_upper_right_slope
     (B : RicciBackground (I := I) (M := M) D a b)
-    (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc a b))
     (t : ℝ) (ht : t ∈ Ico a b) :
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
@@ -77,9 +76,9 @@ theorem ProductCurve.length_upper_right_slope
   intro ε hε
   obtain ⟨δ, hδ, hbound⟩ := exp_sub_one_div_mul_le B.B₀
     (c.length B.family.metric lambda t) ε B.B₀_nonneg
-    (ProductCurve.length_nonneg B.family.metric lambda t c) hε
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length_nonneg B.family.metric lambda t c) hε
   refine ⟨δ, hδ, fun h hh htb => ?_⟩
-  have hgrowth := (ProductCurve.length_energy_bounds B c lambda hlambda (uniqueDiffOn_Icc B.lt) hc
+  have hgrowth := (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length_energy_bounds B c lambda hlambda (uniqueDiffOn_Icc B.lt) hc
       (J := Icc a b) (s := a) (u := b) B.lt Subset.rfl Subset.rfl).2.2
     t ⟨ht.1, ht.2.le⟩ (t + h) ⟨le_add_of_nonneg_right hh.1.le, htb⟩
   have h1 : c.length B.family.metric lambda (t + h) ≤
@@ -105,9 +104,9 @@ theorem ProductCurve.length_upper_right_slope
   exact h2.trans h3
 
 omit [CompactSpace M] [Nonempty M] in
-theorem ProductCurve.totalCurvature_upper_right_slope
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.totalCurvature_upper_right_slope
     (B : RicciBackground (I := I) (M := M) D a b)
-    (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc a b))
     (t : ℝ) (ht : t ∈ Ico a b) :
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
@@ -115,14 +114,14 @@ theorem ProductCurve.totalCurvature_upper_right_slope
           c.totalCurvature B.family.metric lambda t) / h ≤
         (B.C + B.B₀) * c.totalCurvature B.family.metric lambda t +
           B.C * c.length B.family.metric lambda t + ε := by
-  let A : QuotientProductAtlas I M := quotientProductAtlas
+  let A : DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas I M := DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
   obtain ⟨D', _, _, hB⟩ := exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hf, h0, _, _, hC⟩ := hB lambda hlambda
   have hm : Bhat.family.metric =
-      fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
-    congrArg SolutionFamily.metric hf
+      fun τ => DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric τ) lambda hlambda :=
+    congrArg DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.metric hf
   have hsol : c.map.IsSolutionOn Bhat.family.metric (Icc a b) := by
     rw [hm]
     exact c.isSolutionOn_map A B.family.metric lambda hlambda (uniqueDiffOn_Icc B.lt) hc
@@ -135,7 +134,7 @@ theorem ProductCurve.totalCurvature_upper_right_slope
       c.map.length Bhat.family.metric v = c.length B.family.metric lambda v := by
     intro v hv
     rw [hm]
-    simp only [CurveMap.length, CurveMap.integral, ProductCurve.length, ProductCurve.integral,
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral,
       one_mul]
     exact intervalIntegral.integral_congr
       (fun x _ => c.map_speed_eq A B.family.metric lambda hlambda hc.smooth x v hv)
@@ -150,20 +149,20 @@ theorem ProductCurve.totalCurvature_upper_right_slope
   exact h1
 
 omit [CompactSpace M] [Nonempty M] in
-private theorem ProductCurve.continuousOn_totalCurvature_add_length
+private theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.continuousOn_totalCurvature_add_length
     (B : RicciBackground (I := I) (M := M) D a b)
-    (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc a b)) :
     ContinuousOn (fun v => c.totalCurvature B.family.metric lambda v +
       c.length B.family.metric lambda v) (Icc a b) := by
-  let A : QuotientProductAtlas I M := quotientProductAtlas
+  let A : DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas I M := DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
   obtain ⟨D', _, _, hB⟩ := exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hf, _, _, _, _⟩ := hB lambda hlambda
   have hm : Bhat.family.metric =
-      fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
-    congrArg SolutionFamily.metric hf
+      fun τ => DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric τ) lambda hlambda :=
+    congrArg DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.metric hf
   have hsol : c.map.IsSolutionOn Bhat.family.metric (Icc a b) := by
     rw [hm]
     exact c.isSolutionOn_map A B.family.metric lambda hlambda (uniqueDiffOn_Icc B.lt) hc
@@ -176,7 +175,7 @@ private theorem ProductCurve.continuousOn_totalCurvature_add_length
       c.map.length Bhat.family.metric v = c.length B.family.metric lambda v := by
     intro v hv
     rw [hm]
-    simp only [CurveMap.length, CurveMap.integral, ProductCurve.length, ProductCurve.integral,
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral,
       one_mul]
     exact intervalIntegral.integral_congr
       (fun x _ => c.map_speed_eq A B.family.metric lambda hlambda hc.smooth x v hv)
@@ -192,13 +191,13 @@ theorem rfs_csf_total_curvature_slope
     (B : RicciBackground (I := I) (M := M) D a b) :
     curveShorteningTotalCurvatureSlope (I := I) (M := M) B := by
   intro lambda hlambda _ c hc
-  refine ⟨ProductCurve.continuousOn_totalCurvature_add_length B c lambda hlambda hc, ?_⟩
+  refine ⟨DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.continuousOn_totalCurvature_add_length B c lambda hlambda hc, ?_⟩
   intro t ht ε hε
   obtain ⟨δΘ, hδΘ, hΘ⟩ :=
-    ProductCurve.totalCurvature_upper_right_slope B c lambda hlambda hc t ht (ε / 2)
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.totalCurvature_upper_right_slope B c lambda hlambda hc t ht (ε / 2)
       (half_pos hε)
   obtain ⟨δL, hδL, hL⟩ :=
-    ProductCurve.length_upper_right_slope B c lambda hlambda hc t ht (ε / 2) (half_pos hε)
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length_upper_right_slope B c lambda hlambda hc t ht (ε / 2) (half_pos hε)
   refine ⟨min δΘ δL, lt_min hδΘ hδL, fun h hh htb => ?_⟩
   have hh1 : h < δΘ := lt_of_lt_of_le hh.2 (min_le_left _ _)
   have hh2 : h < δL := lt_of_lt_of_le hh.2 (min_le_right _ _)

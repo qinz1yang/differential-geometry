@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Coor
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -18,8 +17,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -47,31 +46,31 @@ def christoffelVariationCovDerivCoordAt
   mvfderiv (I := I) (fun x : M => gammaDt t x i j k) x₀
       (coordinateFrameAt (I := I) x₀ dir x₀) +
     (∑ a : CoordinateIdx (𝕜 := Real) E,
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x₀ dir a k *
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x₀ dir a k *
         gammaDt t x₀ i j a) -
     (∑ a : CoordinateIdx (𝕜 := Real) E,
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x₀ dir i a *
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x₀ dir i a *
         gammaDt t x₀ a j k) -
     (∑ a : CoordinateIdx (𝕜 := Real) E,
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x₀ dir j a *
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x₀ dir j a *
         gammaDt t x₀ i a k)
 
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem christoffelCoordAt_symm_of_isSolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x₀ : M)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
-    DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
+    DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I)
       (S.connection (t : Real)) x₀ i j k =
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I)
         (S.connection (t : Real)) x₀ j i k := by
   have htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I)
       (S.connection (t : Real)) := by
-    simpa [DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt] using
-      (SolutionFamily.leviCivita (I := I) S
-        (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.regularToFlow t)).2
+    simpa [DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.connectionAt] using
+      (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.leviCivita (I := I) S
+        (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.regularToFlow t)).2
   have hzero :
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀).coeff k x₀
           ((S.connection (t : Real)).torsion x₀
@@ -87,8 +86,8 @@ private theorem christoffelCoordAt_symm_of_isSolutionOn
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelCurvCoeffAt_hasDerivWithinAt_of_christoffelVariation
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (rhs :
       Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
         CoordinateIdx (𝕜 := Real) E -> Real)
@@ -99,11 +98,11 @@ theorem christoffelCurvCoeffAt_hasDerivWithinAt_of_christoffelVariation
     (hmix : ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S D
       (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀) rhs)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (i k j m : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
           (S.connection s)
           x₀ i k j m)
       (christoffelVariationCovDerivCoordAt (I := I)
@@ -117,13 +116,13 @@ theorem christoffelCurvCoeffAt_hasDerivWithinAt_of_christoffelVariation
     coordinateFrameAt_mem (I := I) x₀
   have hΓ : ∀ a b c : CoordinateIdx (𝕜 := Real) E,
       HasDerivWithinAt
-        (fun s : Real => christoffelCoordAt (I := I) (S.connection s) x₀ a b c)
+        (fun s : Real => DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (S.connection s) x₀ a b c)
         (rhs (t : Real) x₀ a b c) D.carrier (t : Real) := by
     intro a b c
     exact hvar t x₀ hx₀ a b c
   have hDΓ : ∀ dir a b c : CoordinateIdx (𝕜 := Real) E,
       HasDerivWithinAt
-        (fun s : Real => christoffelCoordDerivAt (I := I)
+        (fun s : Real => DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordDerivAt (I := I)
           (S.connection s) x₀ dir a b c)
         (mvfderiv (I := I) (fun y : M => rhs (t : Real) y a b c) x₀
           (coordinateFrameAt (I := I) x₀ dir x₀)) D.carrier (t : Real) := by
@@ -133,11 +132,11 @@ theorem christoffelCurvCoeffAt_hasDerivWithinAt_of_christoffelVariation
       (coordinateFrameAt (I := I) x₀ dir x₀)
     convert h using 1
     ext s
-    unfold christoffelCoordDerivAt christoffelCoordFun
-    simp [christoffelSymbolInFrame]
+    unfold DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordDerivAt DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordFun
+    simp [Connection.christoffelSymbolInFrame]
   have hSymm : ∀ a b c : CoordinateIdx (𝕜 := Real) E,
-      christoffelCoordAt (I := I) (S.connection (t : Real)) x₀ a b c =
-        christoffelCoordAt (I := I) (S.connection (t : Real)) x₀ b a c :=
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (S.connection (t : Real)) x₀ a b c =
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (S.connection (t : Real)) x₀ b a c :=
     christoffelCoordAt_symm_of_isSolutionOn (I := I) S t x₀
   simpa [DifferentialGeometry.Geometry.Connection.christoffelVariationCovDerivCoordAt,
     christoffelVariationCovDerivCoordAt] using
@@ -149,8 +148,8 @@ theorem christoffelCurvCoeffAt_hasDerivWithinAt_of_christoffelVariation
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelRicciCoeffAt_hasDerivWithinAt_of_christoffelVariation
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (rhs :
       Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
         CoordinateIdx (𝕜 := Real) E -> Real)
@@ -161,7 +160,7 @@ theorem christoffelRicciCoeffAt_hasDerivWithinAt_of_christoffelVariation
     (hmix : ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S D
       (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀) rhs)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (i j : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real =>
@@ -180,7 +179,7 @@ theorem christoffelRicciCoeffAt_hasDerivWithinAt_of_christoffelVariation
       HasDerivWithinAt
         (fun s : Real =>
           ∑ k : CoordinateIdx (𝕜 := Real) E,
-            DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
               (S.connection s) x₀ k i j k)
         (∑ k : CoordinateIdx (𝕜 := Real) E,
           (christoffelVariationCovDerivCoordAt (I := I)
@@ -197,8 +196,8 @@ theorem christoffelRicciCoeffAt_hasDerivWithinAt_of_christoffelVariation
 
 omit [SigmaCompactSpace M] in
 theorem ricciVariationFormulaInCoordFrameAt_of_christoffelVariation
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (rhs :
       Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
         CoordinateIdx (𝕜 := Real) E -> Real)
@@ -246,7 +245,7 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelVariation
     rw [hRicTrace s hs x₀]
     exact
       DifferentialGeometry.Geometry.Curvature.ricciFromRm13At_coordFrame_eq_christoffelRicciCoeffAt
-      (I := I) (S.connection s) (SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S s) (Rm13 s) x₀
+      (I := I) (S.connection s) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S s) (Rm13 s) x₀
       (hRm s hs) (hcurv s hs) i j
   exact hderiv.congr
     (fun s hs => hricci s hs)
@@ -254,8 +253,8 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelVariation
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_of_coordinate_identities
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv :
       Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M
         (CoordinateIdx (𝕜 := Real) E))
@@ -266,7 +265,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
       Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
         CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
     (x₀ : M)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (d k i j : CoordinateIdx (𝕜 := Real) E)
     (hginv_mdiff :
       ∀ a b : CoordinateIdx (𝕜 := Real) E,
@@ -312,7 +311,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
               ricciSecondCovDerivCompInFrame
                 (I := I) S frame hframe nablaRic (t : Real) x₀ d l i j) := by
     let Γ : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
-      fun up low => DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
+      fun up low => DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I)
         (S.connection (t : Real)) x₀ d low up
     let G : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
       fun a l => gInv (t : Real) x₀ a l
@@ -359,11 +358,11 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
         (g' := fun y : M => nablaRic (t : Real) y c a b)
         ((hN_mdiff a b c).neg.sub (hN_mdiff b a c)) (hN_mdiff c a b)]
       simp only [add_apply]
-      rw [Tensor.RicciIdentity.mvfderiv_sub_at (I := I) (v := frame d x₀)
+      rw [DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.mvfderiv_sub_at (I := I) (v := frame d x₀)
         (f := fun y : M => -nablaRic (t : Real) y a b c)
         (g := fun y : M => nablaRic (t : Real) y b a c)
         (hN_mdiff a b c).neg (hN_mdiff b a c)]
-      rw [Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (v := frame d x₀)
+      rw [DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.mvfderiv_neg_at (I := I) (v := frame d x₀)
         ]
     have hgamma_eval :
         ∀ a b c : CoordinateIdx (𝕜 := Real) E,
@@ -394,7 +393,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
         ext y
         simp
       rw [hsumfun]
-      rw [mvfderiv_finset_sum_real (I := I)
+      rw [MetricCompatibility.mvfderiv_finset_sum_real (I := I)
         (t := (Finset.univ : Finset (CoordinateIdx (𝕜 := Real) E)))
         (f := fun l y =>
           gInv (t : Real) y k l *
@@ -416,7 +415,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
       intro l
       have hz := hginv_zero k l
       simpa [covDInv, Γ, G, dG, inverseMetricCovDerivCompInFrame,
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordAt, frame, hframe] using hz
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt, frame, hframe] using hz
     calc
       christoffelVariationCovDerivCoordAt (I := I)
           (S.connection (t : Real))
@@ -455,7 +454,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
             rw [covD3_lowerRHS (Γ := Γ) (N := N) (dN := dN)
               (i := i) (j := j) (l := l)]
             unfold covD3 Γ G N dN ricciSecondCovDerivCompInFrame
-            simp [DifferentialGeometry.Geometry.Curvature.christoffelCoordAt, frame]
+            simp [DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt, frame]
   rw [hcalc]
   unfold nablaGammaDtFromNabla2RicInFrame
   refine Finset.sum_congr rfl fun l _hl => ?_
@@ -463,8 +462,8 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv :
       Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M
         (CoordinateIdx (𝕜 := Real) E))
@@ -486,7 +485,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame
         (I := I) S (coordinateFrameAt (I := I) x₀)
         (coordinateFrameSet (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) nablaRic nabla2Ric)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (d k i j : CoordinateIdx (𝕜 := Real) E) :
     christoffelVariationCovDerivCoordAt (I := I)
         (S.connection (t : Real))
@@ -503,7 +502,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame
     coordinateFrameSet_open (I := I) x₀
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
       (S.connection (t : Real)) (S.metric (t : Real)) :=
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.metricCompatibleAt_regular
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.metricCompatibleAt_regular
       (I := I) (S.family D) t
   have hginv_mdiff :
       ∀ a b : CoordinateIdx (𝕜 := Real) E,
@@ -550,8 +549,8 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame
 
 omit [SigmaCompactSpace M] in
 theorem ricciVariationFormulaInFrameOnLocal_of_coordinate_identities
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv :
       Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M
         (CoordinateIdx (𝕜 := Real) E))
@@ -568,24 +567,24 @@ theorem ricciVariationFormulaInFrameOnLocal_of_coordinate_identities
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) nablaRic)
     (hginv_mdiff :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ a b : CoordinateIdx (𝕜 := Real) E,
           MDifferentiableAt I 𝓘(Real, Real)
             (fun y : M => gInv (t : Real) y a b) x₀)
     (hN_mdiff :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ a b c : CoordinateIdx (𝕜 := Real) E,
           MDifferentiableAt I 𝓘(Real, Real)
             (fun y : M => nablaRic (t : Real) y a b c) x₀)
     (hginv_zero :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ d k l : CoordinateIdx (𝕜 := Real) E,
           inverseMetricCovDerivCompInFrame (I := I) gInv
             (S.connection (t : Real)) (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             (t : Real) x₀ d k l = 0)
     (hnabla2_at :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ a b c e : CoordinateIdx (𝕜 := Real) E,
           nabla2Ric (t : Real) x₀ a b c e =
             ricciSecondCovDerivCompInFrame
@@ -688,8 +687,8 @@ theorem ricciVariationFormulaInFrameOnLocal_of_coordinate_identities
 
 omit [SigmaCompactSpace M] in
 theorem ricciVariationFormulaInCoordFrameAt_of_christoffelEvolution_nabla2
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (gInv :
       Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M
@@ -747,7 +746,7 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelEvolution_nabla2
       (coordinateFrameSet_open (I := I) x₀) nablaRic hmetricRegularity
       hnablaRegularity.first.realizes
   have hginv_mdiff :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ a b : CoordinateIdx (𝕜 := Real) E,
           MDifferentiableAt I 𝓘(Real, Real)
             (fun y : M => gInv (t : Real) y a b) x₀ := by
@@ -755,7 +754,7 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelEvolution_nabla2
     exact hmetricRegularity.gInv_mdiffAt
       (I := I) S gInv gInvDt frame t hu hx₀ a b
   have hmetric_mdiff :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ a b : CoordinateIdx (𝕜 := Real) E,
           MDifferentiableAt I 𝓘(Real, Real)
             (fun y : M => metricCompInFrame (I := I) S frame (t : Real) y a b) x₀ := by
@@ -763,7 +762,7 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelEvolution_nabla2
     exact hmetricRegularity.metricComp_mdiffAt
       (I := I) S gInv gInvDt frame t hu hx₀ a b
   have hginv_zero :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ d k l : CoordinateIdx (𝕜 := Real) E,
           inverseMetricCovDerivCompInFrame (I := I) gInv
             (S.connection (t : Real)) (coordinateFrameAt (I := I) x₀)
@@ -772,21 +771,21 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelEvolution_nabla2
     intro t d k l
     have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
         (S.connection (t : Real)) (S.metric (t : Real)) :=
-      DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.metricCompatibleAt_regular
+      DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.metricCompatibleAt_regular
         (I := I) (S.family D) t
     exact invCovZeroLocal
       (I := I) S gInv (S.connection (t : Real)) frame hframe
       hmetricRegularity.nondegenerateGram (t : Real)
       hmc hu hx₀ (hginv_mdiff t) (hmetric_mdiff t) d k l
   have hN_mdiff :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ a b c : CoordinateIdx (𝕜 := Real) E,
           MDifferentiableAt I 𝓘(Real, Real)
             (fun y : M => nablaRic (t : Real) y a b c) x₀ := by
     intro t a b c
     exact hnablaRegularity.first.mdiffAt (t : Real) x₀ hx₀ a b c
   have hnabla2_at :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
         ∀ a b c e : CoordinateIdx (𝕜 := Real) E,
           nabla2Ric (t : Real) x₀ a b c e =
             ricciSecondCovDerivCompInFrame

@@ -11,7 +11,7 @@ public section
 
 open Set
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Convex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
 
@@ -32,4 +32,4 @@ theorem exists_mem_frontier_lt_apply_iff {P : Set E} (hP : IsCompact P)
     (∃ x ∈ frontier P, a < ℓ x) ↔ ∃ x ∈ P, a < ℓ x := by
   simpa only [neg_apply, neg_lt_neg_iff] using exists_mem_frontier_apply_lt_iff hP (-ℓ) (-a)
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Convex

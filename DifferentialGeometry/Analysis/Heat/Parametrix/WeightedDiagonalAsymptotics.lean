@@ -43,7 +43,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
 theorem exists_uniform_linear_time_bound_of_compact_cover
     {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsCompact K)
@@ -56,17 +56,17 @@ theorem exists_uniform_linear_time_bound_of_compact_cover
     DifferentialGeometry.Topology.exists_uniform_linear_bound_of_compact_cover
       (Y := ℝ) hK hU hcover hlocal
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix
 end
 end
 
 noncomputable section
 
 open MeasureTheory Set Filter
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -89,21 +89,21 @@ private theorem integrable_mul_continuous
 private theorem integral_mul_heatKernel_diagonal_sub_leading_eq
     {g : SmoothRiemannianMetric I M} {w : M → ℝ}
     (hw : Integrable w (riemannianVolumeMeasure (I := I) (M := M) g)) {t : ℝ} (ht : 0 < t) :
-    (∫ x, w x * (heatKernel g t x x - 1 / (4 * Real.pi * t))
+    (∫ x, w x * (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t))
       ∂riemannianVolumeMeasure (I := I) (M := M) g) -
         (∫ x, w x * Geometry.Curvature.metricScalarAt g x
           ∂riemannianVolumeMeasure (I := I) (M := M) g) / (24 * Real.pi) =
-      ∫ x, w x * (heatKernel g t x x - 1 / (4 * Real.pi * t) -
+      ∫ x, w x * (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t) -
         Geometry.Curvature.metricScalarAt g x / (24 * Real.pi))
           ∂riemannianVolumeMeasure (I := I) (M := M) g := by
-  have hkernel : Continuous (fun x => heatKernel g t x x) :=
-    (continuousOn_heatKernel g).comp_continuous
+  have hkernel : Continuous (fun x => Heat.Kernel.heatKernel g t x x) :=
+    (Heat.Kernel.continuousOn_heatKernel g).comp_continuous
       (continuous_const.prodMk (continuous_id.prodMk continuous_id))
       (fun _ => ⟨ht, mem_univ _⟩)
   have hcurv : Continuous (fun x => Geometry.Curvature.metricScalarAt g x) :=
     (Geometry.Curvature.metricScalar_smooth g).continuous
   have hmain : Integrable (fun x => w x *
-      (heatKernel g t x x - 1 / (4 * Real.pi * t)))
+      (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t)))
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     integrable_mul_continuous hw
       (hkernel.sub (continuous_const (y := 1 / (4 * Real.pi * t))))
@@ -118,11 +118,11 @@ theorem exists_integral_mul_heatKernel_diagonal_sub_leading_bound_of_local_bound
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hlocal : ∀ p : M, ∃ U : Set M, IsOpen U ∧ p ∈ U ∧
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc 0 T, ∀ x ∈ U,
-        |heatKernel g t x x - 1 / (4 * Real.pi * t) -
+        |Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t) -
           Geometry.Curvature.metricScalarAt g x / (24 * Real.pi)| ≤ t * C) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ w : M → ℝ, Integrable w (riemannianVolumeMeasure (I := I) (M := M) g) →
       ∀ t ∈ Ioc 0 T,
-        |(∫ x, w x * (heatKernel g t x x - 1 / (4 * Real.pi * t))
+        |(∫ x, w x * (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t))
           ∂riemannianVolumeMeasure (I := I) (M := M) g) -
             (∫ x, w x * Geometry.Curvature.metricScalarAt g x
               ∂riemannianVolumeMeasure (I := I) (M := M) g) / (24 * Real.pi)| ≤
@@ -140,7 +140,7 @@ theorem exists_integral_mul_heatKernel_diagonal_sub_leading_bound_of_local_bound
   rw [integral_mul_heatKernel_diagonal_sub_leading_eq hw ht.1]
   have hb := norm_integral_le_of_norm_le (hw.norm.const_mul (t * C₀))
     (show ∀ᵐ x ∂riemannianVolumeMeasure (I := I) (M := M) g,
-      ‖w x * (heatKernel g t x x - 1 / (4 * Real.pi * t) -
+      ‖w x * (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t) -
         Geometry.Curvature.metricScalarAt g x / (24 * Real.pi))‖ ≤
           t * C₀ * ‖w x‖ from by
       apply Eventually.of_forall
@@ -154,10 +154,10 @@ theorem tendsto_integral_mul_heatKernel_diagonal_sub_leading_of_local_bound
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (hlocal : ∀ p : M, ∃ U : Set M, IsOpen U ∧ p ∈ U ∧
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc 0 T, ∀ x ∈ U,
-        |heatKernel g t x x - 1 / (4 * Real.pi * t) -
+        |Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t) -
           Geometry.Curvature.metricScalarAt g x / (24 * Real.pi)| ≤ t * C)
     {w : M → ℝ} (hw : Integrable w (riemannianVolumeMeasure (I := I) (M := M) g)) :
-    Tendsto (fun t => ∫ x, w x * (heatKernel g t x x - 1 / (4 * Real.pi * t))
+    Tendsto (fun t => ∫ x, w x * (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t))
       ∂riemannianVolumeMeasure (I := I) (M := M) g) (𝓝[>] 0)
         (𝓝 ((∫ x, w x * Geometry.Curvature.metricScalarAt g x
           ∂riemannianVolumeMeasure (I := I) (M := M) g) / (24 * Real.pi))) := by
@@ -168,7 +168,7 @@ theorem tendsto_integral_mul_heatKernel_diagonal_sub_leading_of_local_bound
   have hmajor := (hid.mul_const C).mul_const (∫ x, |w x| ∂riemannianVolumeMeasure (I := I) (M := M) g)
   simp only [zero_mul] at hmajor
   have herr := squeeze_zero_norm' (f := fun t =>
-      (∫ x, w x * (heatKernel g t x x - 1 / (4 * Real.pi * t))
+      (∫ x, w x * (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t))
         ∂riemannianVolumeMeasure (I := I) (M := M) g) -
           (∫ x, w x * Geometry.Curvature.metricScalarAt g x
             ∂riemannianVolumeMeasure (I := I) (M := M) g) / (24 * Real.pi))
@@ -179,9 +179,9 @@ theorem tendsto_integral_mul_heatKernel_diagonal_sub_leading_of_local_bound
     herr.add (tendsto_const_nhds (x := (∫ x, w x * Geometry.Curvature.metricScalarAt g x
       ∂riemannianVolumeMeasure (I := I) (M := M) g) / (24 * Real.pi)))
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -197,7 +197,7 @@ theorem exists_integral_mul_heatKernel_diagonal_sub_leading_bound
     letI : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
     ∃ C : ℝ, 0 ≤ C ∧ ∀ w : M → ℝ,
       Integrable w (riemannianVolumeMeasure (I := I) (M := M) g) → ∀ t ∈ Ioc 0 T,
-        |(∫ x, w x * (heatKernel g t x x - 1 / (4 * Real.pi * t))
+        |(∫ x, w x * (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t))
           ∂riemannianVolumeMeasure (I := I) (M := M) g) -
             (∫ x, w x * Geometry.Curvature.metricScalarAt g x
               ∂riemannianVolumeMeasure (I := I) (M := M) g) / (24 * Real.pi)| ≤
@@ -210,7 +210,7 @@ theorem tendsto_integral_mul_heatKernel_diagonal_sub_leading
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank ℝ E = 2) {w : M → ℝ}
     (hw : Integrable w (riemannianVolumeMeasure (I := I) (M := M) g)) :
     letI : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-    Tendsto (fun t => ∫ x, w x * (heatKernel g t x x - 1 / (4 * Real.pi * t))
+    Tendsto (fun t => ∫ x, w x * (Heat.Kernel.heatKernel g t x x - 1 / (4 * Real.pi * t))
       ∂riemannianVolumeMeasure (I := I) (M := M) g) (𝓝[>] 0)
         (𝓝 ((∫ x, w x * Geometry.Curvature.metricScalarAt g x
           ∂riemannianVolumeMeasure (I := I) (M := M) g) / (24 * Real.pi))) := by
@@ -218,4 +218,4 @@ theorem tendsto_integral_mul_heatKernel_diagonal_sub_leading
   exact tendsto_integral_mul_heatKernel_diagonal_sub_leading_of_local_bound g
     (T := 1) (by norm_num) (exists_heatKernel_diagonal_sub_leading_local_bound g hn 1) hw
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix

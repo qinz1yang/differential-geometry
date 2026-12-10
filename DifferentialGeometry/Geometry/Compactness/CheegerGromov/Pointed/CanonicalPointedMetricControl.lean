@@ -9,11 +9,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
-open Bundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -46,7 +45,7 @@ theorem metricCompactness_limit_connected
   classical
   dsimp only [MetricCompactnessAssumptions.metricCompactness,
     MetricCompactnessAssumptions.canonicalMetricCompactness,
-    CanonicalMetricCompactness.ofSubsequence, MetricCompactLimit.ofSeqSubseq]
+    CanonicalMetricCompactness.ofSubsequence, Convergence.MetricCompactLimit.ofSeqSubseq]
   exact canonical_metric_compactness_connected (I := I) _ _
 
 theorem exists_metricCompactness_full_ambient_quadratic_control
@@ -77,10 +76,10 @@ theorem exists_metricCompactness_full_ambient_quadratic_control
   let _ : IsManifold I ∞ C.limit.M := C.limit.smooth
   dsimp only
   intro K hK epsilon hepsilon
-  exact exists_pointed_full_ambient_quadratic_control C.convergence.metrics
+  exact Convergence.exists_pointed_full_ambient_quadratic_control C.convergence.metrics
     (metricCompactness_reference_eq_limit inp hcomplete hconn)
     K hK epsilon hepsilon
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

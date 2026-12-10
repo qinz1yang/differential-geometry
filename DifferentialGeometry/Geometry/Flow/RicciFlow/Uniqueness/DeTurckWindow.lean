@@ -17,7 +17,6 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,44 +31,44 @@ private theorem chartDeTurckRicci_eq_on_right_of_eq_at
     (hsmooth₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hsmooth₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hagree : g₁ c = g₂ c)
     (hPDE₁ : ∀ t ∈ Ioo a b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (g₁ tau).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (g₁ t) x v w) t)
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (g₁ t) x v w) t)
     (hPDE₂ : ∀ t ∈ Ioo a b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (g₂ tau).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (g₂ t) x v w) t) :
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (g₂ t) x v w) t) :
     ∃ T : ℝ, 0 < T ∧
       ∀ t ∈ Icc (0 : ℝ) T, g₁ (c + t) = g₂ (c + t) := by
-  let D : RealTimeInterval := RealTimeInterval.closedOpen a b hab
-  let Solution₁ : SolutionFamily (I := I) (M := M) := { metric := g₁ }
-  let Solution₂ : SolutionFamily (I := I) (M := M) := { metric := g₂ }
-  let G₁ : MetricConnectionFamilyOn (I := I) (M := M) D := (Solution₁.family D)
-  let G₂ : MetricConnectionFamilyOn (I := I) (M := M) D := (Solution₂.family D)
-  have hG₁ : MetricFamilySmoothOn (I := I) (M := M) D G₁.metric := by
+  let D : Analysis.TimeInterval.RealTimeInterval := Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab
+  let Solution₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := { metric := g₁ }
+  let Solution₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := { metric := g₂ }
+  let G₁ : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D := (Solution₁.family D)
+  let G₂ : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D := (Solution₂.family D)
+  have hG₁ : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G₁.metric := by
     simpa only [D, G₁, Solution₁] using
-      metricFamilySmoothOn_of_chartGram (I := I) (M := M)
+      DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_chartGram (I := I) (M := M)
         g₁ hab hsmooth₁ hcont₁
-  have hG₂ : MetricFamilySmoothOn (I := I) (M := M) D G₂.metric := by
+  have hG₂ : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G₂.metric := by
     simpa only [D, G₂, Solution₂] using
-      metricFamilySmoothOn_of_chartGram (I := I) (M := M)
+      DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_chartGram (I := I) (M := M)
         g₂ hab hsmooth₂ hcont₂
   let S : Set ℝ := (fun t : ℝ => c + t) ⁻¹' Ioo a b
   have hS : IsOpen S := by
@@ -81,26 +80,26 @@ private theorem chartDeTurckRicci_eq_on_right_of_eq_at
     exact ht
   have hshift₁ : ∀ t ∈ S, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (G₁.metric (c + tau)).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (G₁.metric (c + t)) x v w) t := by
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (G₁.metric (c + t)) x v w) t := by
     intro t ht x v w
     change c + t ∈ Ioo a b at ht
     have hpde := hPDE₁ (t + c) (by simpa only [add_comm] using ht) x v w
-    simpa only [G₁, Solution₁, SolutionFamily.family, SolutionFamily.connection,
+    simpa only [G₁, Solution₁, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
       add_comm] using hpde.comp_add_const t c
   have hshift₂ : ∀ t ∈ S, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (G₂.metric (c + tau)).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (G₂.metric (c + t)) x v w) t := by
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (G₂.metric (c + t)) x v w) t := by
     intro t ht x v w
     change c + t ∈ Ioo a b at ht
     have hpde := hPDE₂ (t + c) (by simpa only [add_comm] using ht) x v w
-    simpa only [G₂, Solution₂, SolutionFamily.family, SolutionFamily.connection,
+    simpa only [G₂, Solution₂, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
       add_comm] using hpde.comp_add_const t c
   obtain ⟨T, hT, huniq⟩ := ricciDeTurckFlow_local_unique (I := I) (M := M)
     G₁.metric G₂.metric hG₁ hG₂ (g₁ c) g_bg c hS h0S hmap rfl (by
-      simpa only [G₂, Solution₂, SolutionFamily.family] using hagree.symm) hshift₁ hshift₂
+      simpa only [G₂, Solution₂, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hagree.symm) hshift₁ hshift₂
   refine ⟨T, hT, ?_⟩
   intro t ht
-  simpa only [G₁, G₂, Solution₁, Solution₂, SolutionFamily.family] using huniq t ht
+  simpa only [G₁, G₂, Solution₁, Solution₂, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using huniq t ht
 
 theorem chartDeTurckRicci_eq_on_Ico_of_eq_at
     (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b c : Real} (hab : a < b)
@@ -108,30 +107,30 @@ theorem chartDeTurckRicci_eq_on_Ico_of_eq_at
     (hsmooth₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hsmooth₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hagree : g₁ c = g₂ c)
     (hPDE₁ : ∀ t ∈ Ioo a b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (g₁ tau).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (g₁ t) x v w) t)
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (g₁ t) x v w) t)
     (hPDE₂ : ∀ t ∈ Ioo a b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (g₂ tau).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (g₂ t) x v w) t) :
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (g₂ t) x v w) t) :
     ∀ t ∈ Ico c b, g₁ t = g₂ t := by
   intro t ht
   rcases eq_or_lt_of_le ht.1 with htc | hct

@@ -11,22 +11,22 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Dist
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem exists_capWindow_scalar_lower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
-        {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
+      ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
+        {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
         ∀ {b : E.RetainedBoundaryIndex} (S : E.PresentedStaticCap fixed D m ε b),
-          S.hasCanonicalWindow → ∀ x : standardCapWindow D, ‖x.val‖ < D →
+          S.hasCanonicalWindow → ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, ‖x.val‖ < D →
             S.neck.scale / 2 ≤ metricScalarAt E.outputMetric (S.window x) := by
   obtain ⟨ε₀, hε₀, hb⟩ :=
-    StandardCap.exists_uniform_window_image_scalar_lower_bound_of_scaled_pullback
+    Surgery.StandardCap.exists_uniform_window_image_scalar_lower_bound_of_scaled_pullback
   refine ⟨ε₀, hε₀, ?_⟩
   intro P Q a s E fixed D m ε hε hm b S hcan x hx
   obtain ⟨x₀, δ, k, d, w, -, hinner, -⟩ := hcan
@@ -35,12 +35,12 @@ theorem exists_capWindow_scalar_lower :
 
 theorem exists_not_ageZeroCapPoint_of_scalar_lt :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ {H : ObservedHistory.{u}} {e : Fin H.eventCount} {q : CutoffParameters}
-        (R : GeometricCutoffRecord H e q), q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
+      ∀ {H : EventData.ObservedHistory.{u}} {e : Fin H.eventCount} {q : Surgery.Topology.CutoffParameters}
+        (R : Surgery.Topology.GeometricCutoffRecord H e q), q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
         (∀ b, (R.static b).hasCanonicalWindow) → ∀ {Dcap : ℝ}, Dcap + 1 ≤ q.modelRadius →
         ∀ z : (H.stage e.succ).Carrier,
           (∀ b, metricScalarAt (H.event e).outputMetric z < (R.static b).neck.scale / 2) →
-          ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
+          ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius),
             z = (R.static b).window x ∧ ‖x.val‖ < Dcap + 1 := by
   obtain ⟨ε₀, hε₀, h⟩ := exists_capWindow_scalar_lower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
@@ -49,8 +49,8 @@ theorem exists_not_ageZeroCapPoint_of_scalar_lt :
   have hlow := h (H.event e) hacc hm (R.static b) (hcan b) x (lt_of_lt_of_le hx hD)
   linarith [hz b]
 
-theorem GeometricCutoffRecord.inv_two_mul_sq_lt_static_scale {H : ObservedHistory.{u}}
-    {i : Fin H.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.inv_two_mul_sq_lt_static_scale {H : EventData.ObservedHistory.{u}}
+    {i : Fin H.eventCount} {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (b : (H.event i).RetainedBoundaryIndex) :
     (2 * p.neckRadius (H.time i.succ) ^ 2)⁻¹ < (R.static b).neck.scale := by
@@ -84,51 +84,52 @@ theorem GeometricCutoffRecord.inv_two_mul_sq_lt_static_scale {H : ObservedHistor
   rw [h2]
   linarith
 
-theorem RetainedCoreHistory.capWindowPoint_of_ageZero (H : RetainedCoreHistory.{u})
-    {p : CutoffParameters}
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.capWindowPoint_of_ageZero (H : Surgery.Topology.RetainedCoreHistory.{u})
+    {p : Surgery.Topology.CutoffParameters}
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (e : Fin H.eventCount) (z : (H.stage e.succ).Carrier) {Dcap θcap : ℝ} (hθ : 0 ≤ θcap)
     (hz : ∃ (b : (H.toHistory.event e).RetainedBoundaryIndex)
-      (x : standardCapWindow p.modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       z = ((records e).static b).window x ∧ ‖x.val‖ < Dcap + 1) :
     H.CapWindowPoint records e.succ z (H.time e.succ) Dcap θcap := by
   obtain ⟨b, x, hzx, hx⟩ := hz
-  unfold RetainedCoreHistory.CapWindowPoint
-  refine ⟨e, le_rfl, BackwardPointTrace.singleton H.toHistory e.succ z, b, x, hzx, hx, ?_⟩
+  unfold Surgery.Topology.RetainedCoreHistory.CapWindowPoint
+  refine ⟨e, le_rfl, Surgery.Topology.BackwardPointTrace.singleton H.toHistory e.succ z, b, x, hzx, hx, ?_⟩
   rw [sub_self]
   exact mul_nonneg hθ (inv_nonneg.mpr ((records e).static b).neck.scale_pos.le)
 
-theorem not_mem_capWindow_inner_of_not_ageZero {H : ObservedHistory.{u}}
-    {e : Fin H.eventCount} {q : CutoffParameters} (R : GeometricCutoffRecord H e q) {Dcap : ℝ}
-    (hD : StandardCap.transitionEnd + 9 < Dcap) {z : (H.stage e.succ).Carrier}
-    (hnot : ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
+theorem not_mem_capWindow_inner_of_not_ageZero {H : EventData.ObservedHistory.{u}}
+    {e : Fin H.eventCount} {q : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H e q) {Dcap : ℝ}
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 9 < Dcap) {z : (H.stage e.succ).Carrier}
+    (hnot : ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius),
       z = (R.static b).window x ∧ ‖x.val‖ < Dcap + 1)
     (b : (H.event e).RetainedBoundaryIndex) :
     z ∉ (R.static b).window ''
-      {x : standardCapWindow q.modelRadius | ‖x.val‖ ≤ StandardCap.transitionEnd + 10} := by
+      {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
   rintro ⟨x, hx, hzx⟩
-  have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
+  have hx' : ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 := hx
   exact hnot ⟨b, x, hzx.symm, by linarith⟩
 
-theorem RetainedCoreHistory.not_mem_capWindow_inner_of_not_capWindowPoint
-    (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.not_mem_capWindow_inner_of_not_capWindowPoint
+    (H : Surgery.Topology.RetainedCoreHistory.{u}) {p : Surgery.Topology.CutoffParameters}
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (e : Fin H.eventCount) (z : (H.stage e.succ).Carrier) {Dcap θcap : ℝ} (hθ : 0 ≤ θcap)
-    (hD : StandardCap.transitionEnd + 9 < Dcap)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 9 < Dcap)
     (hnot : ¬ H.CapWindowPoint records e.succ z (H.time e.succ) Dcap θcap)
     (b : (H.toHistory.event e).RetainedBoundaryIndex) :
     z ∉ ((records e).static b).window ''
-      {x : standardCapWindow p.modelRadius | ‖x.val‖ ≤ StandardCap.transitionEnd + 10} :=
+      {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} :=
   not_mem_capWindow_inner_of_not_ageZero (records e) hD
     (fun hz => hnot (H.capWindowPoint_of_ageZero records e z hθ hz)) b
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem stageMetric_succ_time (H : ObservedHistory.{u}) (e : Fin H.eventCount) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageMetric_succ_time (H : EventData.ObservedHistory.{u}) (e : Fin H.eventCount) :
     H.stageMetric e.succ (H.time e.succ) = (H.event e).outputMetric := by
   rw [H.stageMetric_initial, H.event_output]
 
-theorem scalar_succ_le_of_eventually (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_succ_le_of_eventually (H : EventData.ObservedHistory.{u}) (e : Fin H.eventCount)
     {pm : (H.stage e.castSucc).Carrier} {pp : (H.stage e.succ).Carrier}
     (hc : (H.event e).RegularCrossing pm pp) {B : ℝ}
     (hev : ∀ᶠ t in 𝓝[<] H.time e.succ, metricScalarAt (H.stageMetric e.castSucc t) pm ≤ B) :
@@ -140,12 +141,12 @@ theorem scalar_succ_le_of_eventually (H : ObservedHistory.{u}) (e : Fin H.eventC
   have hle : metricScalarAt (H.event e).terminal.metric p' ≤ B := by
     refine le_of_tendsto hlim ?_
     filter_upwards [hev] with t ht
-    rw [stageMetric_castSucc_apply] at ht
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at ht
     exact ht
   rw [← hc'.scalar_eq (H.event e)]
   exact hle
 
-theorem scalar_succ_le_of_slab (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_succ_le_of_slab (H : EventData.ObservedHistory.{u}) (e : Fin H.eventCount)
     {pm : (H.stage e.castSucc).Carrier} {pp : (H.stage e.succ).Carrier}
     (hc : (H.event e).RegularCrossing pm pp) {v B : ℝ} (hv : v < H.time e.succ)
     (hslab : ∀ t' : ℝ, v < t' → H.time e.castSucc < t' → t' < H.time e.succ →
@@ -158,11 +159,11 @@ theorem scalar_succ_le_of_slab (H : ObservedHistory.{u}) (e : Fin H.eventCount)
   exact hslab t (lt_of_le_of_lt (le_max_left _ _) ht.1)
     (lt_of_le_of_lt (le_max_right _ _) ht.1) ht.2
 
-theorem seed_scalar_le_of_smallParabolic (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.seed_scalar_le_of_smallParabolic (H : EventData.ObservedHistory.{u})
     {T aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) {p : (H.stageAt T).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r)
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (τ : Icc (0 : ℝ) H.horizon) (h1 : aSeed ≤ τ) (h2 : τ ≤ T) (k : Fin (H.eventCount + 1))
     (hk : H.activeStage τ = k) (hk1 : H.activeStage aSeed ≤ k) (hk2 : k ≤ H.activeStage T) :
@@ -179,7 +180,7 @@ theorem seed_scalar_le_of_smallParabolic (H : ObservedHistory.{u})
   have hb := hA.1 τ h1 h2
   have hr3 : Real.sqrt 3 * r ≠ 0 := by positivity
   have habs := scalar_abs_le_div_sq_of_rm_bound _ _ hr3 hb
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp
+  have hdim : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by simp
   have hsq : (Real.sqrt 3 * r) ^ 2 = 3 * r ^ 2 := by
     rw [mul_pow, Real.sq_sqrt (by norm_num)]
   rw [hdim, hsq] at habs
@@ -191,61 +192,62 @@ theorem seed_scalar_le_of_smallParabolic (H : ObservedHistory.{u})
 end ObservedHistory
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem hprot_of_not_ageZeroCapPoint (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hprot_of_not_ageZeroCapPoint (H : EventData.ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
     {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
-    (y : (H.stageAt s).Carrier) {Q θ Rad T₀ Dcap : ℝ} {q : CutoffParameters}
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
-    (hD : StandardCap.transitionEnd + 9 < Dcap)
+    (y : (H.stageAt s).Carrier) {Q θ Rad T₀ Dcap : ℝ} {q : Surgery.Topology.CutoffParameters}
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e q)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 9 < Dcap)
     (hnot : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
       ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
         (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
         (h4 : e.succ ≤ H.activeStage s), (v : ℝ) < H.time e.succ →
       ∀ he : T₀ ≤ H.time e.succ,
-        (¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow q.modelRadius),
+        (¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius),
           seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2 =
             ((records e he).static b).window z ∧ ‖z.val‖ < Dcap + 1) ∧
-        ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow q.modelRadius),
+        ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius),
           tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 =
             ((records e he).static b).window z ∧ ‖z.val‖ < Dcap + 1) :
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
       ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
         (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
         (h4 : e.succ ≤ H.activeStage s), (v : ℝ) < H.time e.succ →
       ∀ (he : T₀ ≤ H.time e.succ) b,
         seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
             ((records e he).static b).window ''
-              {z : standardCapWindow q.modelRadius | ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+              {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
           tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
             ((records e he).static b).window ''
-              {z : standardCapWindow q.modelRadius | ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
+              {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
   intro x hx v hav hvs hθv tr e h1 h2 h3 h4 hvτ he b
   have hn := hnot x hx v hav hvs hθv tr e h1 h2 h3 h4 hvτ he
   exact ⟨not_mem_capWindow_inner_of_not_ageZero (records e he) hD hn.1 b,
     not_mem_capWindow_inner_of_not_ageZero (records e he) hD hn.2 b⟩
 
-theorem exists_hprot_of_scalar_lt :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_hprot_of_scalar_lt :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ (H : ObservedHistory.{u}) {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
+      ∀ (H : EventData.ObservedHistory.{u}) {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
         {p : (H.stageAt T).Carrier}
-        (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+        (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
           (H.activeStage_mono haT) p)
-        (y : (H.stageAt s).Carrier) {Q θ Rad T₀ : ℝ} {q : CutoffParameters}
-        (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q),
+        (y : (H.stageAt s).Carrier) {Q θ Rad T₀ : ℝ} {q : Surgery.Topology.CutoffParameters}
+        (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e q),
         (∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
           ((records e he).static b).hasCanonicalWindow) →
         q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
-        StandardCap.transitionEnd + 10 < q.modelRadius →
+        DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius →
         (∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
           ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-          ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s)
+          ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s)
             (H.activeStage_mono hvs) x,
           ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
             (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
@@ -259,7 +261,7 @@ theorem exists_hprot_of_scalar_lt :
               ((records e he).static b).neck.scale / 2) →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
           ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-          ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s)
+          ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s)
             (H.activeStage_mono hvs) x,
           ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
             (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
@@ -267,16 +269,16 @@ theorem exists_hprot_of_scalar_lt :
           ∀ (he : T₀ ≤ H.time e.succ) b,
             seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
                 ((records e he).static b).window ''
-                  {z : standardCapWindow q.modelRadius |
-                    ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+                  {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius |
+                    ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
               tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
                 ((records e he).static b).window ''
-                  {z : standardCapWindow q.modelRadius |
-                    ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
+                  {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius |
+                    ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
   obtain ⟨ε₀, hε₀, h⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H T aSeed s haT p seedTrace y Q θ Rad T₀ q records hcan hacc hm hDm hscal
-  have hD : StandardCap.transitionEnd + 9 < q.modelRadius - 1 := by linarith
+  have hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 9 < q.modelRadius - 1 := by linarith
   have hD1 : q.modelRadius - 1 + 1 ≤ q.modelRadius := by linarith
   refine H.hprot_of_not_ageZeroCapPoint haT seedTrace y records hD ?_
   intro x hx v hav hvs hθv tr e h1 h2 h3 h4 hvτ he
@@ -284,24 +286,24 @@ theorem exists_hprot_of_scalar_lt :
   exact ⟨h (records e he) hacc hm (hcan e he) hD1 _ fun b => (hs b).1,
     h (records e he) hacc hm (hcan e he) hD1 _ fun b => (hs b).2⟩
 
-theorem exists_hprot_of_seed_slab_scalar :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_hprot_of_seed_slab_scalar :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ (H : ObservedHistory.{u}) {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
+      ∀ (H : EventData.ObservedHistory.{u}) {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
         {p : (H.stageAt T).Carrier} {r : ℝ},
         DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r → (aSeed : ℝ) = (T : ℝ) - r ^ 2 →
-        ∀ (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+        ∀ (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
           (H.activeStage_mono haT) p)
-        (y : (H.stageAt s).Carrier) {Q θ Rad T₀ B : ℝ} {q : CutoffParameters}
-        (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q),
+        (y : (H.stageAt s).Carrier) {Q θ Rad T₀ B : ℝ} {q : Surgery.Topology.CutoffParameters}
+        (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e q),
         (∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
           ((records e he).static b).hasCanonicalWindow) →
         q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
-        StandardCap.transitionEnd + 10 < q.modelRadius →
+        DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius →
         (∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
           2 * max (3 / r ^ 2) B < ((records e he).static b).neck.scale) →
         (∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
           ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-          ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s)
+          ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s)
             (H.activeStage_mono hvs) x,
           ∀ (e : Fin H.eventCount) (h3 : H.activeStage v ≤ e.castSucc)
             (h4 : e.succ ≤ H.activeStage s) (t' : ℝ),
@@ -310,7 +312,7 @@ theorem exists_hprot_of_seed_slab_scalar :
               (tr.point e.castSucc h3 (e.castSucc_lt_succ.le.trans h4)) ≤ B) →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
           ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-          ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s)
+          ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s)
             (H.activeStage_mono hvs) x,
           ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
             (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
@@ -318,13 +320,13 @@ theorem exists_hprot_of_seed_slab_scalar :
           ∀ (he : T₀ ≤ H.time e.succ) b,
             seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
                 ((records e he).static b).window ''
-                  {z : standardCapWindow q.modelRadius |
-                    ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+                  {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius |
+                    ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
               tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
                 ((records e he).static b).window ''
-                  {z : standardCapWindow q.modelRadius |
-                    ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_hprot_of_scalar_lt.{u}
+                  {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius |
+                    ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
+  obtain ⟨ε₀, hε₀, h⟩ := EventData.ObservedHistory.exists_hprot_of_scalar_lt.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H T aSeed s haT p r hsmall hclock seedTrace y Q θ Rad T₀ B q records hcan hacc hm hDm
     hscale hslab
@@ -353,4 +355,4 @@ theorem exists_hprot_of_seed_slab_scalar :
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Dist

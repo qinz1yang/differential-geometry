@@ -11,36 +11,35 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Metric.Volume
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Integration.L2.Tensor
   (integrable_riemannianFiberNormSq_toSection)
-open DifferentialGeometry.Analysis.Sobolev
-  (endoSlotZeroCcTensor_sub metricComparisonDifferenceEndomorphismField inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc iteratedCovGrad
-   iteratedCovGrad_zero
-   normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-   norm_le_of_pointwise_fiberNormSq_bound_rs riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq
-   operatorFieldComposition_h2_h2_to_h2_uniform_bound
-   rsDomDomCongrSection
-   tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
-open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp operatorFieldComposition_sub_left ccOperatorFieldComp_sub_right ccOperatorFieldComp ccTensorToHs ccTensorToHs_smul inverseMetricDifferenceSlotCoefficient iteratedCovGrad_add pureTrace pureTrace_split riemannianFiberNormSq_iteratedCovGrad_slotExtend_le slotExtend slotExtendIter)
+open DifferentialGeometry.Analysis.Sobolev (endoSlotZeroCcTensor_sub metricComparisonDifferenceEndomorphismField riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq operatorFieldComposition_h2_h2_to_h2_uniform_bound)
+open DifferentialGeometry.Analysis.Integration.L2.Tensor (inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc normSq_le_integral_of_pointwise_fiberNormSq_le_rs norm_le_of_pointwise_fiberNormSq_bound_rs tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad iteratedCovGrad_zero)
+open DifferentialGeometry.Geometry.Operator.Tensor (rsDomDomCongrSection)
+open DifferentialGeometry.Geometry.Connection.OperatorField (ccOperatorFieldComp operatorFieldComposition_sub_left ccOperatorFieldComp_sub_right ccOperatorFieldComp)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs ccTensorToHs_smul)
+open DifferentialGeometry.Analysis.Spectral (inverseMetricDifferenceSlotCoefficient iteratedCovGrad_add pureTrace pureTrace_split riemannianFiberNormSq_iteratedCovGrad_slotExtend_le)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (slotExtend)
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication (slotExtendIter)
 
-open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TopOrder
   (slotInsertEndoCc_succ_eq_reindex_slotExtend)
-open DifferentialGeometry.Geometry.Connection
-  (curvatureDecompositionMonomialCoeffField endoSlotZeroCcTensor slotInsertEndoCc)
+open DifferentialGeometry.Geometry.Operator.Curvature (curvatureDecompositionMonomialCoeffField)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion (endoSlotZeroCcTensor slotInsertEndoCc)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -70,14 +69,14 @@ private theorem endoSlotZero_succ_eq_reindex_slotExtend
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
     endoSlotZeroCcTensor (I := I) (M := M) g (q + 1) P =
-      reindexCoefficientInputSlots (I := I) (M := M) g (q + 1 + 1) (q + 1 + 1)
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g (q + 1 + 1) (q + 1 + 1)
         (rsDomDomCongrSection (I := I) (M := M) g (q + 1 + 1) (q + 1 + 1)
           (Equiv.swap (0 : Fin (q + 1 + 1)) 1)
           (slotExtend (I := I) (M := M) g (q + 1) (q + 1)
             (endoSlotZeroCcTensor (I := I) (M := M) g q P)))
         (Equiv.swap (0 : Fin (q + 1 + 1)) 1) := by
   change slotInsertEndoCc (I := I) (M := M) g (q + 1) P =
-    reindexCoefficientInputSlots (I := I) (M := M) g (q + 1 + 1) (q + 1 + 1)
+    DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g (q + 1 + 1) (q + 1 + 1)
       (rsDomDomCongrSection (I := I) (M := M) g (q + 1 + 1) (q + 1 + 1)
         (Equiv.swap (0 : Fin (q + 1 + 1)) 1)
         (slotExtend (I := I) (M := M) g (q + 1) (q + 1)
@@ -240,43 +239,43 @@ omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem dtJet (g : SmoothRiemannianMetric I M) (p : ℕ) :
     (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g (p + 2) p j
-        (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
           (I := I) g p)‖ ^ 2) ≤
       (Module.finrank ℝ E : ℝ) ^ (p + 6) *
         ((riemannianVolumeMeasure (I := I) (M := M) g) Set.univ).toReal := by
   have h0 : ‖iteratedCovGrad (I := I) g (p + 2) p 0
-      (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
         (I := I) g p)‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) ^ (p + 6) *
         ((riemannianVolumeMeasure (I := I) (M := M) g) Set.univ).toReal := by
     rw [iteratedCovGrad_zero]
     exact norm_le_of_pointwise_fiberNormSq_bound_rs (I := I) (M := M) g (p + 2) p
-      (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
         (I := I) g p)
       ((Module.finrank ℝ E : ℝ) ^ (p + 6))
-      (fun x => cometricTrace_riemannianFiberNormSq_p (I := I) (M := M) p g x)
+      (fun x => Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.cometricTrace_riemannianFiberNormSq_p (I := I) (M := M) p g x)
   have hsucc : ∀ m : ℕ, ‖iteratedCovGrad (I := I) g (p + 2) p (m + 1)
-      (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
         (I := I) g p)‖ = 0 := by
     intro m
-    rw [iteratedCovGrad_eq_zero_of_covGrad_eq_zero (I := I) (M := M) g (p + 2) p
-      (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+    rw [Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.iteratedCovGrad_eq_zero_of_covGrad_eq_zero (I := I) (M := M) g (p + 2) p
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
         (I := I) g p)
-      (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField_covGrad_eq_zero
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField_covGrad_eq_zero
         (I := I) g p) m]
     exact norm_zero
   have hexp : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g (p + 2) p j
-        (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
           (I := I) g p)‖ ^ 2) =
       ‖iteratedCovGrad (I := I) g (p + 2) p 0
-        (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
           (I := I) g p)‖ ^ 2 +
       ‖iteratedCovGrad (I := I) g (p + 2) p 1
-        (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
           (I := I) g p)‖ ^ 2 +
       ‖iteratedCovGrad (I := I) g (p + 2) p 2
-        (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+        (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
           (I := I) g p)‖ ^ 2 := by
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   rw [hexp, hsucc 0, hsucc 1]
@@ -354,9 +353,9 @@ theorem trace24_h2_lip_uniform
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
   have hN : 0 ≤ N := norm_nonneg _
   let F₂ : SmoothCcTensor g 4 2 :=
-    DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField (I := I) g 2
+    DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g 2
   let F₄ : SmoothCcTensor g 6 4 :=
-    DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField (I := I) g 4
+    DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g 4
   let dEndo := metricComparisonDifferenceEndomorphismField (I := I) g gT -
     metricComparisonDifferenceEndomorphismField (I := I) g gU
   let D₂ : SmoothCcTensor g 4 4 :=
@@ -404,7 +403,7 @@ theorem trace24_h2_lip_uniform
     rw [pureTrace_split (I := I) (M := M) g gT 2,
       pureTrace_split (I := I) (M := M) g gU 2,
       add_sub_add_right_eq_sub,
-      ← Analysis.Spectral.ccOperatorFieldComp_sub_right]
+      ← DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
     congr 1
     dsimp only [D₂, dEndo]
     exact (endoSlotZeroCcTensor_sub (I := I) (M := M) g 3 _ _).symm
@@ -415,7 +414,7 @@ theorem trace24_h2_lip_uniform
     rw [pureTrace_split (I := I) (M := M) g gT 4,
       pureTrace_split (I := I) (M := M) g gU 4,
       add_sub_add_right_eq_sub,
-      ← Analysis.Spectral.ccOperatorFieldComp_sub_right]
+      ← DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
     congr 1
     dsimp only [D₄, dEndo]
     exact (endoSlotZeroCcTensor_sub (I := I) (M := M) g 5 _ _).symm
@@ -449,7 +448,7 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpa
 omit [I.Boundaryless] in
 private theorem ptSelf (g : SmoothRiemannianMetric I M) (p : ℕ) :
     pureTrace (I := I) (M := M) g g p =
-      DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+      DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
         (I := I) g p := rfl
 
 omit [BoundarylessManifold I M] [I.Boundaryless] in
@@ -544,7 +543,7 @@ private theorem pairSplit (g gT gU : SmoothRiemannianMetric I M) :
             pureTrace (I := I) (M := M) g gU 4) := by
   rw [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT,
     cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gU,
-    operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
+    operatorFieldComposition_sub_left, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
   abel
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -555,7 +554,7 @@ private theorem zeroTie (g : SmoothRiemannianMetric I M)
         ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2) y v w := by
   rw [show (0 : SmoothCcTensor g 0 2) =
       (0 : ℝ) • (0 : SmoothCcTensor g 0 2) from (zero_smul ℝ _).symm,
-    ccTensorBilinSymm_smul]
+    Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilinSymm_smul]
   ring
 
 omit [BoundarylessManifold I M] in
@@ -838,33 +837,33 @@ omit [I.Boundaryless] in
 private theorem monoSplit (g gT gU : SmoothRiemannianMetric I M)
     (S R : SmoothCcTensor g 0 2) (σ : Equiv.Perm (Fin 4)) :
     curvatureDecompositionMonomialCoeffField (I := I) (M := M) g gT
-          (ccTensorUnitValueSection (I := I) (M := M) g S)
-          (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g S) σ -
+          (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection (I := I) (M := M) g S)
+          (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection_contMDiff (I := I) (M := M) g S) σ -
         curvatureDecompositionMonomialCoeffField (I := I) (M := M) g gU
-          (ccTensorUnitValueSection (I := I) (M := M) g R)
-          (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g R) σ =
+          (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection (I := I) (M := M) g R)
+          (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection_contMDiff (I := I) (M := M) g R) σ =
       ccOperatorFieldComp (I := I) (M := M) g 4 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gT -
             cometricDoublePairTraceCoefficient (I := I) (M := M) g gU)
           (monoExt (I := I) (M := M) g 0 2 4
-            (RicciDeTurckLowOrder.monoPerm σ) S) +
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) S) +
         ccOperatorFieldComp (I := I) (M := M) g 4 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gU)
           (monoExt (I := I) (M := M) g 0 2 4
-              (RicciDeTurckLowOrder.monoPerm σ) S -
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) S -
             monoExt (I := I) (M := M) g 0 2 4
-              (RicciDeTurckLowOrder.monoPerm σ) R) := by
-  rw [RicciDeTurckLowOrder.curvMono_eq (I := I) (M := M) g gT S σ,
-    RicciDeTurckLowOrder.curvMono_eq (I := I) (M := M) g gU R σ,
-    show monoExt (I := I) (M := M) g 0 2 4 (RicciDeTurckLowOrder.monoPerm σ) S =
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) R) := by
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.curvMono_eq (I := I) (M := M) g gT S σ,
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.curvMono_eq (I := I) (M := M) g gU R σ,
+    show monoExt (I := I) (M := M) g 0 2 4 (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) S =
         rsDomDomCongrSection (I := I) (M := M) g 4 6
-          (RicciDeTurckLowOrder.monoPerm σ)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ)
           (slotExtendIter (I := I) (M := M) g 0 2 4 S) from rfl,
-    show monoExt (I := I) (M := M) g 0 2 4 (RicciDeTurckLowOrder.monoPerm σ) R =
+    show monoExt (I := I) (M := M) g 0 2 4 (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) R =
         rsDomDomCongrSection (I := I) (M := M) g 4 6
-          (RicciDeTurckLowOrder.monoPerm σ)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ)
           (slotExtendIter (I := I) (M := M) g 0 2 4 R) from rfl,
-    operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
+    operatorFieldComposition_sub_left, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
   abel
 
 private theorem twoTerm {K₁ K₂ x y : ℝ}
@@ -920,12 +919,12 @@ theorem curvMono_h2_lip_uniform
             (∑ j ∈ Finset.range 3,
               ‖iteratedCovGrad (I := I) g 4 2 j
                 (curvatureDecompositionMonomialCoeffField (I := I) (M := M) g gT
-                    (ccTensorUnitValueSection (I := I) (M := M) g S)
-                    (ccTensorUnitValueSection_contMDiff
+                    (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection (I := I) (M := M) g S)
+                    (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection_contMDiff
                       (I := I) (M := M) g S) σ -
                   curvatureDecompositionMonomialCoeffField (I := I) (M := M) g gU
-                    (ccTensorUnitValueSection (I := I) (M := M) g R)
-                    (ccTensorUnitValueSection_contMDiff
+                    (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection (I := I) (M := M) g R)
+                    (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection_contMDiff
                       (I := I) (M := M) g R) σ)‖ ^ 2) ≤
               (C * (A * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
                 (T - U)‖ + D)) ^ 2 := by
@@ -954,7 +953,7 @@ theorem curvMono_h2_lip_uniform
   have hjet2 := hjet 2 (by norm_num)
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
   let X : SmoothCcTensor g 0 2 → SmoothCcTensor g 4 6 :=
-    fun W => monoExt (I := I) (M := M) g 0 2 4 (RicciDeTurckLowOrder.monoPerm σ) W
+    fun W => monoExt (I := I) (M := M) g 0 2 4 (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) W
   let Q₁ : SmoothCcTensor g 4 2 :=
     ccOperatorFieldComp (I := I) (M := M) g 4 6 2
       (cometricDoublePairTraceCoefficient (I := I) (M := M) g gT -
@@ -990,7 +989,7 @@ theorem curvMono_h2_lip_uniform
             ∑ j ∈ Finset.range 3,
               ‖iteratedCovGrad (I := I) g 0 2 j S‖ ^ 2 :=
         monoExtJet (I := I) (M := M) g 0 2 4 2
-          (RicciDeTurckLowOrder.monoPerm σ) S
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) S
       _ ≤ (Module.finrank ℝ E : ℝ) ^ 4 * A ^ 2 :=
         mul_le_mul_of_nonneg_left hS (pow_nonneg (Nat.cast_nonneg _) 4)
       _ = (9 * A) ^ 2 := by rw [hfr3]; ring
@@ -1000,19 +999,19 @@ theorem curvMono_h2_lip_uniform
         (9 * D) ^ 2 := by
     rw [show X S - X R =
         monoExt (I := I) (M := M) g 0 2 4
-          (RicciDeTurckLowOrder.monoPerm σ) (S - R) from
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) (S - R) from
       (monoExtSub (I := I) (M := M) g 0 2 4
-        (RicciDeTurckLowOrder.monoPerm σ) S R).symm]
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) S R).symm]
     calc
       (∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 4 6 j
             (monoExt (I := I) (M := M) g 0 2 4
-              (RicciDeTurckLowOrder.monoPerm σ) (S - R))‖ ^ 2) ≤
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) (S - R))‖ ^ 2) ≤
           (Module.finrank ℝ E : ℝ) ^ 4 *
             ∑ j ∈ Finset.range 3,
               ‖iteratedCovGrad (I := I) g 0 2 j (S - R)‖ ^ 2 :=
         monoExtJet (I := I) (M := M) g 0 2 4 2
-          (RicciDeTurckLowOrder.monoPerm σ) (S - R)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.monoPerm σ) (S - R)
       _ ≤ (Module.finrank ℝ E : ℝ) ^ 4 * D ^ 2 :=
         mul_le_mul_of_nonneg_left hSR (pow_nonneg (Nat.cast_nonneg _) 4)
       _ = (9 * D) ^ 2 := by rw [hfr3]; ring
@@ -1035,11 +1034,11 @@ theorem curvMono_h2_lip_uniform
       hPend hXdiff).trans (le_of_eq hr₂)
   have hmono :
       curvatureDecompositionMonomialCoeffField (I := I) (M := M) g gT
-            (ccTensorUnitValueSection (I := I) (M := M) g S)
-            (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g S) σ -
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection (I := I) (M := M) g S)
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection_contMDiff (I := I) (M := M) g S) σ -
           curvatureDecompositionMonomialCoeffField (I := I) (M := M) g gU
-            (ccTensorUnitValueSection (I := I) (M := M) g R)
-            (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g R) σ =
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection (I := I) (M := M) g R)
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection_contMDiff (I := I) (M := M) g R) σ =
         Q₁ + Q₂ := by
     dsimp only [Q₁, Q₂, X]
     exact monoSplit (I := I) (M := M) g gT gU S R σ
@@ -1075,12 +1074,12 @@ theorem curv_pair_h2_uniform
           (∑ j ∈ Finset.range 3,
             ‖iteratedCovGrad (I := I) g 4 2 j
               (curvatureDecompositionMonomialCoeffField (I := I) (M := M) g g
-                  (ccTensorUnitValueSection (I := I) (M := M) g S)
-                  (ccTensorUnitValueSection_contMDiff
+                  (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection (I := I) (M := M) g S)
+                  (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection_contMDiff
                     (I := I) (M := M) g S) σ -
                 curvatureDecompositionMonomialCoeffField (I := I) (M := M) g g
-                  (ccTensorUnitValueSection (I := I) (M := M) g R)
-                  (ccTensorUnitValueSection_contMDiff
+                  (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection (I := I) (M := M) g R)
+                  (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ccTensorUnitValueSection_contMDiff
                     (I := I) (M := M) g R) σ)‖ ^ 2) ≤ (C * D) ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, hlip⟩ :=
     curvMono_h2_lip_uniform (I := I) (M := M) hDim gBase hΛ
@@ -1103,6 +1102,6 @@ theorem curv_pair_h2_uniform
   simpa only [sub_self, zeroHs (I := I) (M := M) g, norm_zero,
     mul_zero, zero_add] using hraw
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients
 
 end

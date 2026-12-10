@@ -14,24 +14,24 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open DifferentialGeometry.Topology.Manifold (SmoothOrientation
   exists_subsequence_smoothOrientation_on_monotone_open_cover)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth
 
-private theorem finrank_threeSpace : Module.finrank ℝ ThreeSpace = 3 := by simp
+private theorem finrank_threeSpace : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
 
 private theorem nonempty_smoothOrientation_of_tangentOrientationSection {M : Type*}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (o : TangentOrientationSection M) :
     Nonempty (SmoothOrientation ThreeModel M) := by
   have h3 : Nonempty (DifferentialGeometry.ManifoldOrientation ThreeModel M 3) :=
@@ -44,7 +44,7 @@ private theorem nonempty_smoothOrientation_of_tangentOrientationSection {M : Typ
     ThreeModel O⟩
 
 private theorem nonempty_tangentOrientationSection_of_smoothOrientation {M : Type*}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (o : SmoothOrientation ThreeModel M) :
     Nonempty (TangentOrientationSection M) := by
   obtain ⟨O, -⟩ :=
@@ -97,11 +97,11 @@ theorem nonempty_tangentOrientationSection_of_pointedConvergence
       (SmoothOrientation ThreeModel (X.obj n).M) :=
     fun n => nonempty_smoothOrientation_of_tangentOrientationSection (o n)
   let S := fun n => Classical.choice (hS n)
-  let oV := fun k => DifferentialGeometry.PartialDiffeomorph.pullbackSmoothOrientation
+  let oV := fun k => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.pullbackSmoothOrientation
     (F.partialDiffeomorph (N k)) (hVF k (N k) le_rfl) (S (f (N k)))
   obtain ⟨-, -, O, -⟩ :=
     exists_subsequence_smoothOrientation_on_monotone_open_cover ThreeModel V hmono hcover hconn
       P.basepoint hbase oV
   exact nonempty_tangentOrientationSection_of_smoothOrientation O
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

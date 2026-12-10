@@ -5,8 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
 set_option autoImplicit false
 
@@ -14,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,11 +29,11 @@ theorem oneForm_eq_sum_inv_flat
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
+    (β : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
     β =
       ∑ p : Idx,
         (∑ q : Idx, gInv p q * β (fun _ : Fin 1 => basis q)) •
-          dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)) := by
+          dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)) := by
   apply cotangentToDualLinear_injective (I := I) (x := x)
   ext V
   have hsharp := cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv β
@@ -54,7 +53,7 @@ theorem oneForm_eq_sum_inv_flat
               (∑ q : Idx, gInv p q * cotangentToDual (I := I) β (basis q)) •
                 basis p) V := by
             rw [hsharp]
-  simpa [tangentFlatLinear_apply, cotangentToDual_apply, map_sum, Finset.sum_mul,
+  simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply, cotangentToDual_apply, map_sum, Finset.sum_mul,
     smul_eq_mul] using hpair
 
 theorem oneForm_apply_eq_sum_inv_flat
@@ -63,13 +62,13 @@ theorem oneForm_apply_eq_sum_inv_flat
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) g x basis gInv)
     (Rm13 : Tensor13At (I := I) (M := M) x)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+    (β : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (X Y Z : TangentSpace I x) :
     Rm13 β (vec3 X Y Z) =
       ∑ p : Idx,
         (∑ q : Idx, gInv p q * β (fun _ : Fin 1 => basis q)) *
           Rm13
-            (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+            (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
             (vec3 X Y Z) := by
   have hβ := oneForm_eq_sum_inv_flat (I := I) g basis gInv hinv β
   calc
@@ -78,14 +77,14 @@ theorem oneForm_apply_eq_sum_inv_flat
       Rm13
         (∑ p : Idx,
           (∑ q : Idx, gInv p q * β (fun _ : Fin 1 => basis q)) •
-            dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+            dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
         (vec3 X Y Z) :=
           congrArg (fun γ => Rm13 γ (vec3 X Y Z)) hβ
     _ =
       ∑ p : Idx,
         (∑ q : Idx, gInv p q * β (fun _ : Fin 1 => basis q)) *
           Rm13
-            (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+            (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
             (vec3 X Y Z) := by
           rw [_root_.map_sum Rm13]
           rw [tensor0SSpace_sum_apply]
@@ -672,7 +671,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
                 oneFormAtSlot0S (I := I) A (vec2 (basis b) (basis l)) 0
                   (fun _ : Fin 1 => basis q)) *
             Rm13 x
-              (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+              (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
               (vec3 (basis k) (basis a) (basis b)) := by
             exact oneForm_apply_eq_sum_inv_flat
               (I := I) g basis gInv hinv (Rm13 x)
@@ -714,7 +713,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
                 oneFormAtSlot0S (I := I) A (vec2 (basis b) (basis l)) 1
                   (fun _ : Fin 1 => basis q)) *
             Rm13 x
-              (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+              (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
               (vec3 (basis k) (basis a) (basis l)) := by
             exact oneForm_apply_eq_sum_inv_flat
               (I := I) g basis gInv hinv (Rm13 x)

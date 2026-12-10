@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Metric TopologicalSpace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -76,7 +76,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 variable {W : CompactCarrier.{u}}
   (d : PartialDiffeomorph sphereSignedCollarModel W.model
     (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
-  (hI : d.target ⊆ W.interior) {n : ℕ} (A : BoundaryTori W n)
+  (hI : d.target ⊆ W.interior) {n : ℕ} (A : Geometrization.GraphPresentation.BoundaryTori W n)
   (hA : W.model.boundary W.Carrier = A.image)
   (hav : ∀ i, Disjoint (A.collar i).target d.target)
   (E : ElementaryPresentation W) {j : Fin E.toTorus.pairing.count} {b : Bool}
@@ -135,7 +135,7 @@ theorem exists_boundedPlugCapBallChart (i : Fin 2) :
       P.target = boundedPlugCapBallMap d hs hI A hA hav E h hlin i ''
         Metric.ball 0 (5 / 2) ∧
       P.toFun = boundedPlugCapBallMap d hs hI A hA hav E h hlin i := by
-  apply DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
   · intro x
     exact boundedPlugCapBallMap_local d hs hI A hA hav E h hlin heq i x.val
       (mem_ball_zero_iff.mp x.property)

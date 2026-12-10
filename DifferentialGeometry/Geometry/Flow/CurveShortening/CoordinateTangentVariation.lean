@@ -11,11 +11,11 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -85,46 +85,46 @@ theorem physical_unitTangent_covariant_norm (c : ProductCurve M)
   let γ := fun x => c.physicalLift lambda x t
   let G := coverProductMetric (g t) 1 zero_lt_one
   let V := fun x => c.physicalField lambda (c.unitTangent g lambda) x t
-  have himm : DifferentialGeometry.Geometry.Curvature.velocity (I := I.prod 𝓘(ℝ, ℝ)) γ x ≠ 0 := by
+  have himm : DifferentialGeometry.Geometry.Curve.Curvature.velocity (I := I.prod 𝓘(ℝ, ℝ)) γ x ≠ 0 := by
     intro hzero
-    have hspeedG : DifferentialGeometry.Geometry.Curvature.speed G γ x = 0 := by
-      simp only [DifferentialGeometry.Geometry.Curvature.speed, hzero,
+    have hspeedG : DifferentialGeometry.Geometry.Curve.Curvature.speed G γ x = 0 := by
+      simp only [DifferentialGeometry.Geometry.Curve.Curvature.speed, hzero,
         map_zero, Real.sqrt_zero]
     have hspeedc : 0 < c.speed g lambda x t := c.speed_pos_of_immersedOn g lambda hlambda hi x t ht
-    have hsp : DifferentialGeometry.Geometry.Curvature.speed G γ x = c.speed g lambda x t := by
-      dsimp only [γ, G, DifferentialGeometry.Geometry.Curvature.speed,
-        DifferentialGeometry.Geometry.Curvature.velocity]
+    have hsp : DifferentialGeometry.Geometry.Curve.Curvature.speed G γ x = c.speed g lambda x t := by
+      dsimp only [γ, G, DifferentialGeometry.Geometry.Curve.Curvature.speed,
+        DifferentialGeometry.Geometry.Curve.Curvature.velocity]
       exact c.physicalLift_speed g lambda hlambda.ne' hc x t ht
     linarith
-  have hV : (fun y => DifferentialGeometry.Geometry.Curvature.unitTangent G γ y) = V := by
+  have hV : (fun y => DifferentialGeometry.Geometry.Curve.Curvature.unitTangent G γ y) = V := by
     funext y
-    dsimp only [γ, G, V, DifferentialGeometry.Geometry.Curvature.unitTangent,
-      DifferentialGeometry.Geometry.Curvature.speed,
-      DifferentialGeometry.Geometry.Curvature.velocity]
+    dsimp only [γ, G, V, DifferentialGeometry.Geometry.Curve.Curvature.unitTangent,
+      DifferentialGeometry.Geometry.Curve.Curvature.speed,
+      DifferentialGeometry.Geometry.Curve.Curvature.velocity]
     exact c.physicalLift_unitTangent g lambda hlambda.ne' hc t ht y
   have hcurvVector :
-      DifferentialGeometry.Geometry.Curvature.curvatureVector G γ x =
+      DifferentialGeometry.Geometry.Curve.Curvature.curvatureVector G γ x =
         c.physicalField lambda (c.curvatureVector g lambda) x t := by
-    rw [DifferentialGeometry.Geometry.Curvature.curvatureVector, hV]
+    rw [DifferentialGeometry.Geometry.Curve.Curvature.curvatureVector, hV]
     have hDs := c.physicalLift_Ds g lambda hlambda hc t ht (c.unitTangent g lambda)
       (c.cover_unitTangent_contMDiff g lambda hlambda hc hi t ht) x
     rw [show (fun z => c.physicalLift lambda z t) = γ from rfl,
       show (fun z => c.physicalField lambda (c.unitTangent g lambda) z t) = V from rfl] at hDs
     dsimp only [γ, G, CurveMap.curvatureVector, CurveMap.Ds,
-      DifferentialGeometry.Geometry.Curvature.speed,
-      DifferentialGeometry.Geometry.Curvature.velocity]
+      DifferentialGeometry.Geometry.Curve.Curvature.speed,
+      DifferentialGeometry.Geometry.Curve.Curvature.velocity]
     exact hDs
-  have hcurv : DifferentialGeometry.Geometry.Curvature.curvature G γ x =
+  have hcurv : DifferentialGeometry.Geometry.Curve.Curvature.curvature G γ x =
       c.curvature g lambda x t := by
-    rw [DifferentialGeometry.Geometry.Curvature.curvature, hcurvVector,
+    rw [DifferentialGeometry.Geometry.Curve.Curvature.curvature, hcurvVector,
       c.physicalField_normSq]
     rfl
-  have hspeed : DifferentialGeometry.Geometry.Curvature.speed G γ x = c.speed g lambda x t := by
-    dsimp only [γ, G, DifferentialGeometry.Geometry.Curvature.speed,
-      DifferentialGeometry.Geometry.Curvature.velocity]
+  have hspeed : DifferentialGeometry.Geometry.Curve.Curvature.speed G γ x = c.speed g lambda x t := by
+    dsimp only [γ, G, DifferentialGeometry.Geometry.Curve.Curvature.speed,
+      DifferentialGeometry.Geometry.Curve.Curvature.velocity]
     exact c.physicalLift_speed g lambda hlambda.ne' hc x t ht
   have hgen :=
-    DifferentialGeometry.Geometry.Curvature.norm_covDerivAlong_unitTangent_eq_curvature_mul_speed
+    DifferentialGeometry.Geometry.Curve.Curvature.norm_covDerivAlong_unitTangent_eq_curvature_mul_speed
       (g := G) (γ := γ) himm
   rw [hV, hcurv, hspeed] at hgen
   exact hgen
@@ -156,7 +156,7 @@ theorem integral_norm_deriv_normalize_physical_unitTangent_le (c : ProductCurve 
   let G := coverProductMetric (g t) 1 zero_lt_one
   let V := fun x => c.physicalField lambda (c.unitTangent g lambda) x t
   have hV := physical_unitTangent_contMDiff c g lambda hlambda hc hi t ht
-  have h := DifferentialGeometry.Geometry.Riemannian.Variation.integral_norm_deriv_normalize_chartRepAtBase_le
+  have h := DifferentialGeometry.Geometry.Comparison.Variation.Curve.integral_norm_deriv_normalize_chartRepAtBase_le
     G A β hpq hC hK (fun x _ => (hV x).of_le (by simp)) hβ
     (fun x _ => physical_unitTangent_inner_self c g lambda hlambda hc hi t ht x) hlower hupper hΓ
   have hcov : (fun x => Real.sqrt (G.inner (γ x) (covDerivAlong G γ V x) (covDerivAlong G γ V x))) =
@@ -169,4 +169,4 @@ theorem integral_norm_deriv_normalize_physical_unitTangent_le (c : ProductCurve 
   rw [hcov, hspeed] at h
   exact h
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

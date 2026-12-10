@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -23,12 +22,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
 private local instance : MeasurableSpace M := borel M
@@ -43,12 +38,12 @@ theorem perModeConvolution_allOrder_timeDeriv_spectralMass_le (hT : 0 ≤ T)
     (hforcing_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
       ∃ B : TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
-          tensorSobolevWeight (I := I) (M := M) i τ *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (f i) t) ^ 2 ≤ B i) :
     ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
       ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
-          tensorSobolevWeight (I := I) (M := M) i σ *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k
                 (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i)) t) ^ 2
             ≤ Cmaj i := by
@@ -56,9 +51,9 @@ theorem perModeConvolution_allOrder_timeDeriv_spectralMass_le (hT : 0 ≤ T)
   exact (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.perModeConvolution_iteratedDeriv_weightedMass
     (lam := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
     (hlam := fun i => tensor_lambda_nonneg (I := I) (M := M) i)
-    (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
+    (w := fun i σ => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
     (hw := fun i σ => tensorSobolevWeight_add_two (I := I) (M := M) i σ)
-    (hw0 := fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
+    (hw0 := fun i σ => Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
     hT k (fun i => (hf_smooth i).of_le (by exact_mod_cast le_top))
     (fun j _ σ hσ => hforcing_mass j σ hσ)).2 k (Nat.le_succ k) σ hσ
 

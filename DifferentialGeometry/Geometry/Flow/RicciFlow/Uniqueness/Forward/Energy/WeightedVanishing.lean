@@ -12,12 +12,11 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def)
 
-open MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open MeasureTheory Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -52,11 +51,11 @@ theorem metric_eq_of_weighted_energy_zero
       exact normSq0S_nonneg (g₁ t) x 2 _
     exact le_antisymm ((metricDiffSq_le_dens g₁ g₂ t x).trans_eq hx) hmnn
   have hcont : Continuous (fun x => metricDiffSq (I := I) (g₁ t) (g₂ t) x) :=
-    DifferentialGeometry.Tensor0SBundle.normSq0S_cont (I := I) (M := M) (g₁ t) (metricTensorField (g₁ t) - metricTensorField (g₂ t))
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_cont (I := I) (M := M) (g₁ t) (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (g₁ t) - DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (g₂ t))
   have hpoint : ∀ x : M, metricDiffSq (I := I) (g₁ t) (g₂ t) x = 0 := by
     let : (riemannianMeasureFamily (I := I) g₁ t).IsOpenPosMeasure := by
       rw [riemannianMeasureFamily_def]
-      exact riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ t)
+      exact Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ t)
     apply DifferentialGeometry.Analysis.Integration.Measure.eq_zero_of_integral_mul_pos_weight_eq_zero
       (μ := riemannianMeasureFamily (I := I) g₁ t)
       (ρ := fun _ => (1 : ℝ))
@@ -76,9 +75,9 @@ theorem metric_eq_of_weighted_energy_zero
     rw [← metricDiffSq_def]
     exact hpoint x
   have h0 := (normSq0S_eq_zero_iff (g₁ t) x 2 _).mp hx
-  have hval := congrArg (fun A : Tensor0SSpace 2 I x =>
+  have hval := congrArg (fun A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x =>
     A (fun i : Fin 2 => if i = 0 then X else Y)) h0
-  simp only [metricDiffAt_apply, Tensor0SSpace.zero_apply] at hval
+  simp only [metricDiffAt_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.zero_apply] at hval
   norm_num at hval
   linarith [hval]
 

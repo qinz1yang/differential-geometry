@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Re
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -14,8 +13,8 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
@@ -84,7 +83,7 @@ omit [SigmaCompactSpace M] in
 private lemma metricCovDerivNorm_eq_sum_sq_on_neighborhood
     (q : Nat) (h gRef : SmoothRiemannianMetric I M) (z₀ : M) {z : M}
     (hz : z ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) z₀) :
-    metricCovDerivNorm (I := I) q h gRef z =
+    Bounds.metricCovDerivNorm (I := I) q h gRef z =
       Real.sqrt (∑ slots : Fin (q + 2) -> Fin (Module.finrank Real E),
         (metricCovDeriv (I := I) h gRef q z
             (fun a : Fin (q + 2) =>
@@ -98,23 +97,23 @@ private lemma metricCovDerivNorm_eq_sum_sq_on_neighborhood
     rw [orthoFrameBasis_apply, orthoFrameBasis_apply]
     exact smoothOrthoFrame_orthonormal (I := I) (M := M) gRef z₀ hz i j
   have hinv :
-      Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) gRef z
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) gRef z
         (orthoFrameBasis (I := I) gRef z₀ hz)
-        (Tensor0SBundle.identityInvMetric
+        (TensorInner.Tensor0S.Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real E))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) gRef
+    have h' := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) gRef
       (orthoFrameBasis (I := I) gRef z₀ hz) hON
     intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric]
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric]
       using h' i j
-  rw [metricCovDerivNorm,
-    Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) (M := M) gRef z (q + 2)
+  rw [Bounds.metricCovDerivNorm,
+    TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) (M := M) gRef z (q + 2)
       (orthoFrameBasis (I := I) gRef z₀ hz) hinv]
   congr 1
   apply Finset.sum_congr rfl
   intro slots _
   congr 1
-  rw [Tensor0SBundle.component0S_apply]
+  rw [TensorField.Coordinates.component0S_apply]
   congr 1
   funext a
   rw [orthoFrameBasis_apply]
@@ -123,7 +122,7 @@ omit [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem metricCovDerivNorm_continuousAt
     (q : Nat) (h gRef : SmoothRiemannianMetric I M) (z₀ : M) :
-    ContinuousAt (fun z : M => metricCovDerivNorm (I := I) q h gRef z) z₀ := by
+    ContinuousAt (fun z : M => Bounds.metricCovDerivNorm (I := I) q h gRef z) z₀ := by
   classical
   have hnbhd : smoothOrthoFrameNeighborhood (I := I) (M := M) z₀ ∈ nhds z₀ :=
     smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) z₀
@@ -143,7 +142,7 @@ theorem metricCovDerivNorm_continuousAt
         (fun z : M => metricCovDeriv (I := I) h gRef q z
           (fun a : Fin (q + 2) => smoothOrthoFrame (I := I) gRef z₀ (slots a) z)) z := by
       intro z
-      have hEval := Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+      have hEval := TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s := q + 2)
         (metricCovDeriv (I := I) h gRef q)
         (fun a : Fin (q + 2) => orthoFrameSection (I := I) gRef z₀ (slots a)) z
@@ -161,7 +160,7 @@ theorem metricCovDerivNorm_continuousAt
     continuous_finsetSum _ (fun slots _ => (hcomp_cont slots).pow 2)
   have hg_cont : Continuous g := by
     rw [hg_def]; exact Real.continuous_sqrt.comp hsum_cont
-  have heq : (fun z : M => metricCovDerivNorm (I := I) q h gRef z) =ᶠ[nhds z₀] g := by
+  have heq : (fun z : M => Bounds.metricCovDerivNorm (I := I) q h gRef z) =ᶠ[nhds z₀] g := by
     filter_upwards [hnbhd] with z hz
     exact metricCovDerivNorm_eq_sum_sq_on_neighborhood (I := I) q h gRef z₀ hz
   exact (hg_cont.continuousAt).congr heq.symm
@@ -170,7 +169,7 @@ omit [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem metricCovDerivNorm_le_of_isCompact
     (q : Nat) (h gRef : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) :
-    ∃ C : Real, ∀ z : M, z ∈ K -> metricCovDerivNorm (I := I) q h gRef z <= C := by
+    ∃ C : Real, ∀ z : M, z ∈ K -> Bounds.metricCovDerivNorm (I := I) q h gRef z <= C := by
   obtain ⟨C, hC⟩ := (hK.image
     (continuous_iff_continuousAt.mpr
       (fun z₀ => metricCovDerivNorm_continuousAt (I := I) q h gRef z₀))).bddAbove
@@ -214,8 +213,8 @@ theorem metricCovDeriv_eq_of_eqOn
     (a : Nat) (x : U) (slots : Fin (a + 2) -> TangentSpace I x) :
     metricCovDeriv (I := I) h₁ gRef a (x : M) slots =
       metricCovDeriv (I := I) h₂ gRef a (x : M) slots := by
-  rw [← metricCovDeriv_restrictOpen_apply (I := I) h₁ gRef U a x slots,
-    ← metricCovDeriv_restrictOpen_apply (I := I) h₂ gRef U a x slots,
+  rw [← DerivativeNorm.Restriction.metricCovDeriv_restrictOpen_apply (I := I) h₁ gRef U a x slots,
+    ← DerivativeNorm.Restriction.metricCovDeriv_restrictOpen_apply (I := I) h₂ gRef U a x slots,
     restrictOpen_eq_of_eqOn (I := I) h₁ h₂ U hUeq]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -226,12 +225,12 @@ theorem metricCovDerivNorm_eq_of_eqOn
     (hUeq : ∀ x : M, x ∈ U -> ∀ v w : TangentSpace I x,
       h₁.inner x v w = h₂.inner x v w)
     (q : Nat) {z : M} (hz : z ∈ U) :
-    metricCovDerivNorm (I := I) q h₁ gRef z =
-      metricCovDerivNorm (I := I) q h₂ gRef z := by
+    Bounds.metricCovDerivNorm (I := I) q h₁ gRef z =
+      Bounds.metricCovDerivNorm (I := I) q h₂ gRef z := by
   have hcov : metricCovDeriv (I := I) h₁ gRef q z = metricCovDeriv (I := I) h₂ gRef q z := by
     ext slots
     exact metricCovDeriv_eq_of_eqOn (I := I) h₁ h₂ gRef U hUeq q ⟨z, hz⟩ slots
-  rw [metricCovDerivNorm, metricCovDerivNorm, hcov]
+  rw [Bounds.metricCovDerivNorm, Bounds.metricCovDerivNorm, hcov]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm

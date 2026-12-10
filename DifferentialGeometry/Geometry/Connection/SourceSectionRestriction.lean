@@ -25,7 +25,7 @@ theorem sourceSectionCovariantDerivative_parameter_slice
   have hline : (fun r : ℝ => (t, z) + r • (0, v)) = (fun r => (t, z + r • v)) := by
     funext r
     ext <;> simp
-  change Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong g
+  change Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong g
     (F ∘ (fun r : ℝ => (t, z) + r • (0, v)))
     (fun r => W ((fun r : ℝ => (t, z) + r • (0, v)) r)) 0 = _
   rw [hline]
@@ -36,7 +36,7 @@ theorem sourceSectionCovariantDerivative_congr
     {W Z : ∀ q, TangentSpace 𝓘(ℝ, E) (U q)} {z : A}
     (h : ∀ᶠ q in 𝓝 z, W q = Z q) (v : A) :
     sourceSectionCovariantDerivative g U W z v = sourceSectionCovariantDerivative g U Z z v := by
-  apply Geometry.Riemannian.Variation.covDerivAlong_congr_of_eventuallyEq
+  apply Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq
   have hl : Tendsto (fun r : ℝ => z + r • v) (𝓝 0) (𝓝 z) := by
     have hc : Continuous (fun r : ℝ => z + r • v) :=
       continuous_const.add (continuous_id.smul continuous_const)

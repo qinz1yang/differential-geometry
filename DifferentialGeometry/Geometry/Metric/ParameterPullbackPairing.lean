@@ -9,7 +9,6 @@ public section
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -18,15 +17,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem contMDiffWithinAt_parameterPullbackPairing
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {B : Type*} [TopologicalSpace B] {J : ModelWithCorners ℝ F B}
     {X : Type*} [TopologicalSpace X] [ChartedSpace B X]
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ} (hT : IsOpen T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × M => Φ p.1 p.2) (T ×ˢ univ))
@@ -40,7 +39,7 @@ theorem contMDiffWithinAt_parameterPullbackPairing
     (hZ : ContMDiffWithinAt J (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun q => TotalSpace.mk' E (U q) (Z q)) s x) :
     ContMDiffWithinAt J 𝓘(ℝ, ℝ) ∞
-      (fun q => (Diffeomorph.pullbackMetric (G (τ q)) (Φ (τ q))).inner (U q) (W q) (Z q)) s x := by
+      (fun q => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G (τ q)) (Φ (τ q))).inner (U q) (W q) (Z q)) s x := by
   have hbase := ((hΦ _ ⟨ht, mem_univ _⟩).contMDiffAt
     ((hT.prod isOpen_univ).mem_nhds ⟨ht, mem_univ _⟩)).comp_contMDiffWithinAt x (hτ.prodMk hU)
   have htan := contMDiffOn_parameter_tangentMap hT hΦ
@@ -51,7 +50,7 @@ theorem contMDiffWithinAt_parameterPullbackPairing
   have h := contMDiffWithinAt_metricFamilySectionPairing hG hτ hbase hreg hw hz
   convert h using 1
   ext q
-  exact Diffeomorph.pullbackMetric_inner (G (τ q)) (Φ (τ q)) (U q) (W q) (Z q)
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (G (τ q)) (Φ (τ q)) (U q) (W q) (Z q)
 
 end DifferentialGeometry.Geometry
 
@@ -62,7 +61,6 @@ section
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -71,15 +69,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem contMDiffWithinAt_parameterPullbackPairing_of_uniqueDiffOn
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {B : Type*} [TopologicalSpace B] {J : ModelWithCorners ℝ F B}
     {X : Type*} [TopologicalSpace X] [ChartedSpace B X]
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ} (hT : UniqueDiffOn ℝ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × M => Φ p.1 p.2) (T ×ˢ univ))
@@ -93,7 +91,7 @@ theorem contMDiffWithinAt_parameterPullbackPairing_of_uniqueDiffOn
     (hZ : ContMDiffWithinAt J (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun q => TotalSpace.mk' E (U q) (Z q)) s x) :
     ContMDiffWithinAt J 𝓘(ℝ, ℝ) ∞
-      (fun q => (Diffeomorph.pullbackMetric (G (τ q)) (Φ (τ q))).inner (U q) (W q) (Z q)) s x := by
+      (fun q => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G (τ q)) (Φ (τ q))).inner (U q) (W q) (Z q)) s x := by
   have hbase := (hΦ _ ⟨ht, mem_univ _⟩).comp x (hτ.prodMk hU)
     (fun q hq => ⟨hτT hq, trivial⟩)
   have htan := contMDiffOn_parameter_tangentMap_of_uniqueDiffOn hT hΦ
@@ -106,7 +104,7 @@ theorem contMDiffWithinAt_parameterPullbackPairing_of_uniqueDiffOn
   have h := contMDiffWithinAt_metricFamilySectionPairing hG hτ hbase hreg hw hz
   convert h using 1
   ext q
-  exact Diffeomorph.pullbackMetric_inner (G (τ q)) (Φ (τ q)) (U q) (W q) (Z q)
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (G (τ q)) (Φ (τ q)) (U q) (W q) (Z q)
 
 end DifferentialGeometry.Geometry
 

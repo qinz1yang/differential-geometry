@@ -127,10 +127,10 @@ noncomputable section
 
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def triangleSet : Set ℂ :=
-  {w | 0 < w.im ∧ 0 ≤ w.re ∧ w.re ≤ 1 / 2 ∧ 0 ≤ wallTwo w.re w.im}
+  {w | 0 < w.im ∧ 0 ≤ w.re ∧ w.re ≤ 1 / 2 ∧ 0 ≤ PantsBridges.wallTwo w.re w.im}
 
 def foldPantsUpper : Set ℂ := {u | planarFunction 3 u < 0 ∧ 0 < u.im}
 
@@ -157,13 +157,13 @@ theorem coe_mem_triangleSet_iff (z : UpperHalfPlane) :
       exact this
 
 theorem norm_sub_foldCenter_sq (w : ℂ) :
-    ‖w - foldCenter‖ ^ 2 = (w.re - 1 / 4) ^ 2 + (w.im - 37 / 100) ^ 2 := by
+    ‖w - PantsCornerMaps.foldCenter‖ ^ 2 = (w.re - 1 / 4) ^ 2 + (w.im - 37 / 100) ^ 2 := by
   rw [Complex.sq_norm, Complex.normSq_apply]
-  simp [foldCenter]
+  simp [PantsCornerMaps.foldCenter]
   ring
 
 theorem one_tenth_lt_norm_iff (w : ℂ) :
-    1 / 10 < ‖w - foldCenter‖ ↔ 1 / 100 < (w.re - 1 / 4) ^ 2 + (w.im - 37 / 100) ^ 2 := by
+    1 / 10 < ‖w - PantsCornerMaps.foldCenter‖ ↔ 1 / 100 < (w.re - 1 / 4) ^ 2 + (w.im - 37 / 100) ^ 2 := by
   rw [← norm_sub_foldCenter_sq, show (1 / 100 : ℝ) = (1 / 10) ^ 2 by norm_num]
   exact (sq_lt_sq₀ (by norm_num) (norm_nonneg _)).symm
 
@@ -203,18 +203,18 @@ private theorem eq_re_add_im (w : ℂ) : w = (w.re : ℂ) + (w.im : ℂ) * Compl
   (Complex.re_add_im w).symm
 
 theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
-    (hout : 1 / 10 < ‖z - foldCenter‖) {Y : ℝ} (hY1 : 1 ≤ Y) (hYz : z.im ≤ Y) :
+    (hout : 1 / 10 < ‖z - PantsCornerMaps.foldCenter‖) {Y : ℝ} (hY1 : 1 ≤ Y) (hYz : z.im ≤ Y) :
     ∃ P : Set ℂ, IsPreconnected P ∧ z ∈ P ∧
       ((1 / 4 : ℝ) : ℂ) + (Y : ℂ) * Complex.I ∈ P ∧ P ⊆ triangleSet ∧
-        ∀ w ∈ P, 1 / 10 < ‖w - foldCenter‖ := by
+        ∀ w ∈ P, 1 / 10 < ‖w - PantsCornerMaps.foldCenter‖ := by
   obtain ⟨hy, hx0, hx1, hw⟩ := hz
   rw [one_tenth_lt_norm_iff] at hout
-  unfold wallTwo at hw
+  unfold PantsBridges.wallTwo at hw
   have htop : ∀ w : ℂ, w.im = Y → 0 ≤ w.re → w.re ≤ 1 / 2 →
-      w ∈ triangleSet ∧ 1 / 10 < ‖w - foldCenter‖ := by
+      w ∈ triangleSet ∧ 1 / 10 < ‖w - PantsCornerMaps.foldCenter‖ := by
     intro w hwY h0 h1
     refine ⟨⟨by rw [hwY]; linarith, h0, h1, ?_⟩, ?_⟩
-    · unfold wallTwo
+    · unfold PantsBridges.wallTwo
       rw [hwY]
       nlinarith only [hY1, sq_nonneg (w.re - 1 / 4)]
     · rw [one_tenth_lt_norm_iff, hwY]
@@ -228,7 +228,7 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
     · rintro w (hwv | hwh)
       · obtain ⟨hre, h1, h2⟩ := mem_vSeg hwv
         refine ⟨by linarith, by rw [hre]; exact hx0, by rw [hre]; exact hx1, ?_⟩
-        unfold wallTwo
+        unfold PantsBridges.wallTwo
         rw [hre]
         nlinarith only [hw, hy, h1]
       · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
@@ -255,12 +255,12 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
           rw [min_eq_right hx0] at h1
           rw [max_eq_left hx0] at h2
           refine ⟨by rw [him]; exact hy, h1, by linarith, ?_⟩
-          unfold wallTwo
+          unfold PantsBridges.wallTwo
           rw [him]
           nlinarith only [hw, h2, hzr]
         · obtain ⟨hre, h1, h2⟩ := mem_vSeg hwv
           refine ⟨by linarith, by rw [hre], by rw [hre]; norm_num, ?_⟩
-          unfold wallTwo
+          unfold PantsBridges.wallTwo
           rw [hre]
           nlinarith only [sq_nonneg w.im]
         · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
@@ -289,12 +289,12 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
           rw [min_eq_left hx1] at h1
           rw [max_eq_right hx1] at h2
           refine ⟨by rw [him]; exact hy, by linarith, h2, ?_⟩
-          unfold wallTwo
+          unfold PantsBridges.wallTwo
           rw [him]
           nlinarith only [hw, h1, hzr]
         · obtain ⟨hre, h1, h2⟩ := mem_vSeg hwv
           refine ⟨by linarith, by rw [hre]; norm_num, by rw [hre], ?_⟩
-          unfold wallTwo
+          unfold PantsBridges.wallTwo
           rw [hre]
           nlinarith only [sq_nonneg w.im]
         · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
@@ -501,4 +501,4 @@ theorem isPreconnected_foldPantsUpper : IsPreconnected foldPantsUpper := by
       · exact arcSet_subset hw
     · exact Complex.re_add_im u
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

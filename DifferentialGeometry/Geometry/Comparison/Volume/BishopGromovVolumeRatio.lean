@@ -11,8 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Comparison
@@ -48,7 +48,7 @@ theorem exists_riemannianVolumeMeasure_ball_ge_of_rm_le :
       exact hRm y hy
     have hsq : Real.sqrt (normSq0S g y 4 (metricRm04At g y)) ≤ (R ^ 2)⁻¹ :=
       (Real.sqrt_le_sqrt hN4).trans_eq (Real.sqrt_sq (by positivity))
-    have hlow := DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm
+    have hlow := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm
       (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) g hsq v
     have hinner : 0 ≤ g.inner y v v := by
       rcases eq_or_ne v 0 with hv | hv
@@ -63,7 +63,7 @@ theorem exists_riemannianVolumeMeasure_ball_ge_of_rm_le :
       norm_num
     exact (mul_le_mul_of_nonneg_right hcoef hinner).trans hlow
   have hmain :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_ratio_ge_of_ricci_lower
+    DifferentialGeometry.Geometry.Comparison.Volume.Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_lower
       g (RiemannianMetricComplete.of_compact g) p (q := 3 / R) (by positivity) hr hrR hRic
   have hc : Real.exp (-(3 / R * ((Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - 1 : ℕ) : ℝ) * R)) *
       (r / (2 * R)) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =

@@ -23,42 +23,41 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
-  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {δn : ℝ} {n : ℕ} {B : Collapse.NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-  {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
+  {S : Collapse.BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {DP : Collapse.BoundaryAugmentedPlaneModel S (Collapse.actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryStageChainWithBounds
 
-variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+variable (C : Collapse.BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_boundaryBases_with_wholeFiberSpec_and_edgeParent (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.exists_boundaryBases_with_wholeFiberSpec_and_edgeParent (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) (hn : 32 * (1000000 * Δ) ≤ (n : ℝ))
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) :
-    ∃ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs ∧
+    ∃ Bs : Collapse.Bases C.toChain, Collapse.BoundarySmoothWholeFiberSpec C.toChain Bs ∧
       Bs.edgeParent = C.edgeParentSetNearFourDelta := by
   have hσ : σc ≤ 1 / 4 := by linarith
   have hc' : c 2 < 1 / 1000 := by linarith
@@ -79,7 +78,7 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 include C in
-theorem exists_boundaryDecomposition_with_geometricExports_and_edgeParent_in_interior
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.exists_boundaryDecomposition_with_geometricExports_and_edgeParent_in_interior
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -91,19 +90,19 @@ theorem exists_boundaryDecomposition_with_geometricExports_and_edgeParent_in_int
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
-    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (Collapse.edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ Collapse.edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ Collapse.edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
-      BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
+    (hrim : ∀ Bs : Collapse.Bases C.toChain, Collapse.BoundarySmoothWholeFiberSpec C.toChain Bs →
+      Collapse.BoundaryZeroDomains C.toChain Bs → ∀ Kc : Collapse.CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
-          frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
+          frontier Kc.M₂ \ Collapse.relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder) :
-    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
-      BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
+    ∃ dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain,
+      Collapse.BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
         dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier) := by
   have hn' : 1140 * Δ ≤ 35 * (n : ℝ) := by linarith
   have hβ2' : β 2 < 1 / 1000000 := by linarith
@@ -118,12 +117,12 @@ theorem exists_boundaryDecomposition_with_geometricExports_and_edgeParent_in_int
     Kc.remainder_subset_source Z (by linarith) hΛ hμ hσc hσs hσs1 (by linarith) hLΛ
   obtain ⟨hV, hF, hsat⟩ := hrim Bs WF Z Kc
   have hG6 := Kc.pieces_of_rest er hX1 hV hF hsat
-  have hG6c : CircleBaseCorners Kc := by
+  have hG6c : Collapse.CircleBaseCorners Kc := by
     obtain ⟨hrem, hRPeq, -, hsat', -⟩ := hG6
     exact C.circleBaseCorners WF Z hrd hrd4 hrdc hprem hθ Kc er hrem hsat' hRPeq.subset
       (Kc.isClosed_edgePiece Z hΔ hΛ hμ hτ hσc hn' hT hσs hσs1 hb hs hβ2' hσL hbη h3b hbH
         hLΛ hμΔ)
-  let dec : BoundaryDecompositionSourceBufferedFive C.toChain :=
+  let dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain :=
     { bases := Bs, fibres := WF, zero := Z, slim := Kc, edge := er }
   refine ⟨dec, C.boundaryGeometricExportsWithCircleBaseCorners_of_rows dec hεr hrd hrd4 hrdc hprem hθ hΔ hΛ hμ
     hτ hσc hn' hT hσs hσs1 hb hs hβ2' hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hγ34 hC her hG6 hG6c, ?_⟩
@@ -133,7 +132,7 @@ theorem exists_boundaryDecomposition_with_geometricExports_and_edgeParent_in_int
 
 end Producer
 
-theorem boundary_rows_of_decomposition
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.boundary_rows_of_decomposition
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -145,22 +144,22 @@ theorem boundary_rows_of_decomposition
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
-    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (Collapse.edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ Collapse.edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ Collapse.edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
-      BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
+    (hrim : ∀ Bs : Collapse.Bases C.toChain, Collapse.BoundarySmoothWholeFiberSpec C.toChain Bs →
+      Collapse.BoundaryZeroDomains C.toChain Bs → ∀ Kc : Collapse.CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
-          frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
+          frontier Kc.M₂ \ Collapse.relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder) :
-    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
-      BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
-      ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+    ∃ dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain,
+      Collapse.BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
+      ∃ Et : Geometrization.GraphPresentation.BoundaryTori W S.boundaryCollar.cusp.count,
         (∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) ∧
-        ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw := by
+        ∃ Rw : Rows W Et, Collapse.BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw := by
   obtain ⟨dec, geom, hint⟩ := C.exists_boundaryDecomposition_with_geometricExports_and_edgeParent_in_interior hβ2 hγ
     hd hK hn hμ hτ hσc hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs
     hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim
@@ -170,7 +169,7 @@ theorem boundary_rows_of_decomposition
         hrdc hprem hθ)
   exact ⟨dec, geom, Et, hEt, Rw, L⟩
 
-theorem boundary_graph_presentation_of_decomposition
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.boundary_graph_presentation_of_decomposition
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -182,26 +181,26 @@ theorem boundary_graph_presentation_of_decomposition
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
-    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (Collapse.edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ Collapse.edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ Collapse.edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
-      BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
+    (hrim : ∀ Bs : Collapse.Bases C.toChain, Collapse.BoundarySmoothWholeFiberSpec C.toChain Bs →
+      Collapse.BoundaryZeroDomains C.toChain Bs → ∀ Kc : Collapse.CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
-          frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
+          frontier Kc.M₂ \ Collapse.relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder) :
-    ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori W S.boundaryCollar.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i := by
   obtain ⟨-, -, Et, hEt, Rw, -⟩ := C.boundary_rows_of_decomposition hβ2 hγ hd hK
     hn hμ hτ hσc hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb
     hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim
-  exact boundary_graphPresentation_of_rows S Rw hEt
+  exact Collapse.boundary_graphPresentation_of_rows S Rw hEt
 
-theorem boundary_certificate_of_decomposition
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStageChainWithBounds.boundary_certificate_of_decomposition
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -213,22 +212,22 @@ theorem boundary_certificate_of_decomposition
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
-    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (Collapse.edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ Collapse.edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ Collapse.edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
-      BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
+    (hrim : ∀ Bs : Collapse.Bases C.toChain, Collapse.BoundarySmoothWholeFiberSpec C.toChain Bs →
+      Collapse.BoundaryZeroDomains C.toChain Bs → ∀ Kc : Collapse.CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
-          frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
+          frontier Kc.M₂ \ Collapse.relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder) :
-    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
-      BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
-      ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+    ∃ dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain,
+      Collapse.BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
+      ∃ Et : Geometrization.GraphPresentation.BoundaryTori W S.boundaryCollar.cusp.count,
         (∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) ∧
-        ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw ∧
+        ∃ Rw : Rows W Et, Collapse.BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw ∧
           Nonempty (StrongCertificate W Et) := by
   obtain ⟨dec, geom, Et, hEt, Rw, L⟩ := C.boundary_rows_of_decomposition hβ2 hγ hd
     hK hn hμ hτ hσc hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1
@@ -237,4 +236,4 @@ theorem boundary_certificate_of_decomposition
 
 end BoundaryStageChainWithBounds
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

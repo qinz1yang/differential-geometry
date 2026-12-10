@@ -26,7 +26,7 @@ theorem hamilton_trace_from_quadratic_nonneg
     (hRLast : ∀ a b c d, R a b c d = -R a b d c)
     (hRPair : ∀ a b c d, R a b c d = R c d a b) :
     0 ≤ (∑ a, M a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by
+      ∑ a, ∑ b, Analysis.Spectral.ricciContraction R a b * v a * v b := by
   classical
   apply hamilton_trace_from_block_nonneg R P M v dR
   · intro r

@@ -54,8 +54,7 @@ set_option autoImplicit false
 
 open Bornology Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -70,10 +69,10 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lMinVec_ray_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (Z : TangentSpace I x) (tau : ℝ)
@@ -125,7 +124,7 @@ theorem exists_lMinVec_ray_of_rm
 omit [NeZero (Module.finrank ℝ E)]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem original_ray_prefix_action_bound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ)
     (x : M) (Z : TangentSpace I x) (b B R A : ℝ)
     (hb : 0 < b) (hbB : b ≤ B) (hBR : B ≤ R)
@@ -192,7 +191,7 @@ private theorem original_ray_prefix_action_bound
   linarith only [hact, hadd, htailUniform]
 
 theorem lCut_alt_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (Z : TangentSpace I x) (tau rho : ℝ)
@@ -446,7 +445,7 @@ theorem lCut_alt_of_rm
   exact ((hWne (phi n)) (congrArg Prod.fst hpairEq)).elim
 
 theorem lCut_split_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau rho : ℝ) (htr : tau < rho)

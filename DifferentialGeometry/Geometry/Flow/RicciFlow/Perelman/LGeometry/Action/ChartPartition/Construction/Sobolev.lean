@@ -12,18 +12,17 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [RegularSpace M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_timeH1_chart_partition_of_intervalIntegrable_lRegularizedLagrangian
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (alpha : ℝ → M)
     (hAC : let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace;
@@ -61,18 +60,17 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_timeH1_chart_partition_of_absolutelyContinuousOnInterval
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (alpha : ℝ → M)
     (hAC : Manifold.absolutelyContinuousOnInterval I alpha a b)

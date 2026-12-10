@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -69,7 +69,7 @@ variable {W : CompactCarrier.{u}}
   (hs : ∀ j, (c j).source = sphereSignedCollarSource)
   (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
   (hI : ∀ j, (c j).target ⊆ W.interior)
-  {n : ℕ} (E : BoundaryTori W n)
+  {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
   (hE : W.model.boundary W.Carrier = E.image)
   (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target)
 

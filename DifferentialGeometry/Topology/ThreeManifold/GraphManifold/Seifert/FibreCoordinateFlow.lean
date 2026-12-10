@@ -178,25 +178,25 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
 section LiftFlow
 
-variable {F : CircleFibration C U}
-  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+variable {F : Geometrization.GraphPresentation.CircleFibration C U}
+  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞}
 
-def collarOpens (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+def collarOpens (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞) : TopologicalSpace.Opens F.base.Carrier :=
   ⟨c.target, c.open_target⟩
 
 instance boundarylessManifold_collar :
     BoundarylessManifold C.model (TopologicalSpace.Opens.comap F.projection (collarOpens c)) where
   isInteriorPoint' x := ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val.mpr
-    (CircleFibration.isInteriorPoint_of_projection F
-      (PartialDiffeomorph.isInteriorPoint_of_mem_target c x.2))
+    (Geometrization.GraphPresentation.CircleFibration.isInteriorPoint_of_projection F
+      (DifferentialGeometry.Topology.Diffeomorph.PartialDiffeomorph.isInteriorPoint_of_mem_target c x.2))
 
 instance : TopologicalSpace ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   inferInstanceAs (TopologicalSpace (TopologicalSpace.Opens.comap F.projection (collarOpens c)))
@@ -247,13 +247,13 @@ theorem surjective_mfderiv_collarMap (y : (TopologicalSpace.Opens.comap F.projec
       (collarMap F c) y) := by
   set x := (collarTotalEquiv F c).symm y
   have hb : F.projection x.val ∈ c.target := x.2
-  have hloc : IsLocalDiffeomorphAt (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
+  have hloc : IsLocalDiffeomorphAt (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
       c.symm (F.projection x.val) :=
-    PartialDiffeomorph.isLocalDiffeomorphAt (I := SurfaceModel.model F.base.kind)
+    PartialDiffeomorph.isLocalDiffeomorphAt (I := Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (J := (𝓡 1).prod 𝓘(ℝ, ℝ)) (n := ∞) c.symm hb
-  have hcs : MDifferentiableAt (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ))
+  have hcs : MDifferentiableAt (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ))
       c.symm (F.projection x.val) := hloc.mdifferentiableAt (by simp)
-  have hπ : MDifferentiableAt C.model (SurfaceModel.model F.base.kind) F.projection x.val :=
+  have hπ : MDifferentiableAt C.model (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.projection x.val :=
     F.smooth.mdifferentiableAt (by simp)
   have hval : MDifferentiableAt C.model C.model
       (Subtype.val : TopologicalSpace.Opens.comap F.projection (collarOpens c) → U) x :=
@@ -263,17 +263,17 @@ theorem surjective_mfderiv_collarMap (y : (TopologicalSpace.Opens.comap F.projec
     ((collarTotalEquiv F c).symm.contMDiff.mdifferentiable (by simp)) y
   intro w
   obtain ⟨w₁, hw₁⟩ := (hloc.mfderivToContinuousLinearEquiv (by simp)).surjective w
-  obtain ⟨w₂, hw₂⟩ := CircleFibration.surjective_mfderiv_projection F x.val w₁
+  obtain ⟨w₂, hw₂⟩ := Geometrization.GraphPresentation.CircleFibration.surjective_mfderiv_projection F x.val w₁
   obtain ⟨w₃, hw₃⟩ := ((collarTotalEquiv F c).symm.mfderivToContinuousLinearEquiv
     (by simp) y).surjective w₂
   refine ⟨w₃, ?_⟩
   have hw₃' : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) C.model (collarTotalEquiv F c).symm y w₃
       = w₂ := hw₃
-  have hw₁' : mfderiv (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) c.symm
+  have hw₁' : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) c.symm
       (F.projection x.val) w₁ = w := hw₁
   have key : ∀ v, mfderiv C.model ((𝓡 1).prod 𝓘(ℝ, ℝ)) ((c.symm ∘ F.projection) ∘ Subtype.val)
-      x v = mfderiv (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) c.symm
-        (F.projection x.val) (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection
+      x v = mfderiv (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) c.symm
+        (F.projection x.val) (mfderiv C.model (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.projection
           x.val v) := fun v => by
     rw [mfderiv_comp_apply x (hcs.comp x.val hπ) hval, mfderiv_subtype_val_apply]
     exact mfderiv_comp_apply x.val hcs hπ v
@@ -282,11 +282,9 @@ theorem surjective_mfderiv_collarMap (y : (TopologicalSpace.Opens.comap F.projec
   rw [mfderiv_comp_apply y ((hcs.comp x.val hπ).comp x hval) he, hw₃']
   exact (key w₂).trans (by rw [hw₂, hw₁'])
 
-open AnnulusStraightening in
 theorem contDiff_collarBump (ε : ℝ) : ContDiff ℝ ∞ (collarBump ε) :=
   (contDiff_cutoff _ _).mul ((contDiff_cutoff _ _).comp contDiff_neg)
 
-open AnnulusStraightening in
 theorem collarBump_of_abs_le {ε s : ℝ} (hε : 0 < ε) (hs : |s| ≤ ε / 4) : collarBump ε s = 1 := by
   have hlt : -(ε / 2) < -(ε / 4) := by
     refine neg_lt_neg ?_
@@ -300,7 +298,6 @@ theorem collarBump_of_abs_le {ε s : ℝ} (hε : 0 < ε) (hs : |s| ≤ ε / 4) :
     cutoff_of_ge hlt ((neg_le_neg hs).trans (neg_le_neg (le_abs_self s)))
   rw [collarBump, h1, h2, mul_one]
 
-open AnnulusStraightening in
 theorem collarBump_of_le_abs {ε s : ℝ} (hε : 0 < ε) (hs : ε / 2 ≤ |s|) : collarBump ε s = 0 := by
   have hlt : -(ε / 2) < -(ε / 4) := by
     refine neg_lt_neg ?_
@@ -442,7 +439,7 @@ theorem isCompact_collarMap_preimage {R : ℝ} (hsrc : ∀ θ s, |s| ≤ R → (
   have hK : IsCompact (c '' (univ ×ˢ Icc (-(R / 2)) (R / 2))) :=
     (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
       (c.contMDiffOn.continuousOn.mono hA)
-  have hKu := CircleFibration.isCompact_preimage F hK.isClosed
+  have hKu := Geometrization.GraphPresentation.CircleFibration.isCompact_preimage F hK.isClosed
   have hsub : F.projection ⁻¹' (c '' (univ ×ˢ Icc (-(R / 2)) (R / 2))) ⊆
       range (Subtype.val : TopologicalSpace.Opens.comap F.projection (collarOpens c) → U) := by
     rintro x ⟨q, hq, hqx⟩
@@ -597,15 +594,15 @@ theorem projection_collarLift {R : ℝ} (hR : 0 < R)
 
 end CollarLift
 
-theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
-    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+theorem exists_liftFlow (F : Geometrization.GraphPresentation.CircleFibration C U)
+    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (Circle × ℝ) F.base.Carrier ∞) {R : ℝ} (hR : 0 < R)
     (hsrc : ∀ θ s, |s| ≤ R → (θ, s) ∈ c.source) :
     ∃ L : LiftedBicollar F c, L.width = R / 8 ∧ L.reach = R := by
   have hwidth : R / 8 < R := div_lt_self hR (by norm_num)
   have hhalf : R / 2 ≤ R := div_le_self hR.le (by norm_num)
   obtain ⟨X, hrel, hsupp⟩ :=
-    DifferentialGeometry.Geometry.Submersion.exists_vector_field_lift_of_surjective
+    DifferentialGeometry.Geometry.Manifold.Submersion.exists_vector_field_lift_of_surjective
       (collarMap F c) contMDiff_collarMap surjective_mfderiv_collarMap (collarField R)
       (contMDiff_collarField R)
   have hXc : IsCompact (tsupport X) :=
@@ -676,13 +673,13 @@ end LiftFlow
 
 section GlueInstances
 
-variable {F : CircleFibration C U} {V₁ V₂ : TopologicalSpace.Opens F.base.Carrier}
+variable {F : Geometrization.GraphPresentation.CircleFibration C U} {V₁ V₂ : TopologicalSpace.Opens F.base.Carrier}
 
 private theorem FibreCoordinate.glue_of_isSimplyConnected (τ₁ : FibreCoordinate F V₁)
     (τ₂ : FibreCoordinate F V₂)
-    (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.base.Carrier 2)
     (h₁ : τ₁.IsPositive (o.restrictOpen V₁)) (h₂ : τ₂.IsPositive (o.restrictOpen V₂))
-    (ℓ : F.base.Carrier → ℝ) (hℓ : ContMDiff (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ ℓ)
+    (ℓ : F.base.Carrier → ℝ) (hℓ : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ ℓ)
     (hℓ01 : ∀ b, 0 ≤ ℓ b ∧ ℓ b ≤ 1)
     (h₀ : ∀ b ∈ V₁, b ∉ V₂ → ℓ =ᶠ[𝓝 b] 0) (h₁' : ∀ b ∈ V₂, b ∉ V₁ → ℓ =ᶠ[𝓝 b] 1)
     (hsc : IsSimplyConnected ((V₁ ⊓ V₂ : TopologicalSpace.Opens F.base.Carrier) :
@@ -696,10 +693,10 @@ private theorem FibreCoordinate.glue_of_isSimplyConnected (τ₁ : FibreCoordina
   exact ⟨τ, hτ, hz, ho⟩
 
 theorem FibreCoordinate.exists_glue_trivializationCharts
-    (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.base.Carrier 2)
     (b₁ b₂ : F.base.Carrier) (hV₁ : V₁ ≤ F.neighborhood b₁) (hV₂ : V₂ ≤ F.neighborhood b₂)
     [ConnectedSpace V₁] [ConnectedSpace V₂]
-    (ℓ : F.base.Carrier → ℝ) (hℓ : ContMDiff (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ ℓ)
+    (ℓ : F.base.Carrier → ℝ) (hℓ : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ ℓ)
     (hℓ01 : ∀ b, 0 ≤ ℓ b ∧ ℓ b ≤ 1)
     (h₀ : ∀ b ∈ V₁, b ∉ V₂ → ℓ =ᶠ[𝓝 b] 0) (h₁' : ∀ b ∈ V₂, b ∉ V₁ → ℓ =ᶠ[𝓝 b] 1)
     (hsc : IsSimplyConnected ((V₁ ⊓ V₂ : TopologicalSpace.Opens F.base.Carrier) :
@@ -735,4 +732,4 @@ theorem FibreCoordinate.exists_glue_trivializationCharts
 
 end GlueInstances
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -15,7 +15,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -36,7 +37,7 @@ theorem TerminalLimitMetric.isCompact_scalar_sublevel
   obtain ⟨q, hq, C, hbound⟩ := exists_scalar_time_derivative_bound G
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   exact L.isCompact_scalar_sublevel_of_time_derivative_bound hq hbound hPhi hpinch A
 
 theorem TerminalLimitMetric.exists_scalar_gt_on_connectedComponent_of_not_isCompact_of_time_derivative_bound
@@ -48,7 +49,7 @@ theorem TerminalLimitMetric.exists_scalar_gt_on_connectedComponent_of_not_isComp
     ∃ y ∈ connectedComponent x, A < metricScalarAt L.metric y := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   exact DifferentialGeometry.Topology.exists_gt_on_connectedComponent_of_not_isCompact_of_isCompact_sublevel
     (fun y => metricScalarAt L.metric y)
     (fun B => L.isCompact_scalar_sublevel_of_time_derivative_bound hq hbound hPhi hpinch B)
@@ -71,9 +72,9 @@ theorem TerminalLimitMetric.finite_components_meeting_scalar_sublevel_of_time_de
         metricScalarAt L.metric x ≤ A}.Finite := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   let : LocallyConnectedSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyConnectedSpace ThreeSpace G.terminalRegularOpen
+    ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace G.terminalRegularOpen
   have h := DifferentialGeometry.Topology.finite_connectedComponents_meeting_of_isCompact
     (X := G.terminalRegularOpen)
     (L.isCompact_scalar_sublevel_of_time_derivative_bound hq hbound hPhi hpinch A)
@@ -87,4 +88,4 @@ theorem TerminalLimitMetric.finite_components_meeting_scalar_sublevel
   obtain ⟨q, hq, C, hbound⟩ := exists_scalar_time_derivative_bound G
   exact L.finite_components_meeting_scalar_sublevel_of_time_derivative_bound hq hbound A
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

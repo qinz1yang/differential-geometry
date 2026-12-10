@@ -7,9 +7,9 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Gradient
+namespace DifferentialGeometry.Geometry.Operator.Gradient
 
 theorem abs_mvfderiv_signed_difference_le_gradient_norm
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -28,4 +28,4 @@ theorem abs_mvfderiv_signed_difference_le_gradient_norm
     rfl
   rwa [he] at h
 
-end DifferentialGeometry.Geometry.Gradient
+end DifferentialGeometry.Geometry.Operator.Gradient

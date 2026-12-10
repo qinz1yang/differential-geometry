@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.QuadraticForm
+namespace DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 
 open scoped BigOperators
 
@@ -883,4 +883,4 @@ theorem blockQuadraticForm_add_reactionPolynomial_nonneg_of_gram
     ← gramReaction_eq_reactionPolynomial Y X U W hY hU]
   exact add_nonneg (gramQuadratic_nonneg Y X U W) (gramReaction_nonneg Y X U W)
 
-end DifferentialGeometry.Tensor.QuadraticForm
+end DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm

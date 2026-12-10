@@ -14,7 +14,8 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.SphereSeparation
@@ -102,7 +103,7 @@ theorem false_of_terminal_capSide :
     ∃ eta : ℝ, 0 < eta ∧
     ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
     ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
-    ∀ (e : P.hornIndex c) {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k),
+    ∀ (e : P.hornIndex c) {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k),
       δ ≤ ε → ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ P.hornHalfRange c e →
     ∀ (W : Set D.slab.terminalRegularOpen) {cQ U : ℝ}, IsOpen W → IsConnected W →
       frontier W = N.chart '' {z | z.val.2 = 0} →
@@ -123,7 +124,7 @@ theorem false_of_terminal_capSide :
     have := P.Lambda_ge_one
     have := P.coreRadius_pos
     positivity
-  let z0 : neckBuffer δ := ⟨(N.sphereMark, 0), by
+  let z0 : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ := ⟨(N.sphereMark, 0), by
     change -δ⁻¹ - 1 < 0 ∧ 0 < δ⁻¹ + 1
     constructor <;> linarith [inv_pos.mpr N.delta_pos]⟩
   have hmark : N.chart z0 = N.center := N.marked
@@ -143,7 +144,7 @@ theorem false_of_terminal_capSide :
     (hδs.trans (by norm_num)) hcenter hfront
   obtain ⟨p, R, -, -, -, -, -, -, -, hlo, hhi, -⟩ := hsep P (hε.trans (min_le_left _ _))
     c e N hδ ((Nat.ceil_le_floor_add_one ε⁻¹).trans hk) Θ hΘ hmap
-  have hSig : N.chart '' {z | z.val.2 = 0} = P.positiveHornMap c e '' range (fun q : Sphere 2 =>
+  have hSig : N.chart '' {z | z.val.2 = 0} = P.positiveHornMap c e '' range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Θ ⟨(q, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
         inv_pos.mpr N.delta_pos⟩) := by
     ext w
@@ -159,4 +160,4 @@ theorem false_of_terminal_capSide :
   exact P.false_of_frontier_eq_image_complementPair_sphere c e p ⟨_, ⟨N.sphereMark, rfl⟩⟩ hlo
     hhi hWo (hfrW.trans hSig) (by linarith) hbd
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

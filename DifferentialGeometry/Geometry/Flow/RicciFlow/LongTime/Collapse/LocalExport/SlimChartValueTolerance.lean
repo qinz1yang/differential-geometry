@@ -26,26 +26,20 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH u v
 
@@ -68,23 +62,23 @@ theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 
             (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) _ j
             (WithLp.toLp 2 ((0 : ℝ), z)) β₁)) →
         (∀ x ∈ ball j (β₁⁻¹ * ρ j), SectionalBoundedBelowAt g x (-(β₁ / ρ j) ^ 2)) →
-        (0 < v ∧ v ≤ (ballVolume (normalizedCenterMetric g (ρ j) (hρpos j)) j 1).toReal ∧
-          (∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j (a / 4),
-            SectionalBoundedBelowAt (normalizedCenterMetric g (ρ j) (hρpos j)) y
+        (0 < v ∧ v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j 1).toReal ∧
+          (∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j (a / 4),
+            SectionalBoundedBelowAt (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) y
               (-((a / 4) ^ 2)⁻¹)) ∧
           ∀ R, 0 < R → 2 * R + 2 < a → ∀ k ≤ K,
-            ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j R,
-              curvatureDerivativeNorm (normalizedCenterMetric g (ρ j) (hρpos j)) k y ≤ 𝒜 R) →
-        ∃ S : SlimCentre X g hmetric ρ hρpos β₁ Δ σs K j,
+            ∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j R,
+              curvatureDerivativeNorm (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) k y ≤ 𝒜 R) →
+        ∃ S : Collapse.SlimCentre X g hmetric ρ hρpos β₁ Δ σs K j,
           (let P := S.zeroLevelChart
           letI := S.instZ
           let hMc : CompleteSpace X := complete_of_compact
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-          letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          letI := Collapse.radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
             Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-            radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            Collapse.radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace X :=
             (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
           P.cutoff = P.toSlimChart.formulaCutoff) ∧
@@ -94,10 +88,10 @@ theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 
               (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) _ j _ β₁ S.split x).fst| < vs := by
   have hΔpos : 0 < Δ := by linarith
   obtain ⟨βs₀, hβs₀, hslimc⟩ :=
-    exists_slimChart_at_centre_vs.{0, 0, 0, 0} (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hΔ1 hσs hσs1
+    Collapse.exists_slimChart_at_centre_vs.{0, 0, 0, 0} (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hΔ1 hσs hσs1
       hvs
-  obtain ⟨βf, hβf, hfib⟩ := exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv 𝒜
-  obtain ⟨βm, hβm, hmod⟩ := slimChart_model_embedding_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos
+  obtain ⟨βf, hβf, hfib⟩ := Perelman.Collapse.FiniteSurface.exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv 𝒜
+  obtain ⟨βm, hβm, hmod⟩ := Collapse.slimChart_model_embedding_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos
     hv 𝒜
   refine ⟨min βs₀ (min βf βm), lt_min hβs₀ (lt_min hβf hβm),
     fun β₁ hβ1 hβ1b X mX _ _ _ g hmetric o ρ hρpos j a hαβ hJ hsecj hdata => ?_⟩
@@ -113,18 +107,18 @@ theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 
   have hconn0 : ConnectedSpace X := connectedSpace_of_aligned_metric g hmetric j
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+  let bR := Collapse.radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+    Collapse.radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let kR : CompleteSpace X :=
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
     scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g
-  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
+  have hnR : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle gR
   have hconn : ConnectedSpace X := hconn0
-  have hmeq : normalizedCenterMetric g (ρ j) (hρpos j) = gR := by
+  have hmeq : Collapse.normalizedCenterMetric g (ρ j) (hρpos j) = gR := by
     have key : ∀ (c d : ℝ) (hc : 0 < c) (hd : 0 < d), c = d →
         scaleMetric c hc g = scaleMetric d hd g := by
       rintro c d hc hd rfl
@@ -139,7 +133,7 @@ theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 
   have hsec : ∀ y ∈ ball j β₁⁻¹, SectionalBoundedBelowAt gR y (-β₁ ^ 2) := by
     intro y hy
     have hq : β₁⁻¹ ≤ a / 4 := by linarith
-    have hy' : y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j
+    have hy' : y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j
         (a / 4) := by
       rw [hmeq, hball]
       exact _root_.Metric.ball_subset_ball hq hy
@@ -155,7 +149,7 @@ theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 
   have hcurv : ∀ R, 0 < R → R < β₁⁻¹ → ∀ k ≤ K, ∀ y ∈ ball j R,
       curvDerivNorm k gR y ≤ 𝒜 R := by
     intro R hR hRβ k hk y hy
-    have hy' : y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j R := by
+    have hy' : y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j R := by
       rw [hmeq, hball]
       exact hy
     have hd := hder0 R hR (by linarith) k hk y hy'
@@ -171,7 +165,7 @@ theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 
     rw [h1, hPc]
     rfl
   have hcoord : P.toSlimChart.coord = c.coord := by rw [hPc]; rfl
-  refine ⟨@SlimCentre.mk X mX _ _ _ g hmetric ρ hρpos β₁ Δ σs K j Z mZ z hD αs
+  refine ⟨@Collapse.SlimCentre.mk X mX _ _ _ g hmetric ρ hρpos β₁ Δ σs K j Z mZ z hD αs
     P (hPc ▸ Mod), hcut, fun x hx => ?_⟩
   have hxR : x ∈ @ball X mR.toPseudoMetricSpace j (10 ^ 6 * Δ) := by
     have hx' : @dist X mX.toDist x j < 10 ^ 6 * Δ * ρ j := hx
@@ -182,4 +176,4 @@ theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 
   rw [hcoord]
   exact hcv x hxR
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

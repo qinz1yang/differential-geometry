@@ -12,12 +12,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-open NormalCoordinates
-namespace Exponential
-namespace DiagonalInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
+
+
+open DifferentialGeometry.Geometry.Exponential.NormalBall
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,8 +26,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -58,9 +58,9 @@ theorem diagonalInverseCoordinates_properties
       (p, p) ∈ B.coordinateDomain ∧
       ContMDiffOn (I.prod I) 𝓘(ℝ, E) ∞ (diagonalInverseCoordinates B) B.coordinateDomain ∧
       ∀ y ∈ B.coordinateDomain,
-        diagExp (I := I) g hEnorm (B.inv y) = y ∧
+        Variation.Smoothness.diagExp (I := I) g hEnorm (B.inv y) = y ∧
         (B.inv y).proj = y.1 ∧
-        expMapIntrinsic (I := I) g hEnorm y.1 (B.inv y).snd = y.2 := by
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1 (B.inv y).snd = y.2 := by
   let e := trivializationAt E (TangentSpace I) p
   have hopen : IsOpen B.coordinateDomain :=
     B.hom.open_target.inter (e.open_baseSet.preimage continuous_fst)
@@ -124,9 +124,9 @@ theorem chartDiagonalInverseCoordinates_properties
       ContMDiffOn (I'.prod I') 𝓘(ℝ, E') ∞
         (B.chartDiagonalInverseCoordinates c) (B.chartCoordinateDomain c) ∧
       ∀ y ∈ B.chartCoordinateDomain c,
-        diagExp (I := I') g hEnorm (B.inv y) = y ∧
+        Variation.Smoothness.diagExp (I := I') g hEnorm (B.inv y) = y ∧
         (B.inv y).proj = y.1 ∧
-        expMapIntrinsic (I := I') g hEnorm y.1 (B.inv y).snd = y.2 := by
+        Intrinsic.Geodesic.expMapIntrinsic (I := I') g hEnorm y.1 (B.inv y).snd = y.2 := by
   have hopen : IsOpen (B.chartCoordinateDomain c) :=
     B.hom.open_target.inter (c.restrictBall.open_target.preimage continuous_fst)
   have hpTarget : p ∈ c.restrictBall.target := by
@@ -163,8 +163,8 @@ theorem chartDiagonalInverseCoordinates_properties
 
 end ChartCoordinates
 
-end DiagonalInverseBranch
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch

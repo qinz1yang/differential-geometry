@@ -13,7 +13,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Spheres
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -24,43 +24,43 @@ variable {X : TopCat.{u}} {U V : Set X} (hU : IsOpen U) (hV : IsOpen V) (hUV : U
 abbrev antiDiag : R ⟶ R ⊞ R := biprod.lift (𝟙 R) (-𝟙 R)
 
 lemma mvOpenLift_comp_biprodMap_ε :
-    mvOpenLift R X U V 0 ≫ biprod.map (ε R (TopCat.of U)) (ε R (TopCat.of V)) =
+    MayerVietoris.mvOpenLift R X U V 0 ≫ biprod.map (ε R (TopCat.of U)) (ε R (TopCat.of V)) =
       ε R (TopCat.of (U ∩ V : Set X)) ≫ antiDiag R := by
   apply biprod.hom_ext
-  · rw [Category.assoc, biprod.map_fst, ← Category.assoc, mvOpenLift_fst, Category.assoc,
+  · rw [Category.assoc, biprod.map_fst, ← Category.assoc, MayerVietoris.mvOpenLift_fst, Category.assoc,
       biprod.lift_fst, Category.comp_id]
     exact ε_natural' R _
-  · rw [Category.assoc, biprod.map_snd, ← Category.assoc, mvOpenLift_snd, Category.assoc,
+  · rw [Category.assoc, biprod.map_snd, ← Category.assoc, MayerVietoris.mvOpenLift_snd, Category.assoc,
       biprod.lift_snd, Preadditive.comp_neg, Category.comp_id]
     exact (Preadditive.neg_comp _ _).trans (congrArg Neg.neg (ε_natural' R _))
 
 @[reassoc (attr := simp)]
 lemma mvOpenδ_comp_ε :
-    mvOpenδ R hU hV hUV 0 ≫ ε R (TopCat.of (U ∩ V : Set X)) = 0 := by
+    MayerVietoris.mvOpenδ R hU hV hUV 0 ≫ ε R (TopCat.of (U ∩ V : Set X)) = 0 := by
   have h1 : ε R (TopCat.of (U ∩ V : Set X)) =
       (ε R (TopCat.of (U ∩ V : Set X)) ≫ antiDiag R) ≫ biprod.fst := by
     rw [Category.assoc, biprod.lift_fst, Category.comp_id]
   rw [h1, ← mvOpenLift_comp_biprodMap_ε, ← Category.assoc, ← Category.assoc,
-    mvOpenδ_mvOpenLift, zero_comp, zero_comp]
+    MayerVietoris.mvOpenδ_mvOpenLift, zero_comp, zero_comp]
 
 def mvOpenδred : singularHomology R X 1 ⟶ reducedHomologyZero R (TopCat.of (U ∩ V : Set X)) :=
-  kernel.lift _ (mvOpenδ R hU hV hUV 0) (mvOpenδ_comp_ε R hU hV hUV)
+  kernel.lift _ (MayerVietoris.mvOpenδ R hU hV hUV 0) (mvOpenδ_comp_ε R hU hV hUV)
 
 @[reassoc (attr := simp)]
 lemma mvOpenδred_ι :
-    mvOpenδred R hU hV hUV ≫ reducedHomologyZeroInclusion R (TopCat.of (U ∩ V : Set X)) = mvOpenδ R hU hV hUV 0 :=
+    mvOpenδred R hU hV hUV ≫ reducedHomologyZeroInclusion R (TopCat.of (U ∩ V : Set X)) = MayerVietoris.mvOpenδ R hU hV hUV 0 :=
   kernel.lift_ι _ _ _
 
 theorem mono_mvOpenδred (hU' : IsZero (singularHomology R (TopCat.of U) 1)) (hV' : IsZero (singularHomology R (TopCat.of V) 1)) :
     Mono (mvOpenδred R hU hV hUV) :=
-  haveI := mono_mvOpenδ R hU hV hUV 0 hU' hV'
+  haveI := MayerVietoris.mono_mvOpenδ R hU hV hUV 0 hU' hV'
   mono_of_mono_fac (mvOpenδred_ι R hU hV hUV)
 
 theorem epi_mvOpenδred [IsIso (ε R (TopCat.of U))] [IsIso (ε R (TopCat.of V))] :
     Epi (mvOpenδred R hU hV hUV) := by
   have _hmono : Mono (antiDiag R) :=
     mono_of_mono_fac (biprod.lift_fst (𝟙 R) (-𝟙 R))
-  have hex := exact_kernelLift₂₃ (mayerVietoris_exact₁ R hU hV hUV 0)
+  have hex := exact_kernelLift₂₃ (MayerVietoris.mayerVietoris_exact₁ R hU hV hUV 0)
     (ε R (TopCat.of (U ∩ V : Set X))) (biprod.map (ε R (TopCat.of U)) (ε R (TopCat.of V)))
     (antiDiag R) (mvOpenLift_comp_biprodMap_ε R)
   have hz : IsZero (kernel (biprod.map (ε R (TopCat.of U)) (ε R (TopCat.of V)))) := by
@@ -122,7 +122,7 @@ lemma inl_singularHomologyZeroIsoReducedBiprod_inv : biprod.inl ≫ (singularHom
 
 end split
 
-namespace Sphere
+
 
 abbrev liftedSphere (n : ℕ) : TopCat.{u} := TopCat.of (ULift.{u} (unitSphere n))
 
@@ -135,10 +135,10 @@ abbrev liftedNorthPoleComplement (n : ℕ) : Set (ULift.{u} (unitSphere n)) := U
 abbrev liftedSouthPoleComplement (n : ℕ) : Set (ULift.{u} (unitSphere n)) := ULift.down ⁻¹' {southPole n}ᶜ
 
 lemma isOpen_liftedNorthPoleComplement (n : ℕ) : IsOpen (liftedNorthPoleComplement.{u} n) :=
-  (Sphere.isOpen_compl_singleton (northPole n)).preimage continuous_uliftDown
+  (Spheres.isOpen_compl_singleton (northPole n)).preimage continuous_uliftDown
 
 lemma isOpen_liftedSouthPoleComplement (n : ℕ) : IsOpen (liftedSouthPoleComplement.{u} n) :=
-  (Sphere.isOpen_compl_singleton (southPole n)).preimage continuous_uliftDown
+  (Spheres.isOpen_compl_singleton (southPole n)).preimage continuous_uliftDown
 
 lemma liftedNorthPoleComplement_union_liftedSouthPoleComplement_eq_univ (n : ℕ) : liftedNorthPoleComplement.{u} n ∪ liftedSouthPoleComplement.{u} n = Set.univ := by
   rw [← Set.preimage_union, cover, Set.preimage_univ]
@@ -177,7 +177,7 @@ def singularHomologyZeroLiftedZeroSphereIso : singularHomology R (liftedSphere.{
   singularHomologyZeroIsoReducedBiprod R (liftedSphere.{u} 0) ≪≫ biprod.mapIso (reducedHomologyZeroLiftedZeroSphereIso R) (Iso.refl R)
 
 def singularHomologyLiftedSphereSuccIso (n k : ℕ) : singularHomology R (liftedSphere.{u} (n + 1)) (k + 2) ≅ singularHomology R (liftedSphere.{u} n) (k + 1) :=
-  mvOpenBoundaryIsoOfContractible R (isOpen_liftedNorthPoleComplement (n + 1)) (isOpen_liftedSouthPoleComplement (n + 1)) (liftedNorthPoleComplement_union_liftedSouthPoleComplement_eq_univ (n + 1))
+  MayerVietoris.mvOpenBoundaryIsoOfContractible R (isOpen_liftedNorthPoleComplement (n + 1)) (isOpen_liftedSouthPoleComplement (n + 1)) (liftedNorthPoleComplement_union_liftedSouthPoleComplement_eq_univ (n + 1))
     (k + 1) k.succ_ne_zero ≪≫ homologyIso R (liftedEquatorHomotopyEquiv n) (k + 1)
 
 def singularHomologyOneLiftedSphereSuccIso (n : ℕ) : singularHomology R (liftedSphere.{u} (n + 1)) 1 ≅ reducedHomologyZero R (liftedSphere.{u} n) :=
@@ -301,6 +301,6 @@ def integralHomologyTopUnitSphereIso (n : ℕ) (hn : n ≠ 0) : singularHomology
 
 end univZero
 
-end Sphere
 
-end DifferentialGeometry.Topology.SingularPair
+
+end DifferentialGeometry.Topology.Homology.Spheres

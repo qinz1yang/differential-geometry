@@ -16,11 +16,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open MeasureTheory
 
 universe u uE uH
@@ -31,17 +29,17 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem continuousOn_lReducedJacobian
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
     ContinuousOn (fun Z : E => lReducedJacobian S D T x Z tau)
       (lInjDomain S D T x tau) := by
@@ -51,9 +49,9 @@ theorem continuousOn_lReducedJacobian
     lExpPartial_source S hS T x tau htau
   have hden : ContinuousOn (fun Z : E => lExpDensity S D T x Z tau) U := by
     have hpd : ContinuousOn
-        (paramDensity (S.metric (T - tau)) Ψ) U := by
+        (Analysis.Integration.Measure.Parametric.paramDensity (S.metric (T - tau)) Ψ) U := by
       simpa only [hsource] using
-        (paramDensity_contOn (I := I) (S.metric (T - tau)) Ψ)
+        (Analysis.Integration.Measure.Parametric.paramDensity_contOn (I := I) (S.metric (T - tau)) Ψ)
     apply hpd.congr
     intro Z hZ
     exact (lExpPartial_density S hS T x tau htau hZ).symm
@@ -100,7 +98,7 @@ theorem continuousOn_lReducedJacobian
   rfl
 
 theorem aemeasurable_ofReal_lReducedJacobian_mul_source
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
     AEMeasurable
       (fun Z : E =>
@@ -117,7 +115,7 @@ theorem aemeasurable_ofReal_lReducedJacobian_mul_source
   exact ENNReal.continuous_ofReal.measurable.comp_aemeasurable hmeas
 
 theorem lReducedJacobian_deriv_eq_zero_iff_lRedLog_deriv_eq_zero
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     deriv (lReducedJacobian S D T x Z) tau = 0 ↔ deriv (lRedLog S D T x Z) tau = 0 := by
@@ -130,7 +128,7 @@ theorem lReducedJacobian_deriv_eq_zero_iff_lRedLog_deriv_eq_zero
     rw [h, mul_zero]
 
 theorem lReducedJacobian_deriv_eq_zero_iff_laplacian_add_scalar_eq
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau) :
     deriv (lReducedJacobian S D T x Z) tau = 0 ↔
@@ -145,7 +143,7 @@ theorem lReducedJacobian_deriv_eq_zero_iff_laplacian_add_scalar_eq
     (lRedLog_hasDeriv S hS T x htau hZ).deriv]
 
 theorem lReducedJacobian_eq_on_Icc_of_deriv_eq_zero
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {a b : Real}
     (ha : 0 < a) (hab : a ≤ b)
     (hZb : Z ∈ lInjDomain S D T x b)
@@ -171,7 +169,7 @@ theorem lReducedJacobian_eq_on_Icc_of_deriv_eq_zero
   exact DifferentialGeometry.eq_of_hasDerivAt_zero_on_Icc hab hcont hgeom
 
 theorem lReducedJacobian_eq_on_Icc_of_laplacian_add_scalar_eq
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {a b : Real}
     (ha : 0 < a) (hab : a ≤ b)
     (hZb : Z ∈ lInjDomain S D T x b)
@@ -196,7 +194,7 @@ theorem lReducedJacobian_eq_on_Icc_of_laplacian_add_scalar_eq
 
 theorem redVolume_ne_top
     [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {tau : Real} (htau : 0 < tau)
     (hslab : Set.Icc (T - tau) T ⊆ D.regular) :
     redVolume S T x tau ≠ ⊤ := by
@@ -243,7 +241,7 @@ theorem redVolume_ne_top
 
 private theorem ae_lReducedJacobian_eq_of_redVolume_eq_pair
     [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {a b : Real} (ha : 0 < a) (hab : a ≤ b)
     (hslab : Set.Icc (T - b) T ⊆ D.regular)
     (hconst : redVolume S T x b = redVolume S T x a) :
@@ -332,7 +330,7 @@ private theorem ae_lReducedJacobian_eq_of_redVolume_eq_pair
 
 theorem ae_lReducedJacobian_eq_on_Icc_of_redVolume_eq
     [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {a b : Real} (ha : 0 < a) (hab : a ≤ b)
     (hslab : Set.Icc (T - b) T ⊆ D.regular)
     (hconst : ∀ tau ∈ Set.Icc a b, redVolume S T x tau = redVolume S T x b) :
@@ -378,7 +376,7 @@ theorem ae_lReducedJacobian_eq_on_Icc_of_redVolume_eq
 
 theorem ae_deriv_lReducedJacobian_eq_zero_of_redVolume_eq
     [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {a b : Real} (ha : 0 < a) (hab : a ≤ b)
     (hslab : Set.Icc (T - b) T ⊆ D.regular)
     (hconst : ∀ tau ∈ Set.Icc a b, redVolume S T x tau = redVolume S T x b) :
@@ -397,7 +395,7 @@ theorem ae_deriv_lReducedJacobian_eq_zero_of_redVolume_eq
 
 theorem ae_laplacian_add_scalar_eq_of_redVolume_eq
     [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {a b : Real} (ha : 0 < a) (hab : a ≤ b)
     (hslab : Set.Icc (T - b) T ⊆ D.regular)
     (hconst : ∀ tau ∈ Set.Icc a b, redVolume S T x tau = redVolume S T x b) :

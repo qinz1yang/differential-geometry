@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -66,12 +66,11 @@ theorem exists_edge_tube (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen �
     exact hc'
   exact hVsub hyV
 
-variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+variable {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
   (R : CutRows A D)
 
 namespace CutRows
 
-open DifferentialGeometry.Topology.Handle in
 theorem disk_nonempty (c : R.edge.Base) : (R.edge.disk c).Nonempty := by
   obtain ⟨φ, -, hφ⟩ := R.edge.fibre_disk c
   exact ⟨φ ⟨0, by simp⟩, hφ ▸ mem_range_self _⟩

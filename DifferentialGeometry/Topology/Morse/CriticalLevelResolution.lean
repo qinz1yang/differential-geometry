@@ -333,7 +333,7 @@ theorem exists_ambient_isotopy_regular_height_of_graph_neighborhood
 
 variable [I.Boundaryless] [IsManifold I ∞ M]
 
-open CellAttachment in
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell in
 theorem exists_ambient_isotopy_critical_value_shift
     {e : M → EuclideanSpace ℝ (Fin n) × ℝ}
     (he : IsSmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × ℝ) ∞ e)
@@ -381,9 +381,9 @@ theorem exists_ambient_isotopy_critical_value_shift
   let q := fun y => morseNormalForm hk (e p).2 (EuclideanSpace.equiv (Fin n) ℝ y)
   have hq0 : q 0 = (e p).2 := by simp [q, morseNormalForm]
   have hq : ContDiff ℝ ∞ q :=
-    (contDiff_morseNormalForm hk (e p).2).comp (EuclideanSpace.equiv (Fin n) ℝ).contDiff
+    (NormalForm.contDiff_morseNormalForm hk (e p).2).comp (EuclideanSpace.equiv (Fin n) ℝ).contDiff
   have hqc (y : EuclideanSpace ℝ (Fin n)) : fderiv ℝ q y = 0 ↔ y = 0 :=
-    fderiv_morseNormalForm_euclidean_eq_zero_iff hk (e p).2 y
+    NormalForm.fderiv_morseNormalForm_euclidean_eq_zero_iff hk (e p).2 y
   obtain ⟨r, hr, t, ht, χ, A, hχ, hχ0, hAh, hgraph, _, hset⟩ :=
     exists_global_height_preserving_morse_normal_neighborhood he k hk hnd hindex
   let e' : M → EuclideanSpace ℝ (Fin n) × ℝ := A.symm ∘ e
@@ -484,7 +484,7 @@ theorem exists_ambient_isotopy_critical_value_shift
       rw [(hfix u).2 hi]
       exact A.apply_symm_apply z
 
-open CellAttachment in
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell in
 theorem exists_ambient_isotopy_regular_critical_height
     {e : M → EuclideanSpace ℝ (Fin n) × ℝ}
     (he : IsSmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × ℝ) ∞ e)
@@ -518,7 +518,7 @@ theorem exists_ambient_isotopy_regular_critical_height
   dsimp only
   let q := fun y => morseNormalForm hk (e p).2 (EuclideanSpace.equiv (Fin n) ℝ y)
   have hq : ContDiff ℝ ∞ q :=
-    (contDiff_morseNormalForm hk (e p).2).comp (EuclideanSpace.equiv (Fin n) ℝ).contDiff
+    (NormalForm.contDiff_morseNormalForm hk (e p).2).comp (EuclideanSpace.equiv (Fin n) ℝ).contDiff
   obtain ⟨r, t, hr, ht, χ, A, hχ, hχ0, hAh, hgraph, _, ρ, hρ, _, hρU, hρone,
     ε, hε, hfamily⟩ := exists_ambient_isotopy_critical_value_shift he k hk hnd hindex hunique
   let s := min η ε / 2

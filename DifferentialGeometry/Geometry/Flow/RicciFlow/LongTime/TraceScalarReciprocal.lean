@@ -22,7 +22,7 @@ universe u
 namespace BackwardPointTrace
 
 theorem inv_max_scalar_sub_initialMetric_at_last_stage_le_on_time_window
-    {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
+    {H : EventData.ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {endpoint : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle endpoint)
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
@@ -51,7 +51,7 @@ theorem inv_max_scalar_sub_initialMetric_at_last_stage_le_on_time_window
     (H.event i).incoming hq p hv.1 hv.2
     (fun s hs => hbound i le_rfl hl s ⟨hv.1.trans_lt hs.1, hs.2⟩ hs.1.le)
     (show v ∈ Ico v (H.time i.succ) from ⟨le_rfl, hv.2⟩)
-  have heq := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) (p := p) hcross
+  have heq := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) (p := p) hcross
   rw [H.event_output i] at heq
   rw [heq] at hstep
   have htri := abs_sub_le
@@ -63,7 +63,7 @@ theorem inv_max_scalar_sub_initialMetric_at_last_stage_le_on_time_window
   nlinarith
 
 theorem inv_max_scalar_sub_le_of_time_local_derivative_control
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) y)
@@ -162,7 +162,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control
       have hvdom : (v : ℝ) ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
         have hd := H.activeStage_mem v
         rw [← hi] at hd
-        simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hd
+        simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hd
       have hstep := inv_max_scalar_sub_initialMetric_at_last_stage_le_on_time_window A hM i hf hl hvdom
         (fun j hfj hjl w hw hvw hRw => by
           have haw : (a : ℝ) ≤ w := (show (a : ℝ) ≤ v from hav).trans hvw
@@ -171,12 +171,12 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control
           let wI : Icc (0 : ℝ) H.horizon := ⟨w, a.2.1.trans haw, hwt.trans t.2.2⟩
           have hactive : H.activeStage wI = j.castSucc :=
             (H.mem_stageDomain_iff wI j.castSucc).mp (by
-              simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+              simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
                 (show w ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨hw.1.le, hw.2⟩))
           have hb := hstageBound wI haw hwt j.castSucc hactive (hf.trans hfj)
             (j.castSucc_lt_succ.le.trans hjl) hw.1
             (hw.2.trans_le (H.time_le_horizon_at j.succ))
-          simp only [ObservedHistory.stageMetric_castSucc_apply] at hb
+          simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hb
           exact hb hRw)
       have hab : (a : ℝ) ≤ H.time (H.activeStage t) :=
         (show (a : ℝ) ≤ v from hav).trans (hvdom.2.le.trans (H.time_strictMono.monotone hl))
@@ -187,7 +187,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control
         abs_of_nonneg (sub_nonneg.mpr (H.activeStage_time_le t))] at htop
       simp only [H.stageMetric_initial] at htop
       rw [hvalue_eq _ _ hi.symm (H.activeStage_mono hav) (H.activeStage_mono hvt)
-        hf (i.castSucc_lt_succ.le.trans hl) v, ObservedHistory.stageMetric_castSucc_apply]
+        hf (i.castSucc_lt_succ.le.trans hl) v, EventData.ObservedHistory.stageMetric_castSucc_apply]
       have htri := abs_sub_le
         ((max M ((H.event i).incoming.flow.scalar v
           (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))))⁻¹)
@@ -208,7 +208,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control
   exact hrec
 
 theorem scalar_gt_of_time_local_derivative_control
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) y)

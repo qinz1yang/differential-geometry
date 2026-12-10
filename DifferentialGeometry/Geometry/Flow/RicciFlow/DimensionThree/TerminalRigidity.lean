@@ -61,8 +61,8 @@ namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 section Model
@@ -74,7 +74,7 @@ variable {H : Type*} [TopologicalSpace H]
   [SigmaCompactSpace M] [SimplyConnectedSpace M]
 
 private theorem metric_inner_eq_affine_ricci_model
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b σ : ℝ} (hab : a < b)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Icc a b, ∀ x,
@@ -129,7 +129,7 @@ private theorem metric_inner_eq_affine_ricci_model
     exact hpt
   have hscalar (y : N) : P.scalar b (y,0) = σ := by
     change (S.pullback Phi).scalar b (y,0) = σ
-    rw [SolutionFamily.pullback_scalar]
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.pullback_scalar]
     exact hterminal _
   have hfactor (y : N) : metricScalarAt (k b) y = σ := by
     have hh := hscalar y
@@ -169,7 +169,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [SimplyConnectedSpace M]
 
 theorem metric_inner_eq_affine_ricci_of_terminal_rank_one_and_scalar_constant_of_simplyConnected
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b σ : ℝ} (hab : a < b)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
@@ -209,9 +209,9 @@ theorem metric_inner_eq_affine_ricci_of_terminal_rank_one_and_scalar_constant_of
     obtain ⟨K, hK, hbound⟩ := hbound
     refine ⟨K, hK, ?_⟩
     intro t ht x
-    change normSq0S (Diffeomorph.pullbackMetricCross (S.metric t) e) x 4
-      (metricRm04At (Diffeomorph.pullbackMetricCross (S.metric t) e) x) ≤ K
-    rw [DifferentialGeometry.CheegerGromovCompactness.riemannNormSq_cross]
+    change normSq0S (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) e) x 4
+      (metricRm04At (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) e) x) ≤ K
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.Naturality.riemannNormSq_cross]
     exact hbound t ht (e x)
   have hrU : Module.finrank ℝ (curvatureOperatorImageAt (U.metric b) (e.symm x₀)
       (metricAlgebraicCurvatureTensorAt (U.metric b) (e.symm x₀))) = 1 := by
@@ -222,8 +222,8 @@ theorem metric_inner_eq_affine_ricci_of_terminal_rank_one_and_scalar_constant_of
     unfold metricAlgebraicCurvatureTensorAt
     rw [← metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank _ _ hdimP]
     change DimensionThree.metricCurvatureOperatorRankAt
-      (Diffeomorph.pullbackMetricCross (S.metric b) e) (e.symm x₀) hdimP = 1
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric b) e) (e.symm x₀) hdimP = 1
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
     have hdimN : Module.finrank ℝ (TangentSpace I (e (e.symm x₀))) = 3 := hdim
     have hnat := DimensionThree.metricCurvatureOperatorRankAt_localPull
       (S.metric b) e e.isLocalDiffeomorph (e.symm x₀) hdimP hdimN
@@ -236,7 +236,7 @@ theorem metric_inner_eq_affine_ricci_of_terminal_rank_one_and_scalar_constant_of
     exact hrank
   have htU (x : P) : U.scalar b x = σ := by
     change (S.pullback e).scalar b x = σ
-    rw [SolutionFamily.pullback_scalar]
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.pullback_scalar]
     exact hterminal (e x)
   apply metric_inner_eq_affine_ricci_of_pullback S.metric e
   exact metric_inner_eq_affine_ricci_model U hU hab

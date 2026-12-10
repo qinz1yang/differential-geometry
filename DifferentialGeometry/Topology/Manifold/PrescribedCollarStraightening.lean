@@ -53,9 +53,8 @@ noncomputable section
 
 open Set Function Topology
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold
 
 def halfLineBump : ContDiffBump (1 / 2 : ℝ) :=
   ⟨1 / 8, 1 / 4, by norm_num1, by norm_num1⟩
@@ -578,4 +577,4 @@ theorem exists_prescribedSupport_straightening_model_width (ε : ℝ) (hε : 0 <
     exists_prescribedSupport_straightening_model ε hε
   exact ⟨ε, hε, le_rfl, c, Φ, fun p t _ => hΦc p t, hsupp⟩
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold

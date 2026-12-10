@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigro
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 section
 
@@ -23,10 +22,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private local instance : MeasurableSpace E := borel E
@@ -37,7 +35,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 noncomputable def intrinsicEigenbasis
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     HilbertBasis (TensorEigenIdx (I := I) (M := M) g r s) ℝ (TensorL2 r s g) :=
-  tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
+  Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
 
 noncomputable def tensorHeatSemigroup
@@ -80,11 +78,11 @@ theorem tensorHeatSemigroup_inner_eigenbasis
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {t : ℝ} (ht : 0 ≤ t) (u₀ : TensorL2 r s g)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    ⟪tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
+    ⟪Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i,
       tensorHeatSemigroup (I := I) (M := M) g r s t u₀⟫_ℝ =
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        ⟪tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
+        ⟪Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i,
           u₀⟫_ℝ := by
   classical

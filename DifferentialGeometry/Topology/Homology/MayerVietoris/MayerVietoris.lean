@@ -10,14 +10,14 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.MayerVietoris
 
 variable (R : ModuleCat.{u} ℤ) (X : TopCat.{u}) (U V : Set X)
 
 abbrev coverFam : Bool → Set X := fun b ↦ bif b then U else V
 
 lemma small_coverFam : small X (coverFam X U V) = singSub X U ⊔ singSub X V :=
-  SingularPair.small_pair U V
+  Homology.small_pair U V
 
 variable {X U V} in
 lemma iUnion_interior_coverFam (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) :
@@ -34,7 +34,7 @@ variable {X U V} in
 theorem isIso_homologyMap_sup_ι (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
     (n : ℕ) : IsIso (SSet.homologyMap (singSub X U ⊔ singSub X V).ι R n) := by
   rw [← small_coverFam]
-  exact isIso_homologyMap_small R _ (iUnion_interior_coverFam hU hV hUV) n
+  exact Subdivision.isIso_homologyMap_small R _ (iUnion_interior_coverFam hU hV hUV) n
 
 variable {X U V} in
 def supIso (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) (n : ℕ) :
@@ -240,4 +240,4 @@ def mvOpenBoundaryIsoOfContractible (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪
     (isZero_of_contractible R V (n + 1) n.succ_ne_zero)
     (isZero_of_contractible R U n hn) (isZero_of_contractible R V n hn)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.MayerVietoris

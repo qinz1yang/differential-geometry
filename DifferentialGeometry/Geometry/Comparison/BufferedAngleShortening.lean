@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparisonAngleNegCurvature_le_of_radial_isometries_in_local_buffer
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -67,11 +67,11 @@ theorem comparisonAngleNegCurvature_le_of_radial_isometries_in_local_buffer
     IccExtend_of_mem (hr.le.trans hrA) γ ⟨hs.1.le, hs.2.trans hrA⟩,
     IccExtend_of_mem (hr.le.trans hrB) β ⟨ht.1.le, ht.2.trans hrB⟩] using hangle
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Set _root_.Metric
 
@@ -115,4 +115,4 @@ theorem comparison_angle_lower_bound_at_fixed_time_of_long_radial_isometries
   exact hs.trans (comparisonAngleNegCurvature_le_of_radial_isometries_in_local_buffer
     hcurves p hκ.le hr hbuffer hdim hlocal hrL hrL γ β hγ hβ hγ0 hβ0 hT hT)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

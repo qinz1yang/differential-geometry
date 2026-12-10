@@ -16,13 +16,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 private abbrev BoundedE3 := EuclideanSpace ℝ (Fin 3)
 
@@ -348,7 +348,7 @@ private theorem exists_boundedExcisionAtlas :
   · exact boundedExcisionPatch_compatible C φ hφ
   · intro a x hx
     cases a
-    · exact exists_sphereCapCarrierCoordinates C x
+    · exact GraphManifold.exists_sphereCapCarrierCoordinates C x
     · exact ⟨boundedExcisionHalfChart x, mem_chart_source (EuclideanHalfSpace 3) x⟩
 
 @[instance_reducible]
@@ -791,7 +791,7 @@ private theorem retainedImmersion_model (k : CarrierModel)
       apply hid.congr_of_eventuallyEq
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact ((he (e y) (e.map_source hy)).trans (e.left_inv hy)).symm
-    have h := DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
+    have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAt_of_comp e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
       (ContinuousLinearEquiv.refl ℝ BoundedE3) (fun y => rfl) hp hcomp
     have hright : e p = x := e.right_inv hx
     exact hright ▸ h
@@ -825,7 +825,7 @@ private theorem boundedExcisionVal_immersion (x : boundedExcisionSet C φ) :
       apply hn.congr_of_eventuallyEq
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact (annulusPatch_apply C φ hφ y hy).symm
-    have h := DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp e Subtype.val (boundedExcisionVal_smooth C φ hφ)
+    have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAt_of_comp e Subtype.val (boundedExcisionVal_smooth C φ hφ)
       (Diffeomorph.refl (𝓡∂ 3) _ ∞) (ContinuousLinearEquiv.refl ℝ BoundedE3)
       (fun y => rfl) hp hc
     have hright : e p = x := e.right_inv hx
@@ -1033,9 +1033,9 @@ private theorem fibreExcisionBoundary_old_disjoint :
   have hi := baseChart_interior C φ x (he ▸ φ.map_source hzsrc)
   exact (C.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp hi hx
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 variable (C : CompactCarrier.{u})
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
@@ -1152,7 +1152,7 @@ theorem exists_boundaryTori_of_collar_image {n : ℕ}
     rw [he]
     exact ha i _ hp
   have hLb (i : Fin n) (t : Torus) : K.model.IsBoundaryPoint (L i (t, halfZero)) := by
-    have hz : (t, halfZero) ∈ halfCollarSource := zero_mem_halfCollarSource t
+    have hz : (t, halfZero) ∈ halfCollarSource := GraphManifold.zero_mem_halfCollarSource t
     have ho := O.isLocalDiffeomorphAt C.model K.model ∞ (hsrc i _ hz)
     exact (ho.isBoundaryPoint_iff (by simp : (∞ : ℕ∞ω) ≠ 0)).mp (A.boundary_zero i t)
   let E' : BoundaryTori K (n + 1) := {
@@ -1198,12 +1198,12 @@ theorem exists_boundaryTori_of_collar_image {n : ℕ}
     exact Fin.lastCases_last
   have hzero (i : Fin n) (t : Torus) : ι (E'.torusMap i.castSucc t) = E.torusMap i t := by
     change ι (E'.collar i.castSucc (t, halfZero)) = E.torusMap i t
-    rw [hcast, hLi i _ (zero_mem_halfCollarSource t)]
+    rw [hcast, hLi i _ (GraphManifold.zero_mem_halfCollarSource t)]
     exact congrFun (E.shrink_torusMap hδ hδ1 i) t
   have hnew (t : Torus) : ι (E'.torusMap (Fin.last n) t) =
       φ (ULift.up (t.1 : ℂ), t.2) := by
     change ι (E'.collar (Fin.last n) (t, halfZero)) = _
-    rw [hlast, hΓ _ (zero_mem_halfCollarSource t)]
+    rw [hlast, hΓ _ (GraphManifold.zero_mem_halfCollarSource t)]
     change φ (ULift.up ((1 + (0 : ℝ) / 2) • (t.1 : ℂ)), t.2) = _
     simp
   refine ⟨δ, hδ, hδ1, E', ?_, hcast, hlast, ?_, ?_⟩
@@ -1324,6 +1324,6 @@ theorem _root_.DifferentialGeometry.Topology.exists_boundary_tori_of_tube_excisi
   exact ⟨K, ι, Γ, O, δ, hδ, hδ1, E', hk, hι, hr, hbij, hor, hΓs, hΓb, hΓ, hb, hd,
     hOs, hO, hOt, hE', hcast, hlast, hold, hnew⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 end

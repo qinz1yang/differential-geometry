@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 section Generic
 
@@ -57,4 +57,4 @@ theorem scale_ratio_of_any_preimages (f : M → H) (ρ : M → ℝ) (marker : I 
 
 end Generic
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

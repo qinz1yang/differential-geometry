@@ -12,16 +12,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uX uV uY
 
@@ -65,7 +64,7 @@ def dihedralTinyBase : dihedralZeroSource := Classical.arbitrary _
 theorem not_kleinerLottApprox_prod {X : Type uX} [MetricSpace X] {V : Type uV} {Y : Type uY}
     [NormedAddCommGroup V] [MetricSpace Y] (v : V) (hv : ‖v‖ = 2) {p : X} {q : Y} {β : ℝ}
     (hβ : β ≤ 1 / 4) (hX : ∀ x, dist x p < 1)
-    (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : V), q)) β) : False := by
+    (f : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : V), q)) β) : False := by
   have hy : dist (WithLp.toLp 2 (v, q) : WithLp 2 (V × Y)) (WithLp.toLp 2 ((0 : V), q)) = 2 := by
     rw [WithLp.prod_dist_eq_add (by norm_num)]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, dist_zero_right, hv,
@@ -80,7 +79,7 @@ theorem not_kleinerLottApprox_prod {X : Type uX} [MetricSpace X] {V : Type uV} {
       linarith
     rw [hy]
     linarith
-  exact KleinerLottApprox.not_kleinerLottApprox_of_dist_lt_one_of_two_le_dist_of_dist_lt_inv_sub
+  exact DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.not_kleinerLottApprox_of_dist_lt_one_of_two_le_dist_of_dist_lt_inv_sub
     hβ hX hy.ge hcov f
 
 theorem dihedralTiny_rescaled_dist_lt (p x : dihedralZeroSource) :
@@ -93,7 +92,7 @@ theorem dihedralTiny_rescaled_dist_lt (p x : dihedralZeroSource) :
 theorem dihedralTiny_rank_zero {β : ℕ → ℝ} (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4)
     (p : dihedralZeroSource) :
     scaledSplittingRank.{0, 0} dihedralTinyRho dihedralTinyRho_pos β p = 0 := by
-  rw [scaledSplittingRank_eq_iff]
+  rw [DifferentialGeometry.Geometry.Metric.Approximation.scaledSplittingRank_eq_iff]
   refine ⟨by norm_num, fun h => absurd rfl h, fun j hj hj3 => ?_⟩
   rintro ⟨Y, mY, q, ⟨f⟩⟩
   have hv : ‖(EuclideanSpace.single (⟨0, hj⟩ : Fin j) (2 : ℝ) : EuclideanSpace ℝ (Fin j))‖ = 2 := by
@@ -118,7 +117,7 @@ theorem dihedralTiny_not_mem_stratum {β : ℕ → ℝ} (hβ : ∀ j, 1 ≤ j �
   exact hk (Fin.ext hp.symm)
 
 theorem dihedralTiny_not_isEdgePoint {Δ b s : ℝ} (hb : b ≤ 1 / 4) (a : dihedralZeroSource) :
-    ¬ @isEdgePoint.{0, 0} dihedralZeroSource
+    ¬ @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} dihedralZeroSource
       (dihedralTinyMetricSpace.rescale (dihedralTinyRho a)⁻¹
         (inv_pos.mpr (dihedralTinyRho_pos a))) a Δ b s := by
   rintro ⟨Y, mY, q, C, hC, -, ⟨F⟩, -⟩
@@ -321,7 +320,7 @@ theorem dihedralTiny_rescaled_dist_le (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
 
 def dihedralTinyConeMap (hδ : 0 < δ) (hδ1 : δ < 1) (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
     (c : dihedralZeroSource) :
-    @KleinerLottApprox dihedralZeroSource PUnit.{1} (dihedralTinyMetricSpace.rescale
+    @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox dihedralZeroSource PUnit.{1} (dihedralTinyMetricSpace.rescale
       (T * dihedralTinyScale)⁻¹ (inv_pos.mpr (dihedralTiny_radius_pos hT))) _ c
       PUnit.unit δ := by
   letI : MetricSpace dihedralZeroSource := dihedralTinyMetricSpace.rescale

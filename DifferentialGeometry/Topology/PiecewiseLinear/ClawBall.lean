@@ -65,7 +65,7 @@ theorem CutFrame.isPLCellOn_clawBall
   have hmeet2 : ∀ {a b c : Ea}, a ∈ t → b ∈ t → c ∈ t → b ≠ c →
       segment ℝ a b ∩ segment ℝ a c ⊆ {a} := by
     intro a b c ha hb hc hbc z hz
-    have h := SimplicialComplex.segment_inter_segment_subset (hface ha hb) (hface ha hc) hz
+    have h := TetraClaws.segment_inter_segment_subset (hface ha hb) (hface ha hc) hz
     have hset : ({a, b} : Set Ea) ∩ {a, c} ⊆ {a} := by
       rintro u ⟨hu1, hu2⟩
       rcases hu1 with hu1 | hu1
@@ -82,7 +82,7 @@ theorem CutFrame.isPLCellOn_clawBall
       b ≠ c → b ≠ d → Disjoint (segment ℝ a b) (segment ℝ c d) := by
     intro a b c d ha hb hc hd hac had hbc hbd
     refine Set.disjoint_left.mpr fun z hz hz' => ?_
-    have h := SimplicialComplex.segment_inter_segment_subset (hface ha hb) (hface hc hd) ⟨hz, hz'⟩
+    have h := TetraClaws.segment_inter_segment_subset (hface ha hb) (hface hc hd) ⟨hz, hz'⟩
     have hset : ({a, b} : Set Ea) ∩ {c, d} = ∅ := by
       refine eq_empty_of_forall_notMem fun u hu => ?_
       rcases hu.1 with hu1 | hu1 <;> rcases hu.2 with hu2 | hu2

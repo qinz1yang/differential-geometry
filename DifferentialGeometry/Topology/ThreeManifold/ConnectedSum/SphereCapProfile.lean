@@ -48,7 +48,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Topology.SphereUnitFilling
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 
 def capWeight (ρ : ℝ) : ℝ := Real.smoothTransition (4 * (ρ - 3 / 2))
 
@@ -189,4 +189,4 @@ lemma capRadius_lt_one {ρ : ℝ} (h : 1 < ρ) : capRadius ρ < 1 := by
 
 lemma capRadius_injOn : InjOn capRadius (Ici 1) := capRadius_strictAntiOn.injOn
 
-end DifferentialGeometry.Topology.SphereUnitFilling
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum

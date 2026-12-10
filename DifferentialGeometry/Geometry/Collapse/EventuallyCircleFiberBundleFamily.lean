@@ -15,9 +15,9 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,8 +25,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,12 +42,12 @@ theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) 
         (g : ∀ i, SmoothRiemannianMetric I (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ LipschitzWith (Real.toNNReal Λ) ρ ∧
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        (∀ p, Comparison.Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         ∃ J : Set (X i), J.Finite ∧
           (∀ j ∈ J, @HasEuclideanSplitting.{u, 0} (X i)
             ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) j 2 β) ∧
@@ -59,7 +59,7 @@ theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) 
             modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
               modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)) ∧
           ∀ j ∈ J, ∃ (Y : Type) (mY : MetricSpace Y) (a : Y), letI := mY
-            ∃ F : @KleinerLottApprox (X i) _ ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) _
+            ∃ F : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) _ ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) _
               j (WithLp.toLp 2 ((0 : ℝ²), a)) β,
             let hmet := hmetric i
             let hMc : CompleteSpace (X i) := complete_of_compact
@@ -80,20 +80,20 @@ theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) 
                 (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
                 (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
                 ∀ R (hR : 0 < R) (hRr : R < 100),
-                  let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+                  let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
                   letI := regularFiberChartedSpace f y₀
                     (contMDiff_diskPreimageMap isOpen_ball hη 100)
                     (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
                   let U : TopologicalSpace.Opens
                       (diskPreimageOpens (ball j 200) isOpen_ball η hη.continuousOn 100) :=
-                    ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-                      (normedBallInner (F := ℝ²) 100 R).isOpen.preimage
+                    ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+                      (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                         (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-                  ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+                  ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                       (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                      ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+                      ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
                     (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-              (Module.finrank ℝ E = 3 → ∀ z : normedBallOpens (F := ℝ²) 100,
+              (Module.finrank ℝ E = 3 → ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100,
                 let f := diskPreimageMap (ball j 200) isOpen_ball η hη.continuousOn 100
                 letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
                   (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
@@ -120,7 +120,7 @@ theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) 
     linarith only [h]
   have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := div_pos hw (zero_lt_one.trans hden)
   have hvc : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < 4 * Real.pi / 3 := (div_lt_self hw hden).trans hwc
-  filter_upwards [eventually_exists_smooth_modifiedScale hdim g hmetric hα hstand hΛ hw hwc,
+  filter_upwards [Comparison.Volume.eventually_exists_smooth_modifiedScale hdim g hmetric hα hstand hΛ hw hwc,
     hLC09 w hw hww₀ hwc X g hmetric α hα hstand,
     hα.eventually (eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹),
     hα.eventually (eventually_gt_atTop (2 * (β⁻¹ + 6000001)))] with i hscale hmodel hiv hiβ
@@ -132,20 +132,20 @@ theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) 
     rw [inv_le_comm₀ hαpos hv]
     exact hiv
   have hcurv : ∀ (p : X i) (L : ℝ), 0 < L → 2 * L < α i →
-      ENNReal.ofReal (L * ρ p) < curvatureRadius (g i) p := by
+      ENNReal.ofReal (L * ρ p) < Curvature.CurvatureRadius.curvatureRadius (g i) p := by
     intro p L hL hLα
-    have hu' := (firstVolumeScale_spec (g i) hdim p (inv_pos.mpr hαpos) (hαinv.trans_lt hvc)).1
-    have hule : firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) ≤
-        firstVolumeScale (g i) p (α i)⁻¹ :=
-      (firstVolumeScale_strictAntiOn (g i) hdim p).antitoneOn
+    have hu' := (Comparison.Volume.firstVolumeScale_spec (g i) hdim p (inv_pos.mpr hαpos) (hαinv.trans_lt hvc)).1
+    have hule : Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) ≤
+        Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹ :=
+      (Comparison.Volume.firstVolumeScale_strictAntiOn (g i) hdim p).antitoneOn
         ⟨inv_pos.mpr hαpos, hαinv.trans_lt hvc⟩ ⟨hv, hvc⟩ hαinv
-    have hlt : L * ρ p < α i * firstVolumeScale (g i) p (α i)⁻¹ := by
-      calc L * ρ p < L * (2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) :=
+    have hlt : L * ρ p < α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹ := by
+      calc L * ρ p < L * (2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) :=
             mul_lt_mul_of_pos_left (hρb p).2.2 hL
-        _ ≤ L * (2 * firstVolumeScale (g i) p (α i)⁻¹) :=
+        _ ≤ L * (2 * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) :=
             mul_le_mul_of_nonneg_left
               (mul_le_mul_of_nonneg_left hule (by norm_num : (0 : ℝ) ≤ 2)) hL.le
-        _ < α i * firstVolumeScale (g i) p (α i)⁻¹ := by
+        _ < α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹ := by
             rw [← mul_assoc, mul_comm L 2]
             exact mul_lt_mul_of_pos_right hLα hu'
     exact ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hαpos hu')).mpr hlt).trans_le (hstand i p)
@@ -176,21 +176,21 @@ theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) 
     rw [Real.coe_toNNReal _ hΛ.le]
     exact hΛsmall
   have hsec1 : ∀ p : S, ∀ y ∈ ball (p : X i) (β⁻¹ * ρ p),
-      SectionalBoundedBelowAt (g i) y (-(β ^ 2 * (ρ p)⁻¹ ^ 2)) := by
+      Comparison.SectionalBoundedBelowAt (g i) y (-(β ^ 2 * (ρ p)⁻¹ ^ 2)) := by
     intro p y hy
     rw [← DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm (g i)
       hEnorm] at hy
-    have h := sectionalBoundedBelowAt_of_lt_curvatureRadius (g i)
+    have h := Curvature.CurvatureRadius.sectionalBoundedBelowAt_of_lt_curvatureRadius (g i)
       (hcurv p β⁻¹ (inv_pos.mpr hβ) (by linarith only [hiβ])) hy
     have he : -((β⁻¹ * ρ p) ^ 2)⁻¹ = -(β ^ 2 * (ρ p)⁻¹ ^ 2) := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, ← inv_pow]
     rwa [he] at h
   have hsec2 : ∀ p : S, ∀ y ∈ ball (p : X i) ((3 * 2000000 + 2 / 3) * ρ p),
-      SectionalBoundedBelowAt (g i) y (-((2000000 * ρ p) ^ 2)⁻¹) := by
+      Comparison.SectionalBoundedBelowAt (g i) y (-((2000000 * ρ p) ^ 2)⁻¹) := by
     intro p y hy
     rw [← DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm (g i)
       hEnorm] at hy
-    have h := sectionalBoundedBelowAt_of_lt_curvatureRadius (g i)
+    have h := Curvature.CurvatureRadius.sectionalBoundedBelowAt_of_lt_curvatureRadius (g i)
       (hcurv p (3 * 2000000 + 2 / 3) (by norm_num)
         (by linarith only [hiβ, inv_pos.mpr hβ])) hy
     refine h.mono ?_

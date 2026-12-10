@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-def loopCircleRegionData : CircleRegion (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopCircleRegionData : CircleRegion (Geometrization.carrier standardThreeSphereLift.{0}) where
   Base := loopCircleBase
   domain := loopCircleDomain
   domain_interior := by intro p hp; exact BoundarylessManifold.isInteriorPoint

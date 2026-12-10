@@ -11,63 +11,61 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 
 theorem memWkp_diffQuot_one_two
-    {u : E → ℝ} (hu : MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
-    MemWkp 1 2 (diffQuot k h u) univ :=
-  (memWkp_diffQuot hu k h).1
+    {u : E → ℝ} (hu : Sobolev.Euclidean.MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
+    Sobolev.Euclidean.MemWkp 1 2 (diffQuot k h u) univ :=
+  (Tools.memWkp_diffQuot hu k h).1
 
 theorem chosenWeakPartialOrZero_diffQuot_ae
-    {u : E → ℝ} (hu : MemWkp 1 2 u univ) (k j : Fin d) (h : ℝ) :
-    chosenWeakPartialOrZero 2 j (diffQuot k h u) univ =ᵐ[volume]
-      diffQuot k h (chosenWeakPartialOrZero 2 j u univ) :=
-  (memWkp_diffQuot hu k h).2.2 j
+    {u : E → ℝ} (hu : Sobolev.Euclidean.MemWkp 1 2 u univ) (k j : Fin d) (h : ℝ) :
+    Sobolev.Euclidean.chosenWeakPartialOrZero 2 j (diffQuot k h u) univ =ᵐ[volume]
+      diffQuot k h (Sobolev.Euclidean.chosenWeakPartialOrZero 2 j u univ) :=
+  (Tools.memWkp_diffQuot hu k h).2.2 j
 
 theorem wkpNorm_diffQuot_one_two_le
-    {u : E → ℝ} (hu : MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
-    iteratedWeakSobolevNorm 1 2 (diffQuot k h u) univ ≤
-      ENNReal.ofReal (2 * |h⁻¹|) * iteratedWeakSobolevNorm 1 2 u univ := by
-  simpa only [abs_inv] using (memWkp_diffQuot hu k h).2.1
+    {u : E → ℝ} (hu : Sobolev.Euclidean.MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
+    Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 (diffQuot k h u) univ ≤
+      ENNReal.ofReal (2 * |h⁻¹|) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 u univ := by
+  simpa only [abs_inv] using (Tools.memWkp_diffQuot hu k h).2.1
 
 theorem exists_wkpNorm_nirenbergTestFunction_le
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
-    : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : Fin d) (h : ℝ) {u : E → ℝ}, MemWkp 1 2 u univ →
-      iteratedWeakSobolevNorm 1 2 (nirenbergTestFunction k h η u) univ ≤
-        ENNReal.ofReal (C * |h⁻¹| ^ 2) * iteratedWeakSobolevNorm 1 2 u univ := by
+    : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : Fin d) (h : ℝ) {u : E → ℝ}, Sobolev.Euclidean.MemWkp 1 2 u univ →
+      Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 (nirenbergTestFunction k h η u) univ ≤
+        ENNReal.ofReal (C * |h⁻¹| ^ 2) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 u univ := by
   have hηsq : ContDiff ℝ (⊤ : ℕ∞) (fun x => (η x) ^ 2) := hη.pow 2
   have hηsqc : HasCompactSupport (fun x => (η x) ^ 2) := by
     exact hηc.comp_left (g := fun y : ℝ => y ^ 2) (by simp)
-  obtain ⟨B, hB, hBd⟩ := exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hηsq hηsqc 1
-  obtain ⟨K, hK, hKb⟩ := wkpNorm_smul_smooth_bounded_le_one 1 le_rfl
+  obtain ⟨B, hB, hBd⟩ := Sobolev.Euclidean.exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hηsq hηsqc 1
+  obtain ⟨K, hK, hKb⟩ := Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le_one 1 le_rfl
     (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     isOpen_univ hηsq hB (fun j hj x _ => hBd x j hj)
   refine ⟨4 * K, by positivity, ?_⟩
   intro k h u hu
   have hq := memWkp_diffQuot_one_two hu k h
-  have hmul : MemWkp 1 2 (fun x => (η x)^2 * diffQuot k h u x) univ :=
+  have hmul : Sobolev.Euclidean.MemWkp 1 2 (fun x => (η x)^2 * diffQuot k h u x) univ :=
     hq.smul_smooth_bounded 1 (by norm_num) isOpen_univ hηsq
       (fun j hj x _ => hBd x j hj)
   unfold nirenbergTestFunction
   calc
-    iteratedWeakSobolevNorm 1 2
+    Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2
         (diffQuot k (-h) (fun x => (η x)^2 * diffQuot k h u x)) univ ≤
-        ENNReal.ofReal (2 * |(-h)⁻¹|) * iteratedWeakSobolevNorm 1 2
+        ENNReal.ofReal (2 * |(-h)⁻¹|) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2
           (fun x => (η x)^2 * diffQuot k h u x) univ :=
       wkpNorm_diffQuot_one_two_le hmul k (-h)
     _ ≤ ENNReal.ofReal (2 * |(-h)⁻¹|) * (ENNReal.ofReal K *
-        (ENNReal.ofReal (2 * |h⁻¹|) * iteratedWeakSobolevNorm 1 2 u univ)) :=
+        (ENNReal.ofReal (2 * |h⁻¹|) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 u univ)) :=
       mul_le_mul' le_rfl ((hKb hq).trans (mul_le_mul' le_rfl
         (wkpNorm_diffQuot_one_two_le hu k h)))
     _ = ENNReal.ofReal ((4 * K) * |h⁻¹| ^ 2) *
-        iteratedWeakSobolevNorm 1 2 u univ := by
+        Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 u univ := by
       rw [inv_neg, abs_neg]
       have hfactor : ENNReal.ofReal ((2 * |h⁻¹|) * K * (2 * |h⁻¹|)) =
           ENNReal.ofReal (2 * |h⁻¹|) * ENNReal.ofReal K * ENNReal.ofReal (2 * |h⁻¹|) := by
@@ -81,19 +79,19 @@ theorem exists_wkpNorm_nirenbergTestFunction_le_local
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
     {r : ℝ} (hηs : Metric.cthickening r (tsupport η) ⊆ Ω) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : Fin d) (h : ℝ), |h| ≤ r →
-      ∀ {u : E → ℝ}, MemWkp 1 2 u Ω →
-      iteratedWeakSobolevNorm 1 2 (nirenbergTestFunction k h η u) univ ≤
-        ENNReal.ofReal (C * |h⁻¹| ^ 2) * iteratedWeakSobolevNorm 1 2 u Ω := by
+      ∀ {u : E → ℝ}, Sobolev.Euclidean.MemWkp 1 2 u Ω →
+      Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 (nirenbergTestFunction k h η u) univ ≤
+        ENNReal.ofReal (C * |h⁻¹| ^ 2) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 u Ω := by
   obtain ⟨δ, χ, _, _, hχ, hχc, _, hχone, hχs⟩ :=
-    exists_smooth_cutoff_with_neighborhood (hηc.cthickening (r := r)) hΩ hηs
-  obtain ⟨B, hB, hBd⟩ := exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hχ hχc 1
-  obtain ⟨K, hK, hKb⟩ := wkpNorm_smul_smooth_bounded_le_one 1 le_rfl
+    Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood (hηc.cthickening (r := r)) hΩ hηs
+  obtain ⟨B, hB, hBd⟩ := Sobolev.Euclidean.exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hχ hχc 1
+  obtain ⟨K, hK, hKb⟩ := Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le_one 1 le_rfl
     (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     hΩ hχ hB (fun j hj x _ => hBd x j hj)
   obtain ⟨L, hL, hLb⟩ := exists_wkpNorm_nirenbergTestFunction_le hη hηc
   refine ⟨L * K, mul_nonneg hL hK.le, ?_⟩
   intro k h hh u hu
-  have hv : MemWkp 1 2 (fun x => χ x * u x) Ω :=
+  have hv : Sobolev.Euclidean.MemWkp 1 2 (fun x => χ x * u x) Ω :=
     hu.smul_smooth_bounded 1 (by norm_num) hΩ hχ (fun j hj x _ => hBd x j hj)
   have hvs : tsupport (fun x => χ x * u x) ⊆ Ω :=
     (tsupport_smul_subset_left χ u).trans hχs
@@ -107,21 +105,21 @@ theorem exists_wkpNorm_nirenbergTestFunction_le_local
     simp only [hχone x (Metric.self_subset_cthickening _ hxr), one_mul]
   rw [heq]
   calc
-    iteratedWeakSobolevNorm 1 2 (nirenbergTestFunction k h η (fun x => χ x * u x)) univ ≤
-        ENNReal.ofReal (L * |h⁻¹| ^ 2) * iteratedWeakSobolevNorm 1 2 (fun x => χ x * u x) univ :=
+    Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 (nirenbergTestFunction k h η (fun x => χ x * u x)) univ ≤
+        ENNReal.ofReal (L * |h⁻¹| ^ 2) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 (fun x => χ x * u x) univ :=
       hLb k h hvu
-    _ = ENNReal.ofReal (L * |h⁻¹| ^ 2) * iteratedWeakSobolevNorm 1 2 (fun x => χ x * u x) Ω := by
-      rw [wkpNorm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hv hvs hvc]
-    _ ≤ ENNReal.ofReal (L * |h⁻¹| ^ 2) * (ENNReal.ofReal K * iteratedWeakSobolevNorm 1 2 u Ω) :=
+    _ = ENNReal.ofReal (L * |h⁻¹| ^ 2) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 (fun x => χ x * u x) Ω := by
+      rw [Sobolev.Euclidean.wkpNorm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hv hvs hvc]
+    _ ≤ ENNReal.ofReal (L * |h⁻¹| ^ 2) * (ENNReal.ofReal K * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 u Ω) :=
       mul_le_mul' le_rfl (hKb hu)
-    _ = ENNReal.ofReal ((L * K) * |h⁻¹| ^ 2) * iteratedWeakSobolevNorm 1 2 u Ω := by
+    _ = ENNReal.ofReal ((L * K) * |h⁻¹| ^ 2) * Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 u Ω := by
       rw [show (L * K) * |h⁻¹| ^ 2 = (L * |h⁻¹| ^ 2) * K by ring,
         ENNReal.ofReal_mul (mul_nonneg hL (sq_nonneg _))]
       simp only [mul_assoc]
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ}
 
@@ -185,9 +183,9 @@ theorem nirenbergTestFunction_smul (k : Fin d) (h c : ℝ) (η u : E → ℝ) :
     ring
   rw [heq, diffQuot_smul]
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 open Metric
 
@@ -246,4 +244,4 @@ theorem integral_cutoff_sq_diffQuot_le_eLpNorm_weakPartial_sq
   rw [hid, ← mul_pow]
   exact pow_le_pow_left₀ ENNReal.toReal_nonneg hnormReal 2
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

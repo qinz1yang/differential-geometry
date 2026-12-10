@@ -40,9 +40,9 @@ def hUpperDiffeomorph (n : ℕ) (r : ℕ∞ω := ∞) :
 
 end DifferentialGeometry.Hyperboloid
 
-namespace DifferentialGeometry.HyperbolicAction
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
-open ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 
 theorem contMDiff_po_smul (n : ℕ) (r : ℕ∞ω) (q : PO (n + 1) 1) :
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1)))
@@ -66,4 +66,4 @@ theorem contMDiffConstSMul_poMulAction (n : ℕ) (r : ℕ∞ω) :
   let : MulAction (PO (n + 1) 1) (Hyperbolic.HUpper (n + 1)) := poMulAction (by omega)
   exact ⟨contMDiff_po_smul n r⟩
 
-end DifferentialGeometry.HyperbolicAction
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

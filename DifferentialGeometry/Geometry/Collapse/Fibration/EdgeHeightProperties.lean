@@ -13,8 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +21,8 @@ section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -62,7 +60,7 @@ namespace StageChainWithPlanes
 
 theorem edgeDomain_base_coordinate (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (k : L.edge.finite_centres.toFinset) :
-    ∃ ψ : ℝ → BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²),
+    ∃ ψ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * Δ)) ∧
       ∀ x ∈ ball k.1 (100 * Δ * ρ k.1), |L.edge.coord k.1 x| < 5 * Δ →
         L.edge.smoothing x / ρ x < 5 * Δ →
@@ -103,7 +101,7 @@ theorem edgeDomain_base_coordinate (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c 
 
 theorem coordinate_uniqueness {Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw}
     (k : L.edge.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
     (hw : w ∈ Ĉ.toChain.finalBase 1 ∩ markedCondition
       (axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
       (gafEdgeMarker L.toLocalChartFamily L.zero k) (ρ k.1) Δ)
@@ -131,7 +129,7 @@ theorem coordinate_uniqueness {Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw}
     exact ((Ĉ.edgeBase_chart k).2.1).injOn hmem hw h
 
 theorem thirdStage_fibre_eq (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
-    {w₀ : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
+    {w₀ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
     (hw₀ : w₀ ∈ Ĉ.toChain.markedBase 1)
     (hB : Ĉ.toChain.laterTransport 1 w₀ ∈ Ĉ.edgeMarkedBase) :
     {x | x ∈ ({p | L.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < Ĉ.toChain.scale p ∧
@@ -176,7 +174,7 @@ theorem thirdStage_fibre_eq (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (h�
 theorem itemB_row (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
     (∀ k : L.edge.finite_centres.toFinset, type_of% (Ĉ.edgeDomain_base_coordinate k)) ∧
     (∀ (k : L.edge.finite_centres.toFinset)
-      (w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+      (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
       (hw : w ∈ Ĉ.toChain.finalBase 1 ∩ markedCondition
         (axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
         (gafEdgeMarker L.toLocalChartFamily L.zero k) (ρ k.1) Δ) {x : X}
@@ -184,7 +182,7 @@ theorem itemB_row (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ 
       (ht : L.edge.smoothing x / ρ x < 5 * Δ),
       type_of% (coordinate_uniqueness (Ĉ := Ĉ) k hw hx hη ht)) ∧
     (∀ p : X, type_of% (Ĉ.toChain.third_stage_unchanged p)) ∧
-    (∀ (w₀ : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+    (∀ (w₀ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
       (hw₀ : w₀ ∈ Ĉ.toChain.markedBase 1) (hB : Ĉ.toChain.laterTransport 1 w₀ ∈ Ĉ.edgeMarkedBase),
       type_of% (Ĉ.thirdStage_fibre_eq hΔ hw₀ hB)) :=
   ⟨fun k => Ĉ.edgeDomain_base_coordinate k,
@@ -198,8 +196,8 @@ end
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

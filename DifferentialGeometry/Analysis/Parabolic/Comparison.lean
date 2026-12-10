@@ -17,16 +17,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
 
-private noncomputable def timeShiftFamily (G : MetricConnectionFamily (I := I) (M := M) ℝ)
-    (τ : ℝ) : MetricConnectionFamily (I := I) (M := M) ℝ where
+private noncomputable def timeShiftFamily (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
+    (τ : ℝ) : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ where
   metric s := G.metric (s + τ)
   connection s := G.connection (s + τ)
   metricCompatible s := G.metricCompatible (s + τ)
 
 omit [I.Boundaryless] [CompactSpace M] in
 private theorem isHeatPotSubsolutionOn_timeShift
-    {Dsub Dsub' : RealTimeInterval}
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    {Dsub Dsub' : TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (V u : ℝ → M → ℝ) (τ : ℝ)
     (hsub : IsHeatPotSubsolutionOn Dsub G V u)
     (hcar : ∀ s : ℝ, s ∈ Dsub'.carrier → s + τ ∈ Dsub.carrier)
@@ -63,19 +63,19 @@ private theorem isHeatPotSubsolutionOn_timeShift
         (deriv (fun s : ℝ => u s x) (t + τ)) t :=
       HasDerivAt.comp_add_const t τ h2
     have hgoal : deriv (fun r : ℝ => u (r + τ) x) t ≤
-        laplacianAt (I := I) G (t + τ) (u (t + τ)) x + V (t + τ) x * u (t + τ) x := by
+        Family.laplacianAt (I := I) G (t + τ) (u (t + τ)) x + V (t + τ) x * u (t + τ) x := by
       rw [h3.deriv]
       exact hsub.equation_le (t + τ) (hreg t ht) x
     exact hgoal
 
 theorem heat_subsolution_window_le
     {a b t₁ t₂ : ℝ} (ha : a < t₁) (h12 : t₁ ≤ t₂) (hb : t₂ < b)
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ} {u : ℝ → M → ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ} {u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2)
       (Ioo a b ×ˢ univ))
     {K B : ℝ}
     (hevol : ∀ t ∈ Ioo t₁ t₂, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => u s x) d t ∧
-      d ≤ laplacianAt G t (u t) x + K)
+      d ≤ Family.laplacianAt G t (u t) x + K)
     (hinit : ∀ y, u t₁ y ≤ B) :
     ∀ x, u t₂ x ≤ B + K * (t₂ - t₁) := by
   have hslice : ∀ t ∈ Ioo a b, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) := by
@@ -88,7 +88,7 @@ theorem heat_subsolution_window_le
   let w : ℝ → M → ℝ := fun s y => u s y - K * (s - t₁)
   have hlin : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => K * (q.1 - t₁)) :=
     contMDiff_const.mul (contMDiff_fst.sub contMDiff_const)
-  have hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed t₁ t₂ h12) G
+  have hsub : IsHeatPotSubsolutionOn (TimeInterval.RealTimeInterval.closed t₁ t₂ h12) G
       (fun _ _ => 0) w :=
     { jointSmooth := (hu.mono (prod_mono (fun s (hs : s ∈ Ioo t₁ t₂) =>
           (⟨ha.trans hs.1, lt_trans hs.2 hb⟩ : s ∈ Ioo a b)) le_rfl)).sub hlin.contMDiffOn
@@ -107,17 +107,17 @@ theorem heat_subsolution_window_le
             simpa using ((hasDerivAt_id s).sub_const t₁).const_mul K
           exact hd.sub h2
         rw [hw.deriv]
-        have hlap : laplacianAt G s (w s) y = laplacianAt G s (u s) y := by
-          unfold laplacianAt
+        have hlap : Family.laplacianAt G s (w s) y = Family.laplacianAt G s (u s) y := by
+          unfold Family.laplacianAt
           exact laplacian_sub_const _ _ (K * (s - t₁))
             (fun z => ((hslice s (hIcc s ⟨hs.1.le, hs.2.le⟩)).mdifferentiableAt
               (by simp))) y
         rw [hlap]
         linarith }
   have hT' : (0 : ℝ) ≤ t₂ - t₁ := sub_nonneg.mpr h12
-  have hsh : IsHeatPotSubsolutionOn (RealTimeInterval.closed 0 (t₂ - t₁) hT')
+  have hsh : IsHeatPotSubsolutionOn (TimeInterval.RealTimeInterval.closed 0 (t₂ - t₁) hT')
       (timeShiftFamily G t₁) (fun _ _ => 0) (fun s x => w (s + t₁) x) :=
-    isHeatPotSubsolutionOn_timeShift (Dsub' := RealTimeInterval.closed 0 (t₂ - t₁) hT')
+    isHeatPotSubsolutionOn_timeShift (Dsub' := TimeInterval.RealTimeInterval.closed 0 (t₂ - t₁) hT')
       G (fun _ _ => 0) w t₁ hsub
       (fun s hs => (⟨by linarith [hs.1], by linarith [hs.2]⟩ : s + t₁ ∈ Icc t₁ t₂))
       (fun s hs => (⟨by linarith [hs.1], by linarith [hs.2]⟩ : s + t₁ ∈ Ioo t₁ t₂))

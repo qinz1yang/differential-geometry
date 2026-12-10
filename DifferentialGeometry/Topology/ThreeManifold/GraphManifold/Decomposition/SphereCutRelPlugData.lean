@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -23,7 +23,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 structure SolidCapPlug (P : CompactCarrier.{u}) where
   seam : SphereSeam P
   portCount : ℕ
-  ports : BoundaryTori P portCount
+  ports : Geometrization.GraphPresentation.BoundaryTori P portCount
   cut : SphereCutCapped P seam ports
   piece : Fin 2 → TopologicalSpace.Opens cut.Q.Carrier
   piece_disjoint : Disjoint (piece 0 : Set cut.Q.Carrier) (piece 1)

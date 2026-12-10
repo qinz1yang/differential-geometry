@@ -19,17 +19,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lRegularizedLagrangian_forwardTime
-    (S : SolutionFamily (I := I) (M := M)) (T u : ℝ) (gamma : ℝ → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T u : ℝ) (gamma : ℝ → M)
     (hgamma : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma (T - u ^ 2)) :
     lRegularizedLagrangian S T (fun r => gamma (T - r ^ 2)) u =
       2 * u ^ 2 * (S.scalar (T - u ^ 2) (gamma (T - u ^ 2)) +
         (S.metric (T - u ^ 2)).inner (gamma (T - u ^ 2))
-          (lVelocity gamma (T - u ^ 2)) (lVelocity gamma (T - u ^ 2))) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma (T - u ^ 2)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma (T - u ^ 2))) := by
   have hclock : HasDerivAt (fun r : ℝ => T - r ^ 2) (-2 * u) u := by
     simpa [neg_mul] using (hasDerivAt_pow 2 u).const_sub T
   have hvel := Geometry.Metric.lVelocity_comp_of_hasDerivAt (r := fun r : ℝ => T - r ^ 2) (u := u) hgamma hclock
@@ -40,21 +40,21 @@ theorem lRegularizedLagrangian_forwardTime
   ring
 
 theorem lRegularizedAction_eq_integral_forwardTime
-    (S : SolutionFamily (I := I) (M := M)) {T a b : ℝ} (hab : a ≤ b) (hbT : b ≤ T)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {T a b : ℝ} (hab : a ≤ b) (hbT : b ≤ T)
     (gamma : ℝ → M)
     (hgamma : ∀ t ∈ Ioo a b, MDifferentiableAt 𝓘(ℝ, ℝ) I gamma t) :
     lRegularizedAction S T (fun u => gamma (T - u ^ 2))
         (Real.sqrt (T - b)) (Real.sqrt (T - a)) =
       ∫ t in a..b, Real.sqrt (T - t) *
         (S.scalar t (gamma t) + (S.metric t).inner (gamma t)
-          (lVelocity gamma t) (lVelocity gamma t)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)) := by
   have haT := hab.trans hbT
   have horder : Real.sqrt (T - b) ≤ Real.sqrt (T - a) := Real.sqrt_le_sqrt (by linarith)
   have hchange := intervalIntegral.integral_comp_mul_deriv_of_deriv_nonpos
     (f := fun u : ℝ => T - u ^ 2) (f' := fun u : ℝ => -2 * u)
     (g := fun t => Real.sqrt (T - t) *
       (S.scalar t (gamma t) + (S.metric t).inner (gamma t)
-        (lVelocity gamma t) (lVelocity gamma t)))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t)))
     (a := Real.sqrt (T - b)) (b := Real.sqrt (T - a))
     (by fun_prop)
     (by intro u _; simpa [neg_mul] using (hasDerivAt_pow 2 u).const_sub T)
@@ -68,7 +68,7 @@ theorem lRegularizedAction_eq_integral_forwardTime
   have hcongr : (∫ u in Real.sqrt (T - b)..Real.sqrt (T - a),
       (fun t => Real.sqrt (T - t) *
         (S.scalar t (gamma t) + (S.metric t).inner (gamma t)
-          (lVelocity gamma t) (lVelocity gamma t))) (T - u ^ 2) * (-2 * u)) =
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity gamma t))) (T - u ^ 2) * (-2 * u)) =
       -lRegularizedAction S T (fun u => gamma (T - u ^ 2))
         (Real.sqrt (T - b)) (Real.sqrt (T - a)) := by
     rw [lRegularizedAction, ← intervalIntegral.integral_neg]
@@ -103,10 +103,10 @@ variable {E F H G M N : Type*}
   [I.Boundaryless] [J.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-  {D D' : RealTimeInterval}
+  {D D' : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
-    (S : SolutionFamily (I := I) (M := M)) (U : SolutionFamily (I := J) (M := N))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N))
     (Phi : M → N) (hPhi : IsLocalDiffeomorph I J ∞ Phi)
     {birth q T a b : ℝ} (hq : 0 < q) (hab : a ≤ b) (hbT : birth + b / q ≤ T)
     (hmetric : ∀ t ∈ Ioo a b, S.metric t =
@@ -116,7 +116,7 @@ theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
         (Real.sqrt (T - birth - b / q)) (Real.sqrt (T - birth - a / q)) =
       ∫ t in a..b, Real.sqrt (T - birth - t / q) *
         (S.scalar t (beta t) + (S.metric t).inner (beta t)
-          (lVelocity (I := I) beta t) (lVelocity (I := I) beta t)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta t)) := by
   let gamma : ℝ → N := fun s => Phi (beta (q * (s - birth)))
   have hphysical : birth + a / q ≤ birth + b / q := by gcongr
   have hgamma : ∀ s ∈ Ioo (birth + a / q) (birth + b / q),
@@ -136,7 +136,7 @@ theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
     (f := fun t : ℝ => birth + t / q) (f' := fun _ : ℝ => q⁻¹)
     (g := fun s => Real.sqrt (T - s) *
       (U.scalar s (gamma s) + (U.metric s).inner (gamma s)
-        (lVelocity (I := J) gamma s) (lVelocity (I := J) gamma s)))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) gamma s)))
     (a := a) (b := b) (by fun_prop)
     (by
       intro t _
@@ -145,10 +145,10 @@ theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
   have hcongr : (∫ t in a..b,
       (fun s => Real.sqrt (T - s) *
         (U.scalar s (gamma s) + (U.metric s).inner (gamma s)
-          (lVelocity (I := J) gamma s) (lVelocity (I := J) gamma s))) (birth + t / q) * q⁻¹) =
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) gamma s))) (birth + t / q) * q⁻¹) =
       ∫ t in a..b, Real.sqrt (T - birth - t / q) *
         (S.scalar t (beta t) + (S.metric t).inner (beta t)
-          (lVelocity (I := I) beta t) (lVelocity (I := I) beta t)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta t)) := by
     apply intervalIntegral.integral_congr_uIoo
     intro t ht
     have ht' : t ∈ Ioo a b := by simpa [uIoo, min_eq_left hab, max_eq_right hab] using ht
@@ -160,7 +160,7 @@ theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
     change Real.sqrt (T - (birth + t / q)) *
       (metricScalarAt (U.metric (birth + t / q)) (gamma (birth + t / q)) +
         (U.metric (birth + t / q)).inner (gamma (birth + t / q))
-          (lVelocity (I := J) gamma (birth + t / q)) (lVelocity (I := J) gamma (birth + t / q))) * q⁻¹ = _
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) gamma (birth + t / q)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) gamma (birth + t / q))) * q⁻¹ = _
     have hpoint : gamma (birth + t / q) = Phi (beta t) := by simp only [gamma, hclock]
     rw [hpoint, hh]
     rw [show T - (birth + t / q) = T - birth - t / q by ring]

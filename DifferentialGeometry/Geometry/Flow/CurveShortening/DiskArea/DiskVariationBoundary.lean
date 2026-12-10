@@ -16,27 +16,27 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry
 
-open CurveShortening
+open DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
-theorem CurveMap.curvatureVector_loop_eq_riemannianCurveCurvature
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : Surgery.Topology.Circle → Q) (x t : ℝ) :
+theorem Flow.CurveShortening.DiskArea.curvatureVector_loop_eq_riemannianCurveCurvature
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (x t : ℝ) :
     CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) x t =
-      riemannianCurveCurvature g (fun y => γ (y : Surgery.Topology.Circle)) x := rfl
+      riemannianCurveCurvature g (fun y => γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x := rfl
 
 omit [FiniteDimensional ℝ E] in
-theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
+theorem MinimalSurface.Plateau.SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U) (x : ℝ)
     (hconf : DiskMapConformalAt g U (circleMap 0 1 (2 * Real.pi * x))) :
     u.boundarySpeed g x = 2 * Real.pi *
       Real.sqrt (diskMapConformalCoefficient g U (circleMap 0 1 (2 * Real.pi * x))) := by
   simp only [SmoothDisk.boundarySpeed]
-  set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
+  set z : Disk := diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) with hzdef
   have hz : (z : ℂ) = circleMap 0 1 (2 * Real.pi * x) := by
     have h := diskBoundary_angle (2 * Real.pi * x)
     have hθ : 2 * Real.pi * x / (2 * Real.pi) = x := by field_simp
@@ -68,7 +68,7 @@ theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
     Real.sqrt_sq (by positivity : (0 : ℝ) ≤ 2 * Real.pi)]
 
 omit [FiniteDimensional ℝ E] in
-theorem SmoothDisk.inwardConormal_eq_diskMapInwardConormal
+theorem MinimalSurface.Plateau.SmoothDisk.inwardConormal_eq_diskMapInwardConormal
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U) (z : Disk) :
     (u.inwardConormal g z : E) = (diskMapInwardConormal g U (z : ℂ) : E) := by
@@ -88,24 +88,24 @@ theorem SmoothDisk.inwardConormal_eq_diskMapInwardConormal
     rw [hzero, Real.sqrt_zero, inv_zero, neg_zero, zero_smul]
     rfl
 
-theorem SmoothDisk.boundaryCurvatureDensity_eq_diskMapTraceBoundaryDensity
+theorem MinimalSurface.Plateau.SmoothDisk.boundaryCurvatureDensity_eq_diskMapTraceBoundaryDensity
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U)
-    (γ : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (sigma.map theta))
     (hconf : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, DiskMapConformalAt g U z) (x : ℝ) :
     u.boundaryCurvatureDensity g γ sigma htrace x =
       2 * Real.pi * diskMapTraceBoundaryDensity g U
-        (fun t : ℝ => γ (t : Surgery.Topology.Circle))
+        (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         (fun θ => sigma.lift (θ / (2 * Real.pi))) (2 * Real.pi * x) := by
   have hbc : u.boundaryCurvatureDensity g γ sigma htrace x =
-      g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
+      g.inner (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
         (CurveMap.curvatureVector (fun theta _ => γ.toContinuousLoop theta) (fun _ => g)
           (sigma.lift x) 0)
-        (u.inwardConormal g (diskBoundary (x : Surgery.Topology.Circle))) *
+        (u.inwardConormal g (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) *
         u.boundarySpeed g x := rfl
   rw [hbc]
-  set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
+  set z : Disk := diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) with hzdef
   have hz : (z : ℂ) = circleMap 0 1 (2 * Real.pi * x) := by
     have h := diskBoundary_angle (2 * Real.pi * x)
     have hθ : 2 * Real.pi * x / (2 * Real.pi) = x := by field_simp
@@ -119,7 +119,7 @@ theorem SmoothDisk.boundaryCurvatureDensity_eq_diskMapTraceBoundaryDensity
   have hpoint : U (z : ℂ) = u.map z := hU.1 z
   have hcurve : CurveMap.curvatureVector (fun theta _ => γ.toContinuousLoop theta) (fun _ => g)
       (sigma.lift x) 0 =
-      riemannianCurveCurvature g (fun t : ℝ => γ (t : Surgery.Topology.Circle))
+      riemannianCurveCurvature g (fun t : ℝ => γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         (sigma.lift x) := rfl
   have hinward : (u.inwardConormal g z : E) = (diskMapInwardConormal g U (z : ℂ) : E) :=
     SmoothDisk.inwardConormal_eq_diskMapInwardConormal u g hU z
@@ -130,4 +130,4 @@ theorem SmoothDisk.boundaryCurvatureDensity_eq_diskMapTraceBoundaryDensity
   rw [diskMapTraceBoundaryDensity, ← hz, hpoint, hcurve, hφ, hspeed, ← hinward]
   ring
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry

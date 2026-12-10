@@ -35,10 +35,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [IsManifold I 1 M] {D : RealTimeInterval}
+  [IsManifold I 1 M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem isGoodPoint_recentered_of_two_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Hd s B eps kappa : ℝ} (hB : 1 ≤ B) (hs : s ≤ 0)
     (hts : s ∈ D.carrier)
     (hgood : ∀ (x : M) (t : ℝ), t ∈ Set.Icc (-Hd) 0 →
@@ -56,7 +56,7 @@ theorem isGoodPoint_recentered_of_two_le
   linarith
 
 theorem recenteredSource_inputs [T2Space M] [SigmaCompactSpace M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Hd s B eps kappa rho : ℝ} (hB : 2 < B)
     (hs : s ∈ Set.Icc (-Hd) 0)
     (hwindow : Set.Icc (-Hd) 0 ⊆ D.carrier)
@@ -100,14 +100,13 @@ end
 
 section NormalizedPinching
 noncomputable section
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted

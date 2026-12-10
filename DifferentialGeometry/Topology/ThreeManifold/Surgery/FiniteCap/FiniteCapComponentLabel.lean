@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutC
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
 variable {precision : ι → ℝ} {L : ℝ}

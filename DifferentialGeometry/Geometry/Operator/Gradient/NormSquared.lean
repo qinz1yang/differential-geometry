@@ -24,7 +24,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivat
 
 noncomputable section
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
@@ -37,7 +36,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 def normGradSqFun (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) : ℝ :=
   g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x)
@@ -81,10 +79,10 @@ theorem normGradSqFun_eq_zero_iff
     rw [normGradSqFun_def, gradFun_eq_zero_of_mfderiv_eq_zero g f hzero]
     simp
 
-namespace BochnerInternal
+namespace Gradient
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma contMDiff_g_inner
     (g : SmoothRiemannianMetric I M)
@@ -104,7 +102,7 @@ private lemma contMDiff_g_inner
   intro b
   rfl
 
-end BochnerInternal
+end Gradient
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem contMDiff_g_inner_of_smooth_sections
@@ -117,7 +115,7 @@ theorem contMDiff_g_inner_of_smooth_sections
   have hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _)) x (Y x)) := Y.contMDiff
-  exact BochnerInternal.contMDiff_g_inner (I := I) (M := M) g hX hY
+  exact Operator.Gradient.contMDiff_g_inner (I := I) (M := M) g hX hY
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normGradSqFun_continuous [I.Boundaryless]

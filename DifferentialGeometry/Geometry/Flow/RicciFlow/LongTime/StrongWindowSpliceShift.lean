@@ -62,25 +62,24 @@ open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem exists_background_close_of_cyl2_close (ε : ℝ) (p : ℕ) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ η : ℝ, 0 < η ∧ ∀ (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε))
+    ∃ η : ℝ, 0 < η ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε))
       (s e c : ℝ), s ∈ Icc (-1 : ℝ) 0 → |e| < η → |c - 1| < η →
-      (∀ q ≤ p, ∀ x : spatialNeckBuffer ε,
-        metricDerivNorm q g ((cyl2 (s + e) c).restrictOpen (spatialNeckBuffer ε))
-          ((cyl2 (s + e) c).restrictOpen (spatialNeckBuffer ε)) x < η) →
-      ∀ q ≤ p, ∀ x : spatialNeckBuffer ε,
+      (∀ q ≤ p, ∀ x : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε,
+        metricDerivNorm q g ((cyl2 (s + e) c).restrictOpen (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε))
+          ((cyl2 (s + e) c).restrictOpen (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε)) x < η) →
+      ∀ q ≤ p, ∀ x : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε,
         metricDerivNorm q g (strongNeckBackgroundMetric ε s) (strongNeckBackgroundMetric ε 0) x
           < δ := by
-  let U := spatialNeckBuffer ε
+  let U := DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε
   obtain ⟨D, hD, hRC⟩ := exists_cyl2_reference_bound ε p
-  let Kc : Set SpatialNeckCylinder := univ ×ˢ Icc (-(ε⁻¹ + 1)) (ε⁻¹ + 1)
+  let Kc : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder := univ ×ˢ Icc (-(ε⁻¹ + 1)) (ε⁻¹ + 1)
   have hKc : IsCompact Kc := isCompact_univ.prod isCompact_Icc
   have hUK (x : U) : x.val ∈ Kc := by
     have hx := x.2
@@ -108,7 +107,7 @@ theorem exists_background_close_of_cyl2_close (ε : ℝ) (p : ℕ) {δ : ℝ} (h
   rw [strongNeckBackgroundMetric_eq_cylFam ε s hs.2,
     strongNeckBackgroundMetric_eq_cylFam ε 0 le_rfl,
     ← cyl2_one (show s < 1 by linarith [hs.2]), ← cyl2_one (show (0 : ℝ) < 1 by norm_num)]
-  have htri := metricDerivNorm_triangle q g ((cyl2 (s + e) c).restrictOpen U)
+  have htri := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle q g ((cyl2 (s + e) c).restrictOpen U)
     ((cyl2 s 1).restrictOpen U) ((cyl2 0 1).restrictOpen U) x
   have h1 : metricDerivNorm q g ((cyl2 (s + e) c).restrictOpen U)
       ((cyl2 0 1).restrictOpen U) x < δ / 2 := by
@@ -131,7 +130,7 @@ theorem exists_background_close_of_cyl2_close (ε : ℝ) (p : ℕ) {δ : ℝ} (h
           nlinarith [mul_pos hδ hp1]
   have h2 : metricDerivNorm q ((cyl2 (s + e) c).restrictOpen U)
       ((cyl2 s 1).restrictOpen U) ((cyl2 0 1).restrictOpen U) x < δ / 2 := by
-    rw [metricDerivNorm_restrictOpen]
+    rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     have hηq : ηs ≤ η₂ q := Finset.inf'_le _ (Finset.mem_range.mpr (by omega))
     refine hsm q (s + e, c) (s, 1) (0, 1) ha hb h0 ?_ ?_ x.val (hUK x)
     · change |s + e - s| < η₂ q
@@ -144,19 +143,19 @@ universe u
 
 theorem exists_strongNeck_of_cyl2_close {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) :
-    ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
-      ∀ (t : ℝ) (yStar : SpatialNeckSphere) (f : C(spatialNeckBuffer ε, M))
-        (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f) (x₀ : M),
-        f (spatialNeckCentralPoint ε hε yStar) = x₀ → ∀ hQ : 0 < S.scalar t x₀,
+    ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
+      ∀ (t : ℝ) (yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) (f : C(DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε, M))
+        (hf : _root_.Manifold.IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f) (x₀ : M),
+        f (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckCentralPoint ε hε yStar) = x₀ → ∀ hQ : 0 < S.scalar t x₀,
       Icc (t - (1 + μ) * (S.scalar t x₀)⁻¹) t ⊆ D.carrier →
       Ioo (t - (1 + μ) * (S.scalar t x₀)⁻¹) t ⊆ D.regular →
       ∀ e c : ℝ → ℝ, (∀ s ∈ Icc (-1 : ℝ) 0, |e s| < δ ∧ |c s - 1| < δ) →
-      (∀ s ∈ Icc (-1 : ℝ) 0, ∀ q ≤ p, ∀ x : spatialNeckBuffer ε,
+      (∀ s ∈ Icc (-1 : ℝ) 0, ∀ q ≤ p, ∀ x : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε,
         metricDerivNorm q (strongNeckNormalizedMetric S x₀ t hQ hf s)
-          ((cyl2 (s + e s) (c s)).restrictOpen (spatialNeckBuffer ε))
-          ((cyl2 (s + e s) (c s)).restrictOpen (spatialNeckBuffer ε)) x < δ) →
+          ((cyl2 (s + e s) (c s)).restrictOpen (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε))
+          ((cyl2 (s + e s) (c s)).restrictOpen (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer ε)) x < δ) →
       Nonempty (StrongNeck S D ε x₀ t) := by
   obtain ⟨δb, hδb, pb, hwrap⟩ :=
     DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_strongNeck_of_uniform_close.{u}
@@ -168,4 +167,4 @@ theorem exists_strongNeck_of_cyl2_close {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε
     hcomb _ s (e s) (c s) hs (hec s hs).1 (hec s hs).2 (fun q' hq' x' => hclose s hs q' hq' x')
       q hq x
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

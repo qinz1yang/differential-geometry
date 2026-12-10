@@ -12,7 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -26,11 +26,11 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
     (v w : TangentSpace I x) :
     let A := CovariantDerivative.difference (leviCivitaConnection h) (leviCivitaConnection g) x w v
     Real.sqrt (g.inner x A A) ≤
-      (3 / (2 * c)) * metricCovDerivNorm 1 h g x *
+      (3 / (2 * c)) * Bounds.metricCovDerivNorm 1 h g x *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let A := CovariantDerivative.difference (leviCivitaConnection h) (leviCivitaConnection g) x w v
-  let N := metricCovDerivNorm 1 h g x
+  let N := Bounds.metricCovDerivNorm 1 h g x
   let S (z : TangentSpace I x) := Real.sqrt (g.inner x z z)
   have hg (z : TangentSpace I x) : 0 ≤ g.inner x z z := by
     rcases eq_or_ne z 0 with rfl | hz
@@ -38,8 +38,8 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
     · exact (g.pos x z hz).le
   have hbound (a b d : TangentSpace I x) :
       |metricCovDeriv h g 1 x ![a, b, d]| ≤ N * S a * S b * S d := by
-    have ht := Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod g x 3 (metricCovDeriv h g 1 x) ![a, b, d]
-    simpa [N, S, metricCovDerivNorm, Fin.prod_univ_three, mul_assoc] using ht
+    have ht := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod g x 3 (metricCovDeriv h g 1 x) ![a, b, d]
+    simpa [N, S, Bounds.metricCovDerivNorm, Fin.prod_univ_three, mul_assoc] using ht
   have h1 := (le_abs_self _).trans (hbound v w A)
   have h2 := (le_abs_self _).trans (hbound w v A)
   have h3 := (neg_le_abs _).trans (hbound A v w)
@@ -64,10 +64,10 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
         simp only [hvec] at hk
         have hD (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I))
             (a b : TangentSpace I x) :
-            Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
-                (Tensor0SBundle.metricTensorField h) x ![a, b] =
+            TensorNabla.nabla0SFun 2 (leviCivitaConnection g) W
+                (MetricCompatibility.Tensor.metricTensorField h) x ![a, b] =
               metricCovDeriv h g 1 x ![W x, a, b] := by
-          change Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
+          change TensorNabla.nabla0SFun 2 (leviCivitaConnection g) W
             (metricCovDeriv h g 0) x ![a, b] = _
           exact (metricCovDeriv_one_apply_section h g W x ![a, b]).symm
         rw [hD, hD, hD] at hk
@@ -85,7 +85,7 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
   rcases eq_or_lt_of_le (Real.sqrt_nonneg (g.inner x A A)) with hzero | hpos
   · change 0 = S A at hzero
     rw [← hzero]
-    dsimp [N, S, metricCovDerivNorm]
+    dsimp [N, S, Bounds.metricCovDerivNorm]
     positivity
   · have hcancel : c * S A ≤ (3 / 2 : ℝ) * N * S v * S w :=
       (mul_le_mul_iff_left₀ hpos).mp (by nlinarith only [hineq])

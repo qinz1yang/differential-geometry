@@ -19,10 +19,10 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def boundaryTori (C : CompactCarrier.{0}) {n : ℕ} (T : BoundaryTori C n) :
-    BoundaryTori (CompactCarrier.carrier.{u} C) n where
+def boundaryTori (C : CompactCarrier.{0}) {n : ℕ} (T : Geometrization.GraphPresentation.BoundaryTori C n) :
+    Geometrization.GraphPresentation.BoundaryTori (CompactCarrier.carrier.{u} C) n where
   collar i := (T.collar i).trans (CompactCarrier.up.{u} C).toPartialDiffeomorph
   source_eq i := by
     change (T.collar i).source ∩ (T.collar i) ⁻¹' univ = halfCollarSource
@@ -37,10 +37,10 @@ def boundaryTori (C : CompactCarrier.{0}) {n : ℕ} (T : BoundaryTori C n) :
     simpa only [univ_inter] using (T.disjoint hij).preimage
       (ULift.down : ULift.{u} C.Carrier → C.Carrier)
 
-theorem boundaryTori_image (C : CompactCarrier.{0}) {n : ℕ} (T : BoundaryTori C n) :
+theorem boundaryTori_image (C : CompactCarrier.{0}) {n : ℕ} (T : Geometrization.GraphPresentation.BoundaryTori C n) :
     (boundaryTori.{u} C T).image = ULift.down ⁻¹' T.image := by
   ext x
-  simp only [BoundaryTori.image, mem_iUnion, mem_range, mem_preimage]
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, mem_range, mem_preimage]
   constructor
   · rintro ⟨i, t, ht⟩
     exact ⟨i, t, congrArg ULift.down ht⟩
@@ -77,7 +77,7 @@ theorem reverses_up (C : CompactCarrier.{0})
     rw [uliftTangentOrientation_apply, uliftTangentOrientation_apply]
     exact ho
 
-def pairing (C : CompactCarrier.{0}) (P : TorusPairing C) : TorusPairing (CompactCarrier.carrier.{u} C) where
+def pairing (C : CompactCarrier.{0}) (P : Geometrization.GraphPresentation.TorusPairing C) : Geometrization.GraphPresentation.TorusPairing (CompactCarrier.carrier.{u} C) where
   count := P.count
   gluing := boundaryGluing P.gluing
   leftParam i := (P.leftParam i).trans (boundarySetDown (P.gluing.left i)).symm
@@ -128,11 +128,11 @@ theorem derivative_down (C : CompactCarrier.{0}) (x : (CompactCarrier.carrier.{u
   ext v
   exact (congrArg (fun A => A v) h).symm
 
-def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
-    RawGraphPresentation (CompactCarrier.carrier.{u} W) where
+def raw (W : CompactCarrier.{0}) (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
+    Geometrization.GraphPresentation.RawGraphPresentation (CompactCarrier.carrier.{u} W) where
   cutCarrier := CompactCarrier.carrier.{u} G.cutCarrier
   components := CompactCarrier.components.{u} G.cutCarrier G.components
-  fibration i := fibration.{u} G.cutCarrier (G.components.piece i) (G.fibration i)
+  fibration i := CompactCarrier.fibration.{u} G.cutCarrier (G.components.piece i) (G.fibration i)
   pairing := pairing.{u} G.cutCarrier G.pairing
   externalCount := G.externalCount
   external := boundaryTori.{u} W G.external
@@ -235,4 +235,4 @@ def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
     obtain ⟨t, ht⟩ := hx
     exact G.external_owned i ⟨t, congrArg ULift.down ht⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

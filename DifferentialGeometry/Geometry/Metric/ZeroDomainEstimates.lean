@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem zero_domain_radial_bounds {R ζ η u v δ : ℝ} (hR : 0 < R) (hδ : δ < 1 / 1000)
     (hu : |u - R * ζ * η| < δ * R) (hv : |v - R * ζ| < δ * R)
@@ -128,4 +128,4 @@ theorem pairwise_disjoint_of_subset_ball {X ι : Type*} [PseudoMetricSpace X] (Z
     ball_subset_ball (by nlinarith [hR j])
   exact (hdisj hij).mono ((hZ i).trans hi) ((hZ j).trans hj)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

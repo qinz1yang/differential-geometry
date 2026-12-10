@@ -14,7 +14,7 @@ namespace Analysis
 namespace Sobolev
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.EuclideanIteratedEmbedding
+open DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding
 
 theorem exists_smoothCcSection_of_forall_memWkp
     {d : ℕ} {Ω K : Set (EuclideanSpace ℝ (Fin d))} {u : EuclideanSpace ℝ (Fin d) → ℝ}

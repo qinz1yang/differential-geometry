@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Metric
 section General
@@ -27,8 +27,8 @@ private theorem metricCovDeriv_eq_on_open
         metricCovDeriv k gRef m (x : M) slots := by
     simpa only [metricCovDeriv_eq_covDerivOfField] using
       covDerivOfField_restrictOpen gRef U
-        (Tensor0SBundle.metricTensorField (k.restrictOpen U))
-        (Tensor0SBundle.metricTensorField k) (fun y slots => rfl) m x slots
+        (Connection.MetricCompatibility.Tensor.metricTensorField (k.restrictOpen U))
+        (Connection.MetricCompatibility.Tensor.metricTensorField k) (fun y slots => rfl) m x slots
   ext slots
   rw [← hres h₁ slots, ← hres h₂ slots, heq]
 
@@ -51,7 +51,7 @@ theorem metricCovDeriv_eq_of_eqOn_open_closure
       Continuous (fun y : M => metricCovDeriv k gRef m y (fun i => W i y)) := by
     have hd : ContMDiff I 𝓘(ℝ) ∞
         (fun y : M => metricCovDeriv k gRef m y (fun i => W i y)) := fun y =>
-      Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+      Connection.TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
         (metricCovDeriv k gRef m) W y
     exact hd.continuous
   have hvals : EqOn

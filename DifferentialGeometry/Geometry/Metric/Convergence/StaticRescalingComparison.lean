@@ -49,16 +49,16 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 omit [SigmaCompactSpace N] in
 theorem tensor_metric_cov_norm_le (g : SmoothRiemannianMetric I N) (a : ℕ) (y : N) :
@@ -67,23 +67,23 @@ theorem tensor_metric_cov_norm_le (g : SmoothRiemannianMetric I N) (a : ℕ) (y 
   change metricCovDerivNorm a g g y ≤ _
   cases a with
   | zero => exact le_of_eq (metricCovDerivNorm_self_zero g y)
-  | succ a => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _
+  | succ a => rw [Convergence.CovariantDerivative.covNorm_self_succ]; exact Real.sqrt_nonneg _
 
-def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.staticRescale
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+def _root_.DifferentialGeometry.Geometry.Neck.MetricComparisonOn.staticRescale
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps delta : ℝ}
-    (C : Comparison.MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
+    (C : Neck.MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
     (q c : ℝ) (hq : 0 < q) (hc : 0 < c) (hdelta : 0 ≤ delta)
     (hweight : ∀ a ≤ order,
       Real.sqrt (q⁻¹ ^ (a + 2)) * c * eps +
         |c / q - 1| * Real.sqrt (Module.finrank ℝ E : ℝ) ≤ delta) :
-    Comparison.MetricComparisonOn (fun _ => scaleMetric q hq (h t))
+    Neck.MetricComparisonOn (fun _ => scaleMetric q hq (h t))
       (fun _ => scaleMetric c hc (g t)) F U {0} order delta := by
   let A := c • C.jet 0 t + (c / q - 1) • metricTensorField (scaleMetric q hq (h t))
   have hA (y : N) (v : Fin 2 → TangentSpace I y) :
       A y v = (c • C.pullback t) y v - (scaleMetric q hq (h t)).inner y (v 0) (v 1) := by
     simp only [A, ContMDiffSection.coe_add, ContMDiffSection.coe_smul, Pi.add_apply,
-      Pi.smul_apply, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+      Pi.smul_apply, add_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul,
       C.jet_zero, metricTensorField_apply, scaleMetric_inner]
     field_simp
     ring
@@ -95,14 +95,14 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.st
         (scaleMetric q hq (h t)) (scaleMetric q hq (h t)) y ≤
         |c / q - 1| * Real.sqrt (Module.finrank ℝ E : ℝ) := by
       unfold tensor02CovDerivNormWith
-      rw [tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_smul]
+      rw [Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field, Convergence.CovariantDerivative.covDerivOfField_smul]
       simp only [ContMDiffSection.coe_smul, Pi.smul_apply]
-      rw [sqrt_normSq0S_smul, ← tensor02_cov_deriv_eq_cov_deriv_of_field]
+      rw [TensorInner.Tensor0S.sqrt_normSq0S_smul, ← Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field]
       exact mul_le_mul_of_nonneg_left (tensor_metric_cov_norm_le _ a y) (abs_nonneg _)
     have herr : tensor02CovDerivNormWith a (c • C.jet 0 t)
         (scaleMetric q hq (h t)) (scaleMetric q hq (h t)) y ≤
         Real.sqrt (q⁻¹ ^ (a + 2)) * c * eps := by
-      rw [tensor02CovDerivNormWith_smul_scaleMetric, abs_of_pos hc]
+      rw [Convergence.CovariantDerivative.Norm.tensor02CovDerivNormWith_smul_scaleMetric, abs_of_pos hc]
       exact mul_le_mul_of_nonneg_left (C.close a 0 (by simpa using ha) t ht y hy)
         (mul_nonneg (Real.sqrt_nonneg _) hc.le)
     exact ((DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le a _ _ _ _ y).trans
@@ -117,7 +117,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.st
     equivalence := ?_
     close := ?_ }
   · intro s y hy v
-    simp only [ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply,
+    simp only [ContMDiffSection.coe_smul, Pi.smul_apply, TensorField.Tensor0SSpace.smul_apply,
       smul_eq_mul, C.pullback_eq t y hy v, scaleMetric_inner]
   · intro b s hs y _hy v
     obtain rfl := mem_singleton_iff.mp hs
@@ -130,9 +130,9 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.st
     by_cases hb : b = 0
     · simpa only [jet, ite_eq_left hb] using hbound a (by omega) y hy
     · simp only [jet, ite_eq_right hb]
-      rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
-        covDerivOfField_zero_tensor]
-      simpa only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
+      rw [tensor02CovDerivNormWith, Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field,
+        Convergence.CovariantDerivative.covDerivOfField_zero_tensor]
+      simpa only [ContMDiffSection.coe_zero, Pi.zero_apply, TensorInner.FiberMetric.normSq0S, TensorInner.FiberMetric.inner0S,
         MetricFiberData.inner, map_zero, Real.sqrt_zero] using hdelta
 
 end DifferentialGeometry.Geometry.Metric
@@ -143,9 +143,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -153,11 +153,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
   {M : Type*} [TopologicalSpace M]
-  [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-def MetricComparisonOn.staticRescaleOfOneLe
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+def staticRescaleOfOneLe
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps eta delta : ℝ}
     (C : MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
     (q c : ℝ) (hq : 1 ≤ q) (hc : 0 < c) (heps : 0 ≤ eps)
@@ -171,7 +171,7 @@ def MetricComparisonOn.staticRescaleOfOneLe
     (mul_nonneg (by linarith : 0 ≤ 1 + eta) heps)
     (mul_nonneg heta (Real.sqrt_nonneg _))).trans hbudget
   have hratio' : c / q ≤ 1 + eta := by linarith [(abs_le.mp hratio).2]
-  refine DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.staticRescale C ht q c hqpos hc hdelta ?_
+  refine DifferentialGeometry.Geometry.Neck.MetricComparisonOn.staticRescale C ht q c hqpos hc hdelta ?_
   intro a _ha
   have hinv : q⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hq
   have hpower : Real.sqrt (q⁻¹ ^ a) ≤ 1 := by
@@ -190,4 +190,4 @@ def MetricComparisonOn.staticRescaleOfOneLe
   exact (add_le_add (mul_le_mul_of_nonneg_right hfactor heps)
     (mul_le_mul_of_nonneg_right hratio (Real.sqrt_nonneg _))).trans hbudget
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Neck.MetricComparisonOn

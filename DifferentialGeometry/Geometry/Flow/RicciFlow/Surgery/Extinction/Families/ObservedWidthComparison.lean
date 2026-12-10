@@ -17,17 +17,18 @@ open Set Filter
 open Bundle Manifold
 open scoped Topology ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Extinction.Families
-open DifferentialGeometry.RicciFlow.Extinction.Width (ChildComparisonData)
+open DifferentialGeometry.RicciFlow.Surgery.Extinction.Width (ChildComparisonData)
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem observedHistoryWidthValue_upperRightDiniLE_of_rampDeformation
-    (H : ObservedHistory.{u})
+    (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -52,9 +53,9 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_rampDeformation
     (fun hfin p hSC => closed_component_incrementBound_of_rampFamilyDeformation
       (H.finalSlab hfin) p hSC (hclosed hfin p hSC))
 
-theorem observedComparisonRecord_of_childComparison (H : ObservedHistory.{u})
-    (parameters : CutoffParameters)
-    (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+theorem observedComparisonRecord_of_childComparison (H : EventData.ObservedHistory.{u})
+    (parameters : Surgery.Topology.CutoffParameters)
+    (cutoff : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -74,8 +75,8 @@ theorem observedComparisonRecord_of_childComparison (H : ObservedHistory.{u})
     hdini
 
 theorem observedComparisonRecord_of_childComparison_of_rampDeformation
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+    (H : EventData.ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (cutoff : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -101,14 +102,14 @@ theorem observedComparisonRecord_of_childComparison_of_rampDeformation
     (observedHistoryWidthValue_upperRightDiniLE_of_rampDeformation H h0 terminal hc hscalar
       hinc hclosed)
 
-theorem ObservationTower.uniformRecordsAbove_of_childComparison_of_rampDeformation
-    (T : ObservationTower P g) {c A : ℝ} (hc : 0 < c)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservationTower.uniformRecordsAbove_of_childComparison_of_rampDeformation
+    (T : Surgery.Topology.ObservationTower P g) {c A : ℝ} (hc : 0 < c)
     (hdata : ∀ (b : ℝ) (hb : 0 < b) (_hlt : extinctionThreshold c A < b)
       (terminal : ConnectedComponents ((T.observe b hb.le).stage
         (Fin.last (T.observe b hb.le).eventCount)).Carrier),
-      ∃ (parameters : CutoffParameters)
+      ∃ (parameters : Surgery.Topology.CutoffParameters)
         (cutoff : ∀ i : Fin (T.observe b hb.le).eventCount,
-          GeometricCutoffRecord (T.observe b hb.le) i parameters)
+          Surgery.Topology.GeometricCutoffRecord (T.observe b hb.le) i parameters)
         (h0 : ∀ p : ConnectedComponents ((T.observe b hb.le).stage 0).Carrier,
           SimplyConnectedSpace (((T.observe b hb.le).stage 0).component p).Carrier),
         HistoryScalarLowerBound (T.observe b hb.le) c ∧
@@ -140,4 +141,4 @@ theorem ObservationTower.uniformRecordsAbove_of_childComparison_of_rampDeformati
     parameters cutoff h0 terminal (c := c) (A := A) hc (by simpa using hb)
     hscalar hinitial hchild hinc hclosed
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Families

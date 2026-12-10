@@ -6,8 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tenso
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -25,16 +23,16 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
   (trivializationAt_baseSet_eq_chartAt_source extChartAt_source_eq_chartAt_source)
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 private noncomputable def chartFrameRawFiber
     (g : SmoothRiemannianMetric I M) (α : M) (b : M)
     (i : Fin (Module.finrank ℝ E)) : TangentSpace I b :=
-  DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b -
+  DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b -
     ∑ j : Fin i.val,
-      (g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+      (g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
           (chartFrameNormFiber (I := I) g α b
             ⟨j.val, lt_trans j.isLt i.isLt⟩)) •
         chartFrameNormFiber (I := I) g α b
@@ -56,7 +54,7 @@ omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartFrameRawFiber_at_zero
     (g : SmoothRiemannianMetric I M) (α : M) (b : M) :
     chartFrameRawFiber (I := I) g α b ⟨0, NeZero.pos _⟩ =
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b := by
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b := by
   unfold chartFrameRawFiber
   simp
 
@@ -66,9 +64,9 @@ private lemma chartFrameNormFiber_at_zero
     chartFrameNormFiber (I := I) g α b ⟨0, NeZero.pos _⟩ =
       (Real.sqrt
           (g.inner b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹ •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹ •
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b := by
   rw [chartFrameNormFiber_eq, chartFrameRawFiber_at_zero]
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -81,9 +79,9 @@ private lemma chartFrameNormFiber_at_zero_norm
   classical
   rw [chartFrameNormFiber_at_zero]
   set v : TangentSpace I b :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b with hv_def
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b with hv_def
   have hv_ne_zero : v ≠ 0 := by
-    have hLI := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_linearIndependent (I := I) α hb
+    have hLI := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_linearIndependent (I := I) α hb
     intro hv0
     have : (1 : ℝ) • v = 0 := by rw [one_smul]; exact hv0
     have h := hLI.ne_zero (i := ⟨0, NeZero.pos _⟩)
@@ -198,9 +196,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
 theorem chartBasisVecFiber_eq_of_chartAt_eq
     {α₁ α₂ : M} (h : chartAt H α₁ = chartAt H α₂)
     (i : Fin (Module.finrank ℝ E)) (x : M) :
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₁ i x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α₂ i x := by
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₁ i x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α₂ i x := by
   classical
-  unfold DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+  unfold DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
   have h_triv : trivializationAt E (TangentSpace I) α₁ =
       trivializationAt E (TangentSpace I) α₂ := by
     rw [TangentBundle.trivializationAt_eq_localTriv (I := I) α₁,
@@ -219,7 +217,7 @@ theorem chartBasisVecFiber_eq_of_chartAt_eq
     exact h_triv
   exact congrArg (fun e : LT =>
     let _ : Bundle.Trivialization.IsLinear ℝ e.1 := e.2
-    e.1.symmL ℝ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) he
+    e.1.symmL ℝ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) he
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem chartFrame_eq_of_chartAt_eq_strong
@@ -333,8 +331,8 @@ private theorem chartFrameNormFiber_orth_strong
   classical
   have hLI : LinearIndependent ℝ
       (fun i : Fin (Module.finrank ℝ E) =>
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_linearIndependent (I := I) α hb
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) :=
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_linearIndependent (I := I) α hb
   intro k
   induction k with
   | zero =>
@@ -373,26 +371,26 @@ private theorem chartFrameNormFiber_orth_strong
               (chartFrameRawFiber (I := I) g α b i) = 0 := by
         intro j hj_lt
         rw [show chartFrameRawFiber (I := I) g α b i =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b -
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b -
               ∑ j' : Fin i.val,
-                (g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                (g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                     (chartFrameNormFiber (I := I) g α b
                       ⟨j'.val, lt_trans j'.isLt i.isLt⟩)) •
                   chartFrameNormFiber (I := I) g α b
                     ⟨j'.val, lt_trans j'.isLt i.isLt⟩ from rfl]
         rw [show ((g.inner b) (chartFrameNormFiber (I := I) g α b j))
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b -
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b -
                 ∑ j' : Fin i.val,
-                  (g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                  (g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                       (chartFrameNormFiber (I := I) g α b
                         ⟨j'.val, lt_trans j'.isLt i.isLt⟩)) •
                     chartFrameNormFiber (I := I) g α b
                       ⟨j'.val, lt_trans j'.isLt i.isLt⟩) =
             ((g.inner b) (chartFrameNormFiber (I := I) g α b j))
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) -
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) -
             ((g.inner b) (chartFrameNormFiber (I := I) g α b j))
               (∑ j' : Fin i.val,
-                (g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                (g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                     (chartFrameNormFiber (I := I) g α b
                       ⟨j'.val, lt_trans j'.isLt i.isLt⟩)) •
                   chartFrameNormFiber (I := I) g α b
@@ -404,13 +402,13 @@ private theorem chartFrameNormFiber_orth_strong
             (fun j' => chartFrameNormFiber (I := I) g α b
               ⟨j'.val, lt_trans j'.isLt i.isLt⟩)
             (fun j' => g.inner b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
               (chartFrameNormFiber (I := I) g α b
                 ⟨j'.val, lt_trans j'.isLt i.isLt⟩))]
         have hsum_eq :
             ∑ j' ∈ (Finset.univ : Finset (Fin i.val)),
                 g.inner b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                     (chartFrameNormFiber (I := I) g α b
                       ⟨j'.val, lt_trans j'.isLt i.isLt⟩) *
                   g.inner b
@@ -419,13 +417,13 @@ private theorem chartFrameNormFiber_orth_strong
                       ⟨j'.val, lt_trans j'.isLt i.isLt⟩) =
               g.inner b
                 (chartFrameNormFiber (I := I) g α b j)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) := by
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) := by
           have hj_in_fin : j.val < i.val := hj_lt
           set j_inFin : Fin i.val := ⟨j.val, hj_in_fin⟩
           have hsingleton :
               ∑ j' ∈ (Finset.univ : Finset (Fin i.val)),
                   g.inner b
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                       (chartFrameNormFiber (I := I) g α b
                         ⟨j'.val, lt_trans j'.isLt i.isLt⟩) *
                     g.inner b
@@ -433,7 +431,7 @@ private theorem chartFrameNormFiber_orth_strong
                       (chartFrameNormFiber (I := I) g α b
                         ⟨j'.val, lt_trans j'.isLt i.isLt⟩) =
                 g.inner b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                     (chartFrameNormFiber (I := I) g α b
                       ⟨j_inFin.val, lt_trans j_inFin.isLt i.isLt⟩) *
                   g.inner b
@@ -479,16 +477,16 @@ private theorem chartFrameNormFiber_orth_strong
         ring
       have hraw_ne : chartFrameRawFiber (I := I) g α b i ≠ 0 := by
         intro hraw_zero
-        have hv_eq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b =
+        have hv_eq : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b =
             ∑ j' : Fin i.val,
-              (g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+              (g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                 (chartFrameNormFiber (I := I) g α b
                   ⟨j'.val, lt_trans j'.isLt i.isLt⟩)) •
                 chartFrameNormFiber (I := I) g α b
                   ⟨j'.val, lt_trans j'.isLt i.isLt⟩ := by
-          have h_eq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b -
+          have h_eq : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b -
               ∑ j' : Fin i.val,
-                (g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                (g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                     (chartFrameNormFiber (I := I) g α b
                       ⟨j'.val, lt_trans j'.isLt i.isLt⟩)) •
                   chartFrameNormFiber (I := I) g α b
@@ -500,7 +498,7 @@ private theorem chartFrameNormFiber_orth_strong
             chartFrameNormFiber (I := I) g α b m ∈
               Submodule.span ℝ
                 ((fun n : Fin i.val =>
-                  DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+                  DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
                     ⟨n.val, lt_trans n.isLt i.isLt⟩ b) ''
                   Set.univ) := by
           intro kk
@@ -541,10 +539,10 @@ private theorem chartFrameNormFiber_orth_strong
                 have hj_lt_total : j.val < Module.finrank ℝ E :=
                   lt_trans hj_in_fin i.isLt
                 exact ih_kk ⟨j.val, hj_lt_total⟩ hj_le_kk hj_in_fin
-        have hvi_in_span : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b ∈
+        have hvi_in_span : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b ∈
             Submodule.span ℝ
               ((fun n : Fin i.val =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
                   ⟨n.val, lt_trans n.isLt i.isLt⟩ b) ''
                 Set.univ) := by
           rw [hv_eq]
@@ -556,19 +554,19 @@ private theorem chartFrameNormFiber_orth_strong
             have : j'.val < i.val := j'.isLt
             omega
           exact h_e_in_span_v k ⟨j'.val, lt_trans j'.isLt i.isLt⟩ hj'_le_k hj'_lt
-        have hcontra : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b ∉
+        have hcontra : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b ∉
             Submodule.span ℝ
               ((fun n : Fin i.val =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
                   ⟨n.val, lt_trans n.isLt i.isLt⟩ b) ''
                 Set.univ) := by
           have hset_eq :
               ((fun n : Fin i.val =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
                   ⟨n.val, lt_trans n.isLt i.isLt⟩ b) ''
                 Set.univ) =
               ((fun n : Fin (Module.finrank ℝ E) =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b) ''
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α n b) ''
                 {n : Fin (Module.finrank ℝ E) | n.val < i.val}) := by
             ext v
             constructor
@@ -752,10 +750,10 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
 private lemma chartBasisVec_contMDiffOn_section
     (α : M) (i : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-        (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))
+        (T% (fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))
         (trivializationAt E (TangentSpace I) α).baseSet := by
   intro x hx
-  have h := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α i x hx
+  have h := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α i x hx
   exact h
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -779,7 +777,7 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
     refine ⟨?_, ?_⟩
     · have hsec_eq : ∀ b : M,
           chartFrameRawFiber (I := I) g α b ⟨0, NeZero.pos _⟩ =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b :=
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b :=
         fun b => chartFrameRawFiber_at_zero (I := I) g α b
       have hbase :=
         chartBasisVec_contMDiffOn_section (I := I) α ⟨0, NeZero.pos _⟩
@@ -787,42 +785,42 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
               (E := TangentSpace I) b
               (chartFrameRawFiber (I := I) g α b ⟨0, NeZero.pos _⟩)) =
           (fun b : M => TotalSpace.mk' E (E := TangentSpace I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) := by
         funext b; rw [hsec_eq b]
       rw [hT_eq]
       exact hbase
     · have hsec_eq : ∀ b : M,
           chartFrameNormFiber (I := I) g α b ⟨0, NeZero.pos _⟩ =
             (Real.sqrt (g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹ •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b :=
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹ •
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b :=
         fun b => chartFrameNormFiber_at_zero (I := I) g α b
       have hbase :=
         chartBasisVec_contMDiffOn_section (I := I) α ⟨0, NeZero.pos _⟩
       have h_inner :
           ContMDiffOn I 𝓘(ℝ) ∞
             (fun b : M => g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b))
             (trivializationAt E (TangentSpace I) α).baseSet :=
         g_inner_contMDiffOn_of_sections (I := I) g hbase hbase
       have h_inner_pos : ∀ b : M,
           b ∈ (trivializationAt E (TangentSpace I) α).baseSet →
           0 < g.inner b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b) := by
         intro b hb
-        have hLI := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_linearIndependent (I := I) α hb
+        have hLI := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_linearIndependent (I := I) α hb
         have hv_ne_zero :
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b ≠ 0 :=
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b ≠ 0 :=
           hLI.ne_zero ⟨0, NeZero.pos _⟩
         exact g.pos b _ hv_ne_zero
       have h_sqrt_ne :
           ∀ b ∈ (trivializationAt E (TangentSpace I) α).baseSet,
           Real.sqrt (g.inner b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) ≠ 0 := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) ≠ 0 := by
         intro b hb
         have := h_inner_pos b hb
         exact ne_of_gt (Real.sqrt_pos.mpr this)
@@ -830,22 +828,22 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
           ContMDiffOn I 𝓘(ℝ) ∞
             (fun b : M => Real.sqrt
                 (g.inner b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))
             (trivializationAt E (TangentSpace I) α).baseSet := by
         intro b hb
         have h_inner_at := h_inner b hb
         have hpos := h_inner_pos b hb
         have h_sqrt_real : ContDiffAt ℝ ∞ Real.sqrt
             (g.inner b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) :=
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) :=
           Real.contDiffAt_sqrt (ne_of_gt hpos)
         have h_sqrt_md :
             ContMDiffAt 𝓘(ℝ) 𝓘(ℝ) ∞ Real.sqrt
               (g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) :=
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) :=
           h_sqrt_real.contMDiffAt
         exact h_sqrt_md.comp_contMDiffWithinAt (I := I) (I' := 𝓘(ℝ))
           (I'' := 𝓘(ℝ)) b h_inner_at
@@ -853,8 +851,8 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
           ContMDiffOn I 𝓘(ℝ) ∞
             (fun b : M =>
               (Real.sqrt (g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹)
             (trivializationAt E (TangentSpace I) α).baseSet := by
         intro b hb
         exact (h_sqrt b hb).inv₀ (h_sqrt_ne b hb)
@@ -862,9 +860,9 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
           ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
             (T% (fun b : M =>
               (Real.sqrt (g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹ •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹ •
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b))
             (trivializationAt E (TangentSpace I) α).baseSet :=
         ContMDiffOn.smul_section h_inv hbase
       have hT_eq : (fun b : M => TotalSpace.mk' E
@@ -872,9 +870,9 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
               (chartFrameNormFiber (I := I) g α b ⟨0, NeZero.pos _⟩)) =
           (fun b : M => TotalSpace.mk' E (E := TangentSpace I) b
               ((Real.sqrt (g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹ •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) := by
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)))⁻¹ •
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ b)) := by
         funext b; rw [hsec_eq b]
       rw [hT_eq]
       exact h_smul
@@ -902,7 +900,7 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
       have h_innerCoef : ∀ j' : Fin i.val,
           ContMDiffOn I 𝓘(ℝ) ∞
             (fun b : M => g.inner b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
               (chartFrameNormFiber (I := I) g α b
                 ⟨j'.val, lt_trans j'.isLt i.isLt⟩))
             (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -913,7 +911,7 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
           ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
             (T% (fun b : M =>
               g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                 (chartFrameNormFiber (I := I) g α b
                   ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
               chartFrameNormFiber (I := I) g α b
@@ -927,7 +925,7 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
             (T% (fun b : M =>
               ∑ j' : Fin i.val,
                 g.inner b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                   (chartFrameNormFiber (I := I) g α b
                     ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (I := I) g α b
@@ -936,10 +934,10 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
         ContMDiffOn.sum_section h_summand
       have h_raw : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
           (T% (fun b : M =>
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b -
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b -
               ∑ j' : Fin i.val,
                 g.inner b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                   (chartFrameNormFiber (I := I) g α b
                     ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (I := I) g α b
@@ -948,10 +946,10 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
         ContMDiffOn.sub_section hbase_i h_sum
       have h_raw_eq : ∀ b : M,
           chartFrameRawFiber (I := I) g α b i =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b -
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b -
               ∑ j' : Fin i.val,
                 g.inner b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                   (chartFrameNormFiber (I := I) g α b
                     ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (I := I) g α b
@@ -965,10 +963,10 @@ private theorem chartFrameNormFiber_contMDiffOn_strong
                 (E := TangentSpace I) b
                 (chartFrameRawFiber (I := I) g α b i)) =
             (fun b : M => TotalSpace.mk' E (E := TangentSpace I) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b -
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b -
                   ∑ j' : Fin i.val,
                     g.inner b
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                       (chartFrameNormFiber (I := I) g α b
                         ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                     chartFrameNormFiber (I := I) g α b
@@ -1313,7 +1311,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
 private lemma metricInner_continuousOn_family
     {K : Set ℝ}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
+    (hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
       (fun t x => metricTensorField (I := I) (g t) x))
     {U : Set M}
     (X Y : (q : ℝ × M) → TangentSpace I q.2)
@@ -1327,7 +1325,7 @@ private lemma metricInner_continuousOn_family
       (K ×ˢ U) := by
   classical
   rw [continuousOn_iff_continuous_domRestrict]
-  have heval := tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 2)
+  have heval := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 2)
     (K := K) (A := fun t x => metricTensorField (I := I) (g t) x) hG
     (P := ↥(K ×ˢ U)) (τ := fun p : ↥(K ×ˢ U) => p.1.1)
     (b := fun p : ↥(K ×ˢ U) => p.1.2)
@@ -1368,9 +1366,9 @@ private lemma chartBasisVec_section_continuousOn_param
     (α : M) (i : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : ℝ × M =>
         TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2))
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-  have hc := (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α i).continuousOn
+  have hc := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α i).continuousOn
   have hmap : ContinuousOn (fun q : ℝ × M => q.2)
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     continuous_snd.continuousOn
@@ -1380,10 +1378,10 @@ private lemma chartBasisVec_section_continuousOn_param
     intro q hq
     exact hq.2
   have hcomp := hc.comp hmap hmaps
-  have hfun : (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α i ∘ fun q : ℝ × M => q.2) =
+  have hfun : (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) α i ∘ fun q : ℝ × M => q.2) =
       (fun q : ℝ × M =>
         TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)) := by
     funext q
     rfl
   rw [hfun] at hcomp
@@ -1393,7 +1391,7 @@ omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
     {K : Set ℝ}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
+    (hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
       (fun t x => metricTensorField (I := I) (g t) x))
     (α : M) :
     ∀ k : ℕ, ∀ i : Fin (Module.finrank ℝ E), i.val ≤ k →
@@ -1415,7 +1413,7 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
   have hbasis : ∀ i : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : ℝ × M =>
           TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2))
         (K ×ˢ U) := by
     intro i
     exact (chartBasisVec_section_continuousOn_param (I := I) α i).mono (by
@@ -1431,83 +1429,83 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
     refine ⟨?_, ?_⟩
     · have hsec_eq : ∀ q : ℝ × M,
           chartFrameRawFiber (g q.1) α q.2 ⟨0, NeZero.pos _⟩ =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2 :=
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2 :=
         fun q => chartFrameRawFiber_at_zero (I := I) (g q.1) α q.2
       have hT_eq : (fun q : ℝ × M =>
             TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
               (chartFrameRawFiber (g q.1) α q.2 ⟨0, NeZero.pos _⟩)) =
           (fun q : ℝ × M =>
             TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)) := by
         funext q; rw [hsec_eq q]
       rw [hT_eq]
       exact hbasis ⟨0, NeZero.pos _⟩
     · have hsec_eq : ∀ q : ℝ × M,
           chartFrameNormFiber (g q.1) α q.2 ⟨0, NeZero.pos _⟩ =
             (Real.sqrt ((g q.1).inner q.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹ •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2 :=
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹ •
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2 :=
         fun q => chartFrameNormFiber_at_zero (I := I) (g q.1) α q.2
       have hv : ContinuousOn (fun q : ℝ × M =>
           TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2))
           (K ×ˢ U) := hbasis ⟨0, NeZero.pos _⟩
       have h_inner : ContinuousOn (fun q : ℝ × M =>
           (g q.1).inner q.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2))
           (K ×ˢ U) := by
         exact metricInner_continuousOn_family (I := I) (M := M) g hG
-          (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-          (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2) hv hv
+          (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+          (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2) hv hv
       have h_inner_pos : ∀ q : ℝ × M,
           q ∈ K ×ˢ U →
           0 < (g q.1).inner q.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2) := by
         intro q hq
-        have hLI := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_linearIndependent (I := I) α (hU_base q hq)
-        have hv_ne_zero : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2 ≠ 0 :=
+        have hLI := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_linearIndependent (I := I) α (hU_base q hq)
+        have hv_ne_zero : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2 ≠ 0 :=
           hLI.ne_zero ⟨0, NeZero.pos _⟩
         exact (g q.1).pos q.2 _ hv_ne_zero
       have h_sqrt : ContinuousOn (fun q : ℝ × M =>
           Real.sqrt ((g q.1).inner q.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))
           (K ×ˢ U) := h_inner.sqrt
       have h_sqrt_ne : ∀ q : ℝ × M, q ∈ K ×ˢ U →
           Real.sqrt ((g q.1).inner q.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)) ≠ 0 := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)) ≠ 0 := by
         intro q hq
         have := h_inner_pos q hq
         exact ne_of_gt (Real.sqrt_pos.mpr this)
       have h_inv : ContinuousOn (fun q : ℝ × M =>
           (Real.sqrt ((g q.1).inner q.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹)
           (K ×ˢ U) := h_sqrt.inv₀ h_sqrt_ne
       have h_smul : ContinuousOn (fun q : ℝ × M =>
           TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
             ((Real.sqrt ((g q.1).inner q.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹ •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹ •
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2))
           (K ×ˢ U) := continuousOn_tangentSection_smul (I := I) hU_base
             (fun q : ℝ × M => (Real.sqrt ((g q.1).inner q.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹) h_inv
-            (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2) hv
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹) h_inv
+            (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2) hv
       have hT_eq : (fun q : ℝ × M =>
             TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
               (chartFrameNormFiber (g q.1) α q.2 ⟨0, NeZero.pos _⟩)) =
           (fun q : ℝ × M =>
             TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
               ((Real.sqrt ((g q.1).inner q.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹ •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)) := by
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)))⁻¹ •
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α ⟨0, NeZero.pos _⟩ q.2)) := by
         funext q; rw [hsec_eq q]
       rw [hT_eq]
       exact h_smul
@@ -1535,13 +1533,13 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
       have h_innerCoef : ∀ j' : Fin i.val,
           ContinuousOn (fun q : ℝ × M =>
             (g q.1).inner q.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
               (chartFrameNormFiber (g q.1) α q.2
                 ⟨j'.val, lt_trans j'.isLt i.isLt⟩))
             (K ×ˢ U) := by
         intro j'
         exact metricInner_continuousOn_family (I := I) (M := M) g hG
-          (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+          (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
           (fun q => chartFrameNormFiber (g q.1) α q.2
             ⟨j'.val, lt_trans j'.isLt i.isLt⟩)
           hbase_i (h_j'_small_section j')
@@ -1549,7 +1547,7 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
           ContinuousOn (fun q : ℝ × M =>
             TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
               ((g q.1).inner q.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
                 (chartFrameNormFiber (g q.1) α q.2
                   ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (g q.1) α q.2
@@ -1558,7 +1556,7 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
         intro j' _
         exact continuousOn_tangentSection_smul (I := I) hU_base
           (fun q : ℝ × M => (g q.1).inner q.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
             (chartFrameNormFiber (g q.1) α q.2
               ⟨j'.val, lt_trans j'.isLt i.isLt⟩))
           (h_innerCoef j')
@@ -1570,7 +1568,7 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
             TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
               (∑ j' : Fin i.val,
                 (g q.1).inner q.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
                   (chartFrameNormFiber (g q.1) α q.2
                     ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (g q.1) α q.2
@@ -1578,7 +1576,7 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
             (K ×ˢ U) := continuousOn_tangentSection_sum (I := I) hU_base
               (Finset.univ : Finset (Fin i.val))
               (fun j' q => (g q.1).inner q.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
                 (chartFrameNormFiber (g q.1) α q.2
                   ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (g q.1) α q.2
@@ -1586,20 +1584,20 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
               h_summand
       have h_raw : ContinuousOn (fun q : ℝ × M =>
           TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2 -
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2 -
               ∑ j' : Fin i.val,
                 (g q.1).inner q.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
                   (chartFrameNormFiber (g q.1) α q.2
                     ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (g q.1) α q.2
                   ⟨j'.val, lt_trans j'.isLt i.isLt⟩))
           (K ×ˢ U) :=
         continuousOn_section_sub (I := I) hU_base
-          (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+          (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
           (fun q => ∑ j' : Fin i.val,
                 (g q.1).inner q.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
                   (chartFrameNormFiber (g q.1) α q.2
                     ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (g q.1) α q.2
@@ -1607,10 +1605,10 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
           hbase_i h_sum
       have h_raw_eq : ∀ q : ℝ × M,
           chartFrameRawFiber (g q.1) α q.2 i =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2 -
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2 -
               ∑ j' : Fin i.val,
                 (g q.1).inner q.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
                   (chartFrameNormFiber (g q.1) α q.2
                     ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                 chartFrameNormFiber (g q.1) α q.2
@@ -1626,10 +1624,10 @@ private theorem chartFrameNormFiber_continuousOn_metricFamily_strong
                 (chartFrameRawFiber (g q.1) α q.2 i)) =
             (fun q : ℝ × M =>
               TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2 -
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2 -
                   ∑ j' : Fin i.val,
                     (g q.1).inner q.2
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
+                      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
                       (chartFrameNormFiber (g q.1) α q.2
                         ⟨j'.val, lt_trans j'.isLt i.isLt⟩) •
                     chartFrameNormFiber (g q.1) α q.2
@@ -1721,7 +1719,7 @@ omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem chartFrameNorm_continuousOn_metricFamily
     {K : Set ℝ}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
+    (hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
       (fun t x => metricTensorField (I := I) (g t) x))
     (α : M) (i : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : ℝ × M =>
@@ -1736,7 +1734,7 @@ end Connection
 end Geometry
 end DifferentialGeometry
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection

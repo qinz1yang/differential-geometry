@@ -36,7 +36,6 @@ section
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -46,17 +45,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-variable (S : SolutionFamily (I := I) (M := M))
+variable (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
 
 omit [SigmaCompactSpace M] in
 private theorem ancientScalarDecay_derivWithin_nonneg
-    (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
-      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
+    (htrace : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
+      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier t +
         2 * (S.metric t).inner x
-          (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
+          (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x) V +
         2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
-    {t : ℝ} (ht : t ∈ ancientTimeInterval.carrier) (x : M) :
-    0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t := by
+    {t : ℝ} (ht : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier) (x : M) :
+    0 ≤ derivWithin (fun s : ℝ => S.scalar s x) DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier t := by
   have h := htrace t ht x (0 : TangentSpace I x)
   have hRicZero : metricRicci (I := I) (M := M) (S.metric t) x
       (vec2 (0 : TangentSpace I x) 0) = 0 := by
@@ -66,11 +65,11 @@ private theorem ancientScalarDecay_derivWithin_nonneg
   simpa using h
 
 omit [SigmaCompactSpace M] in
-private theorem ancient_scalar_monotoneOn_of_traceHarnack (hS : IsSolutionOn S ancientTimeInterval)
-    (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
-      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
+private theorem ancient_scalar_monotoneOn_of_traceHarnack (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (htrace : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
+      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier t +
         2 * (S.metric t).inner x
-          (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
+          (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x) V +
         2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     (x : M) :
     MonotoneOn (fun t : ℝ => S.scalar t x) (Set.Iic 0) := by
@@ -81,25 +80,25 @@ private theorem ancient_scalar_monotoneOn_of_traceHarnack (hS : IsSolutionOn S a
     simpa only [Function.comp_def] using h
   apply monotoneOn_of_deriv_nonneg (convex_Iic 0) hcont
   · intro t ht
-    have htreg : t ∈ ancientTimeInterval.regular := by
-      simpa only [ancientTimeInterval_regular, interior_Iic, Set.mem_Iio] using ht
-    exact ((hS.scalarTime (K := ancientTimeInterval.carrier)
-      (ancientTimeInterval.regular_subset htreg) (fun _ hs => hs) x).differentiableAt
-        (ancientTimeInterval.regular_mem_nhds htreg)).differentiableWithinAt
+    have htreg : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, interior_Iic, Set.mem_Iio] using ht
+    exact ((hS.scalarTime (K := DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier)
+      (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset htreg) (fun _ hs => hs) x).differentiableAt
+        (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_mem_nhds htreg)).differentiableWithinAt
   · intro t ht
-    have htreg : t ∈ ancientTimeInterval.regular := by
-      simpa only [ancientTimeInterval_regular, interior_Iic, Set.mem_Iio] using ht
+    have htreg : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, interior_Iic, Set.mem_Iio] using ht
     have h := ancientScalarDecay_derivWithin_nonneg S htrace
-      (ancientTimeInterval.regular_subset htreg) x
-    rw [derivWithin_of_mem_nhds (ancientTimeInterval.regular_mem_nhds htreg)] at h
+      (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset htreg) x
+    rw [derivWithin_of_mem_nhds (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_mem_nhds htreg)] at h
     exact h
 
 omit [SigmaCompactSpace M] in
-private theorem ancient_scalar_slab_le_later_of_traceHarnack (hS : IsSolutionOn S ancientTimeInterval)
-    (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
-      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
+private theorem ancient_scalar_slab_le_later_of_traceHarnack (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (htrace : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
+      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier t +
         2 * (S.metric t).inner x
-          (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
+          (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x) V +
         2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     (hcurvature : ∀ t ≤ (0 : ℝ), ∀ x : M,
       metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x ∈
@@ -115,11 +114,11 @@ private theorem ancient_scalar_slab_le_later_of_traceHarnack (hS : IsSolutionOn 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] [ConnectedSpace M]
 
-private theorem ancient_scalar_decay_compact_control (hS : IsSolutionOn S ancientTimeInterval)
-    (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
-      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
+private theorem ancient_scalar_decay_compact_control (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (htrace : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
+      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier t +
         2 * (S.metric t).inner x
-          (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
+          (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x) V +
         2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     (hcurvature : ∀ t ≤ (0 : ℝ), ∀ x : M,
       metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x ∈
@@ -167,9 +166,7 @@ section
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -180,16 +177,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [ConnectedSpace M]
 
 theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (hdim : 2 ≤ Module.finrank ℝ E)
     (hcomplete : ∀ t ≤ (0 : ℝ), RiemannianMetricComplete (I := I) (S.metric t))
     (hcurvature : ∀ t ≤ (0 : ℝ), ∀ x : M,
       metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
-      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
+    (htrace : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
+      0 ≤ derivWithin (fun s : ℝ => S.scalar s x) DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier t +
         2 * (S.metric t).inner x
-          (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
+          (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x) V +
         2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     {t₁ t₂ : ℝ} (ht₁₂ : t₁ < t₂) (ht₂ : t₂ ≤ 0) (p : M)
     (hdecay : ∀ eps : ℝ, 0 < eps → ∃ D : ℝ, 0 < D ∧
@@ -199,8 +196,8 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
       DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₂) p := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have ht₁ : t₁ ≤ 0 := ht₁₂.le.trans ht₂
-  have hslab : Icc t₁ t₂ ⊆ ancientTimeInterval.carrier := fun _ hs => hs.2.trans ht₂
-  have hregular : Ioo t₁ t₂ ⊆ ancientTimeInterval.regular := fun _ hs => hs.2.trans_le ht₂
+  have hslab : Icc t₁ t₂ ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := fun _ hs => hs.2.trans ht₂
+  have hregular : Ioo t₁ t₂ ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := fun _ hs => hs.2.trans_le ht₂
   have hRicNonneg (t : ℝ) (ht : t ≤ 0) (x : M) (v : TangentSpace I x) :
       0 ≤ S.ricciAt t x (vec2 v v) := by
     change 0 ≤ metricRicciAt (I := I) (S.metric t) x (vec2 v v)
@@ -213,7 +210,7 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
   have hmetric : ∀ x : M, ∀ v : TangentSpace I x,
       (S.metric t₂).inner x v v ≤ (S.metric t₁).inner x v v := by
     intro x v
-    have hanti := metric_inner_antitoneOn_of_ricci_nonnegative_interior S hS
+    have hanti := Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior S hS
       hslab hregular (fun s hs y w => hRicNonneg s (hs.2.le.trans ht₂) y w) x v
     exact hanti ⟨le_rfl, ht₁₂.le⟩ ⟨ht₁₂.le, le_rfl⟩ ht₁₂.le
   have hdist (x : M) :
@@ -241,7 +238,7 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
       have hupper := metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
         (S.metric s) x (hcurvature s (hs.2.le.trans ht₂) x) v
       exact hupper.trans (mul_le_mul_of_nonneg_right hhalf hv)
-    apply DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_mul_le_of_metric_lower_off_compact
+    apply DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio.asymptoticVolumeRatio_mul_le_of_metric_lower_off_compact
       (S.metric t₁) (S.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
       (hRicBelow t₁ ht₁) (hRicBelow t₂ ht₂) p hcompact (Real.exp_pos _) hdist
     intro x hx v
@@ -274,7 +271,7 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
     mul_nonneg (by positivity) (sub_nonneg.mpr ht₁₂.le)
   have hbackward : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₂) p ≤
       DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₁) p := by
-    apply DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
+    apply DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio.asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
       (S.metric t₁) (S.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
       (hRicBelow t₁ ht₁) (hRicBelow t₂ ht₂) p hB ?_ hmetric
     intro x
@@ -302,8 +299,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -314,7 +311,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_noncompact_backward_three_shrinker_cover
@@ -324,8 +321,8 @@ theorem exists_noncompact_backward_three_shrinker_cover
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop) :
     ∃ (q : ℕ → F.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
+      ∃ (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+        (C : Convergence.MetricConvergenceData (I := I) Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) ∧
         (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) ∧
         MetricComplete (I := I) L ∧
@@ -364,7 +361,7 @@ theorem exists_noncompact_backward_three_shrinker_cover
     manifold_semilocallySimplyConnectedSpace (I := I) (M := L.M)
   obtain ⟨hconnected, hnonflat, f, hsoliton⟩ := hgeometry
   let _ : ConnectedSpace L.M := hconnected
-  have hlimitNoncompact := pointedLimit_noncompact_of_connected_noncompact_sources Phi
+  have hlimitNoncompact := Convergence.pointedLimit_noncompact_of_connected_noncompact_sources Phi
     (fun _ => hF.connected) (fun _ => hnoncompact)
   let _ : NoncompactSpace L.M := hlimitNoncompact
   have hmetricComplete : RiemannianMetricComplete (I := I) L.metric := ⟨hcomplete⟩
@@ -386,8 +383,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -398,7 +395,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 theorem exists_noncompact_backward_three_limit_avr_zero
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -407,8 +404,8 @@ theorem exists_noncompact_backward_three_limit_avr_zero
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop) :
     ∃ (q : ℕ → F.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
+      ∃ (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+        (C : Convergence.MetricConvergenceData (I := I) Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) ∧
         (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) ∧
         MetricComplete (I := I) L ∧
@@ -447,7 +444,7 @@ theorem exists_noncompact_backward_three_limit_avr_zero
   refine ⟨q, L, phi, hphi, Phi, C, hdomain, hreference, hcomplete,
     hconnected, hnoncompactLimit, ?_⟩
   intro p
-  exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.cylinderCover_asymptoticVolumeRatio_eq_zero (I := I) L.metric hdim h Psi hprod p
+  exact DifferentialGeometry.Geometry.Comparison.Volume.cylinderCover_asymptoticVolumeRatio_eq_zero (I := I) L.metric hdim h Psi hprod p
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -459,11 +456,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -472,7 +468,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientAscrTopology : TopologicalSpace F.M := F.topology
 local instance ancientAscrCharted : ChartedSpace H F.M := F.charted
@@ -498,7 +494,7 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
     intro n c v w
     have h := hF.nonnegativeCurvatureOperator t ht x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval,
-      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using h
   have hRicBelow (t : ℝ) (ht : t ≤ 0) :
       RicciBoundedBelow (I := I) (F.S.metric t) 0 := by
@@ -514,16 +510,16 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
         riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
           (riemannianBallOf (I := I) (F.S.metric 0) x r) := by
     intro x r hr hcontrol
-    let time : ancientTimeInterval.FlowTime := ⟨0, by simp⟩
-    let ball : FlowMetricBall F.S time := ⟨x, r, hr⟩
+    let time : DifferentialGeometry.Geometry.Neck.ancientTimeInterval.FlowTime := ⟨0, by simp⟩
+    let ball : Noncollapsing.FlowMetricBall F.S time := ⟨x, r, hr⟩
     have hball : ball.IsSpatiallyRmControlled := by
       intro y hy
-      simpa only [ball, time, FlowMetricBall.rmNormSq, SolutionFamily.rm04,
-        metricRm04_apply, SolutionFamily.family] using hcontrol y hy
+      simpa only [ball, time, Noncollapsing.FlowMetricBall.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
+        metricRm04_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hcontrol y hy
     exact (hF.noncollapsed time ball hball).2
   let v := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.metric 0) p
   have hv : 0 < v :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_pos_of_asymptoticScalarCurvatureRatio_ne_top
+    DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio.asymptoticVolumeRatio_pos_of_asymptoticScalarCurvatureRatio_ne_top
       (F.S.metric 0) (hcomplete 0 le_rfl) (hoperator 0 le_rfl) kappa hF.kappa_pos hnc p hfinite
   have hdecay := scalar_decay_of_ascr_ne_top (F.S.metric 0) p hfinite
   have hK := ancientKappaThree_toKLim F hF hdim
@@ -557,7 +553,7 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
     have hbase : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.metric (-tau i)) (q i) =
         DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.metric (-tau i)) p := by
       exact
-        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
+        DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio.asymptoticVolumeRatio_basepoint_eq
           (F.S.metric (-tau i))
           (hcomplete (-tau i) (neg_nonpos.mpr (htau i).le))
           (hRicBelow (-tau i) (neg_nonpos.mpr (htau i).le)) (q i) p

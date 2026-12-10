@@ -124,13 +124,13 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
@@ -160,7 +160,7 @@ instance (ℓ : LoopLen) : CompactSpace (LoopC ℓ) :=
     (DifferentialGeometry.Topology.productModelEquiv 2)).symm.compactSpace
 
 def loopMetric3 (ℓ : LoopLen) : SmoothRiemannianMetric (𝓡 3) (LoopC ℓ) :=
-  Diffeomorph.pullbackMetricCross (loopMetric ℓ.1 ℓ.2) (loopDiffeo ℓ).symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (loopMetric ℓ.1 ℓ.2) (loopDiffeo ℓ).symm
 
 @[reducible] def loop (ℓ : LoopLen) : MetricSpace (LoopC ℓ) :=
   inducedMetricSpace (loopMetric3 ℓ)
@@ -197,7 +197,7 @@ theorem exists_loopMetric3_curvature_bounds (K : ℕ) :
 theorem loopOrientation (ℓ : LoopLen) :
     Nonempty (ManifoldOrientation (𝓡 3) (LoopC ℓ) 3) := by
   let product := productOrientation (𝓡 2) 𝓘(ℝ, ℝ) (by decide) (by decide)
-    (sphereOrientation 2 (by decide)) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.addCircleOrientation
+    (sphereOrientation 2 (by decide)) DifferentialGeometry.Topology.Manifold.addCircleOrientation
   let sourceSmooth := Topology.Manifold.smoothOrientationOfManifoldOrientation IC
     (by simpa using product)
   let targetSmooth := Topology.Manifold.pullbackSmoothOrientation (𝓡 3) IC
@@ -217,23 +217,23 @@ theorem loopMetric3_preimage_ball (ℓ : LoopLen) (p : SphereLoop) (ε : ℝ) :
   rw [loopMetric3_edist, Diffeomorph.symm_apply_apply, Diffeomorph.symm_apply_apply]
 
 theorem loopMetric3_volume_ge (ℓ : LoopLen) (p : SphereLoop) (ε : ℝ) :
-    Integral.Measure.riemannianVolumeMeasure IC SphereLoop (loopMetric ℓ.1 ℓ.2)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure IC SphereLoop (loopMetric ℓ.1 ℓ.2)
         (riemannianBallOf (loopMetric ℓ.1 ℓ.2) p ε) ≤
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ)
         (riemannianBallOf (loopMetric3 ℓ) (loopDiffeo ℓ p) ε) := by
   let _ : MeasurableSpace SphereLoop := borel _
   have _ : BorelSpace SphereLoop := ⟨rfl⟩
   let _ : MeasurableSpace (LoopC ℓ) := borel _
   have _ : BorelSpace (LoopC ℓ) := ⟨rfl⟩
   have h :
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ) =
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ) =
         MeasureTheory.Measure.map (loopDiffeo ℓ)
-          (Integral.Measure.riemannianVolumeMeasure IC SphereLoop
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure IC SphereLoop
             (loopMetric ℓ.1 ℓ.2)) :=
-    Integral.Measure.riemannianVolumeMeasure_pullback_cross
+    Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross
       (loopMetric ℓ.1 ℓ.2) (loopDiffeo ℓ).symm
   have hm : AEMeasurable (loopDiffeo ℓ : SphereLoop → LoopC ℓ)
-      (Integral.Measure.riemannianVolumeMeasure IC SphereLoop
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure IC SphereLoop
         (loopMetric ℓ.1 ℓ.2)) :=
     (loopDiffeo ℓ).continuous.aemeasurable
   rw [h, ← loopMetric3_preimage_ball ℓ p ε]
@@ -242,7 +242,7 @@ theorem loopMetric3_volume_ge (ℓ : LoopLen) (p : SphereLoop) (ε : ℝ) :
 theorem exists_loopMetric3_volume {ε : ℝ} (hε : 0 < ε) (z : S2) :
     ∃ w : ℝ, 0 < w ∧ ∀ (ℓ : LoopLen) (a : ℝ), 2 * ε ≤ ℓ.1 →
       ENNReal.ofReal w ≤
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ)
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ)
           (riemannianBallOf (loopMetric3 ℓ)
             (loopDiffeo ℓ (loopCoverS ℓ.1 a (z, 0))) ε) := by
   obtain ⟨w, hw, h⟩ := exists_loop_volume hε z

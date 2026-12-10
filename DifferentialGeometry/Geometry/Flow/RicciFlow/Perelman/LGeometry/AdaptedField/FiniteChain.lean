@@ -23,7 +23,7 @@ noncomputable section
 
 open Bundle Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -34,10 +34,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 section
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+  [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem exists_lAdaptedFrame_on_Icc_of_contMDiff
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)
     {a b : Real} (hab : a ≤ b) {J : Set Real} (hJ : IsOpen J) (hseg : Set.Icc a b ⊆ J)
@@ -79,7 +79,7 @@ private theorem exists_lAdaptedFrame_on_Icc_of_contMDiff
     exact hPode_i i s (Set.mem_iInter.mp hs.2 i)
   have hPdiff (i : Fin (Module.finrank Real E)) (s : Real) (hs : s ∈ Ω) :
       DifferentiableAt Real (chartRepAt (I := I) alpha (P i) s) s := by
-    apply differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
+    apply DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
     exact ((hPsm i s hs).contMDiffAt (hΩ.mem_nhds hs)).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
   refine ⟨P, Ω, hΩ, hsegΩ, hsubΩ, hPsm, hPode, hPb, ?_⟩
@@ -95,7 +95,7 @@ private theorem exists_lAdaptedFrame_on_Icc_of_contMDiff
   exact hON i j
 
 private theorem exists_lAdaptedFrame_on_Icc
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (alpha : ℝ → M)
     {a b : ℝ} (hab : a ≤ b) {J : Set ℝ}
     (halpha : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ alpha J)
@@ -140,7 +140,7 @@ private theorem exists_lAdaptedFrame_on_Icc
     rw [hbase r (hsubΩ hr)]
   have hPode : ∀ i, IsLAdapted S T alpha (P i) Ω := by
     intro i r hr
-    have hcov := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    have hcov := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := I) (S.metric (T - r ^ 2)) (R i) (P i) (hsubΩ hr).2
       (Filter.Eventually.of_forall fun _ => rfl)
     have hh := hRode i r hr
@@ -158,14 +158,14 @@ private theorem exists_lAdaptedFrame_on_Icc
 
 end
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lAdaptedFrame_finite_chain_of_local_isometries
     {n : ℕ} (M : Fin (n + 1) → Type*)
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    (D : Fin (n + 1) → RealTimeInterval)
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval)
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (t : Fin (n + 2) → ℝ) (ht : Monotone t)
     (α : (i : Fin (n + 1)) → ℝ → M i)
@@ -245,7 +245,7 @@ theorem exists_lAdaptedFrame_finite_chain_of_local_isometries
   have hstep (i : Fin n) (F : Frame i.succ) (k : Fin (Module.finrank ℝ E)) :
       (step i F).val.1 k (t i.castSucc.succ) = back i (F.val.1 k (t i.castSucc.succ)) :=
     (build i.castSucc (fun k => back i (F.val.1 k (t i.castSucc.succ))) (hbackON i F)).choose_spec k
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
     ((S (Fin.last n)).metric (T - (t (Fin.last n).succ) ^ 2)) (α (Fin.last n) (t (Fin.last n).succ))
   let terminal : Frame (Fin.last n) := (build (Fin.last n) basis hON).choose
   let frames : (i : Fin (n + 1)) → Frame i := Fin.reverseInduction terminal step

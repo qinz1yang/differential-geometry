@@ -37,8 +37,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -47,7 +47,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance ancientBoundsTopology : TopologicalSpace F.M := F.topology
 local instance ancientBoundsCharted : ChartedSpace H F.M := F.charted
@@ -60,9 +60,9 @@ private local instance ancientBoundsTangentT2 : T2Space (TangentBundle I F.M) :=
 private local instance ancientBoundsSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem ancientTimeInterval_slab_not_regular {tau : ℝ} (htau : 0 < tau) :
-    ¬ (Set.Icc (0 - tau) 0 ⊆ ancientTimeInterval.regular) := by
+    ¬ (Set.Icc (0 - tau) 0 ⊆ Neck.ancientTimeInterval.regular) := by
   intro hslab
-  exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.not_ancientTimeInterval_zero_mem_regular (hslab ⟨by linarith, le_rfl⟩)
+  exact DifferentialGeometry.Geometry.Neck.not_ancientTimeInterval_zero_mem_regular (hslab ⟨by linarith, le_rfl⟩)
 
 omit [I.Boundaryless] in
 theorem ancientKappa_rmNormSqBounded_finrank {kappa : ℝ}
@@ -78,14 +78,14 @@ theorem ancientKappa_rmNormSqBounded_finrank {kappa : ℝ}
       (Module.finrank ℝ E : ℝ) ^ 2 * C :=
     hle.trans (mul_le_mul_of_nonneg_left hscalar (sq_nonneg _))
   have hnonneg : 0 ≤ F.rmNormSq (I := I) t x := by
-    simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
+    simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       normSq0S_nonneg (I := I) (F.S.metric t) x 4 (F.S.rm04 t x)
   have hsq : Real.sqrt (F.rmNormSq (I := I) t x) ^ 2 = F.rmNormSq (I := I) t x :=
     Real.sq_sqrt hnonneg
   have hfinal : F.rmNormSq (I := I) t x ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2 := by
     nlinarith [Real.sqrt_nonneg (F.rmNormSq (I := I) t x)]
-  simpa only [PointedFlowData.rmNormSq, SolutionFamily.family, SolutionFamily.rm04,
+  simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
     metricRm04_apply] using hfinal
 
 omit [I.Boundaryless] in

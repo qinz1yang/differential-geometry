@@ -10,22 +10,22 @@ public import DifferentialGeometry.Geometry.Metric.Family.Cartesian
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 
-abbrev BoundedFlowExtension.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_standard_solution_extending_bounded_flow
-    {D : RealTimeInterval} (S : SolutionFamily (I := 𝓡 3) (M := BoundedFlowExtension.E3)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension.E3)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier) (hreg : Ioo 0 T ⊆ D.regular)
-    (hinitial : S.metric 0 = Geometry.Neck.StandardCap.metric)
-    (hgram : ∀ (x : BoundedFlowExtension.E3) (i j : Fin (Module.finrank ℝ BoundedFlowExtension.E3)),
+    (hinitial : S.metric 0 = DifferentialGeometry.Geometry.Neck.metric)
+    (hgram : ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × BoundedFlowExtension.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric p.1) x p.2 i j)
-        (Icc 0 T ×ˢ (trivializationAt BoundedFlowExtension.E3 (TangentSpace (𝓡 3)) x).baseSet))
-    {C : ℝ} (hcurv : ∀ t ∈ Icc 0 T, ∀ x : BoundedFlowExtension.E3,
+        (Icc 0 T ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension.E3 (TangentSpace (𝓡 3)) x).baseSet))
+    {C : ℝ} (hcurv : ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension.E3,
       normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C) :
     ∃ Q : StandardSolution, ENNReal.ofReal T ≤ Q.val.lifetime ∧
       ∀ t ∈ Ico 0 T, Q.val.metric t = S.metric t := by

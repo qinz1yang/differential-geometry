@@ -6,11 +6,8 @@ public import DifferentialGeometry.Analysis.Estimates.Barrier
 
 public section
 
-open DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.Family
 
 set_option autoImplicit false
 
@@ -18,7 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -305,7 +302,7 @@ theorem metricGainControl_of_metricVariation
 omit [IsManifold I 2 M] in
 theorem metricGainControl_of_metricVariationOn
     [CompactSpace M] [T2Space M]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
     (Ric : RicciTensorField (I := I) (M := M) Real)
     (A : (t : Real) -> (x : M) ->
@@ -363,7 +360,7 @@ theorem metricGainControl_of_metricVariationOn
   · intro delta hdelta hdelta_le t ht x v
     have ht_raw : t ∈ Set.Ioc t0 (t0 + deltaRaw) :=
       ⟨ht.1, by linarith [ht.2, hdelta_le]⟩
-    let τ : RealTimeInterval.RegularTime D := ⟨t, hregular t ht_raw⟩
+    let τ : TimeInterval.RealTimeInterval.RegularTime D := ⟨t, hregular t ht_raw⟩
     have hslab : Set.Icc t0 (t0 + delta) ⊆ D.carrier := by
       intro s hs
       exact hcarrier ⟨hs.1, by linarith [hs.2, hdelta_le]⟩
@@ -379,13 +376,13 @@ theorem metricGainControl_of_metricVariationOn_closedOpen
     [CompactSpace M] [T2Space M]
     {omega T : Real} (h0ω : 0 < omega) (hTω : T < omega)
     (G : MetricConnectionFamilyOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0ω))
+      (TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω))
     (Ric : RicciTensorField (I := I) (M := M) Real)
     (A : (t : Real) -> (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hEq : MetricConnectionFamilyVariationEquationOn (I := I) G Ric)
     (hSmooth : MetricFamilySmoothOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0ω) G.metric)
+      (TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω) G.metric)
     (hA :
       ∀ t, t ∈ Set.Ioc 0 T ->
         ∀ x, ∀ v : TangentSpace I x,
@@ -420,7 +417,7 @@ theorem metricGainControl_of_metricVariationOn_closedOpen
                       epsilon * ((G.metric t).inner x v v +
                         (delta + t - t0) * metricDeriv t x v)) := by
   apply metricGainControl_of_metricVariationOn (I := I) (M := M)
-    (D := RealTimeInterval.closedOpen 0 omega h0ω)
+    (D := TimeInterval.RealTimeInterval.closedOpen 0 omega h0ω)
     (G := G) (Ric := Ric) (A := A) (T := T) hEq
   intro t0 ht0 ht0T
   let deltaRaw : Real := (T - t0) / 2

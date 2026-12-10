@@ -85,7 +85,7 @@ theorem euclidean_rank_le_dimH {k : ℕ}
 
 end IsometryEquiv
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
@@ -102,14 +102,13 @@ theorem fourPointComparison_l2_product_factor {E : Type*} [MetricSpace E] {κ : 
     (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) : fourPointComparison κ (univ : Set Y) :=
   h.of_isometry (e.symm.isometry.comp (WithLp.isometry_prodMk_left u))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace IsometryEquiv
 
@@ -120,7 +119,7 @@ theorem exists_product_model_of_dimH_factor_le_one [CompleteSpace X]
     (hsegments : ∀ x y : X, ∃ f : unitInterval → X,
       Continuous f ∧ f 0 = x ∧ f 1 = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set X))
+    (hcomp : DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set X))
     (hdim : dimH (univ : Set Y) ≤ 1) (p : X) :
     (∃ F : X ≃ᵢ E, ∀ x, F x = (e x).fst) ∨
     (∃ F : X ≃ᵢ WithLp 2 (E × ℝ), (F p).snd = 0 ∧ ∀ x, (F x).fst = (e x).fst) ∨
@@ -132,10 +131,10 @@ theorem exists_product_model_of_dimH_factor_le_one [CompleteSpace X]
     (∃ L : ℝ, 0 < L ∧ ∃ F : X ≃ᵢ WithLp 2 (E × AddCircle L),
       (F p).snd = 0 ∧ ∀ x, (F x).fst = (e x).fst) := by
   let := e.completeSpace_l2_product_factor (e p).fst
-  rcases exists_pointed_one_dimensional_model
+  rcases DifferentialGeometry.Geometry.Comparison.exists_pointed_one_dimensional_model
       (arbitrarily_short_curves_of_metric_segments
         (e.exists_segment_l2_product_factor (e p).fst hsegments))
-      (fourPointComparison_l2_product_factor hcomp e (e p).fst) hdim (e p).snd with
+      (DifferentialGeometry.Geometry.Comparison.fourPointComparison_l2_product_factor hcomp e (e p).fst) hdim (e p).snd with
     ⟨φ, _⟩ | ⟨φ, hφ⟩ | ⟨a, ha, φ, hφ⟩ | ⟨L, hL, a, ha, φ, hφ⟩ | ⟨L, hL, φ, hφ⟩
   · let F : X ≃ᵢ E :=
       (e.trans (withLpProdCongr 2 (IsometryEquiv.refl E) φ)).trans
@@ -163,7 +162,6 @@ section
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace IsometryEquiv
 
@@ -174,14 +172,14 @@ theorem singleton_or_pointed_interval_charts_l2_product_factor [CompleteSpace X]
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set X)) (hdim : dimH (univ : Set Y) ≤ 1) :
+    (hcomp : DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set X)) (hdim : dimH (univ : Set Y) ≤ 1) :
     Nonempty (Y ≃ᵢ PUnit) ∨ ∀ p : Y, ∃ r : ℝ, ∃ hr : 0 < r,
       (∃ e : Ioo (-r) r ≃ᵢ ball p r, (e ⟨0, by constructor <;> linarith⟩ : Y) = p) ∨
       (∃ e : Ico (0 : ℝ) r ≃ᵢ ball p r, (e ⟨0, le_rfl, hr⟩ : Y) = p) := by
   let := e.completeSpace_l2_product_factor u
-  exact singleton_or_pointed_interval_charts_of_dimH_le_one
+  exact DifferentialGeometry.Geometry.Comparison.singleton_or_pointed_interval_charts_of_dimH_le_one
     (e.exists_segment_l2_product_factor u hsegments)
-    (fourPointComparison_l2_product_factor hcomp e u) hdim
+    (DifferentialGeometry.Geometry.Comparison.fourPointComparison_l2_product_factor hcomp e u) hdim
 
 end IsometryEquiv
 
@@ -192,7 +190,6 @@ section
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace IsometryEquiv
 
@@ -215,7 +212,7 @@ theorem exists_line_or_ray_product_of_noncompact_factor [CompleteSpace X]
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set X))
+    (hcomp : DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set X))
     (hdim : dimH (univ : Set Y) ≤ 1) (hnot : ¬ IsCompact (univ : Set Y)) (p : X) :
     (∃ F : X ≃ᵢ WithLp 2 (E × ℝ), (F p).snd = 0 ∧ ∀ x, (F x).fst = (e x).fst) ∨
     (∃ a : ℝ, 0 ≤ a ∧ ∃ F : X ≃ᵢ WithLp 2 (E × Ici (0 : ℝ)),

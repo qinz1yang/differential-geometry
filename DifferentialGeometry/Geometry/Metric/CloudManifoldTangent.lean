@@ -17,7 +17,7 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem orthogonalProjectionOnto_add_orthogonal {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] (t : L) (n : Lᗮ) :
@@ -122,8 +122,8 @@ theorem range_fderiv_ambient {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
     (hy : y ∈ cloudDomain S r) :
     let _ := O.cs
     LinearMap.range (fderiv ℝ O.ambient y).toLinearMap =
-        actualZeroSetTangentSpace k O.zeroSet (O.p ⟨y, hy⟩) ∧
-      Module.finrank ℝ (actualZeroSetTangentSpace k O.zeroSet (O.p ⟨y, hy⟩)) = k := by
+        DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet (O.p ⟨y, hy⟩) ∧
+      Module.finrank ℝ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet (O.p ⟨y, hy⟩)) = k := by
   let _ := O.cs
   have := O.isManifold
   let A : (Fin k → ℝ) →L[ℝ] H :=
@@ -170,9 +170,9 @@ theorem range_eq_tangent_space_of_bounded_below {H : Type*} [NormedAddCommGroup 
     ∃ hy : Q.starProjection (f p) ∈ cloudDomain S (fun x => sg * ρ (sel x)),
       let _ := O.cs
       LinearMap.range (mvfderiv I (fun q => O.ambient (Q.starProjection (f q))) p).toLinearMap =
-          actualZeroSetTangentSpace k O.zeroSet (O.p ⟨Q.starProjection (f p), hy⟩) ∧
-        Module.finrank ℝ (actualZeroSetTangentSpace k O.zeroSet (O.p ⟨Q.starProjection (f p), hy⟩)) = k := by
-  have hyball := DifferentialGeometry.Geometry.Collapse.stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior
+          DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet (O.p ⟨Q.starProjection (f p), hy⟩) ∧
+        Module.finrank ℝ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet (O.p ⟨Q.starProjection (f p), hy⟩)) = k := by
+  have hyball := DifferentialGeometry.Geometry.Metric.stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior
   have hyΩ := mem_cloudDomain_of_mem (r := fun x => sg * ρ (sel x)) hxS hyball
   refine ⟨hyΩ, ?_⟩
   let _ := O.cs
@@ -251,7 +251,7 @@ theorem ambient_injOn_tangent {H E : Type*} [NormedAddCommGroup H]
     ∃ Tm : Submodule ℝ H, LinearMap.range (fderiv ℝ O.ambient z : H →ₗ[ℝ] H) ≤ Tm ∧
       Module.finrank ℝ Tm = Module.finrank ℝ (P x) ∧ Set.InjOn u Tm := by
   obtain ⟨Tm, hle, hdim, hcf⟩ :=
-    _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O x hz u hu hm hεm
+    _root_.DifferentialGeometry.Geometry.Metric.CloudManifold.ambient_tangent_coframe O x hz u hu hm hεm
   refine ⟨Tm, hle, hdim, fun a ha b hb hab => ?_⟩
   have hε := O.eps_pos
   have h := hcf (a - b) (Tm.sub_mem ha hb)
@@ -274,7 +274,7 @@ theorem normal_projector_bound (O : CloudManifold k K ε cw S T r P)
     (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) (x : S) (z : O.zeroSet)
     (hz : (z : H) ∈ ball (x : H) (r x)) :
     let _ := O.cs
-    ‖actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ 2 * (ε / 3) := by
+    ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ 2 * (ε / 3) := by
   let _ := O.cs
   have hrx := O.radius_pos x x.2
   have hε := O.eps_pos
@@ -294,19 +294,19 @@ theorem normal_projector_bound (O : CloudManifold k K ε cw S T r P)
     have he : ε / 3 * r x * (r x)⁻¹ ^ 1 = ε / 3 := by field_simp
     linarith
   have hmem : ∀ u : P x, (u : H) + (fderiv ℝ (O.g x) t₀ u : H) ∈
-      actualZeroSetTangentSpace k O.zeroSet z := by
+      DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z := by
     intro u
     have h := O.graph_tangent x ht₀ (hzt ▸ hzΩ) u
     rw [← hzt, hTS] at h
     exact h
   have ha : 0 ≤ ε / 3 := by positivity
-  have hL : ∀ u ∈ P x, ‖u - (actualZeroSetTangentSpace k O.zeroSet z).starProjection u‖ ≤
+  have hL : ∀ u ∈ P x, ‖u - (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z).starProjection u‖ ≤
       ε / 3 * ‖u‖ := by
     intro u hu
-    calc ‖u - (actualZeroSetTangentSpace k O.zeroSet z).starProjection u‖ =
-          Metric.infDist u (actualZeroSetTangentSpace k O.zeroSet z : Set H) := by
+    calc ‖u - (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z).starProjection u‖ =
+          Metric.infDist u (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z : Set H) := by
           simpa only [dist_eq_norm] using
-            (actualZeroSetTangentSpace k O.zeroSet z).dist_starProjection_eq_infDist u
+            (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z).dist_starProjection_eq_infDist u
       _ ≤ dist u (u + (fderiv ℝ (O.g x) t₀ ⟨u, hu⟩ : H)) :=
           Metric.infDist_le_dist_of_mem (hmem ⟨u, hu⟩)
       _ = ‖fderiv ℝ (O.g x) t₀ ⟨u, hu⟩‖ := by
@@ -324,13 +324,13 @@ theorem normal_projector_bound (O : CloudManifold k K ε cw S T r P)
         (Submodule.starProjection_apply_eq_zero_iff (P x)).mpr (fderiv ℝ (O.g x) t₀ u).2, add_zero]
     rw [hu, map_zero] at h0
     exact Subtype.ext h0.symm
-  have hle : LinearMap.range Gr ≤ actualZeroSetTangentSpace k O.zeroSet z := by
+  have hle : LinearMap.range Gr ≤ DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z := by
     rintro _ ⟨u, rfl⟩
     exact hmem u
-  have hGreq : LinearMap.range Gr = actualZeroSetTangentSpace k O.zeroSet z :=
+  have hGreq : LinearMap.range Gr = DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z :=
     Submodule.eq_of_le_of_finrank_le hle
       (by rw [hfin, LinearMap.finrank_range_of_inj hGrinj, hdim x x.2])
-  have hR : ∀ v ∈ actualZeroSetTangentSpace k O.zeroSet z, ‖v - (P x).starProjection v‖ ≤
+  have hR : ∀ v ∈ DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z, ‖v - (P x).starProjection v‖ ≤
       ε / 3 * ‖v‖ := by
     intro v hv
     rw [← hGreq] at hv
@@ -345,13 +345,13 @@ theorem normal_projector_bound (O : CloudManifold k K ε cw S T r P)
       _ ≤ ε / 3 * ‖(u : H) + (fderiv ℝ (O.g x) t₀ u : H)‖ :=
           mul_le_mul_of_nonneg_left (Submodule.norm_le_norm_add_orthogonal (P x) u.2
             (fderiv ℝ (O.g x) t₀ u).2) ha
-  have hgap := Submodule.norm_starProjection_sub_le_two_mul (P x) (actualZeroSetTangentSpace k O.zeroSet z)
+  have hgap := Submodule.norm_starProjection_sub_le_two_mul (P x) (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z)
     ha hR hL
-  change ‖(actualZeroSetTangentSpace k O.zeroSet z)ᗮ.starProjection - (P x)ᗮ.starProjection‖ ≤ _
+  change ‖(DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z)ᗮ.starProjection - (P x)ᗮ.starProjection‖ ≤ _
   rw [Submodule.starProjection_orthogonal, Submodule.starProjection_orthogonal]
-  have heq : (ContinuousLinearMap.id ℝ H - (actualZeroSetTangentSpace k O.zeroSet z).starProjection) -
+  have heq : (ContinuousLinearMap.id ℝ H - (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z).starProjection) -
       (ContinuousLinearMap.id ℝ H - (P x).starProjection) =
-      -((actualZeroSetTangentSpace k O.zeroSet z).starProjection - (P x).starProjection) := by abel
+      -((DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k O.zeroSet z).starProjection - (P x).starProjection) := by abel
   rw [heq, norm_neg]
   exact hgap
 
@@ -380,7 +380,7 @@ theorem graph_properties (O : CloudManifold k K ε cw S T r P)
             1 * (ε / 3) * r x * ((r x)⁻¹) ^ q) ∧
     (let _ := O.cs
      ∀ x : S, ∀ z : O.zeroSet, (z : H) ∈ ball (x : H) (r x) →
-      ‖actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ 2 * (ε / 3)) := by
+      ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ 2 * (ε / 3)) := by
   have hε := O.eps_pos
   have hε1 : ε ≤ 1 := O.eps_le.trans (by norm_num)
   have hinv : 1 ≤ ε⁻¹ := one_le_inv₀ hε |>.mpr hε1
@@ -418,4 +418,4 @@ end Output
 
 end CloudManifold
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -7,7 +7,7 @@ public section
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -148,7 +148,7 @@ attribute [instance] CircleBundle.baseTop CircleBundle.baseCharts CircleBundle.b
 abbrev ModelBoundaryFace {W : CompactCarrier.{u}} (P : PieceEmbedding W) : Type u :=
   Component ((𝓡∂ 3).boundary P.Piece)
 
-structure CuspCores (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure CuspCores (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) where
   ports : W.model.boundary W.Carrier = E.image
   piece : Fin n → PieceEmbedding W
   product : ∀ b, (Torus × Icc (0 : ℝ) 1) ≃ₘ⟮torusModel.prod (𝓡∂ 1), 𝓡∂ 3⟯ (piece b).Piece
@@ -172,15 +172,15 @@ structure CuspCores (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) wh
   modelFace_cases : ∀ b (F : ModelBoundaryFace (piece b)),
     F = internalModelFace b ∨ F = externalModelFace b
 
-@[expose] def CuspCores.InternalModelFace {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+@[expose] def CuspCores.InternalModelFace {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (C : CuspCores W E) : Type u :=
   Σ b : Fin n, {F : ModelBoundaryFace (C.piece b) // F = C.internalModelFace b}
 
-abbrev NeighbourFace {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (Z : ZeroDomains W)
+abbrev NeighbourFace {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (Z : ZeroDomains W)
     (C : CuspCores W E) : Type u :=
   (Σ i : Fin Z.count, ModelBoundaryFace (Z.piece i)) ⊕ C.InternalModelFace
 
-@[expose] def neighbourSet {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
+@[expose] def neighbourSet {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W}
     {C : CuspCores W E} : NeighbourFace Z C → Set W.Carrier
   | .inl F => (Z.piece F.1).map '' F.2.1
   | .inr F => (C.piece F.1).map '' F.2.1.1
@@ -209,7 +209,7 @@ inductive FaceShape
     (model : ∀ j, SlimModel (piece j)) : Type :=
   {e : Fin count × Bool // slimModelIsInterval (model e.1)}
 
-structure SlimPieces (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
+structure SlimPieces (W : CompactCarrier.{u}) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (Z : ZeroDomains W) (C : CuspCores W E) where
   count : ℕ
   piece : Fin count → PieceEmbedding W
@@ -233,7 +233,7 @@ structure SlimPieces (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
 
 namespace SlimPieces
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W}
   {C : CuspCores W E} (S : Decomposition.SlimPieces W Z C)
 
 abbrev End : Type :=
@@ -253,7 +253,7 @@ abbrev NewEnd : Type :=
 
 end SlimPieces
 
-@[expose] def SharedFace {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
+@[expose] def SharedFace {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W}
     {C : CuspCores W E} (S : SlimPieces W Z C) : Type :=
   { e : S.End // (S.endKind e).isSome }
 

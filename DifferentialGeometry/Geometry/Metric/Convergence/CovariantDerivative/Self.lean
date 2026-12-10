@@ -13,8 +13,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 open scoped Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Connection
@@ -40,22 +40,22 @@ private theorem covDeriv_self_one (g : SmoothRiemannianMetric I M) :
     rw [hX]
     exact Fin.cons_self_tail slots
   have h1 := metricCovDeriv_one_apply_section (I := I) g g X x (Fin.tail slots)
-  have h0 : Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
+  have h0 : TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
       (leviCivitaConnection (I := I) g) X
       (metricCovDeriv (I := I) g g 0) x = 0 := by
     have hbase : metricCovDeriv (I := I) g g 0
-        = Tensor0SBundle.metricTensorField (I := I) g := rfl
+        = MetricCompatibility.Tensor.metricTensorField (I := I) g := rfl
     rw [hbase]
-    exact Tensor0SBundle.nabla_metric_zero (I := I)
+    exact MetricCompatibility.Tensor.nabla_metric_zero (I := I)
       (leviCivitaConnection (I := I) g) g
       (leviCivitaConnection_isMetricCompatible (I := I) g) X x
   calc metricCovDeriv (I := I) g g 1 x slots
       = metricCovDeriv (I := I) g g 1 x (Fin.cons (X x) (Fin.tail slots)) := by rw [hcons]
-    _ = Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
+    _ = TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
           (leviCivitaConnection (I := I) g) X
           (metricCovDeriv (I := I) g g 0) x (Fin.tail slots) := h1
     _ = 0 := by rw [h0]; rfl
-    _ = (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    _ = (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (1 + 2)) x slots := rfl
 
 omit [SigmaCompactSpace M] in
@@ -66,29 +66,29 @@ theorem covDeriv_self_succ (g : SmoothRiemannianMetric I M) (a : Nat) :
   | succ n ih =>
       rw [metricCovDeriv_succ, ih]
       have hz := metricCovDerivStep_smul (I := I) g (0 : Real) (n + 1)
-        (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (n + 1 + 2))
       rw [zero_smul, zero_smul] at hz
       exact hz
 
 omit [SigmaCompactSpace M] in
 theorem covNorm_self_succ (g : SmoothRiemannianMetric I M) (a : Nat) (x : M) :
-    metricCovDerivNorm (I := I) (a + 1) g g x = 0 := by
+    Bounds.metricCovDerivNorm (I := I) (a + 1) g g x = 0 := by
   have h := covDeriv_self_succ (I := I) g a
-  simp only [metricCovDerivNorm]
+  simp only [Bounds.metricCovDerivNorm]
   have hx0 : metricCovDeriv (I := I) g g (a + 1) x
-      = (0 : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+      = (0 : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (a + 1 + 2) x) := by
     rw [h]; rfl
   rw [hx0]
-  have hzero : (0 : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+  have hzero : (0 : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (a + 1 + 2) x)
-      = (0 : Real) • (0 : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+      = (0 : Real) • (0 : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (a + 1 + 2) x) := (zero_smul _ _).symm
-  rw [hzero, Tensor0SBundle.sqrt_normSq0S_smul]
+  rw [hzero, TensorInner.Tensor0S.sqrt_normSq0S_smul]
   simp
 
 end FixedDomain
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

@@ -21,7 +21,6 @@ open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -31,13 +30,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M]
   [T2Space M] in
 private theorem chartKin_param
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (p : M) {L : Real} (hL : 0 ≤ L)
     (tau : Nat → Real → Real) (tauLim : Real → Real)
     (htau : ∀ n, ContinuousOn (tau n) (Icc (0 : Real) L))
@@ -59,12 +58,12 @@ private theorem chartKin_param
     (hdv : Tendsto (fun n ↦ (v n).deriv) atTop (nhds vLim.deriv)) :
     Tendsto (fun n ↦ ∫ r in (0 : Real)..L,
       (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) G p
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) G p
           (tau n r, (v n).toFun r) ((v n).deriv r))
         ((v n).deriv r)) atTop
       (nhds (∫ r in (0 : Real)..L,
         (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) G p
+          (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) G p
             (tauLim r, vLim.toFun r) (vLim.deriv r))
           (vLim.deriv r))) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace Real E
@@ -82,16 +81,16 @@ private theorem chartKin_param
   have hu : Tendsto v atTop (nhds vLim) := by
     exact hback'
   exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.tendsto_integral_quadratic_of_tendsto_timeH1
-    (Q := fun tau u ↦ chartGramOp (I := I) G p (tau, u))
+    (Q := fun tau u ↦ DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) G p (tau, u))
     (J := J) (K := K) (L := L)
     (u := v) (uLim := vLim)
-    (chartGramOp_cont (I := I) hG hJreg p hKchart)
+    (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_cont (I := I) hG hJreg p hKchart)
     hJc hKc htau htauLim htauConvergence htauJ htauLimJ
     hu hvK hvLimK hL
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] in
 private theorem lScalar_param
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ScalarContinuousOn (I := I) (M := M) S D)
     {Rn : Nat → Real} {R a b : Real} (hab : a ≤ b)
     (hRn : Tendsto Rn atTop (nhds R))
@@ -264,12 +263,12 @@ private theorem lScalar_param
     hfg hf hg
   simpa only using hmain.tendsto_at (mem_univ Unit.unit)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 private theorem lAction_head_param
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     {Rn : Nat → Real} {R a c : Real} (hac : a ≤ c)
     (hRn : Tendsto Rn atTop (nhds R)) (p : M)
@@ -348,7 +347,7 @@ private theorem lAction_head_param
     · exact le_rfl
   have hact (n : Nat) : lRegularizedAction S (Rn n) (alpha n) a c =
       (∫ r in (0 : Real)..(c - a), (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) (S.family D) p
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
           (Rn n - (a + r) ^ 2, (v n).toFun r) ((v n).deriv r))
         ((v n).deriv r)) +
       ∫ s in a..c, 2 * s ^ 2 * S.scalar (Rn n - s ^ 2) (alpha n s) := by
@@ -378,7 +377,7 @@ private theorem lAction_head_param
     exact hraw
   have hactLim : lRegularizedAction S R gamma a c =
       (∫ r in (0 : Real)..(c - a), (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) (S.family D) p
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
           (R - (a + r) ^ 2, vLim.toFun r) (vLim.deriv r))
         (vLim.deriv r)) +
       ∫ s in a..c, 2 * s ^ 2 * S.scalar (R - s ^ 2) (gamma s) := by
@@ -410,7 +409,7 @@ private theorem lAction_head_param
   rw [show (fun n ↦ lRegularizedAction S (Rn n) (alpha n) a c) =
       (fun n ↦
         (∫ r in (0 : Real)..(c - a), (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) (S.family D) p
+          (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
             (Rn n - (a + r) ^ 2, (v n).toFun r) ((v n).deriv r))
           ((v n).deriv r)) +
         ∫ s in a..c, 2 * s ^ 2 * S.scalar (Rn n - s ^ 2) (alpha n s)) by
@@ -438,8 +437,8 @@ private theorem rampDown_lim_param {L : Real} (hL : 0 < L)
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 theorem chart_head_T_lim
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     {Rn : Nat → Real} {R a c : Real} (hRn : Tendsto Rn atTop (nhds R))
     (hac : a < c) (p : M) (gamma : Real → M)
@@ -562,11 +561,11 @@ theorem chart_head_T_lim
   rw [heqAct] at hlim
   simpa only [beta, v] using hlim
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 private theorem lCost_lt_of_head_tail_param
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {R tau c : Real} (htau : 0 < tau) (hc : 0 < c)
     (hcb : c < Real.sqrt tau) (x y : M) (alpha beta : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
@@ -657,8 +656,8 @@ private theorem lCost_lt_of_head_tail_param
       ((hdeltab k).trans ((heta₁ ⟨hcb'.le, le_rfl⟩).trans
         (by simpa only [b] using hend))) hreg) hk
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 private theorem chart_rampDown_c1_param
     (p : M) {c : Real} (hc : 0 < c) (u₀ : timeH1 E c)
@@ -694,11 +693,11 @@ private theorem chart_rampDown_c1_param
   · rw [hwfun]
     simpa only [sub_zero] using hwC1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem lCost_lt_param
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {Rn : Nat → Real} {R tau : Real} (hRn : Tendsto Rn atTop (nhds R))
     (htau : 0 < tau) (x y : M) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
@@ -719,7 +718,7 @@ theorem lCost_lt_param
     rw [hstart]
     exact mem_chart_source H x
   obtain ⟨c, hc, hcb₂, hsrcHead⟩ :=
-    DifferentialGeometry.Geometry.exists_chart_initial_segment (H := H)
+    DifferentialGeometry.Topology.Manifold.CurveChart.exists_chart_initial_segment (H := H)
       (a := (0 : Real)) (b := b / 2) (half_pos hb)
       (halpha.continuous.continuousOn.mono
         (Icc_subset_Icc_right (half_le_self hb.le))) hxSource

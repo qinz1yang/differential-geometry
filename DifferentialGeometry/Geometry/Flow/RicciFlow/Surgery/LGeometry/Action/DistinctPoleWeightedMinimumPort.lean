@@ -16,13 +16,14 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 noncomputable def tracedPhysicalWeightedMinimum
     (H : ObservedHistory.{u}) (aSeed t : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (p x : (H.stageAt t).Carrier)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (B r A v : ℝ) : WithTop ℝ :=
   if htime : (aSeed : ℝ) ≤ (t : ℝ) - v ^ 2 then
@@ -117,7 +118,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
   let dist := fun z : (H.stage first).Carrier => riemannianEDistOf g O z
   let arg := fun z : (H.stage first).Carrier => (dist z).toReal / r - shift
   let weight := fun z : (H.stage first).Carrier =>
-    DifferentialGeometry.Analysis.SingularBarrier.value (arg z)
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (arg z)
   let W := H.physicalWeightedCost first last hle T B r A v x O
   change 0 ≤ shift at hshift
   let Rinner := r * (shift + 1 / 12)
@@ -129,7 +130,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
     nlinarith only [hr]
   let K : Set (H.stage first).Carrier := {y | dist y ≤ ENNReal.ofReal Rinner}
   have hdist : Continuous dist :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g O
+    DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g O
   have hKclosed : IsClosed K := isClosed_le hdist continuous_const
   have hKcompact : IsCompact K := hKclosed.isCompact
   have hOK : O ∈ K := by simp only [K, dist, mem_ofPred_eq, riemannianEDistOf_self, zero_le]
@@ -166,10 +167,10 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
   have hsubArg : Continuous (fun y : K => arg y) :=
     (hsubDist.div_const r).sub continuous_const
   have hsubWeight : Continuous (fun y : K => weight y) :=
-    DifferentialGeometry.Analysis.SingularBarrier.contDiffOn.continuousOn.comp_continuous
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.contDiffOn.continuousOn.comp_continuous
       hsubArg (fun y => (hargK y y.property).trans_lt (by norm_num : (1 / 12 : ℝ) < 1 / 10))
   have hsubPos : ∀ y : K, 0 < weight y := fun y =>
-    DifferentialGeometry.Analysis.SingularBarrier.pos (hargInside y (hinsideK y y.property))
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos (hargInside y (hinsideK y y.property))
   have hsubLsc : LowerSemicontinuous (fun y : K => W y) := by
     have hh := DifferentialGeometry.Topology.lowerSemicontinuous_positive_affine_map
       (fun y : K => C y) (hcostLSC.comp continuous_subtype_val)
@@ -197,7 +198,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
   obtain ⟨Lseed, hLseed⟩ := WithTop.ne_top_iff_exists.mp hseedFinite
   have hseedReal : Lseed ≤ action := WithTop.coe_le_coe.mp (hLseed.trans_le hseed)
   have hweightY : weight y = 1 := by
-    apply DifferentialGeometry.Analysis.SingularBarrier.one_of_le
+    apply DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.one_of_le
     have hh := ENNReal.toReal_lt_of_lt_ofReal hplateau
     dsimp only [arg, dist, g, shift] at hh ⊢
     apply (sub_le_iff_le_add).mpr
@@ -240,7 +241,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
       (hzarg : 1 / 12 ≤ arg z) (ell : ℝ) (hell : C z = (ell : WithTop ℝ)) :
       2 * v * action + 2 * r * v < weight z * (2 * v * ell + 2 * r * v) := by
     have htwo : 2 < weight z := two_lt_singularBarrier_value_one_twelfth.trans_le
-      (DifferentialGeometry.Analysis.SingularBarrier.monotoneOn
+      (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.monotoneOn
         (by norm_num : (1 / 12 : ℝ) ∈ Iio (1 / 10)) (hargInside z hz) hzarg)
     have hzr := hshifted z ell hell
     have hzlow : (3 / 2 : ℝ) * v * r ≤ 2 * v * ell + 2 * r * v := by
@@ -256,7 +257,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
     exact (not_lt_of_ge hmseed) (hbarrier q (hinsideK q hqK) (le_of_not_gt hh) L hL.symm)
   have hqinner := hinner_of_arg q (hfinite q hqK) hqarg
   have honeq : 1 ≤ weight q :=
-    DifferentialGeometry.Analysis.SingularBarrier.one_le (hargInside q (hinsideK q hqK))
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.one_le (hargInside q (hinsideK q hqK))
   have hZle : 2 * v * L + 2 * r * v ≤ weight q * (2 * v * L + 2 * r * v) := by
     simpa only [one_mul] using mul_le_mul_of_nonneg_right honeq hZqpos.le
   have hLaction : L ≤ action := by
@@ -312,16 +313,16 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
     hInf.trans hWq, hmpos, hlower, hupper, hglobal⟩
 
 theorem exists_distinct_pole_initial_weighted_minimum_and_limit
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hfixed : ∀ z, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ z)
+    (hfixed : ∀ z, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ z)
     (hscalar : ∀ z, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) z)
     (aSeed t : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (p x : (H.stageAt t).Carrier) (r rho A : ℝ)
     (hr : 0 < r) (hA : 1 ≤ A)
     (hSeedClock : (aSeed : ℝ) = (t : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (hPoleTest : H.isParabolicallyRmControlledBall t x rho)
     (hrecent : 2 * r ^ 2 < (t : ℝ))
@@ -339,7 +340,7 @@ theorem exists_distinct_pole_initial_weighted_minimum_and_limit
           let last := H.activeStage t
           let hle := H.activeStage_mono hat
           let O := seedTrace.point first (H.activeStage_mono has) hle
-          ∃ poleTrace : BackwardPointTrace H first last hle x,
+          ∃ poleTrace : Surgery.Topology.BackwardPointTrace H first last hle x,
             poleTrace.isRmControlled (hat := hat) rho ∧
             let y := poleTrace.point first le_rfl hle
             riemannianEDistOf (H.stageMetric first ((t : ℝ) - v ^ 2)) O y <
@@ -421,7 +422,7 @@ theorem exists_distinct_pole_initial_weighted_minimum_and_limit
         let last := H.activeStage t
         let hle := H.activeStage_mono hat
         let O := seedTrace.point first (H.activeStage_mono has) hle
-        ∃ poleTrace : BackwardPointTrace H first last hle x,
+        ∃ poleTrace : Surgery.Topology.BackwardPointTrace H first last hle x,
           poleTrace.isRmControlled (hat := hat) rho ∧
           let y := poleTrace.point first le_rfl hle
           riemannianEDistOf (H.stageMetric first ((t : ℝ) - v ^ 2)) O y <
@@ -471,7 +472,7 @@ theorem exists_distinct_pole_initial_weighted_minimum_and_limit
     let last := H.activeStage t
     let hle := H.activeStage_mono hat
     let O := seedTrace.point first (H.activeStage_mono has) hle
-    let poleTrace : BackwardPointTrace H first last hle x :=
+    let poleTrace : Surgery.Topology.BackwardPointTrace H first last hle x :=
       fullPoleTrace.restrictFirst (H.activeStage_mono hPoleA) hle
     have hpTrace : poleTrace.isRmControlled (hat := hat) rho :=
       hFullPoleTrace.restrictFirst fullPoleTrace hrho.le le_rfl hPoleA hat
@@ -563,4 +564,4 @@ theorem exists_distinct_pole_initial_weighted_minimum_and_limit
     tendsto_of_tendsto_of_tendsto_of_le_of_le' hlowLimit hhighLimit
       (hbds.mono (fun _ h => h.2.1)) (hbds.mono (fun _ h => h.2.2))⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

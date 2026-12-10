@@ -20,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [CompactSpace M]
 
 theorem exists_exp_mul_inner_le_of_smoothMetricFamily
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M} {c d : ℝ}
-    (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M} {c d : ℝ}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (hcd : Icc c d ⊆ D.regular) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ s ∈ Icc c d, ∀ t ∈ Icc c d, ∀ (x : M) (v : TangentSpace I x),
       (g s).inner x v v ≤ Real.exp (K * |s - t|) * (g t).inner x v v := by
@@ -32,7 +32,7 @@ theorem exists_exp_mul_inner_le_of_smoothMetricFamily
       ∃ e : ℝ, HasDerivWithinAt (fun u => (g u).inner x v v) e (Icc c d) r ∧
         |e| ≤ C * (g r).inner x v v := by
     intro r hr
-    exact ⟨_, (DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.hasDerivAt_inner
+    exact ⟨_, (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.hasDerivAt_inner
       hg (hcd hr) x v v).hasDerivWithinAt, hbound r hr x v⟩
   exact inner_le_exp_mul_inner_of_abs_deriv_le (a := c) (b := d) (K := C) (s := s) (t := t) g x v hderiv hs ht
 

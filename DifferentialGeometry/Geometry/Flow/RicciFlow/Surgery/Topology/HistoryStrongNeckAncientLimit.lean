@@ -18,8 +18,8 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness SpatialCanonicalAlternative)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -94,18 +94,18 @@ theorem exists_bounded_ancient_pointed_flow_limit_extendAt_of_forall_neckAlterna
                   ((Hext n).toHistory.activeStage_mono hvt)),
               W.capTubeHasNeckChart ε →
                 ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk) →
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := ((Hext n).toHistory.stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((Hext n).toHistory.stageMetric ((Hext n).toHistory.activeStage (t n)) (t n)) } }
     ∃ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
-      (h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)),
+      (h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n)),
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+        IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
             (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈
@@ -118,7 +118,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_extendAt_of_forall_neckAlterna
           ∃ f : (j : (Hext n).toHistory.StageInterval ((Hext n).toHistory.activeStage a)
               ((Hext n).toHistory.activeStage (t n))) →
               W k n → ((Hext n).toHistory.stage j.val).Carrier,
-            ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+            ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
               (∀ j, Function.Injective (f j)) ∧
               (∀ (i : Fin (Hext n).toHistory.eventCount)
                   (hi : (Hext n).toHistory.activeStage a ≤ i.castSucc)
@@ -141,23 +141,23 @@ theorem exists_bounded_ancient_pointed_flow_limit_extendAt_of_forall_neckAlterna
           r ≤ ε * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 →
           IsCompact (riemannianClosedBallOf (h k n σ) z r) →
           (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-            r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+            r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
           ENNReal.ofReal (κ * r ^ 3) ≤
-            Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
               (riemannianBallOf (h k n σ) z r)) ∧
       (∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
         ∀ σ' ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n, (z : (X.obj n).M) ∈
             riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 2 : ℕ) : ℝ) →
-          ∀ a : ℕ, a ≤ p → metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|) ∧
+          ∀ a : ℕ, a ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|) ∧
       (∀ k : ℕ, ∃ B : ℝ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, ∀ x : W k n,
         metricScalarAt (h k n s) x ≤ B) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ (x : W k n)
-        (u : TangentSpace ThreeModel x),
+        (u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u) ∧
       ∃ (f : ℕ → ℕ), StrictMono f ∧
-        ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (F : PointedRiemannianConvergenceMaps X P f),
-          (∃ C : MetricConvergenceData F,
+        ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (F : Convergence.PointedRiemannianConvergenceMaps X P f),
+          (∃ C : Convergence.MetricConvergenceData F,
             ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
           MetricComplete P ∧ ConnectedSpace P.M ∧
           (∀ R : ℝ, 0 < R → ∀ᶠ n in atTop,
@@ -169,24 +169,24 @@ theorem exists_bounded_ancient_pointed_flow_limit_extendAt_of_forall_neckAlterna
             (∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j) ∧
             ∃ (φ : ∀ k j, N k ≤ j → V k → W k (f j))
               (hφ : ∀ k j (hj : N k ≤ j),
-                IsLocalDiffeomorph ThreeModel ThreeModel ∞ (φ k j hj)),
+                IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k j hj)),
               (∀ k j (hj : N k ≤ j) (z : V k), ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) =
                 F.map j z) ∧
-              ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
+              ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
+                IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
                       ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-                        metricDerivNormSupOn K p
+                        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
                           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) ∧
                   (∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-                    ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ') ∧
+                    ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ') ∧
                   ∃ C : ℝ, ∀ s ≤ 0, ∀ x : P.M, metricScalarAt (G s) x ≤ C := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
-    ObservedHistory.exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
+    EventData.ObservedHistory.exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
   refine ⟨epsW, hepsW, ?_⟩
   intro H Hext hend s τ G hG hat hτs hext t ht y R hR hRlim hRt κ ε ε₁ C1 C2 qcan Ctime phi hκ
     hε hεW hε₁ hqR hphi hpinch hpinchG hderiv hderivG hclass hcanG hnc hncG Qup hball hsupply

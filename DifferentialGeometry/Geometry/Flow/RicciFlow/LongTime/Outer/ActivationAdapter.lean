@@ -19,16 +19,16 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem derivative_bound_old_threshold_of_retention {j : ℕ}
     {X : BlockState pBase C P g j} {Y : BlockState pBase C P g (j + 1)}
     {activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     (hX : TimeDerivativeControl X)
-    (hsucc : PreparedSpatialSuccessor X Y activation eta d)
+    (hsucc : History.PreparedSpatialSuccessor X Y activation eta d)
     (hshift : Y.shift = X.history.time (Fin.last X.history.eventCount))
     (hoffset : Y.offset = X.history.eventCount)
-    (W : PreparedSpatialStepRetention X Y d eta εcut Dcut mcut)
+    (W : History.PreparedSpatial.PreparedSpatialStepRetention X Y d eta εcut Dcut mcut)
     (k : Fin (Y.history.eventCount + 1)) (y : (Y.history.stage k).Carrier) (s : ℝ)
     (hs : s ∈ Ioo (Y.history.time k) (Y.history.toHistory.stageEndTime k))
     (hscalar : (X.radius ^ 2)⁻¹ <
@@ -48,7 +48,7 @@ theorem timeDerivativeSupply_of_blockTower {Cdist : ℝ≥0} {cMax Dstar εReser
       q.neckRadius t = (T.toChain.observation n).parameters.neckRadius t) :
     TimeDerivativeSupply F q.neckRadius C.Ctime :=
   timeDerivativeSupply_of_diagonal F q.neckRadius C.Ctime
-    (PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold T.toChain
+    (History.PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold T.toChain
       (fun m => (T.request m).epsCut) (fun m => (T.request m).Dcut)
       (fun m => (T.request m).mcut) (fun m => Classical.choice (T.extension m).retention)
       (fun m => (T.extension m).shift_eq) (fun m => (T.extension m).offset_eq)

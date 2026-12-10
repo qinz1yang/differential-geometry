@@ -56,7 +56,7 @@ theorem quaternionLeftHom_injective : Function.Injective quaternionLeftHom := by
 
 private theorem quaternionLeft_fixed (q : unitary (Quaternion ℝ))
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
-    (hx : Geometry.sphereDiffeo (n := 3) (quaternionLeftHom q) x = x) : q = 1 := by
+    (hx : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (quaternionLeftHom q) x = x) : q = 1 := by
   have hval : s3Quat (quaternionLeftHom q x) = s3Quat x :=
     congrArg (fun y => s3Quat y.val) hx
   have hn : s3Quat x ≠ 0 := by
@@ -84,11 +84,11 @@ def quaternionLeftSpaceForm (H : Subgroup (unitary (Quaternion ℝ))) [instH : F
     by_cases he : γ = 1
     · have hv : γ.val = 1 := congrArg Subtype.val he
       rw [hv]
-      exact Geometry.sphereDiffeo_preservesOrientation_of_det_eq_one _ LinearMap.det_id
+      exact DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one _ LinearMap.det_id
     · apply Geometry.sphereDiffeo_preservesOrientation_of_fixed_point_free
       intro x hx
       obtain ⟨q, hq, hγ⟩ := γ.property
-      have hfix : Geometry.sphereDiffeo (n := 3) (quaternionLeftHom q) x = x := by
+      have hfix : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (quaternionLeftHom q) x = x := by
         rw [hγ]
         exact hx
       have hq1 := quaternionLeft_fixed q x hfix
@@ -98,7 +98,7 @@ def quaternionLeftSpaceForm (H : Subgroup (unitary (Quaternion ℝ))) [instH : F
   free := by
     intro γ x hx
     obtain ⟨q, hq, hγ⟩ := γ.property
-    have hfix : Geometry.sphereDiffeo (n := 3) (quaternionLeftHom q) x = x := by
+    have hfix : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (quaternionLeftHom q) x = x := by
       rw [hγ]
       exact hx
     have hq1 := quaternionLeft_fixed q x hfix
@@ -209,7 +209,7 @@ open scoped EuclideanSpace
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-namespace DifferentialGeometry.Geometry.QuaternionProjective
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
@@ -227,7 +227,7 @@ def conjugateAmbient : E4 ≃ₗᵢ[ℝ] E4 :=
 
 def projectedHopf (x : Metric.sphere (0 : E4) 1) : RealProjectivePlane :=
   realProjectivePlaneQuotientMap (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-    (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient x))).down
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient x))).down
 
 theorem conjugateAmbient_quaternion (x : E4) :
     s3Quat (conjugateAmbient x) = star (s3Quat x) := by
@@ -236,7 +236,7 @@ theorem conjugateAmbient_quaternion (x : E4) :
 
 theorem projectedHopf_smooth :
     ContMDiff (𝓡 3) (𝓡 2) ∞ projectedHopf := by
-  let d := (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
+  let d := (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient).trans
     standardThreeSphereLiftDiffeomorph.{0}
   have hHopf : ContMDiff (𝓡 3) (𝓡 2) ∞
       (fun x => (hopfMap (d x)).down) :=
@@ -246,7 +246,7 @@ theorem projectedHopf_smooth :
   exact realProjectiveSpaceQuotientMap_isLocalDiffeomorph.contMDiff.comp hHopf
 
 theorem projectedHopf_surjective : Function.Surjective projectedHopf := by
-  let d := (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
+  let d := (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient).trans
     standardThreeSphereLiftDiffeomorph.{0}
   intro b
   obtain ⟨y, hy⟩ := realProjectivePlaneQuotientMap_surjective b
@@ -327,50 +327,49 @@ theorem quaternionEightHom_star_normalizes_hopf_axis
       apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
         quaternionEightHom_xa_value]
 
-end DifferentialGeometry.Geometry.QuaternionProjective
+end DifferentialGeometry.Geometry.Thurston
 end QuaternionProjectiveHopfMove
 
 section QuaternionAmbientHopfMove
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.QuaternionProjective
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace DifferentialGeometry.Geometry.QuaternionAmbientHopf
+namespace DifferentialGeometry.Geometry.Thurston
 
 def quaternionHopfBase (z : Quaternion ℝ) : E3 :=
-  !₂[(z * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis *
+  !₂[(z * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis *
       star z).imI,
-    -(z * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis *
+    -(z * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis *
       star z).imJ,
-    (z * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis *
+    (z * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis *
       star z).imK]
 
 theorem ambientHopf_s3Quat (z : Quaternion ℝ) :
-    DifferentialGeometry.Geometry.QuaternionProjective.ambientHopf (s3Quat.symm z) =
+    DifferentialGeometry.Geometry.Thurston.ambientHopf (s3Quat.symm z) =
       quaternionHopfBase z := by
-  change DifferentialGeometry.Geometry.QuaternionProjective.ambientHopf
+  change DifferentialGeometry.Geometry.Thurston.ambientHopf
       (!₂[z.re, -z.imK, z.imJ, -z.imI]) = quaternionHopfBase z
   ext i
   fin_cases i <;>
-    simp [DifferentialGeometry.Geometry.QuaternionProjective.ambientHopf,
+    simp [DifferentialGeometry.Geometry.Thurston.ambientHopf,
       quaternionHopfBase,
-      DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis] <;> ring
+      DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis] <;> ring
 
 theorem quaternionHopfBase_right_normalizer (z r : Quaternion ℝ)
-    (h : r * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis * star r =
-          DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis ∨
-      r * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis * star r =
-          -DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis) :
+    (h : r * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis * star r =
+          DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis ∨
+      r * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis * star r =
+          -DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis) :
     quaternionHopfBase (z * r) = quaternionHopfBase z ∨
       quaternionHopfBase (z * r) = -quaternionHopfBase z := by
   have hfactor :
-      (z * r) * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis *
+      (z * r) * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis *
           star (z * r) =
-        z * (r * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis *
+        z * (r * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis *
           star r) * star z := by
     rw [star_mul]
     noncomm_ring
@@ -386,47 +385,47 @@ theorem quaternionHopfBase_right_normalizer (z r : Quaternion ℝ)
 
 theorem quaternionEightAmbientHopf_invariant_or_neg (q : QuaternionGroup 2)
     (x : E4) :
-    DifferentialGeometry.Geometry.QuaternionProjective.ambientHopf
-        (DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient
+    DifferentialGeometry.Geometry.Thurston.ambientHopf
+        (DifferentialGeometry.Geometry.Thurston.conjugateAmbient
           ((quaternionEightSpaceFormEquiv q).val x)) =
-        DifferentialGeometry.Geometry.QuaternionProjective.ambientHopf
-          (DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient x) ∨
-      DifferentialGeometry.Geometry.QuaternionProjective.ambientHopf
-        (DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient
+        DifferentialGeometry.Geometry.Thurston.ambientHopf
+          (DifferentialGeometry.Geometry.Thurston.conjugateAmbient x) ∨
+      DifferentialGeometry.Geometry.Thurston.ambientHopf
+        (DifferentialGeometry.Geometry.Thurston.conjugateAmbient
           ((quaternionEightSpaceFormEquiv q).val x)) =
-        -DifferentialGeometry.Geometry.QuaternionProjective.ambientHopf
-          (DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient x) := by
+        -DifferentialGeometry.Geometry.Thurston.ambientHopf
+          (DifferentialGeometry.Geometry.Thurston.conjugateAmbient x) := by
   let qh : Quaternion ℝ := quaternionEightHom q
   let z : Quaternion ℝ := star (s3Quat x)
   let r : Quaternion ℝ := star qh
   have hγ : (quaternionEightSpaceFormEquiv q).val =
       quaternionLeftHom (quaternionEightHom q) := rfl
   have hconj :
-      s3Quat (DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient
+      s3Quat (DifferentialGeometry.Geometry.Thurston.conjugateAmbient
         ((quaternionEightSpaceFormEquiv q).val x)) =
       star (s3Quat x) * star (quaternionEightHom q : Quaternion ℝ) := by
-    rw [DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient_quaternion,
+    rw [DifferentialGeometry.Geometry.Thurston.conjugateAmbient_quaternion,
       hγ, quaternionLeftHom_apply, star_mul]
   have hpoint :
-      DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient
+      DifferentialGeometry.Geometry.Thurston.conjugateAmbient
           ((quaternionEightSpaceFormEquiv q).val x) =
         s3Quat.symm
           (star (s3Quat x) * star (quaternionEightHom q : Quaternion ℝ)) := by
     apply s3Quat.injective
     rw [s3Quat.apply_symm_apply]
     exact hconj
-  have hx : DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient x =
+  have hx : DifferentialGeometry.Geometry.Thurston.conjugateAmbient x =
       s3Quat.symm (star (s3Quat x)) := by
     apply s3Quat.injective
     rw [s3Quat.apply_symm_apply]
-    exact DifferentialGeometry.Geometry.QuaternionProjective.conjugateAmbient_quaternion x
+    exact DifferentialGeometry.Geometry.Thurston.conjugateAmbient_quaternion x
   have haxis :=
-    DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHom_star_normalizes_hopf_axis q
+    DifferentialGeometry.Geometry.Thurston.quaternionEightHom_star_normalizes_hopf_axis q
   have hnorm :
-      r * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis * star r =
-          DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis ∨
-        r * DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis * star r =
-          -DifferentialGeometry.Geometry.QuaternionProjective.quaternionEightHopfAxis := by
+      r * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis * star r =
+          DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis ∨
+        r * DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis * star r =
+          -DifferentialGeometry.Geometry.Thurston.quaternionEightHopfAxis := by
     simpa [r, qh] using haxis
   rw [hpoint, hx, ambientHopf_s3Quat, ambientHopf_s3Quat]
   simpa [z, r, qh] using quaternionHopfBase_right_normalizer z r hnorm
@@ -434,26 +433,26 @@ theorem quaternionEightAmbientHopf_invariant_or_neg (q : QuaternionGroup 2)
 theorem quaternionEightProjectedHopf_invariant (q : QuaternionGroup 2)
     (x : Metric.sphere (0 : E4) 1) :
     projectedHopf
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
         (quaternionEightSpaceFormEquiv q).val x) = projectedHopf x := by
   have hpoly := quaternionEightAmbientHopf_invariant_or_neg q (x : E4)
   change realProjectivePlaneQuotientMap
       (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
             (quaternionEightSpaceFormEquiv q).val x)))).down =
     realProjectivePlaneQuotientMap
       (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient x))).down
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) conjugateAmbient x))).down
   apply realProjectivePlaneQuotientMap_eq_iff.mpr
   rcases hpoly with h | h
   · left
     apply Subtype.ext
     rw [hopfMap_lift_ambient, hopfMap_lift_ambient]
-    simpa only [DifferentialGeometry.Geometry.sphereDiffeo_coe] using h
+    simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] using h
   · right
     rw [hopfMap_lift_ambient, hopfMap_lift_ambient]
-    simpa only [DifferentialGeometry.Geometry.sphereDiffeo_coe] using h
+    simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] using h
 
 noncomputable def quaternionEightProjectedHopf :
     quaternionEightSpaceForm.Orbit → RealProjectivePlane :=
@@ -493,5 +492,5 @@ theorem quaternionEightProjectedHopf_surjective :
   exact ⟨quaternionEightSpaceForm.projection x,
     (quaternionEightProjectedHopf_projection x).trans hx⟩
 
-end DifferentialGeometry.Geometry.QuaternionAmbientHopf
+end DifferentialGeometry.Geometry.Thurston
 end QuaternionAmbientHopfMove

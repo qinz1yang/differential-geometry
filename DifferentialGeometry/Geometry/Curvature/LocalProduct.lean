@@ -52,9 +52,9 @@ theorem exists_metric_scalar_eq_of_local_product_partialDiffeomorph
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : SigmaCompactSpace K :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen J K.isOpen)
+    isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen J K.isOpen)
   let _ : SigmaCompactSpace O :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
+    isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
   obtain ⟨hPhi, h, hinner, hmetric⟩ :=
     exists_metric_prod_eq_localPullMetric_of_partialDiffeomorph g K O hO phi hsource hproduct
   refine ⟨hPhi, h, hinner, hmetric, ?_⟩

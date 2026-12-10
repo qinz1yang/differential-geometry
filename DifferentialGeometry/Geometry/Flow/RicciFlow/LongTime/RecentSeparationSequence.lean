@@ -25,7 +25,7 @@ private theorem ceiling_absorption (q : CutoffParameters)
   exact DifferentialGeometry.Analysis.mul_max_inv_sq_le_max_mul_inv_sq
     q.neckRadius_pos hanti ht hN
 
-theorem sepRhoPlus_young_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem sepRhoPlus_young_of_recent {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -76,7 +76,7 @@ theorem sepRhoPlus_young_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
     (q.neckRadius_pos t ht0) hrec hbudget
   exact (ceiling_absorption q hanti ht0 hN.le).trans hs
 
-theorem sepSeq_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem sepSeq_of_recent {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -96,7 +96,7 @@ theorem sepSeq_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hT (ν k) i b (t k) hk hupper hage
 
 theorem sepSeq_of_scrsPlus {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower pB Γ P g Cdist cMax Dstar εReserve}
     (h : SameConstructionRetentionSupplyPlus T) (heps : pB.modelAccuracy ≤ 1 / 2) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)

@@ -9,22 +9,22 @@ public section
 
 noncomputable section
 open Bundle Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}}
 
-private theorem inner_chartVector_sum (g : P.Metric) (p y : P.Carrier) (v w : ThreeSpace) :
-    g.inner y ((trivializationAt ThreeSpace (TangentSpace ThreeModel) p).symmL ℝ y v)
-      ((trivializationAt ThreeSpace (TangentSpace ThreeModel) p).symmL ℝ y w) =
+private theorem inner_chartVector_sum (g : P.Metric) (p y : P.Carrier) (v w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    g.inner y ((trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).symmL ℝ y v)
+      ((trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).symmL ℝ y w) =
       ∑ i : Fin 3, ∑ j : Fin 3, v i * w j *
         g.inner y (P.chartVector p y i) (P.chartVector p y j) := by
   classical
-  let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) p
+  let e := trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p
   have hv : v = ∑ i : Fin 3, v i • EuclideanSpace.single i (1 : ℝ) := by
     have h := ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.sum_repr v).symm
     convert h using 1; ext; simp
@@ -53,17 +53,17 @@ private theorem inner_chartVector_sum (g : P.Metric) (p y : P.Carrier) (v w : Th
 
 private theorem inCoordinates_metric_eq_chartVector_sum
     (g : P.Metric) (p : P.Carrier) {y : P.Carrier}
-    (hy : y ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)
-    (v w : ThreeSpace) :
-    ContinuousLinearMap.inCoordinates ThreeSpace (TangentSpace ThreeModel)
-      (ThreeSpace →L[ℝ] ℝ) (fun y : P.Carrier => TangentSpace ThreeModel y →L[ℝ] ℝ)
+    (hy : y ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).baseSet)
+    (v w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    ContinuousLinearMap.inCoordinates DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ) (fun y : P.Carrier => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y →L[ℝ] ℝ)
       p y p y (g.inner y) v w =
       ∑ i : Fin 3, ∑ j : Fin 3, v i * w j *
         g.inner y (P.chartVector p y i) (P.chartVector p y j) := by
   have hyR : y ∈ (trivializationAt ℝ (Bundle.Trivial P.Carrier ℝ) p).baseSet := mem_univ y
   rw [inCoordinates_apply_eq₂ (𝕜 := ℝ)
-    (F₁ := ThreeSpace) (F₂ := ThreeSpace) (F₃ := ℝ)
-    (E₁ := TangentSpace ThreeModel) (E₂ := TangentSpace ThreeModel)
+    (F₁ := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (F₂ := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (F₃ := ℝ)
+    (E₁ := TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (E₂ := TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (E₃ := Bundle.Trivial P.Carrier ℝ)
     (x₀ := p) (x := y) (ϕ := g.inner y) (v := v) (w := w) hy hy hyR]
   rw [(trivializationAt ℝ (Bundle.Trivial P.Carrier ℝ) p).coe_linearMapAt_of_mem hyR]
@@ -73,11 +73,11 @@ private theorem inCoordinates_metric_eq_chartVector_sum
 
 theorem MetricSmoothUpTo.jointContMDiffOn {g : ℝ → P.Metric} {J : Set ℝ}
     (hg : P.MetricSmoothUpTo g J) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+    ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
       (fun q : ℝ × P.Carrier => (⟨q.2, (g q.1).inner q.2⟩ :
-        TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-          (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+        TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+          (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set P.Carrier)) := by
   classical
   intro q hq
@@ -88,10 +88,10 @@ theorem MetricSmoothUpTo.jointContMDiffOn {g : ℝ → P.Metric} {J : Set ℝ}
   intro v
   apply contMDiffWithinAt_clm_of_pointwise
   intro w
-  have hs : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
+  have hs : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ) ∞
       (fun z : ℝ × P.Carrier => ∑ i : Fin 3, ∑ j : Fin 3, v i * w j * A z i j)
       (J ×ˢ univ) q := by
-    have hlocal : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
+    have hlocal : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ) ∞
         (fun z : ℝ × P.Carrier => ∑ i : Fin 3, ∑ j : Fin 3, v i * w j * A z i j)
         (V ×ˢ U) :=
       fun z hz => ContMDiffWithinAt.sum fun i _ =>
@@ -117,22 +117,22 @@ theorem MetricSmoothUpTo.jointContMDiffOn {g : ℝ → P.Metric} {J : Set ℝ}
 theorem MetricSmoothUpTo.restrictOpen_jointContMDiffOn
     {g : ℝ → P.Metric} {J : Set ℝ} (hg : P.MetricSmoothUpTo g J)
     (U : TopologicalSpace.Opens P.Carrier) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+    ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
       (fun q : ℝ × U => (⟨q.2, ((g q.1).restrictOpen U).inner q.2⟩ :
-        TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-          (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+        TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+          (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set U)) := by
-  let _ : IsManifold ThreeModel 1 U := IsManifold.of_le (n := ∞) (by decide)
-  apply metricCLMSection_jointContMDiffOn_of_chartGram_on (I := ThreeModel)
+  let _ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 U := IsManifold.of_le (n := ∞) (by decide)
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (fun t => (g t).restrictOpen U) J
   intro p i j
-  refine chartGramMatrix_joint_contMDiffOn_of_parametric_pullback (I := ThreeModel)
-    (J := ThreeModel) g J hg.jointContMDiffOn
+  refine DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_parametric_pullback (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g J hg.jointContMDiffOn
     (fun t => (g t).restrictOpen U) (fun _ y => (y : P.Carrier))
     (contMDiff_subtype_val.comp contMDiff_snd) ?_ p i j
   intro t _ x v w
   rw [SmoothRiemannianMetric.restrictOpen_inner,
     DifferentialGeometry.mfderiv_subtype_val_apply, DifferentialGeometry.mfderiv_subtype_val_apply]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

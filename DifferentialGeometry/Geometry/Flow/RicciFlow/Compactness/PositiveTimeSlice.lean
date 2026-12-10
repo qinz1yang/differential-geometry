@@ -14,8 +14,8 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -34,7 +34,7 @@ theorem positiveTimeSlice_canonical_compactness_hypotheses [ConnectedSpace M]
     (τ : ℕ → ℝ) (hτ : ∀ n, T < τ n)
     (F : (n : ℕ) → FlowTo (I := I) (M := M) (gSeq n) (τ n))
     (hcurv : ∀ n t, t ∈ Icc 0 T → ∀ x : M,
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         ((F n).S.metric t) x 4
         (metricRm04 ((F n).S.metric t) x)) ≤ B)
     {d₀ v₀ : ℝ} (hv₀ : 0 < v₀)
@@ -47,9 +47,9 @@ theorem positiveTimeSlice_canonical_compactness_hypotheses [ConnectedSpace M]
             ((pointedMetricSeq p fun n => (F n).S.metric (T / 2)).obj i).M :=
           ((pointedMetricSeq p fun n => (F n).S.metric (T / 2)).obj i).topology
         ConnectedSpace ((pointedMetricSeq p fun n => (F n).S.metric (T / 2)).obj i).M) ∧
-      Nonempty (SeqBoundedGeometry (I := I)
+      Nonempty (Bounds.SeqBoundedGeometry (I := I)
         (pointedMetricSeq p fun n => (F n).S.metric (T / 2))) ∧
-      Nonempty (BaseInjBound (I := I)
+      Nonempty (Bounds.BaseInjBound (I := I)
         (pointedMetricSeq p fun n => (F n).S.metric (T / 2))) := by
   have hhalf : T / 2 ∈ Icc 0 T := ⟨by positivity, by linarith⟩
   have hhalf' : T / 2 ∈ Icc (T / 2) T := ⟨le_rfl, by linarith⟩
@@ -65,7 +65,7 @@ theorem positiveTimeSlice_canonical_compactness_hypotheses [ConnectedSpace M]
     let vstar : ℝ := v₀ * Real.exp (-((Module.finrank ℝ E : ℝ) ^ 3 * B * (T / 2)))
     have hvstar : 0 < vstar := mul_pos hv₀ (Real.exp_pos _)
     obtain ⟨ι, hι, hinj⟩ :=
-      exists_uniform_hasInjRadiusAt_pointedMetricSeq (I := I) (M := M) (d := dstar) hB hvstar
+      Bounds.exists_uniform_hasInjRadiusAt_pointedMetricSeq (I := I) (M := M) (d := dstar) hB hvstar
     refine ⟨{ ρ := ι, pos := hι, bound := ?_ }⟩
     exact hinj p (fun n => (F n).S.metric (T / 2))
       (fun n x => hcurv n (T / 2) hhalf x)
@@ -80,7 +80,7 @@ theorem positiveTimeSlice_canonical_compactness_hypotheses_of_bilipschitz [Conne
     (τ : ℕ → ℝ) (hτ : ∀ n, T < τ n)
     (F : (n : ℕ) → FlowTo (I := I) (M := M) (gSeq n) (τ n))
     (hcurv : ∀ n t, t ∈ Icc 0 T → ∀ x : M,
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         ((F n).S.metric t) x 4
         (metricRm04 ((F n).S.metric t) x)) ≤ B)
     (gRef : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 0 < Λ)
@@ -93,9 +93,9 @@ theorem positiveTimeSlice_canonical_compactness_hypotheses_of_bilipschitz [Conne
             ((pointedMetricSeq p fun n => (F n).S.metric (T / 2)).obj i).M :=
           ((pointedMetricSeq p fun n => (F n).S.metric (T / 2)).obj i).topology
         ConnectedSpace ((pointedMetricSeq p fun n => (F n).S.metric (T / 2)).obj i).M) ∧
-      Nonempty (SeqBoundedGeometry (I := I)
+      Nonempty (Bounds.SeqBoundedGeometry (I := I)
         (pointedMetricSeq p fun n => (F n).S.metric (T / 2))) ∧
-      Nonempty (BaseInjBound (I := I)
+      Nonempty (Bounds.BaseInjBound (I := I)
         (pointedMetricSeq p fun n => (F n).S.metric (T / 2))) := by
   obtain ⟨d, v, hv, huni⟩ := exists_uniform_diam_volume_of_bilipschitz (I := I) gRef hΛ
   exact positiveTimeSlice_canonical_compactness_hypotheses gSeq T B hT hB τ hτ F hcurv hv
@@ -107,22 +107,22 @@ theorem exists_canonical_metric_compactness_of_positiveTime_slices [ConnectedSpa
     (τ : ℕ → ℝ) (hτ : ∀ n, T < τ n)
     (F : (n : ℕ) → FlowTo (I := I) (M := M) (gSeq n) (τ n))
     (hcurv : ∀ n t, t ∈ Icc 0 T → ∀ x : M,
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         ((F n).S.metric t) x 4
         (metricRm04 ((F n).S.metric t) x)) ≤ B)
     {d₀ v₀ : ℝ} (hv₀ : 0 < v₀)
     (hdiam : ∀ n x y, riemannianEDistOf (gSeq n) x y ≤ ENNReal.ofReal d₀)
     (hvol : ∀ n, ENNReal.ofReal v₀ ≤ riemannianVolumeMeasure I M (gSeq n) Set.univ)
     (p : M) :
-    ∃ P : MetricCompactLimit (I := I)
+    ∃ P : Convergence.MetricCompactLimit (I := I)
         (pointedMetricSeq p fun n => (F n).S.metric (T / 2)),
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by

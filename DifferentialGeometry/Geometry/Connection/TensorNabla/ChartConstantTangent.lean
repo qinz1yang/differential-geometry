@@ -4,8 +4,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
 public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
+
 
 noncomputable section
 
@@ -60,5 +60,5 @@ end TangentCovariantDerivative
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla

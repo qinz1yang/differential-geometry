@@ -259,26 +259,26 @@ private theorem gInner_sq_le_mul
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
     (g.inner x v w) ^ 2 ≤ g.inner x v v * g.inner x w w := by
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : PreInnerProductSpace.Core Real (TangentSpace I x) := D.toCore.toCore
   let : Inner Real (TangentSpace I x) := D.toCore.toCore.toInner
   have hcs := InnerProductSpace.Core.inner_mul_inner_self_le
     (𝕜 := Real) (F := TangentSpace I x) v w
   have hvw : Inner.inner Real v w = g.inner x v w := by
-    exact Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v w
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v w
   have hwv : Inner.inner Real w v = g.inner x v w := by
     calc
       Inner.inner Real w v = g.inner x w v :=
-        Tensor0SBundle.TangentMetricData.realizes_inner
-          (Tensor0SBundle.tangentMetricData (I := I) g x) w v
+        DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) w v
       _ = g.inner x v w := g.symm x w v
   have hvv : Inner.inner Real v v = g.inner x v v := by
-    exact Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v v
   have hww : Inner.inner Real w w = g.inner x w w := by
-    exact Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g x) w w
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) w w
   rw [hvw, hwv, hvv, hww] at hcs
   simpa [Real.norm_eq_abs, pow_two] using hcs
 
@@ -317,15 +317,15 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_proper_distance_exhaustion
     [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
     (q : Real) (hq : 0 ≤ q)
-    (hRic : Geometry.Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+    (hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)))
     (O : M) :
     ∃ h : M → Real, Continuous h ∧ IsProperMap h ∧
@@ -352,11 +352,11 @@ theorem exists_proper_distance_exhaustion
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := hcomplete.complete
   let _ : MetricSpace M :=
-    Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I) (M := M)
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   let _ : ProperSpace M :=
-    Geometry.Riemannian.HopfRinow.properSpace_riemMetric
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.properSpace_riemMetric
         (I := I) (M := M) hcomplete.complete g
-        (fun x v ↦ Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        (fun x v ↦ DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) g x v)
   obtain ⟨D, hD, hDfirst, hDsecond⟩ :=
     exists_distanceExhaustionProfile_deriv_bounds
@@ -390,14 +390,14 @@ theorem exists_proper_distance_exhaustion
     · have hfin :
           riemannianEDistOf (I := I) g O x ≠ (⊤ : ENNReal) := by
         simpa [riemannianEDistOf] using
-          (Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+          (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
             (I := I) O x)
       obtain ⟨tail, hrhoSmooth, hrhoValue, hrhoUpper, hrhoDiff,
           hrhoGrad, hrhoNorm, hrhoLap⟩ :=
         exists_calabiData_of_complete_metric (I := I) (M := M)
           g hcomplete q hq hRic (Ne.symm hx) hfin
       let rho : M → Real := fun y ↦
-        tail.initialLength + Geometry.Riemannian.Exponential.branchRadius
+        tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius
           (I := I) g tail.branch y
       let hbar : M → Real := fun y ↦
         1 + distanceExhaustionProfile (rho y)
@@ -408,7 +408,7 @@ theorem exists_proper_distance_exhaustion
         ((contDiff_infty_iff_deriv.mp
           distanceExhaustionProfile_contDiff).2).differentiable (by simp)
       have hrhoValue' : rho x = dist O x := by
-        rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+        rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
           (I := I) (M := M)]
         exact hrhoValue
       have hbarSmooth : ContMDiffAt I 𝓘(Real, Real) ∞ hbar x := by
@@ -422,7 +422,7 @@ theorem exists_proper_distance_exhaustion
         have hprofile : distanceExhaustionProfile (dist O y) ≤
             distanceExhaustionProfile (rho y) := by
           apply distanceExhaustionProfile_monotone
-          rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+          rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
             (I := I) (M := M)]
           exact hy
         linarith
@@ -523,8 +523,8 @@ theorem exists_proper_distance_exhaustion
       refine ⟨hbar, hbarSmooth, ?_, hbarUpper, hgradBound, hlapBound⟩
       simp only [hbar, h, hrhoValue']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_proper_distance_exhaustion_with_hessian_bound
     [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
     [ConnectedSpace M]
@@ -558,11 +558,11 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := hcomplete.complete
   let _ : MetricSpace M :=
-    Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I) (M := M)
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   let _ : ProperSpace M :=
-    Geometry.Riemannian.HopfRinow.properSpace_riemMetric
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.properSpace_riemMetric
         (I := I) (M := M) hcomplete.complete g
-        (fun x v ↦ Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        (fun x v ↦ DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) g x v)
   obtain ⟨D, hD, hDfirst, hDsecond⟩ :=
     exists_distanceExhaustionProfile_deriv_bounds
@@ -598,11 +598,11 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
     · have hfin :
           riemannianEDistOf (I := I) g O x ≠ (⊤ : ENNReal) := by
         simpa [riemannianEDistOf] using
-          (Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+          (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
             (I := I) O x)
-      have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g := by
+      have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
         intro y v
-        exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) g y v
       have hfin' : riemannianEDist I O x ≠ (⊤ : ENNReal) := by
         simpa [riemannianEDistOf] using hfin
@@ -617,7 +617,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
       have hprofileDiff : Differentiable Real distanceExhaustionProfile :=
         distanceExhaustionProfile_contDiff.differentiable (by simp)
       have hrhoValue' : rho x = dist O x := by
-        rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+        rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
           (I := I) (M := M)]
         exact hrhoValue
       have hprofileOn : ContMDiffOn I 𝓘(Real, Real) ∞
@@ -633,7 +633,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
         have hprofile : distanceExhaustionProfile (dist O y) ≤
             distanceExhaustionProfile (rho y) := by
           apply distanceExhaustionProfile_monotone
-          rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+          rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
             (I := I) (M := M)]
           exact hy
         linarith

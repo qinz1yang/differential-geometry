@@ -8,17 +8,16 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace IntrinsicSobolev
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -60,7 +59,7 @@ private lemma smoothCcTensorHs_norm_eq
         TensorPouSobolevHilbert g r s 0)‖ =
       ‖(⟨T⟩ : SmoothCcTensorHs g r s 0)‖ :=
     UniformSpace.Completion.norm_coe (⟨T⟩ : SmoothCcTensorHs g r s 0)
-  have h_eq : SmoothCcTensor.toHs (g := g) (r := r) (s := s) 0 T =
+  have h_eq : Hilbert.toHs (g := g) (r := r) (s := s) 0 T =
       ((⟨T⟩ : SmoothCcTensorHs g r s 0) :
         TensorPouSobolevHilbert g r s 0) := rfl
   rw [h_eq] at h1
@@ -73,7 +72,7 @@ noncomputable def TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquiv
       ‖T‖ ≤ C₁ * (tensorPouSobolevHsNorm (I := I) (M := M) g 0 T).toReal)
     (h_norm_ge : ∀ T : SmoothCcTensor g r s,
       (tensorPouSobolevHsNorm (I := I) (M := M) g 0 T).toReal ≤ C₂ * ‖T‖) :
-    TensorPouSobolevHilbert g r s 0 ≃L[ℝ] TensorL2 r s g :=
+    TensorPouSobolevHilbert g r s 0 ≃L[ℝ] Integration.L2.Hilbert.TensorL2 r s g :=
   let f : SmoothCcTensorHs g r s 0 ≃ₗ[ℝ] SmoothCcTensor g r s :=
     smoothCcTensorHsLinearEquiv (I := I) (M := M) g r s
   let e₁ : SmoothCcTensorHs g r s 0 →ₗ[ℝ]
@@ -81,7 +80,7 @@ noncomputable def TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquiv
     (UniformSpace.Completion.toComplL :
       SmoothCcTensorHs g r s 0 →L[ℝ]
         UniformSpace.Completion (SmoothCcTensorHs g r s 0)).toLinearMap
-  let e₂ : SmoothCcTensor g r s →ₗ[ℝ] TensorL2 r s g :=
+  let e₂ : SmoothCcTensor g r s →ₗ[ℝ] Integration.L2.Hilbert.TensorL2 r s g :=
     (UniformSpace.Completion.toComplL :
       SmoothCcTensor g r s →L[ℝ]
         UniformSpace.Completion (SmoothCcTensor g r s)).toLinearMap
@@ -150,9 +149,9 @@ noncomputable def TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquiv
       rw [hT_norm]
       exact h_norm_ge T⟩
 
-end IntrinsicSobolev
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
 end

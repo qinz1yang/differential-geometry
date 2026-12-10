@@ -12,7 +12,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.MayerVietoris
 
 variable (R : ModuleCat.{u} ℤ) {X : TopCat.{u}}
 
@@ -76,7 +76,7 @@ lemma interior_preimage_union_eq_univ (hP : IsOpen P) (hQ : IsOpen Q) :
 theorem quasiIso_subChainMap_sup_of_isOpen (hP : IsOpen P) (hQ : IsOpen Q) :
     QuasiIso (subChainMap R (singSub_sup_le X P Q)) := by
   have h1 : QuasiIso (SSet.chainComplexMap (supSub P Q).ι R) :=
-    quasiIso_sup_ι R (X := TopCat.of (P ∪ Q : Set X)) (interior_preimage_union_eq_univ hP hQ)
+    Relative.quasiIso_sup_ι R (X := TopCat.of (P ∪ Q : Set X)) (interior_preimage_union_eq_univ hP hQ)
   have h2 : SSet.chainComplexMap (supTransportIso P Q).hom R ≫
       (subChainMap R (singSub_sup_le X P Q) ≫
         SSet.chainComplexMap (singSubIso X (P ∪ Q)).hom R) =
@@ -97,7 +97,7 @@ variable (P Q)
 
 theorem isIso_quotHomologyMap_sup (hP : IsOpen P) (hQ : IsOpen Q) (k : ℕ) :
     IsIso (quotHomologyMap R (singSub_sup_le X P Q) k) :=
-  isIso_homologyMap_of_quasiIso R (pairOfLE (singSub_sup_le X P Q))
+  Relative.isIso_homologyMap_of_quasiIso R (pairOfLE (singSub_sup_le X P Q))
     (by
       rw [pairOfLE_left]
       exact quasiIso_subChainMap_sup_of_isOpen R hP hQ)
@@ -293,4 +293,4 @@ theorem isZero_relativeHomology_inter_of_isZero (hP : IsOpen P) (hQ : IsOpen Q) 
       relMV_injective R hP hQ k h₁ b (by rw [hP']; rfl) (by rw [hQ']; rfl)]
   exact ModuleCat.isZero_of_subsingleton _
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.MayerVietoris

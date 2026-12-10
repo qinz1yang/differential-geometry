@@ -14,9 +14,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -25,8 +24,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 private theorem WindowedModelWitness.round_component_of_round_model
@@ -43,20 +42,20 @@ private theorem WindowedModelWitness.round_component_of_round_model
     Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
-  let Phi : R.Z ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ W.model.M := {
+  let Phi : R.Z ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ W.model.M := {
     toFun := R.map
     invFun := R.map.symm
     left_inv := fun z => R.map.left_inv' (by rw [R.source_eq]; trivial)
     right_inv := fun y => R.map.right_inv' (by rw [R.target_eq]; trivial)
     contMDiff_toFun := by
-      change ContMDiff Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (R.map : R.Z → W.model.M)
+      change ContMDiff DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (R.map : R.Z → W.model.M)
       exact contMDiffOn_univ.mp (R.source_eq ▸ R.map.contMDiffOn_toFun)
     contMDiff_invFun := by
-      change ContMDiff Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (R.map.symm : W.model.M → R.Z)
+      change ContMDiff DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (R.map.symm : W.model.M → R.Z)
       apply contMDiffOn_univ.mp
       have hh := R.map.contMDiffOn_invFun
       rw [R.target_eq] at hh
@@ -80,7 +79,7 @@ private theorem WindowedModelWitness.round_component_of_round_model
           _ ≤ (2 : ℝ) ^ 2 := by norm_num
     have hDia : 0 ≤ Real.pi / Real.sqrt (1 / 6) :=
       div_nonneg Real.pi_pos.le (Real.sqrt_nonneg _)
-    have hdist : Geometry.Metric.metricDistance (W.model.S.metric 0) W.model.basepoint (Phi z) ≤
+    have hdist : DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) W.model.basepoint (Phi z) ≤
         modelRadius delta := by
       exact (hd.trans (mul_le_mul_of_nonneg_right hsqrt hDia)).trans
         ((le_add_of_nonneg_right zero_le_one).trans hbuffer)
@@ -107,7 +106,7 @@ private theorem WindowedModelWitness.round_component_of_round_model
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [scaleMetric_inner, hbase, one_mul]
-  have cmp : Geometry.Metric.Comparison.MetricComparisonOn
+  have cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn
       (fun _ => scaleMetric (W.model.S.scalar 0 W.model.basepoint) R.Q_pos (W.model.S.metric 0))
       (fun _ => scaleMetric (S.scalar t x) W.scalar_pos (S.metric t))
       W.embedding (riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
@@ -124,8 +123,8 @@ theorem exists_windowedModelWitness_round_component_of_model_round_component {ep
     (heps : 0 < eps) (hepshalf : eps ≤ 1 / 2) :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 ∧ ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
         {delta kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
         RoundComponent W.model.S eta W.model.basepoint 0 univ →
@@ -164,11 +163,11 @@ theorem exists_windowedModelWitness_round_component {eps : ℝ}
     (heps : 0 < eps) (hepshalf : eps ≤ 1 / 2) :
     ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
         {delta kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
-        KappaSolutions.IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) W.model →
+        KappaSolutions.IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) W.model →
         Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
   obtain ⟨eta, heta, _, delta0, hdelta0, htransfer⟩ :=
     exists_windowedModelWitness_round_component_of_model_round_component.{u} heps hepshalf

@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Manifold Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 open DifferentialGeometry.Manifold.RegularLevel DifferentialGeometry.Topology
 
@@ -60,8 +60,8 @@ open scoped ENNReal
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -89,32 +89,32 @@ theorem finiteSurface_edge_model_fibre_closedCell (o : ManifoldOrientation (𝓡
             |mvfderiv (𝓡 2) h x w + k.inner x v w| ≤ ε / 25 * Real.sqrt (k.inner x w w)) ∧
         ∀ (Δ : ℝ) (hΔ : 0 < Δ),
           letI := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
-            (edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
-            (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
-            (edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
-            (edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
-          Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯ {x : edgeModelCylinder z₀ Δ //
+            (Collapse.edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
+            (Collapse.edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
+            (Collapse.edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
+            (Collapse.edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
+          Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯ {x : Collapse.edgeModelCylinder z₀ Δ //
               (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
               0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2}) ∧
-          CompactSpace {x : edgeModelCylinder z₀ Δ //
+          CompactSpace {x : Collapse.edgeModelCylinder z₀ Δ //
               (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
               0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2} ∧
-          ConnectedSpace {x : edgeModelCylinder z₀ Δ //
+          ConnectedSpace {x : Collapse.edgeModelCylinder z₀ Δ //
               (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
               0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2} ∧
-          ∀ y : {x : edgeModelCylinder z₀ Δ //
+          ∀ y : {x : Collapse.edgeModelCylinder z₀ Δ //
               (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
               0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2},
             (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔
-              h ((y : edgeModelCylinder z₀ Δ) : ℝ × Z).2 = 4 := by
-  obtain ⟨δ₀, hδ₀, hrow⟩ := finiteSurface_edge_model_core o k hr hnorm hK hε hε1
+              h ((y : Collapse.edgeModelCylinder z₀ Δ) : ℝ × Z).2 = 4 := by
+  obtain ⟨δ₀, hδ₀, hrow⟩ := FiniteSurface.finiteSurface_edge_model_core o k hr hnorm hK hε hε1
   refine ⟨δ₀, hδ₀, fun z₀ q δ hδ hδ0 hq0 hqnn hdist hdense μ hμ hμ1 => ?_⟩
   obtain ⟨h, ⟨W, hW, hW9, hh⟩, -, -, hcollar, hdisks, -, h4, -⟩ :=
     hrow z₀ q δ hδ hδ0 hq0 hqnn hdist hdense μ hμ hμ1
   obtain ⟨-, -, -, b, hb, hrange, -⟩ := hdisks 4 ⟨by norm_num, by norm_num⟩
   exact ⟨h, W, hW, hW9, hh, h4, hcollar, fun Δ hΔ =>
-    edgeModelCylinder_fibre_closedCell DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hW hW9 hh h4 hb hrange hΔ⟩
+    Collapse.edgeModelCylinder_fibre_closedCell DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hW hW9 hh h4 hb hrange hΔ⟩
 
 end LFR24
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

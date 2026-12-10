@@ -6,7 +6,6 @@ public section
 
 set_option autoImplicit false
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Topology
 
 theorem torusAt_injective_iff
     {M : Type*} [TopologicalSpace M]

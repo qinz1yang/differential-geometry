@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem ofLayers_rimProduct_iff {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+theorem ofLayers_rimProduct_iff {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {V : VertexLayer W} {H : EdgeLayer W} {circ : CircleRegion W} {O : PortLayer W E V}
     {S : SeamLayer W V circ} {F : FaceLayer W E V S O} {HE : HandleEndLayer W V H F}
     {K : RimChartLayer W H circ} {A : ArcLayer W H circ F HE K} {Cv : CoverLayer W V H circ}

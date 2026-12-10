@@ -6,21 +6,15 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Co
 public section
 
 noncomputable section
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped BigOperators Manifold ContDiff
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace IntrinsicSpectral
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -48,6 +42,6 @@ structure LowerScaleActionCoefficients
   operatorFieldApply (I := I) (M := M) g 4 2 A.secondOrderCoefficient
     (iteratedCovGrad (I := I) g 0 2 2 W)
 
-end IntrinsicSpectral
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Action.Remainder

@@ -9,22 +9,19 @@ public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedCompon
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RicciIdentity
+namespace DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.SlotAlgebra
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,15 +31,15 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 abbrev Tensor0SSection (s : ℕ) :=
-  Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (∞ : WithTop ℕ∞) s
 
 abbrev OneFormSection :=
-  Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (∞ : WithTop ℕ∞) 1
 
 abbrev TwoTensorSection :=
-  Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (∞ : WithTop ℕ∞) 2
 
 def NablaOneFormRealizesAt
@@ -55,7 +52,7 @@ def NablaOneFormRealizesAt
   ∀ (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
       (Y : TangentSpace I x),
     nablaAlpha x (vec2 (X x) Y) =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov X alpha x (fun _ : Fin 1 => Y)
 
 def NablaOneFormRealizes
@@ -78,7 +75,7 @@ def Nabla2OneFormRealizesAt
     ∀ (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
         (Y Z : TangentSpace I x),
       nabla2Alpha (vec3 (X x) Y Z) =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X nablaAlpha x (vec2 Y Z)
 
 theorem nablaOneFormRealizesAt_congr
@@ -91,7 +88,7 @@ theorem nablaOneFormRealizesAt_congr
     NablaOneFormRealizesAt D alpha nablaAlpha x ↔
       NablaOneFormRealizesAt C alpha nablaAlpha x := by
   unfold NablaOneFormRealizesAt
-  simp_rw [nabla0SFun_congr 1 D C _ _ x hDC]
+  simp_rw [TensorNabla.nabla0SFun_congr 1 D C _ _ x hDC]
 
 theorem nablaOneFormRealizes_congr
     [IsManifold I 1 M] [IsManifold I 2 M]
@@ -128,7 +125,7 @@ theorem nabla2OneFormRealizesAt_apply
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (Y Z : TangentSpace I x) :
     nabla2Alpha (vec3 (X x) Y Z) =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov X nablaAlpha x (vec2 Y Z) :=
   h.2 X Y Z
 
@@ -138,11 +135,11 @@ theorem nabla2OneFormRealizesAt_of_totalNabla
     (alpha : OneFormSection (I := I) (M := M))
     (nablaAlpha : TwoTensorSection (I := I) (M := M))
     (nabla2AlphaSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
-    (h1 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (h1 : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 1 cov alpha nablaAlpha)
-    (h2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (h2 : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov nablaAlpha nabla2AlphaSec)
     (x : M) :
     Nabla2OneFormRealizesAt (I := I) cov alpha nablaAlpha x
@@ -261,7 +258,7 @@ theorem one_form_third_comm_of_coord
   have htensor :
       nabla2Alpha - nabla2Alpha.domDomCongr (Equiv.swap (0 : Fin 3) 1) =
         -Rm13 x alpha := by
-    apply ext0S_basis (I := I) basis
+    apply Coordinates.ext0S_basis (I := I) basis
     intro slots
     change nabla2Alpha (fun a ↦ basis (slots a)) -
         nabla2Alpha (fun a ↦ basis (slots ((Equiv.swap (0 : Fin 3) 1) a))) =
@@ -592,4 +589,4 @@ theorem tensor0S_ricciIdentity_one
       Rm13 alpha nabla2Alpha,
     tensor0S_ricciIdentity_one_of_oneForm (I := I) Rm13 alpha nabla2Alpha⟩
 
-end DifferentialGeometry.Tensor.RicciIdentity
+end DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm

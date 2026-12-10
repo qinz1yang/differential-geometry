@@ -16,7 +16,7 @@ namespace Analysis
 namespace Sobolev
 namespace Euclidean
 
-open DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey
+open DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey
 
 variable {d : ℕ} [NeZero d]
 

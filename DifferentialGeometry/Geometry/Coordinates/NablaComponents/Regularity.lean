@@ -13,15 +13,13 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Coordinates
 
-open _root_.Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold Set DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped Manifold _root_.Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -35,14 +33,14 @@ private lemma local_frame_eq_chart
     (α : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (i : Fin (Module.finrank Real E)) :
-    (trivializationAt E (TangentSpace I) α).localFrame (chartModelBasis E) i x =
+    (trivializationAt E (TangentSpace I) α).localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E) i x =
       chartBasisVecFiber (I := I) α i x := by
   rw [(trivializationAt E (TangentSpace I) α).localFrame_apply_of_mem_baseSet
-    (chartModelBasis E) hx]
+    (Analysis.Multilinear.Coordinates.chartModelBasis E) hx]
   rw [Bundle.Trivialization.basisAt, Module.Basis.map_apply]
   change ((trivializationAt E (TangentSpace I) α).linearEquivAt Real x hx).symm
-      (chartModelBasis E i) =
-    (trivializationAt E (TangentSpace I) α).symmL Real x (chartModelBasis E i)
+      (Analysis.Multilinear.Coordinates.chartModelBasis E i) =
+    (trivializationAt E (TangentSpace I) α).symmL Real x (Analysis.Multilinear.Coordinates.chartModelBasis E i)
   rw [(trivializationAt E (TangentSpace I) α).symmL_apply hx]
   rfl
 
@@ -51,22 +49,22 @@ private lemma local_chr_eq_chart
     {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (i j k : Fin (Module.finrank Real E)) :
     let e := trivializationAt E (TangentSpace I) α
-    let frame := e.localFrame (chartModelBasis E)
+    let frame := e.localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E)
     let hframe := e.isLocalFrameOn_localFrame_baseSet I (1 : WithTop ℕ∞)
-      (chartModelBasis E)
-    christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
-      chartChristoffel (I := I) g α i j k (extChartAt I α x) := by
+      (Analysis.Multilinear.Coordinates.chartModelBasis E)
+    Connection.christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
+      ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x) := by
   dsimp
   let e := trivializationAt E (TangentSpace I) α
-  let frame := e.localFrame (chartModelBasis E)
+  let frame := e.localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E)
   let hframe := e.isLocalFrameOn_localFrame_baseSet I (1 : WithTop ℕ∞)
-    (chartModelBasis E)
+    (Analysis.Multilinear.Coordinates.chartModelBasis E)
   have hxbase : x ∈ e.baseSet := by
     simpa only [e] using chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
   have hcov :
       (metricCov (I := I) g) (frame j) x (frame i x) =
         ∑ l : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) g α i j l (extChartAt I α x) •
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l (extChartAt I α x) •
             frame l x := by
     have hframe_diff :=
       (hframe.contMDiffAt e.open_baseSet hxbase j).mdifferentiableAt (by simp)
@@ -101,11 +99,11 @@ private lemma local_chr_eq_chart
           simpa only [frame, e] using local_frame_eq_chart (I := I) α hxbase i
         rw [hi]
       _ = ∑ l : Fin (Module.finrank Real E),
-            chartChristoffel (I := I) g α i j l (extChartAt I α x) •
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l (extChartAt I α x) •
               chartBasisVecFiber (I := I) α l x :=
         leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g α i j hx
       _ = ∑ l : Fin (Module.finrank Real E),
-            chartChristoffel (I := I) g α i j l (extChartAt I α x) •
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l (extChartAt I α x) •
               frame l x := by
         refine Finset.sum_congr rfl fun l _ => ?_
         have hl : frame l x = chartBasisVecFiber (I := I) α l x := by
@@ -116,27 +114,27 @@ private lemma local_chr_eq_chart
     rw [hframe.coeff_apply_of_mem hxbase]
     change
       ((hframe.toBasisAt hxbase).repr
-        (e.localFrame (chartModelBasis E) l x)) k =
+        (e.localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E) l x)) k =
           if l = k then 1 else 0
     rw [← hframe.toBasisAt_coe hxbase l]
     rw [(hframe.toBasisAt hxbase).repr_self]
     simp [Finsupp.single_apply]
-  change christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
-    chartChristoffel (I := I) g α i j k (extChartAt I α x)
-  rw [christoffelSymbolInFrame_eval, hcov, map_sum]
+  change Connection.christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
+    ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x)
+  rw [Connection.christoffelSymbolInFrame_eval, hcov, map_sum]
   simp only [map_smul, hcoeff]
   simp
 
 theorem contMDiffWithinAt_metricNabla_chartComponents
     {s : ℕ}
     (g : Real → SmoothRiemannianMetric I M)
-    (A : Real → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     {J : Set Real}
     (x₀ : M)
     (hgram : ∀ i j : Fin (Module.finrank Real E),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hA : ∀ (L : Fin s → Fin (Module.finrank Real E)) {t : Real}, t ∈ J →
       ContMDiffWithinAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -161,29 +159,29 @@ theorem contMDiffWithinAt_metricNabla_chartComponents
       mem_nhdsWithin_of_mem_nhds (hS.mem_nhds hx),
       fun p hp => hp⟩
   let e := trivializationAt E (TangentSpace I) x₀
-  let frame := e.localFrame (chartModelBasis E)
+  let frame := e.localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E)
   let hframeInf := e.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞)
-    (chartModelBasis E)
+    (Analysis.Multilinear.Coordinates.chartModelBasis E)
   let hframe₁ := e.isLocalFrameOn_localFrame_baseSet I (1 : WithTop ℕ∞)
-    (chartModelBasis E)
+    (Analysis.Multilinear.Coordinates.chartModelBasis E)
   let chr : Real → M → Fin (Module.finrank Real E) →
       Fin (Module.finrank Real E) → Fin (Module.finrank Real E) → Real :=
-    fun r y => christoffelSymbolInFrame (metricCov (I := I) (g r))
+    fun r y => Connection.christoffelSymbolInFrame (metricCov (I := I) (g r))
       frame hframe₁ y
   have hxbase : x₀ ∈ e.baseSet := by
     simp [e]
-  have hG := chartGramFamilySmoothWithinOn_of_contMDiffOn (I := I) g x₀ hgram
+  have hG := DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartGramFamilySmoothWithinOn_of_contMDiffOn (I := I) g x₀ hgram
   have hchr : ∀ i j l : Fin (Module.finrank Real E),
       ContMDiffWithinAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M => chr p.1 p.2 i j l)
         (J ×ˢ e.baseSet) (t, x₀) := by
     intro i j l
-    have hchart := chartChristoffel_comp_extChartAt_contMDiffWithinAt (I := I) g x₀ hG i j l ht
+    have hchart := DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartChristoffel_comp_extChartAt_contMDiffWithinAt (I := I) g x₀ hG i j l ht
       (mem_chart_source H x₀)
     have hchart' :
         ContMDiffWithinAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
           (fun p : Real × M =>
-            chartChristoffel (I := I) (g p.1) x₀ i j l
+            ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) x₀ i j l
               (extChartAt I x₀ p.2))
           (J ×ˢ e.baseSet) (t, x₀) := by
       simpa only [e, trivializationAt_baseSet_eq_chartAt_source] using hchart
@@ -199,12 +197,12 @@ theorem contMDiffWithinAt_metricNabla_chartComponents
         (fun p : Real × M => chr p.1 p.2 i j l) =ᶠ[
           𝓝[J ×ˢ e.baseSet] ((t, x₀) : Real × M)]
         (fun p : Real × M =>
-          chartChristoffel (I := I) (g p.1) x₀ i j l
+          ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) x₀ i j l
             (extChartAt I x₀ p.2)) := by
       filter_upwards [hgood] with p hp
-      change christoffelSymbolInFrame (metricCov (I := I) (g p.1)) frame hframe₁
+      change Connection.christoffelSymbolInFrame (metricCov (I := I) (g p.1)) frame hframe₁
           p.2 i j l =
-        chartChristoffel (I := I) (g p.1) x₀ i j l (extChartAt I x₀ p.2)
+        ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) x₀ i j l (extChartAt I x₀ p.2)
       simpa only [frame, hframe₁] using
         (local_chr_eq_chart (I := I) (g p.1) x₀ hp.2 i j l)
     exact hchart'.congr_of_eventuallyEq heq

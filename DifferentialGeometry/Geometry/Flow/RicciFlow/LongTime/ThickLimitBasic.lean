@@ -11,7 +11,7 @@ section
 
 set_option autoImplicit false
 noncomputable section
-open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Integral.Measure
+open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime
 universe u
@@ -19,13 +19,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem normalizedVolumeBounded_of_eventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedVolumeBounded_of_eventBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hB : ∀ n (i : Fin (F.tower.history n).eventCount),
       ∃ K : Set ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen, IsCompact K ∧
-        riemannianVolumeMeasure ThreeModel ((F.tower.history n).toHistory.stage i.succ).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F.tower.history n).toHistory.stage i.succ).Carrier
             ((F.tower.history n).toHistory.event i).outputMetric univ ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen
             ((F.tower.history n).toHistory.event i).terminal.metric K) :
     NormalizedVolumeBounded Hp :=
@@ -39,7 +39,7 @@ section
 
 set_option autoImplicit false
 noncomputable section
-open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Integral.Measure
+open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime
 universe u
@@ -47,7 +47,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem normalizedVolumeBounded {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedVolumeBounded {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     NormalizedVolumeBounded Hp :=
   normalizedVolumeBounded_of_eventBound Hp
@@ -63,14 +63,14 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.LongTime Set Filter MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem thick_subsequence {S : LatePointSequence F} {w : ℝ}
     (h : IsWThickSequence S w) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
@@ -82,8 +82,8 @@ theorem eventually_no_thick_points {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfi
     (hextract : ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w)
     (hempty : ∀ M : FiniteVolumeHyperbolicModel.{u}, ¬ IsWThickLimit F w M) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T < s.time → ∀ p : s.stage.Carrier,
-      ¬ ∃ r : ℝ, 0 < r ∧ curvatureRadius s.normalizedMetric p = ENNReal.ofReal r ∧
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r := by
+      ¬ ∃ r : ℝ, 0 < r ∧ CurvatureRadius.curvatureRadius s.normalizedMetric p = ENNReal.ofReal r ∧
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r := by
   classical
   by_contra hn
   push Not at hn
@@ -103,20 +103,20 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem canonical_limit_volume_bound {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∃ V : ℝ, 0 < V ∧ ∀ (S : LatePointSequence F) (σ : ℕ → ℕ), StrictMono σ →
-      ∀ (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-        (Φ : PointedRiemannianConvergenceMaps S.pointedSeq L σ)
-        (C : MetricConvergenceData Φ),
+      ∀ (L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (Φ : Convergence.PointedRiemannianConvergenceMaps S.pointedSeq L σ)
+        (C : Convergence.MetricConvergenceData Φ),
         (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) →
-        Integral.Measure.riemannianVolumeMeasure ThreeModel L.M L.metric univ ≤ ENNReal.ofReal V := by
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel L.M L.metric univ ≤ ENNReal.ofReal V := by
   obtain ⟨V, hV, hvolume⟩ := normalizedVolumeBounded Hp
   refine ⟨V, hV, ?_⟩
   intro S σ hσ L Φ C hcan
-  let ν := Integral.Measure.riemannianVolumeMeasure ThreeModel L.M L.metric
+  let ν := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel L.M L.metric
   have htime : ∀ᶠ n in atTop, 1 ≤ (S.slices (σ n)).time :=
     (S.times_tendsto.comp hσ.tendsto_atTop).eventually (eventually_ge_atTop 1)
   have hcompact : ∀ K : Set L.M, IsCompact K → ν K ≤ ENNReal.ofReal V := by
     intro K hK
-    have hlim : Tendsto (fun n => Integral.Measure.riemannianVolumeMeasure ThreeModel
+    have hlim : Tendsto (fun n => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (S.slices (σ n)).stage.Carrier (S.slices (σ n)).normalizedMetric (Φ.map n '' K))
         atTop (𝓝 (ν K)) := by
       have h := Φ.tendsto_setLIntegral_image C hcan hK
@@ -124,7 +124,7 @@ theorem canonical_limit_volume_bound {δ : ℝ → ℝ} (Hp : AnalyticSurgeryPro
         ENNReal.one_ne_top (Eventually.of_forall fun _ _ _ => le_rfl)
         (fun _ _ => tendsto_const_nhds)
       dsimp only [LatePointSequence.pointedSeq] at h
-      have h' : Tendsto (fun n => Integral.Measure.riemannianVolumeMeasure ThreeModel
+      have h' : Tendsto (fun n => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (S.slices (σ n)).stage.Carrier (S.slices (σ n)).normalizedMetric (Φ.map n '' K))
           atTop (𝓝 (∫⁻ _x in K, (1 : ℝ≥0∞) ∂ν)) :=
         h.congr' (Eventually.of_forall fun n => by

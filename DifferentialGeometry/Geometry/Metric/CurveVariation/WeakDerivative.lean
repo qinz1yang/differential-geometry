@@ -20,8 +20,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
     [ChartedSpace H M] [ChartedSpace G N] [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianCurveVariation_comp_le_of_ae_mfderiv [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     [T2Space M] [T2Space N] [SecondCountableTopology M]
     [I.Boundaryless] [J.Boundaryless]
@@ -30,7 +30,7 @@ theorem riemannianCurveVariation_comp_le_of_ae_mfderiv [FiniteDimensional ℝ E]
     (hloc : ∀ x : M, ∃ U ∈ 𝓝 x, ∃ L : ℝ≥0, ∀ y ∈ U, ∀ z ∈ U,
       riemannianEDistOf h (f y) (f z) ≤ L * riemannianEDistOf g y z)
     (hdf : letI : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
-      ∀ᵐ x ∂(Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g),
+      ∀ᵐ x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g),
       MDifferentiableAt I J f x → ∀ v : TangentSpace I x,
         h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) ≤ g.inner x v v)
     (γ : ℝ → M) (a b : ℝ) (hγ : ContinuousOn γ (Icc a b)) :
@@ -45,7 +45,7 @@ theorem riemannianCurveVariation_comp_le_of_ae_mfderiv [FiniteDimensional ℝ E]
   have hf : ∀ p : M, ∃ L : ℝ≥0, ∃ t ∈ 𝓝 p, ∀ x ∈ t, ∀ y ∈ t,
       riemannianEDistOf h (f x) (f y) ≤ L * riemannianEDistOf g x y :=
     fun p => let ⟨U, hU, L, hL⟩ := hloc p; ⟨L, U, hU, hL⟩
-  have hdf' : ∀ᵐ x ∂(Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g),
+  have hdf' : ∀ᵐ x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g),
       MDifferentiableAt I J (f : M → N) x → ∀ v : TangentSpace I x,
         Real.sqrt (h.inner (f x) (mfderiv I J (f : M → N) x v)
           (mfderiv I J (f : M → N) x v)) ≤ Real.sqrt (g.inner x v v) := by

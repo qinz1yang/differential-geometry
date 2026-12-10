@@ -25,11 +25,11 @@ universe u v
 open Bundle Manifold Set Filter MeasureTheory CategoryTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Width
 
 open Surgery.Topology
 
-theorem rfs_width_jump_of_child_comparison {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem rfs_width_jump_of_child_comparison {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (G : GeometricCutoffRecord H i parameters)
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier)
@@ -48,10 +48,10 @@ theorem rfs_width_jump_of_child_comparison {H : ObservedHistory.{u}} {i : Fin H.
               riemannianEDistOf ((H.stage i.castSucc).componentMetric
                 ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) x y) :
     letI := hSC (G.transition.childParent c)
-    ENNReal.ofReal (componentWidth (H.stage i.succ) (H.event i).outputMetric c
+    ENNReal.ofReal (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.succ) (H.event i).outputMetric c
       (G.transition.child_simplyConnected c)) ≤
       liminf (fun s => ENNReal.ofReal
-        (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric s)
+        (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric s)
           (G.transition.childParent c) (hSC (G.transition.childParent c))))
         (𝓝[<] (H.time i.succ)) := by
   let := (H.stage i.castSucc).component_connected (G.transition.childParent c)
@@ -64,40 +64,40 @@ theorem rfs_width_jump_of_child_comparison {H : ObservedHistory.{u}} {i : Fin H.
     simpa only [one_smul] using hdegree c
   have hcomp : ∀ (g : (G.Parent c).Metric) (h : (G.Child c).Metric)
       (f : C((G.Parent c).Carrier, (G.Child c).Carrier)) (L : ℝ≥0),
-      FreeHomotopyClass.map (contractibleLoopPostcompose f)
+      DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.map (DifferentialGeometry.Topology.Homotopy.LoopModel.contractibleLoopPostcompose f)
           (Topology.positiveFreeContractibleClass (G.Parent c).orientation) =
         Topology.positiveFreeContractibleClass (G.Child c).orientation →
       (∀ x y, riemannianEDistOf h (f x) (f y) ≤
         (L : ℝ≥0∞) * riemannianEDistOf g x y) →
-      canonicalWidth h (G.Child c).orientation ≤
-        (L : ℝ) ^ 2 * canonicalWidth g (G.Parent c).orientation := by
+      DifferentialGeometry.Geometry.MinimalSurface.Width.canonicalWidth h (G.Child c).orientation ≤
+        (L : ℝ) ^ 2 * DifferentialGeometry.Geometry.MinimalSurface.Width.canonicalWidth g (G.Parent c).orientation := by
     intro g h f L hclass hf
-    have hw := rfs_width_lipschitz g h f L hf
+    have hw := DifferentialGeometry.Geometry.MinimalSurface.Width.rfs_width_lipschitz g h f L hf
       (Topology.positiveFreeContractibleClass (G.Parent c).orientation)
     rw [hclass] at hw
     exact hw
-  apply rfs_comparison_width_transition (G.Parent c).orientation (G.Child c).orientation
+  apply DifferentialGeometry.Geometry.MinimalSurface.Width.rfs_comparison_width_transition (G.Parent c).orientation (G.Child c).orientation
     hcomp _ _ (f c)
     (Topology.positiveFreeContractibleClass_natural _ _ (f c) hdeg) ell hlim
   filter_upwards [Ioo_mem_nhdsLT hs₀.2] with s hs
   exact ⟨le_trans zero_le_one (hell s hs), hlip c s hs⟩
 
-theorem historyWidth_atZero_continuous (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem historyWidth_atZero_continuous (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (h0 : ∀ c : ConnectedComponents P.Carrier,
       SimplyConnectedSpace ((P.component c).Carrier))
     (terminal : ConnectedComponents P.Carrier) :
-    Continuous (historyWidth (ObservedHistory.atZero P g) h0 terminal) := by
+    Continuous (historyWidth (EventData.ObservedHistory.atZero P g) h0 terminal) := by
   have hsubsing : Subsingleton (Icc (0 : ℝ) 0) :=
     ⟨fun a b => Subtype.ext
       (le_antisymm (a.2.2.trans b.2.1) (b.2.2.trans a.2.1))⟩
-  have hsub : (historyWidth (ObservedHistory.atZero P g) h0 terminal) =
-      fun _ => historyWidth (ObservedHistory.atZero P g) h0 terminal
-        (historyStageTime (ObservedHistory.atZero P g) 0) :=
+  have hsub : (historyWidth (EventData.ObservedHistory.atZero P g) h0 terminal) =
+      fun _ => historyWidth (EventData.ObservedHistory.atZero P g) h0 terminal
+        (historyStageTime (EventData.ObservedHistory.atZero P g) 0) :=
     funext fun t => congrArg _ (hsubsing.elim t _)
   rw [hsub]
   exact continuous_const
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Width
 end
 
 noncomputable section
@@ -107,11 +107,11 @@ universe u
 open Bundle Manifold Set Filter MeasureTheory CategoryTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Width
 
 open Surgery.Topology
 
-abbrev ChildComparisonData {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+abbrev ChildComparisonData {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (G : GeometricCutoffRecord H i parameters) : Prop :=
   ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
       C((G.Parent c).Carrier, (G.Child c).Carrier),
@@ -128,14 +128,14 @@ abbrev ChildComparisonData {H : ObservedHistory.{u}} {i : Fin H.eventCount}
                 ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) x y
 
 theorem rfs_child_comparison_data
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
     (G : GeometricCutoffRecord H i parameters)
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier) :
     ChildComparisonData G :=
   G.rfs_child_comparison hSC
 
-theorem historyWidth_event_jump_of_childComparison (H : ObservedHistory.{u})
+theorem historyWidth_event_jump_of_childComparison (H : EventData.ObservedHistory.{u})
     (parameters : CutoffParameters)
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
@@ -152,14 +152,14 @@ theorem historyWidth_event_jump_of_childComparison (H : ObservedHistory.{u})
   let c := chain.component i.succ
   let p := G.transition.childParent c
   let w : ℝ → ℝ≥0∞ := fun s => ENNReal.ofReal
-    (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric s) p
+    (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric s) p
       (SC i.castSucc p))
   have hleft : ENNReal.ofReal (historyWidth H h0 terminal (historyStageTime H i.succ)) =
-      ENNReal.ofReal (componentWidth (H.stage i.succ) (H.event i).outputMetric c
+      ENNReal.ofReal (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.succ) (H.event i).outputMetric c
         (SC i.succ c)) := by
     rw [historyWidth_stageTime, ← H.event_output i]
   rw [hleft]
-  have h₁ : ENNReal.ofReal (componentWidth (H.stage i.succ) (H.event i).outputMetric c
+  have h₁ : ENNReal.ofReal (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.succ) (H.event i).outputMetric c
       (SC i.succ c)) ≤ liminf w (𝓝[<] (H.time i.succ)) :=
     rfs_width_jump_of_child_comparison G (SC i.castSucc) c hchild
   have hcoe : Tendsto (fun t : Icc (0 : ℝ) H.horizon => t.1)
@@ -173,10 +173,10 @@ theorem historyWidth_event_jump_of_childComparison (H : ObservedHistory.{u})
       (fun t => ENNReal.ofReal (historyWidth H h0 terminal t)) := by
     filter_upwards [hcoe.eventually (Ioo_mem_nhdsLT (H.event i).incoming.lt)] with t ht
     rw [historyWidth_incoming H h0 terminal i t ⟨ht.1.le, ht.2⟩]
-    change w t.1 = ENNReal.ofReal (componentWidth (H.stage i.castSucc)
+    change w t.1 = ENNReal.ofReal (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
       ((H.event i).incoming.flow.metric t.1) (chain.component i.castSucc)
       (SC i.castSucc _))
     rw [chain.parent_eq i]
   exact h₁.trans (h₂.trans_eq (liminf_congr heq))
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Width

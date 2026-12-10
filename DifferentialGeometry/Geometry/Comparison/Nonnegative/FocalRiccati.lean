@@ -15,13 +15,12 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,8 +28,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [ConnectedSpace M] [FiniteDimensional ℝ E] in
@@ -39,7 +38,7 @@ theorem arcLength_le_of_speed_le (g : SmoothRiemannianMetric I M) {η : ℝ → 
     (hspeed : ∀ t ∈ Icc a b,
       g.inner (η t) (mfderiv 𝓘(ℝ, ℝ) I η t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I η t (1 : ℝ)) ≤ 1) :
-    arcLength (I := I) g η a b ≤ b - a := by
+    Variation.Curve.arcLength (I := I) g η a b ≤ b - a := by
   classical
   set F : ℝ → ℝ := fun t =>
     Real.sqrt (g.inner (η t) (mfderiv 𝓘(ℝ, ℝ) I η t (1 : ℝ))
@@ -48,7 +47,7 @@ theorem arcLength_le_of_speed_le (g : SmoothRiemannianMetric I M) {η : ℝ → 
     intro t ht
     calc F t ≤ Real.sqrt 1 := Real.sqrt_le_sqrt (hspeed t ht)
       _ = 1 := Real.sqrt_one
-  have harc : arcLength (I := I) g η a b = ∫ t in a..b, F t := rfl
+  have harc : Variation.Curve.arcLength (I := I) g η a b = ∫ t in a..b, F t := rfl
   rw [harc]
   by_cases hint : IntervalIntegrable F MeasureTheory.volume a b
   · calc (∫ t in a..b, F t) ≤ ∫ _t in a..b, (1 : ℝ) :=
@@ -78,7 +77,7 @@ theorem parallelShift_isGeodesic (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
     (ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t))
     (t : ℝ) :
-    Geodesic.IsGeodesic (I := I) g
+    Geodesic.Equation.IsGeodesic (I := I) g
       (fun h : ℝ => parallelShift (I := I) g hEnorm y u ξ h t) := by
   rw [parallelShift_eq_intrinsicGeodesic (I := I) g hEnorm y u ξ t]
   exact intrinsicGeodesic_isGeodesic (I := I) g hEnorm _ (ξ t)
@@ -116,12 +115,12 @@ theorem exists_smooth_eq_of_isParallelPerpUnitField
       (intrinsicGeodesic (I := I) g hEnorm y u) :=
     hsm.of_le (by exact_mod_cast le_top)
   obtain ⟨δ, hδ, V, hV0, hVdiff, hVpar, hVsmooth⟩ :=
-    parallelTransport_section_contMDiffOn_Ioo (I := I) g
+    Connection.ParallelTransport.Construction.parallelTransport_section_contMDiffOn_Ioo (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm y u) hsm hL (ξ 0)
   have hsub : Icc (0 : ℝ) L ⊆ Ioo (-δ) (L + δ) := fun t ht =>
     ⟨by linarith [ht.1, hδ], by linarith [ht.2, hδ]⟩
   refine ⟨δ, hδ, V, ?_, hVpar, hVsmooth⟩
-  exact parallel_transport_unique_of_eq_at_point (I := I) g
+  exact Connection.ParallelTransport.Construction.parallel_transport_unique_of_eq_at_point (I := I) g
     (intrinsicGeodesic (I := I) g hEnorm y u) (N := 2) le_rfl hsm2
     V ξ (fun t ht => hVdiff t (hsub ht)) hξ.differentiableAt
     (fun t ht => hVpar t (hsub ht)) hξ.parallel ⟨le_rfl, hL.le⟩ hV0
@@ -133,11 +132,11 @@ theorem isJacobiAlong_parallelShift_velocity (g : SmoothRiemannianMetric I M)
     (hsm : IsSmoothVariation (I := I)
       (fun t h : ℝ => parallelShift (I := I) g hEnorm y u ξ h t))
     (t₀ : ℝ) :
-    IsJacobiAlong (I := I) g
+    Variation.Jacobi.IsJacobiAlong (I := I) g
       (fun h : ℝ => parallelShift (I := I) g hEnorm y u ξ h t₀)
       (fun h : ℝ => mfderiv 𝓘(ℝ, ℝ) I
         (fun r : ℝ => parallelShift (I := I) g hEnorm y u ξ h r) t₀ (1 : ℝ)) :=
-  isJacobiAlong_varFst_of_isGeodesic_at (I := I) g
+  Variation.isJacobiAlong_varFst_of_isGeodesic_at (I := I) g
     (fun t h : ℝ => parallelShift (I := I) g hEnorm y u ξ h t) hsm
     (fun a => parallelShift_isGeodesic (I := I) g hEnorm y u ξ a) t₀
 
@@ -167,7 +166,7 @@ theorem inner_velocity_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
         (show TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u 0) from u)
         = g.inner y u u := by rw [hzero]
     rw [hpt, hu]
-  exact (DifferentialGeometry.Geometry.Riemannian.HopfRinow.geodesic_speed_constant
+  exact (DifferentialGeometry.Geometry.Comparison.HopfRinow.geodesic_speed_constant
     (I := I) g (intrinsicGeodesic_isGeodesic (I := I) g hEnorm y u) hC1 t 0).trans key
 
 omit [ConnectedSpace M] in
@@ -215,11 +214,11 @@ theorem covDerivAlong_parallelShift_velocity_zero (g : SmoothRiemannianMetric I 
           (fun r : ℝ => parallelShift (I := I) g hEnorm y u ξ h r) t₀ (1 : ℝ)) 0
       = 0 := by
   classical
-  have hsymm := covDerivAlong_varFst_eq_covDerivAlong_varSnd (I := I) g
+  have hsymm := Variation.covDerivAlong_varFst_eq_covDerivAlong_varSnd (I := I) g
     (fun t h : ℝ => parallelShift (I := I) g hEnorm y u ξ h t) hsm t₀ 0
-  simp only [covSnd, covFst, varFst, varSnd] at hsymm
+  simp only [Variation.Covariant.TwoParameterFields.covSnd, Variation.Covariant.TwoParameterFields.covFst, Variation.Covariant.TwoParameterFields.varFst, Variation.Covariant.TwoParameterFields.varSnd] at hsymm
   rw [hsymm]
-  have hcong := covDerivAlong_congr_curve (I := I) g
+  have hcong := Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g
     (γ := fun r : ℝ => parallelShift (I := I) g hEnorm y u ξ 0 r)
     (γ' := intrinsicGeodesic (I := I) g hEnorm y u)
     (fun r : ℝ => mfderiv 𝓘(ℝ, ℝ) I
@@ -335,7 +334,7 @@ theorem hasParallelShiftBound_of_focalBound
   hasParallelShiftBound_of_lengthBound (I := I) g hEnorm
     (hasParallelVariationLengthBound_of_focalBound (I := I) g hEnorm hC1 hfocal)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 end
 end
@@ -348,13 +347,12 @@ noncomputable section
 
 open Bundle Filter Manifold Metric Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -362,8 +360,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
@@ -480,7 +478,7 @@ theorem contMDiffOn_parallelShift (g : SmoothRiemannianMetric I M)
   have hexp : ContMDiffOn 𝓘(ℝ, ℝ) I ∞
       (fun t : ℝ => expMapIntrinsic (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm y u t) (h • V t)) (Icc 0 L) :=
-    (intrinsicExp_smooth (I := I) g hEnorm).comp_contMDiffOn hscaled
+    (Exponential.Intrinsic.intrinsicExp_smooth (I := I) g hEnorm).comp_contMDiffOn hscaled
   refine hexp.congr (fun t ht => ?_)
   rw [parallelShift, hVeq t ht]
 
@@ -572,7 +570,7 @@ theorem exists_smooth_isParallelPerpUnitField (g : SmoothRiemannianMetric I M)
       simp only [this, zero_smul]
   refine ⟨W, hWξ, ⟨fun t _ => differentiableAt_chartRepAt_of_contMDiff (I := I) _
     W hWsm t, fun t ht => ?_, fun t ht => ?_, fun t ht => ?_⟩, hWsm⟩
-  · rw [covDerivAlong_congr_of_eventuallyEq (I := I) g _ (hWnhds t ht)]
+  · rw [Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g _ (hWnhds t ht)]
     exact hVpar t ⟨by linarith [ht.1, hδ], by linarith [ht.2, hδ]⟩
   · rw [hWξ t ht]; exact hξ.unit t ht
   · rw [hWξ t ht]; exact hξ.perp t ht
@@ -591,7 +589,7 @@ theorem contMDiff_parallelShift (g : SmoothRiemannianMetric I M)
         (intrinsicGeodesic (I := I) g hEnorm y u p.1) (p.2 • W p.1)) :=
     contMDiff_smul_section (I := I) (fun p : ℝ × ℝ => W p.1)
       (fun p : ℝ × ℝ => p.2) contMDiff_snd (hW.comp contMDiff_fst)
-  exact (intrinsicExp_smooth (I := I) g hEnorm).comp hpair
+  exact (Exponential.Intrinsic.intrinsicExp_smooth (I := I) g hEnorm).comp hpair
 
 omit [ConnectedSpace M] in
 theorem isSmoothVariation_parallelShift (g : SmoothRiemannianMetric I M)
@@ -604,7 +602,7 @@ theorem isSmoothVariation_parallelShift (g : SmoothRiemannianMetric I M)
       (fun t h : ℝ => parallelShift (I := I) g hEnorm y u W h t) :=
   (contMDiff_parallelShift (I := I) g hEnorm y u W hW).of_le ENat.LEInfty.out
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 end
 end
@@ -616,13 +614,12 @@ noncomputable section
 
 open Bundle Filter Manifold Metric Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -630,8 +627,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -646,7 +643,7 @@ def HasFocalJacobiBound (g : SmoothRiemannianMetric I M)
           ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
             (fun s : ℝ => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
               (σ s) (J s)) →
-          IsJacobiAlong (I := I) g σ J →
+          Variation.Jacobi.IsJacobiAlong (I := I) g σ J →
           covDerivAlong (I := I) g σ J 0 = 0 →
           g.inner (σ 0) (J 0) (mfderiv 𝓘(ℝ, ℝ) I σ 0 (1 : ℝ)) = 0 →
           ∀ h : ℝ, 0 ≤ h → h < ρ →
@@ -719,7 +716,7 @@ theorem hasParallelVariationFocalBound_of_focalJacobiBound
           (fun s : ℝ => parallelShift (I := I) g hEnorm y u W v (t + s)) 0 (1 : ℝ)
         = mfderiv 𝓘(ℝ, ℝ) I
           (fun r : ℝ => parallelShift (I := I) g hEnorm y u W v r) t (1 : ℝ) :=
-    fun v => varFst_shift (I := I)
+    fun v => Variation.Covariant.varFst_shift (I := I)
       (fun s r : ℝ => parallelShift (I := I) g hEnorm y u W r s) hsm t v
   have hJsm : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun r : ℝ => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
@@ -727,7 +724,7 @@ theorem hasParallelVariationFocalBound_of_focalJacobiBound
         (mfderiv 𝓘(ℝ, ℝ) I
           (fun s : ℝ => parallelShift (I := I) g hEnorm y u W r s) t (1 : ℝ))) := by
     intro v
-    have hvar := varField_smoothAt (I := I)
+    have hvar := Variation.Field.varField_smoothAt (I := I)
       (fun a b : ℝ => parallelShift (I := I) g hEnorm y u W b (t + a))
       (hshift.contMDiffAt (x := ((0 : ℝ), v)))
     refine hvar.congr_of_eventuallyEq (Filter.Eventually.of_forall (fun b => ?_))
@@ -791,6 +788,6 @@ theorem hasParallelShiftBound_of_focalJacobiBound
     (hasParallelVariationC1 (I := I) g hEnorm)
     (hasParallelVariationFocalBound_of_focalJacobiBound (I := I) g hEnorm hfocal)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 end

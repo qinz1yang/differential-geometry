@@ -33,9 +33,11 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
@@ -112,7 +114,7 @@ def component (p : ConnectedComponents M) : TubeSystem (ComponentCarrier p) wher
 
 end TubeSystem
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
@@ -120,13 +122,15 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace SmoothCutCapTransition
+namespace Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem component_removedBand_isOpen (p : ConnectedComponents P.Carrier)
     (a : (E.trace.tubes.component p).Index) :
@@ -144,7 +148,7 @@ theorem component_middleSphereSeparation (p : ConnectedComponents P.Carrier)
   let : SimplyConnectedSpace (ComponentCarrier p) :=
     inferInstanceAs (SimplyConnectedSpace (P.component p).Carrier)
   let : LocallyPathConnectedSpace (ComponentCarrier p) :=
-    ChartedSpace.locallyPathConnectedSpace ThreeSpace (P.component p).Carrier
+    ChartedSpace.locallyPathConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (P.component p).Carrier
   exact (E.trace.tubes.component p).middleSphereSeparation_of_isOpen_removedBand
     (E.component_removedBand_isOpen p)
 
@@ -156,24 +160,25 @@ theorem parent_middleSphereSeparation (c : ConnectedComponents Q.Carrier)
 theorem tubeComponent_eq_childParent_of_childCapBoundary (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) :
     E.trace.tubes.tubeComponent b.1.1 = E.childParent c := by
-  let y : Sphere 2 := DifferentialGeometry.Topology.sphereTwoNorth
+  let y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := DifferentialGeometry.Topology.sphereTwoNorth
   have hb := E.childCore_mem_parent c ⟨E.trace.tubes.coreBoundarySphere b.1 y, b.2 y⟩
   exact E.trace.tubes.tubeComponent_eq_of_mem_range (E.childParent c) hb
     ⟨(y, TubeSystem.boundaryLevel b.1.2), rfl⟩
 
-end SmoothCutCapTransition
+end Surgery.SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem component_tubes_componentwiseSimplyConnected
     (p : ConnectedComponents P.Carrier)
@@ -182,7 +187,7 @@ theorem component_tubes_componentwiseSimplyConnected
   let _ : SimplyConnectedSpace (ComponentCarrier p) :=
     inferInstanceAs (SimplyConnectedSpace (P.component p).Carrier)
   let _ : LocallyPathConnectedSpace (ComponentCarrier p) :=
-    ChartedSpace.locallyPathConnectedSpace ThreeSpace (P.component p).Carrier
+    ChartedSpace.locallyPathConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (P.component p).Carrier
   exact (E.trace.tubes.component p).componentwiseSimplyConnected_of_isOpen_removedBand
     (E.component_removedBand_isOpen p)
 
@@ -192,7 +197,7 @@ theorem parent_tubes_componentwiseSimplyConnected
     (E.trace.tubes.component (E.childParent c)).componentwiseSimplyConnected :=
   E.component_tubes_componentwiseSimplyConnected (E.childParent c)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 
@@ -201,19 +206,22 @@ noncomputable section
 open Set
 open scoped unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
 end TubeSystem
 
-namespace SmoothCutCapTransition
+namespace Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 def puncturedCoreComponentIntoParent (c : ConnectedComponents Q.Carrier) :
     C(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c),
@@ -227,19 +235,21 @@ def puncturedCoreComponentIntoParent (c : ConnectedComponents Q.Carrier) :
     (x : E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) :
     ((E.puncturedCoreComponentIntoParent c x).1.1 : P.Carrier) = x.1.1 := rfl
 
-end SmoothCutCapTransition
+end Surgery.SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-namespace SmoothCutCapTransition
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+namespace Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 def parentPuncturedCoreInclusion (c : ConnectedComponents Q.Carrier) :
     C((E.trace.tubes.component (E.childParent c)).puncturedCore, E.trace.tubes.puncturedCore) :=
@@ -298,18 +308,19 @@ theorem simplyConnectedSpace_puncturedCoreComponent_of_parent_componentwiseSimpl
   let := h (ConnectedComponents.mk (E.puncturedCoreComponentIntoParent c x))
   exact (E.puncturedCoreComponentHomeomorphParentComponent c x).toHomotopyEquiv.simplyConnectedSpace
 
-end SmoothCutCapTransition
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end Surgery.SmoothCutCapTransition
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem simplyConnectedSpace_puncturedCoreComponent_of_parent_simplyConnected
     (c : ConnectedComponents Q.Carrier)
@@ -325,7 +336,7 @@ theorem simplyConnectedSpace_childCore_of_parent_simplyConnected
   E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c
     (E.simplyConnectedSpace_puncturedCoreComponent_of_parent_simplyConnected c)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 end ChildCoreSimplyConnectedMerge
@@ -335,13 +346,15 @@ noncomputable section
 open Set
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace SmoothCutCapTransition
+namespace Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem child_simplyConnected_of_childCore_simplyConnected
     (c : ConnectedComponents Q.Carrier) [SimplyConnectedSpace (E.ChildCore c)] :
@@ -378,6 +391,6 @@ theorem capped_children_simply_connected
   let := hSC (E.childParent c)
   exact E.child_simplyConnected c
 
-end SmoothCutCapTransition
+end Surgery.SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

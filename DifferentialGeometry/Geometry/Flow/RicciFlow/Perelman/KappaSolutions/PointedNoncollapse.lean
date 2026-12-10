@@ -17,13 +17,10 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology BigOperators
 
 universe u uE uH
@@ -34,8 +31,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+variable {X : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 local instance pointedNoncollapseLimitTopology : TopologicalSpace L.M := L.topology
@@ -97,8 +94,8 @@ private local instance pointedNCApproxBorel (k : ℕ) : BorelSpace (X.obj k).M :
 
 theorem tensor_noncollapsed_below_scale_of_eventually_pointed_canonical_convergence
     (C : MetricConvergenceData Φ)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
-    (hcomplete : MetricComplete (I := I) L) (kappa R : ℝ)
+    (hcanonical : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ k)
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) L) (kappa R : ℝ)
     (hsource : ∀ (r : ℝ), 0 < r → r ≤ R → ∀ᶠ i in atTop, ∀ (p : (X.obj (subseq i)).M),
       (∀ y ∈ riemannianBallOf (X.obj (subseq i)).metric p r,
         r ^ 4 * normSq0S (X.obj (subseq i)).metric y 4
@@ -111,7 +108,7 @@ theorem tensor_noncollapsed_below_scale_of_eventually_pointed_canonical_converge
         r ^ 4 * normSq0S L.metric x 4 (metricRm04At L.metric x) ≤ 1) →
       ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := L.M) L.metric (riemannianBallOf L.metric z r) := by
-  apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.tensor_noncollapsed_below_scale_of_pointed_canonical_convergence_at_mapped_centers
+  apply DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_below_scale_of_pointed_canonical_convergence_at_mapped_centers
     C hcanonical hcomplete kappa R
   intro z r hr hrR
   filter_upwards [hsource r hr hrR] with i hi
@@ -119,8 +116,8 @@ theorem tensor_noncollapsed_below_scale_of_eventually_pointed_canonical_converge
 
 theorem tensor_noncollapsed_of_pointed_canonical_convergence_of_expanding_scales
     (C : MetricConvergenceData Φ)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
-    (hcomplete : MetricComplete (I := I) L) (kappa : ℝ)
+    (hcanonical : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ k)
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) L) (kappa : ℝ)
     (rho : ℕ → ℝ) (hscale : Tendsto (fun i => rho (subseq i)) atTop atTop)
     (hsource : ∀ (i : ℕ) (p : (X.obj i).M) (r : ℝ), 0 < r → r < rho i →
       (∀ y ∈ riemannianBallOf (X.obj i).metric p r,
@@ -133,7 +130,7 @@ theorem tensor_noncollapsed_of_pointed_canonical_convergence_of_expanding_scales
         r ^ 4 * normSq0S L.metric x 4 (metricRm04At L.metric x) ≤ 1) →
       ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := L.M) L.metric (riemannianBallOf L.metric z r) := by
-  apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.tensor_noncollapsed_of_eventually_pointed_canonical_convergence C hcanonical
+  apply DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_of_eventually_pointed_canonical_convergence C hcanonical
     hcomplete kappa
   intro r hr
   filter_upwards [hscale.eventually (eventually_gt_atTop r)] with i hi p

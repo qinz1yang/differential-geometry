@@ -15,9 +15,9 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 
 private theorem sum_smul_single {n : ℕ} (v : EuclideanSpace ℝ (Fin n)) :
     (∑ i, v i • EuclideanSpace.single i 1) = v := by
@@ -96,8 +96,8 @@ theorem fderiv_gramOnEuclid_single
     (g : SmoothRiemannianMetric I M) (p : M)
     (i j k : Fin (Module.finrank ℝ E)) (y : Eucl) :
     fderiv ℝ (gramOnEuclid g p i j) y (EuclideanSpace.single k 1) =
-      partialDeriv k (chartGramOnE g p i j) ((toEuclidean (E := E)).symm y) := by
-  change fderiv ℝ (chartGramOnE g p i j ∘ (toEuclidean (E := E)).symm) y
+      partialDeriv k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g p i j) ((toEuclidean (E := E)).symm y) := by
+  change fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g p i j ∘ (toEuclidean (E := E)).symm) y
     (EuclideanSpace.single k 1) = _
   rw [ContinuousLinearEquiv.comp_right_fderiv, ContinuousLinearMap.comp_apply,
     partialDeriv, chartModelBasis_apply]
@@ -110,10 +110,10 @@ theorem fderiv_pullbackMetricCoefficients_inverse_chart_single
     let ψ : Eucl → M := fun z => (extChartAt I p).symm ((toEuclidean (E := E)).symm z)
     fderiv ℝ (pullbackMetricCoefficients g ψ) y (EuclideanSpace.single k 1)
         (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) =
-      partialDeriv k (chartGramOnE g p i j) ((toEuclidean (E := E)).symm y) := by
+      partialDeriv k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g p i j) ((toEuclidean (E := E)).symm y) := by
   let ψ : Eucl → M := fun z => (extChartAt I p).symm ((toEuclidean (E := E)).symm z)
   have hB := contDiffOn_pullback_metric_coefficients g (chartTargetEuclid_isOpen p)
-    (Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm p)
+    (DifferentialGeometry.Analysis.Elliptic.contMDiffOn_chart_symm p)
   have hBd : DifferentiableAt ℝ (pullbackMetricCoefficients g ψ) y :=
     (hB.contDiffAt ((chartTargetEuclid_isOpen p).mem_nhds hy)).differentiableAt (by simp)
   have heq : (fun z => pullbackMetricCoefficients g ψ z
@@ -136,7 +136,7 @@ theorem chartChristoffel_eq_inverse_chart_metric_derivative
     (i j k : Fin (Module.finrank ℝ E)) :
     let ψ : Eucl → M := fun z => (extChartAt I p).symm ((toEuclidean (E := E)).symm z)
     let B := pullbackMetricCoefficients g ψ
-    chartChristoffel g p i j k ((toEuclidean (E := E)).symm y) =
+    Connection.ChartBridge.Christoffel.chartChristoffel g p i j k ((toEuclidean (E := E)).symm y) =
       (1 / 2 : ℝ) * ∑ l, invGramOnEuclid g p k l y *
         (fderiv ℝ B y (EuclideanSpace.single i 1)
             (EuclideanSpace.single l 1) (EuclideanSpace.single j 1) +
@@ -181,7 +181,7 @@ theorem pullbackMetricCoefficients_inverse_chart_invGram_column
   let B := pullbackMetricCoefficients g ψ y
   let L : Eucl := WithLp.toLp 2 (fun i => invGramOnEuclid g p i k y)
   have hyt := toEuclidean_symm_mem_target (I := I) hy
-  have hbase := extChartAt_symm_mem_trivializationAt_baseSet p hyt
+  have hbase := Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet p hyt
   have hrow (i : Fin (Module.finrank ℝ E)) :
       B (EuclideanSpace.single i 1) L = if i = k then 1 else 0 := by
     calc
@@ -196,7 +196,7 @@ theorem pullbackMetricCoefficients_inverse_chart_invGram_column
         rw [pullbackMetricCoefficients_inverse_chart_single g p hy i j]
         ring
       _ = if i = k then 1 else 0 := by
-        change (chartGramMatrix g p _ * chartInvGramMatrix g p _) i k = _
+        change (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p _ * chartInvGramMatrix g p _) i k = _
         rw [chartGramMatrix_mul_chartInvGramMatrix g p hbase, Matrix.one_apply]
   change B v L = v k
   calc
@@ -212,7 +212,7 @@ theorem chartChristoffel_contraction_eq_inverse_chart_metric_derivative
     let ψ : Eucl → M := fun z => (extChartAt I p).symm ((toEuclidean (E := E)).symm z)
     let B := pullbackMetricCoefficients g ψ
     let L : Eucl := WithLp.toLp 2 (fun i => invGramOnEuclid g p i k y)
-    (∑ i, ∑ j, chartChristoffel g p i j k ((toEuclidean (E := E)).symm y) * v i * v j) =
+    (∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel g p i j k ((toEuclidean (E := E)).symm y) * v i * v j) =
       fderiv ℝ B y v v L - (1 / 2 : ℝ) * fderiv ℝ B y L v v := by
   classical
   let ψ : Eucl → M := fun z => (extChartAt I p).symm ((toEuclidean (E := E)).symm z)
@@ -226,16 +226,16 @@ theorem chartChristoffel_contraction_eq_inverse_chart_metric_derivative
     rw [fderiv_pullbackMetricCoefficients_inverse_chart_single g p hy,
       fderiv_pullbackMetricCoefficients_inverse_chart_single g p hy]
     congr 1
-    exact funext (chartGramOnE_symm g p b c)
+    exact funext (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm g p b c)
   have hinv (l : Fin (Module.finrank ℝ E)) :
       invGramOnEuclid g p k l y = invGramOnEuclid g p l k y :=
     chartInvGramOnE_symm g p k l ((toEuclidean (E := E)).symm y)
   have hΓ (i j : Fin (Module.finrank ℝ E)) :
-      chartChristoffel g p i j k ((toEuclidean (E := E)).symm y) =
-        MetricKoszul.koszulCov D (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) L := by
+      Connection.ChartBridge.Christoffel.chartChristoffel g p i j k ((toEuclidean (E := E)).symm y) =
+        Geodesic.Equation.koszulCov D (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) L := by
     calc
       _ = ∑ l, invGramOnEuclid g p l k y *
-          MetricKoszul.koszulCov D (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
+          Geodesic.Equation.koszulCov D (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
             (EuclideanSpace.single l 1) := by
         rw [chartChristoffel_eq_inverse_chart_metric_derivative g p hy, Finset.mul_sum]
         apply Finset.sum_congr rfl
@@ -245,19 +245,19 @@ theorem chartChristoffel_contraction_eq_inverse_chart_metric_derivative
            D (EuclideanSpace.single j 1) (EuclideanSpace.single l 1) (EuclideanSpace.single i 1) -
            D (EuclideanSpace.single l 1) (EuclideanSpace.single i 1)
              (EuclideanSpace.single j 1))) = _
-        rw [hinv, hsym i l j, hsym j l i, MetricKoszul.koszul_cov_apply]
+        rw [hinv, hsym i l j, hsym j l i, Geodesic.Equation.koszul_cov_apply]
         ring
       _ = _ := by
         conv_rhs => rw [← sum_smul_single L, map_sum]
         simp only [map_smul, smul_eq_mul]
         rfl
   have hsum := congrArg (fun A : Eucl →L[ℝ] ℝ => A L)
-    (bilin_eq_sum_single (MetricKoszul.koszulCovCLM D) v v)
-  simp only [sum_apply, smul_apply, smul_eq_mul, MetricKoszul.koszul_cov_clm_apply] at hsum
-  change (∑ i, ∑ j, chartChristoffel g p i j k ((toEuclidean (E := E)).symm y) * v i * v j) =
+    (bilin_eq_sum_single (Geodesic.Equation.koszulCovCLM D) v v)
+  simp only [sum_apply, smul_apply, smul_eq_mul, Geodesic.Equation.koszul_cov_clm_apply] at hsum
+  change (∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel g p i j k ((toEuclidean (E := E)).symm y) * v i * v j) =
     D v v L - (1 / 2 : ℝ) * D L v v
   calc
-    _ = ∑ i, ∑ j, (v i * v j) * MetricKoszul.koszulCov D
+    _ = ∑ i, ∑ j, (v i * v j) * Geodesic.Equation.koszulCov D
         (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) L := by
       apply Finset.sum_congr rfl
       intro i _
@@ -265,8 +265,8 @@ theorem chartChristoffel_contraction_eq_inverse_chart_metric_derivative
       intro j _
       rw [hΓ]
       ring
-    _ = MetricKoszul.koszulCov D v v L := hsum.symm
-    _ = _ := by rw [MetricKoszul.koszul_cov_apply]; ring
+    _ = Geodesic.Equation.koszulCov D v v L := hsum.symm
+    _ = _ := by rw [Geodesic.Equation.koszul_cov_apply]; ring
 
 end DifferentialGeometry.Geometry
 

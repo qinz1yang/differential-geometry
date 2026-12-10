@@ -12,8 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.Topology
 
 open Set _root_.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.ProjectiveSpace
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uE uH
 
@@ -21,7 +21,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
+  (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 local instance pointedExclusionLimitTopology : TopologicalSpace L.M := L.topology
 local instance pointedExclusionApproxTopology (k : ℕ) :

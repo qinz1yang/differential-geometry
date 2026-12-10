@@ -31,9 +31,9 @@ noncomputable section
 open Set Function Manifold
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -89,4 +89,4 @@ theorem exists_smooth_hypersurface_sphere_product {δ : ℝ} (hδ : 0 < δ) :
   have : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
   exact exists_smooth_hypersurface_product le_rfl hδ
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

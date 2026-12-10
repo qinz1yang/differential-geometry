@@ -14,11 +14,11 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -31,7 +31,7 @@ abbrev DirichletEigenBasis.halfSpaceModel (n : ℕ) [NeZero n] :
 
 variable [T2Space M] [CompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -261,10 +261,10 @@ theorem integral_dirichletLaplacianHilbertBasis_mul_laplacian
     (dirichletLaplacianHilbertBasis g i)] with x hx
   rw [hx, Pi.smul_apply, smul_eq_mul, mul_assoc]
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end

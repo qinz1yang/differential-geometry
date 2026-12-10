@@ -25,12 +25,11 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -38,10 +37,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -58,16 +57,16 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 def transCoeffE
     (r s : ℕ) (β α : M)
-    (P Q : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
-  chartCutoffEuclidean (I := I) (M := M) β
+    (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) : EuclN → ℝ :=
+  Tools.chartCutoffEuclidean (I := I) (M := M) β
     (transportCoeffManifold (I := I) (M := M) r s β α P Q)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem transCoeffE_smooth
     (r s : ℕ) (β α : M)
-    (P Q : TensorCompIdx (E := E) r s) :
+    (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ContDiff ℝ (⊤ : ℕ∞) (transCoeffE (I := I) (M := M) r s β α P Q) := by
-  exact contDiff_etaEuclid (I := I) (M := M) β
+  exact Tools.contDiff_etaEuclid (I := I) (M := M) β
     (transportCoeffManifold (I := I) (M := M) r s β α P Q)
     (contMDiff_transportCoeffManifold (I := I) (M := M) r s β α P Q)
     (HasCompactSupport.of_compactSpace
@@ -78,9 +77,9 @@ theorem transCoeffE_smooth
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem transCoeffE_compact
     (r s : ℕ) (β α : M)
-    (P Q : TensorCompIdx (E := E) r s) :
+    (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     HasCompactSupport (transCoeffE (I := I) (M := M) r s β α P Q) := by
-  exact hasCompactSupport_etaEuclid (I := I) (M := M) β
+  exact Tools.hasCompactSupport_etaEuclid (I := I) (M := M) β
     (transportCoeffManifold (I := I) (M := M) r s β α P Q)
     (HasCompactSupport.of_compactSpace
       (transportCoeffManifold (I := I) (M := M) r s β α P Q))
@@ -90,21 +89,21 @@ theorem transCoeffE_compact
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem transCoeffE_apply
     (r s : ℕ) (β α : M)
-    (P Q : TensorCompIdx (E := E) r s) {x : M}
+    (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx : x ∈ (chartAt H β).source) :
     transCoeffE (I := I) (M := M) r s β α P Q
         (toEuclidean (E := E) (extChartAt I β x)) =
       transportCoeffManifold (I := I) (M := M) r s β α P Q x := by
-  rw [transCoeffE, etaEuclid_apply_of_mem (I := I) (M := M) β _
-    (toEuclidean_extChartAt_mem_chartTargetEuclid
+  rw [transCoeffE, Tools.etaEuclid_apply_of_mem (I := I) (M := M) β _
+    (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid
       (I := I) (M := M) β hx)]
-  rw [symm_toEuclidean_symm_toEuclidean_extChartAt
+  rw [Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.symm_toEuclidean_symm_toEuclidean_extChartAt
     (I := I) (M := M) β hx]
 
 theorem coeffMulJoint
     (r s : ℕ)
     {p : ℝ≥0∞} (hp : 1 ≤ p)
-    (β α : M) (P Q : TensorCompIdx (E := E) r s) :
+    (β α : M) (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ K : ℝ, 0 < K ∧ ∀ {v : EuclN → ℝ},
       MemWkp (d := Module.finrank ℝ E) 2 p v
           (chartTargetEuclid (I := I) (M := M) β) →
@@ -134,7 +133,7 @@ theorem coeffMulJoint
 
 def secTransTerm
     (r s : ℕ) (β α : M)
-    (P Q : TensorCompIdx (E := E) r s) (v : EuclN → ℝ) : EuclN → ℝ :=
+    (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (v : EuclN → ℝ) : EuclN → ℝ :=
   chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
     (chartPullback I β
       (fun y => transCoeffE (I := I) (M := M) r s β α P Q y * v y))
@@ -142,11 +141,11 @@ def secTransTerm
 theorem secTermJoint
     (r s : ℕ)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
-    (β α : M) (P Q : TensorCompIdx (E := E) r s) :
+    (β α : M) (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ K : ℝ, 0 < K ∧ ∀ {v : EuclN → ℝ},
       MemWkp (d := Module.finrank ℝ E) 2 p v
           (chartTargetEuclid (I := I) (M := M) β) →
-      tsupport v ⊆ chartImagePOUTsupport (I := I) (M := M) β →
+      tsupport v ⊆ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) β →
       MemWkp (d := Module.finrank ℝ E) 2 p
           (secTransTerm (I := I) (M := M) r s β α P Q v)
           (chartTargetEuclid (I := I) (M := M) α) ∧
@@ -176,7 +175,7 @@ theorem secTermJoint
     have hs := (tsupport_mul_subset_right
       (f := transCoeffE (I := I) (M := M) r s β α P Q)
       (g := v)).trans hv_support
-    simpa only [chartImagePOUTsupport, Set.image_image, Function.comp_apply] using hs
+    simpa only [Approximation.Density.chartImagePOUTsupport, Set.image_image, Function.comp_apply] using hs
   have hcross := hK_cross hmul.1 hprod_support
   refine ⟨hcross.1, ?_⟩
   calc

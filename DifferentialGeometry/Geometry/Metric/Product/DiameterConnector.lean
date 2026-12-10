@@ -13,7 +13,6 @@ open scoped Manifold ContDiff Topology ENNReal Bundle
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -31,8 +30,8 @@ private theorem mfderiv_line_one (a b t : ℝ) :
   rw [hfun, fderiv_add_const, fderiv_mul_const differentiableAt_id]
   simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem exists_path_length_le_sqrt_diameter_sq_add_sq
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
@@ -59,12 +58,12 @@ theorem exists_path_length_le_sqrt_diameter_sq_add_sq
   let : T3Space M := inferInstance
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : CompleteSpace M := hg.complete
-  let : MetricSpace M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I)
+  let : MetricSpace M := DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I)
   let : IsRiemannianManifold I M := ⟨fun a b => by
-    rw [edist_dist, Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := I)]
-    exact ENNReal.ofReal_toReal (Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := I) a b)⟩
-  have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) g :=
-    Geometry.Riemannian.isMetricNorm_of_riemannianBundle g
+    rw [edist_dist, DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq (I := I)]
+    exact ENNReal.ofReal_toReal (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top (I := I) a b)⟩
+  have hEnorm : TensorInner.Tangent.IsMetricNorm (I := I) g :=
+    TensorInner.Tangent.isMetricNorm_of_riemannianBundle g
   by_cases hxy : x = y
   · subst hxy
     let γ : ℝ → M × ℝ := fun t => (x, line t)
@@ -112,7 +111,7 @@ theorem exists_path_length_le_sqrt_diameter_sq_add_sq
       simpa only [riemannianEDistOf_self, ENNReal.toReal_zero] using hD
     nlinarith [sq_nonneg D]
   · obtain ⟨γ₀, L, hLpos, hγ₀0, hγ₀L, hγ₀smooth, -, hunit, -, hdist⟩ :=
-      Geometry.Riemannian.Exponential.exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
+      DifferentialGeometry.Geometry.Exponential.exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
         (I := I) g hEnorm x y hxy
     have hdistOf : riemannianEDistOf g x y = ENNReal.ofReal L := by
       rw [riemannianEDistOf_eq_riemannianEDist g hEnorm]

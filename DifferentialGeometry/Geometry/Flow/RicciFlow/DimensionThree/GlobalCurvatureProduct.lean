@@ -24,7 +24,7 @@ variable {H : Type uH} [TopologicalSpace H]
 
 theorem exists_global_product_of_curvatureOperatorImage_rank_eq_one
     [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {U : Set ℝ} (hU : IsOpen U) (hreg : U ⊆ D.regular)
     {J : Set ℝ} (hJ : J.OrdConnected) (hJsub : J ⊆ U)
     {t₀ : ℝ} (ht₀ : t₀ ∈ J)
@@ -53,7 +53,7 @@ theorem exists_global_product_of_curvatureOperatorImage_rank_eq_one
               (∀ t ∈ J, RiemannianMetricComplete (I := I) (S.metric t) →
                 RiemannianMetricComplete
                   (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (h t)) ∧
-              ∀ t ∈ J, Diffeomorph.pullbackMetricCross (S.metric t) F =
+              ∀ t ∈ J, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) F =
                 (h t).prod (euclideanMetric (E := ℝ)) := by
   have hdim : Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
@@ -76,7 +76,7 @@ theorem exists_global_product_of_curvatureOperatorImage_rank_eq_one
 
 theorem exists_global_product_on_interval_of_curvatureOperatorImage_rank_eq_one
     [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {α β : ℝ} (hreg : Ioo α β ⊆ D.regular)
     {J : Set ℝ} (hJ : J.OrdConnected) (hJsub : J ⊆ Ioo α β)
     {t₀ : ℝ} (ht₀ : t₀ ∈ J)
@@ -105,7 +105,7 @@ theorem exists_global_product_on_interval_of_curvatureOperatorImage_rank_eq_one
               (∀ t ∈ J, RiemannianMetricComplete (I := I) (S.metric t) →
                 RiemannianMetricComplete
                   (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (h t)) ∧
-              ∀ t ∈ J, Diffeomorph.pullbackMetricCross (S.metric t) F =
+              ∀ t ∈ J, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) F =
                 (h t).prod (euclideanMetric (E := ℝ)) := by
   exact exists_global_product_of_curvatureOperatorImage_rank_eq_one
     S hS isOpen_Ioo hreg hJ hJsub ht₀ hg hR hrank
@@ -129,7 +129,7 @@ variable {H : Type uH} [TopologicalSpace H]
   [SigmaCompactSpace M] [SimplyConnectedSpace M]
 
 theorem exists_global_product_on_Icc_of_curvatureOperatorImage_rank_eq_one
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ}
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b)
@@ -152,7 +152,7 @@ theorem exists_global_product_on_Icc_of_curvatureOperatorImage_rank_eq_one
                 ((𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod
                   𝓘(ℝ, ℝ)) I (N × ℝ) M ∞),
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧
-              (∀ t ∈ Icc a b, Diffeomorph.pullbackMetricCross (S.metric t) Phi =
+              (∀ t ∈ Icc a b, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Phi =
                 (h t).prod (euclideanMetric (E := ℝ))) := by
   obtain ⟨N, htop, hcs, hman, ht2, hσ, h, Phi, hconn, hsimply, _, hprod⟩ :=
     exists_global_product_of_curvatureOperatorImage_rank_eq_one S hS isOpen_Ioo hreg
@@ -160,7 +160,7 @@ theorem exists_global_product_on_Icc_of_curvatureOperatorImage_rank_eq_one
   have hlocal (t : ℝ) (ht : t ∈ Ioo a b) :
       localPullMetric (S.metric t) Phi Phi.isLocalDiffeomorph =
         (h t).prod (euclideanMetric (E := ℝ)) := by
-    rw [← Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
     exact hprod t ht
   obtain ⟨k, _, _, hk⟩ := exists_metric_prod_eq_on_closure_of_localPullMetric
     S.metric h (fun _ => euclideanMetric (E := ℝ)) Phi Phi.isLocalDiffeomorph
@@ -170,7 +170,7 @@ theorem exists_global_product_on_Icc_of_curvatureOperatorImage_rank_eq_one
     (fun _ _ _ _ _ => continuousWithinAt_const) hlocal
   refine ⟨N, htop, hcs, hman, ht2, hσ, k, Phi, hconn, hsimply, ?_⟩
   intro t ht
-  rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
   exact hk t ht
 
 end DifferentialGeometry.RicciFlow

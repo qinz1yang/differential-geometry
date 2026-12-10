@@ -92,7 +92,7 @@ theorem exists_smooth_simplicial_skeleton
   have hg₀ext {x : M} (hx : x ∉ L₀)
       (hh : IsLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ h x) :
       IsLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g₀ x := by
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hh
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hh
     filter_upwards [hL₀.isClosed.isOpen_compl.mem_nhds hx] with y hy
     exact hg₀out hy
   have hg₀P : IsLocalDiffeomorphOn 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g₀ P := by
@@ -187,7 +187,7 @@ theorem exists_smooth_simplicial_skeleton
   have hgext {x : M} (hx : x ∉ L₁)
       (hh : IsLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g₀ x) :
       IsLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g x := by
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := g₀) _ hh
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := g₀) _ hh
     filter_upwards [hL₁.isClosed.isOpen_compl.mem_nhds hx] with y hy
     exact hgout hy
   have hgP : IsLocalDiffeomorphOn 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g P :=

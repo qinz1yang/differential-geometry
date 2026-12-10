@@ -58,7 +58,7 @@ private noncomputable def fundamentalGroupSolidTorusEquivInt
   let e₂ : (DiskModel × CircleModel) ≃ₕ (CircleModel × DiskModel) :=
     (Homeomorph.prodComm DiskModel CircleModel).toHomotopyEquiv
   let e₃ : (CircleModel × DiskModel) ≃ₕ CircleModel :=
-    DifferentialGeometry.HomotopyEquiv.productConvex CircleModel
+    DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex CircleModel
       (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) p
   let e₄ : CircleModel ≃ₕ Circle := circleModelHomeomorph.symm.toHomotopyEquiv
   let e := e₁.trans (e₂.trans (e₃.trans e₄))
@@ -116,7 +116,7 @@ private theorem spine_homotopy_equiv
   let e₂ : (DiskModel × CircleModel) ≃ₕ (CircleModel × DiskModel) :=
     (Homeomorph.prodComm DiskModel CircleModel).toHomotopyEquiv
   let e₃ : (CircleModel × DiskModel) ≃ₕ CircleModel :=
-    DifferentialGeometry.HomotopyEquiv.productConvex CircleModel
+    DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex CircleModel
       (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) p'
   let e₄ : CircleModel ≃ₕ J := j.toHomotopyEquiv
   let e := e₁.trans (e₂.trans (e₃.trans e₄))

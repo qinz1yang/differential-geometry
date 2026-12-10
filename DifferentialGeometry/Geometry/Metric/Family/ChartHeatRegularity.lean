@@ -9,11 +9,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped BigOperators ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
-open DifferentialGeometry.Geometry.Operator (chartGramOnE)
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramOnE)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Geometry.Coordinates.Fields
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem chartDensityOnE_contDiffOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ} (hJ : J ⊆ D.regular) (α : M) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E => chartDensityOnE (I := I) (g p.1) α p.2)
       (J ×ˢ interior (extChartAt I α).target) := by
@@ -38,23 +38,22 @@ theorem chartDensityOnE_contDiffOn
     exact contDiffOn_const.mul (contDiffOn_prod fun i _ => hA (σ i) i)
   have hne (p : ℝ × E) (hp : p ∈ J ×ˢ interior (extChartAt I α).target) :
       (A p).det ≠ 0 := by
-    have hbase := extChartAt_symm_mem_trivializationAt_baseSet (I := I) α
+    have hbase := Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet (I := I) α
       (interior_subset hp.2)
-    have heq : A p = chartGramMatrix (I := I) (g p.1) α ((extChartAt I α).symm p.2) := by
+    have heq : A p = Coordinates.chartGramMatrix (I := I) (g p.1) α ((extChartAt I α).symm p.2) := by
       ext i j
       rfl
     rw [heq]
-    exact ne_of_gt (chartGramMatrix_det_pos (I := I) (g p.1) α hbase)
+    exact ne_of_gt (Coordinates.chartGramMatrix_det_pos (I := I) (g p.1) α hbase)
   have hsqrt := hdet.sqrt hne
   exact hsqrt.congr (fun p _ => rfl)
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Geometry.Coordinates.Fields
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -62,7 +61,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem chartDensity_mul_scalar_contDiffOn_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ} (hJreg : J ⊆ D.regular)
     {u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -76,14 +75,14 @@ theorem chartDensity_mul_scalar_contDiffOn_of_metricFamilySmoothOn
   exact (hg.chartDensityOnE_contDiffOn hJreg α).mul hscalar
 
 theorem chartVossWeylIntegrand_contDiffOn_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ} (hJreg : J ⊆ D.regular)
     (hJ : UniqueDiffOn ℝ J) {u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2) (J ×ˢ univ))
     (α : M) (i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (fun p : ℝ × E => chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i p.2)
+      (fun p : ℝ × E => Operator.chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i p.2)
       (J ×ˢ interior (extChartAt I α).target) := by
   classical
   have hscalar := (scalarOnE_contDiffOn_prod α hu).mono
@@ -92,13 +91,13 @@ theorem chartVossWeylIntegrand_contDiffOn_of_metricFamilySmoothOn
     (G := fun t y => scalarOnE (I := I) α (u t) y)
     hJ isOpen_interior hscalar
   have hpd (j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞
-      (fun p : ℝ × E => partialDeriv j (scalarOnE (I := I) α (u p.1)) p.2)
+      (fun p : ℝ × E => Analysis.Multilinear.Coordinates.partialDeriv j (scalarOnE (I := I) α (u p.1)) p.2)
       (J ×ˢ interior (extChartAt I α).target) :=
-    (hdf.clm_apply (contDiffOn_const (c := chartModelBasis E j))).congr (fun _ _ => rfl)
+    (hdf.clm_apply (contDiffOn_const (c := Analysis.Multilinear.Coordinates.chartModelBasis E j))).congr (fun _ _ => rfl)
   have hgrad : ContDiffOn ℝ ∞
-      (fun p : ℝ × E => gradChartCoeffOnE (I := I) (g p.1) α (u p.1) i p.2)
+      (fun p : ℝ × E => Operator.gradChartCoeffOnE (I := I) (g p.1) α (u p.1) i p.2)
       (J ×ˢ interior (extChartAt I α).target) := by
     exact ContDiffOn.sum fun j _ => (hg.chartInvGramOnE_contDiffOn hJreg α i j).mul (hpd j)
   exact hgrad.mul (hg.chartDensityOnE_contDiffOn hJreg α)
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric.Family

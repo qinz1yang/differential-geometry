@@ -15,7 +15,7 @@ open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-open Geometry.Operator Geometry.Riemannian
+open Geometry.Operator DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -30,12 +30,12 @@ theorem integrable_inner_grad_distance_cutoff
     (hV : ∀ᵐ q ∂μ, Real.sqrt ((h q).inner (x q) (V q) (V q)) ≤
       C * (1 + (riemannianEDistOf g o (x q)).toReal) * w q)
     (hmeas : AEStronglyMeasurable (fun q => (h q).inner (x q) (V q)
-      (gradFun (h q) (fun y => CutoffProfile.evalue
+      (gradFun (h q) (fun y => Calculus.Cutoff.Profile.evalue
         ((a : ℝ≥0∞) * riemannianEDistOf g o y)) (x q))) μ) :
     Integrable (fun q => (h q).inner (x q) (V q)
-      (gradFun (h q) (fun y => CutoffProfile.evalue
+      (gradFun (h q) (fun y => Calculus.Cutoff.Profile.evalue
         ((a : ℝ≥0∞) * riemannianEDistOf g o y)) (x q))) μ := by
-  apply (hw.const_mul (CutoffProfile.derivBound * C * (a + 2))).mono' hmeas
+  apply (hw.const_mul (Calculus.Cutoff.Profile.derivBound * C * (a + 2))).mono' hmeas
   filter_upwards [hw0, hV, hgh] with q hqw hqV hqg
   rw [Real.norm_eq_abs]
   exact abs_inner_grad_distance_cutoff_le_of_linear_growth g (h q) hqg o a C (x q) (V q) hqw hqV
@@ -50,47 +50,47 @@ theorem tendsto_integral_abs_inner_grad_distance_cutoff
     (hV : ∀ᵐ q ∂μ, Real.sqrt ((h q).inner (x q) (V q) (V q)) ≤
       C * (1 + (riemannianEDistOf g o (x q)).toReal) * w q)
     (hmeas : ∀ᶠ i in l, AEStronglyMeasurable (fun q => (h q).inner (x q) (V q)
-      (gradFun (h q) (fun y => CutoffProfile.evalue
+      (gradFun (h q) (fun y => Calculus.Cutoff.Profile.evalue
         ((a i : ℝ≥0∞) * riemannianEDistOf g o y)) (x q))) μ) :
     Tendsto (fun i => ∫ q, |(h q).inner (x q) (V q)
-      (gradFun (h q) (fun y => CutoffProfile.evalue
+      (gradFun (h q) (fun y => Calculus.Cutoff.Profile.evalue
         ((a i : ℝ≥0∞) * riemannianEDistOf g o y)) (x q))| ∂μ) l (𝓝 0) := by
   have haR : Tendsto (fun i => (a i : ℝ)) l (𝓝 0) :=
     NNReal.continuous_coe.continuousAt.tendsto.comp ha
   have ha1 : ∀ᶠ i in l, (a i : ℝ) ≤ 1 :=
     (haR.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1))).mono fun i hi => hi.le
   have hb : ∀ᶠ i in l, ∀ᵐ q ∂μ,
-      ‖(h q).inner (x q) (V q) (gradFun (h q) (fun y => CutoffProfile.evalue
+      ‖(h q).inner (x q) (V q) (gradFun (h q) (fun y => Calculus.Cutoff.Profile.evalue
         ((a i : ℝ≥0∞) * riemannianEDistOf g o y)) (x q))‖ ≤
-          (3 * CutoffProfile.derivBound * C) * w q := by
+          (3 * Calculus.Cutoff.Profile.derivBound * C) * w q := by
     filter_upwards [ha1] with i hi
     filter_upwards [hw0, hV, hgh] with q hqw hqV hqg
     rw [Real.norm_eq_abs]
     refine (abs_inner_grad_distance_cutoff_le_of_linear_growth
       g (h q) hqg o (a i) C (x q) (V q) hqw hqV).trans ?_
-    have hc : 0 ≤ CutoffProfile.derivBound * C :=
-      mul_nonneg CutoffProfile.derivBound_nonneg C.coe_nonneg
+    have hc : 0 ≤ Calculus.Cutoff.Profile.derivBound * C :=
+      mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg C.coe_nonneg
     apply mul_le_mul_of_nonneg_right _ hqw
     calc
-      _ ≤ CutoffProfile.derivBound * C * 3 :=
+      _ ≤ Calculus.Cutoff.Profile.derivBound * C * 3 :=
         mul_le_mul_of_nonneg_left (by linarith) hc
       _ = _ := by ring
   have hlim : ∀ᵐ q ∂μ, Tendsto (fun i => (h q).inner (x q) (V q)
-      (gradFun (h q) (fun y => CutoffProfile.evalue
+      (gradFun (h q) (fun y => Calculus.Cutoff.Profile.evalue
         ((a i : ℝ≥0∞) * riemannianEDistOf g o y)) (x q))) l (𝓝 0) := by
     filter_upwards [hgh] with q hqg
     apply squeeze_zero_norm (a := fun i => Real.sqrt ((h q).inner (x q) (V q) (V q)) *
-      (CutoffProfile.derivBound * (a i : ℝ)))
+      (Calculus.Cutoff.Profile.derivBound * (a i : ℝ)))
     · intro i
       rw [Real.norm_eq_abs]
-      exact (abs_inner_le_sqrt_mul_sqrt (h q) (x q) (V q) _).trans
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (h q) (x q) (V q) _).trans
         (mul_le_mul_of_nonneg_left
           (grad_norm_distance_cutoff_le g (h q) hqg o (a i) (x q)) (Real.sqrt_nonneg _))
-    · simpa only [mul_zero] using (haR.const_mul CutoffProfile.derivBound).const_mul
+    · simpa only [mul_zero] using (haR.const_mul Calculus.Cutoff.Profile.derivBound).const_mul
         (Real.sqrt ((h q).inner (x q) (V q) (V q)))
   have hma := hmeas.mono fun i hi => hi.norm
   have hh := tendsto_integral_filter_of_dominated_convergence (f := fun _ : Q => (0 : ℝ))
-    (fun q => (3 * CutoffProfile.derivBound * C) * w q) hma
+    (fun q => (3 * Calculus.Cutoff.Profile.derivBound * C) * w q) hma
     (by simpa only [norm_norm] using hb) (hw.const_mul _)
     (hlim.mono fun q hq => by simpa only [norm_zero] using hq.norm)
   simpa only [integral_zero, Real.norm_eq_abs] using hh
@@ -103,7 +103,7 @@ noncomputable section
 open Filter MeasureTheory Bundle
 open scoped Manifold ContDiff ENNReal NNReal Topology
 namespace DifferentialGeometry.Analysis
-open Geometry.Operator Geometry.Riemannian
+open Geometry.Operator DifferentialGeometry.Geometry.Comparison
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -119,22 +119,22 @@ private theorem measurable_mul_grad_distance_cutoff
     {v : P × M → ℝ} (hv : Measurable v) (o : M) (a : ℝ≥0) :
     Measurable (fun z : P × M => (h z.1).inner z.2
       (v z • gradFun (h z.1) (u z.1) z.2)
-      (gradFun (h z.1) (fun y => CutoffProfile.evalue
+      (gradFun (h z.1) (fun y => Calculus.Cutoff.Profile.evalue
         ((a : ℝ≥0∞) * riemannianEDistOf g o y)) z.2)) := by
-  have hc : Continuous (fun z : P × M => CutoffProfile.evalue
+  have hc : Continuous (fun z : P × M => Calculus.Cutoff.Profile.evalue
       ((a : ℝ≥0∞) * riemannianEDistOf g o z.2)) :=
-    CutoffProfile.continuous_evalue.comp
+    Calculus.Cutoff.Profile.continuous_evalue.comp
       ((ENNReal.continuous_const_mul ENNReal.coe_ne_top).comp
-        ((continuous_riemannianEDist g o).comp continuous_snd))
+        ((Distance.continuous_riemannianEDist g o).comp continuous_snd))
   have hg := measurable_inner_gradFun_with_param h hh (f := u)
-    (h := fun _ y => CutoffProfile.evalue ((a : ℝ≥0∞) * riemannianEDistOf g o y)) hu hc
+    (h := fun _ y => Calculus.Cutoff.Profile.evalue ((a : ℝ≥0∞) * riemannianEDistOf g o y)) hu hc
   have heq : (fun z : P × M => (h z.1).inner z.2
       (v z • gradFun (h z.1) (u z.1) z.2)
-      (gradFun (h z.1) (fun y => CutoffProfile.evalue
+      (gradFun (h z.1) (fun y => Calculus.Cutoff.Profile.evalue
         ((a : ℝ≥0∞) * riemannianEDistOf g o y)) z.2)) =
       (fun z : P × M => v z * (h z.1).inner z.2
         (gradFun (h z.1) (u z.1) z.2)
-        (gradFun (h z.1) (fun y => CutoffProfile.evalue
+        (gradFun (h z.1) (fun y => Calculus.Cutoff.Profile.evalue
           ((a : ℝ≥0∞) * riemannianEDistOf g o y)) z.2)) := by
     funext z
     simp only [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
@@ -157,13 +157,13 @@ theorem integrable_mul_inner_grad_distance_cutoff
         C * (1 + (riemannianEDistOf g o z.2).toReal) * u z.1 z.2) :
     Integrable (fun z : P × M => v z * (h z.1).inner z.2
       (gradFun (h z.1) (u z.1) z.2)
-      (gradFun (h z.1) (fun y => CutoffProfile.evalue
+      (gradFun (h z.1) (fun y => Calculus.Cutoff.Profile.evalue
         ((a : ℝ≥0∞) * riemannianEDistOf g o y)) z.2)) μ := by
   let V : ∀ z : P × M, TangentSpace I z.2 := fun z => v z • gradFun (h z.1) (u z.1) z.2
   have hV : ∀ᵐ z ∂μ, Real.sqrt ((h z.1).inner z.2 (V z) (V z)) ≤
       C * (1 + (riemannianEDistOf g o z.2).toReal) * (|v z| * u z.1 z.2) := by
     filter_upwards [hgrad] with z hz
-    rw [sqrt_inner_smul]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul]
     calc
       _ ≤ |v z| * (C * (1 + (riemannianEDistOf g o z.2).toReal) * u z.1 z.2) :=
         mul_le_mul_of_nonneg_left hz (abs_nonneg _)
@@ -190,13 +190,13 @@ theorem tendsto_integral_abs_mul_inner_grad_distance_cutoff
         C * (1 + (riemannianEDistOf g o z.2).toReal) * u z.1 z.2) :
     Tendsto (fun i => ∫ z : P × M, |v z * (h z.1).inner z.2
       (gradFun (h z.1) (u z.1) z.2)
-      (gradFun (h z.1) (fun y => CutoffProfile.evalue
+      (gradFun (h z.1) (fun y => Calculus.Cutoff.Profile.evalue
         ((a i : ℝ≥0∞) * riemannianEDistOf g o y)) z.2)| ∂μ) l (𝓝 0) := by
   let V : ∀ z : P × M, TangentSpace I z.2 := fun z => v z • gradFun (h z.1) (u z.1) z.2
   have hV : ∀ᵐ z ∂μ, Real.sqrt ((h z.1).inner z.2 (V z) (V z)) ≤
       C * (1 + (riemannianEDistOf g o z.2).toReal) * (|v z| * u z.1 z.2) := by
     filter_upwards [hgrad] with z hz
-    rw [sqrt_inner_smul]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul]
     calc
       _ ≤ |v z| * (C * (1 + (riemannianEDistOf g o z.2).toReal) * u z.1 z.2) :=
         mul_le_mul_of_nonneg_left hz (abs_nonneg _)

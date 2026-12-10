@@ -16,21 +16,21 @@ open scoped Manifold ContDiff Bundle ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Geodesic (IsGeodesic HasGeodesicEquationAt)
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Geometry.Geodesic.Equation (IsGeodesic HasGeodesicEquationAt)
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 open AsymptoticRays (rayTo)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-local notation "B₃" => HyperbolicBoundary.BoundaryH 3
+local notation "B₃" => LorentzModel.Boundary.BoundaryH 3
 
 private theorem periodic_projected_half_ray {M : Type*} [TopologicalSpace M]
-    (F : C(H₃, M)) (y : H₃) (ξ : B₃) (a : ProjectiveOrthogonalGroup.PO 3 1) (τ : ℝ)
-    (hshift : ∀ t : ℝ, (DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul a
+    (F : C(H₃, M)) (y : H₃) (ξ : B₃) (a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) (τ : ℝ)
+    (hshift : ∀ t : ℝ, (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.poMulAction (by decide)).smul a
       (rayTo y ξ t) = rayTo y ξ (t + τ))
-    (hproj : ∀ z : H₃, F ((DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul a z) = F z) :
+    (hproj : ∀ z : H₃, F ((DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.poMulAction (by decide)).smul a z) = F z) :
     Function.Periodic (fun t => F (rayTo y ξ (t / 2))) (2 * |τ|) := by
   have hperiod : Function.Periodic (fun t => F (rayTo y ξ t)) τ := by
     intro t
@@ -75,8 +75,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem projection_projective_smul
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -105,11 +105,11 @@ private theorem projection_projective_smul
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       ∀ (b : σ.range) (z : H₃),
         normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
-          ((DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul
-            (b : ProjectiveOrthogonalGroup.PO 3 1) z) =
+          ((DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.poMulAction (by decide)).smul
+            (b : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) z) =
         normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i z := by
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -135,11 +135,11 @@ private theorem projection_projective_smul
   intro i b z
   let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
   obtain ⟨δ, hδ⟩ := b.property
   have hJ := Hyperboloid.projectiveOrthogonalGroupEquiv_smul 2 (ρ δ) z
   change Hyperboloid.hUpperIsometryEquiv 3
-    ((DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul (σ δ) z) =
+    ((DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.poMulAction (by decide)).smul (σ δ) z) =
       ρ δ (Hyperboloid.hUpperIsometryEquiv 3 z) at hJ
   rw [hδ] at hJ
   let e := normalizedUniversalCoverIsometryEquiv g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
@@ -147,8 +147,8 @@ private theorem projection_projective_smul
     (proj_normalizedUniversalCoverDeckRepresentation
       g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i δ (Hyperboloid.hUpperIsometryEquiv 3 z))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_periodic_geodesic_of_mem_axial_thinRegion
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -177,18 +177,18 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
       let Γ := ((Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ).range
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ).range
       ∀ (ξ η : B₃) (hne : ξ ≠ η) (y : H₃) (r : ℝ),
-        y ∈ AxisGeometry.axis ξ η → y ∈ OrbifoldThinRegions.thinRegion (by decide) Γ r {ξ, η} →
+        y ∈ LorentzModel.Geodesic.axis ξ η → y ∈ LorentzModel.Orbifolds.thinRegion (by decide) Γ r {ξ, η} →
         ∃ (a : Γ) (τ : ℝ) (γ : C(ℝ, M)),
           a ≠ 1 ∧ a ^ 2 ≠ 1 ∧
-          dist ((DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul
-            (a : ProjectiveOrthogonalGroup.PO 3 1) y) y ≤ r ∧
-          τ = Real.log (BusemannCocycle.poConfFactor (by decide)
-            ((a : ProjectiveOrthogonalGroup.PO 3 1) ^ 2) ξ) ∧
+          dist ((DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.poMulAction (by decide)).smul
+            (a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) y) y ≤ r ∧
+          τ = Real.log (LorentzModel.Busemann.poConfFactor (by decide)
+            ((a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) ^ 2) ξ) ∧
           τ ≠ 0 ∧ 0 < 2 * |τ| ∧ 2 * |τ| ≤ 4 * r ∧
-          (∀ t : ℝ, (DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul
-            ((a : ProjectiveOrthogonalGroup.PO 3 1) ^ 2) (rayTo y ξ t) = rayTo y ξ (t + τ)) ∧
+          (∀ t : ℝ, (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.poMulAction (by decide)).smul
+            ((a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) ^ 2) (rayTo y ξ t) = rayTo y ξ (t + τ)) ∧
           (∀ t : ℝ, γ t = normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero
             x₀ hsec i (rayTo y ξ (t / 2))) ∧
           γ 0 = normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i y ∧
@@ -221,10 +221,10 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
   intro i ξ η hne y r hy hthin
   let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let Φ := Hyperboloid.projectiveOrthogonalGroupEquiv 2
-  let σ := (Φ : (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+  let σ := (Φ : (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
   let Γ := σ.range
   let F := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
-  let := EquivariantMap.subAction (by decide : 1 ≤ 3) Γ
+  let := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) Γ
   have hfree : IsCancelSMul Γ H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
       g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
@@ -232,7 +232,7 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
     (projective_range_normalizedUniversalCoverDeckRepresentation_isOfFinOrder_iff_eq_one
       g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i a).mp ha
   obtain ⟨a, τ, ha, ha2, hshort, hτeq, hτ, hτbound, hshift⟩ :=
-    AxisGeometry.exists_short_shift_sq_of_mem_axial_thinRegion
+    LorentzModel.Geodesic.exists_short_shift_sq_of_mem_axial_thinRegion
       (by decide) Γ ξ η hne hy hthin htorsion hfree
   obtain ⟨hsmooth, hgeo, hunit⟩ :=
     normalizedUniversalCoverProjection_rayTo_half_unit_geodesic g hg x₀ hsec i y ξ
@@ -242,12 +242,12 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
     rw [zero_div, AsymptoticRays.rayTo_zero]
   have hproj := projection_projective_smul g hg x₀ hsec i
   have hproj_sq (z : H₃) :
-      F ((DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul
-        ((a : ProjectiveOrthogonalGroup.PO 3 1) ^ 2) z) = F z := by
+      F ((DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.poMulAction (by decide)).smul
+        ((a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) ^ 2) z) = F z := by
     have h := hproj (a ^ 2) z
     simpa only [Subgroup.coe_pow] using h
   have hγperiod : Function.Periodic γ (2 * |τ|) :=
-    periodic_projected_half_ray F y ξ ((a : ProjectiveOrthogonalGroup.PO 3 1) ^ 2) τ hshift hproj_sq
+    periodic_projected_half_ray F y ξ ((a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) ^ 2) τ hshift hproj_sq
   have hTpos : 0 < 2 * |τ| := mul_pos two_pos (abs_pos.mpr hτ)
   have hTbound : 2 * |τ| ≤ 4 * r := by
     calc

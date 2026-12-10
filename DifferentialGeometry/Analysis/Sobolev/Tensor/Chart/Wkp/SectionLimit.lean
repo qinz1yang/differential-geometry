@@ -5,12 +5,11 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -18,10 +17,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 private theorem component_le_chart_sum {A B C : Type*} [Fintype B] [Fintype C]
     (f : A → B → C → ℝ≥0∞) (a : A) (b : B) (c : C) :
@@ -213,7 +212,7 @@ noncomputable def secCompRep
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  compactRep (chartImagePOUTsupport (I := I) (M := M) α)
+  compactRep (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
     (secCompLimit (I := I) (M := M) r s k hp u
       h_cauchy α Idx Jdx)
 
@@ -260,7 +259,7 @@ theorem secModelLimit_proj
       secCompRep (I := I) (M := M) r s k hp u h_cauchy α i j y)
     (i₀ := Idx) (j₀ := Jdx)
     (fun i' j' =>
-      tensorChartComponentProjection_basisElement (E := E) r s Idx i' Jdx j')
+      DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentProjection_basisElement (E := E) r s Idx i' Jdx j')
 
 noncomputable def secModelPull (r s : ℕ) (α : M)
     (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →

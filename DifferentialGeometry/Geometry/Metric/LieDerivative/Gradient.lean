@@ -10,14 +10,14 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric)
-open DifferentialGeometry.RicciFlow.Pullback (cartan_formula_for_lie_deriv_metric)
+open DifferentialGeometry.Geometry.Metric.LieDerivative (lieDerivMetric)
+open DifferentialGeometry.Geometry.Metric.LieDerivative (cartan_formula_for_lie_deriv_metric)
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -46,4 +46,4 @@ theorem lieDerivMetric_gradFun_eq_two_hessFun
     hessFun_symm_of_boundaryless (I := I) g f.contMDiff x w v]
   ring
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric.LieDerivative

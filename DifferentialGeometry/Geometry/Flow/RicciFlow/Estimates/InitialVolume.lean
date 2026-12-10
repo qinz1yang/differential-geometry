@@ -9,8 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -24,22 +23,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_uniform_initial_ball_volume_lower_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ τ ρ κ : ℝ, 0 < τ ∧ 0 < ρ ∧ 0 < κ ∧
-      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
         S.metric 0 = g → ∀ {T : ℝ},
         Icc 0 T ⊆ D.carrier → Ioo 0 T ⊆ D.regular →
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-            (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+            (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
               (S.metric p.1) x₀ p.2 i j)
             (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
         ∀ t ∈ Icc (0 : ℝ) T, t ≤ τ → ∀ x : M,
           ∀ r : ℝ, 0 < r → r ≤ ρ →
             ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-              riemannianVolumeMeasure (I := I) (M := M) (S.metric t)
+              Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric t)
                 (riemannianBallOf (S.metric t) x r) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨ρ, κ₀, hρ, hκ₀, hvolume⟩ :=
-    Geometry.Riemannian.VolumeComparison.exists_uniform_small_ball_volume_lower_bound g
+    DifferentialGeometry.Geometry.Comparison.Volume.exists_uniform_small_ball_volume_lower_bound g
   by_cases hdim : Module.finrank ℝ E = 0
   · let _ : Subsingleton E := (Module.finrank_eq_zero_iff_of_free ℝ E).mp hdim
     have heq (h : SmoothRiemannianMetric I M) : h = g := by
@@ -69,7 +68,7 @@ theorem exists_uniform_initial_ball_volume_lower_bound
   have hreg : Ioo (0 : ℝ) t ⊆ D.regular :=
     (Ioo_subset_Ioo_right ht.2).trans hregular
   have hRm := curvature_bound_from_initial_compact t ht.1 K htτ D S hS
-    hslab hreg (fun x₀ i j => (hgram x₀ i j).mono (prod_mono hsub subset_rfl))
+    hslab hreg (fun x₀ i j => (hgram x₀ i j).mono (_root_.Set.prod_mono hsub subset_rfl))
     (fun y => by rw [hinit]; exact hcurv y)
   have hvol := riemannianVolumeMeasure_ball_ge_of_initial_volume_ratio_and_curvature_bound
     S hS ht.1 hB hslab hreg hRm

@@ -13,13 +13,13 @@ noncomputable section
 
 open Asymptotics Bundle Filter Manifold MeasureTheory Set
 open scoped Topology ContDiff Manifold NNReal ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -204,16 +204,16 @@ theorem tendsto_intrinsicRightDerivative_of_right_velocity
   apply h.congr'
   exact Eventually.of_forall fun t => by dsimp only [η]; ring
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -221,8 +221,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -234,8 +234,8 @@ theorem exists_lipschitzOnWith_intrinsicFiber
       LipschitzOnWith K (fun v : E => expMapIntrinsic g hEnorm p
         (show TangentSpace I p from v)) (Metric.ball 0 r) := by
   let e : E → M := fun v => expMapIntrinsic g hEnorm p (show TangentSpace I p from v)
-  have he : ContMDiff 𝓘(ℝ, E) I ∞ e := intrinsicFiber_smooth g hEnorm p
-  have he0 : e 0 = p := expMapIntrinsic_zero g hEnorm p
+  have he : ContMDiff 𝓘(ℝ, E) I ∞ e := Exponential.Intrinsic.intrinsicFiber_smooth g hEnorm p
+  have he0 : e 0 = p := Exponential.expMapIntrinsic_zero g hEnorm p
   have hc : ContMDiffAt I 𝓘(ℝ, E) 1 (extChartAt I p) (e 0) := by
     rw [he0]
     exact contMDiffAt_extChartAt (I := I) (x := p)
@@ -308,6 +308,6 @@ theorem tendsto_intrinsicRightDerivative_exp_sequence
   apply hsum.congr'
   exact Eventually.of_forall fun i => by dsimp only [e]; ring
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

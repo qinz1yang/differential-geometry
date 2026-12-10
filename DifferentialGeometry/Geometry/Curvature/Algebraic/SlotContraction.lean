@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 theorem compNormSqMulti_le_card {Idx : Type*} [Fintype Idx] {r : ℕ}
@@ -30,7 +30,7 @@ theorem correction_sum_swap_reindex {E : Type*} [NormedAddCommGroup E] [NormedSp
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {x₀ : M}
-    (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 6 x₀)
+    (α : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 6 x₀)
     (S : Fin 6 → TangentSpace I x₀) (D : Fin 6 → TangentSpace I x₀) :
     (∑ q : Fin 6,
         α (Function.update (fun r : Fin 6 => S (Equiv.swap (0 : Fin 6) 1 r)) q
@@ -63,7 +63,7 @@ theorem reaction_contract_le {k : ℕ} {Idx : Type*} [Fintype Idx]
     (hresid : ∀ m : Fin (4 + k) → Idx, |resid m| ≤
         Cres * ∑ j ∈ Finset.range (k + 1), Real.sqrt (w j) * Real.sqrt (w (k - j))) :
     |2 * ∑ m : Fin (4 + k) → Idx,
-      level m * (covariantEndomorphismActionArray ric level m + resid m)|
+      level m * (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismActionArray ric level m + resid m)|
       ≤ ∑ j ∈ Finset.range (k + 1),
           (2 * Real.sqrt ((Fintype.card (Fin (4 + k) → Idx) : Real)) *
             (((4 + k : ℕ) : Real) * (Fintype.card Idx : Real) ^ 2 + Cres)) *
@@ -81,10 +81,10 @@ theorem reaction_contract_le {k : ℕ} {Idx : Type*} [Fintype Idx]
   have hBr0 : 0 ≤ Br := by rw [hBr]; positivity
   have hBres0 : 0 ≤ Bres := by rw [hBres]; positivity
   have hcomb : ∀ m : Fin (4 + k) → Idx,
-      |covariantEndomorphismActionArray ric level m + resid m| ≤ Br + Bres := by
+      |DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismActionArray ric level m + resid m| ≤ Br + Bres := by
     intro m
     refine le_trans (abs_add_le _ _) (add_le_add ?_ (hresid m))
-    refine le_trans (abs_covariantEndomorphismActionArray_le ric level (card * Real.sqrt (w 0))
+    refine le_trans (DifferentialGeometry.Geometry.Metric.QuadraticBounds.abs_covariantEndomorphismActionArray_le ric level (card * Real.sqrt (w 0))
       (mul_nonneg hcard0 (Real.sqrt_nonneg _)) hRic m) ?_
     have hsq : Real.sqrt (compNormSqMulti level) ≤ Real.sqrt (w k) := Real.sqrt_le_sqrt hlevel
     calc ((4 + k : ℕ) : Real) * card * (card * Real.sqrt (w 0)) *
@@ -94,27 +94,27 @@ theorem reaction_contract_le {k : ℕ} {Idx : Type*} [Fintype Idx]
       _ = Br := by rw [hBr]; ring
   have hcombnorm :
       compNormSqMulti (fun m : Fin (4 + k) → Idx =>
-        covariantEndomorphismActionArray ric level m + resid m)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismActionArray ric level m + resid m)
         ≤ Ncard * (Br + Bres) ^ 2 :=
     compNormSqMulti_le_card _ (Br + Bres) hcomb
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ level
-    (fun m : Fin (4 + k) → Idx => covariantEndomorphismActionArray ric level m + resid m)
+    (fun m : Fin (4 + k) → Idx => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismActionArray ric level m + resid m)
   have hAbs : |∑ m : Fin (4 + k) → Idx,
-      level m * (covariantEndomorphismActionArray ric level m + resid m)|
+      level m * (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismActionArray ric level m + resid m)|
       ≤ Real.sqrt (compNormSqMulti level) *
           Real.sqrt (compNormSqMulti
             (fun m : Fin (4 + k) → Idx =>
-              covariantEndomorphismActionArray ric level m + resid m)) := by
+              DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismActionArray ric level m + resid m)) := by
     rw [← Real.sqrt_sq_eq_abs, ← Real.sqrt_mul (compNormSqMulti_nonneg _)]
     exact Real.sqrt_le_sqrt hcs
   have hsqcomb : Real.sqrt (compNormSqMulti
-        (fun m : Fin (4 + k) → Idx => covariantEndomorphismActionArray ric level m + resid m))
+        (fun m : Fin (4 + k) → Idx => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismActionArray ric level m + resid m))
       ≤ Real.sqrt Ncard * (Br + Bres) := by
     refine le_trans (Real.sqrt_le_sqrt hcombnorm) ?_
     rw [Real.sqrt_mul hNcard0, Real.sqrt_sq (by positivity)]
   have hsqlevel : Real.sqrt (compNormSqMulti level) ≤ Real.sqrt (w k) := Real.sqrt_le_sqrt hlevel
   have hmain : |2 * ∑ m : Fin (4 + k) → Idx,
-      level m * (covariantEndomorphismActionArray ric level m + resid m)|
+      level m * (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismActionArray ric level m + resid m)|
       ≤ 2 * (Real.sqrt (w k) * (Real.sqrt Ncard * (Br + Bres))) := by
     rw [abs_mul, abs_two]
     refine mul_le_mul_of_nonneg_left ?_ (by norm_num)

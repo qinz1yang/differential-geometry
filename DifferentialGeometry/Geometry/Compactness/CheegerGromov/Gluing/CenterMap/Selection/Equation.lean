@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Par
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,17 +13,16 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection
 
-open Bundle _root_.Manifold Set TopologicalSpace
+
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -33,11 +31,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 def HasHatCenterOfMassEquationSolution
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -73,11 +71,11 @@ def HasHatCenterOfMassEquationSolution
       letI : EMetricSpace (X.obj (L.φ n)).M :=
         (X.obj (L.φ n)).emetricSpace (I := I)
       letI : CompleteSpace (X.obj (L.φ n)).M :=
-        MetricComplete.complete (I := I) (X.obj (L.φ n))
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
           (hcomplete.complete (L.φ n))
       letI : MetricSpace (X.obj (L.φ n)).M :=
         HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
-      CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric mu points join x rad) : Prop :=
+      CenterOfMass.CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric mu points join x rad) : Prop :=
   letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
   letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -103,38 +101,38 @@ def HasHatCenterOfMassEquationSolution
   letI : EMetricSpace (X.obj (L.φ n)).M :=
     (X.obj (L.φ n)).emetricSpace (I := I)
   letI : CompleteSpace (X.obj (L.φ n)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ n))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
       (hcomplete.complete (L.φ n))
   letI : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
   ∃ gamma : LiveSlot L pb r,
     ∃ (hq : 0 < q gamma)
         (e : OpenPartialHomeomorph (E × E) (E × E))
-        (he : IsNormalDiag (I := I) (X.obj (L.φ n))
+        (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj (L.φ n))
           (hcomplete.complete (L.φ n))
           (seqCenterD hd P L n (gamma.1 : Nat)) (q gamma) (δ gamma) e),
-      NormalDiagFence (I := I) (X.obj (L.φ n))
+      NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj (L.φ n))
           (seqCenterD hd P L n (gamma.1 : Nat)) (q gamma) e ∧
         let x0 := seqCenterD hd P L n (gamma.1 : Nat)
-        let B := IsNormalDiag.toBranch (I := I) (X.obj (L.φ n))
+        let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj (L.φ n))
           (hcomplete.complete (L.φ n)) x0 hq he
-        let c := centerOfMass (I := I) (X.obj (L.φ n)).metric
+        let c := CenterOfMass.centerOfMass (I := I) (X.obj (L.φ n)).metric
           mu points join x rad hcm
         let xi : Fin (pb.A r) → E := fun i =>
           NormalCoordinates.normalChartAt
             (I := I) (X.obj (L.φ n)).metric x0 (points i)
-        normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
-          (normal_enorm (I := I) (X.obj (L.φ n))) x0 B
+        CenterOfMass.normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
+          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ n))) x0 B
           (NormalCoordinates.normalChartAt
             (I := I) (X.obj (L.φ n)).metric x0 c)
           (mu, xi) = 0
 
 def HasHatStrictCenterOfMassSolutionAt
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -171,11 +169,11 @@ def HasHatStrictCenterOfMassSolutionAt
       letI : EMetricSpace (X.obj (L.φ n)).M :=
         (X.obj (L.φ n)).emetricSpace (I := I)
       letI : CompleteSpace (X.obj (L.φ n)).M :=
-        MetricComplete.complete (I := I) (X.obj (L.φ n))
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
           (hcomplete.complete (L.φ n))
       letI : MetricSpace (X.obj (L.φ n)).M :=
         HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
-      CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric mu points join x rad) : Prop :=
+      CenterOfMass.CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric mu points join x rad) : Prop :=
   letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
   letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -201,21 +199,21 @@ def HasHatStrictCenterOfMassSolutionAt
   letI : EMetricSpace (X.obj (L.φ n)).M :=
     (X.obj (L.φ n)).emetricSpace (I := I)
   letI : CompleteSpace (X.obj (L.φ n)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ n))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
       (hcomplete.complete (L.φ n))
   letI : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
   ∃ (hq : 0 < q alpha)
         (e : OpenPartialHomeomorph (E × E) (E × E))
-        (he : IsNormalDiag (I := I) (X.obj (L.φ n))
+        (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj (L.φ n))
           (hcomplete.complete (L.φ n))
           (seqCenterD hd P L n (alpha.1 : Nat)) (q alpha) (δ alpha) e),
-      NormalDiagFence (I := I) (X.obj (L.φ n))
+      NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj (L.φ n))
           (seqCenterD hd P L n (alpha.1 : Nat)) (q alpha) e ∧
         let x0 := seqCenterD hd P L n (alpha.1 : Nat)
-        let B := IsNormalDiag.toBranch (I := I) (X.obj (L.φ n))
+        let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj (L.φ n))
           (hcomplete.complete (L.φ n)) x0 hq he
-        let c := centerOfMass (I := I) (X.obj (L.φ n)).metric
+        let c := CenterOfMass.centerOfMass (I := I) (X.obj (L.φ n)).metric
           mu points join x rad hcm
         let z := NormalCoordinates.normalChartAt
           (I := I) (X.obj (L.φ n)).metric x0 c
@@ -225,14 +223,14 @@ def HasHatStrictCenterOfMassSolutionAt
         c ∈ (NormalCoordinates.normalChartAt
             (I := I) (X.obj (L.φ n)).metric x0).source ∧
           (∀ i, (z, xi i) ∈ e.target) ∧
-            z ∈ normalBall (I := I) (X.obj (L.φ n)) x0 ∧
-            normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
-                (normal_enorm (I := I) (X.obj (L.φ n))) x0 B
+            z ∈ NormalCoordinates.Metric.normalBall (I := I) (X.obj (L.φ n)) x0 ∧
+            CenterOfMass.normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
+                (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ n))) x0 B
                 z (mu, xi) = 0 ∧
               ∃ Lcm : E ≃L[Real] E,
                 HasFDerivAt
-                    (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
-                      (normal_enorm (I := I) (X.obj (L.φ n))) x0 B
+                    (fun u : E => CenterOfMass.normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
+                      (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ n))) x0 B
                       u (mu, xi))
                     (Lcm : E →L[Real] E) z ∧
                   ∃ (f : ((Fin (pb.A r) → Real) × (Fin (pb.A r) → E)) → E)
@@ -240,21 +238,21 @@ def HasHatStrictCenterOfMassSolutionAt
                         (Fin (pb.A r) → E)) →L[Real] E),
                     f (mu, xi) = z ∧ HasStrictFDerivAt f Df (mu, xi) ∧
                       (∀ᶠ params in nhds (mu, xi),
-                        normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
-                          (normal_enorm (I := I) (X.obj (L.φ n))) x0 B
+                        CenterOfMass.normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
+                          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ n))) x0 B
                           (f params) params = 0) ∧
                       (∀ᶠ zp in nhds (z, (mu, xi)),
-                        normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
-                            (normal_enorm (I := I) (X.obj (L.φ n))) x0 B
+                        CenterOfMass.normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ n)).metric
+                            (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ n))) x0 B
                           zp.1 zp.2 = 0 →
                           zp.1 = f zp.2)
 
 def HasHatStrictCenterOfMassSolution
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -290,30 +288,30 @@ def HasHatStrictCenterOfMassSolution
       letI : EMetricSpace (X.obj (L.φ n)).M :=
         (X.obj (L.φ n)).emetricSpace (I := I)
       letI : CompleteSpace (X.obj (L.φ n)).M :=
-        MetricComplete.complete (I := I) (X.obj (L.φ n))
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
           (hcomplete.complete (L.φ n))
       letI : MetricSpace (X.obj (L.φ n)).M :=
         HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
-      CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric mu points join x rad) : Prop :=
+      CenterOfMass.CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric mu points join x rad) : Prop :=
   ∃ alpha : LiveSlot L pb r,
     HasHatStrictCenterOfMassSolutionAt (I := I) hd P L pb r n hcomplete hconn q δ alpha
       mu points join x rad hcm
 
 theorem exists_hat_center_of_mass_tail
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (hprof : NormalRadiusProfile hd hb)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (hprof : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
     (hre : hd.RealizesDistance)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
     ∃ aMin : Real, 0 < aMin ∧
       ∀ {D : Real} (_hD : 0 < D)
         (_hphys : 8 * Real.exp hd.C < aMin * D)
-        (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-        (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real),
+        (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+        (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real),
         ∃ q : LiveSlot L pb r → NNReal,
           ∃ δ : LiveSlot L pb r → Real,
             (∀ gamma : LiveSlot L pb r,
@@ -351,15 +349,15 @@ theorem exists_hat_center_of_mass_tail
               letI : EMetricSpace (X.obj (L.φ n)).M :=
                 (X.obj (L.φ n)).emetricSpace (I := I)
               letI : CompleteSpace (X.obj (L.φ n)).M :=
-                MetricComplete.complete (I := I) (X.obj (L.φ n))
+                CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
                   (hcomplete.complete (L.φ n))
               letI : MetricSpace (X.obj (L.φ n)).M :=
                 HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
               (∀ gamma : Fin (pb.A r), ∀ c : (X.obj (L.φ n)).M,
-                seqCenter hd D P (L.φ n) (gamma : Nat) = some c →
+                Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ n) (gamma : Nat) = some c →
                   c = seqCenterD hd P L n (gamma : Nat) ∧
                     4 * L.lamInf (gamma : Nat) <
-                      metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c) ∧
+                      Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c) ∧
               ∀ (rho :
                   letI : TopologicalSpace (X.obj (L.φ n)).M :=
                     (X.obj (L.φ n)).topology
@@ -385,7 +383,7 @@ theorem exists_hat_center_of_mass_tail
                   letI : T2Space (X.obj (L.φ n)).M := (X.obj (L.φ n)).t2
                   letI : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
                   rho.IsSubordinate (fun gamma : Fin (pb.A r) =>
-                    (NetLimitData.hatBall (I := I) (X := X) hd D P L pb r n gamma :
+                    (Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) hd D P L pb r n gamma :
                       Set (X.obj (L.φ n)).M)))
                 (pointsSeq : Nat → Nat → (X.obj (L.φ n)).M → Fin (pb.A r) →
                   (X.obj (L.φ n)).M)
@@ -417,14 +415,14 @@ theorem exists_hat_center_of_mass_tail
                   letI : EMetricSpace (X.obj (L.φ n)).M :=
                     (X.obj (L.φ n)).emetricSpace (I := I)
                   letI : CompleteSpace (X.obj (L.φ n)).M :=
-                    MetricComplete.complete (I := I) (X.obj (L.φ n))
+                    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
                       (hcomplete.complete (L.φ n))
                   letI : MetricSpace (X.obj (L.φ n)).M :=
                     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
                   ∀ gamma : Fin (pb.A r), ∀ eps : Real, eps > 0 → ∃ N : Nat,
                     ∀ a ≥ N, ∀ b ≥ N, ∀ x : (X.obj (L.φ n)).M,
-                      x ∈ NetLimitData.hatSourceBall (I := I) hd P L r n →
-                        x ∈ (NetLimitData.hatBall
+                      x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) hd P L r n →
+                        x ∈ (Covering.GoodCovering.Sequence.NetLimitData.hatBall
                           (I := I) (X := X) hd D P L pb r n gamma :
                             Set (X.obj (L.φ n)).M) →
                           dist x (pointsSeq a b x gamma) < eps),
@@ -455,53 +453,53 @@ theorem exists_hat_center_of_mass_tail
                   letI : EMetricSpace (X.obj (L.φ n)).M :=
                     (X.obj (L.φ n)).emetricSpace (I := I)
                   letI : CompleteSpace (X.obj (L.φ n)).M :=
-                    MetricComplete.complete (I := I) (X.obj (L.φ n))
+                    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
                       (hcomplete.complete (L.φ n))
                   letI : MetricSpace (X.obj (L.φ n)).M :=
                     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
                   ∃ radSeq : Nat → Nat → (X.obj (L.φ n)).M → Real,
                     (∀ a b x,
-                      x ∈ NetLimitData.hatSourceBall (I := I) hd P L r n →
+                      x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) hd P L r n →
                         0 < radSeq a b x) ∧
                     (∀ a b x,
-                      x ∈ NetLimitData.hatSourceBall (I := I) hd P L r n →
+                      x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) hd P L r n →
                         ∀ gamma : Fin (pb.A r), rho gamma x ≠ 0 →
                           dist x (pointsSeq a b x gamma) < radSeq a b x) ∧
                     (∀ eps : Real, eps > 0 → ∃ N : Nat,
                       ∀ a ≥ N, ∀ b ≥ N, ∀ x : (X.obj (L.φ n)).M,
-                        x ∈ NetLimitData.hatSourceBall (I := I) hd P L r n →
+                        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) hd P L r n →
                           radSeq a b x < eps) ∧
                     ∃ N : Nat, ∀ a ≥ N, ∀ b ≥ N,
                       ∀ x : (X.obj (L.φ n)).M,
-                        x ∈ NetLimitData.hatSourceBall (I := I) hd P L r n →
+                        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) hd P L r n →
                           ∀ (join : (X.obj (L.φ n)).M → (X.obj (L.φ n)).M →
                             Real → (X.obj (L.φ n)).M),
-                            StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
-                              (centerAverage.activeFill
+                            CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+                              (CenterOfMass.Average.centerAverage.activeFill
                                 (fun y gamma ↦ rho gamma y) (pointsSeq a b)
                                 (fun y ↦ y) x)
                               join x (radSeq a b x) →
-                              ∃ hcm : CenterOfMassConditions (I := I)
+                              ∃ hcm : CenterOfMass.CenterOfMassConditions (I := I)
                                 (X.obj (L.φ n)).metric (fun gamma ↦ rho gamma x)
-                                (centerAverage.activeFill
+                                (CenterOfMass.Average.centerAverage.activeFill
                                   (fun y gamma ↦ rho gamma y) (pointsSeq a b)
                                   (fun y ↦ y) x)
                                 join x (radSeq a b x),
                                 HasHatCenterOfMassEquationSolution (I := I) hd P L pb r n hcomplete hconn
                                   q δ (fun gamma ↦ rho gamma x)
-                                  (centerAverage.activeFill
+                                  (CenterOfMass.Average.centerAverage.activeFill
                                     (fun y gamma ↦ rho gamma y) (pointsSeq a b)
                                     (fun y ↦ y) x)
                                   join x (radSeq a b x) hcm := by
   classical
   obtain ⟨aMin, haMin, hmin⟩ :=
-    exists_slot_min (I := I) hprof hre hcomplete hconn
+    CenterOfMass.Construction.exists_slot_min (I := I) hprof hre hcomplete hconn
   refine ⟨aMin, haMin, ?_⟩
   intro D _hD _hphys P L pb r
   obtain ⟨q, δ, hqdata, _hqWide, _hqAcc, _herr, _hinvErr, _hquarter,
       hbranch⟩ := hmin P L pb r
   refine ⟨q, δ, hqdata, ?_⟩
-  filter_upwards [hbranch, aliveSlots_tail hd P L pb r] with n hn hstable
+  filter_upwards [hbranch, Gluing.Source.aliveSlots_tail hd P L pb r] with n hn hstable
   let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   let : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
   let : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -527,7 +525,7 @@ theorem exists_hat_center_of_mass_tail
   let : EMetricSpace (X.obj (L.φ n)).M :=
     (X.obj (L.φ n)).emetricSpace (I := I)
   let : CompleteSpace (X.obj (L.φ n)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ n))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
       (hcomplete.complete (L.φ n))
   let : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
@@ -541,53 +539,53 @@ theorem exists_hat_center_of_mass_tail
     refine ⟨hcD, ?_⟩
     have hfloor := (hn gammaLive).2.2
     rw [hcD]
-    exact (lamInf_lt_halfMin hd _hD _hphys P L (gamma : Nat)).trans_le
+    exact (Gluing.Source.lamInf_lt_halfMin hd _hD _hphys P L (gamma : Nat)).trans_le
       (by simpa only [gammaLive] using hfloor)
   · intro rho _hrho pointsSeq _hpts
     obtain ⟨radSeq, hpos, hactive, htail⟩ :=
-      NetLimitData.exists_hat_radius (I := I) hd P L pb r n rho _hrho pointsSeq
+      Covering.GoodCovering.Sequence.NetLimitData.exists_hat_radius (I := I) hd P L pb r n rho _hrho pointsSeq
         (hconn (L.φ n)) _hpts
     refine ⟨radSeq, hpos, hactive, htail, ?_⟩
-    obtain ⟨N, hN⟩ := eventually_cage_radius_bound hd _hD haMin _hphys P L pb r n
-      (NetLimitData.hatSourceBall (I := I) hd P L r n) radSeq htail
+    obtain ⟨N, hN⟩ := Gluing.Source.eventually_cage_radius_bound hd _hD haMin _hphys P L pb r n
+      (Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) hd P L r n) radSeq htail
     refine ⟨N, ?_⟩
     intro a ha b hbN x hx join hstrict
     let weights : (X.obj (L.φ n)).M → Fin (pb.A r) → Real :=
       fun y gamma ↦ rho gamma y
-    let points := centerAverage.activeFill weights (pointsSeq a b) (fun y ↦ y) x
+    let points := CenterOfMass.Average.centerAverage.activeFill weights (pointsSeq a b) (fun y ↦ y) x
     let hcomplete' :=
-      NetLimitData.sourceComplete (I := I) hd P L n hcomplete
-    have hdata := NetLimitData.hatPOUDataTwo
+      Covering.GoodCovering.Sequence.NetLimitData.sourceComplete (I := I) hd P L n hcomplete
+    have hdata := Covering.GoodCovering.Sequence.NetLimitData.hatPOUDataTwo
       (I := I) hd P L pb r n rho _hrho hx
-    have hcm : CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
+    have hcm : CenterOfMass.CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
         (fun gamma ↦ rho gamma x) points join x (radSeq a b x) := by
       simpa only [weights, points] using
-        centerAverage.inputOfFillSelf (I := I)
+        CenterOfMass.Average.centerAverage.inputOfFillSelf (I := I)
           (g := (X.obj (L.φ n)).metric) (μ := weights)
           (points := pointsSeq a b) (join := join) (r := radSeq a b)
           (qstar := fun y ↦ y) x hcomplete' (hpos a b x hx)
           (hactive a b x hx) hdata.1.1 hdata.1.2.1 hstrict
     refine ⟨hcm, ?_⟩
-    have hout := exists_hat_center_of_mass_equation (I := I) hd P hre L pb r n hcomplete hconn
+    have hout := CenterOfMass.Construction.exists_hat_center_of_mass_equation (I := I) hd P hre L pb r n hcomplete hconn
       q δ hstable hqdata hn (fun gamma ↦ rho gamma x) points join x
       (radSeq a b x) hcm hdata.2 (hN a ha b hbN x hx)
     simpa only [HasHatCenterOfMassEquationSolution] using hout
 
 theorem exists_hat_center_of_mass_tail_support
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (hprof : NormalRadiusProfile hd hb)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (hprof : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
     (hre : hd.RealizesDistance)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
     ∃ aMin : Real, 0 < aMin ∧
       ∀ {D : Real} (hD : 0 < D)
         (hphys : 8 * Real.exp hd.C < aMin * D)
-        (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-        (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real),
+        (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+        (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real),
         ∃ q : LiveSlot L pb r → NNReal,
           ∃ δ : LiveSlot L pb r → Real,
             (∀ gamma : LiveSlot L pb r,
@@ -625,21 +623,21 @@ theorem exists_hat_center_of_mass_tail_support
               letI : EMetricSpace (X.obj (L.φ n)).M :=
                 (X.obj (L.φ n)).emetricSpace (I := I)
               letI : CompleteSpace (X.obj (L.φ n)).M :=
-                MetricComplete.complete (I := I) (X.obj (L.φ n))
+                CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
                   (hcomplete.complete (L.φ n))
               letI : MetricSpace (X.obj (L.φ n)).M :=
                 HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
               (∀ gamma : Fin (pb.A r), ∀ c : (X.obj (L.φ n)).M,
-                seqCenter hd D P (L.φ n) (gamma : Nat) = some c →
+                Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ n) (gamma : Nat) = some c →
                   c = seqCenterD hd P L n (gamma : Nat) ∧
                     4 * L.lamInf (gamma : Nat) <
-                      metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c) ∧
+                      Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c) ∧
               ∀ (alpha : LiveSlot L pb r)
                 (s : Set (X.obj (L.φ n)).M)
-                (hs : s ⊆ NetLimitData.hatBall (I := I) (X := X)
+                (hs : s ⊆ Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X)
                   hd D P L pb r n alpha.1)
                 (mu : (X.obj (L.φ n)).M → Fin (pb.A r) → Real)
-                (hmu : centerAverage.WeightDataOn s
+                (hmu : CenterOfMass.Average.centerAverage.WeightDataOn s
                   (fun _ : Fin (pb.A r) => Set.univ) mu)
                 (pointsSeq : Nat → Nat → (X.obj (L.φ n)).M →
                   Fin (pb.A r) → (X.obj (L.φ n)).M)
@@ -659,29 +657,29 @@ theorem exists_hat_center_of_mass_tail_support
                       ∀ x ∈ s,
                         ∀ join : (X.obj (L.φ n)).M →
                             (X.obj (L.φ n)).M → Real → (X.obj (L.φ n)).M,
-                          StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
-                            (centerAverage.activeFill mu (pointsSeq a b)
+                          CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+                            (CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b)
                               (fun y => y) x)
                             join x (radSeq a b x) →
-                          ∃ hcm : CenterOfMassConditions (I := I)
+                          ∃ hcm : CenterOfMass.CenterOfMassConditions (I := I)
                               (X.obj (L.φ n)).metric (mu x)
-                              (centerAverage.activeFill mu (pointsSeq a b)
+                              (CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b)
                                 (fun y => y) x)
                               join x (radSeq a b x),
                             HasHatStrictCenterOfMassSolutionAt (I := I) hd P L pb r n hcomplete hconn
                               q δ alpha (mu x)
-                              (centerAverage.activeFill mu (pointsSeq a b)
+                              (CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b)
                                 (fun y => y) x)
                               join x (radSeq a b x) hcm := by
   classical
   obtain ⟨aMin, haMin, hmin⟩ :=
-    exists_slot_min (I := I) hprof hre hcomplete hconn
+    CenterOfMass.Construction.exists_slot_min (I := I) hprof hre hcomplete hconn
   refine ⟨aMin, haMin, ?_⟩
   intro D hD hphys P L pb r
   obtain ⟨q, δ, hqdata, _hqWide, _hqAcc, _herr, _hinvErr, _hquarter,
       hbranch⟩ := hmin P L pb r
   refine ⟨q, δ, hqdata, ?_⟩
-  filter_upwards [hbranch, aliveSlots_tail hd P L pb r] with n hn hstable
+  filter_upwards [hbranch, Gluing.Source.aliveSlots_tail hd P L pb r] with n hn hstable
   let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   let : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
   let : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -707,7 +705,7 @@ theorem exists_hat_center_of_mass_tail_support
   let : EMetricSpace (X.obj (L.φ n)).M :=
     (X.obj (L.φ n)).emetricSpace (I := I)
   let : CompleteSpace (X.obj (L.φ n)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ n))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
       (hcomplete.complete (L.φ n))
   let : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
@@ -721,11 +719,11 @@ theorem exists_hat_center_of_mass_tail_support
     refine ⟨hcD, ?_⟩
     have hfloor := (hn gammaLive).2.2
     rw [hcD]
-    exact (lamInf_lt_halfMin hd hD hphys P L (gamma : Nat)).trans_le
+    exact (Gluing.Source.lamInf_lt_halfMin hd hD hphys P L (gamma : Nat)).trans_le
       (by simpa only [gammaLive] using hfloor)
   · intro alpha s hs mu hmu pointsSeq hpts
     obtain ⟨radSeq, hpos, hactive, htail⟩ :=
-      centerAverage.exists_active_radius
+      CenterOfMass.Average.centerAverage.exists_active_radius
         (s := s) (target := fun x => x)
         (μSeq := fun _ _ => mu) (pointsSeq := pointsSeq) hpts
     refine ⟨radSeq, ?_, ?_, htail, ?_⟩
@@ -733,35 +731,35 @@ theorem exists_hat_center_of_mass_tail_support
       exact hpos a b x
     · intro a b x hx gamma hne
       exact hactive a b x hx gamma hne
-    · obtain ⟨N, hN⟩ := eventually_cage_radius_bound hd hD haMin hphys P L pb r n
+    · obtain ⟨N, hN⟩ := Gluing.Source.eventually_cage_radius_bound hd hD haMin hphys P L pb r n
         s radSeq htail
       refine ⟨N, ?_⟩
       intro a ha b hbN x hx join hstrict
-      let points := centerAverage.activeFill mu (pointsSeq a b) (fun y => y) x
+      let points := CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b) (fun y => y) x
       let hcomplete' :=
-        NetLimitData.sourceComplete (I := I) hd P L n hcomplete
-      have hcm : CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
+        Covering.GoodCovering.Sequence.NetLimitData.sourceComplete (I := I) hd P L n hcomplete
+      have hcm : CenterOfMass.CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
           (mu x) points join x (radSeq a b x) := by
         simpa only [points] using
-          centerAverage.inputOfFillSelf (I := I)
+          CenterOfMass.Average.centerAverage.inputOfFillSelf (I := I)
             (g := (X.obj (L.φ n)).metric) (μ := mu)
             (points := pointsSeq a b) (join := join) (r := radSeq a b)
             (qstar := fun y => y) x hcomplete' (hpos a b x)
             (hactive a b x hx) (hmu.nonneg x hx) (hmu.pos x hx) hstrict
       refine ⟨hcm, ?_⟩
-      have hout := exists_hat_center_of_mass_solution_at (I := I) hd P hre L pb r n
+      have hout := CenterOfMass.Construction.exists_hat_center_of_mass_solution_at (I := I) hd P hre L pb r n
         hcomplete hconn q δ hqdata hn alpha (mu x) points join x
         (radSeq a b x) hcm (hmu.sum_one x hx) (hs hx)
         (hN a ha b hbN x hx alpha)
       simpa only [HasHatStrictCenterOfMassSolutionAt] using hout
 
 theorem exists_hat_center_of_mass_min
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (hprof : NormalRadiusProfile hd hb)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (hprof : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
     (hre : hd.RealizesDistance)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
@@ -772,8 +770,8 @@ theorem exists_hat_center_of_mass_min
     ∃ aMin : Real, 0 < aMin ∧
       ∀ {D : Real} (hD : 0 < D)
         (hphys : 8 * Real.exp hd.C < aMin * D)
-        (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-        (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real),
+        (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+        (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real),
         ∃ q : LiveSlot L pb r → NNReal,
           ∃ δ : LiveSlot L pb r → Real,
             (∀ gamma : LiveSlot L pb r,
@@ -788,13 +786,13 @@ theorem exists_hat_center_of_mass_min
               3 * hb.metricC 1 * (2 * (q gamma : Real)) ^ 2 ≤
                 (2 / 3 : Real) * (q gamma : Real)) ∧
             (∀ gamma : LiveSlot L pb r,
-              PhaseFlow.phaseErr (normalPhaseK hb (2 * q gamma)) < T) ∧
+              PhaseFlow.phaseErr (NormalCoordinates.Phase.normalPhaseK hb (2 * q gamma)) < T) ∧
             (∀ gamma : LiveSlot L pb r,
               N * (T - PhaseFlow.phaseErr
-                    (normalPhaseK hb (2 * q gamma)))⁻¹ *
-                  PhaseFlow.phaseErr (normalPhaseK hb (2 * q gamma)) < 1 / 24) ∧
+                    (NormalCoordinates.Phase.normalPhaseK hb (2 * q gamma)))⁻¹ *
+                  PhaseFlow.phaseErr (NormalCoordinates.Phase.normalPhaseK hb (2 * q gamma)) < 1 / 24) ∧
             Filter.Eventually
-              (fun n ↦ HasControlledLiveNormalBranches (I := I) P L pb r n
+              (fun n ↦ CenterOfMass.Construction.HasControlledLiveNormalBranches (I := I) P L pb r n
                 hcomplete aMin q δ)
               Filter.atTop ∧
             (∀ᶠ n in Filter.atTop, ∀ gamma : LiveSlot L pb r,
@@ -810,9 +808,9 @@ theorem exists_hat_center_of_mass_min
               letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) :=
                 (X.obj (L.φ n)).t2TangentBundle
               Metric.ball (0 : E) rho ⊆
-                  normalQuarter (I := I) (X.obj (L.φ n)) x ∧
+                  NormalCoordinates.Metric.normalQuarter (I := I) (X.obj (L.φ n)) x ∧
                 rho ≤ hb.radius (L.φ n) x ∧
-                rho / 2 ≤ metricCoerciveExpRadius
+                rho / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius
                   (I := I) (X.obj (L.φ n)).metric x) ∧
             ∀ᶠ n in Filter.atTop,
               letI : TopologicalSpace (X.obj (L.φ n)).M :=
@@ -844,21 +842,21 @@ theorem exists_hat_center_of_mass_min
               letI : EMetricSpace (X.obj (L.φ n)).M :=
                 (X.obj (L.φ n)).emetricSpace (I := I)
               letI : CompleteSpace (X.obj (L.φ n)).M :=
-                MetricComplete.complete (I := I) (X.obj (L.φ n))
+                CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
                   (hcomplete.complete (L.φ n))
               letI : MetricSpace (X.obj (L.φ n)).M :=
                 HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
               (∀ gamma : Fin (pb.A r), ∀ c : (X.obj (L.φ n)).M,
-                seqCenter hd D P (L.φ n) (gamma : Nat) = some c →
+                Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ n) (gamma : Nat) = some c →
                   c = seqCenterD hd P L n (gamma : Nat) ∧
                     4 * L.lamInf (gamma : Nat) <
-                      metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c) ∧
+                      Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c) ∧
               ∀ (alpha : LiveSlot L pb r)
                 (s : Set (X.obj (L.φ n)).M)
-                (hs : s ⊆ NetLimitData.hatBall (I := I) (X := X)
+                (hs : s ⊆ Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X)
                   hd D P L pb r n alpha.1)
                 (mu : (X.obj (L.φ n)).M → Fin (pb.A r) → Real)
-                (hmu : centerAverage.WeightDataOn s
+                (hmu : CenterOfMass.Average.centerAverage.WeightDataOn s
                   (fun _ : Fin (pb.A r) => Set.univ) mu)
                 (pointsSeq : Nat → Nat → (X.obj (L.φ n)).M →
                   Fin (pb.A r) → (X.obj (L.φ n)).M)
@@ -876,24 +874,24 @@ theorem exists_hat_center_of_mass_min
                         ∀ x ∈ s, radSeq a b x < epsilon) ∧
                     ∃ N : Nat, ∀ a ≥ N, ∀ b ≥ N,
                       ∀ x ∈ s,
-                        let join := minJoin (I := I) (X.obj (L.φ n)).metric
-                          (normal_enorm (I := I) (X.obj (L.φ n)))
-                        let points := centerAverage.activeFill mu (pointsSeq a b)
+                        let join := Comparison.Convexity.minJoin (I := I) (X.obj (L.φ n)).metric
+                          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ n)))
+                        let points := CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b)
                           (fun y => y) x
-                        ∃ hcm : CenterOfMassConditions (I := I)
+                        ∃ hcm : CenterOfMass.CenterOfMassConditions (I := I)
                             (X.obj (L.φ n)).metric (mu x) points join x
                             (radSeq a b x),
                           HasHatStrictCenterOfMassSolutionAt (I := I) hd P L pb r n hcomplete hconn
                             q δ alpha (mu x) points join x (radSeq a b x) hcm := by
   classical
   obtain ⟨aMin, haMin, hmin⟩ :=
-    exists_slot_min (I := I) hprof hre hcomplete hconn
+    CenterOfMass.Construction.exists_slot_min (I := I) hprof hre hcomplete hconn
   refine ⟨aMin, haMin, ?_⟩
   intro D hD hphys P L pb r
   obtain ⟨q, δ, hqdata, hqWide, hqAcc, herr, hinvErr, hquarter, hbranch⟩ :=
     hmin P L pb r
   have hbranchFull : Filter.Eventually
-      (fun n ↦ HasControlledLiveNormalBranches (I := I) P L pb r n
+      (fun n ↦ CenterOfMass.Construction.HasControlledLiveNormalBranches (I := I) P L pb r n
         hcomplete aMin q δ) Filter.atTop := by
     filter_upwards [hbranch] with n hn
     intro gamma
@@ -911,16 +909,16 @@ theorem exists_hat_center_of_mass_min
       letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) :=
         (X.obj (L.φ n)).t2TangentBundle
       Metric.ball (0 : E) rho ⊆
-          normalQuarter (I := I) (X.obj (L.φ n)) x ∧
+          NormalCoordinates.Metric.normalQuarter (I := I) (X.obj (L.φ n)) x ∧
         rho ≤ hb.radius (L.φ n) x ∧
-        rho / 2 ≤ metricCoerciveExpRadius
+        rho / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius
           (I := I) (X.obj (L.φ n)).metric x := by
     filter_upwards [hquarter, hbranch] with n hquarterN hn
     intro gamma
     exact ⟨hquarterN gamma, (hn gamma).2⟩
   refine ⟨q, δ, hqdata, hqWide, hqAcc, herr, hinvErr,
     hbranchFull, hscale, ?_⟩
-  filter_upwards [hbranch, hquarter, aliveSlots_tail hd P L pb r] with
+  filter_upwards [hbranch, hquarter, Gluing.Source.aliveSlots_tail hd P L pb r] with
       n hn hquarterN hstable
   let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   let : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
@@ -947,7 +945,7 @@ theorem exists_hat_center_of_mass_min
   let : EMetricSpace (X.obj (L.φ n)).M :=
     (X.obj (L.φ n)).emetricSpace (I := I)
   let : CompleteSpace (X.obj (L.φ n)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ n))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ n))
       (hcomplete.complete (L.φ n))
   let : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
@@ -961,11 +959,11 @@ theorem exists_hat_center_of_mass_min
     refine ⟨hcD, ?_⟩
     have hfloor := (hn gammaLive).2.2
     rw [hcD]
-    exact (lamInf_lt_halfMin hd hD hphys P L (gamma : Nat)).trans_le
+    exact (Gluing.Source.lamInf_lt_halfMin hd hD hphys P L (gamma : Nat)).trans_le
       (by simpa only [gammaLive] using hfloor)
   · intro alpha s hs mu hmu pointsSeq hpts
     obtain ⟨radSeq, hpos, hactive, htail⟩ :=
-      centerAverage.exists_active_radius
+      CenterOfMass.Average.centerAverage.exists_active_radius
         (s := s) (target := fun x => x)
         (μSeq := fun _ _ => mu) (pointsSeq := pointsSeq) hpts
     refine ⟨radSeq, ?_, ?_, htail, ?_⟩
@@ -981,13 +979,13 @@ theorem exists_hat_center_of_mass_min
         refine ⟨N, ?_⟩
         intro a ha b hbN x hx
         nlinarith [hN a ha b hbN x hx]
-      obtain ⟨N, hN⟩ := eventually_cage_radius_bound hd hD haMin hphys P L pb r n
+      obtain ⟨N, hN⟩ := Gluing.Source.eventually_cage_radius_bound hd hD haMin hphys P L pb r n
         s (fun a b x => 3 * radSeq a b x) htail3
       refine ⟨N, ?_⟩
       intro a ha b hbN x hx
-      let points := centerAverage.activeFill mu (pointsSeq a b) (fun y => y) x
-      let join := minJoin (I := I) (X.obj (L.φ n)).metric
-        (normal_enorm (I := I) (X.obj (L.φ n)))
+      let points := CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b) (fun y => y) x
+      let join := Comparison.Convexity.minJoin (I := I) (X.obj (L.φ n)).metric
+        (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ n)))
       let x0 := seqCenterD hd P L n (alpha.1 : Nat)
       let rho0 := aMin * hd.mu (L.rInf (alpha.1 : Nat) + 1)
       rcases hqdata alpha with ⟨_hq, _hδ, hρ, hρq⟩
@@ -995,9 +993,9 @@ theorem exists_hat_center_of_mass_min
       have hproper :
           (letI : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
            dist x x0) < 4 * L.lamInf (alpha.1 : Nat) := by
-        simpa only [x0] using hat_dist_centerD hd P L pb r (hs hx)
+        simpa only [x0] using Gluing.Source.hat_dist_centerD hd P L pb r (hs hx)
       have hhd : hd.dist (L.φ n) x x0 < 4 * L.lamInf (alpha.1 : Nat) := by
-        rw [← ProperMetricOn.dist_eq hd hre P (L.φ n) x x0]
+        rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ n) x x0]
         exact hproper
       have hed : riemannianEDist I x x0 =
           ENNReal.ofReal (hd.dist (L.φ n) x x0) := by
@@ -1006,13 +1004,13 @@ theorem exists_hat_center_of_mass_min
           riemannianEDist I x x0 = edist x x0 :=
             (IsRiemannianManifold.out (I := I) x x0).symm
           _ = ENNReal.ofReal (hd.dist (L.φ n) x x0) := by
-            simpa [PointedRiemannianManifold.emetricSpace] using hrealize
+            simpa [CheegerGromov.Pointed.PointedRiemannianManifold.emetricSpace] using hrealize
       have hpq : dist x0 x ≤ 4 * L.lamInf (alpha.1 : Nat) := by
         rw [dist_comm, HopfRinow.riemMetric_dist_eq, hed,
           ENNReal.toReal_ofReal (hre.dist_nonneg (L.φ n) x x0)]
         exact hhd.le
       have hptsFilled : ∀ gamma, dist x (points gamma) < radSeq a b x := by
-        simpa only [points] using centerAverage.activeFill_close
+        simpa only [points] using CenterOfMass.Average.centerAverage.activeFill_close
           (g := (X.obj (L.φ n)).metric) (μ := mu) (points := pointsSeq a b)
             (qstar := fun y => y) (x := x) (hpos a b x)
             (hactive a b x hx)
@@ -1026,20 +1024,20 @@ theorem exists_hat_center_of_mass_min
           ring
         rw [heq] at hc
         simpa only [rho0] using hc
-      have hstrict : StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+      have hstrict : CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
           points join x (radSeq a b x) := by
         simpa only [points, join, x0, rho0] using
-          HasControlledNormalBranch.strict_distance_convexity (I := I) hb (L.φ n)
+          NormalCoordinates.DiagonalInverse.HasControlledNormalBranch.strict_distance_convexity (I := I) hb (L.φ n)
             (hcomplete.complete (L.φ n)) (hconn (L.φ n)) x0 hfull
             (hqAcc alpha) points x (radSeq a b x)
             (4 * L.lamInf (alpha.1 : Nat)) (hquarterN alpha)
             hρ hρq hρmetric hρexp (hpos a b x) hpq hptsFilled hcage6
       let hcomplete' :=
-        NetLimitData.sourceComplete (I := I) hd P L n hcomplete
-      have hcm : CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
+        Covering.GoodCovering.Sequence.NetLimitData.sourceComplete (I := I) hd P L n hcomplete
+      have hcm : CenterOfMass.CenterOfMassConditions (I := I) (X.obj (L.φ n)).metric
           (mu x) points join x (radSeq a b x) := by
         simpa only [points, join] using
-          centerAverage.inputOfFillSelf (I := I)
+          CenterOfMass.Average.centerAverage.inputOfFillSelf (I := I)
             (g := (X.obj (L.φ n)).metric) (μ := mu)
             (points := pointsSeq a b) (join := join) (r := radSeq a b)
             (qstar := fun y => y) x hcomplete' (hpos a b x)
@@ -1050,10 +1048,10 @@ theorem exists_hat_center_of_mass_min
         apply (ENNReal.ofReal_le_ofReal ?_).trans_lt hcage6
         nlinarith [hpos a b x]
       refine ⟨hcm, ?_⟩
-      have hout := exists_hat_center_of_mass_solution_at (I := I) hd P hre L pb r n
+      have hout := CenterOfMass.Construction.exists_hat_center_of_mass_solution_at (I := I) hd P hre L pb r n
         hcomplete hconn q δ hqdata hn alpha (mu x) points join x
         (radSeq a b x) hcm (hmu.sum_one x hx) (hs hx) hradCage
       simpa only [HasHatStrictCenterOfMassSolutionAt, points, join] using hout
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection

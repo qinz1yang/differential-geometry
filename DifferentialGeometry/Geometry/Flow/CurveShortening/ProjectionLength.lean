@@ -8,9 +8,9 @@ noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-open DifferentialGeometry.RicciFlow.Extinction.Width
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.CurveShortening
+open DifferentialGeometry.Topology.LoopSpace
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 namespace DifferentialGeometry.Geometry
 
@@ -31,7 +31,7 @@ theorem loopLength_projection_le_productCurve_length
   have hlift : loopLift gamma = fun x => c.projection.lift x t := by
     funext x
     simp only [loopLift]
-    exact hgamma (x : RicciFlow.Surgery.Topology.Circle)
+    exact hgamma (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   have hspeed_cont : Continuous (fun x => c.speed (fun _ => g) lambda x t) := by
     have hsq1 : Continuous (fun x => c.projection.speed (fun _ => g) x t ^ 2) :=
       (CurveMap.speed_sq_contDiff (fun _ => g) c.projection {t} hc.1 t
@@ -57,7 +57,7 @@ theorem loopLength_projection_le_productCurve_length
       intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1),
       MeasureTheory.integral_Icc_eq_integral_Ioc]
     simp
-  rw [Metric.CurveVariation.loopLength_eq_integral_curveSpeed, hlift, hlen]
+  rw [DifferentialGeometry.Geometry.Metric.loopLength_eq_integral_curveSpeed, hlift, hlen]
   refine MeasureTheory.integral_mono_of_nonneg
     (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg _)
     (hspeed_cont.continuousOn.integrableOn_Icc) (Filter.Eventually.of_forall fun x => ?_)

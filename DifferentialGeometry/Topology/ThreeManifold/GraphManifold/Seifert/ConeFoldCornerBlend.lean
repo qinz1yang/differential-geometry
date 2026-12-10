@@ -16,9 +16,9 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -205,6 +205,6 @@ theorem exists_hasDerivAt_blendWeight {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.v
     Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg (a := -1 / 2) (b := 1 / 2) (by norm_num) _
   exact ⟨_, mul_nonneg hn hD.le, hc⟩
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

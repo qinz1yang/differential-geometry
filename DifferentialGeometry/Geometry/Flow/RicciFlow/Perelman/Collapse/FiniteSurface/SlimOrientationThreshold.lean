@@ -20,6 +20,8 @@ import all DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelProject
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Geometry.Collapse
+
 public section
 
 set_option autoImplicit false
@@ -29,17 +31,17 @@ noncomputable section
 open Bundle Set Filter Function Metric WithLp Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.ExactSplitting _root_.Module
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open _root_.Module
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
   SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
@@ -71,7 +73,7 @@ theorem slimChart_oriented_zeroFibre_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (h
         ∀ oM : ManifoldOrientation (𝓡 3) M 3, ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∀ (Y : Type w) [instMetricY : MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
@@ -90,7 +92,7 @@ theorem slimChart_oriented_zeroFibre_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (h
           (∃ (S : Finset P.N) (L : P.N → Set E3),
             (∀ x ∈ S, IsCompact (L x) ∧ L x ⊆ (extChartAt 𝓘(ℝ, E3) x).target ∧
               (extChartAt 𝓘(ℝ, E3) x).symm '' L x ⊆ P.j.source ∧
-              ∀ k ≤ K - 1, ∀ y ∈ L x, mapDerivNorm k
+              ∀ k ≤ K - 1, ∀ y ∈ L x, Analysis.Calculus.MapConvergence.mapDerivNorm k
                 (pullbackMetricCoefficients g ((P.j : P.N → M) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
                 (chartCoeff P.G x) y ≤ ε) ∧
             ∀ x : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ R) →
@@ -108,8 +110,8 @@ theorem slimChart_oriented_zeroFibre_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (h
                     (P.e.symm (toLp 2 (0, Q.ψ s)))) ∧
             let f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-            let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-              ⟨0, zero_mem_normedBallOpens (by positivity)⟩
+            let z₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+              ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (by positivity)⟩
             let := regularFiberChartedSpace f z₀
               (contMDiff_realSlabMap isOpen_ball
                 (c.contMDiffOn_coord.mono
@@ -150,7 +152,7 @@ theorem slimChart_oriented_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (h�
         ∀ oM : ManifoldOrientation (𝓡 3) M 3, ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∀ (Y : Type w) [instMetricY : MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
@@ -171,7 +173,7 @@ theorem slimChart_oriented_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (h�
           (∃ (S : Finset P.N) (L : P.N → Set E3),
             (∀ x ∈ S, IsCompact (L x) ∧ L x ⊆ (extChartAt 𝓘(ℝ, E3) x).target ∧
               (extChartAt 𝓘(ℝ, E3) x).symm '' L x ⊆ P.j.source ∧
-              ∀ k ≤ K - 1, ∀ y ∈ L x, mapDerivNorm k
+              ∀ k ≤ K - 1, ∀ y ∈ L x, Analysis.Calculus.MapConvergence.mapDerivNorm k
                 (pullbackMetricCoefficients g ((P.j : P.N → M) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
                 (chartCoeff P.G x) y ≤ ε) ∧
             ∀ x : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ R) →
@@ -189,8 +191,8 @@ theorem slimChart_oriented_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (h�
                     (P.e.symm (toLp 2 (0, Q.ψ s)))) ∧
             let f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-            let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-              ⟨0, zero_mem_normedBallOpens (by positivity)⟩
+            let z₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+              ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (by positivity)⟩
             let := regularFiberChartedSpace f z₀
               (contMDiff_realSlabMap isOpen_ball
                 (c.contMDiffOn_coord.mono
@@ -219,4 +221,4 @@ theorem slimChart_oriented_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (h�
           instRiemannianM instContinuousM g hEnorm oM p hvol hcurv hsec
           Y instMetricY y₀ α hD c⟩⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

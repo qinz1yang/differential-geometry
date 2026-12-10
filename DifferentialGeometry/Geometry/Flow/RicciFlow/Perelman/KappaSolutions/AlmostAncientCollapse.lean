@@ -16,10 +16,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -29,33 +28,33 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance almostAncientTopology {D : RealTimeInterval}
+local instance almostAncientTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance almostAncientCharted {D : RealTimeInterval}
+local instance almostAncientCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance almostAncientSmooth {D : RealTimeInterval}
+local instance almostAncientSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance almostAncientC1 {D : RealTimeInterval}
+local instance almostAncientC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance almostAncientT2 {D : RealTimeInterval}
+local instance almostAncientT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-local instance almostAncientSigma {D : RealTimeInterval}
+local instance almostAncientSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance almostAncientTangentT2 {D : RealTimeInterval}
+private local instance almostAncientTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-private local instance almostAncientMeasurable {D : RealTimeInterval}
+private local instance almostAncientMeasurable {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : MeasurableSpace F.M := borel F.M
-private local instance almostAncientBorel {D : RealTimeInterval}
+private local instance almostAncientBorel {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : BorelSpace F.M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_normalized_klim_three_collapse_radius
     (hdim : Module.finrank ℝ E = 3) (kappa epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ A : ℝ, 1 ≤ A ∧
-      ∀ F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval,
+      ∀ F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
         KLim (I := I) kappa F → PointedFlowScalarAtBase (I := I) F 1 →
         (∀ z : F.M, z ∈ riemannianBallOf (I := I) (F.S.metric 0) F.basepoint A →
           F.S.scalar 0 z ≤ 2) →
@@ -72,7 +71,7 @@ theorem exists_normalized_klim_three_collapse_radius
     dsimp only [a]
     linarith
   have hcounter : ∀ i : ℕ,
-      ∃ F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval,
+      ∃ F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
         KLim (I := I) kappa F ∧ PointedFlowScalarAtBase (I := I) F 1 ∧
         (∀ z : F.M, z ∈ riemannianBallOf (I := I) (F.S.metric 0) F.basepoint (a i) →
           F.S.scalar 0 z ≤ 2) ∧
@@ -83,7 +82,7 @@ theorem exists_normalized_klim_three_collapse_radius
     exact hfailure (a i) (ha i)
   choose F hK hbase hlocal hvolume using hcounter
   let X : PointedFlowSeq.{u, uE, uH} (I := I) :=
-    { D := ancientTimeInterval, term := F }
+    { D := DifferentialGeometry.Geometry.Neck.ancientTimeInterval, term := F }
   have hexpand : Tendsto a atTop atTop := by
     apply tendsto_atTop_mono _ (tendsto_natCast_atTop_atTop (R := ℝ))
     intro i
@@ -93,9 +92,9 @@ theorem exists_normalized_klim_three_collapse_radius
   obtain ⟨L, phi, hphi, Phi, hconnected, hcomplete, hconv⟩ :=
     exists_klim_three_ancient_limit X rfl hK hdim a hlarge hlocal hexpand
   have hcanonical : ∀ t ∈ X.D.carrier,
-      ∃ C : MetricConvergenceData (I := I)
+      ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I)
           (Phi.atTime (X := X) (L := L) (phi := phi) t),
-        ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+        ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (X := X) (L := L) (phi := phi) t) k := by
     intro t ht
     obtain ⟨C, hc, _hr⟩ := hconv t ht
@@ -115,7 +114,7 @@ theorem exists_normalized_klim_three_collapse_radius
       ⟨⟨g.inner, g.contMDiff.continuous, by intro y v w; rfl⟩⟩
     have hfinite : riemannianEDistOf (I := I) g (F i).basepoint z ≠ ⊤ := by
       change riemannianEDist I (F i).basepoint z ≠ ⊤
-      exact Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+      exact DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
         (I := I) (F i).basepoint z
     have hzball : z ∈ riemannianBallOf (I := I) g (F i).basepoint (a i) := by
       change riemannianEDistOf (I := I) g (F i).basepoint z < ENNReal.ofReal (a i)
@@ -123,7 +122,7 @@ theorem exists_normalized_klim_three_collapse_radius
       exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg).2
         (hz.trans_lt hi)
     have ht0 : t ≤ 0 := by
-      change t ∈ ancientTimeInterval.carrier at ht
+      change t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier at ht
       simpa using ht
     exact ⟨(hK i).scalar_nonneg ht0 z,
       ((hK i).scalar_le_terminal ht0 z).trans (hlocal i z hzball)⟩
@@ -131,8 +130,8 @@ theorem exists_normalized_klim_three_collapse_radius
     X L Phi hdim rfl 2 (by norm_num) hK hbase hphi huniform
       hconnected hcomplete hcanonical
   obtain ⟨C0, hc0, _hr0⟩ := hconv 0
-    (by change (0 : ℝ) ∈ ancientTimeInterval.carrier; simp)
-  have hsourceComplete : SeqMetricComplete (I := I) (X.atTime (I := I) 0) :=
+    (by change (0 : ℝ) ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier; simp)
+  have hsourceComplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) (X.atTime (I := I) 0) :=
     ⟨fun i => (hK i).complete 0 (by simp)⟩
   have hRic : ∀ i : ℕ, RicciBoundedBelow (I := I) ((F i).S.metric 0) 0 := by
     intro i z v
@@ -141,7 +140,7 @@ theorem exists_normalized_klim_three_collapse_radius
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) ((F i).S.metric 0) z).mpr
     intro n c u w
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       (hK i).nonnegativeCurvatureOperator 0 (by simp) z n c u w
   have hsourceVolume : ∀ i : ℕ,
       ENNReal.ofReal epsilon * ENNReal.ofReal ((a i) ^ Module.finrank ℝ E) ≤
@@ -150,7 +149,7 @@ theorem exists_normalized_klim_three_collapse_radius
     intro i
     simpa only [hdim] using (hvolume i).le
   obtain ⟨_hballs, havr, hnoncompact⟩ := Geometry.Comparison.Volume.pointed_ball_volume_lower_of_expanding_radii
-    C0 hc0 (hcomplete 0 (by change (0 : ℝ) ∈ ancientTimeInterval.carrier; simp))
+    C0 hc0 (hcomplete 0 (by change (0 : ℝ) ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier; simp))
       hsourceComplete (fun i => (hK i).connected) hRic hphi a hexpand
       (ENNReal.ofReal epsilon) hsourceVolume
   have heps0 : ENNReal.ofReal epsilon ≠ 0 := (ENNReal.ofReal_pos.mpr hepsilon).ne'
@@ -164,7 +163,7 @@ theorem exists_normalized_klim_three_collapse_radius
 theorem exists_almost_ancient_collapse_constants
     (hdim : Module.finrank ℝ E = 3) (kappa epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ A L : ℝ, 1 ≤ A ∧ A ^ 2 ≤ L ∧
-      ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim (I := I) kappa F → ∀ (x : F.M) (Q r : ℝ),
         0 < Q → F.S.scalar 0 x = Q → 0 < r →
         (∀ t : ℝ, t ≤ 0 → ∀ z : F.M,

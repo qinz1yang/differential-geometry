@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -122,4 +122,4 @@ theorem exists_large_cloud_cover_of_hausdorffEDist_le
   · exact large_cloud_selected_center_geometry S T hST r P k hdim I hIS hI hdisj hr
       b B δ hb hB hδ hδinterior hscale hcloud
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

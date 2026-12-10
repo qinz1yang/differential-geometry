@@ -67,9 +67,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace TorusPresentation
+
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count))
 
@@ -591,7 +591,7 @@ theorem restrictSide_eq_of_sideIndex_eq (a b : T.RestrictSide S)
     rfl
 
 def restrictExternal (hext : ∀ i, T.externalPiece i ∉ S) :
-    BoundaryTori (T.restrictCarrier S hext) (Fintype.card (T.RestrictSide S)) where
+    Geometrization.GraphPresentation.BoundaryTori (T.restrictCarrier S hext) (Fintype.card (T.RestrictSide S)) where
   collar j := T.crossCollar S hext (T.restrictSide S j)
   source_eq j := T.crossCollar_source S hext _
   boundary_zero j t := (T.restrictCarrier_isBoundaryPoint_iff S hext _).mpr
@@ -941,10 +941,10 @@ theorem restrict_external_collar_val (j : Fin (Fintype.card (T.RestrictSide S)))
 end Restrict
 
 theorem externalPiece_not_mem_of_closed {P : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier P)) (S : Finset (Fin T.components.count)) :
+    (T : TorusPresentation (Geometrization.carrier P)) (S : Finset (Fin T.components.count)) :
     ∀ i, T.externalPiece i ∉ S :=
   fun i => (Fin.cast T.externalCount_eq_zero i).elim0
 
-end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

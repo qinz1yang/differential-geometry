@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,7 +30,7 @@ def metricVariationComponent
 structure MetricPotentialVariationPath
     (g : SmoothRiemannianMetric I M) (potential : M -> Real) where
   connectionFamily :
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real
   potentialPath : Real -> M -> Real
   base : Real
   metricBase : connectionFamily.metric base = g

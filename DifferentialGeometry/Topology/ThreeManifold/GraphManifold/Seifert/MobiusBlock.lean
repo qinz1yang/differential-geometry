@@ -16,12 +16,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
@@ -108,7 +108,7 @@ def pantsRootTarget (y : PlaneLift.{u} × Circle) : Circle :=
   y.2 ^ 2 * (unitOf (pantsXi y.1.down))⁻¹
 
 def pantsSection (y : PlaneLift.{u} × Circle) : mobiusLensGroup.Orbit :=
-  mobiusCover.cover (pantsSectionPoint y (Circle.circleRootOf 4 (pantsRootTarget y)))
+  mobiusCover.cover (pantsSectionPoint y (Analysis.SpecialFunctions.Circle.circleRootOf 4 (pantsRootTarget y)))
 
 theorem pantsXi_ne_zero {ζ : ℂ} (h1 : ζ ≠ 3 / 2) (h2 : ζ ≠ -(3 / 2)) : pantsXi ζ ≠ 0 :=
   div_ne_zero (fun h => h1 (by linear_combination h)) (fun h => h2 (by linear_combination h))
@@ -272,11 +272,11 @@ theorem pantsFibrePoint_pantsPair {ζ : ℂ} (h1 : ζ ≠ 3 / 2) (h2 : ζ ≠ -(
     mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.mpr hAB.ne')]
 
 theorem pantsRootTarget_root (y : PlaneLift.{u} × Circle) :
-    Circle.circleRootOf 4 (pantsRootTarget y) ^ 4 = y.2 ^ 2 * (unitOf (pantsXi y.1.down))⁻¹ :=
-  DifferentialGeometry.Circle.circleRootOf_pow 4 _
+    Analysis.SpecialFunctions.Circle.circleRootOf 4 (pantsRootTarget y) ^ 4 = y.2 ^ 2 * (unitOf (pantsXi y.1.down))⁻¹ :=
+  DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow 4 _
 
 def pantsSectionLift (y : PlaneLift.{u} × Circle) : LensSphere :=
-  pantsSectionPoint y (Circle.circleRootOf 4 (pantsRootTarget y))
+  pantsSectionPoint y (Analysis.SpecialFunctions.Circle.circleRootOf 4 (pantsRootTarget y))
 
 theorem pantsSection_eq (y : PlaneLift.{u} × Circle) :
     pantsSection y = mobiusLensGroup.projection (sphereDownPoint (pantsSectionLift y)) :=
@@ -285,8 +285,8 @@ theorem pantsSection_eq (y : PlaneLift.{u} × Circle) :
 theorem lensPair_pantsSectionLift (y : PlaneLift.{u} × Circle) :
     lensPair (sphereDownPoint (pantsSectionLift y) : EuclideanSpace ℝ (Fin 4)) =
       ((pantsFirstScale y.1.down : ℂ) * (y.2 : ℂ) *
-        ((Circle.circleRootOf 4 (pantsRootTarget y))⁻¹ : Circle),
-        (pantsSecondScale y.1.down : ℂ) * (Circle.circleRootOf 4 (pantsRootTarget y) : ℂ)) := by
+        ((Analysis.SpecialFunctions.Circle.circleRootOf 4 (pantsRootTarget y))⁻¹ : Circle),
+        (pantsSecondScale y.1.down : ℂ) * (Analysis.SpecialFunctions.Circle.circleRootOf 4 (pantsRootTarget y) : ℂ)) := by
   change lensPair (sphereDown _) = _
   rw [lensPair_sphereDown, pantsSectionLift, pantsSectionPoint, sphereFirst_sphereOfPair,
     sphereSecond_sphereOfPair]
@@ -591,7 +591,7 @@ theorem solidSectionPoint_twist (y : PlaneLift.{u} × Circle) (κ : Circle) (j :
 def solidRootTarget (y : PlaneLift.{u} × Circle) : Circle := y.2 * unitOf (coneSumP (conePair y))
 
 def solidSectionLift (y : PlaneLift.{u} × Circle) : LensSphere :=
-  solidSectionPoint y (Circle.circleRootOf 4 (solidRootTarget y))
+  solidSectionPoint y (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidRootTarget y))
 
 def solidSection (y : PlaneLift.{u} × Circle) : mobiusLensGroup.Orbit :=
   mobiusCover.cover (solidSectionLift y)
@@ -742,8 +742,8 @@ theorem coneGood_of_mem_solidSet (x : solidSet.{u}) : coneGood x.val := by
 theorem lensPair_solidSectionLift (y : PlaneLift.{u} × Circle) :
     lensPair (sphereDownPoint (solidSectionLift y) : EuclideanSpace ℝ (Fin 4)) =
       ((coneFirstScaleP (conePair y) : ℂ) * (conePair y).1 *
-        ((Circle.circleRootOf 4 (solidRootTarget y))⁻¹ : Circle),
-        (coneSecondScaleP (conePair y) : ℂ) * (Circle.circleRootOf 4 (solidRootTarget y) : ℂ)) := by
+        ((Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidRootTarget y))⁻¹ : Circle),
+        (coneSecondScaleP (conePair y) : ℂ) * (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidRootTarget y) : ℂ)) := by
   change lensPair (sphereDown _) = _
   rw [lensPair_sphereDown, solidSectionLift, solidSectionPoint, sphereFirst_sphereOfPair,
     sphereSecond_sphereOfPair]
@@ -752,13 +752,13 @@ theorem bundleBasePoint_solidSectionLift {y : PlaneLift.{u} × Circle} (hy : con
     bundleBasePoint (lensPair (sphereDownPoint (solidSectionLift y) :
       EuclideanSpace ℝ (Fin 4))) = 3 / 2 + y.1.down ^ 2 * ((y.2⁻¹ : Circle) : ℂ) / 18 := by
   rw [lensPair_solidSectionLift]
-  exact bundleBasePoint_solidPair hy y.2 _ rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _)
+  exact bundleBasePoint_solidPair hy y.2 _ rfl (DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow 4 _)
 
 theorem solidSectionLift_sq_sub_ne_zero {y : PlaneLift.{u} × Circle} (hy : coneGood y) :
     (lensPair (sphereDownPoint (solidSectionLift y) : EuclideanSpace ℝ (Fin 4))).1 ^ 2 -
       (lensPair (sphereDownPoint (solidSectionLift y) : EuclideanSpace ℝ (Fin 4))).2 ^ 2 ≠ 0 := by
   rw [lensPair_solidSectionLift]
-  exact solidPair_sub_ne_zero hy y.2 _ rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _)
+  exact solidPair_sub_ne_zero hy y.2 _ rfl (DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow 4 _)
 
 theorem norm_cone_base_sub_le (x : solidSet.{u}) :
     ‖x.val.1.down ^ 2 * ((x.val.2⁻¹ : Circle) : ℂ) / 18‖ ≤ 1 / 2 := by
@@ -816,7 +816,7 @@ def seamMatrix : Matrix (Fin 2) (Fin 2) ℤ := !![-2, 1; 1, 0]
 theorem det_seamMatrix : seamMatrix.det = -1 := by
   simp [seamMatrix, Matrix.det_fin_two]
 
-def seamUnit : GL (Fin 2) ℤ := PrimitiveSlope.unitOfDet seamMatrix (Or.inr det_seamMatrix)
+def seamUnit : GL (Fin 2) ℤ := DehnFilling.PrimitiveSlope.unitOfDet seamMatrix (Or.inr det_seamMatrix)
 
 def seamMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus := linearTorusDiffeomorph seamUnit
 
@@ -824,16 +824,16 @@ theorem seamMatching_apply (t : Torus) : seamMatching t = (t.1 ^ (-2 : ℤ) * t.
   change linearTorusMap seamMatrix t = _
   simp [linearTorusMap, seamMatrix]
 
-theorem torusMatrix_seamMatching : torusMatrix seamMatching = seamMatrix :=
+theorem torusMatrix_seamMatching : DehnFilling.torusMatrix seamMatching = seamMatrix :=
   torusMatrix_linearTorusDiffeomorph seamUnit
 
 theorem seamMatching_meridian :
-    torusUnit seamMatching • meridianSlope = PrimitiveSlope.mk (2, -1) (by decide) := by
-  rw [meridianSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff]
+    torusUnit seamMatching • meridianSlope = DehnFilling.PrimitiveSlope.mk (2, -1) (by decide) := by
+  rw [meridianSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.mk_eq_mk_iff]
   right
-  change ((2 : ℤ), (-1 : ℤ)) = -smulVec (torusMatrix seamMatching) (1, 0)
+  change ((2 : ℤ), (-1 : ℤ)) = -DehnFilling.smulVec (DehnFilling.torusMatrix seamMatching) (1, 0)
   rw [torusMatrix_seamMatching]
-  simp [smulVec, seamMatrix]
+  simp [DehnFilling.smulVec, seamMatrix]
 
 theorem productCollar_hole_val (j : Fin 3) (t : Torus) :
     (productCollar.{u} 3 (Or.inr rfl) j (t, halfZero)).val =
@@ -902,7 +902,7 @@ theorem mobiusPantsFold_hole_one_eq (t : Torus) :
     have h' : (t.1 : ℂ) ^ 2 * ((t.2⁻¹ : Circle) : ℂ) / 2 = -3 := by linear_combination h
     rw [h', norm_neg] at hn
     norm_num at hn
-  · rw [hb, mobiusBundleBase_mobiusPantsFold_hole 1 (by decide), _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one]
+  · rw [hb, mobiusBundleBase_mobiusPantsFold_hole 1 (by decide), _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.planarCenter_one]
     push_cast
     ring
   · rw [mobiusBundleFibre_solidFoldPlus _ (solidCollar_zero_ne t),
@@ -944,7 +944,7 @@ def solidNegRootTarget (y : PlaneLift.{u} × Circle) : Circle :=
   (circleI ^ 2 * y.2 * unitOf (coneSumP (conePairNeg y)))⁻¹
 
 def solidNegSectionLift (y : PlaneLift.{u} × Circle) : LensSphere :=
-  solidNegSectionPoint y (Circle.circleRootOf 4 (solidNegRootTarget y))
+  solidNegSectionPoint y (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidNegRootTarget y))
 
 def solidNegSection (y : PlaneLift.{u} × Circle) : mobiusLensGroup.Orbit :=
   mobiusCover.cover (solidNegSectionLift y)
@@ -1061,9 +1061,9 @@ theorem coneNegGood_of_mem_solidSet (x : solidSet.{u}) : coneNegGood x.val := by
   nlinarith [norm_nonneg x.val.1.down]
 
 theorem solidNegRootTarget_root (y : PlaneLift.{u} × Circle) :
-    (Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹ ^ 4 =
+    (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹ ^ 4 =
       (circleI ^ 2 * y.2) * unitOf (coneSumP (conePairNeg y)) := by
-  rw [inv_pow, DifferentialGeometry.Circle.circleRootOf_pow, solidNegRootTarget, inv_inv]
+  rw [inv_pow, DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow, solidNegRootTarget, inv_inv]
 
 theorem conePairNeg_snd (y : PlaneLift.{u} × Circle) :
     (((circleI ^ 2 * y.2)⁻¹ : Circle) : ℂ) = (conePairNeg y).2 := by
@@ -1075,9 +1075,9 @@ theorem conePairNeg_snd (y : PlaneLift.{u} × Circle) :
 theorem lensPair_solidNegSectionLift (y : PlaneLift.{u} × Circle) :
     lensPair (sphereDownPoint (solidNegSectionLift y) : EuclideanSpace ℝ (Fin 4)) =
       ((coneSecondScaleP (conePairNeg y) : ℂ) *
-        ((Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹ : Circle),
+        ((Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹ : Circle),
         (coneFirstScaleP (conePairNeg y) : ℂ) * (conePairNeg y).1 *
-          (Circle.circleRootOf 4 (solidNegRootTarget y) : ℂ)) := by
+          (Analysis.SpecialFunctions.Circle.circleRootOf 4 (solidNegRootTarget y) : ℂ)) := by
   change lensPair (sphereDown _) = _
   rw [lensPair_sphereDown, solidNegSectionLift, solidNegSectionPoint, sphereFirst_sphereOfPair,
     sphereSecond_sphereOfPair]
@@ -1180,7 +1180,7 @@ theorem planarCenter_hole (j : Fin 3) (hj : j.val ≠ 0) :
     planarCenter 3 j = 3 / 2 ∨ planarCenter 3 j = -(3 / 2) := by
   fin_cases j
   · exact absurd rfl hj
-  · exact Or.inl _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one
+  · exact Or.inl _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.planarCenter_one
   · exact Or.inr planarCenter_three_two
 
 theorem seamBasePoint_good (j : Fin 3) (hj : j.val ≠ 0) (t : Torus) {s : ℝ} (hs : -1 < s)
@@ -1307,7 +1307,7 @@ theorem solidFoldPlus_collar_eq_seam (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (h�
     (solidFoldPlus (solidCollar.{u} 2 (t, halfSpacePoint σ hσ))).val = mobiusSeamPoint 1 t (-σ) := by
   refine eq_mobiusSeamPoint 1 (by decide) t (by linarith) (by linarith) _ ?_ ?_
   · rw [mobiusBundleBase_solidFoldPlus, solidCollar_val_height t hσ hσ1, seamBasePoint,
-      _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one]
+      _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling.planarCenter_one]
     push_cast
     ring
   · rw [mobiusBundleFibre_solidFoldPlus _ (solidCollar_val_height_ne t hσ hσ1),
@@ -1354,4 +1354,4 @@ theorem contMDiffAt_mobiusSeamPoint (j : Fin 3) (hj : j.val ≠ 0) {t : Torus} {
         ⟨h1, h2⟩) hin.contMDiffAt
   exact contMDiff_lensUp.contMDiffAt.comp (t, s) hP
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

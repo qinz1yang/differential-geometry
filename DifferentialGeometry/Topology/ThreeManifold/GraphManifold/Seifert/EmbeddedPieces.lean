@@ -82,7 +82,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 instance (k : CarrierModel) : Nonempty k.Space := by
   cases k
@@ -539,7 +539,7 @@ theorem sideCollar_isInteriorPoint (σ : S.Side) {p : Torus × EuclideanHalfSpac
     k.model.IsInteriorPoint (S.sideCollar σ p) := by
   have hloc := (S.sideCollar σ).isLocalDiffeomorphAt halfCollarModel k.model ∞
     ((S.sideCollar_source σ).symm ▸ hp)
-  exact (hloc.isInteriorPoint_iff (by simp)).mp (DifferentialGeometry.Topology.ThreeManifold.Seifert.halfCollarModel_isInteriorPoint h0)
+  exact (hloc.isInteriorPoint_iff (by simp)).mp (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.halfCollarModel_isInteriorPoint h0)
 
 theorem eq_halfZero_of_isBoundaryPoint (σ : S.Side) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) (hb : k.model.IsBoundaryPoint (S.sideCollar σ p)) :
@@ -841,7 +841,7 @@ theorem reversing (c : Fin S.seamCount) :
     L.symm o).symm.trans (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans
       (D (S.rightMatched c q0)).symm R.symm o)))
 
-def pairing : TorusPairing S.cutCarrier where
+def pairing : Geometrization.GraphPresentation.TorusPairing S.cutCarrier where
   count := S.seamCount
   gluing := S.gluing
   leftParam c := S.sideParam (S.side c true)
@@ -911,7 +911,7 @@ theorem exists_externalCollar (i : Fin S.externalCount) :
       Φ.toPartialEquiv.source = halfCollarSource ∧
         Φ.toPartialEquiv.target = (S.fold ∘ S.sideCollar (S.externalSide i)) '' halfCollarSource ∧
           Φ.toFun = S.fold ∘ S.sideCollar (S.externalSide i) :=
-  IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (fun p => S.isLocalDiffeomorphAt_externalMap i p.property) DifferentialGeometry.Topology.ThreeManifold.isOpen_halfCollarSource
     ⟨_, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource 1⟩ (S.injOn_externalMap i)
 
@@ -953,7 +953,7 @@ theorem externalCollar_disjoint :
   · exact hij (S.externalSide_injective h1)
   · exact S.side_ne_externalSide c b i h1.symm
 
-def externalTori : BoundaryTori W S.externalCount where
+def externalTori : Geometrization.GraphPresentation.BoundaryTori W S.externalCount where
   collar := S.externalCollar
   source_eq := S.externalCollar_source
   boundary_zero i t := by
@@ -961,7 +961,7 @@ def externalTori : BoundaryTori W S.externalCount where
     exact S.fold_external_isBoundaryPoint i t
   disjoint := S.externalCollar_disjoint
 
-def cutExternal : BoundaryTori S.cutCarrier S.externalCount where
+def cutExternal : Geometrization.GraphPresentation.BoundaryTori S.cutCarrier S.externalCount where
   collar i := S.sideCollar (S.externalSide i)
   source_eq _ := S.sideCollar_source _
   boundary_zero _ t := S.sideTorus_isBoundaryPoint _ t
@@ -1282,7 +1282,7 @@ structure ProductCertificate where
   kind_mem : ∀ j, S.torusCount j ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ j, PlanarBase.{u} (S.torusCount j)
   trivialization : ∀ j, ((base j).surface.Carrier × Circle) ≃ₘ⟮
-    (SurfaceModel.model (base j).surface.kind).prod (𝓡 1), k.model⟯ S.Piece j
+    (Geometrization.GraphPresentation.SurfaceModel.model (base j).surface.kind).prod (𝓡 1), k.model⟯ S.Piece j
   collar_eq : ∀ j l p, p ∈ halfCollarSource →
     S.collar j l p = trivialization j ((base j).collar l (p.1.1, p.2), p.1.2)
 
@@ -1319,10 +1319,10 @@ structure EmbeddedPieceSystem (W : CompactCarrier.{u}) where
   kind_mem : ∀ j, kind j ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ j, PlanarBase.{u} (kind j)
   map : ∀ j, (base j).surface.Carrier × Circle → W.Carrier
-  smooth : ∀ j, ContMDiff ((SurfaceModel.model (base j).surface.kind).prod (𝓡 1)) W.model ∞
+  smooth : ∀ j, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (base j).surface.kind).prod (𝓡 1)) W.model ∞
     (map j)
   mfderiv_bijective : ∀ j q, Function.Bijective
-    (mfderiv ((SurfaceModel.model (base j).surface.kind).prod (𝓡 1)) W.model (map j) q)
+    (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (base j).surface.kind).prod (𝓡 1)) W.model (map j) q)
   covers : ⋃ j, range (map j) = univ
   seamCount : ℕ
   side : Fin seamCount → Bool → Σ j, Fin (kind j)
@@ -1340,7 +1340,7 @@ structure EmbeddedPieceSystem (W : CompactCarrier.{u}) where
       ((matching c t).1, halfSpacePoint s hs), (matching c t).2)
   seam_interior : ∀ c, (seam c).target ⊆ W.interior
   external_local : ∀ i (t : Torus), IsLocalDiffeomorphAt
-    ((SurfaceModel.model (base (externalSide i).1).surface.kind).prod (𝓡 1)) W.model ∞
+    ((Geometrization.GraphPresentation.SurfaceModel.model (base (externalSide i).1).surface.kind).prod (𝓡 1)) W.model ∞
     (map (externalSide i).1) ((base _).collar (externalSide i).2 (t.1, halfZero), t.2)
   overlap : ∀ j j' q q', map j q = map j' q' →
     (⟨j, q⟩ : Σ j, (base j).surface.Carrier × Circle) = ⟨j', q'⟩ ∨
@@ -1469,13 +1469,13 @@ theorem range_cutModelSurface {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
 
 def PlanarBase.cutModelDiffeomorph {k : ℕ} (B : PlanarBase.{u} k)
     (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
-    B.surface.Carrier ≃ₘ⟮SurfaceModel.model B.surface.kind, 𝓡∂ 2⟯ cutModelSurface.{u} k :=
+    B.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind, 𝓡∂ 2⟯ cutModelSurface.{u} k :=
   B.isSmoothEmbedding.diffeomorphOfRangeEq (isSmoothEmbedding_cutModelSurface k)
     (B.range_embedding.trans (range_cutModelSurface hk).symm)
 
 def PlanarBase.cutModelTrivialization {k : ℕ} (B : PlanarBase.{u} k)
     (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
-    (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1), 𝓡∂ 3⟯
+    (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), 𝓡∂ 3⟯
       cutModelPiece.{u} k :=
   ((B.cutModelDiffeomorph hk).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
     (cutModelProduct k)
@@ -1486,7 +1486,7 @@ variable {W : CompactCarrier.{u}} (P : EmbeddedPieceSystem W)
 
 def theta (j : Fin P.count) :
     ((P.base j).surface.Carrier × Circle) ≃ₘ⟮
-      (SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1), 𝓡∂ 3⟯
+      (Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1), 𝓡∂ 3⟯
       cutModelPiece.{u} (P.kind j) :=
   (P.base j).cutModelTrivialization (P.kind_mem j)
 
@@ -1522,7 +1522,7 @@ def toCutSystem : EmbeddedCutSystem W .withBoundary where
     exact (P.base j).disjoint hll' |>.le_bot ⟨ha.1, hb.1⟩
   boundary_exhausted j := by
     ext x
-    have hx : (𝓡∂ 3).IsBoundaryPoint x ↔ ((SurfaceModel.model (P.base j).surface.kind).prod
+    have hx : (𝓡∂ 3).IsBoundaryPoint x ↔ ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod
         (𝓡 1)).IsBoundaryPoint ((P.theta j).symm x) := by
       rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint,
         ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, not_iff_not]
@@ -1530,7 +1530,7 @@ def toCutSystem : EmbeddedCutSystem W .withBoundary where
       exact h
     change (𝓡∂ 3).IsBoundaryPoint x ↔ _
     rw [hx]
-    change (P.theta j).symm x ∈ ((SurfaceModel.model (P.base j).surface.kind).prod
+    change (P.theta j).symm x ∈ ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod
       (𝓡 1)).boundary _ ↔ _
     rw [ModelWithCorners.boundary_of_boundaryless_right, (P.base j).boundary_exhausted]
     constructor
@@ -1564,7 +1564,7 @@ def toCutSystem : EmbeddedCutSystem W .withBoundary where
       (P.theta (P.externalSide i).1
         ((P.base _).collar (P.externalSide i).2 (t.1, halfZero), t.2))
     have hm : IsLocalDiffeomorphAt
-        ((SurfaceModel.model (P.base (P.externalSide i).1).surface.kind).prod (𝓡 1)) W.model ∞
+        ((Geometrization.GraphPresentation.SurfaceModel.model (P.base (P.externalSide i).1).surface.kind).prod (𝓡 1)) W.model ∞
         (P.map (P.externalSide i).1) ((P.theta (P.externalSide i).1).symm
           (P.theta (P.externalSide i).1
             ((P.base _).collar (P.externalSide i).2 (t.1, halfZero), t.2))) := by
@@ -1720,7 +1720,7 @@ theorem isLocalDiffeomorphAt_cutMap_external (i : Fin T.externalCount) (t : Toru
       ((T.cutExternal.collar i).symm (T.cutExternal.collar i (t, halfZero))) := by
     convert (T.external.collar i).isLocalDiffeomorphAt halfCollarModel W.model ∞ h0' using 1
     exact (T.cutExternal.collar i).left_inv h0
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     (hinv.comp W.model W.Carrier hext)
   filter_upwards [(T.cutExternal.collar i).open_target.mem_nhds hx] with y hy
   have hs := (T.cutExternal.collar i).map_target hy
@@ -1868,7 +1868,7 @@ theorem pieceMap_collar (s : E.toTorus.Side) {p : Torus × EuclideanHalfSpace 1}
 
 theorem bijective_mfderiv_pieceMap (j : Fin E.toTorus.components.count)
     (q : (E.piece j).base.surface.Carrier × Circle) :
-    Bijective (mfderiv ((SurfaceModel.model (E.piece j).base.surface.kind).prod (𝓡 1)) W.model
+    Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (E.piece j).base.surface.kind).prod (𝓡 1)) W.model
       (E.pieceMap j) q) := by
   let g : E.toTorus.components.piece j → W.Carrier := fun x => E.toTorus.cutMap x.val
   have hg : ContMDiff E.toTorus.cutCarrier.model W.model ∞ g :=
@@ -1903,7 +1903,7 @@ theorem bijective_portSides : Bijective (Sum.elim
 
 theorem isLocalDiffeomorphAt_pieceMap_external (m : Fin E.toTorus.externalCount) (t : Torus) :
     IsLocalDiffeomorphAt
-      ((SurfaceModel.model (E.piece (E.portSide (.inr (.inr m))).1).base.surface.kind).prod
+      ((Geometrization.GraphPresentation.SurfaceModel.model (E.piece (E.portSide (.inr (.inr m))).1).base.surface.kind).prod
         (𝓡 1)) W.model ∞ (E.pieceMap (E.portSide (.inr (.inr m))).1)
       ((E.piece _).base.collar (E.portSide (.inr (.inr m))).2 (t.1, halfZero), t.2) := by
   have hθ := (E.piece (E.portSide (.inr (.inr m))).1).trivialization.isLocalDiffeomorph
@@ -2039,4 +2039,4 @@ theorem productPieceSystem_components_count (k : ℕ) (hk : k = 2 ∨ k = 3) :
     (productPieceSystem.{u} k hk).toElementaryPresentation.toTorus.components.count = 1 :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

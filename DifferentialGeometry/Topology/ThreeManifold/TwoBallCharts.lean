@@ -43,7 +43,7 @@ open Set Metric Manifold
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S3" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
@@ -53,8 +53,8 @@ private def stereographicInversePartial (p : S3) :
   toPartialEquiv := (stereographic' 3 p).symm.toPartialEquiv
   open_source := (stereographic' 3 p).symm.open_source
   open_target := (stereographic' 3 p).symm.open_target
-  contMDiffOn_toFun := (stereographicInverse_isLocalDiffeomorph p).contMDiff.contMDiffOn
-  contMDiffOn_invFun := (stereographic_isLocalDiffeomorphOn p).contMDiffOn
+  contMDiffOn_toFun := (DifferentialGeometry.Topology.Manifold.stereographicInverse_isLocalDiffeomorph p).contMDiff.contMDiffOn
+  contMDiffOn_invFun := (DifferentialGeometry.Topology.Manifold.stereographic_isLocalDiffeomorphOn p).contMDiffOn
 
 private def standardHemisphereChart (p : S3) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) E3 S3 ∞ :=
@@ -63,7 +63,7 @@ private def standardHemisphereChart (p : S3) :
 private def oppositeHemisphereChart (p : S3) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) E3 S3 ∞ :=
   (standardHemisphereChart p).trans
-    (sphereAntipodalDiffeomorph (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).toPartialDiffeomorph
+    (DifferentialGeometry.Topology.Manifold.sphereAntipodalDiffeomorph (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).toPartialDiffeomorph
 
 private theorem standardHemisphereChart_source (p : S3) :
     (standardHemisphereChart p).source = univ := by
@@ -122,7 +122,7 @@ private theorem doubleSpace_image_closedBall :
 private theorem hemisphere_complement (p : S3) :
     (oppositeHemisphereChart p) '' closedBall (0 : E3) 1 =
       ((standardHemisphereChart p) '' ball (0 : E3) 1)ᶜ := by
-  have h := antipodal_image_stereographic_symm_closedBall (n := 3) p (by norm_num : (0 : ℝ) < 2)
+  have h := DifferentialGeometry.Topology.Manifold.antipodal_image_stereographic_symm_closedBall (n := 3) p (by norm_num : (0 : ℝ) < 2)
   norm_num only [show (4 : ℝ) / 2 = 2 by norm_num] at h
   change (Neg.neg ∘ ((stereographic' 3 p).symm ∘ ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph))) '' closedBall 0 1 =
     (((stereographic' 3 p).symm ∘ ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph)) '' ball 0 1)ᶜ
@@ -168,7 +168,7 @@ theorem exists_sphere_diffeomorph_of_complementary_ball_charts_eqOn_neighborhood
     change A (a.symm (a z)) = A z
     rw [hainv z]
   obtain ⟨e, heP, _, D, hD, heB, O, hO, hKO, hOP, heO⟩ :=
-    exists_diffeomorph_of_ball_complement_and_ball b P B
+    DifferentialGeometry.Topology.Manifold.exists_diffeomorph_of_ball_complement_and_ball b P B
       (hb ▸ subset_univ _) hKP hB hPU hcover
   have heA (z : E3) (hz : z ∈ closedBall (0 : E3) 1) : e (a z) = A z := by
     have he := heP (hcomp ▸ mem_image_of_mem a hz)
@@ -210,4 +210,4 @@ theorem exists_sphere_diffeomorph_of_complementary_ball_charts
     exists_sphere_diffeomorph_of_complementary_ball_charts_eqOn_neighborhood A B hA hB hcover
   exact ⟨e,a,b,ha,hb,hab,heA,D,hD,heB⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold

@@ -48,7 +48,7 @@ theorem exists_contDiffOn_one_representative_of_campanato_gradient
     (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (1 / 2 : ℝ) ≤ 1) hR hcampu
   let Cv : ℝ := max (DeGiorgi.CCampanatoHolder d (1 / 2) * Cu) 0
   have hvcont : ContinuousOn v (Metric.ball a (R / 2)) := by
-    apply continuousOn_of_norm_sub_le_rpow (C := Cv) (le_max_right _ _)
+    apply DifferentialGeometry.Topology.MetricSpace.continuousOn_of_norm_sub_le_rpow (C := Cv) (le_max_right _ _)
       (by norm_num : (0 : ℝ) < 1 / 2)
     intro x hx y hy
     rw [Real.norm_eq_abs]
@@ -88,7 +88,7 @@ theorem exists_contDiffOn_one_representative_of_campanato_gradient
       ‖G x - G y‖ ≤ Cg * ‖x - y‖ ^ (1 / 2 : ℝ) := by
     simpa only [Cg] using hGholder
   have hGcont : ContinuousOn G (Metric.ball a (R / 2)) :=
-    continuousOn_of_norm_sub_le_rpow hCg (by norm_num : (0 : ℝ) < 1 / 2) hGholder'
+    DifferentialGeometry.Topology.MetricSpace.continuousOn_of_norm_sub_le_rpow hCg (by norm_num : (0 : ℝ) < 1 / 2) hGholder'
   let hv : DeGiorgi.MemW1pWitness 2 v (Metric.ball a R) :=
     { memLp := hu.memLp.ae_eq (Filter.EventuallyEq.symm hvae)
       weakGrad := hu.weakGrad
@@ -166,7 +166,7 @@ theorem exists_uniform_holder_bound_of_mean_square_excess
     have hVG : V i =ᵐ[volume.restrict (Metric.ball a R)] G i :=
       (hVae i).trans (hGF i).symm
     have hVc : ContinuousOn (V i) (Metric.ball a (R / 2)) :=
-      continuousOn_of_norm_sub_le_rpow hCvec hα (hVh i)
+      DifferentialGeometry.Topology.MetricSpace.continuousOn_of_norm_sub_le_rpow hCvec hα (hVh i)
     exact volume.eqOn_open_of_ae_eq (ae_restrict_of_ae_restrict_of_subset hhalf hVG)
       Metric.isOpen_ball hVc (hGc i)
   rw [← hG_eq hx, ← hG_eq hy]
@@ -201,7 +201,7 @@ theorem exists_holder_bound_of_continuous_weak_gradient_scaled_power_bound
   have hsub : Metric.ball x₀ (R / 2) ⊆ Metric.ball x₀ R :=
     Metric.ball_subset_ball (by linarith)
   have hvc : ContinuousOn v (Metric.ball x₀ (R / 2)) :=
-    continuousOn_of_norm_sub_le_rpow hC hα hholder
+    DifferentialGeometry.Topology.MetricSpace.continuousOn_of_norm_sub_le_rpow hC hα hholder
   have heq : EqOn v z (Metric.ball x₀ (R / 2)) :=
     volume.eqOn_open_of_ae_eq (ae_restrict_of_ae_restrict_of_subset hsub hvae)
       Metric.isOpen_ball hvc (hzc.mono hsub)
@@ -284,7 +284,7 @@ theorem exists_holder_representative_of_gradient_excess_bound
     exact ⟨C, hC⟩
   choose g C hC hae hHolder using fun i =>
     exists_holder_representative_of_component_campanato_bounds hR hα hα1 (hcamp i)
-  exact ⟨g, C, hC, hae, fun i => continuousOn_of_norm_sub_le_rpow (hC i) hα (hHolder i),
+  exact ⟨g, C, hC, hae, fun i => DifferentialGeometry.Topology.MetricSpace.continuousOn_of_norm_sub_le_rpow (hC i) hα (hHolder i),
     hHolder⟩
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

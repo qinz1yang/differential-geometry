@@ -10,11 +10,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -22,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -49,10 +48,10 @@ def PreparedFamilyFlowConclusion (B : RicciBackground (I := I) (M := Q) D a b) {
   ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
     ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
       HasContinuousSmoothLoopJets e prepared →
-      ∃ solutions : Sphere 2 → ProductCurve Q,
+      ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         ∃ projected : C(Icc a b, RegularFamily (I := I) (Q := Q) (Sphere 2)),
-          @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-            (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+          @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
           (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
             (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
             (solutions p).degree = 1 ∧
@@ -72,7 +71,7 @@ theorem preparedFamilyFlowInput_of_conclusion_and_unique
     (hunique : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
-        ∀ s₁ s₂ : Sphere 2 → ProductCurve Q,
+        ∀ s₁ s₂ : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
           (∀ p, (s₁ p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
             (s₁ p).IsRampOn B.family.metric lambda (Icc a b) ∧ (s₁ p).degree = 1 ∧
             ∀ z, (s₁ p).map z a = ((prepared p).1 z, z)) →
@@ -112,8 +111,8 @@ theorem rampFamilyFlowSolutionsFrontier_of_ramp_fronts
     (hcontinuous : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (hexists : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (hfamily : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
@@ -148,8 +147,8 @@ theorem rfs_prepared_family_flow_of_projected_frontier
     (hcontinuous : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (hexists : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (hfamily : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
@@ -159,10 +158,10 @@ theorem rfs_prepared_family_flow_of_projected_frontier
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
     (lambda : ℝ) (hlambda : 0 < lambda) (hlambda_one : lambda ≤ 1) :
-    ∃ solutions : Sphere 2 → ProductCurve Q,
+    ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       ∃ projected : C(Icc a b, RegularFamily (I := I) (Q := Q) (Sphere 2)),
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
         (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
           (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
           (solutions p).degree = 1 ∧
@@ -198,8 +197,8 @@ theorem preparedFamilyFlowData_of_ramp_frontiers
     (hcontinuous : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (hexists : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (hfamily : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
@@ -222,8 +221,8 @@ theorem rfs_family_deformation_of_projected_frontier
     (hcontinuous : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared →
-        @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-          (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+        @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (hexists : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (hfamily : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
@@ -236,10 +235,10 @@ theorem rfs_family_deformation_of_projected_frontier
       B e Γ L₀ Theta₀ Ainit)
     (halt : RampAlternativeData (I := I) (Q := Q) (D := D) (a := a) (b := b) B ell epsilon) :
     ∃ lambda : ℝ, 0 < lambda ∧ lambda ≤ 1 ∧
-      ∃ solutions : Sphere 2 → ProductCurve Q,
+      ∃ solutions : Sphere 2 → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         ∃ deformed : C(Icc a b, RegularFamily (I := I) (Q := Q) (Sphere 2)),
-          @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-            (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+          @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
           (∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
             (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧ (solutions p).degree = 1) ∧
           (∀ t : Icc a b, ∀ p z,
@@ -247,13 +246,13 @@ theorem rfs_family_deformation_of_projected_frontier
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon :=
+            DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) (Γ p)) + epsilon :=
   rfs_family_deformation_of_frontier B e Γ epsilon ell hepsilon L₀ Theta₀ Ainit hL₀ hTheta₀
     hAinit hprepared
     (preparedFamilyFlowData_of_ramp_frontiers B e L₀ Theta₀ hcontinuous hexists hfamily hbounds

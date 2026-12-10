@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData
 
 universe u
 
@@ -26,7 +26,7 @@ universe u
 
 @[expose] def standardCapWarp (r : ℝ) : ℝ := Real.sqrt 2 * Real.sin (standardCapAngle r)
 
-@[expose] def standardCapInner (x v w : ThreeSpace) : ℝ :=
+@[expose] def standardCapInner (x v w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) : ℝ :=
   if x = 0 then ⟪v, w⟫_ℝ else
     (standardCapWarp ‖x‖ / ‖x‖) ^ 2 * ⟪v, w⟫_ℝ +
       (1 - (standardCapWarp ‖x‖ / ‖x‖) ^ 2) * ⟪x, v⟫_ℝ * ⟪x, w⟫_ℝ / ‖x‖ ^ 2
@@ -34,26 +34,26 @@ universe u
 structure OrientedThreeStage where
   Carrier : Type u
   [topology : TopologicalSpace Carrier]
-  [charts : ChartedSpace ThreeSpace Carrier]
-  [smooth : IsManifold ThreeModel ∞ Carrier]
+  [charts : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Carrier]
+  [smooth : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Carrier]
   [hausdorff : T2Space Carrier]
   [compact : CompactSpace Carrier]
-  orientation : TangentOrientationSection Carrier
+  orientation : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection Carrier
 
 attribute [instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
 namespace OrientedThreeStage
 
-abbrev Metric (P : OrientedThreeStage.{u}) := SmoothRiemannianMetric ThreeModel P.Carrier
+abbrev Metric (P : OrientedThreeStage.{u}) := SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier
 
 @[expose] def chartVector (P : OrientedThreeStage.{u}) (p x : P.Carrier) (i : Fin 3) :
-    TangentSpace ThreeModel x :=
-  (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).symmL ℝ x
+    TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x :=
+  (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p).symmL ℝ x
     (EuclideanSpace.single i (1 : ℝ))
 
 end OrientedThreeStage
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.EventData
 
 end

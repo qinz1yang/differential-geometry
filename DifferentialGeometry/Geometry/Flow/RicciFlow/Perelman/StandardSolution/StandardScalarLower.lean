@@ -8,14 +8,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLower
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Integral.Measure
+open Set Bundle Manifold DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 
@@ -36,7 +34,7 @@ private theorem scalar_lower_closed (S : PartialStandardSolution)
     (fun x => by
       change 1 ≤ metricScalarAt (S.metric 0) x
       rw [S.initial]
-      exact Geometry.Neck.StandardCap.one_le_metricScalarAt x)
+      exact DifferentialGeometry.Geometry.Neck.one_le_metricScalarAt x)
   intro t ht x
   exact h t ht x
 
@@ -47,5 +45,5 @@ theorem PartialStandardSolution.one_le_scalar (S : PartialStandardSolution)
   · exact scalar_lower_closed S t hp htime.2 t ⟨hp.le, le_rfl⟩ x
   · have hz : t = 0 := le_antisymm (le_of_not_gt hp) htime.1
     rw [hz, S.initial]
-    exact Geometry.Neck.StandardCap.one_le_metricScalarAt x
+    exact DifferentialGeometry.Geometry.Neck.one_le_metricScalarAt x
 end DifferentialGeometry.RicciFlow

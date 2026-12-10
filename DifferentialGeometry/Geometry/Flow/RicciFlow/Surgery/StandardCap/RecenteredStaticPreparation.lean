@@ -16,7 +16,7 @@ open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 universe u v w
 
 theorem exists_uniform_recentered_static_preparation :
@@ -36,9 +36,9 @@ theorem exists_uniform_recentered_static_preparation :
             d'.map = d.recenteringMap hσ hfit ∧ d'.retainedSide = true ∧
             |metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀ - 1| ≤ c * δ ∧
             ∃ out : CanonicalStaticInsertionWitness d' A hA D m ε,
-              StaticInsertionAdditionalProperties C out := by
+              DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C out := by
   obtain ⟨c, δrec, hc, hδrec, hrec⟩ := exists_fixed_offset_recentering.{u, v, w}
-  obtain ⟨C, hC, A, hA, hsmall, hmod⟩ := exists_staticInsertion_with_additional_properties.{u, v, w}
+  obtain ⟨C, hC, A, hA, hsmall, hmod⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.exists_staticInsertion_with_additional_properties.{u, v, w}
   have hcpos : 0 < c := lt_of_lt_of_le (by norm_num) hc
   have hcollar : StaticCollarAdmits.{u, v, w} A hA := by
     intro D hD m ε hε
@@ -63,17 +63,17 @@ theorem exists_uniform_recentered_static_preparation :
   let d' := drec.lowerOrder (show m + 4 ≤ m + 6 by omega)
   obtain ⟨out, hout⟩ := hinsert (c * δ) (mul_pos hcpos hδ) hδiSmall g (d.offsetPoint hσ) d'
   exact ⟨hfit, d', hmap, hside, hratio, out, hout⟩
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end
 
 section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
-namespace DifferentialGeometry.RicciFlow.StandardCap
-open Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
 
 theorem exists_uniform_marked_recentered_static_preparation :
@@ -82,11 +82,11 @@ theorem exists_uniform_marked_recentered_static_preparation :
       ∀ (D : ℝ), 0 < D → ∀ (m : ℕ) (ε : ℝ), 0 < ε →
       ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 4 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeModel ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric ThreeModel M) {δ : ℝ} {k : ℕ}
-        (N : NormalizedNeck g δ k), δ ≤ δ₀ → ∀ hk : m + 6 ≤ k,
+        [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) {δ : ℝ} {k : ℕ}
+        (N : StaticCap.NormalizedNeck g δ k), δ ≤ δ₀ → ∀ hk : m + 6 ≤ k,
         ∀ (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-          (he : sphereDiffeo (n := 2) e spherePoint = N.sphereMark) (side : Bool),
+          (he : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e spherePoint = N.sphereMark) (side : Bool),
         let d₀ := (N.rotatedDatum e he side).lowerOrder hk
         ∀ (σ : ℝ) (hσ : σ ^ 2 = 1),
           ∃ hfit : (c * δ)⁻¹ + 1 ≤ δ⁻¹,
@@ -96,7 +96,7 @@ theorem exists_uniform_marked_recentered_static_preparation :
             N.scale / 2 ≤ metricScalarAt g (d₀.offsetPoint hσ) ∧
             metricScalarAt g (d₀.offsetPoint hσ) ≤ (3 / 2 : ℝ) * N.scale ∧
             ∃ out : CanonicalStaticInsertionWitness d A hA D m ε,
-              StaticInsertionAdditionalProperties C out := by
+              DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C out := by
   obtain ⟨c, hc, C, hC, A, hA, hsmall, hfactory⟩ := exists_uniform_recentered_static_preparation.{0, 0, u}
   refine ⟨c, hc, C, hC, A, hA, hsmall.1, ?_⟩
   intro D hD m ε hε
@@ -110,7 +110,7 @@ theorem exists_uniform_marked_recentered_static_preparation :
   rw [← N.scale_scalar] at hratio
   exact ⟨hfit, d, hmap, hside, hratio, hbound.1, hbound.2, out, hout⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end
 
 set_option autoImplicit false
@@ -118,7 +118,7 @@ noncomputable section
 open Set Filter Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 universe u v w
 
 theorem exists_staticInsertion_modulus :
@@ -153,4 +153,4 @@ theorem exists_staticInsertion_modulus :
   obtain ⟨n, hn, hp⟩ := hw δ hδ hle
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
   simpa only [hn, inv_inv] using hp g x₀ d
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

@@ -8,10 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedCompon
 
 section
 
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -19,7 +16,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -184,7 +181,6 @@ end DifferentialGeometry.Analysis.Parabolic
 end
 
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -193,7 +189,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -19,12 +19,12 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def coneRadial (p : ℕ) (a b y₁ K η : ℝ) : ℝ :=
   (1 - Analysis.Parabolic.Energy.timeCutoff a b η) * ((η - y₁) / (η + y₁)) ^ p / 2 + Analysis.Parabolic.Energy.timeCutoff a b η * coneProfile K η
 
-def discAngle (w : ℂ) : ℝ := halfArg ‖w‖ w.re w.im
+def discAngle (w : ℂ) : ℝ := DifferentialGeometry.Geometry.Euclidean.halfArg ‖w‖ w.re w.im
 
 theorem discAngle_mul_exp {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) {t : ℝ}
     (ht1 : -Real.pi < discAngle w + t) (ht2 : discAngle w + t < Real.pi) :
@@ -196,7 +196,7 @@ theorem cornerCone_eq_bridgeOne (p : ℕ) {a b φa φb : ℝ} (hab : a < b) (hφ
     simpa using this
   have hpos := σ.bridgeOne_cone_pos hz
   rw [sub_neg_eq_add] at hpos
-  have hp := negHalfArg_polar hG hpos hsq
+  have hp := Analysis.Complex.negHalfArg_polar hG hpos hsq
   rw [cornerCone, angleCone, angleConeBlend, coneLambda, coneRadial, timeCutoff_eq_one_of_le hab hη,
     timeCutoff_eq_zero_of_le hφ hl]
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, add_zero, zero_div]
@@ -228,7 +228,7 @@ theorem hasDerivAt_discAngle_circle {z : ℂ} (hz : z ∈ σ.domOne) :
       discAngle (σ.discOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t))) 1 0 := by
   have hv := σ.vertexOne_im_pos
   have hω := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
-  have hm : discAngle (σ.discOne z) ∈ Set.Ioo (-Real.pi) Real.pi := halfArg_mem _ _ _
+  have hm : discAngle (σ.discOne z) ∈ Set.Ioo (-Real.pi) Real.pi := Analysis.Complex.halfArg_mem _ _ _
   have hc : ContinuousAt (fun t : ℝ => discAngle (σ.discOne z) + t) 0 :=
     (continuous_const.add continuous_id).continuousAt
   have h1 : ∀ᶠ t : ℝ in 𝓝 0, -Real.pi < discAngle (σ.discOne z) + t :=
@@ -419,18 +419,18 @@ theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈
       rw [this]
     · exact (innerBridge_im_pos σ.constK_pos (Geometry.Hyperbolic.cuspZeroHeight_pos hz2.1) (σ.etaOne_pos hz2.1)
         (σ.cofTwo_pos hz2) h).le
-  have hΘ1 : 0 ≤ σ.angleOneCone z := le_of_lt negHalfArg_mem.1
+  have hΘ1 : 0 ≤ σ.angleOneCone z := le_of_lt Analysis.Complex.negHalfArg_mem.1
   have hΘ2π : σ.angleTwoCone z ≤ Real.pi := by
-    unfold angleTwoCone halfArg
+    unfold angleTwoCone DifferentialGeometry.Geometry.Euclidean.halfArg
     have := Real.arctan_lt_pi_div_two ((σ.bridgeTwo z).im /
       (coneProfile σ.constK (σ.etaOne z) + ((σ.bridgeTwo z).re + 3 / 2)))
     linarith only [this]
   have hΘ1π : σ.angleOneCone z ≤ Real.pi := by
-    unfold angleOneCone negHalfArg
+    unfold angleOneCone Analysis.Complex.negHalfArg
     have := Real.arctan_nonneg.2 (div_nonneg hI1 hp1.le)
     linarith only [this]
-  have hc1 := negHalfArg_cos hG hp1 h1
-  have hc2 := halfArg_cos hG hp2 h2
+  have hc1 := Analysis.Complex.negHalfArg_cos hG hp1 h1
+  have hc2 := DifferentialGeometry.Geometry.Euclidean.halfArg_cos hG hp2 h2
   have hR : (σ.bridgeOne z).re < (σ.bridgeTwo z).re := by
     have n1 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne hz1)
     have n2 : (σ.bridgeTwo z).re ^ 2 + (σ.bridgeTwo z).im ^ 2 < 4 := by
@@ -453,4 +453,4 @@ theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

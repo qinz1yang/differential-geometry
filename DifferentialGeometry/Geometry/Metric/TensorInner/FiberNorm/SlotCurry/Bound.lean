@@ -9,10 +9,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry
 
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -36,7 +36,7 @@ theorem riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame
         riemannianFiberNormSq (I := I) (M := M) g 0 s x
           (slot0Curry (I := I) (M := M) g x s e K₀ T a) := by
   classical
-  rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x (s + 1) e
+  rw [OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x (s + 1) e
     hreprSucc T K₀]
   rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
         (fun (pr : Fin n × (Fin s → Fin n)) =>
@@ -47,7 +47,7 @@ theorem riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame
         (fun pr => by simp [Fin.consEquiv])]
   rw [Fintype.sum_prod_type]
   refine Finset.sum_congr rfl (fun a _ => ?_)
-  rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
+  rw [OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
         (slot0Curry (I := I) (M := M) g x s e K₀ T a) K₀]
   refine Finset.sum_congr rfl (fun J' _ => ?_)
   rw [fiberNormSqComponent_slot0Curry (I := I) (M := M) g x s e K₀ T a J']
@@ -144,5 +144,5 @@ theorem exists_riemannianFiberNormSq_slot0Curry_le
   exact riemannianFiberNormSq_slot0Curry_le_of_frame (I := I) (M := M) g s x e K₀
     hreprS hreprSucc T a
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry

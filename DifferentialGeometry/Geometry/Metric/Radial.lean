@@ -37,7 +37,7 @@ theorem abs_radial_diff_sub_dist_le
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -118,4 +118,4 @@ theorem radialBilinearForm_polar {e : E} (he : ‖e‖ = 1)
   field_simp
   ring
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

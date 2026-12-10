@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 open Set
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {M H V : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -161,4 +161,4 @@ theorem norm_lt_of_level_of_straight_line {a η g : V} {τ ℓ : ℝ} (hτ : τ 
   rw [← hsplit] at this
   linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

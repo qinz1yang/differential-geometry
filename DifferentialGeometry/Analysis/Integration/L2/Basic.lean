@@ -18,11 +18,11 @@ noncomputable section
 open Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2
 
-open DifferentialGeometry.Integral.Measure
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem abs_integral_mul_le_eLpNorm_two
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {f g : α → ℝ}
@@ -62,7 +62,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance Basic.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
@@ -127,6 +127,6 @@ theorem lpNorm_two_sq_eq_integral_sq
   rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   exact sq_abs (f x)
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2

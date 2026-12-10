@@ -32,7 +32,7 @@ def FlowTo.scale {g₀ : SmoothRiemannianMetric I M} {T : ℝ}
     exact ⟨div_nonneg ht.1 hc.le, (div_lt_iff₀ hc).mpr (by nlinarith [ht.2])⟩
   have hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (g p.1) x₀ p.2 i j)
         (Ico 0 (c * T) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
@@ -57,7 +57,7 @@ def FlowTo.scale {g₀ : SmoothRiemannianMetric I M} {T : ℝ}
         -2 * ricciTensor (F.S.metric (t / c)) x v w := by field_simp
     convert! hh using 1
     simp only [g, ricciTensor_scaleMetric, heq]
-  let S : SolutionFamily (I := I) (M := M) :=
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := g }
   refine ⟨hT, S, solutionOn_of_joint hT g hjoint hpde, ?_, hjoint, hpde⟩
   change scaleMetric c hc (F.S.metric (0 / c)) = _

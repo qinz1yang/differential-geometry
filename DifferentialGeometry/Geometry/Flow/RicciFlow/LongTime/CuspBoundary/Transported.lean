@@ -18,7 +18,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem PrescribedCuspMeridian.transported_eq_comp (M : PrescribedCuspMeridian cores)
@@ -121,7 +121,7 @@ theorem PrescribedCuspMeridian.eventually_length_transported_le
 
 theorem PrescribedCuspMeridian.loop_velocity_ne_zero (M : PrescribedCuspMeridian cores)
     (s : ℝ) : mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1 ≠ 0 :=
-  DifferentialGeometry.Geometry.Riemannian.Geodesic.loop_velocity_ne_zero_of_isEmbedding _ M.loop M.smooth M.geodesic M.embedded s
+  DifferentialGeometry.Geometry.Geodesic.loop_velocity_ne_zero_of_isEmbedding _ M.loop M.smooth M.geodesic M.embedded s
 
 theorem PrescribedCuspMeridian.velocity_transported (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ) :

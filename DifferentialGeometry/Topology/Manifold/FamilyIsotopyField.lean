@@ -98,7 +98,7 @@ theorem exists_localField [T2Space M]
     subst h1
     have h2 : F (t, x) = F (t, x') := (Prod.ext_iff.mp h).2
     exact Prod.ext rfl (hinj t (hJcd ht) hx hx' h2)
-  obtain ⟨Φ0, hSΦ0, hΦ0⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+  obtain ⟨Φ0, hSΦ0, hΦ0⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hloc hSc hSne hinjG
   let Φ := DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ0 (J ×ˢ U) hopen
   have hΦapp : ∀ p, Φ p = DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F p := fun p => congrFun hΦ0 p

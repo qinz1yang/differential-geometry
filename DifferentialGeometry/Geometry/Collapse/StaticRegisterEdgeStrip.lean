@@ -11,8 +11,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -20,8 +20,8 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def coarseBorderBound (Δ τ : ℝ) : ℝ :=
   min (min (τ * Δ / 10 ^ 9) (1 / (10 ^ 6 * Δ))) (1 / 10 ^ 4)
@@ -110,7 +110,7 @@ def edgeStripModel {p : X} {q : Y} {C b s : ℝ} (hC : 0 ≤ C) (ρ : X → ℝ)
     (F : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
       p (WithLp.toLp 2 ((0 : ℝ), q)) b)
     (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s) (Δ τ b' s' : ℝ) : Prop :=
-  let E : Set X := {x | @isEdgePoint.{0, 0} X
+  let E : Set X := {x | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} X
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
   letI := mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
   IsClosed (closure E) ∧ p ∈ closure E ∧ F.stripMap G p = 0 ∧
@@ -151,7 +151,7 @@ theorem edge_strip_model_of_numeric {p : X} {q : Y} {C : ℝ} {hC : 0 ≤ C}
   have h1 : (1 : ℝ) / (1000000 * Δ) = 1 / (10 ^ 6 * Δ) := by norm_num
   have h2 : s' / (100000000 * Δ ^ 2) = s' / (10 ^ 8 * Δ ^ 2) := by norm_num
   have h3 : τ * Δ / 1000000000 = τ * Δ / 10 ^ 9 := by norm_num
-  exact coarse_border_of_physical_lipschitz_scale (hC := hC) hρ hρpos F G hΔ hτ
+  exact DifferentialGeometry.Geometry.Metric.Approximation.coarse_border_of_physical_lipschitz_scale (hC := hC) hρ hρpos F G hΔ hτ
     (by norm_num at hτs ⊢; linarith) (by rw [hΛc, h1]; exact hΛl.1) (by rw [hΛc, h2]; exact hΛl.2)
     (by rw [h1]; exact hb'W.1.2) (by rw [h1]; exact hs'W.1.2) (by rw [h3]; exact hb'W.1.1)
     (by rw [h3]; exact hs'W.1.1) hsb' hss' hbs hlength
@@ -219,8 +219,8 @@ end DifferentialGeometry.Geometry.Collapse
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -285,11 +285,11 @@ theorem kleinerLottProductApprox_of_numeric {p a : X} {q : Y} {Δ τ C b s b' s'
     kernel_forms hnum
   have hΛc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ.le
   have hclose : |ρ a - 1| ≤ 101 * Δ * Λ := by
-    have hh := abs_scale_ratio_sub_one_le hρ (p := p) (a := a) (by rw [hρp]; norm_num)
+    have hh := DifferentialGeometry.Geometry.Metric.Scaling.abs_scale_ratio_sub_one_le hρ (p := p) (a := a) (by rw [hρp]; norm_num)
     rw [hρp, div_one, div_one, hΛc] at hh
     exact hh.trans (by nlinarith [mul_le_mul_of_nonneg_left ha hΛ.le])
   obtain ⟨-, -, hFerror, hFdomain, hcontraction, hGdomain, hGerror⟩ :=
-    edge_recenter_rescale_budgets hΔ hΛ.le hρa F.error_pos G.error_pos
+    DifferentialGeometry.Geometry.Metric.Approximation.edge_recenter_rescale_budgets hΔ hΛ.le hρa F.error_pos G.error_pos
       hb' hs' hsb' hss' hscale hend hbΔ hσβ hσσ hβσ hββ hclose
       dist_nonneg ha dist_nonneg hqa
   have hG := G.exists_recenterRescaleInterval_strict hC (F.toFun a).snd (inv_pos.mpr hρa) hs'
@@ -312,7 +312,7 @@ theorem kleinerLottProductApprox_rescale {p a : X} {q : Y} {Δ τ C b s b' s' Λ
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).rescale (ρ a / ρ p)⁻¹
           (inv_pos.mpr (div_pos (hρpos a) (hρpos p))) =
         mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a)) := by
-  have hr := @lipschitzWith_normalized_scale X mX ρ (Real.toNNReal Λ) hρ p (hρpos p)
+  have hr := @DifferentialGeometry.Geometry.Metric.Scaling.lipschitzWith_normalized_scale X mX ρ (Real.toNNReal Λ) hρ p (hρpos p)
   have hra : @dist X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toDist a p ≤ 101 * Δ := by
     rw [MetricSpace.rescale_dist, ← div_eq_inv_mul, div_le_iff₀ (hρpos p)]
     exact ha

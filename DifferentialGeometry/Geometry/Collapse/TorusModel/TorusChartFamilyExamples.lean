@@ -33,15 +33,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function _root_.Metric DifferentialGeometry.MetricGeometry
+open Set Function _root_.Metric DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 

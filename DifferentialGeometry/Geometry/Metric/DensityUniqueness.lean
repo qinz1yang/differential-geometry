@@ -9,8 +9,8 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 namespace DifferentialGeometry
 
 open MeasureTheory
-open DifferentialGeometry.TensorMetric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -48,9 +48,9 @@ theorem metric_eq_of_integral_density_eq_zero
   have hdiff : metricDiffAt (I := I) g₁ g₂ x = 0 := by
     apply (normSq0S_eq_zero_iff (I := I) g₁ x 2 (metricDiffAt (I := I) g₁ g₂ x)).mp
     simpa only [metricDiffSq_def] using hpoint x
-  have hval := congrArg (fun A : Tensor0SSpace 2 I x =>
+  have hval := congrArg (fun A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x =>
     A (fun i : Fin 2 => if i = 0 then v else w)) hdiff
-  simp only [metricDiffAt_apply, Tensor0SSpace.zero_apply] at hval
+  simp only [metricDiffAt_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.zero_apply] at hval
   norm_num at hval
   linarith
 

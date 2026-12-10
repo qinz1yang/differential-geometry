@@ -21,7 +21,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped BigOperators _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -31,9 +31,9 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem pinchParabolic_of_react
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T delta : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
@@ -74,7 +74,7 @@ theorem pinchParabolic_of_react
           =
         (ricciCoordRough (I := I) S t x v -
             delta *
-              (DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
+              (DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
                   (S.scalar t) x *
                 (S.metric t).inner x v v)) +
           pinchCoordReact (I := I) S delta t x v := by
@@ -86,9 +86,9 @@ theorem pinchParabolic_of_react
             ring
 
 theorem pinchParabolic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T delta : Real}
     (hdelta13 : delta < (1 : Real) / 3)
@@ -109,42 +109,42 @@ theorem pinchParabolic
 
 theorem pinchSpatialModel
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta : Real) :
     TensorSpatialDerivs (I := I) (M := M)
       (fun t : Real => S.connection t) (pinchSec (I := I) S delta)
       (pinchNablaModel (I := I) S delta)
       (pinchNab2ModelSec (I := I) S delta) := by
   constructor
   · intro t
-    let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
+    let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2
-    let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
+    let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 3
     have hRic := (ricciSpatialWeakMaximumPrinciple (I := I) S).first t
     have hRg := scalarMetric1Sec_realizes (I := I) S t
     have hscaled :
-        TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+        TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2 (S.connection t)
-          (delta • tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+          (delta • DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
             (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
             (fun x : M => S.scalar t x)
             (by
-              simpa [SolutionFamily.scalar] using
+              simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
                 metricScalar_smooth (I := I) (M := M) (S.metric t))
             (metricTensorField (I := I) (S.metric t)))
           (delta • scalarMetric1Sec (I := I) S t) :=
-      TotalNabla0SRealizes.smul (I := I) (M := M) delta hRg
+      TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M) delta hRg
     have hscaled' :
-        TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+        TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2 (S.connection t)
-          (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+          (DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
             (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
             (fun x : M => delta * S.scalar t x)
             (by
               have hR :
                   ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
                     (fun x : M => S.scalar t x) := by
-                simpa [SolutionFamily.scalar] using
+                simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
                   metricScalar_smooth (I := I) (M := M) (S.metric t)
               have hmul : ((fun _ : M => delta) * fun x : M => S.scalar t x) =
                   fun x : M => delta * S.scalar t x := by
@@ -156,34 +156,34 @@ theorem pinchSpatialModel
       convert hscaled using 1
       apply ContMDiffSection.ext
       intro x
-      simp [tensor0SField_smulByFun_apply, smul_smul]
-    have hneg := TotalNabla0SRealizes.smul (I := I) (M := M)
+      simp [DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SField_smulByFun_apply, smul_smul]
+    have hneg := TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M)
       (-1 : Real) hscaled'
-    have hadd := TotalNabla0SRealizes.add (I := I) (M := M) hRic hneg
+    have hadd := TensorNabla.Iterated.TotalNabla0SRealizes.add (I := I) (M := M) hRic hneg
     simpa [pinchSec, pinchNablaModel, sub_eq_add_neg, smul_smul,
-      tensor0SField_smulByFun_apply, mul_assoc, mul_left_comm, mul_comm]
+      DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SField_smulByFun_apply, mul_assoc, mul_left_comm, mul_comm]
       using hadd
   · intro t
-    let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
+    let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 3
-    let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
+    let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 4
     have hRic := (ricciSpatialWeakMaximumPrinciple (I := I) S).second t
     have hRg := scalarMetric2Sec_realizes (I := I) S t
-    have hscaled := TotalNabla0SRealizes.smul (I := I) (M := M)
+    have hscaled := TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M)
       delta hRg
-    have hneg := TotalNabla0SRealizes.smul (I := I) (M := M)
+    have hneg := TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M)
       (-1 : Real) hscaled
-    have hadd := TotalNabla0SRealizes.add (I := I) (M := M) hRic hneg
+    have hadd := TensorNabla.Iterated.TotalNabla0SRealizes.add (I := I) (M := M) hRic hneg
     simpa [pinchNablaModel, pinchNab2ModelSec, sub_eq_add_neg, smul_smul]
       using hadd
 
 theorem pinchSecFamilyContinuousOnSet
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (delta : Real) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
       (fun t x => (pinchSec (I := I) S delta) t x) := by
   have hcoef :
       Continuous (fun q : {t : Real // t ∈ D.carrier} × M =>
@@ -196,39 +196,39 @@ theorem pinchSecFamilyContinuousOnSet
           ScalarContinuousOn (I := I) (M := M) S D)
     exact continuous_const.mul hscalarSub
   have hmetric :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x => metricTensorField (I := I) (S.metric t) x) := by
-    simpa [SolutionFamily.family] using hS.smoothMetric.metricTensor_cont
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hS.smoothMetric.metricTensor_cont
   have hscaled :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x =>
           (delta * S.scalar t x) •
             metricTensorField (I := I) (S.metric t) x) :=
-    tensor0SFamilyContinuousOnSet.smul (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.smul (I := I) (M := M)
       (s := 2) (K := D.carrier)
       (f := fun t x => delta * S.scalar t x)
       (A := fun t x => metricTensorField (I := I) (S.metric t) x)
       hcoef hmetric
   have hneg :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x =>
           (-1 : Real) •
             ((delta * S.scalar t x) •
               metricTensorField (I := I) (S.metric t) x)) :=
-    tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
       (s := 2) (K := D.carrier)
       (A := fun t x =>
         (delta * S.scalar t x) •
           metricTensorField (I := I) (S.metric t) x)
       (-1 : Real) hscaled
   have hsum :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x =>
           S.ricci t x +
             (-1 : Real) •
               ((delta * S.scalar t x) •
                 metricTensorField (I := I) (S.metric t) x)) :=
-    tensor0SFamilyContinuousOnSet.add (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.add (I := I) (M := M)
       (s := 2) (K := D.carrier)
       (A := fun t x => S.ricci t x)
       (B := fun t x =>
@@ -236,14 +236,14 @@ theorem pinchSecFamilyContinuousOnSet
           ((delta * S.scalar t x) •
             metricTensorField (I := I) (S.metric t) x))
       hS.ricciCont hneg
-  simpa [pinchSec, tensor0SField_smulByFun_apply] using hsum
+  simpa [pinchSec, DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SField_smulByFun_apply] using hsum
 
 theorem pinchLipFamilyContinuousOnSet
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
       (fun t x => (pinchLipSec (I := I) S) t x) := by
   have hscalarSub :
       Continuous (fun q : {t : Real // t ∈ D.carrier} × M =>
@@ -252,68 +252,68 @@ theorem pinchLipFamilyContinuousOnSet
       ({ scalar_continuousOn := hS.scalarCont } :
         ScalarContinuousOn (I := I) (M := M) S D)
   have hmetric :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x => metricTensorField (I := I) (S.metric t) x) := by
-    simpa [SolutionFamily.family] using hS.smoothMetric.metricTensor_cont
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hS.smoothMetric.metricTensor_cont
   have hscaled :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x =>
           S.scalar t x • metricTensorField (I := I) (S.metric t) x) :=
-    tensor0SFamilyContinuousOnSet.smul (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.smul (I := I) (M := M)
       (s := 2) (K := D.carrier)
       (f := fun t x => S.scalar t x)
       (A := fun t x => metricTensorField (I := I) (S.metric t) x)
       hscalarSub hmetric
   have hneg :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x =>
           (-1 : Real) •
             (S.scalar t x • metricTensorField (I := I) (S.metric t) x)) :=
-    tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
       (s := 2) (K := D.carrier)
       (A := fun t x =>
         S.scalar t x • metricTensorField (I := I) (S.metric t) x)
       (-1 : Real) hscaled
   have hric3 :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x => (3 : Real) • S.ricci t x) :=
-    tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
       (s := 2) (K := D.carrier)
       (A := fun t x => S.ricci t x) (3 : Real) hS.ricciCont
   have hsum :
-      tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x =>
           (3 : Real) • S.ricci t x +
             (-1 : Real) •
               (S.scalar t x •
                 metricTensorField (I := I) (S.metric t) x)) :=
-    tensor0SFamilyContinuousOnSet.add (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.add (I := I) (M := M)
       (s := 2) (K := D.carrier)
       (A := fun t x => (3 : Real) • S.ricci t x)
       (B := fun t x =>
         (-1 : Real) •
           (S.scalar t x • metricTensorField (I := I) (S.metric t) x))
       hric3 hneg
-  simpa [pinchLipSec, tensor0SField_smulByFun_apply] using hsum
+  simpa [pinchLipSec, DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SField_smulByFun_apply] using hsum
 
 theorem pinchLip_tangentBundle_cont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {K : Set Real}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} {K : Set Real}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (hK : K ⊆ D.carrier) :
     Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
-      TotalSpace.mk' (Tensor0SModel 2 Real E)
-        (E := fun x : M => Tensor0SSpace 2 I x) q.2.proj
+      TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 Real E)
+        (E := fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) q.2.proj
         ((pinchLipSec (I := I) S) q.1.1 q.2.proj)) := by
-  exact tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
-    (tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+  exact DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
+    (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
       (pinchLipFamilyContinuousOnSet (I := I) S hS) hK)
 
 theorem pinchLip_bound_Icc
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompactSpace M] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {t0 t1 : Real}
     (hK : Set.Icc t0 t1 ⊆ D.carrier) :
@@ -323,13 +323,13 @@ theorem pinchLip_bound_Icc
           |(pinchLipSec (I := I) S t x) (vec2 (I := I) v v)| ≤
             C * (S.metric t).inner x v v := by
   let G : Real -> SmoothRiemannianMetric I M := fun t => S.metric t
-  let A : (t : Real) -> (x : M) -> Tensor0SSpace 2 I x :=
+  let A : (t : Real) -> (x : M) -> DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x :=
     fun t x => (pinchLipSec (I := I) S) t x
   have hGcont :
       Continuous
         (metricTimeBundleQuad (I := I) (M := M) G (Set.Icc t0 t1)) := by
-    simpa [G, SolutionFamily.family] using
-      metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := I) (M := M)
+    simpa [G, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
+      DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := I) (M := M)
         S.metric hS.smoothMetric hK
   have hcompact :
       IsCompact
@@ -357,23 +357,23 @@ theorem pinchLip_bound_Icc
   simpa [G, A, tensorQuadraticForm, vec2_self_eq_const] using hbound t ht x v
 
 theorem pinchSec_tangentBundle_cont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {K : Set Real}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} {K : Set Real}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (delta : Real)
     (hK : K ⊆ D.carrier) :
     Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
-      TotalSpace.mk' (Tensor0SModel 2 Real E)
-        (E := fun x : M => Tensor0SSpace 2 I x) q.2.proj
+      TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 Real E)
+        (E := fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) q.2.proj
         ((pinchSec (I := I) S delta) q.1.1 q.2.proj)) := by
-  exact tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
-    (tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+  exact DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
+    (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
       (pinchSecFamilyContinuousOnSet (I := I) S hS delta) hK)
 
 theorem pinchSec_tensorQuadCont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {K : Set Real}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} {K : Set Real}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (delta : Real)
     (hK : K ⊆ D.carrier) :
     Continuous
@@ -383,9 +383,9 @@ theorem pinchSec_tensorQuadCont
     (pinchSec_tangentBundle_cont (I := I) S hS delta hK)
 
 theorem pinchEval_contOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T delta : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (x : M) (v w : TangentSpace I x) :
@@ -395,16 +395,16 @@ theorem pinchEval_contOn
           (pinchSec (I := I) S delta) t x v w)
       (Set.Icc 0 T) := by
   have hcont :=
-    tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
-      (tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
+      (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
         (pinchSecFamilyContinuousOnSet (I := I) S hS delta) hTsub)
       x v w
   simpa [twoTensorSecToFamily] using hcont
 
 theorem pinchMetricGain
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompactSpace M] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hTreg : Set.Ioc 0 T ⊆ D.regular) :
@@ -430,11 +430,11 @@ theorem pinchMetricGain
                       epsilon * ((S.metric t).inner x v v +
                         (delta + t - t0) * metricDeriv t x v)) := by
   let A : (t : Real) -> (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
     fun t x => (-2 : Real) • S.ricci t x
   have hgain := metricGainControl_of_metricVariationOn (I := I) (M := M)
     (D := D) (G := (S.family D))
-    (Ric := RicciAtFamily.toTensorField (I := I) S.ricciAt)
+    (Ric := DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := I) S.ricciAt)
     (A := A) (T := T)
     (by
       simpa [MetricVariationEquationOn] using hS.equation)
@@ -458,43 +458,43 @@ theorem pinchMetricGain
             ∀ x, ∀ v : TangentSpace I x,
               tensorQuadraticForm (I := I) (M := M) (A t x) v =
                 (-2 : Real) *
-                  RicciAtFamily.toTensorField (I := I) S.ricciAt t x v v := by
+                  DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := I) S.ricciAt t x v v := by
         intro t ht x v
-        simp [A, tensorQuadraticForm, vec2_self_eq_const, RicciAtFamily.toTensorField,
-          SolutionFamily.ricci, SolutionFamily.ricci, SolutionFamily.ricciAt,
-          SolutionFamily.ricciAt]
+        simp [A, tensorQuadraticForm, vec2_self_eq_const, DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField,
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
       have hGcont :
           Continuous
             (metricTimeBundleQuad (I := I) (M := M)
               (fun t => S.metric t)
               (Set.Icc t0 (t0 + deltaRaw))) := by
-        exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+        exact DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
           (I := I) (M := M) S.metric hS.smoothMetric hcarrier
       have hAcont :
           Continuous (fun q :
               {t : Real // t ∈ Set.Icc t0 (t0 + deltaRaw)} ×
                   TangentBundle I M =>
-            TotalSpace.mk' (Tensor0SModel 2 Real E)
-              (E := fun x : M => Tensor0SSpace 2 I x) q.2.proj
+            TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 Real E)
+              (E := fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) q.2.proj
               (A q.1.1 q.2.proj)) := by
         have hAset :
-            tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+            DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
               (Set.Icc t0 (t0 + deltaRaw)) A :=
-          tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
+          DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
             (s := 2) (K := Set.Icc t0 (t0 + deltaRaw))
             (A := fun t x => S.ricci t x) (-2 : Real)
-            (tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+            (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
               hS.ricciCont hcarrier)
-        exact tensor0SFamilyContinuousOnSet.tangentBundle
+        exact DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.tangentBundle
           (I := I) (M := M) hAset
       exact ⟨deltaRaw, hdeltaRaw, hdeltaRawT, hcarrier, hregular,
         hAeval, hGcont, hAcont⟩)
-  simpa [SolutionFamily.family] using hgain
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hgain
 
 theorem pinchSmallLip
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T delta : Real}
     (hdelta : delta < (1 : Real) / 3)
@@ -583,9 +583,9 @@ theorem pinchSmallLip
       simp [c, gvv, mul_assoc]
 
 theorem pinchBarrierRegularity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T delta : Real}
     (hdelta : delta < (1 : Real) / 3)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -600,7 +600,7 @@ theorem pinchBarrierRegularity
     exact pinchEval_contOn (I := I) (M := M) S hS hTsub x v w
   metric_eval_continuous := by
     intro x v w
-    simpa [SolutionFamily.family] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       ((hS.smoothMetric.coeff_cont x v w).mono hTsub)
   barrier_eval_continuous := by
     intro epsilon d t0 hsub x v w
@@ -617,7 +617,7 @@ theorem pinchBarrierRegularity
           (Set.Icc t0 (t0 + d)) := by
       exact
         (by
-          simpa [SolutionFamily.family] using
+          simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
             ((hS.smoothMetric.coeff_cont x v w).mono hTsub) :
           ContinuousOn
             (fun t : Real => (S.metric t).inner x v w)
@@ -648,9 +648,9 @@ theorem pinchBarrierRegularity
     exact pinchSmallLip (I := I) (M := M) S hS hdelta hdim hTsub delta0 t0
 
 theorem pinchSec_tensorWeakMaximumPrincipleSectionCompactness
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompactSpace M] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T delta : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     {N : TwoTensorReaction (I := I) (M := M)}
@@ -664,7 +664,7 @@ theorem pinchSec_tensorWeakMaximumPrincipleSectionCompactness
     (N := N) (T := T)
     hTsub hS.smoothMetric
     (pinchSec_symm (I := I) S delta (Set.Icc 0 T))
-    (by simpa [SolutionFamily.family] using hbar)
+    (by simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hbar)
     (fun d t0 _hd hsub =>
       pinchSec_tangentBundle_cont (I := I) S hS delta
         (fun t ht => hTsub (hsub ht)))
@@ -673,7 +673,7 @@ theorem pinchSec_tensorWeakMaximumPrincipleSectionCompactness
 
 structure RicciWeakMaximumPrincipleAssumptions
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) : Type _ where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) : Type _ where
   X : TimeDependentVectorField (I := I) (M := M)
   N : TwoTensorReaction (I := I) (M := M)
   regularity :
@@ -696,7 +696,7 @@ namespace RicciWeakMaximumPrincipleAssumptions
 
 theorem toTensorAssumptions
     [CompleteSpace E] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)} {T : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real}
     (data : RicciWeakMaximumPrincipleAssumptions (I := I) (M := M) S T) (hT : 0 <= T) :
     TensorWeakMaximumPrincipleAssumptions (I := I) (M := M)
       (fun t : Real => S.metric t) S.ricci data.X data.N
@@ -709,7 +709,7 @@ theorem toTensorAssumptions
   initial := data.initial
   connection_contMDiff_one := fun t => S.contMDiffCovariantDerivativeLocally_one t
   connection_contMDiff_infty := fun t => S.connection_contMDiffLocally t
-  metricCompatible := fun t => solution_isMetricCompatible (I := I) S t
+  metricCompatible := fun t => DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t
   spatial := ricciSpatialWeakMaximumPrinciple (I := I) S
 
 end RicciWeakMaximumPrincipleAssumptions
@@ -776,7 +776,7 @@ end RicciPinchingWeakMaximumPrincipleAssumptions
 
 structure RicciPinchingFlowWeakMaximumPrincipleAssumptions
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (T delta : Real) : Type _ where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T delta : Real) : Type _ where
   X : TimeDependentVectorField (I := I) (M := M)
   N : TwoTensorReaction (I := I) (M := M)
   regularity :
@@ -800,9 +800,9 @@ structure RicciPinchingFlowWeakMaximumPrincipleAssumptions
 namespace RicciPinchingFlowWeakMaximumPrincipleAssumptions
 
 def ofBarrier
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {T delta : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (X : TimeDependentVectorField (I := I) (M := M))
@@ -829,9 +829,9 @@ def ofBarrier
   null := hnull
 
 def ofSymmNull
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {T delta : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (X : TimeDependentVectorField (I := I) (M := M))
@@ -857,9 +857,9 @@ def ofSymmNull
     (null_of_symm (I := I) (M := M) hdep hnull)
 
 def ofShiftN
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {T delta : Real}
     (hdelta13 : delta < (1 : Real) / 3)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -885,9 +885,9 @@ def ofShiftN
       hdelta13 hdim)
 
 def ofShiftNReact
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T delta : Real}
     (hdelta13 : delta < (1 : Real) / 3)
@@ -911,9 +911,9 @@ def ofShiftNReact
       hTsub hTreg hreact)
 
 def ofShiftNDirect
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T delta : Real}
     (hdelta13 : delta < (1 : Real) / 3)
@@ -930,9 +930,9 @@ def ofShiftNDirect
     (pinchParabolic (I := I) (M := M) S hS hdelta13 hdim hTsub hTreg)
 
 def ofShiftNClosed
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T delta : Real}
     (hdelta13 : delta < (1 : Real) / 3)
@@ -946,7 +946,7 @@ def ofShiftNClosed
 
 def toRicciPinchingWeakMaximumPrincipleAssumptions
     [CompleteSpace E] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)} {T delta : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T delta : Real}
     (data : RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta) :
     RicciPinchingWeakMaximumPrincipleAssumptions (I := I) (M := M)
       (fun t : Real => S.metric t)
@@ -964,7 +964,7 @@ def toRicciPinchingWeakMaximumPrincipleAssumptions
   null := data.null
   connection_contMDiff_one := fun t => S.contMDiffCovariantDerivativeLocally_one t
   connection_contMDiff_infty := fun t => S.connection_contMDiffLocally t
-  metricCompatible := fun t => solution_isMetricCompatible (I := I) S t
+  metricCompatible := fun t => DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t
   spatial := data.spatial
 
 end RicciPinchingFlowWeakMaximumPrincipleAssumptions
@@ -974,7 +974,7 @@ theorem ricci_nonnegative_of_weak_maximum_principle_assumptions
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     [CompleteSpace E]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {T : Real}
     (hT : 0 <= T)
     (data : RicciWeakMaximumPrincipleAssumptions (I := I) (M := M) S T) :
@@ -1066,7 +1066,7 @@ theorem preserve
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     [CompleteSpace E]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T delta : Real}
     (data : RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta)
     (hT : 0 <= T)
@@ -1084,9 +1084,9 @@ theorem pinch_solution_closed
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T delta : Real}
     (hT : 0 ≤ T)
@@ -1107,9 +1107,9 @@ theorem ricci_nonnegative_of_closed_solution
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hT : 0 ≤ T)
@@ -1182,9 +1182,9 @@ theorem pinch_initial_solution_lt
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hT : 0 ≤ T)
@@ -1408,10 +1408,10 @@ theorem strict_pinch_solution_lt
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
     [Nonempty M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hT : 0 ≤ T)

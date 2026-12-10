@@ -9,6 +9,8 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AnnulusPath
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -20,44 +22,46 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_distance_le_of_interior_curve edist_le_elength)
 
 universe u
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem exists_protected_push (E : MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.exists_protected_push (E : EventData.MetricCutCapEvent P Q a s)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b) {Cp : ℝ}
     (hCp : 0 ≤ Cp)
-    (hpush : ∀ (u : E.old) (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+    (hpush : ∀ (u : E.old) (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = E.oldOutput u →
       ∃ u' : E.old, (∀ b, E.oldOutput u' ∉ (S b).window ''
-          {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
-        ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+          {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∧
+        ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
           γ 0 = E.oldOutput u ∧ γ 1 = E.oldOutput u' ∧
           MapsTo γ (Icc (0 : ℝ) 1) (interior (range E.oldOutput)) ∧
           riemannianCurveELength E.outputMetric γ 0 1 ≤
             ENNReal.ofReal (Cp / Real.sqrt (S b₀).neck.scale))
     (u : E.old)
     (hu : (∀ b, E.oldOutput u ∉ (S b).window ''
-        {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = E.oldOutput u) :
     ∃ (u' : E.old) (L : ℝ), 0 ≤ L ∧
       (∀ b, E.oldOutput u' ∉ (S b).window ''
-        {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
+        {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∧
       riemannianEDistOf E.terminal.metric (E.oldTerminal u) (E.oldTerminal u') ≤
         ENNReal.ofReal L ∧
       riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput u') ≤ ENNReal.ofReal L ∧
-      (L = 0 ∨ ∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+      (L = 0 ∨ ∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = E.oldOutput u ∧ L = Cp / Real.sqrt (S b₀).neck.scale) := by
   rcases hu with hprot | ⟨b₀, x, hx1, hx2, hxu⟩
   · refine ⟨u, 0, le_rfl, hprot, ?_, ?_, Or.inl rfl⟩
@@ -75,7 +79,7 @@ theorem exists_protected_push (E : MetricCutCapEvent P Q a s)
       rw [hγ0, hγ1] at h
       exact h.trans hlen
 
-theorem push_length_le {Cp c L D sc : ℝ} (hc : 0 < c) (hCp : 0 ≤ Cp)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.push_length_le {Cp c L D sc : ℝ} (hc : 0 < c) (hCp : 0 ≤ Cp)
     (hL : L = 0 ∨ L = Cp / Real.sqrt sc) (hD : 0 ≤ D)
     (hfar : L = Cp / Real.sqrt sc → c / Real.sqrt sc ≤ D) :
     L ≤ Cp / c * D := by
@@ -87,43 +91,43 @@ theorem push_length_le {Cp c L D sc : ℝ} (hc : 0 < c) (hCp : 0 ≤ Cp)
     rw [hL, hid]
     exact mul_le_mul_of_nonneg_left (hfar hL) (div_nonneg hCp hc.le)
 
-theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.oldTerminal_edist_le_mul_of_buffer (E : EventData.MetricCutCapEvent P Q a s)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : ε ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < D)
+    (hD : Neck.transitionEnd + 10 < D)
     {Cp c Cs : ℝ} (hCp : 0 ≤ Cp) (hc : 0 < c)
-    (hpush : ∀ (u : E.old) (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+    (hpush : ∀ (u : E.old) (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = E.oldOutput u →
       ∃ u' : E.old, (∀ b, E.oldOutput u' ∉ (S b).window ''
-          {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
-        ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+          {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∧
+        ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
           γ 0 = E.oldOutput u ∧ γ 1 = E.oldOutput u' ∧
           MapsTo γ (Icc (0 : ℝ) 1) (interior (range E.oldOutput)) ∧
           riemannianCurveELength E.outputMetric γ 0 1 ≤
             ENNReal.ofReal (Cp / Real.sqrt (S b₀).neck.scale))
-    (hshort : ∀ (u w : E.old) (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+    (hshort : ∀ (u w : E.old) (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = E.oldOutput u →
       riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput w) <
         ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale) →
-      ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+      ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
         γ 0 = E.oldOutput u ∧ γ 1 = E.oldOutput w ∧
         MapsTo γ (Icc (0 : ℝ) 1) (interior (range E.oldOutput)) ∧
         riemannianCurveELength E.outputMetric γ 0 1 ≤
           ENNReal.ofReal Cs * riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput w))
     (u w : E.old)
     (hu : (∀ b, E.oldOutput u ∉ (S b).window ''
-        {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = E.oldOutput u)
     (hw : (∀ b, E.oldOutput w ∉ (S b).window ''
-        {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = E.oldOutput w) :
     riemannianEDistOf E.terminal.metric (E.oldTerminal u) (E.oldTerminal w) ≤
       ENNReal.ofReal (max (1 + 4 * (Cp / c)) Cs) *
@@ -137,12 +141,12 @@ theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
   by_cases htop : dout = ⊤
   · rw [htop, ENNReal.mul_top (ENNReal.ofReal_pos.mpr (zero_lt_one.trans_le hCb1)).ne']
     exact le_top
-  by_cases hnear : (∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+  by_cases hnear : (∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
       (S b₀).window x = E.oldOutput u ∧
       dout < ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale)) ∨
-    (∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+    (∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
       (S b₀).window x = E.oldOutput w ∧
       dout < ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale))
   · have hCsCb : ENNReal.ofReal Cs ≤ ENNReal.ofReal Cb :=
@@ -166,14 +170,14 @@ theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
   have hDr0 : 0 ≤ Dr := ENNReal.toReal_nonneg
   have hdoutDr : dout = ENNReal.ofReal Dr := (ENNReal.ofReal_toReal htop).symm
   obtain ⟨u', Lu, hLu0, hprotU, htermU, houtU, hLuform⟩ :=
-    exists_protected_push E S hCp hpush u hu
+    EventData.MetricCutCapEvent.exists_protected_push E S hCp hpush u hu
   obtain ⟨w', Lw, hLw0, hprotW, htermW, houtW, hLwform⟩ :=
-    exists_protected_push E S hCp hpush w hw
+    EventData.MetricCutCapEvent.exists_protected_push E S hCp hpush w hw
   have hLu : Lu ≤ Cp / c * Dr := by
     rcases hLuform with h0 | ⟨b₀, x, hx1, hx2, hxu, hLeq⟩
     · rw [h0]
       exact mul_nonneg (div_nonneg hCp hc.le) hDr0
-    · refine push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
+    · refine EventData.MetricCutCapEvent.push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
       have h := hfarU b₀ x hx1 hx2 hxu
       rw [hdoutDr] at h
       exact (ENNReal.ofReal_le_ofReal_iff hDr0).mp h
@@ -181,7 +185,7 @@ theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
     rcases hLwform with h0 | ⟨b₀, x, hx1, hx2, hxw, hLeq⟩
     · rw [h0]
       exact mul_nonneg (div_nonneg hCp hc.le) hDr0
-    · refine push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
+    · refine EventData.MetricCutCapEvent.push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
       have h := hfarW b₀ x hx1 hx2 hxw
       rw [hdoutDr] at h
       exact (ENNReal.ofReal_le_ofReal_iff hDr0).mp h
@@ -233,34 +237,35 @@ theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
 end MetricCutCapEvent
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem surgery_no_shortcut_buffer (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.surgery_no_shortcut_buffer (H : EventData.ObservedHistory.{u}) (e : Fin H.eventCount)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
     (hOld : (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : εc ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < Dc)
+    (hD : Neck.transitionEnd + 10 < Dc)
     {Cp c Cs : ℝ} (hCp : 0 ≤ Cp) (hc : 0 < c)
     (hpush : ∀ (u : (H.event e).old) (b₀ : (H.event e).RetainedBoundaryIndex)
-      (x : standardCapWindow Dc),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+      (x : Neck.StaticCap.standardCapWindow Dc),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = (H.event e).oldOutput u →
       ∃ u' : (H.event e).old, (∀ b, (H.event e).oldOutput u' ∉ (S b).window ''
-          {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
-        ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+          {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∧
+        ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
           γ 0 = (H.event e).oldOutput u ∧ γ 1 = (H.event e).oldOutput u' ∧
           MapsTo γ (Icc (0 : ℝ) 1) (interior (range (H.event e).oldOutput)) ∧
           riemannianCurveELength (H.event e).outputMetric γ 0 1 ≤
             ENNReal.ofReal (Cp / Real.sqrt (S b₀).neck.scale))
     (hshort : ∀ (u w : (H.event e).old) (b₀ : (H.event e).RetainedBoundaryIndex)
-      (x : standardCapWindow Dc),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+      (x : Neck.StaticCap.standardCapWindow Dc),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = (H.event e).oldOutput u →
       riemannianEDistOf (H.event e).outputMetric ((H.event e).oldOutput u)
           ((H.event e).oldOutput w) <
         ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale) →
-      ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+      ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
         γ 0 = (H.event e).oldOutput u ∧ γ 1 = (H.event e).oldOutput w ∧
         MapsTo γ (Icc (0 : ℝ) 1) (interior (range (H.event e).oldOutput)) ∧
         riemannianCurveELength (H.event e).outputMetric γ 0 1 ≤
@@ -269,14 +274,14 @@ theorem surgery_no_shortcut_buffer (H : ObservedHistory.{u}) (e : Fin H.eventCou
     {pm qm : (H.stage e.castSucc).Carrier} {pp qp : (H.stage e.succ).Carrier}
     (hp : (H.event e).RegularCrossing pm pp) (hq : (H.event e).RegularCrossing qm qp)
     (hpb : (∀ b, pp ∉ (S b).window ''
-        {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow Dc),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow Dc),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = pp)
     (hqb : (∀ b, qp ∉ (S b).window ''
-        {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow Dc),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow Dc),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = qp)
     {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] H.time e.succ,
@@ -299,7 +304,7 @@ theorem surgery_no_shortcut_buffer (H : ObservedHistory.{u}) (e : Fin H.eventCou
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
@@ -313,47 +318,49 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exceptional_mem_inner_window actual_window_quad_bounds)
 
 universe u
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.hpush_of_disjoint_windows (E : EventData.MetricCutCapEvent P Q a s)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : ε ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < D)
-    (hdisj : ∀ b b' : E.RetainedBoundaryIndex, b ≠ b' → ∀ y z : standardCapWindow D,
-      ‖z.val‖ ≤ StandardCap.transitionEnd + 10 → (S b).window y ≠ (S b').window z) :
-    ∀ (u : E.old) (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+    (hD : Neck.transitionEnd + 10 < D)
+    (hdisj : ∀ b b' : E.RetainedBoundaryIndex, b ≠ b' → ∀ y z : Neck.StaticCap.standardCapWindow D,
+      ‖z.val‖ ≤ Neck.transitionEnd + 10 → (S b).window y ≠ (S b').window z) :
+    ∀ (u : E.old) (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = E.oldOutput u →
       ∃ u' : E.old, (∀ b, E.oldOutput u' ∉ (S b).window ''
-          {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
-        ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+          {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∧
+        ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
           γ 0 = E.oldOutput u ∧ γ 1 = E.oldOutput u' ∧
           MapsTo γ (Icc (0 : ℝ) 1) (interior (range E.oldOutput)) ∧
           riemannianCurveELength E.outputMetric γ 0 1 ≤
             ENNReal.ofReal (22 / Real.sqrt (S b₀).neck.scale) := by
   intro u b₀ x hx1 hx2 hxu
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := Neck.transitionEnd_pos
   set A : ℝ := ‖x.val‖ with hA
   have hA0 : 0 < A := hTE.trans hx1
-  set μ : ℝ := min 1 ((D - (StandardCap.transitionEnd + 10)) / 2) with hμ
+  set μ : ℝ := min 1 ((D - (Neck.transitionEnd + 10)) / 2) with hμ
   have hμ0 : 0 < μ := lt_min one_pos (by linarith)
   have hμ1 : μ ≤ 1 := min_le_left _ _
-  have hμ2 : μ ≤ (D - (StandardCap.transitionEnd + 10)) / 2 := min_le_right _ _
-  set Rs : ℝ := StandardCap.transitionEnd + 10 + μ with hRs
+  have hμ2 : μ ≤ (D - (Neck.transitionEnd + 10)) / 2 := min_le_right _ _
+  set Rs : ℝ := Neck.transitionEnd + 10 + μ with hRs
   have hRsA : A < Rs := by linarith
   have hRsD : Rs < D := by linarith
   have hRsA11 : Rs - A ≤ 11 := by linarith
-  set e : ThreeSpace := A⁻¹ • x.val with he_def
+  set e : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := A⁻¹ • x.val with he_def
   have he : ‖e‖ = 1 := by
     rw [he_def, norm_smul, norm_inv, Real.norm_of_nonneg hA0.le, ← hA,
       inv_mul_cancel₀ hA0.ne']
@@ -372,15 +379,15 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
     have := mul_le_mul_of_nonneg_right (hσ1 t) (sub_nonneg.mpr hRsA.le)
     change A + (1 - Real.cos (Real.pi * t)) / 2 * (Rs - A) ≤ Rs
     linarith
-  let p : ℝ → ThreeSpace := fun t => ρ t • e
+  let p : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := fun t => ρ t • e
   have hpnorm (t : ℝ) : ‖p t‖ = ρ t := by
     change ‖ρ t • e‖ = ρ t
     rw [norm_smul, he, mul_one, Real.norm_of_nonneg (hA0.le.trans (hρA t))]
-  have hpmem (t : ℝ) : p t ∈ standardCapWindow D := by
+  have hpmem (t : ℝ) : p t ∈ Neck.StaticCap.standardCapWindow D := by
     change ‖p t‖ < D + 1
     rw [hpnorm]
     linarith [hρR t]
-  let η : ℝ → standardCapWindow D := fun t => ⟨p t, hpmem t⟩
+  let η : ℝ → Neck.StaticCap.standardCapWindow D := fun t => ⟨p t, hpmem t⟩
   have hpderiv (t : ℝ) : HasDerivAt p
       ((Real.pi * Real.sin (Real.pi * t) / 2 * (Rs - A)) • e) t :=
     (DifferentialGeometry.Analysis.hasDerivAt_radialParam A Rs t).smul_const e
@@ -389,10 +396,10 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
       Real.contDiff_cos.comp (contDiff_const.mul contDiff_id)
     exact ((contDiff_const.add (((contDiff_const.sub hc).div_const 2).mul contDiff_const)).smul
       contDiff_const)
-  have hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ η :=
-    (ContMDiff.subtypeVal_comp_iff (standardCapWindow D) η).mp hpsmooth.contMDiff
+  have hη : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ η :=
+    (ContMDiff.subtypeVal_comp_iff (Neck.StaticCap.standardCapWindow D) η).mp hpsmooth.contMDiff
   let γ : ℝ → Q.Carrier := (S b₀).window ∘ η
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ := (S b₀).window_smooth.contMDiff.comp hη
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ := (S b₀).window_smooth.contMDiff.comp hη
   have hinj := (S b₀).window_smooth.isEmbedding.injective
   have hηnorm (t : ℝ) : ‖(η t).val‖ = ρ t := hpnorm t
   have hη0 : η 0 = x := by
@@ -422,7 +429,7 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
     · subst hb
       have hzη : z = η 1 := hinj (hzeq.trans hu')
       have h1 : ‖z.val‖ = Rs := by rw [hzη, hηnorm, hρ1]
-      change ‖z.val‖ ≤ StandardCap.transitionEnd + 10 at hz
+      change ‖z.val‖ ≤ Neck.transitionEnd + 10 at hz
       linarith
     · exact hdisj b₀ b (Ne.symm hb) (η 1) z hz (hzeq.trans hu').symm
   · change (S b₀).window (η 0) = E.oldOutput u
@@ -433,23 +440,23 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
       have hD' := mfderiv_comp t ((S b₀).window_smooth.contMDiff.mdifferentiableAt (by simp))
         (hη.mdifferentiableAt (by simp) (x := t))
       have hvalD := mfderiv_comp t
-        ((contMDiff_subtype_val (U := standardCapWindow D) (n := ∞)).mdifferentiableAt
+        ((contMDiff_subtype_val (U := Neck.StaticCap.standardCapWindow D) (n := ∞)).mdifferentiableAt
           (by simp)) (hη.mdifferentiableAt (by simp) (x := t))
       rw [DifferentialGeometry.mfderiv_subtype_val] at hvalD
-      let v : ThreeSpace := mfderiv 𝓘(ℝ, ℝ) ThreeModel η t 1
+      let v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel η t 1
       let c : ℝ := Real.pi * Real.sin (Real.pi * t) / 2 * (Rs - A)
-      have hpD : mfderiv 𝓘(ℝ, ℝ) ThreeModel (Subtype.val ∘ η) t 1 = c • e := by
-        change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ThreeSpace) p t 1 = c • e
+      have hpD : mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val ∘ η) t 1 = c • e := by
+        change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) p t 1 = c • e
         rw [mfderiv_eq_fderiv]
         exact (hpderiv t).deriv
       have hv : v = c • e := by
-        have := congrArg (fun L : ℝ →L[ℝ] ThreeSpace => L 1) hvalD
+        have := congrArg (fun L : ℝ →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L 1) hvalD
         exact this.symm.trans hpD
-      have hγD : (mfderiv 𝓘(ℝ, ℝ) ThreeModel γ t 1 : ThreeSpace) =
-          mfderiv ThreeModel ThreeModel (S b₀).window (η t) v :=
-        congrArg (fun L : ℝ →L[ℝ] ThreeSpace => L 1) hD'
-      have hnorm_e : NormedSpace.normalize (V := ThreeSpace) (η t).val = e := by
-        change NormedSpace.normalize (V := ThreeSpace) (ρ t • e) = e
+      have hγD : (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel γ t 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v :=
+        congrArg (fun L : ℝ →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L 1) hD'
+      have hnorm_e : NormedSpace.normalize (V := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (η t).val = e := by
+        change NormedSpace.normalize (V := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (ρ t • e) = e
         rw [NormedSpace.normalize, norm_smul, he, mul_one,
           Real.norm_of_nonneg (hA0.le.trans (hρA t)), smul_smul,
           inv_mul_cancel₀ (hA0.trans_le (hρA t)).ne', one_smul]
@@ -458,12 +465,12 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
         have h1 := hηnorm t
         rw [h0, norm_zero] at h1
         linarith only [hρA t, h1, hA0]
-      have hunit := Neck.StandardCap.metric_inner_unit_radial hne
+      have hunit := DifferentialGeometry.Geometry.Neck.metric_inner_unit_radial hne
       rw [hnorm_e] at hunit
-      have hX : Neck.StandardCap.metric.inner (η t).val v v = c * c := by
+      have hX : DifferentialGeometry.Geometry.Neck.metric.inner (η t).val v v = c * c := by
         have h1 : ∀ w : TangentSpace (𝓡 3) (η t).val,
-            Neck.StandardCap.metric.inner (η t).val (c • w) (c • w) =
-              c * c * Neck.StandardCap.metric.inner (η t).val w w := by
+            DifferentialGeometry.Geometry.Neck.metric.inner (η t).val (c • w) (c • w) =
+              c * c * DifferentialGeometry.Geometry.Neck.metric.inner (η t).val w w := by
           intro w
           rw [ContinuousLinearMap.map_smul, ContinuousLinearMap.map_smul,
             FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
@@ -494,14 +501,14 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
         pow_le_pow_left₀ Real.pi_pos.le Real.pi_lt_d2.le 2
       have hsp : riemannianCurveSpeed E.outputMetric γ t =
           Real.sqrt (E.outputMetric.inner ((S b₀).window (η t))
-            (mfderiv ThreeModel ThreeModel (S b₀).window (η t) v)
-            (mfderiv ThreeModel ThreeModel (S b₀).window (η t) v)) :=
-        congrArg Real.sqrt (congrArg (fun w : ThreeSpace =>
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v)) :=
+        congrArg Real.sqrt (congrArg (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace =>
           E.outputMetric.inner ((S b₀).window (η t)) w w) hγD)
       rw [hsp]
       generalize E.outputMetric.inner ((S b₀).window (η t))
-        (mfderiv ThreeModel ThreeModel (S b₀).window (η t) v)
-        (mfderiv ThreeModel ThreeModel (S b₀).window (η t) v) = Y at hquad ⊢
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v) = Y at hquad ⊢
       have hYle : Y ≤ 484 / (S b₀).neck.scale := by
         rw [le_div_iff₀ hscale]
         have hk : (3 : ℝ) / 2 * (Real.pi ^ 2 / 4 * 121) ≤ 484 := by
@@ -525,26 +532,27 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
 end MetricCutCapEvent
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem surgery_no_shortcut_buffer_disjoint (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.surgery_no_shortcut_buffer_disjoint (H : EventData.ObservedHistory.{u}) (e : Fin H.eventCount)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
     (hOld : (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : εc ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < Dc)
+    (hD : Neck.transitionEnd + 10 < Dc)
     {c Cs : ℝ} (hc : 0 < c)
     (hdisj : ∀ b b' : (H.event e).RetainedBoundaryIndex, b ≠ b' →
-      ∀ y z : standardCapWindow Dc, ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+      ∀ y z : Neck.StaticCap.standardCapWindow Dc, ‖z.val‖ ≤ Neck.transitionEnd + 10 →
         (S b).window y ≠ (S b').window z)
     (hshort : ∀ (u w : (H.event e).old) (b₀ : (H.event e).RetainedBoundaryIndex)
-      (x : standardCapWindow Dc),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+      (x : Neck.StaticCap.standardCapWindow Dc),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = (H.event e).oldOutput u →
       riemannianEDistOf (H.event e).outputMetric ((H.event e).oldOutput u)
           ((H.event e).oldOutput w) <
         ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale) →
-      ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+      ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
         γ 0 = (H.event e).oldOutput u ∧ γ 1 = (H.event e).oldOutput w ∧
         MapsTo γ (Icc (0 : ℝ) 1) (interior (range (H.event e).oldOutput)) ∧
         riemannianCurveELength (H.event e).outputMetric γ 0 1 ≤
@@ -553,14 +561,14 @@ theorem surgery_no_shortcut_buffer_disjoint (H : ObservedHistory.{u}) (e : Fin H
     {pm qm : (H.stage e.castSucc).Carrier} {pp qp : (H.stage e.succ).Carrier}
     (hp : (H.event e).RegularCrossing pm pp) (hq : (H.event e).RegularCrossing qm qp)
     (hpb : (∀ b, pp ∉ (S b).window ''
-        {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow Dc),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow Dc),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = pp)
     (hqb : (∀ b, qp ∉ (S b).window ''
-        {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow Dc),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow Dc),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = qp)
     {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] H.time e.succ,
@@ -573,7 +581,7 @@ theorem surgery_no_shortcut_buffer_disjoint (H : ObservedHistory.{u}) (e : Fin H
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
@@ -587,24 +595,25 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exceptional_mem_inner_window actual_window_quad_bounds exists_window_exit exists_window_smooth_lift edist_le_elength window_radial_change_le_length)
 
 universe u
 
-local instance instContinuousSMulThreeSpace : ContinuousSMul ℝ ThreeSpace :=
+local instance instContinuousSMulThreeSpace : ContinuousSMul ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace :=
   IsBoundedSMul.continuousSMul
 
 
-local notation "𝒯" => StandardCap.transitionEnd
+local notation "𝒯" => Neck.transitionEnd
 
-theorem exists_collarPath {x z : ThreeSpace} {R m : ℝ}
+theorem exists_collarPath {x z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} {R m : ℝ}
     (hxR : ‖x‖ ≤ R) (hzR : ‖z‖ ≤ R) (hm1 : 1 ≤ m) (hmx : m ≤ ‖x‖) (hmz : m ≤ ‖z‖)
     (hh : ‖z - x‖ ≤ 1) :
-    ∃ p : ℝ → ThreeSpace, ContDiff ℝ ∞ p ∧ p 0 = x ∧ p 1 = z ∧
+    ∃ p : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, ContDiff ℝ ∞ p ∧ p 0 = x ∧ p 1 = z ∧
       ∀ t, m ≤ ‖p t‖ ∧ ‖p t‖ ≤ (1 + ‖z - x‖ ^ 2 / 4) * R ∧
-        ∃ V : ThreeSpace, HasDerivAt p V t ∧ ‖V‖ ≤ Real.pi / 2 * (‖z - x‖ * (R + 2)) := by
+        ∃ V : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, HasDerivAt p V t ∧ ‖V‖ ≤ Real.pi / 2 * (‖z - x‖ * (R + 2)) := by
   exact exists_contDiff_path_in_annulus hxR hzR hm1 hmx hmz hh
 
 theorem speed_arith {sc S h K T c₀ : ℝ} (hsc : 0 < sc) (hc₀ : 0 ≤ c₀) (hK : 0 ≤ K)
@@ -629,32 +638,33 @@ theorem speed_arith {sc S h K T c₀ : ℝ} (hsc : 0 < sc) (hc₀ : 0 ≤ c₀) 
   exact (pow_le_pow_iff_left₀ hS0 (by positivity) two_ne_zero).mp (le_of_mul_le_mul_left e3 hsc)
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem lift_deriv_norm_le {E : MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b₀ : E.RetainedBoundaryIndex}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.lift_deriv_norm_le {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b₀ : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b₀) (hcanonical : S.hasCanonicalWindow)
-    (hε : ε ≤ 1 / 2) {γ : ℝ → Q.Carrier} {η : ℝ → standardCapWindow D} {t c₀ K : ℝ}
+    (hε : ε ≤ 1 / 2) {γ : ℝ → Q.Carrier} {η : ℝ → Neck.StaticCap.standardCapWindow D} {t c₀ K : ℝ}
     (hspeed : riemannianCurveSpeed E.outputMetric γ t = c₀)
-    (hηC : ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel ∞ η t)
+    (hηC : ContMDiffAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ η t)
     (hnear : S.window ∘ η =ᶠ[𝓝 t] γ) (hpoint : S.window (η t) = γ t)
     (hK : ‖(η t).val‖ ≤ K) (hKpi : Real.pi / 2 ≤ K) (hD : ‖(η t).val‖ < D) :
-    HasDerivAt (fun r => (η r).val) (mfderiv 𝓘(ℝ, ℝ) ThreeModel η t 1 : ThreeSpace) t ∧
-      ‖(mfderiv 𝓘(ℝ, ℝ) ThreeModel η t 1 : ThreeSpace)‖ ≤
+    HasDerivAt (fun r => (η r).val) (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel η t 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t ∧
+      ‖(mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel η t 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤
         2 * K * (Real.sqrt S.neck.scale * c₀) := by
   have hsc : 0 < S.neck.scale := S.neck.scale_pos
   have hσsq : Real.sqrt S.neck.scale ^ 2 = S.neck.scale := Real.sq_sqrt hsc.le
   have hK0 : 0 ≤ K := (norm_nonneg _).trans hK
-  have hδC : ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel ∞ (Subtype.val ∘ η) t :=
-    (contMDiff_subtype_val (U := standardCapWindow D)).contMDiffAt.comp t hηC
+  have hδC : ContMDiffAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Subtype.val ∘ η) t :=
+    (contMDiff_subtype_val (U := Neck.StaticCap.standardCapWindow D)).contMDiffAt.comp t hηC
   have hvalD := mfderiv_comp t
-    ((contMDiff_subtype_val (U := standardCapWindow D) (n := ∞)).mdifferentiableAt (by simp))
+    ((contMDiff_subtype_val (U := Neck.StaticCap.standardCapWindow D) (n := ∞)).mdifferentiableAt (by simp))
     (hηC.mdifferentiableAt (by simp))
   rw [DifferentialGeometry.mfderiv_subtype_val] at hvalD
-  let v : ThreeSpace := mfderiv 𝓘(ℝ, ℝ) ThreeModel η t 1
-  have hδD : (mfderiv 𝓘(ℝ, ℝ) ThreeModel (Subtype.val ∘ η) t 1 : ThreeSpace) = v :=
-    congrArg (fun A : ℝ →L[ℝ] ThreeSpace => A 1) hvalD
+  let v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel η t 1
+  have hδD : (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val ∘ η) t 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = v :=
+    congrArg (fun A : ℝ →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => A 1) hvalD
   have hdiff : DifferentiableAt ℝ (Subtype.val ∘ η) t :=
     mdifferentiableAt_iff_differentiableAt.mp (hδC.mdifferentiableAt (by simp))
   have hderiv : deriv (Subtype.val ∘ η) t = v := by
@@ -664,34 +674,34 @@ theorem lift_deriv_norm_le {E : MetricCutCapEvent P Q a s}
   · have h := hdiff.hasDerivAt
     rw [hderiv] at h
     exact h
-  · have hD' := (hnear.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)).symm
+  · have hD' := (hnear.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)).symm
     rw [mfderiv_comp t (S.window_smooth.contMDiff.mdifferentiableAt (by simp))
       (hηC.mdifferentiableAt (by simp))] at hD'
-    have hγD : (mfderiv 𝓘(ℝ, ℝ) ThreeModel γ t 1 : ThreeSpace) =
-        mfderiv ThreeModel ThreeModel S.window (η t) v :=
-      congrArg (fun A : ℝ →L[ℝ] ThreeSpace => A 1) hD'
+    have hγD : (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel γ t 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+        mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window (η t) v :=
+      congrArg (fun A : ℝ →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => A 1) hD'
     have hγspeed : riemannianCurveSpeed E.outputMetric γ t =
         Real.sqrt (E.outputMetric.inner (S.window (η t))
-          (mfderiv ThreeModel ThreeModel S.window (η t) v)
-          (mfderiv ThreeModel ThreeModel S.window (η t) v)) :=
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window (η t) v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window (η t) v)) :=
       congrArg Real.sqrt (congrArg₂
-        (fun (p : Q.Carrier) (v : ThreeSpace) => E.outputMetric.inner p v v)
+        (fun (p : Q.Carrier) (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) => E.outputMetric.inner p v v)
         hpoint.symm hγD)
     have hquad := (actual_window_quad_bounds S hcanonical hε (η t) hD v).1
     have hlow := Neck.norm_sq_le_metric (v := v) hK hKpi
     have hY0 := metric_inner_self_nonneg E.outputMetric (S.window (η t))
-      (mfderiv ThreeModel ThreeModel S.window (η t) v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window (η t) v)
     rw [hspeed] at hγspeed
     generalize E.outputMetric.inner (S.window (η t))
-      (mfderiv ThreeModel ThreeModel S.window (η t) v)
-      (mfderiv ThreeModel ThreeModel S.window (η t) v) = Y at hquad hγspeed hY0
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window (η t) v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window (η t) v) = Y at hquad hγspeed hY0
     have hYc : c₀ ^ 2 = Y := by
       have h := Real.sq_sqrt hY0
       rw [← hγspeed] at h
       exact h
     have hsq : ‖v‖ ^ 2 ≤ (2 * K * (Real.sqrt S.neck.scale * c₀)) ^ 2 := by
       have hA : 0 ≤ K ^ 2 * (S.neck.scale * c₀ ^ 2) := by positivity
-      have h1 : K ^ 2 * Neck.StandardCap.metric.inner (η t).val v v ≤
+      have h1 : K ^ 2 * DifferentialGeometry.Geometry.Neck.metric.inner (η t).val v v ≤
           K ^ 2 * (2 * (S.neck.scale * c₀ ^ 2)) :=
         mul_le_mul_of_nonneg_left (by rw [hYc]; linarith) (sq_nonneg _)
       have h2 : (2 * K * (Real.sqrt S.neck.scale * c₀)) ^ 2 =
@@ -702,18 +712,18 @@ theorem lift_deriv_norm_le {E : MetricCutCapEvent P Q a s}
     have hc0 : 0 ≤ c₀ := by rw [hγspeed]; exact Real.sqrt_nonneg _
     rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (by positivity)] at h
 
-theorem short_lift (E : MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b₀ : E.RetainedBoundaryIndex}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.short_lift (E : EventData.MetricCutCapEvent P Q a s)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b₀ : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b₀) (hcanonical : S.hasCanonicalWindow)
-    (hε : ε ≤ 1 / 2) {x : standardCapWindow D} {q : Q.Carrier} {c : ℝ}
+    (hε : ε ≤ 1 / 2) {x : Neck.StaticCap.standardCapWindow D} {q : Q.Carrier} {c : ℝ}
     (hc0 : 0 < c) (hx2 : ‖x.val‖ ≤ 𝒯 + 10) (hRD : 𝒯 + 10 + 2 * c < D) (h4c : 4 * c ≤ 1)
     (hlt : riemannianEDistOf E.outputMetric (S.window x) q <
       ENNReal.ofReal (c / Real.sqrt S.neck.scale)) :
-    ∃ (c₀ : ℝ) (z : standardCapWindow D), 0 ≤ c₀ ∧
+    ∃ (c₀ : ℝ) (z : Neck.StaticCap.standardCapWindow D), 0 ≤ c₀ ∧
       riemannianEDistOf E.outputMetric (S.window x) q = ENNReal.ofReal c₀ ∧
       Real.sqrt S.neck.scale * c₀ < c ∧ S.window z = q ∧ ‖z.val‖ ≤ 𝒯 + 10 + 2 * c ∧
       ‖z.val - x.val‖ ≤ 2 * (𝒯 + 11) * (Real.sqrt S.neck.scale * c₀) := by
-  have hTE0 := StandardCap.transitionEnd_pos
+  have hTE0 := Neck.transitionEnd_pos
   have hpi2 : Real.pi / 2 ≤ 𝒯 + 11 := by linarith [Real.pi_lt_d2]
   have hsc : 0 < S.neck.scale := S.neck.scale_pos
   have hσ : 0 < Real.sqrt S.neck.scale := Real.sqrt_pos.mpr hsc
@@ -731,7 +741,7 @@ theorem short_lift (E : MetricCutCapEvent P Q a s)
     linarith
   have hxR : ‖x.val‖ < 𝒯 + 10 + 2 * c := by linarith
   have hstay : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ S.window ''
-      {y : standardCapWindow D | ‖y.val‖ ≤ 𝒯 + 10 + 2 * c} := by
+      {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ 𝒯 + 10 + 2 * c} := by
     intro t ht
     by_contra hout
     have ht0 : 0 < t := by
@@ -743,7 +753,7 @@ theorem short_lift (E : MetricCutCapEvent P Q a s)
         exact ⟨x, hxR.le, rfl⟩
     obtain ⟨τ, hτ, hτstay, y, hyR, hyτ⟩ := exists_window_exit S
       (by linarith : 𝒯 + 10 + 2 * c < D + 1) ht0 γ hγ.continuous.continuousOn x hxR hγ0 hout
-    have hmap : MapsTo γ (Icc 0 τ) (S.window '' {y : standardCapWindow D | ‖y.val‖ < D}) := by
+    have hmap : MapsTo γ (Icc 0 τ) (S.window '' {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ < D}) := by
       intro t' ht'
       obtain ⟨y', hy', hy'e⟩ := hτstay t' ht'
       exact ⟨y', lt_of_le_of_lt hy' hRD, hy'e⟩
@@ -777,46 +787,46 @@ theorem short_lift (E : MetricCutCapEvent P Q a s)
     (fun y => (S.window_smooth.isImmersion.isImmersionAt y).mfderiv_injective (by simp)) rfl
   have hU : IsOpen (γ ⁻¹' range S.window) := hJ.isOpen_range.preimage hγ.continuous
   have hδ : ∀ t ∈ Icc (0 : ℝ) 1,
-      HasDerivAt (fun r => (η r).val) (mfderiv 𝓘(ℝ, ℝ) ThreeModel η t 1 : ThreeSpace) t ∧
-      ‖(mfderiv 𝓘(ℝ, ℝ) ThreeModel η t 1 : ThreeSpace)‖ ≤
+      HasDerivAt (fun r => (η r).val) (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel η t 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t ∧
+      ‖(mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel η t 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤
         2 * (𝒯 + 11) * (Real.sqrt S.neck.scale * c₀) := by
     intro t ht
     have hnear : S.window ∘ η =ᶠ[𝓝 t] γ := by
       filter_upwards [hU.mem_nhds (hrange t ht)] with r hr
       exact (hη r hr).2
-    exact lift_deriv_norm_le S hcanonical hε (hspeed t) (hη t (hrange t ht)).1 hnear
+    exact EventData.MetricCutCapEvent.lift_deriv_norm_le S hcanonical hε (hspeed t) (hη t (hrange t ht)).1 hnear
       (hpoint t ht) ((hηR t ht).trans (by linarith)) hpi2 (lt_of_le_of_lt (hηR t ht) hRD)
   have hdisp : ‖(η 1).val - x.val‖ ≤ 2 * (𝒯 + 11) * (Real.sqrt S.neck.scale * c₀) := by
     have h := norm_image_sub_le_of_norm_deriv_le_segment' (a := (0 : ℝ)) (b := 1)
       (f := fun r => (η r).val)
-      (f' := fun r => (mfderiv 𝓘(ℝ, ℝ) ThreeModel η r 1 : ThreeSpace))
+      (f' := fun r => (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel η r 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
       (fun r hr => (hδ r hr).1.hasDerivWithinAt)
       (fun r hr => (hδ r (Ico_subset_Icc_self hr)).2) 1 ⟨zero_le_one, le_rfl⟩
     simpa only [hη0, sub_zero, mul_one] using h
   exact ⟨c₀, η 1, hc₀, hd, hσc, (hpoint 1 ⟨zero_le_one, le_rfl⟩).trans hγ1,
     hηR 1 ⟨zero_le_one, le_rfl⟩, hdisp⟩
 
-theorem window_curve_of_path (E : MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.window_curve_of_path (E : EventData.MetricCutCapEvent P Q a s)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : ε ≤ 1 / 2)
-    (hdisj : ∀ b b' : E.RetainedBoundaryIndex, b ≠ b' → ∀ y z : standardCapWindow D,
-      ‖z.val‖ ≤ StandardCap.transitionEnd + 10 → (S b).window y ≠ (S b').window z)
-    (b₀ : E.RetainedBoundaryIndex) {p : ℝ → ThreeSpace} {L : ℝ} (hp : ContDiff ℝ ∞ p)
+    (hdisj : ∀ b b' : E.RetainedBoundaryIndex, b ≠ b' → ∀ y z : Neck.StaticCap.standardCapWindow D,
+      ‖z.val‖ ≤ Neck.transitionEnd + 10 → (S b).window y ≠ (S b').window z)
+    (b₀ : E.RetainedBoundaryIndex) {p : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} {L : ℝ} (hp : ContDiff ℝ ∞ p)
     (hlo : ∀ t, 𝒯 < ‖p t‖) (hhi : ∀ t, ‖p t‖ < D)
-    (hder : ∀ t, ∃ V : ThreeSpace, HasDerivAt p V t ∧ ‖V‖ ≤ L)
-    (y₀ y₁ : standardCapWindow D) (h0 : p 0 = y₀.val) (h1 : p 1 = y₁.val) :
-    ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+    (hder : ∀ t, ∃ V : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, HasDerivAt p V t ∧ ‖V‖ ≤ L)
+    (y₀ y₁ : Neck.StaticCap.standardCapWindow D) (h0 : p 0 = y₀.val) (h1 : p 1 = y₁.val) :
+    ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
       γ 0 = (S b₀).window y₀ ∧ γ 1 = (S b₀).window y₁ ∧
       MapsTo γ (Icc (0 : ℝ) 1) (interior (range E.oldOutput)) ∧
       ∀ t, (S b₀).neck.scale * riemannianCurveSpeed E.outputMetric γ t ^ 2 ≤ 3 / 2 * L ^ 2 := by
-  have hmem (t : ℝ) : p t ∈ standardCapWindow D := by
+  have hmem (t : ℝ) : p t ∈ Neck.StaticCap.standardCapWindow D := by
     change ‖p t‖ < D + 1
     linarith [hhi t]
-  let η : ℝ → standardCapWindow D := fun t => ⟨p t, hmem t⟩
-  have hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ η :=
-    (ContMDiff.subtypeVal_comp_iff (standardCapWindow D) η).mp hp.contMDiff
+  let η : ℝ → Neck.StaticCap.standardCapWindow D := fun t => ⟨p t, hmem t⟩
+  have hη : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ η :=
+    (ContMDiff.subtypeVal_comp_iff (Neck.StaticCap.standardCapWindow D) η).mp hp.contMDiff
   have hinj := (S b₀).window_smooth.isEmbedding.injective
   refine ⟨(S b₀).window ∘ η, (S b₀).window_smooth.contMDiff.comp hη, ?_, ?_, ?_, ?_⟩
   · change (S b₀).window (η 0) = _
@@ -839,70 +849,70 @@ theorem window_curve_of_path (E : MetricCutCapEvent P Q a s)
     have hD' := mfderiv_comp t ((S b₀).window_smooth.contMDiff.mdifferentiableAt (by simp))
       (hη.mdifferentiableAt (by simp) (x := t))
     have hvalD := mfderiv_comp t
-      ((contMDiff_subtype_val (U := standardCapWindow D) (n := ∞)).mdifferentiableAt
+      ((contMDiff_subtype_val (U := Neck.StaticCap.standardCapWindow D) (n := ∞)).mdifferentiableAt
         (by simp)) (hη.mdifferentiableAt (by simp) (x := t))
     rw [DifferentialGeometry.mfderiv_subtype_val] at hvalD
-    let v : ThreeSpace := mfderiv 𝓘(ℝ, ℝ) ThreeModel η t 1
-    have hpD : mfderiv 𝓘(ℝ, ℝ) ThreeModel (Subtype.val ∘ η) t 1 = V := by
-      change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ThreeSpace) p t 1 = V
+    let v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel η t 1
+    have hpD : mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val ∘ η) t 1 = V := by
+      change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) p t 1 = V
       rw [mfderiv_eq_fderiv]
       exact hV.deriv
     have hv : v = V := by
-      have := congrArg (fun L : ℝ →L[ℝ] ThreeSpace => L 1) hvalD
+      have := congrArg (fun L : ℝ →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L 1) hvalD
       exact this.symm.trans hpD
-    have hγD : (mfderiv 𝓘(ℝ, ℝ) ThreeModel ((S b₀).window ∘ η) t 1 : ThreeSpace) =
-        mfderiv ThreeModel ThreeModel (S b₀).window (η t) v :=
-      congrArg (fun L : ℝ →L[ℝ] ThreeSpace => L 1) hD'
-    have hX : Neck.StandardCap.metric.inner (η t).val v v ≤ L ^ 2 := by
+    have hγD : (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((S b₀).window ∘ η) t 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+        mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v :=
+      congrArg (fun L : ℝ →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L 1) hD'
+    have hX : DifferentialGeometry.Geometry.Neck.metric.inner (η t).val v v ≤ L ^ 2 := by
       rw [hv]
-      exact (Neck.StandardCap.metric_inner_le _ _).trans (pow_le_pow_left₀ (norm_nonneg _) hVn 2)
+      exact (DifferentialGeometry.Geometry.Neck.metric_inner_le _ _).trans (pow_le_pow_left₀ (norm_nonneg _) hVn 2)
     have hquad := (actual_window_quad_bounds (S b₀) (hcanonical b₀) hε (η t) (hhi t) v).2
     have hY0 := metric_inner_self_nonneg E.outputMetric ((S b₀).window (η t))
-      (mfderiv ThreeModel ThreeModel (S b₀).window (η t) v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v)
     have hsp : riemannianCurveSpeed E.outputMetric ((S b₀).window ∘ η) t =
         Real.sqrt (E.outputMetric.inner ((S b₀).window (η t))
-          (mfderiv ThreeModel ThreeModel (S b₀).window (η t) v)
-          (mfderiv ThreeModel ThreeModel (S b₀).window (η t) v)) :=
-      congrArg Real.sqrt (congrArg (fun w : ThreeSpace =>
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S b₀).window (η t) v)) :=
+      congrArg Real.sqrt (congrArg (fun w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace =>
         E.outputMetric.inner ((S b₀).window (η t)) w w) hγD)
     rw [hsp, Real.sq_sqrt hY0]
     linarith
 
-theorem hshort_of_collar (E : MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.hshort_of_collar (E : EventData.MetricCutCapEvent P Q a s)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : ε ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < D)
-    (hdisj : ∀ b b' : E.RetainedBoundaryIndex, b ≠ b' → ∀ y z : standardCapWindow D,
-      ‖z.val‖ ≤ StandardCap.transitionEnd + 10 → (S b).window y ≠ (S b').window z) :
-    ∀ (u w : E.old) (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+    (hD : Neck.transitionEnd + 10 < D)
+    (hdisj : ∀ b b' : E.RetainedBoundaryIndex, b ≠ b' → ∀ y z : Neck.StaticCap.standardCapWindow D,
+      ‖z.val‖ ≤ Neck.transitionEnd + 10 → (S b).window y ≠ (S b').window z) :
+    ∀ (u w : E.old) (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = E.oldOutput u →
       ((∀ b, E.oldOutput w ∉ (S b).window ''
-          {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-        ∃ (b₁ : E.RetainedBoundaryIndex) (x' : standardCapWindow D),
-          StandardCap.transitionEnd < ‖x'.val‖ ∧ ‖x'.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+        ∃ (b₁ : E.RetainedBoundaryIndex) (x' : Neck.StaticCap.standardCapWindow D),
+          Neck.transitionEnd < ‖x'.val‖ ∧ ‖x'.val‖ ≤ Neck.transitionEnd + 10 ∧
           (S b₁).window x' = E.oldOutput w) →
       riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput w) <
-        ENNReal.ofReal (min (1 / (2 * (StandardCap.transitionEnd + 11)))
-          ((D - (StandardCap.transitionEnd + 10)) / (StandardCap.transitionEnd + 11) ^ 2) /
+        ENNReal.ofReal (min (1 / (2 * (Neck.transitionEnd + 11)))
+          ((D - (Neck.transitionEnd + 10)) / (Neck.transitionEnd + 11) ^ 2) /
             Real.sqrt (S b₀).neck.scale) →
-      ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+      ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
         γ 0 = E.oldOutput u ∧ γ 1 = E.oldOutput w ∧
         MapsTo γ (Icc (0 : ℝ) 1) (interior (range E.oldOutput)) ∧
         riemannianCurveELength E.outputMetric γ 0 1 ≤
-          ENNReal.ofReal (4 * (StandardCap.transitionEnd + 11) *
-            (StandardCap.transitionEnd + 13)) *
+          ENNReal.ofReal (4 * (Neck.transitionEnd + 11) *
+            (Neck.transitionEnd + 13)) *
             riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput w) := by
   intro u w b₀ x hx1 hx2 hxu hw hlt
   obtain ⟨c, hcdef⟩ : ∃ c : ℝ, c = min (1 / (2 * (𝒯 + 11))) ((D - (𝒯 + 10)) / (𝒯 + 11) ^ 2) :=
     ⟨_, rfl⟩
   rw [← hcdef] at hlt
-  have hTE0 := StandardCap.transitionEnd_pos
+  have hTE0 := Neck.transitionEnd_pos
   have hTE1 : 1 < 𝒯 := by
-    have h := StandardCap.transitionStart_pos
-    have h' : 𝒯 = Topology.standardCapShift + 1 := rfl
+    have h := Neck.transitionStart_pos
+    have h' : 𝒯 = DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift + 1 := rfl
     linarith only [h, h']
   have hKpos : 0 < 𝒯 + 11 := by linarith only [hTE0]
   have hD0 : 0 < D - (𝒯 + 10) := by linarith only [hD]
@@ -934,7 +944,7 @@ theorem hshort_of_collar (E : MetricCutCapEvent P Q a s)
   have hσsq : Real.sqrt (S b₀).neck.scale ^ 2 = (S b₀).neck.scale := Real.sq_sqrt hsc.le
   rw [← hxu] at hlt ⊢
   obtain ⟨c₀, z, hc₀, hd, hσc, hη1, hzR, hdisp⟩ :=
-    short_lift E (S b₀) (hcanonical b₀) hε hc0 hx2 hRD h4c1 hlt
+    EventData.MetricCutCapEvent.short_lift E (S b₀) (hcanonical b₀) hε hc0 hx2 hRD h4c1 hlt
   have hinj := (S b₀).window_smooth.isEmbedding.injective
   have hzTE : 𝒯 < ‖z.val‖ := by
     rcases hw with hprot | ⟨b₁, x', hx'1, _, hx'w⟩
@@ -965,14 +975,14 @@ theorem hshort_of_collar (E : MetricCutCapEvent P Q a s)
       mul_lt_mul_of_pos_right hhK hKpos
     have h4 : 2 * (𝒯 + 11) * c * (𝒯 + 11) ≤ 2 * (D - (𝒯 + 10)) := by linarith only [hc2]
     linarith only [h1, h2, h3, h4, h4c2]
-  have hder (t : ℝ) : ∃ V : ThreeSpace, HasDerivAt p V t ∧
+  have hder (t : ℝ) : ∃ V : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, HasDerivAt p V t ∧
       ‖V‖ ≤ Real.pi / 2 * (‖z.val - x.val‖ * (𝒯 + 13)) := by
     obtain ⟨V, hV, hVn⟩ := (hpb t).2.2
     refine ⟨V, hV, hVn.trans ?_⟩
     have h2 : ‖z.val - x.val‖ * (𝒯 + 10 + 2 * c + 2) ≤ ‖z.val - x.val‖ * (𝒯 + 13) :=
       mul_le_mul_of_nonneg_left (by linarith only [h4c1]) (norm_nonneg _)
     exact mul_le_mul_of_nonneg_left h2 (by positivity)
-  obtain ⟨γ, hγ, hγ0, hγ1, hmap, hspeed⟩ := window_curve_of_path E S hOld hcanonical hε
+  obtain ⟨γ, hγ, hγ0, hγ1, hmap, hspeed⟩ := EventData.MetricCutCapEvent.window_curve_of_path E S hOld hcanonical hε
     hdisj b₀ hp (fun t => lt_of_lt_of_le (lt_min hx1 hzTE) (hpb t).1) hphi hder x z
     hp0 hp1
   refine ⟨γ, hγ, hγ0, hγ1.trans hη1, hmap, ?_⟩
@@ -997,43 +1007,44 @@ theorem hshort_of_collar (E : MetricCutCapEvent P Q a s)
 end MetricCutCapEvent
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem hshort_of_collar_history (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hshort_of_collar_history (H : EventData.ObservedHistory.{u}) (e : Fin H.eventCount)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
     (hOld : (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : εc ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < Dc)
+    (hD : Neck.transitionEnd + 10 < Dc)
     (hdisj : ∀ b b' : (H.event e).RetainedBoundaryIndex, b ≠ b' →
-      ∀ y z : standardCapWindow Dc, ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+      ∀ y z : Neck.StaticCap.standardCapWindow Dc, ‖z.val‖ ≤ Neck.transitionEnd + 10 →
         (S b).window y ≠ (S b').window z) :
     ∀ (u w : (H.event e).old) (b₀ : (H.event e).RetainedBoundaryIndex)
-      (x : standardCapWindow Dc),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+      (x : Neck.StaticCap.standardCapWindow Dc),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = (H.event e).oldOutput u →
       ((∀ b, (H.event e).oldOutput w ∉ (S b).window ''
-          {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-        ∃ (b₁ : (H.event e).RetainedBoundaryIndex) (x' : standardCapWindow Dc),
-          StandardCap.transitionEnd < ‖x'.val‖ ∧ ‖x'.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+        ∃ (b₁ : (H.event e).RetainedBoundaryIndex) (x' : Neck.StaticCap.standardCapWindow Dc),
+          Neck.transitionEnd < ‖x'.val‖ ∧ ‖x'.val‖ ≤ Neck.transitionEnd + 10 ∧
           (S b₁).window x' = (H.event e).oldOutput w) →
       riemannianEDistOf (H.event e).outputMetric ((H.event e).oldOutput u)
           ((H.event e).oldOutput w) <
-        ENNReal.ofReal (min (1 / (2 * (StandardCap.transitionEnd + 11)))
-          ((Dc - (StandardCap.transitionEnd + 10)) / (StandardCap.transitionEnd + 11) ^ 2) /
+        ENNReal.ofReal (min (1 / (2 * (Neck.transitionEnd + 11)))
+          ((Dc - (Neck.transitionEnd + 10)) / (Neck.transitionEnd + 11) ^ 2) /
             Real.sqrt (S b₀).neck.scale) →
-      ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+      ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
         γ 0 = (H.event e).oldOutput u ∧ γ 1 = (H.event e).oldOutput w ∧
         MapsTo γ (Icc (0 : ℝ) 1) (interior (range (H.event e).oldOutput)) ∧
         riemannianCurveELength (H.event e).outputMetric γ 0 1 ≤
-          ENNReal.ofReal (4 * (StandardCap.transitionEnd + 11) *
-            (StandardCap.transitionEnd + 13)) * riemannianEDistOf (H.event e).outputMetric
+          ENNReal.ofReal (4 * (Neck.transitionEnd + 11) *
+            (Neck.transitionEnd + 13)) * riemannianEDistOf (H.event e).outputMetric
             ((H.event e).oldOutput u) ((H.event e).oldOutput w) :=
   (H.event e).hshort_of_collar S hOld hcanonical hε hD hdisj
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
@@ -1047,58 +1058,60 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_distance_le_of_interior_curve edist_le_elength)
 
 universe u
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem oldTerminal_edist_le_mul_of_buffer_short (E : MetricCutCapEvent P Q a s)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.oldTerminal_edist_le_mul_of_buffer_short (E : EventData.MetricCutCapEvent P Q a s)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : ε ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < D)
+    (hD : Neck.transitionEnd + 10 < D)
     {Cp c Cs : ℝ} (hCp : 0 ≤ Cp) (hc : 0 < c)
-    (hpush : ∀ (u : E.old) (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+    (hpush : ∀ (u : E.old) (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = E.oldOutput u →
       ∃ u' : E.old, (∀ b, E.oldOutput u' ∉ (S b).window ''
-          {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
-        ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+          {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∧
+        ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
           γ 0 = E.oldOutput u ∧ γ 1 = E.oldOutput u' ∧
           MapsTo γ (Icc (0 : ℝ) 1) (interior (range E.oldOutput)) ∧
           riemannianCurveELength E.outputMetric γ 0 1 ≤
             ENNReal.ofReal (Cp / Real.sqrt (S b₀).neck.scale))
-    (hshort' : ∀ (u w : E.old) (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+    (hshort' : ∀ (u w : E.old) (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = E.oldOutput u →
       ((∀ b, E.oldOutput w ∉ (S b).window ''
-          {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-        ∃ (b₁ : E.RetainedBoundaryIndex) (x' : standardCapWindow D),
-          StandardCap.transitionEnd < ‖x'.val‖ ∧ ‖x'.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+        ∃ (b₁ : E.RetainedBoundaryIndex) (x' : Neck.StaticCap.standardCapWindow D),
+          Neck.transitionEnd < ‖x'.val‖ ∧ ‖x'.val‖ ≤ Neck.transitionEnd + 10 ∧
           (S b₁).window x' = E.oldOutput w) →
       riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput w) <
         ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale) →
-      ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+      ∃ γ : ℝ → Q.Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
         γ 0 = E.oldOutput u ∧ γ 1 = E.oldOutput w ∧
         MapsTo γ (Icc (0 : ℝ) 1) (interior (range E.oldOutput)) ∧
         riemannianCurveELength E.outputMetric γ 0 1 ≤
           ENNReal.ofReal Cs * riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput w))
     (u w : E.old)
     (hu : (∀ b, E.oldOutput u ∉ (S b).window ''
-        {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = E.oldOutput u)
     (hw : (∀ b, E.oldOutput w ∉ (S b).window ''
-        {y : standardCapWindow D | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = E.oldOutput w) :
     riemannianEDistOf E.terminal.metric (E.oldTerminal u) (E.oldTerminal w) ≤
       ENNReal.ofReal (max (1 + 4 * (Cp / c)) Cs) *
@@ -1112,12 +1125,12 @@ theorem oldTerminal_edist_le_mul_of_buffer_short (E : MetricCutCapEvent P Q a s)
   by_cases htop : dout = ⊤
   · rw [htop, ENNReal.mul_top (ENNReal.ofReal_pos.mpr (zero_lt_one.trans_le hCb1)).ne']
     exact le_top
-  by_cases hnear : (∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+  by_cases hnear : (∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
       (S b₀).window x = E.oldOutput u ∧
       dout < ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale)) ∨
-    (∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
-      StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+    (∃ (b₀ : E.RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow D),
+      Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
       (S b₀).window x = E.oldOutput w ∧
       dout < ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale))
   · have hCsCb : ENNReal.ofReal Cs ≤ ENNReal.ofReal Cb :=
@@ -1141,14 +1154,14 @@ theorem oldTerminal_edist_le_mul_of_buffer_short (E : MetricCutCapEvent P Q a s)
   have hDr0 : 0 ≤ Dr := ENNReal.toReal_nonneg
   have hdoutDr : dout = ENNReal.ofReal Dr := (ENNReal.ofReal_toReal htop).symm
   obtain ⟨u', Lu, hLu0, hprotU, htermU, houtU, hLuform⟩ :=
-    exists_protected_push E S hCp hpush u hu
+    EventData.MetricCutCapEvent.exists_protected_push E S hCp hpush u hu
   obtain ⟨w', Lw, hLw0, hprotW, htermW, houtW, hLwform⟩ :=
-    exists_protected_push E S hCp hpush w hw
+    EventData.MetricCutCapEvent.exists_protected_push E S hCp hpush w hw
   have hLu : Lu ≤ Cp / c * Dr := by
     rcases hLuform with h0 | ⟨b₀, x, hx1, hx2, hxu, hLeq⟩
     · rw [h0]
       exact mul_nonneg (div_nonneg hCp hc.le) hDr0
-    · refine push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
+    · refine EventData.MetricCutCapEvent.push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
       have h := hfarU b₀ x hx1 hx2 hxu
       rw [hdoutDr] at h
       exact (ENNReal.ofReal_le_ofReal_iff hDr0).mp h
@@ -1156,7 +1169,7 @@ theorem oldTerminal_edist_le_mul_of_buffer_short (E : MetricCutCapEvent P Q a s)
     rcases hLwform with h0 | ⟨b₀, x, hx1, hx2, hxw, hLeq⟩
     · rw [h0]
       exact mul_nonneg (div_nonneg hCp hc.le) hDr0
-    · refine push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
+    · refine EventData.MetricCutCapEvent.push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
       have h := hfarW b₀ x hx1 hx2 hxw
       rw [hdoutDr] at h
       exact (ENNReal.ofReal_le_ofReal_iff hDr0).mp h
@@ -1208,39 +1221,40 @@ theorem oldTerminal_edist_le_mul_of_buffer_short (E : MetricCutCapEvent P Q a s)
 end MetricCutCapEvent
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem surgery_no_shortcut_buffer_short (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.surgery_no_shortcut_buffer_short (H : EventData.ObservedHistory.{u}) (e : Fin H.eventCount)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
     (hOld : (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : εc ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < Dc)
+    (hD : Neck.transitionEnd + 10 < Dc)
     {Cp c Cs : ℝ} (hCp : 0 ≤ Cp) (hc : 0 < c)
     (hpush : ∀ (u : (H.event e).old) (b₀ : (H.event e).RetainedBoundaryIndex)
-      (x : standardCapWindow Dc),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+      (x : Neck.StaticCap.standardCapWindow Dc),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = (H.event e).oldOutput u →
       ∃ u' : (H.event e).old, (∀ b, (H.event e).oldOutput u' ∉ (S b).window ''
-          {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∧
-        ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+          {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∧
+        ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
           γ 0 = (H.event e).oldOutput u ∧ γ 1 = (H.event e).oldOutput u' ∧
           MapsTo γ (Icc (0 : ℝ) 1) (interior (range (H.event e).oldOutput)) ∧
           riemannianCurveELength (H.event e).outputMetric γ 0 1 ≤
             ENNReal.ofReal (Cp / Real.sqrt (S b₀).neck.scale))
     (hshort' : ∀ (u w : (H.event e).old) (b₀ : (H.event e).RetainedBoundaryIndex)
-      (x : standardCapWindow Dc),
-      StandardCap.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
+      (x : Neck.StaticCap.standardCapWindow Dc),
+      Neck.transitionEnd < ‖x.val‖ → ‖x.val‖ ≤ Neck.transitionEnd + 10 →
       (S b₀).window x = (H.event e).oldOutput u →
       ((∀ b, (H.event e).oldOutput w ∉ (S b).window ''
-          {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-        ∃ (b₁ : (H.event e).RetainedBoundaryIndex) (x' : standardCapWindow Dc),
-          StandardCap.transitionEnd < ‖x'.val‖ ∧ ‖x'.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+        ∃ (b₁ : (H.event e).RetainedBoundaryIndex) (x' : Neck.StaticCap.standardCapWindow Dc),
+          Neck.transitionEnd < ‖x'.val‖ ∧ ‖x'.val‖ ≤ Neck.transitionEnd + 10 ∧
           (S b₁).window x' = (H.event e).oldOutput w) →
       riemannianEDistOf (H.event e).outputMetric ((H.event e).oldOutput u)
           ((H.event e).oldOutput w) <
         ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale) →
-      ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+      ∃ γ : ℝ → (H.stage e.succ).Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
         γ 0 = (H.event e).oldOutput u ∧ γ 1 = (H.event e).oldOutput w ∧
         MapsTo γ (Icc (0 : ℝ) 1) (interior (range (H.event e).oldOutput)) ∧
         riemannianCurveELength (H.event e).outputMetric γ 0 1 ≤
@@ -1249,14 +1263,14 @@ theorem surgery_no_shortcut_buffer_short (H : ObservedHistory.{u}) (e : Fin H.ev
     {pm qm : (H.stage e.castSucc).Carrier} {pp qp : (H.stage e.succ).Carrier}
     (hp : (H.event e).RegularCrossing pm pp) (hq : (H.event e).RegularCrossing qm qp)
     (hpb : (∀ b, pp ∉ (S b).window ''
-        {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow Dc),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow Dc),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = pp)
     (hqb : (∀ b, qp ∉ (S b).window ''
-        {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow Dc),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow Dc),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = qp)
     {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] H.time e.succ,
@@ -1277,38 +1291,38 @@ theorem surgery_no_shortcut_buffer_short (H : ObservedHistory.{u}) (e : Fin H.ev
   rw [(H.event e).oldTerminal_eq u, (H.event e).oldTerminal_eq w] at ht
   exact ht.trans (add_le_add hD4 le_rfl)
 
-theorem surgery_no_shortcut_buffer_of_disj (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.surgery_no_shortcut_buffer_of_disj (H : EventData.ObservedHistory.{u}) (e : Fin H.eventCount)
+    {fixed : Neck.StaticCap.StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
     (hOld : (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : εc ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < Dc)
+    (hD : Neck.transitionEnd + 10 < Dc)
     (hdisj : ∀ b b' : (H.event e).RetainedBoundaryIndex, b ≠ b' →
-      ∀ y z : standardCapWindow Dc, ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+      ∀ y z : Neck.StaticCap.standardCapWindow Dc, ‖z.val‖ ≤ Neck.transitionEnd + 10 →
         (S b).window y ≠ (S b').window z)
     {pm qm : (H.stage e.castSucc).Carrier} {pp qp : (H.stage e.succ).Carrier}
     (hp : (H.event e).RegularCrossing pm pp) (hq : (H.event e).RegularCrossing qm qp)
     (hpb : (∀ b, pp ∉ (S b).window ''
-        {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow Dc),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow Dc),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = pp)
     (hqb : (∀ b, qp ∉ (S b).window ''
-        {y : standardCapWindow Dc | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow Dc),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow Dc | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow Dc),
+        Neck.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ Neck.transitionEnd + 10 ∧
         (S b₀).window x = qp)
     {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] H.time e.succ,
       riemannianEDistOf (H.stageMetric e.castSucc t) pm qm ≤
-        ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-          ((Dc - (StandardCap.transitionEnd + 10)) / (StandardCap.transitionEnd + 11) ^ 2)))
-          (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))) *
+        ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (Neck.transitionEnd + 11)))
+          ((Dc - (Neck.transitionEnd + 10)) / (Neck.transitionEnd + 11) ^ 2)))
+          (4 * (Neck.transitionEnd + 11) * (Neck.transitionEnd + 13))) *
           riemannianEDistOf (H.stageMetric e.succ (H.time e.succ)) pp qp + ENNReal.ofReal δ := by
-  have hTE := StandardCap.transitionEnd_pos
-  have hc : 0 < min (1 / (2 * (StandardCap.transitionEnd + 11)))
-      ((Dc - (StandardCap.transitionEnd + 10)) / (StandardCap.transitionEnd + 11) ^ 2) :=
+  have hTE := Neck.transitionEnd_pos
+  have hc : 0 < min (1 / (2 * (Neck.transitionEnd + 11)))
+      ((Dc - (Neck.transitionEnd + 10)) / (Neck.transitionEnd + 11) ^ 2) :=
     lt_min (by positivity) (div_pos (by linarith) (by positivity))
   exact surgery_no_shortcut_buffer_short H e S hOld hcanonical hε hD (by norm_num) hc
     ((H.event e).hpush_of_disjoint_windows S hOld hcanonical hε hD hdisj)
@@ -1316,4 +1330,4 @@ theorem surgery_no_shortcut_buffer_of_disj (H : ObservedHistory.{u}) (e : Fin H.
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

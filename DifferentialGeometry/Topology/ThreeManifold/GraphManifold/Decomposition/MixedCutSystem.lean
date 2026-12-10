@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedCutSystem
 
-namespace MixedCutSystem
+
 
 variable {W : CompactCarrier.{u}}
 
@@ -66,6 +66,6 @@ def cutOrientation {k : CarrierModel} {count : ℕ} {Piece : Fin count → Type 
     (fold_smooth map_smooth)
     (fun x => fold_mfderiv_bijective map_smooth map_mfderiv_bijective x) W.orientation
 
-end MixedCutSystem
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedCutSystem

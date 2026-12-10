@@ -9,7 +9,7 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 
 theorem abs_scale_ratio_sub_one_le {X : Type*} [MetricSpace X]
     {ρ : X → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
@@ -35,7 +35,7 @@ theorem lipschitz_rescale_radial_function {X : Type*} [PseudoMetricSpace X] {p q
       (∀ x ∈ B, Metric.infDist (lam * (η x - η q)) (Ioo (-1 : ℝ) 1) ≤ ζ) ∧
       ∀ s ∈ Ioo (-1 : ℝ) 1, Metric.infDist s ((fun x => lam * (η x - η q)) '' B) ≤ ζ := by
   obtain ⟨-, -, hnorm, -, -⟩ :=
-    DifferentialGeometry.Geometry.Collapse.centered_radial_normalization hlip q hlam
+    DifferentialGeometry.Geometry.Metric.Distance.centered_radial_normalization hlip q hlam
   set ψ : X → ℝ := fun x => lam * (η x - η q) with hψ
   set u : X → ℝ := fun x => lam * dist p x - lam * dist p q with hu
   have hdiff : ∀ x y, |(ψ x - φ x) - (ψ y - φ y)| ≤ (t + ε) * (lam * dist x y) := by
@@ -64,4 +64,4 @@ theorem lipschitz_rescale_radial_function {X : Type*} [PseudoMetricSpace X] {p q
       add_le_add (hφ x hx y hy) (hdiff x y)
     _ ≤ (1 + ζ) * (lam * dist x y) := by nlinarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Scaling

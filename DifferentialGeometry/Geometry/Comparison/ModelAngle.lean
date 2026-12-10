@@ -7,24 +7,24 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 open Filter Set Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 noncomputable def comparisonAngleNegCurvature (κ a b c : ℝ) : ℝ :=
-  if κ = 0 then comparisonAngle a b c else
+  if κ = 0 then Toponogov.comparisonAngle a b c else
     Real.arccos
       ((Real.cosh (Real.sqrt κ * a) * Real.cosh (Real.sqrt κ * b) -
         Real.cosh (Real.sqrt κ * c)) /
       (Real.sinh (Real.sqrt κ * a) * Real.sinh (Real.sqrt κ * b)))
 
 @[simp] theorem comparisonAngleNegCurvature_zero (a b c : ℝ) :
-    comparisonAngleNegCurvature 0 a b c = comparisonAngle a b c := by
+    comparisonAngleNegCurvature 0 a b c = Toponogov.comparisonAngle a b c := by
   simp [comparisonAngleNegCurvature]
 
 theorem comparisonAngleNegCurvature_mem_Icc (κ a b c : ℝ) :
     comparisonAngleNegCurvature κ a b c ∈ Icc 0 Real.pi := by
   unfold comparisonAngleNegCurvature
   split
-  · exact comparisonAngle_mem_Icc a b c
+  · exact Toponogov.comparisonAngle_mem_Icc a b c
   · exact ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
 
 private theorem hyperbolic_cosine_mem_Icc {a b c : ℝ}
@@ -69,7 +69,7 @@ theorem comparisonAngleNegCurvature_add {κ a b : ℝ}
     comparisonAngleNegCurvature κ a b (a + b) = Real.pi := by
   by_cases hk : κ = 0
   · rw [hk, comparisonAngleNegCurvature_zero]
-    exact comparisonAngle_add ha hb
+    exact Toponogov.comparisonAngle_add ha hb
   · have hs : 0 < Real.sqrt κ := Real.sqrt_pos.2 (lt_of_le_of_ne hκ (Ne.symm hk))
     have hden : Real.sinh (Real.sqrt κ * a) * Real.sinh (Real.sqrt κ * b) ≠ 0 :=
       (mul_pos (Real.sinh_pos_iff.2 (mul_pos hs ha))
@@ -107,7 +107,7 @@ theorem comparisonAngleNegCurvature_comm (κ a b c : ℝ) :
     comparisonAngleNegCurvature κ a b c = comparisonAngleNegCurvature κ b a c := by
   unfold comparisonAngleNegCurvature
   split
-  · exact comparisonAngle_comm a b c
+  · exact Toponogov.comparisonAngle_comm a b c
   · congr 1
     congr 1 <;> ring
 
@@ -163,7 +163,7 @@ private theorem comparisonAngleNegCurvature_eq_regularizedCosine {κ : ℝ}
   · simp only [hk, comparisonAngleNegCurvature_zero, Real.sqrt_zero,
       regularizedCosine, zero_mul, coshRatio_zero, sinhRatio_zero,
       zero_pow (by decide : 2 ≠ 0), add_zero, mul_one,
-      comparisonAngle]
+      Toponogov.comparisonAngle]
     congr 1
     ring
   · have hs : Real.sqrt κ ≠ 0 := (Real.sqrt_pos.2 (lt_of_le_of_ne hκ (Ne.symm hk))).ne'
@@ -199,7 +199,7 @@ theorem tendsto_comparisonAngleNegCurvature_zero {I : Type*} {l : Filter I}
     (hc : Tendsto c l (𝓝 c₀))
     (hκnonneg : ∀ᶠ i in l, 0 ≤ κ i) (ha₀ : 0 < a₀) (hb₀ : 0 < b₀) :
     Tendsto (fun i => comparisonAngleNegCurvature (κ i) (a i) (b i) (c i)) l
-      (𝓝 (comparisonAngle a₀ b₀ c₀)) := by
+      (𝓝 (Toponogov.comparisonAngle a₀ b₀ c₀)) := by
   have hs : Tendsto (fun i => Real.sqrt (κ i)) l (𝓝 0) := by
     simpa only [Function.comp_def, Real.sqrt_zero] using
       Real.continuous_sqrt.continuousAt.tendsto.comp hκ
@@ -245,4 +245,4 @@ theorem tendsto_comparisonAngleNegCurvature_zero {I : Type*} {l : Filter I}
   filter_upwards [hκnonneg] with i hi
   exact (comparisonAngleNegCurvature_eq_regularizedCosine hi (a i) (b i) (c i)).symm
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

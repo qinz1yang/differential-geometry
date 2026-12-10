@@ -10,8 +10,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -140,9 +140,9 @@ theorem ball_eq_and_bounds_transfer_of_eqOn_ball
         (ball_subset_of_eqOn_open_of_ball_subset g g' heq q hball)
     refine ⟨hge, ?_, ?_⟩
     · have hball_open : IsOpen (riemannianBallOf g q R) :=
-        isOpen_lt (continuous_riemannianEDist (I := I) g q) continuous_const
+        isOpen_lt (Distance.continuous_riemannianEDist (I := I) g q) continuous_const
       rw [hge]
-      exact (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_apply_eq_of_inner_eqOn
+      exact (DifferentialGeometry.Geometry.Comparison.Volume.riemannianVolumeMeasure_apply_eq_of_inner_eqOn
         g g' hball_open.measurableSet
         (fun z hz v => congrArg (fun T => T v v) (heq z (hball hz)))).symm
     · intro κ hsec y hy

@@ -18,7 +18,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.SelfAttachment
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   (c d c' d' : BallChart 3 (𝓡 3) M)
@@ -48,15 +48,15 @@ def angularCoreHomeomorph : c'.DoublePunctured d' ≃ₜ c.DoublePunctured d :=
   Homeomorph.setCongr (by
     rw [chart_ball_image_of_isometry B c c' hc, chart_ball_image_of_isometry B d d' hd])
 
-variable (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
-  (ha : ∀ z : Sphere (n := 3),
-    DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B (a z) =
-      a (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B z))
+variable (a : Defs.Sphere (n := 3) ≃ₜ Defs.Sphere (n := 3))
+  (ha : ∀ z : Defs.Sphere (n := 3),
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B (a z) =
+      a (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B z))
 
-def homeomorphOfAngularTransport : SelfAttachment.Quotient c' d' hcd' a ≃ₜ SelfAttachment.Quotient c d hcd a := by
-  let b := (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B).toHomeomorph
-  apply adjunctionSpaceHomeomorphOfHomeomorph boundaryInclusion (attachingMap c' d' hcd' a)
-    boundaryInclusion (attachingMap c d hcd a)
+def homeomorphOfAngularTransport : Defs.Quotient c' d' hcd' a ≃ₜ Defs.Quotient c d hcd a := by
+  let b := (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B).toHomeomorph
+  apply adjunctionSpaceHomeomorphOfHomeomorph Defs.boundaryInclusion (Defs.attachingMap c' d' hcd' a)
+    Defs.boundaryInclusion (Defs.attachingMap c d hcd a)
     ((Homeomorph.refl Bool).prodCongr b) (b.prodCongr (Homeomorph.refl (Icc (0 : ℝ) 1)))
     (angularCoreHomeomorph c d c' d' B hc hd)
   · rintro ⟨q, z⟩
@@ -71,16 +71,16 @@ def homeomorphOfAngularTransport : SelfAttachment.Quotient c' d' hcd' a ≃ₜ S
       exact congrArg d.chart (congrArg Subtype.val (ha z))
 
 theorem homeomorphOfAngularTransport_core (x : c'.DoublePunctured d') :
-    homeomorphOfAngularTransport c d c' d' hcd hcd' B hc hd a ha (coreInclusion c' d' hcd' a x) =
-      coreInclusion c d hcd a (angularCoreHomeomorph c d c' d' B hc hd x) := rfl
+    homeomorphOfAngularTransport c d c' d' hcd hcd' B hc hd a ha (Defs.coreInclusion c' d' hcd' a x) =
+      Defs.coreInclusion c d hcd a (angularCoreHomeomorph c d c' d' B hc hd x) := rfl
 
-theorem homeomorphOfAngularTransport_band (x : Band (n := 3)) :
-    homeomorphOfAngularTransport c d c' d' hcd hcd' B hc hd a ha (bandInclusion c' d' hcd' a x) =
-      bandInclusion c d hcd a (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B x.1, x.2) := rfl
+theorem homeomorphOfAngularTransport_band (x : Defs.Band (n := 3)) :
+    homeomorphOfAngularTransport c d c' d' hcd hcd' B hc hd a ha (Defs.bandInclusion c' d' hcd' a x) =
+      Defs.bandInclusion c d hcd a (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B x.1, x.2) := rfl
 
-private theorem angularCoreHomeomorph_firstRadial (z : Sphere (n := 3)) (r : ℝ) (hr : r ∈ Icc 1 2) :
+private theorem angularCoreHomeomorph_firstRadial (z : Defs.Sphere (n := 3)) (r : ℝ) (hr : r ∈ Icc 1 2) :
     angularCoreHomeomorph c d c' d' B hc hd (c'.firstRadialMap d' hcd' z r hr) =
-      c.firstRadialMap d hcd (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B z) r hr := by
+      c.firstRadialMap d hcd (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B z) r hr := by
   apply Subtype.ext
   change c'.chart (r • z.val) = c.chart (r • B z.val)
   rw [hc _ (by
@@ -88,7 +88,7 @@ private theorem angularCoreHomeomorph_firstRadial (z : Sphere (n := 3)) (r : ℝ
     exact hr.2), map_smul]
 
 def angularCollar (p : CollarDomain) : CollarDomain :=
-  (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B p.1, p.2)
+  (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B p.1, p.2)
 
 theorem homeomorphOfAngularTransport_lowerCollar (p : CollarDomain) :
     homeomorphOfAngularTransport c d c' d' hcd hcd' B hc hd a ha (lowerCollar c' d' hcd' a p) =
@@ -96,7 +96,7 @@ theorem homeomorphOfAngularTransport_lowerCollar (p : CollarDomain) :
   by_cases ht : p.2.val ≤ 0
   · rw [lowerCollar_of_nonpos c' d' hcd' a p ht,
       lowerCollar_of_nonpos c d hcd a (angularCollar B p) ht, homeomorphOfAngularTransport_core]
-    exact congrArg (coreInclusion c d hcd a)
+    exact congrArg (Defs.coreInclusion c d hcd a)
       (angularCoreHomeomorph_firstRadial c d c' d' hcd hcd' B hc hd p.1 (1 - p.2.val) _)
   · rw [lowerCollar_of_pos c' d' hcd' a p (not_le.mp ht),
       lowerCollar_of_pos c d hcd a (angularCollar B p) (not_le.mp ht), homeomorphOfAngularTransport_band]
@@ -108,16 +108,16 @@ theorem homeomorphOfAngularTransport_upperCollar (p : CollarDomain) :
   by_cases ht : 0 ≤ p.2.val
   · rw [upperCollar_of_nonneg c' d' hcd' a p ht,
       upperCollar_of_nonneg c d hcd a (angularCollar B p) ht, homeomorphOfAngularTransport_core]
-    apply congrArg (coreInclusion c d hcd a)
+    apply congrArg (Defs.coreInclusion c d hcd a)
     apply Subtype.ext
     change d'.chart ((1 + p.2.val) • (a p.1).val) =
-      d.chart ((1 + p.2.val) • (a (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B p.1)).val)
+      d.chart ((1 + p.2.val) • (a (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B p.1)).val)
     rw [hd _ (by
       rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial (a p.1) (by linarith)]
       linarith [p.2.property.2]), map_smul]
-    exact congrArg (fun z : Sphere (n := 3) => d.chart ((1 + p.2.val) • z.val)) (ha p.1)
+    exact congrArg (fun z : Defs.Sphere (n := 3) => d.chart ((1 + p.2.val) • z.val)) (ha p.1)
   · rw [upperCollar_of_neg c' d' hcd' a p (not_le.mp ht),
       upperCollar_of_neg c d hcd a (angularCollar B p) (not_le.mp ht), homeomorphOfAngularTransport_band]
     rfl
 
-end DifferentialGeometry.Topology.SelfAttachment
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment

@@ -12,8 +12,7 @@ open Filter
 open scoped Manifold ContDiff Topology
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 namespace DifferentialGeometry.Geometry.Operator
 
@@ -45,7 +44,7 @@ theorem laplacian_le_of_metric_le_of_hessian_le_of_connectionDifference_le
       (Module.finrank ℝ E : ℝ) * ((Chess + Cd) * Lambda) := by
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g₁ x
-  have hinv : MetricInverseInBasis (I := I) g₁ x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g₁ x basis
       (identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
     metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON

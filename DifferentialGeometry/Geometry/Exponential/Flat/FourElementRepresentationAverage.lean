@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -35,4 +35,4 @@ theorem faithful_four_involutive_sum_zero (K : Type*) [instG : Group K] [instF :
     _ = ∑ a : J, a.val u := Fintype.sum_equiv e.toEquiv _ _ (by intro a; rfl)
     _ = 0 := positive_involutive_four_sum_zero J hcJ hpJ htJ u
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

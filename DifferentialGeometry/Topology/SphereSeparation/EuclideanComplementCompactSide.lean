@@ -10,7 +10,7 @@ public section
 noncomputable section
 
 open Set Metric Topology
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Topology.Ends
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
@@ -113,7 +113,7 @@ theorem exactly_one_compact_closure_of_two_complementary_components
   have hrank : 1 < Module.rank ℝ V := by
     rw [← Module.finrank_eq_rank]
     exact_mod_cast (by omega : 1 < Module.finrank ℝ V)
-  exact DifferentialGeometry.Geometry.Topology.exactly_one_compact_closure_of_not_hasAtLeastEnds_two
+  exact DifferentialGeometry.Topology.Ends.exactly_one_compact_closure_of_not_hasAtLeastEnds_two
     (not_hasAtLeastEnds_two_of_one_lt_rank hrank) hS hB hE hBopen hEopen hdisjoint hunion
 
 end DifferentialGeometry.Topology.SphereSeparation

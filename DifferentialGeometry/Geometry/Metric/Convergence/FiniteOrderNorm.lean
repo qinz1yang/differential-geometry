@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open scoped Manifold ContDiff ENNReal BigOperators
 
@@ -37,7 +37,7 @@ def metricCkENormOn (K : Set M) (p : ℕ)
     metricCkENormOn (I := I) K p g g gRef = 0 := by
   have hzero (a : ℕ) (x : M) : metricDerivNorm (I := I) a g g gRef x = 0 := by
     unfold metricDerivNorm metricDiffCovDerivAt
-    rw [sub_self, (Tensor0SBundle.normSq0S_eq_zero_iff gRef x (a + 2) 0).mpr rfl,
+    rw [sub_self, (TensorInner.FiberMetric.normSq0S_eq_zero_iff gRef x (a + 2) 0).mpr rfl,
       Real.sqrt_zero]
   simp [metricCkENormOn, hzero]
 
@@ -85,4 +85,4 @@ theorem metricDerivNorm_zero_lt_of_metricCkENormOn_lt
   exact (ENNReal.ofReal_lt_ofReal_iff hε).mp
     ((metricDerivNorm_zero_le_metricCkENormOn K p g₁ g₂ gRef hx).trans_lt hsmall)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

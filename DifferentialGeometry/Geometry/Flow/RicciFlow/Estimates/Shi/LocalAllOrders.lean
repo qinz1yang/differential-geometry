@@ -8,9 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalTo
 
 open DifferentialGeometry.Analysis.Real
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -96,9 +93,9 @@ section RadiiInduction
 omit [SigmaCompactSpace M] in
 theorem tpow_mul_nablaKRm04NormSqIntrinsic_le_of_fixedCutoffs
     {alpha omega T R : Real} {halphaomega : alpha < omega} {eps : ℕ → Real}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) (p : M)
-    (fc : ∀ k : ℕ, ShiFixedCutoff (I := I) (flowG (I := I) S) T (eps k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) (p : M)
+    (fc : ∀ k : ℕ, ShiFixedCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T (eps k))
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
@@ -173,8 +170,8 @@ section Theorem
 
 theorem shi_local_all_orders_sq_explicit_of_laplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (hball : IsCompact {y : M |
@@ -182,7 +179,7 @@ theorem shi_local_all_orders_sq_explicit_of_laplacianInput
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
@@ -210,7 +207,7 @@ theorem shi_local_all_orders_sq_explicit_of_laplacianInput
     hsec hu (by linarith) (by linarith) le_rfl hClap hCconn
     (hlap (3 * R / 4) ⟨by linarith, by linarith⟩)
   have hcutex : ∀ k : ℕ,
-      ∃ cut : ShiFixedCutoff (I := I) (flowG (I := I) S) T
+      ∃ cut : ShiFixedCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
           (shiLocalCutoffError (Module.finrank Real E) T R Clap Cconn
             (shiLocalFirstDerivativeConst (Module.finrank Real E) T R Clap Cconn) k),
         (∀ t : Real, ∀ x : M,
@@ -245,8 +242,8 @@ theorem shi_local_all_orders_sq_explicit_of_laplacianInput
 
 theorem shi_local_all_orders_norm_explicit_of_laplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (hball : IsCompact {y : M |
@@ -254,7 +251,7 @@ theorem shi_local_all_orders_norm_explicit_of_laplacianInput
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
@@ -297,8 +294,8 @@ theorem shi_local_all_orders_norm_explicit_of_laplacianInput
 
 theorem shi_local_all_orders_sq_of_laplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (hball : IsCompact {y : M |
@@ -306,7 +303,7 @@ theorem shi_local_all_orders_sq_of_laplacianInput
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
@@ -328,8 +325,8 @@ theorem shi_local_all_orders_sq_of_laplacianInput
 
 theorem shi_local_all_orders_norm_of_laplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (hball : IsCompact {y : M |
@@ -337,7 +334,7 @@ theorem shi_local_all_orders_norm_of_laplacianInput
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →

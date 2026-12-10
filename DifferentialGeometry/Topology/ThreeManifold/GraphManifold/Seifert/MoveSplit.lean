@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -57,15 +57,15 @@ theorem isSplitSeam_opposite (E : ElementaryPresentation W) (j : Fin E.toTorus.p
 end Transport
 
 theorem exists_of_diffeomorph {M N : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier M)) (f : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ N.Carrier) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier N), E'.complexity = E.complexity := by
+    (E : ElementaryPresentation (Geometrization.carrier M)) (f : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ N.Carrier) :
+    ∃ E' : ElementaryPresentation (Geometrization.carrier N), E'.complexity = E.complexity := by
   rcases f.preservesOrientation_or_preservesOrientation_opposite
     M.orientation N.orientation with hf | hf
   · exact ⟨E.transport f hf, rfl⟩
   · have hp : f.preservesOrientation M.orientation.opposite N.orientation := by
       simpa only [ManifoldOrientation.opposite_opposite] using
         Diffeomorph.preservesOrientation_opposite hf
-    exact ⟨E.opposite.transport (W' := NoCuts.carrier N) f hp, rfl⟩
+    exact ⟨E.opposite.transport (W' := Geometrization.carrier N) f hp, rfl⟩
 
 section Seams
 
@@ -74,14 +74,14 @@ variable {W : CompactCarrier.{u}}
 theorem IsSplitSeam.meridian_eq_fiber_true {E : ElementaryPresentation W}
     {j : Fin E.toTorus.pairing.count} (h : E.IsSplitSeam j true) :
     torusUnit (E.toTorus.pairing.matching j) • meridianSlope = fiberSlope :=
-  (PrimitiveSlope.delta_eq_zero_iff _ _).1 h.2.2
+  (DehnFilling.PrimitiveSlope.delta_eq_zero_iff _ _).1 h.2.2
 
 theorem IsSplitSeam.meridian_eq_fiber_false {E : ElementaryPresentation W}
     {j : Fin E.toTorus.pairing.count} (h : E.IsSplitSeam j false) :
     (torusUnit (E.toTorus.pairing.matching j))⁻¹ • meridianSlope = fiberSlope := by
   have hd := h.2.2
   rw [fillingDistance_false] at hd
-  exact (PrimitiveSlope.delta_eq_zero_iff _ _).1 hd
+  exact (DehnFilling.PrimitiveSlope.delta_eq_zero_iff _ _).1 hd
 
 def seamSide (E : ElementaryPresentation W) (j : Fin E.toTorus.pairing.count) :
     Bool → E.toTorus.Side
@@ -133,7 +133,7 @@ section Closed
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem exists_seamSide_eq (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem exists_seamSide_eq (E : ElementaryPresentation (Geometrization.carrier Q))
     (s : E.toTorus.Side) : ∃ j b, s = E.seamSide j b := by
   rcases s with k | k | k
   · exact ⟨k, true, rfl⟩
@@ -142,7 +142,7 @@ theorem exists_seamSide_eq (E : ElementaryPresentation (NoCuts.carrier Q))
     have h0 := E.toTorus.externalCount_eq_zero
     omega
 
-theorem exists_hostPorts (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem exists_hostPorts (E : ElementaryPresentation (Geometrization.carrier Q))
     {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b) :
     ∃ p : Fin 2 → Fin E.toTorus.pairing.count × Bool, Function.Injective p ∧
       (∀ m, p m ≠ (j, !b)) ∧ (∀ m, E.seamPiece (p m).1 (p m).2 = E.hostPiece j b) ∧
@@ -205,14 +205,14 @@ theorem seifertFactor_sphereTwoTimesCircle_opposite :
     (isStandardFactor_ulift isStandardFactor_sphereTwoTimesCircleLift))
 
 theorem elementaryBelow_of_complexity_lt {n : ℕ} {A : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier A)) (h : E.complexity < n) :
+    (E : ElementaryPresentation (Geometrization.carrier A)) (h : E.complexity < n) :
     ElementaryBelow n A ∧ ElementaryBelow n A.opposite := by
   obtain ⟨E', hE'⟩ := E.exists_of_diffeomorph (N := A.opposite)
     (Diffeomorph.refl (𝓡 3) A.Carrier ∞)
   exact ⟨Or.inr ⟨E, h⟩, Or.inr ⟨E', hE'.trans_lt h⟩⟩
 
 theorem splitsBelow_of_diffeomorph {Q : ConnectedClosedOrientedManifold.{u} 3}
-    {E : ElementaryPresentation (NoCuts.carrier Q)} {A B : ConnectedClosedOrientedManifold.{u} 3}
+    {E : ElementaryPresentation (Geometrization.carrier Q)} {A B : ConnectedClosedOrientedManifold.{u} 3}
     (d : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (connectedSum A B).Carrier)
     (hA : ElementaryBelow E.complexity A ∧ ElementaryBelow E.complexity A.opposite)
     (hB : ElementaryBelow E.complexity B ∧ ElementaryBelow E.complexity B.opposite) :
@@ -223,15 +223,15 @@ theorem splitsBelow_of_diffeomorph {Q : ConnectedClosedOrientedManifold.{u} 3}
     exact ⟨A.opposite, B.opposite, ⟨(e.trans c).symm⟩, hA.2, hB.2⟩
 
 def FibreFillingSphereSurgery : Prop :=
-  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q))
+  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool), E.IsSplitSeam j b →
       (∃ (A B : ConnectedClosedOrientedManifold.{u} 3)
-          (EA : ElementaryPresentation (NoCuts.carrier A))
-          (EB : ElementaryPresentation (NoCuts.carrier B)),
+          (EA : ElementaryPresentation (Geometrization.carrier A))
+          (EB : ElementaryPresentation (Geometrization.carrier B)),
         Nonempty (Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (connectedSum A B).Carrier) ∧
           EA.complexity + EB.complexity + 1 = E.complexity) ∨
       ∃ (A : ConnectedClosedOrientedManifold.{u} 3)
-        (EA : ElementaryPresentation (NoCuts.carrier A)),
+        (EA : ElementaryPresentation (Geometrization.carrier A)),
         Nonempty (Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           (connectedSum A sphereTwoTimesCircleLift.ulift.{0, u}).Carrier) ∧
           EA.complexity + 1 = E.complexity
@@ -246,4 +246,4 @@ theorem moveSplit_of_fibreFillingSphereSurgery (h : FibreFillingSphereSurgery.{u
       ⟨Or.inl seifertFactor_sphereTwoTimesCircle,
         Or.inl seifertFactor_sphereTwoTimesCircle_opposite⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

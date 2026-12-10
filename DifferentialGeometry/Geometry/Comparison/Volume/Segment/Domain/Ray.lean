@@ -12,9 +12,9 @@ noncomputable section
 open Set Bundle Manifold Filter
 open scoped Topology Manifold ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,28 +26,28 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 def segmentInteriorRay
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) (u : TangentSpace I x) : Set ℝ :=
   {t : ℝ | 0 < t ∧ t • u ∈ SegmentInt (I := I) g
     (show ∀ (y : M) (w : TangentSpace I y),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem segmentInteriorRay_eq_Ioo_or_Ioi
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) (u : TangentSpace I x) :
     (∃ b : ℝ, 0 < b ∧ segmentInteriorRay (I := I) g hEnorm x u = Ioo 0 b) ∨
       segmentInteriorRay (I := I) g hEnorm x u = Ioi 0 := by
@@ -130,15 +130,15 @@ theorem segmentInteriorRay_eq_Ioo_or_Ioi
   simpa only [segmentInteriorRay, A] using
     starShaped_ray_eq_Ioo_or_Ioi (A := A) hAnhds hdown hext u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem segmentInteriorRay_inter_gBall_eq_Ioo
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) (u : TangentSpace I x) (hu : 0 < g.inner x u u)
     {R : ℝ} (hR : 0 < R) :
     ∃ b : ℝ, 0 < b ∧
@@ -187,15 +187,15 @@ theorem segmentInteriorRay_inter_gBall_eq_Ioo
         exact ht.1
       exact ⟨ht.1, htRay.2, (hball ht.1).mpr ht.2⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem segmentInteriorRay_inter_gBall_eq_Ioo_of_unit
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) (u : TangentSpace I x) (hu : g.inner x u u = 1)
     {R : ℝ} (hR : 0 < R) :
     ∃ b : ℝ, 0 < b ∧ b ≤ R ∧
@@ -210,6 +210,6 @@ theorem segmentInteriorRay_inter_gBall_eq_Ioo_of_unit
       (by simpa only [hu] using one_pos) hR
   refine ⟨b, hb, ?_, hset⟩
   simpa only [hu, Real.sqrt_one, div_one] using hbR
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
 end

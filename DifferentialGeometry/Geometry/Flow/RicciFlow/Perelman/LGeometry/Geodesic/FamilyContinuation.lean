@@ -8,16 +8,15 @@ public section
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Set _root_.Bundle Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 variable {A E H M : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
- {D : RealTimeInterval}
+ {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lRegularizedGeodesicFamily_extension_to_time
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {α : A × ℝ → M} {V : Set A} {J₀ : Set ℝ} {a0 : A} {s0 b : ℝ}
     (hV : IsOpen V) (ha0 : a0 ∈ V) (hJ₀ : IsOpen J₀) (hconn₀ : IsPreconnected J₀) (hs0J₀ : s0 ∈ J₀)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ J₀))
@@ -33,13 +32,13 @@ theorem exists_lRegularizedGeodesicFamily_extension_to_time
           (∀ a ∈ U, IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) K) ∧
           EqOn (fun r => β (a0, r)) γ (K ∩ J) := by
   classical
-  let ζ : A → TangentBundle I M := fun a => ⟨α (a, s0), lVelocity (I := I) (fun r => α (a, r)) s0⟩
+  let ζ : A → TangentBundle I M := fun a => ⟨α (a, s0), DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => α (a, r)) s0⟩
   have hζ : ContMDiffOn 𝓘(ℝ, A) I.tangent ∞ ζ V :=
     (DifferentialGeometry.Geometry.contMDiffOn_curve_velocity_family hV hJ₀ hα).comp
       (contMDiffOn_id.prodMk contMDiffOn_const) (fun a ha => ⟨ha, hs0J₀⟩)
   have hpos : γ s0 = (ζ a0).proj := hcenter.self_of_nhds.symm
-  have hvel : lVelocity (I := I) γ s0 = (ζ a0).2 := by
-    unfold lVelocity
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) γ s0 = (ζ a0).2 := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     exact (congrArg (fun L : ℝ →L[ℝ] E => L (1 : ℝ))
       (hcenter.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))).symm
   obtain ⟨U, hU, haU, hUV, K, hK, hKconn, hsK, hbK, η, hη, hηdata, hηcenter⟩ :=
@@ -92,7 +91,7 @@ theorem exists_lRegularizedGeodesicFamily_extension_to_time
       (heq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
 
 theorem exists_lRegularizedGeodesicFamily_extension_from_boundary
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {α : A × ℝ → M} {V : Set A} {J₀ : Set ℝ} {a0 : A} {w s0 b e : ℝ}
     (hV : IsOpen V) (ha0 : a0 ∈ V) (hJ₀ : IsOpen J₀) (hconn₀ : IsPreconnected J₀)
     (hwJ₀ : w ∈ J₀) (hs0J₀ : s0 ∈ J₀) (hs0 : s0 ∈ Ioo w e) (hb : b ∈ Ioo w e)
@@ -170,7 +169,7 @@ theorem exists_lRegularizedGeodesicFamily_extension_from_boundary
       exact (show β (a0, r) = η (a0, r) from ite_eq_right hrO).trans (hηcenter ⟨hrC.1, hrC.2⟩)
 
 theorem exists_lRegularizedGeodesicFamily_extension_to_boundary
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {α : A × ℝ → M} {V : Set A} {J₀ : Set ℝ} {a0 : A} {w c s0 e : ℝ}
     (hV : IsOpen V) (ha0 : a0 ∈ V) (hJ₀ : IsOpen J₀) (hconn₀ : IsPreconnected J₀)
     (hwJ₀ : w ∈ J₀) (hs0J₀ : s0 ∈ J₀) (hwc : w ≤ c) (hcs0 : c < s0) (hs0e : s0 < e)
@@ -266,8 +265,8 @@ theorem exists_lRegularizedGeodesicFamily_glue_of_localPullMetric
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
-    {D_G : RealTimeInterval} {G : SolutionFamily (I := I) (M := Q)}
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D_G : Analysis.TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Q)}
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (g : M → Q) (hg : IsLocalDiffeomorph I I ∞ g)
     {T r c w d t₀ : ℝ} (hrc : r < c) (ht₀ : t₀ ∈ Ioo c w) (hwd : w < d)
     (hclock : ∀ q ∈ Ioo c w, T - q ^ 2 ∈ D_G.regular)

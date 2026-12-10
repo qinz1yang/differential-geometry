@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -24,10 +23,10 @@ theorem exists_spatialCanonicalWitness_finalSlab_of_stage (K : RetainedCoreHisto
     (hK : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : Fin.last K.eventCount = m) (v : ℝ) (z : (K.stage m).Carrier)
     (zG : (K.stage (Fin.last K.eventCount)).Carrier) (hz : HEq z zG) {ε C1 C2 : ℝ}
-    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness
+    (h : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
       (((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).flow.metric v) ε C1 C2 zG,
       W.capTubeHasNeckChart ε) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 z,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hz
@@ -90,7 +89,7 @@ theorem hnotK_cww {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
         (hl : i.succ ≤ Fin.last (K n).eventCount)
         (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤

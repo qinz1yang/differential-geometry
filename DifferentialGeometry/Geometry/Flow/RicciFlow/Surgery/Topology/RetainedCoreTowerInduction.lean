@@ -16,8 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -53,7 +52,7 @@ theorem stageMetric_activeStage_extendHorizon_eq (H : RetainedCoreHistory.{u}) {
       ((hagree v ⟨hlow, le_min v.2.2 hv⟩).trans
         (H.stageMetric_extendHorizon_last_of_mem_Icc hT₂ S₂ hS₂ ⟨hlow, hv⟩).symm)
   | cast i =>
-    unfold ObservedHistory.stageMetric
+    unfold EventData.ObservedHistory.stageMetric
     erw [Fin.lastCases_castSucc, Fin.lastCases_castSucc]
     rfl
 
@@ -145,7 +144,7 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
     (hv : (v : ℝ) < t₀) (hr : r ≤ ρ)
     (hball : (H.extendAt hend G hG hat hts).toHistory.isParabolicallyRmControlledBall v p r) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         ((H.extendAt hend G hG hat hts).toHistory.stageAt v).Carrier
         ((H.extendAt hend G hG hat hts).toHistory.stageMetric
           ((H.extendAt hend G hG hat hts).toHistory.activeStage v) v)
@@ -157,10 +156,10 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
         (G.closedPrefix t hat hts).flow.metric τ =
           H.toHistory.stageMetric (Fin.last H.eventCount) τ := by
       intro τ hτ
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
       have hτa : τ = H.time (Fin.last H.eventCount) := le_antisymm (hτ.2.trans hend.ge) hτ.1
       subst hτa
-      exact hG.trans (ObservedHistory.stageMetric_last_of_le (H := H.toHistory)
+      exact hG.trans (EventData.ObservedHistory.stageMetric_last_of_le (H := H.toHistory)
         (h := le_of_eq hend.symm) (H.time (Fin.last H.eventCount))).symm
     let w : Icc (0 : ℝ) H.horizon := ⟨v, v.2.1, hva⟩
     have hballH := H.isParabolicallyRmControlledBall_of_extendHorizon hT
@@ -168,7 +167,7 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
     have h1 := hH w p r (hva.trans hend.ge) hr hballH
     have hmet := H.stageMetric_extendHorizon hT (G.closedPrefix t hat hts) hG hagree _
       (H.toHistory.activeStage_mem w)
-    have hvol := congrArg (fun g => Integral.Measure.riemannianVolumeMeasure ThreeModel
+    have hvol := congrArg (fun g => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((H.extendAt hend G hG hat hts).toHistory.stageAt v).Carrier g
       (riemannianBallOf g p r)) hmet
     exact le_of_le_of_eq h1 hvol.symm
@@ -184,7 +183,7 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
     have h1 := hnc v hva' hvs hv.le ⟨v, v.2.1, le_rfl⟩ p r le_rfl hr hball'
     have hmet := stageMetric_activeStage_extendHorizon_eq H hT hV
       (G.closedPrefix t hat hts) (G.closedPrefix v hva' hvs) hG hG hagree v le_rfl
-    have hvol := congrArg (fun g => Integral.Measure.riemannianVolumeMeasure ThreeModel
+    have hvol := congrArg (fun g => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((H.extendAt hend G hG hat hts).toHistory.stageAt v).Carrier g
       (riemannianBallOf g p r)) hmet
     exact le_of_le_of_eq h1 hvol.symm
@@ -204,7 +203,7 @@ theorem exists_spatialCanonicalWitness_extendAt_of_before (H : RetainedCoreHisto
       ((H.extendAt hend G hG hat hts).toHistory.activeStage v)).Carrier)
     (hq : q < metricScalarAt ((H.extendAt hend G hG hat hts).toHistory.stageMetric
       ((H.extendAt hend G hG hat hts).toHistory.activeStage v) v) p) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage v) v) ε C1 C2 p,
       W.capTubeHasNeckChart ε := by
   have hmem := (H.extendAt hend G hG hat hts).toHistory.activeStage_mem v
@@ -213,7 +212,7 @@ theorem exists_spatialCanonicalWitness_extendAt_of_before (H : RetainedCoreHisto
   intro p hq
   cases k using Fin.lastCases with
   | last =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
     have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric
         (Fin.last (H.extendAt hend G hG hat hts).toHistory.eventCount) v =
           G.flow.metric v :=
@@ -222,8 +221,8 @@ theorem exists_spatialCanonicalWitness_extendAt_of_before (H : RetainedCoreHisto
     rw [hmet] at hq ⊢
     exact hbefore p v ⟨hvk, hv⟩ hq
   | cast j =>
-    rw [ObservedHistory.stageMetric_castSucc_apply] at hq ⊢
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hq ⊢
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
     exact hslab j (Fin.castSucc_lt_last j) p v ⟨hvk, hmem.2⟩ hq
 
 theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched (H : RetainedCoreHistory.{u})
@@ -249,7 +248,7 @@ theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched (H : RetainedCoreHisto
   intro x
   cases k using Fin.lastCases with
   | last =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
     have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric
         (Fin.last (H.extendAt hend G hG hat hts).toHistory.eventCount) v =
           G.flow.metric v :=
@@ -258,8 +257,8 @@ theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched (H : RetainedCoreHisto
     rw [hmet]
     exact hpG v ⟨hmem.1, hmem.2.trans_lt hts⟩ x
   | cast j =>
-    rw [ObservedHistory.stageMetric_castSucc_apply]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
     exact hpinch j v hmem x
 
 end RetainedCoreHistory
@@ -276,8 +275,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -286,7 +284,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-variable {P₀ : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u})
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u})
 
 theorem inCutoffClass_prefixAt {g₀ : P₀.Metric} {B : ℝ} {p₀ : CutoffParameters}
     {δbound ρbound : ℝ} (hH : H.InCutoffClass g₀ B p₀ δbound ρbound)
@@ -357,13 +355,13 @@ theorem prefixAt_stageMetric_activeStage (k : Fin (H.eventCount + 1))
     have hτk : (τ : ℝ) ≤ H.time k := τ.2.2
     have heq : (τ : ℝ) = H.time (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt))
         (Fin.last (H.prefixAt k).toHistory.eventCount)) := le_antisymm hτk hle
-    rw [ObservedHistory.stageMetric_last_of_le (H := (H.prefixAt k).toHistory) le_rfl, heq,
-      _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageMetric_initial]
+    rw [EventData.ObservedHistory.stageMetric_last_of_le (H := (H.prefixAt k).toHistory) le_rfl, heq,
+      _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageMetric_initial]
     rfl
   | cast i =>
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     change _ = H.toHistory.stageMetric (Fin.castLE (Nat.le_of_lt_succ k.isLt) i).castSucc τ
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     rfl
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (rm_bound_of_stage_eq volume_lower_bound_of_stage_index)
@@ -462,21 +460,21 @@ def restrict (H : RetainedCoreHistory.{u})
     horizon_slab_initial_metric := K.final_initial }
   · let j : Fin H.eventCount := Fin.castLE (Nat.le_of_lt_succ k.isLt) i
     exact RetainedCoreEvent.transport
-      (ObservedHistory.restrict_stage_apply H.toHistory t i.castSucc).symm
-      (ObservedHistory.restrict_stage_apply H.toHistory t i.succ).symm
-      (ObservedHistory.restrict_time_apply H.toHistory t i.castSucc).symm
-      (ObservedHistory.restrict_time_apply H.toHistory t i.succ).symm
+      (EventData.ObservedHistory.restrict_stage_apply H.toHistory t i.castSucc).symm
+      (EventData.ObservedHistory.restrict_stage_apply H.toHistory t i.succ).symm
+      (EventData.ObservedHistory.restrict_time_apply H.toHistory t i.castSucc).symm
+      (EventData.ObservedHistory.restrict_time_apply H.toHistory t i.succ).symm
       (H.coreEvent j)
   · intro i
     let j : Fin H.eventCount := Fin.castLE (Nat.le_of_lt_succ k.isLt) i
     have hE := RetainedCoreEvent.transport_incoming_metric_heq
-      (ObservedHistory.restrict_stage_apply H.toHistory t i.castSucc).symm
-      (ObservedHistory.restrict_stage_apply H.toHistory t i.succ).symm
-      (ObservedHistory.restrict_time_apply H.toHistory t i.castSucc).symm
-      (ObservedHistory.restrict_time_apply H.toHistory t i.succ).symm
+      (EventData.ObservedHistory.restrict_stage_apply H.toHistory t i.castSucc).symm
+      (EventData.ObservedHistory.restrict_stage_apply H.toHistory t i.succ).symm
+      (EventData.ObservedHistory.restrict_time_apply H.toHistory t i.castSucc).symm
+      (EventData.ObservedHistory.restrict_time_apply H.toHistory t i.succ).symm
       (H.coreEvent j) (K.time i.castSucc)
     have htime : K.time i.castSucc = H.time j.castSucc := by
-      exact ObservedHistory.restrict_time_apply H.toHistory t i.castSucc
+      exact EventData.ObservedHistory.restrict_time_apply H.toHistory t i.castSucc
     have hinit : HEq (K.initialMetric i.castSucc) (H.initialMetric j.castSucc) :=
       HEq.rfl
     exact eq_of_heq (hE.trans ((heq_of_eq (congrArg
@@ -485,10 +483,10 @@ def restrict (H : RetainedCoreHistory.{u})
   · intro i
     let j : Fin H.eventCount := Fin.castLE (Nat.le_of_lt_succ k.isLt) i
     have hE := RetainedCoreEvent.transport_outputMetric_heq
-      (ObservedHistory.restrict_stage_apply H.toHistory t i.castSucc).symm
-      (ObservedHistory.restrict_stage_apply H.toHistory t i.succ).symm
-      (ObservedHistory.restrict_time_apply H.toHistory t i.castSucc).symm
-      (ObservedHistory.restrict_time_apply H.toHistory t i.succ).symm
+      (EventData.ObservedHistory.restrict_stage_apply H.toHistory t i.castSucc).symm
+      (EventData.ObservedHistory.restrict_stage_apply H.toHistory t i.succ).symm
+      (EventData.ObservedHistory.restrict_time_apply H.toHistory t i.castSucc).symm
+      (EventData.ObservedHistory.restrict_time_apply H.toHistory t i.succ).symm
       (H.coreEvent j)
     have hout := H.event_output j
     have hmetric : HEq (K.initialMetric i.succ) (H.initialMetric j.succ) :=

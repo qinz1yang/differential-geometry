@@ -17,8 +17,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
@@ -28,8 +26,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -102,7 +100,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem slim_arcEnd2
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
-    (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
+    (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W}
     {Cu : CuspCores W E} (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hKF : Disjoint (K₃.carrier \
         Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
@@ -136,14 +134,14 @@ theorem slim_arcEnd2
         {x | x ∈ near ∧ fn x = 0}) ∧
       (kd = none → φ '' (C.slimMap ⁻¹' (D₃.arc k '' Icc 0 1)) ∩ near =
         {x | x ∈ near ∧ fn x ≤ 0}) ∧
-      (kd = none → ∃ a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
+      (kd = none → ∃ a : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
         ContDiff ℝ ∞ a ∧ ∀ y, fn y = a (C.slimMap (φ.symm y))) := by
   have hyk : D₃.arc k (iccEnd b) = D₃.arc k 0 ∨ D₃.arc k (iccEnd b) = D₃.arc k 1 := by
     cases b
     · exact Or.inl rfl
     · exact Or.inr rfl
   have hyS : D₃.arc k (iccEnd b) ∈ ({D₃.arc k 0, D₃.arc k 1} :
-      Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) := hyk
+      Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) := hyk
   rcases C.slim_arc_end_kinds K₃ D₃ hKF hSD hdD hfz hfp k hyS with
     ⟨hyF, -, -⟩ | ⟨-, hyC, -, -⟩
   · obtain ⟨F, hF⟩ := hz _ hyF hconn hne
@@ -169,7 +167,7 @@ theorem slim_arcEnd2
 theorem slim_arcEnds_of_product2
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
-    (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
+    (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W}
     {Cu : CuspCores W E} (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hKF : Disjoint (K₃.carrier \
       Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
@@ -198,7 +196,7 @@ theorem slim_arcEnds_of_product2
     ∃ ends : ArcEnds Z Cu (range (φ ∘ Wp.map))
         (fun b => range fun z => (φ ∘ Wp.map) (z, iccEnd b)),
       ∀ b, ends.kind b = none →
-        ∃ a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
+        ∃ a : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
           ContDiff ℝ ∞ a ∧ ∀ y, ends.fn b y = a (C.slimMap (φ.symm y)) := by
   have hcont : ∀ b : Bool, Continuous fun z : F => (φ ∘ Wp.map) (z, iccEnd b) := fun b =>
     φ.continuous.comp (Wp.smooth.continuous.comp (continuous_id.prodMk continuous_const))
@@ -207,7 +205,7 @@ theorem slim_arcEnds_of_product2
     wholeSurfaceIntervalProduct_range_end_comp Wp φ b
   have hp : range (φ ∘ Wp.map) = φ '' (C.slimMap ⁻¹' (D₃.arc k '' Icc 0 1)) :=
     wholeSurfaceIntervalProduct_range_comp Wp φ
-  refine ArcEnds.exists_of_ends2 (fun _ fn => ∃ a : BlockSpace
+  refine ArcEnds.exists_of_ends2 (fun _ fn => ∃ a : DifferentialGeometry.Geometry.Metric.BlockSpace
     (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
     ContDiff ℝ ∞ a ∧ ∀ y, fn y = a (C.slimMap (φ.symm y))) fun b => ?_
   obtain ⟨kd, fn, near, h1, h2, h3, h4, h5, h6, h7⟩ := C.slim_arcEnd2 hεr φ hW K₃ D₃ hKF hSD

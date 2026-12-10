@@ -12,10 +12,9 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature
+open Set Bundle DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Coordinates.Connection
 open scoped Manifold ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -30,8 +29,8 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
       A⁻¹ * R₀.inner x v v ≤ R₁.inner x v v ∧ R₁.inner x v v ≤ A * R₀.inner x v v) →
     (∀ j ≤ k, 1 ≤ j → ∀ x ∈ U,
       Real.sqrt (normSq0S R₀ x (2 + j)
-        (iterCov R₀ 2 (metricTensorField R₁) j x)) ≤ D) →
-    ∀ (T : Tensor0SField (I := I) (M := M) ∞ 2)
+        (iterCov R₀ 2 (MetricCompatibility.Tensor.metricTensorField R₁) j x)) ≤ D) →
+    ∀ (T : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ 2)
       (x : M), x ∈ U → ∀ (ε : ℝ), 0 ≤ ε →
       (∀ j ≤ k, Real.sqrt (normSq0S R₀ x (2 + j) (iterCov R₀ 2 T j x)) ≤ ε) →
       ∀ j ≤ k, Real.sqrt (normSq0S R₁ x (2 + j) (iterCov R₁ 2 T j x)) ≤ C * ε := by
@@ -41,8 +40,8 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
   let C0 : ℝ := Real.sqrt (Module.finrank ℝ E) * 2
   let B : ℕ → ℝ := fun c => Convergence.inverseContractionRecurrenceConstant C0
     (|(1 / 2 : ℝ)| + |(1 / 2 : ℝ)| + |-(1 / 2 : ℝ)|) L c
-  let Cr : ℝ := iteratedRecurrenceConstant B k 2
-  have hCr : 0 ≤ Cr := iterated_recurrence_constant_nonneg
+  let Cr : ℝ := Analysis.Estimates.IteratedCovariant.iteratedRecurrenceConstant B k 2
+  have hCr : 0 ≤ Cr := Analysis.Estimates.IteratedCovariant.iterated_recurrence_constant_nonneg
     (fun c => Convergence.inverse_contraction_recurrence_constant_nonneg hL c) _ _
   let C : ℝ := A ^ (2 + k) * (1 + (k : ℝ) * Cr)
   have hC : 0 < C := mul_pos (pow_pos (by linarith) _) (by positivity)
@@ -56,7 +55,7 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
       Real.sqrt (normSq0S R₁ x (2 + i) (iterCov R₀ 2 T i x)) ≤
         A ^ (2 + k) * ε := by
     intro i hi
-    exact (sqrt_normSq0S_le_of_metric_equiv R₀ R₁ x (2 + i) hA (heq x hx)
+    exact (TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_of_metric_equiv R₀ R₁ x (2 + i) hA (heq x hx)
       (iterCov R₀ 2 T i x)).trans
       (mul_le_mul (hsqrt i hi) (hT i hi) (Real.sqrt_nonneg _) (by positivity))
   by_cases hj0 : j = 0
@@ -101,18 +100,18 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
       (fun v => by simp) η hη0 hsmall (fun a b => hnear z hz.1 a b)
     simpa only [C0, Fintype.card_fin, mul_one] using hb
   have hinv : ∀ z ∈ W, ∀ c e : Fin (Module.finrank ℝ E),
-      (∑ l, frameComp0S (metricTensorField R₁) frame z (Fin.snoc (fun _ : Fin 1 => l) c) *
+      (∑ l, frameComp0S (MetricCompatibility.Tensor.metricTensorField R₁) frame z (Fin.snoc (fun _ : Fin 1 => l) c) *
         Convergence.ginvCompField e₀ R₁ basisE z (Fin.snoc (fun _ : Fin 1 => e) l)) =
           if c = e then 1 else 0 := fun z hz c e => Convergence.ginv_hinv e₀ R₁ basisE (hWsub hz) c e
   have hmetric : ∀ z ∈ W, ∀ i, 1 ≤ i → i ≤ k →
       compL2 (iterCovComp frame
         (fun y => christoffelSymbolInFrame (leviCivitaConnection R₀) frame hframe y)
-        (frameComp0S (metricTensorField R₁) frame) i z) ≤ L * 1 := by
+        (frameComp0S (MetricCompatibility.Tensor.metricTensorField R₁) frame) i z) ≤ L * 1 := by
     intro z hz i hi1 hi
-    have ht := Convergence.compL2_tower_le R₀ R₁ (metricTensorField R₁) frame hframe hW hz
+    have ht := Convergence.compL2_tower_le R₀ R₁ (MetricCompatibility.Tensor.metricTensorField R₁) frame hframe hW hz
       (fun s V => hcomp z (hWsub hz) hz.1 s V) i
-    have hc := sqrt_normSq0S_le_of_metric_equiv R₀ R₁ z (2 + i) hA (heq z hz.2)
-      (iterCov R₀ 2 (metricTensorField R₁) i z)
+    have hc := TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_of_metric_equiv R₀ R₁ z (2 + i) hA (heq z hz.2)
+      (iterCov R₀ 2 (MetricCompatibility.Tensor.metricTensorField R₁) i z)
     have hp : Real.sqrt (A ^ (2 + i)) ≤ A ^ (2 + i) :=
       Real.sqrt_le_self_iff.mpr (Or.inr (one_le_pow₀ hA))
     calc
@@ -135,7 +134,7 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
     intro a b
     simpa only [IsLocalFrameOn.toBasisAt_coe] using hON a b
   have hf := Convergence.sqrt_norm_sq_iter_cov_le_of_component_bound hW R₁ R₀ T frame hframe hxW
-    (metricInverseInBasis_of_orthonormal R₁ (hframe.toBasisAt hxW) hON') 1 Cr j
+    (TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal R₁ (hframe.toBasisAt hxW) hON') 1 Cr j
     (by simpa only [Cr, B] using hc x hxW j (Nat.pos_of_ne_zero hj0) hj)
   have hsum : (∑ i ∈ Finset.range j,
       Real.sqrt (normSq0S R₁ x (2 + i) (iterCov R₀ 2 T i x))) ≤
@@ -165,10 +164,10 @@ private theorem exists_fixed_jet_bound (R₀ R₁ : SmoothRiemannianMetric I M)
     {K : Set M} (hK : IsCompact K) (k : ℕ) :
     ∃ D : ℝ, 0 < D ∧ ∀ j ≤ k, ∀ x ∈ K,
       Real.sqrt (normSq0S R₀ x (2 + j)
-        (iterCov R₀ 2 (metricTensorField R₁) j x)) ≤ D := by
+        (iterCov R₀ 2 (MetricCompatibility.Tensor.metricTensorField R₁) j x)) ≤ D := by
   classical
-  have hb := fun j => DifferentialGeometry.Geometry.Tensor.exists_pos_bound_iterCov_on_compact
-    R₀ (metricTensorField R₁) j hK
+  have hb := fun j => DifferentialGeometry.Geometry.Metric.Tensor.exists_pos_bound_iterCov_on_compact
+    R₀ (MetricCompatibility.Tensor.metricTensorField R₁) j hK
   choose D hDpos hD using hb
   have hn : (Finset.range (k + 1)).Nonempty := ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ k)⟩
   refine ⟨(Finset.range (k + 1)).sup' hn D,
@@ -178,15 +177,15 @@ private theorem exists_fixed_jet_bound (R₀ R₁ : SmoothRiemannianMetric I M)
 
 private theorem metricDerivNorm_eq_tensor_norm
     (g h R : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
-    metricDerivNorm j g h R x = Real.sqrt (normSq0S R x (2 + j)
-      (iterCov R 2 (metricTensorField g - metricTensorField h) j x)) := by
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis R x
-  have hinv : MetricInverseInBasis R x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have hb := metricInverseInBasis_of_orthonormal R basis hON
+    Convergence.metricDerivNorm j g h R x = Real.sqrt (normSq0S R x (2 + j)
+      (iterCov R 2 (MetricCompatibility.Tensor.metricTensorField g - MetricCompatibility.Tensor.metricTensorField h) j x)) := by
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis R x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis R x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
+    have hb := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal R basis hON
     intro i l
-    simpa [identityInvMetric, diagonalInvMetric] using hb i l
-  exact metricDerivNorm_eq_iterCov g h R j basis hinv
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using hb i l
+  exact Convergence.DerivativeNorm.metricDerivNorm_eq_iterCov g h R j basis hinv
 
 theorem exists_metricDerivENormSupOn_reference_comparison
     (R₀ R₁ : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) (k : ℕ) :
@@ -196,7 +195,7 @@ theorem exists_metricDerivENormSupOn_reference_comparison
   let : LocallyCompactSpace H := I.locallyCompactSpace
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
-  obtain ⟨A, hA, heq⟩ := equivOn_compact hK' R₀ R₁
+  obtain ⟨A, hA, heq⟩ := Convergence.equivOn_compact hK' R₀ R₁
   obtain ⟨D, hD, hjet⟩ := exists_fixed_jet_bound R₀ R₁ hK' k
   obtain ⟨C, hC, hbound⟩ := exists_uniform_tensor_jet_bound (E := E) (H := H) (I := I) (M := M) k A D hA hD.le
   refine ⟨C, hC, ?_⟩
@@ -212,12 +211,12 @@ theorem exists_metricDerivENormSupOn_reference_comparison
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
   intro j hj x hx
   have hT : ∀ i ≤ k, Real.sqrt (normSq0S R₀ x (2 + i)
-      (iterCov R₀ 2 (metricTensorField g - metricTensorField h) i x)) ≤ N.toReal := by
+      (iterCov R₀ 2 (MetricCompatibility.Tensor.metricTensorField g - MetricCompatibility.Tensor.metricTensorField h) i x)) ≤ N.toReal := by
     intro i hi
     rw [← metricDerivNorm_eq_tensor_norm g h R₀ i x]
     exact (ENNReal.ofReal_le_iff_le_toReal hN).mp
       (ofReal_metricDerivNorm_le_sup K k g h R₀ hi hx)
-  have hb := hbound' (metricTensorField g - metricTensorField h) x (hKK' hx)
+  have hb := hbound' (MetricCompatibility.Tensor.metricTensorField g - MetricCompatibility.Tensor.metricTensorField h) x (hKK' hx)
     N.toReal ENNReal.toReal_nonneg hT j hj
   rw [← metricDerivNorm_eq_tensor_norm g h R₁ j x] at hb
   calc

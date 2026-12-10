@@ -12,7 +12,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,11 +21,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem bufferedOpen_native_closedBall_compact
-    (g : SmoothRiemannianMetric I M) (hNorm : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I M) (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (U : TopologicalSpace.Opens M) (n : U)
     (hbuffer : Metric.closedBall (n : M) 10 ⊆ U) :
     IsCompact (riemannianClosedBallOf (g.restrictOpen U) n 10) := by
@@ -57,7 +57,7 @@ theorem bufferedOpen_native_closedBall_compact
   exact ⟨⟨x, hbuffer (hball ▸ hx)⟩, rfl⟩
 
 theorem bufferedOpen_native_near
-    (g : SmoothRiemannianMetric I M) (hNorm : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I M) (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (U : TopologicalSpace.Opens M) (n q : U)
     (hbuffer : Metric.closedBall (n : M) 10 ⊆ U)
     (hq : (q : M) ∈ Metric.ball (n : M) 3) :
@@ -78,4 +78,4 @@ theorem realOpen_native_closedBall_compact :
   rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_le] at hx
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

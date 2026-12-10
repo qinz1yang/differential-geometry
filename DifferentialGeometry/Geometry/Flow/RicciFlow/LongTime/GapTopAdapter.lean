@@ -7,15 +7,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Histo
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse
 open scoped ENNReal
 open DifferentialGeometry.RicciFlow.Surgery
 
@@ -23,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem largerBallCanonicalLateSupply_of_core {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem largerBallCanonicalLateSupply_of_core {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} (h : CanonicalLateCore F ε C1 C2) :
     LargerBallCanonicalLateSupply F ε C1 C2 :=
   largerBallCanonicalLateSupply_of_history (canonicalLateCore_iff_largerBallCanonicalLateSupply.1 h)

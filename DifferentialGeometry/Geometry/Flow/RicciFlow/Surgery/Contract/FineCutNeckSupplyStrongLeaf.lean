@@ -29,14 +29,15 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Distance
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (horn_sides_of_complementPair)
+open DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation (horn_sides_of_complementPair)
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -44,7 +45,7 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
         ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
-        ∀ (e : P.hornIndex c) {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k),
+        ∀ (e : P.hornIndex c) {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k),
           δ ≤ ε → ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ hornHalfRange P c e →
           (∀ w ∈ frontier (P.core c), 2 * metricScalarAt D.terminal.metric w < N.scale) →
           ∃ S V W : Set D.stage.Carrier, IsOpen V ∧ IsOpen W ∧ Disjoint V W ∧
@@ -220,7 +221,7 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
   · exact Or.inl ⟨w', h, rfl⟩
   · exact Or.inr ⟨w', h, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -237,7 +238,8 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -245,9 +247,9 @@ universe u
 
 theorem exists_fineCutNeckSupplyStrong_tolerances :
     ∃ eta εcone : ℝ, 0 < eta ∧ 0 < εcone ∧ εcone ≤ eta ∧ εcone ≤ 1 / 1000 ∧
-    (∀ (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
+    (∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
       {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) (L : G.TerminalLimitMetric)
-      (hsing : G.SingularEndpoint) (parameters : CutoffParameters) {εP Λ : ℝ}
+      (hsing : G.SingularEndpoint) (parameters : Surgery.Topology.CutoffParameters) {εP Λ : ℝ}
       (P : TerminalCorePresentation
         { stage := H.stage k
           startTime := H.time k
@@ -267,7 +269,7 @@ theorem exists_fineCutNeckSupplyStrong_tolerances :
       ∀ᶠ t in 𝓝[<] s, ∀ x ∈ B, H.toHistory.HistoryStrongNeck k G ε₁ x.val t) ∧
     (∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
     ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
-    ∀ (e : P.hornIndex c) {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k),
+    ∀ (e : P.hornIndex c) {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k),
       δ ≤ ε → ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ P.hornHalfRange c e →
     ∀ (W : Set D.slab.terminalRegularOpen) {cQ U : ℝ}, IsOpen W → IsConnected W →
       frontier W = N.chart '' {z | z.val.2 = 0} →
@@ -277,7 +279,7 @@ theorem exists_fineCutNeckSupplyStrong_tolerances :
       False) ∧
     (∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
       ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
-      ∀ (e : P.hornIndex c) {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k),
+      ∀ (e : P.hornIndex c) {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k),
         δ ≤ ε → ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ P.hornHalfRange c e →
         (∀ w ∈ frontier (P.core c), 2 * metricScalarAt D.terminal.metric w < N.scale) →
         ∃ S V W : Set D.stage.Carrier, IsOpen V ∧ IsOpen W ∧ Disjoint V W ∧
@@ -303,7 +305,7 @@ theorem exists_fineCutNeckSupplyStrong_tolerances :
                 riemannianEDistOf (D.slab.flow.metric τ) N.center.val q <
                   ENNReal.ofReal (3 * A / Real.sqrt (D.slab.flow.scalar τ N.center.val))) := by
   obtain ⟨eta₁, heta₁, h₁⟩ :=
-    RetainedCoreHistory.eventually_forall_historyStrongNeck_of_subset_hornHalfRange.{u}
+    Surgery.Topology.RetainedCoreHistory.eventually_forall_historyStrongNeck_of_subset_hornHalfRange.{u}
   obtain ⟨eta₂, heta₂, h₂⟩ := TerminalCorePresentation.false_of_terminal_capSide.{u}
   obtain ⟨eta₃, heta₃, h₃⟩ :=
     TerminalCorePresentation.exists_eventually_separated_sides_of_frontier_scalar_lt.{u}
@@ -318,7 +320,7 @@ theorem exists_fineCutNeckSupplyStrong_tolerances :
   · intro D ε Λ P hε
     exact h₃ P (hε.trans ((min_le_right _ _).trans (min_le_right _ _)))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
@@ -332,7 +334,8 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck SpatialLocalNeck)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialLocalNeck)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -363,7 +366,7 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
         (Ico ((H n).time (Fin.last (H n).eventCount)) (s n)) phi) →
       (∀ n, ∀ t₀ ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (s n),
         (H n).TerminalNoncollapsedBefore (hend n) (G n) (hG n) κ ε t₀) →
-    ∀ {εP Λ : ℕ → ℝ} (P : ∀ n, TerminalCorePresentation
+    ∀ {εP Λ : ℕ → ℝ} (P : ∀ n, Contract.TerminalCorePresentation
         { stage := (H n).stage (Fin.last (H n).eventCount)
           startTime := (H n).time (Fin.last (H n).eventCount)
           endTime := s n
@@ -375,10 +378,10 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
           parameters := parameters n } (εP n) (Λ n)), (∀ n, εP n ≤ eta) →
     ∀ (c : ∀ n, ConnectedComponents (G n).terminalRegularOpen) (e : ∀ n, (P n).hornIndex (c n))
       (x : ∀ n, (G n).terminalRegularOpen),
-      (∀ n, x n ∈ interior (range fun p : HalfNeckCylinder => (P n).horn (c n) (e n) p.1)) →
+      (∀ n, x n ∈ interior (range fun p : Contract.HalfNeckCylinder => (P n).horn (c n) (e n) p.1)) →
       (∀ n : ℕ, ((n : ℝ) + 1) * max (Λ n * ((P n).coreRadius ^ 2)⁻¹) (max qcan 1) ≤
         metricScalarAt (L n).metric (x n)) →
-      (∀ n, ¬ ∃ N : NormalizedNeck (L n).metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x n) →
+      (∀ n, ¬ ∃ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (L n).metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x n) →
     ∃ (τ : ℕ → ℝ) (Q : ℕ → ℝ)
       (S V W : ∀ n, Set ((H n).stage (Fin.last (H n).eventCount)).Carrier),
       (∀ n, τ n ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (s n)) ∧
@@ -423,11 +426,11 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
           W.capTubeHasNeckChart ε →
             ∃ neck : SpatialLocalNeck ((G n).flow.metric (τ n)) ε w.val W.domain.carrier,
               W.alternative = SpatialCanonicalAlternative.neck neck) := by
-  obtain ⟨eta₀, -, heta₀, -, -, -, -, -, hSC4c⟩ := exists_fineCutNeckSupplyStrong_tolerances.{u}
+  obtain ⟨eta₀, -, heta₀, -, -, -, -, -, hSC4c⟩ := Contract.exists_fineCutNeckSupplyStrong_tolerances.{u}
   obtain ⟨eta₇, heta₇, hSC7⟩ :=
     exists_eventually_terminal_scalar_bound_at_distance_of_mem_hornHalfRange.{u}
   obtain ⟨eta₂, heta₂, hSC2b⟩ :=
-    TerminalCorePresentation.eventually_forall_neck_alternative_of_subset_hornHalfRange.{u}
+    Contract.TerminalCorePresentation.eventually_forall_neck_alternative_of_subset_hornHalfRange.{u}
   refine ⟨min eta₀ (min eta₇ eta₂), min eta₂ eta₇, lt_min heta₀ (lt_min heta₇ heta₂),
     lt_min heta₂ heta₇, ?_⟩
   intro κ ε ε₁ C1 C2 qcan εc a Ctime Cgrad phi hκ hq hε hεC hεc hεc12 ha hphi H hend hderiv
@@ -781,21 +784,22 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 private theorem exists_admissiblePinchingFunction_of_hasCanonicalCutoffRecords
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
-      ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
-      ∀ {p₀ : CutoffParameters} {δ₀ ρ₀ : ℝ}, H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀ →
+      ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
+      ∀ {p₀ : Surgery.Topology.CutoffParameters} {δ₀ ρ₀ : ℝ}, H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀ →
         H.EventSlabsPinched phi ∧
         ∀ (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s),
           G.flow.metric (H.time k) = H.initialMetric k →
           Perelman.PhiAlmostNonnegative G.flow (Ico (H.time k) s) phi := by
   obtain ⟨phi, hphi, hslab⟩ :=
-    Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P₀ g₀
+    Surgery.Topology.exists_admissiblePinchingFunction_for_identified_incomingSlabs P₀ g₀
   refine ⟨phi, hphi, fun H hinit p₀ δ₀ ρ₀ hrec => ?_⟩
   obtain ⟨p, -, -, -, -, -, records, -, -, -⟩ := hrec
   exact ⟨fun j => hslab H.toHistory hinit p records j.castSucc (H.time j.succ)
@@ -803,33 +807,33 @@ private theorem exists_admissiblePinchingFunction_of_hasCanonicalCutoffRecords
     fun k s G hG => hslab H.toHistory hinit p records k s G hG⟩
 
 private theorem exists_pos_le_terminal_time_of_hasCanonicalCutoffRecords
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ a : ℝ, 0 < a ∧
-      ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
-      ∀ {p₀ : CutoffParameters} {δ₀ ρ₀ : ℝ}, H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀ →
+      ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
+      ∀ {p₀ : Surgery.Topology.CutoffParameters} {δ₀ ρ₀ : ℝ}, H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀ →
       ∀ (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s),
         G.flow.metric (H.time k) = H.initialMetric k → G.SingularEndpoint → a ≤ s := by
-  obtain ⟨a, ha, hsing⟩ := exists_pos_le_singular_incoming_time_of_initialIdentification P₀ g₀
+  obtain ⟨a, ha, hsing⟩ := Surgery.Topology.exists_pos_le_singular_incoming_time_of_initialIdentification P₀ g₀
   refine ⟨a, ha, fun H hinit p₀ δ₀ ρ₀ hrec k s G hG hs => ?_⟩
   obtain ⟨p, -, -, -, -, -, records, -, -, -⟩ := hrec
   exact hsing H.toHistory hinit (fun i => (records i).singular) k s G hG hs
 
-theorem fineCutNeckSupplyStrong_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem fineCutNeckSupplyStrong_holds (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     FineCutNeckSupplyStrong P₀ g₀ := by
   obtain ⟨eta, etaC, heta, hetaC, hC1⟩ :=
-    RetainedCoreHistory.exists_slices_of_deep_horn_presentation_sequence.{u}
-  obtain ⟨epsW, hepsW, hC2⟩ := RetainedCoreHistory.exists_tolerance_false_of_deep_horn_slices.{u}
+    Surgery.Topology.RetainedCoreHistory.exists_slices_of_deep_horn_presentation_sequence.{u}
+  obtain ⟨epsW, hepsW, hC2⟩ := Surgery.Topology.RetainedCoreHistory.exists_tolerance_false_of_deep_horn_slices.{u}
   obtain ⟨phi, hphi, hpinchOf⟩ :=
     exists_admissiblePinchingFunction_of_hasCanonicalCutoffRecords P₀ g₀
   obtain ⟨a, ha, hsingTime⟩ :=
     exists_pos_le_terminal_time_of_hasCanonicalCutoffRecords P₀ g₀
   refine ⟨1 / 30000, by norm_num, by norm_num, eta,
-    min etaC (min epsW crossingNeckAccuracy.{u}), heta,
-    lt_min hetaC (lt_min hepsW crossingNeckAccuracy_pos), ?_⟩
+    min etaC (min epsW Surgery.Topology.crossingNeckAccuracy.{u}), heta,
+    lt_min hetaC (lt_min hepsW Surgery.Topology.crossingNeckAccuracy_pos), ?_⟩
   intro κ C1s C2s qcan a₀ Ctime Cgrad ε hκ _ _ hq _ hε hεcone εc hεc hεc12
   by_contra hcon
-  have hbad : ∀ n : ℕ, ∃ (p₀ : CutoffParameters) (δb ρb : ℝ) (H : RetainedCoreHistory.{u}),
-      ∃ (_ : InitialIdentification P₀ g₀ H.toHistory)
+  have hbad : ∀ n : ℕ, ∃ (p₀ : Surgery.Topology.CutoffParameters) (δb ρb : ℝ) (H : Surgery.Topology.RetainedCoreHistory.{u}),
+      ∃ (_ : Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory)
         (hend : H.time (Fin.last H.eventCount) = H.horizon),
         H.hasCanonicalCutoffRecords p₀ δb ρb ∧
         H.EventSlabsDerivative Ctime qcan (Fin.last H.eventCount) ∧
@@ -837,7 +841,7 @@ theorem fineCutNeckSupplyStrong_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
         H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) ∧
         ∃ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
             (H.time (Fin.last H.eventCount)) s) (L : G.TerminalLimitMetric)
-          (hsing : G.SingularEndpoint) (parameters : CutoffParameters)
+          (hsing : G.SingularEndpoint) (parameters : Surgery.Topology.CutoffParameters)
           (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           G.DerivativeBoundBefore Ctime qcan s ∧ G.GradientBoundBefore Cgrad qcan s ∧
@@ -860,7 +864,7 @@ theorem fineCutNeckSupplyStrong_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
               x ∈ interior (range fun p : HalfNeckCylinder => P.horn c e p.1) ∧
               ((n : ℝ) + 1) * max (Λ * (P.coreRadius ^ 2)⁻¹) (max qcan 1) ≤
                 metricScalarAt L.metric x ∧
-              ¬ ∃ N : NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
+              ¬ ∃ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
     intro n
     by_contra hn
     apply hcon
@@ -881,7 +885,7 @@ theorem fineCutNeckSupplyStrong_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
   have hs : ∀ n, a ≤ s n := fun n => hsingTime (H n) (hinit n) (hrec n) _ (G n) (hG n) (hsing n)
   have hεC : ε ≤ etaC := hεcone.trans (min_le_left _ _)
   have hεW : ε ≤ epsW := hεcone.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hεcross : ε ≤ crossingNeckAccuracy.{u} :=
+  have hεcross : ε ≤ Surgery.Topology.crossingNeckAccuracy.{u} :=
     hεcone.trans ((min_le_right _ _).trans (min_le_right _ _))
   obtain ⟨τ, Q, S, V, W, hτmem, hQ1, hno, hcl, hgap, hV, hW, hVW, hS, hpts, hup, hwit⟩ :=
     hC1 hκ hq hε hεC hεc hεc12 ha hphi H hend hderiv hpinch G L hsing parameters hG hs hderG
@@ -896,6 +900,6 @@ theorem fineCutNeckSupplyStrong_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     hgradG hcanG hpinchG hncG x heps heps11 hRl1 τ Q S V W hτmem hQ1 hno hcl hgap hV hW hVW hS
     hpts hup hwit
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end

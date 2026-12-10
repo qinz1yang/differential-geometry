@@ -20,17 +20,17 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace TangentRiemannian
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] in
 private lemma continuous_g_inner
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -50,9 +50,9 @@ private lemma continuous_g_inner
   intro b
   rfl
 
-end TangentRiemannian
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 namespace TangentBundle
 
@@ -72,7 +72,7 @@ theorem continuous_g_inner_of_smooth_sections
   have hY : Continuous (fun x : M => TotalSpace.mk' E
       (E := (TangentSpace I : M → Type _)) x (Y x)) :=
     Y.contMDiff.continuous
-  exact DifferentialGeometry.Tensor.TangentRiemannian.continuous_g_inner
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.continuous_g_inner
     (I := I) (M := M) g hX hY
 
 end TangentBundle

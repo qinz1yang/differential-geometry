@@ -10,25 +10,22 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 open Bundle Manifold
 open scoped ContDiff
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (covariantTensorInnerPointwise)
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -48,38 +45,38 @@ theorem frameSummand_leadingSlot_secondOrder_commutation_orthoFrame
           tensorSecondCovDeriv (I := I) g 0 (s + 1)
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x)
-          (unitZeroSec (I := I) (M := M) x)) (smoothOrthoFrame (I := I) g x i x) -
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (smoothOrthoFrame (I := I) g x i x) -
       tensor0SCurry (I := I) (M := M) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
             ((tensorCov (I := I) g 0 s).toFun
               (fun y : M => tensorSecondCovDeriv (I := I) g 0 s
                 (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
                 (fun z : M => S.toSection z) y) x))
-          (unitZeroSec (I := I) (M := M) x)) (smoothOrthoFrame (I := I) g x i x) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (smoothOrthoFrame (I := I) g x i x) =
       nablaTensorCurvSec (I := I) g
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
           (smoothOrthoFrame (I := I) g x i)
           (unitEvalSection (I := I) (M := M) g s S) x
-        + (riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+        + (riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
               (covApply (leviCivitaConnection (I := I) g)
                 (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i))
               (smoothOrthoFrame (I := I) g x i)
               (unitEvalSection (I := I) (M := M) g s S) x
-            + riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+            + riemannSec (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g x i)
               (covApply (leviCivitaConnection (I := I) g)
                 (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i))
               (unitEvalSection (I := I) (M := M) g s S) x
             + (2 : ℝ) • riemannSec
-              (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+              (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
-              (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+              (covApply (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
                 (smoothOrthoFrame (I := I) g x i)
                 (unitEvalSection (I := I) (M := M) g s S)) x)
         + secondOrderChristoffelResidual (I := I) g
-            (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (unitEvalSection (I := I) (M := M) g s S) x := by
   have hB := smoothOrthoFrame_smooth (I := I) (M := M) g x i
@@ -117,14 +114,14 @@ noncomputable def christoffelResidualPairingFib
   covariantTensorInnerPointwise (I := I) (M := M) s g x
     (Tensor0SSpace.toModel
       (secondOrderChristoffelResidual (I := I) g
-        (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
         (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
         (unitEvalSection (I := I) (M := M) g s S) x))
     (Tensor0SSpace.toModel
       (tensor0SCurry (I := I) (M := M) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covGrad (I := I) (M := M) g 0 s S).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) (smoothOrthoFrame (I := I) g x i x)))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (smoothOrthoFrame (I := I) g x i x)))
 
 end Curvature
 end Geometry

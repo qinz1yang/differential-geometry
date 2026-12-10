@@ -42,24 +42,19 @@ import all Mathlib.Topology.Metrizable.Basic
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -83,13 +78,13 @@ theorem iteratedCovGrad_comp_norm_rs
           (iteratedCovGrad (I := I) g₀ r s j S)‖ ^ 2 =
         ‖iteratedCovGrad (I := I) g₀ r s (j + i) S‖ ^ 2 := by
     simp only [SmoothCcTensor.norm_def]
-    rw [tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+    rw [Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g₀ r ((s + j) + i),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g₀ r (s + (j + i))]
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
     simpa only [Nat.add_assoc] using
-      riemannianFiberNormSq_iteratedCovGrad_comp
+      Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp
         (I := I) (M := M) g₀ r s j i S x
   have h1 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ r (s + j) i
       (iteratedCovGrad (I := I) g₀ r s j S)‖ := norm_nonneg _
@@ -137,22 +132,22 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
 private theorem grad_inner_eq_h1
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r (s + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r (s + 1)
         (covGrad (I := I) (M := M) g r s S).toFun
         (covGrad (I := I) (M := M) g r s S).toFun =
-      ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x
+      ∫ x, Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  unfold tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Inner
   refine integral_congr_ae (Filter.Eventually.of_forall ?_)
   intro x
-  change DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M)
+  change DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M)
       g r (s + 1) x
       (TensorRSSpace.toModel
         ((covGrad (I := I) (M := M) g r s S).toSection x))
       (TensorRSSpace.toModel
         ((covGrad (I := I) (M := M) g r s S).toSection x)) =
-    tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x
-  exact (tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
+    Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x
+  exact (Tensor.CovGrad.Bridge.tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
     (I := I) (M := M) g r s S S x).symm
 
 omit [CompactSpace M] in
@@ -160,13 +155,13 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless]
 private theorem h1_norm_sq_jet_core
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
-    ‖(⟨S⟩ : SmoothCcTensorH1 g r s)‖ ^ 2 =
+    ‖(⟨S⟩ : Tensor.Variational.SmoothCcTensorH1 g r s)‖ ^ 2 =
       ‖S‖ ^ 2 + ‖covGrad (I := I) (M := M) g r s S‖ ^ 2 := by
-  rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
-    tensorH1Inner_def,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) S,
+  rw [Tensor.Variational.SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
+    Tensor.Variational.tensorH1Inner_def,
+    ← Tensor.Variational.H1Compl.norm_sq_eq_inner_self (I := I) (M := M) S,
     ← grad_inner_eq_h1 (I := I) (M := M) g r s S,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
+    ← Tensor.Variational.H1Compl.norm_sq_eq_inner_self (I := I) (M := M)
       (covGrad (I := I) (M := M) g r s S)]
 
 omit [BoundarylessManifold I M] in
@@ -175,7 +170,7 @@ theorem h1_norm_second_covGrad_le_four_jet
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖(⟨iteratedCovGrad (I := I) g r s 2 S⟩ :
-        SmoothCcTensorH1 g r (s + 2))‖ ^ 2 ≤
+        Tensor.Variational.SmoothCcTensorH1 g r (s + 2))‖ ^ 2 ≤
       ∑ j ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g r s j S‖ ^ 2 := by
   rw [h1_norm_sq_jet_core (I := I) (M := M) g r (s + 2)
@@ -195,13 +190,13 @@ theorem ccGrad_le
     (g₀ : SmoothRiemannianMetric I M) (s j k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ S : SmoothCcTensor g₀ 0 s,
-        ‖ccTensorToHs (I := I) (M := M) g₀ (s + j) (k : ℝ)
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ (s + j) (k : ℝ)
             (iteratedCovGrad (I := I) g₀ 0 s j S)‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖ := by
+          C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖ := by
   obtain ⟨C₁, hC₁_nn, hC₁⟩ :=
-    spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ (s + j) k
+    TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ (s + j) k
   obtain ⟨C₂, hC₂_nn, hC₂⟩ :=
-    iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ s (k + j)
+    TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ s (k + j)
   refine ⟨C₁ * (((k + 1 : ℕ) : ℝ) * C₂), by positivity, fun S => ?_⟩
   set Full : ℝ := ∑ b ∈ Finset.range (k + j + 1),
     ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ with hFull_def
@@ -228,11 +223,11 @@ theorem ccGrad_le
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   have houter := hC₁ (iteratedCovGrad (I := I) g₀ 0 s j S)
   have hfull : Full ≤ C₂ *
-      ‖ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖ := by
     rw [hFull_def]
     exact hC₂ S
   calc
-    ‖ccTensorToHs (I := I) (M := M) g₀ (s + j) (k : ℝ)
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ (s + j) (k : ℝ)
         (iteratedCovGrad (I := I) g₀ 0 s j S)‖
       ≤ C₁ * ∑ a ∈ Finset.range (k + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 (s + j) a
@@ -240,11 +235,11 @@ theorem ccGrad_le
     _ ≤ C₁ * (((k + 1 : ℕ) : ℝ) * Full) :=
       mul_le_mul_of_nonneg_left hshift hC₁_nn
     _ ≤ C₁ * (((k + 1 : ℕ) : ℝ) *
-        (C₂ * ‖ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖)) := by
+        (C₂ * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖)) := by
       refine mul_le_mul_of_nonneg_left ?_ hC₁_nn
       exact mul_le_mul_of_nonneg_left hfull (by positivity)
     _ = (C₁ * (((k + 1 : ℕ) : ℝ) * C₂)) *
-        ‖ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖ := by ring
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖ := by ring
 
 theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :
@@ -252,11 +247,11 @@ theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs
       ∀ S : SmoothCcTensor g₀ 0 2,
         ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖ ≤
           C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) S‖ := by
-  obtain ⟨C, hC_nn, hC⟩ := iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ 2 n
+  obtain ⟨C, hC_nn, hC⟩ := TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ 2 n
   refine ⟨C, hC_nn, fun S => ?_⟩
-  have heq : ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ) S =
+  have heq : TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ) S =
       smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) S :=
-    TensorHs.ext (funext (fun _ => rfl))
+    Tensor.SobolevScale.TensorHs.ext (funext (fun _ => rfl))
   rw [← heq]
   exact hC S
 

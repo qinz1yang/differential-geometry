@@ -38,11 +38,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood _root_.Bundle Filter Set
-open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus.MapConvergence
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -51,9 +50,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-private def scalarJetTrace (J : MatJet E (Module.finrank ℝ E)) : ℝ :=
+private def scalarJetTrace (J : Coordinates.MetricJet.MatJet E (Module.finrank ℝ E)) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-    (Matrix.of J.1)⁻¹ i j * jetRicci (chartModelBasis E) J i j
+    (Matrix.of J.1)⁻¹ i j * Coordinates.MetricJet.jetRicci (chartModelBasis E) J i j
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
@@ -61,21 +60,21 @@ private theorem mapCInfConvergence_scalarJetTrace
     (g : ℕ → SmoothRiemannianMetric I M) (g0 : SmoothRiemannianMetric I M)
     (p : M)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), MapCInfConvergenceOnCompacts
-      (extChartAt I p).target (fun n => chartGramOnE (I := I) (g n) p i j)
-      (chartGramOnE (I := I) g0 p i j)) :
+      (extChartAt I p).target (fun n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g n) p i j)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g0 p i j)) :
     MapCInfConvergenceOnCompacts (extChartAt I p).target
       (fun n y => scalarJetTrace (jet2 (chartGramPi (I := I) (g n) p) y))
       (fun y => scalarJetTrace (jet2 (chartGramPi (I := I) g0 p) y)) := by
-  exact mapCInfConvergence_chartJetOperator g g0 p
+  exact DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.mapCInfConvergence_chartJetOperator g g0 p
     (isOpen_extChartAt_target (I := I) p) (fun _ h => h) hgram
     scalarJetTrace
       (fun J hJ => ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ =>
-        (contDiffAt_jetInvGram hJ i j).mul
-          (contDiffAt_jetRicci (chartModelBasis E) hJ i j))
+        (Coordinates.MetricJet.contDiffAt_jetInvGram hJ i j).mul
+          (Coordinates.MetricJet.contDiffAt_jetRicci (chartModelBasis E) hJ i j))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem scalar_eq_scalarJetTrace
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (p : M) {y : E} (hy : y ∈ (extChartAt I p).target) :
     scalarOnE (I := I) p (S.scalar t) y =
       scalarJetTrace (jet2 (chartGramPi (I := I) (S.metric t) p) y) := by
@@ -83,7 +82,7 @@ private theorem scalar_eq_scalarJetTrace
   have hG : ContDiffOn ℝ ∞ (chartGramPi (I := I) (S.metric t) p)
       (extChartAt I p).target :=
     contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
-      chartGramOnE_contDiffOn (I := I) (S.metric t) p i j
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (S.metric t) p i j
   have hGAt := hG.contDiffAt (hW.mem_nhds hy)
   have hGd := hG.fderiv_of_isOpen hW (m := ∞) (by simp)
   have hnear : ∀ᶠ z in 𝓝 y, z ∈ (extChartAt I p).target := hW.mem_nhds hy
@@ -99,7 +98,7 @@ private theorem scalar_eq_scalarJetTrace
     ((hGd.contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp))]
 
 private theorem scalar_mapCInf_of_carrier_time_sequence
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ∈ Iic b) (p : M) (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ Iic b)
     (hτt : Tendsto τ atTop (𝓝 t)) :
@@ -115,7 +114,7 @@ private theorem scalar_mapCInf_of_carrier_time_sequence
     (fun y hy => scalar_eq_scalarJetTrace S t p hy)
 
 theorem solution_chartScalar_jets_continuousOn_carrier
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (r : ℕ) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ r
@@ -136,7 +135,7 @@ theorem solution_chartScalar_jets_continuousOn_carrier
     exact h.tendstoUniformlyOn_iteratedFDeriv hW hK hKW (fun n => hs (τ n)) (hs t) r
 
 theorem solution_chartScalar_fderiv_continuousOn_carrier
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) :
     ContinuousOn (fun q : ℝ × E => fderiv ℝ

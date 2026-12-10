@@ -11,10 +11,10 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Compactness.Fields
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -23,20 +23,20 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 omit [I.Boundaryless] in
 theorem eventually_pointed_pullback_lower_bound
-    (X : PointedFlowSeq.{u, uE, uH} (I := I))
+    (X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I))
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps (I := I) (X.atZero (I := I)) P phi)
-    (C : MetricConvergenceData (I := I) F)
+    (F : Convergence.PointedRiemannianConvergenceMaps (I := I) (X.atZero (I := I)) P phi)
+    (C : Convergence.MetricConvergenceData (I := I) F)
     (hreference : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
     {times : Set ℝ} {c : ℝ} (hc : 0 ≤ c)
     (hlower : ∀ᶠ i in atTop, ∀ t ∈ times,
@@ -50,7 +50,7 @@ theorem eventually_pointed_pullback_lower_bound
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro K hK
-  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control
+  obtain ⟨N, hN⟩ := Convergence.exists_pointed_full_ambient_quadratic_control
     C hreference K hK (1 / 2) (by norm_num)
   filter_upwards [eventually_ge_atTop N, hphi.eventually hlower] with i hi hlow
   refine ⟨(hN i hi).1, ?_⟩
@@ -70,11 +70,11 @@ theorem eventually_pointed_pullback_lower_bound
 
 omit [I.Boundaryless] in
 theorem exists_eventually_pointed_pullback_lower_bound_on_window
-    (X : PointedFlowSeq.{u, uE, uH} (I := I))
+    (X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I))
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps (I := I) (X.atZero (I := I)) P phi)
-    (C : MetricConvergenceData (I := I) F)
+    (F : Convergence.PointedRiemannianConvergenceMaps (I := I) (X.atZero (I := I)) P phi)
+    (C : Convergence.MetricConvergenceData (I := I) F)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0,
@@ -95,7 +95,7 @@ theorem exists_eventually_pointed_pullback_lower_bound_on_window
   rw [hcanonical i]
   exact canonicalSourceData_referenceMetric_eq_limitMetric F i
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Compactness.Fields
 
 end
 
@@ -103,10 +103,10 @@ end
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Compactness.Fields
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -115,22 +115,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_eventually_pointed_metric_extension_lower_bound
-    (X : PointedFlowSeq.{u, uE, uH} (I := I))
+    (X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I))
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P phi)
-    (C : MetricConvergenceData F)
+    (F : Convergence.PointedRiemannianConvergenceMaps (X.atZero (I := I)) P phi)
+    (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i)
-    (bf : BumpFamily (pointedCGHMapsOfManifold X P phi F))
-    (hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold X P phi F))
+    (bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold X P phi F))
+    (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold X P phi F))
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (X.term i).M,
         ∀ v : TangentSpace I x,
@@ -140,7 +140,7 @@ theorem exists_eventually_pointed_metric_extension_lower_bound
       ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
         ∀ t ∈ Icc (-T) 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
           c * P.metric.inner x v v ≤
-            (gSeqExt (pointedCGHMapsOfManifold X P phi F)
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold X P phi F)
               P.metric bf hsrc i t).inner x v v := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro T hT
@@ -148,13 +148,13 @@ theorem exists_eventually_pointed_metric_extension_lower_bound
     X hphi F C hcanonical hlower T hT
   refine ⟨c, hc, fun K hK => ?_⟩
   have heq := eventually_gSeqExt_eq_pullback
-    (pointedCGHMapsOfManifold X P phi F) P.metric bf hsrc K hK
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold X P phi F) P.metric bf hsrc K hK
   filter_upwards [hlow K hK, heq] with i hi hGi
   obtain ⟨U, _hU, hKU, _hUsrc, hG⟩ := hGi
   intro t ht x hx v
   rw [hG t x (hKU hx) v v]
   exact hi.2 t ht x hx v
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Compactness.Fields
 
 end

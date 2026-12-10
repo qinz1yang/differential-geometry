@@ -52,7 +52,7 @@ theorem gradientFun_pullbackCross
     (f : N → Real) (x : M)
     (hf : MDifferentiableAt J 𝓘(Real, Real) f (Φ x)) :
     gradientFun (I := I)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
         (f ∘ (Φ : M → N)) x =
       (Φ.mfderivToContinuousLinearEquiv (by simp) x).symm
         (gradientFun (I := J) g f (Φ x)) := by
@@ -61,12 +61,12 @@ theorem gradientFun_pullbackCross
         TangentSpace I x →L[Real] TangentSpace J (Φ x)) :=
     (Φ.mfderivToContinuousLinearEquiv_coe (by simp) (x := x)).symm
   apply (metricFlatEquiv (I := I)
-    (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ) x).injective
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ) x).injective
   ext w
   rw [metricFlatEquiv_apply, metricFlatEquiv_apply, gradientFun_eq,
-    inner_metricSharp, Diffeomorph.pullbackMetricCross_inner, he,
+    DifferentialGeometry.Geometry.Metric.inner_metricSharp, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, he,
     ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply,
-    gradientFun_eq, inner_metricSharp]
+    gradientFun_eq, DifferentialGeometry.Geometry.Metric.inner_metricSharp]
   change mvfderiv (I := I) (f ∘ (Φ : M → N)) x w =
     mvfderiv (I := J) f (Φ x)
       ((Φ.mfderivToContinuousLinearEquiv (by simp) x) w)
@@ -92,9 +92,9 @@ theorem gradientFun_localPull
     (localPullMetric (I := I) (J := J) g Phi hPhi) x).injective
   ext w
   rw [metricFlatEquiv_apply, metricFlatEquiv_apply, gradientFun_eq,
-    inner_metricSharp, localPullMetric_inner, he,
+    DifferentialGeometry.Geometry.Metric.inner_metricSharp, localPullMetric_inner, he,
     ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply,
-    gradientFun_eq, inner_metricSharp]
+    gradientFun_eq, DifferentialGeometry.Geometry.Metric.inner_metricSharp]
   change mvfderiv (I := I) (f ∘ Phi) x w =
     mvfderiv (I := J) f (Phi x)
       ((hPhi.mfderivToContinuousLinearEquiv (by simp) x) w)
@@ -181,14 +181,14 @@ theorem hessFun_pullbackCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (f : C^∞⟮J, N; Real⟯) (x : M) (v w : TangentSpace I x) :
     hessFun (I := I)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
         (f.comp Φ.toContMDiffMap) x v w =
       hessFun (I := J) g f (Φ x)
         (mfderiv I J (Φ : M → N) x v)
         (mfderiv I J (Φ : M → N) x w) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
-  let gΦ := Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ
+  let gΦ := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ
   let fΦ : C^∞⟮I, M; Real⟯ := f.comp Φ.toContMDiffMap
   let Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
@@ -220,7 +220,7 @@ theorem hessFun_pullbackCross
     (mfderiv I J (Φ : M → N) x v) (mfderiv I J (Φ : M → N) x w)]
   change gΦ.inner x
       ((metricCov (I := I) (M := M) gΦ).toFun (fun y => Y y) x v) w = _
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   rw [metricCov_pullbackCross (I := I) (J := J) g Φ Y x v]
   rw [hpush]
   rfl
@@ -291,7 +291,7 @@ theorem hessFun_localPull
     ⟨(PhiLocal : M → N) '' (U : Set M),
       image_opens_isOpen PhiLocal hU⟩
   let Psi : Diffeomorph I J U V ∞ :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo PhiLocal hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo PhiLocal hU
   let xu : U := ⟨x, hxLocal⟩
   let toU (z : TangentSpace I x) : TangentSpace I xu :=
     (tangentSpaceModelContinuousLinearEquiv (I := I) xu).symm
@@ -308,10 +308,10 @@ theorem hessFun_localPull
     exact tangentSpaceModelContinuousLinearEquiv_apply (I := I) x z
   let _ : SigmaCompactSpace U :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let _ : SigmaCompactSpace V :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen J V.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen J V.isOpen)
   have hEqNhds : Phi =ᶠ[nhds x] (PhiLocal : M → N) :=
     Filter.eventuallyEq_of_mem (PhiLocal.open_source.mem_nhds hxLocal) hEq
   have hDPhi : mfderiv I J Phi x = mfderiv I J (PhiLocal : M → N) x :=
@@ -320,7 +320,7 @@ theorem hessFun_localPull
       mfderiv I J (Psi : U → V) y z =
         mfderiv I J (PhiLocal : M → N) (y : M) z := by
     simpa only [Psi] using
-      DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
         PhiLocal hU y z
   have hPsiDAmbient (y : U) (z : TangentSpace I y) :
       mfderiv J J (Subtype.val : V → N) (Psi y)
@@ -333,7 +333,7 @@ theorem hessFun_localPull
     rfl
   have hmetric :
       (localPullMetric (I := I) (J := J) g Phi hPhi).restrictOpen (I := I) U =
-        Diffeomorph.pullbackMetricCross (I := I) (J := J)
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
           (g.restrictOpen (I := J) V) Psi := by
     apply SmoothRiemannianMetric.ext_inner
     intro y a b
@@ -371,9 +371,9 @@ theorem hessFun_localPull
         rw [SmoothRiemannianMetric.restrictOpen_inner,
           mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
           hPsiD, hPsiD, hPsiVal]
-      _ = (Diffeomorph.pullbackMetricCross (I := I) (J := J)
+      _ = (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
             (g.restrictOpen (I := J) V) Psi).inner y a b :=
-        (Diffeomorph.pullbackMetricCross_inner
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
           (I := I) (J := J) (g.restrictOpen (I := J) V) Psi y a b).symm
   let PhiMap : C^∞⟮I, M; J, N⟯ := ⟨Phi, hPhi.contMDiff⟩
   let fPhi : C^∞⟮I, M; Real⟯ := f.comp PhiMap
@@ -409,7 +409,7 @@ theorem hessFun_localPull
             rw [hessFun_restrictOpen, htoU, htoU]
             rfl
     _ = hessFun (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
             (g.restrictOpen (I := J) V) Psi)
           (fV.comp Psi.toContMDiffMap) xu (toU v) (toU w) := by
             rw [hmetric]
@@ -419,7 +419,7 @@ theorem hessFun_localPull
                 fun y : U ↦ f (Phi (y : M)) by rfl]
               exact Filter.Eventually.of_forall (congrFun hfun)
             have hh := hessFun_congr (I := I)
-              (Diffeomorph.pullbackMetricCross (I := I) (J := J)
+              (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
                 (g.restrictOpen (I := J) V) Psi) hpot
             exact congrArg (fun B ↦ B (toU v) (toU w)) hh
     _ = hessFun (I := J) (g.restrictOpen (I := J) V) fV (Psi xu)
@@ -443,7 +443,7 @@ theorem hessFun_localPull
 end DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Operator
-namespace SmallManifoldModel
+
 
 universe u
 
@@ -499,5 +499,5 @@ theorem gradientFun_sub_inner_eq (g : SmoothRiemannianMetric I3 M)
   change g.inner (S.diffeo x) (d (_ - _)) (d (_ - _)) = _
   rw [map_sub, hF, hG]
 
-end SmallManifoldModel
+
 end DifferentialGeometry.Geometry.Operator

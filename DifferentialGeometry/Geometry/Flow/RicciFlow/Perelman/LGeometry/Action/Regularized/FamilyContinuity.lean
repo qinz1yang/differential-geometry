@@ -13,18 +13,17 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 variable {F E H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
 theorem continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {alpha : F × ℝ → M} {V : Set F} {K J : Set ℝ}
     (hVopen : IsOpen V) (hKopen : IsOpen K)
     (halpha : ContMDiffOn (𝓘(ℝ, F).prod 𝓘(ℝ, ℝ)) I 1 alpha (V ×ˢ K))
@@ -36,7 +35,7 @@ theorem continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
   let timeLift : P → {t : ℝ // t ∈ D.carrier} :=
     fun q => ⟨T - q.1.2 ^ 2, hcarrier q.1.2 q.2.2⟩
   let velocityLift : P → TangentBundle I M := fun q =>
-    ⟨alpha q.1, lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2⟩
+    ⟨alpha q.1, DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2⟩
   have htime : Continuous timeLift :=
     (continuous_const.sub ((continuous_snd.comp continuous_subtype_val).pow 2)).subtype_mk _
   have hvel : Continuous velocityLift :=
@@ -44,21 +43,21 @@ theorem continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
       (prod_mono subset_rfl hJK)).domRestrict
   have hbase : Continuous (fun q : P => alpha q.1) :=
     (halpha.continuousOn.mono (prod_mono subset_rfl hJK)).domRestrict
-  have hquad := metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
     (I := I) (M := M) S.metric hS.smoothMetric
     (K := D.carrier) (fun _ ht => ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P =>
       (S.metric (T - q.1.2 ^ 2)).inner (alpha q.1)
-        (lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)
-        (lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)) := hkin0
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)) := hkin0
   let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P =>
       (1 / 2 : ℝ) *
           (S.metric (T - q.1.2 ^ 2)).inner (alpha q.1)
-            (lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)
-            (lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2) +
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (T - q.1.2 ^ 2) (alpha q.1)) :=
     (continuous_const.mul hkin).add
       ((continuous_const.mul
@@ -67,7 +66,7 @@ theorem continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
   exact hlag
 
 theorem continuousOn_lRegularizedAction_family_of_contMDiffOn_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) {alpha : F × ℝ → M} {V : Set F} {K : Set ℝ}
     (hVopen : IsOpen V) (hKopen : IsOpen K)
     (halpha : ContMDiffOn (𝓘(ℝ, F).prod 𝓘(ℝ, ℝ)) I 1 alpha (V ×ˢ K))
@@ -83,7 +82,6 @@ end
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -91,10 +89,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_open_endpoint_family_of_lRegularizedAction_lt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b L : ℝ} (hab : a < b)
     (hcarrier : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ)
@@ -105,7 +103,7 @@ theorem exists_open_endpoint_family_of_lRegularizedAction_lt
       (∀ t, α (γ b) t = γ t) ∧
       ∀ y ∈ U, lRegularizedAction S T (α y) a b < L := by
   obtain ⟨V, hV, hqV, β, hβ, hslices, hstart, hend, hcenter⟩ :=
-    Geometry.exists_contMDiff_endpoint_perturbation γ hγ hab
+    DifferentialGeometry.Topology.Manifold.exists_contMDiff_endpoint_perturbation γ hγ hab
   let p := γ b
   let q : E := extChartAt I p p
   have hcont := continuousOn_lRegularizedAction_family_of_contMDiffOn_one S hS T a b
@@ -142,7 +140,6 @@ end
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -150,10 +147,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_open_two_endpoint_family_of_lRegularizedAction_lt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b L : ℝ} (hab : a < b)
     (hcarrier : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ)
@@ -166,7 +163,7 @@ theorem exists_open_two_endpoint_family_of_lRegularizedAction_lt
         (∀ t, α (γ a, γ b) t = γ t) ∧
         ∀ x ∈ U, ∀ y ∈ V, lRegularizedAction S T (α (x, y)) a b < L := by
   obtain ⟨A, B, hA, hB, hqa, hqb, β, hβ, hslices, hstart, hend, hcenter⟩ :=
-    Geometry.exists_contMDiff_two_endpoint_perturbation γ hγ hab
+    DifferentialGeometry.Topology.Manifold.exists_contMDiff_two_endpoint_perturbation γ hγ hab
   let p := γ a
   let q := γ b
   let z : E × E := (extChartAt I p p, extChartAt I q q)

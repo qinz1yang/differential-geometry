@@ -45,19 +45,19 @@ theorem riemannianArea_forwardPhaseAnnulus
     {r b : ℝ} (hr : 0 < r) (hb : b < 1)
     (φ : ℝ ≃ₜ ℝ) (hφ : ContDiff ℝ ∞ (fun t : ℝ => φ t))
     (hm : StrictMono φ) (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) :
-    riemannianArea g (diskExtension q ∘ ForwardPhaseAnnulus.map r b hφ hp)
+    riemannianArea g (diskExtension q ∘ Calculus.Interpolation.map r b hφ hp)
         {z : ℂ | r < ‖z‖ ∧ ‖z‖ < b} =
       riemannianArea g (diskExtension q) {z : ℂ | r < ‖z‖ ∧ ‖z‖ < b} := by
   let A : Set ℂ := {z : ℂ | r < ‖z‖ ∧ ‖z‖ < b}
-  let H := ForwardPhaseAnnulus.map r b hφ hp
+  let H := Calculus.Interpolation.map r b hφ hp
   have hA : IsOpen A :=
     (isOpen_lt continuous_const continuous_norm).inter
       (isOpen_lt continuous_norm continuous_const)
-  obtain ⟨K, hK⟩ := ForwardPhaseAnnulus.exists_lipschitzOnWith_map hr hφ hp (b := b)
+  obtain ⟨K, hK⟩ := Calculus.Interpolation.exists_lipschitzOnWith_map hr hφ hp (b := b)
   have hKA : LipschitzOnWith K H A := hK.mono (fun z hz => ⟨hz.1.le, hz.2.le⟩)
   obtain ⟨Φ, hΦ, heΦ⟩ := hKA.extend_finite_dimension
   have hBij : BijOn H A A :=
-    ForwardPhaseAnnulus.bijOn_map_radial r b φ hφ hm hp (Ioo r b)
+    Calculus.Interpolation.bijOn_map_radial r b φ hφ hm hp (Ioo r b)
   have hΦinj : InjOn Φ A := by
     intro x hx y hy heq
     exact hBij.injOn hx hy ((heΦ hx).trans (heq.trans (heΦ hy).symm))

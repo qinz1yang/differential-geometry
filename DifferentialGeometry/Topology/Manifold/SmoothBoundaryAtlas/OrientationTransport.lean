@@ -89,8 +89,8 @@ theorem orientation_map_of_ambient_germ
   have hG : Orientation.map (Fin n) eg.toLinearEquiv oM = oN := hgo.trans hp.symm
   change Orientation.map (Fin n) ef.toLinearEquiv oK = oL
   apply (Orientation.map (Fin n) (D.inclusionDifferentialEquiv (f x)).toLinearEquiv).injective
-  rw [DifferentialGeometry.VectorBundle.map_orientation_trans_between, hlin]
-  rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between, hC, hD, hG]
+  rw [DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between, hlin]
+  rw [← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between, hC, hD, hG]
 
 theorem orientation_map_of_open_ambient_germ
     (O : ManifoldOrientation I M n) (P : ManifoldOrientation J N n)

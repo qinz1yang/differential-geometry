@@ -13,19 +13,18 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 noncomputable section
 
 open Metric Set
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -365,9 +364,9 @@ theorem integral_nirenberg_flux_lower_bound_local
   have hbound := (hi hP hF hQ hB' hr).2
   simpa only [Finset.sum_add_distrib] using hbound
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -414,13 +413,13 @@ theorem integral_coefficient_mul_nirenberg_flux_eq_local
     exact hx (by simp [G, image_eq_zero_of_notMem_tsupport hxs])
   rw [integral_mul_diffQuot_eq_neg_integral_diffQuot_mul_local hΩ hau
     (memLp_nirenberg_flux_local hΩ hu hv hη hηc k j h hηs) hGs k h hηs, neg_neg]
-  simp only [NirenbergEuclidean.diffQuot_mul]
+  simp only [H2Regularity.diffQuot_mul]
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth (memLp_diffQuot_two)
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth (memLp_diffQuot_two)
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -471,4 +470,4 @@ theorem integral_normalized_multiplier_nirenberg_flux_eq_local
   have h2 := integral_weight_mul_nirenbergTestFunction_eq_local hΩ hQg hu hη.continuous hηc k h hηs
   rw [h2, neg_neg, h1, add_comm]
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

@@ -6,8 +6,6 @@ public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothn
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -15,15 +13,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
-open Bundle
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -32,7 +30,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 noncomputable def framedCoordMetric
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     E → E →L[Real] E →L[Real] Real :=
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
@@ -41,7 +39,7 @@ noncomputable def framedCoordMetric
   NormalCoordinates.framedMetric (I := I) Y.metric x
 
 def FramedCoordMetricEquivOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (x : Y.M) (U : Set E) : Prop :=
   ∀ z ∈ U, ∀ v : E,
     (1 / 2 : Real) * ‖v‖ ^ 2 ≤ framedCoordMetric (I := I) Y x z v v ∧
@@ -49,7 +47,7 @@ def FramedCoordMetricEquivOn
 
 omit [NeZero (Module.finrank Real E)] in
 theorem framedCoordMetric_apply
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z v w : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -69,7 +67,7 @@ theorem framedCoordMetric_apply
 
 omit [NeZero (Module.finrank Real E)] in
 @[simp] theorem framedCoordMetric_zero
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (c : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (c : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -82,10 +80,10 @@ omit [NeZero (Module.finrank Real E)] in
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   exact NormalCoordinates.framedMetric_zero (I := I) Y.metric c
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem radialEnorm_framed
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (v : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -119,21 +117,21 @@ theorem radialEnorm_framed
       exact (map_smul (normalFrame (I := I) Y.metric x) t v).symm
     rw [ha, normalFrame_sqrt]
     exact ht
-  have hsrcRaw : t • a ∈ (expMapDiffeo (I := I) Y.metric x).source :=
+  have hsrcRaw : t • a ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source :=
     mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hraw
   have hsrc : t • v ∈ (framedExpDiffeo (I := I) Y.metric x).source := by
     rw [framedExp_source]
     change tangentSpaceModelContinuousLinearEquiv (I := I) x
         (normalFrame (I := I) Y.metric x (t • v)) ∈
-      (expMapDiffeo (I := I) Y.metric x).source
+      (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source
     simpa only [a, map_smul, tangentSpaceModelContinuousLinearEquiv_apply] using hsrcRaw
-  have hev : expMapDiffeo (I := I) Y.metric x =ᶠ[nhds (t • a)]
+  have hev : Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x =ᶠ[nhds (t • a)]
       (fun z : E => (expMap (I := I) Y.metric x
         (show TangentSpace I x from z) : Y.M)) := by
     refine Filter.eventuallyEq_of_mem
-      ((expMapDiffeo (I := I) Y.metric x).open_source.mem_nhds hsrcRaw) ?_
+      ((Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).open_source.mem_nhds hsrcRaw) ?_
     intro z hz
-    exact expMapDiffeo_apply_eq (I := I) Y.metric x hz
+    exact Comparison.NormalCoordinates.expMapDiffeo_apply_eq (I := I) Y.metric x hz
   simp only [a] at hev
   rw [mfderiv_exp_radial (I := I) Y.metric x a t hraw]
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
@@ -159,11 +157,11 @@ theorem radialEnorm_framed
   rw [framedExp_apply]
   rw [map_smul (normalFrame (I := I) Y.metric x) t v]
   let dRaw := mfderiv 𝓘(Real, E) I
-    (fun u : E => expMapDiffeo (I := I) Y.metric x u)
+    (fun u : E => Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x u)
     (t • (show E from normalFrame (I := I) Y.metric x v))
   change _ = ENNReal.ofReal (Real.sqrt
     (Y.metric.inner
-      (expMapDiffeo (I := I) Y.metric x
+      (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x
         (t • (show E from normalFrame (I := I) Y.metric x v)))
       ((dRaw.comp (normalFrame (I := I) Y.metric x).toContinuousLinearMap) v)
       ((dRaw.comp (normalFrame (I := I) Y.metric x).toContinuousLinearMap) v)))
@@ -171,14 +169,14 @@ theorem radialEnorm_framed
       (dRaw.comp (normalFrame (I := I) Y.metric x).toContinuousLinearMap) v =
         dRaw (show E from normalFrame (I := I) Y.metric x v) := rfl
   rw [hcomp]
-  rw [expMapDiffeo_apply_eq (I := I) Y.metric x hsrcRaw]
+  rw [Comparison.NormalCoordinates.expMapDiffeo_apply_eq (I := I) Y.metric x hsrcRaw]
   dsimp only [dRaw]
   rw [hev.mfderiv_eq]
   simp only [tangentSpaceCast]
   congr 3
 
 theorem framedExp_smoothOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -226,7 +224,7 @@ theorem framedExp_smoothOn
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem framedPush_smooth
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) {U : Set E}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) {U : Set E}
     (hU : IsOpen U)
     (hf : letI : TopologicalSpace Y.M := Y.topology
           letI : ChartedSpace H Y.M := Y.charted
@@ -276,7 +274,7 @@ private theorem framedPush_smooth
 
 omit [NeZero (Module.finrank Real E)] in
 theorem framedCoordMetric_contDiffOn_of_smooth
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) {S : Set E}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) {S : Set E}
     (hU : IsOpen S)
     (hf : letI : TopologicalSpace Y.M := Y.topology
           letI : ChartedSpace H Y.M := Y.charted
@@ -344,7 +342,7 @@ theorem framedCoordMetric_contDiffOn_of_smooth
     (fun z _ => framedCoordMetric_apply (I := I) Y x z v w)
 
 theorem framedCoordMetric_contDiffOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -363,7 +361,7 @@ theorem framedCoordMetric_contDiffOn
     Metric.isOpen_ball (framedExp_smoothOn (I := I) Y x)).mono Set.inter_subset_left
 
 theorem framedCoordMetric_contDiffOn_ball
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     ∃ r : Real, 0 < r ∧
       ContDiffOn Real (⊤ : ℕ∞) (framedCoordMetric (I := I) Y x)
         (Metric.ball (0 : E) r) := by
@@ -384,7 +382,7 @@ theorem framedCoordMetric_contDiffOn_ball
     exact lt_of_lt_of_le hz (min_le_right _ _)
 
 theorem framedCoordMetric_contDiffOn_expBall
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -399,7 +397,7 @@ theorem framedCoordMetric_contDiffOn_expBall
     (framedExp_smoothOn (I := I) Y x)
 
 theorem contDiffOn_framedCoordMetric_of_subset_expBall
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (c : ∀ k : ℕ, (X.obj k).M) {U : Set E}
     (hsub : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -414,7 +412,7 @@ theorem contDiffOn_framedCoordMetric_of_subset_expBall
     (framedCoordMetric_contDiffOn_expBall (I := I) (X.obj k) (c k)).mono (hsub k)
 
 theorem framedChart_smooth
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -432,16 +430,16 @@ theorem framedChart_smooth
       expMapC2Radius (I := I) Y.metric x := by
     apply norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) Y.metric x
     simpa only [normalFrame_sqrt] using hv
-  have hchart := normal_chart_at_cont_mdiff_at_infty (I := I) Y.metric x hvRaw
+  have hchart := Comparison.NormalCoordinates.normal_chart_at_cont_mdiff_at_infty (I := I) Y.metric x hvRaw
   have hframe : ContMDiffAt 𝓘(Real, E) 𝓘(Real, E) ∞
       (fun w : E => (normalFrame (I := I) Y.metric x).symm w)
-      (normalChartAt (I := I) Y.metric x
+      (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x
         (framedExpMap (I := I) Y.metric x v)) :=
     (normalFrame (I := I) Y.metric x).symm.toContinuousLinearMap.contMDiff.contMDiffAt
   have hcomp := hframe.comp (framedExpMap (I := I) Y.metric x v) hchart
   have hfun :
       ((fun w : E ↦ (normalFrame (I := I) Y.metric x).symm w) ∘
-          fun q : Y.M ↦ normalChartAt (I := I) Y.metric x q) =
+          fun q : Y.M ↦ Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x q) =
         (framedChartAt (I := I) Y.metric x : Y.M → E) := by
     funext q
     rfl
@@ -449,7 +447,7 @@ theorem framedChart_smooth
   exact hcomp.contMDiffWithinAt
 
 theorem contDiffOn_framedTransition
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M) {U : Set E}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M) {U : Set E}
     (hUx :
       letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
@@ -487,17 +485,17 @@ local instance framedMetricFormNormedSpace :
     NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem normalCoordMetric_eq_pullback_framedMetric
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     {u : E}
     (hu : letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      u ∈ (expMapDiffeo (I := I) Y.metric x).source) :
+      u ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -506,7 +504,7 @@ private theorem normalCoordMetric_eq_pullback_framedMetric
       (normalFrame (I := I) Y.metric x).trans
         (tangentSpaceModelContinuousLinearEquiv (I := I) x)
     normalCoordMetric (I := I) Y x u =
-      pullbackForm (framedMetric (I := I) Y.metric x (L.symm u), (L.symm : E →L[ℝ] E)) := by
+      Analysis.Calculus.MapConvergence.pullbackForm (framedMetric (I := I) Y.metric x (L.symm u), (L.symm : E →L[ℝ] E)) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -515,40 +513,40 @@ private theorem normalCoordMetric_eq_pullback_framedMetric
     (normalFrame (I := I) Y.metric x).trans
       (tangentSpaceModelContinuousLinearEquiv (I := I) x)
   change normalCoordMetric (I := I) Y x u =
-    pullbackForm (framedMetric (I := I) Y.metric x (L.symm u), (L.symm : E →L[ℝ] E))
+    Analysis.Calculus.MapConvergence.pullbackForm (framedMetric (I := I) Y.metric x (L.symm u), (L.symm : E →L[ℝ] E))
   have hLc : ((tangentSpaceModelContinuousLinearEquiv (I := I) x : TangentSpace I x →L[ℝ] E) ∘SL
       (normalFrame (I := I) Y.metric x : E →L[ℝ] TangentSpace I x)) = (L : E →L[ℝ] E) := rfl
   have hLs : L.symm u ∈ (framedExpDiffeo (I := I) Y.metric x).source := by
     rw [framedExp_source]
-    change L (L.symm u) ∈ (expMapDiffeo (I := I) Y.metric x).source
+    change L (L.symm u) ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source
     rw [L.apply_symm_apply]
     exact hu
-  have hb := framedMetric_eq_pullback_normalCoordMetric (I := I) Y x (L.symm u) hLs
+  have hb := BoundedGeometry.NormalCoordinates.framedMetric_eq_pullback_normalCoordMetric (I := I) Y x (L.symm u) hLs
   rw [hLc] at hb
   dsimp only at hb
   have happ : (↑L : E →L[ℝ] E) (L.symm u) = u := by simp
   rw [happ] at hb
   rw [hb]
   ext v w
-  simp [pullbackForm_apply]
+  simp [Analysis.Calculus.MapConvergence.pullbackForm_apply]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalCoordMetric_eq_pullback_framedCoordMetric
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     {u : E}
     (hu : letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      u ∈ (expMapDiffeo (I := I) Y.metric x).source) :
+      u ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     normalCoordMetric (I := I) Y x u =
-      pullbackForm (framedCoordMetric (I := I) Y x
+      Analysis.Calculus.MapConvergence.pullbackForm (framedCoordMetric (I := I) Y x
           (((normalFrame (I := I) Y.metric x).trans
             (tangentSpaceModelContinuousLinearEquiv (I := I) x)).symm u),
         (((normalFrame (I := I) Y.metric x).trans
@@ -561,14 +559,14 @@ theorem normalCoordMetric_eq_pullback_framedCoordMetric
     (normalFrame (I := I) Y.metric x).trans
       (tangentSpaceModelContinuousLinearEquiv (I := I) x)
   change normalCoordMetric (I := I) Y x u =
-    pullbackForm (framedMetric (I := I) Y.metric x (L.symm u), (L.symm : E →L[ℝ] E))
+    Analysis.Calculus.MapConvergence.pullbackForm (framedMetric (I := I) Y.metric x (L.symm u), (L.symm : E →L[ℝ] E))
   exact normalCoordMetric_eq_pullback_framedMetric (I := I) Y x hu
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_iteratedFDeriv_normalCoordMetric_le_of_framedCoordMetric
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     {s U : Set E} (hs : IsOpen s)
     (hsmooth : letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
@@ -580,7 +578,7 @@ theorem norm_iteratedFDeriv_normalCoordMetric_le_of_framedCoordMetric
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      u ∈ (expMapDiffeo (I := I) Y.metric x).source)
+      u ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source)
     (hsU : ∀ u ∈ U,
       letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
@@ -626,7 +624,7 @@ theorem norm_iteratedFDeriv_normalCoordMetric_le_of_framedCoordMetric
     intro X
     simp only [T, ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply]
   have hF : ∀ X : E →L[ℝ] E →L[ℝ] ℝ, F X = X.flip := fun X => rfl
-  have hS_form : ∀ B : E →L[ℝ] E →L[ℝ] ℝ, S B = pullbackForm (B, Ls) := by
+  have hS_form : ∀ B : E →L[ℝ] E →L[ℝ] ℝ, S B = Analysis.Calculus.MapConvergence.pullbackForm (B, Ls) := by
     intro B
     ext a b
     rfl
@@ -646,22 +644,22 @@ theorem norm_iteratedFDeriv_normalCoordMetric_le_of_framedCoordMetric
       _ ≤ (‖B‖ * ‖Ls‖) * ‖Ls‖ :=
         mul_le_mul_of_nonneg_right (hTnorm B) (norm_nonneg Ls)
       _ = ‖Ls‖ ^ 2 * ‖B‖ := by ring
-  have hbridge : ∀ w ∈ (expMapDiffeo (I := I) Y.metric x).source,
+  have hbridge : ∀ w ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source,
       normalCoordMetric (I := I) Y x w =
-        pullbackForm (framedCoordMetric (I := I) Y x (L.symm w), Ls) := by
+        Analysis.Calculus.MapConvergence.pullbackForm (framedCoordMetric (I := I) Y x (L.symm w), Ls) := by
     intro w hw
     change normalCoordMetric (I := I) Y x w =
-      pullbackForm (framedMetric (I := I) Y.metric x (L.symm w), (L.symm : E →L[ℝ] E))
+      Analysis.Calculus.MapConvergence.pullbackForm (framedMetric (I := I) Y.metric x (L.symm w), (L.symm : E →L[ℝ] E))
     exact normalCoordMetric_eq_pullback_framedMetric (I := I) Y x hw
-  have hV : IsOpen (expMapDiffeo (I := I) Y.metric x).source :=
-    (expMapDiffeo (I := I) Y.metric x).open_source
+  have hV : IsOpen (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source :=
+    (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).open_source
   have hiter : iteratedFDeriv ℝ p (normalCoordMetric (I := I) Y x) u =
       iteratedFDeriv ℝ p
-        (fun w : E => pullbackForm (framedCoordMetric (I := I) Y x (Ls w), Ls)) u := by
+        (fun w : E => Analysis.Calculus.MapConvergence.pullbackForm (framedCoordMetric (I := I) Y x (Ls w), Ls)) u := by
     rw [← (iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) p hV) (hUsrc u hu),
       ← (iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) p hV) (hUsrc u hu)]
     exact iteratedFDerivWithin_congr (fun w hw => hbridge w hw) (hUsrc u hu) p
-  have hScomp : (fun w : E => pullbackForm (framedCoordMetric (I := I) Y x (Ls w), Ls)) =
+  have hScomp : (fun w : E => Analysis.Calculus.MapConvergence.pullbackForm (framedCoordMetric (I := I) Y x (Ls w), Ls)) =
       (⇑S ∘ fun w : E => framedCoordMetric (I := I) Y x (Ls w)) := by
     funext w
     rw [Function.comp_apply, hS_form]
@@ -680,7 +678,7 @@ theorem norm_iteratedFDeriv_normalCoordMetric_le_of_framedCoordMetric
     (by exact_mod_cast le_top : (p : WithTop ℕ∞) ≤ ∞)
   calc ‖iteratedFDeriv ℝ p (normalCoordMetric (I := I) Y x) u‖
       = ‖iteratedFDeriv ℝ p
-          (fun w : E => pullbackForm (framedCoordMetric (I := I) Y x (Ls w), Ls)) u‖ := by
+          (fun w : E => Analysis.Calculus.MapConvergence.pullbackForm (framedCoordMetric (I := I) Y x (Ls w), Ls)) u‖ := by
         rw [hiter]
     _ = ‖S.compContinuousMultilinearMap
           (iteratedFDeriv ℝ p
@@ -707,5 +705,5 @@ theorem norm_iteratedFDeriv_normalCoordMetric_le_of_framedCoordMetric
           (sq_nonneg ‖Ls‖)
     _ = C * ‖Ls‖ ^ (p + 2) := by ring
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric

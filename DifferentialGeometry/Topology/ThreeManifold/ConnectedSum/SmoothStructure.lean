@@ -473,7 +473,7 @@ theorem contDiffOn_leftChart_trans_seamChart (f : OpenPartialHomeomorph M csMode
       ((leftChart c d a (by norm_num : 0 < (3 : ℕ)) f).trans (seamChartX c d a)).source := by
   have hcm_mem : ((c.chart.symm).toOpenPartialHomeomorph) ∈
       IsManifold.maximalAtlas (𝓡 3) ∞ M :=
-    DifferentialGeometry.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
       (I := 𝓡 3) (c.chart.symm)
   have htrans : f.symm.trans ((c.chart.symm).toOpenPartialHomeomorph) ∈
       contDiffGroupoid ∞ (𝓡 3) :=
@@ -647,7 +647,7 @@ theorem contDiffOn_rightChart_trans_seamChart (g : OpenPartialHomeomorph N csMod
       ((rightChart c d a (by norm_num : 0 < (3 : ℕ)) g).trans (seamChartX c d a)).source := by
   have hcm_mem : ((d.chart.symm).toOpenPartialHomeomorph) ∈
       IsManifold.maximalAtlas (𝓡 3) ∞ N :=
-    DifferentialGeometry.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
       (I := 𝓡 3) (d.chart.symm)
   have htrans : g.symm.trans ((d.chart.symm).toOpenPartialHomeomorph) ∈
       contDiffGroupoid ∞ (𝓡 3) :=

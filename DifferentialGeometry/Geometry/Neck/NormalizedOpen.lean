@@ -9,14 +9,14 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 noncomputable section
 
 open Manifold
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeModel M} {U : TopologicalSpace.Opens M}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {U : TopologicalSpace.Opens M}
   {δ : ℝ} {k : ℕ}
 
 def toAmbient (N : NormalizedNeck (g.restrictOpen U) δ k) : NormalizedNeck g δ k where
@@ -26,7 +26,7 @@ def toAmbient (N : NormalizedNeck (g.restrictOpen U) δ k) : NormalizedNeck g δ
   center := N.center.val
   chart := ⟨Subtype.val ∘ N.chart, continuous_subtype_val.comp N.chart.continuous⟩
   chart_smooth := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen
-    NeckCylinderModel ThreeModel U N.chart N.chart_smooth
+    NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel U N.chart N.chart_smooth
   marked := congrArg Subtype.val N.marked
   scale := N.scale
   scale_pos := N.scale_pos
@@ -36,12 +36,12 @@ def toAmbient (N : NormalizedNeck (g.restrictOpen U) δ k) : NormalizedNeck g δ
     intro x v w
     rw [N.normalized_inner, SmoothRiemannianMetric.restrictOpen_inner]
     have hd := mfderiv_comp x
-      ((contMDiff_subtype_val (I := ThreeModel) (U := U) (n := ∞)).mdifferentiableAt (by simp))
+      ((contMDiff_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (U := U) (n := ∞)).mdifferentiableAt (by simp))
       (N.chart_smooth.contMDiff.mdifferentiableAt (by simp))
     rw [DifferentialGeometry.mfderiv_subtype_val] at hd
     change _ = N.scale * g.inner (N.chart x).val
-      (mfderiv NeckCylinderModel ThreeModel (Subtype.val ∘ N.chart) x v)
-      (mfderiv NeckCylinderModel ThreeModel (Subtype.val ∘ N.chart) x w)
+      (mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val ∘ N.chart) x v)
+      (mfderiv NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val ∘ N.chart) x w)
     rw [hd]
     rfl
   closeness := N.closeness
@@ -61,4 +61,4 @@ def toAmbient (N : NormalizedNeck (g.restrictOpen U) δ k) : NormalizedNeck g δ
 @[simp] theorem toAmbient_normalizedMetric (N : NormalizedNeck (g.restrictOpen U) δ k) :
     N.toAmbient.normalizedMetric = N.normalizedMetric := rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck
+end DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck

@@ -15,9 +15,8 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Topology.Manifold TopologicalSpace
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Topology.Manifold TopologicalSpace
+open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -134,7 +133,7 @@ theorem defect_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     _ = η * g'.inner (f x) V V := by
       rw [mul_left_comm t η, ← mul_assoc t, mul_inv_cancel₀ ht.ne', one_mul]
 
-theorem h0_defect (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem h0_defect (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) {t : ℝ} (ht : 0 < t) (hact : actS K t = j0)
     (J : H.Carrier → (K.stage j0).Carrier) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ J U)

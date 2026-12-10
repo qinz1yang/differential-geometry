@@ -11,17 +11,17 @@ noncomputable section
 open Set Function Topology Bundle Manifold Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary.Normal
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
-theorem exists_inward_curve (p : BoundaryManifold I M) :
+theorem exists_inward_curve (p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ∃ gamma : ℝ → M,
       gamma 0 = (p : M) ∧
       MDifferentiableWithinAt 𝓘(ℝ, ℝ) I gamma (Set.Ici 0) 0 ∧
@@ -167,7 +167,7 @@ theorem exists_inward_curve (p : BoundaryManifold I M) :
     rw [(extChartAt I (p : M)).right_inv hqt_target]
     exact hqt_interior_target
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Boundary.Normal

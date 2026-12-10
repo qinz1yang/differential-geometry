@@ -11,12 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   (hlin : E.IsLinearSeam j)
@@ -43,7 +43,7 @@ private theorem plugSide_sphere_owned (i : Fin 2) :
     ((B₀).sphere i).target ⊆ (D₀).piece i :=
   E.fibrePlugCutComponents_fullSphere_owned h hlin hc hn d hs heq i
 
-def plugSideTori (i : Fin 2) : BoundaryTori (Cᵢ i) 1 where
+def plugSideTori (i : Fin 2) : Geometrization.GraphPresentation.BoundaryTori (Cᵢ i) 1 where
   collar r := codRestrictOpens ((B₀).tori.collar (port i)) ((D₀).piece i)
     ((D₀).connected i).toNonempty
   source_eq r := (codRestrictOpens_source _ _ _
@@ -212,7 +212,7 @@ private theorem plugSideCap_mem_iff {i k : Fin 2} (x : ClosedCell 3) :
   · intro hk
     exact hi.mpr (ho.trans hk)
 
-def plugSideRetained (i : Fin 2) : BoundaryTori (Sᵢ i) 1 where
+def plugSideRetained (i : Fin 2) : Geometrization.GraphPresentation.BoundaryTori (Sᵢ i) 1 where
   collar r := codRestrictOpens ((B₀).sphereCapRetained.collar (port i)) ((D₁).piece i)
     ((D₁).connected i).toNonempty
   source_eq r := (codRestrictOpens_source _ _ _
@@ -479,4 +479,4 @@ theorem plugSidePunctureHomeomorph_apply (i : Fin 2) (x : (Cᵢ i).Carrier) :
     (B₀).sphereCapCore x.val
   exact E.plugSideCapping_core h hlin d hs hI heq hc hn hρ hρ1 havρ i x
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

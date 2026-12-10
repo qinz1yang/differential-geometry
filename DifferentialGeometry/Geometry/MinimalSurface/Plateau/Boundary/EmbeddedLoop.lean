@@ -60,7 +60,7 @@ theorem exists_lipschitz_antilipschitz_embedded_loop
     change Function.Injective ((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ (t : loopCircle)) ∘
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : loopCircle)) t)) at hlift
     exact Function.Injective.of_comp_right hlift (AddCircle.bijective_mfderiv_coe t).2
-  obtain ⟨J, hJ⟩ := exists_antilipschitzWith_of_smooth_loop_embedding
+  obtain ⟨J, hJ⟩ := DifferentialGeometry.Geometry.Metric.exists_antilipschitzWith_of_smooth_loop_embedding
     hΓ (hΦemb.comp hγ.embedding) hΓimm
   have hΓreal : ContDiff ℝ ∞ (fun t : ℝ => Φ (γ (t : loopCircle))) :=
     (hΦ.comp hγ.smooth).contDiff

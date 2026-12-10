@@ -8,14 +8,9 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -352,4 +347,4 @@ theorem integral_diffQuot_sq_on_tsupport_le_gradientL2NormSqOn
   intro i _
   exact sq_nonneg _
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

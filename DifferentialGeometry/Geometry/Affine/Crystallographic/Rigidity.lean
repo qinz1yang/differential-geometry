@@ -13,9 +13,9 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.AffineCrystallographic
+namespace DifferentialGeometry.Geometry.Affine.Crystallographic
 
-open DifferentialGeometry.CrystallographicActions Horospherical
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 variable {G : Type*} [Group G]
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -148,7 +148,7 @@ theorem translation_kernel_le_defect_kernel (ρ σ : G →* (E ≃ᵃⁱ[ℝ] E)
 
 theorem exists_fixed_point_of_finite_range (θ : G →* (E ≃ᵃⁱ[ℝ] E))
     [Finite θ.range] : ∃ b : E, ∀ g : G, θ g b = b :=
-  exists_common_fixed_point_of_finite_range θ
+  DifferentialGeometry.Geometry.Metric.exists_common_fixed_point_of_finite_range θ
 
 theorem exists_affine_intertwiner_of_linear (ρ σ : G →* (E ≃ᵃⁱ[ℝ] E))
     [(linearPart.comp ρ).ker.FiniteIndex]
@@ -243,4 +243,4 @@ theorem exists_linear_extension (ρ σ : G →* (Horizontal m ≃ᵃⁱ[ℝ] Hor
       _ = b + (σ (t : G)) 0 := htrans b
   exact add_right_cancel (by simpa only [add_comm] using h0)
 
-end DifferentialGeometry.AffineCrystallographic
+end DifferentialGeometry.Geometry.Affine.Crystallographic

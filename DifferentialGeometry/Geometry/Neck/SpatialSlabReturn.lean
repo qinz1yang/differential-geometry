@@ -11,17 +11,16 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_spatial_neck_slab_return_of_compact_exterior
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
     (point : ℕ → M) (neck : ∀ n, SpatialNeck g eps (point n))
-    (A : ℕ → PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (A : ℕ → PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (A n).source)
     (f : ℕ → Sphere 2 → ℝ) (hf : ∀ n q, |f n q| < 1 / 10)
     (κ μ : ℕ → Sphere 2 → Sphere 2)

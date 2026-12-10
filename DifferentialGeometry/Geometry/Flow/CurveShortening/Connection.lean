@@ -120,6 +120,8 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingInner
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
 @[expose] public section
 
 noncomputable section
@@ -127,14 +129,13 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -167,15 +168,15 @@ theorem Field.smoothOn_X (c : CurveMap M) (J : Set ℝ) (hc : c.SmoothOn (I := I
     rfl)
 
 omit [CompleteSpace E] in
-theorem Field.smoothOn_inner {D : RealTimeInterval}
+theorem Field.smoothOn_inner {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
     (V W : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) (hW : W.SmoothOn (I := I) J) :
     ContDiffOn ℝ ∞
       (fun p : ℝ × ℝ => (g p.2).inner (c.lift p.1 p.2) (V p.1 p.2) (W p.1 p.2))
       (univ ×ˢ J) := by
-  have hΨ := MetricFamilySmoothOn.metricCLMSection_contMDiffOn (I := I) (M := M) hG hJ
+  have hΨ := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.metricCLMSection_contMDiffOn (I := I) (M := M) hG hJ
   intro p hp
   have hπ : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × ℝ => q.2) (univ ×ˢ J) p := by
@@ -239,9 +240,9 @@ theorem Field.smoothOn_const_smul (c : CurveMap M) {J : Set ℝ} (hc : c.SmoothO
   · exact (e.linear ℝ hbase).map_smul (a p.1 p.2) (V p.1 p.2)
 
 omit [CompleteSpace E] in
-theorem Field.smoothOn_speed {D : RealTimeInterval}
+theorem Field.smoothOn_speed {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J) :
     ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => c.speed g p.1 p.2) (univ ×ˢ J) := by
   have hX : CurveMap.Field.SmoothOn (I := I) (c.X) J := CurveMap.Field.smoothOn_X c J hc
@@ -255,9 +256,9 @@ theorem Field.smoothOn_speed {D : RealTimeInterval}
   exact ne_of_gt ((g p.2).pos (c.lift p.1 p.2) (c.X p.1 p.2) (hi p.1 p.2 hp.2))
 
 omit [CompleteSpace E] in
-theorem Field.smoothOn_unitTangent {D : RealTimeInterval}
+theorem Field.smoothOn_unitTangent {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J) :
     CurveMap.Field.SmoothOn (I := I) (c.unitTangent g) J := by
   have hX : CurveMap.Field.SmoothOn (I := I) (c.X) J := CurveMap.Field.smoothOn_X c J hc
@@ -322,19 +323,19 @@ end CurveMap
 
 variable [SigmaCompactSpace M] [T2Space M]
 
-def connectionVariation (G : SolutionFamily (I := I) (M := M)) (J : Set ℝ)
+def connectionVariation (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (J : Set ℝ)
     (t : ℝ) (p : M) (A B : TangentSpace I p) : TangentSpace I p :=
-  derivWithin (fun s => G.connection s (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p B)) p A) J t
+  derivWithin (fun s => G.connection s (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p B)) p A) J t
 
-def nablaRicci (G : SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
+def nablaRicci (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
     (A B Z : TangentSpace I p) : ℝ :=
   totalNabla0SFun 2 (G.connection t) (G.ricci t) p (Fin.cons A (vec2 B Z))
 
-def riemannVector (G : SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
+def riemannVector (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
     (A B Z : TangentSpace I p) : TangentSpace I p :=
   connectionRiemannCurvatureField (G.connection t)
-    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p A)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p B))
-    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p Z)) p
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p A)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p B))
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p Z)) p
 
 variable [hBoundary : I.Boundaryless]
 include hBoundary
@@ -423,7 +424,7 @@ theorem Dt_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
           (trivializationAt E (TangentSpace I) (γ t)) (γ t))
         ((mfderivWithin 𝓘(ℝ, ℝ) I γ J t : ℝ →L[ℝ] _) (1 : ℝ))
       = (fderivWithin ℝ (fun s : ℝ => extChartAt I (γ t) (γ s)) J t) (1 : ℝ)
-    exact Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderivWithin_along_curve_eq_fderivWithin
+    exact Connection.ParallelTransport.Derivative.chartCoord_mfderivWithin_along_curve_eq_fderivWithin
       (I := I) (γ := γ) (J := J) (t₀ := t) (α := γ t) hγ hγc hxs (mem_chart_source H (γ t))
   have hZ : (fun s : ℝ => e.continuousLinearMapAt ℝ (γ s) (V x s))
       = chartRepAt (I := I) γ (V x) t := rfl
@@ -444,7 +445,7 @@ theorem Dx_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
   classical
   change covDerivAlong (I := I) (g t) (fun u => c.lift u t) (fun u => V u t) x = _
   rw [covDerivAlong_def]
-  simp only [CovariantDerivative.derivAlongWithin, chartCovDerivAlong_def, derivWithin_univ,
+  simp only [CovariantDerivative.derivAlongWithin, ParallelTransport.chartCovDerivAlong_def, derivWithin_univ,
     mfderivWithin_univ]
   congr 1
   rw [connectionForm_leviCivita_apply (g t) (c.lift x t)
@@ -458,7 +459,7 @@ theorem Dx_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
     = (Trivialization.continuousLinearMapAt ℝ
         (trivializationAt E (TangentSpace I) (c.lift x t)) (c.lift x t))
       ((mfderiv 𝓘(ℝ, ℝ) I (fun u => c.lift u t) x : ℝ →L[ℝ] _) (1 : ℝ))
-  exact (Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+  exact (Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
     (I := I) hγ (c.lift x t) (mem_chart_source H (c.lift x t))).symm
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
@@ -488,7 +489,7 @@ theorem trivToE_Dx_eq_chart
           ((NormedSpace.fromTangentSpace u).symm 1))
         = ((mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => c.lift y s) u : ℝ →L[ℝ] _) 1) := rfl
     rw [h1]
-    have h2 := Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    have h2 := Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         hγ β hsrc
     rw [fderiv_apply_one_eq_deriv] at h2
     exact h2
@@ -521,7 +522,7 @@ theorem trivToE_Dt_eq_chart
     chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hgood
   have hum : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J s := by
     rwa [uniqueMDiffWithinAt_iff_uniqueDiffWithinAt]
-  have hvel := Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderivWithin_along_curve_eq_fderivWithin
+  have hvel := Connection.ParallelTransport.Derivative.chartCoord_mfderivWithin_along_curve_eq_fderivWithin
     (I := I) (γ := fun y => c.lift u y) (J := J) (t₀ := s) (α := β)
     hγ hγ.continuousWithinAt hum hsrc
   rw [Dt_eq_derivAlongWithin g c J V u s hγ hγ.continuousWithinAt hum]
@@ -564,7 +565,7 @@ theorem Field.space_slice_contMDiffWithinAt (c : CurveMap M) (J : Set ℝ) (V : 
 
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-theorem pullback_torsion_free {D : RealTimeInterval} {a b s u : ℝ}
+theorem pullback_torsion_free {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     (hsu : s < u)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
@@ -595,7 +596,7 @@ theorem pullback_torsion_free {D : RealTimeInterval} {a b s u : ℝ}
       contMDiffAt_extChartAt' (I := I) (n := ∞) (x := β) hz
     exact contMDiffWithinAt_iff_contDiffWithinAt.mp
       ((hext.comp_contMDiffWithinAt z hz2).of_le (by decide))
-  have hclairaut := DifferentialGeometry.Geometry.Riemannian.Variation.mixed_partialFderivWithin_comm
+  have hclairaut := DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.mixed_partialFderivWithin_comm
     Φ x t huniqJ htJ hcl hΦsmooth
   have hrepL : (fun r : ℝ => chartRepAtBase (I := I) β (fun s : ℝ => c.lift x s)
         (fun s : ℝ => c.X x s) r)
@@ -656,7 +657,7 @@ theorem pullback_torsion_free {D : RealTimeInterval} {a b s u : ℝ}
         (chartCovDerivAlong (I := I) (B.family.metric t) β (fun u : ℝ => c.lift u t)
           (chartRepAtBase (I := I) β (fun s : ℝ => c.lift s t)
             (fun s : ℝ => c.velocity J s t)) x) = _
-    rw [chartCovDerivAlong_def]
+    rw [ParallelTransport.chartCovDerivAlong_def]
     congr 1
     have hpt : chartRepAtBase (I := I) β (fun s : ℝ => c.lift s t)
         (fun s : ℝ => c.velocity J s t) x
@@ -745,8 +746,8 @@ private theorem contDiffWithinAt_deriv_fst_strip {G : Type*} [NormedAddCommGroup
 
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem chartRep_Dx_contDiffWithinAt {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+theorem chartRep_Dx_contDiffWithinAt {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJreg : J ⊆ D.regular) (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
@@ -784,7 +785,7 @@ theorem chartRep_Dx_contDiffWithinAt {D : RealTimeInterval} {g : ℝ → SmoothR
   have hZat : ContDiffWithinAt ℝ ∞ Z ((univ : Set ℝ) ×ˢ J) (x, t) := hZev.self_of_nhdsWithin hz
   have hΦat : ContDiffWithinAt ℝ ∞ Φ ((univ : Set ℝ) ×ˢ J) (x, t) := hΦev.self_of_nhdsWithin hz
   have hΦint : Φ (x, t) ∈ interior (extChartAt I (c.lift x t)).target :=
-    DifferentialGeometry.Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+    DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       (I := I) (c.lift x t)
       ((extChartAt I (c.lift x t)).map_source (mem_extChartAt_source (I := I) (c.lift x t)))
   have hR : ContDiffWithinAt ℝ ∞
@@ -820,8 +821,8 @@ theorem chartRep_Dx_contDiffWithinAt {D : RealTimeInterval} {g : ℝ → SmoothR
   exact hR.congr_of_eventuallyEq hev (hev.self_of_nhdsWithin hz)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem chartRep_Dt_contDiffWithinAt {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+theorem chartRep_Dt_contDiffWithinAt {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJreg : J ⊆ D.regular) (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
@@ -859,7 +860,7 @@ theorem chartRep_Dt_contDiffWithinAt {D : RealTimeInterval} {g : ℝ → SmoothR
   have hZat : ContDiffWithinAt ℝ ∞ Z ((univ : Set ℝ) ×ˢ J) (x, t) := hZev.self_of_nhdsWithin hz
   have hΦat : ContDiffWithinAt ℝ ∞ Φ ((univ : Set ℝ) ×ˢ J) (x, t) := hΦev.self_of_nhdsWithin hz
   have hΦint : Φ (x, t) ∈ interior (extChartAt I (c.lift x t)).target :=
-    DifferentialGeometry.Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+    DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       (I := I) (c.lift x t)
       ((extChartAt I (c.lift x t)).map_source (mem_extChartAt_source (I := I) (c.lift x t)))
   have hR : ContDiffWithinAt ℝ ∞
@@ -890,9 +891,9 @@ theorem chartRep_Dt_contDiffWithinAt {D : RealTimeInterval} {g : ℝ → SmoothR
 namespace CurveMap
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem Field.smoothOn_Dx {D : RealTimeInterval}
+theorem Field.smoothOn_Dx {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) :
@@ -929,9 +930,9 @@ theorem Field.smoothOn_Dx {D : RealTimeInterval}
   exact hcd'.congr_of_eventuallyEq hev (hev.self_of_nhdsWithin hp)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem Field.smoothOn_Dt {D : RealTimeInterval}
+theorem Field.smoothOn_Dt {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) :
@@ -968,9 +969,9 @@ theorem Field.smoothOn_Dt {D : RealTimeInterval}
   exact hcd'.congr_of_eventuallyEq hev (hev.self_of_nhdsWithin hp)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem Field.smoothOn_Ds {D : RealTimeInterval}
+theorem Field.smoothOn_Ds {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) :
@@ -984,9 +985,9 @@ theorem Field.smoothOn_Ds {D : RealTimeInterval}
     (c.Dx g V) (Field.smoothOn_Dx g hG hJ hJun c hc V hV)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem Field.smoothOn_curvatureVector {D : RealTimeInterval}
+theorem Field.smoothOn_curvatureVector {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J) :
     CurveMap.Field.SmoothOn (I := I) (c.curvatureVector g) J :=
@@ -994,9 +995,9 @@ theorem Field.smoothOn_curvatureVector {D : RealTimeInterval}
     (Field.smoothOn_unitTangent g hG hJ c hc hi)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem Field.smoothOn_curvatureSq {D : RealTimeInterval}
+theorem Field.smoothOn_curvatureSq {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J) :
     ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => c.curvatureSq g p.1 p.2) ((univ : Set ℝ) ×ˢ J) := by
@@ -1006,16 +1007,16 @@ theorem Field.smoothOn_curvatureSq {D : RealTimeInterval}
 
 end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
-variable [hBoundary : I.Boundaryless] {D : RealTimeInterval} {a b s u : ℝ}
+variable [hBoundary : I.Boundaryless] {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 include hBoundary
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

@@ -30,14 +30,14 @@ theorem rNext_lower_of_explicit {R q cMax rSupply : ℝ}
   · exact (min_le_right _ _).trans (div_le_div_of_nonneg_right (min_le_right _ _) hs)
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem scalar_lt_qall {Q : OrientedThreeStage.{u}} {h : Q.Metric} {B : ℝ}
-    (K : ClosedBirthPreparedClass pBase C Q h B) (y : Q.Carrier) :
+theorem scalar_lt_qall {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {h : Q.Metric} {B : ℝ}
+    (K : History.ClosedBirthPreparedClass pBase C Q h B) (y : Q.Carrier) :
     metricScalarAt h y < K.Qall :=
   (K.zero_bound _ (InitialIdentification.atZero Q h) y).trans_le (by rw [K.Qall_eq]; exact le_max_right _ _)
 
-theorem native_scalar_lt_radius {E B : ℝ} (L : PreparedSpatialState pBase C P g E B)
+theorem native_scalar_lt_radius {E B : ℝ} (L : History.PreparedSpatialState pBase C P g E B)
     (y : L.nativeStage.Carrier) : metricScalarAt L.nativeMetric y < (L.radius ^ 2)⁻¹ :=
   (scalar_lt_qall L.prepared y).trans_le L.threshold_le
 

@@ -62,13 +62,13 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+open Filter
 
-namespace DifferentialGeometry.GromovBoundary
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.BoundaryTopology
-open DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.HyperbolicGeometry
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -562,7 +562,7 @@ theorem tendsto_atTop_tc_of_convergesToBoundary {x : ℕ → HUpper n} {ξ : Bou
       exact h5
     exact (le_max_left B 1).trans h7.le
 
-theorem ConvergesToBoundary.of_bounded_dist {x y : ℕ → HUpper n} {ξ : BoundaryH n} {B : ℝ}
+theorem of_bounded_dist {x y : ℕ → HUpper n} {ξ : BoundaryH n} {B : ℝ}
     (hx : ConvergesToBoundary x ξ) (hB : ∀ m, dist (x m) (y m) ≤ B)
     (hy : Tendsto (fun m => dist basepointH (y m)) atTop atTop) :
     ConvergesToBoundary y ξ := by
@@ -646,4 +646,4 @@ theorem ConvergesToBoundary.of_bounded_dist {x y : ℕ → HUpper n} {ξ : Bound
   exact hsum.congr' (Filter.Eventually.of_forall fun m =>
     add_sub_cancel (radial (x m)) (radial (y m)))
 
-end DifferentialGeometry.GromovBoundary
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

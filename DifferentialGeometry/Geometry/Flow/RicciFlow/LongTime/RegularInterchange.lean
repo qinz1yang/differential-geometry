@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regular_iff_not_mem_eventTimes {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+theorem regular_iff_not_mem_eventTimes {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     (ht : 0 < (t : ℝ)) :
     H.time (H.activeStage t) < (t : ℝ) ↔ (t : ℝ) ∉ H.eventTimes := by
   constructor
@@ -34,7 +34,7 @@ theorem regular_iff_not_mem_eventTimes {H : ObservedHistory.{u}} {t : Icc (0 : �
       change H.time j.succ = (t : ℝ)
       rw [hj]; exact heq⟩
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem mem_eventTimes_slice_iff {s : RegularSlice F.observation}
     {t : Icc (0 : ℝ) (sliceTowerHistory s).horizon} (ht : 0 < (t : ℝ))

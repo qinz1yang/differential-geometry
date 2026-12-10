@@ -7,7 +7,6 @@ public section
 noncomputable section
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
@@ -19,18 +18,18 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_time_interval
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)
     (F : (Option ι → ℝ) → ℝ) (G : (Option ι → ℝ) → (Fin n → ℝ))
     {U : Set (Option ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hG : ContDiffOn ℝ ∞ G U)
-    (hU : IsOpen U) (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1))
+    (hU : IsOpen U) (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1))
     (hu0 : Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t0, u0))) ⊆ U) :
     ∃ R : ℝ, 0 < R ∧ ∃ Cα CB : ℝ≥0,
-      ∃ α : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R → TensorHs g 0 0 1,
-      ∃ B : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R →
-        PiLp 2 (fun _ : Fin n => TensorHs g 0 0 1),
+      ∃ α : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R → Tensor.SobolevScale.TensorHs g 0 0 1,
+      ∃ B : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R →
+        PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 1),
       LipschitzWith Cα (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R => α p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R => α p.1 p.2) ∧
       LipschitzWith CB (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R => B p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R => B p.1 p.2) ∧
       (∀ t ∈ Set.Icc (-R) R,
-        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R,
+        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R,
         Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t0 + t, u0 + u))) ⊆ U) ∧
       (∀ t ∈ Set.Icc (-R) R, ∀ u x,
         scalarH1ToContinuous g (α t u) x = F (fun i => match i with
@@ -46,10 +45,10 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_time_interval
     exists_vectorH1_time_composition_on_symmetric_time_interval g n G hG hU t0 u0 hu0
   let R := min r s
   have hR : 0 < R := lt_min hr hs
-  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R
-  let inclα : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r :=
+  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R
+  let inclα : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r :=
     fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_left r s)) u.2⟩
-  let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) s :=
+  let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) s :=
     fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_right r s)) u.2⟩
   refine ⟨R, hR, Cα, CB, fun t u => α t (inclα u), fun t u => B t (inclB u), ?_, ?_, ?_, ?_, ?_⟩
   · apply LipschitzWith.of_dist_le_mul
@@ -75,18 +74,18 @@ theorem exists_scalar_vectorH1_time_composition_on_closedBall
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)
     (F : (Option ι → ℝ) → ℝ) (G : (Option ι → ℝ) → (Fin n → ℝ))
     {U : Set (Option ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hG : ContDiffOn ℝ ∞ G U)
-    (hU : IsOpen U) (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1))
+    (hU : IsOpen U) (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1))
     (hu0 : Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t0, u0))) ⊆ U) :
     ∃ R : ℝ, 0 < R ∧ ∃ Cα CB : ℝ≥0,
-      ∃ α : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R → TensorHs g 0 0 1,
-      ∃ B : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R →
-        PiLp 2 (fun _ : Fin n => TensorHs g 0 0 1),
+      ∃ α : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R → Tensor.SobolevScale.TensorHs g 0 0 1,
+      ∃ B : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R →
+        PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 1),
       LipschitzWith Cα (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R => α p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R => α p.1 p.2) ∧
       LipschitzWith CB (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R => B p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R => B p.1 p.2) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) R,
-        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R,
+        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R,
         Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t0 + t, u0 + u))) ⊆ U) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) R, ∀ u x,
         scalarH1ToContinuous g (α t u) x = F (fun i => match i with
@@ -102,10 +101,10 @@ theorem exists_scalar_vectorH1_time_composition_on_closedBall
     exists_vectorH1_time_composition_on_closedBall g n G hG hU t0 u0 hu0
   let R := min r s
   have hR : 0 < R := lt_min hr hs
-  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R
-  let inclα : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r :=
+  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R
+  let inclα : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r :=
     fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_left r s)) u.2⟩
-  let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) s :=
+  let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) s :=
     fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_right r s)) u.2⟩
   refine ⟨R, hR, Cα, CB, fun t u => α t (inclα u), fun t u => B t (inclB u), ?_, ?_, ?_, ?_, ?_⟩
   · apply LipschitzWith.of_dist_le_mul

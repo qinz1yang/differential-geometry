@@ -9,11 +9,11 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem CarriesFundamentalGroupOnto.mono_of_isPathConnected
+theorem _root_.DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto.mono_of_isPathConnected
     {X : Type*} [TopologicalSpace X] {J C T : Set X}
-    (hJ : CarriesFundamentalGroupOnto J T) (hne : J.Nonempty)
+    (hJ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) (hne : J.Nonempty)
     (hJC : J ⊆ C) (hCT : C ⊆ T) (hC : IsPathConnected C) :
-    CarriesFundamentalGroupOnto C T := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto C T := by
   let _ : PathConnectedSpace C := isPathConnected_iff_pathConnectedSpace.mp hC
   obtain ⟨a, ha⟩ := hne
   refine ⟨hCT, fun hCT' b => ?_⟩
@@ -37,7 +37,7 @@ theorem CarriesFundamentalGroupOnto.mono_of_isPathConnected
 theorem IsTopologicalSolidTorus.not_exterior_compression_of_carrier
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {S J : Set M}
-    (hS : IsTopologicalSolidTorus S) (hJ : CarriesFundamentalGroupOnto J S)
+    (hS : IsTopologicalSolidTorus S) (hJ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J S)
     (hne : J.Nonempty)
     (R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite R.faces]
     (hR : IsCombinatorialManifoldWithBoundary 3 R) (hT : IsPLTorus (frontier R.space))
@@ -93,8 +93,8 @@ theorem annular_filling_carries_generators
     (hRP : R.space ⊆ P) (hreg : closure (interior R.space) = R.space)
     (hint : IsConnected (interior R.space)) (hfront : u '' frontier R.space = D ∪ F)
     (hRT : u '' R.space ⊆ Tp e) :
-    CarriesFundamentalGroupOnto (u '' R.space) (Tp e) ∧
-      CarriesFundamentalGroupOnto (u '' R.space) (Sp e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (u '' R.space) (Tp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (u '' R.space) (Sp e) ∧
       ∀ (d : ℕ) (B Bbd : Set M₂), IsPLCellOn d B Bbd → B ⊆ Sp e → ¬ u '' R.space ⊆ B := by
   have hRclosed : IsClosed R.space := (isPolyhedron_space R).isClosed
   have hFR : F ⊆ u '' R.space := by

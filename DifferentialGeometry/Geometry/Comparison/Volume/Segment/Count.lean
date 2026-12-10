@@ -13,11 +13,11 @@ noncomputable section
 open Set Function Bundle Manifold MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem sinh_le_mul_exp (x : ℝ) : Real.sinh x ≤ x * Real.exp x := by
   have ha : (0 : ℝ) < Real.exp x := Real.exp_pos x
@@ -37,44 +37,44 @@ theorem sinh_le_mul_exp (x : ℝ) : Real.sinh x ≤ x * Real.exp x := by
   nlinarith [key]
 
 theorem hyperbolicSn_le_mul_exp {q τ : ℝ} (hq : 0 ≤ q) :
-    hyperbolicSn q τ ≤ τ * Real.exp (q * τ) := by
+    HyperbolicModel.hyperbolicSn q τ ≤ τ * Real.exp (q * τ) := by
   by_cases hq0 : q = 0
-  · subst hq0; simp [hyperbolicSn]
+  · subst hq0; simp [HyperbolicModel.hyperbolicSn]
   · have hqpos : 0 < q := hq.lt_of_ne (Ne.symm hq0)
-    rw [hyperbolicSn, ite_eq_right hq0, div_le_iff₀ hqpos]
+    rw [HyperbolicModel.hyperbolicSn, ite_eq_right hq0, div_le_iff₀ hqpos]
     calc Real.sinh (q * τ) ≤ (q * τ) * Real.exp (q * τ) := sinh_le_mul_exp (q * τ)
       _ = τ * Real.exp (q * τ) * q := by ring
 
-theorem hyperbolicSn_ge_self {q τ : ℝ} (hq : 0 ≤ q) (hτ : 0 ≤ τ) : τ ≤ hyperbolicSn q τ := by
+theorem hyperbolicSn_ge_self {q τ : ℝ} (hq : 0 ≤ q) (hτ : 0 ≤ τ) : τ ≤ HyperbolicModel.hyperbolicSn q τ := by
   by_cases hq0 : q = 0
-  · subst hq0; simp [hyperbolicSn]
+  · subst hq0; simp [HyperbolicModel.hyperbolicSn]
   · have hqpos : 0 < q := hq.lt_of_ne (Ne.symm hq0)
-    rw [hyperbolicSn, ite_eq_right hq0, le_div_iff₀ hqpos]
+    rw [HyperbolicModel.hyperbolicSn, ite_eq_right hq0, le_div_iff₀ hqpos]
     calc τ * q = q * τ := by ring
       _ ≤ Real.sinh (q * τ) := Real.self_le_sinh_iff.mpr (mul_nonneg hq hτ)
 
 theorem hyperbolicDen_le {q τ : ℝ} (d : ℕ) (hq : 0 ≤ q) (hτ : 0 ≤ τ) :
-    hyperbolicDensity q d τ ≤ τ ^ d * Real.exp (q * (d : ℝ) * τ) := by
-  have h1 : hyperbolicSn q τ ≤ τ * Real.exp (q * τ) := hyperbolicSn_le_mul_exp hq
-  have h0 : 0 ≤ hyperbolicSn q τ := le_trans hτ (hyperbolicSn_ge_self hq hτ)
+    HyperbolicModel.hyperbolicDensity q d τ ≤ τ ^ d * Real.exp (q * (d : ℝ) * τ) := by
+  have h1 : HyperbolicModel.hyperbolicSn q τ ≤ τ * Real.exp (q * τ) := hyperbolicSn_le_mul_exp hq
+  have h0 : 0 ≤ HyperbolicModel.hyperbolicSn q τ := le_trans hτ (hyperbolicSn_ge_self hq hτ)
   have hexp : Real.exp (q * τ) ^ d = Real.exp (q * (d : ℝ) * τ) := by
     rw [← Real.exp_nat_mul]; congr 1; ring
-  calc hyperbolicDensity q d τ = hyperbolicSn q τ ^ d := rfl
+  calc HyperbolicModel.hyperbolicDensity q d τ = HyperbolicModel.hyperbolicSn q τ ^ d := rfl
     _ ≤ (τ * Real.exp (q * τ)) ^ d := pow_le_pow_left₀ h0 h1 d
     _ = τ ^ d * Real.exp (q * (d : ℝ) * τ) := by rw [mul_pow, hexp]
 
 theorem hyperbolicRadialVolume_le (d : ℕ) {q R : ℝ} (hq : 0 ≤ q) (hR : 0 ≤ R) :
-    hyperbolicRadialVolume q d R ≤ R ^ (d + 1) * Real.exp (q * (d : ℝ) * R) := by
+    Bishop.hyperbolicRadialVolume q d R ≤ R ^ (d + 1) * Real.exp (q * (d : ℝ) * R) := by
   have hqd : (0 : ℝ) ≤ q * (d : ℝ) := mul_nonneg hq (Nat.cast_nonneg d)
-  calc hyperbolicRadialVolume q d R
-      = ∫ τ in (0 : ℝ)..R, hyperbolicDensity q d τ := rfl
+  calc Bishop.hyperbolicRadialVolume q d R
+      = ∫ τ in (0 : ℝ)..R, HyperbolicModel.hyperbolicDensity q d τ := rfl
     _ ≤ ∫ _τ in (0 : ℝ)..R, R ^ d * Real.exp (q * (d : ℝ) * R) := by
         refine intervalIntegral.integral_mono_on hR
           ((hyperbolicDen_continuous q d).intervalIntegrable _ _)
           (continuous_const.intervalIntegrable _ _) ?_
         intro τ hτ
         have hτ0 : 0 ≤ τ := hτ.1
-        calc hyperbolicDensity q d τ ≤ τ ^ d * Real.exp (q * (d : ℝ) * τ) := hyperbolicDen_le d hq hτ0
+        calc HyperbolicModel.hyperbolicDensity q d τ ≤ τ ^ d * Real.exp (q * (d : ℝ) * τ) := hyperbolicDen_le d hq hτ0
           _ ≤ R ^ d * Real.exp (q * (d : ℝ) * R) :=
               mul_le_mul (pow_le_pow_left₀ hτ0 hτ.2 d)
                 (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hτ.2 hqd))
@@ -83,11 +83,11 @@ theorem hyperbolicRadialVolume_le (d : ℕ) {q R : ℝ} (hq : 0 ≤ q) (hR : 0 �
         rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul, ← mul_assoc, ← pow_succ']
 
 theorem hyperbolicRadialVolume_ge (d : ℕ) {q s : ℝ} (hq : 0 ≤ q) (hs : 0 < s) :
-    (s / 2) ^ (d + 1) ≤ hyperbolicRadialVolume q d s := by
+    (s / 2) ^ (d + 1) ≤ Bishop.hyperbolicRadialVolume q d s := by
   have hs2 : (0 : ℝ) ≤ s / 2 := by linarith
   have hss : s / 2 ≤ s := by linarith
-  have hlow_sub : (s / 2) * (s / 2) ^ d ≤ ∫ τ in (s / 2)..s, hyperbolicDensity q d τ := by
-    have hmono : ∫ _τ in (s / 2)..s, (s / 2) ^ d ≤ ∫ τ in (s / 2)..s, hyperbolicDensity q d τ := by
+  have hlow_sub : (s / 2) * (s / 2) ^ d ≤ ∫ τ in (s / 2)..s, HyperbolicModel.hyperbolicDensity q d τ := by
+    have hmono : ∫ _τ in (s / 2)..s, (s / 2) ^ d ≤ ∫ τ in (s / 2)..s, HyperbolicModel.hyperbolicDensity q d τ := by
       refine intervalIntegral.integral_mono_on hss
         (continuous_const.intervalIntegrable _ _)
         ((hyperbolicDen_continuous q d).intervalIntegrable _ _) ?_
@@ -95,37 +95,37 @@ theorem hyperbolicRadialVolume_ge (d : ℕ) {q s : ℝ} (hq : 0 ≤ q) (hs : 0 <
       exact pow_le_pow_left₀ hs2 (le_trans hτ.1 (hyperbolicSn_ge_self hq (le_trans hs2 hτ.1))) d
     rwa [intervalIntegral.integral_const, smul_eq_mul,
       show s - s / 2 = s / 2 from by ring] at hmono
-  have hnn : 0 ≤ ∫ τ in (0 : ℝ)..(s / 2), hyperbolicDensity q d τ :=
+  have hnn : 0 ≤ ∫ τ in (0 : ℝ)..(s / 2), HyperbolicModel.hyperbolicDensity q d τ :=
     intervalIntegral.integral_nonneg hs2
       (fun τ hτ => pow_nonneg (le_trans hτ.1 (hyperbolicSn_ge_self hq hτ.1)) d)
-  have hsplit : (∫ τ in (0 : ℝ)..(s / 2), hyperbolicDensity q d τ)
-        + ∫ τ in (s / 2)..s, hyperbolicDensity q d τ
-      = ∫ τ in (0 : ℝ)..s, hyperbolicDensity q d τ :=
+  have hsplit : (∫ τ in (0 : ℝ)..(s / 2), HyperbolicModel.hyperbolicDensity q d τ)
+        + ∫ τ in (s / 2)..s, HyperbolicModel.hyperbolicDensity q d τ
+      = ∫ τ in (0 : ℝ)..s, HyperbolicModel.hyperbolicDensity q d τ :=
     intervalIntegral.integral_add_adjacent_intervals
       ((hyperbolicDen_continuous q d).intervalIntegrable _ _)
       ((hyperbolicDen_continuous q d).intervalIntegrable _ _)
   calc (s / 2) ^ (d + 1) = (s / 2) * (s / 2) ^ d := by rw [pow_succ']
-    _ ≤ ∫ τ in (s / 2)..s, hyperbolicDensity q d τ := hlow_sub
-    _ ≤ (∫ τ in (0 : ℝ)..(s / 2), hyperbolicDensity q d τ)
-          + ∫ τ in (s / 2)..s, hyperbolicDensity q d τ := by linarith
-    _ = hyperbolicRadialVolume q d s := hsplit
+    _ ≤ ∫ τ in (s / 2)..s, HyperbolicModel.hyperbolicDensity q d τ := hlow_sub
+    _ ≤ (∫ τ in (0 : ℝ)..(s / 2), HyperbolicModel.hyperbolicDensity q d τ)
+          + ∫ τ in (s / 2)..s, HyperbolicModel.hyperbolicDensity q d τ := by linarith
+    _ = Bishop.hyperbolicRadialVolume q d s := hsplit
 
 theorem hyperbolicRadialVolume_ratio_le (d : ℕ) {q s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s)
     (hsR : s ≤ R) :
-    hyperbolicRadialVolume q d R ≤
-      Real.exp (q * (d : ℝ) * R) * (R / (s / 2)) ^ (d + 1) * hyperbolicRadialVolume q d s := by
+    Bishop.hyperbolicRadialVolume q d R ≤
+      Real.exp (q * (d : ℝ) * R) * (R / (s / 2)) ^ (d + 1) * Bishop.hyperbolicRadialVolume q d s := by
   have hub := hyperbolicRadialVolume_le d hq (hs.le.trans hsR)
   have hlb := hyperbolicRadialVolume_ge d hq hs
   have hs2 : (0 : ℝ) < s / 2 := by linarith
   have hRnn : 0 ≤ R := hs.le.trans hsR
   have hcoef : 0 ≤ Real.exp (q * (d : ℝ) * R) * (R / (s / 2)) ^ (d + 1) :=
     mul_nonneg (Real.exp_pos _).le (pow_nonneg (div_nonneg hRnn hs2.le) _)
-  calc hyperbolicRadialVolume q d R
+  calc Bishop.hyperbolicRadialVolume q d R
       ≤ R ^ (d + 1) * Real.exp (q * (d : ℝ) * R) := hub
     _ = Real.exp (q * (d : ℝ) * R) * (R / (s / 2)) ^ (d + 1) * (s / 2) ^ (d + 1) := by
         have hs2ne : (s / 2) ^ (d + 1) ≠ 0 := pow_ne_zero _ hs2.ne'
         rw [div_pow]; field_simp
-    _ ≤ Real.exp (q * (d : ℝ) * R) * (R / (s / 2)) ^ (d + 1) * hyperbolicRadialVolume q d s :=
+    _ ≤ Real.exp (q * (d : ℝ) * R) * (R / (s / 2)) ^ (d + 1) * Bishop.hyperbolicRadialVolume q d s :=
         mul_le_mul_of_nonneg_left hlb hcoef
 
 def segmentImult (n : ℕ) (q r0 m : ℝ) : ℕ :=
@@ -158,8 +158,8 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless]
@@ -241,7 +241,7 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {q r0 : ℝ} (hq : 0 ≤ q)
     (hRic : RicciBoundedBelow (I := I) g
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)))
@@ -296,10 +296,10 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
       calc r / 2 = (1 / 2 : ℝ) * r := by ring
         _ ≤ (4 * m + 2) * r :=
           mul_le_mul_of_nonneg_right (by linarith only [hm]) hr.le
-    have hvs_pos : 0 < hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) :=
-      hyperbolicRadialVolume_pos hq hs_pos
-    have hvR'_pos : 0 < hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r) :=
-      hyperbolicRadialVolume_pos hq hR'_pos
+    have hvs_pos : 0 < Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) :=
+      Bishop.hyperbolicRadialVolume_pos hq hs_pos
+    have hvR'_pos : 0 < Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r) :=
+      Bishop.hyperbolicRadialVolume_pos hq hR'_pos
     set μ := riemannianVolumeMeasure (I := I) (M := M) g with hμ
     have : μ.IsOpenPosMeasure :=
       riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
@@ -316,23 +316,23 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
         exact ENNReal.ofReal_pos.mpr hbigR_pos⟩
     have hbig_pos : 0 < μ big := hbig_open.measure_pos μ hbig_ne
     have hbig_fin : μ big ≠ ⊤ := by
-      rw [hbig]; exact (segmentBall_vol_fin (I := I) g hEnorm z).ne
+      rw [hbig]; exact (Polar.segmentBall_vol_fin (I := I) g hEnorm z).ne
     have hU_pos : 0 < (μ big).toReal := ENNReal.toReal_pos hbig_pos.ne' hbig_fin
     set L : ℝ :=
-      (μ big).toReal * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
-        / hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r) with hL
+      (μ big).toReal * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
+        / Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r) with hL
     have hL_pos : 0 < L := by
       rw [hL]; exact div_pos (mul_pos hU_pos hvs_pos) hvR'_pos
     have hfin_small : ∀ j ∈ J, μ (small j) ≠ ⊤ := by
       intro j hj
       rw [hsmall]
-      exact (segmentBall_vol_fin (I := I) g hEnorm (centers j)).ne
+      exact (Polar.segmentBall_vol_fin (I := I) g hEnorm (centers j)).ne
     have hrealJ : ∀ j ∈ J, (μ big).toReal
-        * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
-        ≤ hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
+        * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
+        ≤ Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
           * (μ (small j)).toReal := by
       intro j hj
-      have hrel := segmentBall_vol_rel (I := I) g hEnorm (centers j) hq hs_pos hsR' hRic
+      have hrel := Polar.segmentBall_vol_rel (I := I) g hEnorm (centers j) hq hs_pos hsR' hRic
       have hsub_big : big ⊆
           {y : M | riemannianEDist I (centers j) y < ENNReal.ofReal ((4 * m + 2) * r)} := by
         rw [hbig]
@@ -351,14 +351,14 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
           ≤ μ {y : M | riemannianEDist I (centers j) y < ENNReal.ofReal ((4 * m + 2) * r)} :=
         measure_mono hsub_big
       have hcomb :
-          μ big * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2))
-            ≤ ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r))
+          μ big * ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2))
+            ≤ ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r))
               * μ (small j) := by
-        calc μ big * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2))
+        calc μ big * ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2))
             ≤ μ {y : M | riemannianEDist I (centers j) y < ENNReal.ofReal ((4 * m + 2) * r)}
-                * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)) := by
+                * ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)) := by
               gcongr
-          _ ≤ ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r))
+          _ ≤ ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r))
                 * μ (small j) := by simp only [hsmall]; exact hrel
       have hreal := (ENNReal.toReal_le_toReal
         (ENNReal.mul_ne_top hbig_fin ENNReal.ofReal_ne_top)
@@ -370,11 +370,11 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
       intro j hj
       simp only [Measure.real]
       rw [hL, div_le_iff₀ hvR'_pos]
-      calc (μ big).toReal * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
-          ≤ hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
+      calc (μ big).toReal * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
+          ≤ Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
               * (μ (small j)).toReal := hrealJ j hj
         _ = (μ (small j)).toReal
-              * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r) := by ring
+              * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r) := by ring
     have hdisj : (↑J : Set α).PairwiseDisjoint small := by
       simp only [hsmall]
       exact edistBall_disj (I := I) (fun i _ j _ hij => hsep i j hij) hr.le
@@ -392,9 +392,9 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
     have hn1 : 1 ≤ Module.finrank ℝ E :=
       Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
     have hdn : Module.finrank ℝ E - 1 + 1 = Module.finrank ℝ E := Nat.sub_add_cancel hn1
-    have hratio : hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
+    have hratio : Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
         ≤ (segmentImult (Module.finrank ℝ E) q r0 m : ℝ)
-          * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := by
+          * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := by
       have hbase := hyperbolicRadialVolume_ratio_le (Module.finrank ℝ E - 1) hq hs_pos hsR'
       have hRs : (4 * m + 2) * r / (r / 2 / 2) = 16 * m + 8 := by
         field_simp; ring
@@ -419,32 +419,32 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
                 * (16 * m + 8) ^ Module.finrank ℝ E :=
               mul_le_mul_of_nonneg_right hexp_le (pow_nonneg (by linarith only [hm]) _)
           _ ≤ (segmentImult (Module.finrank ℝ E) q r0 m : ℝ) := le_segmentImult _ _ _ _
-      calc hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
+      calc Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
           ≤ Real.exp (q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * ((4 * m + 2) * r))
               * ((4 * m + 2) * r / (r / 2 / 2)) ^ (Module.finrank ℝ E - 1 + 1)
-              * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := hbase
+              * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := hbase
         _ ≤ (segmentImult (Module.finrank ℝ E) q r0 m : ℝ)
-              * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) :=
+              * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) :=
             mul_le_mul_of_nonneg_right hcoef_le hvs_pos.le
     have hcomparison : ∀ j ∈ J, μ.real big ≤
         (segmentImult (Module.finrank ℝ E) q r0 m : ℝ) * μ.real (small j) := by
       intro j hj
       have hcomp : (μ big).toReal ≤
           (segmentImult (Module.finrank ℝ E) q r0 m : ℝ) * (μ (small j)).toReal := by
-        have hstep : (μ big).toReal * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
+        have hstep : (μ big).toReal * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
             ≤ ((segmentImult (Module.finrank ℝ E) q r0 m : ℝ)
                 * (μ (small j)).toReal)
-              * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := by
-          calc (μ big).toReal * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
-              ≤ hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
+              * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := by
+          calc (μ big).toReal * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2)
+              ≤ Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
                   * (μ (small j)).toReal := hrealJ j hj
             _ ≤ ((segmentImult (Module.finrank ℝ E) q r0 m : ℝ)
-                  * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2))
+                  * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2))
                   * (μ (small j)).toReal :=
                 mul_le_mul_of_nonneg_right hratio ENNReal.toReal_nonneg
             _ = ((segmentImult (Module.finrank ℝ E) q r0 m : ℝ)
                   * (μ (small j)).toReal)
-                  * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := by ring
+                  * Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := by ring
         exact (mul_le_mul_iff_left₀ hvs_pos).mp hstep
       simpa only [Measure.real] using hcomp
     have hpos : ∀ j ∈ J, 0 < μ.real (small j) := by
@@ -454,4 +454,4 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
       (by positivity) hdisj hmeas hpos (fun j hj => hbig_fin) (fun i hi j hj => hsub j hj) hcomparison
     exact_mod_cast hpack
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment

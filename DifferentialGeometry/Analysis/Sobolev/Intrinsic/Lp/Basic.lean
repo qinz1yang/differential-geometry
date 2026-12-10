@@ -19,18 +19,17 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Function
 open scoped Manifold Topology ContDiff ENNReal NNReal Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
+
+
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 open DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
 private local instance : MeasurableSpace E := borel E
@@ -86,8 +85,8 @@ lemma inner_add_add
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     g.inner x (v + w) (v + w) =
       g.inner x v v + 2 * g.inner x v w + g.inner x w w := by
-  rw [IntrinsicLp.inner_add_left g x v w (v + w),
-    IntrinsicLp.inner_add_right g x v v w, IntrinsicLp.inner_add_right g x w v w]
+  rw [Intrinsic.Lp.inner_add_left g x v w (v + w),
+    Intrinsic.Lp.inner_add_right g x v v w, Intrinsic.Lp.inner_add_right g x w v w]
   have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
   rw [hsymm]; ring
 
@@ -96,11 +95,11 @@ lemma inner_smul_add_smul_add
     (g : SmoothRiemannianMetric I M) (x : M) (t : ℝ) (v w : TangentSpace I x) :
     g.inner x (t • v + w) (t • v + w) =
       t * t * g.inner x v v + 2 * t * g.inner x v w + g.inner x w w := by
-  rw [IntrinsicLp.inner_add_left g x (t • v) w (t • v + w),
-    IntrinsicLp.inner_add_right g x (t • v) (t • v) w,
-    IntrinsicLp.inner_add_right g x w (t • v) w]
-  rw [IntrinsicLp.inner_smul_left g x t v (t • v), IntrinsicLp.inner_smul_right g x v t v,
-    IntrinsicLp.inner_smul_left g x t v w, IntrinsicLp.inner_smul_right g x w t v]
+  rw [Intrinsic.Lp.inner_add_left g x (t • v) w (t • v + w),
+    Intrinsic.Lp.inner_add_right g x (t • v) (t • v) w,
+    Intrinsic.Lp.inner_add_right g x w (t • v) w]
+  rw [Intrinsic.Lp.inner_smul_left g x t v (t • v), Intrinsic.Lp.inner_smul_right g x v t v,
+    Intrinsic.Lp.inner_smul_left g x t v w, Intrinsic.Lp.inner_smul_right g x w t v]
   have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
   rw [hsymm]; ring
 
@@ -108,7 +107,7 @@ omit [Module.Finite ℝ E] in
 lemma sqrt_inner_neg_neg
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
     Real.sqrt (g.inner x (-v) (-v)) = Real.sqrt (g.inner x v v) := by
-  rw [IntrinsicLp.inner_neg_left g x v (-v), IntrinsicLp.inner_neg_right g x v v]
+  rw [Intrinsic.Lp.inner_neg_left g x v (-v), Intrinsic.Lp.inner_neg_right g x v v]
   simp
 
 def HasWeakRiemannianGradLp
@@ -195,7 +194,7 @@ theorem HasWeakRiemannianGradLp.zero
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (Y x) = 0
-      exact IntrinsicLp.inner_zero_left g x (Y x)
+      exact Intrinsic.Lp.inner_zero_left g x (Y x)
     rw [hcongr]
     exact aestronglyMeasurable_const
   · intro X _
@@ -204,7 +203,7 @@ theorem HasWeakRiemannianGradLp.zero
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (X x) = 0
-      exact IntrinsicLp.inner_zero_left g x (X x)
+      exact Intrinsic.Lp.inner_zero_left g x (X x)
     rw [h_LHS]
     rw [show (fun x : M => (0 : ℝ) * divergenceG (I := I) g X x) =
         (fun _ : M => (0 : ℝ)) from by funext x; simp]
@@ -222,7 +221,7 @@ theorem MemW1pIntrinsicLp.zero
       (fun _ : M => (0 : ℝ)) := by
     funext x
     change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-    rw [IntrinsicLp.inner_zero_left g x (0 : TangentSpace I x)]
+    rw [Intrinsic.Lp.inner_zero_left g x (0 : TangentSpace I x)]
     exact Real.sqrt_zero
   rw [hcongr]
   exact MemLp.zero
@@ -251,7 +250,7 @@ theorem HasWeakRiemannianGradLp.add
         (fun x : M => g.inner x (G x) (Y x) +
           g.inner x (G' x) (Y x)) := by
       funext x
-      exact IntrinsicLp.inner_add_left g x (G x) (G' x) (Y x)
+      exact Intrinsic.Lp.inner_add_left g x (G x) (G' x) (Y x)
     rw [hcongr]
     exact (h₁.1 Y).add (h₂.1 Y)
   · intro X hX
@@ -259,7 +258,7 @@ theorem HasWeakRiemannianGradLp.add
         g.inner x ((fun y : M => G y + G' y) x) (X x) =
           g.inner x (G x) (X x) + g.inner x (G' x) (X x) := by
       intro x
-      exact IntrinsicLp.inner_add_left g x (G x) (G' x) (X x)
+      exact Intrinsic.Lp.inner_add_left g x (G x) (G' x) (X x)
     rw [integral_congr_ae (Filter.Eventually.of_forall hpt)]
     have hX_norm_cont : Continuous (fun x : M =>
         Real.sqrt (g.inner x (X x) (X x))) :=
@@ -314,7 +313,7 @@ theorem HasWeakRiemannianGradLp.add
     rw [integral_add h_int_G h_int_G']
     rw [h₁.pairing_eq X hX, h₂.pairing_eq X hX]
     have h_div_cont : Continuous (divergenceG (I := I) g X) :=
-      (divergence_g_contMDiff (I := I) g X).continuous
+      (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g X).continuous
     have h_int_uX : Integrable (fun x : M => u x * divergenceG (I := I) g X x)
         (riemannianVolumeMeasure I M g) := by
       have hu_one : MemLp u 1 (riemannianVolumeMeasure I M g) :=
@@ -411,7 +410,7 @@ theorem HasWeakRiemannianGradLp.const_smul
         g.inner x ((fun y : M => c • G y) x) (Y x)) =
         (fun x : M => c * g.inner x (G x) (Y x)) := by
       funext x
-      exact IntrinsicLp.inner_smul_left g x c (G x) (Y x)
+      exact Intrinsic.Lp.inner_smul_left g x c (G x) (Y x)
     rw [hcongr]
     exact (h.1 Y).const_mul c
   · intro X hX
@@ -419,12 +418,12 @@ theorem HasWeakRiemannianGradLp.const_smul
         g.inner x ((fun y : M => c • G y) x) (X x) =
           c * g.inner x (G x) (X x) := by
       intro x
-      exact IntrinsicLp.inner_smul_left g x c (G x) (X x)
+      exact Intrinsic.Lp.inner_smul_left g x c (G x) (X x)
     rw [integral_congr_ae (Filter.Eventually.of_forall hpt)]
     rw [integral_const_mul c]
     rw [h.pairing_eq X hX]
     have h_div_cont : Continuous (divergenceG (I := I) g X) :=
-      (divergence_g_contMDiff (I := I) g X).continuous
+      (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g X).continuous
     have h_int_uX : Integrable (fun x : M => u x * divergenceG (I := I) g X x)
         (riemannianVolumeMeasure I M g) := by
       have hu_one : MemLp u 1 (riemannianVolumeMeasure I M g) :=
@@ -625,7 +624,7 @@ theorem w1pNormIntrinsicLp_zero
           (fun _ : M => (0 : ℝ)) := by
         funext x
         change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-        rw [IntrinsicLp.inner_zero_left g x (0 : TangentSpace I x)]
+        rw [Intrinsic.Lp.inner_zero_left g x (0 : TangentSpace I x)]
         exact Real.sqrt_zero
       rw [hcongr]
       exact eLpNorm_zero
@@ -862,8 +861,8 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
     intro x
     change g.inner x (G x) (φ x • σ x) - g.inner x (G' x) (φ x • σ x) =
         φ x * (g.inner x (G x) (σ x) - g.inner x (G' x) (σ x))
-    rw [IntrinsicLp.inner_smul_right g x (G x) (φ x) (σ x),
-      IntrinsicLp.inner_smul_right g x (G' x) (φ x) (σ x)]
+    rw [Intrinsic.Lp.inner_smul_right g x (G x) (φ x) (σ x),
+      Intrinsic.Lp.inner_smul_right g x (G' x) (φ x) (σ x)]
     ring
   rw [show (fun x : M => φ x •
       (g.inner x (G x) (σ x) - g.inner x (G' x) (σ x))) =
@@ -871,9 +870,9 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
     funext x; exact (hpt_eq x).symm]
   exact h_diff_eq
 
-end IntrinsicLp
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
 
 end

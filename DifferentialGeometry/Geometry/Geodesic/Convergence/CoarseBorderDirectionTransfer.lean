@@ -33,16 +33,16 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Metric
 
@@ -157,9 +157,9 @@ variable [RiemannianBundle (fun z : M' => TangentSpace I z)] [IsRiemannianManifo
   [IsContinuousRiemannianBundle E (fun z : M' => TangentSpace I z)]
 
 private theorem one_add_inner_le_of_finite_nearest_direction_aux (g : SmoothRiemannianMetric I M')
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     {p x y : M'} {A : Set M'} {k R : ℝ} (hk : 0 < k)
-    (hsec : ∀ z ∈ ball p R, SectionalBoundedBelowAt g z (-k ^ 2))
+    (hsec : ∀ z ∈ ball p R, Comparison.SectionalBoundedBelowAt g z (-k ^ 2))
     (ha : 0 < infDist x A) (hℓ : 0 < dist x y)
     (hR : dist x p + 2 * infDist x A + dist x y < R)
     {v w : TangentSpace I x}
@@ -169,15 +169,15 @@ private theorem one_add_inner_le_of_finite_nearest_direction_aux (g : SmoothRiem
       (infDist x A + dist x y - infDist y A) * (infDist x A + dist x y) /
         (infDist x A * dist x y) := by
   have : ProperSpace M' := Manifold.properSpace_of_isRiemannianManifold I
-  have hv' : v ∈ DifferentialGeometry.Geometry.Topology.minimizingDirectionsTo g hEnorm A x := by
+  have hv' : v ∈ DifferentialGeometry.Geometry.Comparison.Soul.minimizingDirectionsTo g hEnorm A x := by
     rw [ContMDiffRiemannianMetric.minimizingDirectionsTo_eq_setOf_expMap g hEnorm A x]
     exact hv
-  have hw' : w ∈ inwardMinimizingDirections (I := I) g hEnorm y x := by
+  have hw' : w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm y x := by
     refine (ContMDiffRiemannianMetric.mem_inwardMinimizingDirections_iff_expMap hEnorm).mpr
       ⟨hw.1, ?_⟩
     have h := hw.2
     rwa [infDist_singleton, mem_singleton_iff, dist_comm] at h
-  exact one_add_inner_le_of_nearest_direction g hEnorm hk hsec ha hℓ hR hv'.1 hv'.2 hw'.1
+  exact Comparison.Hinge.one_add_inner_le_of_nearest_direction g hEnorm hk hsec ha hℓ hR hv'.1 hv'.2 hw'.1
     (by rw [dist_comm]; exact hw'.2)
 
 end Bundle
@@ -191,13 +191,13 @@ theorem exists_mem_finiteMinimizingDirectionsTo_singleton_of_riemannianEDistOf
     change edist a b = riemannianEDistOf g a b
     rw [edist_dist, hmetric]⟩
   exact (@ContMDiffRiemannianMetric.finiteMinimizingDirectionsTo_nonempty_isCompact _ _ _ _ _ _ _ _
-    _ _ _ _ _ hRB hRM ⊤ _ g le_top (isMetricNorm_of_riemannianBundle g) _ isClosed_singleton
+    _ _ _ _ _ hRB hRM ⊤ _ g le_top (TensorInner.Tangent.isMetricNorm_of_riemannianBundle g) _ isClosed_singleton
     (singleton_nonempty y) x).1
 
 theorem one_add_inner_le_of_finite_nearest_direction (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {p x y : M'} {A : Set M'} {k R : ℝ} (hk : 0 < k)
-    (hsec : ∀ z ∈ ball p R, SectionalBoundedBelowAt g z (-k ^ 2))
+    (hsec : ∀ z ∈ ball p R, Comparison.SectionalBoundedBelowAt g z (-k ^ 2))
     (ha : 0 < infDist x A) (hℓ : 0 < dist x y)
     (hR : dist x p + 2 * infDist x A + dist x y < R)
     {v w : TangentSpace I x}
@@ -213,13 +213,13 @@ theorem one_add_inner_le_of_finite_nearest_direction (g : SmoothRiemannianMetric
   have hcont : IsContinuousRiemannianBundle E (fun z : M' => TangentSpace I z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   exact @one_add_inner_le_of_finite_nearest_direction_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ hRB hRM hcont
-    g (isMetricNorm_of_riemannianBundle g) _ _ _ _ _ _ hk hsec ha hℓ hR _ _ hv hw
+    g (TensorInner.Tangent.isMetricNorm_of_riemannianBundle g) _ _ _ _ _ _ hk hsec ha hℓ hR _ _ hv hw
 
 theorem inner_add_le_of_coarseBorder_outward (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {p x y : M'} {A : Set M'} {Δ τ k : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ) (hτs : τ < 1 / 400)
     (hk : 0 < k) (hkΔ : k * Δ ≤ 1 / 100)
-    (hsec : ∀ z ∈ ball p (1000 * Δ), SectionalBoundedBelowAt g z (-k ^ 2))
+    (hsec : ∀ z ∈ ball p (1000 * Δ), Comparison.SectionalBoundedBelowAt g z (-k ^ 2))
     (hxp : dist x p < 18 * Δ) (halo : 62 / 25 * Δ ≤ infDist x A) (haup : infDist x A ≤ 7 * Δ)
     (hy1 : |dist x y - infDist x A| ≤ 4 * (τ * Δ))
     (hy2 : |infDist y A - 2 * infDist x A| ≤ 7 * (τ * Δ))
@@ -310,7 +310,7 @@ theorem inner_add_le_of_axis_hinge [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     rwa [infDist_singleton, mem_singleton_iff] at h
   have hminB : dist x (G.expMap (⟨x, ℓ0 • w⟩ : TangentBundle I N)) = ℓ0 := by rw [hend]
   have hhinge : comparisonAngle r0 ℓ0 (dist P y) ≤ Real.arccos (G.inner x v w) := by
-    have h := DifferentialGeometry.Geometry.FiniteComparison.comparisonAngle_le_arccos_inner_finite
+    have h := DifferentialGeometry.Geometry.Comparison.FiniteMetric.comparisonAngle_le_arccos_inner_finite
       G hr1 hGnorm x v w hr0p hℓ0p hv.1 hw.1 hxP hminB hGsec
     convert h using 3
     · rfl
@@ -389,7 +389,7 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
       ∃ a ∈ A i ∩ ball (j i q) (190 * Δ), dist (Q i a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
     (hsec : ∀ i, letI : RiemannianBundle (fun x : M i => TangentSpace I x) :=
         ⟨(g i).toRiemannianMetric⟩
-      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt
+      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt
         (g i) z (-k ^ 2))
     (hhgt : ∀ h' : ℝ, h < h' → ∀ᶠ i in atTop, ∀ x ∈ ball q (100 * Δ),
       |(Q i (j i x)).snd - dist (Φ x).snd z₀| ≤ h' * Δ) :
@@ -710,7 +710,7 @@ theorem eventually_inverse_nearest_directions_pairwise_close [∀ i, CompleteSpa
       ∃ a ∈ A i ∩ ball (j i q) (190 * Δ), dist (Q i a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
     (hsec : ∀ i, letI : RiemannianBundle (fun x : M i => TangentSpace I x) :=
         ⟨(g i).toRiemannianMetric⟩
-      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt
+      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt
         (g i) z (-k ^ 2))
     (hhgt : ∀ h' : ℝ, h < h' → ∀ᶠ i in atTop, ∀ x ∈ ball q (100 * Δ),
       |(Q i (j i x)).snd - dist (Φ x).snd z₀| ≤ h' * Δ) :
@@ -775,7 +775,7 @@ theorem eventually_inverse_nearest_directions_close_radial_of_coarseBorder_heigh
       ∃ a ∈ A i ∩ ball (j i q) (190 * Δ), dist (Q i a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
     (hsec : ∀ i, letI : RiemannianBundle (fun x : M i => TangentSpace I x) :=
         ⟨(g i).toRiemannianMetric⟩
-      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt
+      ∀ z ∈ ball (j i q) (1000 * Δ), DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt
         (g i) z (-k ^ 2))
     (hcoord : TendstoUniformlyOn (fun i x => (Q i (j i x)).fst) (fun x => (Φ x).fst) atTop
       (closedBall q (100 * Δ))) :
@@ -793,4 +793,4 @@ theorem eventually_inverse_nearest_directions_close_radial_of_coarseBorder_heigh
 
 end Row
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

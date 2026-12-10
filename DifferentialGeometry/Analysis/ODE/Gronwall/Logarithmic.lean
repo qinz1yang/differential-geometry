@@ -148,7 +148,6 @@ end DifferentialGeometry.Analysis
 
 end
 
-open DifferentialGeometry.Analysis.ODE
 
 set_option autoImplicit false
 

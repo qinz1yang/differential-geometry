@@ -15,10 +15,10 @@ noncomputable section
 open Bundle Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
-open DifferentialGeometry.Analysis (coefficientRm04)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -137,7 +137,7 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
           (W h₀))) h₀ ∧
       deriv (fun h => g.inner (transverseShift g p ξ (t₀, h)) (transverseJacobi g p ξ (t₀, h))
           (W h)) h₀ =
-        DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g (transverseShift g p ξ (t₀, h₀))
+        DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g (transverseShift g p ξ (t₀, h₀))
           (transverseChartPos g p ξ (transverseShift g p ξ (t₀, h₀)) (t₀, h₀))
           (fderiv ℝ (transverseChartVel g p ξ (transverseShift g p ξ (t₀, h₀))) (t₀, h₀)
               ((1 : ℝ), (0 : ℝ)) +
@@ -160,7 +160,7 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
     (⟨σ h, W h⟩ : TangentBundle I M)).2 with hWq
   set jW : ℝ → ℝ := fun h => g.inner (σ h) (transverseJacobi g p ξ (t₀, h)) (W h) with hjW
   set e₁ : ℝ × ℝ := ((1 : ℝ), (0 : ℝ)) with he₁
-  set b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q with hb
+  set b := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q with hb
   set A1 : ℝ → ℝ := fun s => b (Pos (t₀, s)) (fderiv ℝ Pos (t₀, s) e₁) (Wq s) with hA1
   set A2 : ℝ → ℝ := fun s => b (Pos (t₀, s))
     (fderiv ℝ Vel (t₀, s) e₁ + raisedKoszulOp (b (Pos (t₀, s))) (fderiv ℝ b (Pos (t₀, s)))
@@ -195,7 +195,7 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
     have h1 := inner_eq_chartCoeffFinite g hh (transverseJacobi g p ξ (t₀, h)) (W h)
     have h2 := extChartAt_tangent_zero_snd_eq_mfderiv (I := I) q hh (W h)
     refine h1.trans ?_
-    exact congrArg₂ (fun X Y => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (σ h)) X Y) hJh.symm h2.symm
+    exact congrArg₂ (fun X Y => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q (σ h)) X Y) hJh.symm h2.symm
   obtain ⟨hjA₀, hA1₀, hA2₀⟩ := hpoint h₀ hG₀
   have hj₀ : HasDerivAt jW (A2 h₀) h₀ := hA1₀.congr_of_eventuallyEq hjA₀
   have hderiv : deriv jW =ᶠ[𝓝 h₀] A2 := by
@@ -293,4 +293,4 @@ theorem deriv_transverseJacobi_pairing_zero (hr : 2 ≤ r) (hdom : g.geodesicFlo
     exact neg_add_cancel _
   rw [hzero, map_zero, zero_apply]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

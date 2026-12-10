@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -46,8 +46,8 @@ private theorem terminalLine_of_exact_sequence [NeZero (Module.finrank ℝ E)]
     (hscaled : Tendsto (fun i => lam i *
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I) X L psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L psi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (hcomplete : MetricComplete (I := I) L) (hconnected : ConnectedSpace L.M) :
     ∃ gamma : ℝ → L.M, gamma 0 = L.basepoint ∧
@@ -61,7 +61,7 @@ private theorem terminalLine_of_exact_sequence [NeZero (Module.finrank ℝ E)]
 
 end ExactTransport
 
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance terminalLineFlowTopology : TopologicalSpace F.M := F.topology
 local instance terminalLineFlowCharted : ChartedSpace H F.M := F.charted
@@ -87,9 +87,9 @@ theorem exists_line_of_terminalCurvatureNormalizedFlowSeq_limit
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
       (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) L psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (hcomplete : MetricComplete (I := I) L) (hconnected : ConnectedSpace L.M) :
     ∃ gamma : ℝ → L.M, gamma 0 = L.basepoint ∧
@@ -108,7 +108,7 @@ theorem exists_line_of_terminalCurvatureNormalizedFlowSeq_limit
     intro v w
     have h := hK.nonnegativeCurvatureOperator 0 hzero y 1
       (fun _ => 1) (fun _ => v) (fun _ => w)
-    simpa only [Fin.sum_univ_one, one_mul, SolutionFamily.rm04,
+    simpa only [Fin.sum_univ_one, one_mul, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply, metricRm04StandardAt_apply, vec4] using h
   exact terminalLine_of_exact_sequence (F.S.metric 0) hcompleteSource hsecSource
     p x (fun i => Real.sqrt (F.S.scalar 0 (x i))) (fun i => Real.sqrt_pos.mpr (hQ i))
@@ -124,9 +124,9 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
       (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) L psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k =
       CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
@@ -143,7 +143,7 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
   have hC : C.domain = CanonicalMetricCompactness.canonicalSourceData Phi :=
     funext hcanonical
   have hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) Phi
+      Convergence.metricSourceConvergesOn (I := I) Phi
         (CanonicalMetricCompactness.canonicalSourceData Phi) K 2 := by
     intro K hKc
     have h := C.converges K hKc 2
@@ -169,7 +169,7 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
     have h := hK.nonnegativeCurvatureOperator 0 hzero y 1
         (fun _ => 1) (fun _ => v) (fun _ => w)
-    simpa only [Fin.sum_univ_one, one_mul, SolutionFamily.rm04,
+    simpa only [Fin.sum_univ_one, one_mul, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply, metricRm04StandardAt_apply, vec4] using h
   have hsec : ∀ q : L.M, metricRm04At (I := I) L.metric q ∈
       tensor04SectionalNonnegativeCone (I := I) (M := L.M) := by

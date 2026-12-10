@@ -9,8 +9,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -19,10 +17,9 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Manifold Topology ContDiff ENNReal
 
-open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -42,14 +39,14 @@ theorem movingShiBoundOn_restrictOpen
     [IsManifold I 1 U] [IsManifold I 2 U]
     (U₀ : Set M) (β ψ : ℝ) (Nord : ℕ) (KShi : ℝ) (V : Set U)
     (hV : ∀ x ∈ V, (x : M) ∈ U₀)
-    (hShi : MovingShiBoundOn (I := I) U₀ β ψ gSeq Nord KShi) :
-    MovingShiBoundOn (I := I) V β ψ
+    (hShi : Bounds.Ricci.MovingShiBoundOn (I := I) U₀ β ψ gSeq Nord KShi) :
+    Bounds.Ricci.MovingShiBoundOn (I := I) V β ψ
       (fun i t => (gSeq i t).restrictOpen (I := I) U) Nord KShi := by
   intro s hs i t ht x hx
-  rw [ricCovTower_normSq0S_restrictOpen (I := I) (gSeq i t) U s x]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricCovTower_normSq0S_restrictOpen (I := I) (gSeq i t) U s x]
   exact hShi s hs i t ht (x : M) (hV x hx)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi
 
 end

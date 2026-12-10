@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.CurveShortening.DerivativeEvolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.TensorDerivatives
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
 public section
 
 noncomputable section
@@ -11,25 +13,23 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-namespace CurveMap
+
 
 variable [CompleteSpace E] [SigmaCompactSpace M]
 
-variable {D : RealTimeInterval} {a b s u : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 theorem curvatureDerivative_evolution
-    (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) (x t : ℝ) (ht : t ∈ Icc s u) :
     let g := B.family.metric
     let T := c.unitTangent g
@@ -95,7 +95,7 @@ theorem curvatureDerivative_evolution
         2 * c.q B.family y t * (g t).inner (c.lift y t) (Hc y t) (Z y t) + S Z y t := by
     rw [c.Dt_curvatureVector B hsu hwindow hc y t ht]
     simp only [map_add, add_apply, map_smul, smul_apply, smul_eq_mul]
-    rw [inner_riemannVector_eq_rm04 B.family, rfs_csf_connection B t (hwindow ht)]
+    rw [inner_riemannVector_eq_rm04 B.family, RicciFlow.Extinction.CurveShortening.rfs_csf_connection B t (hwindow ht)]
     dsimp only [S]
     ring
   have hTV (y : ℝ) : (g t).inner (c.lift y t) (T y t) (V y t) = -c.curvatureSq g y t := by
@@ -169,13 +169,13 @@ theorem curvatureDerivative_evolution
     rw [hc.equation x t ht, hX, riemannVector_eq_riemannOp, riemannVector_eq_riemannOp, map_smul, smul_apply]
   have hP : connectionVariation B.family (Icc s u) t (c.lift x t) (c.X x t) (Hc x t) =
       c.speed g x t • connectionVariation B.family (Icc a b) t (c.lift x t) (T x t) (Hc x t) := by
-    rw [connectionVariation_congr_set B hsu hwindow t ht, hX,
-      (connectionVariation_tensor B t (hwindow ht) (c.lift x t)).2.2]
+    rw [RicciFlow.Extinction.CurveShortening.connectionVariation_congr_set B hsu hwindow t ht, hX,
+      (RicciFlow.Extinction.CurveShortening.connectionVariation_tensor B t (hwindow ht) (c.lift x t)).2.2]
   rw [hR, hP, ← smul_add, smul_smul, inv_mul_cancel₀ hvpos.ne', one_smul] at hcomm
   have hn := c.normSq_evolution B hsu hwindow hc.smooth hc.immersed V hV x t ht
   rw [hcomm] at hn
   simp only [map_sub, sub_apply, map_add, add_apply, map_smul, smul_apply, smul_eq_mul] at hn
-  rw [inner_riemannVector_eq_rm04 B.family, rfs_csf_connection B t (hwindow ht)] at hn
+  rw [inner_riemannVector_eq_rm04 B.family, RicciFlow.Extinction.CurveShortening.rfs_csf_connection B t (hwindow ht)] at hn
   have hvv : (g t).inner (c.lift x t) (V x t) (V x t) = c.normSq g V x t := rfl
   change _ = 2 * (_ + c.q B.family x t * (g t).inner (c.lift x t) (V x t) (V x t) +
     (_ + _) - _) - _ - _ at hn
@@ -290,12 +290,12 @@ private theorem curvatureDerivative_tensor_bounds_scalar
   linarith only [heuc, hamb, hpolyC, hc1', hc2']
 
 theorem curvatureDerivative_evolution_le_of_tensor_bounds
-    (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) (x t : ℝ) (ht : t ∈ Icc s u)
     (C Λ : ℝ) (hC : B.C ≤ C) (hΛ : 1 ≤ Λ) (hk : c.curvatureSq B.family.metric x t ≤ Λ)
-    (hDR : normSq0S (B.family.metric t) (c.lift x t) 5
+    (hDR : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (B.family.metric t) (c.lift x t) 5
       (totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2)
-    (hDDRic : normSq0S (B.family.metric t) (c.lift x t) 4
+    (hDDRic : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (B.family.metric t) (c.lift x t) 4
       (totalNabla0SFun 3 (B.family.connection t)
         (covStep (B.family.metric t) 2 (B.family.ricci t)) (c.lift x t)) ≤ C ^ 2) :
     let g := B.family.metric
@@ -314,16 +314,16 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
   let z := n (V x t)
   let w := n (W x t)
   have hC0 : 0 ≤ C := by
-    dsimp only [RicciBackground.C] at hC
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C] at hC
     linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hB0 : B.B₀ ≤ C := by
-    dsimp only [RicciBackground.C] at hC
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C] at hC
     linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hB1 : B.B₁ ≤ C := by
-    dsimp only [RicciBackground.C] at hC
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C] at hC
     linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hB2 : B.B₂ ≤ C := by
-    dsimp only [RicciBackground.C] at hC
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C] at hC
     linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hn (U : TangentSpace I p) : 0 ≤ n U := Real.sqrt_nonneg _
   have hnsq (U : TangentSpace I p) : n U ^ 2 = (g t).inner p U U :=
@@ -331,9 +331,9 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
   have hnT : n (T x t) = 1 := by
     dsimp only [n, p, T]
     rw [(tangent_curvature_geometry g c (Icc s u) hc.smooth hc.immersed x t ht).1, Real.sqrt_one]
-  have hbound (r : ℕ) (A : Tensor0SSpace r I p) (hA : normSq0S (g t) p r A ≤ C ^ 2)
+  have hbound (r : ℕ) (A : TensorField.Tensor0SSpace r I p) (hA : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) p r A ≤ C ^ 2)
       (U : Fin r → TangentSpace I p) : |A U| ≤ C * ∏ i, n (U i) :=
-    (abs_apply_le_sqrt_normSq_mul_prod (g t) p r A U).trans
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (g t) p r A U).trans
       (mul_le_mul_of_nonneg_right (Real.sqrt_le_iff.mpr ⟨hC0, hA⟩)
         (Finset.prod_nonneg (fun i _ => hn (U i))))
   have hRic (U Z : TangentSpace I p) : |G.ricciAt t p (vec2 U Z)| ≤ C * n U * n Z := by
@@ -421,8 +421,8 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
     have hh := c.normSq_nonneg g (c.normalCurvatureDerivative g) x t
     rw [c.normSq_normalCurvatureDerivative g (Icc s u) hc.smooth hc.immersed x t ht, hk2, hz2] at hh
     nlinarith only [hh]
-  have hP : |P| ≤ z * k := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (g t) p _ _
-  have hQ : |Q| ≤ w * k := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (g t) p _ _
+  have hP : |P| ≤ z * k := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (g t) p _ _
+  have hQ : |Q| ≤ w * k := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (g t) p _ _
   have hconn :
       G.rm04At t p (vec4 (Hc x t) (T x t) (Hc x t) (V x t)) -
         nablaRicci G t p (T x t) (Hc x t) (V x t) -
@@ -466,5 +466,5 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
     (G.ricciAt t p (vec2 (V x t) (V x t)))
     hC0 hΛ hk0 hz0 hkΛ hk4 hP hQ hρ hdρ hddρ hDS hconn hRV
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

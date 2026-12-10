@@ -12,20 +12,21 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem KdataRescaleT :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
-    ∀ (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-      (Ctime₀ : ℝ≥0) (Q T₀ tK : ℕ → ℝ) (p pF : ℕ → CutoffParameters)
+    ∀ (Ko : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
+      (Ctime₀ : ℝ≥0) (Q T₀ tK : ℕ → ℝ) (p pF : ℕ → Surgery.Topology.CutoffParameters)
       (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
-        GeometricCutoffRecord (Ko n).toHistory i (p n))
+        Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (p n))
       (a₀ : ℕ → ℝ),
-      (∀ n i, GeometricCutoffRecord (Ko n).toHistory i (pF n)) →
+      (∀ n i, Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (pF n)) →
       (∀ n, 0 < a₀ n) →
-      (∀ n x, InFixedHamiltonIveyRegion ((Ko n).initialMetric 0) (a₀ n) x ∧
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((Ko n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((Ko n).initialMetric 0) x) →
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
@@ -36,7 +37,7 @@ theorem KdataRescaleT :
       (∀ n (j : Fin (Ko n).eventCount),
         ((Ko n).toHistory.event j).incoming.DerivativeBoundBefore Ctime₀ (Q n)
           (min ((Ko n).time j.succ) (tK n))) →
-      (∀ n x, InFixedHamiltonIveyRegion (((Ko n).rescale (c n) (hc n)).initialMetric 0)
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion (((Ko n).rescale (c n) (hc n)).initialMetric 0)
           (a₀ n / c n) x ∧
         -3 / (a₀ n / c n) ≤
           metricScalarAt (((Ko n).rescale (c n) (hc n)).initialMetric 0) x) ∧
@@ -71,4 +72,4 @@ theorem KdataRescaleT :
       (le_max_left _ _) i,
     fun n => (Ko n).eventSlabsDerivT_rescale (hc n) (hslabK n)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

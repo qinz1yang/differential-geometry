@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem LateCutFamily.exists_eventual_collar_localization
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
@@ -40,12 +40,12 @@ theorem LateCutFamily.exists_eventual_collar_localization
           (B.collar a).toFun (y, halfZero) ∈ B.component a ∧
           riemannianEDistOf (L.metric j C i) p ((B.collar a).toFun (y, halfZero)) <
             ENNReal.ofReal 11 ∧
-          curvatureRadius (L.metric j C i) p ≤ ENNReal.ofReal 13 ∧
-          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j C i) p →
+          DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius (L.metric j C i) p ≤ ENNReal.ofReal 13 ∧
+          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius (L.metric j C i) p →
             r < 13 ∧ riemannianBallOf (L.metric j C i) p r ⊆
               (B.collar a).toFun '' {x : CuspHalfSpace | x.2.val 0 < 25} := by
   obtain ⟨N, hN⟩ := L.alternatives (1 / 10000) (by norm_num) (by
-    dsimp only [Geometry.Riemannian.euclideanThreeUnitBallVolume]
+    dsimp only [DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume]
     nlinarith [Real.pi_gt_three])
   refine ⟨N, ?_⟩
   intro j hj C i hi p hp
@@ -67,14 +67,14 @@ theorem LateCutFamily.exists_eventual_collar_localization
       exact le_of_lt hq)⟩
 
 theorem LateCutFamily.exists_eventual_nearBoundary_derivative_bound
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices) :
     ∃ A : ℝ, 0 < A ∧ ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
         distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ≤
           ENNReal.ofReal 10 →
-      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j C i) p →
+      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius (L.metric j C i) p →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (L.metric j C i) p r,
         DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm
           (L.metric j C i) k q ≤ A * (r ^ (k + 2))⁻¹ := by
@@ -102,14 +102,14 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem LateCutFamily.hT2_shape {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LateCutFamily.hT2_shape {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
@@ -117,34 +117,34 @@ theorem LateCutFamily.hT2_shape {P : OrientedThreeStage.{u}} {g : P.Metric}
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
       ∃ p' : (slices j).stage.Carrier,
-        (curvatureRadius (L.metric j c i) p ≠ ⊤ →
+        (CurvatureRadius.curvatureRadius (L.metric j c i) p ≠ ⊤ →
           ∃ z ∈ connectedComponent p',
             ¬ SectionalBoundedBelowAt (slices j).normalizedMetric z 0) ∧
         ∀ r : ℝ, 0 < r → r ≤ 9 →
-          (ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
+          (ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p →
             ∀ q ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               SectionalBoundedBelowAt (slices j).normalizedMetric q (-(r ^ 2)⁻¹)) ∧
           (∀ w : ℝ, 0 < w →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (slices j).normalizedMetric p' r) ∧
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p r →
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (slices j).normalizedMetric p' r) ∧
           (∀ k : ℕ, ∀ q ∈ riemannianBallOf (L.metric j c i) p r,
             ∃ q' ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               curvatureDerivativeNorm (L.metric j c i) k q =
                 curvatureDerivativeNorm (slices j).normalizedMetric k q') :=
   LongTime.LateCutFamily.normalized_interior_scale L (collarNegativePlane K)
 
-theorem late_derivative_tests_of_flow {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem late_derivative_tests_of_flow {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
-    (hT3 : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
+    (hT3 : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
       ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
         ∀ p : ((L.decomposition j c).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
-          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r → r < b)
+          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p →
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p r → r < b)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
@@ -152,7 +152,7 @@ theorem late_derivative_tests_of_flow {P : OrientedThreeStage.{u}} {g : P.Metric
           ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
         (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹) :
     L.hasEventualDerivativeBounds :=
@@ -170,7 +170,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow.LongTime Set
 open scoped Manifold ContDiff ENNReal
 
@@ -178,7 +178,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hasEventualDerivativeBounds_of_normalized_curvature_derivative_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hasEventualDerivativeBounds_of_normalized_curvature_derivative_bound {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -195,7 +195,7 @@ theorem hasEventualDerivativeBounds_of_normalized_curvature_derivative_bound {P 
           ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
         (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹) :
     L.hasEventualDerivativeBounds := by

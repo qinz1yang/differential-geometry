@@ -6,23 +6,21 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelLoca
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem localGap_of_canonical_cutoff {η₁ : ℝ} (hη : 0 < η₁) (hη' : η₁ < 1 / 11) :
@@ -32,20 +30,20 @@ theorem localGap_of_canonical_cutoff {η₁ : ℝ} (hη : 0 < η₁) (hη' : η�
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n, 0 < δ₀ n ∧ δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
       {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0},
       DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling.{u} η₁ ≤ C1₁ → DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling.{u} η₁ ≤ C2₁ →
         DifferentialGeometry.RicciFlow.LongTime.spatialWitnessTimeCeiling.{u} η₁ ≤ Ctime₁ →
     (AntitoneOn q.neckRadius (Ici 0)) →
     (Tendsto q.delta atTop (𝓝 0)) →
     ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q),
-    (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+    (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
-        GeometricCutoffRecord (F.tower.history k).toHistory i p,
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
       (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((rs i hi).static b)) ∧
       ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
         (rs i hi).delta = (records k i).delta ∧
@@ -57,25 +55,25 @@ theorem localGap_of_canonical_cutoff {η₁ : ℝ} (hη : 0 < η₁) (hη' : η�
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z)) →
     (DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime₀) →
     ∀ {a₀ : ℝ}, 0 < a₀ →
-    (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+    (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
     ∃ Tmin : ℕ → ℝ, ∀ {T₀ Qt : ℕ → ℝ}, (∀ n, Tmin n ≤ T₀ n) →
     windowNoncollapsingTransfer F q ε C1 C2 Ctime a₀ T₀ Qt η₁ C1₁ C2₁ Ctime₁ →
     eventSlabNoncollapsing F q ε C1 C2 Ctime a₀ T₀ Qt η₁ C1₁ C2₁ Ctime₁ →
     windowMetricComparison F q ε C1 C2 Ctime a₀ T₀ Qt Cb η₁ C1₁ C2₁ Ctime₁ →
-    localCanonicalCutoffSupplyWithSpatialCeilings F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
-  obtain ⟨hCtHN, hCs, hG9⟩ := RetainedCoreHistory.spatialWitnessCeiling_spec.{u} hη hη'
+    LongTime.LocalCanonicalCutoffSupply.localCanonicalCutoffSupplyWithSpatialCeilings F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
+  obtain ⟨hCtHN, hCs, hG9⟩ := Surgery.Topology.RetainedCoreHistory.spatialWitnessCeiling_spec.{u} hη hη'
   generalize DifferentialGeometry.RicciFlow.LongTime.spatialWitnessTimeCeiling.{u} η₁ = CtHN at hCtHN hG9 ⊢
   generalize DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling.{u} η₁ = Cs at hCs hG9 ⊢
   refine ⟨hCtHN, hCs, fun Ctime₀ => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCbb, hζb, hδb, hRnb, hm₀b, hmain⟩ := hG9 Ctime₀
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCbb, hζb, hδb, hRnb, hm₀b, ?_⟩
   intro P g F q ε C1 C2 Ctime C1₁ C2₁ Ctime₁ hC1 hC2 hCt hanti hδq records hP5L hTD a₀ ha₀ hHI
-  refine ⟨Classical.choose (diagonalPack_nom (H := F.tower.history) records Cb Rn ζ δ₀ m₀
+  refine ⟨Classical.choose (LongTime.diagonalPack_nom (H := F.tower.history) records Cb Rn ζ δ₀ m₀
     hCbb (fun n => (hζb n).1) (fun n => (hδb n).1) ha₀ (fun _ => 0) hP5L hδq hanti),
     fun {T₀ Qt} hT₀' hJ11F8 hJ15F8 hOpenF8J => ?_⟩
   obtain ⟨Phi, hPhi, hphi⟩ :=
-    Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
+    Surgery.Topology.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -85,7 +83,7 @@ theorem localGap_of_canonical_cutoff {η₁ : ℝ} (hη : 0 < η₁) (hη' : η�
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
   obtain ⟨p, recordsK, hcan, hδo, hacco, hrado, hordo, -, hJ8, -, -, -⟩ :=
-    Classical.choose_spec (diagonalPack_nom (H := F.tower.history) records
+    Classical.choose_spec (LongTime.diagonalPack_nom (H := F.tower.history) records
       Cb Rn ζ δ₀ m₀ hCbb
       (fun n => (hζb n).1) (fun n => (hδb n).1) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
   have hδ : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
@@ -141,12 +139,12 @@ theorem localGap_of_canonical_cutoff {η₁ : ℝ} (hη : 0 < η₁) (hη' : η�
     hroom hball hdistσ hfin hlt
     p recordsK hcan hδ hacc hrad hord hJ8 hJ6
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale (hc n) (records (ind n)) ha₀ (hHI (ind n))
   have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
       ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, 1 ≤ a ∧
-        InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage v) v) a x := by
+        Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage v) v) a x := by
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
@@ -189,7 +187,7 @@ theorem localGap_of_canonical_cutoff {η₁ : ℝ} (hη : 0 < η₁) (hη' : η�
         (fun _ ht0 htK => DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
-    hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
+    hCWS, ⟨κd, hκd, LongTime.hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
-end ObservedHistory
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

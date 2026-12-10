@@ -11,6 +11,8 @@ public import DifferentialGeometry.Topology.Connected.Union
 public import Mathlib.Algebra.Group.Int.TypeTags
 public import Mathlib.Algebra.Order.Star.Int
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -23,7 +25,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 
 abbrev filledBlockFactor : Bool → Type
@@ -371,7 +373,7 @@ end ProductFibredPiece
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 theorem leftPiece_seam (B : SeifertBlock W d) (m : Fin d.fillingCount) :
     B.presentation.leftPiece (B.seam m) = B.piece (some m) := by
@@ -421,4 +423,4 @@ theorem isGoodBlock_of_fillingCount_eq_one (B : SeifertBlock W d) (hd : d.fillin
 
 end SeifertBlock
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

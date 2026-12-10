@@ -34,19 +34,16 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v uE uH
 
@@ -64,7 +61,7 @@ theorem exists_zero_splitting_cover_of_aligned_metric (hE : Module.finrank ℝ E
       letI := m
       ∀ (N C : M → Type v) [mN : ∀ i, MetricSpace (N i)] [∀ i, ProperSpace (N i)]
         [mC : ∀ i, MetricSpace (C i)] [∀ i, ProperSpace (C i)]
-        (n₀ : ∀ i, N i) (o : ∀ i, C i), (∀ i, RadialConeData (o i)) →
+        (n₀ : ∀ i, N i) (o : ∀ i, C i), (∀ i, DifferentialGeometry.Geometry.Metric.RadialConeData (o i)) →
       ∀ (δ : M → ℝ) (η : M → M → ℝ) (r ρ : M → ℝ), Continuous ρ →
       ∀ (hρpos : ∀ p, 0 < ρ p) {T U : ℝ} (hT : 0 < T), 20 * Λ' ≤ T → T ≤ U →
       ∀ (hlower : ∀ p, T * ρ p ≤ r p), (∀ p, r p ≤ U * ρ p) →
@@ -81,10 +78,10 @@ theorem exists_zero_splitting_cover_of_aligned_metric (hE : Module.finrank ℝ E
               Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
               ∀ s t, dist (f s) (f t) = dist x y * dist s t) ∧
             (∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-              R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox (N i) (C i)
+              R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (N i) (C i)
                 ((mN i).rescale R⁻¹ (inv_pos.mpr hR)) (mC i) (n₀ i) (o i) δ₁)) ∧
             δ i < δ' ∧
-            Nonempty (@KleinerLottApprox M (C i)
+            Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox M (C i)
               (m.rescale (r i)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos i)).trans_le (hlower i))))
               (mC i) i (o i) (δ i)) ∧
             ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (η i)
@@ -99,11 +96,11 @@ theorem exists_zero_splitting_cover_of_aligned_metric (hE : Module.finrank ℝ E
             ⋃ i ∈ J, ball i (r i / 10) ∧
           (∀ i ∈ J, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
             ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-              ∃ (z : Z) (F : @KleinerLottApprox M
+              ∃ (z : Z) (F : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox M
                 (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
                 (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) inferInstance
                 q (WithLp.toLp 2 (0, z)) (β 1)),
-                ∀ x : M, (@KleinerLottApprox.toFun M
+                ∀ x : M, (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.toFun M
                   (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
                   (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) inferInstance
                   q (WithLp.toLp 2 (0, z)) (β 1) F x).fst = WithLp.toLp 2
@@ -147,7 +144,7 @@ theorem exists_zero_splitting_cover_with_cutoffs (hE : Module.finrank ℝ E = 3)
         SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * (r p)⁻¹ ^ 2))) →
       ∀ (N C : M → Type v) [mN : ∀ i, MetricSpace (N i)] [∀ i, ProperSpace (N i)]
         [mC : ∀ i, MetricSpace (C i)] [∀ i, ProperSpace (C i)]
-        (n₀ : ∀ i, N i) (o : ∀ i, C i), (∀ i, RadialConeData (o i)) →
+        (n₀ : ∀ i, N i) (o : ∀ i, C i), (∀ i, DifferentialGeometry.Geometry.Metric.RadialConeData (o i)) →
       ∀ (δ : M → ℝ) (η : M → M → ℝ) (O : M → Set M) {e : ℝ}, e < 1 / 40 →
       ∃ J : Set M, J.Finite ∧ J.PairwiseDisjoint (fun i => ball i (r i)) ∧
         (∀ i ∈ J, (ball i (r i) ∩
@@ -160,10 +157,10 @@ theorem exists_zero_splitting_cover_with_cutoffs (hE : Module.finrank ℝ E = 3)
               Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
               ∀ s t, dist (f s) (f t) = dist x y * dist s t) ∧
             (∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-              R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox (N i) (C i)
+              R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (N i) (C i)
                 ((mN i).rescale R⁻¹ (inv_pos.mpr hR)) (mC i) (n₀ i) (o i) δ₁)) ∧
             δ i < δ' ∧
-            Nonempty (@KleinerLottApprox M (C i)
+            Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox M (C i)
               (m.rescale (r i)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos i)).trans_le (hlower i))))
               (mC i) i (o i) (δ i)) ∧
             ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (η i)
@@ -188,11 +185,11 @@ theorem exists_zero_splitting_cover_with_cutoffs (hE : Module.finrank ℝ E = 3)
             ⋃ i ∈ J, ball i (r i / 10) ∧
           (∀ i ∈ J, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
             ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-              ∃ (z : Z) (F : @KleinerLottApprox M
+              ∃ (z : Z) (F : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox M
                 (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
                 (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) inferInstance
                 q (WithLp.toLp 2 (0, z)) (β 1)),
-                ∀ x : M, (@KleinerLottApprox.toFun M
+                ∀ x : M, (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.toFun M
                   (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
                   (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) inferInstance
                   q (WithLp.toLp 2 (0, z)) (β 1) F x).fst = WithLp.toLp 2

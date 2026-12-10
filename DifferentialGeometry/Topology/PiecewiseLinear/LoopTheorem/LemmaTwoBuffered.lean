@@ -448,8 +448,8 @@ theorem exists_isPLHomeomorphOn_boundaryLoop_of_isPLSphere_boundaryComponent
       hB hBBdM D q hq hDB hdisj heq.symm S.basepoint S.normalSubgroup hN
   let r : Path S.basepoint (γ 0) := PathConnectedSpace.somePath _ _
   refine ⟨g, γ, r, hg, hgmap, hpre, htrace, hrange, ?_⟩
-  have hclass := FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong r ⟨γ, rfl⟩
-  change ¬conjugacyClassMeets (FreeLoop.conjugacyClass γ S.basepoint) S.normalSubgroup at havoid
+  have hclass := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong r ⟨γ, rfl⟩
+  change ¬conjugacyClassMeets (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ S.basepoint) S.normalSubgroup at havoid
   rwa [hclass] at havoid
 
 open Classical in

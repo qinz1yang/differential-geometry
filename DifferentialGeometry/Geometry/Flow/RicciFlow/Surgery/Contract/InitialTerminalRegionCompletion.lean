@@ -17,7 +17,8 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialTerminalRegion
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.InitialTerminalRegion
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (R : InitialTerminalRegion D ε Λ)
@@ -98,11 +99,11 @@ theorem exists_terminalCorePresentation_of_isEmpty_boundary
     rw [heq]
     exact isConnected_connectedComponent
   have hinterior (c) :
-      let _ := subsetChartedSpace (core c) (hopen c)
+      let _ := DifferentialGeometry.Topology.ThreeManifold.Surgery.subsetChartedSpace (core c) (hopen c)
       (Subtype.val : core c → D.slab.terminalRegularOpen) ''
         (𝓡∂ 3).interior (core c) = interior (core c) := by
-    let _ := subsetChartedSpace (core c) (hopen c)
-    have hb := subset_boundary_eq_empty (core c) (hopen c)
+    let _ := DifferentialGeometry.Topology.ThreeManifold.Surgery.subsetChartedSpace (core c) (hopen c)
+    have hb := DifferentialGeometry.Topology.ThreeManifold.Surgery.subset_boundary_eq_empty (core c) (hopen c)
     have hi : (𝓡∂ 3).interior (core c) = (univ : Set (core c)) := by
       simpa only [hb, union_empty] using
         (ModelWithCorners.interior_union_boundary_eq_univ (I := 𝓡∂ 3) (M := core c))
@@ -122,12 +123,12 @@ theorem exists_terminalCorePresentation_of_isEmpty_boundary
       core_isCompact := hcompact
       core_isConnected := hconnected
       core_empty := hempty
-      coreCharts := fun c _ => subsetChartedSpace (core c) (hopen c)
-      core_smooth := fun c _ => subsetIsManifold (core c) (hopen c)
-      core_induced := fun c _ => subset_inclusion_isSmoothEmbedding (core c) (hopen c)
+      coreCharts := fun c _ => DifferentialGeometry.Topology.ThreeManifold.Surgery.subsetChartedSpace (core c) (hopen c)
+      core_smooth := fun c _ => DifferentialGeometry.Topology.ThreeManifold.Surgery.subsetIsManifold (core c) (hopen c)
+      core_induced := fun c _ => DifferentialGeometry.Topology.ThreeManifold.Surgery.subset_inclusion_isSmoothEmbedding (core c) (hopen c)
       core_interior_eq := fun c _ => hinterior c
       core_boundary_eq := fun c hc => by
-        rw [subset_boundary_eq_empty (core c) (hopen c), image_empty, hfrontier c hc]
+        rw [DifferentialGeometry.Topology.ThreeManifold.Surgery.subset_boundary_eq_empty (core c) (hopen c), image_empty, hfrontier c hc]
       component_iff_meets_low := R.component_iff_meets_low
       low_mem_interior_core := fun c hc x hx _ => by
         rw [(hopen c).interior_eq, hcomp c hc]
@@ -155,7 +156,7 @@ theorem exists_terminalCorePresentation_of_isEmpty_boundary
       horn_spatial_neck := fun _ e => isEmptyElim e }
   exact ⟨P, rfl, rfl, hcore, fun _ => inferInstance⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialTerminalRegion
+end DifferentialGeometry.RicciFlow.Surgery.Contract.InitialTerminalRegion
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -165,7 +166,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 private theorem exists_initialTerminalRegion_of_component_regions
     (D : OneStepIncoming.{u}) {ε r δ : ℝ}
@@ -174,7 +175,7 @@ private theorem exists_initialTerminalRegion_of_component_regions
     (hnoncompact : ∀ y : D.slab.terminalRegularOpen,
       metricScalarAt D.terminal.metric y ≤ (r ^ 2)⁻¹ →
       ¬ IsCompact (connectedComponent y) →
-      ∃ B : ℝ, (r ^ 2)⁻¹ < B ∧ ∃ S : SmoothSphericalRegion D.stage,
+      ∃ B : ℝ, (r ^ 2)⁻¹ < B ∧ ∃ S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage,
         ∃ (F : TerminalNeckFrontier D S ε)
           (v : S.Boundary → D.slab.terminalRegularOpen)
           (neck : ∀ b, Geometry.Neck.SpatialNeck D.terminal.metric δ (v b)),
@@ -201,7 +202,7 @@ private theorem exists_initialTerminalRegion_of_component_regions
         ConnectedComponents.mk x = c.1 ∧ metricScalarAt D.terminal.metric x ≤ (r ^ 2)⁻¹ := c.2
   choose rep hrep_component hrep_low using hrep
   have hcore (c : {c // c ∈ component}) :
-      ∃ (S : SmoothSphericalRegion D.stage)
+      ∃ (S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage)
         (ht : S.region ⊆ D.slab.terminalRegularRegion) (B : ℝ), 1 ≤ B ∧
         (∀ x : S.region,
           ConnectedComponents.mk (⟨x.1, ht x.2⟩ : D.slab.terminalRegularOpen) = c.1) ∧
@@ -211,7 +212,7 @@ private theorem exists_initialTerminalRegion_of_component_regions
           (v : S.Boundary → D.slab.terminalRegularOpen)
           (neck : ∀ b, Geometry.Neck.SpatialNeck D.terminal.metric δ (v b)),
           (∀ b, F.chart b = (neck b).cylindricalChart ∧ |F.level b| ≤ 3) ∧
-        ∀ (b : S.Boundary) (z : Sphere 2),
+        ∀ (b : S.Boundary) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
           metricScalarAt D.terminal.metric ⟨(S.sphere b z).1, ht (S.sphere b z).2⟩ ≤
             B * (r ^ 2)⁻¹ := by
     by_cases hc : IsCompact (connectedComponent (rep c))
@@ -247,7 +248,7 @@ private theorem exists_initialTerminalRegion_of_component_regions
         rw [hxy']
         exact (ConnectedComponents.coe_eq_coe'.mpr hy).trans (hrep_component c)
       · intro x hx _
-        apply SmoothSphericalRegion.interiorImage_subset_interior S
+        apply DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion.interiorImage_subset_interior S
         rw [hinterior]
         exact ⟨x, ConnectedComponents.coe_eq_coe'.mp (hx.trans (hrep_component c).symm), rfl⟩
     · obtain ⟨B, hB, S, F, v, neck, hpreserved, hregion, hlow, hscalar⟩ :=

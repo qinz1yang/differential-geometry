@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -32,7 +32,7 @@ noncomputable def ricciUpperBoundReactAt
   let trA := metricTracePair0SAt (I := I) g A
   let Ric := trA • metricTensorField (I := I) g x - A
   let sc := metricTracePair0SAt (I := I) g Ric
-  inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x -
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x -
     sc • Ric - Analysis.Parabolic.ricciReaction3At (I := I) (M := M) g Ric
 
 theorem ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
@@ -96,7 +96,7 @@ theorem ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
     (vec2 (I := I) (basis 0) (basis 0)) = _
   dsimp only [ricciUpperBoundReactAt]
   rw [hrecover]
-  simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply]
+  simp only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply]
   rw [hnorm, htrace, hreaction, hmetric, hdiag 0 0]
   norm_num [Analysis.Parabolic.ricciNorm3, Analysis.Parabolic.ricciScal3, Analysis.Parabolic.ricciPresReact, Analysis.Parabolic.ricciSq3,
     Analysis.Parabolic.standardRmOfRic3, ricciDiag3, delta3, Fin.sum_univ_three,
@@ -132,20 +132,20 @@ theorem ricciUpperBoundReactAt_eq_neg_shiftNAt
   rw [hshift]
   let trA : Real := metricTracePair0SAt (I := I) g A
   let Ric : Tensor02At (I := I) (M := M) x := trA • metricTensorField (I := I) g x - A
-  let P : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-    inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x
-  let Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+  let P : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x
+  let Q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
     metricTracePair0SAt (I := I) g Ric • Ric
-  let R : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+  let R : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
     ricciReaction3At (I := I) (M := M) g Ric
-  let Y : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x := P - Q
+  let Y : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x := P - Q
   calc
     (P - Q - R) (vec2 (I := I) v v)
         = (P - Q) (vec2 (I := I) v v) - R (vec2 (I := I) v v) :=
-          Tensor0SSpace.sub_apply 2 x (P - Q) R (vec2 (I := I) v v)
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 2 x (P - Q) R (vec2 (I := I) v v)
     _ = (P (vec2 (I := I) v v) - Q (vec2 (I := I) v v)) - R (vec2 (I := I) v v) := by
           rw [show (P - Q) (vec2 (I := I) v v) = P (vec2 (I := I) v v) - Q (vec2 (I := I) v v) from
-            Tensor0SSpace.sub_apply 2 x P Q (vec2 (I := I) v v)]
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 2 x P Q (vec2 (I := I) v v)]
     _ = -(R (vec2 (I := I) v v) - (P (vec2 (I := I) v v) - Q (vec2 (I := I) v v))) := by
           ring
     _ = -(R (vec2 (I := I) v v) - ((2 : Real) * (1 / 2)) * (P (vec2 (I := I) v v) - Q (vec2

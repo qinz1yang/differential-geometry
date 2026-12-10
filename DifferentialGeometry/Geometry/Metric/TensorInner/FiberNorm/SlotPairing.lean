@@ -12,19 +12,18 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
 public section
 
 open DifferentialGeometry.Analysis.InnerProductSpace
-open DifferentialGeometry.TensorMetric
-  (coframeS coframeS_apply fiberNormSqComponent riemannianFiberNormSq
-    riemannianFiberNormSq_eq_sum_component_sq_of_basis tensorInnerPointwise
-    tensorInnerPointwise_eq_sum_componentS_mul)
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq tensorInnerPointwise_eq_sum_componentS_mul)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise)
+open DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+open DifferentialGeometry.Geometry.Metric.OrthonormalFrame
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,7 +36,7 @@ variable
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.TensorMetric.multilinear_slot_pairing_le
+theorem multilinear_slot_pairing_le
     (g₀ : SmoothRiemannianMetric I M) (x : M) {r : ℕ} (j : Fin r)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
     (hadj : ∀ a b : TangentSpace I x, g₀.inner x (Λ a) b = g₀.inner x a (Λ b))
@@ -265,11 +264,11 @@ private theorem inner_slotAt_le
     · rw [Function.update_of_ne hkj, hcoe a k hkj]
       simp [z, hkj]
   simpa only [harg, hkval, Function.update_idem] using
-    (TensorMetric.multilinear_slot_pairing_le (I := I) (M := M) g₀ x j Λ hadj hbound e horth Wm z)
+    (FiberNorm.multilinear_slot_pairing_le (I := I) (M := M) g₀ x j Λ hadj hbound e horth Wm z)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.TensorMetric.tensorInnerPointwise_slot_insert_le
+theorem tensorInnerPointwise_slot_insert_le
     (g₀ : SmoothRiemannianMetric I M) (r : ℕ) (j : Fin r) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
     (hadj : ∀ a b : TangentSpace I x, g₀.inner x (Λ a) b = g₀.inner x a (Λ b))
@@ -285,7 +284,7 @@ theorem _root_.DifferentialGeometry.TensorMetric.tensorInnerPointwise_slot_inser
       ≤ κ * tensorInnerPointwise g₀ 0 r x
           (TensorRSSpace.toModel W) (TensorRSSpace.toModel W) := by
   obtain ⟨n, e, bse, hn, hbse, horth, _, _, _⟩ :=
-    TensorMetric.exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    OrthonormalFrame.exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   change n = Module.finrank ℝ E at hn
   subst n
   exact inner_slotAt_le (I := I) (M := M) g₀ r j x Λ hadj hbound W e bse hbse horth
@@ -309,7 +308,7 @@ theorem multilinear_firstSlot_pairing_le
           Wm (Fin.cons (e a) (fun k => e (J' k))) ^ 2 := by
   classical
   simpa only [Fin.update_cons_zero] using
-    TensorMetric.multilinear_slot_pairing_le (I := I) (M := M) g₀ x 0 Λ hadj hbound e horth Wm
+    FiberNorm.multilinear_slot_pairing_le (I := I) (M := M) g₀ x 0 Λ hadj hbound e horth Wm
       (Fin.cons (0 : TangentSpace I x) (fun k => e (J' k)))
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
@@ -329,7 +328,7 @@ theorem exists_orthoFrame_basis_E (g : SmoothRiemannianMetric I M) (x : M) :
       (∀ a b : Fin (Module.finrank ℝ E),
         g.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) := by
   obtain ⟨n, e, bse, hn, hbse, horth, _, _, _⟩ :=
-    TensorMetric.exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
+    OrthonormalFrame.exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
   change n = Module.finrank ℝ E at hn
   subst n
   exact ⟨e, bse, hbse, horth⟩
@@ -869,6 +868,6 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.riemannianFiberNormSq_slotIn
         sum_fixed_slot (n := Module.finrank ℝ E) (s := s) k
           (fun i => g.inner x (A (e i)) (A (e i)))
 
-end DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
 end

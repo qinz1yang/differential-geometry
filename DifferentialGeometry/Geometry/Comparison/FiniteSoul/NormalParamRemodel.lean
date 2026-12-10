@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Set Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Equiv
 
@@ -187,4 +187,4 @@ theorem contMDiff_remodelEquiv {n : ℕ∞ω} [FiberBundle F V] [VectorBundle �
     L.symm (L (trivializationAt F V z.proj ⟨x.proj, x.snd⟩).2)
   rw [ContinuousLinearEquiv.symm_apply_apply]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

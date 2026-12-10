@@ -18,8 +18,7 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval
 
 theorem CuspIncompressibility.morrey_regular_collision_isothermal_height_difference_with_contact
@@ -44,7 +43,7 @@ theorem CuspIncompressibility.morrey_regular_collision_isothermal_height_differe
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧
@@ -142,8 +141,7 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
 theorem CuspIncompressibility.morrey_regular_collision_augmented_height_difference_with_contact
@@ -168,7 +166,7 @@ theorem CuspIncompressibility.morrey_regular_collision_augmented_height_differen
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧
@@ -266,8 +264,7 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
 private theorem small_ball_pair_coefficient_data
@@ -312,7 +309,7 @@ theorem CuspIncompressibility.morrey_regular_collision_bounded_gauge_with_contac
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧
@@ -436,8 +433,7 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
 theorem CuspIncompressibility.morrey_regular_collision_weak_inverse_gauge_with_contact
@@ -462,7 +458,7 @@ theorem CuspIncompressibility.morrey_regular_collision_weak_inverse_gauge_with_c
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧

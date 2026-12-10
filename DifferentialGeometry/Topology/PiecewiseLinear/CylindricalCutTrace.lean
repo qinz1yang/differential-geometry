@@ -194,7 +194,7 @@ theorem IsCylindricalDiagram.inter_cut_frontier_nonempty_of_carrier
     {S K : Set (EuclideanSpace ℝ (Fin 3))}
     (hf : IsCylindricalDiagram f P S) (hP : IsPLBall 2 P)
     (hends : ∀ x ∈ P, f (x, 0) = f (x, 1)) (hK : IsCompact K) (hne : K.Nonempty)
-    (hgen : CarriesFundamentalGroupOnto K S) :
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K S) :
     (K ∩ frontier (f '' (P ×ˢ Icc (0 : ℝ) (1 / 2)))).Nonempty := by
   classical
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
@@ -205,7 +205,7 @@ theorem IsCylindricalDiagram.inter_cut_frontier_nonempty_of_carrier
   have hu := isPLHomeomorphInto_id_of_isPolyhedron hSpoly
   have htor : IsTopologicalSolidTorus (id '' S) := by
     simpa only [image_id] using hf.isTopologicalSolidTorus_of_eq_ends hP hends
-  have hgen' : CarriesFundamentalGroupOnto K (id '' S) := by
+  have hgen' : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K (id '' S) := by
     simpa only [image_id] using hgen
   obtain ⟨x, hxK, hxD⟩ := hu.inter_nonempty_cylindrical_meridian_of_carrier hP hf
     Subset.rfl htor hK hne hgen'
@@ -310,7 +310,7 @@ theorem IsCylindricalDiagram.exists_innermost_cut_disk_of_carrier
     (hf : IsCylindricalDiagram f D.space M.space)
     (hends : ∀ x ∈ D.space, f (x, 0) = f (x, 1))
     {K : Set (EuclideanSpace ℝ (Fin 3))} (hK : IsCompact K) (hne : K.Nonempty)
-    (hKS : K ⊆ interior M.space) (hgen : CarriesFundamentalGroupOnto K M.space)
+    (hKS : K ⊆ interior M.space) (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K M.space)
     {ι : Type*} [Finite ι] {J : ι → Set (EuclideanSpace ℝ (Fin 3))}
     (hJ : ∀ i, IsPLSphere 1 (J i))
     (hdisj : Pairwise fun i j => Disjoint (J i) (J j))

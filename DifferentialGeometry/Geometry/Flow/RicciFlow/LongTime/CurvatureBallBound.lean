@@ -15,23 +15,22 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem slice_canonical {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, (Hp.parameters.neckRadius v ^ 2)⁻¹ <
         metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x →
-      Nonempty (Geometry.Neck.SpatialCanonicalWitness (s.history.stageMetric (s.history.activeStage v) v)
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (s.history.stageMetric (s.history.activeStage v) v)
         Hp.epsilon Hp.C1 Hp.C2 x) := by
   have hv0 : (0 : ℝ) ≤ v := v.2.1
   have hvs : (v : ℝ) ≤ s.time := v.2.2
@@ -52,11 +51,11 @@ theorem slice_canonical {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
+    refine (EventData.ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
   exact stageMetric_transport hst' hm'
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
-      Nonempty (Geometry.Neck.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
     (fun x hx => by
       obtain ⟨W, -⟩ := Hp.canonical v hv0 x hx
       exact ⟨W⟩)
@@ -74,16 +73,15 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem canonical_prefix_core {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
@@ -94,7 +92,7 @@ theorem canonical_prefix_core {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
         metricScalarAt ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage
           (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
           (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v)) x →
-      Nonempty (Geometry.Neck.SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
         ((sliceTowerHistory s).activeStage
           (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
         (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
@@ -108,7 +106,7 @@ theorem canonical_prefix_core {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
     N.restrict_sliceMetric cut v
   exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
-      Nonempty (Geometry.Neck.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
     (slice_canonical Hp s v)
 
 theorem canonical_prefix {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
@@ -118,7 +116,7 @@ theorem canonical_prefix {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery 
       (Hp.parameters.neckRadius v ^ 2)⁻¹ <
         metricScalarAt ((sliceTowerHistory s).stageMetric
           ((sliceTowerHistory s).activeStage v) v) x →
-      Nonempty (Geometry.Neck.SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
         ((sliceTowerHistory s).activeStage v) v) Hp.epsilon Hp.C1 Hp.C2 x) := by
   obtain ⟨v1, h0, h1⟩ := v
   exact canonical_prefix_core Hp s ⟨v1, h0, hvs⟩
@@ -162,7 +160,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -170,7 +168,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem rm_ball_bound {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) {C : ℝ}
@@ -203,7 +201,7 @@ theorem rm_ball_bound {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g
     (by linarith) hNM hx q hq'
   exact hCrm s v hvs q (2 * Hp.C2 * Mb) (by nlinarith [Hp.C2_ge_one]) hlt.le
 
-theorem window_event (H : ObservedHistory.{u}) {a₂ u : Icc (0 : ℝ) H.horizon}
+theorem window_event (H : EventData.ObservedHistory.{u}) {a₂ u : Icc (0 : ℝ) H.horizon}
     (i : Fin H.eventCount) (hf : H.activeStage a₂ ≤ i.castSucc) (hl : i.succ ≤ H.activeStage u) :
     (a₂ : ℝ) < H.time i.succ ∧ H.time i.succ ≤ (u : ℝ) := by
   refine ⟨?_, (H.time_strictMono.monotone hl).trans (H.activeStage_time_le u)⟩

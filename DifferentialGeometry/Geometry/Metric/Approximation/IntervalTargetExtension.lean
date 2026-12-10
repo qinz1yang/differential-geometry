@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X : Type*} [MetricSpace X] {p : X} {C L s : ℝ}
 
@@ -62,4 +62,4 @@ def enlargeIntervalTarget (hC : 0 ≤ C)
     (hCL : C ≤ L) (hLC : L ≤ C + s) (hs : s < 1 / 4) (x : X) :
     ((f.enlargeIntervalTarget hC hCL hLC hs).toFun x : ℝ) = (f.toFun x : ℝ) := rfl
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

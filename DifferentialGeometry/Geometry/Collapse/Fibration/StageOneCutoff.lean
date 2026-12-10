@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,32 +21,32 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Blocks
 
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
 
-def blockVectorCLM (t : κ) : BlockSpace V →L[ℝ] V t :=
+def blockVectorCLM (t : κ) : DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] V t :=
   (WithLp.fstL 2 ℝ (V t) ℝ).comp (PiLp.proj 2 (fun i => WithLp 2 (V i × ℝ)) t)
 
-def blockMarkerCLM (t : κ) : BlockSpace V →L[ℝ] ℝ :=
+def blockMarkerCLM (t : κ) : DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] ℝ :=
   (WithLp.sndL 2 ℝ (V t) ℝ).comp (PiLp.proj 2 (fun i => WithLp 2 (V i × ℝ)) t)
 
 omit [Fintype κ] in
-theorem blockVectorCLM_apply (t : κ) (y : BlockSpace V) : blockVectorCLM t y = (y t).fst := rfl
+theorem blockVectorCLM_apply (t : κ) (y : DifferentialGeometry.Geometry.Metric.BlockSpace V) : blockVectorCLM t y = (y t).fst := rfl
 
 omit [Fintype κ] in
-theorem blockMarkerCLM_apply (t : κ) (y : BlockSpace V) : blockMarkerCLM t y = (y t).snd := rfl
+theorem blockMarkerCLM_apply (t : κ) (y : DifferentialGeometry.Geometry.Metric.BlockSpace V) : blockMarkerCLM t y = (y t).snd := rfl
 
-theorem norm_blockVectorCLM_le (t : κ) : ‖(blockVectorCLM t : BlockSpace V →L[ℝ] V t)‖ ≤ 1 :=
+theorem norm_blockVectorCLM_le (t : κ) : ‖(blockVectorCLM t : DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] V t)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => by
     rw [one_mul, blockVectorCLM_apply]
     exact (WithLp.norm_fst_le (x := y t)).trans (PiLp.norm_apply_le y t)
 
-theorem norm_blockMarkerCLM_le (t : κ) : ‖(blockMarkerCLM t : BlockSpace V →L[ℝ] ℝ)‖ ≤ 1 :=
+theorem norm_blockMarkerCLM_le (t : κ) : ‖(blockMarkerCLM t : DifferentialGeometry.Geometry.Metric.BlockSpace V →L[ℝ] ℝ)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => by
     rw [one_mul, blockMarkerCLM_apply]
     exact (WithLp.norm_snd_le (x := y t)).trans (PiLp.norm_apply_le y t)
@@ -98,13 +98,13 @@ local instance instMetricCS
 def gafCircleVector
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.circle.finite_centres.toFinset) :
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
   blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl j)
 
 def gafCircleMarker
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.circle.finite_centres.toFinset) :
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
   blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl j)
 
 theorem stageOne_sourceCutoff

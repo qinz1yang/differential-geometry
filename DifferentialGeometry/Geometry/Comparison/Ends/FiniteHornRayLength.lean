@@ -9,18 +9,18 @@ public import DifferentialGeometry.Topology.MetricSpace.RadialSet
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.subendRadialLevelSharpness_of_forall_rayLength_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    {H : Geometry.Neck.FiniteHorn g} {rho : ℕ → ℝ} {i₀ : ℕ}
+theorem subendRadialLevelSharpness_of_forall_rayLength_le {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    {H : Comparison.Ends.FiniteHorn g} {rho : ℕ → ℝ} {i₀ : ℕ}
     (hrays : ∀ i, i₀ ≤ i → ∀ x ∈ H.subend i,
       ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x)
     (hlen : ∀ i, i₀ ≤ i → ∀ a : Geometry.EndRay H.endpoint, a.point a.length ∈ H.subend i →
@@ -35,15 +35,15 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.subendRadialLevelSharpness_of_
   change dist (x : UniformSpace.Completion W) H.endpoint ≤ rho i
   rwa [← ha]
 
-private def _root_.DifferentialGeometry.Geometry.Neck.endRayToRay {E : UniformSpace.Completion W} (a : Geometry.EndRay E) :
+private def endRayToRay {E : UniformSpace.Completion W} (a : Geometry.EndRay E) :
     DifferentialGeometry.Topology.Ray E where
   length := a.length
   length_pos := a.length_pos
   point := fun s => (a.point s : UniformSpace.Completion W)
   radial := a.radial
 
-omit [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.length_eq_of_ray_point_eq_endRay {E : UniformSpace.Completion W}
+omit [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] in
+private theorem length_eq_of_ray_point_eq_endRay {E : UniformSpace.Completion W}
     {a : DifferentialGeometry.Topology.Ray E} {b : Geometry.EndRay E}
     (h : a.point a.length = (b.point b.length : UniformSpace.Completion W)) :
     a.length = b.length := by
@@ -51,8 +51,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.length_eq_of_ray_point
   have hb := b.radial b.length ⟨b.length_pos, le_rfl⟩
   rw [h] at ha
   exact ha.symm.trans hb
-theorem _root_.DifferentialGeometry.Geometry.Neck.subend_subset_closedBall_iff_forall_rayLength_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    {H : Geometry.Neck.FiniteHorn g} {i : ℕ} {r : ℝ}
+theorem subend_subset_closedBall_iff_forall_rayLength_le {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    {H : Comparison.Ends.FiniteHorn g} {i : ℕ} {r : ℝ}
     (hrays : ∀ x ∈ H.subend i, ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x) :
     H.subend i ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint ≤ r} ↔
       ∀ a : Geometry.EndRay H.endpoint, a.point a.length ∈ H.subend i → a.length ≤ r := by
@@ -88,4 +88,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.subend_subset_closedBall_iff_f
       (S := (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i) hrays').2 hR
     exact hL ⟨x, hx, rfl⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison.Ends

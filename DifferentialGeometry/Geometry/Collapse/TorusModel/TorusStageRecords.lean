@@ -16,16 +16,15 @@ noncomputable section
 
 section MoveTorusStageCloud
 
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open Set Function Metric Bundle DifferentialGeometry.Analysis.Calculus.Cutoff
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Cloud
 
@@ -54,16 +53,15 @@ end MoveTorusStageCloud
 
 section MoveTorusStageSlot
 
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open Set Function Metric Bundle DifferentialGeometry.Analysis.Calculus.Cutoff
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Slot
 
@@ -93,8 +91,7 @@ end MoveTorusStageSlot
 
 section MoveChainCentreRecords
 
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open Set Function Metric Bundle DifferentialGeometry.Analysis.Calculus.Cutoff
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -102,8 +99,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

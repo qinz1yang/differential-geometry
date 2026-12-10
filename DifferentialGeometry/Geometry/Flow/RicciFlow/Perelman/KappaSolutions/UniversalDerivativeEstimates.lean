@@ -19,9 +19,8 @@ section UniversalPrecompactness
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -29,50 +28,50 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
-variable (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+variable (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 def universalNormalizedSeq
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
-    {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) (kappa i) (X i))
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (kappa i) (X i))
     {t : ℕ → ℝ} (ht : ∀ i, t i ≤ 0) (p : ∀ i, (X i).M) :
-    PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) where
-  D := ancientTimeInterval
+    PointedFlowSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) where
+  D := DifferentialGeometry.Geometry.Neck.ancientTimeInterval
   term := fun i => universalNormalizedFlow (X i) (hX i) (ht i) (p i)
 
 theorem exists_universal_precompactness
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
-    {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) (kappa i) (X i))
-    (hnotround : ∀ i, ¬ IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) (X i))
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (kappa i) (X i))
+    (hnotround : ∀ i, ¬ IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X i))
     {t : ℕ → ℝ} (ht : ∀ i, t i ≤ 0) (p : ∀ i, (X i).M) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ),
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) (universalNormalizedSeq X hX ht p)
-        (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi,
-        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant L ∧
-        PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
-        KLim (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant L ∧
+      ∃ Phi : PointedCGHMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (universalNormalizedSeq X hX ht p)
+        (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi,
+        IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant L ∧
+        PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) L 1 ∧
+        KLim (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant L ∧
         (∀ s : ℝ, s ≤ 0 →
-          ∃ C : MetricConvergenceData (I := Topology.Manifold.ThreeSpaceModel)
+          ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
             (Phi.atTime (X := universalNormalizedSeq X hX ht p) (L := L) s),
-            ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-              (I := Topology.Manifold.ThreeSpaceModel)
+            ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
+              (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
               (Phi.atTime (X := universalNormalizedSeq X hX ht p) (L := L) s) k) ∧
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
-            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
+            Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
               (fun s => L.S.metric s)
               (fun s => ((universalNormalizedSeq X hX ht p).term (phi i)).S.metric s)
               (Phi.map i) K (Icc a b) order ε)) ∧
         ((∀ i, NoncompactSpace (X i).M) → NoncompactSpace L.M) := by
-  have hnorm (i : ℕ) : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant
+  have hnorm (i : ℕ) : IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant
       ((universalNormalizedSeq X hX ht p).term i) :=
     universalNormalizedFlow_isAncientKappaSolution_universal (X i) (hX i)
       (hnotround i) (ht i) (p i)
-  have hbase (i : ℕ) : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel)
+  have hbase (i : ℕ) : PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((universalNormalizedSeq X hX ht p).term i) 1 :=
     universalNormalizedFlow_scalarAtBase (X i) (hX i) (ht i) (p i)
   obtain ⟨L, phi, hphi, Phi, hKL, hbaseL, hconv, hcmp, hanc⟩ :=
@@ -88,9 +87,8 @@ section UniversalDerivativeEstimates
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u
@@ -102,23 +100,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 def mixedCurvatureWeight (a b : ℕ) : ℝ := 1 + (a : ℝ) / 2 + b
 
 def UniversalMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
-  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
-    IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F → ∀ t ≤ 0, ∀ x : F.M,
-      mixedCurvatureNorm F.S ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
+  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
+    IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F → ∀ t ≤ 0, ∀ x : F.M,
+      Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
 def RoundMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
-  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
-    IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
-    IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
-      mixedCurvatureNorm F.S ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
+  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
+    IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F →
+    IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
+      Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
 theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
-        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
-        ¬ IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
-          mixedCurvatureNorm F.S ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
-  obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := Topology.Manifold.ThreeSpaceModel)
+      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
+        IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F →
+        ¬ IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
+          Evolution.Curvature.mixedCurvatureNorm F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
+  obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     Topology.Manifold.finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hnotround t ht x
@@ -131,17 +129,17 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
   have hbase : (universalNormalizedFlow F hF ht x).S.scalar 0
       (universalNormalizedFlow F hF ht x).basepoint = 1 :=
     universalNormalizedFlow_scalarAtBase F hF ht x
-  have hdist : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
+  have hdist : riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((universalNormalizedFlow F hF ht x).S.metric 0)
       (universalNormalizedFlow F hF ht x).basepoint
       (universalNormalizedFlow F hF ht x).basepoint ≤ ENNReal.ofReal 0 := by
     rw [riemannianEDistOf_self]
     exact bot_le
-  have hnorm := (hbound ancientTimeInterval (universalNormalizedFlow F hF ht x) hG hbase
+  have hnorm := (hbound DifferentialGeometry.Geometry.Neck.ancientTimeInterval (universalNormalizedFlow F hF ht x) hG hbase
     0 le_rfl (universalNormalizedFlow F hF ht x).basepoint hdist).2
-  have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) a b 0 x ≤ C :=
+  have hnorm' : Evolution.Curvature.mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ) (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) a b 0 x ≤ C :=
     hnorm
-  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution
+  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.S F.isSolution
     hF.carrier_eq hF.regular_eq t Q hQ ht a b (le_refl (0 : ℝ)) x
   have hpt : parabolicTime t Q 0 = t := by simp [parabolicTime]
   rw [hpt] at hscale
@@ -161,7 +159,7 @@ theorem exists_universal_mixed_jet_bound (a b : ℕ) {C₁ : ℝ}
   intro kappa F hF t ht x
   have hR : 0 ≤ F.S.scalar t x ^ mixedCurvatureWeight a b :=
     Real.rpow_nonneg (ancientKappa_scalar_pos F hF ht x).le _
-  by_cases hsph : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F
+  by_cases hsph : IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F
   · exact (hround kappa F hF hsph t ht x).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hR)
   · exact (hmain kappa F hF hsph t ht x).trans

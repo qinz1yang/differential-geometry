@@ -21,13 +21,13 @@ noncomputable section
 
 open Set Function Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
 universe u
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
@@ -38,18 +38,18 @@ local notation "CM" => SpatialNeckCylinderModel
 theorem isLocalDiffeomorphAt_cylinder_reparam (A : E3 ≃ₗᵢ[ℝ] E3) {g : ℝ → ℝ} {y : S2} {s : ℝ}
     (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ g s) :
     IsLocalDiffeomorphAt CM CM ∞
-      (Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) A) g) (y, s) :=
-  ((DifferentialGeometry.Geometry.sphereDiffeo (n := 2) A).isLocalDiffeomorph y).prodMap hg
+      (Prod.map (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A) g) (y, s) :=
+  ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) A).isLocalDiffeomorph y).prodMap hg
 
 theorem isLocalDiffeomorphAt_prodMap_id {g : ℝ → ℝ} {y : S2} {s : ℝ}
     (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ g s) :
     IsLocalDiffeomorphAt CM CM ∞ (Prod.map id g) (y, s) :=
   ((Diffeomorph.refl (𝓡 2) S2 ∞).isLocalDiffeomorph y).prodMap hg
 
-def dihedralReflectionZero : CylinderIsometry :=
+def dihedralReflectionZero : SphereLine.CylinderIsometry :=
   (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ (0 : ℝ))
 
-def dihedralReflectionHalf : CylinderIsometry :=
+def dihedralReflectionHalf : SphereLine.CylinderIsometry :=
   (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ (1 / 2 : ℝ))
 
 theorem dihedralGroup_eq :
@@ -117,7 +117,7 @@ theorem exists_dihedral_reflection (m : ℤ) :
   exact Prod.ext rfl (by ring)
 
 def cylinderInvariance {Z : Type*} (f : SpatialNeckCylinder → Z) :
-    Subgroup CylinderIsometry where
+    Subgroup SphereLine.CylinderIsometry where
   carrier := {γ | ∀ p, f (cylinderAct γ p) = f p}
   mul_mem' := by
     intro a b ha hb p
@@ -260,7 +260,7 @@ theorem projection_neg (p : SpatialNeckCylinder) : D.projection (-p.1, -p.2) = D
       D.projection_right _ ht', D.projection_right y ht]
     exact D.right_eq_right (D.core_neg y (Icc_subset_dihedralDomain (Ioo_subset_Icc_self ht)))
 
-theorem projection_cylinderAct {γ : CylinderIsometry} (hγ : γ ∈ dihedralGroup 0 (1 / 2))
+theorem projection_cylinderAct {γ : SphereLine.CylinderIsometry} (hγ : γ ∈ dihedralGroup 0 (1 / 2))
     (p : SpatialNeckCylinder) : D.projection (cylinderAct γ p) = D.projection p := by
   refine dihedralGroup_le_cylinderInvariance D.projection D.projection_neg (fun p => ?_) hγ p
   rw [show 1 - p.2 = -p.2 + ((1 : ℤ) : ℝ) by push_cast; ring]
@@ -364,7 +364,7 @@ theorem isLocalDiffeomorphAt_projection_right {y : S2} {s : ℝ}
   have hg : IsLocalDiffeomorphAt CM (𝓡 3) ∞
       (fun p : SpatialNeckCylinder => D.core p.1 (p.2 - 1 / 2)) (y, s) := by
     have h := hshift.comp (𝓡 3) X.Carrier hcore
-    refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (Eventually.of_forall fun p => ?_) h
     change D.core p.1 (p.2 - 1 / 2) = D.core p.1 (1 * p.2 + -(1 / 2))
     rw [one_mul, sub_eq_add_neg]
@@ -483,16 +483,16 @@ theorem isLocalDiffeomorphAt_projection_fundamental {y : S2} {s : ℝ}
   · rcases eq_or_lt_of_le hs.1 with heq | hlo
     · subst heq
       have hN : IsLocalDiffeomorphAt CM CM ∞
-          (Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2)
+          (Prod.map (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2)
             (LinearIsometryEquiv.neg ℝ)) (fun t : ℝ => -1 * t + 0)) (y, -(1 / 4)) :=
         isLocalDiffeomorphAt_cylinder_reparam _
           (DifferentialGeometry.Analysis.isLocalDiffeomorphAt_affine (-1) 0 (by norm_num) _)
       refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_invariant hN (fun p => ?_) ?_
-      · have hp : Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2)
+      · have hp : Prod.map (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2)
             (LinearIsometryEquiv.neg ℝ)) (fun t : ℝ => -1 * t + 0) p = (-p.1, -p.2) :=
           Prod.ext (Subtype.ext (by simp [coe_neg_sphere])) (by simp)
         rw [hp, D.projection_neg]
-      · have hp : Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2)
+      · have hp : Prod.map (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2)
             (LinearIsometryEquiv.neg ℝ)) (fun t : ℝ => -1 * t + 0) (y, -(1 / 4)) =
             (-y, 1 / 4) :=
           Prod.ext (Subtype.ext (by simp [coe_neg_sphere])) (by norm_num)
@@ -532,12 +532,11 @@ def presentation : CylinderQuotientPresentation (dihedralGroup 0 (1 / 2)) D.sum.
 
 end DihedralChart
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Thurston
 
-open DifferentialGeometry.Geometry.SphericalProduct
-open DifferentialGeometry.Geometry.SphericalProduct.DihedralChart
+open DifferentialGeometry.Geometry.Thurston.DihedralChart
 
 theorem nonempty_connectedSum_dihedralPresentation (X : ConnectedClosedOrientedManifold.{u} 3)
     (P : AntipodalSpherePresentation X.Carrier) :
@@ -552,9 +551,9 @@ theorem nonempty_connectedSum_dihedralPresentation (X : ConnectedClosedOrientedM
            surjective := e.1.surjective.comp D.projection_surjective
            fibres := fun a b => e.1.injective.eq_iff.trans (D.projection_eq_iff a b) }⟩
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Thurston
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 def projectiveThreeSpaceAntipodalPresentation :
     AntipodalSpherePresentation projectiveThreeSpaceLift.{u}.Carrier where
@@ -576,7 +575,7 @@ def projectiveThreeSpaceAntipodalPresentation :
 theorem projectiveSumStandardDihedralPresentation :
     Nonempty (CylinderQuotientPresentation (dihedralGroup 0 (1 / 2))
       (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier) :=
-  DifferentialGeometry.Topology.ThreeManifold.nonempty_connectedSum_dihedralPresentation
+  DifferentialGeometry.Geometry.Thurston.nonempty_connectedSum_dihedralPresentation
     projectiveThreeSpaceLift.{u} projectiveThreeSpaceAntipodalPresentation
 
 theorem dihedralCylinderQuotientIsProjectiveSum
@@ -593,7 +592,7 @@ theorem dihedralCylinderQuotientIsProjectiveSum
     (fun a b => (pr'.fibres a b).trans (pr₀.fibres a b).symm)
 
 theorem sphericalProductStandardConnectedSum :
-    DifferentialGeometry.Topology.ThreeManifold.SphericalProductStandardConnectedSum.{u} := by
+    DifferentialGeometry.Geometry.Thurston.SphericalProductStandardConnectedSum.{u} := by
   intro P g hg
   obtain ⟨G, ⟨pr⟩, hcls⟩ :=
     exists_classified_presentation_of_universalCover sphericalProductUniversalCover P g hg
@@ -605,4 +604,4 @@ theorem sphericalProductStandardConnectedSum :
     exact isStandardConnectedSum_of_diffeomorph f
       isStandardConnectedSum_connectedSum_projectiveThreeSpaceLift
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

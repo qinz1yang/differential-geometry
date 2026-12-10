@@ -48,7 +48,7 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Product
 
 open Bundle Manifold
 open DifferentialGeometry.Geometry
@@ -241,6 +241,6 @@ theorem unitCylinderMetric_unique
   intro p V W
   exact hinner p.1 p.2 V.1 W.1 V.2 W.2
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Product
 
 end

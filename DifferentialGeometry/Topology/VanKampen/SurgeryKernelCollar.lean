@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.VanKampen
 
@@ -19,7 +19,7 @@ universe u v w
 section Collar
 
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
-  {ι : Type w} {e : ι → S → X} (c : ∀ i, TwoSidedCollar (e i))
+  {ι : Type w} {e : ι → S → X} (c : ∀ i, TwoSidedCollarSeparation.TwoSidedCollar (e i))
 
 def halfCollar (i : ι) (b : Bool) : Set X :=
   (c i).toFun '' (univ ×ˢ (if b then Ioi (0 : ℝ) else Iio (0 : ℝ)))
@@ -90,7 +90,7 @@ section Main
 
 variable {S : Type v} [TopologicalSpace S] [CompactSpace S] [SimplyConnectedSpace S]
   {X : Type u} [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X]
-  {ι : Type w} [Finite ι] {e : ι → S → X} (c : ∀ i, TwoSidedCollar (e i))
+  {ι : Type w} [Finite ι] {e : ι → S → X} (c : ∀ i, TwoSidedCollarSeparation.TwoSidedCollar (e i))
 
 theorem injective_component_compl_collars
     (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range) (x : X)

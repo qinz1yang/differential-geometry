@@ -8,23 +8,23 @@ public import DifferentialGeometry.Topology.GroupAction.Quotient
 
 noncomputable section
 
-namespace DifferentialGeometry.OrbifoldThinRegions
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic (HUpper)
-open HyperbolicAction (poMulAction po_dist_smul)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open ProjectiveOrthogonalGroup (PO)
-open CuspCrossSections (endStabilizer interiorHomeomorph)
-open OrbifoldStrata (closedSmallSubgroup_le)
-open ElementaryEnds (mem_setStabilizer)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction po_dist_smul)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer interiorHomeomorph)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds (closedSmallSubgroup_le)
+open DifferentialGeometry.ElementaryEnds (mem_setStabilizer)
 
 variable {n : ℕ} (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
 
-local notation "Q" => @MulAction.orbitRel.Quotient Γ (HUpper n) _ (EquivariantMap.subAction hn Γ)
-local notation "π" => Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ))
+local notation "Q" => @MulAction.orbitRel.Quotient Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ)
+local notation "π" => Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ))
 
 private theorem isOpenMap_quotient_projection : IsOpenMap (π : HUpper n → Q) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let : ContinuousConstSMul Γ (HUpper n) :=
     ⟨fun γ => (Isometry.of_dist_eq (po_dist_smul hn (γ : PO n 1))).continuous⟩
   exact (MulAction.isOpenQuotientMap_quotientMk (Γ := Γ) (T := HUpper n)).isOpenMap
@@ -65,12 +65,12 @@ section Inclusion
 variable (r : ℝ) (S : Set (BoundaryH n))
 
 local notation "P" => endStabilizer hn Γ S
-local notation "QP" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMap.subAction hn P)
-local notation "πP" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMap.subAction hn P))
+local notation "QP" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMaps.subAction hn P)
+local notation "πP" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMaps.subAction hn P))
 
 def stabilizerQuotientMap : C(QP, Q) := by
-  let := EquivariantMap.subAction hn Γ
-  let := EquivariantMap.subAction hn P
+  let := EquivariantMaps.subAction hn Γ
+  let := EquivariantMaps.subAction hn P
   exact (ContinuousMap.id (HUpper n)).orbitQuotientMap
     (Subgroup.inclusion (show P ≤ Γ from inf_le_left)) (by intro γ x; rfl)
 
@@ -92,7 +92,7 @@ theorem range_thinRegionQuotientInclusion :
 
 theorem isOpenEmbedding_thinRegionQuotientInclusion (hΓ : IsDiscrete (SetLike.coe Γ)) :
     _root_.Topology.IsOpenEmbedding (thinRegionQuotientInclusion hn Γ r S) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   apply _root_.Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
     (thinRegionQuotientInclusion hn Γ r S).continuous
   · rintro ⟨q, x, hx, rfl⟩ ⟨q', y, hy, rfl⟩ h
@@ -105,7 +105,7 @@ theorem isOpenEmbedding_thinRegionQuotientInclusion (hΓ : IsDiscrete (SetLike.c
         ⟨y, hy, hγ⟩ hx
     apply Subtype.ext
     exact Quotient.sound ⟨⟨γ, hmem⟩, hγ⟩
-  · let := EquivariantMap.subAction hn P
+  · let := EquivariantMaps.subAction hn P
     let : ContinuousConstSMul P (HUpper n) :=
       ⟨fun γ => (Isometry.of_dist_eq (po_dist_smul hn (γ : PO n 1))).continuous⟩
     have hf : IsOpenMap (stabilizerQuotientMap hn Γ S) :=
@@ -149,7 +149,7 @@ theorem quotient_interior_thinRegion_eq_of_image_eq (r : ℝ)
     {S T : Set (BoundaryH n)} (γ : Γ)
     (hγ : (fun ξ : BoundaryH n => (poBoundaryMulAction hn).smul (γ : PO n 1) ξ) '' S = T) :
     π '' interior (thinRegion hn Γ r S) = π '' interior (thinRegion hn Γ r T) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   have hU := image_interior_thinRegion hn Γ r S γ
   rw [hγ] at hU
   rw [← hU, Set.image_image]
@@ -203,4 +203,4 @@ theorem exists_quotient_interior_thinRegion_of_isConnected
     · exact Or.inr (Set.mem_iUnion.mpr ⟨⟨T, hT⟩, hyT⟩)
   exact ⟨S, hC.isPreconnected.subset_left_of_subset_union hA hB hd hcover ⟨x, hx, hxS⟩⟩
 
-end DifferentialGeometry.OrbifoldThinRegions
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

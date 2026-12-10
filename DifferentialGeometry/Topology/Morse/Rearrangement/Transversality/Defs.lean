@@ -17,7 +17,8 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine recombine_decompose morseNorm_sq_recombine)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine recombine_decompose)
+open DifferentialGeometry.Topology.Morse.Attachment (morseNorm_sq_recombine)
 
 noncomputable section
 
@@ -46,7 +47,7 @@ section Twisted
 variable (p : M) (hp : p ∈ crit) (η ρ : ℝ) (z : EuclideanSpace ℝ (Fin (D.chart p hp).k))
 
 def twistY : (Fin n → ℝ) → Fin n → ℝ :=
-  ModelField.twist (D.chart p hp).hk (f p) η ρ z
+  Morse.Strip.Foundations.twist (D.chart p hp).hk (f p) η ρ z
 
 def twistR (η ρ : ℝ) : ℝ := Real.sqrt (2 * η + 18 * ρ ^ 2 / η)
 
@@ -59,7 +60,7 @@ section Shrink
 variable (p : M) (hp : p ∈ crit) (r₀' : ℝ)
 
 def shrinkY : (Fin n → ℝ) → Fin n → ℝ := fun y =>
-  ModelField.modelField (D.chart p hp).k r₀' y - ModelField.modelField (D.chart p hp).k (D.chart p hp).r₀ y
+  Morse.Strip.Foundations.modelField (D.chart p hp).k r₀' y - Morse.Strip.Foundations.modelField (D.chart p hp).k (D.chart p hp).r₀ y
 
 def shrunkV : (x : M) → TangentSpace I x := addPush (D := D) p hp (shrinkY (D := D) p hp r₀')
 
@@ -113,7 +114,7 @@ def landing (w : Fin (D.chart q hq).k → ℝ) : M :=
 variable (hp : p ∈ crit)
 
 def sardMap (w : Fin (D.chart q hq).k → ℝ) : EuclideanSpace ℝ (Fin (D.chart p hp).k) :=
-  ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c η w))
+  Morse.Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c η w))
 
 def sardDom : Set (Fin (D.chart q hq).k → ℝ) :=
   {w | w ≠ 0} ∩ D.landing p hq ε c η ⁻¹' ((D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R})

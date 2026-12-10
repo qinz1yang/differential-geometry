@@ -10,7 +10,6 @@ noncomputable section
 
 open Set Bundle Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Analysis
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
 
@@ -20,8 +19,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem forwardPhase_pastedDisk_trace_area
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q a : C(closedDisk, M))
     {Lq La : ℝ≥0}
@@ -59,8 +58,8 @@ theorem relative_phase_correction_trace_area
     exists_relative_phase_correction g hu hγ hρ hm hp htrace hε hlocal
   exact ⟨dFill, htr, harea⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem morrey_oriented_splice_competitor
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : freeLoop M} {q : C(closedDisk, M)} (hq : IsMorreyDisk G γ q)

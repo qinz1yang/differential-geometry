@@ -13,7 +13,6 @@ noncomputable section
 open Bundle Set
 open DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
@@ -30,7 +29,7 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus
     [I.Boundaryless]
     [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (rho : M → Real)
@@ -47,7 +46,7 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus
           (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
-        heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+        Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (Set.Icc 0 T ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}))
@@ -105,7 +104,7 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_co
     [I.Boundaryless]
     [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (rho : M → Real)
@@ -122,7 +121,7 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_co
         (gradientFun (I := I) (G.metric p.1) rho p.2))
       (Set.Icc 0 T ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}))
     (hheat_cont : ContinuousOn (fun p : Real × M =>
-      heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+      Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
       (Set.Icc 0 T ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}))
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
@@ -156,7 +155,7 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_co
       (gradientFun (I := I) (G.metric z.1) rho z.2)
       (gradientFun (I := I) (G.metric z.1) rho z.2)
   let ell : Real × M → Real := fun z =>
-    |heatOperatorWithDrift (I := I) G z.1 (X z.1) rho z.2|
+    |Family.heatOperatorWithDrift (I := I) G z.1 (X z.1) rho z.2|
   have hpK : p ∈ K := by
     have hpcl : p ∈ closure K := frontier_subset_closure hp
     rw [hK.isClosed.closure_eq] at hpcl
@@ -185,12 +184,12 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_co
     exact hpmin (show (t, x) ∈ S from ⟨ht, interior_subset hxK⟩)
   have hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
-        heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B := by
+        Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B := by
     intro t ht _htpos x hx
     have hxK : x ∈ interior K := by simpa only [K] using hx
     have habs : ell (t, x) ≤ ell pB :=
       hpBmax (show (t, x) ∈ S from ⟨ht, interior_subset hxK⟩)
-    change |heatOperatorWithDrift (I := I) G t (X t) rho x| ≤ B at habs
+    change |Family.heatOperatorWithDrift (I := I) G t (X t) rho x| ≤ B at habs
     exact (le_abs_self _).trans habs
   let kappa : Real := (R - r) / T ^ 2 + 1
   have hT_sq : 0 < T ^ 2 := sq_pos_of_pos hT
@@ -228,10 +227,10 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_me
     [I.Boundaryless]
     [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -239,7 +238,7 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_me
     (rho : M → Real)
     (hrho : ContMDiff I (modelWithCornersSelf Real Real) ∞ rho)
     (hdrift : ContinuousOn (fun p : Real × M =>
-      driftTerm (I := I) G p.1 (X p.1) rho p.2)
+      Family.driftTerm (I := I) G p.1 (X p.1) rho p.2)
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
     {r R eta : Real}
     (hr : 0 ≤ r) (hrR : r < R) (heta : 0 < eta)
@@ -353,7 +352,7 @@ theorem scalar_hopf_boundary_point_with_potential_on_compact_annulus
     [I.Boundaryless]
     [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (V : Real → M → Real) (L : Real)
@@ -371,7 +370,7 @@ theorem scalar_hopf_boundary_point_with_potential_on_compact_annulus
           (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
-        heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+        Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (Set.Icc 0 T ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}))
@@ -475,7 +474,7 @@ theorem scalar_hopf_boundary_point_of_subsolution_on_compact_annulus
     [I.Boundaryless]
     [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (rho : M → Real)
@@ -492,7 +491,7 @@ theorem scalar_hopf_boundary_point_of_subsolution_on_compact_annulus
           (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
-        heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+        Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (Set.Icc 0 T ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}))
@@ -597,7 +596,7 @@ theorem scalar_hopf_boundary_comparison_on_compact_annulus
     [I.Boundaryless]
     [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (rho : M → Real)
@@ -614,7 +613,7 @@ theorem scalar_hopf_boundary_comparison_on_compact_annulus
           (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
-        heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+        Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (u v : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (Set.Icc 0 T ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}))

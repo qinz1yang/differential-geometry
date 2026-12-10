@@ -25,12 +25,12 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
@@ -40,7 +40,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "C" => sphereCylinderRechart
 
 def slimSphereThreeMetric : SmoothRiemannianMetric (𝓡 3) C :=
-  Diffeomorph.pullbackMetricCross slimSphereMetric sphereCylinderRechartDiffeomorph.symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross slimSphereMetric sphereCylinderRechartDiffeomorph.symm
 
 abbrev slimSphereThreeMetricSpace : MetricSpace C := inducedMetricSpace slimSphereThreeMetric
 local instance threeMetric : MetricSpace C := slimSphereThreeMetricSpace
@@ -91,7 +91,7 @@ def slimSphereThreeIsometry : C ≃ᵢ M where
         sphereCylinderRechartDiffeomorph.symm a b).symm
 
 theorem slimSphereThree_sectional_nonneg (x : C) :
-    SectionalBoundedBelowAt slimSphereThreeMetric x 0 := by
+    Comparison.SectionalBoundedBelowAt slimSphereThreeMetric x 0 := by
   intro v w
   rw [zero_mul]
   rw [slimSphereThreeMetric, Curvature.metricRm04Standard_pullbackCross]
@@ -102,7 +102,7 @@ theorem slimSphereThree_sectional_nonneg (x : C) :
 
 theorem exists_slimSphereThree_curvature_bounds (K : ℕ) :
     ∃ A : ℝ, ∀ k ≤ K, ∀ x : C,
-      CheegerGromovCompactness.curvDerivNorm k slimSphereThreeMetric x ≤ A := by
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k slimSphereThreeMetric x ≤ A := by
   obtain ⟨A, hA⟩ := exists_slimSphere_curvature_bounds K
   refine ⟨A, fun k hk x => ?_⟩
   exact (DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross
@@ -137,16 +137,16 @@ theorem exists_slimSphereThree_splitting :
   obtain ⟨hproper, hcomp, hsegments⟩ := model_clauses_of_sectional_nonneg
     slimSphereMetric slimSphereMetricNorm slimSphereMetric_sectional_nonneg
   obtain ⟨D, hD, hb⟩ := slimSphere_factor_bound
-  let Y := {x : M // Comparison.Toponogov.lineCoordinate slimSphereLine x = 0}
+  let Y := {x : M // DifferentialGeometry.Geometry.Comparison.lineCoordinate slimSphereLine x = 0}
   let y : Y := ⟨slimSphereLine 0,
-    Comparison.Toponogov.lineCoordinate_apply_isometry slimSphereLine_isometry 0⟩
-  let e₀ := Comparison.Toponogov.lineSplitting hcomp slimSphereLine_isometry hsegments
+    DifferentialGeometry.Geometry.Comparison.lineCoordinate_apply_isometry slimSphereLine_isometry 0⟩
+  let e₀ := DifferentialGeometry.Geometry.Comparison.lineSplitting hcomp slimSphereLine_isometry hsegments
   let e := slimSphereThreeIsometry.trans e₀
   have height (x : Y) : |x.val.2| ≤ D := by
-    have hc := (Comparison.Toponogov.lipschitzWith_lineCoordinate hcomp
+    have hc := (DifferentialGeometry.Geometry.Comparison.lipschitzWith_lineCoordinate hcomp
       slimSphereLine_isometry).dist_le_mul x.val (slimSphereLine x.val.2)
     have hd := slimSphere_dist_upper D hD hb x.val (slimSphereLine x.val.2)
-    rw [x.property, Comparison.Toponogov.lineCoordinate_apply_isometry
+    rw [x.property, DifferentialGeometry.Geometry.Comparison.lineCoordinate_apply_isometry
       slimSphereLine_isometry, Real.dist_eq, zero_sub, abs_neg] at hc
     simp only [NNReal.coe_one, one_mul] at hc
     exact hc.trans (by simpa only [slimSphereLine, sub_self, abs_zero, add_zero] using hd)
@@ -155,7 +155,7 @@ theorem exists_slimSphereThree_splitting :
   · change e₀ (sphereCylinderRechartDiffeomorph.symm
       (sphereCylinderRechartDiffeomorph (slimSphereLine 0))) = _
     rw [sphereCylinderRechartDiffeomorph.symm_apply_apply]
-    exact Comparison.Toponogov.lineSplitting_apply_line hcomp slimSphereLine_isometry hsegments 0
+    exact DifferentialGeometry.Geometry.Comparison.lineSplitting_apply_line hcomp slimSphereLine_isometry hsegments 0
   · intro a b
     have hu := slimSphere_dist_upper D hD hb a.val b.val
     have hab : |a.val.2 - b.val.2| ≤ |a.val.2| + |b.val.2| := abs_sub a.val.2 b.val.2

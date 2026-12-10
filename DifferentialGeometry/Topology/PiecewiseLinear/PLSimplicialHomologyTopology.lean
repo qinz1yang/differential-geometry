@@ -44,67 +44,67 @@ section OrderedChainCoordinates
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Simplicial Opposite
-namespace DifferentialGeometry.Topology.SimplicialComplex
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 variable {k ι : Type u} [Field k] [LinearOrder ι]
 
 def normalizedChainComplexXIso (K : PreAbstractSimplicialComplex ι) (n : ℕ) :
-    ((orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)).X n ≅
-      ModuleCat.of k (DirectSum ((orderedSimplicialSet K).nonDegenerate n) fun _ => k) := by
+    ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)).X n ≅
+      ModuleCat.of k (DirectSum ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n) fun _ => k) := by
   classical
-  exact ((orderedSimplicialSet K).isColimitCofanNormalizedChainComplex (ModuleCat.of k k) n)
+  exact ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).isColimitCofanNormalizedChainComplex (ModuleCat.of k k) n)
     |>.coconePointUniqueUpToIso
       (ModuleCat.coproductCoconeIsColimit
-        (fun _ : (orderedSimplicialSet K).nonDegenerate n => ModuleCat.of k k))
+        (fun _ : (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n => ModuleCat.of k k))
 
 noncomputable def orderedNormalizedChainEquiv (K : PreAbstractSimplicialComplex ι)
     [Finite K.faces] (n : ℕ) :
-    ((orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)).X n ≃ₗ[k]
+    ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)).X n ≃ₗ[k]
       ({s : Finset ι // s ∈ K ∧ s.card = n + 1} → k) := by
-  letI : Fintype ((orderedSimplicialSet K).nonDegenerate n) := Fintype.ofFinite _
+  letI : Fintype ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n) := Fintype.ofFinite _
   exact (normalizedChainComplexXIso (k := k) K n).toLinearEquiv |>.trans
     (DirectSum.linearEquivFunOnFintype k _ (fun _ => k)) |>.trans
-    (LinearEquiv.funCongrLeft k k (orderedNondegenerateFaceEquiv K n).symm)
+    (LinearEquiv.funCongrLeft k k (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n).symm)
 
 theorem orderedNormalizedChainEquiv_generator (K : PreAbstractSimplicialComplex ι)
     [Finite K.faces] (n : ℕ) (s : {s : Finset ι // s ∈ K ∧ s.card = n + 1}) :
     orderedNormalizedChainEquiv (k := k) K n
-        (((orderedSimplicialSet K).ιNormalizedChainComplex
-          (R := ModuleCat.of k k) (orderedSimplexOfFace K s.1 s.2.1 s.2.2).1).hom 1) =
+        (((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).ιNormalizedChainComplex
+          (R := ModuleCat.of k k) (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplexOfFace K s.1 s.2.1 s.2.2).1).hom 1) =
       Pi.single s 1 := by
   classical
-  let _ : Fintype ((orderedSimplicialSet K).nonDegenerate n) := Fintype.ofFinite _
-  let x := orderedSimplexOfFace K s.1 s.2.1 s.2.2
-  have hx : (orderedNondegenerateFaceEquiv K n).symm s = x := by
+  let _ : Fintype ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n) := Fintype.ofFinite _
+  let x := DifferentialGeometry.Topology.SimplicialComplex.orderedSimplexOfFace K s.1 s.2.1 s.2.2
+  have hx : (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n).symm s = x := by
     rfl
-  have hxs : (orderedNondegenerateFaceEquiv K n) x = s := by
+  have hxs : (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n) x = s := by
     rw [← hx]
-    exact (orderedNondegenerateFaceEquiv K n).apply_symm_apply s
+    exact (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n).apply_symm_apply s
   have hgen :
       (normalizedChainComplexXIso (k := k) K n).toLinearEquiv
-          (((orderedSimplicialSet K).ιNormalizedChainComplex
+          (((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).ιNormalizedChainComplex
             (R := ModuleCat.of k k) x.1).hom 1) =
-        DirectSum.lof k ((orderedSimplicialSet K).nonDegenerate n) (fun _ => k) x 1 := by
+        DirectSum.lof k ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n) (fun _ => k) x 1 := by
     change ((normalizedChainComplexXIso (k := k) K n).hom.hom
-        (((orderedSimplicialSet K).ιNormalizedChainComplex
+        (((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).ιNormalizedChainComplex
           (R := ModuleCat.of k k) x.1).hom 1)) = _
     have hcomp :=
-      ((orderedSimplicialSet K).isColimitCofanNormalizedChainComplex (ModuleCat.of k k) n)
+      ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).isColimitCofanNormalizedChainComplex (ModuleCat.of k k) n)
         |>.comp_coconePointUniqueUpToIso_hom
           (ModuleCat.coproductCoconeIsColimit
-            (fun _ : (orderedSimplicialSet K).nonDegenerate n => ModuleCat.of k k))
+            (fun _ : (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n => ModuleCat.of k k))
           ⟨x⟩
-    change (orderedSimplicialSet K).ιNormalizedChainComplex x.1 ≫
+    change (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).ιNormalizedChainComplex x.1 ≫
         (normalizedChainComplexXIso (k := k) K n).hom =
       ModuleCat.ofHom
-        (DirectSum.lof k ((orderedSimplicialSet K).nonDegenerate n) (fun _ => k) x) at hcomp
+        (DirectSum.lof k ((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n) (fun _ => k) x) at hcomp
     simpa only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply,
       ModuleCat.hom_ofHom] using congr($(hcomp) (1 : k))
-  change (LinearEquiv.funCongrLeft k k (orderedNondegenerateFaceEquiv K n).symm)
+  change (LinearEquiv.funCongrLeft k k (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n).symm)
       ((DirectSum.linearEquivFunOnFintype k _ (fun _ => k))
         ((normalizedChainComplexXIso (k := k) K n).toLinearEquiv
-          (((orderedSimplicialSet K).ιNormalizedChainComplex
+          (((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).ιNormalizedChainComplex
             (R := ModuleCat.of k k) x.1).hom 1))) = _
   rw [hgen, DirectSum.linearEquivFunOnFintype_lof]
   apply funext
@@ -114,25 +114,25 @@ theorem orderedNormalizedChainEquiv_generator (K : PreAbstractSimplicialComplex 
   · subst t
     rw [hx]
     simp
-  · have hxt : x ≠ (orderedNondegenerateFaceEquiv K n).symm t := by
+  · have hxt : x ≠ (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n).symm t := by
       intro hxt
       apply h
-      have := congrArg (orderedNondegenerateFaceEquiv K n) hxt
-      rw [hxs, (orderedNondegenerateFaceEquiv K n).apply_symm_apply] at this
+      have := congrArg (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n) hxt
+      rw [hxs, (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n).apply_symm_apply] at this
       exact this
     simp [hxt, h]
 
 theorem orderedNormalizedChainEquiv_ι (K : PreAbstractSimplicialComplex ι)
-    [Finite K.faces] (n : ℕ) (x : (orderedSimplicialSet K).nonDegenerate n) :
+    [Finite K.faces] (n : ℕ) (x : (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n) :
     orderedNormalizedChainEquiv (k := k) K n
-        (((orderedSimplicialSet K).ιNormalizedChainComplex
+        (((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).ιNormalizedChainComplex
           (R := ModuleCat.of k k) x.1).hom 1) =
-      Pi.single (orderedNondegenerateFaceEquiv K n x) 1 := by
-  let s := orderedNondegenerateFaceEquiv K n x
-  have hy : orderedSimplexOfFace K s.1 s.2.1 s.2.2 = x := by
-    exact (orderedNondegenerateFaceEquiv K n).symm_apply_apply x
+      Pi.single (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n x) 1 := by
+  let s := DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n x
+  have hy : DifferentialGeometry.Topology.SimplicialComplex.orderedSimplexOfFace K s.1 s.2.1 s.2.2 = x := by
+    exact (DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n).symm_apply_apply x
   have h := orderedNormalizedChainEquiv_generator (k := k) K n s
-  rw [show (orderedSimplexOfFace K s.1 s.2.1 s.2.2).1 = x.1 from
+  rw [show (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplexOfFace K s.1 s.2.1 s.2.2).1 = x.1 from
     congrArg Subtype.val hy] at h
   simpa [s] using h
 
@@ -140,7 +140,7 @@ noncomputable def orderedNormalizedBoundary (K : PreAbstractSimplicialComplex ι
     [Finite K.faces] (n : ℕ) :
     ({s : Finset ι // s ∈ K ∧ s.card = n + 2} → k) →ₗ[k]
       ({s : Finset ι // s ∈ K ∧ s.card = n + 1} → k) := by
-  let C := (orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)
+  let C := (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)
   let eTop := orderedNormalizedChainEquiv (k := k) K (n + 1)
   exact (orderedNormalizedChainEquiv (k := k) K n).toLinearMap.comp
     ((C.d (n + 1) n).hom.comp eTop.symm.toLinearMap)
@@ -148,7 +148,7 @@ noncomputable def orderedNormalizedBoundary (K : PreAbstractSimplicialComplex ι
 theorem vertices_delta_orderedSimplexOfFace (K : PreAbstractSimplicialComplex ι)
     {n : ℕ} (s : Finset ι) (hs : s ∈ K) (hn : s.card = n + 2) (i : Fin (n + 2)) :
     Finset.univ.image
-        (((orderedSimplicialSet K).δ i (orderedSimplexOfFace K s hs hn).1).val.obj) =
+        (((DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).δ i (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplexOfFace K s hs hn).1).val.obj) =
       s.erase (s.orderEmbOfFin hn i) := by
   classical
   ext v
@@ -190,19 +190,19 @@ def orderedFaceErase (K : PreAbstractSimplicialComplex ι) {n : ℕ}
     omega
 
 theorem orderedSimplicialSet_nonDegenerate_delta (K : PreAbstractSimplicialComplex ι)
-    {n : ℕ} (x : (orderedSimplicialSet K).nonDegenerate (n + 1)) (i : Fin (n + 2)) :
-    (orderedSimplicialSet K).δ i x.1 ∈ (orderedSimplicialSet K).nonDegenerate n := by
-  let _ : (orderedSimplicialSet K).Nonsingular := by
-    unfold orderedSimplicialSet
+    {n : ℕ} (x : (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate (n + 1)) (i : Fin (n + 2)) :
+    (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).δ i x.1 ∈ (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).nonDegenerate n := by
+  let _ : (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).Nonsingular := by
+    unfold DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet
     infer_instance
   exact SSet.nonDegenerate_δ x.2 i
 
 theorem orderedNondegenerateFaceEquiv_delta (K : PreAbstractSimplicialComplex ι)
     {n : ℕ} (s : {s : Finset ι // s ∈ K ∧ s.card = n + 2}) (i : Fin (n + 2)) :
-    orderedNondegenerateFaceEquiv K n
-        ⟨(orderedSimplicialSet K).δ i (orderedSimplexOfFace K s.1 s.2.1 s.2.2).1,
+    DifferentialGeometry.Topology.SimplicialComplex.orderedNondegenerateFaceEquiv K n
+        ⟨(DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K).δ i (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplexOfFace K s.1 s.2.1 s.2.2).1,
           orderedSimplicialSet_nonDegenerate_delta K
-            (orderedSimplexOfFace K s.1 s.2.1 s.2.2) i⟩ =
+            (DifferentialGeometry.Topology.SimplicialComplex.orderedSimplexOfFace K s.1 s.2.1 s.2.2) i⟩ =
       orderedFaceErase K s i := by
   apply Subtype.ext
   exact vertices_delta_orderedSimplexOfFace K s.1 s.2.1 s.2.2 i
@@ -213,8 +213,8 @@ theorem orderedNormalizedBoundary_single (K : PreAbstractSimplicialComplex ι)
     orderedNormalizedBoundary (k := k) K n (Pi.single s 1) =
       ∑ i : Fin (n + 2), (-1 : k) ^ i.1 • Pi.single (orderedFaceErase K s i) 1 := by
   classical
-  let X := orderedSimplicialSet K
-  let x := orderedSimplexOfFace K s.1 s.2.1 s.2.2
+  let X := DifferentialGeometry.Topology.SimplicialComplex.orderedSimplicialSet K
+  let x := DifferentialGeometry.Topology.SimplicialComplex.orderedSimplexOfFace K s.1 s.2.1 s.2.2
   let C := X.normalizedChainComplex (ModuleCat.of k k)
   let eTop := orderedNormalizedChainEquiv (k := k) K (n + 1)
   have hinput : eTop.symm (Pi.single s 1) =
@@ -241,7 +241,7 @@ theorem orderedNormalizedBoundary_single (K : PreAbstractSimplicialComplex ι)
   rw [← Int.cast_smul_eq_zsmul k]
   simp
 
-end DifferentialGeometry.Topology.SimplicialComplex
+end DifferentialGeometry.Topology.PiecewiseLinear
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -250,7 +250,7 @@ variable {E : Type u}
 
 theorem incidenceIndex_orderEmbOfFin (r : LinearOrder E) (s : Finset E)
     {n : ℕ} (hn : s.card = n) (i : Fin n) :
-    incidenceIndex r s (s.orderEmbOfFin hn i) = i := by
+    Homology.incidenceIndex r s (s.orderEmbOfFin hn i) = i := by
   let _ := r
   classical
   have hfilter : s.filter (fun w => w < s.orderEmbOfFin hn i) =
@@ -266,18 +266,18 @@ theorem incidenceIndex_orderEmbOfFin (r : LinearOrder E) (s : Finset E)
       exact ⟨j, (s.orderEmbOfFin hn).lt_iff_lt.mp hwi, rfl⟩
     · rintro ⟨j, hji, rfl⟩
       exact ⟨Finset.orderEmbOfFin_mem s hn j, (s.orderEmbOfFin hn).lt_iff_lt.mpr hji⟩
-  rw [incidenceIndex, hfilter, Finset.card_image_of_injective _
+  rw [Homology.incidenceIndex, hfilter, Finset.card_image_of_injective _
     (s.orderEmbOfFin hn).injective, Fin.card_Iio]
 
 theorem incidenceSign_orderEmbOfFin (r : LinearOrder E) (s : Finset E)
     {n : ℕ} (hn : s.card = n) (i : Fin n) :
-    incidenceSign r s (s.orderEmbOfFin hn i) = (-1 : ℤ) ^ i.1 := by
+    Homology.incidenceSign r s (s.orderEmbOfFin hn i) = (-1 : ℤ) ^ i.1 := by
   let _ := r
-  rw [incidenceSign, incidenceIndex_orderEmbOfFin r s hn i]
+  rw [Homology.incidenceSign, incidenceIndex_orderEmbOfFin r s hn i]
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.Topology.SimplicialComplex
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 variable {k ι : Type u} [Field k] [LinearOrder ι]
@@ -287,12 +287,12 @@ theorem orderedNormalizedBoundary_single_apply (K : PreAbstractSimplicialComplex
     (s : {s : Finset ι // s ∈ K ∧ s.card = n + 2})
     (t : {t : Finset ι // t ∈ K ∧ t.card = n + 1}) :
     orderedNormalizedBoundary (k := k) K n (Pi.single s 1) t =
-      (DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+      (DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
         (inferInstance : LinearOrder ι) s.1 t.1 : k) := by
   classical
   let f : ι → k := fun v =>
     if s.1.erase v = t.1 then
-      (DifferentialGeometry.Topology.PiecewiseLinear.incidenceSign
+      (DifferentialGeometry.Topology.Homology.incidenceSign
         (inferInstance : LinearOrder ι) s.1 v : k)
     else 0
   calc
@@ -318,12 +318,12 @@ theorem orderedNormalizedBoundary_single_apply (K : PreAbstractSimplicialComplex
     _ = ∑ v : s.1, f v :=
       (s.1.orderIsoOfFin s.2.2).toEquiv.sum_comp (fun v : s.1 => f v)
     _ = ∑ v ∈ s.1, if s.1.erase v = t.1 then
-          (DifferentialGeometry.Topology.PiecewiseLinear.incidenceSign
+          (DifferentialGeometry.Topology.Homology.incidenceSign
             (inferInstance : LinearOrder ι) s.1 v : k) else 0 := by
       change (∑ v : s.1, f v) = ∑ v ∈ s.1, f v
       simpa only using Finset.sum_coe_sort s.1 f
     _ = _ := by
-      rw [DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient]
+      rw [DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient]
       push_cast
       rfl
 
@@ -333,7 +333,7 @@ theorem orderedNormalizedBoundary_apply (K : PreAbstractSimplicialComplex ι)
     (t : {t : Finset ι // t ∈ K ∧ t.card = n + 1}) :
     orderedNormalizedBoundary (k := k) K n c t =
       ∑ᶠ s, c s *
-        (DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+        (DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
           (inferInstance : LinearOrder ι) s.1 t.1 : k) := by
   classical
   let _ : Finite {s : Finset ι // s ∈ K ∧ s.card = n + 2} :=
@@ -352,7 +352,7 @@ theorem orderedNormalizedBoundary_apply (K : PreAbstractSimplicialComplex ι)
     _ = ∑ s, orderedNormalizedBoundary (k := k) K n (Pi.single s (c s)) t := by
       rw [map_sum, Finset.sum_apply]
     _ = ∑ s, c s *
-        (DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+        (DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
           (inferInstance : LinearOrder ι) s.1 t.1 : k) := by
       apply Finset.sum_congr rfl
       intro s hs
@@ -363,7 +363,7 @@ theorem orderedNormalizedBoundary_apply (K : PreAbstractSimplicialComplex ι)
         orderedNormalizedBoundary_single_apply]
       exact smul_eq_mul (c s) _
 
-end DifferentialGeometry.Topology.SimplicialComplex
+end DifferentialGeometry.Topology.PiecewiseLinear
 end
 end OrderedChainCoordinates
 
@@ -433,7 +433,7 @@ private theorem exists_edgeFunctional_of_nontrivial_homology
 private theorem simplexBoundaryCoefficient_mod_two
     {E : Type} (r : LinearOrder E) {s t : Finset E}
     (hcard : t.card + 1 = s.card) :
-    (simplexBoundaryCoefficient r s t : ZMod 2) = if t ⊆ s then 1 else 0 := by
+    (Homology.simplexBoundaryCoefficient r s t : ZMod 2) = if t ⊆ s then 1 else 0 := by
   classical
   by_cases hts : t ⊆ s
   · rw [ite_eq_left hts]
@@ -443,8 +443,8 @@ private theorem simplexBoundaryCoefficient_mod_two
       simpa only [Int.cast_neg, Int.cast_one] using
         ZMod.neg_eq_self_mod_two (1 : ZMod 2)
   · rw [ite_eq_right hts]
-    have hzero : simplexBoundaryCoefficient r s t = 0 := by
-      rw [simplexBoundaryCoefficient]
+    have hzero : Homology.simplexBoundaryCoefficient r s t = 0 := by
+      rw [Homology.simplexBoundaryCoefficient]
       apply Finset.sum_eq_zero
       intro v hv
       have hne : s.erase v ≠ t := by
@@ -504,7 +504,7 @@ private theorem orderedNormalizedBoundary_triangle_mod_two
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     {a b c : E} (habc : {a, b, c} ∈ K.faces)
     (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c) :
-    SimplicialComplex.orderedNormalizedBoundary (k := ZMod 2)
+    PiecewiseLinear.orderedNormalizedBoundary (k := ZMod 2)
         K.toPreAbstractSimplicialComplex 1
         (Pi.single ⟨{a, b, c}, habc, by simp [hab, hbc, hac]⟩ 1) =
       pairChain K a b + pairChain K b c + pairChain K a c := by
@@ -555,7 +555,7 @@ private theorem orderedNormalizedBoundary_triangle_mod_two
     show pairChain K a c = Pi.single eac 1 by
       simpa only [eac] using pairChain_of_face K hacFace hac]
   funext t
-  rw [SimplicialComplex.orderedNormalizedBoundary_single_apply]
+  rw [PiecewiseLinear.orderedNormalizedBoundary_single_apply]
   rw [simplexBoundaryCoefficient_mod_two (hcard := by
     rw [t.2.2]
     dsimp
@@ -659,7 +659,7 @@ private theorem orderedNormalizedBoundary_pair_mod_two
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     {a b : E} (habFace : {a, b} ∈ K.faces) (hab : a ≠ b) :
-    SimplicialComplex.orderedNormalizedBoundary (k := ZMod 2)
+    PiecewiseLinear.orderedNormalizedBoundary (k := ZMod 2)
         K.toPreAbstractSimplicialComplex 0
         (Pi.single ⟨{a, b}, habFace, Finset.card_pair hab⟩ 1) =
       Pi.single ⟨{a}, K.down_closed habFace (by simp) (by simp), Finset.card_singleton a⟩ 1 +
@@ -675,12 +675,12 @@ private theorem orderedNormalizedBoundary_pair_mod_two
       (fun v : {s : Finset E // s ∈ K.faces ∧ s.card = 1} => v.1) h
     change ({a} : Finset E) = {b} at hsets
     exact hab (Finset.singleton_inj.mp hsets)
-  change SimplicialComplex.orderedNormalizedBoundary (k := ZMod 2)
+  change PiecewiseLinear.orderedNormalizedBoundary (k := ZMod 2)
       K.toPreAbstractSimplicialComplex 0
       (Pi.single ⟨{a, b}, habFace, Finset.card_pair hab⟩ 1) =
     Pi.single va 1 + Pi.single vb 1
   funext t
-  rw [SimplicialComplex.orderedNormalizedBoundary_single_apply]
+  rw [PiecewiseLinear.orderedNormalizedBoundary_single_apply]
   rw [simplexBoundaryCoefficient_mod_two (hcard := by
     rw [t.2.2]
     dsimp
@@ -720,16 +720,16 @@ theorem exists_not_isCoboundary_of_bettiNumber_one_pos
   let X := SimplicialComplex.orderedSimplicialSet K.toPreAbstractSimplicialComplex
   let R := ModuleCat.of (ZMod 2) (ZMod 2)
   let C := X.normalizedChainComplex R
-  let e₀ := SimplicialComplex.orderedNormalizedChainEquiv (k := ZMod 2)
+  let e₀ := PiecewiseLinear.orderedNormalizedChainEquiv (k := ZMod 2)
     K.toPreAbstractSimplicialComplex 0
-  let e₁ := SimplicialComplex.orderedNormalizedChainEquiv (k := ZMod 2)
+  let e₁ := PiecewiseLinear.orderedNormalizedChainEquiv (k := ZMod 2)
     K.toPreAbstractSimplicialComplex 1
-  let e₂ := SimplicialComplex.orderedNormalizedChainEquiv (k := ZMod 2)
+  let e₂ := PiecewiseLinear.orderedNormalizedChainEquiv (k := ZMod 2)
     K.toPreAbstractSimplicialComplex 2
   have hnorm := (isoOfQuasiIsoAt (X.toNormalizedChainComplex R) 1).toLinearEquiv.finrank_eq
   change Module.finrank (ZMod 2) ((X.chainComplex R).homology 1) =
     Module.finrank (ZMod 2) (C.homology 1) at hnorm
-  have hreal := (DifferentialGeometry.SSet.realizationHomologyIso R X 1).toLinearEquiv.finrank_eq
+  have hreal := (DifferentialGeometry.Topology.SimplicialSet.SSet.realizationHomologyIso R X 1).toLinearEquiv.finrank_eq
   let F := (singularHomologyFunctor (ModuleCat (ZMod 2)) 1).obj R
   let e : _root_.SSet.toTop.obj X ≅ TopCat.of K.space :=
     TopCat.isoOfHomeo (by simpa [X] using
@@ -819,7 +819,7 @@ theorem exists_not_isCoboundary_of_bettiNumber_one_pos
           e₁.symm (pairChain K a b + pairChain K b c + pairChain K a c) := by
         apply e₁.injective
         rw [e₁.apply_symm_apply]
-        simpa [SimplicialComplex.orderedNormalizedBoundary, C, X, e₁, e₂, q] using hcoord
+        simpa [PiecewiseLinear.orderedNormalizedBoundary, C, X, e₁, e₂, q] using hcoord
       have hzero := hφBoundaryC (e₂.symm (Pi.single q 1))
       rw [hchain] at hzero
       simp only [map_add] at hzero
@@ -855,7 +855,7 @@ theorem exists_not_isCoboundary_of_bettiNumber_one_pos
             ⟨{a}, haFace, Finset.card_singleton a⟩ 1 +
           Pi.single
             ⟨{b}, hbFace, Finset.card_singleton b⟩ 1 := by
-      simpa [SimplicialComplex.orderedNormalizedBoundary, C, X, e₀, e₁] using hcoord
+      simpa [PiecewiseLinear.orderedNormalizedBoundary, C, X, e₀, e₁] using hcoord
     dsimp only [g, LinearMap.comp_apply]
     change _ = gCoord (e₀ (C.d 1 0
       (e₁.symm (Pi.single ⟨{a, b}, hsFace, Finset.card_pair hab⟩ 1))))

@@ -9,9 +9,9 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 theorem abs_wallSide_one_sub_le (σ : CompactShape) (z w : ℂ) :
     |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
@@ -20,6 +20,6 @@ theorem abs_wallSide_one_sub_le (σ : CompactShape) (z w : ℂ) :
   refine (abs_im_le_norm _).trans ?_
   rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

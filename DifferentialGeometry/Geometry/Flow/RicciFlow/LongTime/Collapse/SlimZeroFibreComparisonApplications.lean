@@ -3,9 +3,10 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SimultaneousSlimComparison
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SimultaneousSlimComparisonApplications
 
+open DifferentialGeometry.Topology.FiberBundle
+
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,35 +16,27 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
-  SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
-  SlimProductModel.instBundleN SlimProductModel.instRiemannianN SlimProductModel.instMetricW
-  SlimProductModel.instCompactW
+attribute [local instance] Collapse.SlimProductModel.instMetricN Collapse.SlimProductModel.instChartedN
+  Collapse.SlimProductModel.instManifoldN Collapse.SlimProductModel.instProperN Collapse.SlimProductModel.instConnectedN
+  Collapse.SlimProductModel.instBundleN Collapse.SlimProductModel.instRiemannianN Collapse.SlimProductModel.instMetricW
+  Collapse.SlimProductModel.instCompactW
 
-attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
-  SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
+attribute [local instance] Collapse.SlimSurfaceFactor.instMetricS Collapse.SlimSurfaceFactor.instChartedS
+  Collapse.SlimSurfaceFactor.instManifoldS Collapse.SlimSurfaceFactor.instBundleS Collapse.SlimSurfaceFactor.instRiemannianS
 
 theorem eventually_slim_zero_fibres_smooth_sphere_or_torus
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
@@ -58,7 +51,7 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{u, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{u, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -66,7 +59,7 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus
       ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{u, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{u, 0} →
       ∀ ζ : ℝ, β 1 < ζ → ζ < 1 →
       ∃ εz δ' Λ' : ℝ, 0 < εz ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ T V : ℝ, 0 < T → 20 * Λ' ≤ T → T ≤ V →
@@ -75,13 +68,13 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
         (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p, ∃ Js : Set (X i), Js.Finite ∧
         ∀ j ∈ Js, ∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
@@ -90,21 +83,21 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus
               (WithLp.toLp 2 ((0 : ℝ), z)) (β 1),
           let hMc : CompleteSpace (X i) := complete_of_compact
           letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-          letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          letI := Collapse.radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
             Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
-            radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            Collapse.radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace (X i) :=
             ((mX i).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
           let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (X i) :=
             scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)
           have hnR : IsMetricNorm (I :=
             𝓘(ℝ, E3)) (M := X i) gR := isMetricNorm_of_riemannianBundle gR
-          ∃ c : SlimChart gR hnR Δ σs αs,
+          ∃ c : Collapse.SlimChart gR hnR Δ σs αs,
             let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-            let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+            let z₀ : BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
               ⟨0, zero_mem_normedBallOpens (mul_pos (by norm_num)
                 ((div_pos (by norm_num) hβ₂pos).trans hΔβ₂))⟩
             let _ := regularFiberChartedSpace f z₀
@@ -118,7 +111,7 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus
             Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
               Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
                 (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
-  have H := eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison.{u} hσs hσs1 K hK A hA
+  have H := Perelman.Collapse.FiniteSurface.eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison.{u} hσs hσs1 K hK A hA
   refine Exists.elim H fun a₂ H => ⟨a₂, H.1, fun γ hγ hγ1 => ?_⟩
   refine Exists.elim (H.2 γ hγ hγ1) fun β₀ H =>
     ⟨β₀, H.1, H.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
@@ -145,7 +138,7 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus
   exact (H.2.2.2 T V hT hTΛ hTV X g hmetric α hα hstand hder o).mono fun i hi =>
     Exists.elim hi fun ρ hi => Exists.elim hi fun hρpos hi =>
       ⟨ρ, hρpos, Exists.elim hi.2.2.2.2 fun Js hJ => ⟨Js, hJ.1, fun j hj =>
-        slimCentre_zeroFibre_smooth_type_of_comparison hΔ1 K (X i) (g i) (hmetric i) ρ hρpos j
+        Collapse.slimCentre_zeroFibre_smooth_type_of_comparison hΔ1 K (X i) (g i) (hmetric i) ρ hρpos j
           (hJ.2.2.2.2.2.1 j hj)⟩⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

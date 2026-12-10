@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
 
@@ -89,4 +89,4 @@ theorem PairedAngleComparison.card_le_dimH
       (show 0 < 2 * β by positivity) hquality hcomplete
   exact hd.trans (dimH_mono hV)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

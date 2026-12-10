@@ -10,10 +10,10 @@ open Set Filter
 namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -34,7 +34,7 @@ theorem armPt_succ_eq :
     c.d.armPt c.hkq c.ε (c.i + 1) = (-(c.σ * Real.sqrt (2 * c.ε))) • c.e₀' := by
   have hcases : ∀ j : Fin 2, j = 0 ∨ j = 1 := by decide
   unfold MorseNormalChart.armPt e₀' e₀ σ
-  rw [← ModelField.recombineL_apply, ← ModelField.recombineL_apply, ← map_smul]
+  rw [← Morse.Strip.Foundations.recombineL_apply, ← Morse.Strip.Foundations.recombineL_apply, ← map_smul]
   congr 1
   rcases hcases c.i with h | h <;> rw [h] <;> simp
 
@@ -47,27 +47,27 @@ theorem sheetNeg_zero : c.sheetNeg 0 = c.d.armPt c.hkq c.ε (c.i + 1) := by
   rw [norm_zero, zero_pow two_ne_zero, add_zero]
   have : recombine c.d.hk (0 : EuclideanSpace ℝ (Fin c.d.k))
       (0 : EuclideanSpace ℝ (Fin (n - c.d.k))) = 0 := by
-    rw [← ModelField.recombineL_apply]; exact map_zero _
+    rw [← Morse.Strip.Foundations.recombineL_apply]; exact map_zero _
   rw [this, add_zero]
 
 theorem posPart_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     posPart c.d.hk (c.sheetNeg v) = v := by
   unfold sheetNeg
-  rw [← ModelField.posPartL_apply (y :=
+  rw [← Morse.Strip.Foundations.posPartL_apply (y :=
       (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • c.e₀' + recombine c.d.hk 0 v),
     ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
-  simp only [ModelField.posPartL_apply]
-  rw [c.posPart_e₀', smul_zero, zero_add, Morse.CellAttachment.posPart_recombine]
+  simp only [Morse.Strip.Foundations.posPartL_apply]
+  rw [c.posPart_e₀', smul_zero, zero_add, Morse.Attachment.ModelCell.posPart_recombine]
 
 theorem negPart_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     negPart c.d.hk (c.sheetNeg v) =
       (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • negPart c.d.hk c.e₀' := by
   unfold sheetNeg
-  rw [← ModelField.negPartL_apply (y :=
+  rw [← Morse.Strip.Foundations.negPartL_apply (y :=
       (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • c.e₀' + recombine c.d.hk 0 v),
     ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
-  simp only [ModelField.negPartL_apply]
-  rw [Morse.CellAttachment.negPart_recombine, add_zero]
+  simp only [Morse.Strip.Foundations.negPartL_apply]
+  rw [Morse.Attachment.ModelCell.negPart_recombine, add_zero]
 
 theorem uq_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     uq c.d.hk c.hkq (c.sheetNeg v) = -(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2)) := by
@@ -88,12 +88,12 @@ theorem continuous_sheetNeg : Continuous c.sheetNeg := by
     (continuous_const.mul ((continuous_const.add (continuous_norm.pow 2)).sqrt)).neg
   have h2 : Continuous fun v : EuclideanSpace ℝ (Fin (n - c.d.k)) =>
       recombine c.d.hk (0 : EuclideanSpace ℝ (Fin c.d.k)) v := by
-    have := (ModelField.recombineL c.d.hk).continuous.comp
+    have := (Morse.Strip.Foundations.recombineL c.d.hk).continuous.comp
       (continuous_const.prodMk continuous_id :
         Continuous fun v : EuclideanSpace ℝ (Fin (n - c.d.k)) =>
           ((0 : EuclideanSpace ℝ (Fin c.d.k)), v))
     refine this.congr fun v => ?_
-    exact ModelField.recombineL_apply c.d.hk 0 v
+    exact Morse.Strip.Foundations.recombineL_apply c.d.hk 0 v
   exact (h1.smul continuous_const).add h2
 
 theorem eq_sheetNeg {y : Fin n → ℝ} (hnf : morseNormalForm c.d.hk (f q) y = f q - c.ε)
@@ -131,7 +131,7 @@ theorem hi₁_le_of_mem_qSupportRegion (k : c.CancelConsts) {y : Fin n → ℝ}
     (hy : y ∈ qSupportRegion c.d.hk c.hkq k.δ k.τ c.σ c.uB) : c.hi₁ ≤ f (c.d.χ y) := by
   have hyR : morseNorm n y ≤ c.d.R := by
     have := (morseNorm_sq_le_of_mem_qSupportRegion c.d.hk c.hkq hy).trans k.Kq_radius_lt.le
-    exact ((Real.le_sqrt (ModelField.morseNorm_nonneg y) (by linarith [c.hε])).2 this).trans
+    exact ((Real.le_sqrt (Morse.Strip.Foundations.morseNorm_nonneg y) (by linarith [c.hε])).2 this).trans
       (by linarith [c.sqrt_three_ε_lt_rmq, (c.D.hrm q c.hq).2])
   rw [c.f_chart_q hyR]
   have := hy.1
@@ -304,7 +304,7 @@ theorem exists_mζ (k : c.CancelConsts) : ∃ m : ℝ, 0 < m ∧ ∀ y : Fin n �
     have hA := c.ρA_sq_eq
     have hB' := c.ρB_sq_eq
     have hl := pow_le_pow_left₀ hρA.le h1 2
-    have hu := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) h2 2
+    have hu := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) h2 2
     have := c.c₁_sub_half_lt_lo₁
     have := c.lo₂_lt_hi₁
     have := c.hi₁_mem_levels

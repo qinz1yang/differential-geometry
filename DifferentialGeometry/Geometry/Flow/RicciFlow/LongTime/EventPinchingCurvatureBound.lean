@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Calculus.LinearCeiling
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -13,12 +12,10 @@ noncomputable section
 
 open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -26,10 +23,10 @@ theorem conj1_arith {A C Rk ρ2 S : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) (hρ1 : 1
     (hceil : Rk ≤ ρ2) (hS : (2 * (A + C) + 1) * ρ2 ≤ S) : 2 * max A (C * Rk) < S :=
   DifferentialGeometry.two_mul_max_lt_of_linear_ceiling hA hC hρ1 hceil hS
 
-theorem conj1_of_recent_ceil {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF q : CutoffParameters}
+theorem conj1_of_recent_ceil {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF q : Surgery.Topology.CutoffParameters}
     (records : ∀ n (e : Fin (F.tower.history n).eventCount),
-      GeometricCutoffRecord (F.tower.history n).toHistory e pF)
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e pF)
     (hpq : ∀ t : ℝ, 0 ≤ t → pF.neckRadius t = q.neckRadius t)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδ : Tendsto pF.delta atTop (𝓝 0))
     (hrec : ∀ η : ℝ, 0 < η → ∃ T : ℝ, 0 < T ∧
@@ -37,14 +34,14 @@ theorem conj1_of_recent_ceil {P : OrientedThreeStage.{u}} {g : P.Metric}
         (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
         ∀ h, (records n e).nominalRadius h ≤ η * pF.neckRadius t) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
         (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-      ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+      ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
         (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
         (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -130,8 +127,9 @@ theorem conj1_of_recent_ceil {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact conj1_arith hA0 hC (hR1.trans (hceil k)) (hceil k) hsep
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem curvature_operator_lower_bound_of_event_pinched (K : RetainedCoreHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.curvature_operator_lower_bound_of_event_pinched (K : Surgery.Topology.RetainedCoreHistory.{u})
     {phi : ℝ → ℝ} {w : ℝ}
     (hev : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow
@@ -154,10 +152,10 @@ theorem curvature_operator_lower_bound_of_event_pinched (K : RetainedCoreHistory
       K.toHistory.time_strictMono.monotone (Fin.le_last _)
     exact absurd (lt_of_lt_of_le hvj (hjl.trans hmem'.1)) (lt_irrefl _)
   | cast j' =>
-    rw [ObservedHistory.stageMetric_castSucc_apply]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
     exact hev j' v ⟨hmem, hvw⟩ x
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

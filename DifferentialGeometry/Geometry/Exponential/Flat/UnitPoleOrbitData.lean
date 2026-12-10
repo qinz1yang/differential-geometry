@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -78,4 +78,4 @@ theorem affineFree_unitPole_orbit_data (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
         MulAction.card_orbit_mul_card_stabilizer_eq_card_group H (e i).out
     exact ⟨hd, hprod⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

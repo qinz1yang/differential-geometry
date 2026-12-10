@@ -9,11 +9,11 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 open Set unitInterval
 
@@ -66,7 +66,6 @@ private lemma linParam_one (t₀ t₁ : ℝ) :
 
 end TruncateHomotopy
 
-open TruncateHomotopy in
 lemma truncateOfLE_homotopic_subpath
     {X : Type*} [TopologicalSpace X] {a b : X} (γ : _root_.Path a b)
     {t₀ t₁ : ℝ} (h : t₀ ≤ t₁) (ht₀ : t₀ ∈ I) (ht₁ : t₁ ∈ I) :
@@ -76,7 +75,7 @@ lemma truncateOfLE_homotopic_subpath
         (_root_.Path.extend_extends' γ ⟨t₁, ht₁⟩)) := by
   refine ⟨{
     toFun := fun ut => γ.extend
-      ((1 - (ut.1 : ℝ)) * truncParam t₀ t₁ ut.2 + (ut.1 : ℝ) * linParam t₀ t₁ ut.2)
+      ((1 - (ut.1 : ℝ)) * TruncateHomotopy.truncParam t₀ t₁ ut.2 + (ut.1 : ℝ) * TruncateHomotopy.linParam t₀ t₁ ut.2)
     continuous_toFun := ?cont
     map_zero_left := ?mz
     map_one_left := ?mo
@@ -85,17 +84,17 @@ lemma truncateOfLE_homotopic_subpath
     refine γ.continuous_extend.comp ?_
     refine ((continuous_const.sub
       (continuous_subtype_val.comp continuous_fst)).mul
-        ((continuous_truncParam t₀ t₁).comp continuous_snd)).add ?_
+        ((TruncateHomotopy.continuous_truncParam t₀ t₁).comp continuous_snd)).add ?_
     exact (continuous_subtype_val.comp continuous_fst).mul
-      ((continuous_linParam t₀ t₁).comp continuous_snd)
+      ((TruncateHomotopy.continuous_linParam t₀ t₁).comp continuous_snd)
   case mz =>
     intro s
-    change γ.extend ((1 - ((0 : I) : ℝ)) * truncParam t₀ t₁ s
-        + ((0 : I) : ℝ) * linParam t₀ t₁ s)
+    change γ.extend ((1 - ((0 : I) : ℝ)) * TruncateHomotopy.truncParam t₀ t₁ s
+        + ((0 : I) : ℝ) * TruncateHomotopy.linParam t₀ t₁ s)
       = (γ.truncateOfLE h).toContinuousMap s
     rw [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
-    change γ.extend (truncParam t₀ t₁ s) = (γ.truncateOfLE h) s
-    unfold truncParam
+    change γ.extend (TruncateHomotopy.truncParam t₀ t₁ s) = (γ.truncateOfLE h) s
+    unfold TruncateHomotopy.truncParam
     have hcoe :
         ((γ.truncateOfLE h) s : X) = ((γ.truncate t₀ t₁) s : X) := by
       simp [_root_.Path.truncateOfLE, _root_.Path.cast_coe]
@@ -103,15 +102,15 @@ lemma truncateOfLE_homotopic_subpath
     rfl
   case mo =>
     intro s
-    change γ.extend ((1 - ((1 : I) : ℝ)) * truncParam t₀ t₁ s
-        + ((1 : I) : ℝ) * linParam t₀ t₁ s)
+    change γ.extend ((1 - ((1 : I) : ℝ)) * TruncateHomotopy.truncParam t₀ t₁ s
+        + ((1 : I) : ℝ) * TruncateHomotopy.linParam t₀ t₁ s)
       = ((γ.subpath ⟨t₀, ht₀⟩ ⟨t₁, ht₁⟩).cast _ _).toContinuousMap s
     rw [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
-    change γ.extend (linParam t₀ t₁ s) = ((γ.subpath ⟨t₀, ht₀⟩ ⟨t₁, ht₁⟩).cast _ _) s
+    change γ.extend (TruncateHomotopy.linParam t₀ t₁ s) = ((γ.subpath ⟨t₀, ht₀⟩ ⟨t₁, ht₁⟩).cast _ _) s
     rw [_root_.Path.cast_coe]
-    change γ.extend (linParam t₀ t₁ s)
+    change γ.extend (TruncateHomotopy.linParam t₀ t₁ s)
         = γ (Icc.convexComb (⟨t₀, ht₀⟩ : I) ⟨t₁, ht₁⟩ s)
-    unfold linParam
+    unfold TruncateHomotopy.linParam
     have hmem : ((1 - (s : ℝ)) * t₀ + (s : ℝ) * t₁) ∈ (Icc 0 1 : Set ℝ) :=
       (Icc.convexComb (⟨t₀, ht₀⟩ : I) ⟨t₁, ht₁⟩ s).2
     rw [_root_.Path.extend_apply _ hmem]
@@ -120,18 +119,18 @@ lemma truncateOfLE_homotopic_subpath
     intro u s hs
     rcases hs with hs0 | hs1
     · subst hs0
-      change γ.extend ((1 - (u : ℝ)) * truncParam t₀ t₁ 0 + (u : ℝ) * linParam t₀ t₁ 0)
+      change γ.extend ((1 - (u : ℝ)) * TruncateHomotopy.truncParam t₀ t₁ 0 + (u : ℝ) * TruncateHomotopy.linParam t₀ t₁ 0)
           = (γ.truncateOfLE h).toContinuousMap 0
-      rw [truncParam_zero ht₀.1 h, linParam_zero]
+      rw [TruncateHomotopy.truncParam_zero ht₀.1 h, TruncateHomotopy.linParam_zero]
       have hcomb : (1 - (u : ℝ)) * t₀ + (u : ℝ) * t₀ = t₀ := by ring
       rw [hcomb]
       change γ.extend t₀ = (γ.truncateOfLE h) 0
       rw [_root_.Path.source]
     · rw [Set.mem_singleton_iff] at hs1
       subst hs1
-      change γ.extend ((1 - (u : ℝ)) * truncParam t₀ t₁ 1 + (u : ℝ) * linParam t₀ t₁ 1)
+      change γ.extend ((1 - (u : ℝ)) * TruncateHomotopy.truncParam t₀ t₁ 1 + (u : ℝ) * TruncateHomotopy.linParam t₀ t₁ 1)
           = (γ.truncateOfLE h).toContinuousMap 1
-      rw [truncParam_one h ht₁.2, linParam_one]
+      rw [TruncateHomotopy.truncParam_one h ht₁.2, TruncateHomotopy.linParam_one]
       have hcomb : (1 - (u : ℝ)) * t₁ + (u : ℝ) * t₁ = t₁ := by ring
       rw [hcomb]
       change γ.extend t₁ = (γ.truncateOfLE h) 1
@@ -271,10 +270,10 @@ lemma Path.trans_truncate_homotopic
     chain2.trans step4_h
   exact chain3.symm
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

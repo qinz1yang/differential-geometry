@@ -72,29 +72,26 @@ import all Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise
     tensorInnerPointwise_nonneg)
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -104,7 +101,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance AbstractChartPullCutoff.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
@@ -120,7 +117,7 @@ lemma pouWeightTsupport_isCompact (α : M) :
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma pouWeightTsupport_subset_source (α : M) :
     pouWeightTsupport (I := I) (M := M) α ⊆ (chartAt H α).source :=
-  DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+  DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
 
 def cutoffKernelSet (α : M) : Set M :=
   (exists_compact_closed_between (pouWeightTsupport_isCompact (I := I) (M := M) α)
@@ -224,7 +221,7 @@ def cutoffComponentScalar
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     M → ℝ :=
   fun x : M => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-    tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x
 
 def cutoffComponentEuclid
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -232,7 +229,7 @@ def cutoffComponentEuclid
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EuclN → ℝ :=
-  chartPushedRaw (I := I) (M := M) α
+  Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (cutoffComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -248,7 +245,7 @@ lemma cutoffComponentScalar_tsupport_subset_source
   exact tsupport_smul_subset_left
     (f := fun x : M => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
       M → ℝ) x)
-    (g := tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+    (g := DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma cutoffComponentScalar_contMDiff
@@ -265,10 +262,10 @@ lemma cutoffComponentScalar_contMDiff
         (fun y : M => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
           M → ℝ) y) :=
       (chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯).contMDiff
-    have hRaw_on := tensorChartComponentRaw_contMDiffOn_chart_source
+    have hRaw_on := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source
       (I := I) (M := M) g r s S α Idx Jdx
     have hRaw_at : ContMDiffAt I (𝓘(ℝ, ℝ)) ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) x :=
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) x :=
       hRaw_on.contMDiffAt
         (IsOpen.mem_nhds (chartAt H α).open_source hx_chart)
     exact (hcut.contMDiffAt).mul hRaw_at
@@ -313,7 +310,7 @@ lemma cutoffComponentEuclid_eq_chartPushedRaw
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx =
-      chartPushedRaw I α
+      Integration.Measure.Chart.chartPushedRaw I α
         (cutoffComponentScalar (I := I) (M := M) g r s S α Idx Jdx) := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -327,7 +324,7 @@ lemma cutoffComponentEuclid_apply_of_mem
       cutoffComponentScalar (I := I) (M := M) g r s S α Idx Jdx
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
   rw [cutoffComponentEuclid_eq_chartPushedRaw]
-  exact chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma cutoffComponentEuclid_apply_of_notMem
@@ -338,7 +335,7 @@ lemma cutoffComponentEuclid_apply_of_notMem
     {y : EuclN} (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
     cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx y = 0 := by
   rw [cutoffComponentEuclid_eq_chartPushedRaw]
-  exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffComponentEuclid_contDiffOn
@@ -391,20 +388,20 @@ private noncomputable def chartTensorInnerPointwiseRsModelCLM
     { toFun := fun T₀ =>
         LinearMap.toContinuousLinearMap
           { toFun := fun T₁ =>
-              chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T₀ T₁
+              ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T₀ T₁
             map_add' := fun T₁ T₁' =>
-              chartTensorInnerPointwise_rs_model_add_right (I := I) (M := M)
+              ChartTensor.Inner.chartTensorInnerPointwise_rs_model_add_right (I := I) (M := M)
                 g r s α b T₀ T₁ T₁'
             map_smul' := fun c T₁ =>
-              chartTensorInnerPointwise_rs_model_smul_right (I := I) (M := M)
+              ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_right (I := I) (M := M)
                 g r s α b c T₀ T₁ }
       map_add' := fun T₀ T₀' => by
         ext T₁
-        exact chartTensorInnerPointwise_rs_model_add_left (I := I) (M := M)
+        exact ChartTensor.Inner.chartTensorInnerPointwise_rs_model_add_left (I := I) (M := M)
           g r s α b T₀ T₀' T₁
       map_smul' := fun c T₀ => by
         ext T₁
-        exact chartTensorInnerPointwise_rs_model_smul_left (I := I) (M := M)
+        exact ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_left (I := I) (M := M)
           g r s α b c T₀ T₁ }
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -415,7 +412,7 @@ lemma sq_norm_le_const_mul_chartTensorInner_on_compact
     (hK_M_sub : K_M ⊆ (trivializationAt E (TangentSpace I) α).baseSet) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ b : M, b ∈ K_M → ∀ T : TensorRSModel r s ℝ E,
-        ‖T‖ ^ 2 ≤ K * chartTensorInnerPointwiseRsModel
+        ‖T‖ ^ 2 ≤ K * ChartTensor.Inner.chartTensorInnerPointwiseRsModel
           (I := I) (M := M) g r s α b T T := by
   classical
   have hcont : ContinuousOn
@@ -428,7 +425,7 @@ lemma sq_norm_le_const_mul_chartTensorInner_on_compact
       intro p hp
       exact ⟨hK_M_sub hp.1, hp.2⟩
     have hbase :=
-      (chartTensorInnerPointwise_rs_model_quadratic_continuousOn
+      (ChartTensor.InnerBounds.chartTensorInnerPointwise_rs_model_quadratic_continuousOn
         (I := I) (M := M) g r s α).mono hsub
     simpa [chartTensorInnerPointwiseRsModelCLM] using hbase
   obtain ⟨C, hC, hbound⟩ :=
@@ -438,7 +435,7 @@ lemma sq_norm_le_const_mul_chartTensorInner_on_compact
       hcont (by
         intro b hb T hT
         simpa [chartTensorInnerPointwiseRsModelCLM] using
-          chartTensorInnerPointwise_rs_model_pos_of_ne_zero
+          ChartTensor.InnerBounds.chartTensorInnerPointwise_rs_model_pos_of_ne_zero
             (I := I) (M := M) g r s α (T := T) (hK_M_sub hb) hT)
   refine ⟨C, hC, ?_⟩
   intro b hb T
@@ -471,17 +468,17 @@ lemma cutoffComponentScalar_sq_le_const_mul_tensorInner
   obtain ⟨K, hK_nn, h_norm⟩ :=
     sq_norm_le_const_mul_chartTensorInner_on_compact
       (I := I) (M := M) (E := E) g r s α hKC_compact hKC_sub
-  set C_proj : ℝ := chartComponentProjectionUniformBound (E := E) r s
+  set C_proj : ℝ := Estimates.ChartComponent.chartComponentProjectionUniformBound (E := E) r s
   have hC_proj_nn : 0 ≤ C_proj :=
-    chartComponentProjectionUniformBound_nonneg (E := E) r s
+    Estimates.ChartComponent.chartComponentProjectionUniformBound_nonneg (E := E) r s
   refine ⟨C_proj ^ 2 * K, mul_nonneg (sq_nonneg _) hK_nn, ?_⟩
   intro S Idx Jdx b
   set χ : M → ℝ := fun x : M =>
     ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x with hχ_def
   set T : TensorRSModel r s ℝ E :=
-    tensorTrivProj (I := I) (M := M) g r s S α b with hT_def
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b with hT_def
   set P_IJ : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s Idx Jdx with hP_def
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx with hP_def
   have hQ_nn : 0 ≤ tensorInnerPointwise (I := I) (M := M) g r s b
       (S.toFun b) (S.toFun b) :=
     tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
@@ -493,7 +490,7 @@ lemma cutoffComponentScalar_sq_le_const_mul_tensorInner
     have h_proj_le : ‖P_IJ T‖ ≤ C_proj * ‖T‖ :=
       (ContinuousLinearMap.le_opNorm _ _).trans
         (mul_le_mul_of_nonneg_right
-          (tensorChartComponentProjection_norm_le_uniform (E := E) r s Idx Jdx)
+          (Estimates.ChartComponent.tensorChartComponentProjection_norm_le_uniform (E := E) r s Idx Jdx)
           (norm_nonneg _))
     have h_proj_sq_le : (P_IJ T) ^ 2 ≤ C_proj ^ 2 * ‖T‖ ^ 2 := by
       have h_abs : (P_IJ T) ^ 2 = ‖P_IJ T‖ ^ 2 := by
@@ -510,7 +507,7 @@ lemma cutoffComponentScalar_sq_le_const_mul_tensorInner
         tensorInnerPointwise (I := I) (M := M) g r s b
           (S.toFun b) (S.toFun b) := by
       have h := h_norm b hb T
-      rwa [hT_def, chartTensorInner_tensorTrivProj_eq_tensorInner_toFun
+      rwa [hT_def, Estimates.ChartComponent.chartTensorInner_tensorTrivProj_eq_tensorInner_toFun
         (I := I) (M := M) g r s α S hb_base] at h
     have hC_proj_sq_nn : 0 ≤ C_proj ^ 2 := sq_nonneg _
     have h_chain_sq : (P_IJ T) ^ 2 ≤
@@ -615,7 +612,7 @@ private lemma cutoffComponentScalar_eLpNorm_le_uniform
         eLpNorm (cutoffComponentScalar (I := I) (M := M) g r s S α Idx Jdx) 2
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C *
-            ENNReal.ofReal (tensorL2Norm (I := I) (M := M) g r s S.toFun) := by
+            ENNReal.ofReal (Integration.L2.Pairing.tensorL2Norm (I := I) (M := M) g r s S.toFun) := by
   classical
   obtain ⟨C, hC_nn, h_pt⟩ :=
     cutoffComponentScalar_sq_le_const_mul_tensorInner
@@ -630,19 +627,19 @@ private lemma cutoffComponentScalar_eLpNorm_le_uniform
         (S.toFun b) (S.toFun b)) μ :=
     SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S S
   have h_inner_nn :
-      0 ≤ tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun := by
-    unfold tensorL2Inner
+      0 ≤ Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun := by
+    unfold Integration.L2.Pairing.tensorL2Inner
     exact integral_nonneg (fun b =>
       tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _)
   have h_norm_sq :
-      tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun =
-        (tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 := by
-    unfold tensorL2Norm
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun =
+        (Integration.L2.Pairing.tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 := by
+    unfold Integration.L2.Pairing.tensorL2Norm
     rw [sq, Real.mul_self_sqrt h_inner_nn]
   have h_sq_bound :
       (eLpNorm f 2 μ) ^ 2 ≤
         ENNReal.ofReal (C *
-          tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun) := by
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun) := by
     have h_pt_enn : ∀ b : M,
         (‖f b‖ₑ : ℝ≥0∞) ^ 2 ≤
           ENNReal.ofReal (C * tensorInnerPointwise (I := I) (M := M)
@@ -674,20 +671,20 @@ private lemma cutoffComponentScalar_eLpNorm_le_uniform
       h_C_smul_int h_C_smul_nn).symm] at h_lint_le
     rwa [show ∫ b, C * tensorInnerPointwise (I := I) (M := M) g r s b
         (S.toFun b) (S.toFun b) ∂μ =
-        C * tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun from by
-      unfold tensorL2Inner; rw [integral_const_mul]] at h_lint_le
+        C * Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun from by
+      unfold Integration.L2.Pairing.tensorL2Inner; rw [integral_const_mul]] at h_lint_le
   have h_total_nn : 0 ≤ C *
-      tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun :=
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun :=
     mul_nonneg hC_nn h_inner_nn
   have h_eLp := eLpNorm_two_le_ofReal_sqrt h_total_nn h_sq_bound
   have h_sqrt_factor :
-      Real.sqrt (C * tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun) =
-        Real.sqrt C * tensorL2Norm (I := I) (M := M) g r s S.toFun := by
+      Real.sqrt (C * Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun) =
+        Real.sqrt C * Integration.L2.Pairing.tensorL2Norm (I := I) (M := M) g r s S.toFun := by
     rw [h_norm_sq, Real.sqrt_mul hC_nn,
-      show (tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 =
-        tensorL2Norm (I := I) (M := M) g r s S.toFun *
-          tensorL2Norm (I := I) (M := M) g r s S.toFun from by ring,
-      Real.sqrt_mul_self (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun)]
+      show (Integration.L2.Pairing.tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 =
+        Integration.L2.Pairing.tensorL2Norm (I := I) (M := M) g r s S.toFun *
+          Integration.L2.Pairing.tensorL2Norm (I := I) (M := M) g r s S.toFun from by ring,
+      Real.sqrt_mul_self (Integration.L2.Pairing.tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun)]
   rw [h_sqrt_factor, ENNReal.ofReal_mul (Real.sqrt_nonneg _)] at h_eLp
   exact h_eLp
 
@@ -733,7 +730,7 @@ lemma cutoffComponentScalar_chartImage_subset_kernel
   exact tsupport_smul_subset_left
     (f := fun x : M => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
       M → ℝ) x)
-    (g := tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+    (g := DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [CompleteSpace E] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -751,7 +748,7 @@ lemma cutoffComponentEuclid_eLpNorm_le_uniform
     cutoffComponentScalar_eLpNorm_le_uniform (I := I) (M := M) g r s α
   by_cases hker : (cutoffChartKernel (I := I) (M := M) α).Nonempty
   · obtain ⟨C₂, hC₂_pos, h_bridge⟩ :=
-      eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform
+      Integration.Measure.Chart.eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform
         (I := I) (M := M) g α
         (cutoffChartKernel_isCompact (I := I) (M := M) α) hker
         (cutoffChartKernel_subset_target (I := I) (M := M) α)
@@ -769,7 +766,7 @@ lemma cutoffComponentEuclid_eLpNorm_le_uniform
           (I := I) (M := M) g r s S α Idx Jdx)
     have h2 := h_scalar S Idx Jdx
     have h_chain :
-        eLpNorm (chartPushedRaw I α
+        eLpNorm (Integration.Measure.Chart.chartPushedRaw I α
             (cutoffComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx)) 2
             ((volume : Measure EuclN).restrict
@@ -804,8 +801,8 @@ lemma cutoffComponentEuclid_eLpNorm_le_uniform
         g r s S α Idx Jdx, h_scalar_zero]
       funext y
       by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-      · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
-      · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+      · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+      · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
     rw [h_comp_zero, ENNReal.ofReal_zero, zero_mul]
     rw [show (fun _ : EuclN => (0 : ℝ)) = (0 : EuclN → ℝ) from rfl, eLpNorm_zero]
 
@@ -836,10 +833,10 @@ private lemma cutoffComponentScalar_add
   funext x
   unfold cutoffComponentScalar
   have hraw_add :
-      tensorChartComponentRaw (I := I) (M := M) g r s (S₁ + S₂) α Idx Jdx x =
-        tensorChartComponentRaw (I := I) (M := M) g r s S₁ α Idx Jdx x +
-          tensorChartComponentRaw (I := I) (M := M) g r s S₂ α Idx Jdx x := by
-    unfold tensorChartComponentRaw tensorTrivProj
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s (S₁ + S₂) α Idx Jdx x =
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S₁ α Idx Jdx x +
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S₂ α Idx Jdx x := by
+    unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
     rw [show (S₁ + S₂).toSection x = S₁.toSection x + S₂.toSection x from by
       rw [SmoothCcTensor.toSection_add]; rfl, ContinuousLinearMap.map_add,
         ContinuousLinearMap.map_add]
@@ -857,9 +854,9 @@ private lemma cutoffComponentScalar_smul
   funext x
   unfold cutoffComponentScalar
   have hraw_smul :
-      tensorChartComponentRaw (I := I) (M := M) g r s (c • S) α Idx Jdx x =
-        c • tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x := by
-    unfold tensorChartComponentRaw tensorTrivProj
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s (c • S) α Idx Jdx x =
+        c • DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x := by
+    unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
     rw [show (c • S).toSection x = c • S.toSection x from by
       rw [SmoothCcTensor.toSection_smul]; rfl, ContinuousLinearMap.map_smul,
         ContinuousLinearMap.map_smul]
@@ -878,10 +875,10 @@ lemma cutoffComponentEuclid_add
   rw [cutoffComponentEuclid_eq_chartPushedRaw,
     cutoffComponentScalar_add (I := I) (M := M) g r s S₁ S₂ α Idx Jdx]
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
       cutoffComponentEuclid_apply_of_mem (I := I) (M := M) g r s S₁ α Idx Jdx hy,
       cutoffComponentEuclid_apply_of_mem (I := I) (M := M) g r s S₂ α Idx Jdx hy]
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
       cutoffComponentEuclid_apply_of_notMem
         (I := I) (M := M) g r s S₁ α Idx Jdx hy,
       cutoffComponentEuclid_apply_of_notMem
@@ -900,9 +897,9 @@ lemma cutoffComponentEuclid_smul
   rw [cutoffComponentEuclid_eq_chartPushedRaw,
     cutoffComponentScalar_smul (I := I) (M := M) g r s c S α Idx Jdx]
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
       cutoffComponentEuclid_apply_of_mem (I := I) (M := M) g r s S α Idx Jdx hy]
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
       cutoffComponentEuclid_apply_of_notMem
         (I := I) (M := M) g r s S α Idx Jdx hy, smul_zero]
 
@@ -968,7 +965,7 @@ lemma cutoffComponentLp_smul
 
 def cutoffComponentLpLin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     SmoothCcTensor g r s →ₗ[ℝ] Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) where
   toFun S := cutoffComponentLp (I := I) (M := M) g r s S α P₀.1 P₀.2
   map_add' S₁ S₂ :=
@@ -980,7 +977,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] private lemma cutoffComponentLpLin_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (S : SmoothCcTensor g r s) :
     cutoffComponentLpLin (I := I) (M := M) g r s α P₀ S =
       cutoffComponentLp (I := I) (M := M) g r s S α P₀.1 P₀.2 := rfl
@@ -989,7 +986,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma cutoffComponentLpLin_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ S : SmoothCcTensor g r s,
         ‖cutoffComponentLpLin (I := I) (M := M) g r s α P₀ S‖ ≤ C * ‖S‖ := by
@@ -1021,7 +1018,7 @@ lemma cutoffComponentLpLin_norm_le
 
 def cutoffComponentLpCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     SmoothCcTensor g r s →L[ℝ] Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   (cutoffComponentLpLin (I := I) (M := M) g r s α P₀).mkContinuous
     (cutoffComponentLpLin_norm_le (I := I) (M := M) g r s α P₀).choose
@@ -1031,7 +1028,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] private lemma cutoffComponentLpCLM_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (S : SmoothCcTensor g r s) :
     cutoffComponentLpCLM (I := I) (M := M) g r s α P₀ S =
       cutoffComponentLp (I := I) (M := M) g r s S α P₀.1 P₀.2 := rfl
@@ -1039,9 +1036,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma denseRange_smoothToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    DenseRange (smoothToTensorL2 (I := I) (M := M) g r s) := by
-  rw [show (smoothToTensorL2 (I := I) (M := M) g r s :
-        SmoothCcTensor g r s → TensorL2 r s g) =
+    DenseRange (Integration.L2.Tensor.smoothToTensorL2 (I := I) (M := M) g r s) := by
+  rw [show (Integration.L2.Tensor.smoothToTensorL2 (I := I) (M := M) g r s :
+        SmoothCcTensor g r s → Integration.L2.Hilbert.TensorL2 r s g) =
       ((↑) : SmoothCcTensor g r s →
         UniformSpace.Completion (SmoothCcTensor g r s)) from
       UniformSpace.Completion.coe_toComplL]
@@ -1050,9 +1047,9 @@ private lemma denseRange_smoothToTensorL2
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma isUniformInducing_smoothToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    IsUniformInducing (smoothToTensorL2 (I := I) (M := M) g r s) := by
-  rw [show (smoothToTensorL2 (I := I) (M := M) g r s :
-        SmoothCcTensor g r s → TensorL2 r s g) =
+    IsUniformInducing (Integration.L2.Tensor.smoothToTensorL2 (I := I) (M := M) g r s) := by
+  rw [show (Integration.L2.Tensor.smoothToTensorL2 (I := I) (M := M) g r s :
+        SmoothCcTensor g r s → Integration.L2.Hilbert.TensorL2 r s g) =
       ((↑) : SmoothCcTensor g r s →
         UniformSpace.Completion (SmoothCcTensor g r s)) from
       UniformSpace.Completion.coe_toComplL]
@@ -1060,27 +1057,27 @@ private lemma isUniformInducing_smoothToTensorL2
 
 def tensorL2ChartComponentCutoff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (u : TensorL2 r s g) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (u : Integration.L2.Hilbert.TensorL2 r s g) (α : M)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   ContinuousLinearMap.extend
     (cutoffComponentLpCLM (I := I) (M := M) g r s α P₀)
-    (smoothToTensorL2 (I := I) (M := M) g r s) u
+    (Integration.L2.Tensor.smoothToTensorL2 (I := I) (M := M) g r s) u
 
 def tensorL2ChartComponentCutoffCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
-    TensorL2 r s g →L[ℝ] Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    Integration.L2.Hilbert.TensorL2 r s g →L[ℝ] Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   ContinuousLinearMap.extend
     (cutoffComponentLpCLM (I := I) (M := M) g r s α P₀)
-    (smoothToTensorL2 (I := I) (M := M) g r s)
+    (Integration.L2.Tensor.smoothToTensorL2 (I := I) (M := M) g r s)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] lemma tensorL2ChartComponentCutoffCLM_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s)
-    (u : TensorL2 r s g) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+    (u : Integration.L2.Hilbert.TensorL2 r s g) :
     tensorL2ChartComponentCutoffCLM (I := I) (M := M) g r s α P₀ u =
       tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P₀ := rfl
 
@@ -1089,24 +1086,24 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma tensorL2ChartComponentCutoff_smoothToTensorL2_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-        (S : TensorL2 r s g) α P₀ =
+        (S : Integration.L2.Hilbert.TensorL2 r s g) α P₀ =
       (cutoffComponentEuclid_memLp (I := I) (M := M)
         g r s S α P₀.1 P₀.2).toLp
         (cutoffComponentEuclid (I := I) (M := M) g r s S α P₀.1 P₀.2) := by
   classical
   have h_extend :
       tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (smoothToTensorL2 (I := I) (M := M) g r s S) α P₀ =
+          (Integration.L2.Tensor.smoothToTensorL2 (I := I) (M := M) g r s S) α P₀ =
         cutoffComponentLpCLM (I := I) (M := M) g r s α P₀ S := by
     unfold tensorL2ChartComponentCutoff
     exact ContinuousLinearMap.extend_eq
       (cutoffComponentLpCLM (I := I) (M := M) g r s α P₀)
-      (e := smoothToTensorL2 (I := I) (M := M) g r s)
+      (e := Integration.L2.Tensor.smoothToTensorL2 (I := I) (M := M) g r s)
       (denseRange_smoothToTensorL2 (I := I) (M := M) g r s)
       (isUniformInducing_smoothToTensorL2 (I := I) (M := M) g r s) S
-  rw [smoothToTensorL2_apply] at h_extend
+  rw [Integration.L2.Tensor.smoothToTensorL2_apply] at h_extend
   rw [h_extend, cutoffComponentLpCLM_apply]
   rfl
 
@@ -1115,9 +1112,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorL2ChartComponentCutoff_smoothToTensorL2_coeFn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-        (S : TensorL2 r s g) α P₀ :
+        (S : Integration.L2.Hilbert.TensorL2 r s g) α P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
         chartLebesgueMeasure (I := I) (M := M) α]
       cutoffComponentEuclid (I := I) (M := M) g r s S α P₀.1 P₀.2 := by
@@ -1133,9 +1130,9 @@ private lemma cutoffComponentEuclid_eq_cutoff_mul_tensorComponentEuclid
     cutoffComponentEuclid (I := I) (M := M) g r s T α P.1 P.2 y =
       ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-        tensorComponentEuclid (I := I) (M := M) g r s T α P y := by
+        Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P y := by
   rw [cutoffComponentEuclid_apply_of_mem (I := I) (M := M) g r s T α P.1 P.2 hy,
-    tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r s T α P hy]
+    Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r s T α P hy]
   rfl
 
 omit [CompleteSpace E] in
@@ -1147,43 +1144,43 @@ private lemma cutoff_chartPull_integrand_eq
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x))
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
           cutoffComponentEuclid (I := I) (M := M) g r s T α P.1 P.2 y *
-          tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) =
+          Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) =
       ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
-          tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
-          tensorComponentEuclid (I := I) (M := M) g r s T α Q y := by
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+          Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
+          Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α Q y := by
   classical
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   set χb : ℝ := ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b
     with hχb_def
   have h_lhs_eq :
       (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
           cutoffComponentEuclid (I := I) (M := M) g r s T α P.1 P.2 y *
-          tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) =
+          Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) =
       ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
-          (χb * tensorComponentEuclid (I := I) (M := M) g r s T α P y) *
-          tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y := by
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+          (χb * Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P y) *
+          Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y := by
     refine Finset.sum_congr rfl (fun P _ => Finset.sum_congr rfl (fun Q _ => ?_))
     rw [cutoffComponentEuclid_eq_cutoff_mul_tensorComponentEuclid
       (I := I) (M := M) g r s T α P hy]
   rw [h_lhs_eq]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun P _ => Finset.sum_congr rfl (fun Q _ => ?_))
-  rw [covChartMetricGram_symm (I := I) (M := M) g r s α Q P y]
-  by_cases hSg_zero : tensorComponentEuclid (I := I) (M := M) g r s Sg α P y = 0
+  rw [Elliptic.TensorRegularity.CovDeriv.covChartMetricGram_symm (I := I) (M := M) g r s α Q P y]
+  by_cases hSg_zero : Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α P y = 0
   · rw [hSg_zero]; ring
   · have hb_support : b ∈ tsupport Sg.toFun := by
       have hraw_ne :
-          tensorChartComponentRaw (I := I) (M := M) g r s Sg α P.1 P.2 b ≠ 0 := by
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s Sg α P.1 P.2 b ≠ 0 := by
         intro hzero
         exact hSg_zero (by
-          rw [tensorComponentEuclid_apply_of_mem (I := I) (M := M)
+          rw [Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid_apply_of_mem (I := I) (M := M)
             g r s Sg α P hy, ← hb_def, hzero])
-      exact tensorChartComponentRaw_tsupport_subset
+      exact Elliptic.TensorRegularity.WeakSolution.tensorChartComponentRaw_tsupport_subset
         (I := I) (M := M) g r s Sg α P.1 P.2 (subset_tsupport _ hraw_ne)
     have hχb_one : χb = 1 :=
       chartKernelCutoff_eqOn_one (I := I) (M := M) α (hSg hb_support)
@@ -1193,9 +1190,9 @@ private noncomputable def chartPullCoeffCutoff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Sg : SmoothCcTensor g r s) (P : CompIdx E r s) : EuclN → ℝ :=
   fun y => ∑ Q : CompIdx E r s,
-    densityOnEuclid (I := I) g α y *
-      covChartMetricGram (I := I) (M := M) g r s α P Q y *
-      tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y
+    Elliptic.densityOnEuclid (I := I) g α y *
+      Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+      Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
@@ -1204,28 +1201,28 @@ private lemma chartPullCoeffCutoff_summand_continuous
     (Sg : SmoothCcTensor g r s) (P Q : CompIdx E r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
     Continuous (fun y : EuclN =>
-      densityOnEuclid (I := I) g α y *
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
-        tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) := by
+      Elliptic.densityOnEuclid (I := I) g α y *
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+        Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) := by
   classical
   have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α
   have hcontOn : ContinuousOn (fun y : EuclN =>
-      densityOnEuclid (I := I) g α y *
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
-        tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
+      Elliptic.densityOnEuclid (I := I) g α y *
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+        Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (((densityOnEuclid_contDiffOn (I := I) g α).continuousOn).mul
-      ((covChartMetricGram_contDiffOn (I := I) (M := M) g r s α P Q).continuousOn)).mul
-      ((tensorComponentEuclid_contDiffOn (I := I) (M := M) g r s Sg α Q).continuousOn)
+    (((Elliptic.densityOnEuclid_contDiffOn (I := I) g α).continuousOn).mul
+      ((Elliptic.TensorRegularity.CovDeriv.covChartMetricGram_contDiffOn (I := I) (M := M) g r s α P Q).continuousOn)).mul
+      ((Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid_contDiffOn (I := I) (M := M) g r s Sg α Q).continuousOn)
   have hsupp_subset : tsupport (fun y : EuclN =>
-      densityOnEuclid (I := I) g α y *
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
-        tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) ⊆
+      Elliptic.densityOnEuclid (I := I) g α y *
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+        Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) ⊆
       chartTargetEuclid (I := I) (M := M) α := by
     refine Subset.trans ?_
-      (tensorComponentEuclid_tsupport_subset (I := I) (M := M) g r s Sg α Q hSg)
+      (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid_tsupport_subset (I := I) (M := M) g r s Sg α Q hSg)
     refine closure_minimal ?_ (isClosed_tsupport _)
     intro y hy
     rw [Function.mem_support] at hy
@@ -1242,12 +1239,12 @@ private lemma chartPullCoeffCutoff_summand_hasCompactSupport
     (Sg : SmoothCcTensor g r s) (P Q : CompIdx E r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
     HasCompactSupport (fun y : EuclN =>
-      densityOnEuclid (I := I) g α y *
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
-        tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) := by
+      Elliptic.densityOnEuclid (I := I) g α y *
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+        Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) := by
   classical
   refine HasCompactSupport.of_support_subset_isCompact
-    (tensorComponentEuclid_hasCompactSupport (I := I) (M := M) g r s Sg α Q hSg) ?_
+    (Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid_hasCompactSupport (I := I) (M := M) g r s Sg α Q hSg) ?_
   intro y hy
   rw [Function.mem_support] at hy
   refine subset_tsupport _ ?_
@@ -1277,9 +1274,9 @@ private lemma chartPullCoeffCutoff_hasCompactSupport
   classical
   set K : Set EuclN :=
     ⋃ Q : CompIdx E r s, tsupport (fun y : EuclN =>
-      densityOnEuclid (I := I) g α y *
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
-        tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) with hK_def
+      Elliptic.densityOnEuclid (I := I) g α y *
+        Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+        Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) with hK_def
   have hK_compact : IsCompact K := by
     rw [hK_def]
     exact isCompact_iUnion (fun Q =>
@@ -1295,9 +1292,9 @@ private lemma chartPullCoeffCutoff_hasCompactSupport
   unfold chartPullCoeffCutoff
   refine Finset.sum_eq_zero (fun Q _ => ?_)
   exact image_eq_zero_of_notMem_tsupport (f := fun y : EuclN =>
-    densityOnEuclid (I := I) g α y *
-      covChartMetricGram (I := I) (M := M) g r s α P Q y *
-      tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) (hy_notin Q)
+    Elliptic.densityOnEuclid (I := I) g α y *
+      Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+      Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) (hy_notin Q)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
@@ -1349,16 +1346,16 @@ private lemma continuous_chartPullCoeffCutoff_pairing
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Sg : SmoothCcTensor g r s) (P : CompIdx E r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
-    Continuous (fun u : TensorL2 r s g =>
+    Continuous (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
       (⟪chartPullCoeffCutoffLp (I := I) (M := M) g r s α Sg P hSg,
           tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P⟫_ℝ : ℝ)) := by
   classical
-  have hfun : (fun u : TensorL2 r s g =>
+  have hfun : (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
       (⟪chartPullCoeffCutoffLp (I := I) (M := M) g r s α Sg P hSg,
           tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P⟫_ℝ : ℝ)) =
       (fun w : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) =>
         (⟪chartPullCoeffCutoffLp (I := I) (M := M) g r s α Sg P hSg, w⟫_ℝ : ℝ)) ∘
-        (fun u : TensorL2 r s g =>
+        (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
           tensorL2ChartComponentCutoffCLM (I := I) (M := M) g r s α P u) := by
     funext u
     rw [Function.comp_apply, tensorL2ChartComponentCutoffCLM_apply]
@@ -1372,13 +1369,13 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoff_chartPull_integrand_eq_coeff_mul
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Sg : SmoothCcTensor g r s) (u : TensorL2 r s g) (y : EuclN) :
-    densityOnEuclid (I := I) g α y *
+    (Sg : SmoothCcTensor g r s) (u : Integration.L2.Hilbert.TensorL2 r s g) (y : EuclN) :
+    Elliptic.densityOnEuclid (I := I) g α y *
         (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-          covChartMetricGram (I := I) (M := M) g r s α P Q y *
+          Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
-            tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) =
+            Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y) =
       ∑ P : CompIdx E r s,
         chartPullCoeffCutoff (I := I) (M := M) g r s α Sg P y *
           ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
@@ -1395,7 +1392,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma cutoff_chartPull_summand_integrable
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Sg : SmoothCcTensor g r s) (u : TensorL2 r s g) (P : CompIdx E r s)
+    (Sg : SmoothCcTensor g r s) (u : Integration.L2.Hilbert.TensorL2 r s g) (P : CompIdx E r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
     Integrable (fun y : EuclN =>
         chartPullCoeffCutoff (I := I) (M := M) g r s α Sg P y *
@@ -1410,15 +1407,15 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma cutoff_chartPull_integral_eq_sum_inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Sg : SmoothCcTensor g r s) (u : TensorL2 r s g)
+    (Sg : SmoothCcTensor g r s) (u : Integration.L2.Hilbert.TensorL2 r s g)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
     ∫ y in chartTargetEuclid (I := I) (M := M) α,
-        densityOnEuclid (I := I) g α y *
+        Elliptic.densityOnEuclid (I := I) g α y *
           (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-            covChartMetricGram (I := I) (M := M) g r s α P Q y *
+            Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
-              tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
+              Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
         ∂(volume : Measure EuclN) =
       ∑ P : CompIdx E r s,
         (⟪chartPullCoeffCutoffLp (I := I) (M := M) g r s α Sg P hSg,
@@ -1443,16 +1440,16 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 private lemma continuous_cutoff_lhs
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Sg : SmoothCcTensor g r s) :
-    Continuous (fun u : TensorL2 r s g =>
-      (⟪u, (Sg : TensorL2 r s g)⟫_ℝ : ℝ)) := by
-  have hfun : (fun u : TensorL2 r s g =>
-      (⟪u, (Sg : TensorL2 r s g)⟫_ℝ : ℝ)) =
-      (fun u : TensorL2 r s g =>
-        (⟪(Sg : TensorL2 r s g), u⟫_ℝ : ℝ)) := by
+    Continuous (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
+      (⟪u, (Sg : Integration.L2.Hilbert.TensorL2 r s g)⟫_ℝ : ℝ)) := by
+  have hfun : (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
+      (⟪u, (Sg : Integration.L2.Hilbert.TensorL2 r s g)⟫_ℝ : ℝ)) =
+      (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
+        (⟪(Sg : Integration.L2.Hilbert.TensorL2 r s g), u⟫_ℝ : ℝ)) := by
     funext u
     exact real_inner_comm _ _
   rw [hfun]
-  exact (innerSL ℝ (Sg : TensorL2 r s g)).continuous
+  exact (innerSL ℝ (Sg : Integration.L2.Hilbert.TensorL2 r s g)).continuous
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1460,7 +1457,7 @@ private lemma continuous_cutoff_rhs
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Sg : SmoothCcTensor g r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
-    Continuous (fun u : TensorL2 r s g =>
+    Continuous (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
       ∑ P : CompIdx E r s,
         (⟪chartPullCoeffCutoffLp (I := I) (M := M) g r s α Sg P hSg,
             tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P⟫_ℝ : ℝ)) :=
@@ -1476,42 +1473,42 @@ private lemma cutoff_headline_on_smooth
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x))
     (hSg_chart : tsupport Sg.toFun ⊆ (chartAt H α).source)
     (T : SmoothCcTensor g r s) :
-    (⟪((T : TensorL2 r s g)), (Sg : TensorL2 r s g)⟫_ℝ : ℝ) =
+    (⟪((T : Integration.L2.Hilbert.TensorL2 r s g)), (Sg : Integration.L2.Hilbert.TensorL2 r s g)⟫_ℝ : ℝ) =
       ∑ P : CompIdx E r s,
         (⟪chartPullCoeffCutoffLp (I := I) (M := M) g r s α Sg P hSg_chart,
             tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-              (T : TensorL2 r s g) α P⟫_ℝ : ℝ) := by
+              (T : Integration.L2.Hilbert.TensorL2 r s g) α P⟫_ℝ : ℝ) := by
   classical
-  rw [show (⟪((T : TensorL2 r s g)), (Sg : TensorL2 r s g)⟫_ℝ : ℝ) =
+  rw [show (⟪((T : Integration.L2.Hilbert.TensorL2 r s g)), (Sg : Integration.L2.Hilbert.TensorL2 r s g)⟫_ℝ : ℝ) =
       (⟪T, Sg⟫_ℝ : ℝ) from UniformSpace.Completion.inner_coe _ _,
     SmoothCcTensor.inner_def,
-    tensorL2Inner_symm (I := I) (M := M) g r s T.toFun Sg.toFun]
+    Integration.L2.Pairing.tensorL2Inner_symm (I := I) (M := M) g r s T.toFun Sg.toFun]
   rw [tensorL2Inner_chartSupported_chart_pull (I := I) (M := M) g r s
     Sg T α hSg_chart]
   have hctE_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α).measurableSet
   have h_ae :
-      (fun y : EuclN => densityOnEuclid (I := I) g α y *
+      (fun y : EuclN => Elliptic.densityOnEuclid (I := I) g α y *
         (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-          covChartMetricGram (I := I) (M := M) g r s α P Q y *
+          Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
             cutoffComponentEuclid (I := I) (M := M) g r s T α P.1 P.2 y *
-            tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)) =ᵐ[
+            Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)) =ᵐ[
           (volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)]
-        (fun y : EuclN => densityOnEuclid (I := I) g α y *
+        (fun y : EuclN => Elliptic.densityOnEuclid (I := I) g α y *
           (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-            covChartMetricGram (I := I) (M := M) g r s α P Q y *
+            Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-                  (T : TensorL2 r s g) α P :
+                  (T : Integration.L2.Hilbert.TensorL2 r s g) α P :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
-              tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)) := by
+              Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)) := by
     have hae : ∀ P : CompIdx E r s,
         cutoffComponentEuclid (I := I) (M := M) g r s T α P.1 P.2 =ᵐ[
             (volume : Measure EuclN).restrict
               (chartTargetEuclid (I := I) (M := M) α)]
           ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-              (T : TensorL2 r s g) α P :
+              (T : Integration.L2.Hilbert.TensorL2 r s g) α P :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) :=
       fun P => (tensorL2ChartComponentCutoff_smoothToTensorL2_coeFn
         (I := I) (M := M) g r s T α P).symm
@@ -1520,30 +1517,30 @@ private lemma cutoff_headline_on_smooth
         ∀ P : CompIdx E r s,
           cutoffComponentEuclid (I := I) (M := M) g r s T α P.1 P.2 y =
             ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-                (T : TensorL2 r s g) α P :
+                (T : Integration.L2.Hilbert.TensorL2 r s g) α P :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y := by
       rw [MeasureTheory.ae_all_iff]
       exact hae
     filter_upwards [hall] with y hy
-    refine congrArg (densityOnEuclid (I := I) g α y * ·) ?_
+    refine congrArg (Elliptic.densityOnEuclid (I := I) g α y * ·) ?_
     refine Finset.sum_congr rfl (fun P _ => Finset.sum_congr rfl (fun Q _ => ?_))
     rw [hy P]
   calc
     _ = ∫ y in chartTargetEuclid (I := I) (M := M) α,
-        densityOnEuclid (I := I) g α y *
+        Elliptic.densityOnEuclid (I := I) g α y *
           (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-            covChartMetricGram (I := I) (M := M) g r s α P Q y *
+            Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
               cutoffComponentEuclid (I := I) (M := M) g r s T α P.1 P.2 y *
-              tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
+              Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
         ∂(volume : Measure EuclN) := by
       apply setIntegral_congr_fun hctE_meas
       intro y hy
-      exact congrArg (densityOnEuclid (I := I) g α y * ·)
+      exact congrArg (Elliptic.densityOnEuclid (I := I) g α y * ·)
         (cutoff_chartPull_integrand_eq (I := I) (M := M) g r s α Sg T
           hSg_pou hy).symm
     _ = _ := (MeasureTheory.integral_congr_ae h_ae).trans
       (cutoff_chartPull_integral_eq_sum_inner (I := I) (M := M) g r s α Sg
-        (T : TensorL2 r s g) hSg_chart)
+        (T : Integration.L2.Hilbert.TensorL2 r s g) hSg_chart)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1553,9 +1550,9 @@ private lemma cutoff_headline_fun_eq
     (hSg_pou : tsupport Sg.toFun ⊆
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x))
     (hSg_chart : tsupport Sg.toFun ⊆ (chartAt H α).source) :
-    (fun u : TensorL2 r s g =>
-        (⟪u, (Sg : TensorL2 r s g)⟫_ℝ : ℝ)) =
-      (fun u : TensorL2 r s g =>
+    (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
+        (⟪u, (Sg : Integration.L2.Hilbert.TensorL2 r s g)⟫_ℝ : ℝ)) =
+      (fun u : Integration.L2.Hilbert.TensorL2 r s g =>
         ∑ P : CompIdx E r s,
           (⟪chartPullCoeffCutoffLp (I := I) (M := M) g r s α Sg P hSg_chart,
               tensorL2ChartComponentCutoff (I := I) (M := M)
@@ -1576,30 +1573,30 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorL2Inner_cutoff_chartKernelSupported_pull
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (u : TensorL2 r s g) (Sg : SmoothCcTensor g r s)
+    (u : Integration.L2.Hilbert.TensorL2 r s g) (Sg : SmoothCcTensor g r s)
     (hSg : tsupport Sg.toFun ⊆
       tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
-    (⟪u, (Sg : TensorL2 r s g)⟫_ℝ : ℝ) =
+    (⟪u, (Sg : Integration.L2.Hilbert.TensorL2 r s g)⟫_ℝ : ℝ) =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
-        densityOnEuclid (I := I) g α y *
+        Elliptic.densityOnEuclid (I := I) g α y *
           (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-            covChartMetricGram (I := I) (M := M) g r s α P Q y *
+            Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
-              tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
+              Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
         ∂(volume : Measure EuclN) := by
   classical
   have hSg_chart : tsupport Sg.toFun ⊆ (chartAt H α).source :=
-    hSg.trans (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate
+    hSg.trans (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate
       I M α)
   have hu := congrFun
     (cutoff_headline_fun_eq (I := I) (M := M) g r s α Sg hSg hSg_chart) u
   exact hu.trans (cutoff_chartPull_integral_eq_sum_inner
     (I := I) (M := M) g r s α Sg u hSg_chart).symm
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge
 
 end

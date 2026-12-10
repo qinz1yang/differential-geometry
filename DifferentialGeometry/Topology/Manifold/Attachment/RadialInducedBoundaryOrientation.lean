@@ -30,8 +30,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 set_option autoImplicit false
 noncomputable section
 open Set Function Module Manifold
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 abbrev RadialInducedBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)

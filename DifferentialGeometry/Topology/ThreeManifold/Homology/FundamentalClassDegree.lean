@@ -25,7 +25,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Topology
 
 universe u
 
@@ -37,24 +36,24 @@ def PuncturedThreeManifoldTopHomologyVanishing
     ∀ x : M, Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set M) 3)
 
 theorem exists_unique_fundamentalClass_of_puncturedVanishing_of_localClassTransport
-    (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-    [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] [ConnectedSpace M]
-    (x₀ : M) (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
+    (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [ConnectedSpace M]
+    (x₀ : M) (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M)
     (hvan : PuncturedThreeManifoldTopHomologyVanishing M x₀)
     (htransport : localClassTransport o) :
     ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
-      DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x := by
+      DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x := by
   obtain ⟨⟨h₂, h₃⟩, htop⟩ := hvan
   exact exists_unique_fundamentalClass_of_surjective_and_injective o
     (localClassRealizationLocallyConstant_of_localClassTransport o htransport) x₀
     (Topology.absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
+    (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 def ClosedThreeManifoldFundamentalClassFrontier : Prop :=
-  (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-    [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] (x₀ : M), PuncturedThreeManifoldTopHomologyVanishing M x₀) ∧
-  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-    [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M), localClassTransport o
+  (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (x₀ : M), PuncturedThreeManifoldTopHomologyVanishing M x₀) ∧
+  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M), localClassTransport o
 
 end DifferentialGeometry.Topology.ThreeManifold
 
@@ -81,7 +80,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
@@ -105,13 +104,13 @@ theorem orientedDegreeWith_eq_iff (zM : Topology.IntegralHomology M 3) (zN : Top
 
 section Charted
 
-variable [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
+variable [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N]
 
 def IsFundamentalClass (o : TangentOrientationSection M) (z : Topology.IntegralHomology M 3) : Prop :=
   ∀ x : M, absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem orientedDegreeWith_eq_iff_forall_localOrientationClass
     (zM : Topology.IntegralHomology M 3) (zN : Topology.IntegralHomology N 3)
     (hgenN : Function.Bijective (fun k : ℤ => k • zN)) (f : C(M, N)) (d : ℤ)

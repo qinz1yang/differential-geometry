@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceNormalized
 
+open DifferentialGeometry.Geometry.Neck
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -12,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
@@ -22,7 +24,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
 local instance normalizedSourceTopology : TopologicalSpace F.M := F.topology
 local instance normalizedSourceCharted : ChartedSpace H F.M := F.charted
@@ -41,8 +43,8 @@ theorem exists_samePole_normalized_asymptotic_shrinker
       StrictMono phi ∧
       (∀ i, lCost F.S 0 p (q i) (tau i) / (2 * Real.sqrt (tau i)) ≤
         (Module.finrank ℝ E : ℝ) / 2) ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
+      ∃ (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+        (C : Convergence.MetricConvergenceData (I := I) Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) ∧
         MetricComplete (I := I) L ∧
         (let _ : TopologicalSpace L.M := L.topology
@@ -77,8 +79,8 @@ theorem exists_samePole_normalized_asymptotic_shrinker
 omit [I.Boundaryless] in
 set_option backward.isDefEq.respectTransparency false in
 theorem ancient_reducedVolume_antitone_of_redVolume_antitone
-    (hgap : ∀ (D : RealTimeInterval)
-      (S : SolutionFamily (I := I) (M := F.M))
+    (hgap : ∀ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := F.M))
       (T : ℝ) (x : F.M) {tau1 tau2 : ℝ},
       IsSolutionOn (I := I) S D →
       0 < tau1 → tau1 ≤ tau2 → T ∈ D.carrier →
@@ -97,7 +99,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 
 omit [I.Boundaryless] in
 def redVolumeIcoSlabAntitone
-    (S : SolutionFamily (I := I) (M := M)) (D : RealTimeInterval) : Prop :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : Analysis.TimeInterval.RealTimeInterval) : Prop :=
   ∀ (T : ℝ) (x : M) {tau1 tau2 : ℝ},
     IsSolutionOn (I := I) S D →
     0 < tau1 → tau1 ≤ tau2 → T ∈ D.carrier →
@@ -108,7 +110,7 @@ end IcoSlab
 
 omit [I.Boundaryless] in
 theorem ancient_reducedVolume_antitone_of_icoSlabAntitone
-    (h : ∀ (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := F.M)),
+    (h : ∀ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := F.M)),
       redVolumeIcoSlabAntitone (I := I) S D)
     (p : F.M) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Ioi 0) :=

@@ -18,10 +18,10 @@ public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.Fi
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
+namespace DifferentialGeometry.Topology.Covering
+
+
+
 
 class SemilocallySimplyConnectedSpace (X : Type*) [TopologicalSpace X] :
     Prop where
@@ -114,7 +114,7 @@ theorem manifold_semilocallySimplyConnectedSpace :
 
 end ChartContractible
 
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Topology.Covering

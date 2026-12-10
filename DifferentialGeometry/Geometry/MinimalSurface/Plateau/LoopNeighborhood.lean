@@ -35,7 +35,7 @@ theorem exists_loop_neighborhood_embedding_retraction
       LipschitzWith Cγ (fun t : ℝ => e (γ (t : loopCircle))) ∧
       AntilipschitzWith J (fun θ : loopCircle => e (γ θ)) := by
   obtain ⟨N, n, e, r, U, hN, he, hesupp, hemb, hi, hU, heU, hr, hleft⟩ :=
-    exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
       (isCompact_range γ.continuous) (range_nonempty γ)
   obtain ⟨Ce, _, hCe⟩ := exists_riemannian_lipschitz_of_contMDiff_of_hasCompactSupport g
     (he.of_le (by simp)) hesupp
@@ -95,7 +95,7 @@ theorem exists_loop_neighborhood_embedding_retraction
       e (⟨γ x, hN (mem_range_self x)⟩ : N) = e (⟨γ y, hN (mem_range_self y)⟩ : N) from hxy))
   have hΓemb : _root_.Topology.IsEmbedding Γ :=
     (hΓs.continuous.isClosedEmbedding hΓinj).isEmbedding
-  obtain ⟨J, hJ⟩ := exists_antilipschitzWith_of_smooth_loop_embedding hΓs hΓemb hΓi
+  obtain ⟨J, hJ⟩ := DifferentialGeometry.Geometry.Metric.exists_antilipschitzWith_of_smooth_loop_embedding hΓs hΓemb hΓi
   have hper : Periodic G 1 := by
     intro t
     simp only [G, AddCircle.coe_add, AddCircle.coe_period, add_zero]

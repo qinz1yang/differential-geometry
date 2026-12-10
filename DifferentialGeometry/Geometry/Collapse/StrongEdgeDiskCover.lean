@@ -13,10 +13,8 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Analysis
 
 universe u w
 
@@ -27,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -47,7 +45,7 @@ theorem exists_shared_smoothing_strong_edge_disk_cover (g : SmoothRiemannianMetr
     (hb : b < 1 / 100) (hsource : 100 * Δ < b⁻¹)
     (hJE : ∀ p ∈ J, @isEdgePoint.{u, w} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s)
     (hκ : 0 ≤ κ) (hκΔ : ∀ p ∈ J, κ * (Δ * ρ p) ≤ 1 / 100)
-    (hsec : ∀ p ∈ J, ∀ z ∈ ball p (1000 * (Δ * ρ p)), SectionalBoundedBelowAt g z (-κ ^ 2))
+    (hsec : ∀ p ∈ J, ∀ z ∈ ball p (1000 * (Δ * ρ p)), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1 / 100) (hμ : 0 < μ) (hμ1 : μ ≤ 1 / 1000000)
     (hθ : 30 * Real.sqrt τ < ε ^ 2 / 20) (hlam : 100 * Δ * Λ ≤ 1 / 100) :
     let A : Set M := closure
@@ -59,7 +57,7 @@ theorem exists_shared_smoothing_strong_edge_disk_cover (g : SmoothRiemannianMetr
         (closedBall p (20 * (Δ * ρ p)) ∩ {x | 3 / 4 * (Δ * ρ p) ≤ infDist x A ∧
           infDist x A ≤ 21 / 2 * (Δ * ρ p)}) ⊆ O ∧
         ∃ (Y : Type w) (mY : MetricSpace Y), letI := mY
-          ∃ (q : Y) (Fp : @KleinerLottApprox M (WithLp 2 (ℝ × Y))
+          ∃ (q : Y) (Fp : @KleinerLottApproximation.KleinerLottApprox M (WithLp 2 (ℝ × Y))
               (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), q)) b),
             letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             ball p (3 * Δ) ⊆ edgeDiskDomain p Δ (fun x => (Fp.toFun x.val).fst)
@@ -106,7 +104,7 @@ theorem exists_shared_smoothing_strong_edge_disk_cover (g : SmoothRiemannianMetr
     rw [← div_eq_inv_mul, div_le_iff₀ (hρpos p)]
     linarith
   have hpA : p ∈ A := (hQ p hp).2.2.2.2.1
-  have hρ' := lipschitzWith_normalized_scale hρ (hρpos p)
+  have hρ' := DifferentialGeometry.Geometry.Metric.Scaling.lipschitzWith_normalized_scale hρ (hρpos p)
   let := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
   exact ball_subset_edgeDiskDomain_and_cutoff_one Fp hΔ hb hμ1 hsource
     (fun x => ρ x / ρ p) (fun x => F x / ρ p) hρ' (fun x => div_pos (hρpos x) (hρpos p))

@@ -10,15 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -64,7 +63,7 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3)
     (PlaneLift.{u} × Circle) M.Carrier ∞)
   (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
   (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-  (Γ : BoundaryTori K 1) (hK : K.kind = .withBoundary)
+  (Γ : Geometrization.GraphPresentation.BoundaryTori K 1) (hK : K.kind = .withBoundary)
   (hι : IsSmoothEmbedding K.model (𝓡 3) ∞ ι)
   (hr : range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
   (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
@@ -80,7 +79,7 @@ set_option backward.isDefEq.respectTransparency false in
 include h3 hι hr hΓ hb hbij hO in
 omit hbij in
 theorem exists_boundedPlugMarkedRestoration
-    (G : RawGraphPresentation (NoCuts.carrier M)) :
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) :
     let S := E.boundedPlugMarkedSideCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ t
     letI : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
     ∃ (εs : Bool) (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier),
@@ -102,7 +101,7 @@ theorem exists_boundedPlugMarkedRestoration
         (q : P.QuotientSpace ≃ₜ Q.Carrier)
         (e : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier),
         e.preservesOrientation Q.orientation M.orientation ∧
-        Nonempty (RawGraphPresentation (NoCuts.carrier Q)) ∧
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) ∧
         ContMDiff (withBoundarySum K S hK rfl).model (𝓡 3) ∞ (q ∘ P.quotientMap) ∧
         (∀ x : K.Carrier, e (q (P.quotientMap (Sum.inl x))) = ι x) ∧
         (∀ y : S.Carrier, e (q (P.quotientMap (Sum.inr y))) =
@@ -128,4 +127,4 @@ theorem exists_boundedPlugMarkedRestoration
   rw [hm θ]
   exact E.boundedPlugMeridionalMarking_meridian h hlin εs θ
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

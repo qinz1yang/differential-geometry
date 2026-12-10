@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 

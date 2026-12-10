@@ -20,7 +20,7 @@ theorem exists_encard_fiber_eq_natCast_of_compact
   let y₀ : X := Classical.choice inferInstance
   refine ⟨(p ⁻¹' {y₀}).ncard, ?_⟩
   intro y
-  let := Geometry.Riemannian.Topology.UniversalCover.isCoveringMap_fibre_finite_of_compact hp y
+  let := DifferentialGeometry.Topology.Covering.UniversalCover.isCoveringMap_fibre_finite_of_compact hp y
   have hcard : (p ⁻¹' {y}).ncard = (p ⁻¹' {y₀}).ncard :=
     Nat.card_congr (Equiv.ofBijective
       (hp.monodromy (.mk (PathConnectedSpace.somePath y y₀)))

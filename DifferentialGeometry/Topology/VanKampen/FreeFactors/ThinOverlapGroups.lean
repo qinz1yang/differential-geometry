@@ -418,7 +418,7 @@ theorem thinOverlapMulEquiv_core (hU : IsOpen U) (hV : IsOpen V)
 theorem isFreeFactor_fundamentalGroup_thinOverlap [PathConnectedSpace U]
     (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (hthin : ∀ x y : ↥(U ∩ V), Subsingleton (Path.Homotopic.Quotient x y)) :
-    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup U (coreBase U V x₀))
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup U (coreBase U V x₀))
       (FundamentalGroup X x₀.val) := by
   obtain ⟨q⟩ := nonempty_coherentCoreConnectors U V x₀ hthin
   exact ⟨FreeGroup (OverlapGenerator U V x₀), inferInstance,

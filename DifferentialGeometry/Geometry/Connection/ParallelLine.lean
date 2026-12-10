@@ -52,7 +52,7 @@ theorem exists_local_gradient_potential_of_parallel_section
       g (totalNabla0SFun_metricTensorField_eq_zero g)
       (X := s) hparallel (theta := theta)
       (fun y v => by
-        simp [theta, DifferentialGeometry.Tensor0SBundle.metricTensorField_apply])
+        simp [theta, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply])
       htheta
   obtain ⟨V, f, hVopen, hxV, hVU, hfx, hf, hdf⟩ :=
     DifferentialGeometry.DifferentialForm.exists_local_potential_of_exteriorDerivative_eq_zero_on

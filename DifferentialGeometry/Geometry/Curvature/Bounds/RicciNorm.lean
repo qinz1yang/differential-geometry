@@ -12,7 +12,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -24,7 +23,7 @@ theorem abs_ricci_le_of_normSq_rm_le
     (g : SmoothRiemannianMetric I M) (x : M)
     (Rm04sec : Tensor04Section (I := I) (M := M))
     (hreal : rm04RealizesConnection (I := I) g (metricCov (I := I) (M := M) g) Rm04sec)
-    {C : ℝ} (hnorm : Tensor0SBundle.normSq0S (I := I) g x 4 (Rm04sec x) ≤ C)
+    {C : ℝ} (hnorm : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (Rm04sec x) ≤ C)
     (v : TangentSpace I x) :
     |ricciTensor (I := I) g x v v|
       ≤ ((Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 * Real.sqrt C) * g.inner x v v := by
@@ -37,16 +36,16 @@ theorem abs_ricci_le_of_normSq_rm_le
   have hRm : Rm04sec x = metricRm04At (I := I) (M := M) g x := by
     rw [← metricRm04_apply]
     exact eq_of_realizes (I := I) g (metricCov (I := I) (M := M) g) hreal hB x
-  have hnorm' : Tensor0SBundle.normSq0S (I := I) g x 4
+  have hnorm' : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
       (metricRm04At (I := I) (M := M) g x) ≤ C := by
     simpa only [hRm] using hnorm
   have hbase := abs_ricciTensor_apply_le_finrank_mul_norm
     (I := I) (M := M) (g := g) x v
-  have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+  have hsqrt : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
       (metricRm04At (I := I) (M := M) g x)) ≤ Real.sqrt C :=
     Real.sqrt_le_sqrt hnorm'
   have hcoef : (Module.finrank ℝ E : ℝ) *
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
         (metricRm04At (I := I) (M := M) g x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C := by
     by_cases hn0 : Module.finrank ℝ E = 0
@@ -57,7 +56,7 @@ theorem abs_ricci_le_of_normSq_rm_le
         nlinarith [hn1, sq_nonneg ((Module.finrank ℝ E : ℝ) - 1)]
       calc
         (Module.finrank ℝ E : ℝ) *
-            Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+            Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
               (metricRm04At (I := I) (M := M) g x))
             ≤ (Module.finrank ℝ E : ℝ) * Real.sqrt C :=
           mul_le_mul_of_nonneg_left hsqrt (Nat.cast_nonneg _)

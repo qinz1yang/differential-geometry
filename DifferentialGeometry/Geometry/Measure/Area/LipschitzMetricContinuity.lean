@@ -8,9 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEqu
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
-  DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology
+  DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Topology ContDiff Manifold ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -66,11 +64,11 @@ theorem continuous_leastSpanningArea_metric_family {T : Type*} [TopologicalSpace
   exact herr.trans_lt hδA
 
 theorem continuous_leastSpanningArea_of_metricFamilySmoothOn
-    {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (hG : MetricFamilySmoothOn (I := 𝓘(ℝ, E)) (M := M) D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := 𝓘(ℝ, E)) (M := M) D G)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g) :
     Continuous (fun t : D.carrier => leastSpanningArea (G t) (metricTransferLipschitzLoop g (G t) γ)) := by
   apply continuous_leastSpanningArea_metric_family (fun t : D.carrier => G t) ?_ g γ
-  exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG (fun _ hx => hx)
+  exact DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG (fun _ hx => hx)
 
 end DifferentialGeometry.Geometry

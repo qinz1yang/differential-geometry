@@ -45,10 +45,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Curvature.Riemann
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Collapse
@@ -71,7 +71,7 @@ abbrev slimSphereRiemannianBundle : Bundle.RiemannianBundle (fun x : M => Tangen
 
 local instance intrinsicBundle : Bundle.RiemannianBundle (fun x : M => TangentSpace IC x) :=
   slimSphereRiemannianBundle
-theorem slimSphereMetricNorm : IsMetricNorm slimSphereMetric :=
+theorem slimSphereMetricNorm : TensorInner.Tangent.IsMetricNorm slimSphereMetric :=
   isMetricNorm_of_smoothRiemannianMetric slimSphereMetric
 local instance cylinderRiemannian : IsRiemannianManifold IC M :=
   inducedMetricSpace_isRiemannianManifold slimSphereMetric
@@ -85,7 +85,7 @@ local instance cylinderComplete : CompleteSpace M :=
       (euclideanMetric_complete (E := ℝ))).complete
 
 theorem slimSphereMetric_sectional_nonneg (x : M) :
-    SectionalBoundedBelowAt slimSphereMetric x 0 := by
+    Comparison.SectionalBoundedBelowAt slimSphereMetric x 0 := by
   intro v w
   rw [zero_mul]
   let g := roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
@@ -105,8 +105,8 @@ theorem slimSphereMetric_sectional_nonneg (x : M) :
 
 theorem exists_slimSphere_curvature_bounds (K : ℕ) :
     ∃ A : ℝ, ∀ k ≤ K, ∀ x : M,
-      CheegerGromovCompactness.curvDerivNorm k slimSphereMetric x ≤ A := by
-  obtain ⟨A, hA⟩ := CheegerGromovCompactness.exists_curvDerivNorm_bound_of_isCompact
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k slimSphereMetric x ≤ A := by
+  obtain ⟨A, hA⟩ := Compactness.CheegerGromov.Finite.exists_curvDerivNorm_bound_of_isCompact
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) K
     (isCompact_univ : IsCompact (univ : Set S2))
   refine ⟨A, fun k hk x => ?_⟩
@@ -173,16 +173,16 @@ theorem exists_slimSphereChart :
     slimSphereMetric slimSphereMetricNorm slimSphereMetric_sectional_nonneg
   let cylinderProper : ProperSpace M := hproper
   obtain ⟨D, hD, hb⟩ := slimSphere_factor_bound
-  let Y := {x : M // Comparison.Toponogov.lineCoordinate slimSphereLine x = 0}
+  let Y := {x : M // DifferentialGeometry.Geometry.Comparison.lineCoordinate slimSphereLine x = 0}
   let y : Y := ⟨slimSphereLine 0,
-    Comparison.Toponogov.lineCoordinate_apply_isometry slimSphereLine_isometry 0⟩
-  let e := Comparison.Toponogov.lineSplitting hcomp slimSphereLine_isometry hsegments
+    DifferentialGeometry.Geometry.Comparison.lineCoordinate_apply_isometry slimSphereLine_isometry 0⟩
+  let e := DifferentialGeometry.Geometry.Comparison.lineSplitting hcomp slimSphereLine_isometry hsegments
   have he : e (slimSphereLine 0) = WithLp.toLp 2 ((0 : ℝ), y) :=
-    Comparison.Toponogov.lineSplitting_apply_line hcomp slimSphereLine_isometry hsegments 0
+    DifferentialGeometry.Geometry.Comparison.lineSplitting_apply_line hcomp slimSphereLine_isometry hsegments 0
   have hheight (a : Y) : |a.val.2| ≤ D := by
-    have hcoord := (Comparison.Toponogov.lipschitzWith_lineCoordinate hcomp
+    have hcoord := (DifferentialGeometry.Geometry.Comparison.lipschitzWith_lineCoordinate hcomp
       slimSphereLine_isometry).dist_le_mul a.val (slimSphereLine a.val.2)
-    rw [a.property, Comparison.Toponogov.lineCoordinate_apply_isometry
+    rw [a.property, DifferentialGeometry.Geometry.Comparison.lineCoordinate_apply_isometry
       slimSphereLine_isometry, Real.dist_eq, zero_sub, abs_neg] at hcoord
     have hupper := slimSphere_dist_upper D hD hb a.val (slimSphereLine a.val.2)
     simp only [slimSphereLine, sub_self, abs_zero, add_zero] at hupper

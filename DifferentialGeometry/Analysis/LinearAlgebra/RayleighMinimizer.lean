@@ -8,9 +8,8 @@ public section
 
 section
 
-namespace DifferentialGeometry.Analysis.Spectral
+namespace DifferentialGeometry.Analysis.LinearAlgebra
 
-open DifferentialGeometry.Analysis
 
 theorem rayleigh_minimizer_eq_or_eq_neg
     {V : Type*} [AddCommGroup V] [Module ℝ V]
@@ -34,4 +33,4 @@ theorem rayleigh_minimizer_eq_or_eq_neg
     exact Module.End.mem_eigenspace_iff.mpr (hev.trans (by rw [heval]))
   exact ⟨heval, eq_or_eq_neg_of_unit_of_mem_span B v w hv hw hline⟩
 
-end DifferentialGeometry.Analysis.Spectral
+end DifferentialGeometry.Analysis.LinearAlgebra

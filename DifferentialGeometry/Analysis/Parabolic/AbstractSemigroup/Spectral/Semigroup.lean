@@ -16,7 +16,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 variable {ι : Type*} {X : Type*} [NormedAddCommGroup X]
   [InnerProductSpace ℝ X] [CompleteSpace X]

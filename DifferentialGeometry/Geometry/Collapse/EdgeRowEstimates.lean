@@ -16,6 +16,8 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
 public import DifferentialGeometry.Topology.Compactness.Sublevel
 
+open DifferentialGeometry.Geometry.Geodesic.Convergence
+
 public section
 
 set_option autoImplicit false
@@ -29,15 +31,15 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Convergence
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -109,7 +111,7 @@ theorem eventually_edgeSourceSlab_core_section
   have hγsnd : ∀ s, (e (γ s)).snd = w₀ := fun s => by rw [heγ]; rfl
   have hγq : ∀ s, dist (γ s) q = |s| := by
     intro s
-    rw [← e.dist_eq, heγ, heq, dist_withLp_two_prod]
+    rw [← e.dist_eq, heγ, heq, DifferentialGeometry.Geometry.Metric.dist_withLp_two_prod]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, Real.dist_eq, sub_zero]
     rw [show (0 : ℝ) ^ 2 = 0 by norm_num, add_zero, Real.sqrt_sq_eq_abs, abs_abs]
   set C : Set N := γ '' Icc (-(10 * Δ)) (10 * Δ) with hCdef
@@ -160,7 +162,7 @@ theorem eventually_edgeSourceSlab_core_section
     rw [infDist_singleton, mem_singleton_iff,
       Bundle.ContMDiffRiemannianMetric.expMap_smul_eq_intrinsicGeodesic (g i) (hEnorm i)] at hwend
     exact hftest i (j i x) hxb _ hshb hlt w hw1 hwend
-  have hpos := eventually_three_quarters_lt_mvfderiv_vertical hr2 G hGnorm g hmetric hK2 q j hexh
+  have hpos := FiniteSurface.eventually_three_quarters_lt_mvfderiv_vertical hr2 G hGnorm g hmetric hK2 q j hexh
     hconv hdist hcover e hℓ hσ hC V hVdir hVcont f U hflip hfsm h19 hU hσ1
   have hcoord : TendstoUniformlyOn (fun i x => (Q i (j i x)).fst) (fun x => (e x).fst) atTop
       (closedBall q (100 * Δ)) := by
@@ -282,16 +284,16 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Convergence
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -525,7 +527,7 @@ theorem edgeRowSlab_disk_bundle_of_limit_estimates_Hpreserving
           (by linarith [hx.1, hx.2]))
   have hjc5 : ContinuousOn (jX : N → X) Cyl5 :=
     jX.contMDiffOn_toFun.continuousOn.mono (hCyl5sub.trans P1)
-  have hprop := isCompact_slab_preimage_of_subset_compact (O := O)
+  have hprop := Compactness.isCompact_slab_preimage_of_subset_compact (O := O)
     (hCyl5.image_of_continuousOn hjc5) hCO' (hfO.continuousOn.mono hCO')
     (hHO.continuousOn.mono hCO') (β := 4 * Δ) (e := 4 * Δ)
     (fun y hy hfy hHy => by
@@ -561,7 +563,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
       MapCPConvergenceOn L 1
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → M i) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
-        (chartCoeff G x))
+        (FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε)
     (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
@@ -621,7 +623,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
     (hborder : ∀ i, ∀ a ∈ A i ∩ ball (j i q) (190 * Δ), (Q i a).snd ≤ τ * Δ)
     (hbordercover : ∀ i, ∀ t : ℝ, |t| ≤ 100 * Δ →
       ∃ a ∈ A i ∩ ball (j i q) (190 * Δ), dist (Q i a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
-    (hsec : ∀ i, ∀ z ∈ ball (j i q) (1000 * Δ), SectionalBoundedBelowAt (g i) z (-κs ^ 2))
+    (hsec : ∀ i, ∀ z ∈ ball (j i q) (1000 * Δ), Comparison.SectionalBoundedBelowAt (g i) z (-κs ^ 2))
     (hF : ∀ i x, |F i x - infDist x (A i)| < μ * Δ)
     (OF : ∀ i, Set (M i)) (hOF : ∀ i, IsOpen (OF i))
     (hCO : ∀ i, closedBall (j i q) (20 * Δ) ∩
@@ -808,7 +810,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
     rw [infDist_singleton, mem_singleton_iff,
       Bundle.ContMDiffRiemannianMetric.expMap_smul_eq_intrinsicGeodesic (g i) (hEnorm i)] at hwend
     exact hftest i (j i x) hxb _ hshb hlt w hw1 hwend
-  have h283 := eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth hr2 G hGnorm g hmetric hK2
+  have h283 := FiniteSurface.eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth hr2 G hGnorm g hmetric hK2
     q j hexh hconv hdist hcover e hℓ hσ hCyl V hVdir hVcont f U hflip hfsm h19 hU hσ1
   have hhgt := eventually_abs_height_sub_axisDist_le (fun i => (j i : N → M i)) q hdist e heq
     hΔ0 hτ.le (by linarith only [hτ1]) Q hQp hQdist hheight hcoord

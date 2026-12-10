@@ -97,7 +97,7 @@ theorem leviCivita_warpedProduct_productVectorField
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let G := g.warpedProduct h f hf hpos
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq G
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq G
   intro w
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) p.1 v.1

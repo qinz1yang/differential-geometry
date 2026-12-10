@@ -24,7 +24,7 @@ theorem exists_relative_square_isotopy
       (∀ p, HasCompactSupport (fun z ↦ H p z - z)) ∧
       ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 2 ∧ ∀ p z,
         z.re ≤ ε ∨ 1 - ε ≤ z.re ∨ z.im ≤ ε ∨ 1 - ε ≤ z.im → H p z = z := by
-  let W : ℂ → ℂ := DifferentialGeometry.Diffeomorph.pushforward f (fun _ ↦ (1 : ℂ))
+  let W : ℂ → ℂ := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward f (fun _ ↦ (1 : ℂ))
   have hW : ContDiff ℝ ∞ W := contDiff_pushforward_const f 1
   have hWne (z : ℂ) : W z ≠ 0 := pushforward_const_ne_zero f one_ne_zero z
   let Q : Set ℂ := Complex.reProdIm (Icc δ (1 - δ)) (Icc δ (1 - δ))

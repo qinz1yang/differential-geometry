@@ -14,10 +14,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
@@ -32,9 +33,9 @@ theorem TerminalLimitMetric.eventually_riemannianBallOf_subset_image_closedBall
       Subtype.val '' riemannianClosedBallOf L.metric x r := by
   obtain ⟨d, hd, hbound⟩ := L.exists_compact_quad_bound hK (ε := 33 / 256) (by norm_num)
   filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
-  let F := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel
+  let F := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     G.terminalRegularOpen ⟨x⟩
-  have h := DifferentialGeometry.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
+  have h := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
     L.metric (G.flow.metric t) F x hr (by norm_num : (0 : ℝ) < 17 / 16) hK
     (fun _ _ => mem_univ _) ?_
   · have hrad : r / (17 / 16) = 16 * r / 17 := by ring
@@ -45,19 +46,19 @@ theorem TerminalLimitMetric.eventually_riemannianBallOf_subset_image_closedBall
     have hres : ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner y v v =
         (G.flow.metric t).inner y.val v v := rfl
     change L.metric.inner y v v ≤ (17 / 16) ^ 2 * (G.flow.metric t).inner y.val
-      (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
-      (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
     rw [DifferentialGeometry.mfderiv_subtype_val_apply]
     rw [hres] at hb
     linarith
 
 theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
-    (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
+    (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hδ : δ ≤ Geometry.Neck.neckModelTolerance alpha / 2)
     (hk : ⌈(Geometry.Neck.neckModelTolerance alpha / 2)⁻¹⌉₊ ≤ k) :
     ∀ᶠ t in 𝓝[<] s, ∃ nk : Geometry.Neck.SpatialNeck (G.flow.metric t) (2 * alpha) (N.center : P.Carrier),
-      ∀ z : neckBuffer δ, nk.map z.val = (N.chart z : P.Carrier) := by
+      ∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, nk.map z.val = (N.chart z : P.Carrier) := by
   have hm0 : 0 < Geometry.Neck.neckModelTolerance alpha := Geometry.Neck.neckModelTolerance_pos ha
   have hma : Geometry.Neck.neckModelTolerance alpha ≤ alpha := Geometry.Neck.neckModelTolerance_le alpha
   obtain ⟨nk0, -, hnk0⟩ := N.exists_spatialNeck hδ (by linarith) hk
@@ -75,7 +76,7 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
   have hσ : 0 < Geometry.Neck.neckSourceTolerance alpha := Geometry.Neck.neckSourceTolerance_pos ha
   set σ := Geometry.Neck.neckSourceTolerance alpha with hσdef
   set order := ⌈(2 * alpha)⁻¹⌉₊ with horder
-  set n := Real.sqrt (Module.finrank ℝ ThreeSpace : ℝ) with hn
+  set n := Real.sqrt (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) with hn
   have hn0 : 0 ≤ n := Real.sqrt_nonneg _
   have hq1 : 1 ≤ 1 + q⁻¹ := by linarith [inv_pos.mpr hq]
   set B := (1 + q⁻¹) ^ (order + 2) with hB
@@ -113,24 +114,24 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     rw [show c / q - 1 = (c - q) / q by field_simp, abs_div, abs_of_pos hq,
       div_le_iff₀ hq]
     exact hqt2.le
-  have happly : ∀ y ∈ K, ∀ v : Fin 2 → TangentSpace ThreeModel y,
-      Tensor0SBundle.metricTensorField
+  have happly : ∀ y ∈ K, ∀ v : Fin 2 → TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+      DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField
         ((G.flow.metric t).restrictOpen G.terminalRegularOpen) y v =
         (G.flow.metric t).inner y.val
-          (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y (v 0))
-          (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y (v 0))
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y
             (v 1)) := by
     intro y _ v
-    rw [Tensor0SBundle.metricTensorField_apply, DifferentialGeometry.mfderiv_subtype_val_apply,
+    rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply, DifferentialGeometry.mfderiv_subtype_val_apply,
       DifferentialGeometry.mfderiv_subtype_val_apply]
     rfl
-  let Dm := MapMetricApproximationOn.ofMetricDerivNorm (K := K) (p := order)
+  let Dm := DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn.ofMetricDerivNorm (K := K) (p := order)
     (F := (Subtype.val : G.terminalRegularOpen → P.Carrier))
     ((G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric (G.flow.metric t)
     heps0pos heps01 contMDiff_subtype_val.contMDiffOn happly
     (fun j hj y hy => (hct ⟨j, Nat.lt_succ_of_le hj⟩ y hy).le)
   have hweight : ∀ j ≤ order, Real.sqrt (q⁻¹ ^ (j + 2)) * c * eps0 +
-      |c / q - 1| * Real.sqrt (Module.finrank ℝ ThreeSpace : ℝ) ≤ σ := by
+      |c / q - 1| * Real.sqrt (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ≤ σ := by
     intro j hj
     have hpow : q⁻¹ ^ (j + 2) ≤ B :=
       (pow_le_pow_left₀ (inv_pos.mpr hq).le (by linarith) _).trans
@@ -145,9 +146,9 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     have h4 : |c / q - 1| * n ≤ σ / 2 :=
       (mul_le_mul_of_nonneg_right hratio hn0).trans hetan
     linarith
-  have Cm := (Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation Dm ({0} : Set ℝ)).staticRescale
+  have Cm := (DifferentialGeometry.Geometry.Neck.MetricComparisonOn.ofMapMetricApproximation Dm ({0} : Set ℝ)).staticRescale
     (t := 0) rfl q c hq hc hσ.le hweight
-  let Fm := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel
+  let Fm := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     G.terminalRegularOpen ⟨N.center⟩
   obtain ⟨nk', hnk'⟩ := nk.exists_transport_of_local_comparisons hc Fm Cm ha hsmall hσ.le le_rfl
     le_rfl rfl (fun y hy => ⟨y, ⟨hy.1, hy.2.1.le, hy.2.2.le⟩, rfl⟩) (fun _ _ => mem_univ _)
@@ -155,11 +156,12 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
   rw [hnk']
   exact congrArg Subtype.val (hnk0 z)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology.SphereSeparation
 
@@ -171,7 +173,7 @@ theorem exists_deep_horn_centralSphere_side_points :
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
         ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
         ∀ e : P.hornIndex c, ∃ Q : ℝ, 0 < Q ∧
-        ∀ {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
+        ∀ {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
           ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ hornHalfRange P c e → Q < N.scale →
           ∀ {r : ℝ}, 0 < r → IsCompact (riemannianClosedBallOf D.terminal.metric N.center r) →
           (∀ w ∈ frontier (P.core c),
@@ -221,7 +223,7 @@ theorem exists_deep_horn_centralSphere_side_points :
       exact (hmap _).symm
   · exact Or.inl hcl
 
-open OrientedThreeStage.IncomingSlab in
+open Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab in
 theorem exists_strongNeck_threshold_of_horn_point_at_slice
     {delta : ℝ} (hdelta : 0 < delta) (hdelta1 : delta < 1 / 11)
     {kappa : ℝ} (hkappa : 0 < kappa) {rho : ℝ} (hrho : 0 < rho) {Phi : ℝ → ℝ}
@@ -230,7 +232,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
         ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
         ∀ e : P.hornIndex c, ∃ Q : ℝ, 0 < Q ∧
-        ∀ {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
+        ∀ {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
           ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ hornHalfRange P c e → Q < N.scale → ∀ {K : ℝ},
           (∀ w ∈ frontier (P.core c), ENNReal.ofReal
               (2 * A / Real.sqrt (metricScalarAt D.terminal.metric N.center)) <
@@ -243,12 +245,12 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
             D.startTime ≤ τ - theta / D.slab.flow.scalar τ N.center.val →
             Perelman.PhiAlmostNonnegative D.slab.flow
               (Icc (τ - theta / D.slab.flow.scalar τ N.center.val) τ) Phi →
-            (∀ (τ' : (RealTimeInterval.closedOpen D.startTime D.endTime D.slab.lt).FlowTime)
-              (B : Perelman.FlowMetricBall D.slab.flow τ'),
+            (∀ (τ' : (Analysis.TimeInterval.RealTimeInterval.closedOpen D.startTime D.endTime D.slab.lt).FlowTime)
+              (B : Noncollapsing.FlowMetricBall D.slab.flow τ'),
               τ - theta / D.slab.flow.scalar τ N.center.val ≤ τ' → (τ' : ℝ) ≤ τ →
                 B.radius ≤ rho → B.IsParabolicallyRmControlled →
                   B.IsKappaNoncollapsed kappa) →
-            Nonempty (StrongNeck D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) delta N.center.val τ) := by
+            Nonempty (StrongNeck D.slab.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ D.slab.lt) delta N.center.val τ) := by
   obtain ⟨A, Q₀, theta, hA, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_locally_separating_centralSphere.{u}
       hdelta hdelta1 hkappa hrho hPhi
@@ -363,4 +365,4 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
     ⟨y, hyU, rfl⟩ ⟨z, hzV, rfl⟩ (hfar y hy) (hy'.trans_le hup3) (hfar z hz)
     (hz'.trans_le hup3)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

@@ -64,6 +64,8 @@ import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.VectorBundle.Constructions
 
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+
 public section
 
 set_option autoImplicit false
@@ -76,11 +78,11 @@ open scoped Bundle Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open _root_.DifferentialGeometry.Geometry.Riemannian
-open Riemannian.CovariantDerivativeAlong
-open Riemannian.Exponential
-open Riemannian.Geodesic
-open Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -90,8 +92,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_of_scalar_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -125,7 +127,7 @@ theorem normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_o
   have hWdiff (s : Real) :
       DifferentiableAt Real (chartRepAt (I := I) γ W s) s := by
     simpa only [W] using
-      velocity_chartRepAt_differentiableAt (I := I) γ hγ s
+      Comparison.Variation.PerpendicularFrame.velocity_chartRepAt_differentiableAt (I := I) γ hγ s
   have hadiff (s : Real) : DifferentiableAt Real a s := by
     dsimp only [a]
     fun_prop
@@ -161,7 +163,7 @@ theorem normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_o
   have hVcov (s : Real) :
       covDerivAlong (I := I) g γ V s = (1 / 2 : Real) • W s := by
     rw [show V = fun r => gradFun (I := I) g f (γ r) from rfl]
-    rw [covDerivAlong_restrict_eq_leviCivita (I := I) g γ
+    rw [Comparison.Variation.Covariant.covDerivAlong_restrict_eq_leviCivita (I := I) g γ
       (fun z => gradFun (I := I) g f z) s hγ
       (hgrad.contMDiffAt.mdifferentiableAt (by simp))]
     exact
@@ -223,8 +225,8 @@ theorem normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_o
   change V t - A t = 0 at hparallel
   exact sub_eq_zero.mp hparallel
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_potential_along_geodesic_eq_of_scalar_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -253,7 +255,7 @@ theorem normalizedGradientRicciSoliton_potential_along_geodesic_eq_of_scalar_eq_
             Real →L[Real] TangentSpace I (γ s)) 1)
           ((mfderiv 𝓘(Real, Real) I γ s :
             Real →L[Real] TangentSpace I (γ s)) 1) = c := by
-    exact (Riemannian.HopfRinow.isGeodesicOn_speedSq_const
+    exact (Comparison.HopfRinow.isGeodesicOn_speedSq_const
       (I := I) g (t₀ := t₀) (t₁ := s) isOpen_univ
       (hgeo.isGeodesicOn Set.univ)
       ((hγ.of_le (by simp)).contMDiffOn) (Set.subset_univ _)).symm
@@ -263,7 +265,7 @@ theorem normalizedGradientRicciSoliton_potential_along_geodesic_eq_of_scalar_eq_
     hfg.differentiable (by simp)
   have hfgDeriv (s : Real) :
       deriv (f ∘ γ) s = ((s - t₀) / 2) * c := by
-    rw [deriv_comp_eq_inner_grad_velocity (I := I) g f.contMDiff hγ s,
+    rw [Comparison.Hessian.deriv_comp_eq_inner_grad_velocity (I := I) g f.contMDiff hγ s,
       normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_of_scalar_eq_zero
         (I := I) h hx hγ hgeo hcrit s,
       (g.inner (γ s)).map_smul, smul_apply, smul_eq_mul, hspeed s]
@@ -294,8 +296,8 @@ theorem normalizedGradientRicciSoliton_potential_along_geodesic_eq_of_scalar_eq_
   change (f ∘ γ) t = (f ∘ γ) t₀ + (c / 4) * (t - t₀) ^ 2
   exact sub_eq_zero.mp hzero
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic_of_scalar_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -319,12 +321,12 @@ theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic
       rw [zero_add]
       exact hcrit
     obtain ⟨V, hV0, hVdiff, _⟩ :=
-      Riemannian.Variation.exists_parallel_transport_on_Icc
+      ParallelTransport.Construction.exists_parallel_transport_on_Icc
         (I := I) g δ (N := 2) le_rfl
           (hδ.of_le (by exact_mod_cast (le_top : (2 : ℕ∞) ≤ ⊤)))
           (L := 1) one_pos v
     obtain ⟨W, hW0, hWdiff, _⟩ :=
-      Riemannian.Variation.exists_parallel_transport_on_Icc
+      ParallelTransport.Construction.exists_parallel_transport_on_Icc
         (I := I) g δ (N := 2) le_rfl
           (hδ.of_le (by exact_mod_cast (le_top : (2 : ℕ∞) ≤ ⊤)))
           (L := 1) one_pos w
@@ -333,14 +335,14 @@ theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic
     let Z : (s : Real) → TangentSpace I (δ s) := fun _ => 0
     have hUeq (s : Real) : U s =
         (mfderiv 𝓘(Real, Real) I δ s (1 : Real) : E) :=
-      (mfderiv_comp_add_const_apply_one (I := I) hγ t₀ s).symm
+      (Exponential.MinimizingDomain.mfderiv_comp_add_const_apply_one (I := I) hγ t₀ s).symm
     have hUdiff (s : Real) :
         DifferentiableAt Real (chartRepAt (I := I) δ U s) s := by
       have hUfun : U = fun r =>
           (mfderiv 𝓘(Real, Real) I δ r (1 : Real) : E) :=
         funext hUeq
       rw [hUfun]
-      exact velocity_chartRepAt_differentiableAt (I := I) δ hδ s
+      exact Comparison.Variation.PerpendicularFrame.velocity_chartRepAt_differentiableAt (I := I) δ hδ s
     have hZdiff (s : Real) :
         DifferentiableAt Real (chartRepAt (I := I) δ Z s) s := by
       have hrep : chartRepAt (I := I) δ Z s = fun _ => (0 : E) := by
@@ -377,7 +379,7 @@ theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic
       TotalSpace.mk' E (δ s) (Z s)
     have hAcont : ContinuousOn A (Set.Icc 0 1) := by
       simpa only [A] using
-        riemannOp_along_curve_continuousOn (I := I) g
+        Comparison.Variation.SecondVariation.riemannOp_along_curve_continuousOn (I := I) g
           hδ.continuous.continuousOn hVcont hWcont hUcont
     have hBcont : ContinuousOn B (Set.Icc 0 1) := by
       simpa only [B] using hZcont
@@ -426,8 +428,8 @@ theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic
       div_ne_zero (sub_ne_zero.mpr ht) (by norm_num)
     exact (smul_eq_zero.mp hnull).resolve_left hcoef
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_expMapIntrinsic_mfderiv_inner_of_scalar_eq_zero
     [NeZero (Module.finrank Real E)]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
@@ -456,23 +458,23 @@ theorem normalizedGradientRicciSoliton_expMapIntrinsic_mfderiv_inner_of_scalar_e
   have hcrit0 : gradFun (I := I) g f (γ 0) = 0 := by
     rw [show γ 0 = p from intrinsicGeodesic_zero (I := I) g hEnorm p u]
     exact hcrit
-  apply expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
+  apply Exponential.expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
     (I := I) g hEnorm p u v w
   intro t ht X
   exact
     normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic_of_scalar_eq_zero
-      (I := I) h hx hγ hgeo hcrit0 t X (curveVelocity (I := I) γ t)
+      (I := I) h hx hγ hgeo hcrit0 t X (ParallelTransport.curveVelocity (I := I) γ t)
 
 end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator
-open _root_.DifferentialGeometry.Geometry.Riemannian
-open Riemannian.Exponential
-open Riemannian.Geodesic
-open Riemannian.NormalCoordinates
-open Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -482,8 +484,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_isGaussian_of_scalar_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -525,15 +527,15 @@ theorem normalizedGradientRicciSoliton_isGaussian_of_scalar_eq_zero
       rw [hzero] at hmetric
       simp only [map_zero] at hmetric
       exact (ne_of_gt hpos) hmetric.symm
-    have hnconj : ¬ IsConjVec (I := I) g hEnorm p u := by
+    have hnconj : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p u := by
       with_unfolding_all
         exact fun hnot => hnot hinj
-    obtain ⟨B, huB⟩ := branch_of_not_conj (I := I) g hEnorm hnconj
+    obtain ⟨B, huB⟩ := Exponential.Inverse.branch_of_not_conj (I := I) g hEnorm hnconj
     exact ⟨B.hom, huB, B.hom_eq⟩
   have hexp_surj : Function.Surjective expf := by
     intro q
     obtain ⟨u, hu, -⟩ :=
-      hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm p q
+      Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm p q
     exact ⟨u, hu⟩
   have hexp_inj : Function.Injective expf := by
     intro u v huv
@@ -618,14 +620,14 @@ theorem normalizedGradientRicciSoliton_isGaussian_of_scalar_eq_zero
     have hchain := mfderiv_comp_apply
       (I := 𝓘(Real, E)) (I' := 𝓘(Real, E)) (I'' := I)
       (g := expf) (f := fun q : E => A q) (x := z)
-      ((intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt.mdifferentiableAt
+      ((Exponential.Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt.mdifferentiableAt
         (by simp)) A.mdifferentiableAt a
     rw [ContinuousLinearEquiv.mfderiv_eq] at hchain
     exact hchain
-  have hΦmetric : Diffeomorph.pullbackMetricCross g Φ = euclideanMetric := by
+  have hΦmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ = euclideanMetric := by
     apply SmoothRiemannianMetric.ext_inner
     intro z a b
-    rw [Diffeomorph.pullbackMetricCross_inner, euclideanMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, euclideanMetric_inner]
     change E at a b
     have hmetric :=
       normalizedGradientRicciSoliton_expMapIntrinsic_mfderiv_inner_of_scalar_eq_zero
@@ -687,9 +689,9 @@ theorem normalizedGradientRicciSoliton_isGaussian_of_scalar_eq_zero
   · apply SmoothRiemannianMetric.ext_inner
     intro y a b
     obtain ⟨z, rfl⟩ := Φ.surjective y
-    rw [Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, one_mul]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, one_mul]
     rw [show Φ.symm (Φ.toEquiv z) = z from Φ.symm_apply_apply z]
-    have hforward := Diffeomorph.pullbackMetricCross_inner g Φ z
+    have hforward := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Φ z
       (mfderiv I 𝓘(Real, E) Φ.symm (Φ z) a)
       (mfderiv I 𝓘(Real, E) Φ.symm (Φ z) b)
     rw [hΦmetric] at hforward
@@ -785,16 +787,16 @@ theorem normalizedGradientRicciSoliton_isGaussian_of_curvatureOperatorRankAt_eq_
     (Curvature.DimensionThree.metricCurvatureOperatorRankAt_eq_zero_iff
       (I := I) (M := M) g x hdimAt).mp hrank
   have hRic : metricRicciAt (I := I) (M := M) g x = 0 := by
-    let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
+    let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis
       (I := I) x
-    let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
-      fun i j => DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+    let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+        DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+      fun i j => DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
         (I := I) g x i j (extChartAt I x x)
-    have hinv : DifferentialGeometry.Tensor0SBundle.MetricInverseInBasis
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) g x basis gInv := by
       simpa [basis, gInv] using
-        (DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+        (DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
           (I := I) g x)
     have hLower :
         DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x
@@ -818,9 +820,9 @@ theorem normalizedGradientRicciSoliton_isGaussian_of_curvatureOperatorRankAt_eq_
           (metricRm04 (I := I) (M := M) g)
           (metricCurvatureSections (I := I) (M := M) g).ricciRealizes hLower
       simpa using hTrace'
-    apply Tensor0SBundle.ext0S_basis basis
+    apply TensorField.Coordinates.ext0S_basis basis
     intro slots
-    simp only [Tensor0SBundle.component0S_apply]
+    simp only [TensorField.Coordinates.component0S_apply]
     change metricRicciAt (I := I) (M := M) g x
       (fun a : Fin 2 => basis (slots a)) = 0
     have hslots : (fun a : Fin 2 => basis (slots a)) =

@@ -20,6 +20,8 @@ public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmoothT
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Geometry.Hyperbolic.ThinBoundaryDensity
 
+open DifferentialGeometry.Geometry.Metric.Pullback
+
 public section
 
 set_option autoImplicit false
@@ -28,8 +30,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Topology.ThreeManifold Bundle Manifold Set Filter
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Topology.ThreeManifold Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -94,13 +96,13 @@ private theorem cusp_metricRm04_lt_neg_one_eighth_of_small_errors
       -(1 / 8 : ℝ) * (q.inner p u u * q.inner p v v - q.inner p u v ^ 2) := by
   let P := Manifold.intrinsicInterior halfCollarModel ∞ (by simp) (M := CuspHalfSpace)
   let : SigmaCompactSpace P := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen halfCollarModel P.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen halfCollarModel P.isOpen)
   let pP : P := ⟨p, hpint⟩
   let G := H.metric.restrictOpen P
   let qP := q.restrictOpen P
   have hsmall (k : ℕ) (hk : k ≤ 2) : metricDerivNorm k qP G G pP ≤ δ := by
     dsimp only [qP, G]
-    rw [metricDerivNorm_restrictOpen]
+    rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     exact herror k hk
   have hunitU : G.inner pP u u = 1 := hu
   have hunitV : G.inner pP v v = 1 := hv
@@ -461,8 +463,8 @@ end DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Collapse
 
-open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Connection DifferentialGeometry.CheegerGromovCompactness
+open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+  DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Convergence
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 

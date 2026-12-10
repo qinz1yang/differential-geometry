@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem retained_marker_image_radius
     {P X A : Type*} [PseudoMetricSpace X]
@@ -92,4 +92,4 @@ theorem retained_marker_projected_half_buffer
         rw [mem_ball, dist_eq_norm]
         exact hd.trans_lt (by nlinarith [mul_pos hσ hρpx]))
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

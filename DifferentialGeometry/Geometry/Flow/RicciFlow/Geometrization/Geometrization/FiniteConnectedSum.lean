@@ -138,28 +138,28 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 universe u
 
 theorem geometrizes_finiteConnectedSum
     (L : List (ConnectedClosedOrientedManifold.{u} 3))
-    (h : ∀ P ∈ L, Geometrizes P) : Geometrizes (finiteConnectedSum L) := by
+    (h : ∀ P ∈ L, ThreeManifold.Geometrizes P) : ThreeManifold.Geometrizes (finiteConnectedSum L) := by
   induction L with
   | nil => exact standardThreeSphereLift_geometrizes
   | cons M L ih =>
-      have hM : Geometrizes M := h M (by simp)
-      have hL : Geometrizes (finiteConnectedSum L) :=
+      have hM : ThreeManifold.Geometrizes M := h M (by simp)
+      have hL : ThreeManifold.Geometrizes (finiteConnectedSum L) :=
         ih (fun P hP => h P (by simp [hP]))
       cases L with
       | nil => exact hM
-      | cons N K => exact geometrizes_connectedSum hM hL
+      | cons N K => exact ThreeManifold.geometrizes_connectedSum hM hL
 
 theorem geometrizes_of_markedFactors
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (L : List (ConnectedClosedOrientedManifold.{u} 3))
-    (geometry : ∀ P ∈ L, Geometrizes P)
-    (reconstruction : MarkedFactorReconstruction M L) : Geometrizes M := by
+    (geometry : ∀ P ∈ L, ThreeManifold.Geometrizes P)
+    (reconstruction : ThreeManifold.MarkedFactorReconstruction M L) : ThreeManifold.Geometrizes M := by
   obtain ⟨f⟩ := reconstruction
-  exact geometrizes_of_orientedDiffeomorph f (geometrizes_finiteConnectedSum L geometry)
+  exact ThreeManifold.geometrizes_of_orientedDiffeomorph f (geometrizes_finiteConnectedSum L geometry)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

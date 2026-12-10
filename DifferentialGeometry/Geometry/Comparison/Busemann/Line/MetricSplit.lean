@@ -21,9 +21,9 @@ noncomputable section
 open Bundle Filter Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine
 
-open Geometry.Connection Geometry.Curvature Geometry.Operator BonnetMyers
+open Geometry.Connection Geometry.Curvature Geometry.Operator DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,30 +32,30 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.covariantDerivative_gradFun_busemann_eq_zero
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem covariantDerivative_gradFun_busemann_eq_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
     (hγ : IsMinimizingLine (I := I) g γ)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (x : M) :
     (leviCivitaConnection (I := I) g).toFun
-      (fun y : M ↦ gradFun (I := I) g (busemann (I := I) γ) y) x = 0 := by
+      (fun y : M ↦ gradFun (I := I) g (Comparison.Busemann.busemann (I := I) γ) y) x = 0 := by
   have hb := hγ.busemann_contMDiff (I := I) hEnorm hd hRic
   apply covariantDerivative_gradFun_eq_zero_of_harmonic_of_locally_constant_norm g hb x
     (c := 1)
   · apply Filter.Eventually.of_forall
     intro y
     simpa only [normGradSqFun_def, gradient_eq_gradFun] using
-      normGradSqFun_busemann_eq_one (I := I) g hEnorm hγ.positive_ray y
+      Comparison.Busemann.normGradSqFun_busemann_eq_one (I := I) g hEnorm hγ.positive_ray y
         (hb.contMDiffAt.mdifferentiableAt (by simp))
   · exact Filter.Eventually.of_forall (hγ.busemann_laplacian_eq_zero hEnorm hd hRic)
-  · simpa only [zero_mul] using hRic x (gradFun g (busemann (I := I) γ) x)
+  · simpa only [zero_mul] using hRic x (gradFun g (Comparison.Busemann.busemann (I := I) γ) x)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine
 
 end
 end
@@ -74,8 +74,8 @@ namespace DifferentialGeometry
 open Analysis.ODE
 open Geometry.Connection
 open Geometry.Operator
-open Geometry.Riemannian
-open Geometry.Riemannian.BonnetMyers (RicciBoundedBelow)
+open DifferentialGeometry.Geometry.Comparison.Busemann
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers (RicciBoundedBelow)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -88,8 +88,8 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 section
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 private def smoothGradient
     (g : SmoothRiemannianMetric I M) {b : M → ℝ}
@@ -102,8 +102,8 @@ private def smoothGradient
 theorem exists_isMIntegralCurve_gradFun_busemann
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) :
     ∀ x : M, ∃ c : ℝ → M, c 0 = x ∧
@@ -124,19 +124,19 @@ theorem exists_isMIntegralCurve_gradFun_busemann
     simpa only [X, smoothGradient, ContMDiffSection.coeFn_mk, b] using
       hγ.covariantDerivative_gradFun_busemann_eq_zero (I := I) hEnorm hd hRic y
   intro x
-  refine ⟨Geometry.Riemannian.Exponential.intrinsicGeodesic
+  refine ⟨DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic
       (I := I) g hEnorm x (X x), ?_, ?_⟩
-  · exact Geometry.Riemannian.Exponential.intrinsicGeodesic_zero
+  · exact DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero
       (I := I) g hEnorm x (X x)
   · simpa only [X, smoothGradient, ContMDiffSection.coeFn_mk, b] using
-      Geometry.Riemannian.Exponential.isMIntegralCurve_intrinsicGeodesic_of_parallel
+      DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.isMIntegralCurve_intrinsicGeodesic_of_parallel
         (I := I) g hEnorm X hX x
 
 noncomputable def busemannFlow
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (t : ℝ) (x : M) : M :=
   curveAt
@@ -146,8 +146,8 @@ noncomputable def busemannFlow
 @[simp] theorem busemannFlow_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (x : M) :
     busemannFlow (I := I) g hEnorm hγ hd hRic 0 x = x := by
@@ -159,8 +159,8 @@ noncomputable def busemannFlow
 theorem isMIntegralCurve_busemannFlow
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (x : M) :
     IsMIntegralCurve
@@ -174,8 +174,8 @@ theorem isMIntegralCurve_busemannFlow
 theorem busemannFlow_add
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     (x : M) (s t : ℝ) :
@@ -198,8 +198,8 @@ theorem busemannFlow_add
 theorem contMDiff_busemannFlow
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I ((⊤ : ℕ∞) : WithTop ℕ∞)
@@ -222,8 +222,8 @@ theorem contMDiff_busemannFlow
 theorem inner_mfderiv_busemannFlow
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     (x : M) (v w : TangentSpace I x) (t : ℝ) :
@@ -251,13 +251,13 @@ theorem inner_mfderiv_busemannFlow
     simpa only [X, smoothGradient, ContMDiffSection.coeFn_mk, b] using
       hγ.covariantDerivative_gradFun_busemann_eq_zero (I := I) hEnorm hd hRic y
   simpa only [busemannFlow, X, smoothGradient, ContMDiffSection.coeFn_mk, b] using!
-    inner_mfderiv_curveAt_eq_of_parallel (I := I) g X hcomplete hpar x v w t
+    DifferentialGeometry.Geometry.Metric.inner_mfderiv_curveAt_eq_of_parallel (I := I) g X hcomplete hpar x v w t
 
 theorem busemann_busemannFlow
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (t : ℝ) (x : M) :
     busemann (I := I) γ
@@ -300,8 +300,8 @@ theorem busemann_busemannFlow
 theorem busemannFlow_neg_apply_line
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (t : ℝ) :
     busemannFlow (I := I) g hEnorm hγ hd hRic (-t) (γ 0) = γ t := by
@@ -435,8 +435,8 @@ open scoped Manifold Topology
 namespace DifferentialGeometry
 
 open Geometry.Operator
-open Geometry.Riemannian
-open Geometry.Riemannian.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.Busemann
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -447,13 +447,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def busemannProdEquiv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) :
     {x : M // busemann (I := I) γ x = 0} × ℝ ≃ M where
@@ -505,13 +505,13 @@ def busemannProdEquiv
           (-(busemann (I := I) γ y)) (busemann (I := I) γ y)).symm
       _ = y := by rw [neg_add_cancel, busemannFlow_zero]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def busemannProdHomeomorph
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) :
     {x : M // busemann (I := I) γ x = 0} × ℝ ≃ₜ M where
@@ -536,13 +536,13 @@ def busemannProdHomeomorph
       rw [busemann_busemannFlow (I := I) g hEnorm hγ hd hRic]
       ring)).prodMk ht
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def busemannProdDiffeomorph
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -654,12 +654,12 @@ def busemannProdDiffeomorph
 
 section Evaluation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-  (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-  {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+  (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+  {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
   (hd : 2 < Module.finrank ℝ E) (hRic : RicciBoundedBelow (I := I) g 0)
 
 theorem busemannProdEquiv_apply
@@ -790,8 +790,8 @@ open scoped Manifold Topology
 namespace DifferentialGeometry
 
 open Geometry.Operator
-open Geometry.Riemannian
-open Geometry.Riemannian.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.Busemann
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -802,13 +802,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem mfderiv_busemannProdDiffeomorph
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -933,13 +933,13 @@ theorem mfderiv_busemannProdDiffeomorph
       rw [neg_smul, sub_eq_add_neg]
       rfl))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def busemannLevelMetric
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -1052,13 +1052,13 @@ def busemannLevelMetric
             intro v w h
             exact congrArg Prod.fst h))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem busemannLevelMetric_inner
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -1101,13 +1101,13 @@ theorem busemannLevelMetric_inner
   intro z v w
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem inner_mfderiv_busemannProdDiffeomorph_inl_eq
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -1192,13 +1192,13 @@ theorem inner_mfderiv_busemannProdDiffeomorph_inl_eq
     rw [inner_mfderiv_busemannFlow (I := I) g hEnorm hγ hd hRic]
     exact (busemannLevelMetric_inner (I := I) g hEnorm hγ hd hRic e z v w).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem inner_mfderiv_busemannProdDiffeomorph_inr_eq
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -1331,13 +1331,13 @@ theorem inner_mfderiv_busemannProdDiffeomorph_inr_eq
     simp
     ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem inner_mfderiv_busemannProdDiffeomorph_inl_inr_eq
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -1503,13 +1503,13 @@ private theorem inner_add_blocks
     (B a).map_add, (B b).map_add, hac, had, hbc, hbd]
   simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem inner_mfderiv_busemannProdDiffeomorph
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -1605,13 +1605,13 @@ theorem inner_mfderiv_busemannProdDiffeomorph
         (inner_mfderiv_busemannProdDiffeomorph_inr_eq
           (I := I) g hEnorm hγ hd hRic e z t s r))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem pullbackMetricCross_busemannProdDiffeomorph
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0)
     {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
@@ -1645,7 +1645,7 @@ theorem pullbackMetricCross_busemannProdDiffeomorph
       Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
     letI : T2Space (Topology.Morse.LevelSetSpace b 0) := inferInstance
     let Φ := busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-    Diffeomorph.pullbackMetricCross
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (I := (𝓘(ℝ, Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ))
         (J := I) g Φ =
       SmoothRiemannianMetric.prod (I := 𝓘(ℝ, Topology.Morse.MorseModel m)) (J := 𝓘(ℝ, ℝ))
@@ -1685,19 +1685,19 @@ theorem pullbackMetricCross_busemannProdDiffeomorph
     dsimp only
     apply SmoothRiemannianMetric.ext_inner
     intro p v w
-    exact (Diffeomorph.pullbackMetricCross_inner g
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g
       (busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e) p v w).trans
       ((inner_mfderiv_busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
         p.1 p.2 v.1 w.1 v.2 w.2).trans
         (SmoothRiemannianMetric.prod_inner _ _ p v w).symm)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem pullbackMetricCross_busemannProdDiffeomorph_finrank
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {γ : ℝ → M} (hγ : DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) :
     let d := Module.finrank ℝ E
@@ -1733,7 +1733,7 @@ theorem pullbackMetricCross_busemannProdDiffeomorph_finrank
       Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
     letI : T2Space (Topology.Morse.LevelSetSpace b 0) := inferInstance
     let Φ := busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-    Diffeomorph.pullbackMetricCross
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (I := (𝓘(ℝ, Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ))
         (J := I) g Φ =
       SmoothRiemannianMetric.prod (I := 𝓘(ℝ, Topology.Morse.MorseModel m)) (J := 𝓘(ℝ, ℝ))

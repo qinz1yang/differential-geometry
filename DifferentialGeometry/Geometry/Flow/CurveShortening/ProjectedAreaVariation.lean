@@ -11,9 +11,8 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -61,11 +60,10 @@ theorem exists_projection_immersedOn_Icc_of_angle_sq_lt_one
   exact projection_X_ne_zero_of_angle_sq_lt_one c g lambda x t
     (speed_pos_of_immersedOn c g lambda hlambda hi x t ⟨ht.1, ht.2.le⟩).ne' (ha x)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -194,9 +192,9 @@ theorem projection_areaError_le_of_abs_angle_le
 
 end ProductCurve
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -229,9 +227,9 @@ theorem exists_projection_immersedOn_areaError_le
   exact c.projection_areaError_le_of_abs_angle_le g lambda hlambda hsol hi t
     ⟨le_rfl, by linarith⟩ eta heta heta_one hu
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -242,11 +240,11 @@ theorem normalVelocityError_congr {c d : CurveMap M}
     {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
     (h : ∀ z t, t ∈ J → c z t = d z t) (x t : ℝ) (ht : t ∈ J) :
     c.normalVelocityError g J x t = d.normalVelocityError g J x t := by
-  have hbase : c.lift x t = d.lift x t := h (x : Surgery.Topology.Circle) t ht
+  have hbase : c.lift x t = d.lift x t := h (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t ht
   have hslice : ∀ y : ℝ, c.lift y t = d.lift y t :=
-    fun y => h (y : Surgery.Topology.Circle) t ht
+    fun y => h (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t ht
   have hv : c.velocity (I := I) J x t = d.velocity (I := I) J x t :=
-    velocity_congr (fun y s hs => h (y : Surgery.Topology.Circle) s hs) ht
+    velocity_congr (fun y s hs => h (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) s hs) ht
   have hcv : c.curvatureVector g x t = d.curvatureVector g x t :=
     curvatureVector_congr hslice x
   have hX : c.X (I := I) x t = d.X (I := I) x t := X_congr hslice x
@@ -269,12 +267,12 @@ theorem areaError_congr {c d : CurveMap M}
   unfold areaError integral
   apply intervalIntegral.integral_congr
   intro x _
-  have hbase : c.lift x t = d.lift x t := h (x : Surgery.Topology.Circle) t ht
+  have hbase : c.lift x t = d.lift x t := h (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t ht
   have hX : c.X (I := I) x t = d.X (I := I) x t :=
-    X_congr (fun y => h (y : Surgery.Topology.Circle) t ht) x
+    X_congr (fun y => h (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t ht) x
   have he := normalVelocityError_congr (g := g) h x t ht
   have hnorm := Toponogov.inner_congr_of_base_eq (g t) hbase he he
   have hinnerX := Toponogov.inner_congr_of_base_eq (g t) hbase hX hX
   simp only [normSq, speed, hnorm, hinnerX]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

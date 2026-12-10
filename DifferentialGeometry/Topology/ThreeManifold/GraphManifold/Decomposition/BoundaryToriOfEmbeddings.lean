@@ -14,7 +14,7 @@ open scoped Manifold ContDiff
 open Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.HalfCollar
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 universe u
 
@@ -29,7 +29,7 @@ theorem boundaryTori_of_embeddings (W : CompactCarrier.{u}) {n : ℕ}
     (hΦ : ∀ i, IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (Φ i))
     (h0 : ∀ i t, W.model.IsBoundaryPoint (Φ i (t, iccEnd false)))
     (hdisj : Pairwise fun i j => Disjoint (range (Φ i)) (range (Φ j))) :
-    ∃ Et : BoundaryTori W n,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori W n,
       (∀ i t, Φ i (t, iccEnd false) = Et.torusMap i t) ∧
       (∀ i, (Et.collar i).target ⊆ range (Φ i)) ∧
       (∀ i, Disjoint (closure (Et.collar i).target)
@@ -53,4 +53,4 @@ theorem boundaryTori_of_embeddings (W : CompactCarrier.{u}) {n : ℕ}
     exact closure_halfCollar_disjoint (Φ i) (hΦ i).contMDiff.continuous
       (hΦ i).isEmbedding.injective
 
-end DifferentialGeometry.Topology.HalfCollar
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

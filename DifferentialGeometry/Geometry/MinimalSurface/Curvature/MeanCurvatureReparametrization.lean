@@ -324,7 +324,7 @@ private theorem exists_original_immersion_locus
       exact ⟨A, rfl⟩
     have hloc : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ψB q := by
       obtain ⟨Φ, hxΦ, -, hEqΦ⟩ :=
-        DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+        DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
           (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, ℂ)) (f := ψB) (U := univ)
           isOpen_univ (mem_univ q) hψB.contMDiffOn (fun y _ => by
             have hmdiff : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y :=

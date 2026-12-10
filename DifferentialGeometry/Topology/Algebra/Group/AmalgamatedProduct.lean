@@ -52,7 +52,7 @@ theorem pushoutI_subsingleton_of_factors {ι : Type u} [Nonempty ι]
   | mul a b ha hb =>
       rw [ha, hb, mul_one]
 
-namespace PushoutIdentities
+
 
 abbrev factor : Bool → Type
   | false => PUnit
@@ -86,6 +86,6 @@ theorem of_true_not_injective :
   change (1 : ℤ) = 0 at hEq'
   exact one_ne_zero hEq'
 
-end PushoutIdentities
+
 
 end DifferentialGeometry.Algebra.Group

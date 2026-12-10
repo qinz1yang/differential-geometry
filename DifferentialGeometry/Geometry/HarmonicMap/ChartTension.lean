@@ -18,9 +18,8 @@ section
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Operator
 open scoped Topology ContDiff Manifold
 
@@ -42,7 +41,7 @@ theorem toEuclidean_chartChristoffelContraction
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) (v w y : E)
     (k : Fin (Module.finrank ℝ E)) :
     toEuclidean (chartChristoffelContraction g p v w y) k =
-      ∑ a, ∑ b, chartChristoffel g p a b k y * toEuclidean v a * toEuclidean w b := by
+      ∑ a, ∑ b, Connection.ChartBridge.Christoffel.chartChristoffel g p a b k y * toEuclidean v a * toEuclidean w b := by
   rw [toEuclidean_chartCoord]
   simp only [chartChristoffelContraction, chartCoord, Module.Basis.repr_sum_self]
   simp only [toEuclidean_chartCoord, chartCoord]
@@ -54,7 +53,7 @@ theorem diskMapTension_eq_zero_of_chart_laplacian
     (heq : let X : ℂ → H := fun x => toEuclidean (extChartAt 𝓘(ℝ, E) p (U x))
       ∀ k, Laplacian.laplacian (fun x => X x k) z =
         -(∑ j : Fin 2, ∑ a, ∑ b,
-          chartChristoffel g p a b k ((toEuclidean (E := E)).symm (X z)) *
+          Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (X z)) *
             (fderiv ℝ X z (Complex.orthonormalBasisOneI j)) a *
             (fderiv ℝ X z (Complex.orthonormalBasisOneI j)) b)) :
     diskMapTension g U z = 0 := by
@@ -85,7 +84,7 @@ theorem diskMapTension_eq_zero_of_chart_laplacian
     have hh := heq k
     change Laplacian.laplacian (fun x => X x k) z =
       -(∑ j : Fin 2, ∑ a, ∑ b,
-        chartChristoffel g p a b k ((toEuclidean (E := E)).symm (X z)) *
+        Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (X z)) *
           (fderiv ℝ X z (Complex.orthonormalBasisOneI j)) a *
           (fderiv ℝ X z (Complex.orthonormalBasisOneI j)) b) at hh
     have hXz : (toEuclidean (E := E)).symm (X z) = Y z :=
@@ -116,9 +115,7 @@ section
 noncomputable section
 
 open Set Filter MeasureTheory Manifold InnerProductSpace Metric
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped ContDiff Topology Manifold ENNReal
 
@@ -139,7 +136,7 @@ theorem diskMapTension_eq_zero_of_shifted_chart_weak_divergence
     ContDiffOn ℝ 2 Z (ball (0 : V) r) →
     (hz : ∀ k, DeGiorgi.MemW1pWitness 2 (fun x => Z x k) (ball (0 : V) r)) →
     (∀ k, DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ a, ∑ c,
-      chartChristoffel g p a c k ((toEuclidean (E := E)).symm (Z x)) *
+      Connection.ChartBridge.Christoffel.chartChristoffel g p a c k ((toEuclidean (E := E)).symm (Z x)) *
         (hz a).weakGrad x j * (hz c).weakGrad x j)) (hz k).weakGrad (ball (0 : V) r)) →
     diskMapTension g U b = 0 := by
   intro Z hZ2 hz hdiv0
@@ -171,7 +168,7 @@ theorem diskMapTension_eq_zero_of_shifted_chart_weak_divergence
   have hZderiv : ContinuousOn (fderiv ℝ Z) (ball (0 : V) R) :=
     (hZ2.mono hsub).continuousOn_fderiv_of_isOpen isOpen_ball (by decide)
   let Γ (k a c : Fin (Module.finrank ℝ E)) (y : H) :=
-    chartChristoffel g p a c k ((toEuclidean (E := E)).symm y)
+    Connection.ChartBridge.Christoffel.chartChristoffel g p a c k ((toEuclidean (E := E)).symm y)
   let Fk (k : Fin (Module.finrank ℝ E)) (x : V) :=
     -(∑ j : Fin 2, ∑ a, ∑ c, Γ k a c (Z x) * D a x j * D c x j)
   have hFk (k : Fin (Module.finrank ℝ E)) : ContinuousOn (Fk k) (ball (0 : V) R) := by
@@ -250,7 +247,7 @@ noncomputable section
 open Set Filter Manifold Finset
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
+namespace DifferentialGeometry.Geometry.HarmonicMap
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Analytic
 
@@ -314,7 +311,7 @@ theorem contDiffAt_metricCoeff (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have he₀ : e₀ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M :=
     IsManifold.chart_mem_maximalAtlas a
   have hya : e.symm y ∈ e₀.source := mem_chart_source E a
-  set b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E with hb
+  set b := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E with hb
   set τ := e₀ ∘ e.symm with hτdef
   have hτ : ContDiffAt ℝ ∞ τ y := contDiffAt_transition he he₀ hy hya
   have hτy : τ y ∈ e₀.target := e₀.map_source hya
@@ -330,7 +327,7 @@ theorem contDiffAt_metricCoeff (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       ContDiffAt ℝ ∞ (metricCoeff G e₀ (b i) (b j)) (τ y) := by
     intro i j
     have htarget : IsOpen e₀.target := e₀.open_target
-    have hc := (DifferentialGeometry.Geometry.Operator.chartGramOnE_contDiffOn
+    have hc := (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn
       (I := 𝓘(ℝ, E)) G a i j)
     have hext : (extChartAt 𝓘(ℝ, E) a).target = e₀.target := by
       simp [he₀def]
@@ -637,7 +634,7 @@ theorem christoffelBilin_transition {ι ι' : Type*} [Fintype ι] [DecidableEq �
   have hVne : V ≠ 0 := fun h => hne (sub_eq_zero.mp h)
   exact (metricCoeff_pos G he' hφy hVne).ne' h0
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Analysis.Multilinear.Coordinates
   DifferentialGeometry.Geometry.Operator _root_.InnerProductSpace in
 private theorem bilin_trace_std {V : Type*} [AddCommGroup V] [Module ℝ V]
     (B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] V) :
@@ -651,7 +648,7 @@ private theorem bilin_trace_std {V : Type*} [AddCommGroup V] [Module ℝ V]
       rw [canonicalCovariantTensor_eq_sum ℂ Complex.orthonormalBasisOneI]
       simp
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Analysis.Multilinear.Coordinates
   DifferentialGeometry.Geometry.Operator in
 theorem chartChristoffelContraction_eq_christoffelBilin
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M) {y : E} (hy : y ∈ (chartAt E a).target)
@@ -718,16 +715,15 @@ private theorem laplacian_eq_neg_of_transition {X Y : ℂ → E} {φ : E → E} 
     hΔ, hDX, hDX, map_neg, map_add, hT, hT]
   exact neg_add_trace_cancel _ _ _ _
 
-end DifferentialGeometry.Analysis.Elliptic.HarmonicMap
+end DifferentialGeometry.Geometry.HarmonicMap
 
 namespace DifferentialGeometry.Geometry.HarmonicMap
 
-open DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Analysis.Multilinear.Coordinates
   DifferentialGeometry.Geometry.Operator _root_.InnerProductSpace in
 theorem laplacian_chart_eq_christoffelBilin {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {e : OpenPartialHomeomorph M E}
@@ -741,7 +737,7 @@ theorem laplacian_chart_eq_christoffelBilin {ι : Type*} [Fintype ι] [Decidable
   have he₀ : chartAt E (U z) ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M :=
     IsManifold.chart_mem_maximalAtlas (U z)
   have hsrc₀ : U z ∈ (chartAt E (U z)).source := mem_chart_source E (U z)
-  have hU2 : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 U z := hU.of_le DifferentialGeometry.Topology.MorseExistence.two_le_infty
+  have hU2 : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 U z := hU.of_le DifferentialGeometry.Topology.Morse.Strip.Foundations.two_le_infty
   have hch := chart_planarTension G hU2 hsrc₀
   have hτ' : planarTension G U z = 0 := hτ
   rw [hτ', map_zero] at hch
@@ -772,7 +768,7 @@ theorem laplacian_chart_eq_christoffelBilin {ι : Type*} [Fintype ι] [Decidable
   have hφ : ContDiffAt ℝ ∞ φ (X₀ z) := by
     rw [hφdef]
     exact contDiffAt_transition he₀ he hy₀ hy₀'
-  have hφ2 : ContDiffAt ℝ 2 φ (X₀ z) := hφ.of_le DifferentialGeometry.Topology.MorseExistence.two_le_infty
+  have hφ2 : ContDiffAt ℝ 2 φ (X₀ z) := hφ.of_le DifferentialGeometry.Topology.Morse.Strip.Foundations.two_le_infty
   have hloc : e ∘ U =ᶠ[𝓝 z] φ ∘ X₀ := by
     have hcont : ContinuousAt U z := hU.continuousAt
     filter_upwards [hcont.preimage_mem_nhds ((chartAt E (U z)).open_source.mem_nhds hsrc₀)]

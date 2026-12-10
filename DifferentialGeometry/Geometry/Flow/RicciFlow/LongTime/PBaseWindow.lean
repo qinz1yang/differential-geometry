@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
@@ -19,15 +19,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem four_transitionEnd_add_six_le_capWindowRadius_add_one :
-    4 * StandardCap.transitionEnd + 6 ≤ capWindowRadius + 1 := by
-  have hte := StandardCap.transitionEnd_pos
+    4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ capWindowRadius + 1 := by
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   unfold capWindowRadius
   linarith
 
 theorem exists_prepared_spatial_chain_with_localKappaWindow :
-    ∃ (fixed : StaticCapScaffold) (C : ClosedBirthConstants),
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
-    ∃ (pBase : CutoffParameters) (S : PreparedSpatialChain pBase C P g),
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (C : ClosedBirthConstants),
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ (pBase : CutoffParameters) (S : History.PreparedSpatialChain pBase C P g),
       pBase.fixed = fixed ∧ ModelConstraintsSupply pBase εProf.{u} ∧
       capWindowRadius + 1 ≤ pBase.modelRadius ∧
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = S.tower ∧
@@ -37,14 +37,14 @@ theorem exists_prepared_spatial_chain_with_localKappaWindow :
           ∀ A : ℝ, 0 < A → ∃ κ'' : ℝ, 0 < κ'' ∧
             LocalKappaWindowAt F (fun _ => 0) A κ'') := by
   have hD := four_transitionEnd_add_six_le_capWindowRadius_add_one
-  let Nof : ∀ P : OrientedThreeStage.{u}, ℕ :=
+  let Nof : ∀ P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}, ℕ :=
     fun P => (exists_uniform_stageDegreeBound P).choose
-  let chainEntry := fun (C : ClosedBirthConstants) (P : OrientedThreeStage.{u}) =>
+  let chainEntry := fun (C : ClosedBirthConstants) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) =>
     localKappaWindow_of_chain.{u} (capWindowRadius + 1) hD C (Nof P)
       (exists_uniform_stageDegreeBound P).choose_spec.1
-  let ε₀ : ClosedBirthConstants → ∀ P : OrientedThreeStage.{u}, P.Metric → ℝ := fun C P _ =>
+  let ε₀ : ClosedBirthConstants → ∀ P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}, P.Metric → ℝ := fun C P _ =>
     Classical.choose (chainEntry C P)
-  let εSpec := fun (C : ClosedBirthConstants) (P : OrientedThreeStage.{u}) =>
+  let εSpec := fun (C : ClosedBirthConstants) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) =>
     Classical.choose_spec (chainEntry C P)
   have hε₀ : ∀ C P g, 0 < ε₀ C P g := fun C P _ => (εSpec C P).1
   obtain ⟨fixed, C, hex⟩ := exists_prepared_spatial_chains_from_initial_with_prescribed_accuracy.{u} ε₀ hε₀

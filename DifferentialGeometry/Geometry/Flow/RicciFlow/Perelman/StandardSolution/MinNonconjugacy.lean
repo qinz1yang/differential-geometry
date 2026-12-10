@@ -12,8 +12,7 @@ set_option autoImplicit false
 
 open Bundle Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -27,10 +26,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lMinVec_nconj_lt_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -104,7 +103,7 @@ theorem lMinVec_nconj_lt_of_bdd
   linarith
 
 theorem lMinVec_nconj_lt_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}

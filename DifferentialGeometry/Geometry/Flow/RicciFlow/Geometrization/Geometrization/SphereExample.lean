@@ -10,11 +10,11 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 universe u
 
 theorem isPrime_of_simplyConnected (P : ConnectedClosedOrientedManifold.{u} 3)
-    [SimplyConnectedSpace P.Carrier] : IsPrime P := by
+    [SimplyConnectedSpace P.Carrier] : ThreeManifold.IsPrime P := by
   intro A B hd
   obtain ⟨d⟩ := hd
   have : SimplyConnectedSpace (finiteConnectedSum [A, B]).Carrier :=
@@ -24,7 +24,7 @@ theorem isPrime_of_simplyConnected (P : ConnectedClosedOrientedManifold.{u} 3)
   obtain ⟨f⟩ := DifferentialGeometry.Topology.smooth_poincare_conjecture A.Carrier
   exact Or.inl ⟨f.trans standardThreeSphereLiftDiffeomorph⟩
 
-def sphereCertificate : GeometrizationCertificate standardThreeSphereLift.{u} := by
+def sphereCertificate : ThreeManifold.GeometrizationCertificate standardThreeSphereLift.{u} := by
   let : SimplyConnectedSpace standardThreeSphere.Carrier :=
     inferInstanceAs (SimplyConnectedSpace SphereThree)
   let : SimplyConnectedSpace standardThreeSphereLift.{u}.Carrier :=
@@ -41,9 +41,9 @@ def sphereCertificate : GeometrizationCertificate standardThreeSphereLift.{u} :=
     subst F
     exact isPrime_of_simplyConnected _
   · intro i
-    simpa using NoCuts.geometricDecomposition standardThreeSphereLift sphereLiftStructure
+    simpa using ThreeManifold.Geometrization.geometricDecomposition standardThreeSphereLift ThreeManifold.sphereLiftStructure
 
-theorem standardThreeSphereLift_geometrizes : Geometrizes standardThreeSphereLift.{u} :=
+theorem standardThreeSphereLift_geometrizes : ThreeManifold.Geometrizes standardThreeSphereLift.{u} :=
   ⟨sphereCertificate⟩
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

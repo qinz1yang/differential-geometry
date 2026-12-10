@@ -8,25 +8,26 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierT
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Geometry.Metric.Pullback
+
 public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {st : ℝ} {acc : ℝ → ℝ}
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
@@ -156,7 +157,7 @@ theorem bufferedMap_pullbackGerm (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (�
     ext a b
     rw [hiso w hwO a b, localPullInner_apply, hev.mfderiv_eq, hΦ w hwU]
     rfl
-  · have h := CheegerGromovCompactness.sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
+  · have h := Naturality.Pullback.sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 
@@ -181,7 +182,7 @@ theorem bufferedMap_curvature_bridge (hD : ((∀ t (ht : st ≤ t), ContMDiffOn 
     (hz : z ∈ riemannianBallOf (Hm).metric (Hm).basepoint (2 * (acc t)⁻¹))
     (hk : 2 ≤ max K ⌈(acc t)⁻¹⌉₊) :
     ∃ q : SmoothRiemannianMetric (𝓡 3) (Hm).Carrier,
-      (∀ j : ℕ, j ≤ 2 → metricDerivNorm j q (Hm).metric (Hm).metric z <
+      (∀ j : ℕ, j ≤ 2 → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j q (Hm).metric (Hm).metric z <
         acc t) ∧
       ∀ κ : ℝ, SectionalBoundedBelowAt q z κ ↔
         SectionalBoundedBelowAt gb (mp t ht z) κ := by
@@ -370,7 +371,7 @@ theorem hLow (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) 
     rw [h0] at hbd
     have := Real.sqrt_le_left hCpos0.le |>.mp hbd
     exact this
-  have hsecq := Geometry.Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+  have hsecq := DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (I := 𝓡 3) q' z hbd'
   rw [Real.sqrt_sq hCpos0.le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_
@@ -461,9 +462,9 @@ theorem hTrans_of_curv (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn
         ¬ SectionalBoundedBelowAt (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht))
             (postMetric F.observation t)) (mp t ht y) (-(1 / 8 : ℝ)) ∧
         ∀ r : ℝ, 0 < r → r ^ 2 ≤ 8 →
-          ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht))
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht))
             (postMetric F.observation t)) (mp t ht y) r ≤
-          ENNReal.ofReal 2 * ballVolume (Hm).metric y 4 := by
+          ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume (Hm).metric y 4 := by
   obtain ⟨Tu, hTu⟩ := hUp
   obtain ⟨c₀, hc₀, Tl, hTl⟩ := hLow
   obtain ⟨Tv, hTv⟩ := accuracy_lt_quarter hD

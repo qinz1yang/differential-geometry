@@ -46,24 +46,23 @@ noncomputable section
 open Bundle Set Filter Metric WithLp Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
-  SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
-  SlimProductModel.instBundleN SlimProductModel.instRiemannianN SlimProductModel.instMetricW
-  SlimProductModel.instCompactW
+attribute [local instance] Collapse.SlimProductModel.instMetricN Collapse.SlimProductModel.instChartedN
+  Collapse.SlimProductModel.instManifoldN Collapse.SlimProductModel.instProperN Collapse.SlimProductModel.instConnectedN
+  Collapse.SlimProductModel.instBundleN Collapse.SlimProductModel.instRiemannianN Collapse.SlimProductModel.instMetricW
+  Collapse.SlimProductModel.instCompactW
 
-attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
-  SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
+attribute [local instance] Collapse.SlimSurfaceFactor.instMetricS Collapse.SlimSurfaceFactor.instChartedS
+  Collapse.SlimSurfaceFactor.instManifoldS Collapse.SlimSurfaceFactor.instBundleS Collapse.SlimSurfaceFactor.instRiemannianS
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -76,10 +75,10 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-theorem SlimSurfaceFactor.sphere_or_flat_torus {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
+theorem _root_.DifferentialGeometry.Geometry.Collapse.SlimSurfaceFactor.sphere_or_flat_torus {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : IsMetricNorm g} {Δ σ : ℝ} {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
-    {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β} {c : SlimChart g hEnorm Δ σ α}
-    {K : ℕ} (hK : 3 ≤ K) {P : SlimProductModel c K} (Q : SlimSurfaceFactor P) :
+    {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β} {c : Collapse.SlimChart g hEnorm Δ σ α}
+    {K : ℕ} (hK : 3 ≤ K) {P : Collapse.SlimProductModel c K} (Q : Collapse.SlimSurfaceFactor P) :
     Nonempty (Q.S ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
       (Nonempty (Q.S ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) ∧
         ∀ (x : Q.S) (v w : TangentSpace (𝓡 2) x), Q.κ.sectionalCurvature x v w = 0) := by
@@ -103,25 +102,25 @@ theorem slimChart_model_surface_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 
         ManifoldOrientation (𝓡 3) M 3 → ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
-        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∀ (Y : Type w) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
-        ∀ c : SlimChart g hEnorm Δ σ α, ∃ P : SlimProductModel c K,
+        ∀ c : Collapse.SlimChart g hEnorm Δ σ α, ∃ P : Collapse.SlimProductModel c K,
           closedBall P.q R ⊆ P.j.source ∧
           (∀ x y : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ R) →
             (|(P.e y).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist y P.q ≤ R) →
             |dist (P.j x) (P.j y) - dist x y| < ε) ∧
-          ∃ Q : SlimSurfaceFactor P,
+          ∃ Q : Collapse.SlimSurfaceFactor P,
             Nonempty (Q.S ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
               (Nonempty (Q.S ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
                   (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) ∧
                 ∀ (x : Q.S) (v w : TangentSpace (𝓡 2) x), Q.κ.sectionalCurvature x v w = 0) := by
-  obtain ⟨β₀, hβ₀, h⟩ := slimChart_model_comparison_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A hε R
+  obtain ⟨β₀, hβ₀, h⟩ := Collapse.slimChart_model_comparison_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A hε R
   refine ⟨β₀, hβ₀, fun β hβ hββ₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec Y _ y₀ α hD c =>
     ?_⟩
   obtain ⟨P, ⟨oN, -⟩, hsrc, hdist, -⟩ := h β hβ hββ₀ M g hEnorm o p hvol hcurv hsec Y y₀ α hD c
-  obtain ⟨Q⟩ := nonempty_slimSurfaceFactor (by omega) P oN
+  obtain ⟨Q⟩ := Collapse.nonempty_slimSurfaceFactor (by omega) P oN
   exact ⟨P, hsrc, hdist, Q, Q.sphere_or_flat_torus (by omega)⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

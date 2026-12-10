@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativi
 set_option autoImplicit false
 noncomputable section
 universe u
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 def IsFreeFactor (G H : Type u) [Group G] [Group H] : Prop :=
   ∃ (K : Type u) (_ : Group K), Nonempty (H ≃* Monoid.Coprod G K)
@@ -47,4 +47,4 @@ theorem isFreeFactor_coprodI {ι : Type} (G : ι → Type u)
     ⟨e.symm.trans ((DifferentialGeometry.Algebra.Group.coprodIOptionEquivCoprod R (G i)).trans
       (MulEquiv.coprodComm _ _))⟩⟩
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

@@ -15,7 +15,7 @@ universe u
 
 section Lemma1
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
@@ -45,7 +45,7 @@ end Lemma1
 
 section Global
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem basepoint_mem_domain (cores : PersistentHyperbolicCores F K) (i : Fin cores.count)
     {t : ℝ} (ht : cores.start ≤ t) : (cores.model i).basepoint ∈ cores.domain i t := by

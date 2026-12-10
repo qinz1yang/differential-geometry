@@ -54,13 +54,13 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators lp
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic
 
-open DifferentialGeometry.Integral.Measure
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
 
 section Poincare
 
@@ -75,60 +75,60 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 private theorem inner_eigenbasis_eq_zero_of_eigenvalue_zero [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I M) (q : SmoothScalar g)
+    (g : SmoothRiemannianMetric I M) (q : Regularity.SmoothScalar g)
     (hq : (∫ x, q.toFun x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0)
-    (i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-      Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val)))
-    (hi : laplacianEigenvalueOf i.1.val = 0) :
-    ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
-      smoothToLp (I := I) (M := M) g q⟫_ℝ = 0 := by
+    (i : Σ μ : Spectral.Scalar.NonzeroResolventEigenvalue (I := I) (M := M) g,
+      Fin (Module.finrank ℝ (Spectral.Scalar.Spectrum.resolventEigenspace (I := I) (M := M) g μ.val)))
+    (hi : Spectral.Scalar.Spectrum.laplacianEigenvalueOf i.1.val = 0) :
+    ⟪Spectral.Scalar.resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
+      Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g q⟫_ℝ = 0 := by
   classical
-  let b := resolventEigenbasisSigma (I := I) (M := M) g i
-  have hbridge : b = resolventHilbertEigenbasisSigma (I := I) (M := M) g i := rfl
+  let b := Spectral.Scalar.resolventEigenbasisSigma (I := I) (M := M) g i
+  have hbridge : b = Spectral.Scalar.resolventHilbertEigenbasisSigma (I := I) (M := M) g i := rfl
   have hμ1 : i.1.val = 1 := by
     have hne : i.1.val ≠ 0 := i.1.val_ne_zero
-    unfold laplacianEigenvalueOf at hi
+    unfold Spectral.Scalar.Spectrum.laplacianEigenvalueOf at hi
     rw [div_eq_zero_iff] at hi
     rcases hi with h | h
     · linarith
     · exact absurd h hne
-  have hmem : b ∈ resolventEigenspace (I := I) (M := M) g i.1.val := by
+  have hmem : b ∈ Spectral.Scalar.Spectrum.resolventEigenspace (I := I) (M := M) g i.1.val := by
     rw [hbridge]
-    simpa only [resolventHilbertEigenbasisSigma_apply] using
-      resolventEigenbasisVec_mem (I := I) (M := M) g i
-  have hRu : resolventL2 (I := I) (M := M) g b = b := by
-    have h := (mem_resolventEigenspace_iff (I := I) (M := M) g i.1.val b).mp hmem
+    simpa only [Spectral.Scalar.resolventHilbertEigenbasisSigma_apply] using
+      Spectral.Scalar.resolventEigenbasisVec_mem (I := I) (M := M) g i
+  have hRu : Spectral.Scalar.resolventL2 (I := I) (M := M) g b = b := by
+    have h := (Spectral.Scalar.mem_resolventEigenspace_iff (I := I) (M := M) g i.1.val b).mp hmem
     rw [hμ1, one_smul] at h
     exact h
-  let v : laplacianDomain (I := I) (M := M) g :=
-    ⟨Laplacian.resolvent (I := I) (M := M) g b,
-      (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨b, rfl⟩⟩
-  have hv : (v : H1Compl (I := I) (M := M) g) = Laplacian.resolvent (I := I) (M := M) g b := rfl
-  have hpre : laplacianDomain.preimage (I := I) (M := M) g v = b := by
-    apply resolvent_injective (I := I) (M := M) g
-    rw [resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g v, hv]
-  have hlap : laplacianOp (I := I) (M := M) g v = 0 := by
-    rw [laplacianOp_apply, hpre, hv, ← resolventL2_apply, hRu, sub_self]
-  obtain ⟨f, hfΔ, hfcls⟩ := exists_smooth_representative_of_laplacianOp_eq_smoothToLp
-    (I := I) (M := M) g (0 : SmoothScalar g) v (by rw [hlap, map_zero])
+  let v : Operator.laplacianDomain (I := I) (M := M) g :=
+    ⟨Operator.resolvent (I := I) (M := M) g b,
+      (Operator.laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨b, rfl⟩⟩
+  have hv : (v : Regularity.H1Compl (I := I) (M := M) g) = Operator.resolvent (I := I) (M := M) g b := rfl
+  have hpre : Operator.laplacianDomain.preimage (I := I) (M := M) g v = b := by
+    apply Operator.resolvent_injective (I := I) (M := M) g
+    rw [Operator.resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g v, hv]
+  have hlap : Operator.laplacianOp (I := I) (M := M) g v = 0 := by
+    rw [Operator.laplacianOp_apply, hpre, hv, ← Spectral.Scalar.resolventL2_apply, hRu, sub_self]
+  obtain ⟨f, hfΔ, hfcls⟩ := Poisson.exists_smooth_representative_of_laplacianOp_eq_smoothToLp
+    (I := I) (M := M) g (0 : Regularity.SmoothScalar g) v (by rw [hlap, map_zero])
   have hfΔzero : ∀ x : M, ΔG (I := I) g (⟨f.toFun, f.smooth⟩ : C^∞⟮I, M; ℝ⟯) x = 0 := by
     intro x
     have := hfΔ x
     simpa using this
   obtain ⟨c, hc⟩ := exists_eq_const_of_laplacian_eq_zero (I := I) (M := M) g
     (⟨f.toFun, f.smooth⟩ : C^∞⟮I, M; ℝ⟯) hfΔzero
-  have hfconst : f = (⟨(fun _ : M => c), contMDiff_const⟩ : SmoothScalar g) := by
-    apply SmoothScalar.ext
+  have hfconst : f = (⟨(fun _ : M => c), contMDiff_const⟩ : Regularity.SmoothScalar g) := by
+    apply Regularity.SmoothScalar.ext
     funext x
     exact hc x
-  have hcls : smoothToLp (I := I) (M := M) g f = b := by
-    rw [← H1ComplToLp_smoothToH1Compl (I := I) (M := M) g f]
-    rw [hfcls, hv, ← resolventL2_apply, hRu]
-  have hb : resolventHilbertEigenbasisSigma (I := I) (M := M) g i =
-      smoothToLp (I := I) (M := M) g
-        (⟨(fun _ : M => c), contMDiff_const⟩ : SmoothScalar g) := by
+  have hcls : Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g f = b := by
+    rw [← Regularity.LaplacianDomain.H1ComplToLp_smoothToH1Compl (I := I) (M := M) g f]
+    rw [hfcls, hv, ← Spectral.Scalar.resolventL2_apply, hRu]
+  have hb : Spectral.Scalar.resolventHilbertEigenbasisSigma (I := I) (M := M) g i =
+      Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g
+        (⟨(fun _ : M => c), contMDiff_const⟩ : Regularity.SmoothScalar g) := by
     rw [← hbridge, ← hcls, hfconst]
-  rw [hb, inner_smoothToLp_eq_integral_mul]
+  rw [hb, Poisson.inner_smoothToLp_eq_integral_mul]
   have hint : (∫ x, (fun _ : M => c) x * q.toFun x
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = c * ∫ x, q.toFun x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
@@ -145,46 +145,46 @@ theorem exists_poincare_constant [ConnectedSpace M] (g : SmoothRiemannianMetric 
             ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
-  obtain ⟨c₀, hc₀, hgap⟩ := exists_pos_le_nonzeroLaplacianEigenvalueSet (I := I) (M := M) g
+  obtain ⟨c₀, hc₀, hgap⟩ := Spectral.Scalar.exists_pos_le_nonzeroLaplacianEigenvalueSet (I := I) (M := M) g
   refine ⟨c₀⁻¹, inv_pos.2 hc₀, fun u hu => ?_⟩
-  set ū : SmoothScalar g := ⟨fun x => u x, u.contMDiff⟩ with hū
-  set U := smoothToLp (I := I) (M := M) g ū with hU
-  set uh : laplacianDomain (I := I) (M := M) g :=
-    ⟨smoothToH1Compl (I := I) (M := M) g ū,
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) ū⟩ with huh
-  have hHU : H1ComplToLp (I := I) (M := M) g (uh : H1Compl g) = U :=
-    H1ComplToLp_smoothToH1Compl (I := I) (M := M) g ū
-  have hLU : laplacianOp (I := I) (M := M) g uh = smoothToLp (I := I) (M := M) g ū.laplacian :=
-    laplacianOp_smoothToH1Compl_eq_smoothToLp_laplacian (I := I) (M := M) ū
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g with hb
-  have hcoef := fun i => laplacianOp_inner_eigenbasis (I := I) (M := M) g uh i
+  set ū : Regularity.SmoothScalar g := ⟨fun x => u x, u.contMDiff⟩ with hū
+  set U := Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g ū with hU
+  set uh : Operator.laplacianDomain (I := I) (M := M) g :=
+    ⟨Regularity.smoothToH1Compl (I := I) (M := M) g ū,
+      Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) ū⟩ with huh
+  have hHU : Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g (uh : Regularity.H1Compl g) = U :=
+    Regularity.LaplacianDomain.H1ComplToLp_smoothToH1Compl (I := I) (M := M) g ū
+  have hLU : Operator.laplacianOp (I := I) (M := M) g uh = Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g ū.laplacian :=
+    Operator.laplacianOp_smoothToH1Compl_eq_smoothToLp_laplacian (I := I) (M := M) ū
+  set b := Spectral.Scalar.resolventHilbertEigenbasisSigma (I := I) (M := M) g with hb
+  have hcoef := fun i => Spectral.Scalar.laplacianOp_inner_eigenbasis (I := I) (M := M) g uh i
   have hP1 := b.hasSum_inner_mul_inner U U
-  have hP2 := b.hasSum_inner_mul_inner U (laplacianOp (I := I) (M := M) g uh)
+  have hP2 := b.hasSum_inner_mul_inner U (Operator.laplacianOp (I := I) (M := M) g uh)
   have hterm : ∀ i, c₀ * (⟪U, b i⟫_ℝ * ⟪b i, U⟫_ℝ) ≤
-      -(⟪U, b i⟫_ℝ * ⟪b i, laplacianOp (I := I) (M := M) g uh⟫_ℝ) := by
+      -(⟪U, b i⟫_ℝ * ⟪b i, Operator.laplacianOp (I := I) (M := M) g uh⟫_ℝ) := by
     intro i
     rw [hcoef i, hHU, real_inner_comm U (b i)]
-    by_cases hi : laplacianEigenvalueOf i.1.val = 0
+    by_cases hi : Spectral.Scalar.Spectrum.laplacianEigenvalueOf i.1.val = 0
     · have h0 := inner_eigenbasis_eq_zero_of_eigenvalue_zero (I := I) (M := M) g ū hu i hi
       rw [← hU] at h0
       have h0' : ⟪U, b i⟫_ℝ = 0 := by rw [real_inner_comm]; exact h0
       simp [h0']
-    · have := hgap _ (mem_nonzeroLaplacianEigenvalueSet_of_laplacianEigenvalueOf_ne_zero
+    · have := hgap _ (Spectral.Scalar.mem_nonzeroLaplacianEigenvalueSet_of_laplacianEigenvalueOf_ne_zero
         (I := I) (M := M) i.1 hi)
       have := sq_nonneg ⟪b i, U⟫_ℝ
       nlinarith
   have hle := hasSum_le hterm (hP1.mul_left c₀) hP2.neg
   have hUU : ⟪U, U⟫_ℝ = ∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hU, inner_smoothToLp_eq_integral_mul]
+    rw [hU, Poisson.inner_smoothToLp_eq_integral_mul]
     congr 1
     funext x
     simp [hū, sq]
-  have hUL : ⟪U, laplacianOp (I := I) (M := M) g uh⟫_ℝ =
+  have hUL : ⟪U, Operator.laplacianOp (I := I) (M := M) g uh⟫_ℝ =
       -∫ x, g.inner x ((gradG (I := I) g u :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hLU, hU, inner_smoothToLp_eq_integral_mul]
+    rw [hLU, hU, Poisson.inner_smoothToLp_eq_integral_mul]
     have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
       (I := I) g u.contMDiff u.contMDiff (HasCompactSupport.of_compactSpace _)
     rw [show (⟨_, u.contMDiff⟩ : C^∞⟮I, M; ℝ⟯) = u from rfl] at hgreen
@@ -210,16 +210,16 @@ private theorem integral_le_of_volumeDensity (g₀ g : SmoothRiemannianMetric I 
         ∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
   have hfmc : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g₀
-  rw [integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) g₀ g F,
+  rw [Integration.Measure.integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) g₀ g F,
     ← integral_const_mul]
   refine integral_mono ?_ ?_ fun x => ?_
-  · exact ((riemannianVolumeDensity_contMDiff (I := I) g₀ g).continuous.smul
+  · exact ((Integration.Measure.riemannianVolumeDensity_contMDiff (I := I) g₀ g).continuous.smul
       hF).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   · exact (continuous_const.mul hF).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   · simp only [smul_eq_mul]
     exact mul_le_mul_of_nonneg_right
-      (riemannianVolumeDensity_le_of_inner_le (I := I) g₀ g hQ x (hcomp x)) (hF0 x)
+      (Integration.Measure.riemannianVolumeDensity_le_of_inner_le (I := I) g₀ g hQ x (hcomp x)) (hF0 x)
 theorem exists_poincare_const_of_uniformly_equivalent [ConnectedSpace M]
     (g₀ : SmoothRiemannianMetric I M) (Λ : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ g : SmoothRiemannianMetric I M,
@@ -358,6 +358,6 @@ theorem exists_poincare_const_of_uniformly_equivalent [ConnectedSpace M]
 
 end Poincare
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic

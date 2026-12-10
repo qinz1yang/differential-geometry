@@ -68,7 +68,7 @@ section
 open Filter Function MeasureTheory Metric Set
 open scoped ENNReal NNReal _root_.Topology
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.Compactness
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Currents
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Currents
 open CurrentOn
@@ -94,6 +94,6 @@ theorem federer_fleming_compactness :
       (iSup_comp_le (fun j => (T j).massOn W + (T j).boundary.massOn W) φ))
     hconv, hconv⟩
 
-end DifferentialGeometry.Analysis.GeometricMeasure.Compactness
+end DifferentialGeometry.Analysis.GeometricMeasure.Currents
 
 end

@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem metric_eq_of_ricci_flat_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b u v : ℝ} (hu : u ∈ Ioo a b) (hv : v ∈ Ioo a b) (huv : u ≤ v)
     (hreg : Ioo a b ⊆ D.regular)
     (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.metric t))
@@ -34,8 +34,8 @@ theorem metric_eq_of_ricci_flat_of_complete_bounded_curvature
     S.metric v = S.metric u := by
   obtain ⟨c, hvc, hcb⟩ := exists_between hv.2
   have huc : u < c := huv.trans_lt hvc
-  let U := SolutionFamily.const (S.metric u)
-  have hU : IsSolutionOn U (RealTimeInterval.closedOpen u c huc) :=
+  let U := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (S.metric u)
+  have hU : IsSolutionOn U (Analysis.TimeInterval.RealTimeInterval.closedOpen u c huc) :=
     isSolutionOn_const_of_ricciTensor_eq_zero (S.metric u) hRicci _
   obtain ⟨C, hC, hcurv⟩ := hbound u c hu.1 huc hcb
   have hUbound : ∀ t ∈ Ico u c, ∀ x : M,

@@ -11,15 +11,15 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 def MicroWholeBallK (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (K : ℕ) : Prop :=
@@ -32,7 +32,7 @@ def MicroWholeBallK (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
       (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
       (∀ q ∈ riemannianBallOf s.metric p ρ,
         SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A k * (ρ ^ (k + 2))⁻¹
 
@@ -47,7 +47,7 @@ theorem microWholeBallK_of_pointwise (Hp : DifferentialGeometry.RicciFlow.LongTi
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           (∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
             s.history.isTracedRegion (sliceTop s) q' (2 * (a * ρ)) (τ * (a * ρ) ^ 2)

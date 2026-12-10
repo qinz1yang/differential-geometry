@@ -9,15 +9,15 @@ public section
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -60,7 +60,7 @@ theorem hinj_of_supplies
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -69,15 +69,15 @@ theorem hinj_of_supplies
     (w : ℝ) (hw : 0 < w)
     (hQ1 : ∀ w : ℝ, 0 < w → ∃ T a v : ℝ, 0 < a ∧ 0 < v ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r →
-        curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        CurvatureRadius.curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         HasNormalizedSeed s p a v) :
     ∀ S : LatePointSequence F, IsWThickSequence S w →
       ∀ R : ℝ, 0 < R → ∃ η : ℝ, 0 < η ∧ ∀ᶠ n in atTop,
         ∀ x : (S.pointedSeq.connectedComponent.obj n).M,
           riemannianEDistOf (S.pointedSeq.connectedComponent.obj n).metric
             (S.pointedSeq.connectedComponent.obj n).basepoint x ≤ ENNReal.ofReal R →
-          HasInjRadiusAt (S.pointedSeq.connectedComponent.obj n) x η := by
+          Bounds.HasInjRadiusAt (S.pointedSeq.connectedComponent.obj n) x η := by
   intro S hS R hR
   obtain ⟨T, a, v, ha, hv, hQ⟩ := hQ1 w hw
   have htime : ∀ᶠ n in atTop, T ≤ (S.slices n).time :=
@@ -90,7 +90,7 @@ theorem hinj_of_supplies
   obtain ⟨b, w2, hb, hw2, hev⟩ := eventualBallSeedsAt Hp hdec hneg hLTF03 S ha hv hseed hρ
   obtain ⟨T', C, hC0, hC⟩ := curvDeriv_of_seed Hp hW2 hb hw2 0
   have hA : 0 < max C 1 := lt_max_of_lt_right one_pos
-  obtain ⟨ι, hι, hX⟩ := Geometry.Riemannian.exists_uniform_injectivityRadius_of_base_ball_volume.{u} 3 (by norm_num)
+  obtain ⟨ι, hι, hX⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.exists_uniform_injectivityRadius_of_base_ball_volume.{u} 3 (by norm_num)
     (r := a) (v := v * a ^ 3) (S := R + 1) (A := max C 1) ha (by positivity) (by linarith) hA
   refine ⟨ι, hι, ?_⟩
   have htime' : ∀ᶠ n in atTop, T' ≤ (S.slices n).time :=
@@ -101,21 +101,21 @@ theorem hinj_of_supplies
   have hXc : MetricComplete X := (late_sequence_complete S).complete n
   have hvol := (hseed n hT).2
   have hRm : ∀ y ∈ riemannianBallOf X.metric X.basepoint (2 * (R + 1) + a + 2),
-      Real.sqrt (Tensor0SBundle.normSq0S X.metric y 4 (metricRm04At X.metric y)) ≤ max C 1 := by
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S X.metric y 4 (metricRm04At X.metric y)) ≤ max C 1 := by
     intro y hy
     have h1 := hC (S.slices n) hT' y (hn y hy)
     have hsq := curvatureDerivativeNorm_sq_eq_normSq (S.slices n).normalizedMetric 0 y
     have h0 := curvatureDerivativeNorm_nonneg (S.slices n).normalizedMetric 0 y
-    have hrw : Real.sqrt (Tensor0SBundle.normSq0S X.metric y 4 (metricRm04At X.metric y)) =
+    have hrw : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S X.metric y 4 (metricRm04At X.metric y)) =
         curvatureDerivativeNorm (S.slices n).normalizedMetric 0 y := by
-      rw [show Tensor0SBundle.normSq0S X.metric y 4 (metricRm04At X.metric y) =
+      rw [show DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S X.metric y 4 (metricRm04At X.metric y) =
         curvatureDerivativeNorm (S.slices n).normalizedMetric 0 y ^ 2 from hsq.symm]
       exact Real.sqrt_sq h0
     rw [hrw]
     exact h1.trans (le_max_left _ _)
   have hinjX := hX X hXc hvol hRm
   let U : TopologicalSpace.Opens (S.slices n).stage.Carrier :=
-    connectedComponentOpen (I := ThreeModel) (S.point n)
+    connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.point n)
   let y : U := x
   have e := riemannianEDistOf_restrictOpen_of_isClosed (S.slices n).normalizedMetric U
     isClosed_connectedComponent (⟨S.point n, mem_connectedComponent⟩ : U) y

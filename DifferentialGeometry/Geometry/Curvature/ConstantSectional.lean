@@ -14,9 +14,9 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -75,7 +75,7 @@ theorem metricRm04At_vec4_nonneg_of_constant_nonnegative_curvature
     0 ≤ metricRm04At g x (vec4 v w w v) := by
   rw [hcurv v w]
   refine mul_nonneg hc ?_
-  have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x v w
+  have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x v w
   have hv : 0 ≤ g.inner x v v := metric_inner_self_nonneg g x v
   have hw : 0 ≤ g.inner x w w := metric_inner_self_nonneg g x w
   have h1 : -(Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) ≤
@@ -99,7 +99,7 @@ theorem riemannOp_eq_of_constant_sectional_numerator
     (u v w : TangentSpace I x) :
     riemannOp (leviCivitaConnection g) x u v w =
       K • (g.inner x v w • u - g.inner x u w • v) := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq g
+  apply LeviCivita.Koszul.eq_of_inner_eq g
   intro z
   rw [g.symm x (riemannOp (leviCivitaConnection (I := I) g) x u v w) z,
     ← metricRm04StandardAt_eq_inner_riemannOp,
@@ -118,22 +118,21 @@ theorem sqrt_inner_riemannOp_self_eq_abs_of_constant_sectional_numerator
       (riemannOp (leviCivitaConnection g) x u v v)) = |K| := by
   rw [riemannOp_eq_of_constant_sectional_numerator g x K hsec,
     hv, huv, one_smul, zero_smul, sub_zero,
-    DifferentialGeometry.Geometry.Riemannian.sqrt_inner_smul, hu,
+    DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul, hu,
     Real.sqrt_one, mul_one]
 
 end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Riemannian
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem secLower_nonneg_of_constant_nonnegative_curvature
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {c : ℝ} (hc : 0 ≤ c)
-    (hcurv : ∀ (z : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {c : ℝ} (hc : 0 ≤ c)
+    (hcurv : ∀ (z : M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         c * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2)) :
     SecLower g 0 (Set.univ : Set M) := by
@@ -142,8 +141,8 @@ theorem secLower_nonneg_of_constant_nonnegative_curvature
   exact metricRm04At_vec4_nonneg_of_constant_nonnegative_curvature g y hc (hcurv y) v w
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (hcurv : ∀ (z : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
+theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (hcurv : ∀ (z : M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2)) :
     SecLower g 0 (Set.univ : Set M) :=
@@ -151,13 +150,13 @@ theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric Topology.
 
 omit [SigmaCompactSpace M] in
 theorem curvatureOperatorLowerBoundAt_of_constantCurvature
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (hcurv : ∀ (z : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (hcurv : ∀ (z : M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2))
     (y : M) :
-    curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) g y
-      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y) 0 := by
+    curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y
+      (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) g y) 0 := by
   have h := (DimensionThree.secLower_iff_curvatureOperatorLowerBoundAt (M := M) g
     (by simp [ThreeSpace]) 0 Set.univ).mp
       (secLower_zero_of_constantCurvature g hcurv)

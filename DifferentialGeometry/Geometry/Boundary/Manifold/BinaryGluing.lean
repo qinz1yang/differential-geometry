@@ -44,7 +44,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {N : Type v} [TopologicalSpace N] [ChartedSpace H N]
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 private theorem range_restrict_eq {α : Type*} {β : Type*}
     {f : α → β} {p : α → Prop} {q : β → Prop} (H : ∀ x, p x → q (f x))
@@ -424,7 +424,7 @@ end BinaryCollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 noncomputable def unitIntervalBinaryCollaredGluing :
     BinaryCollaredGluing (𝓡∂ 1) (Icc (0 : ℝ) 1) (Icc (0 : ℝ) 1) :=

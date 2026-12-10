@@ -10,9 +10,9 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped Topology
 
 universe u v
@@ -67,4 +67,4 @@ theorem exists_subsequence_moving_pointed_limit [ProperSpace Y]
     exact marked_point_limit_dist (fun i => f (χ i))
       (hR.comp hχ.tendsto_atTop) (hε.comp hχ.tendsto_atTop) (fun i => hc (χ i)) hy hd
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

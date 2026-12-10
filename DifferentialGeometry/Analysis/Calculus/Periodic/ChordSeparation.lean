@@ -70,7 +70,7 @@ theorem exists_uniform_chord_separation
   obtain ⟨δ, hδ, hδ1, hprojection⟩ :=
     exists_uniform_positive_projection hv.continuousOn (fun x _ => hne x)
   obtain ⟨ε, hε, hsep⟩ :=
-    DifferentialGeometry.Topology.PeriodicCurve.exists_uniform_separation hγ hperiod hinj
+    DifferentialGeometry.Topology.Embedding.exists_uniform_separation hγ hperiod hinj
       (half_pos hδ)
   obtain ⟨d, hdpos, hunif⟩ := Metric.uniformContinuousOn_iff.mp
     (isCompact_Icc.uniformContinuousOn_of_continuous

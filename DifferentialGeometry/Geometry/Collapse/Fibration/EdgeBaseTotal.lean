@@ -12,16 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -38,7 +36,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace StageChainWithPlanes
 
 theorem edgeBase_eq_inter (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) :
-    ∃ O : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)), IsOpen O ∧
+    ∃ O : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)), IsOpen O ∧
       Ĉ.edgeMarkedBase = Ĉ.toChain.finalBase 1 ∩ O := by
   refine ⟨⋃ k : L.edge.finite_centres.toFinset,
     {w | 9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
@@ -128,7 +126,7 @@ theorem edgeTotal_eq_witnessed (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) 
 
 theorem edgeTotal_fibre_eq (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (k : L.edge.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
+    {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
     (hw : w ∈ Ĉ.toChain.finalBase 1 ∩ markedCondition
       (axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
       (gafEdgeMarker L.toLocalChartFamily L.zero k) (ρ k.1) Δ)
@@ -223,7 +221,7 @@ theorem edgeTotal_fibre_eq (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ
     exact ⟨⟨hxB, hxV⟩, hxw⟩
 
 theorem row (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
-    (∃ O : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)), IsOpen O ∧
+    (∃ O : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)), IsOpen O ∧
       Ĉ.edgeMarkedBase = Ĉ.toChain.finalBase 1 ∩ O) ∧
     (∀ i : L.edge.finite_centres.toFinset, type_of% (Ĉ.edgeBase_patch_eq hΔ i)) ∧
     type_of% (Ĉ.edgeBase_ge_eq_base hΔ) ∧
@@ -248,7 +246,7 @@ theorem row (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
         (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ} ∧
     type_of% (Ĉ.edgeTotal_eq_witnessed hΔ) ∧
     (∀ (k : L.edge.finite_centres.toFinset)
-      (w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)),
+      (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)),
       w ∈ Ĉ.toChain.finalBase 1 ∩ markedCondition
         (axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
         (gafEdgeMarker L.toLocalChartFamily L.zero k) (ρ k.1) Δ →

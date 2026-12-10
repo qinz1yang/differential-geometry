@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformE
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -15,19 +14,18 @@ open TangentBundle
   (chartFiberCoord extChartAt_tangent_apply_fst extChartAt_tangent_eq_at_proj
     extChartAt_tangent_zero_apply_chartFiber)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Local
+open DifferentialGeometry.Geometry.Operator
 
 section Definition
 
@@ -127,7 +125,7 @@ lemma chartAt_source_of_extChartAt_tangent_zero_symm
   have hq_chsrc : q ∈
       (chartAt (ModelProd H E) (⟨p, (0 : E)⟩ : TangentBundle I M)).source := by
     rwa [extChartAt_source] at hq_extsrc
-  exact (mem_chartAt_modelProd_zero_source_iff (I := I) p q).mp hq_chsrc
+  exact (Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) p q).mp hq_chsrc
 
 end InverseChart
 
@@ -183,7 +181,7 @@ theorem chartFlowOrbitLift_zero
   rw [h_q_proj, hfiber] at hch
   have hq_chsrc : q ∈ (chartAt (ModelProd H E)
       (⟨p, (0 : E)⟩ : TangentBundle I M)).source := by
-    rw [mem_chartAt_modelProd_zero_source_iff (I := I) p q]
+    rw [Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) p q]
     exact hq_proj_source
   have hq_extsrc : q ∈
       (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).source := by
@@ -293,27 +291,27 @@ theorem exists_chartFlowOrbitLift_eventuallyEq_isMIntegralCurveAt_zero
       ((extChartAt I p p, v) : E × E))
     (hΦ_chart_phase : ∀ᶠ s in 𝓝 (0 : ℝ),
       HasDerivAt (fun s' : ℝ => Φ (((extChartAt I p p, v) : E × E), s'))
-        (chartPhaseVF (I := I) g p
+        (Geodesic.Flow.chartPhaseVF (I := I) g p
           (Φ (((extChartAt I p p, v) : E × E), s))) s ∧
       Φ (((extChartAt I p p, v) : E × E), s) ∈
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) :
     ∃ (g_v : ℝ → TangentBundle I M),
       g_v 0 = (⟨p, v⟩ : TangentBundle I M) ∧
-      IsMIntegralCurveAt g_v (geodesicVectorFieldChart (I := I) g p) 0 ∧
+      IsMIntegralCurveAt g_v (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) 0 ∧
       g_v =ᶠ[𝓝 (0 : ℝ)] chartFlowOrbitLift (I := I) Φ p v := by
   classical
   obtain ⟨g_v, hg0, hg_int⟩ :=
-    Geodesic.exists_isMIntegralCurveAt_geodesicVectorFieldChart
+    Geodesic.Local.exists_isMIntegralCurveAt_geodesicVectorFieldChart
       (I := I) (g := g) (p := p) (v := v)
   refine ⟨g_v, hg0, hg_int, ?_⟩
   have hF0 : chartFlowOrbitLift (I := I) Φ p v 0 = (⟨p, v⟩ : TangentBundle I M) :=
     chartFlowOrbitLift_zero (I := I) p v hΦ_initial
   have hg_proj0 : (g_v 0).proj = p := by rw [hg0]
   have hd_g_phase :=
-    chartPushLift_eventually_hasDerivAt_chartPhaseVF_and_target_interior
+    Coordinates.chartPushLift_eventually_hasDerivAt_chartPhaseVF_and_target_interior
       (I := I) (g := g) (α := p) (f := g_v) hg_proj0 hg_int
   have hc_g0 : chartPushLift (I := I) g_v 0 0 = ((extChartAt I p p, v) : E × E) := by
-    have h := chartPushLift_self_pair (I := I) g_v 0
+    have h := Coordinates.chartPushLift_self_pair (I := I) g_v 0
     rw [h]
     have hproj0 : (g_v 0).proj = p := hg_proj0
     rw [hproj0]
@@ -385,7 +383,7 @@ theorem exists_chartFlowOrbitLift_eventuallyEq_isMIntegralCurveAt_zero
   rw [hchart_eq] at hs_eq
   have hg_source : g_v s ∈ (chartAt (ModelProd H E)
       (⟨p, (0 : E)⟩ : TangentBundle I M)).source :=
-    (mem_chartAt_modelProd_zero_source_iff (I := I) p (g_v s)).mpr hs_source
+    (Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) p (g_v s)).mpr hs_source
   have hg_extsrc : g_v s ∈
       (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).source := by
     rw [extChartAt_source]; exact hg_source
@@ -406,12 +404,12 @@ theorem chartFlowOrbitLift_isMIntegralCurveAt_zero
       ((extChartAt I p p, v) : E × E))
     (hΦ_chart_phase : ∀ᶠ s in 𝓝 (0 : ℝ),
       HasDerivAt (fun s' : ℝ => Φ (((extChartAt I p p, v) : E × E), s'))
-        (chartPhaseVF (I := I) g p
+        (Geodesic.Flow.chartPhaseVF (I := I) g p
           (Φ (((extChartAt I p p, v) : E × E), s))) s ∧
       Φ (((extChartAt I p p, v) : E × E), s) ∈
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) :
     IsMIntegralCurveAt (chartFlowOrbitLift (I := I) Φ p v)
-      (geodesicVectorFieldChart (I := I) g p) 0 := by
+      (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) 0 := by
   classical
   obtain ⟨g_v, _hg0, hg_int, hg_eq⟩ :=
     exists_chartFlowOrbitLift_eventuallyEq_isMIntegralCurveAt_zero
@@ -443,7 +441,7 @@ theorem exists_uniform_chartFlowOrbitLift
           (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) ∧
       (∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T) T,
         HasDerivAt (fun s' : ℝ => Φ (((extChartAt I p p, v) : E × E), s'))
-          (chartPhaseVF (I := I) g p
+          (Geodesic.Flow.chartPhaseVF (I := I) g p
             (Φ (((extChartAt I p p, v) : E × E), s))) s) ∧
       (∀ v ∈ Metric.ball (0 : E) ρ,
         chartFlowOrbitLift (I := I) Φ p v 0 =
@@ -457,7 +455,7 @@ theorem exists_uniform_chartFlowOrbitLift
           Φ (((extChartAt I p p, v) : E × E), s)) ∧
       (∀ v ∈ Metric.ball (0 : E) ρ,
         IsMIntegralCurveAt (chartFlowOrbitLift (I := I) Φ p v)
-          (geodesicVectorFieldChart (I := I) g p) 0) := by
+          (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) 0) := by
   classical
   obtain ⟨ρ, T, Φ, hρ_pos, hT_pos, hΦ_initial, hΦ_target, hΦ_phase, _hF_data⟩ :=
     exists_uniform_existence_interval (I := I) (g := g) (p := p)
@@ -472,7 +470,7 @@ theorem exists_uniform_chartFlowOrbitLift
   · intro v hv
     have hΦ_phase_ev : ∀ᶠ s in 𝓝 (0 : ℝ),
         HasDerivAt (fun s' : ℝ => Φ (((extChartAt I p p, v) : E × E), s'))
-          (chartPhaseVF (I := I) g p
+          (Geodesic.Flow.chartPhaseVF (I := I) g p
             (Φ (((extChartAt I p p, v) : E × E), s))) s ∧
         Φ (((extChartAt I p p, v) : E × E), s) ∈
           (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) := by
@@ -486,9 +484,9 @@ theorem exists_uniform_chartFlowOrbitLift
 
 end HeadlineUniform
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
 
 end

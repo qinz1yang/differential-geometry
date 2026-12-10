@@ -9,11 +9,10 @@ public section
 noncomputable section
 open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W W' : CompactCarrier.{u}} {T : TorusPresentation W} {D : TorusPresentation W'}
     {i : Fin T.components.count} {i' : Fin D.components.count} {k : ℕ}
@@ -51,7 +50,7 @@ theorem ProductFibredPiece.exists_positive_comparison_germ (P : ProductFibredPie
     · apply Q.base.isSmoothEmbedding.isEmbedding.injective
       rw [PlanarBase.embedding_diffeomorph, Q.base.embedding_collar, P.base.embedding_collar]
     · rfl
-  obtain ⟨δ, hδ, Φ, hΦo, hagree, hfix⟩ := BoundaryTori.exists_diffeomorph_straightening_collars
+  obtain ⟨δ, hδ, Φ, hΦo, hagree, hfix⟩ := Geometrization.GraphPresentation.BoundaryTori.exists_diffeomorph_straightening_collars
     (D.trivBoundaryTori i' P.base Q.port ψ Θ h0) (D.pieceBoundaryTori i')
     (fun r => ψ (Q.port.symm ((Fintype.equivFin _).symm r)))
     (D.trivBoundaryTori_collar_zero i' P.base Q.port ψ Θ h0)
@@ -137,4 +136,4 @@ theorem SolidTorusPiece.exists_comparison_germ_of_mappingClassLinear
 
 end SolidPieces
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

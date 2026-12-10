@@ -9,9 +9,9 @@ section
 
 open Set Filter Topology MeasureTheory
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Calculus
+namespace DifferentialGeometry.Analysis.Integration.Convolution
+
+
 
 theorem integral_exp_mul_deriv_eq
     (lam t : ℝ) {f f' : ℝ → ℝ}
@@ -69,8 +69,8 @@ theorem integral_exp_mul_deriv_eq
   rw [hg_t, hg_zero] at hftc
   linarith only [hftc]
 
-end Calculus
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Convolution
 
 end

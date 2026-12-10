@@ -14,13 +14,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.LinearBound
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.LorentzExtremal
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicConvexity
-open HyperbolicGeometry HyperbolicGeodesic FixedLocusGeometry OrbifoldStrata
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -75,7 +75,7 @@ theorem add_mem_futureCone {u v : LorVec n}
 theorem continuous_time : Continuous (fun x : HUpper n => tc x.val) := by
   have hc : Continuous (fun x : HUpper n => Real.cosh (dist basepointH x)) :=
     Real.continuous_cosh.comp (continuous_const.dist continuous_id)
-  exact hc.congr GromovBoundary.cosh_dist_basepoint
+  exact hc.congr LorentzModel.Boundary.cosh_dist_basepoint
 
 theorem spatial_eq_cosh_dist (x : HUpper n) (i : Fin n) :
     x.val (Sum.inl i) =
@@ -196,7 +196,7 @@ theorem exists_extremal_closure_fixedStratum (hn : 1 ≤ n)
     simpa only [he] using fixedLocus_eq_preimage_span hn
       (closedSmallSubgroup hn Γ ε z) (he.symm ▸ hσ)
   obtain ⟨R, hR, hnear⟩ :=
-    FiniteStratumRadius.exists_radius_closure_fixedStratum hn Γ hΓ hε hσ ⟨z, hz⟩
+    Orbifolds.exists_radius_closure_fixedStratum hn Γ hΓ hε hσ ⟨z, hz⟩
   have hnear' : ∀ x ∈ closure (fixedStratum hn Γ ε σ),
       ∃ p : HUpper n, p.val ∈ locusSpan σ ∧ dist x p ≤ R := by
     intro x hx
@@ -221,7 +221,7 @@ theorem geodFromTo_val_outward {p x : HUpper n} (hpx : p ≠ x) (t : ℝ) :
   field_simp
   ring
 
-theorem rayTo_neg_val (x : HUpper n) (ξ : HyperbolicBoundary.BoundaryH n) (s : ℝ) :
+theorem rayTo_neg_val (x : HUpper n) (ξ : LorentzModel.Boundary.BoundaryH n) (s : ℝ) :
     (AsymptoticRays.rayTo x ξ (-s)).val =
       Real.exp s • x.val - (Real.sinh s / (-lorB x.val ξ.val)) • ξ.val := by
   have hdir : AsymptoticRays.dirTo x ξ = (-lorB x.val ξ.val)⁻¹ • ξ.val - x.val :=
@@ -253,7 +253,7 @@ theorem rayTo_neg_notMem_of_extremal (V : Submodule ℝ (LorVec n))
     {Z : Set (HUpper n)} {x : HUpper n}
     (hext : ∀ y ∈ Z, ∀ c : ℝ, 1 < c →
       ∀ w ∈ V, w ∈ futureCone → y.val ≠ c • x.val - w)
-    {ξ : HyperbolicBoundary.BoundaryH n} (hξ : ξ.val ∈ V)
+    {ξ : LorentzModel.Boundary.BoundaryH n} (hξ : ξ.val ∈ V)
     {s : ℝ} (hs : 0 < s) :
     AsymptoticRays.rayTo x ξ (-s) ∉ Z := by
   intro hy
@@ -272,7 +272,7 @@ theorem exists_extremal_rays_closure_fixedStratum (hn : 1 ≤ n)
     ∃ x ∈ closure (fixedStratum hn Γ ε σ), x ∉ σ ∧
       (∀ p ∈ σ, ∀ hpx : p ≠ x, ∀ t : ℝ, dist p x < t →
         geodFromTo p x hpx t ∉ closure (fixedStratum hn Γ ε σ)) ∧
-      (∀ ξ : HyperbolicBoundary.BoundaryH n, ξ.val ∈ locusSpan σ →
+      (∀ ξ : LorentzModel.Boundary.BoundaryH n, ξ.val ∈ locusSpan σ →
         ∀ s : ℝ, 0 < s →
           AsymptoticRays.rayTo x ξ (-s) ∉ closure (fixedStratum hn Γ ε σ)) := by
   obtain ⟨x, hx, hxσ, hext⟩ := exists_extremal_closure_fixedStratum hn Γ hΓ hε hσ hz hzσ
@@ -282,4 +282,4 @@ theorem exists_extremal_rays_closure_fixedStratum (hn : 1 ≤ n)
   · intro ξ hξ s hs
     exact rayTo_neg_notMem_of_extremal (locusSpan σ) hext hξ hs
 
-end DifferentialGeometry.LorentzExtremal
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

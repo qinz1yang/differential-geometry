@@ -8,16 +8,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Top
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 
-namespace DifferentialGeometry.HyperbolicGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 open DifferentialGeometry.Hyperbolic
 open DifferentialGeometry.Hyperbolic.HUpper
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.BoundaryTopology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 
 variable {n : ℕ}
 
@@ -310,4 +307,4 @@ instance properSpaceHUpper : ProperSpace (HUpper n) where
 
 end Properness
 
-end DifferentialGeometry.HyperbolicGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

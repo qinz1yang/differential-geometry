@@ -88,13 +88,13 @@ theorem riemannianVolumeMeasure_cutPieceMap_riemannianBallOf
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) {p : (D.component i).Carrier} {r : ℝ}
     (hd : ENNReal.ofReal r ≤ distanceToBoundary (D.component i) h p) :
-    Integral.Measure.riemannianVolumeMeasure _ _ h (riemannianBallOf h p r) =
-      Integral.Measure.riemannianVolumeMeasure _ _ g
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure _ _ h (riemannianBallOf h p r) =
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure _ _ g
         (riemannianBallOf g (cutPieceMap D i p) r) := by
   rw [← image_cutPieceMap_riemannianBallOf g D i h hind hd]
-  exact Integral.Measure.riemannianVolumeMeasure_image_eq_of_isometricOn h g (cutPiecePartialDiffeomorph D i)
+  exact Analysis.Integration.Measure.riemannianVolumeMeasure_image_eq_of_isometricOn h g (cutPiecePartialDiffeomorph D i)
     (fun x _ v w => hind x v w)
-    (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist h p) continuous_const)
+    (isOpen_lt (Comparison.Distance.continuous_riemannianEDist h p) continuous_const)
     (riemannianBallOf_subset_cutPiecePartialDiffeomorph_source D i h hd)
 
 theorem cutPieceMap_riemannianBallOf
@@ -107,8 +107,8 @@ theorem cutPieceMap_riemannianBallOf
     cutPieceMap D i '' riemannianBallOf h p r = riemannianBallOf g (cutPieceMap D i p) r ∧
     (∀ x ∈ riemannianBallOf h p (r / 4), ∀ y ∈ riemannianBallOf h p (r / 4),
       riemannianEDistOf g (cutPieceMap D i x) (cutPieceMap D i y) = riemannianEDistOf h x y) ∧
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure _ _ h (riemannianBallOf h p r) =
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure _ _ g
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure _ _ h (riemannianBallOf h p r) =
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure _ _ g
         (riemannianBallOf g (cutPieceMap D i p) r) :=
   ⟨injOn_cutPieceMap_riemannianBallOf D i h hd, image_cutPieceMap_riemannianBallOf g D i h hind hd,
     fun _ hx _ hy => riemannianEDistOf_cutPieceMap_eq g D i h hind hd hx hy,
@@ -119,7 +119,7 @@ end CutPiece
 end DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
 open Set
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -165,10 +165,10 @@ theorem curvatureDerivativeNorm_cutPieceMap_of_mem_interior
     (hq : q ∈ (D.component i).interior) :
     curvatureDerivativeNorm h k q = curvatureDerivativeNorm g k (cutPieceMap D i q) := by
   rw [curvatureDerivativeNorm_eq_curvDerivNorm, curvatureDerivativeNorm_eq_curvDerivNorm]
-  have h1 := CheegerGromovCompactness.curvDerivNorm_localPullMetric h
+  have h1 := CurvatureOperator.Derivatives.curvDerivNorm_localPullMetric h
     (Subtype.val : (D.component i).interior → (D.component i).Carrier)
     (isLocalDiffeomorph_subtype_val _) k ⟨q, hq⟩
-  have h2 := CheegerGromovCompactness.curvDerivNorm_localPullMetric g
+  have h2 := CurvatureOperator.Derivatives.curvDerivNorm_localPullMetric g
     (cutPieceInteriorMap D i) (isLocalDiffeomorph_cutPieceInteriorMap D i) k ⟨q, hq⟩
   rw [localPullMetric_subtype_val_eq_cutPiece g D i h hind] at h1
   exact h1.symm.trans h2
@@ -257,32 +257,32 @@ theorem min_curvatureRadius_cutPieceMap (g : SmoothRiemannianMetric (𝓡 3) M.C
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) (p : (D.component i).Carrier) :
-    min (curvatureRadius h p) (distanceToBoundary (D.component i) h p) =
-      min (curvatureRadius g (cutPieceMap D i p)) (distanceToBoundary (D.component i) h p) := by
-  unfold curvatureRadius
+    min (CurvatureRadius.curvatureRadius h p) (distanceToBoundary (D.component i) h p) =
+      min (CurvatureRadius.curvatureRadius g (cutPieceMap D i p)) (distanceToBoundary (D.component i) h p) := by
+  unfold CurvatureRadius.curvatureRadius
   apply le_antisymm
   · exact DifferentialGeometry.Analysis.min_iSup_ofReal_le_of_agree
       (P := fun r => ∀ q ∈ riemannianBallOf h p r, SectionalBoundedBelowAt h q (-(r ^ 2)⁻¹))
       (Q := fun r => ∀ y ∈ riemannianBallOf g (cutPieceMap D i p) r,
         SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹))
-      (fun _ _ hs hsr hP => sectionalBoundedBelowAt_mono_ball h p hs hsr hP)
+      (fun _ _ hs hsr hP => CurvatureRadius.sectionalBoundedBelowAt_mono_ball h p hs hsr hP)
       (fun _ _ hrd => (curvatureAdmissible_cutPieceMap_iff g h hind hrd).mp)
   · exact DifferentialGeometry.Analysis.min_iSup_ofReal_le_of_agree
       (P := fun r => ∀ y ∈ riemannianBallOf g (cutPieceMap D i p) r,
         SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹))
       (Q := fun r => ∀ q ∈ riemannianBallOf h p r, SectionalBoundedBelowAt h q (-(r ^ 2)⁻¹))
-      (fun _ _ hs hsr hP => sectionalBoundedBelowAt_mono_ball g _ hs hsr hP)
+      (fun _ _ hs hsr hP => CurvatureRadius.sectionalBoundedBelowAt_mono_ball g _ hs hsr hP)
       (fun _ _ hrd => (curvatureAdmissible_cutPieceMap_iff g h hind hrd).mpr)
 
 theorem curvatureRadius_cutPieceMap_eq_of_lt (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) {p : (D.component i).Carrier}
-    (hlt : curvatureRadius h p < distanceToBoundary (D.component i) h p) :
-    curvatureRadius g (cutPieceMap D i p) = curvatureRadius h p := by
+    (hlt : CurvatureRadius.curvatureRadius h p < distanceToBoundary (D.component i) h p) :
+    CurvatureRadius.curvatureRadius g (cutPieceMap D i p) = CurvatureRadius.curvatureRadius h p := by
   have hmin := min_curvatureRadius_cutPieceMap g D i h hind p
   rw [min_eq_left hlt.le] at hmin
-  rcases le_total (curvatureRadius g (cutPieceMap D i p)) (distanceToBoundary (D.component i) h p)
+  rcases le_total (CurvatureRadius.curvatureRadius g (cutPieceMap D i p)) (distanceToBoundary (D.component i) h p)
     with hle | hle
   · rw [min_eq_left hle] at hmin
     exact hmin.symm
@@ -293,11 +293,11 @@ theorem curvatureRadius_cutPieceMap_eq_of_lt' (g : SmoothRiemannianMetric (𝓡 
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) {p : (D.component i).Carrier}
-    (hlt : curvatureRadius g (cutPieceMap D i p) < distanceToBoundary (D.component i) h p) :
-    curvatureRadius g (cutPieceMap D i p) = curvatureRadius h p := by
+    (hlt : CurvatureRadius.curvatureRadius g (cutPieceMap D i p) < distanceToBoundary (D.component i) h p) :
+    CurvatureRadius.curvatureRadius g (cutPieceMap D i p) = CurvatureRadius.curvatureRadius h p := by
   have hmin := min_curvatureRadius_cutPieceMap g D i h hind p
   rw [min_eq_left hlt.le] at hmin
-  rcases le_total (curvatureRadius h p) (distanceToBoundary (D.component i) h p) with hle | hle
+  rcases le_total (CurvatureRadius.curvatureRadius h p) (distanceToBoundary (D.component i) h p) with hle | hle
   · rw [min_eq_left hle] at hmin
     exact hmin.symm
   · rw [min_eq_right hle] at hmin
@@ -308,18 +308,18 @@ theorem ofReal_lt_curvatureRadius_cutPieceMap_iff (g : SmoothRiemannianMetric (�
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) {p : (D.component i).Carrier} {r : ℝ}
     (hd : ENNReal.ofReal r < distanceToBoundary (D.component i) h p) :
-    ENNReal.ofReal r < curvatureRadius h p ↔
-      ENNReal.ofReal r < curvatureRadius g (cutPieceMap D i p) := by
+    ENNReal.ofReal r < CurvatureRadius.curvatureRadius h p ↔
+      ENNReal.ofReal r < CurvatureRadius.curvatureRadius g (cutPieceMap D i p) := by
   have hmin := min_curvatureRadius_cutPieceMap g D i h hind p
   constructor
   · intro hr
     have h1 : ENNReal.ofReal r <
-        min (curvatureRadius g (cutPieceMap D i p)) (distanceToBoundary (D.component i) h p) :=
+        min (CurvatureRadius.curvatureRadius g (cutPieceMap D i p)) (distanceToBoundary (D.component i) h p) :=
       hmin ▸ lt_min hr hd
     exact (lt_min_iff.mp h1).1
   · intro hr
     have h1 : ENNReal.ofReal r <
-        min (curvatureRadius h p) (distanceToBoundary (D.component i) h p) :=
+        min (CurvatureRadius.curvatureRadius h p) (distanceToBoundary (D.component i) h p) :=
       hmin.symm ▸ lt_min hr hd
     exact (lt_min_iff.mp h1).1
 
@@ -328,7 +328,7 @@ theorem ballVolume_cutPieceMap_of_le (g : SmoothRiemannianMetric (𝓡 3) M.Carr
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) {p : (D.component i).Carrier} {r : ℝ}
     (hd : ENNReal.ofReal r ≤ distanceToBoundary (D.component i) h p) :
-    ballVolume h p r = ballVolume g (cutPieceMap D i p) r :=
+    DifferentialGeometry.Geometry.Measure.ballVolume h p r = DifferentialGeometry.Geometry.Measure.ballVolume g (cutPieceMap D i p) r :=
   riemannianVolumeMeasure_cutPieceMap_riemannianBallOf g D i h hind hd
 
 theorem volumeCollapsedAtCurvatureScale_cutPieceMap_iff
@@ -336,11 +336,11 @@ theorem volumeCollapsedAtCurvatureScale_cutPieceMap_iff
     {i : Fin D.components.count}
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (hind : isInducedCutMetric g D i h) {w : ℝ} {p : (D.component i).Carrier}
-    (hlt : curvatureRadius h p < distanceToBoundary (D.component i) h p) :
-    volumeCollapsedAtCurvatureScale h w p ↔
-      volumeCollapsedAtCurvatureScale g w (cutPieceMap D i p) := by
+    (hlt : CurvatureRadius.curvatureRadius h p < distanceToBoundary (D.component i) h p) :
+    CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale h w p ↔
+      CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale g w (cutPieceMap D i p) := by
   have hR := curvatureRadius_cutPieceMap_eq_of_lt g D i h hind hlt
-  unfold volumeCollapsedAtCurvatureScale
+  unfold CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale
   rw [hR]
   refine forall₂_congr fun r _ => forall_congr' fun hr => ?_
   rw [ballVolume_cutPieceMap_of_le g D i h hind (hr ▸ hlt).le]

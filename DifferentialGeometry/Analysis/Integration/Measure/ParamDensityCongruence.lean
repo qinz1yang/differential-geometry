@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,11 +22,11 @@ theorem paramGramMatrix_eq_of_eventuallyEq
     (g : SmoothRiemannianMetric I M)
     {Ψ Φ : E → M} {x : E}
     (h : Ψ =ᶠ[𝓝 x] Φ) :
-    paramGramMatrix g Ψ x = paramGramMatrix g Φ x := by
+    Parametric.paramGramMatrix g Ψ x = Parametric.paramGramMatrix g Φ x := by
   have hm := h.mfderiv_eq (I := 𝓘(ℝ, E)) (I' := I)
   have hx := h.eq_of_nhds
   ext i j
-  simp only [paramGramMatrix_apply]
+  simp only [Parametric.paramGramMatrix_apply]
   rw [hm, hx]
   rfl
 
@@ -34,21 +34,21 @@ theorem paramDensity_eq_of_eventuallyEq
     (g : SmoothRiemannianMetric I M)
     {Ψ Φ : E → M} {x : E}
     (h : Ψ =ᶠ[𝓝 x] Φ) :
-    paramDensity g Ψ x = paramDensity g Φ x := by
-  rw [paramDensity_apply, paramDensity_apply, paramGramMatrix_eq_of_eventuallyEq g h]
+    Parametric.paramDensity g Ψ x = Parametric.paramDensity g Φ x := by
+  rw [Parametric.paramDensity_apply, Parametric.paramDensity_apply, paramGramMatrix_eq_of_eventuallyEq g h]
 
 theorem paramGramMatrix_eventuallyEq
     (g : SmoothRiemannianMetric I M)
     {Ψ Φ : E → M} {x : E}
     (h : Ψ =ᶠ[𝓝 x] Φ) :
-    paramGramMatrix g Ψ =ᶠ[𝓝 x] paramGramMatrix g Φ :=
+    Parametric.paramGramMatrix g Ψ =ᶠ[𝓝 x] Parametric.paramGramMatrix g Φ :=
   h.eventuallyEq_nhds.mono fun _ hy => paramGramMatrix_eq_of_eventuallyEq g hy
 
 theorem paramDensity_eventuallyEq
     (g : SmoothRiemannianMetric I M)
     {Ψ Φ : E → M} {x : E}
     (h : Ψ =ᶠ[𝓝 x] Φ) :
-    paramDensity g Ψ =ᶠ[𝓝 x] paramDensity g Φ :=
+    Parametric.paramDensity g Ψ =ᶠ[𝓝 x] Parametric.paramDensity g Φ :=
   h.eventuallyEq_nhds.mono fun _ hy => paramDensity_eq_of_eventuallyEq g hy
 
 section
@@ -63,8 +63,8 @@ theorem paramDensity_comp_of_inner_eq
     (hmet : ∀ v v' : TangentSpace I (Ψ w),
       h.inner (f (Ψ w)) (mfderiv I I₂ f (Ψ w) v) (mfderiv I I₂ f (Ψ w) v') =
         g.inner (Ψ w) v v') :
-    paramDensity h (f ∘ Ψ) w = paramDensity g Ψ w := by
-  simp only [paramDensity_apply]
+    Parametric.paramDensity h (f ∘ Ψ) w = Parametric.paramDensity g Ψ w := by
+  simp only [Parametric.paramDensity_apply]
   congr 2
   ext i j
   have hc (v : E) : (mfderiv 𝓘(ℝ, E) I₂ (f ∘ Ψ) w v : E) =
@@ -73,4 +73,4 @@ theorem paramDensity_comp_of_inner_eq
 
 end
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

@@ -11,6 +11,8 @@ public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 public import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
 
+open DifferentialGeometry.Geometry.Comparison
+
 public section
 
 set_option autoImplicit false
@@ -19,13 +21,12 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v
 
@@ -85,7 +86,7 @@ theorem exists_annular_exact_scale_strainer_riemannian_of_complete {σ : ℝ} (h
       (∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
       letI := inducedMetricSpace g
       ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
-      ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δσ →
+      ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ → δ < δσ →
       ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 → ∀ (lam : ℝ) (hlam : 0 < lam), Λσ ≤ lam →
       (∀ y ∈ riemannianBallOf (scaleMetric (lam ^ 2) (pow_pos hlam 2) g) q σ⁻¹,
         SectionalBoundedBelowAt (scaleMetric (lam ^ 2) (pow_pos hlam 2) g) y (-σ)) ∧
@@ -129,7 +130,7 @@ theorem annular_exact_scale_strainer_riemannian_explicit_of_complete {σ θ : �
     (hsec : ∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2)))
     {C : Type*} [MetricSpace C] (o : C) (H : RadialConeData o) :
     letI := inducedMetricSpace g
-    ∀ {δ : ℝ}, KleinerLottApprox p o δ →
+    ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ →
       δ < min ((1 / 10) / 60) (min (1 / (4 * 10 + 20)) ((1 / 10) * (1 - Real.cos θ) / 60)) →
       ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 → ∀ (lam : ℝ) (hlam : 0 < lam),
       max (2 * σ⁻¹ / (1 / 10)) (max ((1 / 60) / Real.sqrt σ) 2) ≤ lam →
@@ -171,6 +172,6 @@ theorem annular_exact_scale_strainer_riemannian_explicit_of_complete {σ θ : �
 
 end Inputs
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
 end

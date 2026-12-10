@@ -34,17 +34,15 @@ import all Mathlib.Tactic.Ring.Common
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -135,4 +133,4 @@ theorem tendsto_pointed_inverse_distance_sub_source
   have heb := mul_le_mul_of_nonneg_left hb hepsilon.le
   constructor <;> nlinarith [mul_nonneg hepsilon.le hrho]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace RelativeGroupedPresentation
 
@@ -85,7 +85,7 @@ theorem vertex_profile (i : Fin B.base.components.count) :
       letI := Manifold.interiorIsManifold B.base.cutCarrier.model ∞
         (M := B.base.cutCarrier.pieceInterior (B.base.components.piece i))
       g.model = .hyperbolic) ∨
-    ∃ (d : SeifertData)
+    ∃ (d : Seifert.Data.SeifertData)
       (C : SeifertBlock (componentCarrier B.base.cutCarrier B.base.components i) d),
       C.IsGoodBlock ∧ 0 < d.ports := by
   classical
@@ -104,7 +104,7 @@ theorem relativeTerminal_to_blockPresentation
     (hp : σ.prot.Nonempty)
     (hInc : ∀ k : σ.ProtSeam, ∀ t₀,
       Function.Injective (FundamentalGroup.map (σ.toTorus.seamTorus k.val) t₀)) :
-    ∃ T : TorusPresentation.{u} (NoCuts.carrier Q), 0 < T.pairing.count ∧
+    ∃ T : TorusPresentation.{u} (Geometrization.carrier Q), 0 < T.pairing.count ∧
       (∀ i, (T.pieceBoundaryTori i).incompressible) ∧
       ∀ i, (∃ g : T.cutCarrier.InteriorGeometry (T.components.piece i),
         letI := Manifold.interiorChartedSpace T.cutCarrier.model ∞
@@ -112,7 +112,7 @@ theorem relativeTerminal_to_blockPresentation
         letI := Manifold.interiorIsManifold T.cutCarrier.model ∞
           (M := T.cutCarrier.pieceInterior (T.components.piece i))
         g.model = .hyperbolic) ∨
-      ∃ (d : SeifertData) (B : SeifertBlock (componentCarrier T.cutCarrier T.components i) d),
+      ∃ (d : Seifert.Data.SeifertData) (B : SeifertBlock (componentCarrier T.cutCarrier T.components i) d),
         B.IsGoodBlock ∧ 0 < d.ports := by
   obtain ⟨B⟩ := σ.relativeTerminal_exists_groupedPresentation hInc ht hp
   exact ⟨B.base, B.pairing_pos hp, B.ports_incompressible hInc, B.vertex_profile hp⟩
@@ -131,4 +131,4 @@ theorem relativeTerminal_exists_preservedPresentation
   exact ⟨B, B.ports_incompressible hInc, B.vertex_indecomposableNoncyclic hInc hp,
     B.remaining_seam_injective hInc⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

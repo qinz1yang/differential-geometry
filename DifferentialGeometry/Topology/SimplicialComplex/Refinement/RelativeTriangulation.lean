@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.Principa
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Refinement
 
 open Set _root_.Geometry
 open scoped BigOperators
@@ -242,7 +242,7 @@ theorem exists_centroid_facet_support (V : Finset E)
     ∃ A : E →ᵃ[ℝ] ℝ, A (V.centroid ℝ id) = 1 ∧
       (∀ x ∈ convexHull ℝ (V.erase i : Set E), A x = 0) ∧
       (∀ x ∈ convexHull ℝ (V : Set E), 0 ≤ A x) := by
-  obtain ⟨A, hA⟩ := exists_affineMap_of_affineIndependent hV
+  obtain ⟨A, hA⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent hV
     (fun x => if x = i then (V.card : ℝ) else 0)
   have hcard : (V.card : ℝ) ≠ 0 := by exact_mod_cast (Finset.card_pos.mpr ⟨i, hi⟩).ne'
   refine ⟨A, ?_, ?_, ?_⟩
@@ -293,7 +293,7 @@ def boundaryConeComplex (B : SimplicialComplex ℝ E) (V : Finset E)
 
 theorem exists_centroid_boundary_segment (V : Finset E) (hVne : V.Nonempty) {x : E}
     (hx : x ∈ convexHull ℝ (V : Set E)) :
-    x = V.centroid ℝ id ∨ ∃ y ∈ finiteSimplexBoundary V, ∃ a b : ℝ,
+    x = V.centroid ℝ id ∨ ∃ y ∈ Expansion.finiteSimplexBoundary V, ∃ a b : ℝ,
       0 ≤ a ∧ 0 ≤ b ∧ a + b = 1 ∧ a • V.centroid ℝ id + b • y = x := by
   obtain ⟨w, hw, hsum, hpoint⟩ := Finset.mem_convexHull'.mp hx
   obtain ⟨i, hi, hmin⟩ := V.exists_min_image w hVne
@@ -308,7 +308,7 @@ theorem exists_centroid_boundary_segment (V : Finset E) (hVne : V.Nonempty) {x :
       _ = 1 := hsum
   have hcard : (V.card : ℝ) ≠ 0 := by exact_mod_cast (Finset.card_pos.mpr hVne).ne'
   have hcent : a • V.centroid ℝ id = ∑ j ∈ V, c • j := by
-    rw [centroid_eq_card_inv_smul_sum V hVne id, smul_smul, ← Finset.smul_sum]
+    rw [Barycentric.Coordinates.centroid_eq_card_inv_smul_sum V hVne id, smul_smul, ← Finset.smul_sum]
     congr 1
     dsimp [a]
     field_simp
@@ -366,7 +366,7 @@ theorem finite_faces (hB : B.faces.Finite) :
   (hasSupportingCone_centroid B V hV hparents).finite_faces hB
 theorem old_faces_subset : B.faces ⊆ (boundaryConeComplex B V hV hparents).faces :=
   (hasSupportingCone_centroid B V hV hparents).old_faces_subset
-theorem space (hVne : V.Nonempty) (hBspace : B.space = finiteSimplexBoundary V) :
+theorem space (hVne : V.Nonempty) (hBspace : B.space = Expansion.finiteSimplexBoundary V) :
     (boundaryConeComplex B V hV hparents).space = convexHull ℝ (V : Set E) := by
   let C := boundaryConeComplex B V hV hparents
   have hBsub : B.space ⊆ convexHull ℝ (V : Set E) := by
@@ -394,7 +394,7 @@ theorem space (hVne : V.Nonempty) (hBspace : B.space = finiteSimplexBoundary V) 
       rw [← he]
       exact (convex_convexHull ℝ _) (subset_convexHull ℝ _ (Finset.mem_insert_self _ _))
         (convexHull_mono (Finset.subset_insert _ _) hys) ha hb hab
-theorem face_card_le (hVne : V.Nonempty) (hBspace : B.space = finiteSimplexBoundary V) :
+theorem face_card_le (hVne : V.Nonempty) (hBspace : B.space = Expansion.finiteSimplexBoundary V) :
     ∀ s ∈ (boundaryConeComplex B V hV hparents).faces, s.card ≤ V.card := by
   intro s hs
   apply ((boundaryConeComplex B V hV hparents).indep hs).card_le_card_of_subset_affineSpan
@@ -402,10 +402,10 @@ theorem face_card_le (hVne : V.Nonempty) (hBspace : B.space = finiteSimplexBound
   apply convexHull_subset_affineSpan
   rw [← space B V hV hparents hVne hBspace]
   exact (boundaryConeComplex B V hV hparents).subset_space hs hx
-theorem hull_face_inter_boundary (hBspace : B.space = finiteSimplexBoundary V)
+theorem hull_face_inter_boundary (hBspace : B.space = Expansion.finiteSimplexBoundary V)
     {s : Finset E} (hs : s ∈ (boundaryConeComplex B V hV hparents).faces) :
     ∃ t ⊆ s, (t ∈ B.faces ∨ t = ∅) ∧
-      convexHull ℝ (s : Set E) ∩ finiteSimplexBoundary V = convexHull ℝ (t : Set E) := by
+      convexHull ℝ (s : Set E) ∩ Expansion.finiteSimplexBoundary V = convexHull ℝ (t : Set E) := by
   rw [← hBspace]
   exact (hasSupportingCone_centroid B V hV hparents).hull_face_inter_space hs
 
@@ -416,15 +416,15 @@ theorem exists_cone_triangulation_of_boundary (B : SimplicialComplex ℝ E)
     (hV : AffineIndependent ℝ ((↑) : V → E))
     (hparents : ∀ s ∈ B.faces, ∃ i ∈ V,
       convexHull ℝ (s : Set E) ⊆ convexHull ℝ (V.erase i : Set E))
-    (hBspace : B.space = finiteSimplexBoundary V) :
+    (hBspace : B.space = Expansion.finiteSimplexBoundary V) :
     ∃ C : SimplicialComplex ℝ E, C.faces.Finite ∧ C.space = convexHull ℝ (V : Set E) ∧
       (∀ s ∈ C.faces, s.card ≤ V.card) ∧
       (∀ s ∈ C.faces, ∃ t ⊆ s, (t ∈ B.faces ∨ t = ∅) ∧
-        convexHull ℝ (s : Set E) ∩ finiteSimplexBoundary V = convexHull ℝ (t : Set E)) :=
+        convexHull ℝ (s : Set E) ∩ Expansion.finiteSimplexBoundary V = convexHull ℝ (t : Set E)) :=
   ⟨boundaryConeComplex B V hV hparents, boundaryConeComplex.finite_faces B V hV hparents hB,
     boundaryConeComplex.space B V hV hparents hVne hBspace,
     boundaryConeComplex.face_card_le B V hV hparents hVne hBspace,
     fun _ hs => boundaryConeComplex.hull_face_inter_boundary B V hV hparents hBspace hs⟩
 
 end
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Refinement

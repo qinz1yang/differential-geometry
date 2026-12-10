@@ -43,9 +43,9 @@ universe u
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-theorem eventCount_pos_of_empty [Nonempty (H.stage 0).Carrier]
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.eventCount_pos_of_empty [Nonempty (H.stage 0).Carrier]
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier] : 0 < H.eventCount := by
   apply Nat.pos_of_ne_zero
   intro hn
@@ -53,35 +53,35 @@ theorem eventCount_pos_of_empty [Nonempty (H.stage 0).Carrier]
   have hne : Nonempty (H.stage (Fin.last H.eventCount)).Carrier := he ▸ inferInstance
   exact not_nonempty_iff.mpr inferInstance hne
 
-theorem last_time_pos (hn : 0 < H.eventCount) : 0 < H.time (Fin.last H.eventCount) := by
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.last_time_pos (hn : 0 < H.eventCount) : 0 < H.time (Fin.last H.eventCount) := by
   rw [← H.time_zero]
   exact H.time_strictMono (by simpa only [Fin.lt_def, Fin.val_zero, Fin.val_last] using hn)
 
-@[simp] theorem toFiniteHistory_eventCount (hn : 0 < H.eventCount) :
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.toFiniteHistory_eventCount (hn : 0 < H.eventCount) :
     (H.toFiniteHistory hn).1.eventCount = H.eventCount := H.restrict_last_eventCount
 
-@[simp] theorem toFiniteHistory_horizon (hn : 0 < H.eventCount) :
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.toFiniteHistory_horizon (hn : 0 < H.eventCount) :
     (H.toFiniteHistory hn).1.horizon = H.time (Fin.last H.eventCount) := rfl
 
-theorem toFiniteHistory_finalStage (hn : 0 < H.eventCount) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.toFiniteHistory_finalStage (hn : 0 < H.eventCount) :
     (H.toFiniteHistory hn).1.stage (Fin.last (H.toFiniteHistory hn).1.eventCount) =
       H.stage (Fin.last H.eventCount) := by
   change H.stage (Fin.castLE _ (Fin.last (H.toFiniteHistory hn).1.eventCount)) = _
   apply congrArg H.stage
   exact Fin.ext (H.toFiniteHistory_eventCount hn)
 
-theorem toFiniteHistory_isPrefixOf (hn : 0 < H.eventCount) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.toFiniteHistory_isPrefixOf (hn : 0 < H.eventCount) :
     (H.toFiniteHistory hn).1.IsPrefixOf H := H.restrict_isPrefixOf _
 
-theorem toFiniteHistory_discards
-    (hn : 0 < H.eventCount) (D : OrientedThreeStage.{u} → Prop)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.toFiniteHistory_discards
+    (hn : 0 < H.eventCount) (D : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} → Prop)
     (hD : ∀ i : Fin H.eventCount, D (H.event i).discarded) :
     ∀ i : Fin (H.toFiniteHistory hn).1.eventCount,
       D ((H.toFiniteHistory hn).1.event i).discarded := by
   intro i
   exact hD (Fin.castLE _ i)
 
-theorem exists_extinct_finiteHistory [Nonempty (H.stage 0).Carrier]
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_extinct_finiteHistory [Nonempty (H.stage 0).Carrier]
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier] :
     ∃ F : FiniteSurgeryHistory.{u},
       F.1 = H.restrict (H.stageTime (Fin.last H.eventCount)) ∧
@@ -99,7 +99,7 @@ end ObservedHistory
 
 namespace InitialIdentification
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 theorem initial_nonempty (A : InitialIdentification P g H) [Nonempty P.Carrier] :
     Nonempty (H.stage 0).Carrier := Nonempty.map A.map inferInstance

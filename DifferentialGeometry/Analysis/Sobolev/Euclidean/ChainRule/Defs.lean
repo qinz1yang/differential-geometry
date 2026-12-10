@@ -131,7 +131,7 @@ lemma SmoothDiffeoBounded.lintegral_image_eq
   rw [hΦ_image] at h_chg
   exact h_chg
 
-theorem MemLp.comp_smoothDiffeoBounded
+theorem ChainRule.comp_smoothDiffeoBounded
     {d : ℕ} {p : ℝ≥0∞} (hp_top : p ≠ ∞)
     {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω')
     (Φ : SmoothDiffeoBounded d Ω Ω')
@@ -201,7 +201,7 @@ theorem MemWkp.comp_smoothDiffeoBounded_zero
     (hu : MemWkp (d := d) 0 p u Ω') :
     MemWkp (d := d) 0 p (fun x => u (Φ.toFun x)) Ω := by
   rw [MemWkp_zero] at hu ⊢
-  exact MemLp.comp_smoothDiffeoBounded hp_top hΩ hΩ' Φ hu
+  exact ChainRule.comp_smoothDiffeoBounded hp_top hΩ hΩ' Φ hu
 
 end Euclidean
 end Sobolev

@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalCh
 public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
+open DifferentialGeometry.Geometry.Comparison
+
 public section
 
 set_option autoImplicit false
@@ -12,18 +14,16 @@ noncomputable section
 
 open Bundle Manifold Set Metric MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -50,7 +50,7 @@ theorem exists_selected_zero_family_envelope_loc (hE : Module.finrank ℝ E = 3)
       20 * Λ' ≤ T → ∀ (hlower : ∀ p, T * ρ p ≤ r p), 0 < rmin → (∀ p, rmin ≤ r p) →
       (∀ p, r p ≤ R) →
       ∀ (Z S : Set M), TotallyBounded S →
-      Z ⊆ {q | @splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} →
+      Z ⊆ {q | @Approximation.SplittingRank.splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} →
       (∀ w, (ball w (r w) ∩ Z).Nonempty → w ∈ S) →
       ∃ J : Set M, J.Finite ∧ J.PairwiseDisjoint (fun i => ball i (r i)) ∧
         (∀ i ∈ J, (ball i (r i) ∩ Z).Nonempty) ∧
@@ -77,14 +77,14 @@ theorem exists_selected_zero_family_envelope_loc (hE : Module.finrank ℝ E = 3)
   obtain ⟨δ₁, Λ₁, hδ₁, hΛ₁, h66⟩ :=
     exists_zero_stratum_small_core_cover_envelope.{u, v} hβ hβone
   obtain ⟨δ₂, Λ₂, hδ₂, hΛ₂, h77⟩ :=
-    exists_selected_model_one_end_parameter.{u, v, v} hβ hβone
+    Approximation.exists_selected_model_one_end_parameter.{u, v, v} hβ hβone
   refine ⟨min δ₁ δ₂, max Λ₁ Λ₂, lt_min hδ₁ hδ₂, lt_max_of_lt_left hΛ₁, ?_⟩
   intro M _ _ _ _ _ _ g hg
   let m := inducedMetricSpace g
   have hcomplete : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
   intro N C mN _ mC _ n₀ o H δ r ρ hρpos T rmin R hT hTΛ hlower hrmin hrlow hrup Z S hS hZ hSZ
   have hdim : dimH (univ : Set M) ≤ 3 := by
-    have h := dimH_univ_le_finrank_of_sigmaCompact (I := I) g
+    have h := Approximation.dimH_univ_le_finrank_of_sigmaCompact (I := I) g
     rw [hE] at h
     exact_mod_cast h
   have hseg := inducedMetricSpace_segments_of_complete hg
@@ -178,13 +178,13 @@ theorem ZeroModelFamilyOn.shell_split {β : ℕ → ℝ} (hβ : 0 < β 1) (hβon
               q (WithLp.toLp 2 (0, z)) (β 1) Fk x).fst = WithLp.toLp 2
               (Function.const (Fin 1) ((ρ q)⁻¹ * (dist c x - dist c q))) := by
   obtain ⟨δ₃, Λ₃, hδ₃, hΛ₃, h82⟩ :=
-    original_radial_selected_shell_export.{0, 0} (n := 3) (by norm_num) hβ hβone
+    Approximation.original_radial_selected_shell_export.{0, 0} (n := 3) (by norm_num) hβ hβone
   refine ⟨δ₃, Λ₃, hδ₃, hΛ₃, ?_⟩
   intro M _ _ _ _ _ _ g hg ρ hρ ι N C _ _ _ o δ εr e T V U₁ F hδ hcone hbuf hloc c hc q hq1 hq2
   let mM := inducedMetricSpace g
   have hcomplete : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
   have hdim : dimH (univ : Set M) ≤ 3 := by
-    have h := dimH_univ_le_finrank_of_sigmaCompact (I := I3) g
+    have h := Approximation.dimH_univ_le_finrank_of_sigmaCompact (I := I3) g
     rw [finrank_euclideanSpace_fin] at h
     exact_mod_cast h
   have hseg := inducedMetricSpace_segments_of_complete hg
@@ -231,7 +231,7 @@ theorem ZeroModelFamilyOn.adapted {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ}
         let η := (F.zero c hc).radial
         let mr := mM.rescale R⁻¹ (inv_pos.mpr hR)
         let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
-        let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mM) g
+        let hmr := Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mM) g
           (inducedMetricSpace_hmetric g) hR
         let := mr.rescale lam hlam
         letI := (mr.rescale_completeSpace_iff lam hlam).mpr
@@ -242,7 +242,7 @@ theorem ZeroModelFamilyOn.adapted {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ}
         letI := radialScaledManifold (m := mr) gr hmr lam hlam
         let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
         let ψ := fun x => lam * (η x - η q)
-        ∃ hEnorm : IsMetricNorm h,
+        ∃ hEnorm : TensorInner.Tangent.IsMetricNorm h,
           ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
             ∃ (z : Zf) (κ : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
             (∀ x, (κ.toFun x).fst = lam *

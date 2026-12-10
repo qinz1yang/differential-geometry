@@ -6,6 +6,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Integrated
 
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
@@ -17,17 +19,17 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -412,7 +414,7 @@ theorem chartHessFrobeniusSq_continuous
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
     Continuous (fun b : M => chartHessFrobeniusSq (I := I) g f b) := by
-  exact continuous_chartHessFrobeniusSq (I := I) g hf
+  exact Bochner.continuous_chartHessFrobeniusSq (I := I) g hf
 
 theorem lichnerowicz_eigenvalue_ge_dim_mul_curvature_of_closed
     [I.Boundaryless] [T2Space M] [CompactSpace M]
@@ -435,7 +437,7 @@ theorem lichnerowicz_eigenvalue_ge_dim_mul_curvature_of_closed
   have h_ricci_cont :
       Continuous (fun x : M => ricciTensor (I := I) g x
         (gradFun (I := I) g f x) (gradFun (I := I) g f x)) :=
-    continuous_ricciTensor_grad_grad (I := I) g hf
+    Bochner.continuous_ricciTensor_grad_grad (I := I) g hf
   have h_hess_lower_bound : ∀ x : M,
       (ΔG (I := I) g ⟨_, hf⟩ x)^2 / (Module.finrank ℝ E : ℝ) ≤
         chartHessFrobeniusSq (I := I) g f x := by
@@ -455,7 +457,7 @@ theorem lichnerowicz_eigenvalue_ge_dim_mul_curvature_of_closed
         ∫ x, ricciTensor (I := I) g x
           (gradFun (I := I) g f x) (gradFun (I := I) g f x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integral_hessian_sq_eq_laplacian_sq_sub_ricci_grad (I := I) g hf
+    Bochner.integral_hessian_sq_eq_laplacian_sq_sub_ricci_grad (I := I) g hf
   exact lichnerowicz_inequality (I := I) (M := M) g hn_ge_two hK hf ellipticity_pos
     hf_eigen
     (fun x => chartHessFrobeniusSq (I := I) g f x) h_frob_cont
@@ -467,8 +469,8 @@ theorem lichnerowicz_eigenvalue_ge_dim_mul_curvature_of_closed
       exact h_ricci x (gradFun (I := I) g f x))
     h_f_sq_pos
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic
 
 end

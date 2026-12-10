@@ -30,11 +30,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Boundary.Model
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 local instance edgeFibreCellCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1
@@ -67,8 +67,8 @@ def edgeCoreFibreAt (c : Circle) (x : ClosedCell 2) : radialEdgeSet :=
 theorem edgeCoreFibreAt_product (c : Circle) (x : ClosedCell 2) :
     edgeCoreFibreAt c x = edgeClosedCellProduct (x, c) := by
   change edgeProductMap (solidTorusDiscCircle
-    (solidTorusDiscCircle.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm x, c))) =
-      edgeProductMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm x, c)
+    (solidTorusDiscCircle.symm (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unitDiscClosedCell.{0}.symm x, c))) =
+      edgeProductMap (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unitDiscClosedCell.{0}.symm x, c)
   rw [solidTorusDiscCircle.apply_symm_apply]
 
 theorem edgeCoreFibreAt_embedding (c : Circle) :
@@ -136,4 +136,4 @@ theorem sphereInteriorToCarrier_localDiffeomorph :
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val radialCarrierInterior
       (sphereInteriorOpenCarrier p))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

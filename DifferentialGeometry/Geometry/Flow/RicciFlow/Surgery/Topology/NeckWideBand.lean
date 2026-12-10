@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Neck.ChartHeight
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -22,14 +21,14 @@ universe u
 
 section Slice
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
-  {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
+  {neck : Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
 theorem IncomingBackwardNeck.slice_band_estimates_wide
     (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
       IsOpen (Set.range B.sliceChart) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
+      ContMDiffOn Background.ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
       ∀ T : Set ℝ, (∀ z ∈ T, |z| ≤ δ⁻¹) →
         closure {p : (H.stage i.castSucc).Carrier |
             p ∈ Set.range B.sliceChart ∧ B.sliceHeight p ∈ T} ⊆
@@ -37,8 +36,8 @@ theorem IncomingBackwardNeck.slice_band_estimates_wide
         (∀ p ∈ Set.range B.sliceChart, B.sliceHeight p ∈ T →
           3 / 5 ≤ metricScalarAt (B.sliceMetric s) p) ∧
         (∀ p ∈ Set.range B.sliceChart, B.sliceHeight p ∈ T →
-          ∀ w : TangentSpace ThreeModel p,
-            (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
+          ∀ w : TangentSpace Background.ThreeModel p,
+            (show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
               2 * (B.sliceMetric s).inner p w w) := by
   have hr2 : 0 < r ^ 2 := pow_pos B.radius_pos 2
   have hlt : H.time i.castSucc < H.time i.succ := (H.event i).incoming.lt
@@ -64,7 +63,7 @@ theorem IncomingBackwardNeck.slice_band_estimates_wide
   have hemb := B.stageChart_smooth i le_rfl ha
   refine ⟨Neck.isOpen_range_chart_of_embedding hemb, Neck.contMDiffOn_chartHeight hemb,
     fun T hT => ⟨DifferentialGeometry.Geometry.Neck.closure_height_set_chart hemb hT, ?_⟩⟩
-  have hclosed : ∀ x : neckBuffer δ, x.1.2 ∈ T → x ∈ neckClosedTest δ := fun x hx =>
+  have hclosed : ∀ x : Neck.StaticCap.neckBuffer δ, x.1.2 ∈ T → x ∈ Neck.StaticCap.neckClosedTest δ := fun x hx =>
     abs_le.mp (hT _ hx)
   exact DifferentialGeometry.Geometry.Neck.chart_band_estimates_wide hemb (B.sliceMetric s) (B.metric v)
     (fun x V W => by
@@ -84,8 +83,8 @@ theorem IncomingBackwardNeck.slice_band_estimates_center
         (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p - c₀| < w →
           3 / 5 ≤ metricScalarAt (B.sliceMetric s) p) ∧
         (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p - c₀| < w →
-          ∀ v : TangentSpace ThreeModel p,
-            (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p v) ^ 2 ≤
+          ∀ v : TangentSpace Background.ThreeModel p,
+            (show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p v) ^ 2 ≤
               2 * (B.sliceMetric s).inner p v v) := by
   obtain ⟨d, hd, h⟩ := B.slice_band_estimates_wide hk hδ
   refine ⟨d, hd, fun s hs1 hs2 c₀ w hcw => ?_⟩

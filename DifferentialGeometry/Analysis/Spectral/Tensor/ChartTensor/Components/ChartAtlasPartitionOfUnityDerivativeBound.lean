@@ -10,12 +10,12 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components
 
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -41,11 +41,11 @@ private lemma chartAtlasPOU_mul_one_eq (α : M) :
 
 theorem contDiff_chartSmoothExt_chartAtlasPOU (α : M) :
     ContDiff ℝ ∞
-      (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+      (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
   have hone : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (1 : ℝ)) := contMDiff_const
   have hsmooth :=
-    contDiff_chartSmoothExt_pou_mul (I := I) (M := M) α
+    Sobolev.Manifold.Morrey.contDiff_chartSmoothExt_pou_mul (I := I) (M := M) α
       (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M) hone
   rw [chartAtlasPOU_mul_one_eq (I := I) (M := M)] at hsmooth
   exact hsmooth
@@ -53,10 +53,10 @@ theorem contDiff_chartSmoothExt_chartAtlasPOU (α : M) :
 omit [I.Boundaryless] in
 theorem hasCompactSupport_chartSmoothExt_chartAtlasPOU (α : M) :
     HasCompactSupport
-      (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+      (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
   have hsupp :=
-    hasCompactSupport_chartSmoothExt_pou_mul (I := I) (M := M) α
+    Sobolev.Manifold.Morrey.hasCompactSupport_chartSmoothExt_pou_mul (I := I) (M := M) α
       (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M) (fun _ => 1)
   rw [chartAtlasPOU_mul_one_eq (I := I) (M := M)] at hsupp
   exact hsupp
@@ -66,23 +66,23 @@ theorem chartPushed_pou_eq_smoothExt_mul_smoothExt_on_target
     (α : M) (u : M → ℝ) {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u y =
-      Sobolev.Chart.smoothExtension (I := I) (M := M) α
+      Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y *
-        Sobolev.Chart.smoothExtension (I := I) (M := M) α u y := by
+        Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α u y := by
   classical
   have h_symm_target :
       (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   unfold chartPushed
   change ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
       u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-    Sobolev.Chart.smoothExtension (I := I) (M := M) α
+    Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y *
-      Sobolev.Chart.smoothExtension (I := I) (M := M) α u y
+      Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α u y
   have hPOU :
-      Sobolev.Chart.smoothExtension (I := I) (M := M) α
+      Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y =
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -90,7 +90,7 @@ theorem chartPushed_pou_eq_smoothExt_mul_smoothExt_on_target
         _ else (0 : ℝ)) = _
     rw [ite_eq_left h_symm_target]
   have hU :
-      Sobolev.Chart.smoothExtension (I := I) (M := M) α u y =
+      Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α u y =
         u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
     change (if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
         _ else (0 : ℝ)) = _
@@ -103,9 +103,9 @@ theorem chartPushed_eventuallyEq_smoothExt_mul (α : M) (u : M → ℝ)
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u =ᶠ[nhds y]
       (fun z : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E =>
-        Sobolev.Chart.smoothExtension (I := I) (M := M) α
+        Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
-          Sobolev.Chart.smoothExtension (I := I) (M := M) α u z) := by
+          Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α u z) := by
   refine Filter.eventually_of_mem
     ((chartTargetEuclid_isOpen (I := I) (M := M) α).mem_nhds hy) ?_
   intro z hz
@@ -116,19 +116,19 @@ omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem contDiffAt_chartSmoothExt_of_chartTarget
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    ContDiffAt ℝ ∞ (Sobolev.Chart.smoothExtension (I := I) (M := M) α u) y := by
+    ContDiffAt ℝ ∞ (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α u) y := by
   classical
   have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_scalar : ContDiffOn ℝ ∞
       (fun z : E => u ((extChartAt I α).symm z))
       (extChartAt I α).target :=
-    DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn
       (I := I) α hu
   have h_maps : Set.MapsTo ((toEuclidean (E := E)).symm)
       (chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := by
     intro z hz
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hz
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hz
     exact hz
   have h_compOn : ContDiffOn ℝ ∞
       (fun z : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E => u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
@@ -142,7 +142,7 @@ theorem contDiffAt_chartSmoothExt_of_chartTarget
   filter_upwards [h_open.mem_nhds hy] with z hz
   have h_symm_target :
       (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hz
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hz
     exact hz
   change (if (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target then
       u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
@@ -153,13 +153,13 @@ omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem differentiableAt_chartSmoothExt_of_chartTarget
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    DifferentiableAt ℝ (Sobolev.Chart.smoothExtension (I := I) (M := M) α u) y := by
+    DifferentiableAt ℝ (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α u) y := by
   have h := contDiffAt_chartSmoothExt_of_chartTarget (I := I) (M := M) α hu hy
   exact h.differentiableAt (by decide)
 
 theorem differentiable_chartSmoothExt_chartAtlasPOU (α : M) :
     Differentiable ℝ
-      (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+      (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
   have h := contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
   exact h.differentiable (by decide)
@@ -168,12 +168,12 @@ theorem fderiv_chartPushed_pou_eq_leibniz_on_target
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u) y =
-      Sobolev.Chart.smoothExtension (I := I) (M := M) α
+      Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y •
-          fderiv ℝ (Sobolev.Chart.smoothExtension (I := I) (M := M) α u) y +
-        Sobolev.Chart.smoothExtension (I := I) (M := M) α u y •
+          fderiv ℝ (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α u) y +
+        Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α u y •
           fderiv ℝ
-            (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
   classical
   rw [Filter.EventuallyEq.fderiv_eq
@@ -185,23 +185,23 @@ theorem fderiv_chartPushed_pou_eq_leibniz_on_target
 
 theorem contDiff_chartSmoothExt_chartAtlasPOU_sq (α : M) :
     ContDiff ℝ ∞
-      (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+      (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) := by
   classical
   have hPOU_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) :=
     (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
-  exact contDiff_chartSmoothExt_pou_mul (I := I) (M := M) α
+  exact Sobolev.Manifold.Morrey.contDiff_chartSmoothExt_pou_mul (I := I) (M := M) α
     (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M) hPOU_smooth
 
 omit [I.Boundaryless] in
 theorem hasCompactSupport_chartSmoothExt_chartAtlasPOU_sq (α : M) :
     HasCompactSupport
-      (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+      (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  hasCompactSupport_chartSmoothExt_pou_mul (I := I) (M := M) α
+  Sobolev.Manifold.Morrey.hasCompactSupport_chartSmoothExt_pou_mul (I := I) (M := M) α
     (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M)
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
 
@@ -212,7 +212,7 @@ theorem fderiv_chartPushed_pou_self_eq_fderiv_chartSmoothExt_sq
     fderiv ℝ (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y =
       fderiv ℝ
-        (Sobolev.Chart.smoothExtension (I := I) (M := M) α
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
           (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) y := by
@@ -221,7 +221,7 @@ theorem fderiv_chartPushed_pou_self_eq_fderiv_chartSmoothExt_sq
       ((chartTargetEuclid_isOpen (I := I) (M := M) α).mem_nhds hy) ?_)
   intro z hz
   exact
-    (Analysis.Sobolev.EquivalenceReverse.chartSmoothExt_eq_chartPushed_pou_on_target
+    (Sobolev.Intrinsic.Equivalence.IntrinsicToChart.chartSmoothExt_eq_chartPushed_pou_on_target
     (I := I) (M := M) α
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) hz).symm
 
@@ -232,7 +232,7 @@ theorem exists_fderiv_chartPushed_pou_uniform_bound (α : M) :
             (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ M_pou := by
   classical
-  set F : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E → ℝ := Sobolev.Chart.smoothExtension (I := I) (M := M) α
+  set F : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
     (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hF_def
   have hF_smooth : ContDiff ℝ ∞ F :=
@@ -270,9 +270,9 @@ theorem exists_fderiv_chartPushed_pou_uniform_bound (α : M) :
     have hy_notK : y ∉ K := by rw [hKne]; exact Set.notMem_empty y
     rw [h_transfer y hy_target, h_zero_off_K y hy_notK, norm_zero]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components
 
 end

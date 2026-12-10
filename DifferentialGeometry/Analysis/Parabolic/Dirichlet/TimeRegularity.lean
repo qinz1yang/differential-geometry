@@ -14,13 +14,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -32,9 +29,9 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
 theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -50,7 +47,7 @@ theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -66,9 +63,9 @@ theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let x := fun z => (extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)
     let ρ := fun (p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) =>
-      chartDensityOnE (I := I_hs) (G.metric p.1) α ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm p.2)
+      Integration.Measure.Chart.chartDensityOnE (I := I_hs) (G.metric p.1) α ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm p.2)
     let A := fun i j (p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     let B := fun i (p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) =>
       chartCoeffOnE (I := I_hs) α (X p.1) i ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm p.2)
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
@@ -95,19 +92,19 @@ theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
     rw [timeMeasure, Measure.prod_restrict]
   have hρ : MemLp ρ ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
     rw [hκ]
-    exact MetricExtension.densityOnEuclid_family_memLp_top (I := I_hs) (M := M)
+    exact Dirichlet.densityOnEuclid_family_memLp_top (I := I_hs) (M := M)
       hG isCompact_Icc hreg α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
   have hB (i) : MemLp (B i) ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
     rw [hκ]
-    exact MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top
+    exact Dirichlet.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top
       (I := I_hs) (M := M) X isCompact_Icc measurableSet_Icc α
       (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _)))
       hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i (volume.prod volume)
   have hτ : MemLp (fun p => traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2))
       ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
     rw [hκ]
-    exact MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top
+    exact Dirichlet.traceTimeDerivMetric_comp_chartInverse_memLp_top
       (I := I_hs) (M := M) hG isCompact_Icc hreg α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
   have ha : MemLp (fun p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) => a p.1)
@@ -133,9 +130,9 @@ theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_density
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -151,7 +148,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_density
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -166,7 +163,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_density
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ρ := fun (p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) =>
-      chartDensityOnE (I := I_hs) (G.metric p.1) α ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm p.2)
+      Integration.Measure.Chart.chartDensityOnE (I := I_hs) (G.metric p.1) α ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm p.2)
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     ∃ R : Lp ℝ 2 (μ.prod (volume.restrict Ω₀)),
@@ -177,7 +174,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_density
   intro μ ρ U
   let x := fun z => (extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)
   let A := fun i j (p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
   let B := fun i (p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) =>
       chartCoeffOnE (I := I_hs) α (X p.1) i ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm p.2)
   let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
@@ -215,9 +212,9 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -233,7 +230,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -255,7 +252,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv
         (∫ p, U p * fderiv ℝ φ p (1, 0) ∂μ.prod (volume.restrict Ω₀)) =
           -(∫ p, R p * φ p ∂μ.prod (volume.restrict Ω₀)) := by
   intro μ U
-  let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+  let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
   let v : ℝ × EuStd := (1, 0)
   let S := Ioo t₀ t₁ ×ˢ Ω₀
   let ν := μ.prod (volume.restrict Ω₀)
@@ -271,10 +268,10 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv
   have hreg₀ : Ioo t₀ t₁ ⊆ D.regular := fun t ht =>
     hreg ⟨le_trans ht₀.le ht.1.le, le_trans ht.2.le ht₁.le⟩
   have hρsmooth : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ V) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl (image_mono interior_subset))
   have hρne (p : ℝ × EuStd) (hp : p.2 ∈ V) : ρ p ≠ 0 :=
-    ne_of_gt (MetricExtension.densityOnEuclid_pos (G.metric p.1) α
+    ne_of_gt (Elliptic.densityOnEuclid_pos (G.metric p.1) α
       ((image_mono interior_subset) hp))
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
@@ -328,7 +325,7 @@ private theorem exists_lp_chartInverse_eq_uncurry
         =ᵐ[μ.prod (volume.restrict Ω₀)]
           dirichletLocalSpacetimeLp q α hΩ hΩc hΩs κ u := by
   let uμ : Lp (H1ComplDirichlet q) 2 μ := ((Lp.memLp u).mono_measure hμle).toLp u
-  let A := (chartRestrictionLp q α hΩ₀ hΩ₀c hΩ₀s 2).comp
+  let A := (Integration.Measure.chartRestrictionLp q α hΩ₀ hΩ₀c hΩ₀s 2).comp
     (H1ComplDirichletToLp q)
   let P := A.compLpL 2 μ uμ
   let U := dirichletLocalSpacetimeLp q α hΩ hΩc hΩs κ u
@@ -339,7 +336,7 @@ private theorem exists_lp_chartInverse_eq_uncurry
       with t ht htμ
     dsimp only [P]
     rw [ht, htμ]
-    exact chartRestrictionLp_coeFn q α hΩ₀ hΩ₀c hΩ₀s 2
+    exact Integration.Measure.chartRestrictionLp_coeFn q α hΩ₀ hΩ₀c hΩ₀s 2
       (H1ComplDirichletToLp q (u t))
   have hU : ∀ᵐ t ∂μ, (fun z => U (t, z)) =ᵐ[volume.restrict Ω₀] fun z =>
       H1ComplDirichletToLp q (u t)
@@ -356,9 +353,9 @@ private theorem exists_lp_chartInverse_eq_uncurry
 
 theorem IsWeakEvolutionSolution.exists_timeH1_chartInverse
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -374,7 +371,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_chartInverse
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -443,13 +440,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -463,9 +457,9 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem IsWeakEvolutionSolution.exists_lp_mixed_weak_time_deriv
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -481,7 +475,7 @@ theorem IsWeakEvolutionSolution.exists_lp_mixed_weak_time_deriv
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))

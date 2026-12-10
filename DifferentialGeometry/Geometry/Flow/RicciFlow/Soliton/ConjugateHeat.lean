@@ -22,7 +22,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -408,7 +408,7 @@ theorem canonicalConjugateHeatDensity_volumeMeasure
       (canonicalConjugateHeatDensity (I := I) g f h t).contMDiff.continuous.measurable
   rw [canonicalMetric]
   simp only [one_mul]
-  rw [riemannianVolumeMeasure_pullback_withDensity
+  rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_withDensity
     (I := I) (scaleMetric (I := I) (1 - t) htau g)
       (canonicalFlowDiffeomorph (I := I) g f 1 h.1 h.2.1
         (canonicalFlowParameter 1 t)) _ hrho]

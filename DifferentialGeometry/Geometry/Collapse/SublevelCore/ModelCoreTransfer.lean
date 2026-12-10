@@ -202,7 +202,7 @@ end Transport
 
 section Riemannian
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open scoped ENNReal
 
@@ -212,8 +212,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -251,7 +251,7 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
     (hZB : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
       √(g.inner x (modelPushedField j V x) (modelPushedField j V x)) ≤ B)
     (hdir : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
-      ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+      ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
         g.inner x (modelPushedField j V x) u ≤ -α)
     (hmargin : ε * B < α) {ρ : ℝ} (hρ : ρ ∈ Icc (1 / 5 : ℝ) 2) :
     ∃ Hs : ℝ → Diffeomorph I I M M ∞,
@@ -278,7 +278,7 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist (j n) x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   have hK : IsCompact (η ⁻¹' Icc (1 / 8 : ℝ) 3) :=
     isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
@@ -316,7 +316,7 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
     obtain ⟨L', hL', hjL', hf', hset, hpos'⟩ := model_defining_function_pushforward j V
       hDNsrc (hDNsrc (hDNc.frontier_subset hx)) hL hxL hf hLf hfv
     exact ⟨L', hL', hjL', fun y => f (j.symm y), hf', hset, hpos'⟩
-  exact DifferentialGeometry.Geometry.Topology.exists_isotopy_of_collar_direction_margin g hEnorm hη hW hηW
+  exact DifferentialGeometry.Geometry.Comparison.Soul.exists_isotopy_of_collar_direction_margin g hEnorm hη hW hηW
     (⟨by linarith [hρ.1], by linarith [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3)
     hK hKW hpos hlip hjclosed hAD hDb
     (j.toOpenPartialHomeomorph.isOpen_image_of_subset_source (hU.inter j.open_source)
@@ -356,7 +356,7 @@ theorem exists_model_core_sublevel_isotopy (gN : SmoothRiemannianMetric I N)
     (hZB : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
       √(g.inner x (modelPushedField j V x) (modelPushedField j V x)) ≤ B)
     (hdir : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
-      ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+      ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
         g.inner x (modelPushedField j V x) u ≤ -α)
     (hmargin : ε * B < α) :
     ∃ Hs : ℝ → Diffeomorph I I M M ∞,
@@ -438,8 +438,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem radial_lt_fifth_of_compact_model [CompactSpace N] [Nonempty N] [ConnectedSpace M]
     [T2Space M] (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
@@ -494,16 +494,16 @@ end DifferentialGeometry
 
 open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -544,16 +544,16 @@ theorem exists_scale_eventually_cone_radial_witnesses
     (g : ∀ i, SmoothRiemannianMetric I (M i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {N : Type*} [mN : MetricSpace N] {p : ∀ i, M i} {n : N} (hGH : PointedGHConverges p n)
-    {C : Type*} [MetricSpace C] {o : C} (Hc : RadialConeData o)
+    {C : Type*} [MetricSpace C] {o : C} (Hc : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsec : ∀ i, ∀ y ∈ Metric.ball (p i) (Hb i),
-      SectionalBoundedBelowAt (g i) y (-((Hb i)⁻¹ ^ 2)))
+      Comparison.SectionalBoundedBelowAt (g i) y (-((Hb i)⁻¹ ^ 2)))
     {δ ε e : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e)
     (he1 : e < 1 / 40) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R → ∀ᶠ i in atTop,
-      Nonempty (@KleinerLottApprox (M i) C ((mM i).rescale R⁻¹ (inv_pos.mpr hR)) _ (p i) o δ) ∧
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox (M i) C ((mM i).rescale R⁻¹ (inv_pos.mpr hR)) _ (p i) o δ) ∧
       (letI := (mM i).rescale R⁻¹ (inv_pos.mpr hR)
       let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (g i)
       ∃ F : M i → ℝ, LipschitzWith (Real.toNNReal (1 + ε)) F ∧
@@ -604,7 +604,7 @@ theorem exists_scale_eventually_cone_radial_witnesses
   refine ⟨hi1.2, ?_⟩
   obtain ⟨φ⟩ := hi2.2
   have hsecR : ∀ y ∈ Metric.ball (p i) (400 * R),
-      SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := by
+      Comparison.SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := by
     intro y hy
     have h60 : 60 * R ≤ Hb i := by linarith
     have h60R : 0 < 60 * R := by positivity

@@ -9,10 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -20,17 +19,17 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem thickTransport {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric)
+theorem thickTransport {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric)
     (mB : B.Metric) (hm : HEq mA mB) (c : ℝ) (hc hc' : 0 < c) (x : A.Carrier) (r : ℝ) :
-    curvatureRadius (scaleMetric c hc mB) (cast (congrArg (fun Q : OrientedThreeStage.{u} =>
-        Q.Carrier) h) x) = curvatureRadius (scaleMetric c hc' mA) x ∧
-      ballVolume (scaleMetric c hc mB) (cast (congrArg (fun Q : OrientedThreeStage.{u} =>
-        Q.Carrier) h) x) r = ballVolume (scaleMetric c hc' mA) x r := by
+    CurvatureRadius.curvatureRadius (scaleMetric c hc mB) (cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} =>
+        Q.Carrier) h) x) = CurvatureRadius.curvatureRadius (scaleMetric c hc' mA) x ∧
+      DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric c hc mB) (cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} =>
+        Q.Carrier) h) x) r = DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric c hc' mA) x r := by
   subst h
   obtain rfl := eq_of_heq hm
   exact ⟨rfl, rfl⟩
 
-theorem thick_limit_convergence {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thick_limit_convergence {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -46,9 +45,9 @@ theorem thick_limit_convergence {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
             Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (4 * R''), ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
+            CurvatureRadius.curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le hT₀ hs)) (postMetric F.observation s)) (q y) r) :
     ∃ (ε₀ R₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ 0 < R₀ ∧
       ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
@@ -103,7 +102,7 @@ theorem thick_limit_convergence {P : OrientedThreeStage.{u}} {g : P.Metric}
       (inv_pos.mpr (lt_of_lt_of_le hTT (hM₀ (j + M₀) (Nat.le_add_left M₀ j))))
       (q (j + M₀) H.basepoint) r
     refine ⟨r, hr, T.1.trans hcr, ?_⟩
-    rw [show ballVolume (S.slices j).normalizedMetric (S.point j) r = _ from T.2]
+    rw [show DifferentialGeometry.Geometry.Measure.ballVolume (S.slices j).normalizedMetric (S.point j) r = _ from T.2]
     exact hv
   obtain ⟨σ', hσ', H', hconv⟩ := hcpt hw S hthickS
   obtain ⟨Φ, C, hcan⟩ := hconv

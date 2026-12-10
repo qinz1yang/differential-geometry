@@ -16,7 +16,7 @@ open scoped Topology NNReal
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
 open DifferentialGeometry.Analysis.ODE.Flow
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -265,7 +265,7 @@ end DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 

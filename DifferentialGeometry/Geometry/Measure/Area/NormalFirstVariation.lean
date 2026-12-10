@@ -53,7 +53,7 @@ theorem hasDerivAt_compactSupportFlow_areaDensity_of_normal_velocity
     mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F p a
   let B : M → E →L[ℝ] E →L[ℝ] ℝ := fun x => g.inner x
   let gN := g.pullback (fun q : N => U q) hU hi
-  let G := fun t => (Diffeomorph.pullbackMetric g (Φ t)).pullback
+  let G := fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).pullback
     (fun q : N => U q) hU hi
   have hUon : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := by
     intro q hq
@@ -158,9 +158,9 @@ theorem hasDerivAt_compactSupportFlow_areaDensity_of_normal_velocity
     (x := fun _ => z) (v := fun _ => b 0) (w := fun _ => b 1)
     (hcoefdiag (b 0)) (hcoef (b 0) (b 1)) (hcoefdiag (b 1)) hframe
   have hG₀ : G 0 = gN := by
-    have hpull : Diffeomorph.pullbackMetric g (Φ 0) = g :=
+    have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ 0) = g :=
       (congrArg (fun Ψ : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M M ∞ =>
-        Diffeomorph.pullbackMetric g Ψ) hΦ₀).trans (Diffeomorph.pullbackMetric_refl g)
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Ψ) hΦ₀).trans (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl g)
     exact congrArg (fun k : SmoothRiemannianMetric 𝓘(ℝ, E) M =>
       k.pullback (fun q : N => U q) hU hi) hpull
   have h00 : (G 0).inner z (b 0) (b 0) = 1 := by

@@ -18,9 +18,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M]
 
 theorem isSolutionOn_of_locally
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hloc : ∀ t ∈ D.carrier, ∃ a b : ℝ, ∃ ht : t ∈ Set.Ioo a b,
-      IsSolutionOn S (RealTimeInterval.openInterval a b t ht)) :
+      IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.openInterval a b t ht)) :
     IsSolutionOn S D where
   smoothMetric := by
     refine ⟨?_, ?_, ?_, ?_⟩
@@ -32,7 +32,7 @@ theorem isSolutionOn_of_locally
       rcases hloc t ht with ⟨a, b, htJ, hJ⟩
       exact ((hJ.smoothMetric.coeff_cont x X Y).continuousAt
         (Ioo_mem_nhds htJ.1 htJ.2)).continuousWithinAt
-    · apply tensor0SFamilyContinuousOnSet.of_locally
+    · apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_locally
       intro t ht
       rcases hloc t ht with ⟨a, b, htJ, hJ⟩
       exact ⟨Set.Ioo a b, isOpen_Ioo, htJ,
@@ -65,12 +65,12 @@ theorem isSolutionOn_of_locally
     exact ((hJ.scalarTime htJ Set.Subset.rfl x).differentiableAt
       (Ioo_mem_nhds htJ.1 htJ.2)).differentiableWithinAt
   ricciCont := by
-    apply tensor0SFamilyContinuousOnSet.of_locally
+    apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_locally
     intro t ht
     rcases hloc t ht with ⟨a, b, htJ, hJ⟩
     exact ⟨Set.Ioo a b, isOpen_Ioo, htJ, hJ.ricciCont.mono Set.inter_subset_right⟩
   rm04Cont := by
-    apply tensor0SFamilyContinuousOnSet.of_locally
+    apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_locally
     intro t ht
     rcases hloc t ht with ⟨a, b, htJ, hJ⟩
     exact ⟨Set.Ioo a b, isOpen_Ioo, htJ, hJ.rm04Cont.mono Set.inter_subset_right⟩
@@ -84,11 +84,11 @@ theorem isSolutionOn_of_locally
     exact hJ.ricciNormGrad t htJ x
 
 theorem isSolutionOn_ancient_of_open_interval_restrictions
-    {T : ℝ} (S : SolutionFamily (I := I) (M := M))
+    {T : ℝ} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hloc : ∀ a b t : ℝ, ∀ ht : t ∈ Set.Ioo a b,
       Set.Ioo a b ⊆ Set.Iio T →
-      IsSolutionOn S (RealTimeInterval.openInterval a b t ht)) :
-    IsSolutionOn S (RealTimeInterval.ancient T) := by
+      IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.openInterval a b t ht)) :
+    IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.ancient T) := by
   apply isSolutionOn_of_locally (S := S)
   intro t ht
   have htT : t < T := by simpa using ht
@@ -111,9 +111,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M]
 
 theorem isSolutionOn_of_local_time_restrictions
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hloc : ∀ t ∈ D.carrier, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧
-      ∃ D' : RealTimeInterval, D.carrier ∩ U ⊆ D'.carrier ∧
+      ∃ D' : Analysis.TimeInterval.RealTimeInterval, D.carrier ∩ U ⊆ D'.carrier ∧
         D.regular ∩ U ⊆ D'.regular ∧ IsSolutionOn S D') :
     IsSolutionOn S D where
   smoothMetric := by
@@ -126,7 +126,7 @@ theorem isSolutionOn_of_local_time_restrictions
       obtain ⟨U, hU, htU, D', hcar, hreg, hS⟩ := hloc t ht
       exact (hS.smoothMetric.coeff_cont x X Y t (hcar ⟨ht, htU⟩)).mono_of_mem_nhdsWithin
         (Filter.mem_of_superset (inter_mem_nhdsWithin _ (hU.mem_nhds htU)) hcar)
-    · apply tensor0SFamilyContinuousOnSet.of_locally
+    · apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_locally
       intro t ht
       obtain ⟨U, hU, htU, D', hcar, hreg, hS⟩ := hloc t ht
       exact ⟨U, hU, htU, hS.smoothMetric.metricTensor_cont.mono hcar⟩
@@ -160,12 +160,12 @@ theorem isSolutionOn_of_local_time_restrictions
       (Filter.mem_of_superset (inter_mem_nhdsWithin _ (hU.mem_nhds htU))
         (fun s hs => hcar ⟨hK hs.1, hs.2⟩))
   ricciCont := by
-    apply tensor0SFamilyContinuousOnSet.of_locally
+    apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_locally
     intro t ht
     obtain ⟨U, hU, htU, D', hcar, hreg, hS⟩ := hloc t ht
     exact ⟨U, hU, htU, hS.ricciCont.mono hcar⟩
   rm04Cont := by
-    apply tensor0SFamilyContinuousOnSet.of_locally
+    apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_locally
     intro t ht
     obtain ⟨U, hU, htU, D', hcar, hreg, hS⟩ := hloc t ht
     exact ⟨U, hU, htU, hS.rm04Cont.mono hcar⟩
@@ -179,9 +179,9 @@ theorem isSolutionOn_of_local_time_restrictions
     exact hS.ricciNormGrad t (hcar ⟨ht, htU⟩) x
 
 theorem isSolutionOn_of_closed_backward_windows
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {T : ℝ} (hcarrier : D.carrier ⊆ Iic T)
-    (hwin : ∀ n : ℕ, IsSolutionOn S (RealTimeInterval.closed (T - ((n + 1 : ℕ) : ℝ)) T (sub_le_self _ (Nat.cast_nonneg _)))) :
+    (hwin : ∀ n : ℕ, IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (T - ((n + 1 : ℕ) : ℝ)) T (sub_le_self _ (Nat.cast_nonneg _)))) :
     IsSolutionOn S D := by
   have hregular : D.regular ⊆ Iio T := by
     simpa only [interior_Iic] using
@@ -193,7 +193,7 @@ theorem isSolutionOn_of_closed_backward_windows
     push_cast
     linarith
   refine ⟨Ioi (T - ((n + 1 : ℕ) : ℝ)), isOpen_Ioi, htN,
-    RealTimeInterval.closed (T - ((n + 1 : ℕ) : ℝ)) T
+    Analysis.TimeInterval.RealTimeInterval.closed (T - ((n + 1 : ℕ) : ℝ)) T
       (sub_le_self _ (Nat.cast_nonneg _)), ?_, ?_, hwin n⟩
   · exact fun s hs => ⟨hs.2.le, hcarrier hs.1⟩
   · exact fun s hs => ⟨hs.2, hregular hs.1⟩

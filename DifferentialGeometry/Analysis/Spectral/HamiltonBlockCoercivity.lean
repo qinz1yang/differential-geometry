@@ -240,7 +240,7 @@ theorem hamiltonPerturbedBlockQuadratic_ge_of_unshifted_bounds
     neg_le_of_abs_le hmixedAbs
   have hmbarquadAbs :
       |mbarquad| <= B * (Fintype.card A : Real) * W2 := by
-    exact DifferentialGeometry.Tensor0SBundle.abs_quadratic_sum_le
+    exact DifferentialGeometry.Geometry.TensorField.Coordinates.abs_quadratic_sum_le
       Mbar W B hB hMbar
   have hmbarquad :
       -(B * (Fintype.card A : Real) * W2) <= mbarquad :=

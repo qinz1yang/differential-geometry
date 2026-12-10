@@ -9,10 +9,9 @@ public section
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 private theorem contDiffOn_deriv_fst {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {F : ℝ × ℝ → G} {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
@@ -33,8 +32,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem isGeometricSolutionOn_of_parabolicGauge [I.Boundaryless]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJD : J ⊆ D.regular)
     {c : CurveMap M} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (heq : ∀ x t, t ∈ J → c.velocity (I := I) J x t =
@@ -53,23 +52,22 @@ theorem isGeometricSolutionOn_of_parabolicGauge [I.Boundaryless]
 
 end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem curveShorteningParabolicGaugeLocalExistence_of_parabolic_equation
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
@@ -134,17 +132,16 @@ theorem curveShorteningParabolicGaugeLocalExistence_of_parabolic_equation
       hsol.smooth hsol.immersed x t ht
     rw [hsol.equation x t ht, hpar.2, add_sub_cancel_right]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 noncomputable section
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -153,10 +150,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_diffeomorph_flow_lift_iteratedFDeriv_tendstoUniformlyOn_of_parabolic_equation
     {ι : Type*} {l : Filter ι}
-    {D : ι → RealTimeInterval} {DInf : RealTimeInterval}
+    {D : ι → Analysis.TimeInterval.RealTimeInterval} {DInf : Analysis.TimeInterval.RealTimeInterval}
     {g : ι → ℝ → SmoothRiemannianMetric I M} {gInf : ℝ → SmoothRiemannianMetric I M}
-    (hG : ∀ i, MetricFamilySmoothOn (I := I) (M := M) (D i) (g i))
-    (hGInf : MetricFamilySmoothOn (I := I) (M := M) DInf gInf)
+    (hG : ∀ i, DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) (D i) (g i))
+    (hGInf : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) DInf gInf)
     {a b : ℝ} (hab : a < b)
     (hJ : ∀ i, Icc a b ⊆ (D i).regular) (hJInf : Icc a b ⊆ DInf.regular)
     {c : ι → CurveMap M} {cInf : CurveMap M}
@@ -207,6 +204,6 @@ theorem exists_diffeomorph_flow_lift_iteratedFDeriv_tendstoUniformlyOn_of_parabo
     hgeo hgeoInf (fun k => CurveMap.tendstoUniformlyOn_iteratedFDeriv_gaugeCoefficient_of_diffusion
       hc hi hcInf hiInf k (hconv k))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end

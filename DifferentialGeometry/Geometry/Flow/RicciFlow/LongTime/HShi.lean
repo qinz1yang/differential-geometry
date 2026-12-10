@@ -10,9 +10,9 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
@@ -26,11 +26,11 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+        (∃ (D : Analysis.TimeInterval.RealTimeInterval) (S' : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := ballU H R)),
           IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+              (fun p : ℝ × ballU H R => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
                 (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
@@ -47,7 +47,7 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
         ∀ s ≤ M, ∀ r ∈ Icc t (2 * t), ∀ x : ballU H R,
           (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint (2 * R - ρ) →
           normSq0S (pullbackRestrict H (g r) f (ballU H R) hF hinj) x (2 + s)
-            (ricCovTower (pullbackRestrict H (g r) f (ballU H R) hF hinj)
+            (Bounds.ricCovTower (pullbackRestrict H (g r) f (ballU H R) hF hinj)
               (pullbackRestrict H (g r) f (ballU H R) hF hinj) s x) * r ^ (2 + s) ≤
             KShi ^ 2 := by
   classical
@@ -109,14 +109,14 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
   have hinit : ∀ k, 1 ≤ k → k ≤ M → ∀ y : U, nablaKRm04NormSqIntrinsic (M := U) S k 0 y ≤ Cs k ^ 2 := by
     as_aux_lemma =>
       intro k _ hkM y
-      rw [← curvNormSq_eq S k 0 y, curvDerivNormSq, ← Real.sq_sqrt (normSq0S_nonneg _ _ _ _)]
+      rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq S k 0 y, CurvatureOperator.Derivatives.curvDerivNormSq, ← Real.sq_sqrt (normSq0S_nonneg _ _ _ _)]
       refine pow_le_pow_left₀ (Real.sqrt_nonneg _) ?_ 2
       have := hCspec k G (S.metric 0) y (hhalf y) (fun s' hs' => by
           rw [← hck]
           exact (h0 s' (by omega) y y.2).le.trans hδ1) (fun s' hs' => by
-          rw [sqrt_iterCov_eq_curvDerivNorm, curvDerivNorm_restrictOpen]
+          rw [sqrt_iterCov_eq_curvDerivNorm, CurvatureOperator.Derivatives.curvDerivNorm_restrictOpen]
           exact hAref k (y : H.Carrier) (le_of_lt y.2) s' hs')
-      rw [curvCovDeriv_normSq_eq]
+      rw [CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq]
       exact this
   have hSsol := parabolicSolution_isSolutionOn (M := U) S' hS t t⁻¹ (inv_pos.2 ht) hz
   have hcar : Icc (0 : ℝ) 1 ⊆ (parabolicInterval D t t⁻¹ hz).carrier := fun τ hτ => by
@@ -129,7 +129,7 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
       rw [hpt]; exact hreg (hmem τ ⟨hτ.1.le, hτ.2⟩)
   have hgramS : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric q.1) x₀ q.2 i j)
         (Icc (0 : ℝ) 1 ×ˢ
           (tangentChart x₀).baseSet) := by
@@ -149,7 +149,7 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
       intro q _
       dsimp only [Function.comp_def, S, parabolicSolution]
       simp only [hpt,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner, Pi.mul_apply]
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, scaleMetric_inner, Pi.mul_apply]
   have hmain := hBspec U (parabolicInterval D t t⁻¹ hz) S hSsol hcar hregI hgramS x hcompact
     (fun τ hτ y _ => rm_scaled_le S' ht (by linarith only [hη1] : η₀ ≤ 1) hdefS hτ y)
     (fun k hk1 hkM y _ => hinit k hk1 hkM y)
@@ -174,11 +174,11 @@ theorem hShi :
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+        (∃ (D : Analysis.TimeInterval.RealTimeInterval) (S' : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := ballU H R)),
           IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+              (fun p : ℝ × ballU H R => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
                 (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
@@ -196,7 +196,7 @@ theorem hShi :
           (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint
             (2 * R - R / (((k + 1 : ℕ) : ℝ) + 1) / 2) →
           normSq0S (pullbackRestrict H (g r) f (ballU H R) hF hinj) x (2 + s)
-            (ricCovTower (pullbackRestrict H (g r) f (ballU H R) hF hinj)
+            (Bounds.ricCovTower (pullbackRestrict H (g r) f (ballU H R) hF hinj)
               (pullbackRestrict H (g r) f (ballU H R) hF hinj) s x) * r ^ (2 + s) ≤
             KShi ^ 2 := by
   intro H R ε k hR hε

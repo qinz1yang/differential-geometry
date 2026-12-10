@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,21 +14,21 @@ noncomputable section
 open Set Filter Bundle Metric Function Manifold
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 open DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -46,38 +45,38 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
       ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
-        (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
-        (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
-        (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
+        (B : ∀ n, Collapse.NearlyCuspidalBoundary (W n) (g n) K (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))),
+        (∀ n, Collapse.boundaryVolumeCollapsed (W n) (g n) (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))) →
+        (∀ n, curvatureDerivativesControlled (g n) K A (Collapse.boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤))
         (hcomp : ∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)),
-        (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-          (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
+        (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ Collapse.distanceToBoundary (W n) (g n) x →
+          (ĝ n).inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-          (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
+          (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ (ĝ n).inner x v v) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         letI := inducedMetricSpace (ĝ n)
         ∀ (ρ : (W n).Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
-        (∀ p, ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+        (∀ p, ρ p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
         (∀ (i : Fin (B n).count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
           ρ (((B n).collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
         ∃ (N C : (W n).pieceInterior ⊤ → Type) (_ : ∀ a, MetricSpace (N a))
           (_ : ∀ a, ChartedSpace E3 (N a)) (_ : ∀ a, MetricSpace (C a)) (o : ∀ a, C a),
-          ∃ F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
+          ∃ F : Collapse.ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x)
             (fun x => hρ x) β N C o δ εr e T V
-            {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
+            {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) x},
           (∀ oM : ManifoldOrientation I3 ((W n).pieceInterior ⊤) 3, ∀ c (hc : c ∈ F.centres),
             ∀ t ∈ Icc (1 / 5 : ℝ) 2,
-              CompactModelSublevel oM (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
-              PointSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
-              CircleSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
-              ProjectiveSoulCoreSublevel (N (F.zero c hc).model)
+              Collapse.CompactModelSublevel oM (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
+              Collapse.PointSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
+              Collapse.CircleSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
+              Collapse.ProjectiveSoulCoreSublevel (N (F.zero c hc).model)
                 {x | (F.zero c hc).radial x ≤ t} ∨
-              KleinSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t}) ∧
+              Collapse.KleinSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t}) ∧
           (∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             T / 20 ≤ (F.zero c hc).radius / ρ q) ∧
           (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
-            SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
+            Comparison.SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -98,18 +97,18 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
             let η := (F.zero c hc).radial
             let mr := (inducedMetricSpace (ĝ n)).rescale R⁻¹ (inv_pos.mpr hR)
             let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (ĝ n)
-            let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale
+            let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale
               (m := inducedMetricSpace (ĝ n)) (ĝ n) (inducedMetricSpace_hmetric (ĝ n)) hR
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr
               (((inducedMetricSpace (ĝ n)).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
                 (riemannianMetricComplete_iff_inducedMetricSpace.mp (hcomp n)))
-            letI := radialScaledBundle gr lam hlam
+            letI := Collapse.radialScaledBundle gr lam hlam
             letI  : IsContinuousRiemannianBundle E3 (fun x : (W n).pieceInterior ⊤ => TangentSpace (𝓡 3) x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
-            letI := radialScaledManifold (m := mr) gr hmr lam hlam
+            letI := Collapse.radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)
-            ∃ hEnorm : IsMetricNorm h,
+            ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
               ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
                 ∃ (z : Zf) (κ : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
                 (∀ x, (κ.toFun x).fst = lam *
@@ -124,14 +123,14 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
                   intrinsicGeodesic h hEnorm x u (dist x y) = y →
                   |mvfderiv (I := I3) ψ x u -
                     ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ := by
-  obtain ⟨δ1, hδ1, htot⟩ := total_witnesses_boundary_withCarrier
-  obtain ⟨δ2, hδ2, hcand0⟩ := ofReal_ten_lt_of_near_zero_stratum
+  obtain ⟨δ1, hδ1, htot⟩ := Collapse.total_witnesses_boundary_withCarrier
+  obtain ⟨δ2, hδ2, hcand0⟩ := Collapse.ofReal_ten_lt_of_near_zero_stratum
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA β hβ hβ1 ζ cap hβζ hζone hcap
-  obtain ⟨δs, Λs, hδs, hΛs, hsel⟩ := exists_selected_zero_family_envelope_loc (E := E3)
+  obtain ⟨δs, Λs, hδs, hΛs, hsel⟩ := Collapse.exists_selected_zero_family_envelope_loc (E := E3)
     (H := E3) (I := I3) finrank_euclideanSpace_fin hβ hβ1
-  obtain ⟨δ₃, Λ₃, hδ₃, hΛ₃, h82⟩ := ZeroModelFamilyOn.shell_split hβ hβ1
-  obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, hΛ₄, h73⟩ := ZeroModelFamilyOn.adapted hβ hβζ hζone
+  obtain ⟨δ₃, Λ₃, hδ₃, hΛ₃, h82⟩ := Collapse.ZeroModelFamilyOn.shell_split hβ hβ1
+  obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, hΛ₄, h73⟩ := Collapse.ZeroModelFamilyOn.adapted hβ hβζ hζone
   set εr : ℝ := min (min ε₄ (1 / 64)) (cap / 2) with hεrdef
   have hεr0 : 0 < εr := lt_min (lt_min hε₄ (by norm_num)) (half_pos hcap)
   have hεr64 : εr ≤ 1 / 64 := (min_le_left _ _).trans (min_le_right _ _)
@@ -167,22 +166,22 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
   let instM_BZ1 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
   intro ρ hρ hρc hρw hsmall
   obtain ⟨h1, hδn0, hδn16, hδ6408, hδβ⟩ :=
-    boundaryCounterexampleRatio_tail_succ hδ₀ hβ hn3 hnM
+    Collapse.boundaryCounterexampleRatio_tail_succ hδ₀ hβ hn3 hnM
   have hn0 : (0 : ℝ) < n := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3) hn3
   have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw'0).mpr hnw
   set Z : Set ((W n).pieceInterior ⊤) :=
-    {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x} ∩
-      scaledSplittingStratum.{0, 0} (fun x => ρ x) (fun x => hρ x) β 0 with hZdef
+    {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) x} ∩
+      DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{0, 0} (fun x => ρ x) (fun x => hρ x) β 0 with hZdef
   have h510 : ENNReal.ofReal 5 < ENNReal.ofReal 10 :=
     (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
   have hU1 : ∀ v z, z ∈ Z → dist v z < V * ρ v →
-      ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) v := fun v z hz hvz =>
-    hcand0 (W n) (g n) K _ ((by decide : (2 : ℕ) ≤ 10).trans hK) hδn0 ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans
+      ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) v := fun v z hz hvz =>
+    hcand0 (W n) (g n) K _ ((by decide : (2 : ℕ) ≤ 10).trans hK) hδn0 ((Collapse.boundaryCounterexampleRatio_le δ₀ (n + 1)).trans
       (hδ₀S.trans (min_le_right _ _))) (B n) (hcoll n) (hder n) hA (ĝ n) (heq n) (hle n) hβ hβ1
       hδβ hδ6408 hn3 hδn16 hnw' hw'c (hT.trans_le hTV).le (by linarith only [hnV]) hn32 ρ hρ
       (fun p => (hρw p).le)
       hsmall v z hz.1 hz.2 hvz
-  by_cases hE : ∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p₀
+  by_cases hE : ∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < Collapse.distanceToBoundary (W n) (g n) p₀
   swap
   · refine ⟨fun _ => E3, fun _ => E3, fun _ => inferInstance, fun _ => inferInstance,
       fun _ => inferInstance, fun _ => 0, {
@@ -202,8 +201,8 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
   obtain ⟨p₀, hp₀⟩ := hE
   choose s hsI hs N mN q hprop hfour hseg C mC o hRCD hCp hcone Ns tNs cNs hNs hhom u hwit
     using hn ρ hρ (fun p => (hρw p).le) ⟨p₀, hp₀⟩
-  let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
-  have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
+  let mNs : ∀ p, MetricSpace (Ns p) := fun p => @DifferentialGeometry.Geometry.Metric.Approximation.homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
+  have hmod := fun p => @DifferentialGeometry.Geometry.Metric.Approximation.homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_BZ1 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace :=
     fun p => (hmod p).2.1
@@ -223,18 +222,18 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
   have hKc := DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary (W n) (g n) (by norm_num : (0 : ℝ) < 10)
   have hS : TotallyBounded (cthickening (V * ρ pmax)
-      {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 10 ≤ distanceToBoundary (W n) (g n) x}) :=
+      {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 10 ≤ Collapse.distanceToBoundary (W n) (g n) x}) :=
     hKc.cthickening.totallyBounded
   have hSZ : ∀ v, (ball v (r v) ∩ Z).Nonempty → v ∈ cthickening (V * ρ pmax)
-      {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 10 ≤ distanceToBoundary (W n) (g n) x} := by
+      {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 10 ≤ Collapse.distanceToBoundary (W n) (g n) x} := by
     rintro v ⟨z, hz1, hz2⟩
-    have hz10 : ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) z := hz2.1
+    have hz10 : ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) z := hz2.1
     refine mem_cthickening_of_dist_le v z _ _ (show ENNReal.ofReal 10 ≤
-      distanceToBoundary (W n) (g n) z from hz10.le) ?_
+      Collapse.distanceToBoundary (W n) (g n) z from hz10.le) ?_
     rw [dist_comm]
     exact (mem_ball.mp hz1).le.trans (hrup v)
   have hcand : ∀ v, (ball v (r v) ∩ Z).Nonempty →
-      ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) v := by
+      ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) v := by
     rintro v ⟨z, hz1, hz2⟩
     refine hU1 v z hz2 ?_
     rw [dist_comm]
@@ -244,15 +243,15 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
     (fun _ => δ) r (fun x => ρ x) (fun x => hρ x) hT
     ((mul_le_mul_of_nonneg_left hΛs' (by norm_num)).trans hTΛ) hlower (mul_pos hT (hρ pmin))
     hrlow hrup Z _ hS (fun x hx => hx.2) hSZ
-  have hJU : ∀ i ∈ J, ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) i :=
+  have hJU : ∀ i ∈ J, ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) i :=
     fun i hi => hcand i (hmeet i hi)
-  have hJ5 : ∀ i ∈ J, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) i :=
+  have hJ5 : ∀ i ∈ J, ENNReal.ofReal 5 < Collapse.distanceToBoundary (W n) (g n) i :=
     fun i hi => h510.trans (hJU i hi)
   obtain ⟨hcover, hend⟩ := himp fun i hi => ⟨fun y hy => (hwit i (hJ5 i hi)).1 y (by
     rw [inducedMetricSpace_ball (ĝ n)]; exact hy), (hmod i).2.2.1, (hmod i).2.2.2.1,
     (hmod i).2.2.2.2, hδδ'.trans_le (min_le_left _ _), (hwit i (hJ5 i hi)).2.1⟩
-  let F : ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x) (fun x => hρ x) β Ns
-      C o δ εr e T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x} :=
+  let F : Collapse.ZeroModelFamilyOn I3 ((W n).pieceInterior ⊤) (ĝ n) (fun x => ρ x) (fun x => hρ x) β Ns
+      C o δ εr e T V {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) x} :=
     { centres := J
       finite_centres := hfin
       centres_subset := fun i hi => hJU i hi
@@ -276,9 +275,9 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
   have hlocF : ∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
       T / 20 ≤ (F.zero c hc).radius / ρ q := fun c hc q hq => hlocJ c hc q hq
   have hbufF : ∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
-      SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2)) :=
+      Comparison.SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2)) :=
     fun c hc => (hwit c (hJ5 c hc)).1
-  have hRCDF : ∀ c (hc : c ∈ F.centres), Nonempty (RadialConeData (o (F.zero c hc).model)) :=
+  have hRCDF : ∀ c (hc : c ∈ F.centres), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData (o (F.zero c hc).model)) :=
     fun c _ => hRCD c
   have hT20 : Λ' ≤ T / 20 := by linarith only [hTΛ]
   refine ⟨Ns, C, mNs, cNs, mC, o, F, ?_, hlocF, hbufF, ?_, ?_⟩
@@ -307,4 +306,4 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
       (hδδ'.trans_le ((min_le_right _ _).trans (min_le_right _ _))) hεr4 hRCDF hbufF c hc q hq1
       hq2 lam hlam (hΛ₄'.trans hΛlam)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

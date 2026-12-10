@@ -19,7 +19,7 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 theorem isCompact_halfCollar_le :
     IsCompact {q : Torus × EuclideanHalfSpace 1 | q.2.1 0 ≤ 1 / 2} := by
@@ -31,9 +31,9 @@ theorem isCompact_halfCollar_le :
   exact ⟨mem_univ _, q.2.1 0, ⟨q.2.2, hq⟩,
     DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq q.2 rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
 theorem collar_cast {C : CompactCarrier.{u}} {n m : ℕ} (Γ : BoundaryTori C n) (hn : n = m)
     (i : Fin m) : (hn ▸ Γ : BoundaryTori C m).collar i = Γ.collar (Fin.cast hn.symm i) := by
@@ -47,7 +47,7 @@ theorem image_cast {C : CompactCarrier.{u}} {n m : ℕ} (Γ : BoundaryTori C n) 
 
 theorem torusMap_mem_collar_target {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
     (a : Fin n) (t : Torus) : T.torusMap a t ∈ (T.collar a).target :=
-  (T.collar a).map_source ((T.source_eq a).symm ▸ zero_mem_halfCollarSource t)
+  (T.collar a).map_source ((T.source_eq a).symm ▸ GraphManifold.zero_mem_halfCollarSource t)
 
 theorem exists_collar_mem_openPartition {C : CompactCarrier.{u}} {n : ℕ} (R : BoundaryTori C n)
     {m : ℕ} {O : Fin m → Set C.Carrier} (hOo : ∀ j, IsOpen (O j))
@@ -61,9 +61,9 @@ theorem exists_collar_mem_openPartition {C : CompactCarrier.{u}} {n : ℕ} (R : 
     have hc : ContinuousOn (R.collar i) halfCollarSource := by
       rw [← R.source_eq i]
       exact (R.collar i).contMDiffOn.continuousOn
-    have hcon := isPreconnected_halfCollarSource.image _ hc
+    have hcon := GraphManifold.isPreconnected_halfCollarSource.image _ hc
     have hsub := hcon.subset_isClopen ⟨isClosed_of_openPartition hOo hOd hOc j, hOo j⟩
-      ⟨_, ⟨(τ₀, halfZero), zero_mem_halfCollarSource τ₀, rfl⟩, hj⟩
+      ⟨_, ⟨(τ₀, halfZero), GraphManifold.zero_mem_halfCollarSource τ₀, rfl⟩, hj⟩
     exact hsub ⟨p, hp, rfl⟩
   choose o ho using h
   exact ⟨o, ho⟩
@@ -72,8 +72,8 @@ theorem collar_target_subset_piece_of_mem {C : CompactCarrier.{u}} {m : ℕ}
     (T : BoundaryTori C m) (DQ : C.Components) (a : Fin m) {i : Fin DQ.count} {x : C.Carrier}
     (hx : x ∈ (T.collar a).target) (hxi : x ∈ (DQ.piece i : Set C.Carrier)) :
     (T.collar a).target ⊆ (DQ.piece i : Set C.Carrier) := by
-  obtain ⟨p, hp, rfl⟩ := exists_eq_of_mem_target_of_source_eq _ (T.source_eq a) hx
-  exact target_subset_piece_of_source_eq DQ (T.collar a) (T.source_eq a)
+  obtain ⟨p, hp, rfl⟩ := GraphManifold.exists_eq_of_mem_target_of_source_eq _ (T.source_eq a) hx
+  exact GraphManifold.target_subset_piece_of_source_eq DQ (T.collar a) (T.source_eq a)
     ((T.source_eq a).symm ▸ hp) hxi
 
 theorem existsUnique_collar_target_subset_piece {C : CompactCarrier.{u}} {m : ℕ}
@@ -205,7 +205,7 @@ private theorem preservesOrientation_of_eqOn_inner {C : CompactCarrier.{u}}
     rw [← c.toPartialEquiv.image_source_eq_target]
     refine IsPreconnected.image ?_ _ c.contMDiffOn.continuousOn
     rw [hc]
-    exact isPreconnected_halfCollarSource), hy, ?_⟩
+    exact GraphManifold.isPreconnected_halfCollarSource), hy, ?_⟩
     let q : Torus × EuclideanHalfSpace 1 := ((1, 1), halfSpacePoint (3 / 4) (by norm_num))
     have hq : q ∈ c.source := by
       rw [hc]
@@ -233,7 +233,7 @@ private theorem preservesOrientation_of_eqOn_inner {C : CompactCarrier.{u}}
       change q.2.1 0 < 1
       have : q.2.1 0 ≤ 1 / 2 := hq
       linarith
-    have hK : IsCompact K := Seifert.isCompact_halfCollar_le.image_of_continuousOn
+    have hK : IsCompact K := Geometrization.isCompact_halfCollar_le.image_of_continuousOn
       (c.contMDiffOn.continuousOn.mono hKs)
     have hyK : y ∉ K := by
       rintro ⟨q, hq, rfl⟩
@@ -261,7 +261,7 @@ private theorem exists_single_straightening {W : CompactCarrier.{u}} {n : ℕ}
     (isOpen_lt hcoord continuous_const)
   have hmem (t : Torus) : (t, halfZero) ∈ c.source := by
     rw [B₁.source_eq]
-    exact zero_mem_halfCollarSource t
+    exact GraphManifold.zero_mem_halfCollarSource t
   have hK : range (fun p => B₀.collar i (p, halfZero)) ⊆ O := by
     rintro _ ⟨p, rfl⟩
     change B₀.collar i (p, halfZero) ∈ O
@@ -274,7 +274,7 @@ private theorem exists_single_straightening {W : CompactCarrier.{u}} {n : ℕ}
   have hsrc (p : Torus) : (p, halfZero) ∈ (B₀.collar i).source ∩ c₁.source := by
     refine ⟨?_, mem_univ _, hmem (ψ i p)⟩
     rw [B₀.source_eq]
-    exact zero_mem_halfCollarSource p
+    exact GraphManifold.zero_mem_halfCollarSource p
   obtain ⟨δ, hδ, Φ, hΦ, hfix⟩ := exists_torusCollar_straightening (B₀.collar i) c₁ hsrc
     (fun p => h₀ i p) (fun p => B₀.boundary_zero i p) hO hK
   refine ⟨δ, hδ, Φ, preservesOrientation_of_eqOn_inner c (B₁.source_eq i) Φ hfix,
@@ -338,4 +338,4 @@ theorem exists_diffeomorph_straightening_collars {W : CompactCarrier.{u}} {n : �
   obtain ⟨ε, hε, Ψ, hΨo, hΨa, hΨs⟩ := key n le_rfl
   exact ⟨ε, hε, Ψ, hΨo, fun i => hΨa i i.2, fun x hx => hΨs x fun i _ => hx i⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori

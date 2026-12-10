@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
@@ -26,13 +26,13 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
 theorem SpatialLocalNeck.not_isPreconnected_frontier (n : SpatialLocalNeck g eps x U) :
@@ -90,17 +90,17 @@ theorem SpatialLocalCap.isPreconnected_frontier (c : SpatialLocalCap g eps x U) 
 theorem SpatialCanonicalWitness.alternative_ne_neck_of_isPreconnected_frontier
     (W : SpatialCanonicalWitness g eps C1 C2 x) (h : IsPreconnected (frontier W.domain.carrier))
     (n : SpatialLocalNeck g eps x W.domain.carrier) : W.alternative ≠ SpatialCanonicalAlternative.neck n :=
-  fun _ => Geometry.Neck.SpatialLocalNeck.not_isPreconnected_frontier n h
+  fun _ => Perelman.CanonicalNeighborhood.SpatialLocalNeck.not_isPreconnected_frontier n h
 
 theorem SpatialCanonicalWitness.isPreconnected_frontier_of_not_neck {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
+    [ChartedSpace ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
     (W : SpatialCanonicalWitness g eps C1 C2 x) (h : ∀ n, W.alternative ≠ SpatialCanonicalAlternative.neck n) :
     IsPreconnected (frontier W.domain.carrier) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
   cases hW : W.alternative with
   | neck n => exact absurd hW (h n)
-  | cap c d => exact Geometry.Neck.SpatialLocalCap.isPreconnected_frontier c
+  | cap c d => exact Perelman.CanonicalNeighborhood.SpatialLocalCap.isPreconnected_frontier c
   | positive whole _ _ =>
     rw [whole, isClopen_connectedComponent.frontier_eq]
     exact isPreconnected_empty
@@ -123,16 +123,16 @@ universe v
 attribute [local instance] DifferentialGeometry.Topology.uliftChartedSpace
 
 variable {P : Type (max u v)} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P] {gP : SmoothRiemannianMetric ThreeSpaceModel P}
-  {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+  [IsManifold CapCore.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P] {gP : SmoothRiemannianMetric CapCore.ThreeSpaceModel P}
+  {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold CapCore.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 theorem SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier {f : N → P}
-    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {z : N}
+    (hf : IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {z : N}
     (W : SpatialCanonicalWitness (localPullMetric gP f hf) eps C1 C2 z) {R : ℝ}
     (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf (localPullMetric gP f hf) z R)) :
-    (Geometry.Neck.SpatialCanonicalWitness.pushforwardOfInjectiveULift hf hinj W hR hcpt).domain.carrier = f '' W.domain.carrier := by
+    (Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.pushforwardOfInjectiveULift hf hinj W hR hcpt).domain.carrier = f '' W.domain.carrier := by
   have key : ∀ {a b : P} (h : a = b) (W' : SpatialCanonicalWitness gP eps C1 C2 a),
       (h ▸ W').domain.carrier = W'.domain.carrier := by
     intro a b h W'
@@ -142,19 +142,19 @@ theorem SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier {f : 
   rw [key]
   exact congrArg (fun F : N → P => F '' W.domain.carrier)
     (Classical.choose_spec
-      (p := fun e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N P ∞ =>
+      (p := fun e : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel N P ∞ =>
         e.source = univ ∧ e.target = f '' univ ∧ (e : N → P) = f) _).2.2
 
 theorem SpatialCanonicalWitness.isPreconnected_frontier_pushforwardOfInjectiveULift
-    {f : N → P} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {z : N}
+    {f : N → P} (hf : IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {z : N}
     (W : SpatialCanonicalWitness (localPullMetric gP f hf) eps C1 C2 z) {R : ℝ}
     (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf (localPullMetric gP f hf) z R))
     (h : IsPreconnected (frontier W.domain.carrier)) :
-    IsPreconnected (frontier (Geometry.Neck.SpatialCanonicalWitness.pushforwardOfInjectiveULift hf hinj W hR hcpt).domain.carrier) := by
-  rw [Geometry.Neck.SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier hf hinj W hR hcpt]
+    IsPreconnected (frontier (Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.pushforwardOfInjectiveULift hf hinj W hR hcpt).domain.carrier) := by
+  rw [Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier hf hinj W hR hcpt]
   exact DifferentialGeometry.Topology.isPreconnected_frontier_image_of_injective hf hinj W.domain.compact h
 
 end Pushforward
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

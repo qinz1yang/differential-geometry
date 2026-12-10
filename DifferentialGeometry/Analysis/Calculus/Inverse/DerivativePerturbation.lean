@@ -9,8 +9,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Inverse
+
 
 open scoped _root_.Topology
 
@@ -90,9 +90,9 @@ omit [NormedAddCommGroup P] [NormedSpace Real P]
   [NormedAddCommGroup Q] [NormedSpace Real Q] in
 theorem neumannOfDerivNorm {G : E' → E'} {x : E'} {ε : Real}
     (hG : DifferentiableAt Real G x)
-    (h : mapDerivNorm 1 G (fun y => y) x ≤ ε) :
+    (h : MapConvergence.mapDerivNorm 1 G (fun y => y) x ≤ ε) :
     ‖ContinuousLinearMap.id Real E' - fderiv Real G x‖ ≤ ε := by
-  simp only [mapDerivNorm] at h
+  simp only [MapConvergence.mapDerivNorm] at h
   rw [norm_iteratedFDeriv_one] at h
   have hsub : fderiv Real (fun y => G y - y) x =
       fderiv Real G x - ContinuousLinearMap.id Real E' := by
@@ -103,5 +103,5 @@ theorem neumannOfDerivNorm {G : E' → E'} {x : E'} {ε : Real}
   rw [hsub, norm_sub_rev] at h
   exact h
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.Inverse

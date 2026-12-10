@@ -14,12 +14,11 @@ open scoped ContDiff
 namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 theorem modelBoundaryParam_extChartAt_boundary (x y : BoundaryManifold I M)
     (hy : y.1 ∈ (chartAt H x.1).source) :
@@ -35,11 +34,11 @@ theorem modelBoundaryParam_extChartAt_boundary (x y : BoundaryManifold I M)
 set_option backward.isDefEq.respectTransparency false in
 theorem boundaryInclusionMfderiv_model (x : BoundaryManifold I M)
     (w : TangentSpace hI.boundaryI x) :
-    tangentSpaceModelContinuousLinearEquiv (I := I) x.1 (boundaryInclusionMfderiv x w) =
+    tangentSpaceModelContinuousLinearEquiv (I := I) x.1 (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w) =
       fderiv ℝ (modelBoundaryParam I) (extChartAt hI.boundaryI x x)
         (tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x w) := by
   have hinc : MDifferentiableAt hI.boundaryI I (boundaryInclusion I M) x :=
-    (boundaryInclusion_contMDiff (I := I) (M := M)).mdifferentiableAt (by simp)
+    (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).mdifferentiableAt (by simp)
   have hc : MDifferentiableAt I 𝓘(ℝ, E) (extChartAt I x.1) x.1 :=
     mdifferentiableAt_extChartAt (mem_chart_source H x.1)
   have hbc : MDifferentiableAt hI.boundaryI 𝓘(ℝ, hI.boundaryE)
@@ -49,7 +48,7 @@ theorem boundaryInclusionMfderiv_model (x : BoundaryManifold I M)
     (hI.I_inclH_boundaryI_symm_contDiff.differentiable (by simp) _).mdifferentiableAt
   have heq : (extChartAt I x.1 ∘ boundaryInclusion I M) =ᶠ[𝓝 x]
       (modelBoundaryParam I ∘ extChartAt hI.boundaryI x) := by
-    filter_upwards [(boundaryInclusion_contMDiff (I := I) (M := M)).continuous.continuousAt.preimage_mem_nhds
+    filter_upwards [(DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).continuous.continuousAt.preimage_mem_nhds
       ((chartAt H x.1).open_source.mem_nhds (mem_chart_source H x.1))] with y hy
     exact (modelBoundaryParam_extChartAt_boundary x y hy).symm
   have hd := heq.mfderiv_eq (I := hI.boundaryI) (I' := 𝓘(ℝ, E))

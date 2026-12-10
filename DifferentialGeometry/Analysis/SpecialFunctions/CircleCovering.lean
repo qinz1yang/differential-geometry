@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 attribute [local instance] finrank_real_complex_fact'
 
-namespace DifferentialGeometry.Circle
+namespace DifferentialGeometry.Analysis.SpecialFunctions.Circle
 
 def circleRootOf (p : ℕ) (t : Circle) : Circle := Circle.exp (Complex.arg (t : ℂ) / p)
 
@@ -64,4 +64,4 @@ theorem contMDiffAt_localRoot (p : ℕ) (t₀ : Circle) :
     (contMDiff_id.mul contMDiff_const).contMDiffAt
   exact contMDiffAt_const.mul (ContMDiffAt.comp (g := circleRootOf p) t₀ h1 h2)
 
-end DifferentialGeometry.Circle
+end DifferentialGeometry.Analysis.SpecialFunctions.Circle

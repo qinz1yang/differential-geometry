@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -14,24 +13,22 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianBridge
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.HessianLpClass
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 private local instance : MeasurableSpace E := borel E
@@ -46,13 +43,13 @@ variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma h1ComplToLp_smoothToH1Compl_coeFn_aeEq_smooth
     (g : SmoothRiemannianMetric I M) (v : SmoothScalar g) :
-    ((H1ComplToLp (I := I) (M := M) g
+    ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g
         (smoothToH1Compl (I := I) (M := M) g v) :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)
       =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
     v.toFun := by
   classical
-  rw [H1ComplToLp_smoothToH1Compl (I := I) (M := M) g v]
+  rw [LaplacianDomain.H1ComplToLp_smoothToH1Compl (I := I) (M := M) g v]
   change ((v.memLp_two.toLp v.toFun :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)
       =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g] v.toFun
@@ -63,7 +60,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma h1ComplToLp_smoothToH1Compl_measurable
     (g : SmoothRiemannianMetric I M) (v : SmoothScalar g) :
     Measurable
-      ((H1ComplToLp (I := I) (M := M) g
+      ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g
         (smoothToH1Compl (I := I) (M := M) g v) :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) :=
   (Lp.stronglyMeasurable _).measurable
@@ -79,11 +76,11 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPushed_smoothToH1Compl_coeFn_aeEq_chartPushed_v
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g
           (smoothToH1Compl (I := I) (M := M) g v) :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =ᵐ[
       (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun := by
   classical
   have h_meas_u := h1ComplToLp_smoothToH1Compl_measurable
@@ -91,12 +88,12 @@ theorem chartPushed_smoothToH1Compl_coeFn_aeEq_chartPushed_v
   have h_meas_v := smoothScalar_toFun_measurable (I := I) (M := M) (g := g) v
   have h_ae := h1ComplToLp_smoothToH1Compl_coeFn_aeEq_smooth
     (I := I) (M := M) g v
-  change ((H1ComplToLp (I := I) (M := M) g
+  change ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g
       (smoothToH1Compl (I := I) (M := M) g v) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)
       =ᵐ[riemannianMeasure (I := I) g (chartAtlasPOU I M)]
     v.toFun at h_ae
-  exact chartPushed_aeEq_of_ae_eq_riemannianMeasure
+  exact Integration.Measure.Chart.chartPushed_aeEq_of_ae_eq_riemannianMeasure
     (I := I) (M := M) g α h_meas_u h_meas_v h_ae
 
 noncomputable def chartPushedEuclidHessian
@@ -107,8 +104,8 @@ noncomputable def chartPushedEuclidHessian
     (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) 2 i
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun)
-      (chartTargetEuclid (I := I) (M := M) α))
-    (chartTargetEuclid (I := I) (M := M) α) y
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
+    (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) y
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma chartPushedEuclidHessian_def
@@ -120,8 +117,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
             (d := Module.finrank ℝ E) 2 i
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun)
-          (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) y := rfl
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) y := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacianDomainHessianChart_eq_chartPushedEuclidHessian_aeEq
@@ -130,7 +127,7 @@ theorem laplacianDomainHessianChart_eq_chartPushedEuclidHessian_aeEq
     laplacianDomainHessianChart (I := I) (M := M) g α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) i j
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       chartPushedEuclidHessian (I := I) (M := M) (g := g) α v i j := by
   classical
   exact laplacianDomainHessianChart_smooth_case
@@ -145,14 +142,14 @@ theorem laplacianDomainHessianChart_smooth_aeEq
     laplacianDomainHessianChart (I := I) (M := M) g α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) i j
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) 2 j
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
             (d := Module.finrank ℝ E) 2 i
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun)
-          (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
   laplacianDomainHessianChart_eq_chartPushedEuclidHessian_aeEq
     (I := I) (M := M) g α v i j
 
@@ -189,12 +186,12 @@ theorem hessPairingChartLocal_smoothCase_aeEq_smoothEuclidPairing
     hessPairingChartLocal (I := I) (M := M) g α φ
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v := by
   classical
   set n := Module.finrank ℝ E
   have h_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α)),
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)),
         ∀ (p : Fin n × Fin n),
           laplacianDomainHessianChart (I := I) (M := M) g α
               (u_h := smoothToH1Compl (I := I) (M := M) g v) p.1 p.2 y =
@@ -241,12 +238,12 @@ theorem hessPairingChartLocal_smoothCase_aeEq_smoothOnEuclid_of_pointwise
     (h_chart_pointwise :
       smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
         =ᵐ[(volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
         hessPairingSmoothOnEuclid (I := I) (M := M) g α φ v) :
     hessPairingChartLocal (I := I) (M := M) g α φ
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       hessPairingSmoothOnEuclid (I := I) (M := M) g α φ v :=
   (hessPairingChartLocal_smoothCase_aeEq_smoothEuclidPairing
     (I := I) (M := M) g α φ v).trans h_chart_pointwise
@@ -260,13 +257,13 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
         hessPairingChart (I := I) g φ
           (smoothScalarToContMDiffMap (I := I) (g := g) v)) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
+        (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       hessPairingSmoothLp (I := I) (M := M) g φ v := by
   classical
   apply MeasureTheory.Lp.ext
   have h_LHS_coeFn := hessPairingLpOnLapDom_coeFn
     (I := I) (M := M) g φ
-    (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v)
+    (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v)
   have h_RHS_coeFn := MemLp.coeFn_toLp
     (hessPairingChart_memLp_two (I := I) g φ
       (smoothScalarToContMDiffMap (I := I) (g := g) v))
@@ -275,7 +272,7 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hessPairingMOnLapDom_eq_hessPairingChart_of_per_chart
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_per_chart : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M), ∀ x : M,
+    (h_per_chart : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), ∀ x : M,
       hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
         (chartAtlasPOU I M α : M → ℝ) x *
@@ -291,10 +288,10 @@ theorem hessPairingMOnLapDom_eq_hessPairingChart_of_per_chart
     (I := I) (M := M) g φ
     (u_h := smoothToH1Compl (I := I) (M := M) g v) x]
   have h_sum_eq :
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           hessPairingChart (I := I) g φ
             (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
@@ -303,20 +300,20 @@ theorem hessPairingMOnLapDom_eq_hessPairingChart_of_per_chart
     exact h_per_chart α hα x
   rw [h_sum_eq]
   rw [← Finset.sum_mul]
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one
     (I := I) (M := M) x]
   rw [one_mul]
 
 theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_per_chart_pointwise
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_per_chart : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M), ∀ x : M,
+    (h_per_chart : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), ∀ x : M,
       hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
         (chartAtlasPOU I M α : M → ℝ) x *
           hessPairingChart (I := I) g φ
             (smoothScalarToContMDiffMap (I := I) (g := g) v) x) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
+        (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       hessPairingSmoothLp (I := I) (M := M) g φ v := by
   classical
   refine hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
@@ -330,7 +327,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma hessPairingMOnLapDom_eq_pointwise_at
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
     (x : M)
-    (h_per_chart_at_x : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    (h_per_chart_at_x : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
         (chartAtlasPOU I M α : M → ℝ) x *
@@ -345,10 +342,10 @@ private lemma hessPairingMOnLapDom_eq_pointwise_at
     (I := I) (M := M) g φ
     (u_h := smoothToH1Compl (I := I) (M := M) g v) x]
   have h_sum_eq :
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           hessPairingChart (I := I) g φ
             (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
@@ -357,13 +354,13 @@ private lemma hessPairingMOnLapDom_eq_pointwise_at
     exact h_per_chart_at_x α hα
   rw [h_sum_eq]
   rw [← Finset.sum_mul]
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one
     (I := I) (M := M) x]
   rw [one_mul]
 
 theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_per_chart_ae
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_per_chart_ae : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    (h_per_chart_ae : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
         =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
@@ -371,29 +368,29 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_per_chart_ae
           hessPairingChart (I := I) g φ
             (smoothScalarToContMDiffMap (I := I) (g := g) v) x)) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
+        (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       hessPairingSmoothLp (I := I) (M := M) g φ v := by
   classical
   refine hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
     (I := I) (M := M) g φ v ?_
   have h_union_null :
       (riemannianVolumeMeasure (I := I) (M := M) g)
-        (⋃ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+        (⋃ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
           {x : M |
             hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x ≠
               (chartAtlasPOU I M α : M → ℝ) x *
                 hessPairingChart (I := I) g φ
                   (smoothScalarToContMDiffMap (I := I) (g := g) v) x}) = 0 := by
-    have h_count : (chartAtlasPOUFinset (I := I) (M := M) : Set M).Countable :=
-      (chartAtlasPOUFinset (I := I) (M := M)).countable_toSet
+    have h_count : (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) : Set M).Countable :=
+      (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)).countable_toSet
     refine (MeasureTheory.measure_biUnion_null_iff h_count).mpr ?_
     intro α hα
     have h_ae := h_per_chart_ae α hα
     rw [Filter.EventuallyEq, MeasureTheory.ae_iff] at h_ae
     exact h_ae
   have h_all_ae : ∀ᵐ x ∂(riemannianVolumeMeasure (I := I) (M := M) g),
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
           (chartAtlasPOU I M α : M → ℝ) x *
@@ -419,9 +416,9 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_connector
         hessPairingChart (I := I) g φ
           (smoothScalarToContMDiffMap (I := I) (g := g) v)) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_subset_laplacianDomain
+        (DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1
-          (Analysis.Laplacian.GradInnerLpIdentity.smoothToH1Compl_mem_laplacianDomainPow_two
+          (Regularity.GradInner.Laplacian.smoothToH1Compl_mem_laplacianDomainPow_two
             (I := I) (M := M) g v)) =
       hessPairingSmoothLp (I := I) (M := M) g φ v :=
   hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
@@ -429,7 +426,7 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_connector
 
 theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_connector_perChart_ae
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_per_chart_ae : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    (h_per_chart_ae : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       hessPairingMChartContribution (I := I) (M := M) g φ α
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
         =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
@@ -437,17 +434,17 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_connector_perChart_ae
           hessPairingChart (I := I) g φ
             (smoothScalarToContMDiffMap (I := I) (g := g) v) x)) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_subset_laplacianDomain
+        (DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1
-          (Analysis.Laplacian.GradInnerLpIdentity.smoothToH1Compl_mem_laplacianDomainPow_two
+          (Regularity.GradInner.Laplacian.smoothToH1Compl_mem_laplacianDomainPow_two
             (I := I) (M := M) g v)) =
       hessPairingSmoothLp (I := I) (M := M) g φ v :=
   hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_per_chart_ae
     (I := I) (M := M) g φ v h_per_chart_ae
 
-end HessianBridge
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
 
 end

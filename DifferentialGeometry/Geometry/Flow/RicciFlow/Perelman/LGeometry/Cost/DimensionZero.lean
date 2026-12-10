@@ -16,11 +16,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_eq_zero_of_finrank_eq_zero
     (hdim : Module.finrank ℝ E = 0)
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M) (tau : ℝ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M) (tau : ℝ) :
     lCost S T x y tau = 0 := by
   let : Subsingleton E := Module.finrank_zero_iff.mp hdim
   let : Subsingleton H := I.injective.subsingleton
@@ -38,7 +38,7 @@ theorem lCost_eq_zero_of_finrank_eq_zero
   have hlen (alpha : ℝ → M) : lLength S T alpha 0 tau = 0 := by
     have hspeed (t : ℝ) : lSpeedSq S T alpha t = 0 := by
       unfold lSpeedSq
-      rw [hv (alpha t) (lVelocity (I := I) alpha t)]
+      rw [hv (alpha t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha t)]
       simp
     have hden (t : ℝ) : lDensity S T alpha t = 0 := by
       change Real.sqrt t * (S.scalar (T - t) (alpha t) + lSpeedSq S T alpha t) = 0

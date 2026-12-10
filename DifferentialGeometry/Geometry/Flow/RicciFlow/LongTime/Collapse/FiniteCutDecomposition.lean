@@ -13,33 +13,33 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
 namespace ClosedChainOrientedRowsSource
 
-variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : Collapse.ClosedStaticThresholds (Collapse.earlyDataShared K)}
+  {R : Collapse.ClosedStaticRegister (Collapse.earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
+variable (S : Collapse.ClosedChainOrientedRowsSource K R M δ εr Λz)
+  (hT : Collapse.ClosedStrategyBelow T (Collapse.closedStrategyCompleteC (Collapse.earlyDataShared K)))
+  (hεr : εr < 1 / 2) (A : Collapse.SmoothStageBases S) (hK : 5 ≤ K)
 
-theorem corner_rank_and_descent (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.corner_rank_and_descent (hNb : T.Nb = Collapse.maxNb) (hcw : T.cw = Collapse.maxCw)
+    (Htail : Collapse.ClosedCutDecompositionFacts (S.goodCut hT hεr))
     (rims : JunctionRimFacts (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut
       (S.rows3At hT hεr A hK hNb hcw Htail)) :
     ∀ e, ∃ Kr : CornerRank (S.facesAt3 hT hεr A hK hNb hcw Htail).facts rims e,
@@ -51,8 +51,8 @@ theorem corner_rank_and_descent (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
       (S.facesAt3 hT hεr A hK hNb hcw Htail).facts rims e) b U heU hb hbreg hCU hN
 
 open Classical in
-def cornerCutFacts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
+def _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.cornerCutFacts (hNb : T.Nb = Collapse.maxNb) (hcw : T.cw = Collapse.maxCw)
+    (Htail : Collapse.ClosedCutDecompositionFacts (S.goodCut hT hεr))
     (rims : JunctionRimFacts (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut
       (S.rows3At hT hεr A hK hNb hcw Htail)) :
     CornerCutFacts (S.facesAt3 hT hεr A hK hNb hcw Htail).facts rims where
@@ -61,8 +61,8 @@ def cornerCutFacts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
   rank := fun e => (S.corner_rank_and_descent hT hεr A hK hNb hcw Htail rims e).choose
   descended := fun e => (S.corner_rank_and_descent hT hεr A hK hNb hcw Htail rims e).choose_spec.some
 
-def junctionRimFacts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
+def _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.junctionRimFacts (hNb : T.Nb = Collapse.maxNb) (hcw : T.cw = Collapse.maxCw)
+    (Htail : Collapse.ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
     JunctionRimFacts (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut
       (S.rows3At hT hεr A hK hNb hcw Htail) :=
   Classical.choice (S.exists_rims_of_faces3 hT hεr A hK
@@ -73,8 +73,8 @@ def junctionRimFacts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (S.facesAt3 hT hεr A hK hNb hcw Htail).facts
     (S.edge_end_has_local_model hT hεr A hK hNb hcw Htail))
 
-def stageCutGeometry (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
+def _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.stageCutGeometry (hNb : T.Nb = Collapse.maxNb) (hcw : T.cw = Collapse.maxCw)
+    (Htail : Collapse.ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
     CutGeometry (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut where
   rows := S.rows3At hT hεr A hK hNb hcw Htail
   cover := S.cut_cover_facts hT hεr A (S.zeroDomainExit hεr)
@@ -84,8 +84,8 @@ def stageCutGeometry (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
   corners := S.cornerCutFacts hT hεr A hK hNb hcw Htail
     (S.junctionRimFacts hT hεr A hK hNb hcw Htail)
 
-theorem circle_base_and_M₃_finite_decompositions (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.circle_base_and_M₃_finite_decompositions (hNb : T.Nb = Collapse.maxNb) (hcw : T.cw = Collapse.maxCw)
+    (Htail : Collapse.ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
     (∃ (m : ℕ) (Bc : Fin m → Set (S.rows3At hT hεr A hK hNb hcw Htail).circle.Base),
       (∀ i, IsCompact (Bc i)) ∧ (∀ i, IsConnected (Bc i)) ∧ Pairwise (Disjoint on Bc) ∧
       (S.rows3At hT hεr A hK hNb hcw Htail).circle.cbase = ⋃ i, Bc i) ∧
@@ -95,8 +95,8 @@ theorem circle_base_and_M₃_finite_decompositions (hNb : T.Nb = maxNb) (hcw : T
   (S.stageCutGeometry hT hεr A hK hNb hcw Htail).finite_lists
 
 include A hK in
-theorem finite_M₃_decomposition (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.finite_M₃_decomposition (hNb : T.Nb = Collapse.maxNb) (hcw : T.cw = Collapse.maxCw)
+    (Htail : Collapse.ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
     ∃ (m : ℕ) (Bm : Fin m → Set M.X), (∀ i, IsCompact (Bm i)) ∧ (∀ i, IsConnected (Bm i)) ∧
       Pairwise (Disjoint on Bm) ∧ (S.goodCut hT hεr).M₃ = ⋃ i, Bm i := by
   obtain ⟨m, Bm, hc, hco, hd, hu⟩ :=
@@ -114,8 +114,8 @@ theorem finite_M₃_decomposition (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
       simpa using hy
 
 include A hK in
-theorem finite_C₁_decomposition (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.finite_C₁_decomposition (hNb : T.Nb = Collapse.maxNb) (hcw : T.cw = Collapse.maxCw)
+    (Htail : Collapse.ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
     ∃ (m : ℕ) (Bc : Fin m → Set S.blockSpace), (∀ i, IsCompact (Bc i)) ∧
       (∀ i, IsConnected (Bc i)) ∧ Pairwise (Disjoint on Bc) ∧
       (S.goodCut hT hεr).C₁ = ⋃ i, Bc i := by
@@ -143,13 +143,13 @@ theorem finite_C₁_decomposition (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
 
 end At
 
-theorem stage_row_closed_rows_and_finite_decomposition (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (N : ClosedRowsNumerics R εr) (hK : 5 ≤ K) (A : SmoothStageBases S)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt)) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.stage_row_closed_rows_and_finite_decomposition (S : Collapse.ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (N : Collapse.ClosedRowsNumerics R εr) (hK : 5 ≤ K) (A : Collapse.SmoothStageBases S)
+    (Htail : Collapse.ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt)) :
     type_of% (S.stage_row_and_cut_cover N hK A Htail) ∧
-      (∃ Rw : Rows W (BoundaryTori.empty W),
-        ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
-        Nonempty (StrongCertificate W (BoundaryTori.empty W))) ∧
+      (∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
+        Collapse.ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
+        Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W))) ∧
       (∃ (m : ℕ) (Bc : Fin m → Set S.blockSpace), (∀ i, IsCompact (Bc i)) ∧
         (∀ i, IsConnected (Bc i)) ∧ Pairwise (Disjoint on Bc) ∧
         (S.goodCut N.strategy_below N.eps_lt).C₁ = ⋃ i, Bc i) ∧
@@ -167,18 +167,18 @@ theorem exists_register_with_finite_decomposition (K : ℕ) (hK : 10 ≤ K) (A :
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
-    ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
+    (hg : ∀ m, Collapse.closedCollapseHypotheses (Wseq m) (gseq m) K A (Collapse.closedCounterexampleRatio (m + 2))) :
+    ∃ T : Collapse.ClosedStaticThresholds (Collapse.earlyDataShared K),
+      ∀ R : Collapse.ClosedStaticRegister (Collapse.earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
-          ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics R εr, ∃ Hm :
-              ClosedCutDecompositionFactsForAllChoices S, ∀ (Ab : SmoothStageBases S),
+          ∀ x₀ : M.X, ∃ S : Collapse.ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+            ∃ N : Collapse.ClosedRowsNumerics R εr, ∃ Hm :
+              Collapse.ClosedCutDecompositionFactsForAllChoices S, ∀ (Ab : Collapse.SmoothStageBases S),
               type_of% (S.stage_row_and_cut_cover N (le_trans (by norm_num) hK) Ab
                 (Hm.facts _)) ∧
-              (∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
-                ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
-                Nonempty (StrongCertificate (Wseq m) (BoundaryTori.empty (Wseq m)))) ∧
+              (∃ Rw : Rows (Wseq m) (Geometrization.GraphPresentation.BoundaryTori.empty (Wseq m)),
+                Collapse.ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
+                Nonempty (StrongCertificate (Wseq m) (Geometrization.GraphPresentation.BoundaryTori.empty (Wseq m)))) ∧
               (∃ (m' : ℕ) (Bc : Fin m' → Set S.blockSpace), (∀ i, IsCompact (Bc i)) ∧
                 (∀ i, IsConnected (Bc i)) ∧ Pairwise (Disjoint on Bc) ∧
                 (S.goodCut N.strategy_below N.eps_lt).C₁ = ⋃ i, Bc i) ∧
@@ -193,4 +193,4 @@ theorem exists_register_with_finite_decomposition (K : ℕ) (hK : 10 ≤ K) (A :
             S.stage_row_closed_rows_and_finite_decomposition N (le_trans (by norm_num) hK) Ab
               (h5.2.2.facts _)⟩⟩⟩⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

@@ -50,51 +50,50 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 
 private theorem exists_norm_ccTensorToHs_add_two_le_parameter_derivatives
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensor g 0 0) (B : ℝ),
       0 ≤ B →
-      (∀ j ≤ 2, ‖ccTensorToHs g 0 (n : ℝ)
+      (∀ j ≤ 2, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ)
         ((parameterDerivativeCcTensor g)^[j] S)‖ ≤ B) →
-      ‖ccTensorToHs g 0 ((n : ℝ) + 2) S‖ ≤ C * B := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) S‖ ≤ C * B := by
   let A := appHs g 0 0 n (scalarCc g (laplacianPrincipalCoefficient g))
   let D := appHs g 0 0 n (scalarCc g (laplacianDriftCoefficient g))
   refine ⟨1 + ‖A‖ + ‖D‖, by positivity, ?_⟩
   intro S B hB hbound
   have hmul (a : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯)
       (W : SmoothCcTensor g 0 0) :
-      ‖ccTensorToHs g 0 (n : ℝ) (scalarSmul g 0 0 a W)‖ ≤
-        ‖appHs g 0 0 n (scalarCc g a)‖ * ‖ccTensorToHs g 0 (n : ℝ) W‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) (scalarSmul g 0 0 a W)‖ ≤
+        ‖appHs g 0 0 n (scalarCc g a)‖ * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) W‖ := by
     have hh := (appHs g 0 0 n (scalarCc g a)).le_opNorm
-      (ccTensorToHs g 0 (n : ℝ) W)
+      (TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) W)
     rw [appHs_apply_ccTensorToHs, app_scalarCc] at hh
     exact hh
   have hsub (U V : SmoothCcTensor g 0 0) :
-      ccTensorToHs g 0 (n : ℝ) (U - V) =
-        ccTensorToHs g 0 (n : ℝ) U - ccTensorToHs g 0 (n : ℝ) V :=
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) (U - V) =
+        TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) U - TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) V :=
     (ccToHsLin g 0 (n : ℝ)).map_sub U V
   have h0 := hbound 0 (by omega)
   have h1 := hbound 1 (by omega)
   have h2 := hbound 2 (by omega)
   simp only [Function.iterate_zero, id_eq, Function.iterate_succ_apply] at h0 h1 h2
   calc
-    ‖ccTensorToHs g 0 ((n : ℝ) + 2) S‖ =
-        ‖ccTensorToHs g 0 (n : ℝ) (oneMinusConnLapSmooth g 0 0 S)‖ :=
+    ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) S‖ =
+        ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) (oneMinusConnLapSmooth g 0 0 S)‖ :=
       ccTensorToHs_add_two_norm_eq_oneMinusConnLap g 0 (n : ℝ) S
-    _ ≤ ‖ccTensorToHs g 0 (n : ℝ) S‖ +
-        ‖ccTensorToHs g 0 (n : ℝ) (rawTensorConnLapSmooth g 0 0 S)‖ := by
+    _ ≤ ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) S‖ +
+        ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth g 0 0 S)‖ := by
       rw [oneMinusConnLapSmooth, hsub]
       exact norm_sub_le _ _
     _ ≤ B + (‖A‖ * B + ‖D‖ * B) := by
       apply add_le_add h0
-      rw [rawTensorConnLapSmooth_eq_principal_add_drift, ccTensorToHs_add]
+      rw [rawTensorConnLapSmooth_eq_principal_add_drift, TensorHilbert.CovariantJet.ccTensorToHs_add]
       exact (norm_add_le _ _).trans (add_le_add
         ((hmul _ _).trans (mul_le_mul_of_nonneg_left h2 (norm_nonneg A)))
         ((hmul _ _).trans (mul_le_mul_of_nonneg_left h1 (norm_nonneg D))))
@@ -105,16 +104,16 @@ private theorem exists_norm_ccTensorToHs_even_le_parameter_derivatives
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensor g 0 0) (B : ℝ),
       0 ≤ B →
       (∀ j ≤ 2 * n, ‖(parameterDerivativeCcTensor g)^[j] S‖ ≤ B) →
-      ‖ccTensorToHs g 0 ((2 * n : ℕ) : ℝ) S‖ ≤ C * B := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((2 * n : ℕ) : ℝ) S‖ ≤ C * B := by
   induction n with
   | zero =>
-      obtain ⟨C, hC, hzero⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum g 0 0
+      obtain ⟨C, hC, hzero⟩ := TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum g 0 0
       refine ⟨C, hC, ?_⟩
       intro S B hB hbound
       have hS : ‖S‖ ≤ B := by simpa using hbound 0 (by omega)
-      have hz : ‖ccTensorToHs g 0 ((0 : ℕ) : ℝ) S‖ ≤ C * ‖S‖ := by
+      have hz : ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((0 : ℕ) : ℝ) S‖ ≤ C * ‖S‖ := by
         simpa only [zero_add, Finset.sum_range_one,
-          iteratedCovGrad_zero] using hzero S
+          DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero] using hzero S
       exact hz.trans (mul_le_mul_of_nonneg_left hS hC)
   | succ n ih =>
       obtain ⟨C, hC, hnorm⟩ := ih
@@ -122,7 +121,7 @@ private theorem exists_norm_ccTensorToHs_even_le_parameter_derivatives
         exists_norm_ccTensorToHs_add_two_le_parameter_derivatives g (2 * n)
       refine ⟨A * C, mul_nonneg hA hC, ?_⟩
       intro S B hB hbound
-      have hhigh : ‖ccTensorToHs g 0 (((2 * n : ℕ) : ℝ) + 2) S‖ ≤
+      have hhigh : ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (((2 * n : ℕ) : ℝ) + 2) S‖ ≤
           A * (C * B) := by
         apply hstep S (C * B) (mul_nonneg hC hB)
         intro j hj
@@ -134,9 +133,9 @@ private theorem exists_norm_ccTensorToHs_even_le_parameter_derivatives
         push_cast
         ring
       calc
-        ‖ccTensorToHs g 0 ((2 * (n + 1) : ℕ) : ℝ) S‖ =
-            ‖ccTensorToHs g 0 (((2 * n : ℕ) : ℝ) + 2) S‖ :=
-          congrArg (fun t : ℝ => ‖ccTensorToHs g 0 t S‖) hexp
+        ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((2 * (n + 1) : ℕ) : ℝ) S‖ =
+            ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (((2 * n : ℕ) : ℝ) + 2) S‖ :=
+          congrArg (fun t : ℝ => ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 t S‖) hexp
         _ ≤ A * (C * B) := hhigh
         _ = (A * C) * B := by ring
 
@@ -162,7 +161,7 @@ theorem exists_norm_sobolev_le_iteratedDeriv_sup_of_le_even
       (∀ j ≤ 2 * n, ∀ x ∈ Set.Icc (0 : ℝ) 1,
         |iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 S.toSection
           (y : AddCircle (1 : ℝ))) x| ≤ B) →
-      ‖ccTensorToHs g 0 σ S‖ ≤ C * B := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ S‖ ≤ C * B := by
   obtain ⟨C₁, hC₁, hspec⟩ := exists_norm_ccTensorToHs_even_le_parameter_derivatives g n
   obtain ⟨C₂, hC₂, hL2⟩ := SmoothCcTensor.exists_norm_le_mul_of_scalar0_bound g
   refine ⟨C₁ * C₂, mul_nonneg hC₁ hC₂, ?_⟩
@@ -179,8 +178,8 @@ theorem exists_norm_sobolev_le_iteratedDeriv_sup_of_le_even
     rw [scalar0_iterate_parameterDerivativeCcTensor_coe]
     exact hbound j hj x ⟨hx.1.le, hx.2⟩
   calc
-    ‖ccTensorToHs g 0 σ S‖ ≤ ‖ccTensorToHs g 0 ((2 * n : ℕ) : ℝ) S‖ :=
-      ccToHs_norm_mono g 0 hσ S
+    ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ S‖ ≤ ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((2 * n : ℕ) : ℝ) S‖ :=
+      TensorHilbert.CovariantJet.ccToHs_norm_mono g 0 hσ S
     _ ≤ C₁ * (C₂ * B) := hspec S (C₂ * B) (mul_nonneg hC₂ hB) hnorm
     _ = _ := by ring
 
@@ -194,12 +193,12 @@ theorem exists_norm_sub_sobolev_le_iteratedDeriv_sup_of_le_even
           (y : AddCircle (1 : ℝ))) x -
           iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 T.toSection
             (y : AddCircle (1 : ℝ))) x| ≤ B) →
-      ‖ccTensorToHs g 0 σ S - ccTensorToHs g 0 σ T‖ ≤ C * B := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ S - TensorHilbert.CovariantJet.ccTensorToHs g 0 σ T‖ ≤ C * B := by
   obtain ⟨C, hC, hbound⟩ := exists_norm_sobolev_le_iteratedDeriv_sup_of_le_even g n hσ
   refine ⟨C, hC, ?_⟩
   intro S T B hB hST
-  have hsub : ccTensorToHs g 0 σ (S - T) =
-      ccTensorToHs g 0 σ S - ccTensorToHs g 0 σ T :=
+  have hsub : TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (S - T) =
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 σ S - TensorHilbert.CovariantJet.ccTensorToHs g 0 σ T :=
     (ccToHsLin g 0 σ).map_sub S T
   rw [← hsub]
   apply hbound _ _ hB
@@ -221,7 +220,7 @@ theorem exists_norm_sobolev_le_iteratedDeriv_sup
       (∀ j ≤ m, ∀ x ∈ Set.Icc (0 : ℝ) 1,
         |iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 S.toSection
           (y : AddCircle (1 : ℝ))) x| ≤ B) →
-      ‖ccTensorToHs g 0 σ S‖ ≤ C * B := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ S‖ ≤ C * B := by
   obtain ⟨n, hn⟩ := exists_nat_ge (σ / 2)
   have hσ : σ ≤ ((2 * n : ℕ) : ℝ) := by
     push_cast
@@ -237,7 +236,7 @@ theorem exists_norm_sub_sobolev_le_iteratedDeriv_sup
           (y : AddCircle (1 : ℝ))) x -
           iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 T.toSection
             (y : AddCircle (1 : ℝ))) x| ≤ B) →
-      ‖ccTensorToHs g 0 σ S - ccTensorToHs g 0 σ T‖ ≤ C * B := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ S - TensorHilbert.CovariantJet.ccTensorToHs g 0 σ T‖ ≤ C * B := by
   obtain ⟨n, hn⟩ := exists_nat_ge (σ / 2)
   have hσ : σ ≤ ((2 * n : ℕ) : ℝ) := by
     push_cast

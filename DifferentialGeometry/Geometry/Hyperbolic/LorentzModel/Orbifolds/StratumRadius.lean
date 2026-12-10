@@ -12,13 +12,12 @@ public section
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.FiniteStratumRadius
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicTransitive
-open OrbifoldStrata
+open DifferentialGeometry.Hyperbolic
 
 section FiniteGroup
 
@@ -172,9 +171,9 @@ theorem exists_radius_fixedStratum (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     ∃ R : ℝ, 0 ≤ R ∧ ∀ x ∈ fixedStratum hn Γ ε σ,
       ∃ q ∈ σ, dist x q ≤ R := by
   obtain ⟨p, hp⟩ := hσ
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let G := MulAction.stabilizer Γ p
-  let : Finite G := EquivariantMap.finite_stabilizer hn Γ hΓ p
+  let : Finite G := EquivariantMaps.finite_stabilizer hn Γ hΓ p
   refine ⟨(Nat.card G : ℝ) * ε, mul_nonneg (Nat.cast_nonneg _) hε, ?_⟩
   intro x hx
   let D := closedSmallSubgroup hn Γ ε x
@@ -216,4 +215,4 @@ theorem exists_radius_closure_fixedStratum (hn : 1 ≤ n) (Γ : Subgroup (PO n 1
   obtain ⟨q, hq, he⟩ := hclosed.exists_infDist_eq_dist hσ x
   exact ⟨q, hq, he ▸ hb hx⟩
 
-end DifferentialGeometry.FiniteStratumRadius
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

@@ -142,7 +142,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 theorem exists_positive_vectorField [T2Space M] [SigmaCompactSpace M]
     (hdim : finrank ℝ E = 1) (o : ∀ x : M, Orientation ℝ (TangentSpace I x) (Fin 1))
-    (ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E)
+    (ho : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E)
       (TangentSpace I) o) :
     ∃ v : (x : M) → TangentSpace I x,
       ContMDiff I I.tangent ∞ (fun x => (⟨x, v x⟩ : TangentBundle I M)) ∧
@@ -184,7 +184,7 @@ section Orientability
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis.ODE in
+open DifferentialGeometry.Analysis.ODE in
 theorem not_connectedSpace_tangentOrientationCover [T2Space M] [CompactSpace M]
     (hdim : finrank ℝ E = 1) :
     ¬ ConnectedSpace (tangentOrientationCover (M := M) hdim) := by
@@ -298,11 +298,10 @@ theorem not_connectedSpace_tangentOrientationCover [T2Space M] [CompactSpace M]
     ring
   exact tangentOrientationDeck_ne_self hdim _ hfix
 
-open DifferentialGeometry.Topology.Manifold in
 theorem exists_compatibleOrientation_of_finrank_eq_one [T2Space M] [CompactSpace M]
     [ConnectedSpace M] (hdim : finrank ℝ E = 1) :
     ∃ o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin 1),
-      DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E)
+      DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E)
         (TangentSpace 𝓘(ℝ, E)) o :=
   exists_compatibleOrientation_of_orientationCover_not_connected hdim
     (not_connectedSpace_tangentOrientationCover hdim)

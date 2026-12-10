@@ -19,13 +19,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_ancient_solution_of_compatible_open_cover
     (U : ℕ → Opens M) (hU : Monotone U) (hcover : ∀ x : M, ∃ n, x ∈ U n)
     (g : ∀ n, ℝ → SmoothRiemannianMetric I (U n))
-    (hg : ∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (-((n + 1 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
+    (hg : ∀ n, IsSolutionOn ({ metric := g n } : SolutionBasic.SolutionFamily (I := I) (M := U n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((n + 1 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
     (hcompat : ∀ n m, ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
       t ∈ Icc (-((m + 1 : ℕ) : ℝ)) 0 →
       (g n t).restrictOpenOfSubset (inf_le_left : U n ⊓ U m ≤ U n) =
         (g m t).restrictOpenOfSubset (inf_le_right : U n ⊓ U m ≤ U m)) :
     ∃ G : ℝ → SmoothRiemannianMetric I M,
-      IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
+      IsSolutionOn ({ metric := G } : SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
       ∀ n t, t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0 → (G t).restrictOpen (U n) = g n t := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨G, hG⟩ := exists_metric_family_of_compatible_open_covers
@@ -39,7 +39,7 @@ theorem exists_ancient_solution_of_compatible_open_cover
       linarith) (fun n m t _ hn hm => hcompat n m t hn hm)
   refine ⟨G, ?_, fun n t ht => hG n t ht.2 ht⟩
   apply isSolutionOn_of_closed_backward_windows
-    ({ metric := G } : SolutionFamily (I := I) (M := M)) (T := 0) Subset.rfl
+    ({ metric := G } : SolutionBasic.SolutionFamily (I := I) (M := M)) (T := 0) Subset.rfl
   intro n
   apply isSolutionOn_of_open_cover G (fun k => U (n + k))
     (fun x => by
@@ -54,7 +54,7 @@ theorem exists_ancient_solution_of_compatible_open_cover
     intro t ht
     exact ⟨by have := Nat.cast_le (α := ℝ).mpr hn; linarith [ht.1], ht.2⟩
   have hlocal := isSolutionOn_timeRestrict (hg (n + k))
-    (D' := RealTimeInterval.closed (0 - ((n + 1 : ℕ) : ℝ)) 0
+    (D' := Analysis.TimeInterval.RealTimeInterval.closed (0 - ((n + 1 : ℕ) : ℝ)) 0
       (sub_le_self _ (Nat.cast_nonneg _))) hcar hreg
   exact hlocal.congr_metric (fun t ht => (hG (n + k) t ht.2 (hcar ht)).symm)
 

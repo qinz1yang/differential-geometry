@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -24,7 +24,7 @@ variable {Time : Type*}
 
 def metricFlatEquiv (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x ≃ₗ[Real] Module.Dual Real (TangentSpace I x) :=
-  metricFlatMap (I := I) g x
+  DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x
 
 @[simp] theorem metricFlatEquiv_apply
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -35,18 +35,18 @@ def metricFlatEquiv (g : SmoothRiemannianMetric I M) (x : M) :
 theorem metricSharp_eq
     (g : SmoothRiemannianMetric I M) (x : M)
     (alpha : Module.Dual Real (TangentSpace I x)) :
-    metricSharp (I := I) g x alpha =
+    DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha =
       (metricFlatEquiv (I := I) g x).symm alpha := by
   rfl
 
 def gradientFun (g : SmoothRiemannianMetric I M) (f : M -> Real) (x : M) :
     TangentSpace I x :=
-  metricSharp (I := I) g x (mvfderiv (I := I) f x).toLinearMap
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (mvfderiv (I := I) f x).toLinearMap
 
 @[simp] theorem gradientFun_eq
     (g : SmoothRiemannianMetric I M) (f : M -> Real) (x : M) :
     gradientFun (I := I) g f x =
-      metricSharp (I := I) g x (mvfderiv (I := I) f x).toLinearMap := by
+      DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (mvfderiv (I := I) f x).toLinearMap := by
   rfl
 
 theorem inner_gradientFun
@@ -55,7 +55,7 @@ theorem inner_gradientFun
     g.inner x (gradientFun (I := I) g f x) v =
       mvfderiv (I := I) f x v := by
   simpa [gradientFun] using
-    inner_metricSharp (I := I) g x
+    DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x
       (mvfderiv (I := I) f x).toLinearMap v
 
 theorem gradientFun_eq_of_flat
@@ -64,7 +64,7 @@ theorem gradientFun_eq_of_flat
     (hf : (mvfderiv (I := I) f x).toLinearMap =
       metricFlatEquiv (I := I) g x v) :
     gradientFun (I := I) g f x = v := by
-  unfold gradientFun metricSharp
+  unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp
   rw [hf]
   exact LinearEquiv.symm_apply_apply (metricFlatEquiv (I := I) g x) v
 
@@ -72,7 +72,7 @@ theorem gradientFun_eq_zero_of_mfderiv_eq_zero
     (g : SmoothRiemannianMetric I M) (f : M -> Real) {x : M}
     (hf : mfderiv I 𝓘(Real, Real) f x = 0) :
     gradientFun (I := I) g f x = 0 := by
-  unfold gradientFun metricSharp
+  unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp
   have hmv : mvfderiv (I := I) f x = 0 := by
     simp [mvfderiv, hf]
   have hto :

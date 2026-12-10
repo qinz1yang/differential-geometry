@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.ConformalFactor
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +13,6 @@ open Set Filter
 open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Analysis
 
 theorem conformalRadius_lt_transitionEnd {z : ℝ} (hz : z < 0) :

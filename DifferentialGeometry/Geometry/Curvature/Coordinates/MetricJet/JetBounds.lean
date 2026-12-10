@@ -7,8 +7,8 @@ public import Mathlib.Tactic
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
+
 
 def jetRiemannBound (n : ℕ) (C1 C2 K : ℝ) : ℝ :=
   2 * ((n : ℝ) * ((n : ℝ) * ((n : ℝ) * (K * (K * C1))) * (3 * C1) + K * (3 * C2)))
@@ -31,13 +31,13 @@ private theorem abs_add_sub_le (a b c : ℝ) : |a + b - c| ≤ |a| + |b| + |c| :
   linarith
 
 private theorem abs_jetChristoffel_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (b : Fin n → E) {p : Analysis.MatJet E n} {C1 K : ℝ}
+    [NormedSpace ℝ E] (b : Fin n → E) {p : MetricJet.MatJet E n} {C1 K : ℝ}
     (h1 : ∀ (i l m : Fin n), |p.2.1 (b i) l m| ≤ C1)
     (hK : ∀ k l : Fin n, |(Matrix.of p.1)⁻¹ k l| ≤ K)
     (hK0 : 0 ≤ K) (i j k : Fin n) :
-    |Analysis.jetChristoffel b p i j k| ≤ (n : ℝ) * (K * (3 * C1)) := by
+    |MetricJet.jetChristoffel b p i j k| ≤ (n : ℝ) * (K * (3 * C1)) := by
   classical
-  rw [Analysis.jetChristoffel]
+  rw [MetricJet.jetChristoffel]
   rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
   have hsum :
       |∑ l : Fin n, (Matrix.of p.1)⁻¹ k l *
@@ -63,12 +63,12 @@ private theorem abs_jetChristoffel_le {n : ℕ} {E : Type*} [NormedAddCommGroup 
     _ ≤ (n : ℝ) * (K * (3 * C1)) := hsum
 
 private theorem abs_jetChristoffelDeriv_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (b : Fin n → E) {p : Analysis.MatJet E n} {C1 C2 K : ℝ}
+    [NormedSpace ℝ E] (b : Fin n → E) {p : MetricJet.MatJet E n} {C1 C2 K : ℝ}
     (h1 : ∀ (i l m : Fin n), |p.2.1 (b i) l m| ≤ C1)
     (h2 : ∀ (m i l j : Fin n), |p.2.2 (b m) (b i) l j| ≤ C2)
     (hK : ∀ k l : Fin n, |(Matrix.of p.1)⁻¹ k l| ≤ K)
     (hC1 : 0 ≤ C1) (hK0 : 0 ≤ K) (m i j k : Fin n) :
-    |Analysis.jetChristoffelDeriv b p m i j k| ≤
+    |MetricJet.jetChristoffelDeriv b p m i j k| ≤
       (n : ℝ) *
         ((n : ℝ) * ((n : ℝ) * (K * (K * C1))) * (3 * C1)
           + K * (3 * C2)) := by
@@ -99,7 +99,7 @@ private theorem abs_jetChristoffelDeriv_le {n : ℕ} {E : Type*} [NormedAddCommG
         refine le_trans (mul_le_mul (mul_le_mul (hK k a) (hK c l) (abs_nonneg _) hK0)
           (h1 m a c) (abs_nonneg _) (mul_nonneg hK0 hK0)) ?_
         exact le_of_eq (by ring)))
-  rw [Analysis.jetChristoffelDeriv, abs_mul,
+  rw [MetricJet.jetChristoffelDeriv, abs_mul,
     abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
   have hsum : |∑ l : Fin n,
       ((-∑ a : Fin n, ∑ c : Fin n,
@@ -139,19 +139,19 @@ private theorem abs_jetChristoffelDeriv_le {n : ℕ} {E : Type*} [NormedAddCommG
           + K * (3 * C2)) := hsum
 
 theorem abs_jetRiemann_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (b : Fin n → E) {p : Analysis.MatJet E n} {C1 C2 K : ℝ}
+    [NormedSpace ℝ E] (b : Fin n → E) {p : MetricJet.MatJet E n} {C1 C2 K : ℝ}
     (h1 : ∀ (i l m : Fin n), |p.2.1 (b i) l m| ≤ C1)
     (h2 : ∀ (m i l j : Fin n), |p.2.2 (b m) (b i) l j| ≤ C2)
     (hK : ∀ k l : Fin n, |(Matrix.of p.1)⁻¹ k l| ≤ K)
     (hC1 : 0 ≤ C1) (hK0 : 0 ≤ K) (i j k l : Fin n) :
-    |Analysis.jetRiemann b p i j k l| ≤ jetRiemannBound n C1 C2 K := by
+    |MetricJet.jetRiemann b p i j k l| ≤ jetRiemannBound n C1 C2 K := by
   classical
   have hC3 : (0 : ℝ) ≤ 3 * C1 := by linarith
   have hΓ : ∀ a c e : Fin n,
-      |Analysis.jetChristoffel b p a c e| ≤ (n : ℝ) * (K * (3 * C1)) :=
+      |MetricJet.jetChristoffel b p a c e| ≤ (n : ℝ) * (K * (3 * C1)) :=
     fun a c e => abs_jetChristoffel_le b h1 hK hK0 a c e
   have hD : ∀ a c e f : Fin n,
-      |Analysis.jetChristoffelDeriv b p a c e f| ≤
+      |MetricJet.jetChristoffelDeriv b p a c e f| ≤
         (n : ℝ) *
           ((n : ℝ) * ((n : ℝ) * (K * (K * C1))) * (3 * C1)
             + K * (3 * C2)) :=
@@ -159,36 +159,36 @@ theorem abs_jetRiemann_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
   have hGnn : (0 : ℝ) ≤ (n : ℝ) * (K * (3 * C1)) :=
     mul_nonneg (Nat.cast_nonneg _) (mul_nonneg hK0 hC3)
   have hS : |∑ m : Fin n,
-        (Analysis.jetChristoffel b p j m l * Analysis.jetChristoffel b p i k m
-          - Analysis.jetChristoffel b p k m l * Analysis.jetChristoffel b p i j m)| ≤
+        (MetricJet.jetChristoffel b p j m l * MetricJet.jetChristoffel b p i k m
+          - MetricJet.jetChristoffel b p k m l * MetricJet.jetChristoffel b p i j m)| ≤
       (n : ℝ) *
         (2 * ((n : ℝ) * (K * (3 * C1)) *
           ((n : ℝ) * (K * (3 * C1))))) :=
     abs_fin_sum_le n (fun m => by
-      have hx : |Analysis.jetChristoffel b p j m l * Analysis.jetChristoffel b p i k m| ≤
+      have hx : |MetricJet.jetChristoffel b p j m l * MetricJet.jetChristoffel b p i k m| ≤
           ((n : ℝ) * (K * (3 * C1))) *
             ((n : ℝ) * (K * (3 * C1))) := by
         rw [abs_mul]
         exact mul_le_mul (hΓ j m l) (hΓ i k m) (abs_nonneg _) hGnn
-      have hy : |Analysis.jetChristoffel b p k m l * Analysis.jetChristoffel b p i j m| ≤
+      have hy : |MetricJet.jetChristoffel b p k m l * MetricJet.jetChristoffel b p i j m| ≤
           ((n : ℝ) * (K * (3 * C1))) *
             ((n : ℝ) * (K * (3 * C1))) := by
         rw [abs_mul]
         exact mul_le_mul (hΓ k m l) (hΓ i j m) (abs_nonneg _) hGnn
       linarith [abs_sub_le_abs_add
-        (Analysis.jetChristoffel b p j m l * Analysis.jetChristoffel b p i k m)
-        (Analysis.jetChristoffel b p k m l * Analysis.jetChristoffel b p i j m)])
-  rw [Analysis.jetRiemann]
+        (MetricJet.jetChristoffel b p j m l * MetricJet.jetChristoffel b p i k m)
+        (MetricJet.jetChristoffel b p k m l * MetricJet.jetChristoffel b p i j m)])
+  rw [MetricJet.jetRiemann]
   calc
-    |Analysis.jetChristoffelDeriv b p j i k l - Analysis.jetChristoffelDeriv b p k i j l
-        + ∑ m : Fin n, (Analysis.jetChristoffel b p j m l * Analysis.jetChristoffel b p i k m
-          - Analysis.jetChristoffel b p k m l * Analysis.jetChristoffel b p i j m)|
-        ≤ |Analysis.jetChristoffelDeriv b p j i k l - Analysis.jetChristoffelDeriv b p k i j l|
-          + |∑ m : Fin n, (Analysis.jetChristoffel b p j m l * Analysis.jetChristoffel b p i k m
-            - Analysis.jetChristoffel b p k m l * Analysis.jetChristoffel b p i j m)| :=
+    |MetricJet.jetChristoffelDeriv b p j i k l - MetricJet.jetChristoffelDeriv b p k i j l
+        + ∑ m : Fin n, (MetricJet.jetChristoffel b p j m l * MetricJet.jetChristoffel b p i k m
+          - MetricJet.jetChristoffel b p k m l * MetricJet.jetChristoffel b p i j m)|
+        ≤ |MetricJet.jetChristoffelDeriv b p j i k l - MetricJet.jetChristoffelDeriv b p k i j l|
+          + |∑ m : Fin n, (MetricJet.jetChristoffel b p j m l * MetricJet.jetChristoffel b p i k m
+            - MetricJet.jetChristoffel b p k m l * MetricJet.jetChristoffel b p i j m)| :=
           abs_add_le _ _
-    _ ≤ (|Analysis.jetChristoffelDeriv b p j i k l|
-          + |Analysis.jetChristoffelDeriv b p k i j l|)
+    _ ≤ (|MetricJet.jetChristoffelDeriv b p j i k l|
+          + |MetricJet.jetChristoffelDeriv b p k i j l|)
           + (n : ℝ) *
             (2 * ((n : ℝ) * (K * (3 * C1)) *
               ((n : ℝ) * (K * (3 * C1))))) :=
@@ -207,5 +207,5 @@ theorem abs_jetRiemann_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
       rw [jetRiemannBound]
       ring
 
-end Analysis
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

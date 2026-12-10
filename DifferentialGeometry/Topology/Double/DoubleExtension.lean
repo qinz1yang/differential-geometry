@@ -12,9 +12,8 @@ public import DifferentialGeometry.Topology.VectorField.Transport
 noncomputable section
 open Set Function Manifold Topology TopologicalSpace Bundle
 open scoped ContDiff Topology Manifold
-open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry.VectorField
+namespace DifferentialGeometry.Topology.Double
 
 private theorem exists_doubleAtlas_chartSmoothness
     {M E H F G : Type} [TopologicalSpace M] [CompactSpace M] [T2Space M]
@@ -858,4 +857,4 @@ theorem exists_contMDiff_vectorField_extension_of_double
       mfderiv (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) seam q (W q) from hXval, hinv.inverse_apply_self]
     exact hWtan q hq0
 
-end DifferentialGeometry.Geometry.VectorField
+end DifferentialGeometry.Topology.Double

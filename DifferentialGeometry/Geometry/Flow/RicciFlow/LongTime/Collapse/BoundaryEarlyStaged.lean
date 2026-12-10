@@ -13,49 +13,47 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_boundaryEarlyChoices_staged (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : LocalChartFamilyTolerances)
+    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : Collapse.LocalChartFamilyTolerances)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)
-    (N : ℕ) (hN : supportCountBound + 1 ≤ N) (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
+    (N : ℕ) (hN : Collapse.supportCountBound + 1 ≤ N) (Rq : Collapse.LocalChartFamilyCollarScaleToleranceBounds) :
     ∃ E : BoundaryEarlyChoices K hK A hA, E.ϑ = ϑ ∧ E.c₃ = c₃ ∧ E.Pstar = Pstar ∧ E.N = N ∧
-      ∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
+      ∃ P : Collapse.LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
         E.toBoundaryEarlyParams = P.toBdryParams := by
   let Θ := bdryThresholds K hK A hA
   let RqB := Rq.withBdryCaps (ϑ 2) (hϑ 2)
   have ha₂ : 0 < Θ.a₂ := Θ.a₂_pos
   have h0 := Θ.chain
   obtain ⟨p1, rfl, h1a, h1γ, e1, h⟩ :=
-    c14_stage_circ t ha₂ (RqB.γ_pos t) h0
-  obtain ⟨p2, rfl, h2βc, h2γc, e2σ, e2Δ, h⟩ := exists_collar_parameter_refinement p1
+    Collapse.c14_stage_circ t ha₂ (RqB.γ_pos t) h0
+  obtain ⟨p2, rfl, h2βc, h2γc, e2σ, e2Δ, h⟩ := Collapse.exists_collar_parameter_refinement p1
     (fun g => min (RqB.βc g.toLocalChartFamilyCircleParameters)
-      (c14β₂Value RqB g / 3))
+      (Collapse.c14β₂Value RqB g / 3))
     (fun g => lt_min (RqB.βc_pos _)
-      (div_pos (c14β₂Value_pos _ g) zero_lt_three))
+      (div_pos (Collapse.c14β₂Value_pos _ g) zero_lt_three))
     (RqB.γc_pos p1) h
   have h2 : p2.βc ≤ min p2.β₀ (min (RqB.β₂ p2.toGc)
       (min (1 / 10000000) (p2.γT / 20))) / 3 :=
     h2βc.trans (min_le_right _ _)
   obtain ⟨p3, rfl, h3β₂, h3v, h⟩ :=
-    exists_exclusion_parameter_refinement p2 (RqB.β₂_pos p2.toGc) h
+    Collapse.exists_exclusion_parameter_refinement p2 (RqB.β₂_pos p2.toGc) h
   have h3βc : 3 * p3.βc ≤ p3.β₂ := by
     rw [h3v]
     linarith only [h2]
   obtain ⟨p4, rfl, h4Δ, e4τ, e4bc, h⟩ :=
-    c14_stage_scale p3 (RqB.Δ p3) h
-  obtain ⟨p5, rfl, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', e5a, e5b, h⟩ := c14_stage_edge p4
+    Collapse.c14_stage_scale p3 (RqB.Δ p3) h
+  obtain ⟨p5, rfl, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', e5a, e5b, h⟩ := Collapse.c14_stage_edge p4
     (RqB.σc_pos p4) (RqB.ε_pos p4)
     (RqB.μ_pos p4) (RqB.τ_pos p4)
     (RqB.s_pos p4) (RqB.b'_pos p4)
@@ -67,27 +65,27 @@ theorem exists_boundaryEarlyChoices_staged (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       exact ⟨a₀, b₁, ha₀, hb₁, fun σ hσpos hσa₂ hσthr hσa₀ =>
         hσ σ hσpos (hσa₂.trans_eq h1a) hσthr hσa₀⟩)
   obtain ⟨p6, rfl, h6Λ, e6w, h⟩ :=
-    c14_stage_lip p5 (RqB.Λ_pos p5) h
+    Collapse.c14_stage_lip p5 (RqB.Λ_pos p5) h
   obtain ⟨p7, rfl, h7w, e7bd, h⟩ :=
-    c14_stage_vol p6 (RqB.w_pos p6) h
+    Collapse.c14_stage_vol p6 (RqB.w_pos p6) h
   obtain ⟨p8, rfl, h8b, h⟩ :=
-    c14_stage_split p7 (RqB.b_pos p7) h
-  obtain ⟨p9, rfl, h9σs, h9vs, e9b, h⟩ := c14_stage_slim p8
+    Collapse.c14_stage_split p7 (RqB.b_pos p7) h
+  obtain ⟨p9, rfl, h9σs, h9vs, e9b, h⟩ := Collapse.c14_stage_slim p8
     (RqB.σs_pos p8) (RqB.vs_pos p8)
     h
-  obtain ⟨p10, rfl, h10ζ, h10β, h⟩ := c14_stage_beta p9
+  obtain ⟨p10, rfl, h10ζ, h10β, h⟩ := Collapse.c14_stage_beta p9
     (RqB.ζ_pos p9) (RqB.β₁_pos p9)
     h
   obtain ⟨p11, rfl, h11cap, e11r, e11d, e11z⟩ :=
-    c14_stage_zero_dep p10 (RqB.cap_pos p10) h
-  obtain ⟨P, rfl, h12T, h12e, -⟩ := c14_stage p11
+    Collapse.c14_stage_zero_dep p10 (RqB.cap_pos p10) h
+  obtain ⟨P, rfl, h12T, h12e, -⟩ := Collapse.c14_stage p11
     (RqB.T p11) (RqB.e_pos p11)
     (Q := fun _ _ => True) (fun _ _ _ _ _ _ => trivial)
   have hM : RqB.toStagedRequests.Meets P :=
     ⟨h1γ, h2γc, h2βc.trans (min_le_left _ _), h3β₂, h4Δ, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s',
       h6Λ, h7w, h8b, h9σs, h9vs, h10ζ, h10β, h11cap, h12T, h12e⟩
-  obtain ⟨hMR, hw2, hvs8⟩ := LocalChartFamilyCollarScaleToleranceBounds.meets_of_withBdryCaps hM
-  have hcap := boundaryVolumeCap_pos
+  obtain ⟨hMR, hw2, hvs8⟩ := Collapse.LocalChartFamilyCollarScaleToleranceBounds.meets_of_withBdryCaps hM
+  have hcap := Collapse.boundaryVolumeCap_pos
   have hϑ2 := hϑ 2
   refine ⟨{ toBoundaryEarlyParams := P.toBdryParams
             γ_pos := P.γ_pos
@@ -169,21 +167,21 @@ theorem exists_boundaryEarlyChoices_staged (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     by rw [P.β_two]; exact h3βc, rfl⟩
 
 theorem exists_bdry_staged_early_continuation (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : LocalChartFamilyTolerances)
+    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : Collapse.LocalChartFamilyTolerances)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)
-    (N : ℕ) (hN : supportCountBound + 1 ≤ N) (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
+    (N : ℕ) (hN : Collapse.supportCountBound + 1 ≤ N) (Rq : Collapse.LocalChartFamilyCollarScaleToleranceBounds) :
     ∃ E : BoundaryEarlyChoices K hK A hA, E.ϑ = ϑ ∧
-      (∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧
+      (∃ P : Collapse.LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧
         E.toBoundaryEarlyParams = P.toBdryParams) ∧
-      ∀ S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar,
+      ∀ S : Collapse.BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar,
       ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → ∀ᶠ n in atTop,
-        @BoundaryCollarCompletionWithOrientation (S.W n) (S.conn n) (S.g n) K A
-          (boundaryCounterexampleRatio S.δ₀ (n + 1)) (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ
+        @Collapse.BoundaryCollarCompletionWithOrientation (S.W n) (S.conn n) (S.g n) K A
+          (Collapse.boundaryCounterexampleRatio S.δ₀ (n + 1)) (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ
           E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ
           E.Λz βd εN := by
   obtain ⟨E, hϑE, -, -, -, P, hPt, hM, -, hEP⟩ :=
     exists_boundaryEarlyChoices_staged K hK A hA t ϑ hϑ c₃ hc₃ Pstar hP N hN Rq
   exact ⟨E, hϑE, ⟨P, hPt, hM, hEP⟩, fun S => bdry_early_continuation E S⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

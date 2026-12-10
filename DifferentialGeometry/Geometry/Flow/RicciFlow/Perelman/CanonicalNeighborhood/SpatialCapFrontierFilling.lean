@@ -13,20 +13,19 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {ι : Type*}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {ι : Type*}
     (alive : Finset ι) (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i))
     (level : ι → ℝ) (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
-    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : Geometry.Neck.CapCore U)
+    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore U)
     (hinside : range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior U)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
@@ -59,7 +58,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_f
         ⟨hj, hji⟩)
       exact ⟨j, hj', hx⟩
 
-variable [SigmaCompactSpace M] {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ} {y : M}
 
 theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scalar_lt
@@ -74,7 +73,7 @@ theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scal
     (witness : CanonicalWitness S D epsc C1 C2 y t)
     (cap : LocalCap S D epsc y t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j)))
@@ -87,7 +86,7 @@ theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scal
       frontier (W ∪ K) = ⋃ j ∈ alive, ⋃ (_ : j ≠ i),
         range (fun z : Sphere 2 => (neck j).map (z, level j)) ∧
       range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior (W ∪ K) := by
-  apply _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
+  apply _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
     alive point neck level hlevel hdisjoint i hi cap.coreModel
     (by
       rintro z ⟨v, rfl⟩
@@ -121,7 +120,7 @@ theorem CanonicalWitness.exists_neck_or_cap_filling_on_finite_spatial_neck_front
       witness.alternative = CanonicalAlternative.neck localNeck) ∨
     ∃ (cap : LocalCap S D epsc y t witness.domain.carrier)
       (depth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z),
+        10000 / Real.sqrt (S.scalar t y) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z),
       witness.alternative = CanonicalAlternative.cap cap depth ∧
       ∃ K : Set M, IsCompact K ∧ closure (interior K) = K ∧ K ⊆ interior cap.core.carrier ∧
         frontier K = range (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
@@ -205,7 +204,7 @@ theorem exists_connected_region_with_neck_alternatives_on_finite_spatial_neck_fr
             (witness j hj).domain.carrier)
           (depth : ∀ z ∈ cap.tube, 10000 / Real.sqrt
             (S.scalar t ((neck j).map ((neck j).center, level j))) ≤
-              Geometry.Metric.metricDistance (S.metric t) ((neck j).map ((neck j).center, level j)) z),
+              DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) ((neck j).map ((neck j).center, level j)) z),
           (witness j hj).alternative = CanonicalAlternative.cap cap depth) ∧
       ∀ j (hj : j ∈ remaining), ∃ localNeck : LocalNeck S D epsc
           ((neck j).map ((neck j).center, level j)) t (witness j (hremaining hj)).domain.carrier,
@@ -264,12 +263,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-  [SigmaCompactSpace M] {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+  [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ} {p y : M}
 
 theorem CanonicalWitness.scalar_le_mul_scalar_of_cap_on_spatial_neck_frontier
@@ -278,7 +276,7 @@ theorem CanonicalWitness.scalar_le_mul_scalar_of_cap_on_spatial_neck_frontier
     (q : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hy : nk.map (q, level) = y)
     (cap : LocalCap S D epsc y t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z)
     {W : Set M} (hcompact : IsCompact W)
     (hfront : frontier W ⊆ range (fun z : Sphere 2 => nk.map (z, level)))
     (anchor : M) (hanchor : anchor ∈ W) :
@@ -338,7 +336,7 @@ theorem CanonicalWitness.isCompact_closure_component_compl_of_cap_on_finite_spat
     (anchor : M) (hanchor : anchor ∈ W) (hscalar : C2 * S.scalar t anchor < S.scalar t y)
     (cap : LocalCap S D epsc y t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z)
     (x : M) (hincident : (closure (connectedComponentIn Wᶜ x) ∩
       range (fun z : Sphere 2 => (neck i).map (z, level i))).Nonempty) :
     IsCompact (closure (connectedComponentIn Wᶜ x)) := by

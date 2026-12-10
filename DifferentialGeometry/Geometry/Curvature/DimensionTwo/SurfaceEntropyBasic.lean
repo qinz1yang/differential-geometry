@@ -47,8 +47,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -97,15 +96,15 @@ omit [CompleteSpace E] in
 theorem integral_pullbackMetric_comp
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) (f : N → ℝ) :
     (∫ x, f (Phi x)
-      ∂(riemannianVolumeMeasure (I := I) (M := M) (Diffeomorph.pullbackMetric g Phi))) =
+      ∂(riemannianVolumeMeasure (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi))) =
       ∫ y, f y ∂(riemannianVolumeMeasure (I := I) (M := N) g) :=
-  (Geometry.Riemannian.VolumeComparison.measurePreserving_riemannianVolume_pullback g Phi).integral_comp
+  (DifferentialGeometry.Geometry.Comparison.Volume.measurePreserving_riemannianVolume_pullback g Phi).integral_comp
     Phi.toHomeomorph.measurableEmbedding f
 
 omit [CompleteSpace E] in
 theorem surfaceArea_pullbackMetric
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) :
-    surfaceArea (Diffeomorph.pullbackMetric g Phi) = surfaceArea g := by
+    surfaceArea (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi) = surfaceArea g := by
   have h := integral_pullbackMetric_comp g Phi (fun _ => (1 : ℝ))
   simpa only [integral_const, smul_eq_mul, mul_one, surfaceArea] using h
 

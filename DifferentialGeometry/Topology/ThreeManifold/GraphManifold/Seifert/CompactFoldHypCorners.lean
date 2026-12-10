@@ -25,9 +25,9 @@ open scoped ComplexConjugate ContDiff Topology
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 open DifferentialGeometry.Geometry.Hyperbolic (canonForm)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+
 
 def hypInnerRadial (p : ℕ) (a b τ ϖ : ℝ) : ℝ :=
   (1 - timeCutoff a b ϖ) * ϖ ^ p / 2 +
@@ -177,25 +177,25 @@ def psiOne (z : ℂ) : ℝ := discAngle (σ.rotOne z)
 def psiTwo (z : ℂ) : ℝ := discAngle (σ.rotTwo z)
 
 def angleCornerOne (a b β β' : ℝ) (z : ℂ) : ℝ :=
-  (1 - timeCutoff a b (hd σ 0 z)) * (σ.p₁ * psiOne σ z) +
-    timeCutoff a b (hd σ 0 z) * (lensSwitch σ β β' z * angleOneAtOne σ z +
+  (1 - timeCutoff a b (CompactFoldHypRadii.hd σ 0 z)) * (σ.p₁ * psiOne σ z) +
+    timeCutoff a b (CompactFoldHypRadii.hd σ 0 z) * (lensSwitch σ β β' z * angleOneAtOne σ z +
       (1 - lensSwitch σ β β' z) * angleTwoAtOne σ z)
 
 def cornerOne (a b β β' : ℝ) (z : ℂ) : ℂ :=
-  ((3 / 2 : ℝ) : ℂ) + (hypInnerRadial σ.p₁ a b (tauOne σ) (hd σ 0 z) : ℂ) *
+  ((3 / 2 : ℝ) : ℂ) + (hypInnerRadial σ.p₁ a b (CompactFoldHypRadii.tauOne σ) (CompactFoldHypRadii.hd σ 0 z) : ℂ) *
     exp ((angleCornerOne σ a b β β' z : ℂ) * I)
 
 def angleCornerTwo (a b β β' : ℝ) (z : ℂ) : ℝ :=
-  (1 - timeCutoff a b (hd σ 1 z)) * (σ.p₂ * psiTwo σ z) +
-    timeCutoff a b (hd σ 1 z) * ((1 - lensSwitch σ β β' z) * angleTwoAtTwo σ z +
+  (1 - timeCutoff a b (CompactFoldHypRadii.hd σ 1 z)) * (σ.p₂ * psiTwo σ z) +
+    timeCutoff a b (CompactFoldHypRadii.hd σ 1 z) * ((1 - lensSwitch σ β β' z) * angleTwoAtTwo σ z +
       lensSwitch σ β β' z * angleZeroAtTwo σ z)
 
 def cornerTwo (a b β β' : ℝ) (z : ℂ) : ℂ :=
-  ((-(3 / 2) : ℝ) : ℂ) + (hypInnerRadial σ.p₂ a b (tauTwo σ) (hd σ 1 z) : ℂ) *
+  ((-(3 / 2) : ℝ) : ℂ) + (hypInnerRadial σ.p₂ a b (CompactFoldHypRadii.tauTwo σ) (CompactFoldHypRadii.hd σ 1 z) : ℂ) *
     exp ((angleCornerTwo σ a b β β' z : ℂ) * I)
 
 def blendThree (w δ : ℝ) (z : ℂ) : ℝ :=
-  w * (2 * discAngle z / σ.θ₃ - 1) + w / δ * (canon σ 1 z - canon σ 0 z)
+  w * (2 * discAngle z / σ.θ₃ - 1) + w / δ * (CompactFoldHypRadii.canon σ 1 z - CompactFoldHypRadii.canon σ 0 z)
 
 def nuThree (w δ : ℝ) (z : ℂ) : ℝ := timeCutoff (-w) w (blendThree σ w δ z)
 
@@ -205,7 +205,7 @@ def angleCornerThree (a b w δ : ℝ) (z : ℂ) : ℝ :=
       nuThree σ w δ z * angleOneAtThree σ z)
 
 def cornerThree (a b w δ : ℝ) (z : ℂ) : ℂ :=
-  ((0 : ℝ) : ℂ) + (hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ : ℂ) *
+  ((0 : ℝ) : ℂ) + (hypOuterRadial σ.p₃ a b (CompactFoldHypRadii.tauThree σ) ‖z‖ : ℂ) *
     exp ((angleCornerThree σ a b w δ z : ℂ) * I)
 
 variable {σ}
@@ -217,32 +217,32 @@ include h
 
 theorem contDiffAt_rotOne {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ σ.rotOne z := by
   have e : σ.rotOne = fun u => -exp (-((σ.θ₃ : ℂ) * I)) * diskMoebius σ.vertexOne u :=
-    funext (rotOne_eq_mul_mob h)
+    funext (CompactFoldHypShape.rotOne_eq_mul_mob h)
   rw [e]
   exact contDiffAt_const.mul (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero
-    (norm_vertexOne_lt_one h) hz))
+    (CompactFoldHypShape.norm_vertexOne_lt_one h) hz))
 
 theorem normSq_rotTwo_lt_one {z : ℂ} (hz : ‖z‖ < 1) : normSq (σ.rotTwo z) < 1 :=
-  Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_rotTwo_lt_one h hz)
+  Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (CompactFoldHypShape.norm_rotTwo_lt_one h hz)
 
 theorem normSq_rotOne_lt_one {z : ℂ} (hz : ‖z‖ < 1) : normSq (σ.rotOne z) < 1 :=
-  Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_rotOne_lt_one h hz)
+  Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (CompactFoldHypShape.norm_rotOne_lt_one h hz)
 
 theorem lensCoord_eq_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
     lensCoord σ z = -(2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im /
       (1 - normSq (σ.rotOne z))) := by
-  have e := exp_neg_mul_rotOne h hz
+  have e := CompactFoldHypShape.exp_neg_mul_rotOne h hz
   have hn : normSq (σ.rotOne z) = normSq (diskMoebius (σ.sphTOneTwo : ℂ) (σ.rotTwo z)) := by
     rw [← normSq_neg (diskMoebius _ _), ← e, map_mul, Complex.normSq_eq_norm_sq (exp _),
       show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
       _root_.Complex.norm_exp_ofReal_mul_I]
     ring
-  rw [lensCoord, hn, e, neg_im, ← Complex.im_diskMoebius_div_one_sub_normSq (sideOneTwo_pos h) (sideOneTwo_lt_one h)
-    (norm_rotTwo_lt_one h hz)]
+  rw [lensCoord, hn, e, neg_im, ← Complex.im_diskMoebius_div_one_sub_normSq (CompactFoldHypShape.sideOneTwo_pos h) (CompactFoldHypShape.sideOneTwo_lt_one h)
+    (CompactFoldHypShape.norm_rotTwo_lt_one h hz)]
   ring
 
 theorem contDiffAt_lensCoord {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ (lensCoord σ) z := by
-  have hr := contDiffAt_rotTwo h hz
+  have hr := CompactFoldHypBridges.contDiffAt_rotTwo h hz
   have hd : 1 - normSq (σ.rotTwo z) ≠ 0 := by linarith [normSq_rotTwo_lt_one h hz]
   exact (contDiffAt_const.mul (imCLM.contDiff.contDiffAt.comp z hr)).div
     (contDiffAt_const.sub (Complex.contDiffAt_normSq_comp hr)) hd
@@ -250,7 +250,7 @@ theorem contDiffAt_lensCoord {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ (
 theorem hasDerivAt_lensCoord_hcircOne {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt (fun t => lensCoord σ (hcirc σ.vertexOne z t))
       (-(2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re / (1 - normSq (σ.rotOne z)))) 0 := by
-  have hv1 := norm_vertexOne_lt_one h
+  have hv1 := CompactFoldHypShape.norm_vertexOne_lt_one h
   have e : (fun t => lensCoord σ (hcirc σ.vertexOne z t)) = fun t : ℝ =>
       -(2 * (exp (-((σ.θ₁ : ℂ) * I)) * (σ.rotOne z * exp ((t : ℂ) * I))).im /
         (1 - normSq (σ.rotOne z))) := by
@@ -311,113 +311,113 @@ theorem contDiffAt_psiOne {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖σ.rotOne z
 
 theorem contDiffAt_psiTwo {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     ContDiffAt ℝ ∞ (psiTwo σ) z :=
-  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp (contDiffAt_rotTwo h hz) hψ
+  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp (CompactFoldHypBridges.contDiffAt_rotTwo h hz) hψ
 
-theorem contDiffAt_modOne {z : ℂ} (hz : ‖z‖ < 1) (hne : hd σ 0 z ≠ 0) :
-    ContDiffAt ℝ ∞ (modOne σ) z :=
-  contDiffAt_const.add (contDiffAt_const.mul (contDiffAt_canon h 0 hz hne))
+theorem contDiffAt_modOne {z : ℂ} (hz : ‖z‖ < 1) (hne : CompactFoldHypRadii.hd σ 0 z ≠ 0) :
+    ContDiffAt ℝ ∞ (CompactFoldHypBridges.modOne σ) z :=
+  contDiffAt_const.add (contDiffAt_const.mul (CompactFoldHypBridges.contDiffAt_canon h 0 hz hne))
 
-theorem contDiffAt_modTwo {z : ℂ} (hz : ‖z‖ < 1) (hne : hd σ 1 z ≠ 0) :
-    ContDiffAt ℝ ∞ (modTwo σ) z :=
-  contDiffAt_const.add (contDiffAt_const.mul (contDiffAt_canon h 1 hz hne))
+theorem contDiffAt_modTwo {z : ℂ} (hz : ‖z‖ < 1) (hne : CompactFoldHypRadii.hd σ 1 z ≠ 0) :
+    ContDiffAt ℝ ∞ (CompactFoldHypBridges.modTwo σ) z :=
+  contDiffAt_const.add (contDiffAt_const.mul (CompactFoldHypBridges.contDiffAt_canon h 1 hz hne))
 
-theorem contDiffAt_modThree {z : ℂ} (hz : ‖z‖ < 1) (hne : hd σ 2 z ≠ 0) :
-    ContDiffAt ℝ ∞ (modThree σ) z :=
-  contDiffAt_const.sub (contDiffAt_const.mul (contDiffAt_canon h 2 hz hne))
+theorem contDiffAt_modThree {z : ℂ} (hz : ‖z‖ < 1) (hne : CompactFoldHypRadii.hd σ 2 z ≠ 0) :
+    ContDiffAt ℝ ∞ (CompactFoldHypBridges.modThree σ) z :=
+  contDiffAt_const.sub (contDiffAt_const.mul (CompactFoldHypBridges.contDiffAt_canon h 2 hz hne))
 
-theorem contDiffAt_angleOneAtOne {z : ℂ} (hz : z ∈ domOneThree σ)
-    (hpos : 0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2)) :
+theorem contDiffAt_angleOneAtOne {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domOneThree σ)
+    (hpos : 0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ (angleOneAtOne σ) z := by
-  have hz1 := norm_lt_one_of_domOneThree hz
-  have hb := contDiffAt_bridgeOne h hz
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz
+  have hb := CompactFoldHypBridges.contDiffAt_bridgeOne h hz
   exact ConeShape.contDiffAt_halfArg_comp
-    (contDiffAt_modOne h hz1 (hd_ne_zero_of_domOneThree h hz).2)
+    (contDiffAt_modOne h hz1 (CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz).2)
     ((reCLM.contDiff.contDiffAt.comp z hb).sub contDiffAt_const)
     (imCLM.contDiff.contDiffAt.comp z hb) hpos
 
-theorem contDiffAt_angleTwoAtOne {z : ℂ} (hz : z ∈ domOneTwo σ)
-    (hpos : 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2)) :
+theorem contDiffAt_angleTwoAtOne {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domOneTwo σ)
+    (hpos : 0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ (angleTwoAtOne σ) z := by
-  have hz1 := norm_lt_one_of_domOneTwo hz
-  have hb := contDiffAt_bridgeTwo h hz
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz
+  have hb := CompactFoldHypBridges.contDiffAt_bridgeTwo h hz
   exact ConeShape.contDiffAt_negHalfArg_comp
-    (contDiffAt_modOne h hz1 (hd_ne_zero_of_domOneTwo h hz).2)
+    (contDiffAt_modOne h hz1 (CompactFoldHypBridges.hd_ne_zero_of_domOneTwo h hz).2)
     ((reCLM.contDiff.contDiffAt.comp z hb).sub contDiffAt_const)
     (imCLM.contDiff.contDiffAt.comp z hb) hpos
 
-theorem contDiffAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ domOneTwo σ)
-    (hpos : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2)) :
+theorem contDiffAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domOneTwo σ)
+    (hpos : 0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ (angleTwoAtTwo σ) z := by
-  have hz1 := norm_lt_one_of_domOneTwo hz
-  have hb := contDiffAt_bridgeTwo h hz
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz
+  have hb := CompactFoldHypBridges.contDiffAt_bridgeTwo h hz
   exact ConeShape.contDiffAt_halfArg_comp
-    (contDiffAt_modTwo h hz1 (hd_ne_zero_of_domOneTwo h hz).1)
+    (contDiffAt_modTwo h hz1 (CompactFoldHypBridges.hd_ne_zero_of_domOneTwo h hz).1)
     ((reCLM.contDiff.contDiffAt.comp z hb).add contDiffAt_const)
     (imCLM.contDiff.contDiffAt.comp z hb) hpos
 
-theorem contDiffAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ domZeroThree σ)
-    (hpos : 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2)) :
+theorem contDiffAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domZeroThree σ)
+    (hpos : 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ (angleZeroAtTwo σ) z := by
-  have hz1 := norm_lt_one_of_domZeroThree hz
-  have hb := contDiffAt_bridgeZero h hz
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domZeroThree hz
+  have hb := CompactFoldHypBridges.contDiffAt_bridgeZero h hz
   exact ConeShape.contDiffAt_negHalfArg_comp
-    (contDiffAt_modTwo h hz1 (hd_ne_zero_of_domZeroThree h hz).2)
+    (contDiffAt_modTwo h hz1 (CompactFoldHypBridges.hd_ne_zero_of_domZeroThree h hz).2)
     ((reCLM.contDiff.contDiffAt.comp z hb).add contDiffAt_const)
     (imCLM.contDiff.contDiffAt.comp z hb) hpos
 
-theorem contDiffAt_angleOneAtThree {z : ℂ} (hz : z ∈ domOneThree σ)
-    (hpos : 0 < modThree σ z + (bridgeOne σ z).re) :
+theorem contDiffAt_angleOneAtThree {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domOneThree σ)
+    (hpos : 0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re) :
     ContDiffAt ℝ ∞ (angleOneAtThree σ) z := by
-  have hz1 := norm_lt_one_of_domOneThree hz
-  have hb := contDiffAt_bridgeOne h hz
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz
+  have hb := CompactFoldHypBridges.contDiffAt_bridgeOne h hz
   exact ConeShape.contDiffAt_halfArg_comp
-    (contDiffAt_modThree h hz1 (hd_ne_zero_of_domOneThree h hz).1)
+    (contDiffAt_modThree h hz1 (CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz).1)
     (reCLM.contDiff.contDiffAt.comp z hb) (imCLM.contDiff.contDiffAt.comp z hb) hpos
 
-theorem contDiffAt_angleZeroAtThree {z : ℂ} (hz : z ∈ domZeroThree σ)
-    (hpos : 0 < modThree σ z - (bridgeZero σ z).re) :
+theorem contDiffAt_angleZeroAtThree {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domZeroThree σ)
+    (hpos : 0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re) :
     ContDiffAt ℝ ∞ (angleZeroAtThree σ) z := by
-  have hz1 := norm_lt_one_of_domZeroThree hz
-  have hb := contDiffAt_bridgeZero h hz
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domZeroThree hz
+  have hb := CompactFoldHypBridges.contDiffAt_bridgeZero h hz
   exact ConeShape.contDiffAt_negHalfArg_comp
-    (contDiffAt_modThree h hz1 (hd_ne_zero_of_domZeroThree h hz).1)
+    (contDiffAt_modThree h hz1 (CompactFoldHypBridges.hd_ne_zero_of_domZeroThree h hz).1)
     (reCLM.contDiff.contDiffAt.comp z hb) (imCLM.contDiff.contDiffAt.comp z hb) hpos
 
 omit h in
 theorem one_le_p₁ : 1 ≤ σ.p₁ := le_trans (by norm_num) σ.two_le_p₁
 
 theorem hd_hcirc (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (t : ℝ) :
-    hd σ j (hcirc (vtx σ j) z t) = hd σ j z := by
+    CompactFoldHypRadii.hd σ j (hcirc (vtx σ j) z t) = CompactFoldHypRadii.hd σ j z := by
   rw [hd_eq, hd_eq, norm_mob_hcirc (norm_vtx_lt_one h j) hz]
 
-theorem contDiffAt_angleCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ domOneThree σ)
-    (hz2 : z ∈ domOneTwo σ) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
-    (hpos1 : 0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2))
-    (hpos2 : 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2)) :
+theorem contDiffAt_angleCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ)
+    (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
+    (hpos1 : 0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2))
+    (hpos2 : 0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ (angleCornerOne σ a b β β') z := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b (hd σ 0 u)) z :=
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b (CompactFoldHypRadii.hd σ 0 u)) z :=
     (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
-      (contDiffAt_hd h 0 hz (hd_ne_zero_of_domOneThree h hz1).2)
+      (CompactFoldHypBridges.contDiffAt_hd h 0 hz (CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz1).2)
   have hs : ContDiffAt ℝ ∞ (lensSwitch σ β β') z :=
     (Analysis.Parabolic.Energy.contDiff_timeCutoff β β').contDiffAt.comp z (contDiffAt_lensCoord h hz)
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.mul (contDiffAt_psiOne h hz hψ))).add
     (hτ.mul ((hs.mul (contDiffAt_angleOneAtOne h hz1 hpos1)).add
       ((contDiffAt_const.sub hs).mul (contDiffAt_angleTwoAtOne h hz2 hpos2))))
 
-theorem contDiffAt_cornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ domOneThree σ)
-    (hz2 : z ∈ domOneTwo σ) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
-    (hpos1 : 0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2))
-    (hpos2 : 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2)) :
+theorem contDiffAt_cornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ)
+    (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
+    (hpos1 : 0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2))
+    (hpos2 : 0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ (cornerOne σ a b β β') z := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hdc := contDiffAt_hd h 0 hz (hd_ne_zero_of_domOneThree h hz1).2
-  have hD : 1 - hd σ 0 z * tauOne σ ≠ 0 := by
-    have := hd_lt_one h 0 hz
-    have := hd_nonneg (σ := σ) 0 z
-    have := tauOne_lt_one (σ := σ)
-    nlinarith [tauOne_pos h]
-  have hS : ContDiffAt ℝ ∞ (fun u => hypInnerRadial σ.p₁ a b (tauOne σ) (hd σ 0 u)) z :=
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hdc := CompactFoldHypBridges.contDiffAt_hd h 0 hz (CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz1).2
+  have hD : 1 - CompactFoldHypRadii.hd σ 0 z * CompactFoldHypRadii.tauOne σ ≠ 0 := by
+    have := CompactFoldHypRadii.hd_lt_one h 0 hz
+    have := CompactFoldHypRadii.hd_nonneg (σ := σ) 0 z
+    have := CompactFoldHypRadii.tauOne_lt_one (σ := σ)
+    nlinarith [CompactFoldHypRadii.tauOne_pos h]
+  have hS : ContDiffAt ℝ ∞ (fun u => hypInnerRadial σ.p₁ a b (CompactFoldHypRadii.tauOne σ) (CompactFoldHypRadii.hd σ 0 u)) z :=
     (contDiffAt_hypInnerRadial σ.p₁ a b hD).comp z hdc
   have hΘ := contDiffAt_angleCornerOne h a b β β' hz1 hz2 hψ hpos1 hpos2
   have hof : ContDiff ℝ ∞ (fun t : ℝ => (t : ℂ)) := ofRealCLM.contDiff
@@ -425,19 +425,19 @@ theorem contDiffAt_cornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ domOneThr
     (((hof.contDiffAt.comp z hΘ).mul contDiffAt_const).cexp))
 
 theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z : ℂ}
-    (hz1 : z ∈ domOneThree σ) (hz2 : z ∈ domOneTwo σ)
+    (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ) (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (hψ' : 0 < ‖exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z‖ +
       (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re)
-    (hpos1 : 0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2))
-    (hpos2 : 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2))
+    (hpos1 : 0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2))
+    (hpos2 : 0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2))
     (hord : angleOneAtOne σ z ≤ angleTwoAtOne σ z)
     (hlam : 0 ≤ (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re ∨ β' < lensCoord σ z ∨
       lensCoord σ z < β) :
     ∃ D : ℝ, 0 < D ∧
       HasDerivAt (fun t => angleCornerOne σ a b β β' (hcirc σ.vertexOne z t)) D 0 := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hv1 := norm_vertexOne_lt_one h
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hv1 := CompactFoldHypShape.norm_vertexOne_lt_one h
   obtain ⟨d₁, hd₁, h₁⟩ := exists_hasDerivAt_angleOneAtOne h hz1 hpos1 hψ
   obtain ⟨d₂, hd₂, h₂⟩ := exists_hasDerivAt_angleTwoAtOne h hz2 hpos2 hψ'
   have hψd := hasDerivAt_psiOne_hcirc h hz hψ
@@ -457,7 +457,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
       linarith
     · exact Or.inr (Or.inl hl)
     · exact Or.inr (Or.inr hl)
-  set τ₀ := timeCutoff a b (hd σ 0 z) with hτ₀
+  set τ₀ := timeCutoff a b (CompactFoldHypRadii.hd σ 0 z) with hτ₀
   have hΘγ : HasDerivAt (fun t => angleCornerOne σ a b β β' (hcirc σ.vertexOne z t))
       ((1 - τ₀) * (σ.p₁ * 1) + τ₀ * ((sw' * angleOneAtOne σ z + lensSwitch σ β β' z * d₁) +
         ((0 - sw') * angleTwoAtOne σ z + (1 - lensSwitch σ β β' z) * d₂))) 0 := by
@@ -471,7 +471,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
           ((fun _ => (1 : ℝ)) - fun t => lensSwitch σ β β' (hcirc σ.vertexOne z t)) *
           (fun t => angleTwoAtOne σ (hcirc σ.vertexOne z t))) := by
       funext t
-      have : hd σ 0 (hcirc σ.vertexOne z t) = hd σ 0 z := hd_hcirc h 0 hz t
+      have : CompactFoldHypRadii.hd σ 0 (hcirc σ.vertexOne z t) = CompactFoldHypRadii.hd σ 0 z := hd_hcirc h 0 hz t
       simp only [angleCornerOne, Pi.add_apply, Pi.mul_apply, Pi.sub_apply, this, hτ₀]
     rw [e]
     convert hh using 1
@@ -504,59 +504,59 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
   exact ⟨_, hD, hΘγ⟩
 
 theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
-    (hz1 : z ∈ domOneThree σ) (hz2 : z ∈ domOneTwo σ)
+    (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ) (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (hψ' : 0 < ‖exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z‖ +
       (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re)
-    (hpos1 : 0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2))
-    (hpos2 : 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2))
+    (hpos1 : 0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2))
+    (hpos2 : 0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2))
     (hord : angleOneAtOne σ z ≤ angleTwoAtOne σ z)
     (hlam : 0 ≤ (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re ∨ β' < lensCoord σ z ∨
       lensCoord σ z < β) :
     0 < (fderiv ℝ (cornerOne σ a b β β') z).det := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hv1 := norm_vertexOne_lt_one h
-  have hne := (hd_ne_zero_of_domOneThree h hz1).2
-  have hd0 : 0 < hd σ 0 z := lt_of_le_of_ne (hd_nonneg 0 z) (Ne.symm hne)
-  have hd1 := hd_lt_one h 0 hz
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hv1 := CompactFoldHypShape.norm_vertexOne_lt_one h
+  have hne := (CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz1).2
+  have hd0 : 0 < CompactFoldHypRadii.hd σ 0 z := lt_of_le_of_ne (CompactFoldHypRadii.hd_nonneg 0 z) (Ne.symm hne)
+  have hd1 := CompactFoldHypRadii.hd_lt_one h 0 hz
   obtain ⟨S', hS', hSd⟩ := exists_hasDerivAt_hypInnerRadial (one_le_p₁ (σ := σ)) hab
-    (tauOne_pos h) tauOne_lt_one hd0 hd1
+    (CompactFoldHypRadii.tauOne_pos h) CompactFoldHypRadii.tauOne_lt_one hd0 hd1
   obtain ⟨D, hD, hΘγ⟩ := exists_hasDerivAt_angleCornerOne h (a := a) (b := b) hβ hz1 hz2
     hψ hψ' hpos1 hpos2 hord hlam
-  have hρ : DifferentiableAt ℝ (hd σ 0) z :=
-    (contDiffAt_hd h 0 hz hne).differentiableAt (by simp)
+  have hρ : DifferentiableAt ℝ (CompactFoldHypRadii.hd σ 0) z :=
+    (CompactFoldHypBridges.contDiffAt_hd h 0 hz hne).differentiableAt (by simp)
   have hΘd : DifferentiableAt ℝ (angleCornerOne σ a b β β') z :=
     (contDiffAt_angleCornerOne h a b β β' hz1 hz2 hψ hpos1 hpos2).differentiableAt (by simp)
-  have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), hd σ 0 (hcirc σ.vertexOne z t) = hd σ 0 z :=
+  have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), CompactFoldHypRadii.hd σ 0 (hcirc σ.vertexOne z t) = CompactFoldHypRadii.hd σ 0 z :=
     Eventually.of_forall fun t => hd_hcirc h 0 hz t
   have hm0 : diskMoebius σ.vertexOne z ≠ 0 := norm_ne_zero_iff.1 hne
-  have hρN : HasDerivAt (fun t : ℝ => hd σ 0 (z + t * hrad σ.vertexOne z)) (hd σ 0 z) 0 :=
+  have hρN : HasDerivAt (fun t : ℝ => CompactFoldHypRadii.hd σ 0 (z + t * hrad σ.vertexOne z)) (CompactFoldHypRadii.hd σ 0 z) 0 :=
     hasDerivAt_norm_mob_hrad hv1 hz hm0
   have key := Analysis.det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
-    (S := hypInnerRadial σ.p₁ a b (tauOne σ)) (ρ := hd σ 0)
+    (S := hypInnerRadial σ.p₁ a b (CompactFoldHypRadii.tauOne σ)) (ρ := CompactFoldHypRadii.hd σ 0)
     (Θ := angleCornerOne σ a b β β') (N := hrad σ.vertexOne z) hSd hρ hΘd
     (hasDerivAt_hcirc hv1 hz) (hcirc_zero hv1 hz) hργ hΘγ hρN (HasDerivAt.comp_ray hΘd)
   rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexOne z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv1 hz hm0)
     positivity
-  have hS0 := hypInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (tauOne_pos h) tauOne_lt_one
+  have hS0 := hypInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (CompactFoldHypRadii.tauOne_pos h) CompactFoldHypRadii.tauOne_lt_one
     hd0 hd1
   exact Real.pos_of_mul_eq_pos hN key (by positivity)
 
-theorem norm_rotOne_eq_hd (z : ℂ) : ‖σ.rotOne z‖ = hd σ 0 z := norm_rotOne h z
+theorem norm_rotOne_eq_hd (z : ℂ) : ‖σ.rotOne z‖ = CompactFoldHypRadii.hd σ 0 z := CompactFoldHypShape.norm_rotOne h z
 
 theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
-    (hd : hd σ 0 z ≤ a) (hψ : z = σ.vertexOne ∨ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
+    (hd : CompactFoldHypRadii.hd σ 0 z ≤ a) (hψ : z = σ.vertexOne ∨ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     cornerOne σ a b β β' z = 3 / 2 + σ.rotOne z ^ σ.p₁ / 2 := by
-  have hτ : timeCutoff a b (HypFold.hd σ 0 z) = 0 := timeCutoff_eq_zero_of_le hab hd
+  have hτ : timeCutoff a b (CompactFoldHypRadii.hd σ 0 z) = 0 := timeCutoff_eq_zero_of_le hab hd
   rcases hψ with hz | hz
   · subst hz
     have hp := one_le_p₁ (σ := σ)
-    have h0 : HypFold.hd σ 0 σ.vertexOne = 0 := by
+    have h0 : CompactFoldHypRadii.hd σ 0 σ.vertexOne = 0 := by
       change ‖diskMoebius σ.vertexOne σ.vertexOne‖ = 0
       rw [Complex.diskMoebius_self, norm_zero]
-    have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, Complex.diskMoebius_self, mul_zero]
+    have hr : σ.rotOne σ.vertexOne = 0 := by rw [CompactFoldHypShape.rotOne_eq_mul_mob h, Complex.diskMoebius_self, mul_zero]
     rw [cornerOne, hypInnerRadial, h0, timeCutoff_eq_zero_of_le hab ha, hr]
     simp [zero_pow (by omega : σ.p₁ ≠ 0)]
   · rw [cornerOne, angleCornerOne, hypInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow hz, norm_rotOne_eq_hd h, psiOne]
@@ -566,32 +566,32 @@ theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
 
 omit h in
 theorem modOne_eq_radial (z : ℂ) :
-    modOne σ z = 3 / 2 + compactProfileSlope * canonForm (tauOne σ) (HypFold.hd σ 0 z) := rfl
+    CompactFoldHypBridges.modOne σ z = 3 / 2 + compactProfileSlope * canonForm (CompactFoldHypRadii.tauOne σ) (CompactFoldHypRadii.hd σ 0 z) := rfl
 
 theorem cornerOne_eq_bridgeOne {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
-    (hz1 : z ∈ domOneThree σ) (hpos1 : 0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2))
-    (hd : b ≤ hd σ 0 z) (hs : β' ≤ lensCoord σ z) :
-    cornerOne σ a b β β' z = bridgeOne σ z := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hS : 0 < modOne σ z := by linarith [(modOne_mem h hz).1]
-  have hn : ‖bridgeOne σ z - ((3 / 2 : ℝ) : ℂ)‖ = modOne σ z := by
+    (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ) (hpos1 : 0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2))
+    (hd : b ≤ CompactFoldHypRadii.hd σ 0 z) (hs : β' ≤ lensCoord σ z) :
+    cornerOne σ a b β β' z = CompactFoldHypBridges.bridgeOne σ z := by
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hS : 0 < CompactFoldHypBridges.modOne σ z := by linarith [(CompactFoldHypBridges.modOne_mem h hz).1]
+  have hn : ‖CompactFoldHypBridges.bridgeOne σ z - ((3 / 2 : ℝ) : ℂ)‖ = CompactFoldHypBridges.modOne σ z := by
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]
-    exact (norm_bridgeOne h hz1).2
+    exact (CompactFoldHypBridges.norm_bridgeOne h hz1).2
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hpos1]
   rw [cornerOne, angleCornerOne, hypInnerRadial, timeCutoff_eq_one_of_le hab hd, lensSwitch,
     timeCutoff_eq_one_of_le hβ hs, modOne_eq_radial, angleOneAtOne, modOne_eq_radial]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, zero_div]
 
 theorem cornerOne_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
-    (hz2 : z ∈ domOneTwo σ) (hpos2 : 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2))
-    (hd : b ≤ hd σ 0 z) (hs : lensCoord σ z ≤ β) :
-    cornerOne σ a b β β' z = bridgeTwo σ z := by
-  have hz := norm_lt_one_of_domOneTwo hz2
-  have hS : 0 < modOne σ z := by linarith [(modOne_mem h hz).1]
-  have hn : ‖bridgeTwo σ z - ((3 / 2 : ℝ) : ℂ)‖ = modOne σ z := by
+    (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ) (hpos2 : 0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2))
+    (hd : b ≤ CompactFoldHypRadii.hd σ 0 z) (hs : lensCoord σ z ≤ β) :
+    cornerOne σ a b β β' z = CompactFoldHypBridges.bridgeTwo σ z := by
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz2
+  have hS : 0 < CompactFoldHypBridges.modOne σ z := by linarith [(CompactFoldHypBridges.modOne_mem h hz).1]
+  have hn : ‖CompactFoldHypBridges.bridgeTwo σ z - ((3 / 2 : ℝ) : ℂ)‖ = CompactFoldHypBridges.modOne σ z := by
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]
-    exact (norm_bridgeTwo h hz2).1
-  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hpos2]
+    exact (CompactFoldHypBridges.norm_bridgeTwo h hz2).1
+  conv_rhs => rw [DifferentialGeometry.Analysis.Complex.polar_of_norm_sub_negHalfArg hS hn hpos2]
   rw [cornerOne, angleCornerOne, hypInnerRadial, timeCutoff_eq_one_of_le hab hd, lensSwitch,
     timeCutoff_eq_zero_of_le hβ hs, modOne_eq_radial, angleTwoAtOne, modOne_eq_radial]
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, zero_div]
@@ -599,15 +599,15 @@ theorem cornerOne_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
 omit h in
 theorem one_le_p₂ : 1 ≤ σ.p₂ := le_trans (by norm_num) σ.two_le_p₂
 
-theorem contDiffAt_angleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ domOneTwo σ)
-    (hz0 : z ∈ domZeroThree σ)
-    (hpos2 : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2))
-    (hpos0 : 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2)) :
+theorem contDiffAt_angleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ)
+    (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ)
+    (hpos2 : 0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2))
+    (hpos0 : 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ (angleCornerTwo σ a b β β') z := by
-  have hz := norm_lt_one_of_domOneTwo hz2
-  have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b (hd σ 1 u)) z :=
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz2
+  have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b (CompactFoldHypRadii.hd σ 1 u)) z :=
     (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
-      (contDiffAt_hd h 1 hz (hd_ne_zero_of_domOneTwo h hz2).1)
+      (CompactFoldHypBridges.contDiffAt_hd h 1 hz (CompactFoldHypBridges.hd_ne_zero_of_domOneTwo h hz2).1)
   have hs : ContDiffAt ℝ ∞ (lensSwitch σ β β') z :=
     (Analysis.Parabolic.Energy.contDiff_timeCutoff β β').contDiffAt.comp z (contDiffAt_lensCoord h hz)
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.mul
@@ -615,19 +615,19 @@ theorem contDiffAt_angleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ domO
     (hτ.mul (((contDiffAt_const.sub hs).mul (contDiffAt_angleTwoAtTwo h hz2 hpos2)).add
       (hs.mul (contDiffAt_angleZeroAtTwo h hz0 hpos0))))
 
-theorem contDiffAt_cornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ domOneTwo σ)
-    (hz0 : z ∈ domZeroThree σ)
-    (hpos2 : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2))
-    (hpos0 : 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2)) :
+theorem contDiffAt_cornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ)
+    (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ)
+    (hpos2 : 0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2))
+    (hpos0 : 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ (cornerTwo σ a b β β') z := by
-  have hz := norm_lt_one_of_domOneTwo hz2
-  have hdc := contDiffAt_hd h 1 hz (hd_ne_zero_of_domOneTwo h hz2).1
-  have hD : 1 - hd σ 1 z * tauTwo σ ≠ 0 := by
-    have := hd_lt_one h 1 hz
-    have := hd_nonneg (σ := σ) 1 z
-    have := tauTwo_lt_one (σ := σ)
-    nlinarith [tauTwo_pos h]
-  have hS : ContDiffAt ℝ ∞ (fun u => hypInnerRadial σ.p₂ a b (tauTwo σ) (hd σ 1 u)) z :=
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz2
+  have hdc := CompactFoldHypBridges.contDiffAt_hd h 1 hz (CompactFoldHypBridges.hd_ne_zero_of_domOneTwo h hz2).1
+  have hD : 1 - CompactFoldHypRadii.hd σ 1 z * CompactFoldHypRadii.tauTwo σ ≠ 0 := by
+    have := CompactFoldHypRadii.hd_lt_one h 1 hz
+    have := CompactFoldHypRadii.hd_nonneg (σ := σ) 1 z
+    have := CompactFoldHypRadii.tauTwo_lt_one (σ := σ)
+    nlinarith [CompactFoldHypRadii.tauTwo_pos h]
+  have hS : ContDiffAt ℝ ∞ (fun u => hypInnerRadial σ.p₂ a b (CompactFoldHypRadii.tauTwo σ) (CompactFoldHypRadii.hd σ 1 u)) z :=
     (contDiffAt_hypInnerRadial σ.p₂ a b hD).comp z hdc
   have hΘ := contDiffAt_angleCornerTwo h a b β β' hz2 hz0 hpos2 hpos0
   have hof : ContDiff ℝ ∞ (fun t : ℝ => (t : ℂ)) := ofRealCLM.contDiff
@@ -635,17 +635,17 @@ theorem contDiffAt_cornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ domOneTwo
     (((hof.contDiffAt.comp z hΘ).mul contDiffAt_const).cexp))
 
 theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z : ℂ}
-    (hz2 : z ∈ domOneTwo σ) (hz0 : z ∈ domZeroThree σ)
+    (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ) (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ)
     (hψ' : 0 < ‖exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z‖ +
       (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).re)
-    (hpos2 : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2))
-    (hpos0 : 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2))
+    (hpos2 : 0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2))
+    (hpos0 : 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2))
     (hord : angleTwoAtTwo σ z ≤ angleZeroAtTwo σ z)
     (hlam : 0 ≤ (σ.rotTwo z).re ∨ β' < lensCoord σ z ∨ lensCoord σ z < β) :
     ∃ D : ℝ, 0 < D ∧
       HasDerivAt (fun t => angleCornerTwo σ a b β β' (hcirc σ.vertexTwo z t)) D 0 := by
-  have hz := norm_lt_one_of_domOneTwo hz2
-  have hv2 := norm_vertexTwo_lt_one h
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz2
+  have hv2 := CompactFoldHypShape.norm_vertexTwo_lt_one h
   obtain ⟨d₂, hd₂, h₂⟩ := exists_hasDerivAt_angleTwoAtTwo h hz2 hpos2
   obtain ⟨d₀, hd₀, h₀⟩ := exists_hasDerivAt_angleZeroAtTwo h hz0 hpos0 hψ'
   have hψd := hasDerivAt_psiTwo_hcirc h hz hz2.2.2.1
@@ -662,7 +662,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
     · exact Or.inl (div_nonneg (by linarith) hden.le)
     · exact Or.inr (Or.inl hl)
     · exact Or.inr (Or.inr hl)
-  set τ₀ := timeCutoff a b (hd σ 1 z) with hτ₀
+  set τ₀ := timeCutoff a b (CompactFoldHypRadii.hd σ 1 z) with hτ₀
   have hΘγ : HasDerivAt (fun t => angleCornerTwo σ a b β β' (hcirc σ.vertexTwo z t))
       ((1 - τ₀) * (σ.p₂ * 1) + τ₀ * (((0 - sw') * angleTwoAtTwo σ z +
         (1 - lensSwitch σ β β' z) * d₂) + (sw' * angleZeroAtTwo σ z +
@@ -678,7 +678,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
           (fun t => lensSwitch σ β β' (hcirc σ.vertexTwo z t)) *
           (fun t => angleZeroAtTwo σ (hcirc σ.vertexTwo z t))) := by
       funext t
-      have : hd σ 1 (hcirc σ.vertexTwo z t) = hd σ 1 z := hd_hcirc h 1 hz t
+      have : CompactFoldHypRadii.hd σ 1 (hcirc σ.vertexTwo z t) = CompactFoldHypRadii.hd σ 1 z := hd_hcirc h 1 hz t
       simp only [angleCornerTwo, Pi.add_apply, Pi.mul_apply, Pi.sub_apply, this, hτ₀]
     rw [e]
     convert hh using 1
@@ -710,57 +710,57 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
   exact ⟨_, hD, hΘγ⟩
 
 theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
-    (hz2 : z ∈ domOneTwo σ) (hz0 : z ∈ domZeroThree σ)
+    (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ) (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ)
     (hψ' : 0 < ‖exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z‖ +
       (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).re)
-    (hpos2 : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2))
-    (hpos0 : 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2))
+    (hpos2 : 0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2))
+    (hpos0 : 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2))
     (hord : angleTwoAtTwo σ z ≤ angleZeroAtTwo σ z)
     (hlam : 0 ≤ (σ.rotTwo z).re ∨ β' < lensCoord σ z ∨ lensCoord σ z < β) :
     0 < (fderiv ℝ (cornerTwo σ a b β β') z).det := by
-  have hz := norm_lt_one_of_domOneTwo hz2
-  have hv2 := norm_vertexTwo_lt_one h
-  have hne := (hd_ne_zero_of_domOneTwo h hz2).1
-  have hd0 : 0 < hd σ 1 z := lt_of_le_of_ne (hd_nonneg 1 z) (Ne.symm hne)
-  have hd1 := hd_lt_one h 1 hz
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz2
+  have hv2 := CompactFoldHypShape.norm_vertexTwo_lt_one h
+  have hne := (CompactFoldHypBridges.hd_ne_zero_of_domOneTwo h hz2).1
+  have hd0 : 0 < CompactFoldHypRadii.hd σ 1 z := lt_of_le_of_ne (CompactFoldHypRadii.hd_nonneg 1 z) (Ne.symm hne)
+  have hd1 := CompactFoldHypRadii.hd_lt_one h 1 hz
   obtain ⟨S', hS', hSd⟩ := exists_hasDerivAt_hypInnerRadial (one_le_p₂ (σ := σ)) hab
-    (tauTwo_pos h) tauTwo_lt_one hd0 hd1
+    (CompactFoldHypRadii.tauTwo_pos h) CompactFoldHypRadii.tauTwo_lt_one hd0 hd1
   obtain ⟨D, hD, hΘγ⟩ := exists_hasDerivAt_angleCornerTwo h (a := a) (b := b) hβ hz2 hz0
     hψ' hpos2 hpos0 hord hlam
-  have hρ : DifferentiableAt ℝ (hd σ 1) z :=
-    (contDiffAt_hd h 1 hz hne).differentiableAt (by simp)
+  have hρ : DifferentiableAt ℝ (CompactFoldHypRadii.hd σ 1) z :=
+    (CompactFoldHypBridges.contDiffAt_hd h 1 hz hne).differentiableAt (by simp)
   have hΘd : DifferentiableAt ℝ (angleCornerTwo σ a b β β') z :=
     (contDiffAt_angleCornerTwo h a b β β' hz2 hz0 hpos2 hpos0).differentiableAt (by simp)
-  have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), hd σ 1 (hcirc σ.vertexTwo z t) = hd σ 1 z :=
+  have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), CompactFoldHypRadii.hd σ 1 (hcirc σ.vertexTwo z t) = CompactFoldHypRadii.hd σ 1 z :=
     Eventually.of_forall fun t => hd_hcirc h 1 hz t
   have hm0 : diskMoebius σ.vertexTwo z ≠ 0 := norm_ne_zero_iff.1 hne
-  have hρN : HasDerivAt (fun t : ℝ => hd σ 1 (z + t * hrad σ.vertexTwo z)) (hd σ 1 z) 0 :=
+  have hρN : HasDerivAt (fun t : ℝ => CompactFoldHypRadii.hd σ 1 (z + t * hrad σ.vertexTwo z)) (CompactFoldHypRadii.hd σ 1 z) 0 :=
     hasDerivAt_norm_mob_hrad hv2 hz hm0
   have key := Analysis.det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
-    (S := hypInnerRadial σ.p₂ a b (tauTwo σ)) (ρ := hd σ 1)
+    (S := hypInnerRadial σ.p₂ a b (CompactFoldHypRadii.tauTwo σ)) (ρ := CompactFoldHypRadii.hd σ 1)
     (Θ := angleCornerTwo σ a b β β') (N := hrad σ.vertexTwo z) hSd hρ hΘd
     (hasDerivAt_hcirc hv2 hz) (hcirc_zero hv2 hz) hργ hΘγ hρN (HasDerivAt.comp_ray hΘd)
   rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexTwo z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv2 hz hm0)
     positivity
-  have hS0 := hypInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (tauTwo_pos h) tauTwo_lt_one
+  have hS0 := hypInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (CompactFoldHypRadii.tauTwo_pos h) CompactFoldHypRadii.tauTwo_lt_one
     hd0 hd1
   exact Real.pos_of_mul_eq_pos hN key (by positivity)
 
-theorem norm_rotTwo_eq_hd (z : ℂ) : ‖σ.rotTwo z‖ = hd σ 1 z := norm_rotTwo h z
+theorem norm_rotTwo_eq_hd (z : ℂ) : ‖σ.rotTwo z‖ = CompactFoldHypRadii.hd σ 1 z := CompactFoldHypShape.norm_rotTwo h z
 
 theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
-    (hd : hd σ 1 z ≤ a) (hψ : z = σ.vertexTwo ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
+    (hd : CompactFoldHypRadii.hd σ 1 z ≤ a) (hψ : z = σ.vertexTwo ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     cornerTwo σ a b β β' z = -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 := by
-  have hτ : timeCutoff a b (HypFold.hd σ 1 z) = 0 := timeCutoff_eq_zero_of_le hab hd
+  have hτ : timeCutoff a b (CompactFoldHypRadii.hd σ 1 z) = 0 := timeCutoff_eq_zero_of_le hab hd
   rcases hψ with hz | hz
   · subst hz
     have hp := one_le_p₂ (σ := σ)
-    have h0 : HypFold.hd σ 1 σ.vertexTwo = 0 := by
+    have h0 : CompactFoldHypRadii.hd σ 1 σ.vertexTwo = 0 := by
       change ‖diskMoebius σ.vertexTwo σ.vertexTwo‖ = 0
       rw [Complex.diskMoebius_self, norm_zero]
-    have hr : σ.rotTwo σ.vertexTwo = 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h
+    have hr : σ.rotTwo σ.vertexTwo = 0 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypRadii.rotTwo_vertexTwo h
     rw [cornerTwo, hypInnerRadial, h0, timeCutoff_eq_zero_of_le hab ha, hr]
     simp [zero_pow (by omega : σ.p₂ ≠ 0)]
   · rw [cornerTwo, angleCornerTwo, hypInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow hz, norm_rotTwo_eq_hd h,
@@ -771,18 +771,18 @@ theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
 
 omit h in
 theorem modTwo_eq_radial (z : ℂ) :
-    modTwo σ z = 3 / 2 + compactProfileSlope * canonForm (tauTwo σ) (HypFold.hd σ 1 z) := rfl
+    CompactFoldHypBridges.modTwo σ z = 3 / 2 + compactProfileSlope * canonForm (CompactFoldHypRadii.tauTwo σ) (CompactFoldHypRadii.hd σ 1 z) := rfl
 
 theorem cornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
-    (hz2 : z ∈ domOneTwo σ) (hpos2 : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2))
-    (hd : b ≤ hd σ 1 z) (hs : lensCoord σ z ≤ β) :
-    cornerTwo σ a b β β' z = bridgeTwo σ z := by
-  have hz := norm_lt_one_of_domOneTwo hz2
-  have hS : 0 < modTwo σ z := by linarith [(modTwo_mem h hz).1]
-  have hn : ‖bridgeTwo σ z - ((-(3 / 2) : ℝ) : ℂ)‖ = modTwo σ z := by
+    (hz2 : z ∈ CompactFoldHypRadii.domOneTwo σ) (hpos2 : 0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2))
+    (hd : b ≤ CompactFoldHypRadii.hd σ 1 z) (hs : lensCoord σ z ≤ β) :
+    cornerTwo σ a b β β' z = CompactFoldHypBridges.bridgeTwo σ z := by
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneTwo hz2
+  have hS : 0 < CompactFoldHypBridges.modTwo σ z := by linarith [(CompactFoldHypBridges.modTwo_mem h hz).1]
+  have hn : ‖CompactFoldHypBridges.bridgeTwo σ z - ((-(3 / 2) : ℝ) : ℂ)‖ = CompactFoldHypBridges.modTwo σ z := by
     rw [show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add]
-    exact (norm_bridgeTwo h hz2).2
-  have hp : 0 < modTwo σ z + ((bridgeTwo σ z).re - -(3 / 2)) := by
+    exact (CompactFoldHypBridges.norm_bridgeTwo h hz2).2
+  have hp : 0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re - -(3 / 2)) := by
     rw [sub_neg_eq_add]; exact hpos2
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hp]
   rw [cornerTwo, angleCornerTwo, hypInnerRadial, timeCutoff_eq_one_of_le hab hd, lensSwitch,
@@ -790,17 +790,17 @@ theorem cornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero, zero_div]
 
 theorem cornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
-    (hz0 : z ∈ domZeroThree σ) (hpos0 : 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2))
-    (hd : b ≤ hd σ 1 z) (hs : β' ≤ lensCoord σ z) :
-    cornerTwo σ a b β β' z = bridgeZero σ z := by
-  have hz := norm_lt_one_of_domZeroThree hz0
-  have hS : 0 < modTwo σ z := by linarith [(modTwo_mem h hz).1]
-  have hn : ‖bridgeZero σ z - ((-(3 / 2) : ℝ) : ℂ)‖ = modTwo σ z := by
+    (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ) (hpos0 : 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2))
+    (hd : b ≤ CompactFoldHypRadii.hd σ 1 z) (hs : β' ≤ lensCoord σ z) :
+    cornerTwo σ a b β β' z = CompactFoldHypBridges.bridgeZero σ z := by
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domZeroThree hz0
+  have hS : 0 < CompactFoldHypBridges.modTwo σ z := by linarith [(CompactFoldHypBridges.modTwo_mem h hz).1]
+  have hn : ‖CompactFoldHypBridges.bridgeZero σ z - ((-(3 / 2) : ℝ) : ℂ)‖ = CompactFoldHypBridges.modTwo σ z := by
     rw [show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add]
-    exact (norm_bridgeZero h hz0).2
-  have hp : 0 < modTwo σ z - ((bridgeZero σ z).re - -(3 / 2)) := by
+    exact (CompactFoldHypBridges.norm_bridgeZero h hz0).2
+  have hp : 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re - -(3 / 2)) := by
     rw [sub_neg_eq_add]; exact hpos0
-  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hp]
+  conv_rhs => rw [DifferentialGeometry.Analysis.Complex.polar_of_norm_sub_negHalfArg hS hn hp]
   rw [cornerTwo, angleCornerTwo, hypInnerRadial, timeCutoff_eq_one_of_le hab hd, lensSwitch,
     timeCutoff_eq_one_of_le hβ hs, modTwo_eq_radial, angleZeroAtTwo, modTwo_eq_radial, sub_neg_eq_add]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]
@@ -809,21 +809,21 @@ omit h in
 theorem one_le_p₃ : 1 ≤ σ.p₃ := le_trans (by norm_num) σ.two_le_p₃
 
 theorem contDiffAt_nuThree (w δ : ℝ) {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖z‖ + z.re)
-    (h1 : hd σ 0 z ≠ 0) (h2 : hd σ 1 z ≠ 0) : ContDiffAt ℝ ∞ (nuThree σ w δ) z := by
+    (h1 : CompactFoldHypRadii.hd σ 0 z ≠ 0) (h2 : CompactFoldHypRadii.hd σ 1 z ≠ 0) : ContDiffAt ℝ ∞ (nuThree σ w δ) z := by
   have hB : ContDiffAt ℝ ∞ (blendThree σ w δ) z :=
     (contDiffAt_const.mul (((contDiffAt_const.mul (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp
       contDiffAt_id hψ)).div_const _).sub contDiffAt_const)).add (contDiffAt_const.mul
-        ((contDiffAt_canon h 1 hz h2).sub (contDiffAt_canon h 0 hz h1)))
+        ((CompactFoldHypBridges.contDiffAt_canon h 1 hz h2).sub (CompactFoldHypBridges.contDiffAt_canon h 0 hz h1)))
   exact (Analysis.Parabolic.Energy.contDiff_timeCutoff (-w) w).contDiffAt.comp z hB
 
-theorem contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ domOneThree σ)
-    (hz0 : z ∈ domZeroThree σ) (hψ : 0 < ‖z‖ + z.re)
-    (hpos1 : 0 < modThree σ z + (bridgeOne σ z).re)
-    (hpos0 : 0 < modThree σ z - (bridgeZero σ z).re) :
+theorem contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ)
+    (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ) (hψ : 0 < ‖z‖ + z.re)
+    (hpos1 : 0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re)
+    (hpos0 : 0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re) :
     ContDiffAt ℝ ∞ (angleCornerThree σ a b w δ) z := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hv1 := hd_ne_zero_of_domOneThree h hz1
-  have hv0 := hd_ne_zero_of_domZeroThree h hz0
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hv1 := CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz1
+  have hv0 := CompactFoldHypBridges.hd_ne_zero_of_domZeroThree h hz0
   have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => timeCutoff a b ‖u‖) z :=
     (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z (contDiffAt_norm ℝ (norm_ne_zero_iff.1 hv1.1))
   have hν := contDiffAt_nuThree h w δ hz hψ hv1.2 hv0.2
@@ -832,17 +832,17 @@ theorem contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ domO
     (hτ.mul (((contDiffAt_const.sub hν).mul (contDiffAt_angleZeroAtThree h hz0 hpos0)).add
       (hν.mul (contDiffAt_angleOneAtThree h hz1 hpos1))))
 
-theorem contDiffAt_cornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ domOneThree σ)
-    (hz0 : z ∈ domZeroThree σ) (hψ : 0 < ‖z‖ + z.re)
-    (hpos1 : 0 < modThree σ z + (bridgeOne σ z).re)
-    (hpos0 : 0 < modThree σ z - (bridgeZero σ z).re) :
+theorem contDiffAt_cornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ)
+    (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ) (hψ : 0 < ‖z‖ + z.re)
+    (hpos1 : 0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re)
+    (hpos0 : 0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re) :
     ContDiffAt ℝ ∞ (cornerThree σ a b w δ) z := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hv1 := hd_ne_zero_of_domOneThree h hz1
-  have hD : 1 - ‖z‖ * tauThree σ ≠ 0 := by
-    have := tauThree_lt_one (σ := σ)
-    nlinarith [tauThree_pos h, norm_nonneg z]
-  have hS : ContDiffAt ℝ ∞ (fun u : ℂ => hypOuterRadial σ.p₃ a b (tauThree σ) ‖u‖) z :=
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hv1 := CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz1
+  have hD : 1 - ‖z‖ * CompactFoldHypRadii.tauThree σ ≠ 0 := by
+    have := CompactFoldHypRadii.tauThree_lt_one (σ := σ)
+    nlinarith [CompactFoldHypRadii.tauThree_pos h, norm_nonneg z]
+  have hS : ContDiffAt ℝ ∞ (fun u : ℂ => hypOuterRadial σ.p₃ a b (CompactFoldHypRadii.tauThree σ) ‖u‖) z :=
     (contDiffAt_hypOuterRadial σ.p₃ a b hD).comp z
       (contDiffAt_norm ℝ (norm_ne_zero_iff.1 hv1.1))
   have hΘ := contDiffAt_angleCornerThree h a b w δ hz1 hz0 hψ hpos1 hpos0
@@ -851,22 +851,22 @@ theorem contDiffAt_cornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ domOneThr
     (((hof.contDiffAt.comp z hΘ).mul contDiffAt_const).cexp))
 
 theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : ℂ}
-    (hz : ‖z‖ < 1) (hψ : 0 < ‖z‖ + z.re) (h1 : hd σ 0 z ≠ 0) (h2 : hd σ 1 z ≠ 0)
+    (hz : ‖z‖ < 1) (hψ : 0 < ‖z‖ + z.re) (h1 : CompactFoldHypRadii.hd σ 0 z ≠ 0) (h2 : CompactFoldHypRadii.hd σ 1 z ≠ 0)
     (hside : (0 ≤ σ.wallSide 0 z ∧ 0 ≤ σ.wallSide 1 z) ∨ w < blendThree σ w δ z ∨
       blendThree σ w δ z < -w) :
     ∃ ν' : ℝ, 0 ≤ ν' ∧ HasDerivAt (fun t => nuThree σ w δ (hcirc 0 z t)) ν' 0 := by
   have h00 : ‖(0 : ℂ)‖ < 1 := by simp
   have hψd := hasDerivAt_psiThree_hcirc hψ
   obtain ⟨c₁, hc₁, hC1⟩ := exists_hasDerivAt_canon_hcirc h 1 (u := 1) norm_one h00 hz h2
-    (sideTwoThree_pos h) (α := 0) (by
+    (CompactFoldHypShape.sideTwoThree_pos h) (α := 0) (by
       rw [one_mul, Complex.diskMoebius_zero, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]; rfl)
   obtain ⟨c₀, hc₀, hC0⟩ := exists_hasDerivAt_canon_hcirc h 0 (u := 1) norm_one h00 hz h1
-    (sideOneThree_pos h) (α := σ.θ₃) (by rw [one_mul, Complex.diskMoebius_zero]; rfl)
+    (CompactFoldHypShape.sideOneThree_pos h) (α := σ.θ₃) (by rw [one_mul, Complex.diskMoebius_zero]; rfl)
   have e1 : (exp (-(((0 : ℝ) : ℂ) * I)) * (1 * diskMoebius 0 z)).im = σ.wallSide 0 z := by
     rw [one_mul, Complex.diskMoebius_zero, ofReal_zero, zero_mul, neg_zero, Complex.exp_zero, one_mul]
     rfl
   have e0 : (exp (-((σ.θ₃ : ℂ) * I)) * (1 * diskMoebius 0 z)).im = -σ.wallSide 1 z := by
-    rw [one_mul, Complex.diskMoebius_zero, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_neg]
+    rw [one_mul, Complex.diskMoebius_zero, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape.wallSide_one_eq_neg_im, neg_neg]
   rw [e1] at hC1
   rw [e0] at hC0
   have hB : HasDerivAt (fun t => blendThree σ w δ (hcirc 0 z t))
@@ -889,18 +889,18 @@ theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
   · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hwlt hh, zero_mul]
 
 theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : ℂ}
-    (hz1 : z ∈ domOneThree σ) (hz0 : z ∈ domZeroThree σ) (hψ : 0 < ‖z‖ + z.re)
-    (hpos1 : 0 < modThree σ z + (bridgeOne σ z).re)
-    (hpos0 : 0 < modThree σ z - (bridgeZero σ z).re)
+    (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ) (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ) (hψ : 0 < ‖z‖ + z.re)
+    (hpos1 : 0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re)
+    (hpos0 : 0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re)
     (hord : angleOneAtThree σ z ≤ angleZeroAtThree σ z)
     (hside : (0 ≤ σ.wallSide 0 z ∧ 0 ≤ σ.wallSide 1 z) ∨ w < blendThree σ w δ z ∨
       blendThree σ w δ z < -w) :
     ∃ D : ℝ, D < 0 ∧
       HasDerivAt (fun t => angleCornerThree σ a b w δ (hcirc 0 z t)) D 0 := by
-  have hz := norm_lt_one_of_domOneThree hz1
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
   have h00 : ‖(0 : ℂ)‖ < 1 := by simp
-  have hv1 := hd_ne_zero_of_domOneThree h hz1
-  have hv0 := hd_ne_zero_of_domZeroThree h hz0
+  have hv1 := CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz1
+  have hv0 := CompactFoldHypBridges.hd_ne_zero_of_domZeroThree h hz0
   obtain ⟨d₀, hd₀, h₀⟩ := exists_hasDerivAt_angleZeroAtThree h hz0 hpos0
   obtain ⟨d₁, hd₁, h₁⟩ := exists_hasDerivAt_angleOneAtThree h hz1 hpos1
   obtain ⟨ν', hν', hν⟩ := exists_hasDerivAt_nuThree h hw hδ hz hψ hv1.2 hv0.2 hside
@@ -947,21 +947,21 @@ theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 
   linarith only [this]
 
 theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (hw : 0 < w)
-    (hδ : 0 < δ) {z : ℂ} (hz1 : z ∈ domOneThree σ) (hz0 : z ∈ domZeroThree σ)
+    (hδ : 0 < δ) {z : ℂ} (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ) (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ)
     (hψ : 0 < ‖z‖ + z.re)
-    (hpos1 : 0 < modThree σ z + (bridgeOne σ z).re)
-    (hpos0 : 0 < modThree σ z - (bridgeZero σ z).re)
+    (hpos1 : 0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re)
+    (hpos0 : 0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re)
     (hord : angleOneAtThree σ z ≤ angleZeroAtThree σ z)
     (hside : (0 ≤ σ.wallSide 0 z ∧ 0 ≤ σ.wallSide 1 z) ∨ w < blendThree σ w δ z ∨
       blendThree σ w δ z < -w) :
     0 < (fderiv ℝ (cornerThree σ a b w δ) z).det := by
-  have hz := norm_lt_one_of_domOneThree hz1
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
   have h00 : ‖(0 : ℂ)‖ < 1 := by simp
-  have hv1 := hd_ne_zero_of_domOneThree h hz1
+  have hv1 := CompactFoldHypBridges.hd_ne_zero_of_domOneThree h hz1
   have hz0' : z ≠ 0 := norm_ne_zero_iff.1 hv1.1
   have hd0 : 0 < ‖z‖ := norm_pos_iff.2 hz0'
   obtain ⟨S', hS', hSd⟩ := exists_hasDerivAt_hypOuterRadial (one_le_p₃ (σ := σ)) hab hb
-    (tauThree_pos h) tauThree_lt_one hd0 hz
+    (CompactFoldHypRadii.tauThree_pos h) CompactFoldHypRadii.tauThree_lt_one hd0 hz
   obtain ⟨D, hD, hΘγ⟩ := exists_hasDerivAt_angleCornerThree h (a := a) (b := b) hw hδ hz1 hz0
     hψ hpos1 hpos0 hord hside
   have hnc : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) z := contDiffAt_norm ℝ hz0'
@@ -976,27 +976,27 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
     simp only [Complex.diskMoebius_zero] at this
     exact this
   have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ))
-    (S := hypOuterRadial σ.p₃ a b (tauThree σ)) (ρ := fun u : ℂ => ‖u‖)
+    (S := hypOuterRadial σ.p₃ a b (CompactFoldHypRadii.tauThree σ)) (ρ := fun u : ℂ => ‖u‖)
     (Θ := angleCornerThree σ a b w δ) (N := hrad 0 z) hSd hρ hΘd
     (hasDerivAt_hcirc h00 hz) (hcirc_zero h00 hz) hργ hΘγ hρN (HasDerivAt.comp_ray hΘd)
   rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz hm0)
     positivity
-  have hS0 := hypOuterRadial_pos (p := σ.p₃) (a := a) (b := b) (tauThree_pos h)
-    tauThree_lt_one (norm_nonneg z) hz
-  have hpos : 0 < hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ * S' * D * ‖z‖ := by
-    have h1 : hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ * S' < 0 :=
+  have hS0 := hypOuterRadial_pos (p := σ.p₃) (a := a) (b := b) (CompactFoldHypRadii.tauThree_pos h)
+    CompactFoldHypRadii.tauThree_lt_one (norm_nonneg z) hz
+  have hpos : 0 < hypOuterRadial σ.p₃ a b (CompactFoldHypRadii.tauThree σ) ‖z‖ * S' * D * ‖z‖ := by
+    have h1 : hypOuterRadial σ.p₃ a b (CompactFoldHypRadii.tauThree σ) ‖z‖ * S' < 0 :=
       mul_neg_of_pos_of_neg hS0 hS'
-    have h2 : 0 < hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ * S' * D :=
+    have h2 : 0 < hypOuterRadial σ.p₃ a b (CompactFoldHypRadii.tauThree σ) ‖z‖ * S' * D :=
       mul_pos_of_neg_of_neg h1 hD
     exact mul_pos h2 hd0
   exact Real.pos_of_mul_eq_pos hN key hpos
 
 omit h in
 theorem cornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
-    (hψ : 0 < ‖z‖ + z.re) : cornerThree σ a b w δ z = compactOuterGerm σ.p₃ z := by
-  rw [cornerThree, angleCornerThree, hypOuterRadial, timeCutoff_eq_zero_of_le hab hd, compactOuterGerm,
+    (hψ : 0 < ‖z‖ + z.re) : cornerThree σ a b w δ z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z := by
+  rw [cornerThree, angleCornerThree, hypOuterRadial, timeCutoff_eq_zero_of_le hab hd, DifferentialGeometry.Geometry.Euclidean.compactOuterGerm,
     Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
@@ -1007,34 +1007,34 @@ theorem cornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : 
 
 omit h in
 theorem modThree_eq_radial (z : ℂ) :
-    modThree σ z = 3 - compactProfileSlope * canonForm (tauThree σ) ‖z‖ := rfl
+    CompactFoldHypBridges.modThree σ z = 3 - compactProfileSlope * canonForm (CompactFoldHypRadii.tauThree σ) ‖z‖ := rfl
 
 theorem cornerThree_eq_bridgeZero {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z : ℂ}
-    (hz0 : z ∈ domZeroThree σ) (hpos0 : 0 < modThree σ z - (bridgeZero σ z).re)
+    (hz0 : z ∈ CompactFoldHypRadii.domZeroThree σ) (hpos0 : 0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re)
     (hd : b ≤ ‖z‖) (hν : blendThree σ w δ z ≤ -w) :
-    cornerThree σ a b w δ z = bridgeZero σ z := by
-  have hz := norm_lt_one_of_domZeroThree hz0
-  have hS : 0 < modThree σ z := by linarith [(modThree_mem h hz).1]
-  have hn : ‖bridgeZero σ z - ((0 : ℝ) : ℂ)‖ = modThree σ z := by
+    cornerThree σ a b w δ z = CompactFoldHypBridges.bridgeZero σ z := by
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domZeroThree hz0
+  have hS : 0 < CompactFoldHypBridges.modThree σ z := by linarith [(CompactFoldHypBridges.modThree_mem h hz).1]
+  have hn : ‖CompactFoldHypBridges.bridgeZero σ z - ((0 : ℝ) : ℂ)‖ = CompactFoldHypBridges.modThree σ z := by
     rw [ofReal_zero, sub_zero]
-    exact (norm_bridgeZero h hz0).1
-  have hp : 0 < modThree σ z - ((bridgeZero σ z).re - 0) := by rw [sub_zero]; exact hpos0
-  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hp]
+    exact (CompactFoldHypBridges.norm_bridgeZero h hz0).1
+  have hp : 0 < CompactFoldHypBridges.modThree σ z - ((CompactFoldHypBridges.bridgeZero σ z).re - 0) := by rw [sub_zero]; exact hpos0
+  conv_rhs => rw [DifferentialGeometry.Analysis.Complex.polar_of_norm_sub_negHalfArg hS hn hp]
   rw [cornerThree, angleCornerThree, hypOuterRadial, timeCutoff_eq_one_of_le hab hd, nuThree,
     timeCutoff_eq_zero_of_le (by linarith) hν, modThree_eq_radial, angleZeroAtThree, modThree_eq_radial,
     sub_zero]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero]
 
 theorem cornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z : ℂ}
-    (hz1 : z ∈ domOneThree σ) (hpos1 : 0 < modThree σ z + (bridgeOne σ z).re)
+    (hz1 : z ∈ CompactFoldHypRadii.domOneThree σ) (hpos1 : 0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re)
     (hd : b ≤ ‖z‖) (hν : w ≤ blendThree σ w δ z) :
-    cornerThree σ a b w δ z = bridgeOne σ z := by
-  have hz := norm_lt_one_of_domOneThree hz1
-  have hS : 0 < modThree σ z := by linarith [(modThree_mem h hz).1]
-  have hn : ‖bridgeOne σ z - ((0 : ℝ) : ℂ)‖ = modThree σ z := by
+    cornerThree σ a b w δ z = CompactFoldHypBridges.bridgeOne σ z := by
+  have hz := CompactFoldHypBridges.norm_lt_one_of_domOneThree hz1
+  have hS : 0 < CompactFoldHypBridges.modThree σ z := by linarith [(CompactFoldHypBridges.modThree_mem h hz).1]
+  have hn : ‖CompactFoldHypBridges.bridgeOne σ z - ((0 : ℝ) : ℂ)‖ = CompactFoldHypBridges.modThree σ z := by
     rw [ofReal_zero, sub_zero]
-    exact (norm_bridgeOne h hz1).1
-  have hp : 0 < modThree σ z + ((bridgeOne σ z).re - 0) := by rw [sub_zero]; exact hpos1
+    exact (CompactFoldHypBridges.norm_bridgeOne h hz1).1
+  have hp : 0 < CompactFoldHypBridges.modThree σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 0) := by rw [sub_zero]; exact hpos1
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hp]
   rw [cornerThree, angleCornerThree, hypOuterRadial, timeCutoff_eq_one_of_le hab hd, nuThree,
     timeCutoff_eq_one_of_le (by linarith) hν, modThree_eq_radial, angleOneAtThree, modThree_eq_radial,
@@ -1043,6 +1043,6 @@ theorem cornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z 
 
 end Hyp
 
-end HypFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

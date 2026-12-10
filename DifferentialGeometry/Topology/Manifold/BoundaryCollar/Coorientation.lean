@@ -6,7 +6,7 @@ public section
 
 open Set Function Topology Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Normal
 set_option autoImplicit false
 noncomputable section
 
@@ -16,7 +16,7 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M]
 
 theorem mfderiv_chartHeight_inwardCoordAt
-    (p y : BoundaryManifold (𝓡∂ n) M)
+    (p y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ n) M)
     (hy : (y : M) ∈ (chartAt (EuclideanHalfSpace n) (p : M)).source) :
     (mfderiv (𝓡∂ n) 𝓘(ℝ, ℝ) (chartHeight (n := n) (p : M)) (y : M))
       (inwardCoordAt p y) = (1 : ℝ) := by
@@ -46,7 +46,7 @@ theorem mfderiv_chartHeight_inwardCoordAt
   simp [u, EuclideanSpace.proj]
 
 theorem proj_inwardCoordAt_pos
-    (p y : BoundaryManifold (𝓡∂ n) M)
+    (p y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ n) M)
     (hy : (y : M) ∈ (chartAt (EuclideanHalfSpace n) (p : M)).source) :
     0 < (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin n)) (inwardCoordAt p y) := by
   obtain ⟨c, hc, he⟩ := mfderiv_chartHeight_eq_pos_smul_proj (n := n) (p : M) hy y.2

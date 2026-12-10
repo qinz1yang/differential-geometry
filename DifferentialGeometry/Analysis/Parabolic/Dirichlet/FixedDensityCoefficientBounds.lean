@@ -7,11 +7,9 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
 open _root_.Manifold Set
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Sobolev
 open scoped ContDiff _root_.Manifold _root_.Topology
 
@@ -22,16 +20,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 theorem exists_uniform_fixed_density_nirenberg_coefficients_bound
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (q : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {Ω K : Set EuclN} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
     (hK : IsCompact K) (hKs : K ⊆ Ω) :
-    let A := fun t i j z => invGramOnEuclid (I := I) (G.metric t) α i j z
+    let A := fun t i j z => Elliptic.invGramOnEuclid (I := I) (G.metric t) α i j z
     let P := fun z => φ ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
-    let R := fun t i j z => (densityOnEuclid q α z * A t i j z) *
+    let R := fun t i j z => (Elliptic.densityOnEuclid q α z * A t i j z) *
       fderiv ℝ P z (EuclideanSpace.single j 1)
     ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℝ, 0 ≤ L ∧ Metric.cthickening δ K ⊆ Ω ∧
       ∀ t ∈ J, ∀ (k : Fin (Module.finrank ℝ E)) (s : ℝ), |s| ≤ δ → ∀ z ∈ K,
@@ -39,17 +37,17 @@ theorem exists_uniform_fixed_density_nirenberg_coefficients_bound
           (|Sobolev.translate k s (A t i j) z| ≤ L ∧ |diffQuot k s (A t i j) z| ≤ L) ∧
           (|Sobolev.translate k s (R t i j) z| ≤ L ∧ |diffQuot k s (R t i j) z| ≤ L) := by
   intro A P R
-  have htarget : Ω ⊆ chartTargetEuclid (I := I) α :=
+  have htarget : Ω ⊆ Elliptic.chartTargetEuclid (I := I) α :=
     hΩs.trans (image_mono interior_subset)
-  have hσ : ContDiffOn ℝ ∞ (fun p : ℝ × EuclN => densityOnEuclid q α p.2)
+  have hσ : ContDiffOn ℝ ∞ (fun p : ℝ × EuclN => Elliptic.densityOnEuclid q α p.2)
       (D.regular ×ˢ Ω) :=
-    (densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
+    (Elliptic.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
       (fun p hp => htarget hp.2)
   have hA (i j) : ContDiffOn ℝ ∞ (fun p : ℝ × EuclN => A p.1 i j p.2)
       (D.regular ×ˢ Ω) :=
     invGramOnEuclid_family_contDiffOn hG Subset.rfl α hΩs i j
   have hP : ContDiffOn ℝ ∞ (fun p : ℝ × EuclN => P p.2) (D.regular ×ˢ Ω) :=
-    ((φ.contMDiff.comp_contMDiffOn (MetricExtension.contMDiffOn_chart_symm (I := I) α)).contDiffOn).comp
+    ((φ.contMDiff.comp_contMDiffOn (Elliptic.contMDiffOn_chart_symm (I := I) α)).contDiffOn).comp
       contDiff_snd.contDiffOn (fun p hp => htarget hp.2)
   have hPd : ContDiffOn ℝ ∞
       (fun p : ℝ × EuclN => fderiv ℝ P p.2) (D.regular ×ˢ Ω) :=
@@ -70,17 +68,17 @@ theorem exists_uniform_fixed_density_nirenberg_coefficients_bound
       (J ×ˢ Ω) :=
     ((DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
       (G := c i) D.regular_isOpen.uniqueDiffOn hΩ (hc i)).continuousOn).mono
-      (prod_mono hJ Subset.rfl)
+      (_root_.Set.prod_mono hJ Subset.rfl)
   have hdiff : ∀ i t, t ∈ J → DifferentiableOn ℝ (c i t) Ω := by
     intro i t ht
     exact ((hc i).comp (contDiffOn_const.prodMk contDiffOn_id)
       (fun z hz => ⟨hJ ht, hz⟩)).differentiableOn (by simp)
   obtain ⟨δ, hδ, L, hL, hδΩ, hbound⟩ :=
     exists_uniform_translate_diffQuot_bound_on_compact_family hJc hΩ hK hKs hdiff
-      (fun i => (hc i).continuousOn.mono (prod_mono hJ Subset.rfl)) hDc
+      (fun i => (hc i).continuousOn.mono (_root_.Set.prod_mono hJ Subset.rfl)) hDc
   refine ⟨δ, hδ, L, hL, hδΩ, ?_⟩
   intro t ht k s hs z hz i j
   exact ⟨hbound (Sum.inl (i, j)) t ht k s hs z hz,
     hbound (Sum.inr (i, j)) t ht k s hs z hz⟩
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet

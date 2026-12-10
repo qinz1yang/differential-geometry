@@ -14,15 +14,14 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart
 
-open Bundle Set
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -31,12 +30,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def IntrinsicBallChartData.toNormalChartData
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hcomplete : SeqMetricComplete (I := I) X}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     (d : IntrinsicBallChartData (I := I) X hd hcomplete) :
     NormalChartData (I := I) X hd where
   ratio := d.ratio
@@ -67,7 +66,7 @@ noncomputable def IntrinsicBallChartData.toNormalChartData
     let : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     let : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete'
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete'
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -81,13 +80,13 @@ noncomputable def IntrinsicBallChartData.toNormalChartData
     intro z hz
     exact (d.chart k x).hom_eq hz
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem IntrinsicBallChartData.normal_chart_metric_equiv
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hcomplete : SeqMetricComplete (I := I) X}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     (d : IntrinsicBallChartData (I := I) X hd hcomplete)
     (k : Nat) (x : (X.obj k).M) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -114,7 +113,7 @@ theorem IntrinsicBallChartData.normal_chart_metric_equiv
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
     (d.normalChart k x).MetricEquivOn (X.obj k).metric
       (Metric.ball (0 : E) (d.normalChart k x).radius) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -141,7 +140,7 @@ theorem IntrinsicBallChartData.normal_chart_metric_equiv
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   change (d.toNormalChartData.chart k x).MetricEquivOn (X.obj k).metric
     (Metric.ball (0 : E) (d.toNormalChartData.chart k x).radius)
   intro z hz v
@@ -150,21 +149,21 @@ theorem IntrinsicBallChartData.normal_chart_metric_equiv
   rw [d.normal_chart_radius k x] at hz
   exact d.intrinsic_equiv k x z hz v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem nonempty_intrinsic_ball_chart_data
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X)
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
     (hd : InjectivityRadiusDecay (I := I) X)
     (hreal : hd.RealizesDistance) :
     Nonempty (IntrinsicBallChartData (I := I) X hd hcomplete) := by
   obtain ⟨r₀, hr₀, hcontrol⟩ :=
-    exists_intr_control (I := I) X hcomplete hconn hgeom
+    NormalCoordinates.exists_intr_control (I := I) X hcomplete hconn hgeom
   let r₁ : Real := min r₀ 1
   have hr₁ : 0 < r₁ := lt_min hr₀ (by norm_num)
   have hr₁_le_r₀ : r₁ ≤ r₀ := min_le_left _ _
@@ -200,7 +199,7 @@ theorem nonempty_intrinsic_ball_chart_data
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -220,7 +219,7 @@ theorem nonempty_intrinsic_ball_chart_data
       intro z
       exact (hcontrol k x).2 ⟨z, hsub z.2⟩
     have hdecay :
-        HasInjRadiusAt (I := I) (X.obj k) x
+        CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x
           (hd.mu (hd.dist k x (X.obj k).basepoint)) := by
       simpa only [InjectivityRadiusDecay.mu] using hd.decay k x
     have hinj :
@@ -230,7 +229,7 @@ theorem nonempty_intrinsic_ball_chart_data
         (hd.normal_chart_radius_lt_decay_scale r₁ k x)
     exact Classical.choice <| by
       simpa only [r, InjectivityRadiusDecay.normalChartRadius] using
-        exists_intrinsic_ball_chart (I := I) (X.obj k).metric hEnorm x hloc hinj
+        Exponential.Intrinsic.Framed.exists_intrinsic_ball_chart (I := I) (X.obj k).metric hEnorm x hloc hinj
   · intro k x
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -256,7 +255,7 @@ theorem nonempty_intrinsic_ball_chart_data
     let : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     let : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -276,16 +275,16 @@ theorem nonempty_intrinsic_ball_chart_data
     exact (hcontrol k x).1 z
       (_root_.Metric.ball_subset_ball (hr₁'.le.trans hr₁_le_r₀) hz) v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem nonempty_normal_chart_data
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X)
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
     (hd : InjectivityRadiusDecay (I := I) X)
     (hreal : hd.RealizesDistance) :
     Nonempty (NormalChartData (I := I) X hd) := by
@@ -293,15 +292,15 @@ theorem nonempty_normal_chart_data
     nonempty_intrinsic_ball_chart_data (I := I) X hcomplete hconn hgeom hd hreal
   exact ⟨d.toNormalChartData⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem nonempty_bounded_geometry_normal_chart_data
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X)
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
     (hd : InjectivityRadiusDecay (I := I) X)
     (hreal : hd.RealizesDistance) :
     Nonempty (BoundedGeometryNormalChartData (I := I) X hd) := by
@@ -310,7 +309,7 @@ theorem nonempty_bounded_geometry_normal_chart_data
   let U : Real := d.ratio * hd.mu 0
   let metricC : Nat → Real := fun n =>
     ContinuousMultilinearMap.polarConst n *
-      (2 * (2 ^ n * jacobiJetBound hgeom.C U 1 n ^ 2))
+      (2 * (2 ^ n * NormalCoordinates.Jacobi.jacobiJetBound hgeom.C U 1 n ^ 2))
   refine ⟨{
     toNormalChartData := d.toNormalChartData
     metricC := metricC
@@ -348,7 +347,7 @@ theorem nonempty_bounded_geometry_normal_chart_data
     let : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     let : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
     let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
         ‖w‖ₑ =
           ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
@@ -356,11 +355,11 @@ theorem nonempty_bounded_geometry_normal_chart_data
       with_unfolding_all
         exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) (X.obj k).metric y w
-    let hPk : BoundedGeometry (I := I) (X.obj k) :=
+    let hPk : CheegerGromov.Pointed.Bounds.BoundedGeometry (I := I) (X.obj k) :=
       { C := hgeom.C
         nonneg := hgeom.nonneg
         bound := hgeom.bound k }
-    refine NormalBallChart.MetricDerivBound.of_eq_on
+    refine Exponential.NormalBall.NormalBallChart.MetricDerivBound.of_eq_on
       (g := (X.obj k).metric) Metric.isOpen_ball
       (d.toNormalChartData.metric_eq_intrinsic_frame_metric k (hcomplete.complete k) x) ?_
     intro z hz
@@ -387,8 +386,8 @@ theorem nonempty_bounded_geometry_normal_chart_data
         ContDiffAt Real ∞
           (intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x) z :=
       hchartSmooth.congr_of_eventuallyEq heq.symm
-    exact intrinsic_frame_metric_iterated_fderiv_norm_le (I := I) (X.obj k)
+    exact NormalCoordinates.Metric.intrinsic_frame_metric_iterated_fderiv_norm_le (I := I) (X.obj k)
       (hcomplete.complete k) (hconn k) hPk x z n U hzU hintrSmooth
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart

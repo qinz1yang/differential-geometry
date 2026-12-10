@@ -12,12 +12,13 @@ import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -27,24 +28,24 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
-  OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.topology DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.charts
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.smooth DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.hausdorff DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.compact
 
-private local instance opensTopology {P : OrientedThreeStage.{u}}
+private local instance opensTopology {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
-private local instance opensCharted {P : OrientedThreeStage.{u}}
-    (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
+private local instance opensCharted {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ↥U := inferInstance
 
-private local instance opensManifold {P : OrientedThreeStage.{u}}
-    (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
+private local instance opensManifold {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ↥U := inferInstance
 
-private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
+private local instance opensLocallyCompact {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
-  ChartedSpace.locallyCompactSpace ThreeSpace U
+  ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U
 
 private local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 def ScalarBackwardTimeGuard {M : Type*} (Rt : M → ℝ) (q Ct t v : ℝ) (z : M) : Prop :=
@@ -64,11 +65,11 @@ theorem ScalarBackwardTimeGuard.mono {M : Type*} {Rt : M → ℝ} {q Ct t v v' :
   nlinarith [mul_le_mul_of_nonneg_left (sub_le_sub_left hv t) h0]
 
 def GuardedShortTimeScalarBound (θ : ℝ) : Prop :=
-  ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
+  ∀ {ε : ℝ}, ε ≤ RicciFlow.Surgery.Topology.coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
     DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
-    ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
+    ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ Neck.transitionEnd < Dcap ∧
     Dcap ≤ Rrad ∧ 0 < ζ₀ ∧
-    ∀ (H : RetainedCoreHistory.{u})
+    ∀ (H : RicciFlow.Surgery.Topology.RetainedCoreHistory.{u})
       (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -77,20 +78,20 @@ def GuardedShortTimeScalarBound (θ : ℝ) : Prop :=
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
       0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
       Λ ≤ G.flow.scalar t y * t →
-      ∀ {p : CutoffParameters} (T₀ : ℝ), T₀ ≤ t - θ / G.flow.scalar t y →
+      ∀ {p : RicciFlow.Surgery.Topology.CutoffParameters} (T₀ : ℝ), T₀ ≤ t - θ / G.flow.scalar t y →
       ∀ (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-        GeometricCutoffRecord H.toHistory i p),
+        RicciFlow.Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
       Rrad ≤ p.modelRadius → 2 ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
       ∀ (U : Set (H.stage (Fin.last H.eventCount)).Carrier),
       (∀ w ∈ riemannianBallOf (G.flow.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
         w ∈ U) →
       (∀ x ∈ U, q < G.flow.scalar t x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
+        ∃ W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) →
       (∀ j : Fin H.eventCount,
         ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
-        ∀ z ∈ U, ∀ B : BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
+        ∀ z ∈ U, ∀ B : RicciFlow.Surgery.Topology.BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
           (Fin.le_last first) z,
         ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ), t - θ / G.flow.scalar t y ≤ v →
         q < (H.toHistory.event j).incoming.flow.scalar v
@@ -105,13 +106,13 @@ def GuardedShortTimeScalarBound (θ : ℝ) : Prop :=
         |derivWithin (fun w => G.flow.scalar w x) (Iic v) v| ≤ Ctime * G.flow.scalar v x ^ 2) →
       (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - θ / G.flow.scalar t y ≤ v →
         q < G.flow.scalar v x → ScalarBackwardTimeGuard (G.flow.scalar t) q Ctime t v x →
-        ∀ w : TangentSpace ThreeModel x,
-          |scalarDifferential G.flow v x w| ≤
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+          |RicciFlow.Evolution.Curvature.scalarDifferential G.flow v x w| ≤
             Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
               Real.sqrt ((G.flow.metric v).inner x w w)) →
-      (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
+      (∀ j : Fin H.eventCount, RicciFlow.Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (t - θ / G.flow.scalar t y)) phi) →
-      Perelman.PhiAlmostNonnegative G.flow
+      RicciFlow.Perelman.PhiAlmostNonnegative G.flow
         (Ico (H.time (Fin.last H.eventCount)) s ∩ Ici (t - θ / G.flow.scalar t y)) phi →
       (∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t →
         t - θ / G.flow.scalar t y ≤ T →
@@ -122,21 +123,21 @@ def GuardedShortTimeScalarBound (θ : ℝ) : Prop :=
         ∀ (b : ℝ), 0 < b → b ≤ ρ →
           B.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
                 (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                 (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                   yy b)) →
       Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
       (¬ ∃ (j : Fin H.eventCount) (hT : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
-        (B : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-        (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+        (B : RicciFlow.Surgery.Topology.BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
+        (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow p.modelRadius),
         B.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           t - H.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹) →
       ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y
 
 theorem shortTimeScalarBound_of_guarded {θ : ℝ} (h : GuardedShortTimeScalarBound.{u} θ) :
-    ShortTimeScalarBound.{u} θ := by
+    RicciFlow.LongTime.ShortTimeScalarBound.{u} θ := by
   intro ε hε κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hrest⟩ :=
     h hε κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
@@ -152,13 +153,13 @@ theorem shortTimeScalarBound_of_guarded {θ : ℝ} (h : GuardedShortTimeScalarBo
   exact hnc T hT hTs hTt haT z hz
 
 def GuardedRebaseLeaf : Prop :=
-  ∀ {P : OrientedThreeStage.{u}}
+  ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad Ct : ℝ≥0) {q : ℝ} (_ : 0 < q)
     (U : Set P.Carrier) (c : ℝ) (_ : c < T)
     (_ : ∀ y ∈ U, ∀ t ∈ Ioo a T, c ≤ t → q < A.flow.scalar t y →
       ScalarBackwardTimeGuard (A.flow.scalar T) q Ct T t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
             Real.sqrt ((A.flow.metric t).inner y v v))
     (y z : P.Carrier) {r : ℝ}
@@ -184,14 +185,14 @@ def GuardedRebaseLeaf : Prop :=
 
 def GuardedChainTracesLeaf : Prop :=
   ∀
-    (H : RetainedCoreHistory.{u}) (_ : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
+    (H : RicciFlow.Surgery.Topology.RetainedCoreHistory.{u}) (_ : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (_ : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {t : ℝ} (ht : H.time (Fin.last H.eventCount) < t) (hts : t < s)
-    {p : CutoffParameters}
+    {p : RicciFlow.Surgery.Topology.CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p)
+      RicciFlow.Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (_ : ∀ i hi b, ((records i hi).static b).hasCanonicalWindow)
     (_ : ∀ i hi b z, ((records i hi).static b).neck.scale / 2 ≤
       metricScalarAt ((records i hi).static b).witness.metric
@@ -199,14 +200,14 @@ def GuardedChainTracesLeaf : Prop :=
     (_ : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan Dcap Dstar θ : ℝ} {phi : ℝ → ℝ}
     (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (a : ℝ) (_ : T₀ ≤ a)
-    (_ : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
+    (_ : ∀ j : Fin H.eventCount, RicciFlow.Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici a) phi)
-    (_ : Perelman.PhiAlmostNonnegative G.flow
+    (_ : RicciFlow.Perelman.PhiAlmostNonnegative G.flow
       (Ico (H.time (Fin.last H.eventCount)) s ∩ Ici a) phi)
     (U : Set (H.stage (Fin.last H.eventCount)).Carrier)
     (_ : ∀ j : Fin H.eventCount,
       ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U, ∀ B : BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
+      ∀ z ∈ U, ∀ B : RicciFlow.Surgery.Topology.BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
         (Fin.le_last first) z,
       ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ), a ≤ v →
       qcan < (H.toHistory.event j).incoming.flow.scalar v
@@ -223,8 +224,8 @@ def GuardedChainTracesLeaf : Prop :=
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
     (_ : ¬ ∃ (j : Fin H.eventCount) (hT : T₀ ≤ H.time j.succ)
       (hl : j.succ ≤ Fin.last H.eventCount)
-      (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (A : RicciFlow.Surgery.Topology.BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         t - H.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹)
     {Nc : ℕ} (pc : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δc : ℕ → ℝ) (_ : pc 0 = y)
@@ -247,18 +248,18 @@ def GuardedChainTracesLeaf : Prop :=
         (pp k) (δ k), (G.closedPrefix t ht hts).flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t → a ≤ t - τ →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
         (pp k) (δ k),
         ∃ first : Fin (H.eventCount + 1), H.time first ≤ t - τ ∧
-          Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
+          Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
             (Fin.le_last first) z)
 
 def NormalizedTerminalScalarBound : Prop :=
   ∀
-    (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
+    (H : ℕ → RicciFlow.Surgery.Topology.RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
     (hinit : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
@@ -268,7 +269,7 @@ def NormalizedTerminalScalarBound : Prop :=
     (a : ℕ → ℝ) (_ : ∀ i, a i < time i)
     (_ : ∀ i, ∀ j : Fin (H i).eventCount,
       ∀ (first : Fin ((H i).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U i, ∀ B : BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+      ∀ z ∈ U i, ∀ B : RicciFlow.Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
         (Fin.le_last first) z,
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
@@ -286,8 +287,8 @@ def NormalizedTerminalScalarBound : Prop :=
     (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
       ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v))
@@ -302,9 +303,9 @@ def NormalizedTerminalScalarBound : Prop :=
       (x i) Rad, y.val ∈ U i)
     (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop)
     {Phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (_ : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
+    (_ : ∀ i j, RicciFlow.Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
-    (_ : ∀ i, Perelman.PhiAlmostNonnegative
+    (_ : ∀ i, RicciFlow.Perelman.PhiAlmostNonnegative
       ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow
       (Ico ((H i).time (Fin.last (H i).eventCount)) (time i) ∩ Ici (a i)) Phi)
     {κ σ₀ : ℝ} (σ : ℕ → ℝ) (_ : 0 < κ) (_ : 0 < σ₀)
@@ -319,14 +320,14 @@ def NormalizedTerminalScalarBound : Prop :=
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (_ : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (_ : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * time i) atTop atTop)
     {Kc lam θ : ℝ} (_ : 0 ≤ lam) (_ : 0 < θ) (D : ℕ → ℝ) (_ : Tendsto D atTop atTop)
@@ -338,13 +339,13 @@ def NormalizedTerminalScalarBound : Prop :=
         (A i).flow.scalar (time i) z ≤ M) →
       Kc * (A i).flow.scalar (time i) (x i).val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ time i →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt ((A i).flow.scalar (time i) (x i).val) +
             ∑ k ∈ Finset.range (N + 1), δ k) < D i →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.metric (time i)) (p k) (δ k),
         ∃ first : Fin ((H i).eventCount + 1), (H i).time first ≤ time i - τ ∧
-          Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+          Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
             (Fin.le_last first) z)),
     ∀ R : ℝ, 0 < R → R + 2 ≤ Rad → ∃ B : ℝ, ∀ᶠ i in atTop,
       ∀ y : ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen,
@@ -423,15 +424,15 @@ theorem false_of_terminal_counterexamples_guarded
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
     {K : ℝ} (hK : K = max Cq 1) (Dn : ℕ → ℝ) (hDn : Tendsto Dn atTop atTop)
     (Bw : ℕ → ℝ) (hBwθ : ∀ n, θ ≤ Bw n)
-    (H : ℕ → RetainedCoreHistory.{u})
+    (H : ℕ → RicciFlow.Surgery.Topology.RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
-    {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
+    {p : ℕ → RicciFlow.Surgery.Topology.CutoffParameters} {T₀ : ℕ → ℝ}
     (records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
-      GeometricCutoffRecord (H n).toHistory i (p n))
+      RicciFlow.Surgery.Topology.GeometricCutoffRecord (H n).toHistory i (p n))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hscale : ∀ n i hi b z, ((records n i hi).static b).neck.scale / 2 ≤
       metricScalarAt ((records n i hi).static b).witness.metric
@@ -449,11 +450,11 @@ theorem false_of_terminal_counterexamples_guarded
     (hUy : ∀ n, ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ n, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U n, ∀ B : BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
+      ∀ z ∈ U n, ∀ B : RicciFlow.Surgery.Topology.BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
         (Fin.le_last first) z,
       ∀ v ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ),
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
@@ -472,15 +473,15 @@ theorem false_of_terminal_counterexamples_guarded
     (hgrad : ∀ n, ∀ x ∈ U n, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
       q n < (G n).flow.scalar v x → ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) (q n) Ctime (t n) v x →
-      ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |RicciFlow.Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
-    (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, Perelman.PhiAlmostNonnegative
+    (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, RicciFlow.Perelman.PhiAlmostNonnegative
       ((H n).toHistory.event j).incoming.flow
       (Ico ((H n).time j.castSucc) ((H n).time j.succ) ∩
         Ici (t n - Bw n / (G n).flow.scalar (t n) (y n))) phi)
-    (hpinchG : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
+    (hpinchG : ∀ n, RicciFlow.Perelman.PhiAlmostNonnegative (G n).flow
       (Ico ((H n).time (Fin.last (H n).eventCount)) (s n) ∩
         Ici (t n - Bw n / (G n).flow.scalar (t n) (y n))) phi)
     (hnc : ∀ n (T : ℝ) (hT : (H n).time (Fin.last (H n).eventCount) < T) (hTs : T < s n),
@@ -493,15 +494,15 @@ theorem false_of_terminal_counterexamples_guarded
       ∀ (b : ℝ), 0 < b → b ≤ ρ n →
         B.toHistory.isParabolicallyRmControlledBall tm yy b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) yy b))
     (hρ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)))
     (hnot : ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hT : T₀ n ≤ (H n).time j.succ)
       (hl : j.succ ≤ Fin.last (H n).eventCount)
-      (B : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
+      (B : RicciFlow.Surgery.Topology.BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : Neck.StaticCap.standardCapWindow (p n).modelRadius),
       B.point j.succ le_rfl hl = ((records n j hT).static b).window x ∧
         ‖x.val‖ < Dn n + 1 ∧
         t n - (H n).time j.succ ≤ θ * (((records n j hT).static b).neck.scale)⁻¹)
@@ -528,7 +529,7 @@ theorem false_of_terminal_counterexamples_guarded
   have hlpr := localPropagationRadius_pos Cgrad.coe_nonneg
   have hlpr' := localPropagationRadius_le Cgrad.coe_nonneg
   obtain ⟨hRadA, hRad2, hRad3⟩ := terminal_radius_margins hA (Real.sqrt_nonneg K) hRad
-  have hUreb (n : ℕ) := rebase_ball_subset ((G n).flow.metric (t n)) (U n) (y n) hA
+  have hUreb (n : ℕ) := RicciFlow.LongTime.rebase_ball_subset ((G n).flow.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
     hL1 (Asl n) Cgrad Ctime (hq n) (U n) (a n) (hat n)
@@ -561,7 +562,7 @@ theorem false_of_terminal_counterexamples_guarded
         Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
     exact Analysis.Estimates.rebase_lam_bound hA hK1 (hRpos n) (hQy n) (hQK n) hlpr rfl (hNc n)
-  have hchainUc (n : ℕ) := chain_ball_subset ((G n).flow.metric (t n)) (U n) (y n)
+  have hchainUc (n : ℕ) := RicciFlow.LongTime.chain_ball_subset ((G n).flow.metric (t n)) (U n) (y n)
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
   have htr (n : ℕ) :=
@@ -571,7 +572,7 @@ theorem false_of_terminal_counterexamples_guarded
     (fun _ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) (hpc0 n)
     (fun _ _ => hr₀ n) (hchainc n) (hchainUc n) (hMc n) (hlamc n)
-  have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball.{u} (Asl n)
+  have hUTP (n : ℕ) := RicciFlow.LongTime.scaled_ball_subset_of_base_ball.{u} (Asl n)
     (zero_lt_one.trans_le (hQ1 n)) (hRpos n)
     (by rw [hxQ n]; exact le_max_right _ _) (x n) (y n) (U n) (hxy n) hA.le
     (by positivity : (0 : ℝ) ≤ 2 * A * Real.sqrt K + 3) hRad3 (hUy n)
@@ -677,7 +678,7 @@ theorem false_of_terminal_counterexamples_guarded
           (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only [])
   have hle := hn z' hdist
   have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
-      (G n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
+      (G n).flow.scalar (t n) (z n) := RicciRestriction.metricScalarAt_restrictOpen _ _ _
   rw [hscal, div_le_iff₀ (zero_lt_one.trans_le (hQ1 n)), hxQ n] at hle
   have hceil : B * K ≤ (n : ℝ) := (Nat.le_ceil (B * K)).trans (by exact_mod_cast hnB.le)
   exact terminal_scalar_contradiction (hn0 n) hK1 (hRpos n) (hQy n) (hQK n)
@@ -689,22 +690,22 @@ theorem guardedShortTimeScalarBound_of_guardedRebase_guardedChainTraces_normaliz
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   have heps : 13000 * (13000 * ε) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
-    unfold coneAccuracy at hεle
+    unfold RicciFlow.Surgery.Topology.coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith only [h]
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
+  have hDn (n : ℕ) : Neck.transitionEnd < Neck.transitionEnd + 1 + n := by
     linarith only [hn0 n]
   have hK1 : (1 : ℝ) ≤ max Cq 1 := le_max_right _ _
   choose ε₀ hε₀ hsc using fun n : ℕ =>
-    exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
-      (StandardCap.transitionEnd + 1 + n) (hDn n)
+    RicciFlow.Surgery.Topology.exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
+      (Neck.transitionEnd + 1 + n) (hDn n)
   by_contra hcon
   choose H hHres using fun n : ℕ =>
     Classical.not_forall.mp (by
       intro hH
       exact hcon ⟨(n : ℝ) + max Cq 1 + 1, (n : ℝ) + max Cq 1 + 1,
-        StandardCap.transitionEnd + 1 + n, StandardCap.transitionEnd + 1 + n,
+        Neck.transitionEnd + 1 + n, Neck.transitionEnd + 1 + n,
         min (1 / 2) (ε₀ n), 3 * A + 2 * A * Real.sqrt (max Cq 1) + 4,
         ⟨by linarith only [hn0 n, hK1], by linarith only [hn0 n, hK1],
           hDn n, le_rfl, lt_min (by norm_num) (hε₀ n), hH⟩⟩)
@@ -763,7 +764,7 @@ theorem guardedShortTimeScalarBound_of_guardedRebase_guardedChainTraces_normaliz
   choose z hzRes using fun n : ℕ => Classical.not_forall.mp (hzForall n)
   have hz (n : ℕ) := (Classical.not_imp.mp (hzRes n)).1
   have hbad (n : ℕ) := not_le.mp ((Classical.not_imp.mp (hzRes n)).2)
-  have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := by
+  have hradius (n : ℕ) : Neck.transitionEnd + 1 + n ≤ (p n).modelRadius := by
     exact hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := by
     exact (hζ n).trans (min_le_left _ _)
@@ -775,7 +776,7 @@ theorem guardedShortTimeScalarBound_of_guardedRebase_guardedChainTraces_normaliz
     hsc n ((H n).toHistory.event i) (hradius n) ((hζ n).trans (min_le_right _ _)) (hord n)
       ((records n i hi).static b) (hcan n i hi b) w
   refine false_of_terminal_counterexamples_guarded.{u} hL1 hL2 hL3 heps hκ hphi hA hθ rfl
-    (fun n => StandardCap.transitionEnd + 1 + n) ?_ (fun _ => θ)
+    (fun n => Neck.transitionEnd + 1 + n) ?_ (fun _ => θ)
     (fun _ => le_rfl) H hend s G hG records hcan hscale hacc
     hradius t ht hts y q ρ hq hqy hΛ hΛt hT0 U le_rfl hUy hW hslabs hder hgrad hpinch hpinchG hnc
     hρ hnot z hz hbad
@@ -807,11 +808,11 @@ theorem guardedChainTracesLeaf : GuardedChainTracesLeaf.{u} := by
       v ∈ Ioo (H.time j.castSucc) (H.time j.succ) → v ≤ t :=
     fun j v hv => (hv.2.le.trans (H.time_strictMono.monotone (Fin.le_last _))).trans ht.le
   have hsub : Ici (t - τ) ⊆ Ici a := Ici_subset_Ici.mpr haτ
-  exact RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late
+  exact RicciFlow.Surgery.Topology.RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late
     H hend G hG ht hts records hcan hscale hacc hphi (t - τ) (hTa.trans haτ)
-    (fun j => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch j)
+    (fun j => RicciFlow.Surgery.Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch j)
       (inter_subset_inter_right _ hsub))
-    (RetainedCoreHistory.phiAlmostNonnegative_mono hpinchG (inter_subset_inter_right _ hsub))
+    (RicciFlow.Surgery.Topology.RetainedCoreHistory.phiAlmostNonnegative_mono hpinchG (inter_subset_inter_right _ hsub))
     U'
     (fun j first hf z hz B v hv hav hqv =>
       hslabs j first hf z hz.1 B v hv (haτ.trans hav) hqv (hgd z hz v (hvt j v hv) hav))
@@ -823,7 +824,7 @@ theorem guardedChainTracesLeaf : GuardedChainTracesLeaf.{u} := by
 
 theorem guardedRebaseLeaf : GuardedRebaseLeaf.{u} := by
   intro P a T A Cgrad Ct q hq U c hc hgradient y z r hyz hz hU
-  have hTmem : T ∈ (RealTimeInterval.closed a T A.lt.le).carrier := by
+  have hTmem : T ∈ (Analysis.TimeInterval.RealTimeInterval.closed a T A.lt.le).carrier := by
     change T ∈ Icc a T
     exact ⟨A.lt.le, le_rfl⟩
   have h1 : Continuous (fun x : P.Carrier => ((T, x) : ℝ × P.Carrier)) :=
@@ -853,11 +854,11 @@ theorem guardedShortTimeScalarBound_of_normalizedTerminalScalarBound (hL3 : Norm
     GuardedShortTimeScalarBound.{u} θ :=
   guardedShortTimeScalarBound_of_guardedRebase_guardedChainTraces_normalizedTerminalScalarBound guardedRebaseLeaf guardedChainTracesLeaf hL3 hθ
 
-theorem exists_guard_window {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
+theorem exists_guard_window {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (q : ℝ) (Ct : ℝ≥0) (c : ℝ) (hc : c < T) :
     ∃ c' : ℝ, c ≤ c' ∧ c' < T ∧ ∀ (y : P.Carrier) (t : ℝ), c' ≤ t → t ≤ T →
       ScalarBackwardTimeGuard (A.flow.scalar T) q Ct T t y := by
-  have hTmem : T ∈ (RealTimeInterval.closed a T A.lt.le).carrier := by
+  have hTmem : T ∈ (Analysis.TimeInterval.RealTimeInterval.closed a T A.lt.le).carrier := by
     change T ∈ Icc a T
     exact ⟨A.lt.le, le_rfl⟩
   have hfun : Continuous (fun x : P.Carrier => ((T, x) : ℝ × P.Carrier)) :=
@@ -872,7 +873,7 @@ theorem exists_guard_window {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.Clos
   simpa only [ScalarBackwardTimeGuard] using hbound y t hct htT
 
 def PointedTerminalCompactness : Prop :=
-  ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
+  ∀ (H : ℕ → RicciFlow.Surgery.Topology.RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i)),
     let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl;
@@ -885,7 +886,7 @@ def PointedTerminalCompactness : Prop :=
     ∀ (a : ℕ → ℝ), (∀ i, a i < time i) →
     (∀ i, ∀ j : Fin (H i).eventCount,
       ∀ (first : Fin ((H i).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U i, ∀ B : BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+      ∀ z ∈ U i, ∀ B : RicciFlow.Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
         (Fin.le_last first) z,
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
@@ -903,8 +904,8 @@ def PointedTerminalCompactness : Prop :=
     (∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (G i).flow.scalar t y →
       ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential (G i).flow t y v| ≤
           Cgrad * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
             Real.sqrt (((G i).flow.metric t).inner y v v)) →
     ∀ (x : ∀ i, (G i).terminalRegularOpen) (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val),
@@ -923,7 +924,7 @@ def PointedTerminalCompactness : Prop :=
         ∀ y ∈ riemannianClosedBallOf
           (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
             (L i).metric) (x i) R,
-          Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+          Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
             (Fin.le_last first) y.val)) →
     (∃ R : ℝ, 0 < R ∧ R + 2 ≤ Rad ∧ ¬ ∃ B : ℝ, ∀ᶠ i in atTop,
       ∀ y : (G i).terminalRegularOpen,
@@ -931,9 +932,9 @@ def PointedTerminalCompactness : Prop :=
           (zero_lt_one.trans_le (hQ i)) (L i).metric) (x i) y < ENNReal.ofReal R →
         metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
     ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
-    (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
+    (∀ i j, RicciFlow.Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi) →
-    (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
+    (∀ i, RicciFlow.Perelman.PhiAlmostNonnegative (G i).flow
       (Ico ((H i).time (Fin.last (H i).eventCount)) (time i) ∩ Ici (a i)) Phi) →
     ∀ (κ σ₀ : ℝ) (σ : ℕ → ℝ), 0 < κ → 0 < σ₀ →
     (∀ i, σ₀ ≤ σ i * Real.sqrt ((A i).flow.scalar (time i) (x i).val)) →
@@ -947,12 +948,12 @@ def PointedTerminalCompactness : Prop :=
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b)) →
     ∃ (rho : ℝ), 0 < rho ∧ rho + 2 ≤ Rad ∧ ∃ (ind : ℕ → ℕ), StrictMono ind ∧
       ∃ z : ∀ i, (G (ind i)).terminalRegularOpen,
-      let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+      let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
         { obj := fun i =>
             { M := (G (ind i)).terminalRegularOpen
               basepoint := x (ind i)
@@ -960,12 +961,12 @@ def PointedTerminalCompactness : Prop :=
                 (zero_lt_one.trans_le (hQ (ind i))) (L (ind i)).metric } };
       ∃ (f : ℕ → ℕ), StrictMono f ∧
         ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
-        ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (F : PointedRiemannianConvergenceMaps X.connectedComponent P f),
-          let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint;
+        ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent P f),
+          let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint;
           let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i);
           let F' := F.liftTargetOpen U hp;
-          ∃ M : MetricConvergenceData F',
+          ∃ M : Convergence.MetricConvergenceData F',
             metricScalarAt P.metric P.basepoint = 1 ∧
             (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
             (∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho) ∧
@@ -974,14 +975,14 @@ def PointedTerminalCompactness : Prop :=
             (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint (r n) ⊆
               F'.target n) ∧
             (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n,
-              ∀ v : TangentSpace ThreeModel y,
+              ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
               (1 - eps) * P.metric.inner y v v ≤
                   (X.obj (f n)).metric.inner (F'.map n y)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v) ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ∧
                 (X.obj (f n)).metric.inner (F'.map n y)
-                  (mfderiv ThreeModel ThreeModel (F'.map n) y v)
-                  (mfderiv ThreeModel ThreeModel (F'.map n) y v) ≤
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ≤
                     (1 + eps) * P.metric.inner y v v) ∧
             (∀ n, riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n)) ≠ ⊤) ∧
             Tendsto (fun n => (riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint
@@ -992,7 +993,7 @@ def PointedTerminalCompactness : Prop :=
 
 def TerminalConeExclusion : Prop :=
   ∀
-    (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
+    (H : ℕ → RicciFlow.Surgery.Topology.RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
     (hinit : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
@@ -1001,7 +1002,7 @@ def TerminalConeExclusion : Prop :=
     (U : ∀ i, Set ((H i).stage (Fin.last (H i).eventCount)).Carrier) (a : ℕ → ℝ)
     (_ : ∀ i, ∀ j : Fin (H i).eventCount,
       ∀ (first : Fin ((H i).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U i, ∀ B : BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+      ∀ z ∈ U i, ∀ B : RicciFlow.Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
         (Fin.le_last first) z,
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
@@ -1026,9 +1027,9 @@ def TerminalConeExclusion : Prop :=
         ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
       (x i) Rad, y.val ∈ U i)
     {Phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (_ : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
+    (_ : ∀ i j, RicciFlow.Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
-    (_ : ∀ i, Perelman.PhiAlmostNonnegative
+    (_ : ∀ i, RicciFlow.Perelman.PhiAlmostNonnegative
       ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow
       (Ico ((H i).time (Fin.last (H i).eventCount)) (time i) ∩ Ici (a i)) Phi)
     {κ σ₀ : ℝ} (σ : ℕ → ℝ) (_ : 0 < κ) (_ : 0 < σ₀)
@@ -1043,15 +1044,15 @@ def TerminalConeExclusion : Prop :=
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (_ : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
-    {f : ℕ → ℕ} (_ : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    {f : ℕ → ℕ} (_ : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
@@ -1059,8 +1060,8 @@ def TerminalConeExclusion : Prop :=
               (zero_lt_one.trans_le (hQ i))
               ((A i).endpointTerminalLimitMetric
                 ((H i).stage (Fin.last (H i).eventCount))).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (_ : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     {rho : ℝ}
     (_ : ∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho)
@@ -1083,7 +1084,7 @@ def TerminalConeExclusion : Prop :=
           (F.map n (xW m : Pl.M)).val
           (Real.sqrt ((A (f n)).flow.scalar (time (f n))
             (F.map n (xW m : Pl.M)).val))⁻¹,
-          Nonempty (BackwardPointTrace (H (f n)).toHistory first
+          Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H (f n)).toHistory first
             (Fin.last (H (f n)).eventCount) (Fin.le_last first) z)) →
       ∀ c : ℝ, 0 < c →
       (∀ᶠ n in atTop, c ≤ metricScalarAt Pl.metric (xW n : Pl.M) *
@@ -1098,8 +1099,8 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
     hD htrace
   choose c' hac' hc' hg' using fun i => exists_guard_window (A i) (q i) Ctime (a i) (ha i)
   have hgr' : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      c' i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      c' i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v) :=
@@ -1120,11 +1121,11 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
           (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
             ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
           (x i) R',
-          Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+          Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
             (Fin.le_last first) y.val) := by
     intro R' ε' B' hR' hε' hB'
     by_cases hlt : R' + ε' < R
-    · exact RetainedCoreHistory.traced_buffer_of_chain_traces_on_region H time A x hQ U Rad hU hθ D hD
+    · exact RicciFlow.Surgery.Topology.RetainedCoreHistory.traced_buffer_of_chain_traces_on_region H time A x hQ U Rad hU hθ D hD
         htime htrace R' ε' B' hR' hε' (by linarith only [hlt, hRRad]) hB'
     · exfalso
       apply hB
@@ -1137,7 +1138,7 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
     ⟨R, hR, hRRad, hB⟩ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
   obtain ⟨rho, hrho, hrhoRad, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial,
       hcompact, hcapture, hmetric, hfinite, hdist, hescape⟩ := hL1
-  let F := PointedRiemannianConvergenceMaps.liftTargetOpen
+  let F := Convergence.PointedRiemannianConvergenceMaps.liftTargetOpen
     (S := { obj := fun i =>
           { M := ((A (ind i)).restrictIncoming le_rfl (A (ind i)).lt le_rfl).terminalRegularOpen
             basepoint := x (ind i)
@@ -1145,12 +1146,12 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
               (zero_lt_one.trans_le (hQ (ind i)))
               ((A (ind i)).endpointTerminalLimitMetric
                 ((H (ind i)).stage (Fin.last (H (ind i)).eventCount))).metric } })
-    (fun i => connectedComponentOpen (I := ThreeModel) (x (ind i)))
+    (fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x (ind i)))
     (fun i => (mem_connectedComponent : x (ind i) ∈
-      connectedComponentOpen (I := ThreeModel) (x (ind i)))) F₀
+      connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x (ind i)))) F₀
   have halpha : (0 : ℝ) < 1 / 4000000 := by norm_num
   obtain ⟨g, hg, hg0, hblow, hnecks⟩ :=
-    exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
+    RicciFlow.LongTime.Local.exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))
     (fun i => A (ind i)) Cgrad (fun i => q (ind i)) (fun i => U (ind i))
@@ -1161,8 +1162,8 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
     (fun n => z (f n)) hfinite hdist hescape (Rad := rho + 1) (by linarith only [hrho, hrhoRad]) (fun i y hy => by
       have hQi : 0 < (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val :=
         zero_lt_one.trans_le (hQ (ind i))
-      have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
-      have hlpr' := Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
+      have hlpr := RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
+      have hlpr' := RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
       have hsQ : 0 < Real.sqrt ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) :=
         Real.sqrt_pos.mpr hQi
       have hs2 : Real.sqrt ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) ≤
@@ -1170,16 +1171,16 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
         Real.sqrt_le_sqrt (by linarith only [hQi])
       have hs2pos := hsQ.trans_le hs2
       have h1 : Real.sqrt ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) *
-          (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+          (RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
             Real.sqrt (2 * (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)) ≤
-          Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad := by
+          RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad := by
         rw [mul_div_assoc', div_le_iff₀ hs2pos]
         exact (mul_comm _ _).trans_le (mul_le_mul_of_nonneg_left hs2 hlpr.le)
       refine (A (ind i)).eventually_moving_ball_subset_of_terminal_ball (U (ind i)) y.val
         (by positivity) ?_
       exact (A (ind i)).ball_subset_of_scaled_dist_lt hQi (x (ind i)) y (U (ind i))
         (by linarith) (by positivity) hy (by nlinarith) (hU (ind i)))
-  have hsec := metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window
+  have hsec := RicciFlow.LongTime.Local.metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))
     (fun i => A (ind i)) (fun i => a (ind i)) (fun i => ha (ind i)) (fun i => x (ind i))
@@ -1209,23 +1210,23 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, times, hux, _, hxW, _, hQW, hlowerW, hupperW,
     hcone, Kr, hKr1, hKr⟩ := hrest
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW n : Pl.M)) atTop atTop := by
-    simpa only [metricScalarAt_restrictOpen] using hQW
+    simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hQW
   obtain ⟨m₀, hm₀⟩ := eventually_atTop.mp (hKr.and (hQW'.eventually_ge_atTop 3))
   have hlower' : ∀ᶠ n in atTop, ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8 ≤
       metricScalarAt Pl.metric (xW (n + m₀) : Pl.M) *
         dist (xW (n + m₀) : UniformSpace.Completion W) qW ^ 2 :=
     Eventually.of_forall fun n => by
-      simpa only [metricScalarAt_restrictOpen] using hlowerW (n + m₀)
+      simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hlowerW (n + m₀)
   have hupper' : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW (n + m₀) : Pl.M) *
       dist (xW (n + m₀) : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupperW
     have hB' : ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
-      simpa only [metricScalarAt_restrictOpen] using hB
+      simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hB
     exact ⟨B, (tendsto_add_atTop_nat m₀).eventually hB'⟩
   have hux' (m : ℕ) : (xW (m + m₀) : Pl.M) = g (times (m + m₀)) := hux (m + m₀)
   obtain ⟨θ₂, hθ₂, htr₂⟩ :=
-    RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_window
+    RicciFlow.Surgery.Topology.RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_window
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i))
     Cgrad (fun i => q (ind i)) (fun i => U (ind i)) (fun i => c' (ind i)) (fun i => hc' (ind i))
     (fun i => hgr' (ind i)) (fun i => x (ind i)) (fun i => hQ (ind i)) (fun i => hqQ (ind i))
@@ -1261,7 +1262,7 @@ theorem guardedShortTimeScalarBound_of_pointedTerminalCompactness_terminalConeEx
 def GuardedConeLeaf : Prop :=
   ∀
     (Phi : ℝ → ℝ) (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
-    (H : ℕ → RetainedCoreHistory.{u})
+    (H : ℕ → RicciFlow.Surgery.Topology.RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
@@ -1277,7 +1278,7 @@ def GuardedConeLeaf : Prop :=
     (_ : ∃ β : ℝ, 0 < β ∧ ∀ᶠ n in atTop, β ≤ Q n * (s n - c n))
     (_ : ∀ n, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U n, ∀ A : BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
+      ∀ z ∈ U n, ∀ A : RicciFlow.Surgery.Topology.BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
         (Fin.le_last first) z,
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), c n ≤ t →
       q n < ((H n).toHistory.event j).incoming.flow.scalar t
@@ -1292,9 +1293,9 @@ def GuardedConeLeaf : Prop :=
       q n < (G n).flow.scalar t y → ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (_ : ∀ n, ∀ j : Fin (H n).eventCount,
-      Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
+      RicciFlow.Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
         (Ico ((H n).time j.castSucc) ((H n).time j.succ) ∩ Ici (c n)) Phi)
-    (_ : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
+    (_ : ∀ n, RicciFlow.Perelman.PhiAlmostNonnegative (G n).flow
       (Ico ((H n).time (Fin.last (H n).eventCount)) (s n) ∩ Ici (c n)) Phi)
     {rho : ℝ}
     (_ : ∀ n, ∀ y ∈ riemannianBallOf
@@ -1310,7 +1311,7 @@ def GuardedConeLeaf : Prop :=
         ∃ first : Fin ((H n).eventCount + 1),
           (∀ y ∈ riemannianClosedBallOf
             (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) (R + r),
-            Nonempty (BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
+            Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
               (Fin.le_last first) y.val)) ∧
           (H n).time first ≤ s n - θ / Q n)
     {κ σ₀ : ℝ} (σ : ℕ → ℝ) (_ : 0 < κ) (_ : 0 < σ₀)
@@ -1324,7 +1325,7 @@ def GuardedConeLeaf : Prop :=
       ∀ (b : ℝ), 0 < b → b ≤ σ n →
         A.toHistory.isParabolicallyRmControlledBall time y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
                 y b)),
@@ -1332,7 +1333,7 @@ def GuardedConeLeaf : Prop :=
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R ∧ a ^ 4 * J ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf
         (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) r,
-        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure ThreeModel (G n).terminalRegularOpen
+        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G n).terminalRegularOpen
           (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a)
@@ -1340,7 +1341,7 @@ def GuardedConeLeaf : Prop :=
 def TerminalTraceCompactness : Prop :=
   ∀
     (Phi : ℝ → ℝ) (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
-    (H : ℕ → ObservedHistory.{u})
+    (H : ℕ → RicciFlow.EventData.ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (last n)).IncomingSlab ((H n).time (last n)) (s n))
@@ -1355,7 +1356,7 @@ def TerminalTraceCompactness : Prop :=
     (_ : ∀ n, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hle : first ≤ last n),
       ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last n,
-      ∀ z ∈ U n, ∀ A : BackwardPointTrace (H n) first (last n) hle z,
+      ∀ z ∈ U n, ∀ A : RicciFlow.Surgery.Topology.BackwardPointTrace (H n) first (last n) hle z,
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), a n ≤ t →
       q n < ((H n).event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
@@ -1369,9 +1370,9 @@ def TerminalTraceCompactness : Prop :=
       ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (_ : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
-      Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
+      RicciFlow.Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
         (Ico ((H n).time j.castSucc) ((H n).time j.succ) ∩ Ici (a n)) Phi)
-    (_ : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
+    (_ : ∀ n, RicciFlow.Perelman.PhiAlmostNonnegative (G n).flow
       (Ico ((H n).time (last n)) (s n) ∩ Ici (a n)) Phi)
     {rho : ℝ} (_ : 0 < rho)
     (_ : ∀ n, ∀ y ∈ riemannianBallOf
@@ -1387,43 +1388,43 @@ def TerminalTraceCompactness : Prop :=
         ∃ (first : Fin ((H n).eventCount + 1)) (hle : first ≤ last n),
           (∀ y ∈ riemannianClosedBallOf
             (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) (R + r),
-            Nonempty (BackwardPointTrace (H n) first (last n) hle y.val)) ∧
+            Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H n) first (last n) hle y.val)) ∧
           (H n).time first ≤ s n - θ / Q n)
     (_ : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf
         (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) r,
         ENNReal.ofReal (κ * a ^ 3) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel (G n).terminalRegularOpen
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G n).terminalRegularOpen
             (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
               y a)),
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := (G n).terminalRegularOpen
             basepoint := x n
             metric := scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric } }
     ∃ (f : ℕ → ℕ), StrictMono f ∧
       ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
-      ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-        (F : PointedRiemannianConvergenceMaps X.connectedComponent P f),
-        let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint
+      ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent P f),
+        let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint
         let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i)
         let F' := F.liftTargetOpen U hp
-        ∃ M : MetricConvergenceData F',
+        ∃ M : Convergence.MetricConvergenceData F',
         (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
         (∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho) ∧
         (∀ R : ℝ, 0 ≤ R → R < rho → IsCompact (riemannianClosedBallOf P.metric P.basepoint R)) ∧
         (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint (r n) ⊆
           F'.target n) ∧
-        ∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ z ∈ F'.source n, ∀ v : TangentSpace ThreeModel z,
+        ∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ z ∈ F'.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           (1 - eps) * P.metric.inner z v v ≤
             (X.obj (f n)).metric.inner (F'.map n z)
-              (mfderiv ThreeModel ThreeModel (F'.map n) z v)
-              (mfderiv ThreeModel ThreeModel (F'.map n) z v) ∧
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) z v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) z v) ∧
           (X.obj (f n)).metric.inner (F'.map n z)
-              (mfderiv ThreeModel ThreeModel (F'.map n) z v)
-              (mfderiv ThreeModel ThreeModel (F'.map n) z v) ≤
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) z v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) z v) ≤
             (1 + eps) * P.metric.inner z v v
 
 theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : GuardedConeLeaf.{u})
@@ -1433,8 +1434,8 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
   let Q : ℕ → ℝ := fun i => (A i).flow.scalar (time i) (x i).val
   choose c' hac' hc' hg' using fun i => exists_guard_window.{u} (A i) (q i) Ctime (a i) (ha i)
   have hgr' : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      c' i ≤ t → q i < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
+      c' i ≤ t → q i < (G i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential (G i).flow t y v| ≤
           Cgrad * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
             Real.sqrt (((G i).flow.metric t).inner y v v) :=
     fun i y hy t ht hct hqt v =>
@@ -1443,11 +1444,11 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
     fun i => zero_lt_one.trans_le (hQ i)
   obtain ⟨R₀, hR₀, hR₀Rad, hfail₀⟩ := hfailure
   have hUt : ∀ i, ∀ᶠ t in 𝓝[<] time i, riemannianBallOf ((G i).flow.metric t) (x i).val
-      (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+      (2 * (RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
         Real.sqrt (2 * Q i))) ⊆ U i := by
     intro i
-    have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
-    have hlpr' := Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
+    have hlpr := RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
+    have hlpr' := RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
     have hsQ : 0 < Real.sqrt (Q i) :=
       Real.sqrt_pos.mpr (hQpos i)
     have hs2 : Real.sqrt (Q i) ≤
@@ -1455,34 +1456,34 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
       Real.sqrt_le_sqrt (le_mul_of_one_le_left (hQpos i).le (by norm_num))
     have h1 := div_le_div_of_nonneg_left hlpr.le hsQ hs2
     have h2 : Real.sqrt (Q i) *
-        (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+        (RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
           Real.sqrt (Q i)) =
-        Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
+        RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
       mul_div_cancel₀ _ hsQ.ne'
     have h3 := mul_le_mul_of_nonneg_left h1 hsQ.le
     have hrad : Real.sqrt (Q i) *
-        (2 * (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+        (2 * (2 * (RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
           Real.sqrt (2 * Q i)))) ≤ Rad := by
       calc
         _ = 4 * (Real.sqrt (Q i) *
-            (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+            (RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
               Real.sqrt (2 * Q i))) := by ring
-        _ ≤ 4 * Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
+        _ ≤ 4 * RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
           mul_le_mul_of_nonneg_left (h3.trans_eq h2) (by norm_num)
         _ ≤ 2 := by linarith only [hlpr']
         _ ≤ R₀ + 2 := le_add_of_nonneg_left hR₀.le
         _ ≤ Rad := hR₀Rad
-    have hρ : 0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+    have hρ : 0 < 2 * (RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
         Real.sqrt (2 * Q i)) :=
       mul_pos (by norm_num) (div_pos hlpr (hsQ.trans_le hs2))
     exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
-      (endpoint_ball_subset_of_scaled_limit_ball.{u} (A i) (hQpos i) (x i) (U i) hrad (hU i))
+      (RicciFlow.LongTime.endpoint_ball_subset_of_scaled_limit_ball.{u} (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, htail⟩ :=
-    exists_terminal_scalar_escape_radius_of_derivative_bounds_window.{u}
+    RicciFlow.LongTime.Local.exists_terminal_scalar_escape_radius_of_derivative_bounds_window.{u}
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => Q i) hQpos Cgrad q hqQ U c' hc' hgr' hUt
-      (fun i => (endpoint_scalar_eq_limit.{u} (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
+      (fun i => (RicciFlow.LongTime.endpoint_scalar_eq_limit.{u} (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
   have hrho := htail.1
   have hind := htail.2.1
   have hinner := htail.2.2.1
@@ -1517,7 +1518,7 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
           (∀ y ∈ riemannianClosedBallOf
             (scaleMetric (Q i) (hQpos i) (L i).metric)
               (x i) (R + r),
-            Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+            Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
               (Fin.le_last first) y.val)) ∧
           (H i).time first ≤ time i - θ / Q i := by
     intro R hR hRrho
@@ -1578,7 +1579,7 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
           (∀ y ∈ riemannianClosedBallOf
             (scaleMetric (Q (ind i))
               (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r),
-            Nonempty (BackwardPointTrace (H (ind i)).toHistory first
+            Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H (ind i)).toHistory first
               (Fin.last (H (ind i)).eventCount) (Fin.le_last first) y.val)) ∧
           (H (ind i)).time first ≤
             time (ind i) - θ / Q (ind i) := by
@@ -1592,7 +1593,7 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
     (fun i => hs (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
     (fun i => Q (ind i))
     (fun i => (A (ind i)).flow.scalar (time (ind i)))
-    (fun i y => endpoint_scalar_eq_limit (A (ind i)) y) (fun i => hq (ind i))
+    (fun i y => RicciFlow.LongTime.endpoint_scalar_eq_limit (A (ind i)) y) (fun i => hq (ind i))
     (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
     (@DifferentialGeometry.Analysis.exists_pos_eventually_le_comp_of_tendsto_atTop (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
     (fun i j => hderiv (ind i) j) (fun i => hfinal (ind i))
@@ -1608,7 +1609,7 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
       (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
       (fun i => Q (ind i))
       (fun i => (A (ind i)).flow.scalar (time (ind i)))
-      (fun i y => endpoint_scalar_eq_limit (A (ind i)) y) (fun i => hq (ind i))
+      (fun i y => RicciFlow.LongTime.endpoint_scalar_eq_limit (A (ind i)) y) (fun i => hq (ind i))
       (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
       (@DifferentialGeometry.Analysis.exists_pos_eventually_le_comp_of_tendsto_atTop (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
       (fun i j first _ hf _ => hderiv (ind i) j first hf) (fun i => hfinal (ind i))
@@ -1630,13 +1631,13 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
   have hcapture := hM.2.2.2.1
   have hmetric := hM.2.2.2.2
   have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric
           (Q (ind (f n)))
           (hQpos (ind (f n))) (L (ind (f n))).metric) (x (ind (f n))) = 1
-        rw [metricScalarAt_scaleMetric, endpoint_scalar_eq_limit, inv_mul_cancel₀]
+        rw [metricScalarAt_scaleMetric, RicciFlow.LongTime.endpoint_scalar_eq_limit, inv_mul_cancel₀]
         exact (hQpos (ind (f n))).ne')
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
@@ -1648,14 +1649,15 @@ theorem guardedShortTimeScalarBound_of_guardedCone_terminalTraceCompactness_term
   guardedShortTimeScalarBound_of_pointedTerminalCompactness_terminalConeExclusion.{u} (pointedTerminalCompactness_of_cone_terminalTraceCompactness.{u} hS1 hS2) hT4 hθ
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem
-    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces
+    _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces
     (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {a r A θ : ℝ} {C : ℝ≥0} (ha : 0 ≤ a) (hr : 0 < r) (hA : 1 ≤ A)
     (hθ : 0 < θ) (htime : 6 * C * (A * θ) ≤ 1) :
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
-    ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    ∀ (H : RicciFlow.EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
       {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
     G.flow.metric (H.time last) = H.initialMetric last →
     ∀ (x : G.terminalRegularOpen) {q Q : ℝ}, 0 < q → q ≤ Q → ∀ hQ : 1 ≤ Q,
@@ -1665,7 +1667,7 @@ private theorem
     (∀ y ∈ riemannianClosedBallOf (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) x (a + r),
       y.val ∈ U) →
     (∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-      ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
+      ∀ z ∈ U, ∀ A : RicciFlow.Surgery.Topology.BackwardPointTrace H first last hle z,
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ), s - θ / Q ≤ t →
       q < (H.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
@@ -1676,18 +1678,18 @@ private theorem
     (∀ y ∈ U, ∀ t ∈ Ioo (H.time last) s, s - θ / Q ≤ t → q < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2) →
     (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
+      RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (s - θ / Q)) Phi) →
-    Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s ∩ Ici (s - θ / Q)) Phi →
+    RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s ∩ Ici (s - θ / Q)) Phi →
     (∀ y ∈ riemannianClosedBallOf (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) x (a + r),
       metricScalarAt L.metric y ≤ 2 * (A * Q)) →
     (∀ y ∈ riemannianClosedBallOf (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) x (a + r),
-      Nonempty (BackwardPointTrace H first last hle y.val)) →
+      Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace H first last hle y.val)) →
     H.time first ≤ s - θ / Q →
     ∀ m : ℕ, ∀ y ∈ riemannianClosedBallOf (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) x a,
-      curvDerivNorm m (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) y ≤ B m := by
+      CurvatureOperator.Derivatives.curvDerivNorm m (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) y ≤ B m := by
   let K := 4 * Real.sqrt 3 * (1 + Phi 4 + Phi 0)
-  let B := fun m => (shiLocalUniformBound 3 m (K * (A * θ / 4))
+  let B := fun m => (RicciFlow.shiLocalUniformBound 3 m (K * (A * θ / 4))
     (((r * Real.sqrt A / 2) / (4 * Real.exp (9 * K * (A * θ)))) * Real.sqrt K /
       (4 * Real.exp (9 * K * (A * θ / 4)))) * K / Real.sqrt (A * θ / 4) ^ m) *
         (A * Real.sqrt A ^ m)
@@ -1695,7 +1697,7 @@ private theorem
   have hK : 0 < K := by dsimp only [K]; positivity [hPhi.pos 4, hPhi.pos 0]
   refine ⟨B, ?_, ?_⟩
   · intro m
-    exact mul_nonneg (div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK.le)
+    exact mul_nonneg (div_nonneg (mul_nonneg (RicciFlow.shiLocalUniformBound_nonneg _ _ _ _) hK.le)
       (by positivity)) (by positivity)
   intro H first last hle s G L hinit x q Q hq hqQ hQ hcompact U hKU hderiv hfinal hpinch hpinchFinal
     hscalar htrace hstart m y hy
@@ -1733,13 +1735,13 @@ private theorem
     intro z v w
     simp only [scaleMetric_inner]
     ring
-  rw [hmetric, curvDerivNorm_scaleMetric] at hbound
+  rw [hmetric, CurvatureOperator.Derivatives.curvDerivNorm_scaleMetric] at hbound
   exact (div_le_iff₀ (by positivity : 0 < A * Real.sqrt A ^ m)).mp hbound
 
 theorem
-    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_guarded
+    _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_terminal_normalized_inner_ball_curvature_derivative_bounds_guarded
     (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
-    (H : ℕ → ObservedHistory.{u})
+    (H : ℕ → RicciFlow.EventData.ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (last n)).IncomingSlab ((H n).time (last n)) (s n))
@@ -1754,7 +1756,7 @@ theorem
     (hderiv : ∀ n, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hle : first ≤ last n),
       ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last n,
-      ∀ z ∈ U n, ∀ A : BackwardPointTrace (H n) first (last n) hle z,
+      ∀ z ∈ U n, ∀ A : RicciFlow.Surgery.Topology.BackwardPointTrace (H n) first (last n) hle z,
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), a n ≤ t →
       q n < ((H n).event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
@@ -1768,9 +1770,9 @@ theorem
       ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
-      Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
+      RicciFlow.Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
         (Ico ((H n).time j.castSucc) ((H n).time j.succ) ∩ Ici (a n)) Phi)
-    (hpinchFinal : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
+    (hpinchFinal : ∀ n, RicciFlow.Perelman.PhiAlmostNonnegative (G n).flow
       (Ico ((H n).time (last n)) (s n) ∩ Ici (a n)) Phi)
     {rho : ℝ}
     (hU : ∀ n, ∀ y ∈ riemannianBallOf
@@ -1786,15 +1788,15 @@ theorem
         ∃ (first : Fin ((H n).eventCount + 1)) (hle : first ≤ last n),
           (∀ y ∈ riemannianClosedBallOf
             (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) (R + r),
-            Nonempty (BackwardPointTrace (H n) first (last n) hle y.val)) ∧
+            Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace (H n) first (last n) hle y.val)) ∧
           (H n).time first ≤ s n - θ / Q n) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := (G n).terminalRegularOpen
             basepoint := x n
             metric := scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric } }
     ∀ R : ℝ, 0 < R → R < rho → ∀ p : ℕ, ∃ B : ℝ, 0 ≤ B ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p B := by
+      ∀ᶠ n in atTop, Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p B := by
   dsimp only
   intro R hR hRrho p
   obtain ⟨β, hβ, hQaβ⟩ := hQa
@@ -1805,7 +1807,7 @@ theorem
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hθθ₁ (zero_le_one.trans hA))
       (by positivity)).trans htime₁
   obtain ⟨B, hB, hbound⟩ :=
-    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces
+    RicciFlow.EventData.ObservedHistory.exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces
     Phi hPhi hR.le hr hA hθ htime
   refine ⟨B p, hB p, ?_⟩
   filter_upwards [hbuf, hQaβ] with n hn hθn
@@ -1843,17 +1845,17 @@ theorem
       hqt (hgd z hz t (ht.2.le.trans (hlast j hl)) hct))
     (fun y hy t ht hct hqt => hfinal n y hy.1 t ht (hwn.trans hct) hqt
       (hgd y hy t ht.2.le hct))
-    (fun j _ hj => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j hj)
+    (fun j _ hj => RicciFlow.Surgery.Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j hj)
       (inter_subset_inter_right _ hsub))
-    (RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal n)
+    (RicciFlow.Surgery.Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal n)
       (inter_subset_inter_right _ hsub)) hn.2.1
     htrace hstart p y hy
 
-theorem terminalTraceCompactness : TerminalTraceCompactness.{u} := by
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.terminalTraceCompactness : TerminalTraceCompactness.{u} := by
   intro Phi hPhi C H last s G L hinit x q Q Rtop hRtop hq hqQ hQ U a hQa hderiv hfinal hpinch
     hpinchFinal rho hrho hU hbuffer hvol
   dsimp only
-  let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+  let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := (G n).terminalRegularOpen
             basepoint := x n
@@ -1865,19 +1867,19 @@ theorem terminalTraceCompactness : TerminalTraceCompactness.{u} := by
     filter_upwards [hbuf] with n hn
     exact hn.1.of_isClosed_subset
       (isClosed_le
-        (Geometry.Riemannian.continuous_riemannianEDist (X.obj n).metric (X.obj n).basepoint)
+        (Comparison.Distance.continuous_riemannianEDist (X.obj n).metric (X.obj n).basepoint)
         continuous_const) (riemannianClosedBallOf_mono _ _ (by linarith))
   have hjets :=
-    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_guarded
+    RicciFlow.EventData.ObservedHistory.exists_terminal_normalized_inner_ball_curvature_derivative_bounds_guarded
     Phi hPhi H last s G L hinit x q Q Rtop hRtop hq hqQ hQ U a hQa hderiv hfinal hpinch
     hpinchFinal hU hbuffer
   have hvolX : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
-        ENNReal.ofReal (κ * a ^ Module.finrank ℝ ThreeSpace) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
+        ENNReal.ofReal (κ * a ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric y a) := by
-    simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hvol
+    simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hvol
   exact exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     X hrho hcompact hjets hvolX
 
@@ -1885,9 +1887,9 @@ end ObservedHistory
 
 theorem guardedShortTimeScalarBound_of_guardedCone_terminalConeExclusion (hS1 : GuardedConeLeaf.{u})
     (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) : GuardedShortTimeScalarBound.{u} θ :=
-  guardedShortTimeScalarBound_of_guardedCone_terminalTraceCompactness_terminalConeExclusion hS1 ObservedHistory.terminalTraceCompactness hT4 hθ
+  guardedShortTimeScalarBound_of_guardedCone_terminalTraceCompactness_terminalConeExclusion hS1 RicciFlow.EventData.ObservedHistory.terminalTraceCompactness hT4 hθ
 
-open ObservedHistory in
+open RicciFlow.EventData.ObservedHistory in
 theorem guardedConeLeaf : GuardedConeLeaf.{u} := by
   intro Phi hPhi C H s G L hinit hs x q Q Rtop hRtop hq hqQ hQ U c hQc hderiv hfinal hpinch
     hpinchFinal rho hU hbuffer κ σ₀ σ hκ hσ₀ hσQ htested r R hr hrR hRrho J hJ
@@ -1956,7 +1958,7 @@ theorem guardedConeLeaf : GuardedConeLeaf.{u} := by
     fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ hbr hrho (hsub hz))
   have hcompact : IsCompact (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) :=
     hn.1.of_isClosed_subset
-      (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (L n).metric y)
+      (isClosed_le (Comparison.Distance.continuous_riemannianEDist (L n).metric y)
         continuous_const) hsub
   have hradius : α / Real.sqrt (A * Q n) = a / Real.sqrt (Q n) := by
     rw [Real.sqrt_mul hAp.le]
@@ -2010,9 +2012,9 @@ theorem guardedConeLeaf : GuardedConeLeaf.{u} := by
         (hgd z hz t (ht.2.le.trans (hjs j)) hct))
       (fun z hz t ht hct hqt => hfinal n z.val (hyU z hz) t ht (hwn.trans hct) hqt
         (hgd z.val (hyU' z hz) t ht.2.le hct))
-      (fun j _ _ => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j)
+      (fun j _ _ => RicciFlow.Surgery.Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j)
         (inter_subset_inter_right _ hIci))
-      (RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal n)
+      (RicciFlow.Surgery.Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal n)
         (inter_subset_inter_right _ hIci))
       (fun z hz => hn.2.1 z (hsub hz)) (fun z hz => htrace z (hsub hz)) hstart' hbudget'
       (by rw [hradius]; exact (div_lt_div_iff_of_pos_right hsqrtQ).mpr hab)
@@ -2039,4 +2041,4 @@ theorem guardedShortTimeScalarBound_of_terminalConeExclusion (hT4 : TerminalCone
     GuardedShortTimeScalarBound.{u} θ :=
   guardedShortTimeScalarBound_of_guardedCone_terminalConeExclusion guardedConeLeaf hT4 hθ
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime

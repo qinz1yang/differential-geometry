@@ -13,8 +13,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Kernel
 
@@ -32,9 +31,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι κ : Type*} 
   [Fintype κ] [DecidableEq κ]
 
 theorem norm_starProjection_le_of_augDeriv
-    (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²)) (Tb : κ → E →L[ℝ] ℝ × ℝ)
-    (K : Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) [K.HasOrthogonalProjection]
-    (y : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (c : ℝ) (z : E)
+    (Tint : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (Tb : κ → E →L[ℝ] ℝ × ℝ)
+    (K : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) [K.HasOrthogonalProjection]
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (c : ℝ) (z : E)
     (hK : c • augDeriv Tint Tb z ∈ K) {e₁ e₂ : ℝ} (he₂ : 0 ≤ e₂)
     (hint : ‖augIntProjCLM y - c • Tint z‖ ≤ e₁)
     (hslot : ∀ b, ‖y (Sum.inr b) - c • planeBlockEmbed (Tb b z)‖ ≤ e₂)
@@ -71,29 +70,29 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
 
 omit [Fintype ι] in
 theorem augIntProj_blockRestrict_disjSum [DecidableEq ι] [DecidableEq κ] (s : Finset ι)
-    (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
-    augIntProjCLM (blockRestrict (s.disjSum Finset.univ) v) =
-      blockRestrict s (augIntProjCLM v) := by
+    (v : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
+    augIntProjCLM (DifferentialGeometry.Geometry.Metric.blockRestrict (s.disjSum Finset.univ) v) =
+      DifferentialGeometry.Geometry.Metric.blockRestrict s (augIntProjCLM v) := by
   refine PiLp.ext fun i => ?_
-  rw [augIntProjCLM_apply, blockRestrict_apply, blockRestrict_apply,
+  rw [augIntProjCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply,
     augIntProjCLM_apply]
   by_cases hi : i ∈ s
   · rw [ite_eq_left (Finset.inl_mem_disjSum.mpr hi), ite_eq_left hi]
   · rw [ite_eq_right (fun h => hi (Finset.inl_mem_disjSum.mp h)), ite_eq_right hi]
 
 theorem augIntProj_blockRestrict_mvfderiv [DecidableEq ι] [DecidableEq κ]
-    {F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {x : M}
-    (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) F x) (s : Finset ι)
+    {F : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {x : M}
+    (hF : MDifferentiableAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) F x) (s : Finset ι)
     (v : TangentSpace I x) :
-    augIntProjCLM (blockRestrict (s.disjSum Finset.univ) (mvfderiv I F x v)) =
-      mvfderiv I (fun y => blockRestrict s (augIntProjCLM (F y))) x v := by
-  have h := DifferentialGeometry.Analysis.mvfderiv_clm_comp ((blockRestrict s).comp augIntProjCLM) hF v
+    augIntProjCLM (DifferentialGeometry.Geometry.Metric.blockRestrict (s.disjSum Finset.univ) (mvfderiv I F x v)) =
+      mvfderiv I (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict s (augIntProjCLM (F y))) x v := by
+  have h := DifferentialGeometry.Analysis.mvfderiv_clm_comp ((DifferentialGeometry.Geometry.Metric.blockRestrict s).comp augIntProjCLM) hF v
   simp only [ContinuousLinearMap.comp_apply] at h
   rw [h, augIntProj_blockRestrict_disjSum]
 
-theorem mvfderiv_boundaryAugmentedMap_inr (Fint : M → BlockSpace (fun _ : ι => ℝ²))
+theorem mvfderiv_boundaryAugmentedMap_inr (Fint : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
     (Bl : κ → M → ℝ × ℝ) {x : M}
-    (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²))
+    (hF : MDifferentiableAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))
       (boundaryAugmentedMap Fint Bl) x)
     (b : κ) (hB : MDifferentiableAt I 𝓘(ℝ, ℝ × ℝ) (Bl b) x) (v : TangentSpace I x) :
     mvfderiv I (boundaryAugmentedMap Fint Bl) x v (Sum.inr b) =
@@ -109,7 +108,7 @@ theorem mvfderiv_boundaryAugmentedMap_inr (Fint : M → BlockSpace (fun _ : ι =
 
 end Deriv
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -156,7 +155,7 @@ theorem riemannianEDistOf_le_ofReal_dist (q a : W.pieceInterior ⊤) :
     riemannianEDistOf g q.val a.val ≤
       ENNReal.ofReal (letI := inducedMetricSpace S.completion.metric; dist q a) := by
   let _ := inducedMetricSpace S.completion.metric
-  have h1 := riemannianEDistOf_val_le_completion W g S.completion.metric
+  have h1 := DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g S.completion.metric
     S.completion.inner_le q a
   rwa [inducedMetricSpace_hmetric S.completion.metric q a] at h1
 
@@ -281,7 +280,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 omit [ConnectedSpace W.Carrier] in
 theorem exists_mfderiv_val_eq (q : W.pieceInterior ⊤) (v : TangentSpace W.model q.val) :
     ∃ w : TangentSpace 𝓘(ℝ, E3) q, mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w = v :=
-  ((isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv (by simp) q).surjective v
+  ((Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv (by simp) q).surjective v
 
 theorem inner_mfderiv_val_completion (q : W.pieceInterior ⊤)
     (hq : ENNReal.ofReal 4 ≤ distanceToBoundary W g q.val) (w : TangentSpace 𝓘(ℝ, E3) q) :
@@ -316,14 +315,14 @@ theorem augIntProj_stageProj_mvfderiv (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     augIntProjCLM (Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val
         (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w))) =
       mvfderiv 𝓘(ℝ, E3)
-        (fun y => blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w := by
+        (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w := by
   rw [← mvfderiv_boundaryOriginalMap_val (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he q w]
   have h := augIntProj_blockRestrict_mvfderiv
     (mdifferentiableAt_boundaryOriginalMap_val (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he q)
     (Φ.stageTags st) w
-  have hfun : (fun y : W.pieceInterior ⊤ => blockRestrict (Φ.stageTags st)
+  have hfun : (fun y : W.pieceInterior ⊤ => DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st)
       (augIntProjCLM (S.boundaryOriginalMap y.val))) =
-      fun y => blockRestrict (Φ.stageTags st) (S.interiorMapOn y) :=
+      fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y) :=
     funext fun y => by
       rw [augIntProjCLM_eq, S.boundaryOriginalMap_interior_projection,
         S.interiorMapW_val]
@@ -333,9 +332,9 @@ theorem normal_interior_part (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) (Φ : BoundaryInteriorSlots S) (st : Fin 3) (q : W.pieceInterior ⊤)
     (w : TangentSpace 𝓘(ℝ, E3) q) {ρa e' : ℝ} (hρa : 0 < ρa)
-    (T : BlockSpace (fun _ : S.IntTag => ℝ²))
+    (T : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
     (hTG : ‖ρa⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (fun y => blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w - T‖ ≤
+        (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w - T‖ ≤
       e' * Real.sqrt (ρa⁻¹ ^ 2 * S.completion.metric.inner q w w)) :
     ‖augIntProjCLM (Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val
         (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w))) - ρa • T‖ ≤
@@ -345,12 +344,12 @@ theorem normal_interior_part (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 
       ρa⁻¹ * Real.sqrt (S.completion.metric.inner q w w) := by
     rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
   have hTG' := hTG.trans_eq (congrArg (fun t => e' * t) hsq)
-  have hsplit : ∀ D : BlockSpace (fun _ : S.IntTag => ℝ²),
+  have hsplit : ∀ D : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²),
       D - ρa • T = ρa • (ρa⁻¹ • D - T) := fun D => by
     rw [smul_sub, smul_smul, mul_inv_cancel₀ hρa.ne', one_smul]
   rw [hsplit, norm_smul, Real.norm_of_nonneg hρa.le]
   calc ρa * ‖ρa⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (fun y => blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w - T‖
+        (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w - T‖
       ≤ ρa * (e' * (ρa⁻¹ * Real.sqrt (S.completion.metric.inner q w w))) :=
         mul_le_mul_of_nonneg_left hTG' hρa.le
     _ = e' * Real.sqrt (S.completion.metric.inner q w w) := by field_simp
@@ -505,7 +504,7 @@ theorem normal_at_preimage (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 
     (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
     (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
-    (hrow : ∀ a i, ‖row a i‖ ≤ 1) (Tm : E →L[ℝ] BlockSpace (fun _ : S.IntTag => ℝ²))
+    (hrow : ∀ a i, ‖row a i‖ ≤ 1) (Tm : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
     (K : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
     [K.HasOrthogonalProjection] (a q : W.pieceInterior ⊤) (z : E) (hηe : eta a q = z)
     (hK : ∀ (c : ℝ) (u : E), c • augDeriv Tm (augmentedBlockDeriv (S.boundaryList st a)
@@ -526,7 +525,7 @@ theorem normal_at_preimage (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 
         S.completion.metric).inner q u u))
     {e' : ℝ} (w : TangentSpace 𝓘(ℝ, E3) q)
     (hTG : ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (fun y => blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w -
+        (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w -
         Tm (mvfderiv 𝓘(ℝ, E3) (eta a) q w)‖ ≤
       e' * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner q w w)) :
     ‖Kᗮ.starProjection (Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val
@@ -558,7 +557,7 @@ theorem normal_at_preimage_original (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ
     (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
     (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
-    (hrow : ∀ a i, ‖row a i‖ ≤ 1) (Tm : E →L[ℝ] BlockSpace (fun _ : S.IntTag => ℝ²))
+    (hrow : ∀ a i, ‖row a i‖ ≤ 1) (Tm : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
     (K : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
     [K.HasOrthogonalProjection] (a q : W.pieceInterior ⊤) (z : E) (hηe : eta a q = z)
     (hK : ∀ (c : ℝ) (u : E), c • augDeriv Tm (augmentedBlockDeriv
@@ -580,7 +579,7 @@ theorem normal_at_preimage_original (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ
         S.completion.metric).inner q u u))
     {e' eg : ℝ} (heg : e' + 6 * bmConst * θ ≤ eg)
     (hTG : ∀ w : TangentSpace 𝓘(ℝ, E3) q, ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (fun y => blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w -
+        (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w -
         Tm (mvfderiv 𝓘(ℝ, E3) (eta a) q w)‖ ≤
       e' * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner q w w))
     (v : TangentSpace W.model q.val) :
@@ -614,9 +613,9 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
   (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
-  (Ψ : W.pieceInterior ⊤ → E → BlockSpace (fun _ : S.IntTag => ℝ²))
-  (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-    BlockSpace (fun _ : S.IntTag => ℝ²))
+  (Ψ : W.pieceInterior ⊤ → E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+  (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
   (rpre : Φ.stageCloudEnlarged st → W.pieceInterior ⊤)
   (pre ref : Φ.stageCloud st → W.pieceInterior ⊤)
   (href : ∀ x, ref x ∈ S.stageCentres st)
@@ -678,7 +677,7 @@ theorem portTable_normal (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 10
     (hTGq : ∀ x (hx : x ∈ Φ.stageCloud st) (q : W.pieceInterior ⊤),
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x → ∀ w : TangentSpace 𝓘(ℝ, E3) q,
         ‖(S.rho (ref ⟨x, hx⟩))⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (fun y => blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w -
+            (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) q w -
           fderiv ℝ (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) q)
             (mvfderiv 𝓘(ℝ, E3) (eta (ref ⟨x, hx⟩)) q w)‖ ≤
           eg' * Real.sqrt ((S.rho (ref ⟨x, hx⟩))⁻¹ ^ 2 * S.completion.metric.inner q w w))

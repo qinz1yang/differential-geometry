@@ -247,12 +247,12 @@ theorem exists_compact_probe_circle_recovery_data
     (fun t _ => hVO (hcAnn t))
   have hpK : ∀ᶠ n in atTop, MapsTo (fun z => P (ι (u (σ n) z))) (sphere (0 : ℂ) ρ) K := by
     filter_upwards [hpKcurve] with n hn z hz
-    obtain ⟨t, ht, rfl⟩ := Analysis.exists_circle_parameter_eq_of_mem_sphere hρpos hz
+    obtain ⟨t, ht, rfl⟩ := DifferentialGeometry.Topology.LoopSpace.exists_circle_parameter_eq_of_mem_sphere hρpos hz
     exact interior_subset (hn ht)
   have hboundary : ∀ᶠ n in atTop, ∀ z ∈ sphere (0 : ℂ) ρ,
       ψ (P (ι (u (σ n) z))) = ι (u (σ n) z) := by
     filter_upwards [huOcurve] with n hn z hz
-    obtain ⟨t, ht, rfl⟩ := Analysis.exists_circle_parameter_eq_of_mem_sphere hρpos hz
+    obtain ⟨t, ht, rfl⟩ := DifferentialGeometry.Topology.LoopSpace.exists_circle_parameter_eq_of_mem_sphere hρpos hz
     exact hleft _ (hn ht)
   obtain ⟨Ccurve, _, hcurve⟩ := exists_curve_energy_bound_of_contMDiff_of_hasCompactSupport g hP hPc
   have hcLip : ∃ L : ℝ≥0, LipschitzWith L c := by

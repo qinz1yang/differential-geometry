@@ -11,7 +11,7 @@ noncomputable section
 open Set NormedSpace
 open scoped InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ∞ω}
@@ -131,7 +131,7 @@ theorem radialBilinearField_polar (a : ℝ → ℝ) {e : E} (he : ‖e‖ = 1)
     normalize_eq_self_of_norm_eq_one he]
   exact radialBilinearForm_polar he hv hw hr.ne' (a r) s t
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -139,7 +139,7 @@ theorem norm_sq_le_radial_metric {E : Type*} [NormedAddCommGroup E] [InnerProduc
     (g : E → E →L[ℝ] E →L[ℝ] ℝ) (a : ℝ → ℝ) {K : ℝ}
     (hK : Real.pi / 2 ≤ K) (h0 : ∀ v w : E, g 0 v w = ⟪v, w⟫_ℝ)
     (hne : ∀ x, x ≠ 0 → ∀ v w : E,
-      g x v w = DifferentialGeometry.Geometry.Riemannian.radialBilinearField a x v w)
+      g x v w = DifferentialGeometry.Geometry.Metric.radialBilinearField a x v w)
     (ha : ∀ r, 0 < r → r ≤ K → r / K ≤ a r) {x v : E} (hx : ‖x‖ ≤ K) :
     ‖v‖ ^ 2 ≤ K ^ 2 * g x v v := by
   have hKpos : 0 < K := lt_of_lt_of_le (by positivity : (0 : ℝ) < Real.pi / 2) hK
@@ -152,7 +152,7 @@ theorem norm_sq_le_radial_metric {E : Type*} [NormedAddCommGroup E] [InnerProduc
     have h1 : 1 ≤ K ^ 2 := by nlinarith
     nlinarith [sq_nonneg ‖v‖]
   · have hr : 0 < ‖x‖ := norm_pos_iff.mpr hx0
-    have hlow := DifferentialGeometry.Geometry.Riemannian.radialBilinearField_lower_bound a hx0 v
+    have hlow := DifferentialGeometry.Geometry.Metric.radialBilinearField_lower_bound a hx0 v
     have hw := ha ‖x‖ hr hx
     have hq0 : 1 / K ≤ a ‖x‖ / ‖x‖ := by
       rw [le_div_iff₀ hr, one_div_mul_eq_div]

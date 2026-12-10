@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBallForwardFlow
 
+open DifferentialGeometry.Geometry.Measure
+
 public section
 
 set_option autoImplicit false
@@ -17,24 +19,24 @@ noncomputable section
 
 open Set Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_closedSlab_stageMetric_of_lt_stageEndTime)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_closedSlab_stageMetric_of_lt_stageEndTime)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem stage_metric_heq_forward (H : ObservedHistory.{u})
+private theorem stage_metric_heq_forward (H : EventData.ObservedHistory.{u})
     {j k : Fin (H.eventCount + 1)} (hjk : j = k) (v : ℝ) :
     HEq (H.stageMetric j v) (H.stageMetric k v) := by
   subst k
   rfl
 
-private theorem trace_endpoint_heq_forward {H : ObservedHistory.{u}}
+private theorem trace_endpoint_heq_forward {H : EventData.ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {x : (H.stage last).Carrier} (B : BackwardPointTrace H first last hle x)
     {j : Fin (H.eventCount + 1)} (hj : j = last) (hf : first ≤ j) (hl : j ≤ last) :
@@ -42,7 +44,7 @@ private theorem trace_endpoint_heq_forward {H : ObservedHistory.{u}}
   subst j
   rw [B.endpoint_eq]
 
-private theorem small_seed_norm_le_forward {H : ObservedHistory.{u}}
+private theorem small_seed_norm_le_forward {H : EventData.ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r)
     {z : (H.stageAt t).Carrier}
@@ -60,8 +62,8 @@ private theorem small_seed_norm_le_forward {H : ObservedHistory.{u}}
     (Real.sqrt_sq (by positivity : 0 ≤ (3 * r ^ 2)⁻¹))
 
 private theorem ball_half_subset_of_quad_four_forward
-    {P : OrientedThreeStage.{u}} (g h : P.Metric) (p : P.Carrier) {r : ℝ}
-    (hquad : ∀ z (v : TangentSpace ThreeModel z), g.inner z v v ≤ 4 * h.inner z v v) :
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g h : P.Metric) (p : P.Carrier) {r : ℝ}
+    (hquad : ∀ z (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z), g.inner z v v ≤ 4 * h.inner z v v) :
     riemannianBallOf h p (r / 2) ⊆ riemannianBallOf g p r := by
   intro z hz
   have hd := DifferentialGeometry.edistOf_le_of_quad h g (by norm_num : (0 : ℝ) < 4) hquad p z
@@ -86,12 +88,12 @@ private theorem sq_le_four_mul_sq_forward {q K : ℝ}
     mul_le_mul hq4 hq4 hq (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hK)
 
 private theorem small_seed_forward_of_stage_bounds
-    (H : ObservedHistory.{u}) {t τ : Icc (0 : ℝ) H.horizon}
+    (H : EventData.ObservedHistory.{u}) {t τ : Icc (0 : ℝ) H.horizon}
     (htt : t ≤ τ) (hstage : H.activeStage τ = H.activeStage t)
     {p : (H.stageAt t).Carrier} {pτ : (H.stageAt τ).Carrier} (hp : HEq pτ p)
     {r : ℝ} (hseed : hasSmallParabolicCurvature H t p r)
     (hshort : (τ : ℝ) - (t : ℝ) < r ^ 2 / 8)
-    (hquad : ∀ z (v : TangentSpace ThreeModel z),
+    (hquad : ∀ z (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z),
       (H.stageMetric (H.activeStage t) t).inner z v v ≤
         4 * (H.stageMetric (H.activeStage t) τ).inner z v v)
     (hfuture : ∀ v ∈ Icc (t : ℝ) τ,
@@ -136,10 +138,10 @@ private theorem small_seed_forward_of_stage_bounds
   refine ⟨by positivity, b, hbτ, rfl, ?_⟩
   intro z hz
   let zt : (H.stageAt t).Carrier :=
-    cast (congrArg OrientedThreeStage.Carrier (congrArg H.stage hstage)) z
+    cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier (congrArg H.stage hstage)) z
   have hzt : HEq zt z := cast_heq _ _
   have hzτ : zt ∈ riemannianBallOf (H.stageMetric (H.activeStage t) τ) p (r / 2) :=
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (congrArg H.stage hstage)
+    (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (congrArg H.stage hstage)
       (stage_metric_heq_forward H hstage τ) hp hzt.symm (r / 2)).mp hz
   have hztBall := ball_half_subset_of_quad_four_forward _ _ p hquad hzτ
   obtain ⟨B, hB⟩ := htraces zt hztBall
@@ -189,15 +191,15 @@ private theorem small_seed_forward_of_stage_bounds
       (hpoint i.castSucc hf (i.castSucc_lt_succ.le.trans hl))
     exact he.trans_le ((hBK.2 i hf' hl').trans hKsq)
 
-private theorem forward_half_ball_volume {H : ObservedHistory.{u}}
+private theorem forward_half_ball_volume {H : EventData.ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r A : ℝ}
     (hA : 0 < A) (hseed : hasSmallParabolicCurvature H t p r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (H.stageMetric (H.activeStage t) t) p r)
     (g1 : (H.stageAt t).Metric)
-    (h01 : ∀ z (v : TangentSpace ThreeModel z),
+    (h01 : ∀ z (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z),
       (H.stageMetric (H.activeStage t) t).inner z v v ≤ 4 * g1.inner z v v)
-    (h10 : ∀ z (v : TangentSpace ThreeModel z),
+    (h10 : ∀ z (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z),
       g1.inner z v v ≤ 4 * (H.stageMetric (H.activeStage t) t).inner z v v) :
     ENNReal.ofReal ((32768 * Real.exp 3 * A)⁻¹ * (r / 2) ^ 3) ≤
       ballVolume g1 p (r / 2) := by
@@ -211,7 +213,7 @@ private theorem forward_half_ball_volume {H : ObservedHistory.{u}}
   have hcmp := Geometry.Measure.riemannianVolumeMeasure_ball_le_of_inner_bounds
     (H.stageMetric (H.activeStage t) t) g1 (by norm_num : (0 : ℝ) < 4)
     (by norm_num : (0 : ℝ) < 4) p (r / 4) (fun z _ v => h01 z v) h10
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hrad : Real.sqrt (4 : ℝ) * (r / 4) = r / 2 := by norm_num; ring
   have hcmp' : ballVolume (H.stageMetric (H.activeStage t) t) p (r / 4) ≤
       8 * ballVolume g1 p (r / 2) := by
@@ -230,7 +232,7 @@ private theorem forward_half_ball_volume {H : ObservedHistory.{u}}
   exact (ENNReal.mul_le_mul_iff_right (by norm_num) (by norm_num)).mp h
 
 theorem exists_forward_regular_seed_in_history
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p x : (H.stageAt t).Carrier) {r A η : ℝ}
     (hA : 0 < A) (ht : 0 < (t : ℝ)) (htime : 2 * r ^ 2 < (t : ℝ))
     (hseed : hasSmallParabolicCurvature H t p r)
@@ -256,7 +258,7 @@ theorem exists_forward_regular_seed_in_history
   have hts : (t : ℝ) < s := by dsimp only [s]; linarith only [hend]
   have hs : s < H.stageEndTime k := by dsimp only [s]; linarith only [hend]
   obtain ⟨C, hCm, _⟩ :=
-    ObservedHistory.exists_closedSlab_stageMetric_of_lt_stageEndTime H k s
+    EventData.ObservedHistory.exists_closedSlab_stageMetric_of_lt_stageEndTime H k s
       ((H.activeStage_time_le t).trans_lt hts) hs
   let G := C.restrictIncoming le_rfl C.lt le_rfl
   have hG (v : ℝ) : G.flow.metric v = H.stageMetric k v := hCm v
@@ -301,7 +303,7 @@ theorem exists_forward_regular_seed_in_history
     have hvu : v ≤ (t : ℝ) + d := hv.2
     linarith only [hvu, hdδ, hδ]
   have hfour (v v' : ℝ) (hv : v ∈ Icc (t : ℝ) τ) (hv' : v' ∈ Icc (t : ℝ) τ)
-      (z : (H.stage k).Carrier) (w : TangentSpace ThreeModel z) :
+      (z : (H.stage k).Carrier) (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) :
       (H.stageMetric k v).inner z w w ≤ 4 * (H.stageMetric k v').inner z w w := by
     have hc := (hclose v (hin v hv) v' (hin v' hv') z).2.2 w
     simp only [hG] at hc
@@ -323,9 +325,9 @@ theorem exists_forward_regular_seed_in_history
     change _ ≤ K at h0
     simpa only [k, sub_add_cancel, ← two_mul] using add_le_add (hc'.trans hζK) h0
   let pτ : (H.stageAt τ).Carrier :=
-    cast (congrArg OrientedThreeStage.Carrier (congrArg H.stage hτk.symm)) p
+    cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier (congrArg H.stage hτk.symm)) p
   let xτ : (H.stageAt τ).Carrier :=
-    cast (congrArg OrientedThreeStage.Carrier (congrArg H.stage hτk.symm)) x
+    cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier (congrArg H.stage hτk.symm)) x
   have hp : HEq pτ p := cast_heq _ _
   have hxx : HEq xτ x := cast_heq _ _
   have hseedτ := small_seed_forward_of_stage_bounds H htt hτk hp hseed
@@ -336,7 +338,7 @@ theorem exists_forward_regular_seed_in_history
   have hv := forward_half_ball_volume hA hseed hvol (H.stageMetric k τ)
     (hfour t τ ⟨le_rfl, htt⟩ ⟨htt, le_rfl⟩)
     (hfour τ t ⟨htt, le_rfl⟩ ⟨le_rfl, htt⟩)
-  have hvolτ := hv.trans_eq (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq (congrArg H.stage hτk)
+  have hvolτ := hv.trans_eq (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ballVolume_heq (congrArg H.stage hτk)
     (stage_metric_heq_forward H hτk τ) hp (r / 2)).symm
   have hdist := DifferentialGeometry.edistOf_le_of_quad (H.stageMetric k t) (H.stageMetric k τ)
     (by norm_num : (0 : ℝ) < 4)
@@ -361,7 +363,7 @@ theorem exists_forward_regular_seed_in_history
     nlinarith only [hm, hAr0]
   have hxτ : xτ ∈ riemannianBallOf (H.stageMetric (H.activeStage τ) τ) pτ
       ((32768 * Real.exp 3 * A) * (r / 2)) := by
-    apply (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (congrArg H.stage hτk)
+    apply (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (congrArg H.stage hτk)
       (stage_metric_heq_forward H hτk τ) hp hxx _).mpr
     exact hxτ0.trans_le (ENNReal.ofReal_le_ofReal hAr)
   have hscalar := (hclose τ (hin τ ⟨htt, le_rfl⟩) t htin x).1
@@ -387,7 +389,7 @@ theorem exists_forward_regular_seed_in_history
   · exact hscalar'.trans_eq heScalar.symm
 
 theorem exists_forward_regular_seed_same_flow
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
     (t : Icc (0 : ℝ) (F.tower.history n).horizon)
     (p x : ((F.tower.history n).toHistory.stageAt t).Carrier) {r A η : ℝ}
@@ -437,9 +439,9 @@ theorem exists_forward_regular_seed_same_flow
       (K.stageMetric (K.activeStage tK) tK) :=
     (R.sliceMetric_heq tL).symm.trans (K.restrict_sliceMetric cut tL)
   let pL : (L.stageAt tL).Carrier :=
-    cast (congrArg OrientedThreeStage.Carrier eH.symm) p
-  let pK : (K.stageAt tK).Carrier := cast (congrArg OrientedThreeStage.Carrier e) p
-  let xK : (K.stageAt tK).Carrier := cast (congrArg OrientedThreeStage.Carrier e) x
+    cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier eH.symm) p
+  let pK : (K.stageAt tK).Carrier := cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier e) p
+  let xK : (K.stageAt tK).Carrier := cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier e) x
   have hpL : HEq pL p := cast_heq _ _
   have hpK : HEq pK p := cast_heq _ _
   have hxK : HEq xK x := cast_heq _ _
@@ -451,9 +453,9 @@ theorem exists_forward_regular_seed_same_flow
   rw [hpLift] at hseedK
   have hvolK : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (K.stageMetric (K.activeStage tK) tK) pK r :=
-    hvol.trans_eq (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq e hm hpK.symm r)
+    hvol.trans_eq (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ballVolume_heq e hm hpK.symm r)
   have hxBallK : xK ∈ riemannianBallOf (K.stageMetric (K.activeStage tK) tK) pK (A * r) :=
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq e hm hpK.symm hxK.symm (A * r)).mp hx
+    (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq e hm hpK.symm hxK.symm (A * r)).mp hx
   have hRsame := metricScalarAt_heq e hm hxK.symm
   have hRxK : 0 < metricScalarAt (K.stageMetric (K.activeStage tK) tK) xK :=
     hRx.trans_eq hRsame
@@ -463,10 +465,10 @@ theorem exists_forward_regular_seed_same_flow
     have hmem := K.activeStage_mem tK
     generalize _hidx : K.activeStage tK = k at hmem ⊢
     cases k using Fin.lastCases with
-    | last => simpa only [ObservedHistory.stageEndTime_last] using htKh
+    | last => simpa only [EventData.ObservedHistory.stageEndTime_last] using htKh
     | cast i =>
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
-      simpa only [ObservedHistory.stageEndTime_castSucc] using hmem.2
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
+      simpa only [EventData.ObservedHistory.stageEndTime_castSucc] using hmem.2
   obtain ⟨τ, htτ, hshort, htwo, hage, hstage, pτ, xτ, hpτ, hxτ,
     htimeτ, hseedτ, hvolτ, hxBallτ, hRτ⟩ :=
     exists_forward_regular_seed_in_history K tK pK xK hA ht htime

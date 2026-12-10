@@ -57,33 +57,24 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (covariantTensorInnerPointwise
-   lowerAllUpperIndices
-   lowerAllUpperIndices_apply
-   riemannianFiberNormSq
-   riemannianFiberNormSq_eq_tensorInnerPointwise
-   riemannianFiberNormSq_nonneg
-   tensorInnerPointwise
-   tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Analysis.Sobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -98,7 +89,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def ccUnitField (g : SmoothRiemannianMetric I M) (s : ℕ) (W : SmoothCcTensor g 0 s) :
-    Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s :=
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s :=
   MixedSection.toMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
     (E := (TangentSpace I : M → Type _)) ∞ W.toSection
 
@@ -106,8 +97,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 @[simp] lemma ccUnitField_apply (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g 0 s) (x : M) :
     ccUnitField (I := I) g s W x =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-        (unitZeroSec (I := I) (M := M) x) := rfl
+      (show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace s I x from W.toSection x)
+        (TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma ccUnitField_recast (g g' : SmoothRiemannianMetric I M) (s : ℕ)
@@ -118,26 +109,26 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iterCovGrad_unit_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g 0 s) (j : ℕ) :
-    (fun x : M => (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + j) I x from
+    (fun x : M => (show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace (s + j) I x from
         (iteratedCovGrad (I := I) g 0 s j W).toSection x)
-        (unitZeroSec (I := I) (M := M) x)) =
+        (TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) =
       (fun x : M => iterCov (I := I) g s (ccUnitField (I := I) g s W) j x) := by
   induction j with
   | zero => rfl
   | succ j ih =>
     funext x
     set Tj : SmoothCcTensor g 0 (s + j) := iteratedCovGrad (I := I) g 0 s j W with hTj
-    change (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace ((s + j) + 1) I x from
+    change (show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace ((s + j) + 1) I x from
         (covGrad (I := I) (M := M) g 0 (s + j) Tj).toSection x)
-        (unitZeroSec (I := I) (M := M) x) =
+        (TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       iterCov (I := I) g s (ccUnitField (I := I) g s W) (j + 1) x
-    apply Tensor0SBundle.tensor0SSpace_ext (I := I) (s + j + 1) x
+    apply TensorField.tensor0SSpace_ext (I := I) (s + j + 1) x
     intro v
-    change Tensor0SSpace.eval
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace ((s + j) + 1) I x from
+    change TensorField.Tensor0SSpace.eval
+        ((show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace ((s + j) + 1) I x from
           (covGrad (I := I) (M := M) g 0 (s + j) Tj).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) v =
-      Tensor0SSpace.eval
+          (TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v =
+      TensorField.Tensor0SSpace.eval
         (iterCov (I := I) g s (ccUnitField (I := I) g s W) (j + 1) x) v
     obtain ⟨X, hXx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
       (F := E) (V := (TangentSpace I : M → Type _)) x (v 0)
@@ -158,7 +149,7 @@ theorem iterCovGrad_unit_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     rw [iterCov_succ, covStep_apply]
     have hcons2 : v = Fin.cons (X x) (Matrix.vecTail v) := by rw [hXx]; exact hcons
     conv_rhs => rw [hcons2]
-    rw [totalNabla0SFun_eval_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    rw [TensorNabla.Iterated.totalNabla0SFun_eval_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + j) (leviCivitaConnection (I := I) g) X
       (iterCov (I := I) g s (ccUnitField (I := I) g s W) j) x (Matrix.vecTail v)]
 
@@ -166,16 +157,16 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private lemma lowerAllUpper0_unit (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (W : SmoothCcTensor g 0 s) (w : Fin (0 + s) → TangentSpace I x) :
     lowerAllUpperIndices (I := I) (M := M) g 0 s x
-        (TensorRSSpace.toModel
-          (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x))
+        (TensorField.TensorRSSpace.toModel
+          (show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace s I x from W.toSection x))
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (w i)) =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-        (unitZeroSec (I := I) (M := M) x) (fun j : Fin s => w (Fin.natAdd 0 j)) := by
+      (show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace s I x from W.toSection x)
+        (TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) (fun j : Fin s => w (Fin.natAdd 0 j)) := by
   rw [lowerAllUpperIndices_apply, separableFormAt_zero]
   rw [show (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) =
-      Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) from rfl]
+      TensorField.Tensor0SSpace.toModel (TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from rfl]
   rw [← toModel_tensorRS_apply (I := I) (M := M) 0 s x (W.toSection x)
-    (unitZeroSec (I := I) (M := M) x)]
+    (TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -184,30 +175,30 @@ theorem riemannianFiberNormSq0_unit_eq (g : SmoothRiemannianMetric I M) (s : ℕ
     riemannianFiberNormSq (I := I) (M := M) g 0 s x (W.toSection x) =
       normSq0S (I := I) g x s (ccUnitField (I := I) g s W x) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g 0 s x
     (W.toSection x)]
   rw [show tensorInnerPointwise (I := I) (M := M) g 0 s x
-        (TensorRSSpace.toModel (W.toSection x)) (TensorRSSpace.toModel (W.toSection x)) =
+        (TensorField.TensorRSSpace.toModel (W.toSection x)) (TensorField.TensorRSSpace.toModel (W.toSection x)) =
       covariantTensorInnerPointwise (I := I) (M := M) (0 + s) g x
         (lowerAllUpperIndices (I := I) (M := M) g 0 s x
-          (TensorRSSpace.toModel (W.toSection x)))
+          (TensorField.TensorRSSpace.toModel (W.toSection x)))
         (lowerAllUpperIndices (I := I) (M := M) g 0 s x
-          (TensorRSSpace.toModel (W.toSection x))) from rfl]
+          (TensorField.TensorRSSpace.toModel (W.toSection x))) from rfl]
   rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (0 + s)
     basis hON _ _]
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON) _]
+  rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x s basis
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON) _]
   symm
   refine Fintype.sum_equiv
     (Equiv.arrowCongr (finCongr (Nat.zero_add s).symm)
       (finCongr (show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl)))
       _ _ ?_
   intro slots
-  rw [component0S_apply]
+  rw [TensorField.Coordinates.component0S_apply]
   rw [show ccUnitField (I := I) g s W x =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-        (unitZeroSec (I := I) (M := M) x) from rfl]
+      (show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace s I x from W.toSection x)
+        (TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from rfl]
   rw [lowerAllUpper0_unit (I := I) g s x W]
   rw [sq]
   congr 1 <;>
@@ -296,16 +287,16 @@ private theorem covStepZero (gRef : SmoothRiemannianMetric I M) (s : ℕ) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem sqrt_normSq0S_zero (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
-    Real.sqrt (normSq0S (I := I) g x s (0 : Tensor0SSpace s I x)) = 0 := by
+    Real.sqrt (normSq0S (I := I) g x s (0 : TensorField.Tensor0SSpace s I x)) = 0 := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON)]
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x s basis
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON)]
   rw [show (∑ slots : Fin s → Fin (Module.finrank Real (TangentSpace I x)),
-      (component0S (I := I) basis (0 : Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
+      (TensorField.Coordinates.component0S (I := I) basis (0 : TensorField.Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
   · exact Real.sqrt_zero
   · refine Finset.sum_eq_zero (fun slots _ => ?_)
-    rw [component0S_apply]; simp
+    rw [TensorField.Coordinates.component0S_apply]; simp
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
@@ -314,7 +305,7 @@ private theorem towerCrossOne_le
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
     (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
     (s : ℕ)
-    (U : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (U : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     {j : ℕ} (hj : j ≤ 1) (x : M) :
     Real.sqrt (normSq0S (I := I) g₀ x (s + j) (iterCov (I := I) gBase s U j x)) ≤
@@ -438,7 +429,7 @@ private theorem towerCross_le
     (hJet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 gBase g₀ Λ')
     (hJet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 gBase g₀ Λ'')
     (s : ℕ)
-    (U : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (U : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     {j : ℕ} (hj : j ≤ 2) (x : M) :
     Real.sqrt (normSq0S (I := I) g₀ x (s + j) (iterCov (I := I) gBase s U j x)) ≤
@@ -586,7 +577,7 @@ theorem sqrtRiemannianFiberNormSq_cross_le
               Real.sqrt (normSq0S (I := I) g₀ x (s + k)
                 (iterCov (I := I) g₀ s (ccUnitField (I := I) g₀ s T) k x)) := by ring
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 end

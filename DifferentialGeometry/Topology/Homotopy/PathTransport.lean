@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Topology unitInterval Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 namespace DifferentialGeometry.Topology
 
 universe u
@@ -212,7 +212,7 @@ private theorem integralHomologyMap_homotopic' {Y : Type u} [TopologicalSpace Y]
   obtain ⟨H⟩ := h
   exact @TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor (ModuleCat.{u} ℤ)
       _ _ _ (TopCat.of X) (TopCat.of Y) (TopCat.ofHom f) (TopCat.ofHom g) _ H
-        SingularPair.integerCoefficients n
+        Homology.integerCoefficients n
 
 private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (Topology.genLoopTransport 2 p c) = hurewiczCubeClass c := by
@@ -254,7 +254,7 @@ theorem hurewiczThree_pathTransport_natural {Y : Type u} [TopologicalSpace Y]
       integralHomologyMap 3 f (hurewiczThree x c) := by
   rw [pathTransport_natural f p c, hurewiczThree_natural f, hurewiczThree_pathTransport]
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     [ConnectedSpace M] [SimplyConnectedSpace M]
 
@@ -266,7 +266,7 @@ theorem positiveHomotopyClass_pathTransport (o : TangentOrientationSection M)
   rw [hurewiczThree_pathTransport, ThreeManifold.positiveHomotopyClass_hurewicz,
     ThreeManifold.positiveHomotopyClass_hurewicz]
 
-variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+variable {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N]
     [ConnectedSpace N] [SimplyConnectedSpace N]
 

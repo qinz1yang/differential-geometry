@@ -9,17 +9,17 @@ public import DifferentialGeometry.Topology.Handle.TorusBoundaryTori
 
 noncomputable section
 
-open Set DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
 
 local instance RetainedCore.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
 variable {Γ : Subgroup (PO (2 + 1) 1)} [DiscreteTopology Γ]
   [IsCancelSMul Γ (HUpper (2 + 1))] {r : ℝ}
@@ -35,7 +35,7 @@ local notation "S" ξ =>
 
 local instance RetainedCore.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper (ξ : D.centers) :
     IsCancelSMul (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val)) (HUpper (2 + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2)
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 2)
     (show endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val) ≤ Γ from inf_le_left)
 
 local instance RetainedCore.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
@@ -54,7 +54,7 @@ theorem exists_boundaryTori_cylindricalCore_image
       (∀ x : K, A.ambientChart x x.val 0 = 0 ↔ x.val ∈ frontier K) ∧
       let C := CompactCarrier.ofBoundaryAtlas A O hK
       let _ := C.charts
-      ∃ T : BoundaryTori C n,
+      ∃ T : Geometrization.GraphPresentation.BoundaryTori C n,
         C.model.boundary C.Carrier = T.image ∧
         (∀ i q, (T.torusMap i q).val =
           e (D.horoballCylinderMap hΓ (σ i) (F (σ i) q, ⟨R (σ i), (hR (σ i)).le⟩))) ∧
@@ -160,4 +160,4 @@ theorem exists_boundaryTori_cylindricalCore_image
       change R (σ i) + -(R (σ i) / 2) * t.val = R (σ i) - (R (σ i) / 2) * t.val
       ring
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

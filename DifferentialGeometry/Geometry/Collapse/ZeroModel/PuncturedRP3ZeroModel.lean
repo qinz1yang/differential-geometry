@@ -20,7 +20,7 @@ noncomputable section
 open Bundle Set Function Module Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
+namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.VectorBundle DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
@@ -295,7 +295,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
         exact (rankOneParam_deck ν (fun p => -p) hνneg p.1 p.2).symm)
   have hrankOne_contMDiff :
       ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ (rankOneParam ν) :=
-    (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul (IB := 𝓡 2) (F := F)
+    (DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul (IB := 𝓡 2) (F := F)
       (V := V)).comp (contMDiff_snd.prodMk (hν.comp contMDiff_fst))
   have hrankOneQ_contMDiff :
       ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ rankOneQuotient :=
@@ -420,12 +420,11 @@ theorem exists_band_embedding_of_antipodal_unit_map
     rw [hΨ]
     exact hband z.val
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
+end DifferentialGeometry.Geometry.Collapse.ZeroModel
 
-namespace DifferentialGeometry.Topology.VectorBundle
+namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.VectorBundle
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
 
 universe u
 
@@ -446,12 +445,12 @@ theorem exists_puncturedRP3_embedding_of_antipodal_unit_map
     (hνsurj : ∀ z : TotalSpace F V, ‖z.2‖ = 1 → ∃ x, ν x = z)
     (hνneg : ∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩)
     (hνloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj)) :
-    letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+    letI := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
     ∃ (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
       (f : {z : TotalSpace F V // ‖z.2‖ ≤ 1} → projectiveThreeSpaceLift.{u}.Carrier),
       IsSmoothEmbedding (morseModelWithCornersHalfSpace 2) (𝓡 3) ∞ f ∧
       range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1} := by
-  let := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+  let := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
   obtain ⟨f, hf, hrange, -⟩ := exists_band_embedding_of_antipodal_unit_map.{u} hd ν hν hνS hνinj
     hνsurj hνneg hνloc
   obtain ⟨c, hball, -⟩ := exists_orientedBallChart_image_ball_eq.{u}
@@ -467,13 +466,13 @@ theorem exists_puncturedRP3_embedding_boundary_of_antipodal_unit_map
     (hνsurj : ∀ z : TotalSpace F V, ‖z.2‖ = 1 → ∃ x, ν x = z)
     (hνneg : ∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩)
     (hνloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj)) :
-    letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+    letI := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
     ∃ (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
       (f : {z : TotalSpace F V // ‖z.2‖ ≤ 1} → projectiveThreeSpaceLift.{u}.Carrier),
       IsSmoothEmbedding (morseModelWithCornersHalfSpace 2) (𝓡 3) ∞ f ∧
       range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1} ∧
       ∀ z, f z ∈ c.chart '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ↔ ‖z.val.2‖ = 1 := by
-  let := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+  let := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
   obtain ⟨f, hf, hrange, hval⟩ := exists_band_embedding_of_antipodal_unit_map.{u} hd ν hν hνS
     hνinj hνsurj hνneg hνloc
   obtain ⟨c, hball, hsphere⟩ := exists_orientedBallChart_image_ball_eq.{u}
@@ -494,4 +493,4 @@ theorem exists_puncturedRP3_embedding_boundary_of_antipodal_unit_map
       rw [h]
       norm_num
 
-end DifferentialGeometry.Topology.VectorBundle
+end DifferentialGeometry.Geometry.Collapse.ZeroModel.VectorBundle

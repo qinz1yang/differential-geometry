@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.TimeInterval
 
 variable {M : Type*}
 

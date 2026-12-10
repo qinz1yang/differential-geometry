@@ -13,10 +13,10 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix ENNReal
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution
+
+
+
 
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -36,7 +36,7 @@ noncomputable def boundaryFaceSum
     [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : ℝ :=
-  ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
     chartWeightedDivergenceIntegral (I := I) g α X
       ((chartAtlasPOU I M) α : M → ℝ)
 
@@ -45,19 +45,19 @@ noncomputable def boundaryFaceSum
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     boundaryFaceSum (I := I) g X =
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         chartWeightedDivergenceIntegral (I := I) g α X
           ((chartAtlasPOU I M) α : M → ℝ) := rfl
 
 section StokesGlobal
 
-variable [hI : HasSmoothBoundary E H I]
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
 
 theorem integral_divergence_with_boundary_eq_boundaryFaceSum
     [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ∫ x, divergenceGWithBoundary (I := I) g X x
+    ∫ x, Divergence.divergenceGWithBoundary (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       boundaryFaceSum (I := I) g X := by
   rw [boundaryFaceSum_def]
@@ -78,7 +78,7 @@ private lemma inner_grad_grad_continuous_of_interior_support
     tsupport_grad_g_with_boundary_section_subset_interior (I := I) g hh hh_int
   have h_eq : ∀ x : M,
       g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x) =
-        tangentSectionAction (I := I) Y f x := by
+        DirectionalDerivative.tangentSectionAction (I := I) Y f x := by
     intro x
     rw [tangentSectionAction_grad_g_with_boundary_eq_inner (I := I) g Y x]
     change g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x) =
@@ -86,7 +86,7 @@ private lemma inner_grad_grad_continuous_of_interior_support
     exact g.symm x _ _
   have hY_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x (Y x)) := Y.contMDiff
-  have h_act_cont : Continuous (tangentSectionAction (I := I) Y f) := by
+  have h_act_cont : Continuous (DirectionalDerivative.tangentSectionAction (I := I) Y f) := by
     classical
     rw [continuous_iff_continuousAt]
     intro x
@@ -94,9 +94,9 @@ private lemma inner_grad_grad_continuous_of_interior_support
     · have hx_int : x ∈ I.interior M := hY_int hx_support
       have hx_chart : x ∈ (chartAt H x).source := mem_chart_source H x
       have hx_target_int : extChartAt I x x ∈ interior (extChartAt I x).target :=
-        extChartAt_mem_interior_target_of_isInteriorPoint
+        Divergence.extChartAt_mem_interior_target_of_isInteriorPoint
           (I := I) (M := M) x hx_chart hx_int
-      have hsmooth : ContMDiffOn I 𝓘(ℝ) ∞ (tangentSectionAction (I := I) Y f)
+      have hsmooth : ContMDiffOn I 𝓘(ℝ) ∞ (DirectionalDerivative.tangentSectionAction (I := I) Y f)
           ((extChartAt I x).source ∩
             (extChartAt I x : M → E) ⁻¹' interior (extChartAt I x).target) :=
         tangentSectionAction_contMDiffOn (I := I) x Y hf
@@ -113,7 +113,7 @@ private lemma inner_grad_grad_continuous_of_interior_support
       exact ((hsmooth x hxU).continuousWithinAt.continuousAt) (hUopen.mem_nhds hxU)
     · have h_open : IsOpen (tsupport (Y : ∀ x, TangentSpace I x))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
-      have hev_zero : tangentSectionAction (I := I) Y f =ᶠ[𝓝 x]
+      have hev_zero : DirectionalDerivative.tangentSectionAction (I := I) Y f =ᶠ[𝓝 x]
           (fun _ => (0 : ℝ)) := by
         filter_upwards [h_open.mem_nhds hx_support] with y hy
         have hY_zero : (Y : ∀ z, TangentSpace I z) y = 0 := by
@@ -186,16 +186,16 @@ theorem green_first_with_boundary
   have hStokes :=
     integral_divergence_with_boundary_eq_boundaryFaceSum (I := I) g Y
   have h_leibniz : ∀ x : M,
-      divergenceGWithBoundary (I := I) g Y x =
-        f x * divergenceGWithBoundary (I := I) g X x +
-          tangentSectionAction (I := I) X f x :=
-    divergence_g_with_boundary_smoothSmul (I := I) g f hf X
+      Divergence.divergenceGWithBoundary (I := I) g Y x =
+        f x * Divergence.divergenceGWithBoundary (I := I) g X x +
+          DirectionalDerivative.tangentSectionAction (I := I) X f x :=
+    Divergence.divergence_g_with_boundary_smoothSmul (I := I) g f hf X
   have h1 : ∀ x : M,
-      f x * divergenceGWithBoundary (I := I) g X x =
+      f x * Divergence.divergenceGWithBoundary (I := I) g X x =
         f x * ΔGWithBoundary (I := I) g hh hh_int x := by
     intro x; rfl
   have h2 : ∀ x : M,
-      tangentSectionAction (I := I) X f x =
+      DirectionalDerivative.tangentSectionAction (I := I) X f x =
         g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x) := by
     intro x
     rw [tangentSectionAction_grad_g_with_boundary_eq_inner (I := I) g X x]
@@ -203,13 +203,13 @@ theorem green_first_with_boundary
       g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
     exact g.symm x _ _
   have h_combined : ∀ x : M,
-      divergenceGWithBoundary (I := I) g Y x =
+      Divergence.divergenceGWithBoundary (I := I) g Y x =
         f x * ΔGWithBoundary (I := I) g hh hh_int x +
           g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x) := by
     intro x
     rw [h_leibniz x, h1 x, h2 x]
   have h_int_eq :
-      ∫ x, divergenceGWithBoundary (I := I) g Y x
+      ∫ x, Divergence.divergenceGWithBoundary (I := I) g Y x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
         ∫ x, (f x * ΔGWithBoundary (I := I) g hh hh_int x +
                 g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x))
@@ -246,11 +246,11 @@ theorem green_first_with_boundary_face_sum_eq_zero_of_interior_support
   have hX_int : tsupport (X : ∀ x, TangentSpace I x) ⊆ I.interior M :=
     tsupport_grad_g_with_boundary_section_subset_interior (I := I) g hh hh_int
   have hY_int : tsupport (Y : ∀ x, TangentSpace I x) ⊆ I.interior M :=
-    tsupport_smoothSmul_subset_interior (I := I) hf X hX_int
+    Divergence.tsupport_smoothSmul_subset_interior (I := I) hf X hX_int
   have h_div_Y_zero :
-      ∫ x, divergenceGWithBoundary (I := I) g Y x
+      ∫ x, Divergence.divergenceGWithBoundary (I := I) g Y x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
-    integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interior_support
+    Divergence.integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interior_support
       (I := I) g Y hY_cs hY_int
   have h_stokes :=
     integral_divergence_with_boundary_eq_boundaryFaceSum (I := I) g Y
@@ -313,7 +313,7 @@ theorem green_second_with_boundary
 
 end StokesGlobal
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution

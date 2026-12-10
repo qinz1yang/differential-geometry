@@ -13,7 +13,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,19 +43,19 @@ section Augmented
 
 variable {ι κ : Type*} {M : Type*}
 
-def boundaryAugmentedMap (Fint : M → BlockSpace (fun _ : ι => ℝ²)) (B : κ → M → ℝ × ℝ)
-    (p : M) : BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
+def boundaryAugmentedMap (Fint : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (B : κ → M → ℝ × ℝ)
+    (p : M) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
   WithLp.toLp 2 (Sum.elim (fun i => Fint p i) (fun b => planeBlockEmbed (B b p)))
 
-def augmentedInteriorProj (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
-    BlockSpace (fun _ : ι => ℝ²) :=
+def augmentedInteriorProj (x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) :=
   WithLp.toLp 2 fun i => x (Sum.inl i)
 
-def augmentedInteriorIncl (y : BlockSpace (fun _ : ι => ℝ²)) :
-    BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
+def augmentedInteriorIncl (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) :
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
   WithLp.toLp 2 (Sum.elim (fun i => y i) fun _ => 0)
 
-variable (Fint : M → BlockSpace (fun _ : ι => ℝ²)) (B : κ → M → ℝ × ℝ)
+variable (Fint : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (B : κ → M → ℝ × ℝ)
 
 theorem boundaryAugmentedMap_inl (p : M) (i : ι) :
     boundaryAugmentedMap Fint B p (Sum.inl i) = Fint p i :=
@@ -88,14 +88,14 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
 
 theorem contMDiff_boundaryAugmentedMap [Fintype ι] [Fintype κ]
-    {Fint : M → BlockSpace (fun _ : ι => ℝ²)} {B : κ → M → ℝ × ℝ}
-    (hF : ContMDiff I 𝓘(ℝ, BlockSpace (fun _ : ι => ℝ²)) ∞ Fint)
+    {Fint : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)} {B : κ → M → ℝ × ℝ}
+    (hF : ContMDiff I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) ∞ Fint)
     (hB : ∀ b, ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ (B b)) :
-    ContMDiff I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ∞ (boundaryAugmentedMap Fint B) := by
+    ContMDiff I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ∞ (boundaryAugmentedMap Fint B) := by
   have hFpi : ContMDiff I 𝓘(ℝ, ∀ _ : ι, WithLp 2 (ℝ² × ℝ)) ∞
       (fun p i => Fint p i) :=
     ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι => WithLp 2 (ℝ² × ℝ) :
-      BlockSpace (fun _ : ι => ℝ²) →L[ℝ] ∀ _ : ι, WithLp 2 (ℝ² × ℝ))).contMDiff.comp hF
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] ∀ _ : ι, WithLp 2 (ℝ² × ℝ))).contMDiff.comp hF
   have hpi : ContMDiff I 𝓘(ℝ, ∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) ∞
       (fun p => Sum.elim (fun i => Fint p i) (fun b => planeBlockEmbed (B b p))) := by
     refine contMDiff_pi_module_iff.2 fun t => ?_
@@ -103,7 +103,7 @@ theorem contMDiff_boundaryAugmentedMap [Fintype ι] [Fintype κ]
     · exact contMDiff_pi_module_iff.1 hFpi i
     · exact planeBlockEmbed.contMDiff.comp (hB b)
   exact ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)).symm :
-    (∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)).contMDiff.comp hpi
+    (∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)).contMDiff.comp hpi
 
 end Augmented
 
@@ -157,11 +157,11 @@ end BoundaryCollar
 variable {ι : Type*}
 
 def boundaryOriginalMap (P : BoundaryCollar W g K A w₀ ε)
-    (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²)) :
-    W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²) :=
+    (Fint : W.Carrier → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) :
+    W.Carrier → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²) :=
   boundaryAugmentedMap Fint P.block
 
-variable (P : BoundaryCollar W g K A w₀ ε) (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²))
+variable (P : BoundaryCollar W g K A w₀ ε) (Fint : W.Carrier → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
 
 theorem boundaryOriginalMap_boundary_block (p : W.Carrier) (b : Fin P.cusp.count) :
     boundaryOriginalMap P Fint p (Sum.inr b) = planeBlockEmbed (P.block b p) :=
@@ -184,8 +184,8 @@ theorem boundaryOriginalMap_eq_interior_extension_off_collar_support {p : W.Carr
   boundaryAugmentedMap_eq_interior_off_support Fint P.block hp
 
 theorem boundaryOriginalMap_smooth [Fintype ι]
-    (hF : ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : ι => ℝ²)) ∞ Fint) :
-    ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) ∞
+    (hF : ContMDiff W.model 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) ∞ Fint) :
+    ContMDiff W.model 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) ∞
       (boundaryOriginalMap P Fint) :=
   contMDiff_boundaryAugmentedMap hF P.contMDiff_block
 
@@ -199,7 +199,7 @@ theorem contMDiff_extend_zero_of_tsupport_subset_distanceToBoundary
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier) {c : ℝ} (hc : 0 < c)
     {f : W.pieceInterior ⊤ → V}
     (hsupp : tsupport f ⊆ {x | ENNReal.ofReal c ≤ distanceToBoundary W g x})
-    (hf : letI := interiorCharted W
+    (hf : letI := DifferentialGeometry.Geometry.Boundary.interiorCharted W
       ContMDiff (𝓡 3) 𝓘(ℝ, V) ∞ f) :
     ContMDiff W.model 𝓘(ℝ, V) ∞ (Subtype.val.extend f 0) := by
   have hKc : IsClosed {y : W.Carrier | ENNReal.ofReal c ≤ distanceToBoundary W g y} :=
@@ -210,8 +210,8 @@ theorem contMDiff_extend_zero_of_tsupport_subset_distanceToBoundary
     rw [DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
     exact mem_interior_of_distanceToBoundary_pos W g
       (lt_of_lt_of_le (ENNReal.ofReal_pos.mpr hc) hy)
-  let _ := interiorCharted W
-  exact Manifold.contMDiff_extend_zero_pieceInterior W hKc.isCompact
+  let _ := DifferentialGeometry.Geometry.Boundary.interiorCharted W
+  exact Geometrization.contMDiff_extend_zero_pieceInterior W hKc.isCompact
     (W.pieceInterior ⊤).isOpen hsub subset_rfl hsupp hf.contMDiffOn
 
 end Consumer

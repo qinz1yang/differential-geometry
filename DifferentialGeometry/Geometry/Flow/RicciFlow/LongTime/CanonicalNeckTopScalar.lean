@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,26 +13,22 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem slice_canonical_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, (Hp.parameters.neckRadius v ^ 2)⁻¹ <
         metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (s.history.stageMetric (s.history.activeStage v) v)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (s.history.stageMetric (s.history.activeStage v) v)
         Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon := by
   have hv0 : (0 : ℝ) ≤ v := v.2.1
   have hvs : (v : ℝ) ≤ s.time := v.2.2
@@ -54,11 +49,11 @@ theorem slice_canonical_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSurg
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
+    refine (EventData.ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
   exact stageMetric_transport hst' hm'
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
     (fun x hx => Hp.canonical v hv0 x hx)
 
 theorem canonical_prefix_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
@@ -68,7 +63,7 @@ theorem canonical_prefix_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
       (Hp.parameters.neckRadius v ^ 2)⁻¹ <
         metricScalarAt ((sliceTowerHistory s).stageMetric
           ((sliceTowerHistory s).activeStage v) v) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
         ((sliceTowerHistory s).activeStage v) v) Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon := by
   obtain ⟨v1, h0, h1⟩ := v
@@ -82,7 +77,7 @@ theorem canonical_prefix_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
     N.restrict_sliceMetric cut v'
   exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v1 ^ 2)⁻¹ < metricScalarAt m x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
     (slice_canonical_neck Hp s v')
 
 theorem top_scalar_le {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
@@ -95,17 +90,17 @@ theorem top_scalar_le {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g
             ((sliceTowerHistory s).activeStage u) u) x0 (r0 / 2),
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 / 2 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume ((sliceTowerHistory s).stageMetric
+              DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
                 ((sliceTowerHistory s).activeStage u) u) z ρ) →
         metricScalarAt ((sliceTowerHistory s).stageMetric
           ((sliceTowerHistory s).activeStage u) u) x0 ≤ 4 * A / r0 ^ 2 := by
   obtain ⟨L, hL, hdef⟩ := canonical_volume_deficit.{u} Hp.C1 Hp.C2
   refine ⟨256 * L ^ 2 + 1, by nlinarith, fun s u hus x0 r0 hr0 hrad ε hε hEuc => ?_⟩
-  have hg : RiemannianMetricComplete (I := Manifold.ThreeSpaceModel) ((sliceTowerHistory s).stageMetric
+  have hg : RiemannianMetricComplete (I := ThreeManifold.CapCore.ThreeSpaceModel) ((sliceTowerHistory s).stageMetric
       ((sliceTowerHistory s).activeStage u) u) :=
     RiemannianMetricComplete.of_compact _
   have h := DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
-    (I := Manifold.ThreeSpaceModel) L hL
+    (I := ThreeManifold.CapCore.ThreeSpaceModel) L hL
     ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) hg
     ((Hp.parameters.neckRadius u ^ 2)⁻¹)
     (fun z hz => by

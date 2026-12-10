@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [NeZero (Module.finrank ℝ E)]
 
-variable {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+variable {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
   (hS : IsSolutionOn S D)
   (hcomplete : ∀ t ∈ D.regular,
     RiemannianMetricComplete (I := I) (S.metric t))
@@ -44,7 +44,7 @@ private theorem scalar_trace_finite_left
   have hlimit := hamilton_finite_origin_matrix_limit
     (q := deriv (fun s : ℝ => S.scalar s x) t)
     (c := 2 * S.scalar t x) (sub_pos.mpr hat) (fun α hα => by
-      let clock : HarnackClock := ⟨a + α, t, by linarith [hα.2]⟩
+      let clock : Analysis.Multilinear.Alternating.HarnackClock := ⟨a + α, t, by linarith [hα.2]⟩
       have hclock : Set.Icc clock.origin clock.time ⊆ D.regular := by
         intro s hs
         exact hregular ⟨(lt_add_of_pos_right a hα.1).trans_le hs.1, hs.2⟩

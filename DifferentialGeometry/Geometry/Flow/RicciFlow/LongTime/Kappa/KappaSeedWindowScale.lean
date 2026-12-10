@@ -36,13 +36,13 @@ theorem seedWindow_of_sameRadius_ratio {nr : ℝ → ℝ} {Tn r : ℕ → ℝ}
   have h := (le_div_iff₀ (hnr n)).mp hr
   simpa using h
 
-theorem badPoint_scalar_le_native (H : ObservedHistory.{u}) (q : CutoffParameters)
+theorem badPoint_scalar_le_native (H : EventData.ObservedHistory.{u}) (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcanonical : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ < metricScalarAt (H.stageMetric (H.activeStage v) v) z →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         (H.stageMetric (H.activeStage v) v) eps C1 C2 z, W.capTubeHasNeckChart eps)
     (hderivative : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →

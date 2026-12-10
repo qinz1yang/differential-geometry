@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -40,14 +40,14 @@ theorem contMDiff_fibreReturnMap_of_comp_isSmoothEmbedding {M : Type u} [Topolog
     (hΦp : ∀ t q, p (Φ t q) = Circle.exp t * p q) {fibre : ClosedCell 2 → M}
     (hfibre_sm : ContMDiff (𝓡∂ 2) (𝓡∂ 3) ∞ fibre) (hφ : IsSmoothEmbedding (𝓡∂ 2) J' ∞ (ι ∘ fibre))
     (hrange : range fibre = p ⁻¹' {1}) {s : ℝ} (hs : Circle.exp s = 1) :
-    ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ (fibreReturnMap Φ fibre s) := by
-  have hret := fibre_fibreReturnMap hΦp hrange hs
+    ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ (SolidTorus.fibreReturnMap Φ fibre s) := by
+  have hret := SolidTorus.fibre_fibreReturnMap hΦp hrange hs
   have hg : ContMDiff (𝓡∂ 2) J' ∞ (fun x => ι (Φ s (fibre x))) :=
     hι.comp (hΦ.comp (contMDiff_const.prodMk hfibre_sm))
   have hgf : range (fun x => ι (Φ s (fibre x))) ⊆ range (ι ∘ fibre) := by
     rintro _ ⟨x, rfl⟩
-    exact ⟨fibreReturnMap Φ fibre s x, by simp only [Function.comp_apply, hret]⟩
-  have hlift : fibreReturnMap Φ fibre s = hφ.lift (fun x => ι (Φ s (fibre x))) hgf := by
+    exact ⟨SolidTorus.fibreReturnMap Φ fibre s x, by simp only [Function.comp_apply, hret]⟩
+  have hlift : SolidTorus.fibreReturnMap Φ fibre s = hφ.lift (fun x => ι (Φ s (fibre x))) hgf := by
     funext x
     apply hφ.isEmbedding.injective
     rw [hφ.comp_lift hgf x]
@@ -67,16 +67,16 @@ theorem exists_monodromy {M : Type u} [TopologicalSpace M]
     (hφ : IsSmoothEmbedding (𝓡∂ 2) J' ∞ (ι ∘ fibre)) (hrange : range fibre = p ⁻¹' {1}) :
     ∃ μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2,
       ∀ x, fibre (μ x) = Φ (2 * Real.pi) (fibre x) := by
-  refine ⟨{ toFun := fibreReturnMap Φ fibre (2 * Real.pi)
-            invFun := fibreReturnMap Φ fibre (-(2 * Real.pi))
-            left_inv := fibreReturnMap_neg_apply hΦadd hΦp hfibre_inj hrange Circle.exp_two_pi
+  refine ⟨{ toFun := SolidTorus.fibreReturnMap Φ fibre (2 * Real.pi)
+            invFun := SolidTorus.fibreReturnMap Φ fibre (-(2 * Real.pi))
+            left_inv := SolidTorus.fibreReturnMap_neg_apply hΦadd hΦp hfibre_inj hrange Circle.exp_two_pi
             right_inv := fun x => ?_
             contMDiff_toFun := contMDiff_fibreReturnMap_of_comp_isSmoothEmbedding ι hι hΦ hΦp hfibre_sm hφ hrange
               Circle.exp_two_pi
             contMDiff_invFun := contMDiff_fibreReturnMap_of_comp_isSmoothEmbedding ι hι hΦ hΦp hfibre_sm hφ hrange
               (by rw [Circle.exp_neg, Circle.exp_two_pi, inv_one]) },
-    fun x => fibre_fibreReturnMap hΦp hrange Circle.exp_two_pi x⟩
-  have h := fibreReturnMap_neg_apply hΦadd hΦp hfibre_inj hrange
+    fun x => SolidTorus.fibre_fibreReturnMap hΦp hrange Circle.exp_two_pi x⟩
+  have h := SolidTorus.fibreReturnMap_neg_apply hΦadd hΦp hfibre_inj hrange
     (s := -(2 * Real.pi)) (by rw [Circle.exp_neg, Circle.exp_two_pi, inv_one]) x
   rwa [neg_neg] at h
 
@@ -96,17 +96,17 @@ theorem monodromy_preservesOrientation [ConnectedSpace M]
     (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)
     (hfμ : ∀ x, fibre (μ x) = Φ (2 * Real.pi) (fibre x))
     (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2) : μ.preservesOrientation o o := by
-  let _ : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
-  obtain ⟨x₀, hx₀⟩ := exists_fixedPoint_closedCell_two μ.continuous
+  let _ : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.SolidTorus.closedCell_two_preconnectedSpace
+  obtain ⟨x₀, hx₀⟩ := SolidTorus.exists_fixedPoint_closedCell_two μ.continuous
   set q₀ := fibre x₀ with hq₀
   have hq₀fix : Φ (2 * Real.pi) q₀ = q₀ := by
     rw [hq₀, ← hfμ, hx₀]
   have hΦpres : (Φ (2 * Real.pi)).preservesOrientation oM oM :=
     DifferentialGeometry.Topology.Manifold.preservesOrientation_of_contMDiff_flow oM Φ hΦ0 hΦ
       (2 * Real.pi)
-  have hdetΦ := (preservesOrientation_iff_det_mfderiv_pos_of_apply_eq oM q₀
+  have hdetΦ := (SolidTorus.preservesOrientation_iff_det_mfderiv_pos_of_apply_eq oM q₀
     hq₀fix).mp hΦpres
-  rw [preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o x₀ hx₀]
+  rw [SolidTorus.preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o x₀ hx₀]
   have hp1 : ∀ x, p (fibre x) = 1 := by
     intro x
     have h : fibre x ∈ p ⁻¹' {1} := hrange ▸ mem_range_self x
@@ -147,7 +147,7 @@ theorem monodromy_preservesOrientation [ConnectedSpace M]
     rw [hcomp] at h
     change _ = ℓ X at h
     rw [← h]
-    exact mfderiv_circle_rotation_coe_ne_zero (p q₀)
+    exact SolidTorus.mfderiv_circle_rotation_coe_ne_zero (p q₀)
   have hTA : ∀ w, T (i w) = i (A w) := by
     intro w
     have hfun : fibre ∘ μ = (Φ (2 * Real.pi)) ∘ fibre := by

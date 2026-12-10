@@ -9,16 +9,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
-open Bundle Set _root_.Manifold Metric Filter
+
+open _root_.Bundle Set _root_.Manifold _root_.Metric Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -43,7 +42,7 @@ theorem exists_subsequence_curvDerivNorm_bound_and_injectivityRadius_on_ball_of_
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     (A : ℝ) (hA : 0 < A) :
     ∃ ρ : ℝ, 0 < ρ ∧
       ∃ φ : ℕ → ℕ, StrictMono φ ∧
@@ -63,9 +62,9 @@ theorem exists_subsequence_curvDerivNorm_bound_and_injectivityRadius_on_ball_of_
             ∀ x : (X.obj (φ j)).M,
               riemannianEDistOf (I := I) (X.obj (φ j)).metric (X.obj (φ j)).basepoint x ≤
                 ENNReal.ofReal (n : ℝ) →
-              curvDerivNorm (I := I) p (X.obj (φ j)).metric x ≤ C n p := by
+              CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj (φ j)).metric x ≤ C n p := by
   obtain ⟨ρ, hρ, hρev⟩ :=
-    exists_uniform_injectivity_radius_on_ball_of_local_jets X hcomplete hconn hinj hjets A hA
+    BoundedGeometry.InjectivityRadiusDecay.exists_uniform_injectivity_radius_on_ball_of_local_jets X hcomplete hconn hinj hjets A hA
   obtain ⟨φ, hφ, hφρ, C, hC0, hC⟩ :=
     exists_subsequence_curvDerivNorm_ball_le_of_local_jets_and_eventually X hjets
       (Q := fun j =>
@@ -77,5 +76,5 @@ theorem exists_subsequence_curvDerivNorm_bound_and_injectivityRadius_on_ball_of_
       hρev
   exact ⟨ρ, hρ, φ, hφ, hφρ, C, hC0, hC⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds

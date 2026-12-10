@@ -13,7 +13,6 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -23,23 +22,19 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc < γc / 1000)
     (hγc : 0 < γc) (hγc1 : γc < 1 / 100) (K : ℕ) (hK : 5 ≤ K) :
@@ -70,33 +65,33 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
       (∀ p ∈ U₂, ∀ a, dist a p < Δ * ρ a → a ∈ U₁) →
       (∀ p ∈ U₂, ∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
         CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
-        fourPointComparison 0 (univ : Set C) ∧
+        Comparison.fourPointComparison 0 (univ : Set C) ∧
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-        Nonempty (@KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
       (∀ p ∈ U₁, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ₀ / ρ p) ^ 2)) →
-      (∀ p ∈ U₁, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ₀ / ρ p) ^ 2)) →
+      (∀ p ∈ U₁, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       (∀ p ∈ U₁, ∀ y ∈ ball p (4 * (1 + 2 * 2000000 + 1 / 3) * Δ * ρ p),
-        SectionalBoundedBelowAt g y (-((4 * (1 + 2 * 2000000 + 1 / 3) * Δ * ρ p) ^ 2)⁻¹)) →
-      (∀ p ∈ U₁, v ≤ (DifferentialGeometry.Geometry.Collapse.ballVolume
-        (normalizedCenterMetric g (ρ p) (hρpos p)) p 1).toReal) →
+        Comparison.SectionalBoundedBelowAt g y (-((4 * (1 + 2 * 2000000 + 1 / 3) * Δ * ρ p) ^ 2)⁻¹)) →
+      (∀ p ∈ U₁, v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume
+        (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) p 1).toReal) →
       (∀ p ∈ U₁, ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
-        ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
-          curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R) →
-      ∃ F : EdgeFamilyOn X g hmetric ρ hρpos β Δ σc μ b s b' s' ε γc βc U₁ U₂,
+        ∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) p R,
+          curvatureDerivativeNorm (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R) →
+      ∃ F : Collapse.EdgeFamilyOn X g hmetric ρ hρpos β Δ σc μ b s b' s' ε γc βc U₁ U₂,
         (∀ j (hj : j ∈ F.centres),
           let c := F.chart j hj
           let A : Set X := closure
             {y | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρpos y))) y Δ b' s'}
           let hMc : CompleteSpace X := ‹CompleteSpace X›
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-          letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          letI := Collapse.radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
             Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-            radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            Collapse.radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace X :=
             (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
           (c.Qn j = 0 ∧
@@ -115,28 +110,28 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
             {y | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρpos y))) y Δ b' s'}
           let hMc : CompleteSpace X := ‹CompleteSpace X›
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-          letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          letI := Collapse.radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
             Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-            radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            Collapse.radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace X :=
             (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
           let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
             scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g
           have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-          ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+          ∃ P : Collapse.EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
             (fun x => Fs x / ρ j), P.toEdgeChart = c) ∧
         ∀ j (hj : j ∈ F.centres),
           let c := F.chart j hj
           let Fs := F.smoothing
           let hMc : CompleteSpace X := ‹CompleteSpace X›
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-          letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          letI := Collapse.radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
             Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-            radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            Collapse.radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace X :=
             (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
           ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → X, Continuous sec ∧
@@ -158,7 +153,7 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
   obtain ⟨b₁, hb₁, hE⟩ := hE σc ε μ τ κ₀ s b' s' hσc (hσcσ₀.trans (min_le_left _ _))
     (hσcσ₀.trans (min_le_right _ _)) hε hε1 hε8 hμ hμ1 hμ8 hτ (hττ₀.trans (min_le_left _ _))
     (hττ₀.trans (min_le_right _ _)) hθ hκ₀.le le_rfl hb'd hs'd hb'e hs'e hsb' hss'
-  obtain ⟨a₀, ha₀, hdens⟩ := exists_strong_edge_density_riemannian.{0, 0, 0, 0}
+  obtain ⟨a₀, ha₀, hdens⟩ := Collapse.exists_strong_edge_density_riemannian.{0, 0, 0, 0}
     (I := 𝓘(ℝ, E3)) hβ₂ hβ₂small hΔ hs hssmall
   refine ⟨a₀, b₁, ha₀, hb₁, fun Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 v hv Aprof => ?_⟩
   have hΛc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ.le
@@ -190,10 +185,10 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
     linarith only [hΛΔ]
   let Es : Set X := {a | a ∈ U₁ ∧
     @isEdgePoint.{0, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s}
-  let N : Set X := {p | p ∈ U₂ ∧ p ∈ scaledSplittingStratum.{0, 0} ρ hρpos β 1 ∧
+  let N : Set X := {p | p ∈ U₂ ∧ p ∈ SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρpos β 1 ∧
     ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))}
   have hN : ∀ p ∈ N, ∃ q ∈ Es, dist p q < Δ * ρ q := by
     rintro p ⟨hpU, hpS, hns⟩
@@ -201,7 +196,7 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
     have hnonslim : letI := mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         ∀ (A : Type) [MetricSpace A] (a : A), Bornology.IsBounded (univ : Set A) →
           diam (univ : Set A) < 1000 * Δ →
-          ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)) := by
+          ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)) := by
       intro A mA a hbdd hdiam hne
       exact hns ⟨A, mA, a, hbdd, hdiam, hne⟩
     obtain ⟨a, ha, hd⟩ := (hdens X g hmetric (Real.toNNReal Λ) ρ hρpos hρlip
@@ -226,7 +221,7 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
              disjoint_centres := hJedisj
              covers_strong := fun a ha hE => hcovE a ⟨ha, hE⟩
              covers_nonslim := fun p hp hns => hcov p (Or.inl ⟨hp.1, hp.2, hns⟩)
-             multiplicity := fun x => ncard_disjoint_family_balls_le_proper g hEnorm
+             multiplicity := fun x => Collapse.ncard_disjoint_family_balls_le_proper g hEnorm
                finrank_euclideanSpace_fin hρlip hρpos hΔpos hbudgetM hJefin hJedisj
                (fun j hj => hsecM j (hJeU j hj)) x
              smoothing := fun _ => 0
@@ -239,7 +234,7 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
       fun j hj => (notMem_empty j hj).elim,
       fun j hj => (notMem_empty j hj).elim⟩
   have hcentre := fun p (hp : p ∈ hJefin.toFinset) =>
-    normalized_volume_and_derivatives g hEnorm (p := p) (b := b) (hρpos p) (K := K) Aprof
+    Collapse.normalized_volume_and_derivatives g hEnorm (p := p) (b := b) (hρpos p) (K := K) Aprof
       (hvol0 p (hJeU p (hJefin.mem_toFinset.mp hp)))
       (hder0 p (hJeU p (hJefin.mem_toFinset.mp hp)))
   obtain ⟨F, hF0, hFL, hFc⟩ := hE X g hEnorm o ρ hρpos hJefin.toFinset
@@ -258,7 +253,7 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
             disjoint_centres := hJedisj
             covers_strong := fun a ha hE => hcovE a ⟨ha, hE⟩
             covers_nonslim := fun p hp hns => hcov p (Or.inl ⟨hp.1, hp.2, hns⟩)
-            multiplicity := fun x => ncard_disjoint_family_balls_le_proper g hEnorm
+            multiplicity := fun x => Collapse.ncard_disjoint_family_balls_le_proper g hEnorm
               finrank_euclideanSpace_fin hρlip hρpos hΔpos hbudgetM hJefin hJedisj
               (fun j hj => hsecM j (hJeU j hj)) x
             smoothing := F
@@ -273,4 +268,4 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
   · obtain ⟨-, -, sec, hsc, hsec⟩ := (hec j hj).2.2
     exact ⟨sec, hsc, hsec⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

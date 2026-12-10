@@ -14,15 +14,15 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold BigOperators
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Maximal
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -52,9 +52,9 @@ def normalExp (S : Set M) :
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 @[simp] theorem normalExp_zero (p : S) :
     normalExp (I := I) g hEnorm S ⟨p, 0⟩ = p.1 :=
-  expMapIntrinsic_zero (I := I) g hEnorm p.1
+  Exponential.expMapIntrinsic_zero (I := I) g hEnorm p.1
 
-theorem normalExp_contMDiff (hconv : IsTotallyConvex (I := I) g S)
+theorem normalExp_contMDiff (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -69,18 +69,18 @@ theorem normalExp_contMDiff (hconv : IsTotallyConvex (I := I) g S)
   let _ := a.totalSpaceTopology
   let _ := a.toFiberBundle
   let _ := a.toVectorBundle
-  exact (intrinsicExp_smooth (I := I) g hEnorm).comp
+  exact (Exponential.Intrinsic.intrinsicExp_smooth (I := I) g hEnorm).comp
     (normalBundleInclusion_contMDiff g hEnorm hconv hB)
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 private theorem tangentChartExp_fixed_base (p : M) (v : E) :
-    tangentChartExp (I := I) g hEnorm p (extChartAt I p p, v) =
+    Exponential.DiagonalExponential.tangentChartExp (I := I) g hEnorm p (extChartAt I p p, v) =
       extChartAt I p (expMapIntrinsic (I := I) g hEnorm p v) := by
   let z : TangentBundle I M := ⟨p, (0 : E)⟩
   let w : TangentBundle I M := ⟨p, v⟩
   have hw : w ∈ (extChartAt I.tangent z).source := by
     rw [extChartAt_source]
-    exact (mem_chartAt_modelProd_zero_source_iff (I := I) p w).mpr (mem_chart_source H p)
+    exact (Exponential.ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) p w).mpr (mem_chart_source H p)
   have hc : extChartAt I.tangent z w = (extChartAt I p p, v) := by
     rw [TangentBundle.extChartAt_tangent_zero_apply_chartFiber (I := I) p
       (p := w) (mem_chart_source H p)]
@@ -88,7 +88,7 @@ private theorem tangentChartExp_fixed_base (p : M) (v : E) :
   have hi : (extChartAt I.tangent z).symm (extChartAt I p p, v) = w := by
     rw [← hc]
     exact (extChartAt I.tangent z).left_inv hw
-  rw [tangentChartExp_apply]
+  rw [Exponential.DiagonalExponential.tangentChartExp_apply]
   change extChartAt I p
     (expMapIntrinsic (I := I) g hEnorm
       ((extChartAt I.tangent z).symm (extChartAt I p p, v)).proj
@@ -96,7 +96,7 @@ private theorem tangentChartExp_fixed_base (p : M) (v : E) :
   rw [hi]
 
 theorem normalExp_isLocalDiffeomorphAt_zero
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
     let a := normalBundlePrebundle g hEnorm hconv hB
@@ -174,10 +174,10 @@ theorem normalExp_isLocalDiffeomorphAt_zero
   have hbase : (fun u : FB => G (u, 0)) =ᶠ[𝓝 u₀] σ := by
     filter_upwards [hW] with u hu
     rw [hformula hu]
-    simp only [Pi.zero_apply, zero_smul, Finset.sum_const_zero, expMapIntrinsic_zero]
+    simp only [Pi.zero_apply, zero_smul, Finset.sum_const_zero, Exponential.expMapIntrinsic_zero]
     rfl
   have hfiber : (fun v : FN => G (u₀, v)) =ᶠ[𝓝 (0 : FN)]
-      (fun v : FN => tangentChartExp (I := I) g hEnorm p.1 (extChartAt I p.1 p.1, N v)) := by
+      (fun v : FN => Exponential.DiagonalExponential.tangentChartExp (I := I) g hEnorm p.1 (extChartAt I p.1 p.1, N v)) := by
     filter_upwards with v
     have hu : (cB.symm u₀).1 ∈ W := by rwa [hq₀]
     rw [hformula hu v, hq₀]
@@ -195,12 +195,12 @@ theorem normalExp_isLocalDiffeomorphAt_zero
     have hlaunch : HasFDerivAt (fun v : FN => (extChartAt I p.1 p.1, N v))
         ((0 : FN →L[ℝ] E).prod N) (0 : FN) :=
       (hasFDerivAt_const (extChartAt I p.1 p.1) (0 : FN)).prodMk N.hasFDerivAt
-    have he : HasFDerivAt (tangentChartExp (I := I) g hEnorm p.1)
+    have he : HasFDerivAt (Exponential.DiagonalExponential.tangentChartExp (I := I) g hEnorm p.1)
         (ContinuousLinearMap.fst ℝ E E + ContinuousLinearMap.snd ℝ E E)
         (extChartAt I p.1 p.1, N 0) := by
-      simpa only [map_zero] using tangentChartExp_hasFDerivAt_zero (I := I) g hEnorm p.1
+      simpa only [map_zero] using Exponential.DiagonalExponential.tangentChartExp_hasFDerivAt_zero (I := I) g hEnorm p.1
     have hN : HasFDerivAt
-        (fun v : FN => tangentChartExp (I := I) g hEnorm p.1 (extChartAt I p.1 p.1, N v))
+        (fun v : FN => Exponential.DiagonalExponential.tangentChartExp (I := I) g hEnorm p.1 (extChartAt I p.1 p.1, N v))
         N (0 : FN) := by
       apply (he.comp (0 : FN) hlaunch).congr_fderiv
       apply ContinuousLinearMap.ext
@@ -224,11 +224,11 @@ theorem normalExp_isLocalDiffeomorphAt_zero
       _ = L v + N w := by rw [hl, hr]
       _ = A (v, w) := (hA v w).symm
   change IsLocalDiffeomorphAt IN I ∞ f z₀
-  apply isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible
+  apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible
     isOpen_univ (mem_univ z₀) hf.contMDiffOn
   rw [hG, hc₀]
   exact ⟨A, (hD.fderiv.trans hDA).symm⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

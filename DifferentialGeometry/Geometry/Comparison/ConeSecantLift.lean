@@ -66,7 +66,7 @@ theorem dist_mk_one_secLift_pos {p a : Y} (hpa : 0 < dist p a)
 
 end Metric.EuclideanCone
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Metric.EuclideanCone
 
@@ -75,7 +75,7 @@ variable {Y : Type*} [MetricSpace Y]
 theorem comparisonAngle_secLift {p a b : Y}
     (hpa : 0 < dist p a) (hpb : 0 < dist p b)
     (ha : dist p a < Real.pi / 2) (hb : dist p b < Real.pi / 2) :
-    comparisonAngle (dist (mk 1 p) (secLift p a ha))
+    Toponogov.comparisonAngle (dist (mk 1 p) (secLift p a ha))
       (dist (mk 1 p) (secLift p b hb)) (dist (secLift p a ha) (secLift p b hb)) =
       sphericalComparisonAngle (dist p a) (dist p b) (dist a b) := by
   have hca : 0 < Real.cos (dist p a) :=
@@ -96,9 +96,9 @@ theorem comparisonAngle_secLift {p a b : Y}
   dsimp only [Prod.fst, Prod.snd] at hsq
   rw [min_eq_right hab.le] at hsq
   rw [dist_mk_one_secLift, dist_mk_one_secLift, secLift, secLift, dist_mk,
-    comparisonAngle, comparisonCosine]
+    Toponogov.comparisonAngle, Toponogov.comparisonCosine]
   simp only [NNReal.coe_mk]
   rw [hsq, sphericalComparisonAngle,
     spherical_comparison_cosine_eq_secant_quotient hca.ne' hcb.ne' hsa.ne' hsb.ne']
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

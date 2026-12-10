@@ -23,24 +23,22 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
-open DifferentialGeometry.Topology.HalfCollar
 
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -60,7 +58,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace BoundaryStageChainWithBounds
+
 
 theorem deriv_lt_two (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
     (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
@@ -77,9 +75,9 @@ theorem deriv_lt_two (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ 
   have hN := C.toChain.numbers
   have hd1 : (5 / 3 * Ξ 1 * Sg 1 + (1 + Ξ 1) * c 0) * bcut * (bder + c 0) + Ξ 1 * (bder + c 0) +
       eg 1 + 2 * c 0 < c 1 := hN.2.2.2.2.2.2.2.2.1
-  have hc := BoundaryStageChain.budgets C.toChain
-  have h := deriv_stage C hmap hcore htr hztm 2 p hc.2.2.1 (fun v =>
-    (deriv_lt_one C hmap hcore htr hztm p v).trans
+  have hc := BoundaryStage.budgets C.toChain
+  have h := FacesLabelsLayer.BoundaryStageChainWithBounds.deriv_stage C hmap hcore htr hztm 2 p hc.2.2.1 (fun v =>
+    (FacesLabelsLayer.BoundaryStageChainWithBounds.deriv_lt_one C hmap hcore htr hztm p v).trans
       (mul_le_mul_of_nonneg_right hd1.le (Real.sqrt_nonneg _))) v
   refine h.trans (le_of_eq ?_)
   simp only [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
@@ -98,8 +96,8 @@ theorem stage_derivative_lt (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut b
   have hN := C.toChain.numbers
   intro k
   fin_cases k
-  · exact ⟨_, hN.2.2.2.1, deriv_lt_zero C hmap hcore htr hztm⟩
-  · exact ⟨_, hN.2.2.2.2.2.2.2.2.1, deriv_lt_one C hmap hcore htr hztm⟩
+  · exact ⟨_, hN.2.2.2.1, FacesLabelsLayer.BoundaryStageChainWithBounds.deriv_lt_zero C hmap hcore htr hztm⟩
+  · exact ⟨_, hN.2.2.2.2.2.2.2.2.1, FacesLabelsLayer.BoundaryStageChainWithBounds.deriv_lt_one C hmap hcore htr hztm⟩
   · exact ⟨_, hN.2.2.2.2.2.2.2.2.2.2.2.2.2, deriv_lt_two C hmap hcore htr hztm⟩
 
 theorem derivative_on_boundary_chain (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -124,18 +122,18 @@ theorem derivative_on_boundary_chain (C : WithBounds P M Bscale F Φ DP Kj Ξ c 
   have hη : ∀ᶠ y in 𝓝 x, (augmentedBoundaryCoord i (boundaryOriginalMap P M Bscale F y)).1 =
       P.toBoundaryCollar.height i y := by
     filter_upwards [hO.mem_nhds ⟨hx, by linarith, by linarith⟩] with y hy
-    rw [BoundarySupplyCore.augmentedBoundaryCoord_boundaryOriginalMap y i,
+    rw [CoreLayer1.augmentedBoundaryCoord_boundaryOriginalMap y i,
       P.toBoundaryCollar.block_eq_of_mem_safeBand i ⟨hy.1, hy.2.1.le, hy.2.2.le⟩]
   obtain ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb0, he, -⟩ := C.std
   have hEd := (C.stage_smooth hmap hcore htr hztm 3).mdifferentiableAt (x := x) (by simp)
-  have hFd := (BoundarySupplyCore.boundaryOriginalMap_smooth (P := P) hΛ hΔ hμ hτ hΔΛ hV hβ1 hb0 he
+  have hFd := (BoundaryStage.boundaryOriginalMap_smooth (P := P) hΛ hΔ hμ hτ hΔΛ hV hβ1 hb0 he
       htr
     hztm).mdifferentiableAt (x := x) (by simp)
   obtain ⟨Hd, hHd, hder⟩ := stage_derivative_lt C hmap hcore htr hztm 2
   exact (abs_mvfderiv_chainBoundaryU_sub_le i hEd hFd hη v).trans
     ((hder x v).trans (mul_le_mul_of_nonneg_right hHd.le (Real.sqrt_nonneg _)))
 
-end BoundaryStageChainWithBounds
+
 
 namespace WithBounds
 
@@ -165,16 +163,16 @@ theorem cuspCore_on_boundary_chain_component (C : WithBounds P M Bscale F Φ DP 
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
       BoundaryCollar.BoundaryGeometricOutput P.toBoundaryCollar
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
-        (BoundarySupplyCore.zeroBall (M := M) (Bscale := Bscale) (F := F)) := by
+        (CoreLayer1.zeroBall (M := M) (Bscale := Bscale) (F := F)) := by
   have hsep := DP.separated
   exact Chain.row_chain C.toChain (fun z i => hsep.2.1 z.1 z.2 i)
     (fun i => contMDiff_chainBoundaryU (C.stage_smooth hmap hcore htr hztm 3) i)
-    (epsBoundary_lt hrd hrdc) (BoundaryStageChain.c_two_pos C.toChain).le
+    (epsBoundary_lt hrd hrdc) (BoundaryStage.c_two_pos C.toChain).le
     C.validity.c_two_lt_one_hundred_thousandth
-    ((BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore hrd
-        hprem).2.1 3) ((BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C
+    ((FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore hrd
+        hprem).2.1 3) ((FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C
         hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hθ hrd hrd4 hprem).1 3)
-    (BoundaryStageChainWithBounds.derivative_on_boundary_chain C hmap hcore htr hztm)
+    (BoundaryStage.derivative_on_boundary_chain C hmap hcore htr hztm)
 
 theorem coreSpec_on_chain (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
     (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
@@ -199,24 +197,24 @@ theorem coreSpec_on_chain (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bde
     (hθ : θ < 1 / 100) :
     BoundaryCollar.BoundaryCuspCoreSpec P.toBoundaryCollar
       (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
-      (BoundarySupplyCore.zeroBall (M := M) (Bscale := Bscale) (F := F)) := by
+      (CoreLayer1.zeroBall (M := M) (Bscale := Bscale) (F := F)) := by
   have hsep := DP.separated
   exact P.toBoundaryCollar.boundaryCuspCoreSpec
     (cuspTolerance_le_thousandth _ _ _)
     (fun i => contMDiff_chainBoundaryU (C.stage_smooth hmap hcore htr hztm 3) i)
-    (epsBoundary_lt hrd hrdc) (BoundaryStageChain.c_two_pos C.toChain).le
+    (epsBoundary_lt hrd hrdc) (BoundaryStage.c_two_pos C.toChain).le
     C.validity.c_two_lt_one_hundred_thousandth
-    ((BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore hrd
-        hprem).2.1 3) ((BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C
+    ((FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore hrd
+        hprem).2.1 3) ((FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C
         hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hθ hrd hrd4 hprem).1 3)
-    (BoundaryStageChainWithBounds.derivative_on_boundary_chain C hmap hcore htr hztm)
+    (BoundaryStage.derivative_on_boundary_chain C hmap hcore htr hztm)
     (fun i j hij => (hsep.1 i j hij).1)
-    (BoundarySupplyCore.zeroBall (M := M) (Bscale := Bscale) (F := F)) (fun z i => hsep.2.1 z.1 z.2
+    (CoreLayer1.zeroBall (M := M) (Bscale := Bscale) (F := F)) (fun z i => hsep.2.1 z.1 z.2
         i)
 
 end WithBounds
 
-namespace BoundaryStageChainWithBounds
+
 
 theorem cuspCore_disjoint_actualZeroDomain (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ
     cadj)
@@ -244,11 +242,11 @@ theorem cuspCore_disjoint_actualZeroDomain (C : WithBounds P M Bscale F Φ DP Kj
     (hθ : θ < 1 / 100)
     (i : Fin P.cusp.count) (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) :
     Disjoint (C.toChain.cuspCore i) (C.toChain.actualZeroDomain k) :=
-  BoundarySupplyCore.cuspCore_disjoint_of_subset_supplyZeroBall
+  CoreLayer1.cuspCore_disjoint_of_subset_supplyZeroBall
     (C.coreSpec_on_chain hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore htr hztm hrd hrd4
         hrdc hprem hθ) C.toChain.actualZeroDomain
     (fun k => k.1) (fun k => ⟨(Set.Finite.mem_toFinset _).mp k.2,
-      actualZeroDomain_subset_ball C hmap hcore k (hzt k)⟩) i k
+      FacesLabelsLayer.BoundaryStageChainWithBounds.actualZeroDomain_subset_ball C hmap hcore k (hzt k)⟩) i k
 
 theorem cuspFront_subset_closure_interior (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ
     cadj)
@@ -274,9 +272,9 @@ theorem cuspFront_subset_closure_interior (C : WithBounds P M Bscale F Φ DP Kj 
     (hθ : θ < 1 / 100) (i : Fin P.cusp.count) :
     C.toChain.cuspFront i ⊆ closure (interior (C.toChain.cuspCore i)) := by
   have hεd := epsBoundary_lt hrd hrdc
-  have hBI := (BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore
+  have hBI := (FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore
       hrd hprem).2.1 3 i
-  have hBFM := (BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C hmap
+  have hBFM := (FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C hmap
       hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hθ hrd hrd4 hprem).1 3 i
   have hc₃ := C.validity.c_two_lt_one_hundred_thousandth
   have hR := BoundaryCollar.register_R hεd hc₃
@@ -292,7 +290,7 @@ theorem cuspFront_subset_closure_interior (C : WithBounds P M Bscale F Φ DP Kj 
     rw [P.toBoundaryCollar.cuspFront_eq hεd hBI hBFM] at hx
     exact hx
   have hreg := P.toBoundaryCollar.mfderiv_coreLevel_ne_zero i
-    (cuspTolerance_le_thousandth _ _ _) hu (BoundaryStageChain.c_two_pos C.toChain).le hR
+    (cuspTolerance_le_thousandth _ _ _) hu (BoundaryStage.c_two_pos C.toChain).le hR
     (fun y _ => (hBI y).1) (derivative_on_boundary_chain C hmap hcore htr hztm i) (le_of_eq hx40)
   have hcl := mem_closure_lt_of_mfderiv_ne_zero hint hreg
   rw [hx40] at hcl
@@ -343,10 +341,10 @@ theorem frontier_M₁_of_defining (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw 
   rw [hM, hR]
   refine DifferentialGeometry.Topology.frontier_compl_interior_iUnion ?_ ?_ ?_ ?_
   · rintro (k | i)
-    · exact (isCompact_actualZeroDomain C hmap hcore htr hztm k (hzt k)).isClosed
+    · exact (FacesLabelsLayer.BoundaryStageChainWithBounds.isCompact_actualZeroDomain C hmap hcore htr hztm k (hzt k)).isClosed
     · exact (hcomp i).compact_core.isClosed
   · rintro (k | i) (k' | i') hne
-    · exact actualZeroDomain_pairwise_disjoint C hmap hcore hzt fun h => hne (congrArg Sum.inl h)
+    · exact FacesLabelsLayer.BoundaryStageChainWithBounds.actualZeroDomain_pairwise_disjoint C hmap hcore hzt fun h => hne (congrArg Sum.inl h)
     · exact (cuspCore_disjoint_actualZeroDomain C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2
         hcore hzt htr hztm hrd hrd4 hrdc hprem hθ i' k).symm
     · exact cuspCore_disjoint_actualZeroDomain C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2
@@ -356,11 +354,11 @@ theorem frontier_M₁_of_defining (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw 
     · exact Zd.frontier_eq k
     · exact (hcomp i).relative_frontier_eq
   · rintro (k | i)
-    · exact actualZeroFace_subset_closure_interior C hmap hcore Zd k (hzt k)
+    · exact FacesLabelsLayer.BoundaryStageChainWithBounds.actualZeroFace_subset_closure_interior C hmap hcore Zd k (hzt k)
     · exact cuspFront_subset_closure_interior C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2
         hcore htr hztm hrd hrd4 hrdc hprem hθ i
 
-end BoundaryStageChainWithBounds
+
 
 namespace WithBounds
 
@@ -390,7 +388,7 @@ theorem frontier_M₁ (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ
     (hθ : θ < 1 / 100) :
     frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
       (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i :=
-  BoundaryStageChainWithBounds.frontier_M₁_of_defining C hmap hcusp hcircle hedge hslim hrow0 hrow1
+  BoundaryStage.frontier_M₁_of_defining C hmap hcusp hcircle hedge hslim hrow0 hrow1
       hrow2 hcore hzt htr hztm Z.toBoundaryZeroDefining hrd hrd4 hrdc hprem hθ
 
 theorem faceFront_closed_disjoint (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -442,12 +440,12 @@ theorem faceFront_closed_disjoint (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw 
       rw [(hcomp i).relative_frontier_eq] at h
       exact h
   · rintro (k | i) (k' | i') hne
-    · exact (BoundaryStageChainWithBounds.actualZeroDomain_pairwise_disjoint C hmap hcore hzt
+    · exact (FacesLabelsLayer.BoundaryStageChainWithBounds.actualZeroDomain_pairwise_disjoint C hmap hcore hzt
         fun h => hne (congrArg Sum.inl h)).mono (hfZ k) (hfZ k')
-    · exact (BoundaryStageChainWithBounds.cuspCore_disjoint_actualZeroDomain C hmap hcusp hcircle
+    · exact (BoundaryStage.cuspCore_disjoint_actualZeroDomain C hmap hcusp hcircle
         hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm hrd hrd4 hrdc hprem hθ
         i' k).symm.mono (hfZ k) (hfC i')
-    · exact (BoundaryStageChainWithBounds.cuspCore_disjoint_actualZeroDomain C hmap hcusp hcircle
+    · exact (BoundaryStage.cuspCore_disjoint_actualZeroDomain C hmap hcusp hcircle
         hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm hrd hrd4 hrdc hprem hθ
         i k').mono (hfC i) (hfZ k')
     · exact (hspec.pairwise_disjoint i i' fun h => hne (congrArg Sum.inr h)).mono (hfC i)
@@ -455,7 +453,7 @@ theorem faceFront_closed_disjoint (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw 
 
 end WithBounds
 
-namespace BoundaryStageChainWithBounds
+
 
 theorem frontier_M₁_eq_iUnion_sum (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
     (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
@@ -919,7 +917,7 @@ theorem cuspFront_component_frontier_remainder (C : WithBounds P M Bscale F Φ D
   obtain ⟨hcl, -⟩ := C.faceFront_closed_disjoint hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2
       hcore hzt htr hztm Z.toBoundaryZeroDefining hrd hrd4 hrdc hprem hθ
   have hM₂c : IsClosed Kc.M₂ :=
-    isClosed_sdiff_relInterior (BoundaryStageChain.isClosed_M₁ C.toChain) Kc.piece
+    isClosed_sdiff_relInterior (BoundaryStage.isClosed_M₁ C.toChain) Kc.piece
   have hRc : IsClosed Kc.remainder := isClosed_sdiff_relInterior hM₂c Kc.edgePiece
   have hHM : C.toChain.cuspFront i ⊆ Kc.M₂ := fun x hx => hM₂c.frontier_subset (hHF hx)
   have hHR : C.toChain.cuspFront i ⊆ Kc.remainder := fun x hx =>
@@ -1078,7 +1076,7 @@ theorem horizontalFace_eq_labelled (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw
     Kc.horizontalFace = {p | p ∈ Kc.M₂ ∩ Bs.source 1 ∧
       ∃ ℓ, er.faceFun ℓ (C.toChain.stageMap 1 p) = 0} := by
   have hM₂c : IsClosed Kc.M₂ :=
-    isClosed_sdiff_relInterior (BoundaryStageChain.isClosed_M₁ C.toChain) Kc.piece
+    isClosed_sdiff_relInterior (BoundaryStage.isClosed_M₁ C.toChain) Kc.piece
   ext p
   constructor
   · intro hp
@@ -1170,7 +1168,7 @@ theorem cuspFront_disjoint_edgePiece (C : WithBounds P M Bscale F Φ DP Kj Ξ c 
   let φ : ↥(connectedComponentIn (frontier Kc.M₂) p) ≃ₜ Circle × Circle :=
     (Homeomorph.setCongr hY.symm).trans e
   have hM₂c : IsClosed Kc.M₂ :=
-    isClosed_sdiff_relInterior (BoundaryStageChain.isClosed_M₁ C.toChain) Kc.piece
+    isClosed_sdiff_relInterior (BoundaryStage.isClosed_M₁ C.toChain) Kc.piece
   have hsat := horizontalFace_saturated C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt
       htr hztm Z hrd hrd4 hrdc hprem hθ Kc er
   obtain ⟨Pt, -, hpieces⟩ := hpart p (hHF hp)
@@ -1215,9 +1213,9 @@ theorem cuspFront_level_data (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut 
     ∀ x ∈ C.toChain.cuspFront i, mfderiv W.model 𝓘(ℝ, ℝ)
       (P.toBoundaryCollar.coreLevel i (chainBoundaryU C.toChain.E i)) x ≠ 0 := by
   have hεd := epsBoundary_lt hrd hrdc
-  have hBI := (BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore
+  have hBI := (FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore
       hrd hprem).2.1 3 i
-  have hBFM := (BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C hmap
+  have hBFM := (FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C hmap
       hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hθ hrd hrd4 hprem).1 3 i
   have hc₃ := C.validity.c_two_lt_one_hundred_thousandth
   have hR := BoundaryCollar.register_R hεd hc₃
@@ -1231,7 +1229,7 @@ theorem cuspFront_level_data (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut 
     rw [heq] at hx
     exact hx
   exact P.toBoundaryCollar.mfderiv_coreLevel_ne_zero i
-    (cuspTolerance_le_thousandth _ _ _) hu (BoundaryStageChain.c_two_pos C.toChain).le hR
+    (cuspTolerance_le_thousandth _ _ _) hu (BoundaryStage.c_two_pos C.toChain).le hR
     (fun y _ => (hBI y).1) (derivative_on_boundary_chain C hmap hcore htr hztm i) (le_of_eq hx40)
 
 theorem cuspFront_eq_fibre_of_nonempty_inter_source (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut
@@ -1291,7 +1289,7 @@ theorem cuspFront_eq_fibre_of_nonempty_inter_source (C : WithBounds P M Bscale F
   exact DifferentialGeometry.Topology.eq_fiber_of_isPreconnected_of_isolated
     (C.toChain.stageMap 2) (Bs.source 2) (C.toChain.cuspFront i)
     (C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2))
-    (Bs.isOpen_source 2 (by decide)) (BoundaryStageChain.continuousOn_stageMap C.toChain 2)
+    (Bs.isOpen_source 2 (by decide)) (BoundaryStage.continuousOn_stageMap C.toChain 2)
     (isPreconnected_cuspFront C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore htr hztm hrd
         hrd4 hrdc hprem hθ i) hSX ⟨O, hO, hOD⟩
     (Bs.proper 2 {C.toChain.stageMap 2 p}
@@ -1347,7 +1345,7 @@ theorem cuspFace (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj
       have hp' : p ∈ Bs.fibre 2 y := hfib ▸ hp
       exact hp'.2
     have hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement :=
-      (BoundaryStageChain.isClosed_M₁ C.toChain).frontier_subset (hHf hp)
+      (BoundaryStage.isClosed_M₁ C.toChain).frontier_subset (hHf hp)
     have hyK : y ∈ Kc.K₃ := by
       have h := Kc.slimCut.faces_subset ⟨p, ⟨hHf hp, hpX⟩, hpy⟩
       obtain ⟨-, O, -, hyO, hOK⟩ := mem_relInterior_iff.mp h
@@ -1383,9 +1381,9 @@ theorem rim_region (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ ca
     (ht : edgeHeightRaw M Bscale F q < 401 / 100 * Δ)
     (hT : C.toChain.heightRatio q.val = 4 * Δ) :
     ENNReal.ofReal 4 ≤ distanceToBoundary W g q.val ∧
-      q ∈ BoundarySupplyCore.edgeRegion (M := M) (Bscale := Bscale) (F := F) j ∧
+      q ∈ CoreLayer1.edgeRegion (M := M) (Bscale := Bscale) (F := F) j ∧
       39 / 10 * Δ < edgeHeightRaw M Bscale F q ∧ edgeHeightRaw M Bscale F q < 41 / 10 * Δ ∧
-      |C.toChain.height q.val - BoundarySupplyCore.edgeSmoothing (M := M) (Bscale := Bscale)
+      |C.toChain.height q.val - BoundaryStage.edgeSmoothing (M := M) (Bscale := Bscale)
         (F := F) q| < c 2 * Bscale.rho q.val ∧
       99 / 100 < Bscale.rho q.val / Bscale.rho j.1 := by
   let _ := inducedMetricSpace M.metric
@@ -1404,34 +1402,34 @@ theorem rim_region (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ ca
     have hh1 := (abs_le.mp h).1
     rw [lt_div_iff₀ hrj]
     nlinarith [mul_pos hΔ0 hrj, mul_nonneg hΛ (mul_pos hΔ0 hrj).le]
-  have hsb := scaleBlend_bounds C hmap h0 hcore h1 h2 htr hztm
+  have hsb := FacesLabelsLayer.BoundaryStageChainWithBounds.scaleBlend_bounds C hmap h0 hcore h1 h2 htr hztm
   have hs := (hsb.2 q.val).2.1
   have hκ : 0 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ :=
     mul_nonneg (by linarith [hsb.1]) hΛ
-  have hAF := stage_error_lt C hmap hcore 2 q.val
+  have hAF := FacesLabelsLayer.BoundaryStageChainWithBounds.stage_error_lt C hmap hcore 2 q.val
   have hAerr : |C.toChain.height q.val -
       heightCoord M Bscale F P (boundaryOriginalMap P M Bscale F q.val)| <
       c 2 * Bscale.rho q.val := by
-    have hh1 := BoundarySupplyCore.abs_heightFun_le (P := P)
+    have hh1 := CoreLayer1.abs_heightFun_le (P := P)
       (C.toChain.E q.val - boundaryOriginalMap P M Bscale F q.val)
     rw [map_sub] at hh1
     exact hh1.trans_lt hAF
-  have hAP := BoundarySupplyCore.heightCoord_boundaryOriginalMap_le (P := P) (M := M) (Bscale :=
+  have hAP := CoreLayer1.heightCoord_boundaryOriginalMap_le (P := P) (M := M) (Bscale :=
       Bscale)
     (F := F) q
   have hη8 : |edgeEta M Bscale F j.1 q| < 8 * Δ := by linarith
-  have hAFeq : 3 / 10 * Δ ≤ BoundarySupplyCore.edgeSmoothing (M := M) (Bscale := Bscale)
+  have hAFeq : 3 / 10 * Δ ≤ BoundaryStage.edgeSmoothing (M := M) (Bscale := Bscale)
         (F := F) q / Bscale.rho q.val →
       heightCoord M Bscale F P (boundaryOriginalMap P M Bscale F q.val) =
-        BoundarySupplyCore.edgeSmoothing (M := M) (Bscale := Bscale) (F := F) q := fun h3 => by
-    have hm := BoundarySupplyCore.edgeBMarker_eq_one hΔ0 j q hd hη8 h3 (by linarith)
-    rw [BoundarySupplyCore.heightCoord_boundaryOriginalMap, hm, one_mul]
+        BoundaryStage.edgeSmoothing (M := M) (Bscale := Bscale) (F := F) q := fun h3 => by
+    have hm := BoundaryStage.edgeBMarker_eq_one hΔ0 j q hd hη8 h3 (by linarith)
+    rw [CoreLayer1.heightCoord_boundaryOriginalMap, hm, one_mul]
     rfl
-  have hPnn : 0 ≤ BoundarySupplyCore.edgeSmoothing (M := M) (Bscale := Bscale) (F := F) q :=
+  have hPnn : 0 ≤ BoundaryStage.edgeSmoothing (M := M) (Bscale := Bscale) (F := F) q :=
     F.edgeB.smoothing_nonneg q
   obtain ⟨h39, h41, hAP'⟩ := rim_t_bounds hrj hρ99 hs hAP hAerr hAFeq hPnn ht hΔ1 hκ hC hc hT
-  rw [← BoundarySupplyCore.edgeHeightRaw_eq] at h39 h41
-  have hreg : q ∈ BoundarySupplyCore.edgeRegion (M := M) (Bscale := Bscale) (F := F) j :=
+  rw [← CoreLayer1.edgeHeightRaw_eq] at h39 h41
+  have hreg : q ∈ CoreLayer1.edgeRegion (M := M) (Bscale := Bscale) (F := F) j :=
     ⟨mem_ball.mpr hd, hη8, by linarith, by linarith⟩
   exact ⟨hD4.le, hreg, h39, h41, hAP', hρ99⟩
 
@@ -1534,9 +1532,9 @@ theorem cuspFnLink (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ ca
       C.toChain.cuspCore i ∩ near = {x | x ∈ near ∧ chainBoundaryU C.toChain.E i x -
         40 * chainBoundaryV C.toChain.E i x ≤ 0} := by
   have hεd := epsBoundary_lt hrd hrdc
-  have hBI := (BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore
+  have hBI := (FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore
       hrd hprem).2.1 3
-  have hBFM := (BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C hmap
+  have hBFM := (FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C hmap
       hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hθ hrd hrd4 hprem).1 3
   have hspec := C.coreSpec_on_chain hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore htr hztm
       hrd hrd4 hrdc hprem hθ
@@ -1656,12 +1654,12 @@ theorem labelled_product_embedding_on_chain (C : WithBounds P M Bscale F Φ DP K
       (u := chainBoundaryU C.toChain.E) (v := chainBoundaryV C.toChain.E)
       (cuspTolerance_le_thousandth _ _ _)
       (contMDiff_chainBoundaryU (C.stage_smooth hmap hcore htr hztm 3) i)
-      (epsBoundary_lt hrd hrdc) (BoundaryStageChain.c_two_pos C.toChain).le
+      (epsBoundary_lt hrd hrdc) (BoundaryStage.c_two_pos C.toChain).le
       (BoundaryCollar.register_R (epsBoundary_lt hrd hrdc)
         C.validity.c_two_lt_one_hundred_thousandth)
-      ((BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore hrd
+      ((FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_close_to_block C hmap hcusp hcore hrd
           hprem).2.1 3 i)
-          ((BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C hmap hcusp
+          ((FacesLabelsLayer.BoundaryStageChainWithBounds.augmentedBoundaryCoord_snd_eq_one_on_safeBand C hmap hcusp
           hcircle hedge hslim hrow0 hrow1 hrow2 hcore hθ hrd hrd4 hprem).1 3 i)
       (derivative_on_boundary_chain C hmap hcore htr hztm i)
 
@@ -1750,7 +1748,7 @@ theorem exists_cuspExit (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder 
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∃ (Et : BoundaryTori W P.cusp.count) (cc : CuspCores W Et),
+    ∃ (Et : Geometrization.GraphPresentation.BoundaryTori W P.cusp.count) (cc : CuspCores W Et),
       (∀ i, range (Et.torusMap i) = P.cusp.component i) ∧
       ∀ i, range (cc.piece i).map = C.toChain.cuspCore i ∧
         (range fun t => (cc.piece i).map (cc.product i (t, iccEnd true))) =
@@ -1805,7 +1803,7 @@ theorem exists_cuspExit (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder 
                 modelFace_cases := hFall }, ?_, fun i => ⟨hrange i, hend1 i, fun _ _ => rfl⟩⟩
   · rw [← P.cusp.covers]
     ext x
-    simp only [BoundaryTori.image, mem_iUnion]
+    simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion]
     constructor
     · rintro ⟨i, hx⟩
       rw [← hend0 i] at hx
@@ -1883,7 +1881,7 @@ theorem boundary_rows_of_smoothDecomposition (C : WithBounds P M Bscale F Φ DP 
     (hθ : θ < 1 / 100)
     (hlift : ∀ zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec,
       ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
-    ∃ Et : BoundaryTori W P.cusp.count,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori W P.cusp.count,
       (∀ i, range (Et.torusMap i) = P.cusp.component i) ∧
       ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw := by
   obtain ⟨zc⟩ := exists_zeroCuspExit_of_selectedSmoothCores C hmap hcusp hcircle hedge hslim hrow0
@@ -1891,6 +1889,6 @@ theorem boundary_rows_of_smoothDecomposition (C : WithBounds P M Bscale F Φ DP 
   obtain ⟨X, -⟩ := hlift zc
   exact boundary_rows_of_decomposition74b_of_exits C.toChain dec geom X
 
-end BoundaryStageChainWithBounds
+
 
 end DifferentialGeometry.Geometry.Collapse.BoundaryStage

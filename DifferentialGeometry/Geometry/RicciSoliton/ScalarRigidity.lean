@@ -26,8 +26,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_scalar_eq_zero_everywhere_of_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -116,7 +116,7 @@ theorem normalizedGradientRicciSoliton_scalar_eq_zero_everywhere_of_eq_zero
       exact gradientFun_const_smul (I := I) g (Real.exp t)
         (R.contMDiff.mdifferentiable (by simp) z)
     have hweighted := gradientRicciSoliton_weightedLaplacian_scalar h.2.1 z
-    have hnorm := Tensor0SBundle.normSq0S_nonneg (I := I) g z 2
+    have hnorm := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g z 2
       (metricRicciAt (I := I) (M := M) g z)
     rw [hderiv, hlap, hgrad]
     change 0 ≤ Real.exp t * R z -
@@ -125,12 +125,12 @@ theorem normalizedGradientRicciSoliton_scalar_eq_zero_everywhere_of_eq_zero
           (Real.exp t • gradientFun (I := I) g R z))
     rw [one_mul] at hweighted
     change weightedLaplacian (I := I) g f R z =
-      R z - 2 * Tensor0SBundle.normSq0S (I := I) g z 2
+      R z - 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 2
         (metricRicciAt (I := I) (M := M) g z) at hweighted
     change ΔG (I := I) g R z -
       g.inner z (gradientFun (I := I) g f z)
         (gradientFun (I := I) g R z) =
-      R z - 2 * Tensor0SBundle.normSq0S (I := I) g z 2
+      R z - 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 2
         (metricRicciAt (I := I) (M := M) g z) at hweighted
     have hinner : g.inner z (-gradientFun (I := I) g f z)
         (Real.exp t • gradientFun (I := I) g R z) =
@@ -142,7 +142,7 @@ theorem normalizedGradientRicciSoliton_scalar_eq_zero_everywhere_of_eq_zero
         (Real.exp t * ΔG (I := I) g R z +
           -(Real.exp t * g.inner z (gradientFun (I := I) g f z)
             (gradientFun (I := I) g R z))) =
-        2 * Real.exp t * Tensor0SBundle.normSq0S (I := I) g z 2
+        2 * Real.exp t * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 2
           (metricRicciAt (I := I) (M := M) g z) := by
       calc
         _ = Real.exp t * (R z -
@@ -162,8 +162,8 @@ theorem normalizedGradientRicciSoliton_scalar_eq_zero_everywhere_of_eq_zero
         hu_time hu_space hu_super (c := y) (mul_pos (Real.exp_pos 1) hy) x
   simp [u, R, hx] at hpos
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_metricRicciAt_eq_zero_of_scalar_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -182,7 +182,7 @@ theorem normalizedGradientRicciSoliton_metricRicciAt_eq_zero_of_scalar_eq_zero
   have hweighted := gradientRicciSoliton_weightedLaplacian_scalar h.2.1 y
   have hweighted' : weightedLaplacian (I := I) g f R y =
       1 * metricScalarAt (I := I) g y -
-        2 * Tensor0SBundle.normSq0S (I := I) g y 2
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 2
           (metricRicciAt (I := I) (M := M) g y) := by
     simpa only [R] using hweighted
   have hweightedZero : weightedLaplacian (I := I) g f
@@ -201,10 +201,10 @@ theorem normalizedGradientRicciSoliton_metricRicciAt_eq_zero_of_scalar_eq_zero
     rw [weightedLaplacian_apply, hlap, hgrad]
     simp
   rw [hR y, hRzero, hweightedZero] at hweighted'
-  have hnorm : Tensor0SBundle.normSq0S (I := I) g y 2
+  have hnorm : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 2
       (metricRicciAt (I := I) (M := M) g y) = 0 := by
     linarith
-  exact (Tensor0SBundle.normSq0S_eq_zero_iff (I := I) g y 2 _).mp hnorm
+  exact (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff (I := I) g y 2 _).mp hnorm
 
 theorem normalizedGradientRicciSoliton_ricciTensor_eq_zero_of_scalar_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
@@ -237,7 +237,7 @@ theorem normalizedGradientRicciSoliton_cov_gradFun_eq_half_smul_of_scalar_eq_zer
     (leviCivitaConnection (I := I) g).toFun
         (fun z => gradFun (I := I) g f z) y v =
       (1 / 2 : Real) • v := by
-  apply metricFlatLinear_injective (I := I) g y
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g y
   ext w
   change g.inner y
       ((leviCivitaConnection (I := I) g).toFun

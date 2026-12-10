@@ -6,15 +6,11 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
 open Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Hyperbolic

@@ -31,8 +31,8 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -49,7 +49,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_affine_le_of_isCompact
     (hu : ∀ t ∈ Set.Icc a b, ∀ x,
       (fun i => TensorRSField.scalar0 (u0 i + t • u1 i).toSection x) ∈ K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (t : ℝ) (ht : t ∈ Set.Icc a b),
-      ‖ccTensorToHs g 0 1
+      ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1
         (SmoothCcTensor.scalarCompOn (fun i => u0 i + t • u1 i) F hF
           (fun x => hKU (hu t ht x)))‖ ≤ C := by
   classical

@@ -20,17 +20,16 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 section ReducedLengthBaseTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData (I := I) ancientTimeInterval)
+  (F : PointedFlowData (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -113,7 +112,7 @@ section RegularBase
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData (I := I) D)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -144,7 +143,7 @@ end RegularBase
 section Ancient
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData (I := I) ancientTimeInterval)
+  (F : PointedFlowData (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
@@ -159,7 +158,7 @@ private theorem redLength_heat_lower_test_in_chart_of_regular_base
         chartInvGramOnE (I := I) (F.S.metric (T - tau)) a i j (extChartAt I a q) *
           (fderiv ℝ (fderiv ℝ phi) (tau, extChartAt I a q) (0, chartModelBasis E i) (0, chartModelBasis E j) -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (F.S.metric (T - tau)) a i j k (extChartAt I a q) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (T - tau)) a i j k (extChartAt I a q) *
                 fderiv ℝ phi (tau, extChartAt I a q) (0, chartModelBasis E k))) ≤
       ((Module.finrank ℝ E : ℝ) / 2 - redLength F.S T p q tau) / tau := by
   have hqs : q ∈ (extChartAt I a).source := by simpa only [extChartAt_source] using hq
@@ -191,7 +190,7 @@ private def reducedLengthHeatOperatorInChart (a : F.M) (T : ℝ) (z : ℝ × E) 
       chartInvGramOnE (I := I) (F.S.metric (T - z.1)) a i j z.2 *
         (A (0, chartModelBasis E i) (0, chartModelBasis E j) -
           ∑ k : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) (F.S.metric (T - z.1)) a i j k z.2 * P (0, chartModelBasis E k))
+            ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (T - z.1)) a i j k z.2 * P (0, chartModelBasis E k))
 
 omit [I.Boundaryless] in
 private theorem ancient_metric_joint_smooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -201,7 +200,7 @@ private theorem ancient_metric_joint_smooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I
     (Iio 0 ×ˢ univ) := by
   intro z hz
   exact (F.isSolution.smoothMetric.metricCLMSmoothAt
-    (ancientTimeInterval.regular_isOpen.mem_nhds hz.1)).contMDiffWithinAt
+    (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_isOpen.mem_nhds hz.1)).contMDiffWithinAt
 
 private theorem reducedLengthHeatOperatorInChart_continuousOn (a : F.M) :
     ContinuousOn (fun w : ℝ × ((ℝ × E) × ℝ × ((ℝ × E) →L[ℝ] ℝ) ×
@@ -222,11 +221,11 @@ private theorem reducedLengthHeatOperatorInChart_continuousOn (a : F.M) :
       by simpa only [(isOpen_extChartAt_target (I := I) a).interior_eq] using hw.2.1.2⟩
   have hA (i j : Fin (Module.finrank ℝ E)) : ContinuousOn
       (fun w : ℝ × Z => chartInvGramOnE (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j w.2.1.2) V := by
-    have hh := (chartInvGramOnE_continuousOn_of_contMDiffOn F.S.metric (ancient_metric_joint_smooth F) a i j).comp hmap hmaps
+    have hh := (DifferentialGeometry.Geometry.Metric.Family.Regularity.chartInvGramOnE_continuousOn_of_contMDiffOn F.S.metric (ancient_metric_joint_smooth F) a i j).comp hmap hmaps
     exact hh
   have hC (i j k : Fin (Module.finrank ℝ E)) : ContinuousOn
-      (fun w : ℝ × Z => chartChristoffel (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j k w.2.1.2) V := by
-    have hh := (chartChristoffelOnE_continuousOn_of_contMDiffOn F.S.metric (ancient_metric_joint_smooth F) (uniqueDiffOn_Iio 0) a i j k).comp hmap hmaps
+      (fun w : ℝ × Z => ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j k w.2.1.2) V := by
+    have hh := (DifferentialGeometry.Geometry.Metric.Family.Regularity.chartChristoffelOnE_continuousOn_of_contMDiffOn F.S.metric (ancient_metric_joint_smooth F) (uniqueDiffOn_Iio 0) a i j k).comp hmap hmaps
     exact hh
   change ContinuousOn (fun w : ℝ × Z =>
     ((Module.finrank ℝ E : ℝ) / 2 - w.2.2.1) / w.2.1.1 - w.2.2.2.1 (1, 0) -
@@ -234,7 +233,7 @@ private theorem reducedLengthHeatOperatorInChart_continuousOn (a : F.M) :
         chartInvGramOnE (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j w.2.1.2 *
           (w.2.2.2.2 (0, chartModelBasis E i) (0, chartModelBasis E j) -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j k w.2.1.2 *
+              ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j k w.2.1.2 *
                 w.2.2.2.1 (0, chartModelBasis E k))) V
   refine ContinuousOn.sub (ContinuousOn.sub ?_ (by dsimp only [Z]; fun_prop)) ?_
   · exact ContinuousOn.div (by dsimp only [Z]; fun_prop) (by dsimp only [Z]; fun_prop) (fun w hw => hw.2.1.1.ne')
@@ -253,7 +252,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_in_chart
         chartInvGramOnE (I := I) (F.S.metric (-tau)) a i j (extChartAt I a q) *
           (fderiv ℝ (fderiv ℝ phi) (tau, extChartAt I a q) (0, chartModelBasis E i) (0, chartModelBasis E j) -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (F.S.metric (-tau)) a i j k (extChartAt I a q) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (-tau)) a i j k (extChartAt I a q) *
                 fderiv ℝ phi (tau, extChartAt I a q) (0, chartModelBasis E k))) ≤
       ((Module.finrank ℝ E : ℝ) / 2 - redLength F.S 0 p q tau) / tau := by
   let U : Set (ℝ × E) := Ioi 0 ×ˢ (extChartAt I a).target
@@ -425,7 +424,7 @@ theorem ancient_redLength_conjugate_heat_lower_test_in_chart
         chartInvGramOnE (F.S.metric (-tau)) a i j (extChartAt I a q) *
           (fderiv ℝ (fderiv ℝ phi) (tau, extChartAt I a q) (0, chartModelBasis E i) (0, chartModelBasis E j) -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (F.S.metric (-tau)) a i j k (extChartAt I a q) *
+              ChartBridge.Christoffel.chartChristoffel (F.S.metric (-tau)) a i j k (extChartAt I a q) *
                 fderiv ℝ phi (tau, extChartAt I a q) (0, chartModelBasis E k))) +
       (∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE (F.S.metric (-tau)) a k j (extChartAt I a q) *

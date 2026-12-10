@@ -10,8 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -20,7 +19,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-private theorem exists_trace_of_stage_eq_P6M (H : ObservedHistory.{u})
+private theorem exists_trace_of_stage_eq_P6M (H : EventData.ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
@@ -35,7 +34,7 @@ private theorem mem_ball_incoming_P6M (K : RetainedCoreHistory.{u}) (j : Fin K.e
   subst hm
   obtain rfl := eq_of_heq hx
   obtain rfl := eq_of_heq hy
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
 private theorem activeStage_eq_of_mem_slab_P6M (K : RetainedCoreHistory.{u})
@@ -43,7 +42,7 @@ private theorem activeStage_eq_of_mem_slab_P6M (K : RetainedCoreHistory.{u})
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
     K.toHistory.activeStage τ = j.castSucc :=
   (K.toHistory.mem_stageDomain_iff τ j.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+    simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
 theorem tested_kappa_window_of_tracedKappa (K : RetainedCoreHistory.{u})
@@ -59,7 +58,7 @@ theorem tested_kappa_window_of_tracedKappa (K : RetainedCoreHistory.{u})
         K.toHistory.isParabolicallyRmControlledBall v
           (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
       K.time j.castSucc < τ →
@@ -67,7 +66,7 @@ theorem tested_kappa_window_of_tracedKappa (K : RetainedCoreHistory.{u})
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b) := by
   intro τ haτ hτt hjτ z hz zz hzz b hb hbρ hball
@@ -98,7 +97,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hnc_window_of_tracedKappa {K : ℕ → RetainedCoreHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hnc_window_of_tracedKappa {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (hσ : ∀ n, (σ n : ℝ) = t n) (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -117,7 +116,7 @@ theorem hnc_window_of_tracedKappa {K : ℕ → RetainedCoreHistory.{u}}
           (tr.point ((K n).toHistory.activeStage v) le_rfl
             ((K n).toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume
+          DifferentialGeometry.Geometry.Measure.ballVolume
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'') :
@@ -139,7 +138,7 @@ theorem hnc_window_of_tracedKappa {K : ℕ → RetainedCoreHistory.{u}}
         ∀ (b : ℝ), 0 < b → b ≤ ρnc n →
           Bh.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (Bh.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Bh.toHistory.stageAt tm).Carrier
                 (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                 (riemannianBallOf (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                   yy b) := by

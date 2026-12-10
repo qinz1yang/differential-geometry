@@ -11,7 +11,6 @@ public section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
@@ -19,13 +18,13 @@ universe u uE uH
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-  [ChartedSpace H M] [IsManifold I ∞ M] {D : RealTimeInterval}
+  [ChartedSpace H M] [IsManifold I ∞ M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redLength_lExp_ge_of_scalar_lower_bound
     [I.Boundaryless] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) {tau : ℝ}
     (hmin : (Z, tau) ∈ lMinDomain (I := I) S D T x) (K : ℝ)
     (hR : ∀ s ∈ Icc (0 : ℝ) (Real.sqrt tau),
@@ -56,8 +55,8 @@ theorem redLength_lExp_ge_of_scalar_lower_bound
   apply (le_div_iff₀ (mul_pos (by norm_num) hsqrt)).mpr
   nlinarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redLength_lExp_ge_of_range_subset_flowMetricBall
     {F : Type uE} [NormedAddCommGroup F] [InnerProductSpace Real F]
     [FiniteDimensional Real F]
@@ -65,11 +64,11 @@ theorem redLength_lExp_ge_of_range_subset_flowMetricBall
     {J : ModelWithCorners Real F G} [J.Boundaryless]
     {N : Type u} [PseudoMetricSpace N] [ChartedSpace G N]
     [IsManifold J ∞ N] [T2Space N] [CompactSpace N]
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D)
-    (time : RealTimeInterval.FlowTime D) {eps : Real} (heps : 0 < eps)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) {eps : Real} (heps : 0 < eps)
     (heps1 : eps ≤ 1)
-    (B : FlowMetricBall S time) (hB : B.IsRmControlled)
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsRmControlled)
     (Z : TangentSpace J B.center)
     (hZinj : Z ∈ lInjDomain S D (time : Real) B.center
       (eps * B.radius ^ 2))
@@ -111,7 +110,7 @@ theorem redLength_lExp_ge_of_range_subset_flowMetricBall
     rw [show Module.finrank ℝ
       (TangentSpace J (lRegularizedCurve S D (time : ℝ) B.center Z s)) =
       Module.finrank ℝ F from rfl] at hsc
-    simpa only [K, SolutionFamily.scalar] using hsc
+    simpa only [K, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using hsc
   have h := redLength_lExp_ge_of_scalar_lower_bound S hS (time : ℝ) B.center Z hm K hR
   have hscale : K * tau = (Module.finrank ℝ F : ℝ) ^ 2 * eps := by
     dsimp only [K, tau]

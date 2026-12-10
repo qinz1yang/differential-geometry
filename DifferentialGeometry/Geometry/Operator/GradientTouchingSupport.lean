@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator

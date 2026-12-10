@@ -20,10 +20,9 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -48,7 +47,7 @@ def canonicalEarlyBombieriGiustiStepPolynomialCoefficient
     (p₀ A b τ B lower upper : ℝ) : ℝ :=
   max 1 (forwardMoserStepCoefficientEnvelope p₀ A τ
     (4 / (τ - b))
-    (576 * CutoffProfile.derivBound ^ 2 * B / (upper - lower) ^ 2))
+    (576 * Calculus.Cutoff.Profile.derivBound ^ 2 * B / (upper - lower) ^ 2))
 
 theorem canonicalEarlyBombieriGiustiStepEnvelope_le_polynomial
     {p₀ A b τ B lower upper : ℝ}
@@ -65,7 +64,7 @@ theorem canonicalEarlyBombieriGiustiStepEnvelope_le_polynomial
   let m : ℝ := k + 1
   let T : ℝ := 4 / (τ - b)
   let K : ℝ :=
-    576 * CutoffProfile.derivBound ^ 2 * B / (upper - lower) ^ 2
+    576 * Calculus.Cutoff.Profile.derivBound ^ 2 * B / (upper - lower) ^ 2
   let Q : ℝ := max 1 (p₀ / (2 * (1 - p₀)))
   let R : ℝ := 2 * p₀ / (1 - p₀)
   have hm : 1 ≤ m := by norm_num [m]
@@ -107,8 +106,8 @@ theorem canonicalEarlyBombieriGiustiStepEnvelope_le_polynomial
         bombieriGiustiDescendingLevel lower upper (2 * k + 2) = gap by rfl,
       div_eq_mul_inv, ← inv_pow]
     calc
-      CutoffProfile.derivBound ^ 2 * B * (16 * gap⁻¹ ^ 2) ≤
-          CutoffProfile.derivBound ^ 2 * B *
+      Calculus.Cutoff.Profile.derivBound ^ 2 * B * (16 * gap⁻¹ ^ 2) ≤
+          Calculus.Cutoff.Profile.derivBound ^ 2 * B *
             (16 * ((36 / (upper - lower) ^ 2) * m ^ 4)) := by
         apply mul_le_mul_of_nonneg_left _
           (mul_nonneg (sq_nonneg _) hB)
@@ -520,10 +519,9 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

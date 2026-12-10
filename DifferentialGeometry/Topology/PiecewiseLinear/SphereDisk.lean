@@ -103,7 +103,7 @@ theorem exists_disk_in_simplexBoundary_of_isPLSphere_one
     exact image_mono hJstar
   obtain ⟨A, hA, hAfr, -⟩ := isPLBall_of_isPLSphere_one hJ₂
   have hQ : IsPLBall 2 Q := isPLBall_convexHull_of_affineIndependent P hP hPcard
-  have hAQ : A ⊆ Q := (subset_of_isCompact_of_frontier_subset_open_convex
+  have hAQ : A ⊆ Q := (Analysis.Convex.subset_of_isCompact_of_frontier_subset_open_convex
     hA.isPolyhedron.isCompact isOpen_interior (convex_convexHull ℝ _).interior
     hQ.interior_nonempty (hAfr ▸ hJ₂Q)).trans interior_subset
   let g' := Function.invFunOn g L

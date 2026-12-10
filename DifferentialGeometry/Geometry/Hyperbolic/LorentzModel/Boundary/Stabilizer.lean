@@ -12,14 +12,14 @@ public import Mathlib.Analysis.Complex.Trigonometric
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.BoundaryStabilizer
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology AsymptoticRays Busemann BusemannCocycle
-open ElementaryGroups BoundaryFixedPoints
+open DifferentialGeometry.Hyperbolic
+open AsymptoticRays DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
+open ElementaryGroups
 
 variable {n : ℕ}
 
@@ -87,7 +87,7 @@ theorem exists_positive_boundary_lift (hn : 1 ≤ n) (g : PO n 1) (ξ : Boundary
   · refine ⟨A, rfl, ?_⟩
     change matOf A *ᵥ ξ.val = |tc (matOf A *ᵥ ξ.val)| • ξ.val
     rwa [abs_of_nonneg hpos]
-  · refine ⟨-A, BoundaryExtension.mk'_neg_eq_mk' A, ?_⟩
+  · refine ⟨-A, LorentzModel.Boundary.mk'_neg_eq_mk' A, ?_⟩
     have hmat : matOf (-A) = -matOf A := by
       change MatrixSum.ofMatrix.symm (-A : LorGrp n).val = -MatrixSum.ofMatrix.symm A.val
       rw [Unitary.coe_neg]
@@ -247,7 +247,7 @@ theorem exists_ray_displacement_bound (hn : 1 ≤ n) (g : PO n 1) (ξ : Boundary
     ((lorB p'.val ξ.val / lorB p.val ξ.val + lorB p.val ξ.val / lorB p'.val ξ.val) / 2)),
     fun t ht => ?_⟩
   change dist (g • rayTo p ξ t) (rayTo p ξ t) ≤ _
-  have he := BoundaryExtension.po_smul_rayTo hn g p ξ t
+  have he := LorentzModel.Boundary.po_smul_rayTo hn g p ξ t
   rw [hξ] at he
   rw [he]
   exact dist_rayTo_rayTo_le p' p ξ ht
@@ -279,7 +279,7 @@ theorem finite_conjugates_of_scale_gt_one (hn : 1 ≤ n)
         = dist p (((((g ^ k)⁻¹ * h * g ^ k : Γ) : PO n 1)) • p) := dist_comm _ _
     _ = dist (((g : PO n 1) ^ k) • p)
         ((h : PO n 1) • (((g : PO n 1) ^ k) • p)) :=
-      (LatticeCompactness.displacement_conj hn ((g : PO n 1) ^ k) h p).symm
+      (Lattices.displacement_conj hn ((g : PO n 1) ^ k) h p).symm
     _ = dist ((h : PO n 1) •
         rayTo p ξ ((k : ℝ) * Real.log (poConfFactor hn (g : PO n 1) ξ)))
         (rayTo p ξ ((k : ℝ) * Real.log (poConfFactor hn (g : PO n 1) ξ))) := by
@@ -359,7 +359,7 @@ theorem elementary_geometry (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   rcases finite_or_infinite Γ with hfinite | hinfinite
   · let := hfinite
     let := Fintype.ofFinite Γ
-    obtain ⟨p, hp, _⟩ := EquivariantMap.exists_fixed_point_of_finite_subgroup hn Γ
+    obtain ⟨p, hp, _⟩ := EquivariantMaps.exists_fixed_point_of_finite_subgroup hn Γ
     exact Or.inl ⟨hfinite, p, fun γ => hp γ γ.property⟩
   · let := hinfinite
     rcases helem with ⟨hfinite, _⟩ | ⟨ξ, hξfin, _⟩
@@ -411,4 +411,4 @@ theorem busemann_smul_on_parabolic_stabilizer (hn : 1 ≤ n)
   rwa [hh, poConfFactor_eq_one_on_parabolic_stabilizer hn Γ hΓ g ξ hg hunique h hh,
     Real.log_one, sub_zero] at he
 
-end DifferentialGeometry.BoundaryStabilizer
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

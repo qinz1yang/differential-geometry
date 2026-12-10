@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -12,7 +11,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse Set Filter
+open Set Filter
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -20,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 def CanonicalLateTimeCore
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) : Prop :=
   ∀ A : ℝ, 0 < A →
@@ -32,21 +31,21 @@ def CanonicalLateTimeCore
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
         ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-          ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ y ∈ riemannianBallOf
             (H.stageMetric (H.activeStage t) t) p (A * r),
           K1 * (r ^ 2)⁻¹ ≤
             metricScalarAt (H.stageMetric (H.activeStage t) t) y →
           H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime t y
 
-theorem canonicalLateCore_of_timeCore {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateCore_of_timeCore {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (h : CanonicalLateTimeCore F ε C1 C2 Ctime) : CanonicalLateCore F ε C1 C2 := by
   intro A hA
   obtain ⟨K1, T, hK1, hT, hB⟩ := h A hA
   exact ⟨K1, T, hK1, hT, fun n t p r hTt ht hs hv y hy hK => (hB n t p r hTt ht hs hv y hy hK).1⟩
 
-theorem largerBallCanonicalLateSupply_of_timeCore {P : OrientedThreeStage.{u}}
+theorem largerBallCanonicalLateSupply_of_timeCore {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (h : CanonicalLateTimeCore F ε C1 C2 Ctime) :
     largerBallCanonicalLateSupply F ε C1 C2 :=

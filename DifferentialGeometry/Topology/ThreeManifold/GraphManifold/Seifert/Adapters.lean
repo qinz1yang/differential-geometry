@@ -22,7 +22,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-def closedSolidTorusBoundaryTori : BoundaryTori closedSolidTorusCarrier 1 where
+def closedSolidTorusBoundaryTori : Geometrization.GraphPresentation.BoundaryTori closedSolidTorusCarrier 1 where
   collar _ := closedSolidTorusCarrierCollar
   source_eq _ := closedSolidTorusCarrierCollar_source
   boundary_zero _ z := by
@@ -127,7 +127,7 @@ open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.FundamentalGroup
 open scoped Manifold ContDiff Matrix
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section CircleDegree
 
@@ -151,8 +151,8 @@ theorem linearTorusDiffeomorph_eq_matrixDiffeomorph (A : GL (Fin 2) ℤ) :
   Diffeomorph.ext fun _ => rfl
 
 theorem torusMatrix_linearTorusDiffeomorph (A : GL (Fin 2) ℤ) :
-    torusMatrix (linearTorusDiffeomorph A) = A := by
-  rw [DifferentialGeometry.Geometry.Torus.torusMatrix_eq_torusHomeomorphMatrix, linearTorusDiffeomorph_eq_matrixDiffeomorph,
+    DehnFilling.torusMatrix (linearTorusDiffeomorph A) = A := by
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.torusMatrix_eq_torusHomeomorphMatrix, linearTorusDiffeomorph_eq_matrixDiffeomorph,
     DifferentialGeometry.Topology.torusHomeomorphMatrix_matrixDiffeomorph]
 
 theorem torusUnit_linearTorusDiffeomorph (A : GL (Fin 2) ℤ) :
@@ -170,11 +170,11 @@ end TorusMatrix
 section MarkedMaps
 
 theorem torusMapMatrix_matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
-    torusMapMatrix (Circle.matrixContinuousMap A) = A := by
+    DehnFilling.torusMapMatrix (Circle.matrixContinuousMap A) = A := by
   refine Matrix.ext_iff_mulVec.2 fun v => ?_
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
-  rw [torusMapMatrix_mulVec, DifferentialGeometry.Geometry.Torus.torusAut_eq_mapOfEq _ (Circle.matrixContinuousMap_one A),
-    DifferentialGeometry.Geometry.Torus.toAdd_torusCoordinates_eq, DifferentialGeometry.Geometry.Torus.toAdd_torusCoordinates_eq,
+  rw [torusMapMatrix_mulVec, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.torusAut_eq_mapOfEq _ (Circle.matrixContinuousMap_one A),
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.toAdd_torusCoordinates_eq, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.toAdd_torusCoordinates_eq,
     DifferentialGeometry.Topology.torusFundamentalGroup_map_matrix]
   ext i
   fin_cases i <;> rfl
@@ -182,30 +182,30 @@ theorem torusMapMatrix_matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
 private def circleSlice : C(Circle, Torus) := ⟨fun z => (z, 1), by fun_prop⟩
 
 private theorem map_fst_mapOfEq_circleMapTorus (u : C(Circle, Circle)) (hu : u 1 = 1)
-    (hf : circleMapTorus u torusBase = torusBase) (g : FundamentalGroup Torus torusBase) :
-    FundamentalGroup.map ContinuousMap.fst torusBase
+    (hf : circleMapTorus u DehnFilling.torusBase = DehnFilling.torusBase) (g : FundamentalGroup Torus DehnFilling.torusBase) :
+    FundamentalGroup.map ContinuousMap.fst DehnFilling.torusBase
         (FundamentalGroup.mapOfEq (circleMapTorus u) hf g) =
-      FundamentalGroup.mapOfEq u hu (FundamentalGroup.map ContinuousMap.fst torusBase g) := by
+      FundamentalGroup.mapOfEq u hu (FundamentalGroup.map ContinuousMap.fst DehnFilling.torusBase g) := by
   obtain ⟨g⟩ := g
   induction g using Path.Homotopic.Quotient.ind with
   | mk p =>
     rw [FundamentalGroup.mapOfEq_apply]
     refine Eq.trans ?_ (FundamentalGroup.mapOfEq_apply u hu
-      (FundamentalGroup.map ContinuousMap.fst torusBase (.of (Path.Homotopic.Quotient.mk p)))).symm
+      (FundamentalGroup.map ContinuousMap.fst DehnFilling.torusBase (.of (Path.Homotopic.Quotient.mk p)))).symm
     rfl
 
 theorem fundamentalGroupCircleEquivInt_mapOfEq (u : C(Circle, Circle)) (hu : u 1 = 1)
     (a : FundamentalGroup Circle 1) :
     fundamentalGroupCircleEquivInt (FundamentalGroup.mapOfEq u hu a) =
       ofAdd (circleDegree u * toAdd (fundamentalGroupCircleEquivInt a)) := by
-  have hf : circleMapTorus u torusBase = torusBase := by simp [circleMapTorus, hu]
-  let g : FundamentalGroup Torus torusBase := FundamentalGroup.map circleSlice 1 a
-  have h1 : FundamentalGroup.map ContinuousMap.fst torusBase g = a := by
+  have hf : circleMapTorus u DehnFilling.torusBase = DehnFilling.torusBase := by simp [circleMapTorus, hu]
+  let g : FundamentalGroup Torus DehnFilling.torusBase := FundamentalGroup.map circleSlice 1 a
+  have h1 : FundamentalGroup.map ContinuousMap.fst DehnFilling.torusBase g = a := by
     obtain ⟨a⟩ := a
     induction a using Path.Homotopic.Quotient.ind
     rfl
   have h := congrFun (torusMapMatrix_mulVec (circleMapTorus u) g) 0
-  rw [torusMapMatrix_circleMapTorus, DifferentialGeometry.Geometry.Torus.torusAut_eq_mapOfEq _ hf, toAdd_torusCoordinates,
+  rw [torusMapMatrix_circleMapTorus, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.torusAut_eq_mapOfEq _ hf, toAdd_torusCoordinates,
     toAdd_torusCoordinates, map_fst_mapOfEq_circleMapTorus u hu, h1] at h
   have h' : circleDegree u * toAdd (fundamentalGroupCircleEquivInt a) =
       toAdd (fundamentalGroupCircleEquivInt (FundamentalGroup.mapOfEq u hu a)) := by
@@ -220,11 +220,11 @@ private theorem vec_neg (v : ℤ × ℤ) : ![(-v).1, (-v).2] = -![v.1, v.2] := b
   ext i
   fin_cases i <;> simp
 
-def primitivePairEquiv : {v : ℤ × ℤ // IsPrimitive v} ≃ Int.PrimitivePair :=
+def primitivePairEquiv : {v : ℤ × ℤ // DehnFilling.IsPrimitive v} ≃ Int.PrimitivePair :=
   (finTwoArrowEquiv ℤ).symm.subtypeEquiv fun v => by
-    simp [IsPrimitive, Int.isCoprime_iff_gcd_eq_one]
+    simp [DehnFilling.IsPrimitive, Int.isCoprime_iff_gcd_eq_one]
 
-def primitiveSlopeEquiv : PrimitiveSlope ≃ Int.PrimitiveSlope :=
+def primitiveSlopeEquiv : DehnFilling.PrimitiveSlope ≃ Int.PrimitiveSlope :=
   Quotient.congr primitivePairEquiv fun v w => by
     have hinj : ∀ a b : ℤ × ℤ, ![a.1, a.2] = ![b.1, b.2] ↔ a = b := fun a b =>
       (finTwoArrowEquiv ℤ).symm.injective.eq_iff
@@ -233,14 +233,14 @@ def primitiveSlopeEquiv : PrimitiveSlope ≃ Int.PrimitiveSlope :=
     rw [← vec_neg, hinj, hinj, eq_comm]
     exact or_congr_right ⟨fun h => by rw [h, neg_neg], fun h => by rw [h, neg_neg]⟩
 
-theorem primitiveSlopeEquiv_mk {v : ℤ × ℤ} (hv : IsPrimitive v) :
-    primitiveSlopeEquiv (PrimitiveSlope.mk v hv) =
+theorem primitiveSlopeEquiv_mk {v : ℤ × ℤ} (hv : DehnFilling.IsPrimitive v) :
+    primitiveSlopeEquiv (DehnFilling.PrimitiveSlope.mk v hv) =
       Int.PrimitiveSlope.mk ![v.1, v.2] (Int.isCoprime_iff_gcd_eq_one.mpr hv) :=
   rfl
 
 theorem primitiveSlopeEquiv_symm_mk (v : Fin 2 → ℤ) (hv : IsCoprime (v 0) (v 1)) :
     primitiveSlopeEquiv.symm (Int.PrimitiveSlope.mk v hv) =
-      PrimitiveSlope.mk (v 0, v 1) (Int.isCoprime_iff_gcd_eq_one.mp hv) :=
+      DehnFilling.PrimitiveSlope.mk (v 0, v 1) (Int.isCoprime_iff_gcd_eq_one.mp hv) :=
   rfl
 
 theorem primitiveSlopeEquiv_meridianSlope :
@@ -251,47 +251,47 @@ theorem primitiveSlopeEquiv_fiberSlope :
     primitiveSlopeEquiv fiberSlope = Int.PrimitiveSlope.mk ![0, 1] isCoprime_one_right :=
   rfl
 
-theorem natCast_delta (a b : PrimitiveSlope) :
-    (PrimitiveSlope.delta a b : ℤ) =
+theorem natCast_delta (a b : DehnFilling.PrimitiveSlope) :
+    (DehnFilling.PrimitiveSlope.delta a b : ℤ) =
       Int.PrimitiveSlope.delta (primitiveSlopeEquiv a) (primitiveSlopeEquiv b) := by
-  induction a using PrimitiveSlope.ind with | h v hv => ?_
-  induction b using PrimitiveSlope.ind with | h w hw => ?_
-  rw [PrimitiveSlope.delta_mk, primitiveSlopeEquiv_mk, primitiveSlopeEquiv_mk,
+  induction a using DehnFilling.PrimitiveSlope.ind with | h v hv => ?_
+  induction b using DehnFilling.PrimitiveSlope.ind with | h w hw => ?_
+  rw [DehnFilling.PrimitiveSlope.delta_mk, primitiveSlopeEquiv_mk, primitiveSlopeEquiv_mk,
     Int.PrimitiveSlope.delta_mk, Int.natCast_natAbs]
   rfl
 
-theorem delta_eq_toNat (a b : PrimitiveSlope) :
-    PrimitiveSlope.delta a b =
+theorem delta_eq_toNat (a b : DehnFilling.PrimitiveSlope) :
+    DehnFilling.PrimitiveSlope.delta a b =
       (Int.PrimitiveSlope.delta (primitiveSlopeEquiv a) (primitiveSlopeEquiv b)).toNat := by
   rw [← natCast_delta, Int.toNat_natCast]
 
-theorem primitiveSlopeEquiv_smul (A : GL (Fin 2) ℤ) (s : PrimitiveSlope) :
+theorem primitiveSlopeEquiv_smul (A : GL (Fin 2) ℤ) (s : DehnFilling.PrimitiveSlope) :
     primitiveSlopeEquiv (A • s) = Int.PrimitiveSlope.map A (primitiveSlopeEquiv s) := by
-  induction s using PrimitiveSlope.ind with | h v hv => ?_
-  rw [PrimitiveSlope.smul_mk, primitiveSlopeEquiv_mk, primitiveSlopeEquiv_mk,
+  induction s using DehnFilling.PrimitiveSlope.ind with | h v hv => ?_
+  rw [DehnFilling.PrimitiveSlope.smul_mk, primitiveSlopeEquiv_mk, primitiveSlopeEquiv_mk,
     Int.PrimitiveSlope.map_mk, Int.PrimitiveSlope.mk_eq_mk_iff]
   left
   ext i
-  fin_cases i <;> simp [smulVec, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [DehnFilling.smulVec, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 theorem primitiveSlopeEquiv_torusUnit_smul (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
-    (s : PrimitiveSlope) :
+    (s : DehnFilling.PrimitiveSlope) :
     primitiveSlopeEquiv (torusUnit φ • s) =
       Int.PrimitiveSlope.map (DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph)
         (primitiveSlopeEquiv s) := by
-  rw [primitiveSlopeEquiv_smul, DifferentialGeometry.Geometry.Torus.torusUnit_eq_torusHomeomorphMatrix]
+  rw [primitiveSlopeEquiv_smul, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.torusUnit_eq_torusHomeomorphMatrix]
 
-theorem slopeSet_primitiveSlopeEquiv_mk {p q : ℤ} (h : IsPrimitive (p, q)) :
-    Circle.slopeSet (primitiveSlopeEquiv (PrimitiveSlope.mk (p, q) h)) =
+theorem slopeSet_primitiveSlopeEquiv_mk {p q : ℤ} (h : DehnFilling.IsPrimitive (p, q)) :
+    Circle.slopeSet (primitiveSlopeEquiv (DehnFilling.PrimitiveSlope.mk (p, q) h)) =
       Set.range fun z : Circle => ((z ^ p, z ^ q) : Torus) :=
   rfl
 
-theorem card_slopeSet_inter {a b : PrimitiveSlope} (h : a ≠ b) :
+theorem card_slopeSet_inter {a b : DehnFilling.PrimitiveSlope} (h : a ≠ b) :
     Nat.card ↥(Circle.slopeSet (primitiveSlopeEquiv a) ∩
-      Circle.slopeSet (primitiveSlopeEquiv b)) = PrimitiveSlope.delta a b := by
+      Circle.slopeSet (primitiveSlopeEquiv b)) = DehnFilling.PrimitiveSlope.delta a b := by
   rw [Circle.card_slopeSet_intersection (primitiveSlopeEquiv.injective.ne h), delta_eq_toNat]
 
-theorem linearTorusDiffeomorph_image_slopeSet (A : GL (Fin 2) ℤ) (s : PrimitiveSlope) :
+theorem linearTorusDiffeomorph_image_slopeSet (A : GL (Fin 2) ℤ) (s : DehnFilling.PrimitiveSlope) :
     linearTorusDiffeomorph A '' Circle.slopeSet (primitiveSlopeEquiv s) =
       Circle.slopeSet (primitiveSlopeEquiv (A • s)) := by
   rw [linearTorusDiffeomorph_eq_matrixDiffeomorph, Circle.matrixDiffeomorph_image_slopeSet,
@@ -305,7 +305,7 @@ universe u
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 
 def unitDiscClosedCell : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2 where
   toFun w := ⟨Complex.orthonormalBasisOneI.repr w.down.val, by
@@ -383,4 +383,4 @@ theorem solidTorusClosedSolidTorus_symm_meridianDisk (w z : Circle) :
 
 end SolidTorus
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

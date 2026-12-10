@@ -13,9 +13,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -109,7 +109,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
           ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric w,
       ∀ b : ℝ, 0 < b → b ≤ a₀ →
         ENNReal.ofReal (κ * b ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             (scaleMetric (metricScalarAt ((A i).endpointTerminalLimitMetric
                 ((H i).stage (Fin.last (H i).eventCount))).metric w)
@@ -122,10 +122,10 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
               w b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
-    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
@@ -133,8 +133,8 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
               (zero_lt_one.trans_le (hQ i))
               ((A i).endpointTerminalLimitMetric
                 ((H i).stage (Fin.last (H i).eventCount))).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     {rhoP : ℝ}
     (hradial : ∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rhoP)
@@ -170,7 +170,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
   let _ : PseudoMetricSpace W := instPseudo
   let _ : MetricSpace W := instMetric
   intro qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace c hc hlower hupper
-  have : IsManifold ThreeModel 1 Pl.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 Pl.M := IsManifold.of_le (n := ∞) (by decide)
   let scalarP : Pl.M → ℝ := metricScalarAt Pl.metric
   obtain ⟨B, hB⟩ := hupper
   have hd0 : Tendsto (fun n => dist (xW n : UniformSpace.Completion W) qW) atTop (𝓝 0) :=
@@ -208,7 +208,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
     exact Metric.isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) hbounds.1 hbounds.2
   have hQW' : Tendsto (fun n => scalarP (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
-  obtain ⟨φ, -, hφnear⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
+  obtain ⟨φ, -, hφnear⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
     (fun m => (xW' m : Pl.M))
   have hrhoP : 0 ≤ rhoP :=
     (ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le (hradial Pl.basepoint))).le
@@ -221,18 +221,18 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
       (fun n => (hN' n).1) hQW' hcompactW
       hθ₂ (fun m => htrace (m + N))
       (fun m => eventually_atTop.mpr ⟨φ m, fun n hn => hφnear m n hn⟩)
-  have : IsManifold ThreeModel 1 P₂.M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold ThreeModel 1 ↥V := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 P₂.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 ↥V := IsManifold.of_le (n := ∞) (by decide)
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-  let S : SolutionFamily (I := ThreeModel) (M := V) := { metric := g }
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel V.isOpen)
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V) := { metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-      (g t) z (by simp [ThreeSpace])).mp (hnonneg t ht z) v w
-    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
+      (g t) z (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])).mp (hnonneg t ht z) v w
+    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) v w w v := by
       funext i
       fin_cases i <;> rfl
     simpa only [S, zero_mul, metricRm04StandardAt_apply, hslots] using h
@@ -244,7 +244,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
   let p : V := ⟨P₂.basepoint, hp⟩
   have hscalar0 : metricScalarAt (S.metric 0) p ≠ 0 := by
     change metricScalarAt (g 0) p ≠ 0
-    rw [hgb, metricScalarAt_restrictOpen, hbase₂]
+    rw [hgb, RicciRestriction.metricScalarAt_restrictOpen, hbase₂]
     norm_num
   have hRj : Tendsto (fun n => scalarP (xW' (j n) : Pl.M)) atTop atTop :=
     hQW'.comp hj.tendsto_atTop
@@ -334,8 +334,8 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (hgradient : ∀ i y, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      q i < (A i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v))
@@ -352,7 +352,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
     {κ a₀ Kv : ℝ} (hκ : 0 < κ) (ha₀ : 0 < a₀)
     (hvx : ∀ i, ∀ b : ℝ, 0 < b → b ≤ a₀ →
       ENNReal.ofReal (κ * b ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
           (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
             ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
@@ -370,7 +370,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
           ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric w,
       ∀ b : ℝ, 0 < b → b ≤ a₀ →
         ENNReal.ofReal (κ * b ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             (scaleMetric (metricScalarAt ((A i).endpointTerminalLimitMetric
                 ((H i).stage (Fin.last (H i).eventCount))).metric w)
@@ -385,7 +385,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     (htime : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * time i) atTop atTop)
     {Kc lam θ : ℝ} (hlam : 0 ≤ lam) (hθ : 0 < θ) (D : ℕ → ℝ) (hD : Tendsto D atTop atTop)
@@ -396,7 +396,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
         (A i).flow.scalar (time i) z ≤ M) →
       Kc * (A i).flow.scalar (time i) (x i).val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ time i →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt ((A i).flow.scalar (time i) (x i).val) +
             ∑ k ∈ Finset.range (N + 1), δ k) < D i →
@@ -422,7 +422,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
   dsimp only at hL1
   obtain ⟨rho, hrho, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial, hcompact,
       hcapture, hmetric, hfinite, hdist, hescape⟩ := hL1
-  let F := PointedRiemannianConvergenceMaps.liftTargetOpen
+  let F := Convergence.PointedRiemannianConvergenceMaps.liftTargetOpen
     (S := { obj := fun i =>
           { M := ((A (ind i)).restrictIncoming le_rfl (A (ind i)).lt le_rfl).terminalRegularOpen
             basepoint := x (ind i)
@@ -430,9 +430,9 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
               (zero_lt_one.trans_le (hQ (ind i)))
               ((A (ind i)).endpointTerminalLimitMetric
                 ((H (ind i)).stage (Fin.last (H (ind i)).eventCount))).metric } })
-    (fun i => connectedComponentOpen (I := ThreeModel) (x (ind i)))
+    (fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x (ind i)))
     (fun i => (mem_connectedComponent : x (ind i) ∈
-      connectedComponentOpen (I := ThreeModel) (x (ind i)))) F₀
+      connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x (ind i)))) F₀
   have halpha : (0 : ℝ) < 1 / 4000000 := by norm_num
   obtain ⟨g, hg, hg0, hblow, hnecks⟩ :=
     exists_isometric_ray_with_spatialNecks_of_bounded_threshold
@@ -473,19 +473,19 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, times, hux, _, hxW, _, hQW, hlowerW, hupperW,
     hcone, Kr, hKr1, hKr⟩ := hrest
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW n : Pl.M)) atTop atTop := by
-    simpa only [metricScalarAt_restrictOpen] using hQW
+    simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hQW
   obtain ⟨m₀, hm₀⟩ := eventually_atTop.mp (hKr.and (hQW'.eventually_ge_atTop 3))
   have hlower' : ∀ᶠ n in atTop, ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8 ≤
       metricScalarAt Pl.metric (xW (n + m₀) : Pl.M) *
         dist (xW (n + m₀) : UniformSpace.Completion W) qW ^ 2 :=
     Eventually.of_forall fun n => by
-      simpa only [metricScalarAt_restrictOpen] using hlowerW (n + m₀)
+      simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hlowerW (n + m₀)
   have hupper' : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW (n + m₀) : Pl.M) *
       dist (xW (n + m₀) : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupperW
     have hB' : ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
-      simpa only [metricScalarAt_restrictOpen] using hB
+      simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hB
     exact ⟨B, (tendsto_add_atTop_nat m₀).eventually hB'⟩
   have hux' (m : ℕ) : (xW (m + m₀) : Pl.M) = g (times (m + m₀)) := hux (m + m₀)
   obtain ⟨θ₂, hθ₂, htr₂⟩ := RetainedCoreHistory.eventually_second_level_traces_of_chain_traces

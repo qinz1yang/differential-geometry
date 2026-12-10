@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -49,4 +49,4 @@ theorem lipschitzWith_lineCoordinate
     linarith
   · exact lineCoordinate_sub_le_dist hs hγ x y
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

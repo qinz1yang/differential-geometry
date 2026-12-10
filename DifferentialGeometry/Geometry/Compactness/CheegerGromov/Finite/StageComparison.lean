@@ -17,9 +17,9 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem eventually_abs_dist_sub_dist_lt_of_pointedBallApprox
     {X : Type*} [MetricSpace X] {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
@@ -63,7 +63,7 @@ theorem eventually_isLocalDiffeomorphOn_and_injOn_of_chart_convergence
     (hF : ∀ i, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) K (F i) W)
     {L : Set E} (hLconv : Convex ℝ L) (hLW : L ⊆ σ.source ∩ σ ⁻¹' W)
     (hcap : ∀ᶠ i in atTop, MapsTo (F i ∘ σ) L (d i).target)
-    (hcoord : MapCPConvergenceOn L 1 (fun i x => (d i).symm (F i (σ x))) id) :
+    (hcoord : Analysis.Calculus.MapConvergence.MapCPConvergenceOn L 1 (fun i x => (d i).symm (F i (σ x))) id) :
     ∀ᶠ i in atTop, IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) K (F i) (σ '' L) ∧
       InjOn (F i) (σ '' L) := by
   have hK0 : ((K : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hK
@@ -78,7 +78,7 @@ theorem eventually_isLocalDiffeomorphOn_and_injOn_of_chart_convergence
       (d i).contMDiffOn_invFun.contMDiffAt ((d i).open_target.mem_nhds (hi hz))
     exact mdifferentiableAt_iff_differentiableAt.mp
       ((hdz.comp z (hFz.comp z hσz)).mdifferentiableAt hK0)
-  have hinj := MapCPConvergenceOn.eventually_injOn hcoord hLconv hdiff
+  have hinj := Analysis.Calculus.MapConvergence.MapCPConvergenceOn.eventually_injOn hcoord hLconv hdiff
   filter_upwards [eventually_isLocalDiffeomorphOn_of_chart_convergence hK σ d F hW hF hLW hcap
     hcoord, hinj] with i hloc hi
   refine ⟨hloc, ?_⟩
@@ -96,7 +96,7 @@ theorem eventually_exists_partialDiffeomorph_of_chart_cover_convergence
     (hcover : W ⊆ ⋃ a, (σ a).target)
     (hcoord : ∀ a (L : Set E), IsCompact L → L ⊆ (σ a).source ∩ σ a ⁻¹' W →
       (∀ᶠ i in atTop, MapsTo (F i ∘ σ a) L (d a i).target) ∧
-      MapCPConvergenceOn L 1 (fun i x => (d a i).symm (F i (σ a x))) id)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L 1 (fun i x => (d a i).symm (F i (σ a x))) id)
     (q : ∀ i, Y i → X) {O : Set X} (hO : IsOpen O) (hOc : IsCompact (closure O))
     (hOW : closure O ⊆ W)
     (hconv : TendstoUniformlyOn (fun i x => q i (F i x)) id atTop (closure O)) :
@@ -145,12 +145,12 @@ theorem exists_stage_comparison_maps
     (D : α → Set E)
     (hD : ∀ a, IsOpen (D a) ∧ Convex ℝ (D a) ∧ (σ a).source ⊆ D a ∧ ∀ i, D a ⊆ (d a i).source)
     (htrans : ∀ a c (L : Set E), IsCompact L → L ⊆ ((σ a).trans (σ c).symm).source →
-      MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
       ∀ᶠ i in atTop, L ⊆ ((d a i).trans (d c i).symm).source)
     (b : α → E → E →L[ℝ] E →L[ℝ] ℝ)
     (hb : ∀ a, ContDiffOn ℝ (K - 1 : ℕ) (b a) (D a) ∧
       ∀ S : Set E, IsCompact S → S ⊆ D a →
-        MapCPConvergenceOn S (K - 1) (fun i => pullbackMetricCoefficients (g i) (d a i)) (b a))
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1) (fun i => pullbackMetricCoefficients (g i) (d a i)) (b a))
     (q : N) (p : ∀ i, Y i) (a₀ : α)
     (h₀ : 0 ∈ (σ a₀).source ∧ σ a₀ 0 = q ∧ ∀ i, d a₀ i 0 = p i)
     (R ε : ℕ → ℝ) (F : ∀ i, PointedBallApprox (p i) q (R i) (ε i))
@@ -165,8 +165,8 @@ theorem exists_stage_comparison_maps
       (∀ᶠ i in atTop, Fm i q = p i) ∧
       (∀ a (L : Set E), IsCompact L → L ⊆ (σ a).source ∩ σ a ⁻¹' W →
         (∀ᶠ i in atTop, MapsTo (Fm i ∘ σ a) L (d a i).target) ∧
-        MapCPConvergenceOn L K (fun i x => (d a i).symm (Fm i (σ a x))) id ∧
-        MapCPConvergenceOn L (K - 1)
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn L K (fun i x => (d a i).symm (Fm i (σ a x))) id ∧
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
           (fun i => pullbackMetricCoefficients (g i) (Fm i ∘ σ a)) (b a)) ∧
       (∀ C' : Set N, IsCompact C' → C' ⊆ W →
         TendstoUniformlyOn (fun i x => (F i).extendToWholeSpace (Fm i x)) id atTop C' ∧
@@ -179,7 +179,7 @@ theorem exists_stage_comparison_maps
   rw [Nat.add_sub_cancel] at hb ⊢
   have : Nonempty N := ⟨q⟩
   let d' : α → ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E (Y i) (k + 1 : ℕ) := fun a i =>
-    DifferentialGeometry.PartialDiffeomorph.ofLE (d a i) (by exact_mod_cast le_top)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (d a i) (by exact_mod_cast le_top)
   have hq : q ∈ (σ a₀).target := h₀.2.1 ▸ (σ a₀).toPartialEquiv.map_source h₀.1
   obtain ⟨W, Fm, hW, hWc, hCW, hWσ, hFm, hgerm, hcoord⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_contMDiffOn_with_chart_convergence_on_finite_union
@@ -199,7 +199,7 @@ theorem exists_stage_comparison_maps
       eventually_mapsTo_and_tendstoUniformlyOn_of_chart_cover hC' hC'W
         (fun a => (σ a).toOpenPartialHomeomorph) (fun a i => (d a i).toOpenPartialHomeomorph)
         Fm (fun i => (F i).extendToWholeSpace) (fun i => closedBall (p i) (R i)) hcover
-        (fun a L hL hLW => ⟨(hcoord a L hL hLW).1, tendstoUniformlyOn_of_cPConvergence
+        (fun a L hL hLW => ⟨(hcoord a L hL hLW).1, Analysis.Calculus.MapConvergence.tendstoUniformlyOn_of_cPConvergence
           ((hcoord a L hL hLW).2.mono_order (Nat.zero_le _))⟩)
         (fun a L hL hLs => (hchart a L hL hLs).2) (fun a L hL hLs => (hchart a L hL hLs).1)
   refine ⟨W, Fm, hW, hWc, hCW, hFm, ?_, ?_, ?_, ?_⟩
@@ -239,12 +239,12 @@ theorem exists_stage_comparison_maps_of_isCompact
     (D : α → Set E)
     (hD : ∀ a, IsOpen (D a) ∧ Convex ℝ (D a) ∧ (σ a).source ⊆ D a ∧ ∀ i, D a ⊆ (d a i).source)
     (htrans : ∀ a c (L : Set E), IsCompact L → L ⊆ ((σ a).trans (σ c).symm).source →
-      MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
       ∀ᶠ i in atTop, L ⊆ ((d a i).trans (d c i).symm).source)
     (b : α → E → E →L[ℝ] E →L[ℝ] ℝ)
     (hb : ∀ a, ContDiffOn ℝ (K - 1 : ℕ) (b a) (D a) ∧
       ∀ S : Set E, IsCompact S → S ⊆ D a →
-        MapCPConvergenceOn S (K - 1) (fun i => pullbackMetricCoefficients (g i) (d a i)) (b a))
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1) (fun i => pullbackMetricCoefficients (g i) (d a i)) (b a))
     (q : N) (p : ∀ i, Y i) (a₀ : α)
     (h₀ : 0 ∈ (σ a₀).source ∧ σ a₀ 0 = q ∧ ∀ i, d a₀ i 0 = p i)
     (R ε : ℕ → ℝ) (F : ∀ i, PointedBallApprox (p i) q (R i) (ε i))
@@ -259,8 +259,8 @@ theorem exists_stage_comparison_maps_of_isCompact
       (∀ᶠ i in atTop, Fm i q = p i) ∧
       (∀ a (L : Set E), IsCompact L → L ⊆ (σ a).source ∩ σ a ⁻¹' W →
         (∀ᶠ i in atTop, MapsTo (Fm i ∘ σ a) L (d a i).target) ∧
-        MapCPConvergenceOn L K (fun i x => (d a i).symm (Fm i (σ a x))) id ∧
-        MapCPConvergenceOn L (K - 1)
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn L K (fun i x => (d a i).symm (Fm i (σ a x))) id ∧
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
           (fun i => pullbackMetricCoefficients (g i) (Fm i ∘ σ a)) (b a)) ∧
       (∀ C' : Set N, IsCompact C' → C' ⊆ W →
         TendstoUniformlyOn (fun i x => (F i).extendToWholeSpace (Fm i x)) id atTop C' ∧
@@ -279,4 +279,4 @@ theorem exists_stage_comparison_maps_of_isCompact
   rw [hBC]
   exact hCW
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

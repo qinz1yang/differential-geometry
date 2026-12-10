@@ -13,15 +13,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Pair
 
@@ -128,7 +128,7 @@ theorem slim_saturation
   have hΛ2 : 250 * (Λ * (910000 * Δ)) ≤ 1 := by
     have e : Λ * (910000 * Δ) = 91 / 100 * (1000000 * Δ * Λ) := by ring
     linarith only [e, hLΛ]
-  obtain ⟨hs1, hs2, -, h4⟩ := support_meeting_sharp_bounds hρL hri hrj (a := 20 * Δ)
+  obtain ⟨hs1, hs2, -, h4⟩ := DifferentialGeometry.Geometry.Metric.support_meeting_sharp_bounds hρL hri hrj (a := 20 * Δ)
     (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; exact hΛ1)
     (by rw [hc]; exact hΛ2) hm
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
@@ -165,7 +165,7 @@ theorem slim_saturation
   have hb1 : 5 * β 1 ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   set Lw : ℝ := 1000000 * Δ with hLw
   have hL10 : |10 * Lw| = 10 * Lw := abs_of_pos (by positivity)
-  obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_offset_lift X Sj.Z
+  obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_offset_lift X Sj.Z
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) Sj.instZ j Sj.z (β 1) Sj.split x (10 * Lw) (by
       change |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 < (β 1)⁻¹
       rw [hL10]

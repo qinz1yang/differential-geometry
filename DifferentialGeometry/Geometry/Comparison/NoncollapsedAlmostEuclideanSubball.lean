@@ -10,17 +10,15 @@ public section
 
 section
 
-open DifferentialGeometry.Geometry.Comparison
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Scaling
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Comparison
@@ -37,23 +35,23 @@ theorem modelVolume_neg_one_ratio {σ₀ ε : ℝ} (hσ₀ : 0 < σ₀) (hε : 0
 
 theorem almost_euclidean_subball_of_core
     (hcore : ∀ w : ℝ, 0 < w → ∀ ε₁ : ℝ, 0 < ε₁ → ∃ σ₀ : ℝ, 0 < σ₀ ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
         (g : SmoothRiemannianMetric ThreeModel X) (p : X) (r : ℝ), 0 < r →
         (∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r →
         ∃ (y : X) (σ : ℝ), σ₀ * r ≤ σ ∧
           riemannianEDistOf g p y + ENNReal.ofReal (2 * σ) ≤ ENNReal.ofReal r ∧
-          ENNReal.ofReal ((1 - ε₁) * modelVolume (-(r ^ 2)⁻¹) 3 σ) ≤ ballVolume g y σ) :
+          ENNReal.ofReal ((1 - ε₁) * modelVolume (-(r ^ 2)⁻¹) 3 σ) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g y σ) :
     ∀ w : ℝ, 0 < w → ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
         (g : SmoothRiemannianMetric ThreeModel X) (p : X) (r : ℝ), 0 < r →
         (∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r →
         ∃ y : X, riemannianBallOf g y (θ * r) ⊆ riemannianBallOf g p r ∧
           ∀ z ∈ riemannianBallOf g y (θ * r), ∀ b : ℝ, 0 < b → b ≤ θ * r →
-            ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume g z b := by
+            ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g z b := by
   intro w hw ε hε
   obtain ⟨σ₀, hσ₀, hc⟩ := hcore w hw (ε / 2) (by positivity)
   obtain ⟨θ, hθ, hgen⟩ :=
@@ -70,7 +68,6 @@ end
 end
 
 
-open DifferentialGeometry.Geometry.Comparison
 
 set_option autoImplicit false
 
@@ -78,12 +75,11 @@ noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Scaling
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
   (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos)
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -92,14 +88,14 @@ universe u
 
 theorem hcore :
     ∀ w : ℝ, 0 < w → ∀ ε₁ : ℝ, 0 < ε₁ → ∃ σ₀ : ℝ, 0 < σ₀ ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
         (g : SmoothRiemannianMetric ThreeModel X) (p : X) (r : ℝ), 0 < r →
         (∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r →
         ∃ (y : X) (σ : ℝ), σ₀ * r ≤ σ ∧
           riemannianEDistOf g p y + ENNReal.ofReal (2 * σ) ≤ ENNReal.ofReal r ∧
-          ENNReal.ofReal ((1 - ε₁) * modelVolume (-(r ^ 2)⁻¹) 3 σ) ≤ ballVolume g y σ := by
+          ENNReal.ofReal ((1 - ε₁) * modelVolume (-(r ^ 2)⁻¹) 3 σ) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g y σ := by
   intro w hw ε₁ hε₁
   let ε := min ε₁ (1 / 2)
   have hε : 0 < ε := by positivity
@@ -115,8 +111,8 @@ theorem hcore :
   have hpU : pU.val = p := rfl
   let gU := g.restrictOpen U
   have hU : IsClosed (U : Set X) := isClosed_connectedComponent
-  have hvolU (x : U) (s : ℝ) : ballVolume gU x s = ballVolume g x.val s :=
-    Integral.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed g U hU x s
+  have hvolU (x : U) (s : ℝ) : DifferentialGeometry.Geometry.Measure.ballVolume gU x s = DifferentialGeometry.Geometry.Measure.ballVolume g x.val s :=
+    Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed g U hU x s
   let m := inducedMetricSpace gU
   let : MetricSpace U := m
   have hm : ∀ a b : U, riemannianEDistOf gU a b = ENNReal.ofReal (dist a b) :=
@@ -124,8 +120,8 @@ theorem hcore :
   let g' := scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) gU
   let : MetricSpace U := m.rescale r⁻¹ (inv_pos.mpr hr)
   have hm' : ∀ a b : U, riemannianEDistOf g' a b = ENNReal.ofReal (dist a b) :=
-    MetricGeometry.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) gU hm hr
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) gU hm hr
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hsqrt : Real.sqrt (r⁻¹ ^ 2) * r = 1 := by
     rw [Real.sqrt_sq (inv_pos.mpr hr).le, inv_mul_cancel₀ hr.ne']
   have hb : riemannianBallOf g' pU 1 = riemannianBallOf gU pU r := by
@@ -146,7 +142,7 @@ theorem hcore :
           metricRm04StandardAt_restrictOpen g U q v w w v
       simpa only [gU, SmoothRiemannianMetric.restrictOpen_inner, hRm] using hsec q.val hqX v w
     simpa only [neg_mul, one_mul, inv_pow] using h
-  have hvol' : ENNReal.ofReal w ≤ ballVolume g' pU 1 := by
+  have hvol' : ENNReal.ofReal w ≤ DifferentialGeometry.Geometry.Measure.ballVolume g' pU 1 := by
     have h := (le_ballVolume_scaleMetric_iff hdim (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2)
       (g := gU) (p := pU) (w := w) (t := r)).mpr (by simpa only [hvolU, hpU] using hvol)
     simpa only [hsqrt, one_pow, mul_one] using h
@@ -172,7 +168,7 @@ theorem hcore :
     have hscale := ballVolume_scaleMetric_finrank (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) gU y (r * s)
     rw [hdim, hsqrt', Real.sqrt_sq (inv_pos.mpr hr).le] at hscale
     have hback : ENNReal.ofReal ((1 - ε) * modelVolume (-(r ^ 2)⁻¹) 3 (r * s)) ≤
-        ballVolume gU y (r * s) := by
+        DifferentialGeometry.Geometry.Measure.ballVolume gU y (r * s) := by
       apply (ENNReal.mul_le_mul_iff_right
         (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (inv_pos.mpr hr)).ne')
         (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)).mp
@@ -191,14 +187,14 @@ theorem hcore :
 
 theorem almost_euclidean_subball :
     ∀ w : ℝ, 0 < w → ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
         (g : SmoothRiemannianMetric ThreeModel X) (p : X) (r : ℝ), 0 < r →
         (∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r →
         ∃ y : X, riemannianBallOf g y (θ * r) ⊆ riemannianBallOf g p r ∧
           ∀ z ∈ riemannianBallOf g y (θ * r), ∀ b : ℝ, 0 < b → b ≤ θ * r →
-            ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume g z b :=
+            ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g z b :=
   almost_euclidean_subball_of_core hcore
 
 end DifferentialGeometry.Geometry.Comparison

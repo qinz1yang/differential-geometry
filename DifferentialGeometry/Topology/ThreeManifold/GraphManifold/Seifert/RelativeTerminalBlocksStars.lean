@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -50,12 +50,12 @@ theorem relativeArmCount_le_three (c : Fin σ.toTorus.components.count)
 variable (ht : σ.IsTerminal) (c : Fin σ.toTorus.components.count)
   (hi : c ∉ σ.frozen) (hc : σ.kind c = 3)
 
-def relativeArmSlope (l : Fin (σ.relativeArmCount c)) : PrimitiveSlope :=
+def relativeArmSlope (l : Fin (σ.relativeArmCount c)) : DehnFilling.PrimitiveSlope :=
   torusUnit (σ.toTorus.pairing.matching (σ.relativeArmEquiv c l).val) • meridianSlope
 
 include ht hc in
 theorem relativeArmSlope_distance (l : Fin (σ.relativeArmCount c)) :
-    2 ≤ PrimitiveSlope.delta (σ.relativeArmSlope c l) fiberSlope := by
+    2 ≤ DehnFilling.PrimitiveSlope.delta (σ.relativeArmSlope c l) fiberSlope := by
   let j := σ.relativeArmEquiv c l
   exact σ.terminal_inner_solid_distance_ge_two ht true j.property.1 j.property.2.2
     (by change σ.kind (σ.toTorus.rightPiece j.val) = 3; rw [j.property.2.1]; exact hc)
@@ -67,11 +67,11 @@ theorem relativeArmCone_spec (l : Fin (σ.relativeArmCount c)) :
     ∃ hp : Int.gcd ((σ.relativeArmCone ht c hc l).1 : ℤ)
         (σ.relativeArmCone ht c hc l).2 = 1,
       2 ≤ (σ.relativeArmCone ht c hc l).1 ∧
-        σ.relativeArmSlope c l = PrimitiveSlope.mk
+        σ.relativeArmSlope c l = DehnFilling.PrimitiveSlope.mk
           (((σ.relativeArmCone ht c hc l).1 : ℤ), (σ.relativeArmCone ht c hc l).2) hp :=
   Classical.choose_spec (exists_cone_of_two_le_delta _ (σ.relativeArmSlope_distance ht c hc l))
 
-def relativeCentreData : SeifertData :=
+def relativeCentreData : Seifert.Data.SeifertData :=
   coneData (σ.relativeArmCount c) (σ.relativeArmCount_le_three c hi hc)
     (σ.relativeArmCone ht c hc) (fun l => (σ.relativeArmCone_spec ht c hc l).2.1)
     (fun l => (σ.relativeArmCone_spec ht c hc l).1)
@@ -107,7 +107,7 @@ def relativeCentreGroup : SelectedStarGroup σ.toTorus (σ.relativeCentreData ht
     omega
   slope l := by
     refine (σ.relativeArmCone_spec ht c hc _).2.2.trans
-      ((PrimitiveSlope.mk_eq_mk_iff _ _).mpr (Or.inl ?_))
+      ((DehnFilling.PrimitiveSlope.mk_eq_mk_iff _ _).mpr (Or.inl ?_))
     exact coneData_fillingSlope _ _ _ _ _ l
 
 theorem relativeCentreData_good : GoodData.{u} (σ.relativeCentreData ht c hi hc) := by
@@ -124,4 +124,4 @@ theorem relativeCentreGroupBlock_isGood :
         (σ.selectedStar_pairing_pos (σ.relativeCentreGroup ht c hi hc)))).block.IsGoodBlock := by
   exact σ.relativeCentreData_good ht c hi hc _ _
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

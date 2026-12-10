@@ -9,26 +9,24 @@ public import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
 section VelocitySlice
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
 
 section ChartCoordSlice
 
@@ -195,7 +193,7 @@ theorem exists_chartFlow_slice_contDiffAt_zero
   have hx₀_interior : x₀ ∈ interior (extChartAt I p).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) p hx₀_target
   obtain ⟨_b, ρ, T, Φ, hρ_pos, hT_pos, _hb_sub, hcd, hinit⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_chartPhase_contDiffOn_isLocalFlow
+    DifferentialGeometry.Geometry.Geodesic.Flow.exists_chartPhase_contDiffOn_isLocalFlow
       (I := I) (M := M) (g := g) (α := p) (x₀ := x₀) (v₀ := (0 : E)) hx₀_interior
   refine ⟨ρ, T, Φ, hρ_pos, hT_pos, hcd, hinit, ?_⟩
   intro t' ht'
@@ -319,36 +317,34 @@ theorem exists_chartFlowSlice_contMDiffAt_zero
 
 end Headline
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 end
 end VelocitySlice
 
 section Representation
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
 
 section ChartFlowRepresentation
 
@@ -449,34 +445,32 @@ lemma chartFlowSlice_zero_matches_expMap_at_origin
 
 end Origin
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 end
 end Representation
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
 
 section RescaledOrbit
 
@@ -484,13 +478,13 @@ variable [I.Boundaryless]
 
 def chartFlowOrbitRescaled (Φ : (E × E) × ℝ → E × E) (x₀ : E) (v : E) (t' : ℝ) :
     ℝ → E × E :=
-  fun s => rescaleChartOrbit (E := E) t' (Φ (((x₀, v) : E × E), t' * s))
+  fun s => ChartFlow.Rescaling.rescaleChartOrbit (E := E) t' (Φ (((x₀, v) : E × E), t' * s))
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartFlowOrbitRescaled_apply
     (Φ : (E × E) × ℝ → E × E) (x₀ v : E) (t' s : ℝ) :
     chartFlowOrbitRescaled (E := E) Φ x₀ v t' s =
-      rescaleChartOrbit (E := E) t' (Φ (((x₀, v) : E × E), t' * s)) := rfl
+      ChartFlow.Rescaling.rescaleChartOrbit (E := E) t' (Φ (((x₀, v) : E × E), t' * s)) := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma chartFlowOrbitRescaled_zero
@@ -512,7 +506,7 @@ lemma chartFlowOrbitRescaled_hasDerivAt_chartPhaseVF
         (chartFlowOrbitRescaled (E := E) Φ x₀ v t' s₀)) s₀ := by
   classical
   set c : ℝ → E × E := fun s => Φ (((x₀, v) : E × E), s) with hc_def
-  exact hasDerivAt_rescaled_orbit (I := I) (g := g) (α := p)
+  exact ChartFlow.Rescaling.hasDerivAt_rescaled_orbit (I := I) (g := g) (α := p)
     (c := c) (s₀ := s₀) (a := t') hd
 
 end RescaledOrbit
@@ -527,11 +521,11 @@ lemma chartPhaseVF_zero_section
     chartPhaseVF (I := I) g p
       ((extChartAt I p p, (0 : E)) : E × E) = (0, 0) := by
   classical
-  have hΓ : chartChristoffelContraction (I := I) g p (0 : E) (0 : E)
+  have hΓ : Geodesic.Equation.chartChristoffelContraction (I := I) g p (0 : E) (0 : E)
       (extChartAt I p p) = 0 :=
-    chartChristoffelContraction_zero_left (I := I) g p (0 : E)
+    Geodesic.Equation.chartChristoffelContraction_zero_left (I := I) g p (0 : E)
       (extChartAt I p p)
-  change ((0 : E), -chartChristoffelContraction (I := I) g p (0 : E) (0 : E)
+  change ((0 : E), -Geodesic.Equation.chartChristoffelContraction (I := I) g p (0 : E) (0 : E)
       (extChartAt I p p)) = (0, 0)
   rw [hΓ, neg_zero]
 
@@ -598,7 +592,7 @@ lemma chartFlow_zero_section_eventually_const
         (chartPhaseVFCutoff (I := I) g p ((extChartAt I p p, (0 : E)) : E × E) b
           (c₁ s)) s := by
     intro s hs
-    exact chartFlowOrbit_hasDerivAt_chartPhaseVF_of_isLocalFlow
+    exact ChartFlow.Orbit.chartFlowOrbit_hasDerivAt_chartPhaseVF_of_isLocalFlow
       (I := I) (g := g) (α := p)
       (z₀ := ((extChartAt I p p, (0 : E)) : E × E)) (b := b) (r := r) (ε := ε)
       (Φ := Φ) hΦ
@@ -638,7 +632,7 @@ lemma chartFlow_zero_section_eventually_const
     rw [show c₂ s = ((extChartAt I p p, (0 : E)) : E × E) from rfl, hVF_zero]
     exact h0
   have heq : c₁ =ᶠ[𝓝 (0 : ℝ)] c₂ :=
-    chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := p)
+    ChartFlow.Orbit.chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := p)
       (c₁ := c₁) (c₂ := c₂)
       (z₀ := ((extChartAt I p p, (0 : E)) : E × E))
       hz₀_interior hc₁_zero hc₂_zero hc₁_deriv_ev hc₂_deriv_ev
@@ -836,9 +830,9 @@ theorem expMap_contMDiffAt_zero_of_chartFlowGeodesicMatch
 
 end Headline
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 end

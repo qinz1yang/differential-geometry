@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Gram
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -14,13 +13,11 @@ noncomputable section
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Connection
+namespace DifferentialGeometry.Geometry.Coordinates
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,7 +33,7 @@ noncomputable def chartFrameNormGlobalSmoothCoordMatrix
   classical
   exact
     if h : b ∈ (trivializationAt E (TangentSpace I) α).baseSet then
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α h).repr
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α h).repr
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) k
     else 0
 
@@ -46,7 +43,7 @@ private lemma chartFrameNormGlobalSmoothCoordMatrix_of_mem
     (i k : Fin (Module.finrank ℝ E)) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b =
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb).repr
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hb).repr
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) k := by
   classical
   unfold chartFrameNormGlobalSmoothCoordMatrix
@@ -57,16 +54,16 @@ theorem chartFrameNormGlobalSmooth_eq_coordMatrix_sum
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E))
     {b : M}
-    (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
+    (hb : b ∈ Connection.chartLeviCivitaGoodSet (I := I) α) :
     ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i :
         Π b : M, TangentSpace I b) b) =
       ∑ k : Fin (Module.finrank ℝ E),
         chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b := by
   classical
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-  have hsum := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb_base).sum_repr
+    Connection.chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
+  have hsum := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hb_base).sum_repr
       ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)
   have hcoerce : ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i :
         Π b : M, TangentSpace I b) b)
@@ -76,7 +73,7 @@ theorem chartFrameNormGlobalSmooth_eq_coordMatrix_sum
   refine Finset.sum_congr rfl ?_
   intro k _
   rw [chartFrameNormGlobalSmoothCoordMatrix_of_mem (I := I) (M := M) g α i k hb_base]
-  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hb_base k]
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hb_base k]
 
 section LinearAlgebra
 
@@ -97,11 +94,11 @@ omit [I.Boundaryless] in
 omit [I.Boundaryless] in
 private lemma chartFrameNormGlobalSmooth_eq_coord_sum_of_mem
     (i : Fin (Module.finrank ℝ E))
-    (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
+    (hb : b ∈ Connection.chartLeviCivitaGoodSet (I := I) α) :
     (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b =
       ∑ k : Fin (Module.finrank ℝ E),
         coordMatrix (I := I) (M := M) g α (b := b) i k •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b := by
   classical
   have h :=
     chartFrameNormGlobalSmooth_eq_coordMatrix_sum
@@ -115,7 +112,7 @@ private lemma chartFrameNormGlobalSmooth_eq_coord_sum_of_mem
 
 omit [I.Boundaryless] in
 private lemma gram_expand_coordBasis
-    (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
+    (hb : b ∈ Connection.chartLeviCivitaGoodSet (I := I) α)
     (i j : Fin (Module.finrank ℝ E)) :
     g.inner b
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)
@@ -123,12 +120,12 @@ private lemma gram_expand_coordBasis
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         coordMatrix (I := I) (M := M) g α (b := b) i k *
           coordMatrix (I := I) (M := M) g α (b := b) j l *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k l := by
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b k l := by
   classical
   rw [chartFrameNormGlobalSmooth_eq_coord_sum_of_mem (I := I) (M := M) g α i hb]
   rw [chartFrameNormGlobalSmooth_eq_coord_sum_of_mem (I := I) (M := M) g α j hb]
   set v : Fin (Module.finrank ℝ E) → TangentSpace I b :=
-    fun k => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b with hv_def
+    fun k => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b with hv_def
   set a : Fin (Module.finrank ℝ E) → ℝ :=
     fun k => coordMatrix (I := I) (M := M) g α (b := b) i k with ha_def
   set c : Fin (Module.finrank ℝ E) → ℝ :=
@@ -155,16 +152,16 @@ private lemma gram_expand_coordBasis
   rw [hR, Finset.mul_sum]
   refine Finset.sum_congr rfl ?_
   intro l _
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   exact (mul_assoc _ _ _).symm
 
 omit [I.Boundaryless] in
 private lemma orthonormal_matrix_form_at
     (hb_pou : b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x))
-    (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
+    (hb : b ∈ Connection.chartLeviCivitaGoodSet (I := I) α) :
     coordMatrix (I := I) (M := M) g α (b := b) *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b *
           (coordMatrix (I := I) (M := M) g α (b := b)).transpose =
       (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) := by
   classical
@@ -190,7 +187,7 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_orthonormality
     {b : M}
     (hb_pou : b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x))
-    (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
+    (hb : b ∈ Connection.chartLeviCivitaGoodSet (I := I) α)
     (k l : Fin (Module.finrank ℝ E)) :
     (∑ i : Fin (Module.finrank ℝ E),
         chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b *
@@ -200,6 +197,6 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_orthonormality
     (Matrix.transpose_mul_self_eq_inv_of_mul_transpose_mul_eq_one
       (orthonormal_matrix_form_at (I := I) (M := M) g α (b := b) hb_pou hb))
 
-end Connection
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Coordinates

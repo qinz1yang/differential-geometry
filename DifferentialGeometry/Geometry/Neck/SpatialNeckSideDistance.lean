@@ -6,17 +6,17 @@ public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeckSideData
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -24,24 +24,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun q : N => TangentSpace I q)]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-  {p : N} {epsilon : ℝ} {W : SpatialNeckWitness h yStar p epsilon}
+
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+  {p : N} {epsilon : ℝ} {W : SpatialNeck.SpatialNeckWitness h yStar p epsilon}
   (D : SpatialNeckSideData W)
 
 omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem exists_slice_distance_add (hEnorm : IsMetricNorm (I := I) h)
     (s : ℝ) (hs : |s| < epsilon⁻¹ + 1)
     {x y : N} (hx : x ∈ D.lower s) (hy : y ∈ D.upper s) :
-    ∃ z ∈ W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s},
+    ∃ z ∈ W.embedding '' {q : SpatialNeck.spatialNeckBuffer epsilon | q.val.2 = s},
       dist x z + dist z y = dist x y := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [W.dimension_three]; norm_num⟩
   have hdist (a b : N) : riemannianEDistOf (I := I) h a b = edist a b :=
@@ -75,8 +75,8 @@ omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem inward_center_distance_lower (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {q : N} (hq : q ∈ D.lower (-(5 * Real.pi)))
-    (z : spatialNeckBuffer epsilon) (hz : z.val.2 = 0) :
-    11 / 12 * spatialNeckScale h p * (5 * Real.pi) ≤ dist q (W.embedding z) := by
+    (z : SpatialNeck.spatialNeckBuffer epsilon) (hz : z.val.2 = 0) :
+    11 / 12 * SpatialNeck.spatialNeckScale h p * (5 * Real.pi) ≤ dist q (W.embedding z) := by
   have hgap := spatialNeckControlEpsilon_inverse_gap W.epsilon_pos hsmall
   have hslice : |-(5 * Real.pi)| < epsilon⁻¹ + 1 := by
     rw [abs_neg, abs_of_pos (by positivity : 0 < 5 * Real.pi)]
@@ -100,21 +100,20 @@ theorem inward_center_distance_lower (hEnorm : IsMetricNorm (I := I) h)
   have hlower := (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hedist
   linarith [dist_nonneg (x := q) (y := W.embedding v)]
 
-end SpatialNeckSideData
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeckSideData
 
 namespace DifferentialGeometry.Geometry.Neck
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open _root_.DifferentialGeometry.Topology.Manifold
-open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
 
 variable [T2Space M]
 

@@ -12,35 +12,37 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem nonempty_initialIdentification_prefixAt {P₀ : OrientedThreeStage.{u}}
-    {g₀ : P₀.Metric} (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
-    (h : Nonempty (InitialIdentification P₀ g₀ H.toHistory)) :
-    Nonempty (InitialIdentification P₀ g₀ (H.prefixAt k).toHistory) := by
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.nonempty_initialIdentification_prefixAt {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    {g₀ : P₀.Metric} (H : Surgery.Topology.RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
+    (h : Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory)) :
+    Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ (H.prefixAt k).toHistory) := by
   obtain ⟨A⟩ := h
   have hc : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) (0 : Fin (k.val + 1)) = 0 :=
     Fin.ext (by simp)
-  exact ⟨InitialIdentification.ofStageZero A (congrArg H.stage hc)
+  exact ⟨Surgery.Topology.InitialIdentification.ofStageZero A (congrArg H.stage hc)
     (_root_.congr_arg_heq H.initialMetric hc)⟩
 
-theorem exists_recordsK_of_hasCanonicalCutoffRecords {K : ℕ → RetainedCoreHistory.{u}}
-    {p₀ : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_recordsK_of_hasCanonicalCutoffRecords {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    {p₀ : ℕ → Surgery.Topology.CutoffParameters} {δb ρb : ℕ → ℝ}
     (h : ∀ n, (K n).hasCanonicalCutoffRecords (p₀ n) (δb n) (ρb n)) :
-    ∃ (p : ℕ → CutoffParameters)
-      (recordsK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (p n)),
+    ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
+      (recordsK : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)),
       ∀ n, (K n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (recordsK n) := by
   choose p recs hfam using fun n =>
     ((K n).hasCanonicalCutoffRecords_iff_exists_isCanonicalCutoffRecordFamily (p₀ n) (δb n)
       (ρb n)).mp (h n)
   exact ⟨p, recs, hfam⟩
 
-theorem hscaleK_of_family {K : ℕ → RetainedCoreHistory.{u}} {p₀ p : ℕ → CutoffParameters}
-    {δb ρb qcan : ℕ → ℝ} {recordsK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (p n)}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.hscaleK_of_family {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {p₀ p : ℕ → Surgery.Topology.CutoffParameters}
+    {δb ρb qcan : ℕ → ℝ} {recordsK : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
     (hrecK : ∀ n, (K n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (recordsK n))
     (hΛδ : ∀ n, (p₀ n).recenterConstant * δb n ≤ 1 / 2)
     (hρ : ∀ n : ℕ, 0 < ρb n ∧ ((n : ℝ) + 1) * qcan n * (2 * ρb n ^ 2) ≤ 1) :
@@ -53,7 +55,7 @@ theorem hscaleK_of_family {K : ℕ → RetainedCoreHistory.{u}} {p₀ p : ℕ �
     exact (hρ n).2
   exact h1.trans h.le
 
-theorem eventSlabsDerivative_of_stage (H : RetainedCoreHistory.{u}) {Ctime : ℝ≥0} {q : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_of_stage (H : Surgery.Topology.RetainedCoreHistory.{u}) {Ctime : ℝ≥0} {q : ℝ}
     (hstage : ∀ (i : Fin H.eventCount) (y : (H.stage i.castSucc).Carrier) (τ : ℝ),
       τ ∈ Ioo (H.time i.castSucc) (H.time i.succ) →
       q < metricScalarAt (H.toHistory.stageMetric i.castSucc τ) y →
@@ -62,26 +64,26 @@ theorem eventSlabsDerivative_of_stage (H : RetainedCoreHistory.{u}) {Ctime : ℝ
     H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) := by
   intro j _ y t ht hR
   have h := hstage j y t ht (by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact hR)
-  simp only [ObservedHistory.stageMetric_castSucc_apply] at h
+  simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-theorem eventSlabsDerivative_of_timeDerivativeControl {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {m : ℕ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_of_timeDerivativeControl {pBase : Surgery.Topology.CutoffParameters}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {m : ℕ}
     (X : DifferentialGeometry.RicciFlow.LongTime.BlockState pBase C P g m)
     (hX : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeControl X) {q : ℝ} (hq : (X.radius ^ 2)⁻¹ ≤ q) :
     X.history.EventSlabsDerivative C.Ctime q (Fin.last X.history.eventCount) := by
-  refine eventSlabsDerivative_of_stage X.history fun i y τ hτ hR => ?_
+  refine Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_of_stage X.history fun i y τ hτ hR => ?_
   have hend : X.history.toHistory.stageEndTime i.castSucc = X.history.time i.succ := by
-    rw [ObservedHistory.stageEndTime_castSucc]
+    rw [EventData.ObservedHistory.stageEndTime_castSucc]
   have hτ' : τ ∈ Ioo (X.history.time i.castSucc) (X.history.toHistory.stageEndTime i.castSucc) := by
     rw [hend]
     exact hτ
   exact hX i.castSucc y τ hτ' (hq.trans_lt hR)
 
-theorem isCanonicalCutoffRecordFamily_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.isCanonicalCutoffRecordFamily_of_chain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hwin : DifferentialGeometry.RicciFlow.LongTime.CanonicalWindowsSupply records)
     (hδ : AntitoneOn q.delta (Ici 0)) (hρ : AntitoneOn q.neckRadius (Ici 0)) (n : ℕ) :
@@ -105,37 +107,37 @@ theorem exists_params (Q : ℕ → ℝ) :
     fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => le_max_left _ _, fun _ => le_max_right _ _,
     fun _ => le_rfl, fun _ => le_rfl⟩
 
-theorem exists_phi_eventSlabsPinched (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem exists_phi_eventSlabsPinched (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
-      ∀ (H : RetainedCoreHistory.{u}), Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
-      ∀ (p : CutoffParameters), (∀ i, GeometricCutoffRecord H.toHistory i p) →
+      ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory) →
+      ∀ (p : Surgery.Topology.CutoffParameters), (∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p) →
       H.EventSlabsPinched phi := by
-  obtain ⟨phi, hphi, h⟩ := Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs
+  obtain ⟨phi, hphi, h⟩ := Surgery.Topology.exists_admissiblePinchingFunction_for_identified_incomingSlabs
     P₀ g₀
   refine ⟨phi, hphi, fun H hA p records j => ?_⟩
   obtain ⟨A⟩ := hA
   exact h H.toHistory A p records j.castSucc (H.time j.succ) (H.toHistory.event j).incoming
     (H.event_initial j)
 
-theorem exists_Kdata {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
-    {K : ℕ → RetainedCoreHistory.{u}} (j : ∀ n, Fin (K n).eventCount)
-    {p₀ : ℕ → CutoffParameters} {δb ρb qcan : ℕ → ℝ}
-    (hinitK : ∀ n, Nonempty (InitialIdentification P₀ g₀ (K n).toHistory))
+theorem exists_Kdata {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} (j : ∀ n, Fin (K n).eventCount)
+    {p₀ : ℕ → Surgery.Topology.CutoffParameters} {δb ρb qcan : ℕ → ℝ}
+    (hinitK : ∀ n, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ (K n).toHistory))
     (hcanon : ∀ n, (K n).hasCanonicalCutoffRecords (p₀ n) (δb n) (ρb n))
     (hΛδ : ∀ n, (p₀ n).recenterConstant * δb n ≤ 1 / 2)
     (hρ : ∀ n : ℕ, 0 < ρb n ∧ ((n : ℝ) + 1) * qcan n * (2 * ρb n ^ 2) ≤ 1) :
-    ∃ (phi : ℝ → ℝ) (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (p : ℕ → CutoffParameters)
-      (recordsK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (p n)),
-      (∀ n, Nonempty (InitialIdentification P₀ g₀ ((K n).prefixAt (j n).castSucc).toHistory)) ∧
+    ∃ (phi : ℝ → ℝ) (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (p : ℕ → Surgery.Topology.CutoffParameters)
+      (recordsK : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)),
+      (∀ n, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ ((K n).prefixAt (j n).castSucc).toHistory)) ∧
       (∀ n, (K n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (recordsK n)) ∧
       (∀ (n : ℕ) i b, ((n : ℝ) + 1) * qcan n ≤ ((recordsK n i).static b).neck.scale) ∧
       (∀ n, (K n).EventSlabsPinched phi) := by
   obtain ⟨p, recordsK, hrecK⟩ :=
-    RetainedCoreHistory.exists_recordsK_of_hasCanonicalCutoffRecords hcanon
+    Surgery.Topology.RetainedCoreHistory.exists_recordsK_of_hasCanonicalCutoffRecords hcanon
   obtain ⟨phi, hphi, hP⟩ := exists_phi_eventSlabsPinched P₀ g₀
   exact ⟨phi, hphi, p, recordsK,
-    fun n => RetainedCoreHistory.nonempty_initialIdentification_prefixAt (K n) _ (hinitK n),
-    hrecK, RetainedCoreHistory.hscaleK_of_family hrecK hΛδ hρ,
+    fun n => Surgery.Topology.RetainedCoreHistory.nonempty_initialIdentification_prefixAt (K n) _ (hinitK n),
+    hrecK, Surgery.Topology.RetainedCoreHistory.hscaleK_of_family hrecK hΛδ hρ,
     fun n => hP (K n) (hinitK n) (p n) (recordsK n)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

@@ -99,7 +99,7 @@ theorem isSmoothEmbedding_comp_carrier_cross_disk
     intro v
     rw [range_modelWithCornersEuclideanHalfSpace]
     simp
-  exact DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_comp_diffeomorph (IQ := 𝓡∂ 2) _ hs₀ hs₀I e hφ
+  exact DifferentialGeometry.Topology.ThreeManifold.Geometrization.isSmoothEmbedding_comp_diffeomorph (IQ := 𝓡∂ 2) _ hs₀ hs₀I e hφ
 
 end Disk
 
@@ -281,12 +281,12 @@ theorem EdgeBundle.mapCarrier_edgePiece (e : W₀.Carrier ≃ₘ⟮W₀.model, W
 end EdgeTransport
 
 def CuspCores.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} (C : CuspCores W₀ E) : CuspCores W₁ (E.mapCarrier e) where
+    {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} (C : CuspCores W₀ E) : CuspCores W₁ (E.mapCarrier e) where
   ports := E.mapCarrier_ports e C.ports
   piece b := (C.piece b).mapCarrier e
   product b := C.product b
   external_end b t := by
-    rw [PieceEmbedding.mapCarrier_map, BoundaryTori.mapCarrier_torusMap]
+    rw [PieceEmbedding.mapCarrier_map, Geometrization.GraphPresentation.BoundaryTori.mapCarrier_torusMap]
     exact congrArg e (C.external_end b t)
   collar_owned b := by
     rw [E.mapCarrier_target, PieceEmbedding.range_mapCarrier]
@@ -347,14 +347,14 @@ def CuspCores.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
   modelFace_cases b := C.modelFace_cases b
 
 theorem CuspCores.mapCarrier_range (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} (C : CuspCores W₀ E) (b : Fin n) :
+    {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} (C : CuspCores W₀ E) (b : Fin n) :
     range ((C.mapCarrier e).piece b).map = e '' range (C.piece b).map ∧
       (C.mapCarrier e).cuspFn b = C.cuspFn b ∘ e.symm :=
   ⟨PieceEmbedding.range_mapCarrier e (C.piece b), rfl⟩
 
 def CuspCores.ofBoundaryEmpty {W : CompactCarrier.{u}}
-    (h : W.model.boundary W.Carrier = ∅) : CuspCores W (BoundaryTori.empty W) where
-  ports := by rw [h, BoundaryTori.empty_image]
+    (h : W.model.boundary W.Carrier = ∅) : CuspCores W (Geometrization.GraphPresentation.BoundaryTori.empty W) where
+  ports := by rw [h, Geometrization.GraphPresentation.BoundaryTori.empty_image]
   piece b := b.elim0
   product b := b.elim0
   external_end b := b.elim0
@@ -374,12 +374,12 @@ def CuspCores.ofBoundaryEmpty {W : CompactCarrier.{u}}
   externalModelFace_eq b := b.elim0
   modelFace_cases b := b.elim0
 
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.mapCarrier_empty
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.mapCarrier_empty
     (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier) :
-    (BoundaryTori.empty W₀).mapCarrier e = BoundaryTori.empty W₁ := by
+    (Geometrization.GraphPresentation.BoundaryTori.empty W₀).mapCarrier e = Geometrization.GraphPresentation.BoundaryTori.empty W₁ := by
   have h : ∀ a b : Fin 0 → PartialDiffeomorph halfCollarModel W₁.model
       (Torus × EuclideanHalfSpace 1) W₁.Carrier ∞, a = b := fun a b => funext fun i => i.elim0
-  unfold BoundaryTori.mapCarrier BoundaryTori.empty
+  unfold Geometrization.GraphPresentation.BoundaryTori.mapCarrier Geometrization.GraphPresentation.BoundaryTori.empty
   congr 1
   exact h _ _
 
@@ -404,7 +404,7 @@ def slimEndOfMap (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carri
   ⟨x.1, (slimModelIsInterval_mapCarrier e (m := model x.1.1)).mp x.2⟩
 
 def SlimPieces.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) :
+    {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) :
     SlimPieces W₁ (Z.mapCarrier e) (C.mapCarrier e) where
   count := S.count
   piece j := (S.piece j).mapCarrier e
@@ -467,7 +467,7 @@ def SlimPieces.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W
     rfl
 
 theorem SlimPieces.mapCarrier_union (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) :
+    {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) :
     (S.mapCarrier e).union = e '' S.union := by
   rw [SlimPieces.union, SlimPieces.union, image_iUnion]
   exact iUnion_congr fun j => PieceEmbedding.range_mapCarrier e (S.piece j)

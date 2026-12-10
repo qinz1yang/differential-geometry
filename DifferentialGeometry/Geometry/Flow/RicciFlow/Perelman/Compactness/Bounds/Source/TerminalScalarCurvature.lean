@@ -41,6 +41,8 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 public section
 
 set_option autoImplicit false
@@ -49,7 +51,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.Source
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
@@ -60,12 +62,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_eventually_riemannNorm_bound_of_terminal_convergence_of_deriv_nonneg_above
-    {D : ℕ → RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ n, IsSolutionOn (S n) (D n)) (R Rref : SmoothRiemannianMetric I M)
     (hdim : Module.finrank ℝ E = 3)
     {a b q0 : ℝ} {q scale : ℕ → ℝ} {K : Set M} (hK : IsCompact K)
     (hslab : ∀ᶠ n in atTop, Icc a b ⊆ (D n).carrier)
-    (hterminal : MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R Rref)
+    (hterminal : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R Rref)
     (hq : ∀ᶠ n in atTop, q n ≤ q0)
     (hbound : ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x →
@@ -76,9 +78,9 @@ theorem exists_eventually_riemannNorm_bound_of_terminal_convergence_of_deriv_non
       (DifferentialGeometry.Analysis.rescalePinchingFunction (scale n) Phi)) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop,
       ∀ t ∈ Icc a b, ∀ x ∈ K,
-        Real.sqrt (FlowMetricBall.rmNormSq (S n) t x) ≤ C := by
+        Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (S n) t x) ≤ C := by
   obtain ⟨B, hB, hscalar⟩ :=
-    exists_eventually_scalar_bound_of_terminal_convergence_of_deriv_nonneg_above
+    Compactness.Bounds.Source.exists_eventually_scalar_bound_of_terminal_convergence_of_deriv_nonneg_above
       S hS R Rref hK hslab hterminal hq hbound
   have hBpos : 0 < B := zero_lt_one.trans_le hB
   refine ⟨4 * Real.sqrt 3 * (B + 2), by positivity, ?_⟩
@@ -99,14 +101,14 @@ theorem exists_eventually_riemannNorm_bound_of_terminal_convergence_of_deriv_non
   nlinarith [Real.sqrt_nonneg (3 : ℝ)]
 
 theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_deriv_nonneg_above
-    {D : ℕ → RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ n, IsSolutionOn (S n) (D n)) (R : SmoothRiemannianMetric I M)
     (hdim : Module.finrank ℝ E = 3)
     {a b q0 : ℝ} {q scale : ℕ → ℝ} (hab : a < b)
     (hslab : ∀ᶠ n in atTop, Icc a b ⊆ (D n).carrier)
     (hregular : ∀ᶠ n in atTop, Ioo a b ⊆ (D n).regular)
     (hterminal : ∀ K : Set M, IsCompact K →
-      MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R R)
+      DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R R)
     (hq : ∀ᶠ n in atTop, q n ≤ q0)
     (hbound : ∀ K : Set M, IsCompact K → ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x →
@@ -118,13 +120,13 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_deriv_n
     (K : Set M) (hK : IsCompact K) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ n in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,
-        curvDerivNorm m ((S n).metric t) x ≤ C m := by
+        CurvatureOperator.Derivatives.curvDerivNorm m ((S n).metric t) x ≤ C m := by
   apply exists_eventually_curvDerivNorm_on_compact_of_eventual_interval S hS R hab hslab hregular
     ?_ ?_ K hK
   · intro L hL ε hε
     obtain ⟨n0, hn0⟩ := hterminal L hL (ε / 2) (by positivity)
     refine ⟨n0, fun n hn => ?_⟩
-    apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall L 0
+    apply lt_of_le_of_lt (DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall L 0
       ((S n).metric b) R R (ε / 2) (by positivity) ?_) (by linarith)
     intro m hm x hx
     exact ((derivNorm_le_sup hL (by omega : m ≤ 2)
@@ -137,16 +139,16 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_deriv_n
     exact (Real.sqrt_le_iff.mp (hn t ht x hx)).2
 
 theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_strongNeck
-    {M0 : Type*} [TopologicalSpace M0] [ChartedSpace Surgery.Topology.ThreeSpace M0]
-    [IsManifold Surgery.Topology.ThreeModel ∞ M0] [T2Space M0] [SigmaCompactSpace M0]
-    {D : ℕ → RealTimeInterval}
-    (S : ℕ → SolutionFamily (I := Surgery.Topology.ThreeModel) (M := M0))
-    (hS : ∀ n, IsSolutionOn (S n) (D n)) (R : SmoothRiemannianMetric Surgery.Topology.ThreeModel M0)
+    {M0 : Type*} [TopologicalSpace M0] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M0]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M0] [T2Space M0] [SigmaCompactSpace M0]
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval}
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M0))
+    (hS : ∀ n, IsSolutionOn (S n) (D n)) (R : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M0)
     {a b q0 : ℝ} {q scale : ℕ → ℝ} (hab : a < b)
     (hslab : ∀ᶠ n in atTop, Icc a b ⊆ (D n).carrier)
     (hregular : ∀ᶠ n in atTop, Ioo a b ⊆ (D n).regular)
     (hterminal : ∀ K : Set M0, IsCompact K →
-      MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R R)
+      DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R R)
     (hq : ∀ᶠ n in atTop, q n ≤ q0)
     (hneck : ∀ K : Set M0, IsCompact K → ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x →
@@ -161,9 +163,9 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_strongN
     (K : Set M0) (hK : IsCompact K) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ n in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,
-        curvDerivNorm m ((S n).metric t) x ≤ C m := by
+        CurvatureOperator.Derivatives.curvDerivNorm m ((S n).metric t) x ≤ C m := by
   apply exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_deriv_nonneg_above
-    S hS R (by simp [Surgery.Topology.ThreeSpace]) hab hslab hregular hterminal hq ?_
+    S hS R (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) hab hslab hregular hterminal hq ?_
     hPhi hscale hpinch K hK
   intro L hL
   filter_upwards [hneck L hL, hneckRegular L hL] with n hn hnr
@@ -171,4 +173,4 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_strongN
   obtain ⟨eps, ⟨nk⟩⟩ := hn x hx t ht hh
   exact (nk.scalar_derivWithin_pos (hS n) (hnr x hx t ht hh)).le
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.Source

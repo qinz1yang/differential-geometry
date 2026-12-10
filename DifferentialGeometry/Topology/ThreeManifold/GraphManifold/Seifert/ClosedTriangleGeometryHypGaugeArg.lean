@@ -24,11 +24,11 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Hyp
+
+
 
 open DifferentialGeometry.Geometry
 
@@ -151,20 +151,20 @@ theorem cayInv_im_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (cayInv w).im :=
 
 protected def gauge (v : ModelCoordinates) (w : ℂ) : ℝ := gaugeU v (cayInv w)
 
-theorem gauge_hb (v x : ModelCoordinates) : Hyp.gauge v (hb x) = gaugeU v (uhp x) := by
-  rw [Hyp.gauge, hb_eq_cay_uhp 0 x, cayInv_cay (uhp_im_pos x)]
+theorem gauge_hb (v x : ModelCoordinates) : Seifert.gauge v (hb x) = gaugeU v (uhp x) := by
+  rw [Seifert.gauge, hb_eq_cay_uhp 0 x, cayInv_cay (uhp_im_pos x)]
 
 theorem recentre_symm_universalSL2_two_gauge
     (hm : ConnectionModel.universalSL2.baseCurvature ≤ 0)
     (v y : ModelCoordinates) :
-    (recentre .universalSL2 hm v).symm y 2 = y 2 - Hyp.gauge v (hb y) := by
+    (recentre .universalSL2 hm v).symm y 2 = y 2 - Seifert.gauge v (hb y) := by
   rw [gauge_hb]
   exact recentre_symm_universalSL2_two hm v y
 
 theorem screwAt_universalSL2_two_gauge (hm : ConnectionModel.universalSL2.baseCurvature ≤ 0)
     (v : ModelCoordinates) (p : ℕ+) (q : ℤ) (ℓ : ℝ) (x : ModelCoordinates) :
     screwAt .universalSL2 hm v p q ℓ x 2 = x 2 - ℓ * q / p +
-      Hyp.gauge v (hb (screwAt .universalSL2 hm v p q ℓ x)) - Hyp.gauge v (hb x) := by
+      Seifert.gauge v (hb (screwAt .universalSL2 hm v p q ℓ x)) - Seifert.gauge v (hb x) := by
   rw [gauge_hb, gauge_hb]
   exact screwAt_universalSL2_two_gaugeU hm v p q ℓ x
 
@@ -176,7 +176,7 @@ theorem gaugeU_uhp_self (v : ModelCoordinates) (hv : v 2 = 0) : gaugeU v (uhp v)
   rw [gaugeU, h, hv]
   simp [gam]
 
-theorem gauge_hb_self (v : ModelCoordinates) (hv : v 2 = 0) : Hyp.gauge v (hb v) = 0 := by
+theorem gauge_hb_self (v : ModelCoordinates) (hv : v 2 = 0) : Seifert.gauge v (hb v) = 0 := by
   rw [gauge_hb, gaugeU_uhp_self v hv]
 
 theorem contDiffAt_gam {Z : ℂ} (hZ : Z.im + 1 ≠ 0) : ContDiffAt ℝ ∞ gam Z := by
@@ -188,7 +188,7 @@ theorem contDiffAt_cayInv {w : ℂ} (hw : w ≠ I) : ContDiffAt ℝ ∞ cayInv w
   Complex.contDiffAt_cayleyInv hw
 
 theorem contDiffOn_gauge (v : ModelCoordinates) :
-    ContDiffOn ℝ ∞ (Hyp.gauge v) {w | ‖w‖ < 1} := by
+    ContDiffOn ℝ ∞ (Seifert.gauge v) {w | ‖w‖ < 1} := by
   intro w hw
   have hw' : ‖w‖ < 1 := hw
   have hZ := cayInv_im_pos hw'
@@ -206,11 +206,11 @@ theorem contDiffOn_gauge (v : ModelCoordinates) :
   have g2 := (contDiffAt_gam him).comp w hlin
   exact ((g1.sub g2).sub contDiffAt_const |>.add contDiffAt_const).contDiffWithinAt
 
-end Hyp
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 end
 end
 
@@ -221,11 +221,11 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Hyp
+
+
 
 open DifferentialGeometry.Geometry
 
@@ -354,8 +354,8 @@ theorem gaugeU_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {Z : ℂ} (hZ :
   linarith only [key]
 
 theorem gauge_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {w : ℂ} (hw : ‖w‖ < 1) :
-    Hyp.gauge v w = hypGauge (hb v) w := by
-  rw [Hyp.gauge, gaugeU_eq_hypGauge v hv (cayInv_im_pos hw), cay_cayInv (DifferentialGeometry.Analysis.Complex.ne_I_of_norm_lt_one hw)]
+    Seifert.gauge v w = hypGauge (hb v) w := by
+  rw [Seifert.gauge, gaugeU_eq_hypGauge v hv (cayInv_im_pos hw), cay_cayInv (DifferentialGeometry.Analysis.Complex.ne_I_of_norm_lt_one hw)]
 
 theorem screwAt_universalSL2_two_centre
     (hm : ConnectionModel.universalSL2.baseCurvature ≤ 0)
@@ -426,8 +426,8 @@ theorem recentre_add_fibreShift_hyp (m : ConnectionModel) (hm : m.baseCurvature 
 
 end Formula
 
-end Hyp
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

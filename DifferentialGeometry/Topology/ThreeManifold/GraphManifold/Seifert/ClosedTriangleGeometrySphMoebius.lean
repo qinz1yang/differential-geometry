@@ -12,11 +12,11 @@ open Set Complex
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Sph
+
+
 
 def cNorm (v : ℂ) : ℝ := (Real.sqrt (1 + normSq v))⁻¹
 
@@ -65,22 +65,22 @@ theorem recentreS3_mul_recentreInvS3 (v : ℂ) : recentreS3 v * recentreInvS3 v 
     simp [recentreS3, recentreInvS3, suLift]
 
 def centred (v : ℂ) (x : ModelCoordinates) : ModelCoordinates :=
-  ofPlane ((planeOf x - v) / (1 + conj v * planeOf x)) (x 2 + arg (1 + conj v * planeOf x))
+  SolidTorus.ofPlane ((SolidTorus.planeOf x - v) / (1 + conj v * SolidTorus.planeOf x)) (x 2 + arg (1 + conj v * SolidTorus.planeOf x))
 
 def uncentred (v : ℂ) (y : ModelCoordinates) : ModelCoordinates :=
-  ofPlane ((planeOf y + v) / (1 - conj v * planeOf y)) (y 2 + arg (1 - conj v * planeOf y))
+  SolidTorus.ofPlane ((SolidTorus.planeOf y + v) / (1 - conj v * SolidTorus.planeOf y)) (y 2 + arg (1 - conj v * SolidTorus.planeOf y))
 
 theorem s3Diffeo_recentreInvS3 (v : ℂ) (x : ModelCoordinates)
-    (hx : 1 + conj v * planeOf x ≠ 0) :
+    (hx : 1 + conj v * SolidTorus.planeOf x ≠ 0) :
     s3Diffeo (recentreInvS3 v) (hopfParam x) = hopfParam (centred v x) := by
   have hc := cNorm_pos v
-  have hq : (cNorm v : ℂ) - -((cNorm v : ℂ) * conj v) * planeOf x =
-      (cNorm v : ℂ) * (1 + conj v * planeOf x) := by ring
-  have hq0 : (cNorm v : ℂ) - -((cNorm v : ℂ) * conj v) * planeOf x ≠ 0 := by
+  have hq : (cNorm v : ℂ) - -((cNorm v : ℂ) * conj v) * SolidTorus.planeOf x =
+      (cNorm v : ℂ) * (1 + conj v * SolidTorus.planeOf x) := by ring
+  have hq0 : (cNorm v : ℂ) - -((cNorm v : ℂ) * conj v) * SolidTorus.planeOf x ≠ 0 := by
     rw [hq]
     exact mul_ne_zero (ofReal_ne_zero.2 hc.ne') hx
-  have hn : conj (-((cNorm v : ℂ) * conj v)) + conj (cNorm v : ℂ) * planeOf x =
-      (cNorm v : ℂ) * (planeOf x - v) := by
+  have hn : conj (-((cNorm v : ℂ) * conj v)) + conj (cNorm v : ℂ) * SolidTorus.planeOf x =
+      (cNorm v : ℂ) * (SolidTorus.planeOf x - v) := by
     rw [map_neg, map_mul, conj_conj, conj_ofReal]
     ring
   rw [recentreInvS3, s3Diffeo_suLift_hopfParam _ _ x hq0, hq, arg_real_mul _ hc, hn,
@@ -88,16 +88,16 @@ theorem s3Diffeo_recentreInvS3 (v : ℂ) (x : ModelCoordinates)
   rfl
 
 theorem s3Diffeo_recentreS3 (v : ℂ) (y : ModelCoordinates)
-    (hy : 1 - conj v * planeOf y ≠ 0) :
+    (hy : 1 - conj v * SolidTorus.planeOf y ≠ 0) :
     s3Diffeo (recentreS3 v) (hopfParam y) = hopfParam (uncentred v y) := by
   have hc := cNorm_pos v
-  have hq : (cNorm v : ℂ) - (cNorm v : ℂ) * conj v * planeOf y =
-      (cNorm v : ℂ) * (1 - conj v * planeOf y) := by ring
-  have hq0 : (cNorm v : ℂ) - (cNorm v : ℂ) * conj v * planeOf y ≠ 0 := by
+  have hq : (cNorm v : ℂ) - (cNorm v : ℂ) * conj v * SolidTorus.planeOf y =
+      (cNorm v : ℂ) * (1 - conj v * SolidTorus.planeOf y) := by ring
+  have hq0 : (cNorm v : ℂ) - (cNorm v : ℂ) * conj v * SolidTorus.planeOf y ≠ 0 := by
     rw [hq]
     exact mul_ne_zero (ofReal_ne_zero.2 hc.ne') hy
-  have hn : conj ((cNorm v : ℂ) * conj v) + conj (cNorm v : ℂ) * planeOf y =
-      (cNorm v : ℂ) * (planeOf y + v) := by
+  have hn : conj ((cNorm v : ℂ) * conj v) + conj (cNorm v : ℂ) * SolidTorus.planeOf y =
+      (cNorm v : ℂ) * (SolidTorus.planeOf y + v) := by
     rw [map_mul, conj_conj, conj_ofReal]
     ring
   rw [recentreS3, s3Diffeo_suLift_hopfParam _ _ y hq0, hq, arg_real_mul _ hc, hn,
@@ -105,7 +105,7 @@ theorem s3Diffeo_recentreS3 (v : ℂ) (y : ModelCoordinates)
   rfl
 
 theorem planeOf_screwDiffeomorph (θ s : ℝ) (x : ModelCoordinates) :
-    planeOf (screwDiffeomorph θ s x) = exp (θ * I) * planeOf x := by
+    SolidTorus.planeOf (screwDiffeomorph θ s x) = exp (θ * I) * SolidTorus.planeOf x := by
   rw [screwDiffeomorph_apply]
   apply Complex.ext
   · simp [exp_ofReal_mul_I_re, exp_ofReal_mul_I_im]
@@ -123,8 +123,8 @@ def screwChart (v : ℂ) (θ s : ℝ) (x : ModelCoordinates) : ModelCoordinates 
   uncentred v (screwDiffeomorph θ s (centred v x))
 
 theorem s3Diffeo_screwSph {v : ℂ} {θ s : ℝ} {x : ModelCoordinates}
-    (hx : 1 + conj v * planeOf x ≠ 0)
-    (hy : 1 - conj v * planeOf (screwDiffeomorph θ s (centred v x)) ≠ 0) :
+    (hx : 1 + conj v * SolidTorus.planeOf x ≠ 0)
+    (hy : 1 - conj v * SolidTorus.planeOf (screwDiffeomorph θ s (centred v x)) ≠ 0) :
     s3Diffeo (screwSph v θ s) (hopfParam x) = hopfParam (screwChart v θ s x) := by
   rw [screwSph, s3Diffeo_mul_apply, s3Diffeo_mul_apply, s3Diffeo_recentreInvS3 v x hx]
   change s3Diffeo (recentreS3 v) (screwS3 0 θ s (hopfParam (centred v x))) = _
@@ -132,9 +132,9 @@ theorem s3Diffeo_screwSph {v : ℂ} {θ s : ℝ} {x : ModelCoordinates}
   rfl
 
 theorem hopfParam_centred_screwChart {v : ℂ} {θ s : ℝ} {x : ModelCoordinates}
-    (hx : 1 + conj v * planeOf x ≠ 0)
-    (hy : 1 - conj v * planeOf (screwDiffeomorph θ s (centred v x)) ≠ 0)
-    (hx' : 1 + conj v * planeOf (screwChart v θ s x) ≠ 0) :
+    (hx : 1 + conj v * SolidTorus.planeOf x ≠ 0)
+    (hy : 1 - conj v * SolidTorus.planeOf (screwDiffeomorph θ s (centred v x)) ≠ 0)
+    (hx' : 1 + conj v * SolidTorus.planeOf (screwChart v θ s x) ≠ 0) :
     hopfParam (centred v (screwChart v θ s x)) =
       hopfParam (screwDiffeomorph θ s (centred v x)) := by
   rw [← s3Diffeo_recentreInvS3 v _ hx', ← s3Diffeo_screwSph hx hy, ← s3Diffeo_mul_apply,
@@ -143,10 +143,10 @@ theorem hopfParam_centred_screwChart {v : ℂ} {θ s : ℝ} {x : ModelCoordinate
   exact (hopfParam_screwDiffeomorph θ s _).symm
 
 theorem centred_screwChart {v : ℂ} {θ s : ℝ} {x : ModelCoordinates}
-    (hx : 1 + conj v * planeOf x ≠ 0)
-    (hy : 1 - conj v * planeOf (screwDiffeomorph θ s (centred v x)) ≠ 0)
-    (hx' : 1 + conj v * planeOf (screwChart v θ s x) ≠ 0) :
-    planeOf (centred v (screwChart v θ s x)) = exp (θ * I) * planeOf (centred v x) ∧
+    (hx : 1 + conj v * SolidTorus.planeOf x ≠ 0)
+    (hy : 1 - conj v * SolidTorus.planeOf (screwDiffeomorph θ s (centred v x)) ≠ 0)
+    (hx' : 1 + conj v * SolidTorus.planeOf (screwChart v θ s x) ≠ 0) :
+    SolidTorus.planeOf (centred v (screwChart v θ s x)) = exp (θ * I) * SolidTorus.planeOf (centred v x) ∧
       ∃ m : ℤ, centred v (screwChart v θ s x) 2 = centred v x 2 + s + 2 * Real.pi * m := by
   obtain ⟨h0, h1, m, hm⟩ := (hopfParam_eq_hopfParam_iff _ _).1
     (hopfParam_centred_screwChart hx hy hx').symm
@@ -155,8 +155,8 @@ theorem centred_screwChart {v : ℂ} {θ s : ℝ} {x : ModelCoordinates}
     apply Complex.ext <;> simp [h0, h1]
   · rw [hm, screwDiffeomorph_two]
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

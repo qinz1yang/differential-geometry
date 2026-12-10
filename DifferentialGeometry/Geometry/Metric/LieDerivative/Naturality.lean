@@ -5,17 +5,16 @@ public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Pullback
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 open _root_.Bundle
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,31 +32,31 @@ theorem lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
       (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x (Y x)))
     (hPush_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x
-        (Diffeomorph.pushforward Φ Y x)))
+        (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y x)))
     (x : M) (v w : TangentSpace I x) :
-    lieDerivMetric (I := I) (Diffeomorph.pullbackMetric g Φ)
+    lieDerivMetric (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ)
         ⟨Y, hY_smooth⟩ x v w
       = lieDerivMetric (I := I) g
-          ⟨Diffeomorph.pushforward Φ Y, hPush_smooth⟩ (Φ x)
+          ⟨DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y, hPush_smooth⟩ (Φ x)
             (mfderiv I I Φ x v) (mfderiv I I Φ x w) := by
   rw [cartan_formula_for_lie_deriv_metric (I := I)
-    (Diffeomorph.pullbackMetric g Φ) ⟨Y, hY_smooth⟩ x v w]
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ) ⟨Y, hY_smooth⟩ x v w]
   rw [cartan_formula_for_lie_deriv_metric (I := I) g
-    ⟨Diffeomorph.pushforward Φ Y, hPush_smooth⟩ (Φ x)
+    ⟨DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y, hPush_smooth⟩ (Φ x)
     (mfderiv I I (⇑Φ) x v) (mfderiv I I (⇑Φ) x w)]
-  change (Diffeomorph.pullbackMetric g Φ).inner x
-        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x v) w
-      + (Diffeomorph.pullbackMetric g Φ).inner x v
-        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x w)
+  change (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ).inner x
+        ((leviCivitaConnection (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ)) Y x v) w
+      + (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ).inner x v
+        ((leviCivitaConnection (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ)) Y x w)
     = g.inner (Φ x) ((leviCivitaConnection (I := I) g)
-        (Diffeomorph.pushforward Φ Y) (Φ x) (mfderiv I I (⇑Φ) x v))
+        (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y) (Φ x) (mfderiv I I (⇑Φ) x v))
         (mfderiv I I (⇑Φ) x w)
       + g.inner (Φ x) (mfderiv I I (⇑Φ) x v) ((leviCivitaConnection (I := I) g)
-        (Diffeomorph.pushforward Φ Y) (Φ x) (mfderiv I I (⇑Φ) x w))
-  rw [Diffeomorph.pullbackMetric_inner (I := I) g Φ x
-        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x v) w,
-      Diffeomorph.pullbackMetric_inner (I := I) g Φ x v
-        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x w)]
+        (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ Y) (Φ x) (mfderiv I I (⇑Φ) x w))
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (I := I) g Φ x
+        ((leviCivitaConnection (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ)) Y x v) w,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (I := I) g Φ x v
+        ((leviCivitaConnection (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ)) Y x w)]
   have hinfty : (∞ : WithTop ℕ∞) ≠ 0 := by decide
   have hY_mdiff : MDifferentiableAt I I.tangent
       (fun y : M => (TotalSpace.mk' E y (Y y) : TangentBundle I M)) x :=

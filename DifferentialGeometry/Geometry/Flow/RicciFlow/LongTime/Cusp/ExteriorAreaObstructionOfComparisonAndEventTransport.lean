@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
@@ -21,14 +21,14 @@ universe u
 
 section Top
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem no_prescribedCuspMeridianTop_of_comparison_and_eventTransport {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (M : PrescribedCuspMeridianTop cores)
     (hcmp : ∀ (t₀ : ℝ)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
-      (D : RealTimeInterval), MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
+      (D : Analysis.TimeInterval.RealTimeInterval), DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
       ∀ (I : Set ℝ), IsOpen I → t₀ ∈ I →
       ∀ (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
         (postStage F.observation t₀).Carrier),
@@ -42,11 +42,11 @@ theorem no_prescribedCuspMeridianTop_of_comparison_and_eventTransport {δ : ℝ 
               (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w))
     (hbarW : ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
-      ∃ (I : Set ℝ) (D : RealTimeInterval)
+      ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
         (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           (postStage F.observation t₀).Carrier),
-        IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
+        IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
         Gw t₀ = postMetric F.observation t₀ ∧
         (∀ (x : (postStage F.observation t₀).Carrier) (X Y : EuclideanSpace ℝ (Fin 3)),
           HasDerivAt (fun r : ℝ => (Gw r).inner x X Y)
@@ -57,7 +57,7 @@ theorem no_prescribedCuspMeridianTop_of_comparison_and_eventTransport {δ : ℝ 
         (∀ t ∈ I, ∀ ht : M.exterior.start ≤ t,
           ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
             (postStage F.observation t).Carrier,
-            Gw t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+            Gw t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀ θ)) = M.transported t ht θ) ∧
             MapsTo (fun p => ι (Φ t p)) (M.exterior.region t₀) (M.exterior.region t)) ∧
         ∀ (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t₀).Carrier → ℝ)
@@ -202,13 +202,13 @@ end Top
 section Main
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hcmp : ∀ (t₀ : ℝ)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
-      (D : RealTimeInterval), MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
+      (D : Analysis.TimeInterval.RealTimeInterval), DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
       ∀ (I : Set ℝ), IsOpen I → t₀ ∈ I →
       ∀ (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
         (postStage F.observation t₀).Carrier),
@@ -222,11 +222,11 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport
               (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w))
     (hbarW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
-      ∃ (I : Set ℝ) (D : RealTimeInterval)
+      ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
         (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           (postStage F.observation t₀).Carrier),
-        IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
+        IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
         Gw t₀ = postMetric F.observation t₀ ∧
         (∀ (x : (postStage F.observation t₀).Carrier) (X Y : EuclideanSpace ℝ (Fin 3)),
           HasDerivAt (fun r : ℝ => (Gw r).inner x X Y)
@@ -237,7 +237,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport
         (∀ t ∈ I, ∀ ht : M.exterior.start ≤ t,
           ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
             (postStage F.observation t).Carrier,
-            Gw t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+            Gw t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀ θ)) = M.transported t ht θ) ∧
             MapsTo (fun p => ι (Φ t p)) (M.exterior.region t₀) (M.exterior.region t)) ∧
         ∀ (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t₀).Carrier → ℝ)
@@ -318,13 +318,13 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport
     exact no_prescribedCuspMeridianTop_of_comparison_and_eventTransport H M hcmp (hbarW M) (hrightE M) (hleftE M)
 
 theorem hasExteriorAreaObstructionAfter_of_comparison_and_eventTransport
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hcmp : ∀ (t₀ : ℝ)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
-      (D : RealTimeInterval), MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
+      (D : Analysis.TimeInterval.RealTimeInterval), DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
       ∀ (I : Set ℝ), IsOpen I → t₀ ∈ I →
       ∀ (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
         (postStage F.observation t₀).Carrier),
@@ -338,11 +338,11 @@ theorem hasExteriorAreaObstructionAfter_of_comparison_and_eventTransport
               (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w))
     (hbarW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
-      ∃ (I : Set ℝ) (D : RealTimeInterval)
+      ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
         (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           (postStage F.observation t₀).Carrier),
-        IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
+        IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
         Gw t₀ = postMetric F.observation t₀ ∧
         (∀ (x : (postStage F.observation t₀).Carrier) (X Y : EuclideanSpace ℝ (Fin 3)),
           HasDerivAt (fun r : ℝ => (Gw r).inner x X Y)
@@ -353,7 +353,7 @@ theorem hasExteriorAreaObstructionAfter_of_comparison_and_eventTransport
         (∀ t ∈ I, ∀ ht : M.exterior.start ≤ t,
           ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
             (postStage F.observation t).Carrier,
-            Gw t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+            Gw t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀ θ)) = M.transported t ht θ) ∧
             MapsTo (fun p => ι (Φ t p)) (M.exterior.region t₀) (M.exterior.region t)) ∧
         ∀ (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t₀).Carrier → ℝ)

@@ -14,14 +14,15 @@ open scoped Manifold ContDiff Topology
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-open DifferentialGeometry.Analysis (coefficientGram coefficientGram_apply coefficientRm04
-  coefficientSectional coefficientSectional_def contDiffOn_coefficientGram jet2 jetRm04
-  jet2_congr_of_eventuallyEq)
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientGram coefficientGram_apply coefficientRm04 contDiffOn_coefficientGram jetRm04 jet2_congr_of_eventuallyEq)
+open DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet (coefficientSectional coefficientSectional_def)
+open DifferentialGeometry.Analysis (jet2)
 open DifferentialGeometry.Geometry.Curvature (chartGramPi chartGramPi_apply
   sectionalCurvatureNumerator_eq_jetRm04)
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis chartBasisVecFiber
-  chartGramMatrix_apply)
-open DifferentialGeometry.Geometry.Operator (chartGramOnE_def)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Geometry.Coordinates.Frame (chartBasisVecFiber)
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramMatrix_apply)
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramOnE_def)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -52,8 +53,8 @@ theorem sectionalCurvature_eq_smooth
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (p : M)
     (v w : TangentSpace I p) :
     g.sectionalCurvature p v w =
-      DifferentialGeometry.Geometry.Riemannian.sectionalCurvature g p v w := by
-  let φ := DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ p
+      DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvature g p v w := by
+  let φ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ p
   let b := DifferentialGeometry.Geometry.pullbackMetricCoefficients g (extChartAt I p).symm
   let z := extChartAt I p p
   have hz : z ∈ φ.target := φ.map_source (mem_extChartAt_source p)
@@ -84,7 +85,7 @@ theorem sectionalCurvature_eq_smooth
     jet2_congr_of_eventuallyEq heq
   let v₀ : E := v
   let w₀ : E := w
-  have hnum : DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator g p v w =
+  have hnum : DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvatureNumerator g p v w =
       coefficientRm04 b z v₀ w₀ w₀ v₀ := by
     exact (sectionalCurvatureNumerator_eq_jetRm04 g p v w hint hG hG1 hG2).trans
       (congrArg (fun q => jetRm04 q v₀ w₀ w₀ v₀) hj)
@@ -101,15 +102,15 @@ theorem sectionalCurvature_eq_smooth
         (fun q : M => (g.inner q : E →L[ℝ] E →L[ℝ] ℝ) a c)
         ((extChartAt I p).left_inv (mem_extChartAt_source p))
   have hden : b z v₀ v₀ * b z w₀ w₀ - (b z v₀ w₀) ^ 2 =
-      DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator g p v w := by
+      DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvatureDenominator g p v w := by
     exact congrArg₂ (fun a c : ℝ => a - c ^ 2)
       (congrArg₂ (fun a c : ℝ => a * c) (hread v₀ v₀) (hread w₀ w₀)) (hread v₀ w₀)
   unfold sectionalCurvature
   simp only [mfderiv_extChartAt_self]
   change coefficientRm04 b z v₀ w₀ w₀ v₀ /
       (b z v₀ v₀ * b z w₀ w₀ - (b z v₀ w₀) ^ 2) =
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator g p v w /
-      DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator g p v w
+    DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvatureNumerator g p v w /
+      DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvatureDenominator g p v w
   exact congrArg₂ (fun a c : ℝ => a / c) hnum.symm hden
 
 end Bundle.ContMDiffRiemannianMetric

@@ -85,7 +85,7 @@ theorem mapCInfConvergenceOnCompacts_of_tendstoUniformlyOn {W : Type*}
     (hH : ContDiff ℝ ∞ H)
     (h : ∀ k : ℕ, TendstoUniformlyOn (fun n => iteratedFDeriv ℝ k (Hn n))
       (iteratedFDeriv ℝ k H) atTop K) :
-    CheegerGromovCompactness.MapCInfConvergenceOnCompacts (interior K) Hn H := by
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (interior K) Hn H := by
   intro C hC hCK p ε hε
   have hCK' : C ⊆ K := hCK.trans interior_subset
   have hev : ∀ r ∈ Finset.range (p + 1), ∀ᶠ n in atTop, ∀ x ∈ C,
@@ -94,7 +94,7 @@ theorem mapCInfConvergenceOnCompacts_of_tendstoUniformlyOn {W : Type*}
   obtain ⟨k0, hk0⟩ := eventually_atTop.1 ((Filter.eventually_all_finset _).2 hev)
   refine ⟨k0, fun k hk r hr x hx => ?_⟩
   have := hk0 k hk r (Finset.mem_range.2 (Nat.lt_succ_of_le hr)) x hx
-  unfold CheegerGromovCompactness.mapDerivNorm
+  unfold Analysis.Calculus.MapConvergence.mapDerivNorm
   rw [show (fun y => Hn k y - H y) = Hn k - H from rfl,
     iteratedFDeriv_sub_apply ((hHn k).contDiffAt.of_le (by exact_mod_cast le_top))
       (hH.contDiffAt.of_le (by exact_mod_cast le_top)), ← dist_eq_norm, dist_comm]

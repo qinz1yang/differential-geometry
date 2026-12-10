@@ -12,12 +12,12 @@ public import DifferentialGeometry.Topology.MetricSpace.CoarseGeometry.MilnorSva
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.UniformPseudoIsometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicFaithful DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.EquivariantMap DifferentialGeometry.PseudoIsometry
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps DifferentialGeometry.PseudoIsometry
 
 variable {n : ℕ}
 
@@ -460,19 +460,19 @@ theorem bPhi_upper (x y : HUpper n) :
     have hmlt : (m:ℝ) < T + 1 := Nat.ceil_lt_add_one hTpos.le
     have hmR : (0:ℝ) < m := by exact_mod_cast hm1
     have hm : (m:ℝ) ≠ 0 := ne_of_gt hmR
-    set p : ℕ → HUpper n := fun i => HyperbolicConvexity.geodFromTo x y hxy ((i:ℝ)/m * T)
+    set p : ℕ → HUpper n := fun i => Geodesic.geodFromTo x y hxy ((i:ℝ)/m * T)
       with hpdef
     have hp0 : p 0 = x := by
       simp only [hpdef, Nat.cast_zero, zero_div, zero_mul]
-      exact HyperbolicConvexity.geodFromTo_zero hxy
+      exact Geodesic.geodFromTo_zero hxy
     have hpm : p m = y := by
       simp only [hpdef]
       rw [div_self hm, one_mul]
-      exact HyperbolicConvexity.geodFromTo_dist hxy
+      exact Geodesic.geodFromTo_dist hxy
     have hstep : ∀ i : ℕ, dist (p i) (p (i + 1)) ≤ 1 := by
       intro i
       simp only [hpdef]
-      rw [HyperbolicConvexity.dist_geodFromTo hxy]
+      rw [Geodesic.dist_geodFromTo hxy]
       have heq : ((i:ℝ)/m * T) - (((i+1:ℕ):ℝ)/m * T) = -(T/m) := by
         push_cast
         field_simp
@@ -595,8 +595,8 @@ theorem bPhi_isPseudoIsometry (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
     linarith [h, hmul, hC1ΛK]
   have hdispl : ∀ x : HUpper n, dist (Ψ (Φ x)) x ≤ E :=
     bPhi_comp_displacement hn Γ Λ disc_Γ disc_Λ hcoΓ hcoΛ f
-  have hEmb : DifferentialGeometry.MetricSpace.IsQuasiIsometricEmbedding K (K + 2 * E) Φ :=
-    DifferentialGeometry.MetricSpace.IsQuasiIsometricEmbedding.of_upper_and_coarseInverse
+  have hEmb : DifferentialGeometry.Topology.CoarseGeometry.MetricSpace.IsQuasiIsometricEmbedding K (K + 2 * E) Φ :=
+    DifferentialGeometry.Topology.CoarseGeometry.MetricSpace.IsQuasiIsometricEmbedding.of_upper_and_coarseInverse
       hK1 (zero_le_one.trans hK1) hEnn hΦup hΨup hdispl
   exact ⟨hEmb.hK, hEmb.hC, hEmb.upper, hEmb.lower⟩
 
@@ -640,4 +640,4 @@ theorem exists_twoSided_pseudoIsometry_of_actsCocompactly
   rw [MulEquiv.symm_symm] at h
   exact h
 
-end DifferentialGeometry.UniformPseudoIsometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry

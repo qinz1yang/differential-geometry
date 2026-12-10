@@ -8,7 +8,7 @@ public section
 noncomputable section
 open Set Bundle
 open scoped ContDiff Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Curvature
 

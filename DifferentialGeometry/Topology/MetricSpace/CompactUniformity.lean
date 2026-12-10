@@ -12,9 +12,9 @@ noncomputable section
 open Filter Metric Set Topology
 open scoped ENNReal NNReal Topology Uniformity
 
-namespace DifferentialGeometry
-namespace Topology
-namespace Metric
+namespace DifferentialGeometry.Topology.MetricSpace
+
+
 
 theorem exists_pos_forall_dist_lt_of_edist_lt_of_compact {X : Type*}
     [TopologicalSpace X] [CompactSpace X]
@@ -37,6 +37,6 @@ theorem exists_pos_forall_dist_lt_of_edist_lt_of_compact {X : Type*}
   have hpair : (x, y) ∈ {p : X × X | edist p.1 p.2 < (δ : ℝ≥0∞)} := hxy
   simpa using hδsub hpair
 
-end Metric
-end Topology
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Topology.MetricSpace

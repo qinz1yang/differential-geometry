@@ -15,7 +15,6 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff RealInnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open scoped EuclideanSpace
 

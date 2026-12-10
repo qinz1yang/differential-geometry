@@ -20,10 +20,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem metric_inner_le_exp_mul_of_ricci_lower_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) {a b δ : ℝ} (hab : a ≤ b)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) {a b δ : ℝ} (hab : a ≤ b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (x : M)
     (u : TangentSpace I x)
     (hRic : ∀ q ∈ Ioo a b, -δ * (S.metric q).inner x u u ≤ S.ricciAt q x (vec2 u u)) :

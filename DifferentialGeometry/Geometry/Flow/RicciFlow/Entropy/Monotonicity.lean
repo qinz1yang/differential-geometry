@@ -29,10 +29,9 @@ open scoped Topology
 namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic
 open DifferentialGeometry.Geometry.Curvature MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -77,7 +76,7 @@ theorem entropyValue_eq_wFunctional [I.Boundaryless]
   simp only [DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun] at hSq
   have hae : (fun x : M => (w.gradient x : TangentSpace I x)) =ᵐ[μ]
       (fun x => DifferentialGeometry.Geometry.Operator.gradFun g v x) :=
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.HasWeakRiemannianGradLp.ae_eq
+    DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.HasWeakRiemannianGradLp.ae_eq
       (g := g) (u := v)
       (G := fun x : M => (w.gradient x : TangentSpace I x))
       (G' := fun x => DifferentialGeometry.Geometry.Operator.gradFun g v x)
@@ -153,8 +152,8 @@ theorem entropyValue_eq_wFunctional [I.Boundaryless]
   rw [hkey, hSq, hI₂add]
 
 theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    [BoundarylessManifold I M] {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a₀ a b : ℝ} (ha₀a : a₀ < a)
     (hab : Set.Icc a₀ b ⊆ D.regular) :
     ∃ rho : ℝ, 0 < rho ∧
@@ -177,14 +176,14 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     linarith [hs.1, hr_gap, this]
   refine le_iInf fun w => le_iInf fun hw => le_iInf fun hwpos => ?_
   let zeta : C^∞⟮I, M; ℝ⟯ := ⟨fun x => w.value x * w.value x, hw.mul hw⟩
-  let u0 : DifferentialGeometry.Integral.L2.SmoothCcTensor (S.metric t) 0 0 :=
+  let u0 : DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor (S.metric t) 0 0 :=
     DifferentialGeometry.Analysis.Sobolev.scalarCc (I := I) (M := M) (S.metric t) zeta
-  have hu0 : DifferentialGeometry.Tensor0SBundle.TensorRSField.scalar0
+  have hu0 : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.TensorRSField.scalar0
       (n := (∞ : WithTop ℕ∞)) u0.toSection = fun x => w.value x * w.value x := by
     funext x
     exact congrFun (DifferentialGeometry.Analysis.Sobolev.scalar0_scalarCc (I := I) (M := M)
       (S.metric t) zeta) x
-  have hinit : ∀ x : M, 0 < DifferentialGeometry.Tensor0SBundle.TensorRSField.scalar0
+  have hinit : ∀ x : M, 0 < DifferentialGeometry.Geometry.TensorField.Coordinates.Field.TensorRSField.scalar0
       (n := (∞ : WithTop ℕ∞)) u0.toSection x := by
     intro x
     rw [hu0]
@@ -192,9 +191,9 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   obtain ⟨V, phi, ulim, hlim, hpot⟩ :=
     hspan ⟨t, hab ⟨ha₀a.le.trans ht.1, ht.2⟩⟩
       ⟨ha₀a.le.trans ht.1, ht.2⟩ r hr hr_rho hleft u0
-  let G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     DifferentialGeometry.RicciFlow.Entropy.reverseFamily
-      (DifferentialGeometry.RicciFlow.flowG (I := I) S) t
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
   let u : ℝ → M → ℝ := fun z x =>
     DifferentialGeometry.Analysis.Spectral.scalarSpecSum (I := I) (M := M)
       (S.metric t) (fun i z => ulim z i) z x
@@ -220,30 +219,30 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     (I := I) (M := M) S hS ⟨t, hab ⟨ha₀a.le.trans ht.1, ht.2⟩⟩ hr hpot href
   have hqIcc : t - s ∈ Set.Icc (0 : ℝ) r := ⟨hqle, hqlt.le⟩
   have hqIco : t - s ∈ Set.Ico (0 : ℝ) r := ⟨hqle, hqlt⟩
-  have hu0eval : u 0 = DifferentialGeometry.Tensor0SBundle.TensorRSField.scalar0
+  have hu0eval : u 0 = DifferentialGeometry.Geometry.TensorField.Coordinates.Field.TensorRSField.scalar0
       (n := (∞ : WithTop ℕ∞)) u0.toSection := by
     simpa only [u] using
       DifferentialGeometry.RicciFlow.Entropy.galerkinLim_initial (I := I) (M := M) hlim
-  have hvol0 : DifferentialGeometry.Integral.Measure.volumeMeasureFamily (I := I) (M := M) G 0
-      = DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
+  have hvol0 : DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G 0
+      = DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
         (S.metric t) := by
-    simp only [DifferentialGeometry.Integral.Measure.volumeMeasureFamily,
-      DifferentialGeometry.Integral.Measure.metricFamilyForMeasure,
-      DifferentialGeometry.Integral.Measure.riemannianMeasureFamily,
+    simp only [DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureFamily,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.metricFamilyForMeasure,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.riemannianMeasureFamily,
       hG0]
-  have hmass0 : (∫ x, u 0 x ∂(DifferentialGeometry.Integral.Measure.volumeMeasureFamily
+  have hmass0 : (∫ x, u 0 x ∂(DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureFamily
       (I := I) (M := M) G 0)) = 1 := by
     rw [hvol0, hu0eval, hu0]
     simpa only [pow_two] using w.normalized
-  have hvolq : DifferentialGeometry.Integral.Measure.volumeMeasureFamily (I := I) (M := M) G (t - s)
-      = DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
+  have hvolq : DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureFamily (I := I) (M := M) G (t - s)
+      = DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
         (S.metric s) := by
     have hts : t - (t - s) = s := by ring
-    simp only [DifferentialGeometry.Integral.Measure.volumeMeasureFamily,
-      DifferentialGeometry.Integral.Measure.metricFamilyForMeasure,
-      DifferentialGeometry.Integral.Measure.riemannianMeasureFamily,
+    simp only [DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureFamily,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.metricFamilyForMeasure,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.riemannianMeasureFamily,
       hGq]
-  have hmassq : (∫ x, u (t - s) x ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+  have hmassq : (∫ x, u (t - s) x ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
       (I := I) (M := M) (S.metric s))) = 1 := by
     have hm := (hmassPath (t - s) hqIcc).trans hmass0
     rwa [hvolq] at hm
@@ -264,9 +263,9 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     · intro x _
       rfl
   have hsqrtMemLp : MemLp (fun x => Real.sqrt (u (t - s) x)) 2
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
         (S.metric s)) := by
-    let : IsFiniteMeasure (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+    let : IsFiniteMeasure (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) (S.metric s)) :=
       riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) (S.metric s)
     obtain ⟨B, hB⟩ := (isCompact_range hsqrtDiff.continuous.norm).bddAbove
@@ -277,9 +276,9 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
         (fun y => Real.sqrt (u (t - s) y)) x)
       (DifferentialGeometry.Geometry.Operator.gradFun (S.metric s)
         (fun y => Real.sqrt (u (t - s) y)) x))) 2
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
         (S.metric s)) := by
-    let : IsFiniteMeasure (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+    let : IsFiniteMeasure (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) (S.metric s)) :=
       riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) (S.metric s)
     have hcont : Continuous (fun x => Real.sqrt ((S.metric s).inner x
@@ -314,12 +313,12 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   have hscalarS : (fun x => metricScalarAt (I := I) (M := M) (S.metric s) x) =
       S.scalar s := by
     funext x
-    rw [SolutionFamily.scalar_apply]
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply]
     rfl
   have hscalarT : (fun x => metricScalarAt (I := I) (M := M) (S.metric t) x) =
       S.scalar t := by
     funext x
-    rw [SolutionFamily.scalar_apply]
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply]
     rfl
   have hdensityq : (fun y => ws.value y * ws.value y) = u (t - s) := by
     funext y
@@ -338,9 +337,9 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     dsimp only [DifferentialGeometry.RicciFlow.Entropy.flowW, u]
     have hts : t - (t - s) = s := by ring
     simpa only [G, hGq, hG0, hts, hu0fun,
-      DifferentialGeometry.Integral.Measure.volumeMeasureFamily,
-      DifferentialGeometry.Integral.Measure.metricFamilyForMeasure,
-      DifferentialGeometry.Integral.Measure.riemannianMeasureFamily,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureFamily,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.metricFamilyForMeasure,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.riemannianMeasureFamily,
       add_zero, sub_zero] using hW
   have htau : theta + t - s = theta + (t - s) := by ring
   have hleft_eq : (entropyValue (S.metric s) (theta + t - s) ws : EReal) =
@@ -378,8 +377,8 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     ((EReal.coe_le_coe hWflow).trans_eq hright_eq))
 
 private theorem exists_muSmooth_step_chain_aux [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    [BoundarylessManifold I M] {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a₀ a b : ℝ} (ha₀a : a₀ < a)
     (hab : Set.Icc a₀ b ⊆ D.regular) {t1 t2 tau : ℝ}
     (h1 : t1 ∈ Set.Icc a b) (h2 : t2 ∈ Set.Icc a b) (hle : t1 ≤ t2) (htau : 0 < tau) :
@@ -442,8 +441,8 @@ private theorem exists_muSmooth_step_chain_aux [NeZero (Module.finrank ℝ E)] [
   exact hgood2 tau htau
 
 theorem muSmooth_monotone_of_ricci_flow [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    [BoundarylessManifold I M] {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t1 t2 tau : ℝ} (hle : t1 ≤ t2)
     (hreg : Set.Icc t1 t2 ⊆ D.regular) (htau : 0 < tau) :
     muSmooth (S.metric t1) (tau + t2 - t1) ≤ muSmooth (S.metric t2) tau := by
@@ -466,8 +465,8 @@ theorem muSmooth_monotone_of_ricci_flow [NeZero (Module.finrank ℝ E)] [I.Bound
     ⟨le_rfl, hle⟩ ⟨hle, le_rfl⟩ hle htau
 
 theorem exists_muSmooth_step_chain [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    [BoundarylessManifold I M] {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a₀ a b : ℝ} (ha₀a : a₀ < a)
     (hab : Set.Icc a₀ b ⊆ D.regular) {t1 t2 tau : ℝ}
     (h1 : t1 ∈ Set.Icc a b) (h2 : t2 ∈ Set.Icc a b) (hle : t1 ≤ t2) (htau : 0 < tau) :

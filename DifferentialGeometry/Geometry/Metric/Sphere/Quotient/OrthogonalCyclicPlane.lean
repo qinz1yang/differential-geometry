@@ -14,7 +14,7 @@ open Set Function DifferentialGeometry.Topology
 open scoped InnerProductSpace
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.SphericalCyclic
+namespace DifferentialGeometry.Geometry.Metric.Sphere.Quotient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -23,7 +23,7 @@ private theorem free_isometry_no_fixed_vector (G : SphericalSpaceFormGroup) (γ 
   by_contra hzero
   let y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
     ⟨‖x‖⁻¹ • x, by simp [norm_smul, norm_ne_zero_iff.mpr hzero]⟩
-  have hy : DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val y = y := by
+  have hy : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val y = y := by
     apply Subtype.ext
     change γ.val (‖x‖⁻¹ • x) = ‖x‖⁻¹ • x
     rw [map_smul, hx]
@@ -146,4 +146,4 @@ theorem exists_free_rotation_basis (G : SphericalSpaceFormGroup) (γ : G.group)
   · simpa [b, OrthonormalBasis.coe_mk, hB] using congrArg Subtype.val haz
   · simpa [b, OrthonormalBasis.coe_mk, hB] using congrArg Subtype.val haa
 
-end DifferentialGeometry.Geometry.SphericalCyclic
+end DifferentialGeometry.Geometry.Metric.Sphere.Quotient

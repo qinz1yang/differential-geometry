@@ -116,7 +116,7 @@ private theorem isLocalDiffeomorph_exp (n : WithTop ℕ∞) :
 theorem contMDiff_logarithm_of_continuous {f g : M → ℂ}
     (hf : ContMDiff I 𝓘(ℝ, ℂ) n f) (hg : Continuous g)
     (hexp : ∀ x, Complex.exp (g x) = f x) : ContMDiff I 𝓘(ℝ, ℂ) n g := by
-  exact contMDiff_of_continuous_of_comp_isLocalDiffeomorph
+  exact Covering.contMDiff_of_continuous_of_comp_isLocalDiffeomorph
     (isLocalDiffeomorph_exp n) hg (by simpa only [Function.comp_def, hexp] using hf)
 
 theorem exists_contMDiff_logarithm [SimplyConnectedSpace M] [LocallyPathConnectedSpace M]

@@ -122,7 +122,7 @@ theorem canonicalMetric_prod
       SmoothRiemannianMetric.prod_inner, scaleMetric_inner, scaleMetric_inner]
     ring
   rw [canonicalMetric, canonicalFlowDiffeomorph_prod, hscale,
-    Diffeomorph.pullbackMetric_prodCongr]
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr]
   rfl
 
 end DifferentialGeometry.RicciFlow.Soliton

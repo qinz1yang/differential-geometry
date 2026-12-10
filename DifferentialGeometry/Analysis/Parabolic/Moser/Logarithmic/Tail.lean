@@ -19,7 +19,7 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Measure
+namespace Parabolic.Moser.Logarithmic
 
 theorem intervalIntegrable_measure_superlevel {X : Type*} [MeasurableSpace X]
     [TopologicalSpace X] [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ]
@@ -64,7 +64,7 @@ theorem intervalIntegrable_measure_superlevel {X : Type*} [MeasurableSpace X]
     exact hinner_int.congr_fun (fun t ht => hinner_eq t) measurableSet_uIcc
   exact hmass_int.intervalIntegrable
 
-end Measure
+end Parabolic.Moser.Logarithmic
 end Analysis
 end DifferentialGeometry
 
@@ -79,11 +79,10 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -162,7 +161,7 @@ theorem intervalIntegrable_localizedSuperlevelMass
     dsimp only [ν]
     exact isFiniteMeasure_withDensity_ofReal hweight_int.2
   let F : ℝ → M → ℝ := fun t x => u t x
-  have h := DifferentialGeometry.Analysis.Measure.intervalIntegrable_measure_superlevel ν (F := F)
+  have h := DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.intervalIntegrable_measure_superlevel ν (F := F)
     hu.continuous hlevel a b
   refine h.congr (fun t _ => ?_)
   have hS : MeasurableSet {x : M | level t < F t x} :=
@@ -196,7 +195,7 @@ theorem intervalIntegrable_localizedSublevelMass
     dsimp only [ν]
     exact isFiniteMeasure_withDensity_ofReal hweight_int.2
   let F : ℝ → M → ℝ := fun t x => -u t x
-  have h := DifferentialGeometry.Analysis.Measure.intervalIntegrable_measure_superlevel ν (F := F)
+  have h := DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.intervalIntegrable_measure_superlevel ν (F := F)
     hu.continuous.neg hlevel.neg a b
   refine h.congr (fun t _ => ?_)
   have hS : MeasurableSet {x : M | -level t < F t x} :=

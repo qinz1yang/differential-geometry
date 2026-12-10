@@ -54,8 +54,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open MeasureTheory
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -67,7 +65,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (p : M) {tau : ℝ} (htau : 0 < tau) :
     normalizedShrinkerMass
       (scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.metric (T - tau)))
@@ -90,7 +88,7 @@ theorem normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
   ring
 
 theorem intrinsicReducedVolume_tendsto_mul_atTop_of_antitone
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a : ℝ} (ha : 0 < a) :
@@ -99,7 +97,7 @@ theorem intrinsicReducedVolume_tendsto_mul_atTop_of_antitone
   DifferentialGeometry.Analysis.Order.tendsto_antitoneOn_mul_atTop hmono htau hescape ha
 
 theorem eventually_intrinsicReducedVolume_mul_lt_of_antitone
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a : ℝ} (ha : 0 < a) {b : ℝ≥0∞} (hb : asymptoticReducedVolume S T p < b) :
@@ -109,7 +107,7 @@ theorem eventually_intrinsicReducedVolume_mul_lt_of_antitone
   eventually_antitoneOn_mul_le hmono htau hescape ha hb
 
 theorem intrinsicReducedVolume_sub_tendsto_zero_of_antitone
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
@@ -131,7 +129,7 @@ theorem intrinsicReducedVolume_sub_tendsto_zero_of_antitone
 section BackwardSlice
 
 variable [CompleteSpace E]
-  {D : RealTimeInterval} (F : CheegerGromovCompactness.PointedFlowData (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData (I := I) D)
 
 local instance BackwardSliceMass.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceBackwardSliceMass : ChartedSpace H F.M := F.charted

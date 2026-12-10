@@ -30,12 +30,12 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Metric
 
@@ -58,7 +58,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [ConnectedSpace M] [ProperSpace M] [SigmaCompactSpace M]
 
 theorem exists_simultaneous_support_cover_proper (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {K : Set M} (hK : IsCompact K) (S : Set M) (hSK : S ⊆ K) {r : M → ℝ} {Λ : NNReal}
     (hr : LipschitzWith Λ r) (hrpos : ∀ p, 0 < r p)
     (hsmall : (Λ : ℝ) * 2000000 ≤ 1 / 100)
@@ -69,13 +69,13 @@ theorem exists_simultaneous_support_cover_proper (g : SmoothRiemannianMetric I M
       ∀ x : M, ((J ∩ {i | x ∈ ball i (2000000 * r i)}).ncard : ℝ) ≤
         modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
           modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) := by
-  have hRic : ∀ p ∈ S, ricciBoundedBelowOn g
+  have hRic : ∀ p ∈ S, BonnetMyers.ricciBoundedBelowOn g
       (ball p ((3 * 2000000 + 2 * (1 / 3)) * r p))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-(((1 / 2000000) / r p) ^ 2))) := by
     intro p hp
     rw [hdim]
     norm_num only [Nat.reduceSub, Nat.cast_ofNat]
-    apply ricciBoundedBelowOn_of_sectional_three g hdim
+    apply Volume.ricciBoundedBelowOn_of_sectional_three g hdim
     intro y hy
     have h := hsec p hp y (by convert hy using 1; norm_num)
     have he : -((2000000 * r p) ^ 2)⁻¹ = -(((1 / 2000000) / r p) ^ 2) := by
@@ -95,7 +95,7 @@ theorem exists_simultaneous_support_cover_proper (g : SmoothRiemannianMetric I M
   · convert hmulti using 1; norm_num [hdim]
 
 theorem ncard_disjoint_family_balls_le_proper (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {ρ : M → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ : ℝ}
     (hΔ : 0 < Δ) (hbudget : (Λ : ℝ) * (2000000 * Δ) ≤ 1 / 4) {Je : Set M} (hfin : Je.Finite)
     (hdisj : Je.PairwiseDisjoint fun j => ball j (Δ * ρ j / 3))
@@ -123,7 +123,7 @@ theorem ncard_disjoint_family_balls_le_proper (g : SmoothRiemannianMetric I M)
       linarith) hdisj' x (fun j hj _ => by
       have h2 : ((3 - 1 : ℕ) : ℝ) = 2 := by norm_num
       rw [hdim, h2]
-      apply ricciBoundedBelowOn_of_sectional_three g hdim
+      apply Volume.ricciBoundedBelowOn_of_sectional_three g hdim
       intro y hy
       have hj' : j ∈ Je := hfin.mem_toFinset.mp hj
       have h := hsec j hj' y (by simpa only [id] using hy)
@@ -147,7 +147,7 @@ theorem ncard_disjoint_family_balls_le_proper (g : SmoothRiemannianMetric I M)
 
 end Proper
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem exists_support_cover_completion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -197,16 +197,16 @@ noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Transport
 
@@ -216,16 +216,16 @@ variable (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
 
 theorem scaledSplittingRank_eq_of_eqOn_complement
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) {n : ℝ}
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p)
     (hn : 32 * (1 + |(β 0)⁻¹| + |(β 1)⁻¹| + |(β 2)⁻¹| + |(β 3)⁻¹|) ≤ n) :
     ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary W g x →
-      @scaledSplittingRank.{0, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
+      @SplittingRankStrata.scaledSplittingRank.{0, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
           (fun y => ρ y) (fun y => hρ y) β x =
-        @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρ β x.val := by
+        @SplittingRankStrata.scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρ β x.val := by
   intro x hx
   set R : ℝ := 1 + |(β 0)⁻¹| + |(β 1)⁻¹| + |(β 2)⁻¹| + |(β 3)⁻¹| with hR
   have h0 := abs_nonneg (β 0)⁻¹
@@ -248,7 +248,7 @@ theorem scaledSplittingRank_eq_of_eqOn_complement
 
 theorem subtype_image_ball_eq_riemannianBall_and_edist_eq
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n C : ℝ} (hC : 0 ≤ C)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -277,9 +277,9 @@ theorem subtype_image_ball_eq_riemannianBall_and_edist_eq
 
 theorem infDist_weakEdge_completion_eq
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
+      ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x)
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Λ Δ β σ n : ℝ} (hΔ : 0 < Δ) (hβ : 0 < β)
     (hΛ : 0 ≤ Λ) (hΔΛ : 600 * Δ * Λ ≤ 1)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)

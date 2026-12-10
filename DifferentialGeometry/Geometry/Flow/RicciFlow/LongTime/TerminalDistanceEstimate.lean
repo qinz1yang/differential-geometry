@@ -14,9 +14,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold TopologicalSpace DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
-  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
+  DifferentialGeometry.RicciFlow DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -24,9 +24,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem continuousOn_dist_component
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := M))
     (hS : IsSolutionOn S D) {v0 v1 : ℝ} (hcar : Icc v0 v1 ⊆ D.carrier)
     (hcomplete : ∀ v ∈ Icc v0 v1, RiemannianMetricComplete (S.metric v))
     (x y : M) (hy : y ∈ connectedComponent x) :
@@ -35,7 +35,7 @@ theorem continuousOn_dist_component
   let : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := ThreeModel) x
   let : SigmaCompactSpace U :=
     (show IsClosed (U : Set M) from isClosed_connectedComponent).sigmaCompactSpace
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   let xU : U := ⟨x, mem_connectedComponent⟩
   let yU : U := ⟨y, hy⟩
   let S' := solutionOnRestrictOpen S U
@@ -57,9 +57,9 @@ theorem continuousOn_dist_component
   simpa only [hd] using hcR
 
 theorem dist_boot_slab
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := ThreeModel) (M := M))
     (hS : IsSolutionOn S D) {a v0 v1 C R0 : ℝ} (hC : 0 < C) (hav0 : a ≤ v0)
     (hv01 : v0 ≤ v1) (hcar : Icc v0 v1 ⊆ D.carrier) (hreg : Ioc v0 v1 ⊆ D.regular)
     (hcomplete : ∀ v ∈ Icc v0 v1, RiemannianMetricComplete (S.metric v))
@@ -161,19 +161,19 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold Bundle TopologicalSpace DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
-  DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem incoming_dist_boot_terminal
-    {P : OrientedThreeStage.{u}} {b e a c C R0 ℓ : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {b e a c C R0 ℓ : ℝ}
     (G : P.IncomingSlab b e) (L : G.TerminalLimitMetric)
     (hbc : b ≤ c) (hce : c < e) (hac : a ≤ c) (hC : 0 < C) (hℓ : 0 ≤ ℓ)
     (x y : G.terminalRegularOpen)

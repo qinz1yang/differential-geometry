@@ -14,9 +14,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Set _root_.Bundle _root_.Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set _root_.Bundle _root_.Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Comparison
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -90,13 +90,13 @@ theorem curvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
   ext i j
   change metricRm04At g x
     (vec4 (I := I)
-      (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-      (B (Tensor.LinearAlgebra.bivectorIndex3 j).2) (B (Tensor.LinearAlgebra.bivectorIndex3 j).1)) = _
+      (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (B (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+      (B (Analysis.LinearAlgebra.bivectorIndex3 j).2) (B (Analysis.LinearAlgebra.bivectorIndex3 j).1)) = _
   rw [← rm04CompAt_apply,
     rm04Comp_displayedRiemannFromRicci3D_at htrace]
   simp only [hneg]
   fin_cases i <;> fin_cases j <;>
-    norm_num [Tensor.LinearAlgebra.bivectorIndex3, Matrix.diagonal, ricciDiag3, delta3, hR,
+    norm_num [Analysis.LinearAlgebra.bivectorIndex3, Matrix.diagonal, ricciDiag3, delta3, hR,
       Matrix.cons_val_two,
       show (0 : Fin 3) ≠ 1 by decide, show (0 : Fin 3) ≠ 2 by decide,
       show (1 : Fin 3) ≠ 0 by decide, show (1 : Fin 3) ≠ 2 by decide,
@@ -149,7 +149,7 @@ private theorem quad_expansion
   · have hon : ∀ i j : Fin 3, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
       fun i j => hB i j
     have hv : v = ∑ i : Fin 3, B.repr v i • B i := (B.sum_repr v).symm
-    have h := DifferentialGeometry.Geometry.Riemannian.inner_sum_orthonormal g x B hon
+    have h := DifferentialGeometry.Geometry.Metric.Coordinates.inner_sum_orthonormal g x B hon
       (fun i => B.repr v i)
     rw [← hv, Fin.sum_univ_three] at h
     exact h
@@ -163,15 +163,15 @@ theorem metricRicciAt_le_of_sectionalBoundedBelowAt
   have hmat := curvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag g x B hB r1 r2 r3 hdiag
   have hplane (i : Fin 3) :
       -K ≤ curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt g x) i i := by
-    have hs := hsec (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-    have hne : (Tensor.LinearAlgebra.bivectorIndex3 i).1 ≠ (Tensor.LinearAlgebra.bivectorIndex3 i).2 := by
+    have hs := hsec (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (B (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+    have hne : (Analysis.LinearAlgebra.bivectorIndex3 i).1 ≠ (Analysis.LinearAlgebra.bivectorIndex3 i).2 := by
       fin_cases i <;> decide
-    have h1 : g.inner x (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) = 1 := by
-      simpa [delta3] using hB (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).1
-    have h2 : g.inner x (B (Tensor.LinearAlgebra.bivectorIndex3 i).2) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2) = 1 := by
-      simpa [delta3] using hB (Tensor.LinearAlgebra.bivectorIndex3 i).2 (Tensor.LinearAlgebra.bivectorIndex3 i).2
-    have h12 : g.inner x (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2) = 0 := by
-      simpa [delta3, hne] using hB (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
+    have h1 : g.inner x (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) = 1 := by
+      simpa [delta3] using hB (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).1
+    have h2 : g.inner x (B (Analysis.LinearAlgebra.bivectorIndex3 i).2) (B (Analysis.LinearAlgebra.bivectorIndex3 i).2) = 1 := by
+      simpa [delta3] using hB (Analysis.LinearAlgebra.bivectorIndex3 i).2 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+    have h12 : g.inner x (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (B (Analysis.LinearAlgebra.bivectorIndex3 i).2) = 0 := by
+      simpa [delta3, hne] using hB (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
     rw [h1, h2, h12] at hs
     simp only [curvatureOperatorMatrixAt, metricAlgebraicCurvatureTensorAt_coe,
       tensor04StandardAt_apply]
@@ -211,8 +211,8 @@ theorem curvatureOperatorLowerBoundAt_of_metricRicciAt_le
   intro n c v w
   let a : Fin 3 → ℝ := fun i =>
     ∑ k : Fin n, c k *
-      (B.repr (v k) (Tensor.LinearAlgebra.bivectorIndex3 i).1 * B.repr (w k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
-        B.repr (v k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 * B.repr (w k) (Tensor.LinearAlgebra.bivectorIndex3 i).1)
+      (B.repr (v k) (Analysis.LinearAlgebra.bivectorIndex3 i).1 * B.repr (w k) (Analysis.LinearAlgebra.bivectorIndex3 i).2 -
+        B.repr (v k) (Analysis.LinearAlgebra.bivectorIndex3 i).2 * B.repr (w k) (Analysis.LinearAlgebra.bivectorIndex3 i).1)
   have hid :
       algebraicCurvatureIdentityQuadraticEval g c v w = ∑ i : Fin 3, a i ^ 2 :=
     algebraicCurvatureIdentityQuadraticEval_eq_bivectorNormSq g x c v w B hB
@@ -325,12 +325,12 @@ theorem sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
 theorem metricRicciAt_le_three_mul_of_rm_bound
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {B : ℝ}
-    (hRm : Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ B) (v : TangentSpace I x) :
+    (hRm : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04 g x)) ≤ B) (v : TangentSpace I x) :
     metricRicciAt g x (vec2 (I := I) v v) ≤ 3 * B * g.inner x v v := by
   obtain ⟨F, r1, r2, r3, hF, hdiag⟩ := exists_ricciEigenframe g x hdim
   have hON : ∀ i j : Fin 3, g.inner x (F i) (F j) = if i = j then (1 : ℝ) else 0 :=
     fun i j => hF i j
-  have hRmAt : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ B := by
+  have hRmAt : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04At g x)) ≤ B := by
     simpa only [metricRm04_apply] using hRm
   have hr (i : Fin 3) : ricciDiag3 r1 r2 r3 i i ≤ 3 * B := by
     have h := metricRicciComp_le g F hON i i

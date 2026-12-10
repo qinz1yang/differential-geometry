@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Operator.Divergence.SharpGradient
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -17,8 +15,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.DivergenceTheorem
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 open scoped Manifold ContDiff BigOperators
 
 universe u uE uH
@@ -35,16 +33,16 @@ variable [T2Space M]
 noncomputable def ricGradForm [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}
     (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
-  partialEval0SField (I := I) (metricRicci (I := I) (M := M) g)
+  Bochner.Tensor.Norm.partialEval0SField (I := I) (metricRicci (I := I) (M := M) g)
     (gradG (I := I) g ⟨_, hf⟩)
 
 @[simp] theorem ricGradForm_apply [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}
     (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f) (x : M) :
     ricGradForm (I := I) g hf x =
-      tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+      TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
         (metricRicciAt (I := I) (M := M) g x) (gradG (I := I) g ⟨_, hf⟩ x) := by
   simp [ricGradForm]
 
@@ -104,7 +102,7 @@ theorem divergence_ricGradVec [I.Boundaryless]
     (fun x v w => metricRicciAt_symm (I := I) (M := M) g x v w) f hf x
   have hleft : (fun y : M => ricGradVec (I := I) g hf y) =
       (fun y : M => cotangentSharp (I := I) g y
-        (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 y
+        (TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 y
           (metricRicci (I := I) (M := M) g y)
           (gradientFun (I := I) g f y))) := by
     funext y
@@ -196,14 +194,14 @@ theorem ricDriftDiv [I.Boundaryless]
 theorem ricDriftAct [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}
     (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f) (x : M) :
-    tangentSectionAction (I := I) (ricDriftVec (I := I) g hf) f x =
+    DirectionalDerivative.tangentSectionAction (I := I) (ricDriftVec (I := I) g hf) f x =
       metricRicciAt (I := I) (M := M) g x
           (vec2 (I := I) (gradG (I := I) g ⟨_, hf⟩ x)
             (gradG (I := I) g ⟨_, hf⟩ x)) -
         (1 / 2 : Real) * metricScalarAt (I := I) (M := M) g x *
           g.inner x (gradG (I := I) g ⟨_, hf⟩ x) (gradG (I := I) g ⟨_, hf⟩ x) := by
   let fb : C^∞⟮I, M; ℝ⟯ := ⟨f, hf⟩
-  change tangentSectionAction (I := I) (ricDriftVec (I := I) g hf) (⇑fb) x =
+  change DirectionalDerivative.tangentSectionAction (I := I) (ricDriftVec (I := I) g hf) (⇑fb) x =
     metricRicciAt (I := I) (M := M) g x
         (vec2 (I := I) (gradG (I := I) g fb x)
           (gradG (I := I) g fb x)) -
@@ -214,7 +212,7 @@ theorem ricDriftAct [I.Boundaryless]
   simp only [ricDriftVec_apply, map_sub, map_smul,
     sub_apply, smul_apply,
     ricGradVec_apply, cotangentSharp_inner_eval, ricGradForm_apply,
-    tensor0S_curry_one_apply, smul_eq_mul]
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_one_apply, smul_eq_mul]
   rfl
 
 end DifferentialGeometry.Geometry.Curvature

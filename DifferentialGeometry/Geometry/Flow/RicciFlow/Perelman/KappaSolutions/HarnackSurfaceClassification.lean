@@ -55,7 +55,7 @@ open scoped EuclideanSpace
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -66,7 +66,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance surfaceClassificationTopology : TopologicalSpace F.M := F.topology
 local instance surfaceClassificationCharted : ChartedSpace H F.M := F.charted
@@ -83,11 +83,11 @@ theorem ancientKappaSurface_two_dimensional_classification
           (2 * (T - t)) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
             x v w) ∧
       ((∃ d : SphereTwo ≃ₘ⟮𝓡 2, I⟯ F.M, ∀ x : SphereTwo, d x = pi x) ∨
-        ∃ d : SphereAntipodalQuotient ≃ₘ⟮𝓡 2, I⟯ F.M,
-          ∀ x : SphereTwo, d (SphereAntipodalQuotient.proj x) = pi x) ∧
+        ∃ d : DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient ≃ₘ⟮𝓡 2, I⟯ F.M,
+          ∀ x : SphereTwo, d (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj x) = pi x) ∧
       (∀ d : SphereTwo ≃ₜ SphereTwo, pi ∘ d = pi →
         d = Homeomorph.refl SphereTwo ∨ ∀ x : SphereTwo, d x = -x) ∧
-      (Nonempty (SurfaceOrientation I F.M) →
+      (Nonempty (DifferentialGeometry.Topology.Manifold.Orientation.SurfaceOrientation I F.M) →
         ∃ d : SphereTwo ≃ₘ⟮𝓡 2, I⟯ F.M, ∀ x : SphereTwo, d x = pi x) := by
   let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
   obtain ⟨hT, pi, hlocal, hcover, hsurj, hmetric, hcases, hdeck⟩ :=
@@ -108,7 +108,7 @@ section HarnackLineContradiction
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -140,8 +140,8 @@ private theorem harnackLine_of_exact_rescaled_sequence
     (hscaled : Tendsto (fun i => lam i *
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I) X L psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L psi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (hcomplete : MetricComplete (I := I) L) (hconnected : ConnectedSpace L.M) :
     ∃ gamma : ℝ → L.M, gamma 0 = L.basepoint ∧
@@ -155,7 +155,7 @@ private theorem harnackLine_of_exact_rescaled_sequence
 
 end ExactSequenceTransport
 
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance harnackLineFlowTopology : TopologicalSpace F.M := F.topology
 local instance harnackLineFlowCharted : ChartedSpace H F.M := F.charted
@@ -171,15 +171,15 @@ theorem false_of_harnack_terminal_normalized_metric_compactness
       atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
       (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
-    (P : MetricCompactLimit (I := I)
+    (P : Convergence.MetricCompactLimit (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)))
     (hcanonical : ∀ k, P.convergence.metrics.domain k =
       CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k)
     (hreference : ∀ k : ℕ,
       let C := P.convergence.metrics.domain k
-      let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := C.topology
-      let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := C.charted
-      let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := C.smooth
+      let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := C.topology
+      let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := C.charted
+      let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := C.smooth
       C.referenceMetric = C.limitMetric)
     (hconnected : @ConnectedSpace P.limit.M P.limit.topology) : False := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -203,7 +203,7 @@ theorem false_of_harnack_terminal_normalized_metric_compactness
     intro v w
     have h := hK.nonnegativeCurvatureOperator 0 hzero y 1
       (fun _ => 1) (fun _ => v) (fun _ => w)
-    simpa only [Fin.sum_univ_one, one_mul, SolutionFamily.rm04,
+    simpa only [Fin.sum_univ_one, one_mul, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply, metricRm04StandardAt_apply, vec4] using h
   have hsecSeq : ∀ i : ℕ, ∀ y : F.M,
       let g : SmoothRiemannianMetric I F.M :=
@@ -226,7 +226,7 @@ theorem false_of_harnack_terminal_normalized_metric_compactness
   have hD : P.convergence.metrics.domain =
       CanonicalMetricCompactness.canonicalSourceData P.maps := funext hcanonical
   have hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) P.maps
+      Convergence.metricSourceConvergesOn (I := I) P.maps
         (CanonicalMetricCompactness.canonicalSourceData P.maps) K 2 := by
     intro K hKc
     have h := P.convergence.metrics.converges K hKc 2
@@ -260,7 +260,7 @@ section HarnackTerminalJets
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -269,7 +269,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance harnackTerminalJetsTopology : TopologicalSpace F.M := F.topology
 local instance harnackTerminalJetsCharted : ChartedSpace H F.M := F.charted
@@ -292,7 +292,7 @@ theorem terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound_on_past_slice
     (hy : riemannianEDistOf (I := I)
       (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
       (x i) y ≤ ENNReal.ofReal A) :
-    curvDerivNorm (I := I) m
+    CurvatureOperator.Derivatives.curvDerivNorm (I := I) m
       (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric s) y ≤
         4 * shiLocalUniformBound 2 m 4 1 := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -309,7 +309,7 @@ theorem terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound_on_past_slice
   have hcurv : ∀ q ∈ Set.Icc (s - 1) s, ∀ z : F.M,
       riemannianEDistOf (I := I) (G.S.metric (s - 1)) y z ≤
         ENNReal.ofReal ((1 : ℝ) / Real.sqrt 4) →
-          curvDerivNormSq (I := I) 0 (G.S.metric q) z ≤ (4 : ℝ) ^ 2 := by
+          CurvatureOperator.Derivatives.curvDerivNormSq (I := I) 0 (G.S.metric q) z ≤ (4 : ℝ) ^ 2 := by
     intro q hq z hz
     rw [houter] at hz
     have hb := terminalCurvatureNormalizedFlowSeq_buffered_rmNormSq_bound
@@ -320,10 +320,10 @@ theorem terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound_on_past_slice
     have hfour : (4 : ℝ) ^ 2 = 16 := by norm_num
     rw [hfour]
     exact hb
-  have hcarrier : Set.Icc (s - 1) s ⊆ ancientTimeInterval.carrier := by
+  have hcarrier : Set.Icc (s - 1) s ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
     intro q hq
     exact hq.2.trans hs
-  have hregular : Set.Ico (s - 1) s ⊆ ancientTimeInterval.regular := by
+  have hregular : Set.Ico (s - 1) s ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
     intro q hq
     exact hq.2.trans_le hs
   have hcenter : riemannianEDistOf (I := I) (G.S.metric (s - 1)) y y ≤
@@ -331,11 +331,11 @@ theorem terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound_on_past_slice
     let g : SmoothRiemannianMetric I F.M := G.S.metric (s - 1)
     change riemannianEDistOf (I := I) g y y ≤ _
     exact (riemannianEDistOf_self (I := I) g y).le.trans bot_le
-  have hb := shi_local_curvDerivNorm_terminal_of_solution_jets G.S G.isSolution
+  have hb := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets G.S G.isSolution
     (by omega) (a := s - 1) (b := s) (K := 4) (R := 1)
     (by linarith) (by norm_num) (by norm_num) hcarrier hregular y hball hcurv
     m s ⟨by linarith, le_rfl⟩ y hcenter
-  change curvDerivNorm (I := I) m (G.S.metric s) y ≤
+  change CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (G.S.metric s) y ≤
     4 * shiLocalUniformBound 2 m 4 1
   simpa only [hdim, hspan, mul_one, one_mul, Real.sqrt_one, one_pow,
     div_one, mul_comm] using hb
@@ -352,7 +352,7 @@ theorem terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound
     (hy : riemannianEDistOf (I := I)
       (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
       (x i) y ≤ ENNReal.ofReal A) :
-    curvDerivNorm (I := I) m
+    CurvatureOperator.Derivatives.curvDerivNorm (I := I) m
       (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0) y ≤
         4 * shiLocalUniformBound 2 m 4 1 :=
   terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound_on_past_slice
@@ -370,7 +370,7 @@ theorem eventually_terminalCurvatureNormalizedFlowSeq_curvDerivNorm_bound
       riemannianEDistOf (I := I)
         (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
         (x i) y ≤ ENNReal.ofReal A →
-      curvDerivNorm (I := I) m
+      CurvatureOperator.Derivatives.curvDerivNorm (I := I) m
         (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric s) y ≤
           4 * shiLocalUniformBound 2 m 4 1 := by
   filter_upwards [hexpand.eventually_gt_atTop (A + 1 / 2)] with i hi
@@ -384,12 +384,11 @@ section HarnackSelectedInjectivity
 
 open _root_.Bundle Filter _root_.Manifold _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -402,7 +401,7 @@ variable [NeZero (Module.finrank ℝ E)]
 
 variable [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance selectedInjTopology : TopologicalSpace F.M := F.topology
 local instance selectedInjCharted : ChartedSpace H F.M := F.charted
@@ -414,8 +413,8 @@ local instance selectedInjTangentT2 : T2Space (TangentBundle I F.M) := F.t2Tange
 variable {kappa : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem selectedInj_edist_comm (g : SmoothRiemannianMetric I F.M) (y z : F.M) :
     riemannianEDistOf (I := I) g y z = riemannianEDistOf (I := I) g z y := by
   let _ : RiemannianBundle (fun q : F.M => TangentSpace I q) := ⟨g.toRiemannianMetric⟩
@@ -441,7 +440,7 @@ theorem terminalCurvatureNormalizedFlowSeq_smallBall_volume (hK : KLim kappa F)
   let g : SmoothRiemannianMetric I F.M :=
     scaleMetric (F.S.scalar 0 (x i)) (hQ i)
       (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
-  let B := PointedFlowData.baseFlowBall (I := I)
+  let B := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.baseFlowBall (I := I)
     ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i)
     (by change (0 : ℝ) ≤ 0; exact le_rfl) s hs
   have hcontrol : B.IsSpatiallyRmControlled := by
@@ -467,8 +466,8 @@ theorem terminalCurvatureNormalizedFlowSeq_smallBall_volume (hK : KLim kappa F)
     (⟨0, by change (0 : ℝ) ≤ 0; exact le_rfl⟩) B hcontrol
   exact hnc.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def terminalCurvatureNormalizedFlowSeq_baseInjBound (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 2)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
@@ -476,7 +475,7 @@ def terminalCurvatureNormalizedFlowSeq_baseInjBound (hK : KLim kappa F)
       (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hlarge : ∀ i, 1 / 2 < r i * Real.sqrt (F.S.scalar 0 (x i))) :
-    FlowScaleInjectivityBound (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ) := by
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowScaleInjectivityBound (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ) := by
   classical
   let hscale := Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale
     (Module.finrank ℝ E) (R := (1 / 2 : ℝ)) (K := 4) (by norm_num) (by norm_num)
@@ -525,7 +524,7 @@ def terminalCurvatureNormalizedFlowSeq_baseInjBound (hK : KLim kappa F)
       (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
   have hRm : ∀ y : (Y.obj i).M,
       riemannianEDist I (Y.obj i).basepoint y < ENNReal.ofReal (1 / 2) →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) (Y.obj i).metric y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (Y.obj i).metric y 4
         (metricRm04At (I := I) (Y.obj i).metric y)) ≤ 4 := by
     intro y hy
     have hyOf : @riemannianEDistOf E _ _ H _ I (Y.obj i).M
@@ -546,10 +545,10 @@ def terminalCurvatureNormalizedFlowSeq_baseInjBound (hK : KLim kappa F)
         ((ENNReal.toReal_lt_of_lt_ofReal hyOf).trans (hlarge i))
     have hsq := terminalCurvatureNormalizedFlowSeq_rmNormSq_bound
       F hK hdim x hQ i (r i) (hlocal i) (s := 0) le_rfl y hyreal
-    change Tensor0SBundle.normSq0S (I := I) g y 4
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
       (metricRm04 (I := I) g y) ≤ 16 at hsq
     rw [metricRm04_apply] at hsq
-    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+    change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
       (metricRm04At (I := I) g y)) ≤ 4
     apply Real.sqrt_le_iff.mpr
     refine ⟨by norm_num, ?_⟩
@@ -590,7 +589,7 @@ def terminalCurvatureNormalizedFlowSeq_baseInjBound (hK : KLim kappa F)
           (Y.obj i).basepoint y < ENNReal.ofReal (R / 8)} at hvolOf
     simpa only [riemannianEDistOf_eq_riemannianEDist (I := I) (Y.obj i).metric hEnorm]
       using hvolOf
-  have hcgt := intrInj_ge_vol_of_ball (I := I) (Y.obj i).metric hEnorm
+  have hcgt := DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.intrInj_ge_vol_of_ball (I := I) (Y.obj i).metric hEnorm
     (Y.obj i).basepoint (K := 4) (ρ := (1 / 2 : ℝ)) (R := R)
     (by norm_num) hR hRHalf hRpi hRm
     (fun a ha haR => herror a ha (haR.trans hRj))
@@ -609,7 +608,7 @@ theorem exists_terminalCurvatureNormalizedFlowSeq_baseInjBound_tail (hK : KLim k
       (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop) :
-    ∃ N : ℕ, Nonempty (FlowScaleInjectivityBound (I := I)
+    ∃ N : ℕ, Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowScaleInjectivityBound (I := I)
       (terminalCurvatureNormalizedFlowSeq F hK (fun i => x (N + i))
         (fun i => hQ (N + i)))) := by
   have hevent : ∀ᶠ i in atTop, 1 / 2 < r i * Real.sqrt (F.S.scalar 0 (x i)) :=
@@ -634,7 +633,7 @@ theorem exists_harnack_terminal_blowup_with_baseInjBound (hK : KLim kappa F)
         (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop ∧
       (∀ i z, (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i)) ∧
-      Nonempty (FlowScaleInjectivityBound (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ)) ∧
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowScaleInjectivityBound (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ)) ∧
       (∀ i, PointedFlowScalarAtBase (I := I)
         ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i) 1) := by
   obtain ⟨x, r, hQ, hr, hQescape, _hQr, hexpand, hdist, hscaledDist,
@@ -660,7 +659,7 @@ section HarnackSurfaceBounded
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology
 
@@ -669,7 +668,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance surfaceBoundedTopology : TopologicalSpace F.M := F.topology
 local instance surfaceBoundedCharted : ChartedSpace H F.M := F.charted
@@ -687,16 +686,16 @@ private theorem surfaceBounded_selected_metric_compactness
       (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop)
-    (hinj : FlowScaleInjectivityBound (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ)) :
-    ∃ P : MetricCompactLimit (I := I)
+    (hinj : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowScaleInjectivityBound (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ)) :
+    ∃ P : Convergence.MetricCompactLimit (I := I)
         ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)),
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let C := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := C.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := C.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := C.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := C.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := C.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := C.smooth
         C.referenceMetric = C.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
@@ -752,8 +751,8 @@ theorem surface_exists_global_curvature_bound (hK : KLim kappa F)
   refine ⟨C, hCpos, hC, ?_⟩
   intro t ht x
   have hid : F.rmNormSq (I := I) t x = F.S.scalar t x ^ 2 := by
-    simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq, SolutionFamily.family,
-      SolutionFamily.rm04, metricRm04_apply, SolutionFamily.scalar, SolutionFamily.scalar] using
+    simpa only [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
       metricRm_normSq_eq_scalar_sq_of_finrank_two (I := I)
         (F.S.metric t) hdim x
   rw [hid]
@@ -776,7 +775,7 @@ open scoped EuclideanSpace
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -787,7 +786,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance surfaceUpgradeTopology : TopologicalSpace F.M := F.topology
 local instance surfaceUpgradeCharted : ChartedSpace H F.M := F.charted
@@ -806,11 +805,11 @@ theorem KLim.surface_bounded_and_classified
           (2 * (T - t)) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
             x v w) ∧
       ((∃ d : SphereTwo ≃ₘ⟮𝓡 2, I⟯ F.M, ∀ x : SphereTwo, d x = pi x) ∨
-        ∃ d : SphereAntipodalQuotient ≃ₘ⟮𝓡 2, I⟯ F.M,
-          ∀ x : SphereTwo, d (SphereAntipodalQuotient.proj x) = pi x) ∧
+        ∃ d : DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient ≃ₘ⟮𝓡 2, I⟯ F.M,
+          ∀ x : SphereTwo, d (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj x) = pi x) ∧
       (∀ d : SphereTwo ≃ₜ SphereTwo, pi ∘ d = pi →
         d = Homeomorph.refl SphereTwo ∨ ∀ x : SphereTwo, d x = -x) ∧
-      (Nonempty (SurfaceOrientation I F.M) →
+      (Nonempty (DifferentialGeometry.Topology.Manifold.Orientation.SurfaceOrientation I F.M) →
         ∃ d : SphereTwo ≃ₘ⟮𝓡 2, I⟯ F.M, ∀ x : SphereTwo, d x = pi x) := by
   have hA : IsAncientKappaSolution kappa F := hK.surface_toIsAncientKappaSolution hdim
   exact ⟨hK.surface_exists_global_curvature_bound hdim, hA,

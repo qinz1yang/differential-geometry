@@ -14,7 +14,7 @@ section
 
 open Set MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Calculus.Integration
+namespace DifferentialGeometry.Analysis.Integration
 
 theorem integral_weighted_mul_eq_of_hasDerivAt_mul {L H : ℝ → ℝ} {l r a : ℝ}
     (hl : 0 < l) (hlr : l ≤ r)
@@ -91,4 +91,4 @@ theorem integral_sub_four_mul_eq_boundary_of_hasDerivAt_mul {L H : ℝ → ℝ} 
   rw [intervalIntegral.integral_zero] at hparts
   linarith only [hparts]
 
-end DifferentialGeometry.Analysis.Calculus.Integration
+end DifferentialGeometry.Analysis.Integration

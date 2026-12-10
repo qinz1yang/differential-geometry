@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -14,23 +13,22 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def capWindowAvoidanceResidual (K : ℕ → RetainedCoreHistory.{u})
+def capWindowAvoidanceResidual (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
-    (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+    (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n)) (a₀K : ℕ → ℝ) : Prop :=
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)) (a₀K : ℕ → ℝ) : Prop :=
   (∀ n, 0 < a₀K n) ∧
-  (∀ n, StandardCap.transitionEnd + 10 < (qK n).modelRadius) ∧
+  (∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (qK n).modelRadius) ∧
   (∀ n, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2) ∧
   ∀ (j : ∀ n, Fin (K n).eventCount) (_hjt : ∀ n, (K n).time (j n).castSucc < (σ n : ℝ))
     (_htj : ∀ n, (σ n : ℝ) < (K n).time (j n).succ)
@@ -38,10 +36,10 @@ def capWindowAvoidanceResidual (K : ℕ → RetainedCoreHistory.{u})
     ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
       (hi : T₀K n ≤ ((K n).prefixAt (j n).castSucc).time i.succ)
       (hl : i.succ ≤ Fin.last ((K n).prefixAt (j n).castSucc).eventCount)
-      (A : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
+      (A : Surgery.Topology.BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
       (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
-      (x : standardCapWindow (qK n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qK n).modelRadius),
       A.point i.succ le_rfl hl =
           (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).window x ∧
         ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
@@ -49,24 +47,24 @@ def capWindowAvoidanceResidual (K : ℕ → RetainedCoreHistory.{u})
           (1 - 1 / ((n : ℝ) + 2)) *
             ((((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).neck.scale)⁻¹
 
-theorem rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance {K : ℕ → RetainedCoreHistory.{u}}
+theorem rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
     {Ctime : ℝ≥0} {ε C1 C2 Cg : ℝ} (hC2 : 0 ≤ C2)
-    {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
+    {qK : ℕ → Surgery.Topology.CutoffParameters} {T₀K : ℕ → ℝ}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)}
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hacc : ∀ n : ℕ, (qK n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius)
     (hord : ∀ n : ℕ, n + 2 ≤ (qK n).modelOrder)
     (hT₀K : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - T / R n)
-    {pF : ℕ → CutoffParameters}
-    (recordsFK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
+    {pF : ℕ → Surgery.Topology.CutoffParameters}
+    (recordsFK : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n))
     (hδFK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
       (pF n).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Q a₀K : ℕ → ℝ}
-    (hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+    (hHIK : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
       -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x)
     (hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
       ((recordsK n i hi).static b).neck.scale)
@@ -77,7 +75,7 @@ theorem rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance {K : �
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (hslabT : ∀ n (i : Fin (K n).eventCount),
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
@@ -121,22 +119,22 @@ theorem rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance {K : �
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hysK : ∀ n, HEq (ys n) (yK n) := fun n => (hys n).trans (hyG n).symm
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedE, hsmE, hclockE⟩ :=
-    ObservedHistory.exists_seedSeq_hsmall_eventPrefix hHs' hσ' Tn aSeed haT hsT has pT
+    EventData.ObservedHistory.exists_seedSeq_hsmall_eventPrefix hHs' hσ' Tn aSeed haT hsT has pT
       seedTrace hclock hsm hhalf
-  have hgoodE := ObservedHistory.hgood_seq_of_eventPrefix (haTK := haT) (hsTK := hsT) (hasK :=
+  have hgoodE := EventData.ObservedHistory.hgood_seq_of_eventPrefix (haTK := haT) (hsTK := hsT) (hasK :=
     has) (haTE := haTE)
     (hsTE := fun _ => le_rfl) (hasE := haTE)
     hHs' hσ' hysK haa hseedE hgoodK
-  have hwinE := ObservedHistory.hwinE_of_clock (TnE := ts) (aE := aE)
+  have hwinE := EventData.ObservedHistory.hwinE_of_clock (TnE := ts) (aE := aE)
     (fun _ => le_rfl) (fun _ => rfl) (by norm_num : (0 : ℝ) < 1 / 100) hclockE hRlim
-  have hscalE := ObservedHistory.scal_of_extendAt
+  have hscalE := EventData.ObservedHistory.scal_of_extendAt
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
     HEq.rfl hys (fun _ => rfl)
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
-    fun n => (hRdef n).trans ((ObservedHistory.metricScalarAt_eventPrefix_eq (K n) (j n) (hjt n)
+    fun n => (hRdef n).trans ((EventData.ObservedHistory.metricScalarAt_eventPrefix_eq (K n) (j n) (hjt n)
       (htj n) (ts n) (σ n) (hσ' n) (ys n) (yK n) (hysK n)).symm.trans (hscalE n))
   have hσ1 : ∀ n, 1 ≤ (σ n : ℝ) := fun n => by
     have := hhalf n; have := h1 n; have := hclock n; linarith
@@ -182,7 +180,7 @@ theorem rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance {K : �
     nlinarith
   · intro n τ x
     exact (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n)
-      (ObservedHistory.hpin_kernel K recordsFK ha₀pos hHIK n) τ x
+      (EventData.ObservedHistory.hpin_kernel K recordsFK ha₀pos hHIK n) τ x
   · intro n
     have h1' : (1 : ℝ) ≤ aE n := (h1 n).trans (haa n)
     have hR1 : (1 : ℝ) ≤ R n := by
@@ -197,4 +195,4 @@ theorem rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance {K : �
       (ys n) (yK n) (hysK n) (Tn n) (aSeed n) (haT n) (hsT n) (has n) (pT n) (seedTrace n)
       (aE n) (haTE n) le_rfl (haTE n) (pTE n) (seedE n) (hseedE n) (hfinK n)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

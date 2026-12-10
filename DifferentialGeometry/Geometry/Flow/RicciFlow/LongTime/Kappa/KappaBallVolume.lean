@@ -10,9 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -20,15 +18,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance instMeasurableCarrier (P : OrientedThreeStage.{u}) :
+private local instance instMeasurableCarrier (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     MeasurableSpace P.Carrier := borel P.Carrier
 
-private local instance instBorelCarrier (P : OrientedThreeStage.{u}) :
+private local instance instBorelCarrier (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     BorelSpace P.Carrier := ⟨rfl⟩
 
 theorem controlledBallVolumeFromReducedVolume_holds (θ : ℝ) (hθ : 0 < θ) :
     ControlledBallVolumeFromReducedVolume.{u} θ := by
-  obtain ⟨C₀, hC₀, hupper⟩ := historyReducedVolumeLocalUpperBound_holds.{u}
+  obtain ⟨C₀, hC₀, hupper⟩ := Surgery.ReducedVolume.historyReducedVolumeLocalUpperBound_holds.{u}
   intro η hη
   obtain ⟨σ, hσ, hσ1, hU⟩ := hupper η hη
   let lam : ℝ := min 1 (Real.sqrt θ)
@@ -44,7 +42,7 @@ theorem controlledBallVolumeFromReducedVolume_holds (θ : ℝ) (hθ : 0 < θ) :
   refine ⟨(σ * lam) ^ 2, C / lam ^ 3, by positivity, div_pos hC (pow_pos hlam0 3), ?_⟩
   intro R t x ϱ r hϱ hϱr hball
   let μ : Measure (R.toHistory.stageAt t).Carrier :=
-    riemannianVolumeMeasure ThreeModel (R.toHistory.stageAt t).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (R.toHistory.stageAt t).Carrier
       (R.toHistory.stageMetric (R.toHistory.activeStage t) t)
   let V : ℝ → ℝ≥0∞ := fun τ => redVolTau R t x τ
   let ball : (R.toHistory.stageAt t).Carrier → ℝ → Set (R.toHistory.stageAt t).Carrier :=
@@ -59,7 +57,7 @@ theorem controlledBallVolumeFromReducedVolume_holds (θ : ℝ) (hθ : 0 < θ) :
       ∀ {s s' : ℝ}, 0 < s → s ≤ s' → P u s' → P u s := by
     intro u s s' hs hss' hPs
     dsimp [P] at hPs ⊢
-    exact ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hPs hs hss'
+    exact EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hPs hs hss'
   have h : ∀ u : (R.toHistory.stageAt t).Carrier, ∀ s : ℝ, 0 < s → P u s →
       V (σ ^ 2 * s ^ 2) ≤
         ENNReal.ofReal (C / s ^ 3) * μ (ball u s) + ENNReal.ofReal η := by
@@ -88,15 +86,15 @@ theorem controlledBallVolumeFromReducedVolume_holds (θ : ℝ) (hθ : 0 < θ) :
   have hCeq' : Cx = C / lam ^ 3 := by
     simpa only [lam] using hCeq
   rw [hσeq', hCeq'] at hbound
-  simpa only [V, μ, ball, P, ballVolume] using hbound x ϱ r hϱ hϱr hball
+  simpa only [V, μ, ball, P, DifferentialGeometry.Geometry.Measure.ballVolume] using hbound x ϱ r hϱ hϱr hball
 
-theorem localKappaWide_of_seedReducedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaWide_of_seedReducedVolume {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
     (hK5 : SeedReducedVolumeLower F δ α nr v) :
     LocalKappaWideSupply F δ α nr :=
   localKappaWide_of_reducedVolume hK5 controlledBallVolumeFromReducedVolume_holds
 
-theorem localKappa_of_reducedVolumeChain {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappa_of_reducedVolumeChain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₄ v : ℝ → ℝ}
     (hK0 : SeedPatchTransport.{u})
     (hK1 : ∀ n, AdmissibleLCalculus (F.tower.history n))

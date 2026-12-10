@@ -89,20 +89,20 @@ end PieceEmbedding
 theorem ClosedZeroPiece.boundary_eq_empty_and_exists_nonneg {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] (C : ClosedZeroPiece W) :
     W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-      DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0 := by
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g' 0 := by
   have hr := C.piece.range_eq_univ_of_boundary_eq_empty C.boundary_empty
   refine ⟨C.boundary_eq_empty_of_range_eq_univ hr, ?_⟩
   let Φ : W.Carrier ≃ₘ⟮W.model, 𝓡 3⟯ C.Q.Carrier :=
     (C.piece.diffeomorphOfRangeEqUniv hr).symm.trans C.ident
-  exact ⟨DifferentialGeometry.Diffeomorph.pullbackMetricCross C.metric Φ,
-    DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross C.metric Φ
+  exact ⟨DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross C.metric Φ,
+    DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.sectionalBoundedBelow_pullbackMetricCross C.metric Φ
       C.nonneg⟩
 
 theorem exists_rawGraphPresentation_of_slimCircle {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] (P : PieceEmbedding W) (p : P.Piece → Circle)
     (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p) (hsub : ∀ q, Surjective (mfderiv (𝓡∂ 3) (𝓡 1) p q))
     (fib : SlimFibre P p) (hcl : (𝓡∂ 3).boundary P.Piece = ∅) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   have hr := P.range_eq_univ_of_boundary_eq_empty hcl
   have hfibre : (∃ f : Torus → P.toCarrier.Carrier,
       IsSmoothEmbedding torusModel P.toCarrier.model ∞ f ∧ range f = p ⁻¹' {1}) ∨
@@ -112,7 +112,7 @@ theorem exists_rawGraphPresentation_of_slimCircle {W : CompactCarrier.{u}}
     | sphere f hf hr' => exact Or.inr ⟨f, hf, hr'⟩
     | torus f hf hr' => exact Or.inl ⟨f, hf, hr'⟩
   obtain ⟨G⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.exists_rawGraphPresentation_of_circleBundle P.toCarrier hcl p hp hsub hfibre
-  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph G
+  exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph G
     (P.diffeomorphOfRangeEqUniv hr)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

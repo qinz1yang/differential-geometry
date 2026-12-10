@@ -16,12 +16,12 @@ noncomputable section
 open Set Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Covariant
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -92,7 +92,7 @@ theorem covGronwall_pair_at
         (fun s => g.inner (gamma s) (F i s) (J s))
         (g.inner (gamma t) (F i t) (covDerivAlong (I := I) g gamma J t)) t := by
       intro i
-      have h := inner_deriv_at (I := I) (n := 1) le_rfl g gamma
+      have h := FirstVariation.inner_deriv_at (I := I) (n := 1) le_rfl g gamma
         (F i) J t (hgamma t ht) (hFdiff i t ht) (hJdiff t ht)
       rw [hpar i t ht] at h
       have hz : g.inner (gamma t) (0 : TangentSpace I (gamma t)) (J t) = 0 := by
@@ -114,7 +114,7 @@ theorem covGronwall_pair_at
           (covDerivAlong (I := I) g gamma
             (fun s => covDerivAlong (I := I) g gamma J s) t)) t := by
       intro i
-      have h := inner_deriv_at (I := I) (n := 1) le_rfl g gamma
+      have h := FirstVariation.inner_deriv_at (I := I) (n := 1) le_rfl g gamma
         (F i) (fun s => covDerivAlong (I := I) g gamma J s) t
         (hgamma t ht) (hFdiff i t ht) (hDJdiff t ht)
       rw [hpar i t ht] at h
@@ -149,7 +149,7 @@ theorem covGronwall_pair_at
             g.inner (gamma t) (F i t) u from rfl,
           Real.norm_eq_abs, sq_abs]
       rw [Finset.sum_congr rfl fun i _ => happ i]
-      exact (inner_self_eq_sum_sq g (gamma t) (hcard t) (fun i => F i t)
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq g (gamma t) (hcard t) (fun i => F i t)
         (hON t ht) u).symm
     rw [← hsq, Real.sqrt_sq (norm_nonneg _)]
   have hcY : ContinuousOn Y (Icc (0 : ℝ) b) :=
@@ -255,7 +255,7 @@ theorem covGronwall_bounds_at
     have hpi : ∀ i, HasDerivAt (fun s => g.inner (γ s) (F i s) (J s))
         (g.inner (γ t) (F i t) (covDerivAlong (I := I) g γ J t)) t := by
       intro i
-      have h := inner_deriv_at (I := I) (n := 1) le_rfl g γ
+      have h := FirstVariation.inner_deriv_at (I := I) (n := 1) le_rfl g γ
         (F i) J t (hγ t ht) (hFdiff i t ht) (hJdiff t ht)
       rw [hpar i t ht] at h
       have hz : g.inner (γ t) (0 : TangentSpace I (γ t)) (J t) = 0 := by
@@ -274,7 +274,7 @@ theorem covGronwall_bounds_at
           (covDerivAlong (I := I) g γ
             (fun s => covDerivAlong (I := I) g γ J s) t)) t := by
       intro i
-      have h := inner_deriv_at (I := I) (n := 1) le_rfl g γ
+      have h := FirstVariation.inner_deriv_at (I := I) (n := 1) le_rfl g γ
         (F i) (fun s => covDerivAlong (I := I) g γ J s) t (hγ t ht)
         (hFdiff i t ht) (hDJdiff t ht)
       rw [hpar i t ht] at h
@@ -302,7 +302,7 @@ theorem covGronwall_bounds_at
       rw [show (L fun i => g.inner (γ t) (F i t) u : EuclideanSpace ℝ ι) i
           = g.inner (γ t) (F i t) u from rfl, Real.norm_eq_abs, sq_abs]
     rw [Finset.sum_congr rfl fun i _ => happ i]
-    exact (inner_self_eq_sum_sq g (γ t) (hcard t) (fun i => F i t)
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq g (γ t) (hcard t) (fun i => F i t)
       (hON t ht) u).symm
   have hbound : ∀ t ∈ Ico (0 : ℝ) b, ‖Y'' t‖ ≤ K * ‖Y t‖ := by
     intro t ht
@@ -467,7 +467,7 @@ theorem covGronwall_ne_zero_at
     have hpi : ∀ i, HasDerivAt (fun s => g.inner (γ s) (F i s) (J s))
         (g.inner (γ t) (F i t) (covDerivAlong (I := I) g γ J t)) t := by
       intro i
-      have h := inner_deriv_at (I := I) (n := 1) le_rfl g γ
+      have h := FirstVariation.inner_deriv_at (I := I) (n := 1) le_rfl g γ
         (F i) J t (hγ t ht) (hFdiff i t ht) (hJdiff t ht)
       rw [hpar i t ht] at h
       have hz : g.inner (γ t) (0 : TangentSpace I (γ t)) (J t) = 0 := by
@@ -486,7 +486,7 @@ theorem covGronwall_ne_zero_at
           (covDerivAlong (I := I) g γ
             (fun s => covDerivAlong (I := I) g γ J s) t)) t := by
       intro i
-      have h := inner_deriv_at (I := I) (n := 1) le_rfl g γ
+      have h := FirstVariation.inner_deriv_at (I := I) (n := 1) le_rfl g γ
         (F i) (fun s => covDerivAlong (I := I) g γ J s) t (hγ t ht)
         (hFdiff i t ht) (hDJdiff t ht)
       rw [hpar i t ht] at h
@@ -514,7 +514,7 @@ theorem covGronwall_ne_zero_at
       rw [show (L fun i => g.inner (γ t) (F i t) u : EuclideanSpace ℝ ι) i
           = g.inner (γ t) (F i t) u from rfl, Real.norm_eq_abs, sq_abs]
     rw [Finset.sum_congr rfl fun i _ => happ i]
-    exact (inner_self_eq_sum_sq g (γ t) (hcard t) (fun i => F i t)
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq g (γ t) (hcard t) (fun i => F i t)
       (hON t ht) u).symm
   have hbound : ∀ t ∈ Ico (0 : ℝ) b, ‖Y'' t‖ ≤ K * ‖Y t‖ := by
     intro t ht
@@ -605,7 +605,7 @@ theorem covGronwall_ne_zero
     hK hb hpar hON hFdiff hJdiff hDJdiff hODE hJ0 hDJ0 hsmall
   exact hγ.contMDiffAt
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Covariant

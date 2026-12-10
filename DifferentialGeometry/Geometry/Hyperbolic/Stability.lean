@@ -52,15 +52,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem metric_approximation_closeness_transfer
     {Ω : Set M} (f : Ω → N) (g : SmoothRiemannianMetric I M)
     (hg : DifferentialGeometry.RiemannianMetricComplete g) (h : SmoothRiemannianMetric I N)
     (o : M) {R r ζ ε : ℝ} {p : ℕ}
     (hf : isMetricApproximationOnBall f g h o R p ε)
     (Φ : PartialDiffeomorph I I M N ∞)
-    (hΦ : DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ
+    (hΦ : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g o R) p ε g h)
     (heq : EqOn (fun y : Ω => Φ y) f (Subtype.val ⁻¹' riemannianClosedBallOf g o R))
     (hr : 0 < r) (hrR : r ≤ R) :
@@ -113,11 +113,11 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_isometry_close_of_cusp_count_le
     (g : SmoothRiemannianMetric (𝓡 3) M) (hg : DifferentialGeometry.RiemannianMetricComplete g)
-    (hvolg : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
+    (hvolg : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
     (hsecg : ∀ (x : M) (v w : TangentSpace (𝓡 3) x),
       Curvature.metricRm04StandardAt g x v w w v =
         (-1 / 4 : ℝ) * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))
@@ -130,13 +130,13 @@ private theorem exists_isometry_close_of_cusp_count_le
         [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
         (h : SmoothRiemannianMetric (𝓡 3) N),
         DifferentialGeometry.RiemannianMetricComplete h →
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
         (∀ (y : N) (v w : TangentSpace (𝓡 3) y),
           Curvature.metricRm04StandardAt h y v w w v =
             (-1 / 4 : ℝ) * (h.inner y v v * h.inner y w w - h.inner y v w * h.inner y v w)) →
-        Geometry.Topology.endCount M ≤ Geometry.Topology.endCount N →
+        DifferentialGeometry.Topology.Ends.endCount M ≤ DifferentialGeometry.Topology.Ends.endCount N →
         ∀ Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞,
-          PartialDiffeomorph.isMetricApproximationOn Φ
+          DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
             (riemannianClosedBallOf g o (n + 1 : ℝ)) (n + 1) (1 / (n + 1 : ℝ)) g h →
           letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
           letI : PseudoMetricSpace N := h.toPseudoMetricSpace
@@ -155,7 +155,7 @@ private theorem exists_isometry_close_of_cusp_count_le
   refine ⟨n, hs.trans hsn, hsr.trans_le hsnR, ?_⟩
   intro N _ _ _ _ _ _ h hh hvolh hsech hcount Φ hΦ
   obtain ⟨F⟩ := htop N h hh hvolh hsech hcount Φ hΦ
-  have hsmall : PartialDiffeomorph.isMetricApproximationOn Φ
+  have hsmall : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g o (s + 1 : ℝ)) (s + 1) (1 / (s + 1 : ℝ)) g h := by
     apply hΦ.mono
     · intro p hp
@@ -164,11 +164,11 @@ private theorem exists_isometry_close_of_cusp_count_le
     · exact one_div_le_one_div_of_le (by positivity) hsnR
   exact hclose N h hh hvolh hsech F Φ hsmall
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_isometry_close_to_original_map_of_cusp_count_le
     (g : SmoothRiemannianMetric (𝓡 3) M) (hg : DifferentialGeometry.RiemannianMetricComplete g)
-    (hvolg : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
+    (hvolg : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
     (hsecg : ∀ (x : M) (v w : TangentSpace (𝓡 3) x),
       Curvature.metricRm04StandardAt g x v w w v =
         (-1 / 4 : ℝ) * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))
@@ -181,11 +181,11 @@ private theorem exists_isometry_close_to_original_map_of_cusp_count_le
         [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
         (h : SmoothRiemannianMetric (𝓡 3) N),
         DifferentialGeometry.RiemannianMetricComplete h →
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
         (∀ (y : N) (v w : TangentSpace (𝓡 3) y),
           Curvature.metricRm04StandardAt h y v w w v =
             (-1 / 4 : ℝ) * (h.inner y v v * h.inner y w w - h.inner y v w * h.inner y v w)) →
-        Geometry.Topology.endCount M ≤ Geometry.Topology.endCount N →
+        DifferentialGeometry.Topology.Ends.endCount M ≤ DifferentialGeometry.Topology.Ends.endCount N →
         ∀ (Ω : Set M) (f : Ω → N),
           isMetricApproximationOnBall f g h o ξ⁻¹ (n + 1) ξ →
           letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
@@ -216,11 +216,11 @@ private theorem exists_isometry_close_to_original_map_of_cusp_count_le
   exact ⟨e, (metric_approximation_closeness_transfer f g hg h o hf' Φ hΦ heq
     (inv_pos.mpr hζ) hr.le e he).2.2⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hyperbolic_stability_of_cusp_count_le
     (g : SmoothRiemannianMetric (𝓡 3) M) (hg : DifferentialGeometry.RiemannianMetricComplete g)
-    (hvolg : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
+    (hvolg : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
     (hsecg : ∀ (x : M) (v w : TangentSpace (𝓡 3) x),
       Curvature.metricRm04StandardAt g x v w w v =
         (-1 / 4 : ℝ) * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))
@@ -233,11 +233,11 @@ theorem hyperbolic_stability_of_cusp_count_le
         [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
         (h : SmoothRiemannianMetric (𝓡 3) N),
         DifferentialGeometry.RiemannianMetricComplete h →
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
         (∀ (y : N) (v w : TangentSpace (𝓡 3) y),
           Curvature.metricRm04StandardAt h y v w w v =
             (-1 / 4 : ℝ) * (h.inner y v v * h.inner y w w - h.inner y v w * h.inner y v w)) →
-        Geometry.Topology.endCount M ≤ Geometry.Topology.endCount N →
+        DifferentialGeometry.Topology.Ends.endCount M ≤ DifferentialGeometry.Topology.Ends.endCount N →
         ∀ (Ω : Set M) (f : Ω → N),
           isMetricApproximationOnBall f g h o ξ⁻¹ (n + 1) ξ →
           letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
@@ -253,11 +253,11 @@ theorem hyperbolic_stability_of_cusp_count_le
   obtain ⟨e, hclosed, hopen⟩ := hclose N h hh hvolh hsech hcount Ω f hf
   exact ⟨e, hclosed⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hyperbolic_stability_on_ball_of_cusp_count_le
     (g : SmoothRiemannianMetric (𝓡 3) M) (hg : DifferentialGeometry.RiemannianMetricComplete g)
-    (hvolg : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
+    (hvolg : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
     (hsecg : ∀ (x : M) (v w : TangentSpace (𝓡 3) x),
       Curvature.metricRm04StandardAt g x v w w v =
         (-1 / 4 : ℝ) * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))
@@ -270,11 +270,11 @@ theorem hyperbolic_stability_on_ball_of_cusp_count_le
         [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
         (h : SmoothRiemannianMetric (𝓡 3) N),
         DifferentialGeometry.RiemannianMetricComplete h →
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
         (∀ (y : N) (v w : TangentSpace (𝓡 3) y),
           Curvature.metricRm04StandardAt h y v w w v =
             (-1 / 4 : ℝ) * (h.inner y v v * h.inner y w w - h.inner y v w * h.inner y v w)) →
-        Geometry.Topology.endCount M ≤ Geometry.Topology.endCount N →
+        DifferentialGeometry.Topology.Ends.endCount M ≤ DifferentialGeometry.Topology.Ends.endCount N →
         ∀ (Ω : Set M) (f : Ω → N),
           isMetricApproximationOnBall f g h o ξ⁻¹ (n + 1) ξ →
           letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N

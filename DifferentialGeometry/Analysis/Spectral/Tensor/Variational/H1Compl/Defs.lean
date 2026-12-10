@@ -13,17 +13,17 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbe
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+namespace H1Compl
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -46,17 +46,17 @@ noncomputable def smoothToTensorH1Compl
   UniformSpace.Completion.toComplL
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-lemma SmoothCcTensor.norm_sq_eq_inner_self
+lemma norm_sq_eq_inner_self
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (S : SmoothCcTensor g r s) :
-    ‖S‖ ^ 2 = tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun := by
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) :
+    ‖S‖ ^ 2 = Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun := by
   have h := real_inner_self_eq_norm_sq S
-  rw [SmoothCcTensor.inner_def] at h
+  rw [Integration.L2.SmoothSections.SmoothCcTensor.inner_def] at h
   exact h.symm
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma SmoothCcTensorH1.norm_sq_eq_inner_self
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.SmoothCcTensorH1.norm_sq_eq_inner_self
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensorH1 g r s) :
     ‖S‖ ^ 2 =
@@ -67,11 +67,11 @@ lemma SmoothCcTensorH1.norm_sq_eq_inner_self
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma SmoothCcTensorH1.l2NormSq_le_h1NormSq
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.SmoothCcTensorH1.l2NormSq_le_h1NormSq
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensorH1 g r s) :
     ‖S.toCcTensor‖ ^ 2 ≤ ‖S‖ ^ 2 := by
-  rw [SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) S.toCcTensor,
+  rw [H1Compl.norm_sq_eq_inner_self (I := I) (M := M) S.toCcTensor,
     SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M) S,
     tensorH1Inner_def]
   have h_grad_nonneg :
@@ -86,7 +86,7 @@ lemma SmoothCcTensorH1.l2NormSq_le_h1NormSq
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma SmoothCcTensorH1.l2Norm_le_h1Norm
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.SmoothCcTensorH1.l2Norm_le_h1Norm
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensorH1 g r s) :
     ‖S.toCcTensor‖ ≤ ‖S‖ := by
@@ -140,9 +140,9 @@ noncomputable def TensorH1ComplToTensorL2
     (UniformSpace.Completion.toComplL :
       SmoothCcTensorH1 g r s →L[ℝ] TensorH1Compl g r s)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+end H1Compl
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 end

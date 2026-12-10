@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -65,14 +65,14 @@ theorem sphere_prepared_cover_vertical_protection :
         sphereJointPreparedAdaptedEdgeRimData.circ ∧
       VerticalLayer sphereW sphereJointPreparedAdaptedEdgeRimData.edges
         sphereJointPreparedAdaptedEdgeRimData.circ ∧
-      ProtectionLayer sphereW (BoundaryTori.empty sphereW)
+      ProtectionLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW)
         sphereJointPreparedAdaptedEdgeRimData.edges sphereJointPreparedAdaptedEdgeRimData.circ
         sphereSeamLayer sphereJointPreparedAdaptedEdgeRimData.rims :=
   cover_vertical_protection_of_adaptedEdgeRim (spherePreparedGraphManifoldRows sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
 
-def spherePreparedStrongCertificate : StrongCertificate sphereW (BoundaryTori.empty sphereW) :=
+def spherePreparedStrongCertificate : StrongCertificate sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) :=
   strongCertificateOfLayersWithCorners (spherePreparedGraphManifoldRows sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW

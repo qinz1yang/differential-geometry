@@ -150,8 +150,8 @@ section FiniteScaleRescale
 
 variable [mM : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem isRiemannianManifold_rescale_finiteScaleMetric {n : ℕ∞ω}
     (b : RiemannianBundle (fun x : M => TangentSpace I x))
@@ -206,9 +206,9 @@ theorem isRiemannianManifold_rescale_finiteScaleMetric {n : ℕ∞ω}
 end FiniteScaleRescale
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -227,4 +227,4 @@ theorem curvatureDerivativeNorm_scaleMetric_le_iff (c : ℝ) (hc : 0 < c)
   rw [curvatureDerivativeNorm_scaleMetric_div, hrhs]
   exact div_le_div_iff_of_pos_right hpos
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Scaling

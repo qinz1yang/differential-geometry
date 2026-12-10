@@ -97,6 +97,8 @@ import all Mathlib.Topology.Order.Real
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.VectorBundle.Constructions
 
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -104,48 +106,48 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal NNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Boundary
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem riemannianClosedBallOf_subset_interior_of_lt {p : W.Carrier} {r : ℝ}
-    (hr : ENNReal.ofReal r < distanceToBoundary W g p) :
+    (hr : ENNReal.ofReal r < Collapse.distanceToBoundary W g p) :
     riemannianClosedBallOf g p r ⊆ W.model.interior W.Carrier := by
   intro x hx
   rw [← W.model.compl_boundary]
   intro hxb
   have hle : riemannianEDistOf g p x ≤ ENNReal.ofReal r := hx
   exact (lt_irrefl _)
-    (((distanceToBoundary_le_riemannianEDistOf W g hxb).trans hle).trans_lt hr)
+    (((Collapse.distanceToBoundary_le_riemannianEDistOf W g hxb).trans hle).trans_lt hr)
 
 end Boundary
 
 theorem ofReal_lt_distanceToBoundary_iff {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {p : W.Carrier} {r : ℝ} :
-    ENNReal.ofReal r < distanceToBoundary W g p ↔
+    ENNReal.ofReal r < Collapse.distanceToBoundary W g p ↔
       riemannianClosedBallOf g p r ⊆ W.model.interior W.Carrier := by
   refine ⟨riemannianClosedBallOf_subset_interior_of_lt W g, fun hsub => ?_⟩
   rcases (W.model.boundary W.Carrier).eq_empty_or_nonempty with hempty | hne
-  · rw [distanceToBoundary_eq_top_of_boundary_empty W g hempty p]
+  · rw [Collapse.distanceToBoundary_eq_top_of_boundary_empty W g hempty p]
     exact ENNReal.ofReal_lt_top
   · have hcpt : IsCompact (W.model.boundary W.Carrier) :=
       (W.model.isClosed_boundary (M := W.Carrier) (n := ∞) (by simp)).isCompact
     obtain ⟨q, hq, hmin⟩ := hcpt.exists_isMinOn hne
       (f := fun x => riemannianEDistOf g p x)
       (continuous_riemannianEDist g p).continuousOn
-    have hle : riemannianEDistOf g p q ≤ distanceToBoundary W g p :=
+    have hle : riemannianEDistOf g p q ≤ Collapse.distanceToBoundary W g p :=
       le_iInf fun b => isMinOn_iff.mp hmin b b.property
     refine lt_of_lt_of_le ?_ hle
     by_contra hnot
@@ -158,7 +160,7 @@ section Interior
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem riemannianEDistOf_restrictOpen_interior_eq {p : W.Carrier} {R : ℝ}
-    (hdepth : ENNReal.ofReal (3 * R) ≤ distanceToBoundary W g p) {x y : W.interior}
+    (hdepth : ENNReal.ofReal (3 * R) ≤ Collapse.distanceToBoundary W g p) {x y : W.interior}
     (hx : (x : W.Carrier) ∈ riemannianBallOf g p R)
     (hy : (y : W.Carrier) ∈ riemannianBallOf g p R) :
     riemannianEDistOf (g.restrictOpen W.interior) x y = riemannianEDistOf g x y := by
@@ -173,14 +175,14 @@ theorem riemannianEDistOf_restrictOpen_interior_eq {p : W.Carrier} {R : ℝ}
   apply Geometry.Metric.riemannianEDistOf_restrictOpen_eq_of_ball_subset g W.interior p
     (Real.toNNReal (3 * R))
   · intro q hq
-    exact riemannianBallOf_subset_interior W g hdepth hq
+    exact Collapse.riemannianBallOf_subset_interior W g hdepth hq
   · rw [hthird]
     exact hx
   · rw [hthird]
     exact hy
 
 theorem image_val_riemannianBallOf_restrictOpen_interior (p : W.interior) {r : ℝ}
-    (hr : ENNReal.ofReal r ≤ distanceToBoundary W g p) :
+    (hr : ENNReal.ofReal r ≤ Collapse.distanceToBoundary W g p) :
     Subtype.val '' riemannianBallOf (g.restrictOpen W.interior) p r =
       riemannianBallOf g p r := by
   ext q
@@ -188,10 +190,10 @@ theorem image_val_riemannianBallOf_restrictOpen_interior (p : W.interior) {r : �
   · rintro ⟨x, hx, rfl⟩
     exact lt_of_le_of_lt (riemannianEDistOf_le_restrictOpen g W.interior p x) hx
   · intro hq
-    have hqi : q ∈ W.interior := riemannianBallOf_subset_interior W g hr hq
+    have hqi : q ∈ W.interior := Collapse.riemannianBallOf_subset_interior W g hr hq
     exact ⟨⟨q, hqi⟩,
       Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset g W.interior
-        p ⟨q, hqi⟩ (riemannianBallOf_subset_interior W g hr) hq, rfl⟩
+        p ⟨q, hqi⟩ (Collapse.riemannianBallOf_subset_interior W g hr) hq, rfl⟩
 
 end Interior
 
@@ -253,12 +255,12 @@ theorem ballVolume_eq_of_isometricOn [CompactSpace N] [J.Boundaryless]
     (hmetric : ∀ x ∈ Φ.source, ∀ v w : TangentSpace I x,
       h.inner x v w = g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
     {p : N} {r : ℝ} (hball : riemannianBallOf h p r ⊆ Φ.source) :
-    ballVolume g (Φ p) r = ballVolume h p r := by
+    DifferentialGeometry.Geometry.Measure.ballVolume g (Φ p) r = DifferentialGeometry.Geometry.Measure.ballVolume h p r := by
   have himage := DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn h g Φ hball
     (fun x hx v => (hmetric x (hball hx) v v).symm)
-  unfold ballVolume
+  unfold DifferentialGeometry.Geometry.Measure.ballVolume
   rw [← himage]
-  exact (Integral.Measure.riemannianVolumeMeasure_image_eq_of_isometricOn h g Φ hmetric
+  exact (Analysis.Integration.Measure.riemannianVolumeMeasure_image_eq_of_isometricOn h g Φ hmetric
     (isOpen_lt (continuous_riemannianEDist h p) continuous_const) hball).symm
 
 end Isometric
@@ -271,20 +273,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace N]
 
 theorem ballVolume_lt_top_of_compactSpace (h : SmoothRiemannianMetric I N) (p : N) (r : ℝ) :
-    ballVolume h p r < ⊤ := by
-  have := Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) h
+    DifferentialGeometry.Geometry.Measure.ballVolume h p r < ⊤ := by
+  have := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) h
   exact measure_lt_top _ _
 
 omit [CompactSpace N] in
 theorem ballVolume_pos_of_pos [SigmaCompactSpace N] (h : SmoothRiemannianMetric I N) (p : N)
-    {r : ℝ} (hr : 0 < r) : 0 < ballVolume h p r := by
-  have := Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure (I := I) h
+    {r : ℝ} (hr : 0 < r) : 0 < DifferentialGeometry.Geometry.Measure.ballVolume h p r := by
+  have := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) h
   have hp : p ∈ riemannianBallOf h p r := by
     change riemannianEDistOf h p p < ENNReal.ofReal r
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   exact (isOpen_lt (continuous_riemannianEDist h p) continuous_const).measure_pos
-    (Integral.Measure.riemannianVolumeMeasure I N h) ⟨p, hp⟩
+    (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N h) ⟨p, hp⟩
 
 theorem ballVolume_mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -292,7 +294,7 @@ theorem ballVolume_mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {a ρ : ℝ} (h : a ≤ ρ) :
-    ballVolume g p a ≤ ballVolume g p ρ := by
+    DifferentialGeometry.Geometry.Measure.ballVolume g p a ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p ρ := by
   apply MeasureTheory.measure_mono
   intro q hq
   exact lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal h)
@@ -319,8 +321,8 @@ theorem localBishopGromov_cross_of_isometricOn
     (p : N) {κ s R : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s) (hsR : s ≤ R)
     (hball : riemannianBallOf h p R ⊆ Φ.source)
     (hsec : ∀ q ∈ riemannianBallOf h p R, SectionalBoundedBelowAt h q (-κ)) :
-    ballVolume h p R * ENNReal.ofReal (modelVolume (-κ) 3 s) ≤
-      ENNReal.ofReal (modelVolume (-κ) 3 R) * ballVolume h p s := by
+    DifferentialGeometry.Geometry.Measure.ballVolume h p R * ENNReal.ofReal (modelVolume (-κ) 3 s) ≤
+      ENNReal.ofReal (modelVolume (-κ) 3 R) * DifferentialGeometry.Geometry.Measure.ballVolume h p s := by
   have hballs : riemannianBallOf h p s ⊆ Φ.source :=
     (riemannianBallOf_mono h p hsR).trans hball
   have himage := DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn h g Φ hball
@@ -341,13 +343,13 @@ theorem localBishopGromov_cross_of_isometricOn
   have : CompleteSpace M := hg.complete
   have : IsRiemannianManifold J M := ⟨fun _ _ => rfl⟩
   have : T2Space (TangentBundle J M) := inferInstance
-  have hEnorm : IsMetricNorm (I := J) g := isMetricNorm_of_riemannianBundle (I := J) g
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) g := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (I := J) g
   have hRicM : ∀ q ∈ riemannianBallOf g (Φ p) R, ∀ v : TangentSpace J q,
       ((((Module.finrank ℝ F - 1 : ℕ) : ℝ) * (-κ)) * g.inner q v v) ≤
         ricciTensor g q v v := fun q hq v =>
     ricci_lower_of_sectionalBoundedBelowAt g q (hsecM q hq) v
   have hcross :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.localBishopGromov_cross_of_distanceToBoundary
+    DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary.localBishopGromov_cross_of_distanceToBoundary
       (I := J) g hEnorm (Φ p) (K := -κ) (s := s) (R := R) (neg_nonpos.mpr hκ) hs hsR hRicM
   simpa only [← collapseBallVolume_eq_comparison g hEnorm, hdim] using hcross
 
@@ -385,24 +387,24 @@ theorem pieceInteriorMetric_inner (x : W.pieceInterior U) :
   exact localPullMetric_inner g Subtype.val (isLocalDiffeomorph_pieceInterior_val W U) x v w
 
 theorem pieceInteriorMetric_ball_and_volume (p : W.pieceInterior U) {r : ℝ}
-    (hU : riemannianBallOf g p r ⊆ U) (hr : ENNReal.ofReal r ≤ distanceToBoundary W g p) :
+    (hU : riemannianBallOf g p r ⊆ U) (hr : ENNReal.ofReal r ≤ Collapse.distanceToBoundary W g p) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior U)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior U)
     Subtype.val '' riemannianBallOf (pieceInteriorMetric W g U) p r = riemannianBallOf g p r ∧
-      ballVolume (pieceInteriorMetric W g U) p r = ballVolume g p r := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (pieceInteriorMetric W g U) p r = DifferentialGeometry.Geometry.Measure.ballVolume g p r := by
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (W.pieceInterior U) :=
     Manifold.interiorChartedSpace W.model ∞
   have : IsManifold (𝓡 3) ∞ (W.pieceInterior U) := Manifold.interiorIsManifold W.model ∞
   have : Nonempty (W.pieceInterior U) := ⟨p⟩
   have hι := isLocalDiffeomorph_pieceInterior_val W U
   let Ψ : PartialDiffeomorph (𝓡 3) W.model (W.pieceInterior U) W.Carrier ∞ :=
-    partialDiffeomorphOfInjOn Subtype.val ⊤ hι.contMDiff.contMDiffOn
+    Collapse.partialDiffeomorphOfInjOn Subtype.val ⊤ hι.contMDiff.contMDiffOn
       (isLocalDiffeomorph_comp hι (isLocalDiffeomorph_subtype_val (I := 𝓡 3) ⊤))
       Subtype.val_injective.injOn
   have hmetric := isometricOn_symm g (pieceInteriorMetric W g U) Ψ
     (fun z _ a b => pieceInteriorMetric_inner W g U z a b)
   have hball : riemannianBallOf g p r ⊆ Ψ.symm.source := fun y hy =>
-    ⟨⟨y, hU hy, riemannianBallOf_subset_interior W g hr hy⟩, trivial, rfl⟩
+    ⟨⟨y, hU hy, Collapse.riemannianBallOf_subset_interior W g hr hy⟩, trivial, rfl⟩
   have hp : Ψ.symm p = p := Ψ.left_inv' trivial
   have himage := DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn g (pieceInteriorMetric W g U) Ψ.symm
     hball (fun x hx v => (hmetric x (hball hx) v v).symm)
@@ -421,10 +423,10 @@ variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem localBishopGromov_cross_of_distanceToBoundary (p : W.Carrier) {κ s R : ℝ}
     (hκ : 0 ≤ κ) (hs : 0 < s) (hsR : s ≤ R)
-    (hdepth : ENNReal.ofReal R < distanceToBoundary W g p)
+    (hdepth : ENNReal.ofReal R < Collapse.distanceToBoundary W g p)
     (hsec : ∀ q ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g q (-κ)) :
-    ballVolume g p R * ENNReal.ofReal (modelVolume (-κ) 3 s) ≤
-      ENNReal.ofReal (modelVolume (-κ) 3 R) * ballVolume g p s := by
+    DifferentialGeometry.Geometry.Measure.ballVolume g p R * ENNReal.ofReal (modelVolume (-κ) 3 s) ≤
+      ENNReal.ofReal (modelVolume (-κ) 3 R) * DifferentialGeometry.Geometry.Measure.ballVolume g p s := by
   have hR : 0 < R := hs.trans_le hsR
   obtain ⟨ρ, hρ0, hRρ', hρd⟩ := ENNReal.lt_iff_exists_real_btwn.mp hdepth
   have hRρ : R < ρ := (ENNReal.ofReal_lt_ofReal_iff'.mp hRρ').1
@@ -432,7 +434,7 @@ theorem localBishopGromov_cross_of_distanceToBoundary (p : W.Carrier) {κ s R : 
   let U : TopologicalSpace.Opens W.Carrier :=
     ⟨riemannianBallOf g p ρ, isOpen_lt (continuous_riemannianEDist g p) continuous_const⟩
   have hUint : (U : Set W.Carrier) ⊆ W.model.interior W.Carrier :=
-    riemannianBallOf_subset_interior W g hρd.le
+    Collapse.riemannianBallOf_subset_interior W g hρd.le
   have hpU : p ∈ U := by
     change riemannianEDistOf g p p < ENNReal.ofReal ρ
     rw [riemannianEDistOf_self]
@@ -444,7 +446,7 @@ theorem localBishopGromov_cross_of_distanceToBoundary (p : W.Carrier) {κ s R : 
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) U := Manifold.interiorChartedSpace W.model ∞
   have : IsManifold (𝓡 3) ∞ U := Manifold.interiorIsManifold W.model ∞
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen W.model U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen W.model U.isOpen)
   have : ConnectedSpace U :=
     isConnected_iff_connectedSpace.mp (isPathConnected_riemannianBallOf g p hρ).isConnected
   have : Nonempty U := ⟨⟨p, hpU⟩⟩
@@ -464,7 +466,7 @@ theorem localBishopGromov_cross_of_distanceToBoundary (p : W.Carrier) {κ s R : 
   have hF : IsLocalDiffeomorph (𝓡 3) W.model ∞ (fun x : O' => (x : U).val) :=
     isLocalDiffeomorph_comp hι (isLocalDiffeomorph_subtype_val (I := 𝓡 3) O')
   let Ψ : PartialDiffeomorph (𝓡 3) W.model U W.Carrier ∞ :=
-    partialDiffeomorphOfInjOn Subtype.val O' hι.contMDiff.contMDiffOn hF
+    Collapse.partialDiffeomorphOfInjOn Subtype.val O' hι.contMDiff.contMDiffOn hF
       Subtype.val_injective.injOn
   have hmetric := isometricOn_symm g g' Ψ (fun z hz a b => by
     rw [hg'O z hz]
@@ -479,19 +481,19 @@ theorem localBishopGromov_cross_of_distanceToBoundary (p : W.Carrier) {κ s R : 
 
 theorem modelVolume_cross_of_sectional_three_interior_buffer (p : W.Carrier) {κ s R : ℝ}
     (hκ : 0 ≤ κ) (hs : 0 < s) (hsR : s ≤ R)
-    (hdepth : ENNReal.ofReal (3 * R) < distanceToBoundary W g p)
+    (hdepth : ENNReal.ofReal (3 * R) < Collapse.distanceToBoundary W g p)
     (hsec : ∀ q ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g q (-κ)) :
-    ballVolume g p R * ENNReal.ofReal (modelVolume (-κ) 3 s) ≤
-      ENNReal.ofReal (modelVolume (-κ) 3 R) * ballVolume g p s :=
+    DifferentialGeometry.Geometry.Measure.ballVolume g p R * ENNReal.ofReal (modelVolume (-κ) 3 s) ≤
+      ENNReal.ofReal (modelVolume (-κ) 3 R) * DifferentialGeometry.Geometry.Measure.ballVolume g p s :=
   localBishopGromov_cross_of_distanceToBoundary W g p hκ hs hsR
     ((ENNReal.ofReal_le_ofReal (by linarith)).trans_lt hdepth) hsec
 
 theorem localBishopGromov_real_cross_of_distanceToBoundary (p : W.Carrier) {κ s R : ℝ}
     (hκ : 0 ≤ κ) (hs : 0 < s) (hsR : s ≤ R)
-    (hdepth : ENNReal.ofReal R < distanceToBoundary W g p)
+    (hdepth : ENNReal.ofReal R < Collapse.distanceToBoundary W g p)
     (hsec : ∀ q ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g q (-κ)) :
-    (ballVolume g p R).toReal * modelVolume (-κ) 3 s ≤
-      modelVolume (-κ) 3 R * (ballVolume g p s).toReal := by
+    (DifferentialGeometry.Geometry.Measure.ballVolume g p R).toReal * modelVolume (-κ) 3 s ≤
+      modelVolume (-κ) 3 R * (DifferentialGeometry.Geometry.Measure.ballVolume g p s).toReal := by
   have hm (r : ℝ) (hr : 0 < r) : 0 < modelVolume (-κ) 3 r :=
     modelVolume_pos (by norm_num) hr
       ⟨hr.le, fun hpos => (not_lt_of_ge (neg_nonpos.mpr hκ) hpos).elim⟩
@@ -504,14 +506,14 @@ theorem localBishopGromov_real_cross_of_distanceToBoundary (p : W.Carrier) {κ s
 
 theorem localBishopGromov_relative_ratios_of_distanceToBoundary (p : W.Carrier) {κ s R : ℝ}
     (hκ : 0 ≤ κ) (hs : 0 < s) (hsR : s ≤ R)
-    (hdepth : ENNReal.ofReal R < distanceToBoundary W g p)
+    (hdepth : ENNReal.ofReal R < Collapse.distanceToBoundary W g p)
     (hsec : ∀ q ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g q (-κ)) :
-    0 < (ballVolume g p s).toReal ∧ 0 < (ballVolume g p R).toReal ∧
-      ballVolume g p s < ⊤ ∧ ballVolume g p R < ⊤ ∧
-      (ballVolume g p R).toReal / (ballVolume g p s).toReal ≤
+    0 < (DifferentialGeometry.Geometry.Measure.ballVolume g p s).toReal ∧ 0 < (DifferentialGeometry.Geometry.Measure.ballVolume g p R).toReal ∧
+      DifferentialGeometry.Geometry.Measure.ballVolume g p s < ⊤ ∧ DifferentialGeometry.Geometry.Measure.ballVolume g p R < ⊤ ∧
+      (DifferentialGeometry.Geometry.Measure.ballVolume g p R).toReal / (DifferentialGeometry.Geometry.Measure.ballVolume g p s).toReal ≤
         modelVolume (-κ) 3 R / modelVolume (-κ) 3 s ∧
       modelVolume (-κ) 3 s / modelVolume (-κ) 3 R ≤
-        (ballVolume g p s).toReal / (ballVolume g p R).toReal := by
+        (DifferentialGeometry.Geometry.Measure.ballVolume g p s).toReal / (DifferentialGeometry.Geometry.Measure.ballVolume g p R).toReal := by
   have hsfin := ballVolume_lt_top_of_compactSpace g p s
   have hRfin := ballVolume_lt_top_of_compactSpace g p R
   have hsreal := ENNReal.toReal_pos (ballVolume_pos_of_pos g p hs).ne' hsfin.ne
@@ -533,30 +535,30 @@ variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem volume_upper_at_modified_scale_of_distanceToBoundary (p : W.Carrier) {w r ρ : ℝ}
     (hw : 0 < w) (hr : 0 < r) (hρ : 0 < ρ) (hrρ : r ≤ 2 * ρ)
-    (hdepth : ENNReal.ofReal (2 * ρ) < distanceToBoundary W g p)
-    (hvol : ballVolume g p r = ENNReal.ofReal (w * r ^ 3))
+    (hdepth : ENNReal.ofReal (2 * ρ) < Collapse.distanceToBoundary W g p)
+    (hvol : DifferentialGeometry.Geometry.Measure.ballVolume g p r = ENNReal.ofReal (w * r ^ 3))
     (hsec : ∀ q ∈ riemannianBallOf g p (2 * ρ),
       SectionalBoundedBelowAt g q (-((2 * ρ) ^ 2)⁻¹)) :
-    (ballVolume g p (2 * ρ)).toReal / (2 * ρ) ^ 3 ≤
+    (DifferentialGeometry.Geometry.Measure.ballVolume g p (2 * ρ)).toReal / (2 * ρ) ^ 3 ≤
       (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w := by
   have hcross := localBishopGromov_real_cross_of_distanceToBoundary W g p
     (inv_nonneg.mpr (sq_nonneg _)) hr hrρ hdepth hsec
-  have hvol' : (ballVolume g p r).toReal = w * r ^ 3 := by
+  have hvol' : (DifferentialGeometry.Geometry.Measure.ballVolume g p r).toReal = w * r ^ 3 := by
     rw [hvol, ENNReal.toReal_ofReal (mul_pos hw (pow_pos hr 3)).le]
   have hbound := volume_upper_at_modified_scale (n := 3) (by norm_num)
-    (vol := fun r => (ballVolume g p r).toReal) (fun _ => ENNReal.toReal_nonneg)
+    (vol := fun r => (DifferentialGeometry.Geometry.Measure.ballVolume g p r).toReal) (fun _ => ENNReal.toReal_nonneg)
     hr hρ hvol' hcross
   rw [sectionalThree_model_hyperbolic_integral] at hbound
   convert hbound using 1
-  field_simp [(euclideanUnitBallVolume_pos 3).ne']
+  field_simp [(Volume.Model.euclideanUnitBallVolume_pos 3).ne']
 
 theorem scaled_volume_upper_at_modified_scale_of_distanceToBoundary (p : W.Carrier)
     {w r ρ : ℝ} (hw : 0 < w) (hr : 0 < r) (hρ : 0 < ρ) (hrρ : r ≤ 2 * ρ)
-    (hdepth : ENNReal.ofReal (2 * ρ) < distanceToBoundary W g p)
-    (hvol : ballVolume g p r = ENNReal.ofReal (w * r ^ 3))
+    (hdepth : ENNReal.ofReal (2 * ρ) < Collapse.distanceToBoundary W g p)
+    (hvol : DifferentialGeometry.Geometry.Measure.ballVolume g p r = ENNReal.ofReal (w * r ^ 3))
     (hsec : ∀ q ∈ riemannianBallOf g p (2 * ρ),
       SectionalBoundedBelowAt g q (-((2 * ρ) ^ 2)⁻¹)) :
-    (ballVolume (scaleMetric (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g) p 2).toReal ≤
+    (DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g) p 2).toReal ≤
       8 * (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w := by
   have hbound := volume_upper_at_modified_scale_of_distanceToBoundary W g p hw hr hρ hrρ hdepth
     hvol hsec
@@ -568,70 +570,70 @@ theorem scaled_volume_upper_at_modified_scale_of_distanceToBoundary (p : W.Carri
 
 theorem volume_lower_at_modified_scale_of_distanceToBoundary (p : W.Carrier) {w u ρ : ℝ}
     (hw : 0 < w) (hu : 0 < u) (hρ : 0 < ρ) (hρu : ρ ≤ 2 * u)
-    (hdepth : ENNReal.ofReal u < distanceToBoundary W g p)
-    (hvol : ballVolume g p u = ENNReal.ofReal (w * u ^ 3))
+    (hdepth : ENNReal.ofReal u < Collapse.distanceToBoundary W g p)
+    (hvol : DifferentialGeometry.Geometry.Measure.ballVolume g p u = ENNReal.ofReal (w * u ^ 3))
     (hsec : ∀ q ∈ riemannianBallOf g p u, SectionalBoundedBelowAt g q (-(u ^ 2)⁻¹)) :
     0 < w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
-      w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by
+      w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g p ρ).toReal / ρ ^ 3 := by
   have hcross := localBishopGromov_real_cross_of_distanceToBoundary W g p
     (inv_nonneg.mpr (sq_nonneg _)) (half_pos hρ) (by linarith) hdepth hsec
   have hmono : ∀ {r r' : ℝ}, 0 < r → r ≤ r' →
-      (ballVolume g p r).toReal ≤ (ballVolume g p r').toReal := by
+      (DifferentialGeometry.Geometry.Measure.ballVolume g p r).toReal ≤ (DifferentialGeometry.Geometry.Measure.ballVolume g p r').toReal := by
     intro r r' hr hrr'
     exact ENNReal.toReal_mono (ballVolume_lt_top_of_compactSpace g p r').ne
       (ballVolume_mono g p hrr')
-  have hvol' : (ballVolume g p u).toReal = w * u ^ 3 := by
+  have hvol' : (DifferentialGeometry.Geometry.Measure.ballVolume g p u).toReal = w * u ^ 3 := by
     rw [hvol, ENNReal.toReal_ofReal (mul_pos hw (pow_pos hu 3)).le]
   have hbound := volume_lower_at_modified_scale (n := 3) (by norm_num)
-    (vol := fun r => (ballVolume g p r).toReal) hmono
+    (vol := fun r => (DifferentialGeometry.Geometry.Measure.ballVolume g p r).toReal) hmono
     (fun _ => ENNReal.toReal_nonneg) hu hρ hvol' hcross
   have hI := sectionalThree_hyperbolic_integral_pos
   have hV := sectionalThree_model_hyperbolic_integral 1
   rw [hV] at hbound
   refine ⟨div_pos hw (mul_pos (by norm_num) hI), ?_⟩
   convert hbound using 1
-  field_simp [hI.ne', (euclideanUnitBallVolume_pos 3).ne']
+  field_simp [hI.ne', (Volume.Model.euclideanUnitBallVolume_pos 3).ne']
   norm_num
 
 end Consumers
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 
 section BishopGromovBoundaryBufferApplications
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology
 open DifferentialGeometry.Topology
 open scoped ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 
 universe u
 
 theorem localBishopGromov_at_curvatureScale_of_distanceToBoundary (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (p : W.Carrier)
-    (hfin : curvatureRadius g p ≠ ⊤)
-    (hdepth : curvatureRadius g p < distanceToBoundary W g p) {s : ℝ} (hs : 0 < s)
-    (hsR : s ≤ (curvatureRadius g p).toReal) :
-    0 < (ballVolume g p s).toReal ∧ 0 < (ballVolume g p (curvatureRadius g p).toReal).toReal ∧
-      ballVolume g p s < ⊤ ∧ ballVolume g p (curvatureRadius g p).toReal < ⊤ ∧
-      (ballVolume g p (curvatureRadius g p).toReal).toReal / (ballVolume g p s).toReal ≤
-        modelVolume (-(((curvatureRadius g p).toReal) ^ 2)⁻¹) 3 (curvatureRadius g p).toReal /
-          modelVolume (-(((curvatureRadius g p).toReal) ^ 2)⁻¹) 3 s ∧
-      modelVolume (-(((curvatureRadius g p).toReal) ^ 2)⁻¹) 3 s /
-          modelVolume (-(((curvatureRadius g p).toReal) ^ 2)⁻¹) 3 (curvatureRadius g p).toReal ≤
-        (ballVolume g p s).toReal / (ballVolume g p (curvatureRadius g p).toReal).toReal := by
-  have hdepth' : ENNReal.ofReal (curvatureRadius g p).toReal < distanceToBoundary W g p := by
+    (hfin : CurvatureRadius.curvatureRadius g p ≠ ⊤)
+    (hdepth : CurvatureRadius.curvatureRadius g p < distanceToBoundary W g p) {s : ℝ} (hs : 0 < s)
+    (hsR : s ≤ (CurvatureRadius.curvatureRadius g p).toReal) :
+    0 < (DifferentialGeometry.Geometry.Measure.ballVolume g p s).toReal ∧ 0 < (DifferentialGeometry.Geometry.Measure.ballVolume g p (CurvatureRadius.curvatureRadius g p).toReal).toReal ∧
+      DifferentialGeometry.Geometry.Measure.ballVolume g p s < ⊤ ∧ DifferentialGeometry.Geometry.Measure.ballVolume g p (CurvatureRadius.curvatureRadius g p).toReal < ⊤ ∧
+      (DifferentialGeometry.Geometry.Measure.ballVolume g p (CurvatureRadius.curvatureRadius g p).toReal).toReal / (DifferentialGeometry.Geometry.Measure.ballVolume g p s).toReal ≤
+        modelVolume (-(((CurvatureRadius.curvatureRadius g p).toReal) ^ 2)⁻¹) 3 (CurvatureRadius.curvatureRadius g p).toReal /
+          modelVolume (-(((CurvatureRadius.curvatureRadius g p).toReal) ^ 2)⁻¹) 3 s ∧
+      modelVolume (-(((CurvatureRadius.curvatureRadius g p).toReal) ^ 2)⁻¹) 3 s /
+          modelVolume (-(((CurvatureRadius.curvatureRadius g p).toReal) ^ 2)⁻¹) 3 (CurvatureRadius.curvatureRadius g p).toReal ≤
+        (DifferentialGeometry.Geometry.Measure.ballVolume g p s).toReal / (DifferentialGeometry.Geometry.Measure.ballVolume g p (CurvatureRadius.curvatureRadius g p).toReal).toReal := by
+  have hdepth' : ENNReal.ofReal (CurvatureRadius.curvatureRadius g p).toReal < distanceToBoundary W g p := by
     rwa [ENNReal.ofReal_toReal hfin]
   exact localBishopGromov_relative_ratios_of_distanceToBoundary W g p
     (inv_nonneg.mpr (sq_nonneg _)) hs hsR hdepth'
-    (sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin)
+    (CurvatureRadius.sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 
 namespace DifferentialGeometry.RicciFlow.LongTime.LateCutFamily
 

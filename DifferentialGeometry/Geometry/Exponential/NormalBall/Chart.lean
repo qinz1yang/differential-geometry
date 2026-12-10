@@ -45,10 +45,10 @@ universe u uE uH
 open Bundle Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
+
+
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -57,7 +57,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-namespace NormalBallChart
+
 
 namespace OverlapOn
 
@@ -339,8 +339,8 @@ theorem sharp_norm_le (g : SmoothRiemannianMetric I M) {p : M}
   norm_num at hbound ⊢
   exact hbound
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space (TangentBundle I M)] in
 theorem abs_apply_le (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} {U : Set E}
@@ -413,10 +413,10 @@ omit [I.Boundaryless] [T2Space (TangentBundle I M)] in
 theorem koszul_vec_norm_le (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (h : c.MetricBounds g)
     {z : E} (hz : z ∈ Metric.ball (0 : E) h.radius) (v w : E) :
-    ‖MetricKoszul.koszulVec (h.equiv.coercive g hz)
+    ‖Geodesic.Equation.koszulVec (h.equiv.coercive g hz)
         (fderiv Real (c.metric g) z) v w‖ ≤
       3 * h.C 1 * ‖v‖ * ‖w‖ := by
-  have hraw := MetricKoszul.koszul_vec_norm_le
+  have hraw := Geodesic.Equation.koszul_vec_norm_le
     (h.equiv.coercive g hz)
     (c := (1 / 2 : Real)) (by norm_num)
     (fun u ↦ by
@@ -440,13 +440,13 @@ theorem koszul_vec_pair_le (g : SmoothRiemannianMetric I M) {p : M}
           fderiv Real (c.metric g) y) u v w‖ ≤
         (h.C 2 * ‖z - y‖) * ‖u‖ * ‖v‖ * ‖w‖)
     (v w : E) :
-    ‖MetricKoszul.koszulVec (h.equiv.coercive g hz)
+    ‖Geodesic.Equation.koszulVec (h.equiv.coercive g hz)
           (fderiv Real (c.metric g) z) v w -
-        MetricKoszul.koszulVec (h.equiv.coercive g hy)
+        Geodesic.Equation.koszulVec (h.equiv.coercive g hy)
           (fderiv Real (c.metric g) y) v w‖ ≤
       (6 * (h.C 1) ^ 2 + 3 * h.C 2) *
         ‖z - y‖ * ‖v‖ * ‖w‖ := by
-  have hraw := MetricKoszul.koszul_vec_sub_le
+  have hraw := Geodesic.Equation.koszul_vec_sub_le
     (h.equiv.coercive g hz) (h.equiv.coercive g hy)
     (cB := (1 / 2 : Real)) (cC := (1 / 2 : Real))
     (by norm_num) (by norm_num)
@@ -461,9 +461,9 @@ theorem koszul_vec_pair_le (g : SmoothRiemannianMetric I M) {p : M}
   norm_num at hraw
   have hC1 : 0 ≤ h.C 1 := h.C_nonneg 1
   calc
-    ‖MetricKoszul.koszulVec (h.equiv.coercive g hz)
+    ‖Geodesic.Equation.koszulVec (h.equiv.coercive g hz)
           (fderiv Real (c.metric g) z) v w -
-        MetricKoszul.koszulVec (h.equiv.coercive g hy)
+        Geodesic.Equation.koszulVec (h.equiv.coercive g hy)
           (fderiv Real (c.metric g) y) v w‖
         ≤ 2 * ((3 / 2 : Real) * (h.C 2 * ‖z - y‖) * ‖v‖ * ‖w‖) +
           2 * (‖c.metric g y - c.metric g z‖ *
@@ -601,9 +601,9 @@ theorem koszul_vec_lip_on (g : SmoothRiemannianMetric I M) {p : M}
     (hrChart : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) c.radius)
     {z y : E} (hz : z ∈ Metric.ball (0 : E) r)
     (hy : y ∈ Metric.ball (0 : E) r) (v w : E) :
-    ‖MetricKoszul.koszulVec (h.equiv.coercive g (hr hz))
+    ‖Geodesic.Equation.koszulVec (h.equiv.coercive g (hr hz))
           (fderiv Real (c.metric g) z) v w -
-        MetricKoszul.koszulVec (h.equiv.coercive g (hr hy))
+        Geodesic.Equation.koszulVec (h.equiv.coercive g (hr hy))
           (fderiv Real (c.metric g) y) v w‖ ≤
       (6 * (h.C 1) ^ 2 + 3 * h.C 2) *
         ‖z - y‖ * ‖v‖ * ‖w‖ := by
@@ -627,9 +627,9 @@ theorem koszul_accel_lip_on (g : SmoothRiemannianMetric I M) {p : M}
     (hz : z.1 ∈ Metric.ball (0 : E) r)
     (hy : y.1 ∈ Metric.ball (0 : E) r)
     (hzv : ‖z.2‖ ≤ R) (hyv : ‖y.2‖ ≤ R) :
-    ‖MetricKoszul.koszulVec (h.equiv.coercive g (hr hz))
+    ‖Geodesic.Equation.koszulVec (h.equiv.coercive g (hr hz))
           (fderiv Real (c.metric g) z.1) z.2 z.2 -
-        MetricKoszul.koszulVec (h.equiv.coercive g (hr hy))
+        Geodesic.Equation.koszulVec (h.equiv.coercive g (hr hy))
           (fderiv Real (c.metric g) y.1) y.2 y.2‖ ≤
       ((6 * (h.C 1) ^ 2 + 3 * h.C 2) * R ^ 2 +
           6 * h.C 1 * R) * ‖z - y‖ := by
@@ -644,8 +644,8 @@ theorem koszul_accel_lip_on (g : SmoothRiemannianMetric I M) {p : M}
     (fun z hz => h.deriv 2 z (hr hz)) hR hz hy hzv hyv
 
 end MetricBounds
-end NormalBallChart
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart

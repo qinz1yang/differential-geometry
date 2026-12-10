@@ -24,7 +24,7 @@ noncomputable section
 open Set Manifold Bundle
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section SliceDefs
 
@@ -67,7 +67,7 @@ theorem of_le {k' : WithTop ℕ∞} (hS : IsEmbeddedSliceOfOrder I k d S) (h : k
     IsEmbeddedSliceOfOrder I k' d S := by
   intro x hx
   obtain ⟨c, A, hA, hxc, hdim, himage⟩ := hS x hx
-  exact ⟨DifferentialGeometry.PartialDiffeomorph.ofLE c h, A, hA, hxc, hdim, himage⟩
+  exact ⟨DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE c h, A, hA, hxc, hdim, himage⟩
 
 theorem of_isEmbeddedSlice {k : ℕ∞} (hS : IsEmbeddedSlice I d S) :
     IsEmbeddedSliceOfOrder I (k : WithTop ℕ∞) d S :=
@@ -173,8 +173,8 @@ theorem singleton {k : ℕ∞} (x : M) : IsEmbeddedSliceOfOrder I (k : WithTop �
   have hyx : y = x := hy
   subst y
   let c : PartialDiffeomorph I 𝓘(ℝ, E) M E (k : WithTop ℕ∞) :=
-    DifferentialGeometry.PartialDiffeomorph.ofLE
-      (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ x) (by exact_mod_cast le_top)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ x) (by exact_mod_cast le_top)
   let A := AffineSubspace.mk' (c x) (⊥ : Submodule ℝ E)
   have hx : x ∈ c.source := mem_extChartAt_source x
   refine ⟨c, A, ?_, hx, ?_, ?_⟩
@@ -191,8 +191,8 @@ theorem of_isOpen [FiniteDimensional ℝ E] {k : ℕ∞} (hS : IsOpen S) :
     IsEmbeddedSliceOfOrder I (k : WithTop ℕ∞) (Module.finrank ℝ E) S := by
   intro x hx
   let c : PartialDiffeomorph I 𝓘(ℝ, E) M E (k : WithTop ℕ∞) :=
-    DifferentialGeometry.PartialDiffeomorph.ofLE
-      (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ x) (by exact_mod_cast le_top)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ x) (by exact_mod_cast le_top)
   refine ⟨restrictChart c S, ⊤, inferInstance, ⟨mem_extChartAt_source x, ?_⟩, ?_, ?_⟩
   · rwa [hS.interior_eq]
   · rw [AffineSubspace.direction_top, finrank_top]
@@ -321,7 +321,7 @@ theorem IsTotallyGeodesicFinite.of_isOpen [T2Space M] {r : ℕ∞} (hr : 1 ≤ r
 
 end TotallyGeodesic
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 
 noncomputable section
@@ -329,7 +329,7 @@ noncomputable section
 open Set Manifold Bundle
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -364,4 +364,4 @@ theorem isEmbeddedSliceOfOrder_affineSubspace_of_smooth {k : ℕ∞} (A : Affine
   IsEmbeddedSliceOfOrder.of_isEmbeddedSlice
     (isEmbeddedSliceOfOrder_top_iff.1 (IsEmbeddedSliceOfOrder.of_affineSubspace A))
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

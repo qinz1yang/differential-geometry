@@ -41,18 +41,18 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M]
 
-structure MinimizingArm (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M) (x : M) where
+structure MinimizingArm (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) (x : M) where
   length : ℝ
   length_pos : 0 < length
   point : ℝ → M
   start : point 0 = x
   minimizing : ∀ s ∈ Set.Icc 0 length, ∀ t ∈ Set.Icc 0 length,
-    Geometry.Metric.metricDistance g (point s) (point t) = |s - t|
+    DifferentialGeometry.Geometry.Neck.metricDistance g (point s) (point t) = |s - t|
 
 end DifferentialGeometry.Topology.ThreeManifold

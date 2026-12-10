@@ -503,7 +503,7 @@ private theorem exists_signed_extension (f : Torus × EuclideanHalfSpace 1 → T
       (∀ q, (q, (0 : ℝ)) ∈ N) ∧ ContMDiffOn signedCollarModel signedCollarModel ∞ G N ∧
       ∀ y ∈ N, 0 ≤ y.2 → toHalf y ∈ Wf ∧ G y = f (toHalf y) := by
   obtain ⟨w, hw, hwW⟩ :=
-    DifferentialGeometry.Topology.Collar.exists_pos_forall_mem_of_compact_zeroSection hWf
+    DifferentialGeometry.Topology.Manifold.exists_pos_forall_mem_of_compact_zeroSection hWf
       (fun q => by rw [← halfZero_eq_zero]; exact h0 q)
   set r := w / 2 with hr
   have hr0 : 0 < r := half_pos hw
@@ -607,7 +607,7 @@ theorem exists_torusCollar_straightening {C : CompactCarrier.{u}}
   let OX := c₀.source ∩ c₀ ⁻¹' O
   have hOX : IsOpen OX := c₀.contMDiffOn.continuousOn.isOpen_inter_preimage c₀.open_source hO
   obtain ⟨ε, hε, hεO⟩ :=
-    DifferentialGeometry.Topology.Collar.exists_pos_forall_mem_of_compact_zeroSection hOX
+    DifferentialGeometry.Topology.Manifold.exists_pos_forall_mem_of_compact_zeroSection hOX
       (fun q => by rw [← halfZero_eq_zero]; exact ⟨(hsrc q).1, hK ⟨q, rfl⟩⟩)
   obtain ⟨Ψ, Y, hY, hY0, hΨG, hΨ0, L, hL, hLO, hLfix⟩ :=
     exists_signed_straightening hN hN0 hG hN' hN'0 hG' hG0 hG'0 hnn hinv
@@ -643,7 +643,7 @@ theorem exists_torusCollar_straightening {C : CompactCarrier.{u}}
   have hWX : IsOpen WX :=
     c₀.open_source.inter ((hY.inter hN).preimage contMDiff_toSigned.continuous)
   obtain ⟨δ, hδ, hδW⟩ :=
-    DifferentialGeometry.Topology.Collar.exists_pos_forall_mem_of_compact_zeroSection hWX
+    DifferentialGeometry.Topology.Manifold.exists_pos_forall_mem_of_compact_zeroSection hWX
       (fun q => by
         rw [← halfZero_eq_zero]
         refine ⟨(hsrc q).1, ?_⟩

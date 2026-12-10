@@ -20,8 +20,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [LocallyCompactSpace M]
   [Nonempty M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem homogeneousMetric_complete (g : SmoothRiemannianMetric I M)
     (hg : HomogeneousMetric g) : RiemannianMetricComplete g := by
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M)
@@ -37,10 +37,10 @@ theorem homogeneousMetric_complete (g : SmoothRiemannianMetric I M)
   apply DifferentialGeometry.completeSpace_of_transitiveIsometries o
   intro x
   obtain ⟨f, hfo, hf⟩ := hg o x
-  have hmetric : Diffeomorph.pullbackMetricCross g f = g := by
+  have hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g f = g := by
     apply SmoothRiemannianMetric.ext_inner
     intro p v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact hf p v w
   refine ⟨{ toEquiv := f.toEquiv, isometry_toFun := ?_ }, hfo⟩
   intro p q

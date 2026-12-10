@@ -215,7 +215,7 @@ theorem morse_complete_square
     refine ⟨fun p q => ?_⟩
     simp only [B, LinearMap.compl₁₂_apply]
     exact hsym x (morseCons p.1 p.2) (morseCons q.1 q.2)
-  have hmain := DifferentialGeometry.Tensor.QuadraticForm.bilinForm_completeSquare B hBsym hBpiv
+  have hmain := DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.bilinForm_completeSquare B hBsym hBpiv
     (morseHead x) (morseTail x)
   have hleft : B (morseHead x, morseTail x) (morseHead x, morseTail x) = a x x x := by
     dsimp [B, LinearMap.compl₁₂_apply, morseConsLinear]

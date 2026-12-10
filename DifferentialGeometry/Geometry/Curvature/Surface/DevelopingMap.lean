@@ -9,6 +9,8 @@ public import DifferentialGeometry.Analysis.Calculus.UniformEllipticity
 public import DifferentialGeometry.Topology.UniformSpace.TranslationInvariant
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
+open DifferentialGeometry.Analysis
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -18,7 +20,7 @@ noncomputable section
 open Set Metric Function Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -522,4 +524,4 @@ theorem exists_developing_of_closed_connection (hE : Module.finrank ℝ E = 2)
 
 end Assembly
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

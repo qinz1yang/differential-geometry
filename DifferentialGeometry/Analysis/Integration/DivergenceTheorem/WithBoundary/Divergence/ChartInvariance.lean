@@ -17,17 +17,17 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix ENNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -54,7 +54,7 @@ theorem integral_localDivergenceWithin_eq_of_interior_overlap_support
   set U : Set M := (chartAt H α).source ∩ (chartAt H β).source with hU_def
   have hU_open : IsOpen U := IsOpen.inter (chartAt H α).open_source (chartAt H β).open_source
   have hU_meas : MeasurableSet U := hU_open.measurableSet
-  have htsa_support : ∀ x ∉ U, tangentSectionAction (I := I) X φ x = 0 := by
+  have htsa_support : ∀ x ∉ U, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x = 0 := by
     intro x hx
     have hxsupp : x ∉ tsupport φ := fun h => hx (hφ_support h)
     have hOpen_compl : IsOpen (tsupport φ)ᶜ := (isClosed_tsupport _).isOpen_compl
@@ -68,27 +68,27 @@ theorem integral_localDivergenceWithin_eq_of_interior_overlap_support
       rw [h_eq, mfderiv_const]; rfl
     change mfderiv I 𝓘(ℝ) φ x (X x) = 0
     rw [hmfderiv_zero]; rfl
-  have htsa_α : ∫ x, tangentSectionAction (I := I) X φ x
+  have htsa_α : ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
         ∂(chartLocalMeasure (I := I) g α) =
-      ∫ x in U, tangentSectionAction (I := I) X φ x
+      ∫ x in U, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
         ∂(chartLocalMeasure (I := I) g α) := by
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero htsa_support]
-  have htsa_β : ∫ x, tangentSectionAction (I := I) X φ x
+  have htsa_β : ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
         ∂(chartLocalMeasure (I := I) g β) =
-      ∫ x in U, tangentSectionAction (I := I) X φ x
+      ∫ x in U, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
         ∂(chartLocalMeasure (I := I) g β) := by
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero htsa_support]
   rw [htsa_α, htsa_β]
   have h_meas_eq : (chartLocalMeasure (I := I) g α).restrict U =
       (chartLocalMeasure (I := I) g β).restrict U :=
-    chartLocalMeasure_restrict_overlap_eq (I := I) g α β
-  rw [show ∫ x in U, tangentSectionAction (I := I) X φ x
+    Integration.Measure.Riemannian.chartLocalMeasure_restrict_overlap_eq (I := I) g α β
+  rw [show ∫ x in U, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
         ∂(chartLocalMeasure (I := I) g α) =
-        ∫ x, tangentSectionAction (I := I) X φ x
+        ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
           ∂((chartLocalMeasure (I := I) g α).restrict U) from rfl]
-  rw [show ∫ x in U, tangentSectionAction (I := I) X φ x
+  rw [show ∫ x in U, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
         ∂(chartLocalMeasure (I := I) g β) =
-        ∫ x, tangentSectionAction (I := I) X φ x
+        ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
           ∂((chartLocalMeasure (I := I) g β).restrict U) from rfl]
   rw [h_meas_eq]
 
@@ -111,15 +111,15 @@ private lemma chartLocalMeasure_open_pos_of_interior_mem
     exact h_subset hx₁_target_int
   have hind_meas : Measurable (V.indicator (fun _ : M => (1 : ℝ≥0∞))) :=
     (measurable_const).indicator hVmeas
-  have hlint := chartLocalMeasure_lintegral (I := I) g α hind_meas
+  have hlint := Integration.Measure.Riemannian.chartLocalMeasure_lintegral (I := I) g α hind_meas
   have hVvol : chartLocalMeasure (I := I) g α V =
       ∫⁻ x, V.indicator (fun _ => (1 : ℝ≥0∞)) x ∂ chartLocalMeasure (I := I) g α := by
     rw [lintegral_indicator hVmeas, setLIntegral_const, one_mul]
   rw [hVvol, hlint]
   set T : Set E := (extChartAt I α).target with hT_def
-  have hT_meas : MeasurableSet T := measurableSet_extChartAt_target (I := I) α
+  have hT_meas : MeasurableSet T := Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α
   have hVsub' : V ⊆ (extChartAt I α).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hVsub
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hVsub
   have hV_nhds : V ∈ 𝓝 x₁ := hVopen.mem_nhds hx₁V
   have hx₁source : x₁ ∈ (extChartAt I α).source := hVsub' hx₁V
   have hImageNhd : (extChartAt I α) '' V ∈ 𝓝 ((extChartAt I α) x₁) :=
@@ -143,7 +143,7 @@ private lemma chartLocalMeasure_open_pos_of_interior_mem
       rw [← hxy]; exact (extChartAt I α).left_inv hxsrc
     rw [hleft]
     have hxbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-      rw [trivializationAt_baseSet_eq_chartAt_source]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
       exact hVsub hxV
     exact chartDensity_pos (I := I) g α hxbase
   have hind_on_W : ∀ y ∈ W,
@@ -179,12 +179,12 @@ private lemma chartLocalMeasure_open_pos_of_interior_mem
     have hcontOn : ContinuousOn
         (fun y : E => chartDensity g α ((extChartAt I α).symm y))
         (extChartAt I α).target := by
-      refine (chartDensity_continuousOn (I := I) g α).comp
+      refine (Integration.Measure.Riemannian.chartDensity_continuousOn (I := I) g α).comp
         (continuousOn_extChartAt_symm (I := I) α) ?_
       intro y hy
       have : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
         (extChartAt I α).map_target hy
-      rw [extChartAt_source_eq_chartAt_source (I := I)] at this
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)] at this
       exact this
     exact hcontOn.aemeasurable hT_meas
   have haem_density_W : AEMeasurable
@@ -252,9 +252,9 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
     intro x' hx'; exact hx'.1.2
   have hΔ_contOn : ContinuousOn Δ U := hα_contOn.sub hβ_contOn
   obtain ⟨V, hVopen, hxV, hVU, hΔ_pos⟩ :=
-    exists_open_neighborhood_gt_half (M := M) hUopen hΔ_contOn hxU hΔpos
+    Local.exists_open_neighborhood_gt_half (M := M) hUopen hΔ_contOn hxU hΔpos
   obtain ⟨φ, hφ_smooth, hφ_compactSupport, hφ_support, hφ_nonneg, hφx_pos⟩ :=
-    exists_smooth_bump_in_open (I := I) hVopen hxV
+    Local.exists_smooth_bump_in_open (I := I) hVopen hxV
   have hsupp_overlap : tsupport φ ⊆
       (chartAt H α).source ∩ (chartAt H β).source := by
     intro y hy
@@ -264,7 +264,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
     exact (hVU (hφ_support hy)).2
   have hint_eq := integral_localDivergenceWithin_eq_of_interior_overlap_support
     (I := I) g α β X hφ_smooth hφ_compactSupport hsupp_overlap hsupp_int
-  have hrestrict_eq := chartLocalMeasure_restrict_overlap_eq (I := I) g α β
+  have hrestrict_eq := Integration.Measure.Riemannian.chartLocalMeasure_restrict_overlap_eq (I := I) g α β
   set Uoverlap : Set M := (chartAt H α).source ∩ (chartAt H β).source
     with hUoverlap_def
   have hsupp_in_overlap : tsupport φ ⊆ Uoverlap := hsupp_overlap
@@ -336,7 +336,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
       exact hy (by rw [this, mul_zero])
     have hμ_support_bound : chartLocalMeasure (I := I) g α
           (tsupport (fun y => localDivergenceWithin (I := I) g α X y * φ y)) < ⊤ :=
-      chartLocalMeasure_compact_lt_top (I := I) g α h_compact_support hsupp_α'
+      Integration.Measure.Riemannian.chartLocalMeasure_compact_lt_top (I := I) g α h_compact_support hsupp_α'
     obtain ⟨C, hC⟩ : ∃ C, ∀ y, ‖localDivergenceWithin (I := I) g α X y * φ y‖ ≤ C :=
       h_compact_support.exists_bound_of_continuous h_cont_total
     refine ⟨h_cont_total.aestronglyMeasurable, ?_⟩
@@ -403,7 +403,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
       exact hy (by rw [this, mul_zero])
     have hμ_support_bound : chartLocalMeasure (I := I) g α
           (tsupport (fun y => localDivergenceWithin (I := I) g β X y * φ y)) < ⊤ :=
-      chartLocalMeasure_compact_lt_top (I := I) g α h_compact_support hsupp_α'
+      Integration.Measure.Riemannian.chartLocalMeasure_compact_lt_top (I := I) g α h_compact_support hsupp_α'
     obtain ⟨C, hC⟩ : ∃ C, ∀ y, ‖localDivergenceWithin (I := I) g β X y * φ y‖ ≤ C :=
       h_compact_support.exists_bound_of_continuous h_cont_total
     refine ⟨h_cont_total.aestronglyMeasurable, ?_⟩
@@ -450,7 +450,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
     have hφx_half_pos : 0 < φ x / 2 := by linarith
     obtain ⟨V₀, hV₀_open, hxV₀, hV₀_sub_V, hφ_pos_V₀⟩ :
         ∃ V₀ : Set M, IsOpen V₀ ∧ x ∈ V₀ ∧ V₀ ⊆ V ∧ ∀ y ∈ V₀, φ x / 2 < φ y :=
-      exists_open_neighborhood_gt_half (M := M) hVopen hφ_smooth.continuous.continuousOn
+      Local.exists_open_neighborhood_gt_half (M := M) hVopen hφ_smooth.continuous.continuousOn
         hxV hφx_pos
     have hV₀_sub_α : V₀ ⊆ (chartAt H α).source := hV₀_sub_V.trans hV_sub_α
     have hV₀_int : x ∈ V₀ := hxV₀
@@ -474,7 +474,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
     have hμ_V₁_lt_top : chartLocalMeasure (I := I) g α V₁ < ⊤ := by
       apply lt_of_le_of_lt (measure_mono hV₁_sub_K)
       have hK_chart_α : K ⊆ (chartAt H α).source := hK_sub_V₀.trans hV₀_sub_α
-      exact chartLocalMeasure_compact_lt_top (I := I) g α hK_compact hK_chart_α
+      exact Integration.Measure.Riemannian.chartLocalMeasure_compact_lt_top (I := I) g α hK_compact hK_chart_α
     have hΔ_int : Integrable (fun y => Δ y * φ y) (chartLocalMeasure (I := I) g α) := by
       have hexpand : (fun y => Δ y * φ y) =
           fun y => localDivergenceWithin (I := I) g α X y * φ y -
@@ -575,7 +575,7 @@ theorem localDivergenceWithin_chart_invariance
   exact hy.1 (sub_eq_zero.mpr (localDivergenceWithin_chart_invariance_of_isInteriorPoint g alpha beta X
     hy.2.1 hy.2.2 hyint))
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence

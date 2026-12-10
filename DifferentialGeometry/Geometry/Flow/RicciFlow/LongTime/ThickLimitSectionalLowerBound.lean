@@ -9,19 +9,19 @@ public section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem slice_inFixedHamiltonIveyRegion {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem slice_inFixedHamiltonIveyRegion {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) :
     InFixedHamiltonIveyRegion s.metric (H.pinchingShift + s.time) y := by
-  have key : ∀ (Y : OrientedThreeStage.{u}) (hY : postStage F.observation s.time = Y)
+  have key : ∀ (Y : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (hY : postStage F.observation s.time = Y)
       (m : Y.Metric), HEq (postMetric F.observation s.time) m → ∀ z : Y.Carrier,
       InFixedHamiltonIveyRegion m (H.pinchingShift + s.time) z := by
     intro Y hY m hm z
@@ -32,7 +32,7 @@ theorem slice_inFixedHamiltonIveyRegion {P : OrientedThreeStage.{u}} {g : P.Metr
   exact key s.stage (postStage_regularSlice F.observation s) s.metric
     (postMetric_regularSlice F.observation s) y
 
-theorem sec_lower_of_normScalar_le {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem sec_lower_of_normScalar_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) {K : ℝ}
     (hK : metricScalarAt s.normalizedMetric y ≤ K) :
@@ -72,7 +72,7 @@ theorem sec_lower_of_normScalar_le {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [heq] at this
   exact this
 
-theorem hcurv_of_scalar_upper {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hcurv_of_scalar_upper {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hscal : ∀ a v L : ℝ, 0 < a → 0 < v → 0 < L → ∃ K : ℝ,
       ∀ S : LatePointSequence F,

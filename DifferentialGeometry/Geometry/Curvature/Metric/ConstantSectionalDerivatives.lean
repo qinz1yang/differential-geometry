@@ -12,13 +12,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.Metric
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -48,7 +47,7 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem covStep_metricRm04_eval_eq_zero_of_constant_sectional
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (V : Fin 4 → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    covStep g 4 (metricRm04 g) x (Fin.cons (X x) (fun i => V i x)) = 0 := by
+    Convergence.CovariantDerivative.covStep g 4 (metricRm04 g) x (Fin.cons (X x) (fun i => V i x)) = 0 := by
   classical
   let b (i j : Fin 4) : M → ℝ := fun y => g.inner y (V i y) (V j y)
   let d (i : Fin 4) : TangentSpace I x :=
@@ -76,7 +75,7 @@ private theorem covStep_metricRm04_eval_eq_zero_of_constant_sectional
       mvfderiv_mul (hb 0 2) (hb 1 3)]
     simp only [sub_apply, add_apply, smul_apply, smul_eq_mul, hdb]
     ring
-  rw [covStep_eval_smooth_slots]
+  rw [Convergence.CovariantDerivative.covStep_eval_smooth_slots]
   simp_rw [metricRm04_eval_of_constant_sectional g κ hsec]
   change mvfderiv I (fun y => κ * (b 0 3 y * b 1 2 y - b 0 2 y * b 1 3 y))
       x (X x) - _ = 0
@@ -85,7 +84,7 @@ private theorem covStep_metricRm04_eval_eq_zero_of_constant_sectional
   ring
 
 theorem covStep_metricRm04_eq_zero_of_constant_sectional :
-    covStep g 4 (metricRm04 g) = 0 := by
+    Convergence.CovariantDerivative.covStep g 4 (metricRm04 g) = 0 := by
   classical
   refine DFunLike.ext _ _ (fun x => ?_)
   refine tensor0SSpace_ext 5 x (fun slots => ?_)
@@ -104,26 +103,26 @@ theorem covStep_metricRm04_eq_zero_of_constant_sectional :
   exact hz
 
 theorem curvCovDeriv_succ_eq_zero_of_constant_sectional (k : ℕ) :
-    curvCovDeriv g (k + 1) = 0 := by
+    CurvatureOperator.Derivatives.curvCovDeriv g (k + 1) = 0 := by
   induction k with
   | zero =>
-      rw [curvCovDeriv_succ, curvStep_eq_covStep]
+      rw [CurvatureOperator.Derivatives.curvCovDeriv_succ, CurvatureOperator.Derivatives.curvStep_eq_covStep]
       exact covStep_metricRm04_eq_zero_of_constant_sectional g κ hsec
   | succ k ih =>
-      rw [curvCovDeriv_succ, ih, curvStep_eq_covStep, covStep_zero]
+      rw [CurvatureOperator.Derivatives.curvCovDeriv_succ, ih, CurvatureOperator.Derivatives.curvStep_eq_covStep, Convergence.CovariantDerivative.covStep_zero]
 
 theorem curvDerivNormSq_succ_eq_zero_of_constant_sectional (k : ℕ) (x : M) :
-    curvDerivNormSq (k + 1) g x = 0 := by
-  rw [curvDerivNormSq]
-  have hz : curvCovDeriv g (k + 1) x = 0 := by
+    CurvatureOperator.Derivatives.curvDerivNormSq (k + 1) g x = 0 := by
+  rw [CurvatureOperator.Derivatives.curvDerivNormSq]
+  have hz : CurvatureOperator.Derivatives.curvCovDeriv g (k + 1) x = 0 := by
     rw [curvCovDeriv_succ_eq_zero_of_constant_sectional g κ hsec k]
     rfl
   rw [hz]
-  exact (normSq0S_eq_zero_iff g x ((k + 1) + 4) 0).mpr rfl
+  exact (TensorInner.FiberMetric.normSq0S_eq_zero_iff g x ((k + 1) + 4) 0).mpr rfl
 
 theorem curvDerivNorm_succ_eq_zero_of_constant_sectional (k : ℕ) (x : M) :
-    curvDerivNorm (k + 1) g x = 0 := by
-  rw [curvDerivNorm, curvDerivNormSq_succ_eq_zero_of_constant_sectional g κ hsec,
+    CurvatureOperator.Derivatives.curvDerivNorm (k + 1) g x = 0 := by
+  rw [CurvatureOperator.Derivatives.curvDerivNorm, curvDerivNormSq_succ_eq_zero_of_constant_sectional g κ hsec,
     Real.sqrt_zero]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.Metric

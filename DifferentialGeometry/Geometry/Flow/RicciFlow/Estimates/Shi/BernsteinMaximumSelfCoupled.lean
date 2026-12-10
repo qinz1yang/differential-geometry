@@ -29,7 +29,7 @@ variable [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 
 structure ShiSelfCoupledCutoff
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T A B Dcoef : Real) (Theta : Real → M → Real) where
   chi : M → Real
   support : Set M
@@ -45,10 +45,10 @@ structure ShiSelfCoupledCutoff
           (fun _ y => chi y) t x)
 
 def ShiInitialDistanceCutoff.toSelfCoupledCutoff
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T r₁ r₂ A B Dcoef : Real} {p : M} {Theta : Real → M → Real}
     (cut : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta) :
-    ShiSelfCoupledCutoff (I := I) (flowG (I := I) S) T A B Dcoef Theta where
+    ShiSelfCoupledCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T A B Dcoef Theta where
   chi := cut.chi
   support := cut.support
   chi_continuous := cut.chi_continuous
@@ -58,7 +58,7 @@ def ShiInitialDistanceCutoff.toSelfCoupledCutoff
   lower_support := cut.lower_support
 
 def _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffLowerSupportAt.toSelfCoupled
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T eps : Real} {χ : Real → M → Real} {t : Real} {x : M}
     (h : ParabolicCutoffLowerSupportAt (I := I) G T eps χ t x) :
     ShiSelfCoupledLowerSupportAt (I := I) G T eps (fun _ _ => eps) χ t x where
@@ -78,7 +78,7 @@ variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
 private def ShiSelfCoupledLowerSupportAt.toParabolicSelfCoupled
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T A : Real} {Λ χ : Real → M → Real} {t : Real} {x : M}
     (h : ShiSelfCoupledLowerSupportAt (I := I) G T A Λ χ t x) :
     ParabolicSelfCoupledLowerSupportAt (I := I) G T A Λ χ t x where
@@ -92,7 +92,7 @@ private def ShiSelfCoupledLowerSupportAt.toParabolicSelfCoupled
   parabolic_le := h.parabolic_le
 
 theorem bernstein_quadratic_le_at_max_of_selfCoupled_lowerSupport
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T A c C t₀ : Real} {Λ χ F : Real → M → Real} {x₀ : M}
     (low : ShiSelfCoupledLowerSupportAt (I := I) G T A Λ χ t₀ x₀)
     (ht₀ : t₀ ∈ Set.Icc 0 T) (ht₀pos : 0 < t₀) (hC : 0 ≤ C)
@@ -117,7 +117,7 @@ theorem bernstein_quadratic_le_at_max_of_selfCoupled_lowerSupport
       hF_space hF_grad hmax hF_evol
 
 theorem bernstein_maximum_of_selfCoupled_cutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T A B Dcoef kappa c C : Real} {Theta : Real → M → Real}
     (cut : ShiSelfCoupledCutoff (I := I) G T A B Dcoef Theta)
     (F : Real → M → Real)
@@ -267,7 +267,7 @@ theorem bernstein_maximum_of_selfCoupled_cutoff
     exact hZ0
 
 theorem bernstein_maximum_sq_of_selfCoupled_cutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T A B Dcoef kappa c C : Real} {Theta : Real → M → Real}
     (cut : ShiSelfCoupledCutoff (I := I) G T A B Dcoef Theta)
     (F : Real → M → Real)

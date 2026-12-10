@@ -15,14 +15,12 @@ open Bundle Manifold MeasureTheory Set Filter Finset
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Connection
+namespace DifferentialGeometry.Analysis.Spectral.Tensor
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -86,9 +84,9 @@ lemma chartLeviCivitaParallelCLM_norm_le
       C_Jinv * (C_χ * (C_J * ‖X b‖)) = C_Jinv * C_χ * C_J * ‖X b‖ := by ring
   linarith
 
-end Connection
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor
 
 end
 end
@@ -102,13 +100,12 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Connection
+namespace DifferentialGeometry.Analysis.Spectral.Tensor
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -170,9 +167,9 @@ lemma tensorRSIntrinsicChartCLM_apply_norm_le
   rw [h_rearrange] at h_main_step
   exact h_main_step
 
-end Connection
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor
 
 end
 end
@@ -184,14 +181,13 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap ContinuousMultilinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -202,10 +198,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [T2Space M] in
 lemma chartRSTwist_opNorm_le
     (α b : M) (r s : ℕ) (T : TensorRSModel r s ℝ E) :
-    ‖chartRSTwist (I := I) (M := M) α b r s T‖ ≤
+    ‖ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T‖ ≤
       ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s *
         ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r * ‖T‖ := by
-  unfold chartRSTwist
+  unfold ChartTensor.Inner.chartRSTwist
   set A := ContinuousMultilinearMap.compContinuousLinearMapL
     (F := ℝ) (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b) with hA_def
   set B := ContinuousMultilinearMap.compContinuousLinearMapL
@@ -237,10 +233,10 @@ lemma chartRSTwist_opNorm_le
 omit [T2Space M] in
 lemma chartRSTwistInv_opNorm_le
     (α b : M) (r s : ℕ) (T : TensorRSModel r s ℝ E) :
-    ‖chartRSTwistInv (I := I) (M := M) α b r s T‖ ≤
+    ‖ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s T‖ ≤
       ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
         ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r * ‖T‖ := by
-  unfold chartRSTwistInv
+  unfold ChartTensor.InnerBounds.chartRSTwistInv
   set A := ContinuousMultilinearMap.compContinuousLinearMapL
     (F := ℝ) (fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b) with hA_def
   set B := ContinuousMultilinearMap.compContinuousLinearMapL
@@ -269,9 +265,9 @@ lemma chartRSTwistInv_opNorm_le
     _ = ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
           ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r * ‖T‖ := by ring
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor
 
 end

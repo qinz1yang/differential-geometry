@@ -29,7 +29,7 @@ theorem isZero_singularHomology_geometricSpace_of_card_le
   let _ : X.HasDimensionLT d := orderedSimplicialSet_hasDimensionLT K.toPreAbstractSimplicialComplex
       d hd
   have hX := X.isZero_homology_of_hasDimensionLT R q d hq
-  have hT := hX.of_iso (DifferentialGeometry.SSet.realizationHomologyIso R X q).symm
+  have hT := hX.of_iso (DifferentialGeometry.Topology.SimplicialSet.SSet.realizationHomologyIso R X q).symm
   exact hT.of_iso (((singularHomologyFunctor (ModuleCat.{u} k) q).obj R).mapIso
     (TopCat.isoOfHomeo (geometricRealizationHomeomorphism K))).symm
 

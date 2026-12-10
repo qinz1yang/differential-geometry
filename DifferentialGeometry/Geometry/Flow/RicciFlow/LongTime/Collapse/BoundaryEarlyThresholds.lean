@@ -14,19 +14,19 @@ noncomputable section
 
 open Set Function Filter
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
-attribute [local instance] BoundaryStandingSequence.conn
+attribute [local instance] Collapse.BoundaryStandingSequence.conn
 
 theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)
+    (hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000) :
-    ∃ Θ : BoundaryStratumThresholds, ∀ (E : BoundaryEarlyScale Θ θ ν)
-      (S : BoundaryStandingSequence K A Θ.δStar),
+    ∃ Θ : Collapse.BoundaryStratumThresholds, ∀ (E : Collapse.BoundaryEarlyScale Θ θ ν)
+      (S : Collapse.BoundaryStandingSequence K A Θ.δStar),
       ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → Θ.σC⁻¹ ≤ Lmax →
       (Θ.sigmaEdge E.toBdryParamsScale)⁻¹ ≤ Lmax → (Θ.sigmaSlim E.toBdryParamsScale)⁻¹ ≤ Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → εN ≤ θ ^ 2 / 40000000 → ∀ᶠ n in atTop,
-        BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+        Collapse.BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (Collapse.boundaryCounterexampleRatio S.δ₀ (n + 1))
           (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
           Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ E.Λz βd εN θ := by
   classical
@@ -36,29 +36,29 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
   have hP1 : ∀ (γ : ℝ) (hc : C1 γ), _ := fun γ hc => hP γ hc.1 hc.2.1 hc.2.2
   choose β₀ hβ₀ hβ₀a hP using hP1
   let B0 : ℝ → ℝ := fun γ => if hc : C1 γ then β₀ γ hc else a₂
-  let C2 : BdryParamsCollar → Prop := fun p =>
+  let C2 : Collapse.BdryParamsCollar → Prop := fun p =>
     C1 p.γ ∧ (0 < p.βc ∧ p.βc < p.γc / 1000 ∧ 0 < p.γc ∧ p.γc < 1 / 100)
-  have hP2 : ∀ (p : BdryParamsCollar) (hc : C2 p), _ := fun p hc =>
+  have hP2 : ∀ (p : Collapse.BdryParamsCollar) (hc : C2 p), _ := fun p hc =>
     hP p.γ hc.1 p.βc p.γc hc.2.1 hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2
   choose σ₀ hσ₀ Δ₀ hΔ₀ hP using hP2
-  let S0 : BdryParamsCollar → ℝ := fun p => if hc : C2 p then σ₀ p hc else 1
-  let D0 : BdryParamsCollar → ℝ := fun p => if hc : C2 p then Δ₀ p hc else 1
-  let C3 : BdryParamsScale → Prop := fun p =>
+  let S0 : Collapse.BdryParamsCollar → ℝ := fun p => if hc : C2 p then σ₀ p hc else 1
+  let D0 : Collapse.BdryParamsCollar → ℝ := fun p => if hc : C2 p then Δ₀ p hc else 1
+  let C3 : Collapse.BdryParamsScale → Prop := fun p =>
     C2 p.toBdryParamsCollar ∧ (0 < p.β₂ ∧ p.β₂ ≤ B0 p.γ ∧ p.β₂ < 1 / 100 ∧
       100 / p.β₂ < p.Δ ∧ D0 p.toBdryParamsCollar ≤ p.Δ) ∧
     (3 * p.β₂ ≤ σC ∧ p.β₂ ≤ θ ^ 2 / 10000000)
-  have hP3 : ∀ (p : BdryParamsScale) (hc : C3 p), _ := fun p hc =>
+  have hP3 : ∀ (p : Collapse.BdryParamsScale) (hc : C3 p), _ := fun p hc =>
     hP p.toBdryParamsCollar hc.1 p.β₂ p.Δ hc.2.1.1
       ((hc.2.1.2.1).trans_eq (dite_eq_left hc.1.1)) hc.2.1.2.2.1 hc.2.1.2.2.2.1
       ((dite_eq_left hc.1).symm.trans_le hc.2.1.2.2.2.2) hc.2.2.1 hc.2.2.2
   choose σE hσE ηE hηE σS hσS ηS hηS τ₀ hτ₀ bc₀ hbc₀ hP using hP3
-  let SE : BdryParamsScale → ℝ := fun p => if hc : C3 p then σE p hc else 1
-  let HE : BdryParamsScale → ℝ := fun p => if hc : C3 p then ηE p hc else 1
-  let SS : BdryParamsScale → ℝ := fun p => if hc : C3 p then σS p hc else 1
-  let HS : BdryParamsScale → ℝ := fun p => if hc : C3 p then ηS p hc else 1
-  let T0 : BdryParamsScale → ℝ := fun p => if hc : C3 p then τ₀ p hc else 1
-  let BC : BdryParamsScale → ℝ := fun p => if hc : C3 p then bc₀ p hc else 1
-  let C4 : BdryParamsEdge → Prop := fun p =>
+  let SE : Collapse.BdryParamsScale → ℝ := fun p => if hc : C3 p then σE p hc else 1
+  let HE : Collapse.BdryParamsScale → ℝ := fun p => if hc : C3 p then ηE p hc else 1
+  let SS : Collapse.BdryParamsScale → ℝ := fun p => if hc : C3 p then σS p hc else 1
+  let HS : Collapse.BdryParamsScale → ℝ := fun p => if hc : C3 p then ηS p hc else 1
+  let T0 : Collapse.BdryParamsScale → ℝ := fun p => if hc : C3 p then τ₀ p hc else 1
+  let BC : Collapse.BdryParamsScale → ℝ := fun p => if hc : C3 p then bc₀ p hc else 1
+  let C4 : Collapse.BdryParamsEdge → Prop := fun p =>
     C3 p.toBdryParamsScale ∧
     (0 < p.σc ∧ p.σc ≤ S0 p.toBdryParamsCollar ∧ p.σc < 1 ∧ 0 < p.ε ∧ p.ε < 1 / 100 ∧
       0 < p.μ ∧ p.μ ≤ 1 / 1000000 ∧ 0 < p.τ ∧ p.τ ≤ T0 p.toBdryParamsScale ∧
@@ -67,7 +67,7 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
     (0 < p.s ∧ p.s < 1 / 100 ∧ p.s < p.b' / 100000 ∧ p.s < p.s' / 100000 ∧
       p.b' < 1 / (1000000 * p.Δ) ∧ p.s' < 1 / (1000000 * p.Δ) ∧
       p.b' < p.τ * p.Δ / 1000000000 ∧ p.s' < p.τ * p.Δ / 1000000000)
-  have hP4 : ∀ (p : BdryParamsEdge) (hc : C4 p), _ := fun p hc =>
+  have hP4 : ∀ (p : Collapse.BdryParamsEdge) (hc : C4 p), _ := fun p hc =>
     hP p.toBdryParamsScale hc.1 p.σc p.ε p.μ p.τ hc.2.1.1
       ((hc.2.1.2.1).trans_eq (dite_eq_left hc.1.1)) hc.2.1.2.2.1 hc.2.1.2.2.2.1
       hc.2.1.2.2.2.2.1 hc.2.1.2.2.2.2.2.1 hc.2.1.2.2.2.2.2.2.1 hc.2.1.2.2.2.2.2.2.2.1
@@ -77,38 +77,38 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
       p.s p.b' p.s' hc.2.2.2.1 hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1
       hc.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2.2
   choose a₀ b₁ ha₀ hb₁ hP using hP4
-  let A0 : BdryParamsEdge → ℝ := fun p => if hc : C4 p then a₀ p hc else 1
-  let B1 : BdryParamsEdge → ℝ := fun p => if hc : C4 p then b₁ p hc else 1
-  let C5 : BdryParamsLip → Prop := fun p =>
+  let A0 : Collapse.BdryParamsEdge → ℝ := fun p => if hc : C4 p then a₀ p hc else 1
+  let B1 : Collapse.BdryParamsEdge → ℝ := fun p => if hc : C4 p then b₁ p hc else 1
+  let C5 : Collapse.BdryParamsLip → Prop := fun p =>
     C4 p.toBdryParamsEdge ∧
-    (0 < p.σ ∧ p.σ ≤ a₂ ∧ p.σ ≤ threeSplittingExclusionThreshold.{0, 0} ∧
+    (0 < p.σ ∧ p.σ ≤ a₂ ∧ p.σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} ∧
       p.σ ≤ A0 p.toBdryParamsEdge) ∧
     (0 < p.Λ ∧ p.Δ * p.Λ * 2000000 ≤ 1 / 100 ∧ p.Λ < 1 / (1000000 * p.Δ) ∧
       100 * p.Δ * p.Λ ≤ 1 / 1000000 ∧
       2 * p.ε + 300 * p.Δ * p.Λ + Real.sqrt (504000 / p.Δ + 3780 * p.τ) < p.γc / 1000 ∧
       p.Λ < p.s' / (100000000 * p.Δ ^ 2) ∧ 100 * p.Δ * p.Λ ≤ 1 / 10 ^ 8)
-  have hP5 : ∀ (p : BdryParamsLip) (hc : C5 p), _ := fun p hc =>
+  have hP5 : ∀ (p : Collapse.BdryParamsLip) (hc : C5 p), _ := fun p hc =>
     hP p.toBdryParamsEdge hc.1 p.σ hc.2.1.1 hc.2.1.2.1 hc.2.1.2.2.1
       ((hc.2.1.2.2.2).trans_eq (dite_eq_left hc.1)) p.Λ hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2.1
       hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2
   choose w₀ hw₀ hP using hP5
-  let W0 : BdryParamsLip → ℝ := fun p => if hc : C5 p then w₀ p hc else 1
-  let C6 : BdryParamsVol → Prop := fun p =>
+  let W0 : Collapse.BdryParamsLip → ℝ := fun p => if hc : C5 p then w₀ p hc else 1
+  let C6 : Collapse.BdryParamsVol → Prop := fun p =>
     C5 p.toBdryParamsLip ∧
     (0 < p.w ∧ p.w < W0 p.toBdryParamsLip ∧ p.w < 4 * Real.pi / 3)
-  have hP6 : ∀ (p : BdryParamsVol) (hc : C6 p), _ := fun p hc =>
+  have hP6 : ∀ (p : Collapse.BdryParamsVol) (hc : C6 p), _ := fun p hc =>
     hP p.toBdryParamsLip hc.1 p.w hc.2.1 ((hc.2.2.1).trans_eq (dite_eq_left hc.1))
       hc.2.2.2
   choose bd₀ hbd₀ hP using hP6
-  let BD : BdryParamsVol → ℝ := fun p => if hc : C6 p then bd₀ p hc else 1
-  let C7 : BdryParamsSlim → Prop := fun p =>
+  let BD : Collapse.BdryParamsVol → ℝ := fun p => if hc : C6 p then bd₀ p hc else 1
+  let C7 : Collapse.BdryParamsSlim → Prop := fun p =>
     C6 p.toBdryParamsVol ∧
     (0 < p.b ∧ p.b < p.s / 100000 ∧ p.b < BC p.toBdryParamsScale ∧
       p.b < B1 p.toBdryParamsEdge ∧ 100 * p.Δ < p.b⁻¹ ∧ p.b < BD p.toBdryParamsVol) ∧
     (3 * p.b ≤ SE p.toBdryParamsScale ∧ p.b * (2 * (421 * p.Δ + 1)) ≤ 1 ∧
       p.b ≤ θ ^ 2 / 10000000) ∧
     (0 < p.σs ∧ p.σs ≤ 1 / 100 ∧ 0 < p.vs) ∧ (p.vs ≤ θ / 4 ∧ p.σs ≤ θ ^ 2 / 10000000)
-  have hP7 : ∀ (p : BdryParamsSlim) (hc : C7 p), _ := fun p hc =>
+  have hP7 : ∀ (p : Collapse.BdryParamsSlim) (hc : C7 p), _ := fun p hc =>
     hP p.toBdryParamsVol hc.1 p.b hc.2.1.1 hc.2.1.2.1
       ((hc.2.1.2.2.1).trans_eq (dite_eq_left hc.1.1.1.1))
       ((hc.2.1.2.2.2.1).trans_eq (dite_eq_left hc.1.1.1)) hc.2.1.2.2.2.2.1
@@ -116,17 +116,17 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
       ((hc.2.2.1.1).trans_eq (dite_eq_left hc.1.1.1.1)) hc.2.2.1.2.1 hc.2.2.1.2.2
       p.σs p.vs hc.2.2.2.1.1 hc.2.2.2.1.2.1 hc.2.2.2.1.2.2 hc.2.2.2.2.1 hc.2.2.2.2.2
   choose b₀ hb₀ hP using hP7
-  let BZ : BdryParamsSlim → ℝ := fun p => if hc : C7 p then b₀ p hc else 1
-  let C8 : BdryParamsZero → Prop := fun p =>
+  let BZ : Collapse.BdryParamsSlim → ℝ := fun p => if hc : C7 p then b₀ p hc else 1
+  let C8 : Collapse.BdryParamsZero → Prop := fun p =>
     C7 p.toBdryParamsSlim ∧
     (p.β 2 = p.β₂ ∧ 0 < p.β 1 ∧ p.β 1 < BZ p.toBdryParamsSlim ∧ p.β 1 < 1 ∧
-      p.β 3 ≤ threeSplittingExclusionThreshold.{0, 0}) ∧
+      p.β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0}) ∧
     (3 * ν ≤ p.β 3 ∧ 2 * p.β 1 ≤ ηC ∧ 2 * p.β 1 ≤ HE p.toBdryParamsScale ∧
       2 * p.β 1 ≤ HS p.toBdryParamsScale ∧ 1000000 * p.Δ * p.β 1 ^ 3 < 1 ∧
       3 * p.β 1 ≤ SS p.toBdryParamsScale ∧ p.β 1 * (2 * (1950002 * p.Δ + 1)) ≤ 1 ∧
       p.β 1 ≤ θ ^ 2 / 10000000) ∧
     (p.β 1 < p.ζ ∧ p.ζ < 1 ∧ 0 < p.cap)
-  have hP8 : ∀ (p : BdryParamsZero) (hc : C8 p), _ := fun p hc =>
+  have hP8 : ∀ (p : Collapse.BdryParamsZero) (hc : C8 p), _ := fun p hc =>
     hP p.toBdryParamsSlim hc.1 p.β hc.2.1.1 hc.2.1.2.1
       ((hc.2.1.2.2.1).trans_eq (dite_eq_left hc.1)) hc.2.1.2.2.2.1 hc.2.1.2.2.2.2
       hc.2.2.1.1 hc.2.2.1.2.1
@@ -136,10 +136,10 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
       hc.2.2.1.2.2.2.2.2.2.1 hc.2.2.1.2.2.2.2.2.2.2
       p.ζ p.cap hc.2.2.2.1 hc.2.2.2.2.1 hc.2.2.2.2.2
   choose εr δ' Λ' hεr hεr4 hεrcap hδ' hΛ' hP using hP8
-  let ER : BdryParamsZero → ℝ := fun p =>
+  let ER : Collapse.BdryParamsZero → ℝ := fun p =>
     if hc : C8 p then εr p hc else if 0 < p.cap then min (1 / 8) (p.cap / 2) else 1 / 8
-  let DP : BdryParamsZero → ℝ := fun p => if hc : C8 p then δ' p hc else 1
-  let LZ : BdryParamsZero → ℝ := fun p => if hc : C8 p then Λ' p hc else 1
+  let DP : Collapse.BdryParamsZero → ℝ := fun p => if hc : C8 p then δ' p hc else 1
+  let LZ : Collapse.BdryParamsZero → ℝ := fun p => if hc : C8 p then Λ' p hc else 1
   have hERpos : ∀ p, 0 < ER p := fun p => by
     refine DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (fun hc => hεr p hc) ?_
     split_ifs with h
@@ -150,7 +150,7 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
     split_ifs
     · exact (min_le_left _ _).trans_lt (by norm_num)
     · norm_num
-  have hERcap : ∀ p : BdryParamsZero, 0 < p.cap → ER p < p.cap := fun p hcap => by
+  have hERcap : ∀ p : Collapse.BdryParamsZero, 0 < p.cap → ER p < p.cap := fun p hcap => by
     refine DifferentialGeometry.Analysis.dite_mem_of_both (fun x => x < p.cap) (fun hc => hεrcap p hc) ?_
     show (if 0 < p.cap then min (1 / 8) (p.cap / 2) else 1 / 8) < p.cap
     rw [ite_eq_left hcap]
@@ -172,7 +172,7 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
   have hHEpos : ∀ p, 0 < HE p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hηE p) one_pos
   have hSSpos : ∀ p, 0 < SS p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hσS p) one_pos
   have hHSpos : ∀ p, 0 < HS p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hηS p) one_pos
-  let Θ : BoundaryStratumThresholds :=
+  let Θ : Collapse.BoundaryStratumThresholds :=
     ⟨⟨δStar, a₂, B0, S0, D0, T0, BC, A0, B1, W0, BD, BZ, ER, DP, LZ, hδStar, ha₂,
       hB0pos, hB0le, hS0pos, hD0pos, hT0pos, hBCpos, hA0pos, hB1pos, hW0pos, hBDpos, hBZpos,
       hERpos, hERlt, hERcap, hDPpos, hLZpos⟩,
@@ -213,7 +213,7 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
   refine ⟨V, hTV, δ, hδ, hδδ'.trans_eq eDP.symm,
     fun Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ => ?_⟩
   let continuation : ℝ → ℝ → Prop := fun εr Λz => ∀ᶠ n in atTop,
-    BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+    Collapse.BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (Collapse.boundaryCounterexampleRatio S.δ₀ (n + 1))
       (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
       Lmax E.τ E.γ δ εr E.e E.T V E.vs E.ζ Λz βd εN θ
   change continuation E.εr E.Λz
@@ -221,46 +221,46 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
     (hev Lmax hLmax o1 (eSE ▸ o2) (eSS ▸ o3) βd εN hβd hεN hεNθ)
 
 theorem exists_bdryThresholdsAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
-    ∃ Θ : BoundaryStratumThresholds, 0 < θ → θ < 1 → 0 < ν → ν < 1 / 1000000 →
-      ∀ (E : BoundaryEarlyScale Θ θ ν) (S : BoundaryStandingSequence K A Θ.δStar),
+    (hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
+    ∃ Θ : Collapse.BoundaryStratumThresholds, 0 < θ → θ < 1 → 0 < ν → ν < 1 / 1000000 →
+      ∀ (E : Collapse.BoundaryEarlyScale Θ θ ν) (S : Collapse.BoundaryStandingSequence K A Θ.δStar),
       ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → Θ.σC⁻¹ ≤ Lmax →
       (Θ.sigmaEdge E.toBdryParamsScale)⁻¹ ≤ Lmax → (Θ.sigmaSlim E.toBdryParamsScale)⁻¹ ≤ Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → εN ≤ θ ^ 2 / 40000000 → ∀ᶠ n in atTop,
-        BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+        Collapse.BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (Collapse.boundaryCounterexampleRatio S.δ₀ (n + 1))
           (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
           Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ E.Λz βd εN θ := by
   by_cases h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 / 1000000
   · obtain ⟨Θ, hΘ⟩ := exists_bdryThresholdsAugmented_of_parameter_bounds K hK A hA h.1 h.2.1 h.2.2.1 h.2.2.2
     exact ⟨Θ, fun _ _ _ _ => hΘ⟩
-  · let Θ : BoundaryStratumThresholds :=
+  · let Θ : Collapse.BoundaryStratumThresholds :=
       ⟨bdryThresholds K hK A hA, 1, 1, fun _ => 1, fun _ => 1, fun _ => 1,
         fun _ => 1, one_pos, one_pos, fun _ => one_pos, fun _ => one_pos, fun _ => one_pos,
         fun _ => one_pos⟩
     exact ⟨Θ, fun hθ hθ1 hν hν1 => absurd ⟨hθ, hθ1, hν, hν1⟩ h⟩
 
 def bdryThresholdsAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
-    BoundaryStratumThresholds :=
+    (hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
+    Collapse.BoundaryStratumThresholds :=
   Classical.choose (exists_bdryThresholdsAugmented K hK A hA θ ν)
 
 abbrev BoundaryEarlyChoicesAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) : Type :=
-  BoundaryEarlyScale (bdryThresholdsAugmented K hK A hA θ ν) θ ν
+    (hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) : Type :=
+  Collapse.BoundaryEarlyScale (bdryThresholdsAugmented K hK A hA θ ν) θ ν
 
 theorem bdry_early_continuation_augmented {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w} {θ ν : ℝ} (hθ : 0 < θ)
+    {hA : ∀ w, 0 < w → w < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w} {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
     (E : BoundaryEarlyChoicesAugmented K hK A hA θ ν)
-    (S : BoundaryStandingSequence K A (bdryThresholdsAugmented K hK A hA θ ν).δStar) :
+    (S : Collapse.BoundaryStandingSequence K A (bdryThresholdsAugmented K hK A hA θ ν).δStar) :
     ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       (bdryThresholdsAugmented K hK A hA θ ν).σC⁻¹ ≤ Lmax →
       ((bdryThresholdsAugmented K hK A hA θ ν).sigmaEdge E.toBdryParamsScale)⁻¹ ≤ Lmax →
       ((bdryThresholdsAugmented K hK A hA θ ν).sigmaSlim E.toBdryParamsScale)⁻¹ ≤ Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → εN ≤ θ ^ 2 / 40000000 → ∀ᶠ n in atTop,
-        BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+        Collapse.BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (Collapse.boundaryCounterexampleRatio S.δ₀ (n + 1))
           (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
           Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ E.Λz βd εN θ :=
   Classical.choose_spec (exists_bdryThresholdsAugmented K hK A hA θ ν) hθ hθ1 hν hν1 E S
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

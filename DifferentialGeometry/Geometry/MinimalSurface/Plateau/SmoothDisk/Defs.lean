@@ -13,9 +13,9 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology NNReal ENNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,7 +27,7 @@ structure DiskLocalExtension (u : Disk → Q) (z : Disk) where
   isOpen_domain : IsOpen domain
   mem_domain : (z : ℂ) ∈ domain
   smooth : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ map domain
-  agrees : EqOn map (diskExtension u) (domain ∩ Metric.closedBall (0 : ℂ) 1)
+  agrees : EqOn map (DifferentialGeometry.Geometry.Measure.diskExtension u) (domain ∩ Metric.closedBall (0 : ℂ) 1)
 
 structure SmoothDisk where
   map : C(Disk, Q)
@@ -35,8 +35,8 @@ structure SmoothDisk where
 
 @[expose] def SmoothDisk.differential (u : SmoothDisk (I := I) (Q := Q)) (z : Disk)
     (v : ℂ) : TangentSpace I (u.map z) := by
-  simpa only [diskExtension_coe] using
-    mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+  simpa only [DifferentialGeometry.Geometry.Measure.diskExtension_coe] using
+    mfderivWithin 𝓘(ℝ, ℂ) I (DifferentialGeometry.Geometry.Measure.diskExtension u.map)
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) v
 
 @[expose] def SmoothDisk.IsConformal (u : SmoothDisk (I := I) (Q := Q))
@@ -71,21 +71,21 @@ variable [FiniteDimensional ℝ E]
     (diskLocalTension g F z : E) = (diskLocalTension g G z : E)
 
 structure SmoothWeaklyMonotoneCircleMap where
-  map : C(Surgery.Topology.Circle, Surgery.Topology.Circle)
+  map : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   lift : ℝ → ℝ
   smooth_lift : ContDiff ℝ ∞ lift
   monotone_lift : Monotone lift
   increment : ∀ t, lift (t + 1) = lift t + 1
-  lift_eq : ∀ t : ℝ, map (t : Surgery.Topology.Circle) = (lift t : Surgery.Topology.Circle)
+  lift_eq : ∀ t : ℝ, map (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (lift t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
 
 variable [boundarylessI : I.Boundaryless] [t2Q : T2Space Q] [compactQ : CompactSpace Q]
 include boundarylessI t2Q compactQ
 
-@[expose] def IsSignedWeaklyMonotoneTrace (u : Disk → Q) (γ : Surgery.Topology.ContinuousFreeLoop Q) : Prop :=
+@[expose] def IsSignedWeaklyMonotoneTrace (u : Disk → Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) : Prop :=
   ∃ φ : ℝ → ℝ, Continuous φ ∧
     ((Monotone φ ∧ ∀ t, φ (t + 1) = φ t + 1) ∨
       (Antitone φ ∧ ∀ t, φ (t + 1) = φ t - 1)) ∧
-    ∀ t : ℝ, u (diskBoundary (t : Surgery.Topology.Circle)) = γ (φ t : Surgery.Topology.Circle)
+    ∀ t : ℝ, u (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = γ (φ t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
 
 section PlateauTracedisk
 
@@ -109,4 +109,4 @@ end MonotoneTraceLift
 
 end PlateauTracedisk
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

@@ -14,12 +14,13 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
 universe u
 
@@ -28,13 +29,14 @@ variable {H : ObservedHistory.{u}} {first last fst : Fin (H.eventCount + 1)} {hl
   {Z₀ : H.historyLExpDomain hle T w p}
 
 namespace LFamilyChain
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable (ch : H.LFamilyChain hle hfst T w v p Z₀)
 
-def IsAdaptedFrame (P : Fin (Module.finrank ℝ ThreeSpace) → ch.toLWindowChain.Field) : Prop :=
-  (∀ l, ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞
-      (fun s => (TotalSpace.mk' ThreeSpace (ch.γ k s) (P l k s) :
-        TangentBundle ThreeModel (ch.W k).X)) ∧
+def IsAdaptedFrame (P : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ch.toLWindowChain.Field) : Prop :=
+  (∀ l, ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞
+      (fun s => (TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (ch.γ k s) (P l k s) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)) ∧
     ∃ a b, a < ch.c k ∧ ch.c (k + 1) < b ∧ IsLAdapted (ch.W k).S T (ch.γ k) (P l k) (Ioo a b)) ∧
   (∀ l, ch.toLWindowChain.IsGlued (P l)) ∧
   ∀ l l', ((ch.W (ch.n - 1)).S.metric (T - ch.c ch.n ^ 2)).inner
@@ -63,7 +65,7 @@ theorem regular_of_mem_piece {k : ℕ} (hk : k < ch.n) :
 variable {ch}
 
 private theorem IsAdaptedFrame.inner_eq
-    {P : Fin (Module.finrank ℝ ThreeSpace) → ch.toLWindowChain.Field}
+    {P : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ch.toLWindowChain.Field}
     (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) : ∀ k < ch.n, ∀ s ∈ Icc (ch.c k) (ch.c (k + 1)),
       ∀ l l', ((ch.W k).S.metric (T - s ^ 2)).inner (ch.γ k s) (P l k s) (P l' k s) =
         if l = l' then 1 else 0 := by
@@ -81,10 +83,10 @@ private theorem IsAdaptedFrame.inner_eq
     exact metric_inner_eq_of_isLAdapted (ch.W k).S (ch.W k).solution T (ch.γ k) (P l k) (P l' k)
       hs.2 (fun r hr => hreg r ⟨ha.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb⟩)
       (fun r _ => (ch.contMDiff k).mdifferentiableAt (by simp))
-      (fun r _ => differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hPs l k hk).1.of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) r)
-      (fun r _ => differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hPs l' k hk).1.of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) r)
+      (fun r _ => differentiableAt_chartRepAt_of_contMDiff_two (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        ((hPs l k hk).1.of_le (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.natCast_le_infty 2)) r)
+      (fun r _ => differentiableAt_chartRepAt_of_contMDiff_two (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        ((hPs l' k hk).1.of_le (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.natCast_le_infty 2)) r)
       (fun r hr => had₁ r ⟨ha₁.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb₁⟩)
       (fun r hr => had₂ r ⟨ha₂.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb₂⟩)
   have key : ∀ d, d < ch.n → ∀ l l', ((ch.W (ch.n - 1 - d)).S.metric
@@ -120,19 +122,19 @@ def energy (k : ℕ) (s : ℝ) : ℝ :=
     s ^ 3 * (ch.W k).S.scalar (T - s ^ 2) (ch.γ k s)
 
 private theorem isLRegularizedCurveOn_of_geodesic {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
-    {S : SolutionFamily (I := ThreeModel) (M := X)} {γ : ℝ → X} {J : Set ℝ}
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X] {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X)} {γ : ℝ → X} {J : Set ℝ}
     (h : IsLRegularizedGeodesicOn S D T γ J) :
     IsLRegularizedCurveOn S D T γ J (γ 0)
-      ((2 : ℝ)⁻¹ • lVelocity (I := ThreeModel) γ 0) := by
+      ((2 : ℝ)⁻¹ • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) γ 0) := by
   refine ⟨rfl, ?_, h⟩
   rw [two_nsmul, ← add_smul]
   norm_num
 
-variable {P : Fin (Module.finrank ℝ ThreeSpace) → ch.toLWindowChain.Field}
+variable {P : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ch.toLWindowChain.Field}
 
 private theorem IsAdaptedFrame.isLAdaptedAt (hP : ch.IsAdaptedFrame P)
-    (l : Fin (Module.finrank ℝ ThreeSpace))
+    (l : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
     {k : ℕ} (hk : k < ch.n) {s : ℝ} (hs : s ∈ Icc (ch.c k) (ch.c (k + 1))) :
     IsLAdaptedAt (ch.W k).S T (ch.γ k) (P l k) s := by
   obtain ⟨a, b, ha, hb, had⟩ := (hP.1 l k hk).2
@@ -155,15 +157,15 @@ private theorem sum_integrand_eq (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k :
     intro l
     rw [lRegularizedIndexIntegrand_smul_function_self_of_isLAdaptedAt (ch.W k).S T (ch.γ k)
       (P l k) (fun r => r / b) s (hf s).differentiableAt
-      (differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hP.1 l k hk).1.of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) s) (hP.isLAdaptedAt l hk hs),
+      (differentiableAt_chartRepAt_of_contMDiff_two (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        ((hP.1 l k hk).1.of_le (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.natCast_le_infty 2)) s) (hP.isLAdaptedAt l hk hs),
       (hf s).deriv, hON l l, ite_eq_left rfl]
     field_simp
   rw [Finset.sum_congr rfl fun l _ => hterm l, Finset.sum_sub_distrib, Finset.sum_add_distrib,
     ← Finset.mul_sum, ← Finset.mul_sum,
     (ch.W k).S.sum_ricciAt_orthonormal_eq_scalar _ _ (fun l => P l k s) hON, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin]
-  have h3 : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by exact_mod_cast Topology.Manifold.finrank_threeSpace_eq_three
+  have h3 : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by exact_mod_cast Topology.Manifold.finrank_threeSpace_eq_three
   simp only [nsmul_eq_mul]
   rw [h3]
   ring
@@ -173,7 +175,7 @@ private theorem hasDerivAt_energy (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k 
     HasDerivAt (ch.energy k) (lRegularizedLagrangian (ch.W k).S T (ch.γ k) s / 4 +
       (s ^ 2 * ∑ l, lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k) (P l k) (P l k) s -
         2 * s ^ 2 * (ch.W k).S.scalar (T - s ^ 2) (ch.γ k s))) s := by
-  have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  have : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   obtain ⟨a, b, ha, hb, hgeo⟩ := ch.geodesic k hk
   have hsab : s ∈ Ioo a b := ⟨ha.trans_le hs.1, hs.2.trans_lt hb⟩
   have hL := (lLagMul_deriv (ch.W k).S (ch.W k).solution T
@@ -184,17 +186,17 @@ private theorem hasDerivAt_energy (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k 
   refine (hL.sub hR).congr_deriv ?_
   ring
 
-theorem contMDiff_scaled (hP : ch.IsAdaptedFrame P) (l : Fin (Module.finrank ℝ ThreeSpace))
+theorem contMDiff_scaled (hP : ch.IsAdaptedFrame P) (l : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
     {k : ℕ} (hk : k < ch.n) (b : ℝ) :
-    ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun r => (TotalSpace.mk' ThreeSpace (ch.γ k r)
-      ((r / b) • P l k r) : TangentBundle ThreeModel (ch.W k).X)) := fun t =>
+    ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞ (fun r => (TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (ch.γ k r)
+      ((r / b) • P l k r) : TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)) := fun t =>
   Geometry.Bundle.contMDiffAt_totalSpace_smul (contDiff_id.div_const b).contMDiff.contMDiffAt
     ((hP.1 l k hk).1 t)
 
 private theorem intervalIntegrable_lagrangian {k : ℕ} (hk : k < ch.n) :
     IntervalIntegrable (lRegularizedLagrangian (ch.W k).S T (ch.γ k)) MeasureTheory.volume
       (ch.c k) (ch.c (k + 1)) := by
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (ch.γ k) := (ch.contMDiff k).of_le (by decide)
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (ch.γ k) := (ch.contMDiff k).of_le (by decide)
   have hc := lRegularizedLagrangian_continuousOn_carrier (ch.W k).S (ch.W k).solution (ch.γ k) hγ
   have hh := hc.comp (s := Icc (ch.c k) (ch.c (k + 1)))
     (continuous_const.prodMk continuous_id).continuousOn
@@ -218,7 +220,7 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
   have hInt : ∀ l, IntervalIntegrable (lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k)
       (fun r => (r / b) • P l k r) (fun r => (r / b) • P l k r)) MeasureTheory.volume
       (ch.c k) (ch.c (k + 1)) := fun l => by
-    have hscaled := (ch.contMDiff_scaled hP l hk b).of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)
+    have hscaled := (ch.contMDiff_scaled hP l hk b).of_le (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.natCast_le_infty 2)
     exact intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff
       (ch.W k).S (ch.W k).solution T _ _ (ch.γ k) _ _ hscaled hscaled hreg'
   have hLag := ch.intervalIntegrable_lagrangian hk
@@ -297,16 +299,16 @@ private theorem energy_node {k : ℕ} (hk : k + 1 < ch.n) :
       (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, metricScalarAt_localPull,
       metricScalarAt_localPull]
     exact congrArg _ (ch.toLWindowChain.bottom_eq_top hk)
-  have hvel := (lVelocity_comp_of_isLocalDiffeomorph ((ch.W k).localDiffeomorph (ch.bottom hk'))
+  have hvel := (DifferentialGeometry.Geometry.Metric.Defs.lVelocity_comp_of_isLocalDiffeomorph ((ch.W k).localDiffeomorph (ch.bottom hk'))
     ((ch.contMDiff k).mdifferentiableAt (by simp) (x := c))).symm.trans
     ((DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq (ch.comp_eventuallyEq_node hk)).trans
-      (lVelocity_comp_of_isLocalDiffeomorph ((ch.W (k + 1)).localDiffeomorph (ch.top hk))
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity_comp_of_isLocalDiffeomorph ((ch.W (k + 1)).localDiffeomorph (ch.top hk))
         ((ch.contMDiff (k + 1)).mdifferentiableAt (by simp) (x := c))))
   have hI : ((ch.W k).S.metric (T - c ^ 2)).inner (ch.γ k c)
-      (lVelocity (I := ThreeModel) (ch.γ k) c) (lVelocity (I := ThreeModel) (ch.γ k) c) =
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ k) c) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ k) c) =
       ((ch.W (k + 1)).S.metric (T - c ^ 2)).inner (ch.γ (k + 1) c)
-        (lVelocity (I := ThreeModel) (ch.γ (k + 1)) c)
-        (lVelocity (I := ThreeModel) (ch.γ (k + 1)) c) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ (k + 1)) c)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ (k + 1)) c) := by
     rw [(ch.W k).metric (ch.bottom hk') _ (ch.node k hk).1,
       (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
       localPullMetric_inner]
@@ -350,4 +352,4 @@ theorem sum_historyLIndex (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {b : ℝ} (
 
 end LFamilyChain
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology
@@ -20,8 +20,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hradial_of_narrowTuple {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i q)
@@ -44,7 +44,7 @@ theorem hradial_of_narrowTuple {pBase : CutoffParameters}
   subst hTower
   intro n i
   have hs := (S.observation n).static_eq
-  exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
+  exact EventData.MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
     rfl rfl rfl rfl HEq.rfl (hstatic.1.trans hs.1.symm) (hstatic.2.1.trans hs.2.1.symm)
     (hstatic.2.2.1.trans hs.2.2.1.symm) (hstatic.2.2.2.1.trans hs.2.2.2.1.symm)
     ((S.observation n).records i).static (records n i).static (hbridge n i i rfl).2.2.2.2
@@ -53,9 +53,9 @@ theorem hradial_of_narrowTuple {pBase : CutoffParameters}
         (S.observationTime n)).isLt) i) b)
 
 theorem exists_records_of_prepared_chain_with_radialCoordinates
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t) :

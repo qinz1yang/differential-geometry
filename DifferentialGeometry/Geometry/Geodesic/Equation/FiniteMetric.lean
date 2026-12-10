@@ -18,7 +18,8 @@ open scoped Manifold ContDiff
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-open DifferentialGeometry.MetricKoszul (metricSpray fderiv_tangent_lift_metricSpray)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (metricSpray)
+open DifferentialGeometry.Geometry.Geodesic.Naturality (fderiv_tangent_lift_metricSpray)
 open Bundle.ContMDiffRiemannianMetric (pullbackCoefficients isCoercive_chartCoefficients chartCoefficients_transition)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -97,13 +98,13 @@ private theorem tangent_chart_apply (a p : TangentBundle I M)
 private theorem tangent_chart_transition_apply (a b : TangentBundle I M) {z : E × E}
     (hz : z ∈ (extChartAt I.tangent a).target)
     (hb : ((extChartAt I.tangent a).symm z).proj ∈ (chartAt H b.proj).source) :
-    let T := (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 a.proj).symm.trans
-      (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 b.proj)
+    let T := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 a.proj).symm.trans
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 b.proj)
     extChartAt I.tangent b ((extChartAt I.tangent a).symm z) =
       (T z.1, fderiv ℝ T z.1 z.2) := by
   let p := (extChartAt I.tangent a).symm z
-  let e := DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 a.proj
-  let f := DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 b.proj
+  let e := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 a.proj
+  let f := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 b.proj
   have hp : p.proj ∈ (chartAt H a.proj).source := by
     have h := (extChartAt I.tangent a).map_target hz
     simpa only [extChartAt_source, TangentBundle.mem_chart_source_iff] using h
@@ -129,15 +130,15 @@ private theorem tangent_chart_transition_apply (a b : TangentBundle I M) {z : E 
 private theorem tangent_chart_transition_eventuallyEq (a b p : TangentBundle I M)
     (ha : p.proj ∈ (chartAt H a.proj).source)
     (hb : p.proj ∈ (chartAt H b.proj).source) :
-    let T := (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 a.proj).symm.trans
-      (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 b.proj)
+    let T := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 a.proj).symm.trans
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 b.proj)
     (extChartAt I.tangent b ∘ (extChartAt I.tangent a).symm) =ᶠ[𝓝 (extChartAt I.tangent a p)]
       (fun z : E × E => (T z.1, fderiv ℝ T z.1 z.2)) := by
   have haT : p ∈ (extChartAt I.tangent a).source := by
     simpa only [extChartAt_source, TangentBundle.mem_chart_source_iff] using ha
   have hbT : p ∈ (extChartAt I.tangent b).source := by
     simpa only [extChartAt_source, TangentBundle.mem_chart_source_iff] using hb
-  let e := DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent 3 a
+  let e := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent 3 a
   have hz : e p ∈ e.target := e.map_source haT
   have hcont : ContinuousAt e.symm (e p) :=
     e.contMDiffOn_invFun.continuousOn.continuousAt (e.open_target.mem_nhds hz)
@@ -165,7 +166,8 @@ open scoped Manifold ContDiff Topology
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-open DifferentialGeometry.MetricKoszul (metricSpray metricSpray_contDiffOn_succ)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (metricSpray)
+open DifferentialGeometry.Geometry.Geodesic.Equation (metricSpray_contDiffOn_succ)
 open Bundle.ContMDiffRiemannianMetric (pullbackCoefficients isCoercive_chartCoefficients)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -229,8 +231,8 @@ theorem mfderiv_geodesicSpray_chart {n : ℕ∞ω}
           (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E)
           (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E))
         (extChartAt I.tangent q p) := by
-  let e := DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 p.proj
-  let f := DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 q.proj
+  let e := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 p.proj
+  let f := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 q.proj
   let T := e.symm.trans f
   let z := extChartAt I.tangent p p
   have hself : p.proj ∈ (chartAt H p.proj).source := mem_chart_source H p.proj
@@ -256,12 +258,12 @@ theorem mfderiv_geodesicSpray_chart {n : ℕ∞ω}
   have hderiv : fderiv ℝ (fun w : E × E => (T w.1, fderiv ℝ T w.1 w.2)) z =
       mfderiv I.tangent 𝓘(ℝ, E × E) (extChartAt I.tangent q) p := by
     rw [← hchart.fderiv_eq]
-    let c := DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent 3 p
+    let c := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent 3 p
     have hpc : p ∈ c.source := mem_extChartAt_source p
     have hz' : z ∈ c.target := c.map_source hpc
     have hinv : c.symm z = p := c.left_inv hpc
     have hqdiff :=
-      (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent 3 q).mdifferentiableAt
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent 3 q).mdifferentiableAt
         (by norm_num) hpT
     have hselfinv : mfderiv 𝓘(ℝ, E × E) I.tangent c.symm z =
         ContinuousLinearMap.id ℝ (E × E) := by
@@ -312,7 +314,7 @@ theorem contMDiff_geodesicSpray {r : ℕ∞}
         (⟨p, g.geodesicSpray p⟩ : TangentBundle I.tangent (TangentBundle I M))) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro p
-  let e := DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ p.proj
+  let e := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ p.proj
   let b := pullbackCoefficients g e.symm
   let V : E × E → E × E := metricSpray b
   have hb : ContDiffOn ℝ ((r : ℕ∞ω) + 1) b e.target :=
@@ -320,7 +322,7 @@ theorem contMDiff_geodesicSpray {r : ℕ∞}
   have hco : ∀ x ∈ e.target, IsCoercive (b x) := by
     intro x hx
     exact isCoercive_chartCoefficients g
-      (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 p.proj).symm hx
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 p.proj).symm hx
   have hV := metricSpray_contDiffOn_succ e.open_target hb hco
   have hp₁ : (extChartAt I.tangent p p).1 ∈ e.target := by
     rw [TangentBundle.extChartAt_tangent_apply_fst]

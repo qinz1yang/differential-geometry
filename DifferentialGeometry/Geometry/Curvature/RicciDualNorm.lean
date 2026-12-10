@@ -8,8 +8,6 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 @[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -18,18 +16,17 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace RicciDualNorm
+namespace DifferentialGeometry.Geometry.Curvature.RicciDualNorm
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -42,7 +39,7 @@ noncomputable def ricciCovectorChartCoord
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     (j : Fin (Module.finrank ℝ E)) (b : M) : ℝ :=
   ricciTensor (I := I) g b (gradFun (I := I) g φ b)
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -51,7 +48,7 @@ omit [SigmaCompactSpace M] in
     (j : Fin (Module.finrank ℝ E)) (b : M) :
     ricciCovectorChartCoord (I := I) g α φ j b =
       ricciTensor (I := I) g b (gradFun (I := I) g φ b)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) := rfl
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem ricciCovectorChartCoord_contMDiffOn
@@ -70,21 +67,21 @@ theorem ricciCovectorChartCoord_contMDiffOn
       (T% (fun b : M => gradFun (I := I) g φ b)) :=
     gradFun_contMDiff_total (I := I) g φ.contMDiff
   have hBasis : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α j)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) α j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α j
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α j
   have happ : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun b : M => (⟨b,
           ricciTensor (I := I) g b
             (gradFun (I := I) g φ b)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)⟩ :
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)⟩ :
           TotalSpace ℝ (Bundle.Trivial M ℝ)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
     ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
       (b := id) hRic.contMDiffOn hGrad.contMDiffOn hBasis
   change ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun b : M => ricciTensor (I := I) g b
-        (gradFun (I := I) g φ b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (gradFun (I := I) g φ b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (trivializationAt E (TangentSpace I) α).baseSet
   intro b hb
   have hpb := happ b hb
@@ -152,7 +149,7 @@ theorem chartRicciDualNormSq_bdd_on_compact
 
 noncomputable def ricciSharp (g : SmoothRiemannianMetric I M)
     (φ : C^∞⟮I, M; ℝ⟯) (b : M) : TangentSpace I b :=
-  DifferentialGeometry.Geometry.Operator.metricSharp (I := I) g b
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g b
     (ricciTensor (I := I) g b (gradFun (I := I) g φ b)).toLinearMap
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -160,7 +157,7 @@ omit [SigmaCompactSpace M] in
 @[simp] lemma ricciSharp_def (g : SmoothRiemannianMetric I M)
     (φ : C^∞⟮I, M; ℝ⟯) (b : M) :
     ricciSharp (I := I) g φ b =
-      DifferentialGeometry.Geometry.Operator.metricSharp (I := I) g b
+      DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g b
         (ricciTensor (I := I) g b (gradFun (I := I) g φ b)).toLinearMap := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -170,7 +167,7 @@ lemma inner_ricciSharp (g : SmoothRiemannianMetric I M)
     g.inner b (ricciSharp (I := I) g φ b) w =
       ricciTensor (I := I) g b (gradFun (I := I) g φ b) w := by
   rw [ricciSharp_def]
-  exact DifferentialGeometry.Geometry.Operator.inner_metricSharp (I := I) g b
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g b
     (ricciTensor (I := I) g b (gradFun (I := I) g φ b)).toLinearMap w
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -204,7 +201,7 @@ noncomputable def ricciSharpChartLocal
     (φ : C^∞⟮I, M; ℝ⟯) (b : M) : TangentSpace I b :=
   ∑ k : Fin (Module.finrank ℝ E),
     ricciSharpChartCoeff (I := I) g α φ k b •
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -213,7 +210,7 @@ lemma inner_ricciSharpChartLocal_chartBasis
     {b : M} (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (k : Fin (Module.finrank ℝ E)) :
     g.inner b (ricciSharpChartLocal (I := I) g α φ b)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) =
       ricciCovectorChartCoord (I := I) g α φ k b := by
   classical
   simpa [ricciSharpChartLocal, ricciSharpChartCoeff, ricciCovectorChartCoord,
@@ -326,12 +323,12 @@ theorem exists_global_ricci_dual_normSq_bound
       (chartAtlasPOU I M).exists_pos_of_mem (Set.mem_univ b₀)
     have hα_seed_support : (Function.support ((chartAtlasPOU I M) α_seed)).Nonempty :=
       ⟨b₀, ne_of_gt _hα_seed_pos⟩
-    have hα_seed_mem : α_seed ∈ chartAtlasPOUFinset (I := I) (M := M) := by
-      rw [chartAtlasPOU_finset_mem]
+    have hα_seed_mem : α_seed ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) := by
+      rw [Analysis.Integration.Measure.Family.chartAtlasPOU_finset_mem]
       exact hα_seed_support
-    have hS_ne : (chartAtlasPOUFinset (I := I) (M := M)).Nonempty :=
+    have hS_ne : (Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)).Nonempty :=
       ⟨α_seed, hα_seed_mem⟩
-    refine ⟨(chartAtlasPOUFinset (I := I) (M := M)).sup' hS_ne Cfn, ?_, ?_⟩
+    refine ⟨(Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)).sup' hS_ne Cfn, ?_, ?_⟩
     · exact le_trans (hCfn_nn α_seed)
         (Finset.le_sup' (f := Cfn) hα_seed_mem)
     · intro b
@@ -339,8 +336,8 @@ theorem exists_global_ricci_dual_normSq_bound
         (chartAtlasPOU I M).exists_pos_of_mem (Set.mem_univ b)
       have hα₀_support : (Function.support ((chartAtlasPOU I M) α₀)).Nonempty :=
         ⟨b, ne_of_gt hα₀_pos⟩
-      have hα₀_mem : α₀ ∈ chartAtlasPOUFinset (I := I) (M := M) := by
-        rw [chartAtlasPOU_finset_mem]
+      have hα₀_mem : α₀ ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) := by
+        rw [Analysis.Integration.Measure.Family.chartAtlasPOU_finset_mem]
         exact hα₀_support
       have hb_tsupp : b ∈ tsupport (fun x : M =>
           (chartAtlasPOU I M α₀ : C^∞⟮I, M; ℝ⟯) x) :=
@@ -361,9 +358,9 @@ theorem exists_global_ricci_dual_normSq_bound
 
 end GlobalBound
 
-end RicciDualNorm
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Curvature.RicciDualNorm
 
 end

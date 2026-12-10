@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -33,9 +33,9 @@ theorem exists_negative_plane_of_nearlyCuspidal {W : CompactCarrier.{u}}
 theorem curvatureRadius_ne_top_of_nearlyCuspidal {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
     (B : NearlyCuspidalBoundary W g (K + 4) (1 / 10000)) (p : W.Carrier) :
-    curvatureRadius g p ≠ ⊤ := by
+    DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius g p ≠ ⊤ := by
   obtain ⟨q, hq⟩ := exists_negative_plane_of_nearlyCuspidal B
-  refine curvatureRadius_ne_top_of_not_sectionalBoundedBelow (fun h => hq ?_) p
+  refine DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius_ne_top_of_not_sectionalBoundedBelow (fun h => hq ?_) p
   exact (h q).mono (by norm_num)
 
 theorem _root_.DifferentialGeometry.Topology.TorusDecomposition.component_connected
@@ -51,19 +51,19 @@ theorem finite_scales_field {M : ConnectedClosedOrientedManifold.{u} 3}
     (hcases : ∀ i, thin i →
       Nonempty (NearlyCuspidalBoundary (D.component i) (metric i) (K + 4) (1 / 10000)) ∨
         ¬ SectionalBoundedBelow (metric i) 0) :
-    ∀ i, thin i → ∀ p, curvatureRadius (metric i) p ≠ ⊤ := by
+    ∀ i, thin i → ∀ p, DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius (metric i) p ≠ ⊤ := by
   intro i hi p
   have := D.component_connected i
   rcases hcases i hi with hB | h
   · obtain ⟨B⟩ := hB
     exact curvatureRadius_ne_top_of_nearlyCuspidal B p
-  · exact curvatureRadius_ne_top_of_not_sectionalBoundedBelow h p
+  · exact DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius_ne_top_of_not_sectionalBoundedBelow h p
 
 theorem finite_scales_of_early_false {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
       SmoothRiemannianMetric (D.component i).model (D.component i).Carrier) :
-    ∀ i, (fun _ : Fin D.components.count => False) i → ∀ p, curvatureRadius (metric i) p ≠ ⊤ :=
+    ∀ i, (fun _ : Fin D.components.count => False) i → ∀ p, DifferentialGeometry.Geometry.Curvature.CurvatureRadius.curvatureRadius (metric i) p ≠ ⊤ :=
   fun _ h => h.elim
 
 end DifferentialGeometry.RicciFlow.LongTime
@@ -84,7 +84,7 @@ universe u
 
 namespace LateCutFamily
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem boundaryVolumeCollapsed_of_ambient
@@ -93,7 +93,7 @@ theorem boundaryVolumeCollapsed_of_ambient
       ∀ p : ((L.decomposition j C).component i).Carrier,
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p →
-        Geometry.Riemannian.volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
+        CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
           (cutPieceMap (L.decomposition j C) i p)) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       boundaryVolumeCollapsed ((L.decomposition j C).component i) (L.metric j C i) w := by
@@ -110,7 +110,7 @@ theorem hasThinVolumeGeometry_of_ambient
       ∀ p : ((L.decomposition j C).component i).Carrier,
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p →
-        Geometry.Riemannian.volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
+        CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
           (cutPieceMap (L.decomposition j C) i p))
     (hB : ∀ j C i, L.thin j C i →
       ((L.decomposition j C).component i).model.boundary

@@ -10,7 +10,7 @@ noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -18,8 +18,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem regularCrossing_iff_of_samePresentation
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    {E F : EventData.MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
     (p : P.Carrier) (q : Q.Carrier) : E.RegularCrossing p q ↔ F.RegularCrossing p q := by
   cases E
   cases F
@@ -32,9 +32,9 @@ private theorem regularCrossing_iff_of_samePresentation
   rfl
 
 private theorem curvature_normSq_eq_of_open_eq
-    {P : OrientedThreeStage.{u}} {U V : TopologicalSpace.Opens P.Carrier}
-    (hUV : U = V) (gU : SmoothRiemannianMetric ThreeModel U)
-    (gV : SmoothRiemannianMetric ThreeModel V) (hg : HEq gU gV)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {U V : TopologicalSpace.Opens P.Carrier}
+    (hUV : U = V) (gU : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
+    (gV : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V) (hg : HEq gU gV)
     (p : P.Carrier) (hpU : p ∈ U) (hpV : p ∈ V) :
     normSq0S gU ⟨p, hpU⟩ 4 (metricRm04At gU ⟨p, hpU⟩) =
       normSq0S gV ⟨p, hpV⟩ 4 (metricRm04At gV ⟨p, hpV⟩) := by
@@ -43,8 +43,8 @@ private theorem curvature_normSq_eq_of_open_eq
   rfl
 
 theorem terminal_curvature_normSq_eq_of_samePresentation
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    {E F : EventData.MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
     (p : P.Carrier) (hpE : p ∈ E.incoming.terminalRegularOpen)
     (hpF : p ∈ F.incoming.terminalRegularOpen) :
     normSq0S E.terminal.metric ⟨p, hpE⟩ 4

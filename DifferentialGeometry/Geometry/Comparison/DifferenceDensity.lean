@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
@@ -14,10 +13,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.TensorMetric (metricDiffSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (metricDiffSq)
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -33,8 +32,8 @@ theorem metricDifferenceDensity_le_of_curvature_connection_bounds
     (heq : ∀ v : TangentSpace I x,
       C⁻¹ * g.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ C * g.inner x v v)
-    (hR₁ : normSq0S (I := I) g x 4 (metricRm04At (I := I) g x) ≤ R₁)
-    (hR₂ : normSq0S (I := I) h x 4 (metricRm04At (I := I) h x) ≤ R₂)
+    (hR₁ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (metricRm04At (I := I) g x) ≤ R₁)
+    (hR₂ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h x 4 (metricRm04At (I := I) h x) ≤ R₂)
     (hA : connectionDifferenceSq (I := I) g h x ≤ A) :
     metricDifferenceDensity (I := I) g h x ≤
       2 * (Module.finrank ℝ E : ℝ) + 2 * C ^ 2 * (Module.finrank ℝ E : ℝ) + A +
@@ -43,9 +42,9 @@ theorem metricDifferenceDensity_le_of_curvature_connection_bounds
   have hn : 0 ≤ n := Nat.cast_nonneg _
   have hC0 : 0 ≤ C := zero_le_one.trans hC
   have hself (g : SmoothRiemannianMetric I M) :
-      normSq0S (I := I) g x 2 (metricTensorField (I := I) g x) = n := by
-    obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
-    have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis hON
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (metricTensorField (I := I) g x) = n := by
+    obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+    have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     have hfield : metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
       ext v
       rw [metricTensorField_apply, metricTensor0S_apply]
@@ -54,20 +53,20 @@ theorem metricDifferenceDensity_le_of_curvature_connection_bounds
     rw [Fintype.card_fin,
       show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl] at hcard
     exact hcard
-  have hbackground : normSq0S (I := I) g x 2
+  have hbackground : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
       (metricTensorField (I := I) h x) ≤ C ^ 2 * n := by
-    have h := normSq0S_upper_le_of_equiv (I := I) h g
-      x 2 hC (metric_equiv_symm (I := I) g h x hC heq)
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_upper_le_of_equiv (I := I) h g
+      x 2 hC (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metric_equiv_symm (I := I) g h x hC heq)
       (metricTensorField (I := I) h x)
     simpa only [hself] using h
   have hmetric : metricDiffSq (I := I) g h x ≤ 2 * n + 2 * C ^ 2 * n := by
-    have hsub := _root_.DifferentialGeometry.Tensor0SBundle.normSq0S_sub_le (I := I) g x 2
+    have hsub := _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_sub_le (I := I) g x 2
       (metricTensorField (I := I) g x) (metricTensorField (I := I) h x)
     rw [hself] at hsub
-    change normSq0S (I := I) g x 2
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
       (metricTensorField (I := I) g x - metricTensorField (I := I) h x) ≤ _
     nlinarith only [hsub, hbackground]
-  have hcross : normSq0S (I := I) g x 4
+  have hcross : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
       (CovariantDerivative.riemannCurvature04At (I := I) g
         (metricCov (I := I) h) (metricCov_smooth (I := I) h) x) ≤
       n ^ 7 * C ^ 6 * R₂ :=
@@ -75,11 +74,11 @@ theorem metricDifferenceDensity_le_of_curvature_connection_bounds
       (mul_le_mul_of_nonneg_left hR₂ (by positivity))
   have hriemann : rmDiffSq (I := I) g h x ≤
       2 * R₁ + 2 * n ^ 7 * C ^ 6 * R₂ := by
-    have hsub := _root_.DifferentialGeometry.Tensor0SBundle.normSq0S_sub_le (I := I) g x 4
+    have hsub := _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_sub_le (I := I) g x 4
       (metricRm04At (I := I) g x)
       (CovariantDerivative.riemannCurvature04At (I := I) g
         (metricCov (I := I) h) (metricCov_smooth (I := I) h) x)
-    change normSq0S (I := I) g x 4
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
       (metricRm04At (I := I) g x -
         CovariantDerivative.riemannCurvature04At (I := I) g
           (metricCov (I := I) h) (metricCov_smooth (I := I) h) x) ≤ _

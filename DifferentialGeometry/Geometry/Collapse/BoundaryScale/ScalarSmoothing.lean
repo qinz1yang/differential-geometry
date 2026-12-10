@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem CompactCarrier.exists_smooth_scalar_approx (W : CompactCarrier.{u})
+theorem BoundaryScale.exists_smooth_scalar_approx (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {f : W.Carrier → ℝ} {L₀ : ℝ}
     (hf : ∀ x y, ENNReal.ofReal |f x - f y| ≤ ENNReal.ofReal L₀ * riemannianEDistOf g x y)
     {ε : ℝ} (hε : 0 < ε) :
@@ -78,7 +78,7 @@ theorem exists_smooth_scale_of_envelope (W : CompactCarrier.{u}) [ConnectedSpace
   set ε : ℝ := min (f x₀ / 2) (Λ / 2) with hε
   have hε0 : 0 < ε := lt_min (by positivity) (by positivity)
   obtain ⟨ρ, hρ, hclose, L, hL, hlip⟩ :=
-    CompactCarrier.exists_smooth_scalar_approx W g hf hε0
+    BoundaryScale.exists_smooth_scalar_approx W g hf hε0
   have hεm : ε ≤ f x₀ / 2 := min_le_left _ _
   have hεΛ : ε ≤ Λ / 2 := min_le_right _ _
   have hlow : ∀ p, l p / 2 ≤ ρ p := by

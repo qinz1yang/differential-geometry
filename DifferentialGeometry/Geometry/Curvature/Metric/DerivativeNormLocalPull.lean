@@ -44,7 +44,7 @@ theorem curvatureDerivativeNorm_localPullMetric
   obtain ⟨Φ, hxΦ, hfΦ⟩ := hf x
   let U : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hfU : IsLocalDiffeomorph I J ∞ (f ∘ (Subtype.val : U → M)) :=
     isLocalDiffeomorph_comp hf (isLocalDiffeomorph_subtype_val U)
   have hinj : Function.Injective (f ∘ (Subtype.val : U → M)) := by

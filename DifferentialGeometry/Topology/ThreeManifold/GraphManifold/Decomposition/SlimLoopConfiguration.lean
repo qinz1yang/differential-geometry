@@ -16,9 +16,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-abbrev slimWc : CompactCarrier.{0} := NoCuts.carrier sphereTwoTimesCircleLift
+abbrev slimWc : CompactCarrier.{0} := Geometrization.carrier sphereTwoTimesCircleLift
 
 def slimLoopDiffeomorph : slimWc.Carrier ≃ₘ⟮𝓡 3, 𝓡∂ 3⟯ slimPiece.Piece :=
   (wholeDiffeomorph sphereTwoTimesCircleLift).symm
@@ -58,7 +58,7 @@ def slimLoopSubmersion : SlimSubmersion slimWc where
   Base := Circle
   parent := ⊤
   parent_interior := fun x _ =>
-    ((NoCuts.interiorDiffeomorph sphereTwoTimesCircleLift).symm x).property
+    ((Geometrization.interiorDiffeomorph sphereTwoTimesCircleLift).symm x).property
   proj := slimLoopProjectionOnUniv
   proj_smooth := slimLoopProjectionOnUniv_contMDiff
   proj_submersion := slimLoopProjectionOnUniv_submersion
@@ -66,7 +66,7 @@ def slimLoopSubmersion : SlimSubmersion slimWc where
   slabImage := ∅
   facePoints := ∅
 
-def slimLoopDecompositionGeometry : SmoothDecompositionGeometry slimWc (BoundaryTori.empty slimWc) :=
+def slimLoopDecompositionGeometry : SmoothDecompositionGeometry slimWc (Geometrization.GraphPresentation.BoundaryTori.empty slimWc) :=
   SmoothDecompositionGeometry.smoothGeometry slimZero slimCusps slimLoopSubmersion
 
 theorem slimLoop_slabImage_union_facePoints_subset_interior : slimLoopSubmersion.slabImage ∪ slimLoopSubmersion.facePoints ⊆
@@ -123,4 +123,4 @@ def slimLoopCutGeometry : CutGeometry slimLoopDecompositionGeometry slimLoopCutC
     (fun i _ => i.elim0)
     (configurationResidualEmpty true) (configurationSharedEmpty true)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

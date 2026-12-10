@@ -9,10 +9,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -48,7 +49,7 @@ private theorem exists_common_flow_past_time_of_parabolicallyRmControlledBall_au
       ∃ U : Opens (H.stageAt t).Carrier,
         (U : Set (H.stageAt t).Carrier) = riemannianBallOf (H.stageMetric (H.activeStage t) t) p r ∧
         ∃ f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → U → (H.stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ H.activeStage t), ∀ x : U,
@@ -56,8 +57,8 @@ private theorem exists_common_flow_past_time_of_parabolicallyRmControlledBall_au
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
-              IsSolutionOn S (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) ∧
+            ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+              IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t₁, v ∈ H.stageDomain j.val →
                   S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
@@ -78,25 +79,25 @@ private theorem exists_common_flow_past_time_of_parabolicallyRmControlledBall_au
     exists_closedSlab_stageMetric_of_lt_stageEndTime H last t₂ hlast₂ ht₂
   let U : Opens (H.stageAt t).Carrier :=
     ⟨riemannianBallOf (H.stageMetric (H.activeStage t) t) p r,
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
+      isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ p) continuous_const⟩
   let G := C.restrictIncoming le_rfl C.lt le_rfl
   let L := C.endpointTerminalLimitMetric (H.stage last)
   have hG (v : ℝ) : G.flow.metric v = H.stageMetric last v := hCmetric v
   have hsurv (x : U) : x.val ∈ H.backwardSurvivorDomain first last hle :=
     ⟨(htraces x.val x.property).choose⟩
   let Ψ₀ : U → H.backwardSurvivorDomain first last hle := fun x => ⟨x.val, hsurv x⟩
-  have hΨ₀ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ₀ := fun x =>
+  have hΨ₀ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ₀ := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict hsurv (isLocalDiffeomorph_subtype_val U x)
   have hregular (x : U) : Ψ₀ x ∈ H.backwardSurvivorIncomingDomain first last hle G := by
     change x.val ∈ G.terminalRegularRegion
     rw [C.terminalRegularRegion_eq_univ]
     exact mem_univ _
   let Ψ : U → H.backwardSurvivorIncomingDomain first last hle G := fun x => ⟨Ψ₀ x, hregular x⟩
-  have hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ := fun x =>
+  have hΨ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict hregular (hΨ₀ x)
   let f (j : H.StageInterval first last) : U → (H.stage j.val).Carrier :=
     (H.backwardSurvivorMap first last hle j.val j.property.1 j.property.2 ∘ Subtype.val) ∘ Ψ
-  have hf (j : H.StageInterval first last) : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j) :=
+  have hf (j : H.StageInterval first last) : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j) :=
     isLocalDiffeomorph_comp
       (isLocalDiffeomorph_comp
         (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j.val j.property.1 j.property.2)
@@ -105,19 +106,19 @@ private theorem exists_common_flow_past_time_of_parabolicallyRmControlledBall_au
     H.backwardSurvivorMap_last first last hle (Ψ₀ x)
   obtain ⟨gflow, hslabs, hlast, _, hsol⟩ :=
     H.exists_backwardSurvivorIncoming_isSolutionOn first last hle G L hCinit
-  let S₀ : SolutionFamily (I := ThreeModel)
+  let S₀ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.backwardSurvivorIncomingDomain first last hle G) := { metric := gflow }
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorDomain first last hle).isOpen)
   let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
   have hat₁ : a.val ≤ t₁ := (show (a : ℝ) ≤ t from hat).trans htt₁.le
   let S := (S₀.localPullback Ψ hΨ)
-  have hS : IsSolutionOn S (RealTimeInterval.closed a.val t₁ hat₁) :=
+  have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ hat₁) :=
     isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
     (Icc_subset_Icc (H.activeStage_time_le a) ht₁₂.le)
     (Ioo_subset_Ioo (H.activeStage_time_le a) ht₁₂.le)
@@ -166,7 +167,7 @@ theorem exists_common_flow_past_time_of_parabolicallyRmControlledBall
       ∃ U : Opens (H.stageAt t).Carrier,
         (U : Set (H.stageAt t).Carrier) = riemannianBallOf (H.stageMetric (H.activeStage t) t) p r ∧
         ∃ f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → U → (H.stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ H.activeStage t), ∀ x : U,
@@ -174,8 +175,8 @@ theorem exists_common_flow_past_time_of_parabolicallyRmControlledBall
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
-              IsSolutionOn S (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) ∧
+            ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+              IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t₁, v ∈ H.stageDomain j.val →
                   S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
@@ -242,6 +243,6 @@ theorem exists_common_flow_past_time_of_parabolicallyRmControlledBall
   exact riemannianEDistOf_le_restrictOpen
     (H.stageMetric (H.activeStage t) t) U pU x
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

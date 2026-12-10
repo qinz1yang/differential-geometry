@@ -60,7 +60,7 @@ theorem nonempty_boundaryModel_oriented (W : CompactCarrier.{u}) [ConnectedSpace
     W₀ := W₀
     connected₀ := cS
     ψ := ψ
-    g₀ := Diffeomorph.pullbackMetricCross g ψ
+    g₀ := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ
     metric_eq := rfl
     B₀ := B.pullback ψ
     count_eq := rfl
@@ -77,17 +77,17 @@ theorem nonempty_boundaryModel_oriented (W : CompactCarrier.{u}) [ConnectedSpace
   exact h'
 
 theorem a01_boundary_lift (K : ℕ) (A : ℝ → ℝ)
-    (h0 : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    (h0 : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier) (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → Riemannian.curvatureDerivativesControlled g K A w₀ →
-        ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
+        boundaryVolumeCollapsed W g w₀ → Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A w₀ →
+        ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
           ∀ i, Set.range (G.external.torusMap (e i)) = B.component i) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier) (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → Riemannian.curvatureDerivativesControlled g K A w₀ →
-        ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
+        boundaryVolumeCollapsed W g w₀ → Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A w₀ →
+        ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
           ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
   obtain ⟨w₀, hw₀, hwu, H⟩ := h0
   refine ⟨w₀, hw₀, hwu, fun W _ g B hvc hcd => ?_⟩
@@ -96,7 +96,7 @@ theorem a01_boundary_lift (K : ℕ) (A : ℝ → ℝ)
   obtain ⟨G₀, e₀, he₀⟩ := H M.W₀ M.g₀ M.B₀ (BoundaryModel.boundaryVolumeCollapsed_iff.mpr hvc)
     (BoundaryModel.curvatureDerivativesControlled_iff.mpr hcd)
   refine ⟨G₀.liftAlong M.ψ hψ, (finCongr M.count_eq.symm).trans e₀, fun i => ?_⟩
-  refine (RawGraphPresentation.liftAlong_range G₀ M.ψ hψ
+  refine (Geometrization.GraphPresentation.RawGraphPresentation.liftAlong_range G₀ M.ψ hψ
     (e₀ (finCongr M.count_eq.symm i))).trans ?_
   rw [he₀ (finCongr M.count_eq.symm i), M.component_eq (finCongr M.count_eq.symm i)]
   exact congrArg B.component (Fin.ext rfl)
@@ -112,14 +112,14 @@ section MoveClosedModelUniverseLift
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.Naturality.Pullback
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 end DifferentialGeometry.Geometry.Collapse
 
@@ -127,8 +127,8 @@ namespace DifferentialGeometry.Geometry.Boundary.ClosedModel
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Geometry.Collapse
 
@@ -155,8 +155,8 @@ theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.psi_preservesO
       TangentSpace W.model (M.ψ x) => Orientation.map (Fin 3) L (M.orientation.orientation x))
     (LinearEquiv.ext fun v => rfl)
 
-theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.curvatureRadius_ne_top (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (p : M.X) :
-    curvatureRadius M.gX p ≠ ⊤ := by
+theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.curvatureRadius_ne_top (hfin : ∀ p, CurvatureRadius.curvatureRadius g p ≠ ⊤) (p : M.X) :
+    CurvatureRadius.curvatureRadius M.gX p ≠ ⊤ := by
   rw [M.curvatureRadius_eq]
   exact hfin _
 
@@ -168,15 +168,15 @@ theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.closedCollapse
     rw [h.1] at hb
     exact hb.symm.trans (Set.preimage_empty)
   · rintro (p : M.X) r hr hrad
-    have e1 : curvatureRadius g (M.ψ p) = ENNReal.ofReal r := by
+    have e1 : CurvatureRadius.curvatureRadius g (M.ψ p) = ENNReal.ofReal r := by
       rw [← M.curvatureRadius_eq]
       exact hrad
     exact (M.ballVolume_eq p r).trans_le (h.2.1 (M.ψ p) r hr e1)
   · rintro (p : M.X) w r hw hw' hr hrad hvol k hk (q : M.X) hq
-    have e1 : ENNReal.ofReal r < curvatureRadius g (M.ψ p) := by
+    have e1 : ENNReal.ofReal r < CurvatureRadius.curvatureRadius g (M.ψ p) := by
       rw [← M.curvatureRadius_eq]
       exact hrad
-    have e2 : ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g (M.ψ p) r := by
+    have e2 : ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g (M.ψ p) r := by
       rw [← M.ballVolume_eq]
       exact hvol
     have e3 : M.ψ q ∈ riemannianBallOf g (M.ψ p) r := (M.ball_eq_preimage p r).le hq
@@ -190,31 +190,31 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Geometry.Boundary
 
 theorem closed_aux_univ {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hDI : ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier),
-      (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
-        Nonempty (RawGraphPresentation W) ∨
+      (∀ p, CurvatureRadius.curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-            Riemannian.SectionalBoundedBelow g' 0))
+            Comparison.SectionalBoundedBelow g' 0))
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
-    (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (hcol : closedCollapseHypotheses W g K A w₀) :
-    Nonempty (RawGraphPresentation W) ∨
+    (hfin : ∀ p, CurvatureRadius.curvatureRadius g p ≠ ⊤) (hcol : closedCollapseHypotheses W g K A w₀) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-        Riemannian.SectionalBoundedBelow g' 0) := by
+        Comparison.SectionalBoundedBelow g' 0) := by
   obtain ⟨M⟩ := Boundary.nonempty_closedModel W g ⟨hcol.1, inferInstance⟩
   have : ConnectedSpace M.carrier.Carrier :=
     M.ψ.toHomeomorph.connectedSpace_iff.mpr inferInstance
   rcases hDI M.carrier M.gX (M.curvatureRadius_ne_top hfin)
       (M.closedCollapseHypotheses hcol) with ⟨⟨G₀⟩⟩ | ⟨-, g₀, hg₀⟩
   · exact Or.inl ⟨G₀.liftAlong M.psi M.psi_preservesOrientation⟩
-  · exact Or.inr ⟨hcol.1, Diffeomorph.pullbackMetricCross g₀ M.psi.symm,
+  · exact Or.inr ⟨hcol.1, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g₀ M.psi.symm,
       sectionalBoundedBelow_pullbackMetricCross g₀ M.psi.symm hg₀⟩
 
 end DifferentialGeometry.Geometry.Collapse

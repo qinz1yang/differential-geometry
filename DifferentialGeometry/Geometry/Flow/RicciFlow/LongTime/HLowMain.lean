@@ -19,19 +19,18 @@ open DifferentialGeometry.Analysis.Calculus
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Image
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {st : ℝ} {acc : ℝ → ℝ}
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
@@ -52,9 +51,9 @@ theorem ball_image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
     (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint (acc t)⁻¹)
     (hδ : acc t ≤ 1 / 8) {r : ℝ} (hr : 0 < r) (hrn : r ≤ (acc t)⁻¹) :
     ENNReal.ofReal (2 / 3) *
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) Hm.Carrier Hm.metric
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) Hm.Carrier Hm.metric
           (riemannianBallOf Hm.metric y (r / 2)) ≤
-      ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
+      DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
         (mp t ht y) r := by
   have hnpos : 0 < (acc t)⁻¹ := inv_pos.mpr (hD.2.2.2.2.1 t ht)
   have hS : IsOpen (riemannianBallOf Hm.metric y (r / 2)) := Geometry.Metric.isOpen_riemannianBallOf Hm.metric y (r / 2)
@@ -112,7 +111,7 @@ theorem ball_image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
     have hnn := metric_inner_self_nonneg Hm.metric x.val v
     change gb.inner _ _ _ ≤ _ at hup
     nlinarith
-  have hcap := DifferentialGeometry.Geometry.Metric.image_closedBall_subset_ball_of_metric_upper_on_opens gb Hm.metric (dom t)
+  have hcap := DifferentialGeometry.Geometry.Comparison.image_closedBall_subset_ball_of_metric_upper_on_opens gb Hm.metric (dom t)
     (fun x : dom t => mp t ht x) hf hinj ⟨y, hSU (by
       change riemannianEDistOf Hm.metric y y < ENNReal.ofReal (r / 2)
       rw [riemannianEDistOf_self]
@@ -129,7 +128,7 @@ theorem ball_image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
 
 end Image
 
-theorem exists_uniform_ballVolume_lower_of_hyperbolic_model_embedding {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_uniform_ballVolume_lower_of_hyperbolic_model_embedding {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (sH : ℝ) (hsH : 0 < sH) (αH : ℝ → ℝ)
       (ΩH : TopologicalSpace.Opens (ℝ × H.Carrier))
@@ -143,9 +142,9 @@ theorem exists_uniform_ballVolume_lower_of_hyperbolic_model_embedding {P : Orien
           Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
       ∀ R : ℝ, ∃ w : ℝ, 0 < w ∧ ∃ T : ℝ, ∀ t (ht : sH ≤ t), T ≤ t →
         ∀ y ∈ riemannianBallOf H.metric H.basepoint R, ∃ r : ℝ, 0 < r ∧
-          curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hsH.trans_le ht))
+          CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hsH.trans_le ht))
             (postMetric F.observation t)) (mapH t ht y) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (hsH.trans_le ht)) (postMetric F.observation t)) (mapH t ht y) r := by
   intro H sH hsH αH ΩH mapH hpos hdec hsm hemb hball hck R
   have hD : ((∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice ΩH t)) ∧

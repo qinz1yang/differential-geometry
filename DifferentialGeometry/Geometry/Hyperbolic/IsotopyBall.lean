@@ -8,7 +8,6 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 universe u

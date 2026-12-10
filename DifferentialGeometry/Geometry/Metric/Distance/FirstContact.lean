@@ -9,7 +9,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -22,8 +21,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open DifferentialGeometry.Geometry (exists_closest_level_in_complete_extension nearest_level_edist_le)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_first_level_closedBall_or_largeBall
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (hf : Continuous f)

@@ -8,9 +8,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -35,7 +34,7 @@ private theorem extend_before_control_time (g₀ : SmoothRiemannianMetric I M)
     have hsub : Icc 0 t ⊆ Ico 0 τ := fun r hr => ⟨hr.1, hr.2.trans_lt htτ⟩
     have hh := curvature_bound_from_initial_compact t ht0 K (htτ.le.trans hτ) _ P.S P.isSolution
       hsub (fun r hr => ⟨hr.1, hr.2.trans htτ⟩)
-      (fun x₀ i j => (P.joint x₀ i j).mono (prod_mono hsub subset_rfl)) hi t ⟨ht0, le_rfl⟩ x
+      (fun x₀ i j => (P.joint x₀ i j).mono (_root_.Set.prod_mono hsub subset_rfl)) hi t ⟨ht0, le_rfl⟩ x
     have hs := (Real.sqrt_le_iff.mp hh).2
     rw [Real.sq_sqrt (by nlinarith [sq_nonneg K] : 0 ≤ 2 * K ^ 2 + 1)] at hs
     exact hs
@@ -75,7 +74,7 @@ theorem exists_compact_flow_beyond_control_time (g₀ : SmoothRiemannianMetric I
     exact (flowAt 0 ht).start
   have hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (Ico 0 Tsup ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     apply contMDiffOn_of_locally_contMDiffOn
@@ -106,9 +105,9 @@ theorem exists_compact_flow_beyond_control_time (g₀ : SmoothRiemannianMetric I
       (congrArg (fun m : SmoothRiemannianMetric I M => m.inner x v w) het)
     rw [← het] at hh
     exact hh
-  let S : SolutionFamily (I := I) (M := M) :=
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := g }
-  have hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tsup hTsup) := solutionOn_of_joint hTsup g hjoint hpde
+  have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tsup hTsup) := solutionOn_of_joint hTsup g hjoint hpde
   let P : FlowTo g₀ Tsup := ⟨hTsup, S, hS, hzero, hjoint, hpde⟩
   obtain ⟨ε, hε, hwide⟩ := extend_before_control_time g₀ Tsup P hdim K hTsupbound hinit
   have hle : Tsup + ε ≤ Tsup := le_csSup hbdd (show Tsup + ε ∈ ends from hwide)
@@ -119,7 +118,7 @@ private theorem sqrt_normSq0S_metricRm04_scale (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (x : M) :
     Real.sqrt (normSq0S (scaleMetric c hc g) x 4 (metricRm04 (scaleMetric c hc g) x)) =
       Real.sqrt (normSq0S g x 4 (metricRm04 g x)) / c := by
-  convert! CheegerGromovCompactness.curvDerivNorm_scaleMetric g c hc 0 x using 1
+  convert! CurvatureOperator.Derivatives.curvDerivNorm_scaleMetric g c hc 0 x using 1
   simp only [pow_zero, mul_one]
   rfl
 
@@ -154,13 +153,13 @@ theorem exists_compact_flow_scaled_curvature_bound
     have htQ : t * Q ∈ Icc 0 (compactCurvatureControlTime 3 K) :=
       ⟨mul_nonneg ht.1 hQ.le, (le_div_iff₀ hQ).mp ht.2⟩
     have hsub : Icc 0 (compactCurvatureControlTime 3 K) ⊆
-        (RealTimeInterval.closedOpen 0 U P.time_pos).carrier :=
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 U P.time_pos).carrier :=
       fun r hr => ⟨hr.1, hr.2.trans_lt hU'⟩
     let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
     have hb := curvature_bound_from_initial_compact (compactCurvatureControlTime 3 K)
       (compactCurvatureControlTime_pos 3 K).le K (by rw [hdim]) _ P.S P.isSolution hsub
       (fun r hr => ⟨hr.1, hr.2.trans hU'⟩)
-      (fun x₀ i j => (P.joint x₀ i j).mono (prod_mono hsub subset_rfl))
+      (fun x₀ i j => (P.joint x₀ i j).mono (_root_.Set.prod_mono hsub subset_rfl))
       (fun x => by rw [show P.S.metric 0 = gQ from P.start]; exact hnorm x)
       (t * Q) htQ x
     rw [hmetric, sqrt_normSq0S_metricRm04_scale, div_inv_eq_mul]

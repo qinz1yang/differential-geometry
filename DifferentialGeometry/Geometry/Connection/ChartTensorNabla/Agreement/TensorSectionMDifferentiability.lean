@@ -9,13 +9,12 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Part
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -28,10 +27,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.Tensor0SPartialEval
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 def TensorSectionMDiffAt (n : ℕ)
     (T : Π b : M, Tensor0SSpace n I b) (b : M) : Prop :=
@@ -94,7 +91,7 @@ theorem mdifferentiableAt_curriedSection_of_section
       (fun b' : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)
         b' (curriedSection I M T b')) b :=
-  (mdifferentiableAt_curriedSection_iff_section (I := I) (M := M) T).mp hT_at
+  (Connection.Realization.mdifferentiableAt_curriedSection_iff_section (I := I) (M := M) T).mp hT_at
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in

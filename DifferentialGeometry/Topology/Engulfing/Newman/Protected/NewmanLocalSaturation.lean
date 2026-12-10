@@ -24,14 +24,14 @@ theorem exists_finite_polyhedral_neighborhood {A U : Set F}
     ∃ B : SimplicialComplex ℝ F, B.faces.Finite ∧ A ⊆ B.space ∧ B.space ⊆ U ∧
       ∀ s ∈ B.faces, s.card ≤ Module.finrank ℝ F + 1 := by
   classical
-  obtain ⟨K, _, hK, _, hAK, _⟩ := exists_finite_convex_complex_containing_bounded
+  obtain ⟨K, _, hK, _, hAK, _⟩ := PiecewiseLinear.Approximation.exists_finite_convex_complex_containing_bounded
     (⊥ : SimplicialComplex ℝ F) finite_empty A hA.isBounded
   have hdim : ∀ s ∈ K.faces, s.card ≤ Module.finrank ℝ F + 1 := by
     intro s hs
     simpa only [Fintype.card_coe] using (K.indep hs).card_le_finrank_succ.trans
       (Nat.add_le_add_right (Submodule.finrank_le _) 1)
   obtain ⟨P, _, B, _, _, _, hPdim, _, _, _, _, hB, hBP, hBU, hAB, _⟩ :=
-    exists_subcomplex_neighborhood_preserving K ⊥ hK (empty_subset _) hA
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.exists_subcomplex_neighborhood_preserving K ⊥ hK (empty_subset _) hA
       (fun x hx => interior_subset (hAK (Or.inr hx))) hU hAU hdim
   exact ⟨B, hB, hAB, hBU, fun s hs => hPdim s (hBP hs)⟩
 
@@ -54,7 +54,7 @@ theorem exists_local_saturated_protected_complex
     (hHd : ∀ s ∈ H.faces, s.card ≤ p + 1) (hTd : ∀ t ∈ T.faces, t.card ≤ q)
     (hqp : q ≤ p + 1) :
     ∃ G D R P : SimplicialComplex ℝ E,
-      G.faces.Finite ∧ G.space = C.space ∧ simplicialRefines G C ∧
+      G.faces.Finite ∧ G.space = C.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines G C ∧
       (∀ s ∈ G.faces, s.card ≤ d + 1) ∧ D.faces.Finite ∧ D.faces ⊆ G.faces ∧
       D.space = C.space ∩ f ⁻¹' ((f '' (C ⊓ H).space ∩ B.space) ∪ T.space) ∧
       (∀ s ∈ D.faces, s.card ≤ p + 1) ∧
@@ -66,7 +66,7 @@ theorem exists_local_saturated_protected_complex
     (C ⊓ H) (hC.subset (fun _ hs => hs.1)) f (fun s hs => hf s hs.1)
     (fun s hs => hHd s hs.2)
   obtain ⟨A, B', hA, -, -, hAdim, hB', hB'A, hB'space, -⟩ :=
-    exists_common_triangulation T₀ B hT₀ hB hT₀dim
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_common_triangulation T₀ B hT₀ hB hT₀dim
   obtain ⟨G, D, R, P, hG, hGspace, href, hGdim, hD, hDG, hDspace, hDdim,
     hRD, hPD, hfaces, hRspace, hPspace, hPdim, -⟩ :=
     exists_saturated_protected_complex C hC f hf hinj B' T hB' hT hd
@@ -87,9 +87,9 @@ theorem exists_global_local_saturation [FiniteDimensional ℝ E]
     (hHd : ∀ s ∈ H.faces, s.card ≤ p + 1) (hTd : ∀ t ∈ T.faces, t.card ≤ q)
     (hqp : q ≤ p + 1) :
     ∃ G L' D R P : SimplicialComplex ℝ E,
-      G.faces.Finite ∧ G.space = K.space ∧ simplicialRefines G K ∧
+      G.faces.Finite ∧ G.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines G K ∧
       (∀ s ∈ G.faces, s.card ≤ d + 1) ∧
-      L'.faces ⊆ G.faces ∧ L'.space = L.space ∧ simplicialRefines L' L ∧
+      L'.faces ⊆ G.faces ∧ L'.space = L.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L' L ∧
       D.faces ⊆ G.faces ∧ R.faces ⊆ G.faces ∧ P.faces ⊆ G.faces ∧
       D.space = C.space ∩ f ⁻¹' ((f '' (C.space ∩ H.space) ∩ B.space) ∪ T.space) ∧
       R.space = H.space ∪ (C.space ∩ f ⁻¹' (f '' (C.space ∩ H.space) ∩ B.space)) ∧
@@ -108,46 +108,46 @@ theorem exists_global_local_saturation [FiniteDimensional ℝ E]
       (fun s hs => hd s (hCK hs)) hHd hTd hqp
   have hG₀K : G₀.space ⊆ K.space := hG₀space.subset.trans (DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := C) hCK)
   obtain ⟨G, J, hG, hGspace, hGref, hGdim, -, hJG, hJspace, hJref⟩ :=
-    exists_subdivision_containing_complex K G₀ hK hG₀ hG₀K hd
-  let L' := complexRestriction G L
-  let H' := complexRestriction G H
-  let D := complexRestriction J D₀
-  let R' := complexRestriction J R₀
-  let P := complexRestriction J P₀
-  have hL'G : L'.faces ⊆ G.faces := complexRestriction_faces_subset _ _
-  have hH'G : H'.faces ⊆ G.faces := complexRestriction_faces_subset _ _
-  have hDG : D.faces ⊆ G.faces := (complexRestriction_faces_subset J D₀).trans hJG
-  have hR'G : R'.faces ⊆ G.faces := (complexRestriction_faces_subset J R₀).trans hJG
-  have hPG : P.faces ⊆ G.faces := (complexRestriction_faces_subset J P₀).trans hJG
-  have hL'space : L'.space = L.space := complexRestriction_space_of_refines _ _ _ hGref hGspace hLK
-  have hH'space : H'.space = H.space := complexRestriction_space_of_refines _ _ _ hGref hGspace hHK
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_complex K G₀ hK hG₀ hG₀K hd
+  let L' := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction G L
+  let H' := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction G H
+  let D := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction J D₀
+  let R' := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction J R₀
+  let P := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction J P₀
+  have hL'G : L'.faces ⊆ G.faces := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset _ _
+  have hH'G : H'.faces ⊆ G.faces := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset _ _
+  have hDG : D.faces ⊆ G.faces := (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset J D₀).trans hJG
+  have hR'G : R'.faces ⊆ G.faces := (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset J R₀).trans hJG
+  have hPG : P.faces ⊆ G.faces := (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset J P₀).trans hJG
+  have hL'space : L'.space = L.space := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines _ _ _ hGref hGspace hLK
+  have hH'space : H'.space = H.space := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines _ _ _ hGref hGspace hHK
   have hDspace : D.space = D₀.space :=
-    complexRestriction_space_of_refines J G₀ D₀ hJref hJspace hD₀G₀
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines J G₀ D₀ hJref hJspace hD₀G₀
   have hR'space : R'.space = R₀.space :=
-    complexRestriction_space_of_refines J G₀ R₀ hJref hJspace (hR₀D₀.trans hD₀G₀)
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines J G₀ R₀ hJref hJspace (hR₀D₀.trans hD₀G₀)
   have hPspace : P.space = P₀.space :=
-    complexRestriction_space_of_refines J G₀ P₀ hJref hJspace (hP₀D₀.trans hD₀G₀)
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines J G₀ P₀ hJref hJspace (hP₀D₀.trans hD₀G₀)
   have hCHspace : (C ⊓ H).space = C.space ∩ H.space := subcomplex_inf_space K C H hCK hHK
   rw [hCHspace] at hD₀space hR₀space
   let R := subcomplexPair G H' R' hH'G hR'G
-  have hDref : simplicialRefines D C := by
+  have hDref : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines D C := by
     intro s hs
     obtain ⟨t, ht, hst⟩ := hJref s hs.1
     obtain ⟨u, hu, htu⟩ := hG₀ref t ht
     exact ⟨u, hu, hst.trans htu⟩
   refine ⟨G, L', D, R, P, hG, hGspace, hGref, hGdim, hL'G, hL'space,
-    complexRestriction_refines_right _ _, hDG, subcomplexPair_faces_subset _ _ _ _ _, hPG,
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right _ _, hDG, subcomplexPair_faces_subset _ _ _ _ _, hPG,
     hDspace.trans hD₀space, ?_, hPspace.trans hP₀space, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [show R.space = H'.space ∪ R'.space from subcomplexPair_space _ _ _ _ _,
       hH'space, hR'space, hR₀space]
-  · exact (complexRestriction_refines_right J D₀).face_card_le_bound hD₀dim
+  · exact (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right J D₀).face_card_le_bound hD₀dim
   · intro s hs
     rw [show R.faces = H'.faces ∪ R'.faces from subcomplexPair_faces _ _ _ _ _] at hs
     rcases hs with hs | hs
-    · exact (complexRestriction_refines_right G H).face_card_le_bound hHd s hs
-    · exact (complexRestriction_refines_right J R₀).face_card_le_bound
+    · exact (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right G H).face_card_le_bound hHd s hs
+    · exact (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right J R₀).face_card_le_bound
         (fun t ht => hD₀dim t (hR₀D₀ ht)) s hs
-  · exact (complexRestriction_refines_right J P₀).face_card_le_bound hP₀dim
+  · exact (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right J P₀).face_card_le_bound hP₀dim
   · intro s hs
     obtain ⟨t, ht, hst⟩ := hDref s hs
     obtain ⟨A, hA⟩ := hf t ht
@@ -181,7 +181,7 @@ theorem exists_chart_affine_on_source_faces {M : Type*} [TopologicalSpace M]
   intro s hs
   by_cases hmeet : ∃ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) ∧ f x ∈ U
   · obtain ⟨x, hx, hxU⟩ := hmeet
-    have hsC := face_mem_subcomplex_of_mem_interior K C hCK hs hx (hcore x hxU)
+    have hsC := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.face_mem_subcomplex_of_mem_interior K C hCK hs hx (hcore x hxU)
     obtain ⟨A, hA⟩ := ha s hsC
     exact ⟨A, fun y hy hyU => (hcoords y hyU).trans (hA hy)⟩
   · exact ⟨0, fun x hx hxU => (hmeet ⟨x, hx, hxU⟩).elim⟩

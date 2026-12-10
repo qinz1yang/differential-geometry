@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Model
 
@@ -41,10 +40,10 @@ variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K
 open Classical in
 theorem sgpFullGraph_blockRestrict (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (u : ℝ) :
-    blockRestrict (slimOrZeroTags L Z) (fullGraph L Z i sgn c zsgn zc u) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (slimOrZeroTags L Z) (fullGraph L Z i sgn c zsgn zc u) =
       fullGraph L Z i sgn c zsgn zc u := by
   refine PiLp.ext fun t => ?_
-  rw [blockRestrict_apply]
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with ht
   · rfl
   · rw [full_graph_apply]
@@ -137,12 +136,12 @@ theorem cgpGlobalMap_slim_block (i : L.slim.finite_centres.toFinset) (q : X) :
   rfl
 
 theorem own_coordinate (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
-    ∃ Pc : BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ] ℝ, (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
+    ∃ Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ] ℝ, (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
       (∀ u, Pc (fullGraph L Z i sgn c zsgn zc u) = u) ∧
       ∀ q, L.slim.cutoff i.1 q = 1 →
         Pc ((ρ i.1)⁻¹ • Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) q) =
           (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q := by
-  let f : BlockSpace (fun _ : BlockTag L Z => ℝ²) →ₗ[ℝ] ℝ :=
+  let f : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) →ₗ[ℝ] ℝ :=
     { toFun := fun z => (z (.inr (.inl i))).fst 0
       map_add' := fun z w => by simp
       map_smul' := fun a z => by simp }
@@ -173,7 +172,7 @@ theorem own_coordinate (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X �
     simpa [planeAxis_apply] using hc
 
 theorem sgpFullGraph_marker_fderiv_of_close (hΔ : 0 < Δ) (i a : L.slim.finite_centres.toFinset)
-    (sgn c zsgn zc : X → ℝ) {y : BlockSpace (fun _ : BlockTag L Z => ℝ²)} {u η eg : ℝ}
+    (sgn c zsgn zc : X → ℝ) {y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)} {u η eg : ℝ}
     (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) (hs : 99 / 100 ≤ ρ i.1 / ρ a.1)
     (hη : |η| ≤ 351 / 49 * (10 ^ 5 * Δ)) (hℓ : 1 ≤ 10 ^ 5 * Δ)
     (hTG : ‖(ρ a.1)⁻¹ • y - fullGraph L Z a sgn c zsgn zc u‖ < eg)

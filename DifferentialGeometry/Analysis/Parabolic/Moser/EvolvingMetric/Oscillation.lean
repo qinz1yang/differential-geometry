@@ -17,12 +17,11 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
 open DifferentialGeometry.Analysis.Integration.Measure
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -149,11 +148,11 @@ theorem evolvingCutoffMass_pos
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   let : μ.IsOpenPosMeasure := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g t)
+    exact Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g t)
   obtain ⟨x, hx⟩ := hne
   have hsq : cutoff x ^ 2 ≠ 0 := pow_ne_zero 2 hx
   simp only [evolvingCutoffMass, evolvingLocalizedIntegral, mul_one]
@@ -236,7 +235,7 @@ private theorem integrable_evolving_weighted_deriv_terms
   let timeDeriv : M → ℝ := fun x => deriv (fun s => u s x) t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   let F : C^∞⟮(modelWithCornersSelf ℝ ℝ).prod I, ℝ × M; ℝ⟯ :=
     ⟨fun p => u p.1 p.2, hu⟩
@@ -290,7 +289,7 @@ theorem hasDerivAt_evolvingLocalizedAverage
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have hterms := integrable_evolving_weighted_deriv_terms
     (I := I) (M := M) g cutoff u t hg hcutoff hu
@@ -507,7 +506,7 @@ theorem evolving_volume_covariance_lower_bound
     (1 / 2) * traceTimeDerivMetric (I := I) g t x
   let : IsFiniteMeasureOnCompacts μ := by
     dsimp only [μ, riemannianMeasureFamily]
-    exact riemannianVolumeMeasure_isFiniteMeasureOnCompacts
+    exact Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
       (I := I) (M := M) (g t)
   have hu_t : Continuous (u t) :=
     (hu.comp (contMDiff_const.prodMk contMDiff_id)).continuous

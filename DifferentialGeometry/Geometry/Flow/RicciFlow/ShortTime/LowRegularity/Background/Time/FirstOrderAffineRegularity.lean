@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
 
+open DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Time
+
 @[expose] public section
 
 noncomputable section
@@ -10,17 +12,13 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Time
 
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin ccToHsLin_dense)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral (ccToHsLin ccToHsLin_dense)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -30,18 +28,18 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-noncomputable abbrev FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2
+noncomputable abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2
     (g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
-  tensorHsInclusion (I := I) (M := M) (g := g)
+  Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
-noncomputable abbrev FirstOrderAffineRegularity.metricH2ToMetricH1
+noncomputable abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricH2ToMetricH1
     (g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
-  tensorHsInclusion (I := I) (M := M) (g := g)
+  Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
 theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_ball_bound
@@ -50,7 +48,7 @@ theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_ball_bound
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (hpair : BackgroundFirstOrderActionThirdToSecondOrderCorePair (I := I) (M := M)
       g g hρ hδ0 hδ_le hreal)
     {R : ℝ} (hR : 0 ≤ R) :
@@ -137,7 +135,7 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrderBackground_ball_bound
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (hpair : BackgroundFirstOrderActionCorePair (I := I) (M := M)
       g g hρ hδ0 hδ_le hreal)
     {R : ℝ} (hR : 0 ≤ R) :
@@ -224,7 +222,7 @@ theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_time_bound
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (hpair : BackgroundFirstOrderActionThirdToSecondOrderCorePair (I := I) (M := M)
       g g hρ hδ0 hδ_le hreal)
     {T R : ℝ} (hR : 0 ≤ R)
@@ -262,7 +260,7 @@ noncomputable def highAffineFirstOrderActionBackground
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u : ℝ → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     ℝ → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
@@ -270,7 +268,7 @@ noncomputable def highAffineFirstOrderActionBackground
     (lowerScaleFirstOrderActionThirdToSecondOrderBackground (I := I) (M := M)
       g g hρ hδ0 hδ_le hreal (u t)).comp
         (radialCLM (I := I) (M := M) g (by norm_num) ρ
-          (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)))
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)))
 
 theorem highAffineFirstOrderActionBackground_norm_le
     (g : SmoothRiemannianMetric I M) {ρ δ : ℝ}
@@ -278,7 +276,7 @@ theorem highAffineFirstOrderActionBackground_norm_le
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u : ℝ → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) (t : ℝ) :
     ‖highAffineFirstOrderActionBackground (I := I) (M := M)
         g hρ hδ0 hδ_le hreal u t‖ ≤
@@ -288,7 +286,7 @@ theorem highAffineFirstOrderActionBackground_norm_le
     g g hρ hδ0 hδ_le hreal (u t)
   let R3 := radialCLM (I := I) (M := M) g
     (show (0 : ℝ) ≤ 3 by norm_num) ρ
-      (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))
   have hR3 : ‖R3‖ ≤ 1 :=
     radialCLM_norm (I := I) (M := M) g (by norm_num) hρ _
   change ‖A1.comp R3‖ ≤ ‖A1‖
@@ -304,7 +302,7 @@ theorem highAffineFirstOrderActionBackground_memLp_and_bounded
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (hpair : BackgroundFirstOrderActionThirdToSecondOrderCorePair (I := I) (M := M)
       g g hρ hδ0 hδ_le hreal)
     {T R : ℝ} (hR : 0 ≤ R)
@@ -325,12 +323,12 @@ theorem highAffineFirstOrderActionBackground_memLp_and_bounded
     lowerScaleFirstOrderActionThirdToSecondOrderBackground_time_bound (I := I) (M := M)
       g hρ hδ0 hδ_le hreal hpair hR u hu hball
   have hju : AEStronglyMeasurable
-      (fun t => FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)) (timeMeasure T) :=
-    (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
+      (fun t => DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)) (timeMeasure T) :=
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
   have hR3 : AEStronglyMeasurable
       (fun t => radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 3 by norm_num) ρ
-          (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))) (timeMeasure T) :=
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))) (timeMeasure T) :=
     radialCLM_aemeas (I := I) (M := M) g (by norm_num) hju
   have hmeas : AEStronglyMeasurable
       (highAffineFirstOrderActionBackground (I := I) (M := M)
@@ -372,7 +370,7 @@ noncomputable def lowAffineFirstOrderActionBackground
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u : ℝ → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     ℝ → DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
@@ -380,7 +378,7 @@ noncomputable def lowAffineFirstOrderActionBackground
     (lowerScaleFirstOrderActionSecondToFirstOrderBackground (I := I) (M := M)
       g g hρ hδ0 hδ_le hreal (u t)).comp
         (radialCLM (I := I) (M := M) g (by norm_num) ρ
-          (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)))
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)))
 
 theorem lowAffineFirstOrderActionBackground_norm_le
     (g : SmoothRiemannianMetric I M) {ρ δ : ℝ}
@@ -388,7 +386,7 @@ theorem lowAffineFirstOrderActionBackground_norm_le
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u : ℝ → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) (t : ℝ) :
     ‖lowAffineFirstOrderActionBackground (I := I) (M := M)
         g hρ hδ0 hδ_le hreal u t‖ ≤
@@ -398,7 +396,7 @@ theorem lowAffineFirstOrderActionBackground_norm_le
     g g hρ hδ0 hδ_le hreal (u t)
   let R2 := radialCLM (I := I) (M := M) g
     (show (0 : ℝ) ≤ 2 by norm_num) ρ
-      (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))
   have hR2 : ‖R2‖ ≤ 1 :=
     radialCLM_norm (I := I) (M := M) g (by norm_num) hρ _
   change ‖A1.comp R2‖ ≤ ‖A1‖
@@ -415,20 +413,20 @@ theorem affineFirstOrderActionBackground_extensions_commute
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (hHi : BackgroundFirstOrderActionThirdToSecondOrderCorePair (I := I) (M := M)
       g g hρ.le hδ0 hδ_le hreal)
     (hLo : BackgroundFirstOrderActionCorePair (I := I) (M := M)
       g g hρ.le hδ0 hδ_le hreal)
     (u : ℝ → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) (t : ℝ) :
-    (FirstOrderAffineRegularity.metricH2ToMetricH1 (I := I) (M := M) g).comp
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricH2ToMetricH1 (I := I) (M := M) g).comp
         (highAffineFirstOrderActionBackground (I := I) (M := M)
           g hρ.le hδ0 hδ_le hreal u t) =
       (lowAffineFirstOrderActionBackground (I := I) (M := M)
           g hρ.le hδ0 hδ_le hreal u t).comp
-        (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g) := by
-  let J12 := FirstOrderAffineRegularity.metricH2ToMetricH1 (I := I) (M := M) g
-  let J23 := FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g) := by
+  let J12 := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricH2ToMetricH1 (I := I) (M := M) g
+  let J23 := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
   let AHi := lowerScaleFirstOrderActionThirdToSecondOrderBackground (I := I) (M := M)
     g g hρ.le hδ0 hδ_le hreal (u t)
   let ALo := lowerScaleFirstOrderActionSecondToFirstOrderBackground (I := I) (M := M)
@@ -458,7 +456,7 @@ theorem lowAffineFirstOrderActionBackground_memLp_and_bounded
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (hpair : BackgroundFirstOrderActionCorePair (I := I) (M := M)
       g g hρ hδ0 hδ_le hreal)
     {T R : ℝ} (hR : 0 ≤ R)
@@ -483,12 +481,12 @@ theorem lowAffineFirstOrderActionBackground_memLp_and_bounded
         g g hρ hδ0 hδ_le hreal (u t)) (timeMeasure T) :=
     lowerScaleFirstOrderActionSecondToFirstOrderBackground_aestronglyMeasurable (I := I) (M := M) g g hpair u hu
   have hju : AEStronglyMeasurable
-      (fun t => FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)) (timeMeasure T) :=
-    (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
+      (fun t => DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)) (timeMeasure T) :=
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
   have hR2 : AEStronglyMeasurable
       (fun t => radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 2 by norm_num) ρ
-          (FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))) (timeMeasure T) :=
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))) (timeMeasure T) :=
     radialCLM_aemeas (I := I) (M := M) g (by norm_num) hju
   have hmeas : AEStronglyMeasurable
       (lowAffineFirstOrderActionBackground (I := I) (M := M)
@@ -524,6 +522,6 @@ theorem lowAffineFirstOrderActionBackground_memLp_and_bounded
       (p := 2) (μ := timeMeasure T) hmeas C hbd
   exact ⟨C, hC, hmeas, hmem, hbd⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Time
 
 end

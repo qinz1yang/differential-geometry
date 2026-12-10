@@ -13,10 +13,10 @@ open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,7 +32,7 @@ theorem exists_covariantJetNormSq_operatorFieldComposition_tame_bound
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
         covariantJetNormSq (I := I) (M := M) g m
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
           C * (covariantJetNormSq (I := I) (M := M) g m Φ *
               covariantJetNormSq (I := I) (M := M) g
                 (max (m - 1) (Module.finrank ℝ E / 2 + 1)) W +
@@ -89,7 +89,7 @@ theorem exists_covariantJetNormSq_operatorFieldComposition_tame_bound
       (fun j _ _ => sq_nonneg _)
   have hmain := hKle m Φ W A B hA_nn hB_nn hΦsup hWsup
   have hmain' : covariantJetNormSq (I := I) (M := M) g m
-      (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+      (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
         K m * (B ^ 2 * SΦ + A ^ 2 * SW) := by
     simpa only [covariantJetNormSq, hSΦ_def, hSW_def] using hmain
   have hcoef : CW ^ 2 * LW * SΦ + CΦ ^ 2 * LΦ * SW ≤
@@ -98,7 +98,7 @@ theorem exists_covariantJetNormSq_operatorFieldComposition_tame_bound
       mul_nonneg (sq_nonneg CW) (mul_nonneg hLΦ_nn hSW_nn)]
   calc
     covariantJetNormSq (I := I) (M := M) g m
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
       K m * (B ^ 2 * SΦ + A ^ 2 * SW) := hmain'
     _ = K m * (CW ^ 2 * LW * SΦ + CΦ ^ 2 * LΦ * SW) := by
       rw [hA2, hB2]
@@ -126,7 +126,7 @@ theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
         covariantJetNormSq (I := I) (M := M) g 2
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
           C * covariantJetNormSq (I := I) (M := M) g 2 Φ *
             covariantJetNormSq (I := I) (M := M) g 2 W := by
   have hm : Module.finrank ℝ E < 2 * 2 := by omega
@@ -142,7 +142,7 @@ theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
   rw [hL] at h
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
       C * (covariantJetNormSq (I := I) (M := M) g 2 Φ *
           covariantJetNormSq (I := I) (M := M) g 2 W +
         covariantJetNormSq (I := I) (M := M) g 2 Φ *
@@ -159,7 +159,7 @@ theorem exists_covariantJetNormSq_one_operatorFieldComposition_le
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
         covariantJetNormSq (I := I) (M := M) g 1
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
           C * covariantJetNormSq (I := I) (M := M) g 2 Φ *
             covariantJetNormSq (I := I) (M := M) g 1 W := by
   obtain ⟨C₀, hC₀, happ⟩ :=
@@ -187,21 +187,21 @@ theorem exists_covariantJetNormSq_one_operatorFieldComposition_le
         (le_of_eq hBsq.symm))
   have hsq := pow_le_pow_left₀
     (norm_nonneg
-      (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
-        SmoothCcTensorH1 g p c))
+      (⟨DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+        Tensor.Variational.SmoothCcTensorH1 g p c))
     hnorm 2
   have hjet :
       covariantJetNormSq (I := I) (M := M) g 1
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
         (C₀ * A * B) ^ 2 := by
     rw [h1_norm_sq_jet (I := I) (M := M) g p c
-      (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsq
+      (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsq
     simpa only [covariantJetNormSq, Finset.sum_range_succ,
       Finset.sum_range_zero, zero_add, Nat.reduceAdd,
       Nat.add_zero, iteratedCovGrad_zero, iteratedCovGrad_succ] using hsq
   calc
     covariantJetNormSq (I := I) (M := M) g 1
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
       (C₀ * A * B) ^ 2 := hjet
     _ = C₀ ^ 2 * covariantJetNormSq (I := I) (M := M) g 2 Φ *
         covariantJetNormSq (I := I) (M := M) g 1 W := by
@@ -216,12 +216,12 @@ theorem iteratedCovGrad_covGrad_norm_sq
         (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s (i + 1) S‖ ^ 2 := by
   rw [SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   refine MeasureTheory.integral_congr_ae
     (Filter.Eventually.of_forall fun x => ?_)
-  exact riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db
+  exact Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db
     (I := I) (M := M) g r s i S x
 
 omit [CompactSpace M] in
@@ -297,7 +297,7 @@ theorem exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
         covariantJetNormSq (I := I) (M := M) g 3
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
           C * (covariantJetNormSq (I := I) (M := M) g 3 Φ *
               covariantJetNormSq (I := I) (M := M) g 2 W +
             covariantJetNormSq (I := I) (M := M) g 2 Φ *

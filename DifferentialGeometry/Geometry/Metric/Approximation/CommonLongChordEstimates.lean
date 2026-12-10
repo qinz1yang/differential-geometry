@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Metric
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {k m : ℕ}
 
@@ -255,4 +255,4 @@ theorem norm_sub_comp_le_of_common_endpoints {X Z : Type*} [PseudoMetricSpace X]
     _ = 2 * Real.sqrt (k * (4 * ε + ε ^ 2)) := by
         rw [Real.sqrt_mul (Nat.cast_nonneg k)]; ring
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -12,8 +12,6 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -23,7 +21,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -41,7 +39,7 @@ abbrev Tensor02Field (Time : Type*) :=
 
 def InverseMetricComponentsInFrameTime
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (gInv : Time -> InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x) : Prop :=
   forall t x i j,
@@ -53,7 +51,7 @@ def InverseMetricComponentsInFrameTime
 def inner02
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor02At (I := I) x) : Real :=
-  Tensor0SBundle.inner0S (I := I) (M := M) g x 2 A B
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (M := M) g x 2 A B
 
 def tensorNormSqAt
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -68,69 +66,69 @@ def tensorNormSqAt
 
 private theorem norm02_event
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M) :
     (fun y : M => tensorNormSqAt (I := I) g y (A y)) =ᶠ[nhds x₀]
       fun y : M =>
-        ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-            ∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-              ∑ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-                DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+        ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            ∑ k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+              ∑ l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+                DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
                     (I := I) g x₀ i k (extChartAt I x₀ y) *
-                  DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+                  DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
                     (I := I) g x₀ j l (extChartAt I x₀ y) *
                     A y
                       (fun q : Fin 2 =>
-                        DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
+                        DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
                           (if q = 0 then i else j) y) *
                       A y
                         (fun q : Fin 2 =>
-                          DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
+                          DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
                             (if q = 0 then k else l) y) := by
   classical
   filter_upwards
-    [(DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open (I := I) x₀).mem_nhds
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x₀)] with y hy
-  let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x₀ hy
+    [(DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet_open (I := I) x₀).mem_nhds
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_mem (I := I) x₀)] with y hy
+  let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtBasis (I := I) x₀ hy
   let gInv :
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+        DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
         (I := I) g x₀ i j (extChartAt I x₀ y)
   have hnorm :=
-    Tensor0SBundle.normSq0S_two_eq_coord (I := I) (M := M) g y
-      basis gInv (DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) g x₀ hy) (A y)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_two_eq_coord (I := I) (M := M) g y
+      basis gInv (DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvBasisAt (I := I) g x₀ hy) (A y)
   calc
     tensorNormSqAt (I := I) g y (A y) =
-        Tensor0SBundle.normSq0S (I := I) g y 2 (A y) := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 2 (A y) := by
           rfl
     _ =
-        ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-            ∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-              ∑ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            ∑ k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+              ∑ l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
                 gInv i k * gInv j l *
                   A y (fun q : Fin 2 => if q = 0 then basis i else basis j) *
                     A y (fun q : Fin 2 => if q = 0 then basis k else basis l) := hnorm
     _ =
-        ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-            ∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-              ∑ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-                DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+        ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            ∑ k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+              ∑ l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+                DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
                     (I := I) g x₀ i k (extChartAt I x₀ y) *
-                  DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+                  DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
                     (I := I) g x₀ j l (extChartAt I x₀ y) *
                     A y
                       (fun q : Fin 2 =>
-                        DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
+                        DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
                           (if q = 0 then i else j) y) *
                       A y
                         (fun q : Fin 2 =>
-                          DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
+                          DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
                             (if q = 0 then k else l) y) := by
           refine Finset.sum_congr rfl fun i _ => ?_
           refine Finset.sum_congr rfl fun j _ => ?_
@@ -139,14 +137,14 @@ private theorem norm02_event
           congr 3
           · funext q
             fin_cases q <;>
-              simp [basis, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
+              simp [basis, DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_basis_apply]
           · funext q
             fin_cases q <;>
-              simp [basis, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
+              simp [basis, DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_basis_apply]
 
 theorem smooth
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) :
     ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
       (fun y : M => tensorNormSqAt (I := I) g y (A y)) := by
@@ -155,21 +153,21 @@ theorem smooth
   have hRhs :
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M =>
-          ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-            ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-              ∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-                ∑ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-                  DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+          ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+              ∑ k : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+                ∑ l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+                  DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
                       (I := I) g x₀ i k (extChartAt I x₀ y) *
-                    DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+                    DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
                       (I := I) g x₀ j l (extChartAt I x₀ y) *
                       A y
                         (fun q : Fin 2 =>
-                          DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
+                          DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
                             (if q = 0 then i else j) y) *
                         A y
                           (fun q : Fin 2 =>
-                            DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
+                            DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
                               (if q = 0 then k else l) y))
         x₀ := by
     refine ContMDiffAt.sum fun i _ => ContMDiffAt.sum fun j _ => ?_
@@ -178,18 +176,18 @@ theorem smooth
       change IsManifold I ∞ M
       infer_instance
     exact
-      (((DifferentialGeometry.Tensor.Coordinates.gInvComp_contMDiffAt (I := I) g x₀ i k).mul
-        (DifferentialGeometry.Tensor.Coordinates.gInvComp_contMDiffAt (I := I) g x₀ j l)).mul
-        (DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
+      (((DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvComp_contMDiffAt (I := I) g x₀ i k).mul
+        (DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvComp_contMDiffAt (I := I) g x₀ j l)).mul
+        (DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_eval_coordinateFrame_contMDiffAt
           (𝕜 := Real) (I := I) (M := M) A x₀
           (fun q : Fin 2 => if q = 0 then i else j))).mul
-        (DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
+        (DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_eval_coordinateFrame_contMDiffAt
           (𝕜 := Real) (I := I) (M := M) A x₀
           (fun q : Fin 2 => if q = 0 then k else l))
   exact hRhs.congr_of_eventuallyEq (norm02_event (I := I) g A x₀)
 
 def tensorNormSq
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (A : Tensor02Field (I := I) (M := M) Time) :
     Time -> M -> Real :=
   fun t x => tensorNormSqAt (I := I) (G.metric t) x (A t x)
@@ -206,14 +204,14 @@ theorem inner02_eq_coord_direct
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (A B : Tensor02At (I := I) x) :
     inner02 (I := I) g x A B =
       ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         gInv i k * gInv j l *
           A (vec2 (basis i) (basis j)) *
             B (vec2 (basis k) (basis l)) := by
-  have h := Tensor0SBundle.inner0S_two_eq_coord
+  have h := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_two_eq_coord
     (I := I) (M := M) g x basis gInv hinv A B
   change inner02 (I := I) g x A B =
     ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -225,13 +223,13 @@ omit [FiniteDimensional ℝ E] in
 theorem metricInverseInBasis_of_frame
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (gInv : Time -> InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E ∞ frame u)
     (hinv : InverseMetricComponentsInFrameTime (I := I) G gInv frame)
     (t : Time) {x : M} (hx : x ∈ u) :
-    Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
       (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) := by
   intro i j
   constructor
@@ -241,7 +239,7 @@ theorem metricInverseInBasis_of_frame
 theorem inner02_eq_coord
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (A B : Tensor02Field (I := I) (M := M) Time)
     (gInv : Time -> InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -254,7 +252,7 @@ theorem inner02_eq_coord
           tensor02Comp (I := I) A frame t x i j *
             tensor02Comp (I := I) B frame t x k l := by
   have hinvAt :
-      Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
         (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) :=
     metricInverseInBasis_of_frame (I := I) G gInv frame hframe hinv t hx
   have h := inner02_eq_coord_direct (I := I) (G.metric t) x
@@ -271,7 +269,7 @@ theorem inner02_eq_coord
 theorem tensorNormSqAt_eq_coord
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (A : Tensor02Field (I := I) (M := M) Time)
     (gInv : Time -> InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -284,12 +282,12 @@ theorem tensorNormSqAt_eq_coord
           tensor02Comp (I := I) A frame t x i j *
             tensor02Comp (I := I) A frame t x k l := by
   have hinvAt :
-      Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
         (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) :=
     metricInverseInBasis_of_frame (I := I) G gInv frame hframe hinv t hx
   simpa [tensorNormSq, tensorNormSqAt, inner02, tensor02Comp,
     IsLocalFrameOn.toBasisAt_coe] using
-    Tensor0SBundle.normSq0S_two_eq_coord (I := I) (M := M) (G.metric t) x
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_two_eq_coord (I := I) (M := M) (G.metric t) x
       (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) hinvAt
       (A t x)
 
@@ -505,7 +503,7 @@ private theorem tensor0S_curry_apply_cons_local
     (X : TangentSpace I x) (tail : Fin s -> TangentSpace I x) :
     (tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A X) tail =
       A (Fin.cons X tail) := by
-  exact Tensor0SBundle.tensor0S_curry_apply_cons (I := I) s A X tail
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons (I := I) s A X tail
 
 private theorem sum_six_rotate_two
     {Idx A : Type*} [Fintype Idx] [AddCommMonoid A]
@@ -639,7 +637,7 @@ theorem inner02_rough
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (A B : Tensor02At (I := I) x) :
     inner02 (I := I) g x B A =
       tensor02RoughInnerCoord (I := I) basis gInv A B := by
@@ -681,15 +679,15 @@ theorem tensor02FreezeNabla_eq_curry
     fin_cases a <;> rfl
   rw [hv, tensor02FreezeNabla_apply, tensor0S_curry_apply_cons_local]
   congr 1
-  exact (Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) X (v 0) (v 1)).symm
+  exact (Connection.MetricTrace.metricTrace_finCons_vec2_eq_vec3 (I := I) X (v 0) (v 1)).symm
 
 noncomputable def freeze02Field
     (nablaA :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := by
   letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) 2
@@ -697,7 +695,7 @@ noncomputable def freeze02Field
   intro x₀
   have hnabla := nablaA.contMDiff x₀
   have hcurry :=
-    TensorMultilinear.contMDiffAt_curriedSection_of_contMDiffAt_section
+    Multilinear.Bundle.contMDiffAt_curriedSection_of_contMDiffAt_section
       (𝕜 := Real) (I := I) (M := M)
       (T := fun y : M => nablaA y) x₀ hnabla
   have hY := Y.contMDiff x₀
@@ -706,7 +704,7 @@ noncomputable def freeze02Field
       (fun y : M =>
         TotalSpace.mk' (Tensor0SModel 2 Real E)
           (E := fun x : M => Tensor0SSpace 2 I x) y
-          ((TensorMultilinear.curriedSection (𝕜 := Real) (I := I) (M := M)
+          ((Multilinear.Bundle.curriedSection (𝕜 := Real) (I := I) (M := M)
             (fun z : M => nablaA z) y) (Y y))) x₀ :=
     ContMDiffAt.clm_bundle_apply (𝕜 := Real) (n := (∞ : WithTop ℕ∞))
       (F₁ := E) (F₂ := Tensor0SModel 2 Real E)
@@ -715,17 +713,17 @@ noncomputable def freeze02Field
       (IM := I) (IB := I)
       (b := id)
       (ϕ := fun y : M =>
-        TensorMultilinear.curriedSection (𝕜 := Real) (I := I) (M := M)
+        Multilinear.Bundle.curriedSection (𝕜 := Real) (I := I) (M := M)
           (fun z : M => nablaA z) y)
       (v := fun y : M => Y y) hcurry hY
   refine happ.congr_of_eventuallyEq ?_
   filter_upwards with y
-  simpa [TensorMultilinear.curriedSection] using
+  simpa [Multilinear.Bundle.curriedSection] using
     tensor02FreezeNabla_eq_curry (I := I) (nablaA y) (Y y)
 
 @[simp] theorem freeze02Field_apply
     (nablaA :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -740,14 +738,14 @@ theorem tensor02_inner_mvfderiv_eq_inner_nabla
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (nablaA nablaB :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+    (hA : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) 2 cov A nablaA)
-    (hB : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+    (hB : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) 2 cov B nablaB)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : M) :
@@ -758,7 +756,7 @@ theorem tensor02_inner_mvfderiv_eq_inner_nabla
         inner02 (I := I) g x (A x)
           (tensor02FreezeNabla (I := I) (nablaB x) (X x)) := by
   have h :=
-    Tensor0SBundle.inner0S_two_metricCompatible_mvfderiv (I := I)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.inner0S_two_metricCompatible_mvfderiv (I := I)
       cov g hmc A B nablaA nablaB hA hB X x
   have hfreezeA :
       tensor02FreezeNabla (I := I) (nablaA x) (X x) =
@@ -776,47 +774,47 @@ theorem inner02_symm
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor02At (I := I) x) :
     inner02 (I := I) g x A B = inner02 (I := I) g x B A := by
-  simpa [inner02, Tensor0SBundle.inner0S] using
-    (Tensor0SBundle.MetricFiberData.inner_comm
-      (Tensor0SBundle.tensor0SMetricData (I := I) g x 2) A B)
+  simpa [inner02, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S] using
+    (DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_comm
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2) A B)
 
 private theorem inner02_mdiff
     (g : SmoothRiemannianMetric I M)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x : M) :
     MDifferentiableAt I 𝓘(Real, Real)
       (fun y : M => inner02 (I := I) g y (A y) (B y)) x := by
   simpa [inner02] using
-    Tensor0SBundle.inner0S_two_mdiff (I := I) g A B x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.inner0S_two_mdiff (I := I) g A B x
 
 private theorem inner02_nablaFun
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : M) :
     mvfderiv (I := I)
         (fun y : M => inner02 (I := I) g y (A y) (B y)) x (X x) =
       inner02 (I := I) g x
-        (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X A x) (B x) +
         inner02 (I := I) g x (A x)
-          (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov X B x) := by
   simpa [inner02] using
-    Tensor0SBundle.inner0S_two_nabla (I := I) cov g hmc A B X x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.inner0S_two_nabla (I := I) cov g hmc A B X x
 
 private theorem eval_pt0S
     [T2Space M]
     {s : Nat} {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
-    {nablaA : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    {nablaA : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1)}
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (hA : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s cov A nablaA)
     {x : M} (W : TangentSpace I x)
     (V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -831,7 +829,7 @@ private theorem eval_pt0S
   obtain ⟨Wsec, hWsec⟩ :=
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x W
-  have h0 := TotalNabla0SRealizes.eval_smooth_slots
+  have h0 := TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots
     (I := I) hA Wsec V x
   simpa [hWsec] using h0
 
@@ -840,14 +838,14 @@ theorem du_tensorNormSqAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (nablaA :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (hA : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov A nablaA)
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (du : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (hdu : DuFieldRealizes (I := I)
       (fun y : M => tensorNormSqAt (I := I) g y (A y)) du)
@@ -907,26 +905,26 @@ omit [FiniteDimensional ℝ E] in
       (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 3 x nabla2A X)
       (vec3 (I := I) Y Z W) =
     Tensor0SSpace.eval nabla2A (vec4 (I := I) X Y Z W)
-  rw [TensorMultilinear.tensor0S_curry_apply_eval]
+  rw [Multilinear.Bundle.tensor0S_curry_apply_eval]
   congr 1
-  exact Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4 (I := I) X Y Z W
+  exact Connection.MetricTrace.metricTrace_finCons_vec3_eq_vec4 (I := I) X Y Z W
 
 theorem freeze02_deriv
     [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (nablaA :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (nabla2A :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 4)
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (hA : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov A nablaA)
-    (h2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (h2 : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 3 cov nablaA nabla2A)
     (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -950,7 +948,7 @@ theorem freeze02_deriv
   have hregularity2 : IsManifold I 2 M := inferInstance
   let : IsManifold I 1 M := hregularity1
   let : IsManifold I 2 M := hregularity2
-  let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     freeze02Field (I := I) nablaA Y
   have hf :
@@ -961,20 +959,20 @@ theorem freeze02_deriv
     (mvfderiv_const_mul I (2 : Real) hf)
   have hinner := inner02_nablaFun (I := I) cov g hmc B A X x
   have hAderiv :
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X A x =
         tensor02FreezeNabla (I := I) (nablaA x) (X x) := by
     ext v
     calc
-      (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X A x) v =
           nablaA x (Fin.cons (X x) v) := by
-            exact (TotalNabla0SRealizes.apply (I := I) hA X x v).symm
+            exact (TensorNabla.Iterated.TotalNabla0SRealizes.apply (I := I) hA X x v).symm
       _ = tensor02FreezeNabla (I := I) (nablaA x) (X x) v := by
             rw [tensor02FreezeNabla_eq_curry]
             simp [tensor0S_curry_apply_cons_local]
   have hBderiv :
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X B x =
         tensor02FreezeNabla2 (I := I) (nabla2A x) (X x) (Y x) +
           tensor02FreezeNabla (I := I) (nablaA x)
@@ -999,10 +997,10 @@ theorem freeze02_deriv
       funext a
       fin_cases a <;> simp [V2, hZ, hW]
     have hfree_raw :=
-      Tensor0SBundle.nabla0SFun_eval_smooth_slots
+      TensorNabla.Regularity.nabla0SFun_eval_smooth_slots
         (I := I) cov X V2 B x
     have htot_raw :=
-      TotalNabla0SRealizes.eval_smooth_slots
+      TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots
         (I := I) h2 X V3 x
     let D : Real :=
       mvfderiv (I := I)
@@ -1019,7 +1017,7 @@ theorem freeze02_deriv
     have hDfree :
         mvfderiv (I := I)
             (fun p : M => B p (fun a : Fin 2 => V2 a p)) x (X x) = D := by
-      exact DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds
+      exact DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.deriv_congr_nhds
         (I := I) (X x)
         (by
           filter_upwards with p
@@ -1044,14 +1042,14 @@ theorem freeze02_deriv
               funext a
               fin_cases a <;> rfl
         _ = vec3 (I := I) (Y x) (v 0) (v 1) :=
-              Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) (Y x) (v 0) (v 1)
+              Connection.MetricTrace.metricTrace_finCons_vec2_eq_vec3 (I := I) (Y x) (v 0) (v 1)
     have h4 :
         Fin.cons (X x) (fun a : Fin 3 => V3 a x) =
           vec4 (I := I) (X x) (Y x) (v 0) (v 1) := by
       rw [hV3x]
-      exact Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4 (I := I) (X x) (Y x) (v 0) (v 1)
+      exact Connection.MetricTrace.metricTrace_finCons_vec3_eq_vec4 (I := I) (X x) (Y x) (v 0) (v 1)
     have hfree :
-        (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov X B x) v = D - (CZ + CW) := by
       rw [← hV2x]
       have h := hfree_raw
@@ -1137,9 +1135,9 @@ theorem freeze02_deriv
         nablaA x
             (Fin.cons ((cov (fun y : M => Y y) x) (X x))
               (vec2 (I := I) (v 0) (v 1))) = CY
-      rw [Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3]
+      rw [Connection.MetricTrace.metricTrace_finCons_vec2_eq_vec3]
     calc
-      (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X B x) v = D - (CZ + CW) := hfree
       _ =
           tensor02FreezeNabla2 (I := I) (nabla2A x) (X x) (Y x) v +
@@ -1160,10 +1158,10 @@ theorem freeze02_deriv
     _ =
       2 *
         (inner02 (I := I) g x
-            (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 cov X B x) (A x) +
           inner02 (I := I) g x (B x)
-            (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 cov X A x)) := by
         rw [hinner]
     _ =
@@ -1178,7 +1176,7 @@ theorem freeze02_deriv
             (tensor02FreezeNabla (I := I) (nablaA x) (Y x))
             (tensor02FreezeNabla (I := I) (nablaA x) (X x))) := by
         rw [hAderiv, hBderiv]
-        simp [B, inner02, Tensor0SBundle.inner0S, map_add]
+        simp [B, inner02, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, map_add]
 
 def Tensor02NormHessianProductInBasis
     {Idx : Type*} [Fintype Idx]
@@ -1205,23 +1203,23 @@ theorem hess_tensorNormSqAt
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (hfields : SmoothBasisFieldsAt (I := I) basis X)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (nablaA :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (nabla2A :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 4)
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (hA : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov A nablaA)
-    (h2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (h2 : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 3 cov nablaA nabla2A)
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (du : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (normSecond : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
@@ -1231,7 +1229,7 @@ theorem hess_tensorNormSqAt
     Tensor02NormHessianProductInBasis (I := I) basis gInv (A x) (nablaA x)
       (nabla2A x) (normSecond x) := by
   classical
-  have h := DifferentialGeometry.Tensor0SBundle.hess_norm0S (s := 2) cov g hmc basis
+  have h := DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.hess_norm0S (s := 2) cov g hmc basis
     gInv hinv X hfields A nablaA nabla2A hA h2 du normSecond hdu hHess
   intro i j
   have hfreeze2 :
@@ -1242,27 +1240,27 @@ theorem hess_tensorNormSqAt
       funext a
       fin_cases a <;> rfl
     rw [hv, tensor02FreezeNabla2_apply, freezeFirstTwoArgs0S_apply,
-      Tensor.RSTensor.metricTrace_input_vec2_eq_vec4]
+      Connection.MetricTrace.metricTrace_input_vec2_eq_vec4]
   have hterm1 :
-      coordInner0S (I := I) (x := x) 2 gInv
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.coordInner0S (I := I) (x := x) 2 gInv
           (freezeFirstTwoArgs0S (I := I) (nabla2A x) (basis i) (basis j)) (A x) basis =
         tensor02RoughInnerCoord (I := I) basis gInv (A x)
           (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j)) := by
     rw [← hfreeze2]
-    rw [← DifferentialGeometry.Tensor0SBundle.inner0S_eq_coord (I := I) g x 2
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_eq_coord (I := I) g x 2
       basis gInv hinv]
     change inner02 (I := I) g x
         (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j)) (A x) = _
     rw [inner02_rough (I := I) g basis gInv hinv (A x)
       (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j))]
   have hterm2 :
-      coordInner0S (I := I) (x := x) 2 gInv
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.coordInner0S (I := I) (x := x) 2 gInv
           (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (basis i))
           (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (basis j)) basis =
         tensor02RoughInnerCoord (I := I) basis gInv
           (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
           (tensor02FreezeNabla (I := I) (nablaA x) (basis i)) := by
-    rw [← DifferentialGeometry.Tensor0SBundle.inner0S_eq_coord (I := I) g x 2
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_eq_coord (I := I) g x 2
       basis gInv hinv]
     change inner02 (I := I) g x
         (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (basis i))
@@ -1355,7 +1353,7 @@ theorem Tensor02NormSecondProductInBasis.of_hessian_product
             congr 1
             rw [tensor02FreezeNabla2_apply]
             congr 1
-            exact Tensor.RSTensor.metricTrace_input_vec2_eq_vec4 (I := I)
+            exact Connection.MetricTrace.metricTrace_input_vec2_eq_vec4 (I := I)
               (basis i) (basis j) (basis p) (basis q)
           let R : Real :=
             ∑ i : Idx, ∑ j : Idx,
@@ -1412,24 +1410,24 @@ theorem tensor02NormSecondProductInBasis_of_metricCompatible
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (hfields : SmoothBasisFieldsAt (I := I) basis X)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (roughA : Tensor02At (I := I) x)
     (nablaA :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (nabla2A :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 4)
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (hA : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov A nablaA)
-    (h2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (h2 : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 3 cov nablaA nabla2A)
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (du : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (normSecond : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
@@ -1571,7 +1569,7 @@ theorem ricciNormScalarLaplacianExpansionInFrame_of_tensor02_product_rule
 theorem ricci_lap_mc
     [T2Space M]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (ricciNormLap : Time -> M -> Real)
     (roughLapRic : Time -> M -> Idx -> Idx -> Real)
     (Ric : Time -> RawTwoTensorField (I := I) (M := M))
@@ -1581,20 +1579,20 @@ theorem ricci_lap_mc
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (X : (x : M) -> Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
-    (A : Time -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A : Time -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (roughA : Time -> (x : M) -> Tensor02At (I := I) x)
-    (nablaA : Time -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (nablaA : Time -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 3)
-    (nabla2A : Time -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (nabla2A : Time -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
-    (du : Time -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (du : Time -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1)
     (normSecond : Time -> (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
     (hframe : forall x i, basis x i = frame i x)
     (hinv : forall t x,
-      Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
         (basis x) (gInv t x))
     (hfields : forall x, SmoothBasisFieldsAt (I := I) (basis x) (X x))
     (hlapTrace : forall t x,
@@ -1602,10 +1600,10 @@ theorem ricci_lap_mc
         metricTrace0S2InBasis (I := I) (basis x) (gInv t x)
           (normSecond t x) Fin.elim0)
     (hA : forall t,
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
         (M := M) 2 (G.connection t) (A t) (nablaA t))
     (h2 : forall t,
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
         (M := M) 3 (G.connection t) (nablaA t) (nabla2A t))
     (hdu : forall t,
       DuFieldRealizes (I := I)
@@ -1712,67 +1710,67 @@ theorem two_mul_inner_nabla_product_eq_inner_grad_tensorNormSqAt
     [FiniteDimensional Real E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     [T2Space M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (scalar : Real -> M -> Real)
     (RicSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2)
     (nablaRicSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (duRicNorm :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 1)
     (t : Real) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (G.metric t) x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (G.metric t) x basis gInv)
     (hmc : IsMetricCompatible (I := I) (G.connection t) (G.metric t))
     (hRicNabla :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
         (M := M) 2 (G.connection t) RicSec nablaRicSec)
     (hdu :
       DuFieldRealizes (I := I)
         (fun y : M => tensorNormSqAt (I := I) (G.metric t) y (RicSec y))
         duRicNorm) :
-    2 * inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
+    2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
           (Tensor0SSpace.product
             (differential1FormFun (I := I) (scalar t) x)
             (RicSec x)) =
       (G.metric t).inner x
-        (gradientAt (I := I) G t
+        (Family.gradientAt (I := I) G t
           (fun y : M =>
             tensorNormSqAt (I := I) (G.metric t) y (RicSec y)) x)
-        (gradientAt (I := I) G t (scalar t) x) := by
-  let W : TangentSpace I x := gradientAt (I := I) G t (scalar t) x
+        (Family.gradientAt (I := I) G t (scalar t) x) := by
+  let W : TangentSpace I x := Family.gradientAt (I := I) G t (scalar t) x
   let normFun : M -> Real :=
     fun y : M => tensorNormSqAt (I := I) (G.metric t) y (RicSec y)
   have hcontract :
-      inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
           (Tensor0SSpace.product
             (differential1FormFun (I := I) (scalar t) x)
             (RicSec x)) =
-        inner0S (I := I) (G.metric t) x 2
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (G.metric t) x 2
           ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
               (nablaRicSec x))
-            (cotangentSharp (I := I) (G.metric t) x
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (G.metric t) x
               (differential1FormFun (I := I) (scalar t) x)))
           (RicSec x) := by
-    exact inner0S_three_product_right (I := I) (G.metric t) x
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.inner0S_three_product_right (I := I) (G.metric t) x
       basis gInv hinv (nablaRicSec x)
       (differential1FormFun (I := I) (scalar t) x)
       (RicSec x)
   have hsharp :
-      cotangentSharp (I := I) (G.metric t) x
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (G.metric t) x
           (differential1FormFun (I := I) (scalar t) x) = W := by
-    simpa [W, gradientAt] using
+    simpa [W, Family.gradientAt] using
       cotangentSharp_differential1FormFun_eq_gradientFun
         (I := I) (G.metric t) (scalar t) x
   have hduNorm :=
     du_tensorNormSqAt (I := I) (G.connection t) (G.metric t) hmc
       RicSec nablaRicSec hRicNabla duRicNorm hdu (x := x) W
   have hinner_du :
-      2 * inner0S (I := I) (G.metric t) x 2
+      2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (G.metric t) x 2
           ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
               (nablaRicSec x)) W)
           (RicSec x) =
@@ -1781,30 +1779,30 @@ theorem two_mul_inner_nabla_product_eq_inner_grad_tensorNormSqAt
     simp [inner02, tensor02FreezeNabla_eq_curry]
   have hdu_grad :
       duRicNorm x (fun _ : Fin 1 => W) =
-        (G.metric t).inner x (gradientAt (I := I) G t normFun x) W := by
+        (G.metric t).inner x (Family.gradientAt (I := I) G t normFun x) W := by
     rw [hdu x]
     change
       differential1FormFun (I := I) normFun x (fun _ : Fin 1 => W) =
-        (G.metric t).inner x (gradientAt (I := I) G t normFun x) W
-    simpa [gradientAt] using
+        (G.metric t).inner x (Family.gradientAt (I := I) G t normFun x) W
+    simpa [Family.gradientAt] using
       differential1FormFun_apply_eq_inner_gradientFun
         (I := I) (G.metric t) normFun x W
   calc
-    2 * inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
+    2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
           (Tensor0SSpace.product
             (differential1FormFun (I := I) (scalar t) x)
             (RicSec x))
-        = 2 * inner0S (I := I) (G.metric t) x 2
+        = 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (G.metric t) x 2
             ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
                 (nablaRicSec x)) W)
             (RicSec x) := by
               rw [hcontract, hsharp]
     _ = duRicNorm x (fun _ : Fin 1 => W) := hinner_du
-    _ = (G.metric t).inner x (gradientAt (I := I) G t normFun x) W := hdu_grad
+    _ = (G.metric t).inner x (Family.gradientAt (I := I) G t normFun x) W := hdu_grad
     _ = (G.metric t).inner x
-        (gradientAt (I := I) G t
+        (Family.gradientAt (I := I) G t
           (fun y : M => tensorNormSqAt (I := I) (G.metric t) y (RicSec y)) x)
-        (gradientAt (I := I) G t (scalar t) x) := rfl
+        (Family.gradientAt (I := I) G t (scalar t) x) := rfl
 
 end
 

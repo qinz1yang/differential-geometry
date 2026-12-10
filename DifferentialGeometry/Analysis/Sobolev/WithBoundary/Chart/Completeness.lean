@@ -20,29 +20,29 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
-namespace Euclidean
+namespace WithBoundary.Chart
 
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-theorem MemWkpHalfSpace.exists_limit_of_wkpNormHalfSpace_cauchy
-    {Ω : Set E} (hΩ : IsHalfSpaceRelOpen (d := d) Ω)
+theorem _root_.DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace.exists_limit_of_wkpNormHalfSpace_cauchy
+    {Ω : Set E} (hΩ : Sobolev.Euclidean.IsHalfSpaceRelOpen (d := d) Ω)
     (k : ℕ) (p : ℝ≥0∞) (hp_one : 1 ≤ p)
     {u : ℕ → E → ℝ}
-    (hu_mem : ∀ n, MemWkpHalfSpace (d := d) k p (u n) Ω)
+    (hu_mem : ∀ n, Sobolev.Euclidean.MemWkpHalfSpace (d := d) k p (u n) Ω)
     (hu_cauchy : ∀ ε > 0, ∃ N, ∀ m n, N ≤ m → N ≤ n →
-      wkpNormHalfSpace (d := d) k p (fun x => u m x - u n x) Ω ≤
+      Sobolev.Euclidean.wkpNormHalfSpace (d := d) k p (fun x => u m x - u n x) Ω ≤
         ENNReal.ofReal ε) :
     ∃ u_lim : E → ℝ,
-      MemWkpHalfSpace (d := d) k p u_lim Ω ∧
+      Sobolev.Euclidean.MemWkpHalfSpace (d := d) k p u_lim Ω ∧
       Filter.Tendsto
-        (fun n => wkpNormHalfSpace (d := d) k p (fun x => u n x - u_lim x) Ω)
+        (fun n => Sobolev.Euclidean.wkpNormHalfSpace (d := d) k p (fun x => u n x - u_lim x) Ω)
         Filter.atTop (𝓝 0) := by
-  exact MemWkp.exists_limit_of_wkpNorm_cauchy (interiorHalfSpace_isOpen hΩ) k p hp_one
+  exact Sobolev.Euclidean.MemWkp.exists_limit_of_wkpNorm_cauchy (Sobolev.Euclidean.interiorHalfSpace_isOpen hΩ) k p hp_one
     hu_mem hu_cauchy
 
-end Euclidean
+end WithBoundary.Chart
 end Sobolev
 end Analysis
 end DifferentialGeometry
@@ -74,29 +74,29 @@ theorem tendsto_wkpNormChart_zero
       (fun j => DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
         (d := n) k p
         (chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
             (modelWithCornersEuclideanHalfSpace n) M) α (f j))
         (chartTargetEuclid (n := n) (M := M) α)) l (𝓝 0)) :
     Tendsto (fun j => wkpNormChart (n := n) (M := M) k p (f j)) l (𝓝 0) := by
   classical
-  let S := DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+  let S := DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
     (I := modelWithCornersEuclideanHalfSpace n) (M := M)
   have heq : ∀ j, wkpNormChart (n := n) (M := M) k p (f j) =
       ∑ α ∈ S, DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
         (d := n) k p
         (chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
             (modelWithCornersEuclideanHalfSpace n) M) α (f j))
         (chartTargetEuclid (n := n) (M := M) α) := by
     intro j
     apply tsum_eq_sum
     intro α hα
     have hzero : chartPushed (n := n) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
           (modelWithCornersEuclideanHalfSpace n) M) α (f j) = fun _ => 0 := by
       funext y
       simp only [chartPushed,
-        DifferentialGeometry.Integral.Measure.chartAtlasPOU_weight_zero_of_notMem hα,
+        DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem hα,
         zero_mul]
     rw [hzero]
     exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace_zero_fun_zero hp
@@ -152,11 +152,11 @@ theorem chartPushed_cauchy_of_wkpNormChart_cauchy
       DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
         (d := n) k p
         (fun y => chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
             (modelWithCornersEuclideanHalfSpace n) M) α
           (wkpChartFun (f i)) y -
           chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
               (modelWithCornersEuclideanHalfSpace n) M) α
             (wkpChartFun (f j)) y)
         (chartTargetEuclid (n := n) (M := M) α) ≤ ENNReal.ofReal ε := by
@@ -166,15 +166,15 @@ theorem chartPushed_cauchy_of_wkpNormChart_cauchy
   intro i j hi hj
   have h_le := hN i j hi hj
   have h_chartPushed_eq : (fun y => chartPushed (n := n) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
           (modelWithCornersEuclideanHalfSpace n) M) α
         (wkpChartFun (f i)) y -
         chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
             (modelWithCornersEuclideanHalfSpace n) M) α
           (wkpChartFun (f j)) y) =
       chartPushed (n := n) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
           (modelWithCornersEuclideanHalfSpace n) M) α
         (fun x => wkpChartFun (f i) x - wkpChartFun (f j) x) := by
     funext y
@@ -186,7 +186,7 @@ theorem chartPushed_cauchy_of_wkpNormChart_cauchy
     (le_tsum (f := fun α' : M =>
       Euclidean.wkpNormHalfSpace (d := n) k p
         (chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
             (modelWithCornersEuclideanHalfSpace n) M) α'
           (fun x => wkpChartFun (f i) x - wkpChartFun (f j) x))
         (chartTargetEuclid (n := n) (M := M) α')) α)
@@ -211,7 +211,7 @@ theorem exists_chart_limit
           DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
             (d := n) k p
             (fun y => chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
                 (modelWithCornersEuclideanHalfSpace n) M) α
               (wkpChartFun (f N)) y - v_α y)
             (chartTargetEuclid (n := n) (M := M) α))
@@ -235,7 +235,7 @@ theorem chartPushed_tendstoInMeasure
         DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
           (d := n) k p
           (fun y => chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
               (modelWithCornersEuclideanHalfSpace n) M) α
             (wkpChartFun (f N)) y - v_α y)
           (chartTargetEuclid (n := n) (M := M) α))
@@ -245,14 +245,14 @@ theorem chartPushed_tendstoInMeasure
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
           (chartTargetEuclid (n := n) (M := M) α)))
       (fun N => chartPushed (n := n) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
           (modelWithCornersEuclideanHalfSpace n) M) α
         (wkpChartFun (f N)))
       atTop v_α := by
   have h_eLp : Tendsto
       (fun N => eLpNorm
         (fun y => chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
             (modelWithCornersEuclideanHalfSpace n) M) α
           (wkpChartFun (f N)) y - v_α y)
         p (volume.restrict
@@ -269,7 +269,7 @@ theorem chartPushed_tendstoInMeasure
       DifferentialGeometry.Analysis.Sobolev.Euclidean.eLpNorm_iterWeakPartial_le_wkpNorm
         (d := n) (k := k) p
         (fun y => chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
             (modelWithCornersEuclideanHalfSpace n) M) α
           (wkpChartFun (f N')) y - v_α y)
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
@@ -297,7 +297,7 @@ theorem exists_subseq_chartPushed_ae_tendsto
         DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
           (d := n) k p
           (fun y => chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
               (modelWithCornersEuclideanHalfSpace n) M) α
             (wkpChartFun (f N)) y - v_α y)
           (chartTargetEuclid (n := n) (M := M) α))
@@ -308,7 +308,7 @@ theorem exists_subseq_chartPushed_ae_tendsto
                 (chartTargetEuclid (n := n) (M := M) α))),
         Tendsto
           (fun i => chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
               (modelWithCornersEuclideanHalfSpace n) M) α
             (wkpChartFun (f (ns i))) y)
           atTop (𝓝 (v_α y)) := by

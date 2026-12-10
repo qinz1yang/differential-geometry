@@ -13,9 +13,8 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-open Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature

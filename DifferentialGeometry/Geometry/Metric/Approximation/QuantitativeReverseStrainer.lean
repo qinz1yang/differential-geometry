@@ -11,15 +11,15 @@ open Set Metric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 noncomputable def reverseStrainerTolerance (r α : ℝ) : ℝ :=
-  min (1 / 8) (min (1 / (4 * (r + 1))) (equalRadiusStrainerMargin r α / 60))
+  min (1 / 8) (min (1 / (4 * (r + 1))) (Comparison.equalRadiusStrainerMargin r α / 60))
 
 theorem reverseStrainerTolerance_pos {r α : ℝ}
     (hr : 0 < r) (hα : 0 < α) (hαone : α ≤ 1) :
     0 < reverseStrainerTolerance r α := by
-  have hμ := equalRadiusStrainerMargin_pos hr hα hαone
+  have hμ := Comparison.equalRadiusStrainerMargin_pos hr hα hαone
   exact lt_min (by norm_num) (lt_min (by positivity) (by positivity))
 
 theorem reverseStrainerTolerance_lt_one (r α : ℝ) :
@@ -29,12 +29,12 @@ theorem reverseStrainerTolerance_lt_one (r α : ℝ) :
 theorem radius_buffer_and_chord_error_of_le_reverseStrainerTolerance {r α ε : ℝ}
     (hr : 0 < r) (hα : 0 < α) (hαone : α ≤ 1) (hε : 0 < ε)
     (hbound : ε ≤ reverseStrainerTolerance r α) :
-    r + 5 * ε < ε⁻¹ ∧ 27 * ε < equalRadiusStrainerMargin r α := by
-  have hμ := equalRadiusStrainerMargin_pos hr hα hαone
+    r + 5 * ε < ε⁻¹ ∧ 27 * ε < Comparison.equalRadiusStrainerMargin r α := by
+  have hμ := Comparison.equalRadiusStrainerMargin_pos hr hα hαone
   have hsmall : ε ≤ 1 / 8 := hbound.trans (min_le_left _ _)
   have hrad : ε ≤ 1 / (4 * (r + 1)) :=
     hbound.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hmargin : ε ≤ equalRadiusStrainerMargin r α / 60 :=
+  have hmargin : ε ≤ Comparison.equalRadiusStrainerMargin r α / 60 :=
     hbound.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hprod := (le_div_iff₀ (show 0 < 4 * (r + 1) by positivity)).mp hrad
   have hinv : 4 * (r + 1) ≤ ε⁻¹ := by
@@ -45,7 +45,7 @@ theorem radius_buffer_and_chord_error_of_le_reverseStrainerTolerance {r α ε : 
     exact hs.trans_le hinv
   · linarith
 
-theorem KleinerLottApprox.exists_exact_radius_strainer_of_le_reverseStrainerTolerance
+theorem KleinerLottApproximation.KleinerLottApprox.exists_exact_radius_strainer_of_le_reverseStrainerTolerance
     {X Y : Type*} [MetricSpace X] [MetricSpace Y] {p : X} {y : Y}
     {k : ℕ} {r α ε : ℝ}
     (φ : KleinerLottApprox p
@@ -75,4 +75,4 @@ theorem KleinerLottApprox.exists_exact_radius_strainer_of_le_reverseStrainerTole
       (fun j l => (hpair j l).le)
   exact ⟨a, harad, hamap, hpair, hopposite, hcross, hinj, hne⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

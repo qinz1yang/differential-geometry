@@ -21,7 +21,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 abbrev SphereAnnulusBoundaryMatching.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance : DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.HasSmoothBoundary
+private local instance : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary
     (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))
     (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) ProductHalfSpaceBoundary.SphereHalfSpaceModel :=
   productHalfSpaceBoundaryModel

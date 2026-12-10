@@ -7,11 +7,12 @@ public import Mathlib.Topology.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Comparison
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Slice
 
+open DifferentialGeometry.Geometry.Operator.Family
+
 public section
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open Filter Topology Set
 open scoped Manifold ContDiff
@@ -26,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [I.Boundaryless] [CompactSpace M] in
 private theorem laplacianAt_lincomb
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (t : ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (t : ℝ)
     {f h : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hh : ContMDiff I 𝓘(ℝ, ℝ) ∞ h) (a b : ℝ)
     (x : M) :
     laplacianAt G t (fun y => a * f y + b * h y) x =
@@ -70,7 +71,7 @@ private theorem window_arith {u₁ u₂ S₀ d₁ d₀ Δ₁ Δ₀ θ A Cp C₁ 
   linarith
 
 private theorem tower_first_region [Nonempty M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {Tst c : ℝ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {Tst c : ℝ}
     (hTT : T ≤ Tst) (hc : 0 ≤ c) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) (u : ℕ → ℝ → M → ℝ)
     (hu : ∀ q, ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u q p.1 p.2)
       (Ioo 0 T ×ˢ univ))
@@ -205,7 +206,7 @@ private theorem tower_first_region [Nonempty M]
     exact hB₀ y
 
 private theorem tower_second_region
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {Tst c : ℝ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {Tst c : ℝ}
     (hTT : T ≤ Tst) (hc : 0 ≤ c) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) (u : ℕ → ℝ → M → ℝ)
     (hu : ∀ q, ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u q p.1 p.2)
       (Ioo 0 T ×ˢ univ))
@@ -332,7 +333,7 @@ private theorem tower_second_region
     exact mul_le_mul_of_nonneg_left h hA0
 
 theorem heat_tower_decay [Nonempty M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {Tst c : ℝ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {Tst c : ℝ}
     (hTT : T ≤ Tst) (hc : 0 ≤ c) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) (u : ℕ → ℝ → M → ℝ)
     (hu : ∀ q, ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u q p.1 p.2)
       (Ioo 0 T ×ˢ univ))

@@ -11,12 +11,12 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-def radialCuspRow : radialSlims.RowIndex := .inr (.inl 0)
-def radialSlimRow : radialSlims.RowIndex := .inr (.inr (0 : Fin 1))
+def radialCuspRow : RadialTorusSlimCores.radialSlims.RowIndex := .inr (.inl 0)
+def radialSlimRow : RadialTorusSlimCores.radialSlims.RowIndex := .inr (.inr (0 : Fin 1))
 
-theorem radial_allPiece_cases (a : radialSlims.RowIndex ⊕ Bool) :
+theorem radial_allPiece_cases (a : RadialTorusSlimCores.radialSlims.RowIndex ⊕ Bool) :
     a = .inl radialCuspRow ∨ a = .inl radialSlimRow ∨ a = .inr true ∨ a = .inr false := by
   rcases a with i | b
   · rcases i with i | b | j
@@ -31,32 +31,32 @@ theorem radial_allPiece_cases (a : radialSlims.RowIndex ⊕ Bool) :
     · exact Or.inr (Or.inr (Or.inr rfl))
     · exact Or.inr (Or.inr (Or.inl rfl))
 
-theorem radial_piece_cusp : allPieces radialSlims radialEdgeBundle radialCircleBundle
-    (.inl radialCuspRow) = range cuspToCarrier := rfl
+theorem radial_piece_cusp : allPieces RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle radialCircleBundle
+    (.inl radialCuspRow) = range RadialTorusCusp.cuspToCarrier := rfl
 
-theorem radial_piece_slim : allPieces radialSlims radialEdgeBundle radialCircleBundle
-    (.inl radialSlimRow) = range slimToCarrier := rfl
+theorem radial_piece_slim : allPieces RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle radialCircleBundle
+    (.inl radialSlimRow) = range RadialTorusSlim.slimToCarrier := rfl
 
-theorem radial_piece_edge : allPieces radialSlims radialEdgeBundle radialCircleBundle
+theorem radial_piece_edge : allPieces RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle radialCircleBundle
     (.inr true) = {p | height p ≤ -(3 / 4 : ℝ)} := radial_edge_height
 
-theorem radial_piece_circle : allPieces radialSlims radialEdgeBundle radialCircleBundle
+theorem radial_piece_circle : allPieces RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle radialCircleBundle
     (.inr false) = {p | -(3 / 4 : ℝ) ≤ height p ∧ height p ≤ -(1 / 2 : ℝ)} :=
   radialCircleBundle_region
 
-theorem radial_pieces_cover : (⋃ a, allPieces radialSlims radialEdgeBundle
+theorem radial_pieces_cover : (⋃ a, allPieces RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle
     radialCircleBundle a) = univ := by
   apply eq_univ_of_forall
   intro p
   by_cases hc : -(1 / 4 : ℝ) ≤ height p
   · apply mem_iUnion.mpr
     refine ⟨.inl radialCuspRow, ?_⟩
-    rw [radial_piece_cusp, cuspToCarrier_range]
+    rw [radial_piece_cusp, RadialTorusCusp.cuspToCarrier_range]
     exact hc
   · by_cases hs : -(1 / 2 : ℝ) ≤ height p
     · apply mem_iUnion.mpr
       refine ⟨.inl radialSlimRow, ?_⟩
-      rw [radial_piece_slim, slimToCarrier_range]
+      rw [radial_piece_slim, RadialTorusSlim.slimToCarrier_range]
       exact ⟨hs, (not_le.mp hc).le⟩
     · by_cases hr : -(3 / 4 : ℝ) ≤ height p
       · apply mem_iUnion.mpr
@@ -69,8 +69,8 @@ theorem radial_pieces_cover : (⋃ a, allPieces radialSlims radialEdgeBundle
         exact (not_le.mp hr).le
 
 theorem radial_pieces_interiors_disjoint : Pairwise fun a a' =>
-    Disjoint (interior (allPieces radialSlims radialEdgeBundle radialCircleBundle a))
-      (interior (allPieces radialSlims radialEdgeBundle radialCircleBundle a')) := by
+    Disjoint (interior (allPieces RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle radialCircleBundle a))
+      (interior (allPieces RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle radialCircleBundle a')) := by
   have hn1 : (-1 : ℝ) < -(3 / 4) := by norm_num
   have hn2 : -(3 / 4 : ℝ) < 0 := by norm_num
   have hn3 : (-1 : ℝ) < -(1 / 2) := by norm_num
@@ -90,8 +90,8 @@ theorem radial_pieces_interiors_disjoint : Pairwise fun a a' =>
   all_goals try rcases hq with ⟨hq, hq'⟩
   all_goals linarith
 
-def radialJunctions : Junctions carrier boundary radialZeros radialCuspCores radialSlims
-    radialEdgeBundle radialCircleBundle where
+def radialJunctions : Junctions carrier boundary RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores RadialTorusSlimCores.radialSlims
+    RadialEdgeBundle.radialEdgeBundle radialCircleBundle where
   cover := radial_pieces_cover
   interiors_disjoint := radial_pieces_interiors_disjoint
   shared_eq := radial_shared_eq
@@ -134,10 +134,10 @@ def radialLabelledTubes : LabelledCornerTubes radialJunctions where
   region_side {e} := isEmptyElim e
 
 def radialRows : Rows carrier boundary where
-  zero := radialZeros
-  cusp := radialCuspCores
-  slim := radialSlims
-  edge := radialEdgeBundle
+  zero := RadialTorusSlimCores.radialZeros
+  cusp := RadialTorusCores.radialCuspCores
+  slim := RadialTorusSlimCores.radialSlims
+  edge := RadialEdgeBundle.radialEdgeBundle
   edgeModels := radialEdgeComponentModels
   circle := radialCircleBundle
   junctions := radialJunctions
@@ -161,7 +161,7 @@ def radialGlobalFaces : GlobalFaceFunctionsWithLocalCorners radialRows where
   face_eq l := by
     change {b | b ∈ radialCircleBundle.cbase ∧ radialCircleDefining l b = 0} =
       {b | b ∈ radialCircleBundle.cbase ∧ radialCircleBundle.fibre b ⊆
-        circleFaceSet radialSlims radialEdgeBundle (radialFaceEquiv l)}
+        circleFaceSet RadialTorusSlimCores.radialSlims RadialEdgeBundle.radialEdgeBundle (radialFaceEquiv l)}
     ext b
     simp only [mem_ofPred_eq]
     constructor
@@ -176,11 +176,11 @@ def radialGlobalFaces : GlobalFaceFunctionsWithLocalCorners radialRows where
   double_registered c _ l l' hn hl hl' :=
     (radialCircleDefining_no_double c hn hl hl').elim
   canonical_near_corner e := by
-    change radialEdgeBundle.EdgeEnd at e
+    change RadialEdgeBundle.radialEdgeBundle.EdgeEnd at e
     exact isEmptyElim e
 
 def radialPrepared : PreparedGraphManifoldRows carrier boundary where
   rows := radialRows
   globalFaces := radialGlobalFaces
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

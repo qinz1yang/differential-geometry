@@ -7,11 +7,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 
 set_option autoImplicit false
 noncomputable section
-open Set Function TopologicalSpace DifferentialGeometry.Topology
+open Set Function TopologicalSpace
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev FiniteCapNeighborhood.Cap (L : ℝ) := {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}
-abbrev FiniteCapNeighborhood.Collar (δ : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ)
+abbrev FiniteCap.FiniteCapNeighborhood.Cap (L : ℝ) := {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}
+abbrev FiniteCap.FiniteCapNeighborhood.Collar (δ : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ)
 variable {ι M : Type*} {precision : ι → ℝ} {L : ℝ}
 
 theorem cuttingSphereAttachment_mem_collar_iff (hδ : ∀ i, 0 < precision i)
@@ -34,15 +34,15 @@ def finiteCapNeighborhood (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M) (hf : ∀ i, Injective (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))) (b : ι × Bool) :
     Set (FiniteCapQuotient hL hδ f hf hdisj) :=
-  range (fun x : FiniteCapNeighborhood.Cap L => finiteCapInclusion hL hδ f hf hdisj ⟨b, x⟩) ∪
-    range (fun q : FiniteCapNeighborhood.Collar (precision b.1) =>
+  range (fun x : FiniteCap.FiniteCapNeighborhood.Cap L => finiteCapInclusion hL hδ f hf hdisj ⟨b, x⟩) ∪
+    range (fun q : FiniteCap.FiniteCapNeighborhood.Collar (precision b.1) =>
       finiteCoreInclusion hL hδ f hf hdisj (cuttingCollarMap hδ f hf hdisj b q))
 
 theorem finiteCapNeighborhood_cap_preimage (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M) (hf : ∀ i, Injective (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))) (b : ι × Bool) :
     finiteCapInclusion hL hδ f hf hdisj ⁻¹' finiteCapNeighborhood hL hδ f hf hdisj b =
-      range (fun x : FiniteCapNeighborhood.Cap L => (⟨b, x⟩ : IndexedCaps ι L)) := by
+      range (fun x : FiniteCap.FiniteCapNeighborhood.Cap L => (⟨b, x⟩ : IndexedCaps ι L)) := by
   ext p
   constructor
   · rintro (⟨x, hx⟩ | ⟨q, hq⟩)

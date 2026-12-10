@@ -10,9 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -20,14 +18,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def WeightedMinBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+def WeightedMinBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
     2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
     hasSmallParabolicCurvature H t p r →
-    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
     ∀ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t), (b : ℝ) = (t : ℝ) - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
       (H.activeStage_mono hbt) p,
@@ -38,7 +36,7 @@ def WeightedMinBound {P : OrientedThreeStage.{u}} {g : P.Metric}
       cutoffMin R Bf r A hbt seedTrace x w ≤
         ((2 * r * w * Real.exp (C A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) : WithTop ℝ)
 
-theorem sInf_physicalWeightedCost_congr_slice (H : ObservedHistory.{u})
+theorem sInf_physicalWeightedCost_congr_slice (H : EventData.ObservedHistory.{u})
     {t b : Icc (0 : ℝ) H.horizon} (hbt : b ≤ t) {p : (H.stageAt t).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
       (H.activeStage_mono hbt) p)
@@ -54,7 +52,7 @@ theorem sInf_physicalWeightedCost_congr_slice (H : ObservedHistory.{u})
   subst hss
   rfl
 
-theorem physicalWeightedCost_eq_of_floor {H : ObservedHistory.{u}} {b : ℝ}
+theorem physicalWeightedCost_eq_of_floor {H : EventData.ObservedHistory.{u}} {b : ℝ}
     (hfloor : ∀ (j : Fin (H.eventCount + 1)), ∀ t ∈ H.stageDomain j,
       ∀ x : (H.stage j).Carrier, -b ≤ metricScalarAt (H.stageMetric j t) x)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) (T : ℝ) {B C : ℝ}
@@ -62,15 +60,15 @@ theorem physicalWeightedCost_eq_of_floor {H : ObservedHistory.{u}} {b : ℝ}
     (O q : (H.stage first).Carrier) :
     H.physicalWeightedCost first last hle T B r A v p O q =
       H.physicalWeightedCost first last hle T C r A v p O q := by
-  unfold ObservedHistory.physicalWeightedCost
-  rw [ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor first last hle T hB hC
+  unfold EventData.ObservedHistory.physicalWeightedCost
+  rw [EventData.ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor first last hle T hB hC
     0 v p q]
 
-theorem cutoffMin_eq_traced {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cutoffMin_eq_traced {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (identification : InitialIdentification P g R.toHistory)
     {params : CutoffParameters} (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hinit : ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+    (hinit : ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
     {Bf : ℝ} (hBf : ScalarFloor R Bf) {r A : ℝ}
@@ -94,7 +92,7 @@ theorem cutoffMin_eq_traced {P : OrientedThreeStage.{u}} {g : P.Metric}
     funext q
     unfold cutoffValue
     rw [dite_eq_left hslice]
-  unfold cutoffMin ObservedHistory.tracedPhysicalWeightedMinimum
+  unfold cutoffMin EventData.ObservedHistory.tracedPhysicalWeightedMinimum
   rw [hfun, dite_eq_left htime]
   dsimp only
   have hfloorEq : R.toHistory.physicalWeightedCost (R.toHistory.activeStage (clockSlice R t w))
@@ -112,11 +110,11 @@ theorem cutoffMin_eq_traced {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact sInf_physicalWeightedCost_congr_slice R.toHistory hbt seedTrace x (3 / a₀) r A w
     (Subtype.ext hval) hslice.1 hslice.2 htime (sub_le_self (t : ℝ) (sq_nonneg w))
 
-theorem weightedMinBound_of_traced {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem weightedMinBound_of_traced {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (identification : InitialIdentification P g R.toHistory)
     {params : CutoffParameters} (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hinit : ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+    (hinit : ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
     {Bf : ℝ} (hBf : ScalarFloor R Bf) {r A Cw : ℝ}
@@ -145,7 +143,7 @@ theorem weightedMinLevel_pos (C : ℝ → ℝ) (A : ℝ) : 0 < weightedMinLevel 
 def weightedMinLengthConst (C : ℝ → ℝ) (A : ℝ) : ℝ :=
   (Real.exp (C A / 2 + 32 / Real.sqrt 2) - 1) / Real.sqrt 2
 
-theorem boundedReducedLength_of_weightedMinBound {P : OrientedThreeStage.{u}}
+theorem boundedReducedLength_of_weightedMinBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     {nr C Λ : ℝ → ℝ} (hW : WeightedMinBound F δ α nr C)
     (hK3 : SurgeryActionBarrier F δ α nr Λ)
@@ -217,7 +215,7 @@ theorem boundedReducedLength_of_weightedMinBound {P : OrientedThreeStage.{u}}
     rw [hconst]
     exact hLb
 
-theorem localKappa_of_weightedMinBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappa_of_weightedMinBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C Λ C₅ : ℝ → ℝ}
     (hW : WeightedMinBound F δ α nr C) (hK3 : SurgeryActionBarrier F δ α nr Λ)
     (hΛ : ∀ A, 0 < A → weightedMinLevel C A ≤ Λ A)
@@ -227,7 +225,7 @@ theorem localKappa_of_weightedMinBound {P : OrientedThreeStage.{u}} {g : P.Metri
     (seedReducedVolumeLower_of_patch seedPatchTransport
       (boundedReducedLength_of_weightedMinBound hW hK3 hΛ) hK5a)
 
-theorem localKappa_of_weightedMinBound_window {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappa_of_weightedMinBound_window {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C C₅ : ℝ → ℝ}
     (hW : WeightedMinBound F δ α nr C)
     (hK5a : SeedPatchLowAction F δ α nr (weightedMinLengthConst C) C₅)

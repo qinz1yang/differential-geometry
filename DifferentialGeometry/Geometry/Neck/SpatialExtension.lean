@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
 
 public section
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 noncomputable section
@@ -14,11 +13,11 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) {z : Cylinder}
     (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
     nk.cylindricalChart.axial (nk.map z) =
@@ -29,9 +28,8 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -39,8 +37,8 @@ theorem exists_spatial_neck_frontier_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u : Sphere 2), nk₀.map (u, 1) = p₁ →
           ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
@@ -128,12 +126,12 @@ theorem exists_spatial_neck_frontier_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u : Sphere 2), nk₀.map (u, 1) = p₁ →
           ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
             ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, 1 / 2 < h q ∧ h q < 3 / 2) ∧
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q s, A (q, s) = nk₀.map (q, h q * s)) ∧

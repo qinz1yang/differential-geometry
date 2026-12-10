@@ -56,7 +56,7 @@ private theorem closure_interior_of_combinatorial_solid_torus {S : Set E3}
 
 theorem IsCombinatorialSolidTorus.exists_collared_exterior_cover
     {S : Set E3} (hS : IsCombinatorialSolidTorus S) :
-    ∃ c : ThreeManifold.TwoSidedCollar (Subtype.val : frontier S → E3),
+    ∃ c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Subtype.val : frontier S → E3),
       S ∪ (interior S)ᶜ = univ ∧ S ∩ (interior S)ᶜ = frontier S ∧
       closure (S \ (interior S)ᶜ) = S ∧
       closure ((interior S)ᶜ \ S) = (interior S)ᶜ ∧

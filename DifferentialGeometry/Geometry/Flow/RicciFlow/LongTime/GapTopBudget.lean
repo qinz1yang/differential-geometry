@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 def BudgetCertificate (Λrec : ℝ) (Cderiv : ℝ≥0) (j : ℕ) (X : BlockState pBase C P g j)
     (ℓ : BlockLookahead X) (req : BlockRequest) : Prop :=

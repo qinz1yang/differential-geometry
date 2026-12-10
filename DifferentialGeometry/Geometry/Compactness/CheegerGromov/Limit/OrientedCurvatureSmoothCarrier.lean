@@ -3,20 +3,22 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.OrientedCurvatureAtlas
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.OrientedContDiffAtlas
 
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+
 public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric Filter Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
-namespace DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 universe u
 
 theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
@@ -57,13 +59,13 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
       intro i x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i).metric x v
     ∀ (o : ∀ i, ManifoldOrientation 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) (P i).M n),
     (∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure _ (P i).M (P i).metric
       (riemannianBallOf (P i).metric (P i).basepoint r)) →
     (∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint R,
-      curvDerivNorm k (P i).metric y ≤ A R) →
+      CurvatureOperator.Derivatives.curvDerivNorm k (P i).metric y ≤ A R) →
     ∀ (η L : ℕ → ℝ), Tendsto η atTop (𝓝 0) → Tendsto L atTop atTop →
     (∀ i, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint (L i),
       SectionalBoundedBelowAt (P i).metric y (-η i)) →
@@ -90,7 +92,7 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
         EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ),
       (∀ j : Option (ℕ × ℕ), ∀ w ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),
         ∀ v u : EuclideanSpace ℝ (Fin n),
-          0 ≤ DifferentialGeometry.Analysis.coefficientRm04 (b j) w v u u v) ∧
+          0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (b j) w v u u v) ∧
       (∀ (j : Option (ℕ × ℕ)) (i : ℕ),
         IsOrientedChart (o (φ (ν i))) (stdEuclideanOrientation n) (Φ j i)) ∧
       (∀ j d : Option (ℕ × ℕ), ∀ u ∈ ((ψ j).trans (ψ d).symm).source,
@@ -104,7 +106,7 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
           z j i ∈ ball (P (φ (ν i))).basepoint (((j.elim 0 Prod.fst : ℕ) : ℝ) + 2)) ∧
         Tendsto (fun i => (F i).extendToWholeSpace (z j i)) atTop (𝓝 (q j)) ∧
         (∀ i, (Φ j i).source = ball 0 (2 * a (j.elim 0 Prod.fst)) ∧
-          EqOn (Φ j i) (intrinsicFramedExp (P (φ (ν i))).metric (hEnorm (φ (ν i))) (z j i) ∘
+          EqOn (Φ j i) (Coordinates.intrinsicFramedExp (P (φ (ν i))).metric (hEnorm (φ (ν i))) (z j i) ∘
               orientedEuclideanNormalRotation (show 0 < n by omega) (P (φ (ν i))).metric
                 (o (φ (ν i))) (z j i))
             (ball 0 (2 * a (j.elim 0 Prod.fst))) ∧
@@ -163,13 +165,13 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
             (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b j u v v ∧ b j u v v ≤ 2 * ‖v‖ ^ 2) ∧
         ∀ D : Set (EuclideanSpace ℝ (Fin n)), IsCompact D →
           D ⊆ ball 0 (a (j.elim 0 Prod.fst)) →
-          MapCPConvergenceOn D (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1)
             (fun i => pullbackMetricCoefficients (P (φ (ν (τ i)))).metric (Φ j (τ i))) (b j)) ∧
       (∀ j d : Option (ℕ × ℕ),
         ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source ∧
         ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S →
           S ⊆ ((ψ j).trans (ψ d).symm).source →
-          MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
             ((ψ j).trans (ψ d).symm) ∧
           ∃ s : ℝ, 0 < s ∧ s < a (d.elim 0 Prod.fst) / 16 ∧ ∀ᶠ i in atTop,
             S ⊆ ((Φ j (τ i)).trans (Φ d (τ i)).symm).source ∧
@@ -227,75 +229,75 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
              (∀ j d, ∀ u ∈ ((𝒜.chart j).symm.trans (𝒜.chart d)).source,
                0 < (fderiv ℝ ((𝒜.chart j).symm.trans (𝒜.chart d)) u).det) ∧
              (∃ O : ManifoldOrientation 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                 (Topology.Manifold.SmoothCarrier 𝒜) n,
-               ∀ (y₀ x : Topology.Manifold.SmoothCarrier 𝒜)
+                 (CheegerGromov.Limit.SmoothCarrier 𝒜) n,
+               ∀ (y₀ x : CheegerGromov.Limit.SmoothCarrier 𝒜)
                  (hx : x ∈ (trivializationAt (EuclideanSpace ℝ (Fin n))
                    (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) y₀).baseSet),
                  O.inChart y₀ x hx = stdEuclideanOrientation n) ∧
              (∃ f : Diffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                 (Topology.Manifold.SmoothCarrier 𝒜) X K,
-               ⇑f = Topology.Manifold.SmoothCarrier.toBase 𝒜 ∧
-                 ⇑f.symm = Topology.Manifold.SmoothCarrier.ofBase 𝒜) ∧
-             (∀ x : Topology.Manifold.SmoothCarrier 𝒜,
+                 (CheegerGromov.Limit.SmoothCarrier 𝒜) X K,
+               ⇑f = CheegerGromov.Limit.SmoothCarrier.toBase 𝒜 ∧
+                 ⇑f.symm = CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜) ∧
+             (∀ x : CheegerGromov.Limit.SmoothCarrier 𝒜,
                (mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                   (Topology.Manifold.SmoothCarrier.ofBase 𝒜)
-                   (Topology.Manifold.SmoothCarrier.toBase 𝒜 x)).comp
+                   (CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜)
+                   (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜 x)).comp
                  (mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                   (Topology.Manifold.SmoothCarrier.toBase 𝒜) x) =
+                   (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜) x) =
                ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) x)) ∧
              (∀ y : X,
                (mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                   (Topology.Manifold.SmoothCarrier.toBase 𝒜)
-                   (Topology.Manifold.SmoothCarrier.ofBase 𝒜 y)).comp
+                   (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜)
+                   (CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 y)).comp
                  (mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                   (Topology.Manifold.SmoothCarrier.ofBase 𝒜) y) =
+                   (CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜) y) =
                ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) y)) ∧
              ∃ G' : ContMDiffRiemannianMetric 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) ((K - 1 : ℕ) : ℕ∞ω)
                  (EuclideanSpace ℝ (Fin n))
                  (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) :
-                   Topology.Manifold.SmoothCarrier 𝒜 → Type _),
-               (∀ (x : Topology.Manifold.SmoothCarrier 𝒜) (v w : EuclideanSpace ℝ (Fin n)),
-                 G'.inner x v w = G.inner (Topology.Manifold.SmoothCarrier.toBase 𝒜 x)
+                   CheegerGromov.Limit.SmoothCarrier 𝒜 → Type _),
+               (∀ (x : CheegerGromov.Limit.SmoothCarrier 𝒜) (v w : EuclideanSpace ℝ (Fin n)),
+                 G'.inner x v w = G.inner (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜 x)
                    (mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                     (Topology.Manifold.SmoothCarrier.toBase 𝒜) x v)
+                     (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜) x v)
                    (mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                     (Topology.Manifold.SmoothCarrier.toBase 𝒜) x w)) ∧
+                     (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜) x w)) ∧
                (letI : RiemannianBundle
                    (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) : X → Type _) :=
                  ⟨G.toRiemannianMetric⟩
                 letI : RiemannianBundle
                    (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) :
-                     Topology.Manifold.SmoothCarrier 𝒜 → Type _) :=
+                     CheegerGromov.Limit.SmoothCarrier 𝒜 → Type _) :=
                  ⟨G'.toRiemannianMetric⟩
-                (∀ (x : Topology.Manifold.SmoothCarrier 𝒜)
+                (∀ (x : CheegerGromov.Limit.SmoothCarrier 𝒜)
                     (v : TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) x),
                   ‖mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                    (Topology.Manifold.SmoothCarrier.toBase 𝒜) x v‖ₑ = ‖v‖ₑ) ∧
+                    (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜) x v‖ₑ = ‖v‖ₑ) ∧
                 (∀ (y : X) (w : TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) y),
                   ‖mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                    (Topology.Manifold.SmoothCarrier.ofBase 𝒜) y w‖ₑ = ‖w‖ₑ) ∧
-                (∀ (γ : ℝ → Topology.Manifold.SmoothCarrier 𝒜) (t₀ t₁ : ℝ),
+                    (CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜) y w‖ₑ = ‖w‖ₑ) ∧
+                (∀ (γ : ℝ → CheegerGromov.Limit.SmoothCarrier 𝒜) (t₀ t₁ : ℝ),
                   (∀ᵐ t ∂MeasureTheory.volume.restrict (Ioo t₀ t₁),
                     MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) γ t) →
                   pathELength 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                      (Topology.Manifold.SmoothCarrier.toBase 𝒜 ∘ γ) t₀ t₁ =
+                      (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜 ∘ γ) t₀ t₁ =
                     pathELength 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) γ t₀ t₁) ∧
                 (∀ (γ : ℝ → X) (t₀ t₁ : ℝ),
                   (∀ᵐ t ∂MeasureTheory.volume.restrict (Ioo t₀ t₁),
                     MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) γ t) →
                   pathELength 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                      (Topology.Manifold.SmoothCarrier.ofBase 𝒜 ∘ γ) t₀ t₁ =
+                      (CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 ∘ γ) t₀ t₁ =
                     pathELength 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) γ t₀ t₁) ∧
-                (∀ x y : Topology.Manifold.SmoothCarrier 𝒜,
+                (∀ x y : CheegerGromov.Limit.SmoothCarrier 𝒜,
                   riemannianEDist 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) x y =
                     riemannianEDist 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                      (Topology.Manifold.SmoothCarrier.toBase 𝒜 x)
-                      (Topology.Manifold.SmoothCarrier.toBase 𝒜 y)) ∧
-                (∀ x y : Topology.Manifold.SmoothCarrier 𝒜,
-                  dist x y = dist (Topology.Manifold.SmoothCarrier.toBase 𝒜 x)
-                    (Topology.Manifold.SmoothCarrier.toBase 𝒜 y)) ∧
+                      (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜 x)
+                      (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜 y)) ∧
+                (∀ x y : CheegerGromov.Limit.SmoothCarrier 𝒜,
+                  dist x y = dist (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜 x)
+                    (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜 y)) ∧
                 IsRiemannianManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                  (Topology.Manifold.SmoothCarrier 𝒜))) := by
+                  (CheegerGromov.Limit.SmoothCarrier 𝒜))) := by
   have hK1 : 1 ≤ K := by omega
   obtain ⟨a, C, ha, hC, hmain⟩ :=
     exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_nonnegative_sectional_curvature.{u}
@@ -361,9 +363,9 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
   refine Exists.imp ?_ hUniqueMetricData
   intro G hGData
   exact ⟨hGData.1.1, hGData.1.2, hGData.2,
-    Topology.Manifold.SmoothCarrier.exists_of_contDiff_atlas_oriented
+    CheegerGromov.Limit.SmoothCarrier.exists_of_contDiff_atlas_oriented
       hK1 ψ hcover (fun j d => (h7 j d).1) hM
       finrank_euclideanSpace_fin hposψ (stdEuclideanOrientation n)
       G hGData.1.2⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

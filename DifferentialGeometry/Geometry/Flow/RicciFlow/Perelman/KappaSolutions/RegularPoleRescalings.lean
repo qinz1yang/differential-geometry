@@ -39,9 +39,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -50,7 +50,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance scalarTopology : TopologicalSpace F.M := F.topology
 local instance scalarCharted : ChartedSpace H F.M := F.charted
@@ -68,7 +68,7 @@ theorem exists_neg_time_scalar_pos_of_ancient
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (F.S.metric t) x).mpr
     intro n c a d
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator t ht x n c a d
   have hsqrt := sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
     (F.S.metric t) x hop
@@ -126,8 +126,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -136,7 +136,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance regularRescalingTopology : TopologicalSpace F.M := F.topology
 local instance regularRescalingCharted : ChartedSpace H F.M := F.charted
@@ -201,7 +201,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -210,7 +210,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 attribute [local instance] DifferentialGeometry.Analysis.completeSpace_of_finiteDimensional
 
@@ -224,7 +224,7 @@ abbrev poleRescaledFlowSeq
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) : PointedFlowSeq.{u, uE, uH} (I := I) where
-  D := ancientTimeInterval
+  D := DifferentialGeometry.Geometry.Neck.ancientTimeInterval
   term i := curvatureNormalizedFlow F hcar hreg b (tau i + b)⁻¹
     (inv_pos.mpr (hsigma i)) hbmem (q i)
 
@@ -344,7 +344,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -353,7 +353,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 attribute [local instance] DifferentialGeometry.Analysis.completeSpace_of_finiteDimensional
 
@@ -367,9 +367,9 @@ abbrev poleEndpointRescaledFlowSeq
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) : PointedFlowSeq.{u, uE, uH} (I := I) where
-  D := ancientTimeInterval
+  D := DifferentialGeometry.Geometry.Neck.ancientTimeInterval
   term i := curvatureNormalizedFlow F hcar hreg (-tau i) (tau i + b)⁻¹
-    (inv_pos.mpr (hsigma i)) (RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem (hsigma i)) (q i)
+    (inv_pos.mpr (hsigma i)) (Analysis.TimeInterval.RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem (hsigma i)) (q i)
 
 theorem poleEndpointRescaledFlowSeq_basepoint
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
@@ -417,7 +417,7 @@ private theorem endpointRescaling_parabolicTime_mem
     (hsigma : 0 < tau + b) (hs : s ≤ 0) :
     parabolicTime (-tau) (tau + b)⁻¹ s ∈ D.carrier := by
   have htime : -tau ≤ 0 := by
-    simpa only [hcar, mem_Iic] using RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem hsigma
+    simpa only [hcar, mem_Iic] using Analysis.TimeInterval.RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem hsigma
   rw [hcar]
   exact parabolicTime_nonpos htime (inv_pos.mpr hsigma) hs
 
@@ -446,7 +446,7 @@ theorem poleEndpointRescaledFlowSeq_nonnegativeCurvatureOperator
       ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i) s :=
   curvatureNormalizedFlow_nonnegativeCurvatureOperator F hcar hreg
     (-tau i) (tau i + b)⁻¹ (inv_pos.mpr (hsigma i))
-    (RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem (hsigma i)) (q i) s
+    (Analysis.TimeInterval.RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem (hsigma i)) (q i) s
     (hcurv _ (endpointRescaling_parabolicTime_mem hcar hbmem (hsigma i) hs))
 
 theorem poleEndpointRescaledFlowSeq_noncollapsed
@@ -458,7 +458,7 @@ theorem poleEndpointRescaledFlowSeq_noncollapsed
       ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i) kappa := by
   let _ : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
   exact curvatureNormalizedSolution_noncollapsed F.S hcar (-tau i) (tau i + b)⁻¹
-    (inv_pos.mpr (hsigma i)) (RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem (hsigma i))
+    (inv_pos.mpr (hsigma i)) (Analysis.TimeInterval.RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem (hsigma i))
     kappa hnc
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

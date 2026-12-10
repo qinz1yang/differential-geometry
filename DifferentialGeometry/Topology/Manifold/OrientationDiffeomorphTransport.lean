@@ -58,14 +58,14 @@ variable {n : ℕ}
 theorem isCompatibleOrientation_diffeomorph_map
     (f : M ≃ₘ⟮I, I⟯ N) (hdim : Module.finrank ℝ E = n)
     (o : ∀ x : M, Orientation ℝ (TangentSpace I x) (Fin n))
-    (ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I) o) :
-    DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
+    (ho : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I) o) :
+    DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
       (fun y : N => Orientation.map (Fin n)
         ((f.mfderivToContinuousLinearEquiv (by simp) (f.symm y)).toLinearEquiv) (o (f.symm y))) := by
   classical
   let mfd : ∀ x : M, TangentSpace I x ≃L[ℝ] TangentSpace I (f x) :=
     fun x => f.mfderivToContinuousLinearEquiv (by simp) x
-  change DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
+  change DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
     (fun y : N => Orientation.map (Fin n) ((mfd (f.symm y)).toLinearEquiv) (o (f.symm y)))
   have hmfd : ∀ x : M, mfd x = mfderiv% f x := fun x => rfl
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_compatibleOrientation I hdim o ho
@@ -175,9 +175,9 @@ theorem isCompatibleOrientation_diffeomorph_map
       Orientation.map (Fin n) (Cfun y) q
     calc Orientation.map (Fin n) D (Orientation.map (Fin n) B (Orientation.map (Fin n) A q))
         = Orientation.map (Fin n) (B.trans D) (Orientation.map (Fin n) A q) :=
-          DifferentialGeometry.VectorBundle.map_orientation_trans_between B D _
+          DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between B D _
       _ = Orientation.map (Fin n) (A.trans (B.trans D)) q :=
-          DifferentialGeometry.VectorBundle.map_orientation_trans_between A (B.trans D) q
+          DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between A (B.trans D) q
       _ = Orientation.map (Fin n) (Cfun y) q := by
           rw [hCfun_apply y hb (hUsub hu)]
           congr 1
@@ -305,10 +305,10 @@ theorem preservesOrientation_of_eq_at [PreconnectedSpace N]
     fun x => f.mfderivToContinuousLinearEquiv (by simp) x
   have h₀' : Orientation.map (Fin n) ((mfd x₀).toLinearEquiv) (oM.orientation x₀) =
       oN.orientation (f x₀) := h₀
-  have hoM : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
+  have hoM : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
       oM.orientation :=
     DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation oM
-  have hpush : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
+  have hpush : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace I)
       (fun y : N => Orientation.map (Fin n) ((mfd (f.symm y)).toLinearEquiv)
         (oM.orientation (f.symm y))) :=
     DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_diffeomorph_map f
@@ -401,7 +401,7 @@ end DifferentialGeometry.Topology.Manifold
 namespace DifferentialGeometry.Manifold
 
 open DifferentialGeometry.Topology.Manifold
-open Bundle Manifold Set Filter
+open Bundle Set Filter
 open scoped Manifold ContDiff
 
 theorem nonempty_smoothOrientation_of_localDiffeomorph

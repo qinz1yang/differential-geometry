@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 
@@ -19,8 +18,7 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u v
 
@@ -31,7 +29,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {W : Type v} [MetricSpace W]
 
 theorem exists_scalar_mul_sq_distance_limit_lower_bound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -41,7 +39,7 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
               Tendsto (fun i => (X.term i).S.scalar 0 (points i)) atTop atTop →
               ∀ Q r : ℝ,
                 Tendsto (fun i => (X.term i).S.scalar 0 (centers i)) atTop (nhds Q) →
-                Tendsto (fun i => Geometry.Metric.metricDistance ((X.term i).S.metric 0)
+                Tendsto (fun i => DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0)
                   (centers i) (points i)) atTop (nhds r) →
                 1 ≤ Q * r ^ 2 := by
   obtain ⟨epsStar, D, hepsStar, hD, hcmp⟩ :=
@@ -56,13 +54,13 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
   let _ : ConnectedSpace (X.term i).M := X.connected i
   have hpos : 0 < (X.term i).S.scalar 0 (centers i) := by linarith
   by_contra hnot
-  have hdist : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
+  have hdist : riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0)
       (centers i) (points i) ≤
         ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar 0 (centers i))) :=
     (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
+      (riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0)
         (centers i) (points i)) (by positivity)).mpr
-      (by simpa only [Geometry.Metric.metricDistance] using le_of_not_gt hnot)
+      (by simpa only [DifferentialGeometry.Geometry.Neck.metricDistance] using le_of_not_gt hnot)
   have htime : (0 : ℝ) ∈ Set.Icc (-X.depth i) 0 :=
     ⟨neg_nonpos.mpr (X.depth_pos i).le, le_rfl⟩
   have hbound := hcmp eps heps hsmall sigma hsigma Phi hPhi X i 0 htime
@@ -71,7 +69,7 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
   exact (not_lt_of_ge hbound) (hlt.trans hpi)
 
 theorem exists_endRay_subseq_of_source_scalar_convergence
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -92,7 +90,7 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
               (∀ s ∈ Ico 0 ell, Tendsto
                 (fun i => (X.term i).S.scalar 0 (y i s) - f (beta i s)) atTop (𝓝 0)) →
               (∀ s ∈ Ico 0 ell, Tendsto
-                (fun i => Geometry.Metric.metricDistance ((X.term i).S.metric 0) (y i s) (points i))
+                (fun i => DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (y i s) (points i))
                 atTop (𝓝 (ell - s))) →
               ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
                 StrictMono phi ∧ a.length = ell ∧
@@ -104,7 +102,7 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
   obtain ⟨epsStar, hepsStar, hlower⟩ := exists_scalar_mul_sq_distance_limit_lower_bound hmod
   exact ⟨epsStar, hepsStar, fun eps heps hsmall sigma hsigma Phi hPhi X ell hell y points beta
       hcompact hLip hpair f hf hhigh hcurv hscalar hdistance =>
-    DifferentialGeometry.Geometry.Metric.RiemannianLimit.exists_endRay_subseq_of_eventually_lipschitzOnWith hell beta hcompact hLip hpair f hf
+    DifferentialGeometry.Geometry.Metric.Convergence.exists_endRay_subseq_of_eventually_lipschitzOnWith hell beta hcompact hLip hpair f hf
       (fun phi hphi s hs w hw =>
         hlower eps heps hsmall sigma hsigma Phi hPhi (X.reindex phi hphi)
           (fun i => y (phi i) s) (fun i => points (phi i))

@@ -14,22 +14,21 @@ noncomputable section
 open Set Filter Metric
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u
 
 theorem exists_kleinerLottApprox_rescale_ge_of_fourPointComparison_zero
     {Y : Type u} [mY : MetricSpace Y] [ProperSpace Y]
-    (hcomp : fourPointComparison 0 (univ : Set Y))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Y))
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
       f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
       ∀ s t, dist (f s) (f t) = dist a b * dist s t)
     (q : Y) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (T : ℝ) :
     ∃ R : ℝ, ∃ hR : 0 < R, T ≤ R ∧
       ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (@RadialConeData C mC o) ∧
-        Nonempty (@KleinerLottApprox Y C (mY.rescale R⁻¹ (inv_pos.mpr hR)) mC q o ε) := by
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox Y C (mY.rescale R⁻¹ (inv_pos.mpr hR)) mC q o ε) := by
   obtain ⟨C, mC, o, hH, -, hK⟩ :=
     exists_cone_at_infinity_of_fourPointComparison_zero hcomp hsegments q
   obtain ⟨R₀, hR₀⟩ := hK ε hε hε1
@@ -50,9 +49,9 @@ theorem exists_cone_at_infinity_of_innerProductSpace {V : Type u} [NormedAddComm
     ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (@RadialConeData C mC o) ∧
       @ProperSpace C mC.toPseudoMetricSpace ∧
       ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-        Nonempty (@KleinerLottApprox V C ((inferInstance : MetricSpace V).rescale R⁻¹
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox V C ((inferInstance : MetricSpace V).rescale R⁻¹
           (inv_pos.mpr hR)) mC q o ε) :=
-  exists_cone_at_infinity_of_fourPointComparison_zero fourPointComparison_zero_of_innerProductSpace
+  exists_cone_at_infinity_of_fourPointComparison_zero Comparison.fourPointComparison_zero_of_innerProductSpace
     exists_affine_segment q
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

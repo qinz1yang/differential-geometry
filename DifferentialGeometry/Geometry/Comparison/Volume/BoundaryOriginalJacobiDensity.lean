@@ -14,10 +14,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -46,7 +46,7 @@ theorem boundary_original_phase_linear_jacobi (g : SmoothRiemannianMetric I M)
             (boundaryPhaseJacobiLinear k σ v₀ t w) : E) =
             mfderiv 𝓘(ℝ, E) I (fun v => R (v, t + a)) v₀ w) ∧
       ∀ w : E, ∀ t : ℝ, (σ v₀, t) ∈ k.geodesicFlowDomain →
-        IsJacobiAt k (fun s => boundaryPhasePoint k σ v₀ s)
+        Variation.Jacobi.IsJacobiAt k (fun s => boundaryPhasePoint k σ v₀ s)
           (fun s => boundaryPhaseJacobiLinear k σ v₀ s w) t ∧
         ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
           (fun s => (⟨boundaryPhasePoint k σ v₀ s,
@@ -82,7 +82,7 @@ theorem boundary_original_phase_linear_jacobi (g : SmoothRiemannianMetric I M)
       mfderiv 𝓘(ℝ, E) I (fun v => R (v, t + a)) v₀ := hgerm.mfderiv_eq
   exact happ.symm.trans (congrArg (fun A : E →L[ℝ] E => A w) hder)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 
@@ -94,10 +94,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -126,7 +126,7 @@ theorem boundary_original_phase_density_jacobi (g : SmoothRiemannianMetric I M)
           curveDensity k (fun r => boundaryPhasePoint k σ v₀ r)
             (fun i r => boundaryPhaseJacobiLinear k σ v₀ r (e i)) t) ∧
       ∀ w : E, ∀ t : ℝ, (σ v₀, t) ∈ k.geodesicFlowDomain →
-        IsJacobiAt k (fun r => boundaryPhasePoint k σ v₀ r)
+        Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ v₀ r)
           (fun r => boundaryPhaseJacobiLinear k σ v₀ r w) t ∧
         ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
           (fun r => (⟨boundaryPhasePoint k σ v₀ r,
@@ -153,4 +153,4 @@ theorem boundary_original_phase_density_jacobi (g : SmoothRiemannianMetric I M)
   rw [hpoint] at hmetric
   exact hmetric.symm
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

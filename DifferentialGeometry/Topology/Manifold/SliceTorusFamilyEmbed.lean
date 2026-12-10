@@ -20,7 +20,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold TopologicalSpace DifferentialGeometry
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -41,7 +41,7 @@ theorem exists_openEmbChart (U : Opens M) (hU : Nonempty U) (f : M → N)
       _ hf.contMDiff himm (by simp)
   have hinjOn : Set.InjOn (fun x : U => f x) univ := fun x _ y _ h => hf.isEmbedding.injective h
   obtain ⟨d, hd, hdt, hdf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (I := 𝓡 3) (J := 𝓡 3) (f := fun x : U => f x) (U := univ)
       (hloc.isLocalDiffeomorphOn univ) isOpen_univ ⟨Classical.choice hU, trivial⟩ hinjOn
   let e := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3) U hU).symm

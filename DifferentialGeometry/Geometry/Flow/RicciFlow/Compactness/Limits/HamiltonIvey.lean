@@ -16,7 +16,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges
 
 open _root_.Bundle Filter _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
@@ -31,12 +31,12 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
 
-namespace SmoothCGHConverges
+
 
 theorem curvatureOperator_nonnegative_of_parabolic_closed_flow
     [I.Boundaryless] [CompactSpace M]
-    {D₀ D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
@@ -49,7 +49,7 @@ theorem curvatureOperator_nonnegative_of_parabolic_closed_flow
     {L : PointedFlowData.{u, uE, uH} (I := I) D}
     {subseq : Nat → Nat}
     (h : SmoothCGHConverges (I := I)
-      (parabolicPointedFlowSeq (I := I) S hS time scale hscalePos htimeMem
+      (Solutions.parabolicPointedFlowSeq (I := I) S hS time scale hscalePos htimeMem
         hcarrier hregular basepoint) L subseq)
     (hscale : Tendsto (fun k => scale (subseq k)) atTop atTop)
     {T t₀ : Real}
@@ -72,7 +72,7 @@ theorem curvatureOperator_nonnegative_of_parabolic_closed_flow
     ∀ t ∈ D.carrier, ∀ x : L.M,
       metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := L.M) := by
-  let X := parabolicPointedFlowSeq (I := I) S hS time scale hscalePos htimeMem
+  let X := Solutions.parabolicPointedFlowSeq (I := I) S hS time scale hscalePos htimeMem
     hcarrier hregular basepoint
   change SmoothCGHConverges (I := I) X L subseq at h
   let : IsManifold I 1 M :=
@@ -214,7 +214,7 @@ theorem curvatureOperator_nonnegative_of_parabolic_closed_flow
       rw [show (X.term i).S.metric t =
           scaleMetric (I := I) (scale i) (hscalePos i) (S.metric u) by
         simpa [X, i, u, sourceTime] using
-          parabolicPointedFlowSeq_metric (I := I) S hS time scale hscalePos htimeMem
+          Solutions.parabolicPointedFlowSeq_metric (I := I) S hS time scale hscalePos htimeMem
             hcarrier hregular basepoint i t]
       exact leastCurvatureOperatorEigenvalueAt_scaleMetric
         (I := I) (scale i) (hscalePos i) (S.metric u) y
@@ -267,8 +267,8 @@ theorem curvatureOperator_nonnegative_of_parabolic_closed_flow
 
 theorem leastCurvatureOperatorEigenvalueAt_nonnegative_of_parabolic_closed_flow
     [I.Boundaryless] [CompactSpace M]
-    {D₀ D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
@@ -281,7 +281,7 @@ theorem leastCurvatureOperatorEigenvalueAt_nonnegative_of_parabolic_closed_flow
     {L : PointedFlowData.{u, uE, uH} (I := I) (D := D)}
     {subseq : Nat → Nat}
     (h : SmoothCGHConverges (I := I)
-      (parabolicPointedFlowSeq (I := I) S hS time scale hscalePos htimeMem
+      (Solutions.parabolicPointedFlowSeq (I := I) S hS time scale hscalePos htimeMem
         hcarrier hregular basepoint) L subseq)
     (hscale : Tendsto (fun k => scale (subseq k)) atTop atTop)
     {T t₀ : Real}
@@ -329,8 +329,8 @@ theorem leastCurvatureOperatorEigenvalueAt_nonnegative_of_parabolic_closed_flow
 
 theorem curvatureOperator_nonnegative_of_parabolic_closed_flow_on_compact_windows
     [I.Boundaryless] [CompactSpace M]
-    {D₀ D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
@@ -347,11 +347,11 @@ theorem curvatureOperator_nonnegative_of_parabolic_closed_flow_on_compact_window
         Set.Ioo a b ⊆
           (parabolicInterval D₀ (time (i + N)) (scale (i + N)) (htimeMem (i + N))).regular,
       Nonempty (SmoothCGHConverges (I := I)
-        (parabolicPointedFlowSeq (D := RealTimeInterval.closed a b hab) S hS
+        (Solutions.parabolicPointedFlowSeq (D := Analysis.TimeInterval.RealTimeInterval.closed a b hab) S hS
           (fun i => time (i + N)) (fun i => scale (i + N))
           (fun i => hscalePos (i + N)) (fun i => htimeMem (i + N))
           hcarrier hregular (fun i => basepoint (i + N)))
-        (L.timeRestrict (RealTimeInterval.closed a b hab) hcar hreg) id))
+        (L.timeRestrict (Analysis.TimeInterval.RealTimeInterval.closed a b hab) hcar hreg) id))
     (hscale : Tendsto scale atTop atTop)
     {T t₀ : Real}
     (htime : Tendsto time atTop (𝓝 T))
@@ -400,13 +400,13 @@ theorem curvatureOperator_nonnegative_of_parabolic_closed_flow_on_compact_window
 
 theorem curvatureOperator_nonnegative_of_closed_blowup_limit
     [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
-    (htimeMem : ∀ i, time i ∈ (RealTimeInterval.closedOpen 0 T hT).carrier)
+    (htimeMem : ∀ i, time i ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier)
     (basepoint : Nat → M)
     {L : PointedFlowData.{u, uE, uH} (I := I) D}
     (hconverges : ∀ (a b : Real) (hab : a ≤ b)
@@ -414,18 +414,18 @@ theorem curvatureOperator_nonnegative_of_closed_blowup_limit
       ∃ N : Nat,
       ∃ hcarrier : ∀ i,
         Set.Icc a b ⊆
-          (parabolicInterval (RealTimeInterval.closedOpen 0 T hT)
+          (parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)
             (time (i + N)) (scale (i + N)) (htimeMem (i + N))).carrier,
       ∃ hregular : ∀ i,
         Set.Ioo a b ⊆
-          (parabolicInterval (RealTimeInterval.closedOpen 0 T hT)
+          (parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)
             (time (i + N)) (scale (i + N)) (htimeMem (i + N))).regular,
       Nonempty (SmoothCGHConverges (I := I)
-        (parabolicPointedFlowSeq (D := RealTimeInterval.closed a b hab) S hS
+        (Solutions.parabolicPointedFlowSeq (D := Analysis.TimeInterval.RealTimeInterval.closed a b hab) S hS
           (fun i => time (i + N)) (fun i => scale (i + N))
           (fun i => hscalePos (i + N)) (fun i => htimeMem (i + N))
           hcarrier hregular (fun i => basepoint (i + N)))
-        (L.timeRestrict (RealTimeInterval.closed a b hab) hcar hreg) id))
+        (L.timeRestrict (Analysis.TimeInterval.RealTimeInterval.closed a b hab) hcar hreg) id))
     (hscale : Tendsto scale atTop atTop)
     (htime : Tendsto time atTop (𝓝 T))
     (hdim : Module.finrank Real E = 3) :
@@ -459,6 +459,6 @@ theorem curvatureOperator_nonnegative_of_closed_blowup_limit
     (fun u hu _ v hv => ⟨hv.1, lt_of_le_of_lt hv.2 hu.2⟩)
     (fun u hu _ v hv => ⟨hv.1, lt_trans hv.2 hu.2⟩) hdim
 
-end SmoothCGHConverges
 
-end DifferentialGeometry.CheegerGromovCompactness
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges

@@ -6,7 +6,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Filter Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 

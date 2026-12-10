@@ -64,12 +64,12 @@ theorem rfsHurewiczFrontier_punit : RfsHurewiczFrontier PUnit.{u + 1} :=
     DifferentialGeometry.Topology.hurewiczLowDegreeFrontier_punit.1,
     DifferentialGeometry.Topology.hurewiczLowDegreeFrontier_punit.2⟩
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 theorem rfs_homotopy_groups_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
     (hdeg : DifferentialGeometry.Topology.CubeSphereCollapseIsGenerator.{u})
-    (o : TangentOrientationSection M) (q : M) :
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (q : M) :
     Subsingleton (HomotopyGroup (Fin 2) M q) ∧ Function.Bijective (Topology.hurewiczThree q) := by
   let _ := o
   exact DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
@@ -77,28 +77,28 @@ theorem rfs_homotopy_groups_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}}
+variable {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
 
-def ChildSimplicityFrontier (E : SmoothCutCapTransition P Q D N) : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.ChildSimplicityFrontier (E : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) : Prop :=
   E.childCollaredStarCoverExists ∧ E.ComponentwisePuncturedCoreOfParent
 
-theorem child_simplyConnected_of_childSimplicityFrontier (E : SmoothCutCapTransition P Q D N)
-    (h : ChildSimplicityFrontier E) (c : ConnectedComponents Q.Carrier)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.child_simplyConnected_of_childSimplicityFrontier (E : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
+    (h : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.ChildSimplicityFrontier E) (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier] :
     SimplyConnectedSpace (Q.component c).Carrier :=
   E.child_simplyConnected_of_collaredStarCoverExists_and_componentwisePuncturedCoreOfParent h.1 h.2 c
 
-theorem childSimplicityFrontier_of_isEmpty_childCapBoundary
-    (E : SmoothCutCapTransition P Q D N)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.childSimplicityFrontier_of_isEmpty_childCapBoundary
+    (E : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
     [∀ c : ConnectedComponents Q.Carrier, IsEmpty (E.ChildCapBoundary c)]
-    (hcore : E.ChildCoreSimplyConnected) : ChildSimplicityFrontier E :=
+    (hcore : E.ChildCoreSimplyConnected) : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.ChildSimplicityFrontier E :=
   ⟨fun c _ => E.nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary c,
     (E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent).mpr
       (E.childCoreSimplyConnectedOfParent_of_childCoreSimplyConnected hcore)⟩
 
-theorem childSimplicityFrontier_of_childCoreSimplyConnected
-    (E : SmoothCutCapTransition P Q D N) (hcover : E.childCollaredStarCoverExists)
-    (hcore : E.ChildCoreSimplyConnected) : ChildSimplicityFrontier E :=
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.childSimplicityFrontier_of_childCoreSimplyConnected
+    (E : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) (hcover : E.childCollaredStarCoverExists)
+    (hcore : E.ChildCoreSimplyConnected) : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.ChildSimplicityFrontier E :=
   ⟨hcover,
     (E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent).mpr
       (E.childCoreSimplyConnectedOfParent_of_childCoreSimplyConnected hcore)⟩

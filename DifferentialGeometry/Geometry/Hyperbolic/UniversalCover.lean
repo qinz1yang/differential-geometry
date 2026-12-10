@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Bundle
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open Riemannian.Exponential (hyperbolicComparison hyperbolicComparisonIsometryEquiv
+open DifferentialGeometry.Geometry.Exponential (hyperbolicComparison hyperbolicComparisonIsometryEquiv
   hyperbolicComparisonIsometryEquiv_apply hyperbolicComparisonIsometryEquiv_origin)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -66,8 +66,8 @@ theorem normalized_lifted_riemannOp [Inhabited M] [LocallyPathConnectedSpace M]
             (-κ * g.inner (UniversalCover.proj x) B D))
       ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -105,8 +105,8 @@ def normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)
   exact hyperbolicComparisonIsometryEquiv ĝ hĝ UniversalCover.basePoint
     (normalized_lifted_riemannOp g κ hκ hsec) i
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverIsometryEquiv_apply (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -146,8 +146,8 @@ theorem normalizedUniversalCoverIsometryEquiv_apply (g : SmoothRiemannianMetric 
   exact hyperbolicComparisonIsometryEquiv_apply ĝ hĝ UniversalCover.basePoint
     (normalized_lifted_riemannOp g κ hκ hsec) i x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem normalizedUniversalCoverIsometryEquiv_origin (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -186,8 +186,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   exact hyperbolicComparisonIsometryEquiv_origin ĝ hĝ UniversalCover.basePoint
     (normalized_lifted_riemannOp g κ hκ hsec) i
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem proj_normalizedUniversalCoverIsometryEquiv_origin (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),

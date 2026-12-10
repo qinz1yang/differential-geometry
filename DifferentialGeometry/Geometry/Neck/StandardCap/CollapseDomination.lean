@@ -9,15 +9,11 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Coordinates DifferentialGeometry.Geometry.Neck.StandardCap
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold TopologicalSpace MeasureTheory Filter DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Measure
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff InnerProductSpace Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 abbrev CollapseDomination.E3 := EuclideanSpace ℝ (Fin 3)
@@ -27,7 +23,7 @@ abbrev CollapseDomination.EuclideanSpaceTimesLine := EuclideanSpace ℝ (Fin 2) 
 
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen CollapseDomination.CylinderModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen CollapseDomination.CylinderModel O.isOpen)
 private local instance (O : Opens (S2 × ℝ)) : MeasurableSpace O := borel O
 private local instance (O : Opens (S2 × ℝ)) : BorelSpace O := ⟨rfl⟩
 
@@ -124,8 +120,8 @@ theorem collapseMap_inner_le_of_cylinder_lower {A B η : ℝ}
       erw [heq, hd]
       exact insertedMetric_inner_le_of_cylinder_lower hA hAB hη h q' v hlower
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem collapseMap_eVariationOn_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
     (g : SmoothRiemannianMetric CollapseDomination.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))

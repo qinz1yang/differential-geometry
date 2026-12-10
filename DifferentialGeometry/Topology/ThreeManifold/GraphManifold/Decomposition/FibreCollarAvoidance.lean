@@ -9,8 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -28,8 +27,8 @@ theorem exists_shrinkHalfCollars_avoiding_compact {C : CompactCarrier.{u}}
       ∀ i p, p ∈ halfCollarSource → shrinkHalfCollar hδ (c i) p ∉ K := by
   exact DifferentialGeometry.Manifold.exists_shrink_half_collars_avoiding_compact c hc hb hK hKI
 
-theorem BoundaryTori.exists_shrink_avoiding_compact {C : CompactCarrier.{u}} {n : ℕ}
-    (E : BoundaryTori C n) {K : Set C.Carrier} (hK : IsCompact K)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.exists_shrink_avoiding_compact {C : CompactCarrier.{u}} {n : ℕ}
+    (E : Geometrization.GraphPresentation.BoundaryTori C n) {K : Set C.Carrier} (hK : IsCompact K)
     (hKI : K ⊆ C.interior) :
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1),
       ∀ i p, p ∈ halfCollarSource → (E.shrink hδ hδ1).collar i p ∉ K := by

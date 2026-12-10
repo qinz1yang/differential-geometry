@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold DifferentialGeometry MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Geometry.Measure
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -43,7 +43,7 @@ private theorem exponential_metric_congruence
 
 private theorem exponential_density_pow [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (κ : ℝ) (p : M × EuclideanHalfSpace 1) :
-    riemannianVolumeDensity (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p =
+    Analysis.Integration.Measure.riemannianVolumeDensity (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p =
       Real.exp (-κ * p.2.val 0) ^ Module.finrank ℝ E := by
   let L : TangentSpace (I.prod (𝓡∂ 1)) p →ₗ[ℝ] TangentSpace (I.prod (𝓡∂ 1)) p :=
     (Real.exp (-κ * p.2.val 0) • (LinearMap.id : E →ₗ[ℝ] E)).prodMap
@@ -52,14 +52,14 @@ private theorem exponential_density_pow [SigmaCompactSpace M]
       (g.exponentialWarpedEnd κ).inner p v w =
         (g.exponentialWarpedEnd 0).inner p (L v) (L w) :=
     exponential_metric_congruence g κ p v w
-  rw [riemannianVolumeDensity_apply_of_mem_chart_source
+  rw [Analysis.Integration.Measure.riemannianVolumeDensity_apply_of_mem_chart_source
       (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p
       (mem_chart_source _ p),
-    chartDensity_eq_abs_det_mul_of_inner_eq
+    Analysis.Integration.Measure.VolumeDensity.chartDensity_eq_abs_det_mul_of_inner_eq
       (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p p
       (mem_chart_source _ p) L hL]
   rw [mul_div_cancel_right₀ _
-    (ne_of_gt (chartDensity_pos (g.exponentialWarpedEnd 0) p
+    (ne_of_gt (Analysis.Integration.Measure.Chart.chartDensity_pos (g.exponentialWarpedEnd 0) p
       (mem_chart_source _ p)))]
   have hd : LinearMap.det L = Real.exp (-κ * p.2.val 0) ^ Module.finrank ℝ E := by
     dsimp [L]
@@ -77,7 +77,7 @@ theorem withDensity_prod_snd_apply_prod {A B : Type*}
 
 theorem riemannianVolumeDensity_exponentialWarpedEnd [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (κ : ℝ) (p : M × EuclideanHalfSpace 1) :
-    riemannianVolumeDensity (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p =
+    Analysis.Integration.Measure.riemannianVolumeDensity (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p =
       Real.exp (-(Module.finrank ℝ E : ℝ) * κ * p.2.val 0) := by
   rw [exponential_density_pow, ← Real.exp_nat_mul]
   congr 1
@@ -85,12 +85,12 @@ theorem riemannianVolumeDensity_exponentialWarpedEnd [SigmaCompactSpace M]
 
 theorem riemannianVolumeMeasure_exponentialWarpedEnd [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (κ : ℝ) :
-    riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
         (g.exponentialWarpedEnd κ) =
-      (riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
         (g.exponentialWarpedEnd 0)).withDensity
           (fun p => ENNReal.ofReal (Real.exp (-(Module.finrank ℝ E : ℝ) * κ * p.2.val 0))) := by
-  rw [riemannianVolumeMeasure_eq_withDensity (g.exponentialWarpedEnd 0)
+  rw [Analysis.Integration.Measure.riemannianVolumeMeasure_eq_withDensity (g.exponentialWarpedEnd 0)
     (g.exponentialWarpedEnd κ)]
   congr 1
   funext p
@@ -105,14 +105,14 @@ private local instance : BorelSpace (EuclideanHalfSpace 1) := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_exponentialWarpedEnd_prod [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (κ : ℝ) {T : Set ℝ} (hT : MeasurableSet T) :
-    riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
         (g.exponentialWarpedEnd κ) {p | p.2.val 0 ∈ T} =
-      riemannianVolumeMeasure I M g Set.univ *
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g Set.univ *
         ∫⁻ r in T, ENNReal.ofReal
           (Real.exp (-(Module.finrank ℝ E : ℝ) * κ * r)) ∂volume.restrict (Set.Ici 0) := by
-  let ν := riemannianVolumeMeasure (𝓡∂ 1) (EuclideanHalfSpace 1)
+  let ν := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 1) (EuclideanHalfSpace 1)
     (euclideanHalfSpaceMetric 1)
-  let : SigmaFinite ν := riemannianVolumeMeasure_sigmaFinite (euclideanHalfSpaceMetric 1)
+  let : SigmaFinite ν := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_sigmaFinite (euclideanHalfSpaceMetric 1)
   let fr : ℝ → ℝ≥0∞ := fun r =>
     ENNReal.ofReal (Real.exp (-(Module.finrank ℝ E : ℝ) * κ * r))
   let fB : EuclideanHalfSpace 1 → ℝ≥0∞ := fun r => fr (r.val 0)
@@ -125,9 +125,9 @@ theorem riemannianVolumeMeasure_exponentialWarpedEnd_prod [SigmaCompactSpace M]
     exact Real.measurable_exp.comp (by fun_prop)
   have hfB : Measurable fB := hfr.comp hd
   have hf : Measurable f := hfB.comp measurable_snd
-  have hdens : riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
+  have hdens : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
       (g.exponentialWarpedEnd κ) =
-      (riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1)
         (g.exponentialWarpedEnd 0)).withDensity f := by
     rw [riemannianVolumeMeasure_exponentialWarpedEnd]
   let T' : Set (EuclideanHalfSpace 1) := {r | r.val 0 ∈ T}
@@ -137,15 +137,15 @@ theorem riemannianVolumeMeasure_exponentialWarpedEnd_prod [SigmaCompactSpace M]
     simp only [Set.mem_ofPred_eq, Set.mem_prod, Set.mem_univ, true_and, T']
   have hmap := setLIntegral_map (μ := ν) (g := fun r : EuclideanHalfSpace 1 => r.val 0)
     (s := T) (f := fr) hT hfr hd
-  rw [map_riemannianVolumeMeasure_halfLine_depth] at hmap
+  rw [Analysis.Integration.Measure.Riemannian.map_riemannianVolumeMeasure_halfLine_depth] at hmap
   have hborel : Prod.instMeasurableSpace = borel (M × EuclideanHalfSpace 1) :=
     BorelSpace.measurable_eq (α := M × EuclideanHalfSpace 1)
   rw [hdens, SmoothRiemannianMetric.exponentialWarpedEnd_zero_eq_prod,
-    riemannianVolumeMeasure_prod, DifferentialGeometry.Geometry.Measure.cast_measure_withDensity hborel,
+    ProductMetric.riemannianVolumeMeasure_prod, DifferentialGeometry.Geometry.Measure.cast_measure_withDensity hborel,
     DifferentialGeometry.Analysis.Integration.Measure.measure_cast_apply hborel, hset,
-    withDensity_prod_snd_apply_prod (riemannianVolumeMeasure I M g) ν fB hfB Set.univ T' hT']
-  exact congrArg (fun x => riemannianVolumeMeasure I M g Set.univ * x) hmap.symm
+    withDensity_prod_snd_apply_prod (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) ν fB hfB Set.univ T' hT']
+  exact congrArg (fun x => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g Set.univ * x) hmap.symm
 
 end
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Geometry.Measure

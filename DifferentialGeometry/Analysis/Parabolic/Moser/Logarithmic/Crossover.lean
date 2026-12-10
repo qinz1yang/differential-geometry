@@ -15,7 +15,7 @@ noncomputable section
 
 open MeasureTheory Set
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic
 
 variable {X : Type*} [MeasurableSpace X]
 
@@ -135,7 +135,7 @@ theorem integral_rpow_root_inv_le_exp_mul_integral_rpow_root_comp
   rw [hcongr] at hmain
   simpa only [uinv] using hmain
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic
 
 end
 
@@ -262,7 +262,7 @@ theorem crossover_of_centered_level_set_decay
             Real.exp (-(-Real.log ratio / step) * level)) := by
     intro level hlevel
     have h :=
-      DifferentialGeometry.Analysis.Measure.level_set_exponential_decay_from_base_real
+      DifferentialGeometry.Analysis.Integration.Measure.Estimates.level_set_exponential_decay_from_base_real
         μplus hsubPlus hstep hratio_pos hratio_lt hdecayPlus level
     have harg :
         -level * (-Real.log ratio / step) =
@@ -277,7 +277,7 @@ theorem crossover_of_centered_level_set_decay
             Real.exp (-(-Real.log ratio / step) * level)) := by
     intro level hlevel
     have h :=
-      DifferentialGeometry.Analysis.Measure.level_set_exponential_decay_from_base_real
+      DifferentialGeometry.Analysis.Integration.Measure.Estimates.level_set_exponential_decay_from_base_real
         μminus hsubMinus hstep hratio_pos hratio_lt hdecayMinus level
     have harg :
         -level * (-Real.log ratio / step) =
@@ -294,8 +294,7 @@ theorem crossover_of_centered_level_set_decay
 open Bundle Manifold Set
 open scoped ContDiff Manifold _root_.Topology
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -330,7 +329,7 @@ theorem localizedSpacetimeRpowNorm_le_exponentialTimeRescale
       (integrable_localizedSpacetimeRpow_of_continuous_pos
         (I := I) (M := M) cutoff v hv.continuous hvpos p a b)
   have hmain :=
-    DifferentialGeometry.Analysis.Measure.integral_rpow_le_exp_mul_integral_rpow_comp
+    DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.integral_rpow_le_exp_mul_integral_rpow_comp
       (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b)
       (a := a) (b := b) (center := center) (rate := rate) (p := p)
       hrate (ae_localizedSpacetimeMeasure_fst_mem_Ioc
@@ -379,7 +378,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_exponentialTimeRescale_inv
       (integrable_localizedSpacetimeRpow_of_continuous_pos
         (I := I) (M := M) cutoff vinv hvinv hposvinv p a b)
   have hmain :=
-    DifferentialGeometry.Analysis.Measure.integral_rpow_root_inv_le_exp_mul_integral_rpow_root_comp
+    DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.integral_rpow_root_inv_le_exp_mul_integral_rpow_root_comp
       (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b)
       (a := a) (b := b) (center := center) (rate := rate) (p := p)
       hrate (ae_localizedSpacetimeMeasure_fst_mem_Ioc

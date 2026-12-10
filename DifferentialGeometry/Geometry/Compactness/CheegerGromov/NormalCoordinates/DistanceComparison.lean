@@ -8,7 +8,6 @@ import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordin
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,15 +15,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 
-open Bundle _root_.Manifold Set
+
+open _root_.Bundle _root_.Manifold Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Convexity
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [NormedSpace Real E] [FiniteDimensional Real E]
@@ -32,14 +31,14 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
-theorem MetricIsometry.normal_transition_dist_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
+theorem normal_transition_dist_le
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
     {U V : Set E}
-    (hx : NormalCoordMetricEquivOn (I := I) Y x U)
-    (hy : NormalCoordMetricEquivOn (I := I) Y y V) :
+    (hx : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y x U)
+    (hy : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y y V) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -51,16 +50,16 @@ theorem MetricIsometry.normal_transition_dist_le
         expMapDiffeo (I := I) Y.metric x z ∈
           (normalChartAt (I := I) Y.metric y).source) →
       segment Real u v ⊆ U →
-      Set.MapsTo (normalTransition (I := I) Y x y)
+      Set.MapsTo (NormalCoordinates.Metric.normalTransition (I := I) Y x y)
         (segment Real u v) V →
-      dist (normalTransition (I := I) Y x y u)
-          (normalTransition (I := I) Y x y v) ≤ 2 * dist u v := by
+      dist (NormalCoordinates.Metric.normalTransition (I := I) Y x y u)
+          (NormalCoordinates.Metric.normalTransition (I := I) Y x y v) ≤ 2 * dist u v := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro u v hsrc htgt hU hV
-  let T := normalTransition (I := I) Y x y
+  let T := NormalCoordinates.Metric.normalTransition (I := I) Y x y
   have hdiff : ∀ z ∈ segment Real u v, DifferentiableAt Real T z := by
     intro z hz
     have hdx : MDifferentiableAt 𝓘(Real, E) I
@@ -81,13 +80,13 @@ theorem MetricIsometry.normal_transition_dist_le
     exact hcy.comp z hdx
   have hbound : ∀ z ∈ segment Real u v, ‖fderiv Real T z‖ ≤ 2 := by
     intro z hz
-    exact MetricIsometry.normal_fderiv_le_two (I := I) Y x y hx hy
+    exact BoundedGeometry.NormalCoordinates.normal_fderiv_le_two (I := I) Y x y hx hy
       (hsrc z hz) (htgt z hz) (hU hz) (hV hz)
   have hmean := (convex_segment u v).norm_image_sub_le_of_norm_fderiv_le
     hdiff hbound (left_mem_segment Real u v) (right_mem_segment Real u v)
   calc
-    dist (normalTransition (I := I) Y x y u)
-        (normalTransition (I := I) Y x y v) =
+    dist (NormalCoordinates.Metric.normalTransition (I := I) Y x y u)
+        (NormalCoordinates.Metric.normalTransition (I := I) Y x y v) =
         ‖T v - T u‖ := by rw [dist_eq_norm, norm_sub_rev]
     _ ≤ 2 * ‖v - u‖ := hmean
     _ = 2 * dist u v := by rw [← dist_eq_norm, dist_comm]
@@ -100,19 +99,19 @@ variable [NeZero (Module.finrank Real F)]
 variable {H' : Type uH} [TopologicalSpace H']
 variable {J : ModelWithCorners Real F H'} [J.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ F)] in
 omit [CompleteSpace F] [J.Boundaryless] in
-theorem NormalBallChart.MetricEquivOn.hom_dist_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := J))
-    (P : ProperMetricOn (I := J) Y) {c : Y.M} :
+theorem hom_dist_le
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := J))
+    (P : CheegerGromov.Pointed.Metric.ProperMetricOn (I := J) Y) {c : Y.M} :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H' Y.M := Y.charted
     letI : IsManifold J ∞ Y.M := Y.smooth
     letI : T2Space (TangentBundle J Y.M) := Y.t2TangentBundle
     letI : MetricSpace Y.M := P.ms
-    ∀ (chi : NormalBallChart (I := J) c) {U : Set F},
+    ∀ (chi : Exponential.NormalBall.NormalBallChart (I := J) c) {U : Set F},
       chi.MetricEquivOn Y.metric U →
       U ⊆ chi.hom.source →
       ∀ {u v : F}, segment Real u v ⊆ U →
@@ -210,12 +209,12 @@ theorem NormalBallChart.MetricEquivOn.hom_dist_le
   rw [hreal] at hriem
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hriem
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace F] in
-theorem NormalBallChart.MetricEquivOn.inv_dist_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := J))
-    (hcomplete : MetricComplete (I := J) Y)
+theorem inv_dist_le
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := J))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := J) Y)
     (hconn :
       letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
@@ -256,7 +255,7 @@ theorem NormalBallChart.MetricEquivOn.inv_dist_le
           (fun z : Y.M ↦ TangentSpace J z) := Y.riemBundle_cont (I := J)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := J)
       letI : CompleteSpace Y.M :=
-        MetricComplete.complete (I := J) Y hcomplete
+        CheegerGromov.Pointed.MetricComplete.complete (I := J) Y hcomplete
       Set.MapsTo (minJoin (I := J) Y.metric hEnorm x y)
         (Set.Icc (0 : Real) 1)
         (chi.hom.target ∩ chi.inv ⁻¹' U)) :
@@ -279,7 +278,7 @@ theorem NormalBallChart.MetricEquivOn.inv_dist_le
     letI : IsContinuousRiemannianBundle F
         (fun z : Y.M ↦ TangentSpace J z) := Y.riemBundle_cont (I := J)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := J)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := J) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := J) Y hcomplete
     dist (chi.inv x) (chi.inv y) ≤
       Real.sqrt 2 * (riemannianEDist J x y).toReal := by
   let : TopologicalSpace Y.M := Y.topology
@@ -301,7 +300,7 @@ theorem NormalBallChart.MetricEquivOn.inv_dist_le
   let : IsContinuousRiemannianBundle F
       (fun z : Y.M ↦ TangentSpace J z) := Y.riemBundle_cont (I := J)
   let : EMetricSpace Y.M := Y.emetricSpace (I := J)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := J) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := J) Y hcomplete
   let w : TangentSpace J x := minimizingVec (I := J) Y.metric hEnorm x y
   let gamma : Real → Y.M := minJoin (I := J) Y.metric hEnorm x y
   let eta : Real → F := chi.inv ∘ gamma
@@ -408,7 +407,7 @@ theorem NormalBallChart.MetricEquivOn.inv_dist_le
               (mfderiv 𝓘(Real, Real) J
                 (intrinsicGeodesic (I := J) Y.metric hEnorm x w) t 1) =
             Y.metric.inner x w w
-          exact intrinsicGeodesic_speedSq_eq (I := J) Y.metric hEnorm x w t
+          exact Exponential.intrinsicGeodesic_speedSq_eq (I := J) Y.metric hEnorm x w t
         _ = d ^ 2 := hlaunch
     have hbase : chi.hom (eta t) = gamma t := heq.self_of_nhds
     have hmetric : chi.metric Y.metric (eta t)
@@ -447,12 +446,12 @@ theorem NormalBallChart.MetricEquivOn.inv_dist_le
 
 end ProviderDistance
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
-theorem NormalCoordMetricEquivOn.symm_dist_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (P : ProperMetricOn (I := I) Y) {c : Y.M} {U : Set E}
+theorem Metric.NormalCoordMetricEquivOn.symm_dist_le
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (P : CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) Y) {c : Y.M} {U : Set E}
     (h : NormalCoordMetricEquivOn (I := I) Y c U)
     (hUtgt :
       letI : TopologicalSpace Y.M := Y.topology
@@ -560,11 +559,11 @@ theorem NormalCoordMetricEquivOn.symm_dist_le
     (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hriem
   exact hdist
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem NormalCoordMetricEquivOn.chart_dist_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem Metric.NormalCoordMetricEquivOn.chart_dist_le
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn :
       letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
@@ -599,7 +598,7 @@ theorem NormalCoordMetricEquivOn.chart_dist_le
       letI : IsContinuousRiemannianBundle E
           (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-      letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+      letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
       Set.MapsTo (minJoin (I := I) Y.metric hEnorm x y)
         (Set.Icc (0 : Real) 1)
         ((normalChartAt (I := I) Y.metric c).source ∩
@@ -623,7 +622,7 @@ theorem NormalCoordMetricEquivOn.chart_dist_le
     letI : IsContinuousRiemannianBundle E
         (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     dist (normalChartAt (I := I) Y.metric c x)
         (normalChartAt (I := I) Y.metric c y) ≤
       Real.sqrt 2 * (riemannianEDist I x y).toReal := by
@@ -646,7 +645,7 @@ theorem NormalCoordMetricEquivOn.chart_dist_le
   let : IsContinuousRiemannianBundle E
       (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   let w : TangentSpace I x := minimizingVec (I := I) Y.metric hEnorm x y
   let gamma : Real → Y.M := minJoin (I := I) Y.metric hEnorm x y
   let chi := normalChartAt (I := I) Y.metric c
@@ -756,7 +755,7 @@ theorem NormalCoordMetricEquivOn.chart_dist_le
               (mfderiv 𝓘(Real, Real) I
                 (intrinsicGeodesic (I := I) Y.metric hEnorm x w) t 1) =
             Y.metric.inner x w w
-          exact intrinsicGeodesic_speedSq_eq (I := I) Y.metric hEnorm x w t
+          exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) Y.metric hEnorm x w t
         _ = d ^ 2 := hlaunch
     have hbase : e (eta t) = gamma t := by
       exact heq.self_of_nhds
@@ -797,7 +796,7 @@ theorem NormalCoordMetricEquivOn.chart_dist_le
   norm_num at hmean
   simpa only [d] using hmean
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 
 end

@@ -57,10 +57,10 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.MetricIsometry
+namespace DifferentialGeometry.Geometry.Metric.Isometry
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -124,15 +124,15 @@ theorem metric_map_regular
     IsCoercive.continuousDualEquivOfFiniteDimensional
   intro x
   let L : E ≃L[ℝ] F := f.mfderivToContinuousLinearEquiv hr0 x
-  let a := DifferentialGeometry.PartialDiffeomorph.extChartAt I ((r : ℕ∞ω) + 2) x
+  let a := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ((r : ℕ∞ω) + 2) x
   let l : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, F) E F ((r : ℕ∞ω) + 2) :=
     { toEquiv := L.toLinearEquiv.toEquiv
       contMDiff_toFun := L.contDiff.contMDiff
       contMDiff_invFun := L.symm.contDiff.contMDiff }
-  let b := (DifferentialGeometry.PartialDiffeomorph.extChartAt J
+  let b := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt J
     ((r : ℕ∞ω) + 2) (f x)).trans l.symm.toPartialDiffeomorph
-  let ar := DifferentialGeometry.PartialDiffeomorph.ofLE a hrr
-  let br := DifferentialGeometry.PartialDiffeomorph.ofLE b hrr
+  let ar := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE a hrr
+  let br := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE b hrr
   let P := (ar.symm.trans f.toPartialDiffeomorph).trans br
   have hax : x ∈ a.source := mem_extChartAt_source x
   have hbx : f x ∈ b.source := ⟨mem_extChartAt_source (f x), mem_univ _⟩
@@ -252,7 +252,7 @@ theorem upgradeMetricDiffeomorph_toEquiv
       h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w)) :
     (upgradeMetricDiffeomorph g h f hr hpull).toEquiv = f.toEquiv := rfl
 
-open DifferentialGeometry.Geometry.ExactSplitting in
+open DifferentialGeometry.Geometry.Metric.Splitting in
 def realMetricIdentityUpgrade : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ 4 :=
   upgradeMetricDiffeomorph (r := 2) realFrameMetric realFrameMetric
     (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ 2) le_rfl (by
@@ -265,4 +265,4 @@ def realMetricIdentityUpgrade : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ �
 
 theorem realMetricIdentityUpgrade_apply (x : ℝ) : realMetricIdentityUpgrade x = x := rfl
 
-end DifferentialGeometry.Geometry.MetricIsometry
+end DifferentialGeometry.Geometry.Metric.Isometry

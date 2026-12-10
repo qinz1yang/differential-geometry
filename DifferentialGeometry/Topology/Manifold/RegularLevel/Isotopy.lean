@@ -41,7 +41,7 @@ theorem exists_isotopy_image_regularSublevel_Icc {r : ℕ} (hr : 2 ≤ r)
       (fun x => j (Φ x)) '' {x | φ (F (0, x)) = 0 ∧ β (F (0, x)) = 0} =
         {y | φ (f y) = 0 ∧ β (f y) = 0} := by
   obtain ⟨K, Φ, hK, hKN, -, -, hid, -, -, himg, hbimg⟩ :=
-    DifferentialGeometry.Analysis.ODE.exists_isotopy_fibre hr hF hφ hβ
+    DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.exists_isotopy_fibre hr hF hφ hβ
       (X := {y | φ y = 0 ∧ 0 ≤ β y}) (Xb := {y | φ y = 0 ∧ β y = 0}) rfl rfl
       (fun t ht x hx => htrans t ht x hx.1 hx.2) (fun t ht x hx => htransb t ht x hx.1 hx.2) hQ
       (fun t ht x hx => hencl t ht x hx.1 hx.2) hN (fun t ht x hx => hNsub t ht x hx.1 hx.2)

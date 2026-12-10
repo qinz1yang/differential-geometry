@@ -16,30 +16,30 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem isEmpty_strongNeck_of_inv_eleven_le {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+theorem isEmpty_strongNeck_of_inv_eleven_le {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
     (h : 1 / 11 ≤ eps) : IsEmpty (StrongNeck S D eps x t) :=
   ⟨fun neck => absurd neck.eps_small (not_lt.mpr h)⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem isEmpty_strongNeck_two_mul_of_inv_twentytwo_le {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {alpha : ℝ} {x : M} {t : ℝ}
+theorem isEmpty_strongNeck_two_mul_of_inv_twentytwo_le {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {alpha : ℝ} {x : M} {t : ℝ}
     (h : 1 / 22 ≤ alpha) : IsEmpty (StrongNeck S D (2 * alpha) x t) :=
   isEmpty_strongNeck_of_inv_eleven_le (by linarith)
 
-theorem localCap_tube_metricDistance_lt_two_mul_radiusUpper {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+theorem localCap_tube_metricDistance_lt_two_mul_radiusUpper {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : CanonicalWitness S D eps C1 C2 x t) (cap : LocalCap S D eps x t W.domain.carrier)
     {v : M} (hv : v ∈ cap.tube) :
-    Geometry.Metric.metricDistance (S.metric t) x v < 2 * (C1 / Real.sqrt (S.scalar t x)) := by
+    DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x v < 2 * (C1 / Real.sqrt (S.scalar t x)) := by
   have hQ : 0 < S.scalar t x := W.Q_pos
   have hrpos : 0 < W.radius :=
     lt_of_lt_of_le (inv_pos.mpr (Real.sqrt_pos.mpr hQ)) W.radius_lower
@@ -56,11 +56,11 @@ theorem localCap_tube_metricDistance_lt_two_mul_radiusUpper {D : RealTimeInterva
     mul_le_mul_of_nonneg_left W.radius_upper (by norm_num)
   exact hreal.trans_le hupper
 
-theorem localCap_tube_depth_lt_two_mul_comparisonConstant {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+theorem localCap_tube_depth_lt_two_mul_comparisonConstant {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : CanonicalWitness S D eps C1 C2 x t) (cap : LocalCap S D eps x t W.domain.carrier)
     {H : ℝ} (hdepth : ∀ y ∈ cap.tube,
-      H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      H / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     {v : M} (hv : v ∈ cap.tube) : H < 2 * C1 := by
   have hsqrt : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.mpr W.Q_pos
   have h1 : H / Real.sqrt (S.scalar t x) < 2 * (C1 / Real.sqrt (S.scalar t x)) :=
@@ -99,22 +99,22 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Manifold.Background
 open KappaSolutions
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
-      ∀ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
+      ∀ (kappa : ℝ) (D : Analysis.TimeInterval.RealTimeInterval) (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D)
         (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S D P.basepoint t),
         delta ≤ delta0 → Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular →
         (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
@@ -122,7 +122,7 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
           B.witness.capTubeHasNeckChart alpha := by
   classical
   by_contra hnone
-  have hbad (n : ℕ) : ∃ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
+  have hbad (n : ℕ) : ∃ (kappa : ℝ) (D : Analysis.TimeInterval.RealTimeInterval) (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D)
       (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S D P.basepoint t),
       delta ≤ 1 / ((n : ℝ) + 2) ∧ Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular ∧
       (¬ IsShrinkingSphericalSpaceFormFlow W.model) ∧ Nonempty (TangentOrientationSection W.model.M) ∧
@@ -139,7 +139,7 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
       exact hn kappa D P delta t W hd hreg hnc ⟨o⟩
   choose kappa D P delta t W hdelta hregular hnotround horient hfail using hbad
   let W0 (i : ℕ) : WindowedModelWitness (delta i) universalKappaConstant (P i).S _ (P i).basepoint (t i) :=
-    { W i with model_ancient := ((ancientKappaThree_universal_kappa_gap (W i).model (W i).model_ancient (by simp [ThreeSpace])).resolve_left (hnotround i)) }
+    { W i with model_ancient := ((ancientKappaThree_universal_kappa_gap (W i).model (W i).model_ancient (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])).resolve_left (hnotround i)) }
   have hzero : Tendsto delta atTop (𝓝 0) := by
     have hbound : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 2)) atTop (𝓝 0) := by
       have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 2) atTop atTop := tendsto_atTop_add_const_right atTop 2 tendsto_natCast_atTop_atTop
@@ -149,11 +149,11 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
   obtain ⟨L, phi, hphi, Phi, hL, hLbase, _hKL, _hconv, hcmp⟩ :=
     exists_ancientKappa_fixed_kappa_compactness models (fun i => (W0 i).model_ancient)
       (fun i => (W0 i).model_scalar_base)
-  let F : PointedRiemannianConvergenceMaps ⟨fun i => (W0 i).model.atTime 0⟩ (L.atTime 0) phi :=
+  let F : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps ⟨fun i => (W0 i).model.atTime 0⟩ (L.atTime 0) phi :=
     Phi.atTime (X := ancientPointedFlowSeq models) (L := L) 0
   have hcmp' : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W0 (phi i)).model.S.metric
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric (W0 (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta) :=
     fun K hK A hA order eta heta => hcmp (-A) 0 (by linarith) le_rfl K hK order eta heta
   obtain ⟨C, _hC, hbuffer⟩ := exists_eventually_buffered_with_cap_neck_charts_of_nonround_oriented_windowed_models
@@ -171,7 +171,7 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
 theorem exists_universal_nonround_windowed_buffer_constant
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
-      ∀ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
+      ∀ (kappa : ℝ) (D : Analysis.TimeInterval.RealTimeInterval) (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D)
         (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S D P.basepoint t),
         delta ≤ delta0 → Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular →
         (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
@@ -186,9 +186,9 @@ theorem exists_universal_nonround_windowed_buffer_constant
 theorem exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_charts
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
-      ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
         IsSolutionOn S D → ∀ (delta : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness delta kappa S D x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -197,15 +197,15 @@ theorem exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_chart
   obtain ⟨C, delta0, hC, hd, hd1, hmain⟩ := exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts.{u} ha hasmall H
   refine ⟨C, delta0, hC, hd, hd1, ?_⟩
   intro kappa M _ _ _ _ _ D S hS delta x t W hdelta hreg hnc orient
-  let P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
+  let P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
   exact hmain kappa D P delta t W hdelta hreg hnc orient
 
 theorem exists_universal_nonround_windowed_bufferedCanonical
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
-      ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
         IsSolutionOn S D → ∀ (delta : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness delta kappa S D x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -222,9 +222,9 @@ theorem exists_universal_nonround_windowed_canonicalWitness
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ,
       ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
-        ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
           IsSolutionOn S D → ∀ (x : M) (t : ℝ) (W : WindowedModelWitness delta kappa S D x t),
           Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
           (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →

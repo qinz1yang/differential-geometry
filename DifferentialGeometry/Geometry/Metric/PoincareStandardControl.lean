@@ -63,14 +63,14 @@ open DifferentialGeometry.Topology (ClosedOrientedManifold ConnectedClosedOrient
   finiteConnectedSum isSphereTwoTimesCircleFactor isStandardFactor
   isStandardFactor_of_isSphereTwoTimesCircleFactor)
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
 open DifferentialGeometry.Geometry in
 theorem isStandardFactor_of_admitsConstantPositiveSectionalCurvature
     {M : ConnectedClosedOrientedManifold.{u} 3}
-    (hM : admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier)) :
+    (hM : admitsConstantPositiveSectionalCurvature (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M.Carrier)) :
     isStandardFactor M :=
   hM.elim fun g hg => Or.inl
     (exists_orientedDiffeomorph_sphericalSpaceForm_of_constantPositiveSectionalCurvature
@@ -80,12 +80,11 @@ namespace RetainedCoreObservationTower
 
 end RetainedCoreObservationTower
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.Geometry.Metric

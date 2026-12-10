@@ -8,7 +8,7 @@ public section
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
@@ -19,8 +19,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [T2Space M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -34,7 +34,7 @@ theorem exists_uniform_diagExp_injective (g : SmoothRiemannianMetric I M)
   · intro u v huv
     exact congrArg Prod.fst huv
   · intro x
-    let B := standardDiagonalInverseBranch (I := I) g hg x
+    let B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hg x
     refine ⟨B.hom.source, B.hom.open_source, B.zero_mem, ?_⟩
     intro u hu v hv huv
     apply B.hom.injOn hu hv

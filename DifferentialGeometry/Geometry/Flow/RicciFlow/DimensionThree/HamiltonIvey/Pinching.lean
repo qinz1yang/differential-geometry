@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLo
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
+open DifferentialGeometry.Geometry.Metric.Family
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
-open _root_.Bundle Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -30,7 +32,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem sum_orderedSectionalCurvaturesAt_basis_independent
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t : Real} {x : M}
     (basis₁ basis₂ : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth₁ : OrthonormalBasisAt (I := I) (S.metric t) x basis₁)
@@ -49,7 +51,7 @@ theorem sum_orderedSectionalCurvaturesAt_basis_independent
 
 omit [SigmaCompactSpace M] in
 theorem scalar_ge_two_mul_negative_sectional_barrier
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t t0 K : Real} {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis)
@@ -87,7 +89,7 @@ theorem scalar_ge_two_mul_negative_sectional_barrier
 
 omit [SigmaCompactSpace M] in
 theorem scalar_ge_two_mul_negative_sectional_of_convex_barrier
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t t0 K : Real} {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis)
@@ -116,7 +118,7 @@ theorem scalar_ge_two_mul_negative_sectional_of_convex_barrier
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem sectional_curvature_asymptotic_pinching_of_barrier
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t t0 K δ : Real} {ν : Real} {x : M}
     (hK : 0 < K) (hδ : 0 < δ) (hτ : 0 ≤ t - t0)
     (hbarrier : hamiltonIveyBarrier K (t - t0) (pinchHeight3 ν) ≤ S.scalar t x / 2) :
@@ -130,7 +132,7 @@ theorem sectional_curvature_asymptotic_pinching_of_barrier
 
 omit [SigmaCompactSpace M] in
 private theorem scalar_initial_lower
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t : Real} {x : M} {K : Real}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (hA : curvatureOperatorLowerBoundAt (I := I) (S.metric t) x
@@ -141,7 +143,7 @@ private theorem scalar_initial_lower
   let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
     metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x
   have hA' : curvatureOperatorLowerBoundAt (I := I) (S.metric t) x A K := by
-    simpa [A, metricAlgebraicCurvatureTensorAt, SolutionFamily.rm04] using hA
+    simpa [A, metricAlgebraicCurvatureTensorAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04] using hA
   have hmin : -K ≤ orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
     have h := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
       (I := I) (S.metric t) basis horth).mp hA'
@@ -164,7 +166,7 @@ private theorem scalar_initial_lower
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem canonicalScalarRegularOn_timeShift
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hreg : CanonicalScalarRegularOn (I := I) (M := M) S D) (t0 : Real) :
     CanonicalScalarRegularOn (I := I) (M := M) (S.timeShift t0) (D.timeShift t0) where
   scalar_continuousOn := by
@@ -172,7 +174,7 @@ private theorem canonicalScalarRegularOn_timeShift
         ((D.timeShift t0).carrier ×ˢ (Set.univ : Set M))
         (D.carrier ×ˢ (Set.univ : Set M)) := by
       intro q hq
-      exact ⟨by simpa [RealTimeInterval.timeShift_carrier] using hq.1, trivial⟩
+      exact ⟨by simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using hq.1, trivial⟩
     have hcont : ContinuousOn (fun q : Real × M => (q.1 + t0, q.2))
         ((D.timeShift t0).carrier ×ˢ (Set.univ : Set M)) := by
       fun_prop
@@ -181,14 +183,14 @@ private theorem canonicalScalarRegularOn_timeShift
         ((fun q : Real × M => S.scalar q.1 q.2) ∘ fun q => (q.1 + t0, q.2)) =
           fun q : Real × M => (S.timeShift t0).scalar q.1 q.2 := by
       funext q
-      exact congrFun (SolutionFamily.timeShift_scalar S t0 q.1).symm q.2
+      exact congrFun (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar S t0 q.1).symm q.2
     rw [hfun] at hcomp
     exact hcomp
   scalar_time_within := by
     intro K t ht hsub x
     have htcar : t + t0 ∈ D.carrier := by
       have ht' : t ∈ (D.timeShift t0).carrier := hsub ht
-      simpa [RealTimeInterval.timeShift_carrier] using ht'
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht'
     have hf : HasDerivWithinAt (fun r : Real => S.scalar r x)
         (derivWithin (fun r : Real => S.scalar r x) D.carrier (t + t0)) D.carrier (t + t0) := by
       exact (hreg.scalar_time_within (K := D.carrier) (t := t + t0) htcar
@@ -198,96 +200,96 @@ private theorem canonicalScalarRegularOn_timeShift
     have hmaps : MapsTo (fun s : Real => s + t0) K D.carrier := by
       intro s hs
       have hs' : s ∈ (D.timeShift t0).carrier := hsub hs
-      simpa [RealTimeInterval.timeShift_carrier] using hs'
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using hs'
     have hcomp := HasDerivWithinAt.comp (h₂ := fun r : Real => S.scalar r x)
       (h := fun s : Real => s + t0) (x := t) hf hg hmaps
     have hfun :
         ((fun r : Real => S.scalar r x) ∘ fun s => s + t0) =
           fun s => (S.timeShift t0).scalar s x := by
       funext s
-      exact congrFun (SolutionFamily.timeShift_scalar S t0 s).symm x
+      exact congrFun (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar S t0 s).symm x
     rw [hfun] at hcomp
     exact hcomp.differentiableWithinAt
   scalar_space := by
     intro t ht x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_scalar] using hreg.scalar_space (t + t0) ht' x
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using hreg.scalar_space (t + t0) ht' x
   scalar_grad := by
     intro t ht x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_metric, SolutionFamily.timeShift_scalar] using
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using
       hreg.scalar_grad (t + t0) ht' x
   scalar_mul_grad := by
     intro t ht x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_metric, SolutionFamily.timeShift_scalar] using
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using
       hreg.scalar_mul_grad (t + t0) ht' x
   scalar_sq_space := by
     intro t ht x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_scalar] using hreg.scalar_sq_space (t + t0) ht' x
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using hreg.scalar_sq_space (t + t0) ht' x
   scalar_sq_grad := by
     intro t ht x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_metric, SolutionFamily.timeShift_scalar] using
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using
       hreg.scalar_sq_grad (t + t0) ht' x
   scalar_sq_div_space := by
     intro t ht x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_scalar] using hreg.scalar_sq_div_space (t + t0) ht' x
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using hreg.scalar_sq_div_space (t + t0) ht' x
   scalar_sq_div_grad := by
     intro t ht x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_metric, SolutionFamily.timeShift_scalar] using
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using
       hreg.scalar_sq_div_grad (t + t0) ht' x
   scalar_grad_sub_const := by
     intro t ht c x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_metric, SolutionFamily.timeShift_scalar] using
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using
       hreg.scalar_grad_sub_const (t + t0) ht' c x
   scalar_grad_const_mul_sub_const := by
     intro t ht a c x
     have ht' : t + t0 ∈ D.carrier := by
-      simpa [RealTimeInterval.timeShift_carrier] using ht
-    simpa [SolutionFamily.timeShift_metric, SolutionFamily.timeShift_scalar] using
+      simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using ht
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar] using
       hreg.scalar_grad_const_mul_sub_const (t + t0) ht' a c x
 
 omit [SigmaCompactSpace M] in
 private theorem scalarEvolutionEquationOn_timeShift
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D) (t0 : Real) :
     ScalarEvolutionEquationOn (D := D.timeShift t0)
       (S.timeShift t0).scalar
-      (fun t x => DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I)
+      (fun t x => DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I)
         (flowG (I := I) (S.timeShift t0)) t ((S.timeShift t0).scalar t) x)
       (fun t x => normSq0S (I := I) ((S.timeShift t0).metric t) x 2
         ((S.timeShift t0).ricci t x)) := by
   intro t x
   have htreg : (t : Real) + t0 ∈ D.regular := by
     have ht' : (t : Real) ∈ (D.timeShift t0).regular := t.property
-    simpa only [RealTimeInterval.timeShift_regular, Set.mem_ofPred_eq] using ht'
+    simpa only [Analysis.TimeInterval.RealTimeInterval.timeShift_regular, Set.mem_ofPred_eq] using ht'
   have hevol := hS.scalarEvolution (flowG (I := I) S) (by intro u; rfl) (by intro u; rfl)
     ⟨(t : Real) + t0, htreg⟩ x
   have hg : HasDerivWithinAt (fun s : Real => s + t0) 1 (D.timeShift t0).carrier (t : Real) := by
     exact ((hasDerivAt_id (t : Real)).add_const t0).hasDerivWithinAt
   have hmaps : MapsTo (fun s : Real => s + t0) (D.timeShift t0).carrier D.carrier := by
     intro s hs
-    simpa [RealTimeInterval.timeShift_carrier] using hs
+    simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using hs
   have hcomp := HasDerivWithinAt.comp (h₂ := fun r : Real => S.scalar r x)
     (h := fun s : Real => s + t0) (x := (t : Real)) hevol hg hmaps
   simp only [mul_one] at hcomp
   have hlap_eq :
-      DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S)
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (flowG (I := I) S)
           ((t : Real) + t0) (S.scalar ((t : Real) + t0)) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I)
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I)
           (flowG (I := I) (S.timeShift t0)) (t : Real) ((S.timeShift t0).scalar (t : Real)) x := by
     rfl
   have hnorm_eq :
@@ -300,13 +302,13 @@ private theorem scalarEvolutionEquationOn_timeShift
       ((fun r : Real => S.scalar r x) ∘ fun s => s + t0) =
         fun s => (S.timeShift t0).scalar s x := by
     funext s
-    exact congrFun (SolutionFamily.timeShift_scalar S t0 s).symm x
+    exact congrFun (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar S t0 s).symm x
   rw [hfun] at hcomp
   exact hcomp
 
 omit [SigmaCompactSpace M] in
 private theorem scalarLowerBoundWeakMaximumPrincipleRegularity_timeShift
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (t0 T n c0 : Real) (K : NNReal)
     (hsubset : ∀ t : Real, t ∈ Set.Icc 0 T -> t ∈ (D.timeShift t0).carrier)
@@ -416,7 +418,7 @@ private theorem scalarLowerBoundWeakMaximumPrincipleRegularity_timeShift
 
 omit [SigmaCompactSpace M] in
 private theorem initialScalarLowerBound_shifted
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 K : Real} (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
       ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
@@ -428,7 +430,7 @@ private theorem initialScalarLowerBound_shifted
       Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
       _ = 3 := hdim
   have h := scalar_initial_lower (I := I) (M := M) S hdimT
-    (by simpa [SolutionFamily.family_metric] using hinit x)
+    (by simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hinit x)
   have hsc : -6 * K ≤ S.scalar t0 x := by
     simpa using h
   simpa [InitialScalarLowerBound] using hsc
@@ -436,7 +438,7 @@ private theorem initialScalarLowerBound_shifted
 omit [SigmaCompactSpace M] in
 private theorem scalarLowerBarrier_le_shifted_scalar
     [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {t0 T K : Real} (hK : 0 < K) (hT : 0 < T)
     (hdim : Module.finrank Real E = 3)
@@ -447,18 +449,18 @@ private theorem scalarLowerBarrier_le_shifted_scalar
         (I := I) (S.metric t0) x⟩ K) :
     ∀ s : Real, s ∈ Set.Icc 0 T -> ∀ x : M,
       scalarLowerBarrier 3 (-6 * K) s <= (S.timeShift t0).scalar s x := by
-  let S' : SolutionFamily (I := I) (M := M) := S.timeShift t0
-  let G' : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real :=
+  let S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := S.timeShift t0
+  let G' : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real :=
     flowG (I := I) S'
   let scalar' : Real -> M -> Real := S'.scalar
   let scalarLap' : Real -> M -> Real :=
-    fun t x => DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G' t (scalar' t) x
+    fun t x => DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G' t (scalar' t) x
   let ricciNormSq' : Real -> M -> Real :=
     fun t x => normSq0S (I := I) (S'.metric t) x 2 (S'.ricci t x)
   have hslab_fn' : ∀ s : Real, s ∈ Set.Icc 0 T -> s ∈ (D.timeShift t0).carrier := by
     intro s hs
     have hmem := hslab (s + t0) ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    simpa [RealTimeInterval.timeShift_carrier] using hmem
+    simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier] using hmem
   have hslab' : Set.Icc 0 T ⊆ (D.timeShift t0).carrier := by
     intro s hs
     exact hslab_fn' s hs
@@ -466,7 +468,7 @@ private theorem scalarLowerBarrier_le_shifted_scalar
     intro s hs hspos
     have hmem := hregular (s + t0) ⟨by linarith [hs.1], by linarith [hs.2]⟩
       (by linarith [hspos])
-    simpa [RealTimeInterval.timeShift_regular] using hmem
+    simpa [Analysis.TimeInterval.RealTimeInterval.timeShift_regular] using hmem
   have hden' : ∀ t : Real, t ∈ Set.Icc 0 T ->
       0 < 1 - (2 / 3 : Real) * (-6 * K) * t := by
     intro t ht
@@ -506,7 +508,7 @@ private theorem scalarLowerBarrier_le_shifted_scalar
   have hevol' : ScalarEvolutionEquationOn (D := D.timeShift t0) scalar' scalarLap' ricciNormSq' := by
     change ScalarEvolutionEquationOn (D := D.timeShift t0)
       (S.timeShift t0).scalar
-      (fun t x => DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I)
+      (fun t x => DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I)
         (flowG (I := I) (S.timeShift t0)) t ((S.timeShift t0).scalar t) x)
       (fun t x => normSq0S (I := I) ((S.timeShift t0).metric t) x 2
         ((S.timeShift t0).ricci t x))
@@ -521,44 +523,44 @@ private theorem scalarLowerBarrier_le_shifted_scalar
       (1 / 3 : Real) * (scalar' t x) ^ 2 <= ricciNormSq' t x := by
     intro t _ht x
     classical
-    let _ : Nonempty (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :=
+    let _ : Nonempty (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :=
       ⟨⟨0, by simp [hdim]⟩⟩
-    let basis : Module.Basis (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
+    let basis : Module.Basis (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E)
       Real
         (TangentSpace I x) :=
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
     let gInv :
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-          DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+        DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+          DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
       fun k l =>
-        DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+        DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
           (I := I) (S'.metric t) x k l (extChartAt I x x)
     have hinv :
-        Tensor0SBundle.MetricInverseInBasis (I := I) (S'.metric t) x
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S'.metric t) x
           basis gInv := by
       simpa [basis, gInv] using
-        Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+        DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
           (I := I) (S'.metric t) x
     have h :=
       DifferentialGeometry.Geometry.Operator.metricTracePair_sq_div_finrank_le_normSq
         (I := I) (g := S'.metric t) (basis := basis)
         (gInv := gInv) hinv (S'.ricciAt t x)
     have hcard :
-        (1 / (Fintype.card (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+        (1 / (Fintype.card (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
           Real)) =
           (1 / 3 : Real) := by
-      simp [DifferentialGeometry.Tensor.Coordinates.CoordinateIdx, hdim]
+      simp [DifferentialGeometry.Geometry.Coordinates.CoordinateIdx, hdim]
     have hcoef : ((Module.finrank Real E : Real)⁻¹) = (3⁻¹ : Real) := by
       simp [hdim]
     have hricci : S'.ricci t x = S'.ricciAt t x := rfl
-    simpa only [scalar', ricciNormSq', SolutionFamily.scalar_apply,
+    simpa only [scalar', ricciNormSq', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply,
       hricci,
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx, hcard, hcoef]
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx, hcard, hcoef]
       using h
   have hinit' : InitialScalarLowerBound (M := M) scalar' (-6 * K) := by
     have hscalar' : scalar' = fun t x => S.scalar (t + t0) x := by
       funext t x
-      exact congrFun (SolutionFamily.timeShift_scalar S t0 t) x
+      exact congrFun (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar S t0 t) x
     rw [hscalar']
     exact initialScalarLowerBound_shifted (I := I) (M := M) S hdim hinit
   have hmain : ∀ t : Real, t ∈ Set.Icc 0 T -> ∀ x : M,
@@ -576,7 +578,7 @@ private theorem scalarLowerBarrier_le_shifted_scalar
 omit [SigmaCompactSpace M] in
 theorem scalar_curvature_lower_bound_of_curvature_operator_lower_bound
     [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {t0 T K : Real} (hK : 0 < K) (hT : 0 < T)
     (hdim : Module.finrank Real E = 3)
@@ -602,13 +604,13 @@ theorem scalar_curvature_lower_bound_of_curvature_operator_lower_bound
     rw [hden']
   have hscalar : (S.timeShift t0).scalar (t - t0) x = S.scalar t x := by
     have harg : (t - t0) + t0 = t := by ring
-    rw [SolutionFamily.timeShift_scalar, harg]
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_scalar, harg]
   rw [← hbar_eq, ← hscalar]
   exact hb
 
 omit [SigmaCompactSpace M] in
 theorem scalar_curvature_initial_lower_bound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 K : Real} (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
       ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
@@ -620,13 +622,13 @@ theorem scalar_curvature_initial_lower_bound
       Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
       _ = 3 := hdim
   have h := scalar_initial_lower (I := I) (M := M) S hdimT
-    (by simpa [SolutionFamily.family_metric] using hinit x)
+    (by simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hinit x)
   simpa using h
 
 omit [SigmaCompactSpace M] in
 theorem scalar_curvature_lower_bound_compact_flow
     [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {t0 T K : Real} (hK : 0 < K) (hT : 0 ≤ T)
     (hdim : Module.finrank Real E = 3)
@@ -656,7 +658,7 @@ theorem scalar_curvature_lower_bound_compact_flow
 omit [SigmaCompactSpace M] in
 theorem scalar_curvature_lower_bound_k_one
     [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {t0 T : Real} (hT : 0 < T)
     (hdim : Module.finrank Real E = 3)
@@ -676,7 +678,7 @@ theorem scalar_curvature_lower_bound_k_one
 omit [SigmaCompactSpace M] in
 theorem scalar_curvature_lower_bound_k_one_compact_flow
     [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {t0 T : Real} (hT : 0 ≤ T)
     (hdim : Module.finrank Real E = 3)
@@ -695,7 +697,7 @@ theorem scalar_curvature_lower_bound_k_one_compact_flow
   simpa [one_mul] using hmain
 
 def curvatureOperatorRegionPropagationOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (K t0 T : Real) : Prop :=
   ∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
     ∃ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
@@ -707,7 +709,7 @@ def curvatureOperatorRegionPropagationOn
 
 omit [SigmaCompactSpace M] in
 theorem curvatureOperatorRegionPropagationOn_initial
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 K : Real} (hK : 0 < K)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
@@ -730,7 +732,7 @@ theorem curvatureOperatorRegionPropagationOn_initial
 
 omit [SigmaCompactSpace M] in
 theorem scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPropagationOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 T K : Real}
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T) :
     (∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
@@ -830,7 +832,7 @@ theorem scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPr
 
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 T K δ : Real} (hK : 0 < K) (hδ : 0 < δ)
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T) :
     ∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
@@ -893,7 +895,7 @@ theorem hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationO
 
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_pinching_k_one_of_curvatureOperatorRegionPropagationOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 T : Real}
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S 1 t0 T) :
     (∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
@@ -924,7 +926,7 @@ theorem hamilton_ivey_pinching_k_one_of_curvatureOperatorRegionPropagationOn
 
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_pinching_initial
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 K : Real} (hK : 0 < K)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
@@ -963,7 +965,7 @@ theorem hamilton_ivey_pinching_initial
 
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_pinching_initial_k_one
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 : Real}
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
@@ -995,7 +997,7 @@ theorem hamilton_ivey_pinching_initial_k_one
 
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_asymptotic_pinching_initial
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 K δ : Real} (hK : 0 < K) (hδ : 0 < δ)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x

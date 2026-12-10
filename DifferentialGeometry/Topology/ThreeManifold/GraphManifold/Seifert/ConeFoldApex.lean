@@ -19,9 +19,9 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -72,6 +72,6 @@ theorem det_fderiv_coneApexOne_pos {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0 < 
   exact div_ne_zero (mul_ne_zero (mul_ne_zero hp' (pow_ne_zero _ h1))
     (div_ne_zero h2 (pow_ne_zero _ h3))) two_ne_zero
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

@@ -69,7 +69,7 @@ theorem preservesOrientation_or_preservesOrientation_opposite_of_preconnected_so
     change IsPreconnected (Set.univ : Set M)
     exact isPreconnected_univ
   obtain ⟨O, hO, hmap⟩ :=
-    DifferentialGeometry.PartialDiffeomorph.exists_manifoldOrientation_eq_or_opposite
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_manifoldOrientation_eq_or_opposite
       Φ oM oN oM.dimension_eq hbij hconn x₀ (Set.mem_univ x₀)
   have hpres : f.preservesOrientation O oN := fun x => by
     let p : (⟨Φ.source, Φ.open_source⟩ : TopologicalSpace.Opens M) := ⟨x, Set.mem_univ x⟩

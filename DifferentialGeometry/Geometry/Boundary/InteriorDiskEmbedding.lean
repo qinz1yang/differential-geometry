@@ -96,7 +96,7 @@ end DiskChart
 
 section Production
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
@@ -105,7 +105,7 @@ theorem isSmoothEmbedding_val_comp_diskChart (W : CompactCarrier.{0})
     (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) (𝓡 3) ∞ Φ) :
     IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) W.model ∞
       ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) ∘ Φ) := by
-  have hloc := isLocalDiffeomorph_pieceInterior_val W ⊤
+  have hloc := Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤
   cases W with
   | mk k C o =>
     cases k

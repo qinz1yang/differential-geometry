@@ -16,7 +16,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Geometry (radial_not_mem_range_of_quad_min)
 
@@ -46,8 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -68,7 +68,7 @@ theorem exists_slice_succ_finite
   have hr1 : 1 ≤ r := one_le_two.trans hr
   have hk0 : (r : ℕ∞ω) ≠ 0 := coe_ne_zero_of_two_le hr
   have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
-  obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
+  obtain ⟨ρ, hρ, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_closedBall p 1)
   obtain ⟨rN, hrN, hnearest⟩ := exists_nearest_of_isLocallyClosed hN.isLocallyClosed hpN
   set ε : ℝ := min (min rN ρ) 1 / 3 with hεdef
@@ -253,7 +253,7 @@ theorem exists_expMap_smul_mem_maxSliceLocusOfOrder
         g.expMap (⟨y, v⟩ : TangentBundle I M) ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C →
           ∀ a ∈ Ioc (0 : ℝ) 1,
             g.expMap (⟨y, a • v⟩ : TangentBundle I M) ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C := by
-  obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm hK
+  obtain ⟨ρ, hρ, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm hK
   refine ⟨ρ, hρ, fun {C} hC y hyK hyC v hv hvL a ha => ?_⟩
   obtain ⟨e, hsrc, htgt, hexp, -, hbal, -, -, -⟩ := hch y hyK
   obtain ⟨N, hvN, hNC, hN⟩ := hvL
@@ -310,7 +310,7 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
   have hZ : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d Z :=
     isEmbeddedSliceOfOrder_maxSliceLocusOfOrder g hr hnorm hC
   intro x hx v hv
-  obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
+  obtain ⟨ρ, hρ, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_singleton (x := x))
   obtain ⟨e, hsrc, htgt, hexp, hdist, hbal, h0, he0, hderiv⟩ := hch x rfl
   obtain ⟨U, hU, hxU, hUeq⟩ := maxSliceLocusOfOrder_eq_near g hr hnorm hC hx
@@ -350,7 +350,7 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
     have hball : e (t • e.symm y) ∈ ball x ρ' := by
       rw [mem_ball, dist_comm, hdist _ htsrc]
       have hsm : g.inner x (t • e.symm y) (t • e.symm y) = t ^ 2 * g.inner x (e.symm y) (e.symm y) :=
-        DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g x t (e.symm y)
+        DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g x t (e.symm y)
       have hyd : Real.sqrt (g.inner x (e.symm y) (e.symm y)) = dist x y := by
         rw [← hdist _ husrc, hright]
       rw [hsm, Real.sqrt_mul (sq_nonneg t), Real.sqrt_sq ht.1, hyd]
@@ -414,4 +414,4 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
   rw [← hexp', hey]
   exact hy.1
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

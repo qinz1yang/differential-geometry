@@ -11,7 +11,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -101,4 +101,4 @@ def finiteImmersionPullbackMetric
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) :=
   rfl
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

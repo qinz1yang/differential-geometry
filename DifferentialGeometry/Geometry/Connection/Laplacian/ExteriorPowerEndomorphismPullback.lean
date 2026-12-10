@@ -8,7 +8,7 @@ public section
 noncomputable section
 
 open CovariantDerivative
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 open DifferentialGeometry.Geometry.Curvature (covApply)
 open scoped Bundle Manifold ContDiff
 
@@ -107,7 +107,7 @@ theorem map_secondCovDeriv_hom_exteriorPower_conjugate
     (fun y => _root_.exteriorPower.mapContinuousLinearEquiv k (φ y))
     ((pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov).exteriorPower k)
     (cov.exteriorPower k)
-    (fun S y v => map_homBundleCovariantDerivativeGen_exteriorPower_conjugate
+    (fun S y v => TensorNabla.map_homBundleCovariantDerivativeGen_exteriorPower_conjugate
       φ hφ cov k S y S.mdifferentiableAt v) base A Y x X
 
 theorem map_rawBundleConnLap_hom_exteriorPower_conjugate

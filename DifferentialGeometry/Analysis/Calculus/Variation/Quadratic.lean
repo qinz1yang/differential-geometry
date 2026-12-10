@@ -85,7 +85,7 @@ end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Calculus.Variation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -211,14 +211,14 @@ theorem norm_deriv_quadraticVariation_le
     _ = C * (P * (‖v‖ + ‖w‖) ^ 2 +
         2 * ‖w‖ * (‖v‖ + ‖w‖)) := by ring
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Calculus.Variation
 
 end
 
 noncomputable section
 open Set
 open scoped ContDiff
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Calculus.Variation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -275,7 +275,7 @@ theorem exists_compact_metric_range_bounds
     exact (hC₁ _ hmem).trans (le_trans (le_max_left _ _) (le_max_right _ _))
   exact ⟨hVmem, hAbound, hDbound⟩
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Calculus.Variation
 
 end
 

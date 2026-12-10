@@ -19,7 +19,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.EuclideanAffine
+namespace DifferentialGeometry.Geometry.Affine.Crystallographic
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -129,7 +129,7 @@ theorem trace_cases_of_lattice
     intro hz0
     rw [hz0, norm_zero] at hqnorm
     norm_num at hqnorm
-  have hbounds := DifferentialGeometry.Geometry.EuclideanAffine.trace_bounds_of_fixed_vector L q hq hfixq
+  have hbounds := DifferentialGeometry.Geometry.Affine.Crystallographic.trace_bounds_of_fixed_vector L q hq hfixq
   rw [hz] at hbounds
   have hlo : (-1 : ℤ) ≤ z := by exact_mod_cast hbounds.1
   have hhi : z ≤ (3 : ℤ) := by exact_mod_cast hbounds.2
@@ -185,20 +185,20 @@ theorem orderOf_cases_of_lattice
     rcases hcases with h | h | h | h | h
     · right; left
       exact hpow 2
-        (DifferentialGeometry.Geometry.FlatSurface.orthogonal_trace_neg_one_sq _ ho hdet h)
+        (DifferentialGeometry.Geometry.Exponential.Flat.orthogonal_trace_neg_one_sq _ ho hdet h)
     · right; right; left
       exact hpow 3
-        (DifferentialGeometry.Geometry.FlatSurface.orthogonal_trace_zero_pow _ ho hdet h)
+        (DifferentialGeometry.Geometry.Exponential.Flat.orthogonal_trace_zero_pow _ ho hdet h)
     · right; right; right; left
       exact hpow 4
-        (DifferentialGeometry.Geometry.FlatSurface.orthogonal_trace_one_pow _ ho hdet h)
+        (DifferentialGeometry.Geometry.Exponential.Flat.orthogonal_trace_one_pow _ ho hdet h)
     · right; right; right; right
       exact hpow 6
-        (DifferentialGeometry.Geometry.FlatSurface.orthogonal_trace_two_pow _ ho hdet h)
+        (DifferentialGeometry.Geometry.Exponential.Flat.orthogonal_trace_two_pow _ ho hdet h)
     · left
       apply hrho
       rw [map_one]
-      exact DifferentialGeometry.Geometry.FlatSurface.orthogonal_trace_three_eq_one _ ho h
+      exact DifferentialGeometry.Geometry.Exponential.Flat.orthogonal_trace_three_eq_one _ ho h
   have aux (n : ℕ) (hn : n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6) (hp : L ^ n = 1) :
       orderOf L = 1 ∨ orderOf L = 2 ∨ orderOf L = 3 ∨
         orderOf L = 4 ∨ orderOf L = 6 := by
@@ -218,4 +218,4 @@ theorem orderOf_cases_of_lattice
   · exact aux 4 (by decide) h
   · exact aux 6 (by decide) h
 
-end DifferentialGeometry.Geometry.EuclideanAffine
+end DifferentialGeometry.Geometry.Affine.Crystallographic

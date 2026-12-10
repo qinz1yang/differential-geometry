@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -17,7 +17,7 @@ theorem exists_uniform_product_anchor_parameters {R ε : ℝ} (hR : 1 ≤ R) (h�
       512 * (s + R + 1) < ν⁻¹ ∧
       ∀ (X : Type u) (Y : Type v) [MetricSpace X] [MetricSpace Y]
         (q : X) (y₀ : Y)
-        (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) ν)
+        (F : KleinerLottApproximation.KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) ν)
         (aPlus aMinus : X),
         aPlus ∈ Metric.ball q ν⁻¹ → aMinus ∈ Metric.ball q ν⁻¹ →
         dist (F.toFun aPlus) (WithLp.toLp 2 (s, y₀)) < 2 * ν →
@@ -146,4 +146,4 @@ theorem exists_uniform_product_anchor_parameters {R ε : ℝ} (hR : 1 ≤ R) (h�
     · rw [neg_div]
       linarith [(abs_lt.mp hhm).2, (abs_le.mp hem).2]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

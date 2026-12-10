@@ -11,9 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle _root_.Manifold Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,7 +29,7 @@ def completeBoundedCurvatureSolutionOfJointRicciFlow
     (hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet))
@@ -43,10 +42,10 @@ def completeBoundedCurvatureSolutionOfJointRicciFlow
     (hcurv : ∀ t ∈ Set.Ico a b, ∃ C : Real, 0 ≤ C ∧ ∀ x : M,
       normSq0S (I := I) (g t) x 4 (metricRm04At (I := I) (g t) x) ≤ C) :
     CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-      (D := RealTimeInterval.closedOpen a b hab) := by
+      (D := Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) := by
   have hsol : IsSolutionOn (I := I)
       ({ metric := g } :
-        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen a b hab) :=
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) :=
     solutionOn_of_joint (I := I) (M := M) hab g hjoint hpde
   refine
     { solution := { metric := g }
@@ -60,15 +59,15 @@ def completeBoundedCurvatureSolutionOfJointRicciFlow
 
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem CompleteBoundedCurvatureSolutionOn.exists_forward_restart
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D))
     {t₀ T : Real} (hT : 0 < T)
     (hcarrier : ∀ s ∈ Set.Ico (0 : Real) T, s + t₀ ∈ D.carrier)
     (hregular : ∀ s ∈ Set.Ioo (0 : Real) T, s + t₀ ∈ D.regular) :
     ∃ S' : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-        (D := RealTimeInterval.closedOpen 0 T hT),
+        (D := Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT),
       S'.solution.metric 0 = S.solution.metric t₀ := by
-  let D' := RealTimeInterval.closedOpen 0 T hT
+  let D' := Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT
   let Dshift := D.timeShift t₀
   have hcarrier' : D'.carrier ⊆ Dshift.carrier := by
     intro s hs
@@ -80,7 +79,7 @@ theorem CompleteBoundedCurvatureSolutionOn.exists_forward_restart
     change s + t₀ ∈ D.regular
     change 0 < s ∧ s < T at hs
     exact hregular s hs
-  let Sshift : SolutionFamily (I := I) (M := M) := S.solution.timeShift t₀
+  let Sshift : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := S.solution.timeShift t₀
   have hSshift : IsSolutionOn (I := I) Sshift Dshift :=
     isSolutionOn_timeShift S.isSolution t₀
   let S' : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D') :=
@@ -100,7 +99,7 @@ theorem CompleteBoundedCurvatureSolutionOn.exists_forward_restart
         change 0 ≤ s ∧ s < T at hs
         exact S.curvatureBound (s + t₀) (hcarrier s hs) }
   refine ⟨S', ?_⟩
-  dsimp [S', Sshift, SolutionFamily.timeShift]
+  dsimp [S', Sshift, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift]
   simp only [zero_add]
 
 theorem ricci_flow_short_time_existence_of_ricci_flat
@@ -112,19 +111,19 @@ theorem ricci_flow_short_time_existence_of_ricci_flat
       normSq0S (I := I) g₀ x 4 (metricRm04At (I := I) g₀ x) ≤ C) :
     ∃ (T : Real) (hT : 0 < T),
       ∃ S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-        (D := RealTimeInterval.closedOpen 0 T hT),
+        (D := Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT),
         S.solution.metric 0 = g₀ := by
   let g : Real → SmoothRiemannianMetric I M := fun _ => g₀
   have hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ico (0 : Real) 1 ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     have hcomp :=
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn
         (I := I) g₀ x₀ i j).comp
       (contMDiffOn_snd (I := 𝓘(Real, Real)) (J := I)
         (n := (∞ : WithTop ℕ∞))

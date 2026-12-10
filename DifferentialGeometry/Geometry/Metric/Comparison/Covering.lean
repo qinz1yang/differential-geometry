@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 theorem ball_subset_image_of_lower_metric_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -39,7 +39,7 @@ theorem ball_subset_image_of_lower_metric_bound
   have hsub : riemannianClosedBallOf h base R ⊆ Φ.source := by
     rw [hsource]
     exact hball
-  have key := DifferentialGeometry.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+  have key := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
     h g Φ (O := base) (x := q) (r := r) (R := R) (A := A)
     (C := 1 / Real.sqrt (1 - δ)) (by positivity) hcompact hsub
     (fun z hz v => by
@@ -55,4 +55,4 @@ theorem ball_subset_image_of_lower_metric_bound
   rw [hΦ] at key
   exact key
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Comparison

@@ -73,11 +73,11 @@ theorem metricAlgebraicCurvatureTensorAt_localPullMetric_mem_nonnegativeCone_iff
 
 theorem metricAlgebraicCurvatureTensorAt_pullbackMetricCross_mem_nonnegativeCone_iff
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
-    metricAlgebraicCurvatureTensorAt (Diffeomorph.pullbackMetricCross g Φ) x ∈
+    metricAlgebraicCurvatureTensorAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x ∈
         algebraicCurvatureOperatorNonnegativeCone ↔
       metricAlgebraicCurvatureTensorAt g (Φ x) ∈
         algebraicCurvatureOperatorNonnegativeCone := by
-  rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
     metricAlgebraicCurvatureTensorAt_localPullMetric_mem_nonnegativeCone_iff]
 
 end DifferentialGeometry.Geometry.Curvature

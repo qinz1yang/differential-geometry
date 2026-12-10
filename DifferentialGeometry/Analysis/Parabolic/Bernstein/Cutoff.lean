@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 namespace DifferentialGeometry.Analysis.Parabolic
 
 structure ParabolicCutoffLowerSupportAt
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T ε : Real)
     (χ : Real → M → Real)
     (t : Real) (x : M) where
@@ -48,7 +48,7 @@ structure ParabolicCutoffLowerSupportAt
       (fun _ y => (0 : TangentSpace I y)) phi t x ≤ ε
 
 structure ParabolicCutoff
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T ε : Real) where
   chi : Real → M → Real
   support : Set M
@@ -66,7 +66,7 @@ structure ParabolicCutoff
       Nonempty (ParabolicCutoffLowerSupportAt (I := I) G T ε chi t x)
 
 theorem ParabolicCutoff.mem_support_of_pos
-    {G : MetricConnectionFamily (I := I) (M := M) Real} {T ε t : Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real} {T ε t : Real}
     (cut : ParabolicCutoff (I := I) G T ε)
     (ht : t ∈ Set.Icc 0 T) {x : M} (hx : 0 < cut.chi t x) :
     x ∈ cut.support := by
@@ -75,7 +75,7 @@ theorem ParabolicCutoff.mem_support_of_pos
   exact lt_irrefl 0 hx
 
 structure ParabolicCutoffSequence
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) where
   chi : Nat → Real → M → Real
   err : Nat → Real
@@ -111,7 +111,7 @@ structure ParabolicCutoffSequence
         (fun _ y => (0 : TangentSpace I y)) (chi n) t x ≤ err n
 
 structure ParabolicBarrierCutoffSequence
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (O : M) where
   chi : Nat → Real → M → Real
@@ -142,14 +142,14 @@ structure ParabolicBarrierCutoffSequence
 namespace ParabolicCutoffSequence
 
 theorem space_diff
-    {G : MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
     (cut : ParabolicCutoffSequence (I := I) G T) {n : Nat} {t : Real}
     (ht : t ∈ Set.Icc 0 T) (x : M) :
     MDifferentiableAt I 𝓘(Real, Real) (cut.chi n t) x :=
   (cut.space_smooth n t ht).mdifferentiableAt (by simp)
 
 theorem grad_diff
-    {G : MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
     (cut : ParabolicCutoffSequence (I := I) G T) {n : Nat} {t : Real}
     (ht : t ∈ Set.Icc 0 T) (x : M) :
     MDifferentiableAt I (I.prod 𝓘(Real, E))
@@ -158,7 +158,7 @@ theorem grad_diff
   gradientFun_mdiffAt (I := I) (G.metric t) (cut.space_smooth n t ht) x
 
 def toBarrierAt
-    {G : MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
     (cut : ParabolicCutoffSequence (I := I) G T) (O : M) :
     ParabolicBarrierCutoffSequence (I := I) G T O where
   chi := cut.chi

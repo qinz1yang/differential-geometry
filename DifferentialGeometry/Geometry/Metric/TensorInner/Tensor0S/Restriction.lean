@@ -9,8 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S
+
 
 open scoped Manifold ContDiff Topology
 
@@ -28,13 +28,13 @@ omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem normSq0S_restrictOpen_apply
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] (s : Nat) (x : U)
-    (A : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := U) s x) :
-    Tensor0SBundle.normSq0S (I := I) (M := U) (g.restrictOpen (I := I) U) x s A =
-      Tensor0SBundle.normSq0S (I := I) (M := M) g (x : M) s A := by
+    FiberMetric.normSq0S (I := I) (M := U) (g.restrictOpen (I := I) U) x s A =
+      FiberMetric.normSq0S (I := I) (M := M) g (x : M) s A := by
   classical
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (M := M) g (x : M)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (M := M) g (x : M)
   have hONU :
       ∀ i j,
         (g.restrictOpen (I := I) U).inner x (basis i) (basis j) =
@@ -42,33 +42,33 @@ theorem normSq0S_restrictOpen_apply
     intro i j
     exact hON i j
   have hinvU :
-      Tensor0SBundle.MetricInverseInBasis (I := I) (M := U)
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := U)
         (g.restrictOpen (I := I) U) x basis
-        (Tensor0SBundle.identityInvMetric
+        (Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
     have h' :=
-      DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
         (I := I) (M := U) (g.restrictOpen (I := I) U) basis hONU
-    change Tensor0SBundle.MetricInverseInBasis (I := I) (M := U)
+    change TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := U)
       (g.restrictOpen (I := I) U) x basis
         (fun a k => if a = k then (1 : Real) else 0)
     exact h'
   have hinvM :
-      Tensor0SBundle.MetricInverseInBasis (I := I) (M := M)
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M)
         g (x : M) basis
-        (Tensor0SBundle.identityInvMetric
+        (Coordinates.identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    change Tensor0SBundle.MetricInverseInBasis (I := I) (M := M)
+    have h' := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    change TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M)
       g (x : M) basis (fun a k => if a = k then (1 : Real) else 0)
     exact h'
-  rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq
+  rw [Coordinates.normSq0S_identity_eq_sum_sq
       (I := I) (M := U) (g.restrictOpen (I := I) U) x s basis hinvU A,
-    Tensor0SBundle.normSq0S_identity_eq_sum_sq
+    Coordinates.normSq0S_identity_eq_sum_sq
       (I := I) (M := M) g (x : M) s basis hinvM A]
   rfl
 
 end FixedManifold
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S

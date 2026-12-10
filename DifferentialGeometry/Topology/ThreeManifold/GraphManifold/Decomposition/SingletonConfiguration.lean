@@ -13,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 instance configurationConnected (b : Bool) : ConnectedSpace (configurationW b).Carrier :=
   (configurationQ b).connected
@@ -23,10 +23,10 @@ instance zeroWConnected : ConnectedSpace zeroW.Carrier := standardThreeSphere.co
 instance slimWConnected : ConnectedSpace slimW.Carrier := sphereTwoTimesCircleLift.connected
 
 theorem configurationInhabitants (b : Bool) :
-    Nonempty (Rows (configurationW b) (BoundaryTori.empty (configurationW b))) ∧
-      Nonempty (Prepared (configurationW b) (BoundaryTori.empty (configurationW b))) ∧
+    Nonempty (Rows (configurationW b) (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b))) ∧
+      Nonempty (Prepared (configurationW b) (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b))) ∧
       Nonempty (AdaptedEdgeRimData (configurationPrepared b) (configurationSafe b)) ∧
-      Nonempty (StrongCertificate (configurationW b) (BoundaryTori.empty (configurationW b))) :=
+      Nonempty (StrongCertificate (configurationW b) (Geometrization.GraphPresentation.BoundaryTori.empty (configurationW b))) :=
   ⟨⟨configurationRows b⟩, ⟨configurationPrepared b⟩, ⟨configurationAdapted b⟩,
     ⟨configurationStrong b⟩⟩
 
@@ -58,22 +58,22 @@ theorem configurationCounts (b : Bool) :
   cases b <;> exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem configuration (b : Bool) :
-    Nonempty (RawGraphPresentation (configurationW b)) ∨
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (configurationW b)) ∨
       (configurationW b).model.boundary (configurationW b).Carrier = ∅ ∧
         ∃ g : SmoothRiemannianMetric (configurationW b).model (configurationW b).Carrier,
-          Geometry.Riemannian.SectionalBoundedBelow g 0 :=
+          DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g 0 :=
   exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
     (configurationW b) (configurationStrong b).1 (configurationStrong b).2
 
 theorem zeroClosedZeroBranch : zeroW.model.boundary zeroW.Carrier = ∅ ∧
     ∃ g : SmoothRiemannianMetric zeroW.model zeroW.Carrier,
-      Geometry.Riemannian.SectionalBoundedBelow g 0 :=
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow g 0 :=
   zeroStrong.1.boundary_eq_empty_and_exists_nonneg_of_closedZero
     ⟨(0 : Fin 1), zeroClosedPiece, rfl⟩
 
-theorem slimCircleBranch : Nonempty (RawGraphPresentation slimW) :=
+theorem slimCircleBranch : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation slimW) :=
   slimStrong.1.nonempty_rawGraphPresentation_of_slimCircle
     ⟨(0 : Fin 1), slimPiece, slimProjection, slimProjection_smooth,
       slimProjection_submersion, slimFibre, wholePiece_boundary sphereTwoTimesCircleLift, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

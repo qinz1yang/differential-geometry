@@ -11,7 +11,7 @@ noncomputable section
 open Polynomial
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem orthogonal_nontrivial_involution_trace (A : Matrix (Fin 3) (Fin 3) ℝ)
     (ho : A.transpose * A = 1) (hd : A.det = 1) (hp : A ^ 2 = 1) (hne : A ≠ 1) :
@@ -58,4 +58,4 @@ theorem finite_orthogonal_trace_sum_nonneg {K : Type*} [instGroup : Group K]
   have htrace : 0 ≤ S.trace := (mul_nonneg_iff_of_pos_left hcard).mp hnonneg
   simpa only [S, Matrix.trace_sum] using htrace
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

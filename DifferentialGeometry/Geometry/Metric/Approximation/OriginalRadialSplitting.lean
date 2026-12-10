@@ -8,16 +8,17 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
+open DifferentialGeometry.Geometry.Comparison
+
 public section
 
 set_option autoImplicit false
 
 open Set Metric Real
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -30,15 +31,15 @@ theorem exists_original_radial_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
           ∀ s t, dist (c s) (c t) = dist x y * dist s t) →
       dimH (univ : Set X) ≤ n →
       ∀ (C : Type v) [MetricSpace C] (p : X) (o : C), RadialConeData o →
-      ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δstar →
+      ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ → δ < δstar →
       fourPointComparison ((1 / 60) ^ 2) (ball p 21) →
       ∀ q : X, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
       ∀ (lam : ℝ) (hlam : 0 < lam), Λstar ≤ lam →
       ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-        ∃ (z : Z) (F : @KleinerLottApprox X
+        ∃ (z : Z) (F : @KleinerLottApproximation.KleinerLottApprox X
           (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
           inferInstance q (WithLp.toLp 2 (0, z)) β),
-          ∀ x : X, (@KleinerLottApprox.toFun X
+          ∀ x : X, (@KleinerLottApproximation.KleinerLottApprox.toFun X
             (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
             inferInstance q (WithLp.toLp 2 (0, z)) β F x).fst = WithLp.toLp 2
             (Function.const (Fin 1) (lam * (dist p x - dist p q))) := by
@@ -140,8 +141,8 @@ theorem exists_original_radial_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
 
 section Riemannian
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH
 
@@ -158,14 +159,14 @@ theorem exists_original_radial_splitting_parameter_riemannian
       (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) → ∀ p : M,
       (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
       ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
-      ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δstar →
+      ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ → δ < δstar →
       ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
       ∀ (lam : ℝ) (hlam : 0 < lam), Λstar ≤ lam →
       ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-        ∃ (z : Z) (F : @KleinerLottApprox M
+        ∃ (z : Z) (F : @KleinerLottApproximation.KleinerLottApprox M
           (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
           inferInstance q (WithLp.toLp 2 (0, z)) β),
-          ∀ x : M, (@KleinerLottApprox.toFun M
+          ∀ x : M, (@KleinerLottApproximation.KleinerLottApprox.toFun M
             (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
             inferInstance q (WithLp.toLp 2 (0, z)) β F x).fst = WithLp.toLp 2
             (Function.const (Fin 1) (lam * (dist p x - dist p q))) := by
@@ -176,7 +177,7 @@ theorem exists_original_radial_splitting_parameter_riemannian
   intro M m hcharts hmanifold hsigma hcomplete hconnected g hmetric p hsec C mC o H δ F hδ
     q hqlo hqhi lam hlam hΛ
   apply hproduce M
-    (DifferentialGeometry.Geometry.Collapse.segments_of_riemannianEDistOf_eq g hmetric)
+    (DifferentialGeometry.Geometry.Comparison.HopfRinow.segments_of_riemannianEDistOf_eq g hmetric)
     (dimH_univ_le_finrank_of_riemannian_distance g hmetric) C p o H F hδ
   · apply fourPointComparison_of_sectional_lower_bound_on_eight_ball g hmetric p
       (by positivity)
@@ -188,4 +189,4 @@ theorem exists_original_radial_splitting_parameter_riemannian
 
 end Riemannian
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -17,26 +17,27 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem strong_necks_of_cutoff_class (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    StrongNecksOfCutoffClass P₀ g₀ :=
-  strongNecksOfCutoffClass_of_strongSpatialCrossing P₀ g₀
-    (strongSpatialCrossingContinuation_holds P₀ g₀)
+theorem strong_necks_of_cutoff_class (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    Pinching.StrongNecksOfCutoffClass P₀ g₀ :=
+  Pinching.strongNecksOfCutoffClass_of_strongSpatialCrossing P₀ g₀
+    (Surgery.Topology.strongSpatialCrossingContinuation_holds P₀ g₀)
 
-theorem uniform_debit_surgery_step (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    UniformDebitSurgeryStepStrong P₀ g₀ :=
+theorem uniform_debit_surgery_step (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    CanonicalNeighborhood.UniformDebitSurgeryStepStrong P₀ g₀ :=
   uniformDebitSurgeryStepStrong_of_strongNecks_of_fineCutNeckSupplyStrong P₀ g₀
-    (pinchingThroughSurgery P₀ g₀) (strong_necks_of_cutoff_class P₀ g₀)
+    (Pinching.pinchingThroughSurgery P₀ g₀) (strong_necks_of_cutoff_class P₀ g₀)
     (fineCutNeckSupplyStrong_holds P₀ g₀)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_horn_cutoff_record_of_fineCutNecks_of_le fineCutNecks_of_le hasCanonicalCutoffRecords_of_le exists_compact_volume_debit_of_incoming_eq)
+open DifferentialGeometry.RicciFlow.Surgery.Contract (exists_horn_cutoff_record_of_fineCutNecks_of_le fineCutNecks_of_le hasCanonicalCutoffRecords_of_le exists_compact_volume_debit_of_incoming_eq)
 
 set_option autoImplicit false
 
@@ -46,29 +47,29 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-def FineCutNeckSupply (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def FineCutNeckSupply (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∃ eta εcone : ℝ, 0 < eta ∧ 0 < εcone ∧
   ∀ (κ C1s C2s qcan a₀ : ℝ) (Ctime Cgrad : ℝ≥0) (ε : ℝ),
     0 < κ → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < a₀ → 0 < ε → ε ≤ εcone →
   ∃ (Rrad ζ₀ δ₀ ρ₀ : ℝ) (m₀ : ℕ), 0 < ζ₀ ∧ 0 < δ₀ ∧ 0 < ρ₀ ∧
   ∀ εc : ℝ, 0 < εc → εc < 1 / 2 →
   ∃ Kfine : ℝ, 1 ≤ Kfine ∧
-  ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+  ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
     Rrad ≤ p₀.modelRadius → m₀ ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ζ₀ →
     δbound ≤ δ₀ → ρbound ≤ ρ₀ →
-  ∀ H : RetainedCoreHistory.{u}, InitialIdentification P₀ g₀ H.toHistory →
+  ∀ H : Surgery.Topology.RetainedCoreHistory.{u}, Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
   ∀ hend : H.time (Fin.last H.eventCount) = H.horizon,
     H.hasCanonicalCutoffRecords p₀ δbound ρbound →
-    (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+    (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
     H.EventSlabsDerivative Ctime qcan (Fin.last H.eventCount) →
     (∀ j : Fin H.eventCount,
       (H.toHistory.event j).incoming.GradientBoundBefore Cgrad qcan (H.time j.succ)) →
@@ -77,7 +78,7 @@ def FineCutNeckSupply (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Pro
     H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) →
   ∀ {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint) (parameters : CutoffParameters)
+    (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint) (parameters : Surgery.Topology.CutoffParameters)
     (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)),
     G.DerivativeBoundBefore Ctime qcan s → G.GradientBoundBefore Cgrad qcan s →
@@ -98,8 +99,8 @@ def FineCutNeckSupply (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Pro
     P.FineCutNecks εc Qc
 
 theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (hfine : FineCutNeckSupply P₀ g₀) :
-    UniformDebitSurgeryStepStrong P₀ g₀ := by
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (hfine : FineCutNeckSupply P₀ g₀) :
+    CanonicalNeighborhood.UniformDebitSurgeryStepStrong P₀ g₀ := by
   cases hfine
   rename_i eta h1
   cases h1
@@ -153,7 +154,7 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
   rename_i hδ₀ h7
   cases h7
   rename_i hρ₀ hsupply
-  have hr0 : ∃ r : ℝ, StandardCap.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
+  have hr0 : ∃ r : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
     ⟨_, lt_add_one _⟩
   cases hr0
   rename_i r hr
@@ -217,7 +218,7 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
   rename_i hv h4
   cases h4
   rename_i _hvQ hF
-  have hp0 : ∃ p₀ : CutoffParameters,
+  have hp0 : ∃ p₀ : Surgery.Topology.CutoffParameters,
       p₀.fixed = fixed ∧ p₀.modelRadius = max (max Dcap (Dtrace + 1)) Rrad ∧
       p₀.modelOrder = max (max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2)) m₀ ∧
       p₀.modelAccuracy = min (min εold εcap) ζ₀ ∧ p₀.recenterConstant = c ∧
@@ -391,6 +392,6 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
       ((congrFun hpρ' s).le.trans ((hρle s hs0).trans (congrFun hpρ s).le))
   · exact exists_compact_volume_debit_of_incoming_eq Eappend G L hEG hEL _ hvol
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end

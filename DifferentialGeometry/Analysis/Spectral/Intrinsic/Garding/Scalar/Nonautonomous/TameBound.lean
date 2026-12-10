@@ -40,29 +40,28 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
+
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_smul_right)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_smul_right)
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff RealInnerProductSpace InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Contraction
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -74,20 +73,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance scalarTameTensorRSModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedAddCommGroup r s
 
 private local instance scalarTameTensorRSModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedSpace r s
 
 private local instance scalarTameTensorRSTotalSpaceTopology (r s : ℕ) :
     TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x)) :=
-  Tensor0SBundle.tensorRSBundleTopology r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleTopology r s
 
 private local instance scalarTameTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  Tensor0SBundle.tensorRSBundleFiber r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleFiber r s
 
 noncomputable def traceCast
     (q h : SmoothRiemannianMetric I M) : SmoothCcTensor q 2 0 :=
@@ -99,20 +98,20 @@ omit [I.Boundaryless] in
 theorem trace_retag_eq
     (q h : SmoothRiemannianMetric I M) :
     traceCast (I := I) q h =
-      ccOperatorFieldComp (I := I) (M := M) q 2 2 0
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) q 2 2 0
         (cometricDoubleTraceField (I := I) q 0)
-        (slotExtend (I := I) (M := M) q 1 1
-          (sharpFlatEndoCc (I := I) q h)) := by
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) q 1 1
+          (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) q h)) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   apply ContinuousLinearMap.ext
   intro D
   rw [traceCast, SmoothCcTensor.retag_toSection,
-    operatorFieldComposition_toSection, cometricDoubleTraceField_toSection,
-    slotExtend_toSection, sharpFlatEndoCc_toSection,
+    OperatorField.operatorFieldComposition_toSection, cometricDoubleTraceField_toSection,
+    OperatorField.Defs.Spectral.slotExtend_toSection, Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc_toSection,
     ContinuousLinearMap.comp_apply]
-  exact DifferentialGeometry.TensorMetric.trace_change_metric (I := I) q h x D
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.trace_change_metric (I := I) q h x D
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -126,37 +125,37 @@ theorem traceCast_self (q : SmoothRiemannianMetric I M) :
 
 noncomputable def scalarFluxCoeff
     (q h : SmoothRiemannianMetric I M) : SmoothCcTensor q 1 1 :=
-  sharpFlatEndoCc (I := I) q h - sharpFlatEndoCc (I := I) q q
+  Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) q h - Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) q q
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem scalarFlux_eval (q h : SmoothRiemannianMetric I M) (x : M)
     (om : Tensor0SSpace 1 I x) (w : TangentSpace I x) :
-    cotangentToDual (I := I)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I)
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
           (scalarFluxCoeff (I := I) q h).toSection x) om) w =
-      cotangentToDual (I := I) om
-        (metricComparisonDifferenceEndomorphism (I := I) q h x w) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) om
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x w) := by
   rw [scalarFluxCoeff, SmoothCcTensor.toSection_sub,
     ContMDiffSection.coe_sub, Pi.sub_apply, sub_apply]
-  rw [show cotangentToDual (I := I)
+  rw [show DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I)
         ((show Tensor0SSpace 1 I x from
-          (sharpFlatEndoCc (I := I) q h).toSection x om) -
+          (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) q h).toSection x om) -
           (show Tensor0SSpace 1 I x from
-            (sharpFlatEndoCc (I := I) q q).toSection x om)) w =
-      cotangentToDual (I := I)
+            (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) q q).toSection x om)) w =
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I)
           ((show Tensor0SSpace 1 I x from
-            (sharpFlatEndoCc (I := I) q h).toSection x om)) w -
-        cotangentToDual (I := I)
+            (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) q h).toSection x om)) w -
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I)
           ((show Tensor0SSpace 1 I x from
-            (sharpFlatEndoCc (I := I) q q).toSection x om)) w from by
-    rw [← cotangentToDualLinear_apply, map_sub, LinearMap.sub_apply,
-      cotangentToDualLinear_apply, cotangentToDualLinear_apply]]
-  rw [sharpFlatEndo_eval (I := I) (M := M),
-    sharpFlatEndo_eval (I := I) (M := M)]
+            (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) q q).toSection x om)) w from by
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply, map_sub, LinearMap.sub_apply,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply]]
+  rw [Tensor.CovGrad.ConnectionDifference.sharpFlatEndo_eval (I := I) (M := M),
+    Tensor.CovGrad.ConnectionDifference.sharpFlatEndo_eval (I := I) (M := M)]
   rw [metricComparisonEndomorphism_eq_diff_add_id (I := I) q h x w]
   have hself : metricComparisonEndomorphism (I := I) q q x w = w := by
-    rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]
+    rw [metricComparisonEndomorphism_apply, DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM]
   rw [hself, map_add]
   ring
 
@@ -164,32 +163,32 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpa
 omit [I.Boundaryless] in
 theorem cc_flux_slot (q h : SmoothRiemannianMetric I M)
     (A : SmoothCcTensor q 0 1) :
-    operatorFieldApply (I := I) (M := M) q 1 1 (scalarFluxCoeff (I := I) q h) A =
-      operatorFieldApply (I := I) (M := M) q 1 1
-        (endoSlotZeroCcTensor (I := I) (M := M) q 0
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1 (scalarFluxCoeff (I := I) q h) A =
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
           (metricComparisonDifferenceEndomorphismField (I := I) q h)) A := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   apply ContinuousLinearMap.ext
   intro z
-  apply cotangentToDualLinear_injective (I := I) (x := x)
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext
   intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-  rw [operatorFieldApplication_toSection, operatorFieldApplication_toSection, slotInsertEndoCc_toSection]
-  change cotangentToDual (I := I)
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply]
+  rw [OperatorField.Defs.Spectral.operatorFieldApplication_toSection, OperatorField.Defs.Spectral.operatorFieldApplication_toSection, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection]
+  change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I)
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         (scalarFluxCoeff (I := I) q h).toSection x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
           A.toSection x) z)) w =
-    cotangentToDual (I := I)
-      (slotInsertEndoFib (I := I) (M := M) 1 0 x
-        (metricComparisonDifferenceEndomorphism (I := I) q h x)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I)
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 1 0 x
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
           A.toSection x) z)) w
   rw [scalarFlux_eval (I := I) (M := M),
-    cotangent_slot_apply (I := I) (M := M)]
+    Tensor.CovGrad.OperatorField.Calculus.cotangent_slot_apply (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
@@ -202,10 +201,10 @@ theorem cc_top_pair
     {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ)
     (hδ : metricCauchySchwarzBound (I := I) q k δ)
     (n : ℕ) (U : SmoothCcTensor q 0 0) :
-    -tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1)
+    -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1)
         (iteratedCovGrad (I := I) q 0 0 (n + 1) U).toFun
-        (operatorFieldApply (I := I) (M := M) q (0 + n + 1) (0 + n + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) q (0 + n)
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q (0 + n + 1) (0 + n + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q (0 + n)
             (metricComparisonDifferenceEndomorphismField (I := I) q h))
           (iteratedCovGrad (I := I) q 0 0 (n + 1) U)).toFun ≤
       (δ / (1 - δ)) *
@@ -214,8 +213,8 @@ theorem cc_top_pair
   let A : SmoothCcTensor q 0 (0 + n + 1) :=
     iteratedCovGrad (I := I) q 0 0 (n + 1) U
   let B : SmoothCcTensor q 0 (0 + n + 1) :=
-    operatorFieldApply (I := I) (M := M) q (0 + n + 1) (0 + n + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) q (0 + n)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q (0 + n + 1) (0 + n + 1)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q (0 + n)
         (metricComparisonDifferenceEndomorphismField (I := I) q h)) A
   have hBfun (x : M) :
       B.toFun x = TensorRSSpace.toModel
@@ -226,7 +225,7 @@ theorem cc_top_pair
         (TensorRSSpace.toModel (A.toSection x))
         (-TensorRSSpace.toModel
           (gInvDiffSlotApplied (I := I) q h (0 + n) x (A.toSection x))))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) q) := by
     have hcross := SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) A B
@@ -249,7 +248,7 @@ theorem cc_top_pair
       (fun x => tensorInnerPointwise (I := I) (M := M) q 0 (0 + n + 1) x
         (TensorRSSpace.toModel (A.toSection x))
         (TensorRSSpace.toModel (A.toSection x)))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) q) := by
     simpa only [SmoothCcTensor.toFun_apply] using
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A A)
@@ -267,21 +266,21 @@ theorem cc_top_pair
     rfl
   rw [hAfun, hnegfun] at hneg
   have hminus :
-      tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun (-B.toFun) =
-        -tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun B.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun (-B.toFun) =
+        -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun B.toFun := by
     rw [show -B.toFun = (-1 : ℝ) • B.toFun from
       (neg_one_smul ℝ B.toFun).symm,
-      tensorL2Inner_smul_right]
+      Integration.L2.Pairing.tensorL2Inner_smul_right]
     ring
   have hnorm :
-      tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun A.toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun A.toFun =
         ‖SmoothCcTensor.toL2 A‖ ^ 2 := by
-    have hAA : tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun A.toFun =
+    have hAA : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun A.toFun =
         (⟪A, A⟫_ℝ : ℝ) :=
       (SmoothCcTensor.inner_def (I := I) (M := M) A A).symm
     rw [hAA, real_inner_self_eq_norm_sq, SmoothCcTensor.norm_toL2]
   rw [hminus, hnorm] at hneg
-  change -tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun B.toFun ≤
+  change -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun B.toFun ≤
     (δ / (1 - δ)) * ‖SmoothCcTensor.toL2 A‖ ^ 2
   exact hneg
 
@@ -296,30 +295,30 @@ theorem cc_last_pair
     {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ)
     (hδ : metricCauchySchwarzBound (I := I) q k δ)
     (n : ℕ) (U : SmoothCcTensor q 0 0) :
-    -tensorL2Inner (I := I) (M := M) q 0 (1 + n)
-        (castCcTensorRank (I := I) (M := M) q 0
+    -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n)
+        (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
           (by omega : 0 + (n + 1) = 1 + n)
           (iteratedCovGrad (I := I) q 0 0 (n + 1) U)).toFun
-        (ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-          (slotExtendIter (I := I) (M := M) q 1 1 n
-            (endoSlotZeroCcTensor (I := I) (M := M) q 0
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) q 1 1 n
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
               (metricComparisonDifferenceEndomorphismField (I := I) q h)))
-          (castCcTensorRank (I := I) (M := M) q 0
+          (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
             (by omega : 0 + (n + 1) = 1 + n)
             (iteratedCovGrad (I := I) q 0 0 (n + 1) U))).toFun ≤
       (δ / (1 - δ)) *
         ‖SmoothCcTensor.toL2
-          (castCcTensorRank (I := I) (M := M) q 0
+          (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
             (by omega : 0 + (n + 1) = 1 + n)
             (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ ^ 2 := by
   let A : SmoothCcTensor q 0 (1 + n) :=
-    castCcTensorRank (I := I) (M := M) q 0
+    Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
       (by omega : 0 + (n + 1) = 1 + n)
       (iteratedCovGrad (I := I) q 0 0 (n + 1) U)
   let B : SmoothCcTensor q 0 (1 + n) :=
-    ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-      (slotExtendIter (I := I) (M := M) q 1 1 n
-        (endoSlotZeroCcTensor (I := I) (M := M) q 0
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) q 1 1 n
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
           (metricComparisonDifferenceEndomorphismField (I := I) q h))) A
   have hBsec (x : M) :
       B.toSection x = gInvDiffSlotAt (I := I) q h (1 + n) ⟨n, by omega⟩ x
@@ -340,7 +339,7 @@ theorem cc_last_pair
         (-TensorRSSpace.toModel
           (gInvDiffSlotAt (I := I) q h (1 + n) ⟨n, by omega⟩ x
             (A.toSection x))))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) q) := by
     have hcross := SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) A B
@@ -364,7 +363,7 @@ theorem cc_last_pair
       (fun x ↦ tensorInnerPointwise (I := I) (M := M) q 0 (1 + n) x
         (TensorRSSpace.toModel (A.toSection x))
         (TensorRSSpace.toModel (A.toSection x)))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) q) := by
     simpa only [SmoothCcTensor.toFun_apply] using
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A A)
@@ -381,16 +380,16 @@ theorem cc_last_pair
     rw [Pi.neg_apply, hBfun]
   rw [hAfun, hnegfun] at hneg
   have hminus :
-      tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun (-B.toFun) =
-        -tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun B.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun (-B.toFun) =
+        -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun B.toFun := by
     rw [show -B.toFun = (-1 : ℝ) • B.toFun from
       (neg_one_smul ℝ B.toFun).symm,
-      tensorL2Inner_smul_right]
+      Integration.L2.Pairing.tensorL2Inner_smul_right]
     ring
   have hnorm :
-      tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun A.toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun A.toFun =
         ‖SmoothCcTensor.toL2 A‖ ^ 2 := by
-    have hAA : tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun A.toFun =
+    have hAA : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun A.toFun =
         (⟪A, A⟫_ℝ : ℝ) :=
       (SmoothCcTensor.inner_def (I := I) (M := M) A A).symm
     rw [hAA, real_inner_self_eq_norm_sq, SmoothCcTensor.norm_toL2]
@@ -407,25 +406,25 @@ omit [I.Boundaryless] in
 theorem scalar_trace_factor
     (q h : SmoothRiemannianMetric I M) :
     scalarTraceCoeff (I := I) q h =
-      ccOperatorFieldComp (I := I) (M := M) q 2 2 0
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) q 2 2 0
         (cometricDoubleTraceField (I := I) q 0)
-        (slotExtend (I := I) (M := M) q 1 1
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) q 1 1
           (scalarFluxCoeff (I := I) q h)) := by
-  rw [scalarTraceCoeff, scalarFluxCoeff, slotExtend_sub, ccOperatorFieldComp_sub_right]
+  rw [scalarTraceCoeff, scalarFluxCoeff, OperatorField.Basic.Spectral.slotExtend_sub, OperatorField.ccOperatorFieldComp_sub_right]
   rw [← trace_retag_eq (I := I) (M := M) q h,
     ← trace_retag_eq (I := I) (M := M) q q, traceCast_self]
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem scalar_flux_split
     (q h : SmoothRiemannianMetric I M) (U : SmoothCcTensor q 0 0) :
-    operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
         (iteratedCovGrad (I := I) q 0 0 2 U) =
       covDivergence (I := I) (M := M) q 0
-          (operatorFieldApply (I := I) (M := M) q 1 1
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1
             (scalarFluxCoeff (I := I) q h)
             (iteratedCovGrad (I := I) q 0 0 1 U)) -
-        operatorFieldApply (I := I) (M := M) q 1 0
-          (ccOperatorFieldComp (I := I) (M := M) q 1 2 0
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) q 1 2 0
             (cometricDoubleTraceField (I := I) q 0)
             (covGrad (I := I) (M := M) q 1 1
               (scalarFluxCoeff (I := I) q h)))
@@ -445,38 +444,38 @@ theorem scalar_flux_split
 omit [BoundarylessManifold I M] in
 theorem cc_pair_split
     (q h : SmoothRiemannianMetric I M) (X U : SmoothCcTensor q 0 0) :
-    tensorL2Inner (I := I) (M := M) q 0 0
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
         X.toFun
-        (operatorFieldApply (I := I) (M := M) q 2 0
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
           (scalarTraceCoeff (I := I) q h)
           (iteratedCovGrad (I := I) q 0 0 2 U)).toFun =
-      -tensorL2Inner (I := I) (M := M) q 0 1
+      -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1
           (covGrad (I := I) (M := M) q 0 0
             X).toFun
-          (operatorFieldApply (I := I) (M := M) q 1 1
-            (endoSlotZeroCcTensor (I := I) (M := M) q 0
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
               (metricComparisonDifferenceEndomorphismField (I := I) q h))
             (iteratedCovGrad (I := I) q 0 0 1 U)).toFun -
-        tensorL2Inner (I := I) (M := M) q 0 0
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           X.toFun
-          (operatorFieldApply (I := I) (M := M) q 1 0
-            (ccOperatorFieldComp (I := I) (M := M) q 1 2 0
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) q 1 2 0
               (cometricDoubleTraceField (I := I) q 0)
               (covGrad (I := I) (M := M) q 1 1
                 (scalarFluxCoeff (I := I) q h)))
             (iteratedCovGrad (I := I) q 0 0 1 U)).toFun := by
   let B₀ : SmoothCcTensor q 0 1 :=
-    operatorFieldApply (I := I) (M := M) q 1 1
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1
       (scalarFluxCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 1 U)
   let B : SmoothCcTensor q 0 1 :=
-    operatorFieldApply (I := I) (M := M) q 1 1
-      (endoSlotZeroCcTensor (I := I) (M := M) q 0
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
         (metricComparisonDifferenceEndomorphismField (I := I) q h))
       (iteratedCovGrad (I := I) q 0 0 1 U)
   let D : SmoothCcTensor q 0 0 :=
-    operatorFieldApply (I := I) (M := M) q 1 0
-      (ccOperatorFieldComp (I := I) (M := M) q 1 2 0
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) q 1 2 0
         (cometricDoubleTraceField (I := I) q 0)
         (covGrad (I := I) (M := M) q 1 1
           (scalarFluxCoeff (I := I) q h)))
@@ -485,40 +484,40 @@ theorem cc_pair_split
     exact cc_flux_slot (I := I) (M := M) q h
       (iteratedCovGrad (I := I) q 0 0 1 U)
   have hgreen :
-      tensorL2Inner (I := I) (M := M) q 0 1
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1
           (covGrad (I := I) (M := M) q 0 0 X).toFun B₀.toFun =
-        -tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+        -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
           (covDivergence (I := I) (M := M) q 0 B₀).toFun := by
     exact tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
       (I := I) (M := M) q 0 X B₀
   have hsub :
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
           (covDivergence (I := I) (M := M) q 0 B₀ - D).toFun =
-        tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
             (covDivergence (I := I) (M := M) q 0 B₀).toFun -
-          tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun := by
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun := by
     calc
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
           (covDivergence (I := I) (M := M) q 0 B₀ - D).toFun =
           (⟪X, covDivergence (I := I) (M := M) q 0 B₀ - D⟫_ℝ : ℝ) :=
         (SmoothCcTensor.inner_def (I := I) (M := M) X
           (covDivergence (I := I) (M := M) q 0 B₀ - D)).symm
       _ = (⟪X, covDivergence (I := I) (M := M) q 0 B₀⟫_ℝ : ℝ) -
           (⟪X, D⟫_ℝ : ℝ) := by rw [inner_sub_right]
-      _ = tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+      _ = Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
             (covDivergence (I := I) (M := M) q 0 B₀).toFun -
-          tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun := by
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun := by
         rw [SmoothCcTensor.inner_def, SmoothCcTensor.inner_def]
   rw [scalar_flux_split (I := I) (M := M) q h U]
-  change tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+  change Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
       (covDivergence (I := I) (M := M) q 0 B₀ - D).toFun = _
   rw [hsub]
-  change tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+  change Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
         (covDivergence (I := I) (M := M) q 0 B₀).toFun -
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun =
-    -tensorL2Inner (I := I) (M := M) q 0 1
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun =
+    -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1
         (covGrad (I := I) (M := M) q 0 0 X).toFun B.toFun -
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun
   rw [← hB]
   linarith only [hgreen]
 
@@ -531,9 +530,9 @@ theorem cc_principal_pair
     {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ)
     (hδ : metricCauchySchwarzBound (I := I) q k δ)
     (U : SmoothCcTensor q 0 0) :
-    tensorL2Inner (I := I) (M := M) q 0 0 U.toFun
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 U.toFun
         (covDivergence (I := I) (M := M) q 0
-          (operatorFieldApply (I := I) (M := M) q 1 1
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1
             (scalarFluxCoeff (I := I) q h)
             (covGrad (I := I) (M := M) q 0 0 U))).toFun ≤
       (δ / (1 - δ)) *
@@ -542,28 +541,28 @@ theorem cc_principal_pair
   let A : SmoothCcTensor q 0 1 :=
     covGrad (I := I) (M := M) q 0 0 U
   let B : SmoothCcTensor q 0 1 :=
-    operatorFieldApply (I := I) (M := M) q 1 1 (scalarFluxCoeff (I := I) q h) A
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1 (scalarFluxCoeff (I := I) q h) A
   have hBsec (x : M) :
       B.toSection x =
         gInvDiffSlotApplied (I := I) q h 0 x (A.toSection x) := by
     apply ContinuousLinearMap.ext
     intro z
-    apply cotangentToDualLinear_injective (I := I) (x := x)
+    apply DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_injective (I := I) (x := x)
     apply LinearMap.ext
     intro w
-    rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-    change cotangentToDual (I := I)
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply]
+    change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I)
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
           (scalarFluxCoeff (I := I) q h).toSection x)
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
             A.toSection x) z)) w =
-      cotangentToDual (I := I)
-        (slotInsertEndoFib (I := I) (M := M) 1 0 x
-          (metricComparisonDifferenceEndomorphism (I := I) q h x)
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I)
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 1 0 x
+          (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) q h x)
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
             A.toSection x) z)) w
     rw [scalarFlux_eval (I := I) (M := M),
-      cotangent_slot_apply (I := I) (M := M)]
+      Tensor.CovGrad.OperatorField.Calculus.cotangent_slot_apply (I := I) (M := M)]
   have hBfun (x : M) :
       B.toFun x = TensorRSSpace.toModel
         (gInvDiffSlotApplied (I := I) q h 0 x (A.toSection x)) := by
@@ -573,7 +572,7 @@ theorem cc_principal_pair
         (TensorRSSpace.toModel (A.toSection x))
         (-TensorRSSpace.toModel
           (gInvDiffSlotApplied (I := I) q h 0 x (A.toSection x))))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) q) := by
     have hcross := SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) A B
@@ -596,7 +595,7 @@ theorem cc_principal_pair
       (fun x => tensorInnerPointwise (I := I) (M := M) q 0 1 x
         (TensorRSSpace.toModel (A.toSection x))
         (TensorRSSpace.toModel (A.toSection x)))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) q) := by
     simpa only [SmoothCcTensor.toFun_apply] using
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A A)
@@ -614,23 +613,23 @@ theorem cc_principal_pair
     rfl
   rw [hAfun, hnegfun] at hneg
   have hminus :
-      tensorL2Inner (I := I) (M := M) q 0 1 A.toFun (-B.toFun) =
-        -tensorL2Inner (I := I) (M := M) q 0 1 A.toFun B.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1 A.toFun (-B.toFun) =
+        -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1 A.toFun B.toFun := by
     rw [show -B.toFun = (-1 : ℝ) • B.toFun from
       (neg_one_smul ℝ B.toFun).symm,
-      tensorL2Inner_smul_right]
+      Integration.L2.Pairing.tensorL2Inner_smul_right]
     ring
   have hnorm :
-      tensorL2Inner (I := I) (M := M) q 0 1 A.toFun A.toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1 A.toFun A.toFun =
         ‖SmoothCcTensor.toL2 A‖ ^ 2 := by
-    have hAA : tensorL2Inner (I := I) (M := M) q 0 1 A.toFun A.toFun =
+    have hAA : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1 A.toFun A.toFun =
         (⟪A, A⟫_ℝ : ℝ) :=
       (SmoothCcTensor.inner_def (I := I) (M := M) A A).symm
     rw [hAA, real_inner_self_eq_norm_sq, SmoothCcTensor.norm_toL2]
   rw [hminus, hnorm] at hneg
   have hgreen :
-      tensorL2Inner (I := I) (M := M) q 0 1 A.toFun B.toFun =
-        -tensorL2Inner (I := I) (M := M) q 0 0 U.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1 A.toFun B.toFun =
+        -Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 U.toFun
           (covDivergence (I := I) (M := M) q 0 B).toFun := by
     exact tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
       (I := I) (M := M) q 0 U B
@@ -639,17 +638,17 @@ theorem cc_principal_pair
 
 theorem cc_comm_pair (q h : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ U : SmoothCcTensor q 0 0,
-      |tensorL2Inner (I := I) (M := M) q 0 0
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-          (operatorFieldApply (I := I) (M := M) q 2 0
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
             (scalarTraceCoeff (I := I) q h)
             (iteratedCovGrad (I := I) q 0 0 2 U)).toFun +
-        tensorL2Inner (I := I) (M := M) q 0 (1 + n)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n)
           (iteratedCovGrad (I := I) q 0 1 n
             (covGrad (I := I) (M := M) q 0 0 U)).toFun
-          (ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-            (slotExtendIter (I := I) (M := M) q 1 1 n
-              (endoSlotZeroCcTensor (I := I) (M := M) q 0
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) q 1 1 n
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
                 (metricComparisonDifferenceEndomorphismField (I := I) q h)))
             (iteratedCovGrad (I := I) q 0 1 n
               (covGrad (I := I) (M := M) q 0 0 U))).toFun| ≤
@@ -658,10 +657,10 @@ theorem cc_comm_pair (q h : SmoothRiemannianMetric I M) (n : ℕ) :
           (∑ j ∈ Finset.range (n + 2),
             ‖iteratedCovGrad (I := I) q 0 0 j U‖)) := by
   let C₀ : SmoothCcTensor q 1 1 :=
-    endoSlotZeroCcTensor (I := I) (M := M) q 0
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
       (metricComparisonDifferenceEndomorphismField (I := I) q h)
   let Φ : SmoothCcTensor q 1 0 :=
-    ccOperatorFieldComp (I := I) (M := M) q 1 2 0
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) q 1 2 0
       (cometricDoubleTraceField (I := I) q 0)
       (covGrad (I := I) (M := M) q 1 1
         (scalarFluxCoeff (I := I) q h))
@@ -670,33 +669,33 @@ theorem cc_comm_pair (q h : SmoothRiemannianMetric I M) (n : ℕ) :
   obtain ⟨Cd, hCd_nn, hCd⟩ :=
     iterL_pair_jet_le (I := I) (M := M) q 0 n Φ
   refine ⟨Ct + Cd, add_nonneg hCt_nn hCd_nn, fun U => ?_⟩
-  let P : ℝ := tensorL2Inner (I := I) (M := M) q 0 0
+  let P : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
     (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-    (operatorFieldApply (I := I) (M := M) q 2 0
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
       (scalarTraceCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 2 U)).toFun
-  let G : ℝ := tensorL2Inner (I := I) (M := M) q 0 1
+  let G : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1
     (covGrad (I := I) (M := M) q 0 0
       (oneMinusConnLapSmoothIter (I := I) q 0 0 n U)).toFun
-    (operatorFieldApply (I := I) (M := M) q 1 1 C₀
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1 C₀
       (covGrad (I := I) (M := M) q 0 0 U)).toFun
-  let Htop : ℝ := tensorL2Inner (I := I) (M := M) q 0 (1 + n)
+  let Htop : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n)
     (iteratedCovGrad (I := I) q 0 1 n
       (covGrad (I := I) (M := M) q 0 0 U)).toFun
-    (ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-      (slotExtendIter (I := I) (M := M) q 1 1 n C₀)
+    (OperatorField.ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) q 1 1 n C₀)
       (iteratedCovGrad (I := I) q 0 1 n
         (covGrad (I := I) (M := M) q 0 0 U))).toFun
-  let D : ℝ := tensorL2Inner (I := I) (M := M) q 0 0
+  let D : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
     (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-    (operatorFieldApply (I := I) (M := M) q 1 0 Φ
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0 Φ
       (covGrad (I := I) (M := M) q 0 0 U)).toFun
   let J : ℝ := (∑ j ∈ Finset.range (n + 1),
       ‖iteratedCovGrad (I := I) q 0 0 j U‖) *
     (∑ j ∈ Finset.range (n + 2),
       ‖iteratedCovGrad (I := I) q 0 0 j U‖)
   have htrans : |G - Htop| ≤ Ct * J := by
-    simpa only [G, Htop, J, C₀, Nat.zero_add, operatorFieldComposition_zero_eq_operatorFieldApply] using hCt U
+    simpa only [G, Htop, J, C₀, Nat.zero_add, OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using hCt U
   have hder : |D| ≤ Cd * J := by
     simpa only [D, J, Φ, Nat.zero_add] using hCd U
   have hgrad : iteratedCovGrad (I := I) q 0 0 1 U =
@@ -724,14 +723,14 @@ theorem cc_energy_diss
     {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ)
     (hδ : metricCauchySchwarzBound (I := I) q k δ) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ U : SmoothCcTensor q 0 0,
-      tensorL2Inner (I := I) (M := M) q 0 0
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-          (operatorFieldApply (I := I) (M := M) q 2 0
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
             (scalarTraceCoeff (I := I) q h)
             (iteratedCovGrad (I := I) q 0 0 2 U)).toFun ≤
         (δ / (1 - δ)) *
             ‖SmoothCcTensor.toL2
-              (castCcTensorRank (I := I) (M := M) q 0
+              (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
                 (by omega : 0 + (n + 1) = 1 + n)
                 (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ ^ 2 +
           C * ((∑ j ∈ Finset.range (n + 1),
@@ -741,18 +740,18 @@ theorem cc_energy_diss
   obtain ⟨C, hC_nn, hC⟩ := cc_comm_pair (I := I) (M := M) q h n
   refine ⟨C, hC_nn, fun U => ?_⟩
   let A : SmoothCcTensor q 0 (1 + n) :=
-    castCcTensorRank (I := I) (M := M) q 0
+    Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
       (by omega : 0 + (n + 1) = 1 + n)
       (iteratedCovGrad (I := I) q 0 0 (n + 1) U)
-  let P : ℝ := tensorL2Inner (I := I) (M := M) q 0 0
+  let P : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
     (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-    (operatorFieldApply (I := I) (M := M) q 2 0
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
       (scalarTraceCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 2 U)).toFun
-  let Htop : ℝ := tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun
-    (ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-      (slotExtendIter (I := I) (M := M) q 1 1 n
-        (endoSlotZeroCcTensor (I := I) (M := M) q 0
+  let Htop : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n) A.toFun
+    (OperatorField.ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) q 1 1 n
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) q 0
           (metricComparisonDifferenceEndomorphismField (I := I) q h))) A).toFun
   let J : ℝ := (∑ j ∈ Finset.range (n + 1),
       ‖iteratedCovGrad (I := I) q 0 0 j U‖) *
@@ -764,8 +763,8 @@ theorem cc_energy_diss
     dsimp only [A]
     apply eq_of_heq
     exact HEq.trans
-      (iteratedCovGrad_covGrad_comm_heq (I := I) (M := M) q 0 0 n U)
-      (castCcTensorRank_heq (I := I) (M := M) q 0
+      (OperatorField.iteratedCovGrad_covGrad_comm_heq (I := I) (M := M) q 0 0 n U)
+      (OperatorField.castCcTensorRank_heq (I := I) (M := M) q 0
         (by omega : 0 + (n + 1) = 1 + n)
         (iteratedCovGrad (I := I) q 0 0 (n + 1) U)).symm
   have hcomm : |P + Htop| ≤ C * J := by
@@ -782,15 +781,15 @@ theorem cc_energy_diss
 
 noncomputable def connTraceCoeff
     (q h : SmoothRiemannianMetric I M) : SmoothCcTensor q 1 0 :=
-  ccOperatorFieldComp (I := I) (M := M) q 1 2 0 (traceCast (I := I) q h)
-    (connectionDifferenceSection (I := I) h q)
+  OperatorField.ccOperatorFieldComp (I := I) (M := M) q 1 2 0 (traceCast (I := I) q h)
+    (ConnectionDifference.connectionDifferenceSection (I := I) h q)
 
 noncomputable def scalarLapDiffCc
     (q h : SmoothRiemannianMetric I M) (U : SmoothCcTensor q 0 0) :
     SmoothCcTensor q 0 0 :=
-  operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
+  OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 2 U) -
-    operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 1 U)
 
 omit [SigmaCompactSpace M] in
@@ -799,7 +798,7 @@ theorem scalarLapDiff_add
     (q h : SmoothRiemannianMetric I M) (U V : SmoothCcTensor q 0 0) :
     scalarLapDiffCc (I := I) q h (U + V) =
       scalarLapDiffCc (I := I) q h U + scalarLapDiffCc (I := I) q h V := by
-  simp only [scalarLapDiffCc, iteratedCovGrad_add, operatorFieldApplication_add_right]
+  simp only [scalarLapDiffCc, iteratedCovGrad_add, OperatorField.Basic.Spectral.operatorFieldApplication_add_right]
   abel
 
 omit [SigmaCompactSpace M] in
@@ -807,14 +806,14 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem scalarLapDiff_smul
     (q h : SmoothRiemannianMetric I M) (c : ℝ) (U : SmoothCcTensor q 0 0) :
     scalarLapDiffCc (I := I) q h (c • U) = c • scalarLapDiffCc (I := I) q h U := by
-  simp only [scalarLapDiffCc, iteratedCovGrad_smul, operatorFieldApplication_smul_right]
+  simp only [scalarLapDiffCc, iteratedCovGrad_smul, OperatorField.Basic.Spectral.operatorFieldApplication_smul_right]
   module
 
 theorem cc_conn_pair (q h : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ U : SmoothCcTensor q 0 0,
-      |tensorL2Inner (I := I) (M := M) q 0 0
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-          (operatorFieldApply (I := I) (M := M) q 1 0
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0
             (connTraceCoeff (I := I) q h)
             (iteratedCovGrad (I := I) q 0 0 1 U)).toFun| ≤
         C * ((∑ j ∈ Finset.range (n + 1),
@@ -833,12 +832,12 @@ theorem cc_lap_pair
     {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ)
     (hδ : metricCauchySchwarzBound (I := I) q k δ) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ U : SmoothCcTensor q 0 0,
-      tensorL2Inner (I := I) (M := M) q 0 0
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
           (scalarLapDiffCc (I := I) q h U).toFun ≤
         (δ / (1 - δ)) *
             ‖SmoothCcTensor.toL2
-              (castCcTensorRank (I := I) (M := M) q 0
+              (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
                 (by omega : 0 + (n + 1) = 1 + n)
                 (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ ^ 2 +
           C * ((∑ j ∈ Finset.range (n + 1),
@@ -852,16 +851,16 @@ theorem cc_lap_pair
   let X : SmoothCcTensor q 0 0 :=
     oneMinusConnLapSmoothIter (I := I) q 0 0 n U
   let A : SmoothCcTensor q 0 0 :=
-    operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 2 U)
   let B : SmoothCcTensor q 0 0 :=
-    operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 1 U)
-  let P : ℝ := tensorL2Inner (I := I) (M := M) q 0 0 X.toFun A.toFun
-  let Q : ℝ := tensorL2Inner (I := I) (M := M) q 0 0 X.toFun B.toFun
+  let P : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun A.toFun
+  let Q : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun B.toFun
   let D : ℝ := (δ / (1 - δ)) *
     ‖SmoothCcTensor.toL2
-      (castCcTensorRank (I := I) (M := M) q 0
+      (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
         (by omega : 0 + (n + 1) = 1 + n)
         (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ ^ 2
   let J : ℝ :=
@@ -870,11 +869,11 @@ theorem cc_lap_pair
     (∑ j ∈ Finset.range (n + 2),
       ‖iteratedCovGrad (I := I) q 0 0 j U‖)
   have hsplit :
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
           (scalarLapDiffCc (I := I) q h U).toFun = P - Q := by
     rw [scalarLapDiffCc]
     calc
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun (A - B).toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun (A - B).toFun =
           (⟪X, A - B⟫_ℝ : ℝ) :=
         (SmoothCcTensor.inner_def (I := I) (M := M) X (A - B)).symm
       _ = (⟪X, A⟫_ℝ : ℝ) - (⟪X, B⟫_ℝ : ℝ) := by rw [inner_sub_right]
@@ -885,7 +884,7 @@ theorem cc_lap_pair
   have hq : -Q ≤ Cc * J := by
     exact le_trans (neg_le_abs Q) (by simpa only [Q, X, B, J] using hCc U)
   rw [show
-    tensorL2Inner (I := I) (M := M) q 0 0
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
         (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
         (scalarLapDiffCc (I := I) q h U).toFun = P - Q by
       simpa only [X] using hsplit]
@@ -901,17 +900,17 @@ theorem traceCast_apply
     (q h : SmoothRiemannianMetric I M) (W : SmoothCcTensor q 0 2) (x : M) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 0 I x from
-            (operatorFieldApply (I := I) (M := M) q 2 0
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
               (traceCast (I := I) q h) W).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (fun i => Fin.elim0 i) =
       Tensor0SSpace.toModel
-          (cometricDoubleTraceFib (I := I) h 0 x
+          (CometricDoubleTrace.cometricDoubleTraceFib (I := I) h 0 x
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
                 W.toSection x)
-              (unitZeroSec (I := I) (M := M) x)))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)))
         (fun i => Fin.elim0 i) := by
-  simp only [operatorFieldApplication_toSection, traceCast,
+  simp only [OperatorField.Defs.Spectral.operatorFieldApplication_toSection, traceCast,
     SmoothCcTensor.retag_toSection, cometricDoubleTraceField_toSection,
     ContinuousLinearMap.comp_apply]
 
@@ -922,23 +921,23 @@ theorem scalarTrace_apply
     (q h : SmoothRiemannianMetric I M) (W : SmoothCcTensor q 0 2) (x : M) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 0 I x from
-            (operatorFieldApply (I := I) (M := M) q 2 0
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
               (scalarTraceCoeff (I := I) q h) W).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (fun i => Fin.elim0 i) =
       Tensor0SSpace.toModel
-          (cometricDoubleTraceFib (I := I) h 0 x
+          (CometricDoubleTrace.cometricDoubleTraceFib (I := I) h 0 x
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
                 W.toSection x)
-              (unitZeroSec (I := I) (M := M) x)))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)))
           (fun i => Fin.elim0 i) -
         Tensor0SSpace.toModel
-          (cometricDoubleTraceFib (I := I) q 0 x
+          (CometricDoubleTrace.cometricDoubleTraceFib (I := I) q 0 x
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
                 W.toSection x)
-              (unitZeroSec (I := I) (M := M) x)))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)))
           (fun i => Fin.elim0 i) := by
-  simp only [scalarTraceCoeff, operatorFieldApplication_sub_left]
+  simp only [scalarTraceCoeff, OperatorField.Basic.Spectral.operatorFieldApplication_sub_left]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -948,22 +947,22 @@ theorem connTrace_apply
     (q h : SmoothRiemannianMetric I M) (W : SmoothCcTensor q 0 1) (x : M) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 0 I x from
-            (operatorFieldApply (I := I) (M := M) q 1 0
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0
               (connTraceCoeff (I := I) q h) W).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (fun i => Fin.elim0 i) =
       Tensor0SSpace.toModel
-          (cometricDoubleTraceFib (I := I) h 0 x
+          (CometricDoubleTrace.cometricDoubleTraceFib (I := I) h 0 x
             ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-                connectionDifferenceFib (I := I) h q x)
+                ConnectionDifference.connectionDifferenceFib (I := I) h q x)
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
                   W.toSection x)
-                (unitZeroSec (I := I) (M := M) x))))
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))))
         (fun i => Fin.elim0 i) := by
-  simp only [connTraceCoeff, operatorFieldApplication_toSection,
-    operatorFieldComposition_toSection, traceCast,
+  simp only [connTraceCoeff, OperatorField.Defs.Spectral.operatorFieldApplication_toSection,
+    OperatorField.operatorFieldComposition_toSection, traceCast,
     SmoothCcTensor.retag_toSection, cometricDoubleTraceField_toSection,
-    connectionDifferenceSection_toSection, ContinuousLinearMap.comp_apply]
+    ConnectionDifference.connectionDifferenceSection_toSection, ContinuousLinearMap.comp_apply]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -973,27 +972,27 @@ theorem scalarLapDiff_apply
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 0 I x from
             (scalarLapDiffCc (I := I) q h U).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (fun i => Fin.elim0 i) =
       (Tensor0SSpace.toModel
-          (cometricDoubleTraceFib (I := I) h 0 x
+          (CometricDoubleTrace.cometricDoubleTraceFib (I := I) h 0 x
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
                 (iteratedCovGrad (I := I) q 0 0 2 U).toSection x)
-              (unitZeroSec (I := I) (M := M) x)))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)))
           (fun i => Fin.elim0 i) -
         Tensor0SSpace.toModel
-          (cometricDoubleTraceFib (I := I) q 0 x
+          (CometricDoubleTrace.cometricDoubleTraceFib (I := I) q 0 x
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
                 (iteratedCovGrad (I := I) q 0 0 2 U).toSection x)
-              (unitZeroSec (I := I) (M := M) x)))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)))
           (fun i => Fin.elim0 i)) -
         Tensor0SSpace.toModel
-          (cometricDoubleTraceFib (I := I) h 0 x
+          (CometricDoubleTrace.cometricDoubleTraceFib (I := I) h 0 x
             ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-                connectionDifferenceFib (I := I) h q x)
+                ConnectionDifference.connectionDifferenceFib (I := I) h q x)
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
                   (iteratedCovGrad (I := I) q 0 0 1 U).toSection x)
-                (unitZeroSec (I := I) (M := M) x))))
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))))
           (fun i => Fin.elim0 i) := by
   simp only [scalarLapDiffCc]
   rfl

@@ -11,9 +11,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,10 +20,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 theorem model_error_lt {ηq ηa R rq ra θ : ℝ} (hR : 0 < R)
     (h : |(ηq - ηa) / R - (rq - ra)| < θ) : |ηa + R * (rq - ra) - ηq| < R * θ := by
   have h1 : ηa + R * (rq - ra) - ηq = -(R * ((ηq - ηa) / R - (rq - ra))) := by
@@ -112,14 +111,14 @@ theorem pre_band
   rw [hblk, boundaryBlock_snd] at hv hvpos
   have hη0 : 0 ≤ S.boundaryCollar.height i p := by linarith [hp.2.1]
   have hr1 : rd / 100 < 1 := by linarith
-  have hdivr := marker_division hu hv hη0 hp.2.2 hr1
+  have hdivr := DifferentialGeometry.Geometry.Metric.marker_division hu hv hη0 hp.2.2 hr1
   have hq : S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val *
       boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) /
       boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) =
       S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val := mul_div_cancel_right₀ _ hvpos.ne'
   rw [hq] at hdivr
-  have hshift := height_shift_lt (r := rd / 100) (by linarith)
-  have hηq := height_band hp.2.1 hp.2.2 (hdivr.trans hshift)
+  have hshift := DifferentialGeometry.Geometry.Metric.height_shift_lt (r := rd / 100) (by linarith)
+  have hηq := DifferentialGeometry.Geometry.Metric.height_band hp.2.1 hp.2.2 (hdivr.trans hshift)
   have hχ : boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) = 1 :=
     boundaryProfile_eq_one ⟨by linarith [hηq.1], by linarith [hηq.2]⟩
   exact ⟨hband, hηq.1, hηq.2, hχ⟩
@@ -225,7 +224,7 @@ theorem contributor_boundary_marker (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
       riemannianEDistOf g (R.planes.ref ⟨y, hy⟩).val x <
         ENNReal.ofReal (boundaryStageDomain Δ st * S.rho (R.planes.ref ⟨y, hy⟩)) := by
     refine ⟨_, hsupp, ?_⟩
-    have h1 := riemannianEDistOf_val_le_completion W g S.completion.metric
+    have h1 := DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g S.completion.metric
       S.completion.inner_le (R.planes.ref ⟨y, hy⟩) (R.planes.pre ⟨y, hy⟩)
     rw [inducedMetricSpace_hmetric S.completion.metric, dist_comm] at h1
     exact lt_of_le_of_lt h1 ((ENNReal.ofReal_lt_ofReal_iff hCpos).mpr hpre.2)
@@ -248,7 +247,7 @@ theorem contributor_boundary_marker (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
     have : S.rho (R.planes.ref ⟨y, hy⟩) * θ ≤ 2 * rd * (1 / 100) :=
       mul_le_mul hRa.le hθ.le hθ0.le (by positivity)
     linarith
-  have hh := model_height_band hηq.1 hηq.2 hmodel hRθ
+  have hh := DifferentialGeometry.Geometry.Metric.model_height_band hηq.1 hηq.2 hmodel hRθ
   exact R.plane_le_ker_marker_of_listed hR hy hi hh
 
 end BoundaryStageReferences

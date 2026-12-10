@@ -18,7 +18,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -307,4 +307,4 @@ theorem PairedAngleComparison.exists_chart_of_rank_exclusion
 
 end
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

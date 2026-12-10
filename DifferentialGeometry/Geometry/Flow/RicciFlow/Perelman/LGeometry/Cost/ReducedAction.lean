@@ -23,7 +23,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.LGeometry.Cost
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
@@ -52,10 +52,10 @@ noncomputable def reducedVolume {M : Type u} [TopologicalSpace M]
   ∫⁻ x in V, ENNReal.ofReal
     ((4 * Real.pi * τ) ^ (-(3 / 2 : ℝ)) *
       Real.exp (-(reducedLength g t₀ admissible p τ x) / (2 * Real.sqrt τ)))
-    ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)
+    ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)
       (g (t₀ - τ)))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Perelman.LGeometry.Cost
 end
 end MetricFamily
 
@@ -74,10 +74,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_contMDiff_lCost_minimizer
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T τ : ℝ) (hτ : 0 < τ) (hreg : Icc (T - τ) T ⊆ D.regular)
     (x y : M) (α₀ : ℝ → M) (hα₀ : ContMDiff 𝓘(ℝ, ℝ) I 1 α₀)
     (h₀ : α₀ 0 = x) (h₁ : α₀ (Real.sqrt τ) = y) :
@@ -150,18 +150,17 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.LGeometry.Cost
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞ M]
 
 theorem reducedAction_eq_lLength
-    (S : SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (T τ : ℝ) (γ : ℝ → M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (T τ : ℝ) (γ : ℝ → M) :
     reducedAction S.metric T τ γ = lLength S T γ 0 τ := by
-  unfold reducedAction lLength lDensity lSpeedSq lVelocity
+  unfold reducedAction lLength lDensity lSpeedSq DifferentialGeometry.Geometry.Metric.Defs.lVelocity
   congr 1
   funext s
   change Real.sqrt s * (_ + Real.sqrt _ ^ 2) = _
@@ -172,7 +171,7 @@ def isRegularizedAdmissible (γ : ℝ → M) : Prop :=
   ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) 1 α ∧ squareRootReparametrization α = γ
 
 theorem reducedLength_eq_lCost
-    (S : SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (T τ : ℝ) (x y : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (T τ : ℝ) (x y : M) :
     reducedLength S.metric T isRegularizedAdmissible x τ y = lCost S T x y τ := by
   unfold reducedLength lCost
   apply congrArg sInf
@@ -189,8 +188,8 @@ theorem reducedLength_eq_lCost
 
 variable [T2Space M] [CompactSpace M]
 
-theorem exists_reducedAction_minimizer_of_regular_interval {D : RealTimeInterval}
-    (S : SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (hS : IsSolutionOn S D)
+theorem exists_reducedAction_minimizer_of_regular_interval {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (hS : IsSolutionOn S D)
     (T τ : ℝ) (hτ : 0 < τ) (hreg : Icc (T - τ) T ⊆ D.regular)
     (x y : M) (α₀ : ℝ → M) (hα₀ : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) 1 α₀)
     (h₀ : α₀ 0 = x) (h₁ : α₀ (Real.sqrt τ) = y) :
@@ -203,7 +202,7 @@ theorem exists_reducedAction_minimizer_of_regular_interval {D : RealTimeInterval
   rw [reducedAction_eq_lLength,reducedLength_eq_lCost]
   exact hmin
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Perelman.LGeometry.Cost
 end
 end MetricAction
 

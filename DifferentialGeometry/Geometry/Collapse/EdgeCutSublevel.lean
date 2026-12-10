@@ -12,15 +12,13 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -151,7 +149,7 @@ theorem goodCut_edge_saturated (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
   have hsat := S.chain.edgeDisk_face_saturated hεr R.two_le_Δ
     (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF
     (S.goodCut_D₃_reg hT hεr) (S.goodCut_D₃_bdry hT hεr) cc
-  let : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
+  let : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.SolidTorus.closedCell_two_preconnectedSpace
   exact range_subset_of_frontier_saturation_OCL hφ.isEmbedding.continuous
     hsub hsat hx's hx'.1 hxs
 

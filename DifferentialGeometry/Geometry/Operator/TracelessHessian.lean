@@ -21,12 +21,12 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
-open DifferentialGeometry.RicciFlow.Pullback
-  (cartan_formula_for_lie_deriv_metric deTurck_evalForm_chain_hasDerivWithinAt)
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.LieDerivative (lieDerivMetric lieDerivMetric_smul_vectorField)
+open DifferentialGeometry.Geometry.Metric.LieDerivative (cartan_formula_for_lie_deriv_metric)
+open DifferentialGeometry.Geometry.Metric.Pullback.Evaluation (deTurck_evalForm_chain_hasDerivWithinAt)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Coordinates
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -39,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 def tracelessHessAt (g : SmoothRiemannianMetric I M)
-    (f : C^∞⟮I, M; ℝ⟯) (x : M) : Tensor0SSpace (E := E) (H := H) (I := I) (M := M) 2 x :=
+    (f : C^∞⟮I, M; ℝ⟯) (x : M) : TensorField.Tensor0SSpace (E := E) (H := H) (I := I) (M := M) 2 x :=
   hessTensorAt g f x - (ΔG g f x / 2) • metricTensor0S g x
 
 omit [T2Space M] [CompactSpace M] in
@@ -74,7 +74,7 @@ omit [CompactSpace M] in
 theorem tracelessHess_normSq_continuous [NeZero (Module.finrank ℝ E)]
     (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) :
-    Continuous (fun x : M => normSq0S (I := I) g x 2 (tracelessHessAt g f x)) := by
+    Continuous (fun x : M => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (tracelessHessAt g f x)) := by
   have hΔ : Continuous (fun x : M => ΔG (I := I) g f x) := (Δ_g_contMDiff g f).continuous
   exact ((continuous_normSq_hessTensor hdim g f).sub ((hΔ.pow 2).div_const 2)).congr
     fun x => (surfaceEntropy_traceFree_hessian_norm g hdim f x).symm
@@ -82,15 +82,15 @@ theorem tracelessHess_normSq_continuous [NeZero (Module.finrank ℝ E)]
 omit [CompactSpace M] in
 theorem tracelessHessAt_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c)
     (ψ : M ≃ₘ⟮I, I⟯ M) (u : C^∞⟮I, M; ℝ⟯) (x : M) (v : Fin 2 → TangentSpace I x) :
-    tracelessHessAt (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) (u.comp ψ.toContMDiffMap)
+    tracelessHessAt (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) (u.comp ψ.toContMDiffMap)
         x v = tracelessHessAt g u (ψ x) (fun j => mfderiv I I ψ x (v j)) := by
   have hv : v = vec2 (v 0) (v 1) := by funext j; fin_cases j <;> rfl
   have hw : (fun j => mfderiv I I ψ x (v j)) =
       vec2 (mfderiv I I ψ x (v 0)) (mfderiv I I ψ x (v 1)) := by
     funext j; fin_cases j <;> rfl
   rw [hw, hv, tracelessHessAt_vec2, tracelessHessAt_vec2, laplacian_pullback_scale,
-    ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, hessFun_pullbackCross,
-    Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, hessFun_scaleMetric]
+    ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, hessFun_pullbackCross,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, hessFun_scaleMetric]
   simp only [vec2, ↓reduceIte, show ¬((1 : Fin 2) = 0) from by decide]
   field_simp
 

@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -27,7 +27,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance harnackLimitTopologyDefs : TopologicalSpace F.M := F.topology
 local instance harnackLimitChartedDefs : ChartedSpace H F.M := F.charted
@@ -43,7 +43,7 @@ structure KLim (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop
   carrier_eq : D.carrier = Set.Iic 0
   regular_eq : D.regular = Set.Iio 0
   connected : ConnectedSpace F.M
-  complete : ∀ t ∈ D.carrier, MetricComplete (I := I) (F.atTime (I := I) t)
+  complete : ∀ t ∈ D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime (I := I) t)
   nonnegativeCurvatureOperator :
     ∀ t ∈ D.carrier, PointedFlowNonnegativeCurvatureOperator (I := I) F t
   noncollapsed : PointedFlowNoncollapsedAllScales (I := I) F kappa
@@ -51,7 +51,7 @@ structure KLim (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop
   traceHarnack : ∀ t ∈ D.carrier, ∀ (x : F.M) (V : TangentSpace I x),
     0 ≤ derivWithin (fun s : ℝ => F.S.scalar s x) D.carrier t +
       2 * (F.S.metric t).inner x
-        (gradientAt (I := I) (flowG (I := I) F.S) t (F.S.scalar t) x) V +
+        (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) F.S) t (F.S.scalar t) x) V +
       2 * metricRicci (I := I) (M := F.M) (F.S.metric t) x (vec2 V V)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

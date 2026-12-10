@@ -15,7 +15,7 @@ open Convexity.StdSimplex (coordinateSet coordinateHomeomorph)
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 def simplexCoordinateULiftHomeomorph (n : ℕ) :
     SimplexCategory.toTop.{u}.obj ⦋n⦌ ≃ₜ ULift.{u} (coordinateSet ℝ (Fin (n + 1))) :=
@@ -142,7 +142,7 @@ theorem nativeAttachment_isPushout :
   · simp
 
 theorem isClosedEmbedding_toTop_attachment : IsClosedEmbedding (_root_.SSet.toTop.map b) :=
-  DifferentialGeometry.TopCat.Pushout.isClosedEmbedding_inr (nativeAttachment_isPushout h)
+  DifferentialGeometry.TopCat.isClosedEmbedding_inr (nativeAttachment_isPushout h)
     DifferentialGeometry.Simplex.Attachment.isClosedEmbedding_boundaryι
 
 theorem realizedCell_mapsTo_range :
@@ -162,22 +162,22 @@ def realizedCellRelativeChainMap :
 
 theorem nativeSimplexRelativeChainIso_cellMap :
     (nativeSimplexRelativeChainIso R n).hom ≫
-        DifferentialGeometry.Simplex.Attachment.cellRelativeChainMap R (nativeAttachment_isPushout h) =
+        DifferentialGeometry.Simplex.cellRelativeChainMap R (nativeAttachment_isPushout h) =
       realizedCellRelativeChainMap R h := by
   change DifferentialGeometry.Homology.relativeChainMap R
       (TopCat.isoOfHomeo (nativeSimplexHomeomorph n)).hom
       (fun x hx ↦ (nativeSimplexHomeomorph_mem_boundary n x).mp hx) ≫
         DifferentialGeometry.Homology.relativeChainMap R (nativeCellMap r)
-          (DifferentialGeometry.Simplex.Attachment.mapsTo_boundary_range_inr (nativeAttachment_isPushout h)) =
+          (DifferentialGeometry.Simplex.mapsTo_boundary_range_inr (nativeAttachment_isPushout h)) =
     DifferentialGeometry.Homology.relativeChainMap R (_root_.SSet.toTop.map r) (realizedCell_mapsTo_range h)
   erw [← DifferentialGeometry.Homology.relativeChainMap_comp]
   exact DifferentialGeometry.Homology.relativeChainMap_congr R _ _ (nativeSimplexHomeomorph_nativeCellMap r)
 
 theorem quasiIso_realizedCellRelativeChainMap : QuasiIso (realizedCellRelativeChainMap R h) := by
   rw [← nativeSimplexRelativeChainIso_cellMap]
-  have : QuasiIso (DifferentialGeometry.Simplex.Attachment.cellRelativeChainMap R
+  have : QuasiIso (DifferentialGeometry.Simplex.cellRelativeChainMap R
       (nativeAttachment_isPushout h)) :=
-    DifferentialGeometry.Simplex.Attachment.quasiIso_cellRelativeChainMap R (nativeAttachment_isPushout h)
+    DifferentialGeometry.Simplex.quasiIso_cellRelativeChainMap R (nativeAttachment_isPushout h)
   exact quasiIso_comp _ _
 
 @[reassoc (attr := simp)]
@@ -191,4 +191,4 @@ theorem relativeProjection_realizedCellRelativeChainMap :
           (Set.range (_root_.SSet.toTop.map b)) R :=
   DifferentialGeometry.Homology.relativeProjection_chainMap R _ _
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

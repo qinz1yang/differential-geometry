@@ -134,13 +134,13 @@ private theorem exists_nonzero_alternating_three :
 theorem cylinderTangentFraming_antipodal
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (v : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
-    cylinderTangentFraming (cylinderAntipodalDiffeomorph x)
+    cylinderTangentFraming (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x)
       (mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
-        cylinderAntipodalDiffeomorph x v) = -cylinderTangentFraming x v := by
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x v) = -cylinderTangentFraming x v := by
   change cylinderTangentFraming
-    ((sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)).prodCongr
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)).prodCongr
       (Diffeomorph.refl 𝓘(Real, Real) Real ∞) x)
-    (mfderiv _ _ ((sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)).prodCongr
+    (mfderiv _ _ ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)).prodCongr
       (Diffeomorph.refl 𝓘(Real, Real) Real ∞)) x v) = _
   rw [cylinderTangentFraming_prodCongr]
   change -(dIncl (n := 2) x.1 v.1 + (show Real from mfderiv 𝓘(Real, Real) 𝓘(Real, Real) id x.2 v.2) • (x.1 : _)) = _
@@ -150,14 +150,14 @@ theorem cylinderTangentFraming_antipodal
 theorem cylinderTangentFraming_diagonal
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (v : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
-    cylinderTangentFraming (cylinderDiagonalDiffeomorph x)
+    cylinderTangentFraming (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph x)
       (mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
-        cylinderDiagonalDiffeomorph x v) =
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph x v) =
       -dIncl (n := 2) x.1 v.1 + v.2 • (x.1 : EuclideanSpace Real (Fin 3)) := by
   change cylinderTangentFraming
-    ((sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)).prodCongr
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)).prodCongr
       (ContinuousLinearEquiv.neg Real).toDiffeomorph x)
-    (mfderiv _ _ ((sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)).prodCongr
+    (mfderiv _ _ ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg Real)).prodCongr
       (ContinuousLinearEquiv.neg Real).toDiffeomorph) x v) = _
   rw [cylinderTangentFraming_prodCongr]
   change -(dIncl (n := 2) x.1 v.1 +
@@ -174,9 +174,9 @@ theorem cylinderTangentFraming_diagonal
 theorem cylinderTangentFraming_diagonal_reflection
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (v : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
-    cylinderTangentFraming (cylinderDiagonalDiffeomorph x)
+    cylinderTangentFraming (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph x)
       (mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
-        cylinderDiagonalDiffeomorph x v) =
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph x v) =
       (Real ∙ (x.1 : EuclideanSpace Real (Fin 3))).reflection (cylinderTangentFraming x v) := by
   rw [cylinderTangentFraming_diagonal, cylinderTangentFraming_apply, map_add, map_smul]
   have hh : dIncl (n := 2) x.1 v.1 ∈ (Real ∙ (x.1 : EuclideanSpace Real (Fin 3)))ᗮ := by
@@ -189,9 +189,9 @@ theorem cylinderDifferentialForm_antipodal
     (α : EuclideanSpace Real (Fin 3) [⋀^Fin 3]→L[Real] Real)
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (v : Fin 3 → TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
-    cylinderDifferentialForm α (cylinderAntipodalDiffeomorph x)
+    cylinderDifferentialForm α (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x)
       (fun i => mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
-        cylinderAntipodalDiffeomorph x (v i)) = -cylinderDifferentialForm α x v := by
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x (v i)) = -cylinderDifferentialForm α x v := by
   simp only [cylinderDifferentialForm_apply, cylinderTangentFraming_antipodal]
   simpa [show (-1 : Real) ^ 3 = -1 by norm_num, add_comm] using
     α.map_smul_univ (fun _ => (-1 : Real))
@@ -201,9 +201,9 @@ theorem cylinderDifferentialForm_diagonal
     (α : EuclideanSpace Real (Fin 3) [⋀^Fin 3]→L[Real] Real)
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (v : Fin 3 → TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
-    cylinderDifferentialForm α (cylinderDiagonalDiffeomorph x)
+    cylinderDifferentialForm α (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph x)
       (fun i => mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
-        cylinderDiagonalDiffeomorph x (v i)) = cylinderDifferentialForm α x v := by
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph x (v i)) = cylinderDifferentialForm α x v := by
   simp only [cylinderDifferentialForm_apply, cylinderTangentFraming_diagonal_reflection]
   have hx : (x.1 : EuclideanSpace Real (Fin 3)) ≠ 0 :=
     norm_ne_zero_iff.mp (by rw [mem_sphere_zero_iff_norm.mp x.1.2]; norm_num)
@@ -280,10 +280,10 @@ private theorem cylinderFormCoefficient_ne_zero
 private theorem cylinderFormCoefficient_antipodal
     (α : Ambient [⋀^Fin 3]→L[Real] Real) (hα : α ≠ 0) (β : CylinderTopForm)
     (hinv : ∀ (x : Cylinder) (v : Fin 3 → TangentSpace CylinderModel x),
-      β (cylinderAntipodalDiffeomorph x)
-        (fun i => mfderiv CylinderModel CylinderModel cylinderAntipodalDiffeomorph x (v i)) = β x v)
+      β (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x)
+        (fun i => mfderiv CylinderModel CylinderModel DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x (v i)) = β x v)
     (x : Cylinder) :
-    cylinderFormCoefficient α β (cylinderAntipodalDiffeomorph x) =
+    cylinderFormCoefficient α β (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x) =
       -cylinderFormCoefficient α β x := by
   let b := (EuclideanSpace.basisFun (Fin 3) Real).toBasis
   have hb : α b ≠ 0 := by
@@ -295,19 +295,19 @@ private theorem cylinderFormCoefficient_antipodal
   let v : Fin 3 → TangentSpace CylinderModel x :=
     fun i => (cylinderTangentFraming x).symm (b i)
   have h := hinv x v
-  rw [cylinder_top_form_eq_coefficient_smul α hα β (cylinderAntipodalDiffeomorph x),
+  rw [cylinder_top_form_eq_coefficient_smul α hα β (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x),
     cylinder_top_form_eq_coefficient_smul α hα β x,
     ContinuousAlternatingMap.smul_apply, ContinuousAlternatingMap.smul_apply,
     cylinderDifferentialForm_antipodal] at h
   have hv : cylinderDifferentialForm α x v = α b := by
     simp only [cylinderDifferentialForm_apply, v, ContinuousLinearEquiv.apply_symm_apply]
   rw [hv] at h
-  change cylinderFormCoefficient α β (cylinderAntipodalDiffeomorph x) * -(α b) =
+  change cylinderFormCoefficient α β (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x) * -(α b) =
     cylinderFormCoefficient α β x * α b at h
   apply mul_right_cancel₀ hb
   calc
-    cylinderFormCoefficient α β (cylinderAntipodalDiffeomorph x) * α b =
-        -(cylinderFormCoefficient α β (cylinderAntipodalDiffeomorph x) * -(α b)) := by ring
+    cylinderFormCoefficient α β (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x) * α b =
+        -(cylinderFormCoefficient α β (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x) * -(α b)) := by ring
     _ = -(cylinderFormCoefficient α β x * α b) := congrArg Neg.neg h
     _ = -cylinderFormCoefficient α β x * α b := by ring
 
@@ -316,8 +316,8 @@ private theorem not_exists_cylinder_antipodal_invariant_nonvanishing_top_form :
         (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) 3,
       (∀ x, β x ≠ 0) ∧
         ∀ (x : Cylinder) (v : Fin 3 → TangentSpace CylinderModel x),
-          β (cylinderAntipodalDiffeomorph x)
-            (fun i => mfderiv CylinderModel CylinderModel cylinderAntipodalDiffeomorph x (v i)) =
+          β (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x)
+            (fun i => mfderiv CylinderModel CylinderModel DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x (v i)) =
               β x v := by
   rintro ⟨β, hβ, hinv⟩
   obtain ⟨α, hα⟩ := exists_nonzero_alternating_three
@@ -326,15 +326,15 @@ private theorem not_exists_cylinder_antipodal_invariant_nonvanishing_top_form :
       (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 1)
   let x : Cylinder := (⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩, 0)
   exact ne_neg_of_continuous_ne_zero (cylinderFormCoefficient_continuous α β)
-    (cylinderFormCoefficient_ne_zero α hα β hβ) x (cylinderAntipodalDiffeomorph x)
+    (cylinderFormCoefficient_ne_zero α hα β hβ) x (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph x)
       (cylinderFormCoefficient_antipodal α hα β hinv x)
 
 theorem not_exists_nonvanishing_cylinderAntipodalQuotient_top_form :
-    ¬ ∃ β : DifferentialForm ((𝓡 2).prod 𝓘(Real, Real)) CylinderAntipodalQuotient 3,
+    ¬ ∃ β : DifferentialForm ((𝓡 2).prod 𝓘(Real, Real)) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient 3,
       ∀ x, β x ≠ 0 := by
   rintro ⟨β, hβ⟩
-  let q := cylinderAntipodalQuotientMap
-  have hq := cylinderAntipodalQuotientMap_isLocalDiffeomorph
+  let q := DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+  have hq := DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph
   let η := DifferentialForm.pullback q hq.contMDiff β
   apply not_exists_cylinder_antipodal_invariant_nonvanishing_top_form
   refine ⟨η, ?_, ?_⟩
@@ -342,14 +342,14 @@ theorem not_exists_nonvanishing_cylinderAntipodalQuotient_top_form :
     exact DifferentialForm.pullback_ne_zero β q hq.contMDiff x (hβ _)
       (hq.mfderivToContinuousLinearEquiv (by simp) x).surjective
   · intro x v
-    have hcomp : q ∘ (cylinderAntipodalDiffeomorph : Cylinder → Cylinder) = q := by
+    have hcomp : q ∘ (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph : Cylinder → Cylinder) = q := by
       funext y
-      exact cylinderAntipodalQuotientMap_eq_iff.mpr (Or.inr rfl)
+      exact DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_eq_iff.mpr (Or.inr rfl)
     have hp := DifferentialForm.pullback_comp
-      (cylinderAntipodalDiffeomorph : Cylinder → Cylinder) cylinderAntipodalDiffeomorph.contMDiff
+      (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph : Cylinder → Cylinder) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.contMDiff
       q hq.contMDiff β
     have heq : DifferentialForm.pullback
-        (cylinderAntipodalDiffeomorph : Cylinder → Cylinder) cylinderAntipodalDiffeomorph.contMDiff η = η := by
+        (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph : Cylinder → Cylinder) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph.contMDiff η = η := by
       simpa only [hcomp] using hp.symm
     have hv := congrArg (fun η : DifferentialForm CylinderModel Cylinder 3 => η x v) heq
     exact hv
@@ -369,37 +369,37 @@ theorem not_exists_nonvanishing_realProjectivePlane_prod_real_top_form :
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_cylinderDiagonalQuotient_top_form
     (α : EuclideanSpace Real (Fin 3) [⋀^Fin 3]→L[Real] Real) (hα : α ≠ 0) :
-    ∃ Ω : DifferentialForm ((𝓡 2).prod 𝓘(Real, Real)) CylinderDiagonalQuotient 3,
-      (∀ x, Ω x ≠ 0) ∧ DifferentialForm.pullback cylinderDiagonalQuotientMap
-        cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff Ω = cylinderDifferentialForm α := by
+    ∃ Ω : DifferentialForm ((𝓡 2).prod 𝓘(Real, Real)) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient 3,
+      (∀ x, Ω x ≠ 0) ∧ DifferentialForm.pullback DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+        DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff Ω = cylinderDifferentialForm α := by
   let β := cylinderDifferentialForm (n := 2) α
-  let q := cylinderDiagonalQuotientMap
-  have hq := cylinderDiagonalQuotientMap_isLocalDiffeomorph
-  have hs := cylinderDiagonalQuotientMap_surjective
+  let q := DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+  have hq := DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+  have hs := DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective
   have hβ : ∀ x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real,
-      ∀ h : cylinderDiagonalQuotientMap x = cylinderDiagonalQuotientMap y,
+      ∀ h : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap y,
         h ▸ (β x).compContinuousLinearMap
           (hq.mfderivToContinuousLinearEquiv (by simp) x).symm.toContinuousLinearMap =
         (β y).compContinuousLinearMap
           (hq.mfderivToContinuousLinearEquiv (by simp) y).symm.toContinuousLinearMap := by
     intro x y hxy
-    rcases cylinderDiagonalQuotientMap_eq_iff.mp hxy with h | h
+    rcases DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mp hxy with h | h
     · subst x
       cases hxy
       rfl
     · subst x
-      have hcomp : q ∘ (cylinderDiagonalDiffeomorph : _ → _) = q := by
+      have hcomp : q ∘ (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph : _ → _) = q := by
         funext z
-        exact cylinderDiagonalQuotientMap_eq_iff.mpr (Or.inr rfl)
+        exact DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff.mpr (Or.inr rfl)
       exact DifferentialForm.comp_inverse_mfderiv_eq_of_fiber_preserving β hq
-        cylinderDiagonalDiffeomorph hcomp (cylinderDifferentialForm_diagonal α) y
+        DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph hcomp (cylinderDifferentialForm_diagonal α) y
   refine ⟨DifferentialForm.descend β hq hs hβ, ?_, ?_⟩
   · exact DifferentialForm.descend_ne_zero β hq hs hβ (cylinderDifferentialForm_ne_zero α hα)
   · exact DifferentialForm.descend_pullback β hq hs hβ
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_nonvanishing_cylinderDiagonalQuotient_top_form :
-    ∃ Ω : DifferentialForm ((𝓡 2).prod 𝓘(Real, Real)) CylinderDiagonalQuotient 3,
+    ∃ Ω : DifferentialForm ((𝓡 2).prod 𝓘(Real, Real)) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient 3,
       ∀ x, Ω x ≠ 0 := by
   obtain ⟨α, hα⟩ := exists_nonzero_alternating_three
   obtain ⟨Ω, hΩ, _⟩ := exists_cylinderDiagonalQuotient_top_form α hα

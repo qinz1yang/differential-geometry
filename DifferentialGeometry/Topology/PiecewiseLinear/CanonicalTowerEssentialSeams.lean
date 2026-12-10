@@ -18,7 +18,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem not_boundsDiskIn_of_carriesFundamentalGroupOnto {S G : Set E3}
     (hS : IsCombinatorialSolidTorus S) (hG : G.Nonempty)
-    (hgen : CarriesFundamentalGroupOnto G S) : ¬ boundsDiskIn G (frontier S) := by
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G S) : ¬ boundsDiskIn G (frontier S) := by
   rintro ⟨D, r, hr, hD, hrG⟩
   have hGD : G ⊆ D := by
     rw [hrG, ← hr.image_eq]
@@ -30,12 +30,12 @@ private theorem exists_carrying_trace_circle {ι : Type*} [Finite ι]
     {S R K₀ K₁ : Set E3} {C : ι → Set E3}
     (hS : IsCombinatorialSolidTorus S) (hR : IsClosed R)
     (hK₀ : K₀.Nonempty) (h₀ : K₀ ⊆ frontier S ∩ R)
-    (hgen₀ : CarriesFundamentalGroupOnto K₀ S)
+    (hgen₀ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K₀ S)
     (hK₁ : IsPLSphere 1 K₁) (h₁ : K₁ ⊆ frontier S)
-    (hgen₁ : CarriesFundamentalGroupOnto K₁ S) (hdis : Disjoint R K₁)
+    (hgen₁ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K₁ S) (hdis : Disjoint R K₁)
     (hC : ∀ k, IsPLSphere 1 (C k)) (hCd : Pairwise fun k l => Disjoint (C k) (C l))
     (hcover : frontier S ∩ frontier R = ⋃ k, C k) :
-    ∃ k, ¬ boundsDiskIn (C k) (frontier S) ∧ CarriesFundamentalGroupOnto (C k) S := by
+    ∃ k, ¬ boundsDiskIn (C k) (frontier S) ∧ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (C k) S := by
   have hΘ := hS.isPLTorus_frontier
   have hTS : frontier S ⊆ S := hS.isPolyhedron.isClosed.frontier_subset
   have hKsep : IsPreconnected (frontier S \ K₁) := by
@@ -75,7 +75,7 @@ private theorem exists_carrying_trace_circle {ι : Type*} [Finite ι]
 theorem IsCanonicalTower.exists_essential_seam_lower
     (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
     ∃ G ∈ traceCircles (d.T'' (i - 1)) (d.T'' i), ¬ boundsDiskIn G (d.T'' i) ∧
-      CarriesFundamentalGroupOnto G (d.S'' i) := by
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G (d.S'' i) := by
   obtain ⟨Klo, Khi, hlo, hhi, hlosub, hhisub, -, hlogen, hhigen⟩ :=
     IsCanonicalTower.exists_disjoint_polygon_carriers d hconfig hapart i
   obtain ⟨ι, _hι, G, hG, hGdis, hcover⟩ := (hconfig (i - 1)).polygons 0
@@ -107,7 +107,7 @@ theorem IsCanonicalTower.exists_essential_seam_lower
 theorem IsCanonicalTower.exists_essential_seam_upper
     (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
     ∃ G ∈ traceCircles (d.T'' i) (d.T'' (i + 1)), ¬ boundsDiskIn G (d.T'' i) ∧
-      CarriesFundamentalGroupOnto G (d.S'' i) := by
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G (d.S'' i) := by
   obtain ⟨Klo, Khi, hlo, hhi, hlosub, hhisub, -, hlogen, hhigen⟩ :=
     IsCanonicalTower.exists_disjoint_polygon_carriers d hconfig hapart i
   obtain ⟨ι, _hι, G, hG, hGdis, hcover⟩ := (hconfig i).polygons 0
@@ -142,8 +142,8 @@ theorem IsCanonicalTower.exists_essential_oddPiece_seams
       Ghi ∈ traceCircles (canonicalOddPiece d.S'' d.T'' i) (d.T'' (2 * (i + 1))) ∧
       ¬ boundsDiskIn Glo (d.T'' (2 * i + 1)) ∧
       ¬ boundsDiskIn Ghi (d.T'' (2 * i + 1)) ∧ Disjoint Glo Ghi ∧
-      CarriesFundamentalGroupOnto Glo (d.S'' (2 * i + 1)) ∧
-      CarriesFundamentalGroupOnto Ghi (d.S'' (2 * i + 1)) := by
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Glo (d.S'' (2 * i + 1)) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Ghi (d.S'' (2 * i + 1)) := by
   obtain ⟨Glo, hlo, hloe, hlogen⟩ :=
     IsCanonicalTower.exists_essential_seam_lower d hconfig hapart (2 * i + 1)
   obtain ⟨Ghi, hhi, hhie, hhigen⟩ :=

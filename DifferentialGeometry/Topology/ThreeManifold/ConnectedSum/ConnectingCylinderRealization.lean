@@ -418,7 +418,7 @@ private theorem isLocalDiffeomorphAt_outerLeft_of_not_mem_boundary
     exact hH ⟨c.toBallChart.interiorToPunctured y, hy⟩
   have hcomp : IsLocalDiffeomorphAt (𝓡 3) J ∞
       (H ∘ interiorLeft c.toBallChart d.toBallChart a.val) u :=
-    DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq heq
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq
       ((DifferentialGeometry.isLocalDiffeomorph_subtype_val c.toBallChart.interior u).comp
         J P hf)
   have hlocal := DifferentialGeometry.isLocalDiffeomorphAt_of_comp
@@ -448,7 +448,7 @@ private theorem isLocalDiffeomorphAt_outerRight_of_not_mem_boundary
     exact hH ⟨d.toBallChart.interiorToPunctured y, hy⟩
   have hcomp : IsLocalDiffeomorphAt (𝓡 3) J ∞
       (H ∘ interiorRight c.toBallChart d.toBallChart a.val) u :=
-    DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq heq
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq
       ((DifferentialGeometry.isLocalDiffeomorph_subtype_val d.toBallChart.interior u).comp
         J P hf)
   have hlocal := DifferentialGeometry.isLocalDiffeomorphAt_of_comp
@@ -592,7 +592,7 @@ private theorem isLocalDiffeomorphAt_cylinder_of_germs
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val connectingCylinderDomain p).comp I P
       (T.isLocalDiffeomorphAt _ _ ∞ (hTs ⟨mem_univ _,q.2.property⟩))
   have hcomp : IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (H ∘ connectingCylinderOpen c d a) p :=
-    DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (connectingCylinderOpen_local_equation c d a H f₀ f₁ T hT hL hR hzero hone q) hloc
   have hh := DifferentialGeometry.isLocalDiffeomorphAt_of_comp hcomp
     (isLocalDiffeomorph_connectingCylinderOpen c d a p)

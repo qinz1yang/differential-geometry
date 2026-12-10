@@ -39,6 +39,8 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Group.Quotient
 import all Mathlib.Topology.Neighborhoods
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
+
 public section
 
 noncomputable section
@@ -46,7 +48,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -114,7 +116,7 @@ theorem product_solution_iff [T2Space M] [I.Boundaryless]
 omit [CompleteSpace E] in
 theorem product_solution_lift [T2Space M] [I.Boundaryless]
     (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda : ℝ) (hlambda : 0 < lambda) (c : CurveMap (M × Surgery.Topology.Circle)) {s u : ℝ}
+    (lambda : ℝ) (hlambda : 0 < lambda) (c : CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) {s u : ℝ}
     (hsu : s < u)
     (J : Set ℝ) (hJ : J = Ico s u ∨ J = Icc s u)
     (hc : letI := A.charts
@@ -126,8 +128,8 @@ theorem product_solution_lift [T2Space M] [I.Boundaryless]
   classical
   let := A.charts
   let := A.smoothManifold
-  set f : ℝ × ℝ → Surgery.Topology.Circle :=
-    fun p => (c (p.1 : Surgery.Topology.Circle) p.2).2 with hf
+  set f : ℝ × ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle :=
+    fun p => (c (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) p.2).2 with hf
   have hconvJ : Convex ℝ J := by
     rcases hJ with rfl | rfl
     · exact convex_Ico s u
@@ -138,13 +140,13 @@ theorem product_solution_lift [T2Space M] [I.Boundaryless]
     · exact ⟨s, left_mem_Icc.mpr hsu.le⟩
   have hper : ∀ p : ℝ × ℝ, f (p.1 + 1, p.2) = f p := by
     intro p
-    have h1 : ((p.1 + 1 : ℝ) : Surgery.Topology.Circle) = (p.1 : Surgery.Topology.Circle) := by
+    have h1 : ((p.1 + 1 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
       rw [AddCircle.coe_add, AddCircle.coe_period, add_zero]
     simp only [f]
     rw [h1]
   have hloc : ∀ q ∈ (univ : Set ℝ) ×ˢ J, ∃ φ : ℝ × ℝ → ℝ,
       ContDiffWithinAt ℝ ∞ φ ((univ : Set ℝ) ×ˢ J) q ∧
-      (fun p => (φ p : Surgery.Topology.Circle)) =ᶠ[𝓝[(univ : Set ℝ) ×ˢ J] q] f := by
+      (fun p => (φ p : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =ᶠ[𝓝[(univ : Set ℝ) ×ˢ J] q] f := by
     intro q hq
     have hfcont : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ f
         ((univ : Set ℝ) ×ˢ J) q := by
@@ -157,14 +159,14 @@ theorem product_solution_lift [T2Space M] [I.Boundaryless]
     DifferentialGeometry.Topology.exists_contDiffOn_addCircle_lift_of_periodic
       hconvJ hneJ f hper hloc
   have hdclean : ∀ x : ℝ,
-      (((d : ℝ) * (⌊x⌋ : ℝ) : ℝ) : Surgery.Topology.Circle) = 0 := by
+      (((d : ℝ) * (⌊x⌋ : ℝ) : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = 0 := by
     intro x
     have hcast : (d : ℝ) * (⌊x⌋ : ℝ) = ((d * ⌊x⌋ : ℤ) : ℝ) := by push_cast; ring
     rw [hcast, ← zsmul_one (d * ⌊x⌋), AddCircle.coe_zsmul (p := (1 : ℝ)) (x := (1 : ℝ)),
       AddCircle.coe_period, smul_zero]
   let yfun : ℝ → ℝ → ℝ :=
     fun x t => if t ∈ J then y (x, t) else (d : ℝ) * (⌊x⌋ : ℝ)
-  let map : CurveMap (M × Surgery.Topology.Circle) :=
+  let map : CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
     fun z t => if t ∈ J then c z t else ((c 0 0).1, 0)
   have hyfun_on : ∀ x t, t ∈ J → yfun x t = y (x, t) := by
     intro x t ht
@@ -183,12 +185,12 @@ theorem product_solution_lift [T2Space M] [I.Boundaryless]
     change (if t ∈ J then c z t else ((c 0 0).1, 0)) = ((c 0 0).1, 0)
     rw [ite_eq_right ht]
   have hlift_eq : ∀ x t,
-      (yfun x t : Surgery.Topology.Circle) = (map (x : Surgery.Topology.Circle) t).2 := by
+      (yfun x t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).2 := by
     intro x t
     by_cases ht : t ∈ J
-    · rw [hyfun_on x t ht, hmap_eq (x : Surgery.Topology.Circle) t ht]
+    · rw [hyfun_on x t ht, hmap_eq (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t ht]
       exact hy_lift (x, t) ⟨trivial, ht⟩
-    · rw [hyfun_off x t ht, hmap_off (x : Surgery.Topology.Circle) t ht]
+    · rw [hyfun_off x t ht, hmap_off (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t ht]
       exact hdclean x
   have hinc : ∀ x t, yfun (x + 1) t = yfun x t + d := by
     intro x t
@@ -204,13 +206,13 @@ theorem product_solution_lift [T2Space M] [I.Boundaryless]
   have hĉsm : ĉ.SmoothOn (I := I) J := by
     refine ⟨?_, ?_⟩
     · change ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => (map (p.1 : Surgery.Topology.Circle) p.2).1) (univ ×ˢ J)
+        (fun p : ℝ × ℝ => (map (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) p.2).1) (univ ×ˢ J)
       have h2 : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
           (fun p : ℝ × ℝ => (c.lift p.1 p.2).1) (univ ×ˢ J) :=
         (contMDiff_fst_quotientProductAtlas (I := I) (M := M) A).comp_contMDiffOn hc.smooth
       refine h2.congr (fun p hp => ?_)
-      change ((if p.2 ∈ J then c (p.1 : Surgery.Topology.Circle) p.2
-          else ((c 0 0).1, 0)) : M × Surgery.Topology.Circle).1 = (c.lift p.1 p.2).1
+      change ((if p.2 ∈ J then c (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) p.2
+          else ((c 0 0).1, 0)) : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle).1 = (c.lift p.1 p.2).1
       rw [ite_eq_left hp.2]
       rfl
     · change ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => yfun p.1 p.2) (univ ×ˢ J)
@@ -234,11 +236,11 @@ theorem product_solution_lift [T2Space M] [I.Boundaryless]
     exact hyfun_on p.1 p.2 hp.2
   have hm : ĉ.map.IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ))
       (fun t => quotientProductMetric A (g t) lambda hlambda) J :=
-    CurveMap.isSolutionOn_congr (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
+    CurveMap.isSolutionOn_congr (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       (fun x t ht => hmap_eq _ _ ht) hc
   have huniq : ∀ t ∈ J, UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
     fun _ ht => DifferentialGeometry.Topology.Manifold.uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
   exact ⟨ĉ, ĉ.isSolutionOn_of_map_isSolutionOn_of_coverSmoothLift A g lambda hlambda
     hyc hU huniq hm, hmap_eq⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

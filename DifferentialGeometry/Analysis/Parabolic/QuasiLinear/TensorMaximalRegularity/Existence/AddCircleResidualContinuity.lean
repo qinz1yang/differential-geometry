@@ -14,14 +14,14 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev
+open TimeSobolev
 
-attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
+attribute [local instance] TensorMaximalRegularity.Existence.LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 theorem principal_memLp
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (a : Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T)) :
+    (a : Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T)) :
     MemLp (fun t => AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a t))
       ∞ (timeMeasure T) :=
   AddCircle.memLp_parameterPrincipalOperatorHsPi g (Lp.memLp a)
@@ -29,7 +29,7 @@ theorem principal_memLp
 theorem drift_memLp
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (b : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
+    (b : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     MemLp (fun t => AddCircle.parameterDriftOperatorHsPi (ι := ι) g (b t))
       2 (timeMeasure T) := by
   with_reducible_and_instances
@@ -67,15 +67,15 @@ variable {ι : Type*} [Fintype ι]
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
 
-variable (A2 : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+variable (A2 : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
+    PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)))
 
 variable (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
 
 variable (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
 
-variable (A1 : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+variable (A1 : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
+    PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)))
 
 variable (hA1 : MemLp A1 2 (timeMeasure T))
 
@@ -87,8 +87,8 @@ end CircleResidualOperator
 private def parameterResidualL
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
-    (a : Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
-    (b : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (a : Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (b : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (C : ℝ≥0)
     (hC : ∀ᵐ t ∂timeMeasure T,
       ‖AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a t)‖ ≤ C) :=
@@ -132,7 +132,7 @@ private abbrev driftCoefficientConstant
 private theorem principal_ae_sub_norm_le
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (a a0 : Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T)) :
+    (a a0 : Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T)) :
     ∀ᵐ t ∂timeMeasure T,
       ‖AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a t) -
         AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a0 t)‖ ≤
@@ -178,7 +178,7 @@ private theorem lp_norm_sub_le_of_lipschitzWith
 private theorem drift_lp_sub_norm_le
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (b b0 : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
+    (b b0 : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ‖(drift_memLp (ι := ι) g b).toLp
         (fun t => AddCircle.parameterDriftOperatorHsPi (ι := ι) g (b t)) -
       (drift_memLp (ι := ι) g b0).toLp
@@ -194,9 +194,9 @@ variable {ι : Type*} [Fintype ι]
 
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
 
-variable (a a0 : Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+variable (a a0 : Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
 
-variable (b b0 : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+variable (b b0 : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
 
 variable (C C0 : ℝ≥0)
 
@@ -267,16 +267,16 @@ variable
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
 
 variable
-    (a : X → Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (a : X → Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
 
 variable
-    (a0 : Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
+    (a0 : Lp (Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
 
 variable
-    (b : X → timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (b : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
 
 variable
-    (b0 : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
+    (b0 : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
 
 variable
     (ha : Tendsto a l (𝓝 a0)) (hb : Tendsto b l (𝓝 b0))

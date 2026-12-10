@@ -29,7 +29,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem s8_of_smallVol (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+theorem s8_of_smallVol (ε C1 C2 : ℝ) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {pBase q : CutoffParameters},
       CollarWindowSupply.{u} pBase → ModelConstraintsSupply pBase εProf.{u} →
@@ -72,7 +72,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem budgetChoice_cofinal_capped (Cdist : ℝ≥0) (cMax Dstar εReserve : ℝ) (δ₀ : ℝ)
     (hδ₀ : 0 < δ₀) (j : ℕ) :
@@ -135,33 +135,33 @@ theorem tower_of_blockSteps_pred {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
            initial_history := hhist
            initial_radius_le := hrad }, rfl, fun n => (req_spec n (chain n)).2⟩
 
-theorem exists_initialControl (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ a₀ : ℝ, ∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+theorem exists_initialControl (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
+    ∃ a₀ : ℝ, ∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x := by
   obtain ⟨_εcap, _cBG, -, -, _Cdist, -, _constants, makeInitial⟩ :=
-    exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_closed_poles.{u}
-      (StandardCap.transitionEnd + 1) (by linarith)
+    History.PreparedSpatial.exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_closed_poles.{u}
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1) (by linarith)
   obtain ⟨a₀, -, hctrl, -⟩ := makeInitial P g
   exact ⟨a₀, hctrl⟩
 
-theorem enhanced_surgery_full_existence_of_gaps (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_gaps (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (εK : ClosedBirthConstants → ℝ) (hεK : ∀ Γ, 0 < εK Γ)
     (hpbase : ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), ∀ εReserve : ℝ, 0 < εReserve →
-      ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
+      ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
         ∀ j : ℕ, BlockStep pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve j)
     (hK : ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
       pB.modelAccuracy ≤ εK Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
       LocalKappaWideSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius)
     (hspine : ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -171,7 +171,7 @@ theorem enhanced_surgery_full_existence_of_gaps (P : OrientedThreeStage.{u}) (g 
           (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hP6b : ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -179,30 +179,30 @@ theorem enhanced_surgery_full_existence_of_gaps (P : OrientedThreeStage.{u}) (g 
       LargerBallCanonicalLateSupply F Γ.epsilon (max Γ.C1s Γ.Cbirth)
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))))
     (hlinkS10 : ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : CutoffRecords F q), F.tower = S.tower →
       (∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount)
         (j : Fin (S.observation n).history.eventCount), i.val = j.val →
         HEq (records n i).static ((S.observation n).records j).static) →
       LinkedWindowsSupply records)
     (hfine : ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
-      (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
+      (S : History.PreparedSpatialChain pB Γ P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
+      (W : ∀ n, History.PreparedSpatial.PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
         (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n)),
       ∀ k (i : Fin (S.state (k + 1)).native.eventCount) b,
         (((W k).fineRecords i).static b).hasLinkedCanonicalWindow)
     (hfull : ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      (S : History.PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
         q.neckRadius t = (chainDiagonal S).neckRadius t) →
       pB.modelAccuracy ≤ εK Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
       ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
         ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
             (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) x,
           W.capTubeHasNeckChart Γ.epsilon ∧
-          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
@@ -223,7 +223,7 @@ theorem enhanced_surgery_full_existence_of_gaps (P : OrientedThreeStage.{u}) (g 
   have hP3 : CollarWindowSupply.{u} pB := ⟨hcollar, hradB⟩
   have hprof : ModelConstraintsSupply pB εProf.{u} := by
     refine ⟨haccProf, hordB, ?_⟩
-    have hte := StandardCap.transitionEnd_pos
+    have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     unfold capWindowRadius at hradB
     linarith
   obtain ⟨X₀, hX₀, hhist, hrad₀⟩ := exists_inv_base Cdist 1 (capWindowRadius + 1) _
@@ -236,7 +236,7 @@ theorem enhanced_surgery_full_existence_of_gaps (P : OrientedThreeStage.{u}) (g 
       exact ⟨req, h1, h2, h3⟩) hstep X₀ hX₀ hhist hrad₀
   obtain ⟨a₀, hctrl⟩ := exists_initialControl P g
   have hS : ∀ n, (T.toChain.state n).DistanceData Cdist := fun n => (T.inv n).distance
-  obtain ⟨W⟩ : Nonempty (∀ m, PreparedSpatialStepRetention (T.toChain.state m)
+  obtain ⟨W⟩ : Nonempty (∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (T.toChain.state m)
       (T.toChain.state (m + 1)) (T.toChain.accuracy m) (1 / ((m : ℝ) + 2))
       (T.request m).epsCut (T.request m).Dcut (T.request m).mcut) :=
     ⟨fun m => Classical.choice (T.extension m).retention⟩

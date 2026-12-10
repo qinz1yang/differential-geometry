@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 theorem holonomyPow_one (σ : ℤˣ) : holonomyPow σ 1 = ((σ : ℤ) : ℝ) := by
   simp [holonomyPow]
@@ -221,4 +221,4 @@ theorem eq_of_mk_eq_of_mem_Ico {t h t' h' : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) (h
 
 end NormalLineBundle
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

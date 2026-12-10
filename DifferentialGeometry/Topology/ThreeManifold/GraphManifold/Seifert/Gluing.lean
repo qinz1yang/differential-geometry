@@ -21,7 +21,7 @@ open scoped Manifold ContDiff Topology ContinuousMap
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section OpenCover
 variable {X : Type u} [TopologicalSpace X] {T : Type v} [TopologicalSpace T]
@@ -383,7 +383,7 @@ theorem injective_rightRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) 
     (G.isOpen_rightRegion j) (G.leftRegion_union_rightRegion j) _ hi.1 hi.2
 
 section Closed
-variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier P))
+variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier P))
 
 theorem toTorusDecomposition_torusInPrime_eq (i : Fin T.pairing.count) :
     T.toTorusDecomposition.reconstructionAtlas.torusInPrime T.toTorusDecomposition.reconstruction
@@ -402,4 +402,4 @@ theorem injective_torusInPrime (i : Fin T.pairing.count) (h : T.IsSeparating i) 
 end Closed
 
 end TorusPresentation
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

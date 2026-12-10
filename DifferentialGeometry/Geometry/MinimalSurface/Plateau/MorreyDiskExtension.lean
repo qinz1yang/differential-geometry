@@ -10,7 +10,7 @@ public section
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set ContinuousMap Filter MeasureTheory
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology ComplexConjugate NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry

@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem historyCanonicalSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem historyCanonicalSupply_mono {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 C1' C2' : ℝ}
     (h : HistoryCanonicalSupply F ρ ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     HistoryCanonicalSupply F ρ ε C1' C2' := by
@@ -28,7 +28,7 @@ theorem historyCanonicalSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨W, hW⟩ := h n t x hx
   exact ⟨W.enlargeConstants h1 h2, hW.enlarge_constants h1 h2⟩
 
-theorem largerBallCanonicalLateSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem largerBallCanonicalLateSupply_mono {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 C1' C2' : ℝ}
     (h : LargerBallCanonicalLateSupply F ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     LargerBallCanonicalLateSupply F ε C1' C2' := by
@@ -38,7 +38,7 @@ theorem largerBallCanonicalLateSupply_mono {P : OrientedThreeStage.{u}} {g : P.M
   obtain ⟨W, hW⟩ := hS s hs p r hr hpc hvol y hy hK
   exact ⟨W.enlargeConstants h1 h2, hW.enlarge_constants h1 h2⟩
 
-theorem strongCanonicalSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_mono {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 C1' C2' : ℝ}
     (h : strongCanonicalSupply F ρ ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     strongCanonicalSupply F ρ ε C1' C2' := by
@@ -47,7 +47,7 @@ theorem strongCanonicalSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨W, hW, hn⟩ := hT s hs x hR
   refine ⟨W.enlargeConstants h1 h2, hW.enlarge_constants h1 h2, fun nk hnk => ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) h2
-    W.Q_pos.le = SpatialCanonicalAlternative.neck nk at hnk
+    W.Q_pos.le = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk at hnk
   cases halt : W.alternative with
   | neck data => exact hn data halt
   | cap data deep =>
@@ -60,7 +60,7 @@ theorem strongCanonicalSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [halt] at hnk
     cases hnk
 
-theorem sharedCanonicalSupplies_max {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem sharedCanonicalSupplies_max {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 C1s C2s : ℝ}
     (h4 : CanonicalConstantsSupply ε C1 C2) (h5 : HistoryCanonicalSupply F ρ ε C1 C2)
     (h15 : LargerBallCanonicalLateSupply F ε C1 C2)

@@ -20,7 +20,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -43,13 +43,13 @@ private local instance staticSurfaceLimitT2 : T2Space L.M := L.t2
 theorem staticScalarNormalized_limit_scalar_one
     (g : SmoothRiemannianMetric I M) (x : ℕ → M)
     (hQ : ∀ i, 0 < metricScalarAt (I := I) g (x i))
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
       (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))) L subseq)
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) :
     metricScalarAt (I := I) L.metric L.basepoint = 1 := by
-  apply pointedScalar_base_eq_of_metricCG_canonical_domains C hcanonical
+  apply Convergence.pointedScalar_base_eq_of_metricCG_canonical_domains C hcanonical
   intro k
   change metricScalarAt (I := I)
     (scaleMetric (Real.sqrt (metricScalarAt (I := I) g (x (subseq k))) ^ 2)
@@ -70,7 +70,7 @@ theorem false_of_static_surface_scalar_normalized_compactness
       atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)) *
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
-    (P : MetricCompactLimit (I := I)
+    (P : Convergence.MetricCompactLimit (I := I)
       (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))))
     (hcanonical : ∀ k, P.convergence.metrics.domain k =
@@ -87,7 +87,7 @@ theorem false_of_static_surface_scalar_normalized_compactness
   have hD : P.convergence.metrics.domain =
       CanonicalMetricCompactness.canonicalSourceData P.maps := funext hcanonical
   have hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) P.maps
+      Convergence.metricSourceConvergesOn (I := I) P.maps
         (CanonicalMetricCompactness.canonicalSourceData P.maps) K 2 := by
     intro K hK
     have h := P.convergence.metrics.converges K hK 2
@@ -139,8 +139,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -163,7 +163,7 @@ variable (g : SmoothRiemannianMetric I M)
       ∀ y : M,
         riemannianEDistOf (I := I) (scaleMetric (metricScalarAt (I := I) g q) hQ g)
           q y ≤ ENNReal.ofReal A →
-        curvDerivNorm (I := I) m (scaleMetric (metricScalarAt (I := I) g q) hQ g) y ≤ C)
+        CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (scaleMetric (metricScalarAt (I := I) g q) hQ g) y ≤ C)
 
 include hjets
 
@@ -174,11 +174,11 @@ theorem exists_staticScalarNormalized_metric_compactness
       metricScalarAt (I := I) g z ≤ 4 * metricScalarAt (I := I) g (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (metricScalarAt (I := I) g (x i)))
       atTop atTop)
-    (hinj : BaseInjBound (I := I)
+    (hinj : Bounds.BaseInjBound (I := I)
       (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i)))) :
-    ∃ P : MetricCompactLimit (I := I)
+    ∃ P : Convergence.MetricCompactLimit (I := I)
       (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))),
@@ -194,7 +194,7 @@ theorem exists_staticScalarNormalized_metric_compactness
   have hlocalJets : ∀ A : ℝ, 0 < A → ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop, ∀ y : M,
         riemannianEDistOf (I := I) (X.obj i).metric (x i) y ≤ ENNReal.ofReal A →
-        curvDerivNorm (I := I) m (X.obj i).metric y ≤ C := by
+        CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (X.obj i).metric y ≤ C := by
     intro A hA m
     obtain ⟨C, hC, hbound⟩ := hjets A hA m
     refine ⟨C, hC, ?_⟩
@@ -221,7 +221,7 @@ theorem static_surface_scalar_bddAbove_of_local_normalized_jets
     (kappa : ℝ) (hkappa : 0 < kappa)
     (hnc : ∀ (p : M) (rho : ℝ), 0 < rho →
       (∀ z ∈ riemannianBallOf (I := I) g p rho,
-        rho ^ 4 * Tensor0SBundle.normSq0S (I := I) g z 4
+        rho ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 4
           (metricRm04At (I := I) g z) ≤ 1) →
       ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf (I := I) g p rho)) :

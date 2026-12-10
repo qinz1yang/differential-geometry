@@ -26,9 +26,9 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-structure BadPointSelected (eps kappa : Real) (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+structure BadPointSelected (eps kappa : Real) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (T depth : Real) (xhat : M) (that : Real) (x : M) (t : Real) : Prop where
   bad : IsBadPoint.{u, uE, uH} (I := I) eps kappa S D x t
   scalar_pos : 0 < S.scalar t x
@@ -43,7 +43,7 @@ structure BadPointSelected (eps kappa : Real) (S : SolutionFamily (I := I) (M :=
       IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D y s
 
 theorem exists_isBadPoint_of_floor_weight
-    {S : SolutionFamily (I := I) (M := M)} {eps kappa T K depth : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {eps kappa T K depth : Real}
     (hdepth : 0 ≤ depth)
     (hK : ∀ (y : M) (s : Real), s ∈ Set.Icc (0 : Real) T → S.scalar s y ≤ K) :
     ∀ (n : ℕ) (y : M) (s : Real), ⌊K / S.scalar s y⌋₊ = n →
@@ -95,7 +95,7 @@ theorem exists_isBadPoint_of_floor_weight
     exact hex ⟨y', s', hs', hRy', hcon'⟩
 
 theorem exists_badPointSelected
-    {S : SolutionFamily (I := I) (M := M)} {eps kappa T K depth : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {eps kappa T K depth : Real}
     (hdepth : 0 ≤ depth)
     (hK : ∀ (y : M) (s : Real), s ∈ Set.Icc (0 : Real) T → S.scalar s y ≤ K)
     {xhat : M} {that : Real}
@@ -132,7 +132,7 @@ theorem exists_badPointSelected
       higher_curvature_good := hgood }⟩
 
 theorem window_subset_carrier_of_two_mul_scalar_le
-    {S : SolutionFamily (I := I) (M := M)} {eps T depth Q t : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {eps T depth Q t : Real}
     (heps : 0 < eps) (hQ : 2 / eps ≤ Q) (hratio : depth / Q ≤ 1 / 4)
     (ht : 1 / 2 ≤ t) (htT : t ≤ T)
     (hslab : Set.Icc (0 : Real) T ⊆ D.carrier)
@@ -184,8 +184,8 @@ variable {I : ModelWithCorners Real E H}
 theorem eventually_exists_badPointSelected
     {Mi : ℕ → Type u} [∀ i, TopologicalSpace (Mi i)] [∀ i, ChartedSpace H (Mi i)]
     [∀ i, IsManifold I ∞ (Mi i)] [∀ i, IsManifold I 1 (Mi i)]
-    {Di : ℕ → DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : ∀ i, SolutionFamily (I := I) (M := Mi i)}
+    {Di : ℕ → DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : ∀ i, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Mi i)}
     {eps kappa : Real} {T K : ℕ → Real}
     (hK : ∀ (i : ℕ) (y : Mi i) (s : Real),
       s ∈ Set.Icc (0 : Real) (T i) → (S i).scalar s y ≤ K i)

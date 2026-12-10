@@ -14,7 +14,7 @@ public section
 
 section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 open Set Metric _root_.Topology
 open Module
@@ -54,14 +54,14 @@ theorem convexHull_inter_of_affineIndependent_union
       (Finset.mem_union.mpr (Or.inl hy)))
   simpa only [Finset.coe_image, Finset.coe_inter, ← heq] using hconv.symm
 
-theorem inGeneralPositionOn.convexHull_inter (hw : inGeneralPositionOn u w)
+theorem _root_.DifferentialGeometry.Analysis.Convex.inGeneralPositionOn.convexHull_inter (hw : Analysis.Convex.inGeneralPositionOn u w)
     (hs : s ⊆ u) (ht : t ⊆ u) (hcard : (s ∪ t).card ≤ n + 1) :
     convexHull ℝ (w '' (s : Set ι)) ∩ convexHull ℝ (w '' (t : Set ι)) =
       convexHull ℝ (w '' ((s ∩ t : Finset ι) : Set ι)) :=
   convexHull_inter_of_affineIndependent_union (hw (s ∪ t) (Finset.union_subset hs ht) hcard)
 
 omit [DecidableEq ι] in
-theorem inGeneralPositionOn.affineSpan_eq_top (hw : inGeneralPositionOn u w)
+theorem _root_.DifferentialGeometry.Analysis.Convex.inGeneralPositionOn.affineSpan_eq_top (hw : Analysis.Convex.inGeneralPositionOn u w)
     (hs : s ⊆ u) (hcard : n + 1 ≤ s.card) : affineSpan ℝ (w '' (s : Set ι)) = ⊤ := by
   obtain ⟨r, hrs, hrcard⟩ := Finset.exists_subset_card_eq hcard
   have hr := hw r (hrs.trans hs) hrcard.le
@@ -81,8 +81,8 @@ theorem finrank_direction_affineSpan_add_one
   rw [direction_affineSpan, Set.image_eq_range]
   simpa using hw.finrank_vectorSpan_add_one
 
-theorem inGeneralPositionOn.finrank_affineSpan_inf_add_eq
-    (hw : inGeneralPositionOn u w) (hs : s ⊆ u) (ht : t ⊆ u)
+theorem _root_.DifferentialGeometry.Analysis.Convex.inGeneralPositionOn.finrank_affineSpan_inf_add_eq
+    (hw : Analysis.Convex.inGeneralPositionOn u w) (hs : s ⊆ u) (ht : t ⊆ u)
     (hscard : s.card ≤ n + 1) (htcard : t.card ≤ n + 1)
     (hlarge : n + 1 ≤ (s ∪ t).card)
     (hmeet : ((affineSpan ℝ (w '' (s : Set ι)) : Set (EuclideanSpace ℝ (Fin n))) ∩
@@ -114,8 +114,8 @@ theorem inGeneralPositionOn.finrank_affineSpan_inf_add_eq
   rw [AffineSubspace.direction_inf_of_mem hps hpt]
   omega
 
-theorem inGeneralPositionOn.exists_affineSubspace_convexHull_inter
-    (hw : inGeneralPositionOn u w) (hs : s ⊆ u) (ht : t ⊆ u)
+theorem _root_.DifferentialGeometry.Analysis.Convex.inGeneralPositionOn.exists_affineSubspace_convexHull_inter
+    (hw : Analysis.Convex.inGeneralPositionOn u w) (hs : s ⊆ u) (ht : t ⊆ u)
     (hscard : s.card ≤ n + 1) (htcard : t.card ≤ n + 1)
     (hlarge : n + 1 ≤ (s ∪ t).card)
     (hmeet : (convexHull ℝ (w '' (s : Set ι)) ∩
@@ -130,11 +130,11 @@ theorem inGeneralPositionOn.exists_affineSubspace_convexHull_inter
   exact ⟨affineSpan ℝ (w '' (s : Set ι)) ⊓ affineSpan ℝ (w '' (t : Set ι)), hsub,
     hw.finrank_affineSpan_inf_add_eq hs ht hscard htcard hlarge (hmeet.mono hsub)⟩
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 end
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 open Set _root_.Topology _root_.Geometry
 
@@ -202,7 +202,7 @@ theorem exists_generalPosition_interpolant {n : ℕ} (K : SimplicialComplex ℝ 
   let v : E → EuclideanSpace ℝ (Fin n) :=
     fun x => if hx : x ∈ K.space then g ⟨x, hx⟩ else 0
   have hv (x : K.space) : v x.1 = g x := dite_eq_left x.2
-  obtain ⟨w, hw, -, hgp⟩ := exists_generalPositionOn hV.toFinset v (fun _ => ε)
+  obtain ⟨w, hw, -, hgp⟩ := Analysis.Convex.exists_generalPositionOn hV.toFinset v (fun _ => ε)
     (fun _ _ => hε)
   refine ⟨w, ?_, ?_⟩
   · intro s hs hcard
@@ -225,7 +225,7 @@ theorem interpolateVertices_optimal_intersection {n : ℕ} (K : SimplicialComple
   classical
   dsimp only
   rw [interpolateVertices_image_face, interpolateVertices_image_face]
-  have hu : inGeneralPositionOn (s.1 ∪ t.1) w := by
+  have hu : Analysis.Convex.inGeneralPositionOn (s.1 ∪ t.1) w := by
     intro r hr hc
     apply hgp r _ hc
     intro v hv
@@ -251,4 +251,4 @@ theorem interpolateVertices_optimal_intersection {n : ℕ} (K : SimplicialComple
       rw [hz]
       omega
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation

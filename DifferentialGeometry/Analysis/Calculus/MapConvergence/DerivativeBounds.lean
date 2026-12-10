@@ -8,7 +8,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 open Filter
 
@@ -65,6 +65,6 @@ theorem MapCInfConvergenceOnCompacts.exists_iteratedFDeriv_bound
   exact ⟨fun p => max 0 (C p), (fun _ => le_max_left _ _),
     fun p k z hz => (hC p k z hz).trans (le_max_right _ _)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end

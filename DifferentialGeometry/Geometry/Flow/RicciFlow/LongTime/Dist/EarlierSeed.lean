@@ -12,8 +12,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -22,12 +20,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem earlier_seed_on_half_depth
-    {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
     (htime : 2 * r ^ 2 < (T : ℝ)) (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (hseed : hasSmallParabolicCurvature H T p r)
     (hvolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage T) T) p r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage T) T) p r)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvT : v ≤ T)
@@ -41,7 +39,7 @@ theorem earlier_seed_on_half_depth
       (a' : ℝ) = (v : ℝ) - R ^ 2 ∧
       hasSmallParabolicCurvature H v O R ∧
       ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * R ^ 3) ≤
-        ballVolume (H.stageMetric (H.activeStage v) v) O R ∧
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) O R ∧
       2 * R ^ 2 < (v : ℝ) ∧
       ∀ (u : Icc (0 : ℝ) H.horizon) (hau : a' ≤ u) (huv : u ≤ v),
         seedTrace'.point (H.activeStage u) (H.activeStage_mono hau) (H.activeStage_mono huv) =
@@ -50,7 +48,7 @@ theorem earlier_seed_on_half_depth
   intro O R
   have h : hasSmallParabolicCurvature H v O R ∧
       ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * R ^ 3) ≤
-        ballVolume (H.stageMetric (H.activeStage v) v) O R ∧ 2 * R ^ 2 < (v : ℝ) :=
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) O R ∧ 2 * R ^ 2 < (v : ℝ) :=
     hasSmallParabolicCurvature.earlier_seed_on_half_depth haT p r A htime hclock hseed hvolume seedTrace v hav hvT hv
   obtain ⟨hsmall, hvol, hR2⟩ := h
   have : 0 < r := hseed.1
@@ -72,7 +70,7 @@ theorem earlier_seed_on_half_depth
       (H.activeStage_mono hvT), rfl, hsmall, hvol, hR2, fun u hau huv => rfl⟩
 
 theorem earlier_seed_small_on_half_depth
-    {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r : ℝ)
     (htime : 2 * r ^ 2 < (T : ℝ)) (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (hseed : hasSmallParabolicCurvature H T p r)

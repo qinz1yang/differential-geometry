@@ -16,7 +16,7 @@ noncomputable section
 open Set Module Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "A1" => AddCircle (1 : ℝ)
@@ -94,7 +94,7 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
     (hkernel : ∀ γ : G, ell (γ.val 0) = 0 → ∀ x, γ.val x = x + γ.val 0)
     (c : Basis (Fin 2) ℝ ell.toLinearMap.ker)
     (hc : Submodule.span ℤ (range c) = ZLattice.comap ℝ
-      (Geometry.FlatSurface.affineTranslationModule G) ell.toLinearMap.ker.subtype) :
+      (Exponential.Flat.affineTranslationModule G) ell.toLinearMap.ker.subtype) :
     ∃ (F : Q.Carrier → Circle) (f : Torus → Q.Carrier),
       ContMDiff (𝓡 3) (𝓡 1) ∞ F ∧ (∀ z, Surjective (mfderiv (𝓡 3) (𝓡 1) F z)) ∧
       IsSmoothEmbedding torusModel (𝓡 3) ∞ f ∧ range f = F ⁻¹' {1} ∧
@@ -104,11 +104,11 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
   have hq : IsLocalDiffeomorph 𝓘(ℝ, K) torusModel ∞ q := planePeriod_local c
   have hqs : Surjective q := planePeriod_surjective c
   have hcoord (γ : G) (x : E3) : ell (γ.val x) = ell x + ell (γ.val 0) := by
-    rw [Geometry.FlatSurface.affineIsometry_apply, map_add, hlin]
+    rw [Exponential.Flat.affineIsometry_apply, map_add, hlin]
   have hr (v w : K) : p v.val = p w.val ↔ q v = q w := by
     rw [planePeriod_eq_iff, hc]
     change p v.val = p w.val ↔ (w.val - v.val) ∈
-      Geometry.FlatSurface.affineTranslationModule G
+      Exponential.Flat.affineTranslationModule G
     constructor
     · intro hvw
       obtain ⟨γ, hγ⟩ := (hrel _ _).mp hvw
@@ -177,7 +177,7 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
     ⟨Topology.Manifold.isImmersion_of_injective_mfderiv (by simp) hsm hd,
       (hsm.continuous.isClosedEmbedding hinj).isEmbedding⟩
   obtain ⟨F, hF, hFs, hFd, hFp⟩ :=
-    Geometry.FlatSurface.exists_circleSubmersion_of_affineDeckCoordinate (NoCuts.carrier Q) G p hp hs hrel
+    Exponential.Flat.exists_circleSubmersion_of_affineDeckCoordinate (Geometrization.carrier Q) G p hp hs hrel
       ell hel hlin hint
   refine ⟨F, f, hF, hFd, hemb, ?_, hFp⟩
   ext z
@@ -213,4 +213,4 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
     rw [hfq]
     exact (hrel _ _).mpr ⟨γ, hy⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

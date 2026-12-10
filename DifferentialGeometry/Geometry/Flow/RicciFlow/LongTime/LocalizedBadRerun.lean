@@ -20,17 +20,16 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
 theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 ηfine C1f C2f m : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
     (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ε / 2))
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
         ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -54,7 +53,7 @@ theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
             ENNReal.ofReal η)
     (hsel : ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y) :
     LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1f C2f
+      (fun t z => ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1f C2f
         z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
       (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
       (fun t z => if h : aSeed ≤ t ∧ t ≤ Tn then
@@ -69,21 +68,21 @@ theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
   have hP : H.stageAt (H.stageTime i.succ) = H.stage i.succ :=
     congrArg H.stage (H.activeStage_stageTime i.succ)
   obtain ⟨q, hq⟩ : ∃ q : (H.stage i.succ).Carrier, HEq y q :=
-    ⟨cast (congrArg OrientedThreeStage.Carrier hP) y, (cast_heq _ _).symm⟩
+    ⟨cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hP) y, (cast_heq _ _).symm⟩
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
+    (EventData.ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
   rcases Rc.postCover q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
   · exact (Rc.false_of_stage_cap hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
   obtain ⟨D⟩ := hfoot p' q hq hcross
-  have hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
+  have hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
       W.capTubeHasNeckChart ε := fun hW =>
-    hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
+    hsel ((EventData.ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
       (Or.inl (H.boundary_of_stageTime i.succ))).mpr
-        ((ObservedHistory.spatial_iff_heq hP hg hq).mpr hW))
-  have hfreq := MetricCutCapEvent.frequently_not_fineMargin D hle h1 h2 hnot
-  have hRy := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
+        ((EventData.ObservedHistory.spatial_iff_heq hP hg hq).mpr hW))
+  have hfreq := EventData.MetricCutCapEvent.frequently_not_fineMargin D hle h1 h2 hnot
+  have hRy := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.metricScalarAt_eq_of_heq hP hg hq
   intro δ hδ η hη
   have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.metric (D.v n)) p' /
       metricScalarAt (H.event i).outputMetric q - 1| < η := by
@@ -105,12 +104,12 @@ theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
   have hPt : H.stageAt t = H.stage i.castSucc :=
     congrArg H.stage (H.activeStage_eq_castSucc i t ht0 ht1)
   obtain ⟨z, hz⟩ : ∃ z : (H.stageAt t).Carrier, HEq z p' :=
-    ⟨cast (congrArg OrientedThreeStage.Carrier hPt).symm p', cast_heq _ _⟩
-  have hsc := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hPt (ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
+    ⟨cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hPt).symm p', cast_heq _ _⟩
+  have hsc := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.metricScalarAt_eq_of_heq hPt (EventData.ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
   have hav : aSeed ≤ t := Subtype.coe_le_coe.mp hn4.le
   have hσT : H.time i.succ ≤ (Tn : ℝ) := Subtype.coe_le_coe.mpr hsT
   have hvt : t ≤ Tn := Subtype.coe_le_coe.mp (ht1.le.trans hσT)
-  refine ⟨t, z, hn1, ht1, fun hW => hbad ((ObservedHistory.exists_witness_with_margins_slab_iff i ht0 ht1
+  refine ⟨t, z, hn1, ht1, fun hW => hbad ((EventData.ObservedHistory.exists_witness_with_margins_slab_iff i ht0 ht1
     hz).mp hW), ?_, ?_⟩
   · change |metricScalarAt (H.stageMetric (H.activeStage t) t) z / _ - 1| < η
     rw [hsc, hRy]
@@ -124,7 +123,7 @@ end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-theorem rerun_data_of_localized {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.rerun_data_of_localized {Kh : ℕ → EventData.ObservedHistory.{u}} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Bad : ∀ k (t : Icc (0 : ℝ) (Kh k).horizon), ((Kh k).stageAt t).Carrier → Prop}
     (Tn aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k)
     (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
@@ -249,7 +248,7 @@ theorem rerun_data_of_localized {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : �
       split_ifs at hc with hh
       · exact hc
       · exact absurd ⟨has' k, hsT' k⟩ hh
-    exact leftShift_rerun (haT (φ k)) (hsT (φ k)) (has (φ k)) hσσ (has' k)
+    exact EventData.ObservedHistory.leftShift_rerun (haT (φ k)) (hsT (φ k)) (has (φ k)) hσσ (has' k)
       (seedTrace (φ k)) (y (φ k)) (z k) (hRpos (φ k)) (hhalf k) (hLpos k).le
       (hfact k).2.2.2.2.1 hcen (hgood (φ k))
   · intro T hT

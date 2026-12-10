@@ -13,14 +13,14 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Algebra
 
@@ -344,7 +344,7 @@ theorem exists_ball_dist_chart_symm_le_finite {n : ℕ∞ω}
   have := (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hκpos.le (apply_nonneg _ _))).mp hfinal
   rwa [hv, map_sub_rev] at this
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 section
 
 set_option autoImplicit false
@@ -354,7 +354,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 section Packaging
 
@@ -378,8 +378,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -416,7 +416,7 @@ theorem exists_uniform_normal_partialDiffeomorph
     rw [hsrc'] at hv ⊢
     change g.inner x (t • v) (t • v) < ρ ^ 2
     have hsm' : g.inner x (t • v) (t • v) = t ^ 2 * g.inner x v v :=
-      DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g x t v
+      DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g x t v
     rw [hsm']
     have hnn := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x v
     have ht2 : t ^ 2 ≤ 1 := by nlinarith [ht.1, ht.2]
@@ -429,6 +429,6 @@ theorem exists_uniform_normal_partialDiffeomorph
     exact hexp' v hv
   exact ⟨e, hsrc', htgt, hexp', hdist, hball, h0, he0, hderiv⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 end
 end

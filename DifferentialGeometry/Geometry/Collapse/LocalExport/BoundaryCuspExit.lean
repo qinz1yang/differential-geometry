@@ -11,20 +11,18 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
-open DifferentialGeometry.Topology.HalfCollar
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -140,7 +138,7 @@ theorem exists_cuspExit {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∃ (Et : BoundaryTori W S.boundaryCollar.cusp.count) (cc : CuspCores W Et),
+    ∃ (Et : Geometrization.GraphPresentation.BoundaryTori W S.boundaryCollar.cusp.count) (cc : CuspCores W Et),
       (∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) ∧
       ∀ i, range (cc.piece i).map = C.toChain.cuspCore i ∧
         (range fun t => (cc.piece i).map (cc.product i (t, iccEnd true))) =
@@ -191,7 +189,7 @@ theorem exists_cuspExit {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
                 modelFace_cases := hFall }, ?_, fun i => ⟨hrange i, hend1 i, fun _ _ => rfl⟩⟩
   · rw [← S.boundaryCollar.cusp.covers]
     ext x
-    simp only [BoundaryTori.image, mem_iUnion]
+    simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion]
     constructor
     · rintro ⟨i, hx⟩
       rw [← hend0 i] at hx

@@ -10,9 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -20,9 +18,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private theorem segment_scalar_le_of_canonical_level
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric ThreeModel M) {ε C1 C2 a b Λ : ℝ}
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) {ε C1 C2 a b Λ : ℝ}
     {γ : ℝ → M} (hab : a ≤ b) (hΛ : 0 < Λ)
     (hγ : ContinuousOn γ (Icc a b))
     (hmin : ∀ v ∈ Icc a b, ∀ w ∈ Icc a b,
@@ -30,7 +28,7 @@ private theorem segment_scalar_le_of_canonical_level
     (hleft : metricScalarAt g (γ a) < Λ)
     (hright : Λ < metricScalarAt g (γ b))
     (hcan : ∀ v ∈ Icc a b, metricScalarAt g (γ v) = Λ →
-      Nonempty (Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 (γ v)))
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 (γ v)))
     (hlen : b - a < (Real.sqrt Λ)⁻¹) :
     metricScalarAt g (γ b) ≤ C2 * Λ := by
   refine DifferentialGeometry.Geometry.scalar_le_mul_of_minimizing_segment_level
@@ -45,7 +43,7 @@ private theorem segment_scalar_le_of_canonical_level
     exact (W.scalar_bounds y hdom).2.trans_eq (by rw [hRv])
 
 theorem scalar_limit_tendsto_atTop_of_timeCore_segments
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
@@ -55,7 +53,7 @@ theorem scalar_limit_tendsto_atTop_of_timeCore_segments
     (htime : ∀ n, 2 * r n ^ 2 < (t n : ℝ))
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (idx n)).toHistory
       (t n) (p n) (r n))
-    (hvol : ∀ n, ENNReal.ofReal (Awork⁻¹ * r n ^ 3) ≤ ballVolume
+    (hvol : ∀ n, ENNReal.ofReal (Awork⁻¹ * r n ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       ((F.tower.history (idx n)).toHistory.stageMetric
         ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (htlim : Tendsto (fun n => (t n : ℝ)) atTop atTop)
@@ -136,7 +134,7 @@ theorem scalar_limit_tendsto_atTop_of_timeCore_segments
     Icc_subset_Icc u.property.1 le_rfl
   have hcanNorm : ∀ v ∈ Icc (u : ℝ) (ell n),
       metricScalarAt (scaleMetric (Q n) (hQ n) (gm n)) (γ n v) = Λ →
-      Nonempty (Geometry.Neck.SpatialCanonicalWitness (scaleMetric (Q n) (hQ n) (gm n))
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (scaleMetric (Q n) (hQ n) (gm n))
         ε C1 C2 (γ n v)) := by
     intro v hv hlevel
     have hlevelRaw : metricScalarAt (gm n) (γ n v) = Λ * Q n := by

@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory Filter
 open scoped ENNReal BigOperators MeasureTheory
 
-namespace DifferentialGeometry.Integral
+namespace DifferentialGeometry.Analysis.Integration.Holder
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
 
@@ -316,6 +316,6 @@ theorem critical_sobolev_interpolation
   rw [← hnorm] at hholder
   exact hholder
 
-end DifferentialGeometry.Integral
+end DifferentialGeometry.Analysis.Integration.Holder
 
 end

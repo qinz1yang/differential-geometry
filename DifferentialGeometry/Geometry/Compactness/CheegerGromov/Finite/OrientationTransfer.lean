@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
 theorem orientation_map_mfderiv_eq_of_det_pos
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
@@ -98,12 +98,12 @@ theorem orientation_map_mfderiv_eq_of_det_pos
     rfl
   have s1 : Orientation.map (Fin n) B (oN.orientation (σ u)) =
       Orientation.map (Fin n) B (Orientation.map (Fin n) A oE) := by rw [hσ u hu]
-  have s2 := DifferentialGeometry.VectorBundle.map_orientation_trans_between A B oE
+  have s2 := DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between A B oE
   have s3 : Orientation.map (Fin n) (A.trans B) oE = Orientation.map (Fin n) (M.trans C) oE :=
     congrArg (fun e => Orientation.map (Fin n) e oE) hAB
-  have s4 := (DifferentialGeometry.VectorBundle.map_orientation_trans_between M C oE).symm
+  have s4 := (DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between M C oE).symm
   have s5 : Orientation.map (Fin n) C (Orientation.map (Fin n) M oE) =
       Orientation.map (Fin n) C oE := by rw [hMpos]
   exact s1.trans (s2.trans (s3.trans (s4.trans (s5.trans ((hd (c u) hcu).trans (key _ _ hdc))))))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

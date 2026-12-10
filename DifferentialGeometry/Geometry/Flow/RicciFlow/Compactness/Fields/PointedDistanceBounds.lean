@@ -13,10 +13,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 open _root_.Bundle Filter _root_.Manifold Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -24,24 +23,24 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+  {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
-  PointedFlowData.sigmaCompact PointedFlowData.t2
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Foundations.PointedFlowData.topology Foundations.PointedFlowData.charted Foundations.PointedFlowData.smooth
+  Foundations.PointedFlowData.sigmaCompact Foundations.PointedFlowData.t2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_eventually_edist_map_le_on_ball
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
     {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
-    (hG : tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
-      (fun t x ↦ Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x))
+    (hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
+      (fun t x ↦ Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (co.gInf t) x))
     (hK : IsCompact {x : P.M | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}) :
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x : P.M,
       riemannianEDistOf R P.basepoint x < ENNReal.ofReal r →
@@ -51,13 +50,13 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
   let : T3Space P.M := inferInstance
   let K : Set P.M := {x | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}
   obtain ⟨L, hL, hlimit⟩ :=
-    exists_metric_uniform_equivalent_on_compact
+    DifferentialGeometry.Geometry.Metric.Convergence.exists_metric_uniform_equivalent_on_compact
       co.gInf R isCompact_Icc hK hG
   obtain ⟨N₁, hN₁⟩ :=
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
       Φ R bf hsrc co hK hL hlimit
   have hevent := co.strictMono.tendsto_atTop.eventually
-    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
+    (DifferentialGeometry.RicciFlow.Compactness.Fields.eventually_gSeqExt_eq_pullback
       Φ R bf hsrc K hK)
   obtain ⟨N₂, hN₂⟩ := eventually_atTop.mp hevent
   have hLpos : 0 < 2 * L := by linarith
@@ -99,7 +98,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
       exact hy
     rw [← hmetric t y (hKU hyK)]
     exact (hN₁ k hk₁ t ht).2 y hyK v |>.2
-  have hlocal := DifferentialGeometry.PartialDiffeomorph.edist_map_le_mul_of_quad_le_on_closedEBall
+  have hlocal := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.edist_map_le_mul_of_quad_le_on_closedEBall
     (Φ.partialDiffeomorph (co.φ k)) (by exact_mod_cast le_top)
     (g := R) (h := g) (x := P.basepoint) (y := x) (rho := r) (C := 2 * L)
     (fun z v ↦ by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl)
@@ -122,27 +121,27 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
     _ ≤ ENNReal.ofReal (max 1 (Real.sqrt (2 * L) * r)) :=
       ENNReal.ofReal_le_ofReal (le_max_right _ _)
 
-theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball_of_metricFamilySmoothOn
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+theorem exists_eventually_edist_map_le_on_ball_of_metricFamilySmoothOn
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
     {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
-    (hG : MetricFamilySmoothOn X.D co.gInf) (hcarrier : Icc a b ⊆ X.D.carrier)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn X.D co.gInf) (hcarrier : Icc a b ⊆ X.D.carrier)
     (hK : IsCompact {x : P.M | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}) :
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x : P.M,
       riemannianEDistOf R P.basepoint x < ENNReal.ofReal r →
       riemannianEDistOf ((X.term (subseq (co.φ k))).S.metric t)
         (X.term (subseq (co.φ k))).basepoint (Φ.map (co.φ k) x) ≤ ENNReal.ofReal B :=
   co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc
-    (metricTensor_cont_restrict_of_metricFamilySmoothOn co.gInf hG hcarrier) hK
+    (DifferentialGeometry.Geometry.Metric.Family.metricTensor_cont_restrict_of_metricFamilySmoothOn co.gInf hG hcarrier) hK
 
-theorem FlowMetricConvergenceData.exists_eventually_edist_map_map_le_on_ball
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+theorem exists_eventually_edist_map_map_le_on_ball
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
     {a b r : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
-    (hG : tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
-      (fun t x ↦ Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x))
+    (hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
+      (fun t x ↦ Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (co.gInf t) x))
     (hK : IsCompact {x : P.M | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}) :
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x y : P.M,
       riemannianEDistOf R P.basepoint x < ENNReal.ofReal r →
@@ -171,18 +170,18 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_map_le_on_ball
     _ = ENNReal.ofReal (2 * B) := by
       rw [← ENNReal.ofReal_add hB.le hB.le, two_mul]
 
-attribute [local instance] PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_eventually_edist_map_le_on_compact
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace P.M]
-    (Φ : PointedCGHMaps (I := I) X P subseq)
+    (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     (bf : BumpFamily Φ) (hsrc : SourceIsSigmaCompact Φ)
     {a b : ℝ} (co : FlowMetricConvergenceData Φ R bf hsrc a b)
-    (hG : tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
-      (fun t x ↦ Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x))
+    (hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
+      (fun t x ↦ Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (co.gInf t) x))
     {K : Set P.M} (hK : IsCompact K) :
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x ∈ K,
       riemannianEDistOf ((X.term (subseq (co.φ k))).S.metric t)
@@ -192,7 +191,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
   let : RiemannianBundle (fun x : P.M ↦ TangentSpace I x) := ⟨R.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : P.M ↦ TangentSpace I x) :=
     ⟨R.inner, R.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
-  let : MetricSpace P.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I) (M := P.M)
+  let : MetricSpace P.M := DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I) (M := P.M)
   obtain ⟨r, hr⟩ := (Metric.isBounded_iff_subset_ball P.basepoint).mp hK.isBounded
   obtain ⟨B, hB, N, hN⟩ := co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc hG
     (hR.closedEBall_isCompact P.basepoint r)
@@ -208,6 +207,6 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
   rw [IsRiemannianManifold.out (I := I)] at hed
   exact hed
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 end

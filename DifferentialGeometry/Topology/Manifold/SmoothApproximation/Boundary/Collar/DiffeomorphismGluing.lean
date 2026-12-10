@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Function Filter
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 

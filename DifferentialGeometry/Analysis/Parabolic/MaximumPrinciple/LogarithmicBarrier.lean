@@ -16,7 +16,6 @@ public section
 noncomputable section
 
 open Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
@@ -29,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem cutoff_logarithmic_reaction_bound_at_time_and_space_min
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (X : ℝ → (x : M) → TangentSpace I x)
     (r q φ : ℝ → M → ℝ) (c : ℝ → ℝ)
     {t : ℝ} (ht : 0 < t) (x : M) (hx : I.IsInteriorPoint x)
@@ -55,7 +54,7 @@ theorem cutoff_logarithmic_reaction_bound_at_time_and_space_min
       (Real.log (φ t x * q t x) + c t + 1) * parabolicOperatorWithDrift (I := I) G t X q t x)
     (hφpar : parabolicOperatorWithDrift (I := I) G t X φ t x ≤ δ)
     (hφsq : (G.metric t).inner x
-      (gradientAt (I := I) G t (φ t) x) (gradientAt (I := I) G t (φ t) x) ≤ ε * φ t x) :
+      (Family.gradientAt (I := I) G t (φ t) x) (Family.gradientAt (I := I) G t (φ t) x) ≤ ε * φ t x) :
     κ * φ t x * q t x ≤ δ + 2 * ε + φ t x * derivWithin c (Icc 0 t) t := by
   let u : ℝ → M → ℝ := fun s y => φ s y * r s y
   let v : ℝ → M → ℝ := fun s y => φ s y * q s y
@@ -119,14 +118,14 @@ theorem cutoff_logarithmic_reaction_bound_at_time_and_space_min
     gradientFun_mul (G.metric t) hφspace.self_of_nhds hrspace.self_of_nhds,
     gradientFun_mul (G.metric t) hφspace.self_of_nhds hqspace.self_of_nhds] at hzero
   have hcross := congrArg (fun w => (G.metric t).inner x
-    (gradientAt (I := I) G t (φ t) x) w) hzero
+    (Family.gradientAt (I := I) G t (φ t) x) w) hzero
   simp only [map_sub, map_add, map_smul, map_zero, smul_eq_mul] at hcross
-  let D := (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
-    (gradientAt (I := I) G t (φ t) x)
-  let N := (G.metric t).inner x (gradientAt (I := I) G t (v t) x)
-    (gradientAt (I := I) G t (v t) x)
+  let D := (G.metric t).inner x (Family.gradientAt (I := I) G t (φ t) x)
+    (Family.gradientAt (I := I) G t (φ t) x)
+  let N := (G.metric t).inner x (Family.gradientAt (I := I) G t (v t) x)
+    (Family.gradientAt (I := I) G t (v t) x)
   have hN : 0 ≤ N := by
-    rcases eq_or_ne (gradientAt (I := I) G t (v t) x) 0 with hzero | hne
+    rcases eq_or_ne (Family.gradientAt (I := I) G t (v t) x) 0 with hzero | hne
     · dsimp only [N]
       rw [hzero]
       simp
@@ -139,11 +138,11 @@ theorem cutoff_logarithmic_reaction_bound_at_time_and_space_min
   have hε := mul_le_mul_of_nonneg_left hφsq (mul_pos (by norm_num : (0 : ℝ) < 2) hqpos).le
   have hbd : r t x = q t x * (b - 1) := by dsimp only [b, v]; linarith [hboundary]
   have hcross' : φ t x * (G.metric t).inner x
-      (gradientAt (I := I) G t (φ t) x) (gradientAt (I := I) G t (r t) x) -
+      (Family.gradientAt (I := I) G t (φ t) x) (Family.gradientAt (I := I) G t (r t) x) -
       b * φ t x * (G.metric t).inner x
-        (gradientAt (I := I) G t (φ t) x) (gradientAt (I := I) G t (q t) x) = q t x * D := by
+        (Family.gradientAt (I := I) G t (φ t) x) (Family.gradientAt (I := I) G t (q t) x) = q t x * D := by
     change φ t x * _ + r t x * D - b * (φ t x * _ + q t x * D) = 0 at hcross
-    simp only [gradientAt] at *
+    simp only [Family.gradientAt] at *
     rw [hbd] at hcross
     nlinarith only [hcross]
   have hcore : φ t x * q t x *

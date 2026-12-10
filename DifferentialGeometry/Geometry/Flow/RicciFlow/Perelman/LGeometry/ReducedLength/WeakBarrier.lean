@@ -21,9 +21,8 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -33,7 +32,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [PseudoMetricSpace M] [T2Space M] [SigmaCompactSpace M] in
 private theorem isOpen_germ_eq (f g : Real → M) :
@@ -141,10 +140,10 @@ private theorem normalized_action_parameter_comp (f : E →L[Real] Real) (c : Re
   simp
 
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_endpoint_action_branch_of_minimal
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (x : M) (η : ℝ → M) (hη : ContMDiff 𝓘(ℝ, ℝ) I 1 η) (hstart : η 0 = x)
@@ -209,7 +208,7 @@ theorem exists_endpoint_action_branch_of_minimal
     exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv_of_minimal
       (E := E) (I := I) S hS T x hb hbdom hminGamma ha0 hab
   let x0 : M := gamma a
-  let A0 : TangentSpace I x0 := lVelocity (I := I) gamma a
+  let A0 : TangentSpace I x0 := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma a
   have hstart : ∀ A ∈ V, alpha (A, a) = alpha (A0, a) := by
     intro A hAV
     rw [(hcurves A hAV).1, (hcurves A0 hA0V).1]
@@ -220,9 +219,9 @@ theorem exists_endpoint_action_branch_of_minimal
       covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s) := by
     intro A hAV s hs
     exact ((hcurves A hAV).2.2 s hs).2.2.2
   let Rdom : Set Real := lRegularizedDomain S D T x Z
@@ -240,10 +239,10 @@ theorem exists_endpoint_action_branch_of_minimal
         MDifferentiableAt 𝓘(Real, Real) I gamma r ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun q : Real ↦ lVelocity (I := I) gamma q) r) r ∧
+            (fun q : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma q) r) r ∧
         covDerivAlong (I := I) (S.metric (T - r ^ 2)) gamma
-            (fun q : Real ↦ lVelocity (I := I) gamma q) r =
-          lRegularizedAccel S T r (gamma r) (lVelocity (I := I) gamma r) := by
+            (fun q : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma q) r =
+          lRegularizedAccel S T r (gamma r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) := by
     intro r hr
     have hrdom : r ∈ lRegularizedDomain S D T x Z := by exact hr
     obtain ⟨L, hLopen, hLconn, h0L, hrL, hchosen⟩ :=
@@ -279,9 +278,9 @@ theorem exists_endpoint_action_branch_of_minimal
     exists_lRegularizedCurve_adaptedFrame (I := I) S hS T x hb hbdom
   let beta : Real → M := fun s ↦ alpha (A0, s)
   have hvelocity : ∀ s ∈ Icc (0 : Real) b,
-      lVelocity (I := I) beta s = lVelocity (I := I) gamma s := by
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s := by
     intro s hs
-    unfold lVelocity
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     change ((mfderiv 𝓘(Real, Real) I (fun r : Real ↦ alpha (A0, r)) s) 1) = _
     rw [(hcenter s hs).mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
     rfl
@@ -321,7 +320,7 @@ theorem exists_endpoint_action_branch_of_minimal
       intro r
       rfl
     have hcov :=
-      DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
         (I := I) (S.metric (T - s ^ 2)) (P i) (P0 i) heq hfield
     have hbase := heq.self_of_nhds
     change (covDerivAlong (I := I) (S.metric (T - s ^ 2))
@@ -341,8 +340,8 @@ theorem exists_endpoint_action_branch_of_minimal
     rw [show alpha (A0, b) = gamma b from
       (hcenter b ⟨hb.le, le_rfl⟩).self_of_nhds]
     exact hP0ON i j
-  let htime := Coordinates.isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective hVopen hA0V hKopen hbK halpha hinj
-  let hfixed := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+  let htime := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective hVopen hA0V hKopen hbK halpha hinj
+  let hfixed := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   let head : Real := lRegularizedAction S T gamma 0 a
   let joint : M × Real → Real := fun q ↦
     lRegularizedAction S T
@@ -494,7 +493,7 @@ theorem exists_endpoint_action_branch_of_minimal
     have hsliceRaw : (fun z : M ↦ (htime.localInverse (z, b)).1)
         =ᶠ[nhds (alpha (A0, b))] hfixed.localInverse := by
       exact
-        Coordinates.eventuallyEq_fst_localInverse_parameter_graph_slice hVopen hA0V hKopen hbK halpha hinj
+        DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.eventuallyEq_fst_localInverse_parameter_graph_slice hVopen hA0V hKopen hbK halpha hinj
     rw [hcenterB] at hsliceRaw
     exact hsliceRaw
   have hPhiFixed : (fun z : M ↦ Phi z tau) =ᶠ[nhds y]
@@ -525,7 +524,7 @@ theorem exists_endpoint_action_branch_of_minimal
       (fun z : M ↦ Phi z tau) y :=
     hPsiSmoothAt.congr_of_eventuallyEq hPhiFixed
   let velocity : TangentSpace I (alpha (A0, b)) :=
-    lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b
   let lag : Real := lRegularizedLagrangian S T (fun s : Real ↦ alpha (A0, s)) b
   let action : Real := lRegularizedAction S T gamma 0 b
   let d : Real := (lag - (S.metric (T - b ^ 2)).inner
@@ -631,8 +630,8 @@ theorem exists_endpoint_action_branch_of_minimal
     intro s hs
     have hs' : s ∈ Icc a b := by simpa only [uIcc_of_le hab.le] using hs
     have heq := hcenter s ⟨ha0.le.trans hs'.1, hs'.2⟩
-    have hvel : lVelocity (I := I) beta s =
-        lVelocity (I := I) gamma s := hvelocity s ⟨ha0.le.trans hs'.1, hs'.2⟩
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s := hvelocity s ⟨ha0.le.trans hs'.1, hs'.2⟩
     have hpt := heq.self_of_nhds
     have hptBeta : beta s = gamma s := by exact hpt
     unfold lHamSq
@@ -699,20 +698,20 @@ theorem exists_endpoint_action_branch_of_minimal
     have heq := hcenter b ⟨hb.le, le_rfl⟩
     have hptBeta : beta b = gamma b := by
       exact heq.self_of_nhds
-    have hvelEq : lVelocity (I := I) beta b =
-        lVelocity (I := I) gamma b := hvelocity b ⟨hb.le, le_rfl⟩
+    have hvelEq : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b := hvelocity b ⟨hb.le, le_rfl⟩
     unfold lag
     change lRegularizedLagrangian S T beta b = lRegularizedLagrangian S T gamma b
     dsimp only [lRegularizedLagrangian]
     rw [hptBeta]
-    rw [show lVelocity (I := I) beta b = lVelocity (I := I) gamma b from hvelEq]
+    rw [show DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b from hvelEq]
   have hvelEq : (S.metric (T - b ^ 2)).inner
       (alpha (A0, b)) velocity velocity =
       (S.metric (T - b ^ 2)).inner (gamma b)
-        (lVelocity (I := I) gamma b) (lVelocity (I := I) gamma b) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b) := by
     have heq := hcenter b ⟨hb.le, le_rfl⟩
-    have hv : lVelocity (I := I) beta b =
-        lVelocity (I := I) gamma b := hvelocity b ⟨hb.le, le_rfl⟩
+    have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b := hvelocity b ⟨hb.le, le_rfl⟩
     rw [show alpha (A0, b) = gamma b from heq.self_of_nhds]
     exact congrArg
       (fun v : TangentSpace I (gamma b) ↦
@@ -729,7 +728,7 @@ theorem exists_endpoint_action_branch_of_minimal
     have hbaseEq : alpha (A0, b) = gamma b :=
       (hcenter b ⟨hb.le, le_rfl⟩).self_of_nhds
     let speed : Real := (S.metric (T - b ^ 2)).inner (gamma b)
-      (lVelocity (I := I) gamma b) (lVelocity (I := I) gamma b)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b)
     have hspeed : (S.metric (T - b ^ 2)).inner
         (alpha (A0, b)) velocity velocity = speed := by
       exact hvelEq
@@ -809,10 +808,10 @@ theorem exists_endpoint_action_branch_of_minimal
   intro z hz rho hrho
   exact hsupport z hz.1.1 rho hrho
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_redWeak_sup [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma tau : Real)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (htau : 0 < tau) (htausigma : tau < sigma)
@@ -861,7 +860,7 @@ theorem exists_redWeak_sup [ConnectedSpace M]
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
     have hxy : Manifold.riemannianEDist I x y < (⊤ : ENNReal) :=
       lt_of_le_of_ne le_top
-        (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+        (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
           (I := I) x y)
     obtain ⟨path, hpath, _hlen⟩ :=
       Manifold.exists_path_isContMDiffWithSittingInstants_of_riemannianEDist_lt
@@ -929,10 +928,10 @@ theorem exists_redWeak_sup [ConnectedSpace M]
   exact div_le_div_of_nonneg_right hh (mul_pos (by norm_num) hsqrt).le
 
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_upper_support_of_free_endpoint_minimizers_on
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (V : Set ℝ) (hV : IsOpen V) (htauV : tau ∈ V)
     (hVsub : V ⊆ Ioo 0 sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -992,10 +991,10 @@ theorem exists_upper_support_of_free_endpoint_minimizers_on
   exact div_le_div_of_nonneg_right hle (mul_pos (by norm_num) hsqrt).le
 
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_upper_support_of_free_endpoint_minimizers
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M)
@@ -1024,10 +1023,10 @@ theorem exists_upper_support_of_free_endpoint_minimizers
     hη hstart hmin eps heps
 
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers_on
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (V : Set ℝ) (hV : IsOpen V) (htauV : tau ∈ V)
     (hVsub : V ⊆ Ioo 0 sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -1103,10 +1102,10 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers_on
     linarith
 
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M)
@@ -1149,12 +1148,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_time_upper_support_of_free_endpoint_minimizers_on
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (V : Set ℝ) (hV : IsOpen V) (htauV : tau ∈ V)
     (hVsub : V ⊆ Ioo 0 sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -1203,10 +1202,10 @@ theorem exists_time_upper_support_of_free_endpoint_minimizers_on
     convert hderiv.sub hdlin using 1
   · linarith
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_time_upper_support_of_free_endpoint_minimizers
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M)

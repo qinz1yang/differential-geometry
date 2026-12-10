@@ -14,7 +14,7 @@ open Set Filter Bundle Manifold InnerProductSpace
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
-open Riemannian.Geodesic Riemannian.AlongCurve Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -119,11 +119,11 @@ theorem chart_covDerivAlong_mfderiv_line [I.Boundaryless]
   have hβ : γ 0 ∈ (chartAt H a).source := by rw [hγ0]; exact hsrc z hz
   have hb : γ 0 ∈ (trivializationAt E (TangentSpace I) a).baseSet := by
     simpa only [TangentBundle.trivializationAt_baseSet] using hβ
-  have hcov := covDeriv_chartAt g γ V 0 a hγ hβ hVdiff
+  have hcov := Connection.ParallelTransport.Derivative.covDeriv_chartAt g γ V 0 a hγ hβ hVdiff
   change (trivializationAt E (TangentSpace I) a).continuousLinearMapAt ℝ (γ 0)
     (covDerivAlong g γ V 0) = _
   rw [← hcov, (trivializationAt E (TangentSpace I) a).continuousLinearMapAt_symmL (R := ℝ) hb,
-    chartCovDerivAlong_def, hderrep, hdercurve, hrep0, hcurve0]
+    Connection.ParallelTransport.chartCovDerivAlong_def, hderrep, hdercurve, hrep0, hcurve0]
 
 def planarCovDeriv (g : SmoothRiemannianMetric I M) (U : ℂ → M)
     (z v w : ℂ) : TangentSpace I (U z) := by

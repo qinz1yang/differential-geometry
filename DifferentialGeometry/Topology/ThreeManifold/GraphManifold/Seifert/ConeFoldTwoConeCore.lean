@@ -15,9 +15,8 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open ConeLayout
 
 def openTargetTwo : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im}
 
@@ -69,7 +68,7 @@ variable (hθ : 0 < σ.θ₂) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.c
 include hθ h₁ h₂ in
 theorem foldE₂_mem_openTarget {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpθ : σ.θ₁ * p = Real.pi)
     (hqθ : σ.θ₂ * q = Real.pi) {z : ℂ} (hz : z ∈ σ.triangle) (hint : ∀ i, 0 < σ.wallSide i z)
-    (hcore : ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre)) :
+    (hcore : Seifert.coreInner ^ 2 ≤ normSq (σ.fermiChart z - Seifert.coreCentre)) :
     σ.foldE₂ hθ p q z ∈ openTargetTwo := by
   obtain ⟨h3, -⟩ := σ.foldE₂_mem_target hθ h₁ h₂ hp hq hpθ hqθ hz
   refine ⟨h3, ?_⟩
@@ -111,7 +110,7 @@ theorem exists_foldCore₂ {p n : ℕ} (hp : 1 ≤ p) (hn : 1 ≤ n) (hpθ : σ.
     · exact hw1
     · exact hw2
   have hout_core : ∀ z : ℂ, 0 < z.im → 17 / 200 ≤ ‖σ.coreMap z‖ →
-      ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre) :=
+      Seifert.coreInner ^ 2 ≤ normSq (σ.fermiChart z - Seifert.coreCentre) :=
     fun z hz h => σ.inner_core_of_coreMap hz h
   have hann : ∀ w : ℂ, 87 / 1000 - 1 / 500 < ‖w - 0‖ → ‖w - 0‖ < 87 / 1000 + 1 / 500 →
       ‖w‖ < 1 ∧ σ.coreInv w ∈ σ.triangle ∧ (∀ i, 0 < σ.wallSide i (σ.coreInv w)) ∧
@@ -134,7 +133,7 @@ theorem exists_foldCore₂ {p n : ℕ} (hp : 1 ≤ p) (hn : 1 ≤ n) (hpθ : σ.
     have hcomp : ContDiffAt ℝ ∞ Ew w := hc.comp w hcw
     refine ⟨hcomp, ?_⟩
     change (fderiv ℝ (E ∘ σ.coreInv) w).det ≠ 0
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.det_fderiv_comp (hc.differentiableAt (by simp)) (hcw.differentiableAt (by simp))]
+    rw [DifferentialGeometry.Analysis.det_fderiv_comp (hc.differentiableAt (by simp)) (hcw.differentiableAt (by simp))]
     exact mul_ne_zero (hd hzv hzv2) (σ.det_fderiv_coreInv_pos hw1).ne'
   have hE : ContDiffOn ℝ ∞ Ew {w | 87 / 1000 - 1 / 500 < ‖w - 0‖ ∧ ‖w - 0‖ < 87 / 1000 + 1 / 500} :=
     fun w hw => (hgoodE w hw.1 hw.2).1.contDiffWithinAt
@@ -287,7 +286,7 @@ theorem exists_foldCore₂ {p n : ℕ} (hp : 1 ≤ p) (hn : 1 ≤ n) (hpθ : σ.
       exact hFQ v hv hvh
     have hc : ContDiffAt ℝ ∞ (Q ∘ σ.coreMap) w := hQs.contDiffAt.comp w (σ.contDiffAt_coreMap hw)
     refine ⟨hw, hc.congr_of_eventuallyEq hev, ?_⟩
-    rw [hev.fderiv_eq, DifferentialGeometry.Topology.ThreeManifold.Seifert.det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
+    rw [hev.fderiv_eq, DifferentialGeometry.Analysis.det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
       ((σ.contDiffAt_coreMap hw).differentiableAt (by simp))]
     exact mul_ne_zero (hQd _) (σ.det_fderiv_coreMap_pos hw).ne'
   refine ⟨F, hF1, ?_, ?_, ?_⟩
@@ -343,4 +342,4 @@ end Core
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

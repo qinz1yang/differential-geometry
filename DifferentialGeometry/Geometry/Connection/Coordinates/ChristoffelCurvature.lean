@@ -21,9 +21,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Connection.Coordinates
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,18 +34,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 section CoordinateChristoffelCurvature
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 
 def christoffelCoordAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (x₀ : M) (i j k : CoordinateIdx (𝕜 := Real) E) : Real :=
-  christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x₀)
+  Connection.christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x₀ i j k
 
 def christoffelCoordFun
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (x₀ : M) (i j k : CoordinateIdx (𝕜 := Real) E) (x : M) : Real :=
-  christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x₀)
+  Connection.christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k
 
 def christoffelCoordDerivAt
@@ -73,7 +73,7 @@ theorem christoffelCoordAt_congr
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x₀ → D σ x₀ = C σ x₀) :
     christoffelCoordAt (I := I) D x₀ i j k =
       christoffelCoordAt (I := I) C x₀ i j k := by
-  exact christoffelSymbolInFrame_congr D C _ _ x₀ i j k hDC
+  exact Connection.christoffelSymbolInFrame_congr D C _ _ x₀ i j k hDC
     (coordinateFrameAt_mdifferentiableAt (I := I) x₀ j)
 
 theorem christoffelCoordFun_eventuallyEq
@@ -85,7 +85,7 @@ theorem christoffelCoordFun_eventuallyEq
       christoffelCoordFun (I := I) C x₀ i j k := by
   filter_upwards [(coordinateFrameSet_open (I := I) x₀).mem_nhds
     (coordinateFrameAt_mem (I := I) x₀)] with y hy
-  exact christoffelSymbolInFrame_congr D C _ _ y i j k (fun σ => hDC σ y)
+  exact Connection.christoffelSymbolInFrame_congr D C _ _ y i j k (fun σ => hDC σ y)
     (((coordinateFrameAt_isLocalFrame_one (I := I) x₀).contMDiffAt
       (coordinateFrameSet_open (I := I) x₀) hy j).mdifferentiableAt one_ne_zero)
 
@@ -200,7 +200,7 @@ private theorem covariantDerivative_coordFrame_coeff
         mvfderiv (I := I) (z m) x₀ (frame i x₀) := by
     have hcoeff_frame (a : CoordinateIdx (𝕜 := Real) E) :
         hframe.coeff m x₀ (frame a x₀) = if a = m then 1 else 0 := by
-      rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_coeff_eq_toBasis_coord (I := I) x₀ (frame a x₀) m]
+      rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_coeff_eq_toBasis_coord (I := I) x₀ (frame a x₀) m]
       rw [show frame a x₀ = coordinateFrameAtToBasis (I := I) x₀ a by
         simp [frame]]
       change ((coordinateFrameAtToBasis (I := I) x₀).repr
@@ -301,13 +301,13 @@ private theorem coordinateFrame_coeff_contMDiffAt_of_contMDiffAt
 
 end CoordinateChristoffelCurvature
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Connection.Coordinates
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -326,7 +326,7 @@ theorem connectionRiemannCurvatureField_coordFrame_eq_christoffel
         (coordinateFrameAt (I := I) x₀ k)
         (coordinateFrameAt (I := I) x₀ j) x₀ =
       ∑ m : CoordinateIdx (𝕜 := Real) E,
-        christoffelCurvCoeffAt (I := I) cov x₀ i k j m •
+        Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ i k j m •
           coordinateFrameAt (I := I) x₀ m x₀ := by
   classical
   let frame := coordinateFrameAt (I := I) x₀
@@ -340,13 +340,13 @@ theorem connectionRiemannCurvatureField_coordFrame_eq_christoffel
         (fun p : M =>
           (⟨p, Vkj p⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
     simpa [Vkj, frame] using
-      coordinateFrame_covariantDeriv_contMDiffAt (I := I) cov hcov x₀ k j
+      Coordinates.coordinateFrame_covariantDeriv_contMDiffAt (I := I) cov hcov x₀ k j
   have hVij_smooth :
       ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
         (fun p : M =>
           (⟨p, Vij p⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
     simpa [Vij, frame] using
-      coordinateFrame_covariantDeriv_contMDiffAt (I := I) cov hcov x₀ i j
+      Coordinates.coordinateFrame_covariantDeriv_contMDiffAt (I := I) cov hcov x₀ i j
   have hVkj : MDiffAt (T% Vkj) x₀ :=
     hVkj_smooth.mdifferentiableAt (by simp)
   have hVij : MDiffAt (T% Vij) x₀ :=
@@ -354,18 +354,18 @@ theorem connectionRiemannCurvatureField_coordFrame_eq_christoffel
   have hcoeff_kj (a : CoordinateIdx (𝕜 := Real) E) :
       MDifferentiableAt I 𝓘(Real, Real)
         (fun p : M => hframe.coeff a p (Vkj p)) x₀ :=
-    (coordinateFrame_coeff_contMDiffAt_of_contMDiffAt (I := I) Vkj
+    (Coordinates.coordinateFrame_coeff_contMDiffAt_of_contMDiffAt (I := I) Vkj
       hVkj_smooth a).mdifferentiableAt (by simp)
   have hcoeff_ij (a : CoordinateIdx (𝕜 := Real) E) :
       MDifferentiableAt I 𝓘(Real, Real)
         (fun p : M => hframe.coeff a p (Vij p)) x₀ :=
-    (coordinateFrame_coeff_contMDiffAt_of_contMDiffAt (I := I) Vij
+    (Coordinates.coordinateFrame_coeff_contMDiffAt_of_contMDiffAt (I := I) Vij
       hVij_smooth a).mdifferentiableAt (by simp)
   have hcov_i (m : CoordinateIdx (𝕜 := Real) E) :=
-    covariantDerivative_coordFrame_coeff (I := I) cov x₀ Vkj i m hVkj
+    Coordinates.covariantDerivative_coordFrame_coeff (I := I) cov x₀ Vkj i m hVkj
       hcoeff_kj
   have hcov_k (m : CoordinateIdx (𝕜 := Real) E) :=
-    covariantDerivative_coordFrame_coeff (I := I) cov x₀ Vij k m hVij
+    Coordinates.covariantDerivative_coordFrame_coeff (I := I) cov x₀ Vij k m hVij
       hcoeff_ij
   have hbracket :
       (cov (frame j) x₀) (VectorField.mlieBracket I (frame i) (frame k) x₀) = 0 := by
@@ -378,7 +378,7 @@ theorem connectionRiemannCurvatureField_coordFrame_eq_christoffel
             DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField, Vkj, Vij,
               frame, hbracket]
     _ = ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x₀ i k j m • frame m x₀ := by
+          Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ i k j m • frame m x₀ := by
           have hx₀ : x₀ ∈ coordinateFrameSet (I := I) x₀ :=
             coordinateFrameAt_mem (I := I) x₀
           rw [show
@@ -394,19 +394,19 @@ theorem connectionRiemannCurvatureField_coordFrame_eq_christoffel
           refine Finset.sum_congr rfl fun m _ => ?_
           rw [map_sub]
           rw [hcov_i m, hcov_k m]
-          unfold christoffelCurvCoeffAt
-          unfold christoffelCoordDerivAt
-          unfold christoffelCoordFun
-          unfold christoffelSymbolInFrame
+          unfold Coordinates.christoffelCurvCoeffAt
+          unfold Coordinates.christoffelCoordDerivAt
+          unfold Coordinates.christoffelCoordFun
+          unfold Connection.christoffelSymbolInFrame
           congr 1
           have hVkj_coeff (a : CoordinateIdx (𝕜 := Real) E) :
               hframe.coeff a x₀ (Vkj x₀) =
-                christoffelCoordAt (I := I) cov x₀ k j a := by
-            simp [Vkj, christoffelCoordAt, frame]
+                Coordinates.christoffelCoordAt (I := I) cov x₀ k j a := by
+            simp [Vkj, Coordinates.christoffelCoordAt, frame]
           have hVij_coeff (a : CoordinateIdx (𝕜 := Real) E) :
               hframe.coeff a x₀ (Vij x₀) =
-                christoffelCoordAt (I := I) cov x₀ i j a := by
-            simp [Vij, christoffelCoordAt, frame]
+                Coordinates.christoffelCoordAt (I := I) cov x₀ i j a := by
+            simp [Vij, Coordinates.christoffelCoordAt, frame]
           simp_rw [hVkj_coeff, hVij_coeff]
           simp [Vkj, Vij]
           ring
@@ -418,10 +418,9 @@ namespace DifferentialGeometry.Geometry.Connection
 
 open Set Filter _root_.Bundle
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Topology _root_.Manifold ContDiff BigOperators
 
 section ChristoffelCoeff
@@ -461,7 +460,7 @@ theorem chartCoord_comp_differentiableWithinAt
     (i : Fin (Module.finrank ℝ E)) (hX : DifferentiableWithinAt ℝ X J t) :
     DifferentiableWithinAt ℝ (fun s => chartCoord (E := E) i (X s)) J t := by
   set L : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) with hLdef
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i) with hLdef
   have hLapply : ∀ v : E, L v = chartCoord (E := E) i v := by
     intro v
     rw [hLdef]
@@ -477,7 +476,7 @@ theorem hasDerivWithinAt_chartCoord_comp {P : ℝ → E} {P' : E} {J : Set ℝ} 
     (hP : HasDerivWithinAt P P' J t) (i : Fin (Module.finrank ℝ E)) :
     HasDerivWithinAt (fun r => chartCoord (E := E) i (P r)) (chartCoord (E := E) i P') J t := by
   set L : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) with hLdef
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i) with hLdef
   have hLapply : ∀ v : E, L v = chartCoord (E := E) i v := by
     intro v
     rw [hLdef]
@@ -489,28 +488,28 @@ theorem hasDerivWithinAt_chartCoord_comp {P : ℝ → E} {P' : E} {J : Set ℝ} 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coord_gamma_form
     [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x₀ : M) (s : Real) {x : M}
     (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame
+    Connection.christoffelSymbolInFrame
         (S.connection s) (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k =
       DifferentialGeometry.Geometry.Connection.leviCivitaChristoffelModelRHS
         (I := I) (S.metric s) x₀ i j k (extChartAt I x₀ x) := by
-  simpa [SolutionFamily.family, SolutionFamily.connection] using
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using
     (DifferentialGeometry.Geometry.Connection.leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
       (I := I) (g := S.metric s) x₀ hx i j k).symm
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem coord_gamma_mdiff
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x₀ : M) (s : Real) (x : M)
     (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I 𝓘(Real, Real)
       (fun y : M =>
-        christoffelSymbolInFrame
+        Connection.christoffelSymbolInFrame
           (S.connection s) (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀) y i j k) x := by
   let e := coordinateTrivializationAt (I := I) x₀
@@ -530,7 +529,7 @@ theorem coord_gamma_mdiff
   have hmdiff := hcont.mdifferentiableAt (by simp)
   have heq :
       (fun y : M =>
-        christoffelSymbolInFrame
+        Connection.christoffelSymbolInFrame
           (S.connection s) (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀) y i j k)
         =ᶠ[nhds x]
@@ -553,8 +552,8 @@ theorem coord_gamma_mdiff
       simpa [hframe, e, b, coordinateFrameAt] using
         (Bundle.Trivialization.localFrame_apply_of_mem_baseSet e b
           (i := r) hye)
-    simp only [christoffelSymbolInFrame, coordinateFrameAt,
-      SolutionFamily.connection, e, b]
+    simp only [Connection.christoffelSymbolInFrame, coordinateFrameAt,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, e, b]
     let V : (z : M) -> TangentSpace I z :=
       fun z =>
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
@@ -575,15 +574,15 @@ variable [I.Boundaryless]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [IsManifold I 1 M] in
 theorem contDiffWithinAt_chartChristoffelOnE_comp
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJreg : J ⊆ D.regular) (hJun : UniqueDiffOn ℝ J)
     {β : M} {Φ : ℝ × ℝ → E} {z : ℝ × ℝ} (hz : z ∈ (univ : Set ℝ) ×ˢ J)
     (hΦ : ContDiffWithinAt ℝ ∞ Φ ((univ : Set ℝ) ×ˢ J) z)
     (hΦint : Φ z ∈ interior (extChartAt I β).target)
     (i j k : Fin (Module.finrank ℝ E)) :
     ContDiffWithinAt ℝ ∞
-      (fun q : ℝ × ℝ => chartChristoffel (I := I) (g q.2) β i j k (Φ q))
+      (fun q : ℝ × ℝ => ChartBridge.Christoffel.chartChristoffel (I := I) (g q.2) β i j k (Φ q))
       ((univ : Set ℝ) ×ˢ J) z := by
   have hWc : ((univ : Set ℝ) ×ˢ J) ∈ 𝓝[((univ : Set ℝ) ×ˢ J)] z := self_mem_nhdsWithin
   set Uset : Set (ℝ × ℝ) := ((univ : Set ℝ) ×ˢ J) ∩ Φ ⁻¹' interior (extChartAt I β).target
@@ -592,9 +591,9 @@ theorem contDiffWithinAt_chartChristoffelOnE_comp
   have hV : Φ ⁻¹' (interior (extChartAt I β).target : Set E) ∈ 𝓝[((univ : Set ℝ) ×ˢ J)] z :=
     hcw.preimage_mem_nhdsWithin (isOpen_interior.mem_nhds hΦint)
   have hcont : ContDiffWithinAt ℝ ∞
-      (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2)
+      (fun p : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) β i j k p.2)
       (J ×ˢ interior (extChartAt I β).target) (z.2, Φ z) :=
-    (MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) (D := D)
+    (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) (D := D)
       (g_fam := g) hG hJreg hJun β i j k).contDiffWithinAt ⟨hz.2, hΦint⟩
   have hψ : ContDiffWithinAt ℝ ∞ (fun q : ℝ × ℝ => (q.2, Φ q)) Uset z :=
     (contDiffWithinAt_snd (𝕜 := ℝ) (s := Uset) (p := z) :
@@ -610,8 +609,8 @@ theorem contDiffWithinAt_chartChristoffelOnE_comp
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [IsManifold I 1 M] in
 theorem contDiffWithinAt_chartChristoffelContraction
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {J : Set ℝ} (hJreg : J ⊆ D.regular) (hJun : UniqueDiffOn ℝ J)
     {β : M} {P Q Φ : ℝ × ℝ → E} {z : ℝ × ℝ} (hz : z ∈ (univ : Set ℝ) ×ˢ J)
     (hP : ContDiffWithinAt ℝ ∞ P ((univ : Set ℝ) ×ˢ J) z)
@@ -624,39 +623,39 @@ theorem contDiffWithinAt_chartChristoffelContraction
   have hsum : ContDiffWithinAt ℝ ∞
       (fun q : ℝ × ℝ => ∑ k : Fin (Module.finrank ℝ E),
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) (g q.2) β i j k (Φ q) *
+          ChartBridge.Christoffel.chartChristoffel (I := I) (g q.2) β i j k (Φ q) *
             chartCoord (E := E) i (P q) * chartCoord (E := E) j (Q q)) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
       ((univ : Set ℝ) ×ˢ J) z := by
     refine ContDiffWithinAt.sum (s := Finset.univ) (fun k _ => ?_)
-    refine ContDiffWithinAt.smul_const ?_ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+    refine ContDiffWithinAt.smul_const ?_ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
     refine ContDiffWithinAt.sum (s := Finset.univ) (fun i _ => ?_)
     refine ContDiffWithinAt.sum (s := Finset.univ) (fun j _ => ?_)
     have hPi : ContDiffWithinAt ℝ ∞ (fun q : ℝ × ℝ => chartCoord (E := E) i (P q))
         ((univ : Set ℝ) ×ˢ J) z := by
       have h1 : ContDiffWithinAt ℝ ∞
           (fun q : ℝ × ℝ =>
-            DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E i (P q))
+            DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i (P q))
           ((univ : Set ℝ) ×ˢ J) z :=
         hP.continuousLinearMap_comp
-          (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E i)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i)
       refine h1.congr (fun q _ => ?_) ?_
-      · simp only [DifferentialGeometry.Tensor.Coordinates.chartCoordCLM_apply,
+      · simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply,
           chartCoord_def, Module.Basis.equivFun_apply]
-      · simp only [DifferentialGeometry.Tensor.Coordinates.chartCoordCLM_apply,
+      · simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply,
           chartCoord_def, Module.Basis.equivFun_apply]
     have hQj : ContDiffWithinAt ℝ ∞ (fun q : ℝ × ℝ => chartCoord (E := E) j (Q q))
         ((univ : Set ℝ) ×ˢ J) z := by
       have h1 : ContDiffWithinAt ℝ ∞
           (fun q : ℝ × ℝ =>
-            DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E j (Q q))
+            DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j (Q q))
           ((univ : Set ℝ) ×ˢ J) z :=
         hQ.continuousLinearMap_comp
-          (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E j)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j)
       refine h1.congr (fun q _ => ?_) ?_
-      · simp only [DifferentialGeometry.Tensor.Coordinates.chartCoordCLM_apply,
+      · simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply,
           chartCoord_def, Module.Basis.equivFun_apply]
-      · simp only [DifferentialGeometry.Tensor.Coordinates.chartCoordCLM_apply,
+      · simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply,
           chartCoord_def, Module.Basis.equivFun_apply]
     exact (((contDiffWithinAt_chartChristoffelOnE_comp (I := I) (D := D) (g := g) hG
       hJreg hJun hz hΦ hΦint i j k).mul

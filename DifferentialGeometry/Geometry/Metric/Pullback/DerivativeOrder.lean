@@ -49,7 +49,7 @@ theorem contDiffOn_pullback_christoffel {n s : ℕ∞ω} {K : ℕ}
         (by exact mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)
         (by exact mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)
     ContDiffOn ℝ ((K - 1 : ℕ) : ℕ∞ω)
-      (fun y => DifferentialGeometry.MetricKoszul.raisedKoszulOp (E := V)
+      (fun y => DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.raisedKoszulOp (E := V)
         (b y) (fderiv ℝ b y)) U := by
   exact DifferentialGeometry.Geometry.christoffel_contDiffOn (E := V) hU
     (g.contDiffOn_pullback_inner hKn hKs hU hf)
@@ -68,8 +68,8 @@ theorem contDiffOn_pullback_curvature {n s : ℕ∞ω} {K : ℕ}
         (by exact mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)
         (by exact mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)
     ContDiffOn ℝ ((K - 2 : ℕ) : ℕ∞ω)
-      (fun y => DifferentialGeometry.Analysis.coefficientRm04 b y X Y Z W) U := by
-  exact DifferentialGeometry.Analysis.coefficientRm04_contDiffOn hU
+      (fun y => DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y X Y Z W) U := by
+  exact DifferentialGeometry.Geometry.Metric.FiniteLedger.coefficientRm04_contDiffOn hU
     (g.contDiffOn_pullback_inner hKn hKs hU hf)
     (fun x hx => g.isCoercive_pullback_inner (himm x hx)) hK X Y Z W
 

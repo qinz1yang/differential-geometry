@@ -10,8 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff
 
 section CrossDiffeomorphism
@@ -26,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private theorem curvCovDeriv_pullbackMetricCross_apply
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) :
     ∀ (m : ℕ) (x : M) (v : Fin (m + 4) → TangentSpace I x),
-      curvCovDeriv (I := I) (M := M) (Diffeomorph.pullbackMetricCross g Phi) m x v =
+      curvCovDeriv (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) m x v =
         curvCovDeriv (I := J) (M := N) g m (Phi x)
           (fun i => mfderiv I J (Phi : M → N) x (v i)) := by
   intro m x v
@@ -37,17 +36,17 @@ private theorem normSq0S_pullbackMetricCross_eval
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (x : M) (s : ℕ)
     (basis : Module.Basis (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ (TangentSpace I x))
     (hON : ∀ i j,
-      (Diffeomorph.pullbackMetricCross g Phi).inner x (basis i) (basis j) =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi).inner x (basis i) (basis j) =
         if i = j then (1 : ℝ) else 0)
-    (Tpb : DifferentialGeometry.Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H)
+    (Tpb : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) s x)
-    (T : DifferentialGeometry.Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := F) (H := G)
+    (T : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := ℝ) (E := F) (H := G)
       (I := J) (M := N) s (Phi x))
     (hT : ∀ slots : Fin s → TangentSpace I x,
       Tpb slots = T (fun q : Fin s => mfderiv I J (Phi : M → N) x (slots q))) :
-    DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
-        (Diffeomorph.pullbackMetricCross g Phi) x s Tpb =
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := J) g (Phi x) s T := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x s Tpb =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := J) g (Phi x) s T := by
   classical
   let dPhi : TangentSpace I x ≃L[ℝ] TangentSpace J (Phi x) :=
     Diffeomorph.mfderivToContinuousLinearEquiv Phi (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
@@ -70,48 +69,48 @@ private theorem normSq0S_pullbackMetricCross_eval
       g.inner (Phi x) (basis' i) (basis' j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     have hsrc := hON i j
-    rw [Diffeomorph.pullbackMetricCross_inner] at hsrc
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at hsrc
     simpa [hbasis'_apply i, hbasis'_apply j] using hsrc
-  have hinv : DifferentialGeometry.Tensor0SBundle.MetricInverseInBasis (I := I)
-      (Diffeomorph.pullbackMetricCross g Phi) x basis
-      (DifferentialGeometry.Tensor0SBundle.identityInvMetric
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) (Diffeomorph.pullbackMetricCross g Phi) basis hON
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
+      (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) basis hON
     intro i j
-    simpa [DifferentialGeometry.Tensor0SBundle.identityInvMetric,
-      DifferentialGeometry.Tensor0SBundle.diagonalInvMetric] using h i j
-  have hinv' : DifferentialGeometry.Tensor0SBundle.MetricInverseInBasis (I := J) g (Phi x)
-      basis' (DifferentialGeometry.Tensor0SBundle.identityInvMetric
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
+  have hinv' : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := J) g (Phi x)
+      basis' (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := J) g basis' hON'
     intro i j
-    simpa [DifferentialGeometry.Tensor0SBundle.identityInvMetric,
-      DifferentialGeometry.Tensor0SBundle.diagonalInvMetric] using h i j
-  rw [DifferentialGeometry.Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I)
-      (Diffeomorph.pullbackMetricCross g Phi) x s basis hinv Tpb,
-    DifferentialGeometry.Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := J) g (Phi x) s
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x s basis hinv Tpb,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := J) g (Phi x) s
       basis' hinv' T]
   apply Finset.sum_congr rfl
   intro slots _
   congr 1
-  rw [DifferentialGeometry.Tensor0SBundle.component0S_apply,
-    DifferentialGeometry.Tensor0SBundle.component0S_apply, hT]
+  rw [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply,
+    DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, hT]
   exact congrArg T (funext fun q => (hbasis'_apply (slots q)).symm)
 
 theorem curvatureDerivativeNorm_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (m : ℕ) (x : M) :
-    curvDerivNorm (I := I) m (Diffeomorph.pullbackMetricCross g Phi) x =
+    curvDerivNorm (I := I) m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x =
       curvDerivNorm (I := J) m g (Phi x) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-    (Diffeomorph.pullbackMetricCross g Phi) x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x
   unfold curvDerivNorm curvDerivNormSq
   rw [normSq0S_pullbackMetricCross_eval (g := g) (Phi := Phi) (x := x) (s := m + 4)
     (basis := basis) hON
     (Tpb := curvCovDeriv (I := I) (M := M)
-      (Diffeomorph.pullbackMetricCross g Phi) m x)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) m x)
     (T := curvCovDeriv (I := J) (M := N) g m (Phi x))
     (fun slots => curvCovDeriv_pullbackMetricCross_apply g Phi m x slots)]
 

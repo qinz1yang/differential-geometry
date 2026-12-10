@@ -126,7 +126,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def descentCarrier (c : ConeFilling) : CompactCarrier.{u} := c.filledCarrier
 
@@ -205,4 +205,4 @@ theorem isLocalDiffeomorph_descentIncl :
 
 end ConeFilling
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

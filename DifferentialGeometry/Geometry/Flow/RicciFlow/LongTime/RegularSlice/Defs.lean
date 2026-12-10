@@ -11,7 +11,7 @@ open Set Filter
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-structure RegularSlice {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure RegularSlice {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) where
   time : ℝ
   positive : 0 < time
@@ -20,11 +20,11 @@ structure RegularSlice {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Fin.last (T.observe time positive.le).eventCount) < time
 
 namespace RegularSlice
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
 
-abbrev history (s : RegularSlice T) : ObservedHistory := T.observe s.time s.positive.le
+abbrev history (s : RegularSlice T) : EventData.ObservedHistory := T.observe s.time s.positive.le
 
-abbrev stage (s : RegularSlice T) : OrientedThreeStage :=
+abbrev stage (s : RegularSlice T) : ThreeManifold.EventData.OrientedThreeStage :=
   s.history.stage (Fin.last s.history.eventCount)
 
 @[expose] def metric (s : RegularSlice T) : s.stage.Metric :=

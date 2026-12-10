@@ -9,16 +9,15 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 universe u
@@ -63,11 +62,11 @@ theorem wbCoreBall (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologic
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
     (k : ℕ) {R B ε t : ℝ} (hR : 0 < R) (hB : 1 ≤ B) (hε : 0 < ε) (ht : 0 < t)
-    {D : RealTimeInterval} (S' : SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S' D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S' D)
     (hreg : Icc t (2 * t) ⊆ D.regular)
     (hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S'.metric p.1) x₀ p.2 i j)
         (Icc t (2 * t) ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
     (hmet : ∀ r ∈ Icc t (2 * t), S'.metric r = pullbackRestrict H (g r) f U hF hinj)
@@ -110,10 +109,10 @@ end
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open Set TopologicalSpace Manifold Filter
 open scoped Manifold ContDiff Topology
 universe u
@@ -143,7 +142,7 @@ theorem hgeo (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R : �
       ENNReal.ofReal (2 * R - ((j + 1 : ℕ) : ℝ) * ρ) := by
     simpa [ballLevel, hρdef, riemannianBallOf] using hx
   obtain ⟨Γ, P, hΓsm, hΓ0, hP0, hΓgeo, hframe, hPdiff, hPpar, hPON, hdist⟩ :=
-    exists_unit_speed_geodesic_parallel_frame_in_ball (I := 𝓡 3)
+    DifferentialGeometry.Geometry.Geodesic.exists_unit_speed_geodesic_parallel_frame_in_ball (I := 𝓡 3)
       H.metric H.complete H.basepoint (x : H.Carrier) (R := R) (ρ := ρ) (j := j) hρ
       hx' e he a
   have hbd : ∀ s ∈ Icc (0 : ℝ) ρ,
@@ -166,7 +165,7 @@ theorem hgeo (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R : �
     (Topology.IsInducing.subtypeVal.continuousAt_iff).mpr
       (hΓsm.continuous.continuousAt.congr (hev s hs).symm)
   have hgeoOn : IsGeodesicOn (I := 𝓡 3) (H.metric.restrictOpen U) γ {s : ℝ | Γ s ∈ U} :=
-    (geodesicOn_open_iff (I := 𝓡 3) H.metric U γ _).mpr fun t ht =>
+    (DifferentialGeometry.Geometry.Geodesic.Naturality.geodesicOn_open_iff (I := 𝓡 3) H.metric U γ _).mpr fun t ht =>
       hasGeodesicEquationAt_congr (hev t ht) (hΓgeo t)
   have hγsm : ∀ s, Γ s ∈ U → ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ γ s := fun s hs =>
     DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt

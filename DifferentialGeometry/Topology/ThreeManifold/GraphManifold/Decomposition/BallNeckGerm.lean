@@ -11,6 +11,8 @@ public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -25,10 +27,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance BallNeckGerm.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance Decomposition.BallNeckGerm.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance BallNeckGerm.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance Decomposition.BallNeckGerm.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 theorem isSmoothEmbedding_cellVal : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞

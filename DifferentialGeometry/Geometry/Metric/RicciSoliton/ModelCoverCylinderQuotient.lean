@@ -64,12 +64,12 @@ namespace DifferentialGeometry.Geometry
 theorem solitonModelCovering_cylinderAntipodalQuotient :
     solitonModelCovering roundThreeCylinderShrinkerMetric
       roundThreeCylinderShrinkerPotential cylinderAntipodalQuotientMetric
-      cylinderAntipodalQuotientPotential cylinderAntipodalQuotientMap := by
+      cylinderAntipodalQuotientPotential DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap := by
   refine ⟨normalizedGradientRicciSoliton_roundThreeCylinder,
     normalizedGradientRicciSoliton_cylinderAntipodalQuotient,
-    cylinderAntipodalQuotientMap_isLocalDiffeomorph,
-    cylinderAntipodalQuotientMap_surjective,
-    cylinderAntipodalQuotientMap_isCoveringMap, ?_, ?_⟩
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph,
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective,
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isCoveringMap, ?_, ?_⟩
   · intro x v w
     rw [← localPullMetric_cylinderAntipodalQuotientMetric,
       localPullMetric_inner]
@@ -79,12 +79,12 @@ theorem solitonModelCovering_cylinderAntipodalQuotient :
 theorem solitonModelCovering_cylinderDiagonalQuotient :
     solitonModelCovering roundThreeCylinderShrinkerMetric
       roundThreeCylinderShrinkerPotential cylinderDiagonalQuotientMetric
-      cylinderDiagonalQuotientPotential cylinderDiagonalQuotientMap := by
+      cylinderDiagonalQuotientPotential DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap := by
   refine ⟨normalizedGradientRicciSoliton_roundThreeCylinder,
     normalizedGradientRicciSoliton_cylinderDiagonalQuotient,
-    cylinderDiagonalQuotientMap_isLocalDiffeomorph,
-    cylinderDiagonalQuotientMap_surjective,
-    cylinderDiagonalQuotientMap_isCoveringMap, ?_, ?_⟩
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph,
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective,
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isCoveringMap, ?_, ?_⟩
   · intro x v w
     rw [← localPullMetric_cylinderDiagonalQuotientMetric,
       localPullMetric_inner]
@@ -116,12 +116,12 @@ theorem noncompactSpace_of_solitonModelCovering_roundThreeCylinder
   nlinarith [abs_nonneg C, le_abs_self C]
 
 theorem noncompactSpace_cylinderAntipodalQuotient :
-    NoncompactSpace CylinderAntipodalQuotient := by
+    NoncompactSpace DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient := by
   exact noncompactSpace_of_solitonModelCovering_roundThreeCylinder
     solitonModelCovering_cylinderAntipodalQuotient
 
 theorem noncompactSpace_cylinderDiagonalQuotient :
-    NoncompactSpace CylinderDiagonalQuotient := by
+    NoncompactSpace DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient := by
   exact noncompactSpace_of_solitonModelCovering_roundThreeCylinder
     solitonModelCovering_cylinderDiagonalQuotient
 
@@ -131,14 +131,14 @@ theorem solitonModelCovering_roundThreeCylinder_deckGroup_eq_trichotomy
     (hpi : solitonModelCovering roundThreeCylinderShrinkerMetric
       roundThreeCylinderShrinkerPotential g f cover) :
     (coveringDeckGroup cover = ⊥ ∧
-      coveringDeckGroup cover ≠ cylinderAntipodalGroup ∧
-      coveringDeckGroup cover ≠ cylinderDiagonalGroup) ∨
-    (coveringDeckGroup cover = cylinderAntipodalGroup ∧
+      coveringDeckGroup cover ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup ∧
+      coveringDeckGroup cover ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup) ∨
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup ∧
       coveringDeckGroup cover ≠ ⊥ ∧
-      coveringDeckGroup cover ≠ cylinderDiagonalGroup) ∨
-    (coveringDeckGroup cover = cylinderDiagonalGroup ∧
+      coveringDeckGroup cover ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup) ∨
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup ∧
       coveringDeckGroup cover ≠ ⊥ ∧
-      coveringDeckGroup cover ≠ cylinderAntipodalGroup) := by
+      coveringDeckGroup cover ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup) := by
   have hrank :
       1 < Module.rank Real (EuclideanSpace Real (Fin 3)) := by
     apply Module.one_lt_rank_of_one_lt_finrank
@@ -152,7 +152,7 @@ theorem solitonModelCovering_roundThreeCylinder_deckGroup_eq_trichotomy
       (solitonModelCovering_isLocalDiffeomorph hpi) gamma
     have hpreserves := solitonModelCovering_deckGroup_preserves hpi gamma
     refine ⟨Phi, rfl, ?_, ?_⟩
-    · rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    · rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
       exact hpreserves.1
     · intro x
       change roundThreeCylinderShrinkerPotential (gamma.1 x) =
@@ -174,13 +174,13 @@ theorem solitonModelCovering_roundThreeCylinder_target_homeomorph_trichotomy_of_
     (coveringDeckGroup cover = ⊥ ∧
       ∃ e : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real ≃ₜ N,
         ∀ x, e x = cover x) ∨
-    (coveringDeckGroup cover = cylinderAntipodalGroup ∧
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup ∧
       ∃ e : RealProjectivePlane × Real ≃ₜ N,
         ∀ x, e (realProjectivePlaneQuotientMap x.1, x.2) = cover x) ∨
-    (coveringDeckGroup cover = cylinderDiagonalGroup ∧
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup ∧
       ∃ e : PuncturedRealProjectiveThreeSpace ≃ₜ N,
         ∀ x, e (cylinderDiagonalQuotientHomeomorph
-          (cylinderDiagonalQuotientMap x)) = cover x) := by
+          (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x)) = cover x) := by
   rcases solitonModelCovering_roundThreeCylinder_deckGroup_eq_trichotomy hπ with
     htrivial | hantipodal | hdiagonal
   · left
@@ -203,11 +203,11 @@ theorem solitonModelCovering_roundThreeCylinder_target_homeomorph_trichotomy_of_
     exact ⟨htrivial.1, e, fun _ => rfl⟩
   · right
     left
-    have hquotient' : IsQuotientCoveringMap cover cylinderAntipodalGroup :=
+    have hquotient' : IsQuotientCoveringMap cover DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup :=
       (IsQuotientCoveringMap.subgroup_congr
         cover (Equiv.Perm
           (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real))
-        (coveringDeckGroup cover) cylinderAntipodalGroup
+        (coveringDeckGroup cover) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup
         hantipodal.1).mp hquotient
     let e : RealProjectivePlane × Real ≃ₜ N :=
       cylinderAntipodalQuotientHomeomorph.symm.trans
@@ -220,11 +220,11 @@ theorem solitonModelCovering_roundThreeCylinder_target_homeomorph_trichotomy_of_
     exact hquotient'.orbitRelQuotientHomeomorph_apply x
   · right
     right
-    have hquotient' : IsQuotientCoveringMap cover cylinderDiagonalGroup :=
+    have hquotient' : IsQuotientCoveringMap cover DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup :=
       (IsQuotientCoveringMap.subgroup_congr
         cover (Equiv.Perm
           (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real))
-        (coveringDeckGroup cover) cylinderDiagonalGroup
+        (coveringDeckGroup cover) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup
         hdiagonal.1).mp hquotient
     let e : PuncturedRealProjectiveThreeSpace ≃ₜ N :=
       cylinderDiagonalQuotientHomeomorph.symm.trans
@@ -233,7 +233,7 @@ theorem solitonModelCovering_roundThreeCylinder_target_homeomorph_trichotomy_of_
     change hquotient'.orbitRelQuotientHomeomorph
       (cylinderDiagonalQuotientHomeomorph.symm
         (cylinderDiagonalQuotientHomeomorph
-          (cylinderDiagonalQuotientMap x))) = cover x
+          (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x))) = cover x
     rw [Homeomorph.symm_apply_apply]
     exact hquotient'.orbitRelQuotientHomeomorph_apply x
 

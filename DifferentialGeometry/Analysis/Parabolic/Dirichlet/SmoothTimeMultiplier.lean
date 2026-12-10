@@ -105,13 +105,12 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -336,8 +335,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_timeH1_smoothMulH1ComplDirichlet_volumeDensity_swap
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (u : timeH1 (H1ComplDirichlet q) T) :
     ∃ w : timeH1 (H1ComplDirichlet q) T,
@@ -346,8 +345,8 @@ theorem exists_timeH1_smoothMulH1ComplDirichlet_volumeDensity_swap
       (∀ t ∈ Icc (0 : ℝ) T, w.toFun t = smoothMulH1ComplDirichlet q
         (riemannianVolumeDensitySmoothMap (G.metric t) q) (u.toFun t)) ∧
       (∀ᵐ t ∂timeMeasure T,
-        H1ComplDirichletToLp q (w.deriv t) =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
-          (fun x => -(1 / 2) * traceTimeDerivMetric (I := I_hs) G.metric t x *
+        H1ComplDirichletToLp q (w.deriv t) =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
+          (fun x => -(1 / 2) * Family.traceTimeDerivMetric (I := I_hs) G.metric t x *
             riemannianVolumeDensity (G.metric t) q x * H1ComplDirichletToLp q (u.toFun t) x +
             riemannianVolumeDensity (G.metric t) q x * H1ComplDirichletToLp q (u.deriv t) x)) := by
   let ρ : ℝ → C^∞⟮I_hs, M; ℝ⟯ := fun t => riemannianVolumeDensitySmoothMap (G.metric t) q

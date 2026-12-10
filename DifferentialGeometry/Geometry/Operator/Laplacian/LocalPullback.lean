@@ -29,7 +29,7 @@ theorem laplacian_localPull_smooth
       laplacian (Connection.leviCivitaConnection g) g f (Phi x) := by
   classical
   obtain ⟨B, hB⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g (Phi x)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g (Phi x)
   let A : TangentSpace I x ≃L[ℝ] TangentSpace I (Phi x) :=
     hPhi.mfderivToContinuousLinearEquiv (by simp) x
   let b := B.map A.symm.toLinearEquiv

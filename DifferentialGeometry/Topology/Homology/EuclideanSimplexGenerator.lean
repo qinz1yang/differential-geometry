@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Homology.TriangleBoundaryDegree
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
@@ -32,4 +32,4 @@ theorem euclideanStandardSimplexClass_generator :
   rw [LinearEquiv.symm_apply_apply]
   exact euclideanSimplexBoundaryDegree_euclideanStandardSimplexBoundaryClass
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

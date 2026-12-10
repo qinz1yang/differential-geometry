@@ -9,7 +9,7 @@ noncomputable section
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
@@ -122,7 +122,7 @@ theorem graph_covDerivAlong (g : SmoothRiemannianMetric I M) (β : ℝ → M)
     (fun y : ℝ => β y) (fun y : ℝ => f y t)
     (fun y : ℝ => graphBaseTangent (I := I) β y)
     (fun y : ℝ => deriv (fun z : ℝ => f z t) y) x hXb hXf]
-  erw [covDerivAlong_euclideanMetric_eq_deriv]
+  erw [ParallelTransport.Derivative.covDerivAlong_euclideanMetric_eq_deriv]
   rfl
 
 end ProductGraph

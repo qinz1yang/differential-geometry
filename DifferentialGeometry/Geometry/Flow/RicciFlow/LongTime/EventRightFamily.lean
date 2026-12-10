@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Observe
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
 
 theorem postStage_eq_observe (t : ℝ) (ht : 0 ≤ t) :
     postStage O t = (O.observe t ht).stage (Fin.last (O.observe t ht).eventCount) ∧
@@ -24,12 +24,12 @@ theorem postStage_eq_observe (t : ℝ) (ht : 0 ≤ t) :
   have hobs : O.observe (max t 0) (le_max_right t 0) = O.observe t ht := by
     have hsub : (⟨max t 0, le_max_right t 0⟩ : {t : ℝ // 0 ≤ t}) = ⟨t, ht⟩ := Subtype.ext htime
     exact congrArg (fun t : {t : ℝ // 0 ≤ t} => O.observe t.val t.property) hsub
-  have hmetric : ∀ {H H' : ObservedHistory}, H = H' → ∀ t : ℝ,
+  have hmetric : ∀ {H H' : EventData.ObservedHistory}, H = H' → ∀ t : ℝ,
       HEq (H.stageMetric (Fin.last H.eventCount) t) (H'.stageMetric (Fin.last H'.eventCount) t) := by
     intro H H' h t
     cases h
     rfl
-  refine ⟨congrArg (fun H : ObservedHistory => H.stage (Fin.last H.eventCount)) hobs, ?_⟩
+  refine ⟨congrArg (fun H : EventData.ObservedHistory => H.stage (Fin.last H.eventCount)) hobs, ?_⟩
   exact (heq_of_eq (congrArg
     (fun τ => (O.observe (max t 0) (le_max_right t 0)).stageMetric
       (Fin.last (O.observe (max t 0) (le_max_right t 0)).eventCount) τ)
@@ -59,7 +59,7 @@ theorem observe_last_eq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b
     exact h1.symm.trans (congrArg HB.stage hfin2)
   · intro τ hτ1 hτ2
     have hdom : τ ∈ HR.stageDomain (Fin.last HR.eventCount) := by
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
       refine ⟨?_, hτ2⟩
       have : HR.time (Fin.last HR.eventCount) = HB.time (Fin.last HB.eventCount) :=
         congrArg HB.time hfin2
@@ -70,13 +70,13 @@ theorem observe_last_eq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b
     refine h1.symm.trans ?_
     have hlt2 : HB.time (Fin.last HB.eventCount) < HB.horizon := hlt
     have hfs : HB.stageMetric (Fin.last HB.eventCount) τ = (HB.finalSlab hlt).flow.metric τ := by
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
     by_cases hlt' : HR.time (Fin.last HR.eventCount) < HR.horizon
     · have e1 : HEq (HR.stageMetric (Fin.last HR.eventCount) τ)
           (HB.stageMetric (HB.activeStage ⟨a, ha, hab⟩) τ) := by
         rw [← HB.closedPrefixAt_metric ⟨a, ha, hab⟩ hlt' τ]
         apply heq_of_eq
-        simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt']
+        simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt']
         rfl
       exact e1.trans (congr_arg_heq (fun j => HB.stageMetric j τ) hk)
     · have hτa : τ = HB.time (Fin.last HB.eventCount) := by
@@ -87,7 +87,7 @@ theorem observe_last_eq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b
         linarith
       have e2 : HEq (HR.stageMetric (Fin.last HR.eventCount) τ)
           (HB.initialMetric (Fin.last HB.eventCount)) := by
-        simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right hlt']
+        simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right hlt']
         exact (heq_of_eq rfl : HEq (HR.initialMetric (Fin.last HR.eventCount))
           (HB.initialMetric (Fin.castLE _ (Fin.last HR.eventCount)))).trans
           (congr_arg_heq (fun j => HB.initialMetric j) hfin2)
@@ -114,7 +114,7 @@ theorem exists_eventFree_gap {te : ℝ} :
     exact hne ⟨s, hs, h1, h2⟩
 
 theorem exists_smooth_right_family {te : ℝ} (hte : te ∈ O.eventTimes) :
-    ∃ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
+    ∃ (Q : ThreeManifold.EventData.OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
       Q.MetricSmoothUpTo G (Icc te (te + ε0)) ∧ postStage O te = Q ∧
       HEq (postMetric O te) (G te) ∧
       ∀ s : RegularSlice O, te < s.time → s.time ≤ te + ε0 → s.stage = Q ∧ HEq s.metric (G s.time) := by
@@ -140,7 +140,7 @@ theorem exists_smooth_right_family {te : ℝ} (hte : te ∈ O.eventTimes) :
   have hlt2 : HB.time (Fin.last HB.eventCount) < HB.horizon := hlt
   have hfs : ∀ τ, HB.stageMetric (Fin.last HB.eventCount) τ = (HB.finalSlab hlt).flow.metric τ := by
     intro τ
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
   have hsmooth : (HB.stage (Fin.last HB.eventCount)).MetricSmoothUpTo
       (HB.stageMetric (Fin.last HB.eventCount)) (Icc te (te + ε0)) := by
     have hG : HB.stageMetric (Fin.last HB.eventCount) = (HB.finalSlab hlt).flow.metric :=

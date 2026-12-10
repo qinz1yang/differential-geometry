@@ -17,7 +17,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
@@ -28,7 +27,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem regularCanonical_of_leaves
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (hpinch : PinchingThroughSurgery P₀ g₀) (hnon : NoncollapsingThroughSurgery P₀ g₀)
     (hcont : CanonicalNeighborhoodContinuation P₀ g₀)
     (hspat : SpatialCanonicalContinuation P₀ g₀) :
@@ -71,7 +70,7 @@ private theorem regularCanonical_of_leaves
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s ∧
         ∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀ := by
@@ -180,7 +179,7 @@ private theorem regularCanonical_of_leaves
     (G.spatiallyCanonicalBefore_mono ht₀.2.le hcl.2.2.2)
 
 theorem exists_regular_observation_noncollapsed
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ B ε Λ : ℝ, 0 < B → 0 < ε → ε < 1 / 11 → ε ≤ εbar → 0 < Λ →
     ∃ (δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (κ : ℝ),
@@ -195,9 +194,9 @@ theorem exists_regular_observation_noncollapsed
         H.horizon < B → H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         H.NoncollapsedBefore κ ε H.horizon := by
   obtain ⟨εbar, hεbar, hcan⟩ := regularCanonical_of_leaves P₀ g₀
-    (pinchingThroughSurgery P₀ g₀)
+    (Pinching.pinchingThroughSurgery P₀ g₀)
     (general_noncollapsing_of_small_scale P₀ g₀ (general_small_scale_noncollapsing P₀ g₀))
-    (canonical_neighborhood_continuation P₀ g₀) (spatial_canonical_continuation P₀ g₀)
+    (CanonicalNeighborhood.canonical_neighborhood_continuation P₀ g₀) (CanonicalNeighborhood.spatial_canonical_continuation P₀ g₀)
   refine ⟨εbar, hεbar, ?_⟩
   intro B ε Λ hB hε hε' hεbar' hΛ
   obtain ⟨C1, C2, C1s, C2s, qcan, τmin, δmax, ρmax, εcap, Dcap, mcap,
@@ -255,8 +254,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set _root_.MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal NNReal
@@ -266,7 +265,7 @@ universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem joint_observation_step
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B)
     (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ)
     (hδcut : 0 < δcut) (hρcut : 0 < ρcut) (hεcut : 0 < εcut) (hDcut : 0 < Dcut) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v ε κR : ℝ),
@@ -286,7 +285,7 @@ private theorem joint_observation_step
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
           G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-          ∃ (Q : OrientedThreeStage.{u})
+          ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
             (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -320,15 +319,15 @@ private theorem joint_observation_step
             E.transition.boundaryFrameReversing ∧
             E.toMetricCutCapEvent.poincareStandardDiscarded ∧
             ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
   obtain ⟨εcanbar, hεcanbar, hcn⟩ := general_strong_canonical P g
   obtain ⟨εregbar, hεregbar, hregular⟩ := DifferentialGeometry.RicciFlow.Surgery.exists_regular_observation_noncollapsed P g
   let εbar : ℝ := min εcanbar εregbar
   have hεbar : 0 < εbar := lt_min hεcanbar hεregbar
-  obtain ⟨Λ, hΛ, hstepB⟩ := uniform_debit_surgery_step P g B εbar hB hεbar
+  obtain ⟨Λ, hΛ, hstepB⟩ := Contract.uniform_debit_surgery_step P g B εbar hB hεbar
   obtain ⟨_, _, _, _, q₀, _, δ₀, ρ₀, ε₀, D₀, m₀, Ctime, _, _, _, -, -, -, -, hq₀, -, hδ₀, hρ₀,
     hε₀, _, -, -, hcl₀⟩ := hcn B (min (1 / 22) εbar) Λ hB (lt_min (by norm_num) hεbar)
       ((min_le_left _ _).trans_lt (by norm_num))
@@ -435,7 +434,7 @@ private theorem joint_observation_step
     hNewStatic, hbfr, hctrl, hdebit⟩
 
 theorem exists_noncollapsed_geometric_observation_with_quality
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B)
     (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ)
     (hδcut : 0 < δcut) (hρcut : 0 < ρcut) (hεcut : 0 < εcut) (hDcut : 0 < Dcut) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound ε κ v : ℝ),
@@ -450,10 +449,10 @@ theorem exists_noncollapsed_geometric_observation_with_quality
         K.NoncollapsedBefore κ ε B ∧
         ∀ i : Fin K.eventCount,
           ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                 (K.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-            riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
               (K.coreEvent i).terminal.metric F := by
   classical
   obtain ⟨p₀, δbound, ρbound, v, ε, κ, hacc, hD, hm, hδRequest, hρRequest, hrec,
@@ -472,10 +471,10 @@ theorem exists_noncollapsed_geometric_observation_with_quality
       HistoryEventControl K ∧ K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records ∧
       ∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F}
   have hzero : H₀ ∈ S := by
     refine ⟨hB.le, A₀, InitialIdentification.IsPrefixOf.refl A₀, p₀,
@@ -487,7 +486,7 @@ theorem exists_noncollapsed_geometric_observation_with_quality
     exact hA.1
   let budget : ℝ := Nat.card (ConnectedComponents (H₀.stage 0).Carrier) +
     2 * (Real.exp ((3 / a) * B) *
-      (riemannianVolumeMeasure ThreeModel (H₀.stage 0).Carrier
+      (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H₀.stage 0).Carrier
         (H₀.initialMetric 0) univ).toReal / v)
   have hcount : ∀ K ∈ S, K.eventCount ≤ ⌈budget⌉₊ := by
     intro K hK
@@ -502,7 +501,7 @@ theorem exists_noncollapsed_geometric_observation_with_quality
         (K.time (Fin.last K.eventCount)) s), s ≤ B →
         G.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
-        ∃ (Q : OrientedThreeStage.{u})
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
           (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
             (K.time (Fin.last K.eventCount)) s)
           (hi : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =
@@ -538,7 +537,7 @@ theorem exists_noncollapsed_geometric_observation_with_quality
       hnc K A' p records' le_rfl hclass', hdebit⟩
 
 theorem exists_noncollapsed_geometric_observation
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound ε κ v : ℝ),
       0 < δbound ∧ 0 < ρbound ∧ 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧ 0 < v ∧
       ∃ (K : RetainedCoreHistory.{u}) (A : InitialIdentification P g K.toHistory)
@@ -549,10 +548,10 @@ theorem exists_noncollapsed_geometric_observation
         K.NoncollapsedBefore κ ε B ∧
         ∀ i : Fin K.eventCount,
           ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                 (K.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-            riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
               (K.coreEvent i).terminal.metric F := by
   obtain ⟨p₀, δbound, ρbound, ε, κ, v, _, _, _, _, _, _,
     hδ, hρ, hε, hε', hκ, hv, hK⟩ :=

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X : Type*} [mX : MetricSpace X]
 variable {Q : X → WithLp 2 (ℝ × ℝ)} {p x : X} {Δ τ ν q : ℝ}
@@ -23,7 +23,7 @@ theorem exists_planeComparison_at_radius (hΔ : 0 < Δ) (hν : 0 < ν) (hν1 : �
     (hx : x ∈ ball p (15 * Δ)) (hlow : 8 / 100 * Δ ≤ (Q x).snd)
     (hhigh : (Q x).snd ≤ 102 / 10 * Δ) :
     letI := mX.rescale q⁻¹ (inv_pos.mpr hq)
-    ∃ F : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) ν,
+    ∃ F : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) ν,
       ∀ y, F.toFun y = @planeComparisonMap X mX Q p x Δ q y := by
   have hp : p ∈ ball p (200 * Δ) := mem_ball_self (by positivity)
   have hx200 : x ∈ ball p (200 * Δ) := ball_subset_ball (by linarith) hx
@@ -120,7 +120,7 @@ theorem exists_planeComparison_at_radius_unscaled (hΔ : 0 < Δ)
       z.snd ∈ Icc 0 (100 * Δ) → ∃ y ∈ ball p (200 * Δ), dist (Q y) z ≤ τ * Δ)
     (hx : x ∈ ball p (15 * Δ)) (hlow : 8 / 100 * Δ ≤ (Q x).snd)
     (hhigh : (Q x).snd ≤ 102 / 10 * Δ) :
-    ∃ F : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) ν,
+    ∃ F : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) ν,
       ∀ y, F.toFun y = planeComparisonMap Q p x Δ 1 y := by
   have hmetric : mX.rescale (1 : ℝ)⁻¹ (inv_pos.mpr zero_lt_one) = mX := by
     apply MetricSpace.ext
@@ -132,4 +132,4 @@ theorem exists_planeComparison_at_radius_unscaled (hΔ : 0 < Δ)
   rw [hmetric] at hf
   exact hf
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

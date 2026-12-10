@@ -312,7 +312,7 @@ theorem exists_doubleCoverReduction_isOrientableManifold_of_isCoveringMap
     exact mem_nhdsSetWithin.mpr ⟨O, hO, hloopO, fun x hx => ⟨hx.1, hOB hx⟩⟩
   obtain ⟨ψ, hψ, A, C, T₀, hAL, -, hfaces, hAspace, hCspace,
     hT₀, hCT₀, htrace, hproperT₀, hmapB, hproj, -⟩ :=
-    exists_simplicialMap_lift_derivedNeighborhood K p S.isManifold D hD S.vertexMap hφ
+    Covering.exists_simplicialMap_lift_derivedNeighborhood K p S.isManifold D hD S.vertexMap hφ
       hboundary hp x₀ e₀ h₀ hV
   let L := coveringComplex K p
   let q := coveringBaseMap K p
@@ -344,7 +344,7 @@ theorem exists_doubleCoverReduction_isOrientableManifold_of_isCoveringMap
         a.continuous).subtype_mk _⟩
   let β : C(B.space, S.boundaryNeighborhoodSpace) :=
     ⟨fun x => ⟨q x, (hmapB x.2).2⟩,
-      ((isPiecewiseAffineOn_coveringBaseMap K p).continuousOn.mono hBL).domRestrict.subtype_mk _⟩
+      ((Covering.isPiecewiseAffineOn_coveringBaseMap K p).continuousOn.mono hBL).domRestrict.subtype_mk _⟩
   have hβγ : β.comp γ = S.boundaryLoop := by
     ext θ
     exact (hproj (hfrontsub (S.boundaryParam θ).2)).trans (S.boundaryLoop_eq θ).symm
@@ -389,17 +389,17 @@ theorem exists_doubleCoverReduction_isOrientableManifold_of_isCoveringMap
       loopClass_avoids_normal := havoid }
   let R : DoubleCoverDiagram S T :=
     { projection := q
-      projection_mapsTo := coveringBaseMap_mapsTo K p
-      isCoveringMap := isCoveringMap_coveringBaseMap_restrict K p hp
-      fiber_card := fun y => (encard_preimage_coveringBaseMap_restrict K p hp y).trans (hcard y)
-      isPiecewiseAffineOn_projection := isPiecewiseAffineOn_coveringBaseMap K p
+      projection_mapsTo := Covering.coveringBaseMap_mapsTo K p
+      isCoveringMap := Covering.isCoveringMap_coveringBaseMap_restrict K p hp
+      fiber_card := fun y => (Covering.encard_preimage_coveringBaseMap_restrict K p hp y).trans (hcard y)
+      isPiecewiseAffineOn_projection := Covering.isPiecewiseAffineOn_coveringBaseMap K p
       sourceComplex_eq := rfl
       source_lift := hproj
       boundaryMap := β
       boundaryMap_eq := fun _ => rfl
       basepoint_eq := hb₀
       normalSubgroup_eq := rfl }
-  have hconn : IsPreconnected T.ambientComplex.space := isPreconnected_coveringComplex_space K p hp
+  have hconn : IsPreconnected T.ambientComplex.space := Covering.isPreconnected_coveringComplex_space K p hp
   have hLman : IsCombinatorialManifoldWithBoundary 3 L :=
     isCombinatorialManifoldWithBoundary_coveringComplex K p hp S.isManifold
   have horL : IsOrientable 3 L := IsOrientable.coveringComplex hp S.isManifold hor

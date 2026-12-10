@@ -259,7 +259,7 @@ theorem noTransverse_of_c1_limit_open_trimmed {q : C(closedDisk, M)} {ρ₀ r : 
       hQO.smoothUpToBoundary.interior).of_le (by simp)
   refine noTransverse_of_trimmed_open hcol hr hρr hqO ?_
   intro u hu w hw huw heq _ _
-  exact DifferentialGeometry.Topology.Manifold.not_surjective_coprod_mfderiv_of_injective_c1_limit
+  exact DifferentialGeometry.Topology.Embedding.not_surjective_coprod_mfderiv_of_injective_c1_limit
     Metric.isOpen_ball hv hf₀ hinj hval hchart hder hu hw huw heq
 
 end NoTransverse

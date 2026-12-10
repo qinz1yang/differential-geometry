@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -126,10 +126,10 @@ private theorem sphereHeight_circWideMap (b e : Bool) {p : Circle × (ℝ × ℝ
   · change 3 / 5 - circHeight _ = _ at hs
     linarith
 
-variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
-def sphereRowsW : Rows sphereW (BoundaryTori.empty sphereW) where
+def sphereRowsW : Rows sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
   cusp := sphereCuspCores
   slim := sphereSlimPieces
@@ -167,7 +167,7 @@ def sphereGlobalFacesW : GlobalFaceFunctions (sphereRowsW J) where
   double_registered c _ f f' hne h h' := circDefining_double_registered J c f f' hne h h'
   canonical_near_corner e c _ := circDefining_canonicalW J e c
 
-def spherePreparedW : Prepared sphereW (BoundaryTori.empty sphereW) where
+def spherePreparedW : Prepared sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) where
   rows := sphereRowsW J
   globalFaces := sphereGlobalFacesW J
 

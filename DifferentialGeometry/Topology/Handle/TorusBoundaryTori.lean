@@ -262,7 +262,7 @@ theorem exists_boundaryTori_of_finite_disjoint_torus_collars
       (∀ x : K, A.ambientChart x x.val 0 = 0 ↔ x.val ∈ frontier K) ∧
       let C := CompactCarrier.ofBoundaryAtlas A O hK
       let _ := C.charts
-      ∃ T : BoundaryTori C n,
+      ∃ T : Geometrization.GraphPresentation.BoundaryTori C n,
         C.model.boundary C.Carrier = T.image ∧
         (∀ i q, (T.torusMap i q).val = P i (q, 0)) ∧
         ∀ i p, p ∈ halfCollarSource →
@@ -295,7 +295,7 @@ theorem exists_boundaryTori_of_finite_disjoint_torus_collars
     exact disjoint_left.mp (hdisjoint hij) (hψt i y hyi) (hψt j y hyj)
   let C := CompactCarrier.ofBoundaryAtlas A O hK
   let _ := C.charts
-  let T : BoundaryTori C n :=
+  let T : Geometrization.GraphPresentation.BoundaryTori C n :=
     { collar := ψ
       source_eq := hψs
       boundary_zero := fun i q => by

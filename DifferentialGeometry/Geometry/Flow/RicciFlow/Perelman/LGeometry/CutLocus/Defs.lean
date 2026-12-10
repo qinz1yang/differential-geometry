@@ -14,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Bornology _root_.Bundle Filter Function Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -24,29 +23,29 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-local instance Defs.instMeasurableSpaceBorel : MeasurableSpace E := borel E
+local instance LGeometry.CutLocus.instMeasurableSpaceBorel : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 def lCutDomain
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (tau : Real) : Set E :=
   {Z | IsGreatest {sigma : Real | (Z, sigma) ∈ lMinDomain S D T x} tau}
 
 def lCutImage
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (tau : Real) : Set M :=
   (fun Z : E ↦ lExp S D T x Z tau) '' lCutDomain S D T x tau
 
 def lCutConj
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (tau : Real) : Set M :=
   {y | ∃ Z : E, Z ∈ lCutDomain S D T x tau ∧
     IsLConjugate S D T x Z tau ∧ lExp S D T x Z tau = y}
 
 def lCutMulti
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (tau : Real) : Set M :=
   {y | ∃ Z : E, Z ∈ lCutDomain S D T x tau ∧
     ∃ W : TangentSpace I x, W ≠ Z ∧
@@ -55,7 +54,7 @@ def lCutMulti
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] in
 theorem mem_lCutDomain
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (tau : Real) (Z : E) :
     Z ∈ lCutDomain S D T x tau ↔
       (Z, tau) ∈ lMinDomain S D T x ∧ Z ∉ lInjDomain S D T x tau := by
@@ -73,7 +72,7 @@ theorem mem_lCutDomain
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lMinSlice_closed
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
     IsClosed {Z : E | (Z, tau) ∈ lMinDomain S D T x} := by
   rw [← isSeqClosed_iff_isClosed]
@@ -107,7 +106,7 @@ theorem lMinSlice_closed
   exact lMinimizingVector_lim S hS T x hmin hZ hdom
 
 theorem lCutDom_closed
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
     IsClosed (lCutDomain S D T x tau) := by
   have hslice := lMinSlice_closed S hS T x tau htau
@@ -120,7 +119,7 @@ theorem lCutDom_closed
   exact hslice.inter hinj
 
 theorem lCut_split
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) :
     lCutImage S D T x tau = lCutConj S D T x tau ∪ lCutMulti S D T x tau := by
   ext y

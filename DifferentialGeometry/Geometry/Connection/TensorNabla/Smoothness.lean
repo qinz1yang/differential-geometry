@@ -29,7 +29,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Calc
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
@@ -195,19 +195,19 @@ local instance pointwiseBilinearSectionModule :
 
 local instance pointwiseTensor0SModelNormedAddCommGroup {s : ℕ} :
     NormedAddCommGroup (Tensor0SModel s ℝ E) :=
-  Tensor0SBundle.instNormedAddCommGroupTensor0SModel s
+  TensorField.instNormedAddCommGroupTensor0SModel s
 
 local instance pointwiseTensor0SModelNormedSpace {s : ℕ} :
     NormedSpace ℝ (Tensor0SModel s ℝ E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace s
+  TensorField.tensor0SModelNormedSpace s
 
 local instance pointwiseTensorRSModelNormedAddCommGroup {r s : ℕ} :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
+  TensorField.tensorRSModelNormedAddCommGroup r s
 
 local instance pointwiseTensorRSModelNormedSpace {r s : ℕ} :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
+  TensorField.tensorRSModelNormedSpace r s
 
 local instance pointwiseTensor01TotalSpaceTopology :
     TopologicalSpace
@@ -284,11 +284,11 @@ local instance pointwiseTensor04ContMDiffVectorBundle :
 local instance pointwiseTensorRSTotalSpaceTopology (r s : ℕ) :
     TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x)) :=
-  Tensor0SBundle.tensorRSBundleTopology r s
+  TensorField.tensorRSBundleTopology r s
 
 local instance pointwiseTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  Tensor0SBundle.tensorRSBundleFiber r s
+  TensorField.tensorRSBundleFiber r s
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 theorem tensor03_pairing_contMDiff

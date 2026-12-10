@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkelet
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient
 
 open Set _root_.Geometry _root_.Topology
 
@@ -84,15 +84,15 @@ variable {E : Type*} [DecidableEq E]
 omit [DecidableEq E] in
 theorem exists_nondegenerate_extension_of_vertexRestriction
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (A : Set E) (f : E → F)
-    (hf : ∀ s ∈ (vertexRestriction K A).faces,
+    (hf : ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K A).faces,
       ∃ B : E →ᵃ[ℝ] F, EqOn f B (convexHull ℝ (s : Set E)))
-    (hinj : ∀ s ∈ (vertexRestriction K A).faces, InjOn f (convexHull ℝ (s : Set E))) :
+    (hinj : ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K A).faces, InjOn f (convexHull ℝ (s : Set E))) :
     ∃ n : ℕ, ∃ g : E → F × (Fin n → ℝ),
-      (∀ x ∈ (vertexRestriction K A).space, g x = (f x, 0)) ∧
+      (∀ x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K A).space, g x = (f x, 0)) ∧
       (∀ s ∈ K.faces, ∃ B : E →ᵃ[ℝ] (F × (Fin n → ℝ)), EqOn g B (convexHull ℝ (s : Set E))) ∧
       (∀ s ∈ K.faces, InjOn g (convexHull ℝ (s : Set E))) := by
   classical
-  let : Fintype K.vertices := (finite_vertices_of_finite_faces K hK).fintype
+  let : Fintype K.vertices := (DifferentialGeometry.Topology.SimplicialComplex.Realization.finite_vertices_of_finite_faces K hK).fintype
   let n := Fintype.card (Option K.vertices)
   let label : E → Fin n := fun x => Fintype.equivFin (Option K.vertices)
     (if hx : x ∈ K.vertices then some ⟨x, hx⟩ else none)
@@ -109,7 +109,7 @@ theorem exists_nondegenerate_extension_of_vertexRestriction
     let AS : Set s := {x | x.val ∈ A}
     have hp : AffineIndependent ℝ (fun x : AS => f x.val.val) := by
       by_cases ht : t.Nonempty
-      · have htD : t ∈ (vertexRestriction K A).faces :=
+      · have htD : t ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K A).faces :=
           ⟨K.down_closed hs (Finset.filter_subset _ _) ht,
             fun x hx => (Finset.mem_filter.mp hx).2⟩
         obtain ⟨B, hB⟩ := hf t htD
@@ -117,7 +117,7 @@ theorem exists_nondegenerate_extension_of_vertexRestriction
           intro x hx y hy he
           exact hinj t htD hx hy ((hB hx).trans (he.trans (hB hy).symm))
         have hind : AffineIndependent ℝ (fun x : t => f x.val) := by
-          convert affineIndependent_of_injOn_convexHull (K.indep htD.1) B hBi using 1
+          convert Maps.affineIndependent_of_injOn_convexHull (K.indep htD.1) B hBi using 1
           funext x
           exact hB (subset_convexHull ℝ _ x.property)
         let j : AS ↪ t :=
@@ -148,7 +148,7 @@ theorem exists_nondegenerate_extension_of_vertexRestriction
       convert hwind s hs using 1
       funext x
       exact hBv x.val x.property
-    obtain ⟨C, hCB, _⟩ := exists_affine_inverse_on_affineSpan (K.nonempty_of_mem_faces hs) B hBi
+    obtain ⟨C, hCB, _⟩ := Maps.exists_affine_inverse_on_affineSpan (K.nonempty_of_mem_faces hs) B hBi
     refine ⟨B, ?_, ?_⟩
     · intro x hx
       exact (hg ⟨x, K.convexHull_subset_space hs hx⟩).trans
@@ -167,7 +167,7 @@ theorem exists_nondegenerate_extension_of_vertexRestriction
       change (B v, (0 : Fin n → ℝ)) = (f v, if v ∈ A then 0 else Pi.single (label v) 1)
       rw [ite_eq_left hvA, hB (subset_convexHull ℝ _ hv)]
     have hxK : x ∈ K.space := K.convexHull_subset_space hs.1 hxs
-    rw [hg ⟨x, hxK⟩, interpolateVertices_eq_affineMap K hK w ⟨s, hs.1⟩ C hCv ⟨x, hxK⟩ hxs]
+    rw [hg ⟨x, hxK⟩, Approximation.Perturbation.interpolateVertices_eq_affineMap K hK w ⟨s, hs.1⟩ C hCv ⟨x, hxK⟩ hxs]
     change (B x, 0) = (f x, 0)
     rw [hB hxs]
   · intro s hs
@@ -184,8 +184,8 @@ def subcomplexFaceCentroids (D : SimplicialComplex ℝ E) : Set E :=
 omit [FiniteDimensional ℝ E] in
 theorem vertexRestriction_barycentric_subcomplex
     (K D : SimplicialComplex ℝ E) (hDK : D.faces ⊆ K.faces) :
-    vertexRestriction (barycentricSubdivision K) (subcomplexFaceCentroids D) =
-      barycentricSubdivision D := by
+    DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision K) (subcomplexFaceCentroids D) =
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D := by
   classical
   apply SimplicialComplex.ext
   ext s
@@ -193,12 +193,12 @@ theorem vertexRestriction_barycentric_subcomplex
   · rintro ⟨⟨C, hCne, hC, hCK, rfl⟩, hA⟩
     refine ⟨C, hCne, hC, ?_, rfl⟩
     intro t ht
-    obtain ⟨u, hu, heq⟩ := hA (mem_chainCentroids.mpr ⟨t, ht, rfl⟩)
-    exact centroid_injective_on_faces K (hDK hu) (hCK t ht) heq ▸ hu
+    obtain ⟨u, hu, heq⟩ := hA (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.mem_chainCentroids.mpr ⟨t, ht, rfl⟩)
+    exact DifferentialGeometry.Topology.SimplicialComplex.Weights.centroid_injective_on_faces K (hDK hu) (hCK t ht) heq ▸ hu
   · rintro ⟨C, hCne, hC, hCD, rfl⟩
     refine ⟨⟨C, hCne, hC, fun t ht => hDK (hCD t ht), rfl⟩, ?_⟩
     intro x hx
-    obtain ⟨t, ht, rfl⟩ := mem_chainCentroids.mp hx
+    obtain ⟨t, ht, rfl⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.mem_chainCentroids.mp hx
     exact ⟨t, hCD t ht, rfl⟩
 
 theorem exists_nondegenerate_PL_extension
@@ -208,27 +208,27 @@ theorem exists_nondegenerate_PL_extension
     (hinj : ∀ s ∈ D.faces, InjOn f (convexHull ℝ (s : Set E))) :
     ∃ n : ℕ, ∃ g : E → F × (Fin n → ℝ),
       (∀ x ∈ D.space, g x = (f x, 0)) ∧
-      (∀ s ∈ (barycentricSubdivision K).faces,
+      (∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision K).faces,
         ∃ B : E →ᵃ[ℝ] (F × (Fin n → ℝ)), EqOn g B (convexHull ℝ (s : Set E))) ∧
-      (∀ s ∈ (barycentricSubdivision K).faces, InjOn g (convexHull ℝ (s : Set E))) := by
+      (∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision K).faces, InjOn g (convexHull ℝ (s : Set E))) := by
   have hfull := vertexRestriction_barycentric_subcomplex K D hDK
-  have hfa : ∀ s ∈ (vertexRestriction (barycentricSubdivision K) (subcomplexFaceCentroids D)).faces,
+  have hfa : ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision K) (subcomplexFaceCentroids D)).faces,
       ∃ B : E →ᵃ[ℝ] F, EqOn f B (convexHull ℝ (s : Set E)) := by
     rw [hfull]
     intro s hs
-    obtain ⟨t, ht, hst⟩ := barycentricSubdivision_refines D s hs
+    obtain ⟨t, ht, hst⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_refines D s hs
     obtain ⟨B, hB⟩ := hf t ht
     exact ⟨B, hB.mono hst⟩
-  have hfi : ∀ s ∈ (vertexRestriction (barycentricSubdivision K) (subcomplexFaceCentroids D)).faces,
+  have hfi : ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision K) (subcomplexFaceCentroids D)).faces,
       InjOn f (convexHull ℝ (s : Set E)) := by
     rw [hfull]
     intro s hs
-    obtain ⟨t, ht, hst⟩ := barycentricSubdivision_refines D s hs
+    obtain ⟨t, ht, hst⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_refines D s hs
     exact (hinj t ht).mono hst
   obtain ⟨n, g, hg, hgaff, hginj⟩ := exists_nondegenerate_extension_of_vertexRestriction
-    (barycentricSubdivision K) (barycentricSubdivision_finite_faces K hK)
+    (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision K) (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_finite_faces K hK)
     (subcomplexFaceCentroids D) f hfa hfi
-  rw [hfull, barycentricSubdivision_space] at hg
+  rw [hfull, DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_space] at hg
   exact ⟨n, g, hg, hgaff, hginj⟩
 
 omit [DecidableEq E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
@@ -252,9 +252,9 @@ noncomputable section
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
 theorem standardFaceCentroid_mem_face {s : Finset ι} (hs : s.Nonempty) :
-    standardFaceCentroid s ∈ convexHull ℝ
+    DifferentialGeometry.Topology.SimplicialComplex.Realization.standardFaceCentroid s ∈ convexHull ℝ
       (s.image (fun i => Pi.single i (1 : ℝ)) : Set (ι → ℝ)) := by
-  rw [standardFaceCentroid_eq_centroid hs, Finset.centroid_eq_centerMass _ hs]
+  rw [DifferentialGeometry.Topology.SimplicialComplex.Realization.standardFaceCentroid_eq_centroid hs, Finset.centroid_eq_centerMass _ hs]
   apply s.centerMass_mem_convexHull
   · intro i hi
     simp only [Finset.centroidWeights_apply, inv_nonneg, Nat.cast_nonneg]
@@ -266,12 +266,12 @@ theorem standardFaceCentroid_mem_face {s : Finset ι} (hs : s.Nonempty) :
 theorem barycentricEvaluation_face_parent
     (P : PreAbstractSimplicialComplex ι) {C : Finset (Finset ι)}
     (hC : C ∈ (abstractBarycentric P).faces) :
-    ∃ s ∈ P.faces, vertexEvaluation standardFaceCentroid '' convexHull ℝ
+    ∃ s ∈ P.faces, DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation DifferentialGeometry.Topology.SimplicialComplex.Realization.standardFaceCentroid '' convexHull ℝ
       (C.image (fun i => Pi.single i (1 : ℝ)) : Set (Finset ι → ℝ)) ⊆
         convexHull ℝ (s.image (fun i => Pi.single i (1 : ℝ)) : Set (ι → ℝ)) := by
   obtain ⟨s, hs, hmax⟩ := hC.2.1.exists_largest hC.1
   refine ⟨s, hC.2.2 s hs, ?_⟩
-  rw [vertexEvaluation_image_face]
+  rw [DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_image_face]
   apply convexHull_min _ (convex_convexHull ℝ _)
   intro z hz
   obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hz
@@ -281,7 +281,7 @@ theorem barycentricEvaluation_face_parent
 theorem doubleBarycentricEvaluation_face_parent
     (P : PreAbstractSimplicialComplex ι) {C : Finset (Finset (Finset ι))}
     (hC : C ∈ (abstractBarycentric (abstractBarycentric P)).faces) :
-    ∃ s ∈ P.faces, doubleBarycentricEvaluation '' convexHull ℝ
+    ∃ s ∈ P.faces, DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricEvaluation '' convexHull ℝ
       (C.image (fun i => Pi.single i (1 : ℝ)) : Set (Finset (Finset ι) → ℝ)) ⊆
         convexHull ℝ (s.image (fun i => Pi.single i (1 : ℝ)) : Set (ι → ℝ)) := by
   obtain ⟨t, ht, hCt⟩ := barycentricEvaluation_face_parent (abstractBarycentric P) hC
@@ -310,7 +310,7 @@ variable {E F : Type*} [DecidableEq E] [DecidableEq F]
 
 def hasNondegeneratePLSubdivision (K : SimplicialComplex ℝ E) (q : K.space → F) : Prop :=
   ∃ R : SimplicialComplex ℝ E,
-    R.faces.Finite ∧ R.space = K.space ∧ simplicialRefines R K ∧
+    R.faces.Finite ∧ R.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R K ∧
     (∀ s ∈ R.faces, ∃ A : E →ᵃ[ℝ] F,
       (∀ x : K.space, x.val ∈ convexHull ℝ (s : Set E) → q x = A x.val) ∧
       InjOn A (convexHull ℝ (s : Set E)))
@@ -319,7 +319,7 @@ omit [DecidableEq E] [DecidableEq F] [FiniteDimensional ℝ E] [FiniteDimensiona
 theorem hasNondegeneratePLSubdivision.exists_total_map
     {K : SimplicialComplex ℝ E} {q : K.space → F} (hq : hasNondegeneratePLSubdivision K q) :
     ∃ R : SimplicialComplex ℝ E, ∃ f : E → F,
-      R.faces.Finite ∧ R.space = K.space ∧ simplicialRefines R K ∧
+      R.faces.Finite ∧ R.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R K ∧
       (∀ x : K.space, f x.val = q x) ∧
       (∀ s ∈ R.faces, ∃ A : E →ᵃ[ℝ] F, EqOn f A (convexHull ℝ (s : Set E))) ∧
       (∀ s ∈ R.faces, InjOn f (convexHull ℝ (s : Set E))) := by
@@ -353,21 +353,21 @@ theorem exists_geometric_double_subdivision
       InjOn W (convexHull ℝ
         (C.image (fun i => Pi.single i (1 : ℝ)) : Set (Finset (Finset ι) → ℝ))))
     (q : K.space → F)
-    (hq : ∀ x : (standardRealization (abstractBarycentric (abstractBarycentric P))).space,
-      q (geometricRealizationHomeomorph P v hv K hfaces
-        (doubleBarycentricRealizationHomeomorph P x)) = W x.val) :
+    (hq : ∀ x : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric P))).space,
+      q (DifferentialGeometry.Topology.SimplicialComplex.Realization.geometricRealizationHomeomorph P v hv K hfaces
+        (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P x)) = W x.val) :
     ∃ R : SimplicialComplex ℝ E,
-      R.faces.Finite ∧ R.space = K.space ∧ simplicialRefines R K ∧
+      R.faces.Finite ∧ R.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R K ∧
       (∀ s ∈ R.faces, ∃ A : E →ᵃ[ℝ] F,
         (∀ x : K.space, x.val ∈ convexHull ℝ (s : Set E) → q x = A x.val) ∧
         InjOn A (convexHull ℝ (s : Set E))) := by
   classical
   let P₂ := abstractBarycentric (abstractBarycentric P)
-  let S := standardRealization P₂
+  let S := DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P₂
   let V : (Finset (Finset ι) → ℝ) →ₗ[ℝ] E :=
-    (vertexEvaluation v).comp doubleBarycentricEvaluation
-  let H : S.space ≃ₜ K.space := (doubleBarycentricRealizationHomeomorph P).trans
-    (geometricRealizationHomeomorph P v hv K hfaces)
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation v).comp DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricEvaluation
+  let H : S.space ≃ₜ K.space := (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P).trans
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.geometricRealizationHomeomorph P v hv K hfaces)
   have hH : ∀ x : S.space, (H x).val = V x.val := fun _ => rfl
   have hV : InjOn V S.space := by
     intro x hx y hy he
@@ -376,9 +376,9 @@ theorem exists_geometric_double_subdivision
   let hVa : ∀ s ∈ S.faces, ∃ A : (Finset (Finset ι) → ℝ) →ᵃ[ℝ] E,
       EqOn V A (convexHull ℝ (s : Set (Finset (Finset ι) → ℝ))) :=
     fun _ _ => ⟨V.toAffineMap, fun _ _ => rfl⟩
-  let R := injectiveImageComplex S V hVa hV
+  let R := Maps.injectiveImageComplex S V hVa hV
   have hRspace : R.space = K.space := by
-    rw [injectiveImageComplex_space]
+    rw [Maps.injectiveImageComplex_space]
     ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
@@ -386,13 +386,13 @@ theorem exists_geometric_double_subdivision
     · intro hy
       obtain ⟨x, hx⟩ := H.surjective ⟨y, hy⟩
       exact ⟨x.val, x.property, congrArg Subtype.val hx⟩
-  have href : simplicialRefines R K := by
+  have href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R K := by
     rintro s ⟨t, ⟨C, hC, rfl⟩, rfl⟩
     obtain ⟨u, hu, hCu⟩ := doubleBarycentricEvaluation_face_parent P hC
     refine ⟨u.image v, hfaces.symm ▸ ⟨u, hu, rfl⟩, ?_⟩
     rw [Finset.coe_image, ← V.image_convexHull]
     rintro _ ⟨x, hx, rfl⟩
-    exact (vertexEvaluation_image_face v u).subset
+    exact (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_image_face v u).subset
       (mem_image_of_mem _ (hCu (mem_image_of_mem _ hx)))
   let inv : E → (Finset (Finset ι) → ℝ) := fun y =>
     if hy : y ∈ K.space then (H.symm ⟨y, hy⟩).val else 0
@@ -402,10 +402,10 @@ theorem exists_geometric_double_subdivision
     simp only [inv, dite_eq_left hmem]
     have he : (⟨V x, hmem⟩ : K.space) = H ⟨x, hx⟩ := rfl
     rw [he, H.symm_apply_apply]
-  refine ⟨R, injectiveImageComplex_finite_faces S (standardRealization_finite_faces P₂)
+  refine ⟨R, Maps.injectiveImageComplex_finite_faces S (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_finite_faces P₂)
     V hVa hV, hRspace, href, ?_⟩
   intro s hs
-  obtain ⟨A, hA⟩ := inverse_affine_on_injectiveImageComplex S V hVa hV inv hinv s hs
+  obtain ⟨A, hA⟩ := Maps.inverse_affine_on_injectiveImageComplex S V hVa hV inv hinv s hs
   refine ⟨W.toAffineMap.comp A, ?_, ?_⟩
   · intro x hx
     have hix : inv x.val = (H.symm x).val := by simp [inv, x.property]
@@ -457,7 +457,7 @@ theorem facewise_image_independent (K : SimplicialComplex ℝ E) (f : E → F)
     intro x hx y hy hxy
     exact hinj s hs hx hy ((hA hx).trans (hxy.trans (hA hy).symm))
   have hindex : AffineIndependent ℝ (fun x : s => f x) := by
-    convert affineIndependent_of_injOn_convexHull (K.indep hs) A hAi using 1
+    convert Maps.affineIndependent_of_injOn_convexHull (K.indep hs) A hAi using 1
     funext x
     exact hA (subset_convexHull ℝ _ x.property)
   have hr : Set.range (fun x : s => f x) = (s.image f : Set F) := by
@@ -475,7 +475,7 @@ theorem exists_compatible_image_triangulation [FiniteDimensional ℝ F]
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ T : SimplicialComplex ℝ F, T.faces.Finite ∧ T.space = f '' K.space ∧
       (∀ t ∈ T.faces, t.card ≤ d + 1) ∧
-      (∀ s ∈ K.faces, (vertexRestriction T (f '' convexHull ℝ (s : Set E))).space =
+      (∀ s ∈ K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s : Set E))).space =
         f '' convexHull ℝ (s : Set E)) ∧
       (∀ t ∈ T.faces, ∃ s ∈ K.faces,
         convexHull ℝ (t : Set F) ⊆ f '' convexHull ℝ (s : Set E)) := by
@@ -486,8 +486,8 @@ theorem exists_compatible_image_triangulation [FiniteDimensional ℝ F]
     facewise_image_independent K f hf hinj s.property
   have himage (s : K.faces) : f '' convexHull ℝ (s.val : Set E) = convexHull ℝ (V s : Set F) := by
     obtain ⟨A, hA⟩ := hf s.val s.property
-    simpa only [V, Finset.coe_image] using image_convexHull_eq_of_eqOn_affineMap f A hA
-  obtain ⟨T₀, hT₀, hspace₀, hparent₀⟩ := exists_complex_finite_convexHulls V
+    simpa only [V, Finset.coe_image] using Maps.image_convexHull_eq_of_eqOn_affineMap f A hA
+  obtain ⟨T₀, hT₀, hspace₀, hparent₀⟩ := Polyhedral.Geometry.exists_complex_finite_convexHulls V
   have hdim₀ : ∀ t ∈ T₀.faces, t.card ≤ d + 1 := by
     intro t ht
     obtain ⟨s, hts⟩ := hparent₀ t ht
@@ -495,7 +495,7 @@ theorem exists_compatible_image_triangulation [FiniteDimensional ℝ F]
       (fun x hx => convexHull_subset_affineSpan _ (hts (subset_convexHull ℝ _ hx)))).trans
       (Finset.card_image_le.trans (hd s.val s.property))
   obtain ⟨T, hT, hspace, href, hdim, hrestr⟩ :=
-    exists_subdivision_containing_simplices T₀ hT₀ V hV hdim₀
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_simplices T₀ hT₀ V hV hdim₀
   have hT₀image : T₀.space = f '' K.space := by
     rw [hspace₀]
     ext y
@@ -563,8 +563,8 @@ theorem exists_facewiseAffineInverse (K : SimplicialComplex ℝ E) (f : E → F)
     have hAi : InjOn A (convexHull ℝ (s.val : Set E)) := by
       intro x hx y hy hxy
       exact hinj s.val s.property hx hy ((hA hx).trans (hxy.trans (hA hy).symm))
-    obtain ⟨B, hBA, _⟩ := exists_affine_inverse_on_affineSpan (K.nonempty_of_mem_faces s.property)
-      A (affineIndependent_of_injOn_convexHull (K.indep s.property) A hAi)
+    obtain ⟨B, hBA, _⟩ := Maps.exists_affine_inverse_on_affineSpan (K.nonempty_of_mem_faces s.property)
+      A (Maps.affineIndependent_of_injOn_convexHull (K.indep s.property) A hAi)
     exact ⟨B, fun x hx => by rw [hA hx]; exact hBA x (convexHull_subset_affineSpan _ hx)⟩
   choose B hB using hex
   exact ⟨⟨B, hB⟩⟩
@@ -586,13 +586,13 @@ variable {E F : Type*} [DecidableEq E] [DecidableEq F]
 omit [DecidableEq F] in
 theorem convexHull_inter_subset_filter_of_vertexRestriction
     (T : SimplicialComplex ℝ F) (S : Set F) [DecidablePred (· ∈ S)]
-    (hS : (vertexRestriction T S).space = S)
+    (hS : (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T S).space = S)
     {t : Finset F} (ht : t ∈ T.faces) :
     convexHull ℝ (t : Set F) ∩ S ⊆
       convexHull ℝ ((t.filter (fun y => y ∈ S) : Finset F) : Set F) := by
   classical
   intro x hx
-  have hxS : x ∈ (vertexRestriction T S).space := hS.symm ▸ hx.2
+  have hxS : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T S).space := hS.symm ▸ hx.2
   obtain ⟨u, hu, hxu⟩ := SimplicialComplex.mem_space_iff.mp hxS
   have h := T.inter_subset_convexHull ht hu.1 ⟨hx.1, hxu⟩
   exact convexHull_mono (fun y hy => by exact Finset.mem_filter.mpr ⟨hy.1, hu.2 hy.2⟩) h
@@ -602,19 +602,19 @@ namespace FacewiseAffineInverse
 variable {K : SimplicialComplex ℝ E} {f : E → F}
 
 def localPullback (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) (s : K.faces) : SimplicialComplex ℝ E :=
-  injectiveImageComplex (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))) (B.inverse s)
+  Maps.injectiveImageComplex (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))) (B.inverse s)
     (fun _ _ => ⟨B.inverse s, fun _ _ => rfl⟩)
     (fun _ hx _ hy hxy => B.injOn s ((hT s).subset hx) ((hT s).subset hy) hxy)
 
 omit [DecidableEq F] in
 theorem localPullback_space (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) (s : K.faces) :
     (B.localPullback T hT s).space = convexHull ℝ (s.val : Set E) := by
   classical
-  erw [localPullback, injectiveImageComplex_space, hT s]
+  erw [localPullback, Maps.injectiveImageComplex_space, hT s]
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -624,21 +624,21 @@ theorem localPullback_space (B : FacewiseAffineInverse K f) (T : SimplicialCompl
 
 omit [DecidableEq F] in
 theorem localPullback_image_face (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) (s : K.faces) {t : Finset F}
-    (ht : t ∈ (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).faces) :
+    (ht : t ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).faces) :
     f '' convexHull ℝ (t.image (B.inverse s) : Set E) = convexHull ℝ (t : Set F) := by
   classical
   rw [Finset.coe_image, ← (B.inverse s).image_convexHull, Set.image_image]
   have hr : EqOn (f ∘ B.inverse s) id (convexHull ℝ (t : Set F)) := by
     intro y hy
     exact B.right_inverse s ((hT s).subset
-      ((vertexRestriction T _).convexHull_subset_space ht hy))
+      ((DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T _).convexHull_subset_space ht hy))
   exact (Set.image_congr hr).trans (Set.image_id _)
 
 theorem localPullback_face_image (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
     (s : K.faces) {t : Finset F}
-    (ht : t ∈ (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).faces) :
+    (ht : t ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).faces) :
     (t.image (B.inverse s)).image f = t := by
   rw [Finset.image_image]
   ext y
@@ -652,7 +652,7 @@ theorem localPullback_face_image (B : FacewiseAffineInverse K f) (T : Simplicial
 omit [DecidableEq F] in
 theorem localPullback_inter_subset_convexHull
     (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E))
     (a b : K.faces) {s t : Finset E}
     (hs : s ∈ (B.localPullback T hT a).faces)
@@ -706,7 +706,7 @@ theorem localPullback_inter_subset_convexHull
   exact ⟨Finset.mem_image.mpr ⟨y, hyu.1, rfl⟩, Finset.mem_image.mpr ⟨y, hyw, hsame.symm⟩⟩
 
 def pullbackComplex (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) : SimplicialComplex ℝ E where
   faces := ⋃ s : K.faces, (B.localPullback T hT s).faces
   isRelLowerSet_faces := by
@@ -726,7 +726,7 @@ def pullbackComplex (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F
 
 omit [DecidableEq F] in
 theorem pullbackComplex_space (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) :
     (B.pullbackComplex T hT).space = K.space := by
   classical
@@ -745,9 +745,9 @@ theorem pullbackComplex_space (B : FacewiseAffineInverse K f) (T : SimplicialCom
 
 omit [DecidableEq F] in
 theorem pullbackComplex_refines (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) :
-    simplicialRefines (B.pullbackComplex T hT) K := by
+    DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines (B.pullbackComplex T hT) K := by
   classical
   intro t ht
   obtain ⟨s, hs⟩ := mem_iUnion.mp ht
@@ -757,17 +757,17 @@ theorem pullbackComplex_refines (B : FacewiseAffineInverse K f) (T : SimplicialC
 omit [DecidableEq F] in
 theorem pullbackComplex_finite_faces (B : FacewiseAffineInverse K f) (hK : K.faces.Finite)
     (T : SimplicialComplex ℝ F) (hTf : T.faces.Finite)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) :
     (B.pullbackComplex T hT).faces.Finite := by
   classical
   let := hK.fintype
   apply finite_iUnion
   intro s
-  exact injectiveImageComplex_finite_faces _ (vertexRestriction_finite_faces T _ hTf) _ _ _
+  exact Maps.injectiveImageComplex_finite_faces _ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction_finite_faces T _ hTf) _ _ _
 
 theorem pullbackComplex_face_image_mem (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) {t : Finset E}
     (ht : t ∈ (B.pullbackComplex T hT).faces) : t.image f ∈ T.faces := by
   obtain ⟨s, hs⟩ := mem_iUnion.mp ht
@@ -776,7 +776,7 @@ theorem pullbackComplex_face_image_mem (B : FacewiseAffineInverse K f) (T : Simp
   exact hu.1
 
 theorem pullbackComplex_surjective_faces (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E))
     (hparent : ∀ t ∈ T.faces, ∃ s ∈ K.faces,
       convexHull ℝ (t : Set F) ⊆ f '' convexHull ℝ (s : Set E)) :
@@ -784,14 +784,14 @@ theorem pullbackComplex_surjective_faces (B : FacewiseAffineInverse K f) (T : Si
   intro t ht
   obtain ⟨s, hs, hts⟩ := hparent t ht
   let a : K.faces := ⟨s, hs⟩
-  have htJ : t ∈ (vertexRestriction T (f '' convexHull ℝ (a.val : Set E))).faces :=
+  have htJ : t ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (a.val : Set E))).faces :=
     ⟨ht, fun y hy => hts (subset_convexHull ℝ _ hy)⟩
   refine ⟨t.image (B.inverse a), mem_iUnion.mpr ⟨a, ?_⟩, B.localPullback_face_image T a htJ⟩
   exact ⟨t, htJ, rfl⟩
 
 omit [DecidableEq F] in
 theorem pullbackComplex_face_card_le (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) {d : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∀ t ∈ (B.pullbackComplex T hT).faces, t.card ≤ d + 1 := by
@@ -801,9 +801,9 @@ theorem pullbackComplex_face_card_le (B : FacewiseAffineInverse K f) (T : Simpli
 omit [DecidableEq F] in
 theorem pullbackComplex_parent_vertexRestriction_space
     (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E)) (a : K.faces) :
-    (vertexRestriction (B.pullbackComplex T hT) (convexHull ℝ (a.val : Set E))).space =
+    (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (B.pullbackComplex T hT) (convexHull ℝ (a.val : Set E))).space =
       convexHull ℝ (a.val : Set E) := by
   classical
   ext x
@@ -822,22 +822,22 @@ theorem pullbackComplex_parent_vertexRestriction_space
 omit [DecidableEq F] in
 theorem pullbackComplex_subcomplex_space
     (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
+    (hT : ∀ s : K.faces, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
       f '' convexHull ℝ (s.val : Set E))
     (D : SimplicialComplex ℝ E) (hDK : D.faces ⊆ K.faces) :
-    (complexRestriction (B.pullbackComplex T hT) D).space = D.space := by
+    (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction (B.pullbackComplex T hT) D).space = D.space := by
   classical
   have hsub : D.space ⊆ K.space := by
     intro x hx
     obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
     exact K.convexHull_subset_space (hDK hs) hxs
   have hcompat : ∀ s ∈ D.faces,
-      (vertexRestriction (B.pullbackComplex T hT) (convexHull ℝ (s : Set E))).space =
+      (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (B.pullbackComplex T hT) (convexHull ℝ (s : Set E))).space =
         (B.pullbackComplex T hT).space ∩ convexHull ℝ (s : Set E) := by
     intro s hs
     rw [B.pullbackComplex_parent_vertexRestriction_space T hT ⟨s, hDK hs⟩,
       B.pullbackComplex_space T hT, inter_eq_right.mpr (K.convexHull_subset_space (hDK hs))]
-  rw [complexRestriction_space_of_compatible _ _ hcompat, B.pullbackComplex_space T hT,
+  rw [DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_compatible _ _ hcompat, B.pullbackComplex_space T hT,
     inter_eq_right.mpr hsub]
 
 end FacewiseAffineInverse
@@ -850,7 +850,7 @@ theorem exists_compatible_simplicial_refinement [FiniteDimensional ℝ F]
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ L : SimplicialComplex ℝ E, ∃ T : SimplicialComplex ℝ F,
       L.faces.Finite ∧ T.faces.Finite ∧ L.space = K.space ∧ T.space = f '' K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
       (∀ t ∈ T.faces, t.card ≤ d + 1) ∧
       (∀ s ∈ L.faces, s.image f ∈ T.faces) ∧
       (∀ t ∈ T.faces, ∃ s ∈ L.faces, s.image f = t) ∧
@@ -862,7 +862,7 @@ theorem exists_compatible_simplicial_refinement [FiniteDimensional ℝ F]
   obtain ⟨B⟩ := exists_facewiseAffineInverse K f hf hinj
   let hT := fun s : K.faces => hTcompat s.val s.property
   let L := B.pullbackComplex T hT
-  have href : simplicialRefines L K := B.pullbackComplex_refines T hT
+  have href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K := B.pullbackComplex_refines T hT
   refine ⟨L, T, B.pullbackComplex_finite_faces hK T hTf hT, hTf,
     B.pullbackComplex_space T hT, hTspace, href, B.pullbackComplex_face_card_le T hT hd,
     hTdim, fun _ hs => B.pullbackComplex_face_image_mem T hT hs,
@@ -898,8 +898,8 @@ def geometricSimplicialVertexMap (L : SimplicialComplex ℝ E) (T : SimplicialCo
 theorem geometricSimplicialVertexMap_face
     (L : SimplicialComplex ℝ E) (T : SimplicialComplex ℝ F)
     (f : E → F) (hmap : ∀ s ∈ L.faces, s.image f ∈ T.faces)
-    {s : Finset L.vertices} (hs : s ∈ (abstractVertexComplex L).faces) :
-    s.image (geometricSimplicialVertexMap L T f hmap) ∈ (abstractVertexComplex T).faces := by
+    {s : Finset L.vertices} (hs : s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L).faces) :
+    s.image (geometricSimplicialVertexMap L T f hmap) ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex T).faces := by
   change (s.image (geometricSimplicialVertexMap L T f hmap)).image Subtype.val ∈ T.faces
   rw [Finset.image_comm (f := (Subtype.val : T.vertices → F))
     (g := geometricSimplicialVertexMap L T f hmap) (f' := (Subtype.val : L.vertices → E))
@@ -910,16 +910,16 @@ theorem geometricSimplicialVertexMap_image_complex
     (L : SimplicialComplex ℝ E) (T : SimplicialComplex ℝ F)
     (f : E → F) (hmap : ∀ s ∈ L.faces, s.image f ∈ T.faces)
     (honto : ∀ t ∈ T.faces, ∃ s ∈ L.faces, s.image f = t) :
-    (abstractVertexComplex L).map (geometricSimplicialVertexMap L T f hmap) =
-      abstractVertexComplex T := by
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L).map (geometricSimplicialVertexMap L T f hmap) =
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex T := by
   ext t
   constructor
   · rintro ⟨s, hs, rfl⟩
     exact geometricSimplicialVertexMap_face L T f hmap hs
   · intro ht
     obtain ⟨u, hu, hut⟩ := honto (t.image Subtype.val) ht
-    have hu' : u ∈ ((abstractVertexComplex L).map Subtype.val).faces :=
-      (abstractVertexComplex_map L).symm ▸ hu
+    have hu' : u ∈ ((DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L).map Subtype.val).faces :=
+      (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex_map L).symm ▸ hu
     obtain ⟨s, hs, hsu⟩ := hu'
     refine ⟨s, hs, ?_⟩
     change s.image (geometricSimplicialVertexMap L T f hmap) = t
@@ -934,7 +934,7 @@ theorem geometricSimplicialVertexMap_injOn_face
     (L : SimplicialComplex ℝ E) (T : SimplicialComplex ℝ F)
     (f : E → F) (hmap : ∀ s ∈ L.faces, s.image f ∈ T.faces)
     (hinj : ∀ s ∈ L.faces, InjOn f (convexHull ℝ (s : Set E))) :
-    ∀ s ∈ (abstractVertexComplex L).faces,
+    ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L).faces,
       (s : Set L.vertices).InjOn (geometricSimplicialVertexMap L T f hmap) := by
   intro s hs x hx y hy hxy
   apply Subtype.ext
@@ -948,24 +948,24 @@ theorem geometricSimplicialVertexMap_evaluation
     [Fintype L.vertices] [Fintype T.vertices]
     (f : E → F) (hmap : ∀ s ∈ L.faces, s.image f ∈ T.faces)
     (hf : ∀ s ∈ L.faces, ∃ A : E →ᵃ[ℝ] F, EqOn f A (convexHull ℝ (s : Set E)))
-    {x : L.vertices → ℝ} (hx : x ∈ (standardRealization (abstractVertexComplex L)).space) :
-    f (vertexEvaluation Subtype.val x) =
-      vertexEvaluation Subtype.val (vertexPushforward (geometricSimplicialVertexMap L T f hmap) x) := by
-  rw [vertexEvaluation_vertexPushforward]
-  obtain ⟨s, hs, hxs⟩ := (standardRealization_mem_space _ _).mp hx
+    {x : L.vertices → ℝ} (hx : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L)).space) :
+    f (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val x) =
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (geometricSimplicialVertexMap L T f hmap) x) := by
+  rw [DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_vertexPushforward]
+  obtain ⟨s, hs, hxs⟩ := (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mem_space _ _).mp hx
   obtain ⟨A, hA⟩ := hf (s.image Subtype.val) hs
-  have hxgeom : vertexEvaluation Subtype.val x ∈ convexHull ℝ (s.image Subtype.val : Set E) :=
-    (vertexEvaluation_image_face Subtype.val s).subset (mem_image_of_mem _ hxs)
+  have hxgeom : DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val x ∈ convexHull ℝ (s.image Subtype.val : Set E) :=
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_image_face Subtype.val s).subset (mem_image_of_mem _ hxs)
   rw [hA hxgeom]
   apply AffineMap.eqOn_affineSpan
-    (f := A.comp (vertexEvaluation (Subtype.val : L.vertices → E)).toAffineMap)
-    (g := (vertexEvaluation (Subtype.val ∘ geometricSimplicialVertexMap L T f hmap)).toAffineMap)
+    (f := A.comp (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation (Subtype.val : L.vertices → E)).toAffineMap)
+    (g := (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation (Subtype.val ∘ geometricSimplicialVertexMap L T f hmap)).toAffineMap)
     (s := (s.image (fun i => Pi.single i (1 : ℝ)) : Set (L.vertices → ℝ)))
   · intro z hz
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hz
-    change A (vertexEvaluation Subtype.val (Pi.single i 1)) =
-      vertexEvaluation (Subtype.val ∘ geometricSimplicialVertexMap L T f hmap) (Pi.single i 1)
-    rw [vertexEvaluation_single, vertexEvaluation_single]
+    change A (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val (Pi.single i 1)) =
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation (Subtype.val ∘ geometricSimplicialVertexMap L T f hmap) (Pi.single i 1)
+    rw [DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_single, DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_single]
     exact (hA (subset_convexHull ℝ _ (Finset.mem_image.mpr ⟨i, hi, rfl⟩))).symm
   · exact convexHull_subset_affineSpan _ hxs
 
@@ -976,26 +976,26 @@ theorem geometricSimplicialVertexMap_fiber_iff
     (f : E → F) (hmap : ∀ s ∈ L.faces, s.image f ∈ T.faces)
     (hf : ∀ s ∈ L.faces, ∃ A : E →ᵃ[ℝ] F, EqOn f A (convexHull ℝ (s : Set E)))
     {x y : L.vertices → ℝ}
-    (hx : x ∈ (standardRealization (abstractVertexComplex L)).space)
-    (hy : y ∈ (standardRealization (abstractVertexComplex L)).space) :
-    f (vertexEvaluation Subtype.val x) = f (vertexEvaluation Subtype.val y) ↔
-      vertexPushforward (geometricSimplicialVertexMap L T f hmap) x =
-        vertexPushforward (geometricSimplicialVertexMap L T f hmap) y := by
+    (hx : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L)).space)
+    (hy : y ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L)).space) :
+    f (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val x) = f (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val y) ↔
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (geometricSimplicialVertexMap L T f hmap) x =
+        DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (geometricSimplicialVertexMap L T f hmap) y := by
   classical
   let : Fintype ↑T.vertices := Fintype.ofFinite ↑T.vertices
   rw [geometricSimplicialVertexMap_evaluation L T f hmap hf hx,
     geometricSimplicialVertexMap_evaluation L T f hmap hf hy]
-  have hm : (abstractVertexComplex L).map (geometricSimplicialVertexMap L T f hmap) ≤
-      abstractVertexComplex T := by
+  have hm : (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L).map (geometricSimplicialVertexMap L T f hmap) ≤
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex T := by
     rintro s ⟨t, ht, rfl⟩
     exact geometricSimplicialVertexMap_face L T f hmap ht
-  have hmem {z : L.vertices → ℝ} (hz : z ∈ (standardRealization (abstractVertexComplex L)).space) :
-      vertexPushforward (geometricSimplicialVertexMap L T f hmap) z ∈
-        (standardRealization (abstractVertexComplex T)).space :=
-    standardRealization_mono hm ((vertexPushforward_image_space _ _).subset (mem_image_of_mem _ hz))
-  exact ⟨fun h => vertexEvaluation_injOn_space (abstractVertexComplex T) Subtype.val
-    Subtype.val_injective T (abstractVertexComplex_map T).symm (hmem hx) (hmem hy) h,
-    congrArg (vertexEvaluation Subtype.val)⟩
+  have hmem {z : L.vertices → ℝ} (hz : z ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L)).space) :
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (geometricSimplicialVertexMap L T f hmap) z ∈
+        (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex T)).space :=
+    DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mono hm ((DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_image_space _ _).subset (mem_image_of_mem _ hz))
+  exact ⟨fun h => DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_injOn_space (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex T) Subtype.val
+    Subtype.val_injective T (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex_map T).symm (hmem hx) (hmem hy) h,
+    congrArg (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val)⟩
 
 theorem exists_compatible_abstract_simplicial_refinement [FiniteDimensional ℝ F]
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (f : E → F)
@@ -1004,10 +1004,10 @@ theorem exists_compatible_abstract_simplicial_refinement [FiniteDimensional ℝ 
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ L : SimplicialComplex ℝ E, ∃ T : SimplicialComplex ℝ F, ∃ q : L.vertices → T.vertices,
       L.faces.Finite ∧ T.faces.Finite ∧ L.space = K.space ∧ T.space = f '' K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
       (∀ t ∈ T.faces, t.card ≤ d + 1) ∧
-      (abstractVertexComplex L).map q = abstractVertexComplex T ∧
-      (∀ s ∈ (abstractVertexComplex L).faces, (s : Set L.vertices).InjOn q) ∧
+      (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L).map q = DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex T ∧
+      (∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L).faces, (s : Set L.vertices).InjOn q) ∧
       (∀ x : L.vertices, (q x).val = f x.val) ∧
       (∀ s ∈ L.faces, ∃ A : E →ᵃ[ℝ] F, EqOn f A (convexHull ℝ (s : Set E))) := by
   obtain ⟨L, T, hL, hT, hspaceL, hspaceT, href, hdimL, hdimT, hmap, honto, hAff, hinjL⟩ :=
@@ -1031,18 +1031,18 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq
 
 def realizedPolyhedralQuotientMap
     (P D : PreAbstractSimplicialComplex ι) (q : ι → κ) :
-    (standardRealization P).space → (subcomplexQuotientComplex P D q).space :=
-  subcomplexQuotientMap P D q ∘ (doubleBarycentricRealizationHomeomorph P).symm
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space → (subcomplexQuotientComplex P D q).space :=
+  subcomplexQuotientMap P D q ∘ (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P).symm
 
 theorem continuous_realizedPolyhedralQuotientMap
     (P D : PreAbstractSimplicialComplex ι) (q : ι → κ) :
     Continuous (realizedPolyhedralQuotientMap P D q) :=
-  (continuous_standardVertexMap _ _).comp (doubleBarycentricRealizationHomeomorph P).symm.continuous
+  (DifferentialGeometry.Topology.SimplicialComplex.Realization.continuous_standardVertexMap _ _).comp (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P).symm.continuous
 
 theorem surjective_realizedPolyhedralQuotientMap
     (P D : PreAbstractSimplicialComplex ι) (q : ι → κ) :
     Function.Surjective (realizedPolyhedralQuotientMap P D q) :=
-  (surjective_standardVertexMap _ _).comp (doubleBarycentricRealizationHomeomorph P).symm.surjective
+  (DifferentialGeometry.Topology.SimplicialComplex.Realization.surjective_standardVertexMap _ _).comp (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P).symm.surjective
 
 theorem isQuotientMap_realizedPolyhedralQuotientMap
     (P D : PreAbstractSimplicialComplex ι) (q : ι → κ) :
@@ -1052,33 +1052,33 @@ theorem isQuotientMap_realizedPolyhedralQuotientMap
 
 @[simp] theorem realizedPolyhedralQuotientMap_subdivision
     (P D : PreAbstractSimplicialComplex ι) (q : ι → κ)
-    (x : (standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
-    realizedPolyhedralQuotientMap P D q (doubleBarycentricRealizationHomeomorph P x) =
+    (x : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
+    realizedPolyhedralQuotientMap P D q (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P x) =
       subcomplexQuotientMap P D q x := by
   simp [realizedPolyhedralQuotientMap]
 
 theorem realizedPolyhedralQuotientMap_fiber_iff
     (P D : PreAbstractSimplicialComplex ι) (hDP : D ≤ P) (q : ι → κ)
     (hq : ∀ s ∈ D.faces, (s : Set ι).InjOn q)
-    (x y : (standardRealization P).space) :
+    (x y : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space) :
     realizedPolyhedralQuotientMap P D q x = realizedPolyhedralQuotientMap P D q y ↔
       x = y ∨
-        (x.val ∈ (standardRealization D).space ∧ y.val ∈ (standardRealization D).space ∧
-          vertexPushforward q x.val = vertexPushforward q y.val) := by
-  let e := doubleBarycentricRealizationHomeomorph P
-  have hxe : doubleBarycentricEvaluation (e.symm x).val = x.val :=
+        (x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization D).space ∧ y.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization D).space ∧
+          DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward q x.val = DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward q y.val) := by
+  let e := DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P
+  have hxe : DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricEvaluation (e.symm x).val = x.val :=
     congrArg Subtype.val (e.apply_symm_apply x)
-  have hye : doubleBarycentricEvaluation (e.symm y).val = y.val :=
+  have hye : DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricEvaluation (e.symm y).val = y.val :=
     congrArg Subtype.val (e.apply_symm_apply y)
-  have hxD : x.val ∈ (standardRealization D).space ↔
-      (e.symm x).val ∈ (standardRealization (abstractBarycentric (abstractBarycentric D))).space := by
-    have h := doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff P D hDP (e.symm x)
-    simpa only [show doubleBarycentricRealizationHomeomorph P = e from rfl,
+  have hxD : x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization D).space ↔
+      (e.symm x).val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric D))).space := by
+    have h := DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff P D hDP (e.symm x)
+    simpa only [show DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P = e from rfl,
       e.apply_symm_apply] using h
-  have hyD : y.val ∈ (standardRealization D).space ↔
-      (e.symm y).val ∈ (standardRealization (abstractBarycentric (abstractBarycentric D))).space := by
-    have h := doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff P D hDP (e.symm y)
-    simpa only [show doubleBarycentricRealizationHomeomorph P = e from rfl,
+  have hyD : y.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization D).space ↔
+      (e.symm y).val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric D))).space := by
+    have h := DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff P D hDP (e.symm y)
+    simpa only [show DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P = e from rfl,
       e.apply_symm_apply] using h
   change subcomplexQuotientMap P D q (e.symm x) = subcomplexQuotientMap P D q (e.symm y) ↔ _
   rw [subcomplexQuotientMap_fiber_iff P D hDP q hq]
@@ -1086,12 +1086,12 @@ theorem realizedPolyhedralQuotientMap_fiber_iff
   · rintro (hxy | ⟨hxA, hyA, hxy⟩)
     · exact Or.inl (e.symm.injective hxy)
     · refine Or.inr ⟨hxD.mpr hxA, hyD.mpr hyA, ?_⟩
-      have he := (doubleFaceImage_eq_iff D q hq hxA hyA).mp hxy
+      have he := (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleFaceImage_eq_iff D q hq hxA hyA).mp hxy
       rwa [hxe, hye] at he
   · rintro (rfl | ⟨hxA, hyA, hxy⟩)
     · exact Or.inl rfl
     · refine Or.inr ⟨hxD.mp hxA, hyD.mp hyA, ?_⟩
-      apply (doubleFaceImage_eq_iff D q hq (hxD.mp hxA) (hyD.mp hyA)).mpr
+      apply (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleFaceImage_eq_iff D q hq (hxD.mp hxA) (hyD.mp hyA)).mpr
       rwa [hxe, hye]
 
 def realizedPolyhedralQuotientHomeomorph
@@ -1103,7 +1103,7 @@ def realizedPolyhedralQuotientHomeomorph
 
 def realizedQuotientImageComplex (D J : PreAbstractSimplicialComplex ι) (q : ι → κ) :
     SimplicialComplex ℝ ((Finset (Finset κ) ⊕ Finset (Finset ι)) → ℝ) :=
-  standardRealization ((abstractBarycentric (abstractBarycentric J)).map
+  DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization ((abstractBarycentric (abstractBarycentric J)).map
     (quotientFaceLabel D.faces (fun s : Finset ι => s.image q)))
 
 theorem realizedQuotientImageComplex_faces_subset
@@ -1116,7 +1116,7 @@ theorem realizedQuotientImageComplex_face_card_le
     (D J : PreAbstractSimplicialComplex ι) (q : ι → κ) {r : ℕ}
     (hr : ∀ s ∈ J.faces, s.card ≤ r) :
     ∀ s ∈ (realizedQuotientImageComplex D J q).faces, s.card ≤ r := by
-  apply standardRealization_face_card_le
+  apply DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_face_card_le
   rintro _ ⟨s, hs, rfl⟩
   exact (Finset.card_image_le).trans
     (abstractBarycentric_face_card_le _ (abstractBarycentric_face_card_le J hr) s hs)
@@ -1124,40 +1124,40 @@ theorem realizedQuotientImageComplex_face_card_le
 theorem realizedQuotientImageComplex_space
     (P D J : PreAbstractSimplicialComplex ι) (hJP : J ≤ P) (q : ι → κ) :
     (realizedQuotientImageComplex D J q).space =
-      (fun x : (standardRealization P).space => (realizedPolyhedralQuotientMap P D q x).val) ''
-        {x | x.val ∈ (standardRealization J).space} := by
+      (fun x : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space => (realizedPolyhedralQuotientMap P D q x).val) ''
+        {x | x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization J).space} := by
   rw [show (realizedQuotientImageComplex D J q).space =
-    vertexPushforward (quotientFaceLabel D.faces (fun s : Finset ι => s.image q)) ''
-      (standardRealization (abstractBarycentric (abstractBarycentric J))).space from
-        (vertexPushforward_image_space _ _).symm]
-  let e := doubleBarycentricRealizationHomeomorph P
+    DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel D.faces (fun s : Finset ι => s.image q)) ''
+      (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric J))).space from
+        (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_image_space _ _).symm]
+  let e := DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P
   ext z
   constructor
   · rintro ⟨x, hx, rfl⟩
-    have hxP := standardRealization_mono
+    have hxP := DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mono
       (abstractBarycentric_mono (abstractBarycentric_mono hJP)) hx
-    let x' : (standardRealization (abstractBarycentric (abstractBarycentric P))).space := ⟨x, hxP⟩
-    refine ⟨e x', (doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff P J hJP x').mpr hx, ?_⟩
+    let x' : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric P))).space := ⟨x, hxP⟩
+    refine ⟨e x', (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff P J hJP x').mpr hx, ?_⟩
     exact congrArg Subtype.val (realizedPolyhedralQuotientMap_subdivision P D q x')
   · rintro ⟨x, hx, rfl⟩
-    change x.val ∈ (standardRealization J).space at hx
+    change x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization J).space at hx
     refine ⟨(e.symm x).val, ?_, rfl⟩
-    apply (doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff P J hJP (e.symm x)).mp
-    simpa only [show doubleBarycentricRealizationHomeomorph P = e from rfl,
+    apply (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff P J hJP (e.symm x)).mp
+    simpa only [show DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P = e from rfl,
       e.apply_symm_apply] using hx
 
 theorem exists_descended_map_realizedPolyhedralQuotient
     {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     (P D : PreAbstractSimplicialComplex ι) (hDP : D ≤ P) (q : ι → κ)
     (hq : ∀ s ∈ D.faces, (s : Set ι).InjOn q)
-    (F : C((standardRealization P).space, Y))
-    (hF : ∀ x y : (standardRealization P).space,
-      x.val ∈ (standardRealization D).space → y.val ∈ (standardRealization D).space →
-      (F x = F y ↔ vertexPushforward q x.val = vertexPushforward q y.val)) :
+    (F : C((DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space, Y))
+    (hF : ∀ x y : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space,
+      x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization D).space → y.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization D).space →
+      (F x = F y ↔ DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward q x.val = DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward q y.val)) :
     ∃ G : C((subcomplexQuotientComplex P D q).space, Y),
       (∀ x, G (realizedPolyhedralQuotientMap P D q x) = F x) ∧
       IsClosedEmbedding (fun z : realizedPolyhedralQuotientMap P D q ''
-        {x | x.val ∈ (standardRealization D).space} => G z.val) := by
+        {x | x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization D).space} => G z.val) := by
   let Q := realizedPolyhedralQuotientMap P D q
   have hQs : Function.Surjective Q := surjective_realizedPolyhedralQuotientMap P D q
   let G : (subcomplexQuotientComplex P D q).space → Y := fun z => F (Function.surjInv hQs z)
@@ -1173,9 +1173,9 @@ theorem exists_descended_map_realizedPolyhedralQuotient
     have he : G ∘ Q = F := funext hfactor
     rw [show G ∘ realizedPolyhedralQuotientMap P D q = F from he]
     exact F.continuous
-  let S : Set (standardRealization P).space := {x | x.val ∈ (standardRealization D).space}
+  let S : Set (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space := {x | x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization D).space}
   have hSc : IsCompact S :=
-    ((isCompact_standardRealization_space D).isClosed.preimage continuous_subtype_val).isCompact
+    ((DifferentialGeometry.Topology.SimplicialComplex.Realization.isCompact_standardRealization_space D).isClosed.preimage continuous_subtype_val).isCompact
   have hQSc : IsCompact (Q '' S) := hSc.image (continuous_realizedPolyhedralQuotientMap P D q)
   let : CompactSpace (Q '' S) := isCompact_iff_compactSpace.mp hQSc
   refine ⟨⟨G, hGc⟩, hfactor, Continuous.isClosedEmbedding
@@ -1224,7 +1224,7 @@ def ambientVertexSubcomplex (K D : SimplicialComplex ℝ E) :
 
 omit [FiniteDimensional ℝ E] in
 theorem ambientVertexSubcomplex_le (K D : SimplicialComplex ℝ E)
-    (hDK : D.faces ⊆ K.faces) : ambientVertexSubcomplex K D ≤ abstractVertexComplex K :=
+    (hDK : D.faces ⊆ K.faces) : ambientVertexSubcomplex K D ≤ DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex K :=
   fun _ hs => hDK hs
 
 omit [FiniteDimensional ℝ E] in
@@ -1250,17 +1250,17 @@ theorem ambientVertexSubcomplex_map (K D : SimplicialComplex ℝ E)
 theorem vertexEvaluation_mem_ambientVertexSubcomplex_iff
     (K D : SimplicialComplex ℝ E) [Fintype K.vertices]
     (hDK : D.faces ⊆ K.faces) {x : K.vertices → ℝ}
-    (hx : x ∈ (standardRealization (abstractVertexComplex K)).space) :
-    vertexEvaluation Subtype.val x ∈ D.space ↔
-      x ∈ (standardRealization (ambientVertexSubcomplex K D)).space := by
-  have himage := vertexEvaluation_image_space (ambientVertexSubcomplex K D)
+    (hx : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex K)).space) :
+    DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val x ∈ D.space ↔
+      x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (ambientVertexSubcomplex K D)).space := by
+  have himage := DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_image_space (ambientVertexSubcomplex K D)
     Subtype.val D (ambientVertexSubcomplex_map K D hDK).symm
   constructor
   · intro h
     obtain ⟨y, hy, he⟩ := himage.symm.subset h
-    have hyK := standardRealization_mono (ambientVertexSubcomplex_le K D hDK) hy
-    have hyx := vertexEvaluation_injOn_space (abstractVertexComplex K) Subtype.val
-      Subtype.val_injective K (abstractVertexComplex_map K).symm hyK hx he
+    have hyK := DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mono (ambientVertexSubcomplex_le K D hDK) hy
+    have hyx := DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_injOn_space (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex K) Subtype.val
+      Subtype.val_injective K (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex_map K).symm hyK hx he
     exact hyx ▸ hy
   · intro h
     exact himage.subset (mem_image_of_mem _ h)
@@ -1278,10 +1278,10 @@ theorem exists_euclidean_complex_model {ι : Type*} [Finite ι]
   let ha : ∀ s ∈ K.faces, ∃ A : (ι → ℝ) →ᵃ[ℝ] EuclideanSpace ℝ (Fin (Fintype.card ι)),
       EqOn e.toHomeomorph A (convexHull ℝ (s : Set (ι → ℝ))) :=
     fun _ _ => ⟨e.toLinearEquiv.toAffineEquiv.toAffineMap, fun _ _ => rfl⟩
-  let Q := homeomorphImageComplex K e.toHomeomorph ha
-  have hspace : Q.space = e.toHomeomorph '' K.space := homeomorphImageComplex_space K _ ha
-  refine ⟨Fintype.card ι, Q, homeomorphImageComplex_finite_faces K hK _ ha,
-    homeomorphImageComplex_face_card_le K _ ha hd, ?_⟩
+  let Q := Maps.homeomorphImageComplex K e.toHomeomorph ha
+  have hspace : Q.space = e.toHomeomorph '' K.space := Maps.homeomorphImageComplex_space K _ ha
+  refine ⟨Fintype.card ι, Q, Maps.homeomorphImageComplex_finite_faces K hK _ ha,
+    Maps.homeomorphImageComplex_face_card_le K _ ha hd, ?_⟩
   exact ⟨(e.toHomeomorph.image K.space).trans (Homeomorph.setCongr hspace.symm)⟩
 
 omit [DecidableEq E] [DecidableEq F] in
@@ -1308,12 +1308,12 @@ theorem exists_geometric_polyhedral_quotient_full
   obtain ⟨B⟩ := exists_facewiseAffineInverse K f hf hinj
   let hT := fun s : K.faces => hTcompat s.val s.property
   let L := B.pullbackComplex T hT
-  let J := complexRestriction L D
+  let J := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction L D
   have hL : L.faces.Finite := B.pullbackComplex_finite_faces hK T hTf hT
   have hLspace : L.space = K.space := B.pullbackComplex_space T hT
   have hJspace : J.space = D.space := B.pullbackComplex_subcomplex_space T hT D hDK
-  have hJL : J.faces ⊆ L.faces := complexRestriction_faces_subset L D
-  have href : simplicialRefines L K := B.pullbackComplex_refines T hT
+  have hJL : J.faces ⊆ L.faces := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset L D
+  have href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K := B.pullbackComplex_refines T hT
   have hmap : ∀ s ∈ L.faces, s.image f ∈ T.faces :=
     fun _ hs => B.pullbackComplex_face_image_mem T hT hs
   have hfL : ∀ s ∈ L.faces, ∃ A : E →ᵃ[ℝ] F, EqOn f A (convexHull ℝ (s : Set E)) := by
@@ -1325,30 +1325,30 @@ theorem exists_geometric_polyhedral_quotient_full
     intro s hs
     obtain ⟨t, ht, hst⟩ := href s hs
     exact (hinj t ht).mono hst
-  let : Fintype L.vertices := (finite_vertices_of_finite_faces L hL).fintype
-  let : Fintype T.vertices := (finite_vertices_of_finite_faces T hTf).fintype
-  let P := abstractVertexComplex L
+  let : Fintype L.vertices := (DifferentialGeometry.Topology.SimplicialComplex.Realization.finite_vertices_of_finite_faces L hL).fintype
+  let : Fintype T.vertices := (DifferentialGeometry.Topology.SimplicialComplex.Realization.finite_vertices_of_finite_faces T hTf).fintype
+  let P := DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex L
   let A := ambientVertexSubcomplex L J
   let v := geometricSimplicialVertexMap L T f hmap
   have hAP : A ≤ P := ambientVertexSubcomplex_le L J hJL
   have hv : ∀ s ∈ A.faces, (s : Set L.vertices).InjOn v :=
     fun s hs => geometricSimplicialVertexMap_injOn_face L T f hmap hinjL s (hAP hs)
-  let H : (standardRealization P).space ≃ₜ K.space :=
-    (geometricRealizationHomeomorph P Subtype.val Subtype.val_injective L
-      (abstractVertexComplex_map L).symm).trans (Homeomorph.setCongr hLspace)
-  have hHeval : ∀ x : (standardRealization P).space,
-      (H x).val = vertexEvaluation Subtype.val x.val := fun _ => rfl
+  let H : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space ≃ₜ K.space :=
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.geometricRealizationHomeomorph P Subtype.val Subtype.val_injective L
+      (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex_map L).symm).trans (Homeomorph.setCongr hLspace)
+  have hHeval : ∀ x : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space,
+      (H x).val = DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val x.val := fun _ => rfl
   have hHinv : ∀ x : K.space,
-      vertexEvaluation Subtype.val (H.symm x).val = x.val := by
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val (H.symm x).val = x.val := by
     intro x
     exact congrArg Subtype.val (H.apply_symm_apply x)
   have hAmem : ∀ x : K.space,
-      (H.symm x).val ∈ (standardRealization A).space ↔ x.val ∈ D.space := by
+      (H.symm x).val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization A).space ↔ x.val ∈ D.space := by
     intro x
     rw [← vertexEvaluation_mem_ambientVertexSubcomplex_iff L J hJL (H.symm x).property,
       hHinv, hJspace]
   have hveq : ∀ x y : K.space,
-      vertexPushforward v (H.symm x).val = vertexPushforward v (H.symm y).val ↔
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward v (H.symm x).val = DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward v (H.symm y).val ↔
         f x.val = f y.val := by
     intro x y
     rw [← geometricSimplicialVertexMap_fiber_iff L T f hmap hfL
@@ -1357,7 +1357,7 @@ theorem exists_geometric_polyhedral_quotient_full
   have hQ₀ : Q₀.faces.Finite := subcomplexQuotientComplex_finite_faces P A v
   have hdim₀ : ∀ s ∈ Q₀.faces, s.card ≤ d + 1 :=
     subcomplexQuotientComplex_face_card_le P A v
-      (abstractVertexComplex_face_card_le L (B.pullbackComplex_face_card_le T hT hd))
+      (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex_face_card_le L (B.pullbackComplex_face_card_le T hT hd))
   let I := Finset (Finset T.vertices) ⊕ Finset (Finset L.vertices)
   let n := Fintype.card I
   let e₀ : (I → ℝ) ≃L[ℝ] (Fin n → ℝ) :=
@@ -1366,34 +1366,34 @@ theorem exists_geometric_polyhedral_quotient_full
   let ha : ∀ s ∈ Q₀.faces, ∃ B : (I → ℝ) →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
       EqOn e.toHomeomorph B (convexHull ℝ (s : Set (I → ℝ))) :=
     fun _ _ => ⟨e.toLinearEquiv.toAffineEquiv.toAffineMap, fun _ _ => rfl⟩
-  let Q := homeomorphImageComplex Q₀ e.toHomeomorph ha
-  have hQ := homeomorphImageComplex_finite_faces Q₀ hQ₀ e.toHomeomorph ha
-  have hdim := homeomorphImageComplex_face_card_le Q₀ e.toHomeomorph ha hdim₀
+  let Q := Maps.homeomorphImageComplex Q₀ e.toHomeomorph ha
+  have hQ := Maps.homeomorphImageComplex_finite_faces Q₀ hQ₀ e.toHomeomorph ha
+  have hdim := Maps.homeomorphImageComplex_face_card_le Q₀ e.toHomeomorph ha hdim₀
   let HQ : Q₀.space ≃ₜ Q.space := (e.toHomeomorph.image Q₀.space).trans
-    (Homeomorph.setCongr (homeomorphImageComplex_space Q₀ e.toHomeomorph ha).symm)
+    (Homeomorph.setCongr (Maps.homeomorphImageComplex_space Q₀ e.toHomeomorph ha).symm)
   let q₀ := realizedPolyhedralQuotientMap P A v
   let q : C(K.space, Q.space) := ⟨HQ ∘ q₀ ∘ H.symm,
     HQ.continuous.comp ((continuous_realizedPolyhedralQuotientMap P A v).comp H.symm.continuous)⟩
   have hqs : Function.Surjective q :=
     HQ.surjective.comp ((surjective_realizedPolyhedralQuotientMap P A v).comp H.symm.surjective)
   let tag := quotientFaceLabel A.faces (fun s : Finset L.vertices => s.image v)
-  let W := e.toLinearMap.comp (vertexPushforward tag)
+  let W := e.toLinearMap.comp (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward tag)
   have hW : ∀ C ∈ (abstractBarycentric (abstractBarycentric P)).faces,
       InjOn W (convexHull ℝ (C.image (fun i => Pi.single i (1 : ℝ)) :
         Set (Finset (Finset L.vertices) → ℝ))) := by
     intro C hC x hx y hy he
-    apply vertexPushforward_injective_of_supported tag
+    apply DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_injective_of_supported tag
       (quotientLabel_injOn_doubleFace P A v hv hC)
-      ((mem_standardFace_iff C x).mp hx).2 ((mem_standardFace_iff C y).mp hy).2
+      ((DifferentialGeometry.Topology.SimplicialComplex.Realization.mem_standardFace_iff C x).mp hx).2 ((DifferentialGeometry.Topology.SimplicialComplex.Realization.mem_standardFace_iff C y).mp hy).2
     exact e.injective he
-  have hWq : ∀ x : (standardRealization (abstractBarycentric (abstractBarycentric P))).space,
-      (q (H (doubleBarycentricRealizationHomeomorph P x))).val = W x.val := by
+  have hWq : ∀ x : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric P))).space,
+      (q (H (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P x))).val = W x.val := by
     intro x
-    change e ((q₀ (H.symm (H (doubleBarycentricRealizationHomeomorph P x)))).val) =
-      e (vertexPushforward tag x.val)
+    change e ((q₀ (H.symm (H (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P x)))).val) =
+      e (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward tag x.val)
     rw [H.symm_apply_apply]
     exact congrArg (fun z => e z.val) (realizedPolyhedralQuotientMap_subdivision P A v x)
-  have hcompact : IsCompact K.space := isCompact_space_of_finite_faces K hK
+  have hcompact : IsCompact K.space := Approximation.isCompact_space_of_finite_faces K hK
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp hcompact
   refine ⟨n, Q, q, hQ, hdim, IsQuotientMap.of_surjective_continuous hqs q.continuous, ?_, ?_, ?_⟩
   · intro x y
@@ -1401,22 +1401,22 @@ theorem exists_geometric_polyhedral_quotient_full
     rw [HQ.injective.eq_iff, realizedPolyhedralQuotientMap_fiber_iff P A hAP v hv,
       H.symm.injective.eq_iff, hAmem, hAmem, hveq]
   · intro N hNK
-    let R := complexRestriction L N
-    have hRL : R.faces ⊆ L.faces := complexRestriction_faces_subset L N
+    let R := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction L N
+    have hRL : R.faces ⊆ L.faces := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset L N
     have hRspace : R.space = N.space := B.pullbackComplex_subcomplex_space T hT N hNK
     let AR := ambientVertexSubcomplex L R
     have hARP : AR ≤ P := ambientVertexSubcomplex_le L R hRL
     let R₀ := realizedQuotientImageComplex A AR v
     have hR₀Q : R₀.faces ⊆ Q₀.faces := realizedQuotientImageComplex_faces_subset P A AR hARP v
     let haR := fun s hs => ha s (hR₀Q hs)
-    let RQ := homeomorphImageComplex R₀ e.toHomeomorph haR
+    let RQ := Maps.homeomorphImageComplex R₀ e.toHomeomorph haR
     refine ⟨RQ, ?_, ?_, ?_, ?_⟩
     · rintro _ ⟨s, hs, rfl⟩
       exact ⟨s, hR₀Q hs, rfl⟩
-    · rw [homeomorphImageComplex_space, realizedQuotientImageComplex_space P A AR hARP v,
+    · rw [Maps.homeomorphImageComplex_space, realizedQuotientImageComplex_space P A AR hARP v,
         image_image]
-      have hmem : ∀ x : (standardRealization P).space,
-          x.val ∈ (standardRealization AR).space ↔ (H x).val ∈ N.space := by
+      have hmem : ∀ x : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space,
+          x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization AR).space ↔ (H x).val ∈ N.space := by
         intro x
         rw [← vertexEvaluation_mem_ambientVertexSubcomplex_iff L R hRL x.property,
           ← hHeval, hRspace]
@@ -1436,31 +1436,31 @@ theorem exists_geometric_polyhedral_quotient_full
       apply realizedQuotientImageComplex_face_card_le A AR v ?_ s hs
       intro u hu
       have hu' : u.image Subtype.val ∈ R.faces := hu
-      obtain ⟨w, hw, huw⟩ := complexRestriction_refines_right L N _ hu'
+      obtain ⟨w, hw, huw⟩ := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right L N _ hu'
       have hc := ((R.indep hu').card_le_card_of_subset_affineSpan
         (fun x hx => convexHull_subset_affineSpan _
           (huw (subset_convexHull ℝ _ hx)))).trans (hr w hw)
       rwa [Finset.card_image_of_injective _ Subtype.val_injective] at hc
     · rintro t ⟨t₀, ⟨t₁, ⟨C, hC, rfl⟩, rfl⟩, rfl⟩
       have hCP := abstractBarycentric_mono (abstractBarycentric_mono hARP) hC
-      let S := standardRealization (abstractBarycentric (abstractBarycentric P))
+      let S := DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric P))
       have hstd : C.image (fun i => Pi.single i (1 : ℝ)) ∈ S.faces := ⟨C, hCP, rfl⟩
       obtain ⟨u, hu, hCu⟩ := doubleBarycentricEvaluation_face_parent AR hC
       have huR : u.image Subtype.val ∈ R.faces := hu
-      obtain ⟨s, hs, hus⟩ := complexRestriction_refines_right L N _ huR
-      obtain ⟨B₀, hB₀, _⟩ := exists_affine_inverse_on_affineSpan
+      obtain ⟨s, hs, hus⟩ := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right L N _ huR
+      obtain ⟨B₀, hB₀, _⟩ := Maps.exists_affine_inverse_on_affineSpan
         (S.nonempty_of_mem_faces hstd) W.toAffineMap
-        (affineIndependent_of_injOn_convexHull (S.indep hstd) W.toAffineMap (hW C hCP))
+        (Maps.affineIndependent_of_injOn_convexHull (S.indep hstd) W.toAffineMap (hW C hCP))
       let V : (Finset (Finset L.vertices) → ℝ) →ₗ[ℝ] E :=
-        (vertexEvaluation Subtype.val).comp doubleBarycentricEvaluation
+        (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation Subtype.val).comp DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricEvaluation
       refine ⟨s, hs, V.toAffineMap.comp B₀, ?_⟩
       have himage : (C.image (fun i => Pi.single i (1 : ℝ))).image W =
           ((C.image tag).image (fun i => Pi.single i (1 : ℝ))).image e.toHomeomorph := by
         simp only [Finset.image_image]
         apply Finset.image_congr
         intro i hi
-        change e (vertexPushforward tag (Pi.single i 1)) = e (Pi.single (tag i) 1)
-        rw [vertexPushforward_single]
+        change e (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward tag (Pi.single i 1)) = e (Pi.single (tag i) 1)
+        rw [DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_single]
       intro y hy
       change y ∈ convexHull ℝ
         ((((C.image tag).image (fun i => Pi.single i (1 : ℝ))).image e.toHomeomorph) :
@@ -1468,25 +1468,25 @@ theorem exists_geometric_polyhedral_quotient_full
       rw [← himage, Finset.coe_image, ← W.image_convexHull] at hy
       obtain ⟨z, hz, rfl⟩ := hy
       let z' : S.space := ⟨z, S.convexHull_subset_space hstd hz⟩
-      refine ⟨H (doubleBarycentricRealizationHomeomorph P z'), ?_, ?_, hWq z'⟩
+      refine ⟨H (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P z'), ?_, ?_, hWq z'⟩
       · change V z = V (B₀ (W z))
         exact congrArg V (hB₀ z (convexHull_subset_affineSpan _ hz)).symm
       · apply hus
-        exact (vertexEvaluation_image_face (Subtype.val : L.vertices → E) u).subset
+        exact (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexEvaluation_image_face (Subtype.val : L.vertices → E) u).subset
           (mem_image_of_mem _ (hCu (mem_image_of_mem _ hz)))
   · let qL : L.space → EuclideanSpace ℝ (Fin n) :=
       fun x => (q (Homeomorph.setCongr hLspace x)).val
-    have hcomm : ∀ x : (standardRealization (abstractBarycentric (abstractBarycentric P))).space,
-        qL (geometricRealizationHomeomorph P Subtype.val Subtype.val_injective L
-          (abstractVertexComplex_map L).symm (doubleBarycentricRealizationHomeomorph P x)) =
+    have hcomm : ∀ x : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric P))).space,
+        qL (DifferentialGeometry.Topology.SimplicialComplex.Realization.geometricRealizationHomeomorph P Subtype.val Subtype.val_injective L
+          (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex_map L).symm (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P x)) =
             W x.val := by
       intro x
-      change e ((q₀ (H.symm (H (doubleBarycentricRealizationHomeomorph P x)))).val) =
-        e (vertexPushforward tag x.val)
+      change e ((q₀ (H.symm (H (DifferentialGeometry.Topology.SimplicialComplex.Realization.doubleBarycentricRealizationHomeomorph P x)))).val) =
+        e (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward tag x.val)
       rw [H.symm_apply_apply]
       exact congrArg (fun z => e z.val) (realizedPolyhedralQuotientMap_subdivision P A v x)
     obtain ⟨R, hR, hRLspace, hRLref, hRaff⟩ := exists_geometric_double_subdivision
-      P Subtype.val Subtype.val_injective L (abstractVertexComplex_map L).symm W hW qL hcomm
+      P Subtype.val Subtype.val_injective L (DifferentialGeometry.Topology.SimplicialComplex.Realization.abstractVertexComplex_map L).symm W hW qL hcomm
     refine ⟨R, hR, hRLspace.trans hLspace, ?_, ?_⟩
     · intro s hs
       obtain ⟨t, ht, hst⟩ := hRLref s hs
@@ -1615,9 +1615,9 @@ theorem exists_geometric_polyhedral_quotient_with_descent
   obtain ⟨n, Q, q, hQ, hdim, hq, hrel⟩ :=
     exists_geometric_polyhedral_quotient K D hK hDK f hf hinj hd
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_space_of_finite_faces K hK)
+    (Approximation.isCompact_space_of_finite_faces K hK)
   have hS : IsCompact {x : K.space | x.val ∈ D.space} :=
-    ((isCompact_space_of_finite_faces D (hK.subset hDK)).isClosed.preimage
+    ((Approximation.isCompact_space_of_finite_faces D (hK.subset hDK)).isClosed.preimage
       continuous_subtype_val).isCompact
   obtain ⟨G, hfactor, hemb⟩ := exists_descended_map_of_subspace_fibers q hq
     {x | x.val ∈ D.space} hS (fun x => f x.val) hrel F₀
@@ -1652,9 +1652,9 @@ theorem exists_geometric_polyhedral_quotient_full_with_descent
   obtain ⟨n, Q, q, hQ, hdim, hq, hrel, himages, hPL⟩ :=
     exists_geometric_polyhedral_quotient_full K D hK hDK f hf hinj hd
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_space_of_finite_faces K hK)
+    (Approximation.isCompact_space_of_finite_faces K hK)
   have hS : IsCompact {x : K.space | x.val ∈ D.space} :=
-    ((isCompact_space_of_finite_faces D (hK.subset hDK)).isClosed.preimage
+    ((Approximation.isCompact_space_of_finite_faces D (hK.subset hDK)).isClosed.preimage
       continuous_subtype_val).isCompact
   obtain ⟨G, hfactor, hemb⟩ := exists_descended_map_of_subspace_fibers q hq
     {x | x.val ∈ D.space} hS (fun x => f x.val) hrel F₀
@@ -1695,10 +1695,10 @@ theorem exists_local_geometric_polyhedral_quotient
       hasNondegeneratePLSubdivision K (fun x => (q x).val) := by
   classical
   obtain ⟨m, g, hg, hgaff, hginj⟩ := exists_nondegenerate_PL_extension K D hK hDK f hf hinj
-  let KB := barycentricSubdivision K
-  let DB := barycentricSubdivision D
-  have hKBspace : KB.space = K.space := barycentricSubdivision_space K
-  have hDBspace : DB.space = D.space := barycentricSubdivision_space D
+  let KB := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision K
+  let DB := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D
+  have hKBspace : KB.space = K.space := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_space K
+  have hDBspace : DB.space = D.space := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_space D
   let H : KB.space ≃ₜ K.space := Homeomorph.setCongr hKBspace
   let FB : C(KB.space, M) := ⟨F₀ ∘ H, F₀.continuous.comp H.continuous⟩
   have hFB : ∀ x y : KB.space, x.val ∈ DB.space → y.val ∈ DB.space →
@@ -1709,8 +1709,8 @@ theorem exists_local_geometric_polyhedral_quotient
     exact (hF (H x) (H y) hxD hyD).trans (extension_fiber_iff hg hxD hyD).symm
   obtain ⟨n, Q, qB, G, hQ, hdim, hqB, hrelB, hfactorB, hembB, himagesB, hPLB⟩ :=
     exists_geometric_polyhedral_quotient_full_with_descent KB DB
-      (barycentricSubdivision_finite_faces K hK) (barycentricSubdivision_faces_subset hDK)
-      g hgaff hginj ((barycentricSubdivision_refines K).face_card_le hd) FB hFB
+      (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_finite_faces K hK) (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_faces_subset hDK)
+      g hgaff hginj ((DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_refines K).face_card_le hd) FB hFB
   let q : C(K.space, Q.space) := ⟨qB ∘ H.symm, qB.continuous.comp H.symm.continuous⟩
   have hq : IsQuotientMap q := hqB.comp H.symm.isQuotientMap
   have hrel : ∀ x y : K.space, q x = q y ↔
@@ -1748,9 +1748,9 @@ theorem exists_local_geometric_polyhedral_quotient
   refine ⟨n, Q, q, G, hQ, hdim, hq, hrel, hfactor, hemb, ?_, ?_⟩
   · intro J hJK
     obtain ⟨R, hRQ, hRspace, hRdim, hsections⟩ :=
-      himagesB (barycentricSubdivision J) (barycentricSubdivision_faces_subset hJK)
+      himagesB (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision J) (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_faces_subset hJK)
     refine ⟨R, hRQ, ?_, ?_, ?_⟩
-    · rw [hRspace, barycentricSubdivision_space J]
+    · rw [hRspace, DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_space J]
       ext z
       constructor
       · rintro ⟨x, hx, rfl⟩
@@ -1761,10 +1761,10 @@ theorem exists_local_geometric_polyhedral_quotient
         exact ⟨H.symm x, hx, rfl⟩
     · intro r hr
       apply hRdim r
-      simpa only [barycentricSubdivisionIter] using barycentricSubdivisionIter_face_card_le_nat J hr 1
+      simpa only [DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter] using DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_face_card_le_nat J hr 1
     · intro t ht
       obtain ⟨u, hu, B, hB⟩ := hsections t ht
-      obtain ⟨s, hs, hus⟩ := barycentricSubdivision_refines J u hu
+      obtain ⟨s, hs, hus⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_refines J u hu
       refine ⟨s, hs, B, ?_⟩
       intro y hy
       obtain ⟨x, hxB, hxu, hqx⟩ := hB y hy
@@ -1773,11 +1773,11 @@ theorem exists_local_geometric_polyhedral_quotient
       rwa [H.symm_apply_apply]
   · obtain ⟨R, hR, hRspace, hRref, hRaff⟩ := hPLB
     refine ⟨R, hR, hRspace.trans hKBspace,
-      hRref.trans (barycentricSubdivision_refines K), ?_⟩
+      hRref.trans (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_refines K), ?_⟩
     intro s hs
     obtain ⟨B, hB, hBi⟩ := hRaff s hs
     exact ⟨B, fun x hx => hB (H.symm x) hx, hBi⟩
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient

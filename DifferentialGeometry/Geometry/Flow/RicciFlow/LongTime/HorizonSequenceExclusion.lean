@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeSeq
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Analysis.Calculus
 
@@ -14,20 +13,18 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
-namespace ObservedHistory
 
-theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem hbd_hor_of_leftShift {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {ηfine C1f C2f m η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     (hη₁ : η₁ ≤ ηfine) (hηf : ηfine < 1 / 11) (hC1₁ : max C1₁ 9 ≤ C1f) (hC2₁ : C2₁ ≤ C2f)
@@ -35,7 +32,7 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hlocH : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
-        (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+        (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
         (σ : Icc (0 : ℝ) H.horizon) (hsT : σ ≤ Tn) (has : aSeed ≤ σ)
         (y : (H.stageAt σ).Carrier),
@@ -44,7 +41,7 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
         LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-          (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
+          (fun t z => ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             ηfine C1f C2f z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
           (fun t z => if h : aSeed ≤ t ∧ t ≤ Tn then
@@ -56,10 +53,10 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
           (riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
               (H.activeStage_mono hsT)) y))
-    (hcw : ∀ (Pst : OrientedThreeStage.{u}) (gg : Pst.Metric) (x : Pst.Carrier)
-      (W : Geometry.Neck.SpatialCanonicalWitness gg η₁ C1₁ C2₁ x), W.capTubeHasNeckChart η₁ →
-      ((∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) →
-      ∃ W' : Geometry.Neck.SpatialCanonicalWitness gg ηfine C1f C2f x,
+    (hcw : ∀ (Pst : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gg : Pst.Metric) (x : Pst.Carrier)
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness gg η₁ C1₁ C2₁ x), W.capTubeHasNeckChart η₁ →
+      ((∃ c d, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) →
+      ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness gg ηfine C1f C2f x,
         W'.capTubeHasNeckChart ηfine ∧ W'.HasMargins m)
     (hrerunF8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -70,7 +67,7 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -105,7 +102,7 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -136,7 +133,7 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
     hsel hgood hwin hwin' hroom hradii hH
   have hloc : ∀ k, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
-        (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
+        (fun t z => ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
           ηfine C1f C2f z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
         (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
         (fun t z => if h : aSeed k ≤ t ∧ t ≤ Tn k then
@@ -173,6 +170,6 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
     hgood' hwin2 hwin3 hroom' hradii'
     (fun k => ⟨(hlt k).1, (hlt k).2.trans_eq (hH (φ k)).2⟩)
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -10,11 +10,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Analysis.Normed.Tensor
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,45 +25,45 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma coframeS_zero_eq_unitZeroSec
     (g : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (K₀ : Fin 0 → Fin n) :
-    coframeS (I := I) (M := M) g x 0 e K₀ = unitZeroSec (I := I) (M := M) x := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀ = DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
   classical
-  apply Tensor0SBundle.Tensor0SSpace.toModel_injective
+  apply DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  have hL : Tensor0SBundle.Tensor0SSpace.toModel
-      (coframeS (I := I) (M := M) g x 0 e K₀) m = 1 := by
-    have h1 : Tensor0SBundle.Tensor0SSpace.toModel
-        (coframeS (I := I) (M := M) g x 0 e K₀) m =
-        coframeS (I := I) (M := M) g x 0 e K₀ (fun k : Fin 0 => k.elim0) := by
+  have hL : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀) m = 1 := by
+    have h1 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀) m =
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀ (fun k : Fin 0 => k.elim0) := by
       apply congrArg
       funext k; exact k.elim0
-    rw [h1, coframeS_apply (I := I) (M := M) g x 0 e K₀ (fun k : Fin 0 => k.elim0)]
+    rw [h1, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.coframeS_apply (I := I) (M := M) g x 0 e K₀ (fun k : Fin 0 => k.elim0)]
     simp
-  have hR : Tensor0SBundle.Tensor0SSpace.toModel
-      (unitZeroSec (I := I) (M := M) x) m = 1 := by
-    rw [unitZeroSec_apply (I := I) (M := M) x,
-      Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
+  have hR : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) m = 1 := by
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply (I := I) (M := M) x,
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_ofModel]
     rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
   rw [hL, hR]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem riemannianFiberNormSq_twoSlotContraction_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
-    (T : Tensor0SBundle.TensorRSSpace 0 (s + 1 + 1) I x)
+    (T : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 (s + 1 + 1) I x)
     (w : TangentSpace I x) (hw : g.inner x w w ≤ 1)
-    (U : Tensor0SBundle.TensorRSSpace 0 s I x)
+    (U : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 s I x)
     (hU : ∀ m : Fin s → E,
-      Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace s I x from U)
-            (unitZeroSec (I := I) (M := M) x)) m =
-        Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace (s + 1 + 1) I x from T)
-            (unitZeroSec (I := I) (M := M) x))
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+          ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I x from U)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m =
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+          ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I x →L[ℝ]
+              DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (s + 1 + 1) I x from T)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m))) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 s x U ≤
-      riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1 + 1) x T := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq (I := I) (M := M) g 0 s x U ≤
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1 + 1) x T := by
   classical
   let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g.toRiemannianMetric.toCore x
   have hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
@@ -102,37 +101,37 @@ theorem riemannianFiberNormSq_twoSlotContraction_le
       refine Finset.sum_congr rfl (fun i _ => ?_); rw [hinner_eq (eob i) v]
     rw [hcongr, hrepr]
   have hreprS : ∀ S : TensorRSSpace 0 s I x,
-      riemannianFiberNormSq (I := I) (M := M) g 0 s x S =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq (I := I) (M := M) g 0 s x S =
         ∑ K : Fin 0 → Fin n, ∑ J : Fin s → Fin n,
-          fiberNormSqSummand (I := I) (M := M) g x 0 s S n e K J := fun S => rfl
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqSummand (I := I) (M := M) g x 0 s S n e K J := fun S => rfl
   have hreprT : ∀ S : TensorRSSpace 0 (s + 1 + 1) I x,
-      riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1 + 1) x S =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1 + 1) x S =
         ∑ K : Fin 0 → Fin n, ∑ J : Fin (s + 1 + 1) → Fin n,
-          fiberNormSqSummand (I := I) (M := M) g x 0 (s + 1 + 1) S n e K J := fun S => rfl
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqSummand (I := I) (M := M) g x 0 (s + 1 + 1) S n e K J := fun S => rfl
   set Uu : Tensor0SSpace s I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from U)
-      (unitZeroSec (I := I) (M := M) x) with hUu_def
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) with hUu_def
   set Tu : Tensor0SSpace (s + 1 + 1) I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from T)
-      (unitZeroSec (I := I) (M := M) x) with hTu_def
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) with hTu_def
   set D : Fin n → Fin n → (Fin s → Fin n) → ℝ :=
     fun a b J => Tensor0SSpace.toModel Tu
       (Fin.cons (em a) (Fin.cons (em b) (fun k : Fin s => em (J k)))) with hD_def
   have hcomp : ∀ J : Fin s → Fin n,
-      fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J =
         ∑ a : Fin n, ∑ b : Fin n,
           (g.inner x (e a) w * g.inner x (e b) w) • D a b J := by
     intro J
-    have hUcomp : fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J =
+    have hUcomp : DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J =
         Tensor0SSpace.toModel Uu (fun k : Fin s => em (J k)) := by
       have hco : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
           (fun k => g.inner x (e (K₀ k))) : Tensor0SSpace 0 I x) =
-          unitZeroSec (I := I) (M := M) x := by
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
         rw [show ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
             (fun k => g.inner x (e (K₀ k))) : Tensor0SSpace 0 I x) =
-            coframeS (I := I) (M := M) g x 0 e K₀ from rfl]
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀ from rfl]
         exact coframeS_zero_eq_unitZeroSec (I := I) (M := M) g x e K₀
-      unfold fiberNormSqComponent
+      unfold DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent
       rw [hco, hUu_def]
       rfl
     rw [hUcomp]
@@ -150,7 +149,7 @@ theorem riemannianFiberNormSq_twoSlotContraction_le
           (tensor0SCurry (I := I) (M := M) (s + 1) x Tu (e a))
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w)
             (fun k : Fin s => em (J k))) :=
-      tensor0S_uncurry_cons_eval_of_expansion (I := I) (M := M) Tu
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.tensor0S_uncurry_cons_eval_of_expansion (I := I) (M := M) Tu
         (fun a => g.inner x (e a) w) e w (hexp w)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w)
           (fun k : Fin s => em (J k)))
@@ -164,7 +163,7 @@ theorem riemannianFiberNormSq_twoSlotContraction_le
           (tensor0SCurry (I := I) (M := M) s x
             (tensor0SCurry (I := I) (M := M) (s + 1) x Tu (e a)) (e b))
           (fun k : Fin s => em (J k)) :=
-      tensor0S_uncurry_cons_eval_of_expansion (I := I) (M := M)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.tensor0S_uncurry_cons_eval_of_expansion (I := I) (M := M)
         (tensor0SCurry (I := I) (M := M) (s + 1) x Tu (e a))
         (fun b => g.inner x (e b) w) e w (hexp w) (fun k : Fin s => em (J k))
     rw [hstep2, Finset.smul_sum]
@@ -174,27 +173,27 @@ theorem riemannianFiberNormSq_twoSlotContraction_le
           (tensor0SCurry (I := I) (M := M) (s + 1) x Tu (e a)) (e b))
         (fun k : Fin s => em (J k)) = D a b J := by
       rw [hD_def]
-      have hcurry_b := TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
+      have hcurry_b := Multilinear.Bundle.tensor0S_curry_toModel_apply (I := I) (M := M)
         (tensor0SCurry (I := I) (M := M) (s + 1) x Tu (e a)) (em b)
         (fun k : Fin s => em (J k))
       simp only [hem_def, ContinuousLinearEquiv.symm_apply_apply] at hcurry_b
       rw [hcurry_b]
-      have hcurry_a := TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
+      have hcurry_a := Multilinear.Bundle.tensor0S_curry_toModel_apply (I := I) (M := M)
         Tu (em a) (Fin.cons (em b) (fun k : Fin s => em (J k)))
       simp only [hem_def, ContinuousLinearEquiv.symm_apply_apply] at hcurry_a
       rw [hcurry_a]
     rw [hcurry2]
     exact (mul_smul (g.inner x (e a) w) (g.inner x (e b) w) (D a b J)).symm
   have hDcomp : ∀ (a b : Fin n) (J : Fin s → Fin n),
-      fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
           (Fin.cons a (Fin.cons b J)) = D a b J := by
     intro a b J
     have hco : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
         (fun k => g.inner x (e (K₀ k))) : Tensor0SSpace 0 I x) =
-        unitZeroSec (I := I) (M := M) x := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
       rw [show ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
           (fun k => g.inner x (e (K₀ k))) : Tensor0SSpace 0 I x) =
-          coframeS (I := I) (M := M) g x 0 e K₀ from rfl]
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀ from rfl]
       exact coframeS_zero_eq_unitZeroSec (I := I) (M := M) g x e K₀
     have htuple : (fun k : Fin (s + 1 + 1) =>
           em ((Fin.cons a (Fin.cons b J) : Fin (s + 1 + 1) → Fin n) k)) =
@@ -207,21 +206,21 @@ theorem riemannianFiberNormSq_twoSlotContraction_le
         · rfl
         · intro i; rfl
     have hTcomp :
-        fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
             (Fin.cons a (Fin.cons b J)) =
           Tensor0SSpace.toModel Tu (fun k : Fin (s + 1 + 1) =>
             em ((Fin.cons a (Fin.cons b J) : Fin (s + 1 + 1) → Fin n) k)) := by
-      unfold fiberNormSqComponent
+      unfold DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent
       rw [hco, hTu_def]
       rfl
     rw [hTcomp, htuple, hD_def]
   have hCS : ∀ J : Fin s → Fin n,
-      (fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J) ^ 2 ≤
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J) ^ 2 ≤
         ∑ a : Fin n, ∑ b : Fin n,
-          (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
             (Fin.cons a (Fin.cons b J))) ^ 2 := by
     intro J
-    have hflat : fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J =
+    have hflat : DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J =
         ∑ p : Fin n × Fin n,
           (g.inner x (e p.1) w * g.inner x (e p.2) w) * D p.1 p.2 J := by
       rw [hcomp J, Fintype.sum_prod_type]
@@ -259,51 +258,51 @@ theorem riemannianFiberNormSq_twoSlotContraction_le
       _ = ∑ a : Fin n, ∑ b : Fin n, (D a b J) ^ 2 := by
           rw [one_mul, Fintype.sum_prod_type]
       _ = ∑ a : Fin n, ∑ b : Fin n,
-            (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
               (Fin.cons a (Fin.cons b J))) ^ 2 := by
           refine Finset.sum_congr rfl (fun a _ => ?_)
           refine Finset.sum_congr rfl (fun b _ => ?_)
           rw [hDcomp a b J]
-  rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS U K₀]
-  rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x (s + 1 + 1) e hreprT T K₀]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS U K₀]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x (s + 1 + 1) e hreprT T K₀]
   have hexpandT : ∑ J'' : Fin (s + 1 + 1) → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀ J'') ^ 2 =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀ J'') ^ 2 =
       ∑ a : Fin n, ∑ b : Fin n, ∑ J : Fin s → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
           (Fin.cons a (Fin.cons b J))) ^ 2 := by
     rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1 + 1) => Fin n))
           (fun pr : Fin n × (Fin (s + 1) → Fin n) =>
-            (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
               (Fin.cons pr.1 pr.2)) ^ 2)
           (fun J'' : Fin (s + 1 + 1) → Fin n =>
-            (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀ J'') ^ 2)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀ J'') ^ 2)
           (fun pr => rfl)]
     rw [Fintype.sum_prod_type]
     refine Finset.sum_congr rfl (fun a _ => ?_)
     rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
           (fun pr : Fin n × (Fin s → Fin n) =>
-            (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
               (Fin.cons a (Fin.cons pr.1 pr.2))) ^ 2)
           (fun J' : Fin (s + 1) → Fin n =>
-            (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
               (Fin.cons a J')) ^ 2)
           (fun pr => rfl)]
     rw [Fintype.sum_prod_type]
   rw [hexpandT]
   calc ∑ J : Fin s → Fin n,
-          (fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J) ^ 2
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 s U n e K₀ J) ^ 2
       ≤ ∑ J : Fin s → Fin n, ∑ a : Fin n, ∑ b : Fin n,
-            (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
               (Fin.cons a (Fin.cons b J))) ^ 2 :=
         Finset.sum_le_sum (fun J _ => hCS J)
     _ = ∑ a : Fin n, ∑ b : Fin n, ∑ J : Fin s → Fin n,
-            (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
               (Fin.cons a (Fin.cons b J))) ^ 2 := by
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl (fun a _ => ?_)
         rw [Finset.sum_comm]
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Normed.Tensor
 
 end

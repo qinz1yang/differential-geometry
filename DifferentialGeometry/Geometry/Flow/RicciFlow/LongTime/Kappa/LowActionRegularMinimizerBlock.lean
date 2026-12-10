@@ -10,24 +10,23 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open ObservedHistory
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory
   (exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def ureRequest (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ) (Cderiv : ℝ≥0) :
+def ureRequest (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ) (Cderiv : ℝ≥0) :
     ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ :=
   if hc : 0 < c then
     Classical.choose
       (exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests.{u}
-        (windowBarrierA₀ P₀ g₀) c StandardCap.transitionEnd Cderiv
+        (windowBarrierA₀ P₀ g₀) c DifferentialGeometry.Geometry.Neck.transitionEnd Cderiv
         (windowBarrierA₀_spec P₀ g₀).1 hc le_rfl)
   else fun _ _ _ _ _ => (0, 0, 0, 0)
 
@@ -49,7 +48,7 @@ private theorem sqrt_three_quarters_mul (r : ℝ) :
   rw [Real.sqrt_div (by norm_num) 4, h4]
   ring
 
-theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (identification : InitialIdentification P g R.toHistory)
     (params : CutoffParameters) (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
     {Bf : ℝ} (hBf : ScalarFloor R Bf) (Cderiv : ℝ≥0)
@@ -57,7 +56,7 @@ theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : OrientedThreeStag
     (hA : 0 < A) (hT : 2 * r ^ 2 < (t : ℝ))
     (hseed : hasSmallParabolicCurvature R.toHistory t p r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      ballVolume (R.toHistory.stageMetric (R.toHistory.activeStage t) t) p r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (R.toHistory.stageMetric (R.toHistory.activeStage t) t) p r)
     {b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t) (hb : (b : ℝ) = (t : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace R.toHistory (R.toHistory.activeStage b)
       (R.toHistory.activeStage t) (R.toHistory.activeStage_mono hbt) p)
@@ -103,7 +102,7 @@ theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : OrientedThreeStag
           (R.stage (R.toHistory.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))).Carrier,
         IsOpen U ∧
         ENNReal.ofReal (ureBlockKappa A * (Real.sqrt (3 / 4) * r) ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (R.stage (R.toHistory.activeStage
               (clockSlice R t (Real.sqrt (3 / 4) * r)))).Carrier
             (R.toHistory.stageMetric
@@ -126,15 +125,15 @@ theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : OrientedThreeStag
     lt_of_lt_of_le (by norm_num) params.recenterConstant_ge_four
   have hspec := Classical.choose_spec
     (exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests.{u}
-      a₀ params.recenterConstant StandardCap.transitionEnd Cderiv ha₀ hc le_rfl)
+      a₀ params.recenterConstant DifferentialGeometry.Geometry.Neck.transitionEnd Cderiv ha₀ hc le_rfl)
   have hreq : ureRequest P g params.recenterConstant Cderiv = Classical.choose
       (exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests.{u}
-        a₀ params.recenterConstant StandardCap.transitionEnd Cderiv ha₀ hc le_rfl) := by
+        a₀ params.recenterConstant DifferentialGeometry.Geometry.Neck.transitionEnd Cderiv ha₀ hc le_rfl) := by
     unfold ureRequest
     rw [dite_eq_left hc]
   rw [← hreq] at hspec
   have hvol' : ENNReal.ofReal ((max A 1)⁻¹ * r ^ 3) ≤
-      ballVolume (R.toHistory.stageMetric (R.toHistory.activeStage t) t) p r := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (R.toHistory.stageMetric (R.toHistory.activeStage t) t) p r := by
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hvol
     have hinv : (max A 1)⁻¹ ≤ A⁻¹ := inv_anti₀ hA (le_max_left _ _)
     exact mul_le_mul_of_nonneg_right hinv (by positivity)
@@ -145,7 +144,7 @@ theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : OrientedThreeStag
   obtain ⟨⟨hle₁, -⟩, hcost₁⟩ := hlow
   unfold sliceCost at hcost₁
   rw [dite_eq_left hle₁, hv₁] at hcost₁
-  rw [ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor _ _ hle₁ _
+  rw [EventData.ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor _ _ hle₁ _
     (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))] at hcost₁
   set E : ℝ := Real.exp (cutoffBarrierConst (max A 1) / 2 + 32 / Real.sqrt 2) with hE
   have hEpos : 0 < E := Real.exp_pos _
@@ -176,11 +175,11 @@ theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : OrientedThreeStag
       rw [← hact] at hval hvlt
       exact ⟨act, hval, WithTop.coe_lt_coe.mp hvlt⟩
     · exfalso
-      rw [ObservedHistory.regularizedCost_eq_top_of_no_competitor _ _ _ _ _ _ _ _ _ _
+      rw [EventData.ObservedHistory.regularizedCost_eq_top_of_no_competitor _ _ _ _ _ _ _ _ _ _
         (Set.not_nonempty_iff_eq_empty.mp hne)] at hlt
       exact not_top_lt hlt
-  have hURE := ObservedHistory.exists_uniform_regular_endpoint_block_of_half_clock_action
-    a₀ params.recenterConstant StandardCap.transitionEnd Cderiv ha₀ le_rfl
+  have hURE := EventData.ObservedHistory.exists_uniform_regular_endpoint_block_of_half_clock_action
+    a₀ params.recenterConstant DifferentialGeometry.Geometry.Neck.transitionEnd Cderiv ha₀ le_rfl
     (ureRequest P g params.recenterConstant Cderiv) hspec.2.1 R.toHistory params records
     le_rfl hstart.1 hstart.2 t p x r (max A 1) hA' hT hseed hvol' b hbt hb seedTrace s₁ hbs₁
     hs₁t hs₁ q₁ hq₁ actionHalf hActionHalf hBudget has hat nodeA nodeE nodeR nodeQ nodeRho
@@ -199,11 +198,11 @@ theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : OrientedThreeStag
   have hle : R.toHistory.activeStage (clockSlice R t (Real.sqrt 3 * r / 2)) ≤
       R.toHistory.activeStage t := R.toHistory.activeStage_mono hat
   refine ⟨⟨hle, ?_⟩, ?_⟩
-  · rw [hsv, ObservedHistory.regularMinimizerEndpoints_eq_of_scalar_lower_bound_le hfloor _ _ hle
+  · rw [hsv, EventData.ObservedHistory.regularMinimizerEndpoints_eq_of_scalar_lower_bound_le hfloor _ _ hle
       _ (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))]
     exact hyE
   · unfold sliceCost
-    rw [dite_eq_left hle, hsv, ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor
+    rw [dite_eq_left hle, hsv, EventData.ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor
       _ _ hle _ (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))]
     exact hyc
 

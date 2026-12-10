@@ -13,7 +13,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -37,7 +36,7 @@ theorem twoFormMetricData_inner_congrLeft
           (ι := Fin 2) b) =
       (twoFormMetricData (I := I) gSource x).inner a b := by
   rw [twoFormMetricData_inner, twoFormMetricData_inner]
-  rw [← DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE
+  rw [← DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_tensor0SPullbackCLE
     (I := I) gSource gTarget x y 2 e hiso]
   rw [tensor0SPullbackCLE_twoFormTensorAt_congrLeft,
     tensor0SPullbackCLE_twoFormTensorAt_congrLeft]

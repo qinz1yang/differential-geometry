@@ -10,10 +10,9 @@ noncomputable section
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -27,8 +26,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 theorem dirichletLocalWeakPartialLp_dirichletNirenbergTest_expanded
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -73,4 +71,4 @@ theorem dirichletLocalWeakPartialLp_dirichletNirenbergTest_expanded
     ((chosenWeakPartialOrZero_memLp_of_mem hf.memW1p j).locallyIntegrable (by norm_num))
     ((hGp.restrict Ω).locallyIntegrable (by norm_num))
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

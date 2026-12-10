@@ -13,7 +13,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -28,4 +28,4 @@ theorem parallel_lattice_periods_coprime (b : Basis (Fin 3) ℝ E3) (u v : E3)
       b u v hu hv hu0 hparallel
   exact ⟨t, m, n, ht, hmt, hnt, hcop⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

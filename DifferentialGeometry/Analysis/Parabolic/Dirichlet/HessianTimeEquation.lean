@@ -14,13 +14,11 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -37,9 +35,9 @@ private local instance : MeasurableSpace EuStd :=
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -55,7 +53,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -70,14 +68,14 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
     let B := fun i (p : ℝ × EuStd) =>
-      DifferentialGeometry.Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i
+      DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeffOnE (I := I_hs) α (X p.1) i
         ((toEuclidean (E := EuN)).symm p.2)
     let τ := fun (p : ℝ × EuStd) => traceTimeDerivMetric (I := I_hs) G.metric p.1
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2))
@@ -180,7 +178,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     intro φ hφ hφc hφs
     exact integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       (hU.locallyIntegrable (by norm_num)) ((hV i).locallyIntegrable (by norm_num)) i
-      (hfirst i) φ hφ hφc (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+      (hfirst i) φ hφ hφc (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
   have htime (k) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
       (∫ p, V k p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, DR k p * φ p ∂ν := by
@@ -190,7 +188,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     exact hc.trans (integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((Lp.memLp R).locallyIntegrable (by norm_num))
       ((Lp.memLp (DR k)).locallyIntegrable (by norm_num)) k (hDR k) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl)))
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl)))
   have hKsym (k i l) : K k i l = K k l i := by
     apply Lp.ext
     apply (Measure.ae_prod_iff_ae_ae
@@ -203,10 +201,10 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
       (EuclideanSpace.single i 1) (EuclideanSpace.single l 1) hi hl hil hli
       (hilLp.locallyIntegrable (by norm_num)) (hliLp.locallyIntegrable (by norm_num))
   have hρall : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ Ω) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
-      (prod_mono Subset.rfl (subset_closure.trans (hΩs.trans (image_mono interior_subset))))
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+      (_root_.Set.prod_mono Subset.rfl (subset_closure.trans (hΩs.trans (image_mono interior_subset))))
   have hAall (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ Ω) :=
-    MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
       (subset_closure.trans hΩs) i j
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
@@ -215,13 +213,13 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
   have hlift (f : ℝ × EuStd → ℝ) (hc : ContinuousOn f (D.regular ×ˢ Ω)) : MemLp f ∞ ν := by
-    have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
+    have hb := (hc.mono (_root_.Set.prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+      (_root_.Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
   have hPO : Ioo t₀ t₁ ×ˢ Ω₀ ⊆ D.regular ×ˢ Ω :=
-    prod_mono (fun t ht => hreg ⟨ht₀.le.trans ht.1.le, ht.2.le.trans ht₁.le⟩) hsub
+    _root_.Set.prod_mono (fun t ht => hreg ⟨ht₀.le.trans ht.1.le, ht.2.le.trans ht₁.le⟩) hsub
   have hHint (k i) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
       (∫ p, V k p * fderiv ℝ φ p (0, EuclideanSpace.single i 1) ∂ν) =
@@ -230,7 +228,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     exact integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((hV k).locallyIntegrable (by norm_num))
       ((Lp.memLp (H k i)).locallyIntegrable (by norm_num)) i (hsecond k i) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
   have hKint (k i j) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
       (∫ p, H k i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) =
@@ -239,7 +237,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     exact integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((Lp.memLp (H k i)).locallyIntegrable (by norm_num))
       ((Lp.memLp (K k i j)).locallyIntegrable (by norm_num)) j (hK k i j) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
   have hDFint (k l) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
       (∫ p, F k p * fderiv ℝ φ p (0, EuclideanSpace.single l 1) ∂ν) =
@@ -248,7 +246,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     exact integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((Lp.memLp (F k)).locallyIntegrable (by norm_num))
       ((Lp.memLp (DF k l)).locallyIntegrable (by norm_num)) l (hDF k l) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
   choose S hSformula hS using fun k l => by
     have hDA (i j) : ContDiffOn ℝ (⊤ : ℕ∞)
         (fun p => fderiv ℝ (A i j) p (0, EuclideanSpace.single l 1))
@@ -285,9 +283,9 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation_fixed_density
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -303,7 +301,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation_fixed_density
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -318,11 +316,11 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation_fixed_density
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
-    let σ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) q α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let σ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) q α p.2
     let r := fun p => ρ p / σ p
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     ∃ H : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
       ∃ K : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
         Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
@@ -360,7 +358,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation_fixed_density
   obtain ⟨S, _, hS⟩ := hSbase
   refine ⟨H, K, S, hH, hHsym, hK, hKsym, hS, ?_⟩
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
-  have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+  have hchart : Ω ⊆ Elliptic.chartTargetEuclid (I := I_hs) α :=
     subset_closure.trans (hΩs.trans (image_mono interior_subset))
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
@@ -369,8 +367,8 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation_fixed_density
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
   have hσmem : MemLp σ ∞ ν := by
-    have hs : MemLp (MetricExtension.densityOnEuclid (I := I_hs) q α) ∞ (volume.restrict Ω₀) :=
-      ((MetricExtension.densityOnEuclid_contDiffOn q α).continuousOn.mono
+    have hs : MemLp (Elliptic.densityOnEuclid (I := I_hs) q α) ∞ (volume.restrict Ω₀) :=
+      ((Elliptic.densityOnEuclid_contDiffOn q α).continuousOn.mono
         (hΩ₀Ω.trans hchart)).memLp_top_of_subset_isCompact hΩ₀c hΩ₀.measurableSet subset_closure
     exact hs.comp_snd μ
   have hJ : Ioo t₀ t₁ ⊆ D.regular :=
@@ -384,9 +382,9 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation_fixed_density
 
 theorem IsWeakEvolutionSolution.exists_lp_cutoff_hessian_source_dual
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -402,7 +400,7 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_hessian_source_dual
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -418,11 +416,11 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_hessian_source_dual
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
-    let σ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) q α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let σ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) q α p.2
     let r := fun p => ρ p / σ p
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     ∃ H : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
       ∃ K : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
         Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
@@ -472,35 +470,35 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_hessian_source_dual
   refine ⟨H, K, S, hH, hHsym, hK, hKsym, hS, hfixed, ?_⟩
   intro C P Q B
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
-  have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+  have hchart : Ω ⊆ Elliptic.chartTargetEuclid (I := I_hs) α :=
     subset_closure.trans (hΩs.trans (image_mono interior_subset))
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
     hΩ₀Ω.trans (subset_closure.trans hΩs)
   have hρall : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ Ω) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl hchart)
   have hσall : ContDiffOn ℝ (⊤ : ℕ∞) σ (D.regular ×ˢ Ω) :=
-    (MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
+    (Elliptic.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
       (fun p hp => hchart hp.2)
   have hσne (p : ℝ × EuStd) (hp : p.2 ∈ Ω) : σ p ≠ 0 :=
-    (MetricExtension.densityOnEuclid_pos q α (hchart hp)).ne'
+    (Elliptic.densityOnEuclid_pos q α (hchart hp)).ne'
   have hρne (p : ℝ × EuStd) (hp : p.2 ∈ Ω) : ρ p ≠ 0 :=
-    (MetricExtension.densityOnEuclid_pos (G.metric p.1) α (hchart hp)).ne'
+    (Elliptic.densityOnEuclid_pos (G.metric p.1) α (hchart hp)).ne'
   have hrall : ContDiffOn ℝ (⊤ : ℕ∞) r (D.regular ×ˢ Ω) :=
     hρall.div hσall (fun p hp => hσne p hp.2)
   have hrne (p : ℝ × EuStd) (hp : p ∈ D.regular ×ˢ Ω) : r p ≠ 0 :=
     div_ne_zero (hρne p hp.2) (hσne p hp.2)
   have hAall (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ Ω) :=
-    MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
       (subset_closure.trans hΩs) i j
   have hηall : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : ℝ × EuStd => η p.2) (D.regular ×ˢ Ω) :=
     (hη.comp contDiff_snd).contDiffOn
   have hlift (f : ℝ × EuStd → ℝ) (hc : ContinuousOn f (D.regular ×ˢ Ω)) : MemLp f ∞ ν := by
-    have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
+    have hb := (hc.mono (_root_.Set.prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+      (_root_.Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
   have hrinv : MemLp (fun p => (r p)⁻¹) ∞ ν := hlift _ (hrall.inv hrne).continuousOn
@@ -572,8 +570,8 @@ private theorem integral_matrix_flux
 omit [T2Space M] [CompactSpace M] in
 private theorem integral_chart_cutoff_tensor_test
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -582,11 +580,11 @@ private theorem integral_chart_cutoff_tensor_test
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηs : tsupport η ⊆ Ω₀) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (G.metric p.1) α p.2
-    let σ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid q α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (G.metric p.1) α p.2
+    let σ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid q α p.2
     let r := fun p => ρ p / σ p
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
     ∀ (V : Lp ℝ 2 ν) (K : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν) (C : ℝ × EuStd → ℝ),
       let P := fun j p => ∑ i, A i j p * K i p
       let Q := fun j p => ∑ i, (η p.2 / r p) * A i j p * K i p
@@ -621,24 +619,24 @@ private theorem integral_chart_cutoff_tensor_test
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
   have hρall : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ Ω) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl hchart)
   have hσall : ContDiffOn ℝ (⊤ : ℕ∞) σ (D.regular ×ˢ Ω) :=
-    (MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
+    (Elliptic.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
       (fun p hp => hchart hp.2)
   have hσne (p : ℝ × EuStd) (hp : p.2 ∈ Ω) : σ p ≠ 0 :=
-    (MetricExtension.densityOnEuclid_pos q α (hchart hp)).ne'
+    (Elliptic.densityOnEuclid_pos q α (hchart hp)).ne'
   have hρne (p : ℝ × EuStd) (hp : p.2 ∈ Ω) : ρ p ≠ 0 :=
-    (MetricExtension.densityOnEuclid_pos (G.metric p.1) α (hchart hp)).ne'
+    (Elliptic.densityOnEuclid_pos (G.metric p.1) α (hchart hp)).ne'
   have hrall := hρall.div hσall (fun p hp => hσne p hp.2)
   have hrne (p : ℝ × EuStd) (hp : p ∈ D.regular ×ˢ Ω) : r p ≠ 0 :=
     div_ne_zero (hρne p hp.2) (hσne p hp.2)
   have hAmem (i j) : MemLp (A i j) (∞ : ℝ≥0∞) ν := by
-    have hc := MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
+    have hc := Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
       (subset_closure.trans hΩs) i j
-    have hb := (hc.continuousOn.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
+    have hb := (hc.continuousOn.mono (_root_.Set.prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+      (_root_.Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
   have hSsub : Ioo t₀ t₁ ×ˢ Ω₀ ⊆ D.regular ×ˢ Ω := by
@@ -649,7 +647,7 @@ private theorem integral_chart_cutoff_tensor_test
   let U : Set EuStd := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hU : IsOpen U := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
   have hψU : ContDiffOn ℝ (⊤ : ℕ∞) ψ U := by
-    apply (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn α z.smooth).comp
+    apply (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn α z.smooth).comp
       (toEuclidean (E := EuN)).symm.contDiff.contDiffOn
     rintro y ⟨x, hx, rfl⟩
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hx
@@ -723,9 +721,9 @@ private theorem integral_chart_cutoff_tensor_test
 
 theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_dual_deriv
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -741,7 +739,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_dual_deriv
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -757,11 +755,11 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_dual_deriv
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηs : tsupport η ⊆ Ω₀) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
-    let σ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) q α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let σ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) q α p.2
     let r := fun p => ρ p / σ p
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     ∃ H : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
       ∃ K : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
         Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
@@ -794,7 +792,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_dual_deriv
           Lp (H1ComplDirichlet q) 2 μ,
         (∀ k l, ∀ᵐ t ∂μ,
           (H1ComplDirichletToLp q (v k l t) : M → ℝ) =ᵐ[
-            riemannianVolumeMeasure (I := I_hs) (M := M) q]
+            Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
             chartPullback I_hs α (fun z => η z * H k l (t, z))) ∧
         ∀ k l, ∃ ℓ : Lp (H1ComplDirichlet q →L[ℝ] ℝ) 2 μ,
           ∃ w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) (t₁ - t₀),

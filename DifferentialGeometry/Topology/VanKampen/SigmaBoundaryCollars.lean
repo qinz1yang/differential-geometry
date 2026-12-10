@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {ι X : Type*} {S : ι → Type*}
   [TopologicalSpace X] [∀ i, TopologicalSpace (S i)]
@@ -50,4 +50,4 @@ theorem sigma_range (c : ∀ i, TwoSidedCollar (e i))
     obtain ⟨i, ⟨⟨s, t⟩, rfl⟩⟩ := mem_iUnion.mp hx
     exact ⟨(⟨i, s⟩, t), rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

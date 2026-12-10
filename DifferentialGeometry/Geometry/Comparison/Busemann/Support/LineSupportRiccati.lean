@@ -20,16 +20,14 @@ open Bundle Filter Manifold Set
 open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -62,7 +60,7 @@ theorem gradient_dist_normSq_eq_one
   have hfin : riemannianEDist I q x ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top q x
-  have h := gradient_riemannianEDist_normSq_eq_one_of_complete (I := I) g hEnorm q x hqx hfin hd'
+  have h := Distance.gradient_riemannianEDist_normSq_eq_one_of_complete (I := I) g hEnorm q x hqx hfin hd'
   simpa only [hfun] using h
 
 theorem gradient_const_sub_dist_normSq_eq_one
@@ -118,7 +116,7 @@ theorem gradient_lineDistanceSupport_on_line
   let eta := intrinsicGeodesic (I := I) g hEnorm p u
   have hcont : (fun t => eta (t + s)) = intrinsicGeodesic (I := I) g hEnorm
       (eta s) (curveVelocity (I := I) eta s) := by
-    with_unfolding_all exact intrinsicGeodesic_continuation (I := I) g hEnorm p u s
+    with_unfolding_all exact Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm p u s
   have hshift : Isometry (fun t : ℝ≥0 => intrinsicGeodesic (I := I) g hEnorm
       (eta s) (curveVelocity (I := I) eta s) (t : ℝ)) := by
     apply Isometry.of_dist_eq
@@ -129,12 +127,12 @@ theorem gradient_lineDistanceSupport_on_line
     rfl
   have hv : g.inner (eta s) (curveVelocity (I := I) eta s)
       (curveVelocity (I := I) eta s) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u s).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u s).trans hu
   have hend : intrinsicGeodesic (I := I) g hEnorm (eta s)
       (curveVelocity (I := I) eta s) (R - s) = eta R := by
     have h := congrFun hcont (R - s)
     simpa only [sub_add_cancel] using h.symm
-  have h := gradient_intrinsic_ray_distance_support (I := I) g hEnorm (eta s)
+  have h := Busemann.Ray.gradient_intrinsic_ray_distance_support (I := I) g hEnorm (eta s)
     (curveVelocity (I := I) eta s) hv hshift s (R - s) (sub_pos.mpr hR)
   have heq : (fun x => s + (R - s) - dist x (intrinsicGeodesic (I := I) g hEnorm
       (eta s) (curveVelocity (I := I) eta s) (R - s))) = lineDistanceSupport eta R := by
@@ -145,7 +143,7 @@ theorem gradient_lineDistanceSupport_on_line
   rw [heq] at h
   exact h
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end
 end
@@ -159,15 +157,15 @@ open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -224,7 +222,7 @@ private theorem hessian_norm_continuous_at_on (g : SmoothRiemannianMetric I M)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) {x : M} (hx : x ∈ U) :
     ContinuousAt (fun y => chartHessFrobeniusSq (I := I) g f y) x := by
   obtain ⟨F, hF, hFf⟩ := DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
-  apply (DifferentialGeometry.Analysis.Laplacian.chartHessFrobeniusSq_continuous
+  apply (DifferentialGeometry.Analysis.Elliptic.chartHessFrobeniusSq_continuous
     (I := I) g hF).continuousAt.congr
   filter_upwards [hFf.eventuallyEq_nhds] with y hy
   exact hessian_norm_germ g hy
@@ -380,6 +378,6 @@ theorem integral_lineDistanceSupport_hessianNorm_le
 
 end Line
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end

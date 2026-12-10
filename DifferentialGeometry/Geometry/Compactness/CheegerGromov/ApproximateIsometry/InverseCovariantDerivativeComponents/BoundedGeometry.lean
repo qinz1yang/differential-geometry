@@ -15,46 +15,43 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
+
 
 open Set Filter _root_.Topology
-open Bundle _root_.Manifold
+open _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.RicciFlow
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
+theorem inv_cov_comp_tail
+    (inp : Gluing.MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (Vmetric U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
+    (Vmetric U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack r → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (gInf : LiveSlot L inp.pack r →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack r →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergenceOn (I := I) inp P L hr phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergenceOn (I := I) inp P L hr phi hphi
       d.chart Vmetric U C0 C1 aInf Jinf Jbarinf gInf)
     {R S T Vrad : Real} (hRS : R < S) (hST : S < T)
     (hroom : T + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < Vrad)
@@ -70,7 +67,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
     letI : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
       ContinuousLinearMap.toNormedSpace
     let Lphi := L.subseq hphi
-    let A : LiveSlot L inp.pack r → Nat → Nat → E → E :=
+    let A : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat → E → E :=
       fun alpha k l z =>
         let Yk := X.obj (Lphi.φ k)
         let Yl := X.obj (Lphi.φ l)
@@ -85,12 +82,12 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         letI : T2Space Yl.M := Yl.t2
         letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
         let chiK := d.chart (Lphi.φ k)
-          (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
         let chiL := d.chart (Lphi.φ l)
-          (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-        chiL.inv (stageComparisonMap inp P Lphi r hr k l
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
+        chiL.inv (Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l
           (chiK.hom z) (chart := d.chart))
-    let G : LiveSlot L inp.pack r → Nat → Nat → E → E :=
+    let G : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat → E → E :=
       fun alpha k l w =>
         let Yk := X.obj (Lphi.φ k)
         let Yl := X.obj (Lphi.φ l)
@@ -107,29 +104,29 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         letI : T2Space Yl.M := Yl.t2
         letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
         let chiK := d.chart (Lphi.φ k)
-          (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
         let chiL := d.chart (Lphi.φ l)
-          (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-        let F := stageComparisonMap inp P Lphi r hr k l
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
+        let F := Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l
           (chart := d.chart)
         chiK.inv
           (Function.invFunOn F (Metric.ball Yk.basepoint T) (chiL.hom w))
-    let B : LiveSlot L inp.pack r → Nat →
+    let B : Gluing.CenterMap.LiveSlot L inp.pack r → Nat →
         E → (E →L[Real] E →L[Real] Real) := fun alpha k =>
-      NormalChartFamily.metric d.chart (Lphi.φ k)
-        (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
-    let Q : LiveSlot L inp.pack r → Nat → Nat →
+      NormalCoordinates.NormalChartFamily.metric d.chart (Lphi.φ k)
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+    let Q : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat →
         E → (E →L[Real] E →L[Real] Real) := fun alpha k l w =>
-      _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (B alpha k (G alpha k l w), fderiv Real (G alpha k l) w)
-    let Gamma : LiveSlot L inp.pack r → Nat → E →
+    let Gamma : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → E →
         Fin (Module.finrank Real E) → Fin (Module.finrank Real E) →
           Fin (Module.finrank Real E) → Real := fun alpha l z i j m =>
       e.coord m
-        (MetricKoszul.raisedKoszulOp
+        (Geodesic.Equation.MetricSpray.raisedKoszulOp
           (B alpha l z) (fderiv Real (B alpha l) z)
           (e i) (e j))
-    let tower : (alpha : LiveSlot L inp.pack r) →
+    let tower : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
         (k l a : Nat) → E →
           (Fin (2 + a) → Fin (Module.finrank Real E)) → Real :=
       fun alpha k l a =>
@@ -137,7 +134,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
           (fun i _ => e i) (Gamma alpha l)
           (fun w slots => (Q alpha k l w - B alpha l w)
             (e (slots 0)) (e (slots 1))) a
-    ∃ eta : LiveSlot L inp.pack r → Real,
+    ∃ eta : Gluing.CenterMap.LiveSlot L inp.pack r → Real,
       (∀ alpha, 0 < eta alpha) ∧
       ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N,
         let Yk := X.obj (Lphi.φ k)
@@ -148,9 +145,9 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ k)).ms
         ∀ y ∈ Lphi.hatSourceBall inp.decay P R k,
-          ∃ (alpha : LiveSlot L inp.pack r) (z : E),
+          ∃ (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) (z : E),
             (d.chart (Lphi.φ k)
-              (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))).hom z = y ∧
+              (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))).hom z = y ∧
             Metric.closedBall z (eta alpha) ⊆ interior (C0 alpha) ∧
             ∀ a ≤ p, ∀ slots : Fin (2 + a) →
                 Fin (Module.finrank Real E),
@@ -166,7 +163,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
     ContinuousLinearMap.toNormedSpace
   dsimp only
   let Lphi := L.subseq hphi
-  let A : LiveSlot L inp.pack r → Nat → Nat → E → E :=
+  let A : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat → E → E :=
     fun alpha k l z =>
       let Yk := X.obj (Lphi.φ k)
       let Yl := X.obj (Lphi.φ l)
@@ -181,12 +178,12 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
       let chiK := d.chart (Lphi.φ k)
-        (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
       let chiL := d.chart (Lphi.φ l)
-        (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-      chiL.inv (stageComparisonMap inp P Lphi r hr k l
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
+      chiL.inv (Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l
         (chiK.hom z) (chart := d.chart))
-  let G : LiveSlot L inp.pack r → Nat → Nat → E → E :=
+  let G : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat → E → E :=
     fun alpha k l w =>
       let Yk := X.obj (Lphi.φ k)
       let Yl := X.obj (Lphi.φ l)
@@ -203,29 +200,29 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
       let chiK := d.chart (Lphi.φ k)
-        (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
       let chiL := d.chart (Lphi.φ l)
-        (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-      let F := stageComparisonMap inp P Lphi r hr k l
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
+      let F := Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l
         (chart := d.chart)
       chiK.inv
         (Function.invFunOn F (Metric.ball Yk.basepoint T) (chiL.hom w))
-  let B : LiveSlot L inp.pack r → Nat →
+  let B : Gluing.CenterMap.LiveSlot L inp.pack r → Nat →
       E → (E →L[Real] E →L[Real] Real) := fun alpha k =>
-    NormalChartFamily.metric d.chart (Lphi.φ k)
-      (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
-  let Q : LiveSlot L inp.pack r → Nat → Nat →
+    NormalCoordinates.NormalChartFamily.metric d.chart (Lphi.φ k)
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+  let Q : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat →
       E → (E →L[Real] E →L[Real] Real) := fun alpha k l w =>
-    _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+    _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
       (B alpha k (G alpha k l w), fderiv Real (G alpha k l) w)
-  let Gamma : LiveSlot L inp.pack r → Nat → E →
+  let Gamma : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → E →
       Fin (Module.finrank Real E) → Fin (Module.finrank Real E) →
         Fin (Module.finrank Real E) → Real := fun alpha l z i j m =>
     e.coord m
-      (MetricKoszul.raisedKoszulOp
+      (Geodesic.Equation.MetricSpray.raisedKoszulOp
         (B alpha l z) (fderiv Real (B alpha l) z)
         (e i) (e j))
-  let tower : (alpha : LiveSlot L inp.pack r) →
+  let tower : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       (k l a : Nat) → E →
         (Fin (2 + a) → Fin (Module.finrank Real E)) → Real :=
     fun alpha k l a =>
@@ -240,13 +237,13 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
   have hTr : T < r := by linarith
   have hSr : S < r := hST.trans hTr
   have hraw := hdata
-  dsimp only [HasSupportedCenterMapConvergenceOn] at hraw
+  dsimp only [Gluing.CenterMap.Convergence.HasSupportedCenterMapConvergenceOn] at hraw
   rcases hraw with
     ⟨_hUraw, _hU8, _hC0raw, _hC1raw, _hC01raw, _hC1Uraw,
       _hconvex, _hzero, hbufferData, _hcore, _hgeom, _hlim,
       _hweight, _htrans, _hsmooth⟩
   obtain ⟨eta, heta, hcover⟩ := hbufferData
-  have hlocal : ∀ (alpha : LiveSlot L inp.pack r) (a : Fin (p + 1)),
+  have hlocal : ∀ (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) (a : Fin (p + 1)),
       ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N, ∀ z : E,
         Metric.closedBall z (eta alpha) ⊆ interior (C0 alpha) →
         let Yk := X.obj (Lphi.φ k)
@@ -257,7 +254,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ k)).ms
         let chiK := d.chart (Lphi.φ k)
-          (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
         chiK.hom z ∈ Lphi.hatSourceBall inp.decay P R k →
           ∀ slots : Fin (2 + (a : Nat)) → Fin (Module.finrank Real E),
             |tower alpha k l a (A alpha k l z) slots| < eps := by
@@ -278,7 +275,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ (k n))).ms
         let chiK := d.chart (Lphi.φ (k n))
-          (seqCenterD inp.decay P Lphi (k n) (alpha.1 : Nat))
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (k n) (alpha.1 : Nat))
         chiK.hom (z n) ∈ Lphi.hatSourceBall inp.decay P R (k n) ∧
           ∃ slots : Fin (2 + (a : Nat)) → Fin (Module.finrank Real E),
             eps ≤ |tower alpha (k n) (l n) a
@@ -297,7 +294,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ (k n))).ms
         let chiK := d.chart (Lphi.φ (k n))
-          (seqCenterD inp.decay P Lphi (k n) (alpha.1 : Nat))
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (k n) (alpha.1 : Nat))
         chiK.hom (z n) ∈ Lphi.hatSourceBall inp.decay P R (k n) :=
       fun n => (hrest' n).1
     choose slots hbad using fun n => (hrest' n).2
@@ -330,7 +327,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
         (d.chart (Lphi.φ (kn n))
-          (seqCenterD inp.decay P Lphi (kn n)
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n)
             (alpha.1 : Nat))).hom (zn n) ∈
               Lphi.hatSourceBall inp.decay P R (kn n) := by
       intro n
@@ -350,14 +347,14 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         letI : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
         Set.MapsTo
           (d.chart (Lphi.φ (kn n))
-            (seqCenterD inp.decay P Lphi (kn n)
+            (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n)
               (alpha.1 : Nat))).hom
           W (Lphi.hatSourceBall inp.decay P S (kn n)) := by
       simpa only [V, W, Lphi] using hstay
-    have hAconvW : MapCInfConvergenceOnCompacts W
+    have hAconvW : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W
         (fun n => A alpha (kn n) (ln n)) id := by
       simpa only [A, Lphi] using
-        HasStageJetConvergenceOn.chart_convergence (I := I) inp P L hr phi hphi
+        Gluing.StageComparison.HasStageJetConvergenceOn.chart_convergence (I := I) inp P L hr phi hphi
           d.chart Vmetric U C0 C1 aInf Jinf Jbarinf gInf
           ⟨hdata, hmetric, hjets, hbase⟩ S hSr alpha W hWint
           kn ln hkn hln hstay'
@@ -390,7 +387,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
     have hOcompact : IsCompact (closure O) :=
       hVoutCompact.of_isClosed_subset isClosed_closure
         (hOclosureVout.trans subset_closure)
-    have hGconvO : MapCInfConvergenceOnCompacts O
+    have hGconvO : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts O
         (fun n => G alpha (kn n) (ln n)) id := by
       intro C hC hCO p'
       exact hGconv C hC (hCO.trans hOsubVout) p'
@@ -411,7 +408,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
     obtain ⟨Nsm, hNsm⟩ := eventually_atTop.mp (hGcdO.and hGmapO)
     let Gp : Nat → E → E := fun n =>
       if Nsm ≤ n then G alpha (kn n) (ln n) else id
-    have hGpconv : MapCInfConvergenceOnCompacts O Gp id := by
+    have hGpconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts O Gp id := by
       apply hGconvO.congr_eventually hOopen
       · filter_upwards [eventually_atTop.2 ⟨Nsm, fun n hn => hn⟩] with n hn
         intro w _hw
@@ -436,12 +433,12 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
       interior_subset.trans
         (hC01.trans (interior_subset.trans hC1V))
     have hOVmetric : O ⊆ Vmetric alpha := hOD.trans hDVmetric
-    have hBkconvD : MapCInfConvergenceOnCompacts D
+    have hBkconvD : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts D
         (fun n => B alpha (kn n)) (gInf alpha) := by
       intro C hC hCD p'
       exact (hBconv.comp_tendsto_atTop hkn) C hC
         (hCD.trans hDVmetric) p'
-    have hBlconvO : MapCInfConvergenceOnCompacts O
+    have hBlconvO : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts O
         (fun n => B alpha (ln n)) (gInf alpha) := by
       intro C hC hCO p'
       exact (hBconv.comp_tendsto_atTop hln) C hC
@@ -456,14 +453,14 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
       let : IsManifold I ∞ Yk.M := Yk.smooth
       let : T2Space Yk.M := Yk.t2
       let : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
-      let ck := seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)
+      let ck := Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)
       let chiK := d.chart (Lphi.φ (kn n)) ck
       obtain ⟨hRad, _hmap⟩ :=
         hdata.geom_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf
           (kn n) alpha
       have hsmooth := chiK.metric_cont_diff_on Yk.metric isOpen_interior
         (chiK.smooth_to.mono (hDU.trans hRad))
-      simpa only [B, NormalChartFamily.metric, Yk, ck, chiK, Lphi] using
+      simpa only [B, NormalCoordinates.NormalChartFamily.metric, Yk, ck, chiK, Lphi] using
         hsmooth
     have hBlcd : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞)
         (B alpha (ln n)) O := by
@@ -474,14 +471,14 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
       let : IsManifold I ∞ Yl.M := Yl.smooth
       let : T2Space Yl.M := Yl.t2
       let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-      let cl := seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat)
+      let cl := Gluing.CenterMap.seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat)
       let chiL := d.chart (Lphi.φ (ln n)) cl
       obtain ⟨hRad, _hmap⟩ :=
         hdata.geom_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf
           (ln n) alpha
       have hsmooth := chiL.metric_cont_diff_on Yl.metric hOopen
         (chiL.smooth_to.mono ((hOD.trans hDU).trans hRad))
-      simpa only [B, NormalChartFamily.metric, Yl, cl, chiL, Lphi] using
+      simpa only [B, NormalCoordinates.NormalChartFamily.metric, Yl, cl, chiL, Lphi] using
         hsmooth
     have hgInfD : ContDiffOn Real (∞ : WithTop ℕ∞) (gInf alpha) D :=
       hgInf.mono hDVmetric
@@ -495,14 +492,14 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
       let : IsManifold I ∞ Yl.M := Yl.smooth
       let : T2Space Yl.M := Yl.t2
       let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-      let cl := seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat)
+      let cl := Gluing.CenterMap.seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat)
       let chiL := d.chart (Lphi.φ (ln n)) cl
       obtain ⟨hRad, _hmap⟩ :=
         hdata.geom_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf
           (ln n) alpha
       have hco := (d.metric_equiv (Lphi.φ (ln n)) cl).coercive
         Yl.metric (hRad (hDU (hOD hw)))
-      simpa only [B, NormalChartFamily.metric, Yl, cl, chiL, Lphi] using hco
+      simpa only [B, NormalCoordinates.NormalChartFamily.metric, Yl, cl, chiL, Lphi] using hco
     have hgInfCo : ∀ w, w ∈ O → IsCoercive (gInf alpha w) := by
       intro w hw
       refine ⟨1 / 2, by norm_num, ?_⟩
@@ -510,21 +507,21 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
       simpa only [pow_two, mul_assoc] using
         (hgEquiv w (hOVmetric hw) v).1
     let Qp : Nat → E → (E →L[Real] E →L[Real] Real) := fun n w =>
-      _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (B alpha (kn n) (Gp n w), fderiv Real (Gp n) w)
-    have hQraw := MapCInfConvergenceOnCompacts.pullbackForm_comp_fderiv
+    have hQraw := Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.pullbackForm_comp_fderiv
       hOopen isOpen_interior hGpconv hBkconvD hGpcd
       ((contDiff_id :
         ContDiff Real (∞ : WithTop ℕ∞) (id : E → E)).contDiffOn)
       hBkcd hgInfD hOD hGpmap
-    have hQpconv : MapCInfConvergenceOnCompacts O Qp (gInf alpha) := by
+    have hQpconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts O Qp (gInf alpha) := by
       apply hQraw.congr hOopen
       · intro n
         exact Set.eqOn_refl (Qp n) O
       · intro w _hw
         ext u v
         simp only [
-          _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm_apply,
+          _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm_apply,
           fderiv_id, ContinuousLinearMap.id_apply, id_eq]
     have hQpcd : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞) (Qp n) O := by
       intro n
@@ -538,10 +535,10 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         exact (((hGpcd n).contDiffAt (hOopen.mem_nhds hw)).fderiv_right
           (m := (∞ : WithTop ℕ∞)) (by simp)).contDiffWithinAt
       have hpull :=
-        (_root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm.contDiff
+        (_root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm.contDiff
           (E := E) (F := E)).comp_contDiffOn (hBG.prodMk hDG)
       change ContDiffOn Real (∞ : WithTop ℕ∞)
-        (_root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm ∘
+        (_root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm ∘
           fun w => (B alpha (kn n) (Gp n w), fderiv Real (Gp n) w)) O
       exact hpull
     have htower := Geometry.Metric.Convergence.metric_tower_convergence hOopen e
@@ -571,7 +568,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         dist (A alpha (kn n) (ln n) (zn n)) (zn n) ≤ q / 4 := by
       have hraw := hNclose n hnClose 0 le_rfl
         (zn n) (subset_closure hznV)
-      simpa only [mapDerivNorm, norm_iteratedFDeriv_zero, id_eq,
+      simpa only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero, id_eq,
         dist_eq_norm] using hraw
     have hAnK : A alpha (kn n) (ln n) (zn n) ∈ K := by
       change dist (A alpha (kn n) (ln n) (zn n)) zInf ≤ q / 2
@@ -586,7 +583,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
           (fun i _ => e i)
           (fun w i j m =>
             e.coord m
-              (MetricKoszul.raisedKoszulOp
+              (Geodesic.Equation.MetricSpray.raisedKoszulOp
                 (B alpha (ln n) w) (fderiv Real (B alpha (ln n)) w)
                 (e i) (e j)))
           (fun w (slots : Fin 2 → Fin (Module.finrank Real E)) =>
@@ -595,7 +592,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
           (a : Nat) (A alpha (kn n) (ln n) (zn n))‖ ≤ eps / 2 := by
       have hraw := hNtower n hnTower 0 le_rfl
         (A alpha (kn n) (ln n) (zn n)) hAnK
-      simp only [mapDerivNorm, norm_iteratedFDeriv_zero] at hraw
+      simp only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero] at hraw
       rw [show (fun _ : Fin (2 + (a : Nat)) →
         Fin (Module.finrank Real E) => (0 : Real)) = 0 by rfl, sub_zero] at hraw
       exact hraw
@@ -607,7 +604,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
           (fun i _ => e i)
           (fun w i j m =>
             e.coord m
-              (MetricKoszul.raisedKoszulOp
+              (Geodesic.Equation.MetricSpray.raisedKoszulOp
                 (B alpha (ln n) w) (fderiv Real (B alpha (ln n)) w)
                 (e i) (e j)))
           (fun w (slots : Fin 2 → Fin (Module.finrank Real E)) =>
@@ -630,8 +627,8 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
       simpa only [kn, ln, zn, slotn] using hbadn
     exact (not_lt_of_ge hbadn') hsmall
   choose Naa hNaa using hlocal
-  let := Fintype.ofFinite (LiveSlot L inp.pack r)
-  let Nalpha : LiveSlot L inp.pack r → Nat := fun alpha =>
+  let := Fintype.ofFinite (Gluing.CenterMap.LiveSlot L inp.pack r)
+  let Nalpha : Gluing.CenterMap.LiveSlot L inp.pack r → Nat := fun alpha =>
     Finset.univ.sup (fun a : Fin (p + 1) => Naa alpha a)
   refine ⟨eta, heta, Finset.univ.sup Nalpha, ?_⟩
   intro k hk l hl
@@ -647,10 +644,10 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
     Metric.closedBall_subset_closedBall (hRS.trans (hST.trans hTr)).le hy
   obtain ⟨alpha, z, hzy, hzbuffer⟩ := hcover k y hyBig
   let chiK := d.chart (Lphi.φ k)
-    (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+    (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
   have hzy' : chiK.hom z = y := by
-    change NormalChartFamily.hom d.chart (L.φ (phi k))
-      (seqCenterD inp.decay P L (phi k) (alpha.1 : Nat)) z = y
+    change NormalCoordinates.NormalChartFamily.hom d.chart (L.φ (phi k))
+      (Gluing.CenterMap.seqCenterD inp.decay P L (phi k) (alpha.1 : Nat)) z = y
     exact hzy
   have hzSource : chiK.hom z ∈
       Lphi.hatSourceBall inp.decay P R k := by
@@ -670,5 +667,5 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
   simpa only [chiK, Yk, Lphi, afin] using
     hNaa alpha afin k hkAfin l hlAfin z hzbuffer hzSource slots
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

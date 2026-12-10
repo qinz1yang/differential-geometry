@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Analysis.Elliptic
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -39,7 +39,7 @@ theorem existsUnique_meanZero_smooth_poisson
     ∃! f : C^∞⟮I, M; ℝ⟯,
       (∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 ∧
         ∀ x : M, ΔG (I := I) g f x = q x :=
-  DifferentialGeometry.Analysis.Laplacian.existsUnique_meanZero_smooth_poisson
+  DifferentialGeometry.Analysis.Elliptic.Poisson.existsUnique_meanZero_smooth_poisson
     (I := I) (M := M) g q hq
 
 end DifferentialGeometry.Analysis.Elliptic
@@ -57,7 +57,7 @@ noncomputable section
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

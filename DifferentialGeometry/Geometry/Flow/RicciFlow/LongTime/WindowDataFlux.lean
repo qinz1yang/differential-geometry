@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 section Velocity
 
@@ -87,10 +87,10 @@ theorem velocity_of_heq_curve (cores : PersistentHyperbolicCores F K) {a0 b0 : �
     rw [hpairD.mfderiv] at h
     exact h
   have hc0 : c (φ t₀) = trk (t₀, x) := hev.self_of_nhds
-  have hpb : Diffeomorph.pullbackMetric (H.stageMetric j t₀) c = postMetric F.observation t₀ :=
+  have hpb : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (H.stageMetric j t₀) c = postMetric F.observation t₀ :=
     eq_of_heq ((heq_pullbackMetric_stageDiffeo hstage _).trans
       (postMetric_heq_stageMetric_tower F P0.n ⟨t₀, hI⟩).symm)
-  rw [← hpb, Diffeomorph.pullbackMetric_inner, hW, hc0]
+  rw [← hpb, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hW, hc0]
   exact hsp
 
 theorem velocity_sqrt_of_heq_curve (cores : PersistentHyperbolicCores F K) {a0 b0 : ℝ}
@@ -121,15 +121,15 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
     (hγ : ∀ t (ht : E.start ≤ t) x, γ t ht x = cores.map i₀ t (E.after_cores.trans ht)
       ((E.truncation i₀).cuspMap port (loop x, halfZero)))
     {t₀ : ℝ} (ht₀ : E.start < t₀) (hreg : t₀ ∉ F.observation.eventTimes) :
-    ∃ (I : Set ℝ) (D : RealTimeInterval)
+    ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
       (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
         (postStage F.observation t₀).Carrier),
-      IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀ ∧
+      IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀ ∧
       G t₀ = postMetric F.observation t₀ ∧
-      (∀ t ∈ I, ∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace ThreeModel x),
+      (∀ t ∈ I, ∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         HasDerivAt (fun r : ℝ => (G r).inner x A B)
-          (-2 * ricciTensor (I := ThreeModel) (G t) x A B) t) ∧
+          (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (G t) x A B) t) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
         (fun p : ℝ × (postStage F.observation t₀).Carrier => Φ p.1 p.2) (I ×ˢ univ) ∧
       Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage F.observation t₀).Carrier ∞ ∧
@@ -140,7 +140,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
           Real.sqrt t₀ < cores.accuracy t₀) ∧
       ∀ t ∈ I, ∀ ht : E.start ≤ t,
         ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage F.observation t).Carrier,
-          G t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+          G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
           (∀ θ, ι (Φ t (γ t₀ ht₀.le θ)) = γ t ht θ) ∧
           (fun p => ι (Φ t p)) '' E.region t₀ = E.region t := by
   classical
@@ -177,7 +177,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
   have hsmX := contMDiff_isotopyExtend (hemb t₀ hτJ).1 hι₀ld hsmd hCc hsupp
   have hlast : ∀ t ∈ Ioo a b, ∀ hE : E.start ≤ t,
       ∃ hp : postStage F.observation t₀ = postStage F.observation t,
-        S.metric t = Diffeomorph.pullbackMetricCross (postMetric F.observation t)
+        S.metric t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t)
           (stageDiffeo hp) ∧
         (∀ θ, stageDiffeo hp (isotopyExtend
           (windowEmbed F.observation N Fs Ls hFL J hJh hst t₀ hτJ) Φd t₀ t
@@ -206,7 +206,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
         Φd t t₀ (z i (t, x)) = z i (t₀, x) := fun i x hx => hmap i t htIcc t₀ ht₀Icc x hx
     refine ⟨hp, ?_, ?_, ?_⟩
     · rw [hmeq t hnoI, postMetricAt_of_eq F.observation hp,
-        Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     · intro θ
       rw [hγ t₀ ht₀.le θ, hγ t hE θ]
       have hy₀ : (E.truncation i₀).cuspMap port (loop θ, halfZero) ∈
@@ -279,9 +279,9 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
   · intro t ht x A B
     have hts : t ∈ Ioo a0 b0 := hIno t (Ioo_subset_Icc_self ht)
     have hd := (hS.equation ⟨t, hDreg hts⟩ x A B).hasDerivAt (Dt.regular_mem_nhds (hDreg hts))
-    have hric : RicciAtFamily.toTensorField (I := ThreeModel) S.ricciAt t x A B =
-        ricciTensor (I := ThreeModel) (S.metric t) x A B :=
-      DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) _ x A B
+    have hric : DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) S.ricciAt t x A B =
+        ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric t) x A B :=
+      DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) _ x A B
     rw [hric] at hd
     exact hd
   · refine ContMDiff.contMDiffOn ?_
@@ -320,7 +320,7 @@ end Main
 
 section Consumer
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.Geometry
 
 variable {cores : PersistentHyperbolicCores F K}
 

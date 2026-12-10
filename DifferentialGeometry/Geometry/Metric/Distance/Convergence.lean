@@ -7,7 +7,7 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.Geometry.Metric
 

@@ -13,10 +13,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-theorem SmoothCarrier.det_fderiv_extChartAt_pos {E X ι : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [MetricSpace X] (A : SmoothCompatibleAtlas E X ι)
+theorem det_fderiv_extChartAt_pos {E X ι : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [MetricSpace X] (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι)
     (hpos : ∀ i j, ∀ u ∈ ((A.chart i).symm.trans (A.chart j)).source,
       0 < (fderiv ℝ ((A.chart i).symm.trans (A.chart j)) u).det)
     (c d x : SmoothCarrier A) (hx : x ∈ (chartAt E c).source ∩ (chartAt E d).source) :
@@ -41,15 +41,15 @@ theorem SmoothCarrier.det_fderiv_extChartAt_pos {E X ι : Type*} [NormedAddCommG
   rw [← hi, ← hj, SmoothCarrier.chart_symm_trans_chart] at hmem ⊢
   exact hpos i j _ hmem
 
-def SmoothCarrier.chartOrientation {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [MetricSpace X] (A : SmoothCompatibleAtlas E X ι) {n : ℕ} (oE : Orientation ℝ E (Fin n))
+def chartOrientation {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [MetricSpace X] (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) {n : ℕ} (oE : Orientation ℝ E (Fin n))
     (y : SmoothCarrier A) : Orientation ℝ (TangentSpace 𝓘(ℝ, E) y) (Fin n) :=
   Orientation.map (Fin n) (tangentChartEquiv 𝓘(ℝ, E) (SmoothCarrier A) y y
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace 𝓘(ℝ, E)) y)).symm oE
 
-theorem SmoothCarrier.map_tangentChartEquiv_chartOrientation {E X ι : Type*}
+theorem map_tangentChartEquiv_chartOrientation {E X ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace X]
-    (A : SmoothCompatibleAtlas E X ι) {n : ℕ} (hdim : Module.finrank ℝ E = n)
+    (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) {n : ℕ} (hdim : Module.finrank ℝ E = n)
     (hpos : ∀ i j, ∀ u ∈ ((A.chart i).symm.trans (A.chart j)).source,
       0 < (fderiv ℝ ((A.chart i).symm.trans (A.chart j)) u).det)
     (oE : Orientation ℝ E (Fin n)) (p y : SmoothCarrier A)
@@ -68,22 +68,22 @@ theorem SmoothCarrier.map_tangentChartEquiv_chartOrientation {E X ι : Type*}
     rw [← TangentBundle.trivializationAt_baseSet (I := 𝓘(ℝ, E)) p]
     exact hy
   have hx : y ∈ (chartAt E y).source ∩ (chartAt E p).source := ⟨mem_chart_source E y, hyp⟩
-  have hch : DifferentialGeometry.VectorBundle.orientationChange
+  have hch : DifferentialGeometry.Topology.Orientation.VectorBundle.orientationChange
       (tangentBundleCore 𝓘(ℝ, E) (SmoothCarrier A)) (achart E y) (achart E p) y oE = oE :=
-    (tangent_orientation_transition_positive hdim y p y hx oE).mpr
+    (DifferentialGeometry.Topology.Manifold.tangent_orientation_transition_positive hdim y p y hx oE).mpr
       (SmoothCarrier.det_fderiv_extChartAt_pos A hpos y p y hx)
-  unfold DifferentialGeometry.VectorBundle.orientationChange at hch
+  unfold DifferentialGeometry.Topology.Orientation.VectorBundle.orientationChange at hch
   unfold SmoothCarrier.chartOrientation DifferentialGeometry.tangentChartEquiv
-  rw [DifferentialGeometry.VectorBundle.map_orientation_trans_between, hC]
+  rw [DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between, hC]
   exact hch
 
-theorem SmoothCarrier.isCompatibleOrientation_chartOrientation {E X ι : Type*}
+theorem isCompatibleOrientation_chartOrientation {E X ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace X]
-    (A : SmoothCompatibleAtlas E X ι) {n : ℕ} (hdim : Module.finrank ℝ E = n)
+    (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) {n : ℕ} (hdim : Module.finrank ℝ E = n)
     (hpos : ∀ i j, ∀ u ∈ ((A.chart i).symm.trans (A.chart j)).source,
       0 < (fderiv ℝ ((A.chart i).symm.trans (A.chart j)) u).det)
     (oE : Orientation ℝ E (Fin n)) :
-    DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E)
+    DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E)
       (TangentSpace 𝓘(ℝ, E) : SmoothCarrier A → Type _)
       (SmoothCarrier.chartOrientation A oE) := by
   intro x
@@ -98,8 +98,8 @@ theorem SmoothCarrier.isCompatibleOrientation_chartOrientation {E X ι : Type*}
   rw [hL]
   exact SmoothCarrier.map_tangentChartEquiv_chartOrientation A hdim hpos oE x y hy
 
-theorem SmoothCarrier.exists_manifoldOrientation {E X ι : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace X] (A : SmoothCompatibleAtlas E X ι)
+theorem exists_manifoldOrientation {E X ι : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace X] (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι)
     {n : ℕ} (hdim : Module.finrank ℝ E = n)
     (hpos : ∀ i j, ∀ u ∈ ((A.chart i).symm.trans (A.chart j)).source,
       0 < (fderiv ℝ ((A.chart i).symm.trans (A.chart j)) u).det)
@@ -108,7 +108,7 @@ theorem SmoothCarrier.exists_manifoldOrientation {E X ι : Type*} [NormedAddComm
       ∀ (p x : SmoothCarrier A)
         (hx : x ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).baseSet),
         O.inChart p x hx = oE := by
-  obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_compatibleOrientation 𝓘(ℝ, E) hdim
+  obtain ⟨O, hO⟩ := DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_compatibleOrientation 𝓘(ℝ, E) hdim
     (SmoothCarrier.chartOrientation A oE)
     (SmoothCarrier.isCompatibleOrientation_chartOrientation A hdim hpos oE)
   refine ⟨O, fun p x hx => ?_⟩
@@ -116,4 +116,4 @@ theorem SmoothCarrier.exists_manifoldOrientation {E X ι : Type*} [NormedAddComm
   rw [hO]
   exact SmoothCarrier.map_tangentChartEquiv_chartOrientation A hdim hpos oE p x hx
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier

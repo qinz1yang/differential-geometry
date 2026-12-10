@@ -59,7 +59,7 @@ theorem isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv
       ((hg.contMDiffAt (c.open_target.mem_nhds (c.map_source hxc))).mdifferentiableAt
         (by simp)).hasMFDerivAt
   have hcomp := (c.isLocalDiffeomorphAt I 𝓘(ℝ, E) ∞ hxc).comp J M hloc
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := g ∘ c) _ hcomp
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := g ∘ c) _ hcomp
   filter_upwards [c.open_source.mem_nhds hxc] with y hy
   change f y = f (c.symm (c y))
   exact congrArg f (c.left_inv' hy).symm

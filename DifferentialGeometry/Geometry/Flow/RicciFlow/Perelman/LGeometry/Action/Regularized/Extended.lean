@@ -12,32 +12,32 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
-open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : TimeInterval.RealTimeInterval}
 
 private theorem scalar_floor_le_lRegularizedLagrangian
-    (S : SolutionFamily (I := I) (M := M)) (T B a b : ℝ) (α : ℝ → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B a b : ℝ) (α : ℝ → M)
     (hscalar : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s)) :
     (fun s ↦ -2 * B * s ^ 2) ≤ᵐ[volume.restrict (Ioo a b)]
       lRegularizedLagrangian S T α := by
   filter_upwards [hscalar] with s hs
-  have hkin := DifferentialGeometry.metric_inner_self_nonneg (S.metric (T - s ^ 2)) (α s) (lVelocity α s)
+  have hkin := DifferentialGeometry.metric_inner_self_nonneg (S.metric (T - s ^ 2)) (α s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s)
   have hscalar' := mul_le_mul_of_nonneg_left hs (show 0 ≤ 2 * s ^ 2 by positivity)
   dsimp only [lRegularizedLagrangian]
   nlinarith
 
 def lRegularizedExtendedAction
-    (S : SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) (a b : ℝ) : WithTop ℝ :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) (a b : ℝ) : WithTop ℝ :=
   lowerBoundedIntegral (lRegularizedLagrangian S T α) (fun s ↦ -2 * B * s ^ 2)
     (volume.restrict (Ioo a b))
 
 theorem lRegularizedExtendedAction_eq_action
-    (S : SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) {a b : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) {a b : ℝ}
     (hab : a ≤ b) (hα : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b)
     (hscalar : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s)) :
     lRegularizedExtendedAction S T B α a b = (lRegularizedAction S T α a b : WithTop ℝ) := by
@@ -49,7 +49,7 @@ theorem lRegularizedExtendedAction_eq_action
   rw [lRegularizedAction, intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo]
 
 theorem lRegularizedExtendedAction_eq_top_iff
-    (S : SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) {a b : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) {a b : ℝ}
     (hab : a ≤ b)
     (hα : AEStronglyMeasurable (lRegularizedLagrangian S T α) (volume.restrict (Ioo a b)))
     (hscalar : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s)) :
@@ -63,7 +63,7 @@ theorem lRegularizedExtendedAction_eq_top_iff
   rfl
 
 theorem lRegularizedExtendedAction_congr_scalar_lower_bound
-    (S : SolutionFamily (I := I) (M := M)) (T B C : ℝ) (α : ℝ → M) (a b : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B C : ℝ) (α : ℝ → M) (a b : ℝ)
     (hα : AEStronglyMeasurable (lRegularizedLagrangian S T α) (volume.restrict (Ioo a b)))
     (hB : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s))
     (hC : ∀ᵐ s ∂volume.restrict (Ioo a b), -C ≤ S.scalar (T - s ^ 2) (α s)) :
@@ -78,7 +78,7 @@ theorem lRegularizedExtendedAction_congr_scalar_lower_bound
     (scalar_floor_le_lRegularizedLagrangian S T C a b α hC)
 
 theorem lRegularizedExtendedAction_eq_lintegral
-    (S : SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) {a b : ℝ} (hab : a ≤ b) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) {a b : ℝ} (hab : a ≤ b) :
     lRegularizedExtendedAction S T B α a b =
       if (∫⁻ s in Ioo a b, ENNReal.ofReal (lRegularizedLagrangian S T α s + 2 * B * s ^ 2)) = (⊤ : ℝ≥0∞) then ⊤ else
         ↑((∫⁻ s in Ioo a b, ENNReal.ofReal (lRegularizedLagrangian S T α s + 2 * B * s ^ 2)).toReal -
@@ -93,7 +93,7 @@ theorem lRegularizedExtendedAction_eq_lintegral
   simp only [neg_mul, neg_neg, sub_eq_add_neg]
 
 theorem lRegularizedExtendedAction_add
-    (S : SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) {a c b : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T B : ℝ) (α : ℝ → M) {a c b : ℝ}
     (hac : a ≤ c) (hcb : c ≤ b)
     (hα : AEStronglyMeasurable (lRegularizedLagrangian S T α) (volume.restrict (Ioo a b)))
     (hscalar : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s)) :

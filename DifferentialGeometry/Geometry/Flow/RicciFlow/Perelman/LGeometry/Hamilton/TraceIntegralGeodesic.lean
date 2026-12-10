@@ -10,17 +10,16 @@ set_option autoImplicit false
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem integral_lHamSq_mul_eq_of_geodesic
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (alpha : ℝ → M) {a l r : ℝ}
     (hl : 0 < l) (hlr : l ≤ r)
     (hgeo : IsLRegularizedGeodesicOn S D T alpha (Ioo l r))
@@ -31,11 +30,11 @@ theorem integral_lHamSq_mul_eq_of_geodesic
         (((r - a) ^ 2 / r) * lRegularizedLagrangian S T alpha r -
           ((l - a) ^ 2 / l) * lRegularizedLagrangian S T alpha l) := by
   have hcurve : IsLRegularizedCurveOn S D T alpha (Ioo l r) (alpha 0)
-      ((1 / 2 : ℝ) • lVelocity (I := I) alpha 0) := by
+      ((1 / 2 : ℝ) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0) := by
     refine ⟨rfl, ?_, hgeo⟩
     rw [two_smul, ← add_smul]
     norm_num
-  exact DifferentialGeometry.Analysis.Calculus.Integration.integral_weighted_mul_eq_of_hasDerivAt_mul
+  exact DifferentialGeometry.Analysis.Integration.integral_weighted_mul_eq_of_hasDerivAt_mul
     (L := lRegularizedLagrangian S T alpha) (H := lHamSq S T alpha)
     hl hlr hcont hHam (fun s hs => lLagMul_deriv S hS T hcurve hs)
 

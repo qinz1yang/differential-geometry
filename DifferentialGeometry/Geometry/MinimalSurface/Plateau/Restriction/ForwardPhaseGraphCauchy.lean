@@ -52,9 +52,8 @@ noncomputable section
 
 open Set Filter Function Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Analysis
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
@@ -74,7 +73,7 @@ private theorem original_projection_after_regular_source_map
     let B : Fin (Module.finrank ℝ E) → ℂ := fun i => chartComplexGradient p Q i (ψ 0)
     let Qg := chartGramBilin G p (Q (ψ 0))
     let P := chartLeadingPlaneProjection G p (Q (ψ 0)) B
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * B i).re)
     (P.comp (fderiv ℝ (fun z => extChartAt 𝓘(ℝ, E) p (Q (ψ z))) 0)).IsInvertible ∧
     ∃ N : E, Qg N N = 1 ∧ P N = 0 ∧
@@ -165,7 +164,7 @@ theorem morrey_forward_phase_graph_cauchy_data
       Metric.closedBall (0 : ℂ) 1 ⊆ χ.source ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, r / 2 < ‖χ z‖ ∧ ‖χ z‖ < b) ∧
       χ '' Metric.closedBall (0 : ℂ) 1 ⊆ Metric.ball (0 : ℂ) 1 ∧
-      let H := ForwardPhaseAnnulus.map r b hφ hp
+      let H := Calculus.Interpolation.map r b hφ hp
       let ψAlt : ℂ → ℂ := fun z => (r⁻¹ : ℝ) • χ z
       let ψOuter : ℂ → ℂ := H ∘ χ ∘ conj
       let UAlt : ℂ → M := A ∘ (D ∘ ψAlt)
@@ -190,7 +189,7 @@ theorem morrey_forward_phase_graph_cauchy_data
       EqOn (diskExtension F ∘ χ) UAlt (closedHalfDisk 0 (1 / 4)) ∧
       EqOn (diskExtension F ∘ χ ∘ conj) UOuter (closedHalfDisk 0 (1 / 4)) ∧
       (∀ s ∈ Icc (-(1 / 4) : ℝ) (1 / 4), UAlt (s : ℂ) = UOuter (s : ℂ))) :
-    let H := ForwardPhaseAnnulus.map r b hφ hp
+    let H := Calculus.Interpolation.map r b hφ hp
     let ψAlt : ℂ → ℂ := fun z => (r⁻¹ : ℝ) • χ z
     let ψOuter : ℂ → ℂ := H ∘ χ ∘ conj
     let UAlt : ℂ → M := A ∘ (D ∘ ψAlt)
@@ -201,7 +200,7 @@ theorem morrey_forward_phase_graph_cauchy_data
       chartComplexGradient p QOriginal i aOriginal
     let Qg := chartGramBilin G p (QOriginal aOriginal)
     let P := chartLeadingPlaneProjection G p (QOriginal aOriginal) B
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * B i).re)
     ∃ N : E, Qg N N = 1 ∧ P N = 0 ∧
       (∀ v : E, v = lift (P v) + (Qg N v) • N) ∧
@@ -287,10 +286,10 @@ theorem morrey_forward_phase_graph_cauchy_data
     exact hr.ne' hχnorm.symm
   have hdH : DifferentiableAt ℝ H (κ 0) := by
     rw [hκ0]
-    exact (ForwardPhaseAnnulus.contDiffAt_map r b hφ hp hχne).differentiableAt (by simp)
+    exact (Calculus.Interpolation.contDiffAt_map r b hφ hp hχne).differentiableAt (by simp)
   have hbijH : Bijective (fderiv ℝ H (κ 0)) := by
     rw [hκ0, hχ0]
-    exact ForwardPhaseAnnulus.bijective_fderiv_map_at_inner hr hrb hφ hp htpos
+    exact Calculus.Interpolation.bijective_fderiv_map_at_inner hr hrb hφ hp htpos
   have hDψ : fderiv ℝ ψOuter 0 =
       (fderiv ℝ H (κ 0)).comp (fderiv ℝ κ 0) :=
     (hdH.hasFDerivAt.comp 0 hdκ.hasFDerivAt).fderiv
@@ -376,7 +375,7 @@ theorem morrey_forward_phase_graph_cauchy_data
       (Complex.norm_diskBoundaryChart_lt_one_iff _ _ hsrc).mpr him
     rw [Metric.mem_ball, dist_zero_right]
     change ‖H (χ (conj (eOuter.symm y)))‖ < r
-    rw [ForwardPhaseAnnulus.norm_map, hχformula, norm_smul, Real.norm_eq_abs, abs_of_pos hr]
+    rw [Calculus.Interpolation.norm_map, hχformula, norm_smul, Real.norm_eq_abs, abs_of_pos hr]
     simpa only [mul_one] using mul_lt_mul_of_pos_left hc hr
   have hInner : MapsTo rAlt S (Metric.ball (0 : ℂ) 1) := by
     intro y hy

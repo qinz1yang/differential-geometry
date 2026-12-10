@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace MixedClosedSystem
 
@@ -27,7 +27,7 @@ structure ProductCert {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (P : MixedClosedSystem.{u} M kind) (i : P.Piece)
     (k : ℕ) where
   base : PlanarBase.{u} k
-  map : (base.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model base.surface.kind).prod (𝓡 1),
+  map : (base.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1),
     kind.model⟯ P.Part i
   port : Fin k ≃ Fin (P.torusCount i)
   collar : ∀ l p, p ∈ halfCollarSource →
@@ -47,7 +47,7 @@ def ProductCert.toNative {A : ConnectedClosedOrientedManifold.{u} 3}
 
 end MixedClosedSystem
 
-namespace RelativeNormalization
+
 
 theorem recastDiffeomorph_apply (D : CompactCarrier.{u}) (k : CarrierModel) (h : D.kind = k)
     (x : (recastCarrier D k h).Carrier) : (recastDiffeomorph D k h x : D.Carrier) = x := by
@@ -235,6 +235,6 @@ def capStage (c : ConnectedComponents N.Carrier) : MixedStage (N.component c) wh
 
 end MixedStage
 
-end RelativeNormalization
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

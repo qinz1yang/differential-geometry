@@ -12,11 +12,11 @@ noncomputable section
 open Set Metric
 open scoped ENNReal Topology Manifold ContDiff
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -40,4 +40,4 @@ theorem normalized_volume_and_derivatives {X : Type*} [MetricSpace X] [ChartedSp
     have hd := hder0 R hR hRb k hk y hy
     rwa [curvatureDerivativeNorm_eq_curvDerivNorm] at hd
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

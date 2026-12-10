@@ -7,10 +7,10 @@ public section
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -22,7 +22,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -43,8 +43,8 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
     rw [hzero, Nat.cast_zero] at hb
     norm_num at hb
     have hn : 0 ≤ F.rmNormSq (I := I) t x := by
-      simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
-        DifferentialGeometry.Tensor0SBundle.normSq0S_nonneg
+      simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg
           (I := I) (F.S.metric t) x 4 (F.S.rm04 t x)
     have hz : Real.sqrt (F.rmNormSq (I := I) t x) = 0 :=
       le_antisymm hb (Real.sqrt_nonneg _)
@@ -57,7 +57,7 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
   have hmono := MeasureTheory.lintegral_mono' hmeasure (le_refl f)
   rw [MeasureTheory.lintegral_smul_measure] at hmono
   have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
-    ⟨hF.complete 0 (by simp [ancientTimeInterval_carrier])⟩
+    ⟨hF.complete 0 (by simp [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier])⟩
   have hRic : RicciBoundedBelow (I := I) (F.S.metric 0) 0 := by
     intro x v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
@@ -65,8 +65,8 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (F.S.metric 0) x).mpr
     intro n c a b
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
-      hF.nonnegativeCurvatureOperator 0 (by simp [ancientTimeInterval_carrier]) x n c a b
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      hF.nonnegativeCurvatureOperator 0 (by simp [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]) x n c a b
   have hgauss := lintegral_gaussian_riemannianEDistOf_le
     (F.S.metric 0) hcomplete p hdecay hRic 0
   have hgauss' : (∫⁻ q, ENNReal.ofReal (Real.exp

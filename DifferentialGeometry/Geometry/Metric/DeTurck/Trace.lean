@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Matrix.InverseConjugation
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -15,11 +14,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
+namespace DifferentialGeometry.Geometry.Metric.DeTurck
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,9 +28,9 @@ def deTurckChartLocal (g g' : SmoothRiemannianMetric I M) (α : M) (x : M) :
     TangentSpace I x :=
   ∑ j : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
     chartInvGramMatrix (I := I) g α x j k •
-      connectionDifference (I := I) g g' x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
+      ConnectionDifference.connectionDifference (I := I) g g' x
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -41,35 +38,35 @@ lemma deTurckChartLocal_def (g g' : SmoothRiemannianMetric I M) (α : M) (x : M)
     deTurckChartLocal (I := I) g g' α x =
       ∑ j : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α x j k •
-          connectionDifference (I := I) g g' x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) := rfl
+          ConnectionDifference.connectionDifference (I := I) g g' x
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) := rfl
 
 private def deTurckCobMatrix (α : M) (x : M) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   Matrix.of fun i k =>
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-      ((DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x : TangentSpace I x)) k
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x : TangentSpace I x)) k
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartBasisVecFiber_eq_sum_model (α : M) (x : M)
     (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x : TangentSpace I x) =
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x : TangentSpace I x) =
       ∑ k : Fin (Module.finrank ℝ E),
         deTurckCobMatrix (I := I) α x i k •
-          DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k := by
   classical
   unfold deTurckCobMatrix
   simp only [Matrix.of_apply]
-  exact ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).sum_repr
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x : TangentSpace I x)).symm
+  exact ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).sum_repr
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x : TangentSpace I x)).symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma deTurckCobMatrix_eq_toMatrix_transpose (α : M) (x : M) :
     deTurckCobMatrix (I := I) α x =
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).toMatrix
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).toMatrix
         (fun i : Fin (Module.finrank ℝ E) =>
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))ᵀ := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))ᵀ := by
   classical
   unfold deTurckCobMatrix
   ext i k
@@ -82,17 +79,17 @@ private lemma deTurckCobMatrix_isUnit (α : M) {x : M}
   classical
   rw [deTurckCobMatrix_eq_toMatrix_transpose]
   set chartBasis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx with hCB_def
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx with hCB_def
   have hfam_eq : (fun i : Fin (Module.finrank ℝ E) =>
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
       = (chartBasis : Fin (Module.finrank ℝ E) → TangentSpace I x) := by
     funext i
     rw [hCB_def]
-    exact (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hx i).symm
+    exact (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hx i).symm
   rw [hfam_eq]
-  have hbase_unit : IsUnit ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).toMatrix
+  have hbase_unit : IsUnit ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).toMatrix
       (chartBasis : Fin (Module.finrank ℝ E) → TangentSpace I x)) :=
-    ⟨⟨_, chartBasis.toMatrix (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x),
+    ⟨⟨_, chartBasis.toMatrix (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x),
         Module.Basis.toMatrix_mul_toMatrix_flip _ _,
         Module.Basis.toMatrix_mul_toMatrix_flip _ _⟩, rfl⟩
   rw [Matrix.isUnit_iff_isUnit_det] at hbase_unit ⊢
@@ -101,30 +98,30 @@ private lemma deTurckCobMatrix_isUnit (α : M) {x : M}
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartGramMatrix_self_eq_model (g : SmoothRiemannianMetric I M) (x : M)
     (k l : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k l =
-      g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) := by
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self (I := I) x k,
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x k l =
+      g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) := by
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self (I := I) x k,
     chartBasisVecFiber_self (I := I) x l]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartGramMatrix_eq_cob_conj (g : SmoothRiemannianMetric I M)
     (α : M) (x : M) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x =
       deTurckCobMatrix (I := I) α x *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x *
         (deTurckCobMatrix (I := I) α x)ᵀ := by
   classical
   set P := deTurckCobMatrix (I := I) α x with hP_def
   ext i j
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   have hbilinear :
-      g.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
+      g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
         = ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
             (P i k * P j l) *
-              g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-                (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) := by
+              g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) := by
     have hscalar : ∀ {n : ℕ} (a b : Fin n → ℝ) (u w : Fin n → TangentSpace I x),
         g.inner x (∑ p : Fin n, a p • u p) (∑ q : Fin n, b q • w q) =
           ∑ p : Fin n, ∑ q : Fin n, (a p * b q) * g.inner x (u p) (w q) := by
@@ -148,8 +145,8 @@ private lemma chartGramMatrix_eq_cob_conj (g : SmoothRiemannianMetric I M)
     rw [chartBasisVecFiber_eq_sum_model (I := I) α x i,
         chartBasisVecFiber_eq_sum_model (I := I) α x j]
     exact hscalar (fun k => P i k) (fun l => P j l)
-      (fun k => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-      (fun l => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)
+      (fun k => DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+      (fun l => DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l)
   rw [hbilinear]
   rw [Matrix.mul_apply]
   rw [Finset.sum_comm]
@@ -164,10 +161,10 @@ private lemma chartGramMatrix_eq_cob_conj (g : SmoothRiemannianMetric I M)
 private def deTurckModelTrace (g g' : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x :=
   ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ p q •
-      connectionDifference (I := I) g g' x
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x p)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x q)
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ p q •
+      ConnectionDifference.connectionDifference (I := I) g g' x
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x p)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x q)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -178,20 +175,20 @@ private lemma deTurckChartLocal_eq_modelTrace (g g' : SmoothRiemannianMetric I M
   classical
   set n := Module.finrank ℝ E with hn_def
   set P := deTurckCobMatrix (I := I) α x with hP_def
-  set Gx := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x with hGx_def
-  set Gα := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x with hGα_def
-  set A := connectionDifference (I := I) g g' x with hA_def
-  set e := fun k : Fin n => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k with he_def
+  set Gx := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x with hGx_def
+  set Gα := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x with hGα_def
+  set A := ConnectionDifference.connectionDifference (I := I) g g' x with hA_def
+  set e := fun k : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k with he_def
   have hP_unit : IsUnit P := deTurckCobMatrix_isUnit (I := I) α hx
   have hGα_eq : Gα = P * Gx * Pᵀ := chartGramMatrix_eq_cob_conj (I := I) g α x
   have hframe : ∀ j : Fin n,
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x : TangentSpace I x) =
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x : TangentSpace I x) =
         ∑ p : Fin n, P j p • e p := fun j =>
     chartBasisVecFiber_eq_sum_model (I := I) α x j
   rw [deTurckChartLocal_def]
   have hstep1 : ∀ j k : Fin n,
-      A (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
+      A (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) =
         ∑ p : Fin n, ∑ q : Fin n, (P j p * P k q) • A (e p) (e q) := by
     have hvector : ∀ {m : ℕ} (B : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
         (a b : Fin m → ℝ) (u w : Fin m → TangentSpace I x),
@@ -220,8 +217,8 @@ private lemma deTurckChartLocal_eq_modelTrace (g g' : SmoothRiemannianMetric I M
   calc
     ∑ j : Fin n, ∑ k : Fin n,
         chartInvGramMatrix (I := I) g α x j k •
-          A (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
+          A (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)
         = ∑ j : Fin n, ∑ k : Fin n,
             Gα⁻¹ j k •
               ∑ p : Fin n, ∑ q : Fin n, (P j p * P k q) • A (e p) (e q) := by
@@ -323,7 +320,7 @@ lemma deTurckChartLocal_self (g : SmoothRiemannianMetric I M) (α : M) (x : M) :
   classical
   rw [deTurckChartLocal_def]
   refine Finset.sum_eq_zero (fun j _ => Finset.sum_eq_zero (fun k _ => ?_))
-  rw [connectionDifference_self (I := I) g]
+  rw [ConnectionDifference.connectionDifference_self (I := I) g]
   simp
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -341,5 +338,5 @@ theorem deTurckFun_self_apply (g : SmoothRiemannianMetric I M) (x : M) :
     deTurckFun (I := I) g g x = (0 : TangentSpace I x) := by
   rw [deTurckFun_self]
 
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.DeTurck

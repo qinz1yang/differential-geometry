@@ -14,8 +14,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Bundle
@@ -27,7 +27,7 @@ variable {I : ModelWithCorners Real E H}
 
 structure PointedFlowData
     (I : ModelWithCorners Real E H)
-      (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) where
+      (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) where
   M : Type u
   [topology : TopologicalSpace M]
   [charted : ChartedSpace H M]
@@ -43,7 +43,7 @@ structure PointedFlowData
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)
   isSolution :
     letI : IsManifold I 1 M :=
       IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -56,14 +56,14 @@ structure PointedFlowData
 namespace PointedFlowData
 
 variable {I : ModelWithCorners Real E H}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 instance instNonemptyM (F : PointedFlowData.{u, uE, uH} (I := I) D) :
     Nonempty F.M :=
   ⟨F.basepoint⟩
 
 def atTime (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : Real) :
-    PointedRiemannianManifold.{u, uE, uH} (I := I) where
+    Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I) where
   M := F.M
   topology := F.topology
   charted := F.charted
@@ -92,13 +92,13 @@ def rmNormSq (F : PointedFlowData (I := I) D) (t : Real) (x : F.M) : Real :=
     infer_instance
   letI : SigmaCompactSpace F.M := F.sigmaCompact
   letI : T2Space F.M := F.t2
-  Tensor0SBundle.normSq0S (I := I) (F.S.metric t) x 4
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (F.S.metric t) x 4
     (F.S.rm04 t x)
 
 end PointedFlowData
 
 structure PointedFlowSeq (I : ModelWithCorners Real E H) where
-  D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval
+  D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval
   term : Nat -> PointedFlowData.{u, uE, uH} (I := I) D
 
 namespace PointedFlowSeq
@@ -110,11 +110,11 @@ def basepoint (X : PointedFlowSeq.{u, uE, uH} (I := I)) (i : Nat) :
   (X.term i).basepoint
 
 def atTime (X : PointedFlowSeq.{u, uE, uH} (I := I)) (t : Real) :
-    PointedRiemannianSeq.{u, uE, uH} (I := I) where
+    Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) where
   obj := fun i => (X.term i).atTime (I := I) t
 
 def atZero (X : PointedFlowSeq.{u, uE, uH} (I := I)) :
-    PointedRiemannianSeq.{u, uE, uH} (I := I) :=
+    Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) :=
   X.atTime (I := I) 0
 
 end PointedFlowSeq
@@ -123,14 +123,14 @@ structure FlowMetricComplete {I : ModelWithCorners Real E H}
     (X : PointedFlowSeq.{u, uE, uH} (I := I)) : Prop where
   complete_on :
     forall i : Nat, forall t : Real, t ∈ X.D.carrier ->
-      MetricComplete (I := I) ((X.term i).atTime (I := I) t)
+      Compactness.CheegerGromov.Pointed.MetricComplete (I := I) ((X.term i).atTime (I := I) t)
 
 namespace FlowMetricComplete
 
 theorem at_time {I : ModelWithCorners Real E H}
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     (h : FlowMetricComplete (I := I) X) {t : Real} (ht : t ∈ X.D.carrier) :
-    SeqMetricComplete (I := I) (X.atTime (I := I) t) where
+    Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) (X.atTime (I := I) t) where
   complete := fun i => h.complete_on i t ht
 
 end FlowMetricComplete
@@ -144,5 +144,5 @@ structure FlowCurvatureBoundedOnCompactWindows {I : ModelWithCorners Real E H}
           forall x : (X.term i).M,
             (X.term i).rmNormSq (I := I) t x <= C
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations

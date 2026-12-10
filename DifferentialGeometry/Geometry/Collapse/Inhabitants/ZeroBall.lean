@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry Set Metric
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation Set Metric
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff
 
@@ -87,7 +87,7 @@ theorem exists_euclideanZeroModelBall {ε e : ℝ} (hε : 0 < ε) (hε1 : ε < 1
   let φ := euclideanZeroConeMap hδ hδ1
   obtain ⟨radial, hradial⟩ := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale
     (euclideanMetric (E := E3)) euclideanZero_metric (R := 1) (by norm_num) φ
-    (RadialConeData.ofInnerProductSpace E3)
+    (DifferentialGeometry.Geometry.Metric.RadialConeData.ofInnerProductSpace E3)
     (fun y _hy => (euclideanZero_sectional y).mono (by norm_num)) hε hε1 hδs he he1
   let z : ZeroModelBall (𝓡 3) E3 (euclideanMetric (E := E3))
       (Function.const Unit E3) (Function.const Unit E3) (Function.const Unit (0 : E3)) δ ε e :=

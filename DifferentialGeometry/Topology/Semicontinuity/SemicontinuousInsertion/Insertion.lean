@@ -8,7 +8,7 @@ public import Mathlib.Topology.UrysohnsLemma
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.Semicontinuity.SemicontinuousInsertion
 
 open Set Metric _root_.Topology
 
@@ -70,4 +70,4 @@ theorem exists_continuous_graph_majorant {X : Type*} [MetricSpace X] {f : X → 
   rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
   linarith [ht.2]
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.Semicontinuity.SemicontinuousInsertion

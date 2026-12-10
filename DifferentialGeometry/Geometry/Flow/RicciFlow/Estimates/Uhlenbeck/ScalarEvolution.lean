@@ -67,7 +67,7 @@ private theorem hasDerivWithinAt_of_trace_add
     (congrArg₂ (fun u v : ℝ => u + v) hA hB)
 
 theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ} (ht : (t : ℝ) ∈ J)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -79,7 +79,7 @@ theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
     HasDerivWithinAt (fun s => metricScalarAt (S.metric s) x)
       (laplacian (leviCivitaConnection (S.metric t)) (S.metric t)
         (metricScalarAt (S.metric t)) x +
-        2 * Tensor0SBundle.normSq0S (S.metric t) x 2 (metricRicciAt (S.metric t) x)) J t := by
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x 2 (metricRicciAt (S.metric t) x)) J t := by
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -101,7 +101,7 @@ theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
   exact hasDerivWithinAt_of_trace_add ht hd htrace hlap hreact
 where
   metricScalarAt_traceNormalizedCurvatureEndomorphism_hasDerivWithinAt
-      {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+      {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
       (hS : IsSolutionOn S D) (t : D.RegularTime)
       (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
       (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞

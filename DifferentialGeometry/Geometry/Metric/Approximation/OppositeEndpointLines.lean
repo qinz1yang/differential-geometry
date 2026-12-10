@@ -8,7 +8,7 @@ public section
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -53,4 +53,4 @@ theorem exists_calibrated_lines_of_opposite_endpoints
     f hR hε (fun i j => (hLpos i j).le) hL hδ σ hσLip hσbase hσlow
   exact ⟨σ, hσLip, hσbase, hσcal, γ, φ, hγ, hγ0, hφ, hconv⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

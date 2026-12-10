@@ -66,10 +66,10 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.Geometry.FiniteSoul
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
+open DifferentialGeometry.Geometry
 
 theorem isLocalDiffeomorphAt_of_le_top {E F H G M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
@@ -383,4 +383,4 @@ theorem moebius_one_sided_data (n : ℕ) (ε : ℝ) :
     fun x => isLocalDiffeomorphAt_of_le_top (isLocalDiffeomorph_moebiusDouble x) n,
     surjective_moebiusDouble, fun _ _ => moebiusDouble_eq_iff⟩
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

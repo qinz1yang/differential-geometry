@@ -41,18 +41,16 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_neckWindow_start (tau A s Q : ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.parabolicTime_neckWindow_start (tau A s Q : ℝ)
     (hA : 0 < A) (hQ : 0 < Q) :
     parabolicTime tau A (s - (A⁻¹ * Q)⁻¹) = parabolicTime tau A s - Q⁻¹ := by
   dsimp only [parabolicTime]
@@ -81,7 +79,7 @@ def StrongNeck.parabolic {eps : ℝ} {x : M}
     apply nk.time_domain
     have hmono : Monotone (parabolicTime tau A) := fun a b hab =>
       add_le_add_right (div_le_div_of_nonneg_right hab hA.le) tau
-    have hstart := parabolicTime_neckWindow_start tau A s
+    have hstart := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.parabolicTime_neckWindow_start tau A s
       (S.scalar (parabolicTime tau A s) x) hA nk.Q_pos
     rw [parabolicSolution_scalar] at hr
     exact ⟨hstart ▸ hmono hr.1, hmono hr.2⟩
@@ -122,7 +120,7 @@ def StrongNeck.ofParabolic {eps : ℝ} {x : M}
   · intro r hr
     have hmono : Monotone (parabolicBackward tau A) := fun a b hab =>
       mul_le_mul_of_nonneg_left (sub_le_sub_right hab tau) hA.le
-    have hstart := parabolicTime_neckWindow_start tau A s
+    have hstart := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.parabolicTime_neckWindow_start tau A s
       (S.scalar (parabolicTime tau A s) x) hA hscalar
     have hleft : parabolicBackward tau A
         (parabolicTime tau A s - (S.scalar (parabolicTime tau A s) x)⁻¹) =

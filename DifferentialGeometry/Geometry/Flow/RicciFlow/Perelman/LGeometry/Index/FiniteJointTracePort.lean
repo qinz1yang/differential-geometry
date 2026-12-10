@@ -14,10 +14,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set _root_.Bundle Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Field
+open DifferentialGeometry.Geometry.Exponential
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
@@ -28,8 +27,8 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (s : Fin (n + 2) → ℝ) (hs : StrictMono s) (ha : 0 < s 0)
@@ -106,8 +105,8 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
             (1 - a ^ 2 / t ^ 2) * lRegularizedLagrangian (S i) T (alpha i) t) /
               (2 * (v - a) ^ 2) +
           ((S (Fin.last n)).metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
-            (lVelocity (I := I) (alpha (Fin.last n)) v)
-            (lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
   classical
   let a := s 0
   let v := s (Fin.last (n + 1))
@@ -144,7 +143,7 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
   have hPdiff (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E))
       (t : ℝ) (ht : t ∈ Icc (s i.castSucc) (s i.succ)) :
       DifferentiableAt ℝ (chartRepAt (I := I) (alpha i) (P i k) t) t :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       (((hPbundleC8 i k).contMDiffAt ((hOmega i).mem_nhds (hseg i ht))).of_le
         (by norm_num : (2 : WithTop ℕ∞) ≤ (8 : WithTop ℕ∞)))
   have htrace := sum_lRegularizedIndex_trace_linear_cutoff_eq_energy S hS T alpha s

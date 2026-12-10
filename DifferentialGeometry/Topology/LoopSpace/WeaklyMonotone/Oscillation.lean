@@ -103,7 +103,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 open DifferentialGeometry.Topology
 
@@ -133,6 +133,6 @@ theorem exists_pos_dist_comp_lt_of_three_fixed_points
   change dist (γ (ψ s : loopCircle)) (γ (ψ t : loopCircle)) < ε at h
   simpa only [hl] using h
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 end

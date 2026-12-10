@@ -21,19 +21,19 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Metric
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps eta : ℝ} {x v : M} {U : Set M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps eta : ℝ} {x v : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_push (L : SpatialLocalCap g eps x U)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.exists_collar_push (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x U)
     (nk : SpatialNeck g eta v) (hnk : ∀ z, L.tubeMap z = nk.map z) (hwin : (4 : ℝ) < eta⁻¹) :
-    ∃ Ψ : M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M, Ψ x = x ∧
+    ∃ Ψ : M ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M, Ψ x = x ∧
       (∀ (θ : Sphere 2) (t : ℝ), t ∈ Icc (0 : ℝ) 1 → Ψ (nk.map (θ, t)) = nk.map (θ, t + 1)) ∧
       U ⊆ Ψ '' U ∧
       ∀ y ∈ Ψ '' U, y ∈ U ∨ ∃ θ : Sphere 2, ∃ t ∈ Icc (1 : ℝ) 2, y = nk.map (θ, t) := by
@@ -150,7 +150,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_
       exact hp
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.shift_image_Icc_CXCC {nk : SpatialNeck g eta v} {v' : M} {eta' : ℝ}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.shift_image_Icc_CXCC {nk : SpatialNeck g eta v} {v' : M} {eta' : ℝ}
     {nk' : SpatialNeck g eta' v'}
     (hnk' : ∀ (θ : Sphere 2) (t : ℝ), nk'.map (θ, t) = nk.map (θ, 1 + t))
     (a b : ℝ) :
@@ -168,12 +168,12 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.shift_image_Icc_CXCC {
     ring
 
 omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_extension (L : SpatialLocalCap g eps x U)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.exists_collar_extension (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x U)
     (hUc : IsCompact U) (nk : SpatialNeck g eta v) (hnk : ∀ z, L.tubeMap z = nk.map z)
     {eta' : ℝ} (heta : 13000 * eta ≤ eta') (heta' : eta' < 1 / 11) :
-    ∃ Ψ : M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M, Ψ x = x ∧ U ⊆ Ψ '' U ∧
+    ∃ Ψ : M ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M, Ψ x = x ∧ U ⊆ Ψ '' U ∧
       (∀ y ∈ Ψ '' U, y ∈ U ∨ ∃ θ : Sphere 2, ∃ t ∈ Icc (1 : ℝ) 2, y = nk.map (θ, t)) ∧
-      ∃ L' : SpatialLocalCap g eta' x (Ψ '' U),
+      ∃ L' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eta' x (Ψ '' U),
         L'.tube = nk.map '' ((univ : Set (Sphere 2)) ×ˢ Icc (1 : ℝ) 2) ∧
         frontier (Ψ '' U) = nk.map '' ((univ : Set (Sphere 2)) ×ˢ ({2} : Set ℝ)) ∧
         ∃ (v' : M) (nk' : SpatialNeck g eta' v'), ∀ z, L'.tubeMap z = nk'.map z := by
@@ -181,7 +181,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_
   have hwin : (4 : ℝ) < eta⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) hη]
     linarith
-  obtain ⟨Ψ, hΨx, hΨt, hUsub, hΨU⟩ := (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_push L) nk hnk hwin
+  obtain ⟨Ψ, hΨx, hΨt, hUsub, hΨU⟩ := (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.exists_collar_push L) nk hnk hwin
   obtain ⟨nk', -, hmap'⟩ := nk.exists_at_coordinate_of_tolerance heta' heta nk.center
     (a := 1) (by rw [abs_one, one_mul]; linarith)
   have hnk' : ∀ (θ : Sphere 2) (t : ℝ), nk'.map (θ, t) = nk.map (θ, 1 + t) :=
@@ -196,10 +196,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_
   have htube' : Ψ '' L.tube = nk'.map '' ((univ : Set (Sphere 2)) ×ˢ Icc (0 : ℝ) 1) := by
     rw [← L.tube_eq, image_image]
     exact image_congr key
-  let Ψ' : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M M ∞ := Ψ.toPartialDiffeomorph
+  let Ψ' : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M M ∞ := Ψ.toPartialDiffeomorph
   have hsrc' : ∀ z ∈ (univ : Set (Sphere 2)) ×ˢ Icc (0 : ℝ) 1, z ∈ nk'.map.source :=
     fun z hz => nk'.domain ⟨mem_univ _, by linarith [hz.2.1], by linarith [hz.2.2]⟩
-  let chain0 : SpatialOrderedNeckChain g eta' (Ψ' '' L.tube) :=
+  let chain0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialOrderedNeckChain g eta' (Ψ' '' L.tube) :=
     { count := 1
       count_pos := one_pos
       centers := fun _ => nk.map (nk.center, 1)
@@ -216,9 +216,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_
         have := i.isLt
         have := j.isLt
         omega }
-  let L₀ := (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.pushforward L) Ψ' (fun y _ => mem_univ y) hUc chain0
+  let L₀ := (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.pushforward L) Ψ' (fun y _ => mem_univ y) hUc chain0
   have hL₀tube : L₀.tube = Ψ '' L.tube := rfl
-  let L' : SpatialLocalCap g eta' x (Ψ '' U) :=
+  let L' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eta' x (Ψ '' U) :=
     { core := L₀.core
       core_inside := L₀.core_inside
       center_inside := by
@@ -245,7 +245,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_
       core_boundary_eq := fun _ => rfl }
   refine ⟨Ψ, hΨx, hUsub, hΨU, L', ?_, ?_, _, nk', fun _ => rfl⟩
   · change L₀.tube = _
-    rw [hL₀tube, htube', shift_image_Icc_CXCC hnk' 0 1]
+    rw [hL₀tube, htube', DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.shift_image_Icc_CXCC hnk' 0 1]
     norm_num
   · have hout : nk'.map '' ((univ : Set (Sphere 2)) ×ˢ ({1} : Set ℝ)) = frontier (Ψ '' U) :=
       L'.outer_boundary

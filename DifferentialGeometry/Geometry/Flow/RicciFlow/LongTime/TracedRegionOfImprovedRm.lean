@@ -10,14 +10,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped NNReal Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem good_of_improved_R (H : ObservedHistory.{u}) {a u : Icc (0 : ℝ) H.horizon}
+theorem good_of_improved_R (H : EventData.ObservedHistory.{u}) {a u : Icc (0 : ℝ) H.horizon}
     (hau : a ≤ u) {x : (H.stageAt u).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x)
     {r M τ₁ τ₂ κ K : ℝ} (hr : 0 < r) (hM : 0 < M) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂)

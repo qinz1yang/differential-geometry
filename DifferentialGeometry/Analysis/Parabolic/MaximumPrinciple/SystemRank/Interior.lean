@@ -20,10 +20,7 @@ section
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 universe u v
 
@@ -84,7 +81,7 @@ theorem endomorphism_norm_bound_on_compact_time_interval
 theorem finrank_range_spatially_constant_and_locally_constant_of_continuous_endomorphism
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -107,8 +104,8 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_continuous_endo
         ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ Kset,
           LipschitzOnWith Klip (reaction q z)
             {B : V z →L[ℝ] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -119,7 +116,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_continuous_endo
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q) :
     (∀ t ∈ Ioc 0 T, ∀ x y,
@@ -148,7 +145,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_continuous_endo
 theorem rank_finite_interval_partition_of_continuous_endomorphism
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ q, ContMDiffCovariantDerivative (cov q) ∞]
     (hcov : ∀ q, (cov q).IsMetricCompatible)
@@ -171,8 +168,8 @@ theorem rank_finite_interval_partition_of_continuous_endomorphism
         ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ Kset,
           LipschitzOnWith Klip (reaction q z)
             {B : V z →L[ℝ] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
@@ -183,7 +180,7 @@ theorem rank_finite_interval_partition_of_continuous_endomorphism
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b ≤ T) :
@@ -228,10 +225,7 @@ section
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 universe u v
 
@@ -251,7 +245,7 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
 theorem finrank_range_le_at_later_time_of_continuous_endomorphism_on_Ioo
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     {T : ℝ}
     (hcovsmooth : ∀ q ∈ Ico 0 T, ContMDiffCovariantDerivative (cov q) ∞)
@@ -263,12 +257,12 @@ theorem finrank_range_le_at_later_time_of_continuous_endomorphism_on_Ioo
     (reaction : ℝ → (z : M) → (V z →L[ℝ] V z) → V z →L[ℝ] V z)
     (hreactionNull : ∀ q ∈ Ico 0 T, ∀ z, satisfiesNullEigenvectorCondition (reaction q z))
     (hreactionLip : ∀ {s t : ℝ}, 0 ≤ s → s < t → t < T → ∀ {Kset : Set M}, IsCompact Kset → ∀ R, ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ Kset, LipschitzOnWith Klip (reaction q z) {B : V z →L[ℝ] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Ico 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M => (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M)) (Ico 0 T ×ˢ (Set.univ : Set M)))
     (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = leviCivitaConnection (I := I) (G.metric q))
-    (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
+    (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomBundle.General.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t < T) (x y : M) :
     Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range := by
   classical
@@ -342,7 +336,7 @@ theorem finrank_range_le_at_later_time_of_continuous_endomorphism_on_Ioo
       HasDerivAt (fun r ↦ A' r z)
         (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov' q)
             (fun w ↦ A' q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov' q) (cov' q) (fun w ↦ A' q w) z (X q z) +
           reaction' q z (A' q z)) q := by
     intro q hq z
@@ -371,7 +365,7 @@ theorem finrank_range_le_at_later_time_of_continuous_endomorphism_on_Ioo
 theorem finrank_range_spatially_constant_and_locally_constant_on_Ioo
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     {T : ℝ} (hT : 0 < T)
     (hcovsmooth : ∀ q ∈ Ico 0 T, ContMDiffCovariantDerivative (cov q) ∞)
@@ -383,12 +377,12 @@ theorem finrank_range_spatially_constant_and_locally_constant_on_Ioo
     (reaction : ℝ → (z : M) → (V z →L[ℝ] V z) → V z →L[ℝ] V z)
     (hreactionNull : ∀ q ∈ Ico 0 T, ∀ z, satisfiesNullEigenvectorCondition (reaction q z))
     (hreactionLip : ∀ {s t : ℝ}, 0 ≤ s → s < t → t < T → ∀ {Kset : Set M}, IsCompact Kset → ∀ R, ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ Kset, LipschitzOnWith Klip (reaction q z) {B : V z →L[ℝ] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Ico 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M => (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M)) (Ico 0 T ×ˢ (Set.univ : Set M)))
     (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = leviCivitaConnection (I := I) (G.metric q))
-    (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
+    (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomBundle.General.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
  :
     (∀ t ∈ Ioo 0 T, ∀ x y,
       Module.finrank ℝ (A t x).range = Module.finrank ℝ (A t y).range) ∧
@@ -429,7 +423,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_on_Ioo
 theorem rank_finite_interval_partition_on_Ioo
     [I.Boundaryless] [ConnectedSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     {T : ℝ}
     (hcovsmooth : ∀ q ∈ Ico 0 T, ContMDiffCovariantDerivative (cov q) ∞)
@@ -441,12 +435,12 @@ theorem rank_finite_interval_partition_on_Ioo
     (reaction : ℝ → (z : M) → (V z →L[ℝ] V z) → V z →L[ℝ] V z)
     (hreactionNull : ∀ q ∈ Ico 0 T, ∀ z, satisfiesNullEigenvectorCondition (reaction q z))
     (hreactionLip : ∀ {s t : ℝ}, 0 ≤ s → s < t → t < T → ∀ {Kset : Set M}, IsCompact Kset → ∀ R, ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ Kset, LipschitzOnWith Klip (reaction q z) {B : V z →L[ℝ] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Ico 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M => (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M)) (Ico 0 T ×ˢ (Set.univ : Set M)))
     (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = leviCivitaConnection (I := I) (G.metric q))
-    (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
+    (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomBundle.General.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < T) :
     ∃ Q : Finset ℕ,
       Icc a b = ⋃ q ∈ Q, {t | t ∈ Icc a b ∧ ∀ x,

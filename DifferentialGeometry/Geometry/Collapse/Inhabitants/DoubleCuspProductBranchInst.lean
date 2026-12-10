@@ -45,7 +45,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +54,7 @@ universe u
 
 section
 
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 theorem exists_doubleCusp_boundary_sequence (K : ℕ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
     ∃ (W : ℕ → CompactCarrier.{0}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
@@ -109,7 +109,7 @@ theorem exists_doubleCusp_standing_sequence_product (K : ℕ) :
             (∀ p, D p ∈ (B n).component i ↔ p.2.1 = 0) ∧
               ∀ p, D p ∈ (B n).component j ↔ p.2.1 = 1) ∧
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
-        ∀ n, Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) := by
+        ∀ n, Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) := by
   obtain ⟨A, hA, hctrl⟩ := doubleCusp_curvatureDerivativesControlled.{0} K
   obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound.{0}
   obtain ⟨R, hR, _, hfloor⟩ := exists_doubleCuspMetric_curvatureRadius_floor.{0}

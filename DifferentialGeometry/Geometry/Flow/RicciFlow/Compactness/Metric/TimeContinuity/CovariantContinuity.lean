@@ -48,10 +48,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Estimates.Shi
   (exists_local_curvature_derivative_bounds_before_terminal)
 
 section Regular
@@ -62,9 +62,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem solution_metricCovDerivNorm_continuousAt_regular
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    ContinuousAt (fun s => metricCovDerivNorm q (S.metric s) R x) t := by
+    ContinuousAt (fun s => Bounds.metricCovDerivNorm q (S.metric s) R x) t := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
@@ -72,16 +72,16 @@ theorem solution_metricCovDerivNorm_continuousAt_regular
   obtain ⟨basis, horth⟩ := exists_orthonormal_basis R x
   have hinv := metricInverseInBasis_of_orthonormal R basis horth
   have hnorm (g : SmoothRiemannianMetric I M) :
-      metricCovDerivNorm q g R x = Real.sqrt
+      Bounds.metricCovDerivNorm q g R x = Real.sqrt
         (∑ slots : Fin (q + 2) → Fin (Module.finrank ℝ (TangentSpace I x)),
-          (component0S basis (metricCovDeriv g R q x) slots) ^ 2) := by
-    rw [metricCovDerivNorm, normSq0S_identity_eq_sum_sq R x (q + 2) basis hinv]
+          (DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis (metricCovDeriv g R q x) slots) ^ 2) := by
+    rw [Bounds.metricCovDerivNorm, normSq0S_identity_eq_sum_sq R x (q + 2) basis hinv]
   simp only [hnorm]
   apply ContinuousAt.sqrt
   apply tendsto_finsetSum
   intro slots _
-  have h := solutionTower_hasDerivAt R S hS q
-    (solutionTowerSwap_regularity R S hS q (fun {_s} hs => D.regular_isOpen.mem_nhds hs))
+  have h := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTower_hasDerivAt R S hS q
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTowerSwap_regularity R S hS q (fun {_s} hs => D.regular_isOpen.mem_nhds hs))
     q le_rfl t ht x (fun i => basis (slots i))
   exact h.continuousAt.pow 2
 
@@ -94,14 +94,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M)
     (basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
     (slots : Fin (q + 2) → Fin (Module.finrank ℝ E)) :
     ContinuousWithinAt
-      (fun t => component0S basis (metricCovDeriv (S.metric t) R q x) slots) (Iic b) b := by
+      (fun t => DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis (metricCovDeriv (S.metric t) R q x) slots) (Iic b) b := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
@@ -113,7 +113,7 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
     (singleton_subset_iff.mpr hxV)
   let U : TopologicalSpace.Opens M := ⟨interior K, isOpen_interior⟩
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let c := (d + b) / 2
   have hdc : d < c := by dsimp [c]; linarith
   have hcb : c < b := by dsimp [c]; linarith
@@ -132,7 +132,7 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
   let G : ℕ → SmoothRiemannianMetric I U :=
     fun k => (S.metric (tau k).val).restrictOpen U
   have hbound : ∀ r : ℕ, ∀ L : Set U, IsCompact L → ∃ C : ℝ,
-      ∀ k : ℕ, ∀ y ∈ L, metricCovDerivNorm r (G k) (R.restrictOpen U) y ≤ C := by
+      ∀ k : ℕ, ∀ y ∈ L, Bounds.metricCovDerivNorm r (G k) (R.restrictOpen U) y ≤ C := by
     intro r L hL
     apply cov_bdd_of_eventual hL r G (R.restrictOpen U)
     obtain ⟨C, _, hC⟩ := hbounds r
@@ -140,7 +140,7 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
     obtain ⟨N, hN⟩ := eventually_atTop.mp (htauVal.eventually_const_lt hcb)
     refine ⟨N, max C Cb, fun k hk y _ => ?_⟩
     dsimp only [G]
-    rw [covNorm_restrictOpen]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.covNorm_restrictOpen]
     rcases (mem_Iic.mp (tau k).property).lt_or_eq with hlt | heq
     · exact (hC _ ⟨(hN k hk).le, hlt⟩ y (interior_subset y.property)).trans (le_max_left _ _)
     · rw [heq]
@@ -158,7 +158,7 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
     refine ⟨htauVal, ?_⟩
     filter_upwards [htauVal.eventually_const_lt hab] with k hk
     exact hslab ⟨hk.le, (tau k).property⟩
-  have hn := metricCovDeriv_component_tendsto_of_uniform_bounds G
+  have hn := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metricCovDeriv_component_tendsto_of_uniform_bounds G
     ((S.metric b).restrictOpen U) (R.restrictOpen U) hbound hinner q
     ⟨x, hxK (mem_singleton x)⟩ basis slots
   change Tendsto
@@ -169,26 +169,26 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
   have heq (g : SmoothRiemannianMetric I M) :
       metricCovDeriv (g.restrictOpen U) (R.restrictOpen U) q
         ⟨x, hxK (mem_singleton x)⟩ (fun i => basis (slots i)) =
-      component0S basis (metricCovDeriv g R q x) slots := by
-    exact metricCovDeriv_restrictOpen_apply (I := I) g R U q
+      DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis (metricCovDeriv g R q x) slots := by
+    exact DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricCovDeriv_restrictOpen_apply (I := I) g R U q
       ⟨x, hxK (mem_singleton x)⟩ (fun i => basis (slots i))
   simp only [heq] at hn
   exact hn
 
 theorem solution_metricCovDerivNorm_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    ContinuousWithinAt (fun t => metricCovDerivNorm q (S.metric t) R x) (Iic b) b := by
+    ContinuousWithinAt (fun t => Bounds.metricCovDerivNorm q (S.metric t) R x) (Iic b) b := by
   classical
   obtain ⟨basis, horth⟩ := exists_orthonormal_basis R x
   have hinv := metricInverseInBasis_of_orthonormal R basis horth
   have hnorm (g : SmoothRiemannianMetric I M) :
-      metricCovDerivNorm q g R x = Real.sqrt
+      Bounds.metricCovDerivNorm q g R x = Real.sqrt
         (∑ slots : Fin (q + 2) → Fin (Module.finrank ℝ (TangentSpace I x)),
-          (component0S basis (metricCovDeriv g R q x) slots) ^ 2) := by
-    rw [metricCovDerivNorm, normSq0S_identity_eq_sum_sq R x (q + 2) basis hinv]
+          (DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis (metricCovDeriv g R q x) slots) ^ 2) := by
+    rw [Bounds.metricCovDerivNorm, normSq0S_identity_eq_sum_sq R x (q + 2) basis hinv]
   simp only [hnorm]
   apply ContinuousWithinAt.sqrt
   apply tendsto_finsetSum
@@ -197,11 +197,11 @@ theorem solution_metricCovDerivNorm_continuousWithinAt_terminal
     hregular R q x basis slots).pow 2
 
 theorem solution_metricCovDerivNorm_continuousOn_closed_interval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ico a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    ContinuousOn (fun t => metricCovDerivNorm q (S.metric t) R x) (Icc a b) := by
+    ContinuousOn (fun t => Bounds.metricCovDerivNorm q (S.metric t) R x) (Icc a b) := by
   intro t ht
   rcases ht.2.lt_or_eq with htb | htb
   · exact (solution_metricCovDerivNorm_continuousAt_regular S hS

@@ -13,16 +13,14 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Analysis.ODE.Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-theorem lPhaseField_contDiffAt_of_closed_end (S : SolutionFamily (I := I) (M := M)) {a b : ℝ}
+theorem lPhaseField_contDiffAt_of_closed_end (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {a b : ℝ}
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -40,10 +38,10 @@ theorem lPhaseField_contDiffAt_of_closed_end (S : SolutionFamily (I := I) (M := 
   rintro p ⟨hp, hpz⟩
   exact ⟨⟨by linarith, by nlinarith [sq_nonneg p.1]⟩, hpz⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (Z0 : TangentSpace I x) {ρ : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (Z0 : TangentSpace I x) {ρ : ℝ}
     (hρ : 0 < ρ) (hreg : ∀ s : ℝ, s ^ 2 < ρ → T - s ^ 2 ∈ D.regular)
     (hF : ∀ (s : ℝ) (z : E × E), s ^ 2 < ρ → z.1 ∈ interior (extChartAt I x).target →
       ContDiffAt ℝ ∞ (Function.uncurry (lPhaseField S T x)) (s, z)) :
@@ -121,30 +119,30 @@ theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
   have hq : HasDerivAt (fun r : ℝ => (z r).1) (z 0).2 0 := by
     simpa [lPhaseField, Function.comp_def] using
       hasFDerivAt_fst.comp_hasDerivAt 0 (hdata Z hZ 0 hzero).1
-  have hvel0 : lVelocity (I := I) (lPhaseCurve (I := I) x z) 0 = 2 • Z := by
+  have hvel0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x z) 0 = 2 • Z := by
     rw [lPhase_velocity (I := I) x z 0 hq (hdata Z hZ 0 hzero).2.2]
     change trivFromE (I := I) x (lPhaseCurve (I := I) x z 0) (z 0).2 = 2 • Z
     rw [hγ0, hz0]
     change trivFromE (I := I) x x ((2 : ℝ) • Z) = (2 : ℕ) • Z
     rw [trivFromE_self_apply]
     have hcenterSymm (w : E) :
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm w =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).symm w =
           w := by
-      apply (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).injective
+      apply (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x).injective
       rw [ContinuousLinearEquiv.apply_symm_apply]
       have hmodel : tangentSpaceModelContinuousLinearEquiv (I := I) x
           (show TangentSpace I x from w) = w := rfl
       exact hmodel.symm.trans
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply (I := I) x
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply (I := I) x
           (show TangentSpace I x from w)).symm
     rw [hcenterSymm]
     simp only [two_smul]
     rfl
   exact ⟨hγ0, hvel0, hgeo⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_lRegularizedFamily_of_closed_end (S : SolutionFamily (I := I) (M := M))
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem exists_lRegularizedFamily_of_closed_end (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {a b : ℝ} (hab : a < b)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
@@ -159,9 +157,9 @@ theorem exists_lRegularizedFamily_of_closed_end (S : SolutionFamily (I := I) (M 
     (fun s hs => hreg ⟨by linarith, by nlinarith [sq_nonneg s]⟩)
     (fun _ _ hs hz => lPhaseField_contDiffAt_of_closed_end S hmetric x hs hz)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem zero_mem_lRegularizedDomain_of_closed_end (S : SolutionFamily (I := I) (M := M))
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem zero_mem_lRegularizedDomain_of_closed_end (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {a b : ℝ} (hab : a < b)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :

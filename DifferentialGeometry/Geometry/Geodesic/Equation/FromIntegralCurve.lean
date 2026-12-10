@@ -9,27 +9,26 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Equation
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 section ChartPushedDecomp
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma chartPushLift_fst_eq
     (f : ℝ → TangentBundle I M) (t₀ t : ℝ) :
-    (chartPushLift (I := I) f t₀ t).1 =
+    (Local.chartPushLift (I := I) f t₀ t).1 =
       extChartAt I (f t₀).proj ((f t).proj) := by
   classical
-  unfold chartPushLift
+  unfold Local.chartPushLift
   rw [FiberBundle.extChartAt (E := TangentSpace I) (F := E)
         (HB := H) (IB := I) (f t₀)]
   simp only [PartialEquiv.trans_apply, PartialEquiv.prod_coe]
@@ -39,7 +38,7 @@ omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma chartPushLift_fst_eq_chartLocalCurve
     {f : ℝ → TangentBundle I M} {γ : ℝ → M}
     (hproj : ∀ t, (f t).proj = γ t) (t₀ t : ℝ) :
-    (chartPushLift (I := I) f t₀ t).1 =
+    (Local.chartPushLift (I := I) f t₀ t).1 =
       extChartAt I (γ t₀) (γ t) := by
   rw [chartPushLift_fst_eq (I := I) f t₀ t, hproj t₀, hproj t]
 
@@ -51,10 +50,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartPushVF_self
     (g : SmoothRiemannianMetric I M) (α : M)
     (f : ℝ → TangentBundle I M) (t₀ : ℝ) :
-    chartPushVF (I := I) g α f t₀ t₀ =
+    Local.chartPushVF (I := I) g α f t₀ t₀ =
       geodesicVectorFieldChart (I := I) g α (f t₀) := by
   classical
-  unfold chartPushVF
+  unfold Local.chartPushVF
   have hsrc : f t₀ ∈ (extChartAt I.tangent (f t₀)).source :=
     mem_extChartAt_source (I := I.tangent) (f t₀)
   exact tangentCoordChange_self (I := I.tangent) (x := f t₀) (z := f t₀)
@@ -73,7 +72,7 @@ lemma exists_chartCenteredLift_at
       f t₀ = (⟨p, v⟩ : TangentBundle I M) ∧
       IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g p) t₀ := by
   obtain ⟨f₀, hf₀_initial, hf₀⟩ :=
-    exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) g p v
+    Local.exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) g p v
   refine ⟨f₀ ∘ (· - t₀), ?_, ?_⟩
   · change f₀ (t₀ - t₀) = (⟨p, v⟩ : TangentBundle I M)
     rw [sub_self]; exact hf₀_initial
@@ -101,18 +100,18 @@ theorem hasDerivAt_chartLocalCurve_of_chartCentered
     HasDerivAt (chartLocalCurve (I := I) γ t₀)
       ((geodesicVectorFieldChart (I := I) g (γ t₀) (f t₀) : E × E).1) t₀ := by
   classical
-  have hpush := chartPushLift_eventually_hasDerivAt (I := I)
+  have hpush := Local.chartPushLift_eventually_hasDerivAt (I := I)
     (g := g) (α := γ t₀) (t₀ := t₀) (f := f) hf
-  have hpush_t₀ : HasDerivAt (chartPushLift (I := I) f t₀)
-      (chartPushVF (I := I) g (γ t₀) f t₀ t₀) t₀ := hpush.self_of_nhds
+  have hpush_t₀ : HasDerivAt (Local.chartPushLift (I := I) f t₀)
+      (Local.chartPushVF (I := I) g (γ t₀) f t₀ t₀) t₀ := hpush.self_of_nhds
   have hfst_clm : HasFDerivAt (Prod.fst : E × E → E)
-      (ContinuousLinearMap.fst ℝ E E) (chartPushLift (I := I) f t₀ t₀) :=
+      (ContinuousLinearMap.fst ℝ E E) (Local.chartPushLift (I := I) f t₀ t₀) :=
     hasFDerivAt_fst
-  have hfst : HasDerivAt (fun t => (chartPushLift (I := I) f t₀ t).1)
-      ((chartPushVF (I := I) g (γ t₀) f t₀ t₀).1) t₀ :=
+  have hfst : HasDerivAt (fun t => (Local.chartPushLift (I := I) f t₀ t).1)
+      ((Local.chartPushVF (I := I) g (γ t₀) f t₀ t₀).1) t₀ :=
     hfst_clm.comp_hasDerivAt t₀ hpush_t₀
   rw [chartPushVF_self (I := I) g (γ t₀) f t₀] at hfst
-  have hfst_eq : (fun t : ℝ => (chartPushLift (I := I) f t₀ t).1) =
+  have hfst_eq : (fun t : ℝ => (Local.chartPushLift (I := I) f t₀ t).1) =
       chartLocalCurve (I := I) γ t₀ := by
     funext t
     rw [chartPushLift_fst_eq_chartLocalCurve (I := I) hproj t₀ t,
@@ -131,23 +130,23 @@ theorem eventually_hasDerivAt_chartLocalCurve_of_chartCentered
     ∀ᶠ s in nhds t₀, HasDerivAt (chartLocalCurve (I := I) γ t₀)
       (deriv (chartLocalCurve (I := I) γ t₀) s) s := by
   classical
-  have hpush := chartPushLift_eventually_hasDerivAt (I := I)
+  have hpush := Local.chartPushLift_eventually_hasDerivAt (I := I)
     (g := g) (α := γ t₀) (t₀ := t₀) (f := f) hf
   filter_upwards [hpush] with s hs
   have hfst_clm : HasFDerivAt (Prod.fst : E × E → E)
-      (ContinuousLinearMap.fst ℝ E E) (chartPushLift (I := I) f t₀ s) :=
+      (ContinuousLinearMap.fst ℝ E E) (Local.chartPushLift (I := I) f t₀ s) :=
     hasFDerivAt_fst
-  have hfst : HasDerivAt (fun t => (chartPushLift (I := I) f t₀ t).1)
-      ((chartPushVF (I := I) g (γ t₀) f t₀ s).1) s :=
+  have hfst : HasDerivAt (fun t => (Local.chartPushLift (I := I) f t₀ t).1)
+      ((Local.chartPushVF (I := I) g (γ t₀) f t₀ s).1) s :=
     hfst_clm.comp_hasDerivAt s hs
-  have hfst_eq : (fun t : ℝ => (chartPushLift (I := I) f t₀ t).1) =
+  have hfst_eq : (fun t : ℝ => (Local.chartPushLift (I := I) f t₀ t).1) =
       chartLocalCurve (I := I) γ t₀ := by
     funext t
     rw [chartPushLift_fst_eq_chartLocalCurve (I := I) hproj t₀ t,
       chartLocalCurve_def]
   rw [hfst_eq] at hfst
   have hderiv : deriv (chartLocalCurve (I := I) γ t₀) s =
-      (chartPushVF (I := I) g (γ t₀) f t₀ s).1 := hfst.deriv
+      (Local.chartPushVF (I := I) g (γ t₀) f t₀ s).1 := hfst.deriv
   rw [hderiv]
   exact hfst
 
@@ -166,22 +165,22 @@ theorem hasGeodesicEquationAt_of_chartCentered_of_phase_identity
     (hf : IsMIntegralCurveAt f
       (geodesicVectorFieldChart (I := I) g (γ t₀)) t₀)
     (hphase : ∀ᶠ s in nhds t₀,
-      chartPushVF (I := I) g (γ t₀) f t₀ s =
-        chartPhaseVF (I := I) g (γ t₀) (chartPushLift (I := I) f t₀ s)) :
+      Local.chartPushVF (I := I) g (γ t₀) f t₀ s =
+        Geodesic.Flow.chartPhaseVF (I := I) g (γ t₀) (Local.chartPushLift (I := I) f t₀ s)) :
     HasGeodesicEquationAt (I := I) g γ t₀ := by
   classical
   set β : M := γ t₀ with hβ_def
-  have hpush := chartPushLift_eventually_hasDerivAt (I := I)
+  have hpush := Local.chartPushLift_eventually_hasDerivAt (I := I)
     (g := g) (α := β) (t₀ := t₀) (f := f) hf
-  have hphase_push : ∀ᶠ s in nhds t₀, HasDerivAt (chartPushLift (I := I) f t₀)
-      (chartPhaseVF (I := I) g β (chartPushLift (I := I) f t₀ s)) s := by
+  have hphase_push : ∀ᶠ s in nhds t₀, HasDerivAt (Local.chartPushLift (I := I) f t₀)
+      (Geodesic.Flow.chartPhaseVF (I := I) g β (Local.chartPushLift (I := I) f t₀ s)) s := by
     filter_upwards [hpush, hphase] with s hs hs_eq
     rw [← hs_eq]; exact hs
-  set u : ℝ → E := fun s => (chartPushLift (I := I) f t₀ s).1 with hu_def
-  set w : ℝ → E := fun s => (chartPushLift (I := I) f t₀ s).2 with hw_def
+  set u : ℝ → E := fun s => (Local.chartPushLift (I := I) f t₀ s).1 with hu_def
+  set w : ℝ → E := fun s => (Local.chartPushLift (I := I) f t₀ s).2 with hw_def
   have hu_eq : u = chartLocalCurve (I := I) γ t₀ := by
     funext s
-    change (chartPushLift (I := I) f t₀ s).1 = chartLocalCurve (I := I) γ t₀ s
+    change (Local.chartPushLift (I := I) f t₀ s).1 = chartLocalCurve (I := I) γ t₀ s
     rw [chartPushLift_fst_eq_chartLocalCurve (I := I) hproj t₀ s,
       chartLocalCurve_def]
   set v : E := w t₀ with hv_def
@@ -193,31 +192,31 @@ theorem hasGeodesicEquationAt_of_chartCentered_of_phase_identity
     rw [← hproj_eq]
     exact (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt.comp hf.continuousAt
   refine ⟨hγ_cont, v, a, ?_, ?_, ?_, ?_⟩
-  · have hphase_t₀ : HasDerivAt (chartPushLift (I := I) f t₀)
-        (chartPhaseVF (I := I) g β (chartPushLift (I := I) f t₀ t₀)) t₀ :=
+  · have hphase_t₀ : HasDerivAt (Local.chartPushLift (I := I) f t₀)
+        (Geodesic.Flow.chartPhaseVF (I := I) g β (Local.chartPushLift (I := I) f t₀ t₀)) t₀ :=
       hphase_push.self_of_nhds
     have hfst_clm : HasFDerivAt (Prod.fst : E × E → E)
-        (ContinuousLinearMap.fst ℝ E E) (chartPushLift (I := I) f t₀ t₀) :=
+        (ContinuousLinearMap.fst ℝ E E) (Local.chartPushLift (I := I) f t₀ t₀) :=
       hasFDerivAt_fst
     have hu_deriv : HasDerivAt u
-        ((chartPhaseVF (I := I) g β (chartPushLift (I := I) f t₀ t₀)).1) t₀ :=
+        ((Geodesic.Flow.chartPhaseVF (I := I) g β (Local.chartPushLift (I := I) f t₀ t₀)).1) t₀ :=
       hfst_clm.comp_hasDerivAt t₀ hphase_t₀
-    have hPhVF : (chartPhaseVF (I := I) g β
-        (chartPushLift (I := I) f t₀ t₀)).1 = w t₀ := by
-      change (chartPushLift (I := I) f t₀ t₀).2 = w t₀
+    have hPhVF : (Geodesic.Flow.chartPhaseVF (I := I) g β
+        (Local.chartPushLift (I := I) f t₀ t₀)).1 = w t₀ := by
+      change (Local.chartPushLift (I := I) f t₀ t₀).2 = w t₀
       rfl
     rw [hPhVF, ← hv_def, hu_eq] at hu_deriv
     exact hu_deriv
   · filter_upwards [hphase_push] with s hs
     have hfst_clm : HasFDerivAt (Prod.fst : E × E → E)
-        (ContinuousLinearMap.fst ℝ E E) (chartPushLift (I := I) f t₀ s) :=
+        (ContinuousLinearMap.fst ℝ E E) (Local.chartPushLift (I := I) f t₀ s) :=
       hasFDerivAt_fst
     have hu_deriv : HasDerivAt u
-        ((chartPhaseVF (I := I) g β (chartPushLift (I := I) f t₀ s)).1) s :=
+        ((Geodesic.Flow.chartPhaseVF (I := I) g β (Local.chartPushLift (I := I) f t₀ s)).1) s :=
       hfst_clm.comp_hasDerivAt s hs
-    have hPhVF : (chartPhaseVF (I := I) g β
-        (chartPushLift (I := I) f t₀ s)).1 = w s := by
-      change (chartPushLift (I := I) f t₀ s).2 = w s
+    have hPhVF : (Geodesic.Flow.chartPhaseVF (I := I) g β
+        (Local.chartPushLift (I := I) f t₀ s)).1 = w s := by
+      change (Local.chartPushLift (I := I) f t₀ s).2 = w s
       rfl
     rw [hPhVF] at hu_deriv
     rw [hu_eq] at hu_deriv
@@ -227,33 +226,33 @@ theorem hasGeodesicEquationAt_of_chartCentered_of_phase_identity
   · have heventually_eq : (fun s => deriv (chartLocalCurve (I := I) γ t₀) s) =ᶠ[𝓝 t₀] w := by
       filter_upwards [hphase_push] with s hs
       have hfst_clm : HasFDerivAt (Prod.fst : E × E → E)
-          (ContinuousLinearMap.fst ℝ E E) (chartPushLift (I := I) f t₀ s) :=
+          (ContinuousLinearMap.fst ℝ E E) (Local.chartPushLift (I := I) f t₀ s) :=
         hasFDerivAt_fst
       have hu_deriv : HasDerivAt u
-          ((chartPhaseVF (I := I) g β (chartPushLift (I := I) f t₀ s)).1) s :=
+          ((Geodesic.Flow.chartPhaseVF (I := I) g β (Local.chartPushLift (I := I) f t₀ s)).1) s :=
         hfst_clm.comp_hasDerivAt s hs
-      have hPhVF : (chartPhaseVF (I := I) g β
-          (chartPushLift (I := I) f t₀ s)).1 = w s := by
-        change (chartPushLift (I := I) f t₀ s).2 = w s
+      have hPhVF : (Geodesic.Flow.chartPhaseVF (I := I) g β
+          (Local.chartPushLift (I := I) f t₀ s)).1 = w s := by
+        change (Local.chartPushLift (I := I) f t₀ s).2 = w s
         rfl
       rw [hPhVF] at hu_deriv
       rw [hu_eq] at hu_deriv
       exact hu_deriv.deriv
-    have hphase_t₀ : HasDerivAt (chartPushLift (I := I) f t₀)
-        (chartPhaseVF (I := I) g β (chartPushLift (I := I) f t₀ t₀)) t₀ :=
+    have hphase_t₀ : HasDerivAt (Local.chartPushLift (I := I) f t₀)
+        (Geodesic.Flow.chartPhaseVF (I := I) g β (Local.chartPushLift (I := I) f t₀ t₀)) t₀ :=
       hphase_push.self_of_nhds
     have hsnd_clm : HasFDerivAt (Prod.snd : E × E → E)
-        (ContinuousLinearMap.snd ℝ E E) (chartPushLift (I := I) f t₀ t₀) :=
+        (ContinuousLinearMap.snd ℝ E E) (Local.chartPushLift (I := I) f t₀ t₀) :=
       hasFDerivAt_snd
     have hw_deriv : HasDerivAt w
-        ((chartPhaseVF (I := I) g β (chartPushLift (I := I) f t₀ t₀)).2) t₀ :=
+        ((Geodesic.Flow.chartPhaseVF (I := I) g β (Local.chartPushLift (I := I) f t₀ t₀)).2) t₀ :=
       hsnd_clm.comp_hasDerivAt t₀ hphase_t₀
-    have hPhVF_snd : (chartPhaseVF (I := I) g β
-        (chartPushLift (I := I) f t₀ t₀)).2 = a := by
+    have hPhVF_snd : (Geodesic.Flow.chartPhaseVF (I := I) g β
+        (Local.chartPushLift (I := I) f t₀ t₀)).2 = a := by
       change -chartChristoffelContraction (I := I) g β
-          (chartPushLift (I := I) f t₀ t₀).2
-          (chartPushLift (I := I) f t₀ t₀).2
-          (chartPushLift (I := I) f t₀ t₀).1 = a
+          (Local.chartPushLift (I := I) f t₀ t₀).2
+          (Local.chartPushLift (I := I) f t₀ t₀).2
+          (Local.chartPushLift (I := I) f t₀ t₀).1 = a
       rw [ha_def, hv_def, hw_def, hu_def]
     rw [hPhVF_snd] at hw_deriv
     exact hw_deriv.congr_of_eventuallyEq heventually_eq
@@ -268,7 +267,7 @@ end ConditionalHeadline
 
 section ChartCentered
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates
 
 variable [I.Boundaryless] [CompleteSpace E]
 
@@ -281,8 +280,8 @@ theorem chartPushVF_eventually_eq_chartPhaseVF_of_chartCentered
     (hf : IsMIntegralCurveAt f
       (geodesicVectorFieldChart (I := I) g (γ t₀)) t₀) :
     ∀ᶠ s in nhds t₀,
-      chartPushVF (I := I) g (γ t₀) f t₀ s =
-        chartPhaseVF (I := I) g (γ t₀) (chartPushLift (I := I) f t₀ s) := by
+      Local.chartPushVF (I := I) g (γ t₀) f t₀ s =
+        Geodesic.Flow.chartPhaseVF (I := I) g (γ t₀) (Local.chartPushLift (I := I) f t₀ s) := by
   classical
   have hft₀_proj : (f t₀).proj = γ t₀ := hproj t₀
   have hπ_cont : Continuous
@@ -405,10 +404,10 @@ theorem IsGeodesicAt.hasGeodesicEquationAt_of_chartCentered_lift_eventuallyEq
     {f₁ : ℝ → TangentBundle I M}
     (hf₁ : IsMIntegralCurveAt f₁ (geodesicVectorFieldChart (I := I) g (γ t₀)) t₀)
     (hf₁_proj_t₀ : (f₁ t₀).proj = γ t₀)
-    (hcross : γ =ᶠ[𝓝 t₀] projectCurve (I := I) f₁) :
+    (hcross : γ =ᶠ[𝓝 t₀] Local.projectCurve (I := I) f₁) :
     HasGeodesicEquationAt (I := I) g γ t₀ := by
   classical
-  set γ_alt : ℝ → M := projectCurve (I := I) f₁ with hγ_alt_def
+  set γ_alt : ℝ → M := Local.projectCurve (I := I) f₁ with hγ_alt_def
   have hγ_alt_t₀ : γ_alt t₀ = γ t₀ := hf₁_proj_t₀
   have hproj_alt : ∀ t, (f₁ t).proj = γ_alt t := fun t => rfl
   have hf₁_alt : IsMIntegralCurveAt f₁
@@ -422,9 +421,9 @@ theorem IsGeodesicAt.hasGeodesicEquationAt_of_chartCentered_lift_eventuallyEq
 
 end CrossVFReduction
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Equation
 
 end

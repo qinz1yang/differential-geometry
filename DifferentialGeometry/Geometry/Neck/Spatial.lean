@@ -10,9 +10,7 @@ public import DifferentialGeometry.Topology.MetricSpace.Packing
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Metric.Comparison
 
 set_option autoImplicit false
 noncomputable section
@@ -21,22 +19,21 @@ open scoped Topology
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-structure SpatialNeck (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (x : M) where
+structure SpatialNeck (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (eps : ℝ) (x : M) where
   eps_pos : 0 < eps
   eps_small : eps < 1 / 11
   Q_pos : 0 < metricScalarAt g x
   cylinder : Geometry.Neck.CylinderReference
-  map : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞
+  map : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞
   center : Sphere 2
   center_eq : map (center, 0) = x
   domain : Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ ⊆ map.source
@@ -53,13 +50,12 @@ noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 def SpatialNeck.scaleMetric (nk : SpatialNeck g eps p) (c : ℝ) (hc : 0 < c) :
     SpatialNeck (DifferentialGeometry.scaleMetric c hc g) eps p := by
@@ -101,12 +97,12 @@ end DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Geometry.Neck
 
 open Set
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps eta : ℝ} {x v : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps eta : ℝ} {x v : M}
 
 theorem SpatialNeck.strip_subset_source
     (neck : SpatialNeck g eps x) :
@@ -144,12 +140,11 @@ namespace DifferentialGeometry.Geometry.Neck
 
 open Set
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.central_sphere_edist_lt_of_round_edist_lt
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {p q : Sphere 2} {r : ℝ}
     (hpq : riemannianEDistOf (roundMetric (E := ThreeSpace) (n := 2)) p q < ENNReal.ofReal r) :
     riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
@@ -162,7 +157,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.central_sphere_edist_l
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro s _
     exact ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1
       ((nk.map : Cylinder → M) ∘ (fun s => (gamma s, (0 : ℝ)))) (Icc (0 : ℝ) 1) :=
     (nk.map.contMDiffOn_toFun.of_le (by simp)).comp hcyl (fun s hs => nk.domain (hinside s hs))
   have hdist := edistOf_le_metricPathELength
@@ -221,8 +216,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_round_sphere_ne
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_cover {eta : ℝ} (heta : 0 < eta) :
     ∃ A : Finset (Sphere 2), ∀ {M : Type*} [TopologicalSpace M]
-      [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-      {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+      [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+      {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
       (nk : SpatialNeck g eps x) (p : Sphere 2), ∃ q ∈ A,
         riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
           (nk.map (p, 0)) (nk.map (q, 0)) < ENNReal.ofReal eta := by
@@ -234,8 +229,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_
     central_sphere_edist_lt_of_round_edist_lt nk hpq
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_packing_bound {eta : ℝ} (heta : 0 < eta) :
-    ∃ N : ℕ, ∀ {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-      {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+    ∃ N : ℕ, ∀ {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+      {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
       (nk : SpatialNeck g eps x),
       (∀ y z : M, edist y z = riemannianEDistOf g y z) →
       ∀ S : Finset M, (S : Set M) ⊆ nk.map '' (univ ×ˢ {(0 : ℝ)}) →
@@ -277,12 +272,12 @@ open _root_.DifferentialGeometry.Topology.Manifold
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 omit [T2Space M] in
 theorem SpatialNeck.isCompact_image_slab
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) :
     IsCompact (nk.map '' (univ ×ˢ Icc a b)) := by
   apply (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
@@ -292,7 +287,7 @@ theorem SpatialNeck.isCompact_image_slab
 
 omit [T2Space M] in
 theorem SpatialNeck.isOpen_image_openSlab
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ ≤ a) (hb : b ≤ eps⁻¹) :
     IsOpen (nk.map '' (univ ×ˢ Ioo a b)) := by
   apply nk.map.toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -301,7 +296,7 @@ theorem SpatialNeck.isOpen_image_openSlab
   exact nk.domain ⟨hy.1, ha.trans_lt hy.2.1, hy.2.2.trans_le hb⟩
 
 theorem SpatialNeck.frontier_image_slab
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) (hab : a ≤ b) :
     frontier (nk.map '' (univ ×ˢ Icc a b)) = nk.map '' (univ ×ˢ ({a, b} : Set ℝ)) := by
   have hsub : univ ×ˢ Icc a b ⊆ nk.map.source := by

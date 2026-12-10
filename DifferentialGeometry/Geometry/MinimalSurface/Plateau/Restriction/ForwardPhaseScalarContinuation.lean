@@ -18,9 +18,8 @@ noncomputable section
 
 open Set Filter Function Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Analysis
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
@@ -297,7 +296,7 @@ theorem morrey_forward_phase_scalar_continuation
       Metric.closedBall (0 : ℂ) 1 ⊆ χ.source ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, r / 2 < ‖χ z‖ ∧ ‖χ z‖ < b) ∧
       χ '' Metric.closedBall (0 : ℂ) 1 ⊆ Metric.ball (0 : ℂ) 1 ∧
-      let H := ForwardPhaseAnnulus.map r b hφ hp
+      let H := Calculus.Interpolation.map r b hφ hp
       let ψAlt : ℂ → ℂ := fun z => (r⁻¹ : ℝ) • χ z
       let ψOuter : ℂ → ℂ := H ∘ χ ∘ conj
       let UAlt : ℂ → M := A ∘ (D ∘ ψAlt)
@@ -322,7 +321,7 @@ theorem morrey_forward_phase_scalar_continuation
       EqOn (diskExtension F ∘ χ) UAlt (closedHalfDisk 0 (1 / 4)) ∧
       EqOn (diskExtension F ∘ χ ∘ conj) UOuter (closedHalfDisk 0 (1 / 4)) ∧
       (∀ s ∈ Icc (-(1 / 4) : ℝ) (1 / 4), UAlt (s : ℂ) = UOuter (s : ℂ))) :
-    let H := ForwardPhaseAnnulus.map r b hφ hp
+    let H := Calculus.Interpolation.map r b hφ hp
     let ψAlt : ℂ → ℂ := fun z => (r⁻¹ : ℝ) • χ z
     let ψOuter : ℂ → ℂ := H ∘ χ ∘ conj
     let UAlt : ℂ → M := A ∘ (D ∘ ψAlt)
@@ -333,7 +332,7 @@ theorem morrey_forward_phase_scalar_continuation
       chartComplexGradient p QOriginal i aOriginal
     let Qg := chartGramBilin G p (QOriginal aOriginal)
     let P := chartLeadingPlaneProjection G p (QOriginal aOriginal) B
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * B i).re)
     ∃ N : E, Qg N N = 1 ∧ P N = 0 ∧
       (∀ v : E, v = lift (P v) + (Qg N v) • N) ∧
@@ -518,7 +517,7 @@ theorem forward_phase_image_germ_pair
       Metric.closedBall (0 : ℂ) 1 ⊆ χ.source ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, r / 2 < ‖χ z‖ ∧ ‖χ z‖ < b) ∧
       χ '' Metric.closedBall (0 : ℂ) 1 ⊆ Metric.ball (0 : ℂ) 1 ∧
-      let H := ForwardPhaseAnnulus.map r b hφ hp
+      let H := Calculus.Interpolation.map r b hφ hp
       let ψAlt : ℂ → ℂ := fun z => (r⁻¹ : ℝ) • χ z
       let ψOuter : ℂ → ℂ := H ∘ χ ∘ conj
       let UAlt : ℂ → M := A ∘ (D ∘ ψAlt)

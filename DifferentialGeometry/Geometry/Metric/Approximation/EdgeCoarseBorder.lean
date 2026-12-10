@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 universe u v
 variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
@@ -111,4 +111,4 @@ theorem coarse_border_of_lipschitz_scale {Δ τ b' s' : ℝ} {Λ : NNReal} {ρ :
     exact ⟨a, ⟨haw, ha.trans (by linarith)⟩,
       hQa.trans (by linarith only [hτΔ, hs'error, hss', hbs])⟩
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

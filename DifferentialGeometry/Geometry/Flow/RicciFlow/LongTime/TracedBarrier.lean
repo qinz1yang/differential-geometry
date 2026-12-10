@@ -10,8 +10,7 @@ set_option autoImplicit false
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -20,18 +19,18 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem outgoing_survivor_chart_of_barrier
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {U : Set (H.stage i.succ).Carrier}
     {x : (H.event i).incoming.terminalRegularOpen} {y : (H.stage i.succ).Carrier}
     (hsub : U ⊆ interior (range (H.event i).oldOutput))
     (hcross : (H.event i).RegularCrossing x.val y) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       U ⊆ E.target ∧ E x = y ∧
       (∀ q ∈ U, (H.event i).RegularCrossing (E.symm q).val q) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (H.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w := by
   obtain ⟨E, hsource, _, hxy, _, hEcross, hmetric⟩ :=
     hcross.exists_survivor_partialDiffeomorph (H.event i)
@@ -51,7 +50,7 @@ theorem outgoing_survivor_chart_of_barrier
   exact (congrArg (fun z => (H.event i).RegularCrossing (E.symm q).val z) heq).mp hc
 
 theorem barrier_of_no_frontier
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {U : Set (H.stage i.succ).Carrier} (hU : IsPreconnected U)
     {x : (H.event i).incoming.terminalRegularOpen} {y : (H.stage i.succ).Carrier}
     (hy : y ∈ U) (hcross : (H.event i).RegularCrossing x.val y)
@@ -66,7 +65,7 @@ theorem barrier_of_no_frontier
   exact Set.disjoint_left.mp hfree hq.2 ⟨by rwa [hclosed.closure_eq], hqi⟩
 
 theorem lift_outgoing_path_of_barrier_in
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {r K : ℝ}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {r K : ℝ}
     (T : Set (H.stage i.succ).Carrier)
     (hbar : ∀ U : Set (H.stage i.succ).Carrier, U ⊆ T → IsPreconnected U →
       (∀ y ∈ U, metricScalarAt (H.event i).outputMetric y ≤ (9 * K) / r ^ 2) →
@@ -74,7 +73,7 @@ theorem lift_outgoing_path_of_barrier_in
         y ∈ U → (H.event i).RegularCrossing x.val y → U ⊆ interior (range (H.event i).oldOutput))
     (γ : ℝ → (H.stage i.succ).Carrier)
     (hγT : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ T)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ)
     (hclip : ∀ s, γ s = γ (projIcc (0 : ℝ) 1 zero_le_one s))
     (hRm : ∀ s ∈ Icc (0 : ℝ) 1,
       Real.sqrt (normSq0S (H.event i).outputMetric (γ s) 4
@@ -82,7 +81,7 @@ theorem lift_outgoing_path_of_barrier_in
     (x : (H.event i).incoming.terminalRegularOpen)
     (hcross : (H.event i).RegularCrossing x.val (γ 0)) :
     ∃ η : ℝ → (H.event i).incoming.terminalRegularOpen,
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η ∧
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η ∧
       (∀ s, η s = η (projIcc (0 : ℝ) 1 zero_le_one s)) ∧ η 0 = x ∧
       (∀ s ∈ Icc (0 : ℝ) 1, (H.event i).RegularCrossing (η s).val (γ s)) ∧
       metricPathELength (H.event i).terminal.metric η 0 1 =
@@ -102,7 +101,7 @@ theorem lift_outgoing_path_of_barrier_in
   have htarget (s : ℝ) : γ s ∈ E.target := by
     apply hUE
     exact ⟨projIcc 0 1 zero_le_one s, (projIcc 0 1 zero_le_one s).property, (hclip s).symm⟩
-  have hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η := by
+  have hη : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η := by
     rw [← contMDiffOn_univ]
     exact (E.symm.contMDiffOn_toFun.of_le (by simp)).comp hγ.contMDiffOn (fun s _ => htarget s)
   have hc : ∀ s ∈ Icc (0 : ℝ) 1, (H.event i).RegularCrossing (η s).val (γ s) :=
@@ -119,17 +118,17 @@ theorem lift_outgoing_path_of_barrier_in
       (hη.mdifferentiableAt (by norm_num)) heventually (1 : ℝ) (1 : ℝ)
     exact congrArg (fun z : ℝ => ENNReal.ofReal (Real.sqrt z)) hm.symm
   · intro s hs
-    exact (congrArg Real.sqrt (MetricCutCapEvent.RegularCrossing.rmNormSq_eq
+    exact (congrArg Real.sqrt (EventData.MetricCutCapEvent.RegularCrossing.rmNormSq_eq
       (H.event i) (p := η s) (hc s hs))).trans_le (hRm s hs)
 
 theorem lift_outgoing_path_of_barrier
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {r K : ℝ}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {r K : ℝ}
     (hbar : ∀ U : Set (H.stage i.succ).Carrier, IsPreconnected U →
       (∀ y ∈ U, metricScalarAt (H.event i).outputMetric y ≤ (9 * K) / r ^ 2) →
       ∀ (x : (H.event i).incoming.terminalRegularOpen) (y : (H.stage i.succ).Carrier),
         y ∈ U → (H.event i).RegularCrossing x.val y → U ⊆ interior (range (H.event i).oldOutput))
     (γ : ℝ → (H.stage i.succ).Carrier)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ)
     (hclip : ∀ s, γ s = γ (projIcc (0 : ℝ) 1 zero_le_one s))
     (hRm : ∀ s ∈ Icc (0 : ℝ) 1,
       Real.sqrt (normSq0S (H.event i).outputMetric (γ s) 4
@@ -137,7 +136,7 @@ theorem lift_outgoing_path_of_barrier
     (x : (H.event i).incoming.terminalRegularOpen)
     (hcross : (H.event i).RegularCrossing x.val (γ 0)) :
     ∃ η : ℝ → (H.event i).incoming.terminalRegularOpen,
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η ∧
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η ∧
       (∀ s, η s = η (projIcc (0 : ℝ) 1 zero_le_one s)) ∧ η 0 = x ∧
       (∀ s ∈ Icc (0 : ℝ) 1, (H.event i).RegularCrossing (η s).val (γ s)) ∧
       metricPathELength (H.event i).terminal.metric η 0 1 =
@@ -148,7 +147,7 @@ theorem lift_outgoing_path_of_barrier
   lift_outgoing_path_of_barrier_in univ (fun U _ => hbar U) γ (fun _ _ => mem_univ _) hγ hclip
     hRm x hcross
 
-theorem record_seed_tracedRegion_barrier (H : ObservedHistory.{u})
+theorem record_seed_tracedRegion_barrier (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K)
     (hexp : Real.exp (9 * K * τ) < 2)

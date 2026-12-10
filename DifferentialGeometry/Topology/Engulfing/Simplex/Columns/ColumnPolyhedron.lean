@@ -130,7 +130,7 @@ theorem exists_column_complex (s : SimplexSplit ι) (v : ι → E)
   classical
   obtain ⟨R, _, hR⟩ := s.exists_columnSaturation_eq_thickening v hv
   obtain ⟨L, hL, hspace, hdim, _⟩ :=
-    exists_complex_segment_thickening K hK hd (simplexPoint v s.direction) R
+    PiecewiseLinear.Polyhedral.Geometry.exists_complex_segment_thickening K hK hd (simplexPoint v s.direction) R
   let V : Finset E := Finset.univ.image v
   have hV : (V : Set E) = range v := by simp [V]
   have hind : AffineIndependent ℝ ((↑) : V → E) := by
@@ -138,9 +138,9 @@ theorem exists_column_complex (s : SimplexSplit ι) (v : ι → E)
     rw [← hV] at h
     exact h
   obtain ⟨J, hJ, _, _, hJdim, hrestr⟩ :=
-    exists_subdivision_containing_simplices L hL (fun _ : Unit => V) (fun _ => hind) hdim
-  refine ⟨vertexRestriction J (convexHull ℝ (V : Set E)),
-    vertexRestriction_finite_faces J _ hJ, ?_, fun t ht => hJdim t ht.1⟩
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_simplices L hL (fun _ : Unit => V) (fun _ => hind) hdim
+  refine ⟨DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction J (convexHull ℝ (V : Set E)),
+    DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction_finite_faces J _ hJ, ?_, fun t ht => hJdim t ht.1⟩
   rw [hrestr (), hspace, hV, hR K.space hinside, inter_comm]
 
 end SimplexSplit

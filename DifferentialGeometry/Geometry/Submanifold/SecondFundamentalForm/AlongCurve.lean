@@ -14,9 +14,9 @@ noncomputable section
 open Bundle Function Manifold
 open scoped ContDiff Manifold
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.Geometry
 
@@ -97,13 +97,13 @@ theorem hasGeodesicEquationAt_comp
     {t : ℝ} (hgeodesic : HasGeodesicEquationAt (I := IN) gN gamma t) :
     HasGeodesicEquationAt (I := I) gM (iota ∘ gamma) t := by
   have hsource : covariantAcceleration (I := IN) gN gamma t = 0 :=
-    (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+    (Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       (I := IN) gN gamma t hgamma).2 hgeodesic
   have htargetSmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (iota ∘ gamma) :=
     hiota.comp hgamma
   change HasGeodesicEquationAt (I := I) gM (fun s => iota (gamma s)) t
   change ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun s => iota (gamma s)) at htargetSmooth
-  apply (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+  apply (Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
     (I := I) gM (fun s => iota (gamma s)) t htargetSmooth).1
   rw [← covariantAcceleration_def,
     covariantAcceleration_comp h gamma t hgamma, hsource, map_zero]
@@ -133,8 +133,7 @@ end CurvewiseSecondFundamentalForm
 
 section GermInRange
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {EN HN N E H M : Type*}
   [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
@@ -146,8 +145,8 @@ variable {EN HN N E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-    Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+    TensorField.tangentSpaceNormedSpace in
 theorem exists_unit_speed_geodesic_germ_in_range_of_vanishingSecondFundamentalForm
     (gN : SmoothRiemannianMetric IN N)
     (gM : SmoothRiemannianMetric I M) (iota : N → M)
@@ -193,7 +192,7 @@ theorem exists_unit_speed_geodesic_germ_in_range_of_vanishingSecondFundamentalFo
         (mfderiv 𝓘(ℝ, ℝ) IN gamma t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) IN gamma t (1 : ℝ)) = 1 := by
     intro t
-    exact (intrinsicGeodesic_speedSq_eq (I := IN) gN hEnormN y w t).trans hw
+    exact (Exponential.intrinsicGeodesic_speedSq_eq (I := IN) gN hEnormN y w t).trans hw
   let beta : ℝ → M := fun t => iota (gamma t)
   have hbetaSmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ beta := by
     change ContMDiff 𝓘(ℝ, ℝ) I ∞ (iota ∘ gamma)
@@ -228,7 +227,7 @@ theorem exists_unit_speed_geodesic_germ_in_range_of_vanishingSecondFundamentalFo
     intro t ht
     exact (halphaGeodesicAt t ht).hasGeodesicEquationAt gM
   have halphaSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ alpha U :=
-    isGeodesicOn_contMDiffOn_infty
+    Geodesic.Chart.isGeodesicOn_contMDiffOn_infty
       (I := I) gM isOpen_Ioo halphaGeodesic halphaContinuous
   have halphaEqBeta : Set.EqOn alpha beta U := by
     apply geo_eqOn_of_initial (I := I) gM isOpen_Ioo isPreconnected_Ioo hzeroU

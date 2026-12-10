@@ -19,10 +19,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
@@ -34,8 +34,8 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
 section NestedSource
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
@@ -169,8 +169,8 @@ end NestedSource
 
 section TransportedMetrics
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
@@ -229,10 +229,10 @@ noncomputable def transportedSourceMetric (k₀ k : ℕ) (hkk : k₀ ≤ k) :
     metric_target_domain_smooth (I := I) Phi k
   let targetMetric := (X.obj (subseq k)).metric.restrictOpen
     (I := I) (metricTargetOpenSubset (I := I) Phi k)
-  let sourceMetric := Diffeomorph.pullbackMetric (I := I) targetMetric
+  let sourceMetric := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) targetMetric
     (metricSourceTargetDiffeomorph (I := I) Phi k)
   let F := nestedSourceDiffeomorph (I := I) Phi k₀ k hkk
-  exact Diffeomorph.pullbackMetric (I := I)
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     (sourceMetric.restrictOpen (I := I) (nestedSourceOpen (I := I) Phi k₀ k)) F
 
 noncomputable def transportedLimitMetric (k₀ k : ℕ) (hkk : k₀ ≤ k) :
@@ -255,7 +255,7 @@ noncomputable def transportedLimitMetric (k₀ k : ℕ) (hkk : k₀ ≤ k) :
     metric_source_domain_smooth (I := I) Phi k
   let sourceLimit := L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k)
   let F := nestedSourceDiffeomorph (I := I) Phi k₀ k hkk
-  exact Diffeomorph.pullbackMetric (I := I)
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     (sourceLimit.restrictOpen (I := I) (nestedSourceOpen (I := I) Phi k₀ k)) F
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
@@ -291,14 +291,14 @@ theorem transportedLimitMetric_eq (k₀ k : ℕ) (hkk : k₀ ≤ k) :
     subst hi
     rfl
   have hpull : transportedLimitMetric (I := I) Phi k₀ k hkk =
-      Diffeomorph.pullbackMetric (I := I)
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
         ((L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k)).restrictOpen
           (I := I) (nestedSourceOpen (I := I) Phi k₀ k))
         (nestedSourceDiffeomorph (I := I) Phi k₀ k hkk) := rfl
   rw [hpull]
   apply metric_ext
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   rw [nestedSourceDiffeomorph_mfderiv (I := I) Phi k₀ k hkk x v,
     nestedSourceDiffeomorph_mfderiv (I := I) Phi k₀ k hkk x w]
   have h₁ : (((L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k)).restrictOpen
@@ -339,7 +339,7 @@ theorem transportedSourceMetric_derivNorm_le
     letI : IsManifold I ∞ L.M := L.smooth
     letI : SigmaCompactSpace L.M := L.sigmaCompact
     ∀ x : metricSourceOpenSubset (I := I) Phi k₀,
-      metricDerivNorm (I := I) a
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a
         (transportedSourceMetric (I := I) Phi k₀ k hkk)
         (fixedSourceLimitMetric (I := I) Phi k₀)
         (fixedSourceLimitMetric (I := I) Phi k₀) x ≤
@@ -360,7 +360,7 @@ theorem transportedSourceMetric_derivNorm_le
     metric_source_domain_smooth (I := I) Phi k
   let : SigmaCompactSpace (MetricSourceDomain (I := I) Phi k) :=
     metric_source_domain_sigma_compact (I := I) Phi k
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Phi.source_open k))
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Phi.source_open k))
   let : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
   let : ChartedSpace H (X.obj (subseq k)).M := (X.obj (subseq k)).charted
   let : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
@@ -374,13 +374,13 @@ theorem transportedSourceMetric_derivNorm_le
   let : IsManifold I ∞ (MetricTargetDomain (I := I) Phi k) :=
     metric_target_domain_smooth (I := I) Phi k
   have hlim : transportedLimitMetric (I := I) Phi k₀ k hkk =
-      Diffeomorph.pullbackMetric (I := I)
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
         ((L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k)).restrictOpen
           (I := I) (nestedSourceOpen (I := I) Phi k₀ k))
         (nestedSourceDiffeomorph (I := I) Phi k₀ k hkk) := rfl
   have hsrc : transportedSourceMetric (I := I) Phi k₀ k hkk =
-      Diffeomorph.pullbackMetric (I := I)
-        ((Diffeomorph.pullbackMetric (I := I)
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
+        ((DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
             ((X.obj (subseq k)).metric.restrictOpen (I := I)
               (metricTargetOpenSubset (I := I) Phi k))
             (metricSourceTargetDiffeomorph (I := I) Phi k)).restrictOpen
@@ -390,11 +390,11 @@ theorem transportedSourceMetric_derivNorm_le
   rw [hsrc, ← transportedLimitMetric_eq (I := I) Phi k₀ k hkk, hlim]
   have hsig : SigmaCompactSpace (nestedSourceOpen (I := I) Phi k₀ k) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I
         (nestedSourceOpen (I := I) Phi k₀ k).isOpen)
-  rw [metricDerivNorm_pullback (I := I)
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_pullback (I := I)
     (Phi := nestedSourceDiffeomorph (I := I) Phi k₀ k hkk) (a := a) (x := x)]
-  rw [metricDerivNorm_restrictOpen (I := I) (M := MetricSourceDomain (I := I) Phi k)
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricDerivNorm_restrictOpen (I := I) (M := MetricSourceDomain (I := I) Phi k)
     (U := nestedSourceOpen (I := I) Phi k₀ k) (a := a)
     (x := nestedSourceDiffeomorph (I := I) Phi k₀ k hkk x)]
   have hK : IsCompact (metricSourceCompactSet (I := I) Phi k ({(x : L.M)} : Set L.M)) :=
@@ -408,17 +408,17 @@ theorem transportedSourceMetric_derivNorm_le
       metricSourceCompactSet (I := I) Phi k ({(x : L.M)} : Set L.M) := by
     change (x : L.M) ∈ ({(x : L.M)} : Set L.M)
     exact Set.mem_singleton _
-  have hsup := derivNorm_le_sup (I := I) hK (a := a) (p := p) ha
-    (Diffeomorph.pullbackMetric (I := I)
+  have hsup := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hK (a := a) (p := p) ha
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
       ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset (I := I) Phi k))
       (metricSourceTargetDiffeomorph (I := I) Phi k))
     (L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k))
     (L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k)) hx'
   have hDsup : (canonicalMetricSourceData (I := I) Phi k).derivNormSupOn
       (I := I) ({(x : L.M)} : Set L.M) p =
-      metricDerivNormSupOn (I := I)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
         (metricSourceCompactSet (I := I) Phi k ({(x : L.M)} : Set L.M)) p
-        (Diffeomorph.pullbackMetric (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
           ((X.obj (subseq k)).metric.restrictOpen (I := I)
             (metricTargetOpenSubset (I := I) Phi k))
           (metricSourceTargetDiffeomorph (I := I) Phi k))
@@ -436,7 +436,7 @@ theorem transportedSourceMetric_ricci_nonneg
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space Y.M := Y.t2
       letI : SigmaCompactSpace Y.M := Y.sigmaCompact
-      DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+      DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
         (I := I) Y.metric 0)
     (k₀ k : ℕ) (hkk : k₀ ≤ k) :
     letI : TopologicalSpace L.M := L.topology
@@ -444,7 +444,7 @@ theorem transportedSourceMetric_ricci_nonneg
     letI : T2Space L.M := L.t2
     letI : IsManifold I ∞ L.M := L.smooth
     letI : SigmaCompactSpace L.M := L.sigmaCompact
-    DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
       (I := I) (transportedSourceMetric (I := I) Phi k₀ k hkk) 0 := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -457,9 +457,9 @@ theorem transportedSourceMetric_ricci_nonneg
   let : IsManifold I ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
   let : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
   have hsigS : IsSigmaCompact (Phi.source k) :=
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Phi.source_open k)
+    DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Phi.source_open k)
   have hsigT : IsSigmaCompact (Phi.target k) :=
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Phi.target_open k)
+    DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Phi.target_open k)
   let : TopologicalSpace (MetricSourceDomain (I := I) Phi k) :=
     metricSourceDomainTopology (I := I) Phi k
   let : ChartedSpace H (MetricSourceDomain (I := I) Phi k) :=
@@ -482,33 +482,33 @@ theorem transportedSourceMetric_ricci_nonneg
     metric_target_domain_sigma_compact (I := I) Phi k hsigT
   let : SigmaCompactSpace (nestedSourceOpen (I := I) Phi k₀ k) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I
         (nestedSourceOpen (I := I) Phi k₀ k).isOpen)
   let : SigmaCompactSpace (metricSourceOpenSubset (I := I) Phi k₀) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I
         (metricSourceOpenSubset (I := I) Phi k₀).isOpen)
   intro x v
   simp only [zero_mul]
   let targetMetric := (X.obj (subseq k)).metric.restrictOpen
     (I := I) (metricTargetOpenSubset (I := I) Phi k)
-  let sourceMetric := Diffeomorph.pullbackMetric (I := I) targetMetric
+  let sourceMetric := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) targetMetric
     (metricSourceTargetDiffeomorph (I := I) Phi k)
   let F := nestedSourceDiffeomorph (I := I) Phi k₀ k hkk
   change 0 ≤ ricciTensor (I := I)
-    (Diffeomorph.pullbackMetric (I := I)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
       (sourceMetric.restrictOpen (I := I) (nestedSourceOpen (I := I) Phi k₀ k)) F)
       x v v
-  rw [ricciTensor_pullback (I := I), DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen (I := I),
-    ricciTensor_pullback (I := I), DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen (I := I)]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricciTensor_pullback (I := I), DifferentialGeometry.Geometry.Curvature.RicciRestriction.ricciTensor_restrictOpen (I := I),
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricciTensor_pullback (I := I), DifferentialGeometry.Geometry.Curvature.RicciRestriction.ricciTensor_restrictOpen (I := I)]
   simpa only [zero_mul] using (hRic (subseq k) _ _)
 
 end TransportedMetrics
 
 section RicciLimit
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
@@ -518,7 +518,7 @@ theorem ricciTensor_nonneg_of_metricDerivNorm_tendsto
     (gSeq : ℕ → SmoothRiemannianMetric I M) (gInf : SmoothRiemannianMetric I M)
     (x : M) (v : TangentSpace I x)
     (hconv : ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
-      ∀ a : ℕ, a ≤ 2 → metricDerivNorm (I := I) a (gSeq k) gInf gInf x < ε)
+      ∀ a : ℕ, a ≤ 2 → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (gSeq k) gInf gInf x < ε)
     (hRic : ∀ k : ℕ, 0 ≤ ricciTensor (I := I) (gSeq k) x v v) :
     0 ≤ ricciTensor (I := I) gInf x v v := by
   exact ricciTensor_nonnegative_of_local_metric_jet_convergence (I := I)
@@ -533,7 +533,7 @@ theorem fixedSourceLimitMetric_ricci_nonneg
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space Y.M := Y.t2
       letI : SigmaCompactSpace Y.M := Y.sigmaCompact
-      DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+      DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
         (I := I) Y.metric 0)
     (kSource : ℕ) :
     letI : TopologicalSpace L.M := L.topology
@@ -543,8 +543,8 @@ theorem fixedSourceLimitMetric_ricci_nonneg
     letI : SigmaCompactSpace L.M := L.sigmaCompact
     let U := metricSourceOpenSubset (I := I) Phi kSource
     letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
-    DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
       (I := I) (fixedSourceLimitMetric (I := I) Phi kSource) 0 := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -553,8 +553,8 @@ theorem fixedSourceLimitMetric_ricci_nonneg
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let U := metricSourceOpenSubset (I := I) Phi kSource
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
-  change DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
+  change DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
     (I := I) (fixedSourceLimitMetric (I := I) Phi kSource) 0
   intro xU vU
   simp only [zero_mul]
@@ -565,7 +565,7 @@ theorem fixedSourceLimitMetric_ricci_nonneg
   let gSeq : ℕ → SmoothRiemannianMetric I U := fun k =>
     transportedSourceMetric (I := I) Phi kSource (kSource + k) (hkSource k)
   have hconv : ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
-      ∀ a : ℕ, a ≤ 2 → metricDerivNorm (I := I) a (gSeq k) gInf gInf xU < ε := by
+      ∀ a : ℕ, a ≤ 2 → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (gSeq k) gInf gInf xU < ε := by
     intro ε hε
     obtain ⟨kε, hkε⟩ := C.converges ({x} : Set L.M) hxCompact 2 ε hε
     refine ⟨kε, fun k hk a ha => ?_⟩
@@ -587,11 +587,11 @@ theorem ricciBoundedBelow_zero_of_open_restrictions
     [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (h : ∀ x : M, ∃ (U : TopologicalSpace.Opens M) (_hx : x ∈ U),
-      DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+      DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
         (I := I) (g.restrictOpen (I := I) U) 0) :
-    DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
       (I := I) g 0 := by
-  apply DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricciBoundedBelow_of_open_restrictions (I := I) (κ := 0)
+  apply DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciBoundedBelow_of_open_restrictions (I := I) (κ := 0)
   intro x
   obtain ⟨U, hx, hU⟩ := h x
   exact ⟨U, hx, hU⟩
@@ -605,14 +605,14 @@ theorem ricciNonnegative_of_canonicalPointedLimit
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space Y.M := Y.t2
       letI : SigmaCompactSpace Y.M := Y.sigmaCompact
-      DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+      DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
         (I := I) Y.metric 0) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
     letI : IsManifold I ∞ L.M := L.smooth
     letI : T2Space L.M := L.t2
     letI : SigmaCompactSpace L.M := L.sigmaCompact
-    DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
       (I := I) L.metric 0 := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -626,7 +626,7 @@ theorem ricciNonnegative_of_canonicalPointedLimit
   have hxSource : x ∈ Phi.source kSource := hkSource kSource le_rfl (Set.mem_singleton x)
   let U := metricSourceOpenSubset (I := I) Phi kSource
   let hU : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   refine ⟨U, hxSource, ?_⟩
   let : SigmaCompactSpace U := hU
   have hRicU := fixedSourceLimitMetric_ricci_nonneg (I := I) C hRic kSource
@@ -635,7 +635,7 @@ theorem ricciNonnegative_of_canonicalPointedLimit
 
 end RicciLimit
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end
@@ -647,11 +647,11 @@ noncomputable section
 open Bundle
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uE uH
 
@@ -661,13 +661,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
 theorem capturedPointedLimit_noncompact_ricciNonnegative_avrLower
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Phi)
     (capture : CapturesSourceBalls (I := I) X L subseq Phi)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconnected : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -698,17 +698,16 @@ theorem capturedPointedLimit_noncompact_ricciNonnegative_avrLower
     ricciNonnegative_of_canonicalPointedLimit (I := I) C hRic
   exact ⟨hvolume.1, hcurvature, hvolume.2⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle Filter MeasureTheory Set TopologicalSpace
 open _root_.Manifold
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 universe u uE uH
@@ -749,8 +748,8 @@ section Pointed
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+  {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
 local instance pointedAvrTopology : TopologicalSpace L.M := L.topology
@@ -765,7 +764,7 @@ private local instance pointedAvrBorel : BorelSpace L.M := ⟨rfl⟩
 theorem exists_pointed_buffered_ball_volume_le
     (C : MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
-    (hcomplete : MetricComplete (I := I) L)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) L)
     {s r epsilon delta : ℝ} (hs : 0 < s) (hepsilon : 0 < epsilon)
     (hbuffer : (1 + epsilon) * s < r) (hdelta : 0 < delta) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
@@ -780,11 +779,11 @@ theorem exists_pointed_buffered_ball_volume_le
            riemannianVolumeMeasure (I := I) (M := L.M) L.metric
              (riemannianBallOf L.metric L.basepoint r)) := by
   obtain ⟨hKcompact, kcap, hkcap⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_pointed_inverse_distance_control
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_inverse_distance_control
       C hreference hcomplete s hs.le epsilon hepsilon
   let K := riemannianClosedBallOf L.metric L.basepoint ((1 + epsilon) * s)
   obtain ⟨kmetric, hkmetric⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
       C hreference K hKcompact delta hdelta
   refine ⟨max kcap kmetric, ?_⟩
   intro k hk
@@ -801,7 +800,7 @@ theorem exists_pointed_buffered_ball_volume_le
   have hcap := (hkcap k ((Nat.le_max_left _ _).trans hk)).1
   have hmetric := (hkmetric k ((Nat.le_max_right _ _).trans hk)).2
   have hBopen : IsOpen B :=
-    isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
+    isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist
       (I := I) (X.obj (subseq k)).metric (X.obj (subseq k)).basepoint) continuous_const
   have hA : MeasurableSet A :=
     (F.contMDiffOn_toFun.continuousOn.isOpen_inter_preimage F.open_source hBopen).measurableSet
@@ -861,7 +860,7 @@ theorem exists_pointed_buffered_ball_volume_le
 theorem asymptoticVolumeRatio_lower_of_pointed_metric_convergence
     (C : MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
-    (hcomplete : MetricComplete (I := I) L) (v : ℝ≥0∞)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) L) (v : ℝ≥0∞)
     (hsource : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       let _ : ChartedSpace H (X.obj i).M := (X.obj i).charted

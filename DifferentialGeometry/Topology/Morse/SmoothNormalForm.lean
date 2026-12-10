@@ -35,7 +35,7 @@ import all Mathlib.Topology.Neighborhoods
 set_option autoImplicit false
 noncomputable section
 open Set Filter DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Morse

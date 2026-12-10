@@ -175,7 +175,7 @@ private theorem leviCivita_warped_real_productField
         (b * mvfderiv I f p.1 v.1 + v.2 * mvfderiv I f p.1 (Y p.1)) / f p.1) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G := g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq G
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq G
   intro w
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) p.1 v.1

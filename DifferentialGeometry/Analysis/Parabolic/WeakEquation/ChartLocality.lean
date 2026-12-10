@@ -14,7 +14,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis
 
-open Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -60,7 +60,7 @@ theorem integrable_and_integral_parabolic_residual_nonneg_of_chart_integrals
     (g : ℝ → SmoothRiemannianMetric I M) (μ : Measure ℝ)
     {K : Set M} (hK : IsCompact K) {f : ℝ × M → ℝ}
     (hfK : ∀ t, Function.support (fun x => f (t, x)) ⊆ K)
-    (hf : ∀ᵐ t ∂μ, ∀ᵐ x ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t),
+    (hf : ∀ᵐ t ∂μ, ∀ᵐ x ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t),
       MDifferentiableAt I 𝓘(ℝ) (fun y => f (t, y)) x)
     (w : ℝ × M → ℝ)
     (A : ∀ z : ℝ × M, (TangentSpace I z.2 →L[ℝ] ℝ) →L[ℝ] ℝ) :
@@ -79,11 +79,11 @@ theorem integrable_and_integral_parabolic_residual_nonneg_of_chart_integrals
       0 ≤ ∫ t, ∫ y in (extChartAt I i).target, C i t y
         ∂(modelHaar (E := E)) ∂μ) →
     (∀ᵐ t ∂μ, Integrable (L f t)
-      (Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t))) ∧
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t))) ∧
     Integrable (fun t => ∫ x, L f t x
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t)) μ ∧
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) μ ∧
       0 ≤ ∫ t, ∫ x, L f t x
-        ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t) ∂μ := by
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) ∂μ := by
   intro L C hchart htime hnonneg
   have hcompact : ∀ᵐ t ∂μ, ∀ i ∈ ρ.toPartitionOfUnity.fintsupportOn K hK,
       HasCompactSupport (L (fun z => ρ i z.2 * f z) t) ∧
@@ -105,7 +105,7 @@ theorem integrable_and_integral_parabolic_residual_nonneg_of_chart_integrals
       exact hρ i (hs hx).1
   have hlocal : ∀ᵐ t ∂μ, ∀ i ∈ ρ.toPartitionOfUnity.fintsupportOn K hK,
       Integrable (L (fun z => ρ i z.2 * f z) t)
-        (Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t)) := by
+        (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) := by
     filter_upwards [hcompact, hchart] with t hct hit
     intro i hi
     apply (integrable_riemannianVolumeMeasure_iff_chartDensity_of_tsupport_subset
@@ -113,7 +113,7 @@ theorem integrable_and_integral_parabolic_residual_nonneg_of_chart_integrals
     simpa only [smul_eq_mul] using hit i hi
   have htransport (i : M) (hi : i ∈ ρ.toPartitionOfUnity.fintsupportOn K hK) :
       (fun t => ∫ x, L (fun z => ρ i z.2 * f z) t x
-        ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t))
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t))
         =ᵐ[μ] (fun t => ∫ y in (extChartAt I i).target, C i t y
           ∂(modelHaar (E := E))) := by
     filter_upwards [hcompact, hchart] with t hct hit
@@ -121,15 +121,15 @@ theorem integrable_and_integral_parabolic_residual_nonneg_of_chart_integrals
         (chartLocalMeasure (g t) i) := by
       apply (integrable_chartLocalMeasure_iff (g t) i).mpr
       simpa only [smul_eq_mul] using hit i hi
-    exact integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
+    exact Integration.Measure.integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
       (g t) i (hct i hi).1 (by simpa only [extChartAt_source] using (hct i hi).2)
         hm.aestronglyMeasurable
   have htimeLocal (i : M) (hi : i ∈ ρ.toPartitionOfUnity.fintsupportOn K hK) :
       Integrable (fun t => ∫ x, L (fun z => ρ i z.2 * f z) t x
-        ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t)) μ :=
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) μ :=
     (htime i hi).congr (htransport i hi).symm
   have hspatial : ∀ᵐ t ∂μ, Integrable (L f t)
-      (Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t)) := by
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) := by
     filter_upwards [hf, hlocal] with t hft hint
     apply (integrable_finsetSum _ hint).congr
     filter_upwards [hft] with x hx
@@ -140,7 +140,7 @@ theorem integrable_and_integral_parabolic_residual_nonneg_of_chart_integrals
       ρ.sum_deriv_mul_fintsupportOn hK hfK (fun _ => subset_univ _) t x,
       ← map_sum, ρ.sum_mvfderiv_mul_fintsupportOn hK (hfK t) (subset_univ _) hx]
   have hs := ρ.integrable_and_integral_integral_time_spatial_derivative_eq_sum_fintsupportOn
-    μ (fun t => Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t)) hK hfK
+    μ (fun t => Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) hK hfK
     (fun _ => subset_univ _) hf w A hlocal htimeLocal
   refine ⟨hspatial, hs.1, ?_⟩
   rw [hs.2]

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPositio
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -710,7 +710,7 @@ theorem exists_whitney_cell_step (h6 : 6 ≤ n) {c : ℝ}
     {C N : Set (Fin 2 → ℝ)} (hC : IsCompact C) (hN : IsOpen N) (hCN : C ⊆ N)
     (hNc : IsCompact (closure N)) (hNW : closure N ⊆ W)
     (hNψ : ∀ y ∈ closure N, h y ∈ ψ.target) {T : Set M} {d : ℕ}
-    (hT : IndexOnePartner.isThin I d T) (hd : d + 3 < n)
+    (hT : Morse.Handle.Partners.isThin I d T) (hd : d + 3 < n)
     {𝒪 : Set ((Fin 2 → ℝ) × M)} (h𝒪 : IsOpen 𝒪) (hgraph : ∀ y ∈ W, (y, h y) ∈ 𝒪) :
     ∃ h' : (Fin 2 → ℝ) → M, ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ h' W ∧
       (∀ y ∈ W, f (h' y) = c) ∧ (∀ y, y ∉ N → h' y = h y) ∧ (∀ y ∈ W, (y, h' y) ∈ 𝒪) ∧
@@ -825,7 +825,7 @@ theorem exists_whitney_cell_step (h6 : 6 ≤ n) {c : ℝ}
 
 omit [I.Boundaryless] in
 theorem exists_whitney_cells (h6 : 6 ≤ n) {c : ℝ}
-    {T : Set M} (hTc : IsClosed T) {d : ℕ} (hT : IndexOnePartner.isThin I d T) (hd : d + 3 < n)
+    {T : Set M} (hTc : IsClosed T) {d : ℕ} (hT : Morse.Handle.Partners.isThin I d T) (hd : d + 3 < n)
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {m : ℕ} (C N : Fin m → Set (Fin 2 → ℝ))
     (ψ : Fin m → OpenPartialHomeomorph (Fin n → ℝ) M) (i₀ : Fin m → Fin n)
     (hψ : ∀ j, ContMDiffOn 𝓘(ℝ, Fin n → ℝ) I ∞ (ψ j) (ψ j).source)
@@ -903,7 +903,7 @@ theorem exists_whitney_generic_position (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(�
     (hreg : ∀ y ∈ W, ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f (h y)) {Q K U : Set (Fin 2 → ℝ)} (hQ : IsCompact Q)
     (hQW : Q ⊆ W) (hemb : isInjImmersionOn I h Q) (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) (hUW : U ⊆ W) {T : Set M} (hTc : IsClosed T) {d : ℕ}
-    (hT : IndexOnePartner.isThin I d T) (hd : d + 3 < n)
+    (hT : Morse.Handle.Partners.isThin I d T) (hd : d + 3 < n)
     {𝒪 : Set ((Fin 2 → ℝ) × M)} (h𝒪 : IsOpen 𝒪) (hgraph : ∀ y ∈ W, (y, h y) ∈ 𝒪) :
     ∃ h' : (Fin 2 → ℝ) → M, ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ h' W ∧
       (∀ y ∈ W, f (h' y) = c) ∧ (∀ y, y ∉ U → h' y = h y) ∧ (∀ y ∈ W, (y, h' y) ∈ 𝒪) ∧
@@ -933,7 +933,7 @@ theorem exists_whitney_generic_position (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(�
     · simp only [G, hy, ↓reduceDIte]
       exact ⟨isOpen_univ, mem_univ _⟩
   obtain ⟨m, C, N, x, hC, hN, hCN, hNc, hNU, hNG, -, hxK, hKC⟩ :=
-    IndexOnePartner.exists_small_cells (F := id) continuous_id G hG hK hU hKU one_pos
+    Morse.Handle.Partners.exists_small_cells (F := id) continuous_id G hG hK hU hKU one_pos
   have hxU : ∀ j, x j ∈ U := by
     intro j
     obtain ⟨z, hz, hzx⟩ := hxK j

@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -38,7 +38,7 @@ def RimProductAt {W : CompactCarrier.{u}}
 def BallHandleCycle.RimProduct {W : CompactCarrier.{u}} (C : BallHandleCycle W) : Prop :=
   ∀ k b, RimProductAt (C.rimChart k b) (C.handle k) b
 
-def DecompositionCertificate.RimProduct {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+def DecompositionCertificate.RimProduct {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (D : DecompositionCertificate W E) : Prop :=
   ∀ h b, RimProductAt (D.rimChart h b) (D.handle h) b
 

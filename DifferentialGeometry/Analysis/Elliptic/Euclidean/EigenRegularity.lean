@@ -71,8 +71,8 @@ open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace ContDiff
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.EuclideanIteratedEmbedding
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding
 
 variable {d : ℕ} [NeZero d]
 
@@ -188,7 +188,7 @@ theorem classical_equation {Ω : Set E} (hΩ : IsOpen Ω) {ψ : E → ℝ} (hψm
   have hψae : ∀ᵐ x ∂(volume.restrict Ω), |ψ x| ≤ B :=
     ae_restrict_of_forall_mem hΩ.measurableSet hψB
   have hf : MemLp (fun x => ψ x * u x) 2 (volume.restrict Ω) :=
-    memLp_weight_mul hψm hψae hu.memLp
+    DifferentialGeometry.Analysis.Elliptic.Euclidean.memLp_weight_mul hψm hψae hu.memLp
   have hweak' : ∀ v, MemH01 v Ω → ∀ hv : MemW1pWitness 2 v Ω,
       bilinFormOfCoeff (EllipticCoeff.identity d Ω) hu hv = ∫ x in Ω, (ψ x * u x) * v x := by
     intro v hv0 hv

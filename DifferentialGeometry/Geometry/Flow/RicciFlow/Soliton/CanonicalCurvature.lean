@@ -37,7 +37,7 @@ namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 section Normed
 
@@ -240,7 +240,7 @@ theorem canonicalMetric_sectionalCurvature
         (mfderiv I I
           (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
             (canonicalFlowParameter sigma t) : M → M) x w) := by
-  rw [canonicalMetric, sectionalCurvature_pullback, sectionalCurvature_scaleMetric]
+  rw [canonicalMetric, Riemann.sectionalCurvature_pullback, Riemann.sectionalCurvature_scaleMetric]
 
 theorem canonicalMetric_sectionalCurvature_sign
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)

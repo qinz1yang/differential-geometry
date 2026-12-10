@@ -15,7 +15,7 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology Manifold ContDiff
-open DifferentialGeometry.VectorBundle
+open DifferentialGeometry.Topology.Orientation.VectorBundle
 
 namespace DifferentialGeometry.Topology.Manifold
 

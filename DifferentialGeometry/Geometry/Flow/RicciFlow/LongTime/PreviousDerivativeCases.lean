@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequence
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -16,19 +16,20 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_trace_transport2 {H : ObservedHistory.{u}} {f f' l l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f' ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)
-    (hf : f = f') (hl : l = l') (hx : HEq x x') (A : BackwardPointTrace H f l hle x) :
-    ∃ A' : BackwardPointTrace H f' l' hle' x', ∀ (m : Fin (H.eventCount + 1)) (h1 : f ≤ m)
+    (hf : f = f') (hl : l = l') (hx : HEq x x') (A : Surgery.Topology.BackwardPointTrace H f l hle x) :
+    ∃ A' : Surgery.Topology.BackwardPointTrace H f' l' hle' x', ∀ (m : Fin (H.eventCount + 1)) (h1 : f ≤ m)
       (h2 : m ≤ l) (h1' : f' ≤ m) (h2' : m ≤ l'), A'.point m h1' h2' = A.point m h1 h2 := by
   subst hf hl
   obtain rfl := eq_of_heq hx
@@ -51,7 +52,7 @@ theorem hbound_of_slabsUpTo (H : ObservedHistory.{u}) {C : ℝ≥0} {Q : ℝ}
       (H.event e).incoming.DerivativeBoundBefore C Q (H.time e.succ))
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hact : H.activeStage t = j₀.castSucc)
     {y : (H.stageAt t).Carrier}
-    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y) :
+    (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       H.time (H.activeStage v) < (v : ℝ) →
       Q < metricScalarAt (H.stageMetric (H.activeStage v) v)
@@ -95,10 +96,10 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT 1)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - 1 ^ 2) (hone : (1 : ℝ) ≤ aSeed)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (hpin : ∀ (s : Icc (0 : ℝ) H.horizon) (x : (H.stageAt s).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage s) s) (0 + s) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage s) s) (0 + s) x)
     (y : (H.stageAt σ).Carrier) {R L : ℝ} (hR1 : 1 ≤ R)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
       (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
@@ -131,7 +132,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     (z : (H.stage i₀.castSucc).Carrier)
     (hz : z ∈ riemannianBallOf ((H.event i₀).incoming.flow.metric t) p' (r₀ / Real.sqrt R))
     {first : Fin (H.eventCount + 1)} {hfl : first ≤ i₀.castSucc}
-    (B : BackwardPointTrace H first i₀.castSucc hfl z)
+    (B : Surgery.Topology.BackwardPointTrace H first i₀.castSucc hfl z)
     (i' : Fin H.eventCount) (hf : first ≤ i'.castSucc) (hij : i'.castSucc < i₀.castSucc)
     (v' : ℝ) (hv' : v' ∈ Ioo (H.time i'.castSucc) (H.time i'.succ))
     (hg : (t - v') * max (Λ * R) ((H.event i₀).incoming.flow.scalar t z) ≤
@@ -140,17 +141,17 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     {Q : ℝ} (hQ : 0 < Q)
     (hslab : ∀ e : Fin H.eventCount, e.castSucc ≤ i₀.castSucc →
       (H.event e).incoming.DerivativeBoundBefore Ctime Q (H.time e.succ))
-    {p : CutoffParameters} {T₀ : ℝ}
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
+    {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e p)
     (hT₀ : T₀ ≤ v')
     (hOld : ∀ e : Fin H.eventCount,
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcan : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (hacc : p.modelAccuracy ≤ 1 / 2) (hDm : StandardCap.transitionEnd + 10 < p.modelRadius)
+    (hacc : p.modelAccuracy ≤ 1 / 2) (hDm : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < p.modelRadius)
     (hnc : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) (w : (H.stage e.succ).Carrier),
       (∀ b, metricScalarAt (H.event e).outputMetric w < ((records e he).static b).neck.scale / 2) →
-      ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         w = ((records e he).static b).window x ∧ ‖x.val‖ < p.modelRadius)
     (hsep : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b, v' < H.time e.succ →
       e.succ ≤ i₀.castSucc → max 6 (8 * Q) < ((records e he).static b).neck.scale) :
@@ -158,7 +159,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
         (Iic v') v'| ≤
       Ctime * (H.event i').incoming.flow.scalar v' (B.point i'.castSucc hf hij.le) ^ 2 := by
   let stageRegularity (k : Fin (H.eventCount + 1)) :
-      IsManifold ThreeModel 1 (H.stage k).Carrier := inferInstance
+      IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (H.stage k).Carrier := inferInstance
   have hR0 : 0 < R := by linarith only [hR1]
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR0
   have hΛ0 : 0 < Λ := by linarith only [hΛ]
@@ -254,7 +255,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
         linarith only [le_max_left (Ctime : ℝ) 1]
       change (Ctime : ℝ) * (H.event i₀).incoming.flow.scalar t z * (t - v') ≤ 1 / 2
       nlinarith only [e1, e2]
-    have hgt := BackwardPointTrace.scalar_gt_of_time_local_derivative_control hvtI A hQ
+    have hgt := Surgery.Topology.BackwardPointTrace.scalar_gt_of_time_local_derivative_control hvtI A hQ
       (fun v hav hvt htv _hz hq =>
         hbound_of_slabsUpTo H i₀ hslab hvtI hact_t A v hav hvt htv hq)
       (by rw [hRz]; exact hB) htime vI le_rfl hvtI
@@ -393,7 +394,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     rw [edist_transport hact_t (rfl : (tI : ℝ) = t) _ _ _ _ hy'' hz'',
       ObservedHistory.stageMetric_castSucc_apply]
     exact hz
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics (r := 1)
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := LongTime.cstar_numerics (r := 1)
     (ρ := localPropagationRadius C2') (c := 1 / (2 * max (Ctime : ℝ) 1)) (Qb := Qb) (R := R)
     (Rad := r₀) (L := L / 2) one_pos hρ hc0 hQb1 hR1 hκdef
     (by linarith only [hLbig, hr₀, hq8]) (by linarith only [hLbig, hr₀, hq8, hρ])
@@ -407,6 +408,6 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     (fun e _ => hOld e) hcan hacc hDm hprot hzy hdtfin hnum vI le_rfl hvtI
   exact hbud _ hstay
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

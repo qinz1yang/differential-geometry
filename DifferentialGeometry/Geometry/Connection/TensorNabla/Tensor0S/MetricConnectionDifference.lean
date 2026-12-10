@@ -7,16 +7,12 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -32,20 +28,20 @@ section Flux
 variable {s : ℕ}
 
 def lapDiffFlux (g₁ g₂ : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1) :=
   metricNabla0S (I := I) g₁ T - metricNabla0S (I := I) g₂ T
 
 omit [SigmaCompactSpace M] in
 theorem lapDiffFlux_apply (g₁ g₂ : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
     lapDiffFlux (I := I) g₁ g₂ T x =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
           (metricCov (I := I) g₁) T x -
-        totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+        TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
           (metricCov (I := I) g₂) T x := rfl
 
 end Flux
@@ -57,7 +53,7 @@ section Parallel
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem metricNabla0S_self (g : SmoothRiemannianMetric I M) :
     metricNabla0S (I := I) g (metricTensorField (I := I) g) =
-      (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3) := by
   classical
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
@@ -73,7 +69,7 @@ theorem metricNabla0S_self (g : SmoothRiemannianMetric I M) :
     have hv : Fin.cons (Xsec x) (Fin.tail v) = v := by
       rw [hXx]
       exact Fin.cons_self_tail v
-    have hsec := totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
+    have hsec := TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 (metricCov (I := I) g) Xsec (metricTensorField (I := I) g) x
       (Fin.tail v)
     rw [hv] at hsec

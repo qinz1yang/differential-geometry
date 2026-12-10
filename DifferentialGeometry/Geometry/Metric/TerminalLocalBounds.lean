@@ -21,7 +21,6 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -30,8 +29,7 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -47,7 +45,7 @@ theorem closedBall_isCompact_subset_of_local_metric_lower
       ∀ v : TangentSpace I y, h.inner y v v ≤ L ^ 2 * g.inner y v v) :
     IsCompact (riemannianClosedBallOf (I := I) g p r) ∧
       riemannianClosedBallOf (I := I) g p r ⊆ riemannianClosedBallOf (I := I) h p R := by
-  let F := PartialDiffeomorph.refl (I := I) M
+  let F := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) M
   have hsub := Comparison.closedBall_subset_image_of_metric_lower h g F p hR hL hr hcpt
     (Set.subset_univ _) (fun y hy v => by
       change h.inner y v v ≤ L ^ 2 * g.inner y
@@ -65,8 +63,7 @@ end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

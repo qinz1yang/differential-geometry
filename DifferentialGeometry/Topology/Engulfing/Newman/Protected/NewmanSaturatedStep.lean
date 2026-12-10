@@ -146,7 +146,7 @@ theorem exists_simplex_step_of_local_saturation
       π F hfactor hRcompact hX hV hπfixed hπtarget b.chart hA hB₀ hU hB₀U hUA
       c hrr' hr' hsource hrange s v hv b.chart
       (fun x hx => hbuffer (hFS (mem_image_of_mem F hx))) hFS havoid
-      (isCompact_space_of_finite_faces T hT) hW hWbounded hWa hσ hmoving
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces T hT) hW hWbounded hWa hσ hmoving
       hattach' hroof' hcolumns' hconclusion hε
   refine ⟨G, h, hfix, hBfix, hnear, ?_, hcompact⟩
   apply subset_trans _ hcover

@@ -39,11 +39,10 @@ import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -51,10 +50,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -116,7 +115,7 @@ theorem canonPsi_one
 def canonicalCutE
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) : EuclN → ℝ :=
-  chartCutoffEuclidean (I := I) (M := M)
+  Tools.chartCutoffEuclidean (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (((canonicalFlatChi (I := I) (M := M) rFine hr z :
       C^∞⟮I, M; ℝ⟯) : M → ℝ))
@@ -127,7 +126,7 @@ theorem canonicalCut_smooth
     (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) :
     ContDiff ℝ (⊤ : ℕ∞)
       (canonicalCutE (I := I) (M := M) rFine hr z) := by
-  exact contDiff_etaEuclid (I := I) (M := M)
+  exact Tools.contDiff_etaEuclid (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (((canonicalFlatChi (I := I) (M := M) rFine hr z :
       C^∞⟮I, M; ℝ⟯) : M → ℝ))
@@ -142,7 +141,7 @@ theorem canonicalCut_compact
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) :
     HasCompactSupport (canonicalCutE (I := I) (M := M) rFine hr z) := by
-  exact hasCompactSupport_etaEuclid (I := I) (M := M)
+  exact Tools.hasCompactSupport_etaEuclid (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (((canonicalFlatChi (I := I) (M := M) rFine hr z :
       C^∞⟮I, M; ℝ⟯) : M → ℝ))
@@ -161,7 +160,7 @@ theorem canonicalCut_support
           tsupport
             (((canonicalFlatChi (I := I) (M := M) rFine hr z :
               C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
-  exact tsupport_etaEuclid_subset_chartImage (I := I) (M := M)
+  exact Tools.tsupport_etaEuclid_subset_chartImage (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (((canonicalFlatChi (I := I) (M := M) rFine hr z :
       C^∞⟮I, M; ℝ⟯) : M → ℝ))
@@ -182,12 +181,12 @@ theorem canonicalCut_coord
           (extChartAt I (canonicalFlatBase (I := I) (M := M) rFine hr z) x)) =
       ((canonicalFlatChi (I := I) (M := M) rFine hr z :
         C^∞⟮I, M; ℝ⟯) : M → ℝ) x := by
-  rw [canonicalCutE, etaEuclid_apply_of_mem (I := I) (M := M)
+  rw [canonicalCutE, Tools.etaEuclid_apply_of_mem (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
-    _ (toEuclidean_extChartAt_mem_chartTargetEuclid
+    _ (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid
       (I := I) (M := M)
       (canonicalFlatBase (I := I) (M := M) rFine hr z) hx),
-    symm_toEuclidean_symm_toEuclidean_extChartAt
+    Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.symm_toEuclidean_symm_toEuclidean_extChartAt
       (I := I) (M := M)
       (canonicalFlatBase (I := I) (M := M) rFine hr z) hx]
 
@@ -326,18 +325,18 @@ def fineTransCoeff
     (r s : ℕ) (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr)
     (α : M) (P Q : TensorCompIdx (E := E) r s) : M → ℝ :=
   fun x =>
-    ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+    ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
         M → ℝ) x *
       ((canonicalFlatPsi (I := I) (M := M) rFine hr z :
         C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        transitionCoeff (E := E) (I := I) (M := M) r s
+        Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s
           (canonicalFlatBase (I := I) (M := M) rFine hr z) α P Q x
 
 def fineTransSupport
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) (α : M) : Set M :=
   tsupport
-      (((chartKernelCutoff (I := I) (M := M) α :
+      (((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α :
         C^∞⟮I, M; ℝ⟯) : M → ℝ)) ∩
     tsupport
       (((canonicalFlatPsi (I := I) (M := M) rFine hr z :
@@ -357,7 +356,7 @@ private theorem fineTransSupport_target
     (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) (α : M) :
     fineTransSupport (I := I) (M := M) rFine hr z α ⊆
       (chartAt H α).source :=
-  fun _ hx => chartKernelCutoff_tsupport_subset_source
+  fun _ hx => Spectral.Tensor.EllipticBridge.chartKernelCutoff_tsupport_subset_source
     (I := I) (M := M) α hx.1
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -365,7 +364,7 @@ private theorem fineTrans_zero_left
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s : ℕ) (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr)
     (α : M) (P Q : TensorCompIdx (E := E) r s) {x : M}
-    (hx : ((chartKernelCutoff (I := I) (M := M) α :
+    (hx : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α :
       C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0) :
     fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q x = 0 := by
   simp only [fineTransCoeff, hx, zero_mul]
@@ -413,7 +412,7 @@ theorem fineTrans_smooth
       (chartAt H (canonicalFlatBase (I := I) (M := M) rFine hr z)).source ∩
         (chartAt H α).source
   · have htarget :=
-      ((chartKernelCutoff (I := I) (M := M) α :
+      ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α :
         C^∞⟮I, M; ℝ⟯).contMDiff).contMDiffAt (x := x)
     have hsource :=
       ((canonicalFlatPsi (I := I) (M := M) rFine hr z :
@@ -423,7 +422,7 @@ theorem fineTrans_smooth
           (chartAt H α).source) :=
       (chartAt H _).open_source.inter (chartAt H α).open_source
     have hcoeff :=
-      (contMDiffOn_transitionCoeff (E := E) (I := I) (M := M)
+      (Spectral.Tensor.EllipticBridge.ChartTransition.contMDiffOn_transitionCoeff (E := E) (I := I) (M := M)
         r s (canonicalFlatBase (I := I) (M := M) rFine hr z) α P Q x hx)
         |>.contMDiffAt (hopen.mem_nhds hx)
     unfold fineTransCoeff
@@ -449,7 +448,7 @@ def fineCoeffE
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s : ℕ) (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr)
     (α : M) (P Q : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
-  chartCutoffEuclidean (I := I) (M := M)
+  Tools.chartCutoffEuclidean (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q)
 
@@ -460,7 +459,7 @@ theorem fineCoeff_smooth
     (α : M) (P Q : TensorCompIdx (E := E) r s) :
     ContDiff ℝ (⊤ : ℕ∞)
       (fineCoeffE (I := I) (M := M) rFine hr r s z α P Q) := by
-  apply contDiff_etaEuclid (I := I) (M := M)
+  apply Tools.contDiff_etaEuclid (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q)
   · exact fineTrans_smooth (I := I) (M := M) rFine hr r s z α P Q
@@ -477,7 +476,7 @@ theorem fineCoeff_compact
     (α : M) (P Q : TensorCompIdx (E := E) r s) :
     HasCompactSupport
       (fineCoeffE (I := I) (M := M) rFine hr r s z α P Q) := by
-  apply hasCompactSupport_etaEuclid (I := I) (M := M)
+  apply Tools.hasCompactSupport_etaEuclid (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q)
   · exact HasCompactSupport.of_compactSpace
@@ -498,12 +497,12 @@ theorem fineCoeff_apply
         (toEuclidean (E := E)
           (extChartAt I (canonicalFlatBase (I := I) (M := M) rFine hr z) x)) =
       fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q x := by
-  rw [fineCoeffE, etaEuclid_apply_of_mem (I := I) (M := M)
+  rw [fineCoeffE, Tools.etaEuclid_apply_of_mem (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z) _
-    (toEuclidean_extChartAt_mem_chartTargetEuclid
+    (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid
       (I := I) (M := M)
       (canonicalFlatBase (I := I) (M := M) rFine hr z) hx),
-    symm_toEuclidean_symm_toEuclidean_extChartAt
+    Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.symm_toEuclidean_symm_toEuclidean_extChartAt
       (I := I) (M := M)
       (canonicalFlatBase (I := I) (M := M) rFine hr z) hx]
 
@@ -637,7 +636,7 @@ theorem fineCoeffEq
       (chartAt H
         (canonicalFlatBase (I := I) (M := M) rFine hr z)).source) :
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        (transitionCoeff (E := E) (I := I) (M := M) r s
+        (Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s
           (canonicalFlatBase (I := I) (M := M) rFine hr z) α P Q x *
           v (toEuclidean (E := E)
             (extChartAt I
@@ -661,9 +660,9 @@ theorem fineCoeffEq
       (((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
     subset_tsupport _ hρ
   have hcut :
-      ((chartKernelCutoff (I := I) (M := M) α :
+      ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α :
         C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 1 :=
-    chartKernelCutoff_eqOn_one (I := I) (M := M) α hxα_support
+    Spectral.Tensor.EllipticBridge.chartKernelCutoff_eqOn_one (I := I) (M := M) α hxα_support
   have hy_support := hv (subset_tsupport _ hvx)
   obtain ⟨w, hwχ, hcoord⟩ := hy_support
   have hw : w ∈
@@ -723,12 +722,12 @@ theorem finePullEq
       (chartTargetEuclid (I := I) (M := M) α)),
       y ∈ chartTargetEuclid (I := I) (M := M) α :=
     ae_restrict_mem
-      (chartTargetEuclid_measurableSet (I := I) (M := M) α)
+      (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α)
   filter_upwards [hmem] with y hy
   set x : M :=
     (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
   have hxα : x ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   rw [secComp_apply_mem (I := I) (M := M) r s _ α P.1 P.2 hy]
   unfold secCompPou
   by_cases hx : x ∈

@@ -33,7 +33,7 @@ theorem geometricRealizationMap_injective (K : Geometry.SimplicialComplex ℝ E)
       exact (hs.2 t.prop ht).symm.le
     have hP := (orderedFaceAttachment_isPushout L.toPreAbstractSimplicialComplex s hs.1 hn hmax).map
       SSet.toTop
-    apply DifferentialGeometry.TopCat.Pushout.injective_of_cell_overlap hP (geometricRealizationMap L)
+    apply DifferentialGeometry.TopCat.injective_of_cell_overlap hP (geometricRealizationMap L)
     · intro x y hxy
       apply (orderedFaceRealizationHomeomorph L s hs.1 hn).injective
       apply Subtype.ext

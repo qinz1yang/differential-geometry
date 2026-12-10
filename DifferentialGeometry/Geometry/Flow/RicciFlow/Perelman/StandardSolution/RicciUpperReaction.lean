@@ -16,7 +16,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -56,7 +56,7 @@ private theorem raw_reaction_of_realization
 
 theorem ricci_upper_bound_reaction_in_eigenframe
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis)
@@ -97,15 +97,15 @@ theorem ricci_upper_bound_reaction_in_eigenframe
         (((1 / 2 : ℝ) *
           metricTracePair0SAt (S.metric t) (S.ricciAt t x)) •
             metricTensorField (S.metric t) x - S.ricciAt t x) := by
-    rw [ricci_upper_bound_sec_at_point, SolutionFamily.scalar_apply]
-    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    rw [ricci_upper_bound_sec_at_point, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   rw [hraw, hA]
   exact ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
     (S.metric t) x (S.ricciAt t x) basis horth r1 r2 r3 hdiag
 
 theorem exists_ordered_ricci_frame_upper_bound_reaction
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
     ∃ basis : Module.Basis (Fin 3) ℝ (TangentSpace I x),

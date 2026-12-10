@@ -12,7 +12,6 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Tensor0SBundle
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -26,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -37,32 +36,32 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [CompleteSpace E] in
 theorem metricFamilySmoothOn_quotientProductMetric (A : QuotientProductAtlas I M) [I.Boundaryless]
-    [T2Space M] {D : RealTimeInterval} {a b : ℝ}
+    [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda) :
     letI := A.charts
     letI := A.smoothManifold
-    MetricFamilySmoothOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) D
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) D
       (fun t => quotientProductMetric A (B.family.metric t) lambda hlambda) := by
   let := A.charts
   let := A.smoothManifold
-  have hcover : MetricFamilySmoothOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) D
+  have hcover : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) D
       (fun t => coverProductMetric (B.family.metric t) lambda hlambda) :=
-    MetricFamilySmoothOn.prod (g := B.family.metric)
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.prod (g := B.family.metric)
       (h := fun _ : ℝ => DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (lambda ^ 2)
         (pow_pos hlambda 2) (DifferentialGeometry.euclideanMetric (E := ℝ)))
-      B.smooth (metricFamilySmoothOn_stationary _ D)
-  exact metricFamilySmoothOn_of_surjective_localPullMetric (productCoverProjection (M := M))
+      B.smooth (DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary _ D)
+  exact DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_surjective_localPullMetric (productCoverProjection (M := M))
     (isLocalDiffeomorph_productCoverProjection A) (surjective_productCoverProjection (M := M))
     hcover (fun t => quotientProductMetric_localPull A (B.family.metric t) lambda hlambda)
 
 omit [CompleteSpace E] in
 theorem exists_smoothMetricWindow_quotientProduct (A : QuotientProductAtlas I M) [I.Boundaryless]
-    [T2Space M] {D : RealTimeInterval} {a b : ℝ}
+    [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda) :
     letI := A.charts
     letI := A.smoothManifold
     ∃ Bhat : SmoothMetricWindow (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × Surgery.Topology.Circle) D a b,
+        (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) D a b,
       Bhat.family = quotientProductFamily A B.family lambda hlambda ∧
       Bhat.family.metric =
         (fun t => quotientProductMetric A (B.family.metric t) lambda hlambda) ∧
@@ -76,4 +75,4 @@ theorem exists_smoothMetricWindow_quotientProduct (A : QuotientProductAtlas I M)
   · exact metricFamilySmoothOn_quotientProductMetric A B lambda hlambda
   · rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

@@ -11,14 +11,14 @@ noncomputable section
 open Set Function Bundle Manifold MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -35,8 +35,8 @@ private local instance : BorelSpace E := ⟨rfl⟩
 local instance PolarIntegration.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 local instance PolarIntegration.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def segmentEndpointVectors [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -45,8 +45,8 @@ def segmentEndpointVectors [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     Set (TangentSpace I x) :=
   SegmentDom (I := I) g hEnorm x \ SegmentInt (I := I) g hEnorm x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def segmentEndpointImage [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -54,8 +54,8 @@ def segmentEndpointImage [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (x : M) : Set M :=
   expMapIntrinsic (I := I) g hEnorm x '' segmentEndpointVectors (I := I) g hEnorm x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def segmentCutLocusCandidate [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -63,8 +63,8 @@ def segmentCutLocusCandidate [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (x : M) : Set M :=
   (expMapIntrinsic (I := I) g hEnorm x '' SegmentInt (I := I) g hEnorm x)ᶜ
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem measurableSet_minimizingInterior [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -74,8 +74,8 @@ theorem measurableSet_minimizingInterior [ConnectedSpace M]
     MeasurableSet (SegmentInt (I := I) g hEnorm x) :=
   measurableSet_segmentInt (I := I) g hEnorm x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem expMapIntrinsic_injOn_minimizingInterior [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -86,8 +86,8 @@ theorem expMapIntrinsic_injOn_minimizingInterior [ConnectedSpace M]
       (SegmentInt (I := I) g hEnorm x) :=
   exp_inj_segmentInt (I := I) g hEnorm x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem minimizingInterior_no_conj [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -95,11 +95,11 @@ theorem minimizingInterior_no_conj [PseudoEMetricSpace M]
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {x : M} {v : TangentSpace I x}
     (hv : v ∈ SegmentInt (I := I) g hEnorm x) :
-    ¬ IsConjVec (I := I) g hEnorm x (v : E) :=
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm x (v : E) :=
   segmentInt_no_conj (I := I) g hEnorm hv
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem minimizingSegment_no_conj [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -109,12 +109,12 @@ theorem minimizingSegment_no_conj [PseudoEMetricSpace M]
     {x : M} {v : TangentSpace I x}
     (hv : v ∈ SegmentDom (I := I) g hEnorm x) (hv0 : v ≠ 0)
     {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
-    ¬ IsConjVec (I := I) g hEnorm x
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm x
       ((t • v : TangentSpace I x) : E) :=
   segmentDom_no_conj (I := I) g hEnorm hv hv0 t ht
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem segmentEndpointVectors_ray_subsingleton [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -127,8 +127,8 @@ theorem segmentEndpointVectors_ray_subsingleton [PseudoEMetricSpace M]
       Set (Ioi (0 : ℝ))).Subsingleton :=
   segmentEnd_ray_sub (I := I) g hEnorm x u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem measurableSet_segmentEndpointVectors [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -139,8 +139,8 @@ theorem measurableSet_segmentEndpointVectors [ConnectedSpace M]
   exact (measurableSet_segmentDom (I := I) g hEnorm x).diff
     (measurableSet_segmentInt (I := I) g hEnorm x)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem segmentEndpointVectors_volume_zero [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -152,8 +152,8 @@ theorem segmentEndpointVectors_volume_zero [ConnectedSpace M]
           segmentEndpointVectors (I := I) g hEnorm x) = 0 := by
   exact segmentEnd_zero (I := I) (E := E) g hEnorm x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentCutLocusCandidate_inter_ball_volume_zero [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -175,7 +175,7 @@ theorem segmentCutLocusCandidate_inter_ball_volume_zero [ConnectedSpace M]
   have hKinj : Set.InjOn F K := by
     exact (exp_inj_segmentInt (I := I) g hEnorm x).mono inter_subset_left
   have hFcont : Continuous F :=
-    (intrinsicFiber_smooth (I := I) g hEnorm x).continuous
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm x).continuous
   have hImageMeas : MeasurableSet (F '' K) :=
     hKmeas.image_of_continuousOn_injOn hFcont.continuousOn hKinj
   have hImageSub : F '' K ⊆ B := by
@@ -184,44 +184,44 @@ theorem segmentCutLocusCandidate_inter_ball_volume_zero [ConnectedSpace M]
         SegmentDom (I := I) g hEnorm x :=
       segmentInt_subset (I := I) g hEnorm x hv.1
     have hfin : riemannianEDist I x (F v) ≠ ⊤ :=
-      riemannianEDist_ne_top (I := I) x _
+      Exponential.riemannianEDist_ne_top (I := I) x _
     change riemannianEDist I x (F v) < ENNReal.ofReal R
     rw [← ENNReal.ofReal_toReal hfin, ← (mem_segmentDom (I := I)).mp hvD]
     exact (ENNReal.ofReal_lt_ofReal_iff hR).2 hv.2
   have hImageMeasure :
       riemannianVolumeMeasure (I := I) (M := M) g (F '' K) =
-        ∫⁻ v in K, ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-          ∂(modelHaar (E := E)) := by
-    exact riemVol_exp_image_eq (I := I) g hEnorm x hKmeas hKinj
+        ∫⁻ v in K, ENNReal.ofReal (Segment.Polar.expJacobianDensity (I := I) g hEnorm x v)
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
+    exact Segment.Polar.riemVol_exp_image_eq (I := I) g hEnorm x hKmeas hKinj
   have hBallMeasure :
       riemannianVolumeMeasure (I := I) (M := M) g B =
-        ∫⁻ v in K, ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-          ∂(modelHaar (E := E)) := by
-    exact segmentBall_area_eq (I := I) g hEnorm x hR
+        ∫⁻ v in K, ENNReal.ofReal (Segment.Polar.expJacobianDensity (I := I) g hEnorm x v)
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
+    exact Segment.Polar.segmentBall_area_eq (I := I) g hEnorm x hR
   have hClosedFinite :
-      ∫⁻ v in closedGBall (I := I) g x R,
-          ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E)) < ⊤ := by
-    have hcompact : IsCompact (closedGBall (I := I) g x R) :=
-      isCompact_closedGBall (I := I) g x R
+      ∫⁻ v in Segment.Polar.closedGBall (I := I) g x R,
+          ENNReal.ofReal (Segment.Polar.expJacobianDensity (I := I) g hEnorm x v)
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) < ⊤ := by
+    have hcompact : IsCompact (Segment.Polar.closedGBall (I := I) g x R) :=
+      Segment.Polar.isCompact_closedGBall (I := I) g x R
     have hfiniteMeasure :
-        modelHaar (E := E) (closedGBall (I := I) g x R) ≠ ⊤ :=
+        Analysis.Integration.Measure.Chart.modelHaar (E := E) (Segment.Polar.closedGBall (I := I) g x R) ≠ ⊤ :=
       hcompact.measure_ne_top
     have hcont : Continuous (fun v : E =>
-        Real.toNNReal (expJacobianDensity (I := I) g hEnorm x v)) :=
+        Real.toNNReal (Segment.Polar.expJacobianDensity (I := I) g hEnorm x v)) :=
       continuous_real_toNNReal.comp
-        (expJacobian_continuous (I := I) g hEnorm x)
+        (Segment.Polar.expJacobian_continuous (I := I) g hEnorm x)
     simpa only [ENNReal.ofReal] using
       (setLIntegral_lt_top_of_isCompact hfiniteMeasure hcompact
         hcont)
-  have hKSubClosed : K ⊆ closedGBall (I := I) g x R := by
+  have hKSubClosed : K ⊆ Segment.Polar.closedGBall (I := I) g x R := by
     intro v hv
     change Real.sqrt (g.inner x (show TangentSpace I x from v)
       (show TangentSpace I x from v)) ≤ R
     exact le_of_lt hv.2
   have hKFinite :
-      ∫⁻ v in K, ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E)) < ⊤ :=
+      ∫⁻ v in K, ENNReal.ofReal (Segment.Polar.expJacobianDensity (I := I) g hEnorm x v)
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) < ⊤ :=
     lt_of_le_of_lt (lintegral_mono_set hKSubClosed) hClosedFinite
   have hImageFinite :
       riemannianVolumeMeasure (I := I) (M := M) g (F '' K) ≠ ⊤ := by
@@ -239,8 +239,8 @@ theorem segmentCutLocusCandidate_inter_ball_volume_zero [ConnectedSpace M]
   rcases hyImage with ⟨v, hv, rfl⟩
   exact ⟨v, hv.1, rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem segmentCutLocusCandidate_volume_zero [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -256,7 +256,7 @@ theorem segmentCutLocusCandidate_volume_zero [ConnectedSpace M]
       obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDist I x y).toReal
       refine mem_iUnion.2 ⟨n, hy, ?_⟩
       have hfin : riemannianEDist I x y ≠ ⊤ :=
-        riemannianEDist_ne_top (I := I) x y
+        Exponential.riemannianEDist_ne_top (I := I) x y
       change riemannianEDist I x y < ENNReal.ofReal ((n : ℝ) + 1)
       rw [← ENNReal.ofReal_toReal hfin]
       exact (ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < (n : ℝ) + 1)).2
@@ -266,8 +266,8 @@ theorem segmentCutLocusCandidate_volume_zero [ConnectedSpace M]
   exact segmentCutLocusCandidate_inter_ball_volume_zero
     (I := I) g hEnorm x (by positivity : 0 < (n : ℝ) + 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem metricBall_volume_eq_lintegral_minimizingInterior [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -277,10 +277,10 @@ theorem metricBall_volume_eq_lintegral_minimizingInterior [ConnectedSpace M]
     riemannianVolumeMeasure (I := I) (M := M) g
         {y : M | riemannianEDist I x y < ENNReal.ofReal R} =
       ∫⁻ v in SegmentInt (I := I) g hEnorm x ∩ gBall (I := I) g x R,
-        ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-          ∂(modelHaar (E := E)) :=
-  segmentBall_area_eq (I := I) g hEnorm x hR
+        ENNReal.ofReal (Segment.Polar.expJacobianDensity (I := I) g hEnorm x v)
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
+  Segment.Polar.segmentBall_area_eq (I := I) g hEnorm x hR
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

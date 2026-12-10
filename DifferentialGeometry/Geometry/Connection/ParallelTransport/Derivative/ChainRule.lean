@@ -14,8 +14,8 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.Geometry
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -51,7 +51,7 @@ theorem covDerivAlong_comp_apply
   have hd := (hDF.hasFDerivAt.comp_hasDerivAt t hc.hasDerivAt).clm_apply hv.hasDerivAt
   have hdrep := hd.congr_of_eventuallyEq hrep
   have hcurve := (hF.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t hc.hasDerivAt
-  have hcov := covDerivAlong_chartCoord g (U ∘ c)
+  have hcov := Derivative.covDerivAlong_chartCoord g (U ∘ c)
     (fun r => mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U (c r) (v r)) t
   have hself (X : TangentSpace 𝓘(ℝ, E) (U (c t))) :
       (trivializationAt E (TangentSpace 𝓘(ℝ, E)) (U (c t))).continuousLinearMapAt ℝ (U (c t)) X = X :=
@@ -72,7 +72,7 @@ theorem covDerivAlong_comp_apply
   rw [chartCovDerivAlong_def, hdrep.deriv, hrep.eq_of_nhds]
   change _ + _ = (fderiv ℝ (fun q => fderiv ℝ F q (v t)) (c t) (deriv c t) + _) + _
   rw [hsecondD]
-  have hchart : deriv (chartCurve (I := 𝓘(ℝ, E)) (U (c t)) (U ∘ c)) t =
+  have hchart : deriv (AlongCurve.chartCurve (I := 𝓘(ℝ, E)) (U (c t)) (U ∘ c)) t =
       fderiv ℝ F (c t) (deriv c t) := hcurve.deriv
   erw [hchart]
   exact add_right_comm _ _ _
@@ -85,7 +85,7 @@ theorem covDerivAlong_pullbackMetricCross_symm {H : Type*} [TopologicalSpace H]
     (γ : ℝ → Q) (V : ∀ s, TangentSpace I (γ s)) (t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
     (hV : DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t) :
-    covDerivAlong (Diffeomorph.pullbackMetricCross g Φ.symm) (fun s => Φ (γ s))
+    covDerivAlong (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) (fun s => Φ (γ s))
         (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ s) (V s)) t =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ t) (covDerivAlong g γ V t) := by
   have hsymm_comp (y : Q) (X : TangentSpace I y) :
@@ -123,9 +123,9 @@ theorem covDerivAlong_pullbackMetricCross_symm {H : Type*} [TopologicalSpace H]
   have hV' : DifferentiableAt ℝ
       (chartRepAt (I := 𝓘(ℝ, E)) (fun s => Φ (γ s))
         (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ s) (V s)) t) t :=
-    chartRep_map_diff (I := I) (J := 𝓘(ℝ, E)) Φ γ V t
+    Naturality.chartRep_map_diff (I := I) (J := 𝓘(ℝ, E)) Φ γ V t
       (hγ.mdifferentiableAt (by simp)) hV
-  have hnat := covAlong_natCrossAt (I := 𝓘(ℝ, E)) (J := I) g Φ.symm
+  have hnat := Naturality.covAlong_natCrossAt (I := 𝓘(ℝ, E)) (J := I) g Φ.symm
     (fun s => Φ (γ s))
     (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ s) (V s)) t hγ' hV'
   have h1 := congrArg

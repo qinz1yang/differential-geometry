@@ -41,21 +41,21 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-theorem planarFunction_neg_of_mem_planarOpen (hk : d.k = 3) {u : ℂ} (hu : u ∈ planarOpen d.k) :
+theorem planarFunction_neg_of_mem_planarOpen (hk : d.k = 3) {u : ℂ} (hu : u ∈ BlockCharts.planarOpen d.k) :
     planarFunction 3 u < 0 := by
   rw [hk] at hu
   exact (ConeFilling.chartPlanarOpen_three_iff u).1 hu
 
 theorem mem_planarOpen_of_planarFunction_neg (hk : d.k = 3) {u : ℂ}
-    (hu : planarFunction 3 u < 0) : u ∈ planarOpen d.k := by
+    (hu : planarFunction 3 u < 0) : u ∈ BlockCharts.planarOpen d.k := by
   rw [hk]
   exact (ConeFilling.chartPlanarOpen_three_iff u).2 hu
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
 theorem throughProduct_eq_chartProductMap (C : SeifertBlockCharts W d) {X : Type*}
     (G : X → ℂ × Circle) (hG : ∀ x, (G x).1 ∈ planarOpen d.k) {x : X}
@@ -72,7 +72,7 @@ theorem exists_mem_productRegion (C : SeifertBlockCharts W d) (h0 : d.fillingCou
   · have := m.2
     omega
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
 section Core
 
@@ -82,8 +82,8 @@ theorem coreFoldMap_mem_planarOpen (hk : d.k = 3)
     (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
     (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) (p : ModelCoordinates) :
-    (coreFoldMap F p).1 ∈ planarOpen d.k := by
-  have h : coreFold F (logPoint p) ∈ Set.range (coreFold F) := ⟨_, rfl⟩
+    (coreFoldMap F p).1 ∈ BlockCharts.planarOpen d.k := by
+  have h : coreFold F (Hyperbolic.logPoint p) ∈ Set.range (coreFold F) := ⟨_, rfl⟩
   rw [range_coreFold hreal hbij] at h
   exact mem_planarOpen_of_planarFunction_neg hk h
 
@@ -91,14 +91,14 @@ theorem coreQuotientMap_mem_planarOpen (hk : d.k = 3)
     (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
     (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) (q : PantsQuotient) :
-    (coreQuotientMap hreal q).1 ∈ planarOpen d.k := by
+    (coreQuotientMap hreal q).1 ∈ BlockCharts.planarOpen d.k := by
   obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
   exact coreFoldMap_mem_planarOpen hk hreal hbij p
 
 theorem exists_coreQuotientMap_eq (hk : d.k = 3)
     (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
     (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
-      {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) (y : planarOpen d.k × Circle) :
+      {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) (y : BlockCharts.planarOpen d.k × Circle) :
     ∃ q : PantsQuotient, coreQuotientMap hreal q = ((y.1 : ℂ), y.2) := by
   have hy : ((y.1 : ℂ), y.2) ∈ (pantsImage : Set (ℂ × Circle)) :=
     planarFunction_neg_of_mem_planarOpen hk y.1.2
@@ -109,7 +109,7 @@ end Core
 
 section Regression
 
-variable (C : SeifertBlockCharts W d) (h0 : d.fillingCount = 0) (hk : d.k = 3)
+variable (C : BlockCharts.SeifertBlockCharts W d) (h0 : d.fillingCount = 0) (hk : d.k = 3)
   {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
   (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
   (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
@@ -180,7 +180,7 @@ include hU hΔU hF hwall hdet hbij in
 theorem coreChartFold_pair (y y' : (⊤ : TopologicalSpace.Opens ModelCoordinates))
     (h : coreFoldMap F y = coreFoldMap F y') :
     ∃ γ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates,
-      Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
         coordinateModelMetric .hyperbolicProduct ∧ γ (y : ModelCoordinates) = y' ∧
         ∃ V : TopologicalSpace.Opens ModelCoordinates, (y : ModelCoordinates) ∈ V ∧
           (V : Set ModelCoordinates) ⊆ (⊤ : TopologicalSpace.Opens ModelCoordinates) ∧
@@ -213,11 +213,11 @@ def unfilledCoreInteriorGeometryOfCharts : W.InteriorGeometry ⊤ := by
       surjective_coreChartQuotientMap C h0 hk hwall hbij⟩
   have hmetric : foldMetric ((coordinateModelMetric .hyperbolicProduct).restrictOpen ⊤)
       (coreChartFold C hk hwall hbij) hFl hsurj hcompat =
-        Diffeomorph.pullbackMetricCross pantsQuotientGeometry.metric Φ.symm := by
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross pantsQuotientGeometry.metric Φ.symm := by
     apply localPullMetric_injective_of_surjective _ hFl hsurj
     refine (foldMetric_pullback _ _ hFl hsurj hcompat).trans ?_
     symm
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       localPullMetric_comp _ _ _ _ _ (isLocalDiffeomorph_comp Φ.symm.isLocalDiffeomorph hFl)]
     have hmk := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)
     have hval := isLocalDiffeomorph_subtype_val (I := 𝓡 3)
@@ -271,7 +271,7 @@ theorem SeifertBlock.exists_unfilledCoreInteriorGeometry (B : SeifertBlock W d)
       (fun z _ => hF3 z z.im_pos) hbij,
     unfilledCoreInteriorGeometryOfCharts_model _ h0 hk _ _ _ hwall _ hbij⟩
 
-theorem unfilledCoreInteriorGeometry_model_eq_routeQ (C : SeifertBlockCharts W d)
+theorem unfilledCoreInteriorGeometry_model_eq_routeQ (C : BlockCharts.SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 3) {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
     (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
@@ -285,4 +285,4 @@ theorem unfilledCoreInteriorGeometry_model_eq_routeQ (C : SeifertBlockCharts W d
       (unfilledPantsBlockGeometry C h0 hk).model :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

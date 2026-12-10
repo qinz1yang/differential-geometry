@@ -11,7 +11,7 @@ noncomputable section
 
 open Module Set
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -58,4 +58,4 @@ theorem affineScrew_lattice_period {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
     rw [← htr]
     exact G.pow_mem g.property m
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

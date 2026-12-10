@@ -22,17 +22,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hlinkfine_of_chain {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pB Γ P g) :
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pB Γ P g) :
     LinkedAndFine S :=
   ⟨fun F q records hTower hstatic hbridge =>
       linkedWindowsSupply_of_chain S F q records hTower hstatic hbridge,
     fun W => lateLinkedHlink_of_chain S W⟩
 
 theorem hcof_of_tower {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : BlockTower pB Γ P g Cdist cMax Dstar εReserve)
     (hcofT : ∀ j, RequestCofinal j (T.request j))
-    (W : ∀ m, PreparedSpatialStepRetention (T.toChain.state m) (T.toChain.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (T.toChain.state m) (T.toChain.state (m + 1))
       (T.toChain.accuracy m) (1 / ((m : ℝ) + 2)) (T.request m).epsCut (T.request m).Dcut
       (T.request m).mcut) :
     ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k →
@@ -46,9 +46,9 @@ theorem hcof_of_tower {pB : CutoffParameters} {Γ : ClosedBirthConstants}
   exact ⟨h2, h1, h3⟩
 
 theorem linkedPackage_of_chain {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pB Γ P g)
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pB Γ P g)
     {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
-    (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
+    (W : ∀ n, History.PreparedSpatial.PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
       (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n))
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hTower : F.tower = S.tower)
@@ -75,7 +75,7 @@ theorem linkedPackage_of_chain {pB : CutoffParameters} {Γ : ClosedBirthConstant
         (F.tower.history n).time j.succ =
           (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
         (F.tower.history n).time j.succ ≤ (3 : ℝ) ^ m ∧
-        MetricCutCapEvent.SamePresentation
+        EventData.MetricCutCapEvent.SamePresentation
           (translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent
           ((F.tower.history n).toHistory.event j) ∧
@@ -98,13 +98,13 @@ theorem linkedPackage_of_chain {pB : CutoffParameters} {Γ : ClosedBirthConstant
       (lateLinkedHlink_of_chain S W)⟩
 
 theorem lateLinked_of_cofinal_request {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pB Γ P g)
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pB Γ P g)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ) (rNext : ℕ → ℝ)
     (hCof : ∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
       let req := request Aact E rTerm qDeriv ρ
       req.1 ≤ (E + 1)⁻¹ ∧ E ≤ req.2.1 ∧ E ≤ (req.2.2.1 : ℝ))
     (hrNext : ∀ n, 0 < rNext n)
-    (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
+    (W : ∀ n, History.PreparedSpatial.PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
       (1 / ((n : ℝ) + 2)) (preparedSpatialPhysicalQualityRequest request n (rNext n)).1
       (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1
       (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1)
@@ -123,7 +123,7 @@ theorem lateLinked_of_cofinal_request {pB : CutoffParameters} {Γ : ClosedBirthC
         (F.tower.history n).time j.succ =
           (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
         (F.tower.history n).time j.succ ≤ (3 : ℝ) ^ m ∧
-        MetricCutCapEvent.SamePresentation
+        EventData.MetricCutCapEvent.SamePresentation
           (translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent
           ((F.tower.history n).toHistory.event j) ∧

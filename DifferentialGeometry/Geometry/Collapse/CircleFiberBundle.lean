@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.Enclosure
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -18,8 +20,8 @@ open scoped ContDiff Manifold Topology NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -33,7 +35,7 @@ theorem circleFiberBundle_enclosures {M Y : Type*} [MetricSpace M] [MetricSpace 
   have hR : (200 : ℝ) ≤ β⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hβpos]
     linarith
-  have h := DifferentialGeometry.MetricGeometry.dist_lt_of_kleinerLottApprox_enclosure
+  have h := DifferentialGeometry.Geometry.Metric.Approximation.dist_lt_of_kleinerLottApprox_enclosure
     (R := 200) (S := 1) (e := 1 / 10) F hβ hR hres hclose
   refine ⟨fun x hx h100 => ?_, fun x hx h0 => ?_⟩
   · exact mem_ball.mpr (by linarith [h.1 x hx 100 h100, hβpos, hβ])
@@ -46,8 +48,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -67,16 +69,16 @@ theorem fiberBundle_of_rank_two_coordinates (g : SmoothRiemannianMetric I M)
       ContMDiff I 𝓘(ℝ, ℝ²) ∞ f ∧ (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧
         Surjective f ∧ (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
         ∀ R (hR : 0 < R) (hRr : R < 100),
-          let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+          let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
           let _ := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap isOpen_ball hη 100)
             (fun x _ ↦ surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
           let U : TopologicalSpace.Opens
               (diskPreimageOpens (ball q 200) isOpen_ball η hη.continuousOn 100) :=
-            ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-              (normedBallInner (F := ℝ²) 100 R).isOpen.preimage (continuous_diskPreimageMap isOpen_ball _ 100)⟩
-          ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+            ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+              (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage (continuous_diskPreimageMap isOpen_ball _ 100)⟩
+          ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
               (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-              ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+              ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
             (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
       ∃ ζ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ HasCompactSupport ζ ∧ (∀ x, ζ x ∈ Icc 0 1) ∧
         (∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → ζ x = 1) ∧
@@ -92,8 +94,8 @@ end Riemannian
 
 section CircleFiberBundleThreshold
 
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 universe uE uH u v w
 
@@ -102,8 +104,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -116,7 +118,7 @@ theorem exists_circleFiberBundle_threshold (g : SmoothRiemannianMetric I M) (hEn
       (∀ x y : C, ∀ e : ℝ, 0 < e →
         ∃ γ : unitInterval → C, Continuous γ ∧ γ 0 = x ∧ γ 1 = y ∧
           eVariationOn γ univ < ENNReal.ofReal (dist x y + e)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
       ∀ (Y : Type w) [MetricSpace Y] (a : Y) (σ β : ℝ), σ ≤ η₀ → β ≤ η₀ →
         KleinerLottApprox q c σ →
         ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,

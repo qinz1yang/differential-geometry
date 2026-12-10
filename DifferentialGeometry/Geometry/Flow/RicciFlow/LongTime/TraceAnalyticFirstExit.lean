@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 universe u
 
 theorem pair_distance_of_unexited_suffix
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -30,7 +30,7 @@ theorem pair_distance_of_unexited_suffix
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
     (hacc : params.modelAccuracy ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < params.modelRadius)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius)
     {Λ : ℝ} (hΛ : 0 ≤ Λ) {X : ℝ≥0∞}
     (hprot : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a < v) (_hvt : v ≤ t),
       (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
@@ -39,12 +39,12 @@ theorem pair_distance_of_unexited_suffix
         (hl : e.succ ≤ H.activeStage t), H.time e.succ = (v : ℝ) → ∀ b,
       A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
           ((records e).static b).window ''
-            {z : standardCapWindow params.modelRadius |
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
         B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
           ((records e).static b).window ''
-            {z : standardCapWindow params.modelRadius |
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10})
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hmargin : A.pairEDist (hat := hat) B t hat le_rfl +
       ENNReal.ofReal (Λ * ((t : ℝ) - a)) < X)
     (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
@@ -157,7 +157,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 universe u
 
 theorem pair_distance_le_of_stage_ricci
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -167,24 +167,24 @@ theorem pair_distance_le_of_stage_ricci
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
     (hacc : params.modelAccuracy ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < params.modelRadius)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius)
     (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
     (hprot : ∀ (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc)
       (hl : e.succ ≤ H.activeStage t), (v : ℝ) < H.time e.succ → ∀ b,
       A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
           ((records e).static b).window ''
-            {z : standardCapWindow params.modelRadius |
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
         B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
           ((records e).static b).window ''
-            {z : standardCapWindow params.modelRadius |
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10})
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hRic : ∀ (j : Fin (H.eventCount + 1)) (hf : H.activeStage a ≤ j)
       (hl : j ≤ H.activeStage t) (s : ℝ),
       (v : ℝ) < s → H.time j < s → s < t →
       (∀ e : Fin H.eventCount, j = e.castSucc → s < H.time e.succ) →
-      ∀ z : (H.stage j).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+      ∀ z : (H.stage j).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (H.stageMetric j s) (A.point j hf hl) z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (H.stageMetric j s) (B.point j hf hl) z < ENNReal.ofReal ℓ) →
       ricciTensor (H.stageMetric j s) z ξ ξ ≤
@@ -219,7 +219,7 @@ theorem pair_distance_le_of_stage_ricci
   exact hchain
 
 theorem pair_firstExit_of_window_ricci
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -229,7 +229,7 @@ theorem pair_firstExit_of_window_ricci
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
     (hacc : params.modelAccuracy ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < params.modelRadius)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius)
     {ℓ : ℝ} (hℓ : 0 < ℓ) {X : ℝ≥0∞}
     (hmargin : A.pairEDist (hat := hat) B t hat le_rfl +
       ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - a)) < X)
@@ -240,12 +240,12 @@ theorem pair_firstExit_of_window_ricci
         (hl : e.succ ≤ H.activeStage t), (v : ℝ) ≤ H.time e.succ → ∀ b,
       A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
           ((records e).static b).window ''
-            {z : standardCapWindow params.modelRadius |
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
         B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
           ((records e).static b).window ''
-            {z : standardCapWindow params.modelRadius |
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10})
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hRic : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
       (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
         v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
@@ -253,7 +253,7 @@ theorem pair_firstExit_of_window_ricci
         (hl : j ≤ H.activeStage t) (s : ℝ),
       (v : ℝ) < s → H.time j < s → s < t →
       (∀ e : Fin H.eventCount, j = e.castSucc → s < H.time e.succ) →
-      ∀ z : (H.stage j).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+      ∀ z : (H.stage j).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (H.stageMetric j s) (A.point j hf hl) z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (H.stageMetric j s) (B.point j hf hl) z < ENNReal.ofReal ℓ) →
       ricciTensor (H.stageMetric j s) z ξ ξ ≤
@@ -291,7 +291,7 @@ universe u
 
 theorem exists_pair_firstExit_of_good_ricci :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+      ∀ {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p q : (H.stageAt t).Carrier}
         (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
           (H.activeStage_mono hat) p)
@@ -303,7 +303,7 @@ theorem exists_pair_firstExit_of_good_ricci :
           (H.event e).old = (H.event e).transition.trace.retainedCore)
         (_hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
         (_hacc : params.modelAccuracy ≤ ε₀) (_hm : 2 ≤ params.modelOrder)
-        (_hD : StandardCap.transitionEnd + 10 < params.modelRadius)
+        (_hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius)
         {ε C1 C2 qcan M : ℝ} {Ctime : ℝ≥0} (_hM : 0 < M) (_hqM : qcan ≤ M)
         (_hscalarA : metricScalarAt (H.stageMetric (H.activeStage t) t) p ≤ M)
         (_hscalarB : metricScalarAt (H.stageMetric (H.activeStage t) t) q ≤ M)
@@ -331,7 +331,7 @@ theorem exists_pair_firstExit_of_good_ricci :
             (hl : j ≤ H.activeStage t) (s : ℝ),
             (v : ℝ) < s → H.time j < s → s < t →
             (∀ e : Fin H.eventCount, j = e.castSucc → s < H.time e.succ) →
-            ∀ z : (H.stage j).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+            ∀ z : (H.stage j).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
             (riemannianEDistOf (H.stageMetric j s) (A.point j hf hl) z < ENNReal.ofReal ℓ ∨
               riemannianEDistOf (H.stageMetric j s) (B.point j hf hl) z < ENNReal.ofReal ℓ) →
             ricciTensor (H.stageMetric j s) z ξ ξ ≤
@@ -381,7 +381,7 @@ universe u
 
 theorem exists_pair_firstExit_of_local_analytic :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+      ∀ {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p q : (H.stageAt t).Carrier}
         (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
           (H.activeStage_mono hat) p)
@@ -393,7 +393,7 @@ theorem exists_pair_firstExit_of_local_analytic :
           (H.event e).old = (H.event e).transition.trace.retainedCore)
         (_hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
         (_hacc : params.modelAccuracy ≤ ε₀) (_hm : 2 ≤ params.modelOrder)
-        (_hD : StandardCap.transitionEnd + 10 < params.modelRadius)
+        (_hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius)
         {ε C1 C2 qcan M Q a₀ K : ℝ} {Ctime Cgrad : ℝ≥0} (_hM : 0 < M) (_hqM : qcan ≤ M)
         (_hscalarA : metricScalarAt (H.stageMetric (H.activeStage t) t) p ≤ M)
         (_hscalarB : metricScalarAt (H.stageMetric (H.activeStage t) t) q ≤ M)
@@ -431,8 +431,8 @@ theorem exists_pair_firstExit_of_local_analytic :
                 (B.point (H.activeStage w) (H.activeStage_mono haw)
                   (H.activeStage_mono hwt)) (2 * ℓ)) →
             qcan < metricScalarAt (H.stageMetric (H.activeStage w) w) z →
-            ∀ ξ : TangentSpace ThreeModel z,
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
+            ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ)
                 (metricScalarAt (H.stageMetric (H.activeStage w) w)) z ξ)| ≤
                 Cgrad * metricScalarAt (H.stageMetric (H.activeStage w) w) z *
                   Real.sqrt (metricScalarAt (H.stageMetric (H.activeStage w) w) z) *

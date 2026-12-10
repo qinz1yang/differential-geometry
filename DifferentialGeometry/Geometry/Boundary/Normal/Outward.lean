@@ -79,10 +79,10 @@ noncomputable section
 open Set Function Topology Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary.Normal
+
+
+
 
 section Model
 
@@ -90,17 +90,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 abbrev inwardCoordE : E := hI.inwardCoordE
 
-def inwardCoord (x : BoundaryManifold I M) : TangentSpace I (x : M) :=
+def inwardCoord (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : TangentSpace I (x : M) :=
   (trivializationAt E (TangentSpace I) (x : M)).symm (x : M) hI.inwardCoordE
 
 omit [FiniteDimensional ℝ E] in
-lemma inwardCoord_eq (x : BoundaryManifold I M) :
+lemma inwardCoord_eq (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     tangentSpaceModelContinuousLinearEquiv (I := I) (x : M) (inwardCoord (M := M) x) =
       hI.inwardCoordE := by
   have h_symmL : inwardCoord (M := M) x =
@@ -116,17 +115,16 @@ lemma inwardCoord_eq (x : BoundaryManifold I M) :
       mfderivWithin_range_extChartAt_symm]
   rfl
 
-def inwardCoordAt (α₀ : BoundaryManifold I M) (x : BoundaryManifold I M) :
+def inwardCoordAt (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     TangentSpace I (x : M) :=
   (trivializationAt E (TangentSpace I) (α₀ : M)).symm (x : M) hI.inwardCoordE
 
 omit [FiniteDimensional ℝ E] in
-@[simp] lemma inwardCoordAt_self (x : BoundaryManifold I M) :
+@[simp] lemma inwardCoordAt_self (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     inwardCoordAt (M := M) x x = inwardCoord (M := M) x := rfl
 
 end Model
 
-open DifferentialGeometry.Integral.Measure
 
 section Metric
 
@@ -134,12 +132,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
-def normalSubspace (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+def normalSubspace (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     Submodule ℝ (TangentSpace I (x : M)) where
   carrier := {v : TangentSpace I (x : M) | ∀ w : TangentSpace hI.boundaryI x,
-    g.inner (x : M) v (boundaryInclusionMfderiv (M := M) x w) = 0}
+    g.inner (x : M) v (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) = 0}
   zero_mem' := by
     intro w
     simp
@@ -152,61 +150,61 @@ def normalSubspace (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
 
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma mem_normalSubspace_iff
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v : TangentSpace I (x : M)) :
     v ∈ normalSubspace (M := M) g x ↔
       ∀ w : TangentSpace hI.boundaryI x,
-        g.inner (x : M) v (boundaryInclusionMfderiv (M := M) x w) = 0 :=
+        g.inner (x : M) v (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) = 0 :=
   Iff.rfl
 
 omit [FiniteDimensional ℝ E] in
 lemma inner_normalSubspace_dincl
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     {v : TangentSpace I (x : M)} (hv : v ∈ normalSubspace (M := M) g x)
     (w : TangentSpace hI.boundaryI x) :
-    g.inner (x : M) v (boundaryInclusionMfderiv (M := M) x w) = 0 := hv w
+    g.inner (x : M) v (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) = 0 := hv w
 
 omit [FiniteDimensional ℝ E] in
 lemma inner_dincl_normalSubspace
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     {v : TangentSpace I (x : M)} (hv : v ∈ normalSubspace (M := M) g x)
     (w : TangentSpace hI.boundaryI x) :
-    g.inner (x : M) (boundaryInclusionMfderiv (M := M) x w) v = 0 := by
+    g.inner (x : M) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) v = 0 := by
   rw [g.symm (x : M) _ v]; exact hv w
 
-variable (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+variable (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
 
 def boundaryFunOfInward : TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ where
-  toFun w := g.inner (x : M) (inwardCoord (M := M) x) (boundaryInclusionMfderiv (M := M) x w)
+  toFun w := g.inner (x : M) (inwardCoord (M := M) x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w)
   map_add' u v := by
-    rw [ContinuousLinearMap.map_add (boundaryInclusionMfderiv (M := M) x) u v]
+    rw [ContinuousLinearMap.map_add (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x) u v]
     exact ContinuousLinearMap.map_add (g.inner (x : M) (inwardCoord (M := M) x)) _ _
   map_smul' c v := by
-    rw [ContinuousLinearMap.map_smul (boundaryInclusionMfderiv (M := M) x) c v]
+    rw [ContinuousLinearMap.map_smul (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x) c v]
     exact ContinuousLinearMap.map_smul (g.inner (x : M) (inwardCoord (M := M) x)) _ _
 
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma boundaryFunOfInward_apply (w : TangentSpace hI.boundaryI x) :
     boundaryFunOfInward (M := M) g x w =
-      g.inner (x : M) (inwardCoord (M := M) x) (boundaryInclusionMfderiv (M := M) x w) := rfl
+      g.inner (x : M) (inwardCoord (M := M) x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) := rfl
 
 def boundaryFlatLinear :
     TangentSpace hI.boundaryI x →ₗ[ℝ] (TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ) where
-  toFun u := (inducedMetricInner (M := M) g x u).toLinearMap
+  toFun u := (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x u).toLinearMap
   map_add' u v := by
     ext w
-    change inducedMetricInner (M := M) g x (u + v) w =
-      inducedMetricInner (M := M) g x u w + inducedMetricInner (M := M) g x v w
+    change DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (u + v) w =
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x u w + DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x v w
     rw [map_add, add_apply]
   map_smul' c v := by
     ext w
-    change inducedMetricInner (M := M) g x (c • v) w =
-      c • inducedMetricInner (M := M) g x v w
+    change DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (c • v) w =
+      c • DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x v w
     rw [map_smul, smul_apply]
 
 omit [FiniteDimensional ℝ E] in
 @[simp] private lemma boundaryFlatLinear_apply (u v : TangentSpace hI.boundaryI x) :
-    boundaryFlatLinear (M := M) g x u v = inducedMetricInner (M := M) g x u v := rfl
+    boundaryFlatLinear (M := M) g x u v = DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x u v := rfl
 
 omit [FiniteDimensional ℝ E] in
 lemma boundaryFlatLinear_injective :
@@ -214,15 +212,15 @@ lemma boundaryFlatLinear_injective :
   intro u v hpoint
   by_contra hne
   have huv_ne : u - v ≠ 0 := sub_ne_zero.mpr hne
-  have hpos : 0 < inducedMetricInner (M := M) g x (u - v) (u - v) :=
-    inducedMetricInner_pos (M := M) g x (u - v) huv_ne
+  have hpos : 0 < DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (u - v) (u - v) :=
+    DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner_pos (M := M) g x (u - v) huv_ne
   have hzero : ∀ z : TangentSpace hI.boundaryI x,
-      inducedMetricInner (M := M) g x (u - v) z = 0 := by
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (u - v) z = 0 := by
     intro z
     have h := congrArg (fun L : TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ => L z) hpoint
     simp only [boundaryFlatLinear_apply] at h
-    have hsub : inducedMetricInner (M := M) g x (u - v) z =
-        inducedMetricInner (M := M) g x u z - inducedMetricInner (M := M) g x v z := by
+    have hsub : DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (u - v) z =
+        DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x u z - DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x v z := by
       rw [map_sub, sub_apply]
     rw [hsub, sub_eq_zero]; exact h
   exact (lt_irrefl 0) (hzero (u - v) ▸ hpos)
@@ -241,11 +239,11 @@ def boundaryFlatMap :
     (boundaryFlatLinear_finrank_eq x)
 omit [FiniteDimensional ℝ E] in
 @[simp] private lemma boundaryFlatMap_apply (u v : TangentSpace hI.boundaryI x) :
-    boundaryFlatMap (M := M) g x u v = inducedMetricInner (M := M) g x u v := rfl
+    boundaryFlatMap (M := M) g x u v = DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x u v := rfl
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFlatMap_apply_symm
     (α : TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ) (w : TangentSpace hI.boundaryI x) :
-    inducedMetricInner (M := M) g x ((boundaryFlatMap (M := M) g x).symm α) w = α w := by
+    DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x ((boundaryFlatMap (M := M) g x).symm α) w = α w := by
   have h := (boundaryFlatMap (M := M) g x).apply_symm_apply α
   have hh : boundaryFlatMap (M := M) g x ((boundaryFlatMap (M := M) g x).symm α) w = α w :=
     congrArg (fun L : TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ => L w) h
@@ -256,19 +254,19 @@ def boundaryComponentOfInward : TangentSpace hI.boundaryI x :=
   (boundaryFlatMap (M := M) g x).symm (boundaryFunOfInward (M := M) g x)
 omit [FiniteDimensional ℝ E] in
 lemma inducedMetricInner_boundaryComponentOfInward (w : TangentSpace hI.boundaryI x) :
-    inducedMetricInner (M := M) g x (boundaryComponentOfInward (M := M) g x) w =
-      g.inner (x : M) (inwardCoord (M := M) x) (boundaryInclusionMfderiv (M := M) x w) := by
+    DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (boundaryComponentOfInward (M := M) g x) w =
+      g.inner (x : M) (inwardCoord (M := M) x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) := by
   unfold boundaryComponentOfInward
   have := boundaryFlatMap_apply_symm (M := M) g x (boundaryFunOfInward (M := M) g x) w
   rw [this]
   rfl
 
 def inwardTangentialPart : TangentSpace I (x : M) :=
-  boundaryInclusionMfderiv (M := M) x (boundaryComponentOfInward (M := M) g x)
+  DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x (boundaryComponentOfInward (M := M) g x)
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma inwardTangentialPart_def :
     inwardTangentialPart (M := M) g x =
-      boundaryInclusionMfderiv (M := M) x (boundaryComponentOfInward (M := M) g x) := rfl
+      DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x (boundaryComponentOfInward (M := M) g x) := rfl
 
 def outwardDir : TangentSpace I (x : M) :=
   inwardTangentialPart (M := M) g x - inwardCoord (M := M) x
@@ -283,15 +281,15 @@ theorem outwardDir_mem_normalSubspace :
   rw [outwardDir_def]
   have hsub : g.inner (x : M)
         (inwardTangentialPart (M := M) g x - inwardCoord (M := M) x)
-        (boundaryInclusionMfderiv (M := M) x w) =
-      g.inner (x : M) (inwardTangentialPart (M := M) g x) (boundaryInclusionMfderiv (M := M) x w) -
-      g.inner (x : M) (inwardCoord (M := M) x) (boundaryInclusionMfderiv (M := M) x w) := by
+        (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) =
+      g.inner (x : M) (inwardTangentialPart (M := M) g x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) -
+      g.inner (x : M) (inwardCoord (M := M) x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) := by
     rw [map_sub, sub_apply]
   rw [hsub]
   have h1 : g.inner (x : M) (inwardTangentialPart (M := M) g x)
-    (boundaryInclusionMfderiv (M := M) x w) =
-      inducedMetricInner (M := M) g x (boundaryComponentOfInward (M := M) g x) w := by
-    rw [inducedMetricInner_apply, inwardTangentialPart_def]
+    (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) =
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (boundaryComponentOfInward (M := M) g x) w := by
+    rw [DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner_apply, inwardTangentialPart_def]
   rw [h1]
   rw [inducedMetricInner_boundaryComponentOfInward (M := M) g x w]
   ring
@@ -300,17 +298,17 @@ theorem det_gram_inwardCoord_boundaryChartBasis :
     (Matrix.of fun i j : Fin (Module.finrank Real hI.boundaryE + 1) =>
       g.inner (x : M)
         (Fin.cons (α := fun _ => TangentSpace I (x : M)) (inwardCoord (M := M) x)
-          (fun k => boundaryInclusionMfderiv x (boundaryChartBasisVecFiber x k x)) i)
+          (fun k => DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x (DifferentialGeometry.Geometry.Boundary.Metric.boundaryChartBasisVecFiber x k x)) i)
         (Fin.cons (α := fun _ => TangentSpace I (x : M)) (inwardCoord (M := M) x)
-          (fun k => boundaryInclusionMfderiv x (boundaryChartBasisVecFiber x k x)) j)).det =
+          (fun k => DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x (DifferentialGeometry.Geometry.Boundary.Metric.boundaryChartBasisVecFiber x k x)) j)).det =
       g.inner (x : M) (outwardDir (M := M) g x) (outwardDir (M := M) g x) *
-        (boundaryGramMatrix g x x).det := by
-  let b := boundaryChartBasisFamily (M := M) x
+        (DifferentialGeometry.Geometry.Boundary.Metric.boundaryGramMatrix g x x).det := by
+  let b := DifferentialGeometry.Geometry.Boundary.Metric.boundaryChartBasisFamily (M := M) x
     (mem_baseSet_trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) x)
   let c : Fin (Module.finrank Real hI.boundaryE) → Real :=
     fun i => b.repr (boundaryComponentOfInward (M := M) g x) i
   let v : Fin (Module.finrank Real hI.boundaryE) → TangentSpace I (x : M) :=
-    fun i => boundaryInclusionMfderiv x (boundaryChartBasisVecFiber x i x)
+    fun i => DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x (DifferentialGeometry.Geometry.Boundary.Metric.boundaryChartBasisVecFiber x i x)
   have hsum : (∑ i, c i • v i) = inwardTangentialPart (M := M) g x := by
     rw [inwardTangentialPart_def, ← b.sum_repr (boundaryComponentOfInward (M := M) g x), map_sum]
     apply Finset.sum_congr rfl
@@ -323,13 +321,13 @@ theorem det_gram_inwardCoord_boundaryChartBasis :
     (inwardCoord (M := M) x) v c (by
       intro i
       rw [hw]
-      exact outwardDir_mem_normalSubspace g x (boundaryChartBasisVecFiber x i x))
+      exact outwardDir_mem_normalSubspace g x (DifferentialGeometry.Geometry.Boundary.Metric.boundaryChartBasisVecFiber x i x))
   rw [hw] at h
   have hgram : (Matrix.of fun i j => (g.inner (x : M)).toBilinForm (v i) (v j)) =
-      boundaryGramMatrix g x x := by
+      DifferentialGeometry.Geometry.Boundary.Metric.boundaryGramMatrix g x x := by
     ext i j
-    exact (inducedMetricInner_apply g x (boundaryChartBasisVecFiber x i x)
-      (boundaryChartBasisVecFiber x j x)).symm
+    exact (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner_apply g x (DifferentialGeometry.Geometry.Boundary.Metric.boundaryChartBasisVecFiber x i x)
+      (DifferentialGeometry.Geometry.Boundary.Metric.boundaryChartBasisVecFiber x j x)).symm
   rw [hgram] at h
   exact h
 
@@ -369,11 +367,11 @@ lemma g_inner_outwardDir_outwardDir :
   rw [g_inner_outwardDir_inwardCoord (M := M) g x]
   ring
 
-def InwardCoordTransverse (x : BoundaryManifold I M) : Prop :=
-  inwardCoord (M := M) x ∉ LinearMap.range (boundaryInclusionMfderiv (M := M) x).toLinearMap
+def InwardCoordTransverse (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : Prop :=
+  inwardCoord (M := M) x ∉ LinearMap.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x).toLinearMap
 omit [FiniteDimensional ℝ E] in
 theorem InwardCoordTransverse_of_HasSmoothBoundary
-    (x : BoundaryManifold I M) :
+    (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     InwardCoordTransverse (M := M) x := by
   by_cases hN : Nonempty hI.boundaryH
   · have := hN
@@ -383,10 +381,10 @@ theorem InwardCoordTransverse_of_HasSmoothBoundary
     change hI.inwardCoordE ∈ Set.range
       (fderiv ℝ ((I : H → E) ∘ hI.inclH ∘ hI.boundaryI.symm)
         (extChartAt hI.boundaryI x x))
-    rw [← boundaryInclusionMfderiv_model_eq_fderiv (I := I) (M := M) x]
+    rw [← DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv_model_eq_fderiv (I := I) (M := M) x]
     refine ⟨tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x w, ?_⟩
     change tangentSpaceModelContinuousLinearEquiv (I := I) (x : M)
-        (boundaryInclusionMfderiv (M := M) x
+        (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x
           ((tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x).symm
             (tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x w))) =
       hI.inwardCoordE
@@ -394,8 +392,8 @@ theorem InwardCoordTransverse_of_HasSmoothBoundary
     exact (congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) (x : M)) hw).trans
       (inwardCoord_eq (M := M) x)
   · have : IsEmpty hI.boundaryH := not_nonempty_iff.mp hN
-    have : IsEmpty (BoundaryManifold I M) :=
-      BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
+    have : IsEmpty (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :=
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
     exact (IsEmpty.false x).elim
 omit [FiniteDimensional ℝ E] in
 theorem outwardDir_ne_zero :
@@ -449,11 +447,11 @@ theorem outwardNormal_mem_normalSubspace :
     (outwardDir_mem_normalSubspace (M := M) g x)
 omit [FiniteDimensional ℝ E] in
 theorem outwardNormal_orthogonal_to_boundary (w : TangentSpace hI.boundaryI x) :
-    g.inner (x : M) (outwardNormal (M := M) g x) (boundaryInclusionMfderiv (M := M) x w) = 0 :=
+    g.inner (x : M) (outwardNormal (M := M) g x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) = 0 :=
   (outwardNormal_mem_normalSubspace (M := M) g x) w
 omit [FiniteDimensional ℝ E] in
 theorem inner_dincl_outwardNormal (w : TangentSpace hI.boundaryI x) :
-    g.inner (x : M) (boundaryInclusionMfderiv (M := M) x w) (outwardNormal (M := M) g x) = 0 := by
+    g.inner (x : M) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) (outwardNormal (M := M) g x) = 0 := by
   rw [g.symm (x : M) _ (outwardNormal (M := M) g x)]
   exact outwardNormal_orthogonal_to_boundary (M := M) g x w
 omit [FiniteDimensional ℝ E] in
@@ -508,49 +506,49 @@ theorem outwardNormal_inner_inwardCoord_neg :
   exact neg_neg_of_pos (Real.sqrt_pos.mpr (g_inner_outwardDir_pos g x))
 
 def boundaryFunOfInwardAt (g : SmoothRiemannianMetric I M)
-    (α₀ x : BoundaryManifold I M) : TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ where
-  toFun w := g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (boundaryInclusionMfderiv (M := M) x w)
+    (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ where
+  toFun w := g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w)
   map_add' u v := by
-    rw [ContinuousLinearMap.map_add (boundaryInclusionMfderiv (M := M) x) u v]
+    rw [ContinuousLinearMap.map_add (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x) u v]
     exact ContinuousLinearMap.map_add
       (g.inner (x : M) (inwardCoordAt (M := M) α₀ x)) _ _
   map_smul' c v := by
-    rw [ContinuousLinearMap.map_smul (boundaryInclusionMfderiv (M := M) x) c v]
+    rw [ContinuousLinearMap.map_smul (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x) c v]
     exact ContinuousLinearMap.map_smul
       (g.inner (x : M) (inwardCoordAt (M := M) α₀ x)) _ _
 
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma boundaryFunOfInwardAt_apply
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (w : TangentSpace hI.boundaryI x) :
     boundaryFunOfInwardAt (M := M) g α₀ x w =
-      g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (boundaryInclusionMfderiv (M := M) x w) := rfl
+      g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) := rfl
 
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma boundaryFunOfInwardAt_self
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     boundaryFunOfInwardAt (M := M) g x x = boundaryFunOfInward (M := M) g x := by
   ext w
   simp [boundaryFunOfInwardAt_apply, boundaryFunOfInward_apply,
     inwardCoordAt_self]
 
 def boundaryComponentOfInwardAt
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     TangentSpace hI.boundaryI x :=
   (boundaryFlatMap (M := M) g x).symm (boundaryFunOfInwardAt (M := M) g α₀ x)
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma boundaryComponentOfInwardAt_self
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     boundaryComponentOfInwardAt (M := M) g x x =
       boundaryComponentOfInward (M := M) g x := by
   unfold boundaryComponentOfInwardAt boundaryComponentOfInward
   rw [boundaryFunOfInwardAt_self]
 omit [FiniteDimensional ℝ E] in
 lemma inducedMetricInner_boundaryComponentOfInwardAt
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (w : TangentSpace hI.boundaryI x) :
-    inducedMetricInner (M := M) g x (boundaryComponentOfInwardAt (M := M) g α₀ x) w =
-      g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (boundaryInclusionMfderiv (M := M) x w) := by
+    DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (boundaryComponentOfInwardAt (M := M) g α₀ x) w =
+      g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) := by
   unfold boundaryComponentOfInwardAt
   have := boundaryFlatMap_apply_symm (M := M) g x
     (boundaryFunOfInwardAt (M := M) g α₀ x) w
@@ -558,60 +556,60 @@ lemma inducedMetricInner_boundaryComponentOfInwardAt
   rfl
 
 def inwardTangentialPartAt
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     TangentSpace I (x : M) :=
-  boundaryInclusionMfderiv (M := M) x (boundaryComponentOfInwardAt (M := M) g α₀ x)
+  DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x (boundaryComponentOfInwardAt (M := M) g α₀ x)
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma inwardTangentialPartAt_def
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     inwardTangentialPartAt (M := M) g α₀ x =
-      boundaryInclusionMfderiv (M := M) x (boundaryComponentOfInwardAt (M := M) g α₀ x) := rfl
+      DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x (boundaryComponentOfInwardAt (M := M) g α₀ x) := rfl
 omit [FiniteDimensional ℝ E] in
 lemma inwardTangentialPartAt_self
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     inwardTangentialPartAt (M := M) g x x = inwardTangentialPart (M := M) g x := by
   unfold inwardTangentialPartAt inwardTangentialPart
   rw [boundaryComponentOfInwardAt_self]
 
 def outwardDirAt
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     TangentSpace I (x : M) :=
   inwardTangentialPartAt (M := M) g α₀ x - inwardCoordAt (M := M) α₀ x
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma outwardDirAt_def
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     outwardDirAt (M := M) g α₀ x =
       inwardTangentialPartAt (M := M) g α₀ x - inwardCoordAt (M := M) α₀ x := rfl
 omit [FiniteDimensional ℝ E] in
 lemma outwardDirAt_self
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     outwardDirAt (M := M) g x x = outwardDir (M := M) g x := by
   unfold outwardDirAt outwardDir
   rw [inwardTangentialPartAt_self, inwardCoordAt_self]
 omit [FiniteDimensional ℝ E] in
 theorem outwardDirAt_mem_normalSubspace
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     outwardDirAt (M := M) g α₀ x ∈ normalSubspace (M := M) g x := by
   intro w
   rw [outwardDirAt_def]
   have hsub : g.inner (x : M)
         (inwardTangentialPartAt (M := M) g α₀ x - inwardCoordAt (M := M) α₀ x)
-        (boundaryInclusionMfderiv (M := M) x w) =
+        (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) =
       g.inner (x : M) (inwardTangentialPartAt (M := M) g α₀ x)
-        (boundaryInclusionMfderiv (M := M) x w) -
-      g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (boundaryInclusionMfderiv (M := M) x w) := by
+        (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) -
+      g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) := by
     rw [map_sub, sub_apply]
   rw [hsub]
   have h1 : g.inner (x : M) (inwardTangentialPartAt (M := M) g α₀ x)
-    (boundaryInclusionMfderiv (M := M) x w) =
-      inducedMetricInner (M := M) g x (boundaryComponentOfInwardAt (M := M) g α₀ x) w := by
-    rw [inducedMetricInner_apply, inwardTangentialPartAt_def]
+    (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) =
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x (boundaryComponentOfInwardAt (M := M) g α₀ x) w := by
+    rw [DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner_apply, inwardTangentialPartAt_def]
   rw [h1]
   rw [inducedMetricInner_boundaryComponentOfInwardAt (M := M) g α₀ x w]
   ring
 omit [FiniteDimensional ℝ E] in
 lemma g_inner_outwardDirAt_inwardCoordAt
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     g.inner (x : M) (outwardDirAt (M := M) g α₀ x) (inwardCoordAt (M := M) α₀ x) =
       g.inner (x : M) (inwardTangentialPartAt (M := M) g α₀ x)
         (inwardCoordAt (M := M) α₀ x) -
@@ -619,7 +617,7 @@ lemma g_inner_outwardDirAt_inwardCoordAt
   rw [outwardDirAt_def, map_sub, sub_apply]
 omit [FiniteDimensional ℝ E] in
 lemma g_inner_outwardDirAt_outwardDirAt
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     g.inner (x : M) (outwardDirAt (M := M) g α₀ x) (outwardDirAt (M := M) g α₀ x) =
       g.inner (x : M) (inwardCoordAt (M := M) α₀ x) (inwardCoordAt (M := M) α₀ x) -
       g.inner (x : M) (inwardTangentialPartAt (M := M) g α₀ x)
@@ -647,7 +645,7 @@ lemma g_inner_outwardDirAt_outwardDirAt
   ring
 
 def outwardNormalAt
-    (g : SmoothRiemannianMetric I M) (α₀ x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α₀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     TangentSpace I (x : M) :=
   open scoped Classical in
   if _h :
@@ -658,17 +656,17 @@ def outwardNormalAt
   else 0
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma outwardNormalAt_self
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     outwardNormalAt (M := M) g x x = outwardNormal (M := M) g x := by
   unfold outwardNormalAt outwardNormal
   rw [outwardDirAt_self]
 
 omit [FiniteDimensional ℝ E] in
 theorem outwardNormalAt_inner_eq_neg_sqrt_mul_of_sub_mem_range
-    (g : SmoothRiemannianMetric I M) (alpha x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (alpha x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v : TangentSpace I (x : M)) (c : Real)
     (hv : v - c • inwardCoordAt (M := M) alpha x ∈
-      LinearMap.range (boundaryInclusionMfderiv (M := M) x).toLinearMap) :
+      LinearMap.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x).toLinearMap) :
     g.inner (x : M) (outwardNormalAt (M := M) g alpha x) v =
       -Real.sqrt (g.inner (x : M) (outwardDirAt (M := M) g alpha x)
         (outwardDirAt (M := M) g alpha x)) * c := by
@@ -682,7 +680,7 @@ theorem outwardNormalAt_inner_eq_neg_sqrt_mul_of_sub_mem_range
     rw [g_inner_outwardDirAt_inwardCoordAt, g_inner_outwardDirAt_outwardDirAt]
     ring
   obtain ⟨w, hw⟩ := hv
-  change boundaryInclusionMfderiv x w = v - c • inwardCoordAt alpha x at hw
+  change DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w = v - c • inwardCoordAt alpha x at hw
   have hzero := outwardDirAt_mem_normalSubspace g alpha x w
   rw [hw, map_sub, map_smul, smul_eq_mul, hnormal] at hzero
   have hinner : g.inner (x : M) (outwardDirAt (M := M) g alpha x) v = -q * c := by
@@ -702,7 +700,7 @@ omit [FiniteDimensional ℝ E] in
 theorem outwardNormal_inner_eq_neg_sqrt_mul_of_sub_mem_range
     (v : TangentSpace I (x : M)) (c : ℝ)
     (hv : v - c • inwardCoord (M := M) x ∈
-      LinearMap.range (boundaryInclusionMfderiv (M := M) x).toLinearMap) :
+      LinearMap.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x).toLinearMap) :
     g.inner (x : M) (outwardNormal (M := M) g x) v =
       -Real.sqrt (g.inner (x : M) (outwardDir (M := M) g x) (outwardDir (M := M) g x)) * c := by
   simpa only [outwardNormalAt_self, outwardDirAt_self] using
@@ -717,63 +715,63 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 private lemma infty_le_top_add' : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by
   have h_eq : (∞ : WithTop ℕ∞) + 1 = (∞ : WithTop ℕ∞) := by
     rfl
   rw [h_eq]
 
-private noncomputable def dinclITC (x₀ : BoundaryManifold I M)
-    (b : BoundaryManifold I M) (v : hI.boundaryE) : E :=
-  inTangentCoordinates hI.boundaryI I id (boundaryInclusion I M)
-    (mfderiv hI.boundaryI I (boundaryInclusion I M)) x₀ b v
+private noncomputable def dinclITC (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+    (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (v : hI.boundaryE) : E :=
+  inTangentCoordinates hI.boundaryI I id (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+    (mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) x₀ b v
 
 omit [FiniteDimensional ℝ E] in
 private lemma dinclITC_apply_contMDiffAt
-    {s : BoundaryManifold I M → hI.boundaryE} {x₀ : BoundaryManifold I M}
+    {s : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M → hI.boundaryE} {x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hs : ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE) ∞ s x₀) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
-      (fun b : BoundaryManifold I M => dinclITC (M := M) x₀ b (s b)) x₀ := by
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M => dinclITC (M := M) x₀ b (s b)) x₀ := by
   unfold dinclITC
-  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (boundaryInclusion I M) x₀ :=
-    boundaryInclusion_contMDiff.contMDiffAt
+  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) x₀ :=
+    DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff.contMDiffAt
   have h_f_uncurry : ContMDiffAt (hI.boundaryI.prod hI.boundaryI) I ∞
-      (Function.uncurry (fun (_ : BoundaryManifold I M) (b' : BoundaryManifold I M) =>
-        boundaryInclusion I M b'))
+      (Function.uncurry (fun (_ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (b' : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) =>
+        DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M b'))
       (x₀, x₀) := by
     have h_snd : ContMDiffAt (hI.boundaryI.prod hI.boundaryI) hI.boundaryI ∞
-        (Prod.snd : BoundaryManifold I M × BoundaryManifold I M → BoundaryManifold I M)
+        (Prod.snd : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M × DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
         (x₀, x₀) := contMDiffAt_snd
     exact h_inclusion_at.comp (x₀, x₀) h_snd
   have h_g_at : ContMDiffAt hI.boundaryI hI.boundaryI ∞
-      (id : BoundaryManifold I M → BoundaryManifold I M) x₀ := contMDiffAt_id
+      (id : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) x₀ := contMDiffAt_id
   have h_g₁_at : ContMDiffAt hI.boundaryI hI.boundaryI ∞
-      (id : BoundaryManifold I M → BoundaryManifold I M) x₀ := contMDiffAt_id
+      (id : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) x₀ := contMDiffAt_id
   exact ContMDiffAt.mfderiv_apply
-    (f := fun (_ : BoundaryManifold I M) (b : BoundaryManifold I M) => boundaryInclusion I M b)
+    (f := fun (_ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) => DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M b)
     (g := id) (g₁ := id) (g₂ := s)
     h_f_uncurry h_g_at h_g₁_at hs infty_le_top_add'
 
 omit [FiniteDimensional ℝ E] in
 private lemma dinclITC_apply
-    (x₀ : BoundaryManifold I M) {b : BoundaryManifold I M}
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) {b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hb_amb : (b : M) ∈ (chartAt H (x₀ : M)).source)
     (hb_bdy : b ∈ (chartAt hI.boundaryH x₀).source) (v : hI.boundaryE) :
     dinclITC (M := M) x₀ b v =
       (trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ
-        (b : M) (boundaryInclusionMfderiv (M := M) b
+        (b : M) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b
           (((trivializationAt hI.boundaryE
               (TangentSpace hI.boundaryI) x₀).symmL ℝ b) v)) := by
   unfold dinclITC
   have h_inT := inTangentCoordinates_eq_mfderiv_comp
     (I := hI.boundaryI) (I' := I) (𝕜 := ℝ)
-    (f := id) (g := boundaryInclusion I M)
-    (ϕ := mfderiv hI.boundaryI I (boundaryInclusion I M)) (x₀ := x₀) (x := b)
+    (f := id) (g := DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+    (ϕ := mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) (x₀ := x₀) (x := b)
     (hx := hb_bdy) (hy := hb_amb)
   rw [h_inT]
   have h_first : mfderiv I 𝓘(ℝ, E)
-      (extChartAt I (boundaryInclusion I M x₀)) (boundaryInclusion I M b)
+      (extChartAt I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M x₀)) (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M b)
       = (trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M) :=
     (TangentBundle.continuousLinearMapAt_trivializationAt (𝕜 := ℝ) (I := I) hb_amb).symm
   have h_third :
@@ -781,13 +779,13 @@ private lemma dinclITC_apply
         (Set.range hI.boundaryI) (extChartAt hI.boundaryI x₀ b)
       = (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) x₀).symmL ℝ b :=
     (TangentBundle.symmL_trivializationAt hb_bdy).symm
-  change ((mfderiv I 𝓘(ℝ, E) (extChartAt I (boundaryInclusion I M x₀))
-          (boundaryInclusion I M b)).comp
-        ((mfderiv hI.boundaryI I (boundaryInclusion I M) b).comp
+  change ((mfderiv I 𝓘(ℝ, E) (extChartAt I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M x₀))
+          (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M b)).comp
+        ((mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) b).comp
           (mfderivWithin 𝓘(ℝ, hI.boundaryE) hI.boundaryI (extChartAt hI.boundaryI x₀).symm
             (Set.range hI.boundaryI) (extChartAt hI.boundaryI x₀ b)))) v =
       ((trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M))
-        ((boundaryInclusionMfderiv (M := M) b) (((trivializationAt hI.boundaryE
+        ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b) (((trivializationAt hI.boundaryE
               (TangentSpace hI.boundaryI) x₀).symmL ℝ b) v))
   rw [h_first, h_third]
   rfl
@@ -795,16 +793,16 @@ private lemma dinclITC_apply
 variable (g : SmoothRiemannianMetric I M)
 
 private noncomputable def boundaryFlatCharted
-    (x₀ : BoundaryManifold I M) (b : BoundaryManifold I M) :
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ :=
   ((trivializationAt (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ)
-      (fun y : BoundaryManifold I M =>
+      (fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TangentSpace hI.boundaryI y →L[ℝ] TangentSpace hI.boundaryI y →L[ℝ] ℝ) x₀)
-    ⟨b, inducedMetricInner g b⟩).2
+    ⟨b, DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner g b⟩).2
 
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFlatCharted_contMDiffAt
-    (x₀ : BoundaryManifold I M) :
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) ∞
       (boundaryFlatCharted (M := M) g x₀) x₀ := by
   let : NormedAddCommGroup (hI.boundaryE →L[ℝ] ℝ) :=
@@ -815,48 +813,48 @@ private lemma boundaryFlatCharted_contMDiffAt
     ContinuousLinearMap.toNormedAddCommGroup
   let : NormedSpace ℝ (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) :=
     ContinuousLinearMap.toNormedSpace
-  let (x : BoundaryManifold I M) : ContinuousAdd (TangentSpace hI.boundaryI x →L[ℝ] ℝ) :=
+  let (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : ContinuousAdd (TangentSpace hI.boundaryI x →L[ℝ] ℝ) :=
     (ContinuousLinearMap.isTopologicalAddGroup (𝕜₁ := ℝ) (𝕜₂ := ℝ)).toContinuousAdd
-  have h_section := inducedMetricInner_contMDiff (g := g)
+  have h_section := DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner_contMDiff (g := g)
   have h_x₀ : x₀ ∈ (trivializationAt (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ)
-      (fun y : BoundaryManifold I M =>
+      (fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TangentSpace hI.boundaryI y →L[ℝ] TangentSpace hI.boundaryI y →L[ℝ] ℝ) x₀).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x₀
   exact ((trivializationAt (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ)
-      (fun y : BoundaryManifold I M =>
+      (fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TangentSpace hI.boundaryI y →L[ℝ] TangentSpace hI.boundaryI y →L[ℝ] ℝ) x₀).contMDiffAt_section_iff h_x₀).mp
     h_section.contMDiffAt
 
 private noncomputable def boundaryFunOfInwardCLM
-    (b : BoundaryManifold I M) : TangentSpace hI.boundaryI b →L[ℝ] ℝ :=
-  (g.inner (b : M) (inwardCoord (M := M) b)).comp (boundaryInclusionMfderiv (M := M) b)
+    (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : TangentSpace hI.boundaryI b →L[ℝ] ℝ :=
+  (g.inner (b : M) (inwardCoord (M := M) b)).comp (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b)
 
 omit [FiniteDimensional ℝ E] in
 @[simp] private lemma boundaryFunOfInwardCLM_apply
-    (b : BoundaryManifold I M) (w : TangentSpace hI.boundaryI b) :
+    (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (w : TangentSpace hI.boundaryI b) :
     boundaryFunOfInwardCLM (M := M) g b w =
-      g.inner (b : M) (inwardCoord (M := M) b) (boundaryInclusionMfderiv (M := M) b w) := rfl
+      g.inner (b : M) (inwardCoord (M := M) b) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b w) := rfl
 
 omit [FiniteDimensional ℝ E] in
 private lemma inducedMetricInner_isInvertible
-    (b : BoundaryManifold I M) :
-    (inducedMetricInner (M := M) g b).IsInvertible := by
-  have h_inj : Function.Injective (inducedMetricInner (M := M) g b) := by
+    (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
+    (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b).IsInvertible := by
+  have h_inj : Function.Injective (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b) := by
     intro u v huv
     by_contra hne
     have huv_ne : u - v ≠ 0 := sub_ne_zero.mpr hne
-    have hpos : 0 < inducedMetricInner (M := M) g b (u - v) (u - v) :=
-      inducedMetricInner_pos (M := M) g b (u - v) huv_ne
-    have hzero : inducedMetricInner (M := M) g b (u - v) (u - v) = 0 := by
-      have h1 : inducedMetricInner (M := M) g b (u - v) =
-          inducedMetricInner (M := M) g b u - inducedMetricInner (M := M) g b v :=
+    have hpos : 0 < DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b (u - v) (u - v) :=
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner_pos (M := M) g b (u - v) huv_ne
+    have hzero : DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b (u - v) (u - v) = 0 := by
+      have h1 : DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b (u - v) =
+          DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b u - DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b v :=
         ContinuousLinearMap.map_sub _ _ _
       rw [h1, huv, sub_self]
       simp
     rw [hzero] at hpos
     exact lt_irrefl 0 hpos
   let L : TangentSpace hI.boundaryI b →ₗ[ℝ]
-      (TangentSpace hI.boundaryI b →L[ℝ] ℝ) := (inducedMetricInner g b).toLinearMap
+      (TangentSpace hI.boundaryI b →L[ℝ] ℝ) := (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner g b).toLinearMap
   have hL_inj : Function.Injective L := h_inj
   have hfinrank : Module.finrank ℝ (TangentSpace hI.boundaryI b) =
       Module.finrank ℝ (TangentSpace hI.boundaryI b →L[ℝ] ℝ) := by
@@ -873,31 +871,31 @@ private lemma inducedMetricInner_isInvertible
       (TangentSpace hI.boundaryI b →L[ℝ] ℝ) := L_equiv.toContinuousLinearEquiv
   have h_eq : (L_cle : TangentSpace hI.boundaryI b →L[ℝ]
       (TangentSpace hI.boundaryI b →L[ℝ] ℝ)) =
-      inducedMetricInner (M := M) g b := by
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b := by
     ext u
     rfl
   exact ⟨L_cle, h_eq⟩
 
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFlatCharted_basepoint
-    (x₀ : BoundaryManifold I M) :
-    boundaryFlatCharted (M := M) g x₀ x₀ = inducedMetricInner (M := M) g x₀ := by
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
+    boundaryFlatCharted (M := M) g x₀ x₀ = DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x₀ := by
   refine ContinuousLinearMap.ext fun u => ContinuousLinearMap.ext fun v => ?_
   have hb_bdy : x₀ ∈ (trivializationAt hI.boundaryE
       (TangentSpace hI.boundaryI) x₀).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x₀
   change ((trivializationAt (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ)
-          (fun y : BoundaryManifold I M =>
+          (fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
             TangentSpace hI.boundaryI y →L[ℝ]
             TangentSpace hI.boundaryI y →L[ℝ] ℝ) x₀)
-        ⟨x₀, inducedMetricInner (M := M) g x₀⟩).2 u v =
-      ((inducedMetricInner (M := M) g x₀) u) v
+        ⟨x₀, DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x₀⟩).2 u v =
+      ((DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g x₀) u) v
   rw [hom_trivializationAt_apply]
   rw [inCoordinates_apply_eq₂ (𝕜 := ℝ) hb_bdy hb_bdy (Set.mem_univ _)]
-  change (trivializationAt ℝ (Bundle.Trivial (BoundaryManifold I M) ℝ) x₀).linearMapAt ℝ x₀ _ = _
-  change (Bundle.Trivial.trivialization (BoundaryManifold I M) ℝ).linearMapAt ℝ x₀ _ = _
+  change (trivializationAt ℝ (Bundle.Trivial (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) ℝ) x₀).linearMapAt ℝ x₀ _ = _
+  change (Bundle.Trivial.trivialization (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) ℝ).linearMapAt ℝ x₀ _ = _
   rw [Bundle.Trivial.linearMapAt_trivialization (𝕜 := ℝ)
-    (B := BoundaryManifold I M) (F := ℝ) x₀]
+    (B := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (F := ℝ) x₀]
   have h_symmL_id : ∀ w : hI.boundaryE,
       ((trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) x₀).symmL ℝ x₀) w = w := by
     intro w
@@ -925,12 +923,12 @@ private lemma boundaryFlatCharted_basepoint
   rfl
 
 private noncomputable def boundaryFlatChartedInv
-    (x₀ : BoundaryManifold I M) (b : BoundaryManifold I M) :
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     (hI.boundaryE →L[ℝ] ℝ) →L[ℝ] hI.boundaryE :=
   ContinuousLinearMap.inverse (boundaryFlatCharted (M := M) g x₀ b)
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFlatChartedInv_contMDiffAt
-    (x₀ : BoundaryManifold I M) :
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ, (hI.boundaryE →L[ℝ] ℝ) →L[ℝ] hI.boundaryE) ∞
       (boundaryFlatChartedInv (M := M) g x₀) x₀ := by
   have h_flat : ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) ∞
@@ -946,24 +944,24 @@ private lemma boundaryFlatChartedInv_contMDiffAt
   exact h_inverse_smooth.contMDiffAt.comp x₀ h_flat
 
 private noncomputable def boundaryFunOfInwardCharted
-    (x₀ : BoundaryManifold I M) (b : BoundaryManifold I M) :
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     hI.boundaryE →L[ℝ] ℝ :=
   (boundaryFunOfInwardCLM (M := M) g b).comp
     ((trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) x₀).symmL ℝ b)
 
 omit [FiniteDimensional ℝ E] in
 @[simp] private lemma boundaryFunOfInwardCharted_apply
-    (x₀ : BoundaryManifold I M) (b : BoundaryManifold I M)
+    (x₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (w : hI.boundaryE) :
     boundaryFunOfInwardCharted (M := M) g x₀ b w =
       g.inner (b : M) (inwardCoord (M := M) b)
-        (boundaryInclusionMfderiv (M := M) b
+        (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b
           (((trivializationAt hI.boundaryE
               (TangentSpace hI.boundaryI) x₀).symmL ℝ b) w)) := rfl
 
 omit [FiniteDimensional ℝ E] in
 private lemma inwardCoordAt_section_contMDiffOn
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M =>
         TotalSpace.mk' E y
@@ -986,9 +984,9 @@ private lemma inwardCoordAt_section_contMDiffOn
 
 omit [FiniteDimensional ℝ E] in
 private lemma inwardCoordAt_section_contMDiffAt
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TotalSpace.mk' E (b : M) (inwardCoordAt (M := M) α₀ b)) α₀ := by
   have hα_in : (α₀ : M) ∈ (trivializationAt E (TangentSpace I) (α₀ : M)).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)
@@ -1001,13 +999,13 @@ private lemma inwardCoordAt_section_contMDiffAt
           ((trivializationAt E (TangentSpace I) (α₀ : M)).symm y hI.inwardCoordE))
       (α₀ : M) :=
     (inwardCoordAt_section_contMDiffOn (M := M) α₀).contMDiffAt h_section_open
-  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (boundaryInclusion I M) α₀ :=
-    boundaryInclusion_contMDiff.contMDiffAt
+  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) α₀ :=
+    DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff.contMDiffAt
   exact h_section_at.comp α₀ h_inclusion_at
 
 omit [FiniteDimensional ℝ E] in
 private lemma chart_triv_second_inwardCoordAt
-    (α₀ : BoundaryManifold I M) {b : BoundaryManifold I M}
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) {b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hb : (b : M) ∈ (trivializationAt E (TangentSpace I) (α₀ : M)).baseSet) :
     ((trivializationAt E (TangentSpace I) (α₀ : M))
         ⟨(b : M), inwardCoordAt (M := M) α₀ b⟩).2 = hI.inwardCoordE := by
@@ -1017,39 +1015,39 @@ private lemma chart_triv_second_inwardCoordAt
   exact congrArg Prod.snd h
 
 private noncomputable def metricPullback
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     TangentSpace I (x : M) →ₗ[ℝ]
       (TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ) where
   toFun v :=
-    { toFun := fun w => g.inner (x : M) v (boundaryInclusionMfderiv (M := M) x w)
+    { toFun := fun w => g.inner (x : M) v (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w)
       map_add' := fun u v' => by
-        rw [ContinuousLinearMap.map_add (boundaryInclusionMfderiv (M := M) x) u v']
+        rw [ContinuousLinearMap.map_add (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x) u v']
         exact ContinuousLinearMap.map_add (g.inner (x : M) v) _ _
       map_smul' := fun c v' => by
-        rw [ContinuousLinearMap.map_smul (boundaryInclusionMfderiv (M := M) x) c v']
+        rw [ContinuousLinearMap.map_smul (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x) c v']
         exact ContinuousLinearMap.map_smul (g.inner (x : M) v) _ _ }
   map_add' v₁ v₂ := by
     ext w
-    change g.inner (x : M) (v₁ + v₂) (boundaryInclusionMfderiv (M := M) x w) =
-      g.inner (x : M) v₁ (boundaryInclusionMfderiv (M := M) x w) +
-      g.inner (x : M) v₂ (boundaryInclusionMfderiv (M := M) x w)
+    change g.inner (x : M) (v₁ + v₂) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) =
+      g.inner (x : M) v₁ (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) +
+      g.inner (x : M) v₂ (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w)
     rw [map_add, add_apply]
   map_smul' c v := by
     ext w
-    change g.inner (x : M) (c • v) (boundaryInclusionMfderiv (M := M) x w) =
-      c • g.inner (x : M) v (boundaryInclusionMfderiv (M := M) x w)
+    change g.inner (x : M) (c • v) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) =
+      c • g.inner (x : M) v (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w)
     rw [map_smul, smul_apply]
 
 omit [FiniteDimensional ℝ E] in
 @[simp] private lemma metricPullback_apply
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v : TangentSpace I (x : M)) (w : TangentSpace hI.boundaryI x) :
     metricPullback (M := M) g x v w =
-      g.inner (x : M) v (boundaryInclusionMfderiv (M := M) x w) := rfl
+      g.inner (x : M) v (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) x w) := rfl
 
 omit [FiniteDimensional ℝ E] in
 private lemma mem_ker_metricPullback_iff
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (v : TangentSpace I (x : M)) :
     v ∈ LinearMap.ker (metricPullback (M := M) g x) ↔
       v ∈ normalSubspace (M := M) g x := by
@@ -1066,7 +1064,7 @@ private lemma mem_ker_metricPullback_iff
 
 omit [FiniteDimensional ℝ E] in
 private lemma ker_metricPullback_eq_normalSubspace
-    (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     LinearMap.ker (metricPullback (M := M) g x) = normalSubspace (M := M) g x := by
   apply Submodule.ext
   intro v
@@ -1075,25 +1073,25 @@ private lemma ker_metricPullback_eq_normalSubspace
 variable (g : SmoothRiemannianMetric I M)
 
 private noncomputable def boundaryFunOfInwardAtChartedCLM
-    (α₀ : BoundaryManifold I M) (b : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     hI.boundaryE →L[ℝ] ℝ :=
   ((trivializationAt (E →L[ℝ] ℝ)
         (fun y : M => TangentSpace I y →L[ℝ] ℝ) (α₀ : M))
     ⟨(b : M), g.inner (b : M) (inwardCoordAt (M := M) α₀ b)⟩).2.comp
-    (inTangentCoordinates hI.boundaryI I id (boundaryInclusion I M)
-      (mfderiv hI.boundaryI I (boundaryInclusion I M)) α₀ b)
+    (inTangentCoordinates hI.boundaryI I id (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+      (mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) α₀ b)
 
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFunOfInwardAtChartedCLM_contMDiffAt
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] ℝ) ∞
       (boundaryFunOfInwardAtChartedCLM (M := M) g α₀) α₀ := by
   have h_inwardCoord_section : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TotalSpace.mk' E (b : M) (inwardCoordAt (M := M) α₀ b)) α₀ :=
     inwardCoordAt_section_contMDiffAt (M := M) α₀
-  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (boundaryInclusion I M) α₀ :=
-    boundaryInclusion_contMDiff.contMDiffAt
+  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) α₀ :=
+    DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff.contMDiffAt
   have h_g_section : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun y : M =>
         TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -1101,21 +1099,21 @@ private lemma boundaryFunOfInwardAtChartedCLM_contMDiffAt
             TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
           y (g.inner y)) := g.contMDiff
   have h_g_at : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
           (E := fun y : M =>
             TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
           (b : M) (g.inner (b : M))) α₀ :=
     h_g_section.contMDiffAt.comp α₀ h_inclusion_at
   have h_inner_applied : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TotalSpace.mk' (E →L[ℝ] ℝ)
           (E := fun y : M => TangentSpace I y →L[ℝ] ℝ)
           (b : M)
           (g.inner (b : M) (inwardCoordAt (M := M) α₀ b))) α₀ :=
     h_g_at.clm_bundle_apply h_inwardCoord_section
   have h_α_smooth : ContMDiffAt hI.boundaryI 𝓘(ℝ, E →L[ℝ] ℝ) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         ((trivializationAt (E →L[ℝ] ℝ)
             (fun y : M => TangentSpace I y →L[ℝ] ℝ) (α₀ : M))
           ⟨(b : M),
@@ -1123,37 +1121,37 @@ private lemma boundaryFunOfInwardAtChartedCLM_contMDiffAt
     rw [Bundle.contMDiffAt_totalSpace_iff] at h_inner_applied
     exact h_inner_applied.2
   have h_dincl_clm : ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE →L[ℝ] E) ∞
-      (fun b : BoundaryManifold I M =>
-        inTangentCoordinates hI.boundaryI I id (boundaryInclusion I M)
-          (mfderiv hI.boundaryI I (boundaryInclusion I M)) α₀ b) α₀ :=
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
+        inTangentCoordinates hI.boundaryI I id (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+          (mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) α₀ b) α₀ :=
     h_inclusion_at.mfderiv_const infty_le_top_add'
   exact h_α_smooth.clm_comp h_dincl_clm
 
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFunOfInwardAtChartedCLM_apply_of_mem
-    (α₀ : BoundaryManifold I M) {b : BoundaryManifold I M}
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) {b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hb_amb : (b : M) ∈ (chartAt H (α₀ : M)).source)
     (hb_bdy : b ∈ (chartAt hI.boundaryH α₀).source)
     (w : hI.boundaryE) :
     boundaryFunOfInwardAtChartedCLM (M := M) g α₀ b w =
       g.inner (b : M) (inwardCoordAt (M := M) α₀ b)
-        (boundaryInclusionMfderiv (M := M) b
+        (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b
           (((trivializationAt hI.boundaryE
               (TangentSpace hI.boundaryI) α₀).symmL ℝ b) w)) := by
   unfold boundaryFunOfInwardAtChartedCLM
   rw [ContinuousLinearMap.coe_comp, Function.comp_apply]
   have h_amb_baseSet : (b : M) ∈ (trivializationAt E (TangentSpace I) (α₀ : M)).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
+    rw [Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     exact hb_amb
   rw [hom_trivializationAt_apply]
   have h_inC :
       (ContinuousLinearMap.inCoordinates E (TangentSpace I) ℝ (fun _ : M => ℝ)
         (α₀ : M) (b : M) (α₀ : M) (b : M)
         (g.inner (b : M) (inwardCoordAt (M := M) α₀ b)))
-        (inTangentCoordinates hI.boundaryI I id (boundaryInclusion I M)
-          (mfderiv hI.boundaryI I (boundaryInclusion I M)) α₀ b w) =
+        (inTangentCoordinates hI.boundaryI I id (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+          (mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) α₀ b w) =
         g.inner (b : M) (inwardCoordAt (M := M) α₀ b)
-          (boundaryInclusionMfderiv (M := M) b
+          (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b
             (((trivializationAt hI.boundaryE
                 (TangentSpace hI.boundaryI) α₀).symmL ℝ b) w)) := by
     rw [ContinuousLinearMap.inCoordinates]
@@ -1167,10 +1165,10 @@ private lemma boundaryFunOfInwardAtChartedCLM_apply_of_mem
       rfl
     rw [h_trivial_clmAt]
     have h_dinclITC_val :
-        inTangentCoordinates hI.boundaryI I id (boundaryInclusion I M)
-            (mfderiv hI.boundaryI I (boundaryInclusion I M)) α₀ b w =
+        inTangentCoordinates hI.boundaryI I id (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)
+            (mfderiv hI.boundaryI I (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M)) α₀ b w =
           (trivializationAt E (TangentSpace I) (α₀ : M)).continuousLinearMapAt ℝ
-            (b : M) (boundaryInclusionMfderiv (M := M) b
+            (b : M) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b
               (((trivializationAt hI.boundaryE
                   (TangentSpace hI.boundaryI) α₀).symmL ℝ b) w)) := by
       have := dinclITC_apply (M := M) α₀ hb_amb hb_bdy w
@@ -1181,14 +1179,14 @@ private lemma boundaryFunOfInwardAtChartedCLM_apply_of_mem
         (((trivializationAt E (TangentSpace I) (α₀ : M)).symmL ℝ (b : M))
             ((trivializationAt E (TangentSpace I) (α₀ : M)).continuousLinearMapAt ℝ
               (b : M)
-              (boundaryInclusionMfderiv (M := M) b
+              (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b
                 (((trivializationAt hI.boundaryE
                     (TangentSpace hI.boundaryI) α₀).symmL ℝ b) w)))) =
-          boundaryInclusionMfderiv (M := M) b
+          DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b
             (((trivializationAt hI.boundaryE
                 (TangentSpace hI.boundaryI) α₀).symmL ℝ b) w) :=
       (trivializationAt E (TangentSpace I) (α₀ : M)).symmL_continuousLinearMapAt
-        (R := ℝ) h_amb_baseSet (boundaryInclusionMfderiv (M := M) b
+        (R := ℝ) h_amb_baseSet (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) b
           (((trivializationAt hI.boundaryE
               (TangentSpace hI.boundaryI) α₀).symmL ℝ b) w))
     rw [h_amb_round]
@@ -1196,12 +1194,12 @@ private lemma boundaryFunOfInwardAtChartedCLM_apply_of_mem
 
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFlatCharted_apply_of_mem
-    (α₀ : BoundaryManifold I M) {b : BoundaryManifold I M}
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) {b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hb_bdy : b ∈ (trivializationAt hI.boundaryE
         (TangentSpace hI.boundaryI) α₀).baseSet)
     (u v : hI.boundaryE) :
     boundaryFlatCharted (M := M) g α₀ b u v =
-      inducedMetricInner (M := M) g b
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b
         ((trivializationAt hI.boundaryE
             (TangentSpace hI.boundaryI) α₀).symm b u)
         ((trivializationAt hI.boundaryE
@@ -1209,13 +1207,13 @@ private lemma boundaryFlatCharted_apply_of_mem
   unfold boundaryFlatCharted
   rw [hom_trivializationAt_apply]
   rw [inCoordinates_apply_eq₂ (𝕜 := ℝ) hb_bdy hb_bdy (Set.mem_univ _)]
-  change (trivializationAt ℝ (Bundle.Trivial (BoundaryManifold I M) ℝ) α₀).linearMapAt ℝ b _ = _
-  change (Bundle.Trivial.trivialization (BoundaryManifold I M) ℝ).linearMapAt ℝ b _ = _
-  rw [Bundle.Trivial.linearMapAt_trivialization (𝕜 := ℝ) (B := BoundaryManifold I M) (F := ℝ) b]
+  change (trivializationAt ℝ (Bundle.Trivial (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) ℝ) α₀).linearMapAt ℝ b _ = _
+  change (Bundle.Trivial.trivialization (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) ℝ).linearMapAt ℝ b _ = _
+  rw [Bundle.Trivial.linearMapAt_trivialization (𝕜 := ℝ) (B := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (F := ℝ) b]
   rfl
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFlatCharted_isInvertible_of_mem
-    (α₀ : BoundaryManifold I M) {b : BoundaryManifold I M}
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) {b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hb_bdy : b ∈ (trivializationAt hI.boundaryE
         (TangentSpace hI.boundaryI) α₀).baseSet) :
     (boundaryFlatCharted (M := M) g α₀ b).IsInvertible := by
@@ -1232,9 +1230,9 @@ private lemma boundaryFlatCharted_isInvertible_of_mem
   simp only [ContinuousLinearEquiv.arrowCongr_apply, ContinuousLinearEquiv.refl_apply]
   have h_eq_LCle : (L_cle : TangentSpace hI.boundaryI b →L[ℝ]
       (TangentSpace hI.boundaryI b →L[ℝ] ℝ)) =
-      inducedMetricInner (M := M) g b := hL_eq
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b := hL_eq
   have h_lhs : L_cle (T.symm u) (T.symm v) =
-      inducedMetricInner (M := M) g b (T.symm u) (T.symm v) := by
+      DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g b (T.symm u) (T.symm v) := by
     rw [show L_cle (T.symm u) (T.symm v) =
         (L_cle : TangentSpace hI.boundaryI b →L[ℝ]
           (TangentSpace hI.boundaryI b →L[ℝ] ℝ)) (T.symm u) (T.symm v) from rfl]
@@ -1248,19 +1246,19 @@ private lemma boundaryFlatCharted_isInvertible_of_mem
   rw [boundaryFlatCharted_apply_of_mem (M := M) g α₀ hb_bdy u v]
 
 private noncomputable def boundaryComponentOfInwardAtCharted
-    (α₀ : BoundaryManifold I M) (b : BoundaryManifold I M) : hI.boundaryE :=
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) : hI.boundaryE :=
   (boundaryFlatChartedInv (M := M) g α₀ b)
     (boundaryFunOfInwardAtChartedCLM (M := M) g α₀ b)
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryComponentOfInwardAtCharted_contMDiffAt
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ, hI.boundaryE) ∞
       (boundaryComponentOfInwardAtCharted (M := M) g α₀) α₀ :=
   (boundaryFlatChartedInv_contMDiffAt (M := M) g α₀).clm_apply
     (boundaryFunOfInwardAtChartedCLM_contMDiffAt (M := M) g α₀)
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryFlatCharted_clmAt_bdy_BC_eq
-    (α₀ : BoundaryManifold I M) {b : BoundaryManifold I M}
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) {b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hb_amb : (b : M) ∈ (chartAt H (α₀ : M)).source)
     (hb_bdy : b ∈ (chartAt hI.boundaryH α₀).source) :
     boundaryFlatCharted (M := M) g α₀ b
@@ -1293,7 +1291,7 @@ private lemma boundaryFlatCharted_clmAt_bdy_BC_eq
     hb_bdy_baseSet]
 omit [FiniteDimensional ℝ E] in
 private lemma boundaryComponentOfInwardAtCharted_eq
-    (α₀ : BoundaryManifold I M) {b : BoundaryManifold I M}
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) {b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hb_amb : (b : M) ∈ (chartAt H (α₀ : M)).source)
     (hb_bdy : b ∈ (chartAt hI.boundaryH α₀).source) :
     boundaryComponentOfInwardAtCharted (M := M) g α₀ b =
@@ -1306,15 +1304,15 @@ private lemma boundaryComponentOfInwardAtCharted_eq
   exact (ContinuousLinearMap.IsInvertible.inverse_apply_eq h_inv).mpr rfl
 omit [FiniteDimensional ℝ E] in
 private lemma inwardTangentialPartAtCharted_contMDiffAt
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         dinclITC (M := M) α₀ b (boundaryComponentOfInwardAtCharted (M := M) g α₀ b)) α₀ :=
   dinclITC_apply_contMDiffAt (M := M)
     (boundaryComponentOfInwardAtCharted_contMDiffAt (M := M) g α₀)
 omit [FiniteDimensional ℝ E] in
 private lemma inwardTangentialPartAtCharted_eq
-    (α₀ : BoundaryManifold I M) {b : BoundaryManifold I M}
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) {b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hb_amb : (b : M) ∈ (chartAt H (α₀ : M)).source)
     (hb_bdy : b ∈ (chartAt hI.boundaryH α₀).source) :
     dinclITC (M := M) α₀ b (boundaryComponentOfInwardAtCharted (M := M) g α₀ b) =
@@ -1337,32 +1335,32 @@ private lemma inwardTangentialPartAtCharted_eq
   rfl
 omit [FiniteDimensional ℝ E] in
 private lemma outwardDirAt_section_contMDiffAt
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TotalSpace.mk' E (b : M) (outwardDirAt (M := M) g α₀ b)) α₀ := by
   classical
   let T := trivializationAt E (TangentSpace I) (α₀ : M)
   rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨?_, ?_⟩
-  · convert (boundaryInclusion_contMDiff (I := I) (M := M)).contMDiffAt using 1
+  · convert (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).contMDiffAt using 1
     funext b
-    exact (boundaryInclusion_apply (I := I) (M := M) b).symm
+    exact (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion_apply (I := I) (M := M) b).symm
   · have ht := inwardTangentialPartAtCharted_contMDiffAt (M := M) g α₀
     have hs : ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
-        (fun b : BoundaryManifold I M =>
+        (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
           dinclITC (M := M) α₀ b (boundaryComponentOfInwardAtCharted (M := M) g α₀ b) -
             hI.inwardCoordE) α₀ := ht.sub contMDiffAt_const
     refine hs.congr_of_eventuallyEq ?_
-    have hamb : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀, (b : M) ∈ T.baseSet :=
+    have hamb : ∀ᶠ b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M in 𝓝 α₀, (b : M) ∈ T.baseSet :=
       continuous_subtype_val.continuousAt.preimage_mem_nhds
         (T.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)))
-    have hbdy : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀,
+    have hbdy : ∀ᶠ b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M in 𝓝 α₀,
         b ∈ (chartAt hI.boundaryH α₀).source :=
       (chartAt hI.boundaryH α₀).open_source.mem_nhds (mem_chart_source _ _)
     filter_upwards [hamb, hbdy] with b hbbase hbbdy
     have hbamb : (b : M) ∈ (chartAt H (α₀ : M)).source := by
-      simpa only [T, trivializationAt_baseSet_eq_chartAt_source] using hbbase
+      simpa only [T, Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] using hbbase
     change (T ⟨(b : M), outwardDirAt (M := M) g α₀ b⟩).2 =
       dinclITC (M := M) α₀ b (boundaryComponentOfInwardAtCharted (M := M) g α₀ b) -
         hI.inwardCoordE
@@ -1376,18 +1374,18 @@ private lemma outwardDirAt_section_contMDiffAt
     rw [hinward]
 omit [FiniteDimensional ℝ E] in
 private lemma outwardDirAt_norm_squared_contMDiffAt
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
           (outwardDirAt (M := M) g α₀ b)) α₀ := by
   classical
   have hdir := outwardDirAt_section_contMDiffAt (M := M) g α₀
-  have hinc : ContMDiffAt hI.boundaryI I ∞ (boundaryInclusion I M) α₀ :=
-    boundaryInclusion_contMDiff.contMDiffAt
+  have hinc : ContMDiffAt hI.boundaryI I ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion I M) α₀ :=
+    DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff.contMDiffAt
   have hg := g.contMDiff.contMDiffAt.comp α₀ hinc
   have happly : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TotalSpace.mk' ℝ (E := fun y : M => ℝ)
           (b : M) (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
             (outwardDirAt (M := M) g α₀ b))) α₀ :=
@@ -1396,19 +1394,19 @@ private lemma outwardDirAt_norm_squared_contMDiffAt
   exact happly.2
 omit [FiniteDimensional ℝ E] in
 private lemma outwardDirAt_norm_squared_pos_basepoint
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     0 < g.inner (α₀ : M) (outwardDirAt (M := M) g α₀ α₀)
         (outwardDirAt (M := M) g α₀ α₀) := by
   rw [outwardDirAt_self (M := M) g α₀]
   exact g_inner_outwardDir_pos (M := M) g α₀
 omit [FiniteDimensional ℝ E] in
 theorem outwardNormalAt_section_contMDiffAt
-    (α₀ : BoundaryManifold I M) :
+    (α₀ : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : BoundaryManifold I M =>
+      (fun b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M =>
         TotalSpace.mk' E (b : M) (outwardNormalAt (M := M) g α₀ b)) α₀ := by
   classical
-  let q : BoundaryManifold I M → ℝ := fun b =>
+  let q : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M → ℝ := fun b =>
     g.inner (b : M) (outwardDirAt (M := M) g α₀ b) (outwardDirAt (M := M) g α₀ b)
   have hq : ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞ q α₀ :=
     outwardDirAt_norm_squared_contMDiffAt (M := M) g α₀
@@ -1424,7 +1422,7 @@ theorem outwardNormalAt_section_contMDiffAt
   have hpos_nhds : ∀ᶠ b in 𝓝 α₀, 0 < q b :=
     hq.continuousAt (eventually_gt_nhds hpos)
   let T := trivializationAt E (TangentSpace I) (α₀ : M)
-  have hbase_nhds : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀, (b : M) ∈ T.baseSet :=
+  have hbase_nhds : ∀ᶠ b : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M in 𝓝 α₀, (b : M) ∈ T.baseSet :=
     continuous_subtype_val.continuousAt.preimage_mem_nhds
       (T.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)))
   filter_upwards [hpos_nhds, hbase_nhds] with b hbpos hbbase
@@ -1438,23 +1436,23 @@ theorem outwardNormalAt_section_contMDiffAt
     map_smul, T.continuousLinearMapAt_apply_of_mem (R := ℝ) hbbase]
 omit [FiniteDimensional ℝ E] in
 private lemma metricPullback_surjective
-    (g : SmoothRiemannianMetric I M) (y : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     Function.Surjective (metricPullback (M := M) g y) := by
   intro α
   set u : TangentSpace hI.boundaryI y :=
     (boundaryFlatMap (M := M) g y).symm α with hu_def
-  refine ⟨boundaryInclusionMfderiv (M := M) y u, ?_⟩
+  refine ⟨DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y u, ?_⟩
   refine LinearMap.ext fun w => ?_
   rw [metricPullback_apply]
-  rw [show g.inner (y : M) (boundaryInclusionMfderiv (M := M) y u)
-    (boundaryInclusionMfderiv (M := M) y w) =
-        inducedMetricInner (M := M) g y u w from
-        (inducedMetricInner_apply g y u w).symm]
-  rw [show inducedMetricInner (M := M) g y u w = boundaryFlatMap (M := M) g y u w from rfl]
+  rw [show g.inner (y : M) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y u)
+    (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y w) =
+        DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g y u w from
+        (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner_apply g y u w).symm]
+  rw [show DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g y u w = boundaryFlatMap (M := M) g y u w from rfl]
   have h := (boundaryFlatMap (M := M) g y).apply_symm_apply α
   exact congrArg (fun L : TangentSpace hI.boundaryI y →ₗ[ℝ] ℝ => L w) h
 private lemma finrank_ker_metricPullback_eq_one
-    (g : SmoothRiemannianMetric I M) (y : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     Module.finrank ℝ (LinearMap.ker (metricPullback (M := M) g y)) = 1 := by
   by_cases hN : Nonempty hI.boundaryH
   · have := hN
@@ -1484,18 +1482,18 @@ private lemma finrank_ker_metricPullback_eq_one
     rw [h_finrank_range, h_dual] at h_rk_null
     omega
   · have : IsEmpty hI.boundaryH := not_nonempty_iff.mp hN
-    have : IsEmpty (BoundaryManifold I M) :=
-      BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
+    have : IsEmpty (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :=
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
     exact (IsEmpty.false y).elim
 theorem normalSubspace_finrank_one
-    (g : SmoothRiemannianMetric I M) (y : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     Module.finrank ℝ (normalSubspace (M := M) g y) = 1 := by
   rw [← ker_metricPullback_eq_normalSubspace (M := M) g y]
   exact finrank_ker_metricPullback_eq_one (M := M) g y
 
 omit [FiniteDimensional ℝ E] hI in
 private lemma unit_vectors_in_1dim_equal_or_opposite
-    (g : SmoothRiemannianMetric I M) {y : BoundaryManifold I M}
+    (g : SmoothRiemannianMetric I M) {y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     {V : Submodule ℝ (TangentSpace I (y : M))}
     (hV : Module.finrank ℝ V = 1)
     {v w : TangentSpace I (y : M)} (hv : v ∈ V) (hw : w ∈ V)
@@ -1538,9 +1536,9 @@ private lemma unit_vectors_in_1dim_equal_or_opposite
     rw [show w = c • v from hc_amb.symm, h_neg, neg_one_smul, neg_neg]
 omit [FiniteDimensional ℝ E] in
 private lemma outwardDirAt_eq_zero_iff_inwardCoordAt_mem_range
-    (g : SmoothRiemannianMetric I M) (α y : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     outwardDirAt (M := M) g α y = 0 ↔
-      inwardCoordAt (M := M) α y ∈ Set.range (boundaryInclusionMfderiv (M := M) y) := by
+      inwardCoordAt (M := M) α y ∈ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) := by
   refine ⟨?_, ?_⟩
   · intro h0
     rw [outwardDirAt_def, sub_eq_zero] at h0
@@ -1548,14 +1546,14 @@ private lemma outwardDirAt_eq_zero_iff_inwardCoordAt_mem_range
     exact ⟨boundaryComponentOfInwardAt (M := M) g α y, rfl⟩
   · rintro ⟨u, hu⟩
     rw [outwardDirAt_def, sub_eq_zero, inwardTangentialPartAt_def, ← hu]
-    apply congrArg (boundaryInclusionMfderiv (M := M) y)
+    apply congrArg (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y)
     have h_pair : ∀ w : TangentSpace hI.boundaryI y,
-        inducedMetricInner (M := M) g y
+        DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g y
           (boundaryComponentOfInwardAt (M := M) g α y) w =
-        inducedMetricInner (M := M) g y u w := by
+        DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner (M := M) g y u w := by
       intro w
       rw [inducedMetricInner_boundaryComponentOfInwardAt (M := M) g α y w]
-      rw [inducedMetricInner_apply]
+      rw [DifferentialGeometry.Geometry.Boundary.Metric.inducedMetricInner_apply]
       rw [hu]
     have h_lin_eq : boundaryFlatLinear (M := M) g y
         (boundaryComponentOfInwardAt (M := M) g α y) =
@@ -1566,23 +1564,23 @@ private lemma outwardDirAt_eq_zero_iff_inwardCoordAt_mem_range
     exact boundaryFlatLinear_injective (M := M) g y h_lin_eq
 omit [FiniteDimensional ℝ E] in
 private lemma outwardDirAt_ne_zero_of_transverse
-    (g : SmoothRiemannianMetric I M) (α y : BoundaryManifold I M)
-    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (boundaryInclusionMfderiv (M := M) y)) :
+    (g : SmoothRiemannianMetric I M) (α y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y)) :
     outwardDirAt (M := M) g α y ≠ 0 := by
   intro h0
   exact h_trans
     ((outwardDirAt_eq_zero_iff_inwardCoordAt_mem_range (M := M) g α y).mp h0)
 omit [FiniteDimensional ℝ E] in
 private lemma g_inner_outwardDirAt_pos_of_transverse
-    (g : SmoothRiemannianMetric I M) (α y : BoundaryManifold I M)
-    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (boundaryInclusionMfderiv (M := M) y)) :
+    (g : SmoothRiemannianMetric I M) (α y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y)) :
     0 < g.inner (y : M) (outwardDirAt (M := M) g α y)
         (outwardDirAt (M := M) g α y) :=
   g.pos (y : M) _ (outwardDirAt_ne_zero_of_transverse (M := M) g α y h_trans)
 omit [FiniteDimensional ℝ E] in
 private lemma g_inner_outwardDirAt_inwardCoordAt_neg_of_transverse
-    (g : SmoothRiemannianMetric I M) (α y : BoundaryManifold I M)
-    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (boundaryInclusionMfderiv (M := M) y)) :
+    (g : SmoothRiemannianMetric I M) (α y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y)) :
     g.inner (y : M) (outwardDirAt (M := M) g α y)
         (inwardCoordAt (M := M) α y) < 0 := by
   have hpos : 0 < g.inner (y : M) (outwardDirAt (M := M) g α y)
@@ -1599,8 +1597,8 @@ private lemma g_inner_outwardDirAt_inwardCoordAt_neg_of_transverse
   linarith
 omit [FiniteDimensional ℝ E] in
 private lemma outwardNormalAt_norm_one_of_transverse
-    (g : SmoothRiemannianMetric I M) (α y : BoundaryManifold I M)
-    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (boundaryInclusionMfderiv (M := M) y)) :
+    (g : SmoothRiemannianMetric I M) (α y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y)) :
     g.inner (y : M) (outwardNormalAt (M := M) g α y)
         (outwardNormalAt (M := M) g α y) = 1 := by
   set q : ℝ := g.inner (y : M) (outwardDirAt (M := M) g α y)
@@ -1639,7 +1637,7 @@ private lemma outwardNormalAt_norm_one_of_transverse
   exact div_self hq_ne
 omit [FiniteDimensional ℝ E] in
 private lemma outwardNormalAt_mem_normalSubspace
-    (g : SmoothRiemannianMetric I M) (α y : BoundaryManifold I M) :
+    (g : SmoothRiemannianMetric I M) (α y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :
     outwardNormalAt (M := M) g α y ∈ normalSubspace (M := M) g y := by
   unfold outwardNormalAt
   classical
@@ -1652,8 +1650,8 @@ private lemma outwardNormalAt_mem_normalSubspace
     exact (normalSubspace (M := M) g y).zero_mem
 omit [FiniteDimensional ℝ E] in
 private lemma outwardNormalAt_inner_inwardCoordAt_neg_of_transverse
-    (g : SmoothRiemannianMetric I M) (α y : BoundaryManifold I M)
-    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (boundaryInclusionMfderiv (M := M) y)) :
+    (g : SmoothRiemannianMetric I M) (α y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+    (h_trans : inwardCoordAt (M := M) α y ∉ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y)) :
     g.inner (y : M) (outwardNormalAt (M := M) g α y)
         (inwardCoordAt (M := M) α y) < 0 := by
   have hq_pos : 0 < g.inner (y : M) (outwardDirAt (M := M) g α y)
@@ -1677,14 +1675,14 @@ private lemma outwardNormalAt_inner_inwardCoordAt_neg_of_transverse
 
 omit [FiniteDimensional ℝ E] in
 private lemma inwardCoordAt_mem_range_iff_of_orientation
-    (α₀ α₁ y : BoundaryManifold I M)
+    (α₀ α₁ y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (c : ℝ) (hc : 0 < c)
     (h_w : inwardCoordAt (M := M) α₀ y - c • inwardCoordAt (M := M) α₁ y ∈
-        Set.range (boundaryInclusionMfderiv (M := M) y).toLinearMap) :
-    inwardCoordAt (M := M) α₀ y ∈ Set.range (boundaryInclusionMfderiv (M := M) y) ↔
-      inwardCoordAt (M := M) α₁ y ∈ Set.range (boundaryInclusionMfderiv (M := M) y) := by
-  have h_range_eq : Set.range (boundaryInclusionMfderiv (M := M) y).toLinearMap =
-      Set.range (boundaryInclusionMfderiv (M := M) y) := rfl
+        Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y).toLinearMap) :
+    inwardCoordAt (M := M) α₀ y ∈ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) ↔
+      inwardCoordAt (M := M) α₁ y ∈ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) := by
+  have h_range_eq : Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y).toLinearMap =
+      Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) := rfl
   rw [h_range_eq] at h_w
   rcases h_w with ⟨w', hw'⟩
   have hc_ne : c ≠ 0 := ne_of_gt hc
@@ -1692,20 +1690,20 @@ private lemma inwardCoordAt_mem_range_iff_of_orientation
   · rcases h₀ with ⟨u, hu⟩
     refine ⟨c⁻¹ • (u - w'), ?_⟩
     have h_target : (c : ℝ) • inwardCoordAt (M := M) α₁ y =
-        (boundaryInclusionMfderiv (M := M) y) u - (boundaryInclusionMfderiv (M := M) y) w' := by
+        (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) u - (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) w' := by
       rw [hu, hw']; abel
     have h_inv_smul : (c : ℝ)⁻¹ • ((c : ℝ) • inwardCoordAt (M := M) α₁ y) =
         inwardCoordAt (M := M) α₁ y := by
       rw [← mul_smul, inv_mul_cancel₀ hc_ne, one_smul]
     have h_target_inv : inwardCoordAt (M := M) α₁ y =
-        (c : ℝ)⁻¹ • ((boundaryInclusionMfderiv (M := M) y) u - (boundaryInclusionMfderiv (M := M) y)
+        (c : ℝ)⁻¹ • ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) u - (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y)
           w') := by
       rw [← h_inv_smul, h_target]
     rw [h_target_inv, ContinuousLinearMap.map_smul, map_sub]
   · rcases h₁ with ⟨u, hu⟩
     refine ⟨c • u + w', ?_⟩
     rw [map_add, ContinuousLinearMap.map_smul, hu]
-    set vw : TangentSpace I (y : M) := boundaryInclusionMfderiv (M := M) y w' with hvw_def
+    set vw : TangentSpace I (y : M) := DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y w' with hvw_def
     change (c : ℝ) • inwardCoordAt (M := M) α₁ y + vw = inwardCoordAt (M := M) α₀ y
     have hw'' : vw = inwardCoordAt (M := M) α₀ y -
         (c : ℝ) • inwardCoordAt (M := M) α₁ y := hw'
@@ -1713,31 +1711,31 @@ private lemma inwardCoordAt_mem_range_iff_of_orientation
 
 omit [FiniteDimensional ℝ E] in
 private lemma inwardCoordAt_not_mem_range_iff_of_orientation
-    (α₀ α₁ y : BoundaryManifold I M)
+    (α₀ α₁ y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (c : ℝ) (hc : 0 < c)
     (h_w : inwardCoordAt (M := M) α₀ y - c • inwardCoordAt (M := M) α₁ y ∈
-        Set.range (boundaryInclusionMfderiv (M := M) y).toLinearMap) :
-    inwardCoordAt (M := M) α₀ y ∉ Set.range (boundaryInclusionMfderiv (M := M) y) ↔
-      inwardCoordAt (M := M) α₁ y ∉ Set.range (boundaryInclusionMfderiv (M := M) y) := by
+        Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y).toLinearMap) :
+    inwardCoordAt (M := M) α₀ y ∉ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) ↔
+      inwardCoordAt (M := M) α₁ y ∉ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) := by
   rw [not_iff_not]
   exact inwardCoordAt_mem_range_iff_of_orientation (M := M) α₀ α₁ y c hc h_w
 omit [FiniteDimensional ℝ E] in
 private lemma g_inner_outwardNormalAt_inwardCoordAt_other_neg
-    (g : SmoothRiemannianMetric I M) (α₀ α₁ y : BoundaryManifold I M)
-    (h_trans₁ : inwardCoordAt (M := M) α₁ y ∉ Set.range (boundaryInclusionMfderiv (M := M) y))
+    (g : SmoothRiemannianMetric I M) (α₀ α₁ y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+    (h_trans₁ : inwardCoordAt (M := M) α₁ y ∉ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y))
     (c : ℝ) (hc : 0 < c)
     (h_w : inwardCoordAt (M := M) α₀ y - c • inwardCoordAt (M := M) α₁ y ∈
-        Set.range (boundaryInclusionMfderiv (M := M) y).toLinearMap) :
+        Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y).toLinearMap) :
     g.inner (y : M) (outwardNormalAt (M := M) g α₁ y)
         (inwardCoordAt (M := M) α₀ y) < 0 := by
-  have h_range_eq : Set.range (boundaryInclusionMfderiv (M := M) y).toLinearMap =
-      Set.range (boundaryInclusionMfderiv (M := M) y) := rfl
+  have h_range_eq : Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y).toLinearMap =
+      Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) := rfl
   rw [h_range_eq] at h_w
   rcases h_w with ⟨w', hw'⟩
   set N₁ : TangentSpace I (y : M) := outwardNormalAt (M := M) g α₁ y with hN₁_def
   set v₀ : TangentSpace I (y : M) := inwardCoordAt (M := M) α₀ y with hv₀_def
   set v₁ : TangentSpace I (y : M) := inwardCoordAt (M := M) α₁ y with hv₁_def
-  set vw : TangentSpace I (y : M) := boundaryInclusionMfderiv (M := M) y w' with hvw_def
+  set vw : TangentSpace I (y : M) := DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y w' with hvw_def
   have hw'' : vw = v₀ - c • v₁ := hw'
   have hv₀_eq : v₀ = c • v₁ + vw := by rw [hw'']; abel
   rw [hv₀_eq, ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul, smul_eq_mul]
@@ -1749,15 +1747,15 @@ private lemma g_inner_outwardNormalAt_inwardCoordAt_other_neg
     outwardNormalAt_inner_inwardCoordAt_neg_of_transverse (M := M) g α₁ y h_trans₁
   exact mul_neg_of_pos_of_neg hc h_neg
 theorem outwardNormalAt_chart_invariance_of_orientation
-    (g : SmoothRiemannianMetric I M) (α₀ α₁ y : BoundaryManifold I M)
+    (g : SmoothRiemannianMetric I M) (α₀ α₁ y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     {c : ℝ} (hc : 0 < c)
     (h_w : inwardCoordAt (M := M) α₀ y - c • inwardCoordAt (M := M) α₁ y ∈
-        Set.range (boundaryInclusionMfderiv (M := M) y).toLinearMap) :
+        Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y).toLinearMap) :
     outwardNormalAt (M := M) g α₀ y = outwardNormalAt (M := M) g α₁ y := by
   classical
-  by_cases h_trans₁ : inwardCoordAt (M := M) α₁ y ∈ Set.range (boundaryInclusionMfderiv (M := M) y)
+  by_cases h_trans₁ : inwardCoordAt (M := M) α₁ y ∈ Set.range (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y)
   · have h_trans₀ : inwardCoordAt (M := M) α₀ y ∈ Set.range
-      (boundaryInclusionMfderiv (M := M) y) := by
+      (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) := by
       have h_iff := inwardCoordAt_mem_range_iff_of_orientation (M := M) α₀ α₁ y c hc h_w
       exact h_iff.mpr h_trans₁
     have h0_α₀ : outwardDirAt (M := M) g α₀ y = 0 :=
@@ -1780,10 +1778,10 @@ theorem outwardNormalAt_chart_invariance_of_orientation
       rw [h_q_α₁]; exact lt_irrefl 0
     rw [h_normal_α₀, h_normal_α₁]
   · have h_trans₁_ne : inwardCoordAt (M := M) α₁ y ∉ Set.range
-      (boundaryInclusionMfderiv (M := M) y) :=
+      (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) :=
       h_trans₁
     have h_trans₀_ne : inwardCoordAt (M := M) α₀ y ∉ Set.range
-      (boundaryInclusionMfderiv (M := M) y) := by
+      (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv (M := M) y) := by
       have h_iff := inwardCoordAt_not_mem_range_iff_of_orientation (M := M) α₀ α₁ y c hc h_w
       exact h_iff.mpr h_trans₁_ne
     have hN₀_mem : outwardNormalAt (M := M) g α₀ y ∈ normalSubspace (M := M) g y :=
@@ -1825,7 +1823,7 @@ theorem outwardNormalAt_chart_invariance_of_orientation
 
 end Smoothness
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Boundary.Normal

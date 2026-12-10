@@ -644,7 +644,7 @@ theorem frontier_inter_ball_eq_of_flat {W : Set E3} {b nb : E3} {ρ : ℝ} (hWc 
 theorem exists_mem_frontier_eq_sub_smul {W : Set E3} {u d : E3}
     (hWb : Bornology.IsBounded W) (hWc : IsClosed W) (hu : u ∈ W) (hd : d ≠ 0) :
     ∃ f ∈ frontier W, ∃ t : ℝ, 0 ≤ t ∧ f = u - t • d := by
-  exact DifferentialGeometry.Topology.Metric.exists_mem_frontier_eq_sub_smul hWb hWc hu hd
+  exact DifferentialGeometry.Topology.MetricSpace.exists_mem_frontier_eq_sub_smul hWb hWc hu hd
 
 theorem frontier_inter_interior_nonempty_of_subset_ball {W Q : Set E3} {b : E3} {ρ : ℝ}
     (hW : IsPLBall 3 W) (hQc : IsClosed Q) (hQint : (interior W ∩ interior Q).Nonempty)
@@ -1255,7 +1255,7 @@ theorem inter_ball_eq_of_frontier_subset_plane {X : Set E3} {a n q : E3} {ρ : �
     (hfr : frontier X ∩ ball a ρ ⊆ {x | inner ℝ n (x - a) = 0}) (hq : q ∈ ball a ρ)
     (hqn : 0 < inner ℝ n (q - a)) (hqX : q ∉ X) :
     X ∩ ball a ρ = {x | inner ℝ n (x - a) ≤ 0} ∩ ball a ρ := by
-  exact DifferentialGeometry.Topology.Metric.inter_ball_eq_of_frontier_subset_plane
+  exact DifferentialGeometry.Topology.MetricSpace.inter_ball_eq_of_frontier_subset_plane
     hXc hXcl ha hn hfr hq hqn hqX
 
 end DifferentialGeometry.Topology.PiecewiseLinear
@@ -1332,7 +1332,7 @@ theorem inter_ball_eq_of_frontier_subset_plane_of_mem_interior {X : Set E3} {a n
     (hfr : frontier X ∩ ball a ρ ⊆ {x | inner ℝ n (x - a) = 0}) (hq : q ∈ ball a ρ)
     (hqn : inner ℝ n (q - a) < 0) (hqX : q ∈ interior X) :
     X ∩ ball a ρ = {x | inner ℝ n (x - a) ≤ 0} ∩ ball a ρ := by
-  exact DifferentialGeometry.Topology.Metric.inter_ball_eq_of_frontier_subset_plane_of_mem_interior
+  exact DifferentialGeometry.Topology.MetricSpace.inter_ball_eq_of_frontier_subset_plane_of_mem_interior
     hXc ha hn hfr hq hqn hqX
 
 theorem exists_flat_of_mem_frontier_of_mem_segment {X : Set E3} (hX : IsPLBall 3 X)

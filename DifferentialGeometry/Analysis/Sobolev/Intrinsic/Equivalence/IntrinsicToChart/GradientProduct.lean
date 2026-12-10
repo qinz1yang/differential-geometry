@@ -6,17 +6,16 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace EquivalenceReverse
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,9 +27,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.Chart
 
 local notation "EuclN_E" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
@@ -59,11 +55,11 @@ lemma exists_continuous_sup_of_compactSpace
 
 lemma abs_chartAtlasPOU_le_one
     [T2Space M] [SigmaCompactSpace M] (α : M) (x : M) :
-    |((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    |((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) x| ≤ 1 :=
   abs_le.mpr ⟨(neg_nonpos.mpr zero_le_one).trans
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α x),
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x⟩
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).nonneg α x),
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).le_one α x⟩
 
 lemma sqrt_g_inner_gradFun_pou_mul_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -73,10 +69,10 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
       Real.sqrt
         (g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
-            (fun y : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+            (fun y : M => ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) : M → ℝ) y * u y) x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
-            (fun y : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+            (fun y : M => ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) : M → ℝ) y * u y) x)) ≤
         K * (|u x| +
           Real.sqrt
@@ -85,7 +81,7 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
               (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x))) := by
   classical
   set ρ : C^∞⟮I, M; ℝ⟯ :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
   obtain ⟨K_grad_ρ, hK_grad_ρ_nn, hK_grad_ρ⟩ :=
     exists_continuous_sup_of_compactSpace (M := M)
       (f := fun x : M => Real.sqrt
@@ -213,7 +209,7 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
         add_le_add h_step1 h_step2
     _ = K * (|u x| + Real.sqrt (g.inner x gu gu)) := by ring
 
-end EquivalenceReverse
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart

@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -44,7 +44,7 @@ theorem algebraicCurvatureTensorProjection_comp_linearIsometry
     intro v w
     simpa using (he (e.symm v) (e.symm w)).symm
   constructor
-  · exact inner0S_comp_of_isometry (I := I) (M := M)
+  · exact DifferentialGeometry.Geometry.Metric.TensorInner.inner0S_comp_of_isometry (I := I) (M := M)
       (g0 := g) (g1 := g) (p := y) (y := p)
       (e := e.symm) hesymm 4 A B
   · exact algebraicCurvatureTensorProjection_comp_of_isometry (I := I) (M := M)

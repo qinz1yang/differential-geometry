@@ -20,7 +20,7 @@ theorem deriv_deriv_comp_eq_hessFun
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {γ : ℝ → M} {t : ℝ}
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
-    (hgeo : Riemannian.Geodesic.HasGeodesicEquationAt g γ t) :
+    (hgeo : Geodesic.Equation.HasGeodesicEquationAt g γ t) :
     deriv (deriv (f ∘ γ)) t = Operator.hessFun g f (γ t)
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) := by
   rw [hessFun_eq_abstract _ hf]

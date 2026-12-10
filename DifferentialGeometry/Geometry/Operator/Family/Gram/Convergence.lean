@@ -13,9 +13,9 @@ noncomputable section
 open Filter Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
-open Analysis.Parabolic.TensorSpectral CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,9 +28,9 @@ theorem exists_norm_chartGramOp_sub_le
     {K : Set E} (hKc : IsCompact K)
     (hKchart : K ⊆ (extChartAt I alpha).target) :
     ∃ C : Real, 0 ≤ C ∧
-      ∀ {D D' : RealTimeInterval}
-        (G : MetricConnectionFamilyOn (I := I) (M := M) D)
-        (G' : MetricConnectionFamilyOn (I := I) (M := M) D')
+      ∀ {D D' : Analysis.TimeInterval.RealTimeInterval}
+        (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
+        (G' : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D')
         (p : Real × E), p.2 ∈ K →
       ‖chartGramOp (I := I) G alpha p - chartGramOp (I := I) G' alpha p‖ ≤
         C * metricDerivNorm (I := I) 0 (G.metric p.1) (G'.metric p.1) R
@@ -55,7 +55,7 @@ theorem exists_norm_chartGramOp_sub_le
   simp only [RCLike.re_to_real, sub_apply, inner_sub_left,
     chartGramOp_inner]
   let x := (extChartAt I alpha).symm p.2
-  let J := Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+  let J := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
     (I := I) (M := M) alpha x
   have hdiff := metricDifference_abs_le (I := I)
     (G.metric p.1) (G'.metric p.1) R x (J v) (J w)
@@ -84,9 +84,9 @@ theorem exists_norm_chartGramOp_sub_le
         _ = _ := by ring
 
 theorem tendstoUniformlyOn_chartGramOp
-    {ι : Type*} {l : Filter ι} {D D' : RealTimeInterval}
-    (G : ι → MetricConnectionFamilyOn (I := I) (M := M) D)
-    (G' : MetricConnectionFamilyOn (I := I) (M := M) D')
+    {ι : Type*} {l : Filter ι} {D D' : Analysis.TimeInterval.RealTimeInterval}
+    (G : ι → DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
+    (G' : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D')
     (R : SmoothRiemannianMetric I M) (alpha : M)
     {T : Set ℝ} {K : Set E} (hKc : IsCompact K)
     (hKchart : K ⊆ (extChartAt I alpha).target)
@@ -121,9 +121,9 @@ theorem tendstoUniformlyOn_chartGramOp
     _ = ε := mul_div_cancel₀ ε hden.ne'
 
 theorem tendstoUniformly_chartGramOp
-    {ι Q : Type*} {l : Filter ι} {D D' : RealTimeInterval}
-    (G : ι → MetricConnectionFamilyOn (I := I) (M := M) D)
-    (G' : MetricConnectionFamilyOn (I := I) (M := M) D')
+    {ι Q : Type*} {l : Filter ι} {D D' : Analysis.TimeInterval.RealTimeInterval}
+    (G : ι → DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
+    (G' : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D')
     (R : SmoothRiemannianMetric I M) (alpha : M)
     {T : Set ℝ} {K : Set E} (hTc : IsCompact T) (hKc : IsCompact K)
     (hKchart : K ⊆ (extChartAt I alpha).target)
@@ -150,4 +150,4 @@ theorem tendstoUniformly_chartGramOp
     exact fun q => ⟨htau q, hi q⟩
   · exact fun q => ⟨htau q, hvK q⟩
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram

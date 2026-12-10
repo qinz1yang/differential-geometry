@@ -218,10 +218,10 @@ theorem exists_local_modification_preserving_zero_jet
       rw [← fderiv_apply_one_eq_deriv, ← fderiv_apply_one_eq_deriv]
       change fderiv ℝ ((extChartAt I p) ∘ beta) 0 1 =
         fderiv ℝ ((extChartAt I p) ∘ (fun e => f (e, c))) 0 1
-      rw [← DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      rw [← DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (hbAt.mdifferentiableAt (by norm_num)) p (by
           simpa only [extChartAt_source] using (hdbgood (heB 0 h0d)).1),
-        ← DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+        ← DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (hfcAt.mdifferentiableAt (by norm_num)) p (by
           simpa only [extChartAt_source] using (hmem 0 c h0d hcW).2.1)]
       erw [hb0, hbv]
@@ -238,10 +238,10 @@ theorem exists_local_modification_preserving_zero_jet
     · have hfat : ContMDiffAt 𝓘(ℝ, ℝ) I (8 : ℕ) (fun e => f (e, t)) 0 := (hfAt (0, t) h0).comp 0 ((contDiff_id.prodMk contDiff_const).contMDiff.contMDiffAt)
       have hFat : ContMDiffAt 𝓘(ℝ, ℝ) I (8 : ℕ) (fun e => F (e, t)) 0 := (hFAt (0, t) h0d).comp 0 ((contDiff_id.prodMk contDiff_const).contMDiff.contMDiffAt)
       have hsrc := (hmem 0 t h0d ht).2.1
-      erw [DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
+      erw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
         (hFat.mdifferentiableAt (by norm_num)) p (by
           simpa only [hcenter, extChartAt_source] using hsrc),
-        DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
+        DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
         (hfat.mdifferentiableAt (by norm_num)) p (by
           simpa only [extChartAt_source] using hsrc), hcenter]
       congr 1

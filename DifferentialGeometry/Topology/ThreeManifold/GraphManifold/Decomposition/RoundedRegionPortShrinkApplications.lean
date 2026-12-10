@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 theorem exists_shrinkPorts_protectedNhds (D : DecompositionCertificate W E) :
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (V : Set W.Carrier), IsOpen V ∧
@@ -28,7 +28,7 @@ theorem exists_shrinkPorts_protectedNhds (D : DecompositionCertificate W E) :
   obtain ⟨δ, hδ, hδ1, hbuf⟩ := D.exists_shrinkPorts_buffer
   refine ⟨δ, hδ, hδ1, (⋃ i, closure ((E.shrink hδ hδ1).collar i).target)ᶜ,
     (isClosed_iUnion_of_finite fun i => isClosed_closure).isOpen_compl, ?_, ?_,
-    BoundaryTori.shrink_image E hδ hδ1⟩
+    Geometrization.GraphPresentation.BoundaryTori.shrink_image E hδ hδ1⟩
   · intro x hx hxU
     obtain ⟨i, hi⟩ := mem_iUnion.mp hxU
     exact (hbuf i).le_bot ⟨hi, hx⟩

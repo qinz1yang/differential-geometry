@@ -22,13 +22,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 section Pullback
@@ -39,7 +39,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
 
 theorem rm04_compContinuousLinearMap_isAlgCurvForm
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     (ι : V x ≃L[ℝ] TangentSpace I x) :
     IsAlgCurvForm (fun a b c d =>
       (S.rm04 t x).compContinuousLinearMap
@@ -60,7 +60,7 @@ variable [BoundarylessManifold I M] [T2Space M]
 
 theorem ric_quad_le_of_solution
     {alpha omega : ℝ}
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : SolutionBasic.SolutionFamily (I := I) (M := M)}
     {Rm04 : ℝ → Tensor04Section (I := I) (M := M)}
     (hRm : ∀ t ∈ Set.Ico alpha omega,
       rm04RealizesConnection (I := I) (S.metric t)
@@ -91,7 +91,7 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem ricci_quadratic_form_bound_of_solution_curvature_bound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     {t C : Real} (x : M) (v : TangentSpace I x)
     (hcurv :
       normSq0S (I := I) (S.metric t) x 4
@@ -107,7 +107,7 @@ theorem ricci_quadratic_form_bound_of_solution_curvature_bound
   have hsqrt : Real.sqrt (normSq0S (I := I) (S.metric t) x 4
       (metricRm04At (I := I) (S.metric t) x)) ≤ Real.sqrt C := by
     apply Real.sqrt_le_sqrt
-    simpa only [SolutionFamily.rm04, metricRm04_apply] using hcurv
+    simpa only [SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using hcurv
   calc
     |metricRicciAt (I := I) (M := M) (S.metric t) x
         (vec2 (I := I) v v)| ≤
@@ -140,24 +140,24 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem ricci_unit_quad_le_of_solution
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t : Real} (x : M) (u : TangentSpace I x)
     (hu : (S.metric t).inner x u u = 1) :
     |S.ricciAt t x (vec2 (I := I) u u)|
       ≤ (Module.finrank Real (TangentSpace I x) : Real) ^ 2
           * Real.sqrt (normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x)) := by
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) (S.metric t) x
-  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := metricInverseInBasis_of_orthonormal (I := I) (S.metric t) basis hON
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (S.metric t) x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    have h := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) (S.metric t) basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hric : ricciTensorRealizesRm13Trace (I := I) (S.ricci t) (S.rm13 t) := by
     have h := (metricCurvatureSections (I := I) (M := M) (S.metric t)).ricciRealizes
     change ricciTensorRealizesRm13Trace (I := I)
       (metricRicci (I := I) (M := M) (S.metric t))
       (metricRm13 (I := I) (M := M) (S.metric t)) at h
-    simpa only [SolutionFamily.ricci, SolutionFamily.rm13] using h
+    simpa only [SolutionBasic.SolutionFamily.ricci, SolutionBasic.SolutionFamily.rm13] using h
   have hlower : Rm04LowersRm13At (I := I) (S.metric t) x
       (S.rm13 t x) (S.rm04 t x) := by
     have h := rm04LowersRm13At_of_realizes (I := I) (S.metric t)
@@ -166,7 +166,7 @@ theorem ricci_unit_quad_le_of_solution
       (metricRm04 (I := I) (M := M) (S.metric t))
       (metricCurvatureSections (I := I) (M := M) (S.metric t)).rm13Realizes
       (metricCurvatureSections (I := I) (M := M) (S.metric t)).rm04Realizes x
-    simpa [SolutionFamily.rm13, SolutionFamily.rm04] using h
+    simpa [SolutionBasic.SolutionFamily.rm13, SolutionBasic.SolutionFamily.rm04] using h
   have hbridge : ∀ i j : Fin (Module.finrank Real (TangentSpace I x)),
       (S.ricci t) x (vec2 (I := I) (basis i) (basis j))
         = S.ricciAt t x (vec2 (I := I) (basis i) (basis j)) := by
@@ -192,10 +192,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem sqrt_nablaRicci_le_of_curvDerivNorm
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) (B : ℝ)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) (B : ℝ)
     (hjet : curvDerivNorm (I := I) (M := M) 1 (S.metric t) x ≤ B) :
     Real.sqrt (normSq0S (I := I) (S.metric t) x 3
-      (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t)
+      (TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t)
         (S.ricci t) x))
       ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * B := by
   have htraceRic : CovariantDerivative.ricciSection (I := I) (M := M)
@@ -204,15 +204,15 @@ theorem sqrt_nablaRicci_le_of_curvDerivNorm
       = metricTraceCovariantFourField (I := I) (M := M) (S.metric t)
           (metricRm04 (I := I) (M := M) (S.metric t)) := by
     simpa [metricRm04, metricCov] using
-      levi_civita_ricci_section_eq_riemann_trace (I := I) (M := M) (S.metric t)
-  have hbase : totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t) (S.ricci t) x
-      = iterCov (I := I) (S.metric t) 2
+      Curvature.Metric.levi_civita_ricci_section_eq_riemann_trace (I := I) (M := M) (S.metric t)
+  have hbase : TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t) (S.ricci t) x
+      = Convergence.CovariantDerivative.iterCov (I := I) (S.metric t) 2
           (metricTraceCovariantFourField (I := I) (M := M) (S.metric t)
             (metricRm04 (I := I) (M := M) (S.metric t))) 1 x := by
     rw [← htraceRic]
     rfl
   have hstep : curvCovDeriv (I := I) (M := M) (S.metric t) 1
-      = iterCov (I := I) (S.metric t) 4
+      = Convergence.CovariantDerivative.iterCov (I := I) (S.metric t) 4
           (metricRm04 (I := I) (M := M) (S.metric t)) 1 := by
     rw [curvCovDeriv_succ]
     rw [show curvCovDeriv (I := I) (M := M) (S.metric t) 0
@@ -220,7 +220,7 @@ theorem sqrt_nablaRicci_le_of_curvDerivNorm
     exact curvStep_eq_covStep (I := I) (M := M) (S.metric t) 0
       (metricRm04 (I := I) (M := M) (S.metric t))
   have hbridge : normSq0S (I := I) (S.metric t) x (4 + 1)
-      (iterCov (I := I) (S.metric t) 4
+      (Convergence.CovariantDerivative.iterCov (I := I) (S.metric t) 4
         (metricRm04 (I := I) (M := M) (S.metric t)) 1 x)
       = curvDerivNormSq (I := I) (M := M) 1 (S.metric t) x := by
     rw [show curvDerivNormSq (I := I) (M := M) 1 (S.metric t) x
@@ -232,12 +232,12 @@ theorem sqrt_nablaRicci_le_of_curvDerivNorm
   rw [← hbase] at hiter
   rw [hbridge] at hiter
   have hmain : normSq0S (I := I) (S.metric t) x 3
-      (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t) (S.ricci t) x)
+      (TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t) (S.ricci t) x)
       ≤ (Module.finrank ℝ E : ℝ) ^ 5
           * curvDerivNormSq (I := I) (M := M) 1 (S.metric t) x := by
     simpa only [show ((2 : ℕ) + 1) + 2 = 5 from rfl] using hiter
   calc Real.sqrt (normSq0S (I := I) (S.metric t) x 3
-        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t) (S.ricci t) x))
+        (TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t) (S.ricci t) x))
       ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5
           * curvDerivNormSq (I := I) (M := M) 1 (S.metric t) x) :=
         Real.sqrt_le_sqrt hmain
@@ -248,7 +248,7 @@ theorem sqrt_nablaRicci_le_of_curvDerivNorm
         mul_le_mul_of_nonneg_left hjet (Real.sqrt_nonneg _)
 
 theorem sqrt_riemannTensorNormSq_le_of_curvDerivNorm
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) (B : ℝ)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) (B : ℝ)
     (hjet : curvDerivNorm (I := I) (M := M) 0 (S.metric t) x ≤ B) :
     Real.sqrt (normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x)) ≤ B := by
   have h : curvDerivNorm (I := I) (M := M) 0 (S.metric t) x
@@ -257,13 +257,13 @@ theorem sqrt_riemannTensorNormSq_le_of_curvDerivNorm
 
 end CurvDerivNorm
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -275,14 +275,14 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem twoTensorQuadBound_of_solutions
-    (S : Nat -> DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (S : Nat -> DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (K : Set M) (β ψ C : Real)
     (hcurv : forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ -> forall x : M, x ∈ K ->
       normSq0S (I := I) ((S i).metric t) x 4 ((S i).rm04 t x) <= C) :
-    DifferentialGeometry.CheegerGromovCompactness.TwoTensorQuadBoundOnWindow (I := I) K β ψ
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.TwoTensorQuadBoundOnWindow (I := I) K β ψ
       (fun i s => (S i).metric s) (fun i t x => (S i).ricciAt t x)
       ((Module.finrank Real E : Real) ^ 2 * Real.sqrt C) := by
-  refine DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_unit_bound K β ψ
+  refine DifferentialGeometry.Geometry.Metric.Convergence.twoTensorQuadBound_of_unit_bound K β ψ
     ((Module.finrank Real E : Real) ^ 2 * Real.sqrt C)
     (fun i s => (S i).metric s) (fun i t x => (S i).ricciAt t x)
     (by positivity) ?_
@@ -297,6 +297,6 @@ theorem twoTensorQuadBound_of_solutions
         exact mul_le_mul_of_nonneg_left
           (Real.sqrt_le_sqrt (hcurv i t ht x hx)) (by positivity)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Family
 
 end

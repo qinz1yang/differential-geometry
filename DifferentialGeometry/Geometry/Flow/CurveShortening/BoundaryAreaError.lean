@@ -17,41 +17,41 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 
-open CurveShortening
+open DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
-def SmoothDisk.boundaryUnitTangent (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
+def boundaryUnitTangent (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (x : ℝ) :
-    TangentSpace 𝓘(ℝ, E) (u.map (diskBoundary (x : Surgery.Topology.Circle))) :=
-  (u.boundarySpeed g x)⁻¹ • u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle))
+    TangentSpace 𝓘(ℝ, E) (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :=
+  (u.boundarySpeed g x)⁻¹ • u.boundaryTangent (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
 
 
-def SmoothDisk.boundaryNormalVelocityErrorDensity (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
+def boundaryNormalVelocityErrorDensity (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) : ℝ :=
-  Real.sqrt (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
+  Real.sqrt (g.inner (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       (u.boundaryNormalVelocityError g gamma sigma htrace V x)
       (u.boundaryNormalVelocityError g gamma sigma htrace V x)) * u.boundarySpeed g x
 
-theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_unitTangentProjection
+theorem boundaryNormalVelocityErrorDensity_eq_unitTangentProjection
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
-    (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
+    (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
     u.boundaryNormalVelocityErrorDensity g gamma sigma htrace V x =
-      Real.sqrt (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
+      Real.sqrt (g.inner (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
         (u.boundaryNormalVelocity g gamma sigma htrace V x -
-          g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
+          g.inner (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
             (u.boundaryNormalVelocity g gamma sigma htrace V x) (u.boundaryUnitTangent g x) •
             u.boundaryUnitTangent g x)
         (u.boundaryNormalVelocity g gamma sigma htrace V x -
-          g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
+          g.inner (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
             (u.boundaryNormalVelocity g gamma sigma htrace V x) (u.boundaryUnitTangent g x) •
             u.boundaryUnitTangent g x)) * u.boundarySpeed g x := by
   simp only [SmoothDisk.boundaryNormalVelocityErrorDensity, SmoothDisk.boundaryUnitTangent,
@@ -60,32 +60,32 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_unitTangentProjection
   rw [DifferentialGeometry.Geometry.Metric.orthogonalProjection_eq_unitTangentProjection]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ Q] in
-theorem SmoothDisk.curveOfLoopFamily_lift_eq_map_diskBoundary
-    (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (gamma : RegularLoop 𝓘(ℝ, E) Q)
+theorem curveOfLoopFamily_lift_eq_map_diskBoundary
+    (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (γ : ℝ → Surgery.Topology.ContinuousFreeLoop Q) (t : ℝ)
-    (hslice : ∀ θ : Surgery.Topology.Circle, γ t θ = gamma θ) (x : ℝ) :
+    (γ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q) (t : ℝ)
+    (hslice : ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, γ t θ = gamma θ) (x : ℝ) :
     (curveOfLoopFamily γ).lift (sigma.lift x) t =
-      u.map (diskBoundary (x : Surgery.Topology.Circle)) := by
-  rw [CurveMap.lift, curveOfLoopFamily, htrace (x : Surgery.Topology.Circle), sigma.lift_eq x]
-  exact hslice (sigma.lift x : Surgery.Topology.Circle)
+      u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
+  rw [CurveMap.lift, curveOfLoopFamily, htrace (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle), sigma.lift_eq x]
+  exact hslice (sigma.lift x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
 
-theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_curve
+theorem boundaryNormalVelocityErrorDensity_eq_curve
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
-    (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
+    (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z))
-    (γ : ℝ → Surgery.Topology.ContinuousFreeLoop Q)
+    (γ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
     (J : Set ℝ) (t : ℝ)
     (hpoint : ∀ x : ℝ, (curveOfLoopFamily γ).lift (sigma.lift x) t =
-      u.map (diskBoundary (x : Surgery.Topology.Circle)))
-    (hvelocity : ∀ x : ℝ, V (diskBoundary (x : Surgery.Topology.Circle)) =
+      u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+    (hvelocity : ∀ x : ℝ, V (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
       (curveOfLoopFamily γ).velocity (I := 𝓘(ℝ, E)) J (sigma.lift x) t)
     (hcurvature : ∀ x : ℝ, u.boundaryCurvatureVelocity (G t) gamma sigma htrace x =
       (curveOfLoopFamily γ).curvatureVector G (sigma.lift x) t)
-    (htangent : ∀ x : ℝ, u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle)) =
+    (htangent : ∀ x : ℝ, u.boundaryTangent (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
       deriv (sigma.lift) x • (curveOfLoopFamily γ).X (I := 𝓘(ℝ, E)) (sigma.lift x) t)
     (x : ℝ) :
     u.boundaryNormalVelocityErrorDensity (G t) gamma sigma htrace V x =
@@ -94,7 +94,7 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_curve
         deriv (sigma.lift) x := by
   set c : CurveMap Q := curveOfLoopFamily γ with hc
   set a : ℝ := deriv (sigma.lift) x with ha
-  set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hz
+  set z : Disk := diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) with hz
   have hpointx : c.lift (sigma.lift x) t = u.map z := by rw [hpoint x, hz]
   have hW : u.boundaryNormalVelocity (G t) gamma sigma htrace V x =
       c.velocity J (sigma.lift x) t - c.curvatureVector G (sigma.lift x) t := by
@@ -137,21 +137,21 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_curve
     rw [hsqrt, hsp, ha, hc]
     ring
 
-theorem SmoothDisk.integral_boundaryNormalVelocityErrorDensity_eq_areaError
+theorem integral_boundaryNormalVelocityErrorDensity_eq_areaError
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
-    (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
+    (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z))
-    (γ : ℝ → Surgery.Topology.ContinuousFreeLoop Q)
+    (γ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
     (J : Set ℝ) (t : ℝ)
     (hpoint : ∀ x : ℝ, (curveOfLoopFamily γ).lift (sigma.lift x) t =
-      u.map (diskBoundary (x : Surgery.Topology.Circle)))
-    (hvelocity : ∀ x : ℝ, V (diskBoundary (x : Surgery.Topology.Circle)) =
+      u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+    (hvelocity : ∀ x : ℝ, V (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
       (curveOfLoopFamily γ).velocity (I := 𝓘(ℝ, E)) J (sigma.lift x) t)
     (hcurvature : ∀ x : ℝ, u.boundaryCurvatureVelocity (G t) gamma sigma htrace x =
       (curveOfLoopFamily γ).curvatureVector G (sigma.lift x) t)
-    (htangent : ∀ x : ℝ, u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle)) =
+    (htangent : ∀ x : ℝ, u.boundaryTangent (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
       deriv (sigma.lift) x • (curveOfLoopFamily γ).X (I := 𝓘(ℝ, E)) (sigma.lift x) t)
     (hcontinuous : Continuous (fun y : ℝ => Real.sqrt ((curveOfLoopFamily γ).normSq G
         ((curveOfLoopFamily γ).normalVelocityError G J) y t) * (curveOfLoopFamily γ).speed G y t))
@@ -172,4 +172,4 @@ theorem SmoothDisk.integral_boundaryNormalVelocityErrorDensity_eq_areaError
     intervalIntegral_comp_lift_mul_deriv_eq sigma _ hcontinuous hperiodic]
   simp only [CurveMap.areaError, CurveMap.integral]
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk

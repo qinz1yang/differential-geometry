@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem exists_splitSphereInterval (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (hσ : D.sphereSeamCount = 0) {k : Fin D.vertexCount} (hk : k ∈ D.badVertexSet)

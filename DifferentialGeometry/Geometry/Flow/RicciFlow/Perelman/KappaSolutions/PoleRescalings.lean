@@ -42,9 +42,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -52,16 +50,16 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance instTopologicalSpacePoleRescalings : TopologicalSpace F.M := F.topology
 local instance instChartedSpacePoleRescalings : ChartedSpace H F.M := F.charted
 local instance instIsManifoldPoleRescalings : IsManifold I ∞ F.M := F.smooth
-local instance AncientReducedLengthRetiming.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
-local instance AncientReducedLengthRetiming.instChartedSpaceM : ChartedSpace H F.M := F.charted
-local instance AncientReducedLengthRetiming.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
-local instance AncientMetricRetiming.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
-local instance AncientMetricRetiming.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleRescalings.AncientReducedLengthRetiming.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleRescalings.AncientReducedLengthRetiming.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleRescalings.AncientReducedLengthRetiming.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleRescalings.AncientMetricRetiming.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleRescalings.AncientMetricRetiming.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance instIsManifoldAncientMetricRetiming : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
@@ -263,7 +261,7 @@ theorem exists_poleRescaledFlowSeq_tail_of_terminal_redLength_bound
     (p : F.M) (tau : ℕ → ℝ) (hescape : Tendsto tau atTop atTop)
     (q : ℕ → F.M) {A : ℝ} (hA : 0 ≤ A)
     (hterminal : ∀ᶠ i in atTop, redLength F.S 0 p (q i) (tau i) ≤ A) :
-    ∃ (b : ℝ) (_hb : b < 0) (hbmem : b ∈ ancientTimeInterval.carrier)
+    ∃ (b : ℝ) (_hb : b < 0) (hbmem : b ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier)
       (N : ℕ) (hsigma : ∀ i, 0 < tau (i + N) + b) (C : ℝ),
       let S := poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
         (fun j => tau (j + N)) (fun j => q (j + N)) hsigma
@@ -279,7 +277,7 @@ theorem exists_poleRescaledFlowSeq_tail_of_terminal_redLength_bound
         scaleMetric (tau (i + N) + b)⁻¹ (inv_pos.mpr (hsigma i))
           (F.S.metric (-tau (i + N))) := by
   obtain ⟨b, hb, x, hx⟩ := exists_neg_time_rmNormSq_ne_zero_of_ancient F hF
-  have hbmem : b ∈ ancientTimeInterval.carrier := hb.le
+  have hbmem : b ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := hb.le
   obtain ⟨C, hC, hbound⟩ := exists_ancientKappa_eventually_redLength_shift_le
     F hF hb hA p hescape q hterminal
   obtain ⟨N, hN⟩ := eventually_atTop.mp hbound
@@ -315,7 +313,7 @@ theorem exists_poleRescaledFlowSeq_tail_with_terminal_redLength_bound
     (hescape : Tendsto tau atTop atTop) :
     ∃ q : ℕ → F.M,
       (∀ i, redLength F.S 0 p (q i) (tau i) ≤ (Module.finrank ℝ E : ℝ) / 2) ∧
-      ∃ (b : ℝ) (_hb : b < 0) (hbmem : b ∈ ancientTimeInterval.carrier)
+      ∃ (b : ℝ) (_hb : b < 0) (hbmem : b ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier)
         (N : ℕ) (hsigma : ∀ i, 0 < tau (i + N) + b) (C : ℝ),
         let S := poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
           (fun j => tau (j + N)) (fun j => q (j + N)) hsigma

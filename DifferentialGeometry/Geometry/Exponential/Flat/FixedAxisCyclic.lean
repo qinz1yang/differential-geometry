@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -77,4 +77,4 @@ theorem finitePositive_fixedAxis_isCyclic (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
     exact hpos g
   exact finitePositive_twoDimensionalAction_isCyclic W hw H rho hinj hp
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

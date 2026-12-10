@@ -27,31 +27,24 @@ section
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity
 
 open DifferentialGeometry.Analysis (quartic_product_sum_le_interpolation_square
   one_le_one_add_pow_four pow_four_le_one_add_pow_four sq_le_one_add_pow_four
   sq_add_sq_le_sq_add_of_nonneg three_term_sq_le_weighted_product)
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.OperatorField.Defs.Connection
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -89,11 +82,11 @@ theorem exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_differ
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
+        (_hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D2 D3 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -106,7 +99,7 @@ theorem exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_differ
           (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
             connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU) ≤
         (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 := by
-  obtain ⟨B0, B1, hB0, hB1, hpair⟩ := lieOmega_pair_h2 (I := I) (M := M) hDim g
+  obtain ⟨B0, B1, hB0, hB1, hpair⟩ := LowRegularity.Solution.lieOmega_pair_h2 (I := I) (M := M) hDim g
   exact ⟨B0, B1, hB0, hB1,
     fun gT gU T U hT hU hTtie hUtie δ hδ_le hδ0 hδT hδU hδZ
       R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hTU2 hTU3 =>
@@ -120,11 +113,11 @@ private theorem covariantJetNormSq_connectionDifferenceQuadraticCurvatureTerm_de
     (hX : covariantJetNormSq (I := I) (M := M) g 2 X ≤ K)
     (hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ K) :
     covariantJetNormSq (I := I) (M := M) g 2
-        (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) X + X +
-          domDomCongrSection (I := I) g TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour Y +
-          domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) Y +
-          domDomCongrSection (I := I) g lrPermB Y +
-          domDomCongrSection (I := I) g lrPermC Y) ≤ 94 * K :=
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) X + X +
+          Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g RicciLinearization.PalatiniDecomposition.bilinearSlotInsertionCoefficientReindexPermFour Y +
+          Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) Y +
+          Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g lrPermB Y +
+          Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g lrPermC Y) ≤ 94 * K :=
   covariantJetNormSq_sum_six_le (I := I) (M := M) g 2 _ _ _ _ _ _
     (by rw [covariantJetNormSq_domDomCongrSection]; exact hX) hX
     (by rw [covariantJetNormSq_domDomCongrSection]; exact hY) (by rw [covariantJetNormSq_domDomCongrSection]; exact hY)
@@ -243,7 +236,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
     have e1 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
         (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
-      (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
+      (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
         (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
           connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU))
     have e2 := happ
@@ -251,23 +244,23 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
           (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
         bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
           (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
-      (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
+      (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
         (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT))
     rw [covariantJetNormSq_domDomCongrSection] at e1
     rw [covariantJetNormSq_domDomCongrSection] at e2
     linarith
   have hsplit : connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gT -
       connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gU =
-      domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1)
+      Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1)
           (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gU) +
         (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gU) +
-        domDomCongrSection (I := I) g TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour
+        Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g RicciLinearization.PalatiniDecomposition.bilinearSlotInsertionCoefficientReindexPermFour
           (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU) +
-        domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2)
+        Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2)
           (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU) +
-        domDomCongrSection (I := I) g lrPermB
+        Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g lrPermB
           (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU) +
-        domDomCongrSection (I := I) g lrPermC
+        Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g lrPermC
           (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU) := by
     simp only [connectionDifferenceQuadraticCurvatureTerm, connectionDifferenceQuadraticCurvatureTerm, connectionDifferenceQuadraticPairedTensor,
       connectionDifferenceQuadraticPairedTensor, connectionDifferenceQuadraticComposedTensor, connectionDifferenceQuadraticComposedTensor, Analysis.Sobolev.domDomCongrSection_sub]
@@ -286,9 +279,9 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
           ccTensorBilin (I := I) g T x u v =
             ccTensorBilin (I := I) g T x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
@@ -323,17 +316,17 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
       ccTensorBilin (I := I) g P x u v =
         ccTensorBilin (I := I) g P x v u := by
     intro x u v
-    simp only [hcP, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [hcP, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hT x u v
+    simpa only [Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hT x u v
   have hPtie : ∀ (x : M) (u v : TangentSpace I x),
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
     intro x u v
     simpa only [hgm, hcP, convexPerturbation, smul_zero, zero_add] using
       metricPerturbationPath_inner_of_mem (I := I) g T 0 hδT hδZ hs_mem x u v
-  have hδP : gFibreOpBound (I := I) (M := M) g
+  have hδP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ := by
     intro x u v
     have hraw := convexPerturbation_gFibreOpBound_abs
@@ -374,7 +367,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
         (-1 : ℝ) • connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gm := by
     rw [hgm, deTurckLieCovariantDerivativeRemainderTensor_eq (I := I) (M := M) g T hδT hδZ s]
     module
-  have hs22 : (s / 2) ^ 2 ≤ 1 := div_two_sq_le_one_of_nonneg_of_le_one hs.1 hs.2
+  have hs22 : (s / 2) ^ 2 ≤ 1 := LowRegularity.Solution.div_two_sq_le_one_of_nonneg_of_le_one hs.1 hs.2
   have hu0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2
       (riemannCurvatureCoefficientField (I := I) (M := M) g T) := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hfin : 2 * (Cc * A ^ 2 +
@@ -451,11 +444,11 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D3 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D3 →
@@ -517,18 +510,18 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
       ccTensorBilin (I := I) g P x u v =
         ccTensorBilin (I := I) g P x v u := by
     intro x u v
-    simp only [hcP, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [hcP, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hT x u v
+    simpa only [Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hT x u v
   have hQsymm : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g Q x u v =
         ccTensorBilin (I := I) g Q x v u := by
     intro x u v
-    simp only [hcQ, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [hcQ, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hU x u v
+    simpa only [Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hU x u v
   have hPtie : ∀ (x : M) (u v : TangentSpace I x),
       gmT.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
@@ -541,7 +534,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
     intro x u v
     simpa only [hgmU, hcQ, convexPerturbation, smul_zero, zero_add] using
       metricPerturbationPath_inner_of_mem (I := I) g U 0 hδU hδZ hs_mem x u v
-  have hδP : gFibreOpBound (I := I) (M := M) g
+  have hδP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ := by
     intro x u v
     have hraw := convexPerturbation_gFibreOpBound_abs
@@ -551,7 +544,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
         abs_of_nonneg hs.1]
       ring
     simpa only [hcP, convexPerturbation, smul_zero, zero_add, heq] using hraw
-  have hδQ : gFibreOpBound (I := I) (M := M) g
+  have hδQ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g Q) δ := by
     intro x u v
     have hraw := convexPerturbation_gFibreOpBound_abs
@@ -693,7 +686,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
     rw [hgmT, hgmU, deTurckLieCovariantDerivativeRemainderTensor_eq (I := I) (M := M) g T hδT hδZ s,
       deTurckLieCovariantDerivativeRemainderTensor_eq (I := I) (M := M) g U hδU hδZ s]
     module
-  have hs22 : (s / 2) ^ 2 ≤ 1 := div_two_sq_le_one_of_nonneg_of_le_one hs.1 hs.2
+  have hs22 : (s / 2) ^ 2 ≤ 1 := LowRegularity.Solution.div_two_sq_le_one_of_nonneg_of_le_one hs.1 hs.2
   have hcf0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2
       (riemannCurvatureCoefficientField (I := I) (M := M) g T -
         riemannCurvatureCoefficientField (I := I) (M := M) g U) := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) g _
@@ -766,13 +759,13 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
 
 noncomputable def deTurckLieCovariantDerivativeRemainderPairTrace
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) {δ : ℝ}
-    (hδT : gFibreOpBound (I := I) (M := M) g
+    (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
     (s : ℝ) : SmoothCcTensor g 2 6 :=
-  rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-    (slotExtendIter (I := I) (M := M) g 0 4 2
+  Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+    (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
       (deTurckLieCovariantDerivativeRemainderTensor
         (I := I) (M := M) g T hδT hδZ s))
 
@@ -786,9 +779,9 @@ theorem exists_deTurckLieCovariantDerivativeRemainderPairTrace_covariantJetNormS
           ccTensorBilin (I := I) g T x u v =
             ccTensorBilin (I := I) g T x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
@@ -806,24 +799,24 @@ theorem exists_deTurckLieCovariantDerivativeRemainderPairTrace_covariantJetNormS
     (hDr R hR), ?_⟩
   intro T hT δ hδ_le hδ0 hδT hδZ R A hR hA hT2 hT3 s hs
   unfold deTurckLieCovariantDerivativeRemainderPairTrace
-  have hIter : slotExtendIter (I := I) (M := M) g 0 4 2
+  have hIter : Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
       (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s) =
-      slotExtend (I := I) (M := M) g 1 5
-        (slotExtend (I := I) (M := M) g 0 4
+      OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 5
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4
           (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) := rfl
   have hbase := hr4 T hT hδ_le hδ0 hδT hδZ R A hR hA hT2 hT3 hs
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g 0 4 2
+        (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) =
       covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 1 5
-          (slotExtend (I := I) (M := M) g 0 4
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 5
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) := by
       rw [hIter, covariantJetNormSq_rsDomDomCongrSection]
     _ ≤ fr * covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 0 4
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4
           (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) :=
       covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 5 _
     _ ≤ fr * (fr * covariantJetNormSq (I := I) (M := M) g 2
@@ -847,11 +840,11 @@ theorem exists_deTurckLieCovariantDerivativeRemainderPairTrace_covariantJetNormS
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D3 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D3 →
@@ -876,30 +869,30 @@ theorem exists_deTurckLieCovariantDerivativeRemainderPairTrace_covariantJetNormS
     hT2 hU2 hT3 hU3 hTU3 s hs
   unfold deTurckLieCovariantDerivativeRemainderPairTrace
   have hXsub :
-      rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g 0 4 2
+      Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-        rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g 0 4 2
+        Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)) =
-      rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-        (slotExtend (I := I) (M := M) g 1 5
-          (slotExtend (I := I) (M := M) g 0 4
+      Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 5
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s -
               deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) := by
-    rw [← Analysis.Sobolev.rsDomDomCongr_sub, slotExtend_sub, slotExtend_sub]
+    rw [← DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongr_sub, OperatorField.Basic.Spectral.slotExtend_sub, OperatorField.Basic.Spectral.slotExtend_sub]
     rfl
   have hbase := hr4p T U hT hU hδ_le hδ0 hδT hδU hδZ R A D3 hR hA hD3
     hT2 hU2 hT3 hU3 hTU3 hs
   rw [hXsub, covariantJetNormSq_rsDomDomCongrSection]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 1 5
-          (slotExtend (I := I) (M := M) g 0 4
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 5
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s -
               deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) ≤
       fr * covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 0 4
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4
           (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s -
             deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)) :=
       covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 5 _
@@ -926,11 +919,11 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A A4 D2 D3 D4 N : ℝ),
@@ -944,19 +937,19 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 4 (T - U) ≤ D4 ^ 2 →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
           ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
-              lieDecompositionQ lieDecompositionEps s) -
+              Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s) -
           (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
-              lieDecompositionQ lieDecompositionEps s)) ≤
+              Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s)) ≤
         (B0 R * (1 + A) * (D4 + D3 + D2 + N) +
           B1 R * A4 * (D3 + N)) ^ 2 := by
   obtain ⟨Ca, hCa, happ⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 2
@@ -1012,21 +1005,21 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
     intro x u v
     simpa only [hgmU, hcQ, convexPerturbation, smul_zero, zero_add] using
       metricPerturbationPath_inner_of_mem (I := I) g U 0 hδU hδZ hs_mem x u v
-  have hPn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρp := by
-    rw [hcP, ccTensorToHs_smul, norm_smul]
+  have hPn : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρp := by
+    rw [hcP, TensorHilbert.CovariantJet.ccTensorToHs_smul, norm_smul]
     exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
       (by simpa using hTn.trans (min_le_left _ _))
-  have hQn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρp := by
-    rw [hcQ, ccTensorToHs_smul, norm_smul]
+  have hQn : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρp := by
+    rw [hcQ, TensorHilbert.CovariantJet.ccTensorToHs_smul, norm_smul]
     exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
       (by simpa using hUn.trans (min_le_left _ _))
-  have hQnb : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρb := by
-    rw [hcQ, ccTensorToHs_smul, norm_smul]
+  have hQnb : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρb := by
+    rw [hcQ, TensorHilbert.CovariantJet.ccTensorToHs_smul, norm_smul]
     exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
       (by simpa using hUn.trans (min_le_right _ _))
-  have hPQn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
+  have hPQn : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
     have hPQ : P - Q = s • (T - U) := by rw [hcP, hcQ, smul_sub]
-    rw [hPQ, ccTensorToHs_smul, norm_smul]
+    rw [hPQ, TensorHilbert.CovariantJet.ccTensorToHs_smul, norm_smul]
     exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
       (by simpa using hTUn)
   set a : ℝ := Real.sqrt (Cip * (R * A4)) with hadef
@@ -1064,10 +1057,10 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
                 Equiv.swap (0 : Fin 4) 1,
               Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
             ![(-1 : ℝ), -1, 1] s =
-      (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+      (-1 : ℝ) • OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g 0 4 2
+        (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) := by
     rw [hgmT]
     exact lieCov_residual (I := I) (M := M) g T hδ_lt hδT hδZ hT hs
@@ -1080,41 +1073,41 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
                 Equiv.swap (0 : Fin 4) 1,
               Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
             ![(-1 : ℝ), -1, 1] s =
-      (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+      (-1 : ℝ) • OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g 0 4 2
+        (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) := by
     rw [hgmU]
     exact lieCov_residual (I := I) (M := M) g U hδ_lt hδU hδZ hU hs
   rw [deTurckLieTopOrderPairingFamily_eq_deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g T hδT hδZ s,
     deTurckLieTopOrderPairingFamily_eq_deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g U hδU hδZ s, hUT, hUU]
   have htel :
-      (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+      (-1 : ℝ) • OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-            (slotExtendIter (I := I) (M := M) g 0 4 2
+          (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+            (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) -
-        (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+        (-1 : ℝ) • OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-            (slotExtendIter (I := I) (M := M) g 0 4 2
+          (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+            (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) =
-      (-1 : ℝ) • (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+      (-1 : ℝ) • (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT -
             cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-            (slotExtendIter (I := I) (M := M) g 0 4 2
+          (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+            (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) +
-        ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-              (slotExtendIter (I := I) (M := M) g 0 4 2
+          (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+              (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-            rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-              (slotExtendIter (I := I) (M := M) g 0 4 2
+            Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+              (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)))) := by
-    rw [operatorFieldComposition_sub_left, ccOperatorFieldComp_sub_right]
+    rw [OperatorField.operatorFieldComposition_sub_left, OperatorField.ccOperatorFieldComp_sub_right]
     module
   rw [htel, Analysis.Sobolev.covariantJetNormSq_smul, neg_one_sq, one_mul]
   have hPairD : covariantJetNormSq (I := I) (M := M) g 2
@@ -1127,8 +1120,8 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
       (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU) ≤ Bp ^ 2 :=
     hlcvb Q gmU hQtie hQnb
   have hXT : covariantJetNormSq (I := I) (M := M) g 2
-      (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-        (slotExtendIter (I := I) (M := M) g 0 4 2
+      (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+        (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
           (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) ≤
       Dx R * (pl2 * pl2) := by
     refine (hcovb T hT hδ_le hδ0 hδT hδZ R a hR ha0 hT2 hT3i hs).trans
@@ -1136,11 +1129,11 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
     rw [hpl2]
     ring
   have hXD : covariantJetNormSq (I := I) (M := M) g 2
-      (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g 0 4 2
+      (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-        rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g 0 4 2
+        Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) ≤
       Cx R * ((pl2 * pl2) * D3 ^ 2) := by
     refine (hcovp T U hT hU hδ_le hδ0 hδT hδU hδZ R a D3 hR ha0 hD3
@@ -1152,11 +1145,11 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
   have hc2 : (0 : ℝ) ≤ Ca * Bp ^ 2 * Cx R :=
     mul_nonneg (mul_nonneg hCa (sq_nonneg _)) (hCx R hR)
   have hT1 : covariantJetNormSq (I := I) (M := M) g 2
-      (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT -
           cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g 0 4 2
+        (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+          (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)))) ≤
       Ca * Cp ^ 2 * Dx R * ((pl2 * pl2) * u) := by
     refine (happ _ _).trans ?_
@@ -1170,13 +1163,13 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left hNu hpl4) hc1
   have hT2b : covariantJetNormSq (I := I) (M := M) g 2
-      (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-            (slotExtendIter (I := I) (M := M) g 0 4 2
+        (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+            (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-          rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-            (slotExtendIter (I := I) (M := M) g 0 4 2
+          Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+            (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)))) ≤
       Ca * Bp ^ 2 * Cx R * ((pl2 * pl2) * u) := by
     refine (happ _ _).trans ?_
@@ -1190,19 +1183,19 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left hD3le hpl4) hc2
   have hwhole : covariantJetNormSq (I := I) (M := M) g 2
-      (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT -
             cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-            (slotExtendIter (I := I) (M := M) g 0 4 2
+          (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+            (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
               (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s))) +
-        ccOperatorFieldComp (I := I) (M := M) g 2 6 2
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU)
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-              (slotExtendIter (I := I) (M := M) g 0 4 2
+          (Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+              (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s)) -
-            rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
-              (slotExtendIter (I := I) (M := M) g 0 4 2
+            Tensor.rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+              (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)))) ≤
       Bh R * ((pl2 * pl2) * u) := by
     calc
@@ -1221,7 +1214,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
   simp only [B0, B1]
   exact quartic_product_sum_le_interpolation_square (hBhnn R hR) hCip hR hA hA4 hD2 hD3 hD4 hN hasq
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity
 
 end
 end
@@ -1230,47 +1223,46 @@ section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev
-  (deTurckLieConnectionDifferenceDerivCoeffField deTurckLieCovariantDerivativeInsertionField
-   iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero metricConnectionDifferenceLoweredCoefficient
-   rsDomDomCongrSection rsDomDomCongrSection_toSection)
+open DifferentialGeometry.Geometry.OperatorField.Defs.Connection
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
+open DifferentialGeometry.Analysis.Sobolev (deTurckLieConnectionDifferenceDerivCoeffField deTurckLieCovariantDerivativeInsertionField metricConnectionDifferenceLoweredCoefficient)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero)
+open DifferentialGeometry.Geometry.Operator.Tensor (rsDomDomCongrSection rsDomDomCongrSection_toSection)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApplication_add_left operatorFieldApplication_add_right operatorFieldApply_assoc operatorFieldApplication_smul_left operatorFieldApplication_smul_right operatorFieldApplication_sub_left operatorFieldApplication_toSection ccOperatorFieldComp operatorFieldComposition_slotExtend_apply operatorFieldComposition_toSection operatorFieldComposition_zero_eq_operatorFieldApply ccInputSlotSymm ccInputSlotSymm ccOperatorFieldComp ccSlotSwapField ccSlotSwapField_toSection deTurckLieTopOrderPairingFamily lieCorrectionZeroMixedConnection lieCorrectionZeroKappa lieCorrectionZeroRiemann lieCorrectionZeroVectorBundle lieCorrectionZeroField operatorFieldApply permCoeff ricciConnectionDifferenceQuadraticTerm ricciConnectionDifferenceQuadraticKernel rsDomDomCongr slotExtend slotSwapFib slotSwapFib_apply slotExtendFib_apply slotExtend_toSection slotExtendIter ccTensor02Symm_eq_self tail_base_split toModel_rsDomDomCongr_apply)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (operatorFieldApply operatorFieldApplication_toSection operatorFieldApply slotExtend slotExtendFib_apply slotExtend_toSection)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral (operatorFieldApplication_add_left operatorFieldApplication_add_right operatorFieldApplication_smul_left operatorFieldApplication_smul_right operatorFieldApplication_sub_left)
+open DifferentialGeometry.Geometry.Connection.OperatorField (operatorFieldApply_assoc ccOperatorFieldComp operatorFieldComposition_slotExtend_apply operatorFieldComposition_toSection operatorFieldComposition_zero_eq_operatorFieldApply ccOperatorFieldComp)
+open DifferentialGeometry.Analysis.Spectral (ccInputSlotSymm ccInputSlotSymm ccSlotSwapField ccSlotSwapField_toSection deTurckLieTopOrderPairingFamily lieCorrectionZeroMixedConnection lieCorrectionZeroRiemann lieCorrectionZeroVectorBundle lieCorrectionZeroField permCoeff ricciConnectionDifferenceQuadraticTerm ricciConnectionDifferenceQuadraticKernel rsDomDomCongr slotSwapFib slotSwapFib_apply Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self tail_base_split toModel_rsDomDomCongr_apply)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm (lieCorrectionZeroKappa)
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication (slotExtendIter)
 
-open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc slotInsertEndoCc_toSection koszulCovectorCoefficient_apply)
-open DifferentialGeometry.Geometry.Curvature (slotInsertEndoFib_apply_eval)
-open DifferentialGeometry.Analysis.Spectral
-  (ricciQuadraticPermutationCycleZeroOneThreeTwo ricciQuadraticPermutationCycleZeroOneTwo
-    ricciQuadraticPermutationCycleZeroThreeOneTwo ricciQuadraticPermutationCycleZeroThreeTwo
-    ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapBlocks
-    ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapZeroTwo)
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion (slotInsertEndoCc)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus (slotInsertEndoCc_toSection)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference (koszulCovectorCoefficient_apply)
+open DifferentialGeometry.Geometry.TensorField (slotInsertEndoFib_apply_eval)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne (ricciQuadraticPermutationCycleZeroOneThreeTwo ricciQuadraticPermutationCycleZeroOneTwo ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapBlocks ricciQuadraticPermutationSwapZeroOne)
+open DifferentialGeometry.Analysis.Spectral (ricciQuadraticPermutationCycleZeroThreeOneTwo ricciQuadraticPermutationCycleZeroThreeTwo ricciQuadraticPermutationSwapZeroTwo)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
-namespace LieCorrectionZeroFiberOperators
+namespace RicciDeTurckPairing
 
 abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne :=
-  DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
+  DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
 
 abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne :=
-  DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+  DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
 
 abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour :=
-  DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
+  DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
 
-end LieCorrectionZeroFiberOperators
+end RicciDeTurckPairing
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1288,12 +1280,12 @@ omit [I.Boundaryless] in
 theorem ricciCovariantDerivativeConnectionDifference_self
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     operatorFieldApply (I := I) (M := M) g 2 2
-        (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gm T) T =
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gm T) T =
       operatorFieldApply (I := I) (M := M) g 3 2
-        (RicciDeTurckLowOrder.ricciConnectionDerivativeTransposedCoefficient (I := I) (M := M) g gm T)
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeTransposedCoefficient (I := I) (M := M) g gm T)
         (iteratedCovGrad (I := I) g 0 2 1 T) := by
   rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
-  exact RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder_apply (I := I) (M := M) g gm T T
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder_apply (I := I) (M := M) g gm T T
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma slotExtendIter_two_zero_two_apply (g : SmoothRiemannianMetric I M)
@@ -1302,14 +1294,14 @@ private lemma slotExtendIter_two_zero_two_apply (g : SmoothRiemannianMetric I M)
       (slotExtendIter (I := I) (M := M) g 0 2 2 K).toSection x) D =
     Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 2) x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from K.toSection x)
-        (unitTensor (I := I) (M := M) x)) D := by
+        (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) D := by
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
   beta_reduce
   set kappa : Tensor0SSpace 2 I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from K.toSection x)
-      (unitTensor (I := I) (M := M) x) with hkappa
+      (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x) with hkappa
   have hLHS : Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
         (slotExtendIter (I := I) (M := M) g 0 2 2 K).toSection x) D) m =
@@ -1323,7 +1315,7 @@ private lemma slotExtendIter_two_zero_two_apply (g : SmoothRiemannianMetric I M)
               (slotExtendIter (I := I) (M := M) g 0 2 1 K).toSection x) D
           from rfl]
     rw [show m = Fin.cons (m 0) (Fin.tail m) from (Fin.cons_self_tail m).symm]
-    rw [slotExtendFib_apply_eval (I := I) (M := M) 1 3 x _ D
+    rw [DifferentialGeometry.Geometry.OperatorField.Basic.Connection.slotExtendFib_apply_eval (I := I) (M := M) 1 3 x _ D
       (m 0) (Fin.tail m)]
     set D₁ : Tensor0SSpace 1 I x :=
       tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D
@@ -1338,7 +1330,7 @@ private lemma slotExtendIter_two_zero_two_apply (g : SmoothRiemannianMetric I M)
         Fin.cons (m 1) (fun j : Fin 2 => m (Fin.natAdd 2 j)) from by
       funext k
       fin_cases k <;> rfl]
-    rw [slotExtendFib_apply_eval (I := I) (M := M) 0 2 x _ D₁
+    rw [DifferentialGeometry.Geometry.OperatorField.Basic.Connection.slotExtendFib_apply_eval (I := I) (M := M) 0 2 x _ D₁
       (m 1) (fun j : Fin 2 => m (Fin.natAdd 2 j))]
     rw [Analysis.Sobolev.tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
     rw [ContinuousLinearMap.map_smul]
@@ -1346,7 +1338,7 @@ private lemma slotExtendIter_two_zero_two_apply (g : SmoothRiemannianMetric I M)
       smul_apply, smul_eq_mul]
     have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =
         Tensor0SSpace.toModel D ![m 0, m 1] := by
-      rw [hD₁, TensorMultilinear.tensor0S_curry_toModel_apply
+      rw [hD₁, Multilinear.Bundle.tensor0S_curry_toModel_apply
         (I := I) (M := M) (n := 1) (T := D) (v0 := m 0)
         (vs := fun _ : Fin 1 => m 1)]
       congr 1
@@ -1372,14 +1364,14 @@ private lemma slotExtendIter_three_zero_two_apply (g : SmoothRiemannianMetric I 
       (slotExtendIter (I := I) (M := M) g 0 2 3 K).toSection x) D =
     Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 3) (q := 2) x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from K.toSection x)
-        (unitTensor (I := I) (M := M) x)) D := by
+        (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) D := by
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
   beta_reduce
   set kappa : Tensor0SSpace 2 I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from K.toSection x)
-      (unitTensor (I := I) (M := M) x) with hkappa
+      (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x) with hkappa
   have hLHS : Tensor0SSpace.toModel
       ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 5 I x from
         (slotExtendIter (I := I) (M := M) g 0 2 3 K).toSection x) D) m =
@@ -1393,7 +1385,7 @@ private lemma slotExtendIter_three_zero_two_apply (g : SmoothRiemannianMetric I 
               (slotExtendIter (I := I) (M := M) g 0 2 2 K).toSection x) D
           from rfl]
     rw [show m = Fin.cons (m 0) (Fin.tail m) from (Fin.cons_self_tail m).symm]
-    rw [slotExtendFib_apply_eval (I := I) (M := M) 2 4 x _ D
+    rw [DifferentialGeometry.Geometry.OperatorField.Basic.Connection.slotExtendFib_apply_eval (I := I) (M := M) 2 4 x _ D
       (m 0) (Fin.tail m)]
     set D₂ : Tensor0SSpace 2 I x :=
       tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D
@@ -1405,7 +1397,7 @@ private lemma slotExtendIter_three_zero_two_apply (g : SmoothRiemannianMetric I 
     have hD₂val : Tensor0SSpace.toModel D₂
         ((Fin.tail m : Fin 4 → E) ∘ Fin.castAdd 2) =
         Tensor0SSpace.toModel D ![m 0, m 1, m 2] := by
-      rw [hD₂, TensorMultilinear.tensor0S_curry_toModel_apply
+      rw [hD₂, Multilinear.Bundle.tensor0S_curry_toModel_apply
         (I := I) (M := M) (n := 2) (T := D) (v0 := m 0)
         (vs := (Fin.tail m : Fin 4 → E) ∘ Fin.castAdd 2)]
       congr 1
@@ -1427,7 +1419,7 @@ noncomputable def metricConnectionDifferenceLoweringCoefficient
     (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 3 3
     (permCoeff (I := I) (M := M) g (finRotate 3).symm)
-    (Geometry.Connection.koszulOp (I := I) (M := M) g)
+    (Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.koszulOp (I := I) (M := M) g)
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1441,23 +1433,23 @@ theorem metricConnectionDifferenceLoweringCoefficient_apply
         g.inner x u v + ccTensorBilinSymm (I := I) g T x u v) :
     ccOperatorFieldComp (I := I) (M := M) g 0 3 3
         (metricConnectionDifferenceLoweringCoefficient (I := I) (M := M) g)
-        (covGrad (I := I) (M := M) g 0 2 T) =
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) =
       lieCorrectionZeroKappa (I := I) (M := M) g gm g := by
-  rw [operatorFieldComposition_zero_eq_operatorFieldApply, metricConnectionDifferenceLoweringCoefficient, ← Analysis.Spectral.operatorFieldApply_assoc]
+  rw [operatorFieldComposition_zero_eq_operatorFieldApply, metricConnectionDifferenceLoweringCoefficient, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
   rw [show operatorFieldApply (I := I) (M := M) g 3 3
-      (Geometry.Connection.koszulOp (I := I) (M := M) g)
-      (covGrad (I := I) (M := M) g 0 2 T) =
-        koszulCovecCc (I := I) g T by
+      (Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.koszulOp (I := I) (M := M) g)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) =
+        DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g T by
       simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
         koszulCovectorCoefficient_apply (I := I) (M := M) g T hT]
   have hp : operatorFieldApply (I := I) (M := M) g 3 3
       (permCoeff (I := I) (M := M) g (finRotate 3).symm)
-      (koszulCovecCc (I := I) g T) =
-        domDomCongrSection (I := I) g (finRotate 3).symm
-          (koszulCovecCc (I := I) g T) := by
+      (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g T) =
+        Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3).symm
+          (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g T) := by
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
-      ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (finRotate 3).symm
-        (koszulCovecCc (I := I) g T)
+      Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (finRotate 3).symm
+        (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g T)
   rw [hp]
   exact (Analysis.Sobolev.kappa_self (I := I) (M := M) g gm T htie).symm
 
@@ -1482,24 +1474,24 @@ theorem tensorThreeTwoProductCoefficient_apply
   have hp (ρ : Equiv.Perm (Fin 5)) (S : SmoothCcTensor g 0 5) :
       ccOperatorFieldComp (I := I) (M := M) g 0 5 5
           (permCoeff (I := I) (M := M) g ρ) S =
-        domDomCongrSection (I := I) g ρ S := by
-    simpa only [ccOperatorFieldComp] using ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g ρ S
+        Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g ρ S := by
+    simpa only [ccOperatorFieldComp] using Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g ρ S
   rw [operatorFieldComposition_zero_eq_operatorFieldApply, operatorFieldComposition_zero_eq_operatorFieldApply, tensorThreeTwoProductCoefficient,
-    ← Analysis.Spectral.operatorFieldApply_assoc, ← operatorFieldComposition_zero_eq_operatorFieldApply, hp]
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
+    ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← operatorFieldComposition_zero_eq_operatorFieldApply, hp]
+  apply Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
   intro x
-  rw [domDomCongrSection_unitModel]
+  rw [Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel]
   apply ContinuousMultilinearMap.ext
   intro m
   rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rw [unitModel, unitModel, operatorFieldApplication_toSection, operatorFieldApplication_toSection,
+  rw [Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, operatorFieldApplication_toSection, operatorFieldApplication_toSection,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   rw [slotExtendIter_three_zero_two_apply (I := I) (M := M) g W x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-        K.toSection x) (unitTensor (I := I) (M := M) x)),
+        K.toSection x) (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)),
     Analysis.Sobolev.slotExtendIter_rank_two_by_rank_three_apply (I := I) (M := M) g K x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-        W.toSection x) (unitTensor (I := I) (M := M) x))]
+        W.toSection x) (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))]
   rw [Tensor0SSpace.rightProductContinuousLinearMap_apply, Tensor0SSpace.rightProductContinuousLinearMap_apply,
     Tensor0SSpace.toModel_ofModel, Tensor0SSpace.toModel_ofModel,
     Bundle.continuousMultilinearMap.modelProduct_apply,
@@ -1531,13 +1523,13 @@ noncomputable def lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient
     (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 2 σlast)
     (ccOperatorFieldComp (I := I) (M := M) g 3 6 4
       (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 4
-        LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
+        RicciDeTurckPairing.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
       (ccOperatorFieldComp (I := I) (M := M) g 3 3 6
         (slotExtendIter (I := I) (M := M) g 0 3 3
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm gB))
         (ccOperatorFieldComp (I := I) (M := M) g 3 5 3
           (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 3
-            LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+            RicciDeTurckPairing.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
           (ccOperatorFieldComp (I := I) (M := M) g 3 3 5
             (tensorThreeTwoProductCoefficient (I := I) (M := M) g W)
             (metricConnectionDifferenceLoweringCoefficient (I := I) (M := M) g)))))
@@ -1557,7 +1549,7 @@ theorem lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply
         (Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB σlast) W =
       operatorFieldApply (I := I) (M := M) g 3 2
         (lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gm gB W σlast)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   have hprod :
       operatorFieldApply (I := I) (M := M) g 2 5
           (slotExtendIter (I := I) (M := M) g 0 3 2
@@ -1571,31 +1563,31 @@ theorem lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply
   have hconn :
       operatorFieldApply (I := I) (M := M) g 3 3
           (metricConnectionDifferenceLoweringCoefficient (I := I) (M := M) g)
-          (covGrad (I := I) (M := M) g 0 2 P) =
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) =
         metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g := by
     change operatorFieldApply (I := I) (M := M) g 3 3
         (metricConnectionDifferenceLoweringCoefficient (I := I) (M := M) g)
-        (covGrad (I := I) (M := M) g 0 2 P) =
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) =
       lieCorrectionZeroKappa (I := I) (M := M) g gm g
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
       metricConnectionDifferenceLoweringCoefficient_apply (I := I) (M := M) g gm P hP htie
   rw [Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion]
   conv_lhs =>
-    rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
+    rw [← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
   rw [hprod, ← hconn]
   rw [lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient]
   conv_rhs =>
-    rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc,
-      ← Analysis.Spectral.operatorFieldApply_assoc]
+    rw [← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc,
+      ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
 
 noncomputable def lieCorrectionZeroMixedConnectionDerivativeCoefficient
     (g gm gB : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 2 :=
   (2 : ℝ) •
     (lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gm gB W
-        LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
+        RicciDeTurckPairing.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
       lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gm gB W
-        (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
+        (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * RicciDeTurckPairing.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1611,12 +1603,12 @@ theorem lieCorrectionZeroMixedConnectionDerivativeCoefficient_apply
         (Analysis.Sobolev.lieCorrectionZeroMixedConnectionExpansion (I := I) (M := M) g gm gB) W =
       operatorFieldApply (I := I) (M := M) g 3 2
         (lieCorrectionZeroMixedConnectionDerivativeCoefficient (I := I) (M := M) g gm gB W)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   rw [Analysis.Sobolev.lieCorrectionZeroMixedConnectionExpansion, operatorFieldApplication_smul_left, operatorFieldApplication_add_left]
   have hhalf := lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply (I := I) (M := M) g gm gB P W
-    LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne hP htie
+    RicciDeTurckPairing.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne hP htie
   have hhalf' := lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply (I := I) (M := M) g gm gB P W
-    (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) hP htie
+    (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * RicciDeTurckPairing.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) hP htie
   rw [hhalf, hhalf']
   rw [lieCorrectionZeroMixedConnectionDerivativeCoefficient, operatorFieldApplication_smul_left, operatorFieldApplication_add_left]
 
@@ -1624,14 +1616,14 @@ noncomputable def lieCorrectionZeroVectorBundleUnscaledDerivativeCoefficient
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-    (reindexedCometricDoubleTrace (I := I) (M := M) g gm)
+    (LieCorrection.ZeroOrder.Coefficient.reindexedCometricDoubleTrace (I := I) (M := M) g gm)
     (ccOperatorFieldComp (I := I) (M := M) g 3 1 4
-      (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm)
+      (LieCorrection.ZeroOrder.Coefficient.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm)
       (ccOperatorFieldComp (I := I) (M := M) g 3 1 1
-        (cometricRaiseSlot0Field (I := I) (M := M) g 0 W)
+        (DifferentialGeometry.Geometry.Operator.Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 0 W)
         (ccOperatorFieldComp (I := I) (M := M) g 3 3 1
           (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
-          (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))))
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))))
 
 noncomputable def lieCorrectionZeroVectorBundleDerivativeCoefficient
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
@@ -1648,29 +1640,29 @@ theorem lieCorrectionZeroVectorBundleDerivativeCoefficient_apply
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 2
-        (lieCorrectionZeroVectorBundleExpansion (I := I) (M := M) g gm) W =
+        (LieCorrection.ZeroOrder.VectorBundle.lieCorrectionZeroVectorBundleExpansion (I := I) (M := M) g gm) W =
       operatorFieldApply (I := I) (M := M) g 3 2
         (lieCorrectionZeroVectorBundleDerivativeCoefficient (I := I) (M := M) g gm W)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
-  have hip := operatorFieldApplication_ipLowCc_eq_cometricRaiseSlot0Field (I := I) (M := M) g (deTurckVectorFieldCovector (I := I) (M := M) g gm g) W
-  have hw := deTurckVectorFieldCovector_eq_reindexedPureTrace_ccOperatorFieldComp (I := I) (M := M) g gm
-  have hconn := RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator_apply (I := I) (M := M) g gm P hP htie
-  rw [lieCorrectionZeroVectorBundleExpansion, operatorFieldApplication_smul_left]
-  rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
+  have hip := OperatorField.operatorFieldApplication_ipLowCc_eq_cometricRaiseSlot0Field (I := I) (M := M) g (DeTurckVectorField.deTurckVectorFieldCovector (I := I) (M := M) g gm g) W
+  have hw := LieCorrection.ZeroOrder.VectorBundle.deTurckVectorFieldCovector_eq_reindexedPureTrace_ccOperatorFieldComp (I := I) (M := M) g gm
+  have hconn := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator_apply (I := I) (M := M) g gm P hP htie
+  rw [LieCorrection.ZeroOrder.VectorBundle.lieCorrectionZeroVectorBundleExpansion, operatorFieldApplication_smul_left]
+  rw [← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
   rw [hip]
   rw [hw, operatorFieldComposition_zero_eq_operatorFieldApply]
   rw [← hconn]
   rw [operatorFieldComposition_zero_eq_operatorFieldApply]
   rw [lieCorrectionZeroVectorBundleDerivativeCoefficient, lieCorrectionZeroVectorBundleUnscaledDerivativeCoefficient, operatorFieldApplication_smul_left]
   conv_rhs =>
-    rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
+    rw [← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
 
 noncomputable def connectionDifferenceInsertionInnerDerivativeCoefficient
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 3 3
     (slotInsertEndoCc (I := I) (M := M) g 2
-      (symmRaiseEndo (I := I) (M := M) g W))
+      (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g W))
     (permCoeff (I := I) (M := M) g (finRotate 3))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -1678,14 +1670,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 private lemma unitModel_eq_ccTensorBilin_toModel
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2)
     (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g 2 S x v =
+    Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 S x v =
       ccTensorBilin (I := I) g S x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) := by
-  have h := unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x
+  have h := Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
-  change unitModel (I := I) (M := M) g 2 S x
+  change Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 S x
       ![tangentSpaceModelContinuousLinearEquiv (I := I) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)),
         tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -1702,14 +1694,14 @@ private lemma connContr11_insert_toModel
     (D : Tensor0SSpace 2 I x) (v : Fin 3 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁).toSection x) D) v =
+          (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁).toSection x) D) v =
       Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))),
           v 0] := by
-  rw [connectionDifferenceContrInsertionInnerField_toSection, connectionContraction_one_one_insert]
+  rw [RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField_toSection, Analysis.Parabolic.RicciLinearization.ConnectionDifference.connectionContraction_one_one_insert]
   congr 1
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1717,63 +1709,63 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem connectionDifferenceInsertionInnerDerivativeCoefficient_apply
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     operatorFieldApply (I := I) (M := M) g 2 3
-        (connectionDifferenceContrInsertionInnerField (I := I) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm)
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 3
         (connectionDifferenceInsertionInnerDerivativeCoefficient (I := I) (M := M) g W)
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) := by
-  rw [connectionDifferenceInsertionInnerDerivativeCoefficient, ← Analysis.Spectral.operatorFieldApply_assoc]
+        (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm) := by
+  rw [connectionDifferenceInsertionInnerDerivativeCoefficient, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
   rw [show operatorFieldApply (I := I) (M := M) g 3 3
       (permCoeff (I := I) (M := M) g (finRotate 3))
-      (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) =
-        domDomCongrSection (I := I) g (finRotate 3)
-          (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) by
+      (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm) =
+        Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3)
+          (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm) by
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
-      ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (finRotate 3)
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)]
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
+      Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (finRotate 3)
+        (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm)]
+  apply Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
   intro x
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [unitModel, unitModel, operatorFieldApplication_toSection, operatorFieldApplication_toSection,
+  rw [Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, operatorFieldApplication_toSection, operatorFieldApplication_toSection,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   rw [connContr11_insert_toModel]
-  change unitModel (I := I) (M := M) g 2 (ccTensor02Symm (I := I) (M := M) g W) x _ = _
+  change Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) x _ = _
   rw [unitModel_eq_ccTensorBilin_toModel]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
     ContinuousLinearEquiv.symm_apply_apply]
-  rw [smoothCcTensorBilinForm_ccTensor02Symm]
+  rw [Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.smoothCcTensorBilinForm_ccTensor02Symm]
   change _ = Tensor0SSpace.toModel
-    (DifferentialGeometry.Geometry.Curvature.slotInsertEndoFib (I := I) (M := M) 3 0 x
-      (symmRaiseEndo (I := I) (M := M) g W x)
+    (DifferentialGeometry.Geometry.TensorField.SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 3 0 x
+      (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g W x)
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (domDomCongrSection (I := I) g (finRotate 3)
-          (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)).toSection x)
-        (unitTensor (I := I) (M := M) x))) m
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3)
+          (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm)).toSection x)
+        (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))) m
   rw [slotInsertEndoFib_apply_eval]
-  change _ = unitModel (I := I) (M := M) g 3
-    (domDomCongrSection (I := I) g (finRotate 3)
-      (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) x
+  change _ = Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 3
+    (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3)
+      (Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) x
     (Function.update m 0
-      (tangentLinearMapToModel (symmRaiseEndo (I := I) (M := M) g W x) (m 0)))
-  rw [domDomCongrSection_unitModel, ContinuousMultilinearMap.domDomCongr_apply]
+      (tangentLinearMapToModel (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g W x) (m 0)))
+  rw [Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel, ContinuousMultilinearMap.domDomCongr_apply]
   rw [show (fun i =>
       Function.update m 0
-        (tangentLinearMapToModel (symmRaiseEndo (I := I) (M := M) g W x) (m 0))
+        (tangentLinearMapToModel (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g W x) (m 0))
           ((finRotate 3) i)) =
         ![m 1, m 2,
-          tangentLinearMapToModel (symmRaiseEndo (I := I) (M := M) g W x) (m 0)] by
+          tangentLinearMapToModel (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g W x) (m 0)] by
     funext j
     fin_cases j <;> rfl]
-  have hlow := connectionDifferenceLoweredCc_unitModel_apply (I := I) (M := M) g gm x
+  have hlow := Analysis.Parabolic.DeTurckRicci.VectorField.connectionDifferenceLoweredCc_unitModel_apply (I := I) (M := M) g gm x
     (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-      (![m 1, m 2, tangentLinearMapToModel (symmRaiseEndo (I := I) (M := M) g W x) (m 0)] i))
+      (![m 1, m 2, tangentLinearMapToModel (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g W x) (m 0)] i))
   simp only [ContinuousLinearEquiv.apply_symm_apply] at hlow
   rw [hlow]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons, tangentLinearMapToModel_apply,
     ContinuousLinearEquiv.symm_apply_apply]
-  rw [g.symm, symmRaiseEndo_apply, inner_symmRaiseEndo]
+  rw [g.symm, DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo_apply, DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.inner_symmRaiseEndo]
   exact ccTensorBilinSymm_symm (I := I) g W x _ _
 
 noncomputable def connectionDifferenceInsertionInnerActionCoefficient
@@ -1781,7 +1773,7 @@ noncomputable def connectionDifferenceInsertionInnerActionCoefficient
     SmoothCcTensor g 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 3 3
     (connectionDifferenceInsertionInnerDerivativeCoefficient (I := I) (M := M) g W)
-    (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)
 
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem connectionDifferenceInsertionInnerActionCoefficient_apply
@@ -1793,14 +1785,14 @@ theorem connectionDifferenceInsertionInnerActionCoefficient_apply
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 3
-        (connectionDifferenceContrInsertionInnerField (I := I) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm)
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 3
         (connectionDifferenceInsertionInnerActionCoefficient (I := I) (M := M) g gm W)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   rw [connectionDifferenceInsertionInnerDerivativeCoefficient_apply (I := I) (M := M) g gm W]
-  rw [← RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator_apply (I := I) (M := M) g gm P hP htie]
-  rw [connectionDifferenceInsertionInnerActionCoefficient, ← Analysis.Spectral.operatorFieldApply_assoc]
+  rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator_apply (I := I) (M := M) g gm P hP htie]
+  rw [connectionDifferenceInsertionInnerActionCoefficient, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
   rw [operatorFieldComposition_zero_eq_operatorFieldApply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -1808,38 +1800,38 @@ private theorem operatorFieldApplication_reindexCoefficientInputSlots_symmetrize
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (R : SmoothCcTensor g 2 s) (W : SmoothCcTensor g 0 2) :
     operatorFieldApply (I := I) (M := M) g 2 s
-        (reindexCoefficientInputSlots (I := I) (M := M) g 2 s R innerContractionInputSwap)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 s R RicciDeTurck.ConnectionDifference.OrderZero.innerContractionInputSwap)
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 2 s R
-        (ccTensor02Symm (I := I) (M := M) g W) := by
-  have hperm : innerContractionInputSwap = Equiv.swap (0 : Fin 2) 1 := by
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) := by
+  have hperm : RicciDeTurck.ConnectionDifference.OrderZero.innerContractionInputSwap = Equiv.swap (0 : Fin 2) 1 := by
     ext j
     fin_cases j <;> rfl
   rw [hperm]
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
+  apply Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
   intro x
-  rw [unitModel, unitModel, operatorFieldApplication_toSection, operatorFieldApplication_toSection,
+  rw [Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, operatorFieldApplication_toSection, operatorFieldApplication_toSection,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
-  rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply]
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply]
   have hu : Tensor0SSpace.ofModel
       (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
         (Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (ccTensor02Symm (I := I) (M := M) g W).toSection x)
-            (unitTensor (I := I) (M := M) x)))) =
+            (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W).toSection x)
+            (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)))) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ccTensor02Symm (I := I) (M := M) g W).toSection x)
-        (unitTensor (I := I) (M := M) x) := by
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W).toSection x)
+        (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x) := by
     apply Tensor0SSpace.toModel_injective
     change ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
         (Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (ccTensor02Symm (I := I) (M := M) g W).toSection x)
-            (unitTensor (I := I) (M := M) x))) =
+            (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W).toSection x)
+            (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (ccTensor02Symm (I := I) (M := M) g W).toSection x)
-          (unitTensor (I := I) (M := M) x))
+          (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W).toSection x)
+          (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))
     apply ContinuousMultilinearMap.ext
     intro v
     rw [ContinuousMultilinearMap.domDomCongr_apply]
@@ -1851,30 +1843,30 @@ private theorem operatorFieldApplication_reindexCoefficientInputSlots_symmetrize
       fin_cases j <;> rfl
     rw [hv]
     conv_rhs => rw [hv']
-    change unitModel (I := I) (M := M) g 2
-        (ccTensor02Symm (I := I) (M := M) g W) x ![v 1, v 0] =
-      unitModel (I := I) (M := M) g 2
-        (ccTensor02Symm (I := I) (M := M) g W) x ![v 0, v 1]
-    have hleft := unitModel_eq_ccTensorBilin_local (I := I) (M := M) g
-      (ccTensor02Symm (I := I) (M := M) g W) x
+    change Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) x ![v 1, v 0] =
+      Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) x ![v 0, v 1]
+    have hleft := Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.unitModel_eq_ccTensorBilin_local (I := I) (M := M) g
+      (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
-    have hright := unitModel_eq_ccTensorBilin_local (I := I) (M := M) g
-      (ccTensor02Symm (I := I) (M := M) g W) x
+    have hright := Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.unitModel_eq_ccTensorBilin_local (I := I) (M := M) g
+      (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
-    change unitModel (I := I) (M := M) g 2 (ccTensor02Symm (I := I) (M := M) g W) x
+    change Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)),
           tangentSpaceModelContinuousLinearEquiv (I := I) x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))] = _ at hleft
-    change unitModel (I := I) (M := M) g 2 (ccTensor02Symm (I := I) (M := M) g W) x
+    change Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)),
           tangentSpaceModelContinuousLinearEquiv (I := I) x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))] = _ at hright
     simp only [ContinuousLinearEquiv.apply_symm_apply] at hleft hright
-    rw [hleft, hright, smoothCcTensorBilinForm_ccTensor02Symm, smoothCcTensorBilinForm_ccTensor02Symm]
+    rw [hleft, hright, Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.smoothCcTensorBilinForm_ccTensor02Symm, Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.smoothCcTensorBilinForm_ccTensor02Symm]
     exact ccTensorBilinSymm_symm (I := I) g W x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
@@ -1885,10 +1877,10 @@ private noncomputable def nestedConnectionDifferenceKernelTerm_swapZeroOne_cycle
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeOneTwo)
     (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm)
+      (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
-        (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
+        (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm)))
 
 noncomputable def ricciQuadraticKernelDerivativeNestedTerm
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
@@ -1897,7 +1889,7 @@ noncomputable def ricciQuadraticKernelDerivativeNestedTerm
   ccOperatorFieldComp (I := I) (M := M) g 3 4 4
       (permCoeff (I := I) (M := M) g out)
     (ccOperatorFieldComp (I := I) (M := M) g 3 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm)
+      (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
       (ccOperatorFieldComp (I := I) (M := M) g 3 3 3
         (permCoeff (I := I) (M := M) g mid)
         (connectionDifferenceInsertionInnerActionCoefficient (I := I) (M := M) g gm W)))
@@ -1916,21 +1908,21 @@ theorem ricciQuadraticKernelDerivativeNestedTerm_apply
         (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
           (permCoeff (I := I) (M := M) g out)
           (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-            (connectionDifferenceContravariantInsertionField (I := I) g gm)
+            (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
             (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
               (permCoeff (I := I) (M := M) g mid)
-              (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
-        (ccTensor02Symm (I := I) (M := M) g W) =
+              (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm))))
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 4
         (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gm W mid out)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   have hinner := connectionDifferenceInsertionInnerActionCoefficient_apply (I := I) (M := M) g gm P W hP htie
   conv_lhs =>
-    rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
+    rw [← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
   rw [hinner]
   rw [ricciQuadraticKernelDerivativeNestedTerm]
   conv_rhs =>
-    rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
+    rw [← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1943,65 +1935,65 @@ private theorem nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeO
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 4 (nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo (I := I) (M := M) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 4
         (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gm W ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationCycleZeroThreeOneTwo)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   rw [nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo]
   exact ricciQuadraticKernelDerivativeNestedTerm_apply (I := I) (M := M) g gm P W
     ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationCycleZeroThreeOneTwo hP htie
 
 private noncomputable def reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=
-  reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-        (connectionDifferenceContravariantInsertionField (I := I) g gm)
+        (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
           (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
-          (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
-    innerContractionInputSwap
+          (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm))))
+    RicciDeTurck.ConnectionDifference.OrderZero.innerContractionInputSwap
 
 private noncomputable def nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeTwo)
     (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm)
+      (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
-        (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
+        (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm)))
 
 private noncomputable def reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=
-  reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneThreeTwo)
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-        (connectionDifferenceContravariantInsertionField (I := I) g gm)
-        (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
-    innerContractionInputSwap
+        (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
+        (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm)))
+    RicciDeTurck.ConnectionDifference.OrderZero.innerContractionInputSwap
 
 private noncomputable def directConnectionDifferenceKernelTerm_cycleZeroOneTwo
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo)
     (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm)
-      (connectionDifferenceContrInsertionInnerField (I := I) g gm))
+      (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
+      (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm))
 
 private noncomputable def reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=
-  reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroTwo)
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-        (connectionDifferenceContravariantInsertionField (I := I) g gm)
+        (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
           (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
-          (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
-    innerContractionInputSwap
+          (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm))))
+    RicciDeTurck.ConnectionDifference.OrderZero.innerContractionInputSwap
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private noncomputable def ricciConnectionDifferenceQuadraticKernelSum
@@ -2036,7 +2028,7 @@ noncomputable def ricciQuadraticKernelDerivativeDirectTerm
   ccOperatorFieldComp (I := I) (M := M) g 3 4 4
       (permCoeff (I := I) (M := M) g out)
     (ccOperatorFieldComp (I := I) (M := M) g 3 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm)
+      (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
       (connectionDifferenceInsertionInnerActionCoefficient (I := I) (M := M) g gm W))
 
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -2053,19 +2045,19 @@ theorem ricciQuadraticKernelDerivativeDirectTerm_apply
         (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
           (permCoeff (I := I) (M := M) g out)
           (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-            (connectionDifferenceContravariantInsertionField (I := I) g gm)
-            (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
-        (ccTensor02Symm (I := I) (M := M) g W) =
+            (RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm)
+            (RicciDeTurck.ConnectionDifference.OrderZero.connectionDifferenceContrInsertionInnerField (I := I) g gm)))
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 4
         (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gm W out)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   have hinner := connectionDifferenceInsertionInnerActionCoefficient_apply (I := I) (M := M) g gm P W hP htie
   conv_lhs =>
-    rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
+    rw [← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
   rw [hinner]
   rw [ricciQuadraticKernelDerivativeDirectTerm]
   conv_rhs =>
-    rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
+    rw [← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -2078,10 +2070,10 @@ private theorem reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBl
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 4 (reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks (I := I) (M := M) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 4
         (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gm W ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapBlocks)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   rw [reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks, operatorFieldApplication_reindexCoefficientInputSlots_symmetrized_input]
   exact ricciQuadraticKernelDerivativeNestedTerm_apply (I := I) (M := M) g gm P W
     ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapBlocks hP htie
@@ -2097,10 +2089,10 @@ private theorem nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThree
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 4 (nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo (I := I) (M := M) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 4
         (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gm W ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationCycleZeroThreeTwo)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   rw [nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo]
   exact ricciQuadraticKernelDerivativeNestedTerm_apply (I := I) (M := M) g gm P W
     ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationCycleZeroThreeTwo hP htie
@@ -2116,10 +2108,10 @@ private theorem reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeT
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 4 (reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo (I := I) (M := M) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 4
         (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gm W ricciQuadraticPermutationCycleZeroOneThreeTwo)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   rw [reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo, operatorFieldApplication_reindexCoefficientInputSlots_symmetrized_input]
   exact ricciQuadraticKernelDerivativeDirectTerm_apply (I := I) (M := M) g gm P W ricciQuadraticPermutationCycleZeroOneThreeTwo hP htie
 
@@ -2134,10 +2126,10 @@ private theorem directConnectionDifferenceKernelTerm_cycleZeroOneTwo_apply
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 4 (directConnectionDifferenceKernelTerm_cycleZeroOneTwo (I := I) (M := M) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 4
         (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gm W ricciQuadraticPermutationCycleZeroOneTwo)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   rw [directConnectionDifferenceKernelTerm_cycleZeroOneTwo]
   exact ricciQuadraticKernelDerivativeDirectTerm_apply (I := I) (M := M) g gm P W ricciQuadraticPermutationCycleZeroOneTwo hP htie
 
@@ -2152,10 +2144,10 @@ private theorem reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZ
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 4 (reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo (I := I) (M := M) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 4
         (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gm W ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapZeroTwo)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   rw [reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo, operatorFieldApplication_reindexCoefficientInputSlots_symmetrized_input]
   exact ricciQuadraticKernelDerivativeNestedTerm_apply (I := I) (M := M) g gm P W
     ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapZeroTwo hP htie
@@ -2174,7 +2166,7 @@ noncomputable def ricciConnectionDifferenceQuadraticDerivativeCoefficient
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-    (ricciCometricFourTraceCoefficient (I := I) g gm)
+    (RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gm)
     (ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gm W)
 
 omit [SigmaCompactSpace M] in
@@ -2189,11 +2181,11 @@ theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_apply
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 2
         (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gm)
-        (ccTensor02Symm (I := I) (M := M) g W) =
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 3 2
         (ricciConnectionDifferenceQuadraticDerivativeCoefficient (I := I) (M := M) g gm W)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
-  rw [ricciConnectionDifferenceQuadraticTerm, ← Analysis.Spectral.operatorFieldApply_assoc, ricciConnectionDifferenceQuadraticKernel_eq_sum]
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
+  rw [ricciConnectionDifferenceQuadraticTerm, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ricciConnectionDifferenceQuadraticKernel_eq_sum]
   unfold ricciConnectionDifferenceQuadraticKernelSum
   simp only [operatorFieldApplication_add_left]
   have h0 := nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo_apply (I := I) (M := M) g gm P W hP htie
@@ -2203,7 +2195,7 @@ theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_apply
   have h4 := directConnectionDifferenceKernelTerm_cycleZeroOneTwo_apply (I := I) (M := M) g gm P W hP htie
   have h5 := reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo_apply (I := I) (M := M) g gm P W hP htie
   rw [h0, h1, h2, h3, h4, h5]
-  rw [ricciConnectionDifferenceQuadraticDerivativeCoefficient, ← Analysis.Spectral.operatorFieldApply_assoc, ricciQuadraticKernelDerivativeCoefficient]
+  rw [ricciConnectionDifferenceQuadraticDerivativeCoefficient, ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldApply_assoc, ricciQuadraticKernelDerivativeCoefficient]
   simp only [operatorFieldApplication_add_left]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -2211,21 +2203,21 @@ private theorem operatorFieldApplication_ccSlotSwapField_apply
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     operatorFieldApply (I := I) (M := M) g 2 2
         (ccSlotSwapField (I := I) (M := M) g) W =
-      domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) W := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
+      Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) W := by
+  apply Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
   intro x
-  rw [domDomCongrSection_unitModel]
+  rw [Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel]
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+  rw [Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
     ccSlotSwapField_toSection]
   change Tensor0SSpace.toModel
       (slotSwapFib (I := I) (M := M) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          W.toSection x) (unitTensor (I := I) (M := M) x))) v =
+          W.toSection x) (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))) v =
     (ContinuousMultilinearMap.domDomCongr
       (Equiv.swap (0 : Fin 2) 1)
-      (unitModel (I := I) (M := M) g 2 W x)) v
+      (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 W x)) v
   rw [slotSwapFib_apply, Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
   rfl
@@ -2234,8 +2226,8 @@ noncomputable def ricciConnectionDifferenceDerivativeCoefficient
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 2 :=
   ricciConnectionDifferenceQuadraticDerivativeCoefficient (I := I) (M := M) g gm W +
-    RicciDeTurckLowOrder.ricciConnectionDerivativeTransposedCoefficient (I := I) (M := M) g gm
-      (ccTensor02Symm (I := I) (M := M) g W)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeTransposedCoefficient (I := I) (M := M) g gm
+      (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W)
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciConnectionDifferenceDerivativeCoefficient_apply
@@ -2247,17 +2239,17 @@ theorem ricciConnectionDifferenceDerivativeCoefficient_apply
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 2
-        (RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P) W =
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P) W =
       operatorFieldApply (I := I) (M := M) g 3 2
         (ricciConnectionDifferenceDerivativeCoefficient (I := I) (M := M) g gm W)
-        (covGrad (I := I) (M := M) g 0 2 P) := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 2 P) := by
   have hsymmInput := DifferentialGeometry.Analysis.Spectral.operatorFieldApply_ccInputSlotSymm (I := I) (M := M) g
-    (RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P) W
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P) W
   have haa := ricciConnectionDifferenceQuadraticDerivativeCoefficient_apply (I := I) (M := M) g gm P W hP htie
-  have hda := RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder_apply (I := I) (M := M) g gm P
-    (ccTensor02Symm (I := I) (M := M) g W)
-  rw [RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient, hsymmInput,
-    RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient, operatorFieldApplication_add_left]
+  have hda := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder_apply (I := I) (M := M) g gm P
+    (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g W)
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient, hsymmInput,
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient, operatorFieldApplication_add_left]
   rw [haa, hda]
   rw [ricciConnectionDifferenceDerivativeCoefficient, operatorFieldApplication_add_left]
 
@@ -2268,29 +2260,29 @@ theorem lowerScalePathIntegrand_decomposition
       ccTensorBilin (I := I) g T x u v =
         ccTensorBilin (I := I) g T x v u)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
         (0 : SmoothCcTensor g 0 2)) δ)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M) g g T hδ hδZ s =
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M) g g T hδ hδZ s =
       let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
       ((((-2 : ℝ) •
-            RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
           (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
-              lieDecompositionQ lieDecompositionEps s)) +
+              Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s)) +
         lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
         lieCorrectionZeroMixedConnection (I := I) (M := M) g gm g) +
         lieCorrectionZeroRiemann (I := I) (M := M) g gm := by
-  rw [RicciDeTurckLowOrder.selfLow_good (I := I) (M := M)
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_good (I := I) (M := M)
     g g T hT hδ_lt hδ hδZ hs]
   let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
   let Q := deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
-    lieDecompositionQ lieDecompositionEps s
+    Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s
   have hlie :
-      deTurckLieCoeffField (I := I) (M := M) g gm g +
+      Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieCoeffField (I := I) (M := M) g gm g +
           lieCorrectionZeroField (I := I) (M := M) g gm g - Q =
         (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g - Q) +
           lieCorrectionZeroVectorBundle (I := I) (M := M) g gm +
@@ -2308,8 +2300,8 @@ theorem lowerScalePathIntegrand_decomposition
         abel
   calc
     _ = (-2 : ℝ) •
-          RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
-        (deTurckLieCoeffField (I := I) (M := M) g gm g +
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieCoeffField (I := I) (M := M) g gm g +
           lieCorrectionZeroField (I := I) (M := M) g gm g - Q) := by
       simp only [gm, Q]
       abel
@@ -2319,6 +2311,6 @@ theorem lowerScalePathIntegrand_decomposition
       abel
 
 end RicciDeTurckPairing
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity
 end
 end

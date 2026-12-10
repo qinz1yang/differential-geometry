@@ -12,10 +12,10 @@ open Bundle Set Filter Metric Manifold
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -40,4 +40,4 @@ theorem expMap_axisDirection_of_mem_finiteMinimizingDirectionsTo {N W : Type} [M
   rw [e.apply_symm_apply]
   exact congrArg (WithLp.toLp 2) (Prod.ext hfst hsnd)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Splitting

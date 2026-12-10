@@ -12,15 +12,16 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 noncomputable section
 
 open Set Manifold MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem exists_survivor_ambient_ball_images
     (W : TopologicalSpace.Opens E.incoming.terminalRegularOpen)
@@ -28,7 +29,7 @@ theorem exists_survivor_ambient_ball_images
     (p : E.incoming.terminalRegularOpen) {R : ℝ}
     (hcpt : IsCompact (riemannianClosedBallOf E.terminal.metric p R))
     (hball : riemannianClosedBallOf E.terminal.metric p R ⊆ W) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         E.incoming.terminalRegularOpen Q.Carrier ∞,
       F.source = W ∧
       (∀ x ∈ W, E.RegularCrossing x.val (F x)) ∧
@@ -36,9 +37,9 @@ theorem exists_survivor_ambient_ball_images
       (∀ z : E.old, E.oldTerminal z ∈ W →
         E.transition.trace.presentation (E.transition.trace.capping.coreInclusion z.val) =
           Sum.inl (F (E.oldTerminal z))) ∧
-      (∀ x ∈ W, ∀ v w : TangentSpace ThreeModel x,
-        E.outputMetric.inner (F x) (mfderiv ThreeModel ThreeModel (F : _ → _) x v)
-          (mfderiv ThreeModel ThreeModel (F : _ → _) x w) =
+      (∀ x ∈ W, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        E.outputMetric.inner (F x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) x w) =
           E.terminal.metric.inner x v w) ∧
       (∀ r : ℝ, 0 ≤ r → r < R →
         (F : E.incoming.terminalRegularOpen → Q.Carrier) ''
@@ -60,16 +61,16 @@ theorem exists_survivor_ambient_ball_images
     rw [hsource]
     exact hball
   have hmetricball (x) (hx : x ∈ riemannianClosedBallOf E.terminal.metric p R)
-      (v : TangentSpace ThreeModel x) := hmetric x (hball hx) v v
+      (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) := hmetric x (hball hx) v v
   have hclosed (r : ℝ) (hr : 0 ≤ r) (hrR : r < R) :=
-    DifferentialGeometry.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
+    DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
       E.terminal.metric E.outputMetric F p hr hrR hcpt hsourceball hmetricball
   refine ⟨F, hsource, hcross, hold, ?_, hmetric, hclosed, ?_, ?_⟩
   · intro z hz
     rw [hold z hz]
     exact E.oldOutput_eq z
   · intro r hr hrR
-    exact DifferentialGeometry.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
+    exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
       E.terminal.metric E.outputMetric F p hr hrR hcpt hsourceball hmetricball
   · intro r hr hrR
     rw [← hclosed r hr hrR]
@@ -90,7 +91,7 @@ theorem exists_survivor_ambient_ball_volume_eq
     (p : E.incoming.terminalRegularOpen) {R : ℝ}
     (hcpt : IsCompact (riemannianClosedBallOf E.terminal.metric p R))
     (hball : riemannianClosedBallOf E.terminal.metric p R ⊆ W) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         E.incoming.terminalRegularOpen Q.Carrier ∞,
       F.source = W ∧
       (∀ x ∈ W, E.RegularCrossing x.val (F x)) ∧
@@ -98,9 +99,9 @@ theorem exists_survivor_ambient_ball_volume_eq
       (∀ z : E.old, E.oldTerminal z ∈ W →
         E.transition.trace.presentation (E.transition.trace.capping.coreInclusion z.val) =
           Sum.inl (F (E.oldTerminal z))) ∧
-      (∀ x ∈ W, ∀ v w : TangentSpace ThreeModel x,
-        E.outputMetric.inner (F x) (mfderiv ThreeModel ThreeModel (F : _ → _) x v)
-          (mfderiv ThreeModel ThreeModel (F : _ → _) x w) =
+      (∀ x ∈ W, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        E.outputMetric.inner (F x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) x w) =
           E.terminal.metric.inner x v w) ∧
       (∀ r : ℝ, 0 ≤ r → r < R →
         (F : E.incoming.terminalRegularOpen → Q.Carrier) ''
@@ -113,9 +114,9 @@ theorem exists_survivor_ambient_ball_volume_eq
       (∀ r : ℝ, 0 ≤ r → r < R →
         IsCompact (riemannianClosedBallOf E.outputMetric (F p) r)) ∧
       ∀ r : ℝ, 0 < r → r < R →
-        riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric
           (riemannianBallOf E.outputMetric (F p) r) =
-        riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
           (riemannianBallOf E.terminal.metric p r) := by
   obtain ⟨F, hsource, hcross, hold, hpresentation, hmetric, hclosed, hopen, hcompact⟩ :=
     E.exists_survivor_ambient_ball_images W hW p hcpt hball
@@ -123,13 +124,13 @@ theorem exists_survivor_ambient_ball_volume_eq
   intro r hr hrR
   rw [← hopen r hr hrR]
   symm
-  let F₁ : PartialDiffeomorph ThreeModel ThreeModel E.incoming.terminalRegularOpen Q.Carrier 1 :=
+  let F₁ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen Q.Carrier 1 :=
     { F.toPartialEquiv with
       open_source := F.open_source
       open_target := F.open_target
       contMDiffOn_toFun := F.contMDiffOn_toFun.of_le (by norm_num)
       contMDiffOn_invFun := F.contMDiffOn_invFun.of_le (by norm_num) }
-  apply riemannianVolumeMeasure_image_of_partialIsometry E.terminal.metric E.outputMetric F₁
+  apply Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry E.terminal.metric E.outputMetric F₁
   · intro x hx v w
     change x ∈ F.source at hx
     have hxW : x ∈ W := by
@@ -149,9 +150,9 @@ theorem riemannianVolumeMeasure_ball_eq_of_regularCrossing
     (hcpt : IsCompact (riemannianClosedBallOf E.terminal.metric p R))
     (hprotected : ∀ x ∈ riemannianClosedBallOf E.terminal.metric p R,
       x.val ∈ interior (Subtype.val '' E.old)) :
-    riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric
       (riemannianBallOf E.outputMetric q r) =
-    riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
       (riemannianBallOf E.terminal.metric p r) := by
   let W : TopologicalSpace.Opens E.incoming.terminalRegularOpen :=
     ⟨Subtype.val ⁻¹' interior (Subtype.val '' E.old), isOpen_interior.preimage continuous_subtype_val⟩
@@ -165,22 +166,23 @@ theorem riemannianVolumeMeasure_ball_eq_of_regularCrossing
   have heq : F p = q := E.regularCrossing_right_unique (hFcross p hp) hcross
   simpa only [heq] using hvolume r hr hrR
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
 noncomputable section
 
 open Set Manifold MeasureTheory Filter
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 private local instance : MeasurableSpace Q.Carrier := borel Q.Carrier
 private local instance : BorelSpace Q.Carrier := ⟨rfl⟩
@@ -192,7 +194,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem output_regularCrossing_ball_subset_target
     (q : Q.Carrier)
-    (F : PartialDiffeomorph ThreeModel ThreeModel
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       E.incoming.terminalRegularOpen Q.Carrier ∞)
     (hsource : F.source = {x | x.val ∈ interior (Subtype.val '' E.old)})
     (hFcross : ∀ x ∈ F.source, E.RegularCrossing x.val (F x))
@@ -214,15 +216,15 @@ private theorem exists_inverse_isometric_ball_images
     (p : E.incoming.terminalRegularOpen) (q : Q.Carrier)
     (hcross : E.RegularCrossing p.val q) {R : ℝ}
     (hprotected : riemannianClosedBallOf E.outputMetric q R ⊆ interior (range E.oldOutput)) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         E.incoming.terminalRegularOpen Q.Carrier ∞,
       F.symm q = p ∧
       riemannianClosedBallOf E.outputMetric q R ⊆ F.target ∧
-      (∀ y ∈ F.target, ∀ v w : TangentSpace ThreeModel y,
+      (∀ y ∈ F.target, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         E.outputMetric.inner y v w =
           E.terminal.metric.inner (F.symm y)
-            (mfderiv ThreeModel ThreeModel F.symm y v)
-            (mfderiv ThreeModel ThreeModel F.symm y w)) ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F.symm y v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F.symm y w)) ∧
       (∀ r : ℝ, 0 ≤ r → r < R →
         (F.symm : Q.Carrier → E.incoming.terminalRegularOpen) ''
             riemannianClosedBallOf E.outputMetric q r =
@@ -237,10 +239,10 @@ private theorem exists_inverse_isometric_ball_images
     (fun y hy => E.exists_terminal_regularCrossing_of_mem_interior_oldOutput y (hprotected hy))
   have hcpt : IsCompact (riemannianClosedBallOf E.outputMetric q R) :=
     (isClosed_le (continuous_riemannianEDist E.outputMetric q) continuous_const).isCompact
-  have hinverse (y : Q.Carrier) (hy : y ∈ F.target) (v w : TangentSpace ThreeModel y) :
+  have hinverse (y : Q.Carrier) (hy : y ∈ F.target) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :
       E.outputMetric.inner y v w = E.terminal.metric.inner (F.symm y)
-        (mfderiv ThreeModel ThreeModel F.symm y v) (mfderiv ThreeModel ThreeModel F.symm y w) :=
-    DifferentialGeometry.PartialDiffeomorph.inner_symm_of_inner
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F.symm y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F.symm y w) :=
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.inner_symm_of_inner
       E.terminal.metric E.outputMetric F (fun x hx v w => (hmetric x hx v w).symm) hy v w
   have hcenter : F.symm q = p := by
     rw [← hpq]
@@ -250,7 +252,7 @@ private theorem exists_inverse_isometric_ball_images
           riemannianClosedBallOf E.outputMetric q r =
         riemannianClosedBallOf E.terminal.metric p r := by
     rw [← hcenter]
-    exact DifferentialGeometry.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
+    exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
       E.outputMetric E.terminal.metric F.symm q hr hrR hcpt htarget
       (fun y hy v => (hinverse y (htarget hy) v v).symm)
   have hopen (r : ℝ) (hr : 0 < r) (hrR : r < R) :
@@ -258,7 +260,7 @@ private theorem exists_inverse_isometric_ball_images
           riemannianBallOf E.outputMetric q r =
         riemannianBallOf E.terminal.metric p r := by
     rw [← hcenter]
-    exact DifferentialGeometry.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
+    exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
       E.outputMetric E.terminal.metric F.symm q hr hrR hcpt htarget
       (fun y hy v => (hinverse y (htarget hy) v v).symm)
   exact ⟨F, hcenter, htarget, hinverse, hclosed, hopen⟩
@@ -267,20 +269,20 @@ private theorem volume_ball_eq_of_output_regularCrossing_buffer
     (p : E.incoming.terminalRegularOpen) (q : Q.Carrier)
     (hcross : E.RegularCrossing p.val q) {R r : ℝ} (hr : 0 < r) (hrR : r < R)
     (hprotected : riemannianClosedBallOf E.outputMetric q R ⊆ interior (range E.oldOutput)) :
-    riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric
       (riemannianBallOf E.outputMetric q r) =
-    riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
       (riemannianBallOf E.terminal.metric p r) := by
   obtain ⟨F, hcenter, htarget, hinverse, hclosed, hopen⟩ :=
     exists_inverse_isometric_ball_images E p q hcross hprotected
   rw [← hopen r hr hrR]
-  let F₁ : PartialDiffeomorph ThreeModel ThreeModel Q.Carrier E.incoming.terminalRegularOpen 1 :=
+  let F₁ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.incoming.terminalRegularOpen 1 :=
     { F.symm.toPartialEquiv with
       open_source := F.open_target
       open_target := F.open_source
       contMDiffOn_toFun := F.symm.contMDiffOn_toFun.of_le (by norm_num)
       contMDiffOn_invFun := F.symm.contMDiffOn_invFun.of_le (by norm_num) }
-  apply riemannianVolumeMeasure_image_of_partialIsometry E.outputMetric E.terminal.metric F₁
+  apply Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry E.outputMetric E.terminal.metric F₁
   · exact hinverse
   · exact (isOpen_lt (continuous_riemannianEDist E.outputMetric q) continuous_const).measurableSet
   · intro y hy
@@ -290,9 +292,9 @@ theorem riemannianVolumeMeasure_ball_eq_of_regularCrossing_of_output_buffer
     (p : E.incoming.terminalRegularOpen) (q : Q.Carrier)
     (hcross : E.RegularCrossing p.val q) {R r : ℝ} (hr : 0 < r) (hrR : r < R)
     (hprotected : riemannianClosedBallOf E.outputMetric q R ⊆ interior (range E.oldOutput)) :
-    riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric
       (riemannianBallOf E.outputMetric q r) =
-    riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
       (riemannianBallOf E.terminal.metric p r) :=
   volume_ball_eq_of_output_regularCrossing_buffer E p q hcross hr hrR hprotected
 
@@ -301,9 +303,9 @@ theorem exists_terminal_ball_volume_eq_of_output_buffer
     (hprotected : riemannianClosedBallOf E.outputMetric q R ⊆ interior (range E.oldOutput)) :
     ∃ p : E.incoming.terminalRegularOpen, E.RegularCrossing p.val q ∧
       ∀ r : ℝ, 0 < r → r < R →
-        riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric
           (riemannianBallOf E.outputMetric q r) =
-        riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
           (riemannianBallOf E.terminal.metric p r) := by
   have hq : q ∈ riemannianClosedBallOf E.outputMetric q R := by
     change riemannianEDistOf E.outputMetric q q ≤ ENNReal.ofReal R
@@ -334,12 +336,12 @@ theorem exists_terminal_ball_compact_volume_eq_of_output_buffer
     ∃ p : E.incoming.terminalRegularOpen, E.RegularCrossing p.val q ∧
       (∀ r : ℝ, 0 ≤ r → r < R → IsCompact (riemannianClosedBallOf E.terminal.metric p r)) ∧
       ∀ r : ℝ, 0 < r → r < R →
-        riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric
           (riemannianBallOf E.outputMetric q r) =
-        riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
           (riemannianBallOf E.terminal.metric p r) := by
   obtain ⟨p, hp, hvolume⟩ := E.exists_terminal_ball_volume_eq_of_output_buffer q hprotected
   exact ⟨p, hp, (fun r hr hrR =>
     E.isCompact_terminal_closedBall_of_regularCrossing_of_output_buffer p q hp hr hrR hprotected), hvolume⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent

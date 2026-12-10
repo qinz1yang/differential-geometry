@@ -13,7 +13,7 @@ noncomputable section
 open Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -113,4 +113,4 @@ theorem exists_supported_diffeomorph_of_eqOn_strip (C : ℝ)
   intro x _
   rfl
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold

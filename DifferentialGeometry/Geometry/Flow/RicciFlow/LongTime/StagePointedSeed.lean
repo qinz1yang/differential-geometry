@@ -17,8 +17,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -29,16 +29,16 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-variable (P : ℕ → OrientedThreeStage.{u}) (g : ∀ i, (P i).Metric)
+variable (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : ∀ i, (P i).Metric)
   (Qbase : ℕ → ℝ) (hQbase : ∀ i, 0 < Qbase i) (anchor : ∀ i, (P i).Carrier)
   {f : ℕ → ℕ} (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-  (F : PointedRiemannianConvergenceMaps
+  (F : Convergence.PointedRiemannianConvergenceMaps
     ({ obj := fun i =>
         { M := (P i).Carrier
           basepoint := anchor i
           metric := scaleMetric (Qbase i) (hQbase i) (g i) } } :
       PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-  (M : MetricConvergenceData F)
+  (M : Convergence.MetricConvergenceData F)
   (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
 
 include M hcanonical in
@@ -56,10 +56,10 @@ theorem eventually_stage_pointed_seed_distance
     rw [hcanonical n]
     rfl
   have hrho : 0 < rho := ENNReal.ofReal_pos.mp (zero_le.trans_lt hz)
-  filter_upwards [eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ hz]
+  filter_upwards [Convergence.eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ hz]
     with n hn
   have hx0 : F.map n Pl.basepoint = anchor (f n) := by
-    simpa only [PointedRiemannianConvergenceMaps.map] using F.basepoint_map n
+    simpa only [Convergence.PointedRiemannianConvergenceMaps.map] using F.basepoint_map n
   rw [hx0] at hn
   have hball : F.map n z ∈ riemannianClosedBallOf
       (scaleMetric (Qbase (f n)) (hQbase (f n)) (g (f n))) (anchor (f n)) rho := hn.le
@@ -98,7 +98,7 @@ theorem eventually_stage_pointed_auxiliary_scalar_band
       let Rn := metricScalarAt (g (f n)) (F.map n z)
       Qaux * (χ * metricScalarAt Pl.metric z - 1) < Rn ∧
         Rn < Qaux * (χ * metricScalarAt Pl.metric z + 1) := by
-  obtain ⟨N, hN⟩ := pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨N, hN⟩ := Convergence.pointedScalar_uniform_on_compact_of_canonical_domains
     M hcanonical {z} isCompact_singleton (1 / χ) (one_div_pos.mpr hχ)
   filter_upwards [eventually_ge_atTop N] with n hn
   have herr := (hN n hn).2 z (by simp)

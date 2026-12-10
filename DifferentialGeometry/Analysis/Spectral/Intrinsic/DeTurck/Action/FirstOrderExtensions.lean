@@ -10,14 +10,12 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.
 noncomputable section
 
 
-open DifferentialGeometry.Analysis.Spectral
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff RealInnerProductSpace BigOperators
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 namespace DifferentialGeometry.Analysis.Spectral
 
@@ -30,30 +28,30 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
+  Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
 
 abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
+  Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
 abbrev metricH1 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
+  Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
 
 noncomputable def firstOrderActionCore
     (g : SmoothRiemannianMetric I M)
     (C₀ : SmoothCcTensor g 2 2) (C₁ : SmoothCcTensor g 3 2) (σ : ℝ) :
     SmoothCcTensor g 0 2 →ₗ[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ where
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ where
   toFun := fun W =>
-    ccTensorToHs (I := I) (M := M) g 2 σ
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 σ
       (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)
   map_add' := fun W V => by
     simp only [firstOrderCoefficientAction, iteratedCovGrad_add,
-      operatorFieldApplication_add_right, ccTensorToHs_add]
+      DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_add_right, TensorHilbert.CovariantJet.ccTensorToHs_add]
     module
   map_smul' := fun c W => by
     simp only [RingHom.id_apply, firstOrderCoefficientAction,
-      iteratedCovGrad_smul, operatorFieldApplication_smul_right, ccTensorToHs_add,
-      ccTensorToHs_smul, smul_add]
+      iteratedCovGrad_smul, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_smul_right, TensorHilbert.CovariantJet.ccTensorToHs_add,
+      TensorHilbert.CovariantJet.ccTensorToHs_smul, smul_add]
 
 noncomputable def firstOrderActionThirdToSecondOrder
     (g : SmoothRiemannianMetric I M)
@@ -76,7 +74,7 @@ theorem covariantJetNormSq_two_iteratedCovGrad_le_three
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (W : SmoothCcTensor g 0 s) :
     covariantJetNormSq (I := I) (M := M) g 2
-        (iteratedCovGrad (I := I) g 0 s 1 W) ≤
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s 1 W) ≤
       covariantJetNormSq (I := I) (M := M) g 3 W := by
   have h0 := iteratedCovGrad_comp_norm (I := I) (M := M) g s 1 0 W
   have h1 := iteratedCovGrad_comp_norm (I := I) (M := M) g s 1 1 W
@@ -92,7 +90,7 @@ theorem covariantJetNormSq_one_iteratedCovGrad_le_two
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (W : SmoothCcTensor g 0 s) :
     covariantJetNormSq (I := I) (M := M) g 1
-        (iteratedCovGrad (I := I) g 0 s 1 W) ≤
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 s 1 W) ≤
       covariantJetNormSq (I := I) (M := M) g 2 W := by
   have h0 := iteratedCovGrad_comp_norm (I := I) (M := M) g s 1 0 W
   have h1 := iteratedCovGrad_comp_norm (I := I) (M := M) g s 1 1 W
@@ -108,7 +106,7 @@ private theorem exists_firstOrderActionThirdToSecondOrderCore_bound
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (C₀ : SmoothCcTensor g 2 2) (C₁ : SmoothCcTensor g 3 2)
         (W : SmoothCcTensor g 0 2),
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
             (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)‖ ≤
           C * Real.sqrt
               (covariantJetNormSq (I := I) (M := M) g 2 C₀ +
@@ -154,21 +152,21 @@ private theorem exists_firstOrderActionThirdToSecondOrderCore_bound
   have hW : covariantJetNormSq (I := I) (M := M) g 2 W ≤ D ^ 2 :=
     (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) W).trans hW3
   have hGW : covariantJetNormSq (I := I) (M := M) g 2
-      (iteratedCovGrad (I := I) g 0 2 1 W) ≤ D ^ 2 :=
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 W) ≤ D ^ 2 :=
     (covariantJetNormSq_two_iteratedCovGrad_le_three (I := I) (M := M) g W).trans hW3
   have hY0 : covariantJetNormSq (I := I) (M := M) g 2
-      (operatorFieldApply (I := I) (M := M) g 2 2 C₀ W) ≤
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 C₀ W) ≤
         (A0 * B * D) ^ 2 := by
     simpa only [covariantJetNormSq, Nat.reduceAdd] using
       hA0bound C₀ W B D hB hD
         (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hC0)
         (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hW)
   have hY1 : covariantJetNormSq (I := I) (M := M) g 2
-      (operatorFieldApply (I := I) (M := M) g 3 2 C₁
-        (iteratedCovGrad (I := I) g 0 2 1 W)) ≤
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 2 C₁
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 W)) ≤
         (A1 * B * D) ^ 2 := by
     simpa only [covariantJetNormSq, Nat.reduceAdd] using
-      hA1bound C₁ (iteratedCovGrad (I := I) g 0 2 1 W) B D hB hD
+      hA1bound C₁ (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 W) B D hB hD
         (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hC1)
         (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hGW)
   have hcoef : 2 * (A0 ^ 2 + A1 ^ 2) ≤ (2 * (A0 + A1)) ^ 2 := by
@@ -180,14 +178,14 @@ private theorem exists_firstOrderActionThirdToSecondOrderCore_bound
     rw [firstOrderCoefficientAction]
     calc
       covariantJetNormSq (I := I) (M := M) g 2
-          (operatorFieldApply (I := I) (M := M) g 2 2 C₀ W +
-            operatorFieldApply (I := I) (M := M) g 3 2 C₁
-              (iteratedCovGrad (I := I) g 0 2 1 W)) ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 C₀ W +
+            DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 2 C₁
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 W)) ≤
           2 * (covariantJetNormSq (I := I) (M := M) g 2
-              (operatorFieldApply (I := I) (M := M) g 2 2 C₀ W) +
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 C₀ W) +
             covariantJetNormSq (I := I) (M := M) g 2
-              (operatorFieldApply (I := I) (M := M) g 3 2 C₁
-                (iteratedCovGrad (I := I) g 0 2 1 W))) :=
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 2 C₁
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 W))) :=
         covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
       _ ≤ 2 * ((A0 * B * D) ^ 2 + (A1 * B * D) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hY0 hY1) (by norm_num)
@@ -200,7 +198,7 @@ private theorem exists_firstOrderActionThirdToSecondOrderCore_bound
     (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)
     (2 * (A0 + A1) * B * D) hQ hraw
   calc
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)‖ ≤
         K * (2 * (A0 + A1) * B * D) := hout
     _ = C * B * ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) W‖ := by
@@ -213,7 +211,7 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (C₀ : SmoothCcTensor g 2 2) (C₁ : SmoothCcTensor g 3 2)
         (W : SmoothCcTensor g 0 2),
-        ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
             (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)‖ ≤
           C * Real.sqrt
               (covariantJetNormSq (I := I) (M := M) g 2 C₀ +
@@ -259,23 +257,23 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
   have hW1 : covariantJetNormSq (I := I) (M := M) g 1 W ≤ D ^ 2 :=
     (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 1 ≤ 2) W).trans hW
   have hGW : covariantJetNormSq (I := I) (M := M) g 1
-      (iteratedCovGrad (I := I) g 0 2 1 W) ≤ D ^ 2 :=
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 W) ≤ D ^ 2 :=
     (covariantJetNormSq_one_iteratedCovGrad_le_two (I := I) (M := M) g W).trans hW
   let Y0 : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 2 2 C₀ W
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 C₀ W
   let Y1 : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 3 2 C₁
-      (iteratedCovGrad (I := I) g 0 2 1 W)
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 2 C₁
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 W)
   have hY0norm :
       ‖(⟨Y0⟩ : SmoothCcTensorH1 g 0 2)‖ ≤ B0 * B * D := by
-    simpa only [Y0, operatorFieldComposition_zero_eq_operatorFieldApply] using
+    simpa only [Y0, DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using
       hB0bound C₀ W B D hB hD
         (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hC0)
         (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hW1)
   have hY1norm :
       ‖(⟨Y1⟩ : SmoothCcTensorH1 g 0 2)‖ ≤ B1 * B * D := by
-    simpa only [Y1, operatorFieldComposition_zero_eq_operatorFieldApply] using
-      hB1bound C₁ (iteratedCovGrad (I := I) g 0 2 1 W) B D hB hD
+    simpa only [Y1, DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using
+      hB1bound C₁ (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 W) B D hB hD
         (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hC1)
         (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hGW)
   have hY0 : covariantJetNormSq (I := I) (M := M) g 1 Y0 ≤
@@ -285,7 +283,7 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
     rw [h1_norm_sq_jet (I := I) (M := M) g 0 2 Y0] at hsq
     simpa only [covariantJetNormSq, Finset.sum_range_succ,
       Finset.sum_range_zero, zero_add, Nat.reduceAdd,
-      iteratedCovGrad_zero, iteratedCovGrad_succ] using hsq
+      DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ] using hsq
   have hY1 : covariantJetNormSq (I := I) (M := M) g 1 Y1 ≤
       (B1 * B * D) ^ 2 := by
     have hsq := pow_le_pow_left₀
@@ -293,7 +291,7 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
     rw [h1_norm_sq_jet (I := I) (M := M) g 0 2 Y1] at hsq
     simpa only [covariantJetNormSq, Finset.sum_range_succ,
       Finset.sum_range_zero, zero_add, Nat.reduceAdd,
-      iteratedCovGrad_zero, iteratedCovGrad_succ] using hsq
+      DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ] using hsq
   have hcoef : 2 * (B0 ^ 2 + B1 ^ 2) ≤ (2 * (B0 + B1)) ^ 2 := by
     nlinarith only [mul_nonneg hB0 hB1]
   have hraw :
@@ -318,7 +316,7 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
     (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)
     (2 * (B0 + B1) * B * D) hQ hraw
   calc
-    ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
         (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)‖ ≤
         K * (2 * (B0 + B1) * B * D) := by
       have hcast : ((1 : ℕ) : ℝ) = (1 : ℝ) := by norm_num
@@ -338,7 +336,7 @@ private theorem firstOrderCoefficientAction_sub
         (C₀ - D₀) (C₁ - D₁) W =
       firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W -
         firstOrderCoefficientAction (I := I) (M := M) g D₀ D₁ W := by
-  simp only [firstOrderCoefficientAction, operatorFieldApplication_sub_left]
+  simp only [firstOrderCoefficientAction, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_sub_left]
   module
 
 theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
@@ -347,8 +345,8 @@ theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
     (C₀ : SmoothCcTensor g 2 2) (C₁ : SmoothCcTensor g 3 2)
     (W : SmoothCcTensor g 0 2) :
     firstOrderActionThirdToSecondOrder (I := I) (M := M) g C₀ C₁
-        (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
-      ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W) := by
   obtain ⟨C, _hC, hbound⟩ :=
     exists_firstOrderActionThirdToSecondOrderCore_bound (I := I) (M := M) hDim g
@@ -365,7 +363,7 @@ theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
   apply LinearMap.extendOfNorm_eq hdense
   refine ⟨C * B, ?_⟩
   intro V
-  change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+  change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
     (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ V)‖ ≤
       (C * B) * ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) V‖
   simpa only [mul_assoc] using hbound C₀ C₁ V
@@ -376,8 +374,8 @@ private theorem firstOrderActionSecondToFirstOrder_apply_ccTensorToHs
     (C₀ : SmoothCcTensor g 2 2) (C₁ : SmoothCcTensor g 3 2)
     (W : SmoothCcTensor g 0 2) :
     firstOrderActionSecondToFirstOrder (I := I) (M := M) g C₀ C₁
-        (ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W) =
-      ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
         (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W) := by
   obtain ⟨C, _hC, hbound⟩ :=
     exists_firstOrderActionSecondToFirstOrderCore_bound (I := I) (M := M) hDim g
@@ -394,7 +392,7 @@ private theorem firstOrderActionSecondToFirstOrder_apply_ccTensorToHs
   apply LinearMap.extendOfNorm_eq hdense
   refine ⟨C * B, ?_⟩
   intro V
-  change ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+  change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
     (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ V)‖ ≤
       (C * B) * ‖ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) V‖
   simpa only [mul_assoc] using hbound C₀ C₁ V
@@ -499,12 +497,12 @@ theorem firstOrderAction_continuous_extension_and_lipschitz
     apply (Real.sqrt_le_left hR).mpr
     simpa only [E₀, E₁] using hcoeff
   have hHiCore : ∀ W : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (firstOrderCoefficientAction (I := I) (M := M) g E₀ E₁ W)‖ ≤
         C * R * ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) W‖ := by
     intro W
     calc
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (firstOrderCoefficientAction (I := I) (M := M) g E₀ E₁ W)‖ ≤
           Chi * B * ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) W‖ :=
         hboundHi E₀ E₁ W
@@ -512,12 +510,12 @@ theorem firstOrderAction_continuous_extension_and_lipschitz
         gcongr
         exact le_max_left _ _
   have hLoCore : ∀ W : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
           (firstOrderCoefficientAction (I := I) (M := M) g E₀ E₁ W)‖ ≤
         C * R * ‖ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) W‖ := by
     intro W
     calc
-      ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
           (firstOrderCoefficientAction (I := I) (M := M) g E₀ E₁ W)‖ ≤
           Clo * B * ‖ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) W‖ :=
         hboundLo E₀ E₁ W
@@ -532,7 +530,7 @@ theorem firstOrderAction_continuous_extension_and_lipschitz
     unfold firstOrderActionThirdToSecondOrder
     apply LinearMap.opNorm_extendOfNorm_le hdense3 (mul_nonneg hC hR)
     intro W
-    change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+    change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
       (firstOrderCoefficientAction (I := I) (M := M) g E₀ E₁ W)‖ ≤
         (C * R) * ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) W‖
     simpa only [mul_assoc] using hHiCore W
@@ -540,7 +538,7 @@ theorem firstOrderAction_continuous_extension_and_lipschitz
     unfold firstOrderActionSecondToFirstOrder
     apply LinearMap.opNorm_extendOfNorm_le hdense2 (mul_nonneg hC hR)
     intro W
-    change ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+    change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
       (firstOrderCoefficientAction (I := I) (M := M) g E₀ E₁ W)‖ ≤
         (C * R) * ‖ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) W‖
     simpa only [mul_assoc] using hLoCore W
@@ -614,12 +612,12 @@ theorem firstOrderAction_operatorNorm_le_sqrt
     have hout := hK2bound
       (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)
       (Real.sqrt Q * D) hQ2 hA
-    change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+    change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
       (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)‖ ≤
         (K2 * J3) * Real.sqrt Q *
           ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) W‖
     calc
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)‖ ≤
           K2 * (Real.sqrt Q * D) := hout
       _ = (K2 * J3) * Real.sqrt Q *
@@ -656,12 +654,12 @@ theorem firstOrderAction_operatorNorm_le_sqrt
       (Real.sqrt Q * D) hQ2 hA
     have hcast : ((1 : ℕ) : ℝ) = (1 : ℝ) := by norm_num
     rw [hcast] at hout
-    change ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+    change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
       (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)‖ ≤
         (K1 * J2) * Real.sqrt Q *
           ‖ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) W‖
     calc
-      ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
           (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W)‖ ≤
           K1 * (Real.sqrt Q * D) := hout
       _ = (K1 * J2) * Real.sqrt Q *

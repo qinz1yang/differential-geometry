@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
@@ -52,7 +52,7 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u ∘ conj) z)) :
     let U := diskExtension u
     let S := Metric.ball (p : ℂ) r ∩ {z : ℂ | 0 < z.im}
-    let G := fun t => Diffeomorph.pullbackMetric g (Φ t)
+    let G := fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)
     IntegrableOn (diskMapGramMetricVariationDensity G 0 U) S ∧
       IntegrableOn (diskMapGramMetricVariationDensity G 0 (U ∘ conj)) S ∧
       HasDerivAt (fun t => riemannianArea g ((Φ t) ∘ U) (Metric.closedBall (p : ℂ) r))
@@ -64,8 +64,8 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
   let T : Set ℂ := Metric.ball (p : ℂ) r ∩ {z : ℂ | z.im < 0}
   let K : Set ℂ := Metric.closedBall (p : ℂ) r
   let G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M :=
-    fun t => Diffeomorph.pullbackMetric g (Φ t)
-  let D := RealTimeInterval.univ 0
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)
+  let D := TimeInterval.RealTimeInterval.univ 0
   have hS : IsOpen S := Metric.isOpen_ball.inter
     (isOpen_lt continuous_const Complex.continuous_im)
   have hT : IsOpen T := Metric.isOpen_ball.inter
@@ -130,8 +130,8 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     rcases hz with hz | hz
     · exact ((hU z hz).contMDiffAt (hS.mem_nhds hz)).mdifferentiableAt (by norm_num)
     · exact hdT hz
-  have hG : MetricFamilySmoothOn D G :=
-    metricFamilySmoothOn_parameterPullback (metricFamilySmoothOn_stationary g D)
+  have hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G :=
+    metricFamilySmoothOn_parameterPullback (DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary g D)
       isOpen_univ hΦ.contMDiffOn D rfl (fun _ _ => ⟨mem_univ _, mem_univ _⟩)
   have ht₀ : D.regular ∈ 𝓝 (0 : ℝ) := Filter.univ_mem
   have hΦ₀ : Φ 0 = Diffeomorph.refl 𝓘(ℝ, E) M ∞ := by
@@ -139,7 +139,7 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     exact hΦzero x
   have hG₀ : G 0 = g := by
     dsimp only [G]
-    rw [hΦ₀, Diffeomorph.pullbackMetric_refl]
+    rw [hΦ₀, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
   have hcont : Continuous U := u.continuous.comp diskRetraction_lipschitz.continuous
   let : IsFiniteMeasure (volume.restrict K) :=
     isFiniteMeasure_restrict.mpr (isCompact_closedBall (p : ℂ) r).measure_lt_top.ne

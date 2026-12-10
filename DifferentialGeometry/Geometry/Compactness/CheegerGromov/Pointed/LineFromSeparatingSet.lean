@@ -11,11 +11,10 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
-open Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Distance
 
 universe u uE uH
 
@@ -30,8 +29,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem exists_pointed_metric_line_of_separating_sets
     (X : PointedRiemannianSeq.{u, uE, uH} I) (L : PointedRiemannianManifold.{u, uE, uH} I)
-    {subseq : ℕ → ℕ} {Phi : PointedRiemannianConvergenceMaps X L subseq}
-    (C : MetricConvergenceData Phi)
+    {subseq : ℕ → ℕ} {Phi : Convergence.PointedRiemannianConvergenceMaps X L subseq}
+    (C : Convergence.MetricConvergenceData Phi)
     (href : ∀ n, (C.domain n).referenceMetric = (C.domain n).limitMetric)
     (hcomplete : MetricComplete L) (hconn : ConnectedSpace L.M)
     {S V W : ∀ n, Set (X.obj (subseq n)).M}
@@ -57,7 +56,7 @@ theorem exists_pointed_metric_line_of_separating_sets
     ∃ line : ℝ → L.M, ∀ a b : ℝ,
       riemannianEDistOf L.metric (line a) (line b) = ENNReal.ofReal |a - b| := by
   classical
-  apply exists_pointed_metric_line_of_eventual_minimizing_segments_intersecting_bounded_sets
+  apply Convergence.exists_pointed_metric_line_of_eventual_minimizing_segments_intersecting_bounded_sets
     C href hcomplete hconn S hB hS
   intro R hR
   filter_upwards [hpoints R hR] with n hn
@@ -103,4 +102,4 @@ theorem exists_pointed_metric_line_of_separating_sets
   · rw [hgamma0, hp'd, ENNReal.toReal_ofReal hR0.le]
   · rw [hgamma1, hq'd, ENNReal.toReal_ofReal hR0.le]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

@@ -26,9 +26,9 @@ abbrev FourComp (M : Type*) (Idx : Type*) :=
   Real -> M -> Idx -> Idx -> Idx -> Idx -> Real
 
 def MetricCompRicciFlowInFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (metricComp Ric : MatrixComp M Idx) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     HasDerivWithinAt
       (fun s : Real => metricComp s x i j)
@@ -37,9 +37,9 @@ def MetricCompRicciFlowInFrameOn
       (t : Real)
 
 def FrameRicciODEInFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (frameComp ricciOneUp : MatrixComp M Idx) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (a k : Idx),
     HasDerivWithinAt
       (fun s : Real => frameComp s x a k)
@@ -64,9 +64,9 @@ def movingFrameGramInFrame
     frameComp t x a i * frameComp t x b j * metricComp t x i j
 
 def MovingFrameGramDerivativeZeroOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (metricComp frameComp : MatrixComp M Idx) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (a b : Idx),
     HasDerivWithinAt
       (fun s : Real => movingFrameGramInFrame metricComp frameComp s x a b)
@@ -75,14 +75,14 @@ def MovingFrameGramDerivativeZeroOn
       (t : Real)
 
 abbrev MovingFrameGramConstantOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (metricComp frameComp : MatrixComp M Idx) : Prop :=
   MovingFrameGramDerivativeZeroOn (D := D) metricComp frameComp
 
 def MovingFrameGramValueConstantOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (metricComp frameComp : MatrixComp M Idx) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (a b : Idx),
     movingFrameGramInFrame metricComp frameComp (t : Real) x a b =
       movingFrameGramInFrame metricComp frameComp D.initial x a b
@@ -179,7 +179,7 @@ private theorem gramMetric_eq_neg_two_ric
 
 omit [DecidableEq Idx] in
 theorem evolvingFrameGram_constant_of_ricciFlow
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (metricComp Ric frameComp ricciOneUp :
       MatrixComp M Idx)
     (hmetric : MetricCompRicciFlowInFrameOn (D := D) metricComp Ric)
@@ -252,19 +252,19 @@ def MovingFrameOrthonormalInFrame
       if a = b then 1 else 0
 
 theorem evolvingFrame_orthonormal_of_initial
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (metricComp frameComp : MatrixComp M Idx)
     (hconst : MovingFrameGramValueConstantOn (D := D) metricComp frameComp)
     (_hinit : forall x : M,
       MovingFrameOrthonormalInFrame metricComp frameComp D.initial x) :
-    forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+    forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
       MovingFrameOrthonormalInFrame metricComp frameComp (t : Real) x := by
   intro t x a b
   rw [hconst t x a b]
   exact _hinit x a b
 
 def BundleIsomorphismODEInFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (iota ricciOneUp : Real -> M -> Idx -> Idx -> Real) : Prop :=
   FrameRicciODEInFrameOn (D := D) iota ricciOneUp
 
@@ -281,7 +281,7 @@ def UhlenbeckPullbackMetricComponents
 
 omit [DecidableEq Idx] in
 theorem uhlenbeck_pullbackMetric_constant_of_ricciFlow
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (metricComp Ric iota ricciOneUp :
       MatrixComp M Idx)
     (hmetric : MetricCompRicciFlowInFrameOn (D := D) metricComp Ric)
@@ -496,7 +496,7 @@ private theorem iotaDrift_first
         Rup t x i p * iota t x a i * iota t x b j *
           iota t x c k * iota t x d l * Rm04 t x p j k l := by
           simpa [mul_assoc, mul_left_comm, mul_comm] using
-            (Tensor0SBundle.sum5_swap_first_last (Idx := Idx)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum5_swap_first_last (Idx := Idx)
               (fun i j k l p =>
                 Rup t x p i * iota t x a p * iota t x b j *
                   iota t x c k * iota t x d l * Rm04 t x i j k l))
@@ -533,7 +533,7 @@ private theorem iotaDrift_second
         iota t x a i * Rup t x j p * iota t x b j *
           iota t x c k * iota t x d l * Rm04 t x i p k l := by
           simpa [mul_assoc, mul_left_comm, mul_comm] using
-            (Tensor0SBundle.sum5_swap_second_last (Idx := Idx)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum5_swap_second_last (Idx := Idx)
               (fun i j k l p =>
                 iota t x a i * Rup t x p j * iota t x b p *
                   iota t x c k * iota t x d l * Rm04 t x i j k l))
@@ -572,7 +572,7 @@ private theorem iotaDrift_third
         iota t x a i * iota t x b j * Rup t x k p *
           iota t x c k * iota t x d l * Rm04 t x i j p l := by
           simpa [mul_assoc, mul_left_comm, mul_comm] using
-            (Tensor0SBundle.sum5_swap_third_last (Idx := Idx)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum5_swap_third_last (Idx := Idx)
               (fun i j k l p =>
                 iota t x a i * iota t x b j * Rup t x p k *
                   iota t x c p * iota t x d l * Rm04 t x i j k l))
@@ -609,7 +609,7 @@ private theorem iotaDrift_fourth
         iota t x a i * iota t x b j * iota t x c k *
           Rup t x l p * iota t x d l * Rm04 t x i j k p := by
           simpa [mul_assoc, mul_left_comm, mul_comm] using
-            (Tensor0SBundle.sum5_swap_fourth_last (Idx := Idx)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum5_swap_fourth_last (Idx := Idx)
               (fun i j k l p =>
                 iota t x a i * iota t x b j * iota t x c k *
                   Rup t x p l * iota t x d p * Rm04 t x i j k l))
@@ -666,10 +666,10 @@ private theorem iotaDrift_eq_pullbackDrift
             mul_left_comm, mul_comm]
 
 def Riemann04BTensorWithRicciDriftEvolutionInFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (Rm04 roughLapRm04 B : FourComp M Idx)
     (ricciOneUp : MatrixComp M Idx) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j k l : Idx),
     HasDerivWithinAt
       (fun s : Real => Rm04 s x i j k l)
@@ -688,9 +688,9 @@ def uhlenbeckCurvatureEvolutionRHSInFrame
       B t x a c b d - B t x a d b c)
 
 def UhlenbeckCurvatureEvolutionInFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (pulledRm roughLapD B : FourComp M Idx) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (a b c d : Idx),
     HasDerivWithinAt
       (fun s : Real => pulledRm s x a b c d)
@@ -701,14 +701,14 @@ def UhlenbeckCurvatureEvolutionInFrameOn
 
 omit [DecidableEq Idx] in
 private theorem uhlenbeckPullbackRm_deriv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (iota : MatrixComp M Idx)
     (Rm04 roughLapRm04 B : FourComp M Idx)
     (Rup : MatrixComp M Idx)
     (hiota : BundleIsomorphismODEInFrameOn (D := D) iota Rup)
     (hrm : Riemann04BTensorWithRicciDriftEvolutionInFrameOn
       (D := D) Rm04 roughLapRm04 B Rup)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (a b c d : Idx) :
     HasDerivWithinAt
       (fun s : Real => uhlenbeckPullbackRmInFrame iota Rm04 s x a b c d)
@@ -938,7 +938,7 @@ private theorem pullbackDerivRHS_eq_evolutionRHS
 
 omit [DecidableEq Idx] in
 theorem uhlenbeckCurvatureEvolutionInFrameOn_of_ricciFlow
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (iota : MatrixComp M Idx)
     (Rm04 pulledRm roughLapRm04 roughLapD Borig Bpull : FourComp M Idx)
     (ricciOneUp : MatrixComp M Idx)
@@ -986,19 +986,19 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 abbrev solutionMetricCompInFrame
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     MatrixComp M Idx :=
   metricCompInFrame (I := I) S frame
 
 abbrev solutionRicciCompInFrame
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     MatrixComp M Idx :=
   ricciCompInFrame (I := I) S frame
 
 abbrev solutionRicciOneUpInFrame
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     MatrixComp M Idx :=
@@ -1015,8 +1015,8 @@ omit [DecidableEq Idx] in
 omit [Fintype Idx] in
 omit [SigmaCompactSpace M] in
 theorem metricCompRicciFlowInFrameOn_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     MetricCompRicciFlowInFrameOn (D := D)
@@ -1026,7 +1026,7 @@ theorem metricCompRicciFlowInFrameOn_of_solution
   exact metricCompInFrame_hasDerivWithinAt (I := I) S hS frame t x i j
 
 abbrev BundleIsomorphismODEInSolutionFrameOn
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (iota : MatrixComp M Idx) : Prop :=
@@ -1042,7 +1042,7 @@ abbrev UhlenbeckPullbackRmComponentsOfSolution
     (solutionRm04CompInFrame (I := I) Rm04 frame) pulledRm
 
 abbrev Riemann04BTensorWithRicciDriftEvolutionInSolutionFrameOn
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
@@ -1054,8 +1054,8 @@ abbrev Riemann04BTensorWithRicciDriftEvolutionInSolutionFrameOn
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem uhlenbeckCurvatureEvolution_of_solution_components
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (iota : MatrixComp M Idx)
@@ -1082,7 +1082,7 @@ end DifferentialGeometry.RicciFlow
 namespace DifferentialGeometry.RicciFlow
 
 open scoped _root_.Matrix BigOperators
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 
 def uhlenbeckB (gInv : Fin 3 → Fin 3 → ℝ) (R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (a b c d : Fin 3) : ℝ :=

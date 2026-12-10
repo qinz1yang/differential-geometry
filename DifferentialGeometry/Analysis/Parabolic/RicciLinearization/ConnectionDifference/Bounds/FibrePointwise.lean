@@ -50,33 +50,23 @@ import all Mathlib.Topology.Metrizable.Basic
 @[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators Matrix Interval
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -88,7 +78,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
-noncomputable def FibrePointwise.tangentModel (x : M) : TangentSpace I x →L[ℝ] E :=
+noncomputable def tangentModel (x : M) : TangentSpace I x →L[ℝ] E :=
   tangentSpaceModelContinuousLinearEquiv (I := I) x
 
 section UniformBound
@@ -97,10 +87,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 private lemma flat_toModel_apply (g₀ : SmoothRiemannianMetric I M) (x : M)
     (uu : TangentSpace I x) (v : Fin 1 → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x uu) v =
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x uu) v =
       g₀.inner x uu ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)) := by
-  have h1 : Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x uu) v =
-      (g0FlatCLM (I := I) g₀ x uu)
+  have h1 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x uu) v =
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x uu)
         (fun j : Fin 1 => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v j)) := rfl
   rw [h1]
   have h2 : (fun j : Fin 1 => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v j)) =
@@ -109,26 +99,26 @@ private lemma flat_toModel_apply (g₀ : SmoothRiemannianMetric I M) (x : M)
     fin_cases j
     rfl
   rw [h2]
-  rw [show (g0FlatCLM (I := I) g₀ x uu)
+  rw [show (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x uu)
         (fun _ : Fin 1 => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)) =
-      cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x uu)
+      cotangentToDual (I := I) (x := x) (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x uu)
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
     from (cotangentToDual_apply (I := I) (x := x) _ _).symm]
-  rw [cotangentToDual_g0FlatCLM]
+  rw [DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma dualPair_sum_swap (g₀ : SmoothRiemannianMetric I M) (x : M)
-    (F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ)
+    (F : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E → E → ℝ)
     (hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z))
     (hFz : ∀ β, IsLinearMap ℝ (fun z : E => F β z))
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a) :
     (∑ i : Fin (Module.finrank ℝ E),
-        F (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+        F (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis i)) ((Module.finBasis ℝ E) i)) =
       ∑ a : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (e a)) := by
   classical
   let ι := tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -140,16 +130,16 @@ private lemma dualPair_sum_swap (g₀ : SmoothRiemannianMetric I M) (x : M)
     congr 1
     exact congrFun (Module.Basis.coe_dualBasis (Module.finBasis ℝ E)) i
   have hexp : ∀ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+      DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
           ((Module.finBasis ℝ E).cDualBasis i) =
         ∑ a : Fin n, ((Module.finBasis ℝ E).coord i (ι (e a))) •
-          Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)) := by
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)) := by
     intro i
     apply ContinuousMultilinearMap.ext
     intro v
-    rw [Tensor0SBundle.model_covectorOfCLM_apply, hcdual i]
+    rw [DifferentialGeometry.Geometry.TensorField.Algebra.model_covectorOfCLM_apply, hcdual i]
     have hRHS : (∑ a : Fin n, ((Module.finBasis ℝ E).coord i (ι (e a))) •
-          Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))) v =
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) v =
         ∑ a : Fin n, ((Module.finBasis ℝ E).coord i (ι (e a))) *
           g₀.inner x (e a) (ι.symm (v 0)) := by
       rw [sum_apply]
@@ -175,12 +165,12 @@ private lemma dualPair_sum_swap (g₀ : SmoothRiemannianMetric I M) (x : M)
           refine Finset.sum_congr rfl (fun a _ => ?_)
           ring
   calc (∑ i : Fin (Module.finrank ℝ E),
-        F (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+        F (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis i)) ((Module.finBasis ℝ E) i))
       = ∑ i : Fin (Module.finrank ℝ E), ∑ a : Fin n,
           ((Module.finBasis ℝ E).coord i (ι (e a))) *
-            F (Tensor0SBundle.Tensor0SSpace.toModel
-                (g0FlatCLM (I := I) g₀ x (e a))) ((Module.finBasis ℝ E) i) := by
+            F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+                (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) ((Module.finBasis ℝ E) i) := by
         refine Finset.sum_congr rfl (fun i _ => ?_)
         rw [hexp i]
         set ℓ := IsLinearMap.mk' (fun β => F β ((Module.finBasis ℝ E) i))
@@ -191,22 +181,22 @@ private lemma dualPair_sum_swap (g₀ : SmoothRiemannianMetric I M) (x : M)
         rw [map_smul, smul_eq_mul, ← hFℓ]
     _ = ∑ a : Fin n, ∑ i : Fin (Module.finrank ℝ E),
           ((Module.finBasis ℝ E).coord i ((e a : E))) *
-            F (Tensor0SBundle.Tensor0SSpace.toModel
-                (g0FlatCLM (I := I) g₀ x (e a))) ((Module.finBasis ℝ E) i) :=
+            F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+                (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) ((Module.finBasis ℝ E) i) :=
         Finset.sum_comm
     _ = ∑ a : Fin n,
-          F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))) ((e a : E)) := by
+          F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) ((e a : E)) := by
         refine Finset.sum_congr rfl (fun a _ => ?_)
         set ℓ := IsLinearMap.mk'
-          (fun z : E => F (Tensor0SBundle.Tensor0SSpace.toModel
-            (g0FlatCLM (I := I) g₀ x (e a))) z)
-          (hFz (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))) with hℓ
-        have hFℓ : ∀ z, F (Tensor0SBundle.Tensor0SSpace.toModel
-            (g0FlatCLM (I := I) g₀ x (e a))) z = ℓ z := fun z => rfl
+          (fun z : E => F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+            (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) z)
+          (hFz (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))) with hℓ
+        have hFℓ : ∀ z, F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+            (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) z = ℓ z := fun z => rfl
         calc (∑ i : Fin (Module.finrank ℝ E),
               ((Module.finBasis ℝ E).coord i (ι (e a))) *
-                F (Tensor0SBundle.Tensor0SSpace.toModel
-                    (g0FlatCLM (I := I) g₀ x (e a))) ((Module.finBasis ℝ E) i))
+                F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+                    (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) ((Module.finBasis ℝ E) i))
             = ∑ i : Fin (Module.finrank ℝ E),
                 ℓ (((Module.finBasis ℝ E).coord i (ι (e a))) • (Module.finBasis ℝ E) i) := by
               refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -214,8 +204,8 @@ private lemma dualPair_sum_swap (g₀ : SmoothRiemannianMetric I M) (x : M)
           _ = ℓ (∑ i : Fin (Module.finrank ℝ E),
                 ((Module.finBasis ℝ E).coord i (ι (e a))) • (Module.finBasis ℝ E) i) :=
               (map_sum ℓ _ _).symm
-          _ = F (Tensor0SBundle.Tensor0SSpace.toModel
-                (g0FlatCLM (I := I) g₀ x (e a))) (ι (e a)) := by
+          _ = F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+                (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) (ι (e a)) := by
               rw [← hFℓ]
               congr 1
               have hbe := (Module.finBasis ℝ E).sum_repr (ι (e a))
@@ -228,9 +218,9 @@ private lemma dualPair_sum_swap (g₀ : SmoothRiemannianMetric I M) (x : M)
                 _ = ι (e a) := hbe
 
 def fibPointwiseBound (g₀ : SmoothRiemannianMetric I M) (x : M) (d : ℕ) (c : ℝ)
-    (Z : Tensor0SBundle.Tensor0SSpace d I x) : Prop :=
+    (Z : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace d I x) : Prop :=
   0 ≤ c ∧ ∀ w : Fin d → TangentSpace I x,
-    |Tensor0SBundle.Tensor0SSpace.toModel Z (fun j => FibrePointwise.tangentModel (I := I) x (w j))| ≤
+    |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z (fun j => Bounds.tangentModel (I := I) x (w j))| ≤
       c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -243,9 +233,9 @@ lemma fibPointwiseBound_coframe (g₀ : SmoothRiemannianMetric I M) (x : M) (d :
     fibPointwiseBound (I := I) g₀ x d 1 (coframeS (I := I) (M := M) g₀ x d e K) := by
   refine ⟨zero_le_one, ?_⟩
   intro w
-  have hval : Tensor0SBundle.Tensor0SSpace.toModel
+  have hval : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
       (coframeS (I := I) (M := M) g₀ x d e K)
-        (fun j => FibrePointwise.tangentModel (I := I) x (w j)) =
+        (fun j => Bounds.tangentModel (I := I) x (w j)) =
       coframeS (I := I) (M := M) g₀ x d e K (fun j => w j) := rfl
   rw [hval, coframeS_apply, one_mul, Finset.abs_prod]
   refine Finset.prod_le_prod₀ (fun j _ => abs_nonneg _) (fun j _ => ?_)
@@ -257,16 +247,16 @@ lemma fibPointwiseBound_coframe (g₀ : SmoothRiemannianMetric I M) (x : M) (d :
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma fibPointwiseBound_slotPerm (g₀ : SmoothRiemannianMetric I M) (x : M) {d : ℕ}
-    (ρ : Equiv.Perm (Fin d)) {c : ℝ} {Z : Tensor0SBundle.Tensor0SSpace d I x}
+    (ρ : Equiv.Perm (Fin d)) {c : ℝ} {Z : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace d I x}
     (hZ : fibPointwiseBound (I := I) g₀ x d c Z) :
     fibPointwiseBound (I := I) g₀ x d c (slotPermCLM (I := I) ρ x Z) := by
   refine ⟨hZ.1, ?_⟩
   intro w
-  have hsp : Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) ρ x Z)
-      (fun j => FibrePointwise.tangentModel (I := I) x (w j)) =
-      (ContinuousMultilinearMap.domDomCongr ρ (Tensor0SBundle.Tensor0SSpace.toModel Z))
-        (fun j => FibrePointwise.tangentModel (I := I) x (w j)) := by
-    rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
+  have hsp : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (slotPermCLM (I := I) ρ x Z)
+      (fun j => Bounds.tangentModel (I := I) x (w j)) =
+      (ContinuousMultilinearMap.domDomCongr ρ (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z))
+        (fun j => Bounds.tangentModel (I := I) x (w j)) := by
+    rw [slotPermCLM_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_ofModel]
   rw [hsp, ContinuousMultilinearMap.domDomCongr_apply]
   have hb := hZ.2 (fun j => w (ρ j))
   refine le_trans hb (le_of_eq ?_)
@@ -288,37 +278,37 @@ lemma connectionDifference_flat_factor_bound (g₀ g₁ : SmoothRiemannianMetric
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     {CA : ℝ}
     (hpwA : ∀ v w : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w)) ≤
         CA * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w))
     (a : Fin n) (v : Fin 2 → TangentSpace I x) :
-    |(Tensor0SBundle.TensorRSSpace.toModel (connectionDifferenceFib (I := I) g₁ g₀ x)
-        (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
+    |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (ConnectionDifference.connectionDifferenceFib (I := I) g₁ g₀ x)
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
         (fun j => (v j : E))| ≤
       CA * (Real.sqrt (g₀.inner x (v 0) (v 0)) * Real.sqrt (g₀.inner x (v 1) (v 1))) := by
-  have h1 : Tensor0SBundle.TensorRSSpace.toModel (connectionDifferenceFib (I := I) g₁ g₀ x)
-      (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))) =
-      Tensor0SBundle.Tensor0SSpace.toModel
-        ((show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-          connectionDifferenceFib (I := I) g₁ g₀ x) (g0FlatCLM (I := I) g₀ x (e a))) :=
-    (toModel_tensorRS_apply (I := I) 1 2 x (connectionDifferenceFib (I := I) g₁ g₀ x)
-      (g0FlatCLM (I := I) g₀ x (e a))).symm
+  have h1 : DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (ConnectionDifference.connectionDifferenceFib (I := I) g₁ g₀ x)
+      (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) =
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+        ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
+          ConnectionDifference.connectionDifferenceFib (I := I) g₁ g₀ x) (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) :=
+    (toModel_tensorRS_apply (I := I) 1 2 x (ConnectionDifference.connectionDifferenceFib (I := I) g₁ g₀ x)
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))).symm
   rw [h1]
-  have h2 : Tensor0SBundle.Tensor0SSpace.toModel
-      ((show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        connectionDifferenceFib (I := I) g₁ g₀ x) (g0FlatCLM (I := I) g₀ x (e a)))
+  have h2 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+      ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
+        ConnectionDifference.connectionDifferenceFib (I := I) g₁ g₀ x) (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
       (fun j => (v j : E)) =
-      ((show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        connectionDifferenceFib (I := I) g₁ g₀ x) (g0FlatCLM (I := I) g₀ x (e a))) (fun j => v j) := rfl
-  rw [h2, connectionDifferenceFib_apply_eval]
-  rw [show (g0FlatCLM (I := I) g₀ x (e a))
-      (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) =
-      cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x (e a))
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) from
+      ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
+        ConnectionDifference.connectionDifferenceFib (I := I) g₁ g₀ x) (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))) (fun j => v j) := rfl
+  rw [h2, ConnectionDifference.connectionDifferenceFib_apply_eval]
+  rw [show (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))
+      (fun _ : Fin 1 => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) =
+      cotangentToDual (I := I) (x := x) (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) from
     (cotangentToDual_apply (I := I) (x := x) _ _).symm]
-  rw [cotangentToDual_g0FlatCLM]
+  rw [DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
   have hcs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x (e a)
-    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1))
+    (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1))
   have h1a : g₀.inner x (e a) (e a) = 1 := by rw [horth a a]; simp
   rw [h1a, Real.sqrt_one, one_mul] at hcs
   refine le_trans hcs (le_trans (hpwA (v 0) (v 1)) (le_of_eq ?_))
@@ -330,37 +320,37 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a)
-    (B : Tensor0SBundle.TensorRSSpace 1 2 I x) {CB : ℝ} (hCB : 0 ≤ CB)
+    (B : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 2 I x) {CB : ℝ} (hCB : 0 ≤ CB)
     (hB : ∀ (a : Fin n) (v : Fin 2 → TangentSpace I x),
-      |(Tensor0SBundle.TensorRSSpace.toModel B
-          (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-          (fun j => FibrePointwise.tangentModel (I := I) x (v j))| ≤
+      |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
+          (fun j => Bounds.tangentModel (I := I) x (v j))| ≤
         CB * (Real.sqrt (g₀.inner x (v 0) (v 0)) * Real.sqrt (g₀.inner x (v 1) (v 1))))
-    {c : ℝ} {D : Tensor0SBundle.Tensor0SSpace 3 I x}
+    {c : ℝ} {D : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x}
     (hD : fibPointwiseBound (I := I) g₀ x 3 c D) :
     fibPointwiseBound (I := I) g₀ x 4 ((n : ℝ) * CB * c) (connContrCLM (I := I) 2 1 x B D) := by
   refine ⟨mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCB) hD.1, ?_⟩
   intro w
   rw [connContrCLM_toModel_apply (I := I) 2 1 x B D
-    (fun j => FibrePointwise.tangentModel (I := I) x (w j))]
+    (fun j => Bounds.tangentModel (I := I) x (w j))]
   have hfirst : ∀ z : E,
-      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 2 : Fin 3 → E) =
-        ![z, FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)] := by
+      (Fin.cons z (fun j => Bounds.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 2 : Fin 3 → E) =
+        ![z, Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   have hlast : ∀ z : E,
-      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 3 : Fin 2 → E) =
-        ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)] := by
+      (Fin.cons z (fun j => Bounds.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 3 : Fin 2 → E) =
+        ![Bounds.tangentModel (I := I) x (w 2), Bounds.tangentModel (I := I) x (w 3)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   simp only [hfirst, hlast]
-  set F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
-    Tensor0SBundle.Tensor0SSpace.toModel D
-        ![z, FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)] *
-      (Tensor0SBundle.TensorRSSpace.toModel B β)
-        ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)] with hF
+  set F : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+        ![z, Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)] *
+      (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B β)
+        ![Bounds.tangentModel (I := I) x (w 2), Bounds.tangentModel (I := I) x (w 3)] with hF
   have hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z) := by
     intro z
     constructor
@@ -377,70 +367,70 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
     · intro z₁ z₂
       rw [hF]
       simp only
-      rw [show (![z₁ + z₂, FibrePointwise.tangentModel (I := I) x (w 0),
-          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
-      rw [show (![z₁, FibrePointwise.tangentModel (I := I) x (w 0),
-          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
-      rw [show (![z₂, FibrePointwise.tangentModel (I := I) x (w 0),
-          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
-      rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) =
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) +
-            Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) from
-        (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
+      rw [show (![z₁ + z₂, Bounds.tangentModel (I := I) x (w 0),
+          Bounds.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons (z₁ + z₂) ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)] from rfl]
+      rw [show (![z₁, Bounds.tangentModel (I := I) x (w 0),
+          Bounds.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons z₁ ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)] from rfl]
+      rw [show (![z₂, Bounds.tangentModel (I := I) x (w 0),
+          Bounds.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons z₂ ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)] from rfl]
+      rw [show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          (Fin.cons (z₁ + z₂) ![Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)]) =
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+              (Fin.cons z₁ ![Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)]) +
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+              (Fin.cons z₂ ![Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)]) from
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
       ring
     · intro cc z
       rw [hF]
       simp only
-      rw [show (![cc • z, FibrePointwise.tangentModel (I := I) x (w 0),
-          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
-      rw [show (![z, FibrePointwise.tangentModel (I := I) x (w 0),
-          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
-      rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) =
-          cc • Tensor0SBundle.Tensor0SSpace.toModel D
-            (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) from
-        (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
+      rw [show (![cc • z, Bounds.tangentModel (I := I) x (w 0),
+          Bounds.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons (cc • z) ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)] from rfl]
+      rw [show (![z, Bounds.tangentModel (I := I) x (w 0),
+          Bounds.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons z ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)] from rfl]
+      rw [show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          (Fin.cons (cc • z) ![Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)]) =
+          cc • DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+            (Fin.cons z ![Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)]) from
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
       rw [smul_eq_mul, smul_eq_mul]
       ring
   rw [show (∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.toModel D ![((Module.finBasis ℝ E) i),
-          FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)] *
-        (Tensor0SBundle.TensorRSSpace.toModel B
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D ![((Module.finBasis ℝ E) i),
+          Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)] *
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis i)))
-          ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)]) =
+          ![Bounds.tangentModel (I := I) x (w 2), Bounds.tangentModel (I := I) x (w 3)]) =
       ∑ a : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a)) from
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a)) from
     dualPair_sum_swap (I := I) g₀ x F hFβ hFz e hrepr]
   have hterm : ∀ a : Fin n,
-      |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a))| ≤
+      |F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a))| ≤
         CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) := by
     intro a
     rw [hF]
     simp only
     rw [abs_mul]
-    have hDterm : |Tensor0SBundle.Tensor0SSpace.toModel D
-        ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0),
-          FibrePointwise.tangentModel (I := I) x (w 1)]| ≤
+    have hDterm : |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+        ![Bounds.tangentModel (I := I) x (e a), Bounds.tangentModel (I := I) x (w 0),
+          Bounds.tangentModel (I := I) x (w 1)]| ≤
         c * (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
-      have harg : (![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0),
-          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          (fun j => FibrePointwise.tangentModel (I := I) x
+      have harg : (![Bounds.tangentModel (I := I) x (e a), Bounds.tangentModel (I := I) x (w 0),
+          Bounds.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          (fun j => Bounds.tangentModel (I := I) x
             ((![e a, w 0, w 1] : Fin 3 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
@@ -457,22 +447,22 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
           h1a, Real.sqrt_one, one_mul]
       rw [hprod] at hb
       exact hb
-    have hBterm : |(Tensor0SBundle.TensorRSSpace.toModel B
-        (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-        ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)]| ≤
+    have hBterm : |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
+        ![Bounds.tangentModel (I := I) x (w 2), Bounds.tangentModel (I := I) x (w 3)]| ≤
         CB * (Real.sqrt (g₀.inner x (w 2) (w 2)) * Real.sqrt (g₀.inner x (w 3) (w 3))) := by
-      have harg : (![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)] : Fin 2 → E) =
-          (fun j => FibrePointwise.tangentModel (I := I) x ((![w 2, w 3] : Fin 2 → TangentSpace I x) j)) := by
+      have harg : (![Bounds.tangentModel (I := I) x (w 2), Bounds.tangentModel (I := I) x (w 3)] : Fin 2 → E) =
+          (fun j => Bounds.tangentModel (I := I) x ((![w 2, w 3] : Fin 2 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
       rw [harg]
       exact hB a ![w 2, w 3]
-    calc |Tensor0SBundle.Tensor0SSpace.toModel D
-          ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)]| *
-          |(Tensor0SBundle.TensorRSSpace.toModel B
-              (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-              ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)]|
+    calc |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          ![Bounds.tangentModel (I := I) x (e a), Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)]| *
+          |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
+              ![Bounds.tangentModel (I := I) x (w 2), Bounds.tangentModel (I := I) x (w 3)]|
         ≤ (c * (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1)))) *
             (CB * (Real.sqrt (g₀.inner x (w 2) (w 2)) * Real.sqrt (g₀.inner x (w 3) (w 3)))) :=
           mul_le_mul hDterm hBterm (abs_nonneg _)
@@ -481,11 +471,11 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
           rw [Fin.prod_univ_four]
           ring
   calc |∑ a : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a))|
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a))|
       ≤ ∑ a : Fin n,
-          |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-            (FibrePointwise.tangentModel (I := I) x (e a))| :=
+          |F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+            (Bounds.tangentModel (I := I) x (e a))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a : Fin n, CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) :=
         Finset.sum_le_sum (fun a _ => hterm a)
@@ -499,36 +489,36 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a)
-    (B : Tensor0SBundle.TensorRSSpace 1 2 I x) {CB : ℝ} (hCB : 0 ≤ CB)
+    (B : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 2 I x) {CB : ℝ} (hCB : 0 ≤ CB)
     (hB : ∀ (a : Fin n) (v : Fin 2 → TangentSpace I x),
-      |(Tensor0SBundle.TensorRSSpace.toModel B
-          (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
+      |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
           (fun j => (v j : E))| ≤
         CB * (Real.sqrt (g₀.inner x (v 0) (v 0)) * Real.sqrt (g₀.inner x (v 1) (v 1))))
-    {c : ℝ} {D : Tensor0SBundle.Tensor0SSpace 2 I x}
+    {c : ℝ} {D : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x}
     (hD : fibPointwiseBound (I := I) g₀ x 2 c D) :
     fibPointwiseBound (I := I) g₀ x 3 ((n : ℝ) * CB * c) (connContrCLM (I := I) 1 1 x B D) := by
   refine ⟨mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCB) hD.1, ?_⟩
   intro w
   rw [connContrCLM_toModel_apply (I := I) 1 1 x B D
-    (fun j => FibrePointwise.tangentModel (I := I) x (w j))]
+    (fun j => Bounds.tangentModel (I := I) x (w j))]
   have hfirst : ∀ z : E,
-      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 2 : Fin 2 → E) =
-        ![z, FibrePointwise.tangentModel (I := I) x (w 0)] := by
+      (Fin.cons z (fun j => Bounds.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 2 : Fin 2 → E) =
+        ![z, Bounds.tangentModel (I := I) x (w 0)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   have hlast : ∀ z : E,
-      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 2 : Fin 2 → E) =
-        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)] := by
+      (Fin.cons z (fun j => Bounds.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 2 : Fin 2 → E) =
+        ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   simp only [hfirst, hlast]
-  set F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
-    Tensor0SBundle.Tensor0SSpace.toModel D ![z, FibrePointwise.tangentModel (I := I) x (w 0)] *
-      (Tensor0SBundle.TensorRSSpace.toModel B β)
-        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)] with hF
+  set F : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D ![z, Bounds.tangentModel (I := I) x (w 0)] *
+      (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B β)
+        ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2)] with hF
   have hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z) := by
     intro z
     constructor
@@ -545,59 +535,59 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
     · intro z₁ z₂
       rw [hF]
       simp only
-      rw [show (![z₁ + z₂, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
-        show (![z₁, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
-        show (![z₂, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl]
-      rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0)]) =
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0)]) +
-            Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0)]) from
-        (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
+      rw [show (![z₁ + z₂, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons (z₁ + z₂) ![Bounds.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z₁, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z₁ ![Bounds.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z₂, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z₂ ![Bounds.tangentModel (I := I) x (w 0)] from rfl]
+      rw [show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          (Fin.cons (z₁ + z₂) ![Bounds.tangentModel (I := I) x (w 0)]) =
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+              (Fin.cons z₁ ![Bounds.tangentModel (I := I) x (w 0)]) +
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+              (Fin.cons z₂ ![Bounds.tangentModel (I := I) x (w 0)]) from
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
       ring
     · intro cc z
       rw [hF]
       simp only
-      rw [show (![cc • z, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
-        show (![z, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl]
-      rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0)]) =
-          cc • Tensor0SBundle.Tensor0SSpace.toModel D
-            (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0)]) from
-        (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
+      rw [show (![cc • z, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons (cc • z) ![Bounds.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z ![Bounds.tangentModel (I := I) x (w 0)] from rfl]
+      rw [show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          (Fin.cons (cc • z) ![Bounds.tangentModel (I := I) x (w 0)]) =
+          cc • DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+            (Fin.cons z ![Bounds.tangentModel (I := I) x (w 0)]) from
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
       rw [smul_eq_mul, smul_eq_mul]
       ring
   rw [show (∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.toModel D
-          ![((Module.finBasis ℝ E) i), FibrePointwise.tangentModel (I := I) x (w 0)] *
-        (Tensor0SBundle.TensorRSSpace.toModel B
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          ![((Module.finBasis ℝ E) i), Bounds.tangentModel (I := I) x (w 0)] *
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis i)))
-          ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)]) =
+          ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2)]) =
       ∑ a : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a)) from
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a)) from
     dualPair_sum_swap (I := I) g₀ x F hFβ hFz e hrepr]
   have hterm : ∀ a : Fin n,
-      |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a))| ≤
+      |F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a))| ≤
         CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) := by
     intro a
     rw [hF]
     simp only
     rw [abs_mul]
-    have hDterm : |Tensor0SBundle.Tensor0SSpace.toModel D
-        ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0)]| ≤
+    have hDterm : |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+        ![Bounds.tangentModel (I := I) x (e a), Bounds.tangentModel (I := I) x (w 0)]| ≤
         c * Real.sqrt (g₀.inner x (w 0) (w 0)) := by
-      have harg : (![FibrePointwise.tangentModel (I := I) x (e a),
-          FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          (fun j => FibrePointwise.tangentModel (I := I) x
+      have harg : (![Bounds.tangentModel (I := I) x (e a),
+          Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          (fun j => Bounds.tangentModel (I := I) x
             ((![e a, w 0] : Fin 2 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
@@ -613,23 +603,23 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
           h1a, Real.sqrt_one, one_mul]
       rw [hprod] at hb
       exact hb
-    have hBterm : |(Tensor0SBundle.TensorRSSpace.toModel B
-        (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)]| ≤
+    have hBterm : |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
+        ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2)]| ≤
         CB * (Real.sqrt (g₀.inner x (w 1) (w 1)) * Real.sqrt (g₀.inner x (w 2) (w 2))) := by
-      have harg : (![FibrePointwise.tangentModel (I := I) x (w 1),
-          FibrePointwise.tangentModel (I := I) x (w 2)] : Fin 2 → E) =
-          (fun j => FibrePointwise.tangentModel (I := I) x
+      have harg : (![Bounds.tangentModel (I := I) x (w 1),
+          Bounds.tangentModel (I := I) x (w 2)] : Fin 2 → E) =
+          (fun j => Bounds.tangentModel (I := I) x
             ((![w 1, w 2] : Fin 2 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
       rw [harg]
       exact hB a ![w 1, w 2]
-    calc |Tensor0SBundle.Tensor0SSpace.toModel D
-          ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0)]| *
-          |(Tensor0SBundle.TensorRSSpace.toModel B
-              (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-              ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)]|
+    calc |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          ![Bounds.tangentModel (I := I) x (e a), Bounds.tangentModel (I := I) x (w 0)]| *
+          |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
+              ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2)]|
         ≤ (c * Real.sqrt (g₀.inner x (w 0) (w 0))) *
             (CB * (Real.sqrt (g₀.inner x (w 1) (w 1)) * Real.sqrt (g₀.inner x (w 2) (w 2)))) :=
           mul_le_mul hDterm hBterm (abs_nonneg _)
@@ -638,11 +628,11 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
           rw [Fin.prod_univ_three]
           ring
   calc |∑ a : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a))|
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a))|
       ≤ ∑ a : Fin n,
-          |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-            (FibrePointwise.tangentModel (I := I) x (e a))| :=
+          |F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+            (Bounds.tangentModel (I := I) x (e a))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a : Fin n, CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) :=
         Finset.sum_le_sum (fun a _ => hterm a)
@@ -656,39 +646,39 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a)
-    (B : Tensor0SBundle.TensorRSSpace 1 3 I x) {CB : ℝ} (hCB : 0 ≤ CB)
+    (B : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x) {CB : ℝ} (hCB : 0 ≤ CB)
     (hB : ∀ (a : Fin n) (v : Fin 3 → TangentSpace I x),
-      |(Tensor0SBundle.TensorRSSpace.toModel B
-          (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
+      |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
           (fun j => (v j : E))| ≤
         CB * (Real.sqrt (g₀.inner x (v 0) (v 0)) * Real.sqrt (g₀.inner x (v 1) (v 1)) *
           Real.sqrt (g₀.inner x (v 2) (v 2))))
-    {c : ℝ} {D : Tensor0SBundle.Tensor0SSpace 2 I x}
+    {c : ℝ} {D : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x}
     (hD : fibPointwiseBound (I := I) g₀ x 2 c D) :
     fibPointwiseBound (I := I) g₀ x 4 ((n : ℝ) * CB * c) (connContrCLM (I := I) 1 2 x B D) := by
   refine ⟨mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCB) hD.1, ?_⟩
   intro w
   rw [connContrCLM_toModel_apply (I := I) 1 2 x B D
-    (fun j => FibrePointwise.tangentModel (I := I) x (w j))]
+    (fun j => Bounds.tangentModel (I := I) x (w j))]
   have hfirst : ∀ z : E,
-      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 3 : Fin 2 → E) =
-        ![z, FibrePointwise.tangentModel (I := I) x (w 0)] := by
+      (Fin.cons z (fun j => Bounds.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 3 : Fin 2 → E) =
+        ![z, Bounds.tangentModel (I := I) x (w 0)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   have hlast : ∀ z : E,
-      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 2 : Fin 3 → E) =
-        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
-          FibrePointwise.tangentModel (I := I) x (w 3)] := by
+      (Fin.cons z (fun j => Bounds.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 2 : Fin 3 → E) =
+        ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2),
+          Bounds.tangentModel (I := I) x (w 3)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   simp only [hfirst, hlast]
-  set F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
-    Tensor0SBundle.Tensor0SSpace.toModel D ![z, FibrePointwise.tangentModel (I := I) x (w 0)] *
-      (Tensor0SBundle.TensorRSSpace.toModel B β)
-        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
-          FibrePointwise.tangentModel (I := I) x (w 3)] with hF
+  set F : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D ![z, Bounds.tangentModel (I := I) x (w 0)] *
+      (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B β)
+        ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2),
+          Bounds.tangentModel (I := I) x (w 3)] with hF
   have hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z) := by
     intro z
     constructor
@@ -705,60 +695,60 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
     · intro z₁ z₂
       rw [hF]
       simp only
-      rw [show (![z₁ + z₂, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
-        show (![z₁, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
-        show (![z₂, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl]
-      rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0)]) =
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0)]) +
-            Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0)]) from
-        (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
+      rw [show (![z₁ + z₂, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons (z₁ + z₂) ![Bounds.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z₁, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z₁ ![Bounds.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z₂, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z₂ ![Bounds.tangentModel (I := I) x (w 0)] from rfl]
+      rw [show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          (Fin.cons (z₁ + z₂) ![Bounds.tangentModel (I := I) x (w 0)]) =
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+              (Fin.cons z₁ ![Bounds.tangentModel (I := I) x (w 0)]) +
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+              (Fin.cons z₂ ![Bounds.tangentModel (I := I) x (w 0)]) from
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
       ring
     · intro cc z
       rw [hF]
       simp only
-      rw [show (![cc • z, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
-        show (![z, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl]
-      rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0)]) =
-          cc • Tensor0SBundle.Tensor0SSpace.toModel D
-            (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0)]) from
-        (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
+      rw [show (![cc • z, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons (cc • z) ![Bounds.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z, Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z ![Bounds.tangentModel (I := I) x (w 0)] from rfl]
+      rw [show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          (Fin.cons (cc • z) ![Bounds.tangentModel (I := I) x (w 0)]) =
+          cc • DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+            (Fin.cons z ![Bounds.tangentModel (I := I) x (w 0)]) from
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
       rw [smul_eq_mul, smul_eq_mul]
       ring
   rw [show (∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.toModel D
-          ![((Module.finBasis ℝ E) i), FibrePointwise.tangentModel (I := I) x (w 0)] *
-        (Tensor0SBundle.TensorRSSpace.toModel B
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          ![((Module.finBasis ℝ E) i), Bounds.tangentModel (I := I) x (w 0)] *
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis i)))
-          ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
-            FibrePointwise.tangentModel (I := I) x (w 3)]) =
+          ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2),
+            Bounds.tangentModel (I := I) x (w 3)]) =
       ∑ a : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a)) from
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a)) from
     dualPair_sum_swap (I := I) g₀ x F hFβ hFz e hrepr]
   have hterm : ∀ a : Fin n,
-      |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a))| ≤
+      |F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a))| ≤
         CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) := by
     intro a
     rw [hF]
     simp only
     rw [abs_mul]
-    have hDterm : |Tensor0SBundle.Tensor0SSpace.toModel D
-        ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0)]| ≤
+    have hDterm : |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+        ![Bounds.tangentModel (I := I) x (e a), Bounds.tangentModel (I := I) x (w 0)]| ≤
         c * Real.sqrt (g₀.inner x (w 0) (w 0)) := by
-      have harg : (![FibrePointwise.tangentModel (I := I) x (e a),
-          FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          (fun j => FibrePointwise.tangentModel (I := I) x
+      have harg : (![Bounds.tangentModel (I := I) x (e a),
+          Bounds.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          (fun j => Bounds.tangentModel (I := I) x
             ((![e a, w 0] : Fin 2 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
@@ -774,26 +764,26 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
           h1a, Real.sqrt_one, one_mul]
       rw [hprod] at hb
       exact hb
-    have hBterm : |(Tensor0SBundle.TensorRSSpace.toModel B
-        (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
-          FibrePointwise.tangentModel (I := I) x (w 3)]| ≤
+    have hBterm : |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
+        ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2),
+          Bounds.tangentModel (I := I) x (w 3)]| ≤
         CB * (Real.sqrt (g₀.inner x (w 1) (w 1)) * Real.sqrt (g₀.inner x (w 2) (w 2)) *
           Real.sqrt (g₀.inner x (w 3) (w 3))) := by
-      have harg : (![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
-          FibrePointwise.tangentModel (I := I) x (w 3)] : Fin 3 → E) =
-          (fun j => FibrePointwise.tangentModel (I := I) x
+      have harg : (![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2),
+          Bounds.tangentModel (I := I) x (w 3)] : Fin 3 → E) =
+          (fun j => Bounds.tangentModel (I := I) x
             ((![w 1, w 2, w 3] : Fin 3 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
       rw [harg]
       exact hB a ![w 1, w 2, w 3]
-    calc |Tensor0SBundle.Tensor0SSpace.toModel D
-          ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0)]| *
-          |(Tensor0SBundle.TensorRSSpace.toModel B
-              (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-              ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
-                FibrePointwise.tangentModel (I := I) x (w 3)]|
+    calc |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D
+          ![Bounds.tangentModel (I := I) x (e a), Bounds.tangentModel (I := I) x (w 0)]| *
+          |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel B
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
+              ![Bounds.tangentModel (I := I) x (w 1), Bounds.tangentModel (I := I) x (w 2),
+                Bounds.tangentModel (I := I) x (w 3)]|
         ≤ (c * Real.sqrt (g₀.inner x (w 0) (w 0))) *
             (CB * (Real.sqrt (g₀.inner x (w 1) (w 1)) * Real.sqrt (g₀.inner x (w 2) (w 2)) *
               Real.sqrt (g₀.inner x (w 3) (w 3)))) :=
@@ -803,11 +793,11 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
           rw [Fin.prod_univ_four]
           ring
   calc |∑ a : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (FibrePointwise.tangentModel (I := I) x (e a))|
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+          (Bounds.tangentModel (I := I) x (e a))|
       ≤ ∑ a : Fin n,
-          |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-            (FibrePointwise.tangentModel (I := I) x (e a))| :=
+          |F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a)))
+            (Bounds.tangentModel (I := I) x (e a))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a : Fin n, CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) :=
         Finset.sum_le_sum (fun a _ => hterm a)
@@ -824,40 +814,40 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
     {q : ℝ}
     (hqb : ∀ b : Fin n,
       Real.sqrt (g₀.inner x
-          (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b)))
-          (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b)))) ≤ q)
-    {c : ℝ} {Z : Tensor0SBundle.Tensor0SSpace 4 I x}
+          (inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)))
+          (inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)))) ≤ q)
+    {c : ℝ} {Z : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x}
     (hZ : fibPointwiseBound (I := I) g₀ x 4 c Z)
     (w : Fin 2 → TangentSpace I x) :
-    |Tensor0SBundle.Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₁ 2 x Z)
-        (fun j => FibrePointwise.tangentModel (I := I) x (w j))| ≤
+    |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₁ 2 x Z)
+        (fun j => Bounds.tangentModel (I := I) x (w j))| ≤
       (n : ℝ) * q * c *
         (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
-  rw [cometricDoubleTraceFib_toModel, modelDoubleTrace_apply]
-  set F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
-    Tensor0SBundle.Tensor0SSpace.toModel Z
+  rw [DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_toModel, DifferentialGeometry.Geometry.Metric.Contraction.modelDoubleTrace_apply]
+  set F : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z
       (Fin.cons (cometricLmodel (I := I) g₁ x β)
-        (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)])) with hF
+        (Fin.cons z ![Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)])) with hF
   have hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z) := by
     intro z
     constructor
     · intro β₁ β₂
       rw [hF]
       simp only [map_add]
-      exact (Tensor0SBundle.Tensor0SSpace.toModel Z).toMultilinearMap.cons_add _ _ _
+      exact (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z).toMultilinearMap.cons_add _ _ _
     · intro cc β
       rw [hF]
       simp only [map_smul]
-      exact (Tensor0SBundle.Tensor0SSpace.toModel Z).toMultilinearMap.cons_smul _ _ _
+      exact (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z).toMultilinearMap.cons_smul _ _ _
   have hFz : ∀ β, IsLinearMap ℝ (fun z : E => F β z) := by
     intro β
     have hupd : ∀ z : E,
         (Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)]) : Fin 4 → E) =
+          (Fin.cons z ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)]) : Fin 4 → E) =
         Function.update (Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons (0 : E) ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)])) 1 z := by
+          (Fin.cons (0 : E) ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)])) 1 z := by
       intro z
       funext j
       fin_cases j <;> rfl
@@ -866,45 +856,45 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
       rw [hF]
       simp only
       rw [hupd (z₁ + z₂), hupd z₁, hupd z₂]
-      exact (Tensor0SBundle.Tensor0SSpace.toModel Z).map_update_add _ 1 z₁ z₂
+      exact (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z).map_update_add _ 1 z₁ z₂
     · intro cc z
       rw [hF]
       simp only
       rw [hupd (cc • z), hupd z, smul_eq_mul]
-      have := (Tensor0SBundle.Tensor0SSpace.toModel Z).map_update_smul
+      have := (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z).map_update_smul
         (Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons (0 : E) ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)])) 1 cc z
+          (Fin.cons (0 : E) ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)])) 1 cc z
       rw [this, smul_eq_mul]
   have hswap : (∑ k : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.toModel Z
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z
         (Fin.cons (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
           (Fin.cons ((Module.finBasis ℝ E) k)
-            (fun j => FibrePointwise.tangentModel (I := I) x (w j))))) =
+            (fun j => Bounds.tangentModel (I := I) x (w j))))) =
       ∑ b : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))
-          (FibrePointwise.tangentModel (I := I) x (e b)) := by
-    have hargs : ∀ (z : E) (β : Tensor0SBundle.Tensor0SModel 1 ℝ E),
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)))
+          (Bounds.tangentModel (I := I) x (e b)) := by
+    have hargs : ∀ (z : E) (β : DifferentialGeometry.Geometry.TensorField.Tensor0SModel 1 ℝ E),
         (Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j))) :
+          (Fin.cons z (fun j => Bounds.tangentModel (I := I) x (w j))) :
           Fin 4 → E) =
         Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0),
-            FibrePointwise.tangentModel (I := I) x (w 1)]) := by
+          (Fin.cons z ![Bounds.tangentModel (I := I) x (w 0),
+            Bounds.tangentModel (I := I) x (w 1)]) := by
       intro z β
       funext j
       fin_cases j <;> rfl
     have hpre : (∑ k : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel Z
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Z
           (Fin.cons (cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)))
             (Fin.cons ((Module.finBasis ℝ E) k)
-              (fun j => FibrePointwise.tangentModel (I := I) x (w j))))) =
+              (fun j => Bounds.tangentModel (I := I) x (w j))))) =
         ∑ k : Fin (Module.finrank ℝ E),
-          F (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          F (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)) ((Module.finBasis ℝ E) k) := by
       refine Finset.sum_congr rfl (fun k _ => ?_)
       rw [hF]
@@ -914,30 +904,30 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
     exact dualPair_sum_swap (I := I) g₀ x F hFβ hFz e hrepr
   rw [hswap]
   have hterm : ∀ b : Fin n,
-      |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))
-          (FibrePointwise.tangentModel (I := I) x (e b))| ≤
+      |F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)))
+          (Bounds.tangentModel (I := I) x (e b))| ≤
         q * c * (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
     intro b
     rw [hF]
     simp only
     have hcml : cometricLmodel (I := I) g₁ x
-        (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b))) =
-        FibrePointwise.tangentModel (I := I) x
-          (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b))) := by
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b))) =
+        Bounds.tangentModel (I := I) x
+          (inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b))) := by
       with_unfolding_all
-        change FibrePointwise.tangentModel (I := I) x
+        change Bounds.tangentModel (I := I) x
               (inverseMetricSharpFib (I := I) g₁ x
-                (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x)
-                  (Tensor0SBundle.Tensor0SSpace.toModel
-                    (g0FlatCLM (I := I) g₀ x (e b))))) = _
-      rw [Tensor0SBundle.Tensor0SSpace.ofModel_toModel]
+                (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (I := I) (x := x)
+                  (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+                    (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b))))) = _
+      rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel_toModel]
     rw [hcml]
     set qb : TangentSpace I x :=
-      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b)) with hqbdef
-    have harg : (Fin.cons (FibrePointwise.tangentModel (I := I) x qb)
-        (Fin.cons (FibrePointwise.tangentModel (I := I) x (e b))
-          ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) : Fin 4 → E) =
-        (fun j => FibrePointwise.tangentModel (I := I) x
+      inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)) with hqbdef
+    have harg : (Fin.cons (Bounds.tangentModel (I := I) x qb)
+        (Fin.cons (Bounds.tangentModel (I := I) x (e b))
+          ![Bounds.tangentModel (I := I) x (w 0), Bounds.tangentModel (I := I) x (w 1)]) : Fin 4 → E) =
+        (fun j => Bounds.tangentModel (I := I) x
           ((![qb, e b, w 0, w 1] : Fin 4 → TangentSpace I x) j)) := by
       funext j
       fin_cases j <;> rfl
@@ -969,11 +959,11 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
       _ = q * c * (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
           ring
   calc |∑ b : Fin n,
-        F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))
-          (FibrePointwise.tangentModel (I := I) x (e b))|
+        F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)))
+          (Bounds.tangentModel (I := I) x (e b))|
       ≤ ∑ b : Fin n,
-          |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))
-            (FibrePointwise.tangentModel (I := I) x (e b))| :=
+          |F (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)))
+            (Bounds.tangentModel (I := I) x (e b))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _b : Fin n, q * c *
           (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) :=
@@ -992,50 +982,50 @@ lemma fourTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     {q : ℝ}
     (hqb : ∀ b : Fin n,
       Real.sqrt (g₀.inner x
-          (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b)))
-          (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b)))) ≤ q)
-    {c : ℝ} {Z : Tensor0SBundle.Tensor0SSpace 4 I x}
+          (inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)))
+          (inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e b)))) ≤ q)
+    {c : ℝ} {Z : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x}
     (hZ : fibPointwiseBound (I := I) g₀ x 4 c Z)
     (w : Fin 2 → TangentSpace I x) :
-    |Tensor0SBundle.Tensor0SSpace.toModel
+    |DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
         (ricciCometricFourTraceCLM (I := I) g₁ x Z)
-          (fun j => FibrePointwise.tangentModel (I := I) x (w j))| ≤
+          (fun j => Bounds.tangentModel (I := I) x (w j))| ≤
       2 * (n : ℝ) * q * c *
         (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
   have hexpand : ricciCometricFourTraceCLM (I := I) g₁ x Z =
       ((1 : ℝ) / 2) •
-        (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) TensorSpectral.fourTraceCyclePerm123 x Z)
-          + cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) TensorSpectral.fourTraceSwap13Perm x Z)
+        (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.fourTraceCyclePerm123 x Z)
+          + cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.fourTraceSwap13Perm x Z)
           - cometricDoubleTraceFib (I := I) g₁ 2 x Z
-          - cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x Z)) := rfl
-  rw [hexpand, Tensor0SBundle.Tensor0SSpace.toModel_smul,
-    Tensor0SBundle.Tensor0SSpace.toModel_sub, Tensor0SBundle.Tensor0SSpace.toModel_sub,
-    Tensor0SBundle.Tensor0SSpace.toModel_add]
+          - cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks x Z)) := rfl
+  rw [hexpand, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_smul,
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_sub, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_sub,
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_add]
   rw [smul_apply, sub_apply, sub_apply, add_apply]
-  set t₁ := Tensor0SBundle.Tensor0SSpace.toModel
-    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) TensorSpectral.fourTraceCyclePerm123 x Z))
+  set t₁ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.fourTraceCyclePerm123 x Z))
     (fun j => (w j : E)) with ht₁
-  set t₂ := Tensor0SBundle.Tensor0SSpace.toModel
-    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) TensorSpectral.fourTraceSwap13Perm x Z))
+  set t₂ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.fourTraceSwap13Perm x Z))
     (fun j => (w j : E)) with ht₂
-  set t₃ := Tensor0SBundle.Tensor0SSpace.toModel
+  set t₃ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
     (cometricDoubleTraceFib (I := I) g₁ 2 x Z) (fun j => (w j : E)) with ht₃
-  set t₄ := Tensor0SBundle.Tensor0SSpace.toModel
-    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x Z))
+  set t₄ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks x Z))
     (fun j => (w j : E)) with ht₄
   set W : ℝ := Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1)) with hW
   have hW_nn : 0 ≤ W := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have hb₁ : |t₁| ≤ (n : ℝ) * q * c * W :=
     cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hqb
-      (fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.fourTraceCyclePerm123 hZ) w
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.fourTraceCyclePerm123 hZ) w
   have hb₂ : |t₂| ≤ (n : ℝ) * q * c * W :=
     cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hqb
-      (fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.fourTraceSwap13Perm hZ) w
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.fourTraceSwap13Perm hZ) w
   have hb₃ : |t₃| ≤ (n : ℝ) * q * c * W :=
     cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hqb hZ w
   have hb₄ : |t₄| ≤ (n : ℝ) * q * c * W :=
     cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hqb
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapBlocks hZ) w
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks hZ) w
   have htotal : |t₁ + t₂ - t₃ - t₄| ≤ 4 * ((n : ℝ) * q * c * W) := by
     have h12 : |t₁ + t₂| ≤ |t₁| + |t₂| := abs_add_le t₁ t₂
     have h123 : |t₁ + t₂ - t₃| ≤ |t₁ + t₂| + |t₃| := by
@@ -1058,46 +1048,46 @@ lemma fibPointwiseBound_order1CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a)
-    (A : Tensor0SBundle.TensorRSSpace 1 2 I x) {CA : ℝ} (hCA : 0 ≤ CA)
+    (A : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 2 I x) {CA : ℝ} (hCA : 0 ≤ CA)
     (hAf : ∀ (a : Fin n) (v : Fin 2 → TangentSpace I x),
-      |(Tensor0SBundle.TensorRSSpace.toModel A
-          (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
+      |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel A
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
           (fun j => (v j : E))| ≤
         CA * (Real.sqrt (g₀.inner x (v 0) (v 0)) * Real.sqrt (g₀.inner x (v 1) (v 1))))
-    {c : ℝ} {D : Tensor0SBundle.Tensor0SSpace 3 I x}
+    {c : ℝ} {D : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x}
     (hD : fibPointwiseBound (I := I) g₀ x 3 c D) :
     fibPointwiseBound (I := I) g₀ x 4 (5 * ((n : ℝ) * CA * c))
       (linearizedRicciConnectionDifferenceOrder1CLM (I := I) x A D) := by
-  have h₁ := fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.kernelOutputSlotCycleOneThreeTwo
+  have h₁ := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.kernelOutputSlotCycleOneThreeTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroOne hD))
-  have h₂ := fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.kernelOutputSlotSwapOneTwo
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne hD))
+  have h₂ := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.kernelOutputSlotSwapOneTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hD))
-  have h₃ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapBlocks
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs hD))
+  have h₃ := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf hD)
-  have h₄ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo
+  have h₄ := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneThreeTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroOne hD))
-  have h₅ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroOneTwo
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne hD))
+  have h₅ := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hD))
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs hD))
   have hval : linearizedRicciConnectionDifferenceOrder1CLM (I := I) x A D =
-      -(slotPermCLM (I := I) TensorSpectral.kernelOutputSlotCycleOneThreeTwo x
-          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x D))
-        + slotPermCLM (I := I) TensorSpectral.kernelOutputSlotSwapOneTwo x
-          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x D))
-        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x (connContrCLM (I := I) 2 1 x A D)
-        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo x
-          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x D))
-        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo x
-          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x D))) := rfl
+      -(slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.kernelOutputSlotCycleOneThreeTwo x
+          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne x D))
+        + slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.kernelOutputSlotSwapOneTwo x
+          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs x D))
+        + slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks x (connContrCLM (I := I) 2 1 x A D)
+        + slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneThreeTwo x
+          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne x D))
+        + slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneTwo x
+          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs x D))) := rfl
   refine ⟨mul_nonneg (by norm_num)
     (mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCA) hD.1), ?_⟩
   intro w
-  rw [hval, Tensor0SBundle.Tensor0SSpace.toModel_neg, Tensor0SBundle.Tensor0SSpace.toModel_add,
-    Tensor0SBundle.Tensor0SSpace.toModel_add, Tensor0SBundle.Tensor0SSpace.toModel_add,
-    Tensor0SBundle.Tensor0SSpace.toModel_add]
+  rw [hval, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_neg, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_add,
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_add, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_add,
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_add]
   rw [neg_apply, add_apply, add_apply, add_apply, add_apply, abs_neg]
   set P4 : ℝ := ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) with hP4
   have hP4nn : 0 ≤ P4 := fibPointwiseBound_prod_nonneg (I := I) g₀ x w
@@ -1107,25 +1097,25 @@ lemma fibPointwiseBound_order1CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
   have b₄ := h₄.2 w
   have b₅ := h₅.2 w
   rw [← hP4] at b₁ b₂ b₃ b₄ b₅
-  set v₁ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) TensorSpectral.kernelOutputSlotCycleOneThreeTwo x
-      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x D)))
-    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₁
-  set v₂ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) TensorSpectral.kernelOutputSlotSwapOneTwo x
-      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x D)))
-    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₂
-  set v₃ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x (connContrCLM (I := I) 2 1 x A D))
-    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₃
-  set v₄ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo x
-      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x D)))
-    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₄
-  set v₅ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo x
-      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x D)))
-    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₅
+  set v₁ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+    (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.kernelOutputSlotCycleOneThreeTwo x
+      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne x D)))
+    (fun j => Bounds.tangentModel (I := I) x (w j)) with hv₁
+  set v₂ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+    (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.kernelOutputSlotSwapOneTwo x
+      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs x D)))
+    (fun j => Bounds.tangentModel (I := I) x (w j)) with hv₂
+  set v₃ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+    (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks x (connContrCLM (I := I) 2 1 x A D))
+    (fun j => Bounds.tangentModel (I := I) x (w j)) with hv₃
+  set v₄ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+    (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneThreeTwo x
+      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne x D)))
+    (fun j => Bounds.tangentModel (I := I) x (w j)) with hv₄
+  set v₅ := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+    (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneTwo x
+      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs x D)))
+    (fun j => Bounds.tangentModel (I := I) x (w j)) with hv₅
   have habs : |v₁ + v₂ + v₃ + v₄ + v₅| ≤ |v₁| + |v₂| + |v₃| + |v₄| + |v₅| := by
     have i1 : |v₁ + v₂| ≤ |v₁| + |v₂| := abs_add_le _ _
     have i2 : |v₁ + v₂ + v₃| ≤ |v₁ + v₂| + |v₃| := abs_add_le _ _
@@ -1138,26 +1128,26 @@ lemma fibPointwiseBound_order1CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma fibPointwiseBound_add (g₀ : SmoothRiemannianMetric I M) (x : M) {d : ℕ}
-    {c₁ c₂ : ℝ} {Z₁ Z₂ : Tensor0SBundle.Tensor0SSpace d I x}
+    {c₁ c₂ : ℝ} {Z₁ Z₂ : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace d I x}
     (h₁ : fibPointwiseBound (I := I) g₀ x d c₁ Z₁)
     (h₂ : fibPointwiseBound (I := I) g₀ x d c₂ Z₂) :
     fibPointwiseBound (I := I) g₀ x d (c₁ + c₂) (Z₁ + Z₂) := by
   refine ⟨add_nonneg h₁.1 h₂.1, ?_⟩
   intro w
-  rw [Tensor0SBundle.Tensor0SSpace.toModel_add, add_apply]
+  rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_add, add_apply]
   exact le_trans (abs_add_le _ _)
     (by simpa only [add_mul] using add_le_add (h₁.2 w) (h₂.2 w))
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma fibPointwiseBound_sub (g₀ : SmoothRiemannianMetric I M) (x : M) {d : ℕ}
-    {c₁ c₂ : ℝ} {Z₁ Z₂ : Tensor0SBundle.Tensor0SSpace d I x}
+    {c₁ c₂ : ℝ} {Z₁ Z₂ : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace d I x}
     (h₁ : fibPointwiseBound (I := I) g₀ x d c₁ Z₁)
     (h₂ : fibPointwiseBound (I := I) g₀ x d c₂ Z₂) :
     fibPointwiseBound (I := I) g₀ x d (c₁ + c₂) (Z₁ - Z₂) := by
   refine ⟨add_nonneg h₁.1 h₂.1, ?_⟩
   intro w
-  rw [Tensor0SBundle.Tensor0SSpace.toModel_sub, sub_apply, sub_eq_add_neg]
+  rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_sub, sub_apply, sub_eq_add_neg]
   refine le_trans (abs_add_le _ _) ?_
   rw [abs_neg]
   simpa only [add_mul] using add_le_add (h₁.2 w) (h₂.2 w)
@@ -1168,70 +1158,70 @@ lemma fibPointwiseBound_order0CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a)
-    (A : Tensor0SBundle.TensorRSSpace 1 2 I x) {CA : ℝ} (hCA : 0 ≤ CA)
+    (A : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 2 I x) {CA : ℝ} (hCA : 0 ≤ CA)
     (hAf : ∀ (a : Fin n) (v : Fin 2 → TangentSpace I x),
-      |(Tensor0SBundle.TensorRSSpace.toModel A
-          (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
+      |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel A
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
           (fun j => (v j : E))| ≤
         CA * (Real.sqrt (g₀.inner x (v 0) (v 0)) * Real.sqrt (g₀.inner x (v 1) (v 1))))
-    (DA : Tensor0SBundle.TensorRSSpace 1 3 I x) {CDA : ℝ} (hCDA : 0 ≤ CDA)
+    (DA : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x) {CDA : ℝ} (hCDA : 0 ≤ CDA)
     (hDAf : ∀ (a : Fin n) (v : Fin 3 → TangentSpace I x),
-      |(Tensor0SBundle.TensorRSSpace.toModel DA
-          (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
+      |(DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel DA
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (e a))))
           (fun j => (v j : E))| ≤
         CDA * (Real.sqrt (g₀.inner x (v 0) (v 0)) * Real.sqrt (g₀.inner x (v 1) (v 1)) *
           Real.sqrt (g₀.inner x (v 2) (v 2))))
-    {c : ℝ} {D : Tensor0SBundle.Tensor0SSpace 2 I x}
+    {c : ℝ} {D : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x}
     (hD : fibPointwiseBound (I := I) g₀ x 2 c D) :
     fibPointwiseBound (I := I) g₀ x 4
       (6 * ((n : ℝ) * CA * ((n : ℝ) * CA * c)) + 2 * ((n : ℝ) * CDA * c))
       (linearizedRicciConnectionDifferenceOrder0CLM (I := I) x A DA D) := by
-  have hDswap := fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.innerContractionSwapPerm hD
+  have hDswap := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderZero.innerContractionSwapPerm hD
   have hinn := fibPointwiseBound_connContr11 (I := I) g₀ x e horth hrepr A hCA hAf hD
   have hinn' := fibPointwiseBound_connContr11 (I := I) g₀ x e horth hrepr A hCA hAf hDswap
   have hu₃ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroOne hinn))
-  have hu₄ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapBlocks
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne hinn))
+  have hu₄ := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroOne hinn'))
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne hinn'))
   have hu₅ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroThreeTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hinn))
-  have hu₆ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs hinn))
+  have hu₆ := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneThreeTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf hinn')
-  have hu₇ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroOneTwo
+  have hu₇ := fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf hinn)
   have hu₈ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hinn'))
+      (fibPointwiseBound_slotPerm (I := I) g₀ x RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs hinn'))
   have hu₁ := fibPointwiseBound_slotPerm (I := I) g₀ x permutationFinFourCycleZeroThreeTwoOne
     (fibPointwiseBound_connContr12 (I := I) g₀ x e horth hrepr DA hCDA hDAf hD)
-  have hu₂ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
+  have hu₂ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.Intrinsic.DeTurck.RicciConnectionDifference.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
     (fibPointwiseBound_connContr12 (I := I) g₀ x e horth hrepr DA hCDA hDAf hDswap)
   have hval : linearizedRicciConnectionDifferenceOrder0CLM (I := I) x A DA D =
       (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo x
           (connContrCLM (I := I) 2 1 x A
-            (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x (connContrCLM (I := I) 1 1 x A D)))
-        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x
+            (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne x (connContrCLM (I := I) 1 1 x A D)))
+        + slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks x
           (connContrCLM (I := I) 2 1 x A
-            (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x
-              (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D))))
+            (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapZeroOne x
+              (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderZero.innerContractionSwapPerm x D))))
         + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroThreeTwo x
           (connContrCLM (I := I) 2 1 x A
-            (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x (connContrCLM (I := I) 1 1 x A D)))
-        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo x
+            (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs x (connContrCLM (I := I) 1 1 x A D)))
+        + slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneThreeTwo x
           (connContrCLM (I := I) 2 1 x A
-            (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D)))
-        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo x
+            (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderZero.innerContractionSwapPerm x D)))
+        + slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationCycleZeroOneTwo x
           (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A D))
         + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroTwo x
           (connContrCLM (I := I) 2 1 x A
-            (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x
-              (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D)))))
+            (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationRotateInputs x
+              (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderZero.innerContractionSwapPerm x D)))))
       - slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwoOne x (connContrCLM (I := I) 1 2 x DA D)
-      - slotPermCLM (I := I) Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x
-          (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D)) := rfl
+      - slotPermCLM (I := I) Spectral.Intrinsic.DeTurck.RicciConnectionDifference.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x
+          (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) RicciDeTurck.ConnectionDifference.OrderZero.innerContractionSwapPerm x D)) := rfl
   have hsum := fibPointwiseBound_add (I := I) g₀ x
     (fibPointwiseBound_add (I := I) g₀ x
       (fibPointwiseBound_add (I := I) g₀ x
@@ -1252,7 +1242,7 @@ lemma fibPointwiseBound_order0CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
 
 end UniformBound
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds

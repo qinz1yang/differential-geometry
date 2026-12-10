@@ -16,23 +16,19 @@ section MoveBoundaryCollarCompletion
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 def BoundaryCollarCompletion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ)
@@ -44,8 +40,8 @@ def BoundaryCollarCompletion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   ∃ ρ : W.Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧
     (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) ∧
-    (∀ p, firstVolumeScale g p w / 2 < ρ p ∧
-      ρ p < 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+    (∀ p, Volume.firstVolumeScale g p w / 2 < ρ p ∧
+      ρ p < 2 * Volume.firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
     (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
     (∀ r : ℝ, 0 < r →
@@ -64,7 +60,7 @@ def BoundaryCollarCompletion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
           ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
           (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-        ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+        ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApproximation.KleinerLottApprox ((P.cusp.collar i).toFun q₀)
             (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
           (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
             ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -123,15 +119,15 @@ def BoundaryCollarCompletion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       idx * (distanceToBoundary W g p).toReal /
           ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p) ∧
-    letI := Collapse.interiorCharted W
-    haveI := interiorManifold W
+    letI := DifferentialGeometry.Geometry.Boundary.interiorCharted W
+    haveI := DifferentialGeometry.Geometry.Boundary.interiorManifold W
     ∃ _ : ConnectedSpace (W.pieceInterior ⊤),
     ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤),
     ∃ O : Set (W.pieceInterior ⊤), IsOpen O ∧
       {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary W g x} ⊆ O ∧
-      (∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
+      (∀ x ∈ O, ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) ∧
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace 𝓘(ℝ, E3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
+        (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
       letI := inducedMetricSpace ĝ
       ∃ _ : CompleteSpace (W.pieceInterior ⊤),
       ∃ F : LocalChartFamilyWithRankBoundOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
@@ -142,9 +138,9 @@ def BoundaryCollarCompletion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
           {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x},
         (∀ x : W.pieceInterior ⊤,
           ENNReal.ofReal 5 < distanceToBoundary W g x →
-          scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y)
+          SplittingRankStrata.scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y)
               (fun y => hρpos y) β x =
-            @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρpos β
+            @SplittingRankStrata.scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρpos β
               x) ∧
         (∀ j : W.pieceInterior ⊤,
           ENNReal.ofReal 10 < distanceToBoundary W g j →
@@ -234,23 +230,19 @@ section MoveBoundaryCollarCompletionWithOrientation
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 def BoundaryCollarCompletionWithOrientation (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ)
@@ -262,8 +254,8 @@ def BoundaryCollarCompletionWithOrientation (W : CompactCarrier.{0}) [ConnectedS
   ∃ ρ : W.Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧
     (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) ∧
-    (∀ p, firstVolumeScale g p w / 2 < ρ p ∧
-      ρ p < 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+    (∀ p, Volume.firstVolumeScale g p w / 2 < ρ p ∧
+      ρ p < 2 * Volume.firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
     (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
     (∀ r : ℝ, 0 < r →
@@ -282,7 +274,7 @@ def BoundaryCollarCompletionWithOrientation (W : CompactCarrier.{0}) [ConnectedS
         letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
           ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
           (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-        ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+        ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApproximation.KleinerLottApprox ((P.cusp.collar i).toFun q₀)
             (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
           (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
             ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -341,15 +333,15 @@ def BoundaryCollarCompletionWithOrientation (W : CompactCarrier.{0}) [ConnectedS
       idx * (distanceToBoundary W g p).toReal /
           ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p) ∧
-    letI := Collapse.interiorCharted W
-    haveI := interiorManifold W
+    letI := DifferentialGeometry.Geometry.Boundary.interiorCharted W
+    haveI := DifferentialGeometry.Geometry.Boundary.interiorManifold W
     ∃ _ : ConnectedSpace (W.pieceInterior ⊤),
     ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤),
     ∃ O : Set (W.pieceInterior ⊤), IsOpen O ∧
       {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary W g x} ⊆ O ∧
-      (∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
+      (∀ x ∈ O, ĝ.inner x = (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) ∧
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace 𝓘(ℝ, E3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
+        (Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
       letI := inducedMetricSpace ĝ
       ∃ _ : CompleteSpace (W.pieceInterior ⊤),
       ∀ oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3,
@@ -361,9 +353,9 @@ def BoundaryCollarCompletionWithOrientation (W : CompactCarrier.{0}) [ConnectedS
           {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM,
         (∀ x : W.pieceInterior ⊤,
           ENNReal.ofReal 5 < distanceToBoundary W g x →
-          scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y)
+          SplittingRankStrata.scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y)
               (fun y => hρpos y) β x =
-            @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρpos β
+            @SplittingRankStrata.scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρpos β
               x) ∧
         (∀ j : W.pieceInterior ⊤,
           ENNReal.ofReal 10 < distanceToBoundary W g j →
@@ -450,7 +442,7 @@ theorem BoundaryCollarCompletionWithOrientation.mono_index {W : CompactCarrier.{
     {A : ℝ → ℝ} {δn : ℝ} {B : NearlyCuspidalBoundary W g K δn} {idx idx' Λ w : ℝ} {β : ℕ → ℝ}
     {Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ}
     (hup : ∀ ρ : W.Carrier → ℝ, (∀ p, 0 < ρ p) →
-      (∀ p, ρ p < 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
+      (∀ p, ρ p < 2 * Volume.firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
       ∀ p, 0 < distanceToBoundary W g p →
         idx' * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
           (distanceToBoundary W g p).toReal / ρ p)

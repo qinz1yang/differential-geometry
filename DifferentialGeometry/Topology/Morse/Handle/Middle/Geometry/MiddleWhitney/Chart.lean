@@ -19,7 +19,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -310,10 +310,10 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     have hwR : morseNorm n w ≤ (D.chart x hx).R := (show morseNorm n w < D.rm x hx from hw).le.trans
       (D.hrm x hx).2
     have hfz := (D.chart x hx).hnorm w hwR
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hfz
-    have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hfz
+    have hsq := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart x hx).hk w
-    have hw0 : 0 ≤ morseNorm n w := ModelField.morseNorm_nonneg w
+    have hw0 : 0 ≤ morseNorm n w := Morse.Strip.Foundations.morseNorm_nonneg w
     have hwlt : morseNorm n w ^ 2 < D.rm x hx ^ 2 :=
       pow_lt_pow_left₀ (show morseNorm n w < D.rm x hx from hw) hw0 two_ne_zero
     have hdiff : |f ((D.chart x hx).χ w) - f x| < D.rm x hx ^ 2 / 2 := by

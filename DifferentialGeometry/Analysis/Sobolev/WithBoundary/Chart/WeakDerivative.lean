@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
 
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {k j : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 

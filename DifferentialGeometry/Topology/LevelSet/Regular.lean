@@ -69,7 +69,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LevelSet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -129,7 +129,7 @@ theorem exists_local_coordinates_of_fderiv_ne_zero
     change f (φ.symm (ψ z)) = f p + z.2 at hval
     exact hval
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LevelSet
 
 end
 
@@ -142,7 +142,7 @@ noncomputable section
 open Set Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LevelSet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -317,7 +317,7 @@ theorem interior_setOf_le_eq_setOf_lt {E H M : Type*} [NormedAddCommGroup E]
     exact interior_maximal (fun y hy => le_of_lt hy)
       (isOpen_lt hf.continuous continuous_const) hp
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LevelSet
 
 end
 
@@ -330,7 +330,7 @@ noncomputable section
 open Set Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LevelSet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -403,7 +403,7 @@ theorem locallyPathConnectedSpace_level_of_fderiv_ne_zero
     apply hTs
     exact (Set.ext_iff.mp hUT x).mp (hWD hx.1).2
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LevelSet
 
 end
 

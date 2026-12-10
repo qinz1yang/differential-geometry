@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProf
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -21,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem late_linked_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
@@ -35,19 +34,19 @@ theorem late_linked_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
       LongTime.linkedCanonicalWindow (R.static b) → T < H.time i.succ →
       ∃ (x₀ : (H.toHistory.event i).incoming.terminalRegularOpen) (δ' : ℝ)
         (d : normalizedDatum (H.toHistory.event i).terminal.metric x₀ δ' (m + 4))
-        (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d
+        (w : DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d
           p.fixed.collarLength p.fixed.collar_pos Dbig m ζ),
         metricScalarAt (H.toHistory.event i).terminal.metric x₀ = (R.static b).neck.scale ∧
-        let Jbig : standardCapWindow Dbig → (H.toHistory.stage i.succ).Carrier :=
+        let Jbig : StaticCap.standardCapWindow Dbig → (H.toHistory.stage i.succ).Carrier :=
           (R.static b).window ∘ TopologicalSpace.Opens.inclusion
-            (show standardCapWindow Dbig ≤ standardCapWindow p.modelRadius from by
+            (show StaticCap.standardCapWindow Dbig ≤ StaticCap.standardCapWindow p.modelRadius from by
               intro x hx
               change ‖x‖ < p.modelRadius + 1
               change ‖x‖ < Dbig + 1 at hx
               linarith only [hx, hD]);
-        ∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+        ∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
           (R.static b).neck.scale * (H.initialMetric i.succ).inner (Jbig x)
-            (mfderiv ThreeModel ThreeModel Jbig x v) (mfderiv ThreeModel ThreeModel Jbig x z) := by
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z) := by
   obtain ⟨δ₀, hδ₀, hwit⟩ := hP3.1 Dbig hDbig m ζ hζ
   set c := Hp.parameters.recenterConstant
   have : 4 ≤ c := Hp.parameters.recenterConstant_ge_four
@@ -80,32 +79,32 @@ theorem late_linked_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
   have hk' : m + 4 ≤ k := by omega
   have hδ'le : δ' ≤ δ₀ := (hδ'η.trans_le (min_le_left _ _)).le
   obtain ⟨w'⟩ := hwit δ' hpos hδ'le _ x₀ (d.lowerOrder hk')
-  have hw'' : Nonempty (DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+  have hw'' : Nonempty (DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
       (d.lowerOrder hk') p.fixed.collarLength p.fixed.collar_pos Dbig m ζ) := by
     rw [hf]; exact ⟨w'⟩
   obtain ⟨w''⟩ := hw''
   refine ⟨x₀, δ', d.lowerOrder hk', w'', h1, ?_⟩
   intro Jbig x v z
-  have hsub : standardCapWindow Dbig ≤ standardCapWindow p.modelRadius := by
+  have hsub : StaticCap.standardCapWindow Dbig ≤ StaticCap.standardCapWindow p.modelRadius := by
     intro x hx
     change ‖x‖ < p.modelRadius + 1
     change ‖x‖ < Dbig + 1 at hx
     linarith only [hx, hD]
-  have hinc : MDifferentiableAt ThreeModel ThreeModel
+  have hinc : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (TopologicalSpace.Opens.inclusion hsub) x :=
     ((contMDiff_inclusion hsub).contMDiffAt).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-  have hwin : MDifferentiableAt ThreeModel ThreeModel (R.static b).window
+  have hwin : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (R.static b).window
       (TopologicalSpace.Opens.inclusion hsub x) :=
     ((R.static b).window_smooth.contMDiff.contMDiffAt).mdifferentiableAt
       (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-  have hcomp : mfderiv ThreeModel ThreeModel Jbig x =
-      (mfderiv ThreeModel ThreeModel (R.static b).window
+  have hcomp : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x =
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (R.static b).window
         (TopologicalSpace.Opens.inclusion hsub x)).comp
-        (mfderiv ThreeModel ThreeModel (TopologicalSpace.Opens.inclusion hsub) x) :=
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (TopologicalSpace.Opens.inclusion hsub) x) :=
     mfderiv_comp x hwin hinc
-  have hid := mfderiv_opens_incl (I := ThreeModel) hsub x
+  have hid := mfderiv_opens_incl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hsub x
   have hw2 := windowMetric_inner_eq_of_lowerOrder d hk' w'' (w₁.restrictWindow hDbig hD) x v z
-  rw [hw2, DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
+  rw [hw2, DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
   have h2x := h2 (TopologicalSpace.Opens.inclusion hsub x) v z
   have hout := H.event_output i
   change ((w₁.windowMetric.restrictOpenOfSubset hsub).inner x) v z = _

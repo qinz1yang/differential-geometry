@@ -12,11 +12,11 @@ open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Sobolev
-namespace Chart
+namespace Calculus.Manifold
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+
+open DifferentialGeometry.Geometry.Coordinates.Fields
+open DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -37,11 +37,11 @@ theorem partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw
     [I.Boundaryless]
     (f : M → ℝ) (α : M) (m : Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
         (scalarOnE (I := I) α f)
         (extChartAt I α ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m (chartPushedRaw I α f) y := by
+      euclidPartial (E := E) m (Integration.Measure.Chart.chartPushedRaw I α f) y := by
   classical
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
@@ -52,40 +52,40 @@ theorem partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw
     exact (extChartAt I α).right_inv hy_pre
   rw [euclidPartial_def]
   have hpushed_eq :
-      chartPushedRaw I α f =ᶠ[𝓝 y]
+      Integration.Measure.Chart.chartPushedRaw I α f =ᶠ[𝓝 y]
         ((scalarOnE (I := I) α f) ∘ (toEuclidean (E := E)).symm) := by
-    have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
+    have hopen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+      Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
     filter_upwards [hopen.mem_nhds hy] with z hz
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α f hz]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α f hz]
     rfl
   rw [Filter.EventuallyEq.fderiv_eq hpushed_eq]
   rw [(toEuclidean (E := E)).symm.comp_right_fderiv
     (f := scalarOnE (I := I) α f) (x := y)]
   rw [ContinuousLinearMap.comp_apply]
   rw [show (toEuclidean (E := E)).symm.toContinuousLinearMap
-      (EuclideanSpace.single m (1 : ℝ)) = (chartModelBasis E) m from by
-    rw [chartModelBasis_apply]
+      (EuclideanSpace.single m (1 : ℝ)) = (Multilinear.Coordinates.chartModelBasis E) m from by
+    rw [Multilinear.Coordinates.chartModelBasis_apply]
     rfl]
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+  rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
   rw [show (toEuclidean (E := E)).symm y = extChartAt I α b from hphi_b.symm]
 
 theorem mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
     [I.Boundaryless]
     (f : M → ℝ) (α : M) (m : Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) :
     mvfderiv (I := I) f
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m (chartPushedRaw I α f) y := by
+      euclidPartial (E := E) m (Integration.Measure.Chart.chartPushedRaw I α f) y := by
   classical
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hb_chart : b ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
     obtain ⟨z, hz, rfl⟩ := hy
     simpa using hz
@@ -95,20 +95,20 @@ theorem mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
       (isOpen_extChartAt_target (I := I) α).interior_eq]
     exact hy_pre
   rw [mvfderiv_apply_scalar (I := I) f (x := b)
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b)]
   rw [DifferentialGeometry.Geometry.Operator.mfderiv_chartBasisVecFiber_of_mdifferentiableAt
     (I := I) α hf hb_chart hb_int m]
   exact partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw
     (I := I) (M := M) f α m hy
 
-end Chart
-end Sobolev
+
+end Calculus.Manifold
 end Analysis
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
 
-open Manifold Set
+open Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

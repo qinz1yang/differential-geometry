@@ -122,8 +122,8 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert Set
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse

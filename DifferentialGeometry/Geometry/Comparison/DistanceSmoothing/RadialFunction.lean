@@ -15,12 +15,11 @@ noncomputable section
 
 open Bundle Manifold Set Real
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Exponential
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
@@ -29,8 +28,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -38,7 +37,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 theorem exists_radialFunction_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ ε e : ℝ}
-    (φ : KleinerLottApprox p o δ) (H : RadialConeData o)
+    (φ : KleinerLottApprox p o δ) (H : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hsec : ∀ y ∈ Metric.ball p 400, SectionalBoundedBelowAt g y (-(1 / 60) ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1) (hδ : δ < radialSmoothingConeError (ε / 4)) (he : 0 < e)
     (he1 : e < 1 / 40) :
@@ -70,7 +69,7 @@ theorem exists_radialFunction_of_kleinerLottApprox (g : SmoothRiemannianMetric I
       {x : M | 1 / 20 < dist x p ∧ dist x p < 20} := fun x hx =>
     ⟨by linarith [hx.1], by linarith [hx.2]⟩
   obtain ⟨F, O, hO, hCO, hFO, hclose, hout, hlip, hLip⟩ :=
-    DifferentialGeometry.Geometry.Collapse.exists_localized_point_distance_smoothing g hEnorm hε (isOpen_radialShell p _ _) hpU
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_localized_point_distance_smoothing g hEnorm hε (isOpen_radialShell p _ _) hpU
       (minimizingDirectionsTo_pairwise_lt_of_kleinerLottApprox g hEnorm φ H hsec
         (by positivity) hδ) hCc hCU he
   exact ⟨F, hLip, ⟨O, hO, hCO, hFO⟩, hclose, hout, hlip,
@@ -80,7 +79,7 @@ theorem exists_coneError_radialFunction (g : SmoothRiemannianMetric I M) (hEnorm
     {ε : ℝ} (hε : 0 < ε) (hε4 : ε < 1 / 4) :
     ∃ δ₀ > 0, δ₀ = radialSmoothingConeError (ε / 4) ∧
       ∀ (p : M) (C : Type*) [MetricSpace C] (o : C) (δ : ℝ), KleinerLottApprox p o δ →
-        RadialConeData o →
+        DifferentialGeometry.Geometry.Metric.RadialConeData o →
         (∀ y ∈ Metric.ball p 400, SectionalBoundedBelowAt g y (-(1 / 60) ^ 2)) → δ < δ₀ →
         ∀ e, 0 < e → e < 1 / 40 → ∃ F : M → ℝ, LipschitzWith (Real.toNNReal (1 + ε)) F ∧
           (∃ O : Set M, IsOpen O ∧ {x : M | 1 / 10 ≤ dist x p ∧ dist x p ≤ 10} ⊆ O ∧
@@ -105,7 +104,7 @@ theorem exists_coneError_radialFunction (g : SmoothRiemannianMetric I M) (hEnorm
 
 theorem exists_buffered_radialFunction_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ ε e : ℝ}
-    (φ : KleinerLottApprox p o δ) (H : RadialConeData o)
+    (φ : KleinerLottApprox p o δ) (H : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hsec : ∀ y ∈ Metric.ball p 400, SectionalBoundedBelowAt g y (-(1 / 60) ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1) (hδ : δ < radialSmoothingConeError (ε / 4)) (he : 0 < e)
     (he1 : e < 1 / 40) :
@@ -137,7 +136,7 @@ theorem exists_buffered_radialFunction_of_kleinerLottApprox (g : SmoothRiemannia
       {x : M | 1 / 20 < dist x p ∧ dist x p < 20} := fun x hx =>
     ⟨by linarith [hx.1], by linarith [hx.2]⟩
   obtain ⟨F, O, hO, hCO, hFO, hclose, hout, hlip, hLip⟩ :=
-    DifferentialGeometry.Geometry.Collapse.exists_localized_point_distance_smoothing g hEnorm hε (isOpen_radialShell p _ _) hpU
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_localized_point_distance_smoothing g hEnorm hε (isOpen_radialShell p _ _) hpU
       (minimizingDirectionsTo_pairwise_lt_of_kleinerLottApprox g hEnorm φ H hsec
         (by positivity) hδ) hCc hCU he
   have hCO' : {x : M | 1 / 10 ≤ dist x p ∧ dist x p ≤ 10} ⊆ O := fun x hx =>
@@ -147,7 +146,7 @@ theorem exists_buffered_radialFunction_of_kleinerLottApprox (g : SmoothRiemannia
 
 theorem exists_annularCutoff_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ ε e : ℝ}
-    (φ : KleinerLottApprox p o δ) (H : RadialConeData o)
+    (φ : KleinerLottApprox p o δ) (H : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hsec : ∀ y ∈ Metric.ball p 400, SectionalBoundedBelowAt g y (-(1 / 60) ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1) (hδ : δ < radialSmoothingConeError (ε / 4)) (he : 0 < e)
     (he1 : e < 1 / 40) :

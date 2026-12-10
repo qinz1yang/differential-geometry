@@ -37,7 +37,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -53,12 +53,12 @@ theorem exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open
     ∃ L : ℝ, 0 ≤ L ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
       (g : ℝ → SmoothRiemannianMetric I M),
-      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed (-(2 * T₂)) 0
+      IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closed (-(2 * T₂)) 0
           (neg_nonpos.mpr (mul_nonneg zero_le_two (hT.le.trans hTT.le)))) →
       (∀ s ∈ Icc (-(2 * T₂)) 0, ∀ x : M, curvDerivNormSq 0 (g s) x ≤ K ^ 2) →
       ∀ U : Opens M, (∀ x ∈ U, IsCompact (riemannianClosedBallOf (g 0) x r)) →
       ∀ σ ∈ Icc (-T) 0, ∀ σ' ∈ Icc (-T) 0, ∀ x ∈ U, ∀ a ≤ p,
-        metricDerivNorm a (g σ) (g σ') (g 0) x ≤ L * |σ - σ'| := by
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (g σ) (g σ') (g 0) x ≤ L * |σ - σ'| := by
   classical
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let K' := |K| + 1
@@ -76,19 +76,19 @@ theorem exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open
   intro M _ _ _ _ _ g hS hK U hU σ hσ σ' hσ' x hx a ha
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hKK : K ^ 2 ≤ K' ^ 2 := by
     rw [← sq_abs K]
     exact pow_le_pow_left₀ (abs_nonneg K) (by linarith) 2
-  let D₂ := RealTimeInterval.closed (-(2 * T₂)) 0
+  let D₂ := Analysis.TimeInterval.RealTimeInterval.closed (-(2 * T₂)) 0
     (neg_nonpos.mpr (mul_nonneg zero_le_two (hT.le.trans hTT.le)))
-  let S₂ : SolutionFamily (I := I) (M := M) := { metric := g }
-  let D₁ := RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))
+  let S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := { metric := g }
+  let D₁ := Analysis.TimeInterval.RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))
   have hS₁ : IsSolutionOn S₂ D₁ :=
     isSolutionOn_timeRestrict hS (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
       (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
-  have hSU : IsSolutionOn (solutionOnRestrictOpen S₂ U) _ :=
-    isSolutionOn_restrictOpen _ hS₁ U
+  have hSU : IsSolutionOn (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen S₂ U) _ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen _ hS₁ U
   have hjets : ∀ m ≤ p, ∀ s ∈ Icc (-T) 0, ∀ y : U,
       curvDerivNorm m ((g s).restrictOpen U) y ≤ B m := by
     intro m _ s hs y
@@ -99,6 +99,6 @@ theorem exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open
       ⟨by dsimp only [a₀]; linarith [hs.1], hs.2⟩ (y : M)
       (by rw [riemannianClosedBallOf, mem_ofPred_eq, riemannianEDistOf_self]; exact bot_le)
   have h := hG (fun t => (g t).restrictOpen U) hSU hjets σ hσ σ' hσ' ⟨x, hx⟩ a ha
-  rwa [metricDerivNorm_restrictOpen] at h
+  rwa [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricDerivNorm_restrictOpen] at h
 
 end DifferentialGeometry.RicciFlow

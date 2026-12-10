@@ -39,7 +39,7 @@ theorem exists_outer_solid_band_filling_of_region
     (hDF : v '' D ∩ w '' F = (v ∘ φ) '' (stdSimplexBoundary 2 ×ˢ {(0 : ℝ), 1}))
     (hends : (v ∘ φ) '' (stdSimplexBoundary 2 ×ˢ {(0 : ℝ), 1}) =
       (w ∘ ψ) '' (stdSimplexBoundary 2 ×ˢ {(0 : ℝ), 1}))
-    (hcarry : CarriesFundamentalGroupOnto
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto
       ((v ∘ φ) '' (stdSimplexBoundary 2 ×ˢ {0})) (Sp e))
     (hu₀ : IsPLHomeomorphInto 3 u₀ P₀)
     (R₀ : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite R₀.faces]

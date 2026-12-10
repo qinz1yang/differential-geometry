@@ -14,29 +14,27 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+   DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem exists_regularCrossing_of_nc {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem exists_regularCrossing_of_nc {H : EventData.ObservedHistory.{u}} {j : Fin H.eventCount}
     {pp : CutoffParameters} (R : GeometricCutoffRecord H j pp) {Dc c₀ S age θ : ℝ}
     (hc₀ : 0 < c₀) (hage0 : 0 ≤ age)
     (hcap : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
-      ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
+      ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
         (R.static b).window x = (R.static b).inclusion ((R.static b).witness.cap z))
-    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < Dc + 1 →
         c₀ * (R.static b).neck.scale ≤ metricScalarAt (H.event j).outputMetric ((R.static b).window x))
     (q : (H.stage j.succ).Carrier) (hq : metricScalarAt (H.event j).outputMetric q ≤ S)
     (hage : age * S ≤ c₀ * θ)
-    (hno : ¬ ∃ (b : (H.event j).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+    (hno : ¬ ∃ (b : (H.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       (R.static b).window x = q ∧ ‖x.val‖ < Dc + 1 ∧ age ≤ θ * ((R.static b).neck.scale)⁻¹) :
     ∃ p' : (H.stage j.castSucc).Carrier, (H.event j).RegularCrossing p' q := by
   rcases R.exists_regularCrossing_or_exists_cap q with h | ⟨b, z, hz⟩
@@ -66,16 +64,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+   DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem centreTrace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0}
     (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (s : RegularSlice F.observation) {T₀ θ Dc c₀ ρ L C0 : ℝ}
@@ -90,13 +86,13 @@ theorem centreTrace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
     (hcap : ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
-        ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
+        ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))
     (hscale : ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-        (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
         c₀ * ((records j hj).static b).neck.scale ≤
           metricScalarAt ((sliceHistory F s).toHistory.event j).outputMetric
             (((records j hj).static b).window x))
@@ -110,7 +106,7 @@ theorem centreTrace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
       (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
         (Fin.last (sliceHistory F s).eventCount) hl x0)
       (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
         ‖x.val‖ < Dc + 1 ∧
         s.time - (sliceHistory F s).time j.succ ≤

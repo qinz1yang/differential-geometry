@@ -14,8 +14,8 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Geometry.Operator
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -88,7 +88,7 @@ theorem hasDerivAt_hessianSec
     rw [← hX, ← hY]
     exact by
       rw [(hessianSec_nabla (I := I) cov hcov u hu) x X (Y x)]
-      have heval := DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots (I := I) cov X Y
+      have heval := DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.nabla0SFun_one_eval_smooth_slots (I := I) cov X Y
         (duSec (I := I) u hu) x
       simpa only [nablaDuAt, duSec_apply, differential1FormFun_apply_eq_mvfderiv] using heval
   rw [← hvalue ft hft] at hsub
@@ -98,7 +98,7 @@ theorem hasDerivAt_hessianSec
 theorem hasDerivAt_hessianSec_leviCivita
     [I.Boundaryless]
     (g : Real → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) 2) (t : Real)
+    (h : Coordinates.Field.Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) 2) (t : Real)
     (hg : ∀ x v w, HasDerivAt (fun r => (g r).inner x v w) (h x (vec2 v w)) t)
     (hgs : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2

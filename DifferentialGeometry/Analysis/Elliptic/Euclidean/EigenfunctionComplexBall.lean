@@ -10,7 +10,7 @@ noncomputable section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 local notation "D" => Metric.ball (0 : ℂ) 1
 
@@ -33,4 +33,4 @@ theorem exists_positive_dirichlet_eigenfunction_complex_ball :
   · simpa only [zero_mul, add_zero, mul_one, one_mul] using hEq z hz
   · simpa only [zero_mul, one_mul, integral_zero, add_zero] using hmin φ h1 h2 h3
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean

@@ -13,7 +13,7 @@ section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Complex
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
@@ -55,7 +55,7 @@ theorem integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann
       integral_sub (hint 1 0) (hint 0 1)
     _ = 0 := sub_eq_zero.mpr hcomm
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Complex
 
 end
 
@@ -111,11 +111,11 @@ private theorem contDiffAt_of_lipschitz_of_ae_cauchy_riemann
         volume
     (Metric.ball_subset_closedBall.trans hRΩ)) hCR
   have hweakU (φ : V → ℝ) (hφ : DeGiorgi.IsSmoothTestOn (Metric.ball x R) φ)
-    := integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann (by
+    := Analysis.Complex.integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann (by
     norm_num) wu wv
     (hCRball.mono fun _ h => h.1) (hCRball.mono fun _ h => h.2) hφ
   have hweakV (φ : V → ℝ) (hφ : DeGiorgi.IsSmoothTestOn (Metric.ball x R) φ)
-    := integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann (by
+    := Analysis.Complex.integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann (by
     norm_num) wv (wu.smul (-1))
     (hCRball.mono fun y h => by
       change fderiv ℝ v y (EuclideanSpace.single 0 1) =
@@ -130,10 +130,10 @@ private theorem contDiffAt_of_lipschitz_of_ae_cauchy_riemann
   have hsmall : closure (Metric.ball x (R / 2)) ⊆ Metric.ball x R := by
     rw [closure_ball x (by positivity : R / 2 ≠ 0)]
     exact Metric.closedBall_subset_ball (by linarith)
-  obtain ⟨u', hu', huu'⟩ := exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
+  obtain ⟨u', hu', huu'⟩ := Elliptic.Euclidean.Regularity.exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
     Metric.isOpen_ball
     hsmall wu hweakU
-  obtain ⟨v', hv', hvv'⟩ := exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
+  obtain ⟨v', hv', hvv'⟩ := Elliptic.Euclidean.Regularity.exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
     Metric.isOpen_ball
     hsmall wv hweakV
   have heu : EqOn u u' (Metric.ball x (R / 2)) :=

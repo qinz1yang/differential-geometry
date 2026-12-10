@@ -270,7 +270,7 @@ theorem enorm_eq (e : X ≃ₘ^s⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), 𝓘(ℝ, E)
       ⟨(metric Λ e G hmn hms).toRiemannianMetric⟩
     ∀ (y : CarrierRechart e.toHomeomorph Λ) (w : TangentSpace 𝓘(ℝ, E) y),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt ((metric Λ e G hmn hms).inner y w w)) :=
-  fun y w => DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner
+  fun y w => DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.enorm_tangent_eq_sqrt_inner
     (metric Λ e G hmn hms) y w
 
 theorem isRiemannianManifold (e : X ≃ₘ^s⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), 𝓘(ℝ, E)⟯ N) {m n : ℕ∞ω}
@@ -308,10 +308,10 @@ theorem isRiemannianManifold (e : X ≃ₘ^s⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), 
       _ = ‖w‖ₑ := by rw [hw]; rfl
   refine ⟨fun y z => ?_⟩
   have hle : Manifold.riemannianEDist 𝓘(ℝ, E) (κ y) (κ z) ≤ Manifold.riemannianEDist 𝓘(ℝ, E) y z :=
-    DifferentialGeometry.Topology.Manifold.riemannianEDist_comp_le κ hκ hiso y z
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.riemannianEDist_comp_le κ hκ hiso y z
   have hge : Manifold.riemannianEDist 𝓘(ℝ, E) (κ.symm (κ y)) (κ.symm (κ z)) ≤
       Manifold.riemannianEDist 𝓘(ℝ, E) (κ y) (κ z) :=
-    DifferentialGeometry.Topology.Manifold.riemannianEDist_comp_le κ.symm hκ' hiso' (κ y) (κ z)
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.riemannianEDist_comp_le κ.symm hκ' hiso' (κ y) (κ z)
   rw [κ.symm_apply_apply, κ.symm_apply_apply] at hge
   have hN : edist (κ y) (κ z) = Manifold.riemannianEDist 𝓘(ℝ, E) (κ y) (κ z) :=
     IsRiemannianManifold.out (κ y) (κ z)

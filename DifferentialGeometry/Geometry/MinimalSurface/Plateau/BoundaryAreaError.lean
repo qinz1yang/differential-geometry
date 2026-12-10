@@ -9,12 +9,11 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.De
 @[expose] public section
 
 noncomputable section
-open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -35,4 +34,4 @@ theorem intervalIntegral_comp_lift_mul_deriv_eq (sigma : SmoothWeaklyMonotoneCir
   rw [hmain]
   simpa using hper.intervalIntegral_add_eq (sigma.lift 0) 0
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

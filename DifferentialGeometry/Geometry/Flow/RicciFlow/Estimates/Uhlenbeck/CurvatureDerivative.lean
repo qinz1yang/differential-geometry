@@ -12,9 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem riemann_pullback_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
@@ -55,7 +54,7 @@ theorem riemann_pullback_hasDerivWithinAt
   · simp [hp]
 
 theorem riemann_pullback_four_slots_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
@@ -120,7 +119,7 @@ theorem riemann_pullback_four_slots_hasDerivWithinAt
   simpa only [hv0, hv1, hv2, hv3, add_assoc] using h
 
 theorem riemann_pullback_components_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]

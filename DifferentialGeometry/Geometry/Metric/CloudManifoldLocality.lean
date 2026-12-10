@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -143,4 +143,4 @@ theorem scalar_marker_of_cloud (O : CloudManifold k K ε cw S T r P) {x : H}
 
 end CloudManifold
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -103,14 +103,14 @@ theorem fundamentalGroupoidMapOn_comp_pointedDeloopingFunctor
       (conj_eqToHom_iff_heq' _ _ q.symm q).1 rfl
     have hBunder :
         iB.map (eqToHom q.symm ≫ J.map g ≫ eqToHom q) ≍ iB.map (J.map g) :=
-      Functor.map_heq iB q.symm q.symm hBconj
+      VanKampen.map_heq iB q.symm q.symm hBconj
     have hAconj :
         (eqToHom r.symm ≫ g ≫ eqToHom r) ≍ g :=
       (conj_eqToHom_iff_heq' _ _ r.symm r).1 rfl
     have hAunder :
         iA.map (eqToHom r.symm ≫ g ≫ eqToHom r) ≍ iA.map g :=
-      Functor.map_heq iA r.symm r.symm hAconj
-    have hAmap := Functor.map_heq (FundamentalGroupoid.map f)
+      VanKampen.map_heq iA r.symm r.symm hAconj
+    have hAmap := VanKampen.map_heq (FundamentalGroupoid.map f)
       (congrArg iA.obj r.symm) (congrArg iA.obj r.symm) hAunder
     apply heq_of_eq
     apply CategoryTheory.End.ext
@@ -147,12 +147,12 @@ theorem fundamentalGroupoidMapOn_comp_pointedDeloopingFunctorOfEq
       (conj_eqToHom_iff_heq' _ _ q.symm q).1 rfl
     have hBunder :
         iB.map (eqToHom q.symm ≫ J.map g ≫ eqToHom q) ≍ iB.map (J.map g) :=
-      Functor.map_heq iB q.symm q.symm hBconj
+      VanKampen.map_heq iB q.symm q.symm hBconj
     have hAconj : (eqToHom r.symm ≫ g ≫ eqToHom r) ≍ g :=
       (conj_eqToHom_iff_heq' _ _ r.symm r).1 rfl
     have hAunder : iA.map (eqToHom r.symm ≫ g ≫ eqToHom r) ≍ iA.map g :=
-      Functor.map_heq iA r.symm r.symm hAconj
-    have hAmap := Functor.map_heq (FundamentalGroupoid.map f)
+      VanKampen.map_heq iA r.symm r.symm hAconj
+    have hAmap := VanKampen.map_heq (FundamentalGroupoid.map f)
       (congrArg iA.obj r.symm) (congrArg iA.obj r.symm) hAunder
     have hcast (p : FundamentalGroup Y y₀) :
         (FundamentalGroup.mapOfEq f hbase p).asHom ≍
@@ -254,7 +254,7 @@ theorem fundamentalGroup_coverSquare_commutes {X : Type u} [TopologicalSpace X]
     (fundamentalGroup_mapOfEq_heq_map
       (subsetToAmbient U) (leftBasepoint U x₀ hx₀.1) x₀ hUX
         (FundamentalGroup.mapOfEq (interToLeft U V) hLU p))))
-  have hLeftMap := Functor.map_heq (FundamentalGroupoid.map (subsetToAmbient U))
+  have hLeftMap := VanKampen.map_heq (FundamentalGroupoid.map (subsetToAmbient U))
     (congrArg FundamentalGroupoid.mk hLU.symm)
     (congrArg FundamentalGroupoid.mk hLU.symm) hInterL
   have hInterR := heq_of_eq (congrArg CategoryTheory.End.asHom (eq_of_heq
@@ -265,7 +265,7 @@ theorem fundamentalGroup_coverSquare_commutes {X : Type u} [TopologicalSpace X]
     (fundamentalGroup_mapOfEq_heq_map
       (subsetToAmbient V) (rightBasepoint V x₀ hx₀.2) x₀ hVX
         (FundamentalGroup.mapOfEq (interToRight U V) hRV p))))
-  have hRightMap := Functor.map_heq (FundamentalGroupoid.map (subsetToAmbient V))
+  have hRightMap := VanKampen.map_heq (FundamentalGroupoid.map (subsetToAmbient V))
     (congrArg FundamentalGroupoid.mk hRV.symm)
     (congrArg FundamentalGroupoid.mk hRV.symm) hInterR
   have hSquare := Functor.hcongr_hom (fundamentalGroupoid_coverSquare_commutes U V) p.asHom

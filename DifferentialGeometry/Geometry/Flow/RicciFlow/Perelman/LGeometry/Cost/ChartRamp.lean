@@ -15,7 +15,6 @@ open _root_.Bundle Filter MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology NNReal
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -25,7 +24,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 noncomputable def lChartRamp (y z : E) {L : Real} (hL : 0 ≤ L) : timeH1 E L :=
   timeH1.ofContDiffOn hL
@@ -90,7 +89,7 @@ theorem lRamp_mapsTo {K : Set E} (hK : Convex Real K) {y z : E}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRampAct_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a : Real) (p : M) {y z : E} {L : Real} (hL : 0 < L)
     (hreg : ∀ r ∈ Icc (0 : Real) L,
       T - (a + r) ^ 2 ∈ D.regular)
@@ -98,7 +97,7 @@ theorem lRampAct_bound
       (Icc (0 : Real) L) (interior (extChartAt I p).target))
     (Cg Cs : Real)
     (hgram : ∀ r ∈ Icc (0 : Real) L,
-      ‖chartGramOp (I := I) (S.family D) p
+      ‖DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
         (T - (a + r) ^ 2, (lChartRamp y z hL.le).toFun r)‖ ≤ Cg)
     (hscalar : ∀ r ∈ Icc (0 : Real) L,
       |2 * (a + r) ^ 2 * S.scalar (T - (a + r) ^ 2)
@@ -109,7 +108,7 @@ theorem lRampAct_bound
   let v : E := (1 / L) • (z - y)
   let τ : Real → Real := fun r ↦ T - (a + r) ^ 2
   let A : Real → E →L[Real] E := fun r ↦
-    chartGramOp (I := I) (S.family D) p (τ r, u.toFun r)
+    DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (τ r, u.toFun r)
   let kin : Real → Real := fun r ↦
     (1 / 2 : Real) * inner Real (A r v) v
   let pot : Real → Real := fun r ↦
@@ -131,7 +130,7 @@ theorem lRampAct_bound
   have hpair : ContinuousOn (fun r ↦ (τ r, u.toFun r))
       (Icc (0 : Real) L) := hτc.prodMk u.continuousOn_toFun
   have hAcont : ContinuousOn A (Icc (0 : Real) L) := by
-    exact (chartGramOp_cont (I := I) hS.smoothMetric hJreg p hKchart).comp
+    exact (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_cont (I := I) hS.smoothMetric hJreg p hKchart).comp
       hpair (fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩)
   let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hinv : ContinuousOn
@@ -180,7 +179,7 @@ theorem lRampAct_bound
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRampAct_linear
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a : Real) (p : M) {y z : E} {L : Real} (hL : 0 < L)
     (hreg : ∀ r ∈ Icc (0 : Real) L,
       T - (a + r) ^ 2 ∈ D.regular)
@@ -189,7 +188,7 @@ theorem lRampAct_linear
     (Cg Cs V : Real) (hCg : 0 ≤ Cg) (hV : 0 ≤ V)
     (hdisp : ‖z - y‖ ≤ V * L)
     (hgram : ∀ r ∈ Icc (0 : Real) L,
-      ‖chartGramOp (I := I) (S.family D) p
+      ‖DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
         (T - (a + r) ^ 2, (lChartRamp y z hL.le).toFun r)‖ ≤ Cg)
     (hscalar : ∀ r ∈ Icc (0 : Real) L,
       |2 * (a + r) ^ 2 * S.scalar (T - (a + r) ^ 2)
@@ -214,7 +213,7 @@ theorem lRampAct_linear
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem lRampAct_slab
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (p : M) {A B : Real}
     (hreg : ∀ s ∈ Icc A B, T - s ^ 2 ∈ D.regular)
     {K : Set E} (hKc : IsCompact K)
@@ -233,7 +232,7 @@ theorem lRampAct_slab
   have hJreg : J ⊆ D.regular := by
     rintro _ ⟨s, hs, rfl⟩
     exact hreg s hs
-  obtain ⟨Cg, hCg⟩ := chartGramOp_bound (I := I) hS.smoothMetric hJreg hJc p
+  obtain ⟨Cg, hCg⟩ := DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_bound (I := I) hS.smoothMetric hJreg hJc p
     hKchart hKc
   let P : Real → M → Real := fun s x ↦
     2 * s ^ 2 * S.scalar (T - s ^ 2) x

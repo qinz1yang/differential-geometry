@@ -9,22 +9,22 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Noncollapsing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-local instance VolumeDistortion.instMeasurableSpaceBorel : MeasurableSpace M := borel M
+local instance instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {a b ρ : ℝ} (hρ : 0 < ρ) (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     {U : Set M} (hU : MeasurableSet U)
     (hcurv : ∀ u ∈ Icc a b, ∀ y ∈ U, ρ ^ 4 * FlowMetricBall.rmNormSq S u y ≤ 1)
@@ -45,7 +45,7 @@ theorem riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le
       Real.exp_add, Real.sqrt_mul_self (Real.exp_pos _).le]
   set T : Set M := toMeasurable (riemannianVolumeMeasure I M (S.metric t)) A with hT
   have hTU : MeasurableSet (T ∩ U) := (measurableSet_toMeasurable _ A).inter hU
-  have hrestrict := DifferentialGeometry.Integral.Measure.volumeMeasure_restrict_le
+  have hrestrict := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.volumeMeasure_restrict_le
     (I := I) (M := M) (S.metric t) (S.metric s)
     (Q := Real.exp (2 * c)) (Real.exp_pos (2 * c)) hTU
     (fun y hy v => hcomp y hy.2 v)
@@ -64,7 +64,7 @@ theorem riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le
     _ = _ := by rw [hT, measure_toMeasurable]
 
 theorem riemannianVolumeMeasure_le_exp_cube_mul_of_parabolic_rmNormSq_le
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {T ρ : ℝ} (hρ : 0 < ρ) (hslab : Icc (T - ρ ^ 2) T ⊆ D.carrier)
     (hreg : Ioo (T - ρ ^ 2) T ⊆ D.regular) {U : Set M} (hU : MeasurableSet U)
     (hcurv : ∀ u ∈ Icc (T - ρ ^ 2) T, ∀ y ∈ U,
@@ -85,4 +85,4 @@ theorem riemannianVolumeMeasure_le_exp_cube_mul_of_parabolic_rmNormSq_le
       mul_le_mul_of_nonneg_left hst (by positivity)
     _ = (Module.finrank ℝ E : ℝ) ^ 3 := by field_simp
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Noncollapsing

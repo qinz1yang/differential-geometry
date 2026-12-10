@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm
   morseNorm_piNorm_le)
 
 noncomputable section
@@ -50,7 +50,7 @@ namespace MorseNormalChart
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M} {d : MorseNormalChart I f p}
 
 def modelY : (Fin n → ℝ) → Fin n → ℝ :=
-  fun y => cutoff (3 * d.R / 4) d.R y • ModelField.modelField d.k d.r₀ y
+  fun y => cutoff (3 * d.R / 4) d.R y • Morse.Strip.Foundations.modelField d.k d.r₀ y
 
 def bumpY : (Fin n → ℝ) → ℝ := cutoff (d.R / 2) (3 * d.R / 4)
 
@@ -79,7 +79,7 @@ structure GradientLikeStrip (I : ModelWithCorners ℝ (Fin n → ℝ) H) [IsMani
   hrm : ∀ p hp, 2 * (chart p hp).r₀ < rm p hp ∧ rm p hp ≤ (chart p hp).R
   model : ∀ p hp, ∀ y, morseNorm n y < rm p hp →
     mfderiv I 𝓘(ℝ, Fin n → ℝ) (chart p hp).χ.symm ((chart p hp).χ y) (V ((chart p hp).χ y)) =
-      ModelField.modelField (chart p hp).k (chart p hp).r₀ y
+      Morse.Strip.Foundations.modelField (chart p hp).k (chart p hp).r₀ y
 
 namespace GradientLikeStrip
 

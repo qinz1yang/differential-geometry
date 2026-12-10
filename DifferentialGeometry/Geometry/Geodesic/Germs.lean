@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
+open DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates
+
 public section
 
 set_option autoImplicit false
@@ -11,15 +13,13 @@ noncomputable section
 
 open Bundle Filter Function Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Geodesic
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -37,29 +37,29 @@ private theorem exists_lift_of_eventually_geodesic_equation
   classical
   set y : M := γ t with hy_def
   set v : E := deriv
-    (DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve (I := I) y γ) t
+    (DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve.chartCurve (I := I) y γ) t
     with hv_def
   obtain ⟨f₁, hf₁_init, hf₁⟩ := exists_chartCenteredLift_at (I := I) g y v t
   have hf₁_proj_t : (f₁ t).proj = y := by rw [hf₁_init]
   refine ⟨f₁, by rw [hf₁_proj_t], by rw [hy_def] at hf₁ ⊢; exact hf₁, ?_⟩
   set w : ℝ → E :=
-    DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve (I := I) y γ with hw_def
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve.chartCurve (I := I) y γ with hw_def
   set c₁ : ℝ → E × E := fun s => (w s, deriv w s) with hc₁_def
   have hy_src : y ∈ (chartAt H y).source := mem_chart_source H y
   have hγ_src_ev : ∀ᶠ s in 𝓝 t, γ s ∈ (chartAt H y).source := by
     apply hγ_cont.self_of_nhds.preimage_mem_nhds
     exact (chartAt H y).open_source.mem_nhds (by rw [hy_def]; exact hy_src)
   have hev_first : ∀ᶠ s in 𝓝 t, HasDerivAt w (deriv w s) s :=
-    hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g y
+    Local.hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g y
       hγ_cont.self_of_nhds (by rw [hy_def]; exact hy_src) hγ.self_of_nhds
   have hev_second : ∀ᶠ s in 𝓝 t,
       HasDerivAt (deriv w)
         (- chartChristoffelContraction (I := I) g y (deriv w s) (deriv w s) (w s)) s := by
     filter_upwards [hγ_src_ev, hγ_cont, hγ] with s hs hsc hsg
-    exact hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
+    exact Local.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
       hsc hs hsg
   have hc₁_phase : ∀ᶠ s in 𝓝 t,
-      HasDerivAt c₁ (chartPhaseVF (I := I) g y (c₁ s)) s ∧
+      HasDerivAt c₁ (Geodesic.Flow.chartPhaseVF (I := I) g y (c₁ s)) s ∧
         c₁ s ∈ (interior (extChartAt I y).target) ×ˢ (Set.univ : Set E) := by
     filter_upwards [hev_first, hev_second, hγ_src_ev] with s hf hsd hsrc
     refine ⟨?_, ?_⟩
@@ -67,22 +67,22 @@ private theorem exists_lift_of_eventually_geodesic_equation
           ((deriv w s,
             - chartChristoffelContraction (I := I) g y (deriv w s) (deriv w s) (w s))) s :=
         hf.prodMk hsd
-      have hrhs : chartPhaseVF (I := I) g y (c₁ s) =
+      have hrhs : Geodesic.Flow.chartPhaseVF (I := I) g y (c₁ s) =
           (deriv w s,
             - chartChristoffelContraction (I := I) g y (deriv w s) (deriv w s) (w s)) := by
-        simp only [hc₁_def, chartPhaseVF_apply]
+        simp only [hc₁_def, Geodesic.Flow.chartPhaseVF_apply]
       rw [hrhs]; exact hpair
     · refine ⟨?_, Set.mem_univ _⟩
       have hp_ext_src : γ s ∈ (extChartAt I y).source := by
-        rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hsrc
+        rw [Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hsrc
       have hp_target : extChartAt I y (γ s) ∈ (extChartAt I y).target :=
         (extChartAt I y).map_source hp_ext_src
       have : (c₁ s).1 = extChartAt I y (γ s) := by simp [hc₁_def, hw_def]
       rw [this]
       exact
-        Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+        DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
         (I := I) y hp_target
-  set c₂ : ℝ → E × E := chartPushLift (I := I) f₁ t with hc₂_def
+  set c₂ : ℝ → E × E := Local.chartPushLift (I := I) f₁ t with hc₂_def
   have hπ_cont : Continuous (Bundle.TotalSpace.proj : TangentBundle I M → M) :=
     FiberBundle.continuous_proj E (TangentSpace I)
   have hproj_contAt : ContinuousAt (fun s => (f₁ s).proj) t :=
@@ -90,13 +90,13 @@ private theorem exists_lift_of_eventually_geodesic_equation
   have hf_src_ev : ∀ᶠ s in 𝓝 t, (f₁ s).proj ∈ (chartAt H y).source := by
     apply hproj_contAt.preimage_mem_nhds
     rw [hf₁_proj_t]; exact (chartAt H y).open_source.mem_nhds hy_src
-  have hc₂_deriv : ∀ᶠ s in 𝓝 t, HasDerivAt (chartPushLift (I := I) f₁ t)
-      (chartPushVF (I := I) g y f₁ t s) s := by
+  have hc₂_deriv : ∀ᶠ s in 𝓝 t, HasDerivAt (Local.chartPushLift (I := I) f₁ t)
+      (Local.chartPushVF (I := I) g y f₁ t s) s := by
     have hf₁' : IsMIntegralCurveAt f₁ (geodesicVectorFieldChart (I := I) g y) t := hf₁
-    exact chartPushLift_eventually_hasDerivAt (I := I) (g := g) (α := y)
+    exact Local.chartPushLift_eventually_hasDerivAt (I := I) (g := g) (α := y)
       (t₀ := t) (f := f₁) hf₁'
   have hc₂_phase : ∀ᶠ s in 𝓝 t,
-      HasDerivAt c₂ (chartPhaseVF (I := I) g y (c₂ s)) s ∧
+      HasDerivAt c₂ (Geodesic.Flow.chartPhaseVF (I := I) g y (c₂ s)) s ∧
         c₂ s ∈ (interior (extChartAt I y).target) ×ˢ (Set.univ : Set E) := by
     filter_upwards [hc₂_deriv, hf_src_ev] with s hd hs
     refine ⟨?_, ?_⟩
@@ -107,11 +107,11 @@ private theorem exists_lift_of_eventually_geodesic_equation
       refine ⟨?_, Set.mem_univ _⟩
       rw [hf₁_proj_t]
       have hp_ext_src : (f₁ s).proj ∈ (extChartAt I y).source := by
-        rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hs
+        rw [Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hs
       have hp_target : extChartAt I y (f₁ s).proj ∈ (extChartAt I y).target :=
         (extChartAt I y).map_source hp_ext_src
       exact
-        Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+        DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
         (I := I) y hp_target
   have hc₁_t : c₁ t = (extChartAt I y y, v) := by
     have hwt : w t = extChartAt I y y := by simp [hw_def, hy_def]
@@ -121,20 +121,20 @@ private theorem exists_lift_of_eventually_geodesic_equation
     rw [hc₂_def, chartPushLift_self_pair (I := I) f₁ t, hf₁_proj_t]
     have hfib : TangentBundle.chartFiberCoord (I := I) y (f₁ t) = v := by
       rw [show f₁ t = (⟨y, v⟩ : TangentBundle I M) from hf₁_init]
-      exact chartFiberCoord_mk_self (I := I) y v
+      exact Geodesic.Maximal.chartFiberCoord_mk_self (I := I) y v
     rw [hfib]
   have hz₀_int : (extChartAt I y y, v) ∈
       (interior (extChartAt I y).target) ×ˢ (Set.univ : Set E) := by
     refine ⟨?_, Set.mem_univ _⟩
     have hp_ext_src : y ∈ (extChartAt I y).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hy_src
+      rw [Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hy_src
     have hp_target : extChartAt I y y ∈ (extChartAt I y).target :=
       (extChartAt I y).map_source hp_ext_src
     exact
-      Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+      DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       (I := I) y hp_target
   have hceq : c₁ =ᶠ[𝓝 t] c₂ :=
-    chartPhaseVF_orbit_uniqueness_at (I := I) (g := g) (q := y)
+    Exponential.Intrinsic.Geodesic.chartPhaseVF_orbit_uniqueness_at (I := I) (g := g) (q := y)
       hz₀_int hc₁_t hc₂_t hc₁_phase hc₂_phase
   have hfst : ∀ᶠ s in 𝓝 t, extChartAt I y (γ s) = extChartAt I y (f₁ s).proj := by
     filter_upwards [hceq, hf_src_ev] with s hs hsrc
@@ -145,9 +145,9 @@ private theorem exists_lift_of_eventually_geodesic_equation
     rw [← h1, ← h2, hs]
   filter_upwards [hγ_src_ev, hf_src_ev, hfst] with s hγs hfs heq
   have hγ_es : γ s ∈ (extChartAt I y).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hγs
+    rw [Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hγs
   have hf_es : (f₁ s).proj ∈ (extChartAt I y).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hfs
+    rw [Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hfs
   exact (extChartAt I y).injOn hγ_es hf_es heq
 
 theorem isGeodesicAt_of_eventually_hasGeodesicEquationAt
@@ -217,7 +217,7 @@ theorem exists_smooth_geodesic_neighbourhood_of_isGeodesicAt
       ContMDiffOn 𝓘(ℝ, ℝ) I ∞ γ U ∧ IsGeodesicOn (I := I) g γ U := by
   obtain ⟨U, hU, htU, hcont, hgeo⟩ :=
     (isGeodesicAt_iff_exists_isGeodesicOn g γ t).mp hγ
-  exact ⟨U, hU, htU, isGeodesicOn_contMDiffOn_infty g hU hgeo hcont, hgeo⟩
+  exact ⟨U, hU, htU, Chart.isGeodesicOn_contMDiffOn_infty g hU hgeo hcont, hgeo⟩
 
 theorem isGeodesicAt_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) {γ η : ℝ → M} {t : ℝ}
@@ -268,6 +268,6 @@ theorem exists_contMDiff_representative_of_isGeodesicAt
   obtain ⟨η, hη, heq⟩ := exists_contMDiff_curve_eventuallyEq_of_contMDiffOn hU ht hsmooth
   exact ⟨η, hη, isGeodesicAt_congr_of_eventuallyEq g hγ heq, heq⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Geodesic
 
 end

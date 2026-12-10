@@ -12,12 +12,11 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped ContDiff Manifold _root_.Topology
 
 universe u uE uH
@@ -30,7 +29,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
 private theorem variation_velocity_mul_parameter
-    (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f) (a t : ℝ) :
+    (f : ℝ → ℝ → M) (hf : Coordinates.IsSmoothVariation (I := I) f) (a t : ℝ) :
     (mfderiv 𝓘(ℝ, ℝ) I (fun u ↦ f (a * u) t) 0 (1 : ℝ) : E) =
       a • (mfderiv 𝓘(ℝ, ℝ) I (fun u ↦ f u t) 0 (1 : ℝ) : E) := by
   have hcurve : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun u ↦ f u t) :=
@@ -41,7 +40,7 @@ private theorem variation_velocity_mul_parameter
       (x := (0 : ℝ)) (y := a * 0) (A := a • ContinuousLinearMap.id ℝ ℝ)
   have hscale : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
       (fun u : ℝ ↦ a * u) 0 A :=
-    HasFDerivAt.hasMFDerivAt_model ((hasFDerivAt_id (0 : ℝ)).const_mul a)
+    DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model ((hasFDerivAt_id (0 : ℝ)).const_mul a)
   have hcomp := (hcurve.mdifferentiableAt (by norm_num)).hasMFDerivAt.comp 0 hscale
   have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
   rw [tangentLinearMapToModel_comp] at hmodel
@@ -76,7 +75,7 @@ theorem exists_uniform_smooth_tail_variation_with_geodesic_endpoint_norm_bounds 
       ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma →
       IsGeodesicAt (I := I) g beta 0 → beta 0 = gamma L →
       ∃ f : ℝ → ℝ → M,
-        IsSmoothVariation (I := I) f ∧
+        Coordinates.IsSmoothVariation (I := I) f ∧
         (∀ t ∈ Icc (0 : ℝ) L, f 0 =ᶠ[𝓝 t] gamma) ∧
         (∀ u, f u =ᶠ[𝓝 (0 : ℝ)] gamma) ∧
         (fun u ↦ f u L) =ᶠ[𝓝 (0 : ℝ)] beta ∧
@@ -156,7 +155,7 @@ theorem exists_uniform_smooth_tail_variation_with_geodesic_endpoint_norm_bounds 
   let f : ℝ → ℝ → M := fun u t ↦ f0 (chi t * u) t
   let Y : ∀ t, TangentSpace I (f 0 t) :=
     fun t ↦ mfderiv 𝓘(ℝ, ℝ) I (fun u ↦ f u t) 0 (1 : ℝ)
-  have hf : IsSmoothVariation (I := I) f := by
+  have hf : Coordinates.IsSmoothVariation (I := I) f := by
     have hchiM : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (8 : ℕ) chi :=
       hchi.contMDiff.of_le (by
         change ((8 : ℕ∞) : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω)
@@ -177,14 +176,14 @@ theorem exists_uniform_smooth_tail_variation_with_geodesic_endpoint_norm_bounds 
   have hcov (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       (covDerivAlong (I := I) g (f 0) Y t : E) =
         (deriv chi t * (t / L) + chi t / L) • (V t : E) := by
-    have htransport := covDerivAlong_congr_curve (I := I) (t := t) g
+    have htransport := Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) (t := t) g
       (γ := f 0) (γ' := Gamma) Y (fun s ↦ chi s • W s)
       (Filter.Eventually.of_forall fun s ↦ congrFun hcentral s)
       (Filter.Eventually.of_forall hY)
-    have hWdiff := differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
+    have hWdiff := Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       (γ := Gamma) (V := W) (t := t)
       (hWtotal.contMDiffAt.of_le (by norm_num : (2 : ℕ∞ω) ≤ 8))
-    rw [htransport, covDerivAlong_smulFun g Gamma chi W t
+    rw [htransport, Connection.ParallelTransport.Derivative.covDerivAlong_smulFun g Gamma chi W t
       (hchi.differentiable (by simp) t) hWdiff,
       hWradial t ht, hWcov t ht, smul_smul, smul_smul, ← add_smul]
     congr 1
@@ -211,7 +210,7 @@ theorem exists_uniform_smooth_tail_variation_with_geodesic_endpoint_norm_bounds 
     rw [hVbase]
     exact hVtotal
   · intro t ht
-    have htransport := covDerivAlong_congr_curve (I := I) (t := t) g
+    have htransport := Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) (t := t) g
       (γ := f 0) (γ' := Gamma) (fun s ↦ (V s : E)) V
       (Filter.Eventually.of_forall fun s ↦ congrFun hcentral s)
       (Filter.Eventually.of_forall fun _ ↦ rfl)
@@ -233,7 +232,7 @@ theorem exists_uniform_smooth_tail_variation_with_geodesic_endpoint_norm_bounds 
   · intro t ht
     change Real.sqrt (g.inner (f 0 t) (Y t) (Y t)) ≤ _
     rw [hY t, congrFun hcentral t, hWradial t ht, smul_smul,
-      sqrt_inner_smul, hnorm t ht]
+      DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul, hnorm t ht]
     have hratio : 0 ≤ t / L ∧ t / L ≤ 1 :=
       ⟨div_nonneg ht.1 hL.le, (div_le_one hL).mpr ht.2⟩
     have hcoef : |chi t * (t / L)| ≤ 1 := by
@@ -244,7 +243,7 @@ theorem exists_uniform_smooth_tail_variation_with_geodesic_endpoint_norm_bounds 
     change Real.sqrt (g.inner (f 0 t)
       (covDerivAlong (I := I) g (f 0) Y t)
       (covDerivAlong (I := I) g (f 0) Y t)) ≤ _
-    rw [hcov t ht, congrFun hcentral t, sqrt_inner_smul, hnorm t ht]
+    rw [hcov t ht, congrFun hcentral t, DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul, hnorm t ht]
     have hratio : 0 ≤ t / L ∧ t / L ≤ 1 :=
       ⟨div_nonneg ht.1 hL.le, (div_le_one hL).mpr ht.2⟩
     have hcoef : |deriv chi t * (t / L) + chi t / L| ≤ (4 * D + 1) / L := by
@@ -266,7 +265,7 @@ theorem exists_smooth_tail_variation_with_geodesic_endpoint_norm_bounds :
       ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma →
       IsGeodesicAt (I := I) g beta 0 → beta 0 = gamma L →
       ∃ f : ℝ → ℝ → M,
-        IsSmoothVariation (I := I) f ∧
+        Coordinates.IsSmoothVariation (I := I) f ∧
         (∀ t ∈ Icc (0 : ℝ) L, f 0 =ᶠ[𝓝 t] gamma) ∧
         (∀ u, f u =ᶠ[𝓝 (0 : ℝ)] gamma) ∧
         (fun u ↦ f u L) =ᶠ[𝓝 (0 : ℝ)] beta ∧
@@ -308,19 +307,18 @@ theorem exists_smooth_tail_variation_with_geodesic_endpoint_norm_bounds :
     exists_uniform_smooth_tail_variation_with_geodesic_endpoint_norm_bounds
   exact ⟨C, hC, hproducer⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped ContDiff Manifold _root_.Topology
 
 universe u uE uH
@@ -342,7 +340,7 @@ theorem exists_uniform_smooth_interval_variation_with_geodesic_endpoint_norm_bou
       ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma →
       IsGeodesicAt (I := I) g beta 0 → beta 0 = gamma b →
       ∃ f : ℝ → ℝ → M,
-        IsSmoothVariation (I := I) f ∧
+        Coordinates.IsSmoothVariation (I := I) f ∧
         (∀ t ∈ Icc c b, f 0 =ᶠ[𝓝 t] gamma) ∧
         (∀ u, f u =ᶠ[𝓝 c] gamma) ∧
         (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta ∧
@@ -405,18 +403,18 @@ theorem exists_uniform_smooth_interval_variation_with_geodesic_endpoint_norm_bou
       (covDerivAlong (I := I) g (F 0) (fun s ↦ Z (s - c)) t : E) =
         (covDerivAlong (I := I) g (f 0) Z (t - c) : E) := by
     have hd : HasDerivAt (fun s : ℝ ↦ s - c) 1 t := (hasDerivAt_id t).sub_const c
-    have hc := covDerivAlong_comp (I := I) g (f 0) Z (fun s ↦ s - c) t
+    have hc := Connection.ParallelTransport.Derivative.covDerivAlong_comp (I := I) g (f 0) Z (fun s ↦ s - c) t
       (hcentral.mdifferentiableAt (by norm_num)) (hZ (t - c)) hd.differentiableAt
     simpa only [F, hd.deriv, one_smul] using hc
   have hVdiff (t : ℝ) : DifferentiableAt ℝ
       (chartRepAt (I := I) (f 0) V t) t :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       (hVtotal.contMDiffAt.of_le (by
         change ((2 : ℕ∞) : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω)
         exact WithTop.coe_le_coe.mpr le_top))
   have hYdiff (t : ℝ) : DifferentiableAt ℝ
       (chartRepAt (I := I) (f 0) Y t) t :=
-    variationField_chartRep_differentiableAt (I := I) f hf t
+    FirstVariation.variationField_chartRep_differentiableAt (I := I) f hf t
   have hchiShift (t : ℝ) : deriv (fun s ↦ chi (s - c)) t = deriv chi (t - c) := by
     have hd := (hchi.differentiable (by simp) (t - c)).hasDerivAt.comp t
       ((hasDerivAt_id t).sub_const c)
@@ -474,7 +472,7 @@ theorem exists_smooth_interval_variation_with_geodesic_endpoint_norm_bounds :
       ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma →
       IsGeodesicAt (I := I) g beta 0 → beta 0 = gamma b →
       ∃ f : ℝ → ℝ → M,
-        IsSmoothVariation (I := I) f ∧
+        Coordinates.IsSmoothVariation (I := I) f ∧
         (∀ t ∈ Icc c b, f 0 =ᶠ[𝓝 t] gamma) ∧
         (∀ u, f u =ᶠ[𝓝 c] gamma) ∧
         (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta ∧
@@ -516,6 +514,6 @@ theorem exists_smooth_interval_variation_with_geodesic_endpoint_norm_bounds :
     exists_uniform_smooth_interval_variation_with_geodesic_endpoint_norm_bounds
   exact ⟨C, hC, hproducer⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end

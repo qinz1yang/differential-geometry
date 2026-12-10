@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem closure_riemannianBallOf
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (x : M) {r : ℝ} (hr : 0 < r) :
@@ -35,21 +35,21 @@ theorem closure_riemannianBallOf
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let _ : CompleteSpace M := hg.complete
-  have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) g :=
-    fun y v => Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g :=
+    fun y v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
   have hseg : ∀ x y : M, edist x y ≠ ⊤ → ∃ γ : Icc (0 : ℝ) 1 → M,
       Continuous γ ∧ γ 0 = x ∧ γ 1 = y ∧
       ∀ s t : Icc (0 : ℝ) 1,
         edist (γ s) (γ t) ≤ edist x y * ENNReal.ofReal (dist s t) := by
     intro x y hfin
-    obtain ⟨v, hv, hnorm⟩ := Geometry.Riemannian.Exponential.minExp_of_ne_top
+    obtain ⟨v, hv, hnorm⟩ := DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top
       g hEnorm x y hfin
-    let γ : ℝ → M := Geometry.Riemannian.Exponential.intrinsicGeodesic g hEnorm x v
+    let γ : ℝ → M := DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic g hEnorm x v
     have hγ : Continuous γ :=
-      Geometry.Riemannian.Exponential.intrinsicGeodesic_continuous g hEnorm x v
+      DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic_continuous g hEnorm x v
     have hγ1 : γ 1 = y := hv
     refine ⟨fun t => γ t, hγ.comp continuous_subtype_val, ?_, ?_, ?_⟩
-    · exact Geometry.Riemannian.Exponential.intrinsicGeodesic_zero g hEnorm x v
+    · exact DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero g hEnorm x v
     · exact hγ1
     · intro s t
       have hsq : edist x y = ENNReal.ofReal (Real.sqrt (g.inner x v v)) := by
@@ -57,7 +57,7 @@ theorem closure_riemannianBallOf
         rw [hnorm]
         exact (ENNReal.ofReal_toReal (show Manifold.riemannianEDist I x y ≠ ⊤ from hfin)).symm
       rcases le_total (s : ℝ) (t : ℝ) with hst | hts
-      · have hle := Geometry.Riemannian.Exponential.intrinsicGeodesic_riemannianEDist_le
+      · have hle := DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_riemannianEDist_le
           g hEnorm x v hst
         have hdist : dist s t = (t : ℝ) - s := by
           rw [Subtype.dist_eq, Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hst)]
@@ -69,7 +69,7 @@ theorem closure_riemannianBallOf
               ENNReal.ofReal ((t : ℝ) - s) :=
             ENNReal.ofReal_mul (Real.sqrt_nonneg _)
           _ = edist x y * ENNReal.ofReal (dist s t) := by rw [hsq, hdist]
-      · have hle := Geometry.Riemannian.Exponential.intrinsicGeodesic_riemannianEDist_le
+      · have hle := DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_riemannianEDist_le
           g hEnorm x v hts
         have hdist : dist s t = (s : ℝ) - t := by
           rw [Subtype.dist_eq, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hts)]

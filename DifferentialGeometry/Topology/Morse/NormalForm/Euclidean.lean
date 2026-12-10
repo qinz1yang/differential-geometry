@@ -31,7 +31,7 @@ open Filter
 open DifferentialGeometry.Analysis
 open scoped _root_.Topology
 
-namespace Completion
+namespace NormalForm
 
 variable {n : ℕ}
 
@@ -788,11 +788,11 @@ theorem morseReducedFamily_separating (a : MorseModel (n + 1) → MorseModel (n 
   have hBpiv : B (1, 0) (1, 0) ≠ 0 := by
     simpa [B, clmBilin, morseConsLinear, morsePivot, morseFirstBasisVector, morseCons] using hpiv
   have hschur :=
-    DifferentialGeometry.Tensor.QuadraticForm.schurComplement_separatingLeft B hBpiv hBsep
-  have hEq : DifferentialGeometry.Tensor.QuadraticForm.schurComplement B =
+    DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.schurComplement_separatingLeft B hBpiv hBsep
+  have hEq : DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.schurComplement B =
       morseReducedFamily (clmBilin a) 0 := by
     ext u v
-    simp [DifferentialGeometry.Tensor.QuadraticForm.schurComplement_apply, B, clmBilin,
+    simp [DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.schurComplement_apply, B, clmBilin,
       morseReducedFamily_apply, morseConsLinear, morsePivot, morseFirstBasisVector, morseCons]
   rw [hEq] at hschur
   have hredsym : (morseReducedFamily (clmBilin a) 0).IsSymm :=
@@ -3808,6 +3808,6 @@ theorem morse_lemma_diagonal_smooth (n : ℕ) (f : MorseModel n → ℝ)
   | succ n ih =>
       exact morse_lemma_diagonal_succ_smooth n ih f hf hcrit w hw hdiag
 
-end Completion
+end NormalForm
 
 end DifferentialGeometry.Topology.Morse

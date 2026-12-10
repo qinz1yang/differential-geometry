@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -41,4 +41,4 @@ theorem exists_oriented_euclidean_coordinates {k : ℕ} {X : Type u} [MetricSpac
   rw [← hcoord j x]
   exact tendsto_dist_line_sub_lineCoordinate hs (hγ j) hsegments x
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

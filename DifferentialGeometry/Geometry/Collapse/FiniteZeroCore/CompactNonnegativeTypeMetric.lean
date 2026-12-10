@@ -23,7 +23,7 @@ attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 
 universe u
@@ -31,7 +31,7 @@ universe u
 theorem exists_sectionalBoundedBelow_zero_sphericalSpaceForm (G : SphericalSpaceFormGroup) :
     ∃ g : SmoothRiemannianMetric (𝓡 3) G.manifold.Carrier, SectionalBoundedBelow g 0 :=
   ⟨DifferentialGeometry.Geometry.sphericalMetric (sphericalSpaceFormQuotientModelOfSphericalSpaceFormGroup G),
-    DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram _ zero_le_one (fun x X Y =>
+    DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram _ zero_le_one (fun x X Y =>
       (DifferentialGeometry.Geometry.sphericalMetric_sectional_one _ x X Y).trans (one_mul _).symm)⟩
 
 theorem exists_nonneg_metric_dihedral :
@@ -74,10 +74,10 @@ theorem exists_sectionalBoundedBelow_zero_of_isCompactNonnegativeType
     ∃ g : SmoothRiemannianMetric (𝓡 3) P.Carrier, SectionalBoundedBelow g 0 := by
   rcases h with ⟨Γ, ⟨F⟩⟩ | ⟨⟨Φ⟩⟩ | ⟨⟨Φ⟩⟩ | ⟨⟨G, hG⟩, -⟩
   · obtain ⟨g, hg⟩ := exists_sectionalBoundedBelow_zero_sphericalSpaceForm Γ
-    exact exists_sectionalBoundedBelow_of_diffeomorph F.1 g hg
-  · exact exists_sectionalBoundedBelow_of_diffeomorph Φ _ sectionalBoundedBelow_zero_sphereTwoTimesCircleMetric
+    exact Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph F.1 g hg
+  · exact Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph Φ _ sectionalBoundedBelow_zero_sphereTwoTimesCircleMetric
   · obtain ⟨g, hg⟩ := exists_nonneg_metric_dihedral
-    exact exists_sectionalBoundedBelow_of_diffeomorph Φ g hg
+    exact Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph Φ g hg
   · exact ⟨G.metric, sectionalBoundedBelow_zero_of_euclidean G hG⟩
 
 end DifferentialGeometry.Geometry.Collapse

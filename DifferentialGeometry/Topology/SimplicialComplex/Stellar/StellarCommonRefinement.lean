@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarInv
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set _root_.Geometry
 
@@ -16,13 +16,13 @@ theorem exists_common_refinement_preserving_expansions
     (K P : SimplicialComplex ℝ E) (hK : K.faces.Finite) (hP : P.faces.Finite)
     (hKP : K.space ⊆ P.space) {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ R : SimplicialComplex ℝ E, R.faces.Finite ∧ R.space = K.space ∧
-      simplicialRefines R K ∧ simplicialRefines R P ∧
+      Barycentric.Subdivision.simplicialRefines R K ∧ Barycentric.Subdivision.simplicialRefines R P ∧
       (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
-      ∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn R A C := by
+      ∀ A C, Expansion.FiniteSimplexExpansionIn K A C → Expansion.FiniteSimplexExpansionIn R A C := by
   classical
   let : Fintype P.faces := hP.fintype
   choose F hF using fun s : P.faces =>
-    exists_affine_inequalities_of_affineIndependent s.val (P.indep s.property)
+    PiecewiseLinear.Polyhedral.Maps.exists_affine_inequalities_of_affineIndependent s.val (P.indep s.property)
   let I := Finset.univ.biUnion F
   obtain ⟨R, hR, hspace, href, hcuts, hdim, hexp⟩ :=
     exists_subdivision_respects_affineHyperplanes_preserving_expansions K hK I id hd
@@ -41,8 +41,8 @@ theorem exists_common_refinement_preserving_expansions
     rw [hrestr ⟨t, ht⟩]
     exact ⟨hcentR, hcentt⟩
   obtain ⟨u, hu, hcentu⟩ := SimplicialComplex.mem_space_iff.mp hcentJ
-  have hsu := face_subset_of_centroid_mem R hs hu.1 hcentu
+  have hsu := PiecewiseLinear.Polyhedral.Maps.face_subset_of_centroid_mem R hs hu.1 hcentu
   refine ⟨t, ht, convexHull_min ?_ (convex_convexHull ℝ _)⟩
   exact fun x hx => hu.2 (hsu hx)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

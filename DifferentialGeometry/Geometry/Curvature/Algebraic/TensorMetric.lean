@@ -18,8 +18,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -42,7 +41,7 @@ theorem algebraicCurvatureTensorProjection_inner
         (algebraicCurvatureTensorProjection (I := I) g x A :
           Tensor04At (I := I) (M := M) x) B =
       inner0S (I := I) g x 4 A B :=
-  MetricFiberData.submoduleProjection_inner
+  DifferentialGeometry.Geometry.Metric.MetricFiberData.submoduleProjection_inner
     (tensor0SMetricData (I := I) g x 4)
     (algebraicCurvatureTensorSubmodule (I := I) (M := M) x) A B
 
@@ -54,7 +53,7 @@ theorem algebraicCurvatureTensorProjection_coe
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     algebraicCurvatureTensorProjection (I := I) g x
         (A : Tensor04At (I := I) (M := M) x) = A :=
-  MetricFiberData.submoduleProjection_eq_self
+  DifferentialGeometry.Geometry.Metric.MetricFiberData.submoduleProjection_eq_self
     (tensor0SMetricData (I := I) g x 4)
     (algebraicCurvatureTensorSubmodule (I := I) (M := M) x) A A.2
 
@@ -67,7 +66,7 @@ theorem algebraicCurvatureTensorProjection_eq_self
     (algebraicCurvatureTensorProjection (I := I) g x A :
       Tensor04At (I := I) (M := M) x) = A :=
   congrArg Subtype.val
-    (MetricFiberData.submoduleProjection_eq_self
+    (DifferentialGeometry.Geometry.Metric.MetricFiberData.submoduleProjection_eq_self
       (tensor0SMetricData (I := I) g x 4)
       (algebraicCurvatureTensorSubmodule (I := I) (M := M) x) A hA)
 
@@ -82,7 +81,7 @@ theorem algebraicCurvatureTensorProjection_norm_le
       tensor04FiberNorm (I := I) g x A := by
   unfold tensor04FiberNorm tensor0SFiberNorm normSq0S
   exact Real.sqrt_le_sqrt
-    (MetricFiberData.submoduleProjection_inner_self_le
+    (DifferentialGeometry.Geometry.Metric.MetricFiberData.submoduleProjection_inner_self_le
       (tensor0SMetricData (I := I) g x 4)
       (algebraicCurvatureTensorSubmodule (I := I) (M := M) x) A)
 
@@ -293,7 +292,7 @@ theorem algebraicCurvatureTensorProjection_comp_of_isometry
             algebraicCurvatureTensorProjection_inner (I := I) g0 p A0 B
       _ = inner0S (I := I) g1 y 4 A
             (B1 : Tensor04At (I := I) (M := M) y) := by
-            have hnat := inner0S_comp_of_isometry (I := I) (M := M)
+            have hnat := DifferentialGeometry.Geometry.Metric.TensorInner.inner0S_comp_of_isometry (I := I) (M := M)
               (g0 := g0) (g1 := g1) (p := p) (y := y) e he 4 A
               (B1 : Tensor04At (I := I) (M := M) y)
             simpa [A0, hcompB] using hnat
@@ -303,7 +302,7 @@ theorem algebraicCurvatureTensorProjection_comp_of_isometry
             rw [algebraicCurvatureTensorProjection_inner]
       _ = inner0S (I := I) g0 p 4
             (Q : Tensor04At (I := I) (M := M) p) B := by
-            have hnat := inner0S_comp_of_isometry (I := I) (M := M)
+            have hnat := DifferentialGeometry.Geometry.Metric.TensorInner.inner0S_comp_of_isometry (I := I) (M := M)
               (g0 := g0) (g1 := g1) (p := p) (y := y) e he 4
               (P1 : Tensor04At (I := I) (M := M) y)
               (B1 : Tensor04At (I := I) (M := M) y)
@@ -345,19 +344,19 @@ theorem inner0S_algebraic_eq_four_mul_bivectorInner
           tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
             (basis p.1) (basis p.2) (basis q.2) (basis q.1) := by
   classical
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin n)) := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n)) := by
     intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric,
+    constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric,
       show g.inner x (basis i) (basis j) = if i = j then 1 else 0 by
         simpa using horth i j]
   have hcoord := inner0S_eq_coord (I := I) g x 4 basis
-    (identityInvMetric (Idx := Fin n)) hinv
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n)) hinv
     (A : Tensor04At (I := I) (M := M) x)
     (B : Tensor04At (I := I) (M := M) x)
   rw [hcoord]
   change (∑ I0 : Fin 4 → Fin n, ∑ J0 : Fin 4 → Fin n,
-      (∏ a : Fin 4, identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
+      (∏ a : Fin 4, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
         tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
           (fun i : Fin n => basis i) I0 *
         tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
@@ -369,7 +368,7 @@ theorem inner0S_algebraic_eq_four_mul_bivectorInner
         tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
           (basis p.1) (basis p.2) (basis q.2) (basis q.1)
   have hcollapse : (∑ I0 : Fin 4 → Fin n, ∑ J0 : Fin 4 → Fin n,
-      (∏ a : Fin 4, identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
+      (∏ a : Fin 4, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
         tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
           (fun i : Fin n => basis i) I0 *
         tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
@@ -382,13 +381,13 @@ theorem inner0S_algebraic_eq_four_mul_bivectorInner
     refine Finset.sum_congr rfl ?_
     intro I0 hI0
     have hJ : (∑ J0 : Fin 4 → Fin n,
-        (∏ a : Fin 4, identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
+        (∏ a : Fin 4, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
           tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
             (fun i : Fin n => basis i) J0) =
         tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
           (fun i : Fin n => basis i) I0 := by
       have hprod : ∀ J0 : Fin 4 → Fin n,
-          (∏ a : Fin 4, identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) =
+          (∏ a : Fin 4, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) =
             if J0 = I0 then (1 : ℝ) else 0 := by
         intro J0
         by_cases h : J0 = I0
@@ -402,13 +401,13 @@ theorem inner0S_algebraic_eq_four_mul_bivectorInner
               exact hne ⟨a, ha⟩)
           rcases hne with ⟨a, ha⟩
           have hzero : (∏ b : Fin 4,
-              identityInvMetric (Idx := Fin n) (I0 b) (J0 b)) = 0 := by
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n) (I0 b) (J0 b)) = 0 := by
             exact Finset.prod_eq_zero (Finset.mem_univ a) (by
-              rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne (Ne.symm ha)])
+              rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne (Ne.symm ha)])
           simp [h, hzero]
       calc
         (∑ J0 : Fin 4 → Fin n,
-            (∏ a : Fin 4, identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
+            (∏ a : Fin 4, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
               tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
                 (fun i : Fin n => basis i) J0)
             = (∑ J0 : Fin 4 → Fin n,
@@ -423,7 +422,7 @@ theorem inner0S_algebraic_eq_four_mul_bivectorInner
               simp
     calc
       (∑ J0 : Fin 4 → Fin n,
-          (∏ a : Fin 4, identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
+          (∏ a : Fin 4, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
             tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
               (fun i : Fin n => basis i) I0 *
             tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
@@ -431,7 +430,7 @@ theorem inner0S_algebraic_eq_four_mul_bivectorInner
           = tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
               (fun i : Fin n => basis i) I0 *
               (∑ J0 : Fin 4 → Fin n,
-                (∏ a : Fin 4, identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
+                (∏ a : Fin 4, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n) (I0 a) (J0 a)) *
                   tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
                     (fun i : Fin n => basis i) J0) := by
             simp [Finset.mul_sum, mul_left_comm, mul_comm]

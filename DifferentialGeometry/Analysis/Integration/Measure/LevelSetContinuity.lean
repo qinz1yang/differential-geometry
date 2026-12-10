@@ -13,7 +13,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem continuousAt_measure_lt {X : Type*} [MeasurableSpace X] (μ : Measure X)
     {q : X → ℝ} (hq : Measurable q) {R : ℝ}
@@ -90,4 +90,4 @@ theorem continuousAt_measure_lt {X : Type*} [MeasurableSpace X] (μ : Measure X)
     exact (tendsto_comp_coe_Ioi_atBot (f := fun r : ℝ => μ {x | q x < r})
       (a := R)).mp hlim
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

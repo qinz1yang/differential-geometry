@@ -9,6 +9,9 @@ public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
+open DifferentialGeometry.Geometry.Operator.Family
+open DifferentialGeometry.Geometry.Metric.Family
+
 @[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
@@ -20,8 +23,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

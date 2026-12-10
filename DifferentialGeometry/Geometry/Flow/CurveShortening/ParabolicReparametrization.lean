@@ -10,9 +10,8 @@ noncomputable section
 
 open Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 private theorem reparametrization_lift_slices {J : Set ℝ}
     (P : CircleReparametrization J) {x t : ℝ} (ht : t ∈ J)
@@ -176,4 +175,4 @@ theorem CurveMap.IsSolutionOn.parabolic_equation_reparam
   erw [add_comm]
   exact hvelocity
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

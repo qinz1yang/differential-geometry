@@ -14,20 +14,17 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing
 
 open DifferentialGeometry.Analysis (sq_add_sq_le_sq_add_of_nonneg)
-open DifferentialGeometry.Analysis.Spectral (ccTensorToHs deTurckLieTopOrderPairingFamily lieCorrectionZeroMixedConnection lieCorrectionZeroInsertion lieCorrectionZeroRiemann
-  lieCorrectionZeroVectorBundle lieCorrectionZeroField tail_base_split
-  exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
-  exists_lieCorrectionZeroMixedConnection_covariantJetNormSq_tame_difference_bound
-  exists_lieCorrectionZeroMixedConnection_path_covariantJetNormSq_difference_bound)
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral (deTurckLieTopOrderPairingFamily lieCorrectionZeroMixedConnection lieCorrectionZeroInsertion lieCorrectionZeroRiemann lieCorrectionZeroVectorBundle lieCorrectionZeroField tail_base_split exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound exists_lieCorrectionZeroMixedConnection_covariantJetNormSq_tame_difference_bound exists_lieCorrectionZeroMixedConnection_path_covariantJetNormSq_difference_bound)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition
 open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq deTurckLieConnectionDifferenceDerivCoeffField
   covariantJetNormSq_add_le covariantJetNormSq_smul)
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -71,11 +68,11 @@ theorem exists_pathIntegrand_covariantJetNormSq_tame_difference_bound
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A A4 D2 D3 D4 N : ℝ),
@@ -94,14 +91,14 @@ theorem exists_pathIntegrand_covariantJetNormSq_tame_difference_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
               g g T hδT hδZ s -
-            RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
               g g U hδU hδZ s) ≤
         (B0 R * (1 + A) * (D4 + D3 + D2 + N) +
           B1 R * A4 * (D3 + N)) ^ 2 := by
   obtain ⟨ρg, G0, G1, hρg, hG0, hG1, hgood⟩ :=
-    RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_symmetricRicciTerm_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρl, L0, L1, hρl, hL0, hL1, hlie⟩ :=
     exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρv, V0, V1, hρv, hV0, hV1, hvb⟩ :=
@@ -163,23 +160,23 @@ theorem exists_pathIntegrand_covariantJetNormSq_tame_difference_bound
   have hXr := hriem T U hT hU hδ_le hδ0 hδT hδU hδZ
     R A A4 D2 D3 D4 N hR hA hA4 hD2 hD3 hD4 hN hT2 hU2 hT3 hU3 hT4 hU4 hTU2 hTU3 hTU4
     (hTn.trans hρc.2.2.2.2) (hUn.trans hρc.2.2.2.2) hTUn hs
-  rw [ricciDeTurckLowOrder_pathIntegrand_sub_eq_sum_parts (I := I) (M := M) g T U hT hU
+  rw [LowRegularity.Solution.ricciDeTurckLowOrder_pathIntegrand_sub_eq_sum_parts (I := I) (M := M) g T U hT hU
     hδ_lt hδT hδU hδZ hs]
   set gmT : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hδT hδZ s with hgmT
   set gmU : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g U 0 hδU hδZ s with hgmU
   set Y1 : SmoothCcTensor g 2 2 :=
-    RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT (s • T) -
-      RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU (s • U)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT (s • T) -
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU (s • U)
     with hY1
   set Y2 : SmoothCcTensor g 2 2 :=
     (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmT g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
-          lieDecompositionQ lieDecompositionEps s) -
+          Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s) -
       (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmU g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
-          lieDecompositionQ lieDecompositionEps s) with hY2
+          Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s) with hY2
   set Y3 : SmoothCcTensor g 2 2 :=
     lieCorrectionZeroVectorBundle (I := I) (M := M) g gmT -
       lieCorrectionZeroVectorBundle (I := I) (M := M) g gmU with hY3
@@ -244,11 +241,11 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_tame_bound
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A A4 D2 D3 D4 N : ℝ),
@@ -266,7 +263,7 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_tame_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
       covariantJetNormSq (I := I) (M := M) g 2
-          (ricciDeTurckLowOrderDifference (I := I) (M := M) g T U
+          (LowRegularity.Solution.ricciDeTurckLowOrderDifference (I := I) (M := M) g T U
             (lt_of_le_of_lt hδ_le
               (by norm_num : (1 : ℝ) / 3 < 1))
             hδT hδU hδZ) ≤
@@ -281,9 +278,9 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_tame_bound
   let hδ_lt : δ < 1 :=
     lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)
   let Φ : ℝ → SmoothCcTensor g 2 2 := fun s =>
-    RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
         g g T hδT hδZ s -
-      RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
         g g U hδU hδZ s
   let S : Set ℝ := metricPerturbationPathDomain (δ := δ) (δ' := δ)
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ S := by
@@ -292,9 +289,9 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_tame_bound
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
   have hjoint :=
     covariantJetJoint_sub (I := I) (M := M) g _ _
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g g T hδT hδZ)
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g g U hδU hδZ)
   set Btot : ℝ := B0 R * (1 + A) * (D4 + D3 + D2 + N) +
     B1 R * A4 * (D3 + N) with hBtot
@@ -317,16 +314,16 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_tame_bound
     exact hker T U hT hU hδ_le hδ0 hδT hδU hδZ
       R A A4 D2 D3 D4 N hR hA hA4 hD2 hD3 hD4 hN hT2 hU2 hT3 hU3 hT4 hU4 hTU2 hTU3 hTU4
       hTn hUn hTUn hs
-  have hpath := path_jetL2_le (I := I) (M := M)
+  have hpath := Analysis.Spectral.Tensor.CovGrad.Parametric.path_jetL2_le (I := I) (M := M)
     g 2 2 2 Φ S metricPerturbationPathDomain_isOpen hSI hjoint
     (B := Btot)
     (by
       intro t ht
       simpa only [covariantJetNormSq, Nat.reduceAdd] using hpoint t ht)
   have hfin : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciDeTurckLowOrderDifference (I := I) (M := M) g T U hδ_lt hδT hδU hδZ) ≤
+      (LowRegularity.Solution.ricciDeTurckLowOrderDifference (I := I) (M := M) g T U hδ_lt hδT hδU hδZ) ≤
       Btot ^ 2 := by
-    simpa only [covariantJetNormSq, ricciDeTurckLowOrderDifference, Φ, S, Nat.reduceAdd] using hpath
+    simpa only [covariantJetNormSq, LowRegularity.Solution.ricciDeTurckLowOrderDifference, Φ, S, Nat.reduceAdd] using hpath
   exact hfin
 
 private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
@@ -342,11 +339,11 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D2 D3 N : ℝ),
@@ -362,15 +359,15 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
               g g T hδT hδZ s -
-            RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
               g g U hδU hδZ s) ≤
         (B R * (1 + A ^ 2) * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨ρg, G, hρg, hG, hgood⟩ :=
-    RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_symmetricRicciTerm_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρl, L, hρl, hL, hlie⟩ :=
-    RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_deTurckLieCovariantDerivative_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρv, V, hρv, hV, hvb⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_lieCorrectionZeroVectorBundle_path_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρa, W, hρa, hW, hamix⟩ :=
@@ -475,11 +472,11 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
       ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
             (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
-            lieDecompositionQ lieDecompositionEps s) -
+            Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s) -
         (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
             (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
-            lieDecompositionQ lieDecompositionEps s)) ≤ Zl ^ 2 := by
+            Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s)) ≤ Zl ^ 2 := by
     refine hXl0.trans (pow_le_pow_left₀
       (mul_nonneg (mul_nonneg (hL R hR)
         (sq_nonneg (1 + A))) (add_nonneg hD3 hN)) ?_ 2)
@@ -511,22 +508,22 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
       (mul_nonneg hC hS) ?_ 2)
     simp only [Zr]
     exact mul_le_mul_of_nonneg_left hfull hC
-  rw [ricciDeTurckLowOrder_pathIntegrand_sub_eq_sum_parts (I := I) (M := M) g T U hT hU
+  rw [LowRegularity.Solution.ricciDeTurckLowOrder_pathIntegrand_sub_eq_sum_parts (I := I) (M := M) g T U hT hU
     hδ_lt hδT hδU hδZ hs]
   set gmT : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hδT hδZ s with hgmT_def
   set gmU : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g U 0 hδU hδZ s with hgmU_def
   set Y1 : SmoothCcTensor g 2 2 :=
-    RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT (s • T) -
-      RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU (s • U) with hY1_def
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT (s • T) -
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU (s • U) with hY1_def
   set Y2 : SmoothCcTensor g 2 2 :=
     (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmT g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
-          lieDecompositionQ lieDecompositionEps s) -
+          Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s) -
       (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmU g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
-          lieDecompositionQ lieDecompositionEps s) with hY2_def
+          Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s) with hY2_def
   set Y3 : SmoothCcTensor g 2 2 :=
     lieCorrectionZeroVectorBundle (I := I) (M := M) g gmT - lieCorrectionZeroVectorBundle (I := I) (M := M) g gmU with hY3_def
   set Y4 : SmoothCcTensor g 2 2 :=
@@ -568,11 +565,11 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_bound
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D2 D3 N : ℝ),
@@ -587,7 +584,7 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
       covariantJetNormSq (I := I) (M := M) g 2
-          (ricciDeTurckLowOrderDifference (I := I) (M := M) g T U
+          (LowRegularity.Solution.ricciDeTurckLowOrderDifference (I := I) (M := M) g T U
             (lt_of_le_of_lt hδ_le
               (by norm_num : (1 : ℝ) / 3 < 1))
             hδT hδU hδZ) ≤
@@ -601,9 +598,9 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_bound
   let hδ_lt : δ < 1 :=
     lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)
   let Φ : ℝ → SmoothCcTensor g 2 2 := fun s =>
-    RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
         g g T hδT hδZ s -
-      RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
         g g U hδU hδZ s
   let S : Set ℝ := metricPerturbationPathDomain (δ := δ) (δ' := δ)
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ S := by
@@ -612,9 +609,9 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_bound
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
   have hjoint :=
     covariantJetJoint_sub (I := I) (M := M) g _ _
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g g T hδT hδZ)
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g g U hδU hδZ)
   let Btot : ℝ := B R * (1 + A ^ 2) * (D3 + D2 + N)
   have hBn : 0 ≤ Btot :=
@@ -628,14 +625,14 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_bound
       hker T U hT hU hδ_le hδ0 hδT hδU hδZ
         R A D2 D3 N hR hA hD2 hD3 hN hT2 hU2 hT3 hU3
         hTU2 hTU3 hTn hUn hTUn hs
-  have hpath := path_jetL2_le (I := I) (M := M)
+  have hpath := Analysis.Spectral.Tensor.CovGrad.Parametric.path_jetL2_le (I := I) (M := M)
     g 2 2 2 Φ S metricPerturbationPathDomain_isOpen hSI hjoint
     (B := Btot)
     (by
       intro t ht
       simpa only [covariantJetNormSq, Nat.reduceAdd] using hpoint t ht)
-  simpa only [covariantJetNormSq, ricciDeTurckLowOrderDifference, Φ, S, Btot, Nat.reduceAdd] using hpath
+  simpa only [covariantJetNormSq, LowRegularity.Solution.ricciDeTurckLowOrderDifference, Φ, S, Btot, Nat.reduceAdd] using hpath
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing
 
 end

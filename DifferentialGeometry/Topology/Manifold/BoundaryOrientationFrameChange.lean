@@ -110,7 +110,7 @@ private theorem splitInducedOrientation_change_domain {G : Type*} [AddCommGroup 
     rfl
   have hV : Module.finrank ℝ G = Fintype.card (Fin 2) :=
     Module.finrank_eq_card_basis b'
-  obtain ⟨oU, hU, huniq⟩ := DifferentialGeometry.Tensor.LinearAlgebra.existsUnique_splitInducedOrientation (bF := bF)
+  obtain ⟨oU, hU, huniq⟩ := DifferentialGeometry.Analysis.LinearAlgebra.Orientation.existsUnique_splitInducedOrientation (bF := bF)
     (σ := finSumFinEquiv) (L := L) (oE := o) b' hV
   exact (huniq oL hL).trans (huniq oR hR).symm
 

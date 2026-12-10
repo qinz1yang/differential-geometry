@@ -10,7 +10,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -18,21 +18,21 @@ universe u
 
 section Static
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def defectSet (g : SmoothRiemannianMetric ThreeModel M) (p : M) : Set ℝ :=
-  {r : ℝ | ∃ v w : TangentSpace ThreeModel p,
+def defectSet (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (p : M) : Set ℝ :=
+  {r : ℝ | ∃ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
     g.inner p v v ≤ 1 ∧ g.inner p w w ≤ 1 ∧
       r = |2 * ricciTensor g p v w + g.inner p v w|}
 
 omit [SigmaCompactSpace M] in
-theorem defectSet_bddAbove (g : SmoothRiemannianMetric ThreeModel M) (p : M) :
+theorem defectSet_bddAbove (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (p : M) :
     BddAbove (defectSet g p) := by
-  set C : ℝ := (Module.finrank ℝ (TangentSpace ThreeModel p) : ℝ) *
-    Real.sqrt (Tensor0SBundle.normSq0S g p 2 (metricRicciAt g p)) with hC
+  set C : ℝ := (Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) : ℝ) *
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g p 2 (metricRicciAt g p)) with hC
   have hC0 : 0 ≤ C := by positivity
-  have hq : ∀ u : TangentSpace ThreeModel p, |ricciTensor g p u u| ≤ C * g.inner p u u := by
+  have hq : ∀ u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p, |ricciTensor g p u u| ≤ C * g.inner p u u := by
     intro u
     rw [← metricRicciAt_apply_eq_ricciTensor]
     exact tensor02_quadForm_abs_le_normSq g (metricRicciAt g p) u
@@ -74,8 +74,8 @@ theorem defectSet_bddAbove (g : SmoothRiemannianMetric ThreeModel M) (p : M) :
     _ ≤ 2 * C + 1 := by linarith
 
 omit [SigmaCompactSpace M] in
-theorem defect_quad_le (g : SmoothRiemannianMetric ThreeModel M) (p : M)
-    (V : TangentSpace ThreeModel p) :
+theorem defect_quad_le (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (p : M)
+    (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) :
     |2 * ricciTensor g p V V + g.inner p V V| ≤ sSup (defectSet g p) * g.inner p V V := by
   by_cases hV : V = 0
   · subst hV; simp
@@ -111,10 +111,10 @@ attribute [local instance] UnscathedParabolicLimit.topology
   UnscathedParabolicLimit.charts UnscathedParabolicLimit.smooth
   UnscathedParabolicLimit.hausdorff UnscathedParabolicLimit.sigmaCompact
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 abbrev UnscathedParabolicLimit.seqAt (Q : UnscathedParabolicLimit F)
-    (s : ℝ) (hs : s ∈ Q.timeInterval) : PointedRiemannianSeq.{u, 0, 0} (I := ThreeModel) :=
+    (s : ℝ) (hs : s ∈ Q.timeInterval) : PointedRiemannianSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) :=
   ⟨fun j =>
     { M := (Q.slice j s hs).stage.Carrier
       topology := inferInstance
@@ -127,7 +127,7 @@ abbrev UnscathedParabolicLimit.seqAt (Q : UnscathedParabolicLimit F)
       metric := scaleMetric (Q.times j)⁻¹ (inv_pos.mpr (Q.times_pos j)) (Q.slice j s hs).metric }⟩
 
 abbrev UnscathedParabolicLimit.limitAt (Q : UnscathedParabolicLimit F)
-    (s : ℝ) : PointedRiemannianManifold.{u, 0, 0} (I := ThreeModel) :=
+    (s : ℝ) : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) :=
   { M := Q.Carrier
     topology := Q.topology
     charted := Q.charts
@@ -140,16 +140,16 @@ abbrev UnscathedParabolicLimit.limitAt (Q : UnscathedParabolicLimit F)
 
 theorem ricci_point_of_defect (Q : UnscathedParabolicLimit F) (s : ℝ)
     (hs : s ∈ Q.timeInterval)
-    (Φ : PointedRiemannianConvergenceMaps (Q.seqAt s hs) (Q.limitAt s) id)
-    (C : MetricConvergenceData Φ)
+    (Φ : Convergence.PointedRiemannianConvergenceMaps (Q.seqAt s hs) (Q.limitAt s) id)
+    (C : Convergence.MetricConvergenceData Φ)
     (hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
     (x : Q.Carrier)
     (hdef : ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop,
       NormalizedRicciDefect (Q.slice j s hs) (Φ.map j x) < ε) :
-    ∀ v w : TangentSpace ThreeModel x,
+    ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       ricciTensor (Q.metric s) x v w = -(2 * s)⁻¹ * (Q.metric s).inner x v w := by
   have hs0 : 0 < s := Q.interval_pos hs
-  have h := DifferentialGeometry.CheegerGromovCompactness.ricci_eq_of_ricciDefect_tendsto_zero
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.ricci_eq_of_ricciDefect_tendsto_zero
     (c := s) hs0 (Q.seqAt s hs) (Q.limitAt s) id Φ C hcan x (by
       intro ε hε
       filter_upwards [hdef ε hε] with j hj
@@ -171,8 +171,8 @@ theorem ricci_of_center
       (∀ j, HasNormalizedSeed (S.slices j) (S.point j) a v) →
       ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, NormalizedRicciDefect (S.slices j) (S.point j) < ε)
     (Q : UnscathedParabolicLimit F) (s : ℝ) (hs : s ∈ Q.timeInterval)
-    (Φ : PointedRiemannianConvergenceMaps (Q.seqAt s hs) (Q.limitAt s) id)
-    (C : MetricConvergenceData Φ)
+    (Φ : Convergence.PointedRiemannianConvergenceMaps (Q.seqAt s hs) (Q.limitAt s) id)
+    (C : Convergence.MetricConvergenceData Φ)
     (hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
     (hseed : ∀ x : Q.Carrier, ∃ a v : ℝ, 0 < a ∧ 0 < v ∧
       ∀ᶠ j in atTop, HasNormalizedSeed (Q.slice j s hs) (Φ.map j x) a v) :

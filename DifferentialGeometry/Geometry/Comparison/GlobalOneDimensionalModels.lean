@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 
@@ -27,4 +27,4 @@ theorem exists_pointed_one_dimensional_model
   exact (pointed_one_dimensional_model_of_local_unit_comparison hcurves
     (fun z => ⟨univ, isOpen_univ, hcomp.of_zero (by norm_num), mem_univ z⟩) hdim p)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

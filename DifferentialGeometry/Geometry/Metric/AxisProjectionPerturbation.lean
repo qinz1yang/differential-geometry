@@ -9,7 +9,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -62,7 +62,7 @@ theorem axis_projection_difference_bound
       rw [mul_right_comm, div_mul_cancel₀ _ (ne_of_gt (show 0 < 1 - δ by linarith))]
     exact hnum.trans (by rw [he] at hm; exact hm)
   dsimp only
-  rw [← sub_smul, DifferentialGeometry.Geometry.Riemannian.sqrt_inner_smul,
+  rw [← sub_smul, DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul,
     hv, Real.sqrt_one, mul_one]
   exact hc
 

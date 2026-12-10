@@ -103,7 +103,7 @@ theorem exists_isCompact_isotopy_eqOn_linearPath
 
 section VelocityExtension
 
-open Bundle DifferentialGeometry.RicciFlow.Surgery.Topology
+open Bundle DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -250,15 +250,15 @@ private theorem phaseFlow_trajectory_eq (X : ℝ → (p : M) → TangentSpace I 
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)))
     (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
     {r : ℝ} (hr : 0 < r) {a b : ℝ} {γ : ℝ → ContinuousFreeLoop M}
-    (hvelIci : ∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
+    (hvelIci : ∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Ici t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z))))
-    (hvelIic : ∀ t ∈ Ioc a b, ∀ z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
+    (hvelIic : ∀ t ∈ Ioc a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Iic t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z))))
     {τ u : ℝ} (hτ : τ ∈ Icc a b) (hτu : τ + u ∈ Icc a b) (hu : 0 ≤ u)
     (hur : u < r) (hχ1 : ∀ s : ℝ, s ∈ Ioo (τ - r) (τ + r) → χ s = 1)
-    (z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
+    (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     (phaseFlow (I := I) X hX χ hχ hχc u (τ, γ τ z)).2 = γ (τ + u) z := by
   rcases eq_or_lt_of_le hu with h0 | hpos
   · subst h0
@@ -594,10 +594,10 @@ theorem exists_isotopy_of_velocityExtension (a b : ℝ)
     (X : ℝ → (p : M) → TangentSpace I p)
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)))
-    (hvelIci : ∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
+    (hvelIci : ∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Ici t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z))))
-    (hvelIic : ∀ t ∈ Ioc a b, ∀ z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
+    (hvelIic : ∀ t ∈ Ioc a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Iic t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z)))) :
     ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph I I M M ∞,

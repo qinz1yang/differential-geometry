@@ -9,20 +9,22 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 public section
 
 noncomputable section
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 theorem exists_uniform_backward_flow_of_canonicalCutoffRecords
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (Dbig c ρ Qbar : ℝ) (hDbig : StandardCap.transitionEnd < Dbig)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (Dbig c ρ Qbar : ℝ) (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hQbar : 0 < Qbar) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧
@@ -48,7 +50,7 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords
       (∀ x ∈ K, ∀ t ∈ Ioo (H.time last) s, q < G.flow.scalar t x.val →
         |derivWithin (fun v => G.flow.scalar v x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2) →
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first last hle G K))
         (hcs : s - θ / Q ≤ s),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
@@ -63,14 +65,14 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / Q) s hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed (s - θ / Q) s hcs) ∧
         ∀ t ∈ Icc (s - θ / Q) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
-  obtain ⟨δ₀, hδ₀, hflow⟩ := ObservedHistory.exists_uniform_backward_flow_of_terminal_scalar_upper_bound
+  obtain ⟨δ₀, hδ₀, hflow⟩ := EventData.ObservedHistory.exists_uniform_backward_flow_of_terminal_scalar_upper_bound
     c ρ Qbar hc hρ hQbar
   obtain ⟨ε₀, hε₀, hcap⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window Dbig hDbig
-  obtain ⟨Phi, hPhi, hpinch⟩ := Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P g
+  obtain ⟨Phi, hPhi, hpinch⟩ := Surgery.Topology.exists_admissiblePinchingFunction_for_identified_incomingSlabs P g
   refine ⟨Phi, ε₀, δ₀, hPhi, hε₀, hδ₀, ?_⟩
   intro p₀ hpD hpc hpm hpε H₀ hident hInv
   obtain ⟨p, _, hpmodel, hporder, hpaccuracy, hprecenter, records, hcanonical, hδ, hrad⟩ := hInv
@@ -96,16 +98,16 @@ end
 
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 universe u
 
 theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (Dbig c ρ Qbar : ℝ) (hDbig : StandardCap.transitionEnd < Dbig)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (Dbig c ρ Qbar : ℝ) (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hQbar : 0 < Qbar) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧
@@ -124,8 +126,8 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
         s - θ / (4 * Q) < H.time j.succ) →
       metricScalarAt L.metric x ≤ Q →
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q < G.flow.scalar t y →
-        ∀ v : TangentSpace ThreeModel y,
-          |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
             Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -138,7 +140,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
         (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad / (2 * Real.sqrt (2 * Q)));
       IsCompact K ∧
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first last hle G K))
         (hcs : s - θ / (4 * Q) ≤ s),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
@@ -153,7 +155,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / (4 * Q)) s hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed (s - θ / (4 * Q)) s hcs) ∧
         ∀ t ∈ Icc (s - θ / (4 * Q)) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Q + Phi (16 * Q) + Phi 0)) ^ 2 := by
@@ -182,15 +184,15 @@ end
 
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 universe u
 
 private theorem exists_stage_covering_time_before
-    (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {t : ℝ} (ht : 0 ≤ t) :
+    (H : EventData.ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {t : ℝ} (ht : 0 ≤ t) :
     ∃ first : Fin (H.eventCount + 1), first ≤ last ∧ H.time first ≤ t ∧
       ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → t < H.time j.succ := by
   by_cases hlast : H.time last ≤ t
@@ -209,9 +211,9 @@ private theorem exists_stage_covering_time_before
         Nat.succ_le_succ hj))
 
 theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
-    (hDbig : StandardCap.transitionEnd < Dbig)
+    (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧
@@ -225,8 +227,8 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
       G.flow.metric (H.time last) = H.initialMetric last → tau ≤ s →
       ∀ x : G.terminalRegularOpen, metricScalarAt L.metric x ≤ Qbar →
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q < G.flow.scalar t y →
-        ∀ v : TangentSpace ThreeModel y,
-          |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
             Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -239,7 +241,7 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
       let K := riemannianClosedBallOf L.metric x r;
       IsCompact K ∧
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first last hle G K))
         (hcs : s - Δ ≤ s),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
@@ -254,7 +256,7 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - Δ) s hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed (s - Δ) s hcs) ∧
         ∀ t ∈ Icc (s - Δ) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2 := by
@@ -290,15 +292,15 @@ end
 
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 universe u
 
 theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (Dbig c ρ Qbar : ℝ) (hDbig : StandardCap.transitionEnd < Dbig)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (Dbig c ρ Qbar : ℝ) (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hQbar : 0 < Qbar) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧
@@ -324,7 +326,7 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
       (∀ x ∈ K, ∀ t ∈ Ioo (H.time last) s, s - θ / Q ≤ t → q < G.flow.scalar t x.val →
         |derivWithin (fun v => G.flow.scalar v x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2) →
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first last hle G K))
         (hcs : s - θ / Q ≤ s),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
@@ -339,14 +341,14 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / Q) s hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed (s - θ / Q) s hcs) ∧
         ∀ t ∈ Icc (s - θ / Q) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
-  obtain ⟨δ₀, hδ₀, hflow⟩ := ObservedHistory.exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_window
+  obtain ⟨δ₀, hδ₀, hflow⟩ := EventData.ObservedHistory.exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_window
     c ρ Qbar hc hρ hQbar
   obtain ⟨ε₀, hε₀, hcap⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window Dbig hDbig
-  obtain ⟨Phi, hPhi, hpinch⟩ := Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P g
+  obtain ⟨Phi, hPhi, hpinch⟩ := Surgery.Topology.exists_admissiblePinchingFunction_for_identified_incomingSlabs P g
   refine ⟨Phi, ε₀, δ₀, hPhi, hε₀, hδ₀, ?_⟩
   intro p₀ hpD hpc hpm hpε H₀ hident hInv
   obtain ⟨p, _, hpmodel, hporder, hpaccuracy, hprecenter, records, hcanonical, hδ, hrad⟩ := hInv
@@ -372,16 +374,16 @@ end
 
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 universe u
 
 theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_window
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (Dbig c ρ Qbar : ℝ) (hDbig : StandardCap.transitionEnd < Dbig)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (Dbig c ρ Qbar : ℝ) (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hQbar : 0 < Qbar) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧
@@ -400,8 +402,8 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_wind
         s - θ / (4 * Q) < H.time j.succ) →
       metricScalarAt L.metric x ≤ Q →
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, s - θ / (4 * Q) ≤ t → q < G.flow.scalar t y →
-        ∀ v : TangentSpace ThreeModel y,
-          |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
             Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -414,7 +416,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_wind
         (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad / (2 * Real.sqrt (2 * Q)));
       IsCompact K ∧
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first last hle G K))
         (hcs : s - θ / (4 * Q) ≤ s),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
@@ -429,7 +431,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_wind
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / (4 * Q)) s hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed (s - θ / (4 * Q)) s hcs) ∧
         ∀ t ∈ Icc (s - θ / (4 * Q)) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Q + Phi (16 * Q) + Phi 0)) ^ 2 := by
@@ -460,17 +462,17 @@ end
 
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 universe u
 
 theorem exists_uniform_backward_ball_flow_with_stage_bounds
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
-    (hDbig : StandardCap.transitionEnd < Dbig)
+    (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧
@@ -484,8 +486,8 @@ theorem exists_uniform_backward_ball_flow_with_stage_bounds
       G.flow.metric (H.time last) = H.initialMetric last → tau ≤ s →
       ∀ x : G.terminalRegularOpen, metricScalarAt L.metric x ≤ Qbar →
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, s - Δ ≤ t → q < G.flow.scalar t y →
-        ∀ v : TangentSpace ThreeModel y,
-          |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
             Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -500,7 +502,7 @@ theorem exists_uniform_backward_ball_flow_with_stage_bounds
       let K := riemannianClosedBallOf L.metric x r;
       IsCompact K ∧
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first last hle G K))
         (hcs : s - Δ ≤ s),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
@@ -515,7 +517,7 @@ theorem exists_uniform_backward_ball_flow_with_stage_bounds
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - Δ) s hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed (s - Δ) s hcs) ∧
         ∀ t ∈ Icc (s - Δ) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2 := by
@@ -546,9 +548,9 @@ theorem exists_uniform_backward_ball_flow_with_stage_bounds
     (fun j _ hl => hderiv j hl) hfinal
 
 theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar_on_time_window
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
-    (hDbig : StandardCap.transitionEnd < Dbig)
+    (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧
@@ -562,8 +564,8 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar_on_time_win
       G.flow.metric (H.time last) = H.initialMetric last → tau ≤ s →
       ∀ x : G.terminalRegularOpen, metricScalarAt L.metric x ≤ Qbar →
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, s - Δ ≤ t → q < G.flow.scalar t y →
-        ∀ v : TangentSpace ThreeModel y,
-          |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
             Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -576,7 +578,7 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar_on_time_win
       let K := riemannianClosedBallOf L.metric x r;
       IsCompact K ∧
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first last hle G K))
         (hcs : s - Δ ≤ s),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
@@ -591,7 +593,7 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar_on_time_win
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - Δ) s hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed (s - Δ) s hcs) ∧
         ∀ t ∈ Icc (s - Δ) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2 := by
@@ -610,8 +612,8 @@ end
 
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -643,9 +645,9 @@ private theorem test_radius_bounds {r Δ B : ℝ} (hr : 0 < r) (hΔ : 0 < Δ) (h
   exact ⟨hrt,by linarith,hsqΔ,by nlinarith only [hsq2]⟩
 
 theorem exists_uniform_ordinary_backward_ball_flow
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
-    (hDbig : StandardCap.transitionEnd < Dbig)
+    (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r rtest : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧ 0 < rtest ∧ rtest < r ∧
@@ -660,8 +662,8 @@ theorem exists_uniform_ordinary_backward_ball_flow
       ∀ x : (H.stageAt t).Carrier, metricScalarAt (H.stageMetric (H.activeStage t) t) x ≤ Qbar →
       (∀ y : (H.stageAt t).Carrier, ∀ v ∈ Ioo (H.time (H.activeStage t)) t,
         (t : ℝ) - Δ ≤ v → q < (H.closedPrefixAt t ht).flow.scalar v y →
-        ∀ w : TangentSpace ThreeModel y,
-          |scalarDifferential (H.closedPrefixAt t ht).flow v y w| ≤
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential (H.closedPrefixAt t ht).flow v y w| ≤
             Cgrad * (H.closedPrefixAt t ht).flow.scalar v y *
               Real.sqrt ((H.closedPrefixAt t ht).flow.scalar v y) *
                 Real.sqrt (((H.closedPrefixAt t ht).flow.metric v).inner y w w)) →
@@ -683,7 +685,7 @@ theorem exists_uniform_ordinary_backward_ball_flow
       let K := riemannianClosedBallOf L.metric xL r;
       IsCompact K ∧
       range (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K))
         (hcs : (t : ℝ) - Δ ≤ t),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ H.activeStage t),
@@ -698,14 +700,14 @@ theorem exists_uniform_ordinary_backward_ball_flow
           (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first (H.activeStage t) hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)) (RealTimeInterval.closed ((t : ℝ) - Δ) t hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed ((t : ℝ) - Δ) t hcs) ∧
         (∀ v ∈ Icc ((t : ℝ) - Δ) t, ∀ z : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K,
           normSq0S (gflow v) z 4 (metricRm04At (gflow v) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2) ∧
         let f : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K →
             (H.stageAt t).Carrier := fun z =>
           (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K z).val;
-        ∃ hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f,
+        ∃ hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f,
           Function.Injective f ∧ gflow t = localPullMetric (H.stageMetric (H.activeStage t) t) f hf ∧
           riemannianBallOf (H.stageMetric (H.activeStage t) t) x rtest ⊆ range f ∧
           H.isParabolicallyRmControlledBall t x rtest := by
@@ -736,8 +738,8 @@ theorem exists_uniform_ordinary_backward_ball_flow
     rw [hLmetric, metricScalarAt_restrictOpen]
     exact hx
   have hgradG : ∀ y : (H.stageAt t).Carrier, ∀ v ∈ Ioo (H.time (H.activeStage t)) t,
-      (t : ℝ) - Δ ≤ v → q < G.flow.scalar v y → ∀ w : TangentSpace ThreeModel y,
-      |scalarDifferential G.flow v y w| ≤ Cgrad * G.flow.scalar v y * Real.sqrt (G.flow.scalar v y) *
+      (t : ℝ) - Δ ≤ v → q < G.flow.scalar v y → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+      |Evolution.Curvature.scalarDifferential G.flow v y w| ≤ Cgrad * G.flow.scalar v y * Real.sqrt (G.flow.scalar v y) *
         Real.sqrt ((G.flow.metric v).inner y w w) := hgrad
   have hfinalG : ∀ y : (H.stageAt t).Carrier, ∀ v ∈ Ioo (H.time (H.activeStage t)) t,
       (t : ℝ) - Δ ≤ v → q < G.flow.scalar v y →
@@ -767,8 +769,8 @@ theorem exists_uniform_ordinary_backward_ball_flow
   have hF := H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first (H.activeStage t) hle G K
   let f : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K → (H.stageAt t).Carrier :=
     Subtype.val ∘ F
-  have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f :=
-    isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen) hF
+  have hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f :=
+    isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) G.terminalRegularOpen) hF
   have hinj : Function.Injective f :=
     Subtype.val_injective.comp (H.backwardSurvivorIncomingFootprintMap_injective first (H.activeStage t) hle G K)
   have hstageTerminal : gflow t = localPullMetric (H.stageMetric (H.activeStage t) t) f hf := by
@@ -789,30 +791,30 @@ end
 
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
-theorem incoming_footprint_sigmaCompact (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
+theorem incoming_footprint_sigmaCompact (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
     (hle : first ≤ last) {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
     (K : Set G.terminalRegularOpen) :
     SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
   let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
   exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
 theorem exists_uniform_ordinary_backward_patch_volume_and_action
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ q Qbar tau κ epsTest : ℝ) (C Cgrad : ℝ≥0)
-    (hDbig : StandardCap.transitionEnd < Dbig)
+    (hDbig : DifferentialGeometry.Geometry.Neck.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) (hκ : 0 < κ) (hepsTest : 0 < epsTest) :
     ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r rtest rpatch : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧ 0 < rtest ∧ rtest < r ∧
@@ -828,8 +830,8 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
       ∀ x : (H.stageAt t).Carrier, metricScalarAt (H.stageMetric (H.activeStage t) t) x ≤ Qbar →
       (∀ y : (H.stageAt t).Carrier, ∀ v ∈ Ioo (H.time (H.activeStage t)) t,
         (t : ℝ) - Δ ≤ v → q < (H.closedPrefixAt t ht).flow.scalar v y →
-        ∀ w : TangentSpace ThreeModel y,
-          |scalarDifferential (H.closedPrefixAt t ht).flow v y w| ≤
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          |Evolution.Curvature.scalarDifferential (H.closedPrefixAt t ht).flow v y w| ≤
             Cgrad * (H.closedPrefixAt t ht).flow.scalar v y *
               Real.sqrt ((H.closedPrefixAt t ht).flow.scalar v y) *
                 Real.sqrt (((H.closedPrefixAt t ht).flow.metric v).inner y w w)) →
@@ -844,7 +846,7 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
           C * metricScalarAt (H.stageMetric (H.activeStage t) v) y ^ 2) →
       (∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ epsTest → H.isParabolicallyRmControlledBall t x ρ' →
         ENNReal.ofReal κ * ENNReal.ofReal ρ' ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier (H.stageMetric (H.activeStage t) t)
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier (H.stageMetric (H.activeStage t) t)
             (riemannianBallOf (H.stageMetric (H.activeStage t) t) x ρ')) →
       let S := H.closedPrefixAt t ht;
       let G := S.restrictIncoming le_rfl S.lt le_rfl;
@@ -855,7 +857,7 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
       let K := riemannianClosedBallOf L.metric xL r;
       IsCompact K ∧
       range (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K) = interior K ∧
-      ∃ (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K))
         (hcs : (t : ℝ) - Δ ≤ t),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ H.activeStage t),
@@ -870,20 +872,20 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
           (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first (H.activeStage t) hle G K) ∧
         IsSolutionOn ({ metric := gflow } :
-          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)) (RealTimeInterval.closed ((t : ℝ) - Δ) t hcs) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed ((t : ℝ) - Δ) t hcs) ∧
         (∀ v ∈ Icc ((t : ℝ) - Δ) t, ∀ z : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K,
           normSq0S (gflow v) z 4 (metricRm04At (gflow v) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2) ∧
         let f : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K →
             (H.stageAt t).Carrier := fun z =>
           (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K z).val;
-        ∃ hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f,
+        ∃ hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f,
           Function.Injective f ∧ gflow t = localPullMetric (H.stageMetric (H.activeStage t) t) f hf ∧
           riemannianBallOf (H.stageMetric (H.activeStage t) t) x rtest ⊆ range f ∧
           H.isParabolicallyRmControlledBall t x rtest ∧
           let _ : SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K) :=
             incoming_footprint_sigmaCompact H first (H.activeStage t) hle G K;
-          let Sflow : SolutionFamily (I := ThreeModel)
+          let Sflow : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
               (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K) := { metric := gflow };
           let B := 4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0);
           ∃ p : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K,
@@ -892,12 +894,12 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
             IsOpen V ∧ f '' V = riemannianBallOf (H.stageMetric (H.activeStage t) t) x rpatch ∧
             0 < Real.exp (-27 * B * rpatch ^ 2) * κ ∧
             ENNReal.ofReal (Real.exp (-27 * B * rpatch ^ 2) * κ) * ENNReal.ofReal rpatch ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                 (H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)
                 (gflow ((t : ℝ) - rpatch ^ 2)) V ∧
             ∀ T Emax : ℝ, (t : ℝ) ≤ T → T - t + rpatch ^ 2 ≤ Emax → ∀ q' ∈ V,
               ∃ α : ℝ → H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K,
-                ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ α ∧
+                ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ α ∧
                 α (Real.sqrt (T - t)) = p ∧ α (Real.sqrt (T - t + rpatch ^ 2)) = q' ∧
                 MapsTo α (Icc (Real.sqrt (T - t)) (Real.sqrt (T - t + rpatch ^ 2)))
                   (riemannianClosedBallOf (gflow t) p rpatch) ∧
@@ -922,7 +924,7 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
   let F := H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K
   let f : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K → (H.stageAt t).Carrier :=
     fun z => (F z).val
-  let Sflow : SolutionFamily (I := ThreeModel)
+  let Sflow : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K) := { metric := gflow }
   let B := 4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)
   have hB : 0 ≤ B := by
@@ -938,7 +940,7 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
   have htestpatch : H.isParabolicallyRmControlledBall t x rpatch :=
     htest.mono_radius H hrpatch hrpt.le
   have hvolume : ENNReal.ofReal κ * ENNReal.ofReal rpatch ^ Module.finrank ℝ ThreeSpace ≤
-      riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier (H.stageMetric (H.activeStage t) t)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier (H.stageMetric (H.activeStage t) t)
         (riemannianBallOf (H.stageMetric (H.activeStage t) t) x rpatch) := by
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using hNC rpatch hrpatch hrpeps htestpatch
   obtain ⟨p,hp,hV,himage,hvol,hconnect⟩ := Perelman.exists_volume_and_connector_action_bound_of_terminal_map

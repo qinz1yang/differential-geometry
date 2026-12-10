@@ -54,16 +54,16 @@ import all Mathlib.Topology.Neighborhoods
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Manifold
-open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry DifferentialGeometry.Analysis.Calculus.MapConvergence
 open Bundle Set Metric Filter
 open scoped Manifold ContDiff Topology
 
@@ -87,7 +87,7 @@ theorem model_eq_theta (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           ((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q)).uncurryLeft) y =
-      Metric.Pullback.theta P' (y, (chartDisplacement (I := 𝓡 3) c F y,
+      DifferentialGeometry.Geometry.Coordinates.theta P' (y, (chartDisplacement (I := 𝓡 3) c F y,
         fderiv ℝ (chartDisplacement (I := 𝓡 3) c F) y)) := by
   have hF' : MDifferentiableAt (𝓡 3) (𝓡 3) F ((extChartAt (𝓡 3) c).symm y) :=
     (hF.contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
@@ -149,11 +149,11 @@ theorem hmodel (H : FiniteVolumeHyperbolicModel.{u}) :
     contDiffOn_pullback_metric_coefficients H.metric (interiorChart (𝓡 3) ∞ c).open_target
       (interiorChart (𝓡 3) ∞ c).contMDiffOn_invFun
   obtain ⟨r, P', hr, hrU, hP'c, hP'eq⟩ :=
-    Metric.Pullback.exists_cutoff hK (interiorChart (𝓡 3) ∞ c).open_target hKU hP
-  have hΘ := Metric.Pullback.theta_contDiff hP'c
+    DifferentialGeometry.Geometry.Coordinates.exists_cutoff hK (interiorChart (𝓡 3) ∞ c).open_target hKU hP
+  have hΘ := DifferentialGeometry.Geometry.Coordinates.theta_contDiff hP'c
   choose Cl hCl0 hCl using fun l =>
     DifferentialGeometry.Analysis.exists_iteratedFDeriv_comp_zero_le
-      (K := K) hK hΘ (Metric.Pullback.theta_eq_zero_at_identity P') l
+      (K := K) hK hΘ (DifferentialGeometry.Geometry.Coordinates.theta_eq_zero_at_identity P') l
   refine ⟨min (r / 2) (1 / 2), 2 * ∑ l ∈ Finset.range (k + 1), Cl l,
     lt_min (by positivity) (by norm_num),
     mul_nonneg (by norm_num) (Finset.sum_nonneg fun l _ => hCl0 l), ?_⟩
@@ -197,7 +197,7 @@ theorem hmodel (H : FiniteVolumeHyperbolicModel.{u}) :
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           (((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q) :
             TangentSpace (𝓡 3) q →L[ℝ] TangentSpace (𝓡 3) q →L[ℝ] ℝ)).uncurryLeft) =ᶠ[𝓝 x]
-      fun y => Metric.Pullback.theta P' (y, ζ y) := by
+      fun y => DifferentialGeometry.Geometry.Coordinates.theta P' (y, ζ y) := by
     filter_upwards [hV.mem_nhds hxV] with y hy
     have hycth : y ∈ cthickening r K :=
       mem_cthickening_of_dist_le y x r K hxK (mem_ball.1 hy.2).le

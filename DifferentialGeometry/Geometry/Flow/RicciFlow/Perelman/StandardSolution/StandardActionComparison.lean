@@ -15,12 +15,12 @@ open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow.Perelman
-private local instance (U : TopologicalSpace.Opens StandardActionComparison.E3) : SigmaCompactSpace U :=
+private local instance (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLowerComparison.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 theorem exists_uniform_standard_metric_scalar_upper_comparison
     (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
@@ -28,9 +28,9 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
       ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (G : SmoothRiemannianMetric (𝓡 3) U), ∀ t ∈ Icc 0 T, ∀ x : U,
         (∀ j : ℕ, j ≤ 2 → metricDerivNorm j G ((Q.val.metric t).restrictOpen U)
-          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ eta) →
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ eta) →
         metricScalarAt G x ≤ C ∧ ∀ v : TangentSpace (𝓡 3) x,
-          G.inner x v v ≤ L ^ 2 * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v := by
+          G.inner x v v ≤ L ^ 2 * (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v := by
   have hTl : ENNReal.ofReal T < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
     exact ENNReal.ofReal_lt_one.mpr hT1
@@ -52,7 +52,7 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
   have hjet : ∀ j : ℕ, j ≤ 2 → metricDerivNorm j G g g x ≤ 1 / 6 := by
     intro j hj
     have hsum : (∑ k ∈ Finset.range 3, metricDerivNorm k G g
-        (Geometry.Neck.StandardCap.metric.restrictOpen U) x) ≤ 3 * eta := by
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x) ≤ 3 * eta := by
       calc
         _ ≤ ∑ _k ∈ Finset.range 3, eta := Finset.sum_le_sum fun k hk =>
           hjets k (by have := Finset.mem_range.mp hk; omega)
@@ -62,13 +62,13 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
   have hric : ∀ v : TangentSpace (𝓡 3) x,
       |ricciTensor g x v v| ≤ (9 * K) * g.inner x v v := by
     intro v
-    have hh := ricci_quadratic_form_bound_of_solution_curvature_bound
+    have hh := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       Q.val.toSolutionOn x.val v (Real.sqrt_le_iff.mp (hRm Q t ht x.val)).2
     simpa only [g, DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen,
       SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply,
       PartialStandardSolution.toSolutionOn_metric, finrank_euclideanSpace, Fintype.card_fin,
       Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num, Real.sqrt_sq hK] using hh
-  have hdiff := Geometry.Curvature.metricScalar_difference_le_relative_two_jets g G x
+  have hdiff := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.metricScalar_difference_le_relative_two_jets g G x
     (by norm_num : (0 : ℝ) ≤ 1 / 6) (by norm_num : (1 / 6 : ℝ) ≤ 1)
     (by norm_num) hjet hric
   have hdiff' : |metricScalarAt G x - metricScalarAt g x| ≤ B / 6 := by
@@ -76,12 +76,12 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
       show (3 : ℝ) ^ 2 = 9 by norm_num, show (2 : ℝ) * (9 * K) = 18 * K by ring,
       mul_one_div] using hdiff
   have hsc : metricScalarAt g x ≤ 9 * K := by
-    rw [metricScalarAt_restrictOpen]
+    rw [RicciRestriction.metricScalarAt_restrictOpen]
     have hh := scalar_abs_le_rm (Q.val.metric t) x.val
     have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x.val) = 3 :=
       finrank_euclideanSpace_fin
     have hb : |metricScalarAt (Q.val.metric t) x.val| ≤
-        9 * Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (Q.val.metric t)
+        9 * Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (Q.val.metric t)
           x.val 4 (metricRm04 (Q.val.metric t) x.val)) := by
       simpa only [metricRm04_apply, hdim,
         Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
@@ -92,7 +92,7 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
   · intro v
     have hg := ((hmetric Q.val T hT le_rfl (hlife Q) (hRm Q)).1 t ht).2
       x.val (mem_univ _) v
-    have hg' : g.inner x v v ≤ Λ * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v := by
+    have hg' : g.inner x v v ≤ Λ * (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v := by
       simpa only [g, SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply] using hg.2
     have hb := (DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le
       g G x (hjet 0 (by norm_num)) v).2
@@ -100,12 +100,12 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
     calc
       G.inner x v v ≤ (1 + (1 / 6 : ℝ)) * g.inner x v v := hb
       _ ≤ (1 + (1 / 6 : ℝ)) *
-          (Λ * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v) :=
+          (Λ * (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v) :=
         mul_le_mul_of_nonneg_left hg' (by norm_num)
-      _ ≤ (2 * Λ) ^ 2 * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v := by
+      _ ≤ (2 * Λ) ^ 2 * (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v := by
         rw [← mul_assoc]
         exact mul_le_mul_of_nonneg_right hcoef
-          (metric_inner_self_nonneg (Geometry.Neck.StandardCap.metric.restrictOpen U) x v)
+          (metric_inner_self_nonneg (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x v)
 
 theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
@@ -115,13 +115,13 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 alpha (Icc 0 tau) →
         (∀ t ∈ Icc 0 tau, ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (g t) ((Q.val.metric t).restrictOpen U)
-            (Geometry.Neck.StandardCap.metric.restrictOpen U) (alpha t) ≤ eta) →
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (alpha t) ≤ eta) →
         (tau = theta ∨
-          ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric (alpha 0).val (alpha tau).val) →
+          ENNReal.ofReal r ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric (alpha 0).val (alpha tau).val) →
         ENNReal.ofReal Lambda <
           ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
             (metricScalarAt (g t) (alpha t) +
-              (g t).inner (alpha t) (lVelocity alpha t) (lVelocity alpha t)) := by
+              (g t).inner (alpha t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha t)) := by
   obtain ⟨theta,r,htheta,hr,hmodel⟩ :=
     exists_standard_unweighted_action_lower_bound (2 * Lambda) (by positivity)
   obtain ⟨eta,heta,hcompare⟩ :=
@@ -142,7 +142,7 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
   have hstrict : ENNReal.ofReal Lambda < (ENNReal.ofReal (1 / 2 : ℝ)) *
       ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
         (metricScalarAt ((Q.val.metric t).restrictOpen U) (alpha t) +
-          ((Q.val.metric t).restrictOpen U).inner (alpha t) (lVelocity alpha t) (lVelocity alpha t)) := by
+          ((Q.val.metric t).restrictOpen U).inner (alpha t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha t)) := by
     rw [← hhalf]
     exact ENNReal.mul_lt_mul_right (by norm_num : ENNReal.ofReal (1 / 2 : ℝ) ≠ 0)
       ENNReal.ofReal_ne_top hlarge
@@ -154,14 +154,14 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
     (alpha t) (hclose t ⟨ht.1.le,ht.2⟩)
   rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 2)]
   apply ENNReal.ofReal_le_ofReal
-  have hspeed := hmetric (lVelocity alpha t)
+  have hspeed := hmetric (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha t)
   linarith
 
 private theorem standard_endpoint_separation_of_ball_exit {r : ℝ} (hr : 0 ≤ r)
-    (x y : StandardActionComparison.E3)
-    (hstart : riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x ≤ ENNReal.ofReal r)
-    (hfar : ENNReal.ofReal (2 * r) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 y) :
-    ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric x y := by
+    (x y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLowerComparison.E3)
+    (hstart : riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x ≤ ENNReal.ofReal r)
+    (hfar : ENNReal.ofReal (2 * r) ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 y) :
+    ENNReal.ofReal r ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric x y := by
   have hx : ‖x‖ ≤ r := (ENNReal.ofReal_le_ofReal_iff hr).mp
     (by simpa only [Geometry.Neck.StandardCap.edist_zero] using hstart)
   have hy : 2 * r ≤ ‖y‖ := (ENNReal.ofReal_le_ofReal_iff (norm_nonneg y)).mp
@@ -177,14 +177,14 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation_of
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 alpha (Icc 0 tau) →
         (∀ t ∈ Icc 0 tau, ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (g t) ((Q.val.metric t).restrictOpen U)
-            (Geometry.Neck.StandardCap.metric.restrictOpen U) (alpha t) ≤ eta) →
-        riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (alpha 0).val ≤ ENNReal.ofReal r →
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (alpha t) ≤ eta) →
+        riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 (alpha 0).val ≤ ENNReal.ofReal r →
         (tau = theta ∨
-          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (alpha tau).val) →
+          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 (alpha tau).val) →
         ENNReal.ofReal Lambda <
           ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
             (metricScalarAt (g t) (alpha t) +
-              (g t).inner (alpha t) (lVelocity alpha t) (lVelocity alpha t)) := by
+              (g t).inner (alpha t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha t)) := by
   obtain ⟨theta, r, eta, htheta, hr, heta, hb⟩ :=
     exists_unweighted_action_lower_bound_of_standard_metric_approximation Lambda hLambda
   refine ⟨theta, r, eta, htheta, hr, heta, ?_⟩
@@ -208,14 +208,14 @@ theorem exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approxi
         ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 alpha (Icc b s) →
         (∀ t ∈ Icc 0 (q * (s - b)), ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (localPullMetric (scaleMetric q hq (g (b + t / q))) Ξ hΞ)
-            ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
+            ((Q.val.metric t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U)
             (alpha (b + t / q)) ≤ eta) →
         (q * (s - b) = theta ∨
-          ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric (alpha b).val (alpha s).val) →
+          ENNReal.ofReal r ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric (alpha b).val (alpha s).val) →
         ENNReal.ofReal Lambda < ∫⁻ t in Ioc b s, ENNReal.ofReal
           (metricScalarAt (g t) ((Ξ ∘ alpha) t) +
             (g t).inner ((Ξ ∘ alpha) t)
-              (lVelocity (Ξ ∘ alpha) t) (lVelocity (Ξ ∘ alpha) t)) := by
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (Ξ ∘ alpha) t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (Ξ ∘ alpha) t)) := by
   obtain ⟨theta,r,eta,htheta,hr,heta,hmodel⟩ :=
     exists_unweighted_action_lower_bound_of_standard_metric_approximation Lambda hLambda
   refine ⟨theta,r,eta,htheta,hr,heta,?_⟩
@@ -255,15 +255,15 @@ theorem exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approxi
         ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 alpha (Icc b s) →
         (∀ t ∈ Icc 0 (q * (s - b)), ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (localPullMetric (scaleMetric q hq (g (b + t / q))) Ξ hΞ)
-            ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
+            ((Q.val.metric t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U)
             (alpha (b + t / q)) ≤ eta) →
-        riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (alpha b).val ≤ ENNReal.ofReal r →
+        riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 (alpha b).val ≤ ENNReal.ofReal r →
         (q * (s - b) = theta ∨
-          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (alpha s).val) →
+          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 (alpha s).val) →
         ENNReal.ofReal Lambda < ∫⁻ t in Ioc b s, ENNReal.ofReal
           (metricScalarAt (g t) ((Ξ ∘ alpha) t) +
             (g t).inner ((Ξ ∘ alpha) t)
-              (lVelocity (Ξ ∘ alpha) t) (lVelocity (Ξ ∘ alpha) t)) := by
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (Ξ ∘ alpha) t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (Ξ ∘ alpha) t)) := by
   obtain ⟨theta, r, eta, htheta, hr, heta, hb⟩ :=
     exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approximation Lambda hLambda
   refine ⟨theta, r, eta, htheta, hr, heta, ?_⟩
@@ -277,13 +277,13 @@ private theorem exists_uniform_standard_scaled_pullback_scalar_nonneg
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
         [IsManifold (𝓡 3) ∞ N] [T2Space N],
-      ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens StandardActionComparison.E3)
+      ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLowerComparison.E3)
         (g : SmoothRiemannianMetric (𝓡 3) N) (Ξ : U → N)
         (hΞ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Ξ) (q : ℝ) (hq : 0 < q),
       ∀ z ∈ Icc 0 T, ∀ x : U,
         (∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (localPullMetric (scaleMetric q hq g) Ξ hΞ)
-            ((Q.val.metric z).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ eta) →
+            ((Q.val.metric z).restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ eta) →
         0 ≤ metricScalarAt g (Ξ x) := by
   obtain ⟨eta, heta, hcompare⟩ :=
     exists_uniform_standard_metric_scalar_lower_comparison T hT hT1
@@ -292,7 +292,7 @@ private theorem exists_uniform_standard_scaled_pullback_scalar_nonneg
   intro N _ _ _ _ Q U g Ξ hΞ q hq z hz x hjets
   have hsc := (hcompare Q U (localPullMetric (scaleMetric q hq g) Ξ hΞ) z hz x hjets).2
   have hstd : 0 ≤ metricScalarAt ((Q.val.metric z).restrictOpen U) x := by
-    rw [metricScalarAt_restrictOpen]
+    rw [RicciRestriction.metricScalarAt_restrictOpen]
     exact (div_nonneg hc.le (sub_nonneg.mpr (hz.2.trans hT1.le))).trans
       (hstandard Q x.val z ⟨hz.1, hz.2.trans_lt hT1⟩)
   have hscaled := (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) hstd).trans hsc
@@ -304,7 +304,7 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
     ∃ theta r eta : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧ 0 < eta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
         [IsManifold (𝓡 3) ∞ N] [T2Space N],
-      ∀ (S : SolutionFamily (I := 𝓡 3) (M := N))
+      ∀ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := N))
         (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (Ξ : U → N) (hΞ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Ξ)
         (alpha : ℝ → U) (T b s q : ℝ) (hq : 0 < q),
@@ -315,10 +315,10 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
           (Real.sqrt (T - s)) (Real.sqrt (T - b)) →
         (∀ t ∈ Icc 0 (q * (s - b)), ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (localPullMetric (scaleMetric q hq (S.metric (b + t / q))) Ξ hΞ)
-            ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
+            ((Q.val.metric t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U)
             (alpha (Real.sqrt (T - (b + t / q)))) ≤ eta) →
         (q * (s - b) = theta ∨
-          ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric
+          ENNReal.ofReal r ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric
             (alpha (Real.sqrt (T - b))).val (alpha (Real.sqrt (T - s))).val) →
         Real.sqrt (T - s) * Lambda <
           lRegularizedAction S T (Ξ ∘ alpha)
@@ -357,7 +357,7 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
       abel
     have hjets : ∀ j : ℕ, j ≤ 2 →
         metricDerivNorm j (localPullMetric (scaleMetric q hq (S.metric t)) Ξ hΞ)
-          ((Q.val.metric z).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
+          ((Q.val.metric z).restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U)
           (alpha (Real.sqrt (T - t))) ≤ eta₂ := by
       intro j hj
       have hh := (hclose z hzage j hj).trans (min_le_right _ _)
@@ -383,7 +383,7 @@ theorem exists_uniform_disjointness_of_standard_metric_approximation_of_curvatur
         (t : ℝ), t ∈ Icc 0 T →
       (∀ x : U, ∀ j : ℕ, j ≤ 2 →
         metricDerivNorm j (localPullMetric (scaleMetric q hq g) Φ hΦ)
-          ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ eta) →
+          ((Q.val.metric t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ eta) →
       ∀ (K : Set M) (C : ℝ), 9 * Real.sqrt C < c * q →
       (∀ x ∈ K, normSq0S g x 4 (metricRm04At g x) ≤ C) →
       Disjoint (range Φ) K := by
@@ -395,7 +395,7 @@ theorem exists_uniform_disjointness_of_standard_metric_approximation_of_curvatur
   apply Set.disjoint_left.mpr
   rintro _ ⟨x, rfl⟩ hx
   have hstd : c ≤ metricScalarAt ((Q.val.metric t).restrictOpen U) x := by
-    rw [metricScalarAt_restrictOpen]
+    rw [RicciRestriction.metricScalarAt_restrictOpen]
     apply (le_div_self hc.le (sub_pos.mpr (ht.2.trans_lt hT1)) (sub_le_self 1 ht.1)).trans
     exact hstandard Q x.val t ⟨ht.1, ht.2.trans_lt hT1⟩
   have hsc := (hcompare Q U (localPullMetric (scaleMetric q hq g) Φ hΦ) t ht x (hclose x)).2

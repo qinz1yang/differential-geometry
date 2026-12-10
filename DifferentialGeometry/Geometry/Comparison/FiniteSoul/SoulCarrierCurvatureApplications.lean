@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
@@ -36,11 +36,11 @@ theorem finiteSoul_transportedCarrier_sectional_nonneg {r : ℕ∞}
     (e : TotalSpace F V ≃ₘ^((r - 2 : ℕ∞) : ℕ∞ω)⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), I⟯ M)
     (m' : ℕ∞ω) (hmn : m' ≤ (r : ℕ∞ω) + 1) (hmr : m' + 1 ≤ ((r - 2 : ℕ∞) : ℕ∞ω)) (hm : 2 ≤ m')
     (y : TransportedCarrier e.toHomeomorph) (v w : TangentSpace (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) y) :
-    0 ≤ (TransportedCarrier.metric e g hmn hmr).sectionalCurvature y v w :=
-  TransportedCarrier.metric_sectionalCurvature_nonneg_cross e g hmn hmr
+    0 ≤ (DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr).sectionalCurvature y v w :=
+  FiniteSoul.metric_sectionalCurvature_nonneg_cross e g hmn hmr
     (three_le_sub_two_of_five_le hr) hm (hm.trans hmn) hsec y v w
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 
 noncomputable section
@@ -48,7 +48,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
@@ -86,10 +86,10 @@ theorem finiteSoul_transportedCarrier {r : ℕ∞}
     ∀ (m' : ℕ∞ω) (hmn : m' ≤ (r : ℕ∞ω) + 1) (hmr : m' + 1 ≤ ((r - 2 : ℕ∞) : ℕ∞ω)), 2 ≤ m' →
       ∀ (y : TransportedCarrier e.toHomeomorph)
         (v w : TangentSpace (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) y),
-        0 ≤ (TransportedCarrier.metric e g hmn hmr).sectionalCurvature y v w :=
+        0 ≤ (DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr).sectionalCurvature y v w :=
   ⟨exists_smooth_carrierLift (e.mdifferentiable (sub_two_ne_zero_of_five_le hr)) X hδ prof hprof
       hprof0 hXS hXray,
     fun m' hmn hmr hm y v w =>
       finiteSoul_transportedCarrier_sectional_nonneg g hr hsec e m' hmn hmr hm y v w⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

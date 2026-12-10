@@ -11,14 +11,12 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.B
 public section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
@@ -26,13 +24,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,9 +39,9 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ)
     (Gf : SmoothCcTensor g₀ (2 + 1) (2 + 0)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
-      |tensorL2Inner (I := I) (M := M) g₀ 0 2
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf
             (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun| ≤
       C * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
         (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
@@ -71,7 +65,7 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
     let SJ1 : ℝ := ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖
     let SJ2 : ℝ := ∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖
     set GT : SmoothCcTensor g₀ 0 (2 + 0) :=
-      operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)
     have hsym := oneMinusConnLapSmoothIter_l2Inner_sym_split (I := I) (M := M) g₀ 0 2 a b u₀ GT
     rw [hab] at hsym
@@ -122,30 +116,30 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
 
 theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
-      |tensorL2Inner (I := I) (M := M) g₀ 0 2
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
-            (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+              (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
               (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
             (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun| ≤
       C * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
         (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
   exact term_g0Term_operatorField_abs_le_jetProduct (I := I) (M := M) g₀ n
-    (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-      (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+    (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+      (DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2)
       (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
 
 omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : ℕ)
     (hr : r ≤ a) (X Y : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (oneMinusConnLapSmoothIter (I := I) g 0 σ a X).toFun Y.toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X).toFun
         (oneMinusConnLapSmoothIter (I := I) g 0 σ r Y).toFun := by
   let L : SmoothCcTensor g 0 σ →ₗ[ℝ] SmoothCcTensor g 0 σ :=
@@ -153,8 +147,8 @@ theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : 
   have hL : ∀ T : SmoothCcTensor g 0 σ,
       L T = oneMinusConnLapSmooth (I := I) g 0 σ T := by
     intro T
-    change T - rawTensorConnLapSmooth (I := I) g 0 σ T =
-      T - rawTensorConnLapSmooth (I := I) g 0 σ T
+    change T - DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 σ T =
+      T - DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 σ T
     rfl
   have hiter : ∀ n (T : SmoothCcTensor g 0 σ),
       (L ^ n) T = oneMinusConnLapSmoothIter (I := I) g 0 σ n T := by
@@ -169,9 +163,9 @@ theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : 
   have hLsa : ∀ X Y : SmoothCcTensor g 0 σ, inner ℝ (L X) Y = inner ℝ X (L Y) := by
     intro X Y
     rw [hL X, hL Y]
-    change tensorL2Inner (I := I) (M := M) g 0 σ
+    change Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
         (oneMinusConnLapSmooth (I := I) g 0 σ X).toFun Y.toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ X.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ X.toFun
         (oneMinusConnLapSmooth (I := I) g 0 σ Y).toFun
     exact oneMinusConnLapSmooth_l2Inner_selfAdjoint (I := I) (M := M) g 0 σ X Y
   have h :=
@@ -183,23 +177,23 @@ theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem termAsm_l2Inner_zero_left (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ (0 : SmoothCcTensor g 0 σ).toFun Z.toFun = 0 := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (0 : SmoothCcTensor g 0 σ).toFun Z.toFun = 0 := by
   rw [SmoothCcTensor.toFun_zero]
-  exact tensorL2Inner_zero_left (I := I) (M := M) g 0 σ Z.toFun
+  exact Integration.L2.Pairing.tensorL2Inner_zero_left (I := I) (M := M) g 0 σ Z.toFun
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem termAsm_l2Inner_zero_right (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (0 : SmoothCcTensor g 0 σ).toFun = 0 := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (0 : SmoothCcTensor g 0 σ).toFun = 0 := by
   rw [SmoothCcTensor.toFun_zero]
-  exact tensorL2Inner_zero_right (I := I) (M := M) g 0 σ Z.toFun
+  exact Integration.L2.Pairing.tensorL2Inner_zero_right (I := I) (M := M) g 0 σ Z.toFun
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem termAsm_l2Inner_add_left (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (A B Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ (A + B).toFun Z.toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ A.toFun Z.toFun +
-        tensorL2Inner (I := I) (M := M) g 0 σ B.toFun Z.toFun := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (A + B).toFun Z.toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ A.toFun Z.toFun +
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ B.toFun Z.toFun := by
   have hAB : A + B = A - (0 - B) := by abel
   rw [hAB, SmoothCcTensor.toFun_sub,
     tensorL2Inner_sub_left_smoothCc (I := I) (M := M) g 0 σ A (0 - B) Z,
@@ -211,9 +205,9 @@ theorem termAsm_l2Inner_add_left (g : SmoothRiemannianMetric I M) (σ : ℕ)
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem termAsm_l2Inner_add_right (g : SmoothRiemannianMetric I M) (σ : ℕ)
     (Z A B : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (A + B).toFun =
-      tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun A.toFun +
-        tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun B.toFun := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun (A + B).toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun A.toFun +
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ Z.toFun B.toFun := by
   have hAB : A + B = A - (0 - B) := by abel
   rw [hAB, SmoothCcTensor.toFun_sub,
     tensorL2Inner_sub_right_smoothCc (I := I) (M := M) g 0 σ Z A (0 - B),
@@ -225,8 +219,8 @@ theorem termAsm_l2Inner_add_right (g : SmoothRiemannianMetric I M) (σ : ℕ)
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem termAsm_l2Inner_sum_left (g : SmoothRiemannianMetric I M) (σ c : ℕ)
     (f : ℕ → SmoothCcTensor g 0 σ) (Z : SmoothCcTensor g 0 σ) :
-    tensorL2Inner (I := I) (M := M) g 0 σ (∑ i ∈ Finset.range c, f i).toFun Z.toFun =
-      ∑ i ∈ Finset.range c, tensorL2Inner (I := I) (M := M) g 0 σ (f i).toFun Z.toFun := by
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (∑ i ∈ Finset.range c, f i).toFun Z.toFun =
+      ∑ i ∈ Finset.range c, Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ (f i).toFun Z.toFun := by
   induction c with
   | zero =>
     rw [Finset.range_zero, Finset.sum_empty, Finset.sum_empty]
@@ -285,7 +279,7 @@ theorem termAsm_operatorFieldApplication_jet_window (g₀ : SmoothRiemannianMetr
     (Φ : SmoothCcTensor g₀ (2 + base) c) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 c p
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + base) c Φ
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) c Φ
             (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖ ≤
         cc p * ∑ j ∈ Finset.range (p + base + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
   obtain ⟨Cf, hCf_nn, hCf⟩ := termJet_iteratedCovGrad_operatorFieldApplication_le (I := I) (M := M) g₀ (2 + base) c Φ
@@ -299,10 +293,10 @@ theorem termAsm_operatorFieldApplication_jet_window (g₀ : SmoothRiemannianMetr
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem exists_homTensorRSFieldApply_iteratedCovGrad_shiftedJetWindow_bound (g₀ : SmoothRiemannianMetric I M)
     (base c : ℕ)
-    (Q : HomTensorRSField (E := E) (M := M) 0 (2 + base) c I) :
+    (Q : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (2 + base) c I) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 c p
-          (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) c Q
+          (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) c Q
             (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖ ≤
         cc p * ∑ j ∈ Finset.range (p + base + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
   obtain ⟨cq, hcq_nn, hcq⟩ :=
@@ -316,12 +310,12 @@ theorem exists_homTensorRSFieldApply_iteratedCovGrad_shiftedJetWindow_bound (g�
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem exists_operatorFieldApplication_homTensorRSFieldApply_iteratedCovGrad_jetWindow_bound (g₀ : SmoothRiemannianMetric I M)
-    (base b2 c2 : ℕ) (Q : HomTensorRSField (E := E) (M := M) 0 (2 + base) b2 I)
+    (base b2 c2 : ℕ) (Q : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (2 + base) b2 I)
     (Φ : SmoothCcTensor g₀ b2 c2) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 c2 p
-          (operatorFieldApply (I := I) (M := M) g₀ b2 c2 Φ
-            (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ b2 c2 Φ
+            (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
               (iteratedCovGrad (I := I) g₀ 0 2 base u₀)))‖ ≤
         cc p * ∑ j ∈ Finset.range (p + base + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
   obtain ⟨Cf, hCf_nn, hCf⟩ := termJet_iteratedCovGrad_operatorFieldApplication_le (I := I) (M := M) g₀ b2 c2 Φ
@@ -330,13 +324,13 @@ theorem exists_operatorFieldApplication_homTensorRSFieldApply_iteratedCovGrad_je
   refine ⟨fun p => Cf p * ∑ e ∈ Finset.range (p + 1), cq e,
     fun p => mul_nonneg (hCf_nn p) (Finset.sum_nonneg fun e _ => hcq_nn e),
     fun u₀ p => ?_⟩
-  refine le_trans (hCf p (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
+  refine le_trans (hCf p (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
     (iteratedCovGrad (I := I) g₀ 0 2 base u₀))) ?_
   rw [mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ (hCf_nn p)
   have hwin := termAsm_sum_window_le (p + 1) base cq
     (fun e => ‖iteratedCovGrad (I := I) g₀ 0 b2 e
-      (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
+      (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + base) b2 Q
         (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖)
     (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)
     hcq_nn (fun _ => norm_nonneg _) (fun e _ => hcq u₀ e)
@@ -349,7 +343,7 @@ theorem termAsm_covGrad_operatorFieldApplication_jet_window (g₀ : SmoothRieman
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 0 ((2 + base) + 1) p
           (covGrad (I := I) (M := M) g₀ 0 (2 + base)
-            (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
               (iteratedCovGrad (I := I) g₀ 0 2 base u₀)))‖ ≤
         cc p * ∑ j ∈ Finset.range (p + base + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
   obtain ⟨Cf, hCf_nn, hCf⟩ :=
@@ -357,13 +351,13 @@ theorem termAsm_covGrad_operatorFieldApplication_jet_window (g₀ : SmoothRieman
   refine ⟨fun p => Cf (1 + p), fun p => hCf_nn (1 + p), fun u₀ p => ?_⟩
   have hnc : ‖iteratedCovGrad (I := I) g₀ 0 ((2 + base) + 1) p
       (covGrad (I := I) (M := M) g₀ 0 (2 + base)
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
           (iteratedCovGrad (I := I) g₀ 0 2 base u₀)))‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + base) (1 + p)
-        (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
           (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖ :=
     iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (2 + base) 1 p
-      (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
         (iteratedCovGrad (I := I) g₀ 0 2 base u₀))
   rw [hnc]
   refine le_trans (hCf (1 + p) (iteratedCovGrad (I := I) g₀ 0 2 base u₀)) ?_
@@ -392,7 +386,7 @@ theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric I M)
         cX p * ∑ j ∈ Finset.range (p + dX + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) →
       (∀ p, ‖iteratedCovGrad (I := I) g₀ 0 σ p Y‖ ≤
         cY p * ∑ j ∈ Finset.range (p + dY + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) →
-      |tensorL2Inner (I := I) (M := M) g₀ 0 σ
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 σ
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 σ a X).toFun Y.toFun| ≤
         C * ((∑ j ∈ Finset.range (NA + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
           (∑ j ∈ Finset.range (NB + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
@@ -459,7 +453,7 @@ theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric I M)
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
-    (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
+    (F : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (hF : ∀ (x : M) (T : TensorRSSpace 0 (t + 2) I x) (D : Tensor0SSpace 0 I x)
       (a b : TangentSpace I x) (w : Fin t → TangentSpace I x),
       Tensor0SSpace.toModel
@@ -471,17 +465,17 @@ private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric 
           (Fin.cons b (Fin.cons a w)))
     (U : SmoothCcTensor g 0 (t + 2)) :
     oneMinusConnLapSmooth (I := I) g 0 (t + 2)
-        (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) =
-      homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) =
+      DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F
         (oneMinusConnLapSmooth (I := I) g 0 (t + 2) U) := by
   unfold oneMinusConnLapSmooth
   rw [homTensorRSFieldApply_swap_rawConnLap_comm (I := I) (M := M) g t F hF U,
     homTensorRSFieldApply_sub_right (I := I) (M := M) g t F U
-      (rawTensorConnLapSmooth (I := I) g 0 (t + 2) U)]
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (t + 2) U)]
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem termSwap_iterL_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
-    (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
+    (F : DifferentialGeometry.Geometry.Operator.TensorHom.HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (hF : ∀ (x : M) (T : TensorRSSpace 0 (t + 2) I x) (D : Tensor0SSpace 0 I x)
       (a b : TangentSpace I x) (w : Fin t → TangentSpace I x),
       Tensor0SSpace.toModel
@@ -493,8 +487,8 @@ theorem termSwap_iterL_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
           (Fin.cons b (Fin.cons a w)))
     (k : ℕ) (U : SmoothCcTensor g 0 (t + 2)) :
     oneMinusConnLapSmoothIter (I := I) g 0 (t + 2) k
-        (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) =
-      homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F
+        (DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) =
+      DifferentialGeometry.Geometry.Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F
         (oneMinusConnLapSmoothIter (I := I) g 0 (t + 2) k U) := by
   induction k with
   | zero => simp only [oneMinusConnLapSmoothIter_zero]

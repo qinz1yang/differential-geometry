@@ -6,21 +6,21 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivativ
 
 public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Connection
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Elliptic DifferentialGeometry.Analysis.Sobolev
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -39,28 +39,28 @@ theorem grid_prod_int_le
     (i : ℕ) (hi1 : 1 ≤ i)
     {Λ : ℝ} (hΛ_nn : 0 ≤ Λ)
     (hΛsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r s x (P.toSection x) ≤ Λ ^ 2)
-    (hNi : ‖iteratedCovGrad (I := I) g₀ r s i P‖ ≤ R)
+    (hNi : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i P‖ ≤ R)
     {C : ℝ} (hC_nn : 0 ≤ C)
     (hGNP : ∀ j : ℕ, 0 < j → j < i →
       (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ r (s + j) x
-              ((iteratedCovGrad (I := I) g₀ r s j P).toSection x)) ^ ((i : ℝ) / (j : ℝ))
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j P).toSection x)) ^ ((i : ℝ) / (j : ℝ))
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((j : ℝ) / (i : ℝ)) ≤
         C * Λ ^ (2 * (1 - (j : ℝ) / (i : ℝ))) * R ^ (2 * (j : ℝ) / (i : ℝ)))
     (n : ℕ) (hn_le : n ≤ i) (e : Fin n → ℕ) (he : ∑ m, e m = i) :
     MeasureTheory.Integrable
         (fun x => ∏ m : Fin n,
           riemannianFiberNormSq (I := I) (M := M) g₀ r (s + e m) x
-            ((iteratedCovGrad (I := I) g₀ r s (e m) P).toSection x))
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (e m) P).toSection x))
         (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
       (∫ x, ∏ m : Fin n,
             riemannianFiberNormSq (I := I) (M := M) g₀ r (s + e m) x
-              ((iteratedCovGrad (I := I) g₀ r s (e m) P).toSection x)
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (e m) P).toSection x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
         (i : ℝ) * (max Λ (max C 1)) ^ (7 * i) * R ^ 2 := by
   classical
   let F : ℕ → M → ℝ := fun j x =>
     riemannianFiberNormSq (I := I) (M := M) g₀ r (s + j) x
-      ((iteratedCovGrad (I := I) g₀ r s j P).toSection x)
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j P).toSection x)
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
   let : MeasurableSpace M := borel M
@@ -77,20 +77,20 @@ theorem grid_prod_int_le
     fun j x => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ r (s + j) x _
   have hcont : ∀ j : ℕ, Continuous (fun x => F j x) := by
     intro j
-    have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M)
-      (iteratedCovGrad (I := I) g₀ r s j P)
+    have hc := Integration.L2.SmoothSections.SmoothCcTensor.continuous_inner_self (I := I) (M := M)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j P)
     refine hc.congr (fun x => ?_)
     dsimp only [F]
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ r (s + j) x
-        ((iteratedCovGrad (I := I) g₀ r s j P).toSection x),
-      ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M)
-        (iteratedCovGrad (I := I) g₀ r s j P) x]
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j P).toSection x),
+      ← Integration.L2.SmoothSections.SmoothCcTensor.toFun_apply (I := I) (M := M)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j P) x]
   have hint : ∀ j : ℕ, MeasureTheory.Integrable
       (fun x => F j x) μ := by
     intro j
     rw [hμ]
     exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ r (s + j)
-      (iteratedCovGrad (I := I) g₀ r s j P)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j P)
   have hint_rpow : ∀ (j : ℕ) (p : ℝ), 0 ≤ p → MeasureTheory.Integrable
       (fun x => (F j x) ^ p) μ := by
     intro j p hp
@@ -168,12 +168,12 @@ theorem grid_prod_int_le
         _ = Λ ^ (2 * Zset.card) * F i x := mul_comm _ _
     have hintFi : (∫ x, F i x ∂μ) ≤ R ^ 2 := by
       have heq : (∫ x, F i x ∂μ) =
-          ‖iteratedCovGrad (I := I) g₀ r s i P‖ ^ 2 := by
-        rw [SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g₀ r s i P), hμ]
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i P‖ ^ 2 := by
+        rw [SmoothCcTensor.norm_def (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i P), hμ]
         exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i)
-          ((iteratedCovGrad (I := I) g₀ r s i P).toSection)).symm
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i P).toSection)).symm
       rw [heq]
-      exact pow_le_pow_left₀ (norm_nonneg (iteratedCovGrad (I := I) g₀ r s i P)) hNi 2
+      exact pow_le_pow_left₀ (norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i P)) hNi 2
     have hΛZ_nn : 0 ≤ Λ ^ (2 * Zset.card) := pow_nonneg hΛ_nn _
     calc (∫ x, ∏ m : Fin n, F (e m) x ∂μ)
         ≤ ∫ x, Λ ^ (2 * Zset.card) * F i x ∂μ :=
@@ -393,6 +393,6 @@ theorem grid_prod_int_le
             _ = Mbar ^ (7 * i) * R ^ 2 := by rw [← mul_assoc, e3]
             _ ≤ (i : ℝ) * Mbar ^ (7 * i) * R ^ 2 := e5
 
-end Connection
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product

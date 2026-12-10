@@ -15,7 +15,7 @@ open scoped Manifold ContDiff
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def comparisonLeftSide {V : CompactCarrier.{v}} (D : TorusPresentation V)
     (k : Fin D.pairing.count) : D.OwnedSide (D.leftPiece k) := ⟨.inl k, rfl⟩
@@ -25,7 +25,7 @@ def comparisonRightSide {V : CompactCarrier.{v}} (D : TorusPresentation V)
 
 theorem exists_twoSolidComparison_of_linearCorrection
     {Q : ConnectedClosedOrientedManifold.{u} 3} {V : CompactCarrier.{v}}
-    (T : TorusPresentation (NoCuts.carrier Q)) (D : TorusPresentation V)
+    (T : TorusPresentation (Geometrization.carrier Q)) (D : TorusPresentation V)
     (hc : T.components.count = 2) (hcD : D.components.count = 2)
     (hcS : D.pairing.count = 1) (P : ∀ i, SolidTorusPiece T i)
     (j : Fin T.pairing.count) (k : Fin D.pairing.count)
@@ -142,4 +142,4 @@ theorem exists_twoSolidComparison_of_linearCorrection
     rfl
   exact ⟨T.fillingComparisonDiffeomorphOfCollarGerms D H e A δ hδ hδ1 hl hr⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -12,10 +12,10 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -39,24 +39,24 @@ theorem hasDerivAt_binomial_inner_covFstIter
     HasDerivAt
       (fun s : Real => ∑ i ∈ Finset.range (n + 1),
         (n.choose i : Real) * g.inner (f s t)
-          (covFstIter (I := I) g f i V s t)
-          (covFstIter (I := I) g f (n - i) V s t))
+          (Variation.Covariant.covFstIter (I := I) g f i V s t)
+          (Variation.Covariant.covFstIter (I := I) g f (n - i) V s t))
       (∑ i ∈ Finset.range (n + 2),
         ((n + 1).choose i : Real) * g.inner (f r t)
-          (covFstIter (I := I) g f i V r t)
-          (covFstIter (I := I) g f (n + 1 - i) V r t)) r := by
+          (Variation.Covariant.covFstIter (I := I) g f i V r t)
+          (Variation.Covariant.covFstIter (I := I) g f (n + 1 - i) V r t)) r := by
   classical
   let q : Nat -> Real := fun i =>
     g.inner (f r t)
-      (covFstIter (I := I) g f i V r t)
-      (covFstIter (I := I) g f (n + 1 - i) V r t)
+      (Variation.Covariant.covFstIter (I := I) g f i V r t)
+      (Variation.Covariant.covFstIter (I := I) g f (n + 1 - i) V r t)
   have hterms : ∀ i ∈ Finset.range (n + 1),
       HasDerivAt
         (fun s : Real =>
           (n.choose i : Real) *
             g.inner (f s t)
-              (covFstIter (I := I) g f i V s t)
-              (covFstIter (I := I) g f (n - i) V s t))
+              (Variation.Covariant.covFstIter (I := I) g f i V s t)
+              (Variation.Covariant.covFstIter (I := I) g f (n - i) V s t))
         ((n.choose i : Real) * (q (i + 1) + q i)) r := by
     intro i hi
     have hi_le : i ≤ n := by
@@ -65,19 +65,19 @@ theorem hasDerivAt_binomial_inner_covFstIter
     have hsub_succ : n + 1 - (i + 1) = n - i := by omega
     have hsub : n + 1 - i = (n - i) + 1 := by omega
     have hinner :=
-      innerJet_deriv (I := I) g f V V hV hV i (n - i) r t
+      Variation.Covariant.innerJet_deriv (I := I) g f V V hV hV i (n - i) r t
     simpa only [q, Nat.succ_eq_add_one, hsub_succ, hsub] using
       hinner.const_mul (n.choose i : Real)
   have hfun :
       (∑ i ∈ Finset.range (n + 1), fun s : Real =>
         (n.choose i : Real) *
           g.inner (f s t)
-            (covFstIter (I := I) g f i V s t)
-            (covFstIter (I := I) g f (n - i) V s t)) =
+            (Variation.Covariant.covFstIter (I := I) g f i V s t)
+            (Variation.Covariant.covFstIter (I := I) g f (n - i) V s t)) =
         (fun s : Real => ∑ i ∈ Finset.range (n + 1),
           (n.choose i : Real) * g.inner (f s t)
-            (covFstIter (I := I) g f i V s t)
-            (covFstIter (I := I) g f (n - i) V s t)) := by
+            (Variation.Covariant.covFstIter (I := I) g f i V s t)
+            (Variation.Covariant.covFstIter (I := I) g f (n - i) V s t)) := by
     funext s
     simp only [Finset.sum_apply]
   have hsumRaw := HasDerivAt.sum hterms
@@ -86,8 +86,8 @@ theorem hasDerivAt_binomial_inner_covFstIter
       HasDerivAt
         (fun s : Real => ∑ i ∈ Finset.range (n + 1),
           (n.choose i : Real) * g.inner (f s t)
-            (covFstIter (I := I) g f i V s t)
-            (covFstIter (I := I) g f (n - i) V s t))
+            (Variation.Covariant.covFstIter (I := I) g f i V s t)
+            (Variation.Covariant.covFstIter (I := I) g f (n - i) V s t))
         ((∑ i ∈ Finset.range (n + 1),
             (n.choose i : Real) * q (i + 1)) +
           ∑ i ∈ Finset.range (n + 1), (n.choose i : Real) * q i) r := by
@@ -95,9 +95,9 @@ theorem hasDerivAt_binomial_inner_covFstIter
   rw [DifferentialGeometry.Geometry.Connection.pascal_sum n q] at hsum
   simpa only [q] using hsum
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end

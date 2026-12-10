@@ -13,7 +13,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
@@ -22,12 +21,12 @@ namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 namespace Chain
 
@@ -65,8 +64,8 @@ theorem legacyΨ_apply (Φ' : BoundaryInteriorSlots S)
 theorem Ψ_ofSupply (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ)
     (st : Fin 3) :
     (Chain.ofSupply S Φ C).Ψ st = C.Ψ st := by
-  rw [newΨ_apply S.boundaryCollar (BoundaryCompletion.ofSupply S.completion)
-    (BoundaryScale.ofSupply S) (BoundaryCharts.ofSupply S) (Slots.ofSupply S Φ)
+  rw [newΨ_apply S.boundaryCollar (OfSupply.BoundaryCompletion.ofSupply S.completion)
+    (OfSupply.BoundaryScale.ofSupply S) (OfSupply.BoundaryCharts.ofSupply S) (Slots.ofSupply S Φ)
     (Chain.ofSupply S Φ C)]
   rw [Chain.slot_ofSupply, StageSlot.map_ofSupply, Slots.adjust_ofSupply, legacyΨ_apply Φ C]
 
@@ -99,17 +98,17 @@ theorem nativeStageMap_ofSupply
 theorem heightCoord_ofSupply
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
       θ W g δn n B oM)
-    (z : BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+    (z : BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
       (Fin S.boundaryCollar.cusp.count)) :
-    heightCoord (BoundaryCompletion.ofSupply S.completion) (BoundaryScale.ofSupply S)
-      (BoundaryCharts.ofSupply S) S.boundaryCollar z = S.heightCoord z :=
+    heightCoord (OfSupply.BoundaryCompletion.ofSupply S.completion) (OfSupply.BoundaryScale.ofSupply S)
+      (OfSupply.BoundaryCharts.ofSupply S) S.boundaryCollar z = S.heightCoord z :=
   rfl
 
 theorem scale_ofSupply (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ) :
     (Chain.ofSupply S Φ C).scale = C.scale := by
   funext p
-  simp only [Chain.scale, E_ofSupply, BoundarySupplyCore.scaleMarker_ofSupply]
+  simp only [Chain.scale, E_ofSupply, BoundaryStage.scaleMarker_ofSupply]
   rfl
 
 theorem height_ofSupply (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ) :
@@ -138,12 +137,12 @@ theorem edgePairRank_ofSupply
   exact congrArg (fun f => Module.finrank ℝ (LinearMap.range
     ((mvfderiv W.model f p :
         TangentSpace W.model p →L[ℝ]
-          BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-            (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+          BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+            (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
             (Fin S.boundaryCollar.cusp.count) × ℝ) :
         TangentSpace W.model p →ₗ[ℝ]
-          BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-            (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+          BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+            (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
             (Fin S.boundaryCollar.cusp.count) × ℝ))) hpair
 
 theorem stageRank_ofSupply
@@ -154,18 +153,18 @@ theorem stageRank_ofSupply
   exact congrArg (fun f => Module.finrank ℝ (LinearMap.range
     ((mvfderiv W.model f p :
         TangentSpace W.model p →L[ℝ]
-          BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-            (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+          BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+            (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
             (Fin S.boundaryCollar.cusp.count)) :
       TangentSpace W.model p →ₗ[ℝ]
-        BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-          (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+        BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+          (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
           (Fin S.boundaryCollar.cusp.count)))) (Chain.stageMap_ofSupply C st)
 
 theorem zeroMarker_ofSupply
     (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ)
-    (k : ZeroIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
+    (k : ZeroIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
     (Chain.ofSupply S Φ C).zeroMarker k = C.zeroMarker k := by
   funext p
   simp only [Chain.zeroMarker, E_ofSupply]
@@ -173,8 +172,8 @@ theorem zeroMarker_ofSupply
 
 theorem zeroCoord_ofSupply
     (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ)
-    (k : ZeroIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
+    (k : ZeroIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
     (Chain.ofSupply S Φ C).zeroCoord k = C.zeroCoord k := by
   funext p
   simp only [Chain.zeroCoord, E_ofSupply]
@@ -202,8 +201,8 @@ theorem cuspCores_ofSupply
 
 theorem actualZeroDomain_ofSupply
     (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ)
-    (k : ZeroIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
+    (k : ZeroIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
     (Chain.ofSupply S Φ C).actualZeroDomain k = C.actualZeroDomain k := by
   ext p
   unfold Chain.actualZeroDomain Collapse.BoundaryStageChain.actualZeroDomain
@@ -212,8 +211,8 @@ theorem actualZeroDomain_ofSupply
 
 theorem actualZeroFace_ofSupply
     (C : Collapse.BoundaryStageChain (S := S) D Kj Ξ Sg eg c cw bcut bder κ)
-    (k : ZeroIdx (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) :
+    (k : ZeroIdx (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) :
     (Chain.ofSupply S Φ C).actualZeroFace k = C.actualZeroFace k := by
   ext p
   unfold Chain.actualZeroFace Collapse.BoundaryStageChain.actualZeroFace
@@ -409,8 +408,8 @@ theorem edgeParent_ofSupply : (ofSupply Bs).edgeParent = Bs.edgeParent :=
   rfl
 
 theorem fibre_ofSupply (st : Fin 3)
-    (y : BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+    (y : BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
       (Fin S.boundaryCollar.cusp.count)) :
     (ofSupply Bs).fibre st y = Bs.fibre st y := by
   rw [Bases.fibre, Chain.stageMap_ofSupply]
@@ -668,8 +667,8 @@ theorem edge_ofSupply : (ofSupply dec).edge = RelativeEdgeRestriction.ofSupply d
   rfl
 
 theorem fibre_ofSupply (st : Fin 3)
-    (y : BoundaryAmbient (BoundaryIntTag (M := BoundaryCompletion.ofSupply S.completion)
-      (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S))
+    (y : BoundaryAmbient (BoundaryIntTag (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+      (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S))
       (Fin S.boundaryCollar.cusp.count)) :
     (ofSupply dec).bases.fibre st y = dec.bases.fibre st y :=
   Bases.fibre_ofSupply dec.bases st y
@@ -734,8 +733,8 @@ theorem boundaryCuspCoreSpec_ofSupply
       (chainBoundaryU C.E) (chainBoundaryV C.E) S.zeroBall) :
     BoundaryCollar.BoundaryCuspCoreSpec S.boundaryCollar.toBoundaryCollar
       (chainBoundaryU (Chain.ofSupply S Φ C).E) (chainBoundaryV (Chain.ofSupply S Φ C).E)
-      (Chain.zeroBall (M := BoundaryCompletion.ofSupply S.completion)
-        (Bscale := BoundaryScale.ofSupply S) (F := BoundaryCharts.ofSupply S)) := by
+      (Chain.zeroBall (M := OfSupply.BoundaryCompletion.ofSupply S.completion)
+        (Bscale := OfSupply.BoundaryScale.ofSupply S) (F := OfSupply.BoundaryCharts.ofSupply S)) := by
   rw [Chain.E_ofSupply]
   exact
     { h with

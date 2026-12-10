@@ -42,11 +42,13 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 
+open DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+
 @[expose] public section
 
 noncomputable section
 open Set Submodule Module TopologicalSpace Manifold DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -144,11 +146,11 @@ theorem roundCylinderDiffeomorph_mfderiv (e : E ≃ₗᵢ[ℝ] E) (a : ℝ)
 
 theorem pullback_roundCylinderMetric_roundCylinderDiffeomorph
     (e : E ≃ₗᵢ[ℝ] E) (a : ℝ) :
-    Diffeomorph.pullbackMetric (roundCylinderMetric (E := E) (n := n))
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (roundCylinderMetric (E := E) (n := n))
       (roundCylinderDiffeomorph (n := n) e a) = roundCylinderMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   calc
     _ = 2 * inner ℝ
         (dIncl (roundCylinderDiffeomorph (n := n) e a x).1
@@ -180,20 +182,20 @@ theorem metricDerivNorm_pullback_roundCylinderDiffeomorph
     (gk gInf : SmoothRiemannianMetric ((𝓡 n).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ))
     (j : ℕ) (x : Metric.sphere (0 : E) 1 × ℝ) :
     metricDerivNorm j
-      (Diffeomorph.pullbackMetric gk (roundCylinderDiffeomorph (n := n) e a))
-      (Diffeomorph.pullbackMetric gInf (roundCylinderDiffeomorph (n := n) e a))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gk (roundCylinderDiffeomorph (n := n) e a))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gInf (roundCylinderDiffeomorph (n := n) e a))
       roundCylinderMetric x =
     metricDerivNorm j gk gInf roundCylinderMetric (roundCylinderDiffeomorph (n := n) e a x) := by
   simpa only [pullback_roundCylinderMetric_roundCylinderDiffeomorph] using
-    metricDerivNorm_pullback gk gInf roundCylinderMetric (roundCylinderDiffeomorph (n := n) e a) j x
+    Convergence.CovariantDerivative.metricDerivNorm_pullback gk gInf roundCylinderMetric (roundCylinderDiffeomorph (n := n) e a) j x
 
 theorem metricDerivENormSupOn_pullback_roundCylinderDiffeomorph
     (e : E ≃ₗᵢ[ℝ] E) (a : ℝ)
     (gk gInf : SmoothRiemannianMetric ((𝓡 n).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ))
     (K : Set (Metric.sphere (0 : E) 1 × ℝ)) (p : ℕ) :
     metricDerivENormSupOn K p
-      (Diffeomorph.pullbackMetric gk (roundCylinderDiffeomorph (n := n) e a))
-      (Diffeomorph.pullbackMetric gInf (roundCylinderDiffeomorph (n := n) e a))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gk (roundCylinderDiffeomorph (n := n) e a))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gInf (roundCylinderDiffeomorph (n := n) e a))
       roundCylinderMetric =
     metricDerivENormSupOn (roundCylinderDiffeomorph (n := n) e a '' K) p
       gk gInf roundCylinderMetric := by
@@ -216,7 +218,7 @@ def roundCylinderImage (e : E ≃ₗᵢ[ℝ] E) (a : ℝ)
 def roundCylinderRestrict (e : E ≃ₗᵢ[ℝ] E) (a : ℝ)
     (U : Opens (Metric.sphere (0 : E) 1 × ℝ)) :
     U ≃ₘ⟮(𝓡 n).prod 𝓘(ℝ), (𝓡 n).prod 𝓘(ℝ)⟯ roundCylinderImage (n := n) e a U :=
-  PartialDiffeomorph.toOpensDiffeo (U := U)
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo (U := U)
     { toPartialEquiv := (roundCylinderDiffeomorph (n := n) e a).toHomeomorph.toPartialEquiv
       open_source := isOpen_univ
       open_target := isOpen_univ
@@ -242,14 +244,14 @@ theorem roundCylinderRestrict_mfderiv (e : E ≃ₗᵢ[ℝ] E) (a : ℝ)
     mfderiv ((𝓡 n).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ))
       (roundCylinderRestrict (n := n) e a U) x v =
       (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) x.val.1 v.1, v.2) :=
-  (PartialDiffeomorph.mfderiv_toOpensDiffeo
+  (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
     (roundCylinderDiffeomorph (n := n) e a).toPartialDiffeomorph
     (fun _ _ => mem_univ _) x v).trans
       (roundCylinderDiffeomorph_mfderiv e a (x : Metric.sphere (0 : E) 1 × ℝ) v)
 
 theorem pullback_roundCylinderMetric_roundCylinderRestrict
     (e : E ≃ₗᵢ[ℝ] E) (a : ℝ) (U : Opens (Metric.sphere (0 : E) 1 × ℝ)) :
-    Diffeomorph.pullbackMetric
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       ((roundCylinderMetric (E := E) (n := n)).restrictOpen (roundCylinderImage (n := n) e a U))
       (roundCylinderRestrict (n := n) e a U) =
       (roundCylinderMetric (E := E) (n := n)).restrictOpen U := by
@@ -259,9 +261,9 @@ theorem pullback_roundCylinderMetric_roundCylinderRestrict
     (fun k : SmoothRiemannianMetric ((𝓡 n).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ) =>
       k.inner (x : Metric.sphere (0 : E) 1 × ℝ) v w)
     (pullback_roundCylinderMetric_roundCylinderDiffeomorph (n := n) e a)
-  have hambient := (Diffeomorph.pullbackMetric_inner roundCylinderMetric
+  have hambient := (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner roundCylinderMetric
     (roundCylinderDiffeomorph (n := n) e a) (x : Metric.sphere (0 : E) 1 × ℝ) v w).symm.trans hglobal
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   change (roundCylinderMetric (E := E) (n := n)).inner
     (roundCylinderDiffeomorph (n := n) e a (x : Metric.sphere (0 : E) 1 × ℝ))
     (mfderiv ((𝓡 n).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) (roundCylinderRestrict (n := n) e a U) x v)
@@ -271,14 +273,14 @@ theorem pullback_roundCylinderMetric_roundCylinderRestrict
       (roundCylinderRestrict (n := n) e a U) x v =
       mfderiv ((𝓡 n).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ))
         (roundCylinderDiffeomorph (n := n) e a) (x : Metric.sphere (0 : E) 1 × ℝ) v :=
-    PartialDiffeomorph.mfderiv_toOpensDiffeo
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       (roundCylinderDiffeomorph (n := n) e a).toPartialDiffeomorph
       (fun _ _ => mem_univ _) x v
   have hdw : mfderiv ((𝓡 n).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ))
       (roundCylinderRestrict (n := n) e a U) x w =
       mfderiv ((𝓡 n).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ))
         (roundCylinderDiffeomorph (n := n) e a) (x : Metric.sphere (0 : E) 1 × ℝ) w :=
-    PartialDiffeomorph.mfderiv_toOpensDiffeo
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       (roundCylinderDiffeomorph (n := n) e a).toPartialDiffeomorph
       (fun _ _ => mem_univ _) x w
   rw [hdv, hdw]
@@ -289,14 +291,14 @@ theorem metricDerivNorm_pullback_roundCylinderRestrict
     (gk gInf : SmoothRiemannianMetric ((𝓡 n).prod 𝓘(ℝ)) (roundCylinderImage (n := n) e a U))
     (j : ℕ) (x : U) :
     metricDerivNorm j
-      (Diffeomorph.pullbackMetric gk (roundCylinderRestrict (n := n) e a U))
-      (Diffeomorph.pullbackMetric gInf (roundCylinderRestrict (n := n) e a U))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gk (roundCylinderRestrict (n := n) e a U))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gInf (roundCylinderRestrict (n := n) e a U))
       ((roundCylinderMetric (E := E) (n := n)).restrictOpen U) x =
     metricDerivNorm j gk gInf
       ((roundCylinderMetric (E := E) (n := n)).restrictOpen (roundCylinderImage (n := n) e a U))
       (roundCylinderRestrict (n := n) e a U x) := by
   simpa only [pullback_roundCylinderMetric_roundCylinderRestrict] using
-    metricDerivNorm_pullback gk gInf
+    Convergence.CovariantDerivative.metricDerivNorm_pullback gk gInf
       ((roundCylinderMetric (E := E) (n := n)).restrictOpen (roundCylinderImage (n := n) e a U))
       (roundCylinderRestrict (n := n) e a U) j x
 
@@ -305,8 +307,8 @@ theorem metricDerivENormSupOn_pullback_roundCylinderRestrict
     (gk gInf : SmoothRiemannianMetric ((𝓡 n).prod 𝓘(ℝ)) (roundCylinderImage (n := n) e a U))
     (K : Set U) (p : ℕ) :
     metricDerivENormSupOn K p
-      (Diffeomorph.pullbackMetric gk (roundCylinderRestrict (n := n) e a U))
-      (Diffeomorph.pullbackMetric gInf (roundCylinderRestrict (n := n) e a U))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gk (roundCylinderRestrict (n := n) e a U))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gInf (roundCylinderRestrict (n := n) e a U))
       ((roundCylinderMetric (E := E) (n := n)).restrictOpen U) =
     metricDerivENormSupOn (roundCylinderRestrict (n := n) e a U '' K) p gk gInf
       ((roundCylinderMetric (E := E) (n := n)).restrictOpen (roundCylinderImage (n := n) e a U)) := by

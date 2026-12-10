@@ -20,7 +20,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.MayerVietoris
 
 section CokerIso
 
@@ -357,4 +357,4 @@ lemma homologyπ_homologyCokerIso_hom (n : ℕ) :
       SSet.homologyMap (excisionPairMap A B).right R n ≫ (pairSup A B).homologyπ R n := by
   rw [← homologyMap_excisionPairMap, homologyMap_right_homologyπ]
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.MayerVietoris

@@ -172,7 +172,7 @@ theorem leviCivita_tangentConstAt (x : Hyperboloid E) (v w : TangentSpace 𝓘(�
     NormedSpace.fromTangentSpace (𝕜 := ℝ) x.space
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) spaceDiffeomorph x
         (Geometry.Connection.leviCivitaConnection riemannianMetric
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x w)) x v)) =
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x w)) x v)) =
       -(riemannianMetric.inner x v w) • x.space := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
   have hv : spaceVectorField (e v) x = v := e.symm_apply_apply v
@@ -200,7 +200,7 @@ private theorem chartESectionRepr_spaceVectorField (x : Hyperboloid E) (w : E) :
 
 open Geometry.Connection in
 theorem chartChristoffelContraction_eq (x : Hyperboloid E) (v w : E) :
-    Geometry.Riemannian.Geodesic.chartChristoffelContraction
+    DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
       (I := 𝓘(ℝ, E)) riemannianMetric x v w x.space =
       -(riemannianMetric.inner x (spaceVectorField v x) (spaceVectorField w x)) • x.space := by
   let _ : T2Space (Hyperboloid E) := (spaceHomeomorph (E := E)).isEmbedding.t2Space

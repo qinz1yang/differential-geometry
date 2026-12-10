@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -96,6 +96,6 @@ theorem MapCInfConvergenceOnCompacts.exists_compact_eventually_subset_image
     (fun A hA hAI => hf A hA (hAI.trans hIU)) hK hKL
   exact ⟨L, hL, hKL, hLU, hcap.mono fun _ hn => hn.trans (image_mono interior_subset)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end

@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def RegEvent {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ} (E : MetricCutCapEvent P Q s₀ s₁)
+def RegEvent {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {s₀ s₁ : ℝ} (E : EventData.MetricCutCapEvent P Q s₀ s₁)
     (p : P.Carrier) (q : Q.Carrier) (r : ℝ) : Prop :=
   ∃ p' : E.incoming.terminalRegularOpen, p'.val = p ∧
     riemannianBallOf E.outputMetric q r ⊆ interior (range E.oldOutput) ∧
@@ -34,7 +34,7 @@ def RegEvent {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ} (E : MetricCutCapE
         ∃ z ∈ riemannianBallOf E.terminal.metric p' ρ, E.RegularCrossing z.val y)) ∧
     (∀ ρ : ℝ, 0 ≤ ρ → ρ < r → IsCompact (riemannianClosedBallOf E.terminal.metric p' ρ))
 
-def Reg (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.horizon} (hau : a ≤ u)
+def Reg (N : EventData.ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.horizon} (hau : a ≤ u)
     {x : (N.stageAt u).Carrier}
     (X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x)
     (r : ℝ) : Prop :=
@@ -51,7 +51,7 @@ def Reg (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.horizon} (hau : a ≤ u
       (X.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))
       (X.point i.succ (hf.trans i.castSucc_lt_succ.le) hl) r
 
-theorem reg_top (N : ObservedHistory.{u}) (u : Icc (0 : ℝ) N.horizon)
+theorem reg_top (N : EventData.ObservedHistory.{u}) (u : Icc (0 : ℝ) N.horizon)
     (x : (N.stageAt u).Carrier) {r : ℝ}
     (hsec0 : ∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage u) u) x r,
       SectionalBoundedBelowAt (N.stageMetric (N.activeStage u) u) q (-(r ^ 2)⁻¹)) :

@@ -21,7 +21,7 @@ open scoped Manifold Topology ContDiff
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Topology.Morse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -435,7 +435,7 @@ private theorem sum_regularized_gradient_flux_at_criticalPoints_eq_zero
         simpa only [Pi.zero_apply] using hy)
     exact hxNotSupport hxs
   have hBIntegrable : Integrable B μ := by
-    exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    exact DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hBContinuous (HasCompactSupport.of_compactSpace B)
   have hremTendsto : Tendsto remainderIntegral (𝓝[>] 0) (𝓝 0) := by
     simpa only [remainderIntegral, μ] using
@@ -471,7 +471,7 @@ private theorem sum_regularized_gradient_flux_at_criticalPoints_eq_zero
       (ε * (normGradSqFun (I := I) g f x + ε)⁻¹ ^ 2) • B x
     have hAIntegrable : ∀ p ∈ (Finset.univ : Finset ↥C), Integrable (A p) μ := by
       intro p _
-      apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      apply DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g
       · exact (((continuous_const.mul
           (continuous_const.sub
@@ -483,7 +483,7 @@ private theorem sum_regularized_gradient_flux_at_criticalPoints_eq_zero
     have hDContinuous : Continuous D := by
       exact (continuous_const.mul hdenContinuous).smul hBContinuous
     have hDIntegrable : Integrable D μ := by
-      exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      exact DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g hDContinuous (HasCompactSupport.of_compactSpace D)
     have hdecomp :
         (∑ p : ↥C, localIntegral p ε) + ∫ x, D x ∂μ =

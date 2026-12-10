@@ -15,12 +15,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 def deepenTruncationOf {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
     {b : ℝ} (hb : 2 ≤ b) : HyperbolicTruncation H :=
-  deepenTruncation T (isClosed_range_cuspMap T) hb
+  Truncation.deepenTruncation T (Truncation.isClosed_range_cuspMap T) hb
 
 open DifferentialGeometry.RicciFlow.LongTime in
-def deepExteriorOf {P : OrientedThreeStage.{u}} {g : P.Metric}
+def deepExteriorOf {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) : PersistentCuspExterior cores :=
-  deepExterior E (fun i q => isClosed_range_cuspMap (E.truncation i) q) hb
+  deepExterior E (fun i q => Truncation.isClosed_range_cuspMap (E.truncation i) q) hb
 
 end DifferentialGeometry.RicciFlow.LongTime

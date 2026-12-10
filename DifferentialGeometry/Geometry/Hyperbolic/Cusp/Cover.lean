@@ -16,8 +16,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Covering
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Bundle
 
@@ -28,8 +28,8 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
 variable {H : FiniteVolumeHyperbolicModel}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_native_cover_square_of_curvature_identity
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
     (hsec : ∀ (x : H.Carrier) (X Y : TangentSpace (𝓡 3) x),

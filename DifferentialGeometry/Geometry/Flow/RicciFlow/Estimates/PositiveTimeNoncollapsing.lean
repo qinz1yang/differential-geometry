@@ -11,7 +11,7 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -32,10 +32,10 @@ variable {g₀ : SmoothRiemannianMetric I M} {τ : ℝ} (P : FlowTo (I := I) (M 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M] in
 private theorem flowTo_rmNormSq_scaled (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (P.S.metric t) x 4
         (metricRm04 (P.S.metric t) x)) ≤ B) :
     ∀ u ∈ Icc 0 T, ∀ y : M,
-      (Real.sqrt B)⁻¹ ^ 4 * Perelman.FlowMetricBall.rmNormSq P.S u y ≤ 1 := by
+      (Real.sqrt B)⁻¹ ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq P.S u y ≤ 1 := by
   intro u hu y
   have h := (Real.sqrt_le_iff.mp (hcurv u hu y)).2
   have hB2 : (0 : ℝ) < B ^ 2 := by positivity
@@ -47,17 +47,17 @@ private theorem flowTo_rmNormSq_scaled (hB : 0 < B)
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] in
 theorem inner_le_exp_mul_inner_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (P.S.metric t) x 4
         (metricRm04 (P.S.metric t) x)) ≤ B)
     {s₁ s₂ : ℝ} (hs₁ : s₁ ∈ Icc 0 T) (hs₂ : s₂ ∈ Icc 0 T) (y : M) (v : TangentSpace I y) :
     (P.S.metric s₁).inner y v v ≤
       Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * B * |s₁ - s₂|)) *
         (P.S.metric s₂).inner y v v := by
   have hρ : 0 < (Real.sqrt B)⁻¹ := inv_pos.mpr (Real.sqrt_pos.mpr hB)
-  have h := Perelman.inner_le_exp_mul_inner_of_rmNormSq_le (I := I) P.isSolution hρ
-    (show Icc 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).carrier from
+  have h := Noncollapsing.inner_le_exp_mul_inner_of_rmNormSq_le (I := I) P.isSolution hρ
+    (show Icc 0 T ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 τ P.time_pos).carrier from
       Set.Icc_subset_Ico_right hTτ)
-    (show Ioo 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).regular from
+    (show Ioo 0 T ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 τ P.time_pos).regular from
       Set.Ioo_subset_Ioo_right hTτ.le)
     (fun u hu => flowTo_rmNormSq_scaled P hB hcurv u hu y) hs₁ hs₂ v
   have hρ2 : (Module.finrank ℝ E : ℝ) ^ 2 / (Real.sqrt B)⁻¹ ^ 2 =
@@ -69,7 +69,7 @@ theorem inner_le_exp_mul_inner_of_flowTo (hTτ : T < τ) (hB : 0 < B)
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] in
 theorem riemannianEDistOf_le_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (P.S.metric t) x 4
         (metricRm04 (P.S.metric t) x)) ≤ B)
     {d : ℝ} (hdiam : ∀ x y : M, riemannianEDistOf g₀ x y ≤ ENNReal.ofReal d)
     {t : ℝ} (ht : t ∈ Icc 0 T) (x y : M) :
@@ -101,7 +101,7 @@ theorem riemannianEDistOf_le_of_flowTo (hTτ : T < τ) (hB : 0 < B)
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem ofReal_le_volume_univ_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (P.S.metric t) x 4
         (metricRm04 (P.S.metric t) x)) ≤ B)
     {v : ℝ} (hvol : ENNReal.ofReal v ≤ riemannianVolumeMeasure I M g₀ Set.univ)
     {t : ℝ} (ht : t ∈ Icc 0 T) :
@@ -109,10 +109,10 @@ theorem ofReal_le_volume_univ_of_flowTo (hTτ : T < τ) (hB : 0 < B)
       riemannianVolumeMeasure I M (P.S.metric t) Set.univ := by
   have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, ht.1.trans ht.2⟩
   have hρ : 0 < (Real.sqrt B)⁻¹ := inv_pos.mpr (Real.sqrt_pos.mpr hB)
-  have hdist := Perelman.riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le (I := I) P.isSolution
-    hρ (show Icc 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).carrier from
+  have hdist := Noncollapsing.riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le (I := I) P.isSolution
+    hρ (show Icc 0 T ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 τ P.time_pos).carrier from
       Set.Icc_subset_Ico_right hTτ)
-    (show Ioo 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).regular from
+    (show Ioo 0 T ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 τ P.time_pos).regular from
       Set.Ioo_subset_Ioo_right hTτ.le) MeasurableSet.univ
     (fun u hu y _ => flowTo_rmNormSq_scaled P hB hcurv u hu y) (subset_refl Set.univ) h0 ht
   have hρ2 : (Module.finrank ℝ E : ℝ) ^ 3 / (Real.sqrt B)⁻¹ ^ 2 * |0 - t| =

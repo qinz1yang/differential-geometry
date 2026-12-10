@@ -43,10 +43,10 @@ private theorem boundary_apply_eq_sum_faceCofaces_aux
     (n : ℕ) (c : Finset E → k)
     (t : {t : Finset E // t ∈ K.faces ∧ t.card = n + 1}) :
     let _ := r
-    SimplicialComplex.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex n
+    PiecewiseLinear.orderedNormalizedBoundary (k := k) K.toPreAbstractSimplicialComplex n
         (fun s => c s.1) t =
       ∑ s ∈ faceCofaces K t.1 (n + 2),
-        c s * (simplexBoundaryCoefficient r s t.1 : k) := by
+        c s * (Homology.simplexBoundaryCoefficient r s t.1 : k) := by
   dsimp
   let _ := r
   classical
@@ -55,33 +55,33 @@ private theorem boundary_apply_eq_sum_faceCofaces_aux
       (fun s => (⟨s.1, s.2.1⟩ : K.faces))
       (fun _ _ h => Subtype.ext (congrArg (fun x : K.faces => x.1) h))
   let _ : Fintype {s : Finset E // s ∈ K.faces ∧ s.card = n + 2} := Fintype.ofFinite _
-  rw [SimplicialComplex.orderedNormalizedBoundary_apply, finsum_eq_sum_of_fintype]
+  rw [PiecewiseLinear.orderedNormalizedBoundary_apply, finsum_eq_sum_of_fintype]
   let e := faceSubtypeEquivFacesOfCardAux K.toPreAbstractSimplicialComplex (n + 2)
   calc
     (∑ s : {s : Finset E // s ∈ K.faces ∧ s.card = n + 2},
-        c s.1 * (simplexBoundaryCoefficient r s.1 t.1 : k)) =
+        c s.1 * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k)) =
       ∑ s : {s : Finset E // s ∈ SimplicialComplex.facesOfCard
           K.toPreAbstractSimplicialComplex (n + 2)},
-        c s.1 * (simplexBoundaryCoefficient r s.1 t.1 : k) := by
+        c s.1 * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) := by
       exact e.sum_comp
         (fun s : {s : Finset E // s ∈ SimplicialComplex.facesOfCard
           K.toPreAbstractSimplicialComplex (n + 2)} =>
-          c s.1 * (simplexBoundaryCoefficient r s.1 t.1 : k))
+          c s.1 * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k))
     _ = ∑ s ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 2),
-        c s * (simplexBoundaryCoefficient r s t.1 : k) := by
+        c s * (Homology.simplexBoundaryCoefficient r s t.1 : k) := by
       exact Finset.sum_coe_sort
         (SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 2))
-        (fun s : Finset E => c s * (simplexBoundaryCoefficient r s t.1 : k))
+        (fun s : Finset E => c s * (Homology.simplexBoundaryCoefficient r s t.1 : k))
     _ = ∑ s ∈ faceCofaces K t.1 (n + 2),
-        c s * (simplexBoundaryCoefficient r s t.1 : k) := by
+        c s * (Homology.simplexBoundaryCoefficient r s t.1 : k) := by
       symm
       apply Finset.sum_subset
       · intro s hs
         exact (SimplicialComplex.mem_facesOfCard K.toPreAbstractSimplicialComplex).mpr
           ⟨((mem_faceCofaces K).mp hs).1, ((mem_faceCofaces K).mp hs).2.1⟩
       · intro s hs hst
-        suffices simplexBoundaryCoefficient r s t.1 = 0 by rw [this, Int.cast_zero, mul_zero]
-        rw [simplexBoundaryCoefficient]
+        suffices Homology.simplexBoundaryCoefficient r s t.1 = 0 by rw [this, Int.cast_zero, mul_zero]
+        rw [Homology.simplexBoundaryCoefficient]
         apply Finset.sum_eq_zero
         intro v hv
         rw [ite_eq_right]
@@ -103,9 +103,9 @@ private theorem boundary_apply_eq_singleton_aux
     (s : {s : Finset E // s ∈ K.faces ∧ s.card = 4})
     (hcofaces : faceCofaces K t.1 4 = {s.1}) :
     let _ := r
-    SimplicialComplex.orderedNormalizedBoundary (k := k)
+    PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 c t =
-      c s * (simplexBoundaryCoefficient r s.1 t.1 : k) := by
+      c s * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) := by
   dsimp
   let _ := r
   classical
@@ -118,20 +118,20 @@ private theorem boundary_apply_eq_singleton_aux
   dsimp only at hsum
   have hcs : c' s.1 = c s := by
     simp [c', s.2.1, s.2.2]
-  change (SimplicialComplex.orderedNormalizedBoundary (k := k)
+  change (PiecewiseLinear.orderedNormalizedBoundary (k := k)
       K.toPreAbstractSimplicialComplex 2 (fun s : {s : Finset E // s ∈ K.faces ∧ s.card = 4} =>
         c' s.1) t) =
-    c s * (simplexBoundaryCoefficient r s.1 t.1 : k)
+    c s * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k)
   calc
-    SimplicialComplex.orderedNormalizedBoundary (k := k)
+    PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 (fun s : {s : Finset E // s ∈ K.faces ∧ s.card = 4} =>
           c' s.1) t =
         ∑ x ∈ faceCofaces K t.1 4,
-          c' x * (simplexBoundaryCoefficient r x t.1 : k) := hsum
-    _ = c' s.1 * (simplexBoundaryCoefficient r s.1 t.1 : k) := by
+          c' x * (Homology.simplexBoundaryCoefficient r x t.1 : k) := hsum
+    _ = c' s.1 * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) := by
       rw [hcofaces, Finset.sum_singleton]
-    _ = c s * (simplexBoundaryCoefficient r s.1 t.1 : k) := by
-      exact congrArg (fun z : k => z * (simplexBoundaryCoefficient r s.1 t.1 : k)) hcs
+    _ = c s * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) := by
+      exact congrArg (fun z : k => z * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k)) hcs
 
 private theorem boundary_apply_eq_pair_aux
     {E k : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Field k]
@@ -142,10 +142,10 @@ private theorem boundary_apply_eq_pair_aux
     (hsu : s.1 ≠ u.1)
     (hcofaces : faceCofaces K t.1 4 = {s.1, u.1}) :
     let _ := r
-    SimplicialComplex.orderedNormalizedBoundary (k := k)
+    PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 c t =
-      c s * (simplexBoundaryCoefficient r s.1 t.1 : k) +
-        c u * (simplexBoundaryCoefficient r u.1 t.1 : k) := by
+      c s * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) +
+        c u * (Homology.simplexBoundaryCoefficient r u.1 t.1 : k) := by
   dsimp
   let _ := r
   classical
@@ -160,29 +160,29 @@ private theorem boundary_apply_eq_pair_aux
     simp [c', s.2.1, s.2.2]
   have hcu : c' u.1 = c u := by
     simp [c', u.2.1, u.2.2]
-  change (SimplicialComplex.orderedNormalizedBoundary (k := k)
+  change (PiecewiseLinear.orderedNormalizedBoundary (k := k)
       K.toPreAbstractSimplicialComplex 2 (fun s : {s : Finset E // s ∈ K.faces ∧ s.card = 4} =>
         c' s.1) t) =
-    c s * (simplexBoundaryCoefficient r s.1 t.1 : k) +
-      c u * (simplexBoundaryCoefficient r u.1 t.1 : k)
+    c s * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) +
+      c u * (Homology.simplexBoundaryCoefficient r u.1 t.1 : k)
   calc
-    SimplicialComplex.orderedNormalizedBoundary (k := k)
+    PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 (fun s : {s : Finset E // s ∈ K.faces ∧ s.card = 4} =>
           c' s.1) t =
         ∑ x ∈ faceCofaces K t.1 4,
-          c' x * (simplexBoundaryCoefficient r x t.1 : k) := hsum
-    _ = c' s.1 * (simplexBoundaryCoefficient r s.1 t.1 : k) +
-          c' u.1 * (simplexBoundaryCoefficient r u.1 t.1 : k) := by
+          c' x * (Homology.simplexBoundaryCoefficient r x t.1 : k) := hsum
+    _ = c' s.1 * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) +
+          c' u.1 * (Homology.simplexBoundaryCoefficient r u.1 t.1 : k) := by
       rw [hcofaces, Finset.sum_pair hsu]
-    _ = c s * (simplexBoundaryCoefficient r s.1 t.1 : k) +
-          c u * (simplexBoundaryCoefficient r u.1 t.1 : k) := by
-      exact congrArg₂ (fun x y : k => x * (simplexBoundaryCoefficient r s.1 t.1 : k) +
-        y * (simplexBoundaryCoefficient r u.1 t.1 : k)) hcs hcu
+    _ = c s * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) +
+          c u * (Homology.simplexBoundaryCoefficient r u.1 t.1 : k) := by
+      exact congrArg₂ (fun x y : k => x * (Homology.simplexBoundaryCoefficient r s.1 t.1 : k) +
+        y * (Homology.simplexBoundaryCoefficient r u.1 t.1 : k)) hcs hcu
 
 private theorem coefficient_ne_zero
     {E k : Type} [Field k]
     (r : LinearOrder E) {s t : Finset E} (hts : t ⊆ s) (hcard : t.card + 1 = s.card) :
-    (simplexBoundaryCoefficient r s t : k) ≠ 0 := by
+    (Homology.simplexBoundaryCoefficient r s t : k) ≠ 0 := by
   rcases simplexBoundaryCoefficient_eq_one_or_neg_one r hts hcard with h | h
   · rw [h]
     norm_num
@@ -195,7 +195,7 @@ private theorem topCoeff_eq_zero_of_adj
     (hK : IsCombinatorialManifoldWithBoundary 3 K)
     (c : {s : Finset E // s ∈ K.faces ∧ s.card = 4} → k)
     (hzero : let _ := r
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 c = 0)
     {a b : {s : Finset E // s ∈ K.faces ∧ s.card = 4}}
     (hadj : (dualGraph 3 K).Adj a b) (ha : c a = 0) :
@@ -225,7 +225,7 @@ private theorem topCoeff_eq_zero_of_adj
     rw [htwo, Finset.card_pair hab]
   have h0 := congrFun hzero f3
   rw [boundary_apply_eq_pair_aux r K c f3 a b hab hpair] at h0
-  have hb : c b * (simplexBoundaryCoefficient r b.1 f : k) = 0 := by
+  have hb : c b * (Homology.simplexBoundaryCoefficient r b.1 f : k) = 0 := by
     simpa [ha] using h0
   exact (mul_eq_zero.mp hb).resolve_right
     (coefficient_ne_zero r hfb (by omega))
@@ -236,7 +236,7 @@ private theorem topCoeff_eq_zero_of_reachable
     (hK : IsCombinatorialManifoldWithBoundary 3 K)
     (c : {s : Finset E // s ∈ K.faces ∧ s.card = 4} → k)
     (hzero : let _ := r
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 c = 0)
     {a b : {s : Finset E // s ∈ K.faces ∧ s.card = 4}}
     (hreach : (dualGraph 3 K).Reachable a b) (ha : c a = 0) :
@@ -286,7 +286,7 @@ private theorem topChain_eq_zero_of_boundary_eq_zero
     (hcofaces : faceCofaces K t 4 = {s₀})
     (c : {s : Finset E // s ∈ K.faces ∧ s.card = 4} → k)
     (hzero : let _ := r
-      SimplicialComplex.orderedNormalizedBoundary (k := k)
+      PiecewiseLinear.orderedNormalizedBoundary (k := k)
         K.toPreAbstractSimplicialComplex 2 c = 0) :
     c = 0 := by
   classical
@@ -297,7 +297,7 @@ private theorem topChain_eq_zero_of_boundary_eq_zero
   let s : {s : Finset E // s ∈ K.faces ∧ s.card = 4} := ⟨s₀, hs₀K, hs₀card⟩
   let t3 : {t : Finset E // t ∈ K.faces ∧ t.card = 3} := ⟨t, htK, htcard⟩
   let _ := r
-  have hval : c s * (simplexBoundaryCoefficient r s.1 t : k) = 0 := by
+  have hval : c s * (Homology.simplexBoundaryCoefficient r s.1 t : k) = 0 := by
     have h0 := congrFun hzero t3
     rw [boundary_apply_eq_singleton_aux r K c t3 s hcofaces] at h0
     simpa using h0
@@ -316,7 +316,7 @@ private theorem orderedNormalizedBoundary_two_injective
     (s₀ : Finset E) (hs₀K : s₀ ∈ K.faces) (hs₀card : s₀.card = 4)
     (hcofaces : faceCofaces K t 4 = {s₀}) :
     let _ := r
-    Function.Injective (SimplicialComplex.orderedNormalizedBoundary (k := k)
+    Function.Injective (PiecewiseLinear.orderedNormalizedBoundary (k := k)
       K.toPreAbstractSimplicialComplex 2) := by
   dsimp
   let _ := r
@@ -347,22 +347,22 @@ private theorem normalizedChainDifferential_three_two_injective
   let _ := r
   let X := SimplicialComplex.orderedSimplicialSet K.toPreAbstractSimplicialComplex
   let C := X.normalizedChainComplex (ModuleCat.of k k)
-  let e₂ := SimplicialComplex.orderedNormalizedChainEquiv (k := k)
+  let e₂ := PiecewiseLinear.orderedNormalizedChainEquiv (k := k)
     K.toPreAbstractSimplicialComplex 2
-  let e₃ := SimplicialComplex.orderedNormalizedChainEquiv (k := k)
+  let e₃ := PiecewiseLinear.orderedNormalizedChainEquiv (k := k)
     K.toPreAbstractSimplicialComplex 3
   intro x y hxy
   apply e₃.injective
   apply hcoord
   have heq := congrArg e₂ hxy
-  simpa [SimplicialComplex.orderedNormalizedBoundary, X, C, e₂, e₃] using heq
+  simpa [PiecewiseLinear.orderedNormalizedBoundary, X, C, e₂, e₃] using heq
 
 private theorem finrank_ker_eq_homology_add_range_aux
     {k : Type} [Field k] (S : CategoryTheory.ShortComplex (ModuleCat k))
     [FiniteDimensional k S.X₂] :
     Module.finrank k (LinearMap.ker S.g.hom) =
       Module.finrank k S.homology + Module.finrank k (LinearMap.range S.f.hom) := by
-  have h := DifferentialGeometry.ShortComplex.finrank_eq_homology_add_range S
+  have h := DifferentialGeometry.Topology.Homology.Algebra.finrank_eq_homology_add_range S
   have hr := S.g.hom.finrank_range_add_finrank_ker
   omega
 
@@ -384,7 +384,7 @@ theorem bettiNumber_three_eq_zero
   let R := ModuleCat.of k k
   let C := X.normalizedChainComplex R
   let _ : FiniteDimensional k (C.X 3) :=
-    DifferentialGeometry.SSet.finiteDimensional_normalizedChainComplex_X X R 3
+    DifferentialGeometry.Topology.SimplicialSet.SSet.finiteDimensional_normalizedChainComplex_X X R 3
   let _ : FiniteDimensional k (C.sc' 4 3 2).X₂ := by
     change FiniteDimensional k (C.X 3)
     infer_instance
@@ -405,7 +405,7 @@ theorem bettiNumber_three_eq_zero
   have hnorm := (isoOfQuasiIsoAt (X.toNormalizedChainComplex R) 3).toLinearEquiv.finrank_eq
   change Module.finrank k ((X.chainComplex R).homology 3) =
     Module.finrank k (C.homology 3) at hnorm
-  have hreal := (DifferentialGeometry.SSet.realizationHomologyIso R X 3).toLinearEquiv.finrank_eq
+  have hreal := (DifferentialGeometry.Topology.SimplicialSet.SSet.realizationHomologyIso R X 3).toLinearEquiv.finrank_eq
   let F := (singularHomologyFunctor (ModuleCat k) 3).obj R
   let e : _root_.SSet.toTop.obj X ≅ TopCat.of K.space :=
     TopCat.isoOfHomeo (by simpa [X] using

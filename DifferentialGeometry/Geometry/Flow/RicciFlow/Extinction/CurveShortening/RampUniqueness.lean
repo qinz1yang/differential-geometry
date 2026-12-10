@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.Connected.LocalContinuation
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -23,12 +22,12 @@ namespace ProductCurve
 end ProductCurve
 
 variable [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 def RampShortTimeUniqueness
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
   ∀ (s T : ℝ), a ≤ s → s < T → T ≤ b →
-    ∀ c₁ c₂ : ProductCurve M,
+    ∀ c₁ c₂ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c₁.IsSolutionOn B.family.metric lambda (Icc s T) →
       c₂.IsSolutionOn B.family.metric lambda (Icc s T) →
       (∀ z, c₁.map z s = c₂.map z s) →
@@ -55,17 +54,17 @@ theorem RampLocalUniqueness.of_shortTime
   have hLt₁ : L ≤ t₁ := min_le_left t₁ t₂
   have hLt₂ : L ≤ t₂ := min_le_right t₁ t₂
   have hLb : L ≤ b := hLt₁.trans hb₁
-  let F : ℝ → Surgery.Topology.Circle → M × Surgery.Topology.Circle := fun t z => c₁.map z t
-  let G : ℝ → Surgery.Topology.Circle → M × Surgery.Topology.Circle := fun t z => c₂.map z t
+  let F : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle := fun t z => c₁.map z t
+  let G : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle := fun t z => c₂.map z t
   have hF : ContinuousOn F (Icc s L) := by
     apply continuousOn_pi.2
     intro z
-    exact (ProductCurve.continuousOn_map hc₁.smooth z).mono
+    exact (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.continuousOn_map hc₁.smooth z).mono
       (Icc_subset_Icc le_rfl hLt₁)
   have hG : ContinuousOn G (Icc s L) := by
     apply continuousOn_pi.2
     intro z
-    exact (ProductCurve.continuousOn_map hc₂.smooth z).mono
+    exact (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.continuousOn_map hc₂.smooth z).mono
       (Icc_subset_Icc le_rfl hLt₂)
   have hEq : EqOn F G (Icc s L) := by
     apply DifferentialGeometry.Topology.eqOn_Icc_of_local_eqOn_of_eq_at hF hG

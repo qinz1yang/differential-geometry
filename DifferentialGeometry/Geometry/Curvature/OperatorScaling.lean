@@ -8,7 +8,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators Pointwise
 namespace DifferentialGeometry.Geometry.Curvature
 

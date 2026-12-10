@@ -27,7 +27,7 @@ theorem frame_orientation_isLocallyConstant (hdim : Module.finrank ℝ E = 3)
     (b : ∀ x, Module.Basis (Fin 3) ℝ (TangentSpace 𝓘(ℝ, E) (γ x)))
     (hb : ∀ i, Continuous (fun x => (⟨γ x, b x i⟩ : TangentBundle 𝓘(ℝ, E) M))) :
     IsLocallyConstant (fun x => (b x).orientation = o.orientation (γ x)) :=
-  DifferentialGeometry.VectorBundle.isLocallyConstant_frame_orientation
+  DifferentialGeometry.Topology.Orientation.VectorBundle.isLocallyConstant_frame_orientation
     (tangentBundleCore 𝓘(ℝ, E) M) hdim γ hγ o.orientation
     (DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation o) b hb
 
@@ -194,7 +194,7 @@ section MorreyNuFree
 
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Topology MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩

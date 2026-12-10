@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -17,7 +17,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 theorem CircleBundle.proj_surjective (R : CircleBundle W) : Surjective R.proj := fun c =>
   ⟨((R.trivialization c).symm (⟨c, R.mem_neighborhood c⟩, 1)).val, by
@@ -102,7 +102,7 @@ theorem GlobalFaceFunctions.to_canonical_witness {Rw : Rows W E}
     ⟨GF.cbase_subset (Rw.rimBase_mem_cbase e), Rw.labelledTubes.rimBase_mem e⟩,
     fun c hc => GF.canonical_near_corner e c hc.2⟩
 
-structure PreparedGraphManifoldRows (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure PreparedGraphManifoldRows (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) where
   rows : Rows W E
   globalFaces : GlobalFaceFunctionsWithLocalCorners rows
 

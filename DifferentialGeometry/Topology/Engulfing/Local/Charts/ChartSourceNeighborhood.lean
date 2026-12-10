@@ -31,7 +31,7 @@ theorem exists_chart_source_neighborhood
     ∃ A U : Set E, IsCompact A ∧ A ⊆ K.space ∧ IsOpen U ∧ A ⊆ U ∧
       (∀ x : K.space, x.val ∈ A ↔ f x ∈ e.symm '' closedBall c r) ∧
       (∀ x : K.space, x.val ∈ U ↔ f x ∈ e.source ∧ e (f x) ∈ ball c R) := by
-  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have hr : closedBall c r ⊆ e.target := (closedBall_subset_closedBall hrR.le).trans hR
   have hcompact : IsCompact (e.symm '' closedBall c r) :=
     (isCompact_closedBall c r).image_of_continuousOn (e.continuousOn_symm.mono hr)

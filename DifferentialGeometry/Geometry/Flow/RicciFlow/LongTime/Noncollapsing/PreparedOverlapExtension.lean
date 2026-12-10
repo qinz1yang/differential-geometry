@@ -41,21 +41,20 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.Noncollapsing
 universe u
 
 private theorem exists_prepared_closed_birth_class_before_quality_with_native_certificate_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
-    (fixed : StaticCapScaffold) (recenter : ℝ)
-    (prepareClass : PreparedClassProviderWithNative certificate fixed recenter)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate fixed recenter)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
     (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -67,17 +66,17 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ ε K.horizon →
-        NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Qzero : ℝ, 0 < Qzero ∧
-      (∀ (V : ObservedHistory.{u}), InitialIdentification P g V →
+      (∀ (V : EventData.ObservedHistory.{u}), InitialIdentification P g V →
         ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < Qzero) ∧
     ∀ B : ℝ, 0 < B →
     ∃ (p₀ : CutoffParameters) (δb ρb εClass κClass κ qcan qs Qbirth Qall : ℝ),
@@ -99,28 +98,28 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
       0 < δb ∧ 0 < ρb ∧ 0 < εClass ∧ εClass < 1 / 11 ∧ 0 < κClass ∧ 0 < κ ∧
       0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
       max 1 (max qcan qs) ≤ Qbirth ∧ Qall = max Qbirth Qzero ∧ 0 < Qall ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
-      PreparedGeometricObservationExtensionWithNative certificate P g B εClass κClass p₀ δb ρb ∧
+      Surgery.PreparedGeometricObservationExtensionWithNative certificate P g B εClass κClass p₀ δb ρb ∧
       ∀ (V : RetainedCoreHistory.{u}) (_IV : InitialIdentification P g V.toHistory)
         (pV : CutoffParameters)
         (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
         V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily p₀ δb ρb records →
         V.NoncollapsedBefore κ ε V.horizon ∧
-        NativeEstimates V ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates V ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
         ∀ t : Icc (0 : ℝ) V.toHistory.horizon,
           (t : ℝ) < V.horizon → V.time (V.toHistory.activeStage t) = (t : ℝ) →
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   obtain ⟨Qzero, hQzero, zeroBound⟩ := exists_scalar_lt_at_initial_metric P g
   refine ⟨Qzero, hQzero, zeroBound, ?_⟩
   intro B hB
   obtain ⟨εClass, κClass, hεClass, hεClass11, hκClass, prepare⟩ := prepareClass P g B hB
   obtain ⟨κ, hκ, enlarge⟩ :=
-    exists_noncollapsedBefore_radius_enlargement hκClass hεClass hε
+    Surgery.History.exists_noncollapsedBefore_radius_enlargement hκClass hεClass hε
   obtain ⟨qcan, qs, Qbirth, δAnal, ρAnal, εAnal, DAnal, mAnal,
     hqcan, hqs, hqsC, hQbirth, hδAnal, hρAnal, hεAnal, _hDAnal, control⟩ :=
     analytic P g B κ hB hκ
@@ -189,12 +188,12 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
 theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (Cdist : ℝ≥0)
-    (fixed : StaticCapScaffold) (recenter : ℝ)
-    (prepareClass : PreparedDistanceClassProvider.{u} fixed recenter Cdist)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ)
+    (prepareClass : Surgery.PreparedDistanceClassProvider.{u} fixed recenter Cdist)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
     (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -206,17 +205,17 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ ε K.horizon →
-        NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Qzero : ℝ, 0 < Qzero ∧
-      (∀ (V : ObservedHistory.{u}), InitialIdentification P g V →
+      (∀ (V : EventData.ObservedHistory.{u}), InitialIdentification P g V →
         ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < Qzero) ∧
     ∀ B : ℝ, 0 < B →
     ∃ (p₀ : CutoffParameters) (δb ρb εClass κClass κ qcan qs Qbirth Qall : ℝ),
@@ -238,21 +237,21 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_
       0 < δb ∧ 0 < ρb ∧ 0 < εClass ∧ εClass < 1 / 11 ∧ 0 < κClass ∧ 0 < κ ∧
       0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
       max 1 (max qcan qs) ≤ Qbirth ∧ Qall = max Qbirth Qzero ∧ 0 < Qall ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
-      PreparedGeometricObservationExtensionWithDistance Cdist P g B εClass κClass p₀ δb ρb ∧
+      Surgery.PreparedGeometricObservationExtensionWithDistance Cdist P g B εClass κClass p₀ δb ρb ∧
       ∀ (V : RetainedCoreHistory.{u}) (_IV : InitialIdentification P g V.toHistory)
         (pV : CutoffParameters)
         (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
         V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily p₀ δb ρb records →
         V.NoncollapsedBefore κ ε V.horizon ∧
-        NativeEstimates V ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates V ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
         ∀ t : Icc (0 : ℝ) V.toHistory.horizon,
           (t : ℝ) < V.horizon → V.time (V.toHistory.activeStage t) = (t : ℝ) →
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   exact @exists_prepared_closed_birth_class_before_quality_with_native_certificate_with_reserve_quality.{u}
     Dstar εReserve hDstar hεReserve (fun K => ∀ i : Fin K.eventCount,
@@ -262,12 +261,12 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_
 private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_native_certificate_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
-    (fixed : StaticCapScaffold) (recenter : ℝ)
-    (prepareClass : PreparedClassProviderWithNative certificate fixed recenter)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate fixed recenter)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
     (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -279,24 +278,24 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ ε K.horizon →
-        NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
     (pH : CutoffParameters)
     (recordsH : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH)
     (hfixedH : pH.fixed = fixed) (hrcH : pH.recenterConstant = recenter)
-    (hcapH : StandardCap.transitionEnd < pH.modelRadius + 1)
-    (hcontrolH : HistoryEventControl H)
+    (hcapH : DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1)
+    (hcontrolH : Surgery.HistoryEventControl H)
     (hwinH : ∀ i b, ((recordsH i).static b).hasCanonicalWindow)
     (κH : ℝ) (hκH : 0 < κH) (hncH : H.NoncollapsedBefore κH ε H.horizon)
-    (PK : OrientedThreeStage.{u}) (gK : PK.Metric)
+    (PK : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gK : PK.Metric)
     (K : RetainedCoreHistory.{u}) (IK : InitialIdentification PK gK K.toHistory)
     (pOld : CutoffParameters) (δOld ρOld B εOld κClass κOld qOld qsOld QbirthOld : ℝ)
     (hQbirthOld : max 1 (max qOld qsOld) ≤ QbirthOld)
@@ -304,23 +303,23 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
     (recordsK : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pK)
     (hclassK : K.IsCanonicalCutoffRecordFamily pOld δOld ρOld recordsK)
     (hfixedOld : pOld.fixed = fixed) (hrcOld : pOld.recenterConstant = recenter)
-    (hcontrolK : HistoryEventControl K)
-    (oldExtension : PreparedGeometricObservationExtensionWithNative certificate PK gK B εOld κClass pOld δOld ρOld)
+    (hcontrolK : Surgery.HistoryEventControl K)
+    (oldExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate PK gK B εOld κClass pOld δOld ρOld)
     (oldControl : ∀ (V : RetainedCoreHistory.{u})
       (_IV : InitialIdentification PK gK V.toHistory) (pV : CutoffParameters)
       (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
       V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily pOld δOld ρOld records →
       V.NoncollapsedBefore κOld ε V.horizon ∧
-      NativeEstimates V ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad ∧
+      Surgery.NativeEstimates V ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad ∧
       ∀ t : Icc (0 : ℝ) V.toHistory.horizon,
         (t : ℝ) < V.horizon → V.time (V.toHistory.activeStage t) = (t : ℝ) →
         V.toHistory.activeStage t ≠ 0 →
         ∀ y : (V.toHistory.stageAt t).Carrier,
           QbirthOld < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (c : ℝ) (offset : ℕ)
-    (Aold : AffineEventPrefix K H c offset (Fin.last K.eventCount))
+    (Aold : Surgery.AffineEventPrefix K H c offset (Fin.last K.eventCount))
     (hHhor : H.horizon = K.horizon + c) (hKB : K.horizon < B)
     (Bfuture R : ℝ) (hBfuture : B < Bfuture) (hR : 0 < R) :
     ∃ (pNew : CutoffParameters)
@@ -348,13 +347,13 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
       0 < QzeroNew ∧ max 1 (max qNew qsNew) ≤ QbirthNew ∧
       QallNew = max QbirthNew QzeroNew ∧ 0 < QallNew ∧
       0 < r ∧ r ≤ R ∧ QallNew ≤ (r ^ 2)⁻¹ ∧ 0 < κJ ∧
-      StandardCap.transitionEnd < pNew.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < pNew.modelRadius + 1 ∧
       pNew.recenterConstant * δNew ≤ 1 / 2 ∧
-      (∀ (V : ObservedHistory.{u}),
+      (∀ (V : EventData.ObservedHistory.{u}),
         InitialIdentification (K.stage (Fin.last K.eventCount))
           (K.initialMetric (Fin.last K.eventCount)) V →
         ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < QzeroNew) ∧
-      PreparedGeometricObservationExtensionWithNative certificate
+      Surgery.PreparedGeometricObservationExtensionWithNative certificate
         (K.stage (Fin.last K.eventCount)) (K.initialMetric (Fin.last K.eventCount))
         (Bfuture - K.time (Fin.last K.eventCount)) εNew κNewClass pNew δNew ρNew ∧
       (∀ (V : RetainedCoreHistory.{u})
@@ -365,13 +364,13 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
         V.horizon ≤ Bfuture - K.time (Fin.last K.eventCount) →
         V.IsCanonicalCutoffRecordFamily pNew δNew ρNew records →
         V.NoncollapsedBefore κNew ε V.horizon ∧
-        NativeEstimates V ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates V ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
         ∀ t : Icc (0 : ℝ) V.toHistory.horizon,
           (t : ℝ) < V.horizon → V.time (V.toHistory.activeStage t) = (t : ℝ) →
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -398,32 +397,32 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
       let coarseK := fun i : Fin L.eventCount =>
         (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pK.modelRadius_pos hDK hmK haccK
-      let qK := pK.spliceAfter (translateCutoffParameters pCK a) K.horizon
+      let qK := pK.spliceAfter (Surgery.translateCutoffParameters pCK a) K.horizon
       let pCH := pF.withModelWindow pH.modelRadius pH.modelOrder pH.modelAccuracy
         pH.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccH)
       let coarseH := fun i : Fin L.eventCount =>
         (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pH.modelRadius_pos hDH hmH haccH
-      let qH := pH.spliceAfter (translateCutoffParameters pCH b) H.horizon
+      let qH := pH.spliceAfter (Surgery.translateCutoffParameters pCH b) H.horizon
       let pReserve := pF.withModelWindow pNew.modelRadius pNew.modelOrder pNew.modelAccuracy
         pNew.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccNew)
       let reserved : ∀ i : Fin L.eventCount, GeometricCutoffRecord L.toHistory i pReserve :=
         fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pNew.modelRadius_pos hDNew hmNew haccNew
       ∃ (Kplus : RetainedCoreHistory.{u}) (IKplus : InitialIdentification PK gK Kplus.toHistory)
-        (AK : AffineEventPrefix L Kplus a K.eventCount (Fin.last L.eventCount))
-        (IoldK : RawInitialPrefix K Kplus)
+        (AK : Surgery.AffineEventPrefix L Kplus a K.eventCount (Fin.last L.eventCount))
+        (IoldK : Surgery.RawInitialPrefix K Kplus)
         (joinedK : ∀ i : Fin Kplus.eventCount, GeometricCutoffRecord Kplus.toHistory i qK)
         (J : RetainedCoreHistory.{u}) (IJ : InitialIdentification P g J.toHistory)
-        (AJ : AffineEventPrefix L J b H.eventCount (Fin.last L.eventCount))
-        (IoldH : RawInitialPrefix H J)
+        (AJ : Surgery.AffineEventPrefix L J b H.eventCount (Fin.last L.eventCount))
+        (IoldH : Surgery.RawInitialPrefix H J)
         (joinedH : ∀ i : Fin J.eventCount, GeometricCutoffRecord J.toHistory i qH)
         (hKhor : Kplus.horizon = L.horizon + a) (hJhor : J.horizon = L.horizon + b),
         (InitialIdentification.atZero (K.stage (Fin.last K.eventCount))
           (K.initialMetric (Fin.last K.eventCount))).IsPrefixOf IL ∧
         L.horizon = B - a ∧ Kplus.horizon = B ∧ J.horizon = B + c ∧
         IK.IsPrefixOf IKplus ∧ IH.IsPrefixOf IJ ∧
-        certificate L ∧ HistoryEventControl L ∧ HistoryEventControl Kplus ∧ HistoryEventControl J ∧
+        certificate L ∧ Surgery.HistoryEventControl L ∧ Surgery.HistoryEventControl Kplus ∧ Surgery.HistoryEventControl J ∧
         L.IsCanonicalCutoffRecordFamily pNew δNew ρNew reserved ∧
         Kplus.IsCanonicalCutoffRecordFamily pOld δOld ρOld joinedK ∧
         L.NoncollapsedBefore κNew ε L.horizon ∧
@@ -460,14 +459,14 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
           HEq (joinedK (AK.eventIndex i)).order (native i).order ∧
           HEq (joinedK (AK.eventIndex i)).neck (native i).neck ∧
           HEq (joinedK (AK.eventIndex i)).static
-            (fun b => translatePresentedStaticCap (L.coreEvent i) a ((coarseK i).static b))) ∧
+            (fun b => Surgery.translatePresentedStaticCap (L.coreEvent i) a ((coarseK i).static b))) ∧
         (∀ i : Fin L.eventCount,
           HEq (joinedH (AJ.eventIndex i)).nominalRadius (native i).nominalRadius ∧
           HEq (joinedH (AJ.eventIndex i)).delta (native i).delta ∧
           HEq (joinedH (AJ.eventIndex i)).order (native i).order ∧
           HEq (joinedH (AJ.eventIndex i)).neck (native i).neck ∧
           HEq (joinedH (AJ.eventIndex i)).static
-            (fun z => translatePresentedStaticCap (L.coreEvent i) b ((coarseH i).static z))) ∧
+            (fun z => Surgery.translatePresentedStaticCap (L.coreEvent i) b ((coarseH i).static z))) ∧
         (∀ t : Icc (0 : ℝ) L.horizon,
           J.toHistory.stageAt (AJ.shiftTime hJhor t) =
             Kplus.toHistory.stageAt (AK.shiftTime hKhor t) ∧
@@ -475,22 +474,22 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
               (AJ.shiftTime hJhor t))
             (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage (AK.shiftTime hKhor t))
               (AK.shiftTime hKhor t))) ∧
-        NativeEstimates Kplus ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates Kplus ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad ∧
         (∀ t : Icc (0 : ℝ) Kplus.toHistory.horizon,
           (t : ℝ) < Kplus.horizon →
           Kplus.time (Kplus.toHistory.activeStage t) = (t : ℝ) →
           Kplus.toHistory.activeStage t ≠ 0 →
           ∀ y : (Kplus.toHistory.stageAt t).Carrier,
             QbirthOld < metricScalarAt (Kplus.initialMetric (Kplus.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
-        NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
         (∀ t : Icc (0 : ℝ) L.toHistory.horizon,
           (t : ℝ) < L.horizon → L.time (L.toHistory.activeStage t) = (t : ℝ) →
           L.toHistory.activeStage t ≠ 0 →
           ∀ y : (L.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (L.initialMetric (L.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         ∀ (T : Icc (0 : ℝ) J.horizon) (_hbuffer : (T : ℝ) < J.horizon)
           (t : Icc (0 : ℝ) (J.restrict T).horizon), b < (t : ℝ) →
@@ -498,7 +497,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
             QbirthOld < metricScalarAt
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) x →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
               W.capTubeHasNeckChart ε := by
@@ -523,7 +522,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
   obtain ⟨hQallNewPos, hcapNew, hrecNew, newExtension, newControl⟩ := hpreparedRest19
   obtain ⟨r, hr, hrR, hQallr⟩ := DifferentialGeometry.Analysis.Calculus.exists_pos_le_and_le_inv_sq hR hQallNewPos
   refine ⟨r, ?_⟩
-  obtain ⟨κJ, hκJ, make⟩ := exists_ready_two_overlap_geometric_extension_with_native_certificate
+  obtain ⟨κJ, hκJ, make⟩ := Surgery.exists_ready_two_overlap_geometric_extension_with_native_certificate
     certificate
     fixed recenter ε hε P g H IH pH recordsH hfixedH hrcH hcapH hcontrolH hwinH
     κH hκH hncH PK gK K IK pOld δOld ρOld B εOld κClass κOld pK recordsK
@@ -577,19 +576,19 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
     hOldK, hOldH, hTailK, hTailH, hsame, ?_⟩
   refine ⟨hestKplus, hbirthKplus, hestL, hbirthL, ?_⟩
   intro T hbuffer t hbt x hx
-  exact exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_birth
+  exact Surgery.exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_birth
     AK AJ hKhor hJhor hfinalKplus hfinalJ hestKplus hqsBirthOld hbirthKplus
     T hbuffer t hbt x hx
 
 private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
-    (fixed : StaticCapScaffold) (recenter : ℝ)
-    (prepareClass : PreparedClassProviderWithNative certificate fixed recenter)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate fixed recenter)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
     (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -601,24 +600,24 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ ε K.horizon →
-        NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
     (pH : CutoffParameters)
     (recordsH : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH)
     (hfixedH : pH.fixed = fixed) (hrcH : pH.recenterConstant = recenter)
-    (hcapH : StandardCap.transitionEnd < pH.modelRadius + 1)
-    (hcontrolH : HistoryEventControl H)
+    (hcapH : DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1)
+    (hcontrolH : Surgery.HistoryEventControl H)
     (hwinH : ∀ i b, ((recordsH i).static b).hasCanonicalWindow)
     (κH : ℝ) (hκH : 0 < κH) (hncH : H.NoncollapsedBefore κH ε H.horizon)
-    (PK : OrientedThreeStage.{u}) (gK : PK.Metric)
+    (PK : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gK : PK.Metric)
     (K : RetainedCoreHistory.{u}) (IK : InitialIdentification PK gK K.toHistory)
     (pOld : CutoffParameters) (δOld ρOld B εOld κClass κOld qOld qsOld QbirthOld QzeroOld QallOld : ℝ)
     (hQbirthOld : max 1 (max qOld qsOld) ≤ QbirthOld)
@@ -626,26 +625,26 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
     (recordsK : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pK)
     (hclassK : K.IsCanonicalCutoffRecordFamily pOld δOld ρOld recordsK)
     (hfixedOld : pOld.fixed = fixed) (hrcOld : pOld.recenterConstant = recenter)
-    (hcontrolK : HistoryEventControl K)
-    (oldExtension : PreparedGeometricObservationExtensionWithNative certificate PK gK B εOld κClass pOld δOld ρOld)
+    (hcontrolK : Surgery.HistoryEventControl K)
+    (oldExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate PK gK B εOld κClass pOld δOld ρOld)
     (oldControl : ∀ (V : RetainedCoreHistory.{u})
       (_IV : InitialIdentification PK gK V.toHistory) (pV : CutoffParameters)
       (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
       V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily pOld δOld ρOld records →
       V.NoncollapsedBefore κOld ε V.horizon ∧
-      NativeEstimates V ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad ∧
+      Surgery.NativeEstimates V ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad ∧
       ∀ t : Icc (0 : ℝ) V.toHistory.horizon,
         (t : ℝ) < V.horizon → V.time (V.toHistory.activeStage t) = (t : ℝ) →
         V.toHistory.activeStage t ≠ 0 →
         ∀ y : (V.toHistory.stageAt t).Carrier,
           QbirthOld < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
-    (hZeroOld : ∀ (V : ObservedHistory.{u}), InitialIdentification PK gK V →
+    (hZeroOld : ∀ (V : EventData.ObservedHistory.{u}), InitialIdentification PK gK V →
       ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < QzeroOld)
     (hQallOld : QallOld = max QbirthOld QzeroOld)
     (c : ℝ) (offset : ℕ)
-    (Aold : AffineEventPrefix K H c offset (Fin.last K.eventCount))
+    (Aold : Surgery.AffineEventPrefix K H c offset (Fin.last K.eventCount))
     (hHhor : H.horizon = K.horizon + c) (hKB : K.horizon < B)
     (Bfuture R : ℝ) (hBfuture : B < Bfuture) (hR : 0 < R) :
     ∃ (pNew : CutoffParameters)
@@ -673,13 +672,13 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
       0 < QzeroNew ∧ max 1 (max qNew qsNew) ≤ QbirthNew ∧
       QallNew = max QbirthNew QzeroNew ∧ 0 < QallNew ∧
       0 < r ∧ r ≤ R ∧ QallNew ≤ (r ^ 2)⁻¹ ∧ 0 < κJ ∧
-      StandardCap.transitionEnd < pNew.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < pNew.modelRadius + 1 ∧
       pNew.recenterConstant * δNew ≤ 1 / 2 ∧
-      (∀ (V : ObservedHistory.{u}),
+      (∀ (V : EventData.ObservedHistory.{u}),
         InitialIdentification (K.stage (Fin.last K.eventCount))
           (K.initialMetric (Fin.last K.eventCount)) V →
         ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < QzeroNew) ∧
-      PreparedGeometricObservationExtensionWithNative certificate
+      Surgery.PreparedGeometricObservationExtensionWithNative certificate
         (K.stage (Fin.last K.eventCount)) (K.initialMetric (Fin.last K.eventCount))
         (Bfuture - K.time (Fin.last K.eventCount)) εNew κNewClass pNew δNew ρNew ∧
       (∀ (V : RetainedCoreHistory.{u})
@@ -690,13 +689,13 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
         V.horizon ≤ Bfuture - K.time (Fin.last K.eventCount) →
         V.IsCanonicalCutoffRecordFamily pNew δNew ρNew records →
         V.NoncollapsedBefore κNew ε V.horizon ∧
-        NativeEstimates V ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates V ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
         ∀ t : Icc (0 : ℝ) V.toHistory.horizon,
           (t : ℝ) < V.horizon → V.time (V.toHistory.activeStage t) = (t : ℝ) →
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -723,32 +722,32 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
       let coarseK := fun i : Fin L.eventCount =>
         (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pK.modelRadius_pos hDK hmK haccK
-      let qK := pK.spliceAfter (translateCutoffParameters pCK a) K.horizon
+      let qK := pK.spliceAfter (Surgery.translateCutoffParameters pCK a) K.horizon
       let pCH := pF.withModelWindow pH.modelRadius pH.modelOrder pH.modelAccuracy
         pH.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccH)
       let coarseH := fun i : Fin L.eventCount =>
         (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pH.modelRadius_pos hDH hmH haccH
-      let qH := pH.spliceAfter (translateCutoffParameters pCH b) H.horizon
+      let qH := pH.spliceAfter (Surgery.translateCutoffParameters pCH b) H.horizon
       let pReserve := pF.withModelWindow pNew.modelRadius pNew.modelOrder pNew.modelAccuracy
         pNew.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccNew)
       let reserved : ∀ i : Fin L.eventCount, GeometricCutoffRecord L.toHistory i pReserve :=
         fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pNew.modelRadius_pos hDNew hmNew haccNew
       ∃ (Kplus : RetainedCoreHistory.{u}) (IKplus : InitialIdentification PK gK Kplus.toHistory)
-        (AK : AffineEventPrefix L Kplus a K.eventCount (Fin.last L.eventCount))
-        (IoldK : RawInitialPrefix K Kplus)
+        (AK : Surgery.AffineEventPrefix L Kplus a K.eventCount (Fin.last L.eventCount))
+        (IoldK : Surgery.RawInitialPrefix K Kplus)
         (joinedK : ∀ i : Fin Kplus.eventCount, GeometricCutoffRecord Kplus.toHistory i qK)
         (J : RetainedCoreHistory.{u}) (IJ : InitialIdentification P g J.toHistory)
-        (AJ : AffineEventPrefix L J b H.eventCount (Fin.last L.eventCount))
-        (IoldH : RawInitialPrefix H J)
+        (AJ : Surgery.AffineEventPrefix L J b H.eventCount (Fin.last L.eventCount))
+        (IoldH : Surgery.RawInitialPrefix H J)
         (joinedH : ∀ i : Fin J.eventCount, GeometricCutoffRecord J.toHistory i qH)
         (hKhor : Kplus.horizon = L.horizon + a) (hJhor : J.horizon = L.horizon + b),
         (InitialIdentification.atZero (K.stage (Fin.last K.eventCount))
           (K.initialMetric (Fin.last K.eventCount))).IsPrefixOf IL ∧
         L.horizon = B - a ∧ Kplus.horizon = B ∧ J.horizon = B + c ∧
         IK.IsPrefixOf IKplus ∧ IH.IsPrefixOf IJ ∧
-        certificate L ∧ HistoryEventControl L ∧ HistoryEventControl Kplus ∧ HistoryEventControl J ∧
+        certificate L ∧ Surgery.HistoryEventControl L ∧ Surgery.HistoryEventControl Kplus ∧ Surgery.HistoryEventControl J ∧
         L.IsCanonicalCutoffRecordFamily pNew δNew ρNew reserved ∧
         Kplus.IsCanonicalCutoffRecordFamily pOld δOld ρOld joinedK ∧
         L.NoncollapsedBefore κNew ε L.horizon ∧
@@ -785,14 +784,14 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           HEq (joinedK (AK.eventIndex i)).order (native i).order ∧
           HEq (joinedK (AK.eventIndex i)).neck (native i).neck ∧
           HEq (joinedK (AK.eventIndex i)).static
-            (fun b => translatePresentedStaticCap (L.coreEvent i) a ((coarseK i).static b))) ∧
+            (fun b => Surgery.translatePresentedStaticCap (L.coreEvent i) a ((coarseK i).static b))) ∧
         (∀ i : Fin L.eventCount,
           HEq (joinedH (AJ.eventIndex i)).nominalRadius (native i).nominalRadius ∧
           HEq (joinedH (AJ.eventIndex i)).delta (native i).delta ∧
           HEq (joinedH (AJ.eventIndex i)).order (native i).order ∧
           HEq (joinedH (AJ.eventIndex i)).neck (native i).neck ∧
           HEq (joinedH (AJ.eventIndex i)).static
-            (fun z => translatePresentedStaticCap (L.coreEvent i) b ((coarseH i).static z))) ∧
+            (fun z => Surgery.translatePresentedStaticCap (L.coreEvent i) b ((coarseH i).static z))) ∧
         (∀ t : Icc (0 : ℝ) L.horizon,
           J.toHistory.stageAt (AJ.shiftTime hJhor t) =
             Kplus.toHistory.stageAt (AK.shiftTime hKhor t) ∧
@@ -800,22 +799,22 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
               (AJ.shiftTime hJhor t))
             (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage (AK.shiftTime hKhor t))
               (AK.shiftTime hKhor t))) ∧
-        NativeEstimates Kplus ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates Kplus ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad ∧
         (∀ t : Icc (0 : ℝ) Kplus.toHistory.horizon,
           (t : ℝ) < Kplus.horizon →
           Kplus.time (Kplus.toHistory.activeStage t) = (t : ℝ) →
           Kplus.toHistory.activeStage t ≠ 0 →
           ∀ y : (Kplus.toHistory.stageAt t).Carrier,
             QbirthOld < metricScalarAt (Kplus.initialMetric (Kplus.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
-        NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
+        Surgery.NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
         (∀ t : Icc (0 : ℝ) L.toHistory.horizon,
           (t : ℝ) < L.horizon → L.time (L.toHistory.activeStage t) = (t : ℝ) →
           L.toHistory.activeStage t ≠ 0 →
           ∀ y : (L.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (L.initialMetric (L.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         (∀ (T : Icc (0 : ℝ) J.horizon) (_hbuffer : (T : ℝ) < J.horizon)
           (t : Icc (0 : ℝ) (J.restrict T).horizon), b ≤ (t : ℝ) →
@@ -823,7 +822,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
             QallOld < metricScalarAt
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) x →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
               W.capTubeHasNeckChart ε) ∧
@@ -843,7 +842,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
             ∀ x : (O.toHistory.stageAt t).Carrier,
               QallOld < metricScalarAt
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t) x →
-              ∃ W : Geometry.Neck.SpatialCanonicalWitness
+              ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t)
                 ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
                 W.capTubeHasNeckChart ε
@@ -999,7 +998,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
   have joinedDataTail35 := joinedDataTail34.2
   have hqsBirthOld : qsOld ≤ QbirthOld :=
     (le_max_right qOld qsOld).trans ((le_max_right 1 (max qOld qsOld)).trans hQbirthOld)
-  have closed := exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_closed_seam
+  have closed := Surgery.exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_closed_seam
     AK AJ hKhor hJhor hfinalKplus hfinalJ PK gK IKplus
     hestKplus hqsBirthOld hbirthKplus hZeroOld hQallOld
   have hHJ : H.horizon < J.horizon := by
@@ -1031,4 +1030,4 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
         ⟨H.time (Fin.last H.eventCount), H.toHistory.time_nonneg _,
           H.time_le_horizon.trans hHT.le⟩ le_rfl
     · exact closed T hbuffer ⟨H.horizon, H.horizon_nonneg, hHT.le⟩ H.time_le_horizon
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.Noncollapsing

@@ -10,10 +10,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Chart
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -42,11 +42,11 @@ omit [I.Boundaryless] in
 private lemma iteratedFDeriv_chartSmoothExt_pou_mul_eq_zero_off_carrier
     (α : M) (u : M → ℝ) {y : EuclN}
     (hy : y ∉ chartCarrier (I := I) (M := M) α) (m : ℕ) :
-    iteratedFDeriv ℝ m (Chart.smoothExtension (I := I) (M := M) α
-      (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    iteratedFDeriv ℝ m (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+      (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x)) y = 0 := by
-  set h : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
-    (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  set h : EuclN → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+    (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x) with hh_def
   have hy_off : y ∉ tsupport h := fun hy_in =>
     hy (tsupport_chartSmoothExt_pou_mul_subset_chartCarrier
@@ -58,8 +58,8 @@ private lemma iteratedFDeriv_chartSmoothExt_pou_mul_eq_zero_off_half_ball
     (α : M) (u : M → ℝ) {y : EuclN}
     (hy : y ∉ Metric.ball (0 : EuclN) (chartRadius (I := I) (M := M) α / 2))
     (m : ℕ) :
-    iteratedFDeriv ℝ m (Chart.smoothExtension (I := I) (M := M) α
-      (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    iteratedFDeriv ℝ m (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+      (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x)) y = 0 := by
   have hy_off_carrier : y ∉ chartCarrier (I := I) (M := M) α := fun hin =>
     hy (chartCarrier_subset_half_ball (I := I) (M := M) α hin)
@@ -69,27 +69,27 @@ private lemma iteratedFDeriv_chartSmoothExt_pou_mul_eq_zero_off_half_ball
 omit [I.Boundaryless] in
 private lemma eLpNorm_norm_iteratedFDeriv_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_target
     (α : M) (u : M → ℝ) (q : ℝ≥0∞) (j : ℕ) :
-    eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j (Chart.smoothExtension (I := I) (M := M) α
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+        (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x)) z‖) q
       (volume.restrict (Metric.ball (0 : EuclN) (chartRadius (I := I) (M := M) α))) =
-      eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j (Chart.smoothExtension (I := I) (M := M) α
-          (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+          (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x)) z‖) q
-        (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) := by
+        (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
-  set h : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
-    (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  set h : EuclN → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+    (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x) with hh_def
   set K : Set EuclN := chartCarrier (I := I) (M := M) α with hK_def
   set BR : Set EuclN := Metric.ball (0 : EuclN) (chartRadius (I := I) (M := M) α)
     with hBR_def
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hK_BR : K ⊆ BR := chartCarrier_subset_radius_ball (I := I) (M := M) α
   have hK_Ω : K ⊆ Ω := chartCarrier_subset_chartTargetEuclid (I := I) (M := M) α
   have hBR_meas : MeasurableSet BR := measurableSet_ball
   have hΩ_meas : MeasurableSet Ω :=
-    chartTargetEuclid_measurableSet (I := I) (M := M) α
+    Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α
   set fnNorm : EuclN → ℝ := fun z : EuclN => ‖iteratedFDeriv ℝ j h z‖ with hfnNorm_def
   have h_eq_BR : fnNorm = BR.indicator fnNorm := by
     funext y
@@ -125,41 +125,41 @@ private lemma sum_eLpNorm_norm_iteratedFDeriv_chartSmoothExt_le_wkpNorm
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (k : ℕ) :
     ∑ j ∈ Finset.range (k + 1),
-      eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j (Chart.smoothExtension (I := I) (M := M) α
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+        (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x)) z‖) p
-        (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) ≤
+        (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α)) ≤
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
-        (Chart.smoothExtension (I := I) (M := M) α
-          (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+          (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x))
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  set h : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
-    (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  set h : EuclN → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+    (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x) with hh_def
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hh_smooth : ContDiff ℝ ∞ h := by
     rw [hh_def]
     exact contDiff_chartSmoothExt_pou_mul (I := I) (M := M) α
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) hu
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) hu
   have hh_smooth_top : ContDiff ℝ (⊤ : ℕ∞) h := hh_smooth
   have hh_compact : HasCompactSupport h := by
     rw [hh_def]
     exact hasCompactSupport_chartSmoothExt_pou_mul (I := I) (M := M) α
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) u
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) u
   have hh_support : tsupport h ⊆ Ω := by
     rw [hh_def, hΩ_def]
-    have h1 : tsupport (Chart.smoothExtension (I := I) (M := M) α
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    have h1 : tsupport (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+        (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆ chartCarrier (I := I) (M := M) α :=
       tsupport_chartSmoothExt_pou_mul_subset_chartCarrier (I := I) (M := M) α u
     exact h1.trans (chartCarrier_subset_chartTargetEuclid (I := I) (M := M) α)
   have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.eLpNorm_iteratedFDeriv_le_wkpNorm
     (d := Module.finrank ℝ E) hΩ_open hp_one k hh_smooth_top hh_compact hh_support
 
@@ -169,36 +169,36 @@ private lemma wkpNorm_chartPushed_target_le_wkpNormChart_k
     {q : ℝ≥0∞} (k : ℕ) (α : M) (u : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k q
-        (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
-        (chartTargetEuclid (I := I) (M := M) α) ≤
-      wkpNormChart (I := I) (M := M) k q u := by
+        (Chart.chartPushed (I := I) (M := M)
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u)
+        (Chart.chartTargetEuclid (I := I) (M := M) α) ≤
+      Chart.wkpNormChart (I := I) (M := M) k q u := by
   classical
   let _ := g
-  unfold wkpNormChart
+  unfold Chart.wkpNormChart
   apply le_tsum (f := fun β : M =>
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
       (d := Module.finrank ℝ E) k q
-      (chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β u)
-      (chartTargetEuclid (I := I) (M := M) β)) α
+      (Chart.chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) β u)
+      (Chart.chartTargetEuclid (I := I) (M := M) β)) α
 
 private lemma wkpNorm_chartSmoothExt_target_eq_wkpNorm_chartPushed_target_k
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) (k : ℕ) (α : M) (u : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k q
-        (Chart.smoothExtension (I := I) (M := M) α
-          (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+          (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x))
-        (chartTargetEuclid (I := I) (M := M) α) =
+        (Chart.chartTargetEuclid (I := I) (M := M) α) =
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k q
-        (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Chart.chartPushed (I := I) (M := M)
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u)
+        (Chart.chartTargetEuclid (I := I) (M := M) α) :=
   DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_congr_ae
     (d := Module.finrank ℝ E) hq_one
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
+    (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
     (chartSmoothExt_ae_eq_chartPushed (I := I) (M := M) α u)
 
 private lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart_k
@@ -206,11 +206,11 @@ private lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart_k
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) (k : ℕ) (α : M) (u : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k q
-        (Chart.smoothExtension (I := I) (M := M) α
-          (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+          (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x))
-        (chartTargetEuclid (I := I) (M := M) α) ≤
-      wkpNormChart (I := I) (M := M) k q u := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) ≤
+      Chart.wkpNormChart (I := I) (M := M) k q u := by
   classical
   rw [wkpNorm_chartSmoothExt_target_eq_wkpNorm_chartPushed_target_k
     (I := I) (M := M) hq_one k α u]
@@ -222,34 +222,34 @@ private lemma memWkp_chartSmoothExt_pou_mul
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (k : ℕ) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) k p
-      (Chart.smoothExtension (I := I) (M := M) α
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+        (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x))
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  set h : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
-    (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  set h : EuclN → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+    (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x) with hh_def
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hh_smooth : ContDiff ℝ ∞ h := by
     rw [hh_def]
     exact contDiff_chartSmoothExt_pou_mul (I := I) (M := M) α
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) hu
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) hu
   have hh_smooth_top : ContDiff ℝ (⊤ : ℕ∞) h := hh_smooth
   have hh_compact : HasCompactSupport h := by
     rw [hh_def]
     exact hasCompactSupport_chartSmoothExt_pou_mul (I := I) (M := M) α
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) u
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) u
   have hh_support : tsupport h ⊆ Ω := by
     rw [hh_def, hΩ_def]
-    have h1 : tsupport (Chart.smoothExtension (I := I) (M := M) α
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    have h1 : tsupport (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+        (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆ chartCarrier (I := I) (M := M) α :=
       tsupport_chartSmoothExt_pou_mul_subset_chartCarrier (I := I) (M := M) α u
     exact h1.trans (chartCarrier_subset_chartTargetEuclid (I := I) (M := M) α)
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΩ_open : IsOpen Ω := Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
     (d := Module.finrank ℝ E) hΩ_open hh_smooth_top hh_compact hh_support hp_one k
 
@@ -258,29 +258,29 @@ private lemma memWkp_chartPushed_of_contMDiff
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (k : ℕ) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) k p
-      (chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Chart.chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u)
+      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   have hExt := memWkp_chartSmoothExt_pou_mul (I := I) (M := M) α hu hp_one k
   have h_ae := chartSmoothExt_ae_eq_chartPushed (I := I) (M := M) α u
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΩ_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   refine (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_congr_ae
     (d := Module.finrank ℝ E) hp_one hΩ_open h_ae).mp hExt
 
 theorem memWkpChart_of_contMDiff_k
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (k : ℕ)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    MemWkpChart (I := I) (M := M) k p u := by
+    Chart.MemWkpChart (I := I) (M := M) k p u := by
   intro α
   exact memWkp_chartPushed_of_contMDiff (I := I) (M := M) α hu hp_one k
 
 private lemma wkpNormChart_lt_top_of_contMDiff_k
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (k : ℕ)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    wkpNormChart (I := I) (M := M) k p u < (⊤ : ℝ≥0∞) :=
-  wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_one
+    Chart.wkpNormChart (I := I) (M := M) k p u < (⊤ : ℝ≥0∞) :=
+  Chart.wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_one
     (memWkpChart_of_contMDiff_k (I := I) (M := M) hp_one k hu)
 
 private lemma chartSmoothExt_morrey_iteratedFDeriv_sup_uniform
@@ -288,13 +288,13 @@ private lemma chartSmoothExt_morrey_iteratedFDeriv_sup_uniform
     [NeZero (Module.finrank ℝ E)] :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {u : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
-        ∀ y : EuclN, ‖iteratedFDeriv ℝ m (Chart.smoothExtension (I := I) (M := M) α
-          (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+        ∀ y : EuclN, ‖iteratedFDeriv ℝ m (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+          (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x)) y‖ ≤ C *
           ((Finset.range (m + 2)).sum fun j =>
-            (eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j (Chart.smoothExtension
+            (eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
                 (I := I) (M := M) α
-                (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+                (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
                   : C^∞⟮I, M; ℝ⟯) x * u x)) z‖) (ENNReal.ofReal p)
               (volume.restrict (Metric.ball (0 : EuclN) (chartRadius
                 (I := I) (M := M) α)))).toReal) := by
@@ -302,19 +302,19 @@ private lemma chartSmoothExt_morrey_iteratedFDeriv_sup_uniform
   have hR_pos : 0 < chartRadius (I := I) (M := M) α :=
     chartRadius_pos (I := I) (M := M) α
   obtain ⟨C, hC_nn, hbound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey.smooth_morrey_iteratedFDeriv_bound_uniform
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.smooth_morrey_iteratedFDeriv_bound_uniform
       (d := Module.finrank ℝ E) hp
       (x₀ := (0 : EuclN)) (R := chartRadius (I := I) (M := M) α) hR_pos m
   refine ⟨C, hC_nn, ?_⟩
   intro u hu y
-  set f : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
-    (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  set f : EuclN → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+    (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x) with hf_def
   have hf_smooth : ContDiff ℝ ∞ f := by
     rw [hf_def]
     exact contDiff_chartSmoothExt_pou_mul (I := I) (M := M) α
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) hu
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) hu
   have hf_smooth_top : ContDiff ℝ (⊤ : ℕ∞) f := hf_smooth
   by_cases hy_half : y ∈ Metric.ball (0 : EuclN) (chartRadius (I := I) (M := M) α / 2)
   · exact hbound hf_smooth_top y hy_half
@@ -332,10 +332,10 @@ private lemma per_chart_smooth_iteratedFDeriv_sup_bound
     [NeZero (Module.finrank ℝ E)] (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {u : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
-        ∀ y : EuclN, ‖iteratedFDeriv ℝ m (Chart.smoothExtension (I := I) (M := M) α
-          (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+        ∀ y : EuclN, ‖iteratedFDeriv ℝ m (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+          (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x)) y‖ ≤ C *
-          (wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u).toReal := by
+          (Chart.wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u).toReal := by
   classical
   have hp_pos : 0 < p := lt_of_le_of_lt (Nat.cast_nonneg _) hp
   have hp_one : 1 ≤ p := by
@@ -352,8 +352,8 @@ private lemma per_chart_smooth_iteratedFDeriv_sup_bound
     chartSmoothExt_morrey_iteratedFDeriv_sup_uniform (I := I) (M := M) α hp m
   refine ⟨Cmorrey, hCmorrey_nn, ?_⟩
   intro u hu y
-  set f : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
-    (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  set f : EuclN → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+    (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x) with hf_def
   have hbound_y := hbound hu y
   set total_eLpNorm : ℝ :=
@@ -361,14 +361,14 @@ private lemma per_chart_smooth_iteratedFDeriv_sup_bound
       (eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j f z‖) (ENNReal.ofReal p)
         (volume.restrict (Metric.ball (0 : EuclN) (chartRadius (I := I) (M := M) α)))).toReal
     with htotal_def
-  set N : ℝ := (wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u).toReal
+  set N : ℝ := (Chart.wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u).toReal
     with hN_def
   have h_step_BR_eq_Ω : ∀ j : ℕ,
       (eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j f z‖) (ENNReal.ofReal p)
         (volume.restrict (Metric.ball (0 : EuclN)
           (chartRadius (I := I) (M := M) α)))) =
       (eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j f z‖) (ENNReal.ofReal p)
-        (volume.restrict (chartTargetEuclid (I := I) (M := M) α))) := by
+        (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α))) := by
     intro j
     rw [hf_def]
     exact eLpNorm_norm_iteratedFDeriv_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_target
@@ -376,7 +376,7 @@ private lemma per_chart_smooth_iteratedFDeriv_sup_bound
   set total_Ω : ℝ :=
     (Finset.range (m + 2)).sum fun j =>
       (eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j f z‖) (ENNReal.ofReal p)
-        (volume.restrict (chartTargetEuclid (I := I) (M := M) α))).toReal
+        (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α))).toReal
     with htotalΩ_def
   have h_total_eq : total_eLpNorm = total_Ω := by
     refine Finset.sum_congr rfl ?_
@@ -385,10 +385,10 @@ private lemma per_chart_smooth_iteratedFDeriv_sup_bound
   have h_sum_eLpNorm_le_wkpNorm :
       ∑ j ∈ Finset.range (m + 2),
         eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j f z‖) (ENNReal.ofReal p)
-          (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) ≤
+          (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α)) ≤
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) (m + 1) (ENNReal.ofReal p) f
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := by
     rw [hf_def]
     have := sum_eLpNorm_norm_iteratedFDeriv_chartSmoothExt_le_wkpNorm
       (I := I) (M := M) α hu hp_enn_one (m + 1)
@@ -396,38 +396,38 @@ private lemma per_chart_smooth_iteratedFDeriv_sup_bound
   have h_wkpNorm_le_wkpNormChart :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) (m + 1) (ENNReal.ofReal p) f
-        (chartTargetEuclid (I := I) (M := M) α) ≤
-      wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) ≤
+      Chart.wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u := by
     rw [hf_def]
     exact wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart_k
       (I := I) (M := M) g hp_enn_one (m + 1) α u
   have h_wkp_chain :
       ∑ j ∈ Finset.range (m + 2),
         eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j f z‖) (ENNReal.ofReal p)
-          (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) ≤
-      wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u :=
+          (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α)) ≤
+      Chart.wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u :=
     h_sum_eLpNorm_le_wkpNorm.trans h_wkpNorm_le_wkpNormChart
-  have hwkp_ne_top : wkpNormChart (I := I) (M := M) (m + 1)
+  have hwkp_ne_top : Chart.wkpNormChart (I := I) (M := M) (m + 1)
       (ENNReal.ofReal p) u ≠ ⊤ :=
     (wkpNormChart_lt_top_of_contMDiff_k (I := I) (M := M) hp_enn_one (m + 1) hu).ne
   have h_sum_le_N : total_Ω ≤ N := by
     have h_sum_eq :
         (∑ j ∈ Finset.range (m + 2),
           eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j f z‖) (ENNReal.ofReal p)
-            (volume.restrict (chartTargetEuclid (I := I) (M := M) α))).toReal =
+            (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α))).toReal =
         total_Ω := by
       rw [htotalΩ_def, ENNReal.toReal_sum]
       intro j hj
       have h_sum_j_le :
           eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j f z‖) (ENNReal.ofReal p)
-            (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) ≤
-          wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u := by
+            (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α)) ≤
+          Chart.wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u := by
         refine le_trans ?_ h_wkpNorm_le_wkpNormChart
         refine le_trans ?_ h_sum_eLpNorm_le_wkpNorm
         exact Finset.single_le_sum
           (f := fun j' : ℕ =>
             eLpNorm (fun z : EuclN => ‖iteratedFDeriv ℝ j' f z‖) (ENNReal.ofReal p)
-              (volume.restrict (chartTargetEuclid (I := I) (M := M) α)))
+              (volume.restrict (Chart.chartTargetEuclid (I := I) (M := M) α)))
           (fun _ _ => zero_le) hj
       exact lt_of_le_of_lt h_sum_j_le
         (wkpNormChart_lt_top_of_contMDiff_k (I := I) (M := M) hp_enn_one (m + 1) hu) |>.ne
@@ -463,11 +463,11 @@ private lemma perChartMorreyIteratedConst_bound
     {p : ℝ} (hp : (Module.finrank ℝ E : ℝ) < p) (m : ℕ)
     [NeZero (Module.finrank ℝ E)] (α : M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (y : EuclN) :
-    ‖iteratedFDeriv ℝ m (Chart.smoothExtension (I := I) (M := M) α
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    ‖iteratedFDeriv ℝ m (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+        (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x)) y‖ ≤
       perChartMorreyIteratedConst (I := I) (M := M) g hp m α *
-        (wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u).toReal :=
+        (Chart.wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) u).toReal :=
   (Classical.choose_spec
     (per_chart_smooth_iteratedFDeriv_sup_bound
       (I := I) (M := M) g hp m α)).2 hu y
@@ -483,13 +483,13 @@ theorem smooth_manifold_morrey_iteratedFDeriv_bound_uniform_perChart
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {v : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ v →
         ∀ y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)),
-          ‖iteratedFDeriv ℝ m (Chart.smoothExtension (I := I) (M := M) α
-            (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ‖iteratedFDeriv ℝ m (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+            (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) x * v x)) y‖ ≤ C *
-            (wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) v).toReal :=
+            (Chart.wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) v).toReal :=
   per_chart_smooth_iteratedFDeriv_sup_bound (I := I) (M := M) g hp m α
 
-end Chart
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey

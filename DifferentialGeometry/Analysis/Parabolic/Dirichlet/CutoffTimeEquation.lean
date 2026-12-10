@@ -14,11 +14,10 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -56,7 +55,7 @@ theorem exists_timeH1_of_cutoff_tensor_identity
     (htensor : ∀ (z : SmoothScalarDirichlet q) (τ : ℝ → ℝ),
       ContDiff ℝ (⊤ : ℕ∞) τ → HasCompactSupport τ → tsupport τ ⊆ Ioo a b →
       let ψ := fun x => z.toFun ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x))
-      (∫ p, deriv τ p.1 * (η p.2 * (MetricExtension.densityOnEuclid q α p.2 * H p)) * ψ p.2
+      (∫ p, deriv τ p.1 * (η p.2 * (Elliptic.densityOnEuclid q α p.2 * H p)) * ψ p.2
           ∂μ.prod (volume.restrict Ω)) =
         (∑ j, ∫ p, τ p.1 * Q j p * fderiv ℝ ψ p.2 (EuclideanSpace.single j 1)
           ∂μ.prod (volume.restrict Ω)) -
@@ -67,7 +66,7 @@ theorem exists_timeH1_of_cutoff_tensor_identity
         w.toFun s z = inner ℝ (H1ComplDirichletToLp q (v (a + s))) (H1ComplDirichletToLp q z)) ∧
       w.deriv =ᵐ[timeMeasure (b - a)] fun s => ℓ (a + s) := by
   let : IsFiniteMeasure μ := by rw [hμ]; infer_instance
-  let σ := fun p : ℝ × EuStd => MetricExtension.densityOnEuclid q α p.2
+  let σ := fun p : ℝ × EuStd => Elliptic.densityOnEuclid q α p.2
   let mass : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
     (innerSL ℝ).bilinearComp (H1ComplDirichletToLp q) (H1ComplDirichletToLp q)
   have hηc : HasCompactSupport η :=
@@ -141,7 +140,7 @@ theorem deriv_ae_eq_of_cutoff_tensor_identity
     (htensor : ∀ (z : SmoothScalarDirichlet q) (τ : ℝ → ℝ),
       ContDiff ℝ (⊤ : ℕ∞) τ → HasCompactSupport τ → tsupport τ ⊆ Ioo a b →
       let ψ := fun x => z.toFun ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x))
-      (∫ p, deriv τ p.1 * (η p.2 * (MetricExtension.densityOnEuclid q α p.2 * H p)) * ψ p.2
+      (∫ p, deriv τ p.1 * (η p.2 * (Elliptic.densityOnEuclid q α p.2 * H p)) * ψ p.2
           ∂μ.prod (volume.restrict Ω)) =
         (∑ j, ∫ p, τ p.1 * Q j p * fderiv ℝ ψ p.2 (EuclideanSpace.single j 1)
           ∂μ.prod (volume.restrict Ω)) -

@@ -14,8 +14,8 @@ namespace DifferentialGeometry.RicciFlow
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Riemannian
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -27,7 +27,7 @@ variable [IsManifold I ∞ M]
 
 theorem sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg
     [CompleteSpace E] [T2Space M]
-    {S : SolutionFamily (I := I) (M := M)} {t : Real} {x : M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {t : Real} {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3) {K : Real} :
     SectionalBoundedBelowAt (S.metric t) x (-K) ↔
       ∀ v : TangentSpace I x,
@@ -47,9 +47,9 @@ theorem sectionalBoundedBelow_exp_preserved
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M]
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T B ε : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -98,8 +98,8 @@ theorem exists_uniform_sectional_lower_error_constant
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     [CompleteSpace E] [CompactSpace M]
     (hdim : Module.finrank Real E = 3) (B T : Real) :
-    ∃ C : Real, 0 < C ∧ ∀ (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-      (S : SolutionFamily (I := I) (M := M)), IsSmoothSolutionOn (I := I) (M := M) S D →
+    ∃ C : Real, 0 < C ∧ ∀ (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)), IsSmoothSolutionOn (I := I) (M := M) S D →
       Set.Icc 0 T ⊆ D.carrier → Set.Ioc 0 T ⊆ D.regular →
       (∀ t ∈ Set.Icc 0 T, ∀ x : M,
         Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ B) →

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -16,13 +16,12 @@ noncomputable section
 
 open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -63,18 +62,18 @@ theorem rc_factor_two {R Rc L T : ℝ} (hR : 0 < R) (hlo : R / 2 < Rc) (hhi : Rc
 
 theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      {C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters} {ε C1 : ℝ}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+      {C2 : ℝ} {Ctime : ℝ≥0} {pF : Surgery.Topology.CutoffParameters} {ε C1 : ℝ}
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
-        GeometricCutoffRecord (F.tower.history n).toHistory e pF),
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e pF),
       (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
       pF.modelAccuracy ≤ ε₀ → 2 ≤ pF.modelOrder →
-      StandardCap.transitionEnd + 10 < pF.modelRadius → 0 ≤ C2 →
-      ∀ (q : CutoffParameters) {Aseed κ Tf : ℝ}, 0 < Aseed →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < pF.modelRadius → 0 ≤ C2 →
+      ∀ (q : Surgery.Topology.CutoffParameters) {Aseed κ Tf : ℝ}, 0 < Aseed →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
-        (∀ k, KappaSeedWindowFwd
+        (∀ k, PickedBallKappaSeed.KappaSeedWindowFwd
             (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
             (Tf / c k) (Kh k)) →
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
@@ -83,14 +82,14 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
-            riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
               (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
                 (pT k) 1)) →
           (∀ k, 2 < (Tn k : ℝ)) →
           (∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
             q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -141,15 +140,15 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n)
             (D / Real.sqrt (Rc n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / Rc n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
           ((Kh n).activeStage_mono hvt) x,
         ∀ r'' : ℝ, 0 < r'' → r'' ≤ (1 / 200) →
           (Kh n).isParabolicallyRmControlledBall v
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((Kh n).stageMetric ((Kh n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) r'' := by
-  obtain ⟨ε₃, hε₃, hB⟩ := ObservedHistory.hstopE_body_deep_fixT.{u}
+  obtain ⟨ε₃, hε₃, hB⟩ := EventData.ObservedHistory.hstopE_body_deep_fixT.{u}
   refine ⟨ε₃, hε₃, ?_⟩
   intro P g F C2 Ctime pF ε C1 records hcanF hacc hord hrad hC2 q Aseed κ Tf hAs ind c hc Kh hsupK
     Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y R hsT has L hRpos _ hL hgood
@@ -176,13 +175,13 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
       ∀ x ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (t k)) (t k)) (y' k)
           (D / Real.sqrt (Rc k)),
       ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hvt : v ≤ t k), (t k : ℝ) - T / Rc k ≤ v →
-      ∀ tr : BackwardPointTrace (Kh k) ((Kh k).activeStage v) ((Kh k).activeStage (t k))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage v) ((Kh k).activeStage (t k))
         ((Kh k).activeStage_mono hvt) x,
       ∀ r'' : ℝ, 0 < r'' → r'' ≤ (1 / 200) →
         (Kh k).isParabolicallyRmControlledBall v
           (tr.point ((Kh k).activeStage v) le_rfl ((Kh k).activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume ((Kh k).stageMetric ((Kh k).activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage v) v)
             (tr.point ((Kh k).activeStage v) le_rfl ((Kh k).activeStage_mono hvt)) r'' := by
     filter_upwards [hsepWK (2 * T + 1) (by linarith only [hT]) (4 * Qb)
         (by linarith only [hQ1]),
@@ -243,7 +242,7 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
     have hst := hB (Cg := 8) (Cball := 9 * K) (Qb := Qb) (ρb := 2 * D) (β := β) hC2
       ((F.tower.history (ind k)).rescale (c k) (hc k)) (Kh k) rfl (haT k) (hsm k) (hclock k)
       (seedTrace k) le_rfl
-      (fun τ x => ObservedHistory.hpin_rescaled_of_records F records ind c hc k τ x)
+      (fun τ x => EventData.ObservedHistory.hpin_rescaled_of_records F records ind c hc k τ x)
       (hsT k) (has k) (y k) (L k / 2) hRck
       (fun v hav hvs hvw z hz hsc => hgood k v hav hvs (by linarith only [hwin, hvw]) z
         (hz.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hhalf)))
@@ -281,8 +280,8 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
         z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric (t k)) (pm k)
           (2 * D / Real.sqrt (Rc k)) := by
       intro z hz
-      have h1 := (ObservedHistory.ball_transport he rfl x (y' k) z (pm k) hz (hy' k)).mp hx2
-      rwa [ObservedHistory.stageMetric_castSucc_apply] at h1
+      have h1 := (EventData.ObservedHistory.ball_transport he rfl x (y' k) z (pm k) hz (hy' k)).mp hx2
+      rwa [EventData.ObservedHistory.stageMetric_castSucc_apply] at h1
     have haSv : aSeed k ≤ v := by
       change (aSeed k : ℝ) ≤ v
       linarith only [haSk, hTlo, hvT]
@@ -293,7 +292,7 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
       rw [div_le_iff₀ (hc k)]
       linarith only [hTfk]
     have hvolA : ENNReal.ofReal ((Aseed + 7)⁻¹ * 1 ^ 3) ≤
-        ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 := by
+        DifferentialGeometry.Geometry.Measure.ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 := by
       refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hvol k)
       have : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hAs (by linarith only [])
       simpa using this
@@ -313,4 +312,4 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
       (by linarith only [hbρ]) hctrl
   exact (hTRev.and (hφ.tendsto_atTop hmain)).mono fun n hn => hn.2 hn.1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,9 +3,11 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.Smoothing
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
+
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -22,8 +24,8 @@ section
 
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -115,7 +117,7 @@ theorem duhamel_endpoint_value_summable_sq
 omit [NeZero (Module.finrank ℝ E)] in
 theorem duhamel_into_all_tensorHs {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {t : ℝ} (ht : 0 ≤ t)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (φ : TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
     (hφ : ∀ i, Continuous (φ i))
@@ -131,7 +133,7 @@ theorem duhamel_into_all_tensorHs {g : SmoothRiemannianMetric I M} {r s : ℕ}
           tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
               h_compact hσ v = u := by
   classical
-  set bsis := tensorResolventHilbertEigenbasisSigma
+  set bsis := Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) h_compact with hbsis_def
   have hval_summable :
       Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
@@ -204,7 +206,7 @@ theorem exists_smooth_tensor_representative_of_duhamel_smoothing
       Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
         tensorSobolevWeight (I := I) (M := M) i c *
           ∫ q in (0 : ℝ)..t, (φ i q) ^ 2)) :
-    ∃ T : SmoothCcTensor g r s,
+    ∃ T : Integration.L2.SmoothSections.SmoothCcTensor g r s,
       ∀ i, tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           (T : TensorL2 r s g) i =

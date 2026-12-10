@@ -76,7 +76,7 @@ def backwardPointTraceOfPrefix (k : Fin (H.eventCount + 1))
 
 def incomingBackwardNeckOfPrefix (k : Fin (H.eventCount + 1))
     {i : Fin (H.prefixAt k).eventCount} {δ r : ℝ} {m : ℕ}
-    {neck : NormalizedNeck ((H.prefixAt k).toHistory.event i).terminal.metric δ m}
+    {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((H.prefixAt k).toHistory.event i).terminal.metric δ m}
     (N : IncomingBackwardNeck H.toHistory (Fin.castLE (Nat.le_of_lt_succ k.isLt) i) neck r) :
     IncomingBackwardNeck (H.prefixAt k).toHistory i neck r where
   radius_pos := N.radius_pos

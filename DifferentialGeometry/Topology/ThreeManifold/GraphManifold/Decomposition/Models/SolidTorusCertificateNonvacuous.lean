@@ -12,18 +12,18 @@ noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem certificate_nonvacuous :
-    Nonempty (StrongCertificate Wc RadialBand.boundary) ∧
-      rows.circle.region.Nonempty ∧
-      ∃ e₀ e₁ : rows.edge.EdgeEnd, e₀ ≠ e₁ ∧
+    Nonempty (StrongCertificate Wc Models.boundary) ∧
+      SolidTorusRows.rows.circle.region.Nonempty ∧
+      ∃ e₀ e₁ : SolidTorusRows.rows.edge.EdgeEnd, e₀ ≠ e₁ ∧
         faces.horizontal e₀ = faces.horizontal e₁ ∧
-        qOfBase (rimBase e₀.1).1 = qPlus ∧
-        qOfBase (rimBase e₁.1).1 = qMinus ∧
-        Disjoint (rows.edge.rim e₀.1) (rows.edge.rim e₁.1) := by
+        SolidTorusEdgeBase.qOfBase (rimBase e₀.1).1 = qPlus ∧
+        SolidTorusEdgeBase.qOfBase (rimBase e₁.1).1 = qMinus ∧
+        Disjoint (SolidTorusRows.rows.edge.rim e₀.1) (SolidTorusRows.rows.edge.rim e₁.1) := by
   exact
     ⟨strongCertificate,
       Exists.imp (fun _ hp => hp.1) region_nonempty,
@@ -31,4 +31,4 @@ theorem certificate_nonvacuous :
         Exists.imp (fun _ hb => ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1, hb.2.2.2.2.2.1⟩) h)
         corner_incidences⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

@@ -12,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -50,7 +50,7 @@ theorem affineFree_trace_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     LinearMap.trace ℝ E3 γ.val.linearIsometryEquiv.toLinearMap = 1 ∨
     LinearMap.trace ℝ E3 γ.val.linearIsometryEquiv.toLinearMap = 2 ∨
     LinearMap.trace ℝ E3 γ.val.linearIsometryEquiv.toLinearMap = 3 := by
-  exact DifferentialGeometry.Geometry.EuclideanAffine.trace_cases_of_lattice
+  exact DifferentialGeometry.Geometry.Affine.Crystallographic.trace_cases_of_lattice
     γ.val.linearIsometryEquiv b (affineTranslationModule_map_linearIsometryEquiv_eq G b hb γ) hpos
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

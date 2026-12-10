@@ -9,12 +9,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun q : N => TangentSpace I q)]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
@@ -82,7 +82,7 @@ theorem completeMetric_exists_unit_arm [I.Boundaryless] [NeZero (Module.finrank 
     exact edist_ne_top x y
   have hdist : (riemannianEDist I x y).toReal = dist x y := by
     rw [← IsRiemannianManifold.out (I := I), ← dist_edist]
-  obtain ⟨v, hvexp, hvnorm⟩ := minExp_of_ne_top g hEnorm x y hfin
+  obtain ⟨v, hvexp, hvnorm⟩ := Exponential.minExp_of_ne_top g hEnorm x y hfin
   have hdpos : 0 < dist x y := dist_pos.mpr hxy
   let u : TangentSpace I x := (dist x y)⁻¹ • v
   have hvinner : g.inner x v v = (dist x y) ^ 2 := by
@@ -106,4 +106,4 @@ theorem completeMetric_exists_unit_arm [I.Boundaryless] [NeZero (Module.finrank 
   intro t ht
   exact unit_intrinsic_subsegment_dist g hEnorm x u hu (dist x y) t hdpos ht.1 ht.2 hmin
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

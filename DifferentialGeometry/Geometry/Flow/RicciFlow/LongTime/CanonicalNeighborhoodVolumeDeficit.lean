@@ -39,7 +39,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -47,11 +46,10 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -59,9 +57,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem neck_case_O10 {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps C1 C2 L : ℝ} {x v : M}
+private theorem neck_case_O10 {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps C1 C2 L : ℝ} {x v : M}
     (heps : eps < 1 / 100) (nk : Geometry.Neck.SpatialNeck g eps v) (hR : 0 < metricScalarAt g x)
     (hC2 : 0 < C2) (hRv : C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g v)
     (hdist : riemannianEDistOf g x v ≤ ENNReal.ofReal (2 * C1 / Real.sqrt (metricScalarAt g x)))
@@ -90,13 +88,13 @@ private theorem neck_case_O10 {g : SmoothRiemannianMetric Topology.Manifold.Thre
       _ ≤ L * Real.sqrt (metricScalarAt g v) := mul_le_mul_of_nonneg_right hL1 hsRv.le
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem mem_ball_mono_O10 {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x y : M} {r s : ℝ}
+private theorem mem_ball_mono_O10 {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x y : M} {r s : ℝ}
     (hy : y ∈ riemannianBallOf g x r) (hrs : r ≤ s) : y ∈ riemannianBallOf g x s :=
   lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal hrs)
 
-private theorem component_case_O10 {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
-    (hg : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g) {eps C1 C2 L : ℝ} {x : M}
-    (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
+private theorem component_case_O10 {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
+    (hg : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g) {eps C1 C2 L : ℝ} {x : M}
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
     (hwhole : W.domain.carrier = connectedComponent x) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)
     (hL : 8 * C1 * Real.exp (4 * C1 * Real.sqrt C2) ≤ L) :
     ∃ z : M, ∃ ρ : ℝ, riemannianEDistOf g x z ≤
@@ -147,7 +145,7 @@ private theorem component_case_O10 {g : SmoothRiemannianMetric Topology.Manifold
     rw [hs, Real.sqrt_mul (by linarith : (0 : ℝ) ≤ C2)]
     field_simp
     ring
-  rw [hqs, euclideanUnitBallVolume_three_eq] at hmodel
+  rw [hqs, Volume.euclideanUnitBallVolume_three_eq] at hmodel
   have hpi : Real.pi < 4 := by linarith [Real.pi_lt_d2]
   have hs3 : s ^ 3 = (2 * C1) ^ 3 / Real.sqrt R ^ 3 := by rw [hs, div_pow]
   have hρ3 : (L / Real.sqrt R) ^ 3 = L ^ 3 / Real.sqrt R ^ 3 := div_pow _ _ _
@@ -168,17 +166,17 @@ private theorem component_case_O10 {g : SmoothRiemannianMetric Topology.Manifold
     nlinarith [Real.pi_pos]
   calc ballVolume g x (L / Real.sqrt R)
       ≤ ballVolume g x s := measure_mono hsub
-    _ ≤ ENNReal.ofReal (VolumeComparison.modelVolume (-(Real.sqrt (C2 * R) ^ 2)) 3 s) := hBG
+    _ ≤ ENNReal.ofReal (Volume.Model.modelVolume (-(Real.sqrt (C2 * R) ^ 2)) 3 s) := hBG
     _ ≤ ENNReal.ofReal (4 * Real.pi / 3 * s ^ 3 * E) := ENNReal.ofReal_le_ofReal hmodel
     _ < ENNReal.ofReal ((L / Real.sqrt R) ^ 3) :=
       (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkey
 
 theorem canonical_volume_deficit (C1 C2 : ℝ) :
     ∃ L : ℝ, 0 < L ∧
-      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M),
-        RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g → ∀ {eps : ℝ}, eps < 1 / 100 →
-        ∀ {x : M} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x), W.capTubeHasNeckChart eps →
+      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M),
+        RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g → ∀ {eps : ℝ}, eps < 1 / 100 →
+        ∀ {x : M} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x), W.capTubeHasNeckChart eps →
         ∃ z : M, ∃ ρ : ℝ, riemannianEDistOf g x z ≤
             ENNReal.ofReal (L / Real.sqrt (metricScalarAt g x)) ∧
           0 < ρ ∧ ρ ≤ L / Real.sqrt (metricScalarAt g x) ∧

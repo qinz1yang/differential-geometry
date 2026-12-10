@@ -15,23 +15,23 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.positiveComponentOfDiffeomorphSphereThree
-    (e : Diffeomorph (𝓡 3) Topology.Manifold.ThreeSpaceModel (Sphere 3) M ∞) :
+    (e : Diffeomorph (𝓡 3) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Sphere 3) M ∞) :
     Geometry.Neck.PositiveComponent (M := M) Set.univ :=
   Geometry.Neck.PositiveComponent.sphere e.toPartialDiffeomorph
     (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.positiveComponentOfDiffeomorphProjective
-    (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z]
-    [T2Space Z] [CompactSpace Z] (P : Geometry.Neck.ProjectivePresentation Z)
-    (e : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞) :
+    (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Z]
+    [T2Space Z] [CompactSpace Z] (P : DifferentialGeometry.Topology.ThreeManifold.ProjectivePresentation Z)
+    (e : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Z M ∞) :
     Geometry.Neck.PositiveComponent (M := M) Set.univ :=
   Geometry.Neck.PositiveComponent.projective Z P e.toPartialDiffeomorph
     (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
@@ -42,8 +42,7 @@ namespace DifferentialGeometry.Geometry.Neck
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff
 
 theorem nonempty_positiveComponent_sphereThree :
@@ -66,9 +65,9 @@ private theorem trans_target_private {n : WithTop ℕ∞}
   rfl
 
 variable {M : Type} [TopologicalSpace M]
-  [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+  [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
 
-private theorem curvatureFormat_eq_vec4 {x : M} (v w : TangentSpace ThreeSpaceModel x) :
+private theorem curvatureFormat_eq_vec4 {x : M} (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
     (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
   funext i
   fin_cases i <;> simp [vec4]
@@ -89,16 +88,16 @@ theorem nonempty_positiveComponent_of_univ_eq {U : Set M} (h : Set.univ = U)
   h ▸ hP
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.nonempty_positiveComponent_transport_sphereThree
-    (e : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
-      DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 3) M ∞)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
+      DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
+      (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) M ∞)
     (hsrc : e.source = Set.univ) :
     Nonempty (Geometry.Neck.PositiveComponent (M := M) (e '' Set.univ)) := by
-  let F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
-      DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 3)
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 3) ∞ :=
-    (Diffeomorph.refl (𝓡 3) (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 3) ∞).toPartialDiffeomorph
+  let F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
+      DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
+      (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3)
+      (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) ∞ :=
+    (Diffeomorph.refl (𝓡 3) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) ∞).toPartialDiffeomorph
   have hFsrc : F.source = Set.univ := rfl
   have hFtgt : F.target = Set.univ := rfl
   refine ⟨Geometry.Neck.PositiveComponent.sphere (PartialDiffeomorph.trans F e) ?_ ?_⟩

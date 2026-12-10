@@ -16,10 +16,10 @@ noncomputable section
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 section SameLine
 
@@ -29,8 +29,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_busemann_unit_gradients_of_opposite_sum_zero
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (hRic : ∀ y : M, ∀ v : TangentSpace I y, 0 ≤ ricciTensor g y v v)
@@ -53,7 +53,7 @@ theorem intrinsic_busemann_unit_gradients_of_opposite_sum_zero
   let bminus : M → ℝ := fun y ↦ ⨅ t : ℝ,
     (riemannianEDistOf g y (gamma (-t))).toReal - t
   obtain ⟨hplusDiff, hminusDiff⟩ :=
-    intrinsic_busemann_mdifferentiable_of_opposite_sum_zero g hcomplete hRic gamma hline hsum
+    Busemann.Ray.intrinsic_busemann_mdifferentiable_of_opposite_sum_zero g hcomplete hRic gamma hline hsum
   have hreverse (s t : ℝ) :
       riemannianEDistOf g (gamma (-s)) (gamma (-t)) = ENNReal.ofReal |s - t| := by
     rw [hline]
@@ -62,9 +62,9 @@ theorem intrinsic_busemann_unit_gradients_of_opposite_sum_zero
   refine ⟨hplusDiff, hminusDiff, ?_⟩
   intro x
   obtain ⟨phi, U, hU, hxU, hphi, hphiEq, hphiUpper, _hphiLap, hphiUnit⟩ :=
-    busemannFunction_exists_smooth_unit_upper_support g hcomplete hRic gamma hline x 1 one_pos
+    Busemann.Ray.busemannFunction_exists_smooth_unit_upper_support g hcomplete hRic gamma hline x 1 one_pos
   obtain ⟨psi, V, hV, hxV, hpsi, hpsiEq, hpsiUpper, _hpsiLap, hpsiUnit⟩ :=
-    busemannFunction_exists_smooth_unit_upper_support g hcomplete hRic
+    Busemann.Ray.busemannFunction_exists_smooth_unit_upper_support g hcomplete hRic
       (fun t : ℝ ↦ gamma (-t)) hreverse x 1 one_pos
   have hphiDiff : MDifferentiableAt I 𝓘(ℝ, ℝ) phi x :=
     ((hphi x hxU).contMDiffAt (hU.mem_nhds hxU)).mdifferentiableAt (by simp)
@@ -90,7 +90,7 @@ theorem intrinsic_busemann_unit_gradients_of_opposite_sum_zero
 
 end SameLine
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 end
 end
@@ -101,17 +101,17 @@ noncomputable section
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 abbrev CylinderBusemannUnitGradient.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev CylinderBusemannUnitGradient.Cyl3 := CylinderBusemannUnitGradient.Sphere3 × ℝ
 abbrev CylinderBusemannUnitGradient.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_opposite_busemann_unit_gradients_on_cylinder
     (g : SmoothRiemannianMetric CylinderBusemannUnitGradient.ICyl3 CylinderBusemannUnitGradient.Cyl3)
     (hcomplete : RiemannianMetricComplete g)
@@ -146,6 +146,6 @@ theorem exists_opposite_busemann_unit_gradients_on_cylinder
   exact ⟨gamma, hsmooth, hgeo, hheight, hline, hplusCont, hminusCont,
     hsigned, hsum, hplusDiff, hminusDiff, hunit⟩
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 end

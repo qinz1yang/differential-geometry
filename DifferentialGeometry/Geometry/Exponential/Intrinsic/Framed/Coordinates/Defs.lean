@@ -4,20 +4,18 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Set
 open scoped Bundle Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 universe u uE uH
 
@@ -33,17 +31,17 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 noncomputable def intrinsicFrameCLM
     (g : SmoothRiemannianMetric I M) (p : M) : E →L[Real] E :=
   LinearMap.toContinuousLinearMap
-    (normalFrame (I := I) g p).toLinearEquiv.toLinearMap
+    (NormalCoordinates.normalFrame (I := I) g p).toLinearEquiv.toLinearMap
 
 noncomputable def intrinsicFrameCLE
     (g : SmoothRiemannianMetric I M) (p : M) : E ≃L[Real] E := by
-  let L : E ≃ₗ[Real] E := (normalFrame (I := I) g p).toLinearEquiv
+  let L : E ≃ₗ[Real] E := (NormalCoordinates.normalFrame (I := I) g p).toLinearEquiv
   exact L.toContinuousLinearEquiv
 
 section
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 noncomputable def intrinsicFramedExp
     [PseudoEMetricSpace M]
@@ -75,7 +73,7 @@ noncomputable def intrinsicFrameMetric
 
 end
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates

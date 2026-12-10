@@ -8,11 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology
 open scoped ContDiff
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -23,12 +22,12 @@ theorem nonneg_coefficientRm04_of_eventual_sectional_lower_bound {U D : Set E}
     (hpos : ∀ w ∈ D, ∀ v : E, v ≠ 0 → 0 < b w v v) {ε : ℕ → ℝ}
     (hε : Tendsto ε atTop (𝓝 0))
     (hlow : ∀ᶠ i in atTop, ∀ w ∈ D, ∀ v u : E,
-      -ε i * (B i w v v * B i w u u - (B i w v u) ^ 2) ≤ coefficientRm04 (B i) w v u u v) :
-    ∀ w ∈ D, ∀ v u : E, 0 ≤ coefficientRm04 b w v u u v := by
+      -ε i * (B i w v v * B i w u u - (B i w v u) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (B i) w v u u v) :
+    ∀ w ∈ D, ∀ v u : E, 0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b w v u u v := by
   apply DifferentialGeometry.Geometry.Metric.nonneg_coefficientRm04_of_tendsto_jet2
     hU hDU hB hb
   · intro w hw
-    exact tendsto_jet2_of_mapCPConvergenceOn hU hDU hB hb hconv hw
+    exact DifferentialGeometry.Geometry.Metric.Convergence.Curvature.tendsto_jet2_of_mapCPConvergenceOn hU hDU hB hb hconv hw
   · exact hpos
   · exact hε
   · exact hlow
@@ -38,4 +37,4 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

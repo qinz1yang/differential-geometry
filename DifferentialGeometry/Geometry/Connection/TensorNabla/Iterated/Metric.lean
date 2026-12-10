@@ -9,8 +9,8 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tenso
 @[expose] public section
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -26,7 +26,7 @@ def metricCovariantDerivative (g : SmoothRiemannianMetric I M) (s : ℕ)
   letI := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 1)
   exact (trivializationAt (Tensor0SModel (s + 1) ℝ E)
     (fun x => Tensor0SSpace (s + 1) I x) x).symm x
-    (totalCovDerivTensor0SModelAt (𝕜 := ℝ) (E := E) s
+    (Iterated.totalCovDerivTensor0SModelAt (𝕜 := ℝ) (E := E) s
       (fderivWithin ℝ
         (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x T)
         (Set.range I) (extChartAt I x x))
@@ -47,17 +47,17 @@ theorem covariantDerivativeStep_metricTensorField_eq_zero
       (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M)
     (hmc : IsMetricCompatible cov g) :
-    covariantDerivativeStep cov hcov 2 (metricTensorField g) = 0 := by
+    covariantDerivativeStep cov hcov 2 (MetricCompatibility.Tensor.metricTensorField g) = 0 := by
   refine DFunLike.ext _ _ (fun x => ?_)
-  refine Tensor0SBundle.tensor0SSpace_ext (I := I) 3 x (fun slots => ?_)
+  refine TensorField.tensor0SSpace_ext (I := I) 3 x (fun slots => ?_)
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (slots 0)
   have hslots : slots = Fin.cons (X x) (Fin.tail slots) := by
     rw [hX]
     exact (Fin.cons_self_tail slots).symm
   rw [hslots, covariantDerivativeStep_apply,
-    Tensor0SBundle.totalNabla0SFun_apply_section]
-  rw [Tensor0SBundle.nabla_metric_zero (I := I) cov g hmc X x]
+    Iterated.totalNabla0SFun_apply_section]
+  rw [MetricCompatibility.Tensor.nabla_metric_zero (I := I) cov g hmc X x]
   rfl
 
 omit [SigmaCompactSpace M] [CompleteSpace E] in
@@ -67,7 +67,7 @@ theorem covariantDerivativeStep_zero
       (∞ : WithTop ℕ∞))
     (s : ℕ) :
     covariantDerivativeStep cov hcov s
-        (0 : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        (0 : Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) s) = 0 := by
   have h := (covariantDerivativeStep_add (I := I) cov hcov s 0 0).symm
   rw [add_zero] at h
@@ -84,7 +84,7 @@ theorem iteratedCovariantDerivative_metricTensorField_succ_eq_zero
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M) (hmc : IsMetricCompatible cov g) (a : ℕ) :
-    iteratedCovariantDerivative cov hcov 2 (metricTensorField g) (a + 1) = 0 := by
+    iteratedCovariantDerivative cov hcov 2 (MetricCompatibility.Tensor.metricTensorField g) (a + 1) = 0 := by
   induction a with
   | zero =>
       rw [show (0 + 1 : ℕ) = 1 from rfl, iteratedCovariantDerivative_succ]

@@ -5,13 +5,12 @@ public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -32,7 +31,7 @@ theorem curvatureDerivativeNorm_scaleMetric (g : SmoothRiemannianMetric I M)
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [scaleMetric_inner, Real.sq_sqrt hc.le]
-  have hscale := Geometry.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
+  have hscale := DifferentialGeometry.Geometry.Metric.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
     g (Real.sqrt c) (Real.sqrt_pos.mpr hc) k x
   rw [hmetric] at hscale
   simpa only [curvatureDerivativeNorm, tensor0SFiberNorm,

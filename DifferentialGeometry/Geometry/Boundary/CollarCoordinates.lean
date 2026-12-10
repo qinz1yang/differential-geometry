@@ -38,11 +38,11 @@ private theorem exists_open_initial_strip
   exact (hz.2.2.trans (min_le_right _ _)).trans_lt (half_lt_self hδ)
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_collar_coordinates_of_one_sided
@@ -54,7 +54,7 @@ theorem exists_collar_coordinates_of_one_sided
     (hderiv : HasMFDerivWithinAt 𝓘(ℝ) I (fun t ↦ φ (x, t)) (Icc 0 τ) 0
       (ContinuousLinearMap.toSpanSingleton ℝ v))
     (hinward : ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-      v = boundaryInclusionMfderiv x w + c • inwardCoord x) :
+      v = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) :
     ∃ d : OpenPartialHomeomorph (BoundaryManifold I M × EuclideanHalfSpace 1) M,
       (x, 0) ∈ d.source ∧
       d.source ⊆ B ×ˢ {t : EuclideanHalfSpace 1 | t.1 0 < τ} ∧
@@ -126,9 +126,9 @@ theorem exists_collar_coordinates_of_one_sided
     refine ⟨tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x w, r, hr, ?_⟩
     dsimp only [vE]
     rw [hvw, map_add, map_smul, boundaryInclusionMfderiv_model]
-    have hh := inwardCoord_eq x
-    change inwardCoord x = hI.inwardCoordE at hh
-    change _ + r • inwardCoord x = _
+    have hh := DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord_eq x
+    change DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x = hI.inwardCoordE at hh
+    change _ + r • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x = _
     rw [hh]
     rfl
   obtain ⟨d₀, hpd₀, hd₀V, hd₀, hd₀i, hd₀zero, hd₀eq⟩ :=

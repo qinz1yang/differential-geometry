@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem one_add_cos_comparisonAngle_double_le
     {κ r ℓ μ : ℝ} (hκ : 0 ≤ κ) (hr : 0 < r)
@@ -28,7 +28,7 @@ theorem one_add_cos_comparisonAngle_double_le
   rcases hκ.eq_or_lt with hκ | hκ
   · subst κ
     simp only [zero_pow (by decide : 2 ≠ 0), comparisonAngleNegCurvature_zero]
-    rw [cos_comparisonAngle hr hℓ0 hlo hup]
+    rw [Toponogov.cos_comparisonAngle hr hℓ0 hlo hup]
     have hprod := mul_nonneg (show 0 ≤ ℓ - r by linarith)
       (show 0 ≤ 2 * r - ℓ by linarith)
     have hmr := mul_le_mul_of_nonneg_left hℓ hr.le
@@ -85,7 +85,7 @@ theorem pi_sub_lt_comparisonAngle_double
   rw [cos_pi_sub] at hc
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -93,7 +93,7 @@ set_option autoImplicit false
 
 open Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparisonAngle_double_bounds_of_le_radius
     {κ r ℓ μ b : ℝ} (hκ : 0 ≤ κ) (hr : 0 < r) (hrb : r ≤ b)
@@ -106,4 +106,4 @@ theorem comparisonAngle_double_bounds_of_le_radius
   exact ⟨one_add_cos_comparisonAngle_double_le hκ hr hμ hμ1 hrℓ hℓ hκr,
     fun τ hτ hbudget => pi_sub_lt_comparisonAngle_double hκ hr hμ hμ1 hrℓ hℓ hκr hτ hbudget⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

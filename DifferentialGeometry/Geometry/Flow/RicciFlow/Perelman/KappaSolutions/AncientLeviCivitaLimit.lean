@@ -49,11 +49,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood
-open _root_.Bundle Filter Set DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open _root_.Bundle Filter Set DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric.Convergence.Coordinates
 open DifferentialGeometry.Geometry.Operator
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -63,12 +60,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 private theorem solution_chartChristoffel_jets_continuousWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (p : M) {y : E} (hy : y ∈ (extChartAt I p).target)
     (i j k : Fin (Module.finrank ℝ E)) (r : ℕ) :
     ContinuousWithinAt
-      (fun s => iteratedFDeriv ℝ r (chartChristoffel (I := I) (S.metric s) p i j k) y)
+      (fun s => iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric s) p i j k) y)
       (Iic b) t := by
   rw [continuousWithinAt_iff_continuousAt_domRestrict _ (s := Iic b) (x := t) ht]
   apply tendsto_iff_seq_tendsto.mpr
@@ -81,19 +78,19 @@ private theorem solution_chartChristoffel_jets_continuousWithinAt
   have hchr := mapCInfConvergence_chartChristoffel_of_gram
     (fun n => S.metric (τ n).val) (S.metric t) p hW (fun _ hx => hx) hgram i j k
   have hs (s : ℝ) : ContDiffOn ℝ ∞
-      (chartChristoffel (I := I) (S.metric s) p i j k) (extChartAt I p).target := by
+      (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric s) p i j k) (extChartAt I p).target := by
     simpa only [hW.interior_eq] using
       chartChristoffel_contDiffOn_interior (I := I) (S.metric s) p i j k
-  exact (MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv hW isCompact_singleton
+  exact (Calculus.MapConvergence.MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv hW isCompact_singleton
     (singleton_subset_iff.mpr hy) hchr (fun n => hs (τ n).val) (hs t) r).tendsto_at
       (mem_singleton y)
 
 private theorem solution_chartChristoffel_continuousWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (p : M) {y : E} (hy : y ∈ (extChartAt I p).target)
     (i j k : Fin (Module.finrank ℝ E)) :
-    ContinuousWithinAt (fun s => chartChristoffel (I := I) (S.metric s) p i j k y)
+    ContinuousWithinAt (fun s => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric s) p i j k y)
       (Iic b) t := by
   rw [continuousWithinAt_iff_continuousAt_domRestrict _ (s := Iic b) (x := t) ht]
   apply tendsto_iff_seq_tendsto.mpr
@@ -105,7 +102,7 @@ private theorem solution_chartChristoffel_continuousWithinAt
   have hchr := mapCInfConvergence_chartChristoffel_of_gram
     (fun n => S.metric (τ n).val) (S.metric t) p
     (isOpen_extChartAt_target (I := I) p) (fun _ hx => hx) hgram i j k
-  exact (tendstoUniformlyOn_of_cPConvergence
+  exact (Calculus.MapConvergence.tendstoUniformlyOn_of_cPConvergence
     (hchr {y} isCompact_singleton (singleton_subset_iff.mpr hy) 0)).tendsto_at
       (mem_singleton y)
 
@@ -119,7 +116,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -129,7 +125,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem solution_leviCivita_continuousWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (σ : (x : M) → TangentSpace I x) (x : M)
     (hσ : MDifferentiableAt I (I.tangent) (fun y => TotalSpace.mk' E y (σ y)) x)
@@ -161,7 +157,7 @@ theorem solution_leviCivita_continuousWithinAt
     (continuousWithinAt_const.add hcorr)
 
 private theorem solution_leviCivita_mem_at_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (hab : a < b) (K : (x : M) → Submodule ℝ (TangentSpace I x))
     (σ : (x : M) → TangentSpace I x) (x : M)
@@ -185,8 +181,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -196,11 +192,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem solution_nabla0S_eval_continuousWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (n : ℕ)
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (α : Tensor0SField (I := I) (M := M) (n := ∞) n)
+    (α : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) n)
     (x : M) (slots : Fin n → TangentSpace I x) :
     ContinuousWithinAt
       (fun s => nabla0SFun n (S.connection s) X α x slots) (Iic b) t := by
@@ -215,11 +211,11 @@ theorem solution_nabla0S_eval_continuousWithinAt
           (S.connection s (fun p => V i p) x (X x)))) := by
     funext s
     rw [← hslots]
-    exact nabla0SFun_eval_smooth_slots (S.connection s) X V α x
+    exact Regularity.nabla0SFun_eval_smooth_slots (S.connection s) X V α x
   rw [heq]
   apply continuousWithinAt_const.sub
   refine tendsto_finsetSum _ fun i _ => ?_
-  apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) n x (α x)).cont.continuousAt.comp_continuousWithinAt
+  apply (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) n x (α x)).cont.continuousAt.comp_continuousWithinAt
   apply continuousWithinAt_pi.mpr
   intro j
   by_cases hji : j = i
@@ -231,17 +227,17 @@ theorem solution_nabla0S_eval_continuousWithinAt
       (continuousWithinAt_const : ContinuousWithinAt (fun _ : ℝ => V j x) (Iic b) t)
 
 theorem solution_nabla0S_continuousWithinAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (n : ℕ)
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (α : Tensor0SField (I := I) (M := M) (n := ∞) n) (x : M) :
+    (α : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) n) (x : M) :
     ContinuousWithinAt (fun s => nabla0SFun n (S.connection s) X α x) (Iic b) t := by
   classical
-  let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) n x
+  let e := DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) n x
   let basis := Module.finBasis ℝ (TangentSpace I x)
-  let B := continuousMultilinearMapBasis basis n
-  let f : ℝ → Tensor0SSpace n I x := fun s => nabla0SFun n (S.connection s) X α x
+  let B := DifferentialGeometry.Geometry.TensorField.Coordinates.continuousMultilinearMapBasis basis n
+  let f : ℝ → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace n I x := fun s => nabla0SFun n (S.connection s) X α x
   change ContinuousWithinAt f (Iic b) t
   rw [e.toHomeomorph.isInducing.continuousWithinAt_iff]
   change ContinuousWithinAt (fun s => e (f s)) (Iic b) t
@@ -250,19 +246,19 @@ theorem solution_nabla0S_continuousWithinAt
         e (f s) (fun i => basis (j i)) • B j) := by
     funext s
     symm
-    simpa only [B, continuousMultilinearMapBasis_repr] using B.sum_repr (e (f s))
+    simpa only [B, DifferentialGeometry.Geometry.TensorField.Coordinates.continuousMultilinearMapBasis_repr] using B.sum_repr (e (f s))
   rw [heq]
   refine tendsto_finsetSum _ fun j _ => ?_
   exact (solution_nabla0S_eval_continuousWithinAt S hS hcarrier hregular ht n X α x
     (fun i => basis (j i))).smul tendsto_const_nhds
 
 theorem solution_nabla0S_mem_at_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b)
     (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (n : ℕ) (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (α : Tensor0SField (I := I) (M := M) (n := ∞) n)
-    (x : M) (K : Submodule ℝ (Tensor0SSpace n I x))
+    (α : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) n)
+    (x : M) (K : Submodule ℝ (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace n I x))
     (hmem : ∀ t ∈ Ioo a b, nabla0SFun n (S.connection t) X α x ∈ K) :
     nabla0SFun n (S.connection b) X α x ∈ K := by
   apply K.isClosed_of_finiteDimensional.mem_of_tendsto

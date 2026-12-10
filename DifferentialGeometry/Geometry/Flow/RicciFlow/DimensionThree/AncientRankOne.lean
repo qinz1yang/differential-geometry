@@ -58,9 +58,9 @@ public section
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -71,7 +71,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [SigmaCompactSpace M]
 
 private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T a : ℝ} (ha : a < T)
     (hcarrier : Iic T ⊆ D.carrier) (hregular : Iio T ⊆ D.regular)
     (hcomplete : ∀ t ≤ T, RiemannianMetricComplete (S.metric t))
@@ -85,7 +85,7 @@ private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
       Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
         (metricAlgebraicCurvatureTensorAt (S.metric t) x)) ≤ 1 := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  let D₀ := RealTimeInterval.infiniteClosed a a le_rfl
+  let D₀ := Analysis.TimeInterval.RealTimeInterval.infiniteClosed a a le_rfl
   let U := S
   have hU : IsSolutionOn U D₀ := isSolutionOn_timeRestrict hS
     (fun r hr => hcarrier (hr.trans ha.le)) (fun r hr => hregular (hr.trans ha))
@@ -106,8 +106,8 @@ private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
         (fun q hq => hcarrier (hq.trans hr)) (fun q hq => hregular (hq.trans_le hr))
         (fun q hq => hcomp q (hq.trans hr)) hdim3 x) v
   have hinit : V.metric a = cylinderMetric (G.metric a) := by
-    change Diffeomorph.pullbackMetricCross (S.metric a) Phi = _
-    rw [show Diffeomorph.pullbackMetricCross (S.metric a) Phi =
+    change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric a) Phi = _
+    rw [show DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric a) Phi =
       (G.metric a).prod (euclideanMetric (E := ℝ)) from hp a le_rfl]
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -124,8 +124,8 @@ private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
         normSq0S (V.metric r) y 4 (V.rm04 r y) ≤ K := by
       obtain ⟨K, hK, hKbound⟩ := hbound (a - 1) t (by linarith) ht.le
       refine ⟨K, hK, fun r hr y => ?_⟩
-      change normSq0S (Diffeomorph.pullbackMetricCross (S.metric r) Phi) y 4
-        (metricRm04At (Diffeomorph.pullbackMetricCross (S.metric r) Phi) y) ≤ K
+      change normSq0S (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric r) Phi) y 4
+        (metricRm04At (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric r) Phi) y) ≤ K
       rw [riemannNormSq_cross]
       exact hKbound r hr (Phi y)
     have hr := curvatureOperatorImageAt_finrank_le_one_of_initial_cylinder V hV
@@ -143,8 +143,8 @@ private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
       rw [← metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank _ _ hdim3,
         ← metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank _ _ hdim]
       change DimensionThree.metricCurvatureOperatorRankAt
-        (Diffeomorph.pullbackMetricCross (S.metric t) Phi) (Phi.symm x) hdim3 = _
-      rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Phi) (Phi.symm x) hdim3 = _
+      rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
         DimensionThree.metricCurvatureOperatorRankAt_localPull _ _ _ _ hdim3 hdim]
       simp only [Phi.apply_symm_apply]
     exact heq ▸ hr
@@ -161,10 +161,10 @@ private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
   rw [closure_Iio]
   exact ht
 
-open Geometry.Riemannian.Topology in
+open DifferentialGeometry.Topology.Covering in
 theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_rank_one
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T : ℝ}
     (hcarrier : Iic T ⊆ D.carrier) (hregular : Iio T ⊆ D.regular)
     (hcomplete : ∀ t ≤ T, RiemannianMetricComplete (S.metric t))

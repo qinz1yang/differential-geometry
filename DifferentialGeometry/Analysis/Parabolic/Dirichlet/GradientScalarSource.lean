@@ -14,12 +14,9 @@ namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 open _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -63,9 +60,9 @@ private theorem hasWeakPartialDeriv_of_spacetime_representatives
 
 theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_scalar_source
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -79,7 +76,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_scalar_source
     {hX : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
+      |Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
       (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
@@ -98,11 +95,11 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_scalar_source
     (hηs : tsupport η ⊆ Ω₀) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
-    let σ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) q α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let σ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) q α p.2
     let r := fun p => ρ p / σ p
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
     ∃ H : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
       (∀ i k, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k (fun z => H i k (t, z))
@@ -111,10 +108,10 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_scalar_source
       ∃ B : Fin (Module.finrank ℝ EuN) → ℝ × EuStd → ℝ,
       let Q := fun k j p => ∑ i, (η p.2 / r p) * A i j p * H k i p
       let E := fun k j p => ∑ i,
-        (σ p * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
+        (σ p * Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2) *
           fderiv ℝ η p.2 (EuclideanSpace.single i 1) * V k p
       let P := fun i j (p : ℝ × EuStd) =>
-        (σ p * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
+        (σ p * Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2) *
           fderiv ℝ η p.2 (EuclideanSpace.single i 1)
       (∀ k j, MemLp (Q k j) 2 ν) ∧ (∀ k, MemLp (B k) 2 ν) ∧
       ∀ k, ∃ v : Lp (H1ComplDirichlet q) 2 μ,
@@ -152,8 +149,8 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_scalar_source
               dirichletLocalWeakPartialLp q α hΩ₀
                 (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
                 (hΩ₀Ω.trans (subset_closure.trans hΩs)) i (v t) y *
-                (MetricExtension.densityOnEuclid q α y *
-                  MetricExtension.invGramOnEuclid (G.metric t) α i j y) *
+                (Elliptic.densityOnEuclid q α y *
+                  Elliptic.invGramOnEuclid (G.metric t) α i j y) *
                 dirichletLocalWeakPartialLp q α hΩ₀
                   (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
                   (hΩ₀Ω.trans (subset_closure.trans hΩs)) j (z t) y) ∂μ) ∧

@@ -25,13 +25,13 @@ theorem rawPrefix_trans {H J K : RetainedCoreHistory.{u}}
   stage_eq j := (I'.stage_eq (j.castLE (Nat.succ_le_succ I.count_le))).trans (I.stage_eq j)
   event_heq j := (I'.event_heq (j.castLE I.count_le)).trans (I.event_heq j)
 
-private theorem prefix_cast_point_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
+private theorem prefix_cast_point_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q)
     (x : P.Carrier) : HEq (h ▸ x) x := by
   cases h
   exact HEq.rfl
 
 private theorem prefix_crossing_iff
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
     {x : P.Carrier} {y : Q.Carrier} {x' : P'.Carrier} {y' : Q'.Carrier}
@@ -81,7 +81,7 @@ theorem prefixPullTrace_point_heq {H J : RetainedCoreHistory.{u}}
   prefix_cast_point_heq _ _
 
 private theorem prefix_label_of_event_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
     {p : CutoffParameters}
@@ -94,7 +94,7 @@ private theorem prefix_label_of_event_heq
     (ell' : Nonempty E'.transition.trace.tubes.Index → ℝ) (hell : HEq ell' ell)
     (b' : E'.toMetricCutCapEvent.RetainedBoundaryIndex) :
     ∃ b : E.toMetricCutCapEvent.RetainedBoundaryIndex,
-      HEq b b' ∧ (∀ z : standardCapWindow p.modelRadius,
+      HEq b b' ∧ (∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius,
         HEq ((S b).window z) ((S' b').window z)) ∧
       (S b).neck.scale = (S' b').neck.scale ∧ ell ⟨b.val.1⟩ = ell' ⟨b'.val.1⟩ := by
   cases hP
@@ -111,7 +111,7 @@ theorem prefix_fine_cap_label {H J : RetainedCoreHistory.{u}} (I : RawInitialPre
     (R : GeometricCutoffRecord H.toHistory i p)
     (b' : (J.toHistory.event (i.castLE I.count_le)).RetainedBoundaryIndex) :
     ∃ b : (H.toHistory.event i).RetainedBoundaryIndex,
-      HEq b b' ∧ (∀ z : standardCapWindow p.modelRadius,
+      HEq b b' ∧ (∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius,
         HEq ((R.static b).window z) (((I.transportRecord R).static b').window z)) ∧
       (R.static b).neck.scale = ((I.transportRecord R).static b').neck.scale ∧
       R.nominalRadius ⟨b.val.1⟩ = (I.transportRecord R).nominalRadius ⟨b'.val.1⟩ := by
@@ -133,7 +133,7 @@ theorem prefix_part_of_fine_cap_trace
     (B : BackwardPointTrace J.toHistory (i.castLE I.count_le).succ last
       ((show (i.castLE I.count_le).succ ≤ k.castLE (Nat.succ_le_succ I.count_le) from hik).trans hklast) y)
     (b' : (J.toHistory.event (i.castLE I.count_le)).RetainedBoundaryIndex)
-    (z : standardCapWindow p.modelRadius)
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)
     (hanchor : B.point (i.castLE I.count_le).succ le_rfl ((show (i.castLE I.count_le).succ ≤ k.castLE (Nat.succ_le_succ I.count_le) from hik).trans hklast) =
       ((I.transportRecord R).static b').window z) :
     ∃ (x : (H.stage k).Carrier) (B0 : BackwardPointTrace H.toHistory i.succ k hik x)
@@ -159,7 +159,7 @@ theorem prefix_part_of_fine_cap_trace
     rw [show J.time (i.castLE I.count_le).succ = H.time i.succ from I.time_eq i.succ]
 
 private theorem prefix_before_of_event_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
     (C : ℝ≥0) (q T : ℝ) :
@@ -212,7 +212,7 @@ theorem exists_uniform_expiry_of_original_fine_prefix
     dsimp only [T] at ht
     linarith [abs_nonneg H.horizon]
 
-theorem rawPrefix_of_le {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem rawPrefix_of_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (step : ∀ n, RawInitialPrefix (F.tower.history n) (F.tower.history (n + 1)))
     (m n : ℕ) (hmn : m ≤ n) : RawInitialPrefix (F.tower.history m) (F.tower.history n) := by
@@ -235,8 +235,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-theorem event_index_lt_of_birth_le_prefix_horizon._proof_1_1
-    {H J : ObservedHistory.{u}} (hprefix : H.IsPrefixOf J) (j : Fin J.eventCount)
+theorem History._proof_1_1
+    {H J : EventData.ObservedHistory.{u}} (hprefix : H.IsPrefixOf J) (j : Fin J.eventCount)
     (hcount : (J.activeStage
       ⟨H.horizon, H.horizon_nonneg, hprefix.horizon_le⟩).val = H.eventCount)
     (hindex : j.val + 1 ≤
@@ -251,7 +251,7 @@ theorem exists_unique_original_event_of_birth_le_prefix_horizon
     (j : Fin J.eventCount) (hj : J.time j.succ ≤ H.horizon) :
     ∃! i : Fin H.eventCount, i.castLE I.count_le = j := by
   let i : Fin H.eventCount :=
-    ⟨j.val, DifferentialGeometry.RicciFlow.Surgery.Topology.event_index_lt_of_isPrefix hprefix j hj⟩
+    ⟨j.val, DifferentialGeometry.RicciFlow.Surgery.History.event_index_lt_of_isPrefix hprefix j hj⟩
   refine ⟨i, Fin.ext rfl, ?_⟩
   intro i' hi'
   apply Fin.ext
@@ -259,7 +259,7 @@ theorem exists_unique_original_event_of_birth_le_prefix_horizon
   exact hval
 
 private theorem metric_data_of_retained_event_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E) :
     (∀ v : ℝ, HEq (E'.incoming.flow.metric v) (E.incoming.flow.metric v)) ∧
@@ -309,7 +309,7 @@ theorem raw_prefix_original_event_data
     I.stage_eq i.succ, hincoming, hterminal, houtput, I.transportRecord_preserves R⟩
 
 theorem exists_fixed_history_for_bounded_event_queries
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (step : ∀ n, RawInitialPrefix (F.tower.history n) (F.tower.history (n + 1)))
     (Tmax : ℝ) :
@@ -340,7 +340,7 @@ theorem exists_fixed_history_for_bounded_event_queries
   have hhorizon : ∀ n : ℕ, (F.tower.history n).toHistory.horizon = (n : ℝ) :=
     fun n => F.tower.horizon_eq n
   obtain ⟨N, hTN, hprefix⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_prefix_containing_events_before
+    DifferentialGeometry.RicciFlow.Surgery.History.exists_prefix_containing_events_before
       hmono hhorizon Tmax
   refine ⟨N, hTN, ?_⟩
   intro n hNn
@@ -365,7 +365,7 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
@@ -391,7 +391,7 @@ private theorem splice_event_bounds
   intro q j
   by_cases hj : J.time j.succ ≤ H.horizon
   · let i : Fin H.eventCount :=
-      ⟨j.val, DifferentialGeometry.RicciFlow.Surgery.Topology.event_index_lt_of_isPrefix hp j hj⟩
+      ⟨j.val, DifferentialGeometry.RicciFlow.Surgery.History.event_index_lt_of_isPrefix hp j hj⟩
     have hi : i.castLE I.count_le = j := Fin.ext rfl
     have htime : J.time j.succ = H.time i.succ := by
       rw [← hi]
@@ -430,9 +430,9 @@ private theorem splice_event_bounds
 
 theorem exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
-    ∃ (fixed : StaticCapScaffold) (recenter : ℝ),
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ),
     (4 ≤ recenter ∧ ∃ (A : ℝ) (hA : 0 < A),
-      fixed = StaticCapScaffold.ofCollarLength A hA ∧
+      fixed = DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.ofCollarLength A hA ∧
       StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
       PreparedDistanceClassProvider.{u} fixed recenter Cdist := by
   classical
@@ -464,18 +464,18 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality_wi
     neckRadius_pos := fun _ _ => one_pos
     protectedRadius_pos := fun _ _ => one_pos
     fixed := fixed
-    modelRadius := max DcapRequest (max DN (Geometry.Neck.StandardCap.standardCapL + 1))
+    modelRadius := max DcapRequest (max DN (DifferentialGeometry.Geometry.Neck.standardCapL + 1))
     modelRadius_pos := hDcapRequest.trans_le (le_max_left _ _)
     modelOrder := max mN mcapRequest
     modelAccuracy := min εN (min εcapRequest (1 / 2))
     modelAccuracy_pos := lt_min hεN (lt_min hεcapRequest (by norm_num))
     recenterConstant := recenter
     recenterConstant_ge_four := hrec.1 }
-  have hmodel : Geometry.Neck.StandardCap.standardCapL + 1 ≤ p₀.modelRadius :=
-    (le_max_right DN (Geometry.Neck.StandardCap.standardCapL + 1)).trans (le_max_right _ _)
-  have hcap : StandardCap.transitionEnd < p₀.modelRadius + 1 := by
+  have hmodel : DifferentialGeometry.Geometry.Neck.standardCapL + 1 ≤ p₀.modelRadius :=
+    (le_max_right DN (DifferentialGeometry.Geometry.Neck.standardCapL + 1)).trans (le_max_right _ _)
+  have hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 := by
     have h := hmodel
-    rw [Geometry.Neck.StandardCap.standardCapL_eq_transitionEnd] at h
+    rw [DifferentialGeometry.Geometry.Neck.standardCapL_eq_transitionEnd] at h
     linarith
   have hδrec : p₀.recenterConstant * δb ≤ 1 / 2 := by
     have hd : δb ≤ (2 * recenter)⁻¹ :=
@@ -500,7 +500,7 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality_wi
   intro H IH p old hHB hold hcontrol
   have hfixed : p.fixed = fixed := hold.1
   have hrc : p.recenterConstant = recenter := hold.2.2.2.2.1
-  have hcapH : StandardCap.transitionEnd < p.modelRadius + 1 := by
+  have hcapH : DifferentialGeometry.Geometry.Neck.transitionEnd < p.modelRadius + 1 := by
     rw [hold.2.1]
     exact hcap
   have hncH := hnoncollapse H IH p old hHB.le hold
@@ -541,8 +541,8 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality_wi
     hclassJ, hncSame, hstaticJ, hmetric, hpast, hwinJ, hOld, hTail⟩
 
 theorem exists_common_prepared_geometric_observation_extension_before_quality :
-    ∃ (fixed : StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcap ρcap εcapRequest DcapRequest : ℝ) (mcapRequest : ℕ),
       0 < δcap → 0 < ρcap → 0 < εcapRequest → 0 < DcapRequest →
@@ -551,7 +551,7 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality :
       0 < δb ∧ δb ≤ δcap ∧ 0 < ρb ∧ ρb ≤ ρcap ∧
       p₀.modelAccuracy ≤ εcapRequest ∧ DcapRequest ≤ p₀.modelRadius ∧
       mcapRequest ≤ p₀.modelOrder ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
       (∀ (L : RetainedCoreHistory.{u}) (_IL : InitialIdentification P g L.toHistory)
         (pL : CutoffParameters)
@@ -591,7 +591,7 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality :
   exact PreparedGeometricObservationExtensionWithDistance.forget nativeProjectionh30
 
 theorem exists_prepared_geometric_observation_extension_before_quality
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcap ρcap εcapRequest DcapRequest : ℝ) (mcapRequest : ℕ),
       0 < δcap → 0 < ρcap → 0 < εcapRequest → 0 < DcapRequest →
@@ -599,7 +599,7 @@ theorem exists_prepared_geometric_observation_extension_before_quality
       0 < δb ∧ δb ≤ δcap ∧ 0 < ρb ∧ ρb ≤ ρcap ∧
       p₀.modelAccuracy ≤ εcapRequest ∧ DcapRequest ≤ p₀.modelRadius ∧
       mcapRequest ≤ p₀.modelOrder ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
     ∀ (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (p : CutoffParameters)
@@ -625,10 +625,10 @@ theorem exists_prepared_geometric_observation_extension_before_quality
       K.IsCanonicalCutoffRecordFamily pB δbound ρbound fine ∧
       (∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
       ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
         (_hrecK : RecordHypFar (5 / 4) K fine)
@@ -686,10 +686,10 @@ theorem exists_prepared_geometric_observation_extension_before_quality
   exact ⟨p₀, δb, ρb, hδb, hδcap', hρb, hρcap', hacc, hD, hm, hcap, hrec, extend⟩
 
 theorem exists_geometric_observation_extension_with_fine_quality
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δb ρb ε κ : ℝ),
       0 < δb ∧ 0 < ρb ∧ 0 < ε ∧ 0 < κ ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
     ∀ (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (p : CutoffParameters)
       (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),

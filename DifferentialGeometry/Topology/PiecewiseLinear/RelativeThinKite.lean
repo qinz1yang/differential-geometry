@@ -16,7 +16,7 @@ open LeanEval.Topology.ClassificationOfSurfaces.Moise.PolygonalCircle
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem TriangleMesh.exists_eventually_transportedThinKitePatch_inter_edge_subset_baseEndpoints
+theorem exists_eventually_transportedThinKitePatch_inter_edge_subset_baseEndpoints
     (M : TriangleMesh) (T : M.Triangle) (k : Fin 3)
     (e : Finset M.Vertex) (he : e ∈ M.edges)
     (hcommon : e ∩ T.1 ⊆ M.freeTriangleBaseEdge T k)
@@ -189,7 +189,7 @@ theorem TriangleMesh.exists_eventually_transportedThinKitePatch_inter_edge_subse
   · exact Or.inl (hq ▸ hEleft)
   · exact Or.inr (hq ▸ hEright)
 
-theorem TriangleMesh.exists_supported_triangle_push_fixing_boundaryCarrier_and_family
+theorem exists_supported_triangle_push_fixing_boundaryCarrier_and_family
     (M : TriangleMesh) (T : M.Triangle) (k : Fin 3)
     (htrace : frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.1 =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1))
@@ -307,7 +307,7 @@ theorem TriangleMesh.exists_supported_triangle_push_fixing_boundaryCarrier_and_f
       simpa [E, kiteTrianglePosition] using M.freeTriangleAffineEquiv_apply_vertex T k 2
     simpa only [E, h0, h1, h2] using hmove
 
-theorem PolygonalCircle.exists_thinKite_fixing_outside_triangle_and_family
+theorem exists_thinKite_fixing_outside_triangle_and_family
     (K : PolygonalCircle)
     (hleft : K.IsVertexPoint (planePoint (-1) 0))
     (hcenter : K.IsVertexPoint (planePoint 0 0))

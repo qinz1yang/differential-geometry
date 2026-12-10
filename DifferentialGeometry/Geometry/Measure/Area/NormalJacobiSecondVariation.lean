@@ -12,7 +12,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric.Coordinates
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold _root_.Topology BigOperators
 

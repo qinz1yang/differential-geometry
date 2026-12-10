@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X ι κ : Type*} [MetricSpace X]
 
@@ -50,4 +50,4 @@ theorem PairedAngleComparison.reindex {δ : ℝ} {V : Set X} {a b : ι → X}
   · intro z hz i j hij u hu v hv
     exact h.cross z hz (e i) (e j) (fun hh => hij (e.injective hh)) u hu v hv
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

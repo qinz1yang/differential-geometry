@@ -7,23 +7,23 @@ public import DifferentialGeometry.Analysis.Integration.L2.SquareRootBound
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise
   tensorInnerPointwise_nonneg)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -137,7 +137,7 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma integral_tensorInnerPointwise_diagonal_le_h1NormSq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) :
+    (S : Variational.SmoothCcTensorH1 g r s) :
     ∫ b, tensorInnerPointwise (I := I) (M := M) g r s b
         (S.toCcTensor.toFun b) (S.toCcTensor.toFun b)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
@@ -147,16 +147,16 @@ private lemma integral_tensorInnerPointwise_diagonal_le_h1NormSq
       ∫ b, tensorInnerPointwise (I := I) (M := M) g r s b
           (S.toCcTensor.toFun b) (S.toCcTensor.toFun b)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        tensorL2Inner (I := I) (M := M) g r s
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
           S.toCcTensor.toFun S.toCcTensor.toFun := rfl
   rw [h_l2_eq]
   have h_l2_norm_sq :
-      tensorL2Inner (I := I) (M := M) g r s
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
           S.toCcTensor.toFun S.toCcTensor.toFun =
         ‖S.toCcTensor‖ ^ 2 :=
-    (SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) S.toCcTensor).symm
+    (Variational.H1Compl.norm_sq_eq_inner_self (I := I) (M := M) S.toCcTensor).symm
   rw [h_l2_norm_sq]
-  exact SmoothCcTensorH1.l2NormSq_le_h1NormSq (I := I) (M := M) S
+  exact Variational.SmoothCcTensorH1.l2NormSq_le_h1NormSq (I := I) (M := M) S
 
 private lemma eLpNorm_two_le_ofReal_sqrt_mul
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {f q : α → ℝ}
@@ -211,7 +211,7 @@ theorem exists_eLpNorm_chartPou_mul_sqrt_chart_christoffel_correction_le_const_m
           K_S * tensorInnerPointwise (I := I) (M := M) g r s b
             (S.toFun b) (S.toFun b)) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s),
+      ∀ (S : Variational.SmoothCcTensorH1 g r s),
         eLpNorm
             (fun b : M =>
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
@@ -284,9 +284,9 @@ theorem exists_eLpNorm_chartPou_mul_sqrt_chart_christoffel_correction_le_const_m
     h_pt_sq (integral_tensorInnerPointwise_diagonal_le_h1NormSq
       (I := I) (M := M) g r s S)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection
 
 end

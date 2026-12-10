@@ -7,32 +7,25 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProdu
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (
   riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_sub_le)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -45,20 +38,20 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real
 
 private local instance edgePartnerBiTensorRSModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedAddCommGroup r s
 
 private local instance edgePartnerBiTensorRSModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedSpace r s
 
 private local instance edgePartnerBiTensorRSTotalSpaceTopology (r s : ℕ) :
     TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x)) :=
-  Tensor0SBundle.tensorRSBundleTopology r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleTopology r s
 
 private local instance edgePartnerBiTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  Tensor0SBundle.tensorRSBundleFiber r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleFiber r s
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -68,7 +61,7 @@ private lemma edgeRaise_zero_mul (g gm : SmoothRiemannianMetric I M)
       gm.inner y v w = g.inner y v w +
         ccTensorBilinSymm (I := I) g W y v w)
     {delta : Real} (hdelta : delta ≤ 1 / 2) (hdelta0 : 0 ≤ delta)
-    (hWbound : metricCauchySchwarzBound (I := I) (M := M) g
+    (hWbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g W) delta)
     (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 2 x
@@ -110,7 +103,7 @@ private lemma edgeRaise_one_mul (g : SmoothRiemannianMetric I M) :
           gm.inner y v w = g.inner y v w +
             ccTensorBilinSymm (I := I) g W y v w)
         {delta : Real}, delta ≤ 1 / 2 → 0 ≤ delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g W) delta →
         ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g 0 3 x
@@ -193,7 +186,7 @@ theorem topOrderBilinearPairingCoefficient_uniform_norm_bound :
           gm.inner y v w = g.inner y v w +
             ccTensorBilinSymm (I := I) g W y v w)
         {delta : Real}, delta ≤ 1 / 2 → 0 ≤ delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g W) delta →
         ∀ (sigma : Equiv.Perm (Fin 4)) (x : M),
           riemannianFiberNormSq (I := I) (M := M) g 0 4 x
@@ -212,7 +205,7 @@ theorem topOrderBilinearPairingCoefficient_uniform_norm_bound :
   let A : SmoothCcTensor g 0 2 :=
     secondSlotMetricComparisonCoefficient (I := I) (M := M) g gm P
   let Phi : SmoothCcTensor g 2 4 :=
-    slotExtendIter (I := I) (M := M) g 0 2 2 V
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 2 V
   have hA0 : riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       (A.toSection x) ≤ F ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g 0 2 x
@@ -226,7 +219,7 @@ theorem topOrderBilinearPairingCoefficient_uniform_norm_bound :
           (V.toSection x) := by
     simpa only [Phi, d] using
       riemannianFiberNormSq_slotExtendIter_eq (I := I) (M := M) g 0 2 2 V x
-  have hout := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+  have hout := Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma.symm
     (Analysis.Spectral.pairProd4 (I := I) (M := M) g A V) 0 x
   have hout' :
@@ -261,19 +254,19 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
       ∀ (g : SmoothRiemannianMetric I M)
         (T P V : SmoothCcTensor g 0 2) {delta : Real},
         0 ≤ delta → delta ≤ 1 / 2 →
-        (hdelta : metricCauchySchwarzBound (I := I) (M := M) g
+        (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) delta) →
-        (hdeltaZ : metricCauchySchwarzBound (I := I) (M := M) g
+        (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) delta) →
         ∀ (qA qB : Fin 4 → Equiv.Perm (Fin 4))
           (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real),
           (∀ i, |epsilon i| ≤ 1) →
           ∀ s ∈ Set.Icc (0 : Real) 1, ∀ x : M,
-            fiberLpFun g 0 4
+            Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4
                 (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V
                   hdelta hdeltaZ qA qB q epsilon s) x ≤
-              K * fiberLpFun g 0 2 P x * fiberLpFun g 0 2 V x := by
+              K * Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 P x * Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 V x := by
   classical
   obtain ⟨Cb, hCb0, hpair0⟩ := topOrderBilinearPairingCoefficient_uniform_norm_bound (I := I) (M := M)
   let K : Real := Real.sqrt (52 * Cb)
@@ -319,14 +312,14 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
     have hprod : 0 ≤ (1 - s) * (1 + s) :=
       mul_nonneg (sub_nonneg.mpr hs.2) (add_nonneg (by norm_num) hs.1)
     nlinarith only [hprod]
-  have hWraw := gFibreOpBound_ccTensorBilinSymm_smul
+  have hWraw := MetricRealization.Reconstruction.gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s T hdelta
   have hrad : |s| * delta ≤ delta := by
     exact (mul_le_mul_of_nonneg_right hsabs hdelta0).trans_eq (one_mul _)
-  have hWscaled : metricCauchySchwarzBound (I := I) (M := M) g
+  have hWscaled : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g W) (|s| * delta) := by
     simpa only [W] using hWraw
-  have hWbound : metricCauchySchwarzBound (I := I) (M := M) g
+  have hWbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g W) delta := by
     intro y v w
     exact (hWscaled y v w).trans
@@ -368,7 +361,7 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
     intro a Q
     dsimp only [N]
     rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-      Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
+      Pi.smul_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul]
   have hkernel : ∀ qq : Fin 4 → Equiv.Perm (Fin 4), N (Kern qq) ≤ 4 * B := by
     intro qq
     simpa only [Kern] using
@@ -413,11 +406,11 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
         (mul_le_mul_of_nonneg_left hlie (by norm_num))
       _ = 52 * B := by ring
   have hsquare :
-      (fiberLpFun g 0 4
+      (Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4
           (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V
             hdelta hdeltaZ qA qB q epsilon s) x) ^ 2 ≤
-        (K * fiberLpFun g 0 2 P x * fiberLpFun g 0 2 V x) ^ 2 := by
-    simp only [fiberLpFun, K]
+        (K * Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 P x * Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 V x) ^ 2 := by
+    simp only [Integration.L2.Tensor.FiberNormProduct.fiberLpFun, K]
     rw [Real.sq_sqrt (riemannianFiberNormSq_nonneg
         (I := I) (M := M) g 0 4 x _),
       mul_pow, mul_pow, Real.sq_sqrt hcoef0,
@@ -437,7 +430,7 @@ theorem topOrderBilinearPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I 
           gm.inner y v w = g.inner y v w +
             ccTensorBilinSymm (I := I) g W y v w)
         {delta : Real}, delta ≤ 1 / 2 → 0 ≤ delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g W) delta →
         ∀ (sigma : Equiv.Perm (Fin 4)) (x : M),
           riemannianFiberNormSq (I := I) (M := M) g 0 4 x
@@ -458,7 +451,7 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
           gm.inner y v w = g.inner y v w +
             ccTensorBilinSymm (I := I) g W y v w)
         {delta : Real}, delta ≤ 1 / 2 → 0 ≤ delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g W) delta →
         ∀ (sigma : Equiv.Perm (Fin 4)) (x : M),
           riemannianFiberNormSq (I := I) (M := M) g 0 5 x
@@ -492,13 +485,13 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
   let A : SmoothCcTensor g 0 2 :=
     secondSlotMetricComparisonCoefficient (I := I) (M := M) g gm P
   let Phi : SmoothCcTensor g 2 4 :=
-    slotExtendIter (I := I) (M := M) g 0 2 2 V
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 2 V
   let U : SmoothCcTensor g 0 5 :=
-    operatorFieldApply (I := I) (M := M) g 2 5
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 5
       (covGrad (I := I) (M := M) g 2 4 Phi) A
   let Q : SmoothCcTensor g 0 5 :=
-    operatorFieldApply (I := I) (M := M) g 3 5
-      (slotExtend (I := I) (M := M) g 2 4 Phi)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 5
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 2 4 Phi)
       (covGrad (I := I) (M := M) g 0 2 A)
   let P0 : Real := riemannianFiberNormSq (I := I) (M := M) g 0 2 x
     (P.toSection x)
@@ -532,8 +525,8 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
   have hprod : covGrad (I := I) (M := M) g 0 4
       (Analysis.Spectral.pairProd4 (I := I) (M := M) g A V) = U + Q := by
     simpa only [Analysis.Spectral.pairProd4, Phi, U, Q] using
-      DifferentialGeometry.Analysis.Spectral.covGrad_operatorFieldApply_eq (I := I) (M := M) g 2 4 Phi A
-  have hout := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+      DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.covGrad_operatorFieldApply_eq (I := I) (M := M) g 2 4 Phi A
+  have hout := Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma.symm
     (Analysis.Spectral.pairProd4 (I := I) (M := M) g A V) 1 x
   have hout' :
@@ -613,8 +606,8 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
     _ = C * (X + Y + Z) := by simp only [C]; ring
     _ = _ := rfl
 
-end IntrinsicSpectral
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder
 
 end

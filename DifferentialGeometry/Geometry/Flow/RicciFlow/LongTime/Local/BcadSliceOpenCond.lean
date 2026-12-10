@@ -13,13 +13,14 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 
-theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
+theorem hbcadC_of_slice_dichotomy_open :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
       (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
@@ -35,7 +36,7 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
             (Dw / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) + σ₁ / R n ≤ v →
           (v : ℝ) ≤ σ n + σ₂ / R n → (Kh n).time ((Kh n).activeStage v) < v →
-        ∀ tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvt) x₁,
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ A * R n →
@@ -52,16 +53,16 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
             (∀ w, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
                 (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) w <
                 ENNReal.ofReal (Dd / Real.sqrt (R n)) → CWP w →
-              ∃ (Ξ : standardCapWindow D₂ → ((Kh n).stage ((Kh n).activeStage v)).Carrier)
-                (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+              ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → ((Kh n).stage ((Kh n).activeStage v)).Carrier)
+                (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
                 Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dcap + 1 ∧
                 ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
                   τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-                  ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+                  ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
-                      ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                      ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+                      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃)) →
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw → ∀ T K : ℝ, -σ' < T → 0 ≤ K →
       (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
@@ -72,9 +73,9 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
       ∀ x₂ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (Dw / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (v : ℝ) = σ n + σ' / R n →
-      ∀ (tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ (tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x₁)
-        (tr₂ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        (tr₂ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x₂),
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ A * R n →
@@ -109,7 +110,7 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
   have hsL' : 0 ≤ 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) := by positivity
   rcases lt_or_eq_of_le (ObservedHistory.activeStage_time_le (Kh n) v) with hopen | hevent
   · obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
-    have h := scalar_le_of_rebase_capWindow_dichotomy _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
+    have h := LongTime.Local.scalar_le_of_rebase_capWindow_dichotomy _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
       (by linarith) (by linarith) hD₂₁ hB3e hP1 hP3 _ hA1' hD
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
   · have hne : (Kh n).activeStage v ≠ Fin.last (Kh n).eventCount := by
@@ -142,17 +143,17 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
     have hxS : HEq (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) xS :=
       (cast_heq _ _).symm
     have hzA : ((Kh n).event i).incoming.flow.scalar v zS ≤ max A 1 * R n :=
-      (scalar_stage_eq i hi.symm v _ zS hzS).symm.trans_le hA1'
+      (LongTime.Local.scalar_stage_eq i hi.symm v _ zS hzS).symm.trans_le hA1'
     have hzx : riemannianEDistOf (((Kh n).event i).incoming.flow.metric v) zS xS <
         ENNReal.ofReal (Dd / Real.sqrt (R n)) :=
-      (edist_stage_eq i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
+      (LongTime.Local.edist_stage_eq i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
     have hRn0 := hR n
     have he : 0 < -σ' / (2 * R n) := div_pos (by linarith) (by positivity)
-    have key := scalar_le_of_right_shift ((Kh n).event i).incoming (v := v) (Rn := R n)
+    have key := LongTime.Local.scalar_le_of_right_shift ((Kh n).event i).incoming (v := v) (Rn := R n)
       (A := max A 1) (A' := max A 1 + 1) (Dd := Dd) (D' := Dd + 1)
       (C₁ := (max A 1 + 1) * (QB₂ + 2 * Cup + 1)) (e := -σ' / (2 * R n)) hvIco hRn1 le_rfl hDd
       le_rfl he zS ?_ xS hzA hzx
-    · exact (scalar_stage_eq i hi.symm v _ xS hxS).trans_le
+    · exact (LongTime.Local.scalar_stage_eq i hi.symm v _ xS hxS).trans_le
         (key.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn0.le))
     intro τ hvτ hτe hτb hzτ x hx
     have hvσ : (v : ℝ) = σ n + σ' / R n := hv
@@ -183,18 +184,18 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
     have hzτm : metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage τI) τI)
         (tr₁'.point ((Kh n).activeStage τI) le_rfl ((Kh n).activeStage_mono hτIσ)) ≤
         (max A 1 + 1) * R n :=
-      (scalar_stage_eq i hτact τ _ zS hz').trans_le hzτ
+      (LongTime.Local.scalar_stage_eq i hτact τ _ zS hz').trans_le hzτ
     have hxτm : riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage τI) τI)
         (tr₁'.point ((Kh n).activeStage τI) le_rfl ((Kh n).activeStage_mono hτIσ)) xm <
         ENNReal.ofReal ((Dd + 1) / Real.sqrt (R n)) :=
-      (edist_stage_eq i hτact τ _ _ zS x hz' hxm).trans_lt hx
+      (LongTime.Local.edist_stage_eq i hτact τ _ _ zS x hz' hxm).trans_lt hx
     have hopenτ : (Kh n).time ((Kh n).activeStage τI) < τI := by
       rw [hτact, hva]
       exact hvτ
     obtain ⟨CWP, hB3e, hP1⟩ := hn₂ x₁ hx₁ τI hτIσ (show σ n + σ' / R n ≤ τ by linarith) hτσ2
       hopenτ tr₁' hzτm
-    have h := scalar_le_of_rebase_capWindow_dichotomy _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
+    have h := LongTime.Local.scalar_le_of_rebase_capWindow_dichotomy _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
       (by linarith) (by linarith) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
-    exact (scalar_stage_eq i hτact τ xm x hxm).symm.trans_le h
+    exact (LongTime.Local.scalar_stage_eq i hτact τ xm x hxm).symm.trans_le h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.DivergenceNaturality
 
 public section
 
-namespace DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
 open Bundle Geometry.Curvature Geometry.Connection Geometry.Operator
 open scoped Manifold ContDiff
@@ -38,4 +38,4 @@ theorem divergence_g_with_boundary_eq_divergence_metricCov [T2Space M]
 
 end
 
-end DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence

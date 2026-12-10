@@ -128,16 +128,16 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem doubleExternal_collar {N : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori N n)
+private theorem doubleExternal_collar {N : CompactCarrier.{u}} {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori N n)
     (hn : n = 1) (i : Fin 1) (p : Torus × EuclideanHalfSpace 1) :
-    ((hn ▸ E : BoundaryTori N 1).collar i p) = E.collar (Fin.cast hn.symm i) p := by
+    ((hn ▸ E : Geometrization.GraphPresentation.BoundaryTori N 1).collar i p) = E.collar (Fin.cast hn.symm i) p := by
   cases hn
   rfl
 
@@ -145,7 +145,7 @@ variable (C W D : CompactCarrier.{u})
   (hC : C.kind = .withBoundary) (hW : W.kind = .withBoundary)
   (hD : D.kind = .withBoundary)
   [ConnectedSpace C.Carrier] [ConnectedSpace W.Carrier] [ConnectedSpace D.Carrier]
-  (ΓC : BoundaryTori C 1) (EW : BoundaryTori W 2) (ΓD : BoundaryTori D 1)
+  (ΓC : Geometrization.GraphPresentation.BoundaryTori C 1) (EW : Geometrization.GraphPresentation.BoundaryTori W 2) (ΓD : Geometrization.GraphPresentation.BoundaryTori D 1)
   (hbC : C.model.boundary C.Carrier = ΓC.image)
   (hbW : W.model.boundary W.Carrier = EW.image)
   (hbD : D.model.boundary D.Carrier = ΓD.image)
@@ -159,14 +159,14 @@ variable (C W D : CompactCarrier.{u})
 
 include hbC hbW hbD hr1 in
 theorem exists_plugDoubleBoundary
-    (RC : RawGraphPresentation C) (RW : RawGraphPresentation W) (RD : RawGraphPresentation D) :
+    (RC : Geometrization.GraphPresentation.RawGraphPresentation C) (RW : Geometrization.GraphPresentation.RawGraphPresentation W) (RD : Geometrization.GraphPresentation.RawGraphPresentation D) :
     ∃ (N : CompactCarrier.{u}) (hN : N.kind = .withBoundary) (hconn : ConnectedSpace N.Carrier)
       (T1 : TorusPresentation N) (δ1 : ℝ) (hδ1 : 0 < δ1) (hδ11 : δ1 ≤ 1)
       (hcut1 : T1.cutCarrier = C.withBoundarySum W hC hW),
       (hcut1 ▸ T1.components) = rawBoundarySumComponents C W hC hW ∧
       (hcut1 ▸ T1.pairing) = (boundaryPortPairing C W hC hW ΓC EW f0 hr0).shrink hδ1 hδ11 ∧
       ∃ hn : T1.externalCount = 1,
-      let EN : BoundaryTori N 1 := hn ▸ T1.external
+      let EN : Geometrization.GraphPresentation.BoundaryTori N 1 := hn ▸ T1.external
       let : ConnectedSpace N.Carrier := hconn
       ∃ (e1 : (boundaryPortPairing C W hC hW ΓC EW f0 hr0).QuotientSpace ≃ₜ N.Carrier)
         (hr2 : ReversesBoundaryOrientation (N.withBoundarySum D hN hD)
@@ -178,13 +178,13 @@ theorem exists_plugDoubleBoundary
       (∀ p, p ∈ halfCollarSource → EN.collar 0 p =
         T1.cutMap (hcut1.symm ▸ Sum.inr (EW.collar 1 (p.1, halfSpaceScale hδ1 p.2)))) ∧
       ∃ (δ2 : ℝ) (hδ2 : 0 < δ2) (hδ21 : δ2 ≤ 1)
-        (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (NoCuts.carrier Q))
+        (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (Geometrization.carrier Q))
         (hcut2 : T2.cutCarrier = N.withBoundarySum D hN hD),
         (hcut2 ▸ T2.components) = rawBoundarySumComponents N D hN hD ∧
         (hcut2 ▸ T2.pairing) =
           (boundaryPortPairing N D hN hD EN (ΓD.shrink hδ1 hδ11) f1.symm hr2).shrink
             hδ2 hδ21 ∧ T2.externalCount = 0 ∧
-        Nonempty (RawGraphPresentation (NoCuts.carrier Q)) ∧
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) ∧
         ∃ e2 : (boundaryPortPairing N D hN hD EN (ΓD.shrink hδ1 hδ11)
           f1.symm hr2).QuotientSpace ≃ₜ Q.Carrier,
           ∀ x, e2 ((boundaryPortPairing N D hN hD EN (ΓD.shrink hδ1 hδ11)
@@ -194,7 +194,7 @@ theorem exists_plugDoubleBoundary
     e1, hsquare1, hport, R, ε, hε, hε1, GN, hGN, edge, hGport, hold, hmatch⟩ :=
     exists_rawBoundary C W hC hW ΓC EW f0 hr0 hbC hbW RC RW
   let : ConnectedSpace N.Carrier := hconn
-  let EN : BoundaryTori N 1 := hn ▸ T1.external
+  let EN : Geometrization.GraphPresentation.BoundaryTori N 1 := hn ▸ T1.external
   have hp : ∀ p, p ∈ halfCollarSource → EN.collar 0 p =
       T1.cutMap (hcut1.symm ▸ Sum.inr (EW.collar 1 (p.1, halfSpaceScale hδ1 p.2))) := by
     intro p hp
@@ -214,8 +214,7 @@ theorem exists_plugDoubleBoundary
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
-open SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -237,7 +236,7 @@ local notation "zᵢ" i => E.plugCutFactorZero h hlin d hs heq hc hn i
 private theorem plugPhysicalPorts_exhausted : W.model.boundary W.Carrier = (EW).image := by
   rw [E.toTorus.external_exhausted, ← E.toTorus.external.shrink_image hρ hρ1]
   ext x
-  simp only [BoundaryTori.image, mem_iUnion, mem_range]
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, mem_range]
   constructor
   · rintro ⟨j, t, ht⟩
     obtain ⟨i, rfl⟩ := (E.fibrePlugCutPortEquiv h hc hn).surjective j
@@ -248,9 +247,9 @@ private theorem plugPhysicalPorts_exhausted : W.model.boundary W.Carrier = (EW).
 private theorem plugPhysicalPorts_reversal
     (hW : W.kind = .withBoundary) (K : CompactCarrier.{u})
     (hK : K.kind = .withBoundary) [Nonempty K.Carrier]
-    (Γ : BoundaryTori K 1) (i : Fin 2) (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
+    (Γ : Geometrization.GraphPresentation.BoundaryTori K 1) (i : Fin 2) (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     let : Nonempty (Cᵢ i).Carrier := ⟨(zᵢ i) (ULift.up SphericalCapping.poleS2)⟩
-    let : Nonempty W.Carrier := ⟨(EW).torusMap i torusBase⟩
+    let : Nonempty W.Carrier := ⟨(EW).torusMap i DehnFilling.torusBase⟩
     ReversesBoundaryOrientation (K.withBoundarySum (Cᵢ i) hK rfl)
       (boundaryPortLeftCollar K (Cᵢ i) hK rfl Γ)
       (fun p => boundaryPortRightCollar K (Cᵢ i) hK rfl (Bᵢ i).tori 0 (f p.1, p.2)) →
@@ -258,7 +257,7 @@ private theorem plugPhysicalPorts_reversal
       (boundaryPortLeftCollar K W hK hW Γ)
       (fun p => boundaryPortRightCollar K W hK hW (EW) i (f p.1, p.2)) := by
   let : Nonempty (Cᵢ i).Carrier := ⟨(zᵢ i) (ULift.up SphericalCapping.poleS2)⟩
-  let : Nonempty W.Carrier := ⟨(EW).torusMap i torusBase⟩
+  let : Nonempty W.Carrier := ⟨(EW).torusMap i DehnFilling.torusBase⟩
   dsimp only
   intro hr
   have hfold := boundarySum_reversal_of_orientedFold K (Cᵢ i) W hK rfl hW (uᵢ i)
@@ -277,14 +276,14 @@ private theorem plugPhysicalPorts_reversal
 variable (hW : W.kind = .withBoundary) [ConnectedSpace W.Carrier]
   (K0 K1 : CompactCarrier.{u}) (hK0 : K0.kind = .withBoundary)
   (hK1 : K1.kind = .withBoundary) [ConnectedSpace K0.Carrier] [ConnectedSpace K1.Carrier]
-  (Γ0 : BoundaryTori K0 1) (Γ1 : BoundaryTori K1 1)
+  (Γ0 : Geometrization.GraphPresentation.BoundaryTori K0 1) (Γ1 : Geometrization.GraphPresentation.BoundaryTori K1 1)
   (hb0 : K0.model.boundary K0.Carrier = Γ0.image)
   (hb1 : K1.model.boundary K1.Carrier = Γ1.image)
   (f0 f1 : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
 
 include hI havρ hb0 hb1 in
 theorem exists_plugPhysicalFactor
-    (R0 : RawGraphPresentation K0) (R1 : RawGraphPresentation K1) :
+    (R0 : Geometrization.GraphPresentation.RawGraphPresentation K0) (R1 : Geometrization.GraphPresentation.RawGraphPresentation K1) :
     let : Nonempty (Cᵢ (0 : Fin 2)).Carrier := ⟨(zᵢ (0 : Fin 2)) (ULift.up SphericalCapping.poleS2)⟩
     let : Nonempty (Cᵢ (1 : Fin 2)).Carrier := ⟨(zᵢ (1 : Fin 2)) (ULift.up SphericalCapping.poleS2)⟩
     ∀ (hr0 : ReversesBoundaryOrientation (K0.withBoundarySum (Cᵢ (0 : Fin 2)) hK0 rfl)
@@ -309,7 +308,7 @@ theorem exists_plugPhysicalFactor
       (hcut1 ▸ T1.pairing) =
         (boundaryPortPairing K0 W hK0 hW Γ0 (EW) f0 hrev0).shrink hδ1 hδ11 ∧
       ∃ hen : T1.externalCount = 1,
-      let EN : BoundaryTori N 1 := hen ▸ T1.external
+      let EN : Geometrization.GraphPresentation.BoundaryTori N 1 := hen ▸ T1.external
       let : ConnectedSpace N.Carrier := hconn
       (∀ p, p ∈ halfCollarSource → EN.collar 0 p =
         T1.cutMap (hcut1.symm ▸ Sum.inr ((EW).collar 1 (p.1, halfSpaceScale hδ1 p.2)))) ∧
@@ -318,13 +317,13 @@ theorem exists_plugPhysicalFactor
         (fun p => boundaryPortRightCollar N K1 hN hK1 (Γ1.shrink hδ1 hδ11) 0
           (f1.symm p.1, p.2)),
       ∃ (δ2 : ℝ) (hδ2 : 0 < δ2) (hδ21 : δ2 ≤ 1)
-        (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (NoCuts.carrier Q))
+        (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (Geometrization.carrier Q))
         (hcut2 : T2.cutCarrier = N.withBoundarySum K1 hN hK1),
         (hcut2 ▸ T2.components) = rawBoundarySumComponents N K1 hN hK1 ∧
         (hcut2 ▸ T2.pairing) =
           (boundaryPortPairing N K1 hN hK1 EN (Γ1.shrink hδ1 hδ11) f1.symm hrev1).shrink
             hδ2 hδ21 ∧ T2.externalCount = 0 ∧
-        Nonempty (RawGraphPresentation (NoCuts.carrier Q)) ∧
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) ∧
         ∃ (L : C(P0.QuotientSpace, Q.Carrier)) (R : C(P1.QuotientSpace, Q.Carrier)),
           Injective L ∧ Injective R ∧
           (∀ x, L (P0.quotientMap (Sum.inl x)) =
@@ -351,7 +350,7 @@ theorem exists_plugPhysicalFactor
     exists_plugDoubleBoundary K0 W K1 hK0 hW hK1 Γ0 (EW) Γ1 hb0 hbW hb1
       f0 f1 hrev0 hrev1 R0 E.toRaw R1
   let : ConnectedSpace N.Carrier := hconn
-  let EN : BoundaryTori N 1 := hen ▸ T1.external
+  let EN : Geometrization.GraphPresentation.BoundaryTori N 1 := hen ▸ T1.external
   have hENzero : ∀ t, EN.torusMap 0 t = e1
       ((boundaryPortPairing K0 W hK0 hW Γ0 (EW) f0 hrev0).quotientMap
         (Sum.inr ((EW).torusMap 1 t))) := by
@@ -359,11 +358,11 @@ theorem exists_plugPhysicalFactor
     have ht : EN.torusMap 0 t =
         T1.cutMap (hcut1.symm ▸ Sum.inr ((EW).torusMap 1 t)) := by
       have ht0 := hEN (t, halfZero) (zero_mem_halfCollarSource t)
-      simpa only [EN, BoundaryTori.torusMap, halfSpaceScale_halfZero] using ht0
+      simpa only [EN, Geometrization.GraphPresentation.BoundaryTori.torusMap, halfSpaceScale_halfZero] using ht0
     exact ht.trans (he1 _).symm
   have hΓ1 : ∀ t, (Γ1.shrink hδ1 hδ11).torusMap 0 t = Γ1.torusMap 0 t := by
     intro t
-    rw [BoundaryTori.shrink_torusMap]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_torusMap]
   obtain ⟨L, R, hiL, hiR, hL0, hL1, hR0, hR1, hcross, hcover⟩ :=
     exists_doubleBoundaryFactors K0 K1 W (Cᵢ (0 : Fin 2)) (Cᵢ (1 : Fin 2)) N
       hK0 hK1 hW rfl rfl hN Γ0 (Γ1.shrink hδ1 hδ11) Γ1 hΓ1 (EW)
@@ -389,4 +388,4 @@ theorem exists_plugPhysicalFactor
       (congrArg (fun y : N.Carrier => T2.cutMap (hcut2.symm ▸ Sum.inl y)) (he1 _)))),
     hcross, hcover⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

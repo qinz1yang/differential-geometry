@@ -9,13 +9,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.TensorMetric (reLower reLower_eval traceField_eq_sum)
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (reLower reLower_eval traceField_eq_sum)
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,7 +25,7 @@ variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (k + 2 + 1)) :
     metricTraceFirstTwoField (I := I) (M := M) (s := k + 1) g₂ (reLower (I := I) g₁ g₂ A) =
       reLower (I := I) g₁ g₂
@@ -45,9 +42,9 @@ theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
         (metricTraceFirstTwoField (I := I) (M := M) (s := k + 1) g₂ A) x) tail
   set basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) := Module.finBasis Real (TangentSpace I x) with hbasis
-  set gInv := basisInvMetric (I := I) g₂ x basis with hgInv
-  have hinv : MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv :=
-    basisInvMetric_isInverse (I := I) g₂ x basis
+  set gInv := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g₂ x basis with hgInv
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g₂ x basis gInv :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g₂ x basis
   with_unfolding_all
     rw [traceField_eq_sum (I := I) g₂ (reLower (I := I) g₁ g₂ A) basis gInv hinv tail,
       reLower_eval (I := I) g₁ g₂

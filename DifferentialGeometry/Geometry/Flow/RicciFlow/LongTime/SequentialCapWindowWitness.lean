@@ -6,15 +6,14 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -64,14 +63,14 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
       (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
       qcan ≤ Cbirth * ((records j hj).static b).neck.scale →
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
     ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.metric t) ε C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (Gk.flow.metric t) ε C1 C2 y,
         W.capTubeHasNeckChart ε := by
   obtain ⟨Cb, δb, hCb, hδb, -, hbuf⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{0} hε hε' 1
@@ -184,11 +183,11 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
     hΞs.isEmbedding.injective
   have hclT := hclose T hTmem
-  have hlow' : ∀ y' : standardCapWindow DW,
+  have hlow' : ∀ y' : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow DW,
       (∀ v : TangentSpace (𝓡 3) y',
-        (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow DW)).inner y' v v ≤
+        (1 / 2) * ((Q.val.metric T).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow DW)).inner y' v v ≤
           (S.metric T).inner y' v v) ∧
-      (1 / 2) * metricScalarAt ((Q.val.metric T).restrictOpen (standardCapWindow DW)) y' ≤
+      (1 / 2) * metricScalarAt ((Q.val.metric T).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow DW)) y' ≤
         metricScalarAt (S.metric T) y' := fun y' =>
     hlower Q _ _ T hTΘ y' fun i hi => (hclT.2 i hi y').le
   have hlowz := (hlow' z).2
@@ -205,12 +204,12 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
     linarith only [hlowz, hQ1]
   have hRS' : 0 < S.scalar T z := lt_of_lt_of_le (by norm_num) hRS
   have hreg : Ioo (T - (δ * S.scalar T z)⁻¹) T ⊆
-      (RealTimeInterval.closed 0 T hT0).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT0).regular := by
     have hinv : (δ * S.scalar T z)⁻¹ ≤ T :=
       capWindow_inverse_window_bound hδ hRS' ((le_max_right _ _).trans hτ)
     intro v hv
     exact ⟨by linarith only [hv.1, hinv], hv.2⟩
-  obtain ⟨B, hB⟩ := hbuf standardModelKappa (standardCapWindow DW) _ S hS3 δ
+  obtain ⟨B, hB⟩ := hbuf standardModelKappa (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow DW) _ S hS3 δ
     ((H.stage k).orientation.pullback hΦ) z T (min_le_left _ _) hreg hOW
   set K := B.canonicalWitnessMono B.tolerance_lt.le hε' with hKdef
   have hK : K.capTubeHasNeckChart ε := hB.mono_eps B.tolerance_lt.le hε'
@@ -218,7 +217,7 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
     linarith only [hz, hrD]
   obtain ⟨hcpt, -⟩ := hplace DW L z hL0 hzr Q T hTΘ (S.metric T) (fun y' v => (hlow' y').1 v)
   rw [← hyz]
-  have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
+  have key : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
       (Gk.flow.metric t)) (fun v => (Ξ v).val.val) hΦ) ε Cb Cb z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST]
@@ -238,7 +237,7 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
   rw [← hscale]
   exact ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹
       (inv_pos.mpr hq)).enlargeConstants hC1' hC2',
-    (Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
       (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)).enlarge_constants hC1' hC2'⟩
 
 theorem hcww_of_uniformCapWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
@@ -276,11 +275,11 @@ theorem hcww_of_uniformCapWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 
         (hl : i.succ ≤ (j n).castSucc)
         (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹) →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K n).toHistory.stageMetric
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K n).toHistory.stageMetric
         ((K n).toHistory.activeStage (σ n)) (σ n)) ε C1' C2' (y n), W.capTubeHasNeckChart ε := by
   obtain ⟨Cs, hCs, hall⟩ := capWindow_trace_spatialWitness.{u} hε hε'
   refine ⟨Cs, hCs, fun C θ hθ => ?_⟩
@@ -306,7 +305,7 @@ theorem hcww_of_uniformCapWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 
     (j n).castSucc ((K n).time (j n).succ) ((K n).toHistory.event (j n)).incoming
     ((K n).event_initial (j n)) (hder n) (t n) (hjt n) (htj n) (hcur n) i hi hl (yG n) A b x hx
     hage hxn (hbirth n i hi b hl hage) (hbirthA n i hi b hl hage) C1' C2' hC1 hC2
-  have hW' : ∃ W : Geometry.Neck.SpatialCanonicalWitness
+  have hW' : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
       (((K n).toHistory.event (j n)).incoming.flow.metric (σ n : ℝ)) ε C1' C2' (yG n),
       W.capTubeHasNeckChart ε := by
     rw [hσ n]
@@ -342,7 +341,7 @@ theorem hnotK_of_capWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
         t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ →
         1 ≤ a₀ * ((recordsK n i hi).static b).neck.scale) →
     ∀ {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
-      {Kh : ℕ → ObservedHistory.{u}}, Kh = (fun n => (K n).toHistory) →
+      {Kh : ℕ → EventData.ObservedHistory.{u}}, Kh = (fun n => (K n).toHistory) →
     ∀ (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier),
       (∀ n, (σ n : ℝ) = t n) → (∀ n, HEq (y n) (yG n)) →
       (∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
@@ -350,7 +349,7 @@ theorem hnotK_of_capWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
         (hl : i.succ ≤ (j n).castSucc)
         (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ := by

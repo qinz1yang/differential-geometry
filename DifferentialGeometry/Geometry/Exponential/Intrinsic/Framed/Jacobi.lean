@@ -11,12 +11,12 @@ noncomputable section
 open Bundle
 open scoped Bundle Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
+
+open DifferentialGeometry.Geometry.Exponential.Variation
 
 universe u uE uH
 
@@ -29,8 +29,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem intrinsicFrame_deriv
     [PseudoEMetricSpace M]
@@ -42,15 +42,15 @@ theorem intrinsicFrame_deriv
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (z v : E) :
     mfderiv (modelWithCornersSelf Real E) I
-        (intrinsicFramedExp (I := I) g hEnorm p) z v =
+        (Coordinates.intrinsicFramedExp (I := I) g hEnorm p) z v =
       intrinsicJacobi (I := I) g hEnorm p
-        (normalFrame (I := I) g p z)
-        (normalFrame (I := I) g p v) 1 := by
+        (NormalCoordinates.normalFrame (I := I) g p z)
+        (NormalCoordinates.normalFrame (I := I) g p v) 1 := by
   simpa only [intrinsicJacobi] using
     (intrinsicFrame_mfderiv (I := I) g hEnorm p z v)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem intrinsic_metric_jacobi
     [PseudoEMetricSpace M]
@@ -61,18 +61,18 @@ theorem intrinsic_metric_jacobi
     (hEnorm : ∀ x : M, ∀ v : TangentSpace I x,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (z v w : E) :
-    intrinsicFrameMetric (I := I) g hEnorm p z v w =
-      g.inner (intrinsicFramedExp (I := I) g hEnorm p z)
+    Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z v w =
+      g.inner (Coordinates.intrinsicFramedExp (I := I) g hEnorm p z)
         (intrinsicJacobi (I := I) g hEnorm p
-          (normalFrame (I := I) g p z)
-          (normalFrame (I := I) g p v) 1)
+          (NormalCoordinates.normalFrame (I := I) g p z)
+          (NormalCoordinates.normalFrame (I := I) g p v) 1)
         (intrinsicJacobi (I := I) g hEnorm p
-          (normalFrame (I := I) g p z)
-          (normalFrame (I := I) g p w) 1) := by
+          (NormalCoordinates.normalFrame (I := I) g p z)
+          (NormalCoordinates.normalFrame (I := I) g p w) 1) := by
   rw [intrinsicFrameMetric_apply, intrinsicFrame_deriv, intrinsicFrame_deriv]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem intrinsicFrame_deriv_inj
     [PseudoEMetricSpace M]
@@ -84,22 +84,22 @@ theorem intrinsicFrame_deriv_inj
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (z : E) {c : Real} (hc : 0 < c)
     (hlower : ∀ v : E,
-      c * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) g hEnorm p z v v) :
+      c * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z v v) :
     Function.Injective
       (mfderiv (modelWithCornersSelf Real E) I
-        (intrinsicFramedExp (I := I) g hEnorm p) z) := by
+        (Coordinates.intrinsicFramedExp (I := I) g hEnorm p) z) := by
   intro v w hvw
   let dv : E := v - w
   let D : E →L[Real]
-      TangentSpace I (intrinsicFramedExp (I := I) g hEnorm p z) :=
+      TangentSpace I (Coordinates.intrinsicFramedExp (I := I) g hEnorm p z) :=
     mfderiv (modelWithCornersSelf Real E) I
-      (intrinsicFramedExp (I := I) g hEnorm p) z
+      (Coordinates.intrinsicFramedExp (I := I) g hEnorm p) z
   have hDsub : D dv = 0 := by
     calc
       D dv = D v - D w := map_sub D v w
       _ = 0 := sub_eq_zero.mpr hvw
   have hmetric :
-      intrinsicFrameMetric (I := I) g hEnorm p z dv dv = 0 := by
+      Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z dv dv = 0 := by
     rw [intrinsicFrameMetric_apply]
     change g.inner _ (D dv) (D dv) = 0
     rw [hDsub]
@@ -113,8 +113,8 @@ theorem intrinsicFrame_deriv_inj
   apply sub_eq_zero.mp
   exact hdv
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E] [T2Space (TangentBundle I M)] in
 private theorem frame_not_conj
     [PseudoEMetricSpace M]
@@ -127,13 +127,13 @@ private theorem frame_not_conj
     (p : M) (z : E)
     (hframe : Function.Injective
       (mfderiv (modelWithCornersSelf Real E) I
-        (intrinsicFramedExp (I := I) g hEnorm p) z)) :
-    ¬ IsConjVec (I := I) g hEnorm p
-      (normalFrame (I := I) g p z : E) := by
+        (Coordinates.intrinsicFramedExp (I := I) g hEnorm p) z)) :
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
+      (NormalCoordinates.normalFrame (I := I) g p z : E) := by
   let F : E → M := fun w =>
-    expMapIntrinsic (I := I) g hEnorm p
+    Geodesic.expMapIntrinsic (I := I) g hEnorm p
       (show TangentSpace I p from w)
-  let L : E →L[Real] E := intrinsicFrameCLM (I := I) g p
+  let L : E →L[Real] E := Coordinates.intrinsicFrameCLM (I := I) g p
   have hF : MDifferentiableAt (modelWithCornersSelf Real E) I F (L z) :=
     (intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt.mdifferentiableAt
       (by decide)
@@ -151,15 +151,15 @@ private theorem frame_not_conj
   rw [hLderiv] at hchain
   have hchain' :
       mfderiv (modelWithCornersSelf Real E) I
-          (intrinsicFramedExp (I := I) g hEnorm p) z =
+          (Coordinates.intrinsicFramedExp (I := I) g hEnorm p) z =
         (mfderiv (modelWithCornersSelf Real E) I F (L z)).comp L := by
-    rw [show intrinsicFramedExp (I := I) g hEnorm p = F ∘ L by rfl]
+    rw [show Coordinates.intrinsicFramedExp (I := I) g hEnorm p = F ∘ L by rfl]
     exact hchain
   have hLsurj : Function.Surjective L := by
     intro w
-    refine ⟨(normalFrame (I := I) g p).symm w, ?_⟩
-    change normalFrame (I := I) g p ((normalFrame (I := I) g p).symm w) = w
-    exact (normalFrame (I := I) g p).apply_symm_apply w
+    refine ⟨(NormalCoordinates.normalFrame (I := I) g p).symm w, ?_⟩
+    change NormalCoordinates.normalFrame (I := I) g p ((NormalCoordinates.normalFrame (I := I) g p).symm w) = w
+    exact (NormalCoordinates.normalFrame (I := I) g p).apply_symm_apply w
   have hraw :
       Function.Injective
         (mfderiv (modelWithCornersSelf Real E) I F (L z)) := by
@@ -172,16 +172,16 @@ private theorem frame_not_conj
     change (mfderiv (modelWithCornersSelf Real E) I F (L z)) (L a) =
       (mfderiv (modelWithCornersSelf Real E) I F (L z)) (L b)
     exact hab
-  unfold IsConjVec
+  unfold ConjugatePoint.IsConjVec
   push Not
   intro a b hab
   apply hraw
-  have hLz : L z = normalFrame (I := I) g p z := intrinsicFrameCLM_apply (I := I) g p z
+  have hLz : L z = NormalCoordinates.normalFrame (I := I) g p z := intrinsicFrameCLM_apply (I := I) g p z
   rw [hLz]
   exact hab
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem intrinsicFrame_not_conj
     [PseudoEMetricSpace M]
@@ -193,14 +193,14 @@ theorem intrinsicFrame_not_conj
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (z : E) {c : Real} (hc : 0 < c)
     (hlower : ∀ v : E,
-      c * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) g hEnorm p z v v) :
-    ¬ IsConjVec (I := I) g hEnorm p
-      (normalFrame (I := I) g p z : E) := by
+      c * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z v v) :
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
+      (NormalCoordinates.normalFrame (I := I) g p z : E) := by
   apply frame_not_conj (I := I) g hEnorm p z
   exact intrinsicFrame_deriv_inj (I := I) g hEnorm p z hc hlower
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E] [T2Space (TangentBundle I M)] in
 theorem framedExp_not_conj
     [PseudoEMetricSpace M]
@@ -212,13 +212,13 @@ theorem framedExp_not_conj
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (z : E)
     (hloc : IsLocalDiffeomorphAt (modelWithCornersSelf Real E) I ∞
-      (intrinsicFramedExp (I := I) g hEnorm p) z) :
-    ¬ IsConjVec (I := I) g hEnorm p
-      (normalFrame (I := I) g p z : E) := by
+      (Coordinates.intrinsicFramedExp (I := I) g hEnorm p) z) :
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
+      (NormalCoordinates.normalFrame (I := I) g p z : E) := by
   apply frame_not_conj (I := I) g hEnorm p z
   exact (hloc.mfderivToContinuousLinearEquiv (by simp)).injective
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed

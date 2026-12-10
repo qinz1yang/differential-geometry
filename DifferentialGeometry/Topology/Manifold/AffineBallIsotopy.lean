@@ -4,6 +4,8 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
 public import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
 
+open DifferentialGeometry.Analysis
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -11,7 +13,7 @@ noncomputable section
 open Set Metric Filter Topology
 open scoped ContDiff Manifold Matrix
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Manifold
 
 private abbrev Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
@@ -208,7 +210,7 @@ theorem exists_compact_isotopy_translate_of_tube {E : Type*} [NormedAddCommGroup
   rw [div_lt_iff₀ hpos] at hN
   linarith [hN]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -471,7 +473,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     intro z hz
     exact hδsub (mem_cthickening_of_dist_le z _ δ _ ⟨t, ht, rfl⟩ (by simpa using hz))
   obtain ⟨T, hTc, hTi, hT0, hT1, KT, hKTc, hKTV, hKTfix⟩ :=
-    DifferentialGeometry.Analysis.exists_compact_isotopy_translate_of_tube
+    DifferentialGeometry.Topology.Manifold.exists_compact_isotopy_translate_of_tube
       (p := c) (q := d) (ρ := δ / 2)
       (half_pos hδpos).le (half_lt_self hδpos) htube
   have h0src : (0 : AffineBallIsotopy.Euc n) ∈ φ₀.source := h₀ (mem_closedBall_self (by norm_num))

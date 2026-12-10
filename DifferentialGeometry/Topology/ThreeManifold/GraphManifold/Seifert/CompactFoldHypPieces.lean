@@ -22,25 +22,25 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+
 
 variable (σ : CompactShape)
 
 def smoothOne : Set ℂ :=
-  {z | z ∈ domOneThree σ ∧ z ∈ domOneTwo σ ∧ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re ∧
-    0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2) ∧
-    0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2)}
+  {z | z ∈ CompactFoldHypRadii.domOneThree σ ∧ z ∈ CompactFoldHypRadii.domOneTwo σ ∧ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re ∧
+    0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2) ∧
+    0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2)}
 
 def smoothTwo : Set ℂ :=
-  {z | z ∈ domOneTwo σ ∧ z ∈ domZeroThree σ ∧ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re ∧
-    0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2) ∧
-    0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2)}
+  {z | z ∈ CompactFoldHypRadii.domOneTwo σ ∧ z ∈ CompactFoldHypRadii.domZeroThree σ ∧ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re ∧
+    0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2) ∧
+    0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2)}
 
 def smoothThree : Set ℂ :=
-  {z | z ∈ domOneThree σ ∧ z ∈ domZeroThree σ ∧ 0 < ‖z‖ + z.re ∧
-    0 < modThree σ z + (bridgeOne σ z).re ∧ 0 < modThree σ z - (bridgeZero σ z).re}
+  {z | z ∈ CompactFoldHypRadii.domOneThree σ ∧ z ∈ CompactFoldHypRadii.domZeroThree σ ∧ 0 < ‖z‖ + z.re ∧
+    0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re ∧ 0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re}
 
 def foldCornerOne : ℂ → ℂ :=
   cornerOne σ (hypLayout σ).a (hypLayout σ).b (hypLayout σ).β (hypLayout σ).β'
@@ -57,51 +57,51 @@ def validTwo : Set ℂ := {z | z ∈ smoothTwo σ ∧ 0 < (fderiv ℝ (foldCorne
 def validThree : Set ℂ := {z | z ∈ smoothThree σ ∧ 0 < (fderiv ℝ (foldCornerThree σ) z).det}
 
 def validLens : Set ℂ :=
-  {z | z ∈ domOneTwo σ ∧ 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2) ∧
-    0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2) ∧ 0 < (fderiv ℝ (bridgeTwo σ) z).det}
+  {z | z ∈ CompactFoldHypRadii.domOneTwo σ ∧ 0 < CompactFoldHypBridges.modOne σ z - ((CompactFoldHypBridges.bridgeTwo σ z).re - 3 / 2) ∧
+    0 < CompactFoldHypBridges.modTwo σ z + ((CompactFoldHypBridges.bridgeTwo σ z).re + 3 / 2) ∧ 0 < (fderiv ℝ (CompactFoldHypBridges.bridgeTwo σ) z).det}
 
 def validJunctionOne : Set ℂ :=
-  {z | z ∈ domOneThree σ ∧ 0 < modOne σ z + ((bridgeOne σ z).re - 3 / 2) ∧
-    0 < modThree σ z + (bridgeOne σ z).re ∧ 0 < (fderiv ℝ (bridgeOne σ) z).det}
+  {z | z ∈ CompactFoldHypRadii.domOneThree σ ∧ 0 < CompactFoldHypBridges.modOne σ z + ((CompactFoldHypBridges.bridgeOne σ z).re - 3 / 2) ∧
+    0 < CompactFoldHypBridges.modThree σ z + (CompactFoldHypBridges.bridgeOne σ z).re ∧ 0 < (fderiv ℝ (CompactFoldHypBridges.bridgeOne σ) z).det}
 
 def validJunctionTwo : Set ℂ :=
-  {z | z ∈ domZeroThree σ ∧ 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2) ∧
-    0 < modThree σ z - (bridgeZero σ z).re ∧ 0 < (fderiv ℝ (bridgeZero σ) z).det}
+  {z | z ∈ CompactFoldHypRadii.domZeroThree σ ∧ 0 < CompactFoldHypBridges.modTwo σ z - ((CompactFoldHypBridges.bridgeZero σ z).re + 3 / 2) ∧
+    0 < CompactFoldHypBridges.modThree σ z - (CompactFoldHypBridges.bridgeZero σ z).re ∧ 0 < (fderiv ℝ (CompactFoldHypBridges.bridgeZero σ) z).det}
 
-def pieceApexOne : Set ℂ := {z | ‖z‖ < 1 ∧ hd σ 0 z < (hypLayout σ).g}
+def pieceApexOne : Set ℂ := {z | ‖z‖ < 1 ∧ CompactFoldHypRadii.hd σ 0 z < (hypLayout σ).g}
 
-def pieceApexTwo : Set ℂ := {z | ‖z‖ < 1 ∧ hd σ 1 z < (hypLayout σ).g}
+def pieceApexTwo : Set ℂ := {z | ‖z‖ < 1 ∧ CompactFoldHypRadii.hd σ 1 z < (hypLayout σ).g}
 
 def pieceOuter : Set ℂ := {z | 0 < ‖z‖ ∧ ‖z‖ < (hypLayout σ).g₃}
 
 def pieceCornerOne : Set ℂ :=
-  {z | ‖z‖ < 1 ∧ (hypLayout σ).g / 2 < hd σ 0 z ∧ canon σ 0 z < -(hypLayout σ).e ∧
-    (hypLayout σ).g < hd σ 1 z ∧ (hypLayout σ).g₃ < ‖z‖ ∧ z ∈ validOne σ}
+  {z | ‖z‖ < 1 ∧ (hypLayout σ).g / 2 < CompactFoldHypRadii.hd σ 0 z ∧ CompactFoldHypRadii.canon σ 0 z < -(hypLayout σ).e ∧
+    (hypLayout σ).g < CompactFoldHypRadii.hd σ 1 z ∧ (hypLayout σ).g₃ < ‖z‖ ∧ z ∈ validOne σ}
 
 def pieceCornerTwo : Set ℂ :=
-  {z | ‖z‖ < 1 ∧ (hypLayout σ).g / 2 < hd σ 1 z ∧ canon σ 1 z < -(hypLayout σ).e ∧
-    (hypLayout σ).g < hd σ 0 z ∧ (hypLayout σ).g₃ < ‖z‖ ∧ -(hypLayout σ).e < canon σ 0 z ∧
+  {z | ‖z‖ < 1 ∧ (hypLayout σ).g / 2 < CompactFoldHypRadii.hd σ 1 z ∧ CompactFoldHypRadii.canon σ 1 z < -(hypLayout σ).e ∧
+    (hypLayout σ).g < CompactFoldHypRadii.hd σ 0 z ∧ (hypLayout σ).g₃ < ‖z‖ ∧ -(hypLayout σ).e < CompactFoldHypRadii.canon σ 0 z ∧
     z ∈ validTwo σ}
 
 def pieceLens : Set ℂ :=
-  {z | ‖z‖ < 1 ∧ (hypLayout σ).b < hd σ 0 z ∧ (hypLayout σ).b < hd σ 1 z ∧
+  {z | ‖z‖ < 1 ∧ (hypLayout σ).b < CompactFoldHypRadii.hd σ 0 z ∧ (hypLayout σ).b < CompactFoldHypRadii.hd σ 1 z ∧
     |lensCoord σ z| < (hypLayout σ).β ∧ (hypLayout σ).g₃ < ‖z‖ ∧ z ∈ validLens σ}
 
 def pieceCornerThree : Set ℂ :=
-  {z | ‖z‖ < 1 ∧ -(hypLayout σ).e < canon σ 0 z ∧ -(hypLayout σ).e < canon σ 1 z ∧
+  {z | ‖z‖ < 1 ∧ -(hypLayout σ).e < CompactFoldHypRadii.canon σ 0 z ∧ -(hypLayout σ).e < CompactFoldHypRadii.canon σ 1 z ∧
     (hypLayout σ).β < |lensCoord σ z| ∧ (hypLayout σ).g₃ / 2 < ‖z‖ ∧
-    (hypLayout σ).g < hd σ 0 z ∧ (hypLayout σ).g < hd σ 1 z ∧ z ∈ validThree σ}
+    (hypLayout σ).g < CompactFoldHypRadii.hd σ 0 z ∧ (hypLayout σ).g < CompactFoldHypRadii.hd σ 1 z ∧ z ∈ validThree σ}
 
 def pieceJunctionOne : Set ℂ :=
-  {z | ‖z‖ < 1 ∧ (hypLayout σ).b < hd σ 0 z ∧ -(hypLayout σ).e < canon σ 1 z ∧
+  {z | ‖z‖ < 1 ∧ (hypLayout σ).b < CompactFoldHypRadii.hd σ 0 z ∧ -(hypLayout σ).e < CompactFoldHypRadii.canon σ 1 z ∧
     (hypLayout σ).β' < lensCoord σ z ∧ (hypLayout σ).b₃ < ‖z‖ ∧ 0 < ‖z‖ + z.re ∧
-    1 < blendThree σ 1 (hypLayout σ).e z ∧ (hypLayout σ).g < hd σ 1 z ∧
+    1 < blendThree σ 1 (hypLayout σ).e z ∧ (hypLayout σ).g < CompactFoldHypRadii.hd σ 1 z ∧
     z ∈ validJunctionOne σ}
 
 def pieceJunctionTwo : Set ℂ :=
-  {z | ‖z‖ < 1 ∧ (hypLayout σ).b < hd σ 1 z ∧ -(hypLayout σ).e < canon σ 0 z ∧
+  {z | ‖z‖ < 1 ∧ (hypLayout σ).b < CompactFoldHypRadii.hd σ 1 z ∧ -(hypLayout σ).e < CompactFoldHypRadii.canon σ 0 z ∧
     (hypLayout σ).β' < lensCoord σ z ∧ (hypLayout σ).b₃ < ‖z‖ ∧ 0 < ‖z‖ + z.re ∧
-    blendThree σ 1 (hypLayout σ).e z < -1 ∧ (hypLayout σ).g < hd σ 0 z ∧
+    blendThree σ 1 (hypLayout σ).e z < -1 ∧ (hypLayout σ).g < CompactFoldHypRadii.hd σ 0 z ∧
     z ∈ validJunctionTwo σ}
 
 def hypGoodSet : Set ℂ :=
@@ -116,29 +116,29 @@ variable (h : σ.curv = .hyperbolic)
 include h
 
 theorem hd_zero_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
-    hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
-  rw [← norm_rotOne_eq_hd h, rotOne_eq_mob_rotTwo h hz, norm_mul, Complex.norm_neg_exp_ofReal_mul_I, one_mul]
+    CompactFoldHypRadii.hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
+  rw [← norm_rotOne_eq_hd h, CompactFoldHypShape.rotOne_eq_mob_rotTwo h hz, norm_mul, Complex.norm_neg_exp_ofReal_mul_I, one_mul]
 
 theorem tauMin_le_sideOneTwo : tauMin σ ≤ CompactShape.sphTOneTwo σ := by
-  rw [← oplus_tauOne_tauTwo h]
+  rw [← CompactFoldHypRadii.oplus_tauOne_tauTwo h]
   exact le_trans tauMin_le_one
-    (Geometry.Hyperbolic.le_oplus_left (tauOne_pos h).le tauOne_lt_one (tauTwo_pos h).le)
+    (Geometry.Hyperbolic.le_oplus_left (CompactFoldHypRadii.tauOne_pos h).le CompactFoldHypRadii.tauOne_lt_one (CompactFoldHypRadii.tauTwo_pos h).le)
 
 theorem far_of_hd_lt {z : ℂ} (hz : ‖z‖ < 1) :
-    CompactShape.sphTOneTwo σ - hd σ 1 z ≤ hd σ 0 z := by
+    CompactShape.sphTOneTwo σ - CompactFoldHypRadii.hd σ 1 z ≤ CompactFoldHypRadii.hd σ 0 z := by
   rw [hd_zero_eq_mob_rotTwo h hz, ← norm_rotTwo_eq_hd h]
-  exact Complex.sub_norm_le_norm_diskMoebius (sideOneTwo_pos h).le (sideOneTwo_lt_one h) (norm_rotTwo_lt_one h hz)
+  exact Complex.sub_norm_le_norm_diskMoebius (CompactFoldHypShape.sideOneTwo_pos h).le (CompactFoldHypShape.sideOneTwo_lt_one h) (CompactFoldHypShape.norm_rotTwo_lt_one h hz)
 
-theorem g_lt_hd_zero_of_apexTwo {z : ℂ} (hz : ‖z‖ < 1) (h1 : hd σ 1 z < (hypLayout σ).g) :
-    (hypLayout σ).g < hd σ 0 z := by
+theorem g_lt_hd_zero_of_apexTwo {z : ℂ} (hz : ‖z‖ < 1) (h1 : CompactFoldHypRadii.hd σ 1 z < (hypLayout σ).g) :
+    (hypLayout σ).g < CompactFoldHypRadii.hd σ 0 z := by
   have := far_of_hd_lt h hz
   have := tauMin_le_sideOneTwo h
   have := tauMin_pos h
   simp only [hypLayout] at *
   linarith
 
-theorem g_lt_hd_one_of_apexOne {z : ℂ} (hz : ‖z‖ < 1) (h0 : hd σ 0 z < (hypLayout σ).g) :
-    (hypLayout σ).g < hd σ 1 z := by
+theorem g_lt_hd_one_of_apexOne {z : ℂ} (hz : ‖z‖ < 1) (h0 : CompactFoldHypRadii.hd σ 0 z < (hypLayout σ).g) :
+    (hypLayout σ).g < CompactFoldHypRadii.hd σ 1 z := by
   have := far_of_hd_lt h hz
   have := tauMin_le_sideOneTwo h
   have := tauMin_pos h
@@ -146,40 +146,40 @@ theorem g_lt_hd_one_of_apexOne {z : ℂ} (hz : ‖z‖ < 1) (h0 : hd σ 0 z < (h
   linarith
 
 theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
-    (hypLayout σ).g < hd σ 0 z ∧ (hypLayout σ).g < hd σ 1 z := by
+    (hypLayout σ).g < CompactFoldHypRadii.hd σ 0 z ∧ (hypLayout σ).g < CompactFoldHypRadii.hd σ 1 z := by
   have hp := hypLayout_params h
   have hm := tauMin_pos h
-  have hτ3 := tauThree_pos h
-  have hg3 : (hypLayout σ).g₃ ≤ tauThree σ / 8 := by
-    have : outerEnd σ ≤ tauThree σ / 2 := min_le_left _ _
+  have hτ3 := CompactFoldHypRadii.tauThree_pos h
+  have hg3 : (hypLayout σ).g₃ ≤ CompactFoldHypRadii.tauThree σ / 8 := by
+    have : outerEnd σ ≤ CompactFoldHypRadii.tauThree σ / 2 := min_le_left _ _
     simp only [hypLayout]; linarith
   have hz1 : ‖z‖ < 1 := by linarith [hp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1]
-  have t13a : tauOne σ ≤ CompactShape.sideTanOne σ := by
-    rw [← oplus_tauOne_tauThree h]
-    exact Geometry.Hyperbolic.le_oplus_left (tauOne_pos h).le tauOne_lt_one hτ3.le
-  have t13b : tauThree σ ≤ CompactShape.sideTanOne σ := by
-    rw [← oplus_tauOne_tauThree h, Geometry.Hyperbolic.oplus_comm]
-    exact Geometry.Hyperbolic.le_oplus_left hτ3.le tauThree_lt_one (tauOne_pos h).le
-  have t23a : tauTwo σ ≤ CompactShape.sideTanTwo σ := by
-    rw [← oplus_tauTwo_tauThree h]
-    exact Geometry.Hyperbolic.le_oplus_left (tauTwo_pos h).le tauTwo_lt_one hτ3.le
-  have t23b : tauThree σ ≤ CompactShape.sideTanTwo σ := by
-    rw [← oplus_tauTwo_tauThree h, Geometry.Hyperbolic.oplus_comm]
-    exact Geometry.Hyperbolic.le_oplus_left hτ3.le tauThree_lt_one (tauTwo_pos h).le
+  have t13a : CompactFoldHypRadii.tauOne σ ≤ CompactShape.sideTanOne σ := by
+    rw [← CompactFoldHypRadii.oplus_tauOne_tauThree h]
+    exact Geometry.Hyperbolic.le_oplus_left (CompactFoldHypRadii.tauOne_pos h).le CompactFoldHypRadii.tauOne_lt_one hτ3.le
+  have t13b : CompactFoldHypRadii.tauThree σ ≤ CompactShape.sideTanOne σ := by
+    rw [← CompactFoldHypRadii.oplus_tauOne_tauThree h, Geometry.Hyperbolic.oplus_comm]
+    exact Geometry.Hyperbolic.le_oplus_left hτ3.le CompactFoldHypRadii.tauThree_lt_one (CompactFoldHypRadii.tauOne_pos h).le
+  have t23a : CompactFoldHypRadii.tauTwo σ ≤ CompactShape.sideTanTwo σ := by
+    rw [← CompactFoldHypRadii.oplus_tauTwo_tauThree h]
+    exact Geometry.Hyperbolic.le_oplus_left (CompactFoldHypRadii.tauTwo_pos h).le CompactFoldHypRadii.tauTwo_lt_one hτ3.le
+  have t23b : CompactFoldHypRadii.tauThree σ ≤ CompactShape.sideTanTwo σ := by
+    rw [← CompactFoldHypRadii.oplus_tauTwo_tauThree h, Geometry.Hyperbolic.oplus_comm]
+    exact Geometry.Hyperbolic.le_oplus_left hτ3.le CompactFoldHypRadii.tauThree_lt_one (CompactFoldHypRadii.tauTwo_pos h).le
   have m1 := tauMin_le_one (σ := σ)
   have m2 := tauMin_le_two (σ := σ)
-  have e1 : hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
+  have e1 : CompactFoldHypRadii.hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
     have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
     have := Complex.diskMoebius_mul_mul hu (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
     rw [← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul, mul_comm (exp _)] at this
     change ‖Complex.diskMoebius σ.vertexOne z‖ = _
     rw [σ.vertexOne_eq_ray, this, norm_mul, hu, one_mul]
-  have e0 : hd σ 1 z = ‖Complex.diskMoebius (CompactShape.sideTanTwo σ : ℂ) z‖ := rfl
+  have e0 : CompactFoldHypRadii.hd σ 1 z = ‖Complex.diskMoebius (CompactShape.sideTanTwo σ : ℂ) z‖ := rfl
   have n1 : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
     rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
       Complex.norm_exp_ofReal_mul_I, one_mul]
-  have b1 := Complex.sub_norm_le_norm_diskMoebius (sideOneThree_pos h).le (sideOneThree_lt_one h) (n1 ▸ hz1)
-  have b2 := Complex.sub_norm_le_norm_diskMoebius (sideTwoThree_pos h).le (sideTwoThree_lt_one h) hz1
+  have b1 := Complex.sub_norm_le_norm_diskMoebius (CompactFoldHypShape.sideOneThree_pos h).le (CompactFoldHypShape.sideOneThree_lt_one h) (n1 ▸ hz1)
+  have b2 := Complex.sub_norm_le_norm_diskMoebius (CompactFoldHypShape.sideTwoThree_pos h).le (CompactFoldHypShape.sideTwoThree_lt_one h) hz1
   rw [n1] at b1
   rw [← e1] at b1
   rw [← e0] at b2
@@ -198,7 +198,7 @@ theorem hypPreFold_eq_apexTwo {z : ℂ} (hz : z ∈ pieceApexTwo σ) :
 
 theorem hypPreFold_eq_outerPiece {z : ℂ}
     (hz : z ∈ pieceOuter σ) :
-    hypPreFold σ (hypLayout σ) z = compactOuterGerm σ.p₃ z := by
+    hypPreFold σ (hypLayout σ) z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z := by
   obtain ⟨a0, a1⟩ := g_lt_hd_of_outer h hz.2
   rw [hypPreFold, ite_eq_right (not_lt.2 a0.le), ite_eq_right (not_lt.2 a1.le), ite_eq_left hz.2]
 
@@ -207,7 +207,7 @@ theorem hypPreFold_eq_cornerOne {z : ℂ} (hz : z ∈ pieceCornerOne σ) :
   obtain ⟨hz1, -, hc, h1, h3, ⟨⟨-, -, hψ, -, -⟩, -⟩⟩ := hz
   have hp := hypLayout_params h
   obtain ⟨hg0, hga, hab, -⟩ := hp
-  by_cases hlt : hd σ 0 z < (hypLayout σ).g
+  by_cases hlt : CompactFoldHypRadii.hd σ 0 z < (hypLayout σ).g
   · rw [hypPreFold, ite_eq_left hlt, foldCornerOne,
       cornerOne_eq_apexOne h hab (by linarith) (by linarith) (Or.inr hψ)]
   · rw [hypPreFold, ite_eq_right hlt, ite_eq_right (not_lt.2 h1.le),
@@ -220,7 +220,7 @@ theorem hypPreFold_eq_cornerTwo {z : ℂ} (hz : z ∈ pieceCornerTwo σ) :
   have hp := hypLayout_params h
   obtain ⟨hg0, hga, hab, -⟩ := hp
   rw [hypPreFold, ite_eq_right (not_lt.2 h0.le)]
-  by_cases hlt : hd σ 1 z < (hypLayout σ).g
+  by_cases hlt : CompactFoldHypRadii.hd σ 1 z < (hypLayout σ).g
   · rw [ite_eq_left hlt, foldCornerTwo,
       cornerTwo_eq_apexTwo h hab (by linarith) (by linarith) (Or.inr hψ)]
   · rw [ite_eq_right hlt, ite_eq_right (not_lt.2 h3.le), ite_eq_right (not_lt.2 hc0.le),
@@ -228,17 +228,17 @@ theorem hypPreFold_eq_cornerTwo {z : ℂ} (hz : z ∈ pieceCornerTwo σ) :
     rfl
 
 theorem hypPreFold_eq_lens {z : ℂ} (hz : z ∈ pieceLens σ) :
-    hypPreFold σ (hypLayout σ) z = bridgeTwo σ z := by
+    hypPreFold σ (hypLayout σ) z = CompactFoldHypBridges.bridgeTwo σ z := by
   obtain ⟨hz1, h0, h1, hl, h3, ⟨hz2, hp1, hp2, -⟩⟩ := hz
   obtain ⟨hg0, hga, hab, -, -, -, -, -, hββ, -⟩ := hypLayout_params h
   have hl' : lensCoord σ z ≤ (hypLayout σ).β := le_trans (le_abs_self _) hl.le
   rw [hypPreFold, ite_eq_right (not_lt.2 (by linarith)), ite_eq_right (not_lt.2 (by linarith)),
     ite_eq_right (not_lt.2 h3.le)]
-  by_cases c0 : canon σ 0 z < -(hypLayout σ).e
+  by_cases c0 : CompactFoldHypRadii.canon σ 0 z < -(hypLayout σ).e
   · rw [ite_eq_left c0]
     exact cornerOne_eq_bridgeTwo h hab hββ hz2 hp1 h0.le hl'
   rw [ite_eq_right c0]
-  by_cases c1 : canon σ 1 z < -(hypLayout σ).e
+  by_cases c1 : CompactFoldHypRadii.canon σ 1 z < -(hypLayout σ).e
   · rw [ite_eq_left c1]
     exact cornerTwo_eq_bridgeTwo h hab hββ hz2 hp2 h1.le hl'
   rw [ite_eq_right c1, ite_eq_left hl]
@@ -255,12 +255,12 @@ theorem hypPreFold_eq_cornerThree {z : ℂ} (hz : z ∈ pieceCornerThree σ) :
     rfl
 
 theorem hypPreFold_eq_junctionOne {z : ℂ} (hz : z ∈ pieceJunctionOne σ) :
-    hypPreFold σ (hypLayout σ) z = bridgeOne σ z := by
+    hypPreFold σ (hypLayout σ) z = CompactFoldHypBridges.bridgeOne σ z := by
   obtain ⟨hz1, h0, c1, hl, h3, -, hν, h1, ⟨hd1, hp1, hp3, -⟩⟩ := hz
   obtain ⟨hg0, hga, hab, -, -, -, -, hβ0, hββ, -, -, -, hg3a, ha3b, -⟩ := hypLayout_params h
   rw [hypPreFold, ite_eq_right (not_lt.2 (by linarith)), ite_eq_right (not_lt.2 h1.le),
     ite_eq_right (not_lt.2 (by linarith))]
-  by_cases c0 : canon σ 0 z < -(hypLayout σ).e
+  by_cases c0 : CompactFoldHypRadii.canon σ 0 z < -(hypLayout σ).e
   · rw [ite_eq_left c0]
     exact cornerOne_eq_bridgeOne h hab hββ hd1 hp1 h0.le hl.le
   rw [ite_eq_right c0, ite_eq_right (not_lt.2 c1.le), ite_eq_right (not_lt.2 (by
@@ -268,43 +268,43 @@ theorem hypPreFold_eq_junctionOne {z : ℂ} (hz : z ∈ pieceJunctionOne σ) :
   exact cornerThree_eq_bridgeOne h ha3b one_pos hd1 hp3 h3.le hν.le
 
 theorem hypPreFold_eq_junctionTwo {z : ℂ} (hz : z ∈ pieceJunctionTwo σ) :
-    hypPreFold σ (hypLayout σ) z = bridgeZero σ z := by
+    hypPreFold σ (hypLayout σ) z = CompactFoldHypBridges.bridgeZero σ z := by
   obtain ⟨hz1, h1, c0, hl, h3, -, hν, h0, ⟨hd0, hp0, hp3, -⟩⟩ := hz
   obtain ⟨hg0, hga, hab, -, -, -, -, hβ0, hββ, -, -, -, hg3a, ha3b, -⟩ := hypLayout_params h
   rw [hypPreFold, ite_eq_right (not_lt.2 h0.le), ite_eq_right (not_lt.2 (by linarith)),
     ite_eq_right (not_lt.2 (by linarith)), ite_eq_right (not_lt.2 c0.le)]
-  by_cases c1 : canon σ 1 z < -(hypLayout σ).e
+  by_cases c1 : CompactFoldHypRadii.canon σ 1 z < -(hypLayout σ).e
   · rw [ite_eq_left c1]
     exact cornerTwo_eq_bridgeZero h hab hββ hd0 hp0 h1.le hl.le
   rw [ite_eq_right c1, ite_eq_right (not_lt.2 (by rw [abs_of_pos (by linarith)]; linarith))]
   exact cornerThree_eq_bridgeZero h ha3b one_pos hd0 hp3 h3.le hν.le
 
-theorem contAt_modOne {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (modOne σ) z :=
-  continuousAt_const.add (continuousAt_const.mul (continuousAt_canon_of_disc h 0 hz))
+theorem contAt_modOne {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (CompactFoldHypBridges.modOne σ) z :=
+  continuousAt_const.add (continuousAt_const.mul (CompactFoldHypWalls.continuousAt_canon_of_disc h 0 hz))
 
-theorem contAt_modTwo {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (modTwo σ) z :=
-  continuousAt_const.add (continuousAt_const.mul (continuousAt_canon_of_disc h 1 hz))
+theorem contAt_modTwo {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (CompactFoldHypBridges.modTwo σ) z :=
+  continuousAt_const.add (continuousAt_const.mul (CompactFoldHypWalls.continuousAt_canon_of_disc h 1 hz))
 
-theorem contAt_modThree {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (modThree σ) z :=
-  continuousAt_const.sub (continuousAt_const.mul (continuousAt_canon_of_disc h 2 hz))
+theorem contAt_modThree {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (CompactFoldHypBridges.modThree σ) z :=
+  continuousAt_const.sub (continuousAt_const.mul (CompactFoldHypWalls.continuousAt_canon_of_disc h 2 hz))
 
-theorem contAt_reBridgeOne {z : ℂ} (hz : z ∈ domOneThree σ) :
-    ContinuousAt (fun u => (bridgeOne σ u).re) z :=
-  Complex.continuous_re.continuousAt.comp (contDiffAt_bridgeOne h hz).continuousAt
+theorem contAt_reBridgeOne {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domOneThree σ) :
+    ContinuousAt (fun u => (CompactFoldHypBridges.bridgeOne σ u).re) z :=
+  Complex.continuous_re.continuousAt.comp (CompactFoldHypBridges.contDiffAt_bridgeOne h hz).continuousAt
 
-theorem contAt_reBridgeTwo {z : ℂ} (hz : z ∈ domOneTwo σ) :
-    ContinuousAt (fun u => (bridgeTwo σ u).re) z :=
-  Complex.continuous_re.continuousAt.comp (contDiffAt_bridgeTwo h hz).continuousAt
+theorem contAt_reBridgeTwo {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domOneTwo σ) :
+    ContinuousAt (fun u => (CompactFoldHypBridges.bridgeTwo σ u).re) z :=
+  Complex.continuous_re.continuousAt.comp (CompactFoldHypBridges.contDiffAt_bridgeTwo h hz).continuousAt
 
-theorem contAt_reBridgeZero {z : ℂ} (hz : z ∈ domZeroThree σ) :
-    ContinuousAt (fun u => (bridgeZero σ u).re) z :=
-  Complex.continuous_re.continuousAt.comp (contDiffAt_bridgeZero h hz).continuousAt
+theorem contAt_reBridgeZero {z : ℂ} (hz : z ∈ CompactFoldHypRadii.domZeroThree σ) :
+    ContinuousAt (fun u => (CompactFoldHypBridges.bridgeZero σ u).re) z :=
+  Complex.continuous_re.continuousAt.comp (CompactFoldHypBridges.contDiffAt_bridgeZero h hz).continuousAt
 
 theorem isOpen_smoothOne : IsOpen (smoothOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨h1, h2, hψ, hp1, hp2⟩ := hz
-  have hz1 := norm_lt_one_of_domOneThree h1
-  filter_upwards [(isOpen_domOneThree h).mem_nhds h1, (isOpen_domOneTwo h).mem_nhds h2,
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneThree h1
+  filter_upwards [(CompactFoldHypBridges.isOpen_domOneThree h).mem_nhds h1, (CompactFoldHypBridges.isOpen_domOneTwo h).mem_nhds h2,
     continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (contDiffAt_rotOne h hz1).continuousAt) hψ,
     continuousAt_const.eventually_lt ((contAt_modOne h hz1).add ((contAt_reBridgeOne h h1).sub continuousAt_const)) hp1,
     continuousAt_const.eventually_lt ((contAt_modOne h hz1).sub ((contAt_reBridgeTwo h h2).sub continuousAt_const)) hp2]
@@ -314,9 +314,9 @@ theorem isOpen_smoothOne : IsOpen (smoothOne σ) := by
 theorem isOpen_smoothTwo : IsOpen (smoothTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨h2, h0, hψ, hp2, hp0⟩ := hz
-  have hz1 := norm_lt_one_of_domOneTwo h2
-  filter_upwards [(isOpen_domOneTwo h).mem_nhds h2, (isOpen_domZeroThree h).mem_nhds h0,
-    continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (contDiffAt_rotTwo h hz1).continuousAt) hψ,
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneTwo h2
+  filter_upwards [(CompactFoldHypBridges.isOpen_domOneTwo h).mem_nhds h2, (CompactFoldHypBridges.isOpen_domZeroThree h).mem_nhds h0,
+    continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (CompactFoldHypBridges.contDiffAt_rotTwo h hz1).continuousAt) hψ,
     continuousAt_const.eventually_lt ((contAt_modTwo h hz1).add ((contAt_reBridgeTwo h h2).add continuousAt_const)) hp2,
     continuousAt_const.eventually_lt ((contAt_modTwo h hz1).sub ((contAt_reBridgeZero h h0).add continuousAt_const)) hp0]
     with u a b c d e
@@ -325,8 +325,8 @@ theorem isOpen_smoothTwo : IsOpen (smoothTwo σ) := by
 theorem isOpen_smoothThree : IsOpen (smoothThree σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨h1, h0, hψ, hp1, hp0⟩ := hz
-  have hz1 := norm_lt_one_of_domOneThree h1
-  filter_upwards [(isOpen_domOneThree h).mem_nhds h1, (isOpen_domZeroThree h).mem_nhds h0,
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneThree h1
+  filter_upwards [(CompactFoldHypBridges.isOpen_domOneThree h).mem_nhds h1, (CompactFoldHypBridges.isOpen_domZeroThree h).mem_nhds h0,
     continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) hψ,
     continuousAt_const.eventually_lt ((contAt_modThree h hz1).add (contAt_reBridgeOne h h1)) hp1,
     continuousAt_const.eventually_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp0]
@@ -366,43 +366,43 @@ theorem isOpen_validThree : IsOpen (validThree σ) := by
 theorem isOpen_validLens : IsOpen (validLens σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨h2, hp1, hp2, hd⟩ := hz
-  have hz1 := norm_lt_one_of_domOneTwo h2
-  filter_upwards [(isOpen_domOneTwo h).mem_nhds h2,
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneTwo h2
+  filter_upwards [(CompactFoldHypBridges.isOpen_domOneTwo h).mem_nhds h2,
     continuousAt_const.eventually_lt ((contAt_modOne h hz1).sub ((contAt_reBridgeTwo h h2).sub continuousAt_const)) hp1,
     continuousAt_const.eventually_lt ((contAt_modTwo h hz1).add ((contAt_reBridgeTwo h h2).add continuousAt_const)) hp2,
-    Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeTwo h h2) hd] with u a b c d
+    Analysis.eventually_det_fderiv_pos (CompactFoldHypBridges.contDiffAt_bridgeTwo h h2) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
 theorem isOpen_validJunctionOne : IsOpen (validJunctionOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨h1, hp1, hp3, hd⟩ := hz
-  have hz1 := norm_lt_one_of_domOneThree h1
-  filter_upwards [(isOpen_domOneThree h).mem_nhds h1,
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domOneThree h1
+  filter_upwards [(CompactFoldHypBridges.isOpen_domOneThree h).mem_nhds h1,
     continuousAt_const.eventually_lt ((contAt_modOne h hz1).add ((contAt_reBridgeOne h h1).sub continuousAt_const)) hp1,
     continuousAt_const.eventually_lt ((contAt_modThree h hz1).add (contAt_reBridgeOne h h1)) hp3,
-    Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeOne h h1) hd] with u a b c d
+    Analysis.eventually_det_fderiv_pos (CompactFoldHypBridges.contDiffAt_bridgeOne h h1) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
 theorem isOpen_validJunctionTwo : IsOpen (validJunctionTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨h0, hp0, hp3, hd⟩ := hz
-  have hz1 := norm_lt_one_of_domZeroThree h0
-  filter_upwards [(isOpen_domZeroThree h).mem_nhds h0,
+  have hz1 := CompactFoldHypBridges.norm_lt_one_of_domZeroThree h0
+  filter_upwards [(CompactFoldHypBridges.isOpen_domZeroThree h).mem_nhds h0,
     continuousAt_const.eventually_lt ((contAt_modTwo h hz1).sub ((contAt_reBridgeZero h h0).add continuousAt_const)) hp0,
     continuousAt_const.eventually_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp3,
-    Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeZero h h0) hd] with u a b c d
+    Analysis.eventually_det_fderiv_pos (CompactFoldHypBridges.contDiffAt_bridgeZero h h0) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
 theorem isOpen_pieceApexOne : IsOpen (pieceApexOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz.1,
-    (continuousAt_hd_of_disc h 0 hz.1).eventually_lt continuousAt_const hz.2] with u a b
+    (CompactFoldHypWalls.continuousAt_hd_of_disc h 0 hz.1).eventually_lt continuousAt_const hz.2] with u a b
   exact ⟨a, b⟩
 
 theorem isOpen_pieceApexTwo : IsOpen (pieceApexTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz.1,
-    (continuousAt_hd_of_disc h 1 hz.1).eventually_lt continuousAt_const hz.2] with u a b
+    (CompactFoldHypWalls.continuousAt_hd_of_disc h 1 hz.1).eventually_lt continuousAt_const hz.2] with u a b
   exact ⟨a, b⟩
 
 omit h in
@@ -413,8 +413,8 @@ theorem isOpen_pieceCornerOne : IsOpen (pieceCornerOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5⟩ := hz
   filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a1, (continuousAt_canon_of_disc h 0 hz1).eventually_lt continuousAt_const a2,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 0 hz1) a1, (CompactFoldHypWalls.continuousAt_canon_of_disc h 0 hz1).eventually_lt continuousAt_const a2,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 1 hz1) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
     (isOpen_validOne h).mem_nhds a5] with u b0 b1 b2 b3 b4 b5
   exact ⟨b0, b1, b2, b3, b4, b5⟩
 
@@ -422,9 +422,9 @@ theorem isOpen_pieceCornerTwo : IsOpen (pieceCornerTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5, a6⟩ := hz
   filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a1, (continuousAt_canon_of_disc h 1 hz1).eventually_lt continuousAt_const a2,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
-    continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 0 hz1) a5, (isOpen_validTwo h).mem_nhds a6]
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 1 hz1) a1, (CompactFoldHypWalls.continuousAt_canon_of_disc h 1 hz1).eventually_lt continuousAt_const a2,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 0 hz1) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_canon_of_disc h 0 hz1) a5, (isOpen_validTwo h).mem_nhds a6]
     with u b0 b1 b2 b3 b4 b5 b6
   exact ⟨b0, b1, b2, b3, b4, b5, b6⟩
 
@@ -432,7 +432,7 @@ theorem isOpen_pieceLens : IsOpen (pieceLens σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5⟩ := hz
   filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a2,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 1 hz1) a2,
     (contDiffAt_lensCoord h hz1).continuousAt.abs.eventually_lt continuousAt_const a3,
     continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4, (isOpen_validLens h).mem_nhds a5]
     with u b0 b1 b2 b3 b4 b5
@@ -442,10 +442,10 @@ theorem isOpen_pieceCornerThree : IsOpen (pieceCornerThree σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5, a6, a7⟩ := hz
   filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
-    continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 1 hz1) a2,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_canon_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_canon_of_disc h 1 hz1) a2,
     continuousAt_const.eventually_lt (contDiffAt_lensCoord h hz1).continuousAt.abs a3,
-    continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4, continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a5,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a6, (isOpen_validThree h).mem_nhds a7]
+    continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4, continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 0 hz1) a5,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 1 hz1) a6, (isOpen_validThree h).mem_nhds a7]
     with u b0 b1 b2 b3 b4 b5 b6 b7
   exact ⟨b0, b1, b2, b3, b4, b5, b6, b7⟩
 
@@ -453,11 +453,11 @@ theorem isOpen_pieceJunctionOne : IsOpen (pieceJunctionOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5, a6, a7, a8⟩ := hz
   filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 1 hz1) a2,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_canon_of_disc h 1 hz1) a2,
     continuousAt_const.eventually_lt (contDiffAt_lensCoord h hz1).continuousAt a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
     continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) a5,
-    continuousAt_const.eventually_lt (continuousAt_blendThree_of_disc h 1 _ hz1 a5) a6,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a7, (isOpen_validJunctionOne h).mem_nhds a8]
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_blendThree_of_disc h 1 _ hz1 a5) a6,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 1 hz1) a7, (isOpen_validJunctionOne h).mem_nhds a8]
     with u b0 b1 b2 b3 b4 b5 b6 b7 b8
   exact ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩
 
@@ -465,11 +465,11 @@ theorem isOpen_pieceJunctionTwo : IsOpen (pieceJunctionTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5, a6, a7, a8⟩ := hz
   filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a1, continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 0 hz1) a2,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 1 hz1) a1, continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_canon_of_disc h 0 hz1) a2,
     continuousAt_const.eventually_lt (contDiffAt_lensCoord h hz1).continuousAt a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
     continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) a5,
-    (continuousAt_blendThree_of_disc h 1 _ hz1 a5).eventually_lt continuousAt_const a6,
-    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a7, (isOpen_validJunctionTwo h).mem_nhds a8]
+    (CompactFoldHypWalls.continuousAt_blendThree_of_disc h 1 _ hz1 a5).eventually_lt continuousAt_const a6,
+    continuousAt_const.eventually_lt (CompactFoldHypWalls.continuousAt_hd_of_disc h 0 hz1) a7, (isOpen_validJunctionTwo h).mem_nhds a8]
     with u b0 b1 b2 b3 b4 b5 b6 b7 b8
   exact ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩
 
@@ -498,12 +498,12 @@ theorem hasDerivAt_rotOne_hyp {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt σ.rotOne (-exp (-((σ.θ₃ : ℂ) * I)) * ((1 - conj σ.vertexOne * σ.vertexOne) /
       (1 - conj σ.vertexOne * z) ^ 2)) z := by
   have e : σ.rotOne = fun u => -exp (-((σ.θ₃ : ℂ) * I)) * Complex.diskMoebius σ.vertexOne u :=
-    funext (rotOne_eq_mul_mob h)
+    funext (CompactFoldHypShape.rotOne_eq_mul_mob h)
   rw [e]
   have hm : HasDerivAt (Complex.diskMoebius σ.vertexOne)
       ((1 - conj σ.vertexOne * σ.vertexOne) / (1 - conj σ.vertexOne * z) ^ 2) z := by
     convert Complex.hasDerivAt_diskMoebius
-      (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz) using 1
+      (one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexOne_lt_one h) hz) using 1
     rw [Complex.normSq_eq_conj_mul_self]
   exact hm.const_mul _
 
@@ -511,12 +511,12 @@ theorem hasDerivAt_rotTwo_hyp {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : ℂ) * I) * ((1 - conj σ.vertexTwo * σ.vertexTwo) /
       (1 - conj σ.vertexTwo * z) ^ 2)) z := by
   have e : σ.rotTwo = fun u => -exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo u :=
-    funext (rotTwo_eq_mul_mob h)
+    funext (CompactFoldHypShape.rotTwo_eq_mul_mob h)
   rw [e]
   have hm : HasDerivAt (Complex.diskMoebius σ.vertexTwo)
       ((1 - conj σ.vertexTwo * σ.vertexTwo) / (1 - conj σ.vertexTwo * z) ^ 2) z := by
     convert Complex.hasDerivAt_diskMoebius
-      (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz) using 1
+      (one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexTwo_lt_one h) hz) using 1
     rw [Complex.normSq_eq_conj_mul_self]
   exact hm.const_mul _
 
@@ -530,18 +530,18 @@ theorem good_apexOne {z : ℂ} (hz : ‖z‖ < 1) :
     exact (((hasDerivAt_rotOne_hyp h hz).pow σ.p₁).div_const 2).const_add (3 / 2)
   rw [det_fderiv_of_hasDerivAt hd]
   apply normSq_pos.2
-  have hr := rotOne_ne_zero h hz hv
+  have hr := CompactFoldHypValid.rotOne_ne_zero h hz hv
   have hp : (σ.p₁ : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by have := σ.two_le_p₁; omega)
   have hD : (1 - conj σ.vertexOne * σ.vertexOne) / (1 - conj σ.vertexOne * z) ^ 2 ≠ 0 :=
-    div_ne_zero (Complex.one_sub_conj_mul_self_ne_zero (normSq_vertexOne_ne_one h))
-      (pow_ne_zero _ (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz))
+    div_ne_zero (Complex.one_sub_conj_mul_self_ne_zero (CompactFoldHypShape.normSq_vertexOne_ne_one h))
+      (pow_ne_zero _ (one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexOne_lt_one h) hz))
   exact div_ne_zero (mul_ne_zero (mul_ne_zero hp (pow_ne_zero _ hr))
     (mul_ne_zero (neg_ne_zero.2 (Complex.exp_ne_zero _)) hD)) two_ne_zero
 
 theorem good_apexTwo {z : ℂ} (hz : ‖z‖ < 1) :
     ContDiffAt ℝ ∞ (fun u => -(3 / 2) + σ.rotTwo u ^ σ.p₂ / 2) z ∧
       (z ≠ σ.vertexTwo → 0 < (fderiv ℝ (fun u => -(3 / 2) + σ.rotTwo u ^ σ.p₂ / 2) z).det) := by
-  refine ⟨contDiffAt_const.add (((contDiffAt_rotTwo h hz).pow _).div_const _), fun hv => ?_⟩
+  refine ⟨contDiffAt_const.add (((CompactFoldHypBridges.contDiffAt_rotTwo h hz).pow _).div_const _), fun hv => ?_⟩
   have hd : HasDerivAt (fun u => -(3 / 2) + σ.rotTwo u ^ σ.p₂ / 2)
       ((σ.p₂ : ℂ) * σ.rotTwo z ^ (σ.p₂ - 1) * (-exp ((σ.θ₂ : ℂ) * I) *
         ((1 - conj σ.vertexTwo * σ.vertexTwo) / (1 - conj σ.vertexTwo * z) ^ 2)) / 2) z := by
@@ -550,11 +550,11 @@ theorem good_apexTwo {z : ℂ} (hz : ‖z‖ < 1) :
   apply normSq_pos.2
   have hr : σ.rotTwo z ≠ 0 := by
     intro h0
-    exact hv (rotTwo_injOn h hz (norm_vertexTwo_lt_one h) (by rw [h0, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h]))
+    exact hv (CompactFoldHypRadii.rotTwo_injOn h hz (CompactFoldHypShape.norm_vertexTwo_lt_one h) (by rw [h0, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypRadii.rotTwo_vertexTwo h]))
   have hp : (σ.p₂ : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by have := σ.two_le_p₂; omega)
   have hD : (1 - conj σ.vertexTwo * σ.vertexTwo) / (1 - conj σ.vertexTwo * z) ^ 2 ≠ 0 :=
-    div_ne_zero (Complex.one_sub_conj_mul_self_ne_zero (normSq_vertexTwo_ne_one h))
-      (pow_ne_zero _ (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz))
+    div_ne_zero (Complex.one_sub_conj_mul_self_ne_zero (CompactFoldHypShape.normSq_vertexTwo_ne_one h))
+      (pow_ne_zero _ (one_sub_conj_mul_ne_zero (CompactFoldHypShape.norm_vertexTwo_lt_one h) hz))
   exact div_ne_zero (mul_ne_zero (mul_ne_zero hp (pow_ne_zero _ hr))
     (mul_ne_zero (neg_ne_zero.2 (Complex.exp_ne_zero _)) hD)) two_ne_zero
 
@@ -581,8 +581,8 @@ theorem good_hypPreFold {z : ℂ} (hz : z ∈ hypGoodSet σ) :
     exact ⟨a, fun _ h2 => b ▸ hd h2⟩
   · have hz0 : z ≠ 0 := norm_pos_iff.1 hz.1
     obtain ⟨a, b⟩ := good_of_piece isOpen_pieceOuter (fun _ hu => hypPreFold_eq_outerPiece h hu)
-      hz (contDiffAt_compactOuterGerm σ.p₃ hz0)
-    refine ⟨a, fun _ _ => b ▸ det_fderiv_compactOuterGerm_pos (one_le_p₃ (σ := σ)) hz0 ?_⟩
+      hz (DifferentialGeometry.Geometry.Euclidean.contDiffAt_compactOuterGerm σ.p₃ hz0)
+    refine ⟨a, fun _ _ => b ▸ DifferentialGeometry.Geometry.Euclidean.det_fderiv_compactOuterGerm_pos (one_le_p₃ (σ := σ)) hz0 ?_⟩
     have hn : ‖z‖ < 1 := by
       obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, a, b, c, d⟩ := hypLayout_params h
       linarith [hz.2]
@@ -596,7 +596,7 @@ theorem good_hypPreFold {z : ℂ} (hz : z ∈ hypGoodSet σ) :
       (contDiffAt_foldCornerTwo h hz.2.2.2.2.2.2.1)
     exact ⟨a, fun _ _ => b ▸ hz.2.2.2.2.2.2.2⟩
   · obtain ⟨a, b⟩ := good_of_piece (isOpen_pieceLens h) (fun _ hu => hypPreFold_eq_lens h hu)
-      hz (contDiffAt_bridgeTwo h hz.2.2.2.2.2.1)
+      hz (CompactFoldHypBridges.contDiffAt_bridgeTwo h hz.2.2.2.2.2.1)
     exact ⟨a, fun _ _ => b ▸ hz.2.2.2.2.2.2.2.2⟩
   · obtain ⟨a, b⟩ := good_of_piece (isOpen_pieceCornerThree h)
       (fun _ hu => hypPreFold_eq_cornerThree h hu) hz
@@ -604,15 +604,15 @@ theorem good_hypPreFold {z : ℂ} (hz : z ∈ hypGoodSet σ) :
     exact ⟨a, fun _ _ => b ▸ hz.2.2.2.2.2.2.2.2⟩
   · obtain ⟨a, b⟩ := good_of_piece (isOpen_pieceJunctionOne h)
       (fun _ hu => hypPreFold_eq_junctionOne h hu) hz
-      (contDiffAt_bridgeOne h hz.2.2.2.2.2.2.2.2.1)
+      (CompactFoldHypBridges.contDiffAt_bridgeOne h hz.2.2.2.2.2.2.2.2.1)
     exact ⟨a, fun _ _ => b ▸ hz.2.2.2.2.2.2.2.2.2.2.2⟩
   · obtain ⟨a, b⟩ := good_of_piece (isOpen_pieceJunctionTwo h)
       (fun _ hu => hypPreFold_eq_junctionTwo h hu) hz
-      (contDiffAt_bridgeZero h hz.2.2.2.2.2.2.2.2.1)
+      (CompactFoldHypBridges.contDiffAt_bridgeZero h hz.2.2.2.2.2.2.2.2.1)
     exact ⟨a, fun _ _ => b ▸ hz.2.2.2.2.2.2.2.2.2.2.2⟩
 
 end Hyp
 
-end HypFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

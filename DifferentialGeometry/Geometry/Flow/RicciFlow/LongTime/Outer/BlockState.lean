@@ -23,11 +23,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 abbrev BlockState (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (j : ℕ) : Type _ :=
-  PreparedSpatialState pBase C P g (preparedSpatialHorizon j) ((3 : ℝ) ^ j)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (j : ℕ) : Type _ :=
+  History.PreparedSpatialState pBase C P g (preparedSpatialHorizon j) ((3 : ℝ) ^ j)
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 @[expose]
 def TimeDerivativeControl {j : ℕ} (X : BlockState pBase C P g j) : Prop :=

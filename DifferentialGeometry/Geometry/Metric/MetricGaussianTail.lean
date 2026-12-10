@@ -15,8 +15,7 @@ namespace DifferentialGeometry.Geometry.Metric
 open _root_.Bundle MeasureTheory
 open scoped ContDiff ENNReal _root_.Manifold
 
-open DifferentialGeometry.Analysis.Parabolic.Euclidean
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 universe u uH
 
@@ -29,12 +28,12 @@ private theorem metricGram_eq_gramMatrixAt {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
     [IsManifold I ∞ X] (g : SmoothRiemannianMetric I X) (x : X) :
     (Matrix.of fun i k : Fin (Module.finrank ℝ E) =>
-        g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) =
-      DifferentialGeometry.TensorMetric.gramMatrixAt (I := I) (M := X) g x := by
+        g.inner x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) =
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := X) g x := by
   ext i j
-  simp only [Matrix.of_apply, DifferentialGeometry.TensorMetric.gramMatrixAt_apply,
-    DifferentialGeometry.TensorMetric.modelInnerAt_apply]
+  simp only [Matrix.of_apply, DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt_apply,
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.modelInnerAt_apply]
   with_unfolding_all
     simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply]
 
@@ -44,25 +43,25 @@ private theorem metricGram_quadraticForm {H : Type*} [TopologicalSpace H]
     inner ℝ (toEuclidean Z)
         (Matrix.toEuclideanCLM (n := Fin (Module.finrank ℝ E)) (𝕜 := ℝ)
           (Matrix.of fun i k : Fin (Module.finrank ℝ E) =>
-            g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k))
+            g.inner x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k))
           (toEuclidean Z)) =
       g.inner x Z Z := by
   have hgram :
       (Matrix.of fun i k : Fin (Module.finrank ℝ E) =>
-        g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x x := by
+        g.inner x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x x := by
     ext i j
     simp only [Matrix.of_apply,
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
       DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self,
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
   have hS : (trivializationAt E (TangentSpace I) x).symmL ℝ x Z = Z := by
     change DifferentialGeometry.Geometry.Connection.trivFromE (I := I) x x Z = Z
     rw [DifferentialGeometry.Geometry.Connection.trivFromE_self_apply]
-    exact DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply
+    exact DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply
       (I := I) x Z
   rw [hgram, Matrix.inner_toEuclideanCLM]
   conv_rhs => rw [← hS]
@@ -77,8 +76,8 @@ theorem exists_uniform_tail_gaussian_metric_of_finrank_eq {n : ℕ}
       ∫⁻ Z : E in {Z | R < Real.sqrt (g.inner x Z Z)},
         ENNReal.ofReal ((Real.pi ^ ((n : ℝ) / 2))⁻¹ *
           Real.sqrt (Matrix.of fun i k : Fin (Module.finrank ℝ E) =>
-            g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)).det *
+            g.inner x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)).det *
           Real.exp (-g.inner x Z Z)) ∂(modelHaar (E := E)) ≤ eps := by
   classical
   subst hn
@@ -92,15 +91,15 @@ theorem exists_uniform_tail_gaussian_metric_of_finrank_eq {n : ℕ}
       simp
     simpa only [hempty, Measure.restrict_empty, lintegral_zero_measure] using heps.le
   have : Nonempty (Fin (Module.finrank ℝ E)) := ⟨⟨0, Nat.pos_of_ne_zero hdim⟩⟩
-  obtain ⟨R, hR, htail⟩ := gaussianPosDef_uniform_tail
+  obtain ⟨R, hR, htail⟩ := Analysis.Integration.Gaussian.gaussianPosDef_uniform_tail
     (n := Fin (Module.finrank ℝ E)) eps heps
   refine ⟨R, hR, fun {H} _ {I} {X} _ _ _ g x => ?_⟩
   let A : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    Matrix.of fun i k => g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+    Matrix.of fun i k => g.inner x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
   have hA : A.PosDef := by
     rw [show A = _ from metricGram_eq_gramMatrixAt g x]
-    exact DifferentialGeometry.TensorMetric.gramMatrixAt_posDef (I := I) (M := X) g x
+    exact DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt_posDef (I := I) (M := X) g x
   let e := toEuclidean (E := E)
   let sE : Set E := {Z | R < Real.sqrt (g.inner x Z Z)}
   let sU : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
@@ -165,9 +164,9 @@ theorem exists_uniform_tail_gaussian_metric (eps : ℝ≥0∞) (heps : 0 < eps) 
           Real.sqrt (Matrix.of fun i k :
               Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) =>
             g.inner x
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis
                 (EuclideanSpace ℝ (Fin 3)) i)
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis
                 (EuclideanSpace ℝ (Fin 3)) k)).det *
           Real.exp (-g.inner x Z Z)) ∂(modelHaar (E := EuclideanSpace ℝ (Fin 3))) ≤ eps := by
   obtain ⟨R, hR, htail⟩ := exists_uniform_tail_gaussian_metric_of_finrank_eq.{u, 0}

@@ -117,7 +117,7 @@ theorem exists_halfBallShearRadiusSq_inverse :
     let e' : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ :=
       { e with contMDiffOn_toFun := he.contMDiffOn, contMDiffOn_invFun := hei.contMDiffOn }
     exact ⟨e', ht, fun x _ => (heq x).symm⟩
-  obtain ⟨e, hs, ht, he⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨e, hs, ht, he⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     hlocal isOpen_Ioo (by use 0; norm_num) strictAntiOn_halfBallShearRadiusSq.injOn
   exact ⟨e, hs, ht, congrFun he⟩
 

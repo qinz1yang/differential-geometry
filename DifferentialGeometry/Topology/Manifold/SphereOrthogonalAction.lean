@@ -11,7 +11,7 @@ noncomputable section
 open Manifold Set Metric Module
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
@@ -70,4 +70,4 @@ theorem sphereDiffeo_inj :
     _ = f (‖x‖ • (y : E)) := (map_smul f ‖x‖ (y : E)).symm
     _ = f x := congrArg f hxy
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public section
 
 open Set Topology Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
@@ -42,28 +42,28 @@ theorem exists_collar_of_isSmoothEmbedding_boundary
     DifferentialGeometry.Manifold.Boundary.exists_definingFunction_sublevel_collar
       (n := n) (M := M)
   let _ : Fact ((0 : ℝ) < a) := ⟨ha⟩
-  let B := BoundaryManifold (𝓡∂ (n + 1)) M
+  let B := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) M
   let fB : N → B := fun x => ⟨f x, hfr ⟨x, rfl⟩⟩
   have hfBs : ContMDiff J (HasSmoothBoundary.boundaryI (I := 𝓡∂ (n + 1))) ∞ fB :=
     (DifferentialGeometry.Manifold.Boundary.contMDiff_boundary_iff le_rfl).mpr hf.contMDiff
   have hfBinj : Function.Injective fB := fun x y h =>
     hf.isEmbedding.injective (congrArg Subtype.val h)
   have hincl : ContMDiff (HasSmoothBoundary.boundaryI (I := 𝓡∂ (n + 1))) (𝓡∂ (n + 1)) ∞
-      (boundaryInclusion (𝓡∂ (n + 1)) M) := boundaryInclusion_contMDiff
+      (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion (𝓡∂ (n + 1)) M) := DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff
   have hmf : ∀ x, Function.Injective
       (mfderiv J (HasSmoothBoundary.boundaryI (I := 𝓡∂ (n + 1))) fB x) := by
     intro x v w hvw
     have h1 := DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_isImmersionAt
       J (𝓡∂ (n + 1)) f x (hf.isImmersion.isImmersionAt x)
     have hcomp : mfderiv J (𝓡∂ (n + 1))
-        (boundaryInclusion (𝓡∂ (n + 1)) M ∘ fB) x =
+        (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion (𝓡∂ (n + 1)) M ∘ fB) x =
         (mfderiv (HasSmoothBoundary.boundaryI (I := 𝓡∂ (n + 1))) (𝓡∂ (n + 1))
-          (boundaryInclusion (𝓡∂ (n + 1)) M) (fB x)).comp
+          (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion (𝓡∂ (n + 1)) M) (fB x)).comp
           (mfderiv J (HasSmoothBoundary.boundaryI (I := 𝓡∂ (n + 1))) fB x) :=
       mfderiv_comp x ((hincl (fB x)).mdifferentiableAt (by simp))
         ((hfBs x).mdifferentiableAt (by simp))
     change Function.Injective (mfderiv J (𝓡∂ (n + 1))
-      (boundaryInclusion (𝓡∂ (n + 1)) M ∘ fB) x) at h1
+      (DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion (𝓡∂ (n + 1)) M ∘ fB) x) at h1
     rw [hcomp, ContinuousLinearMap.coe_comp] at h1
     exact h1.of_comp hvw
   have hdim : Module.finrank ℝ E =

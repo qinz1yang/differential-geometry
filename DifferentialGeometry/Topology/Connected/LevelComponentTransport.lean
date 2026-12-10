@@ -94,9 +94,9 @@ theorem image_connectedComponentIn_superlevel_inter_level
     exact mem_connectedComponentIn hxlevel.ge
 
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature in
+open DifferentialGeometry.Topology.Manifold.Background DifferentialGeometry.Geometry.Curvature in
 theorem exists_level_point_between {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ a b c : ℝ} (hρ : 0 < ρ)
     {y₁ y₂ : M} (hy₁ : y₁ ∈ riemannianBallOf g p ρ) (hy₂ : y₂ ∈ riemannianBallOf g p ρ)
     (h₁ : metricScalarAt g y₁ ≤ a) (h₂ : b ≤ metricScalarAt g y₂) (hac : a ≤ c)

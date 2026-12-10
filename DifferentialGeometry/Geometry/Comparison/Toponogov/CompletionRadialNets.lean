@@ -26,7 +26,7 @@ theorem exists_radial_sphere_nets_of_totallyBounded_limiting_directions
     (hdir : ∀ {ι : Type u} (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
       (∀ i, 0 < L i) → (∀ i, L i < r / 3) → (∀ i, gamma i 0 = q) →
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) →
-      ∃ K : AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
+      ∃ K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
         let _ := K.metricSpace
         TotallyBounded (univ : Set (Quotient K.setoid)))
     {eps : ℝ} (heps : 0 < eps) :

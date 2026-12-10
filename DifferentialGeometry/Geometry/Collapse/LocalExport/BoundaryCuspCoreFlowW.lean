@@ -14,8 +14,7 @@ noncomputable section
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,7 +25,7 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 
 section Extension
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable (W) in
 open Classical in
@@ -237,7 +236,7 @@ end BoundaryCollar
 
 section Interior
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 namespace BoundaryCollar
 
@@ -341,20 +340,20 @@ theorem exists_coreLevel_flow_interior (hε : ε ≤ 1 / 1000) {u : W.Carrier �
   obtain ⟨V, K', hV, hK', hK'N, hsupp, htr⟩ :=
     exists_allLevels_timeLift hΨ hS hN hSN htrans hfree
   let Φ : ℝ → Diffeomorph (𝓡 3) (𝓡 3) (W.pieceInterior ⊤) (W.pieceInterior ⊤) ∞ :=
-    fun t => DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat le_top V hV hK'
+    fun t => DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.finiteOrderFlowDiffeomorphENat le_top V hV hK'
       hsupp 0 t
   have hΦ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun q : ℝ × W.pieceInterior ⊤ => Φ q.1 q.2) :=
-    (DifferentialGeometry.Analysis.ODE.contMDiff_finiteOrderFlowDiffeomorphENat le_top V hV
+    (DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.contMDiff_finiteOrderFlowDiffeomorphENat le_top V hV
       hK' hsupp).comp ((contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd)
   refine ⟨K', Φ, hK', fun x hx => ?_, hΦ, fun x => ?_, fun t x hx => ?_, fun t x => ?_⟩
   · obtain ⟨h1, h2, h3⟩ := hK'N hx
     exact ⟨h1, h2, h3⟩
-  · change DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat le_top V hV hK' hsupp
+  · change DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.finiteOrderFlowDiffeomorphENat le_top V hV hK' hsupp
       0 0 x = x
-    rw [DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat_self]
+    rw [DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.finiteOrderFlowDiffeomorphENat_self]
     rfl
-  · exact DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat_eq_self_of_not_mem
+  · exact DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.finiteOrderFlowDiffeomorphENat_eq_self_of_not_mem
       le_top V hV hK' hsupp 0 t hx
   · have h := flow_preserves_of_timeLift V hV hK' hsupp hΨ htr 0 t x
     simp only [Ψ, Real.smoothTransition.zero, coreLevelT_zero] at h
@@ -366,7 +365,7 @@ end Interior
 
 section WholeFlow
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 namespace BoundaryCollar
 

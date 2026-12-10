@@ -11,15 +11,14 @@ public section
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,26 +32,26 @@ theorem koszulCovectorCoefficient_apply
     (hT : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g T x u v =
         ccTensorBilin (I := I) g T x v u) :
-    ccOperatorFieldComp (I := I) (M := M) g 0 3 3
-        (Geometry.Connection.koszulOp (I := I) (M := M) (g := g))
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 3
+        (DeTurck.RicciConnectionDifference.koszulOp (I := I) (M := M) (g := g))
         (covGrad (I := I) (M := M) g 0 2 T) =
-      koszulCovecCc (I := I) g T := by
-  have hs := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
+      DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g T := by
+  have hs := DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self
     (I := I) (M := M) g T hT
   have hp (ρ : Equiv.Perm (Fin 3)) :
-      operatorFieldApply (I := I) (M := M) g 3 3
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 3 3
           (permCoeff (I := I) (M := M) g ρ)
           (covGrad (I := I) (M := M) g 0 2 T) =
-        domDomCongrSection (I := I) g ρ
+        Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g ρ
           (covGrad (I := I) (M := M) g 0 2 T) := by
-    simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
-      DifferentialGeometry.RicciFlow.IntrinsicSpectral.ccOperatorFieldComp_permCoeff_eq_domDomCongrSection
+    simpa only [DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using
+      DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ccOperatorFieldComp_permCoeff_eq_domDomCongrSection
         (I := I) (M := M) g ρ (covGrad (I := I) (M := M) g 0 2 T)
-  rw [operatorFieldComposition_zero_eq_operatorFieldApply, Geometry.Connection.koszulOp,
-    operatorFieldApplication_smul_left, operatorFieldApplication_sub_left,
-    operatorFieldApplication_add_left, hp, hp, hp]
-  rw [koszulCovecCc, ccTensor02SymmCovGrad3, hs]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply, DeTurck.RicciConnectionDifference.koszulOp,
+    DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_smul_left, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_sub_left,
+    DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_add_left, hp, hp, hp]
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc, Tensor.CovGrad.ConnectionDifference.ccTensor02SymmCovGrad3, hs]
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference
 
 end

@@ -74,7 +74,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Orientation
 
@@ -374,11 +374,11 @@ theorem halfShrink_zero (hδ : 0 < δ) (t : Torus) :
 
 end Shrink
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Shrink
 
@@ -543,9 +543,9 @@ theorem TorusPairing.reparam_matching {C : CompactCarrier.{u}} (P : TorusPairing
 
 end Reparam
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Shrink
 
@@ -563,13 +563,13 @@ variable {W : CompactCarrier.{u}}
   external := T.external.shrink hδ hδ1
   cutExternal := T.cutExternal.shrink hδ hδ1
   external_exhausted := by
-    rw [BoundaryTori.shrink_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_image]
     exact T.external_exhausted
   cut_boundary_exhausted := by
-    rw [BoundaryTori.shrink_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_image]
     exact T.cut_boundary_exhausted
   external_disjoint := by
-    rw [BoundaryTori.shrink_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_image]
     exact T.external_disjoint
   reconstruction := T.reconstruction
   quotient_smooth := T.quotient_smooth
@@ -602,7 +602,7 @@ variable {W : CompactCarrier.{u}}
   seam_disjoint _ _ hij := (T.seam_disjoint hij).mono (shrinkSignedCollar_target_subset hδ _)
     (shrinkSignedCollar_target_subset hδ _)
   marked_collar i p hp := by
-    rw [BoundaryTori.shrink_collar_apply, BoundaryTori.shrink_collar_apply]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_collar_apply, Geometrization.GraphPresentation.BoundaryTori.shrink_collar_apply]
     exact T.marked_collar i _ (halfSpaceScale_mem hδ hδ1 hp)
   external_seam_disjoint i j := (T.external_seam_disjoint i j).mono
     (shrinkHalfCollar_target_subset hδ _) (shrinkSignedCollar_target_subset hδ _)
@@ -612,7 +612,7 @@ variable {W : CompactCarrier.{u}}
   right_owned := T.right_owned
   externalPiece := T.externalPiece
   external_owned i := by
-    rw [BoundaryTori.shrink_torusMap]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_torusMap]
     exact T.external_owned i
 
 variable (T : TorusPresentation W) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
@@ -647,7 +647,7 @@ def PlanarBase.shrink {k : ℕ} (P : PlanarBase.{u} k) (hδ : 0 < δ) (hδ1 : δ
   collar j := shrinkHalfCollar hδ (P.collar j)
   source_eq j := shrinkHalfCollar_source hδ hδ1 (P.source_eq j)
   boundary_zero j t := by
-    change (SurfaceModel.model P.surface.kind).IsBoundaryPoint
+    change (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).IsBoundaryPoint
       (P.collar j (t, halfSpaceScale hδ halfZero))
     rw [halfSpaceScale_halfZero]
     exact P.boundary_zero j t
@@ -674,7 +674,7 @@ variable {W : CompactCarrier.{u}}
 
 def shrinkPiece (T : TorusPresentation W) (i : Fin T.components.count) {k : ℕ}
     (B : PlanarBase.{u} k) (port : Fin k ≃ T.OwnedSide i)
-    (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hcollar : ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -712,7 +712,7 @@ def shrinkPiece (T : TorusPresentation W) (i : Fin T.components.count) {k : ℕ}
 def recollar (T : TorusPresentation W) (kind : Fin T.components.count → ℕ)
     (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)) (base : ∀ i, PlanarBase.{u} (kind i))
     (port : ∀ i, Fin (kind i) ≃ T.OwnedSide i)
-    (triv : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    (triv : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
         T.components.piece i)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
@@ -731,7 +731,7 @@ end Shrink
 section Adapter
 
 theorem ElementaryPresentation.exists_transport_subCollar {W : CompactCarrier.{u}}
-    (E : ElementaryPresentation W) {n : ℕ} (B : BoundaryTori W n)
+    (E : ElementaryPresentation W) {n : ℕ} (B : Geometrization.GraphPresentation.BoundaryTori W n)
     (h : E.toTorus.externalCount = n) (ψ : Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (h₀ : ∀ i t, E.toTorus.external.collar (Fin.cast h.symm i) (t, halfZero) =
       B.collar i (ψ i t, halfZero)) :
@@ -742,11 +742,11 @@ theorem ElementaryPresentation.exists_transport_subCollar {W : CompactCarrier.{u
             B.collar i (ψ i p.1, p.2) := by
   subst h
   obtain ⟨δ, hδ, Φ, hΦ, hagree, -⟩ :=
-    BoundaryTori.exists_diffeomorph_straightening_collars E.toTorus.external B ψ h₀
+    Geometrization.GraphPresentation.BoundaryTori.exists_diffeomorph_straightening_collars E.toTorus.external B ψ h₀
   exact ⟨δ, hδ, Φ, hΦ, hagree⟩
 
 theorem elementarizeOnSubCollar_of_torus_eq
-    (h : ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
+    (h : ∀ (W : CompactCarrier.{u}) (G : Geometrization.GraphPresentation.RawGraphPresentation W),
       ∃ E : ElementaryPresentation W, ∃ h : E.toTorus.externalCount = G.externalCount,
         ∃ ψ : Fin G.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
           ∀ i t, E.toTorus.external.collar (Fin.cast h.symm i) (t, halfZero) =
@@ -783,7 +783,7 @@ theorem shrink_fillingDistance (j : Fin E.toTorus.pairing.count) (b : Bool) :
     (E.shrink hδ hδ1).fillingDistance j b = E.fillingDistance j b := by
   cases b <;> rfl
 
-theorem shrink_external_collar_eq_of_subCollar {n : ℕ} (B : BoundaryTori W n)
+theorem shrink_external_collar_eq_of_subCollar {n : ℕ} (B : Geometrization.GraphPresentation.BoundaryTori W n)
     (h : E.toTorus.externalCount = n) (ψ : Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (hsub : ∀ i p, p ∈ halfCollarSource → p.2.val 0 < δ →
       E.toTorus.external.collar (Fin.cast h.symm i) p = B.collar i (ψ i p.1, p.2))
@@ -798,33 +798,33 @@ end Marks
 
 section Product
 
-variable {S : CompactSurface.{u}} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable {S : Geometrization.GraphPresentation.CompactSurface.{u}} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G} {N : Type*} [TopologicalSpace N]
   [ChartedSpace G N]
 
-def trivCollar (b : PartialDiffeomorph circleCollarModel (SurfaceModel.model S.kind)
+def trivCollar (b : PartialDiffeomorph circleCollarModel (Geometrization.GraphPresentation.SurfaceModel.model S.kind)
       (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
-    (Θ : (S.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N) :
+    (Θ : (S.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N) :
     PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞ :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.torusCollarSwap.toPartialDiffeomorph.trans
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.torusCollarSwap.toPartialDiffeomorph.trans
     ((DifferentialGeometry.Topology.PartialDiffeomorph.prod b
       (Diffeomorph.refl (𝓡 1) Circle ∞).toPartialDiffeomorph).trans Θ.toPartialDiffeomorph)
 
 private theorem trivCollar_apply_aux (b : PartialDiffeomorph circleCollarModel
-      (SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
-    (Θ : (S.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N)
+      (Geometrization.GraphPresentation.SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
+    (Θ : (S.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N)
     (p : Torus × EuclideanHalfSpace 1) : trivCollar b Θ p = Θ (b (p.1.1, p.2), p.1.2) := rfl
 
 theorem trivCollar_apply (b : PartialDiffeomorph circleCollarModel
-      (SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
-    (Θ : (S.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N)
+      (Geometrization.GraphPresentation.SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
+    (Θ : (S.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N)
     (p : Torus × EuclideanHalfSpace 1) : trivCollar b Θ p = Θ (b (p.1.1, p.2), p.1.2) :=
   trivCollar_apply_aux b Θ p
 
 theorem trivCollar_source {b : PartialDiffeomorph circleCollarModel
-      (SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞}
+      (Geometrization.GraphPresentation.SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞}
     (hb : b.source = circleCollarSource)
-    (Θ : (S.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N) :
+    (Θ : (S.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N) :
     (trivCollar b Θ).source = halfCollarSource := by
   ext p
   constructor
@@ -839,8 +839,8 @@ theorem trivCollar_source {b : PartialDiffeomorph circleCollarModel
     exact hp
 
 theorem trivCollar_target_subset (b : PartialDiffeomorph circleCollarModel
-      (SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
-    (Θ : (S.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N) :
+      (Geometrization.GraphPresentation.SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
+    (Θ : (S.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N) :
     (trivCollar b Θ).target ⊆ Θ '' (b.target ×ˢ univ) := by
   intro y hy
   have hs := (trivCollar b Θ).map_target' hy
@@ -856,11 +856,11 @@ variable {W : CompactCarrier.{u}}
 def trivBoundaryTori (T : TorusPresentation W) (i : Fin T.components.count) {k : ℕ}
     (B : PlanarBase.{u} k) (port : Fin k ≃ T.OwnedSide i)
     (ψ : Fin k → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
-    (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i)
     (h₀ : ∀ j (t : Torus), T.pieceCollar i (port j) (ψ j t, halfZero) =
       Θ (B.collar j (t.1, halfZero), t.2)) :
-    BoundaryTori (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i)
+    Geometrization.GraphPresentation.BoundaryTori (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i)
       (Fintype.card (T.OwnedSide i)) where
   collar r := trivCollar (B.collar (port.symm ((Fintype.equivFin _).symm r))) Θ
   source_eq r := trivCollar_source (B.source_eq _) Θ
@@ -890,7 +890,7 @@ def trivBoundaryTori (T : TorusPresentation W) (i : Fin T.components.count) {k :
 
 variable (T : TorusPresentation W) (i : Fin T.components.count) {k : ℕ} (B : PlanarBase.{u} k)
   (port : Fin k ≃ T.OwnedSide i) (ψ : Fin k → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
-  (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+  (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
     T.cutCarrier.model⟯ T.components.piece i)
   (h₀ : ∀ j (t : Torus), T.pieceCollar i (port j) (ψ j t, halfZero) =
     Θ (B.collar j (t.1, halfZero), t.2))
@@ -916,7 +916,7 @@ theorem trivBoundaryTori_collar_zero (r : Fin (Fintype.card (T.OwnedSide i))) (t
 
 theorem trivBoundaryTori_image :
     (T.trivBoundaryTori i B port ψ Θ h₀).image = (T.pieceBoundaryTori i).image := by
-  unfold BoundaryTori.image
+  unfold Geometrization.GraphPresentation.BoundaryTori.image
   refine iUnion_congr fun r => ?_
   have hfun : (T.trivBoundaryTori i B port ψ Θ h₀).torusMap r =
       (T.pieceBoundaryTori i).torusMap r ∘ ψ (port.symm ((Fintype.equivFin _).symm r)) :=
@@ -997,11 +997,11 @@ theorem exists_germ_elementary (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
 
 include B port ψ Θ h₀ in
 theorem exists_germ_trivialization :
-    ∃ δ > (0 : ℝ), ∃ Θ' : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    ∃ δ > (0 : ℝ), ∃ Θ' : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       B.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i,
         ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
           T.pieceCollar i (port j) (ψ j p.1, p.2) = Θ' (B.collar j (p.1.1, p.2), p.1.2) := by
-  obtain ⟨δ, hδ, Φ, -, hagree, -⟩ := BoundaryTori.exists_diffeomorph_straightening_collars
+  obtain ⟨δ, hδ, Φ, -, hagree, -⟩ := Geometrization.GraphPresentation.BoundaryTori.exists_diffeomorph_straightening_collars
     (T.trivBoundaryTori i B port ψ Θ h₀) (T.pieceBoundaryTori i)
     (fun r => ψ (port.symm ((Fintype.equivFin _).symm r)))
     (trivBoundaryTori_collar_zero T i B port ψ Θ h₀)
@@ -1061,13 +1061,13 @@ def reparam (T : TorusPresentation W) (ψ : T.Side → (Torus ≃ₘ⟮torusMode
   external := T.external.reparam fun i => ψ (.inr (.inr i))
   cutExternal := T.cutExternal.reparam fun i => ψ (.inr (.inr i))
   external_exhausted := by
-    rw [BoundaryTori.reparam_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.reparam_image]
     exact T.external_exhausted
   cut_boundary_exhausted := by
-    rw [BoundaryTori.reparam_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.reparam_image]
     exact T.cut_boundary_exhausted
   external_disjoint := by
-    rw [BoundaryTori.reparam_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.reparam_image]
     exact T.external_disjoint
   reconstruction := T.reconstruction
   quotient_smooth := T.quotient_smooth
@@ -1111,7 +1111,7 @@ def reparam (T : TorusPresentation W) (ψ : T.Side → (Torus ≃ₘ⟮torusMode
   right_owned := T.right_owned
   externalPiece := T.externalPiece
   external_owned i := by
-    rw [BoundaryTori.reparam_torusMap, Set.range_comp]
+    rw [Geometrization.GraphPresentation.BoundaryTori.reparam_torusMap, Set.range_comp]
     exact (Set.image_subset_range _ _).trans (T.external_owned i)
 
 variable (T : TorusPresentation W) (ψ : T.Side → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
@@ -1154,7 +1154,7 @@ variable {δ : ℝ}
 def recollarReparam (kind : Fin T.components.count → ℕ)
     (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)) (base : ∀ i, PlanarBase.{u} (kind i))
     (port : ∀ i, Fin (kind i) ≃ T.OwnedSide i)
-    (triv : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    (triv : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
         T.components.piece i)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
@@ -1182,7 +1182,7 @@ def recollarReparam (kind : Fin T.components.count → ℕ)
 theorem recollarReparam_toTorus (kind : Fin T.components.count → ℕ)
     (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)) (base : ∀ i, PlanarBase.{u} (kind i))
     (port : ∀ i, Fin (kind i) ≃ T.OwnedSide i)
-    (triv : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    (triv : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
         T.components.piece i)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
@@ -1195,7 +1195,7 @@ theorem recollarReparam_toTorus (kind : Fin T.components.count → ℕ)
 theorem recollarReparam_complexity (kind : Fin T.components.count → ℕ)
     (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)) (base : ∀ i, PlanarBase.{u} (kind i))
     (port : ∀ i, Fin (kind i) ≃ T.OwnedSide i)
-    (triv : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    (triv : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
         T.components.piece i)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
@@ -1208,7 +1208,7 @@ theorem recollarReparam_complexity (kind : Fin T.components.count → ℕ)
 theorem exists_elementary_of_torus_products (kind : Fin T.components.count → ℕ)
     (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)) (base : ∀ i, PlanarBase.{u} (kind i))
     (port : ∀ i, Fin (kind i) ≃ T.OwnedSide i)
-    (Θ : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    (Θ : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
         T.components.piece i)
     (h₀ : ∀ i j (t : Torus), T.pieceCollar i (port i j) (ψ (port i j).val t, halfZero) =
@@ -1284,7 +1284,7 @@ private theorem exists_torus_diffeomorph_of_zero_section
 
 theorem exists_port_of_diffeomorph (T : TorusPresentation W) (i : Fin T.components.count)
     {k : ℕ} (B : PlanarBase.{u} k) (hcard : Fintype.card (T.OwnedSide i) = k)
-    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i) :
     ∃ port : Fin k ≃ T.OwnedSide i, ∃ ψ : Fin k → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
       ∀ j (t : Torus), T.pieceCollar i (port j) (ψ j t, halfZero) =
@@ -1300,7 +1300,7 @@ theorem exists_port_of_diffeomorph (T : TorusPresentation W) (i : Fin T.componen
       (t, halfZero) ∈ (BT.collar r).source := by
     rw [BT.source_eq]
     exact zero_mem_halfCollarSource t
-  have hg (j : Fin k) : ContMDiff torusModel ((SurfaceModel.model B.surface.kind).prod (𝓡 1)) ∞
+  have hg (j : Fin k) : ContMDiff torusModel ((Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1)) ∞
       (g j) :=
     ((B.collar j).contMDiffOn.comp_contMDiff
       ((contMDiff_fst : ContMDiff torusModel (𝓡 1) ∞ (Prod.fst : Torus → Circle)).prodMk
@@ -1329,16 +1329,16 @@ theorem exists_port_of_diffeomorph (T : TorusPresentation W) (i : Fin T.componen
     have h2 : (g j' t').1 ∈ (B.collar j').target := (B.collar j').map_source' (hsrc j' t'.1)
     rw [he] at h2
     exact (B.disjoint h).le_bot ⟨(B.collar j).map_source' (hsrc j t.1), h2⟩
-  have hbdry : ((SurfaceModel.model B.surface.kind).prod (𝓡 1)).boundary
+  have hbdry : ((Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1)).boundary
       (B.surface.Carrier × Circle) =
-        (SurfaceModel.model B.surface.kind).boundary B.surface.Carrier ×ˢ (univ : Set Circle) :=
+        (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).boundary B.surface.Carrier ×ˢ (univ : Set Circle) :=
     ModelWithCorners.boundary_of_boundaryless_right
   have hpiece : T.cutCarrier.model.boundary (T.components.piece i) = BT.image :=
     T.pieceBoundaryTori_image i
   have himage := e.image_boundary (by simp)
   have hEF (j : Fin k) : Ej j ⊆ ⋃ r, Fr r := by
     rintro _ ⟨t, rfl⟩
-    have hb : g j t ∈ ((SurfaceModel.model B.surface.kind).prod (𝓡 1)).boundary
+    have hb : g j t ∈ ((Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1)).boundary
         (B.surface.Carrier × Circle) := by
       rw [hbdry]
       exact ⟨B.boundary_zero j t.1, mem_univ _⟩
@@ -1399,7 +1399,7 @@ theorem exists_elementary_of_pieces_diffeomorph (T : TorusPresentation W)
     (kind : Fin T.components.count → ℕ) (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ))
     (base : ∀ i, PlanarBase.{u} (kind i))
     (hcard : ∀ i, Fintype.card (T.OwnedSide i) = kind i)
-    (e : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    (e : ∀ i, ((base i).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
         T.components.piece i) :
     ∃ E : ElementaryPresentation W, E.complexity = T.pairing.count := by
@@ -1422,7 +1422,7 @@ theorem exists_elementary_of_pieces_diffeomorph (T : TorusPresentation W)
 
 theorem exists_elementary_of_forall_piece (T : TorusPresentation W)
     (h : ∀ i, ∃ k, k ∈ ({1, 2, 3} : Finset ℕ) ∧ Fintype.card (T.OwnedSide i) = k ∧
-      ∃ B : PlanarBase.{u} k, Nonempty (((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+      ∃ B : PlanarBase.{u} k, Nonempty (((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
         B.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
           T.components.piece i))) :
     ∃ E : ElementaryPresentation W, E.complexity = T.pairing.count := by
@@ -1554,7 +1554,7 @@ theorem exists_elementary_contract_of_diffeomorph {W : CompactCarrier.{u}}
     (hcard : Fintype.card ((E.toTorus.contract S hext hk hconn).OwnedSide
       (E.toTorus.contractLast S hext hk hconn)) = k)
     (B : PlanarBase.{u} k)
-    (he : Nonempty ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    (he : Nonempty ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       B.surface.kind).prod (𝓡 1),
         (E.toTorus.contract S hext hk hconn).cutCarrier.model⟯
           (E.toTorus.contract S hext hk hconn).components.piece
@@ -1574,4 +1574,4 @@ theorem contractionRecollar : ContractionRecollar.{u} :=
   fun _ E S hext hk hconn k hk3 hcard B he =>
     exists_elementary_contract_of_diffeomorph E S hext hk hconn k hk3 hcard B he
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

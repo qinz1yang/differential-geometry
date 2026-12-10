@@ -16,7 +16,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
 open Varifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 private theorem exists_finset_net_of_measure_closedBall_ge : ∀ (X : Type) [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] (μ : Measure X) (S E : Set X) (r a b : ℝ), 0 < r → 0 < a → 0 ≤ b → μ E ≤ ENNReal.ofReal b → (∀ y ∈ S, closedBall y r ⊆ E ∧ ENNReal.ofReal a ≤ μ (closedBall y r)) → ∃ F : Finset X, (↑F : Set X) ⊆ S ∧ (F.card : ℝ) * a ≤ b ∧ ∀ y ∈ S, ∃ z ∈ F, dist y z ≤ 2 * r := by
   intro X _ _ _ μ S E r a b hr ha hb hE hS
@@ -173,7 +173,7 @@ private theorem tangentialDivergence_height_test_field_eq {ζ : E → ℝ} {ξ x
 
 private theorem ballCutoffFDerivBound_half (ρ : ℝ) (hρ : 0 < ρ) :
     Analysis.ballCutoffFDerivBound (ρ / 2) ρ =
-      Analysis.CutoffProfile.derivBound * (8 / 3) / ρ := by
+      Calculus.Cutoff.Profile.derivBound * (8 / 3) / ρ := by
   rw [Analysis.ballCutoffFDerivBound]
   have h : ρ ^ 2 - (ρ / 2) ^ 2 = 3 / 4 * ρ ^ 2 := by ring
   rw [h]
@@ -190,11 +190,11 @@ theorem integral_tilt_le_height_add_l1_meanCurvature {V : Varifold n U} {H : E �
     ∫ z in closedBall ξ (ρ / 2) ×ˢ (univ : Set (Grassmannian n E)),
         (z.2.starProjection - T.starProjection).hilbertSchmidtInner
           (z.2.starProjection - T.starProjection) ∂V.toMeasure ≤
-      16 * (Analysis.CutoffProfile.derivBound * (8 / 3)) ^ 2 * (ρ ^ 2)⁻¹ *
+      16 * (Calculus.Cutoff.Profile.derivBound * (8 / 3)) ^ 2 * (ρ ^ 2)⁻¹ *
           ∫ x in closedBall ξ ρ, infDist (x - ξ) (T.toSubmodule : Set E) ^ 2 ∂V.weight +
         4 * h * ∫ x in closedBall ξ ρ, ‖H x‖ ∂V.weight := by
-  set c₀ : ℝ := Analysis.CutoffProfile.derivBound * (8 / 3) with hc₀
-  have hc₀0 : 0 ≤ c₀ := mul_nonneg Analysis.CutoffProfile.derivBound_nonneg (by norm_num)
+  set c₀ : ℝ := Calculus.Cutoff.Profile.derivBound * (8 / 3) with hc₀
+  have hc₀0 : 0 ≤ c₀ := mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg (by norm_num)
   set ζ : E → ℝ := Analysis.ballCutoff ξ (ρ / 2) ρ with hζ_def
   have h0 : (0 : ℝ) ≤ ρ / 2 := by positivity
   have hlt : ρ / 2 < ρ := by linarith
@@ -636,7 +636,7 @@ private theorem exists_tilt_le_height_add_scaledLpNorm : ∀ (n ℓ : ℕ), 1 �
   obtain ⟨c, hc, hc_def⟩ : ∃ c : ℝ, 0 < c ∧ c = C₀ * euclideanUnitBallVolume n := ⟨_, mul_pos hC₀ hω, rfl⟩
   obtain ⟨c', hc', hc'_def⟩ : ∃ c' : ℝ, 0 < c' ∧ c' = c ^ (1 - 1 / p) :=
     ⟨_, Real.rpow_pos_of_pos hc _, rfl⟩
-  set K₀ : ℝ := 16 * (Analysis.CutoffProfile.derivBound * (8 / 3)) ^ 2 with hK₀
+  set K₀ : ℝ := 16 * (Calculus.Cutoff.Profile.derivBound * (8 / 3)) ^ 2 with hK₀
   obtain ⟨D, hD1, hD2⟩ : ∃ D : ℝ, K₀ * c ≤ D ∧ 2 * c' ≤ D :=
     ⟨_, le_max_left _ _, le_max_right _ _⟩
   have hDpos : 0 < D := lt_of_lt_of_le (by positivity) hD2

@@ -9,7 +9,7 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Manifold ContDiff Topology NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry

@@ -13,17 +13,16 @@ open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thin_barrier {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H) (start : ℝ)
     (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
@@ -40,9 +39,9 @@ theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ w : ℝ, 0 < w → ∃ s0 : ℝ, ∀ L : ℝ, 0 ≤ L → ∃ T : ℝ, ∀ t (ht : start ≤ t), T ≤ t →
       ∀ (q : Fin Tr.count) (p : CuspHalfSpace), s0 ≤ p.2.val 0 → p.2.val 0 ≤ s0 + L →
         ∀ r : ℝ, 0 < r →
-          curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+          CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
             (postMetric F.observation t)) (map t ht (Tr.cuspMap q p)) = ENNReal.ofReal r →
-          ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
             (postMetric F.observation t)) (map t ht (Tr.cuspMap q p)) r <
             ENNReal.ofReal (w * r ^ 3) := by
   have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
@@ -99,9 +98,9 @@ theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds _ _ hc₀ hlow hup hr hcr
   have hv := hvol r hr hr8
   have hs4 : (4 : ℝ) < p.2.val 0 := by linarith
-  have : ballVolume H.metric (Tr.cuspMap q p) 4 ≤
+  have : DifferentialGeometry.Geometry.Measure.ballVolume H.metric (Tr.cuspMap q p) 4 ≤
       ENNReal.ofReal (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4))) := by
-    unfold ballVolume
+    unfold DifferentialGeometry.Geometry.Measure.ballVolume
     refine (MeasureTheory.measure_mono ((riemannianBallOf_subset_cuspMap_height_window Tr q p (by norm_num) hs4).trans ?_)).trans
       (hA q _ _ (by linarith) (by linarith))
     refine image_mono fun z hz => ?_
@@ -117,8 +116,8 @@ theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
     have : A q * Real.exp (-(p.2.val 0 - 4)) ≤ As * Real.exp (-(p.2.val 0 - 4)) :=
       mul_le_mul_of_nonneg_right (by linarith) hexp0.le
     nlinarith
-  calc ballVolume _ (map t ht (Tr.cuspMap q p)) r
-      ≤ ENNReal.ofReal 2 * ballVolume H.metric (Tr.cuspMap q p) 4 := hv
+  calc DifferentialGeometry.Geometry.Measure.ballVolume _ (map t ht (Tr.cuspMap q p)) r
+      ≤ ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume H.metric (Tr.cuspMap q p) 4 := hv
     _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal
           (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4))) := by
         gcongr

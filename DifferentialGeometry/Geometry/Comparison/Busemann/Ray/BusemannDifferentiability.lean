@@ -61,7 +61,7 @@ open Bundle Filter Manifold Set
 open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 section
 
@@ -75,15 +75,15 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem laplacian_exp_mul_sub_one
     (g : SmoothRiemannianMetric I M) {ρ : M → ℝ}
@@ -151,7 +151,7 @@ theorem exists_positive_laplacian_exponential [I.Boundaryless] [T2Space M]
     exact mul_pos (mul_pos ha (Real.exp_pos _)) hsum
   · exact ⟨1, zero_lt_one, hsmooth 1, fun x hx => False.elim (hne ⟨x, hx⟩)⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end
 end
@@ -165,7 +165,7 @@ noncomputable section
 open Set
 open scoped Topology ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -238,7 +238,7 @@ theorem exists_calabiPhase_negative_on_sphere
       nlinarith
   · exact ⟨1, zero_lt_one, fun x hx => False.elim (hne ⟨x, hx⟩)⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end
 end
@@ -252,7 +252,7 @@ noncomputable section
 open Filter Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -282,7 +282,7 @@ theorem exists_contMDiff_extension_near_compact
     filter_upwards [h1] with y hy
     rw [hy, one_mul]
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end
 end
@@ -299,7 +299,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -307,8 +307,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem gradient_calabiPhase_chart_ne_zero
     (g : SmoothRiemannianMetric I M)
@@ -412,7 +412,7 @@ theorem exists_calabi_boundary_perturbation_of_chart
   have hRgrad : ∀ x ∈ K, gradientFun (I := I) g R x ≠ 0 := by
     intro x hx
     have heq : gradientFun (I := I) g R x = gradientFun (I := I) g ρ x := by
-      unfold gradientFun metricSharp mvfderiv
+      unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp mvfderiv
       rw [(hgerm x hx).mfderiv_eq, (hgerm x hx).eq_of_nhds]
       simp [tangentSpaceCast]
       rfl
@@ -428,7 +428,7 @@ theorem exists_calabi_boundary_perturbation_of_chart
       exact hnegative (Φ x) (mem_image_of_mem Φ ⟨hx, hfx⟩)
     exact sub_neg.mpr (Real.exp_lt_one_iff.mpr (mul_neg_of_pos_of_neg hlam hneg))
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end
 end
@@ -445,7 +445,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 section CompactPerturbation
 
@@ -528,8 +528,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem laplacian_neg_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -537,7 +537,7 @@ private theorem laplacian_neg_of_contMDiffAt
     laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => -f y) x =
       -laplacian (I := I) (leviCivitaConnection (I := I) g) g f x := by
   have h := laplacian_smul_at (I := I) (leviCivitaConnection (I := I) g) g (-1 : ℝ)
-    (eventually_mdifferentiable_of_smooth hf)
+    (Support.eventually_mdifferentiable_of_smooth hf)
     ((gradientFun_contMDiffAt (I := I) g hf).mdifferentiableAt (by simp))
   have heq : (-1 : ℝ) • f = fun y => -f y := by
     funext y
@@ -586,14 +586,14 @@ theorem false_of_positive_laplacian_boundary_perturbation [I.Boundaryless]
     change φ y + δ * h y ≤ φ z + δ * h z
     rw [hcontact]
     linarith
-  have hnonpos := laplacian_le_of_smooth_upper_support (I := I) g
+  have hnonpos := Support.laplacian_le_of_smooth_upper_support (I := I) g
     (hφ.add hscaled) contMDiffAt_const rfl hψmax
   rw [laplacian_const] at hnonpos
   change laplacian (I := I) (leviCivitaConnection (I := I) g) g
     (fun y => φ y + δ * h y) z ≤ 0 at hnonpos
   rw [laplacian_add_of_contMDiffAt (I := I) g hφ hscaled] at hnonpos
   have hscale := laplacian_smul_at (I := I) (leviCivitaConnection (I := I) g) g δ
-    (eventually_mdifferentiable_of_smooth hhz)
+    (Support.eventually_mdifferentiable_of_smooth hhz)
     ((gradientFun_contMDiffAt (I := I) g hhz).mdifferentiableAt (by simp))
   change laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => δ * h y) z = δ * L at hscale
   rw [hscale] at hnonpos
@@ -601,7 +601,7 @@ theorem false_of_positive_laplacian_boundary_perturbation [I.Boundaryless]
 
 end LocalLaplacian
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end
 end
@@ -618,15 +618,15 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem exists_centered_euclidean_chart (p : M) :
     ∃ Φ : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
@@ -727,7 +727,7 @@ theorem eq_of_smooth_lower_support_at_global_max
   rw [hA]
   exact Set.mem_univ x
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end
 end
@@ -743,9 +743,9 @@ open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 section MetricLine
 
@@ -788,15 +788,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 end LocalCalculus
 
 section CompleteMetric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -836,9 +836,9 @@ theorem opposite_busemann_sum_eq_zero
         -ε < laplacian (I := I) (leviCivitaConnection (I := I) g) g φ y := by
     have he : 0 < ε / 2 := div_pos hε (by norm_num)
     obtain ⟨φp, Up, hUp, hyp, hφp, hbp, hcp, hlp⟩ :=
-      exists_busemann_support_laplacian_gt (I := I) g hEnorm hRic cp hp y (ε / 2) he
+      Support.exists_busemann_support_laplacian_gt (I := I) g hEnorm hRic cp hp y (ε / 2) he
     obtain ⟨φn, Un, hUn, hyn, hφn, hbn, hcn, hln⟩ :=
-      exists_busemann_support_laplacian_gt (I := I) g hEnorm hRic cn hn y (ε / 2) he
+      Support.exists_busemann_support_laplacian_gt (I := I) g hEnorm hRic cn hn y (ε / 2) he
     have hpa := (hφp y hyp).contMDiffAt (hUp.mem_nhds hyp)
     have hna := (hφn y hyn).contMDiffAt (hUn.mem_nhds hyn)
     refine ⟨fun z => φp z + φn z, hpa.add hna, ?_, ?_, ?_⟩
@@ -852,12 +852,12 @@ theorem opposite_busemann_sum_eq_zero
 
 end CompleteMetric
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end
 end
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 section ScalarSandwich
 
@@ -933,8 +933,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem gradientFun_eq_of_differentiable_lower_support
     (g : SmoothRiemannianMetric I M) {f φ : M → ℝ} {x : M}
@@ -954,8 +954,8 @@ end SupportGradient
 
 section OppositeBusemann
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -988,9 +988,9 @@ theorem opposite_busemann_mdifferentiable
   have hpos : MDifferentiable I 𝓘(ℝ, ℝ) (busemann cp) := by
     intro p
     obtain ⟨vp, hvp, hip, hcap, hsp⟩ :=
-      exists_smooth_intrinsic_coray_support (I := I) g hEnorm cp hp p
+      Support.exists_smooth_intrinsic_coray_support (I := I) g hEnorm cp hp p
     obtain ⟨vn, hvn, hin, hcan, hsn⟩ :=
-      exists_smooth_intrinsic_coray_support (I := I) g hEnorm cn hn p
+      Support.exists_smooth_intrinsic_coray_support (I := I) g hEnorm cn hn p
     obtain ⟨Up, hUp, hpUp, hfp, hbp, hep⟩ := hsp 1 zero_lt_one
     obtain ⟨Un, hUn, hpUn, hfn, hbn, hen⟩ := hsn 1 zero_lt_one
     have hpa := ((hfp p hpUp).contMDiffAt (hUp.mem_nhds hpUp)).mdifferentiableAt (by simp)
@@ -1030,6 +1030,6 @@ theorem opposite_busemann_gradient_neg
 
 end OppositeBusemann
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end

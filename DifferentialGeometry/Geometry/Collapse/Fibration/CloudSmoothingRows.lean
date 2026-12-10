@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -77,7 +77,7 @@ theorem exists_smoothing_on_cloud (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 
               (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈
                 ball (x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
                   (sg * ρ (sel x)) →
-              ‖actualZeroSetNormalProjector (gafStageDim st) O.zeroSet z -
+              ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector (gafStageDim st) O.zeroSet z -
                 (plane x)ᗮ.starProjection‖ ≤ εa)) ∧
           (let _ := O.cs
            _root_.Manifold.IsSubmersion

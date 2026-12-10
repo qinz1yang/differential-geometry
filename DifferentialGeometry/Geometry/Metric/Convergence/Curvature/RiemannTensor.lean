@@ -7,14 +7,13 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 open scoped Manifold ContDiff _root_.Topology BigOperators _root_.Matrix
 
-open CheegerGromovCompactness Geometry.Operator Tensor.Coordinates Filter
-open Geometry.Connection (chartChristoffelBracket chartChristoffelBracketDeriv)
-open Analysis.Calculus Analysis.Spectral.DeTurckCoefficients
-open Integral.DivergenceTheorem Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates Filter
+open DifferentialGeometry.Geometry.Connection (chartChristoffelBracket chartChristoffelBracketDeriv)
+open DifferentialGeometry.Geometry.Connection.ChartBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -37,14 +36,14 @@ theorem exists_abs_chartRiemannTensor_sub_le
       (∀ y ∈ K, ∀ a : ℕ, a ≤ 2 →
         metricCovDerivNorm (I := I) a u' gRef y ≤ B) →
       ∀ y ∈ K, ∀ i j k l : Fin (Module.finrank Real E),
-        |chartRiemannTensor (I := I) u α i j k l (extChartAt I α y) -
-          chartRiemannTensor (I := I) u' α i j k l (extChartAt I α y)| ≤
+        |Curvature.chartRiemannTensor (I := I) u α i j k l (extChartAt I α y) -
+          Curvature.chartRiemannTensor (I := I) u' α i j k l (extChartAt I α y)| ≤
         C * ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y := by
   classical
   obtain ⟨Q, hQ0, hQ⟩ := exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le (I := I) gRef α hK hKchart B
-  obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
+  obtain ⟨Mb, hMb0, hMb⟩ := Coordinates.exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
-  obtain ⟨CJ, hCJ0, hCJ⟩ := exists_chartMetricJet2DiffSum_le (I := I) gRef α hK hKchart
+  obtain ⟨CJ, hCJ0, hCJ⟩ := Coordinates.exists_chartMetricJet2DiffSum_le (I := I) gRef α hK hKchart
   set nR : Real := (Module.finrank Real E : Real) with hnR
   have hnR0 : 0 ≤ nR := Nat.cast_nonneg _
   set P : Real := 3 * Q with hP
@@ -93,7 +92,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
     rw [hz]
     exact (extChartAt I α).left_inv (by rw [extChartAt_source]; exact hKchart hy)
   have hybase : y ∈ (trivializationAt E (TangentSpace I : M → Type _) α).baseSet := by
-    rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     exact hKchart hy
   have hzint : z ∈ interior (extChartAt I α).target := by
     rw [(isOpen_extChartAt_target (I := I) α).interior_eq, hz]
@@ -113,10 +112,10 @@ theorem exists_abs_chartRiemannTensor_sub_le
     exact hMb y hy u' (hlowu' y hy) a b
   have hCinv' : ∀ a b : Fin (Module.finrank Real E),
       |chartInvGramOnE (I := I) u α a b z - chartInvGramOnE (I := I) u' α a b z| ≤
-        Cinv * DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) u u' α ((extChartAt I α).symm z) := by
+        Cinv * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) u u' α ((extChartAt I α).symm z) := by
     intro a b
     rw [chartInvGramOnE_def, chartInvGramOnE_def, hψ]
-    have h := chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum (I := I) (M := M)
+    have h := Coordinates.chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum (I := I) (M := M)
       u u' α hybase
       (fun p q => hMb y hy u (hlowu y hy) p q)
       (fun p q => hMb y hy u' (hlowu' y hy) p q) a b
@@ -139,28 +138,28 @@ theorem exists_abs_chartRiemannTensor_sub_le
   have hDu' : ∀ d a b : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u' α a b) z| ≤ D := by
     intro d a b
-    have h := invGramD_abs_le (I := I) (M := M) u' α hzint hMb0 hMbu' hQu' d a b
+    have h := Coordinates.invGramD_abs_le (I := I) (M := M) u' α hzint hMb0 hMbu' hQu' d a b
     simpa only [hD, hnR] using h
   have hCd' : ∀ d a b : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u α a b) z -
         partialDeriv (E := E) d (chartInvGramOnE (I := I) u' α a b) z| ≤
-        Cd * DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z := by
+        Cd * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' α z := by
     intro d a b
-    have h := partialDeriv_chartInvGramOnE_sub_abs_le (I := I) (M := M)
+    have h := Coordinates.partialDeriv_chartInvGramOnE_sub_abs_le (I := I) (M := M)
       u u' α hzint hMb0 hQ0 hCinv0 hMbu hMbu' hQu hCinv' d a b
     simpa only [hCd, hCinv, hnR] using h
   have hClip' : ∀ a b c : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u α a b c z -
-        chartChristoffel (I := I) u' α a b c z| ≤
-        Clip * DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z := by
+      |Christoffel.chartChristoffel (I := I) u α a b c z -
+        Christoffel.chartChristoffel (I := I) u' α a b c z| ≤
+        Clip * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' α z := by
     intro a b c
     have h := chartChristoffel_sub_abs_le (I := I) (M := M)
       u u' α hP0 hMb0 hMbu' hPu hCinv' hCinv0 a b c
     simpa only [hClip, hnR] using h
   have hCdiff' : ∀ d a b c : Fin (Module.finrank Real E),
-      |partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z -
-        partialDeriv (E := E) d (chartChristoffel (I := I) u' α a b c) z| ≤
-        Cdiff * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' α z := by
+      |partialDeriv (E := E) d (Christoffel.chartChristoffel (I := I) u α a b c) z -
+        partialDeriv (E := E) d (Christoffel.chartChristoffel (I := I) u' α a b c) z| ≤
+        Cdiff * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' α z := by
     intro d a b c
     have h := partialDeriv_chartChristoffel_sub_abs_le (I := I) (M := M)
       u u' α hzint hCd0 hCinv0 hMb0 hP0 hD0 hR0 d a b c
@@ -168,33 +167,33 @@ theorem exists_abs_chartRiemannTensor_sub_le
       (fun p q r => hRu d p q r) hCinv'
     simpa only [hCdiff, hCd, hCinv, hD, hR, hnR] using h
   have hMgu : ∀ a b c : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u α a b c z| ≤ Mg := by
+      |Christoffel.chartChristoffel (I := I) u α a b c z| ≤ Mg := by
     intro a b c
     have h := christoffel_abs_le (I := I) (M := M) u α z a b c hMb0
       (fun l => hMbu c l) (fun l => hPu a b l)
     simpa only [hMg, hnR] using h
   have hMgu' : ∀ a b c : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u' α a b c z| ≤ Mg := by
+      |Christoffel.chartChristoffel (I := I) u' α a b c z| ≤ Mg := by
     intro a b c
     have h := christoffel_abs_le (I := I) (M := M) u' α z a b c hMb0
       (fun l => hMbu' c l) (fun l => hPu' a b l)
     simpa only [hMg, hnR] using h
-  set jet2 : Real := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' α z with hjet
-  have hjet0 : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
-  have hjet1 : DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z ≤ jet2 :=
-    DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M) u u' α z
-  have hRm : |chartRiemannTensor (I := I) u α i j k l z -
-      chartRiemannTensor (I := I) u' α i j k l z| ≤ Cr * jet2 := by
-    rw [chartRiemannTensor_def, chartRiemannTensor_def, hCr, hnR]
+  set jet2 : Real := DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' α z with hjet
+  have hjet0 : 0 ≤ jet2 := DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
+  have hjet1 : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' α z ≤ jet2 :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M) u u' α z
+  have hRm : |Curvature.chartRiemannTensor (I := I) u α i j k l z -
+      Curvature.chartRiemannTensor (I := I) u' α i j k l z| ≤ Cr * jet2 := by
+    rw [Curvature.chartRiemannTensor_def, Curvature.chartRiemannTensor_def, hCr, hnR]
     simpa only [Fintype.card_fin] using
-      DifferentialGeometry.Tensor.RSTensor.abs_riemannPolynomial_sub_le
+      DifferentialGeometry.Geometry.TensorField.Coordinates.abs_riemannPolynomial_sub_le
         (L := Clip) (Mg := Mg) (Cd := Cdiff) (J := jet2)
-        (f := fun a b c => chartChristoffel (I := I) u α a b c z)
-        (f' := fun a b c => chartChristoffel (I := I) u' α a b c z)
+        (f := fun a b c => Christoffel.chartChristoffel (I := I) u α a b c z)
+        (f' := fun a b c => Christoffel.chartChristoffel (I := I) u' α a b c z)
         (df := fun d a b c =>
-          partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z)
+          partialDeriv (E := E) d (Christoffel.chartChristoffel (I := I) u α a b c) z)
         (df' := fun d a b c =>
-          partialDeriv (E := E) d (chartChristoffel (I := I) u' α a b c) z)
+          partialDeriv (E := E) d (Christoffel.chartChristoffel (I := I) u' α a b c) z)
         hClip0 hMg0 hjet0
         (fun a b c => (hClip' a b c).trans (mul_le_mul_of_nonneg_left hjet1 hClip0))
         hMgu hMgu' hCdiff' i j k l
@@ -203,10 +202,10 @@ theorem exists_abs_chartRiemannTensor_sub_le
   have hjet_le : jet2 ≤ CJ * S := by
     simpa only [hjet, hz] using hCJ u u' y hy
   calc
-    |chartRiemannTensor (I := I) u α i j k l (extChartAt I α y) -
-        chartRiemannTensor (I := I) u' α i j k l (extChartAt I α y)|
-        = |chartRiemannTensor (I := I) u α i j k l z -
-            chartRiemannTensor (I := I) u' α i j k l z| := by rw [hz]
+    |Curvature.chartRiemannTensor (I := I) u α i j k l (extChartAt I α y) -
+        Curvature.chartRiemannTensor (I := I) u' α i j k l (extChartAt I α y)|
+        = |Curvature.chartRiemannTensor (I := I) u α i j k l z -
+            Curvature.chartRiemannTensor (I := I) u' α i j k l z| := by rw [hz]
     _ ≤ Cr * jet2 := hRm
     _ ≤ Cr * (CJ * S) := mul_le_mul_of_nonneg_left hjet_le hCr0
     _ ≤ (Cr * CJ + 1) * S := by
@@ -226,10 +225,10 @@ theorem exists_abs_chartRiemannTensor_le
       (∀ y ∈ K, ∀ a : ℕ, a ≤ 2 →
         metricCovDerivNorm (I := I) a u gRef y ≤ B) →
       ∀ y ∈ K, ∀ i j k l : Fin (Module.finrank Real E),
-        |chartRiemannTensor (I := I) u α i j k l (extChartAt I α y)| ≤ C := by
+        |Curvature.chartRiemannTensor (I := I) u α i j k l (extChartAt I α y)| ≤ C := by
   classical
   obtain ⟨Q, hQ0, hQ⟩ := exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le (I := I) gRef α hK hKchart B
-  obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
+  obtain ⟨Mb, hMb0, hMb⟩ := Coordinates.exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
   set nR : Real := (Module.finrank Real E : Real) with hnR
   have hnR0 : 0 ≤ nR := Nat.cast_nonneg _
@@ -284,33 +283,33 @@ theorem exists_abs_chartRiemannTensor_le
   have hDu : ∀ d a b : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u α a b) z| ≤ D := by
     intro d a b
-    have h := invGramD_abs_le (I := I) (M := M) u α hzint hMb0 hMbu hQu d a b
+    have h := Coordinates.invGramD_abs_le (I := I) (M := M) u α hzint hMb0 hMbu hQu d a b
     simpa only [hD, hnR] using h
   have hMgu : ∀ a b c : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u α a b c z| ≤ Mg := by
+      |Christoffel.chartChristoffel (I := I) u α a b c z| ≤ Mg := by
     intro a b c
     have h := christoffel_abs_le (I := I) (M := M) u α z a b c hMb0
       (fun lhp => hMbu c lhp) (fun lhp => hPu a b lhp)
     simpa only [hMg, hnR] using h
   have hMdu : ∀ d a b c : Fin (Module.finrank Real E),
-      |partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z| ≤ Md := by
+      |partialDeriv (E := E) d (Christoffel.chartChristoffel (I := I) u α a b c) z| ≤ Md := by
     intro d a b c
     have h := christoffelD_abs_le (I := I) (M := M) u α hzint d a b c
       hMb0 hD0 (fun lhp => hMbu c lhp) (fun lhp => hDu d c lhp)
       (fun lhp => hPu a b lhp) (fun lhp => hRu d a b lhp)
     simpa only [hMd, hnR] using h
-  have h := DifferentialGeometry.Tensor.RSTensor.abs_riemannPolynomial_sub_le
+  have h := DifferentialGeometry.Geometry.TensorField.Coordinates.abs_riemannPolynomial_sub_le
     (L := Mg) (Mg := Mg) (Cd := Md) (J := 1)
-    (f := fun a b c => chartChristoffel (I := I) u α a b c z)
+    (f := fun a b c => Christoffel.chartChristoffel (I := I) u α a b c z)
     (f' := fun _ _ _ => 0)
     (df := fun d a b c =>
-      partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z)
+      partialDeriv (E := E) d (Christoffel.chartChristoffel (I := I) u α a b c) z)
     (df' := fun _ _ _ _ => 0)
     hMg0 hMg0 (by norm_num)
     (fun a b c => by simpa using hMgu a b c)
     hMgu (fun a b c => by simpa using hMg0)
     (fun d a b c => by simpa using hMdu d a b c) i j k l
-  simpa [chartRiemannTensor_def, hC, hnR, Fintype.card_fin] using h
+  simpa [Curvature.chartRiemannTensor_def, hC, hnR, Fintype.card_fin] using h
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem scale_sum_le_three
@@ -322,7 +321,7 @@ private theorem scale_sum_le_three
     (∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q gk gInf gRef x)
         ≤ ∑ _q ∈ Finset.range 3, metricDerivNormSupOn (I := I) K 2 gk gInf gRef :=
           Finset.sum_le_sum fun q hq =>
-            derivNorm_le_sup (I := I) hK
+            Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hK
               (Nat.le_of_lt_succ (Finset.mem_range.1 hq)) gk gInf gRef hx
     _ = 3 * metricDerivNormSupOn (I := I) K 2 gk gInf gRef := by norm_num
 
@@ -364,18 +363,18 @@ theorem chartRicciLim_contOn
       metricDerivNormSupOn (I := I) K 2 (gSeq k t) (gInf t) gRef < ε)
     (i j : Fin (Module.finrank Real E))
     (hkcont : ∀ k : ℕ, ContinuousOn
-      (fun p : ℝ × M => chartRicciTensor (I := I) (gSeq k p.1) α i j (extChartAt I α p.2))
+      (fun p : ℝ × M => Curvature.chartRicciTensor (I := I) (gSeq k p.1) α i j (extChartAt I α p.2))
       (Set.Icc β ψ ×ˢ K)) :
     ContinuousOn
-      (fun p : ℝ × M => chartRicciTensor (I := I) (gInf p.1) α i j (extChartAt I α p.2))
+      (fun p : ℝ × M => Curvature.chartRicciTensor (I := I) (gInf p.1) α i j (extChartAt I α p.2))
       (Set.Icc β ψ ×ˢ K) := by
   classical
   obtain ⟨C, hC0, hC⟩ := exists_abs_chartRicciTensor_sub_le (I := I) gRef α hK hKchart lam B hlam
   have htu : TendstoUniformlyOn
       (fun (k : ℕ) (p : ℝ × M) =>
-        chartRicciTensor (I := I) (gSeq k p.1) α i j (extChartAt I α p.2))
+        Curvature.chartRicciTensor (I := I) (gSeq k p.1) α i j (extChartAt I α p.2))
       (fun p : ℝ × M =>
-        chartRicciTensor (I := I) (gInf p.1) α i j (extChartAt I α p.2))
+        Curvature.chartRicciTensor (I := I) (gInf p.1) α i j (extChartAt I α p.2))
       atTop (Set.Icc β ψ ×ˢ K) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro eps heps
@@ -388,8 +387,8 @@ theorem chartRicciLim_contOn
       (fun y hy a ha => hbddSeq k t ht y hy a ha)
       (fun y hy a ha => hbddInf t ht y hy a ha) x hx i j
     have hsum := scale_sum_le_three hK (gSeq k t) (gInf t) gRef hx
-    have h1 : dist (chartRicciTensor (I := I) (gInf t) α i j (extChartAt I α x))
-        (chartRicciTensor (I := I) (gSeq k t) α i j (extChartAt I α x)) ≤
+    have h1 : dist (Curvature.chartRicciTensor (I := I) (gInf t) α i j (extChartAt I α x))
+        (Curvature.chartRicciTensor (I := I) (gSeq k t) α i j (extChartAt I α x)) ≤
         C * ∑ q ∈ Finset.range 3,
           metricDerivNorm (I := I) q (gSeq k t) (gInf t) gRef x := by
       rw [Real.dist_eq, abs_sub_comm]
@@ -421,19 +420,19 @@ theorem chartRiemannLim_contOn
     (i j k' l : Fin (Module.finrank Real E))
     (hkcont : ∀ k : ℕ, ContinuousOn
       (fun p : ℝ × M =>
-        chartRiemannTensor (I := I) (gSeq k p.1) α i j k' l (extChartAt I α p.2))
+        Curvature.chartRiemannTensor (I := I) (gSeq k p.1) α i j k' l (extChartAt I α p.2))
       (Set.Icc β ψ ×ˢ K)) :
     ContinuousOn
       (fun p : ℝ × M =>
-        chartRiemannTensor (I := I) (gInf p.1) α i j k' l (extChartAt I α p.2))
+        Curvature.chartRiemannTensor (I := I) (gInf p.1) α i j k' l (extChartAt I α p.2))
       (Set.Icc β ψ ×ˢ K) := by
   classical
   obtain ⟨C, hC0, hC⟩ := exists_abs_chartRiemannTensor_sub_le (I := I) gRef α hK hKchart lam B hlam
   have htu : TendstoUniformlyOn
       (fun (k : ℕ) (p : ℝ × M) =>
-        chartRiemannTensor (I := I) (gSeq k p.1) α i j k' l (extChartAt I α p.2))
+        Curvature.chartRiemannTensor (I := I) (gSeq k p.1) α i j k' l (extChartAt I α p.2))
       (fun p : ℝ × M =>
-        chartRiemannTensor (I := I) (gInf p.1) α i j k' l (extChartAt I α p.2))
+        Curvature.chartRiemannTensor (I := I) (gInf p.1) α i j k' l (extChartAt I α p.2))
       atTop (Set.Icc β ψ ×ˢ K) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro eps heps
@@ -446,8 +445,8 @@ theorem chartRiemannLim_contOn
       (fun y hy a ha => hbddSeq k t ht y hy a ha)
       (fun y hy a ha => hbddInf t ht y hy a ha) x hx i j k' l
     have hsum := scale_sum_le_three hK (gSeq k t) (gInf t) gRef hx
-    have h1 : dist (chartRiemannTensor (I := I) (gInf t) α i j k' l (extChartAt I α x))
-        (chartRiemannTensor (I := I) (gSeq k t) α i j k' l (extChartAt I α x)) ≤
+    have h1 : dist (Curvature.chartRiemannTensor (I := I) (gInf t) α i j k' l (extChartAt I α x))
+        (Curvature.chartRiemannTensor (I := I) (gSeq k t) α i j k' l (extChartAt I α x)) ≤
         C * ∑ q ∈ Finset.range 3,
           metricDerivNorm (I := I) q (gSeq k t) (gInf t) gRef x := by
       rw [Real.dist_eq, abs_sub_comm]
@@ -460,4 +459,4 @@ theorem chartRiemannLim_contOn
     linarith [h1, h2, h3]
   exact htu.continuousOn (Filter.Eventually.of_forall hkcont).frequently
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature

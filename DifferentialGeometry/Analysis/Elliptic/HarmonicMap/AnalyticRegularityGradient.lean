@@ -13,7 +13,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Parabolic.Euclidean
+open DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 variable {V F : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -95,20 +95,20 @@ private theorem norm_fderiv_center_le_cutoff
   exact norm_fderiv_le_of_laplacian_bound hg hgcs ht hgnorm hgB c
 
 private theorem ballCutoffFDerivBound_quarter {R : ℝ} (hR : R ≠ 0) :
-    ballCutoffFDerivBound (R / 4) (R / 2) = 16 * CutoffProfile.derivBound / (3 * R) := by
+    ballCutoffFDerivBound (R / 4) (R / 2) = 16 * Calculus.Cutoff.Profile.derivBound / (3 * R) := by
   unfold ballCutoffFDerivBound
   field_simp
   ring
 
 private theorem ballCutoffFDeriv2Bound_quarter {R : ℝ} (hR : R ≠ 0) :
-    ballCutoffFDeriv2Bound (R / 4) (R / 2) = 352 * CutoffProfile.derivBound / (9 * R ^ 2) := by
+    ballCutoffFDeriv2Bound (R / 4) (R / 2) = 352 * Calculus.Cutoff.Profile.derivBound / (9 * R ^ 2) := by
   unfold ballCutoffFDeriv2Bound
   field_simp
   ring
 
 def gradCoeffP (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] : ℝ :=
-  128 * (heatC1 V + 1) ^ 2 * (CutoffProfile.derivBound + 1) + Module.finrank ℝ V
+  128 * (heatC1 V + 1) ^ 2 * (Calculus.Cutoff.Profile.derivBound + 1) + Module.finrank ℝ V
 
 def gradConst (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] : ℝ :=
@@ -117,7 +117,7 @@ def gradConst (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 theorem gradCoeffP_nonneg : 0 ≤ gradCoeffP V := by
   unfold gradCoeffP
   have := heatC1_nonneg (V := V)
-  have := CutoffProfile.derivBound_nonneg
+  have := Calculus.Cutoff.Profile.derivBound_nonneg
   positivity
 
 theorem one_le_gradConst : 1 ≤ gradConst V := by
@@ -200,9 +200,9 @@ private theorem norm_fderiv_center_le
     (hD : ∀ x ∈ ball c R, ‖fderiv ℝ f x‖ ≤ D)
     (hB : ∀ x ∈ ball c R, ‖Laplacian.laplacian f x‖ ≤ B) :
     ‖fderiv ℝ f c‖ ≤ D / 4 + gradCoeffP V * M / R + R * B := by
-  set σ : ℝ := (128 * (heatC1 V + 1) * (CutoffProfile.derivBound + 1))⁻¹ with hσ
+  set σ : ℝ := (128 * (heatC1 V + 1) * (Calculus.Cutoff.Profile.derivBound + 1))⁻¹ with hσ
   have hC₁ := heatC1_nonneg (V := V)
-  have hk := CutoffProfile.derivBound_nonneg
+  have hk := Calculus.Cutoff.Profile.derivBound_nonneg
   have hσ0 : 0 < σ := by positivity
   have hs : 0 < σ * R := mul_pos hσ0 hR
   have ht : 0 < (σ * R) ^ 2 := by positivity
@@ -214,7 +214,7 @@ private theorem norm_fderiv_center_le
   rw [Real.sqrt_sq hs.le, ballCutoffFDerivBound_quarter hR.ne',
     ballCutoffFDeriv2Bound_quarter hR.ne'] at h
   refine h.trans ?_
-  have harith := cutoff_arith (C₁ := heatC1 V) (k := CutoffProfile.derivBound)
+  have harith := cutoff_arith (C₁ := heatC1 V) (k := Calculus.Cutoff.Profile.derivBound)
     (n := Module.finrank ℝ V) hC₁ hk (Nat.cast_nonneg _) hM0 hD0 hB0 hR
   unfold gradCoeffP
   convert harith using 2

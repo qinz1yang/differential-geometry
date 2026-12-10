@@ -25,17 +25,17 @@ public section
 noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem oldOutput_injective : Function.Injective E.oldOutput := by
   intro x y hxy
@@ -61,9 +61,9 @@ theorem regularCrossing_left_unique {p r : P.Carrier} {q : Q.Carrier}
   subst y
   exact hxp.symm.trans hyr
 
-end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
@@ -71,13 +71,15 @@ section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem oldOutput_eq_iff_of_regularCrossing (z : E.old) {p : P.Carrier} {q : Q.Carrier}
     (hcross : E.RegularCrossing p q) : E.oldOutput z = q ↔ z.val.val = p := by
@@ -103,19 +105,20 @@ theorem mem_image_iff_of_admissible_node {X : Type v}
   · rintro ⟨x, hx, hp⟩
     exact ⟨x, hx, ((E.oldOutput_eq_iff_of_regularCrossing z (hcross x hx)).mpr hp.symm).symm⟩
 
-end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem disjoint_old_image_of_discarded_core
     (E : MetricCutCapEvent P Q a s) {X : Type v} (f : X → P.Carrier) (K : Set X)
@@ -130,4 +133,4 @@ theorem disjoint_old_image_of_discarded_core
   rw [heq] at hd
   exact Sum.inr_ne_inl (hd.symm.trans (E.oldOutput_eq y))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent

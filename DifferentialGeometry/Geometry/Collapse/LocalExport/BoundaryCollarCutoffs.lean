@@ -13,7 +13,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,8 +25,8 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollar W g K A w₀ ε) (i : Fin P.cusp.count)
 
 theorem curvatureRadius_mem_Ico {p : CuspHalfSpace} (hp : p.2.val 0 ≤ 96) :
-    1 ≤ curvatureRadius g ((P.cusp.collar i).toFun p) ∧
-      curvatureRadius g ((P.cusp.collar i).toFun p) < 3 :=
+    1 ≤ CurvatureRadius.curvatureRadius g ((P.cusp.collar i).toFun p) ∧
+      CurvatureRadius.curvatureRadius g ((P.cusp.collar i).toFun p) < 3 :=
   (P.cusp.collar i).curvatureRadius_mem_Ico (P.threshold.trans (by norm_num))
     (fun q hq _ u w => P.pinching i q hq u w) hp
 

@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_pinching_certificates_for_identified_histories
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       ∀ (V : RetainedCoreHistory.{u})
         (_IV : InitialIdentification P g V.toHistory)
@@ -32,7 +32,7 @@ theorem exists_pinching_certificates_for_identified_histories
   obtain ⟨a, ha, hzero⟩ :=
     exists_pos_fixedHamiltonIveyRegion_for_identified_histories P g
   obtain ⟨phi, hphi, hall⟩ :=
-    Perelman.exists_admissiblePinchingFunction_for_observedHistories.{u} ha
+    Surgery.Topology.exists_admissiblePinchingFunction_for_observedHistories.{u} ha
   refine ⟨phi, hphi, ?_⟩
   intro V IV p records
   have hinitial := hzero V.toHistory IV
@@ -40,15 +40,15 @@ theorem exists_pinching_certificates_for_identified_histories
   constructor
   · intro j t ht x
     have hdomain : t ∈ V.toHistory.stageDomain j.castSucc := by
-      simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
+      simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
     have hp := hphysical j.castSucc t hdomain x
-    rw [ObservedHistory.stageMetric_castSucc_apply] at hp
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hp
     exact hp
   · intro hfinal t ht x
     have hdomain : t ∈ V.toHistory.stageDomain (Fin.last V.eventCount) :=
       (V.toHistory.mem_stageDomain_last t).2 ht
     have hp := hphysical (Fin.last V.eventCount) t hdomain x
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at hp
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at hp
     exact hp
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -62,7 +62,6 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery
@@ -75,7 +74,7 @@ theorem exists_uniform_closed_birth_observation_estimate :
     ∃ (C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0),
       1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 1 ≤ Cs ∧
       0 < τmin ∧ 1 ≤ Cbirth ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
     ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
       0 < qcan ∧ qcan ≤ qs ∧ qs ≤ Cs * qcan ∧
       max 1 (max qcan qs) ≤ Qbirth ∧
@@ -93,7 +92,7 @@ theorem exists_uniform_closed_birth_observation_estimate :
         K.toHistory.activeStage t ≠ 0 →
         ∀ y : (K.toHistory.stageAt t).Carrier,
           Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   obtain ⟨εa, hεa, analytic⟩ := exists_uniform_observation_estimates.{u}
   obtain ⟨εb, hεb, birth⟩ :=

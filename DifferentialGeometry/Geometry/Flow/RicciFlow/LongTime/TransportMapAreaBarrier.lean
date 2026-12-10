@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ContDiff Bundle Manifold
@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem exists_C1_barrier_of_transport_map
     (O : ObservationTower P g) {A : ℝ → ℝ} {S : Set ℝ}
@@ -39,7 +39,7 @@ theorem exists_C1_barrier_of_transport_map
     (hGι : ∀ t ∈ I, ∀ (p : N) (v w : TangentSpace (𝓡 3) p), (G t).inner p v w =
       (postMetric O t).inner (ι t p) (mfderiv (𝓡 3) (𝓡 3) (ι t) p v)
         (mfderiv (𝓡 3) (𝓡 3) (ι t) p w))
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G) (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → N ≃ₘ⟮𝓡 3, 𝓡 3⟯ N} {Tn : Set ℝ} (hTn : IsOpen Tn) (hTn₀ : t₀ ∈ Tn)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun p : ℝ × N => Φ p.1 p.2) (Tn ×ˢ univ))
@@ -82,7 +82,7 @@ theorem exists_C1_barrier_exteriorDiskArea_of_transport_map
     (hGι : ∀ t ∈ I, ∀ (p : N) (v w : TangentSpace (𝓡 3) p), (G t).inner p v w =
       (postMetric O t).inner (ι t p) (mfderiv (𝓡 3) (𝓡 3) (ι t) p v)
         (mfderiv (𝓡 3) (𝓡 3) (ι t) p w))
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G) (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → N ≃ₘ⟮𝓡 3, 𝓡 3⟯ N} {Tn : Set ℝ} (hTn : IsOpen Tn) (hTn₀ : t₀ ∈ Tn)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun p : ℝ × N => Φ p.1 p.2) (Tn ×ˢ univ))

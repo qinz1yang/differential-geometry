@@ -15,7 +15,7 @@ noncomputable section
 open Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.GaussLemma
+namespace DifferentialGeometry.Geometry.Exponential.GaussLemma
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -96,6 +96,6 @@ theorem iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
       _ = -L a b c := by rw [hsymL a c b]
   linarith
 
-end DifferentialGeometry.Geometry.GaussLemma
+end DifferentialGeometry.Geometry.Exponential.GaussLemma
 
 end

@@ -15,26 +15,25 @@ open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry
 
-def cylFam (σ : ℝ) : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
+def cylFam (σ : ℝ) : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder :=
   _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric
     (E := EuclideanSpace ℝ (Fin 3)) σ
 
-theorem cylFam_inner {σ : ℝ} (hσ : σ < 1) (x : SpatialNeckCylinder)
-    (v w : TangentSpace SpatialNeckCylinderModel x) :
+theorem cylFam_inner {σ : ℝ} (hσ : σ < 1) (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+    (v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
     (cylFam σ).inner x v w =
       2 * (1 - σ) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x.1 v.1 w.1 +
         v.2 * w.2 :=
   _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hσ x v w
 
 theorem strongNeckBackgroundMetric_eq_cylFam (ε s : ℝ) (hs : s ≤ 0) :
-    strongNeckBackgroundMetric ε s = (cylFam s).restrictOpen (spatialNeckBuffer ε) := by
+    strongNeckBackgroundMetric ε s = (cylFam s).restrictOpen (Neck.SpatialNeck.spatialNeckBuffer ε) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hs1 : s < 1 := by linarith
@@ -43,11 +42,11 @@ theorem strongNeckBackgroundMetric_eq_cylFam (ε s : ℝ) (hs : s ≤ 0) :
   exact (Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner s hs1 x.val.1 x.val.2 v.1 w.1 v.2 w.2).trans
     (cylFam_inner hs1 x.val v w).symm
 
-theorem cylFam_chartGram_contDiffOn (x : SpatialNeckCylinder)
+theorem cylFam_chartGram_contDiffOn (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
     (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ))) :
     ContDiffOn ℝ ∞
-      (fun q : ℝ × (EuclideanSpace ℝ (Fin 2) × ℝ) => chartGramOnE (cylFam q.1) x i j q.2)
-      (Ioo (-3 : ℝ) 1 ×ˢ interior (extChartAt SpatialNeckCylinderModel x).target) := by
+      (fun q : ℝ × (EuclideanSpace ℝ (Fin 2) × ℝ) => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cylFam q.1) x i j q.2)
+      (Ioo (-3 : ℝ) 1 ×ˢ interior (extChartAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x).target) := by
   have hS := _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
     (E := EuclideanSpace ℝ (Fin 3)) (show (-3 : ℝ) < 1 by norm_num) le_rfl
   exact hS.smoothMetric.chartGramOnE_contDiffOn (J := Ioo (-3) 1) (fun _ ht => ht) x i j
@@ -63,13 +62,13 @@ theorem posOr_pos (a : ℝ) : 0 < posOr a := by
 private theorem posOr_of_pos {a : ℝ} (h : 0 < a) : posOr a = a := by
   simp [posOr, h]
 
-def cyl2 (σ c : ℝ) : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
+def cyl2 (σ c : ℝ) : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder :=
   (scaleMetric (posOr (2 * (1 - σ))) (posOr_pos _)
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
     (scaleMetric (posOr c) (posOr_pos _) (euclideanMetric (E := ℝ)))
 
-theorem cyl2_inner {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : SpatialNeckCylinder)
-    (v w : TangentSpace SpatialNeckCylinderModel x) :
+theorem cyl2_inner {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+    (v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
     (cyl2 σ c).inner x v w =
       2 * (1 - σ) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x.1 v.1 w.1 +
         c * (v.2 * w.2) := by
@@ -86,26 +85,26 @@ theorem cyl2_one {σ : ℝ} (hσ : σ < 1) : cyl2 σ 1 = cylFam σ := by
   rw [cyl2_inner hσ one_pos, cylFam_inner hσ]
   ring
 
-theorem cyl2_chartGram_eq {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : SpatialNeckCylinder)
+theorem cyl2_chartGram_eq {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
     (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)))
     (z : EuclideanSpace ℝ (Fin 2) × ℝ) :
-    chartGramOnE (cyl2 σ c) x i j z =
-      (2 * (2 * (1 - σ)) - c) * chartGramOnE (cylFam (1 / 2)) x i j z +
-        2 * (c - 2 * (1 - σ)) * chartGramOnE (cylFam (3 / 4)) x i j z := by
-  simp only [chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cyl2 σ c) x i j z =
+      (2 * (2 * (1 - σ)) - c) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cylFam (1 / 2)) x i j z +
+        2 * (c - 2 * (1 - σ)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cylFam (3 / 4)) x i j z := by
+  simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   rw [cyl2_inner hσ hc, cylFam_inner (by norm_num), cylFam_inner (by norm_num)]
   ring
 
-theorem cyl2_chartGram_contDiffOn (x : SpatialNeckCylinder)
+theorem cyl2_chartGram_contDiffOn (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
     (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ))) :
     ContDiffOn ℝ ∞ (fun q : (ℝ × ℝ) × (EuclideanSpace ℝ (Fin 2) × ℝ) =>
-        chartGramOnE (cyl2 q.1.1 q.1.2) x i j q.2)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cyl2 q.1.1 q.1.2) x i j q.2)
       ((Ioo (-3 : ℝ) 1 ×ˢ Ioi (0 : ℝ)) ×ˢ
-        interior (extChartAt SpatialNeckCylinderModel x).target) := by
-  let V := interior (extChartAt SpatialNeckCylinderModel x).target
+        interior (extChartAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x).target) := by
+  let V := interior (extChartAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x).target
   have hG (σ₀ : ℝ) (h0 : σ₀ ∈ Ioo (-3 : ℝ) 1) :
       ContDiffOn ℝ ∞ (fun q : (ℝ × ℝ) × (EuclideanSpace ℝ (Fin 2) × ℝ) =>
-        chartGramOnE (cylFam σ₀) x i j q.2) ((Ioo (-3 : ℝ) 1 ×ˢ Ioi (0 : ℝ)) ×ˢ V) :=
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cylFam σ₀) x i j q.2) ((Ioo (-3 : ℝ) 1 ×ˢ Ioi (0 : ℝ)) ×ˢ V) :=
     ((cylFam_chartGram_contDiffOn x i j).comp
       ((contDiff_const.prodMk contDiff_snd).contDiffOn) (fun q hq => by exact ⟨h0, hq.2⟩)).congr
       fun _ _ => rfl
@@ -119,42 +118,42 @@ theorem cyl2_chartGram_contDiffOn (x : SpatialNeckCylinder)
   exact cyl2_chartGram_eq hσ.2 hc x i j z
 
 theorem cyl2_metricDerivNorm_continuousOn (r : ℕ) :
-    ContinuousOn (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) × SpatialNeckCylinder =>
+    ContinuousOn (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) × DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder =>
       metricDerivNorm r (cyl2 q.1.1.1 q.1.1.2) (cyl2 q.1.2.1.1 q.1.2.1.2)
         (cyl2 q.1.2.2.1 q.1.2.2.2) q.2)
       (((Ioo (-3 : ℝ) 1 ×ˢ Ioi (0 : ℝ)) ×ˢ (Ioo (-3 : ℝ) 1 ×ˢ Ioi (0 : ℝ)) ×ˢ
         (Ioo (-3 : ℝ) 1 ×ˢ Ioi (0 : ℝ))) ×ˢ univ) := by
   let B : Set (ℝ × ℝ) := Ioo (-3 : ℝ) 1 ×ˢ Ioi (0 : ℝ)
   let A : Set ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) := B ×ˢ B ×ˢ B
-  have hsm (x : SpatialNeckCylinder) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)))
+  have hsm (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)))
       (f : (ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ) → ℝ × ℝ) (hf : ContDiff ℝ ∞ f)
       (hfA : ∀ q ∈ A, f q ∈ B) :
       ContDiffOn ℝ ∞ (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) × (EuclideanSpace ℝ (Fin 2) × ℝ) =>
-        chartGramOnE (cyl2 (f q.1).1 (f q.1).2) x i j q.2)
-        (A ×ˢ interior (extChartAt SpatialNeckCylinderModel x).target) := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cyl2 (f q.1).1 (f q.1).2) x i j q.2)
+        (A ×ˢ interior (extChartAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x).target) := by
     have hc := cyl2_chartGram_contDiffOn x i j
     have hg : ContDiff ℝ ∞ (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) ×
         (EuclideanSpace ℝ (Fin 2) × ℝ) => (f q.1, q.2)) :=
       (hf.comp contDiff_fst).prodMk contDiff_snd
     exact (hc.comp hg.contDiffOn (fun q hq => by exact ⟨hfA q.1 hq.1, hq.2⟩)).congr fun _ _ => rfl
-  have hlocal : ∀ x ∈ (univ : Set SpatialNeckCylinder),
+  have hlocal : ∀ x ∈ (univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder),
       ∃ V : Set (EuclideanSpace ℝ (Fin 2) × ℝ), IsOpen V ∧
-        extChartAt SpatialNeckCylinderModel x x ∈ V ∧
-        V ⊆ (extChartAt SpatialNeckCylinderModel x).target ∧
+        extChartAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x x ∈ V ∧
+        V ⊆ (extChartAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x).target ∧
         ∀ i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)),
           ContDiffOn ℝ ∞ (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) ×
             (EuclideanSpace ℝ (Fin 2) × ℝ) =>
-              chartGramOnE (cyl2 q.1.1.1 q.1.1.2) x i j q.2) (A ×ˢ V) ∧
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cyl2 q.1.1.1 q.1.1.2) x i j q.2) (A ×ˢ V) ∧
           ContDiffOn ℝ ∞ (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) ×
             (EuclideanSpace ℝ (Fin 2) × ℝ) =>
-              chartGramOnE (cyl2 q.1.2.1.1 q.1.2.1.2) x i j q.2) (A ×ˢ V) ∧
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cyl2 q.1.2.1.1 q.1.2.1.2) x i j q.2) (A ×ˢ V) ∧
           ContDiffOn ℝ ∞ (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) ×
             (EuclideanSpace ℝ (Fin 2) × ℝ) =>
-              chartGramOnE (cyl2 q.1.2.2.1 q.1.2.2.2) x i j q.2) (A ×ˢ V) := by
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (cyl2 q.1.2.2.1 q.1.2.2.2) x i j q.2) (A ×ˢ V) := by
     intro x _
-    have hopen : IsOpen (extChartAt SpatialNeckCylinderModel x).target :=
+    have hopen : IsOpen (extChartAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x).target :=
       isOpen_extChartAt_target x
-    refine ⟨interior (extChartAt SpatialNeckCylinderModel x).target, isOpen_interior, ?_,
+    refine ⟨interior (extChartAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x).target, isOpen_interior, ?_,
       interior_subset, fun i j => ⟨?_, ?_, ?_⟩⟩
     · rw [hopen.interior_eq]
       exact mem_extChartAt_target x
@@ -173,7 +172,7 @@ private theorem s16h_box_sub {a : ℝ × ℝ} (ha : a ∈ cylBox) :
     change (0 : ℝ) < a.2
     linarith [ha.2.1]⟩
 
-theorem exists_cyl2_shift_small (r : ℕ) {K : Set SpatialNeckCylinder} (hK : IsCompact K)
+theorem exists_cyl2_shift_small (r : ℕ) {K : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder} (hK : IsCompact K)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ a b c : ℝ × ℝ, a ∈ cylBox → b ∈ cylBox → c ∈ cylBox →
       |a.1 - b.1| < η → |a.2 - b.2| < η → ∀ x ∈ K,
@@ -198,19 +197,19 @@ theorem exists_cyl2_shift_small (r : ℕ) {K : Set SpatialNeckCylinder} (hK : Is
     refine lt_of_le_of_lt ?_ hab
     simp [Prod.dist_eq]
   have hh := h _ ⟨⟨ha, hb, hc⟩, hx⟩ _ ⟨⟨hb, hb, hc⟩, hx⟩ hdist
-  rw [metricDerivNorm_self, Real.dist_eq, sub_zero] at hh
+  rw [DerivativeNorm.metricDerivNorm_self, Real.dist_eq, sub_zero] at hh
   exact (le_abs_self _).trans_lt hh
 
 private theorem s16h_norm_iterCov_eq (ε : ℝ)
-    (h g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε)) (j : ℕ)
-    (hj : 1 ≤ j) (x : spatialNeckBuffer ε) :
-    Real.sqrt (normSq0S g x (2 + j) (iterCov g 2 (metricTensorField h) j x)) =
+    (h g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (Neck.SpatialNeck.spatialNeckBuffer ε)) (j : ℕ)
+    (hj : 1 ≤ j) (x : Neck.SpatialNeck.spatialNeckBuffer ε) :
+    Real.sqrt (normSq0S g x (2 + j) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov g 2 (Connection.MetricCompatibility.Tensor.metricTensorField h) j x)) =
       metricDerivNorm j h g g x := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  rw [metricDerivNorm_eq_iterCov h g g j b (metricInverseInBasis_identity_of_orthonormal g b hb)]
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  rw [DerivativeNorm.metricDerivNorm_eq_iterCov h g g j b (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal g b hb)]
   obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
-  rw [iterCov_sub, iterCov_metric_zero, sub_zero]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_sub, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_metric_zero, sub_zero]
 
 private theorem s16h_box_weighted_le {a b : ℝ × ℝ}
     (ha : a ∈ cylBox) (hb : b ∈ cylBox) {R Z : ℝ}
@@ -228,13 +227,13 @@ private theorem s16h_box_weighted_le {a b : ℝ × ℝ}
 
 theorem exists_cyl2_reference_bound (ε : ℝ) (p : ℕ) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ a ∈ cylBox, ∀ b ∈ cylBox,
-      ∀ A B : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε),
-      ∀ r ≤ p, ∀ x : spatialNeckBuffer ε,
-        metricDerivNorm r A B ((cyl2 b.1 b.2).restrictOpen (spatialNeckBuffer ε)) x ≤
+      ∀ A B : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (Neck.SpatialNeck.spatialNeckBuffer ε),
+      ∀ r ≤ p, ∀ x : Neck.SpatialNeck.spatialNeckBuffer ε,
+        metricDerivNorm r A B ((cyl2 b.1 b.2).restrictOpen (Neck.SpatialNeck.spatialNeckBuffer ε)) x ≤
           D * ∑ k ∈ Finset.range (p + 1),
-            metricDerivNorm k A B ((cyl2 a.1 a.2).restrictOpen (spatialNeckBuffer ε)) x := by
-  let U := spatialNeckBuffer ε
-  let K₀ : Set SpatialNeckCylinder := univ ×ˢ Icc (-(ε⁻¹ + 1)) (ε⁻¹ + 1)
+            metricDerivNorm k A B ((cyl2 a.1 a.2).restrictOpen (Neck.SpatialNeck.spatialNeckBuffer ε)) x := by
+  let U := Neck.SpatialNeck.spatialNeckBuffer ε
+  let K₀ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder := univ ×ˢ Icc (-(ε⁻¹ + 1)) (ε⁻¹ + 1)
   have hK₀ : IsCompact K₀ := isCompact_univ.prod isCompact_Icc
   have hUK (x : U) : x.val ∈ K₀ := by
     have hx := x.2
@@ -244,12 +243,12 @@ theorem exists_cyl2_reference_bound (ε : ℝ) (p : ℕ) :
   have hbd (j : ℕ) : ∃ M₀ : ℝ, ∀ q ∈ cylBox ×ˢ cylBox, ∀ y ∈ K₀,
       metricDerivNorm j (cyl2 q.1.1 q.1.2) (cyl2 q.2.1 q.2.2)
         (cyl2 q.2.1 q.2.2) y ≤ M₀ := by
-    have hcont : ContinuousOn (fun q : ((ℝ × ℝ) × (ℝ × ℝ)) × SpatialNeckCylinder =>
+    have hcont : ContinuousOn (fun q : ((ℝ × ℝ) × (ℝ × ℝ)) × DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder =>
         metricDerivNorm j (cyl2 q.1.1.1 q.1.1.2) (cyl2 q.1.2.1 q.1.2.2)
           (cyl2 q.1.2.1 q.1.2.2) q.2)
         ((cylBox ×ˢ cylBox) ×ˢ K₀) := by
       refine (cyl2_metricDerivNorm_continuousOn j).comp
-        (f := fun q : ((ℝ × ℝ) × (ℝ × ℝ)) × SpatialNeckCylinder =>
+        (f := fun q : ((ℝ × ℝ) × (ℝ × ℝ)) × DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder =>
           ((q.1.1, q.1.2, q.1.2), q.2))
         ((continuous_fst.fst.prodMk (continuous_fst.snd.prodMk continuous_fst.snd)).prodMk
           continuous_snd).continuousOn ?_
@@ -265,14 +264,14 @@ theorem exists_cyl2_reference_bound (ε : ℝ) (p : ℕ) :
   let Bc : ℝ := Real.sqrt (6 ^ (2 + p)) * Mt
   have hBc : 0 ≤ Bc :=
     mul_nonneg (Real.sqrt_nonneg _) (Finset.sum_nonneg fun _ _ => abs_nonneg _)
-  obtain ⟨D, hD, hbound⟩ := exists_uniform_metric_deriv_norm_reference_bound
-    (I := SpatialNeckCylinderModel) (M := U) p (show (1 : ℝ) ≤ 6 by norm_num) hBc
+  obtain ⟨D, hD, hbound⟩ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.exists_uniform_metric_deriv_norm_reference_bound
+    (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) (M := U) p (show (1 : ℝ) ≤ 6 by norm_num) hBc
   refine ⟨D, hD, fun a ha b hb A B r hr x => ?_⟩
   have ha1 : a.1 < 1 := (s16h_box_sub ha).1.2
   have hb1 : b.1 < 1 := (s16h_box_sub hb).1.2
   have ha2 : 0 < a.2 := (s16h_box_sub ha).2
   have hb2 : 0 < b.2 := (s16h_box_sub hb).2
-  have heq : ∀ y ∈ (univ : Set U), ∀ v : TangentSpace SpatialNeckCylinderModel y,
+  have heq : ∀ y ∈ (univ : Set U), ∀ v : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel y,
       (6 : ℝ)⁻¹ * ((cyl2 a.1 a.2).restrictOpen U).inner y v v ≤
           ((cyl2 b.1 b.2).restrictOpen U).inner y v v ∧
         ((cyl2 b.1 b.2).restrictOpen U).inner y v v ≤
@@ -296,20 +295,20 @@ theorem exists_cyl2_reference_bound (ε : ℝ) (p : ℕ) :
     · rw [inv_mul_le_iff₀ (by norm_num : (0 : ℝ) < 6)]
       exact s16h_box_weighted_le ha hb hR hv
     · exact s16h_box_weighted_le hb ha hR hv
-  have hEq : MetricUniformEquivalentOn (univ : Set U) ((cyl2 a.1 a.2).restrictOpen U)
+  have hEq : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (univ : Set U) ((cyl2 a.1 a.2).restrictOpen U)
       ((cyl2 b.1 b.2).restrictOpen U) 6 := ⟨by norm_num, heq⟩
   have hbB : ∀ y ∈ (univ : Set U), ∀ j : ℕ, 1 ≤ j → j ≤ p →
       Real.sqrt (normSq0S ((cyl2 b.1 b.2).restrictOpen U) y (2 + j)
-        (iterCov ((cyl2 a.1 a.2).restrictOpen U) 2
-          (metricTensorField ((cyl2 b.1 b.2).restrictOpen U)) j y)) ≤ Bc := by
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov ((cyl2 a.1 a.2).restrictOpen U) 2
+          (Connection.MetricCompatibility.Tensor.metricTensorField ((cyl2 b.1 b.2).restrictOpen U)) j y)) ≤ Bc := by
     intro y _ j hj1 hjp
     calc _ ≤ Real.sqrt (6 ^ (2 + j)) * Real.sqrt (normSq0S ((cyl2 a.1 a.2).restrictOpen U)
-            y (2 + j) (iterCov ((cyl2 a.1 a.2).restrictOpen U) 2
-              (metricTensorField ((cyl2 b.1 b.2).restrictOpen U)) j y)) :=
+            y (2 + j) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov ((cyl2 a.1 a.2).restrictOpen U) 2
+              (Connection.MetricCompatibility.Tensor.metricTensorField ((cyl2 b.1 b.2).restrictOpen U)) j y)) :=
           hEq.sqrt_normSq0S_le (mem_univ y) _
       _ = Real.sqrt (6 ^ (2 + j)) * metricDerivNorm j (cyl2 b.1 b.2) (cyl2 a.1 a.2)
             (cyl2 a.1 a.2) y.val := by
-          rw [s16h_norm_iterCov_eq ε _ _ j hj1 y, metricDerivNorm_restrictOpen]
+          rw [s16h_norm_iterCov_eq ε _ _ j hj1 y, DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
       _ ≤ Real.sqrt (6 ^ (2 + p)) * Mt := by
           apply mul_le_mul (Real.sqrt_le_sqrt (pow_le_pow_right₀ (by norm_num) (by omega)))
             _ (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
@@ -318,4 +317,4 @@ theorem exists_cyl2_reference_bound (ε : ℝ) (p : ℕ) :
               (Finset.mem_range.mpr (by omega)))
   exact hbound univ isOpen_univ _ _ heq hbB A B r hr x (mem_univ x)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

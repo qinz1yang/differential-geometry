@@ -21,8 +21,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_disk_area_replacement_of_eqOn_sphere
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : C(closedDisk, M)) {v : ℂ → M} {K L : ℝ≥0}
@@ -50,7 +50,7 @@ theorem exists_disk_area_replacement_of_eqOn_sphere
   have hULip : LipschitzWith K U := diskExtension_riemannian_lipschitz g hu
   have hvLip : LipschitzOnWith L v (closedBall b r) := hv
   have hfLip : LipschitzWith (L + K) f :=
-    DifferentialGeometry.Analysis.lipschitzWith_piecewise_closedBall_of_eqOn_sphere
+    DifferentialGeometry.Topology.MetricSpace.lipschitzWith_piecewise_closedBall_of_eqOn_sphere
       hvLip hULip.lipschitzOnWith heq
   let w : C(closedDisk, M) := ⟨fun z => f z, hfLip.continuous.comp continuous_subtype_val⟩
   have hwLip : ∀ z z', riemannianEDistOf g (w z) (w z') ≤

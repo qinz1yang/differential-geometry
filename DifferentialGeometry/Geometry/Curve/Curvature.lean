@@ -8,9 +8,9 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Curve.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -64,8 +64,8 @@ theorem curvatureVector_eq_speed_inv_sq_smul_covDerivAlong_sub
     have hne : speed g γ x ≠ 0 := hspos.ne'
     have hrep : DifferentiableAt ℝ
         (chartRepAt (I := I) γ (velocity γ) x) x :=
-      differentiableAt_chartRepAt_curveVelocity (I := I) (γ := γ) hγ
-    have hpair := DifferentialGeometry.Geometry.Riemannian.Variation.inner_deriv_at
+      Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity (I := I) (γ := γ) hγ
+    have hpair := DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.inner_deriv_at
       (by norm_num : (1 : WithTop ℕ∞) ≤ 2) g γ (velocity γ) (velocity γ) x
       hγ hrep hrep
     have hF : HasDerivAt (fun y => g.inner (γ y) (velocity γ y) (velocity γ y))
@@ -81,7 +81,7 @@ theorem curvatureVector_eq_speed_inv_sq_smul_covDerivAlong_sub
         (-(2 * g.inner (γ x) (velocity γ x) (covDerivAlong g γ (velocity γ) x) /
           (2 * speed g γ x)) / (speed g γ x) ^ 2) x :=
       hs.inv hne
-    have hsmul := covDerivAlong_smulFun g γ (fun y => (speed g γ y)⁻¹)
+    have hsmul := Connection.ParallelTransport.Derivative.covDerivAlong_smulFun g γ (fun y => (speed g γ y)⁻¹)
       (velocity γ) x hinv.differentiableAt hrep
     change (speed g γ x)⁻¹ • covDerivAlong g γ
       (fun y => (speed g γ y)⁻¹ • velocity γ y) x = _
@@ -129,4 +129,4 @@ theorem norm_covDerivAlong_unitTangent_eq_curvature_mul_speed
   rw [hcurv]
   field_simp
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Curve.Curvature

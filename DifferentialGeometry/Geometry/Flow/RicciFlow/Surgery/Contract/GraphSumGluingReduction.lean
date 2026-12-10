@@ -26,7 +26,8 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -63,4 +64,4 @@ theorem graphSumRealization_of_isEmpty_tubeIndex
     @DifferentialGeometry.Topology.SphericalCutCapTransition.graphSumRealization_of_isEmpty_index
       _ _ (H.cutCapTrace.transition i) (hemp i) (hr i)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

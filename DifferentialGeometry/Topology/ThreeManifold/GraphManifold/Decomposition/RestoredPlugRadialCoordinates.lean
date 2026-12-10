@@ -12,13 +12,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -40,7 +40,7 @@ local notation "Kᵢ" => E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 hav
 variable (C1 : CompactCarrier.{u}) (hC1 : C1.kind = .withBoundary)
   [Nonempty C1.Carrier] [Nonempty (E.plugComponentCutCarrier h hlin d hs heq hc hn i).Carrier]
     [Nonempty (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i).Carrier]
-  (E1 : BoundaryTori C1 1) (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
+  (E1 : Geometrization.GraphPresentation.BoundaryTori C1 1) (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hr0 : ReversesBoundaryOrientation (withBoundarySum C1 (E.plugComponentCutCarrier h hlin d hs
     heq hc hn i) hC1 rfl)
     (boundaryPortLeftCollar C1 (E.plugComponentCutCarrier h hlin d hs heq hc hn i) hC1 rfl E1)
@@ -124,4 +124,4 @@ theorem exists_restoredPlugRadialCoordinates :
   exact (hH _).trans ((congrArg (fun y => regularFibreRestorationFill M φ
     ((markedRestorationSolidMap (Sᵢ) g ε).symm y)) hp'.symm).trans (hcx _).symm)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

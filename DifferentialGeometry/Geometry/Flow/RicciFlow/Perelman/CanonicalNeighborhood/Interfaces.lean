@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 set_option autoImplicit false
 
@@ -17,14 +17,14 @@ noncomputable section
 
 universe u uE uH
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 def PointedFlowCurvatureOperatorLowerBound
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : Real) (K : Real → Real) : Prop :=
@@ -71,11 +71,11 @@ def PointedFlowSpatiallyKappaNoncollapsed
     infer_instance
   letI : SigmaCompactSpace F.M := F.sigmaCompact
   letI : T2Space F.M := F.t2
-  ∀ (time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
-    (B : Perelman.FlowMetricBall (I := I) (M := F.M) F.S time),
+  ∀ (time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D)
+    (B : Noncollapsing.FlowMetricBall (I := I) (M := F.M) F.S time),
     B.radius ∈ scales →
     (∀ x ∈ B.set, B.radius ^ 4 *
-        Perelman.FlowMetricBall.rmNormSq (I := I) F.S (time : Real) x ≤ 1) →
+        Noncollapsing.FlowMetricBall.rmNormSq (I := I) F.S (time : Real) x ≤ 1) →
       B.IsKappaNoncollapsed kappa
 
 def SourceBallCapture
@@ -125,7 +125,7 @@ def NoncollapsePassesToLimit (I : ModelWithCorners Real E H) : Prop :=
 
 def RmNormBoundedByScalarCurvature (I : ModelWithCorners Real E H) : Prop :=
   ∃ C : Real, 0 ≤ C ∧
-    ∀ (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    ∀ (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
       (F : PointedFlowData.{u, uE, uH} (I := I) D),
       (∀ t ∈ D.carrier,
         PointedFlowCurvatureOperatorLowerBound (I := I) F t (fun _ => 0)) →

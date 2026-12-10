@@ -15,8 +15,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -26,12 +25,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedCurve_adaptedFrame
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {b : Real}
     (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z) :
@@ -72,7 +71,7 @@ theorem exists_lRegularizedCurve_adaptedFrame
     simpa only [hrho_id hsIcc, id_eq] using hsreg
   let q := S.metric (T - b ^ 2)
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) q (alpha b)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) q (alpha b)
   have hex (i : Fin (Module.finrank Real E)) :=
     exists_lAdaptedField S hS T alpha halpha ha hb hbd hreg (basis i)
   choose R Ωi hΩi hseg_i hsub_i hRsm hRb hRode using hex
@@ -115,7 +114,7 @@ theorem exists_lRegularizedCurve_adaptedFrame
       intro r
       rfl
     have hcov :=
-      DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
         (I := I) (S.metric (T - s ^ 2)) (R i) (P i)
         (hcurve s hs) hfield
     have hraw := hRode i s ((Set.mem_iInter.mp hs) i)

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -12,17 +12,14 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -103,7 +100,7 @@ theorem ccSlotSwapFib_contMDiff :
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun x : M => Tensor0SSpace 2 I x)
     (φ := fun x => inputSlotSwapFib (I := I) (M := M) x)
   intro Y
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
+  let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   classical
   change ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
     (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -150,7 +147,7 @@ abbrev ccSlotSwapField (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 2 :
 
 def ccInputSlotSymm (g : SmoothRiemannianMetric I M) (C : SmoothCcTensor g 2 2) :
     SmoothCcTensor g 2 2 :=
-  (1 / 2 : ℝ) • (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+  (1 / 2 : ℝ) • (C + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
     (ccInputSlotSwapField (I := I) (M := M) g))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [CompleteSpace E]
@@ -159,14 +156,14 @@ theorem ccInputSlotSymm_add (g : SmoothRiemannianMetric I M) (C D : SmoothCcTens
     ccInputSlotSymm (I := I) (M := M) g (C + D) =
       ccInputSlotSymm (I := I) (M := M) g C + ccInputSlotSymm (I := I) (M := M) g D := by
   simp only [ccInputSlotSymm]
-  rw [operatorFieldComposition_add_left]
-  rw [show C + D + (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+  rw [OperatorField.operatorFieldComposition_add_left]
+  rw [show C + D + (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
     (ccInputSlotSwapField (I := I) (M := M) g)
-      + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 D (ccInputSlotSwapField (I := I) (M := M) g))
+      + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 D (ccInputSlotSwapField (I := I) (M := M) g))
         =
-      (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+      (C + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
         (ccInputSlotSwapField (I := I) (M := M) g))
-        + (D + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 D
+        + (D + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 D
           (ccInputSlotSwapField (I := I) (M := M) g)) from by
     abel]
   rw [smul_add]
@@ -176,10 +173,10 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 lemma sub_ccInputSlotSymm_eq_half_smul_sub_ccOperatorFieldComp (g : SmoothRiemannianMetric I M)
     (C : SmoothCcTensor g 2 2) :
     C - ccInputSlotSymm (I := I) (M := M) g C =
-      (1 / 2 : ℝ) • (C - ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+      (1 / 2 : ℝ) • (C - OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
         (ccInputSlotSwapField (I := I) (M := M) g)) := by
   rw [show ccInputSlotSymm (I := I) (M := M) g C =
-      (1 / 2 : ℝ) • (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+      (1 / 2 : ℝ) • (C + OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
         (ccInputSlotSwapField (I := I) (M := M) g)) from rfl,
     smul_add, smul_sub]
   nth_rewrite 1 [show C = (1 / 2 : ℝ) • C + (1 / 2 : ℝ) • C from by

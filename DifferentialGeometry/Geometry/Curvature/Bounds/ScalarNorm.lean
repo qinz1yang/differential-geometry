@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,8 +13,8 @@ noncomputable section
 open DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -31,24 +30,24 @@ theorem scalar_abs_le_rm (g : SmoothRiemannianMetric I M) (x : M) :
         Real.sqrt (normSq0S (I := I) g x 4
           (metricRm04At (I := I) (M := M) g x)) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have htrace : metricScalarAt (I := I) (M := M) g x =
       ∑ i, metricRicciAt (I := I) (M := M) g x
         (vec2 (I := I) (basis i) (basis i)) := by
     rw [metricScalarAt_def (I := I) g x,
       metricTracePair0SAt_eq_sum_basis (I := I) g basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x))))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x))))
         hinv (metricRicciAt (I := I) (M := M) g x)]
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.sum_eq_single i]
-    · simp only [identityInvMetric_apply_self, one_mul]
+    · simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
     · intro j _ hji
       have hij : i ≠ j := fun hij => hji hij.symm
-      rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne hij, zero_mul]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hij, zero_mul]
     · intro hi
       exact False.elim (hi (Finset.mem_univ i))
   rw [htrace]
@@ -122,8 +121,8 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 theorem metricScalarAt_le_nine_abs_of_curvDerivNormSq_zero {M : Type*} [TopologicalSpace M]

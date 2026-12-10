@@ -183,7 +183,7 @@ theorem branchComplex_isManifold
 theorem branchComplex_space_isConnected
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
     IsConnected (T.branchComplex c).space :=
-  isConnected_space_of_edgeGraph_connected (T.branchComplex c)
+  DifferentialGeometry.Topology.SimplicialComplex.isConnected_space_of_edgeGraph_connected (T.branchComplex c)
     (T.edgeGraph_branchComplex_connected c)
 
 open Classical in

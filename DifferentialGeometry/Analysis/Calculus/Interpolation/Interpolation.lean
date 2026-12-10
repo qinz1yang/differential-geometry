@@ -133,7 +133,6 @@ end OneD
 
 end DifferentialGeometry.Analysis.Calculus
 
-open DifferentialGeometry.Analysis.Calculus
 
 noncomputable section
 open Set Metric

@@ -11,7 +11,7 @@ noncomputable section
 
 open Module Set
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -27,4 +27,4 @@ theorem exists_bieberbach_lattice (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) {R : ℝ}
   obtain ⟨b, hb⟩ := exists_affineTranslation_lattice G hdisc hspan
   exact ⟨b, hb, finite_affineTranslation_quotient G hdisc hspan⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -14,7 +14,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -141,4 +141,4 @@ theorem radialBilinearField_radialTranslation (s A : ℝ) {x : E}
   field_simp [hr.ne', hrs.ne']
   ring
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

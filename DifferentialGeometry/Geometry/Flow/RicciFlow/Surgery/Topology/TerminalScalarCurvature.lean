@@ -8,11 +8,12 @@ public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public section
 
 open Set Filter Bundle Manifold
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -23,12 +24,12 @@ theorem TerminalLimitMetric.eventually_scalar_close_on_compact (L : G.TerminalLi
     ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K,
       |metricScalarAt (G.flow.metric t) x.val - metricScalarAt L.metric x| < ε := by
   let : SecondCountableTopology P.Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
+    ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   let : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace G.terminalRegularOpen
   let : SigmaCompactSpace G.terminalRegularOpen := inferInstance
   let B := Real.sqrt 3 + 1
-  obtain ⟨C, hC, hbound⟩ := exists_abs_metricScalarAt_sub_le L.metric
+  obtain ⟨C, hC, hbound⟩ := Curvature.exists_abs_metricScalarAt_sub_le L.metric
     (K := K) hK (1 / 2) B (by norm_num)
   let δ := min (1 / 2) (ε / (6 * C))
   have hδ : 0 < δ := lt_min (by norm_num) (div_pos hε (by positivity))
@@ -60,20 +61,20 @@ theorem TerminalLimitMetric.eventually_scalar_close_on_compact (L : G.TerminalLi
     (by intro y hy v; have hn := DifferentialGeometry.metric_inner_self_nonneg L.metric y v; linarith)
     (by
       intro y hy k hk
-      have htri := covNorm_le_add k gt L.metric L.metric y
+      have htri := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add k gt L.metric L.metric y
       have hdn : metricDerivNorm k gt L.metric L.metric y ≤ δ := by
         interval_cases k
         · exact (hb0 t ⟨hd0t,ht.2⟩ y hy).le
         · exact (hb1 t ⟨hd1t,ht.2⟩ y hy).le
         · exact (hb2 t ⟨hd2t,ht.2⟩ y hy).le
       cases k with
-      | zero => rw [DifferentialGeometry.Geometry.Metric.metricCovDerivNorm_self_zero] at htri; norm_num only [ThreeSpace,finrank_euclideanSpace,Fintype.card_fin,Nat.cast_ofNat] at htri; dsimp [B]; linarith [hdn.trans hδhalf]
-      | succ k => rw [covNorm_self_succ] at htri; dsimp [B]; have hs := Real.sqrt_nonneg 3; linarith [hdn.trans hδhalf])
+      | zero => rw [DifferentialGeometry.Geometry.Metric.metricCovDerivNorm_self_zero] at htri; norm_num only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,finrank_euclideanSpace,Fintype.card_fin,Nat.cast_ofNat] at htri; dsimp [B]; linarith [hdn.trans hδhalf]
+      | succ k => rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ] at htri; dsimp [B]; have hs := Real.sqrt_nonneg 3; linarith [hdn.trans hδhalf])
     (by
       intro y hy k hk
       cases k with
-      | zero => rw [DifferentialGeometry.Geometry.Metric.metricCovDerivNorm_self_zero]; norm_num only [ThreeSpace,finrank_euclideanSpace,Fintype.card_fin,Nat.cast_ofNat]; dsimp [B]; linarith
-      | succ k => rw [covNorm_self_succ]; dsimp [B]; have hs := Real.sqrt_nonneg 3; linarith)
+      | zero => rw [DifferentialGeometry.Geometry.Metric.metricCovDerivNorm_self_zero]; norm_num only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,finrank_euclideanSpace,Fintype.card_fin,Nat.cast_ofNat]; dsimp [B]; linarith
+      | succ k => rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ]; dsimp [B]; have hs := Real.sqrt_nonneg 3; linarith)
     x hx
   have hsum : (∑ k ∈ Finset.range 3, metricDerivNorm k gt L.metric L.metric x) ≤ 3 * δ := by
     rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
@@ -81,7 +82,7 @@ theorem TerminalLimitMetric.eventually_scalar_close_on_compact (L : G.TerminalLi
   have hδle : δ ≤ ε / (6 * C) := min_le_right _ _
   have hmul : δ * (6 * C) ≤ ε := (le_div_iff₀ (by positivity)).mp hδle
   have hfinal : C * (3 * δ) < ε := by nlinarith
-  rw [← metricScalarAt_restrictOpen (G.flow.metric t) G.terminalRegularOpen x]
+  rw [← RicciRestriction.metricScalarAt_restrictOpen (G.flow.metric t) G.terminalRegularOpen x]
   exact hbound'.trans_lt ((mul_le_mul_of_nonneg_left hsum hC.le).trans_lt hfinal)
 
 theorem TerminalLimitMetric.tendsto_metricScalarAt (L : G.TerminalLimitMetric)
@@ -100,13 +101,13 @@ theorem TerminalLimitMetric.scalar_lower_bound_of_tendsto
     B ≤ metricScalarAt L.metric x :=
   le_of_tendsto_of_tendsto hb (L.tendsto_metricScalarAt x) hbound
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 theorem scalar_lower_bound_output_of_incoming
     (G : GeometricCutoffRecord H i parameters)

@@ -15,11 +15,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-structure PlanarCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
+structure PlanarCore {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B) where
   cutCount : ℕ
-  cut : Fin cutCount → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+  cut : Fin cutCount → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
     (Circle × ℝ) B.Carrier ∞
   cut_source : ∀ c, (cut c).source = {p | -1 < p.2 ∧ p.2 < 1}
   cut_level : ∀ c t s, -1 < s → s < 1 → D.level 0 < D.f (cut c (t, s))
@@ -28,8 +28,8 @@ structure PlanarCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
   kind_mem : ∀ j, kind j ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ j, PlanarBase.{u} (kind j)
   inclusion : ∀ j, (base j).surface.Carrier → D.core.Carrier
-  isSmoothEmbedding : ∀ j, Manifold.IsSmoothEmbedding (SurfaceModel.model (base j).surface.kind)
-    (SurfaceModel.model D.core.kind) ∞ (inclusion j)
+  isSmoothEmbedding : ∀ j, Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model (base j).surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ (inclusion j)
   covers : ⋃ j, range (inclusion j) = univ
   cutSide : Fin cutCount → Bool → Σ j, Fin (kind j)
   cutSide_injective : Function.Injective (Function.uncurry cutSide)
@@ -43,11 +43,11 @@ structure PlanarCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
   overlap : ∀ j j' x x', j ≠ j' → inclusion j x = inclusion j' x' →
     ∃ c t, (inclusion j x).val = cut c (t, 0)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {B : CompactSurface.{u}}
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}}
 
 section Pieces
 
@@ -71,7 +71,7 @@ theorem nonempty_planarCore_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
       (pSp D sp (eP j)).lev l = false ∧ (eP j).1.val = 0 →
         D.f (pGam D sp (eP j) l 1) = D.level 0 := fun j l h => bottom_level D sp h.1 h.2 1
   let U : (j : Fin n) → (l : Fin (pSp D sp (eP j)).k) → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-      (SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞ := fun j l =>
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞ := fun j l =>
     if hl : (pSp D sp (eP j)).lev l = true then bc (eP (above j l hl).1.1) (above j l hl).1.2
     else if hb : (pSp D sp (eP j)).lev l = false ∧ (eP j).1.val = 0 then
       Classical.choose (D.exists_levelBicollar 0 (hbl j l hb))
@@ -415,8 +415,8 @@ variable (D : BaseMorseData B)
 theorem nonempty_planarCore_of_gap (hgap : D.κ < D.level 1 - D.level 0)
     (h11 : ∀ (i : Fin D.m) (p : B.Carrier), p ∈ D.crit →
       sigNeg (chartHessianAt
-        (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-        (extChartAt (SurfaceModel.model B.kind) p p)) = 1 →
+        (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1 →
       D.f p ∈ Ioo (D.level i.castSucc) (D.level i.succ) →
       ¬ IsPreconnected (connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
         p ∩ D.f ⁻¹' {D.level i.castSucc}) ∨
@@ -429,8 +429,8 @@ theorem nonempty_planarCore_of_gap (hgap : D.κ < D.level 1 - D.level 0)
 theorem exists_planarCore_of_shrink
     (h11 : ∀ (i : Fin D.m) (p : B.Carrier), p ∈ D.crit →
       sigNeg (chartHessianAt
-        (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-        (extChartAt (SurfaceModel.model B.kind) p p)) = 1 →
+        (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1 →
       D.f p ∈ Ioo (D.level i.castSucc) (D.level i.succ) →
       ¬ IsPreconnected (connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
         p ∩ D.f ⁻¹' {D.level i.castSucc}) ∨
@@ -464,16 +464,16 @@ theorem exists_planarCore_of_shrink
 end Final
 
 theorem exists_planarCore_orientable (D : BaseMorseData B)
-    (o : ManifoldOrientation (SurfaceModel.model B.kind) B.Carrier 2) :
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model B.kind) B.Carrier 2) :
     ∃ D' : BaseMorseData B, D'.f = D.f ∧ D'.crit = D.crit ∧ D'.m = D.m ∧ D'.κ ≤ D.κ ∧
       (∀ i : Fin (D'.m + 1), ∃ j : Fin (D.m + 1), D'.level i = D.level j) ∧
       Nonempty (PlanarCore D') :=
   exists_planarCore_of_shrink D (h11_of_orientable D o)
 
 theorem exists_planarCore_of_orientable
-    (o : ManifoldOrientation (SurfaceModel.model B.kind) B.Carrier 2) :
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model B.kind) B.Carrier 2) :
     ∃ D : BaseMorseData B, Nonempty (PlanarCore D) := by
   obtain ⟨D, -, -, -, -, -, h⟩ := exists_planarCore_orientable (exists_baseMorseData B).some o
   exact ⟨D, h⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

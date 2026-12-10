@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric Bundle
 open scoped ContDiff Manifold
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -20,8 +20,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Abstract
 
@@ -35,21 +35,21 @@ theorem CircleChart.exists_section (c : CircleChart I M) {R : ℝ} (hR : 0 < R)
       ∀ a, c.coord (sec a) = a ∧ sec a ∈ ball c.center 200 := by
   let _ := regularFiberChartedSpace
     (diskPreimageMap (ball c.center 200) isOpen_ball c.coord c.contMDiffOn_coord.continuousOn 100)
-    (⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩ : normedBallOpens (F := ℝ²) 100)
+    (⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100)
     (contMDiff_diskPreimageMap isOpen_ball c.contMDiffOn_coord 100)
     (fun x _ ↦ surjective_mfderiv_diskPreimageMap isOpen_ball c.contMDiffOn_coord c.rank 100 x)
   obtain ⟨hy, Θ, hΘ, -⟩ := c.trivial R hR hRr
-  obtain ⟨x₀, hx₀⟩ := c.surjective ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
-  have hmem : ∀ a : ball (0 : ℝ²) R, (a : ℝ²) ∈ normedBallOpens (F := ℝ²) 100 := fun a =>
-    mem_normedBallOpens_iff.mpr (by have := mem_ball_zero_iff.mp a.2; linarith)
-  let ι : ball (0 : ℝ²) R → normedBallInner (F := ℝ²) 100 R := fun a =>
-    ⟨⟨a, hmem a⟩, mem_normedBallInner_iff.mpr (mem_ball_zero_iff.mp a.2)⟩
+  obtain ⟨x₀, hx₀⟩ := c.surjective ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
+  have hmem : ∀ a : ball (0 : ℝ²) R, (a : ℝ²) ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := fun a =>
+    DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr (by have := mem_ball_zero_iff.mp a.2; linarith)
+  let ι : ball (0 : ℝ²) R → DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R := fun a =>
+    ⟨⟨a, hmem a⟩, DifferentialGeometry.Topology.FiberBundle.mem_normedBallInner_iff.mpr (mem_ball_zero_iff.mp a.2)⟩
   have hι : Continuous ι :=
     (continuous_subtype_val.subtype_mk _).subtype_mk _
   refine ⟨fun a => ((Θ (⟨x₀, hx₀⟩, ι a)).1 : M), ?_, fun a => ⟨?_, ?_⟩⟩
   · exact continuous_subtype_val.comp (continuous_subtype_val.comp
       (Θ.continuous.comp (continuous_const.prodMk hι)))
-  · exact congrArg (fun z : normedBallOpens (F := ℝ²) 100 => (z : ℝ²)) (hΘ (⟨x₀, hx₀⟩, ι a))
+  · exact congrArg (fun z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 => (z : ℝ²)) (hΘ (⟨x₀, hx₀⟩, ι a))
   · exact ((Θ (⟨x₀, hx₀⟩, ι a)).1).2.1
 
 variable [SigmaCompactSpace M]
@@ -68,7 +68,7 @@ theorem SlimChart.exists_section (c : SlimChart g hEnorm Δ σ α) {R : ℝ} (hR
   let _ := regularFiberChartedSpace
     (realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord c.lipschitz.continuous.continuousOn
       (905 * 10 ^ 3 * Δ))
-    (⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ))
+    (⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ))
     (contMDiff_realSlabMap isOpen_ball
       (c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain)) _)
     (fun x _ ↦ surjective_mfderiv_realSlabMap isOpen_ball
@@ -83,19 +83,19 @@ theorem SlimChart.exists_section (c : SlimChart g hEnorm Δ σ α) {R : ℝ} (hR
     mem_realSlabOpens_iff.mpr ⟨hxb, by rw [hx0, abs_zero]; linarith⟩
   have hx₀ : realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) ⟨x, hxs⟩ =
-      ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩ := Subtype.ext hx0
-  have hmem : ∀ a : ball (0 : ℝ) R, (a : ℝ) ∈ normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-    fun a => mem_normedBallOpens_iff.mpr (by
+      ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩ := Subtype.ext hx0
+  have hmem : ∀ a : ball (0 : ℝ) R, (a : ℝ) ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+    fun a => DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr (by
       have := mem_ball_zero_iff.mp a.2
       linarith)
-  let ι : ball (0 : ℝ) R → normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R := fun a =>
-    ⟨⟨a, hmem a⟩, mem_normedBallInner_iff.mpr (mem_ball_zero_iff.mp a.2)⟩
+  let ι : ball (0 : ℝ) R → DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R := fun a =>
+    ⟨⟨a, hmem a⟩, DifferentialGeometry.Topology.FiberBundle.mem_normedBallInner_iff.mpr (mem_ball_zero_iff.mp a.2)⟩
   have hι : Continuous ι :=
     (continuous_subtype_val.subtype_mk _).subtype_mk _
   refine ⟨fun a => ((Θ (⟨⟨x, hxs⟩, hx₀⟩, ι a)).1 : M), ?_, fun a => ⟨?_, ?_⟩⟩
   · exact continuous_subtype_val.comp (continuous_subtype_val.comp
       (Θ.continuous.comp (continuous_const.prodMk hι)))
-  · exact congrArg (fun z : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) => (z : ℝ))
+  · exact congrArg (fun z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) => (z : ℝ))
       (hΘ (⟨⟨x, hxs⟩, hx₀⟩, ι a))
   · exact ((Θ (⟨⟨x, hxs⟩, hx₀⟩, ι a)).1).2.1
 

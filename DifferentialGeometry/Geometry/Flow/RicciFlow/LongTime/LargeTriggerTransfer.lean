@@ -14,7 +14,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff ENNReal
 
@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime.LateCutFamily
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem cutPiece_normalized_transfer_hd (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
@@ -35,9 +35,9 @@ theorem cutPiece_normalized_transfer_hd (L : DifferentialGeometry.RicciFlow.Long
     (ENNReal.ofReal r < curvatureRadius (L.metric j C i) p →
       ∀ q ∈ riemannianBallOf (slices j).normalizedMetric
         (cutPieceMap (L.decomposition j C) i p).val r,
-        SectionalBoundedBelowAt (slices j).normalizedMetric q (-(r ^ 2)⁻¹)) ∧
-    ballVolume (L.metric j C i) p r =
-      ballVolume (slices j).normalizedMetric (cutPieceMap (L.decomposition j C) i p).val r ∧
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (slices j).normalizedMetric q (-(r ^ 2)⁻¹)) ∧
+    DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j C i) p r =
+      DifferentialGeometry.Geometry.Measure.ballVolume (slices j).normalizedMetric (cutPieceMap (L.decomposition j C) i p).val r ∧
     (∀ k : ℕ, ∀ q ∈ riemannianBallOf (L.metric j C i) p r,
       ∃ q' ∈ riemannianBallOf (slices j).normalizedMetric
         (cutPieceMap (L.decomposition j C) i p).val r,
@@ -61,7 +61,7 @@ theorem cutPiece_normalized_transfer_hd (L : DifferentialGeometry.RicciFlow.Long
     rw [← hRc]
     exact hscale.mp hlt
   · rw [hvol]
-    exact Integral.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed (slices j).normalizedMetric U hU x r
+    exact Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed (slices j).normalizedMetric U hU x r
   · have hqc : cutPieceMap (L.decomposition j C) i q ∈
         riemannianBallOf ((slices j).componentMetric C) x r := by
       rw [← hball]; exact mem_image_of_mem _ hq

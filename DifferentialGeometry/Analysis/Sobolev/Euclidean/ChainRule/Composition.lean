@@ -385,7 +385,7 @@ private lemma eLpNorm_iteratedFDeriv_comp_le_of_bounds
         (volume.restrict Ω) ≤
       ENNReal.ofReal ((1 / c) ^ (1 / p.toReal)) *
       eLpNorm (fun y => ‖iteratedFDeriv ℝ n ψ y‖) p (volume.restrict Ω') := by
-  refine DifferentialGeometry.Integral.Measure.eLpNorm_comp_le_of_jacobian_lower_bound
+  refine DifferentialGeometry.Analysis.Integration.Measure.eLpNorm_comp_le_of_jacobian_lower_bound
     (d := d) (p := p) hp_one hp_top hΩ
     (Phi := Φ) ?_ ?_ hinj hc hdet_lower
     (fun y => ‖iteratedFDeriv ℝ n ψ y‖) ?_
@@ -576,7 +576,7 @@ private lemma eLpNorm_comp_le_of_bounds
       ENNReal.ofReal ((1 / c) ^ (1 / p.toReal)) *
         eLpNorm f p (volume.restrict Ω') := by
   have hle : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by simp
-  refine DifferentialGeometry.Integral.Measure.eLpNorm_comp_le_of_jacobian_lower_bound
+  refine DifferentialGeometry.Analysis.Integration.Measure.eLpNorm_comp_le_of_jacobian_lower_bound
     (d := d) (p := p) hp_one hp_top hΩ (Phi := Φ)
     (hΦ.of_le hle).contDiffOn ?_ hinj hc hdet f hf
   · intro x hx
@@ -592,7 +592,7 @@ private lemma quasiMeasurePreserving_of_bounds
     Measurable Φ ∧
       MeasureTheory.QuasiMeasurePreserving Φ (volume.restrict Ω) (volume.restrict Ω') := by
   have hle : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by simp
-  exact DifferentialGeometry.Integral.Measure.quasiMeasurePreserving_of_jacobian_lower_bound
+  exact DifferentialGeometry.Analysis.Integration.Measure.quasiMeasurePreserving_of_jacobian_lower_bound
     (d := d) hΩ (hΦ.of_le hle).contDiffOn hΦ.continuous.measurable
     (by intro x hx; rw [← hsurj]; exact Set.mem_image_of_mem Φ hx)
     hinj hc hdet

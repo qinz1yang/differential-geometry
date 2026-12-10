@@ -14,7 +14,7 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -38,16 +38,16 @@ theorem hasDerivAt_pullbackMetric_eq_lieDerivMetric
     {t : Real} (ht : t ∈ J) (x : M) (v w : TangentSpace I x) :
     HasDerivAt
       (fun s : Real =>
-        (Diffeomorph.pullbackMetric gbar (Phi s)).inner x v w)
-      (lieDerivMetric (I := I) (Diffeomorph.pullbackMetric gbar (Phi t))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi s)).inner x v w)
+      (lieDerivMetric (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi t))
         (V t) x v w) t := by
   classical
   obtain ⟨a, b, htab, hab⟩ :=
     mem_nhds_iff_exists_Ioo_subset.mp (hJopen.mem_nhds ht)
   let PhiShift : Real → M ≃ₘ⟮I, I⟯ M := fun r => Phi (a + r)
   let Y : Real → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun r =>
-    ⟨Diffeomorph.pushforward (Phi (a + r)) (V (a + r)),
-      Diffeomorph.pushforward_contMDiff (Phi (a + r)) (V (a + r)).contMDiff⟩
+    ⟨DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Phi (a + r)) (V (a + r)),
+      DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_contMDiff (Phi (a + r)) (V (a + r)).contMDiff⟩
   have htime : ∀ r ∈ Ioo (0 : Real) (b - a), a + r ∈ J := by
     intro r hr
     apply hab
@@ -70,7 +70,7 @@ theorem hasDerivAt_pullbackMetric_eq_lieDerivMetric
       intro q
       rw [show Y r (PhiShift r z) =
           mfderiv I I (Phi (a + r) : M → M) z (V (a + r) z) by
-        exact Diffeomorph.pushforward_image (I := I) (Phi (a + r)) (V (a + r)) z]
+        exact DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (I := I) (Phi (a + r)) (V (a + r)) z]
       change (q * 1) •
           mfderiv I I (Phi (a + r) : M → M) z (V (a + r) z) =
         q • mfderiv I I (Phi (a + r) : M → M) z (V (a + r) z)
@@ -100,7 +100,7 @@ theorem hasDerivAt_pullbackMetric_eq_lieDerivMetric
     exact hcomp.contMDiffWithinAt
   have hr : t - a ∈ Ioo (0 : Real) (b - a) := by
     constructor <;> linarith [htab.1, htab.2]
-  have hslot := DifferentialGeometry.Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt (I := I) gbar Y (b - a) PhiShift
+  have hslot := DifferentialGeometry.Geometry.Metric.LieDerivative.flow_metric_pairing_hasDerivWithinAt (I := I) gbar Y (b - a) PhiShift
     hPhiOde hPhiShiftJoint (t - a) hr x v w
   have hslotAt := hslot.hasDerivAt (Ici_mem_nhds hr.1)
   have hback := hslotAt.comp t ((hasDerivAt_id t).sub_const a)
@@ -108,19 +108,19 @@ theorem hasDerivAt_pullbackMetric_eq_lieDerivMetric
   have hnat :=
     Metric.lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
       (I := I) gbar (Phi t) (V t) (V t).contMDiff
-      (Diffeomorph.pushforward_contMDiff (Phi t) (V t).contMDiff) x v w
+      (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_contMDiff (Phi t) (V t).contMDiff) x v w
   have hvalue :
       lieDerivMetric (I := I) gbar (Y (t - a)) (PhiShift (t - a) x)
           (mfderiv I I (PhiShift (t - a) : M → M) x v)
           (mfderiv I I (PhiShift (t - a) : M → M) x w) * 1 =
-        lieDerivMetric (I := I) (Diffeomorph.pullbackMetric gbar (Phi t))
+        lieDerivMetric (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi t))
           (V t) x v w := by
     rw [mul_one]
     rw [show PhiShift (t - a) = Phi t by
       simp only [PhiShift, htimeEq]]
     have hY : Y (t - a) =
-        ⟨Diffeomorph.pushforward (Phi t) (V t),
-          Diffeomorph.pushforward_contMDiff (Phi t) (V t).contMDiff⟩ := by
+        ⟨DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Phi t) (V t),
+          DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_contMDiff (Phi t) (V t).contMDiff⟩ := by
       apply ContMDiffSection.coe_inj
       simp only [Y, htimeEq]
     rw [hY]
@@ -139,9 +139,9 @@ theorem hasDerivAt_pullbackMetric_eq_lieDerivMetric
           (mfderiv I I (PhiShift r : M → M) x w)) ∘
           (fun s : Real => id s - a)) =
         (fun s : Real =>
-          (Diffeomorph.pullbackMetric gbar (Phi s)).inner x v w) := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gbar (Phi s)).inner x v w) := by
     funext s
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     simp only [Function.comp_apply, id_eq, PhiShift]
     rw [show a + (s - a) = s by ring]
     rfl

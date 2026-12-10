@@ -11,11 +11,10 @@ noncomputable section
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -44,7 +43,7 @@ theorem exists_uniform_scaled_rank_bound_of_model :
         ∀ s t, dist (γ s) (γ t) = dist x y * dist s t) →
       dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
       ∀ (σ : ℝ) (β : ℕ → ℝ), σ ≤ η → β 3 ≤ η →
-      @KleinerLottApprox M C (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p c σ →
+      @KleinerLottApproximation.KleinerLottApprox M C (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p c σ →
       @scaledSplittingRank.{u, u} M m ρ hρ β p ≤ 2 := by
   obtain ⟨η, hη, hηsmall, hex⟩ := exists_uniform_rank_bound_of_model.{u, v, u}
   refine ⟨η, hη, hηsmall, ?_⟩
@@ -52,9 +51,9 @@ theorem exists_uniform_scaled_rank_bound_of_model :
   exact @hex M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p C mC hc c
     hseg hdim hcomp σ β hσ hβ f
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq
 
 universe u v uE uH
 
@@ -67,7 +66,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem PointedRiemannianSeq.exists_low_dimensional_limit_with_rank_exclusion
+theorem exists_low_dimensional_limit_with_rank_exclusion
     (X : PointedRiemannianSeq.{u, uE, uH} I)
     (hcomplete : ∀ i, MetricComplete (X.obj i))
     (hconn : ∀ i, ConnectedSpace (X.obj i).M)
@@ -76,18 +75,18 @@ theorem PointedRiemannianSeq.exists_low_dimensional_limit_with_rank_exclusion
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (X.obj i).metric (X.obj i).basepoint (ρ i),
       SectionalBoundedBelowAt (X.obj i).metric y (-κ i)) :
     let : ∀ i, MetricSpace (X.obj i).M := fun i =>
-      (properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
+      (CheegerGromov.Pointed.Metric.properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
     ∃ (Y : Type) (mY : MetricSpace Y), letI := mY
       ∃ (q : Y) (a : ℕ → ℕ), StrictMono a ∧ CompleteSpace Y ∧ ProperSpace Y ∧
-        PointedGHConverges (fun i => (X.obj (a i)).basepoint) q ∧
+        DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun i => (X.obj (a i)).basepoint) q ∧
         dimH (univ : Set Y) ≤ 2 ∧ fourPointComparison 0 (univ : Set Y) ∧
         (∀ x y : Y, ∃ γ : Icc (0 : ℝ) 1 → Y, Continuous γ ∧
           γ ⟨0, by norm_num⟩ = x ∧ γ ⟨1, by norm_num⟩ = y ∧
           ∀ s t, dist (γ s) (γ t) = dist x y * dist s t) ∧
         ∃ η : ℝ, 0 < η ∧ η < 1 / 10 ∧
-          ∀ β : ℝ, β ≤ η → ¬ HasEuclideanSplitting.{0, v} q 3 β := by
+          ∀ β : ℝ, β ≤ η → ¬ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, v} q 3 β := by
   let : ∀ i, MetricSpace (X.obj i).M := fun i =>
-    (properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
+    (CheegerGromov.Pointed.Metric.properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
   obtain ⟨Y, mY, q, a, ha, hc, hp, hconv, hdim, hcomp, hseg, hquad, hnet⟩ :=
     X.exists_pointed_limit_of_sectional_lower_bound hcomplete hconn hκ hκzero hρ hsec
   let := mY
@@ -95,8 +94,8 @@ theorem PointedRiemannianSeq.exists_low_dimensional_limit_with_rank_exclusion
   have hdim' : dimH (univ : Set Y) ≤ 2 :=
     hdim.trans (by exact_mod_cast hdimE)
   obtain ⟨η, hη, hηsmall, hex⟩ :=
-    exists_uniform_three_splitting_exclusion_of_model_itself.{0, v}
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_uniform_three_splitting_exclusion_of_model_itself.{0, v}
   exact ⟨Y, mY, q, a, ha, hc, hp, hconv, hdim', hcomp, hseg,
     η, hη, hηsmall, hex Y q hseg hdim' hcomp⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq

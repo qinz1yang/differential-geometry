@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.ProjectiveSpace
 
 open Set _root_.Topology _root_.Manifold
 open scoped ContDiff
@@ -133,6 +133,6 @@ theorem isSmoothEmbedding_zeroSlice : IsSmoothEmbedding (𝓡 2) CylinderI ∞ z
 
 end SphereAntipodalQuotient
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.ProjectiveSpace
 
 end

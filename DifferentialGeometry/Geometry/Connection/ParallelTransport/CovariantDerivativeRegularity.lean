@@ -10,9 +10,8 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-open Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -81,7 +80,7 @@ theorem contMDiffAt_covDerivAlong_of_isInteriorPoint
       (fun t => (⟨γ t, Z t⟩ : TangentBundle I M)) t₀)
     (hmn : (m : ℕ∞ω) + 1 ≤ n) (hint : I.IsInteriorPoint (γ t₀)) :
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent m
-      (fun t => (⟨γ t, covDerivAlong g γ Z t⟩ : TangentBundle I M)) t₀ := by
+      (fun t => (⟨γ t, Derivative.CovariantDerivativeAlong.covDerivAlong g γ Z t⟩ : TangentBundle I M)) t₀ := by
   have hone : (1 : ℕ∞ω) ≤ n :=
     (le_add_of_nonneg_left (show (0 : ℕ∞ω) ≤ m from zero_le)).trans hmn
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I n γ t₀ :=
@@ -117,9 +116,9 @@ theorem contMDiff_covDerivAlong [BoundarylessManifold I M]
       (fun t => (⟨γ t, Z t⟩ : TangentBundle I M)))
     (hmn : (m : ℕ∞ω) + 1 ≤ n) :
     ContMDiff 𝓘(ℝ, ℝ) I.tangent m
-      (fun t => (⟨γ t, covDerivAlong g γ Z t⟩ : TangentBundle I M)) := by
+      (fun t => (⟨γ t, Derivative.CovariantDerivativeAlong.covDerivAlong g γ Z t⟩ : TangentBundle I M)) := by
   intro t
   exact contMDiffAt_covDerivAlong_of_isInteriorPoint g hZ.contMDiffAt hmn
     BoundarylessManifold.isInteriorPoint
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.ParallelTransport

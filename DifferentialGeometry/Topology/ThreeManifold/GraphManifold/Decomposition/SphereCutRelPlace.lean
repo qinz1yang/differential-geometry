@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -114,7 +114,7 @@ theorem exists_radius_lt_of_isCompact {K : Set solidSet.{u}} (hK : IsCompact K)
     rw [Metric.mem_ball, dist_zero_right]
     exact (solidSet_isInteriorPoint_iff x).mp (hKI hx)
   obtain ⟨R, hR, hRK⟩ :=
-    DifferentialGeometry.IsCompact.exists_closedBall_subset_ball hK'
+    DifferentialGeometry.Topology.MetricSpace.IsCompact.exists_closedBall_subset_ball hK'
       (by norm_num : (0 : ℝ) < 3) hsub
   refine ⟨R, hR, fun x hx => ?_⟩
   have hx' := hRK (mem_image_of_mem f hx)

@@ -14,12 +14,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.TimelikeAver
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.EquivariantExtension
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful LorentzAveraging
+open DifferentialGeometry.Hyperbolic
 
 variable {n : ℕ}
 
@@ -45,7 +45,7 @@ theorem ofSpatial_val (p : HUpper n) : ofSpatial (fun i => p.val (Sum.inl i)) = 
     rw [he, Real.sqrt_sq p.future.le]
 
 theorem continuous_ofSpatial : Continuous (ofSpatial (n := n)) := by
-  apply StratumDeformation.continuous_of_val
+  apply Orbifolds.continuous_of_val
   apply continuous_pi
   intro a
   rcases a with i | j
@@ -58,7 +58,7 @@ theorem exists_continuous_extension {A : Set (HUpper n)} (hA : IsClosed A)
     ∃ u : HUpper n → HUpper n, Continuous u ∧ EqOn u h A := by
   let v : C(A, Fin n → ℝ) :=
     ⟨fun x i => (h x.val).val (Sum.inl i), continuous_pi fun i =>
-      (continuous_apply (Sum.inl i)).comp (LorentzExtremal.continuous_val.comp
+      (continuous_apply (Sum.inl i)).comp (Orbifolds.continuous_val.comp
         (continuousOn_iff_continuous_domRestrict.mp hc))⟩
   obtain ⟨w, hw⟩ := v.exists_restrict_eq hA
   refine ⟨fun x => ofSpatial (w x), continuous_ofSpatial.comp w.continuous, ?_⟩
@@ -104,7 +104,7 @@ theorem weight_support_finite (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
 theorem continuous_weight (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     {a : HUpper n → ℝ} (ha : Continuous a) (γ : Γ) :
     Continuous (weight hn Γ a γ) :=
-  ha.comp (CuspCrossSections.interiorHomeomorph hn (γ : PO n 1)⁻¹).continuous
+  ha.comp (Cusps.CrossSections.interiorHomeomorph hn (γ : PO n 1)⁻¹).continuous
 
 def totalWeight (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (a : HUpper n → ℝ) (x : HUpper n) : ℝ :=
@@ -128,9 +128,9 @@ theorem continuous_orbitVector (hn : 1 ≤ n) {Γ Λ : Subgroup (PO n 1)}
     Continuous (orbitVector hn f a u) := by
   apply continuous_finsum
   · intro γ
-    exact (continuous_weight hn Γ ha γ).smul (LorentzExtremal.continuous_val.comp
-      ((CuspCrossSections.interiorHomeomorph hn (f γ : PO n 1)).continuous.comp
-        (hu.comp (CuspCrossSections.interiorHomeomorph hn (γ : PO n 1)⁻¹).continuous)))
+    exact (continuous_weight hn Γ ha γ).smul (Orbifolds.continuous_val.comp
+      ((Cusps.CrossSections.interiorHomeomorph hn (f γ : PO n 1)).continuous.comp
+        (hu.comp (Cusps.CrossSections.interiorHomeomorph hn (γ : PO n 1)⁻¹).continuous)))
   · apply (locallyFinite_weight hn Γ hΓ a hca).subset
     intro γ x hx
     change weight hn Γ a γ x ≠ 0
@@ -279,4 +279,4 @@ theorem exists_continuous_equivariant_extension (hn : 1 ≤ n)
       rw [hΦA (hA δ x hx), hΦA hx]
       exact heq δ x hx
 
-end DifferentialGeometry.EquivariantExtension
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps

@@ -14,7 +14,7 @@ open Filter Set Metric Topology
 open scoped NNReal
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 variable {ι E X : Type*} [NormedAddCommGroup E] [MetricSpace X]
   {l : Filter ι} {Y : ι → Type*} [∀ i, MetricSpace (Y i)]
@@ -157,4 +157,4 @@ theorem exists_buffered_chart_transition_limit [ProperSpace E]
   rw [hβs]
   exact closedBall_subset_ball hsρ
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

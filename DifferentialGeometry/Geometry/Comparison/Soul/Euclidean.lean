@@ -21,13 +21,11 @@ set_option autoImplicit false
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -111,11 +109,11 @@ theorem exists_soul_normal_diffeomorph_outward_rays
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ (S : Set M) (hconv : DifferentialGeometry.Geometry.Topology.IsTotallyConvex g S) (hB : relBoundary I S = ∅),
+    ∃ (S : Set M) (hconv : DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore.IsTotallyConvex g S) (hB : Comparison.relBoundary I S = ∅),
       S.Nonempty ∧ IsCompact S ∧
       ∃ V : Cₛ^∞⟮I; E, TangentSpace I⟯, ∃ ϕ : Flow ℝ M, ∃ ℓ : ℝ, 0 < ℓ ∧ ∃ A₂ : ℝ, 0 < A₂ ∧
         (∀ q, IsMIntegralCurve (fun t => ϕ t q) V) ∧
-        (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p q,
+        (∀ q, A₂ ≤ dist p q → ∀ w ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p q,
           g.inner q (V q) w ≤ -(1 / 4)) ∧
         let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
         let _ := embeddedSliceChartedSpace hS

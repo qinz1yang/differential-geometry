@@ -11,7 +11,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis
+   DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 

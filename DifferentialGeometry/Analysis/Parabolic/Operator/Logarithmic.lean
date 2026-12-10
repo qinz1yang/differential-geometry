@@ -12,7 +12,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -23,7 +22,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem parabolic_comp_of_eventually_differentiable
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     {φ : ℝ → ℝ} (u : ℝ → M → ℝ) (t : ℝ) (x : M)
     (hφ : ∀ᶠ z in 𝓝 (u t x), DifferentiableAt ℝ φ z)
@@ -34,7 +33,7 @@ theorem parabolic_comp_of_eventually_differentiable
     parabolicOperatorWithDrift (I := I) G T X (fun s y => φ (u s y)) t x =
       deriv φ (u t x) * parabolicOperatorWithDrift (I := I) G T X u t x -
         deriv (deriv φ) (u t x) * (G.metric t).inner x
-          (gradientAt (I := I) G t (u t) x) (gradientAt (I := I) G t (u t) x) := by
+          (Family.gradientAt (I := I) G t (u t) x) (Family.gradientAt (I := I) G t (u t) x) := by
   have htime : derivWithin (fun s => φ (u s x)) (Icc 0 T) t =
       deriv φ (u t x) * derivWithin (fun s => u s x) (Icc 0 T) t := by
     have hcomp := derivWithin_comp (x := t)
@@ -46,13 +45,13 @@ theorem parabolic_comp_of_eventually_differentiable
     (G.connection t) (G.metric t) hφ hφ' hu_space hu_grad
   have hgrad := gradientFun_comp (I := I) (G.metric t) hφ.self_of_nhds
     hu_space.self_of_nhds
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt driftTerm gradientAt
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.laplacianAt Family.driftTerm Family.gradientAt
   rw [htime, hlap, hgrad]
   simp only [map_smul, smul_eq_mul]
   ring
 
 theorem parabolic_log_at
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (u : ℝ → M → ℝ) (t : ℝ) (x : M) (hu : u t x ≠ 0)
     (hu_time : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
@@ -61,7 +60,7 @@ theorem parabolic_log_at
     parabolicOperatorWithDrift (I := I) G T X (fun s y => Real.log (u s y)) t x =
       (u t x)⁻¹ * parabolicOperatorWithDrift (I := I) G T X u t x +
         (u t x ^ 2)⁻¹ * (G.metric t).inner x
-          (gradientAt (I := I) G t (u t) x) (gradientAt (I := I) G t (u t) x) := by
+          (Family.gradientAt (I := I) G t (u t) x) (Family.gradientAt (I := I) G t (u t) x) := by
   have hlog : ∀ᶠ z in 𝓝 (u t x), DifferentiableAt ℝ Real.log z := by
     filter_upwards [eventually_ne_nhds hu] with z hz
     exact Real.differentiableAt_log hz
@@ -73,7 +72,7 @@ theorem parabolic_log_at
   simp only [sub_eq_add_neg, neg_mul, neg_neg]
 
 theorem parabolic_mul_log_at
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (u : ℝ → M → ℝ) (t : ℝ) (x : M) (hu : u t x ≠ 0)
     (hu_time : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
@@ -82,7 +81,7 @@ theorem parabolic_mul_log_at
     parabolicOperatorWithDrift (I := I) G T X (fun s y => u s y * Real.log (u s y)) t x =
       (Real.log (u t x) + 1) * parabolicOperatorWithDrift (I := I) G T X u t x -
         (u t x)⁻¹ * (G.metric t).inner x
-          (gradientAt (I := I) G t (u t) x) (gradientAt (I := I) G t (u t) x) := by
+          (Family.gradientAt (I := I) G t (u t) x) (Family.gradientAt (I := I) G t (u t) x) := by
   have hφ : ∀ᶠ z in 𝓝 (u t x), DifferentiableAt ℝ (fun z => z * Real.log z) z := by
     filter_upwards [eventually_ne_nhds hu] with z hz
     exact (Real.hasDerivAt_mul_log hz).differentiableAt
@@ -98,7 +97,7 @@ theorem parabolic_mul_log_at
 
 theorem parabolic_sub_mul_log_at
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (u v : ℝ → M → ℝ) (t : ℝ) (x : M) (hv : v t x ≠ 0)
     (hu_time : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
@@ -112,7 +111,7 @@ theorem parabolic_sub_mul_log_at
       parabolicOperatorWithDrift (I := I) G T X u t x -
         (Real.log (v t x) + 1) * parabolicOperatorWithDrift (I := I) G T X v t x +
           (v t x)⁻¹ * (G.metric t).inner x
-            (gradientAt (I := I) G t (v t) x) (gradientAt (I := I) G t (v t) x) := by
+            (Family.gradientAt (I := I) G t (v t) x) (Family.gradientAt (I := I) G t (v t) x) := by
   have hnear : ∀ᶠ y in 𝓝 x, v t y ≠ 0 :=
     hv_space.self_of_nhds.continuousAt.eventually_ne hv
   have hlogspace : ∀ᶠ y in 𝓝 x,
@@ -140,7 +139,7 @@ theorem parabolic_sub_mul_log_at
   ring
 
 theorem parabolic_mul_log_add_time_at
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (u : ℝ → M → ℝ) (c : ℝ → ℝ) (t : ℝ) (x : M) (hu : u t x ≠ 0)
     (hu_time : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
@@ -152,7 +151,7 @@ theorem parabolic_mul_log_add_time_at
       (Real.log (u t x) + c t + 1) * parabolicOperatorWithDrift (I := I) G T X u t x +
         derivWithin c (Icc 0 T) t * u t x -
           (u t x)⁻¹ * (G.metric t).inner x
-            (gradientAt (I := I) G t (u t) x) (gradientAt (I := I) G t (u t) x) := by
+            (Family.gradientAt (I := I) G t (u t) x) (Family.gradientAt (I := I) G t (u t) x) := by
   let φ : ℝ → ℝ := fun z => z * (Real.log z + c t)
   have hderiv (z : ℝ) (hz : z ≠ 0) :
       HasDerivAt φ (Real.log z + c t + 1) z := by
@@ -194,7 +193,7 @@ theorem parabolic_mul_log_add_time_at
 
 theorem parabolic_sub_mul_log_add_time_at
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (u v : ℝ → M → ℝ) (c : ℝ → ℝ) (t : ℝ) (x : M) (hv : v t x ≠ 0)
     (hu_time : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
@@ -209,7 +208,7 @@ theorem parabolic_sub_mul_log_add_time_at
       parabolicOperatorWithDrift (I := I) G T X u t x -
         (Real.log (v t x) + c t + 1) * parabolicOperatorWithDrift (I := I) G T X v t x - derivWithin c (Icc 0 T) t * v t x +
           (v t x)⁻¹ * (G.metric t).inner x
-            (gradientAt (I := I) G t (v t) x) (gradientAt (I := I) G t (v t) x) := by
+            (Family.gradientAt (I := I) G t (v t) x) (Family.gradientAt (I := I) G t (v t) x) := by
   have hnear : ∀ᶠ y in 𝓝 x, v t y ≠ 0 :=
     hv_space.self_of_nhds.continuousAt.eventually_ne hv
   have hlogspace : ∀ᶠ y in 𝓝 x,

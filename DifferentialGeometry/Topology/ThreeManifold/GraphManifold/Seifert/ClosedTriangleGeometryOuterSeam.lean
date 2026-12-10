@@ -54,12 +54,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section OuterSeam
 
@@ -274,7 +274,7 @@ include hdet in
 theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (s : ℝ) :
     outerFwd P p q a b ((Circle.exp (Real.pi / P) : ℂ) * η *
         (Circle.exp (2 * Real.pi * (a * s)) : ℂ), Circle.exp (2 * Real.pi * (P * s))) =
-      (compactOuterGerm P η,
+      (DifferentialGeometry.Geometry.Euclidean.compactOuterGerm P η,
         Circle.exp (-(Real.pi * q / P)) * unitOf η ^ (-q) * Circle.exp (2 * Real.pi * s)) := by
   have hu : unitOf ((Circle.exp (Real.pi / P) : ℂ) * η *
       (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) =
@@ -296,7 +296,7 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
         (Circle.exp (2 * Real.pi * (a * s)) : ℂ)‖ ^ P / 2 : ℝ)) : ℂ) *
       ((unitOf ((Circle.exp (Real.pi / P) : ℂ) * η *
         (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) ^ (-p) *
-          Circle.exp (2 * Real.pi * (P * s)) ^ a : Circle) : ℂ)) = compactOuterGerm P η
+          Circle.exp (2 * Real.pi * (P * s)) ^ a : Circle) : ℂ)) = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm P η
     have key : unitOf ((Circle.exp (Real.pi / P) : ℂ) * η *
         (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) ^ (-p) *
           Circle.exp (2 * Real.pi * (P * s)) ^ a =
@@ -312,7 +312,7 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
         field_simp
       rw [hz, Circle.exp_zero, mul_one, hpi, inv_pow, ← zpow_natCast, ← zpow_neg]
     rw [hnorm, key]
-    unfold compactOuterGerm
+    unfold DifferentialGeometry.Geometry.Euclidean.compactOuterGerm
     rw [show conj η / (‖η‖ : ℂ) = (((unitOf η)⁻¹ : Circle) : ℂ) from
         Complex.conj_div_norm_eq_unitOf_inv hη, ← Circle.coe_pow, Circle.coe_mul, Circle.coe_exp]
     have he : Complex.exp ((-Real.pi : ℝ) * Complex.I) = -1 := by
@@ -339,4 +339,4 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
 
 end OuterSeam
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

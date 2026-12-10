@@ -12,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
@@ -72,4 +72,4 @@ theorem finitePositive_twoDimensionalAction_isCyclic (V : Type*)
     exact hpos g
   exact finitePositive_planeAction_isCyclic H rhoc hic hpc
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

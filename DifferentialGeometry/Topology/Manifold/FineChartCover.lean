@@ -11,10 +11,10 @@ noncomputable section
 open Set Topology Bundle Manifold Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Chart
+namespace DifferentialGeometry.Topology.Manifold
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -228,7 +228,7 @@ theorem exists_fine_cutoffs [NormalSpace M]
     intro z
     exact chartBall_mono e (e (z.1 : K)) (by linarith)
   obtain ⟨χ, hχsmooth, hχone, hχrange, hχzero, hχsupport⟩ :=
-    exists_pou_cutoff (I := I) ρ
+    Analysis.Sobolev.Chart.exists_pou_cutoff (I := I) ρ
       (fun z : S => chartBall e (e (z.1 : K)) ε)
       (fun z : S => chartBall e (e (z.1 : K)) (2 * ε))
       hρ hinnerOuter
@@ -274,7 +274,7 @@ theorem exists_fine_tricut [NormalSpace M]
         ((chartBall e (e (z.1 : K)) (2 * ε))ᶜ), ψz x = 0) ∧
       tsupport ψz ⊆ chartBall e (e (z.1 : K)) (2 * ε) := by
     intro z
-    exact exists_strict_cutoff (I := I) (χ z)
+    exact Analysis.Sobolev.Chart.exists_strict_cutoff (I := I) (χ z)
       (chartBall e (e (z.1 : K)) (2 * ε))
       (isOpen_chartBall e (e (z.1 : K)) (2 * ε)) (hχsupport z)
   let ψ : S → M → ℝ := fun z => Classical.choose (hψ z)
@@ -379,7 +379,7 @@ theorem existsFineChartCover [NormalSpace M]
   · intro z
     simpa only [ψb, ContMDiffMap.coeFn_mk] using hψsupport z
 
-end Chart
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Topology.Manifold

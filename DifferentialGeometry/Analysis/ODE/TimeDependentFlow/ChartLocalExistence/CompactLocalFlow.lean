@@ -9,9 +9,7 @@ public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle MeasureTheory

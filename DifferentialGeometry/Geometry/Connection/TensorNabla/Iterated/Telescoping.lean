@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Line
 set_option autoImplicit false
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
@@ -30,8 +30,8 @@ noncomputable def covariantDerivativeStep
       (n := (∞ : WithTop ℕ∞)) s) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1) :=
-  totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    s cov A (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+  TensorNabla.Iterated.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    s cov A (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       s cov hcov A)
 
 noncomputable def iteratedCovariantDerivative
@@ -56,9 +56,9 @@ omit [CompleteSpace E] in
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
     covariantDerivativeStep cov hcov s A x =
-      totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         s cov A x :=
-  totalNabla0S_apply (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  TensorNabla.Iterated.totalNabla0S_apply (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
     s cov A _ x
 
 omit [CompleteSpace E] in
@@ -96,7 +96,7 @@ theorem covariantDerivativeStep_add
   refine DFunLike.ext _ _ (fun x => ?_)
   rw [covariantDerivativeStep_apply, ContMDiffSection.coe_add, Pi.add_apply,
     covariantDerivativeStep_apply, covariantDerivativeStep_apply,
-    totalNabla0SFun_add]
+    TensorNabla.Iterated.totalNabla0SFun_add]
 
 noncomputable def covariantDerivativeDifference
     (cov cov' : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -167,18 +167,18 @@ theorem totalNabla0S_add {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (A B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (hA : TotalNabla0SRegular (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (hA : TensorNabla.Iterated.TotalNabla0SRegular (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       s cov A)
-    (hB : TotalNabla0SRegular (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (hB : TensorNabla.Iterated.TotalNabla0SRegular (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       s cov B)
-    (hAB : TotalNabla0SRegular (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (hAB : TensorNabla.Iterated.TotalNabla0SRegular (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       s cov (A + B)) :
-    totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s cov (A + B) hAB =
-      totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s cov A hA +
-        totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s cov B hB := by
+    TensorNabla.Iterated.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s cov (A + B) hAB =
+      TensorNabla.Iterated.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s cov A hA +
+        TensorNabla.Iterated.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s cov B hB := by
   refine DFunLike.ext _ _ (fun x => ?_)
-  rw [totalNabla0S_apply, ContMDiffSection.coe_add, Pi.add_apply,
-    totalNabla0S_apply, totalNabla0S_apply, totalNabla0SFun_add]
+  rw [TensorNabla.Iterated.totalNabla0S_apply, ContMDiffSection.coe_add, Pi.add_apply,
+    TensorNabla.Iterated.totalNabla0S_apply, TensorNabla.Iterated.totalNabla0S_apply, TensorNabla.Iterated.totalNabla0SFun_add]
 
 end Connection
 end Geometry

@@ -11,8 +11,8 @@ noncomputable section
 open Set
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 universe uX uV
 
@@ -99,5 +99,5 @@ theorem quadPiBump_convergence {ι : Type*} [Fintype ι]
     (fun k => contDiffOn_pi.mp (hBc k) i) (contDiffOn_pi.mp hBinfc i)
     hvc hvinfc f hf
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

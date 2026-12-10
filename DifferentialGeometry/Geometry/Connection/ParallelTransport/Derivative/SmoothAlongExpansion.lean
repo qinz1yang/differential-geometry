@@ -12,16 +12,13 @@ set_option autoImplicit false
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -88,11 +85,11 @@ theorem exists_frame_exp
           (gamma s) (V s) : TangentBundle I M)))
     (B : Fin (Module.finrank Real E) -> forall x : M, TangentSpace I x)
     (hBnear : ∀ᶠ x in 𝓝 (gamma t), forall i,
-      B i x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (gamma t) i x) :
+      B i x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (gamma t) i x) :
     exists c : Fin (Module.finrank Real E) -> Real -> Real,
       (forall i, ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ (c i)) /\
       (forall i, c i t =
-        chartSectionCoord (E := E) (chartRepAt (I := I) gamma V t) i t) /\
+        chartSectionCoord (E := E) (CovariantDerivativeAlong.chartRepAt (I := I) gamma V t) i t) /\
       V =ᶠ[𝓝 t] fun s => ∑ i, c i s • B i (gamma s) := by
   classical
   let e := trivializationAt E (TangentSpace I) (gamma t)
@@ -100,7 +97,7 @@ theorem exists_frame_exp
     TotalSpace.mk' E (E := (TangentSpace I : M -> Type _)) (gamma s) (V s)
   let U : Set Real := gamma ⁻¹' e.baseSet
   let cLocal : Fin (Module.finrank Real E) -> Real -> Real :=
-    fun i => chartSectionCoord (E := E) (chartRepAt (I := I) gamma V t) i
+    fun i => chartSectionCoord (E := E) (CovariantDerivativeAlong.chartRepAt (I := I) gamma V t) i
   have hUopen : IsOpen U :=
     hgamma.continuous.isOpen_preimage _ e.open_baseSet
   have htU : t ∈ U :=
@@ -132,7 +129,7 @@ theorem exists_frame_exp
   have hgammaCont : ContinuousAt gamma t := hgamma.continuous.continuousAt
   have hBcurve :
       ∀ᶠ s in 𝓝 t, forall i, B i (gamma s) =
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (gamma t) i (gamma s) :=
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (gamma t) i (gamma s) :=
     hgammaCont hBnear
   have hbase :
       ∀ᶠ s in 𝓝 t,
@@ -155,7 +152,7 @@ theorem exists_frame_exp
   rw [hcs i, hBs i]
   rfl
 
-end CovariantDerivativeAlong
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative

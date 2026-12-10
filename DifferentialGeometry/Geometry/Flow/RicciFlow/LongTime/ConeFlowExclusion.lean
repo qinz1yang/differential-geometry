@@ -12,8 +12,7 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
@@ -28,7 +27,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem guard_cone_flow_exclusion
-    (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+    (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (W : TopologicalSpace.Opens Pl.M) (hWc : PathConnectedSpace W)
     (hflow : ∀ (xW : ℕ → W) (R₀ : ℝ), 0 < R₀ →
         (∀ n, 2 ≤ metricScalarAt Pl.metric (xW n : Pl.M)) →
@@ -37,16 +36,16 @@ theorem guard_cone_flow_exclusion
           (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW n : Pl.M))))) →
         ∃ (j : ℕ → ℕ) (_ : StrictMono j) (A₂ : ℕ → ℝ) (hA₂ : ∀ n, 0 < A₂ n),
           Tendsto (fun n => A₂ n / metricScalarAt Pl.metric (xW (j n) : Pl.M)) atTop (𝓝 1) ∧
-          ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+          ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
             (V : TopologicalSpace.Opens P₂.M)
             (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
-            (g : ℝ → SmoothRiemannianMetric ThreeModel V),
+            (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
             g 0 = P₂.metric.restrictOpen V ∧
-            IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
+            IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
             (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
-              algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
+              algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)) ∧
             metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-            ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V W ∞,
+            ∃ C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel V W ∞,
               (∀ n, C n ⟨P₂.basepoint, hp⟩ = xW (j n)) ∧
               ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r) ∧
               (∀ᶠ n in atTop,
@@ -156,13 +155,13 @@ theorem guard_cone_flow_exclusion
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-  let S : SolutionFamily (I := ThreeModel) (M := V) := { metric := g }
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel V.isOpen)
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V) := { metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-      (g t) z (by simp [ThreeSpace])).mp (hnonneg t ht z) v w
-    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
+      (g t) z (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])).mp (hnonneg t ht z) v w
+    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) v w w v := by
       funext i
       fin_cases i <;> rfl
     simpa only [S, zero_mul, metricRm04StandardAt_apply, hslots] using h
@@ -174,7 +173,7 @@ theorem guard_cone_flow_exclusion
   let p : V := ⟨P₂.basepoint, hp⟩
   have hscalar0 : metricScalarAt (S.metric 0) p ≠ 0 := by
     change metricScalarAt (g 0) p ≠ 0
-    rw [hgb, metricScalarAt_restrictOpen, hbase₂]
+    rw [hgb, RicciRestriction.metricScalarAt_restrictOpen, hbase₂]
     norm_num
   have hRj : Tendsto (fun n => Q (j n)) atTop atTop :=
     hQW'.comp hj.tendsto_atTop
@@ -272,8 +271,8 @@ theorem guard_cone_flow_exclusion
     exact h
 
 theorem guard_regime_false
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (hconeA1 : ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (hconeA1 : ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (rho : ℝ)
       (hrho : 0 < rho),
       (let _ : EMetricSpace Pl.M := Pl.emetricSpace
        ∃ ray : C(Ico (0 : ℝ) rho, Pl.M),
@@ -312,7 +311,7 @@ theorem guard_regime_false
     (hflowA1 : ∃ ε₁ : ℝ, 0 < ε₁ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -321,13 +320,13 @@ theorem guard_regime_false
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
-        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
         ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
           (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, x i ∈ riemannianBallOf
             ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
           Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -336,7 +335,7 @@ theorem guard_regime_false
           (∀ i, q.neckRadius (t i) ≤ r i) →
           Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       ∃ (rho : ℝ) (hrho : 0 < rho),
-        ∃ Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel,
+        ∃ Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel,
         let _ : EMetricSpace Pl.M := Pl.emetricSpace
         ∃ ray : C(Ico (0 : ℝ) rho, Pl.M),
           (metricScalarAt Pl.metric Pl.basepoint = 1 ∧
@@ -363,16 +362,16 @@ theorem guard_regime_false
               (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW n : Pl.M))))) →
             ∃ (j : ℕ → ℕ) (_ : StrictMono j) (A₂ : ℕ → ℝ) (hA₂ : ∀ n, 0 < A₂ n),
               Tendsto (fun n => A₂ n / metricScalarAt Pl.metric (xW (j n) : Pl.M)) atTop (𝓝 1) ∧
-              ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+              ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
                 (V : TopologicalSpace.Opens P₂.M)
                 (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
-                (g : ℝ → SmoothRiemannianMetric ThreeModel V),
+                (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
                 g 0 = P₂.metric.restrictOpen V ∧
-                IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
+                IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
                 (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
-                  algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
+                  algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)) ∧
                 metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-                ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V W ∞,
+                ∃ C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel V W ∞,
                   (∀ n, C n ⟨P₂.basepoint, hp⟩ = xW (j n)) ∧
                   ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r) ∧
                   (∀ᶠ n in atTop,
@@ -390,7 +389,7 @@ theorem guard_regime_false
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -399,13 +398,13 @@ theorem guard_regime_false
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
-        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
         ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
           (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, x i ∈ riemannianBallOf
             ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
           Tendsto (fun i => (t i : ℝ)) atTop atTop →

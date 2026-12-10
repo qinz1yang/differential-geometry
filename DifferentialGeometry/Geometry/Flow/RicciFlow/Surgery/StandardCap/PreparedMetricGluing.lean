@@ -33,7 +33,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 abbrev PreparedMetricE3 := EuclideanSpace ℝ (Fin 3)
 abbrev PreparedMetricCylinderModel := (𝓡 2).prod 𝓘(ℝ)
@@ -464,4 +464,4 @@ theorem finiteFullPreparedMetric_original_inner (p : coreInteriorDomain f)
     x₀ order d₀ hOriginal hrec d hmap hside w
     (fun b => (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le) (fun _ => le_rfl) p hp v z
 end
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

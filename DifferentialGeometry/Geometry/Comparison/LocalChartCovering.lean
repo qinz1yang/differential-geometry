@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_closedBall_net_of_comparison_and_chart
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -62,4 +62,4 @@ theorem exists_closedBall_net_of_local_256_comparison_and_chart
     (fourPointComparison_two_ball_of_local_256_buffer hcurves o (by norm_num) hR hlocal)
     hq hn hL hδ₀ hε φ hφ0 hφlower hφupper
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

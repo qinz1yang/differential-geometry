@@ -119,15 +119,15 @@ theorem single_face_boundary_covered {n p q : ℕ} (P : NewmanProblem E M n p (q
   exact Finset.notMem_erase (v i) s (heq.symm ▸ hvi)
 
 omit [DecidableEq (ConeSpace E)] [FiniteDimensional ℝ E] in
-theorem FiniteSimplexExpansionIn.union_fixed
-    {K : SimplicialComplex ℝ E} {A C : Set E} (h : FiniteSimplexExpansionIn K A C)
-    (W : Set E) (hWC : W ∩ C ⊆ A) : FiniteSimplexExpansionIn K (W ∪ A) (W ∪ C) := by
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn.union_fixed
+    {K : SimplicialComplex ℝ E} {A C : Set E} (h : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C)
+    (W : Set E) (hWC : W ∩ C ⊆ A) : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K (W ∪ A) (W ∪ C) := by
   classical
   induction h generalizing W with
   | refl => exact .refl _
   | @snoc C V B h hV ha ih =>
     have hWC₀ : W ∩ C ⊆ A := fun x hx => hWC ⟨hx.1, Or.inl hx.2⟩
-    have hattach : SimplexAttachment (W ∪ C) V B := by
+    have hattach : DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment (W ∪ C) V B := by
       refine ⟨ha.independent, ha.properRoof, ?_⟩
       apply Subset.antisymm
       · rintro x ⟨hxW | hxC, hxV⟩
@@ -144,14 +144,14 @@ structure NewmanPreparedMembrane {n p q : ℕ} (P : NewmanProblem E M n p (q + 1
   independent : AffineIndependent ℝ vertices
   vertices_eq : Finset.univ.image vertices = s
   source_face : Finset.univ.image vertices ∈ P.source.faces
-  principal : isPrincipalSimplex P.target s
+  principal : DifferentialGeometry.Topology.SimplicialComplex.Expansion.isPrincipalSimplex P.target s
   map : C((coneAttachmentComplex P.source vertices independent source_face).space, M)
   old_exact : ∀ x : P.source.space,
     map (coneAttachmentSourceMap P.source vertices independent source_face x) = P.map x
   roof_mem : ∀ x : (coneAttachmentComplex P.source vertices independent source_face).space,
     x.1 ∈ (coneSplit (Fin.last (q + 1))).lowerRoof (coneVertices vertices) → map x ∈ P.openSet
   old_covered : ∀ x : P.source.space,
-    x.1 ∈ (erasePrincipalSimplex P.target s principal).space → P.map x ∈ P.openSet
+    x.1 ∈ (DifferentialGeometry.Topology.SimplicialComplex.Expansion.erasePrincipalSimplex P.target s principal).space → P.map x ∈ P.openSet
 
 namespace NewmanPreparedMembrane
 
@@ -164,7 +164,7 @@ abbrev oldSourceMap (D : NewmanPreparedMembrane P s) : C(P.source.space, D.sourc
   coneAttachmentSourceMap P.source D.vertices D.independent D.source_face
 
 abbrev remaining (D : NewmanPreparedMembrane P s) : SimplicialComplex ℝ E :=
-  erasePrincipalSimplex P.target s D.principal
+  DifferentialGeometry.Topology.SimplicialComplex.Expansion.erasePrincipalSimplex P.target s D.principal
 
 abbrev roof (D : NewmanPreparedMembrane P s) : Set (ConeSpace E) :=
   (coneSplit (Fin.last (q + 1))).lowerRoof (coneVertices D.vertices)
@@ -239,7 +239,7 @@ theorem map_covered (D : NewmanPreparedMembrane P s) :
 theorem original_target_subset (D : NewmanPreparedMembrane P s) :
     coneInclusion '' P.target.space ⊆ D.membrane := by
   rintro _ ⟨x, hx, rfl⟩
-  rw [← erasePrincipalSimplex_space_union P.target s D.principal] at hx
+  rw [← DifferentialGeometry.Topology.SimplicialComplex.Expansion.erasePrincipalSimplex_space_union P.target s D.principal] at hx
   rcases hx with hx | hx
   · exact Or.inl (mem_image_of_mem _ hx)
   · apply Or.inr
@@ -253,7 +253,7 @@ theorem original_target_subset (D : NewmanPreparedMembrane P s) :
     exact simplexFacet_subset_convexHull _ _ hbase
 
 theorem boundary_eq (D : NewmanPreparedMembrane P s) :
-    simplexBoundary D.vertices = finiteSimplexBoundary s := by
+    simplexBoundary D.vertices = DifferentialGeometry.Topology.SimplicialComplex.Expansion.finiteSimplexBoundary s := by
   ext x
   constructor
   · intro hx
@@ -292,7 +292,7 @@ theorem remaining_inter_simplex_subset_roof (D : NewmanPreparedMembrane P s) :
         congrArg (fun t : Finset E => (t : Set E)) D.vertices_eq
     simpa only [hyz, ← hzeq] using hz
   have hbdy : y ∈ simplexBoundary D.vertices := by
-    rw [D.boundary_eq, ← erasePrincipalSimplex_inter_simplex P.target s D.principal]
+    rw [D.boundary_eq, ← DifferentialGeometry.Topology.SimplicialComplex.Expansion.erasePrincipalSimplex_inter_simplex P.target s D.principal]
     exact ⟨hy, hys⟩
   have hxbdy : x ∈ simplexBoundary
       (facetVertices (coneVertices D.vertices) (Fin.last (q + 1))) := by
@@ -302,7 +302,7 @@ theorem remaining_inter_simplex_subset_roof (D : NewmanPreparedMembrane P s) :
     (coneVertices_independent D.vertices D.independent) (Fin.last (q + 1))) ▸ hxbdy).2
 
 theorem expansion (D : NewmanPreparedMembrane P s) :
-    FiniteSimplexExpansionIn D.source D.covered D.membrane :=
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn D.source D.covered D.membrane :=
   (coneAttachmentComplex_expansion P.source D.vertices D.independent D.source_face
     (coneSplit (Fin.last (q + 1)))).union_fixed _ D.remaining_inter_simplex_subset_roof
 
@@ -367,8 +367,8 @@ theorem exists_newmanPreparedMembrane {n p q : ℕ}
       ∀ x : P.source.space, x.1 ∈ convexHull ℝ (t : Set E) → P.map x ∈ P.openSet)
     (huncovered : ∃ x : P.source.space, x.1 ∈ convexHull ℝ (s : Set E) ∧ P.map x ∉ P.openSet) :
     Nonempty (NewmanPreparedMembrane P s) := by
-  have hprincipal : isPrincipalSimplex P.target s :=
-    isPrincipalSimplex_of_uncovered P.decomposition hs hcard.ge huncovered
+  have hprincipal : DifferentialGeometry.Topology.SimplicialComplex.Expansion.isPrincipalSimplex P.target s :=
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.isPrincipalSimplex_of_uncovered P.decomposition hs hcard.ge huncovered
   obtain ⟨v, hv, hvs⟩ := exists_face_vertices P s hs hcard
   have hf : Finset.univ.image v ∈ P.source.faces := hvs.symm ▸ P.target_subcomplex hs
   have hboundary := single_face_boundary_covered P s hs hother v hv hvs

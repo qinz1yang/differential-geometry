@@ -12,7 +12,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Punctures
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -93,7 +93,7 @@ def relativeHomologyDiskCollarExpansionIso (h₀ : isChartDisk e₀) (hdisj : Di
         (Subtype.val ⁻¹' (e₀ '' diskSphere n)) k ≅
       relativeHomology R (TopCat.of ((e₀ '' halfDisk n ∪ e₁ '' diskInterior n)ᶜ : Set M))
         (Subtype.val ⁻¹' (range e₀ \ e₀ '' halfDisk n)) k :=
-  relativeHomologyIsoOfHomotopyEquivInclusion R (image_diskSphere_subset_compl_union h₀ hdisj)
+  Relative.relativeHomologyIsoOfHomotopyEquivInclusion R (image_diskSphere_subset_compl_union h₀ hdisj)
     (range_sdiff_halfDisk_subset_compl_union hdisj) compl_union_subset_compl_halfDisk_union
     (image_diskSphere_subset_range_sdiff_halfDisk h₀)
     (isHomotopyEquivInclusion_compl_halfDisk_union h₀ hdisj)
@@ -105,7 +105,7 @@ def relativeHomologyHalfDiskRangeIso (k : ℕ) :
         (Subtype.val ⁻¹' (range e₀ \ e₀ '' halfDisk n)) k ≅
       relativeHomology R (TopCat.of ((e₀ '' halfDisk n ∪ e₁ '' diskInterior n)ᶜ : Set M))
         (Subtype.val ⁻¹' (range e₀)) k :=
-  relativeHomologyIsoOfEq R _ preimage_val_range_sdiff_halfDisk k
+  Relative.relativeHomologyIsoOfEq R _ preimage_val_range_sdiff_halfDisk k
 
 omit [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] in
 def relativeHomologyHalfDiskComplementIso (k : ℕ) :
@@ -114,8 +114,8 @@ def relativeHomologyHalfDiskComplementIso (k : ℕ) :
       relativeHomology R (TopCat.of ((Subtype.val ⁻¹' (e₀ '' halfDisk n))ᶜ :
           Set ((e₁ '' diskInterior n)ᶜ : Set M)))
         (Subtype.val ⁻¹' (Subtype.val ⁻¹' (range e₀))) k :=
-  (relativeHomologyIsoOfSubtypeSubtype R compl_halfDisk_union_subset_compl (range e₀) k).symm ≪≫
-    relativeHomologyIsoOfHomeomorphMemIff R
+  (Relative.relativeHomologyIsoOfSubtypeSubtype R compl_halfDisk_union_subset_compl (range e₀) k).symm ≪≫
+    Relative.relativeHomologyIsoOfHomeomorphMemIff R
       (Homeomorph.setCongr
         (s := (Subtype.val ⁻¹' (e₀ '' halfDisk n ∪ e₁ '' diskInterior n)ᶜ :
           Set ((e₁ '' diskInterior n)ᶜ : Set M)))
@@ -128,7 +128,7 @@ def relativeHomologyHalfDiskExcisionIso (h₀ : isChartDisk e₀) (k : ℕ) :
           Set ((e₁ '' diskInterior n)ᶜ : Set M)))
         (Subtype.val ⁻¹' (Subtype.val ⁻¹' (range e₀))) k ≅
       relativeHomology R (TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M)) (Subtype.val ⁻¹' (range e₀)) k :=
-  excisionClosedIso R (X := TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M))
+  Relative.excisionClosedIso R (X := TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M))
     (Subtype.val ⁻¹' (e₀ '' halfDisk n)) (Subtype.val ⁻¹' (range e₀))
     (closure_preimage_val_halfDisk_subset h₀) k
 
@@ -142,6 +142,6 @@ end topology
 
 end chartDisks
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Punctures
 
 end

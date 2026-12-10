@@ -13,14 +13,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+   DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem sectional_of_traced {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.horizon}
+theorem sectional_of_traced {H : EventData.ObservedHistory.{u}} {u : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt u).Carrier} {ρ τ K : ℝ} (h : H.isTracedRegion u p ρ τ K) (hK : 0 ≤ K) :
     ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage u) u) p ρ,
       SectionalBoundedBelowAt (H.stageMetric (H.activeStage u) u) q (-K) := by
@@ -35,7 +35,7 @@ theorem sectional_of_traced {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.horiz
   calc Real.sqrt _ ≤ Real.sqrt (K ^ 2) := Real.sqrt_le_sqrt h1
     _ = K := Real.sqrt_sq hK
 
-theorem inputs_of_traced_family {H : ObservedHistory.{u}}
+theorem inputs_of_traced_family {H : EventData.ObservedHistory.{u}}
     {top a : Icc (0 : ℝ) H.horizon} {hat : a ≤ top} {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {ρ τ K r1 : ℝ} (hK : 0 ≤ K) (hr1 : r1 ≤ ρ) (hKr : K ≤ (r1 ^ 2)⁻¹)
@@ -79,7 +79,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_backwardPointTrace_isTracedRegion_of_concat {H : ObservedHistory.{u}} {a₂ a₁ top : Icc (0 : ℝ) H.horizon}
+theorem exists_backwardPointTrace_isTracedRegion_of_concat {H : EventData.ObservedHistory.{u}} {a₂ a₁ top : Icc (0 : ℝ) H.horizon}
     (ha : a₂ ≤ a₁) (hb : a₁ ≤ top) {x : (H.stageAt top).Carrier} {ρ τ K : ℝ}
     (X : BackwardPointTrace H (H.activeStage a₁) (H.activeStage top) (H.activeStage_mono hb) x)
     (hX : ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a₁ ≤ w) (hwt : w ≤ top),

@@ -26,7 +26,7 @@ def PreservesOrientationAt {X Y : CompactCarrier.{u}} (f : X.Carrier → Y.Carri
     Orientation.map (Fin 3) L (X.orientation.orientation x) = Y.orientation.orientation (f x)
 
 structure SphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : ℕ}
-    (E : BoundaryTori W n) where
+    (E : Geometrization.GraphPresentation.BoundaryTori W n) where
   C : CompactCarrier.{u}
   B : MixedBoundaryCertificate C
   hn : B.torusCount = n
@@ -50,7 +50,7 @@ structure SphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : ℕ}
   capping : RelativeSphereCapping C Q B
 
 theorem exists_sphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : ℕ}
-    (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
+    (E : Geometrization.GraphPresentation.BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
     (havoid : ∀ i, Disjoint (E.collar i).target S.collar.target) :
     Nonempty (SphereCutCapped W S E) := by
   obtain ⟨C, B, hn, h2, fold, hk, hsm, hsurj, ho, ht, hf, hrel, -⟩ :=
@@ -59,7 +59,7 @@ theorem exists_sphereCutCapped (W : CompactCarrier.{u}) (S : SphereSeam W) {n : 
   exact ⟨⟨C, B, hn, h2, fold, hk, hsm, hsurj, ho, ht, hf, fun {x y} h => (hrel x y).mp h, Q, K⟩⟩
 
 theorem SphereCutCapped.fold_eq_iff {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ}
-    {E : BoundaryTori W n} {X : SphereCutCapped W S E} {x y : X.C.Carrier} :
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} {X : SphereCutCapped W S E} {x y : X.C.Carrier} :
     X.fold x = X.fold y ↔ x = y ∨ ∃ z,
       (x = X.B.sphere (Fin.cast X.h2.symm 0) (z, halfZero) ∧
         y = X.B.sphere (Fin.cast X.h2.symm 1) (z, halfZero)) ∨
@@ -89,7 +89,7 @@ theorem isClopen_componentsPiece {Q : CompactCarrier.{u}} (DQ : Q.Components)
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 def spherePiece (DQ : X.Q.Components) (j : Fin X.B.sphereCount) : Fin DQ.count :=
@@ -177,7 +177,7 @@ theorem components_count_le [ConnectedSpace W.Carrier] (DQ : X.Q.Components) :
 end SphereCutCapped
 
 theorem SphereCutCapped.components_count {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
-    {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E)
+    {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (X : SphereCutCapped W S E)
     (DQ : X.Q.Components) : DQ.count = 1 ∨ DQ.count = 2 := by
   have hle := X.components_count_le DQ
   have hpos := DQ.count_pos

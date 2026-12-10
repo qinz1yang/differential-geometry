@@ -22,7 +22,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
@@ -195,4 +195,4 @@ theorem fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbeddingOfCollar_toM
       FundamentalGroup.map (embeddedCellComplementInclusion c) x := by
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

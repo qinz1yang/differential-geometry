@@ -13,7 +13,7 @@ set_option autoImplicit false
 open MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Integration
+namespace DifferentialGeometry.Analysis.ParameterSelection
 
 theorem card_mul_le {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
     (s : Finset ι) (A : ι → Set X) (v V : ℝ≥0∞) (hA : ∀ i ∈ s, MeasurableSet (A i))
@@ -38,7 +38,7 @@ theorem card_le {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
     ENNReal.ofReal_le_ofReal_iff hV0] at h
   rw [le_div_iff₀ hv0]
   nlinarith
-end DifferentialGeometry.Analysis.Integration
+end DifferentialGeometry.Analysis.ParameterSelection
 end volumeBudgetDonor
 
 set_option autoImplicit false
@@ -88,7 +88,7 @@ theorem greedy_select_card_le {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) →
   have hcard : ∀ n (fam : Fin n → Y), good n fam → (n : ℝ) ≤ 2 * V / v := by
     intro n fam hg
     obtain ⟨X, _, μ, A, hA, hdisj, hv, hV⟩ := hvol n fam hg
-    have h := DifferentialGeometry.Analysis.Integration.card_le μ (Finset.univ : Finset (Fin n)) A hv0 hV0
+    have h := DifferentialGeometry.Analysis.ParameterSelection.card_le μ (Finset.univ : Finset (Fin n)) A hv0 hV0
       (fun i _ => hA i) (by rw [Finset.coe_univ]; exact Set.pairwise_univ.mpr hdisj)
       (fun i _ => hv i) hV
     simpa using h

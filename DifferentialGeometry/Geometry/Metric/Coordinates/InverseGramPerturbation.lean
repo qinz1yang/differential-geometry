@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -27,35 +27,35 @@ theorem chartInvGramMatrix_entry_sub_abs_le
     (hM1 : ∀ p q, |chartInvGramMatrix (I := I) g₁ α x p q| ≤ M_b)
     (hM2 : ∀ p q, |chartInvGramMatrix (I := I) g₂ α x p q| ≤ M_b)
     (hD : ∀ p q,
-      |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₁ α x p q - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₂ α x p q| ≤ D)
+      |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₁ α x p q - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₂ α x p q| ≤ D)
     (k l : Fin (Module.finrank ℝ E)) :
     |chartInvGramMatrix (I := I) g₁ α x k l -
         chartInvGramMatrix (I := I) g₂ α x k l| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * M_b ^ 2 * D := by
   classical
-  have hA_unit : IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₁ α x) := by
+  have hA_unit : IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₁ α x) := by
     rw [Matrix.isUnit_iff_isUnit_det]
-    exact isUnit_iff_ne_zero.mpr (ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) g₁ α hx))
-  have hB_unit : IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₂ α x) := by
+    exact isUnit_iff_ne_zero.mpr (ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) g₁ α hx))
+  have hB_unit : IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₂ α x) := by
     rw [Matrix.isUnit_iff_isUnit_det]
-    exact isUnit_iff_ne_zero.mpr (ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) g₂ α hx))
+    exact isUnit_iff_ne_zero.mpr (ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) g₂ α hx))
   have hD' : ∀ p q,
-      |(DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₂ α x - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₁ α x) p q| ≤ D := by
+      |(DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₂ α x - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₁ α x) p q| ≤ D := by
     intro p q
     rw [Matrix.sub_apply, abs_sub_comm]
     exact hD p q
-  have hinvA : ∀ p q, |(DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₁ α x)⁻¹ p q| ≤ M_b := by
+  have hinvA : ∀ p q, |(DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₁ α x)⁻¹ p q| ≤ M_b := by
     intro p q
     have := hM1 p q
     unfold chartInvGramMatrix at this
     exact this
-  have hinvB : ∀ p q, |(DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₂ α x)⁻¹ p q| ≤ M_b := by
+  have hinvB : ∀ p q, |(DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₂ α x)⁻¹ p q| ≤ M_b := by
     intro p q
     have := hM2 p q
     unfold chartInvGramMatrix at this
     exact this
   have h := Matrix.inv_entry_sub_abs_le_of_entry_bound_of_fintype
-    (A := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₁ α x) (B := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₂ α x)
+    (A := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₁ α x) (B := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g₂ α x)
     hA_unit hB_unit hinvA hinvB hD' k l
   unfold chartInvGramMatrix
   simpa using h
@@ -70,9 +70,9 @@ theorem chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum
     |chartInvGramMatrix (I := I) g₁ α x k l -
         chartInvGramMatrix (I := I) g₂ α x k l| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * M_b ^ 2 *
-        DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x :=
+        DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) g₁ g₂ α x :=
   chartInvGramMatrix_entry_sub_abs_le (I := I) (M := M) g₁ g₂ α hx hM1 hM2
-    (fun p q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_sub_entry_abs_le_chartGramDiffSum (I := I) (M := M)
+    (fun p q => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_sub_entry_abs_le_chartGramDiffSum (I := I) (M := M)
       g₁ g₂ α x p q) k l
 
 section
@@ -89,31 +89,31 @@ theorem partialDeriv_chartInvGramOnE_sub_abs_le
     (hMb_nn : 0 ≤ M_b) (hQ_nn : 0 ≤ Q) (hCinv_nn : 0 ≤ Cinv)
     (hMb1 : ∀ k l, |chartInvGramOnE (I := I) g₁ α k l y| ≤ M_b)
     (hMb2 : ∀ k l, |chartInvGramOnE (I := I) g₂ α k l y| ≤ M_b)
-    (hQ : ∀ m a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| ≤ Q)
+    (hQ : ∀ m a b, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| ≤ Q)
     (hCinv : ∀ k l, |chartInvGramOnE (I := I) g₁ α k l y -
         chartInvGramOnE (I := I) g₂ α k l y| ≤
-        Cinv * DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α ((extChartAt I α).symm y))
+        Cinv * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) g₁ g₂ α ((extChartAt I α).symm y))
     (m k l : Fin (Module.finrank ℝ E)) :
-    |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α k l) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α k l) y| ≤
+    |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α k l) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α k l) y| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (2 * Cinv * M_b * Q + M_b ^ 2) *
-        DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y := by
   classical
   rw [partialDeriv_chartInvGramOnE_eq (I := I) g₁ α y m k l hy,
     partialDeriv_chartInvGramOnE_eq (I := I) g₂ α y m k l hy]
   rw [neg_sub_neg, abs_sub_comm, ← Finset.sum_sub_distrib]
-  set jet1 : ℝ := DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y with hjet1_def
-  have hjet1_nn : 0 ≤ jet1 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_nonneg _ _ _ _
-  set gd : ℝ := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α ((extChartAt I α).symm y) with hgd
-  have hgd_le : gd ≤ jet1 := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum_le_chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y
-  have hgd_nn : 0 ≤ gd := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum_nonneg _ _ _ _
+  set jet1 : ℝ := DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y with hjet1_def
+  have hjet1_nn : 0 ≤ jet1 := DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet1DiffSum_nonneg _ _ _ _
+  set gd : ℝ := DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) g₁ g₂ α ((extChartAt I α).symm y) with hgd
+  have hgd_le : gd ≤ jet1 := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramDiffSum_le_chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y
+  have hgd_nn : 0 ≤ gd := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramDiffSum_nonneg _ _ _ _
   have hterm : ∀ a : Fin (Module.finrank ℝ E),
       |(∑ b : Fin (Module.finrank ℝ E), chartInvGramOnE (I := I) g₁ α k a y *
             chartInvGramOnE (I := I) g₁ α b l y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y) -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y) -
         (∑ b : Fin (Module.finrank ℝ E), chartInvGramOnE (I := I) g₂ α k a y *
             chartInvGramOnE (I := I) g₂ α b l y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y)| ≤
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y)| ≤
         (Module.finrank ℝ E : ℝ) * ((2 * Cinv * M_b * Q + M_b ^ 2) * jet1) := by
     intro a
     rw [← Finset.sum_sub_distrib]
@@ -137,27 +137,27 @@ theorem partialDeriv_chartInvGramOnE_sub_abs_le
       have htp := htp_generic
         (chartInvGramOnE (I := I) g₁ α k a y) (chartInvGramOnE (I := I) g₂ α k a y)
         (chartInvGramOnE (I := I) g₁ α b l y) (chartInvGramOnE (I := I) g₂ α b l y)
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y)
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y)
       refine htp.trans ?_
       have hC_ka : |chartInvGramOnE (I := I) g₁ α k a y -
           chartInvGramOnE (I := I) g₂ α k a y| ≤ Cinv * gd := hCinv k a
       have hC_bl : |chartInvGramOnE (I := I) g₁ α b l y -
           chartInvGramOnE (I := I) g₂ α b l y| ≤ Cinv * gd := hCinv b l
-      have hP_ab : |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y| ≤
-          DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum (I := I) (M := M) g₁ g₂ α y :=
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv_chartGramOnE_sub_abs_le_chartGramPartialDiffSum (I := I) (M := M) g₁ g₂ α y m a b
-      have hP_ab' : |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y| ≤ jet1 :=
-        hP_ab.trans (DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum_le_chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y)
+      have hP_ab : |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y| ≤
+          DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialDiffSum (I := I) (M := M) g₁ g₂ α y :=
+        DifferentialGeometry.Geometry.Metric.Coordinates.partialDeriv_chartGramOnE_sub_abs_le_chartGramPartialDiffSum (I := I) (M := M) g₁ g₂ α y m a b
+      have hP_ab' : |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y| ≤ jet1 :=
+        hP_ab.trans (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramPartialDiffSum_le_chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y)
       have ht1 : |chartInvGramOnE (I := I) g₁ α k a y - chartInvGramOnE (I := I) g₂ α k a y| *
             |chartInvGramOnE (I := I) g₁ α b l y| *
-            |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| ≤
+            |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| ≤
           Cinv * M_b * Q * jet1 := by
         calc |chartInvGramOnE (I := I) g₁ α k a y - chartInvGramOnE (I := I) g₂ α k a y| *
                 |chartInvGramOnE (I := I) g₁ α b l y| *
-                |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y|
+                |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y|
             ≤ (Cinv * gd) * M_b * Q := by
               refine mul_le_mul (mul_le_mul hC_ka (hMb1 b l) (abs_nonneg _)
                 (mul_nonneg hCinv_nn hgd_nn)) (hQ m a b) (abs_nonneg _) ?_
@@ -168,11 +168,11 @@ theorem partialDeriv_chartInvGramOnE_sub_abs_le
                 (mul_nonneg (mul_nonneg hCinv_nn hMb_nn) hQ_nn)
       have ht2 : |chartInvGramOnE (I := I) g₂ α k a y| *
             |chartInvGramOnE (I := I) g₁ α b l y - chartInvGramOnE (I := I) g₂ α b l y| *
-            |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| ≤
+            |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| ≤
           Cinv * M_b * Q * jet1 := by
         calc |chartInvGramOnE (I := I) g₂ α k a y| *
                 |chartInvGramOnE (I := I) g₁ α b l y - chartInvGramOnE (I := I) g₂ α b l y| *
-                |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y|
+                |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y|
             ≤ M_b * (Cinv * gd) * Q := by
               refine mul_le_mul (mul_le_mul (hMb2 k a) hC_bl (abs_nonneg _) hMb_nn)
                 (hQ m a b) (abs_nonneg _) ?_
@@ -183,27 +183,27 @@ theorem partialDeriv_chartInvGramOnE_sub_abs_le
                 (mul_nonneg (mul_nonneg hCinv_nn hMb_nn) hQ_nn)
       have ht3 : |chartInvGramOnE (I := I) g₂ α k a y| *
             |chartInvGramOnE (I := I) g₂ α b l y| *
-            |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y| ≤
+            |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y| ≤
           M_b ^ 2 * jet1 := by
         calc |chartInvGramOnE (I := I) g₂ α k a y| *
                 |chartInvGramOnE (I := I) g₂ α b l y| *
-                |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
-                  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y|
+                |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
+                  DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y|
             ≤ M_b * M_b * jet1 := by
               refine mul_le_mul (mul_le_mul (hMb2 k a) (hMb2 b l) (abs_nonneg _) hMb_nn)
                 hP_ab' (abs_nonneg _) (mul_nonneg hMb_nn hMb_nn)
           _ = M_b ^ 2 * jet1 := by ring
       calc |chartInvGramOnE (I := I) g₁ α k a y - chartInvGramOnE (I := I) g₂ α k a y| *
               |chartInvGramOnE (I := I) g₁ α b l y| *
-              |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| +
+              |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| +
             |chartInvGramOnE (I := I) g₂ α k a y| *
               |chartInvGramOnE (I := I) g₁ α b l y - chartInvGramOnE (I := I) g₂ α b l y| *
-              |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| +
+              |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y| +
             |chartInvGramOnE (I := I) g₂ α k a y| *
               |chartInvGramOnE (I := I) g₂ α b l y| *
-              |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y|
+              |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y -
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₂ α a b) y|
           ≤ Cinv * M_b * Q * jet1 + Cinv * M_b * Q * jet1 + M_b ^ 2 * jet1 :=
             add_le_add (add_le_add ht1 ht2) ht3
         _ = (2 * Cinv * M_b * Q + M_b ^ 2) * jet1 := by ring
@@ -222,10 +222,10 @@ theorem invGramD_abs_le
     (hy : y ∈ interior (extChartAt I α).target)
     {M_b Q : ℝ} (hMb_nn : 0 ≤ M_b)
     (hMb : ∀ a c, |chartInvGramOnE (I := I) g α a c y| ≤ M_b)
-    (hQ : ∀ m a c, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+    (hQ : ∀ m a c, |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
       (chartGramOnE (I := I) g α a c) y| ≤ Q)
     (m p q : Fin (Module.finrank ℝ E)) :
-    |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α p q) y| ≤
+    |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α p q) y| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * M_b ^ 2 * Q := by
   classical
   rw [partialDeriv_chartInvGramOnE_eq (I := I) g α y m p q hy, abs_neg]
@@ -234,12 +234,12 @@ theorem invGramD_abs_le
         ∑ c : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α p a y *
             chartInvGramOnE (I := I) g α c q y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a c) y|
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a c) y|
         ≤ ∑ a : Fin (Module.finrank ℝ E),
             |∑ c : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α p a y *
                 chartInvGramOnE (I := I) g α c q y *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a c) y| :=
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a c) y| :=
           Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a : Fin (Module.finrank ℝ E),
           ∑ _c : Fin (Module.finrank ℝ E), M_b * M_b * Q := by
@@ -256,4 +256,4 @@ theorem invGramD_abs_le
 
 end
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+end DifferentialGeometry.Geometry.Metric.Coordinates

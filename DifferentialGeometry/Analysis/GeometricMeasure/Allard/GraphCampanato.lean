@@ -1625,8 +1625,8 @@ theorem lintegral_graph_le_lintegral_toMeasure {n ℓ : ℕ} (hn : 1 ≤ n) {p :
       (lt_top_iff_ne_top.2 (V.weight_finite_on_compact _ (isCompact_closedBall 0 R)
         ((closedBall_subset_closedBall hRρ).trans hV.2.2.2.2.1)))
   have hcar := euclideanHausdorffMeasure_supportInDomain_inter_diff_eq_zero hVM isOpen_ball hBRfin
-    fun y hy => ⟨(1 - 1 / 2) * Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume n,
-      mul_pos (by norm_num) (Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_pos n), by
+    fun y hy => ⟨(1 - 1 / 2) * DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume n,
+      mul_pos (by norm_num) (DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume_pos n), by
         have h := eventually_le_weight_closedBall_of_allardHypotheses hn hp hV
           ⟨hy.1, ball_subset_ball hRρ hy.2⟩ (ε := 1 / 2) (by norm_num)
         filter_upwards [h] with s hs

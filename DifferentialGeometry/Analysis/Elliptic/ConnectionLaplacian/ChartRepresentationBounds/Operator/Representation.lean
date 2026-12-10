@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothne
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -18,11 +16,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] [FiniteDimensional ℝ E] [I.Boundaryless] in
-lemma _root_.DifferentialGeometry.Geometry.Connection.contDiffOn_comp_extChartAt_symm_on_chartLeviCivitaGoodSet
+lemma ConnectionLaplacian.ChartRepresentationBounds.Operator.contDiffOn_comp_extChartAt_symm_on_chartLeviCivitaGoodSet
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (α : M) (F : M → V)
     (hF : ContMDiffOn I (𝓘(ℝ, V)) ∞ F

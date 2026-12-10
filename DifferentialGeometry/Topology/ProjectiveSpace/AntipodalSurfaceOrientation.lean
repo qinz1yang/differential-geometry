@@ -26,9 +26,9 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.ProjectiveSpace
 
-open Bundle Manifold Set Module
+open Bundle _root_.Manifold Set Module
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -49,8 +49,8 @@ private theorem orientation_ne_of_one_basis_vector_neg
   rw [hdet] at hpos
   norm_num at hpos
 
-theorem SurfaceOrientation.not_antipodal_localDiffeomorph
-    (o : SurfaceOrientation I M) (q : S → M)
+theorem _root_.DifferentialGeometry.Topology.Manifold.Orientation.SurfaceOrientation.not_antipodal_localDiffeomorph
+    (o : DifferentialGeometry.Topology.Manifold.Orientation.SurfaceOrientation I M) (q : S → M)
     (hq : IsLocalDiffeomorph (𝓡 2) I ∞ q)
     (hantipodal : ∀ x : S, q (-x) = q x) : False := by
   let γ := q ∘ ProjectiveSpace.sphereEquator
@@ -94,6 +94,6 @@ theorem SurfaceOrientation.not_antipodal_localDiffeomorph
   exact orientation_ne_of_one_basis_vector_neg (E := E) (B 0) (B Real.pi)
     hfirst hsecond horientation
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.ProjectiveSpace
 
 end

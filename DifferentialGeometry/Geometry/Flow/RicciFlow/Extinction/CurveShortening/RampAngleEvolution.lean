@@ -10,7 +10,6 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
@@ -28,31 +27,31 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b s v : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s v : ℝ}
 
 structure RampAngleEvolution (B : RicciBackground (I := I) (M := M) D a b) (lambda s v : ℝ) where
-  periodic : ∀ (c : ProductCurve M) (x t : ℝ),
+  periodic : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (x t : ℝ),
     c.angle B.family.metric lambda (x + 1) t = c.angle B.family.metric lambda x t
-  continuous : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
+  continuous : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
     ContinuousOn (fun p : ℝ × ℝ => c.angle B.family.metric lambda p.1 p.2)
       (Icc 0 1 ×ˢ Icc s v)
-  differentiable_time : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
+  differentiable_time : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
     ∀ x t, t ∈ Ioo s v → DifferentiableAt ℝ (fun τ => c.angle B.family.metric lambda x τ) t
-  differentiable_space : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
+  differentiable_space : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
     ∀ x t, t ∈ Ioo s v → DifferentiableAt ℝ (fun y => c.angle B.family.metric lambda y t) x
-  differentiable_space_deriv : ∀ (c : ProductCurve M),
+  differentiable_space_deriv : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M),
     c.IsSolutionOn B.family.metric lambda (Icc s v) → ∀ x t, t ∈ Ioo s v →
       DifferentiableAt ℝ (fun y => deriv (fun z => c.angle B.family.metric lambda z t) y) x
-  differentiable_space_speed : ∀ (c : ProductCurve M),
+  differentiable_space_speed : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M),
     c.IsSolutionOn B.family.metric lambda (Icc s v) → ∀ x t, t ∈ Ioo s v →
       DifferentiableAt ℝ (fun y => c.speed B.family.metric lambda y t) x
-  positive : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
+  positive : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
     ∀ x t, t ∈ Icc s v → 0 < c.angle B.family.metric lambda x t
-  potential_lower : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
+  potential_lower : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda (Icc s v) →
     ∀ x t, t ∈ Icc s v →
       -(B.B₀) ≤ c.curvatureSq B.family.metric lambda x t +
         c.ricciTangent B.family lambda x t
-  pde : ∀ (c : ProductCurve M) (u₀ : ℝ), 0 < u₀ →
+  pde : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (u₀ : ℝ), 0 < u₀ →
     c.IsSolutionOn B.family.metric lambda (Icc s v) →
     (∀ x, u₀ ≤ c.angle B.family.metric lambda x s) →
     ∀ x t, t ∈ Icc s v →
@@ -70,7 +69,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem RampAngleInput.of_evolution (B : RicciBackground (I := I) (M := M) D a b)
@@ -119,9 +118,9 @@ theorem RampAngleInput.of_evolution (B : RicciBackground (I := I) (M := M) D a b
           E.positive c hc x τ ⟨hτ.1.le, hτ.2.le⟩
         have hchain : 0 ≤ c.ds B.family.metric lambda
             (c.ds B.family.metric lambda (c.angle B.family.metric lambda)) x τ :=
-          le_zero_ds_ds_of_isLocalMin c B.family.metric lambda (c.angle B.family.metric lambda) x τ
+          DifferentialGeometry.Geometry.Flow.CurveShortening.le_zero_ds_ds_of_isLocalMin c B.family.metric lambda (c.angle B.family.metric lambda) x τ
             (E.differentiable_space_speed c hc x τ hτ)
-            (ProductCurve.speed_pos_of_immersed c B.family.metric lambda hlambda hc.immersed x τ
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed_pos_of_immersed c B.family.metric lambda hlambda hc.immersed x τ
               ⟨hτ.1.le, hτ.2.le⟩)
             (E.differentiable_space c hc x τ hτ)
             (E.differentiable_space_deriv c hc x τ hτ) hangle_min

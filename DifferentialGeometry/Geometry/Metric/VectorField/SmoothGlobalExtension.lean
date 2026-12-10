@@ -11,9 +11,9 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Metric.VectorField
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -52,8 +52,8 @@ theorem exists_contMDiff_vectorFieldAlong_zero_endpoints
     · exact _root_.DifferentialGeometry.exists_contMDiff_vectorFieldAlong_zero_endpoints
         (I := I) gamma hgamma a c b hca hcb P ((c - a) * (b - c))
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.VectorField
 
 end

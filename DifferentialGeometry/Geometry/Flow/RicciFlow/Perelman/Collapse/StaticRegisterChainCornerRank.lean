@@ -11,15 +11,13 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
@@ -64,9 +62,9 @@ theorem closed_rows_gate_prim3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
             (S.rows3At hT hεr A hK hNb hcw Htail).slimPieces.residualFn
               (faces.facts.horizontal e) x =
               b ((S.rows3At hT hεr A hK hNb hcw Htail).edge.proj ⟨x, hx⟩)) :
-    ∃ Rw : Rows W (BoundaryTori.empty W),
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
       ClosedRowsLinkAt S (S.goodCut hT hεr) Rw ∧
-      Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
+      Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W)) :=
   S.closed_rows_of_slim_corner_descent hT hεr A hK hNb hcw Htail faces rims fun e => by
     obtain ⟨b, U, heU, hb, hbreg, hCU, hN⟩ := hprim e
     exact CutRows.cornerRankDescended_of_prim

@@ -7,8 +7,8 @@ public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
 
 set_option autoImplicit false
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
@@ -16,9 +16,9 @@ namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
-open _root_.Bundle Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter MeasureTheory DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -37,12 +37,12 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem wEntropyFirstVariation_eq_neg_two_mul_tau_integral_square
     [I.Boundaryless] [CompactSpace M]
-    {D Dr : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D Dr : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T)
       (fun r x =>
         (conjCoeff (I := I) (M := M) S (T - r) : M -> Real) x) u)
     (hpos : ∀ r : Real, r ∈ Dr.regular ∩ Set.Ioi (0 : Real) ->
@@ -50,7 +50,7 @@ theorem wEntropyFirstVariation_eq_neg_two_mul_tau_integral_square
     {s : Real} (hs : s ∈ Dr.regular) (hspos : 0 < s)
     (hTs : T - s ∈ D.regular) :
     let n := Module.finrank Real E
-    let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+    let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
     let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
     let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
     let q : Real -> M -> Real := fun r x =>
@@ -84,12 +84,12 @@ theorem wEntropyFirstVariation_eq_neg_two_mul_tau_integral_square
 
 theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
     [I.Boundaryless] [CompactSpace M]
-    {D Dr : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D Dr : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T)
       (fun r x =>
         (conjCoeff (I := I) (M := M) S (T - r) : M -> Real) x) u)
     (hpos : ∀ r : Real, r ∈ Dr.regular ∩ Set.Ioi (0 : Real) ->
@@ -97,7 +97,7 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
     {s : Real} (hs : s ∈ Dr.regular) (hspos : 0 < s)
     (hTs : T - s ∈ D.regular) :
     let n := Module.finrank Real E
-    let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+    let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
     let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
     let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
     let q : Real -> M -> Real := fun r x =>
@@ -123,7 +123,7 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
   classical
   dsimp only
   let n := Module.finrank Real E
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
   let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
   let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
   let q : Real -> M -> Real := fun r x =>
@@ -139,7 +139,7 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
         u n hu hs hspos (hpos s ⟨hs, hspos⟩)
   let μ := volumeMeasureFamily (I := I) (M := M) G s
   let ρ : M -> Real := perelmanDensity n s (f s)
-  let A : (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+  let A : (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 x := fun x =>
     metricRicciAt (I := I) (M := M) g x +
       hessianSec (I := I)
@@ -173,18 +173,18 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
     let Ric := metricRicci (I := I) (M := M) g
     let Hess := hessianSec (I := I) (metricCov (I := I) (M := M) g)
       (metricCov_smooth (I := I) (M := M) g) (f s) hf
-    let K : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    let K : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
-      Ric + Hess - (1 / (2 * s)) • metricTensorField (I := I) g
+      Ric + Hess - (1 / (2 * s)) • MetricCompatibility.Tensor.metricTensorField (I := I) g
     have hK := contMDiff_normSq_twoTensor (I := I) g K
     refine hK.continuous.congr (fun x => ?_)
-    have hmetric : metricTensorField (I := I) g x =
+    have hmetric : MetricCompatibility.Tensor.metricTensorField (I := I) g x =
         metricTensor0S (I := I) g x := by
       ext v
-      rw [metricTensorField_apply, metricTensor0S_apply]
+      rw [MetricCompatibility.Tensor.metricTensorField_apply, metricTensor0S_apply]
     change
       normSq0S (I := I) g x 2
-          (Ric x + Hess x - (1 / (2 * s)) • metricTensorField (I := I) g x) =
+          (Ric x + Hess x - (1 / (2 * s)) • MetricCompatibility.Tensor.metricTensorField (I := I) g x) =
         normSq0S (I := I) g x 2 (A x)
     rw [hmetric]
     simp only [A, Ric, Hess, metricRicci_apply]
@@ -193,8 +193,8 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
   have hcontprod : Continuous (fun x : M => ρ x * Sq x) := hρc.mul hSqc
   let : IsFiniteMeasureOnCompacts μ := by
     change IsFiniteMeasureOnCompacts
-      (riemannianVolumeMeasure (I := I) (M := M) g)
-    exact riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
+    exact Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
   have hint : Integrable (fun x : M => ρ x * Sq x) μ :=
     hcontprod.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   constructor
@@ -204,7 +204,7 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
       have hne : (-2 : Real) * s ≠ 0 := mul_ne_zero (by norm_num) hspos.ne'
       exact (mul_eq_zero.mp hzero).resolve_left hne
     let : μ.IsOpenPosMeasure :=
-      riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
     have hall :=
       DifferentialGeometry.Analysis.Integration.Measure.eq_zero_of_integral_mul_pos_weight_eq_zero
         (μ := μ) (ρ := ρ) (Sq := Sq) hρc hρpos hSqc hSq0 hint hI
@@ -222,7 +222,7 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
       intro x
       change normSq0S (I := I) g x 2 (A x) = 0
       refine (normSq0S_eq_zero_iff (I := I) g x 2 (A x)).mpr ?_
-      have hg : g = (reverseFamily (I := I) (M := M) (flowG (I := I) S) T).metric s :=
+      have hg : g = (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric s :=
         rfl
       have hsol' : metricRicciAt (I := I) (M := M) g x +
           hessianSec (I := I) (metricCov (I := I) (M := M) g)

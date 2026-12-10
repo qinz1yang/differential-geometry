@@ -9,7 +9,7 @@ noncomputable section
 open Set Topology Manifold
 open scoped ContDiff
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 namespace DifferentialGeometry.Topology.Ehresmann
 

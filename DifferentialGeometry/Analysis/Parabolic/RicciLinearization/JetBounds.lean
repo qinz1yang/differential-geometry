@@ -8,29 +8,27 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorFi
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open LieCorrectionZeroFiberOperators
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -47,9 +45,9 @@ theorem sum_iteratedCovGrad_norm_sq_two_smul
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j ((2 : ℝ) • W)‖ ^ 2) =
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j ((2 : ℝ) • W)‖ ^ 2) =
       4 * ∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j W‖ ^ 2 := by
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
@@ -66,34 +64,34 @@ private theorem jet_sum2
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W Z : SmoothCcTensor g r s) (A B : ℝ)
     (hW : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) ≤ A ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j W‖ ^ 2) ≤ A ^ 2)
     (hZ : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) ≤ B ^ 2) :
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j Z‖ ^ 2) ≤ B ^ 2) :
     (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2) ≤
       2 * (A ^ 2 + B ^ 2) := by
   have hterm : ∀ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2 ≤
-        2 * (‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2 ≤
+        2 * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j Z‖ ^ 2) := by
     intro j hj
     rw [iteratedCovGrad_add]
     have htri := norm_add_le
-      (iteratedCovGrad (I := I) g r s j W)
-      (iteratedCovGrad (I := I) g r s j Z)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j W)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j Z)
     have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
     nlinarith only [hsq, sq_nonneg
-      (‖iteratedCovGrad (I := I) g r s j W‖ -
-        ‖iteratedCovGrad (I := I) g r s j Z‖)]
+      (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j W‖ -
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j Z‖)]
   calc
     _ ≤ ∑ j ∈ Finset.range n,
-        2 * (‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) :=
+        2 * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j Z‖ ^ 2) :=
       Finset.sum_le_sum hterm
     _ = 2 * ((∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j W‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2)) := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j Z‖ ^ 2)) := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 2 * (A ^ 2 + B ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hW hZ) (by norm_num)
@@ -103,31 +101,31 @@ private theorem jet_add4
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B C D : SmoothCcTensor g r s) (a b c d : ℝ)
     (hA : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) ≤ a ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2) ≤ a ^ 2)
     (hB : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) ≤ b ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) ≤ b ^ 2)
     (hC : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j C‖ ^ 2) ≤ c ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ ^ 2) ≤ c ^ 2)
     (hD : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j D‖ ^ 2) ≤ d ^ 2) :
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ ^ 2) ≤ d ^ 2) :
     (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j
         ((-2 : ℝ) • A + ((B + C) + D))‖ ^ 2) ≤
       4 * (4 * a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) := by
   classical
   have hper : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g r s j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j
         ((-2 : ℝ) • A + ((B + C) + D))‖ ^ 2 ≤
-      4 * (4 * ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g r s j C‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g r s j D‖ ^ 2) := by
+      4 * (4 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2 +
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ ^ 2 +
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ ^ 2) := by
     intro j
-    let XA := iteratedCovGrad (I := I) g r s j A
-    let XB := iteratedCovGrad (I := I) g r s j B
-    let XC := iteratedCovGrad (I := I) g r s j C
-    let XD := iteratedCovGrad (I := I) g r s j D
-    have hgrad : iteratedCovGrad (I := I) g r s j
+    let XA := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A
+    let XB := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B
+    let XC := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C
+    let XD := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D
+    have hgrad : DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j
         ((-2 : ℝ) • A + ((B + C) + D)) =
         (-2 : ℝ) • XA + ((XB + XC) + XD) := by
       rw [iteratedCovGrad_add, iteratedCovGrad_smul,
@@ -159,22 +157,22 @@ private theorem jet_add4
       ring))
   calc
     (∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g r s j
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j
           ((-2 : ℝ) • A + ((B + C) + D))‖ ^ 2)
         ≤ ∑ j ∈ Finset.range n,
-          4 * (4 * ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g r s j C‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g r s j D‖ ^ 2) :=
+          4 * (4 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2 +
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ ^ 2 +
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ ^ 2) :=
       Finset.sum_le_sum fun j _ => hper j
     _ = 4 * (4 * (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j C‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j D‖ ^ 2)) := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ ^ 2)) := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 4 * (4 * a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) := by
       gcongr
@@ -184,69 +182,69 @@ private theorem jet_add5
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B C D F : SmoothCcTensor g r s) (a b c d f : ℝ)
     (hA : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) ≤ a ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2) ≤ a ^ 2)
     (hB : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) ≤ b ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) ≤ b ^ 2)
     (hC : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j C‖ ^ 2) ≤ c ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ ^ 2) ≤ c ^ 2)
     (hD : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j D‖ ^ 2) ≤ d ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ ^ 2) ≤ d ^ 2)
     (hF : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j F‖ ^ 2) ≤ f ^ 2) :
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖ ^ 2) ≤ f ^ 2) :
     (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j
         (A + ((((B + C) + D) + F)))‖ ^ 2) ≤
       5 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + f ^ 2) := by
   classical
   have hper : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g r s j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j
         (A + ((((B + C) + D) + F)))‖ ^ 2 ≤
-      5 * (‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g r s j C‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g r s j D‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g r s j F‖ ^ 2) := by
+      5 * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2 +
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ ^ 2 +
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ ^ 2 +
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖ ^ 2) := by
     intro j
     rw [iteratedCovGrad_add, iteratedCovGrad_add, iteratedCovGrad_add,
       iteratedCovGrad_add]
-    let x : ℝ := ‖iteratedCovGrad (I := I) g r s j A‖
-    let y : ℝ := ‖iteratedCovGrad (I := I) g r s j B‖
-    let z : ℝ := ‖iteratedCovGrad (I := I) g r s j C‖
-    let w : ℝ := ‖iteratedCovGrad (I := I) g r s j D‖
-    let u : ℝ := ‖iteratedCovGrad (I := I) g r s j F‖
+    let x : ℝ := ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖
+    let y : ℝ := ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖
+    let z : ℝ := ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖
+    let w : ℝ := ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖
+    let u : ℝ := ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖
     have htri :
-        ‖iteratedCovGrad (I := I) g r s j A +
-          (((iteratedCovGrad (I := I) g r s j B +
-            iteratedCovGrad (I := I) g r s j C) +
-            iteratedCovGrad (I := I) g r s j D) +
-            iteratedCovGrad (I := I) g r s j F)‖ ≤ x + y + z + w + u := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A +
+          (((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B +
+            DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C) +
+            DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D) +
+            DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F)‖ ≤ x + y + z + w + u := by
       calc
-        _ ≤ ‖iteratedCovGrad (I := I) g r s j A‖ +
-            ‖((iteratedCovGrad (I := I) g r s j B +
-              iteratedCovGrad (I := I) g r s j C) +
-              iteratedCovGrad (I := I) g r s j D) +
-              iteratedCovGrad (I := I) g r s j F‖ := norm_add_le _ _
-        _ ≤ ‖iteratedCovGrad (I := I) g r s j A‖ +
-            (‖(iteratedCovGrad (I := I) g r s j B +
-              iteratedCovGrad (I := I) g r s j C) +
-              iteratedCovGrad (I := I) g r s j D‖ +
-              ‖iteratedCovGrad (I := I) g r s j F‖) :=
+        _ ≤ ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ +
+            ‖((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B +
+              DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C) +
+              DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D) +
+              DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖ := norm_add_le _ _
+        _ ≤ ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ +
+            (‖(DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B +
+              DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C) +
+              DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ +
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖) :=
             by
               gcongr
               exact norm_add_le _ _
-        _ ≤ ‖iteratedCovGrad (I := I) g r s j A‖ +
-            ((‖iteratedCovGrad (I := I) g r s j B +
-              iteratedCovGrad (I := I) g r s j C‖ +
-              ‖iteratedCovGrad (I := I) g r s j D‖) +
-              ‖iteratedCovGrad (I := I) g r s j F‖) :=
+        _ ≤ ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ +
+            ((‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B +
+              DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ +
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖) +
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖) :=
             by
               gcongr
               exact norm_add_le _ _
-        _ ≤ ‖iteratedCovGrad (I := I) g r s j A‖ +
-            (((‖iteratedCovGrad (I := I) g r s j B‖ +
-              ‖iteratedCovGrad (I := I) g r s j C‖) +
-              ‖iteratedCovGrad (I := I) g r s j D‖) +
-              ‖iteratedCovGrad (I := I) g r s j F‖) :=
+        _ ≤ ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ +
+            (((‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ +
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖) +
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖) +
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖) :=
             by
               gcongr
               exact norm_add_le _ _
@@ -256,22 +254,22 @@ private theorem jet_add5
       (by simp only [x, y, z, w, u]))
   calc
     _ ≤ ∑ j ∈ Finset.range n,
-        5 * (‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j C‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j D‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j F‖ ^ 2) :=
+        5 * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖ ^ 2) :=
       Finset.sum_le_sum fun j _ => hper j
     _ = 5 * ((∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j C‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j C‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j D‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j D‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j F‖ ^ 2)) := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j F‖ ^ 2)) := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 5 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + f ^ 2) := by
       gcongr
@@ -281,39 +279,39 @@ private theorem jet_add2
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B : SmoothCcTensor g r s) (a b : ℝ)
     (hA : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) ≤ a ^ 2)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2) ≤ a ^ 2)
     (hB : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) ≤ b ^ 2) :
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) ≤ b ^ 2) :
     (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j ((-2 : ℝ) • A + B)‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j ((-2 : ℝ) • A + B)‖ ^ 2) ≤
       2 * (4 * a ^ 2 + b ^ 2) := by
   classical
   have hper : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g r s j ((-2 : ℝ) • A + B)‖ ^ 2 ≤
-        2 * (4 * ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j ((-2 : ℝ) • A + B)‖ ^ 2 ≤
+        2 * (4 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
     intro j
     rw [iteratedCovGrad_add, iteratedCovGrad_smul]
-    have htri := norm_add_le ((-2 : ℝ) • iteratedCovGrad (I := I) g r s j A)
-      (iteratedCovGrad (I := I) g r s j B)
-    have htri' : ‖(-2 : ℝ) • iteratedCovGrad (I := I) g r s j A +
-        iteratedCovGrad (I := I) g r s j B‖ ≤
-        2 * ‖iteratedCovGrad (I := I) g r s j A‖ +
-          ‖iteratedCovGrad (I := I) g r s j B‖ := by
+    have htri := norm_add_le ((-2 : ℝ) • DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B)
+    have htri' : ‖(-2 : ℝ) • DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A +
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ≤
+        2 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ := by
       simpa [norm_smul, Real.norm_eq_abs] using htri
     have hsquare := pow_le_pow_left₀ (norm_nonneg _) htri' 2
     nlinarith [hsquare,
-      sq_nonneg (2 * ‖iteratedCovGrad (I := I) g r s j A‖ -
-        ‖iteratedCovGrad (I := I) g r s j B‖)]
+      sq_nonneg (2 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ -
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖)]
   calc
     _ ≤ ∑ j ∈ Finset.range n,
-        2 * (4 * ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) :=
+        2 * (4 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) :=
       Finset.sum_le_sum fun j _ => hper j
     _ = 2 * (4 * (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
         (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2)) := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2)) := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 2 * (4 * a ^ 2 + b ^ 2) := by gcongr
 
@@ -325,24 +323,24 @@ theorem ccOperatorFieldComp_covariantJet_bound_of_h1_h2
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
         0 ≤ A → 0 ≤ B →
         (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
         (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p c j
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c j
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
           (C * A * B) ^ 2 := by
   obtain ⟨C, hC, happ⟩ := exists_sobolev_norm_comp_le_of_h1_h2 (I := I) (M := M) hDim g p r c
   refine ⟨C, hC, ?_⟩
   intro Φ W A B hA hB hΦ hW
   have hnorm := happ Φ W A B hA hB hΦ hW
   have hsquare := pow_le_pow_left₀
-    (norm_nonneg (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
-      SmoothCcTensorH1 g p c)) hnorm 2
+    (norm_nonneg (⟨DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+      Tensor.Variational.SmoothCcTensorH1 g p c)) hnorm 2
   rw [h1_norm_sq_jet (I := I) (M := M) g p c
-    (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
+    (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-    iteratedCovGrad_zero, iteratedCovGrad_succ]
+    DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ]
   simpa only [Nat.add_zero] using hsquare
 
 omit [BoundarylessManifold I M] in
@@ -353,57 +351,57 @@ theorem ccOperatorFieldComp_covariantJet_bound_of_h2_h1
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
         0 ≤ A → 0 ≤ B →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
         (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
         (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p c j
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c j
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
           (C * A * B) ^ 2 := by
   obtain ⟨C, hC, happ⟩ := exists_sobolev_norm_comp_le_of_h2_h1 (I := I) (M := M) hDim g p r c
   refine ⟨C, hC, ?_⟩
   intro Φ W A B hA hB hΦ hW
   have hnorm := happ Φ W A B hA hB hΦ hW
   have hsquare := pow_le_pow_left₀
-    (norm_nonneg (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
-      SmoothCcTensorH1 g p c)) hnorm 2
+    (norm_nonneg (⟨DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+      Tensor.Variational.SmoothCcTensorH1 g p c)) hnorm 2
   rw [h1_norm_sq_jet (I := I) (M := M) g p c
-    (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
+    (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-    iteratedCovGrad_zero, iteratedCovGrad_succ]
+    DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ]
   simpa only [Nat.add_zero] using hsquare
 
 theorem convex_h3_jet (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2) (R : ℝ), 0 ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ ≤ R →
         ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
           (∑ j ∈ Finset.range 4,
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
               (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2) ≤
             (C * R) ^ 2 := by
   classical
-  obtain ⟨C, hC, hjet⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ 2 3
+  obtain ⟨C, hC, hjet⟩ := TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ 2 3
   refine ⟨C, hC, ?_⟩
   intro T T' R hR hT hT' s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
   have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
   have hpath :
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ)
           (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
     rw [show convexPerturbation (I := I) g₀ T T' s =
         (1 - s) • T' + s • T from rfl,
-      ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
+      TensorHilbert.CovariantJet.ccTensorToHs_add, TensorHilbert.CovariantJet.ccTensorToHs_smul, TensorHilbert.CovariantJet.ccTensorToHs_smul]
     calc
-      ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T' +
-          s • ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖
-          ≤ ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ +
-            ‖s • ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ :=
+      ‖(1 - s) • TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T' +
+          s • TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖
+          ≤ ‖(1 - s) • TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ +
+            ‖s • TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ :=
             norm_add_le _ _
-      _ = (1 - s) * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ +
-            s * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ := by
+      _ = (1 - s) * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ +
+            s * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ := by
           rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
             abs_of_nonneg h1ms, abs_of_nonneg hs0]
       _ ≤ (1 - s) * R + s * R :=
@@ -411,17 +409,17 @@ theorem convex_h3_jet (g₀ : SmoothRiemannianMetric I M) :
           (mul_le_mul_of_nonneg_left hT hs0)
       _ = R := by ring
   have hsum : (∑ j ∈ Finset.range 4,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
         (convexPerturbation (I := I) g₀ T T' s)‖) ≤ C * R := by
     exact (hjet (convexPerturbation (I := I) g₀ T T' s)).trans
       (mul_le_mul_of_nonneg_left hpath hC)
   exact (Finset.sum_sq_le_sq_sum_of_nonneg
     (fun j _ => norm_nonneg
-      (iteratedCovGrad (I := I) g₀ 0 2 j
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
         (convexPerturbation (I := I) g₀ T T' s)))).trans
     (pow_le_pow_left₀
       (Finset.sum_nonneg fun j _ => norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
           (convexPerturbation (I := I) g₀ T T' s)))
       hsum 2)
 
@@ -431,7 +429,7 @@ def lowJetGrid (g : SmoothRiemannianMetric I M)
     ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
       ∏ m : Fin n,
         riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
 
 omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
@@ -448,11 +446,11 @@ theorem grid_h1_le
     (Φ : SmoothCcTensor g r s)
     (hΦ : ∀ (i : ℕ), i < 2 → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-          ((iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
         C i * ∑ k ∈ Finset.range (i + 3),
           lowJetGrid (I := I) (M := M) g P k x) :
     (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
       ∑ i ∈ Finset.range 2,
         C i * ∑ k ∈ Finset.range (i + 3), K k := by
   classical
@@ -471,9 +469,9 @@ theorem grid_h1_le
         lowJetGrid (I := I) (M := M) g P k x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     hsumInt.const_mul (C i)
-  have hnorm := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hnorm := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g r (s + i)
-    (iteratedCovGrad (I := I) g r s i Φ)
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ)
     (fun x => C i * ∑ k ∈ Finset.range (i + 3),
       lowJetGrid (I := I) (M := M) g P k x)
     hscaled (hΦ i hi2)
@@ -495,14 +493,14 @@ theorem h1_of_grid
       ∀ (P : SmoothCcTensor g 0 2) (Φ : SmoothCcTensor g r s)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∀ (i : ℕ), i < 2 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-              ((iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
             C i * ∑ k ∈ Finset.range (i + 3),
               lowJetGrid (I := I) (M := M) g P k x) →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ (B A) ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ (B A) ^ 2 := by
   classical
   obtain ⟨K, hK, hgrid⟩ := h3_grid_int (I := I) (M := M) hDim g
   let Q : ℝ → ℝ := fun A => ∑ i ∈ Finset.range 2,
@@ -525,7 +523,7 @@ theorem h1_of_grid
           ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
             ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
       rfl
     rw [hlow]
     exact hgrid P A hA hP k hk
@@ -551,11 +549,11 @@ theorem grid_h2_low
     (Φ : SmoothCcTensor g r s)
     (hΦ : ∀ (i : ℕ), i < 3 → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-          ((iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
         C i * ∑ k ∈ Finset.range (i + 1),
           lowJetGrid (I := I) (M := M) g P k x) :
     (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
       ∑ i ∈ Finset.range 3,
         C i * ∑ k ∈ Finset.range (i + 1), K k := by
   classical
@@ -574,9 +572,9 @@ theorem grid_h2_low
         lowJetGrid (I := I) (M := M) g P k x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     hsumInt.const_mul (C i)
-  have hnorm := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hnorm := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g r (s + i)
-    (iteratedCovGrad (I := I) g r s i Φ)
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ)
     (fun x => C i * ∑ k ∈ Finset.range (i + 1),
       lowJetGrid (I := I) (M := M) g P k x)
     hscaled (hΦ i hi3)
@@ -598,14 +596,14 @@ theorem h2_of_grid_low
       ∀ (P : SmoothCcTensor g 0 2) (Φ : SmoothCcTensor g r s)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∀ (i : ℕ), i < 3 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-              ((iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
             C i * ∑ k ∈ Finset.range (i + 1),
               lowJetGrid (I := I) (M := M) g P k x) →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ (B A) ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ (B A) ^ 2 := by
   classical
   obtain ⟨K, hK, hgrid⟩ := h2_grid_int (I := I) (M := M) hDim g
   let Q : ℝ → ℝ := fun A => ∑ i ∈ Finset.range 3,
@@ -628,7 +626,7 @@ theorem h2_of_grid_low
           ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
             ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
       rfl
     rw [hlow]
     exact hgrid P A hA hP k hk
@@ -654,11 +652,11 @@ theorem grid_h2_le
     (Φ : SmoothCcTensor g r s)
     (hΦ : ∀ (i : ℕ), i < 3 → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-          ((iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
         C i * ∑ k ∈ Finset.range (i + 2),
           lowJetGrid (I := I) (M := M) g P k x) :
     (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
       ∑ i ∈ Finset.range 3,
         C i * ∑ k ∈ Finset.range (i + 2), K k := by
   classical
@@ -677,9 +675,9 @@ theorem grid_h2_le
         lowJetGrid (I := I) (M := M) g P k x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     hsumInt.const_mul (C i)
-  have hnorm := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hnorm := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g r (s + i)
-    (iteratedCovGrad (I := I) g r s i Φ)
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ)
     (fun x => C i * ∑ k ∈ Finset.range (i + 2),
       lowJetGrid (I := I) (M := M) g P k x)
     hscaled (hΦ i hi3)
@@ -701,14 +699,14 @@ theorem h2_of_grid
       ∀ (P : SmoothCcTensor g 0 2) (Φ : SmoothCcTensor g r s)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∀ (i : ℕ), i < 3 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-              ((iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
             C i * ∑ k ∈ Finset.range (i + 2),
               lowJetGrid (I := I) (M := M) g P k x) →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ (B A) ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ (B A) ^ 2 := by
   classical
   obtain ⟨K, hK, hgrid⟩ := h3_grid_int (I := I) (M := M) hDim g
   let Q : ℝ → ℝ := fun A => ∑ i ∈ Finset.range 3,
@@ -731,7 +729,7 @@ theorem h2_of_grid
           ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
             ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
       rfl
     rw [hlow]
     exact hgrid P A hA hP k hk
@@ -753,15 +751,15 @@ theorem h2_grid_tame
       ∀ (P : SmoothCcTensor g 0 2) (Φ : SmoothCcTensor g r s)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
-        ‖iteratedCovGrad (I := I) g 0 2 3 P‖ ≤ A →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 3 P‖ ≤ A →
         (∀ (i : ℕ), i < 3 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-              ((iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
             C i * ∑ k ∈ Finset.range (i + 2),
               lowJetGrid (I := I) (M := M) g P k x) →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
           (B0 R + B1 R * A) ^ 2 := by
   classical
   obtain ⟨K0, hK0, hgrid0⟩ := h2_grid_int (I := I) (M := M) hDim g
@@ -820,7 +818,7 @@ theorem h2_grid_tame
           ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
             ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
       rfl
     rw [hlow]
     by_cases hk3 : k = 3
@@ -874,31 +872,31 @@ omit [I.Boundaryless] in
 theorem slotIter_l2
     (g : SmoothRiemannianMetric I M) (r s w i : ℕ)
     (Φ : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g (r + w) (s + w) i
-        (slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2 ≤
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) i
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) ^ w *
-        ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
   let F : M → ℝ := fun x => (Module.finrank ℝ E : ℝ) ^ w *
     riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-      ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x)
   have hF : MeasureTheory.Integrable F
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
     dsimp only [F]
-    exact (integrable_riemannianFiberNormSq_toSection
+    exact (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad (I := I) g r s i Φ)).const_mul _
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ)).const_mul _
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g (r + w) ((s + w) + i)
-    (iteratedCovGrad (I := I) g (r + w) (s + w) i
-      (slotExtendIter (I := I) (M := M) g r s w Φ))
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) i
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ))
     F hF (fun x => lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_slotExtendIter_le (I := I) (M := M) g r s w Φ i x)
   have hint : (∫ x,
       riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-        ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
     rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g r (s + i)]
   dsimp only [F] at hsq
   rw [MeasureTheory.integral_const_mul, hint] at hsq
@@ -909,14 +907,14 @@ theorem slotIter_h2
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) :
     (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g (r + w) (s + w) i
-        (slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) i
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2) ≤
       (Module.finrank ℝ E : ℝ) ^ w *
         ∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
   calc
     _ ≤ ∑ i ∈ Finset.range 3, (Module.finrank ℝ E : ℝ) ^ w *
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
       Finset.sum_le_sum fun i _ => slotIter_l2 (I := I) (M := M) g r s w i Φ
     _ = _ := by rw [Finset.mul_sum]
 
@@ -925,14 +923,14 @@ theorem slotIter_h1
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) :
     (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g (r + w) (s + w) i
-        (slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) i
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2) ≤
       (Module.finrank ℝ E : ℝ) ^ w *
         ∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
   calc
     _ ≤ ∑ i ∈ Finset.range 2, (Module.finrank ℝ E : ℝ) ^ w *
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
       Finset.sum_le_sum fun i _ => slotIter_l2 (I := I) (M := M) g r s w i Φ
     _ = _ := by rw [Finset.mul_sum]
 
@@ -941,17 +939,17 @@ theorem slotIter_h2b
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) (A : ℝ)
     (hΦ : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ A ^ 2) :
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ A ^ 2) :
     (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g (r + w) (s + w) i
-        (slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) i
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2) ≤
       (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w) * A) ^ 2 := by
   have hf : 0 ≤ (Module.finrank ℝ E : ℝ) ^ w :=
     pow_nonneg (Nat.cast_nonneg _) _
   calc
     _ ≤ (Module.finrank ℝ E : ℝ) ^ w *
         ∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
       slotIter_h2 (I := I) (M := M) g r s w Φ
     _ ≤ (Module.finrank ℝ E : ℝ) ^ w * A ^ 2 :=
       mul_le_mul_of_nonneg_left hΦ hf
@@ -963,17 +961,17 @@ theorem slotIter_h1b
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) (A : ℝ)
     (hΦ : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ A ^ 2) :
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤ A ^ 2) :
     (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g (r + w) (s + w) i
-        (slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) i
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ)‖ ^ 2) ≤
       (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w) * A) ^ 2 := by
   have hf : 0 ≤ (Module.finrank ℝ E : ℝ) ^ w :=
     pow_nonneg (Nat.cast_nonneg _) _
   calc
     _ ≤ (Module.finrank ℝ E : ℝ) ^ w *
         ∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
       slotIter_h1 (I := I) (M := M) g r s w Φ
     _ ≤ (Module.finrank ℝ E : ℝ) ^ w * A ^ 2 :=
       mul_le_mul_of_nonneg_left hΦ hf
@@ -990,13 +988,13 @@ theorem trace_h2
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (σ : Equiv.Perm (Fin (p + 2))) (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ (p + 2) p i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ (p + 2) p i
             (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ p σ)‖ ^ 2) ≤ (B A) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ :=
@@ -1020,13 +1018,13 @@ theorem trace2_h2
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (σ : Equiv.Perm (Fin 4)) (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 i
             (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σ)‖ ^ 2) ≤ (B A) ^ 2 := by
   simpa only [Nat.reduceAdd] using trace_h2 (I := I) (M := M) 2 hDim g₀ hδ₀
 
@@ -1040,13 +1038,13 @@ theorem connLow_h2
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ ^ 2) ≤ (B A) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ :=
@@ -1073,15 +1071,15 @@ theorem connLow_tame
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ ^ 2) ≤
           (B0 R + B1 R * A) ^ 2 := by
   classical
@@ -1092,13 +1090,13 @@ theorem connLow_tame
     (r := 0) (s := 3) hDim g₀ C hC
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 hP3
-  have hsingle : ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ^ 2 ≤ A ^ 2 := by
+  have hsingle : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ^ 2 ≤ A ^ 2 := by
     have hmem : 3 ∈ Finset.range 4 := by norm_num
     exact (Finset.single_le_sum
-      (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)
+      (f := fun j : ℕ => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)
       (fun j _ => sq_nonneg _) hmem).trans hP3
-  have htop : ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ≤ A := by
-    nlinarith [norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 3 P)]
+  have htop : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ≤ A := by
+    nlinarith [norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 3 P)]
   refine hB P (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) R A hR hA hP2 htop ?_
   intro i hi x
   rw [metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ i x]
@@ -1113,38 +1111,38 @@ theorem kappaSelf_h1
         ccTensorBilinSymm (I := I) g₀ P y v w)
     (R : ℝ)
     (hP : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2) :
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2) :
     (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
-        (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤ (4 * R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+        (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤ (4 * R) ^ 2 := by
   classical
   rw [lieCorrectionZeroKappa_self_eq_koszulCovecCc (I := I) (M := M) g₀ g₁ P htie]
   have hterm : ∀ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
-        (domDomCongrSection (I := I) g₀ (finRotate 3).symm
-          (koszulCovecCc (I := I) g₀ P))‖ ^ 2 ≤
-        10 * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (finRotate 3).symm
+          (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g₀ P))‖ ^ 2 ≤
+        10 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P‖ ^ 2 := by
     intro i hi
     have hperm :
-        ‖iteratedCovGrad (I := I) g₀ 0 3 i
-          (domDomCongrSection (I := I) g₀ (finRotate 3).symm
-            (koszulCovecCc (I := I) g₀ P))‖ ^ 2 =
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (koszulCovecCc (I := I) g₀ P)‖ ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (finRotate 3).symm
+            (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g₀ P))‖ ^ 2 =
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g₀ P)‖ ^ 2 := by
       rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
       exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x =>
-        riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+        Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
           (I := I) (M := M) g₀ (finRotate 3).symm
-          (koszulCovecCc (I := I) g₀ P) i x)
+          (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g₀ P) i x)
     rw [hperm]
     exact koszul_l2_succ (I := I) (M := M) g₀ P i
   have hsum := Finset.sum_le_sum hterm
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at hsum hP ⊢
-  nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 0 P‖,
-    sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 1 P‖,
-    sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 2 P‖]
+  nlinarith [sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 P‖,
+    sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P‖,
+    sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P‖]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem kappaSelf_h2
@@ -1154,39 +1152,39 @@ theorem kappaSelf_h2
         ccTensorBilinSymm (I := I) g₀ P y v w)
     (A : ℝ)
     (hP : (∑ j ∈ Finset.range 4,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2) :
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2) :
     (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
-        (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤ (4 * A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+        (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤ (4 * A) ^ 2 := by
   classical
   rw [lieCorrectionZeroKappa_self_eq_koszulCovecCc (I := I) (M := M) g₀ g₁ P htie]
   have hterm : ∀ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
-        (domDomCongrSection (I := I) g₀ (finRotate 3).symm
-          (koszulCovecCc (I := I) g₀ P))‖ ^ 2 ≤
-        10 * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (finRotate 3).symm
+          (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g₀ P))‖ ^ 2 ≤
+        10 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P‖ ^ 2 := by
     intro i hi
     have hperm :
-        ‖iteratedCovGrad (I := I) g₀ 0 3 i
-          (domDomCongrSection (I := I) g₀ (finRotate 3).symm
-            (koszulCovecCc (I := I) g₀ P))‖ ^ 2 =
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (koszulCovecCc (I := I) g₀ P)‖ ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀ (finRotate 3).symm
+            (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g₀ P))‖ ^ 2 =
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g₀ P)‖ ^ 2 := by
       rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
       exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x =>
-        riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+        Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
           (I := I) (M := M) g₀ (finRotate 3).symm
-          (koszulCovecCc (I := I) g₀ P) i x)
+          (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g₀ P) i x)
     rw [hperm]
     exact koszul_l2_succ (I := I) (M := M) g₀ P i
   have hsum := Finset.sum_le_sum hterm
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at hsum hP ⊢
-  nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 0 P‖,
-    sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 1 P‖,
-    sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 2 P‖,
-    sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖]
+  nlinarith [sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 P‖,
+    sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P‖,
+    sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 P‖,
+    sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 3 P‖]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem symm_grad3_sub
@@ -1195,15 +1193,15 @@ theorem symm_grad3_sub
       ccTensor02SymmCovGrad3 (I := I) (M := M) g T -
         ccTensor02SymmCovGrad3 (I := I) (M := M) g U := by
   rw [ccTensor02SymmCovGrad3_def, ccTensor02SymmCovGrad3_def, ccTensor02SymmCovGrad3_def,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_sub,
+    DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_sub,
     DifferentialGeometry.Analysis.Spectral.covGrad_sub]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem koszul_covec_sub
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
-    koszulCovecCc (I := I) g (T - U) =
-      koszulCovecCc (I := I) g T - koszulCovecCc (I := I) g U := by
-  unfold koszulCovecCc
+    DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g (T - U) =
+      DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g T - DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g U := by
+  unfold DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc
   rw [symm_grad3_sub g T U]
   rw [domDomCongrSection_sub, domDomCongrSection_sub,
     domDomCongrSection_sub]
@@ -1220,49 +1218,49 @@ theorem kappa_self_pair_h2
       gU.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g U x u v) :
     (∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 0 3 i
-          (lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-            lieCorrectionZeroKappa (I := I) (M := M) g gU g)‖ ^ 2) ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 3 i
+          (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+            TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g)‖ ^ 2) ≤
       10 * (∑ j ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g 0 2 j (T - U)‖ ^ 2) := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j (T - U)‖ ^ 2) := by
   have hsub :
-      lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-          lieCorrectionZeroKappa (I := I) (M := M) g gU g =
-        domDomCongrSection (I := I) g (finRotate 3).symm
-          (koszulCovecCc (I := I) g (T - U)) := by
+      TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gT g -
+          TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g gU g =
+        Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3).symm
+          (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g (T - U)) := by
     rw [lieCorrectionZeroKappa_self_eq_koszulCovecCc (I := I) (M := M) g gT T hTtie,
       lieCorrectionZeroKappa_self_eq_koszulCovecCc (I := I) (M := M) g gU U hUtie,
       ← domDomCongrSection_sub, ← koszul_covec_sub g T U]
   rw [hsub]
   have hterm : ∀ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g 0 3 i
-        (domDomCongrSection (I := I) g (finRotate 3).symm
-          (koszulCovecCc (I := I) g (T - U)))‖ ^ 2 ≤
-        10 * ‖iteratedCovGrad (I := I) g 0 2 (i + 1) (T - U)‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 3 i
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3).symm
+          (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g (T - U)))‖ ^ 2 ≤
+        10 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (i + 1) (T - U)‖ ^ 2 := by
     intro i _hi
     have hperm :
-        ‖iteratedCovGrad (I := I) g 0 3 i
-          (domDomCongrSection (I := I) g (finRotate 3).symm
-            (koszulCovecCc (I := I) g (T - U)))‖ ^ 2 =
-          ‖iteratedCovGrad (I := I) g 0 3 i
-            (koszulCovecCc (I := I) g (T - U))‖ ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 3 i
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3).symm
+            (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g (T - U)))‖ ^ 2 =
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 3 i
+            (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g (T - U))‖ ^ 2 := by
       rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
       exact MeasureTheory.integral_congr_ae
         (Filter.Eventually.of_forall fun x =>
-          riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+          Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
             (I := I) (M := M) g (finRotate 3).symm
-            (koszulCovecCc (I := I) g (T - U)) i x)
+            (DifferentialGeometry.Geometry.Operator.Tensor.koszulCovecCc (I := I) g (T - U)) i x)
     rw [hperm]
     exact koszul_l2_succ (I := I) (M := M) g (T - U) i
   have hsum := Finset.sum_le_sum hterm
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
     Nat.reduceAdd] at hsum ⊢
-  nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 0 (T - U)‖,
-    sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 1 (T - U)‖,
-    sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 2 (T - U)‖,
-    sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 3 (T - U)‖]
+  nlinarith [sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 0 (T - U)‖,
+    sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 (T - U)‖,
+    sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 (T - U)‖,
+    sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 3 (T - U)‖]
 
 theorem pbLow_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -1271,15 +1269,15 @@ theorem pbLow_h2
       (∀ A : ℝ, 0 ≤ A → 0 ≤ B A) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
             (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2) ≤ (B A) ^ 2 := by
   classical
   obtain ⟨C, hC, hprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 1 1 2
   let SF : ℝ := ∑ j ∈ Finset.range 3,
-    ‖iteratedCovGrad (I := I) g₀ 1 2 j
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j
       (lieCorrectionZeroFixCd (I := I) (M := M) g₀ gB)‖ ^ 2
   have hSF : 0 ≤ SF := Finset.sum_nonneg fun j _ => sq_nonneg _
   let AF : ℝ := Real.sqrt SF
@@ -1290,41 +1288,41 @@ theorem pbLow_h2
   refine ⟨B, fun A hA => mul_nonneg (mul_nonneg hC hAF) hA, ?_⟩
   intro P A hA hP
   let W : SmoothCcTensor g₀ 1 1 :=
-    cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-      (ccTensor02Symm (I := I) (M := M) g₀ P)
+    DifferentialGeometry.Geometry.Operator.Tensor.cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)
   have hWterm : ∀ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2 ≤
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
     intro j hj
     have hraise :
-        ‖iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2 =
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j
-            (ccTensor02Symm (I := I) (M := M) g₀ P)‖ ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2 =
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)‖ ^ 2 := by
       rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
       exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => by
         simpa only [W] using
           (riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq
             (I := I) (M := M) g₀ 0
-            (ccTensor02Symm (I := I) (M := M) g₀ P) j x))
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P) j x))
     rw [hraise]
     have hs := Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le
       (I := I) (M := M) g₀ P j
-    nlinarith [norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j
-      (ccTensor02Symm (I := I) (M := M) g₀ P)),
-      norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j P)]
+    nlinarith [norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)),
+      norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P)]
   have hW : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2) ≤ A ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2) ≤ A ^ 2 := by
     exact (Finset.sum_le_sum hWterm).trans hP
   have hout := hprod (lieCorrectionZeroFixCd (I := I) (M := M) g₀ gB) W AF A
     hAF hA (by simpa only [SF] using hAFsq.le) hW
   have heq : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
         (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2) =
       ∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g₀ 1 2 i
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 i
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
             (lieCorrectionZeroFixCd (I := I) (M := M) g₀ gB) W)‖ ^ 2 := by
     apply Finset.sum_congr rfl
     intro i hi
@@ -1340,16 +1338,16 @@ theorem pbLow_h2_mul
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
             (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2) ≤
           (C * A) ^ 2 := by
   classical
   obtain ⟨Ca, hCa, hprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 1 1 2
   let SF : ℝ := ∑ j ∈ Finset.range 3,
-    ‖iteratedCovGrad (I := I) g₀ 1 2 j
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j
       (lieCorrectionZeroFixCd (I := I) (M := M) g₀ gB)‖ ^ 2
   have hSF : 0 ≤ SF := Finset.sum_nonneg fun _ _ => sq_nonneg _
   let AF : ℝ := Real.sqrt SF
@@ -1360,41 +1358,41 @@ theorem pbLow_h2_mul
   refine ⟨C, mul_nonneg hCa hAF, ?_⟩
   intro P A hA hP
   let W : SmoothCcTensor g₀ 1 1 :=
-    cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-      (ccTensor02Symm (I := I) (M := M) g₀ P)
+    DifferentialGeometry.Geometry.Operator.Tensor.cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)
   have hWterm : ∀ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2 ≤
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
     intro j _hj
     have hraise :
-        ‖iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2 =
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j
-            (ccTensor02Symm (I := I) (M := M) g₀ P)‖ ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2 =
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)‖ ^ 2 := by
       rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
       exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => by
         simpa only [W] using
           (riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq
             (I := I) (M := M) g₀ 0
-            (ccTensor02Symm (I := I) (M := M) g₀ P) j x))
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P) j x))
     rw [hraise]
     have hs := Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le
       (I := I) (M := M) g₀ P j
-    nlinarith [norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j
-      (ccTensor02Symm (I := I) (M := M) g₀ P)),
-      norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j P)]
+    nlinarith [norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)),
+      norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P)]
   have hW : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2) ≤ A ^ 2 :=
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 1 j W‖ ^ 2) ≤ A ^ 2 :=
     (Finset.sum_le_sum hWterm).trans hP
   have hout := hprod (lieCorrectionZeroFixCd (I := I) (M := M) g₀ gB) W AF A
     hAF hA (by simpa only [SF] using hAFsq.le) hW
   have heq : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
         (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2) =
       ∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g₀ 1 2 i
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 i
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
             (lieCorrectionZeroFixCd (I := I) (M := M) g₀ gB) W)‖ ^ 2 := by
     apply Finset.sum_congr rfl
     intro i _hi
@@ -1415,14 +1413,14 @@ theorem kappaBackground_h1
             ccTensorBilinSymm (I := I) g₀ P y v w)
         (R : ℝ), 0 ≤ R →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤ (B R) ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤ (B R) ^ 2 := by
   classical
   obtain ⟨BP, hBP_nn, hBP⟩ := pbLow_h2 (I := I) (M := M) hDim g₀ gB
   let SF : ℝ := ∑ i ∈ Finset.range 2,
-    ‖iteratedCovGrad (I := I) g₀ 0 3 i
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)‖ ^ 2
   have hSF : 0 ≤ SF := Finset.sum_nonneg fun i _ => sq_nonneg _
   let Q : ℝ → ℝ := fun R => 3 * (16 * R ^ 2 + SF + (BP R) ^ 2)
@@ -1437,29 +1435,29 @@ theorem kappaBackground_h1
   have hself := kappaSelf_h1 (I := I) (M := M) g₀ g₁ P htie R hP
   have hpb3 := hBP P R hR hP
   have hpb : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
         (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2) ≤ (BP R) ^ 2 := by
     exact (Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.range_subset_range.mpr (by omega))
       (fun i _ _ => sq_nonneg _)).trans hpb3
   have hterm : ∀ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
-        (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2 ≤
-        3 * (‖iteratedCovGrad (I := I) g₀ 0 3 i
-              (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+        (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2 ≤
+        3 * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+              (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
               (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
               (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2) := by
     intro i hi
     rw [lieCorrectionZeroKappa_eq_self_sub_connectionDifferenceLowered_add_pbLow
       (I := I) (M := M) g₀ g₁ gB P htie,
       iteratedCovGrad_add, iteratedCovGrad_sub]
-    let X := iteratedCovGrad (I := I) g₀ 0 3 i
-      (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)
-    let Y := iteratedCovGrad (I := I) g₀ 0 3 i
+    let X := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+      (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)
+    let Y := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)
-    let Z := iteratedCovGrad (I := I) g₀ 0 3 i
+    let Z := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)
     have htri : ‖X - Y + Z‖ ≤ ‖X‖ + ‖Y‖ + ‖Z‖ :=
       (norm_add_le (X - Y) Z).trans (add_le_add (norm_sub_le X Y) le_rfl)
@@ -1469,25 +1467,25 @@ theorem kappaBackground_h1
   have hsum := Finset.sum_le_sum hterm
   have hfactor :
       (∑ i ∈ Finset.range 2,
-        3 * (‖iteratedCovGrad (I := I) g₀ 0 3 i
-              (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+        3 * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+              (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
               (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
               (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2)) =
         3 * ((∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) + SF +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) + SF +
           (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
             (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2)) := by
     simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum, SF]
   rw [hfactor] at hsum
   have hagg : 3 * ((∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) + SF +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) + SF +
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
             (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2)) ≤ Q R := by
     dsimp only [Q]
     refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
@@ -1507,16 +1505,16 @@ theorem kappaBackground_tame
             ccTensorBilinSymm (I := I) g₀ P y v w)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤ (B R A) ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤ (B R A) ^ 2 := by
   classical
   obtain ⟨BP, hBP_nn, hBP⟩ := pbLow_h2 (I := I) (M := M) hDim g₀ gB
   let SF : ℝ := ∑ i ∈ Finset.range 3,
-    ‖iteratedCovGrad (I := I) g₀ 0 3 i
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)‖ ^ 2
   have hSF : 0 ≤ SF := Finset.sum_nonneg fun i _ => sq_nonneg _
   let Q : ℝ → ℝ → ℝ := fun R A => 3 * (16 * A ^ 2 + SF + (BP R) ^ 2)
@@ -1531,23 +1529,23 @@ theorem kappaBackground_tame
   have hself := kappaSelf_h2 (I := I) (M := M) g₀ g₁ P htie A hP3
   have hpb := hBP P R hR hP2
   have hterm : ∀ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i
-        (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2 ≤
-        3 * (‖iteratedCovGrad (I := I) g₀ 0 3 i
-              (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+        (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2 ≤
+        3 * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+              (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
               (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
               (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2) := by
     intro i hi
     rw [lieCorrectionZeroKappa_eq_self_sub_connectionDifferenceLowered_add_pbLow
       (I := I) (M := M) g₀ g₁ gB P htie,
       iteratedCovGrad_add, iteratedCovGrad_sub]
-    let X := iteratedCovGrad (I := I) g₀ 0 3 i
-      (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)
-    let Y := iteratedCovGrad (I := I) g₀ 0 3 i
+    let X := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+      (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)
+    let Y := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)
-    let Z := iteratedCovGrad (I := I) g₀ 0 3 i
+    let Z := DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)
     have htri : ‖X - Y + Z‖ ≤ ‖X‖ + ‖Y‖ + ‖Z‖ :=
       (norm_add_le (X - Y) Z).trans (add_le_add (norm_sub_le X Y) le_rfl)
@@ -1557,25 +1555,25 @@ theorem kappaBackground_tame
   have hsum := Finset.sum_le_sum hterm
   have hfactor :
       (∑ i ∈ Finset.range 3,
-        3 * (‖iteratedCovGrad (I := I) g₀ 0 3 i
-              (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+        3 * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+              (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
               (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
               (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2)) =
         3 * ((∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) + SF +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) + SF +
           (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
             (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2)) := by
     simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum, SF]
   rw [hfactor] at hsum
   have hagg : 3 * ((∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) + SF +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) + SF +
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
             (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2)) ≤ Q R A := by
     dsimp only [Q]
     refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
@@ -1595,16 +1593,16 @@ theorem kappaBackground_h2
             ccTensorBilinSymm (I := I) g₀ P y v w)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤ (B A) ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i
+            (TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤ (B A) ^ 2 := by
   obtain ⟨Bt, hBt_nn, hBt⟩ := kappaBackground_tame (I := I) (M := M) hDim g₀ gB
   let B : ℝ → ℝ := fun A => Bt A A
   refine ⟨B, fun A hA => hBt_nn A hA A hA, ?_⟩
   intro g₁ P htie A hA hP
   have hP2 : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 := by
     exact (Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.range_subset_range.mpr (by omega))
       (fun j _ _ => sq_nonneg _)).trans hP
@@ -1620,18 +1618,18 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_bound
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (linearizedRicciConnectionDifferenceOrder0CoeffField
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+            (ConnectionDifference.linearizedRicciConnectionDifferenceOrder0CoeffField
               (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ (B A) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenceOrder0Coeff_diagGrid_le
+    CovariantJetDecomposition.CorrectionFields.riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenceOrder0Coeff_diagGrid_le
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨K, hK, hgrid⟩ := h3_grid_int (I := I) (M := M) hDim g₀
   let Q : ℝ → ℝ := fun A => ∑ i ∈ Finset.range 2,
@@ -1654,13 +1652,13 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_bound
           ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
             ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
       rfl
     rw [hlow]
     exact hgrid P A hA hP k hk
   have hle := grid_h1_le (I := I) (M := M) g₀ P (K A) C
     hgr hC
-    (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁)
+    (ConnectionDifference.linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁)
     (fun i _ x => hpt g₁ P htie hδ_le hδ_nonneg hbound i x)
   change _ ≤ (B A) ^ 2
   rw [show (B A) ^ 2 = Q A by
@@ -1678,13 +1676,13 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2) ≤
           (B A) ^ 2 := by
   classical
@@ -1712,7 +1710,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
           ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
             ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
       rfl
     rw [hlow]
     exact hgrid P A hA hP k hk
@@ -1736,19 +1734,19 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
               deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤
           (B A) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ :=
-    palatiniEndoTermDiff_pointwise_gridWindow (I := I) (M := M) g₀ g_bg hδ₀
+    PalatiniDecomposition.palatiniEndoTermDiff_pointwise_gridWindow (I := I) (M := M) g₀ g_bg hδ₀
   obtain ⟨K, hK, hgrid⟩ := h3_grid_int (I := I) (M := M) hDim g₀
   let Q : ℝ → ℝ := fun A => ∑ i ∈ Finset.range 2,
     C i * ∑ k ∈ Finset.range (i + 3), K A k
@@ -1770,13 +1768,13 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
           ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
             ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
       rfl
     rw [hlow]
     exact hgrid P A hA hP k hk
   have hpt' : ∀ (i : ℕ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-          ((iteratedCovGrad (I := I) g₀ 2 2 i
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
               deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀)).toSection x) ≤
         C i * ∑ k ∈ Finset.range (i + 3),
@@ -1784,16 +1782,16 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
     intro i x
     let b : ℕ → ℝ := fun l' =>
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
-        ((iteratedCovGrad (I := I) g₀ 0 2 l' P).toSection x)
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 l' P).toSection x)
     have hb : ∀ l', 0 ≤ b l' := fun l' =>
       riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _
-    have hwin := Combinatorics.antidiagonalTupleGridWindow_mono b hb
+    have hwin := Sobolev.antidiagonalTupleGridWindow_mono b hb
       (show i + 2 ≤ i + 3 by omega)
     have hwin' :
-        Combinatorics.antidiagonalTupleGridWindow b (i + 2) ≤
+        Sobolev.antidiagonalTupleGridWindow b (i + 2) ≤
           ∑ k ∈ Finset.range (i + 3),
             lowJetGrid (I := I) (M := M) g₀ P k x := by
-      simpa only [b, Combinatorics.antidiagonalTupleGridWindow,
+      simpa only [b, Sobolev.antidiagonalTupleGridWindow,
         Combinatorics.compositionGrid, lowJetGrid] using hwin
     exact (hpt g₁ P htie hδ_le hδ_nonneg hbound i x).trans
       (mul_le_mul_of_nonneg_left hwin' (hC i))
@@ -1817,13 +1815,13 @@ theorem lieCorrectionZeroRiemann_h1_bound
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroRiemann (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ (B A) ^ 2 := by
   classical
   obtain ⟨Bt, hBt, htrace⟩ :=
@@ -1831,14 +1829,14 @@ theorem lieCorrectionZeroRiemann_h1_bound
   obtain ⟨Cp, hCp, happ⟩ :=
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g₀ 2 4 2
   let Fr : ℝ := ∑ j ∈ Finset.range 3,
-    ‖iteratedCovGrad (I := I) g₀ 2 4 j
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 4 j
       (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)‖ ^ 2
   let Br : ℝ := Real.sqrt Fr
   let B : ℝ → ℝ := fun A => Cp * Bt A * Br
   have hFr : 0 ≤ Fr := Finset.sum_nonneg fun j _ => sq_nonneg _
   have hBr : 0 ≤ Br := Real.sqrt_nonneg _
   have hRf : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 4 j
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 4 j
         (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)‖ ^ 2) ≤ Br ^ 2 := by
     rw [show Br ^ 2 = Fr by simp only [Br, Real.sq_sqrt hFr]]
   refine ⟨B, fun A hA => by
@@ -1846,31 +1844,31 @@ theorem lieCorrectionZeroRiemann_h1_bound
     exact mul_nonneg (mul_nonneg hCp (hBt A hA)) hBr, ?_⟩
   intro g₁ P htie δ hδ_le hδ_nonneg hbound A hA hP
   have hP3 : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 := by
     exact (Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.range_subset_range.mpr (by omega))
       (fun i _ _ => sq_nonneg _)).trans hP
   have hTr : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 i
+        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks)‖ ^ 2) ≤
       (Bt A) ^ 2 :=
     htrace g₁ P htie hδ_le hδ_nonneg hbound
-      Analysis.Spectral.ricciQuadraticPermutationSwapBlocks A hA hP3
+      TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks A hA hP3
   have hApp := happ
-    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
+    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks)
     (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
     (Bt A) Br (hBt A hA) hBr hTr hRf
   have hAppJet : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
+          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks)
           (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2) ≤
       (B A) ^ 2 := by
     calc
       _ ≤ ∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-              (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
+              (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks)
               (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2 :=
         Finset.sum_le_sum_of_subset_of_nonneg
           (Finset.range_subset_range.mpr (by omega))
@@ -1891,15 +1889,15 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ (B R A) ^ 2 := by
   classical
   obtain ⟨Bt1, hBt1, htr1⟩ := trace_h2 (I := I) (M := M) 1 hDim g₀ hδ₀
@@ -1942,66 +1940,66 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
   let T1i : SmoothCcTensor g₀ 3 1 :=
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 1 lieCorrectionZeroIVPerm
   let T2 : SmoothCcTensor g₀ 4 2 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
+    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation
   let K : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀
+    TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀
   let Vf : SmoothCcTensor g₀ 0 1 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 T1 K
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 T1 K
   let Vs : SmoothCcTensor g₀ 2 3 :=
-    slotExtendIter (I := I) (M := M) g₀ 0 1 2 Vf
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 1 2 Vf
   let Iv : SmoothCcTensor g₀ 2 1 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 1 T1i Vs
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 1 T1i Vs
   let Ks : SmoothCcTensor g₀ 1 4 :=
-    slotExtendIter (I := I) (M := M) g₀ 0 3 1 K
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 1 K
   let Inn : SmoothCcTensor g₀ 2 4 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4 Ks Iv
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4 Ks Iv
   let Out : SmoothCcTensor g₀ 2 2 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2 Inn
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2 Inn
   have hT1 : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 3 1 i T1‖ ^ 2) ≤ (Bt1 R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 3 1 i T1‖ ^ 2) ≤ (Bt1 R) ^ 2 := by
     simpa only [T1] using htr1 g₁ P htie hδ_le hδ_nonneg hbound
       (Equiv.refl _) R hR hP2
   have hT1i : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 3 1 i T1i‖ ^ 2) ≤ (Bt1 R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 3 1 i T1i‖ ^ 2) ≤ (Bt1 R) ^ 2 := by
     simpa only [T1i] using htr1 g₁ P htie hδ_le hδ_nonneg hbound
       lieCorrectionZeroIVPerm R hR hP2
   have hT2 : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i T2‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 i T2‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
     simpa only [T2] using htr2 g₁ P htie hδ_le hδ_nonneg hbound
-      Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation R hR hP2
+      Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation R hR hP2
   have hK2 : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ (4 * A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ (4 * A) ^ 2 := by
     simpa only [K] using kappaSelf_h2
       (I := I) (M := M) g₀ g₁ P htie A hP3
   have hK1 : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ (4 * R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ (4 * R) ^ 2 := by
     simpa only [K] using kappaSelf_h1
       (I := I) (M := M) g₀ g₁ P htie R hP2
   have hVf : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 1 i Vf‖ ^ 2) ≤ (Vb R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 1 i Vf‖ ^ 2) ≤ (Vb R A) ^ 2 := by
     simpa only [Vf, Vb] using hvprod T1 K (Bt1 R) (4 * A)
       (hBt1 R hR) (mul_nonneg (by norm_num) hA) hT1 hK2
   have hVs : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 3 i Vs‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 3 i Vs‖ ^ 2) ≤
         (sf 2 * Vb R A) ^ 2 := by
     simpa only [Vs, sf] using slotIter_h2b
       (I := I) (M := M) g₀ 0 1 2 Vf (Vb R A) hVf
   have hIv : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 1 i Iv‖ ^ 2) ≤ (Ib R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 1 i Iv‖ ^ 2) ≤ (Ib R A) ^ 2 := by
     simpa only [Iv, Ib] using hiprod T1i Vs (Bt1 R) (sf 2 * Vb R A)
       (hBt1 R hR) (mul_nonneg (hsf 2) (hVb R hR A hA)) hT1i hVs
   have hKs : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 1 4 i Ks‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 1 4 i Ks‖ ^ 2) ≤
         (sf 1 * (4 * R)) ^ 2 := by
     simpa only [Ks, sf] using slotIter_h1b
       (I := I) (M := M) g₀ 0 3 1 K (4 * R) hK1
   have hInn : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 4 i Inn‖ ^ 2) ≤ (Nb R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 4 i Inn‖ ^ 2) ≤ (Nb R A) ^ 2 := by
     simpa only [Inn, Nb] using hnprod Ks Iv (sf 1 * (4 * R)) (Ib R A)
       (mul_nonneg (hsf 1) (mul_nonneg (by norm_num) hR))
       (hIb R hR A hA) hKs hIv
   have hOut : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Out‖ ^ 2) ≤ (Ob R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i Out‖ ^ 2) ≤ (Ob R A) ^ 2 := by
     simpa only [Out, Ob] using hoprod T2 Inn (Bt2 R) (Nb R A)
       (hBt2 R hR) (hNb R hR A hA) hT2 hInn
   have hVf_field : Vf =
@@ -2009,12 +2007,12 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
     dsimp only [Vf, T1, K]
     rfl
   have hVs_field : Vs =
-      slotExtendIter (I := I) (M := M) g₀ 0 1 2
+      Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 1 2
         (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ g₀) := by
     dsimp only [Vs]
     rw [hVf_field]
   have hT1i_field : T1i =
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
         (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1)
         lieCorrectionZeroIVPerm := by
     rfl
@@ -2023,13 +2021,13 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
     dsimp only [Iv, lieCorrectionZeroIVField]
     rw [hT1i_field, hVs_field]
   have hInn_field : Inn =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4 Ks
+      DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4 Ks
         (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀) := by
     dsimp only [Inn]
     rw [hIv_field]
   have hOut_field : Out =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4 Ks
+      DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4 Ks
           (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)) := by
     dsimp only [Out]
     rw [hInn_field]
@@ -2041,7 +2039,7 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
   have htwo := sum_iteratedCovGrad_norm_sq_two_smul (I := I) (M := M) g₀ 2 2 2 Out
   rw [hfield, htwo]
   change 4 * (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Out‖ ^ 2) ≤ (B R A) ^ 2
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i Out‖ ^ 2) ≤ (B R A) ^ 2
   calc
     _ ≤ 4 * (Ob R A) ^ 2 := mul_le_mul_of_nonneg_left hOut (by norm_num)
     _ = (B R A) ^ 2 := by dsimp only [B]; ring
@@ -2056,15 +2054,15 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤
           (B R A) ^ 2 := by
   classical
@@ -2113,78 +2111,78 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2
       (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   let T3 : SmoothCcTensor g₀ 5 3 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
+    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 Intrinsic.DeTurckCoefficients.LieCorrection.Zero.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let T4 : SmoothCcTensor g₀ 6 4 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 4 Intrinsic.DeTurckCoefficients.LieCorrection.Zero.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
   let K0 : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀
+    TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀
   let KB : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB
+    TensorHilbert.DeTurckLie.FirstOrderTerm.lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB
   let K0s : SmoothCcTensor g₀ 2 5 :=
-    slotExtendIter (I := I) (M := M) g₀ 0 3 2 K0
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 2 K0
   let Q : SmoothCcTensor g₀ 2 3 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 2 5 3 T3 K0s
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 5 3 T3 K0s
   let KBs : SmoothCcTensor g₀ 3 6 :=
-    slotExtendIter (I := I) (M := M) g₀ 0 3 3 KB
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 3 KB
   let N : SmoothCcTensor g₀ 2 6 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 6 KBs Q
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 6 KBs Q
   let Mid : SmoothCcTensor g₀ 2 4 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 T4 N
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 T4 N
   let Oa : SmoothCcTensor g₀ 2 2 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2a Mid
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2a Mid
   let Ob' : SmoothCcTensor g₀ 2 2 :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2b Mid
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2b Mid
   have hT2a : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i T2a‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 i T2a‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
     exact htr2 g₁ P htie hδ_le hδ_nonneg hbound
       lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne R hR hP2
   have hT2b : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i T2b‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 4 2 i T2b‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
     exact htr2 g₁ P htie hδ_le hδ_nonneg hbound
       (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) R hR hP2
   have hT3 : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 5 3 i T3‖ ^ 2) ≤ (Bt3 R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 5 3 i T3‖ ^ 2) ≤ (Bt3 R) ^ 2 := by
     exact htr3 g₁ P htie hδ_le hδ_nonneg hbound
-      lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour R hR hP2
+      Intrinsic.DeTurckCoefficients.LieCorrection.Zero.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour R hR hP2
   have hT4 : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 6 4 i T4‖ ^ 2) ≤ (Bt4 R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 6 4 i T4‖ ^ 2) ≤ (Bt4 R) ^ 2 := by
     exact htr4 g₁ P htie hδ_le hδ_nonneg hbound
-      lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne R hR hP2
+      Intrinsic.DeTurckCoefficients.LieCorrection.Zero.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne R hR hP2
   have hK0 : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i K0‖ ^ 2) ≤ (4 * A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i K0‖ ^ 2) ≤ (4 * A) ^ 2 := by
     exact kappaSelf_h2
       (I := I) (M := M) g₀ g₁ P htie A hP3
   have hKB : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i KB‖ ^ 2) ≤ (BK R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 3 i KB‖ ^ 2) ≤ (BK R) ^ 2 := by
     exact hkbg g₁ P htie R hR hP2
   have hK0s : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 5 i K0s‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 5 i K0s‖ ^ 2) ≤
         (sf 2 * (4 * A)) ^ 2 := by
     exact slotIter_h2b
       (I := I) (M := M) g₀ 0 3 2 K0 (4 * A) hK0
   have hQ : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 3 i Q‖ ^ 2) ≤ (Qb R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 3 i Q‖ ^ 2) ≤ (Qb R A) ^ 2 := by
     exact hqprod T3 K0s (Bt3 R) (sf 2 * (4 * A))
       (hBt3 R hR) (mul_nonneg (hsf 2) (mul_nonneg (by norm_num) hA)) hT3 hK0s
   have hKBs : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 3 6 i KBs‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 3 6 i KBs‖ ^ 2) ≤
         (sf 3 * BK R) ^ 2 := by
     exact slotIter_h1b
       (I := I) (M := M) g₀ 0 3 3 KB (BK R) hKB
   have hN : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 6 i N‖ ^ 2) ≤ (Nb R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i N‖ ^ 2) ≤ (Nb R A) ^ 2 := by
     exact hnprod KBs Q (sf 3 * BK R) (Qb R A)
       (mul_nonneg (hsf 3) (hBK R hR)) (hQb R hR A hA) hKBs hQ
   have hMid : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 4 i Mid‖ ^ 2) ≤ (Mb R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 4 i Mid‖ ^ 2) ≤ (Mb R A) ^ 2 := by
     exact hmprod T4 N (Bt4 R) (Nb R A)
       (hBt4 R hR) (hNb R hR A hA) hT4 hN
   have hOa : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Oa‖ ^ 2) ≤ (Ob R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i Oa‖ ^ 2) ≤ (Ob R A) ^ 2 := by
     exact hoprod T2a Mid (Bt2 R) (Mb R A)
       (hBt2 R hR) (hMb R hR A hA) hT2a hMid
   have hOb' : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Ob'‖ ^ 2) ≤ (Ob R A) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i Ob'‖ ^ 2) ≤ (Ob R A) ^ 2 := by
     exact hoprod T2b Mid (Bt2 R) (Mb R A)
       (hBt2 R hR) (hMb R hR A hA) hT2b hMid
   have hQ_field : Q =
@@ -2219,10 +2217,10 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
   have htwo := sum_iteratedCovGrad_norm_sq_two_smul (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
   calc
     _ = 4 * (∑ i ∈ Finset.range 2,
-        ‖iteratedCovGrad (I := I) g₀ 2 2 i (Oa + Ob')‖ ^ 2) :=
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (Oa + Ob')‖ ^ 2) :=
       (congrArg (fun W : SmoothCcTensor g₀ 2 2 =>
         ∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i W‖ ^ 2) hfield).trans htwo
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i W‖ ^ 2) hfield).trans htwo
     _ ≤ 4 * (2 * ((Ob R A) ^ 2 + (Ob R A) ^ 2)) :=
       mul_le_mul_of_nonneg_left hsum (by norm_num)
     _ = (B R A) ^ 2 := hscale (Ob R A)
@@ -2237,15 +2235,15 @@ theorem lieCorrectionZeroVectorBundle_h1_bound
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroVectorBundle (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ (B R A) ^ 2 := by
   obtain ⟨B, hB, hform⟩ := lieCorrectionZeroVectorBundleField_h1_bound (I := I) (M := M) hDim g₀ hδ₀
   refine ⟨B, hB, ?_⟩
@@ -2263,15 +2261,15 @@ theorem lieCorrectionZeroMixedConnection_h1_bound
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤
           (B R A) ^ 2 := by
   obtain ⟨B, hB, hform⟩ := lieCorrectionZeroMixedConnectionField_h1_bound (I := I) (M := M) hDim g₀ gB hδ₀
@@ -2313,24 +2311,24 @@ theorem deTurckLieLowerOrderTail_h1_bound_of_component_bounds
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (Bd Bi Bv Ba Br : ℝ)
     (hD : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
           deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤ Bd ^ 2)
     (hI : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g_bg -
           lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤ Bi ^ 2)
     (hV : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (lieCorrectionZeroVectorBundle (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ Bv ^ 2)
     (hA : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2) ≤ Ba ^ 2)
     (hR : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (lieCorrectionZeroRiemann (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ Br ^ 2) :
     (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg +
           lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2) ≤
       (Real.sqrt (5 *
@@ -2367,23 +2365,23 @@ theorem exists_rhs_zero_coefficient_sobolev_one_bound
       0 ≤ C ∧ (∀ A : ℝ, 0 ≤ A → 0 ≤ BR A) ∧
         (∀ A : ℝ, 0 ≤ A → 0 ≤ BD A) ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T') δ₀)
         (R : ℝ), 0 ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖ ≤ R →
         ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
         ∀ (Lt : ℝ),
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg +
               lieCorrectionZeroField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)‖ ^ 2) ≤ Lt ^ 2 →
         (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)‖ ^ 2) ≤
           (Real.sqrt (4 *
             (4 * (BR (C * R)) ^ 2 + (BD (C * R)) ^ 2 + Lt ^ 2))) ^ 2 := by
@@ -2396,9 +2394,9 @@ theorem exists_rhs_zero_coefficient_sobolev_one_bound
   let P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s
   let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
   have hPjet : (∑ j ∈ Finset.range 4,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ (C * R) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ (C * R) ^ 2 := by
     simpa only [P] using hpath T T' R hR hT hT' s hs
-  have hPbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+  have hPbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) δ₀ := by
     have h := convexPerturbation_gFibreOpBound
       (I := I) (M := M) g₀ T T' hδ hδ' hs.1 hs.2
@@ -2414,32 +2412,32 @@ theorem exists_rhs_zero_coefficient_sobolev_one_bound
         (Icc_subset_metricPerturbationPathDomain hδ₀_lt hδ₀_lt hs) y v w
   have hCR : 0 ≤ C * R := mul_nonneg hC hR
   let Ric : SmoothCcTensor g₀ 2 2 :=
-    linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
+    ConnectionDifference.linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
   let DLa : SmoothCcTensor g₀ 2 2 :=
     deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg
   let Tail : SmoothCcTensor g₀ 2 2 :=
     deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg +
       lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg
   have hRic : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Ric‖ ^ 2) ≤ (BR (C * R)) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i Ric‖ ^ 2) ≤ (BR (C * R)) ^ 2 := by
     simpa only [Ric] using hric g₁ P htie (δ := δ₀) le_rfl hδ₀_nonneg hPbound
       (C * R) hCR hPjet
   have hDLa : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i DLa‖ ^ 2) ≤ (BD (C * R)) ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i DLa‖ ^ 2) ≤ (BD (C * R)) ^ 2 := by
     simpa only [DLa] using hdla g₁ P htie (δ := δ₀) le_rfl hδ₀_nonneg hPbound
       (C * R) hCR hPjet
   have hTail : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Tail‖ ^ 2) ≤ Lt ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i Tail‖ ^ 2) ≤ Lt ^ 2 := by
     simpa only [Tail, g₁] using hLt
   have hzero : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (0 : SmoothCcTensor g₀ 2 2)‖ ^ 2) ≤ (0 : ℝ) ^ 2 := by
     have hz : ∀ i : ℕ,
-        iteratedCovGrad (I := I) g₀ 2 2 i (0 : SmoothCcTensor g₀ 2 2) = 0 := by
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (0 : SmoothCcTensor g₀ 2 2) = 0 := by
       intro i
       induction i with
       | zero => rfl
-      | succ i hi => rw [iteratedCovGrad_succ, hi, covGrad_zero]
+      | succ i hi => rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ, hi, DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad_zero]
     simp only [hz, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
       zero_pow, Finset.sum_const_zero]
     exact le_rfl
@@ -2451,7 +2449,7 @@ theorem exists_rhs_zero_coefficient_sobolev_one_bound
     positivity
   have hrhs : ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s =
       (-2 : ℝ) • Ric + ((DLa + Tail) + (0 : SmoothCcTensor g₀ 2 2)) := by
-    simp only [ricciDeTurckRemainderZeroOrderCoefficient, linearizedRicciConnectionDifferenceOrder0Coeff,
+    simp only [ricciDeTurckRemainderZeroOrderCoefficient, ConnectionDifference.linearizedRicciConnectionDifferenceOrder0Coeff,
       Ric, DLa, Tail, g₁, add_zero]
     rw [← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField]
     abel
@@ -2463,31 +2461,31 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_component_bounds
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ δ' : ℝ}
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ' : gFibreOpBound (I := I) (M := M) g₀
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T') δ')
     (s Br Bd Bt : ℝ)
     (hRic : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
-        (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+        (ConnectionDifference.linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2) ≤ Br ^ 2)
     (hDLa : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)‖ ^ 2) ≤ Bd ^ 2)
     (hTail : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg +
           lieCorrectionZeroField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)‖ ^ 2) ≤ Bt ^ 2) :
     (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)‖ ^ 2) ≤
       (Real.sqrt (4 * (4 * Br ^ 2 + Bd ^ 2 + Bt ^ 2))) ^ 2 := by
   let Ric : SmoothCcTensor g₀ 2 2 :=
-    linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀
+    ConnectionDifference.linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
   let DLa : SmoothCcTensor g₀ 2 2 :=
     deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
@@ -2498,14 +2496,14 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_component_bounds
       lieCorrectionZeroField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
   have hzero : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (0 : SmoothCcTensor g₀ 2 2)‖ ^ 2) ≤ (0 : ℝ) ^ 2 := by
     have hz : ∀ i : ℕ,
-        iteratedCovGrad (I := I) g₀ 2 2 i (0 : SmoothCcTensor g₀ 2 2) = 0 := by
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (0 : SmoothCcTensor g₀ 2 2) = 0 := by
       intro i
       induction i with
       | zero => rfl
-      | succ i hi => rw [iteratedCovGrad_succ, hi, covGrad_zero]
+      | succ i hi => rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ, hi, DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad_zero]
     simp only [hz, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
       zero_pow, Finset.sum_const_zero]
     exact le_rfl
@@ -2517,7 +2515,7 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_component_bounds
     positivity
   have hrhs : ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s =
       (-2 : ℝ) • Ric + ((DLa + Tail) + (0 : SmoothCcTensor g₀ 2 2)) := by
-    simp only [ricciDeTurckRemainderZeroOrderCoefficient, linearizedRicciConnectionDifferenceOrder0Coeff,
+    simp only [ricciDeTurckRemainderZeroOrderCoefficient, ConnectionDifference.linearizedRicciConnectionDifferenceOrder0Coeff,
       Ric, DLa, Tail, add_zero]
     rw [← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField]
     abel
@@ -2530,34 +2528,34 @@ theorem rhs_one_coefficient_sobolev_two_bound
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ}
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T') δ')
     (s : ℝ) (Ar Al : ℝ)
     (hRic : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciConnectionDifferenceOrder1CoeffField (I := I) (M := M) g₀
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 3 2 i
+        (ConnectionDifference.linearizedRicciConnectionDifferenceOrder1CoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2) ≤ Ar ^ 2)
     (hLie : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 3 2 i
+        (CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)‖ ^ 2) ≤ Al ^ 2) :
     (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 3 2 i
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 3 2 i
         (ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)‖ ^ 2) ≤
       (Real.sqrt (2 * (4 * Ar ^ 2 + Al ^ 2))) ^ 2 := by
   have hsum := jet_add2 (I := I) (M := M) g₀ 3 2 3
-    (linearizedRicciConnectionDifferenceOrder1CoeffField (I := I) (M := M) g₀
+    (ConnectionDifference.linearizedRicciConnectionDifferenceOrder1CoeffField (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-    (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+    (CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
     Ar Al hRic hLie
   have hinside : 0 ≤ 2 * (4 * Ar ^ 2 + Al ^ 2) := by positivity
-  simpa only [ricciDeTurckRemainderFirstOrderCoefficient, linearizedRicciConnectionDifferenceOrder1Coeff,
+  simpa only [ricciDeTurckRemainderFirstOrderCoefficient, ConnectionDifference.linearizedRicciConnectionDifferenceOrder1Coeff,
     Real.sq_sqrt hinside] using hsum
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization
 
 end

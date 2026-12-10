@@ -15,7 +15,6 @@ public import DifferentialGeometry.Topology.Manifold.UniformChartRadius
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -23,21 +22,19 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Chart
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_ode_chart_local
@@ -46,7 +43,7 @@ theorem parallel_ode_chart_local
     IsParallelChart (I := I) g α γ uPrime Y s ↔
       (∀ t ∈ s, HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t) ∧
         (∀ t ∈ s, HasDerivAt Y
-          (- chartChristoffelContraction (I := I) g α (uPrime t) (Y t)
+          (- Geodesic.Equation.chartChristoffelContraction (I := I) g α (uPrime t) (Y t)
               (chartCurve (I := I) α γ t)) t) := by
   unfold IsParallelChart IsCovDerivAlongChart
   refine Iff.and Iff.rfl ?_
@@ -64,12 +61,12 @@ theorem parallel_local_existence_uniqueness [I.Boundaryless]
     (v₀ : E) :
     ∃ Y : ℝ → E,
       ((∀ t ∈ Set.Icc a b, HasDerivWithinAt Y
-          (- chartChristoffelContraction (I := I) g α (uPrime t) (Y t)
+          (- Geodesic.Equation.chartChristoffelContraction (I := I) g α (uPrime t) (Y t)
               (chartCurve (I := I) α γ t)) (Set.Icc a b) t) ∧
         Y t₀ = v₀) ∧
       (∀ Y' : ℝ → E,
         ((∀ t ∈ Set.Icc a b, HasDerivWithinAt Y'
-            (- chartChristoffelContraction (I := I) g α (uPrime t) (Y' t)
+            (- Geodesic.Equation.chartChristoffelContraction (I := I) g α (uPrime t) (Y' t)
                 (chartCurve (I := I) α γ t)) (Set.Icc a b) t) ∧
           Y' t₀ = v₀) →
         Set.EqOn Y Y' (Set.Icc a b)) := by
@@ -88,9 +85,9 @@ theorem parallel_chart_overlap_consistency [I.Boundaryless]
     (hαβ : ∀ t ∈ s, γ t ∈ (chartAt H α).source ∩ (chartAt H β).source)
     (hpar : IsParallelChart (I := I) g α γ uPrimeα Yα s) :
     IsParallelChart (I := I) g β γ
-      (fun t => Geodesic.chartTransitionAt (I := I) α β
+      (fun t => Geodesic.Chart.chartTransitionAt (I := I) α β
                   (chartCurve (I := I) α γ t) (uPrimeα t))
-      (fun t => Geodesic.chartTransitionAt (I := I) α β
+      (fun t => Geodesic.Chart.chartTransitionAt (I := I) α β
                   (chartCurve (I := I) α γ t) (Yα t))
       s := by
   classical
@@ -133,7 +130,7 @@ theorem parallel_chart_overlap_consistency [I.Boundaryless]
     have huα : HasDerivAt (chartCurve (I := I) α γ) (uPrimeα t) t :=
       IsParallelChart.chartCurve_hasDerivAt hpar ht
     have hYαd : HasDerivAt Yα
-        (- chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x) t :=
+        (- Geodesic.Equation.chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x) t :=
       IsParallelChart.hasDerivAt hpar ht
     have hAdiff : DifferentiableAt ℝ
         (fun z => (chartTransitionAt (I := I) α β z : E →L[ℝ] E)) x := by
@@ -148,26 +145,26 @@ theorem parallel_chart_overlap_consistency [I.Boundaryless]
     have hYβd : HasDerivAt Yβ
         (((fderiv ℝ (fun z => chartTransitionAt (I := I) α β z) x) (uPrimeα t)) (Yα t)
           + chartTransitionAt (I := I) α β x
-              (- chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x)) t := by
+              (- Geodesic.Equation.chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x)) t := by
       have := hcA.clm_apply hYαd
       simpa [hYβ, hx_def] using this
     have hfoot :
         ((fderiv ℝ (fun z => chartTransitionAt (I := I) α β z) x) (uPrimeα t)) (Yα t) =
           chartTransitionAt (I := I) α β x
-            (chartTransitionSecondDerivCorrection (I := I) α β (uPrimeα t) (Yα t) x) :=
-      fderiv_chartTransitionAt_apply_eq_pushCorrection (I := I) α β hsrc_t
+            (MetricCompatibility.Chart.chartTransitionSecondDerivCorrection (I := I) α β (uPrimeα t) (Yα t) x) :=
+      MetricCompatibility.Chart.fderiv_chartTransitionAt_apply_eq_pushCorrection (I := I) α β hsrc_t
         (uPrimeα t) (Yα t)
     have hxeq : x = extChartAt I α (γ t) := by rw [hx_def, chartCurve_def]
     have htransform :
-        chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x =
+        Geodesic.Equation.chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x =
           chartTransitionAt (I := I) β α (chartTransitionMap (I := I) α β x)
-              (chartChristoffelContraction (I := I) g β
+              (Geodesic.Equation.chartChristoffelContraction (I := I) g β
                 (chartTransitionAt (I := I) α β x (uPrimeα t))
                 (chartTransitionAt (I := I) α β x (Yα t))
                 (chartTransitionMap (I := I) α β x))
-            + chartTransitionSecondDerivCorrection (I := I) α β (uPrimeα t) (Yα t) x := by
+            + MetricCompatibility.Chart.chartTransitionSecondDerivCorrection (I := I) α β (uPrimeα t) (Yα t) x := by
       rw [hxeq]
-      exact chartChristoffelContraction_transform (I := I) g α β htα htβ
+      exact MetricCompatibility.Chart.chartChristoffelContraction_transform (I := I) g α β htα htβ
         (uPrimeα t) (Yα t)
     have huβ_eq : chartCurve (I := I) β γ t = chartTransitionMap (I := I) α β x := by
       rw [hx_def, chartCurve_def, chartCurve_def,
@@ -175,15 +172,15 @@ theorem parallel_chart_overlap_consistency [I.Boundaryless]
     have hDcollapse :
         ((fderiv ℝ (fun z => chartTransitionAt (I := I) α β z) x) (uPrimeα t)) (Yα t)
           + chartTransitionAt (I := I) α β x
-              (- chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x)
-          = - chartChristoffelContraction (I := I) g β
+              (- Geodesic.Equation.chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x)
+          = - Geodesic.Equation.chartChristoffelContraction (I := I) g β
               (uPrimeβ t) (Yβ t) (chartCurve (I := I) β γ t) := by
       rw [hfoot, map_neg, ← sub_eq_add_neg, ← map_sub]
       have hsub :
-          chartTransitionSecondDerivCorrection (I := I) α β (uPrimeα t) (Yα t) x -
-              chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x =
+          MetricCompatibility.Chart.chartTransitionSecondDerivCorrection (I := I) α β (uPrimeα t) (Yα t) x -
+              Geodesic.Equation.chartChristoffelContraction (I := I) g α (uPrimeα t) (Yα t) x =
             - chartTransitionAt (I := I) β α (chartTransitionMap (I := I) α β x)
-                (chartChristoffelContraction (I := I) g β
+                (Geodesic.Equation.chartChristoffelContraction (I := I) g β
                   (chartTransitionAt (I := I) α β x (uPrimeα t))
                   (chartTransitionAt (I := I) α β x (Yα t))
                   (chartTransitionMap (I := I) α β x)) := by
@@ -191,7 +188,7 @@ theorem parallel_chart_overlap_consistency [I.Boundaryless]
       rw [hsub, map_neg]
       have hinv := chartTransitionAt_reverse_comp (I := I) α β hsrc_t
       have hid := congrArg (fun L : E →L[ℝ] E => L
-          (chartChristoffelContraction (I := I) g β
+          (Geodesic.Equation.chartChristoffelContraction (I := I) g β
             (chartTransitionAt (I := I) α β x (uPrimeα t))
             (chartTransitionAt (I := I) α β x (Yα t))
             (chartTransitionMap (I := I) α β x))) hinv
@@ -199,7 +196,7 @@ theorem parallel_chart_overlap_consistency [I.Boundaryless]
       rw [hid, huβ_eq]
     have hgoal : HasDerivAt Yβ
         ((fun _ : ℝ => (0 : E)) t -
-          chartChristoffelContraction (I := I) g β (uPrimeβ t) (Yβ t)
+          Geodesic.Equation.chartChristoffelContraction (I := I) g β (uPrimeβ t) (Yβ t)
             (chartCurve (I := I) β γ t)) t := by
       rw [hDcollapse] at hYβd
       simpa using hYβd
@@ -312,12 +309,12 @@ theorem chartGramAlongCurve_hasDerivAt_zero_of_parallel [I.Boundaryless]
       (deriv (AlongCurve.chartCurve (I := I) α γ) t) t :=
     (AlongCurve.IsParallelChart.chartCurve_hasDerivAt hV hts)
   have hVd : HasDerivAt V
-      (- chartChristoffelContraction (I := I) g α
+      (- Geodesic.Equation.chartChristoffelContraction (I := I) g α
           (deriv (AlongCurve.chartCurve (I := I) α γ) t) (V t)
           (AlongCurve.chartCurve (I := I) α γ t)) t :=
     AlongCurve.IsParallelChart.hasDerivAt hV hts
   have hWd : HasDerivAt W
-      (- chartChristoffelContraction (I := I) g α
+      (- Geodesic.Equation.chartChristoffelContraction (I := I) g α
           (deriv (AlongCurve.chartCurve (I := I) α γ) t) (W t)
           (AlongCurve.chartCurve (I := I) α γ t)) t :=
     AlongCurve.IsParallelChart.hasDerivAt hW hts
@@ -331,29 +328,29 @@ theorem chartGramAlongCurve_hasDerivAt_zero_of_parallel [I.Boundaryless]
     exact
       extChartAt_target_subset_interior_of_boundaryless
       (I := I) α hxtarget
-  have hbase := AlongCurve.chartGramAlongCurve_hasDerivAt_covariant
+  have hbase := ParallelTransport.chartGramAlongCurve_hasDerivAt_covariant
     (I := I) g α γ V W
     (uPrime := fun τ => deriv (AlongCurve.chartCurve (I := I) α γ) τ)
-    (Vprime := fun _ => - chartChristoffelContraction (I := I) g α
+    (Vprime := fun _ => - Geodesic.Equation.chartChristoffelContraction (I := I) g α
       (deriv (AlongCurve.chartCurve (I := I) α γ) t) (V t)
       (AlongCurve.chartCurve (I := I) α γ t))
-    (Wprime := fun _ => - chartChristoffelContraction (I := I) g α
+    (Wprime := fun _ => - Geodesic.Equation.chartChristoffelContraction (I := I) g α
       (deriv (AlongCurve.chartCurve (I := I) α γ) t) (W t)
       (AlongCurve.chartCurve (I := I) α γ t))
     huPrime hmem hVd hWd
   have hVzero :
-      (- chartChristoffelContraction (I := I) g α
+      (- Geodesic.Equation.chartChristoffelContraction (I := I) g α
           (deriv (AlongCurve.chartCurve (I := I) α γ) t) (V t)
           (AlongCurve.chartCurve (I := I) α γ t))
-        + chartChristoffelContraction (I := I) g α
+        + Geodesic.Equation.chartChristoffelContraction (I := I) g α
             (deriv (AlongCurve.chartCurve (I := I) α γ) t) (V t)
             (AlongCurve.chartCurve (I := I) α γ t) = 0 := by
     rw [neg_add_cancel]
   have hWzero :
-      (- chartChristoffelContraction (I := I) g α
+      (- Geodesic.Equation.chartChristoffelContraction (I := I) g α
           (deriv (AlongCurve.chartCurve (I := I) α γ) t) (W t)
           (AlongCurve.chartCurve (I := I) α γ t))
-        + chartChristoffelContraction (I := I) g α
+        + Geodesic.Equation.chartChristoffelContraction (I := I) g α
             (deriv (AlongCurve.chartCurve (I := I) α γ) t) (W t)
             (AlongCurve.chartCurve (I := I) α γ t) = 0 := by
     rw [neg_add_cancel]
@@ -561,7 +558,7 @@ theorem exists_piece_parallel_section [I.Boundaryless]
     simpa using hd
   have hrep_eq : ∀ t ∈ Set.Ioo a b,
       chartRepAt (I := I) γ V t =ᶠ[𝓝 t]
-        (fun s => Geodesic.chartTransitionAt (I := I) α (γ t)
+        (fun s => Geodesic.Chart.chartTransitionAt (I := I) α (γ t)
           (AlongCurve.chartCurve (I := I) α γ s) (Y s)) := by
     intro t ht
     set W : Set ℝ := γ ⁻¹' ((chartAt H α).source ∩ (chartAt H (γ t)).source) with hW_def
@@ -572,8 +569,8 @@ theorem exists_piece_parallel_section [I.Boundaryless]
     obtain ⟨hsα, hsβ⟩ := hs
     rw [chartRepAt_apply, hV_def]
     simp only
-    rw [trivializationAt_continuousLinearMapAt_symmL_eq_chartTransitionAt (I := I) α (γ t) hsα hsβ (Y s)]
-    rw [AlongCurve.chartCurve_def]
+    rw [Derivative.trivializationAt_continuousLinearMapAt_symmL_eq_chartTransitionAt (I := I) α (γ t) hsα hsβ (Y s)]
+    rw [ParallelTransport.chartCurve_def]
   refine ⟨V, ?_, ?_, ?_⟩
   · rw [hV_def]
     simp only
@@ -583,16 +580,16 @@ theorem exists_piece_parallel_section [I.Boundaryless]
     exact (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt (R := ℝ) hbase v₀
   · intro t ht
     refine (DifferentiableAt.congr_of_eventuallyEq ?_ (hrep_eq t ht))
-    set Tαβ : E → (E →L[ℝ] E) := fun x => Geodesic.chartTransitionAt (I := I) α (γ t) x
+    set Tαβ : E → (E →L[ℝ] E) := fun x => Geodesic.Chart.chartTransitionAt (I := I) α (γ t) x
       with hTαβ_def
     have hsrc_t : AlongCurve.chartCurve (I := I) α γ t ∈
-        Geodesic.chartTransitionSource (I := I) α (γ t) :=
-      Geodesic.extChartAt_mem_chartTransitionSource (I := I) α (γ t)
+        Geodesic.Chart.chartTransitionSource (I := I) α (γ t) :=
+      Geodesic.Chart.extChartAt_mem_chartTransitionSource (I := I) α (γ t)
         (hsrc t (Set.mem_Icc_of_Ioo ht)) (mem_chart_source H (γ t))
-    have hTopen : IsOpen (Geodesic.chartTransitionSource (I := I) α (γ t)) :=
-      Geodesic.chartTransitionSource_isOpen (I := I) α (γ t)
+    have hTopen : IsOpen (Geodesic.Chart.chartTransitionSource (I := I) α (γ t)) :=
+      Geodesic.Chart.chartTransitionSource_isOpen (I := I) α (γ t)
     have hTdiff : DifferentiableAt ℝ Tαβ (AlongCurve.chartCurve (I := I) α γ t) :=
-      ((Geodesic.chartTransitionAt_smooth (I := I) α (γ t)).contDiffAt
+      ((Geodesic.Chart.chartTransitionAt_smooth (I := I) α (γ t)).contDiffAt
         (hTopen.mem_nhds hsrc_t)).differentiableAt (by simp)
     have hcurve_diff : DifferentiableAt ℝ (AlongCurve.chartCurve (I := I) α γ) t :=
       (hcurveDeriv t ht).differentiableAt
@@ -603,7 +600,7 @@ theorem exists_piece_parallel_section [I.Boundaryless]
       hTdiff.comp t hcurve_diff
     exact hTcomp_diff.clm_apply hY_diff
   · intro t ht
-    rw [covDerivAlong_eq_zero_iff (I := I) g γ V t]
+    rw [Derivative.covDerivAlong_eq_zero_iff (I := I) g γ V t]
     set o : Set ℝ := Set.Ioo a b ∩ γ ⁻¹' (chartAt H (γ t)).source with ho_def
     have ho_open : IsOpen o :=
       isOpen_Ioo.inter ((chartAt H (γ t)).open_source.preimage hγ.continuous)
@@ -615,11 +612,11 @@ theorem exists_piece_parallel_section [I.Boundaryless]
       ⟨fun s hs => hY_par_Ioo.1 s (ho_sub hs), fun s hs => hY_par_Ioo.2 s (ho_sub hs)⟩
     have hpush_par := parallel_chart_overlap_consistency (I := I) g α (γ t) γ hγ.continuous
       uPrime Y o hoverlap hY_par_o
-    set Yβ : ℝ → E := fun s => Geodesic.chartTransitionAt (I := I) α (γ t)
+    set Yβ : ℝ → E := fun s => Geodesic.Chart.chartTransitionAt (I := I) α (γ t)
       (AlongCurve.chartCurve (I := I) α γ s) (Y s) with hYβ_def
     have hvel_eq : ∀ s ∈ o,
         deriv (AlongCurve.chartCurve (I := I) (γ t) γ) s =
-          Geodesic.chartTransitionAt (I := I) α (γ t)
+          Geodesic.Chart.chartTransitionAt (I := I) α (γ t)
             (AlongCurve.chartCurve (I := I) α γ s) (uPrime s) := by
       intro s hs
       exact (hpush_par.1 s hs).deriv
@@ -692,7 +689,7 @@ theorem parallel_transport_preserves_inner_product [I.Boundaryless]
           ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (Wrep s)) := by
         rw [hf_def]; rw [hVs, hWs]
       rw [hfs, inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α (Vrep s) (Wrep s)]
-      rw [AlongCurve.chartGramAlongCurve_def]
+      rw [ParallelTransport.chartGramAlongCurve_def]
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
       have hinv : (extChartAt I α).symm (chartCurve (I := I) α γ s) = γ s := by
         rw [chartCurve_def]
@@ -700,7 +697,7 @@ theorem parallel_transport_preserves_inner_product [I.Boundaryless]
         rw [extChartAt_source_eq_chartAt_source (I := I)]
         rw [TangentBundle.trivializationAt_baseSet] at hs
         exact hs
-      rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_def, hinv]
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hinv]
     have hu_hasDerivAt : HasDerivAt (chartCurve (I := I) α γ)
         (deriv (chartCurve (I := I) α γ) t₀) t₀ := by
       have hcd : ContDiffAt ℝ (N : ℕ∞) (chartCurve (I := I) α γ) t₀ := by
@@ -718,28 +715,28 @@ theorem parallel_transport_preserves_inner_product [I.Boundaryless]
         (I := I) α ((extChartAt I α).map_source hxsrc)
     have hVrep_hasDerivAt : HasDerivAt Vrep (deriv Vrep t₀) t₀ := (hVdiff t₀ ht₀).hasDerivAt
     have hWrep_hasDerivAt : HasDerivAt Wrep (deriv Wrep t₀) t₀ := (hWdiff t₀ ht₀).hasDerivAt
-    have hgram := AlongCurve.chartGramAlongCurve_hasDerivAt_covariant (I := I) g α γ Vrep Wrep
+    have hgram := ParallelTransport.chartGramAlongCurve_hasDerivAt_covariant (I := I) g α γ Vrep Wrep
       (uPrime := fun _ => deriv (chartCurve (I := I) α γ) t₀)
       (Vprime := fun _ => deriv Vrep t₀)
       (Wprime := fun _ => deriv Wrep t₀)
       hu_hasDerivAt hmem_int hVrep_hasDerivAt hWrep_hasDerivAt
     have hcorrV :
         deriv Vrep t₀ +
-          chartChristoffelContraction (I := I) g α
+          Geodesic.Equation.chartChristoffelContraction (I := I) g α
             (deriv (chartCurve (I := I) α γ) t₀) (Vrep t₀)
             (chartCurve (I := I) α γ t₀) = 0 := by
       have : chartCovDerivAlong (I := I) g α γ Vrep t₀ = 0 := by
         rw [hα_def, hVrep_def]
-        exact (covDerivAlong_eq_zero_iff (I := I) g γ V t₀).mp (hVpar t₀ ht₀)
+        exact (Derivative.covDerivAlong_eq_zero_iff (I := I) g γ V t₀).mp (hVpar t₀ ht₀)
       rw [chartCovDerivAlong_def] at this; exact this
     have hcorrW :
         deriv Wrep t₀ +
-          chartChristoffelContraction (I := I) g α
+          Geodesic.Equation.chartChristoffelContraction (I := I) g α
             (deriv (chartCurve (I := I) α γ) t₀) (Wrep t₀)
             (chartCurve (I := I) α γ t₀) = 0 := by
       have : chartCovDerivAlong (I := I) g α γ Wrep t₀ = 0 := by
         rw [hα_def, hWrep_def]
-        exact (covDerivAlong_eq_zero_iff (I := I) g γ W t₀).mp (hWpar t₀ ht₀)
+        exact (Derivative.covDerivAlong_eq_zero_iff (I := I) g γ W t₀).mp (hWpar t₀ ht₀)
       rw [chartCovDerivAlong_def] at this; exact this
     have hderiv0 : HasDerivAt
         (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep Wrep s) 0 t₀ := by
@@ -791,8 +788,8 @@ theorem parallel_transport_unique_of_eq_at_point [I.Boundaryless]
           fun s => (-1 : ℝ) • chartRepAt (I := I) γ W t s := by
         funext s; simp only [chartRepAt_apply, map_smul]
       rw [heq]; exact (hWdiff t ht).const_smul (-1 : ℝ)
-    rw [covDerivAlong_add (I := I) g γ V (fun s => (-1 : ℝ) • W s) t (hVdiff t ht) hWsmul_diff]
-    rw [covDerivAlong_smul (I := I) g γ (-1 : ℝ) W t]
+    rw [Derivative.covDerivAlong_add (I := I) g γ V (fun s => (-1 : ℝ) • W s) t (hVdiff t ht) hWsmul_diff]
+    rw [Derivative.covDerivAlong_smul (I := I) g γ (-1 : ℝ) W t]
     rw [hVpar t ht, hWpar t ht]
     simp
   have hDt₀ : D t₀ = 0 := by rw [hD_def]; simp only; rw [hagree]; abel
@@ -1018,9 +1015,9 @@ theorem exists_parallel_transport_on_Icc [I.Boundaryless]
     exact ⟨by linarith [ht.1, hδ_pos], by linarith [ht.2, hδ_pos]⟩
   exact ⟨V, hV0, fun t ht => hVdiff t (hsub ht), fun t ht => hVpar t (hsub ht)⟩
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 end

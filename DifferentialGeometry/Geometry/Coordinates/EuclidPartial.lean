@@ -6,7 +6,7 @@ public section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+namespace DifferentialGeometry.Geometry.Coordinates
 
 lemma euclidPartial_contDiff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -23,4 +23,4 @@ lemma euclidPartial_contDiff
   exact (ContinuousLinearMap.apply ℝ ℝ
     (EuclideanSpace.single i 1)).contDiff.comp hfd
 
-end DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+end DifferentialGeometry.Geometry.Coordinates

@@ -3,15 +3,17 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
 @[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -34,7 +36,7 @@ def curveCurvature (g : SmoothRiemannianMetric I M) (c : ℝ → M) (t : ℝ) :
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 open DifferentialGeometry.Geometry
 
@@ -58,7 +60,7 @@ theorem acceleration_eq_curvatureVector_add_tangent
   have hne : curveSpeed g c x ≠ 0 := ne_of_gt hspos
   have hrep : DifferentiableAt ℝ
       (chartRepAt (I := I) c (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I c s 1) x) x :=
-    differentiableAt_chartRepAt_curveVelocity (I := I) hc.contMDiffAt
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity (I := I) hc.contMDiffAt
   have hpair : HasDerivAt
       (fun s : ℝ => g.inner (c s) (mfderiv 𝓘(ℝ, ℝ) I c s 1)
         (mfderiv 𝓘(ℝ, ℝ) I c s 1))
@@ -105,7 +107,7 @@ theorem acceleration_eq_curvatureVector_add_tangent
           (2 * curveSpeed g c x)) /
         curveSpeed g c x ^ 2) x :=
     hspeed.inv hne
-  have hsmul := covDerivAlong_smulFun g c
+  have hsmul := Connection.ParallelTransport.Derivative.covDerivAlong_smulFun g c
     (fun y : ℝ => (curveSpeed g c y)⁻¹)
     (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I c s 1) x hinv.differentiableAt hrep
   rw [show curveCurvature g c x = (curveSpeed g c x)⁻¹ •
@@ -138,4 +140,4 @@ theorem acceleration_eq_curvatureVector_add_tangent
   rw [hz, smul_add, smul_smul, smul_smul, hdi, neg_smul]
   abel
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

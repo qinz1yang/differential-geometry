@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem smallParabolicCurvature_iff_traced
-    {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ} :
+    {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ} :
     hasSmallParabolicCurvature H t p r ↔
       H.isTracedRegion t p r (r ^ 2) ((Real.sqrt 3 * r) ^ 2)⁻¹ := by
   constructor
@@ -34,7 +34,7 @@ theorem smallParabolicCurvature_iff_traced
     exact ⟨A, (A.isRmControlled_iff_isRmBoundedBy (by positivity)).mpr hA⟩
 
 theorem small_parabolic_curvature_restrict_iff
-    {H : ObservedHistory.{u}} {cut : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {cut : Icc (0 : ℝ) H.horizon}
     {t : Icc (0 : ℝ) (H.restrict cut).horizon} {p : ((H.restrict cut).stageAt t).Carrier}
     {r : ℝ} :
     hasSmallParabolicCurvature (H.restrict cut) t p r ↔

@@ -49,7 +49,7 @@ section GronwallBound
 variable {f : ℝ → E → E} {α : ℝ → E} {t₀ : ℝ}
 
 omit [CompleteSpace E] in
-theorem IsVariationalSolutionOn.norm_le_exp_of_mem_Icc
+theorem C1Regularity.norm_le_exp_of_mem_Icc
     {T M : ℝ} (hT : 0 ≤ T) (hM : 0 ≤ M)
     {δ : E} {y : ℝ → E}
     (hy : IsVariationalSolutionOn f α δ t₀ y (Icc (t₀ - T) (t₀ + T)))
@@ -67,7 +67,7 @@ section LinearMap
 variable {f : ℝ → E → E} {α : ℝ → E} {t₀ : ℝ}
 
 omit [CompleteSpace E] in
-theorem IsVariationalSolutionOn.unique_Icc
+theorem C1Regularity.unique_Icc
     {T : ℝ} (hT : 0 < T)
     (hA_cont : ContinuousOn (fun t => fderiv ℝ (f t) (α t)) (Icc (t₀ - T) (t₀ + T)))
     {δ : E} {y₁ y₂ : ℝ → E}
@@ -125,7 +125,7 @@ lemma variationalSolutionFun_linear
   have h₁₂ : IsVariationalSolutionOn f α (c₁ • δ₁ + c₂ • δ₂) t₀ y₁₂
       (Icc (t₀ - T) (t₀ + T)) :=
     variationalSolutionFun_isSolution hT hM hMT hA_cont hA_bd (c₁ • δ₁ + c₂ • δ₂)
-  exact (IsVariationalSolutionOn.unique_Icc hT hA_cont h₁₂ h₁₂_alt) ht
+  exact (C1Regularity.unique_Icc hT hA_cont h₁₂ h₁₂_alt) ht
 
 lemma variationalSolutionFun_norm_le
     {T M : ℝ} (hT : 0 < T) (hM : 0 ≤ M) (hMT : M * T < 1)

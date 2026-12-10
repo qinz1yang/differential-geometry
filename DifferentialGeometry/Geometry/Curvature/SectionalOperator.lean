@@ -7,19 +7,19 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalOp
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
+open Bundle Manifold DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open scoped Manifold ContDiff InnerProductSpace BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 abbrev SectionalOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem exists_pair_of_bivector_coordinates (c : Fin 3 → ℝ) :
     ∃ u v : Fin 3 → ℝ, ∀ i : Fin 3,
-      u (Tensor.LinearAlgebra.bivectorIndex3 i).1 * v (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
-        u (Tensor.LinearAlgebra.bivectorIndex3 i).2 * v (Tensor.LinearAlgebra.bivectorIndex3 i).1 = c i := by
-  simpa [DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3, Tensor.LinearAlgebra.bivectorIndex3] using
-    DifferentialGeometry.Tensor.LinearAlgebra.exists_pair_eq_bivector_coordinates c
+      u (Analysis.LinearAlgebra.bivectorIndex3 i).1 * v (Analysis.LinearAlgebra.bivectorIndex3 i).2 -
+        u (Analysis.LinearAlgebra.bivectorIndex3 i).2 * v (Analysis.LinearAlgebra.bivectorIndex3 i).1 = c i := by
+  simpa [DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3, Analysis.LinearAlgebra.bivectorIndex3] using
+    DifferentialGeometry.Analysis.LinearAlgebra.exists_pair_eq_bivector_coordinates c
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -49,10 +49,10 @@ private theorem exists_pair_for_curvature_quadratic
   have hv : ∀ i, B.repr v i = b i := fun i => congrArg (fun f => f i) (B.equivFun.apply_symm_apply b)
   have hcoeff : ∀ i : Fin 3,
       (∑ k : Fin 1, (1 : ℝ) *
-        (B.repr ((fun _ : Fin 1 => u) k) (Tensor.LinearAlgebra.bivectorIndex3 i).1 *
-          B.repr ((fun _ : Fin 1 => v) k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
-          B.repr ((fun _ : Fin 1 => u) k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 *
-          B.repr ((fun _ : Fin 1 => v) k) (Tensor.LinearAlgebra.bivectorIndex3 i).1)) = c i := by
+        (B.repr ((fun _ : Fin 1 => u) k) (Analysis.LinearAlgebra.bivectorIndex3 i).1 *
+          B.repr ((fun _ : Fin 1 => v) k) (Analysis.LinearAlgebra.bivectorIndex3 i).2 -
+          B.repr ((fun _ : Fin 1 => u) k) (Analysis.LinearAlgebra.bivectorIndex3 i).2 *
+          B.repr ((fun _ : Fin 1 => v) k) (Analysis.LinearAlgebra.bivectorIndex3 i).1)) = c i := by
     intro i
     simpa only [Fin.sum_univ_one, one_mul, hu, hv] using hab i
   have hgram := algebraicCurvatureIdentityQuadraticEval_eq_bivectorNormSq g x
@@ -94,14 +94,14 @@ theorem traceNormalizedCurvatureOperatorAt_inner_self_nonneg_of_sectionalCurvatu
     intro u v
     by_cases hli : LinearIndependent ℝ ![u, v]
     · have hden : 0 < sectionalCurvatureDenominator g x u v :=
-        Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g x u v hli
+        Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x u v hli
       have hden' : g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 ≠ 0 := by
-        rw [← Riemannian.sectionalCurvatureDenominator_def]
+        rw [← Riemann.sectionalCurvatureDenominator_def]
         exact ne_of_gt hden
       have hr := hsec u v hden'
-      rw [sectionalCurvature_eq_metricRm04StandardAt_div] at hr
+      rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hr
       have hden'' : 0 < g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 := by
-        rwa [Riemannian.sectionalCurvatureDenominator_def] at hden
+        rwa [Riemann.sectionalCurvatureDenominator_def] at hden
       have hm := mul_nonneg hr hden''.le
       rw [div_mul_cancel₀ _ (ne_of_gt hden'')] at hm
       change 0 ≤ metricRm04StandardAt g x u v v u
@@ -113,8 +113,8 @@ theorem traceNormalizedCurvatureOperatorAt_inner_self_nonneg_of_sectionalCurvatu
   rw [traceNormalizedCurvatureOperatorAt_inner_self]
   convert hcoord using 1
   simp [R, Bortho, metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt,
-    tensor04StandardAt, vec4_eq_four, DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3,
-    Tensor.LinearAlgebra.bivectorIndex3]
+    tensor04StandardAt, vec4_eq_four, DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3,
+    Analysis.LinearAlgebra.bivectorIndex3]
   rfl
 
 omit [BoundarylessManifold I M] in

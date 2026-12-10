@@ -363,7 +363,7 @@ theorem exists_doubleSeam_transport_of_eq_zero_on_collar
           ((mfderiv (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E)
               (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀) q).inverse
             (X (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀ q))).2 = 0) := by
-  refine DifferentialGeometry.Geometry.VectorField.exists_contMDiff_vectorField_extension_of_double
+  refine DifferentialGeometry.Topology.Double.exists_contMDiff_vectorField_extension_of_double
     I B J L r hr hrsmooth hz hn hI c hheight hsmall hc ha d hd b₀ V hV hsupp 0
     (Bundle.contMDiff_zeroSection (𝕜 := ℝ) (IB := J.prod 𝓘(ℝ, ℝ))
       (F := F × ℝ) (E := TangentSpace (J.prod 𝓘(ℝ, ℝ))))

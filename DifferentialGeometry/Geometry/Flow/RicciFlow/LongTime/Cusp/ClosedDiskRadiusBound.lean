@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem metricScalarAt_eq_of_locality (t : ℝ)
     {U : Opens (postStage F.observation t).Carrier} (G : SmoothRiemannianMetric (𝓡 3) U)
@@ -122,7 +122,7 @@ theorem radius_bound_of_scalar_lower_bound_on_closedDisk (t : ℝ)
         metricScalarAt (postMetric F.observation t) (diskExtension (ι.comp q) z) := by
       rw [← metricScalar_eq_scal, metricScalarAt_eq_of_locality t G
         (by rw [hQz]; exact hloc ⟨z, hz'⟩),
-        DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen]
+        DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricScalarAt_restrictOpen]
       congr 1
       have hd := diskExtension_coe (ι.comp q) ⟨z, hz'⟩
       change diskExtension (ι.comp q) z = (q ⟨z, hz'⟩ : (postStage F.observation t).Carrier)

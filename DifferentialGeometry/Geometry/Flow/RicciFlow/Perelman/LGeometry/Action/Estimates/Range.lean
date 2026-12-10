@@ -13,16 +13,15 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem lagrangian_integrable
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a ≤ b) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (lRegularizedLagrangian S T α) volume a b := by
@@ -38,7 +37,7 @@ private theorem lagrangian_integrable
   exact hLag
 
 private theorem potential_integrable
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a ≤ b) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (fun s => 2 * s ^ 2 * S.scalar (T - s ^ 2) (α s)) volume a b := by
@@ -52,7 +51,7 @@ private theorem potential_integrable
     (((continuous_const.mul (continuous_id.pow 2)).continuousOn).mul hc)
 
 private theorem regularized_integrability
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a ≤ b) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (lRegularizedSpeedSq S T α) volume a b ∧
@@ -71,7 +70,7 @@ private theorem regularized_integrability
   ring
 
 theorem riemannianEDistOf_le_of_lRegularizedAction_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric I M) (T a b A C Q : ℝ)
     (hab : a ≤ b) (hQ : 0 ≤ Q) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier)
@@ -94,7 +93,7 @@ theorem riemannianEDistOf_le_of_lRegularizedAction_le
     (Real.sqrt_le_sqrt (sub_le_sub_right hs.2 a)) (Real.sqrt_nonneg _)
 
 theorem riemannianEDistOf_lt_of_lRegularizedAction_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric I M) (T b A C Q r : ℝ)
     (hb : 0 ≤ b) (hQ : 0 ≤ Q)
     (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
@@ -111,7 +110,7 @@ theorem riemannianEDistOf_lt_of_lRegularizedAction_le
   let O : Set M := {z | riemannianEDistOf g (α 0) z < ENNReal.ofReal r}
   have hdcont : Continuous (fun z => riemannianEDistOf g (α 0) z) := by
     unfold riemannianEDistOf
-    exact continuous_riemannianEDist g (α 0)
+    exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g (α 0)
   have hKclosed : IsClosed K := isClosed_le hdcont continuous_const
   have hOopen : IsOpen O := isOpen_lt hdcont continuous_const
   have hOK : O ⊆ K := by
@@ -134,9 +133,9 @@ theorem riemannianEDistOf_lt_of_lRegularizedAction_le
     have hkinq : IntervalIntegrable (lRegularizedSpeedSq S T α) volume 0 q :=
       hkin.mono_set (by simpa only [uIcc_of_le hb, uIcc_of_le hq.1] using hsub)
     have hEint : IntervalIntegrable
-        (fun s => g.inner (α s) (lVelocity α s) (lVelocity α s)) volume 0 q := by
+        (fun s => g.inner (α s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s)) volume 0 q := by
       apply IntegrableOn.intervalIntegrable
-      simpa only [uIcc_of_le hq.1, lVelocity] using hE.mono_set hsub
+      simpa only [uIcc_of_le hq.1, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hE.mono_set hsub
     have hkinMono : (∫ s in (0 : ℝ)..q, lRegularizedSpeedSq S T α s) ≤
         ∫ s in (0 : ℝ)..b, lRegularizedSpeedSq S T α s := by
       apply intervalIntegral.integral_mono_interval le_rfl hq.1 hq.2
@@ -148,7 +147,7 @@ theorem riemannianEDistOf_lt_of_lRegularizedAction_le
         unfold curveEnergy
         apply intervalIntegral.integral_mono_on hq.1 hEint (hkinq.const_mul Q)
         intro s hs
-        exact hmetric s (hsub hs) (α s) (hstay s hs) (lVelocity α s)
+        exact hmetric s (hsub hs) (α s) (hstay s hs) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s)
       rw [intervalIntegral.integral_const_mul] at hcomp
       exact hcomp.trans (mul_le_mul_of_nonneg_left (hkinMono.trans hkinBound) hQ)
     have hed := edistOf_le_budget g hq.1 (hα.contMDiffOn.mono hsub)

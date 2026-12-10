@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric
 
 theorem blockRestrict_congr {κ : Type*} {V : κ → Type*}
     [∀ t, NormedAddCommGroup (V t)] [∀ t, InnerProductSpace ℝ (V t)]

@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -22,9 +21,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_prepared_scalar_bad_regimes
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters) {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ}
     {A : ℝ} (hA : 0 < A) (hnot : ¬ LargerBallScalarAt F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
@@ -39,7 +38,7 @@ theorem exists_prepared_scalar_bad_regimes
       (∀ i, ∀ s ∈ Icc ((t i : ℝ) / 2) (t i), delta s < alpha A s) ∧
       (∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory
         (t i) (p i) (r i)) ∧
-      (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ ballVolume
+      (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
         ((F.tower.history (idx i)).toHistory.stageMetric
           ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i)) ∧
       (∀ i, r i ≤ Real.sqrt (t i : ℝ) / ((i : ℝ) + 1)) ∧
@@ -86,7 +85,6 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -94,7 +92,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_regularized_scalar_bad_sequence
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {A : ℝ} (hA : 0 < A)
     (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
@@ -102,7 +100,7 @@ theorem exists_regularized_scalar_bad_sequence
     (r : ℕ → ℝ) (htime : ∀ i, 2 * r i ^ 2 < (t i : ℝ))
     (hsmall : ∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory
       (t i) (p i) (r i))
-    (hvol : ∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ ballVolume
+    (hvol : ∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       ((F.tower.history (idx i)).toHistory.stageMetric
         ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i))
     (hx : ∀ i, x i ∈ riemannianBallOf
@@ -139,7 +137,7 @@ theorem exists_regularized_scalar_bad_sequence
       (∀ i, 2 * ρ i ^ 2 < (τ i : ℝ)) ∧
       (∀ i, hasSmallParabolicCurvature (F.tower.history (N i)).toHistory
         (τ i) (p' i) (ρ i)) ∧
-      (∀ i, ENNReal.ofReal (Anew⁻¹ * ρ i ^ 3) ≤ ballVolume
+      (∀ i, ENNReal.ofReal (Anew⁻¹ * ρ i ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
         ((F.tower.history (N i)).toHistory.stageMetric
           ((F.tower.history (N i)).toHistory.activeStage (τ i)) (τ i)) (p' i) (ρ i)) ∧
       (∀ i, x' i ∈ riemannianBallOf
@@ -225,7 +223,6 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -233,16 +230,16 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem native_forward_split
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (A : ℝ) (hA : 0 < A)
     (idx : ℕ → ℕ) :
-    let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+    let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
     ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
       (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
       (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
       (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
       (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-        ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+        DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
       (∀ i, x i ∈ riemannianBallOf
         ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
       Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -250,14 +247,14 @@ theorem native_forward_split
         ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (x i) * r i ^ 2) atTop atTop →
       Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
     ∃ N : ℕ → ℕ,
-    let H' : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (N i)).toHistory
+    let H' : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (N i)).toHistory
     ∃ (τ : ∀ i, Icc (0 : ℝ) (H' i).horizon) (s : ℕ → RegularSlice F.observation)
       (p' x' : ∀ i, ((H' i).stageAt (τ i)).Carrier) (ρ : ℕ → ℝ),
       (∀ i, (s i).time = (τ i : ℝ)) ∧
       (∀ i, 2 * ρ i ^ 2 < (τ i : ℝ)) ∧
       (∀ i, hasSmallParabolicCurvature (H' i) (τ i) (p' i) (ρ i)) ∧
       (∀ i, ENNReal.ofReal ((32768 * Real.exp 3 * A)⁻¹ * ρ i ^ 3) ≤
-        ballVolume ((H' i).stageMetric ((H' i).activeStage (τ i)) (τ i)) (p' i) (ρ i)) ∧
+        DifferentialGeometry.Geometry.Measure.ballVolume ((H' i).stageMetric ((H' i).activeStage (τ i)) (τ i)) (p' i) (ρ i)) ∧
       (∀ i, x' i ∈ riemannianBallOf
         ((H' i).stageMetric ((H' i).activeStage (τ i)) (τ i)) (p' i)
           ((32768 * Real.exp 3 * A) * ρ i)) ∧

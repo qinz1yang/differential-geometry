@@ -17,13 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -39,28 +33,28 @@ private local instance flatBorelE : BorelSpace E := ⟨rfl⟩
 private local instance flatMeasurableM : MeasurableSpace M := borel M
 private local instance flatBorelM : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem flowMetricBall_volume_eq_euclidean_of_flat_noncollapsed
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (time : D.FlowTime)
     (hcomplete : RiemannianMetricComplete (S.metric (time : ℝ)))
-    (hflat : ∀ y : M, FlowMetricBall.rmNormSq S (time : ℝ) y = 0)
+    (hflat : ∀ y : M, Noncollapsing.FlowMetricBall.rmNormSq S (time : ℝ) y = 0)
     {κ : ℝ} (hκ : 0 < κ)
-    (hNC : ∀ B : FlowMetricBall S time, B.IsSpatiallyKappaNoncollapsed κ)
-    (B : FlowMetricBall S time) :
+    (hNC : ∀ B : Noncollapsing.FlowMetricBall S time, B.IsSpatiallyKappaNoncollapsed κ)
+    (B : Noncollapsing.FlowMetricBall S time) :
     B.volume = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
       ENNReal.ofReal (B.radius ^ Module.finrank ℝ E) := by
-  have hflatMetric : ∀ y : M, Tensor0SBundle.normSq0S (I := I)
+  have hflatMetric : ∀ y : M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
       (S.metric (time : ℝ)) y 4
       (metricRm04At (I := I) (S.metric (time : ℝ)) y) = 0 := hflat
   change riemannianVolumeMeasure (I := I) (M := M) (S.metric (time : ℝ))
       (riemannianBallOf (S.metric (time : ℝ)) B.center B.radius) = _
-  apply _root_.DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_eq_euclidean_of_flat_of_noncollapsed
+  apply _root_.DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_eq_euclidean_of_flat_of_noncollapsed
     (S.metric (time : ℝ)) hcomplete hflatMetric hκ _ B.center B.radius_pos
   intro p r hr hcurv
-  let ball : FlowMetricBall S time := ⟨p, r, hr⟩
+  let ball : Noncollapsing.FlowMetricBall S time := ⟨p, r, hr⟩
   have hcontrolled : ball.IsSpatiallyRmControlled := hcurv
   have hvolume : ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := M) (S.metric (time : ℝ))

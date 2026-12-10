@@ -102,7 +102,7 @@ theorem exists_openSimplex_radialSection (n : ℕ) :
 
 end DifferentialGeometry.Simplex
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.Simplex
 
 open DifferentialGeometry.Simplex
 
@@ -111,4 +111,4 @@ theorem exists_open_simplex_radial_section :
       ∀ b, radialRetraction (s b).val = b := by
   simpa using exists_openSimplex_radialSection 2
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.Simplex

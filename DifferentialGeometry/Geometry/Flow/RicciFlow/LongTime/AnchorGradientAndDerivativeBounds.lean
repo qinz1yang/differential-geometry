@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindo
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,33 +14,32 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood
-open ObservedHistory
+open EventData.ObservedHistory
 
-theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hgradLStar_of_anchor {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
-    (hC2 : 0 ≤ C2) {pF : CutoffParameters}
+    (hC2 : 0 ≤ C2) {pF : Surgery.Topology.CutoffParameters}
     (recordsAll : ∀ n (e : Fin (F.tower.history n).eventCount),
-      GeometricCutoffRecord (F.tower.history n).toHistory e pF)
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e pF)
     (hmargin :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -81,14 +79,14 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ENNReal.ofReal δ) :
       ∀ (T r : ℝ), 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -124,8 +122,8 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
                 (t - v') * max (max 4 Cg * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) ≤
                   1 / (2 * max (Ctime : ℝ) 1) →
-                ∀ ξ : TangentSpace ThreeModel z,
-                  |scalarDifferential ((Kh k).event (i k)).incoming.flow v' z ξ| ≤
+                ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
+                  |Evolution.Curvature.scalarDifferential ((Kh k).event (i k)).incoming.flow v' z ξ| ≤
                     (C2.toNNReal : ℝ) * ((Kh k).event (i k)).incoming.flow.scalar v' z *
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
@@ -196,7 +194,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
             ((Kh k).activeStage_mono (hsT k))) (y k) +
         ENNReal.ofReal (r / Real.sqrt (R k)) := by
-    simpa only [ObservedHistory.stageMetric_castSucc_apply] using hmt
+    simpa only [EventData.ObservedHistory.stageMetric_castSucc_apply] using hmt
   have hL2 : (2 : ℝ) ≤ L k := by
     have := Real.sqrt_nonneg MC
     linarith only [hLk, this, hρg0, hr]
@@ -216,7 +214,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hMpos : 0 < max (Λ * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) :=
       lt_of_lt_of_le (mul_pos hΛ0 hRk0) (le_max_left _ _)
     have hRq := DifferentialGeometry.Analysis.le_max_mul_div (X := ((Kh k).event (i k)).incoming.flow.scalar t z) (Rn := R k) hΛ0
-    have hlow := DifferentialGeometry.RicciFlow.Surgery.Topology.pa_lower (σ := (σ k : ℝ)) (σ₁ := -1) (X := 0) hRk0 hRq hβ0 hβ1 ht2 le_rfl
+    have hlow := DifferentialGeometry.RicciFlow.LongTime.pa_lower (σ := (σ k : ℝ)) (σ₁ := -1) (X := 0) hRk0 hRq hβ0 hβ1 ht2 le_rfl
     have e2 : ((0 : ℝ) - -1 + 1) / R k = 2 / R k := by norm_num
     rw [e2] at hlow
     have hwτ := DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hΛ0 hMpos hg
@@ -246,12 +244,12 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
         ENNReal.ofReal (r / Real.sqrt (R k)) := le_of_lt hz
     have hxG := DifferentialGeometry.Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le hδ.le hδ.le
       (show r + r ≤ (L k - 2 * ρg) / 2 by linarith only [hLk, hρg0, Real.sqrt_nonneg MC]) hmt' hzp
-    have hd := ObservedHistory.windowSeed_pointAnchor hC2 (Kh k) (haT k) (hsT k) (has k)
+    have hd := EventData.ObservedHistory.windowSeed_pointAnchor hC2 (Kh k) (haT k) (hsT k) (has k)
       (hsm k) (hclock k) (seedTrace k) (le_refl (0 : ℝ))
-      (fun τ x => ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
+      (fun τ x => EventData.ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
       (y k) hRk0 (hgood k) (i k) h1 h2 ht.2 hRq hΛ0
       ((mul_le_mul_of_nonneg_right hΛ4 hRk0.le).trans (DifferentialGeometry.Analysis.mul_le_mul_max_div hΛ0))
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.shrunk_budget (Ct := Ctime) hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
+      (DifferentialGeometry.RicciFlow.LongTime.shrunk_budget (Ct := Ctime) hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
       ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hΛ0) v' hwτ hv't hv'1
     exact ⟨⟨hav.trans hwτ, hσL.trans hwτ⟩, hd⟩
   intro z hz v' hv' hwin hRv' hg ξ
@@ -260,21 +258,21 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R k) (L k) (hgood k) (i k) v' hv'.1 (hv'.2.trans ht.2) haτ (hv'.2.le.trans htσ) hLτ h1 h2 z
     hd ((mul_le_mul_of_nonneg_right hCg4 hRk0.le).trans hRv'.le) ξ
 
-theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hderivLStar_of_anchor_threeCase {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
-    (hC2 : 0 ≤ C2) {pF : CutoffParameters}
+    (hC2 : 0 ≤ C2) {pF : Surgery.Topology.CutoffParameters}
     (recordsAll : ∀ n (e : Fin (F.tower.history n).eventCount),
-      GeometricCutoffRecord (F.tower.history n).toHistory e pF)
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e pF)
     (hmargin :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -314,14 +312,14 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
                 ENNReal.ofReal δ)
     (hsupply :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -347,35 +345,35 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
-        ∀ᶠ k in atTop, ∃ (Q : ℝ) (pp : CutoffParameters) (T₀ : ℝ)
+        ∀ᶠ k in atTop, ∃ (Q : ℝ) (pp : Surgery.Topology.CutoffParameters) (T₀ : ℝ)
           (recs : ∀ e : Fin (Kh k).eventCount, T₀ ≤ (Kh k).time e.succ →
-            GeometricCutoffRecord (Kh k) e pp),
+            Surgery.Topology.GeometricCutoffRecord (Kh k) e pp),
           0 < Q ∧
           (∀ e : Fin (Kh k).eventCount, e.castSucc ≤ (i k).castSucc →
             ((Kh k).event e).incoming.DerivativeBoundBefore Ctime Q ((Kh k).time e.succ)) ∧
           T₀ ≤ (σ k : ℝ) - 2 / R k ∧
           (∀ e he b, ((recs e he).static b).hasCanonicalWindow) ∧
-          pp.modelAccuracy ≤ 1 / 2 ∧ StandardCap.transitionEnd + 10 < pp.modelRadius ∧
+          pp.modelAccuracy ≤ 1 / 2 ∧ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < pp.modelRadius ∧
           (∀ (e : Fin (Kh k).eventCount) (he : T₀ ≤ (Kh k).time e.succ)
             (w : ((Kh k).stage e.succ).Carrier),
             (∀ b, metricScalarAt ((Kh k).event e).outputMetric w <
               ((recs e he).static b).neck.scale / 2) →
             ¬ ∃ (b : ((Kh k).event e).RetainedBoundaryIndex)
-              (x : standardCapWindow pp.modelRadius),
+              (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
               w = ((recs e he).static b).window x ∧ ‖x.val‖ < pp.modelRadius) ∧
           (∀ (e : Fin (Kh k).eventCount) (he : T₀ ≤ (Kh k).time e.succ) b,
             (σ k : ℝ) - 2 / R k < (Kh k).time e.succ → e.succ ≤ (i k).castSucc →
             max 6 (8 * Q) < ((recs e he).static b).neck.scale)) :
       ∀ (T r : ℝ), 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -408,7 +406,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
               ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
-              ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
+              ∀ (B : Surgery.Topology.BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
                 (hij : i'.castSucc < (i k).castSucc),
               ∀ v' ∈ Ioo ((Kh k).time i'.castSucc) ((Kh k).time i'.succ), t - T / R k ≤ v' →
@@ -502,7 +500,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
             ((Kh k).activeStage_mono (hsT k))) (y k) +
         ENNReal.ofReal (r / Real.sqrt (R k)) := by
-    simpa only [ObservedHistory.stageMetric_castSucc_apply] using hmt
+    simpa only [EventData.ObservedHistory.stageMetric_castSucc_apply] using hmt
   have hL2 : (2 : ℝ) ≤ L k := by
     have := Real.sqrt_nonneg MC
     linarith only [hLk, this, hρg0, hr]
@@ -522,7 +520,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
     have hMpos : 0 < max (Λ * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) :=
       lt_of_lt_of_le (mul_pos hΛ0 hRk0) (le_max_left _ _)
     have hRq := DifferentialGeometry.Analysis.le_max_mul_div (X := ((Kh k).event (i k)).incoming.flow.scalar t z) (Rn := R k) hΛ0
-    have hlow := DifferentialGeometry.RicciFlow.Surgery.Topology.pa_lower (σ := (σ k : ℝ)) (σ₁ := -1) (X := 0) hRk0 hRq hβ0 hβ1 ht2 le_rfl
+    have hlow := DifferentialGeometry.RicciFlow.LongTime.pa_lower (σ := (σ k : ℝ)) (σ₁ := -1) (X := 0) hRk0 hRq hβ0 hβ1 ht2 le_rfl
     have e2 : ((0 : ℝ) - -1 + 1) / R k = 2 / R k := by norm_num
     rw [e2] at hlow
     have hwτ := DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hΛ0 hMpos hg
@@ -552,12 +550,12 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
         ENNReal.ofReal (r / Real.sqrt (R k)) := le_of_lt hz
     have hxG := DifferentialGeometry.Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le hδ.le hδ.le
       (show r + r ≤ (L k - 2 * ρg) / 2 by linarith only [hLk, hρg0, Real.sqrt_nonneg MC]) hmt' hzp
-    have hd := ObservedHistory.windowSeed_pointAnchor hC2 (Kh k) (haT k) (hsT k) (has k)
+    have hd := EventData.ObservedHistory.windowSeed_pointAnchor hC2 (Kh k) (haT k) (hsT k) (has k)
       (hsm k) (hclock k) (seedTrace k) (le_refl (0 : ℝ))
-      (fun τ x => ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
+      (fun τ x => EventData.ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
       (y k) hRk0 (hgood k) (i k) h1 h2 ht.2 hRq hΛ0
       ((mul_le_mul_of_nonneg_right hΛ4 hRk0.le).trans (DifferentialGeometry.Analysis.mul_le_mul_max_div hΛ0))
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.shrunk_budget (Ct := Ctime) hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
+      (DifferentialGeometry.RicciFlow.LongTime.shrunk_budget (Ct := Ctime) hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
       ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hΛ0) v' hwτ hv't hv'1
     exact ⟨⟨hav.trans hwτ, hσL.trans hwτ⟩, hd⟩
   have hΛCg : Λ = Cg := by rw [hΛdef]; exact max_eq_right hCg4
@@ -594,9 +592,9 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
     have hthr : Λ * R k < ((Kh k).event i').incoming.flow.scalar v'
         (B.point i'.castSucc hf hij.le) := by rw [hΛCg]; exact hRv'
     have htσl : t < (σ k : ℝ) := by rw [hσs]; exact ht.2
-    exact ObservedHistory.prevDeriv_threeCase hC2 (Kh k) (haT k) (hsT k) (has k) (hsm k)
+    exact EventData.ObservedHistory.prevDeriv_threeCase hC2 (Kh k) (haT k) (hsT k) (has k) (hsm k)
       (hclock k) (hone k) (seedTrace k)
-      (fun τ x => ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
+      (fun τ x => EventData.ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
       (y k) hR1 (hgood k) (i k) hσs h1 h2 hΛ4 hr hLbig haSk ht1 htσl ht2' hmt' z hz B i' hf hij
       v' hv' hg' hthr hQ hslab recs (hT₀.trans hv'σ) (fun _ => rfl) hcan hacc hDm hnc
       (fun e he b hve he4 => hsep e he b (lt_of_le_of_lt hv'σ hve) he4)
@@ -606,4 +604,4 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
       (R k) (L k) (hgood k) (i k) v' hv'.1 (hv'.2.trans ht.2) haτ (hv'.2.le.trans htσ) hLτ h1 h2 z
       hd ((mul_le_mul_of_nonneg_right hCg4 hRk0.le).trans hRv'.le)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

@@ -10,8 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.ThreeManifold.EventData
+open DifferentialGeometry.Geometry.Metric.Convergence
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -33,10 +33,10 @@ theorem metricSmoothUpTo_normFamily (Q : OrientedThreeStage.{u}) (G : ℝ → Q.
   refine ⟨U, hU, hp, hUb, V ∩ Ioi 0, hV.inter isOpen_Ioi, ⟨htV, htpos⟩,
     (fun z i j => z.1⁻¹ * A z i j), ?_, ?_⟩
   · intro i j
-    have hinv : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞ (fun z : ℝ × Q.Carrier => z.1⁻¹)
+    have hinv : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ, ℝ) ∞ (fun z : ℝ × Q.Carrier => z.1⁻¹)
         ((V ∩ Ioi 0) ×ˢ U) := by
       have h1 : ContDiffOn ℝ ∞ (fun x : ℝ => x⁻¹) {0}ᶜ := contDiffOn_inv ℝ
-      have h2 := h1.contMDiffOn.comp (contMDiff_fst (I := 𝓘(ℝ, ℝ)) (J := ThreeModel)
+      have h2 := h1.contMDiffOn.comp (contMDiff_fst (I := 𝓘(ℝ, ℝ)) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         (M := ℝ) (N := Q.Carrier)).contMDiffOn
         (s := (V ∩ Ioi 0) ×ˢ U) (t := {0}ᶜ)
         (fun z hz => ne_of_gt hz.1.2)
@@ -55,7 +55,7 @@ theorem exists_metricDerivNorm_le_of_metricSmoothUpTo (Q : OrientedThreeStage.{u
     ⟨3, (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis, hG.toSmoothMetricFamilyUpTo Q⟩
   obtain ⟨ε1, hε1, hε1ε0, hbound⟩ :=
     DifferentialGeometry.exists_metricDerivNorm_le_of_metricSmoothUpTo
-      (I := ThreeModel) (M := Q.Carrier) G ha hε0 hgen hε
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := Q.Carrier) G ha hε0 hgen hε
   refine ⟨ε1, hε1, hε1ε0, ?_⟩
   intro t hat hta x j hj
   have h := hbound t hat hta x j hj

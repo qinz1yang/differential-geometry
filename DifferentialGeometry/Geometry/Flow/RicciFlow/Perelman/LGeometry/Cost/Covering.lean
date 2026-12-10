@@ -21,10 +21,10 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M] [PreconnectedSpace M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-  [CompactSpace N] [PreconnectedSpace N] {D : RealTimeInterval}
+  [CompactSpace N] [PreconnectedSpace N] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lCost_basepoint_add_bound_of_compact
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hregular : Iic T ⊆ D.regular)
     (hscalar : ∀ t ≤ T, ∀ y : M, 0 ≤ S.scalar t y) (p : M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p' q : M, ∀ tau : ℝ, 1 < tau →
@@ -64,13 +64,13 @@ theorem exists_lCost_basepoint_add_bound_of_compact
   have hjoin := lCost_le_add_lRegularizedAction_of_curvature_bound_on_carrier
     S hS K T zero_lt_one hroot
     (by simpa only [hroot2] using (hreg tau).trans D.regular_subset)
-    (by simpa only [hroot2, SolutionFamily.rm04, metricRm04_apply, SolutionFamily.family_metric] using hK) p alpha halpha
+    (by simpa only [hroot2, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hK) p alpha halpha
   rw [hroot2, haend, one_pow] at hjoin
   have hb := hbound (alpha 1)
   linarith
 
 theorem exists_lCost_covering_sub_le_of_compact
-    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
     (p : M → N) (hp : IsLocalDiffeomorph I I ∞ p) (hcover : IsCoveringMap p)
     (T : ℝ) (hregular : Iic T ⊆ D.regular)
     (hscalar : ∀ t ≤ T, ∀ y : N, 0 ≤ S.scalar t y) (x : M) :
@@ -81,7 +81,7 @@ theorem exists_lCost_covering_sub_le_of_compact
   have hU : IsSolutionOn U D := hS.localPullback p hp
   have hscalarU : ∀ t ≤ T, ∀ y : M, 0 ≤ U.scalar t y := by
     intro t ht y
-    rw [SolutionFamily.localPullback_scalar]
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.localPullback_scalar]
     exact hscalar t ht (p y)
   obtain ⟨C, hC, hbound⟩ := exists_lCost_basepoint_add_bound_of_compact U hU T hregular hscalarU x
   refine ⟨C, hC, ?_⟩

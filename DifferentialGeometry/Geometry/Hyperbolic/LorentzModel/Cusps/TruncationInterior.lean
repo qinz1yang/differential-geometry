@@ -55,27 +55,27 @@ instance instBoundarylessManifoldInterior {H : FiniteVolumeHyperbolicModel} (Tr 
 instance instSigmaCompactSpaceInterior {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
     SigmaCompactSpace Tr.core.interior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen Tr.core.model Tr.core.interior.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen Tr.core.model Tr.core.interior.isOpen)
 
 end DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
 
 variable {m : ℕ}
 
 local instance TruncationInterior.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
 private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance (Δ : Subgroup (PO (m + 1) 1)) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ Δ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 variable {Γ : Subgroup (PO (m + 1) 1)} [DiscreteTopology Γ]
   [IsCancelSMul Γ (HUpper (m + 1))] {r : ℝ}
@@ -92,10 +92,10 @@ local notation "K" => 𝓘(ℝ, Fin m → ℝ)
 local notation "J" => ModelWithCorners.prod K 𝓘(ℝ, ℝ)
 
 private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
 private local instance : IsCancelSMul P (HUpper (m + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
 private local instance : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
@@ -173,7 +173,7 @@ private theorem exists_diffeomorph_interior_image_of_retained
       (∀ x : U, x.val ∈ e '' retained → f x = x.val) ∧
       ∀ y ∈ e '' retained, (f.symm y).val = y := by
   let U : TopologicalSpace.Opens M₁ := ⟨interior core, isOpen_interior⟩
-  let restriction := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo
+  let restriction := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo
     E.toPartialDiffeomorph (U := U) (subset_univ _)
   let V : TopologicalSpace.Opens M₂ :=
     ⟨(E : M₁ → M₂) '' (U : Set M₁), DifferentialGeometry.image_opens_isOpen
@@ -229,29 +229,29 @@ private theorem exists_diffeomorph_interior_retained_image
     (Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) (fun ξ => R ξ / 2))
     ψ hψ hψi
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
-open Horospherical (Horizontal)
-open HorosphereProjection (quotientHorosphereCoordinates)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (Horizontal)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
 open DifferentialGeometry.Topology.ThreeManifold
 
 local instance TruncationInterior.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     ContinuousConstSMul Δ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ Δ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 variable {Γ : Subgroup (PO (2 + 1) 1)} [DiscreteTopology Γ]
   [IsCancelSMul Γ (HUpper (2 + 1))] {r : ℝ}
@@ -267,7 +267,7 @@ local notation "S" ξ =>
 
 local instance instIsCancelSMulTruncationInterior (ξ : D.centers) :
     IsCancelSMul (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val)) (HUpper (2 + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2)
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 2)
     (show endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val) ≤ Γ from inf_le_left)
 
 local instance TruncationInterior.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
@@ -322,11 +322,11 @@ private theorem exists_complete_metric_interior_retained_core
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace Tr.core.model ∞ (M := Tr.core.interior)
     let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
     ∃ ψ : Tr.core.interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier,
-      let g := Diffeomorph.pullbackMetric H.metric ψ
+      let g := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric H.metric ψ
       DifferentialGeometry.RiemannianMetricComplete g ∧
       hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) Tr.core.interior g univ =
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) Tr.core.interior g univ =
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
       (∀ x y : Tr.core.interior,
         riemannianEDistOf g x y = riemannianEDistOf H.metric (ψ x) (ψ y)) ∧
       (∀ x, Tr.inclusion x.val ∈ e '' Topology.cylindricalCore
@@ -341,10 +341,10 @@ private theorem exists_complete_metric_interior_retained_core
   let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
   let ψ := A.symm.trans f
   refine ⟨ψ, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa only [Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
+  · simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
       Geometry.Metric.riemannianMetricComplete_pullbackMetricCross H.complete ψ
   · intro x v w hvw
-    rw [Geometry.Riemannian.sectionalCurvature_pullback]
+    rw [Curvature.Riemann.sectionalCurvature_pullback]
     apply H.curvature
     let L := ψ.mfderivToContinuousLinearEquiv (by simp) x
     have hL : LinearIndependent ℝ (L.toLinearMap ∘ ![v, w]) :=
@@ -356,11 +356,11 @@ private theorem exists_complete_metric_interior_retained_core
     let : BorelSpace H.Carrier := ⟨rfl⟩
     let : MeasurableSpace Tr.core.interior := borel Tr.core.interior
     let : BorelSpace Tr.core.interior := ⟨rfl⟩
-    rw [Integral.Measure.riemannianVolumeMeasure_pullback]
+    rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback]
     exact MeasureTheory.Measure.map_apply_of_aemeasurable ψ.symm.continuous.measurable.aemeasurable
       MeasurableSet.univ |>.trans (by rw [preimage_univ])
   · intro x y
-    simpa only [Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
+    simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
       Geometry.Metric.edistOf_pullbackMetricCross H.metric ψ x y
   · exact hf
   · exact hfi
@@ -387,8 +387,8 @@ theorem exists_hyperbolicTruncation_with_complete_interior_of_translation_lattic
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
     (a : D.centers → PO 3 1)
-    (ha : ∀ ξ, (HyperbolicBoundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul
-      (a ξ) ξ.val = MobiusBoundary.ptInfty)
+    (ha : ∀ ξ, (LorentzModel.Boundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul
+      (a ξ) ξ.val = LorentzModel.Boundary.MobiusTransformations.ptInfty)
     (Λ : D.centers → Submodule ℤ (Horizontal 2))
     [∀ ξ, DiscreteTopology (Λ ξ)] [∀ ξ, IsZLattice ℝ (Λ ξ)]
     (hP : ∀ ξ,
@@ -418,10 +418,10 @@ theorem exists_hyperbolicTruncation_with_complete_interior_of_translation_lattic
               Quotient.mk (MulAction.orbitRel
                 (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val))
                 (HUpper (2 + 1)))
-                ((HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul (a ξ)⁻¹
-                  (Horospherical.ofCoords (((b ξ).ofZLatticeBasis ℝ (Λ ξ)).equivFunL.symm t)
+                ((LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul (a ξ)⁻¹
+                  (Horosphere.ofCoords (((b ξ).ofZLatticeBasis ℝ (Λ ξ)).equivFunL.symm t)
                     (Real.exp (Real.log
-                      (BusemannCocycle.poConfFactor (Nat.le_add_left 1 2) (a ξ) ξ.val) -
+                      (Busemann.poConfFactor (Nat.le_add_left 1 2) (a ξ) ξ.val) -
                         D.level ξ)) (Real.exp_pos _)))) ∧
           (∀ (ξ : D.centers) (x : Horizontal 2),
             (F ξ).symm (quotientHorosphereCoordinates
@@ -432,11 +432,11 @@ theorem exists_hyperbolicTruncation_with_complete_interior_of_translation_lattic
           (let _ := DifferentialGeometry.Manifold.interiorChartedSpace Tr.core.model ∞ (M := Tr.core.interior)
           let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
           ∃ ψ : Tr.core.interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier,
-            let g := Diffeomorph.pullbackMetric H.metric ψ
+            let g := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric H.metric ψ
             DifferentialGeometry.RiemannianMetricComplete g ∧
             hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧
-            Integral.Measure.riemannianVolumeMeasure (𝓡 3) Tr.core.interior g univ =
-              Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) Tr.core.interior g univ =
+              Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
             (∀ x y : Tr.core.interior,
               riemannianEDistOf g x y = riemannianEDistOf H.metric (ψ x) (ψ y)) ∧
             (∀ x, Tr.inclusion x.val ∈ e '' Topology.cylindricalCore
@@ -450,4 +450,4 @@ theorem exists_hyperbolicTruncation_with_complete_interior_of_translation_lattic
     (fun _ _ _ _ Tr _ hcore =>
       exists_complete_metric_interior_retained_core D H e he R hR Tr hcore)
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

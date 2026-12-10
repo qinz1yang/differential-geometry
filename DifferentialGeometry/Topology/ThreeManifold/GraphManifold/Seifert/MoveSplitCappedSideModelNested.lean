@@ -66,11 +66,11 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold (isLocalDiffeomorphAt_of_injective_mfderiv)
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 
 def blaschkeVal (a : ℝ) (z : ℂ) : ℂ := (z + a) / (1 + (a : ℂ) * z)
@@ -217,7 +217,6 @@ theorem exists_nestedPoint_eq (hc : ContinuousOn c (Icc 0 3)) (hrc : ContinuousO
 
 section LocalDiffeo
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening
 
 theorem hasDerivAt_coe_cexp (t : ℝ) :
     HasDerivAt (fun s : ℝ => (cexp s : ℂ)) (2 * Real.pi * Complex.I * (cexp t : ℂ)) t := by
@@ -328,4 +327,4 @@ theorem isLocalDiffeomorphAt_nestedPoint {O : Set ℝ} (hO : IsOpen O)
 
 end LocalDiffeo
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
 section BlockEvolution
 
-open DifferentialGeometry.Analysis.Spectral
 
 set_option autoImplicit false
 
@@ -243,7 +242,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped BigOperators
-open DifferentialGeometry.Tensor.QuadraticForm
+open DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 
 theorem hamiltonGram_reaction_eq_hamiltonReactionPolynomial
     {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -284,7 +283,6 @@ end DifferentialGeometry.Analysis.Spectral
 end
 end HamiltonGramReaction
 
-open DifferentialGeometry.Analysis.Spectral
 
 set_option autoImplicit false
 
@@ -502,12 +500,12 @@ private theorem abs_four_sum_quadratic_le
       |A a b| <= (Fintype.card Idx : Real) ^ 2 * C := by
     intro a b
     have h :=
-      DifferentialGeometry.Tensor0SBundle.abs_double_sum_le_card_mul_card_mul_of_bound
+      DifferentialGeometry.Geometry.TensorField.Coordinates.abs_double_sum_le_card_mul_card_mul_of_bound
         (fun c d => F a b c d) C (hF a b)
     simpa only [A, pow_two] using h
   have hnonneg : 0 <= (Fintype.card Idx : Real) ^ 2 * C :=
     mul_nonneg (sq_nonneg _) hC
-  have hquad := DifferentialGeometry.Tensor0SBundle.abs_quadratic_sum_le
+  have hquad := DifferentialGeometry.Geometry.TensorField.Coordinates.abs_quadratic_sum_le
     A X ((Fintype.card Idx : Real) ^ 2 * C) hnonneg hA
   calc
     |∑ a, ∑ b, A a b * X a * X b| <=
@@ -552,12 +550,12 @@ private theorem abs_five_sum_matrix_vector_le
       |A p c| <= (Fintype.card Idx : Real) ^ 2 * C := by
     intro p c
     have h :=
-      DifferentialGeometry.Tensor0SBundle.abs_double_sum_le_card_mul_card_mul_of_bound
+      DifferentialGeometry.Geometry.TensorField.Coordinates.abs_double_sum_le_card_mul_card_mul_of_bound
         (fun d e => F p.1 p.2 c d e) C (hF p.1 p.2 c)
     simpa only [A, pow_two] using h
   have hnonneg : 0 <= (Fintype.card Idx : Real) ^ 2 * C :=
     mul_nonneg (sq_nonneg _) hC
-  have hbilinear := DifferentialGeometry.Tensor0SBundle.abs_bilinear_sum_le
+  have hbilinear := DifferentialGeometry.Geometry.TensorField.Coordinates.abs_bilinear_sum_le
     A Up W ((Fintype.card Idx : Real) ^ 2 * C) hnonneg hA
   have hUp :
       (∑ p, (Up p) ^ 2) = ∑ a, ∑ b, (U a b) ^ 2 := by
@@ -603,13 +601,13 @@ private theorem abs_six_sum_matrix_quadratic_le
       |A p q| <= (Fintype.card Idx : Real) ^ 2 * C := by
     intro p q
     have h :=
-      DifferentialGeometry.Tensor0SBundle.abs_double_sum_le_card_mul_card_mul_of_bound
+      DifferentialGeometry.Geometry.TensorField.Coordinates.abs_double_sum_le_card_mul_card_mul_of_bound
         (fun e f => F p.1 p.2 q.1 q.2 e f) C
         (hF p.1 p.2 q.1 q.2)
     simpa only [A, pow_two] using h
   have hnonneg : 0 <= (Fintype.card Idx : Real) ^ 2 * C :=
     mul_nonneg (sq_nonneg _) hC
-  have hquad := DifferentialGeometry.Tensor0SBundle.abs_quadratic_sum_le
+  have hquad := DifferentialGeometry.Geometry.TensorField.Coordinates.abs_quadratic_sum_le
     A Up ((Fintype.card Idx : Real) ^ 2 * C) hnonneg hA
   have hUp :
       (∑ p, (Up p) ^ 2) = ∑ a, ∑ b, (U a b) ^ 2 := by

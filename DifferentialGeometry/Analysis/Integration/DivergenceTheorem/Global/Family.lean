@@ -10,16 +10,16 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix ENNReal
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -35,8 +35,8 @@ theorem integral_smul_laplacian_sub_eq_zero_family
             h x * ΔG (I := I) (g_fam t) ⟨_, hf⟩ x)
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) = 0 := by
   rw [riemannianMeasureFamily_def]
-  exact green_second_integral_smul_laplacian_sub_eq_zero (I := I) (g_fam t) hf hh
+  exact Green.green_second_integral_smul_laplacian_sub_eq_zero (I := I) (g_fam t) hf hh
 
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global

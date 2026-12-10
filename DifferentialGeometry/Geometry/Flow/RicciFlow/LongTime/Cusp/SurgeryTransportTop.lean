@@ -16,7 +16,7 @@ universe u
 
 section CoreTransport
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (cores : PersistentHyperbolicCores F K) (N : ℕ)
     (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (F.observation.history N).horizon)
@@ -53,7 +53,7 @@ end CoreTransport
 
 section Final
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem exists_surgery_transport_Top (cores : PersistentHyperbolicCores F K)
     (M : PrescribedCuspMeridianTop cores) {τ₀ : ℝ} (hτ₀ : M.exterior.start < τ₀) :

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem restart_ident {j : ℕ} (X : BlockState pBase C P g j) :
     X.history.time (Fin.last X.history.eventCount) =

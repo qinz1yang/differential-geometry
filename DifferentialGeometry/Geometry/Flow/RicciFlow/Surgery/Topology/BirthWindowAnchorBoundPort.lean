@@ -13,13 +13,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (opensSigmaCompactAnchor)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (depth_schedule_pos_monotone_cofinal)
@@ -31,7 +29,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {ε C1 C2 κ ρ : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
   {D q R : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
   {H : ℕ → RetainedCoreHistory.{u}}
@@ -59,18 +57,18 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (H n).EventSlabsGradient Cgrad (q n) ((H n).toHistory.activeStage (t n)))
   (hnc : ∀ n, (H n).NoncollapsedBefore κ ρ (t n))
 
-attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.topology
-  CheegerGromovCompactness.PointedRiemannianManifold.charted
-  CheegerGromovCompactness.PointedRiemannianManifold.smooth
-  CheegerGromovCompactness.PointedRiemannianManifold.t2
-  CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact in
+attribute [local instance] DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact in
 include hεcone hκ hρ hphi hinit hrec hq hbirth hne hpar hscale hpinch
   hlast hslabs hnc in
 theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     {σ : ℕ → ℕ} (hσ : StrictMono σ) {Tstar : ℝ} (hT : 0 < Tstar)
     (hext : ∀ T : ℝ, 0 < T → T < Tstar →
-      ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R σ T) :
+      EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R σ T) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ M : ℝ, 0 ≤ M ∧
       ∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       ∀ x ∈ riemannianBallOf ((H (σ (ψ i))).toHistory.stageMetric
@@ -106,7 +104,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0))
   obtain ⟨W, h, hblock, hlip, -, hlow, hpinchW, hncW, f, hf, P, F, ⟨Cd, hcan⟩, hPc, hconn,
       hballF, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, hGsol, hGcompat, ψ₁, hψ₁, hconv⟩ :=
-    ObservedHistory.exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule
+    EventData.ObservedHistory.exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule
       (fun m => (H (σ m)).toHistory) (fun m => t (σ m)) (fun m => y (σ m))
       (fun m => R (σ m)) (fun m => hRpos (σ m)) hRσ
       (fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) hτs0
@@ -123,7 +121,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
   have hGl0 : Gl 0 = P.metric :=
     SmoothRiemannianMetric.ext_inner fun x v w => by
       obtain ⟨k, hk⟩ := hVcover x
-      exact congrArg (fun q : SmoothRiemannianMetric ThreeModel (V k) => q.inner ⟨x, hk⟩ v w)
+      exact congrArg (fun q : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (V k) => q.inner ⟨x, hk⟩ v w)
         ((hGlres k 0 ⟨neg_nonpos.mpr (hc0 k).le, le_rfl⟩).trans (hG0 k))
   have hconvG := fun k (K' : Set (V k)) (hK' : IsCompact K') p (η : ℝ) (hη : 0 < η) =>
     (hconv k K' hK' p η hη).imp fun j₀ hj₀ i hi =>
@@ -156,7 +154,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       rw [← (eq_sub_iff_add_eq).mpr ((add_comm _ _).trans hi), mul_div_assoc']
       exact mul_div_cancel_left₀ s hRm.ne'
   obtain ⟨Dneck, -, hL1⟩ :=
-    ObservedHistory.exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks.{u}
+    EventData.ObservedHistory.exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks.{u}
   let C : ℝ := max 1 (max (2 * |C1|) C2)
   have hC1 : 1 ≤ C := le_max_left _ _
   have hC0 : max (2 * |C1|) C2 ≤ C := le_max_right _ _
@@ -177,7 +175,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     (qs := fun m => q (σ m)) hε hC1 hC0 hqs' hqWsq
     (fun m v hv hvk p hpq => RetainedCoreHistory.exists_spatialCanonicalWitness_before_birth
       (H (σ m)) (hbirth (σ m)) (hslabs (σ m)).1 v hv hvk p hpq) hEs
-  have hderiv := ObservedHistory.eventually_abs_derivWithin_scalar_le_of_survivor_blocks
+  have hderiv := EventData.ObservedHistory.eventually_abs_derivWithin_scalar_le_of_survivor_blocks
     (Hs := fun m => (H (σ m)).toHistory) (ts := fun m => t (σ m))
     (hR := fun m => hRpos (σ m)) (W := W) (h := h)
     (τ := fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))
@@ -195,7 +193,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     (fun m s hs hsE => (hEs m s hs hsE).2)
   have hX4d := eventually_scalar_le_at_normalized_distance_before_birth
     hεcone hκ hρ hphi hinit hrec hq hbirth hne hpar hscale hpinch hslabs hnc
-  have happrox := ObservedHistory.survivor_blocks_scalar_le_at_distance
+  have happrox := EventData.ObservedHistory.survivor_blocks_scalar_le_at_distance
     (Hs := fun m => (H (σ m)).toHistory) (ts := fun m => t (σ m))
     (hR := fun m => hRpos (σ m)) (W := W) (h := h)
     (τ := fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))
@@ -228,7 +226,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     happrox
   refine ⟨fun i => f (ψ₁ i), hf.comp hψ₁, max C₀ 0 + 1, add_nonneg (le_max_right C₀ 0) zero_le_one,
     fun T' hT' hT'T A hA => ?_⟩
-  exact ObservedHistory.eventually_scalar_backwardPointTrace_le_of_window_limit
+  exact EventData.ObservedHistory.eventually_scalar_backwardPointTrace_le_of_window_limit
     (Hs := fun m => (H (σ m)).toHistory) (ts := fun m => t (σ m)) (ys := fun m => y (σ m))
     (hR := fun m => hRpos (σ m)) (W := W) (h := h)
     (τ := fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))
@@ -249,12 +247,12 @@ theorem exists_subseq_all_depth_or_maximal_window_at_birth
     (σ₀ : ℕ → ℕ) (hσ₀ : StrictMono σ₀) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       ((∀ T : ℝ, 0 < T →
-        ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ₀ ∘ ψ) T) ∨
+        EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ₀ ∘ ψ) T) ∨
       ∃ Tstar : ℝ, 0 < Tstar ∧ ∃ M : ℝ, 0 ≤ M ∧
         (∀ T : ℝ, 0 < T → T < Tstar →
-          ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ₀ ∘ ψ) T) ∧
+          EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R (σ₀ ∘ ψ) T) ∧
         (∀ χ : ℕ → ℕ, StrictMono χ → ∀ T : ℝ, Tstar < T →
-          ¬ ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R
+          ¬ EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R
             ((σ₀ ∘ ψ) ∘ χ) T) ∧
         ∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
         ∀ x ∈ riemannianBallOf ((H (σ₀ (ψ i))).toHistory.stageMetric
@@ -272,16 +270,16 @@ theorem exists_subseq_all_depth_or_maximal_window_at_birth
             (Bt.point ((H (σ₀ (ψ i))).toHistory.activeStage w) le_rfl
               ((H (σ₀ (ψ i))).toHistory.activeStage_mono hwt)) ≤ M * R (σ₀ (ψ i))) := by
   let E : (ℕ → ℕ) → ℝ → Prop :=
-    ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R
+    EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R
   have hRpos : ∀ n, 0 < R n := fun n =>
     (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hq n).1).trans (hq n).2
   have hbase := exists_subseq_depthExtendable_pos_at_birth_of_initialIdentification
     hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hpar hscale hθcap hpinch
     hlast hslabs hnc hnot hε hεX σ₀ hσ₀
   obtain ⟨ψ₀, hψ₀, hmax⟩ := DifferentialGeometry.exists_strictMono_maximal_depth E
-    (fun _ _ _ hT' hle he => ObservedHistory.DepthExtendable.mono_depth he hRpos hT' hle)
-    (fun _ _ _ hψ he => ObservedHistory.DepthExtendable.comp he hψ)
-    (fun _ _ _ heq he => ObservedHistory.DepthExtendable.congr he heq) σ₀ hbase
+    (fun _ _ _ hT' hle he => EventData.ObservedHistory.DepthExtendable.mono_depth he hRpos hT' hle)
+    (fun _ _ _ hψ he => EventData.ObservedHistory.DepthExtendable.comp he hψ)
+    (fun _ _ _ heq he => EventData.ObservedHistory.DepthExtendable.congr he heq) σ₀ hbase
   rcases hmax with hinf | ⟨Tstar, hT, hext, hmax⟩
   · exact ⟨ψ₀, hψ₀, Or.inl hinf⟩
   · obtain ⟨ψ₁, hψ₁, M, hM, hanc⟩ :=
@@ -291,7 +289,7 @@ theorem exists_subseq_all_depth_or_maximal_window_at_birth
     refine ⟨ψ₀ ∘ ψ₁, hψ₀.comp hψ₁, Or.inr ⟨Tstar, hT, M, hM, ?_, ?_, ?_⟩⟩
     · intro T hTpos hTT
       simpa only [Function.comp_assoc] using
-        ObservedHistory.DepthExtendable.comp (hext T hTpos hTT) hψ₁
+        EventData.ObservedHistory.DepthExtendable.comp (hext T hTpos hTT) hψ₁
     · intro χ hχ T hTT he
       apply hmax (ψ₁ ∘ χ) (hψ₁.comp hχ) T hTT
       exact he

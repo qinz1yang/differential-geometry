@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 section
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff
 
 theorem sobolev_intrinsic
@@ -49,9 +49,9 @@ theorem sobolev_intrinsic
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal hp_one
   obtain ⟨Cs, hCs, hs⟩ :=
-    Chart.sobolev_closed (I := I) (M := M) g hp_one hp_dim
+    Sobolev.Manifold.Embedding.sobolev_closed (I := I) (M := M) g hp_one hp_dim
   obtain ⟨Cr, hCr, hr⟩ :=
-    EquivalenceReverse.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
+    Intrinsic.Equivalence.IntrinsicToChart.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
       (I := I) (M := M) g hp_enn ENNReal.ofReal_ne_top
   refine ⟨Cs * Cr, mul_nonneg hCs hCr, ?_⟩
   intro u hu
@@ -267,7 +267,7 @@ theorem sobolev_two_integral
       (gradFun (I := I) g u x)
       (gradFun (I := I) g u x))
   have hu_l2 : lpNorm u 2 μ ^ 2 = ∫ x, u x ^ 2 ∂μ :=
-    DifferentialGeometry.Integral.L2.lpNorm_two_sq_eq_integral_sq
+    DifferentialGeometry.Analysis.Integration.L2.lpNorm_two_sq_eq_integral_sq
       hu.continuous.aestronglyMeasurable
   have hgrad_cont : Continuous gradNorm := by
     have hinner := TangentBundle.continuous_g_inner_of_smooth_sections
@@ -281,7 +281,7 @@ theorem sobolev_two_integral
       ∫ x, g.inner x
           (gradFun (I := I) g u x)
           (gradFun (I := I) g u x) ∂μ := by
-    rw [DifferentialGeometry.Integral.L2.lpNorm_two_sq_eq_integral_sq
+    rw [DifferentialGeometry.Analysis.Integration.L2.lpNorm_two_sq_eq_integral_sq
       hgrad_cont.aestronglyMeasurable]
     refine integral_congr_ae (ae_of_all μ fun x => ?_)
     dsimp only [gradNorm]

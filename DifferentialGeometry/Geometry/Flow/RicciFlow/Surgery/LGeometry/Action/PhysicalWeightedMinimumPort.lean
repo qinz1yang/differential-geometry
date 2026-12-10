@@ -16,7 +16,8 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 noncomputable def physicalWeightedCost
@@ -27,12 +28,12 @@ noncomputable def physicalWeightedCost
   let shift := A * (1 - 2 * v ^ 2 / r ^ 2)
   let arg := (riemannianEDistOf g O q).toReal / r - shift
   if riemannianEDistOf g O q < ENNReal.ofReal (r * (shift + 1 / 10)) then
-    WithTop.map (fun L : ℝ => DifferentialGeometry.Analysis.SingularBarrier.value arg *
+    WithTop.map (fun L : ℝ => DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value arg *
       (2 * v * L + 2 * r * v)) (H.regularizedCost first last hle T B 0 v p q)
   else ⊤
 
 theorem two_lt_singularBarrier_value_one_twelfth :
-    (2 : ℝ) < DifferentialGeometry.Analysis.SingularBarrier.value (1 / 12) := by
+    (2 : ℝ) < DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (1 / 12) := by
   change (2 : ℝ) < ((1 - (max (20 * (1 / 12 : ℝ) - 1) 0) ^ 4) ^ 4)⁻¹
   norm_num
 
@@ -44,7 +45,7 @@ theorem physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq
       ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)))
     (hcost : H.regularizedCost first last hle T B 0 v p q = (L : WithTop ℝ)) :
     H.physicalWeightedCost first last hle T B r A v p O q =
-      ((DifferentialGeometry.Analysis.SingularBarrier.value
+      ((DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
         ((riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q).toReal / r -
           A * (1 - 2 * v ^ 2 / r ^ 2)) * (2 * v * L + 2 * r * v) : ℝ) : WithTop ℝ) := by
   simp only [physicalWeightedCost, ite_eq_left hinside, hcost, WithTop.map_coe]
@@ -57,10 +58,10 @@ theorem physicalWeightedCost_eq_top_of_regularizedCost_eq_top
   simp only [physicalWeightedCost, hcost, WithTop.map_top, ite_self]
 
 theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
+    (hfixed : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
     (hscalar : ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
     (A : ℝ) (hA : 1 ≤ A)
     (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
@@ -69,7 +70,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
     (hrsmall : r ≤ min 1 (a₀ / 3))
     (hv : 0 < v) (hvr : v ≤ r / 2)
     (hclock : (a : ℝ) = (t : ℝ) - v ^ 2) :
-    ∃ trace : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+    ∃ trace : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t)
         (H.activeStage_mono hat) p,
       trace.isRmControlled (hat := hat) r ∧
       let first := H.activeStage a
@@ -78,7 +79,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
       let O := trace.point first le_rfl hle
       let g := H.stageMetric first ((t : ℝ) - v ^ 2)
       let shift := A * (1 - 2 * v ^ 2 / r ^ 2)
-      let phi := DifferentialGeometry.Analysis.SingularBarrier.value
+      let phi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
       let W := H.physicalWeightedCost first last hle t (3 / a₀) r A v p O
       ∃ action : ℝ,
         (action : WithTop ℝ) ∈ H.regularizedActionValues first last hle t (3 / a₀) 0 v p O ∧
@@ -148,7 +149,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
   let dist := fun y : (H.stage first).Carrier => riemannianEDistOf g O y
   let arg := fun y : (H.stage first).Carrier => (dist y).toReal / r - shift
   let weight := fun y : (H.stage first).Carrier =>
-    DifferentialGeometry.Analysis.SingularBarrier.value (arg y)
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (arg y)
   let W := H.physicalWeightedCost first last hle t B r A v p O
   have hshift : (1 / 2 : ℝ) ≤ shift := by
     have hratio : v ^ 2 / r ^ 2 ≤ 1 / 4 :=
@@ -168,7 +169,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
     nlinarith only [hr]
   let K : Set (H.stage first).Carrier := {y | dist y ≤ ENNReal.ofReal Rinner}
   have hdist : Continuous dist :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g O
+    DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g O
   have hKclosed : IsClosed K := isClosed_le hdist continuous_const
   have hKcompact : IsCompact K := hKclosed.isCompact
   have hOK : O ∈ K := by simp only [K, dist, mem_ofPred_eq, riemannianEDistOf_self, zero_le]
@@ -210,10 +211,10 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
   have hsubArg : Continuous (fun y : K => arg y) :=
     (hsubDist.div_const r).sub continuous_const
   have hsubWeight : Continuous (fun y : K => weight y) :=
-    DifferentialGeometry.Analysis.SingularBarrier.contDiffOn.continuousOn.comp_continuous
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.contDiffOn.continuousOn.comp_continuous
       hsubArg (fun y => (hargK y y.property).trans_lt (by norm_num : (1 / 12 : ℝ) < 1 / 10))
   have hsubPos : ∀ y : K, 0 < weight y := fun y =>
-    DifferentialGeometry.Analysis.SingularBarrier.pos (hargInside y (hinsideK y y.property))
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos (hargInside y (hinsideK y y.property))
   have hsubLsc : LowerSemicontinuous (fun y : K => W y) := by
     have hh := DifferentialGeometry.Topology.lowerSemicontinuous_positive_affine_map
       (fun y : K => C y) (hcostLsc.comp continuous_subtype_val)
@@ -234,7 +235,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
   obtain ⟨Lseed, hLseed⟩ := WithTop.ne_top_iff_exists.mp hseedFinite
   have hseedReal : Lseed ≤ action := WithTop.coe_le_coe.mp (hLseed.trans_le hseed)
   have hweightO : weight O = 1 := by
-    apply DifferentialGeometry.Analysis.SingularBarrier.one_of_le
+    apply DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.one_of_le
     dsimp only [arg, dist]
     rw [riemannianEDistOf_self, ENNReal.toReal_zero, zero_div, zero_sub]
     linarith
@@ -278,7 +279,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
       (hyarg : 1 / 12 ≤ arg y) (ell : ℝ) (hell : C y = (ell : WithTop ℝ)) :
       2 * v * action + 2 * r * v < weight y * (2 * v * ell + 2 * r * v) := by
     have htwo : 2 < weight y := two_lt_singularBarrier_value_one_twelfth.trans_le
-      (DifferentialGeometry.Analysis.SingularBarrier.monotoneOn
+      (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.monotoneOn
         (by norm_num : (1 / 12 : ℝ) ∈ Iio (1 / 10)) (hargInside y hy) hyarg)
     have hz := hshifted y ell hell
     have hzpos := hzfloor.trans_le hz
@@ -292,7 +293,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
     exact (not_lt_of_ge hmseed) (hbarrier q (hinsideK q hqK) (le_of_not_gt hh) L hL.symm)
   have hqinner := hinner_of_arg q (hfinite q hqK) hqarg
   have honeq : 1 ≤ weight q :=
-    DifferentialGeometry.Analysis.SingularBarrier.one_le (hargInside q (hinsideK q hqK))
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.one_le (hargInside q (hinsideK q hqK))
   have hZle : 2 * v * L + 2 * r * v ≤ weight q * (2 * v * L + 2 * r * v) := by
     simpa only [one_mul] using mul_le_mul_of_nonneg_right honeq hZqpos.le
   have hLaction : L ≤ action := by
@@ -350,7 +351,7 @@ theorem isLocalMin_physical_weighted_of_extended_minimum_and_same_support
       (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
         A * (1 - 2 * ((T - s) / r ^ 2))
     let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-      DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
       (2 * Real.sqrt (T - s) *
         (H.regularizedCost first last hle T B 0 (Real.sqrt (T - s)) p y).untopD 0 +
         2 * r * Real.sqrt (T - s))
@@ -365,7 +366,7 @@ theorem isLocalMin_physical_weighted_of_extended_minimum_and_same_support
     ne_top_of_le_ne_top WithTop.coe_ne_top (hupper (q, v) hqU)
   let g := H.stageMetric first (T - v ^ 2)
   have hdist : Continuous (fun y => riemannianEDistOf g O y) :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g O
+    DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g O
   have hinsideNear : ∀ᶠ y in 𝓝 q, riemannianEDistOf g O y <
       ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) :=
     (isOpen_lt hdist continuous_const).mem_nhds hinside
@@ -374,7 +375,7 @@ theorem isLocalMin_physical_weighted_of_extended_minimum_and_same_support
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)))
       (hyfinite : H.regularizedCost first last hle T B 0 v p y ≠ ⊤) :
       H.physicalWeightedCost first last hle T B r A v p O y =
-        ((DifferentialGeometry.Analysis.SingularBarrier.value
+        ((DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
           ((riemannianEDistOf g O y).toReal / r - A * (1 - 2 * v ^ 2 / r ^ 2)) *
           (2 * v * (H.regularizedCost first last hle T B 0 v p y).untopD 0 +
             2 * r * v) : ℝ) : WithTop ℝ) := by
@@ -391,4 +392,4 @@ theorem isLocalMin_physical_weighted_of_extended_minimum_and_same_support
   rw [hvalue q hinside hqfinite, hvalue y hyinside hyfinite] at hcompare
   exact WithTop.coe_le_coe.mp hcompare
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

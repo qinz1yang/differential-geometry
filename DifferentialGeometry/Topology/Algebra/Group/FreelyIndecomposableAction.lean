@@ -12,11 +12,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Metric Filter Topology Monoid.CoprodI DifferentialGeometry.GroupTheory.FirstLetter
+open Set Metric Filter Topology Monoid.CoprodI DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 open GraphCoveringTheory.Kurosh
 open scoped Pointwise
 
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -297,8 +297,8 @@ theorem freelyIndecomposable_of_cuspedAction (hd : 1 < Module.rank ℝ E) [Infin
       (γ' • Z k ∩ V).Nonempty → γ⁻¹ * γ' ∈ Stab k)
     (htype : ∀ k, ∃ H : Set Γ, H.Finite ∧ ∀ γ : Γ, (γ • F ∩ Z k).Nonempty →
       ∃ π ∈ Stab k, ∃ η ∈ H, γ = π * η)
-    (hstab : ∀ k, DifferentialGeometry.GroupTheory.FreelyIndecomposable (Stab k) ∧ ¬ IsCyclic (Stab k)) :
-    DifferentialGeometry.GroupTheory.FreelyIndecomposable Γ := by
+    (hstab : ∀ k, DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable (Stab k) ∧ ¬ IsCyclic (Stab k)) :
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable Γ := by
   classical
   intro A B _ _ he
   obtain ⟨e⟩ := he
@@ -316,7 +316,7 @@ theorem freelyIndecomposable_of_cuspedAction (hd : 1 < Module.rank ℝ E) [Infin
     intro k
     have eS : Stab k ≃* (Stab k).map ε.toMonoidHom :=
       (Stab k).equivMapOfInjective ε.toMonoidHom ε.injective
-    exact DifferentialGeometry.GroupTheory.exists_le_conjugateSubgroup_of_freelyIndecomposable _ _
+    exact DifferentialGeometry.Topology.Algebra.Group.FreeProduct.exists_le_conjugateSubgroup_of_freelyIndecomposable _ _
       ((hstab k).1.of_mulEquiv eS)
       fun hc => (hstab k).2 (eS.isCyclic.mpr hc)
   choose idx c hc using hkur
@@ -328,4 +328,4 @@ theorem freelyIndecomposable_of_cuspedAction (hd : 1 < Module.rank ℝ E) [Infin
   obtain ⟨x, hx⟩ := hmem
   exact ⟨x, hx.symm⟩
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group

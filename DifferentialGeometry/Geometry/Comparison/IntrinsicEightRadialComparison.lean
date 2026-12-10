@@ -7,9 +7,8 @@ public section
 set_option autoImplicit false
 
 open Set Metric Real Topology
-open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 variable (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
@@ -92,4 +91,4 @@ theorem comparisonAngleNegCurvature_le_of_radial_isometries_intrinsic_8_buffer
     (by rw [hxrad]) ht.1 ht.2 (by rw [hyrad])
   simpa only [γ', β'] using h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

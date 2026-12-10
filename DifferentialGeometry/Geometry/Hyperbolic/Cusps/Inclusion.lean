@@ -51,7 +51,7 @@ open scoped Manifold ContDiff Bundle ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -61,7 +61,7 @@ theorem isDiscrete_projective_range {G : Type*} [Group G]
     (ρ : G →* (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)) [DiscreteTopology ρ.range] :
     IsDiscrete (SetLike.coe
       ((Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ).range) := by
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ).range) := by
   have h : IsDiscrete (SetLike.coe ρ.range) := SetLike.isDiscrete_iff_discreteTopology.mpr inferInstance
   rw [MonoidHom.range_comp]
   exact h.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
@@ -82,8 +82,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def normalizedUniversalCoverCuspCylinderMap :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -108,11 +108,11 @@ def normalizedUniversalCoverCuspCylinderMap :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
         (ξ : D.centers),
-        let P := CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
-        letI := EquivariantMap.subAction (by decide : 1 ≤ 3) P
+        let P := LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
+        letI := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) P
         let C := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
         C(C × Set.Ici (0 : ℝ), M) := by
   let _ : Inhabited M := ⟨x₀⟩
@@ -144,8 +144,8 @@ def normalizedUniversalCoverCuspCylinderMap :
   let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
   exact (⟨F, F.continuous⟩ : C(_, M)).comp (D.horoballCylinderMap hΓ ξ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem normalizedUniversalCoverCuspCylinderMap_apply_mk :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -170,11 +170,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
         (ξ : D.centers),
-        let P := CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
-        letI := EquivariantMap.subAction (by decide : 1 ≤ 3) P
+        let P := LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
+        letI := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) P
         ∀ (p : H₃) (hp : p ∈ Busemann.horosphere ξ.val (D.level ξ)) (t : Set.Ici (0 : ℝ)),
           normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ (⟨Quotient.mk (MulAction.orbitRel P H₃) p, ⟨p, hp, rfl⟩⟩, t) =
             normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i (AsymptoticRays.rayTo p ξ.val t.val) := by
@@ -187,8 +187,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   rw [D.horoballCylinderMap_apply_mk hΓ ξ p hp t]
   exact normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg κ hκ x₀ hsec i _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverCuspCylinderMap_isClosedEmbedding :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -213,8 +213,8 @@ theorem normalizedUniversalCoverCuspCylinderMap_isClosedEmbedding :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
         (ξ : D.centers),
         _root_.Topology.IsClosedEmbedding (normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ) := by
   intro gN ĝ hĝ i ρ σ r D ξ
@@ -224,8 +224,8 @@ theorem normalizedUniversalCoverCuspCylinderMap_isClosedEmbedding :
   let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
   exact F.isClosedEmbedding.comp (D.horoballCylinderMap_isClosedEmbedding hΓ ξ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverCuspCylinderMap_image_pos :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -250,8 +250,8 @@ theorem normalizedUniversalCoverCuspCylinderMap_image_pos :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
         (ξ : D.centers),
         (normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ) '' {z | 0 < z.2.val} =
           (normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i) '' {p | Busemann.busemann ξ.val p < D.level ξ} := by
@@ -272,8 +272,8 @@ theorem normalizedUniversalCoverCuspCylinderMap_image_pos :
       intro p hp
       exact normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg κ hκ x₀ hsec i p
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverCuspCylinderMap_isOpenEmbedding_pos :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -298,11 +298,11 @@ theorem normalizedUniversalCoverCuspCylinderMap_isOpenEmbedding_pos :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r)
         (ξ : D.centers),
-        let P := CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
-        letI := EquivariantMap.subAction (by decide : 1 ≤ 3) P
+        let P := LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
+        letI := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) P
         let C := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
         _root_.Topology.IsOpenEmbedding
           (fun z : {z : C × Set.Ici (0 : ℝ) // 0 < z.2.val} => normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ z.val) := by
@@ -312,6 +312,6 @@ theorem normalizedUniversalCoverCuspCylinderMap_isOpenEmbedding_pos :
     (normalizedUniversalCoverCuspCylinderMap_isClosedEmbedding g hg κ hκ x₀ hsec i D ξ).isEmbedding
   rw [normalizedUniversalCoverCuspCylinderMap_image_pos g hg κ hκ x₀ hsec i D ξ]
   apply (normalizedUniversalCoverProjection_isLocalDiffeomorph g hg κ hκ x₀ hsec i).isLocalHomeomorph.isOpenMap
-  exact isOpen_lt (HorosphereProjection.continuous_busemann ξ.val) continuous_const
+  exact isOpen_lt (LorentzModel.Horosphere.continuous_busemann ξ.val) continuous_const
 
 end DifferentialGeometry.Geometry.Hyperbolic

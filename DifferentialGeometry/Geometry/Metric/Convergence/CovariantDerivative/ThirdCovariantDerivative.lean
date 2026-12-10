@@ -9,13 +9,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Connection
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E]
@@ -37,23 +36,23 @@ private theorem covariant_derivative_step_zero (gRef : SmoothRiemannianMetric I 
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 private theorem sqrt_covariant_tensor_norm_sq_zero (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
-    Real.sqrt (normSq0S (I := I) g x s (0 : Tensor0SBundle.Tensor0SSpace s I x)) = 0 := by
+    Real.sqrt (normSq0S (I := I) g x s (0 : TensorField.Tensor0SSpace s I x)) = 0 := by
   classical
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    intro i j; constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    intro i j; constructor <;> simp [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
+  rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
   rw [show (∑ slots : Fin s → Fin (Module.finrank Real (TangentSpace I x)),
-      (component0S (I := I) basis (0 : Tensor0SBundle.Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
+      (TensorField.Coordinates.component0S (I := I) basis (0 : TensorField.Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
   · exact Real.sqrt_zero
   · refine Finset.sum_eq_zero (fun slots _ => ?_)
-    rw [component0S_apply]; simp
+    rw [TensorField.Coordinates.component0S_apply]; simp
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem telescoping_covariant_derivative_difference_accumulation_one (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
-    (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) :
     telescAccum (I := I) g₁ g₂ r T 1 = diffStep (I := I) g₁ g₂ r T := by
   have hunfold : telescAccum (I := I) g₁ g₂ r T 1
@@ -95,12 +94,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem covariant_derivative_step_accumulation_two_le_comparison_constant
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
-    (hjet : MetricCovDerivOrderBoundOn (I := I) K 1 g₂ g₁ Λ')
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
-    (hJet3 : MetricCovDerivOrderBoundOn (I := I) K 3 g₁ g₂ Λ''') :
-    ∀ (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (hEq : Bounds.MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
+    (hjet : Bounds.MetricCovDerivOrderBoundOn (I := I) K 1 g₂ g₁ Λ')
+    (hJet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
+    (hJet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
+    (hJet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 3 g₁ g₂ Λ''') :
+    ∀ (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) (x : M), x ∈ K →
       Real.sqrt (normSq0S (I := I) g₂ x (r + 3)
           (covStep (I := I) g₂ (r + 2) (telescAccum (I := I) g₁ g₂ r T 2) x)) ≤
@@ -156,10 +155,10 @@ theorem covariant_derivative_step_accumulation_two_le_comparison_constant
             (diffStep (I := I) g₁ g₂ (r + 1) (iterCov (I := I) g₂ r T 1)) x := by
     exact congrArg (fun S => S x) hsplit
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₂ x
-  have hinv : MetricInverseInBasis (I := I) g₂ x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    intro i j; constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₂ x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g₂ x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    intro i j; constructor <;> simp [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
   rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
   set p0 := Real.sqrt (normSq0S (I := I) g₂ x (r + 0) (iterCov (I := I) g₂ r T 0 x)) with hp0def
   set p1 := Real.sqrt (normSq0S (I := I) g₂ x (r + 1) (iterCov (I := I) g₂ r T 1 x)) with hp1def
@@ -220,8 +219,8 @@ theorem covariant_derivative_step_accumulation_two_le_comparison_constant
           + Real.sqrt (normSq0S (I := I) g₂ x (r + 3) bv)
           + Real.sqrt (normSq0S (I := I) g₂ x (r + 3) cv) := by
         rw [hsplitx]
-        refine le_trans (sqrt_normSq0S_add_le (I := I) g₂ (av + bv) cv basis hinv) ?_
-        exact add_le_add (sqrt_normSq0S_add_le (I := I) g₂ av bv basis hinv) (le_refl _)
+        refine le_trans (DerivativeNorm.sqrt_normSq0S_add_le (I := I) g₂ (av + bv) cv basis hinv) ?_
+        exact add_le_add (DerivativeNorm.sqrt_normSq0S_add_le (I := I) g₂ av bv basis hinv) (le_refl _)
     _ ≤ C₂ * (p0 + p1 + p2) + CA1 * (cs0 * p0 + CA0 * (p0 + p1)) + CA1 * (p1 + p2) :=
         add_le_add (add_le_add hb1' hb2'') hb3'
     _ ≤ (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2) := hSle
@@ -231,13 +230,13 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem exists_covariant_derivative_step_accumulation_two_bound
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
-    (hjet : MetricCovDerivOrderBoundOn (I := I) K 1 g₂ g₁ Λ')
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
-    (hJet3 : MetricCovDerivOrderBoundOn (I := I) K 3 g₁ g₂ Λ''') :
+    (hEq : Bounds.MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
+    (hjet : Bounds.MetricCovDerivOrderBoundOn (I := I) K 1 g₂ g₁ Λ')
+    (hJet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
+    (hJet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
+    (hJet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 3 g₁ g₂ Λ''') :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) (x : M), x ∈ K →
         Real.sqrt (normSq0S (I := I) g₂ x (r + 3)
             (covStep (I := I) g₂ (r + 2) (telescAccum (I := I) g₁ g₂ r T 2) x)) ≤
@@ -260,12 +259,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem third_iterated_covariant_derivative_le_comparison_constant
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
-    (hjet : MetricCovDerivOrderBoundOn (I := I) K 1 g₂ g₁ Λ')
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
-    (hJet3 : MetricCovDerivOrderBoundOn (I := I) K 3 g₁ g₂ Λ''') :
-    ∀ (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (hEq : Bounds.MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
+    (hjet : Bounds.MetricCovDerivOrderBoundOn (I := I) K 1 g₂ g₁ Λ')
+    (hJet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
+    (hJet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
+    (hJet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 3 g₁ g₂ Λ''') :
+    ∀ (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) (x : M), x ∈ K →
       Real.sqrt (normSq0S (I := I) g₂ x (r + 3) (iterCov (I := I) g₁ r T 3 x)) ≤
         thirdIteratedCovariantDerivativeComparisonConstant (E := E) r Λ Λ' Λ'' Λ''' *
@@ -329,13 +328,13 @@ omit [CompactSpace M] [I.Boundaryless] in
 theorem exists_third_iterated_covariant_derivative_comparison_bound
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
-    (hjet : MetricCovDerivOrderBoundOn (I := I) K 1 g₂ g₁ Λ')
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
-    (hJet3 : MetricCovDerivOrderBoundOn (I := I) K 3 g₁ g₂ Λ''') :
+    (hEq : Bounds.MetricUniformEquivalentOn (I := I) K g₁ g₂ Λ)
+    (hjet : Bounds.MetricCovDerivOrderBoundOn (I := I) K 1 g₂ g₁ Λ')
+    (hJet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
+    (hJet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
+    (hJet3 : Bounds.MetricCovDerivOrderBoundOn (I := I) K 3 g₁ g₂ Λ''') :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r) (x : M), x ∈ K →
         Real.sqrt (normSq0S (I := I) g₂ x (r + 3) (iterCov (I := I) g₁ r T 3 x)) ≤
           C * ∑ k ∈ Finset.range 4,
@@ -345,7 +344,7 @@ theorem exists_third_iterated_covariant_derivative_comparison_bound
     exact le_max_left _ _
   · exact third_iterated_covariant_derivative_le_comparison_constant (I := I) g₁ g₂ r hEq hjet hJet1 hJet2 hJet3
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 end

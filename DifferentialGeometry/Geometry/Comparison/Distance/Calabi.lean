@@ -22,9 +22,8 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry
 
-open Geometry.Riemannian
-open Geometry.Riemannian.Exponential
-open Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -34,8 +33,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 structure CalabiSplitData
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -47,7 +46,7 @@ structure CalabiSplitData
   endpointVector : TangentSpace I splitPoint
   initialLength : Real
   terminalLength : Real
-  branch : ExponentialInverseBranch (I := I) g hEnorm splitPoint
+  branch : DifferentialGeometry.Geometry.Exponential.Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm splitPoint
   initialLength_pos : 0 < initialLength
   initialLength_nonneg : 0 ≤ initialLength
   terminalLength_pos : 0 < terminalLength
@@ -58,8 +57,8 @@ structure CalabiSplitData
   source_mem : (endpointVector : E) ∈ branch.hom.source
   map_eq : branch.hom (endpointVector : E) = x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 structure CalabiConjugacyData
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -71,11 +70,11 @@ structure CalabiConjugacyData
   one_lt_conjugateScale : 1 < conjugateScale
   no_conjugate :
     ∀ t ∈ Set.Ioo (0 : Real) conjugateScale,
-      ¬ IsConjVec (I := I) g hEnorm splitPoint
+      ¬ DifferentialGeometry.Geometry.ConjugatePoint.IsConjVec (I := I) g hEnorm splitPoint
         ((t • endpointVector : TangentSpace I splitPoint) : E)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 structure CalabiTail
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -84,8 +83,8 @@ structure CalabiTail
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (O x : M) (r : Real) extends CalabiConjugacyData (I := I) g hEnorm O x r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiTail.exp_eq
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -98,8 +97,8 @@ theorem CalabiTail.exp_eq
     expMapIntrinsic (I := I) g hEnorm tail.splitPoint tail.endpointVector = x :=
   (tail.branch.hom_eq tail.source_mem).trans tail.map_eq
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiTail.target_mem
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -115,8 +114,8 @@ theorem CalabiTail.target_mem
   rw [tail.map_eq] at hmem
   exact hmem
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiTail.right_edist
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -134,7 +133,7 @@ theorem CalabiTail.right_edist
     linarith
   have hrE : riemannianEDist I O x = ENNReal.ofReal r := by
     rw [hr, ENNReal.ofReal_toReal hfin]
-  have hupper := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm tail.splitPoint tail.endpointVector
+  have hupper := DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm tail.splitPoint tail.endpointVector
     (s := (0 : Real)) (t := 1) zero_le_one
   rw [intrinsicGeodesic_zero, ← expMapIntrinsic_def, tail.exp_eq, tail.endpointVector_norm,
     sub_zero, mul_one] at hupper
@@ -148,8 +147,8 @@ theorem CalabiTail.right_edist
   rw [hsplitE] at htri
   exact (ENNReal.add_le_add_iff_left ENNReal.ofReal_ne_top).mp htri
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiTail.inner_normalized_tangent
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -167,8 +166,8 @@ theorem CalabiTail.inner_normalized_tangent
   rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
   field_simp [tail.terminalLength_pos.ne']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiTail.intrinsicGeodesic_normalized_tangent_ell
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -183,8 +182,8 @@ theorem CalabiTail.intrinsicGeodesic_normalized_tangent_ell
     mul_inv_cancel₀ tail.terminalLength_pos.ne', one_smul, ← expMapIntrinsic_def]
   exact tail.exp_eq
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiTail.arcLength_normalized_tangent_le
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -197,28 +196,28 @@ theorem CalabiTail.arcLength_normalized_tangent_le
     {eta : Real → M}
     (heta : ContMDiffOn 𝓘(Real, Real) I 1 eta (Set.Icc 0 tail.terminalLength))
     (heta0 : eta 0 = tail.splitPoint) (hetaell : eta tail.terminalLength = x) :
-    Geometry.Riemannian.Variation.arcLength (I := I) g
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g
         (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint (tail.terminalLength⁻¹ • tail.endpointVector))
-        0 tail.terminalLength ≤ Geometry.Riemannian.Variation.arcLength (I := I) g eta 0 tail.terminalLength := by
-  have heta_nonneg : 0 ≤ Geometry.Riemannian.Variation.arcLength (I := I) g eta 0 tail.terminalLength := by
-    unfold Geometry.Riemannian.Variation.arcLength
+        0 tail.terminalLength ≤ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g eta 0 tail.terminalLength := by
+  have heta_nonneg : 0 ≤ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g eta 0 tail.terminalLength := by
+    unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
     exact intervalIntegral.integral_nonneg tail.terminalLength_pos.le
       (fun _ _ => Real.sqrt_nonneg _)
   have hed : riemannianEDist I (eta 0) (eta tail.terminalLength) ≤
-      ENNReal.ofReal (Geometry.Riemannian.Variation.arcLength (I := I) g eta 0 tail.terminalLength) :=
-    Geometry.Riemannian.Geodesic.riemannianEDist_le_arcLength
+      ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g eta 0 tail.terminalLength) :=
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.riemannianEDist_le_arcLength
       (I := I) g tail.terminalLength_pos.le heta
       (fun t _ => hEnorm (eta t) _)
   have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hed
   rw [heta0, hetaell, tail.right_edist hr,
     ENNReal.toReal_ofReal tail.terminalLength_pos.le,
     ENNReal.toReal_ofReal heta_nonneg] at hreal
-  rw [arcLength_radial (I := I) g hEnorm tail.splitPoint (tail.terminalLength⁻¹ • tail.endpointVector),
+  rw [DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.arcLength_radial (I := I) g hEnorm tail.splitPoint (tail.terminalLength⁻¹ • tail.endpointVector),
     tail.inner_normalized_tangent, Real.sqrt_one, sub_zero, mul_one]
   exact hreal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def CalabiTail.shrink
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -235,8 +234,8 @@ def CalabiTail.shrink
   one_lt_conjugateScale := hone
   no_conjugate t ht := tail.no_conjugate t ⟨ht.1, ht.2.trans_le hle⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiTail.mem_eball
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -253,7 +252,7 @@ theorem CalabiTail.mem_eball
   have hellt : 0 ≤ tail.terminalLength * t :=
     mul_nonneg tail.terminalLength_pos.le ht.1
   have hdist :=
-    intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm tail.splitPoint tail.endpointVector
+    DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm tail.splitPoint tail.endpointVector
       (s := (0 : Real)) (t := t) ht.1
   have hseg :
       riemannianEDist I tail.splitPoint
@@ -286,8 +285,8 @@ theorem CalabiTail.mem_eball
     _ < ENNReal.ofReal R :=
       (ENNReal.ofReal_lt_ofReal_iff hR).2 hreal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_calabiTail_of_split
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -304,7 +303,7 @@ private theorem exists_calabiTail_of_split
       tail.initialLength = s₀ * r ∧ tail.terminalLength = (1 - s₀) * r := by
   classical
   let z : TangentBundle I M :=
-    intrinsicVelocityLift (I := I) g hEnorm O v s₀
+    DifferentialGeometry.Geometry.Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
   let u : TangentSpace I z.proj := (1 - s₀) • z.snd
   let zE : E := tangentSpaceModelContinuousLinearEquiv (I := I) z.proj z.snd
   let uE : E := (1 - s₀) • zE
@@ -325,18 +324,18 @@ private theorem exists_calabiTail_of_split
         (riemannianEDist I O x).toReal :=
     hlen.trans hr_def
   have hnot :
-      ¬ IsConjVec (I := I) g hEnorm z.proj
+      ¬ DifferentialGeometry.Geometry.ConjugatePoint.IsConjVec (I := I) g hEnorm z.proj
         (tangentSpaceModelContinuousLinearEquiv (I := I) z.proj u) := by
     with_unfolding_all
-      exact Geometry.Riemannian.Variation.tail_not_conj_of_min
+      exact DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.tail_not_conj_of_min
         (I := I) g hEnorm v hexp hlen_dist (hr_def ▸ hr) hs₀
   obtain ⟨B, hsource⟩ :=
-    branch_of_not_conj (I := I) g hEnorm hnot
+    DifferentialGeometry.Geometry.Exponential.Inverse.branch_of_not_conj (I := I) g hEnorm hnot
   have hexp_tail :
       expMapIntrinsic (I := I) g hEnorm z.proj u = x := by
     have hcontinue :=
       congrFun
-        (intrinsicGeodesic_continuation
+        (DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_continuation
           (I := I) g hEnorm O v s₀) (1 - s₀)
     have hend :
         intrinsicGeodesic (I := I) g hEnorm O v 1 = x := by
@@ -346,7 +345,7 @@ private theorem exists_calabiTail_of_split
     rw [intrinsicGeodesic_smul (I := I) g hEnorm]
     rw [show z.proj =
         intrinsicGeodesic (I := I) g hEnorm O v s₀ by
-          exact Geometry.Riemannian.Exponential.velocityLift_proj
+          exact DifferentialGeometry.Geometry.Exponential.Intrinsic.velocityLift_proj
             (I := I) g hEnorm O v s₀]
     rw [show z.snd =
         (mfderiv 𝓘(Real, Real) I
@@ -394,7 +393,7 @@ private theorem exists_calabiTail_of_split
       _ < ε := by linarith [hε]
   have htail_no :
       ∀ t ∈ Set.Ioc (0 : Real) 1,
-        ¬ IsConjVec (I := I) g hEnorm z.proj
+        ¬ DifferentialGeometry.Geometry.ConjugatePoint.IsConjVec (I := I) g hEnorm z.proj
           (t • uE) := by
     intro t ht
     have htModel :
@@ -403,11 +402,11 @@ private theorem exists_calabiTail_of_split
       rw [map_smul, map_smul]
     rw [htModel]
     with_unfolding_all
-      exact Geometry.Riemannian.Variation.tail_no_conj
+      exact DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.tail_no_conj
         (I := I) g hEnorm v hexp hlen_dist (hr_def ▸ hr) hs₀ t ht
   have hno :
       ∀ t ∈ Set.Ioo (0 : Real) b,
-        ¬ IsConjVec (I := I) g hEnorm z.proj
+        ¬ DifferentialGeometry.Geometry.ConjugatePoint.IsConjVec (I := I) g hEnorm z.proj
           (t • uE) := by
     intro t ht
     rcases le_total t 1 with ht1 | h1t
@@ -416,23 +415,23 @@ private theorem exists_calabiTail_of_split
   have hspeed :
       g.inner z.proj z.snd z.snd = g.inner O v v := by
     rw [show z.proj = intrinsicGeodesic (I := I) g hEnorm O v s₀ by
-      exact Geometry.Riemannian.Exponential.velocityLift_proj
+      exact DifferentialGeometry.Geometry.Exponential.Intrinsic.velocityLift_proj
         (I := I) g hEnorm O v s₀]
     rw [show z.snd =
         (mfderiv 𝓘(Real, Real) I
           (intrinsicGeodesic (I := I) g hEnorm O v) s₀ :
             Real →L[Real] TangentSpace I
               (intrinsicGeodesic (I := I) g hEnorm O v s₀)) 1 by rfl]
-    exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm O v s₀
+    exact DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm O v s₀
   have hu_norm :
       Real.sqrt (g.inner z.proj u u) = ell := by
     dsimp only [u]
-    rw [sqrt_gInner_smul_self (I := I) g z.proj
+    rw [DifferentialGeometry.Geometry.Exponential.sqrt_gInner_smul_self (I := I) g z.proj
       (sub_nonneg.mpr hs₀.2.le) z.snd, hspeed, hlen]
   have hleft :
       riemannianEDist I O z.proj = ENNReal.ofReal left := by
-    simpa only [z, Geometry.Riemannian.Exponential.velocityLift_proj, left] using
-      Geometry.Riemannian.Variation.minSegment_edist
+    simpa only [z, DifferentialGeometry.Geometry.Exponential.Intrinsic.velocityLift_proj, left] using
+      DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.minSegment_edist
         (I := I) g hEnorm v hexp hlen hr_def hfin hs₀_closed
   have hleftPos : 0 < left := by
     exact mul_pos hs₀.1 hr
@@ -461,8 +460,8 @@ private theorem exists_calabiTail_of_split
     no_conjugate := hno
   }, rfl, rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_calabiTail
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -479,8 +478,8 @@ theorem exists_calabiTail
     (I := I) g hEnorm v hexp hlen hr hr_def (1 / 4) (by norm_num) (by norm_num)
   exact ⟨tail⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_calabiTail_lt
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -531,8 +530,8 @@ theorem exists_calabiTail_lt
       linarith [tail.length_sum]
     _ < R := by linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiSplitData.calabi_support_of_frame
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -545,7 +544,7 @@ theorem CalabiSplitData.calabi_support_of_frame
     (hwLI : LinearIndependent Real w)
     (hwperp : ∀ i, g.inner S.splitPoint S.endpointVector (w i) = 0) :
     let rho : M → Real := fun y =>
-      S.initialLength + Geometry.Riemannian.Exponential.branchRadius
+      S.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius
         (I := I) g S.branch y
     ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
     rho x = r ∧
@@ -557,9 +556,9 @@ theorem CalabiSplitData.calabi_support_of_frame
         (gradientFun (I := I) g rho x)
         (gradientFun (I := I) g rho x) = 1 ∧
     laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x =
-      Geometry.Riemannian.Variation.curveMean (I := I) g
+      DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.curveMean (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm S.splitPoint S.endpointVector)
-          (fun i => intrinsicJacobi (I := I) g hEnorm S.splitPoint S.endpointVector (w i)) 1 /
+          (fun i => DifferentialGeometry.Geometry.Exponential.Variation.intrinsicJacobi (I := I) g hEnorm S.splitPoint S.endpointVector (w i)) 1 /
         S.terminalLength := by
   classical
   dsimp only
@@ -577,25 +576,25 @@ theorem CalabiSplitData.calabi_support_of_frame
   have hu_pos : 0 < g.inner S.splitPoint S.endpointVector S.endpointVector :=
     Real.sqrt_pos.mp hsqrt_pos
   let rho : M → Real := fun y =>
-    S.initialLength + branchRadius (I := I) g S.branch y
+    S.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch y
   have hbr_inf :
       ContMDiffAt I 𝓘(Real, Real) ∞
-        (branchRadius (I := I) g S.branch) x := by
+        (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) x := by
     have h :=
-      branchRadius_infAt (I := I) S.branch S.source_mem hu_pos
+      DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius_infAt (I := I) S.branch S.source_mem hu_pos
     rw [hexp] at h
     exact h
   have hrho_inf : ContMDiffAt I 𝓘(Real, Real) ∞ rho x := by
     exact contMDiffAt_const.add hbr_inf
   have hrad_x :
-      branchRadius (I := I) g S.branch x = S.terminalLength := by
+      DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch x = S.terminalLength := by
     calc
-      branchRadius (I := I) g S.branch x =
-          branchRadius (I := I) g S.branch
+      DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch x =
+          DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch
             (expMapIntrinsic (I := I) g hEnorm S.splitPoint S.endpointVector) :=
-        congrArg (branchRadius (I := I) g S.branch) hexp.symm
+        congrArg (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) hexp.symm
       _ = Real.sqrt (g.inner S.splitPoint S.endpointVector S.endpointVector) :=
-        branchRadius_exp (I := I) S.branch S.source_mem
+        DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius_exp (I := I) S.branch S.source_mem
       _ = S.terminalLength := S.endpointVector_norm
   have hrho_x : rho x = r := by
     dsimp only [rho]
@@ -606,13 +605,13 @@ theorem CalabiSplitData.calabi_support_of_frame
     filter_upwards [
       S.branch.hom.open_target.mem_nhds htarget] with y hy
     have hrad_nonneg :
-        0 ≤ branchRadius (I := I) g S.branch y :=
+        0 ≤ DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch y :=
       Real.sqrt_nonneg _
     have hdist :
         riemannianEDist I O y ≤
           ENNReal.ofReal S.initialLength +
             ENNReal.ofReal
-              (branchRadius (I := I) g S.branch y) := by
+              (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch y) := by
       calc
         riemannianEDist I O y ≤
             riemannianEDist I O S.splitPoint +
@@ -620,7 +619,7 @@ theorem CalabiSplitData.calabi_support_of_frame
           Manifold.riemannianEDist_triangle
         _ ≤ ENNReal.ofReal S.initialLength +
               ENNReal.ofReal
-                (branchRadius (I := I) g S.branch y) := by
+                (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch y) := by
           exact add_le_add S.initial_edist.le
             (S.branch.edist_le_radius hy)
     have hreal :=
@@ -633,21 +632,21 @@ theorem CalabiSplitData.calabi_support_of_frame
     exact hreal
   have hbr_diff :
       MDifferentiableAt I 𝓘(Real, Real)
-        (branchRadius (I := I) g S.branch) x :=
+        (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) x :=
     hbr_inf.mdifferentiableAt (by simp)
   have hgrad_rho :
       gradientFun (I := I) g rho x =
         gradientFun (I := I) g
-          (branchRadius (I := I) g S.branch) x := by
+          (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) x := by
     calc
       gradientFun (I := I) g rho x =
           gradientFun (I := I) g (fun _ : M => S.initialLength) x +
             gradientFun (I := I) g
-              (branchRadius (I := I) g S.branch) x := by
+              (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) x := by
         exact gradientFun_add (I := I) g
           mdifferentiableAt_const hbr_diff
       _ = gradientFun (I := I) g
-            (branchRadius (I := I) g S.branch) x := by
+            (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) x := by
         rw [gradientFun_const, zero_add]
   let velocityAtOne : TangentSpace I
       (intrinsicGeodesic (I := I) g hEnorm S.splitPoint S.endpointVector 1) :=
@@ -661,11 +660,11 @@ theorem CalabiSplitData.calabi_support_of_frame
       velocityE
   have hgrad_br :
       gradientFun (I := I) g
-          (branchRadius (I := I) g S.branch) x =
+          (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) x =
         (Real.sqrt (g.inner S.splitPoint S.endpointVector S.endpointVector))⁻¹ •
           Vx := by
     have h :=
-      grad_branchRadius
+      DifferentialGeometry.Geometry.Exponential.Inverse.grad_branchRadius
         (I := I) S.branch S.source_mem hu_pos
     rw [hexp] at h
     dsimp only [Vx, velocityE, velocityAtOne]
@@ -675,7 +674,7 @@ theorem CalabiSplitData.calabi_support_of_frame
       g.inner x Vx Vx =
         g.inner S.splitPoint S.endpointVector S.endpointVector := by
     have h :=
-      intrinsicGeodesic_speedSq_eq
+      DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_speedSq_eq
         (I := I) g hEnorm S.splitPoint S.endpointVector 1
     rw [← expMapIntrinsic_def, hexp] at h
     dsimp only [Vx, velocityE, velocityAtOne]
@@ -696,14 +695,14 @@ theorem CalabiSplitData.calabi_support_of_frame
       hu_sq]
     field_simp [S.terminalLength_pos.ne']
   obtain ⟨U, hUopen, hxU, hbrU⟩ :=
-    branchRadius_open
+    DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius_open
       (I := I) S.branch S.source_mem hu_pos
   rw [hexp] at hxU
   have hrhoU :
       ContMDiffOn I 𝓘(Real, Real) ∞ rho U := by
     dsimp only [rho]
     change ContMDiffOn I 𝓘(Real, Real) ∞
-      ((fun _ : M => S.initialLength) + branchRadius (I := I) g S.branch) U
+      ((fun _ : M => S.initialLength) + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) U
     exact contMDiffOn_const.add hbrU
   have hrho_ev :
       ∀ᶠ y in 𝓝 x,
@@ -720,7 +719,7 @@ theorem CalabiSplitData.calabi_support_of_frame
   have hbr_ev :
       ∀ᶠ y in 𝓝 x,
         MDifferentiableAt I 𝓘(Real, Real)
-          (branchRadius (I := I) g S.branch) y := by
+          (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) y := by
     filter_upwards [hUopen.mem_nhds hxU] with y hy
     exact
       ((hbrU y hy).contMDiffAt
@@ -729,16 +728,16 @@ theorem CalabiSplitData.calabi_support_of_frame
       MDiffAt
         (T% fun y : M =>
           gradientFun (I := I) g
-            (branchRadius (I := I) g S.branch) y) x :=
+            (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) y) x :=
     gradientFun_mdiffOn (I := I) g hUopen hbrU hxU
   have hlap_rho :
       laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x =
         laplacian (I := I) (leviCivitaConnection (I := I) g) g
-          (branchRadius (I := I) g S.branch) x := by
+          (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g S.branch) x := by
     exact laplacian_add_const
       (I := I) (leviCivitaConnection (I := I) g) g S.initialLength hbr_ev hbr_grad
   have hlap_br :=
-    branchLap_eq_mean
+    DifferentialGeometry.Geometry.Comparison.Laplacian.branchLap_eq_mean
       (I := I) g hEnorm S.branch S.endpointVector w
         S.source_mem hu_pos hwLI hwperp (by simp)
   dsimp only at hlap_br
@@ -746,8 +745,8 @@ theorem CalabiSplitData.calabi_support_of_frame
   refine ⟨hrho_inf, hrho_x, hupper, hrho_ev, hrho_grad,
     hgrad_norm, hlap_rho.trans hlap_br⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem calabi_support_of_tail_of_frame
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -760,7 +759,7 @@ theorem calabi_support_of_tail_of_frame
     (hwLI : LinearIndependent Real w)
     (hwperp : ∀ i, g.inner tail.splitPoint tail.endpointVector (w i) = 0) :
     let rho : M → Real := fun y =>
-      tail.initialLength + Geometry.Riemannian.Exponential.branchRadius
+      tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius
         (I := I) g tail.branch y
     ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
     rho x = r ∧
@@ -772,14 +771,14 @@ theorem calabi_support_of_tail_of_frame
         (gradientFun (I := I) g rho x)
         (gradientFun (I := I) g rho x) = 1 ∧
     laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x =
-      Geometry.Riemannian.Variation.curveMean (I := I) g
+      DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.curveMean (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector)
-          (fun i => intrinsicJacobi (I := I) g hEnorm tail.splitPoint tail.endpointVector (w i)) 1 /
+          (fun i => DifferentialGeometry.Geometry.Exponential.Variation.intrinsicJacobi (I := I) g hEnorm tail.splitPoint tail.endpointVector (w i)) 1 /
         tail.terminalLength :=
   CalabiSplitData.calabi_support_of_frame (I := I) g hEnorm tail.toCalabiSplitData w hwLI hwperp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem CalabiTail.inner_grad_support_eq_deriv
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -791,7 +790,7 @@ theorem CalabiTail.inner_grad_support_eq_deriv
     (F : C^∞⟮I, M; Real⟯) :
     g.inner x (gradFun (I := I) g F x)
         (gradientFun (I := I) g
-          (fun y => tail.initialLength + branchRadius (I := I) g tail.branch y) x) =
+          (fun y => tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y) x) =
       deriv (F ∘ intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector) 1 /
         tail.terminalLength := by
   have hu_pos : 0 < g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
@@ -799,31 +798,31 @@ theorem CalabiTail.inner_grad_support_eq_deriv
     rw [tail.endpointVector_norm]
     exact tail.terminalLength_pos
   let rho : M → Real := fun y =>
-    tail.initialLength + branchRadius (I := I) g tail.branch y
+    tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y
   have hbr_inf :
       ContMDiffAt I 𝓘(Real, Real) ∞
-        (branchRadius (I := I) g tail.branch) x := by
+        (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) x := by
     have h :=
-      branchRadius_infAt (I := I) tail.branch tail.source_mem hu_pos
+      DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius_infAt (I := I) tail.branch tail.source_mem hu_pos
     rw [tail.exp_eq] at h
     exact h
   have hbr_diff :
       MDifferentiableAt I 𝓘(Real, Real)
-        (branchRadius (I := I) g tail.branch) x :=
+        (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) x :=
     hbr_inf.mdifferentiableAt (by simp)
   have hgrad_rho :
       gradientFun (I := I) g rho x =
         gradientFun (I := I) g
-          (branchRadius (I := I) g tail.branch) x := by
+          (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) x := by
     calc
       gradientFun (I := I) g rho x =
           gradientFun (I := I) g (fun _ : M => tail.initialLength) x +
             gradientFun (I := I) g
-              (branchRadius (I := I) g tail.branch) x := by
+              (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) x := by
         exact gradientFun_add (I := I) g
           mdifferentiableAt_const hbr_diff
       _ = gradientFun (I := I) g
-            (branchRadius (I := I) g tail.branch) x := by
+            (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) x := by
         rw [gradientFun_const, zero_add]
   let velocityAtOne : TangentSpace I
       (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector 1) :=
@@ -836,10 +835,10 @@ theorem CalabiTail.inner_grad_support_eq_deriv
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm velocityE
   have hgrad_br :
       gradientFun (I := I) g
-          (branchRadius (I := I) g tail.branch) x =
+          (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) x =
         (Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector))⁻¹ • Vx := by
     have h :=
-      grad_branchRadius (I := I) tail.branch tail.source_mem hu_pos
+      DifferentialGeometry.Geometry.Exponential.Inverse.grad_branchRadius (I := I) tail.branch tail.source_mem hu_pos
     rw [tail.exp_eq] at h
     dsimp only [Vx, velocityE, velocityAtOne]
     with_unfolding_all
@@ -848,7 +847,7 @@ theorem CalabiTail.inner_grad_support_eq_deriv
   have hderiv :
       deriv (F ∘ intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector) 1 =
         g.inner x (gradFun (I := I) g F x) Vx := by
-    have h := deriv_comp_eq_inner_grad_velocity (I := I) g F.contMDiff
+    have h := DifferentialGeometry.Geometry.Comparison.Hessian.deriv_comp_eq_inner_grad_velocity (I := I) g F.contMDiff
       (intrinsicGeodesic_contMDiff (I := I) g hEnorm tail.splitPoint tail.endpointVector) 1
     rw [← expMapIntrinsic_def, tail.exp_eq] at h
     dsimp only [Vx, velocityE, velocityAtOne]
@@ -861,8 +860,8 @@ theorem CalabiTail.inner_grad_support_eq_deriv
     tail.endpointVector_norm, hderiv]
   ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem calabi_support_of_tail
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -878,13 +877,13 @@ theorem calabi_support_of_tail
       ∀ t ∈ Set.Ioo (0 : Real) tail.conjugateScale,
         -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
             g.inner (γ t)
-              (Geometry.Riemannian.Variation.curveVelocity (I := I) γ t)
-              (Geometry.Riemannian.Variation.curveVelocity (I := I) γ t) ≤
+              (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) γ t)
+              (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) γ t) ≤
           ricciTensor (I := I) g (γ t)
-            (Geometry.Riemannian.Variation.curveVelocity (I := I) γ t)
-            (Geometry.Riemannian.Variation.curveVelocity (I := I) γ t)) :
+            (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) γ t)
+            (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) γ t)) :
     let rho : M → Real := fun y =>
-      tail.initialLength + Geometry.Riemannian.Exponential.branchRadius
+      tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius
         (I := I) g tail.branch y
     ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
     rho x = r ∧
@@ -908,7 +907,7 @@ theorem calabi_support_of_tail
     rw [tail.endpointVector_norm]
     exact tail.terminalLength_pos
   obtain ⟨w, hwLI, hwperp, hmean⟩ :=
-    Geometry.Riemannian.VolumeComparison.exists_intrMean_on
+    DifferentialGeometry.Geometry.Comparison.Volume.Bishop.exists_intrMean_on
       (I := I) g hEnorm tail.splitPoint tail.endpointVector q tail.conjugateScale
         hq tail.one_lt_conjugateScale hu_pos tail.no_conjugate hRic
   obtain ⟨hrho_inf, hrho_x, hupper, hrho_ev, hrho_grad,
@@ -919,7 +918,7 @@ theorem calabi_support_of_tail
   rw [tail.endpointVector_norm] at hmean
   have hlap_bound :
       laplacian (I := I) (leviCivitaConnection (I := I) g) g
-          (fun y => tail.initialLength + branchRadius (I := I) g tail.branch y) x ≤
+          (fun y => tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y) x ≤
         ((Module.finrank Real E - 1 : Nat) : Real) / tail.terminalLength +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
     rw [hlap_eq]
@@ -943,8 +942,8 @@ theorem calabi_support_of_tail
     hgrad_norm, ?_⟩
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_calabiData_lt
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -965,7 +964,7 @@ theorem exists_calabiData_lt
     ∃ tail : CalabiTail (I := I) g hEnorm O x r,
       tail.initialLength + tail.terminalLength * tail.conjugateScale < R ∧
       let rho : M → Real := fun y =>
-        tail.initialLength + branchRadius (I := I) g tail.branch y
+        tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y
       ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
       rho x = r ∧
       (∀ᶠ y in 𝓝 x, (riemannianEDist I O y).toReal ≤ rho y) ∧
@@ -983,11 +982,11 @@ theorem exists_calabiData_lt
   let r : Real := (riemannianEDist I O x).toReal
   have hdist_ne : riemannianEDist I O x ≠ 0 := by
     intro hzero
-    exact hOx (riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
+    exact hOx (DifferentialGeometry.Geometry.Exponential.riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
   have hr : 0 < r :=
     ENNReal.toReal_pos hdist_ne hfin
   obtain ⟨v, hexp, hlen⟩ :=
-    minExp_of_ne_top (I := I) g hEnorm O x hfin
+    DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top (I := I) g hEnorm O x hfin
   obtain ⟨tail, hreach⟩ :=
     exists_calabiTail_lt (I := I) g hEnorm v hexp hlen hr rfl hR
   refine ⟨tail, hreach,
@@ -997,8 +996,8 @@ theorem exists_calabiData_lt
   intro t ht
   apply hRic hd _ (tail.mem_eball hreach ⟨ht.1.le, ht.2.le⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_calabiData
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1006,14 +1005,14 @@ theorem exists_calabiData
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (q : Real) (hq : 0 ≤ q)
-    (hRic : Geometry.Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+    (hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)))
     {O x : M} (hOx : O ≠ x)
     (hfin : riemannianEDist I O x ≠ (⊤ : ENNReal)) :
     let r := (riemannianEDist I O x).toReal
     ∃ tail : CalabiTail (I := I) g hEnorm O x r,
       let rho : M → Real := fun y =>
-        tail.initialLength + branchRadius (I := I) g tail.branch y
+        tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y
       ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
       rho x = r ∧
       (∀ᶠ y in 𝓝 x,
@@ -1034,11 +1033,11 @@ theorem exists_calabiData
   let r : Real := (riemannianEDist I O x).toReal
   have hdist_ne : riemannianEDist I O x ≠ 0 := by
     intro hzero
-    exact hOx (riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
+    exact hOx (DifferentialGeometry.Geometry.Exponential.riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
   have hr : 0 < r := by
     exact ENNReal.toReal_pos hdist_ne hfin
   obtain ⟨v, hexp, hlen⟩ :=
-    minExp_of_ne_top (I := I) g hEnorm O x hfin
+    DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top (I := I) g hEnorm O x hfin
   obtain ⟨tail⟩ :=
     exists_calabiTail (I := I) g hEnorm v hexp hlen hr rfl
   refine ⟨tail, calabi_support_of_tail (I := I) g hEnorm q hq tail ?_⟩
@@ -1047,13 +1046,13 @@ theorem exists_calabiData
   intro t ht
   exact hRic _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_calabiData_of_complete_metric
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
     (q : Real) (hq : 0 ≤ q)
-    (hRic : Geometry.Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+    (hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)))
     {O x : M} (hOx : O ≠ x)
     (hfin : riemannianEDistOf (I := I) g O x ≠ (⊤ : ENNReal)) :
@@ -1075,7 +1074,7 @@ theorem exists_calabiData_of_complete_metric
     let r := (riemannianEDist I O x).toReal
     ∃ tail : CalabiTail (I := I) g hEnorm O x r,
       let rho : M → Real := fun y =>
-        tail.initialLength + branchRadius (I := I) g tail.branch y
+        tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y
       ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
       rho x = r ∧
       (∀ᶠ y in 𝓝 x,
@@ -1107,8 +1106,8 @@ theorem exists_calabiData_of_complete_metric
   intro hEnorm
   exact exists_calabiData (I := I) (M := M) g hEnorm q hq hRic hOx hfin
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem calabiDist_support
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1116,7 +1115,7 @@ theorem calabiDist_support
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (q : Real) (hq : 0 ≤ q)
-    (hRic : Geometry.Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+    (hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)))
     {O x : M} (hOx : O ≠ x)
     (hfin : riemannianEDist I O x ≠ (⊤ : ENNReal)) :
@@ -1138,16 +1137,16 @@ theorem calabiDist_support
       hgrad_norm, hlap⟩ :=
     exists_calabiData (I := I) g hEnorm q hq hRic hOx hfin
   exact
-    ⟨fun y => tail.initialLength + branchRadius (I := I) g tail.branch y,
+    ⟨fun y => tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y,
       hrho_inf, hrho_x, hupper, hgrad_norm.le, hlap⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem calabiDist_support_of_complete_metric
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
     (q : Real) (hq : 0 ≤ q)
-    (hRic : Geometry.Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+    (hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)))
     {O x : M} (hOx : O ≠ x)
     (hfin : riemannianEDistOf (I := I) g O x ≠ (⊤ : ENNReal)) :
@@ -1204,8 +1203,8 @@ private theorem continuousAt_fiber_smul
     exact (e.linear Real hx).map_smul (a x) (v x)
   exact (ha.smul hv.2).congr_of_eventuallyEq heq
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless]
@@ -1220,9 +1219,9 @@ theorem edistOf_le_two_arcs
     (hjoin : γ b = δ c) :
     riemannianEDistOf (I := I) g (γ a) (δ d) ≤
       ENNReal.ofReal
-          (Geometry.Riemannian.Variation.arcLength (I := I) g γ a b) +
+          (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g γ a b) +
         ENNReal.ofReal
-          (Geometry.Riemannian.Variation.arcLength (I := I) g δ c d) := by
+          (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g δ c d) := by
   let _ : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   change riemannianEDist I (γ a) (δ d) ≤ _
@@ -1234,15 +1233,15 @@ theorem edistOf_le_two_arcs
     _ = riemannianEDist I (γ a) (γ b) +
           riemannianEDist I (δ c) (δ d) := by rw [hjoin]
     _ ≤ ENNReal.ofReal
-          (Geometry.Riemannian.Variation.arcLength (I := I) g γ a b) +
+          (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g γ a b) +
         ENNReal.ofReal
-          (Geometry.Riemannian.Variation.arcLength (I := I) g δ c d) :=
+          (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g δ c d) :=
       add_le_add
         (riemannianEDistOf_le_arcLength (I := I) g hab hγ)
         (riemannianEDistOf_le_arcLength (I := I) g hcd hδ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem calabi_tail_of
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1250,13 +1249,13 @@ theorem calabi_tail_of
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (O x : M) (hOx : riemannianEDist I O x ≠ ⊤)
-    (B : DiagonalInverseBranch (I := I) g hEnorm x) :
+    (B : DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm x) :
     ∃ (v : TangentSpace I O) (s₀ : Real),
       expMapIntrinsic (I := I) g hEnorm O v = x ∧
       Real.sqrt (g.inner O v v) = (riemannianEDist I O x).toReal ∧
       0 < s₀ ∧ s₀ < 1 ∧
       let velocity : Real → TangentBundle I M :=
-        intrinsicVelocityLift (I := I) g hEnorm O v
+        DifferentialGeometry.Geometry.Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v
       let tail : Real → TangentBundle I M := fun s =>
         ⟨(velocity s).proj, (1 - s) • (velocity s).snd⟩
       tail s₀ ∈ B.hom.source ∧
@@ -1264,14 +1263,14 @@ theorem calabi_tail_of
         expMapIntrinsic (I := I) g hEnorm (tail s₀).proj (tail s₀).snd = x ∧
         B.inv ((tail s₀).proj, x) = tail s₀ := by
   obtain ⟨v, hvx, hvmin⟩ :=
-    minExp_of_ne_top
+    DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top
       (I := I) g hEnorm O x hOx
   let velocity : Real → TangentBundle I M :=
-    intrinsicVelocityLift (I := I) g hEnorm O v
+    DifferentialGeometry.Geometry.Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v
   let tail : Real → TangentBundle I M := fun s =>
     ⟨(velocity s).proj, (1 - s) • (velocity s).snd⟩
   have hvelocity : Continuous velocity :=
-    (lift_isIntegral (I := I) g hEnorm O v).continuous
+    (DifferentialGeometry.Geometry.Exponential.Intrinsic.lift_isIntegral (I := I) g hEnorm O v).continuous
   have htail : ContinuousAt tail 1 := by
     apply continuousAt_fiber_smul hvelocity.continuousAt
     fun_prop
@@ -1320,7 +1319,7 @@ theorem calabi_tail_of
   have hs₀_exp :
       expMapIntrinsic (I := I) g hEnorm (tail s₀).proj (tail s₀).snd = x := by
     have hcontinue :=
-      congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm O v s₀) (1 - s₀)
+      congrFun (DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm O v s₀) (1 - s₀)
     have hend :
         intrinsicGeodesic (I := I) g hEnorm O v 1 = x := by
       simpa only [expMapIntrinsic_def] using hvx
@@ -1329,7 +1328,7 @@ theorem calabi_tail_of
     rw [intrinsicGeodesic_smul (I := I) g hEnorm]
     rw [show (velocity s₀).proj =
         intrinsicGeodesic (I := I) g hEnorm O v s₀ by
-          exact Geometry.Riemannian.Exponential.velocityLift_proj
+          exact DifferentialGeometry.Geometry.Exponential.Intrinsic.velocityLift_proj
             (I := I) g hEnorm O v s₀]
     rw [show (velocity s₀).snd =
         (mfderiv 𝓘(Real, Real) I
@@ -1353,7 +1352,7 @@ theorem calabi_tail_of
       B.hom.map_source hs₀_source
     have hhom : B.hom (tail s₀) = ((tail s₀).proj, x) := by
       have hdiag :
-          diagExp (I := I) g hEnorm (tail s₀) = ((tail s₀).proj, x) := by
+          DifferentialGeometry.Geometry.Exponential.Variation.Smoothness.diagExp (I := I) g hEnorm (tail s₀) = ((tail s₀).proj, x) := by
         change ((tail s₀).proj,
           expMapIntrinsic (I := I) g hEnorm (tail s₀).proj (tail s₀).snd) =
             ((tail s₀).proj, x)
@@ -1367,8 +1366,8 @@ theorem calabi_tail_of
   refine ⟨hs₀_source, hs₀_dom, hs₀_exp, ?_⟩
   exact B.inv_eq_of_exp hs₀_source hs₀_exp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_calabi_tail
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1382,21 +1381,21 @@ theorem exists_calabi_tail
       Real.sqrt (g.inner O v v) = (riemannianEDist I O x).toReal ∧
       0 < s₀ ∧ s₀ < 1 ∧
       let velocity : Real → TangentBundle I M :=
-        intrinsicVelocityLift (I := I) g hEnorm O v
+        DifferentialGeometry.Geometry.Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v
       let tail : Real → TangentBundle I M := fun s =>
         ⟨(velocity s).proj, (1 - s) • (velocity s).snd⟩
       tail s₀ ∈
-          (Geometry.Riemannian.Exponential.standardDiagonalInverseBranch
+          (DifferentialGeometry.Geometry.Exponential.DiagonalExponential.standardDiagonalInverseBranch
             (I := I) g hEnorm x).hom.source ∧
         ((tail s₀).proj, x) ∈
-          (Geometry.Riemannian.Exponential.standardDiagonalInverseBranch
+          (DifferentialGeometry.Geometry.Exponential.DiagonalExponential.standardDiagonalInverseBranch
             (I := I) g hEnorm x).dom ∧
         expMapIntrinsic (I := I) g hEnorm (tail s₀).proj (tail s₀).snd = x ∧
-        (Geometry.Riemannian.Exponential.standardDiagonalInverseBranch
+        (DifferentialGeometry.Geometry.Exponential.DiagonalExponential.standardDiagonalInverseBranch
           (I := I) g hEnorm x).inv
           ((tail s₀).proj, x) = tail s₀ := by
   exact calabi_tail_of (I := I) g hEnorm O x hOx
-    (Geometry.Riemannian.Exponential.standardDiagonalInverseBranch (I := I) g hEnorm x)
+    (DifferentialGeometry.Geometry.Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm x)
 
 omit [SigmaCompactSpace M] in
 theorem exists_calabi_coefficient_of_abs_ricci_le
@@ -1412,7 +1411,7 @@ theorem exists_calabi_coefficient_of_abs_ricci_le
     let n : Real := (nNat : Real)
     ∃ q : Real,
       0 ≤ q ∧
-      Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+      DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
         (I := I) g (-(n * q ^ 2)) ∧
       n * q = Real.sqrt ((d - 1) * Λ) := by
   dsimp only
@@ -1435,13 +1434,13 @@ theorem exists_calabi_coefficient_of_abs_ricci_le
     · exact le_rfl
     · exact Real.sqrt_nonneg _
   have hRicLower :
-      Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+      DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
         (I := I) g (-(n * q ^ 2)) := by
     by_cases hn0 : nNat = 0
     · have hd1 : dNat = 1 := by omega
       simpa only [q, hn0, ite_eq_left, zero_pow, zero_mul, mul_zero, neg_zero,
         n, nNat, hd1, Nat.cast_zero] using
-        (Geometry.Riemannian.BonnetMyers.ricciLower_dim1
+        (DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLower_dim1
           (I := I) g hd1)
     · have hnNat_pos : 0 < nNat := Nat.pos_of_ne_zero hn0
       have hn : 0 < n := by

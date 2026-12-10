@@ -30,8 +30,8 @@ def precomposeLipschitzContractibleLoop (g : SmoothRiemannianMetric 𝓘(ℝ, E)
       mul_le_mul' le_rfl (hψ s t)
     _ = _ := by rw [ENNReal.coe_mul, mul_assoc]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace M] in
 theorem exists_competitor_precompose_circle (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) (ψ : loopCircle ≃ₜ loopCircle) {K L : ℝ≥0}

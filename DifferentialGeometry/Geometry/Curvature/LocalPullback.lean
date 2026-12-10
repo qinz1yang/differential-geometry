@@ -18,7 +18,6 @@ open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Connection
 
 namespace DifferentialGeometry.Geometry
 

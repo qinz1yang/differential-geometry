@@ -14,9 +14,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -39,7 +38,7 @@ def IsShrinkingSphericalSpaceFormFlow : Prop :=
       ∃ e : F.M ≃ₘ⟮I, 𝓡 3⟯ D.Q,
         ∀ (t : ℝ) (ht : t ≤ 0), F.S.metric t =
           scaleMetric (4 * (T - t)) (mul_pos (by norm_num) (by linarith))
-            (Diffeomorph.pullbackMetricCross D.gQuot e)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross D.gQuot e)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

@@ -8,16 +8,15 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace ProductCurve
+
 
 variable (c : ProductCurve M)
 
@@ -58,12 +57,12 @@ theorem map_X_eq (A : QuotientProductAtlas I M) {J : Set ℝ} (hc : c.SmoothOn (
   have hf : MDifferentiableAt (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
       (productCoverProjection (M := M)) (c.coverLift x t) :=
     (A.cover_smooth.mdifferentiable (by simp)).mdifferentiableAt
-  have hcongr : (fun y : ℝ => c.map (y : Surgery.Topology.Circle) t)
+  have hcongr : (fun y : ℝ => c.map (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t)
       = productCoverProjection (M := M) ∘ fun y => c.coverLift y t := by
     funext y
     exact (c.coverProjection_lift y t).symm
   have hcomp : (mfderiv 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ))
-        (fun y : ℝ => c.map (y : Surgery.Topology.Circle) t) x) (1 : ℝ) =
+        (fun y : ℝ => c.map (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t) x) (1 : ℝ) =
       (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) (productCoverProjection (M := M))
         (c.coverLift x t)) ((mfderiv 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ))
         (fun y : ℝ => c.coverLift y t) x) (1 : ℝ)) := by
@@ -271,6 +270,6 @@ theorem CoverSmoothLift_empty (A : QuotientProductAtlas I M)
   intro _
   exact ⟨fun p hp => absurd hp.2 (by simp), fun p hp => absurd hp.2 (by simp)⟩
 
-end ProductCurve
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

@@ -15,9 +15,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -25,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def LocalKappaWideFwdAt {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaWideFwdAt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
     (A L κ : ℝ) : Prop :=
   ∀ n, let H := (F.tower.history n).toHistory;
@@ -33,17 +32,17 @@ def LocalKappaWideFwdAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     2 * r ^ 2 < (t : ℝ) →
     (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
     hasSmallParabolicCurvature H t p r →
-    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
     (∃ T : ℝ, (t : ℝ) ≤ T ∧ T ≤ 2 * (t : ℝ) - r ^ 2 ∧ nr T / 100 ≤ r) →
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
     ∀ ρ' : ℝ, nr t / 100 ≤ ρ' → ρ' ≤ L * r → H.isParabolicallyRmControlledBall t x ρ' →
-      ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x ρ'
+      ENNReal.ofReal (κ * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x ρ'
 
-def LocalKappaWideFwdSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaWideFwdSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) : Prop :=
   ∀ A L, 0 < A → 0 < L → ∃ κ, 0 < κ ∧ LocalKappaWideFwdAt F δ α nr A L κ
 
-theorem localKappaWideFwd_of_reducedVolumeFwd {P : OrientedThreeStage.{u}}
+theorem localKappaWideFwd_of_reducedVolumeFwd {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
     (hK5 : SeedReducedVolumeFwd F δ α nr v) :
@@ -65,13 +64,13 @@ theorem localKappaWideFwd_of_reducedVolumeFwd {P : OrientedThreeStage.{u}}
   have hmono : redVolTau (F.tower.history n) t x (3 / 4 * r ^ 2) ≤
       redVolTau (F.tower.history n) t x (σ * ρ' ^ 2) := by
     unfold redVolTau
-    refine historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
+    refine Surgery.ReducedVolume.historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
       ((F.tower.history n).toHistory.activeStage_mem t) (Real.sqrt_pos.2 hτ)
       (Real.sqrt_le_sqrt hdepth) ?_
     rw [Real.sq_sqrt (by positivity)]
     linarith
   have hchain := (hlowV.trans hmono).trans hupper
-  set V := ballVolume (H.stageMetric (H.activeStage t) t) x ρ' with hV
+  set V := DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x ρ' with hV
   have hsplit : ENNReal.ofReal (v A) =
       ENNReal.ofReal (v A / 2) + ENNReal.ofReal (v A / 2) := by
     rw [← ENNReal.ofReal_add (half_pos hvA).le (half_pos hvA).le]
@@ -95,7 +94,7 @@ theorem localKappaWideFwd_of_reducedVolumeFwd {P : OrientedThreeStage.{u}}
       rw [mul_comm (ENNReal.ofReal (C / ρ' ^ 3)) V, mul_assoc,
         ← ENNReal.ofReal_mul (div_pos hC hρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
 
-theorem wideWindowFwd_of_wideFwd {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem wideWindowFwd_of_wideFwd {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (hacc : LargerBallAccuracySupply δ α) (h : LocalKappaWideFwdSupply F δ α nr)
     {A : ℝ} (hA : 0 < A) :
@@ -103,7 +102,7 @@ theorem wideWindowFwd_of_wideFwd {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t), (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
           (H.activeStage_mono haT) p,
@@ -115,7 +114,7 @@ theorem wideWindowFwd_of_wideFwd {P : OrientedThreeStage.{u}} {g : P.Metric}
           (A * r),
         ∀ ρ' : ℝ, nr v / 100 ≤ ρ' → ρ' ≤ (A + 1) * r →
           H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
+          ENNReal.ofReal (κ * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
   have hA' : 0 < 51200 * Real.exp 57 * A := by positivity
   obtain ⟨κ, hκ, hK⟩ := h _ (100 * (A + 1)) hA' (by positivity)
   refine ⟨κ, hκ, 4 / 3 * (51200 * Real.exp 57 * A), by positivity, ?_⟩
@@ -134,7 +133,7 @@ theorem wideWindowFwd_of_wideFwd {P : OrientedThreeStage.{u}} {g : P.Metric}
           gcongr
       _ = A⁻¹ * (Real.exp 57)⁻¹ / 512 := by ring
   have hvolA' : ENNReal.ofReal ((51200 * Real.exp 57 * A)⁻¹ * (r / 100) ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage v) v)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v)
         (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
         (r / 100) :=
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hinv (by positivity))).trans hvolV
@@ -164,10 +163,8 @@ noncomputable section
 
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -176,15 +173,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hsmallFwd_of_wide_window_late (D : ℝ)
-    (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
+    (hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {nr : ℝ → ℝ} {A κ M : ℝ}, 0 < A → 0 < κ → (∀ s, nr s ≤ M) →
       (∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
           T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t), (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
           ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
             (H.activeStage_mono haT) p,
@@ -195,10 +192,10 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
             (A * r),
           ∀ ρ' : ℝ, nr v / 100 ≤ ρ' → ρ' ≤ (A + 1) * r →
             H.isParabolicallyRmControlledBall v x ρ' →
-            ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
+            ENNReal.ofReal (κ * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
       (∀ n, let H := (F.tower.history n).toHistory;
         ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
-          ∃ (fixed : StaticCapScaffold) (m : ℕ) (η : ℝ)
+          ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (m : ℕ) (η : ℝ)
             (S : (H.event i).PresentedStaticCap fixed D m η b),
             η ≤ ε₀ ∧ 2 ≤ m ∧ S.hasCanonicalWindow) →
       (∃ T₀ : ℝ, ∀ n, let H := (F.tower.history n).toHistory;
@@ -207,7 +204,7 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
           0 < s → s < nr v / 50 → (v : ℝ) - s ^ 2 ≤ v' →
           s ^ 4 * normSq0S (H.stageMetric (H.activeStage v') v') w 4
             (metricRm04At (H.stageMetric (H.activeStage v') v') w) = 1 →
-          ∃ V : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
+          ∃ V : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
             V.capTubeHasNeckChart ε) →
       (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
       ∃ κ' : ℝ, 0 < κ' ∧ ∃ T : ℝ, 0 < T ∧
@@ -216,7 +213,7 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
           T ≤ (t : ℝ) →
           2 * r ^ 2 < (t : ℝ) →
           hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
             (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
           ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -229,7 +226,7 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
           ∀ ρ' : ℝ, 0 < ρ' → ρ' < nr v / 100 → ρ' < r / 100 →
             H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ' * ρ' ^ 3) ≤
-              ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
+              DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
   obtain ⟨ε₀, κU, hε₀, hκU, hU⟩ := contact_volume_trichotomy.{u} D hD ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F nr A κ M hA hκ hnrM hW hcapS hcan hdeg
@@ -259,7 +256,7 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
   have hseed : ∀ q : ℝ, max (1 / 2) ((A + 1 / 100) / (A + 1)) * R ≤ q → q < R →
       H.isParabolicallyRmControlledBall v x q →
       ENNReal.ofReal κR * ENNReal.ofReal q ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt v).Carrier
           (H.stageMetric (H.activeStage v) v)
           (riemannianBallOf (H.stageMetric (H.activeStage v) v) x q) := by
     intro q hθq hqR hc
@@ -307,7 +304,7 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
   rw [DifferentialGeometry.Analysis.Estimates.ofReal_mul_ofReal_cube _ hρ'.le] at hmain
   exact hmain
 
-theorem localKappaWideFwdSupply_clamp {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaWideFwdSupply_clamp {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (h : LocalKappaWideFwdSupply F δ α nr) :
     LocalKappaWideFwdSupply F δ α (fun s => nr (max s 0)) := by
@@ -321,7 +318,7 @@ theorem localKappaWideFwdSupply_clamp {P : OrientedThreeStage.{u}} {g : P.Metric
   exact hK n t p r hr hacc hsmall hvol ⟨T, hT1, hT2, by simpa only [hmaxT] using hT3⟩ x hx ρ'
     (by simpa only [hmax] using hlow) hup hball
 
-theorem hsmallSeedFwd_of_wideFwdSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+theorem hsmallSeedFwd_of_wideFwdSupply (ε C1 C2 : ℝ) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {A : ℝ}, 0 < A →
       CollarWindowSupply.{u} q → ModelConstraintsSupply q εProf.{u} →
@@ -336,7 +333,7 @@ theorem hsmallSeedFwd_of_wideFwdSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.
           T ≤ (t : ℝ) →
           2 * r ^ 2 < (t : ℝ) →
           hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
             (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
           ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -350,13 +347,13 @@ theorem hsmallSeedFwd_of_wideFwdSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.
           ∀ ρ' : ℝ, 0 < ρ' → ρ' < q.neckRadius v / 100 → ρ' < r / 100 →
             H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ' * ρ' ^ 3) ≤
-              ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
+              DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
   obtain ⟨N, hN, hdeg⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_uniform_stageDegreeBound.{u} P
   obtain ⟨ε₀, hε₀, hE⟩ := hsmallFwd_of_wide_window_late.{u}
-    (4 * StandardCap.transitionEnd + 6) le_rfl ε C1 C2 N hN
+    (4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6) le_rfl ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro g F q A hA hP3 hprof hq records hwin hδanti hρanti hcanon hwide
-  have hD : 4 * StandardCap.transitionEnd + 6 ≤ q.modelRadius :=
+  have hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ q.modelRadius :=
     four_transitionEnd_le_modelRadius hP3
   have hS7 := largerBallAccuracySupply_diagonal q hδanti
   obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_hamiltonIvey_and_scalar_lower_bound_of_records records
@@ -382,14 +379,14 @@ theorem hsmallSeedFwd_of_wideFwdSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.
   exact hK n t p r hTt hr hsm hvol aSeed haT hclock seedTrace v hav hvt hv
     (by simpa only [hmaxT] using hnrv) x hx ρ' hρ' (by simpa only [hmax] using hρnr) hρr hball
 
-def epsilon0 (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) : ℝ :=
+def epsilon0 (ε C1 C2 : ℝ) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : ℝ :=
   (hsmallSeedFwd_of_wideFwdSupply.{u} ε C1 C2 P).choose
 
-theorem epsilon0_pos (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+theorem epsilon0_pos (ε C1 C2 : ℝ) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     0 < epsilon0 ε C1 C2 P :=
   (hsmallSeedFwd_of_wideFwdSupply.{u} ε C1 C2 P).choose_spec.1
 
-theorem localKappaWindow_zero_of_window_and_smallFwd {P : OrientedThreeStage.{u}}
+theorem localKappaWindow_zero_of_window_and_smallFwd {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ κ' : ℝ}
     (hW : LocalKappaWindowAt F nr A κ)
     (hsmall : ∃ T : ℝ, 0 < T ∧
@@ -398,7 +395,7 @@ theorem localKappaWindow_zero_of_window_and_smallFwd {P : OrientedThreeStage.{u}
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -410,14 +407,14 @@ theorem localKappaWindow_zero_of_window_and_smallFwd {P : OrientedThreeStage.{u}
           (A * r),
         ∀ ρ' : ℝ, 0 < ρ' → ρ' < nr v / 100 → ρ' < r / 100 →
           H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ') :
+          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ') :
     ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         (∀ w : ℝ, (t : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (t : ℝ) → nr (4 * w / 3) ≤ r) →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -430,7 +427,7 @@ theorem localKappaWindow_zero_of_window_and_smallFwd {P : OrientedThreeStage.{u}
           (A * r),
         ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (min κ κ' * ρ' ^ 3) ≤
-            ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
+            DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
   obtain ⟨T₁, hT₁, hK₁⟩ := hW
   obtain ⟨T₂, hT₂, hK₂⟩ := hsmall
   refine ⟨max T₁ T₂, lt_max_of_lt_left hT₁, ?_⟩

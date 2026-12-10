@@ -129,7 +129,7 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation W}
     {i : Fin T.components.count} {k l : ℕ}
@@ -149,7 +149,7 @@ theorem ProductFibredPiece.fillingCast_pieceDiffeomorph {W' : CompactCarrier.{u}
   subst l
   rfl
 
-def SeifertBlock.toPrimitiveFilling {d : SeifertData} (B : SeifertBlock W d) :
+def SeifertBlock.toPrimitiveFilling {d : Seifert.Data.SeifertData} (B : SeifertBlock W d) :
     PrimitiveFillingPresentation W d.fillingCount d.ports where
   presentation := B.presentation
   piece := B.piece
@@ -169,7 +169,7 @@ def SeifertBlock.toPrimitiveFilling {d : SeifertData} (B : SeifertBlock W d) :
     rw [ProductFibredPiece.fillingCast_port]
     exact B.filled_port m
   solid_port := B.solid_port
-  slope m := PrimitiveSlope.mk (d.fillingSlope m) (d.isPrimitive_fillingSlope m)
+  slope m := DehnFilling.PrimitiveSlope.mk (d.fillingSlope m) (d.isPrimitive_fillingSlope m)
   slope_eq := B.slope
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

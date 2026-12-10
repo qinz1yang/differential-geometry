@@ -10,13 +10,13 @@ public import DifferentialGeometry.Topology.Manifold.Quotient
 noncomputable section
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace SmoothImmersion
+
 
 omit [IsManifold I ∞ M] in
 theorem contMDiff_map (c₀ : SmoothImmersion (I := I) (M := M)) :
@@ -72,22 +72,22 @@ theorem metricCoefficient_pullbackMetric
   (c₀.pullbackMetric_inner_parameterTangent g x).trans
     (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g _ _)).symm
 
-end SmoothImmersion
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 noncomputable section
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace SmoothImmersion
+
 
 theorem laplacian_pullbackMetric (c₀ : SmoothImmersion (I := I) (M := M))
     (g : SmoothRiemannianMetric I M) {f : AddCircle (1 : ℝ) → ℝ} {x : ℝ}
@@ -124,6 +124,6 @@ theorem laplacianDriftCoefficient_pullbackMetric
       ((AddCircle.metricCoefficient (c₀.pullbackMetric g)).contMDiff.mdifferentiableAt (by decide))]
   simp_rw [c₀.metricCoefficient_pullbackMetric g _ t]
 
-end SmoothImmersion
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion

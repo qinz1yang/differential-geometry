@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,26 +14,21 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 theorem eventually_nonempty_localChartFamily_with_sublevel_types (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -48,7 +42,7 @@ theorem eventually_nonempty_localChartFamily_with_sublevel_types (K : ℕ) (hK :
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -58,7 +52,7 @@ theorem eventually_nonempty_localChartFamily_with_sublevel_types (K : ℕ) (hK :
       ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs →
       ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ ζ cap : ℝ, β 1 < ζ → ζ < 1 → 0 < cap →
       ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ εr < cap ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ T : ℝ, 0 < T → 20 * Λ' ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 →
@@ -67,35 +61,35 @@ theorem eventually_nonempty_localChartFamily_with_sublevel_types (K : ℕ) (hK :
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
         (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → ∀ᶠ i in atTop,
-        radialConeWitness (g i) K Λ w εr e T V δ ∧
+        Collapse.radialConeWitness (g i) K Λ w εr e T V δ ∧
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ P : LocalChartFamilyWithZeroCurvatureAndEdgeSections (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        (∀ p, Comparison.Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        ∃ P : Collapse.LocalChartFamilyWithZeroCurvatureAndEdgeSections (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ',
           (∀ c (hc : c ∈ P.zero.centres), ∃ t ∈ Icc T V, ∃ ht : 0 < t,
             (P.zero.zero c hc).radius = t * ρ c ∧
-              radialConeWitnessAt (g i) K εr e δ c (ρ c) t (hρpos c) ht) ∧
+              Collapse.radialConeWitnessAt (g i) K εr e δ c (ρ c) t (hρpos c) ht) ∧
           ∀ oX : ManifoldOrientation (𝓡 3) (X i) 3, ∀ c (hc : c ∈ P.zero.centres),
             ∀ a ∈ Icc (1 / 5 : ℝ) 2,
-            CompactModelSublevel oX (P.N (P.zero.zero c hc).model)
+            Collapse.CompactModelSublevel oX (P.N (P.zero.zero c hc).model)
                 {x | (P.zero.zero c hc).radial x ≤ a} ∨
-              PointSoulCoreSublevel (P.N (P.zero.zero c hc).model)
+              Collapse.PointSoulCoreSublevel (P.N (P.zero.zero c hc).model)
                 {x | (P.zero.zero c hc).radial x ≤ a} ∨
-              CircleSoulCoreSublevel (P.N (P.zero.zero c hc).model)
+              Collapse.CircleSoulCoreSublevel (P.N (P.zero.zero c hc).model)
                 {x | (P.zero.zero c hc).radial x ≤ a} ∨
-              ProjectiveSoulCoreSublevel (P.N (P.zero.zero c hc).model)
+              Collapse.ProjectiveSoulCoreSublevel (P.N (P.zero.zero c hc).model)
                 {x | (P.zero.zero c hc).radial x ≤ a} ∨
-              KleinSoulCoreSublevel (P.N (P.zero.zero c hc).model)
+              Collapse.KleinSoulCoreSublevel (P.N (P.zero.zero c hc).model)
                 {x | (P.zero.zero c hc).radial x ≤ a} := by
   obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edge_disk_sections_and_slim_values K (by omega) A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
@@ -117,7 +111,7 @@ theorem eventually_nonempty_localChartFamily_with_sublevel_types (K : ℕ) (hK :
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ cap hβζ hζone hcap => ?_⟩
   have hEA := h β hβ2 hβ1 hβ1b hβone hβ3
   obtain ⟨εr, δ', Λ5, hεr, hεr4, hεrcap, hδ', hΛ5, h5⟩ :=
-    exists_selected_zeroModelFamily_with_sublevel_types hβ1 hβone hβζ hζone hcap
+    FiniteZeroCore.exists_selected_zeroModelFamily_with_sublevel_types hβ1 hβone hβζ hζone hcap
   refine ⟨εr, δ', Λ5, hεr, hεr4, hεrcap, hδ', hΛ5,
     fun T hT hTΛ e he he1 X _ _ _ _ g hmetric α hα hstand hder hor => ?_⟩
   obtain ⟨V, hTV, δ, hδ0, hδδ', h5⟩ := h5 T hT hTΛ e he he1 X g hmetric
@@ -146,4 +140,4 @@ theorem eventually_nonempty_localChartFamily_with_sublevel_types (K : ℕ) (hK :
     zero_curvature := hZcurv
     edge_section := fun j hj => (hDS j hj).choose_spec.2 }, hsel, htyp⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

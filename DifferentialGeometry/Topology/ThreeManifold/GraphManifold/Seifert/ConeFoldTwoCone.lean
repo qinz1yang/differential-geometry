@@ -13,9 +13,9 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -49,13 +49,13 @@ theorem tTwo_le : σ.tTwo ≤ 2 / 3 := by
 
 include hθ in
 theorem regionTwo_mulC {z : ℂ} (hz : 0 < z.im) :
-    Real.sqrt σ.constK * σ.etaTwoC z * ConeLayout.regionTwo σ.tTwo (σ.fermiChart z) =
+    Real.sqrt σ.constK * σ.etaTwoC z * Seifert.regionTwo σ.tTwo (σ.fermiChart z) =
       (σ.fermiChart z).im * (σ.etaTwoC z - σ.foldH) *
         (σ.etaTwoC z - 21 / 20 * σ.tTwo * Real.sqrt σ.constK) := by
   have hid := σ.sqrt_constK_mul_coneHeight_two hθ hz
   have hv := σ.vertexTwo_im_sq
   have hK : Real.sqrt σ.constK ^ 2 = σ.constK := Real.sq_sqrt σ.constK_pos.le
-  rw [ConeLayout.regionTwo, foldH]
+  rw [Seifert.regionTwo, foldH]
   change Real.sqrt σ.constK * σ.etaTwoC z * (normSq (σ.fermiChart z) + σ.tTwo) =
     (σ.fermiChart z).im * (σ.etaTwoC z ^ 2 + σ.vertexTwo.im ^ 2) at hid
   rw [hv] at hid
@@ -64,7 +64,7 @@ theorem regionTwo_mulC {z : ℂ} (hz : 0 < z.im) :
 include hθ h₁ h₂ in
 theorem etaTwoC_sub_pos {z : ℂ} (hz : 0 < z.im) :
     0 < σ.etaTwoC z - 21 / 20 * σ.tTwo * Real.sqrt σ.constK := by
-  have hw := (ConeLayout.window_before_wallTwo σ hθ h₁ h₂).1
+  have hw := (Seifert.window_before_wallTwo σ hθ h₁ h₂).1
   have hv0 := σ.vertexTwo_im_pos hθ
   have hge : σ.vertexTwo.im ≤ σ.etaTwoC z := Geometry.Hyperbolic.le_coneHeight hv0 hz
   have hv := σ.vertexTwo_im_sq
@@ -87,7 +87,7 @@ theorem etaTwoC_sub_pos {z : ℂ} (hz : 0 < z.im) :
 
 include hθ h₁ h₂ in
 theorem regionTwo_nonneg_iffC {z : ℂ} (hz : 0 < z.im) :
-    0 ≤ ConeLayout.regionTwo σ.tTwo (σ.fermiChart z) ↔ σ.foldH ≤ σ.etaTwoC z := by
+    0 ≤ Seifert.regionTwo σ.tTwo (σ.fermiChart z) ↔ σ.foldH ≤ σ.etaTwoC z := by
   have h := σ.regionTwo_mulC hθ hz
   have hp := σ.etaTwoC_sub_pos hθ h₁ h₂ hz
   have hY := σ.fermiChart_im_pos hz
@@ -111,7 +111,7 @@ theorem regionTwo_nonneg_iffC {z : ℂ} (hz : 0 < z.im) :
 
 include hθ in
 theorem regionTwo_eq_zero_ofC {z : ℂ} (hz : 0 < z.im) (he : σ.etaTwoC z = σ.foldH) :
-    ConeLayout.regionTwo σ.tTwo (σ.fermiChart z) = 0 := by
+    Seifert.regionTwo σ.tTwo (σ.fermiChart z) = 0 := by
   have h := σ.regionTwo_mulC hθ hz
   rw [he, sub_self, mul_zero, zero_mul] at h
   have hsE : 0 < Real.sqrt σ.constK * σ.foldH := mul_pos σ.sqrt_constK_pos σ.foldH_pos
@@ -122,23 +122,23 @@ theorem regionTwo_eq_zero_ofC {z : ℂ} (hz : 0 < z.im) (he : σ.etaTwoC z = σ.
 include hθ h₁ h₂ in
 theorem inner_core_of_lensC {z : ℂ} (hz : z ∈ σ.triangle) (h0 : σ.foldH ≤ σ.etaTwoC z)
     (h1 : σ.foldH ≤ σ.etaOne z) (hL : σ.sinhN z = 1 / 10) :
-    normSq (σ.fermiChart z - ConeLayout.coreCentre) < ConeLayout.coreInner ^ 2 := by
-  refine ConeLayout.lens_mem_core σ.tOne_pos.le (σ.tOne_le h₁ h₂) (σ.tTwo_le h₁ h₂)
+    normSq (σ.fermiChart z - Seifert.coreCentre) < Seifert.coreInner ^ 2 := by
+  refine Seifert.lens_mem_core σ.tOne_pos.le (σ.tOne_le h₁ h₂) (σ.tTwo_le h₁ h₂)
     (σ.fermiChart_im_pos hz.1) ?_ (σ.tOne_mul_normSq_fermiChart_le hz)
     (σ.tTwo_le_normSq_fermiChart hz) ((σ.regionOne_nonneg_iff h₁ h₂ hz.1).2 h1)
     ((σ.regionTwo_nonneg_iffC hθ h₁ h₂ hz.1).2 h0)
-  rw [σ.chart_neg_re hz.1, hL, ConeLayout.lensWidth]
+  rw [σ.chart_neg_re hz.1, hL, Seifert.lensWidth]
 
 include hθ h₁ h₂ in
 theorem inner_core_of_windowTwoC {z : ℂ} (hz : z ∈ σ.triangle) (he : σ.etaTwoC z = σ.foldH)
     (hw1 : 1 / 10 ≤ σ.sinhN z) (hw2 : σ.sinhN z ≤ 7 / 50) :
-    normSq (σ.fermiChart z - ConeLayout.coreCentre) < ConeLayout.coreInner ^ 2 := by
+    normSq (σ.fermiChart z - Seifert.coreCentre) < Seifert.coreInner ^ 2 := by
   have hY := σ.fermiChart_im_pos hz.1
-  refine ConeLayout.windowTwo_mem_core (σ.tTwo_le h₁ h₂) hY ?_ ?_
+  refine Seifert.windowTwo_mem_core (σ.tTwo_le h₁ h₂) hY ?_ ?_
     (σ.regionTwo_eq_zero_ofC hθ hz.1 he) (σ.tTwo_le_normSq_fermiChart hz)
-  · rw [σ.chart_neg_re hz.1, ConeLayout.lensWidth]
+  · rw [σ.chart_neg_re hz.1, Seifert.lensWidth]
     exact mul_le_mul_of_nonneg_right hw1 hY.le
-  · rw [σ.chart_neg_re hz.1, ConeLayout.windowEnd]
+  · rw [σ.chart_neg_re hz.1, Seifert.windowEnd]
     exact mul_le_mul_of_nonneg_right hw2 hY.le
 
 include h₁ h₂ in
@@ -374,9 +374,9 @@ theorem foldE₂_local_inf {p q : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
 
 include hθ h₁ h₂ in
 theorem foldE₂_local {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) {z : ℂ} (hz : z ∈ σ.triangle)
-    (hcore : ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre)) :
+    (hcore : Seifert.coreInner ^ 2 ≤ normSq (σ.fermiChart z - Seifert.coreCentre)) :
     σ.LocalForm (σ.foldE₂ hθ p q) z := by
-  have hc : ¬ normSq (σ.fermiChart z - ConeLayout.coreCentre) < ConeLayout.coreInner ^ 2 :=
+  have hc : ¬ normSq (σ.fermiChart z - Seifert.coreCentre) < Seifert.coreInner ^ 2 :=
     not_lt.2 hcore
   have hsn := σ.sinhN_nonneg_of_mem_triangle hz
   rcases lt_trichotomy (σ.etaTwoC z) σ.foldH with h2 | h2 | h2
@@ -435,7 +435,7 @@ theorem det_fderiv_apexTwoBefore_ne_zero {q : ℕ} (hq : q ≠ 0) {z : ℂ} (hz 
 
 include hθ h₁ h₂ in
 theorem foldE₂_good {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) {z : ℂ} (hz : z ∈ σ.triangle)
-    (hcore : ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre)) :
+    (hcore : Seifert.coreInner ^ 2 ≤ normSq (σ.fermiChart z - Seifert.coreCentre)) :
     ∀ᶠ w in 𝓝 z, 0 < w.im ∧ ContDiffAt ℝ ∞ (σ.foldE₂ hθ p q) w ∧
       (w ≠ σ.vertexOne → w ≠ σ.vertexTwo → (fderiv ℝ (σ.foldE₂ hθ p q) w).det ≠ 0) := by
   have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz.1
@@ -463,6 +463,6 @@ theorem foldE₂_good {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) {z : ℂ} (hz : 
 
 end Local
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

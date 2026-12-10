@@ -8,18 +8,17 @@ public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Curvature
 open Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 universe u
 
 theorem pullback_inner_ge_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -28,7 +27,7 @@ theorem pullback_inner_ge_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Ty
     (h0 : Geometry.Hyperbolic.ckErr H g' c f 0 p < δ) (w : TangentSpace (𝓡 3) p) :
     (1 - δ) * H.metric.inner p w w ≤
       c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) := by
-  change tensor0SFiberNorm H.metric p 2 (scaledMetricError H g' c f p) < δ at h0
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric p 2 (scaledMetricError H g' c f p) < δ at h0
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) H.metric p
   have hb := abs_apply_le_sqrt_normSq0S (I := 𝓡 3) H.metric p 2 basis hON
     (scaledMetricError H g' c f p) (vec2 w w)
@@ -96,7 +95,7 @@ theorem ball_cover_of_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hsq : 0 < Real.sqrt (1 - δ) := Real.sqrt_pos.mpr hpos
   have hcpt : IsCompact (riemannianClosedBallOf H.metric H.basepoint R) :=
     H.complete.closedEBall_isCompact _ _
-  have key := DifferentialGeometry.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+  have key := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
     H.metric G Φ (O := H.basepoint) (x := q) (r := r) (R := R) (A := A)
     (C := 1 / Real.sqrt (1 - δ)) (by positivity) hcpt (hs ▸ hRU)
     (fun z hz v => by
@@ -112,4 +111,4 @@ theorem ball_cover_of_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   rw [hΦ] at key
   exact key
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

@@ -14,12 +14,12 @@ open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 open DifferentialGeometry.Geometry (sphereEquatorRadius)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 abbrev ProductSphere := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 def productSphereCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ℂ × ℝ :=
-  SplitTube.splitCoords
+  MoveSplitCappedCharts.splitCoords
 
 private theorem productSphereCoordinates_norm_sq (x : EuclideanSpace ℝ (Fin 3)) :
     ‖x‖ ^ 2 = ‖(productSphereCoordinates x).1‖ ^ 2 + (productSphereCoordinates x).2 ^ 2 := by
@@ -114,26 +114,26 @@ private theorem productDiscCollar_norm_sq (t : Circle) (h : EuclideanHalfSpace 1
   ring
 
 def productCarrierCoordinatesDiffeomorph : (ProductSphere × Circle) ≃ₘ⟮
-    (𝓡 2).prod (𝓡 1), (NoCuts.carrier sphereTwoTimesCircleLift).model⟯
-      (NoCuts.carrier sphereTwoTimesCircleLift).Carrier :=
+    (𝓡 2).prod (𝓡 1), (Geometrization.carrier sphereTwoTimesCircleLift).model⟯
+      (Geometrization.carrier sphereTwoTimesCircleLift).Carrier :=
   ((Diffeomorph.refl (𝓡 2) ProductSphere ∞).prodCongr
     sphereOneDiffeomorphCircle.symm).trans sphereTwoTimesCircleModelCopy.equiv
 
 def productCarrierHemisphere (b : Bool) (p : UnitDisc.{0} × Circle) :
-    (NoCuts.carrier sphereTwoTimesCircleLift).Carrier :=
+    (Geometrization.carrier sphereTwoTimesCircleLift).Carrier :=
   productCarrierCoordinatesDiffeomorph (productHemisphere b p.1, p.2)
 
 theorem productCarrierHemisphere_smooth (b : Bool) :
-    ContMDiff ((𝓡∂ 2).prod (𝓡 1)) (NoCuts.carrier sphereTwoTimesCircleLift).model ∞
+    ContMDiff ((𝓡∂ 2).prod (𝓡 1)) (Geometrization.carrier sphereTwoTimesCircleLift).model ∞
       (productCarrierHemisphere b) :=
   productCarrierCoordinatesDiffeomorph.contMDiff.comp
     (((productHemisphere_smooth b).comp contMDiff_fst).prodMk contMDiff_snd)
 
 theorem productCarrierHemisphere_mfderiv_bijective (b : Bool) (p : UnitDisc.{0} × Circle) :
     Function.Bijective (mfderiv ((𝓡∂ 2).prod (𝓡 1))
-      (NoCuts.carrier sphereTwoTimesCircleLift).model (productCarrierHemisphere b) p) := by
+      (Geometrization.carrier sphereTwoTimesCircleLift).model (productCarrierHemisphere b) p) := by
   change Function.Bijective (mfderiv ((𝓡∂ 2).prod (𝓡 1))
-    (NoCuts.carrier sphereTwoTimesCircleLift).model
+    (Geometrization.carrier sphereTwoTimesCircleLift).model
       (productCarrierCoordinatesDiffeomorph ∘ Prod.map (productHemisphere b) id) p)
   have hprod : ContMDiff ((𝓡∂ 2).prod (𝓡 1)) ((𝓡 2).prod (𝓡 1)) ∞
       (Prod.map (productHemisphere b) (id : Circle → Circle)) :=
@@ -156,7 +156,7 @@ theorem productCarrierHemisphere_injective (b : Bool) :
   · exact congrArg (fun y : ProductSphere × Circle => y.2) hv
 
 theorem productCarrierHemisphere_covers
-    (x : (NoCuts.carrier sphereTwoTimesCircleLift).Carrier) :
+    (x : (Geometrization.carrier sphereTwoTimesCircleLift).Carrier) :
     ∃ b p, productCarrierHemisphere b p = x := by
   let y := productCarrierCoordinatesDiffeomorph.symm x
   obtain ⟨b, z, hz⟩ := productHemisphere_covers y.1
@@ -233,7 +233,7 @@ private theorem productHemisphere_collar_height (b : Bool) (t : Circle) (h : Euc
 private theorem productCarrier_matching_apply (t : Torus) :
     linearTorusDiffeomorph lensZeroMatrixUnit t = (t.1⁻¹, t.2) := by
   change linearTorusMap lensZeroMatrixUnit t = _
-  simp [linearTorusMap, lensZeroMatrixUnit, PrimitiveSlope.val_unitOfDet]
+  simp [linearTorusMap, lensZeroMatrixUnit, DehnFilling.PrimitiveSlope.val_unitOfDet]
 
 def productCarrierKind : Fin 2 → ℕ := Function.const _ 1
 
@@ -324,8 +324,8 @@ def productEquatorSigned :
       (contMDiff_snd.comp_contMDiffOn hi)
 
 def productCarrierSeam : PartialDiffeomorph signedCollarModel
-    (NoCuts.carrier sphereTwoTimesCircleLift).model (Torus × ℝ)
-      (NoCuts.carrier sphereTwoTimesCircleLift).Carrier ∞ :=
+    (Geometrization.carrier sphereTwoTimesCircleLift).model (Torus × ℝ)
+      (Geometrization.carrier sphereTwoTimesCircleLift).Carrier ∞ :=
   productEquatorSigned.trans productCarrierCoordinatesDiffeomorph.toPartialDiffeomorph
 
 theorem productCarrierSeam_source : productCarrierSeam.source = signedCollarSource := by
@@ -412,7 +412,7 @@ theorem productCarrierHemisphere_cross_overlap (b : Bool) (p q : UnitDisc.{0} ×
       (productCarrierSeam_zero t).symm
 
 def productCarrierEmbeddedPieces :
-    EmbeddedPieceSystem (NoCuts.carrier sphereTwoTimesCircleLift) where
+    EmbeddedPieceSystem (Geometrization.carrier sphereTwoTimesCircleLift) where
   count := 2
   count_pos := by decide
   kind := productCarrierKind
@@ -470,7 +470,7 @@ def productCarrierEmbeddedPieces :
       rfl
 
 def productCarrierTorusPresentation :
-    TorusPresentation (NoCuts.carrier sphereTwoTimesCircleLift) :=
+    TorusPresentation (Geometrization.carrier sphereTwoTimesCircleLift) :=
   productCarrierEmbeddedPieces.toCutSystem.toTorusPresentation
 
 def productCarrierSeamIndex : Fin productCarrierTorusPresentation.pairing.count :=
@@ -560,4 +560,4 @@ theorem exists_productCarrierRight_germ :
   intro r hr hlt
   exact productCarrierRight_collar r (lt_of_lt_of_le (lt_min hr hlt) (min_le_left _ _))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

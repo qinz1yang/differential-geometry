@@ -30,7 +30,7 @@ theorem mono {a' b' a b : ℝ} (h : ModifiedWithin f a' b' g) (ha : a ≤ a') (h
 
 end ModifiedWithin
 
-namespace Rearrange
+namespace Morse.Rearrangement
 
 section Pointwise
 
@@ -125,7 +125,7 @@ theorem mfderiv_rearranged_apply (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M}
   have hρf : MDifferentiableAt I 𝓘(ℝ, ℝ) (ρ ∘ f) x :=
     ((hρ.contMDiff.comp hf) x).mdifferentiableAt (by simp)
   have hρf' : mfderiv I 𝓘(ℝ, ℝ) (ρ ∘ f) x = deriv ρ (f x) • mfderiv I 𝓘(ℝ, ℝ) f x :=
-    MonotoneShift.mfderiv_comp_eq_smul hf hρ x
+    Rearrangement.mfderiv_comp_eq_smul hf hρ x
   have h1 := hρf.hasMFDerivAt.sub hfx.hasMFDerivAt
   rw [hρf'] at h1
   have h2 := hμx.hasMFDerivAt.mul h1
@@ -143,7 +143,7 @@ theorem mfderiv_rearranged_apply_neg (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x 
     (NormedSpace.fromTangentSpace (rearranged f μ ρ x))
       ((mfderiv I 𝓘(ℝ, ℝ) (rearranged f μ ρ) x) v) < 0 := by
   rw [mfderiv_rearranged_apply hf hμx hρ v, hμv, map_zero, mul_zero, add_zero]
-  exact mul_neg_of_pos_of_neg (MonotoneShift.affineComb_deriv_pos hμ01.1 hμ01.2 hρ') hfv
+  exact mul_neg_of_pos_of_neg (Rearrangement.affineComb_deriv_pos hμ01.1 hμ01.2 hρ') hfv
 
 theorem not_isCriticalPointAt_rearranged (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M}
     (hμx : MDifferentiableAt I 𝓘(ℝ, ℝ) μ x) (hρ : ContDiff ℝ ∞ ρ) (hμ01 : μ x ∈ Icc 0 1)
@@ -156,7 +156,7 @@ theorem not_isCriticalPointAt_rearranged (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   rw [hcrit] at h
   simp at h
 
-end Rearrange
+end Morse.Rearrangement
 
 section Main
 
@@ -164,7 +164,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M]
   {f : M → ℝ} {a b : ℝ}
 
-open Rearrange MonotoneShift
+open DifferentialGeometry.Topology.Morse.Rearrangement DifferentialGeometry.Topology.Morse.Rearrangement
 
 theorem rearrange (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hab' : a' < b')
     (hb : b' ≤ b) (hreg : ∀ x, f x = a' ∨ f x = b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {crit : Finset M}

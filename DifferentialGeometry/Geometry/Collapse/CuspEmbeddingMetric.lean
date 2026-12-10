@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Topology.ThreeManifold Bundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -29,7 +29,7 @@ theorem CuspEmbedding.inner_mfderiv_self_le
         (1 + δ) * e.cusp.metric.inner p v v := by
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis e.cusp.metric p
   have herr := e.metric_error 0 (Nat.zero_le K) p hp
-  change Real.sqrt (normSq0S e.cusp.metric p 2
+  change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S e.cusp.metric p 2
     (cuspMetricError g e.cusp e.toFun p)) ≤ δ at herr
   let H : LinearMap.BilinForm ℝ (TangentSpace halfCollarModel p) :=
     (e.cusp.metric.inner p).toBilinForm
@@ -56,7 +56,7 @@ theorem CuspEmbedding.inner_mfderiv_self_le
       rw [heval, Fin.prod_univ_two] at hb
       refine hb.trans ?_
       calc
-        Real.sqrt (normSq0S e.cusp.metric p 2 (cuspMetricError g e.cusp e.toFun p)) *
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S e.cusp.metric p 2 (cuspMetricError g e.cusp e.toFun p)) *
             (Real.sqrt (e.cusp.metric.inner p x x) *
               Real.sqrt (e.cusp.metric.inner p y y))
             ≤ δ * (Real.sqrt (e.cusp.metric.inner p x x) *
@@ -81,7 +81,7 @@ theorem CuspEmbedding.height_component_sq_le
         (mfderiv halfCollarModel W.model e.toFun p v) := by
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis e.cusp.metric p
   have herr := e.metric_error 0 (Nat.zero_le K) p hp
-  change Real.sqrt (normSq0S e.cusp.metric p 2
+  change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S e.cusp.metric p 2
     (cuspMetricError g e.cusp e.toFun p)) ≤ δ at herr
   have hbound := abs_apply_le_sqrt_normSq0S e.cusp.metric p 2 basis hON
     (cuspMetricError g e.cusp e.toFun p) (fun _ => v)

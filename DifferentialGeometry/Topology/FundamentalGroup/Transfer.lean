@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set CategoryTheory
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
+open DifferentialGeometry DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap
 
 universe u v

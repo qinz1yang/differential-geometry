@@ -12,7 +12,7 @@ noncomputable section
 
 open Filter Set Topology Metric
 open scoped NNReal
-open DifferentialGeometry.MetricKoszul DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
@@ -109,12 +109,12 @@ theorem norm_raisedKoszulOp_sub_le {B B₀ : F →L[ℝ] F →L[ℝ] ℝ} {c : �
     (h3 D₀ u v w).trans (by gcongr)
   refine ContinuousLinearMap.opNorm_le_bound₂ _ (by positivity) fun v w => ?_
   rw [FunLike.coe_sub, Pi.sub_apply, FunLike.coe_sub, Pi.sub_apply,
-    raisedKoszulOp_eq hBco, raisedKoszulOp_eq hB₀co]
-  have hk := koszul_vec_sub_le hBco hB₀co hc2 hc hB hB₀ D D₀ hδ hM hsub hF v w
+    DifferentialGeometry.Geometry.Geodesic.Equation.raisedKoszulOp_eq hBco, DifferentialGeometry.Geometry.Geodesic.Equation.raisedKoszulOp_eq hB₀co]
+  have hk := DifferentialGeometry.Geometry.Geodesic.Equation.koszul_vec_sub_le hBco hB₀co hc2 hc hB hB₀ D D₀ hδ hM hsub hF v w
   have hBB' : ‖B₀ - B‖ ≤ δ := by rw [norm_sub_rev]; exact hBB
   have hv := norm_nonneg v
   have hw := norm_nonneg w
-  calc ‖koszulVec hBco D v w - koszulVec hB₀co D₀ v w‖
+  calc ‖DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hBco D v w - DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hB₀co D₀ v w‖
       ≤ (c / 2)⁻¹ * (3 / 2 * δ * ‖v‖ * ‖w‖) +
           (c / 2)⁻¹ * (‖B₀ - B‖ * (c⁻¹ * (3 / 2 * M * ‖v‖ * ‖w‖))) := hk
     _ ≤ (c / 2)⁻¹ * (3 / 2 * δ * ‖v‖ * ‖w‖) +
@@ -125,7 +125,7 @@ theorem continuousOn_raisedKoszulOp_fderiv {U K : Set F} (hU : IsOpen U) (hKU : 
     {bInf : F → F →L[ℝ] F →L[ℝ] ℝ} (hbInf : ContDiffOn ℝ 1 bInf U)
     (hco : ∀ x ∈ K, IsCoercive (bInf x)) :
     ContinuousOn (fun x => raisedKoszulOp (bInf x) (fderiv ℝ bInf x)) K :=
-  (raisedKoszulOp_contDiffOn (n := 0) (U := K)
+  (DifferentialGeometry.Geometry.Geodesic.Equation.raisedKoszulOp_contDiffOn (n := 0) (U := K)
     (contDiffOn_zero.mpr (hbInf.continuousOn.mono hKU))
     (contDiffOn_zero.mpr ((hbInf.continuousOn_fderiv_of_isOpen hU le_rfl).mono hKU)) hco).continuousOn
 
@@ -215,7 +215,7 @@ theorem tendstoUniformlyOn_of_metric_tendsto
     TendstoUniformlyOn γ c atTop (Icc t₀ t₁) ∧ TendstoUniformlyOn γ' c' atTop (Icc t₀ t₁) := by
   have hbInf1 : ContDiffOn ℝ 1 bInf U := hbInf.of_le (by norm_num)
   have hΓ : ContDiffOn ℝ 1 (fun x => raisedKoszulOp (bInf x) (fderiv ℝ bInf x)) U :=
-    raisedOp_contDiffOn_succ hU (hbInf.of_le (by norm_num)) hco
+    DifferentialGeometry.Geometry.Geodesic.Equation.raisedOp_contDiffOn_succ hU (hbInf.of_le (by norm_num)) hco
   exact tendstoUniformlyOn_of_christoffel_tendsto hU
     (fun i x => raisedKoszulOp (b i x) (fderiv ℝ (b i) x))
     (fun x => raisedKoszulOp (bInf x) (fderiv ℝ bInf x)) hΓ
@@ -237,11 +237,11 @@ theorem raisedKoszulOp_innerSL_fderiv_const (x : F) :
     raisedKoszulOp (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)
       (fderiv ℝ (fun _ : F => (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)) x) = 0 := by
   ext u v
-  rw [fderiv_const_apply, raisedKoszulOp_eq isCoercive_innerSL]
+  rw [fderiv_const_apply, DifferentialGeometry.Geometry.Geodesic.Equation.raisedKoszulOp_eq isCoercive_innerSL]
   apply isCoercive_innerSL.bilin_injective
-  rw [apply_koszul_vec]
+  rw [DifferentialGeometry.Geometry.Geodesic.Equation.apply_koszul_vec]
   ext w
-  simp [koszulCov]
+  simp [DifferentialGeometry.Geometry.Geodesic.Equation.koszulCov]
 
 theorem tendstoUniformlyOn_line_of_metric_tendsto_euclidean
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (hb : ∀ i, ContDiff ℝ 1 (b i))

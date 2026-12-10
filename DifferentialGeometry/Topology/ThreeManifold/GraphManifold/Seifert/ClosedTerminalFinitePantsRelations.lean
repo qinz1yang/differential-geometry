@@ -10,12 +10,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Multiplicative Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Multiplicative Set DifferentialGeometry
 open DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def closedPantsToPlane : C(ClosedPants, PantsPlane) :=
   ⟨fun z => ⟨z.1, planarModel_subset_pantsPlane z.2⟩,
@@ -380,4 +379,4 @@ theorem exists_closedPants_boundary_generators :
   · change x 0 * x 2 * x 1 = 1
     simp only [hx0, hx2, hx1, mul_assoc, inv_mul_cancel, one_mul]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

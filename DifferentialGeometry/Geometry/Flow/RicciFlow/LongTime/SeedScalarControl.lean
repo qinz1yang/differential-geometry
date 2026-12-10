@@ -25,7 +25,7 @@ private theorem native_threshold_le_seed {q : CutoffParameters}
   exact (inv_le_inv₀ (sq_pos_of_pos (q.neckRadius_pos v hv0)) (sq_pos_of_pos hr)).mpr
     (pow_le_pow_left₀ hr.le hrv 2)
 
-theorem hasSpatialCanonicalTimeControl_of_seed_scalar_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hasSpatialCanonicalTimeControl_of_seed_scalar_lower_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime : ℝ≥0} (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
@@ -45,7 +45,7 @@ theorem hasSpatialCanonicalTimeControl_of_seed_scalar_lower_bound {P : OrientedT
     stageDerivative_of_timeDerivativeSupply hder n v z hage htop hnative⟩
 
 theorem metricScalarAt_le_two_mul_on_backwardTrace
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : TimeDerivativeSupply F q.neckRadius Ctime)

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Scaling
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -14,21 +13,19 @@ noncomputable section
 open Set Function Filter Metric Bundle Manifold Real
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Analysis.ODE.Flow
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 section ChartPhaseVFLinearization
 
@@ -41,33 +38,33 @@ private lemma chartChristoffel_scalarSummand_hasFDerivAt_zero
     (hx : x ∈ interior (extChartAt I α).target) :
     HasFDerivAt
       (fun z : E × E =>
-        chartChristoffel (I := I) g α i j k z.1 *
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
           chartCoord (E := E) i z.2 *
           chartCoord (E := E) j z.2)
       (0 : E × E →L[ℝ] ℝ) (x, (0 : E)) := by
   classical
-  have hbase : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
+  have hbase : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
       (interior (extChartAt I α).target) :=
     chartChristoffel_contDiffOn_interior (I := I) g α i j k
-  have hbaseAt : ContDiffAt ℝ ∞ (chartChristoffel (I := I) g α i j k) x :=
+  have hbaseAt : ContDiffAt ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k) x :=
     hbase.contDiffAt (isOpen_interior.mem_nhds hx)
   have hΓ_diffAt : DifferentiableAt ℝ
-      (fun z : E × E => chartChristoffel (I := I) g α i j k z.1) (x, (0 : E)) := by
+      (fun z : E × E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1) (x, (0 : E)) := by
     have hcomp : ContDiffAt ℝ ∞
-        ((chartChristoffel (I := I) g α i j k) ∘ (Prod.fst : E × E → E))
+        ((ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k) ∘ (Prod.fst : E × E → E))
         ((x, (0 : E)) : E × E) := by
       have hfstAt : ContDiffAt ℝ ∞ (Prod.fst : E × E → E) ((x, (0 : E)) : E × E) :=
         contDiff_fst.contDiffAt
       exact hbaseAt.comp _ hfstAt
     have hcomp' : ContDiffAt ℝ ∞
-        (fun z : E × E => chartChristoffel (I := I) g α i j k z.1)
+        (fun z : E × E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1)
         ((x, (0 : E)) : E × E) := hcomp
     have h0 : (∞ : WithTop ℕ∞) ≠ 0 := by decide
     exact hcomp'.differentiableAt h0
   let Li : E →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i)
+    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i)
   let Lj : E →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j)
+    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j)
   have hci_z : HasFDerivAt (fun z : E × E => chartCoord (E := E) i z.2)
       (Li.comp (ContinuousLinearMap.snd ℝ E E)) ((x, (0 : E)) : E × E) :=
     (Li.hasFDerivAt).comp ((x, (0 : E)) : E × E)
@@ -76,7 +73,7 @@ private lemma chartChristoffel_scalarSummand_hasFDerivAt_zero
       (Lj.comp (ContinuousLinearMap.snd ℝ E E)) ((x, (0 : E)) : E × E) :=
     (Lj.hasFDerivAt).comp ((x, (0 : E)) : E × E)
       ((ContinuousLinearMap.snd ℝ E E).hasFDerivAt)
-  set fA := fun z : E × E => chartChristoffel (I := I) g α i j k z.1
+  set fA := fun z : E × E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1
   set fB := fun z : E × E => chartCoord (E := E) i z.2
   set fC := fun z : E × E => chartCoord (E := E) j z.2
   have hA_hfd : HasFDerivAt fA (fderiv ℝ fA (x, (0 : E))) (x, (0 : E)) :=
@@ -93,7 +90,7 @@ private lemma chartChristoffel_scalarSummand_hasFDerivAt_zero
     change fA (x, (0 : E)) * fB (x, (0 : E)) = 0
     rw [hB0]; ring
   have hfn_eq :
-      (fun z : E × E => chartChristoffel (I := I) g α i j k z.1 *
+      (fun z : E × E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
           chartCoord (E := E) i z.2 * chartCoord (E := E) j z.2) =
         (fun z : E × E => (fA * fB) z * fC z) := by
     funext z; change fA z * fB z * fC z = (fA z * fB z) * fC z; ring
@@ -114,16 +111,16 @@ private lemma chartChristoffelContraction_hasFDerivAt_zero
       (fun z : E × E =>
         ∑ k : Fin (Module.finrank ℝ E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) g α i j k z.1 *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
                 chartCoord (E := E) i z.2 *
                 chartCoord (E := E) j z.2) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
       (∑ _k : Fin (Module.finrank ℝ E), (0 : E × E →L[ℝ] E)) (x, (0 : E)) := by
     refine HasFDerivAt.fun_sum (fun k _ => ?_)
     have hscalar : HasFDerivAt
         (fun z : E × E => ∑ i : Fin (Module.finrank ℝ E),
               ∑ j : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) g α i j k z.1 *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
                   chartCoord (E := E) i z.2 *
                   chartCoord (E := E) j z.2)
         (∑ _i : Fin (Module.finrank ℝ E), ∑ _j : Fin (Module.finrank ℝ E),
@@ -139,7 +136,7 @@ private lemma chartChristoffelContraction_hasFDerivAt_zero
     set scalar : E × E → ℝ := fun z =>
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k z.1 *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
             chartCoord (E := E) i z.2 *
             chartCoord (E := E) j z.2
     have hscalar_x0 : scalar (x, (0 : E)) = 0 := by
@@ -152,8 +149,8 @@ private lemma chartChristoffelContraction_hasFDerivAt_zero
         exact chartCoord_zero (E := E) j
       rw [h2]; ring
     let Lk : ℝ →L[ℝ] E :=
-      (ContinuousLinearMap.id ℝ ℝ).smulRight (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
-    have hLk : HasFDerivAt (fun s : ℝ => s • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k))
+      (ContinuousLinearMap.id ℝ ℝ).smulRight (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)
+    have hLk : HasFDerivAt (fun s : ℝ => s • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k))
         Lk (scalar (x, (0 : E))) := by
       have h1 : HasFDerivAt (Lk : ℝ → E) Lk (scalar (x, (0 : E))) := Lk.hasFDerivAt
       exact h1
@@ -162,8 +159,8 @@ private lemma chartChristoffelContraction_hasFDerivAt_zero
         Lk.comp (0 : E × E →L[ℝ] ℝ) = (0 : E × E →L[ℝ] E) :=
       ContinuousLinearMap.comp_zero _
     have hfn_eq2 :
-        (fun s : ℝ => s • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) ∘ scalar =
-          (fun z : E × E => scalar z • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) := by
+        (fun s : ℝ => s • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) ∘ scalar =
+          (fun z : E × E => scalar z • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) := by
       funext z; rfl
     rw [hfn_eq2] at hcomp
     rw [hcomp_eq] at hcomp
@@ -174,10 +171,10 @@ private lemma chartChristoffelContraction_hasFDerivAt_zero
       (fun z : E × E =>
         ∑ k : Fin (Module.finrank ℝ E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) g α i j k z.1 *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z.1 *
                 chartCoord (E := E) i z.2 *
                 chartCoord (E := E) j z.2) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) := by
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k) := by
     funext z
     rfl
   rw [hfn_eq]
@@ -187,7 +184,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma chartPhaseVF_hasFDerivAt_zero_section
     (g : SmoothRiemannianMetric I M) (α : M) {x : E}
     (hx : x ∈ interior (extChartAt I α).target) :
-    HasFDerivAt (chartPhaseVF (I := I) g α)
+    HasFDerivAt (Geodesic.Flow.chartPhaseVF (I := I) g α)
       ((ContinuousLinearMap.snd ℝ E E).prod (0 : E × E →L[ℝ] E))
       ((x, (0 : E)) : E × E) := by
   classical
@@ -208,7 +205,7 @@ private lemma chartPhaseVFCutoff_eventuallyEq_chartPhaseVF
     (g : SmoothRiemannianMetric I M) (α : M)
     {z₀ : E × E} (b : ContDiffBump z₀)
     {z : E × E} (hz : z ∈ Metric.ball z₀ b.rIn) :
-    chartPhaseVFCutoff (I := I) g α z₀ b =ᶠ[𝓝 z] chartPhaseVF (I := I) g α := by
+    Geodesic.Flow.chartPhaseVFCutoff (I := I) g α z₀ b =ᶠ[𝓝 z] Geodesic.Flow.chartPhaseVF (I := I) g α := by
   have hpos : 0 < b.rIn - dist z z₀ := by
     have := Metric.mem_ball.mp hz; linarith
   refine Filter.eventuallyEq_of_mem
@@ -218,7 +215,7 @@ private lemma chartPhaseVFCutoff_eventuallyEq_chartPhaseVF
   have hw_dist : dist w z < b.rIn - dist z z₀ := Metric.mem_ball.mp hw
   have hw_z₀ : dist w z₀ ≤ b.rIn := by
     have := dist_triangle w z z₀; linarith
-  exact chartPhaseVFCutoff_eq_of_mem_closedBall (I := I) g α z₀ b
+  exact Geodesic.Flow.chartPhaseVFCutoff_eq_of_mem_closedBall (I := I) g α z₀ b
     (Metric.mem_closedBall.mpr hw_z₀)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -227,7 +224,7 @@ lemma chartPhaseVFCutoff_hasFDerivAt_zero_section
     (hx : x ∈ interior (extChartAt I α).target)
     {z₀ : E × E} (b : ContDiffBump z₀)
     (hz_in : ((x, (0 : E)) : E × E) ∈ Metric.ball z₀ b.rIn) :
-    HasFDerivAt (chartPhaseVFCutoff (I := I) g α z₀ b)
+    HasFDerivAt (Geodesic.Flow.chartPhaseVFCutoff (I := I) g α z₀ b)
       ((ContinuousLinearMap.snd ℝ E E).prod (0 : E × E →L[ℝ] E))
       ((x, (0 : E)) : E × E) := by
   have heq := chartPhaseVFCutoff_eventuallyEq_chartPhaseVF
@@ -251,7 +248,7 @@ private theorem exists_combined_chartFlow_data
       0 < t' ∧ t' < T_match ∧ 0 ≤ Mb ∧ Mb * t' < 1 ∧
       Metric.closedBall ((extChartAt I p p, (0 : E)) : E × E) b.rOut ⊆
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) ∧
-      IsLocalFlow (chartPhaseVFTime (I := I) g p
+      IsLocalFlow (Geodesic.Flow.chartPhaseVFTime (I := I) g p
           ((extChartAt I p p, (0 : E)) : E × E) b)
         (0 : ℝ) ((extChartAt I p p, (0 : E)) : E × E) r (-ε) ε Φ ∧
       ContDiffOn ℝ 1 Φ
@@ -260,7 +257,7 @@ private theorem exists_combined_chartFlow_data
         Φ (((extChartAt I p p, (0 : E)) : E × E), s) =
           ((extChartAt I p p, (0 : E)) : E × E)) ∧
       (∀ τ : ℝ, ∀ z : E × E,
-        ‖fderiv ℝ (chartPhaseVFTime (I := I) g p
+        ‖fderiv ℝ (Geodesic.Flow.chartPhaseVFTime (I := I) g p
           ((extChartAt I p p, (0 : E)) : E × E) b τ) z‖ ≤ Mb) ∧
       (∀ v ∈ Metric.ball (0 : E) ρ,
         Φ (((extChartAt I p p, v) : E × E), 0) = ((extChartAt I p p, v) : E × E)) ∧
@@ -269,7 +266,7 @@ private theorem exists_combined_chartFlow_data
           (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) ∧
       (∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T_match) T_match,
         HasDerivAt (fun s' : ℝ => Φ (((extChartAt I p p, v) : E × E), s'))
-          (chartPhaseVF (I := I) g p
+          (Geodesic.Flow.chartPhaseVF (I := I) g p
             (Φ (((extChartAt I p p, v) : E × E), s))) s) := by
   classical
   set x₀ : E := extChartAt I p p with hx₀_def
@@ -280,18 +277,18 @@ private theorem exists_combined_chartFlow_data
     extChartAt_target_subset_interior_of_boundaryless (I := I) p hx₀_target
   obtain ⟨b, rN, εN, ρ_V4, T_V4, Φ, hr, hε, hρ_V4_pos, hT_V4_pos, hb_sub, hΦ_ILF,
     hΦ_cd_V4, hΦ_initial0⟩ :=
-    Geodesic.exists_chartPhase_contDiffOn_isLocalFlow_combined
+    Geodesic.Flow.exists_chartPhase_contDiffOn_isLocalFlow_combined
       (I := I) (g := g) (α := p) (x₀ := x₀) (v₀ := (0 : E)) hx₀_interior
   obtain ⟨ρ₁, T₁, hρ₁_pos, hT₁_pos, hρ₁_le_ρ_V4, hT₁_lt_T_V4, h_orbit_in⟩ :=
-    exists_uniform_orbit_in_inner_ball
+    ChartFlow.Orbit.exists_uniform_orbit_in_inner_ball
       (x₀ := x₀)
       (b := b) (ρ_V4 := ρ_V4) (T_V4 := T_V4) hρ_V4_pos hT_V4_pos
       (Φ := Φ) hΦ_cd_V4 hΦ_initial0
   obtain ⟨Mglob, hMglob_nn, hMglob_bd⟩ :=
-    Geodesic.exists_bound_fderiv_chartPhaseVFCutoff (I := I) g p
+    Geodesic.Flow.exists_bound_fderiv_chartPhaseVFCutoff (I := I) g p
       ((x₀, (0 : E)) : E × E) b hb_sub
   have hM_bd : ∀ τ : ℝ, ∀ z : E × E,
-      ‖fderiv ℝ (chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b τ) z‖ ≤ Mglob :=
+      ‖fderiv ℝ (Geodesic.Flow.chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b τ) z‖ ≤ Mglob :=
     fun _ z => hMglob_bd z
   have hconst_ev : ∀ᶠ s in 𝓝 (0 : ℝ),
       Φ (((x₀, (0 : E)) : E × E), s) = ((x₀, (0 : E)) : E × E) :=
@@ -405,8 +402,8 @@ private theorem exists_combined_chartFlow_data
   have hT_match_lt_εN : T_match < εN := hT_match_lt_ε
   have hΦ_phase_v : ∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T_match) T_match,
       HasDerivAt (fun s' : ℝ => Φ (((x₀, v) : E × E), s'))
-        (chartPhaseVF (I := I) g p (Φ (((x₀, v) : E × E), s))) s :=
-    orbit_hasDerivAt_chartPhaseVF_uniform
+        (Geodesic.Flow.chartPhaseVF (I := I) g p (Φ (((x₀, v) : E × E), s))) s :=
+    ChartFlow.Orbit.orbit_hasDerivAt_chartPhaseVF_uniform
       (I := I) (g := g) (p := p) (x₀ := x₀)
       (b := b) (r := rN) (ε := εN)
       (Φ := Φ) hΦ_ILF
@@ -456,7 +453,7 @@ private lemma variationalLinearMapAt_apply_of_shear
       exact (hx_part.prodMk hw_part).hasDerivWithinAt
   have hvSolution_isSolution := variationalSolutionFun_isSolution
     ht'_pos hMb_nn hMt'_lt hA_cont hA_bd ((δx, δw) : E × E)
-  have huniq := IsVariationalSolutionOn.unique_Icc ht'_pos hA_cont
+  have huniq := C1Regularity.unique_Icc ht'_pos hA_cont
     hvSolution_isSolution hy_isVarSolution
   exact huniq ht'_in
 
@@ -489,16 +486,16 @@ theorem mfderiv_expMap_at_zero
     constructor
     · linarith only [hs.1, ht'_lt_ε]
     · linarith only [hs.2, ht'_lt_ε]
-  have hf_C1 : ContDiffOn ℝ 1 (uncurry (chartPhaseVFTime (I := I) g p
+  have hf_C1 : ContDiffOn ℝ 1 (uncurry (Geodesic.Flow.chartPhaseVFTime (I := I) g p
       ((extChartAt I p p, (0 : E)) : E × E) b)) (Set.univ : Set (ℝ × (E × E))) :=
-    Geodesic.chartPhaseVFTime_uncurry_contDiffOn_univ_one (I := I) g p
+    Geodesic.Flow.chartPhaseVFTime_uncurry_contDiffOn_univ_one (I := I) g p
       ((extChartAt I p p, (0 : E)) : E × E) b hb_sub
   have hA_bd : ∀ τ ∈ Set.Icc (0 - t') (0 + t'),
-      ‖fderiv ℝ (chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b τ)
+      ‖fderiv ℝ (Geodesic.Flow.chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b τ)
         (Φ ⟨((x₀, (0 : E)) : E × E), τ⟩)‖ ≤ Mb :=
     fun τ _ => hM_bd τ _
   have hΦ_fderiv := hasFDerivAt_flow_at_initial_of_isLocalFlow
-    (f := chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b)
+    (f := Geodesic.Flow.chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b)
     (t₀ := 0) (x₀ := ((x₀, (0 : E)) : E × E)) (r := r) (tmin := -ε) (tmax := ε)
     (Φ := Φ) hΦ_ILF hf_C1 ht'_pos hMb_nn hMt'_lt hsub_Icc hA_bd hr (t := t')
     ht'_in_Icc_t'
@@ -507,11 +504,11 @@ theorem mfderiv_expMap_at_zero
       (Metric.mem_closedBall_self (le_of_lt hr'))).mono hsub_Icc
   let Lmap : E × E →L[ℝ] E × E :=
     variationalLinearMapAt
-      (f := chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b)
+      (f := Geodesic.Flow.chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b)
       (α := fun s => Φ ⟨((x₀, (0 : E)) : E × E), s⟩) (t₀ := 0)
       ht'_pos hMb_nn hMt'_lt hA_cont hA_bd ht'_in_Icc_t'
   have hA_eq : ∀ s ∈ Set.Icc (0 - t') (0 + t'),
-      fderiv ℝ (chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b s)
+      fderiv ℝ (Geodesic.Flow.chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b s)
         (Φ ⟨((x₀, (0 : E)) : E × E), s⟩) =
         (ContinuousLinearMap.snd ℝ E E).prod (0 : E × E →L[ℝ] E) := by
     intro s hs
@@ -624,7 +621,7 @@ theorem mfderiv_expMap_at_zero
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) := hΦ_target_v
   have hΦ_phase_v_T_match : ∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T_match) T_match,
       HasDerivAt (fun s' : ℝ => Φ (((x₀, v) : E × E), s'))
-        (chartPhaseVF (I := I) g p (Φ (((x₀, v) : E × E), s))) s := hΦ_phase_v
+        (Geodesic.Flow.chartPhaseVF (I := I) g p (Φ (((x₀, v) : E × E), s))) s := hΦ_phase_v
   have hexp_eq : ∀ v ∈ Metric.ball (0 : E) ρ,
       expMap (I := I) g p (show TangentSpace I p from t' • v) =
         chartFlowSlice (I := I) Φ p t' v := by
@@ -636,9 +633,9 @@ theorem mfderiv_expMap_at_zero
       hΦ_target_v_T_match v hv
     have hΦ_phase_for_v : ∀ s ∈ Set.Ioo (-T_match) T_match,
         HasDerivAt (fun s' : ℝ => Φ (((x₀, v) : E × E), s'))
-          (chartPhaseVF (I := I) g p (Φ (((x₀, v) : E × E), s))) s :=
+          (Geodesic.Flow.chartPhaseVF (I := I) g p (Φ (((x₀, v) : E × E), s))) s :=
       hΦ_phase_v_T_match v hv
-    have hproj := chartFlowOrbitLiftRescaled_proj_at_one
+    have hproj := ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_at_one
       (I := I) (g := g) (p := p) (v := v)
       (T := T_match) (t' := t') ht'_pos ht'_lt_T_match
       (Φ := Φ) hΦ_initial_v_at hΦ_target_for_v hΦ_phase_for_v
@@ -649,10 +646,10 @@ theorem mfderiv_expMap_at_zero
       exact hΦ_target_for_v t' (Set.Ioo_subset_Icc_self
         ⟨by linarith only [ht'_pos, ht'_lt_T_match], ht'_lt_T_match⟩)
     have hproj_def :=
-      chartFlowOrbitLiftRescaled_proj (I := I) (p := p) (v := v) (t' := t')
+      ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj (I := I) (p := p) (v := v) (t' := t')
         (Φ := Φ) (s := 1) hΦ_target_t'1
     have hproj_def' :
-        (chartFlowOrbitLiftRescaled (I := I) Φ p t' v 1).proj =
+        (ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ p t' v 1).proj =
           (extChartAt I p).symm (Φ (((x₀, v) : E × E), t')).1 := by
       rw [hproj_def, mul_one]
     rw [← hproj, hproj_def']
@@ -674,9 +671,9 @@ theorem mfderiv_expMap_at_zero
 
 end Headline
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 end

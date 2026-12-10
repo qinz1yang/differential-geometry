@@ -205,8 +205,8 @@ section Dist
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuous_riemannianEDistOf_prod (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     Continuous (fun p : M × M => riemannianEDistOf G p.1 p.2) := by
   let : RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩
@@ -218,8 +218,8 @@ theorem continuous_riemannianEDistOf_prod (G : SmoothRiemannianMetric 𝓘(ℝ, 
   let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) M
   exact continuous_fst.edist continuous_snd
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eq_of_riemannianEDistOf_eq_zero (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M}
     (h : riemannianEDistOf G x y = 0) : x = y := by
   let : RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩

@@ -6,7 +6,7 @@ public section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Spheres
 
 open Metric
 open scoped ContinuousMap
@@ -16,4 +16,4 @@ theorem compactSpace_of_homotopyEquiv_sphere_zero {M : Type u} [TopologicalSpace
     (e : M ≃ₕ sphere (0 : EuclideanSpace ℝ (Fin 1)) 1) : CompactSpace M :=
   DifferentialGeometry.Topology.compactSpace_of_homotopyEquiv_sphere e
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Spheres

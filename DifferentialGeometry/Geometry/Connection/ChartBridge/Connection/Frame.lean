@@ -11,9 +11,8 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Connection.ChartBridge
 
-open Geometry.Connection Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -25,17 +24,17 @@ theorem christoffelSymbolInFrame_chartBasisVecFiber
     (g : SmoothRiemannianMetric I M) (α : M) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (i j k : Fin (Module.finrank ℝ E)) :
-    christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
-      (chartBasisVecFiber (I := I) α) (chartBasisVecFiber_isLocalFrame α) x i j k =
-      chartChristoffel g α i j k (extChartAt I α x) := by
+    Coordinates.Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+      (Coordinates.Frame.chartBasisVecFiber (I := I) α) (Coordinates.Frame.chartBasisVecFiber_isLocalFrame α) x i j k =
+      Christoffel.chartChristoffel g α i j k (extChartAt I α x) := by
   classical
   have hx' := chartLeviCivitaGoodSet_mem_baseSet hx
-  let hframe := chartBasisVecFiber_isLocalFrame (I := I) α
-  unfold christoffelSymbolInFrame
+  let hframe := Coordinates.Frame.chartBasisVecFiber_isLocalFrame (I := I) α
+  unfold Coordinates.Connection.christoffelSymbolInFrame
   rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply g α i j hx]
   change hframe.coeff k x _ = _
   have hcoeff (r : Fin (Module.finrank ℝ E)) :
-      hframe.coeff k x (chartBasisVecFiber (I := I) α r x) =
+      hframe.coeff k x (Coordinates.Frame.chartBasisVecFiber (I := I) α r x) =
         if r = k then 1 else 0 := by
     rw [IsLocalFrameOn.coeff, dite_eq_left hx', ← hframe.toBasisAt_coe hx' r]
     simp only [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
@@ -44,29 +43,29 @@ theorem christoffelSymbolInFrame_chartBasisVecFiber
 
 theorem chartChristoffel_eq_sum_coordinateFrame
     (g : SmoothRiemannianMetric I M) (α : M) {x : M}
-    (hx : x ∈ coordinateFrameSet (I := I) α)
+    (hx : x ∈ Coordinates.coordinateFrameSet (I := I) α)
     (i j k : Fin (Module.finrank ℝ E)) :
-    chartChristoffel g α i j k (extChartAt I α x) =
+    Christoffel.chartChristoffel g α i j k (extChartAt I α x) =
       ∑ a, ∑ d, ∑ m,
-        ((Module.finBasis ℝ E).repr (chartModelBasis E j) a *
-          (Module.finBasis ℝ E).repr (chartModelBasis E i) d *
-          (chartModelBasis E).repr (Module.finBasis ℝ E m) k) *
-        christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
-          (coordinateFrameAt (I := I) α) (coordinateFrameAt_isLocalFrame_one α)
+        ((Module.finBasis ℝ E).repr (Analysis.Multilinear.Coordinates.chartModelBasis E j) a *
+          (Module.finBasis ℝ E).repr (Analysis.Multilinear.Coordinates.chartModelBasis E i) d *
+          (Analysis.Multilinear.Coordinates.chartModelBasis E).repr (Module.finBasis ℝ E m) k) *
+        Coordinates.Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+          (Coordinates.coordinateFrameAt (I := I) α) (Coordinates.coordinateFrameAt_isLocalFrame_one α)
           x d a m := by
   have hxgood : x ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source, extChartAt_source]
     exact hx
-  have hmodel : christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
-      ((trivializationAt E (TangentSpace I) α).localFrame (chartModelBasis E))
+  have hmodel : Coordinates.Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+      ((trivializationAt E (TangentSpace I) α).localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E))
       ((trivializationAt E (TangentSpace I) α).isLocalFrameOn_localFrame_baseSet
-        I 1 (chartModelBasis E)) x i j k =
-      chartChristoffel g α i j k (extChartAt I α x) := by
-    simpa only [chartBasisVecFiber_eq_localFrame] using
+        I 1 (Analysis.Multilinear.Coordinates.chartModelBasis E)) x i j k =
+      Christoffel.chartChristoffel g α i j k (extChartAt I α x) := by
+    simpa only [Coordinates.Frame.chartBasisVecFiber_eq_localFrame] using
       christoffelSymbolInFrame_chartBasisVecFiber g α hxgood i j k
   rw [← hmodel]
-  exact christoffelSymbolInFrame_change_basis (leviCivitaConnection (I := I) g)
-    (trivializationAt E (TangentSpace I) α) (Module.finBasis ℝ E) (chartModelBasis E)
+  exact Coordinates.Connection.christoffelSymbolInFrame_change_basis (leviCivitaConnection (I := I) g)
+    (trivializationAt E (TangentSpace I) α) (Module.finBasis ℝ E) (Analysis.Multilinear.Coordinates.chartModelBasis E)
     (chartLeviCivitaGoodSet_mem_baseSet hxgood) i j k
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Connection.ChartBridge

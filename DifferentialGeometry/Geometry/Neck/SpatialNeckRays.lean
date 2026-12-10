@@ -24,7 +24,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -33,20 +33,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
 
 theorem SpatialNeckSideData.exists_pos_ray_mem_slice
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-    {p : N} {epsilon : ℝ} {W : SpatialNeckWitness h yStar p epsilon}
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+    {p : N} {epsilon : ℝ} {W : SpatialNeck.SpatialNeckWitness h yStar p epsilon}
     (D : SpatialNeckSideData W) {c : ℝ≥0 → N} (hc : Isometry c)
     (s : ℝ) (hs : |s| < epsilon⁻¹ + 1) (hstart : c 0 ∈ D.lower s) :
     ∃ t : ℝ≥0, 0 < t ∧
-      c t ∈ W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s} := by
+      c t ∈ W.embedding '' {q : SpatialNeck.spatialNeckBuffer epsilon | q.val.2 = s} := by
   let _ : ConnectedSpace ℝ≥0 :=
     isConnected_iff_connectedSpace.mp (isConnected_Ici : IsConnected (Ici (0 : ℝ)))
   obtain ⟨_, _, hlowOpen, huppOpen, hdisjoint, hcover, _⟩ := D.slice_spec s hs
-  have hstartAvoid : c 0 ∉ W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s} := by
+  have hstartAvoid : c 0 ∉ W.embedding '' {q : SpatialNeck.spatialNeckBuffer epsilon | q.val.2 = s} := by
     have hm : c 0 ∈ D.lower s ∪ D.upper s := Or.inl hstart
     rwa [hcover] at hm
   have hex : ∃ t : ℝ≥0,
-      c t ∈ W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s} := by
+      c t ∈ W.embedding '' {q : SpatialNeck.spatialNeckBuffer epsilon | q.val.2 = s} := by
     by_contra! havoid
     have hsub : range c ⊆ D.lower s ∪ D.upper s := by
       rw [hcover]
@@ -63,7 +63,7 @@ theorem SpatialNeckSideData.exists_pos_ray_mem_slice
     exact hstartAvoid (heq ▸ ht)
   exact ⟨t, lt_of_le_of_ne (show 0 ≤ t from bot_le) (Ne.symm htne), ht⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 end
 
 end
@@ -72,15 +72,14 @@ section
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -92,9 +91,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I N]
 
 theorem eventually_rays_cross_spatialNeck_core_of_scaled_distance_tendsto_atTop
-    {g : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {g : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness g (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness g (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) g) (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) g)
     (p : N) (hescape : Tendsto (fun i => dist p (centers i)) atTop atTop)
@@ -151,7 +150,7 @@ theorem eventually_rays_cross_spatialNeck_core_of_scaled_distance_tendsto_atTop
     (W' i).core_dist_le hEnorm hsmall hsCore,
     (W' i).core_dist_le hEnorm hsmall htCore⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 end
 
 end
@@ -160,15 +159,14 @@ section
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -180,9 +178,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I N]
 
 theorem tendsto_rays_comparisonAngle_zero_of_spatialNecks
-    {g : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {g : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness g (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness g (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) g) (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) g)
     (p : N) (hescape : Tendsto (fun i => dist p (centers i)) atTop atTop)
@@ -215,7 +213,7 @@ theorem tendsto_rays_comparisonAngle_zero_of_spatialNecks
   exact Geometry.Comparison.Toponogov.tendsto_comparisonAngle_zero_of_rays_near_common_points
     hc hd hc0 hd0 r centers B hr hz hcross hthin
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 end
 
 end
@@ -256,7 +254,7 @@ private theorem exists_endRay_subseq_of_equicontinuous {ell : ℝ} (hell : 0 < e
     (hconv {s} isCompact_singleton).tendsto_at (mem_singleton s)
   let b (i : ℕ) (s : ℝ) : W := if hs : s ∈ Ico 0 ell then
     beta (phi i) ⟨s, hs⟩ else beta (phi i) ⟨0, le_rfl, hell⟩
-  obtain ⟨E, a, ha, haconv, halower, hmissing⟩ := DifferentialGeometry.Geometry.Metric.RiemannianLimit.exists_endRay_of_convergent_curves hell b
+  obtain ⟨E, a, ha, haconv, halower, hmissing⟩ := DifferentialGeometry.Geometry.Metric.Convergence.exists_endRay_of_convergent_curves hell b
     (fun s hs => ⟨gamma ⟨s, hs⟩, by simpa only [b, dite_eq_left hs] using heval ⟨s, hs⟩⟩)
     (fun s hs t ht => by
       simpa only [b, dite_eq_left hs, dite_eq_left ht, Function.comp_def] using
@@ -305,7 +303,7 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology
@@ -317,16 +315,16 @@ namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric ThreeSpaceModel M)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+private theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M)
     (hg : RiemannianMetricComplete g) {x y : M} (hxy : x ≠ y)
     (hfin : riemannianEDistOf g x y ≠ ⊤) :
     ∃ a : Topology.ThreeManifold.MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by
-  let C := connectedComponentOpen (I := ThreeSpaceModel) x
+  let C := connectedComponentOpen (I := CapCore.ThreeSpaceModel) x
   have hyC : y ∈ (C : Set M) := by
     apply Geometry.Metric.edistOf_ball_subset_connCompOpen g x
       ((riemannianEDistOf g x y).toReal + 1)
@@ -334,7 +332,7 @@ private theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric
     rw [ENNReal.ofReal_add ENNReal.toReal_nonneg zero_le_one, ENNReal.ofReal_toReal hfin,
       _root_.ENNReal.ofReal_one]
     exact ENNReal.lt_add_right hfin one_ne_zero
-  let _ : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := ThreeSpaceModel) x
+  let _ : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := CapCore.ThreeSpaceModel) x
   let _ : SigmaCompactSpace C := (isClosed_connectedComponent (x := x)).sigmaCompactSpace
   have hC := Geometry.Metric.riemannianMetricComplete_restrictOpen_connCompOpen g x hg
   let xC : C := ⟨x, mem_connectedComponent⟩
@@ -357,36 +355,36 @@ private theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric
     rw [hend]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_dist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) {x y z : M}
+private theorem chain_dist_triangle (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) {x y z : M}
     (hxy : riemannianEDistOf g x y ≠ ⊤) (hyz : riemannianEDistOf g y z ≠ ⊤) :
     metricDistance g x z ≤ metricDistance g x y + metricDistance g y z :=
   DifferentialGeometry.riemannianEDistOf_toReal_triangle g x y z hxy hyz
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_dist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
+private theorem chain_dist_comm (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) (x y : M) :
     metricDistance g x y = metricDistance g y x := by
   unfold metricDistance
   rw [DifferentialGeometry.riemannianEDistOf_comm]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_edist_comm_ne_top (g : SmoothRiemannianMetric ThreeSpaceModel M) {x y : M}
+private theorem chain_edist_comm_ne_top (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) {x y : M}
     (h : riemannianEDistOf g x y ≠ ⊤) : riemannianEDistOf g y x ≠ ⊤ := by
   rwa [DifferentialGeometry.riemannianEDistOf_comm]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_edist_ne_top_trans (g : SmoothRiemannianMetric ThreeSpaceModel M) {x y z : M}
+private theorem chain_edist_ne_top_trans (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) {x y z : M}
     (hxy : riemannianEDistOf g x y ≠ ⊤) (hyz : riemannianEDistOf g y z ≠ ⊤) :
     riemannianEDistOf g x z ≠ ⊤ :=
   ne_top_of_le_ne_top (ENNReal.add_ne_top.mpr ⟨hxy, hyz⟩)
     (DifferentialGeometry.riemannianEDistOf_triangle g x y z)
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_dist_self (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) :
+private theorem chain_dist_self (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) (x : M) :
     metricDistance g x x = 0 := by
   unfold metricDistance
   rw [DifferentialGeometry.riemannianEDistOf_self, ENNReal.toReal_zero]
 
-private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric ThreeSpaceModel M}
+private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {p y : M} {S : Set M}
     (hfin : riemannianEDistOf g p y ≠ ⊤)
     (hsep : y ∉ connectedComponentIn Sᶜ p) :
@@ -427,7 +425,7 @@ private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric Thre
     abs_of_nonpos (by linarith [hs.2])]
   ring
 
-theorem metricDistance_ge_of_separating_slices {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem metricDistance_ge_of_separating_slices {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) (c : ℕ → M) (slice : ℕ → Set M) (e : ℕ → ℝ)
     {i m : ℕ} (him : i < m) (he : ∀ k, 0 ≤ e k)
     (hmem : ∀ k, i < k → k ≤ m → c k ∈ slice k)
@@ -501,7 +499,7 @@ private theorem necklace_angle_cosine {u v w δ : ℝ} (hu : 0 < u) (hv : 0 < v)
     mul_nonneg hδ0 (mul_nonneg (by linarith) (by linarith))
   nlinarith
 
-theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L D : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {i₀ m : ℕ}
     (hi₀ : i₀ ≤ m) (hstep : ∀ k < m, c (k + 1) = (nk k).map ((nk k).center, L))
@@ -732,13 +730,13 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
@@ -746,7 +744,7 @@ namespace DifferentialGeometry.Geometry.Neck
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 private theorem toReal_bounds_of_ofReal_mul {E : ℝ≥0∞} {c lo hi : ℝ} (hc : 0 < c)
     (hhi : 0 ≤ hi) (h1 : ENNReal.ofReal lo ≤ ENNReal.ofReal c * E)
@@ -764,9 +762,9 @@ private theorem toReal_bounds_of_ofReal_mul {E : ℝ≥0∞} {c lo hi : ℝ} (hc
     exact ENNReal.toReal_le_of_le_ofReal hhi h2
 
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps : ℝ}
     {x : M} (nk : SpatialNeck g eps x) (z : Sphere 2) {H : ℝ} (hH : 0 < H)
     (hHeps : 6 * H < eps⁻¹) {a b : ℝ} (ha : |a| ≤ H) (hb : |b| ≤ H) :
     riemannianEDistOf g (nk.map (z, a)) (nk.map (z, b)) ≠ ⊤ ∧
@@ -787,11 +785,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_metricDistan
       ∀ v : TangentSpace Geometry.Neck.CylinderModel y,
       (1 - eps) * (nk.cylinder.metric 0).inner y v v ≤
           (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g).inner (nk.map y)
-            (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v)
-            (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v) ∧
+            (mfderiv Geometry.Neck.CylinderModel CapCore.ThreeSpaceModel (nk.map : Cylinder → M) y v)
+            (mfderiv Geometry.Neck.CylinderModel CapCore.ThreeSpaceModel (nk.map : Cylinder → M) y v) ∧
         (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g).inner (nk.map y)
-            (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v)
-            (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v) ≤
+            (mfderiv Geometry.Neck.CylinderModel CapCore.ThreeSpaceModel (nk.map : Cylinder → M) y v)
+            (mfderiv Geometry.Neck.CylinderModel CapCore.ThreeSpaceModel (nk.map : Cylinder → M) y v) ≤
           (1 + eps) * (nk.cylinder.metric 0).inner y v v := by
     intro y hy v
     have hyU := hslab hy
@@ -895,7 +893,7 @@ private theorem axial_comparisonAngle_lower_bound {eps H a b c : ℝ}
     _ ≤ (3 * eps - 1) * (2 * (a * b)) := hB
     _ = (3 * eps - 1) * (2 * a * b) := by ring
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D : ℝ} (hD : 0 < D) (hDeps : 9 * D < eps⁻¹) :
     ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g x) (ell : Fin 2 → ℝ),

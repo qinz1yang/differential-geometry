@@ -24,11 +24,11 @@ open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 private theorem exists_limit_of_monotone_tail {f : ℝ → ℝ} (a : ℝ)
     (hm : MonotoneOn f (Ici a)) (hb : BddAbove (f '' Ici a)) :
@@ -84,8 +84,8 @@ private theorem bilin_limit_error_le
   rw [Finset.sum_sub_distrib, htrL, zero_sub] at h
   exact h.trans (by linarith)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -388,7 +388,7 @@ theorem exists_lineDistanceSupport_hessian_limits_locally_uniform
     rw [Real.dist_eq]
     exact ((hL s (b s) (hON s)).2.2 R hRs i j).trans_lt (hbnd.trans_lt hReps)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end
 
@@ -405,15 +405,14 @@ open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -513,7 +512,7 @@ theorem tendsto_lineDistanceSupport_hessian_energy_zero
     exact (lineDistanceSupport_hessian_energy_bounds (I := I)
       g hEnorm hRic p u hu hiso a b R hab hR).2
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end
 
@@ -528,16 +527,14 @@ open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -562,7 +559,7 @@ private theorem hessian_diagonal_continuous_at_on (g : SmoothRiemannianMetric I 
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) {x : M} (hx : x ∈ U) :
     ContinuousAt (fun y => hessFun (I := I) g f y (X y) (X y)) x := by
   obtain ⟨F, hF, hFf⟩ := DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
-  have hc := (tensor0SField_eval_smooth_slots_contMDiffAt (I := I)
+  have hc := (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (I := I)
     (leviHessSec (I := I) g F hF) (fun _ : Fin 2 => X) x).continuousAt
   apply hc.congr
   filter_upwards [hFf.eventuallyEq_nhds] with y hy
@@ -698,6 +695,6 @@ theorem tendstoUniformlyOn_lineDistanceSupport_hessian_zero
 
 end Line
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem finite_twoFixed_orbits_le_three (G X : Type*) [instG : Group G]
     [instFG : Finite G] [instFX : Finite X] [instAction : MulAction G X]
@@ -74,4 +74,4 @@ theorem finite_twoFixed_orbits_le_three (G X : Type*) [instG : Group G]
     Nat.mul_le_mul_right _ (by omega)
   omega
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

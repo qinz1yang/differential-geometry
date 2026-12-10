@@ -435,7 +435,7 @@ theorem isSmoothHandleStage_adjunction_of_radialCollar
     (hθs : ContMDiffOn (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ θ V)
     (hΘs : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡∂ 3) ∞ Θ
       {v | 1 ≤ ‖v‖ ∧ ‖v‖ < 1 + a}) :
-    IsSmoothHandleStage (AdjunctionSpace i ψ)
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage (AdjunctionSpace i ψ)
       (adjunctionLower ψ '' ((𝓡∂ 3).boundary M \ range ψ)) := by
   classical
   let shift : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 (1 + a)
@@ -570,7 +570,7 @@ theorem isSmoothHandleStage_adjunction_of_radialCollar
     · intro hempty
       exact absurd hempty (by simp)
   simpa only [Set.image_empty, Set.union_empty] using
-    isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt' hHO hiO hOcl
+    DifferentialGeometry.Topology.Handle.isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt' hHO hiO hOcl
     hV hθVO hΘOV hΘθ (fun p hp => hθΘ p hp.1 hp.2) hΘi hθs hΘs D hD Tg hTg ζ ζinv hζ hζinv hleft hright hζc hζinvc
     (Rim := ∅) (by simp) hA hB (fun _ => ()) (by
       intro j p _ hp
@@ -599,7 +599,7 @@ theorem exists_closedCell_homeomorph_of_range_eq {M : Type} [TopologicalSpace M]
         (u : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
         (u : EuclideanSpace ℝ (Fin 3)) = Ext z.val → d u = ψ z := by
   classical
-  let c₀ := DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 3
+  let c₀ := DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 3
   have hcb : ∀ x : Convexity.StdSimplex.coordinateSet ℝ (Fin 4),
       ‖((c₀ x : ClosedCell 3) : EuclideanSpace ℝ (Fin 3))‖ = 1 ↔
         x.val ∈ stdSimplexBoundary 3 := by
@@ -665,7 +665,7 @@ theorem isSmoothHandleStage_adjunction_three
     (hψ : IsClosedEmbedding ψ) (d : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M)
     (hd : IsSmoothEmbedding (𝓡 2) (𝓡∂ 3) ∞ d) (hdbd : range d ⊆ (𝓡∂ 3).boundary M)
     (hrange : range d = range ψ) :
-    IsSmoothHandleStage (AdjunctionSpace (Subtype.val : _ → Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ψ)
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage (AdjunctionSpace (Subtype.val : _ → Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ψ)
       (adjunctionLower ψ '' ((𝓡∂ 3).boundary M \ range ψ)) := by
   obtain ⟨a, V, θ, Θ, ha, hV, -, hθV, hΘV, hΘθ, hθΘ, hΘd, hθs, hΘs⟩ :=
     exists_radialCollar_of_isSmoothEmbedding_sphere d hd hdbd
@@ -1483,14 +1483,14 @@ theorem isSmoothHandleStage_adjunction_of_twoHandleCollar
     (hΘi : ∀ z, Θ (Ext (i z)) = ψ z)
     (hθs : ContMDiffOn (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞ θ V)
     (hΘs : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) (𝓡∂ 3) ∞ Θ (twoHandleCollar a)) :
-    IsSmoothHandleStage (AdjunctionSpace i ψ)
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage (AdjunctionSpace i ψ)
       (adjunctionLower ψ '' ((𝓡∂ 3).boundary M \ range ψ) ∪
         adjunctionCell i ψ '' {b | |(Ext b).2| = 1}) := by
   have hExtball : ∀ b, Ext b ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2) × ℝ) 1 :=
     fun b => hExtr ▸ mem_range_self b
   have hWeq : range Ext ∪ twoHandleCollar a = Metric.closedBall 0 1 ∪ twoHandleCollar a := by
     rw [hExtr]
-  refine isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt ?_ ?_ ?_ hV hθV hΘO hΘθ hθΘ
+  refine DifferentialGeometry.Topology.Handle.isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt ?_ ?_ ?_ hV hθV hΘO hΘθ hθΘ
     hΘi hθs hΘs (twoHandleChartSource a) (isOpen_twoHandleChartSource a)
     (twoHandleChartTarget a) (isOpen_twoHandleChartTarget a) twoHandleChartVec twoHandleChartInv
     ?_ ?_ ?_ (twoHandleChart_right a) ?_ (continuousOn_twoHandleChartInv a) (Rim := twoHandleRim)
@@ -2040,7 +2040,7 @@ theorem isSmoothHandleStage_adjunction_two
     (hf : IsSmoothEmbedding ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞ f)
     (hfbd : range f ⊆ (𝓡∂ 3).boundary M)
     (hrange : range ψ = f '' (univ ×ˢ Icc (0 : ℝ) 1)) :
-    IsSmoothHandleStage
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage
       (AdjunctionSpace (Subtype.val : _ → Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (0 : ℝ) 1) ψ)
       (adjunctionLower ψ '' ((𝓡∂ 3).boundary M \
           ψ '' {z | z.val.val ∈ stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1}) ∪
@@ -2093,7 +2093,7 @@ theorem isSmoothHandleStage_adjunction_two
     by_contra hne
     push Not at hne
     exact hz ⟨h1, lt_of_le_of_ne h2 (Ne.symm hne.1), lt_of_le_of_ne h3 hne.2⟩
-  rw [adjunctionLower_boundary_sdiff_union_eq hRFr, ← hFr]
+  rw [DifferentialGeometry.Topology.Handle.adjunctionLower_boundary_sdiff_union_eq hRFr, ← hFr]
   exact hstage
 
 end DifferentialGeometry.Topology.PiecewiseLinear
@@ -2855,14 +2855,14 @@ theorem isSmoothHandleStage_adjunction_of_oneHandleCollar
     (hΘi : ∀ z, Θ (Ext (i z)) = ψ z)
     (hθs : ContMDiffOn (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞ θ V)
     (hΘs : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) (𝓡∂ 3) ∞ Θ (oneHandleCollar a)) :
-    IsSmoothHandleStage (AdjunctionSpace i ψ)
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage (AdjunctionSpace i ψ)
       (adjunctionLower ψ '' ((𝓡∂ 3).boundary M \ range ψ) ∪
         adjunctionCell i ψ '' {b | ‖(Ext b).1‖ = 1}) := by
   have hExtball : ∀ b, Ext b ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2) × ℝ) 1 :=
     fun b => hExtr ▸ mem_range_self b
   have hWeq : range Ext ∪ oneHandleCollar a = Metric.closedBall 0 1 ∪ oneHandleCollar a := by
     rw [hExtr]
-  refine isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt ?_ ?_ ?_ hV hθV hΘO hΘθ hθΘ
+  refine DifferentialGeometry.Topology.Handle.isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt ?_ ?_ ?_ hV hθV hΘO hΘθ hθΘ
     hΘi hθs hΘs (oneHandleChartSource a) (isOpen_oneHandleChartSource a)
     (oneHandleChartTarget a) (isOpen_oneHandleChartTarget a) oneHandleChartVec oneHandleChartInv
     ?_ ?_ ?_ (oneHandleChart_right a) ?_ (continuousOn_oneHandleChartInv a) (Rim := twoHandleRim)
@@ -2937,7 +2937,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 theorem exists_diffeomorph_boundary_of_isSmoothEmbedding_plane
     {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
@@ -2948,35 +2948,35 @@ theorem exists_diffeomorph_boundary_of_isSmoothEmbedding_plane
       (Vb : TopologicalSpace.Opens (BoundaryManifold (𝓡∂ 3) M)),
       (∀ w, (fB w : M) = f w) ∧ (Vb : Set (BoundaryManifold (𝓡∂ 3) M)) = range fB ∧
       (∀ w, g (fB w) = w) ∧
-      ContMDiff (𝓡 2) (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ fB ∧
+      ContMDiff (𝓡 2) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ fB ∧
       (∀ S : Set (EuclideanSpace ℝ (Fin 2)), IsOpen S → IsOpen (fB '' S)) ∧
-      ∀ b ∈ Vb, ContMDiffAt (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡 2) ∞ g b := by
+      ∀ b ∈ Vb, ContMDiffAt (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡 2) ∞ g b := by
   classical
   let B := BoundaryManifold (𝓡∂ 3) M
   let fB : EuclideanSpace ℝ (Fin 2) → B := fun x => ⟨f x, hfbd ⟨x, rfl⟩⟩
-  have hfBs : ContMDiff (𝓡 2) (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ fB :=
+  have hfBs : ContMDiff (𝓡 2) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ fB :=
     (DifferentialGeometry.Manifold.Boundary.contMDiff_boundary_iff le_rfl).mpr hf.contMDiff
   have hfBinj : Function.Injective fB := fun x y h =>
     hf.isEmbedding.injective (congrArg Subtype.val h)
-  have hincl : ContMDiff (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡∂ 3) ∞
-      (boundaryInclusion (𝓡∂ 3) M) := boundaryInclusion_contMDiff
+  have hincl : ContMDiff (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡∂ 3) ∞
+      (boundaryInclusion (𝓡∂ 3) M) := DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff
   have hmf : ∀ x, Function.Injective (mfderiv (𝓡 2)
-      (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) fB x) := by
+      (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) fB x) := by
     intro x v w hvw
     have h1 := DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_isImmersionAt
       (𝓡 2) (𝓡∂ 3) f x (hf.isImmersion.isImmersionAt x)
     have hcomp : mfderiv (𝓡 2) (𝓡∂ 3) (boundaryInclusion (𝓡∂ 3) M ∘ fB) x =
-        (mfderiv (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡∂ 3)
+        (mfderiv (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡∂ 3)
           (boundaryInclusion (𝓡∂ 3) M) (fB x)).comp
-          (mfderiv (𝓡 2) (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) fB x) :=
+          (mfderiv (𝓡 2) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) fB x) :=
       mfderiv_comp x ((hincl (fB x)).mdifferentiableAt (by simp))
         ((hfBs x).mdifferentiableAt (by simp))
     change Function.Injective (mfderiv (𝓡 2) (𝓡∂ 3) (boundaryInclusion (𝓡∂ 3) M ∘ fB) x) at h1
     rw [hcomp, ContinuousLinearMap.coe_comp] at h1
     exact h1.of_comp hvw
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) =
-      Module.finrank ℝ (HasSmoothBoundary.boundaryE (I := 𝓡∂ 3)) := by
-    have h := HasSmoothBoundary.finrank_boundaryE_succ (I := 𝓡∂ 3)
+      Module.finrank ℝ (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryE (I := 𝓡∂ 3)) := by
+    have h := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.finrank_boundaryE_succ (I := 𝓡∂ 3)
     simp only [finrank_euclideanSpace, Fintype.card_fin] at h ⊢
     omega
   obtain ⟨Vb, Φ, hVb, hΦ, -⟩ :=
@@ -3050,14 +3050,14 @@ theorem exists_oneHandleCollar_of_isSmoothEmbedding
   let G : B × Icc (0 : ℝ) a₀ → EuclideanSpace ℝ (Fin 2) × ℝ := fun q =>
     if q.1 ∈ W₀ then (g₀ q.1, -1 - (q.2 : ℝ)) else (g₁ q.1, 1 + (q.2 : ℝ))
   have hGs : ∀ q : B × Icc (0 : ℝ) a₀, q.1 ∈ W₀ ∨ q.1 ∈ W₁ →
-      ContMDiffAt ((HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1))
+      ContMDiffAt ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1))
         𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞ G q := by
     intro q hq
-    have ht : ContMDiffAt ((HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1)) 𝓘(ℝ) ∞
+    have ht : ContMDiffAt ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1)) 𝓘(ℝ) ∞
         (fun q : B × Icc (0 : ℝ) a₀ => (q.2 : ℝ)) q :=
       (contMDiff_subtypeVal_Icc.comp contMDiff_snd).contMDiffAt
     rcases hq with hq | hq
-    · have h1 : ContMDiffAt ((HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1))
+    · have h1 : ContMDiffAt ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1))
           𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
           (fun q : B × Icc (0 : ℝ) a₀ => (g₀ q.1, -1 - (q.2 : ℝ))) q :=
         ((hg₀s q.1 hq).comp q contMDiffAt_fst).prodMk_space (contMDiffAt_const.sub ht)
@@ -3071,7 +3071,7 @@ theorem exists_oneHandleCollar_of_isSmoothEmbedding
         obtain ⟨w, hw⟩ := hq
         rw [← hw]
         exact hf₁W₀ w
-      have h1 : ContMDiffAt ((HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1))
+      have h1 : ContMDiffAt ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1))
           𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
           (fun q : B × Icc (0 : ℝ) a₀ => (g₁ q.1, 1 + (q.2 : ℝ))) q :=
         ((hg₁s q.1 hq).comp q contMDiffAt_fst).prodMk_space (contMDiffAt_const.add ht)
@@ -3219,7 +3219,7 @@ theorem exists_oneHandleCollar_of_isSmoothEmbedding
         ⟨c q, hY⟩ := by
       rw [hres]
       have hq : (dc.symm ⟨c q, hY⟩).val = q := by rw [hsymm]
-      refine ContMDiffAt.comp (I' := (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1))
+      refine ContMDiffAt.comp (I' := (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)).prod (𝓡∂ 1))
         _ ?_ (contMDiff_subtype_val.contMDiffAt.comp _ (dc.symm.contMDiff _))
       rw [Function.comp_apply, hq]
       exact hGs q hqW
@@ -3313,7 +3313,7 @@ theorem isSmoothHandleStage_adjunction_one
     (hfbd : ∀ j, range (f j) ⊆ (𝓡∂ 3).boundary M)
     (hdisj : Disjoint (range (f 0)) (range (f 1)))
     (hrange : range ψ = ⋃ j, f j '' Metric.closedBall 0 1) :
-    IsSmoothHandleStage
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage
       (AdjunctionSpace (Subtype.val : _ → Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (0 : ℝ) 1) ψ)
       (adjunctionLower ψ '' ((𝓡∂ 3).boundary M \
           ψ '' {z | z.val.val ∈ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) \ stdSimplexBoundary 2) ×ˢ
@@ -3417,7 +3417,7 @@ theorem isSmoothHandleStage_adjunction_one
     refine ⟨?_, z.val.2.2⟩
     by_contra hbd
     exact hz ⟨⟨z.2.1, hbd⟩, z.2.2⟩
-  rw [adjunctionLower_boundary_sdiff_union_eq hRFr, ← hFr]
+  rw [DifferentialGeometry.Topology.Handle.adjunctionLower_boundary_sdiff_union_eq hRFr, ← hFr]
   exact hstage
 
 end DifferentialGeometry.Topology.PiecewiseLinear
@@ -3435,7 +3435,7 @@ theorem isSmoothHandleStage_adjunction_zero
     {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] [T2Space M] [CompactSpace M]
     (ψ : {z : Convexity.StdSimplex.coordinateSet ℝ (Fin 4) | z.val ∈ (∅ : Set (Fin 4 → ℝ))} → M) :
-    IsSmoothHandleStage (AdjunctionSpace (Subtype.val : _ → Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ψ)
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage (AdjunctionSpace (Subtype.val : _ → Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ψ)
       (adjunctionLower ψ '' (𝓡∂ 3).boundary M ∪
         adjunctionCell Subtype.val ψ '' {z | z.val ∈ stdSimplexBoundary 3}) := by
   let q : AdjunctionSpace (Subtype.val : _ → Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ψ ≃ₜ
@@ -3458,7 +3458,7 @@ theorem isSmoothHandleStage_adjunction_zero
         rcases hxy with ⟨z, _⟩
         exact (Set.notMem_empty _ z.property).elim) continuous_id
       continuous_invFun := continuous_adjunctionMk _ _ }
-  let c := DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 3
+  let c := DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 3
   let e := q.trans (Homeomorph.sumCongr c (Homeomorph.refl M))
   let _ : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
     DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -3724,7 +3724,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 theorem nonempty_homeomorph_stdSimplexBoundary_three_sphere :
     Nonempty ({z : Convexity.StdSimplex.coordinateSet ℝ (Fin 4) | z.val ∈ stdSimplexBoundary 3} ≃ₜ
@@ -4662,7 +4662,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section SphereRecognition
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 theorem nonempty_diffeomorph_sphere_of_homeomorph_sphere
     {S : Type} [TopologicalSpace S] [T2Space S] [CompactSpace S]
@@ -4714,11 +4714,11 @@ theorem isSmoothHandleStage_of_attachment
     (h : L.space ≃ₜ M) (hbd : h '' (Subtype.val ⁻¹' S) = (𝓡∂ 3).boundary M)
     (θ : M ≃ₜ M) (hθ : θ '' (𝓡∂ 3).boundary M = (𝓡∂ 3).boundary M)
     (ψ : {z : P | z.val ∈ B} → M) (hψ : ∀ z, ψ z = θ (h (φ z)))
-    (hstage : IsSmoothHandleStage
+    (hstage : DifferentialGeometry.Topology.Handle.IsSmoothHandleStage
       (AdjunctionSpace (Subtype.val : {z : P | z.val ∈ B} → P) ψ)
       (adjunctionLower ψ '' ((𝓡∂ 3).boundary M \ ψ '' {z | z.val.val ∈ R}) ∪
         adjunctionCell Subtype.val ψ '' {z : P | z.val ∈ Fr})) :
-    IsSmoothHandleStage N' (Subtype.val ⁻¹' T) := by
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage N' (Subtype.val ⁻¹' T) := by
   have hgim : g '' B = C ∩ L.space := hgB.bijOn.image_eq
   have hmemB : ∀ w ∈ P, g w ∈ L.space → w ∈ B := by
     intro w hw hwL
@@ -4836,8 +4836,8 @@ theorem isSmoothHandleStage_step [FiniteDimensional ℝ E]
     (hL : IsCombinatorialManifoldWithBoundary 3 L)
     (hN' : IsCombinatorialManifoldWithBoundary 3 N') {C : Set E} (k : Fin 4)
     (hatt : IsPLThreeHandleAttachment k L C N'.space)
-    (hstage : IsSmoothHandleStage L.space (Subtype.val ⁻¹' (boundaryComplex 3 L).space)) :
-    IsSmoothHandleStage N'.space (Subtype.val ⁻¹' (boundaryComplex 3 N').space) := by
+    (hstage : DifferentialGeometry.Topology.Handle.IsSmoothHandleStage L.space (Subtype.val ⁻¹' (boundaryComplex 3 L).space)) :
+    DifferentialGeometry.Topology.Handle.IsSmoothHandleStage N'.space (Subtype.val ⁻¹' (boundaryComplex 3 N').space) := by
   obtain ⟨M, iT, iC, hM, hT2, hc, h, hbd⟩ := hstage
   have hrefl : (Homeomorph.refl M) '' (𝓡∂ 3).boundary M = (𝓡∂ 3).boundary M := by
     ext x
@@ -4969,13 +4969,13 @@ theorem exists_boundarylessManifold_of_isCombinatorialManifold_three [FiniteDime
       (derivedNeighborhoodCell K (e i).val).space (N (i.val + 1)).space := hstep
   have hfin : ∀ i, Finite (N i).faces := fun i => (derivedNeighborhood_faces_finite _ _).to_subtype
   have hind : ∀ i, i ≤ m →
-      IsSmoothHandleStage (N i).space (Subtype.val ⁻¹' (boundaryComplex 3 (N i)).space) := by
+      DifferentialGeometry.Topology.Handle.IsSmoothHandleStage (N i).space (Subtype.val ⁻¹' (boundaryComplex 3 (N i)).space) := by
     intro i
     induction i with
     | zero =>
       intro _
       have : IsEmpty (N 0).space := ⟨fun x => Set.notMem_empty x.val (hzero' ▸ x.property)⟩
-      exact isSmoothHandleStage_of_isEmpty _ _
+      exact DifferentialGeometry.Topology.Handle.isSmoothHandleStage_of_isEmpty _ _
     | succ i ih =>
       intro hi
       have := hfin i

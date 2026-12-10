@@ -9,9 +9,9 @@ noncomputable section
 open MeasureTheory Set Metric Filter
 open scoped ENNReal ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 
 private theorem compact_diffQuot_integral_sq_le
     {d : ℕ} {u g : EuclideanSpace ℝ (Fin d) → ℝ}
@@ -299,4 +299,4 @@ theorem abs_integral_mul_nirenbergTestFunction_le_local
     by_cases hx : x ∈ Ω <;> simp [hx]
   rwa [hforce, hforceSq] at hb
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

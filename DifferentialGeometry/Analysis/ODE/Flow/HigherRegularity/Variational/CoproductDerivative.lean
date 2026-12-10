@@ -41,7 +41,7 @@ theorem variationalLinearMapAt_congr_of_eqOn
     have hα_eq : α₁ s = α₂ s := h_eq hs
     rw [hα_eq]
     exact h_dw
-  have h_eq_y := IsVariationalSolutionOn.unique_Icc hT hA_cont_1 h_solution_1 h_solution_2_as_1
+  have h_eq_y := C1Regularity.unique_Icc hT hA_cont_1 h_solution_1 h_solution_2_as_1
   rw [variationalLinearMapAt_apply, variationalLinearMapAt_apply]
   exact h_eq_y ht
 
@@ -472,7 +472,7 @@ theorem exists_fderiv_eq_fromAugmentedFlow_coprod_timePieceFn
         (sub_le_sub_left (le_of_lt hT_final_lt_mid) t₀)
         (add_le_add_right (le_of_lt hT_final_lt_mid) t₀)
     have h_solution_mid_restricted := h_solution_mid.mono hsub_final_mid
-    have h_eq_y := IsVariationalSolutionOn.unique_Icc hT_final_pos hA_cont_orbit_Φ
+    have h_eq_y := C1Regularity.unique_Icc hT_final_pos hA_cont_orbit_Φ
       h_solution_mid_restricted h_solution_final
     rw [variationalLinearMapAt_apply, variationalLinearMapAt_apply]
     exact h_eq_y ht_Icc_final

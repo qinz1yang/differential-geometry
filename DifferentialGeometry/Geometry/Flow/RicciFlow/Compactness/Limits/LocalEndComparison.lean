@@ -30,8 +30,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-open Geometry.Curvature CheegerGromovCompactness
-open Perelman Perelman.CanonicalNeighborhood
+open Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uN uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -44,11 +43,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 theorem exists_nonnegative_local_flow_with_end_comparison
     {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
+    {f : ℕ → ℕ} (F : Convergence.PointedRiemannianConvergenceMaps X P f) (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (V : TopologicalSpace.Opens P.M) (hp : P.basepoint ∈ V) [PathConnectedSpace V]
     (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
-    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := V))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V))
     (hS : ∀ n, IsSolutionOn (S n) D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n (x : V) (v w : TangentSpace I x),
@@ -56,7 +55,7 @@ theorem exists_nonnegative_local_flow_with_end_comparison
         (mfderiv I I (F.partialDiffeomorph n) x v) (mfderiv I I (F.partialDiffeomorph n) x w))
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm m ((S n).metric t) x ≤ B)
+        CurvatureOperator.Derivatives.curvDerivNorm m ((S n).metric t) x ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
@@ -81,12 +80,12 @@ theorem exists_nonnegative_local_flow_with_end_comparison
     let comparison := fun n => (A n).trans (B n).symm
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I V,
       g b = P.metric.restrictOpen V ∧
-      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := V)) (RealTimeInterval.closed a b hab.le) ∧
+      IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) ∧
       (∀ t ∈ Icc a b, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I)) ∧
       (∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ n0 : ℕ, ∀ n ≥ n0, ∀ t ∈ Icc a b,
-          metricDerivNormSupOn K m ((S (rho n)).metric t) (g t)
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K m ((S (rho n)).metric t) (g t)
             (P.metric.restrictOpen V) < epsilon) ∧
       ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g b) ⟨P.basepoint, hp⟩ r) ∧
         (∀ n, comparison n ⟨P.basepoint, hp⟩ = x n) ∧
@@ -118,14 +117,14 @@ theorem exists_nonnegative_local_flow_with_end_comparison
         (mfderiv I I (A n) y v) (mfderiv I I (A n) y w) := by
     rw [hderiv, hderiv]
     exact hterminal n y v w
-  have hterm : MetricCInfConvergenceOnCompacts (fun n => (S n).metric b)
+  have hterm : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (fun n => (S n).metric b)
       (P.metric.restrictOpen V) (P.metric.restrictOpen V) := by
-    apply metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical V 0
+    apply Convergence.metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical V 0
       (fun n => by simpa only [Nat.add_zero] using hsource n)
     intro n y v w
     simpa only [Nat.add_zero] using hterminal n y v w
   obtain ⟨r, hr, hcpt, hcenter, hcap, hdist⟩ :=
-    exists_inverse_composition_distance_comparison (P.metric.restrictOpen V) (fun _ _ => rfl)
+    Convergence.exists_inverse_composition_distance_comparison (P.metric.restrictOpen V) (fun _ _ => rfl)
       ⟨P.basepoint, hp⟩ (X.subseq f) A
       (fun _ _ => Eventually.of_forall fun n y _ => hA n y) hbase
       (fun n => (S n).metric b) hmetric (fun K hK => hterm K hK 0)

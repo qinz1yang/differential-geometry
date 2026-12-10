@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Realization.Simpli
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Realization
 
 
 open Set _root_.Geometry
@@ -102,4 +102,4 @@ theorem vertexPushforward_apply_of_unique [Finite κ] (q : ι → κ) {i : ι}
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Realization

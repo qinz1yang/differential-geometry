@@ -11,7 +11,8 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine recombine_decompose morseNorm_sq_recombine)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine recombine_decompose)
+open DifferentialGeometry.Topology.Morse.Attachment (morseNorm_sq_recombine)
 
 noncomputable section
 
@@ -21,7 +22,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] {f : M → ℝ} {a b : ℝ}
   {crit : Finset M}
 
-namespace ModelField
+namespace Morse.Rearrangement
 
 theorem exists_avoid_finite {l : ℕ} (hl : 1 ≤ l) {F : Set (EuclideanSpace ℝ (Fin l))}
     (hF : F.Finite) (z₀ : EuclideanSpace ℝ (Fin l)) {ρ : ℝ} (hρ : 0 < ρ) :
@@ -34,7 +35,7 @@ theorem exists_avoid_finite {l : ℕ} (hl : 1 ≤ l) {F : Set (EuclideanSpace �
   obtain ⟨z, hz, hzmem⟩ := hdense.exists_mem_open Metric.isOpen_ball ⟨z₀, Metric.mem_ball_self hρ⟩
   exact ⟨z, by simpa [dist_eq_norm] using hzmem, hz⟩
 
-end ModelField
+end Morse.Rearrangement
 
 namespace MorseNormalChart
 
@@ -90,7 +91,7 @@ theorem exists_sard_z_index_one (hkq : (D.chart q hq).k = 1) (hkp : 1 ≤ (D.cha
     {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ z : EuclideanSpace ℝ (Fin (D.chart p hp).k), ‖z‖ < ρ ∧
       z ∉ D.sardMap p hq ε c η hp '' D.sardDom p hq ε c η hp := by
-  obtain ⟨z, hz, hz'⟩ := ModelField.exists_avoid_finite hkp
+  obtain ⟨z, hz, hz'⟩ := Morse.Rearrangement.exists_avoid_finite hkp
     ((Set.finite_singleton _).insert _) 0 hρ
   exact ⟨z, by simpa using hz, fun h => hz' (sardMap_image_subset_index_one p hq ε c η hp hkq h)⟩
 
@@ -305,7 +306,7 @@ theorem exists_gradientLike_generalPosition_of_avoid (hf : ContMDiff I 𝓘(ℝ,
       obtain ⟨y, hy, rfl⟩ := hx
       rw [hlevel_tube p hp y ?_ (by rw [hDtchart]; exact h4ε24ε.trans (hrmp.le.trans hrmpR))]
       · exact hy.1
-      · have h1 := ModelField.nf_sub_eq (Dt.chart p hp).hk (f p) y
+      · have h1 := Morse.Rearrangement.nf_sub_eq (Dt.chart p hp).hk (f p) y
         rw [hy.1] at h1
         rw [morseNorm_sq_eq_negPart_add_posPart (Dt.chart p hp).hk]
         linarith only [h1, hy.2, hδε, hε]
@@ -316,7 +317,7 @@ theorem exists_gradientLike_generalPosition_of_avoid (hf : ContMDiff I 𝓘(ℝ,
       obtain ⟨y, hy, rfl⟩ := hx
       rw [hlevel_tube q hq y ?_ (by rw [hDtchart]; exact hrmq.le.trans hrmqR)]
       · exact hy.1
-      · have h1 := ModelField.nf_sub_eq (Dt.chart q hq).hk (f q) y
+      · have h1 := Morse.Rearrangement.nf_sub_eq (Dt.chart q hq).hk (f q) y
         rw [hy.1] at h1
         rw [morseNorm_sq_eq_negPart_add_posPart (Dt.chart q hq).hk]
         linarith only [h1, hy.2, hδε, hε]
@@ -396,7 +397,7 @@ theorem f_mem_Icc_of_morseNorm_le {r : ℝ} (hr : r ≤ d.R) {y : Fin n → ℝ}
   have h2 := sq_nonneg ‖negPart d.hk y‖
   have h3 := sq_nonneg ‖posPart d.hk y‖
   have h4 : morseNorm n y ^ 2 ≤ r ^ 2 :=
-    pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy 2
+    pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hy 2
   constructor <;> linarith
 
 theorem f_mem_Icc_of_mem_image_le {r : ℝ} (hr : r ≤ d.R) {x : M}
@@ -539,7 +540,7 @@ theorem exists_twist_stage (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
     D.sardMap p (hQ q.1 q.2) ε c η hp '' D.sardDom p (hQ q.1 q.2) ε c η hp with hF
   have hFfin : F.Finite := Set.finite_iUnion fun q => (Set.toFinite _).subset
     (sardMap_image_subset_index_one p (hQ q.1 q.2) ε c η hp (hkQ q.1 (hQ q.1 q.2) q.2))
-  obtain ⟨z, hzρ, hzF⟩ := ModelField.exists_avoid_finite (by rw [hkp]) hFfin 0 hρ
+  obtain ⟨z, hzρ, hzF⟩ := Morse.Rearrangement.exists_avoid_finite (by rw [hkp]) hFfin 0 hρ
   have hz : ‖z‖ ≤ ρ := by simpa using hzρ.le
   have hzF' : ∀ q hq, q ∈ Q → z ∉ D.sardMap p hq ε c η hp '' D.sardDom p hq ε c η hp :=
     fun q hq hqQ h => hzF (mem_iUnion.2 ⟨⟨q, hqQ⟩, h⟩)
@@ -731,7 +732,7 @@ theorem arm_avoids_of_tube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (h
   have hy : morseNorm n y < r' / 2 := hy
   have hrm'0 : 0 < D'.rm q hq := D'.rm_pos q hq
   have hysq' : morseNorm n y ^ 2 < (r' / 2) ^ 2 :=
-    pow_lt_pow_left₀ hy (ModelField.morseNorm_nonneg y) two_ne_zero
+    pow_lt_pow_left₀ hy (Morse.Strip.Foundations.morseNorm_nonneg y) two_ne_zero
   have hhalf : (r' / 2) ^ 2 = r' ^ 2 / 4 := by ring
   have hysq : morseNorm n y ^ 2 < ε / 4 := by
       linarith only [hysq', hhalf, hr'ε]
@@ -1261,7 +1262,7 @@ theorem f_mem_of_mem_rightTube (D : GradientLikeStrip I f a b crit) {q : M} {hq 
     {ε δ : ℝ} (hδ : δ ≤ ε) (hR : 4 * ε ≤ (D.chart q hq).R ^ 2) {y : Fin n → ℝ}
     (hy : y ∈ D.rightTube q hq ε δ) :
     morseNorm n y ≤ (D.chart q hq).R ∧ f ((D.chart q hq).χ y) = f q + ε := by
-  have h1 := ModelField.nf_sub_eq (D.chart q hq).hk (f q) y
+  have h1 := Morse.Rearrangement.nf_sub_eq (D.chart q hq).hk (f q) y
   rw [hy.1] at h1
   have hsq := morseNorm_sq_eq_negPart_add_posPart (D.chart q hq).hk y
   have hyR : morseNorm n y ≤ (D.chart q hq).R := by
@@ -1274,7 +1275,7 @@ theorem f_mem_of_mem_leftTube (D : GradientLikeStrip I f a b crit) {q : M} {hq :
     {ε δ : ℝ} (hδ : δ ≤ ε) (hR : 4 * ε ≤ (D.chart q hq).R ^ 2) {y : Fin n → ℝ}
     (hy : y ∈ D.leftTube q hq ε δ) :
     morseNorm n y ≤ (D.chart q hq).R ∧ f ((D.chart q hq).χ y) = f q - ε := by
-  have h1 := ModelField.nf_sub_eq (D.chart q hq).hk (f q) y
+  have h1 := Morse.Rearrangement.nf_sub_eq (D.chart q hq).hk (f q) y
   rw [hy.1] at h1
   have hsq := morseNorm_sq_eq_negPart_add_posPart (D.chart q hq).hk y
   have hyR : morseNorm n y ≤ (D.chart q hq).R := by
@@ -1496,7 +1497,7 @@ theorem exists_allPairs_of_setup (hS : StageSetup D₀ crit₁ ε) :
     obtain ⟨y, hy, rfl⟩ := hmem
     have hy : morseNorm n y < ρ := hy
     have hysq : morseNorm n y ^ 2 < ρ ^ 2 :=
-      pow_lt_pow_left₀ hy (ModelField.morseNorm_nonneg y) two_ne_zero
+      pow_lt_pow_left₀ hy (Morse.Strip.Foundations.morseNorm_nonneg y) two_ne_zero
     have hsq := morseNorm_sq_eq_negPart_add_posPart (E.chart q hq).hk y
     have hu0 := sq_nonneg ‖negPart (E.chart q hq).hk y‖
     have hv0 := sq_nonneg ‖posPart (E.chart q hq).hk y‖

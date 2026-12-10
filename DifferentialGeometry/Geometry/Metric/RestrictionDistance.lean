@@ -21,8 +21,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem riemannianEDistOf_restrictOpen_le_pathELength
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
     {x y : U} {γ : ℝ → M} (hγ : ContMDiffOn 𝓘(ℝ) I 1 γ (Icc 0 1))
@@ -69,8 +69,8 @@ private theorem riemannianEDistOf_restrictOpen_le_pathELength
   simp only [Function.comp_apply, projIcc_of_mem, ht]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
     (p q : U) {r : ℝ} (hball : riemannianBallOf g p.val r ⊆ U)
@@ -84,8 +84,8 @@ theorem riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
   exact (riemannianEDistOf_restrictOpen_le_pathELength g U hγ hmaps hγ0 hγ1).trans_lt
     hlen
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_restrictOpen_eq_of_ball_subset
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
     (p : M) (c : ℝ≥0)
@@ -117,8 +117,8 @@ theorem riemannianEDistOf_restrictOpen_eq_of_ball_subset
     exact (not_lt_of_ge hbound) (lt_of_lt_of_le hlength (min_le_left _ _))
   · exact riemannianEDistOf_le_restrictOpen g U x y
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_mem_nhds_riemannianEDistOf_restrictOpen_eq [RegularSpace M]
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
     (p : U) :
@@ -244,8 +244,8 @@ private theorem exists_lipschitz_of_locally_lipschitz_closedDisk {Y : Type*} [Ps
   rw [hval, ← edist_dist] at hfin
   exact hfin
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_lipschitz_liftToOpen [T3Space N] (G : SmoothRiemannianMetric I N)
     (O : TopologicalSpace.Opens N) {V : C(closedDisk, N)} (hVO : Set.range V ⊆ O) {L : ℝ≥0}
     (hV : ∀ z w, riemannianEDistOf G (V z) (V w) ≤ (L : ℝ≥0∞) * edist z w) :

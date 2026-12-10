@@ -13,21 +13,21 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-namespace TubeSystem
+
 
 section Retraction
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
 def coreInclusion : C(↥T.core, ↥T.puncturedCore) where
   toFun x := ⟨x.1, T.core_subset_puncturedCore x.2⟩
   continuous_toFun := continuous_subtype_val.subtype_mk _
 
 def coreRetraction
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     C(↥T.puncturedCore, ↥T.core) where
   toFun u := ⟨T.coreFun ((1 : I), (u : M)),
     T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩
@@ -42,16 +42,16 @@ def coreRetraction
         (T.continuous_coreFun hsm) hpair
     exact hmain.subtype_mk _
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreRetraction_comp_coreInclusion
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     (coreRetraction T hsm).comp (coreInclusion T) = ContinuousMap.id ↥T.core := by
   ext x
   simpa [ContinuousMap.comp_apply, coreRetraction, coreInclusion]
     using T.coreFun_eq_self_of_mem_core x.2 1
 
 def coreHomotopy
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     ContinuousMap.Homotopy (ContinuousMap.id ↥T.puncturedCore)
       ((coreInclusion T).comp (coreRetraction T hsm)) where
   toFun p := ⟨T.coreFun (p.1, (p.2 : M)), T.coreFun_mem_puncturedCore p.2.2⟩
@@ -61,23 +61,23 @@ def coreHomotopy
     apply Subtype.ext
     simp [ContinuousMap.comp_apply, coreRetraction, coreInclusion]
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem coreInclusion_comp_coreRetraction_homotopic_id
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     ((coreInclusion T).comp (coreRetraction T hsm)).Homotopic
       (ContinuousMap.id ↥T.puncturedCore) :=
   ⟨(coreHomotopy T hsm).symm⟩
 
 noncomputable def puncturedCoreHomotopyEquivCore
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     ↥T.puncturedCore ≃ₕ ↥T.core :=
   (Topology.VanKampen.homotopyEquivOfRetraction (coreInclusion T) (coreRetraction T hsm)
     (coreRetraction_comp_coreInclusion T hsm)
     (coreInclusion_comp_coreRetraction_homotopic_id T hsm)).symm
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem simplyConnectedSpace_puncturedCore_iff_core
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
     SimplyConnectedSpace ↥T.puncturedCore ↔ SimplyConnectedSpace ↥T.core :=
   (puncturedCoreHomotopyEquivCore T hsm).simplyConnectedSpace_iff
 
@@ -92,7 +92,7 @@ def tubeComponent (a : T.Index) : ConnectedComponents M :=
 
 theorem mk_tube_eq_tubeComponent (a : T.Index) (z : TubeDomain) :
     ConnectedComponents.mk (T.tube a z) = T.tubeComponent a := by
-  let : ConnectedSpace (Sphere 2) :=
+  let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
     inferInstanceAs (ConnectedSpace DifferentialGeometry.Topology.SphereTwo)
   let : ConnectedSpace (Icc (-2 : ℝ) 2) :=
     isConnected_iff_connectedSpace.mp (isConnected_Icc (by norm_num))
@@ -126,7 +126,7 @@ section Boundary
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
 theorem boundary_not_mem {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) (a : T.Index)
-    (u : Sphere 2) (c : ℝ) (hc : c = 1 ∨ c = -1) (hc2 : c ∈ Icc (-2 : ℝ) 2) :
+    (u : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (c : ℝ) (hc : c = 1 ∨ c = -1) (hc2 : c ∈ Icc (-2 : ℝ) 2) :
     T.tube a (u, ⟨c, hc2⟩) ∉ O := by
   intro hw
   let g : ℝ → TubeDomain := fun s =>
@@ -211,6 +211,6 @@ theorem simplyConnectedSpace_puncturedCore_iff_of_isEmpty [IsEmpty T.Index] :
 
 end EmptyIndex
 
-end TubeSystem
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem

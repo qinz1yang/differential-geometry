@@ -80,7 +80,7 @@ noncomputable section
 
 open scoped ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening
 
 private theorem abs_inv_one_add_sq_sub_le_div {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     |(1 + a ^ 2)⁻¹ - (1 + b ^ 2)⁻¹| ≤
@@ -120,7 +120,7 @@ theorem contDiff_inv_one_add_norm_sq {E : Type*} [NormedAddCommGroup E]
     ContDiff ℝ ∞ (fun x : E => (1 + ‖x‖ ^ 2)⁻¹) :=
   (contDiff_const.add (contDiff_id.norm_sq ℝ)).inv (fun x => by positivity)
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening
 end
 end
 
@@ -369,7 +369,7 @@ theorem graphDiffusionCoefficient_lipschitz :
   intro p q
   simpa only [NNReal.coe_one, one_mul, dist_eq_norm, Real.norm_eq_abs,
     graphDiffusionCoefficient] using
-    DifferentialGeometry.Analysis.Calculus.norm_inv_one_add_norm_sq_sub_le p q
+    DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.norm_inv_one_add_norm_sq_sub_le p q
 
 theorem graphDiffusionCoefficient_smul_sub_bound {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (p q : E) (r s : F) :
@@ -424,7 +424,7 @@ theorem graphDiffusionCoefficient_remainder_sub_bound {F : Type*} [NormedAddComm
 theorem contDiff_graphDiffusionCoefficient [InnerProductSpace ℝ E] :
     ContDiff ℝ ∞ (graphDiffusionCoefficient (E := E)) := by
   change ContDiff ℝ ∞ (fun x : E => (1 + ‖x‖ ^ 2)⁻¹)
-  exact DifferentialGeometry.Analysis.Calculus.contDiff_inv_one_add_norm_sq (E := E)
+  exact DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.contDiff_inv_one_add_norm_sq (E := E)
 
 end DifferentialGeometry.Analysis.Parabolic
 
@@ -435,7 +435,7 @@ variable {E : Type*} [NormedAddCommGroup E]
 theorem graphDiffusionCoefficient_local_lipschitz {p q : E} :
     |graphDiffusionCoefficient p - graphDiffusionCoefficient q| ≤
       (‖p‖ + ‖q‖) * ‖p - q‖ := by
-  have h := DifferentialGeometry.Analysis.Calculus.abs_inv_one_add_sq_sub_le
+  have h := DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.abs_inv_one_add_sq_sub_le
     (norm_nonneg p) (norm_nonneg q)
   rw [show graphDiffusionCoefficient p = (1 + ‖p‖ ^ 2)⁻¹ by rfl,
     show graphDiffusionCoefficient q = (1 + ‖q‖ ^ 2)⁻¹ by rfl]

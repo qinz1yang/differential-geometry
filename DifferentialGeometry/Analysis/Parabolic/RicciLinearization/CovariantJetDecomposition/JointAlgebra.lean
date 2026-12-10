@@ -22,19 +22,15 @@ public section
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -65,7 +61,7 @@ theorem covariantJetJoint_add
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r
       (fun s => A s + B s) (δ := δ) (δ' := δ') := by
   rw [linearizedRicciCovariantJetJointSmoothness] at hA hB ⊢
-  have h := joint_rs_add (I := I) (r := r) (s := 2)
+  have h := Tensor.CovGrad.Parametric.joint_rs_add (I := I) (r := r) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => (A p.2).toSection p.1)
     (fun p : M × ℝ => (B p.2).toSection p.1) hA hB
@@ -86,7 +82,7 @@ theorem covariantJetJoint_sub
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r
       (fun s => A s - B s) (δ := δ) (δ' := δ') := by
   rw [linearizedRicciCovariantJetJointSmoothness] at hA hB ⊢
-  have h := joint_rs_sub (I := I) (r := r) (s := 2)
+  have h := Tensor.CovGrad.Parametric.joint_rs_sub (I := I) (r := r) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => (A p.2).toSection p.1)
     (fun p : M × ℝ => (B p.2).toSection p.1) hA hB
@@ -144,7 +140,7 @@ theorem covariantJetJoint_comp
     (hA : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g b A
       (δ := δ) (δ' := δ')) :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g a
-      (fun t => ccOperatorFieldComp (I := I) (M := M) g a b 2 (A t) B)
+      (fun t => OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b 2 (A t) B)
       (δ := δ) (δ' := δ') := by
   rw [linearizedRicciCovariantJetJointSmoothness] at hA ⊢
   apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
@@ -154,7 +150,7 @@ theorem covariantJetJoint_comp
     (V₂ := fun x : M => Tensor0SSpace 2 I x)
     (φ := fun p : M × ℝ =>
       (show Tensor0SSpace a I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
-        (ccOperatorFieldComp (I := I) (M := M) g a b 2 (A p.2) B).toSection p.1))
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b 2 (A p.2) B).toSection p.1))
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
   intro Y
   have hBY₀ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel b ℝ E)) ∞
@@ -175,9 +171,9 @@ theorem covariantJetJoint_comp
   refine happ.congr (fun p _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SSpace 2 I z) p.1 t) ?_
-  rw [operatorFieldComposition_toSection]
+  rw [OperatorField.operatorFieldComposition_toSection]
   rfl
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition
 
 end

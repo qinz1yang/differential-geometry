@@ -26,9 +26,9 @@ open DifferentialGeometry
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.Geometry
@@ -140,18 +140,18 @@ theorem covDerivAlong_sourcePartial_chart (g : SmoothRiemannianMetric I M)
       (by norm_num)
   have hrepderiv :=
     (hdpartial.hasFDerivAt.comp_hasDerivAt_of_eq (x := 0) hl hl0.symm).congr_of_eventuallyEq hrep
-  have hcurvederiv : HasDerivAt (chartCurve (I := I) (F x) (F ∘ line))
+  have hcurvederiv : HasDerivAt (AlongCurve.chartCurve (I := I) (F x) (F ∘ line))
       (fderiv ℝ ((extChartAt I (F x)) ∘ F) x X) 0 := by
     have h2 : HasDerivAt (((extChartAt I (F x)) ∘ F) ∘ line)
         (fderiv ℝ ((extChartAt I (F x)) ∘ F) x X) 0 :=
       (hFc.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq (x := 0) hl hl0.symm
-    have hfun : chartCurve (I := I) (F x) (F ∘ line) = ((extChartAt I (F x)) ∘ F) ∘ line := by
+    have hfun : AlongCurve.chartCurve (I := I) (F x) (F ∘ line) = ((extChartAt I (F x)) ∘ F) ∘ line := by
       funext t
       rw [chartCurve_def]
       rfl
     rw [hfun]
     exact h2
-  have hcov := covDerivAlong_chartCoord (I := I) g (F ∘ line)
+  have hcov := Derivative.covDerivAlong_chartCoord (I := I) g (F ∘ line)
     (fun t => mfderiv 𝓘(ℝ, A) I F (line t) Y) 0
   rw [chartCovDerivAlong_def, hrepderiv.deriv, hrep.eq_of_nhds] at hcov
   rw [show (fun t : ℝ => F (x + t • X)) = (F ∘ line) from rfl]
@@ -240,8 +240,8 @@ private theorem mdifferentiableAt_const_section (x : U) (Y : EuclideanSpace ℝ 
     (M := U) x (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x)
   refine h.congr_of_eventuallyEq ?_
   filter_upwards with p
-  have hpt : DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x ((trivializationAt (EuclideanSpace ℝ (Fin m)) (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x).continuousLinearMapAt Real x (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x)) p = Y := by
-    rw [TensorLieDeriv.tangentConstInChart_apply,
+  have hpt : DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x ((trivializationAt (EuclideanSpace ℝ (Fin m)) (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x).continuousLinearMapAt Real x (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x)) p = Y := by
+    rw [TensorNabla.tangentConstInChart_apply,
       trivToE_opens U x x Y, trivFromE_opens U x p Y]
   rw [hpt]
 
@@ -308,7 +308,7 @@ theorem immersionSecondFundamental_chartCoord
         (covDerivAlong (I := I) g (fun t : ℝ => F ((x : EuclideanSpace ℝ (Fin m)) + t • X))
           (fun t => mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F
             ((x : EuclideanSpace ℝ (Fin m)) + t • X) Y) 0) :=
-    (Pullback.trivToE_self_apply (I := I) (F x) _).symm
+    (DifferentialGeometry.Geometry.Metric.LieDerivative.trivToE_self_apply (I := I) (F x) _).symm
   have hmap : (tangentSpaceModelContinuousLinearEquiv (I := I) (F x))
       (immersionSecondFundamental U F g h x X Y)
       = (trivToE (I := I) (F x) (F x))

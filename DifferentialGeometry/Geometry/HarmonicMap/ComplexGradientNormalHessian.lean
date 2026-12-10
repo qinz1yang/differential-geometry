@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -26,7 +26,7 @@ private theorem scalar_chart_complexGradient
     (ℓ : E →L[ℝ] ℝ) :
     let h : ℂ → ℝ := fun w => ℓ (extChartAt 𝓘(ℝ, E) p (U w))
     (⟨fderiv ℝ h z 1 / 2, -fderiv ℝ h z Complex.I / 2⟩ : ℂ) =
-      ∑ i, (ℓ (chartModelBasis E i) : ℂ) * chartComplexGradient p U i z := by
+      ∑ i, (ℓ (Analysis.Multilinear.Coordinates.chartModelBasis E i) : ℂ) * chartComplexGradient p U i z := by
   classical
   let X : ℂ → E := fun w => extChartAt 𝓘(ℝ, E) p (U w)
   change ContDiffAt ℝ 1 X z at hX
@@ -43,9 +43,9 @@ private theorem scalar_chart_complexGradient
       (ℓ.hasFDerivAt.comp z (hX.differentiableAt (by norm_num)).hasFDerivAt).fderiv
     simpa only [Function.comp_def, ContinuousLinearMap.comp_apply] using hd
   have hlin (v : E) :
-      ℓ v = ∑ i, ℓ (chartModelBasis E i) * chartCoordCLM E i v := by
-    conv_lhs => rw [← (chartModelBasis E).sum_equivFun v]
-    simp only [map_sum, map_smul, smul_eq_mul, chartCoordCLM_apply, mul_comm]
+      ℓ v = ∑ i, ℓ (Analysis.Multilinear.Coordinates.chartModelBasis E i) * chartCoordCLM E i v := by
+    conv_lhs => rw [← (Analysis.Multilinear.Coordinates.chartModelBasis E).sum_equivFun v]
+    simp only [map_sum, map_smul, smul_eq_mul, DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply, mul_comm]
   have hgrad (i : Fin (Module.finrank ℝ E)) : chartComplexGradient p U i z =
       (⟨chartCoordCLM E i (fderiv ℝ X z 1) / 2,
         -chartCoordCLM E i (fderiv ℝ X z Complex.I) / 2⟩ : ℂ) := by
@@ -78,14 +78,14 @@ theorem chartComplexGradient_normal_hessian_bound
     (hfactor : ∀ᶠ z in 𝓝 a,
       (fun i => chartComplexGradient p U i z) = (z - a) ^ m • B z)
     (ℓ : E →L[ℝ] ℝ)
-    (hzero : ∑ i, (ℓ (chartModelBasis E i) : ℂ) * B a i = 0) :
+    (hzero : ∑ i, (ℓ (Analysis.Multilinear.Coordinates.chartModelBasis E i) : ℂ) * B a i = 0) :
     let h : ℂ → ℝ := fun z => ℓ (extChartAt 𝓘(ℝ, E) p (U z))
     ∃ C > 0, ∀ᶠ z in 𝓝 a,
       DifferentiableAt ℝ (fderiv ℝ h) z ∧
       ‖fderiv ℝ (fderiv ℝ h) z‖ ≤ C * ‖z - a‖ ^ m := by
   classical
   let h : ℂ → ℝ := fun z => ℓ (extChartAt 𝓘(ℝ, E) p (U z))
-  let b : ℂ → ℂ := fun z => ∑ i, (ℓ (chartModelBasis E i) : ℂ) * B z i
+  let b : ℂ → ℂ := fun z => ∑ i, (ℓ (Analysis.Multilinear.Coordinates.chartModelBasis E i) : ℂ) * B z i
   have hb : ContDiffAt ℝ 1 b a := by
     dsimp only [b]
     exact ContDiffAt.sum fun i _ =>

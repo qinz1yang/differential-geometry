@@ -10,7 +10,7 @@ noncomputable section
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow
@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem exists_curvature_rank_spreading_metric
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {T : ℝ} (hT : 0 < T) (hreg : Set.Icc 0 T ⊆ D.regular)
     (h : ContMDiffRiemannianMetric I ∞ F V)
@@ -96,7 +96,7 @@ private theorem exists_curvature_rank_spreading_metric
 
 theorem intrinsic_curvature_rank_spreading
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
@@ -143,7 +143,7 @@ theorem intrinsic_curvature_rank_spreading
 
 private theorem intrinsic_curvature_rank_constancy_and_trichotomy
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hT : 0 < T) (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
@@ -194,7 +194,7 @@ private theorem intrinsic_curvature_rank_constancy_and_trichotomy
 
 theorem curvatureOperatorImageAt_finrank_le_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -231,7 +231,7 @@ theorem curvatureOperatorImageAt_finrank_le_at_later_time
 
 private theorem curvature_rank_constancy_and_trichotomy_on_interval
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -277,7 +277,7 @@ private theorem curvature_rank_constancy_and_trichotomy_on_interval
 
 theorem curvatureOperatorImageAt_finrank_eq_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -296,7 +296,7 @@ theorem curvatureOperatorImageAt_finrank_eq_at_later_time
 
 theorem curvatureOperatorImageAt_finrank_trichotomy_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -313,7 +313,7 @@ theorem curvatureOperatorImageAt_finrank_trichotomy_at_later_time
 
 theorem curvatureOperatorImageAt_finrank_eq_at_positive_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
@@ -335,7 +335,7 @@ theorem curvatureOperatorImageAt_finrank_eq_at_positive_time
 
 theorem curvatureOperatorImageAt_finrank_trichotomy_at_positive_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,

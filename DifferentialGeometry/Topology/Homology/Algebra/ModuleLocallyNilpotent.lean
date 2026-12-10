@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Span.Defs
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Module.End
+namespace DifferentialGeometry.Topology.Homology.Algebra.Module.End
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
@@ -51,4 +51,4 @@ theorem isLocallyNilpotent_of_span (f : M →ₗ[R] M) (S : Set M)
     Submodule.span_le.2 (fun y hy ↦ hS y hy)
   exact hle (by rw [hspan]; exact Submodule.mem_top)
 
-end DifferentialGeometry.Module.End
+end DifferentialGeometry.Topology.Homology.Algebra.Module.End

@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -52,7 +52,7 @@ theorem solidTorus_boundary_eq : solidTorusCarrier.{u}.model.boundary
     rw [← ht]
     exact cliffordHeight_solidTorusCollar_zero t
 
-def solidTorusRawPresentation : RawGraphPresentation solidTorusCarrier.{u} :=
+def solidTorusRawPresentation : Geometrization.GraphPresentation.RawGraphPresentation solidTorusCarrier.{u} :=
   letI := solidTorusCarrier_connected.{u}
   singlePieceRawPresentation solidTorusCarrier solidTorusFibration solidTorusBoundary
     solidTorus_boundary_eq
@@ -62,7 +62,7 @@ theorem solidTorusRawPresentation_counts :
     solidTorusRawPresentation.{u}.pairing.count = 0 ∧
     solidTorusRawPresentation.{u}.externalCount = 1 := ⟨rfl, rfl, rfl⟩
 
-def annulusRawPresentation : RawGraphPresentation annulusCircleCarrier.{u} :=
+def annulusRawPresentation : Geometrization.GraphPresentation.RawGraphPresentation annulusCircleCarrier.{u} :=
   annulusCirclePresentation.withFibration fun i =>
     Fin.cases annulusCirclePiece.fibration (fun j => j.elim0) i
 
@@ -71,7 +71,7 @@ theorem annulusRawPresentation_counts :
     annulusRawPresentation.{u}.pairing.count = 0 ∧
     annulusRawPresentation.{u}.externalCount = 2 := ⟨rfl, rfl, rfl⟩
 
-def twistedIBundleRawPresentation : RawGraphPresentation mobiusBundleCarrier.{u} :=
+def twistedIBundleRawPresentation : Geometrization.GraphPresentation.RawGraphPresentation mobiusBundleCarrier.{u} :=
   mobiusTwistedIBundle.toRaw
 
 theorem twistedIBundleRawPresentation_counts :

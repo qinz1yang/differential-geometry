@@ -26,9 +26,9 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
@@ -55,22 +55,22 @@ abbrev roundSphereShrinkFlowSoliton :
   Geometry.gradientRicciSoliton_roundSphere (A := EuclideanSpace ℝ (Fin 4)) (n := 3) (by decide)
 
 theorem roundSphereShrinkFlow_domain :
-    ancientTimeInterval.carrier ⊆ Soliton.canonicalTimeDomain 1 := by
+    DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier ⊆ Soliton.canonicalTimeDomain 1 := by
   intro t ht
   rw [Soliton.mem_canonicalTimeDomain_iff]
   simp only [one_mul]
-  simp only [ancientTimeInterval_carrier, Set.mem_Iic] at ht
+  simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] at ht
   linarith
 
 abbrev roundSphereShrinkFlow :
-    PointedFlowData.{0, 0, 0} (I := 𝓡 3) ancientTimeInterval where
+    PointedFlowData.{0, 0, 0} (I := 𝓡 3) DifferentialGeometry.Geometry.Neck.ancientTimeInterval where
   M := RoundSphereShrinkSpace
   basepoint := ⟨EuclideanSpace.single 0 1, by simp⟩
   S := Soliton.canonicalSolutionOn roundSphereShrinkFlowMetric roundSphereShrinkFlowPotential 1
     roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton
   isSolution := Soliton.canonicalSolutionOn_isSolutionOn roundSphereShrinkFlowMetric
     roundSphereShrinkFlowPotential 1 roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton
-    ancientTimeInterval roundSphereShrinkFlow_domain
+    DifferentialGeometry.Geometry.Neck.ancientTimeInterval roundSphereShrinkFlow_domain
 
 theorem roundSphereShrinkFlow_metric_zero :
     roundSphereShrinkFlow.S.metric 0 = roundSphereShrinkFlowMetric :=
@@ -84,18 +84,18 @@ theorem roundSphereShrinkFlow_scalar_zero (x : RoundSphereShrinkSpace) :
   exact Geometry.roundSphereShrinkerMetric_scalarCurvature
     (A := EuclideanSpace ℝ (Fin 4)) (n := 3) (by decide) x
 
-theorem roundSphereShrinkFlow_complete (t : ℝ) (ht : t ∈ ancientTimeInterval.carrier) :
-    MetricComplete (I := 𝓡 3) (roundSphereShrinkFlow.atTime (I := 𝓡 3) t) := by
+theorem roundSphereShrinkFlow_complete (t : ℝ) (ht : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier) :
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 3) (roundSphereShrinkFlow.atTime (I := 𝓡 3) t) := by
   have h : RiemannianMetricComplete (I := 𝓡 3) (roundSphereShrinkFlow.S.metric t) :=
     Soliton.canonicalSolutionOn_complete roundSphereShrinkFlowMetric roundSphereShrinkFlowPotential
-      1 roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton ancientTimeInterval
+      1 roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton DifferentialGeometry.Geometry.Neck.ancientTimeInterval
       roundSphereShrinkFlow_domain ht
   exact h.complete
 
 theorem roundSphereShrinkFlow_notFlat : PointedFlowNotFlat (I := 𝓡 3) roundSphereShrinkFlow := by
   refine pointedFlowNotFlat_of_scalar_ne_zero roundSphereShrinkFlow (t := 0) ?_
     roundSphereShrinkFlow.basepoint ?_
-  · simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
+  · simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   · change metricScalarAt (I := 𝓡 3) (roundSphereShrinkFlow.S.metric 0)
         roundSphereShrinkFlow.basepoint ≠ 0
     rw [roundSphereShrinkFlow_metric_zero,
@@ -112,15 +112,15 @@ theorem roundSphereShrinkFlow_rmNormSq_ne_zero :
     have hbound := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := 𝓡 3)
       (M := RoundSphereShrinkSpace) (roundSphereShrinkFlow.S.metric 0)
       roundSphereShrinkFlow.basepoint
-    have hrw : Real.sqrt (Tensor0SBundle.normSq0S (I := 𝓡 3)
+    have hrw : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3)
         (roundSphereShrinkFlow.S.metric 0) roundSphereShrinkFlow.basepoint 4
         (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
           (roundSphereShrinkFlow.S.metric 0) roundSphereShrinkFlow.basepoint)) = 0 := by
-      have hz : Tensor0SBundle.normSq0S (I := 𝓡 3)
+      have hz : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3)
           (roundSphereShrinkFlow.S.metric 0) roundSphereShrinkFlow.basepoint 4
           (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
             (roundSphereShrinkFlow.S.metric 0) roundSphereShrinkFlow.basepoint) = 0 := by
-        simpa only [PointedFlowData.rmNormSq, SolutionFamily.family_metric, SolutionFamily.rm04,
+        simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
           metricRm04_apply] using hzero
       rw [hz, Real.sqrt_zero]
     rw [hrw, mul_zero] at hbound
@@ -210,7 +210,7 @@ theorem roundSphereShrinkMetric_curvatureOperatorNonnegative (y : RoundSphereShr
     (roundSphereShrinkUnitMetric_quad_nonneg y n c v w)
 
 theorem roundSphereShrinkFlow_nonnegativeCurvatureOperator (t : ℝ)
-    (ht : t ∈ ancientTimeInterval.carrier) :
+    (ht : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier) :
     PointedFlowNonnegativeCurvatureOperator (I := 𝓡 3) roundSphereShrinkFlow t := by
   intro x n c v w
   have htD : t ∈ Soliton.canonicalTimeDomain 1 := roundSphereShrinkFlow_domain ht
@@ -225,27 +225,27 @@ theorem roundSphereShrinkFlow_nonnegativeCurvatureOperator (t : ℝ)
     exact Soliton.canonicalMetricFamily_eq roundSphereShrinkFlowMetric
       roundSphereShrinkFlowPotential 1 roundSphereShrinkFlowComplete
       roundSphereShrinkFlowSoliton htD
-  simp only [SolutionFamily.rm04]
+  simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04]
   rw [hmetric]
   simpa only [algebraicCurvatureOperatorQuadraticEval, tensor04StandardAt_apply,
     metricAlgebraicCurvatureTensorAt_coe, metricRm04_apply] using hquad
 
 private theorem normSq0S_metricRm04At_scaleMetric (c : ℝ) (hc : 0 < c)
     (x : RoundSphereShrinkSpace) :
-    Tensor0SBundle.normSq0S (I := 𝓡 3)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3)
         (scaleMetric (I := 𝓡 3) c hc roundSphereShrinkFlowMetric) x 4
         (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
           (scaleMetric (I := 𝓡 3) c hc roundSphereShrinkFlowMetric) x) =
-      (c⁻¹) ^ 2 * Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric x 4
+      (c⁻¹) ^ 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric x 4
         (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric x) := by
   simp only [← metricRm04_apply]
-  rw [metricRm_scale, normSq0S_smul, normSq0S_scale]
+  rw [metricRm_scale, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_scale]
   field_simp
 
 theorem roundSphereShrinkFlow_curvature_bound :
-    ∀ a b : ℝ, Set.Icc a b ⊆ ancientTimeInterval.carrier →
+    ∀ a b : ℝ, Set.Icc a b ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : RoundSphereShrinkSpace,
-        Tensor0SBundle.normSq0S (I := 𝓡 3) (roundSphereShrinkFlow.S.metric t) x 4
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3) (roundSphereShrinkFlow.S.metric t) x 4
           (roundSphereShrinkFlow.S.rm04 t x) ≤ C := by
   have : IsManifold (𝓡 3) (∞ : WithTop ℕ∞) RoundSphereShrinkSpace := inferInstance
   have : T2Space RoundSphereShrinkSpace := inferInstance
@@ -253,8 +253,8 @@ theorem roundSphereShrinkFlow_curvature_bound :
   by_cases hle : a ≤ b
   · have hble : b ≤ 0 := by
       have h := hab (Set.mem_Icc.mpr ⟨hle, le_rfl⟩)
-      simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using h
-    obtain ⟨B, hBpos, hB⟩ := DifferentialGeometry.Geometry.Tensor.exists_pos_bound_norm_on_compact
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] using h
+    obtain ⟨B, hBpos, hB⟩ := DifferentialGeometry.Geometry.Metric.Tensor.exists_pos_bound_norm_on_compact
       (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
       (metricRm04 (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric)
       (isCompact_univ)
@@ -267,14 +267,14 @@ theorem roundSphereShrinkFlow_curvature_bound :
       roundSphereShrinkFlowPotential 1 roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton
       (Soliton.canonicalFlowParameter 1 t) with hPhi
     have hmetric : roundSphereShrinkFlow.S.metric t =
-        Diffeomorph.pullbackMetric (I := 𝓡 3)
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := 𝓡 3)
           (scaleMetric (I := 𝓡 3) (1 - 1 * t) htpos roundSphereShrinkFlowMetric) Phi := by
       rw [Soliton.canonicalSolutionOn_metric,
         Soliton.canonicalMetricFamily_eq roundSphereShrinkFlowMetric roundSphereShrinkFlowPotential 1
           roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton htc]
       simp only [Soliton.canonicalMetric]
       rw [← hPhi]
-    set N : ℝ := Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4
+    set N : ℝ := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4
       (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
         (Phi x)) with hN
     have hboundPhi : N ≤ B ^ 2 := by
@@ -292,11 +292,11 @@ theorem roundSphereShrinkFlow_curvature_bound :
         exact one_div_le_one_div_of_le hb0 (by linarith only [ht.2])
       have h2 := mul_self_le_mul_self (inv_nonneg.mpr htpos.le) h1
       simpa only [pow_two] using h2
-    have hmain : Tensor0SBundle.normSq0S (I := 𝓡 3) (roundSphereShrinkFlow.S.metric t) x 4
+    have hmain : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3) (roundSphereShrinkFlow.S.metric t) x 4
         (roundSphereShrinkFlow.S.rm04 t x) = (1 - 1 * t)⁻¹ ^ 2 * N := by
-      simp only [SolutionFamily.rm04]
-      rw [hmetric, ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, metricRm04_apply,
-        riemannNormSq_cross, normSq0S_metricRm04At_scaleMetric, hN]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04]
+      rw [hmetric, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, metricRm04_apply,
+        DifferentialGeometry.Geometry.Metric.Convergence.Naturality.riemannNormSq_cross, normSq0S_metricRm04At_scaleMetric, hN]
     rw [hmain]
     calc (1 - 1 * t)⁻¹ ^ 2 * N
         ≤ (1 - 1 * t)⁻¹ ^ 2 * B ^ 2 := mul_le_mul_of_nonneg_left hboundPhi (sq_nonneg _)
@@ -304,21 +304,21 @@ theorem roundSphereShrinkFlow_curvature_bound :
   · refine ⟨0, fun t ht x => ?_⟩
     exact absurd (le_trans ht.1 ht.2) hle
 
-theorem roundSphereShrinkFlow_traceHarnack (t : ℝ) (ht : t ∈ ancientTimeInterval.carrier)
+theorem roundSphereShrinkFlow_traceHarnack (t : ℝ) (ht : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier)
     (x : RoundSphereShrinkSpace) (V : TangentSpace (𝓡 3) x) :
     0 ≤ derivWithin (fun s : ℝ => roundSphereShrinkFlow.S.scalar s x)
-          ancientTimeInterval.carrier t +
+          DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier t +
       2 * (roundSphereShrinkFlow.S.metric t).inner x
-        (gradientAt (I := 𝓡 3) (flowG (I := 𝓡 3) roundSphereShrinkFlow.S) t
+        (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := 𝓡 3) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := 𝓡 3) roundSphereShrinkFlow.S) t
           (roundSphereShrinkFlow.S.scalar t) x) V +
       2 * metricRicci (I := 𝓡 3) (M := RoundSphereShrinkSpace)
         (roundSphereShrinkFlow.S.metric t) x (vec2 V V) := by
-  have hcomplete : ∀ s ∈ ancientTimeInterval.carrier,
+  have hcomplete : ∀ s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier,
       RiemannianMetricComplete (I := 𝓡 3) (roundSphereShrinkFlow.S.metric s) :=
     fun s hs => Soliton.canonicalSolutionOn_complete roundSphereShrinkFlowMetric
       roundSphereShrinkFlowPotential 1 roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton
-      ancientTimeInterval roundSphereShrinkFlow_domain hs
-  have hR : ∀ s ∈ ancientTimeInterval.carrier, ∀ y : RoundSphereShrinkSpace,
+      DifferentialGeometry.Geometry.Neck.ancientTimeInterval roundSphereShrinkFlow_domain hs
+  have hR : ∀ s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier, ∀ y : RoundSphereShrinkSpace,
       metricAlgebraicCurvatureTensorAt (I := 𝓡 3) (roundSphereShrinkFlow.S.metric s) y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3)
           (M := RoundSphereShrinkSpace) := by
@@ -337,21 +337,21 @@ theorem roundSphereShrinkFlow_traceHarnack (t : ℝ) (ht : t ∈ ancientTimeInte
   by_cases ht0 : t = 0
   · subst t
     exact hamilton_ancient_trace_harnack_at_terminal roundSphereShrinkFlow.S
-      roundSphereShrinkFlow.isSolution ancientTimeInterval_carrier ancientTimeInterval_regular
+      roundSphereShrinkFlow.isSolution DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular
       hcomplete (fun a b hab => roundSphereShrinkFlow_curvature_bound a b hab)
       (fun s hs y => hR s hs y) x V
   · have htneg : t < 0 := lt_of_le_of_ne
-      (by simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using ht) ht0
-    have htreg : t ∈ ancientTimeInterval.regular := by
-      simpa only [ancientTimeInterval_regular, Set.mem_Iio] using htneg
-    rw [derivWithin_of_mem_nhds (ancientTimeInterval.regular_mem_nhds htreg)]
+      (by simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] using ht) ht0
+    have htreg : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio] using htneg
+    rw [derivWithin_of_mem_nhds (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_mem_nhds htreg)]
     apply hamilton_ancient_trace_harnack roundSphereShrinkFlow.S roundSphereShrinkFlow.isSolution
-      (fun s hs => hcomplete s (ancientTimeInterval.regular_subset hs))
+      (fun s hs => hcomplete s (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset hs))
       (fun a b hab => roundSphereShrinkFlow_curvature_bound a b
-        (hab.trans ancientTimeInterval.regular_subset))
-      (fun s hs y => hR s (ancientTimeInterval.regular_subset hs) y) _ x V
+        (hab.trans DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset))
+      (fun s hs y => hR s (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset hs) y) _ x V
     intro s hs
-    simpa only [ancientTimeInterval_regular, Set.mem_Iio] using hs.trans_lt htneg
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio] using hs.trans_lt htneg
 
 theorem roundSphereShrinkFlow_kLim_iff_noncollapsed {kappa : ℝ} (hkappa : 0 < kappa) :
     KLim (I := 𝓡 3) kappa roundSphereShrinkFlow ↔
@@ -384,12 +384,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -398,31 +397,31 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance harnackInputTopology {D : RealTimeInterval}
+local instance harnackInputTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance harnackInputCharted {D : RealTimeInterval}
+local instance harnackInputCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance harnackInputSmooth {D : RealTimeInterval}
+local instance harnackInputSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance harnackInputC1 {D : RealTimeInterval}
+local instance harnackInputC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance harnackInputT2 {D : RealTimeInterval}
+private local instance harnackInputT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance harnackInputSigma {D : RealTimeInterval}
+private local instance harnackInputSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance harnackInputTangentT2 {D : RealTimeInterval}
+private local instance harnackInputTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-private local instance harnackInputMeasurable {D : RealTimeInterval}
+private local instance harnackInputMeasurable {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : MeasurableSpace F.M := borel F.M
-private local instance harnackInputBorel {D : RealTimeInterval}
+private local instance harnackInputBorel {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : BorelSpace F.M := ⟨rfl⟩
 
 namespace KLim
 
 omit [I.Boundaryless] in
-theorem exists_pos_scalar_three {D : RealTimeInterval}
+theorem exists_pos_scalar_three {D : Analysis.TimeInterval.RealTimeInterval}
     {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
     ∃ x : F.M, 0 < F.S.scalar 0 x := by
@@ -439,7 +438,7 @@ theorem exists_pos_scalar_three {D : RealTimeInterval}
 end KLim
 
 theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 3)
-    {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ}
     (hK : KLim (I := I) kappa F) :
     ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
   classical
@@ -449,21 +448,21 @@ theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hK.complete 0 hzero⟩
-  have hRic : RicciBoundedBelow (I := I) (F.S.metric 0) 0 := by
+  have hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) (F.S.metric 0) 0 := by
     intro z v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) (F.S.metric 0) z).mpr
     intro n c u w
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hK.nonnegativeCurvatureOperator 0 hzero z n c u w
   obtain ⟨x, hxpos⟩ := KLim.exists_pos_scalar_three (I := I) hK hdim
   have hxdist : (riemannianEDistOf (I := I) (F.S.metric 0) x x).toReal < (1 : ℝ) := by
     rw [riemannianEDistOf_self, ENNReal.toReal_zero]
     norm_num
   obtain ⟨w, _hw, _hsigma, hs, hQw, _hweight, hlocal⟩ :=
-    Geometry.Neck.exists_anchoredScalarSpatialPointSelection (I := I) (F.S.metric 0) hcomplete x
+    DifferentialGeometry.Geometry.Metric.Distance.exists_anchoredScalarSpatialPointSelection (I := I) (F.S.metric 0) hcomplete x
       (D := 1) (by norm_num) x hxdist hxpos
   let sigma : ℝ := 1 + 1 - (riemannianEDistOf (I := I) (F.S.metric 0) x w).toReal
   let s : ℝ := (1 - 1 / Real.sqrt 2) * sigma
@@ -485,7 +484,7 @@ theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 
     calc r ^ 4 ≤ (1 / Real.sqrt (Real.sqrt (12 * Q ^ 2 + 1))) ^ 4 :=
           pow_le_pow_left₀ hr.le (min_le_right _ _) 4
       _ = 1 / (12 * Q ^ 2 + 1) := by rw [div_pow, one_pow, ha4]
-  let B : FlowMetricBall F.S ⟨0, hzero⟩ := FlowMetricBall.mk w r hr
+  let B : Noncollapsing.FlowMetricBall F.S ⟨0, hzero⟩ := Noncollapsing.FlowMetricBall.mk w r hr
   have hcontrol : B.IsSpatiallyRmControlled := by
     intro z hz
     have hzs : riemannianEDistOf (I := I) (F.S.metric 0) w z < ENNReal.ofReal s :=
@@ -509,8 +508,8 @@ theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 
   have hBvol : B.volume = riemannianVolumeMeasure (I := I) (M := F.M)
       (F.S.metric 0) (riemannianBallOf (I := I) (F.S.metric 0) w r) := by
     dsimp only [B]
-    simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      volumeMeasureOn_eq_metric, riemannianBallOf]
+    simp only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+      Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric, riemannianBallOf]
   rw [hdim, hBvol] at hnc
   rw [hdim] at hbishop
   have hcn : ENNReal.ofReal r ^ 3 * ENNReal.ofReal kappa ≤
@@ -527,7 +526,7 @@ theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 
   exact (ENNReal.mul_le_mul_iff_right hr3 hr3top).1 hcn
 
 theorem not_kLim_of_euclideanUnitBallVolume_three_lt (hdim : Module.finrank ℝ E = 3)
-    {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ}
     (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
     ¬ KLim (I := I) kappa F :=
   fun hK => not_le.mpr hvol (le_euclideanUnitBallVolume_three_of_kLim (I := I) hdim hK)
@@ -592,7 +591,7 @@ theorem kLimHarnackCollapseInput_of_euclideanUnitBallVolume_lt {kappa : ℝ}
   fun hrange => absurd hrange.2 (not_le.mpr hvol)
 
 abbrev roundShrinkingSphereFlow :
-    PointedFlowData.{0, 0, 0} (I := 𝓡 3) ancientTimeInterval where
+    PointedFlowData.{0, 0, 0} (I := 𝓡 3) DifferentialGeometry.Geometry.Neck.ancientTimeInterval where
   M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
   basepoint := ⟨EuclideanSpace.single 0 1, by simp⟩
   S := Soliton.canonicalSolutionOn
@@ -610,7 +609,7 @@ abbrev roundShrinkingSphereFlow :
       (by decide))
     (Geometry.gradientRicciSoliton_roundSphere (A := EuclideanSpace ℝ (Fin 4)) (n := 3)
       (by decide))
-    ancientTimeInterval roundSphereShrinkFlow_domain
+    DifferentialGeometry.Geometry.Neck.ancientTimeInterval roundSphereShrinkFlow_domain
 
 theorem roundShrinkingSphereFlow_metric_zero :
     roundShrinkingSphereFlow.S.metric 0 =
@@ -630,7 +629,7 @@ theorem roundShrinkingSphereFlow_notFlat :
     PointedFlowNotFlat (I := 𝓡 3) roundShrinkingSphereFlow := by
   refine pointedFlowNotFlat_of_scalar_ne_zero (F := roundShrinkingSphereFlow)
     (t := 0) ?_ roundShrinkingSphereFlow.basepoint ?_
-  · simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
+  · simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   · rw [roundShrinkingSphereFlow_scalar_zero]
     norm_num
 
@@ -641,26 +640,26 @@ theorem not_kLim_roundShrinkingSphereFlow_of_euclideanUnitBallVolume_three_lt {k
 
 theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_lt {kappa : ℝ}
     (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
-    ¬ PointedFlowNoncollapsedAllScales (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow kappa := by
+    ¬ PointedFlowNoncollapsedAllScales (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow kappa := by
   intro hnc
-  have hzero : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
-    simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
-  let B : FlowMetricBall (I := Topology.Manifold.ThreeSpaceModel) (M := ThreeSpace) euclideanFlatFlow.S
+  have hzero : (0 : ℝ) ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
+  let B : Noncollapsing.FlowMetricBall (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := ThreeSpace) euclideanFlatFlow.S
       ⟨0, hzero⟩ := ⟨0, 1, zero_lt_one⟩
   have hctrl : B.IsSpatiallyRmControlled := by
     intro x _hx
-    have hrm : FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow.S (0 : ℝ) x = 0 := by
-      have hflat : euclideanFlatFlow.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (0 : ℝ) x = 0 :=
+    have hrm : Noncollapsing.FlowMetricBall.rmNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow.S (0 : ℝ) x = 0 := by
+      have hflat : euclideanFlatFlow.rmNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (0 : ℝ) x = 0 :=
         euclideanFlatFlow_rmNormSq (0 : ℝ) x
-      simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq, SolutionFamily.family_metric]
+      simpa only [PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric]
         using hflat
-    change (1 : ℝ) ^ 4 * FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow.S (0 : ℝ) x ≤ 1
+    change (1 : ℝ) ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow.S (0 : ℝ) x ≤ 1
     rw [hrm]
     norm_num
   have hle := (hnc ⟨0, hzero⟩ B hctrl).2
   have hvolB : B.volume = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 * ENNReal.ofReal (B.radius ^ 3) := by
-    simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      volumeMeasureOn_eq_metric, SolutionFamily.const_metric]
+    simp only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+      Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const_metric]
     exact DifferentialGeometry.Geometry.Comparison.Volume.euclideanMetric_ball_volume B.center B.radius_pos
   have hrad : B.radius = 1 := rfl
   rw [hvolB, hrad] at hle

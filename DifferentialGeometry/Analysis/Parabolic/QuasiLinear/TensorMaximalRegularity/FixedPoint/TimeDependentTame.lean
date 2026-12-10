@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public section
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -17,9 +16,6 @@ open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -33,21 +29,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem maximalRegularityDuhamelSolutionField_mem_lowerStateRS
     (g₀ : SmoothRiemannianMetric I M) (r s a : ℕ) {T ρ R : ℝ}
     (hT : 0 < T) (hT1 : T ≤ 1) (hρR : 2 * ρ ≤ R)
-    (F : timeL2 (TensorHs (I := I) (M := M) g₀ r s (a : ℝ)) T)
+    (F : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s (a : ℝ)) T)
     (hF : ‖F‖ ≤ ρ) :
     ∀ᵐ t ∂(timeMeasure T),
       maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) F t ∈
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) F t ∈
         lowerStateRS (I := I) (M := M) g₀ r s a R := by
   let field := maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-    (0 : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) F
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) F
   have hincl :
       ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) field)
         =ᵐ[timeMeasure T]
-          fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+          fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
             (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (field t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)).coeFn_compLpL
       (p := 2) (μ := timeMeasure T) field
   have hpoint := maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
@@ -58,7 +54,7 @@ theorem maximalRegularityDuhamelSolutionField_mem_lowerStateRS
         (le_of_eq (Real.sqrt_sq (by linarith)))
     linarith
   filter_upwards [hincl, hpoint] with t htincl ht
-  change ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+  change ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (field t)‖ ≤ R
   refine le_trans (le_of_eq ?_) (le_trans ht ?_)
   · rw [htincl]
@@ -69,7 +65,7 @@ private theorem time_partial_tame_at
     {R τ T : ℝ} (hR : 0 < R) (hT : 0 < T) (hT1 : T ≤ 1)
     (hTτ : T ≤ τ)
     (Nfun : ℝ → lowerStateRS (I := I) (M := M) g₀ r s a R →
-      TensorHs (I := I) (M := M) g₀ r s (a : ℝ))
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s (a : ℝ))
     (hNmeas : TimeNemyMeas
       (zero_mem_lowerRS (I := I) (M := M) g₀ r s a hR.le) Nfun τ)
     (A B C : ℝ≥0) (D : ℝ) (hD : 0 ≤ D)
@@ -83,22 +79,22 @@ private theorem time_partial_tame_at
       ∀ u u' : lowerStateRS (I := I) (M := M) g₀ r s a R,
       ‖Nfun t u - Nfun t u'‖ ≤
         (A : ℝ) * R *
-            ‖(u : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) - (u' : _)‖ +
+            ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) - (u' : _)‖ +
           (B : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖ +
           (C : ℝ) *
-              (‖(u : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖ +
-                ‖(u' : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+              (‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖ +
+                ‖(u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖) *
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g₀)
         (r := r) (s := s) (a : ℝ) T)
-      (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ r s (a : ℝ)) T),
+      (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s (a : ℝ)) T),
       let field := maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-        (0 : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) gforce
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) gforce
       u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) gforce ∧
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) gforce ∧
         (∀ᵐ t ∂(timeMeasure T),
           field t ∈ lowerStateRS (I := I) (M := M) g₀ r s a R) ∧
         gforce =ᵐ[timeMeasure T]
@@ -109,9 +105,9 @@ private theorem time_partial_tame_at
           timeScaleLaplacian (I := I) (M := M) (a : ℝ) field + gforce ∧
         ‖gforce‖ ≤ R / 4 := by
   classical
-  let X := TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)
-  let Y := TensorHs (I := I) (M := M) g₀ r s (a : ℝ)
-  let J := tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+  let X := Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)
+  let Y := Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s (a : ℝ)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
     (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)
   let L := maximalRegularitySolutionFieldL (I := I) (M := M) (g := g₀) (r := r) (s := s)
     (a : ℝ) hT.le
@@ -161,7 +157,7 @@ theorem time_partial_tame
     (g₀ : SmoothRiemannianMetric I M) (r s a : ℕ)
     {R τ : ℝ} (hR : 0 < R) (hτ : 0 < τ)
     (Nfun : ℝ → lowerStateRS (I := I) (M := M) g₀ r s a R →
-      TensorHs (I := I) (M := M) g₀ r s (a : ℝ))
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s (a : ℝ))
     (hNmeas : TimeNemyMeas
       (zero_mem_lowerRS (I := I) (M := M) g₀ r s a hR.le) Nfun τ)
     (A B C : ℝ≥0) (D : ℝ) (hD : 0 ≤ D)
@@ -173,14 +169,14 @@ theorem time_partial_tame
       ∀ u u' : lowerStateRS (I := I) (M := M) g₀ r s a R,
       ‖Nfun t u - Nfun t u'‖ ≤
         (A : ℝ) * R *
-            ‖(u : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) - (u' : _)‖ +
+            ‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) - (u' : _)‖ +
           (B : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖ +
           (C : ℝ) *
-              (‖(u : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖ +
-                ‖(u' : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+              (‖(u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖ +
+                ‖(u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2))‖) *
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((u : _) - (u' : _))‖) :
     ∃ T₀ : ℝ,
       T₀ = min τ (min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
@@ -188,11 +184,11 @@ theorem time_partial_tame
       0 < T₀ ∧ ∀ {T : ℝ} (hT : 0 < T) (_hTT₀ : T ≤ T₀),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g₀)
           (r := r) (s := s) (a : ℝ) T)
-        (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ r s (a : ℝ)) T),
+        (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s (a : ℝ)) T),
         let field := maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) gforce
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) gforce
         u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) gforce ∧
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s ((a : ℝ) + 2)) gforce ∧
           (∀ᵐ t ∂(timeMeasure T),
             field t ∈ lowerStateRS (I := I) (M := M) g₀ r s a R) ∧
           gforce =ᵐ[timeMeasure T]

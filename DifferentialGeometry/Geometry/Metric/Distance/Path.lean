@@ -24,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_riemannianEDistOf_lt_of_lt_add [T2Space M] (g : SmoothRiemannianMetric I M)
     {x z : M} {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
     (h : riemannianEDistOf (I := I) g x z < ENNReal.ofReal (r₁ + r₂)) :
@@ -57,7 +57,7 @@ theorem exists_riemannianEDistOf_lt_of_lt_add [T2Space M] (g : SmoothRiemannianM
     rw [hc]
     linarith
   have hcont : ContinuousOn (fun s => riemannianEDistOf (I := I) g x (γ s)) (Icc 0 1) :=
-    (Geometry.Riemannian.continuous_riemannianEDist g x).comp_continuousOn hγ.continuousOn
+    (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g x).comp_continuousOn hγ.continuousOn
   have hmem : ENNReal.ofReal c ∈ Icc (riemannianEDistOf (I := I) g x (γ 0))
       (riemannianEDistOf (I := I) g x (γ 1)) := by
     rw [hγ0, hγ1, riemannianEDistOf_self]
@@ -131,11 +131,11 @@ theorem ray_of_isometry {X : Type u} [PseudoEMetricSpace X] (dX : X → X → �
 
 section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem ray_continuousOn {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM]
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem ray_continuousOn {LM : Type u} [TopologicalSpace LM] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace LM]
     [IsManifold ThreeModel ∞ LM] [T2Space LM] (gL : SmoothRiemannianMetric ThreeModel LM)
     {γ : ℝ → LM} {ρ : ℝ}
     (hγ : ∀ t₁ ∈ Ico (0 : ℝ) ρ, ∀ t₂ ∈ Ico (0 : ℝ) ρ,
@@ -145,7 +145,7 @@ theorem ray_continuousOn {LM : Type u} [TopologicalSpace LM] [ChartedSpace Three
     Manifold.locallyCompact_of_finiteDimensional (M := LM) ThreeModel
   let _ : Bundle.RiemannianBundle (TangentSpace ThreeModel : LM → Type _) :=
     ⟨gL.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeModel : LM → Type _) :=
+  let _ : IsContinuousRiemannianBundle DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel : LM → Type _) :=
     ⟨gL.inner, gL.contMDiff.continuous, fun _ _ _ => rfl⟩
   let _ : PseudoEMetricSpace LM := PseudoEMetricSpace.ofRiemannianMetric ThreeModel LM
   have hiso : Isometry (fun t : Ico (0 : ℝ) ρ => γ t) := by

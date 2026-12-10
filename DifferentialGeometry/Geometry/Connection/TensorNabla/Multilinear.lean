@@ -63,7 +63,7 @@ def multilinear (cov : CovariantDerivative I F V) : (k : ℕ) →
       (fun x => (Bundle.continuousMultilinearMap.curryLeftEquiv
         (𝕜 := ℝ) (F := F) (E := V) k x).toLinearEquiv)
       ((contMDiff_curry_succ k).of_le (by norm_num))
-      (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+      (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
         I M F V (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
         (Bundle.continuousMultilinearMap ℝ k F V) cov (multilinear cov k))
 
@@ -82,7 +82,7 @@ instance multilinear_contMDiff (cov : CovariantDerivative I F V)
           let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
           let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
           let := ih
-          let covH := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+          let covH := DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
             I M F V (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
             (Bundle.continuousMultilinearMap ℝ k F V) cov (multilinear cov k)
           have hH : ContMDiffCovariantDerivative covH ∞ := inferInstance
@@ -124,14 +124,14 @@ theorem multilinear_apply_succ (cov : CovariantDerivative I F V) (k : ℕ)
     (𝕜 := ℝ) (F := F) (E := V) k y (T y)
   obtain ⟨W, hWx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x X
-  have h := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+  have h := DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
     I M F V (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
     (Bundle.continuousMultilinearMap ℝ k F V) cov (multilinear cov k) A
     hT.multilinear_bundle_curry_left W.mdifferentiableAt hY
   rw [hWx] at h
   change (Bundle.continuousMultilinearMap.curryLeftEquiv
     (𝕜 := ℝ) (F := F) (E := V) k x).symm
-      (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+      (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
         I M F V (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
         (Bundle.continuousMultilinearMap ℝ k F V) cov (multilinear cov k) A x X)
       (Fin.cons (Y x) v) = _

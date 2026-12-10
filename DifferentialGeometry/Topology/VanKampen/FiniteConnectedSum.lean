@@ -19,7 +19,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Algebra.Group
@@ -726,4 +726,4 @@ theorem fundamentalGroupEquiv_finiteConnectedSum_comp_factorToResult :
           (appendFactorFreeProductEquiv_symm_comp_inl_castSucc
             previous nonempty factor result step j) g
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

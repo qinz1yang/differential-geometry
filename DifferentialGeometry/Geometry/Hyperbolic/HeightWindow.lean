@@ -83,8 +83,8 @@ theorem exists_contMDiffOn_lift_of_mapsTo_cuspMap {γ : ℝ → H.Carrier} {s : 
   ⟨invFunOn (T.cuspMap i) cuspPos ∘ γ, (contMDiffOn_invFunOn T i).comp hγ hγU,
     fun _ ht => invFunOn_eq (hγU ht)⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem ofReal_abs_height_sub_le_pathELength {c : ℝ → CuspHalfSpace} {a b : ℝ}
     (hab : a ≤ b) (hc : ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c (Icc a b)) :
     letI : RiemannianBundle (fun x : H.Carrier => TangentSpace (𝓡 3) x) :=
@@ -160,8 +160,8 @@ theorem isCompact_image_band (α β : ℝ) :
     exact hK.image_of_continuousOn hPc
   exact hband.image (contMDiff_cuspMap T i).continuous
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem ofReal_height_sub_le_pathELength {γ : ℝ → H.Carrier} {b : ℝ} (hb : 0 ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ (Icc 0 b)) (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
     (hq : a < q.2.val 0) (h0 : γ 0 = T.cuspMap i q)
@@ -236,8 +236,8 @@ theorem ofReal_height_sub_le_pathELength {γ : ℝ → H.Carrier} {b : ℝ} (hb 
   obtain ⟨p, hp, hps⟩ := hcl
   exact hsA.2 (hps ▸ ⟨p, show a < p.2.val 0 by linarith [hp.1], rfl⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem ofReal_height_sub_le_edist (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
     (hq : a < q.2.val 0) {y : H.Carrier}
     (hy : y ∉ T.cuspMap i '' {q' : CuspHalfSpace | a < q'.2.val 0}) :
@@ -250,8 +250,8 @@ theorem ofReal_height_sub_le_edist (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
   exact lt_of_le_of_lt (ofReal_height_sub_le_pathELength T i zero_le_one hγ q ha hq hγ0
     (hγ1 ▸ hy)) hlen
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianBallOf_subset_cuspMap_height_window (q : CuspHalfSpace) {r : ℝ} (hr : 0 < r) (hq : r < q.2.val 0) :
     riemannianBallOf H.metric (T.cuspMap i q) r ⊆
       T.cuspMap i '' {q' : CuspHalfSpace | |q'.2.val 0 - q.2.val 0| < r} := by

@@ -28,13 +28,13 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem isHeatPotSubsolutionOn_timeShift_flowG
-    {Dsub Dsub' : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {Dsub Dsub' : TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (V u : Real -> M -> Real) (tau : Real)
-    (hsub : IsHeatPotSubsolutionOn Dsub (flowG (I := I) S) V u)
+    (hsub : IsHeatPotSubsolutionOn Dsub (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) V u)
     (hcar : ∀ s : Real, s ∈ Dsub'.carrier -> s + tau ∈ Dsub.carrier)
     (hreg : ∀ s : Real, s ∈ Dsub'.regular -> s + tau ∈ Dsub.regular) :
-    IsHeatPotSubsolutionOn Dsub' (flowG (I := I) (S.timeShift tau))
+    IsHeatPotSubsolutionOn Dsub' (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) (S.timeShift tau))
       (fun s x => V (s + tau) x) (fun s x => u (s + tau) x) where
   jointSmooth := by
     have hshift : ContMDiff (𝓘(Real, Real).prod I) (𝓘(Real, Real).prod I)
@@ -67,7 +67,7 @@ theorem isHeatPotSubsolutionOn_timeShift_flowG
         (deriv (fun s : Real => u s x) (t + tau)) t :=
       HasDerivAt.comp_add_const t tau h2
     have hgoal : deriv (fun r : Real => u (r + tau) x) t ≤
-        laplacianAt (I := I) (flowG (I := I) S) (t + tau) (u (t + tau)) x +
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (t + tau) (u (t + tau)) x +
           V (t + tau) x * u (t + tau) x := by
       rw [h3.deriv]
       exact hsub.equation_le (t + tau) (hreg t ht) x

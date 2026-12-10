@@ -24,7 +24,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Morse
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
@@ -42,53 +42,53 @@ theorem exists_antipodal_diffeomorph_of_scalar_pos_involution (o : SmoothOrienta
   obtain ⟨O, -⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) o
   let O2 : ManifoldOrientation (𝓡 2) S 2 :=
     Eq.rec (motive := fun m _ => ManifoldOrientation (𝓡 2) S m) O finrank_euclideanSpace_fin
-  have hsc : SimplyConnectedSpace S := ClosedSurface.simplyConnectedSpace_of_scalar_pos O2 g hscal
+  have hsc : SimplyConnectedSpace S := Surface.simplyConnectedSpace_of_scalar_pos O2 g hscal
   let τD : S ≃ₘ⟮𝓡 2, 𝓡 2⟯ S :=
     { toEquiv := ⟨τ, τ, hτinv, hτinv⟩, contMDiff_toFun := hτ, contMDiff_invFun := hτ }
-  have hτD : Diffeomorph.pullbackMetric g τD = g := by
+  have hτD : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g τD = g := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     exact hτiso x v w
   let _ := euclideanModelMorseModelChartedSpace 2 S
   have hMM : IsManifold 𝓘(ℝ, MM2) ∞ S := isManifold_euclideanModelMorseModel (n := 2) (M := S)
   let Ψ : S ≃ₘ⟮𝓘(ℝ, MM2), 𝓡 2⟯ S := euclideanModelMorseModelDiffeomorph
-  have hscal' : ∀ x, 0 < metricScalarAt (Diffeomorph.pullbackMetricCross g Ψ) x := fun x => by
-    rw [DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross g Ψ x]
+  have hscal' : ∀ x, 0 < metricScalarAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) x := fun x => by
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross g Ψ x]
     exact hscal _
   let τN : S ≃ₘ⟮𝓘(ℝ, MM2), 𝓘(ℝ, MM2)⟯ S := Ψ.trans (τD.trans Ψ.symm)
-  have hτN : Diffeomorph.pullbackMetric (Diffeomorph.pullbackMetricCross g Ψ) τN =
-      Diffeomorph.pullbackMetricCross g Ψ := by
+  have hτN : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) τN =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ := by
     have he : τN.trans Ψ = Ψ.trans τD := Diffeomorph.ext fun x => Ψ.apply_symm_apply _
-    rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, Diffeomorph.pullbackMetricCross_trans,
-      he, ← Diffeomorph.pullbackMetricCross_trans,
-      Diffeomorph.pullbackMetricCross_eq_pullbackMetric g τD, hτD]
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
+      he, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric g τD, hτD]
   obtain ⟨h₁, hsec₁, hinv₁⟩ :=
-    DifferentialGeometry.Geometry.exists_isometryInvariant_roundMetric (Diffeomorph.pullbackMetricCross g Ψ)
+    DifferentialGeometry.Geometry.exists_isometryInvariant_roundMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ)
       hscal'
   have hτN₁ := hinv₁ τN hτN
   obtain ⟨Φ, hΦ⟩ := exists_isometry_round_sphere_of_constant_positive_sectional_curvature
     (I := 𝓘(ℝ, MM2)) (M := S) (n := 2) (by norm_num) (by simp) h₁ 1 one_pos hsec₁
   let _ : Fact (finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-  have hΦm : Diffeomorph.pullbackMetricCross (roundMetric (E := E3) (n := 2)) Φ = h₁ := by
+  have hΦm : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (roundMetric (E := E3) (n := 2)) Φ = h₁ := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner, hΦ x v w, one_mul]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hΦ x v w, one_mul]
   let σ : Metric.sphere (0 : E3) 1 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : E3) 1 :=
     Φ.symm.trans (τN.trans Φ)
-  have hσm : Diffeomorph.pullbackMetric (roundMetric (E := E3) (n := 2)) σ = roundMetric := by
-    rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, ← Diffeomorph.pullbackMetricCross_trans,
-      ← Diffeomorph.pullbackMetricCross_trans, hΦm,
-      Diffeomorph.pullbackMetricCross_eq_pullbackMetric h₁ τN, hτN₁, ← hΦm,
-      Diffeomorph.pullbackMetricCross_trans, Diffeomorph.symm_trans_self,
-      Diffeomorph.pullbackMetricCross_refl]
+  have hσm : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (roundMetric (E := E3) (n := 2)) σ = roundMetric := by
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, hΦm,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric h₁ τN, hτN₁, ← hΦm,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, Diffeomorph.symm_trans_self,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
   have hσl : localPullMetric (roundMetric (E := E3) (n := 2)) σ σ.isLocalDiffeomorph =
       roundMetric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     have hx := congrArg (fun m : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : E3) 1) =>
       m.inner x v w) hσm
-    simp only [Diffeomorph.pullbackMetric_inner] at hx
+    simp only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner] at hx
     rw [localPullMetric_inner]
     exact hx
   obtain ⟨e, he⟩ := exists_linearIsometryEquiv_of_localPullMetric_roundMetric_eq (E := E3) (n := 2)
@@ -125,4 +125,4 @@ theorem exists_antipodal_diffeomorph_of_scalar_pos_involution (o : SmoothOrienta
   rw [hx, Φ.symm_apply_apply]
   rfl
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel

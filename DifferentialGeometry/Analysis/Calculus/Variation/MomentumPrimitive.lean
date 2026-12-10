@@ -11,7 +11,7 @@ open Filter MeasureTheory Set intervalIntegral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Calculus.Variations
+namespace DifferentialGeometry.Analysis.Calculus.Variation
 
 theorem exists_primitive_of_weak_euler
     {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
@@ -169,4 +169,4 @@ theorem exists_primitive_of_weak_euler
   exact hscalar
 
 
-end DifferentialGeometry.Analysis.Calculus.Variations
+end DifferentialGeometry.Analysis.Calculus.Variation

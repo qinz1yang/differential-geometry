@@ -14,34 +14,32 @@ namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
 
 variable {ι : Type*} [Fintype ι]
 
 def timeCoordinate
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ) :
-    ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 σ) →L[ℝ]
-      PiLp 2 (fun _ : Option ι => TensorHs g 0 0 σ) :=
-  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Option ι => TensorHs g 0 0 σ)).symm.toContinuousLinearMap.comp
+    ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ) →L[ℝ]
+      PiLp 2 (fun _ : Option ι => Tensor.SobolevScale.TensorHs g 0 0 σ) :=
+  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Option ι => Tensor.SobolevScale.TensorHs g 0 0 σ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun j => match j with
       | none => ((ContinuousLinearMap.id ℝ ℝ).smulRight
-          (ccTensorToHs g 0 σ (scalarCc g 1))).comp (ContinuousLinearMap.fst ℝ ℝ _)
-      | some i => (PiLp.proj 2 (fun _ : ι => TensorHs g 0 0 σ) i).comp
+          (TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (scalarCc g 1))).comp (ContinuousLinearMap.fst ℝ ℝ _)
+      | some i => (PiLp.proj 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ) i).comp
         (ContinuousLinearMap.snd ℝ ℝ _))
 
 private theorem timeCoordinate_eval
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ) (hσ : 1 ≤ σ)
-    (p : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 σ)) (x : AddCircle (1 : ℝ)) :
+    (p : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ)) (x : AddCircle (1 : ℝ)) :
     scalarH1PiToContinuous g
-      (ContinuousLinearMap.piLpMap 2 (fun _ : Option ι => tensorHsInclusion (g := g) (r := 0) (s := 0) hσ)
+      (ContinuousLinearMap.piLpMap 2 (fun _ : Option ι => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) hσ)
         (timeCoordinate g σ p)) x = fun j => match j with
           | none => p.1
-          | some i => scalarH1ToContinuous g (tensorHsInclusion hσ (p.2 i)) x := by
+          | some i => scalarH1ToContinuous g (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion hσ (p.2 i)) x := by
   funext j
   cases j with
   | none =>
-    change scalarH1ToContinuous g (tensorHsInclusion hσ (p.1 • ccTensorToHs g 0 σ (scalarCc g 1))) x = _
+    change scalarH1ToContinuous g (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion hσ (p.1 • TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (scalarCc g 1))) x = _
     rw [map_smul, tensorHsInclusion_ccTensorToHs, map_smul, scalarH1ToContinuous_one]
     simp only [ContinuousMap.smul_apply, ContinuousMap.one_apply, smul_eq_mul, mul_one]
   | some i => rfl
@@ -50,15 +48,15 @@ private theorem exists_scalar_time_composition_on_ball
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (F : (Option ι → ℝ) → ℝ) {U : Set (Option ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
+    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
     (hu0 : Set.range (fun x : AddCircle (1 : ℝ) => fun j => match j with
       | none => t0
       | some i => scalarH1ToContinuous g
-        (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1) (u0 i)) x) ⊆ U) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1) (u0 i)) x) ⊆ U) :
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     ∃ δ : ℝ, 0 < δ ∧ ∃ C : ℝ≥0,
-      ∃ N : Metric.ball (t0, u0) δ → TensorHs g 0 0 ((k : ℝ) + 1),
+      ∃ N : Metric.ball (t0, u0) δ → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1),
         LipschitzWith C N ∧
         (∀ p ∈ Metric.ball (t0, u0) δ,
           Set.range (fun x : AddCircle (1 : ℝ) => fun j => match j with
@@ -103,20 +101,20 @@ theorem exists_scalarHs_time_composition_on_closedBall
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (F : (Option ι → ℝ) → ℝ) {U : Set (Option ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
+    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
     (hu0 : Set.range (fun x : AddCircle (1 : ℝ) => fun j => match j with
       | none => t0
       | some i => scalarH1ToContinuous g
-        (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1) (u0 i)) x) ⊆ U) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1) (u0 i)) x) ⊆ U) :
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     ∃ R : ℝ, 0 < R ∧ ∃ C : ℝ≥0,
-      ∃ N : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R →
-        TensorHs g 0 0 ((k : ℝ) + 1),
+      ∃ N : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1),
       LipschitzWith C (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R => N p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R => N p.1 p.2) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) R,
-        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R,
+        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R,
         Set.range (fun x : AddCircle (1 : ℝ) => fun j => match j with
           | none => t0 + t
           | some i => scalarH1ToContinuous g (J (u0 i + u i)) x) ⊆ U) ∧
@@ -128,7 +126,7 @@ theorem exists_scalarHs_time_composition_on_closedBall
   obtain ⟨δ, hδ, C, N, hN, hRange, hNe⟩ := exists_scalar_time_composition_on_ball g k F hF hU t0 u0 hu0
   let R := δ / 2
   have hR : 0 < R := half_pos hδ
-  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R
+  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R
   have hmap (p : ℝ × S) :
       (t0 + (Set.projIcc 0 R hR.le p.1 : ℝ), u0 + p.2.1) ∈ Metric.ball (t0, u0) δ := by
     rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
@@ -174,20 +172,20 @@ theorem exists_vectorHs_time_composition_on_closedBall
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (F : (Option ι → ℝ) → (κ → ℝ)) {U : Set (Option ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
+    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
     (hu0 : Set.range (fun x : AddCircle (1 : ℝ) => fun j => match j with
       | none => t0
       | some i => scalarH1ToContinuous g
-        (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1) (u0 i)) x) ⊆ U) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1) (u0 i)) x) ⊆ U) :
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     ∃ R : ℝ, 0 < R ∧ ∃ C : ℝ≥0,
-      ∃ N : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R →
-        PiLp 2 (fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 1)),
+      ∃ N : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R →
+        PiLp 2 (fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)),
       LipschitzWith C (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R => N p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R => N p.1 p.2) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) R,
-        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R,
+        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R,
         Set.range (fun x : AddCircle (1 : ℝ) => fun j => match j with
           | none => t0 + t
           | some i => scalarH1ToContinuous g (J (u0 i + u i)) x) ⊆ U) ∧
@@ -210,12 +208,12 @@ theorem exists_vectorHs_time_composition_on_closedBall
   let R := (Finset.univ : Finset (Option (κ))).inf' Finset.univ_nonempty r
   have hR : 0 < R := (Finset.lt_inf'_iff Finset.univ_nonempty).2 (fun j _ => hr j)
   have hRle (j : Option (κ)) : R ≤ r j := Finset.inf'_le r (Finset.mem_univ j)
-  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R
-  let incl (j : Option (κ)) : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) (r j) :=
+  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R
+  let incl (j : Option (κ)) : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) (r j) :=
     fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (hRle j)) u.2⟩
   let K : ℝ≥0 := Finset.univ.sup C
   have hCle (j : Option (κ)) : C j ≤ K := Finset.le_sup (Finset.mem_univ j)
-  let f : ℝ × S → κ → TensorHs g 0 0 ((k : ℝ) + 1) := fun p j => Nj (some j) p.1 (incl (some j) p.2)
+  let f : ℝ × S → κ → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1) := fun p j => Nj (some j) p.1 (incl (some j) p.2)
   have hf : LipschitzWith K f := by
     apply LipschitzWith.of_dist_le_mul
     intro p q
@@ -225,9 +223,9 @@ theorem exists_vectorHs_time_composition_on_closedBall
     have h := (hNj (some j)).dist_le_mul (p.1, incl (some j) p.2) (q.1, incl (some j) q.2)
     change dist (f p j) (f q j) ≤ (C (some j) : ℝ) * dist p q at h
     simpa only [Pi.sub_apply, dist_eq_norm] using h.trans (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr (hCle (some j))) dist_nonneg)
-  let N : ℝ → S → PiLp 2 (fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 1)) :=
+  let N : ℝ → S → PiLp 2 (fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)) :=
     fun t u => WithLp.toLp 2 (f (t, u))
-  have hN := (PiLp.lipschitzWith_toLp 2 (fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 1))).comp hf
+  have hN := (PiLp.lipschitzWith_toLp 2 (fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))).comp hf
   refine ⟨R, hR, _, N, hN, ?_, ?_⟩
   · intro t ht u hu
     exact hRange none t ⟨ht.1, ht.2.trans (hRle none)⟩ u
@@ -253,24 +251,24 @@ theorem exists_scalar_vectorHs_time_composition_on_closedBall
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (F : (Option ι → ℝ) → ℝ) (G : (Option ι → ℝ) → (κ → ℝ)) {U : Set (Option ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hG : ContDiffOn ℝ ∞ G U) (hU : IsOpen U)
-    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
+    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
     (hu0 : Set.range (fun x : AddCircle (1 : ℝ) => fun j => match j with
       | none => t0
       | some i => scalarH1ToContinuous g
-        (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1) (u0 i)) x) ⊆ U) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1) (u0 i)) x) ⊆ U) :
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     ∃ R : ℝ, 0 < R ∧ ∃ Cα CB : ℝ≥0,
-      ∃ α : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R →
-        TensorHs g 0 0 ((k : ℝ) + 1),
-      ∃ B : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R →
-        PiLp 2 (fun _ : κ => TensorHs g 0 0 ((k : ℝ) + 1)),
+      ∃ α : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R →
+        Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1),
+      ∃ B : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R →
+        PiLp 2 (fun _ : κ => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)),
       LipschitzWith Cα (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R => α p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R => α p.1 p.2) ∧
       LipschitzWith CB (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R => B p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R => B p.1 p.2) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) R,
-        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R,
+        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R,
         Set.range (fun x : AddCircle (1 : ℝ) => fun j => match j with
           | none => t0 + t
           | some i => scalarH1ToContinuous g (J (u0 i + u i)) x) ⊆ U) ∧
@@ -289,10 +287,10 @@ theorem exists_scalar_vectorHs_time_composition_on_closedBall
     exists_vectorHs_time_composition_on_closedBall g k G hG hU t0 u0 hu0
   let R := min r s
   have hR : 0 < R := lt_min hr hs
-  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) R
-  let inclα : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) r :=
+  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) R
+  let inclα : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) r :=
     fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_left r s)) u.2⟩
-  let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) s :=
+  let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))) s :=
     fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_right r s)) u.2⟩
   refine ⟨R, hR, Cα, CB, fun t u => α t (inclα u), fun t u => B t (inclB u), ?_, ?_, ?_, ?_, ?_⟩
   · exact timeClosedBallRestriction_lipschitz (min_le_left r s) α hα
@@ -307,25 +305,25 @@ theorem exists_scalar_vectorHs_time_composition_on_closedBall
 
 def scalarHsTimeCoordinate
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ) :
-    ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 σ) →L[ℝ]
-      PiLp 2 (fun _ : Option ι => TensorHs g 0 0 σ) :=
+    ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ) →L[ℝ]
+      PiLp 2 (fun _ : Option ι => Tensor.SobolevScale.TensorHs g 0 0 σ) :=
   timeCoordinate g σ
 
 omit [Fintype ι] in
 theorem tensorHsInclusion_scalarHsTimeCoordinate
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {σ : ℝ} (hσ : 1 ≤ σ)
-    (p : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 σ)) :
+    (p : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ)) :
     ContinuousLinearMap.piLpMap 2 (fun _ : Option ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0) hσ)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) hσ)
         (scalarHsTimeCoordinate g σ p) =
       scalarH1TimeCoordinate g (p.1, ContinuousLinearMap.piLpMap 2
-        (fun _ : ι => tensorHsInclusion (g := g) (r := 0) (s := 0) hσ) p.2) := by
+        (fun _ : ι => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) hσ) p.2) := by
   apply PiLp.ext
   intro j
   cases j with
   | none =>
-    change tensorHsInclusion hσ (p.1 • ccTensorToHs g 0 σ (scalarCc g 1)) = _
+    change Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion hσ (p.1 • TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (scalarCc g 1)) = _
     rw [map_smul, tensorHsInclusion_ccTensorToHs]
     rfl
   | some i => rfl
@@ -334,17 +332,17 @@ omit [Fintype ι] in
 theorem tensorHsInclusion_scalarHsTimeCoordinate_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {σ τ : ℝ} (h : σ ≤ τ)
-    (p : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 τ)) :
+    (p : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 τ)) :
     ContinuousLinearMap.piLpMap 2 (fun _ : Option ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0) h)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) h)
         (scalarHsTimeCoordinate g τ p) =
       scalarHsTimeCoordinate g σ (p.1, ContinuousLinearMap.piLpMap 2
-        (fun _ : ι => tensorHsInclusion (g := g) (r := 0) (s := 0) h) p.2) := by
+        (fun _ : ι => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) h) p.2) := by
   apply PiLp.ext
   intro j
   cases j with
   | none =>
-    change tensorHsInclusion h (p.1 • ccTensorToHs g 0 τ (DifferentialGeometry.Analysis.Sobolev.scalarCc g 1)) = _
+    change Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion h (p.1 • TensorHilbert.CovariantJet.ccTensorToHs g 0 τ (DifferentialGeometry.Analysis.Sobolev.scalarCc g 1)) = _
     rw [map_smul, tensorHsInclusion_ccTensorToHs]
     rfl
   | some i => rfl

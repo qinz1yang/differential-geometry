@@ -51,12 +51,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 
 namespace PlanarCore
 
-variable {B : CompactSurface.{u}} {D : BaseMorseData B} (P : PlanarCore D)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} {D : BaseMorseData B} (P : PlanarCore D)
 
 def ι (j : Fin P.pieceCount) (x : (P.base j).surface.Carrier) : B.Carrier := (P.inclusion j x).val
 
@@ -65,16 +65,16 @@ theorem level_le_ι (j : Fin P.pieceCount) (x : (P.base j).surface.Carrier) :
   (P.inclusion j x).2
 
 theorem isInteriorPoint_ι (j : Fin P.pieceCount) (x : (P.base j).surface.Carrier) :
-    (SurfaceModel.model B.kind).IsInteriorPoint (P.ι j x) :=
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint (P.ι j x) :=
   D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le (P.level_le_ι j x))
 
 theorem injective_ι (j : Fin P.pieceCount) : Injective (P.ι j) :=
   Subtype.val_injective.comp (P.isSmoothEmbedding j).isEmbedding.injective
 
 theorem isSmoothEmbedding_ι (j : Fin P.pieceCount) :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model (P.base j).surface.kind)
-      (SurfaceModel.model B.kind) ∞ (P.ι j) :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (P.isSmoothEmbedding j)
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (P.ι j) :=
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (P.isSmoothEmbedding j)
 
 theorem iUnion_range_ι : ⋃ j, range (P.ι j) = {x | D.level 0 ≤ D.f x} := by
   ext x
@@ -99,7 +99,7 @@ theorem bottomPoint_level (j : Fin P.pieceCount) (l : Fin (P.kind j)) (h : P.IsB
   (P.bottom_collar j l h).choose_spec.choose
 
 def bottomBicollar (j : Fin P.pieceCount) (l : Fin (P.kind j)) (h : P.IsBottom j l) :
-    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
       B.Carrier ∞ :=
   Classical.choose (D.exists_levelBicollar 0 (P.bottomPoint_level j l h))
 
@@ -168,7 +168,7 @@ theorem range_bottom {j : Fin P.pieceCount} {l : Fin (P.kind j)} (h : P.IsBottom
 
 theorem isBoundaryPoint_of_level {j : Fin P.pieceCount} {x : (P.base j).surface.Carrier}
     (hx : D.f (P.ι j x) = D.level 0) :
-    (SurfaceModel.model (P.base j).surface.kind).IsBoundaryPoint x := by
+    (Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).IsBoundaryPoint x := by
   rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint]
   intro hint
   have hemb := P.isSmoothEmbedding j
@@ -176,7 +176,7 @@ theorem isBoundaryPoint_of_level {j : Fin P.pieceCount} {x : (P.base j).surface.
     (P.inclusion j) x (hemb.isImmersion.isImmersionAt x) (by simp)
   have hloc := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hemb.contMDiff hint hb
   have hi := (hloc.isInteriorPoint_iff (by simp)).mp hint
-  exact ((SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint _).mp hi
+  exact ((Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint _).mp hi
     ((D.core_isBoundaryPoint_iff _).mpr hx)
 
 theorem exists_bottom_of_level {y : B.Carrier} (hy : D.f y = D.level 0) :
@@ -187,7 +187,7 @@ theorem exists_bottom_of_level {y : B.Carrier} (hy : D.f y = D.level 0) :
     exact hy.ge
   obtain ⟨j, x, rfl⟩ := mem_iUnion.mp hy'
   have hb := P.isBoundaryPoint_of_level hy
-  have hb' : x ∈ (SurfaceModel.model (P.base j).surface.kind).boundary
+  have hb' : x ∈ (Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).boundary
       (P.base j).surface.Carrier := hb
   rw [(P.base j).boundary_exhausted] at hb'
   obtain ⟨l, t, ht⟩ := mem_iUnion.mp hb'
@@ -228,40 +228,40 @@ theorem bottom_unique {j j' : Fin P.pieceCount} {l : Fin (P.kind j)} {l' : Fin (
 
 section Lift
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {D : BaseMorseData F.base} (P : PlanarCore D)
 
 theorem mem_source_of_abs_le_half {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-    (SurfaceModel.model F.base.kind) (Circle × ℝ) F.base.Carrier ∞}
+    (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ) F.base.Carrier ∞}
     (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (θ : Circle) (s : ℝ) (hs : |s| ≤ 1 / 2) :
     (θ, s) ∈ c.source := by
   rw [hc]
   constructor <;> linarith [abs_le.mp hs]
 
 def cutLift (c : Fin P.cutCount) : LiftedBicollar F (P.cut c) :=
-  (CircleFibration.exists_liftFlow F (P.cut c) (R := 1 / 2) (by norm_num)
+  (Seifert.exists_liftFlow F (P.cut c) (R := 1 / 2) (by norm_num)
     (mem_source_of_abs_le_half F (P.cut_source c))).choose
 
 theorem cutLift_width (c : Fin P.cutCount) : (cutLift F P c).width = 1 / 16 :=
-  (CircleFibration.exists_liftFlow F (P.cut c) (R := 1 / 2) (by norm_num)
+  (Seifert.exists_liftFlow F (P.cut c) (R := 1 / 2) (by norm_num)
     (mem_source_of_abs_le_half F (P.cut_source c))).choose_spec.1.trans (by norm_num)
 
 def bottomLift (j : Fin P.pieceCount) (l : Fin (P.kind j)) (h : P.IsBottom j l) :
     LiftedBicollar F (P.bottomBicollar j l h) :=
-  (CircleFibration.exists_liftFlow F (P.bottomBicollar j l h) (R := 1 / 2) (by norm_num)
+  (Seifert.exists_liftFlow F (P.bottomBicollar j l h) (R := 1 / 2) (by norm_num)
     (mem_source_of_abs_le_half F (P.bottomBicollar_spec j l h).1)).choose
 
 theorem bottomLift_width (j : Fin P.pieceCount) (l : Fin (P.kind j)) (h : P.IsBottom j l) :
     (bottomLift F P j l h).width = 1 / 16 :=
-  (CircleFibration.exists_liftFlow F (P.bottomBicollar j l h) (R := 1 / 2) (by norm_num)
+  (Seifert.exists_liftFlow F (P.bottomBicollar j l h) (R := 1 / 2) (by norm_num)
     (mem_source_of_abs_le_half F (P.bottomBicollar_spec j l h).1)).choose_spec.1.trans
       (by norm_num)
 
 theorem exists_planarPieceMap (j : Fin P.pieceCount) :
     ∃ Φ : (P.base j).surface.Carrier × Circle → U,
-      ContMDiff ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1)) C.model ∞
+      ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1)) C.model ∞
         (fun q => (Φ q).val) ∧ Injective Φ ∧
-      (∀ q, Bijective (mfderiv ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+      (∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
         C.model (fun q => (Φ q).val) q)) ∧
       (∀ q, F.projection (Φ q) = P.ι j q.1) ∧ range Φ = F.projection ⁻¹' range (P.ι j) ∧
       ∃ δ > 0, (∀ (l : Fin (P.kind j)) (c : Fin P.cutCount) (b : Bool), P.cutSide c b = ⟨j, l⟩ →
@@ -273,7 +273,7 @@ theorem exists_planarPieceMap (j : Fin P.pieceCount) :
             (bottomLift F P j l h).flow s (Φ ((P.base j).collar l (t, halfZero), v)) := by
   classical
   have hdata : ∀ l : Fin (P.kind j), ∃ (cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-      (SurfaceModel.model F.base.kind) (Circle × ℝ) F.base.Carrier ∞)
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ) F.base.Carrier ∞)
       (_ : cB.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
       (L : LiftedBicollar F cB),
       (∀ t s (hs : 0 ≤ s), s < 1 →
@@ -315,15 +315,15 @@ end PlanarCore
 
 section SideTorus
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
 
 theorem range_sideTorus_eq {k : ℕ} (Q : PlanarBase.{u} k) {ι : Q.surface.Carrier → F.base.Carrier}
     (hι : Injective ι) {Φ : Q.surface.Carrier × Circle → U}
     (hπ : ∀ q, F.projection (Φ q) = ι q.1) (hrange : range Φ = F.projection ⁻¹' range ι)
-    (l : Fin k) {cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+    (l : Fin k) {cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (Circle × ℝ) F.base.Carrier ∞} {σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle}
     (hcol : ∀ t, ι (Q.collar l (t, halfZero)) = cB (σ t, 0)) :
-    range (Wiring.sideTorus Q l Φ) = F.projection ⁻¹' range (fun θ => cB (θ, 0)) := by
+    range (Seifert.sideTorus Q l Φ) = F.projection ⁻¹' range (fun θ => cB (θ, 0)) := by
   ext x
   constructor
   · rintro ⟨t, rfl⟩
@@ -348,7 +348,7 @@ end SideTorus
 
 theorem sideTorus_shrink {X : Type*} {k : ℕ} (Q : PlanarBase.{u} k) {δ : ℝ}
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (l : Fin k) (Φ : Q.surface.Carrier × Circle → X) :
-    Wiring.sideTorus (Q.shrink hδ hδ1) l Φ = Wiring.sideTorus Q l Φ := by
+    Seifert.sideTorus (Q.shrink hδ hδ1) l Φ = Seifert.sideTorus Q l Φ := by
   funext t
   change Φ (Q.collar l (t.1, halfSpaceScale hδ halfZero), t.2) = Φ (Q.collar l (t.1, halfZero), t.2)
   rw [halfSpaceScale_halfZero]
@@ -360,4 +360,4 @@ theorem shrink_collar_halfPoint {k : ℕ} (Q : PlanarBase.{u} k) {δ : ℝ} (hδ
   change Q.collar l (t, halfSpaceScale hδ (halfSpacePoint s hs)) = _
   rw [halfSpaceScale_halfPoint]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

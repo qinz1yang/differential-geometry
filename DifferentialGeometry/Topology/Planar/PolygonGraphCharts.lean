@@ -1724,7 +1724,7 @@ section
 
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Planar
 
 private theorem exists_contDiff_glued_near_compact
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1741,7 +1741,7 @@ private theorem exists_contDiff_glued_near_compact
   exact DifferentialGeometry.Analysis.exists_contDiff_eqOn_of_compact_subset_open_cover
     hK hU₀ hU₁ hV hdisj hcover hf₀ hf₁ hf₂ h₀ h₁
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Planar
 
 end
 
@@ -3193,7 +3193,7 @@ theorem PrePolygon.exists_regular_interpolation_near_one_edge_free_triangle
   simp only [hc1, hc2, hcoord0, hcoord1, hcoord2] at hright
   rw [htriangle] at hcover hKJ hcentral
   obtain ⟨F, W, hF, hW, hJW, he₀, he₁, he₂⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_glued_near_compact hJ hU₀ hU₁ hV
+    DifferentialGeometry.Topology.Planar.exists_contDiff_glued_near_compact hJ hU₀ hU₁ hV
       hdisjU hJcover
       _ _ _ (hleft.1.prodMk hleft.2.1) (hright.1.prodMk hright.2.1)
       ((hβ 2).neg.prodMk hleft.2.2.1)
@@ -4481,7 +4481,7 @@ theorem exists_regular_two_edge_affine_triangle_profiles
   have hrightF := hright.1
   simp only [hc1, hc2, hcoord2] at hrightF
   obtain ⟨F, Z, hF, hZ, hJZ, he₀, he₁, heV⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_glued_near_compact hJ hU₀ hU₁ hV
+    DifferentialGeometry.Topology.Planar.exists_contDiff_glued_near_compact hJ hU₀ hU₁ hV
       hdisj hJcover _ _ _ hleft.1 hrightF hleft.2.1
       (heq₀ ε hεbound) (heq₁ ε hεbound)
   let W := Z ∩ (U₀ ∪ U₁ ∪ V)

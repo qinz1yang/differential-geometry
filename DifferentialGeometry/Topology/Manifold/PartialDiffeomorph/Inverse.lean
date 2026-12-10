@@ -22,7 +22,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {N : Type v} [TopologicalSpace N] [ChartedSpace H' N]
 variable {n : WithTop ℕ∞}
 
-namespace PartialDiffeomorph
+namespace Topology.Manifold.PartialDiffeomorph
 
 theorem invFunOn_eqOn_symm
     [Nonempty M] (Ψ : PartialDiffeomorph I J M N n)
@@ -60,7 +60,7 @@ theorem invFunOn_eqOn_of_eqOn
     _ = Φ.symm (Φ x) := (Φ.left_inv' (hU hx)).symm
     _ = Φ.symm (F x) := congrArg Φ.symm (hEq hx)
 
-end PartialDiffeomorph
+end Topology.Manifold.PartialDiffeomorph
 
 theorem invFunOn_comp_equiv {X Y : Type u} [Nonempty X] (e : X ≃ Y) (U : Set X) (f : X → Y)
     (hinj : InjOn f U) {p : X} (hp : p ∈ (fun q => e.symm (f q)) '' U) :

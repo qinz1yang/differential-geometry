@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (
   tensorInnerPointwise tensorPointwiseNorm)
 
 noncomputable section
@@ -13,12 +13,11 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open Bundle ContinuousLinearMap DifferentialGeometry.Tensor0SBundle
+open Bundle ContinuousLinearMap DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem not_scaled_inv_sq_lt_of_antitone (q : CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
+theorem not_scaled_inv_sq_lt_of_antitone (q : Surgery.Topology.CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
     {c Tn R T' : ℝ} (hc : 0 < c) (hTn : 0 ≤ Tn) (hT' : c * Tn ≤ T')
     (hQρ : R ≤ ((q.rescale c hc).neckRadius Tn ^ 2)⁻¹) :
     ¬ c * (q.neckRadius T' ^ 2)⁻¹ < R := by
@@ -34,25 +34,25 @@ theorem not_scaled_inv_sq_lt_of_antitone (q : CutoffParameters) (hρa : Antitone
     exact mul_le_mul_of_nonneg_left hinv hc.le
   linarith
 
-theorem not_scaled_inv_sq_lt_at_horizon (q : CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
-    (Ho : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c) (Tno : Icc (0 : ℝ) Ho.toHistory.horizon)
+theorem not_scaled_inv_sq_lt_at_horizon (q : Surgery.Topology.CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
+    (Ho : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c) (Tno : Icc (0 : ℝ) Ho.toHistory.horizon)
     {R : ℝ} (hQρ : R ≤ ((q.rescale c hc).neckRadius (Ho.rescaleTime hc Tno) ^ 2)⁻¹) :
     ¬ c * (q.neckRadius Ho.horizon ^ 2)⁻¹ < R := by
   refine not_scaled_inv_sq_lt_of_antitone q hρa hc (div_nonneg Tno.2.1 hc.le) ?_ hQρ
   rw [mul_div_cancel₀ _ hc.ne']
   exact Tno.2.2
 
-theorem not_forall_scaled_inv_sq_lt_of_antitone {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
+theorem not_forall_scaled_inv_sq_lt_of_antitone {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : Surgery.Topology.CutoffParameters)
     (hρa : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) (r : ℕ → ℝ) (hr : ∀ k, 0 < r k)
     (Tno : ∀ k, Icc (0 : ℝ) (F.tower.history (ind k)).toHistory.horizon) (R : ℕ → ℝ)
     (hQρ : ∀ k, R k ≤ ((q.rescale (r k ^ 2) (pow_pos (hr k) 2)).neckRadius
       ((F.tower.history (ind k)).rescaleTime (pow_pos (hr k) 2) (Tno k)) ^ 2)⁻¹) :
-    let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+    let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
     let c : ℕ → ℝ := fun k => r k ^ 2
     let Qs : ℕ → ℝ := fun n => (q.neckRadius (Ho n).horizon ^ 2)⁻¹
     ∀ n, ¬ c n * Qs n < R n :=
   fun n => not_scaled_inv_sq_lt_at_horizon q hρa (F.tower.history (ind n)) (pow_pos (hr n) 2) (Tno n)
     (hQρ n)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

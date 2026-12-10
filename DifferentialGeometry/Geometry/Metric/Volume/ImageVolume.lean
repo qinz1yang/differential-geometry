@@ -13,8 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function TopologicalSpace Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -46,7 +45,7 @@ theorem volume_image_lower_of_metric_lower (gM : SmoothRiemannianMetric I M)
       riemannianVolumeMeasure J N gN (f '' S) := by
   classical
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hinjU : Injective (fun x : U => f x) := by
     intro x y hxy
     exact Subtype.ext (hinj x.2 y.2 hxy)
@@ -86,7 +85,7 @@ theorem volume_image_lower_of_metric_lower (gM : SmoothRiemannianMetric I M)
     rw [hcomp_mf]
     simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
     exact hcomp x.val hx v
-  have hle := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on
+  have hle := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_le_on
     gp gU hS'meas (by norm_num : (0 : ℝ) < 8 / 7) hcomp'
   rw [hS2] at hle
   have hc : ENNReal.ofReal (2 / 3) *

@@ -15,13 +15,13 @@ namespace DifferentialGeometry.Analysis.Heat
 
 open scoped BigOperators
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 
 variable {Idx : Type*} [Fintype Idx]
 variable {M : Type*}
 
 theorem hasDerivWithinAt_of_laplacian_eq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u lap inner next reaction : Real -> M -> Real} {t : Real} (x : M)
     (hdt : HasDerivWithinAt (fun s : Real => u s x)
       (2 * inner t x + reaction t x) D.carrier t)
@@ -33,7 +33,7 @@ theorem hasDerivWithinAt_of_laplacian_eq
   ring
 
 theorem hasDerivWithinAt_compNormSqMulti_of_components {r : Nat}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u du lu : Real -> M -> (Fin r -> Idx) -> Real}
     {normLap nextNormSq : Real -> M -> Real} {t : Real} (x : M)
     (hdt : forall m : Fin r -> Idx,

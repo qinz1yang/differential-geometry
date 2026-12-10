@@ -11,8 +11,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse
+   DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -20,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem fixedHamiltonIvey_prefix
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hvs : (v : ℝ) ≤ s.time) :
     ∀ x, InFixedHamiltonIveyRegion
@@ -40,7 +39,7 @@ theorem fixedHamiltonIvey_prefix
     (slice_history_mem_fixedHamiltonIveyRegion Hp s v')
 
 theorem sectional_of_scalar_prefix
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {K : ℝ} (hK : 0 ≤ K) :
     ∃ b : ℝ, 0 < b ∧ ∀ (s : RegularSlice F.observation)
       (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon), (v : ℝ) ≤ s.time →

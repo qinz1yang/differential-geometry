@@ -21,8 +21,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, T2Space (TangentBundle I (X i))]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_riemannian_ball_subset_image_of_distortion
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -32,13 +32,13 @@ theorem eventually_riemannian_ball_subset_image_of_distortion
     (hdist : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball p R, ∀ y ∈ ball p R,
       |dist (f i x) (f i y) - dist x y| < ε)
     {r : ℝ} (hr : r < R) : ∀ᶠ i in atTop, ball (q i) r ⊆ f i '' ball p R :=
-  DifferentialGeometry.MetricGeometry.eventually_ball_subset_image_of_distortion f p q hp
+  DifferentialGeometry.Geometry.Metric.Approximation.eventually_ball_subset_image_of_distortion f p q hp
     (hloc.mono fun _ h => h.continuousOn)
     (hloc.mono fun _ h => Topology.IsLocalHomeomorphOn.isOpen_image h isOpen_ball) hdist
     (fun i a b _ hη => exists_arbitrarily_short_riemannian_curve (g i) (hmetric i) a b hη) hr
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_riemannian_ball_subset_image_of_localDiffeomorph
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))

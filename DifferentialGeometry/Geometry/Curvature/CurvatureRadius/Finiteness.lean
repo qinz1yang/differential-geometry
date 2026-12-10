@@ -10,13 +10,12 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -62,4 +61,4 @@ theorem curvatureRadius_lt_top_of_not_sectionalBoundedBelowAt_zero
     (by rw [hmetric]; exact ENNReal.ofReal_le_ofReal hdR) hfail
   exact hle.trans_lt ENNReal.ofReal_lt_top
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

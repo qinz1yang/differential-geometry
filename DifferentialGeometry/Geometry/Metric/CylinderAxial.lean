@@ -35,7 +35,7 @@ import all Mathlib.Topology.Metrizable.Basic
 
 set_option autoImplicit false
 noncomputable section
-open Set TopologicalSpace Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set TopologicalSpace Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -118,7 +118,7 @@ def cylinderAxialRestrict (a σ : ℝ) (hσ : σ ^ 2 = 1) (U : Opens (M × ℝ))
       contMDiffOn_invFun := by
         intro x _
         exact (cylinderAxialDiffeomorph (I := I) a σ hσ).symm.contMDiff_toFun x }
-  PartialDiffeomorph.toOpensDiffeo Φ (fun _ _ => mem_univ _)
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ (fun _ _ => mem_univ _)
 
 @[simp] theorem cylinderAxialRestrict_apply (a σ : ℝ) (hσ : σ ^ 2 = 1)
     (U : Opens (M × ℝ)) (x : U) :
@@ -133,7 +133,7 @@ theorem cylinderAxialRestrict_mfderiv (a σ : ℝ) (hσ : σ ^ 2 = 1)
     (U : Opens (M × ℝ)) (x : U) (v : TangentSpace (I.prod 𝓘(ℝ)) x) :
     mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ))
       (cylinderAxialRestrict (I := I) a σ hσ U) x v = (v.1, σ * v.2) :=
-  (PartialDiffeomorph.mfderiv_toOpensDiffeo
+  (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
     (cylinderAxialDiffeomorph (I := I) a σ hσ).toPartialDiffeomorph
     (fun _ _ => mem_univ _) x v).trans
       (cylinderAxialDiffeomorph_mfderiv a σ hσ (x : M × ℝ) v)
@@ -142,7 +142,7 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] [T2Space M]
 
 theorem pullback_cylinderMetric_cylinderAxialDiffeomorph
     (g : SmoothRiemannianMetric I M) (a σ : ℝ) (hσ : σ ^ 2 = 1) :
-    Diffeomorph.pullbackMetric (cylinderMetric g) (cylinderAxialDiffeomorph (I := I) a σ hσ) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (cylinderMetric g) (cylinderAxialDiffeomorph (I := I) a σ hσ) =
       cylinderMetric g := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -150,7 +150,7 @@ theorem pullback_cylinderMetric_cylinderAxialDiffeomorph
     calc
       _ = σ ^ 2 * (v.2 * w.2) := by ring
       _ = _ := by rw [hσ, one_mul]
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   calc
     _ = g.inner (cylinderAxialDiffeomorph (I := I) a σ hσ x).1
         (mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ))
@@ -173,20 +173,20 @@ theorem metricDerivNorm_pullback_cylinderAxialDiffeomorph
     (gk gInf : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ))
     (a σ : ℝ) (hσ : σ ^ 2 = 1) (j : ℕ) (x : M × ℝ) :
     metricDerivNorm j
-      (Diffeomorph.pullbackMetric gk (cylinderAxialDiffeomorph (I := I) a σ hσ))
-      (Diffeomorph.pullbackMetric gInf (cylinderAxialDiffeomorph (I := I) a σ hσ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gk (cylinderAxialDiffeomorph (I := I) a σ hσ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gInf (cylinderAxialDiffeomorph (I := I) a σ hσ))
       (cylinderMetric g) x =
     metricDerivNorm j gk gInf (cylinderMetric g) (cylinderAxialDiffeomorph (I := I) a σ hσ x) := by
   simpa only [pullback_cylinderMetric_cylinderAxialDiffeomorph] using
-    metricDerivNorm_pullback gk gInf (cylinderMetric g) (cylinderAxialDiffeomorph (I := I) a σ hσ) j x
+    Convergence.CovariantDerivative.metricDerivNorm_pullback gk gInf (cylinderMetric g) (cylinderAxialDiffeomorph (I := I) a σ hσ) j x
 
 theorem metricDerivENormSupOn_pullback_cylinderAxialDiffeomorph
     (g : SmoothRiemannianMetric I M)
     (gk gInf : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ))
     (a σ : ℝ) (hσ : σ ^ 2 = 1) (K : Set (M × ℝ)) (p : ℕ) :
     metricDerivENormSupOn K p
-      (Diffeomorph.pullbackMetric gk (cylinderAxialDiffeomorph (I := I) a σ hσ))
-      (Diffeomorph.pullbackMetric gInf (cylinderAxialDiffeomorph (I := I) a σ hσ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gk (cylinderAxialDiffeomorph (I := I) a σ hσ))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gInf (cylinderAxialDiffeomorph (I := I) a σ hσ))
       (cylinderMetric g) =
     metricDerivENormSupOn (cylinderAxialDiffeomorph (I := I) a σ hσ '' K) p
       gk gInf (cylinderMetric g) := by
@@ -195,7 +195,7 @@ theorem metricDerivENormSupOn_pullback_cylinderAxialDiffeomorph
 theorem pullback_cylinderMetric_cylinderAxialRestrict
     (g : SmoothRiemannianMetric I M) (a σ : ℝ) (hσ : σ ^ 2 = 1)
     (U : Opens (M × ℝ)) :
-    Diffeomorph.pullbackMetric
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       ((cylinderMetric g).restrictOpen (cylinderAxialImage (I := I) a σ hσ U))
       (cylinderAxialRestrict (I := I) a σ hσ U) = (cylinderMetric g).restrictOpen U := by
   apply SmoothRiemannianMetric.ext_inner
@@ -203,9 +203,9 @@ theorem pullback_cylinderMetric_cylinderAxialRestrict
   have hglobal := congrArg
     (fun k : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ) => k.inner (x : M × ℝ) v w)
     (pullback_cylinderMetric_cylinderAxialDiffeomorph g a σ hσ)
-  have hambient := (Diffeomorph.pullbackMetric_inner (cylinderMetric g)
+  have hambient := (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (cylinderMetric g)
     (cylinderAxialDiffeomorph (I := I) a σ hσ) (x : M × ℝ) v w).symm.trans hglobal
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   change (cylinderMetric g).inner (cylinderAxialDiffeomorph (I := I) a σ hσ (x : M × ℝ))
     (mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) (cylinderAxialRestrict (I := I) a σ hσ U) x v)
     (mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) (cylinderAxialRestrict (I := I) a σ hσ U) x w) =
@@ -214,14 +214,14 @@ theorem pullback_cylinderMetric_cylinderAxialRestrict
       (cylinderAxialRestrict (I := I) a σ hσ U) x v =
       mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ))
         (cylinderAxialDiffeomorph (I := I) a σ hσ) (x : M × ℝ) v :=
-    PartialDiffeomorph.mfderiv_toOpensDiffeo
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       (cylinderAxialDiffeomorph (I := I) a σ hσ).toPartialDiffeomorph
       (fun _ _ => mem_univ _) x v
   have hdw : mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ))
       (cylinderAxialRestrict (I := I) a σ hσ U) x w =
       mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ))
         (cylinderAxialDiffeomorph (I := I) a σ hσ) (x : M × ℝ) w :=
-    PartialDiffeomorph.mfderiv_toOpensDiffeo
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       (cylinderAxialDiffeomorph (I := I) a σ hσ).toPartialDiffeomorph
       (fun _ _ => mem_univ _) x w
   rw [hdv, hdw]
@@ -233,14 +233,14 @@ theorem metricDerivNorm_pullback_cylinderAxialRestrict
     (gk gInf : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (cylinderAxialImage (I := I) a σ hσ U))
     (j : ℕ) (x : U) :
     metricDerivNorm j
-      (Diffeomorph.pullbackMetric gk (cylinderAxialRestrict (I := I) a σ hσ U))
-      (Diffeomorph.pullbackMetric gInf (cylinderAxialRestrict (I := I) a σ hσ U))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gk (cylinderAxialRestrict (I := I) a σ hσ U))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gInf (cylinderAxialRestrict (I := I) a σ hσ U))
       ((cylinderMetric g).restrictOpen U) x =
     metricDerivNorm j gk gInf
       ((cylinderMetric g).restrictOpen (cylinderAxialImage (I := I) a σ hσ U))
       (cylinderAxialRestrict (I := I) a σ hσ U x) := by
   simpa only [pullback_cylinderMetric_cylinderAxialRestrict] using
-    metricDerivNorm_pullback gk gInf
+    Convergence.CovariantDerivative.metricDerivNorm_pullback gk gInf
       ((cylinderMetric g).restrictOpen (cylinderAxialImage (I := I) a σ hσ U))
       (cylinderAxialRestrict (I := I) a σ hσ U) j x
 
@@ -250,8 +250,8 @@ theorem metricDerivENormSupOn_pullback_cylinderAxialRestrict
     (gk gInf : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (cylinderAxialImage (I := I) a σ hσ U))
     (K : Set U) (p : ℕ) :
     metricDerivENormSupOn K p
-      (Diffeomorph.pullbackMetric gk (cylinderAxialRestrict (I := I) a σ hσ U))
-      (Diffeomorph.pullbackMetric gInf (cylinderAxialRestrict (I := I) a σ hσ U))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gk (cylinderAxialRestrict (I := I) a σ hσ U))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gInf (cylinderAxialRestrict (I := I) a σ hσ U))
       ((cylinderMetric g).restrictOpen U) =
     metricDerivENormSupOn (cylinderAxialRestrict (I := I) a σ hσ U '' K) p gk gInf
       ((cylinderMetric g).restrictOpen (cylinderAxialImage (I := I) a σ hσ U)) := by

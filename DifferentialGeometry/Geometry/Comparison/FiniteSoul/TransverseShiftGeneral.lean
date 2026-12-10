@@ -17,10 +17,10 @@ noncomputable section
 open Bundle Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
-open DifferentialGeometry.Analysis (coefficientRm04)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04)
 
 section Euclidean
 
@@ -43,7 +43,7 @@ theorem continuousAt_coefficientRm04_comp {b : E → E →L[ℝ] E →L[ℝ] ℝ
     ContinuousAt (fun h => coefficientRm04 b (x h) (X h) (Y h) (Z h) (W h)) h₀ := by
   have hΓ : ContDiffOn ℝ 1
       (fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) U :=
-    MetricKoszul.raisedKoszulOp_contDiffOn (hb.of_le (by norm_num))
+    Geodesic.Equation.raisedKoszulOp_contDiffOn (hb.of_le (by norm_num))
       (hb.fderiv_of_isOpen hU (by norm_num)) hco
   have hC : ContinuousAt (Geometry.Connection.connectionFormCurvatureCLM
       (fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E))) (x h₀) :=
@@ -54,7 +54,7 @@ theorem continuousAt_coefficientRm04_comp {b : E → E →L[ℝ] E →L[ℝ] ℝ
         (fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) (x h) (X h) (Y h)
           (Z h)) (W h) := by
     filter_upwards [hx.preimage_mem_nhds (hU.mem_nhds hxU)] with h hh
-    exact DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature_of_isOpen hU hb
+    exact DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientRm04_eq_connectionFormCurvature_of_isOpen hU hb
       hsymm hco hh _ _ _ _
   refine ContinuousAt.congr ?_ hev.symm
   have hbc : ContinuousAt b (x h₀) := hb.continuousOn.continuousAt (hU.mem_nhds hxU)
@@ -70,8 +70,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -214,14 +214,14 @@ theorem transverseSpeedSq_le_one_of_parallel
         have hc : ContinuousAt (fun h => (⟨σ h, e m h⟩ : TangentBundle I M)) h₀ :=
           (hPc (f m)).continuousAt
         exact continuousAt_snd.comp (ContinuousAt.comp (continuousAt_extChartAt' hsrc) hc)
-      have hcoef := continuousAt_coefficientRm04_comp (b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q)
+      have hcoef := continuousAt_coefficientRm04_comp (b := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q)
         (isOpen_extChartAt_target q)
         (contDiffOn_chartCoeffFinite g (two_le_coe_add_one hr1) (WithTop.coe_le_coe.mpr le_top) q)
-        (fun y _ u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q y u v) (fun y hy => DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hy)
+        (fun y _ u v => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g q y u v) (fun y hy => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g q hy)
         hPosc ((extChartAt I q).map_source (mem_extChartAt_source q)) (hEc k) hVelc hVelc (hEc i)
       refine hcoef.congr ?_
       filter_upwards [hG] with h hh
-      change coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q (σ h)) _ _ _ _ =
+      change coefficientRm04 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q (σ h)) _ _ _ _ =
         finiteRm04 g (σ h) (e k h) (u h) (u h) (e i h)
       rw [finiteRm04_eq_chart hr1 g hh, extChartAt_tangent_zero_snd_eq_mfderiv (I := I) q hh,
         extChartAt_tangent_zero_snd_eq_mfderiv (I := I) q hh]
@@ -373,4 +373,4 @@ theorem exists_transverse_shift_lipschitz_prefix
 
 end Metric
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

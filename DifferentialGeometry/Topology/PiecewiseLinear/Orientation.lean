@@ -105,21 +105,21 @@ theorem sum_simplexBoundaryCoefficient_comp_eq_zero
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     {n : ℕ} {s u : Finset E} (hs : s ∈ K.faces) (hscard : s.card = n + 2) :
     ∑ t ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 1),
-        simplexBoundaryCoefficient r s t * simplexBoundaryCoefficient r t u = 0 := by
+        Homology.simplexBoundaryCoefficient r s t * Homology.simplexBoundaryCoefficient r t u = 0 := by
   classical
   let c : Finset E → ℤ := fun t => if t = s then 1 else 0
   have hgen := congrFun
-    (SimplicialComplex.orderedBoundary_boundary K.toPreAbstractSimplicialComplex n c) u
+    (Homology.orderedBoundary_boundary K.toPreAbstractSimplicialComplex n c) u
   have hsF : s ∈ SimplicialComplex.facesOfCard
       K.toPreAbstractSimplicialComplex (n + 2) := by
     rw [SimplicialComplex.mem_facesOfCard]
     exact ⟨hs, hscard⟩
   have hleft :
-      SimplicialComplex.orderedBoundary K.toPreAbstractSimplicialComplex n
-        (SimplicialComplex.orderedBoundary K.toPreAbstractSimplicialComplex (n + 1) c) u =
+      Homology.orderedBoundary K.toPreAbstractSimplicialComplex n
+        (Homology.orderedBoundary K.toPreAbstractSimplicialComplex (n + 1) c) u =
       ∑ t ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 1),
-        simplexBoundaryCoefficient r s t * simplexBoundaryCoefficient r t u := by
-    simp [SimplicialComplex.orderedBoundary, c, hsF, mul_comm]
+        Homology.simplexBoundaryCoefficient r s t * Homology.simplexBoundaryCoefficient r t u := by
+    simp [Homology.orderedBoundary, c, hsF, mul_comm]
   rw [hleft] at hgen
   simpa using hgen
 
@@ -144,16 +144,16 @@ noncomputable def orientedBoundary
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (n : ℕ) (c : Finset E → ℤ) (t : Finset E) : ℤ :=
   ∑ s ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 1),
-    c s * simplexBoundaryCoefficient r s t
+    c s * Homology.simplexBoundaryCoefficient r s t
 
 private theorem orientedBoundary_eq_orderedBoundary
     [AddCommGroup E] [Module ℝ E] (r : LinearOrder E)
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (n : ℕ) (c : Finset E → ℤ) :
     orientedBoundary r K n c =
-      SimplicialComplex.orderedBoundary K.toPreAbstractSimplicialComplex n c := by
+      Homology.orderedBoundary K.toPreAbstractSimplicialComplex n c := by
   funext t
-  simp [orientedBoundary, SimplicialComplex.orderedBoundary, mul_comm]
+  simp [orientedBoundary, Homology.orderedBoundary, mul_comm]
 
 theorem orientedBoundary_boundary
     [AddCommGroup E] [Module ℝ E] (r : LinearOrder E)
@@ -161,7 +161,7 @@ theorem orientedBoundary_boundary
     (n : ℕ) (c : Finset E → ℤ) (u : Finset E) :
     orientedBoundary r K n (orientedBoundary r K (n + 1) c) u = 0 := by
   have h := congrFun
-    (SimplicialComplex.orderedBoundary_boundary K.toPreAbstractSimplicialComplex n c) u
+    (Homology.orderedBoundary_boundary K.toPreAbstractSimplicialComplex n c) u
   simpa only [Pi.zero_apply, ← orientedBoundary_eq_orderedBoundary] using h
 
 open Classical in
@@ -408,8 +408,8 @@ theorem CoherentOrientation.incidenceIndex_mapVertexOrder
     {L : Geometry.SimplicialComplex ℝ F} {φ : E → F} {ψ : F → E}
     (o : CoherentOrientation n K) (h : IsGlueIso K L φ ψ)
     {s : Finset F} (hs : s ∈ L.faces) {y : F} (hy : y ∈ s) :
-    incidenceIndex (o.mapVertexOrder h) s y =
-      incidenceIndex o.vertexOrder (s.image ψ) (ψ y) := by
+    Homology.incidenceIndex (o.mapVertexOrder h) s y =
+      Homology.incidenceIndex o.vertexOrder (s.image ψ) (ψ y) := by
   have hvertex (w : F) (hw : w ∈ s) : {w} ∈ L.faces :=
     L.down_closed hs (Finset.singleton_subset_iff.mpr hw) (Finset.singleton_nonempty w)
   have hinj : Set.InjOn ψ (s : Set F) := by
@@ -451,9 +451,9 @@ theorem CoherentOrientation.incidenceSign_mapVertexOrder
     {L : Geometry.SimplicialComplex ℝ F} {φ : E → F} {ψ : F → E}
     (o : CoherentOrientation n K) (h : IsGlueIso K L φ ψ)
     {s : Finset F} (hs : s ∈ L.faces) {y : F} (hy : y ∈ s) :
-    incidenceSign (o.mapVertexOrder h) s y =
-      incidenceSign o.vertexOrder (s.image ψ) (ψ y) := by
-  rw [incidenceSign, incidenceSign, o.incidenceIndex_mapVertexOrder h hs hy]
+    Homology.incidenceSign (o.mapVertexOrder h) s y =
+      Homology.incidenceSign o.vertexOrder (s.image ψ) (ψ y) := by
+  rw [Homology.incidenceSign, Homology.incidenceSign, o.incidenceIndex_mapVertexOrder h hs hy]
 
 open Classical in
 theorem IsGlueIso.injOn_right_face
@@ -548,8 +548,8 @@ theorem CoherentOrientation.simplexBoundaryCoefficient_mapVertexOrder
     (o : CoherentOrientation n K) (h : IsGlueIso K L φ ψ)
     {s t : Finset F} (hs : s ∈ L.faces) (hts : t ⊆ s)
     (hcard : t.card + 1 = s.card) :
-    simplexBoundaryCoefficient (o.mapVertexOrder h) s t =
-      simplexBoundaryCoefficient o.vertexOrder (s.image ψ) (t.image ψ) := by
+    Homology.simplexBoundaryCoefficient (o.mapVertexOrder h) s t =
+      Homology.simplexBoundaryCoefficient o.vertexOrder (s.image ψ) (t.image ψ) := by
   obtain ⟨y, hyt, hys⟩ := Finset.exists_eq_insert_iff.mpr ⟨hts, hcard⟩
   have hysmem : y ∈ s := hys ▸ Finset.mem_insert_self y t
   have herase : s.erase y = t := by
@@ -567,18 +567,18 @@ theorem CoherentOrientation.simplexBoundaryCoefficient_mapVertexOrder
         (image_erase_of_injOn (h.injOn_right_face hs) hysmem).symm
       _ = t.image ψ := by rw [herase]
   calc
-    simplexBoundaryCoefficient (o.mapVertexOrder h) s t =
-        simplexBoundaryCoefficient (o.mapVertexOrder h) s tF := by rw [htF]
+    Homology.simplexBoundaryCoefficient (o.mapVertexOrder h) s t =
+        Homology.simplexBoundaryCoefficient (o.mapVertexOrder h) s tF := by rw [htF]
     _ =
-        incidenceSign (o.mapVertexOrder h) s y :=
-      simplexBoundaryCoefficient_erase (o.mapVertexOrder h) hysmem
-    _ = incidenceSign o.vertexOrder (s.image ψ) (ψ y) :=
+        Homology.incidenceSign (o.mapVertexOrder h) s y :=
+      Homology.simplexBoundaryCoefficient_erase (o.mapVertexOrder h) hysmem
+    _ = Homology.incidenceSign o.vertexOrder (s.image ψ) (ψ y) :=
       o.incidenceSign_mapVertexOrder h hs hysmem
-    _ = simplexBoundaryCoefficient o.vertexOrder (s.image ψ)
+    _ = Homology.simplexBoundaryCoefficient o.vertexOrder (s.image ψ)
         tE :=
-      (simplexBoundaryCoefficient_erase o.vertexOrder
+      (Homology.simplexBoundaryCoefficient_erase o.vertexOrder
         (Finset.mem_image_of_mem ψ hysmem)).symm
-    _ = simplexBoundaryCoefficient o.vertexOrder (s.image ψ) (t.image ψ) := by rw [htE]
+    _ = Homology.simplexBoundaryCoefficient o.vertexOrder (s.image ψ) (t.image ψ) := by rw [htE]
 
 open Classical in
 noncomputable instance finite_boundaryComplex_faces
@@ -593,14 +593,14 @@ theorem orientedBoundary_eq_of_cofaces_eq_singleton
     (r : LinearOrder E) (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     {n : ℕ} (c : Finset E → ℤ) {t q : Finset E}
     (hcofaces : faceCofaces K t (n + 1) = {q}) :
-    orientedBoundary r K n c t = c q * simplexBoundaryCoefficient r q t := by
+    orientedBoundary r K n c t = c q * Homology.simplexBoundaryCoefficient r q t := by
   classical
   rw [orientedBoundary, Finset.sum_eq_single q]
   · intro s hs hsq
     have hscard :=
       ((SimplicialComplex.mem_facesOfCard K.toPreAbstractSimplicialComplex).mp hs).2
-    suffices simplexBoundaryCoefficient r s t = 0 by rw [this, mul_zero]
-    rw [simplexBoundaryCoefficient]
+    suffices Homology.simplexBoundaryCoefficient r s t = 0 by rw [this, mul_zero]
+    rw [Homology.simplexBoundaryCoefficient]
     apply Finset.sum_eq_zero
     intro v hv
     rw [ite_eq_right]
@@ -628,7 +628,7 @@ theorem orientedBoundary_eq_sum_faceCofaces
     (r : LinearOrder E) (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     {n : ℕ} (c : Finset E → ℤ) (t : Finset E) :
     orientedBoundary r K n c t =
-      ∑ s ∈ faceCofaces K t (n + 1), c s * simplexBoundaryCoefficient r s t := by
+      ∑ s ∈ faceCofaces K t (n + 1), c s * Homology.simplexBoundaryCoefficient r s t := by
   classical
   rw [orientedBoundary]
   symm
@@ -637,8 +637,8 @@ theorem orientedBoundary_eq_sum_faceCofaces
     exact (SimplicialComplex.mem_facesOfCard K.toPreAbstractSimplicialComplex).mpr
       ⟨((mem_faceCofaces K).mp hs).1, ((mem_faceCofaces K).mp hs).2.1⟩
   · intro s hs hst
-    suffices simplexBoundaryCoefficient r s t = 0 by rw [this, mul_zero]
-    rw [simplexBoundaryCoefficient]
+    suffices Homology.simplexBoundaryCoefficient r s t = 0 by rw [this, mul_zero]
+    rw [Homology.simplexBoundaryCoefficient]
     apply Finset.sum_eq_zero
     intro v hv
     rw [ite_eq_right]
@@ -653,8 +653,8 @@ theorem orientedBoundary_eq_sum_faceCofaces
 theorem incidenceIndex_eq_of_lt_iff
     (r₁ r₂ : LinearOrder E) (s : Finset E) (v : E)
     (h : ∀ w ∈ s, @LT.lt E r₁.toLT w v ↔ @LT.lt E r₂.toLT w v) :
-    incidenceIndex r₁ s v = incidenceIndex r₂ s v := by
-  unfold incidenceIndex
+    Homology.incidenceIndex r₁ s v = Homology.incidenceIndex r₂ s v := by
+  unfold Homology.incidenceIndex
   apply congrArg Finset.card
   ext w
   simp only [Finset.mem_filter]
@@ -666,7 +666,7 @@ theorem simplexBoundaryCoefficient_eq_of_lt_iff
     (hts : t ⊆ s) (hcard : t.card + 1 = s.card)
     (h : ∀ v ∈ s, ∀ w ∈ s,
       (@LT.lt E r₁.toLT v w ↔ @LT.lt E r₂.toLT v w)) :
-    simplexBoundaryCoefficient r₁ s t = simplexBoundaryCoefficient r₂ s t := by
+    Homology.simplexBoundaryCoefficient r₁ s t = Homology.simplexBoundaryCoefficient r₂ s t := by
   obtain ⟨v, hvt, hsv⟩ := Finset.exists_eq_insert_iff.mpr ⟨hts, hcard⟩
   have hv : v ∈ s := hsv ▸ Finset.mem_insert_self v t
   have erase_eq (d : DecidableEq E) : @Finset.erase E d s v = t := by
@@ -681,17 +681,17 @@ theorem simplexBoundaryCoefficient_eq_of_lt_iff
       exact ⟨fun hwv => hvt (hwv ▸ hwt), Or.inr hwt⟩
   have herase₁ : @Finset.erase E r₁.toDecidableEq s v = t := erase_eq _
   have herase₂ : @Finset.erase E r₂.toDecidableEq s v = t := erase_eq _
-  have hindex : incidenceIndex r₁ s v = incidenceIndex r₂ s v :=
+  have hindex : Homology.incidenceIndex r₁ s v = Homology.incidenceIndex r₂ s v :=
     incidenceIndex_eq_of_lt_iff r₁ r₂ s v (fun w hw => h w hw v hv)
   calc
-    simplexBoundaryCoefficient r₁ s t =
-        simplexBoundaryCoefficient r₁ s (@Finset.erase E r₁.toDecidableEq s v) := by
+    Homology.simplexBoundaryCoefficient r₁ s t =
+        Homology.simplexBoundaryCoefficient r₁ s (@Finset.erase E r₁.toDecidableEq s v) := by
       rw [herase₁]
-    _ = incidenceSign r₁ s v := simplexBoundaryCoefficient_erase r₁ hv
-    _ = incidenceSign r₂ s v := by rw [incidenceSign, incidenceSign, hindex]
-    _ = simplexBoundaryCoefficient r₂ s (@Finset.erase E r₂.toDecidableEq s v) :=
-      (simplexBoundaryCoefficient_erase r₂ hv).symm
-    _ = simplexBoundaryCoefficient r₂ s t := by rw [herase₂]
+    _ = Homology.incidenceSign r₁ s v := Homology.simplexBoundaryCoefficient_erase r₁ hv
+    _ = Homology.incidenceSign r₂ s v := by rw [Homology.incidenceSign, Homology.incidenceSign, hindex]
+    _ = Homology.simplexBoundaryCoefficient r₂ s (@Finset.erase E r₂.toDecidableEq s v) :=
+      (Homology.simplexBoundaryCoefficient_erase r₂ hv).symm
+    _ = Homology.simplexBoundaryCoefficient r₂ s t := by rw [herase₂]
 
 open Classical in
 noncomputable def CoherentOrientation.withVertexOrder
@@ -711,9 +711,9 @@ noncomputable def CoherentOrientation.withVertexOrder
     rw [orientedBoundary_eq_sum_faceCofaces] at hold
     calc
       (∑ s ∈ faceCofaces K t (n + 1),
-          o.sign s * simplexBoundaryCoefficient r s t) =
+          o.sign s * Homology.simplexBoundaryCoefficient r s t) =
           ∑ s ∈ faceCofaces K t (n + 1),
-            o.sign s * simplexBoundaryCoefficient o.vertexOrder s t := by
+            o.sign s * Homology.simplexBoundaryCoefficient o.vertexOrder s t := by
         apply Finset.sum_congr rfl
         intro s hs
         obtain ⟨hsK, hscard, hts⟩ := (mem_faceCofaces K).mp hs
@@ -748,9 +748,9 @@ noncomputable def CoherentOrientation.neg
     rw [orientedBoundary_eq_sum_faceCofaces]
     calc
       (∑ s ∈ faceCofaces K t (n + 1),
-          -o.sign s * simplexBoundaryCoefficient o.vertexOrder s t) =
+          -o.sign s * Homology.simplexBoundaryCoefficient o.vertexOrder s t) =
           -(∑ s ∈ faceCofaces K t (n + 1),
-            o.sign s * simplexBoundaryCoefficient o.vertexOrder s t) := by
+            o.sign s * Homology.simplexBoundaryCoefficient o.vertexOrder s t) := by
         simp_rw [neg_mul]
         rw [Finset.sum_neg_distrib]
       _ = 0 := by
@@ -957,7 +957,7 @@ theorem CoherentOrientation.relativeIncidenceIndex_centroid
     (o : CoherentOrientation n K) {L : Geometry.SimplicialComplex ℝ E}
     (hLK : L.faces ⊆ K.faces) {τ m : Finset E} {d : Finset (Finset E)}
     (h : IsRelFace K L L τ (insert m d)) (hm : m ∉ d) :
-    incidenceIndex (o.relativeVertexOrder L)
+    Homology.incidenceIndex (o.relativeVertexOrder L)
       (τ ∪ (insert m d).image (fun s => s.centroid ℝ id)) (m.centroid ℝ id) =
       (d.filter fun s => m.card < s.card).card := by
   let _ : LinearOrder E := o.relativeVertexOrder L
@@ -1009,7 +1009,7 @@ theorem CoherentOrientation.relativeIncidenceIndex_centroid
       exact Finset.mem_filter.mpr ⟨Finset.mem_union_right _
         (Finset.mem_image_of_mem _ (Finset.mem_insert_of_mem hsd)),
         o.relativeVertexOrder_centroid_lt_centroid L hsK hsL hmK hmL hcard⟩
-  unfold incidenceIndex
+  unfold Homology.incidenceIndex
   dsimp only
   calc
     _ = ((d.filter fun s => m.card < s.card).image
@@ -1029,9 +1029,9 @@ theorem CoherentOrientation.relativeIncidenceIndex_boundary
     (o : CoherentOrientation n K) {L : Geometry.SimplicialComplex ℝ E}
     (hLK : L.faces ⊆ K.faces) {τ : Finset E} {d : Finset (Finset E)} {v : E}
     (h : IsRelFace K L L (insert v τ) d) :
-    incidenceIndex (o.relativeVertexOrder L)
+    Homology.incidenceIndex (o.relativeVertexOrder L)
       (insert v τ ∪ d.image (fun s => s.centroid ℝ id)) v =
-      d.card + incidenceIndex o.vertexOrder (insert v τ) v := by
+      d.card + Homology.incidenceIndex o.vertexOrder (insert v τ) v := by
   let _ : LinearOrder E := o.relativeVertexOrder L
   let _ : DecidableEq E := Classical.decEq E
   have hbaseL : insert v τ ∈ L.faces := by
@@ -1073,7 +1073,7 @@ theorem CoherentOrientation.relativeIncidenceIndex_boundary
           o.relativeVertexOrder_centroid_lt_boundary hLK hsK hsL hvL⟩
   change ((insert v τ ∪ d.image (fun s => s.centroid ℝ id)).filter
       (fun x => @LT.lt E (o.relativeVertexOrder L).toLT x v)).card =
-    d.card + incidenceIndex o.vertexOrder (insert v τ) v
+    d.card + Homology.incidenceIndex o.vertexOrder (insert v τ) v
   have hinj := (injOn_faces_of_mem_openSimplex K
     (centroid_mem_openSimplex_of_mem_faces K)).mono h.flag.coe_subset_faces
   have hdisjoint := (h.disjoint (c := fun s => s.centroid ℝ id) hLK
@@ -1088,8 +1088,8 @@ theorem CoherentOrientation.relativeIncidenceIndex_boundary
     _ = d.card + ((insert v τ).filter
         (fun x => let _ := o.vertexOrder; x < v)).card := by
       rw [Finset.card_image_of_injOn hinj, add_comm]
-    _ = d.card + incidenceIndex o.vertexOrder (insert v τ) v := by
-      unfold incidenceIndex
+    _ = d.card + Homology.incidenceIndex o.vertexOrder (insert v τ) v := by
+      unfold Homology.incidenceIndex
       dsimp only
       apply congrArg (fun k : ℕ => d.card + k)
       apply congrArg Finset.card
@@ -1103,7 +1103,7 @@ theorem CoherentOrientation.simplexBoundaryCoefficient_relative_centroid
     (o : CoherentOrientation n K) {L : Geometry.SimplicialComplex ℝ E}
     (hLK : L.faces ⊆ K.faces) {τ m : Finset E} {d : Finset (Finset E)}
     (h : IsRelFace K L L τ (insert m d)) (hm : m ∉ d) :
-    simplexBoundaryCoefficient (o.relativeVertexOrder L)
+    Homology.simplexBoundaryCoefficient (o.relativeVertexOrder L)
         (τ ∪ (insert m d).image (fun s => s.centroid ℝ id))
         (τ ∪ d.image (fun s => s.centroid ℝ id)) =
       (-1 : ℤ) ^ (d.filter fun s => m.card < s.card).card := by
@@ -1139,19 +1139,19 @@ theorem CoherentOrientation.simplexBoundaryCoefficient_relative_centroid
     rw [hdec]
     exact Finset.erase_insert hcentroidNotMem
   calc
-    simplexBoundaryCoefficient r
+    Homology.simplexBoundaryCoefficient r
         (τ ∪ (insert m d).image (fun s => s.centroid ℝ id))
         (τ ∪ d.image (fun s => s.centroid ℝ id)) =
-      simplexBoundaryCoefficient r
+      Homology.simplexBoundaryCoefficient r
         (τ ∪ (insert m d).image (fun s => s.centroid ℝ id))
         (@Finset.erase E r.toDecidableEq
           (τ ∪ (insert m d).image (fun s => s.centroid ℝ id))
           (m.centroid ℝ id)) := by rw [herase]
-    _ = incidenceSign r
+    _ = Homology.incidenceSign r
         (τ ∪ (insert m d).image (fun s => s.centroid ℝ id))
-        (m.centroid ℝ id) := simplexBoundaryCoefficient_erase r hcentroidMem
+        (m.centroid ℝ id) := Homology.simplexBoundaryCoefficient_erase r hcentroidMem
     _ = (-1 : ℤ) ^ (d.filter fun s => m.card < s.card).card := by
-      rw [incidenceSign, o.relativeIncidenceIndex_centroid hLK h hm]
+      rw [Homology.incidenceSign, o.relativeIncidenceIndex_centroid hLK h hm]
 
 open Classical in
 theorem CoherentOrientation.simplexBoundaryCoefficient_relative_boundary
@@ -1160,10 +1160,10 @@ theorem CoherentOrientation.simplexBoundaryCoefficient_relative_boundary
     (o : CoherentOrientation n K) {L : Geometry.SimplicialComplex ℝ E}
     (hLK : L.faces ⊆ K.faces) {τ : Finset E} {d : Finset (Finset E)} {v : E}
     (h : IsRelFace K L L (insert v τ) d) (hv : v ∉ τ) :
-    simplexBoundaryCoefficient (o.relativeVertexOrder L)
+    Homology.simplexBoundaryCoefficient (o.relativeVertexOrder L)
         (insert v τ ∪ d.image (fun s => s.centroid ℝ id))
         (τ ∪ d.image (fun s => s.centroid ℝ id)) =
-      (-1 : ℤ) ^ d.card * simplexBoundaryCoefficient o.vertexOrder (insert v τ) τ := by
+      (-1 : ℤ) ^ d.card * Homology.simplexBoundaryCoefficient o.vertexOrder (insert v τ) τ := by
   let r := o.relativeVertexOrder L
   let _ : DecidableEq E := Classical.decEq E
   have hdisjoint := h.disjoint (c := fun s => s.centroid ℝ id) hLK
@@ -1187,24 +1187,24 @@ theorem CoherentOrientation.simplexBoundaryCoefficient_relative_boundary
     rw [hdec]
     exact Finset.erase_insert hvNotMem
   calc
-    simplexBoundaryCoefficient r
+    Homology.simplexBoundaryCoefficient r
         (insert v τ ∪ d.image (fun s => s.centroid ℝ id))
         (τ ∪ d.image (fun s => s.centroid ℝ id)) =
-      simplexBoundaryCoefficient r
+      Homology.simplexBoundaryCoefficient r
         (insert v τ ∪ d.image (fun s => s.centroid ℝ id))
         (@Finset.erase E r.toDecidableEq
           (insert v τ ∪ d.image (fun s => s.centroid ℝ id)) v) := by rw [herase]
-    _ = incidenceSign r (insert v τ ∪ d.image (fun s => s.centroid ℝ id)) v :=
-      simplexBoundaryCoefficient_erase r hvMem
-    _ = (-1 : ℤ) ^ (d.card + incidenceIndex o.vertexOrder (insert v τ) v) := by
-      rw [incidenceSign, o.relativeIncidenceIndex_boundary hLK h]
-    _ = (-1 : ℤ) ^ d.card * incidenceSign o.vertexOrder (insert v τ) v := by
+    _ = Homology.incidenceSign r (insert v τ ∪ d.image (fun s => s.centroid ℝ id)) v :=
+      Homology.simplexBoundaryCoefficient_erase r hvMem
+    _ = (-1 : ℤ) ^ (d.card + Homology.incidenceIndex o.vertexOrder (insert v τ) v) := by
+      rw [Homology.incidenceSign, o.relativeIncidenceIndex_boundary hLK h]
+    _ = (-1 : ℤ) ^ d.card * Homology.incidenceSign o.vertexOrder (insert v τ) v := by
       rw [pow_add]
       rfl
-    _ = (-1 : ℤ) ^ d.card * simplexBoundaryCoefficient o.vertexOrder (insert v τ) τ := by
+    _ = (-1 : ℤ) ^ d.card * Homology.simplexBoundaryCoefficient o.vertexOrder (insert v τ) τ := by
       have hdec : o.vertexOrder.toDecidableEq = (inferInstance : DecidableEq E) :=
         Subsingleton.elim _ _
-      have hcoefficient := simplexBoundaryCoefficient_insert o.vertexOrder hv
+      have hcoefficient := Homology.simplexBoundaryCoefficient_insert o.vertexOrder hv
       rw [hdec] at hcoefficient
       exact congrArg (fun z : ℤ => (-1 : ℤ) ^ d.card * z) hcoefficient.symm
 
@@ -1367,17 +1367,17 @@ theorem IsRelFace.existsUnique_card_of_top_face
 noncomputable def relativeFlagBoundaryProduct
     (r : LinearOrder E) (τ : Finset E) (d : Finset (Finset E)) : ℤ :=
   ∏ s ∈ d, ∏ t ∈ (insert τ d).filter (fun t => t.card + 1 = s.card),
-    simplexBoundaryCoefficient r s t
+    Homology.simplexBoundaryCoefficient r s t
 
 noncomputable def relativeLowerBoundaryProduct
     (r : LinearOrder E) (τ : Finset E) (d : Finset (Finset E)) (m : Finset E) : ℤ :=
   ∏ t ∈ insert τ d,
-    if t.card + 1 = m.card then simplexBoundaryCoefficient r m t else 1
+    if t.card + 1 = m.card then Homology.simplexBoundaryCoefficient r m t else 1
 
 noncomputable def relativeUpperBoundaryProduct
     (r : LinearOrder E) (d : Finset (Finset E)) (m : Finset E) : ℤ :=
   ∏ s ∈ d,
-    if m.card + 1 = s.card then simplexBoundaryCoefficient r s m else 1
+    if m.card + 1 = s.card then Homology.simplexBoundaryCoefficient r s m else 1
 
 open Classical in
 theorem relativeFlagBoundaryProduct_insert
@@ -1393,18 +1393,18 @@ theorem relativeFlagBoundaryProduct_insert
   have hmold : m ∉ insert τ d := by simp [hm, hmτ]
   have hnew :
       (∏ t ∈ insert m (insert τ d),
-        if t.card + 1 = m.card then simplexBoundaryCoefficient r m t else 1) =
+        if t.card + 1 = m.card then Homology.simplexBoundaryCoefficient r m t else 1) =
         ∏ t ∈ insert τ d,
-          if t.card + 1 = m.card then simplexBoundaryCoefficient r m t else 1 := by
+          if t.card + 1 = m.card then Homology.simplexBoundaryCoefficient r m t else 1 := by
     rw [Finset.prod_insert hmold]
     simp
   rw [hnew]
   have hinner (s : Finset E) :
       (∏ t ∈ insert m (insert τ d),
-        if t.card + 1 = s.card then simplexBoundaryCoefficient r s t else 1) =
-        (if m.card + 1 = s.card then simplexBoundaryCoefficient r s m else 1) *
+        if t.card + 1 = s.card then Homology.simplexBoundaryCoefficient r s t else 1) =
+        (if m.card + 1 = s.card then Homology.simplexBoundaryCoefficient r s m else 1) *
           ∏ t ∈ insert τ d,
-            if t.card + 1 = s.card then simplexBoundaryCoefficient r s t else 1 := by
+            if t.card + 1 = s.card then Homology.simplexBoundaryCoefficient r s t else 1 := by
     rw [Finset.prod_insert hmold]
   simp_rw [hinner]
   rw [Finset.prod_mul_distrib]
@@ -1415,7 +1415,7 @@ theorem relativeLowerBoundaryProduct_eq_of_unique
     (r : LinearOrder E) (τ : Finset E) (d : Finset (Finset E))
     {m a : Finset E} (ha : a ∈ insert τ d) (hacard : a.card + 1 = m.card)
     (hunique : ∀ t ∈ insert τ d, t.card + 1 = m.card → t = a) :
-    relativeLowerBoundaryProduct r τ d m = simplexBoundaryCoefficient r m a := by
+    relativeLowerBoundaryProduct r τ d m = Homology.simplexBoundaryCoefficient r m a := by
   unfold relativeLowerBoundaryProduct
   rw [Finset.prod_eq_single a]
   · rw [ite_eq_left hacard]
@@ -1430,7 +1430,7 @@ theorem relativeUpperBoundaryProduct_eq_of_unique
     (r : LinearOrder E) (d : Finset (Finset E))
     {m b : Finset E} (hb : b ∈ d) (hbcard : m.card + 1 = b.card)
     (hunique : ∀ s ∈ d, m.card + 1 = s.card → s = b) :
-    relativeUpperBoundaryProduct r d m = simplexBoundaryCoefficient r b m := by
+    relativeUpperBoundaryProduct r d m = Homology.simplexBoundaryCoefficient r b m := by
   unfold relativeUpperBoundaryProduct
   rw [Finset.prod_eq_single b]
   · rw [ite_eq_left hbcard]
@@ -1460,7 +1460,7 @@ theorem IsRelFace.relativeFlagBoundaryProduct_insert_base
     (h : IsRelFace K L L m d) (r : LinearOrder E)
     (hcard : τ.card + 1 = m.card) :
     relativeFlagBoundaryProduct r τ (insert m d) =
-      relativeFlagBoundaryProduct r m d * simplexBoundaryCoefficient r m τ := by
+      relativeFlagBoundaryProduct r m d * Homology.simplexBoundaryCoefficient r m τ := by
   have hm : m ∉ d := h.base_not_mem_flag
   have hpred : (insert τ (insert m d)).filter (fun s => s.card + 1 = m.card) = {τ} := by
     ext s
@@ -1494,9 +1494,9 @@ theorem IsRelFace.relativeFlagBoundaryProduct_insert_base
     · exact fun ht => ⟨Or.inr ht.1, ht.2⟩
   have hprod :
       (∏ s ∈ d, ∏ t ∈ (insert τ (insert m d)).filter
-          (fun t => t.card + 1 = s.card), simplexBoundaryCoefficient r s t) =
+          (fun t => t.card + 1 = s.card), Homology.simplexBoundaryCoefficient r s t) =
         ∏ s ∈ d, ∏ t ∈ (insert m d).filter
-          (fun t => t.card + 1 = s.card), simplexBoundaryCoefficient r s t := by
+          (fun t => t.card + 1 = s.card), Homology.simplexBoundaryCoefficient r s t := by
     apply Finset.prod_congr rfl
     intro s hs
     rw [hfilters s hs]
@@ -1519,7 +1519,7 @@ theorem IsRelFace.relativeTopCoefficient_insert_base
     (h : IsRelFace K L L m d) (r : LinearOrder E) (c : Finset E → ℤ)
     (hcard : τ.card + 1 = m.card) (hmN : m.card ≤ N) :
     relativeTopCoefficient r N c τ (insert m d) =
-      relativeTopCoefficient r N c m d * simplexBoundaryCoefficient r m τ := by
+      relativeTopCoefficient r N c m d * Homology.simplexBoundaryCoefficient r m τ := by
   have hm : m ∉ d := h.base_not_mem_flag
   have hfilter : (insert m d).filter (fun s => s.card = N + 1) =
       d.filter (fun s => s.card = N + 1) := by
@@ -1546,7 +1546,7 @@ theorem relativeTopCoefficient_insert_middle
     (hbunique : ∀ s ∈ d, m.card + 1 = s.card → s = b) :
     relativeTopCoefficient r N c τ (insert m d) =
       relativeTopCoefficient r N c τ d *
-        simplexBoundaryCoefficient r b m * simplexBoundaryCoefficient r m a := by
+        Homology.simplexBoundaryCoefficient r b m * Homology.simplexBoundaryCoefficient r m a := by
   have hfilter : (insert m d).filter (fun s => s.card = N + 1) =
       d.filter (fun s => s.card = N + 1) := by
     ext s
@@ -1572,7 +1572,7 @@ theorem relativeTopCoefficient_insert_top
     (hu : u ∈ insert τ d) (hucard : u.card = N)
     (huunique : ∀ t ∈ insert τ d, t.card = N → t = u) :
     relativeTopCoefficient r N c τ (insert m d) =
-      relativeTopCoefficient r N c τ d * c m * simplexBoundaryCoefficient r m u := by
+      relativeTopCoefficient r N c τ d * c m * Homology.simplexBoundaryCoefficient r m u := by
   have hfilterD : d.filter (fun s => s.card = N + 1) = ∅ := by
     apply Finset.filter_eq_empty_iff.mpr
     intro s hs
@@ -1602,13 +1602,13 @@ theorem relativeTopCoefficient_insert_top
 theorem simplexBoundaryCoefficient_eq_one_or_neg_one
     (r : LinearOrder E) {s t : Finset E} (hts : t ⊆ s)
     (hcard : t.card + 1 = s.card) :
-    simplexBoundaryCoefficient r s t = 1 ∨ simplexBoundaryCoefficient r s t = -1 := by
+    Homology.simplexBoundaryCoefficient r s t = 1 ∨ Homology.simplexBoundaryCoefficient r s t = -1 := by
   obtain ⟨v, hvt, hvs⟩ := Finset.exists_eq_insert_iff.mpr ⟨hts, hcard⟩
   have hv : v ∈ s := hvs ▸ Finset.mem_insert_self v t
   have herase : @Finset.erase E r.toDecidableEq s v = t := by
     rw [← hvs, Finset.erase_insert hvt]
-  rw [← herase, simplexBoundaryCoefficient_erase r hv, incidenceSign]
-  exact neg_one_pow_eq_or ℤ (incidenceIndex r s v)
+  rw [← herase, Homology.simplexBoundaryCoefficient_erase r hv, Homology.incidenceSign]
+  exact neg_one_pow_eq_or ℤ (Homology.incidenceIndex r s v)
 
 open Classical in
 theorem finset_prod_eq_one_or_neg_one
@@ -2241,7 +2241,7 @@ theorem relativeOrientationCofaceTerm
       k ∉ (insert (relativeFaceBase K L hLK f)
         (relativeFaceFlag K L hLK f)).image Finset.card → k = j) :
     relativeOrientationSign o L hLK g *
-        simplexBoundaryCoefficient (o.relativeVertexOrder L) g f =
+        Homology.simplexBoundaryCoefficient (o.relativeVertexOrder L) g f =
       (-1 : ℤ) ^ (N + 1 - j) *
         relativeTopCoefficient o.vertexOrder N o.sign
           (relativeFaceBase K L hLK f)
@@ -2268,17 +2268,17 @@ theorem relativeOrientationCofaceTerm
           N + 1 - j := by
       simpa only [hmj] using hfrel.card_filter_gt_missing hLK hKcard hj hjunique
     have hcoefficient :
-        simplexBoundaryCoefficient (o.relativeVertexOrder L) g f =
+        Homology.simplexBoundaryCoefficient (o.relativeVertexOrder L) g f =
           (-1 : ℤ) ^ ((relativeFaceFlag K L hLK f).filter
             fun s => m.card < s.card).card := by
       calc
-        simplexBoundaryCoefficient (o.relativeVertexOrder L) g f =
-            simplexBoundaryCoefficient (o.relativeVertexOrder L)
+        Homology.simplexBoundaryCoefficient (o.relativeVertexOrder L) g f =
+            Homology.simplexBoundaryCoefficient (o.relativeVertexOrder L)
               (relativeFaceBase K L hLK f ∪
                 (insert m (relativeFaceFlag K L hLK f)).image
                   (fun s => s.centroid ℝ id)) f := by
           rw [hgeq, hbaseEq, hflagEq]
-        _ = simplexBoundaryCoefficient (o.relativeVertexOrder L)
+        _ = Homology.simplexBoundaryCoefficient (o.relativeVertexOrder L)
               (relativeFaceBase K L hLK f ∪
                 (insert m (relativeFaceFlag K L hLK f)).image
                   (fun s => s.centroid ℝ id))
@@ -2315,8 +2315,8 @@ theorem relativeOrientationCofaceTerm
     have htop := hgrel'.relativeTopCoefficient_insert_base hLK o.vertexOrder o.sign
       hmcard hmN
     have hcoefficient :
-        simplexBoundaryCoefficient (o.relativeVertexOrder L) g f =
-          (-1 : ℤ) ^ d.card * simplexBoundaryCoefficient o.vertexOrder m τ := by
+        Homology.simplexBoundaryCoefficient (o.relativeVertexOrder L) g f =
+          (-1 : ℤ) ^ d.card * Homology.simplexBoundaryCoefficient o.vertexOrder m τ := by
       rw [hgeq, hfeq, hbaseEq, hflagEq]
       exact o.simplexBoundaryCoefficient_relative_boundary hLK hgrel' hv
     unfold relativeOrientationSign
@@ -2330,7 +2330,7 @@ theorem relativeOrientationCofaceTerm
           (relativeTopCoefficient o.vertexOrder N o.sign
               (insert v (relativeFaceBase K L hLK f))
               (relativeFaceFlag K L hLK f) *
-            simplexBoundaryCoefficient o.vertexOrder
+            Homology.simplexBoundaryCoefficient o.vertexOrder
               (insert v (relativeFaceBase K L hLK f))
               (relativeFaceBase K L hLK f)) := by ring
       _ = _ := by
@@ -2509,8 +2509,8 @@ theorem relativeTopCoefficient_coface_pair_cancel
     rw [hmTop, hpTop]
     calc
       _ = relativeTopCoefficient o.vertexOrder (n + 1) o.sign τ d *
-          (o.sign m * simplexBoundaryCoefficient o.vertexOrder m u +
-            o.sign p * simplexBoundaryCoefficient o.vertexOrder p u) := by ring
+          (o.sign m * Homology.simplexBoundaryCoefficient o.vertexOrder m u +
+            o.sign p * Homology.simplexBoundaryCoefficient o.vertexOrder p u) := by ring
       _ = 0 := by rw [horiginal, mul_zero]
   · have hjLe : j ≤ n + 1 := by
       have := (Finset.mem_Icc.mp hj.1).2
@@ -2616,15 +2616,15 @@ theorem relativeTopCoefficient_coface_pair_cancel
     have hpMiddle := relativeTopCoefficient_insert_middle o.vertexOrder (n + 1) o.sign τ d
       hpNotD hpNeτ hpLe haOrder hapcard hpHaUniqueOrder hbD (by omega) hpHbUnique
     rw [hdec] at hmMiddle hpMiddle
-    have hcancel := simplexBoundaryCoefficient_pair_cancel o.vertexOrder
+    have hcancel := Homology.simplexBoundaryCoefficient_pair_cancel o.vertexOrder
       ham hacard hmb hmbcard hap hapcard hpb hmp
     rw [hmMiddle, hpMiddle]
     calc
       _ = relativeTopCoefficient o.vertexOrder (n + 1) o.sign τ d *
-          (simplexBoundaryCoefficient o.vertexOrder b m *
-              simplexBoundaryCoefficient o.vertexOrder m a +
-            simplexBoundaryCoefficient o.vertexOrder b p *
-              simplexBoundaryCoefficient o.vertexOrder p a) := by ring
+          (Homology.simplexBoundaryCoefficient o.vertexOrder b m *
+              Homology.simplexBoundaryCoefficient o.vertexOrder m a +
+            Homology.simplexBoundaryCoefficient o.vertexOrder b p *
+              Homology.simplexBoundaryCoefficient o.vertexOrder p a) := by ring
       _ = 0 := by rw [hcancel, mul_zero]
 
 open Classical in
@@ -2711,10 +2711,10 @@ theorem orientedBoundary_eq_one_or_neg_one_of_card_cofaces_eq_one
   have hvqmem : v ∈ q := hvq ▸ Finset.mem_insert_self v t
   have hqerase : q.erase v = t := by rw [← hvq, Finset.erase_insert hvt]
   rw [orientedBoundary_eq_of_cofaces_eq_singleton r K c hq]
-  rw [← hqerase, simplexBoundaryCoefficient_erase r hvqmem]
+  rw [← hqerase, Homology.simplexBoundaryCoefficient_erase r hvqmem]
   rcases hc q hqK hqcard with hcq | hcq <;>
-    rcases neg_one_pow_eq_or ℤ (incidenceIndex r q v) with hi | hi <;>
-      simp only [incidenceSign, hcq, hi] <;> norm_num
+    rcases neg_one_pow_eq_or ℤ (Homology.incidenceIndex r q v) with hi | hi <;>
+      simp only [Homology.incidenceSign, hcq, hi] <;> norm_num
 
 open Classical in
 theorem CoherentOrientation.orientedBoundary_boundaryComplex_eq
@@ -3752,10 +3752,10 @@ theorem CoherentOrientation.orientedBoundary_boundaryRelSubdivision_eq
   rw [hempty, one_mul] at htop
   have hterm' :
       (o.boundaryRelSubdivision K hK).sign g *
-          simplexBoundaryCoefficient (o.boundaryRelSubdivision K hK).vertexOrder g t =
-        o.sign m * simplexBoundaryCoefficient o.vertexOrder m t := by
+          Homology.simplexBoundaryCoefficient (o.boundaryRelSubdivision K hK).vertexOrder g t =
+        o.sign m * Homology.simplexBoundaryCoefficient o.vertexOrder m t := by
     change relativeOrientationSign o B hBK g *
-        simplexBoundaryCoefficient (o.relativeVertexOrder B) g t = _
+        Homology.simplexBoundaryCoefficient (o.relativeVertexOrder B) g t = _
     calc
       _ = (-1 : ℤ) ^ ((n + 2) + 1 - (n + 3)) *
           relativeTopCoefficient o.vertexOrder (n + 2) o.sign
@@ -3765,7 +3765,7 @@ theorem CoherentOrientation.orientedBoundary_boundaryRelSubdivision_eq
       _ = relativeTopCoefficient o.vertexOrder (n + 2) o.sign t (insert m ∅) := by
         simp only [hbase, hflag, m]
         norm_num
-      _ = o.sign m * simplexBoundaryCoefficient o.vertexOrder m t := htop
+      _ = o.sign m * Homology.simplexBoundaryCoefficient o.vertexOrder m t := htop
   rw [orientedBoundary_eq_of_cofaces_eq_singleton
       (o.boundaryRelSubdivision K hK).vertexOrder R
       (o.boundaryRelSubdivision K hK).sign hgcofaces,
@@ -4484,18 +4484,18 @@ private theorem orientedBoundary_orientationUnionSign
   rw [hfacesCard]
   have hsum :
       (∑ s ∈ U, orientationUnionSign K c₁ c₂ s *
-        simplexBoundaryCoefficient r s t) =
+        Homology.simplexBoundaryCoefficient r s t) =
       (∑ s ∈ F₁, orientationUnionSign K c₁ c₂ s *
-        simplexBoundaryCoefficient r s t) +
+        Homology.simplexBoundaryCoefficient r s t) +
       ∑ s ∈ F₂, orientationUnionSign K c₁ c₂ s *
-        simplexBoundaryCoefficient r s t :=
+        Homology.simplexBoundaryCoefficient r s t :=
     show (∑ s ∈ F₁ ∪ F₂, orientationUnionSign K c₁ c₂ s *
-      simplexBoundaryCoefficient r s t) = _ from Finset.sum_union hdisjoint
+      Homology.simplexBoundaryCoefficient r s t) = _ from Finset.sum_union hdisjoint
   rw [hsum]
   have hleft :
       (∑ s ∈ F₁, orientationUnionSign K c₁ c₂ s *
-        simplexBoundaryCoefficient r s t) =
-      ∑ s ∈ F₁, c₁ s * simplexBoundaryCoefficient r s t := by
+        Homology.simplexBoundaryCoefficient r s t) =
+      ∑ s ∈ F₁, c₁ s * Homology.simplexBoundaryCoefficient r s t := by
     apply Finset.sum_congr rfl
     intro s hs
     have hsK :=
@@ -4504,10 +4504,10 @@ private theorem orientedBoundary_orientationUnionSign
     rw [orientationUnionSign, ite_eq_left hsK']
   have hright :
       (∑ s ∈ F₂, orientationUnionSign K c₁ c₂ s *
-        simplexBoundaryCoefficient r s t) =
-      -(∑ s ∈ F₂, c₂ s * simplexBoundaryCoefficient r s t) := by
+        Homology.simplexBoundaryCoefficient r s t) =
+      -(∑ s ∈ F₂, c₂ s * Homology.simplexBoundaryCoefficient r s t) := by
     calc
-      _ = ∑ s ∈ F₂, -(c₂ s * simplexBoundaryCoefficient r s t) := by
+      _ = ∑ s ∈ F₂, -(c₂ s * Homology.simplexBoundaryCoefficient r s t) := by
         apply Finset.sum_congr rfl
         intro s hs
         have hsL :=
@@ -4893,7 +4893,7 @@ theorem IsOrientable.double
     have hw₁ : {w} ∈ G₁.faces := (mem_complexVertexFinset G₁ w).mp hwV.1
     have hw₂ : {w} ∈ G₂.faces := (mem_complexVertexFinset G₂ w).mp hwV.2
     exact o.map_orders_agree_on_double_overlap K hK hz₁ hz₂ hw₁ hw₂
-  let r := orderAmalgam oG₁.vertexOrder oG₂.vertexOrder V₁ V₂ A
+  let r := DifferentialGeometry.Topology.Order.orderAmalgam oG₁.vertexOrder oG₂.vertexOrder V₁ V₂ A
   have horder₁ : ∀ z w, {z} ∈ G₁.faces → {w} ∈ G₁.faces →
       (@LT.lt (E × E × ℝ) r.toLT z w ↔
         @LT.lt (E × E × ℝ) oG₁.vertexOrder.toLT z w) := by
@@ -4901,8 +4901,8 @@ theorem IsOrientable.double
     have hzV : z ∈ V₁ := (mem_complexVertexFinset G₁ z).mpr hz
     have hwV : w ∈ V₁ := (mem_complexVertexFinset G₁ w).mpr hw
     change @LT.lt (E × E × ℝ)
-        (orderAmalgam oG₁.vertexOrder oG₂.vertexOrder V₁ V₂ A).toLT z w ↔ _
-    exact orderAmalgam_lt_iff_left (V₁ := V₁) (V₂ := V₂) (A := A)
+        (DifferentialGeometry.Topology.Order.orderAmalgam oG₁.vertexOrder oG₂.vertexOrder V₁ V₂ A).toLT z w ↔ _
+    exact DifferentialGeometry.Topology.Order.orderAmalgam_lt_iff_left (V₁ := V₁) (V₂ := V₂) (A := A)
       oG₁.vertexOrder oG₂.vertexOrder hzV hwV
   have horder₂ : ∀ z w, {z} ∈ G₂.faces → {w} ∈ G₂.faces →
       (@LT.lt (E × E × ℝ) r.toLT z w ↔
@@ -4911,8 +4911,8 @@ theorem IsOrientable.double
     have hzV : z ∈ V₂ := (mem_complexVertexFinset G₂ z).mpr hz
     have hwV : w ∈ V₂ := (mem_complexVertexFinset G₂ w).mpr hw
     change @LT.lt (E × E × ℝ)
-        (orderAmalgam oG₁.vertexOrder oG₂.vertexOrder V₁ V₂ A).toLT z w ↔ _
-    exact orderAmalgam_lt_iff_right (V₁ := V₁) (V₂ := V₂) (A := A)
+        (DifferentialGeometry.Topology.Order.orderAmalgam oG₁.vertexOrder oG₂.vertexOrder V₁ V₂ A).toLT z w ↔ _
+    exact DifferentialGeometry.Topology.Order.orderAmalgam_lt_iff_right (V₁ := V₁) (V₂ := V₂) (A := A)
       oG₁.vertexOrder oG₂.vertexOrder (by
         intro x hx
         change x ∈ @Min.min (Finset (E × E × ℝ))
@@ -5623,7 +5623,7 @@ open Classical in
 theorem orderIsoOfFin_symm_eq_incidenceIndex
     (r : LinearOrder E) (s : Finset E) {v : E} (hv : v ∈ s) :
     (((Finset.orderIsoOfFin s rfl).symm ⟨v, hv⟩ : Fin s.card) : ℕ) =
-      incidenceIndex r s v := by
+      Homology.incidenceIndex r s v := by
   let _ := r
   let e := Finset.orderIsoOfFin s rfl
   let p : Fin s.card := e.symm ⟨v, hv⟩
@@ -5868,7 +5868,7 @@ open Classical in
 private theorem orderPositionOfCard_eq_incidenceIndex
     (r : LinearOrder E) (s : Finset E) {N : ℕ} (h : s.card = N)
     (v : E) (hv : v ∈ s) :
-    (orderPositionOfCard r s h v hv : ℕ) = incidenceIndex r s v := by
+    (orderPositionOfCard r s h v hv : ℕ) = Homology.incidenceIndex r s v := by
   subst N
   exact orderIsoOfFin_symm_eq_incidenceIndex r s hv
 
@@ -5880,7 +5880,7 @@ private theorem sign_orderChangePermutationOfCard_erase
     Equiv.Perm.sign (orderChangePermutationOfCard r₁ r₂ s hs) =
       Equiv.Perm.sign (orderChangePermutationOfCard r₁ r₂
           (@Finset.erase E (Classical.decEq E) s v) ht) *
-        (-1 : ℤˣ) ^ (incidenceIndex r₁ s v + incidenceIndex r₂ s v) := by
+        (-1 : ℤˣ) ^ (Homology.incidenceIndex r₁ s v + Homology.incidenceIndex r₂ s v) := by
   let p₁ := orderPositionOfCard r₁ s hs v hv
   let p₂ := orderPositionOfCard r₂ s hs v hv
   let q₁ := Fin.cycleIcc p₁ (Fin.last n)
@@ -5923,9 +5923,9 @@ private theorem sign_orderChangePermutationOfCard_erase
           Equiv.Perm.sign σ := by ac_rfl
       _ = C * Equiv.Perm.sign σ := by rw [hfactor]
   change Equiv.Perm.sign σ = Equiv.Perm.sign τ * _
-  have hp₁ : (p₁ : ℕ) = incidenceIndex r₁ s v :=
+  have hp₁ : (p₁ : ℕ) = Homology.incidenceIndex r₁ s v :=
     orderPositionOfCard_eq_incidenceIndex r₁ s hs v hv
-  have hp₂ : (p₂ : ℕ) = incidenceIndex r₂ s v :=
+  have hp₂ : (p₂ : ℕ) = Homology.incidenceIndex r₂ s v :=
     orderPositionOfCard_eq_incidenceIndex r₂ s hs v hv
   rw [← hp₁, ← hp₂]
   change Equiv.Perm.sign σ = Equiv.Perm.sign τ * C
@@ -5938,8 +5938,8 @@ private theorem sign_orderChangePermutationOfCard_erase
 
 theorem incidenceSign_mul_self
     (r : LinearOrder E) (s : Finset E) (v : E) :
-    incidenceSign r s v * incidenceSign r s v = 1 := by
-  unfold incidenceSign
+    Homology.incidenceSign r s v * Homology.incidenceSign r s v = 1 := by
+  unfold Homology.incidenceSign
   rw [← pow_add, ← two_mul, pow_mul]
   norm_num
 
@@ -5951,18 +5951,18 @@ private theorem orderChangeSignOfCard_erase
     orderChangeSignOfCard r₁ r₂ s hs =
       orderChangeSignOfCard r₁ r₂
           (@Finset.erase E (Classical.decEq E) s v) ht *
-        incidenceSign r₁ s v * incidenceSign r₂ s v := by
+        Homology.incidenceSign r₁ s v * Homology.incidenceSign r₂ s v := by
   have h := congrArg (fun z : ℤˣ => (z : ℤ))
     (sign_orderChangePermutationOfCard_erase r₁ r₂ s hs v hv ht)
   simpa only [orderChangeSignOfCard, Units.val_mul, Units.val_pow_eq_pow_val,
-    Units.val_neg, Units.val_one, pow_add, incidenceSign, mul_assoc] using h
+    Units.val_neg, Units.val_one, pow_add, Homology.incidenceSign, mul_assoc] using h
 
 open Classical in
 theorem orderChangeSign_mul_simplexBoundaryCoefficient
     (r₁ r₂ : LinearOrder E) {s t : Finset E}
     (hts : t ⊆ s) (hcard : t.card + 1 = s.card) :
-    orderChangeSign r₁ r₂ s * simplexBoundaryCoefficient r₂ s t =
-      orderChangeSign r₁ r₂ t * simplexBoundaryCoefficient r₁ s t := by
+    orderChangeSign r₁ r₂ s * Homology.simplexBoundaryCoefficient r₂ s t =
+      orderChangeSign r₁ r₂ t * Homology.simplexBoundaryCoefficient r₁ s t := by
   obtain ⟨v, hvt, hsv⟩ := Finset.exists_eq_insert_iff.mpr ⟨hts, hcard⟩
   have hv : v ∈ s := hsv ▸ Finset.mem_insert_self v t
   have erase_eq (d : DecidableEq E) : @Finset.erase E d s v = t := by
@@ -5981,25 +5981,25 @@ theorem orderChangeSign_mul_simplexBoundaryCoefficient
     rw [herase]
   have hsign := orderChangeSignOfCard_erase r₁ r₂ s hs v hv ht
   rw [orderChangeSignOfCard_eq, orderChangeSignOfCard_eq, herase] at hsign
-  have hcoefficient₁ : simplexBoundaryCoefficient r₁ s t = incidenceSign r₁ s v := by
+  have hcoefficient₁ : Homology.simplexBoundaryCoefficient r₁ s t = Homology.incidenceSign r₁ s v := by
     calc
-      simplexBoundaryCoefficient r₁ s t =
-          simplexBoundaryCoefficient r₁ s (@Finset.erase E r₁.toDecidableEq s v) := by
+      Homology.simplexBoundaryCoefficient r₁ s t =
+          Homology.simplexBoundaryCoefficient r₁ s (@Finset.erase E r₁.toDecidableEq s v) := by
         rw [erase_eq r₁.toDecidableEq]
-      _ = incidenceSign r₁ s v := simplexBoundaryCoefficient_erase r₁ hv
-  have hcoefficient₂ : simplexBoundaryCoefficient r₂ s t = incidenceSign r₂ s v := by
+      _ = Homology.incidenceSign r₁ s v := Homology.simplexBoundaryCoefficient_erase r₁ hv
+  have hcoefficient₂ : Homology.simplexBoundaryCoefficient r₂ s t = Homology.incidenceSign r₂ s v := by
     calc
-      simplexBoundaryCoefficient r₂ s t =
-          simplexBoundaryCoefficient r₂ s (@Finset.erase E r₂.toDecidableEq s v) := by
+      Homology.simplexBoundaryCoefficient r₂ s t =
+          Homology.simplexBoundaryCoefficient r₂ s (@Finset.erase E r₂.toDecidableEq s v) := by
         rw [erase_eq r₂.toDecidableEq]
-      _ = incidenceSign r₂ s v := simplexBoundaryCoefficient_erase r₂ hv
+      _ = Homology.incidenceSign r₂ s v := Homology.simplexBoundaryCoefficient_erase r₂ hv
   rw [hcoefficient₁, hcoefficient₂, hsign]
   calc
-    (orderChangeSign r₁ r₂ t * incidenceSign r₁ s v *
-          incidenceSign r₂ s v) * incidenceSign r₂ s v =
-        orderChangeSign r₁ r₂ t * incidenceSign r₁ s v *
-          (incidenceSign r₂ s v * incidenceSign r₂ s v) := by ring
-    _ = orderChangeSign r₁ r₂ t * incidenceSign r₁ s v := by
+    (orderChangeSign r₁ r₂ t * Homology.incidenceSign r₁ s v *
+          Homology.incidenceSign r₂ s v) * Homology.incidenceSign r₂ s v =
+        orderChangeSign r₁ r₂ t * Homology.incidenceSign r₁ s v *
+          (Homology.incidenceSign r₂ s v * Homology.incidenceSign r₂ s v) := by ring
+    _ = orderChangeSign r₁ r₂ t * Homology.incidenceSign r₁ s v := by
       rw [incidenceSign_mul_self, mul_one]
 
 theorem orderChangeSign_eq_one_or_neg_one
@@ -6036,10 +6036,10 @@ noncomputable def CoherentOrientation.changeVertexOrder
     calc
       (∑ s ∈ faceCofaces K t (n + 1),
           (o.sign s * orderChangeSign o.vertexOrder r s) *
-            simplexBoundaryCoefficient r s t) =
+            Homology.simplexBoundaryCoefficient r s t) =
           ∑ s ∈ faceCofaces K t (n + 1),
             orderChangeSign o.vertexOrder r t *
-              (o.sign s * simplexBoundaryCoefficient o.vertexOrder s t) := by
+              (o.sign s * Homology.simplexBoundaryCoefficient o.vertexOrder s t) := by
         apply Finset.sum_congr rfl
         intro s hs
         obtain ⟨hsK, hscard, hts⟩ := (mem_faceCofaces K).mp hs
@@ -6048,7 +6048,7 @@ noncomputable def CoherentOrientation.changeVertexOrder
         ring
       _ = orderChangeSign o.vertexOrder r t *
           (∑ s ∈ faceCofaces K t (n + 1),
-            o.sign s * simplexBoundaryCoefficient o.vertexOrder s t) := by
+            o.sign s * Homology.simplexBoundaryCoefficient o.vertexOrder s t) := by
         rw [Finset.mul_sum]
       _ = 0 := by rw [hold, mul_zero]
 
@@ -6094,7 +6094,7 @@ theorem barycentricOrientationIncidenceIndex_centroid
     (K : Geometry.SimplicialComplex ℝ E) (r : LinearOrder E)
     {m : Finset E} {d : Finset (Finset E)}
     (h : IsFlag K (insert m d)) (hm : m ∉ d) :
-    incidenceIndex (barycentricOrientationVertexOrder K r)
+    Homology.incidenceIndex (barycentricOrientationVertexOrder K r)
       ((insert m d).image (fun s => s.centroid ℝ id)) (m.centroid ℝ id) =
       (d.filter fun s => m.card < s.card).card := by
   have hmFlag : m ∈ insert m d := Finset.mem_insert_self m d
@@ -6141,7 +6141,7 @@ theorem barycentricOrientationIncidenceIndex_centroid
         Finset.mem_image_of_mem _ (Finset.mem_insert_of_mem hsd),
         barycentricOrientationVertexOrder_centroid_lt_centroid
           K r hsK hmK hcard⟩
-  unfold incidenceIndex
+  unfold Homology.incidenceIndex
   change (((insert m d).image (fun s => s.centroid ℝ id)).filter
     (fun x => @LT.lt E (barycentricOrientationVertexOrder K r).toLT
       x (m.centroid ℝ id))).card = _
@@ -6303,10 +6303,10 @@ theorem simplexBoundaryCoefficient_permutedBarycentricFace_adjacent
     (K : Geometry.SimplicialComplex ℝ E) (r : LinearOrder E)
     {T : Finset E} (hTK : T ∈ K.faces) {n : ℕ} (hT : T.card = n + 2)
     (σ : Equiv.Perm (Fin (n + 2))) (i : Fin (n + 1)) :
-    simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
+    Homology.simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
         (permutedBarycentricFace r T hT σ)
         (adjacentBarycentricCommonFace r T hT σ i) =
-      simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
+      Homology.simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
         (permutedBarycentricFace r T hT (adjacentPermutedFaceSwap σ i))
         (adjacentBarycentricCommonFace r T hT σ i) := by
   let A := permutedFacePrefix r T hT σ i.castSucc
@@ -6354,19 +6354,19 @@ theorem simplexBoundaryCoefficient_permutedBarycentricFace_adjacent
   have hfilter : (d.filter fun s => A.card < s.card).card =
       (d.filter fun s => B.card < s.card).card := by rw [hABcard]
   rw [hdecomp.1, hdecomp.2]
-  change simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
+  change Homology.simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
       (insert (A.centroid ℝ id) D) D =
-    simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
+    Homology.simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
       (insert (B.centroid ℝ id) D) D
-  have hcoefficientA := simplexBoundaryCoefficient_insert
+  have hcoefficientA := Homology.simplexBoundaryCoefficient_insert
     (barycentricOrientationVertexOrder K r) hAnot
-  have hcoefficientB := simplexBoundaryCoefficient_insert
+  have hcoefficientB := Homology.simplexBoundaryCoefficient_insert
     (barycentricOrientationVertexOrder K r) hBnot
   have hdec : (barycentricOrientationVertexOrder K r).toDecidableEq =
       r.toDecidableEq := Subsingleton.elim _ _
   rw [hdec] at hcoefficientA hcoefficientB
   rw [hcoefficientA, hcoefficientB]
-  unfold incidenceSign
+  unfold Homology.incidenceSign
   rw [hindexA, hindexB, hfilter]
 
 open Classical in
@@ -6448,18 +6448,18 @@ theorem barycentricFlagNormalizedSign_adjacent
     show (n + 1) + 1 = n + 2 by omega, hcofaces] at hzero
   simp only [Finset.sum_insert, Finset.sum_singleton, Finset.mem_singleton,
     hFG, not_false_eq_true] at hzero
-  have hcoefficient : simplexBoundaryCoefficient oB.vertexOrder F D =
-      simplexBoundaryCoefficient oB.vertexOrder G D := by
+  have hcoefficient : Homology.simplexBoundaryCoefficient oB.vertexOrder F D =
+      Homology.simplexBoundaryCoefficient oB.vertexOrder G D := by
     exact simplexBoundaryCoefficient_permutedBarycentricFace_adjacent
       K r hTK hT σ i
-  have hcoefficientNe : simplexBoundaryCoefficient oB.vertexOrder F D ≠ 0 := by
+  have hcoefficientNe : Homology.simplexBoundaryCoefficient oB.vertexOrder F D ≠ 0 := by
     rcases simplexBoundaryCoefficient_eq_one_or_neg_one oB.vertexOrder hDF (by omega) with h | h
     · rw [h]
       norm_num
     · rw [h]
       norm_num
   have hproduct :
-      (oB.sign F + oB.sign G) * simplexBoundaryCoefficient oB.vertexOrder F D = 0 := by
+      (oB.sign F + oB.sign G) * Homology.simplexBoundaryCoefficient oB.vertexOrder F D = 0 := by
     rw [← hcoefficient] at hzero
     rw [add_mul]
     exact hzero
@@ -6623,7 +6623,7 @@ theorem simplexBoundaryCoefficient_permutedBarycentricFace_cycleIcc_eq_one
     (herase : @Finset.erase E (Classical.decEq E) s v = t)
     (ht : t.card = n + 1) :
     let q := Fin.cycleIcc (orderPositionOfCard r s hs v hv) (Fin.last (n + 1))
-    simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
+    Homology.simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
         (permutedBarycentricFace r s hs q)
         (permutedBarycentricFace r t ht 1) = 1 := by
   intro q
@@ -6666,9 +6666,9 @@ theorem simplexBoundaryCoefficient_permutedBarycentricFace_cycleIcc_eq_one
       rw [huk] at hcardle
       exact (not_lt_of_ge (hcardle.trans (by omega))) huCard
     · simp
-  have hcoefficient := simplexBoundaryCoefficient_insert
+  have hcoefficient := Homology.simplexBoundaryCoefficient_insert
     (barycentricOrientationVertexOrder K r) hcentroidNot
-  change simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
+  change Homology.simplexBoundaryCoefficient (barycentricOrientationVertexOrder K r)
       (permutedBarycentricFace r s hs q) D = 1
   rw [hface]
   have hdec : (barycentricOrientationVertexOrder K r).toDecidableEq =
@@ -6684,7 +6684,7 @@ theorem simplexBoundaryCoefficient_permutedBarycentricFace_cycleIcc_eq_one
   rw [← hinsert] at hindex
   rw [← hinsert]
   rw [hcoefficient]
-  unfold incidenceSign
+  unfold Homology.incidenceSign
   rw [hindex, hfilter]
   simp
 
@@ -6694,11 +6694,11 @@ theorem sign_cycleIcc_orderPosition_mul_simplexBoundaryCoefficient
     (hs : s.card = n + 2) {v : E} (hv : v ∈ s)
     (herase : @Finset.erase E (Classical.decEq E) s v = t) :
     let q := Fin.cycleIcc (orderPositionOfCard r s hs v hv) (Fin.last (n + 1))
-    (Equiv.Perm.sign q : ℤ) * simplexBoundaryCoefficient r s t =
+    (Equiv.Perm.sign q : ℤ) * Homology.simplexBoundaryCoefficient r s t =
       (-1 : ℤ) ^ (n + 1) := by
   intro q
   let p := orderPositionOfCard r s hs v hv
-  have hp : (p : ℕ) = incidenceIndex r s v :=
+  have hp : (p : ℕ) = Homology.incidenceIndex r s v :=
     orderPositionOfCard_eq_incidenceIndex r s hs v hv
   have hpLe : (p : ℕ) ≤ n + 1 := Fin.le_last p
   have hqUnits : Equiv.Perm.sign q = (-1 : ℤˣ) ^ (n + 1 - (p : ℕ)) := by
@@ -6711,11 +6711,11 @@ theorem sign_cycleIcc_orderPosition_mul_simplexBoundaryCoefficient
   have heraseR : @Finset.erase E r.toDecidableEq s v = t := by
     rw [hdec]
     exact herase
-  have hcoefficient : simplexBoundaryCoefficient r s t = incidenceSign r s v := by
+  have hcoefficient : Homology.simplexBoundaryCoefficient r s t = Homology.incidenceSign r s v := by
     rw [← heraseR]
-    exact simplexBoundaryCoefficient_erase r hv
+    exact Homology.simplexBoundaryCoefficient_erase r hv
   rw [hqInt, hcoefficient]
-  unfold incidenceSign
+  unfold Homology.incidenceSign
   rw [← hp, ← pow_add, Nat.sub_add_cancel hpLe]
 
 open Classical in
@@ -6725,8 +6725,8 @@ theorem CoherentOrientation.pair_cancel_of_faceCofaces_eq
     (o : CoherentOrientation n K) {t s p : Finset E}
     (htK : t ∈ K.faces) (ht : t.card = n) (hsp : s ≠ p)
     (hpair : faceCofaces K t (n + 1) = {s, p}) :
-    o.sign s * simplexBoundaryCoefficient o.vertexOrder s t +
-      o.sign p * simplexBoundaryCoefficient o.vertexOrder p t = 0 := by
+    o.sign s * Homology.simplexBoundaryCoefficient o.vertexOrder s t +
+      o.sign p * Homology.simplexBoundaryCoefficient o.vertexOrder p t = 0 := by
   have hnotone : (faceCofaces K t (n + 1)).card ≠ 1 := by
     rw [hpair]
     simp [hsp]
@@ -6744,8 +6744,8 @@ theorem CoherentOrientation.sign_add_eq_zero_of_faceCofaces_eq_pair
     (htwo : (faceCofaces K t (n + 2)).card = 2)
     (hsCoface : s ∈ faceCofaces K t (n + 2))
     (hpCoface : p ∈ faceCofaces K t (n + 2))
-    (hsCoefficient : simplexBoundaryCoefficient o.vertexOrder s t = 1)
-    (hpCoefficient : simplexBoundaryCoefficient o.vertexOrder p t = 1) :
+    (hsCoefficient : Homology.simplexBoundaryCoefficient o.vertexOrder s t = 1)
+    (hpCoefficient : Homology.simplexBoundaryCoefficient o.vertexOrder p t = 1) :
     o.sign s + o.sign p = 0 := by
   have hpairSub : ({s, p} : Finset (Finset E)) ⊆ faceCofaces K t (n + 2) := by
     simp only [Finset.insert_subset_iff, Finset.singleton_subset_iff]
@@ -6772,10 +6772,10 @@ theorem barycentricFlagNormalizedSign_pair_cancel
     (hts : t ⊆ s) (htp : t ⊆ p) (hsp : s ≠ p) :
     barycentricFlagNormalizedSign r
         (o.changeVertexOrder (barycentricOrientationVertexOrder K r)) hs 1 *
-          simplexBoundaryCoefficient r s t +
+          Homology.simplexBoundaryCoefficient r s t +
       barycentricFlagNormalizedSign r
         (o.changeVertexOrder (barycentricOrientationVertexOrder K r)) hp 1 *
-          simplexBoundaryCoefficient r p t = 0 := by
+          Homology.simplexBoundaryCoefficient r p t = 0 := by
   obtain ⟨v, hvt, hsv⟩ := Finset.exists_eq_insert_iff.mpr ⟨hts, by omega⟩
   obtain ⟨w, hwt, hpw⟩ := Finset.exists_eq_insert_iff.mpr ⟨htp, by omega⟩
   have hv : v ∈ s := hsv ▸ Finset.mem_insert_self v t
@@ -6868,10 +6868,10 @@ theorem barycentricFlagNormalizedSign_pair_cancel
   have htwo : (faceCofaces (barycentricSubdivision K) D (n + 2)).card = 2 :=
     (hR.card_faceCofaces_eq_one_or_two (barycentricSubdivision K) hDmem hDcard).resolve_left
       hnotone
-  have hcoefficientS : simplexBoundaryCoefficient oB.vertexOrder FS D = 1 := by
+  have hcoefficientS : Homology.simplexBoundaryCoefficient oB.vertexOrder FS D = 1 := by
     exact simplexBoundaryCoefficient_permutedBarycentricFace_cycleIcc_eq_one
       K r hsK htK hs hv hserase ht
-  have hcoefficientP : simplexBoundaryCoefficient oB.vertexOrder FP D = 1 := by
+  have hcoefficientP : Homology.simplexBoundaryCoefficient oB.vertexOrder FP D = 1 := by
     exact simplexBoundaryCoefficient_permutedBarycentricFace_cycleIcc_eq_one
       K r hpK htK hp hw hperase ht
   have hsignSum : oB.sign FS + oB.sign FP = 0 :=
@@ -6883,19 +6883,19 @@ theorem barycentricFlagNormalizedSign_pair_cancel
     r hs hv hserase
   have hqP := sign_cycleIcc_orderPosition_mul_simplexBoundaryCoefficient
     r hp hw hperase
-  change barycentricFlagNormalizedSign r oB hs 1 * simplexBoundaryCoefficient r s t +
-      barycentricFlagNormalizedSign r oB hp 1 * simplexBoundaryCoefficient r p t = 0
+  change barycentricFlagNormalizedSign r oB hs 1 * Homology.simplexBoundaryCoefficient r s t +
+      barycentricFlagNormalizedSign r oB hp 1 * Homology.simplexBoundaryCoefficient r p t = 0
   rw [hnormalizedS, hnormalizedP]
   unfold barycentricFlagNormalizedSign
   change (oB.sign FS * (Equiv.Perm.sign qS : ℤ)) *
-        simplexBoundaryCoefficient r s t +
+        Homology.simplexBoundaryCoefficient r s t +
       (oB.sign FP * (Equiv.Perm.sign qP : ℤ)) *
-        simplexBoundaryCoefficient r p t = 0
+        Homology.simplexBoundaryCoefficient r p t = 0
   calc
     _ = oB.sign FS * ((Equiv.Perm.sign qS : ℤ) *
-          simplexBoundaryCoefficient r s t) +
+          Homology.simplexBoundaryCoefficient r s t) +
         oB.sign FP * ((Equiv.Perm.sign qP : ℤ) *
-          simplexBoundaryCoefficient r p t) := by ring
+          Homology.simplexBoundaryCoefficient r p t) := by ring
     _ = oB.sign FS * ((-1 : ℤ) ^ (n + 1)) +
         oB.sign FP * ((-1 : ℤ) ^ (n + 1)) := by rw [hqS, hqP]
     _ = (oB.sign FS + oB.sign FP) * ((-1 : ℤ) ^ (n + 1)) := by ring
@@ -7027,21 +7027,21 @@ theorem CoherentOrientation.sign_mul_sign_eq_of_dualGraph_adj
     have hcancel := o.pair_cancel_of_faceCofaces_eq hf hcard hst hpair
     have hcancel' := o'.pair_cancel_of_faceCofaces_eq hf hcard hst hpair
     rw [horder] at hcancel'
-    have hcs : simplexBoundaryCoefficient o.vertexOrder s.1 f *
-        simplexBoundaryCoefficient o.vertexOrder s.1 f = 1 := by
+    have hcs : Homology.simplexBoundaryCoefficient o.vertexOrder s.1 f *
+        Homology.simplexBoundaryCoefficient o.vertexOrder s.1 f = 1 := by
       rcases simplexBoundaryCoefficient_eq_one_or_neg_one o.vertexOrder hfs
         (by rw [hcard, s.2.2]) with h | h <;> rw [h] <;> norm_num
-    have hct : simplexBoundaryCoefficient o.vertexOrder t.1 f *
-        simplexBoundaryCoefficient o.vertexOrder t.1 f = 1 := by
+    have hct : Homology.simplexBoundaryCoefficient o.vertexOrder t.1 f *
+        Homology.simplexBoundaryCoefficient o.vertexOrder t.1 f = 1 := by
       rcases simplexBoundaryCoefficient_eq_one_or_neg_one o.vertexOrder hft
         (by rw [hcard, t.2.2]) with h | h <;> rw [h] <;> norm_num
     calc
       o.sign s.1 * o'.sign s.1 =
-          (o.sign s.1 * simplexBoundaryCoefficient o.vertexOrder s.1 f) *
-            (o'.sign s.1 * simplexBoundaryCoefficient o.vertexOrder s.1 f) := by
+          (o.sign s.1 * Homology.simplexBoundaryCoefficient o.vertexOrder s.1 f) *
+            (o'.sign s.1 * Homology.simplexBoundaryCoefficient o.vertexOrder s.1 f) := by
         rw [mul_mul_mul_comm, hcs, mul_one]
-      _ = (o.sign t.1 * simplexBoundaryCoefficient o.vertexOrder t.1 f) *
-            (o'.sign t.1 * simplexBoundaryCoefficient o.vertexOrder t.1 f) := by
+      _ = (o.sign t.1 * Homology.simplexBoundaryCoefficient o.vertexOrder t.1 f) *
+            (o'.sign t.1 * Homology.simplexBoundaryCoefficient o.vertexOrder t.1 f) := by
         rw [eq_neg_of_add_eq_zero_left hcancel, eq_neg_of_add_eq_zero_left hcancel', neg_mul_neg]
       _ = o.sign t.1 * o'.sign t.1 := by rw [mul_mul_mul_comm, hct, mul_one]
 
@@ -7152,7 +7152,7 @@ noncomputable def CoherentOrientation.simplexBoundary
   letI := (simplexBoundary_faces_finite T hT).to_subtype
   refine {
     vertexOrder := r
-    sign := simplexBoundaryCoefficient r T
+    sign := Homology.simplexBoundaryCoefficient r T
     sign_top := ?_
     coherent := ?_ }
   · intro s hs hscard
@@ -7234,10 +7234,10 @@ private theorem sign_permuted_simplexCoordinateMatrix_mul_boundary
     let q := Fin.cycleIcc (orderPositionOfCard r s hs v hv) (Fin.last (n + 1))
     (SignType.sign ((simplexCoordinateMatrix r hs hu).submatrix q id).det : ℤ) *
         (-1 : ℤ) ^ (n + 1) =
-      affineSimplexOrientationSign r hs hu * simplexBoundaryCoefficient r s t := by
+      affineSimplexOrientationSign r hs hu * Homology.simplexBoundaryCoefficient r s t := by
   intro q
   have hq := sign_cycleIcc_orderPosition_mul_simplexBoundaryCoefficient r hs hv herase
-  change (Equiv.Perm.sign q : ℤ) * simplexBoundaryCoefficient r s t = _ at hq
+  change (Equiv.Perm.sign q : ℤ) * Homology.simplexBoundaryCoefficient r s t = _ at hq
   rw [sign_det_permute, ← hq]
   unfold affineSimplexOrientationSign
   rcases Int.units_eq_one_or (Equiv.Perm.sign q) with h | h <;>
@@ -7253,8 +7253,8 @@ theorem affineSimplexOrientationSign_pair_cancel
     (htcard : t.card = n + 2) (hucard : u.card = n + 2)
     (hsu : convexHull ℝ (s : Set E) ⊆ convexHull ℝ (u : Set E))
     (htu : convexHull ℝ (t : Set E) ⊆ convexHull ℝ (u : Set E)) :
-    affineSimplexOrientationSign r hscard hucard * simplexBoundaryCoefficient r s f +
-      affineSimplexOrientationSign r htcard hucard * simplexBoundaryCoefficient r t f = 0 := by
+    affineSimplexOrientationSign r hscard hucard * Homology.simplexBoundaryCoefficient r s f +
+      affineSimplexOrientationSign r htcard hucard * Homology.simplexBoundaryCoefficient r t f = 0 := by
   let _ := r
   obtain ⟨a, haf, has⟩ := Finset.exists_eq_insert_iff.mpr ⟨hfs, by omega⟩
   obtain ⟨b, hbf, hbt⟩ := Finset.exists_eq_insert_iff.mpr ⟨hft, by omega⟩
@@ -7525,8 +7525,8 @@ theorem affineSimplexOrientationSign_mul_simplexBoundaryCoefficient
     (hfs : f ⊆ s) (hgu : g ⊆ u)
     (hsu : convexHull ℝ (s : Set E) ⊆ convexHull ℝ (u : Set E))
     (hfg : convexHull ℝ (f : Set E) ⊆ convexHull ℝ (g : Set E)) :
-    affineSimplexOrientationSign r hs hu * simplexBoundaryCoefficient r s f =
-      affineSimplexOrientationSign r hf hg * simplexBoundaryCoefficient r u g := by
+    affineSimplexOrientationSign r hs hu * Homology.simplexBoundaryCoefficient r s f =
+      affineSimplexOrientationSign r hf hg * Homology.simplexBoundaryCoefficient r u g := by
   obtain ⟨a, haf, has⟩ := Finset.exists_eq_insert_iff.mpr ⟨hfs, by omega⟩
   obtain ⟨b, hbg, hbu⟩ := Finset.exists_eq_insert_iff.mpr ⟨hgu, by omega⟩
   have ha : a ∈ s := has ▸ Finset.mem_insert_self a f
@@ -7560,17 +7560,17 @@ theorem affineSimplexOrientationSign_mul_simplexBoundaryCoefficient
     rw [hdet, sign_mul, sign_pos hpos, one_mul]
     rfl
   have hU := sign_cycleIcc_orderPosition_mul_simplexBoundaryCoefficient r hu hb huErase
-  change (Equiv.Perm.sign qU : ℤ) * simplexBoundaryCoefficient r u g = _ at hU
+  change (Equiv.Perm.sign qU : ℤ) * Homology.simplexBoundaryCoefficient r u g = _ at hU
   have hS := sign_permuted_simplexCoordinateMatrix_mul_boundary r hs hu ha hsErase
   change (SignType.sign A.det : ℤ) * (-1 : ℤ) ^ (n + 1) = _ at hS
   calc
-    affineSimplexOrientationSign r hs hu * simplexBoundaryCoefficient r s f =
+    affineSimplexOrientationSign r hs hu * Homology.simplexBoundaryCoefficient r s f =
         (SignType.sign A.det : ℤ) * (-1 : ℤ) ^ (n + 1) := hS.symm
     _ = ((Equiv.Perm.sign qU : ℤ) * (SignType.sign A.det : ℤ)) *
-        simplexBoundaryCoefficient r u g := by rw [← hU]; ring
-    _ = (SignType.sign C.det : ℤ) * simplexBoundaryCoefficient r u g := by
+        Homology.simplexBoundaryCoefficient r u g := by rw [← hU]; ring
+    _ = (SignType.sign C.det : ℤ) * Homology.simplexBoundaryCoefficient r u g := by
       rw [show (SignType.sign C.det : ℤ) = _ from sign_det_permute_columns qU A]
-    _ = affineSimplexOrientationSign r hf hg * simplexBoundaryCoefficient r u g := by rw [hsignC]
+    _ = affineSimplexOrientationSign r hf hg * Homology.simplexBoundaryCoefficient r u g := by rw [hsignC]
 
 theorem subdivision_carrierFace_spec
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -7676,18 +7676,18 @@ theorem CoherentOrientation.affine_coface_pair_cancel
     (hsS : convexHull ℝ (s : Set E) ⊆ convexHull ℝ (S : Set E))
     (htT : convexHull ℝ (t : Set E) ⊆ convexHull ℝ (T : Set E)) :
     (affineSimplexOrientationSign o.vertexOrder hscard hScard * o.sign S) *
-        simplexBoundaryCoefficient o.vertexOrder s f +
+        Homology.simplexBoundaryCoefficient o.vertexOrder s f +
       (affineSimplexOrientationSign o.vertexOrder htcard hTcard * o.sign T) *
-        simplexBoundaryCoefficient o.vertexOrder t f = 0 := by
+        Homology.simplexBoundaryCoefficient o.vertexOrder t f = 0 := by
   by_cases hST : S = T
   · subst T
     have hcancel := affineSimplexOrientationSign_pair_cancel o.vertexOrder K' hs ht hst hfs hft
       hfcard hscard htcard hScard hsS htT
     calc
       _ = (affineSimplexOrientationSign o.vertexOrder hscard hScard *
-          simplexBoundaryCoefficient o.vertexOrder s f +
+          Homology.simplexBoundaryCoefficient o.vertexOrder s f +
         affineSimplexOrientationSign o.vertexOrder htcard hScard *
-          simplexBoundaryCoefficient o.vertexOrder t f) * o.sign S := by ring
+          Homology.simplexBoundaryCoefficient o.vertexOrder t f) * o.sign S := by ring
       _ = 0 := by rw [hcancel, zero_mul]
   · have hfK' : f ∈ K'.faces := K'.down_closed hs hfs (Finset.card_pos.mp (by omega))
     obtain ⟨hF, hFcard, hfF⟩ := coface_intersection_of_convexHull_subset K hS hT hST hScard hTcard
@@ -7714,16 +7714,16 @@ theorem CoherentOrientation.affine_coface_pair_cancel
       htcard hfcard hTcard hFcard (K'.indep ht) (K.indep hT) hft Finset.inter_subset_right htT hfF
     calc
       _ = o.sign S * (affineSimplexOrientationSign o.vertexOrder hscard hScard *
-          simplexBoundaryCoefficient o.vertexOrder s f) +
+          Homology.simplexBoundaryCoefficient o.vertexOrder s f) +
         o.sign T * (affineSimplexOrientationSign o.vertexOrder htcard hTcard *
-          simplexBoundaryCoefficient o.vertexOrder t f) := by ring
+          Homology.simplexBoundaryCoefficient o.vertexOrder t f) := by ring
       _ = o.sign S * (affineSimplexOrientationSign o.vertexOrder hfcard hFcard *
-          simplexBoundaryCoefficient o.vertexOrder S (S ∩ T)) +
+          Homology.simplexBoundaryCoefficient o.vertexOrder S (S ∩ T)) +
         o.sign T * (affineSimplexOrientationSign o.vertexOrder hfcard hFcard *
-          simplexBoundaryCoefficient o.vertexOrder T (S ∩ T)) := by rw [hcompatS, hcompatT]
+          Homology.simplexBoundaryCoefficient o.vertexOrder T (S ∩ T)) := by rw [hcompatS, hcompatT]
       _ = affineSimplexOrientationSign o.vertexOrder hfcard hFcard *
-        (o.sign S * simplexBoundaryCoefficient o.vertexOrder S (S ∩ T) +
-          o.sign T * simplexBoundaryCoefficient o.vertexOrder T (S ∩ T)) := by ring
+        (o.sign S * Homology.simplexBoundaryCoefficient o.vertexOrder S (S ∩ T) +
+          o.sign T * Homology.simplexBoundaryCoefficient o.vertexOrder T (S ∩ T)) := by ring
       _ = 0 := by rw [hcancel, mul_zero]
 
 open Classical in
@@ -7944,17 +7944,17 @@ noncomputable def CoherentOrientation.ofSubdivision
   have hcompatT := affineSimplexOrientationSign_mul_simplexBoundaryCoefficient o.vertexOrder
     htcard hfcard hTcard hFcard (K'.indep ht) (K.indep hT) hft hFT htT hfF
   have hprod : affineSimplexOrientationSign o.vertexOrder hfcard hFcard *
-      (g S * simplexBoundaryCoefficient o.vertexOrder S F +
-        g T * simplexBoundaryCoefficient o.vertexOrder T F) = 0 := by
+      (g S * Homology.simplexBoundaryCoefficient o.vertexOrder S F +
+        g T * Homology.simplexBoundaryCoefficient o.vertexOrder T F) = 0 := by
     calc
       _ = g S * (affineSimplexOrientationSign o.vertexOrder hfcard hFcard *
-          simplexBoundaryCoefficient o.vertexOrder S F) +
+          Homology.simplexBoundaryCoefficient o.vertexOrder S F) +
         g T * (affineSimplexOrientationSign o.vertexOrder hfcard hFcard *
-          simplexBoundaryCoefficient o.vertexOrder T F) := by ring
+          Homology.simplexBoundaryCoefficient o.vertexOrder T F) := by ring
       _ = g S * (affineSimplexOrientationSign o.vertexOrder hscard hScard *
-          simplexBoundaryCoefficient o.vertexOrder s f) +
+          Homology.simplexBoundaryCoefficient o.vertexOrder s f) +
         g T * (affineSimplexOrientationSign o.vertexOrder htcard hTcard *
-          simplexBoundaryCoefficient o.vertexOrder t f) := by rw [hcompatS, hcompatT]
+          Homology.simplexBoundaryCoefficient o.vertexOrder t f) := by rw [hcompatS, hcompatT]
       _ = 0 := by linear_combination hcancel
   have hfac : affineSimplexOrientationSign o.vertexOrder hfcard hFcard ≠ 0 := by
     rcases affineSimplexOrientationSign_eq_one_or_neg_one o.vertexOrder hfcard hFcard

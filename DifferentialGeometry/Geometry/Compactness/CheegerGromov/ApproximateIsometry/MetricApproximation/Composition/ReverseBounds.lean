@@ -13,10 +13,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximationBounds
 
-open Bundle
+
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,7 +30,7 @@ section Composition
 
 open TopologicalSpace
 
-noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
+noncomputable def transReverse
     {P : Type u} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
     [T2Space N] [hSigmaCompactN : SigmaCompactSpace N]
     [T2Space P] [SigmaCompactSpace P]
@@ -56,26 +56,26 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
       [IsManifold I ((∞ : WithTop ℕ∞) + 1) M']
       {u : Set M'}, IsOpen u →
       ∀ (g₀ g₁ : SmoothRiemannianMetric I M')
-        (δ₀ δ₁ : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (δ₀ δ₁ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M') (n := (∞ : WithTop ℕ∞)) 2)
         (eps0 eps1 : Real), 0 ≤ eps0 → eps0 ≤ 1 → 0 ≤ eps1 →
         (∀ x ∈ u, ∀ v : TangentSpace I x,
           (1 + eps0)⁻¹ * g₁.inner x v v ≤ g₀.inner x v v ∧
             g₀.inner x v v ≤ (1 + eps0) * g₁.inner x v v) →
         (∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + j)
-            (iterCov (I := I) g₁ 2
-              (Tensor0SBundle.metricTensorField (I := I) g₀) j x)) ≤ eps0) →
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + j)
+            (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g₁ 2
+              (MetricCompatibility.Tensor.metricTensorField (I := I) g₀) j x)) ≤ eps0) →
         (∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
-            (iterCov (I := I) g₀ 2 δ₀ r x)) ≤ eps0) →
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
+            (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g₀ 2 δ₀ r x)) ≤ eps0) →
         (∀ x ∈ u, ∀ k, k ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
-            (iterCov (I := I) g₁ 2 δ₁ k x)) ≤ eps1) →
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
+            (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g₁ 2 δ₁ k x)) ≤ eps1) →
         ∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
-            (iterCov (I := I) g₀ 2
-              (δ₀ + δ₁ : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
+            (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g₀ 2
+              (δ₀ + δ₁ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
                 (I := I) (M := M') (n := (∞ : WithTop ℕ∞)) 2) r x)) ≤ eps0 + eps1 * C)
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
     (h' : SmoothRiemannianMetric I P)
@@ -107,11 +107,11 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
   have hΨKG_target : (Ψ : M → P) '' KG ⊆ Ψ.symm.source := by
     rintro _ ⟨y, hy, rfl⟩
     exact Ψ.map_source' (hsrcU (hKGU hy))
-  let pullRev := exists_metric_tensor_field_eq_pullback_on_compact (I := I) Ψ.symm hΨKG_compact hΨKG_target g h'
+  let pullRev := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_metric_tensor_field_eq_pullback_on_compact (I := I) Ψ.symm hΨKG_compact hΨKG_target g h'
   let Pr := Classical.choose pullRev
   let Gr := Classical.choose (Classical.choose_spec pullRev)
   have hPrspec := Classical.choose_spec (Classical.choose_spec pullRev)
-  have hPGr : Pr = Tensor0SBundle.metricTensorField (I := I) Gr := hPrspec.1
+  have hPGr : Pr = MetricCompatibility.Tensor.metricTensorField (I := I) Gr := hPrspec.1
   have hGrinner : ∀ y ∈ (Ψ : M → P) '' KG, ∀ v w : TangentSpace I y,
       Gr.inner y v w = g.inner ((Ψ.symm : P → M) y)
         (mfderiv I I (Ψ.symm : P → M) y v) (mfderiv I I (Ψ.symm : P → M) y w) :=
@@ -131,11 +131,11 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
     rintro _ ⟨y, hy, rfl⟩
     have : (Φ : M → N) y ∈ (K₂ : Set N) := himg (Set.mem_image_of_mem _ (hKGU hy))
     exact Φ'.map_source' (hK₂ this)
-  let pullMid := exists_metric_tensor_field_eq_pullback_on_compact (I := I) Φ'.symm hΨKG_compact hΨKG_target' h h'
+  let pullMid := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_metric_tensor_field_eq_pullback_on_compact (I := I) Φ'.symm hΨKG_compact hΨKG_target' h h'
   let P₂r := Classical.choose pullMid
   let G₂r := Classical.choose (Classical.choose_spec pullMid)
   have hP₂rspec := Classical.choose_spec (Classical.choose_spec pullMid)
-  have hPG₂r : P₂r = Tensor0SBundle.metricTensorField (I := I) G₂r := hP₂rspec.1
+  have hPG₂r : P₂r = MetricCompatibility.Tensor.metricTensorField (I := I) G₂r := hP₂rspec.1
   have hG₂rinner : ∀ y ∈ (Ψ : M → P) '' KG, ∀ v w : TangentSpace I y,
       G₂r.inner y v w = h.inner ((Φ'.symm : P → N) y)
         (mfderiv I I (Φ'.symm : P → N) y v)
@@ -146,10 +146,10 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
         (mfderiv I I (Φ'.symm : P → N) y (v 0))
         (mfderiv I I (Φ'.symm : P → N) y (v 1)) :=
     hP₂rspec.2.2
-  set δ₀r := D₂.reverse.pullback - Tensor0SBundle.metricTensorField (I := I) h'
+  set δ₀r := D₂.reverse.pullback - MetricCompatibility.Tensor.metricTensorField (I := I) h'
     with hδ₀rdef
   set δ₁r := Pr - P₂r with hδ₁rdef
-  set δN₁r := D₁.reverse.pullback - Tensor0SBundle.metricTensorField (I := I) h
+  set δN₁r := D₁.reverse.pullback - MetricCompatibility.Tensor.metricTensorField (I := I) h
     with hδN₁rdef
   have hVPimgK₂ : ∀ y ∈ (VP : Set P), (Φ'.symm : P → N) y ∈ (K₂ : Set N) ∧
       (Φ'.symm : P → N) y ∈ (Φ : M → N) '' (U₁ : Set M) ∧ y ∈ Φ'.target := by
@@ -168,7 +168,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
     · rw [hsymm]; exact hΦm
     · rw [hsymm]; exact Set.mem_image_of_mem _ hmU
   have hc0Tr : ∀ y ∈ (VP : Set P),
-      metricTensorErrorNorm (I := I) P₂r h' y ≤ c0' := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) P₂r h' y ≤ c0' := by
     intro y hyVP
     obtain ⟨hyK₂, hyU₁image, hyt⟩ := hVPimgK₂ y hyVP
     have hyKG : y ∈ (Ψ : M → P) '' KG := hVPKG hyVP
@@ -176,24 +176,24 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
       refine ⟨(Φ'.symm : P → N) y, hyK₂, ?_⟩
       exact Φ'.right_inv' hyt
     have hval : P₂r y = D₂.reverse.pullback y := by
-      apply Tensor0SBundle.tensor0SSpace_ext (I := I) 2 y
+      apply TensorField.tensor0SSpace_ext (I := I) 2 y
       intro w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w =
-        Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w
+      change TensorField.Tensor0SSpace.eval (P₂r y) w =
+        TensorField.Tensor0SSpace.eval (D₂.reverse.pullback y) w
       have hp := hP₂rapply y hyKG w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w = _ at hp
+      change TensorField.Tensor0SSpace.eval (P₂r y) w = _ at hp
       have hd := D₂.reverse.pullback_apply y hyΦ'K₂ w
-      change Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w = _ at hd
+      change TensorField.Tensor0SSpace.eval (D₂.reverse.pullback y) w = _ at hd
       exact hp.trans hd.symm
-    unfold metricTensorErrorNorm
+    unfold DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm
     rw [hval]
     exact D₂.reverse.c0_small y hyΦ'K₂
-  have hG₂rc0 : ∀ y ∈ (VP : Set P), metricTensorErrorNorm (I := I)
-      (Tensor0SBundle.metricTensorField (I := I) G₂r) h' y ≤ c0' := by
+  have hG₂rc0 : ∀ y ∈ (VP : Set P), DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I)
+      (MetricCompatibility.Tensor.metricTensorField (I := I) G₂r) h' y ≤ c0' := by
     intro y hy
     rw [← hPG₂r]
     exact hc0Tr y hy
-  have hEqG₂r := inner_bounds_of_metricTensorErrorNorm_le (I := I) G₂r h' hG₂rc0
+  have hEqG₂r := DifferentialGeometry.Geometry.Metric.Convergence.inner_bounds_of_metricTensorErrorNorm_le (I := I) G₂r h' hG₂rc0
   have hchainr : ∀ y ∈ (VP : Set P), ∀ v : TangentSpace I y,
       mfderiv I I (Ψ.symm : P → M) y v
         = mfderiv I I (Φ.symm : N → M) ((Φ'.symm : P → N) y)
@@ -232,13 +232,13 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
         (fun q => mfderiv I I (Φ'.symm : P → N) y (v q))
         = D₁.reverse.pullback ((Φ'.symm : P → N) y)
             (fun q => mfderiv I I (Φ'.symm : P → N) y (v q))
-          - Tensor0SBundle.metricTensorField (I := I) h ((Φ'.symm : P → N) y)
+          - MetricCompatibility.Tensor.metricTensorField (I := I) h ((Φ'.symm : P → N) y)
               (fun q => mfderiv I I (Φ'.symm : P → N) y (v q)) := by
       simp [hδN₁rdef, ContMDiffSection.coe_sub, Pi.sub_apply]
     rw [hL, hR, hPrapply y hyKG v, hP₂rapply y hyKG v,
       D₁.reverse.pullback_apply ((Φ'.symm : P → N) y) hyU₁image
         (fun q => mfderiv I I (Φ'.symm : P → N) y (v q)),
-      Tensor0SBundle.metricTensorField_apply]
+      MetricCompatibility.Tensor.metricTensorField_apply]
     rw [hchainr y hyVP (v 0), hchainr y hyVP (v 1)]
     rfl
   have hG₂rV : ∀ y ∈ (VP : Set P), ∀ v w : TangentSpace I y,
@@ -258,13 +258,13 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
       (fun y hy => (hVPimgK₂ y hy).2.2)).locallyCompactSpace
   haveI : SigmaCompactSpace ((Φ'.symm : P → N) '' (VP : Set P) : Set N) := inferInstance
   have hδ₁rtow : ∀ (hNVP : Nonempty VP) (a : ℕ) (y : P) (hy : y ∈ (VP : Set P)),
-      tensor02CovDerivNormWith (I := I) a δ₁r G₂r G₂r y
-        = tensor02CovDerivNormWith (I := I) a δN₁r h h ((Φ'.symm : P → N) y) := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a δ₁r G₂r G₂r y
+        = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a δN₁r h h ((Φ'.symm : P → N) y) := by
     intro hNVP a y hy
-    exact tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph (I := I) Φ'.symm (V := VP)
+    exact DifferentialGeometry.Geometry.Metric.Pullback.tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph (I := I) Φ'.symm (V := VP)
       (fun z hz => (hVPimgK₂ z hz).2.2) h δN₁r δ₁r G₂r hδ₁rpt hG₂rV a y hy
   have hgptr : ∀ y ∈ (VP : Set P), ∀ v : Fin 2 → TangentSpace I y,
-      Tensor0SBundle.metricTensorField (I := I) h' y v
+      MetricCompatibility.Tensor.metricTensorField (I := I) h' y v
         = D₂.forward.pullback ((Φ'.symm : P → N) y)
             (fun q => mfderiv I I (Φ'.symm : P → N) y (v q)) := by
     intro y hyVP v
@@ -295,95 +295,95 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
       exact hw
     rw [D₂.forward.pullback_apply ((Φ'.symm : P → N) y) hyK₂
         (fun q => mfderiv I I (Φ'.symm : P → N) y (v q))]
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [MetricCompatibility.Tensor.metricTensorField_apply]
     have hr : (Φ' : N → P) ((Φ'.symm : P → N) y) = y := Φ'.right_inv' hyt
     rw [happ (v 0), happ (v 1), hr]
   have hgKrtow : ∀ (hNVP : Nonempty VP) (a : ℕ) (y : P) (hy : y ∈ (VP : Set P)),
-      tensor02CovDerivNormWith (I := I) a
-          (Tensor0SBundle.metricTensorField (I := I) h') G₂r G₂r y
-        = tensor02CovDerivNormWith (I := I) a D₂.forward.pullback h h
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a
+          (MetricCompatibility.Tensor.metricTensorField (I := I) h') G₂r G₂r y
+        = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a D₂.forward.pullback h h
             ((Φ'.symm : P → N) y) := by
     intro hNVP a y hy
-    exact tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph (I := I) Φ'.symm (V := VP)
+    exact DifferentialGeometry.Geometry.Metric.Pullback.tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph (I := I) Φ'.symm (V := VP)
       (fun z hz => (hVPimgK₂ z hz).2.2) h D₂.forward.pullback
-      (Tensor0SBundle.metricTensorField (I := I) h') G₂r hgptr hG₂rV a y hy
+      (MetricCompatibility.Tensor.metricTensorField (I := I) h') G₂r hgptr hG₂rV a y hy
   have hc0'_nonneg : 0 ≤ c0' := D₂.forward.c0_nonneg
   have hc0_nonneg : 0 ≤ c0 := D₁.forward.c0_nonneg
   have hequivF5r : ∀ y ∈ (VP : Set P), ∀ v : TangentSpace I y,
       (1 + q)⁻¹ * G₂r.inner y v v ≤ h'.inner y v v ∧
         h'.inner y v v ≤ (1 + q) * G₂r.inner y v v := by
     intro y hy v
-    exact metric_equiv_of_div_one_sub_le hc0'_half hq0 hq_c0
+    exact MetricApproximation.Composition.metric_equiv_of_div_one_sub_le hc0'_half hq0 hq_c0
       (DifferentialGeometry.metric_inner_self_nonneg (I := I) h' y v) (hEqG₂r y hy v)
   have hδ₀rF5 : ∀ y ∈ (VP : Set P), ∀ r : ℕ, 0 < r → r ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y (2 + r)
-        (iterCov (I := I) h' 2 δ₀r r y)) ≤ q := by
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h' y (2 + r)
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) h' 2 δ₀r r y)) ≤ q := by
     intro y hyVP r hr0 hrp
     obtain ⟨hyK₂, hyU₁image, hyt⟩ := hVPimgK₂ y hyVP
     have hyΦ'K₂ : y ∈ (Φ' : N → P) '' (K₂ : Set N) :=
       ⟨(Φ'.symm : P → N) y, hyK₂, Φ'.right_inv' hyt⟩
     obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
-    have hsub := iterCov_sub (I := I) h' 2 D₂.reverse.pullback
-      (Tensor0SBundle.metricTensorField (I := I) h') (r' + 1)
-    rw [hδ₀rdef, hsub, iterCov_metric_zero, sub_zero]
+    have hsub := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_sub (I := I) h' 2 D₂.reverse.pullback
+      (MetricCompatibility.Tensor.metricTensorField (I := I) h') (r' + 1)
+    rw [hδ₀rdef, hsub, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_metric_zero, sub_zero]
     obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) h' y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) h' y
+    have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) h' basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) D₂.reverse.pullback h' (r' + 1) basis hinv]
-    calc tensor02CovDerivNormWith (I := I) (r' + 1) D₂.reverse.pullback h' h' y
+    rw [← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.tensor02CovDerivNormWith_eq_iterCov (I := I) D₂.reverse.pullback h' (r' + 1) basis hinv]
+    calc DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) (r' + 1) D₂.reverse.pullback h' h' y
         ≤ cov' := D₂.reverse.cov_small (r' + 1) (by omega) hrp y hyΦ'K₂
       _ ≤ q := hq_cov
   have hgKrF5 : ∀ (hNVP : Nonempty VP), ∀ y ∈ (VP : Set P), ∀ j : ℕ, 1 ≤ j → j ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y (2 + j)
-        (iterCov (I := I) G₂r 2 (Tensor0SBundle.metricTensorField (I := I) h') j y))
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) G₂r y (2 + j)
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) G₂r 2 (MetricCompatibility.Tensor.metricTensorField (I := I) h') j y))
         ≤ q := by
     intro hNVP y hyVP j hj1 hjp
     obtain ⟨hyK₂, _, _⟩ := hVPimgK₂ y hyVP
     obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) G₂r y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) G₂r y
+    have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) G₂r basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I)
-      (Tensor0SBundle.metricTensorField (I := I) h') G₂r j basis hinv]
+    rw [← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.tensor02CovDerivNormWith_eq_iterCov (I := I)
+      (MetricCompatibility.Tensor.metricTensorField (I := I) h') G₂r j basis hinv]
     rw [hgKrtow hNVP j y hyVP]
-    calc tensor02CovDerivNormWith (I := I) j D₂.forward.pullback h h
+    calc DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) j D₂.forward.pullback h h
           ((Φ'.symm : P → N) y)
         ≤ cov' := D₂.forward.cov_small j hj1 hjp ((Φ'.symm : P → N) y) hyK₂
       _ ≤ q := hq_cov
   have hδ₁rF5 : ∀ (hNVP : Nonempty VP), ∀ y ∈ (VP : Set P), ∀ k : ℕ, k ≤ p →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y (2 + k)
-        (iterCov (I := I) G₂r 2 δ₁r k y)) ≤ e1 := by
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) G₂r y (2 + k)
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) G₂r 2 δ₁r k y)) ≤ e1 := by
     intro hNVP y hyVP k hkp
     obtain ⟨hyK₂, hyU₁image, hyt⟩ := hVPimgK₂ y hyVP
     obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) G₂r y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) G₂r y
+    have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) G₂r basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) δ₁r G₂r k basis hinv]
+    rw [← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.tensor02CovDerivNormWith_eq_iterCov (I := I) δ₁r G₂r k basis hinv]
     rw [hδ₁rtow hNVP k y hyVP]
     rcases Nat.eq_zero_or_pos k with hk0 | hk1
     · subst hk0
       have hc0 := D₁.reverse.c0_small ((Φ'.symm : P → N) y) hyU₁image
-      calc tensor02CovDerivNormWith (I := I) 0 δN₁r h h ((Φ'.symm : P → N) y)
-          = metricTensorErrorNorm (I := I) D₁.reverse.pullback h
+      calc DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) 0 δN₁r h h ((Φ'.symm : P → N) y)
+          = DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) D₁.reverse.pullback h
               ((Φ'.symm : P → N) y) := by
-            unfold tensor02CovDerivNormWith metricTensorErrorNorm
+            unfold DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm
             congr 1
         _ ≤ c0 := hc0
         _ ≤ e1 := he1_c0
-    · calc tensor02CovDerivNormWith (I := I) k δN₁r h h ((Φ'.symm : P → N) y)
-          = tensor02CovDerivNormWith (I := I) k D₁.reverse.pullback h h
+    · calc DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) k δN₁r h h ((Φ'.symm : P → N) y)
+          = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) k D₁.reverse.pullback h h
               ((Φ'.symm : P → N) y) := by
             obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
-            have hfield : tensor02CovDeriv (I := I) δN₁r h (k' + 1)
-                = tensor02CovDeriv (I := I) D₁.reverse.pullback h (k' + 1) := by
-              rw [hδN₁rdef, tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_sub,
-                covDerivOfField_eq_iterCov (I := I) h
-                  (Tensor0SBundle.metricTensorField (I := I) h) (k' + 1),
-                iterCov_metric_zero]
+            have hfield : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDeriv (I := I) δN₁r h (k' + 1)
+                = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDeriv (I := I) D₁.reverse.pullback h (k' + 1) := by
+              rw [hδN₁rdef, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_sub,
+                DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.covDerivOfField_eq_iterCov (I := I) h
+                  (MetricCompatibility.Tensor.metricTensorField (I := I) h) (k' + 1),
+                DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_metric_zero]
               simp
-            unfold tensor02CovDerivNormWith
+            unfold DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith
             rw [hfield]
         _ ≤ cov := D₁.reverse.cov_small k hk1 hkp ((Φ'.symm : P → N) y) hyU₁image
         _ ≤ e1 := he1_cov
@@ -395,12 +395,12 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
     (fun y hy k hkp => hδ₁rF5 ⟨⟨y, hy⟩⟩ y hy k hkp)
   have hgermzr : ∀ (a : ℕ) (y : P), y ∈ (VP : Set P) →
       ∀ slots : Fin (a + 2) → TangentSpace I y,
-      Tensor0SBundle.Tensor0SSpace.eval
-        (covDerivOfField (I := I) h' (P₂r - D₂.reverse.pullback) a y) slots = 0 := by
+      TensorField.Tensor0SSpace.eval
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) h' (P₂r - D₂.reverse.pullback) a y) slots = 0 := by
     intro a y hyVP slots
     have : Nonempty VP := ⟨⟨y, hyVP⟩⟩
     have hA0 : ∀ (q : VP) (w : Fin 2 → TangentSpace I q),
-        (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := VP) (n := (∞ : WithTop ℕ∞)) 2) q w
           = (P₂r - D₂.reverse.pullback) (q : P) w := by
       intro q w
@@ -413,68 +413,68 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
       with_unfolding_all
         change 0 = P₂r (q : P) w - D₂.reverse.pullback (q : P) w
         exact (sub_eq_zero.mpr hv).symm
-    have hres := covDerivOfField_restrictOpen (I := I) h' VP
-      (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    have hres := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_restrictOpen (I := I) h' VP
+      (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := VP) (n := (∞ : WithTop ℕ∞)) 2)
       (P₂r - D₂.reverse.pullback) hA0 a ⟨y, hyVP⟩ slots
-    change Tensor0SBundle.Tensor0SSpace.eval
-        (covDerivOfField (I := I) (h'.restrictOpen (I := I) VP)
-          (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    change TensorField.Tensor0SSpace.eval
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) (h'.restrictOpen (I := I) VP)
+          (0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
             (I := I) (M := VP) (n := (∞ : WithTop ℕ∞)) 2) a ⟨y, hyVP⟩) slots =
-      Tensor0SBundle.Tensor0SSpace.eval
-        (covDerivOfField (I := I) h' (P₂r - D₂.reverse.pullback) a y) slots at hres
-    rw [← hres, covDerivOfField_zero_tensor]
-    exact Tensor0SBundle.Tensor0SSpace.eval_zero slots
+      TensorField.Tensor0SSpace.eval
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) h' (P₂r - D₂.reverse.pullback) a y) slots at hres
+    rw [← hres, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_zero_tensor]
+    exact TensorField.Tensor0SSpace.eval_zero slots
   have hcovPr : ∀ a : ℕ, 1 ≤ a → a ≤ p → ∀ y ∈ (Ψ : M → P) '' K,
-      tensor02CovDerivNormWith (I := I) a Pr h' h' y ≤ q + e1 * C := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a Pr h' h' y ≤ q + e1 * C := by
     intro a ha1 hap y hyK
     have hyVP : y ∈ (VP : Set P) := by
       obtain ⟨m, hm, rfl⟩ := hyK
       exact ⟨m, hKV hm, rfl⟩
     obtain ⟨a', rfl⟩ : ∃ a', a = a' + 1 := ⟨a - 1, by omega⟩
     have hgermzrI : ∀ slots : Fin (2 + (a' + 1)) → TangentSpace I y,
-        Tensor0SBundle.Tensor0SSpace.eval
-          (iterCov (I := I) h' 2 (P₂r - D₂.reverse.pullback) (a' + 1) y) slots = 0 := by
+        TensorField.Tensor0SSpace.eval
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) h' 2 (P₂r - D₂.reverse.pullback) (a' + 1) y) slots = 0 := by
       intro slots
-      have hfe := covDerivOfField_eq_iterCov (I := I) h'
+      have hfe := DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.covDerivOfField_eq_iterCov (I := I) h'
         (P₂r - D₂.reverse.pullback) (a' + 1)
       have hx1 := DFunLike.congr_fun hfe y
       have hx2 := DFunLike.congr_fun hx1
-        (fun q => slots ((acEquiv (a' + 1)).symm q))
+        (fun q => slots ((DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.acEquiv (a' + 1)).symm q))
       change _ = (ContinuousMultilinearMap.domDomCongr
-        (acEquiv (a' + 1)) _) _ at hx2
+        (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.acEquiv (a' + 1)) _) _ at hx2
       rw [ContinuousMultilinearMap.domDomCongr_apply] at hx2
-      have hslots : (fun q => slots ((acEquiv (a' + 1)).symm
-          ((acEquiv (a' + 1)) q))) = slots := by
+      have hslots : (fun q => slots ((DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.acEquiv (a' + 1)).symm
+          ((DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.acEquiv (a' + 1)) q))) = slots := by
         funext q
         rw [Equiv.symm_apply_apply]
       rw [hslots] at hx2
       exact hx2.symm.trans (hgermzr (a' + 1) y hyVP _)
-    have hdecI : iterCov (I := I) h' 2 Pr (a' + 1) y
-        = iterCov (I := I) h' 2 (δ₀r + δ₁r) (a' + 1) y := by
-      have hsplit : (δ₀r + δ₁r : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E)
+    have hdecI : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) h' 2 Pr (a' + 1) y
+        = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) h' 2 (δ₀r + δ₁r) (a' + 1) y := by
+      have hsplit : (δ₀r + δ₁r : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E)
           (H := H) (I := I) (M := P) (n := (∞ : WithTop ℕ∞)) 2)
-          = (Pr - Tensor0SBundle.metricTensorField (I := I) h')
+          = (Pr - MetricCompatibility.Tensor.metricTensorField (I := I) h')
             - (P₂r - D₂.reverse.pullback) := by
         rw [hδ₀rdef, hδ₁rdef]
-        exact add_sub_add_sub_eq_sub_sub _ _ _ _
-      apply Tensor0SBundle.tensor0SSpace_ext (I := I) (2 + (a' + 1)) y
+        exact MetricApproximation.Composition.add_sub_add_sub_eq_sub_sub _ _ _ _
+      apply TensorField.tensor0SSpace_ext (I := I) (2 + (a' + 1)) y
       intro slots
-      change Tensor0SBundle.Tensor0SSpace.eval
-          (iterCov (I := I) h' 2 Pr (a' + 1) y) slots =
-        Tensor0SBundle.Tensor0SSpace.eval
-          (iterCov (I := I) h' 2 (δ₀r + δ₁r) (a' + 1) y) slots
-      rw [hsplit, iterCov_sub, iterCov_sub, iterCov_metric_zero, sub_zero]
+      change TensorField.Tensor0SSpace.eval
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) h' 2 Pr (a' + 1) y) slots =
+        TensorField.Tensor0SSpace.eval
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) h' 2 (δ₀r + δ₁r) (a' + 1) y) slots
+      rw [hsplit, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_sub, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_sub, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_metric_zero, sub_zero]
       simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
-      rw [Tensor0SBundle.Tensor0SSpace.eval_sub, hgermzrI slots, sub_zero]
+      rw [TensorField.Tensor0SSpace.eval_sub, hgermzrI slots, sub_zero]
     obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) h' y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) h' y
+    have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) h' basis hON
-    rw [tensor02CovDerivNormWith_eq_iterCov (I := I) Pr h' (a' + 1) basis hinv, hdecI]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.tensor02CovDerivNormWith_eq_iterCov (I := I) Pr h' (a' + 1) basis hinv, hdecI]
     exact hCpr y hyVP (a' + 1) (by omega) hap
   have hc0Pr : ∀ y ∈ (Ψ : M → P) '' K,
-      metricTensorErrorNorm (I := I) Pr h' y ≤ c0' + c0 * (1 + q) := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) Pr h' y ≤ c0' + c0 * (1 + q) := by
     intro y hyK
     have hyVP : y ∈ (VP : Set P) := by
       obtain ⟨m, hm, rfl⟩ := hyK
@@ -483,61 +483,61 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
     have hyΦ'K₂ : y ∈ (Φ' : N → P) '' (K₂ : Set N) :=
       ⟨(Φ'.symm : P → N) y, hyK₂, Φ'.right_inv' hyt⟩
     have h3 : P₂r y = D₂.reverse.pullback y := by
-      apply Tensor0SBundle.tensor0SSpace_ext (I := I) 2 y
+      apply TensorField.tensor0SSpace_ext (I := I) 2 y
       intro w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w =
-        Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w
+      change TensorField.Tensor0SSpace.eval (P₂r y) w =
+        TensorField.Tensor0SSpace.eval (D₂.reverse.pullback y) w
       have hp := hP₂rapply _ (hVPKG hyVP) w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w = _ at hp
+      change TensorField.Tensor0SSpace.eval (P₂r y) w = _ at hp
       have hd := D₂.reverse.pullback_apply _ hyΦ'K₂ w
-      change Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w = _ at hd
+      change TensorField.Tensor0SSpace.eval (D₂.reverse.pullback y) w = _ at hd
       exact hp.trans hd.symm
-    have hval : Pr y - Tensor0SBundle.metricTensorField (I := I) h' y
+    have hval : Pr y - MetricCompatibility.Tensor.metricTensorField (I := I) h' y
         = δ₀r y + δ₁r y := by
       simp only [hδ₀rdef, hδ₁rdef, ContMDiffSection.coe_sub, Pi.sub_apply]
       rw [← h3]
-      exact CheegerGromovCompactness.sub_eq_sub_add_sub _ _ _
-    unfold metricTensorErrorNorm
+      exact MetricApproximation.Composition.sub_eq_sub_add_sub _ _ _
+    unfold DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm
     rw [hval]
     obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) h' y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) h' y
+    have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) h' basis hON
-    have htri := sqrt_normSq0S_add_le (I := I) h' (δ₀r y) (δ₁r y) basis hinv
-    have ht0 : Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₀r y)) ≤ c0' := by
+    have htri := DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.sqrt_normSq0S_add_le (I := I) h' (δ₀r y) (δ₁r y) basis hinv
+    have ht0 : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h' y 2 (δ₀r y)) ≤ c0' := by
       have hc := D₂.reverse.c0_small y hyΦ'K₂
-      unfold metricTensorErrorNorm at hc
+      unfold DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm at hc
       have h1 : δ₀r y = D₂.reverse.pullback y
-          - Tensor0SBundle.metricTensorField (I := I) h' y := by
+          - MetricCompatibility.Tensor.metricTensorField (I := I) h' y := by
         simp [hδ₀rdef, ContMDiffSection.coe_sub, Pi.sub_apply]
       rw [h1]
       exact hc
-    have ht1 : Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₁r y))
+    have ht1 : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h' y 2 (δ₁r y))
         ≤ (1 + q) * c0 := by
-      have hMUE : MetricUniformEquivalentOn (I := I) (VP : Set P) G₂r h' (1 + q) :=
+      have hMUE : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) (VP : Set P) G₂r h' (1 + q) :=
         ⟨by linarith, fun z hz v => hequivF5r z hz v⟩
-      have hcompn := MetricUniformEquivalentOn.sqrt_normSq0S_le (I := I) hMUE hyVP (δ₁r y)
-      have hG₂δ : Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y 2 (δ₁r y)) ≤ c0 := by
-        change tensor02CovDerivNormWith (I := I) 0 δ₁r G₂r G₂r y ≤ c0
+      have hcompn := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn.sqrt_normSq0S_le (I := I) hMUE hyVP (δ₁r y)
+      have hG₂δ : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) G₂r y 2 (δ₁r y)) ≤ c0 := by
+        change DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) 0 δ₁r G₂r G₂r y ≤ c0
         rw [hδ₁rtow ⟨⟨y, hyVP⟩⟩ 0 y hyVP]
         have hc := D₁.reverse.c0_small ((Φ'.symm : P → N) y) (hVPimgK₂ y hyVP).2.1
-        calc tensor02CovDerivNormWith (I := I) 0 δN₁r h h ((Φ'.symm : P → N) y)
-            = metricTensorErrorNorm (I := I) D₁.reverse.pullback h
+        calc DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) 0 δN₁r h h ((Φ'.symm : P → N) y)
+            = DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) D₁.reverse.pullback h
                 ((Φ'.symm : P → N) y) := by
-              unfold tensor02CovDerivNormWith metricTensorErrorNorm
+              unfold DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm
               congr 1
           _ ≤ c0 := hc
       have hsq : Real.sqrt ((1 + q) ^ 2) = 1 + q := by
         rw [Real.sqrt_sq (by linarith)]
-      calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₁r y))
+      calc Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h' y 2 (δ₁r y))
           ≤ Real.sqrt ((1 + q) ^ 2)
-            * Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y 2 (δ₁r y)) := hcompn
-        _ = (1 + q) * Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y 2 (δ₁r y)) := by
+            * Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) G₂r y 2 (δ₁r y)) := hcompn
+        _ = (1 + q) * Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) G₂r y 2 (δ₁r y)) := by
             rw [hsq]
         _ ≤ (1 + q) * c0 := mul_le_mul_of_nonneg_left hG₂δ (by linarith)
-    calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₀r y + δ₁r y))
-        ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₀r y))
-          + Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₁r y)) := htri
+    calc Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h' y 2 (δ₀r y + δ₁r y))
+        ≤ Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h' y 2 (δ₀r y))
+          + Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h' y 2 (δ₁r y)) := htri
       _ ≤ c0' + (1 + q) * c0 := add_le_add ht0 ht1
       _ = c0' + c0 * (1 + q) := by ring
   have hc0''0 : 0 ≤ c0'' := by
@@ -559,5 +559,5 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
 
 end Composition
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximationBounds

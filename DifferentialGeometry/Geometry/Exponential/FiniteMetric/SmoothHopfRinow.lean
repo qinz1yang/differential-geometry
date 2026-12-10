@@ -23,15 +23,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem hopfRinow_smooth (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) :
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) :
     ProperSpace M ∧ g.geodesicFlowDomain = univ ∧
       ∀ x y : M, ∃ u : E, g.inner x u u = 1 ∧
         ∀ t ∈ Icc 0 (dist x y), dist x (g.expMap (⟨x, t • u⟩ : TangentBundle I M)) = t ∧
@@ -50,7 +50,7 @@ theorem hopfRinow_smooth (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     rw [ht0, ← hd, hexp0, dist_self]
     exact ⟨rfl, hxy⟩
   obtain ⟨u, hu, hend⟩ :=
-    DifferentialGeometry.Geometry.Topology.soul_unit_minimizing_initial g hEnorm x y hd
+    DifferentialGeometry.Geometry.Exponential.soul_unit_minimizing_initial g hEnorm x y hd
   have hy : g.expMap (⟨x, dist x y • u⟩ : TangentBundle I M) = y :=
     (expMap_smul_eq_intrinsicGeodesic g hEnorm x u (dist x y)).trans hend
   have hlip : ∀ s t : ℝ, dist (g.expMap (⟨x, s • u⟩ : TangentBundle I M))

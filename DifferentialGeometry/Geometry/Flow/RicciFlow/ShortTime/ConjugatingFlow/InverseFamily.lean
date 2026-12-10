@@ -11,11 +11,10 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.ShortTime.ConjugatingFlow
 
 open Bundle Filter
 
@@ -32,7 +31,7 @@ section Gauge
 
 variable [CompactSpace M] [I.Boundaryless]
 
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -48,9 +47,9 @@ theorem ricci_pullback
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
         (Set.Ici (0 : ℝ)) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (Diffeomorph.pushforward (Φ_fam t)
-            (deTurckVF (I := I)
-              (Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) g_bg)
+          (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ_fam t)
+            (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
+              (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) g_bg)
             ((Φ_fam t : M → M) x))))
     (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
@@ -58,26 +57,26 @@ theorem ricci_pullback
     (hgram_RF : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_RF p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_RF p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) T ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
         (fun s : ℝ =>
-          (Diffeomorph.pullbackMetric (g_RF s) (Φ_fam s)).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg
-          (Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) x v w)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF s) (Φ_fam s)).inner x v w)
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) x v w)
         (Set.Ici 0) t := by
   let W : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun s =>
-    deTurckVF (I := I) (Diffeomorph.pullbackMetric (g_RF s) (Φ_fam s)) g_bg
+    DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF s) (Φ_fam s)) g_bg
   let hPush : ∀ s : ℝ,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun z : M => TotalSpace.mk' E (E := TangentSpace I) z
-          (Diffeomorph.pushforward (Φ_fam s) (W s) z)) := fun s =>
+          (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ_fam s) (W s) z)) := fun s =>
     DifferentialGeometry.Analysis.ODE.flowFamily_pushforward_contMDiff (I := I) Φ_fam s
       (W s).contMDiff
   let Y : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun s =>
-    ⟨Diffeomorph.pushforward (Φ_fam s) (W s), hPush s⟩
+    ⟨DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ_fam s) (W s), hPush s⟩
   have hYode : ∀ z : M, ∀ s ∈ Set.Ioo (0 : ℝ) T,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) z)
         (Set.Ici (0 : ℝ)) s
@@ -89,17 +88,17 @@ theorem ricci_pullback
   have h_metric := hRF_deriv t ht_Ico ((Φ_fam t : M → M) x)
     (mfderiv I I (Φ_fam t : M → M) x v)
     (mfderiv I I (Φ_fam t : M → M) x w)
-  have h_push := Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt (I := I) (g_RF t) Y T Φ_fam hYode hjoint
+  have h_push := DifferentialGeometry.Geometry.Metric.LieDerivative.flow_metric_pairing_hasDerivWithinAt (I := I) (g_RF t) Y T Φ_fam hYode hjoint
     t ht x v w
-  obtain ⟨Q', hQ'⟩ := evalFormTwoVar_jointFDeriv (I := I) g_RF T Φ_fam hjoint hgram_RF
+  obtain ⟨Q', hQ'⟩ := DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.evalFormTwoVar_jointFDeriv (I := I) g_RF T Φ_fam hjoint hgram_RF
     t ht x v w
-  have h_total := deTurck_evalForm_chain_hasDerivWithinAt (I := I) g_RF Φ_fam
+  have h_total := DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.deTurck_evalForm_chain_hasDerivWithinAt (I := I) g_RF Φ_fam
     t (le_of_lt ht.1) x v w _ _ h_metric h_push hQ'
   have h_ric := DifferentialGeometry.Geometry.Curvature.ricciTensor_pullback
     (I := I) (g_RF t) (Φ_fam t) x v w
   have h_lie :
       lieDerivMetric (I := I)
-          (Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) (W t) x v w =
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) (W t) x v w =
         lieDerivMetric (I := I) (g_RF t) (Y t) ((Φ_fam t : M → M) x)
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w) := by
@@ -119,28 +118,28 @@ theorem ricci_pullback
         + lieDerivMetric (I := I) (g_RF t) (Y t) ((Φ_fam t : M → M) x)
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w)) =
-      deTurckRicciRHS (I := I) g_bg
-        (Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) x v w := by
-    rw [deTurckRicciRHS_apply, ← h_ric, ← h_lie]
+      Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) x v w := by
+    rw [Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS_apply, ← h_ric, ← h_lie]
   have h_total' : HasDerivWithinAt
       (fun s : ℝ => (g_RF s).inner ((Φ_fam s : M → M) x)
         (mfderiv I I (Φ_fam s : M → M) x v)
         (mfderiv I I (Φ_fam s : M → M) x w))
-      (deTurckRicciRHS (I := I) g_bg
-        (Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) x v w)
+      (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF t) (Φ_fam t)) x v w)
       (Set.Ici 0) t := by
     rw [← h_value]
     exact h_total
   have hcurve :
       (fun s : ℝ =>
-        (Diffeomorph.pullbackMetric (g_RF s) (Φ_fam s)).inner x v w) =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF s) (Φ_fam s)).inner x v w) =
       (fun s : ℝ => (g_RF s).inner ((Φ_fam s : M → M) x)
         (mfderiv I I (Φ_fam s : M → M) x v)
         (mfderiv I I (Φ_fam s : M → M) x w)) := by
     funext s
-    exact Diffeomorph.pullbackMetric_inner (I := I) (g_RF s) (Φ_fam s) x v w
+    exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (I := I) (g_RF s) (Φ_fam s) x v w
   rwa [hcurve]
 
 end Gauge
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.ShortTime.ConjugatingFlow

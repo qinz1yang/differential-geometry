@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem solidTorusDiscCircle_apply (p : solidTorusSet.{u}) :
     solidTorusDiscCircle p = (discOfSolidTorus p, unitOf (sphereSecond p.val)) := rfl
@@ -205,7 +205,7 @@ def unitDiscPlanarBase : PlanarBase.{u} 1 where
     rw [cliffordDiscCollarMap_zero_val]
     simp [planarCircleMap, planarCenter, planarRadius, Complex.real_smul]
 
-abbrev cliffordTorusPresentation : TorusPresentation (NoCuts.carrier standardThreeSphereLift.{u}) :=
+abbrev cliffordTorusPresentation : TorusPresentation (Geometrization.carrier standardThreeSphereLift.{u}) :=
   standardThreeSphereLiftRawGraphPresentation.toTorusPresentation
 
 def cliffordLeftPort :
@@ -270,6 +270,6 @@ theorem isCyclic_fundamentalGroup_standardThreeSphereLift_of_twoSolidTori
   have := isCyclic_fundamentalGroup_of_twoSolidTori cliffordTorusPresentation.{u} rfl
     cliffordSolidTorusPiece
   isCyclic_of_surjective (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected
-    (cliffordTorusPresentation.seamTorus ⟨0, Nat.zero_lt_one⟩ torusBase) p) (MulEquiv.surjective _)
+    (cliffordTorusPresentation.seamTorus ⟨0, Nat.zero_lt_one⟩ DehnFilling.torusBase) p) (MulEquiv.surjective _)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -15,8 +15,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_symm_chart_le_of_segment
     (g : SmoothRiemannianMetric I M) (p : M) {x y : E} {K : ℝ} (hK : 0 ≤ K)
     (hsegment : segment ℝ x y ⊆ (extChartAt I p).target)
@@ -104,8 +104,8 @@ theorem riemannianEDistOf_symm_chart_le_of_segment
       convert henorm using 1
     _ = _ := by simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem frozen_displacement_le_of_intrinsic_ball
     (g : SmoothRiemannianMetric I M) (p : M) (s : Set M)
     {K : ℝ} (hK : 1 < K) (c : ℝ≥0) (hc : 0 < c)
@@ -162,8 +162,8 @@ private theorem frozen_displacement_le_of_intrinsic_ball
     simpa only [mul_comm] using hmul
   exact (not_lt_of_ge hdisp) hstrict
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_open_riemannianEDistOf_comparison [RegularSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {K : ℝ} (hK : 1 < K) :
     ∃ U : TopologicalSpace.Opens M, p ∈ U ∧ (U : Set M) ⊆ (chartAt H p).source ∧

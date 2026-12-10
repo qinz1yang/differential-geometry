@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.CircleBundle
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem range_annulusParam {W : CompactCarrier.{u}}
     (R : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundle W)
@@ -28,4 +28,4 @@ theorem range_annulusParam {W : CompactCarrier.{u}}
   exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundle.range_annulusParam
     R e he γ
 
-end DifferentialGeometry.Topology.CircleBundle
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

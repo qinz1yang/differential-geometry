@@ -19,10 +19,9 @@ open Bundle Function Manifold
 open scoped ContDiff Manifold
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 namespace DifferentialGeometry.Geometry
 
@@ -87,7 +86,7 @@ theorem covariantAcceleration_chartCoord
     dsimp only [rep]
     rw [chartRepAt_apply]
     have hcoord :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv
         (I := I) (M := M) (γ := gamma) hgamma (gamma t) hs
     change
       (trivializationAt E (TangentSpace I) (gamma t)).continuousLinearMapAt
@@ -103,9 +102,9 @@ theorem covariantAcceleration_chartCoord
   rw [covariantAcceleration_def]
   change trivToE (I := I) (gamma t) (gamma t)
       (covDerivAlong (I := I) g gamma V t) = _
-  rw [covDerivAlong_chartCoord]
+  rw [ParallelTransport.Derivative.covDerivAlong_chartCoord]
   change chartCovDerivAlong (I := I) g (gamma t) gamma rep t = _
-  rw [chartCovDerivAlong_def, hrepDeriv, hrepSelf]
+  rw [ParallelTransport.chartCovDerivAlong_def, hrepDeriv, hrepSelf]
   rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -175,7 +174,7 @@ private theorem gaussDefectModelValue_add_left
       gaussDefectModelValue gN gM iota x u₁ v +
         gaussDefectModelValue gN gM iota x u₂ v := by
   simp only [gaussDefectModelValue, map_add, add_apply,
-    ChartChristoffel.contraction_add_left]
+    ParallelTransport.contraction_add_left]
   abel
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -187,7 +186,7 @@ private theorem gaussDefectModelValue_smul_left
     gaussDefectModelValue gN gM iota x (a • u) v =
       a • gaussDefectModelValue gN gM iota x u v := by
   simp only [gaussDefectModelValue, map_smul,
-    ChartChristoffel.contraction_smul_left, smul_add, smul_sub]
+    ParallelTransport.contraction_smul_left, smul_add, smul_sub]
   rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -200,7 +199,7 @@ theorem gaussDefectModelValue_add_right
       gaussDefectModelValue gN gM iota x u v₁ +
         gaussDefectModelValue gN gM iota x u v₂ := by
   simp only [gaussDefectModelValue, map_add,
-    ChartChristoffel.contraction_add_right]
+    ParallelTransport.contraction_add_right]
   abel
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -212,7 +211,7 @@ private theorem gaussDefectModelValue_smul_right
     gaussDefectModelValue gN gM iota x u (a • v) =
       a • gaussDefectModelValue gN gM iota x u v := by
   simp only [gaussDefectModelValue, map_smul,
-    ChartChristoffel.contraction_smul_right, smul_add, smul_sub]
+    ParallelTransport.contraction_smul_right, smul_add, smul_sub]
 
 def gaussDefectModel
     (gN : SmoothRiemannianMetric IN N)
@@ -338,7 +337,7 @@ theorem secondFundamentalFormAmbientAt_diagonal_along_curve
     change ContMDiff (modelWithCornersSelf ℝ ℝ) I ∞ (iota ∘ gamma)
     exact hiota.comp hgamma
   have hsourceCoordC2 : ContDiffAt ℝ 2 sourceCoord t := by
-    exact (CovariantDerivativeAlong.contDiffAt_chartCurve
+    exact (ParallelTransport.Derivative.contDiffAt_chartCurve
       (I := IN) (n := ∞) hgamma t).of_le
         (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   have hFC2 : ContDiffAt ℝ 2 F (sourceCoord t) := by
@@ -375,7 +374,7 @@ theorem secondFundamentalFormAmbientAt_diagonal_along_curve
       tangentSpaceModelContinuousLinearEquiv (I := IN) (gamma t) velocity =
         deriv sourceCoord t := by
     have hcoord :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv
         (I := IN) (M := N) (γ := gamma) hgamma (gamma t)
         (mem_chart_source HN (gamma t))
     rw [← trivToE_self_apply_tangentSpaceModel (I := IN)]
@@ -851,7 +850,7 @@ theorem covariantAcceleration_chartCoord_of_contMDiffAt
     dsimp only [rep]
     rw [chartRepAt_apply]
     have hcoord :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := gamma) (hgs.mdifferentiableAt (by norm_num)) (gamma t) hs
     change
       (trivializationAt E (TangentSpace I) (gamma t)).continuousLinearMapAt
@@ -867,9 +866,9 @@ theorem covariantAcceleration_chartCoord_of_contMDiffAt
   rw [covariantAcceleration_def]
   change trivToE (I := I) (gamma t) (gamma t)
       (covDerivAlong (I := I) g gamma V t) = _
-  rw [covDerivAlong_chartCoord]
+  rw [ParallelTransport.Derivative.covDerivAlong_chartCoord]
   change chartCovDerivAlong (I := I) g (gamma t) gamma rep t = _
-  rw [chartCovDerivAlong_def, hrepDeriv, hrepSelf]
+  rw [ParallelTransport.chartCovDerivAlong_def, hrepDeriv, hrepSelf]
   rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -949,7 +948,7 @@ theorem secondFundamentalFormAmbientAt_diagonal_along_curve_of_contMDiffAt
       tangentSpaceModelContinuousLinearEquiv (I := IN) (gamma t) velocity =
         deriv sourceCoord t := by
     have hcoord :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := IN) (M := N) (γ := gamma) (hgamma.mdifferentiableAt (by norm_num)) (gamma t)
         (mem_chart_source HN (gamma t))
     rw [← trivToE_self_apply_tangentSpaceModel (I := IN)]

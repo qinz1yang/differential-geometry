@@ -10,10 +10,9 @@ public section
 
 open scoped Manifold ContDiff Topology Convex
 
-namespace DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Boundary
 
 noncomputable section
 
@@ -22,12 +21,12 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
 theorem mvfderiv_inwardCoord_nonpos_of_isLocalMax
-    {f : M → ℝ} {x : BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M}
+    {f : M → ℝ} {x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M}
     (hmax : IsLocalMax f (x : M)) :
     mvfderiv (modelWithCornersEuclideanHalfSpace n) f (x : M)
-      (inwardCoord x) ≤ 0 := by
-  have hin := inwardCoord_eq x
-  change inwardCoord x = EuclideanSpace.single (0 : Fin n) (1 : ℝ) at hin
+      (DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) ≤ 0 := by
+  have hin := DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord_eq x
+  change DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x = EuclideanSpace.single (0 : Fin n) (1 : ℝ) at hin
   rw [hin]
   apply hmax.mvfderiv_nonpos
   apply mem_posTangentConeAt_of_frequently_mem
@@ -43,26 +42,26 @@ theorem mvfderiv_inwardCoord_nonpos_of_isLocalMax
 
 theorem outwardNormal_eq_levelSetOutwardNormal_of_isLocalMax
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
-    {f : M → ℝ} {x : BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M}
+    {f : M → ℝ} {x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M}
     (hmax : IsLocalMax f (x : M))
     (hf : MDifferentiableAt (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) f (x : M))
     (hreg : mfderiv (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) f (x : M) ≠ 0) :
-    outwardNormal g x = levelSetOutwardNormal g f (x : M) := by
+    DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal g x = levelSetOutwardNormal g f (x : M) := by
   let J := modelWithCornersEuclideanHalfSpace n
-  let V := normalSubspace g x
-  let ν : TangentSpace J (x : M) := outwardNormal g x
+  let V := DifferentialGeometry.Geometry.Boundary.Normal.normalSubspace g x
+  let ν : TangentSpace J (x : M) := DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal g x
   let G : TangentSpace J (x : M) := gradientFun g f (x : M)
-  have hν : ν ∈ V := outwardNormal_mem_normalSubspace g x
+  have hν : ν ∈ V := DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal_mem_normalSubspace g x
   have hG : G ∈ V := by
     intro w
     rw [inner_gradientFun]
-    have hmin : IsLocalMin (fun y : BoundaryManifold J M => -f (y : M)) x := by
+    have hmin : IsLocalMin (fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold J M => -f (y : M)) x := by
       exact hmax.neg.comp_continuous (continuous_subtype_val.continuousAt)
-    have hz := mfderiv_boundary_tangent_eq_zero_at_local_min hmin hf.neg w
-    change mfderiv J 𝓘(ℝ, ℝ) (-f) (x : M) (boundaryInclusionMfderiv x w) = 0 at hz
+    have hz := DifferentialGeometry.Geometry.Boundary.Normal.mfderiv_boundary_tangent_eq_zero_at_local_min hmin hf.neg w
+    change mfderiv J 𝓘(ℝ, ℝ) (-f) (x : M) (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w) = 0 at hz
     rw [mfderiv_neg] at hz
     exact neg_eq_zero.mp hz
-  have hνunit : g.inner (x : M) ν ν = 1 := outwardNormal_norm_one g x
+  have hνunit : g.inner (x : M) ν ν = 1 := DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal_norm_one g x
   have hνne : ν ≠ 0 := by
     intro hz
     rw [hz, map_zero] at hνunit
@@ -73,7 +72,7 @@ theorem outwardNormal_eq_levelSetOutwardNormal_of_isLocalMax
     intro hz
     exact hνne (congrArg Subtype.val hz)
   obtain ⟨c, hc⟩ := exists_smul_eq_of_finrank_eq_one
-    (normalSubspace_finrank_one g x) hνV GV
+    (DifferentialGeometry.Geometry.Boundary.Normal.normalSubspace_finrank_one g x) hνV GV
   have hcG : c • ν = G := congrArg Subtype.val hc
   have hGpos : 0 < g.inner (x : M) G G := by
     exact lt_of_le_of_ne (normGradSqFun_nonneg g f (x : M))
@@ -83,14 +82,14 @@ theorem outwardNormal_eq_levelSetOutwardNormal_of_isLocalMax
     have hGzero : G = 0 := by simpa only [hz, zero_smul] using hcG.symm
     rw [hGzero, map_zero] at hGpos
     exact (lt_irrefl 0) hGpos
-  have hνin : g.inner (x : M) ν (inwardCoord x) < 0 :=
-    outwardNormal_inner_inwardCoord_neg g x
-  have hGin : g.inner (x : M) G (inwardCoord x) ≤ 0 := by
+  have hνin : g.inner (x : M) ν (DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) < 0 :=
+    DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal_inner_inwardCoord_neg g x
+  have hGin : g.inner (x : M) G (DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) ≤ 0 := by
     rw [inner_gradientFun]
     exact mvfderiv_inwardCoord_nonpos_of_isLocalMax hmax
   have hcpos : 0 < c := by
-    have heq : g.inner (x : M) G (inwardCoord x) =
-        c * g.inner (x : M) ν (inwardCoord x) := by
+    have heq : g.inner (x : M) G (DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) =
+        c * g.inner (x : M) ν (DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) := by
       rw [← hcG, map_smul, smul_apply, smul_eq_mul]
     rw [heq] at hGin
     exact lt_of_le_of_ne (nonneg_of_mul_nonpos_left hGin hνin) (Ne.symm hcne)
@@ -108,4 +107,4 @@ theorem outwardNormal_eq_levelSetOutwardNormal_of_isLocalMax
 
 end
 
-end DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+end DifferentialGeometry.Geometry.Boundary

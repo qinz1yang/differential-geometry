@@ -16,17 +16,18 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section Worldline
 
-theorem ObservedHistory.scalar_le_two_mul_of_localDeriv (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_le_two_mul_of_localDeriv (H : EventData.ObservedHistory.{u})
     (j : Fin H.eventCount) {Ctime : ℝ≥0} {s v M : ℝ} (hM : 0 < M)
     (hs0 : H.time j.castSucc ≤ s) (hsv : s ≤ v) (hv2 : v < H.time j.succ)
     (y : (H.stage j.castSucc).Carrier)
@@ -55,9 +56,9 @@ end Worldline
 section WindowScalLocal
 
 theorem windowScal_of_pickedTop_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (hC2 : 0 ≤ C2') (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon}
+    (hC2 : 0 ≤ C2') (H : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) {R L Lc : ℝ} (hR : 0 < R)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
@@ -125,7 +126,7 @@ theorem windowScal_of_pickedTop_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     rwa [mul_div_cancel₀ _ hq.ne'] at h
   have hwl : ∀ r ∈ Icc s v, (H.event j).incoming.flow.scalar r x ≤ 2 * (Λ * q) :=
     H.scalar_le_two_mul_of_localDeriv j hΛq hs0.le hsv hv2 x (fun r hr hMr =>
-      ObservedHistory.scalar_deriv_le_of_good_slab H haT hsT has seedTrace y R L hgood j r
+      EventData.ObservedHistory.scalar_deriv_le_of_good_slab H haT hsT has seedTrace y R L hgood j r
         (hs0.trans hr.1) (hr.2.trans hv2) (haS.trans hr.1.le) (hr.2.le.trans hvσ)
         (hσL.trans hr.1.le) h1 h2 x
         ((hGx r ⟨hr.1.le, hr.2.le⟩).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLcL)))
@@ -155,10 +156,10 @@ theorem windowScal_of_pickedTop_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
   have hball : ∀ w : (H.stage j.castSucc).Carrier, w ∈ riemannianClosedBallOf
       ((H.event j).incoming.flow.metric s) x (ρ / Real.sqrt (2 * (Λ * q))) →
       (H.event j).incoming.flow.scalar s w ≤ 3 * (2 * (Λ * q)):= fun w0 hw0 =>
-    scalar_le_on_ball_of_gradient_bound_on_region (H.event j).incoming.flow hC2 hQ0 U hU
+    Local.scalar_le_on_ball_of_gradient_bound_on_region (H.event j).incoming.flow hC2 hQ0 U hU
     (fun w hwU hw ξ => by
       have hRw : Cg * R ≤ (H.event j).incoming.flow.scalar s w := by linarith
-      have hg := ObservedHistory.gradient_of_hgood_slab_Cg (Ctime' := Ctime') hC2 H haT hsT
+      have hg := EventData.ObservedHistory.gradient_of_hgood_slab_Cg (Ctime' := Ctime') hC2 H haT hsT
         has seedTrace y R L hgood j s hs0 (hsv.trans_lt hv2) haS (hsv.trans hvσ) hσL h1 h2 w hwU
         hRw ξ
       rw [Real.coe_toNNReal _ hC2] at hg
@@ -197,7 +198,7 @@ end WindowScalLocal
 
 section StoppedFirstExit
 
-theorem ObservedHistory.firstExit_distance_stopped (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.firstExit_distance_stopped (H : EventData.ObservedHistory.{u})
     (e : Fin H.eventCount) {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t)
     (ha : H.time e.castSucc < a) (ht : t < H.time e.succ) (p q : (H.stage e.castSucc).Carrier)
     {X : ℝ≥0∞}
@@ -206,7 +207,7 @@ theorem ObservedHistory.firstExit_distance_stopped (H : ObservedHistory.{u})
     (hRic : ∀ s ∈ Ioo a t,
       (∀ s' ∈ Icc s t,
         riemannianEDistOf ((H.event e).incoming.flow.metric s') p q < X) →
-      ∀ z : (H.stage e.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+      ∀ z : (H.stage e.castSucc).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf ((H.event e).incoming.flow.metric s) p z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf ((H.event e).incoming.flow.metric s) q z < ENNReal.ofReal ℓ) →
       ricciTensor ((H.event e).incoming.flow.metric s) z ξ ξ ≤
@@ -221,21 +222,21 @@ theorem ObservedHistory.firstExit_distance_stopped (H : ObservedHistory.{u})
       (fun r hr z ξ hz => hRic r ⟨hs.1.trans_lt hr.1, hr.2⟩
         (fun s' hs' => hG s' ⟨hr.1.trans_le hs'.1, hs'.2⟩) z ξ hz))
     (fun s hs hG => by
-      obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left (H.event e).incoming.flow
+      obtain ⟨s₁, has₁, hs₁, hnear⟩ := Local.edist_lt_near_left (H.event e).incoming.flow
         (H.event e).incoming.equation hs.1
         (fun r hr => ⟨ha.trans_le hr.1, lt_of_le_of_lt (hr.2.trans hs.2) ht⟩) p q
         (hG s ⟨le_rfl, hs.2⟩)
       exact ⟨s₁, ⟨has₁, hs₁⟩, hnear⟩)
 
-theorem ObservedHistory.seed_closure_firstExit_stopped (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.seed_closure_firstExit_stopped (H : EventData.ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (j : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ j.castSucc)
     (h2 : j.castSucc ≤ H.activeStage Tn) (w x : (H.stage j.castSucc).Carrier)
     {dσ : ℝ≥0∞} {A R Q L C Rad B τ v : ℝ} (hdσ : dσ = ENNReal.ofReal A) (hA : 0 ≤ A)
@@ -271,7 +272,7 @@ theorem ObservedHistory.seed_closure_firstExit_stopped (H : ObservedHistory.{u})
     nlinarith
   have hr : 0 < r := hsmall.1
   have hQr : 2500 * K ≤ Q * r ^ 2 := hRr.trans (mul_le_mul_of_nonneg_right hRQ (sq_nonneg r))
-  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hQ hr hQr
+  obtain ⟨hℓr, hKr, hKℓ, -⟩ := LongTime.Dist.seq_scale_bounds hK1 hQ hr hQr
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
@@ -289,7 +290,7 @@ theorem ObservedHistory.seed_closure_firstExit_stopped (H : ObservedHistory.{u})
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt K * max B 0 := by positivity
     linarith
-  have hdrift := drift_le (by linarith : (0 : ℝ) < K) hR hRQ hτB
+  have hdrift := Local.drift_le (by linarith : (0 : ℝ) < K) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hrad' : Rad / Real.sqrt Q ≤ max Rad 0 / Real.sqrt R :=
@@ -351,23 +352,23 @@ end StoppedFirstExit
 
 section SeedClosureLocal
 
-theorem PickedBallTop.mono_radius {Λ A Rad : ℝ} {K : RetainedCoreHistory.{u}}
+theorem PickedBallTop.mono_radius {Λ A Rad : ℝ} {K : Surgery.Topology.RetainedCoreHistory.{u}}
     {j : Fin K.eventCount} {v : ℝ} {w : (K.stage j.castSucc).Carrier} (hRA : Rad ≤ A)
     (h : PickedBallTop Λ A K j v w) : PickedBallTop Λ Rad K j v w := fun x hx =>
   h x (lt_of_lt_of_le hx (ENNReal.ofReal_le_ofReal
     (div_le_div_of_nonneg_right hRA (Real.sqrt_nonneg _))))
 
 theorem pickedBallWindowSeedAll_of_firstExit_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
-    {Cg : ℝ} (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
+    {Cg : ℝ} (hC2 : 0 ≤ C2') (K : Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) K.toHistory.horizon) (x : (K.toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+      Surgery.Topology.InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
         (a₀ + t) x)
     (y : (K.toHistory.stageAt σ).Carrier) {R L Lc : ℝ} (hR : 0 < R)
     (hgood : ∀ (v : Icc (0 : ℝ) K.toHistory.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
@@ -451,16 +452,16 @@ theorem pickedBallWindowSeedAll_of_firstExit_local {eps C1' C2' : ℝ} {Ctime' :
   exact hcl.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLcL))
 
 theorem pickedBallWindowSeed_of_firstExit_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
-    {Cg : ℝ} (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
+    {Cg : ℝ} (hC2 : 0 ≤ C2') (K : Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) K.toHistory.horizon) (x : (K.toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+      Surgery.Topology.InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
         (a₀ + t) x)
     (y : (K.toHistory.stageAt σ).Carrier) {R L Lc : ℝ} (hR : 0 < R)
     (hgood : ∀ (v : Icc (0 : ℝ) K.toHistory.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
@@ -512,22 +513,22 @@ end SeedClosureLocal
 section ConsumerG2
 
 theorem pickedBallGrad_of_firstExit_local {Cg β : ℝ} {Cgrad : ℝ≥0}
-    (K : ℕ → RetainedCoreHistory.{u})
+    (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
     {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
-    {seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    {seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC20 : 0 ≤ C2) (hC2 : C2 ≤ (Cgrad : ℝ)) (n : ℕ) {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) (K n).toHistory.horizon)
       (x : ((K n).toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage t) t)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage t) t)
         (a₀ + t) x)
     (j : Fin (K n).eventCount) (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j.castSucc)
     (h2 : j.castSucc ≤ (K n).toHistory.activeStage (Tn n))
@@ -566,4 +567,4 @@ section RelationPICKT1
 
 end RelationPICKT1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

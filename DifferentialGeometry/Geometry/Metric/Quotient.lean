@@ -136,10 +136,10 @@ theorem pullbackMetric_localPullMetric_of_comp_eq
     (g : SmoothRiemannianMetric J P) (f : M → P)
     (hf : IsLocalDiffeomorph I J ∞ f) (Φ : M ≃ₘ⟮I, I⟯ M)
     (hcomp : f ∘ (Φ : M → M) = f) :
-    Diffeomorph.pullbackMetric (localPullMetric g f hf) Φ = localPullMetric g f hf := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (localPullMetric g f hf) Φ = localPullMetric g f hf := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner, localPullMetric_inner, localPullMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, localPullMetric_inner, localPullMetric_inner]
   have hd := mfderiv_comp x
     (hf.contMDiff.mdifferentiableAt (by simp))
     (Φ.contMDiff.mdifferentiableAt (by simp))
@@ -203,7 +203,7 @@ theorem localPushInner_eq_of_fiber_preserving_isometry
     (hf : IsLocalDiffeomorph I I ∞ f)
     (Phi : M ≃ₘ⟮I, I⟯ M)
     (hcomp : f ∘ (Phi : M → M) = f)
-    (hmetric : Diffeomorph.pullbackMetric g Phi = g)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi = g)
     (x : M) :
     congrFun hcomp x ▸ localPushInner g f hf (Phi x) =
       localPushInner g f hf x := by
@@ -231,7 +231,7 @@ theorem localPushInner_eq_of_fiber_preserving_isometry
     rw [A.apply_symm_apply, hAC, B.apply_symm_apply]
   have hisometry (u z : TangentSpace I x) :
       g.inner (Phi x) (C u) (C z) = g.inner x u z := by
-    have h := Diffeomorph.pullbackMetric_inner g Phi x u z
+    have h := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner g Phi x u z
     rw [hmetric] at h
     change g.inner (Phi x) (mfderiv I I Phi x u)
       (mfderiv I I Phi x z) = g.inner x u z
@@ -252,7 +252,7 @@ theorem metricFiberCompatible_of_coveringDeckGroup_invariant
     (g : SmoothRiemannianMetric I M) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f) (hcover : IsCoveringMap f)
     (hinvariant : ∀ γ : coveringDeckGroup f,
-      Diffeomorph.pullbackMetric g (coveringDeckGroupDiffeomorph hf γ) = g) :
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (coveringDeckGroupDiffeomorph hf γ) = g) :
     metricFiberCompatible g f hf := by
   intro x y hxy
   obtain ⟨γ, hγ⟩ := (coveringDeckGroup_apply_eq_iff hcover).mp hxy
@@ -271,7 +271,7 @@ theorem metricFiberCompatible_quotientMk_of_invariant
     [ContMDiffConstSMul I ∞ G M]
     (g : SmoothRiemannianMetric I M)
     (hinvariant : ∀ gamma : G,
-      Diffeomorph.pullbackMetric g
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g
         (MulAction.smulDiffeomorph (n := ∞) I gamma) = g) :
     metricFiberCompatible g
       (Quotient.mk'' : M → MulAction.orbitRel.Quotient G M)
@@ -370,7 +370,7 @@ noncomputable def LocalSection.ofLocal
   let U : Opens N :=
     ⟨(Phi : M → N) '' (V : Set M), image_opens_isOpen Phi Set.Subset.rfl⟩
   let e : V ≃ₘ⟮I, I⟯ U :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi Set.Subset.rfl
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Phi Set.Subset.rfl
   refine
     { U := U
       V := V
@@ -460,12 +460,12 @@ theorem pullback_inner_eval
     [T2Space M] [T2Space N]
     (g : SmoothRiemannianMetric I M) (z : S.U)
     (v w : TangentSpace I z) :
-    (Diffeomorph.pullbackMetricCross
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (g.restrictOpen (I := I) S.V) S.s).inner z v w =
       g.inner (S.toSource z)
         (mfderiv I I S.toSource z v)
         (mfderiv I I S.toSource z w) := by
-  rw [Diffeomorph.pullbackMetricCross_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     SmoothRiemannianMetric.restrictOpen_inner,
     S.mfderiv_toSource_apply, S.mfderiv_toSource_apply]
   rfl
@@ -478,7 +478,7 @@ theorem descendedInner_locally_eq
     (hcompat : metricFiberCompatible g f hf)
     (z : S.U) (v w : TangentSpace I (z : N)) :
     descendedInner g f hf hsurj (z : N) v w =
-      (Diffeomorph.pullbackMetricCross
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (g.restrictOpen (I := I) S.V) S.s).inner z
           (tangentOpenEquiv S.U z v) (tangentOpenEquiv S.U z w) := by
   have hsec := S.isSec z
@@ -515,7 +515,7 @@ theorem descendedInner_coeff
         (Geometry.frameVec (I := I) x₀ i (z : N))
         (Geometry.frameVec (I := I) x₀ j (z : N))) =
       fun z : S.U =>
-        (Diffeomorph.pullbackMetricCross
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (g.restrictOpen (I := I) S.V) S.s).inner z
           (tangentOpenEquiv S.U z
             (Geometry.frameVec (I := I) x₀ i (z : N)))
@@ -525,7 +525,7 @@ theorem descendedInner_coeff
     exact S.descendedInner_locally_eq g hf hsurj hcompat z _ _
   rw [hfun]
   exact CovariantDerivative.metric_inner_contMDiffAt
-    (Diffeomorph.pullbackMetricCross
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (g.restrictOpen (I := I) S.V) S.s)
     (Geometry.frameVec_sub_cmdiffAt (I := I) S.U x₀ i hy S.mem)
     (Geometry.frameVec_sub_cmdiffAt (I := I) S.U x₀ j hy S.mem)
@@ -703,8 +703,8 @@ theorem le_edistOf_of_coveringMap_localPullMetric
   obtain ⟨x', hx', hshort⟩ := exists_lift_edist_lt g h hf hcover hpull rfl hlt
   exact (not_lt_of_ge (hlower x' hx')) hshort
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.of_coveringMap_localPullMetric
     [FiniteDimensional Real F]
     [T2Space M] [SigmaCompactSpace M]
@@ -829,7 +829,7 @@ theorem pullbackMetricCross_eq_of_common_local_isometry
     (hq : localPullMetric k q hqld = h)
     (hqsurj : Function.Surjective q)
     (he : ∀ x, e (q x) = p x) :
-    Diffeomorph.pullbackMetricCross g e = k := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e = k := by
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
   obtain ⟨x, rfl⟩ := hqsurj y
@@ -853,7 +853,7 @@ theorem pullbackMetricCross_eq_of_common_local_isometry
       mfderiv J I p x (D.symm u) at hd
     erw [hD] at hd
     exact hd
-  rw [Diffeomorph.pullbackMetricCross_inner, heD, heD, he x,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, heD, heD, he x,
     ← localPullMetric_inner g p hpld x (D.symm v) (D.symm w), hp,
     ← hq, localPullMetric_inner k q hqld x (D.symm v) (D.symm w),
     hD v, hD w]
@@ -898,20 +898,20 @@ theorem min_le_dist_of_ball_image_eq_of_lipschitz_invariant
     simpa [mul_comm] using (lt_div_iff₀ hc).mp haδ
   linarith
 
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+open DifferentialGeometry.Topology.Covering.UniversalCover
 
 theorem metricFiberCompatible_proj_of_deck_invariant {E H : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [LocallyPathConnectedSpace M] [Riemannian.Topology.SemilocallySimplyConnectedSpace M]
-    [Inhabited M] (g : SmoothRiemannianMetric I (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M))
+    [LocallyPathConnectedSpace M] [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
+    [Inhabited M] (g : SmoothRiemannianMetric I (DifferentialGeometry.Topology.Covering.UniversalCover M))
     (hinv : ∀ a : FundamentalGroup M (default : M),
-      Diffeomorph.pullbackMetric g (deckDiffeo (I := I) a) = g) :
-    metricFiberCompatible g DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj (proj_localDiffeo (I := I)) := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (deckDiffeo (I := I) a) = g) :
+    metricFiberCompatible g DifferentialGeometry.Topology.Covering.UniversalCover.proj (proj_localDiffeo (I := I)) := by
   intro x y hxy
   obtain ⟨a, rfl⟩ := (proj_eq_iff_smul y x).mp hxy.symm
-  exact localPushInner_eq_of_fiber_preserving_isometry g DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj (proj_localDiffeo (I := I))
+  exact localPushInner_eq_of_fiber_preserving_isometry g DifferentialGeometry.Topology.Covering.UniversalCover.proj (proj_localDiffeo (I := I))
     (deckDiffeo (I := I) a) (funext fun _ => rfl) (hinv a) y
 
 end DifferentialGeometry.Geometry

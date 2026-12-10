@@ -9,11 +9,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
 open _root_.Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -23,7 +23,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  {F : PointedRiemannianConvergenceMaps (I := I) X L subseq}
+  {F : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -32,7 +32,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
-    (C : MetricConvergenceData F)
+    (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i)
@@ -45,14 +45,14 @@ theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
     ∀ x : L.M, metricAlgebraicCurvatureTensorAt L.metric x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
   have hconv (K : Set L.M) (hK : IsCompact K) (m : ℕ) :
-      metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F) K m := by
+      Convergence.metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F) K m := by
     have hc := C.converges K hK m
     rwa [show C.domain = CanonicalMetricCompactness.canonicalSourceData F from
       funext hcanonical] at hc
   intro x
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
-  have hscalar := pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
+  have hscalar := Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
   have hbounded : ∀ᶠ k in atTop,
       metricScalarAt (X.obj (subseq k)).metric (F.map k x) ≤ metricScalarAt L.metric x + 1 :=
     (hscalar.eventually_lt_const (by linarith)).mono fun _ h => h.le
@@ -65,10 +65,10 @@ theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
       (𝓝 (algebraicCurvatureIdentityQuadraticEval L.metric c v w)) := by
     unfold algebraicCurvatureIdentityQuadraticEval
     refine tendsto_finsetSum _ fun i _ => tendsto_finsetSum _ fun j _ => ?_
-    exact (((pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (v j)).mul
-      (pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (w j))).sub
-      ((pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (w j)).mul
-        (pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (v j)))).const_mul _
+    exact (((Convergence.pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (v j)).mul
+      (Convergence.pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (w j))).sub
+      ((Convergence.pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (w j)).mul
+        (Convergence.pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (v j)))).const_mul _
   have hcurvature := pointedCurvatureOperatorQuadraticEval_tendsto_of_canonical_metric_convergence
     (fun K hK => hconv K hK 2) x n c v w
   have hlimit := hcurvature.add (hsmall.mul hidentity)
@@ -81,7 +81,7 @@ theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sectional_nonnegative_of_pointed_admissible_pinching_eventually
-    (C : MetricConvergenceData F)
+    (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i)
@@ -104,7 +104,7 @@ theorem sectional_nonnegative_of_pointed_admissible_pinching_eventually
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sectional_nonnegative_of_pointed_admissible_pinching
-    (C : MetricConvergenceData F)
+    (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i)
@@ -117,6 +117,6 @@ theorem sectional_nonnegative_of_pointed_admissible_pinching
   exact sectional_nonnegative_of_pointed_admissible_pinching_eventually C hcanonical hPhi
     Q hQpos hQ (Eventually.of_forall fun k => hpinching (subseq k))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
 end

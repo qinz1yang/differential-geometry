@@ -14,10 +14,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 
-open Bundle
+
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -40,18 +40,18 @@ theorem exists_smooth_riemannian_metric_eq_pullback_on_compact
   let W : TopologicalSpace.Opens N :=
     ⟨(Φ : M → N) '' (U : Set M), image_opens_isOpen Φ (fun _ hx => hx)⟩
   have hU : (U : Set M) ⊆ Φ.source := fun _ hx => hx
-  let F : Diffeomorph I I U W ∞ := PartialDiffeomorph.toOpensDiffeo Φ hU
+  let F : Diffeomorph I I U W ∞ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   let _ : T2Space W := F.toHomeomorph.t2Space
   let gU : SmoothRiemannianMetric I U :=
-    Diffeomorph.pullbackMetricCross (h.restrictOpen (I := I) W) F
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen (I := I) W) F
   have hF (z : U) (u : TangentSpace I z) :
       mfderiv I I (F : U → W) z u = mfderiv I I (Φ : M → N) (z : M) u :=
-    PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU z u
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU z u
   have hgU (x : U) (v w : TangentSpace I x) :
       gU.inner x v w = h.inner ((Φ : M → N) x)
         (mfderiv I I (Φ : M → N) x v) (mfderiv I I (Φ : M → N) x w) := by
-    change (Diffeomorph.pullbackMetricCross (h.restrictOpen (I := I) W) F).inner x v w = _
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen (I := I) W) F).inner x v w = _
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
     change h.inner (Φ (x : M)) (mfderiv I I (F : U → W) x v)
         (mfderiv I I (F : U → W) x w) = h.inner (Φ (x : M))
         (mfderiv I I (Φ : M → N) (x : M) v) (mfderiv I I (Φ : M → N) (x : M) w)
@@ -69,9 +69,9 @@ theorem exists_metric_tensor_field_eq_pullback_on_compact
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞)) {K : Set M}
     (hK : IsCompact K) (hKs : K ⊆ Φ.source)
     (h : SmoothRiemannianMetric I N) (gM : SmoothRiemannianMetric I M) :
-    ∃ (P : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    ∃ (P : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2) (G : SmoothRiemannianMetric I M),
-      P = Tensor0SBundle.metricTensorField (I := I) G ∧
+      P = Connection.MetricCompatibility.Tensor.metricTensorField (I := I) G ∧
       (∀ x ∈ K, ∀ v w : TangentSpace I x,
         G.inner x v w = h.inner ((Φ : M → N) x)
           (mfderiv I I (Φ : M → N) x v) (mfderiv I I (Φ : M → N) x w)) ∧
@@ -81,19 +81,19 @@ theorem exists_metric_tensor_field_eq_pullback_on_compact
   obtain ⟨G, hG⟩ :=
     exists_smooth_riemannian_metric_eq_pullback_on_compact
       (I := I) Φ hK hKs h gM
-  refine ⟨Tensor0SBundle.metricTensorField (I := I) G, G, rfl, hG, ?_⟩
+  refine ⟨Connection.MetricCompatibility.Tensor.metricTensorField (I := I) G, G, rfl, hG, ?_⟩
   intro x hx v
-  rw [Tensor0SBundle.metricTensorField_apply]
+  rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
   exact hG x hx (v 0) (v 1)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 
 open Filter Set TopologicalSpace
 open scoped Manifold ContDiff _root_.Topology
@@ -107,7 +107,7 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
   [SigmaCompactSpace N]
 
-theorem PartialDiffeomorph.exists_metric_preserving_on_neighborhood_of_is_compact
+theorem exists_metric_preserving_on_neighborhood_of_is_compact
     (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric J N)
     {K : Set M} (hK : IsCompact K) (hKs : K ⊆ Φ.source) :
@@ -122,18 +122,18 @@ theorem PartialDiffeomorph.exists_metric_preserving_on_neighborhood_of_is_compac
   let A : Opens M := ⟨(Φ.symm : N → M) '' (V : Set N),
     image_opens_isOpen Φ.symm (fun _ hy ↦ hy)⟩
   let Ψ : Diffeomorph J I V A ∞ :=
-    PartialDiffeomorph.toOpensDiffeo Φ.symm (fun _ hy ↦ hy)
-  let gV := Diffeomorph.pullbackMetricCross (g.restrictOpen A) Ψ
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ.symm (fun _ hy ↦ hy)
+  let gV := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen A) Ψ
   have hpush (y : V) (v w : TangentSpace J y) :
       gV.inner y v w = g.inner (Φ.symm y)
         (mfderiv J I (Φ.symm : N → M) y v) (mfderiv J I (Φ.symm : N → M) y w) := by
     have hd (z : TangentSpace J y) :
         mfderiv J I Ψ y z = mfderiv J I (Φ.symm : N → M) y z :=
-      PartialDiffeomorph.mfderiv_toOpensDiffeo Φ.symm (fun _ hy ↦ hy) y z
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ.symm (fun _ hy ↦ hy) y z
     calc
       gV.inner y v w = (g.restrictOpen A).inner (Ψ y)
           (mfderiv J I Ψ y v) (mfderiv J I Ψ y w) :=
-        Diffeomorph.pullbackMetricCross_inner (g.restrictOpen A) Ψ y v w
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g.restrictOpen A) Ψ y v w
       _ = g.inner (Φ.symm y)
           (mfderiv J I (Φ.symm : N → M) y v) (mfderiv J I (Φ.symm : N → M) y w) := by
         change g.inner (Φ.symm y) (mfderiv J I Ψ y v) (mfderiv J I Ψ y w) = _
@@ -178,6 +178,6 @@ theorem PartialDiffeomorph.exists_metric_preserving_on_neighborhood_of_is_compac
     rw [hinverse v, hinverse w] at hp
     exact (congrArg (fun y : M ↦ g.inner y v w) (Φ.left_inv' hxsource)).symm.trans hp.symm
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 
 end

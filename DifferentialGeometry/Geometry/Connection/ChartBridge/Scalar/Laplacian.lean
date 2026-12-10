@@ -29,14 +29,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 
 noncomputable def hessTensorAt
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
-    Tensor0SSpace (E := E) (H := H) (I := I) (M := M) 2 x := by
+    TensorField.Tensor0SSpace (E := E) (H := H) (I := I) (M := M) 2 x := by
   let _ : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   exact
     (((continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ).symm.toContinuousLinearMap).comp
@@ -124,7 +122,7 @@ theorem laplacian_eq_chart_hessian_trace [I.Boundaryless]
     chartBasisFamily (I := I) α hbase
   let gInv : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j => chartInvGramMatrix (I := I) g α x i j
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv := by
     intro i j
     constructor
     · have hmatrix := congrArg (fun A => A i j)

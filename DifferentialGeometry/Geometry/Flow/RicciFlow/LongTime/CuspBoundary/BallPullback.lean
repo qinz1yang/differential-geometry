@@ -14,7 +14,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 def PersistentHyperbolicCores.ballOpen (cores : PersistentHyperbolicCores F K)
     (i : Fin cores.count) (t : ℝ) : Opens (cores.model i).Carrier :=

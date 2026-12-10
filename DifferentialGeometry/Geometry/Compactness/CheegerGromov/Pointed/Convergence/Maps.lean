@@ -46,8 +46,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+
 
 open scoped _root_.Manifold ContDiff
 
@@ -77,7 +77,7 @@ structure PointedRiemannianConvergenceMaps
   source_exhausts :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
-    ExhaustsByOpen (fun k =>
+    DifferentialGeometry.Topology.ExhaustsByOpen (fun k =>
       letI : TopologicalSpace (X.obj (subseq k)).M :=
         (X.obj (subseq k)).topology
       letI : ChartedSpace H (X.obj (subseq k)).M :=
@@ -196,7 +196,7 @@ theorem isSigmaCompact_source
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : SigmaCompactSpace L.M := L.sigmaCompact
-  exact Geometry.isSigmaCompact_of_isOpen I (Phi.source_open k)
+  exact DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Phi.source_open k)
 
 omit [CompleteSpace E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem isSigmaCompact_target
@@ -209,7 +209,7 @@ theorem isSigmaCompact_target
   let : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
   let : ChartedSpace H (X.obj (subseq k)).M := (X.obj (subseq k)).charted
   let : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
-  exact Geometry.isSigmaCompact_of_isOpen I (Phi.target_open k)
+  exact DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Phi.target_open k)
 
 end
 
@@ -743,5 +743,5 @@ theorem metric_source_compact_set_is_compact
 
 end MetricCompactnessCore
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

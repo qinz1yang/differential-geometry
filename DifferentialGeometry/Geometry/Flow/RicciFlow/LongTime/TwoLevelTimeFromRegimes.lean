@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -21,9 +21,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_guard_or_native_subsequence
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γf P g) (q : CutoffParameters)
+    (S : History.PreparedSpatialChain pBase Γf P g) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t)
     {t r : ℕ → ℝ} (ht : ∀ n, 0 ≤ t n)
@@ -39,9 +39,9 @@ theorem exists_guard_or_native_subsequence
     exact hN (i + N) (Nat.le_add_left N i)
 
 theorem exists_prepared_guard_or_native_bad_sequence
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (hTower : F.tower = S.tower)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t)
@@ -60,7 +60,7 @@ theorem exists_prepared_guard_or_native_bad_sequence
         q.delta s < diagonalAccuracy q.delta A s) ∧
       (∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory
         (t i) (p i) (r i)) ∧
-      (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ ballVolume
+      (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
         ((F.tower.history (idx i)).toHistory.stageMetric
           ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i)) ∧
       (∀ i, r i ≤ Real.sqrt (t i : ℝ) / ((i : ℝ) + 1)) ∧
@@ -91,22 +91,22 @@ theorem exists_prepared_guard_or_native_bad_sequence
   · intro i
     exact (hle i).trans_lt (hbad (φ i))
 
-theorem regime_glue {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regime_glue {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pB : CutoffParameters} {Γf : ClosedBirthConstants}
-    (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (hTower : F.tower = S.tower)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t)
     (A : ℝ) (hA : 0 < A)
     (hnot : ¬ LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A) :
     ∃ idx : ℕ → ℕ,
-      let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+      let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
       ∃ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
         (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
         (∀ i, 2 * r i ^ 2 < (t i : ℝ)) ∧
         (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) ∧
         (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-          ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) ∧
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) ∧
         (∀ i, x i ∈ riemannianBallOf
           ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) ∧
         Tendsto (fun i => (t i : ℝ)) atTop atTop ∧
@@ -122,8 +122,8 @@ theorem regime_glue {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem fine_constants_for_spine {Γ Γf : ClosedBirthConstants}
     (hfine : FineOf.{u} Γf Γ) :
-    surgeryFirstCeiling.{u} Γf ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
-      surgerySecondCeiling.{u} Γf ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧
       Γf.Ctime ≤ p6Ctime.{u} Γ ∧ Γ.epsilon ≤ coneAccuracy :=
   ⟨hfine.2.1.trans (first_ceiling_le_first_closed_term_ceiling firstStandardAdditionalCeiling.{u} Γ),
     hfine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ),
@@ -134,14 +134,12 @@ end DifferentialGeometry.RicciFlow.LongTime
 end
 end RegimeGlueSource
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
@@ -150,12 +148,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hspineTwoLevelTime_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem hspineTwoLevelTime_of_regimes (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hguard :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -164,13 +162,13 @@ theorem hspineTwoLevelTime_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
-        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
         ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
           (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, x i ∈ riemannianBallOf
             ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
           Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -183,23 +181,23 @@ theorem hspineTwoLevelTime_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
+          DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
-        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
         ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
           (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, x i ∈ riemannianBallOf
             ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
           Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -213,12 +211,12 @@ theorem hspineTwoLevelTime_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric
     (fun S F q hTower hdiag A hA hnot => regime_glue S F q hTower hdiag A hA hnot)
     hguard hnative
 
-theorem enhanced_surgery_full_existence_of_two_regimes (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_regimes (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hguard :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -227,13 +225,13 @@ theorem enhanced_surgery_full_existence_of_two_regimes (P : OrientedThreeStage.{
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
-        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
         ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
           (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, x i ∈ riemannianBallOf
             ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
           Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -246,23 +244,23 @@ theorem enhanced_surgery_full_existence_of_two_regimes (P : OrientedThreeStage.{
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
+          DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
-        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
         ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
           (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, x i ∈ riemannianBallOf
             ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
           Tendsto (fun i => (t i : ℝ)) atTop atTop →

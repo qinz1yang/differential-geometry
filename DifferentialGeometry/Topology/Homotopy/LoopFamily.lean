@@ -10,20 +10,20 @@ noncomputable section
 namespace DifferentialGeometry.Topology
 
 abbrev ContinuousFreeLoop (X : Type*) [TopologicalSpace X] :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.ContinuousFreeLoop X
+  DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop X
 
 abbrev IsContractibleLoop {X : Type*} [TopologicalSpace X]
     (γ : ContinuousFreeLoop X) : Prop :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.IsContractibleLoop γ
+  DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop γ
 
 abbrev FreeHomotopyClass (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.FreeHomotopyClass X Y
+  DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass X Y
 
 namespace FreeHomotopyClass
 
 abbrev mk {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) : DifferentialGeometry.Topology.FreeHomotopyClass X Y :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.FreeHomotopyClass.mk f
+  DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk f
 
 end FreeHomotopyClass
 
@@ -43,6 +43,6 @@ theorem isContractibleLoop_of_pathConnected_family
   constructor
   · obtain ⟨q, hq⟩ := h p
     exact ⟨q, hhom.symm.trans hq⟩
-  · exact (DifferentialGeometry.RicciFlow.Surgery.Topology.FreeHomotopyClass.mk_eq_mk_iff _ _).mpr hhom.symm
+  · exact (DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk_eq_mk_iff _ _).mpr hhom.symm
 
 end DifferentialGeometry.Topology

@@ -12,10 +12,10 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -98,7 +98,7 @@ theorem covDerivAlong_normalized_longitudinal_eq
     change DifferentiableAt ℝ
       (chartRepAt (I := I) (fun s : ℝ => F s 1)
         (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 1 (1 : ℝ)) 0) 0
-    exact slice_longitudinalField_transverse_chartRep_differentiableAt
+    exact Variation.Covariant.slice_longitudinalField_transverse_chartRep_differentiableAt
       (I := I) F hF 1
   have hspeed_eq : ∀ s : ℝ,
       g.inner (F s 1) (V s) (V s) =
@@ -151,13 +151,13 @@ theorem covDerivAlong_normalized_longitudinal_eq
           (2 * Real.sqrt (g.inner p u u))) / (a 0) ^ 2) 0 :=
     ha.inv ha0
   have hsmul :=
-    covDerivAlong_smulFun (I := I) g η (fun s => (a s)⁻¹) V 0
+    Connection.ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g η (fun s => (a s)⁻¹) V 0
       hainv.differentiableAt hVdiff
   rw [hainv.deriv] at hsmul
   have hcomm' :
       covDerivAlong (I := I) g η V 0 =
         covDerivAlong (I := I) g γ J 1 := by
-    have h := commute_ds_dt_intrinsic (I := I) g F hF 1
+    have h := Variation.FirstVariation.commute_ds_dt_intrinsic (I := I) g F hF 1
     change covDerivAlong (I := I) g η V 0 =
       covDerivAlong (I := I) g γ J 1 at h
     exact h

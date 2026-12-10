@@ -7,14 +7,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.D
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -27,10 +25,10 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 noncomputable def rmResidualField
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : RealTimeInterval.RegularTime D) :
-    (k : Nat) → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) :
+    (k : Nat) → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)
   | 0 => e0Field (I := I) S (t : Real)
   | k + 1 => resStarNext (I := I) S t k (rmResidualField S t k)
@@ -38,10 +36,10 @@ noncomputable def rmResidualField
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem rmResidualField_cost
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (t : RealTimeInterval.RegularTime D)
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     {Idx : Type*} [Fintype Idx]
     (k : Nat) :
     StarSum2Cost (I := I) Idx S D (t : Real) k
@@ -60,10 +58,10 @@ theorem rmResidualField_cost
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private theorem rmResidual_local
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (t : RealTimeInterval.RegularTime D)
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
     (frame : Idx → (y : M) → TangentSpace I y)
@@ -101,12 +99,12 @@ private theorem rmResidual_local
     ∀ (k : Nat) (y : M) (hy : y ∈ u) (I0 : Fin (4 + k) → Idx),
       HasDerivWithinAt
         (fun r : Real =>
-          tensor0SComponent (I := I) (nablaKRm04Field (I := I) S r k y)
+          tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S r k y)
             (fun i => frame i y) I0)
         (tensor0SComponent (I := I)
           (metricTrace0S2TensorInBasis (I := I) (hframe.toBasisAt hy)
-              (identityInvMetric (Idx := Idx))
-              (nablaKRm04Field (I := I) S (t : Real) (k + 2) y) +
+              (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) y) +
             rmResidualField (I := I) S t k y)
           (fun i => frame i y) I0)
         D.carrier (t : Real) := by
@@ -135,11 +133,11 @@ private theorem rmResidual_local
 
 omit [SigmaCompactSpace M] in
 theorem rmResidual_cost
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (k : Nat) (t : RealTimeInterval.RegularTime D) :
-    ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (k : Nat) (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) :
+    ∃ T : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k),
       StarSum2Cost (I := I) (Fin (Module.finrank Real E)) S D (t : Real) k T
           (rmResidualCost (Module.finrank Real E) k) ∧
@@ -151,12 +149,12 @@ theorem rmResidual_cost
           ∀ I0 : Fin (4 + k) → Fin (Module.finrank Real E),
             HasDerivWithinAt
               (fun r : Real =>
-                tensor0SComponent (I := I) (nablaKRm04Field (I := I) S r k x)
+                tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S r k x)
                   (fun i => basis i) I0)
               (tensor0SComponent (I := I)
                 (metricTrace0S2TensorInBasis (I := I) basis
-                    (identityInvMetric (Idx := Fin (Module.finrank Real E)))
-                    (nablaKRm04Field (I := I) S (t : Real) (k + 2) x) + T x)
+                    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real E)))
+                    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) x) + T x)
                 (fun i => basis i) I0)
               D.carrier (t : Real) := by
   classical
@@ -198,12 +196,12 @@ theorem rmResidual_cost
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem resStarSolution
     {alpha t0 omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hAlphaT0 : alpha < t0) (hT0Omega : t0 < omega)
     (k : Nat)
-    (t : RealTimeInterval.RegularTime
-      (RealTimeInterval.closedOpen t0 omega hT0Omega))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega))
     {u : Set M}
     (frame : Fin 3 -> (y : M) -> TangentSpace I y)
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
@@ -213,28 +211,28 @@ theorem resStarSolution
       (S.metric
           (t : Real)).inner y (frame i y) (frame j y) =
         if i = j then (1 : Real) else 0) :
-    ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    ∃ T : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k),
       StarSum2 (I := I)
-          S (RealTimeInterval.closedOpen t0 omega hT0Omega)
+          S (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega)
           (t : Real) k T ∧
       ∃ C : Real, C = resStarCost k ∧ 0 ≤ C ∧
         (∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + k) -> Fin 3),
           HasDerivWithinAt
             (fun r : Real =>
               tensor0SComponent (I := I)
-                (nablaKRm04Field (I := I)
+                (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I)
                   S
                   r k y)
                 (fun i => frame i y) I0)
             (tensor0SComponent (I := I)
               (metricTrace0S2TensorInBasis (I := I) (hframe.toBasisAt hy)
-                  (identityInvMetric (Idx := Fin 3))
-                  (nablaKRm04Field (I := I)
+                  (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I)
                     S
                     (t : Real) (k + 2) y) + T y)
               (fun i => frame i y) I0)
-            (RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
+            (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
         (∀ (y : M) (hy : y ∈ u) (m : Fin (4 + k) -> Fin 3),
           |T y (fun p => frame (m p) y)| ≤
             C * ∑ j ∈ Finset.range (k + 1),
@@ -245,7 +243,7 @@ theorem resStarSolution
                 S
                 (t : Real) (k - j) y (hframe.toBasisAt hy))) := by
   classical
-  let D' := RealTimeInterval.closedOpen t0 omega hT0Omega
+  let D' := Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega
   let S' := S
   have hS' : IsSolutionOn (I := I) S' D' := by
     simpa [S', D'] using isSolutionOn_tailRestrict (I := I) hS hAlphaT0 hT0Omega

@@ -15,23 +15,21 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Comparison.Soul
 
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -43,7 +41,7 @@ theorem sqrt_gInner_gradFun_le_of_lipschitzWith (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {f : M → ℝ} {L : ℝ≥0} (hf : LipschitzWith L f) {x : M}
     (hx : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
     Real.sqrt (g.inner x (gradFun g f x) (gradFun g f x)) ≤ L :=
-  grad_norm_le_lip_ne g (fun y z => by
+  Operator.Gradient.grad_norm_le_lip_ne g (fun y z => by
     rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, ← IsRiemannianManifold.out (I := I)]
     exact hf.edist_le_mul y z) hx
 
@@ -57,11 +55,11 @@ theorem gInner_self_nonneg_of_isMetricNorm {M : Type*} [TopologicalSpace M] [Cha
   have h := DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm z
   by_contra hneg
   push Not at hneg
-  have hcs := abs_inner_le_sqrt_mul_sqrt g x z z
+  have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x z z
   rw [Real.sqrt_eq_zero'.mpr hneg.le, mul_zero] at hcs
   linarith [abs_pos.mpr hneg.ne]
 
-theorem _root_.DifferentialGeometry.Geometry.Comparison.exists_distance_smoothing_with_gradient (g : SmoothRiemannianMetric I M)
+theorem exists_distance_smoothing_with_gradient (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {ε δ e : ℝ} (hε : 0 < ε) (hε1 : ε < 1) {A U C : Set M}
     (hA : IsClosed A) (hAne : A.Nonempty) (hU : IsOpen U) (hUA : U ⊆ Aᶜ)
     (hdiam : ∀ q ∈ U, ∀ v ∈ minimizingDirectionsTo g hEnorm A q,
@@ -77,7 +75,7 @@ theorem _root_.DifferentialGeometry.Geometry.Comparison.exists_distance_smoothin
   have hε' : 0 < ε' := by positivity
   have hε'ε : ε' ≤ ε := by rw [hε'_def]; nlinarith
   obtain ⟨F, O, hO, hCO, hFO, hclose, hout, hdiff, hlip⟩ :=
-    exists_localized_distance_smoothing g hEnorm hε' hA hAne hU hUA
+    DistanceSmoothing.exists_localized_distance_smoothing g hEnorm hε' hA hAne hU hUA
       (fun q hq v hv v' hv' => (hdiam q hq v hv v' hv').trans_lt (by rw [hε'_def]; linarith))
       hC hCU he
   refine ⟨F, O, hO, hCO, hFO, hclose, hout, fun x y => (hdiff x y).trans
@@ -117,4 +115,4 @@ theorem _root_.DifferentialGeometry.Geometry.Comparison.exists_distance_smoothin
   rw [hε'_def] at hsq hin
   nlinarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

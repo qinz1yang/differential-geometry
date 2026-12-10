@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
@@ -282,7 +282,7 @@ theorem mobiusRegularBaseParam_surjective :
 
 theorem contMDiff_mobiusRegularBaseParam :
     ContMDiff ((𝓡 1).prod (𝓡∂ 1))
-      (SurfaceModel.model mobiusSurface.{u}.kind) ∞ mobiusRegularBaseParam.{u} := by
+      (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind) ∞ mobiusRegularBaseParam.{u} := by
   apply (mobiusAtlas.contMDiff_iff_subtype_val _).mpr
   have ht : ContMDiff ((𝓡 1).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞
       (fun p : Circle × unitInterval => 2 * (p.2 : ℝ) - 1) :=

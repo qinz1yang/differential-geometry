@@ -10,12 +10,12 @@ set_option autoImplicit false
 
 open Metric Set
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {Z E X Y : Type*} [MetricSpace Z] [MetricSpace E] [MetricSpace X] [MetricSpace Y]
 
 private theorem factor_lift (p : Z) (u : E) (x₀ : X) {b R : ℝ}
-    (f : KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
+    (f : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
     (hR : R ≤ b⁻¹ - b) :
     ∃ a : X → Z, a x₀ = p ∧ ∀ x, dist x x₀ < R →
       dist (a x) p < dist x x₀ + 3 * b ∧
@@ -52,10 +52,10 @@ theorem exists_factor_approximation_of_common_coordinate
     ∃ ε : ℝ, 0 < ε ∧
       ∀ {Z E X Y : Type*} [MetricSpace Z] [MetricSpace E] [MetricSpace X] [MetricSpace Y]
         (p : Z) (u : E) (x₀ : X) (y₀ : Y) (b e : ℝ), b < ε → e < ε →
-      ∀ (f : KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
-        (g : KleinerLottApprox p (WithLp.toLp 2 (u, y₀)) e),
+      ∀ (f : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
+        (g : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, y₀)) e),
         (∀ z, (f.toFun z).fst = (g.toFun z).fst) →
-        ∃ G : KleinerLottApprox x₀ y₀ η, ∀ z ∈ ball p L,
+        ∃ G : KleinerLottApproximation.KleinerLottApprox x₀ y₀ η, ∀ z ∈ ball p L,
           dist (G.toFun (f.toFun z).snd) (g.toFun z).snd < θ := by
   classical
   let R := 4 * (L + η⁻¹ + 1)
@@ -165,7 +165,7 @@ theorem exists_factor_approximation_of_common_coordinate
     refine ⟨x, hxi, ?_⟩
     change dist y (g.toFun (a x)).snd < η
     linarith
-  let F : KleinerLottApprox x₀ y₀ η :=
+  let F : KleinerLottApproximation.KleinerLottApprox x₀ y₀ η :=
     ⟨hη, hη1, G, hG0,
       fun x hx x' hx' => (hdist x x' (hx.trans hηR) (hx'.trans hηR)).le.trans (by linarith),
       fun y hy => by
@@ -236,4 +236,4 @@ theorem exists_factor_approximation_of_common_coordinate
   rw [dist_comm]
   exact (sq_lt_sq₀ dist_nonneg hθ.le).mp hsquare
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

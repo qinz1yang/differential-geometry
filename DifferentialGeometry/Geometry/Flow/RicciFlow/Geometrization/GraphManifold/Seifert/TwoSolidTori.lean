@@ -10,12 +10,11 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.VanKampen
 open scoped Manifold ContDiff Topology unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert
 
 section Algebra
 variable {ι : Type*} {G : ι → Type*} {H : Type*} [∀ i, Monoid (G i)] [Monoid H]
@@ -29,12 +28,12 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
 end FundamentalGroup
 
 namespace ProductFibredPiece
-variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {i : Fin T.components.count}
+variable {W : CompactCarrier.{u}} {T : Seifert.TorusPresentation.{u} W} {i : Fin T.components.count}
 
 end ProductFibredPiece
 
 namespace TorusPresentation
-variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (j : Fin G.pairing.count)
+variable {W : CompactCarrier.{u}} (G : Seifert.TorusPresentation W) (j : Fin G.pairing.count)
 
 section Separation
 
@@ -55,9 +54,9 @@ end Region
 end TorusPresentation
 
 theorem isPrime_of_twoSolidTori {P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : TorusPresentation (NoCuts.carrier P)) (hc : G.pairing.count = 1)
-    (S : ∀ i, SolidTorusPiece G i) : IsPrime P :=
-  isPrime_of_commutative_fundamentalGroup P (G.seamTorus ⟨0, by omega⟩ torusBase)
+    (G : Seifert.TorusPresentation (Geometrization.carrier P)) (hc : G.pairing.count = 1)
+    (S : ∀ i, Seifert.SolidTorusPiece G i) : IsPrime P :=
+  isPrime_of_commutative_fundamentalGroup P (G.seamTorus ⟨0, by omega⟩ Seifert.DehnFilling.torusBase)
     (G.mul_comm_of_twoSolidTori _ G.externalCount_eq_zero hc (S _) (S _))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert

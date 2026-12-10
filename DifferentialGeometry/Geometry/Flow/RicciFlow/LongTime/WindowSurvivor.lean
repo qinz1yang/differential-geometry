@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Survivor
-variable (K : ObservedHistory.{u}) {f₁ l₁ f l : Fin (K.eventCount + 1)}
+variable (K : EventData.ObservedHistory.{u}) {f₁ l₁ f l : Fin (K.eventCount + 1)}
 
 def survivorRestrict (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf : f₁ ≤ f) (hl : l ≤ l₁)
     (x : K.backwardSurvivorDomain f₁ l₁ h₁) : K.backwardSurvivorDomain f l h :=

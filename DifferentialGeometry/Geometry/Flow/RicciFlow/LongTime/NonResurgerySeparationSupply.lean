@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem xclauses_of_supply_sep {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem xclauses_of_supply_sep {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q params : CutoffParameters) (C : ℝ≥0)
     (hTD : TimeDerivativeSupply F q.neckRadius C) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
@@ -93,7 +93,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem eventually_inv_sq_le_scale_of_forall_seq {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_inv_sq_le_scale_of_forall_seq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q params : CutoffParameters}
     {records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
       GeometricCutoffRecord (F.tower.history n).toHistory e params}
@@ -163,11 +163,11 @@ theorem eventually_inv_sq_le_scale_of_forall_seq {P : OrientedThreeStage.{u}} {g
   intro n t ht e b h1 h2
   exact hP n t ht e b h1 h2
 
-theorem hNRprime_of_sepRho_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem hNRprime_of_sepRho_supply (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
     ((
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -198,7 +198,7 @@ theorem hNRprime_of_sepRho_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
           ((records (ν k) i).static b).neck.scale) →
     ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -239,20 +239,20 @@ theorem hNRprime_of_sepRho_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
       ∀ (e₁ e₂ : Fin H.eventCount) (hf₁ : H.activeStage a ≤ e₁.castSucc)
         (hl₁ : e₁.succ ≤ H.activeStage t) (hf₂ : H.activeStage a ≤ e₂.castSucc)
         (hl₂ : e₂.succ ≤ H.activeStage t), e₁ < e₂ →
-        (∃ (b : (H.event e₁).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-          StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        (∃ (b : (H.event e₁).RetainedBoundaryIndex) (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+          Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
           ((records n e₁).static b).window z =
             A.point e₁.succ (hf₁.trans e₁.castSucc_lt_succ.le) hl₁ ∧
           ((records n e₁).static b).neck.scale ≤ 4 * (B * Q)) →
-      ∀ (b : (H.event e₂).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ → ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+      ∀ (b : (H.event e₂).RetainedBoundaryIndex) (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ → ‖z.val‖ ≤ Neck.transitionEnd + 10 →
         ((records n e₂).static b).neck.scale ≤ 4 * (B * Q) →
         ((records n e₂).static b).window z ≠
           A.point e₂.succ (hf₂.trans e₂.castSucc_lt_succ.le) hl₂) := by
   obtain ⟨Csep, hCsep, _Pc, _Creset, Cbirth, _hPc, _hCreset, hCbirth, hG⟩ :=
     RetainedCoreHistory.nonResurgery_pair_of_tube_sep.{u} (1 / 4) (by norm_num) (by norm_num)
   choose R _hDR m₀ _hm₀ ζ₀ δ₀ hζ₀ _hζhalf hδ₀ hnr using fun C : ℝ≥0 =>
-    hG C (|StandardCap.transitionEnd| + 10) 1 1 (by positivity) one_pos one_pos 0
+    hG C (|Neck.transitionEnd| + 10) 1 1 (by positivity) one_pos one_pos 0
   refine ⟨fun Γf => R Γf.Ctime, fun Γf => m₀ Γf.Ctime, fun hSEP => ?_⟩
   refine ⟨fun Γf => ζ₀ Γf.Ctime, fun Γf => hζ₀ Γf.Ctime, 1 / 16, by norm_num, ?_⟩
   intro pBase Γf S F hT q hdiag hSUP hacc hrad hord hRm hmm params records h1 h2 h3 h4 h5 h6 h7 h8
@@ -266,12 +266,12 @@ theorem hNRprime_of_sepRho_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
   obtain ⟨δK, hδK, hscaleLB⟩ := exists_uniform_static_cap_scale_lower_bound
     params.recenterConstant (q.neckRadius 0) (1 / a₀) (by linarith only [hc4]) hρ (by positivity)
   have hsq := Real.sqrt_nonneg (5 * Csep)
-  have hK₂ : 0 < 8 * Real.sqrt (5 * Csep) * (|StandardCap.transitionEnd| + 10 + 1) + 40000 +
+  have hK₂ : 0 < 8 * Real.sqrt (5 * Csep) * (|Neck.transitionEnd| + 10 + 1) + 40000 +
       2 * params.recenterConstant := by
-    have : 0 ≤ 8 * Real.sqrt (5 * Csep) * (|StandardCap.transitionEnd| + 10 + 1) := by positivity
+    have : 0 ≤ 8 * Real.sqrt (5 * Csep) * (|Neck.transitionEnd| + 10 + 1) := by positivity
     linarith only [this, hc4]
   have hδs : 0 < min (min (δ₀ Γf.Ctime) δK) (1 / (8 * Real.sqrt (5 * Csep) *
-      (|StandardCap.transitionEnd| + 10 + 1) + 40000 + 2 * params.recenterConstant)) :=
+      (|Neck.transitionEnd| + 10 + 1) + 40000 + 2 * params.recenterConstant)) :=
     lt_min (lt_min (hδ₀ Γf.Ctime) hδK) (by positivity)
   obtain ⟨T₁, hT₁⟩ := Filter.eventually_atTop.mp (h7.eventually (gt_mem_nhds hδs))
   refine ⟨max TX (T₁ + q.neckRadius 0 ^ 2 / (16 * B) + 1),
@@ -308,7 +308,7 @@ theorem hNRprime_of_sepRho_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
     have := le_max_right TX (T₁ + q.neckRadius 0 ^ 2 / (16 * B) + 1)
     linarith only [this, ht, hwin, hθQ]
   have hlate : ∀ s : ℝ, (a : ℝ) ≤ s → params.delta s < min (min (δ₀ Γf.Ctime) δK)
-      (1 / (8 * Real.sqrt (5 * Csep) * (|StandardCap.transitionEnd| + 10 + 1) + 40000 +
+      (1 / (8 * Real.sqrt (5 * Csep) * (|Neck.transitionEnd| + 10 + 1) + 40000 +
         2 * params.recenterConstant)) := fun s hs => hT₁ s (ha_late.trans hs)
   have hδloc : ∀ i : Fin H.eventCount, e₁.succ ≤ i.castSucc → i.succ ≤ e₂.castSucc →
       params.delta (H.time i.succ) ≤ (δ₀ Γf.Ctime) := by
@@ -321,7 +321,7 @@ theorem hNRprime_of_sepRho_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
   have hT2 : H.time e₂.succ - H.time e₁.succ ≤ θ / Q := by
     linarith only [hwin, hta, hte₂]
   have hδ2 : ∀ α, (records n e₂).delta α *
-      (8 * Real.sqrt (5 * Csep) * (|StandardCap.transitionEnd| + 10 + 1) + 40000 +
+      (8 * Real.sqrt (5 * Csep) * (|Neck.transitionEnd| + 10 + 1) + 40000 +
         2 * params.recenterConstant) ≤ 1 := by
     intro α
     have hd := ((records n e₂).delta_le α).trans (hlate _ he2late).le
@@ -347,8 +347,8 @@ theorem hNRprime_of_sepRho_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ⟨by linarith only [hlt₂], by linarith only [hlt₂]⟩
   have hage : (H.time e₂.castSucc + H.time e₂.succ) / 2 - H.time e₁.succ ≤ θ / Q := by
     linarith only [ht'.2, hT2]
-  have hxD : ‖z.val‖ < |StandardCap.transitionEnd| + 10 + 1 := by
-    have := le_abs_self StandardCap.transitionEnd
+  have hxD : ‖z.val‖ < |Neck.transitionEnd| + 10 + 1 := by
+    have := le_abs_self Neck.transitionEnd
     linarith only [hz2, this]
   have hBθ : 4 * (B * θ) ≤ 1 / 4 := by
     have := mul_comm B θ

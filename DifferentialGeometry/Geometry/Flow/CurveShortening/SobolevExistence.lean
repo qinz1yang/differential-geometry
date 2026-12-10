@@ -11,24 +11,21 @@ import all DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.SpatialReg
 
 public section
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (radius)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (radius)
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientSobolev ScalarVectorTimeCoefficients ambientCoefficients)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift ambientSobolevSolutionFacts ambient_retraction_contMDiff_two_and_immersed_of_parameterDerivative_lift ambient_retraction_parametric_equation_of_parameterDerivative_lift ambient_retraction_smooth_of_contDiffOn ambient_retraction_exists_reparametrization_of_contDiffOn)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambient_exists_sobolev_solution_with_smooth_chart)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (ambientSobolev ScalarVectorTimeCoefficients ambientCoefficients)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift ambientSobolevSolutionFacts ambient_retraction_contMDiff_two_and_immersed_of_parameterDerivative_lift ambient_retraction_parametric_equation_of_parameterDerivative_lift ambient_retraction_smooth_of_contDiffOn ambient_retraction_exists_reparametrization_of_contDiffOn)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (ambient_exists_sobolev_solution_with_smooth_chart)
 
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Geometry.Curvature
 open AddCircle (parameterPrincipalOperatorHsPi parameterPrincipalOperatorH0Pi)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -36,15 +33,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 
 variable (c₀ : SmoothImmersion (I := I) (M := M))
-variable (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
+variable (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
     {r : EuclideanSpace ℝ (Fin n) → M} {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
 variable (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
 variable (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
-variable (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
+variable (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr))
 
 private theorem ambient_sobolev_solution_exists_with_reparametrization [I.Boundaryless]
-    (hg : MetricFamilySmoothOn D g) :
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) :
     let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
     let g₀ := c₀.pullbackMetric (g 0)
     let f₀ := ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2)
@@ -74,7 +71,7 @@ private theorem ambient_sobolev_solution_exists_with_reparametrization [I.Bounda
                   range (fun z => e (c (φ.map t z) t)) = range (fun z => d z t) := by
   intro C g₀ f₀ P S
   obtain ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, hsmooth⟩ :=
-    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_smooth_chart c₀ g ht he hr hEU hleft β hG
+    _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_smooth_chart c₀ g ht he hr hEU hleft β hG
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, ?_⟩
   with_reducible
     exact ambient_retraction_exists_reparametrization_of_contDiffOn
@@ -82,7 +79,7 @@ private theorem ambient_sobolev_solution_exists_with_reparametrization [I.Bounda
 
 include ht he hr hEU hleft β hG in
 private theorem exists_solution_of_smooth_retraction [I.Boundaryless]
-    (hg : MetricFamilySmoothOn D g) :
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) :
     ∃ T : ℝ, 0 < T ∧ ∃ c : CurveMap M,
       c.IsSolutionOn (I := I) g (Icc 0 T) ∧ ∀ z, c z 0 = c₀.map z := by
   obtain ⟨ρ, _, _, _, T, hT, _, u, gforce, _, _,
@@ -91,17 +88,16 @@ private theorem exists_solution_of_smooth_retraction [I.Boundaryless]
       c₀ g ht he hr hEU hleft β hG hg
   exact ⟨T, hT, _, hsol, hinit⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-open DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
 private theorem curve_shortening_local_existence_of_retraction [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     {e : M → EuclideanSpace ℝ (Fin n)}
     (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -112,12 +108,12 @@ private theorem curve_shortening_local_existence_of_retraction [I.Boundaryless]
     curveShorteningLocalExistence (I := I) (M := M) B := by
   intro t₀ ht₀ c₀
   let gshift : ℝ → SmoothRiemannianMetric I M := fun s => B.family.metric (s + t₀)
-  have hgshift : MetricFamilySmoothOn (D.timeShift t₀) gshift := B.smooth.timeShift t₀
+  have hgshift : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (D.timeShift t₀) gshift := B.smooth.timeShift t₀
   have hzero : (0 : ℝ) ∈ (D.timeShift t₀).regular := by
     change 0 + t₀ ∈ D.regular
     simpa only [zero_add] using B.regular ⟨ht₀.1, ht₀.2.le⟩
   let β : U := ⟨e (c₀.map 0), hEU (mem_range_self _)⟩
-  have hG := metricFamilySmoothOn_retractionMetric gshift hgshift he hr
+  have hG := DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_retractionMetric gshift hgshift he hr
   obtain ⟨T, hT, c, hc, hinit⟩ :=
     SmoothImmersion.exists_solution_of_smooth_retraction
       c₀ gshift hzero he hr hEU hleft β hG hgshift
@@ -147,7 +143,7 @@ theorem curveShorteningLocalExistence_of_compact
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b) :
     curveShorteningLocalExistence (I := I) (M := M) B := by
   intro t₀ ht₀ c₀
@@ -168,7 +164,7 @@ theorem curveShorteningParabolicGaugeLocalExistence_of_compact
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b) :
     curveShorteningParabolicGaugeLocalExistence (I := I) (M := M) B := by
   intro t₀ ht₀ c₀
@@ -180,20 +176,17 @@ theorem curveShorteningParabolicGaugeLocalExistence_of_compact
     hc.smooth hc.immersed x t ht
   exact (hc.equation x t ht).trans (eq_sub_iff_add_eq.mpr hpar.2.symm)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 end
 
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Geometry.Curvature
 open AddCircle (parameterPrincipalOperatorHsPi parameterPrincipalOperatorH0Pi)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -201,12 +194,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 
 variable (c₀ : SmoothImmersion (I := I) (M := M))
-variable (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
+variable (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
     {r : EuclideanSpace ℝ (Fin n) → M} {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
 variable (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
 variable (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
-variable (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
+variable (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr))
 
 include ht he hr hEU hleft β hG in
 private theorem exists_parametric_solution_of_smooth_retraction [I.Boundaryless] :
@@ -216,7 +209,7 @@ private theorem exists_parametric_solution_of_smooth_retraction [I.Boundaryless]
       ∀ x t, t ∈ Icc 0 T → c.velocity (I := I) (Icc 0 T) x t =
         c.speed g x t ^ (-2 : ℤ) • c.Dx g c.X x t := by
   obtain ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, hsmooth⟩ :=
-    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_smooth_chart c₀ g ht he hr hEU hleft β hG
+    _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_smooth_chart c₀ g ht he hr hEU hleft β hG
   let g₀ := c₀.pullbackMetric (g 0)
   let f₀ := ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2)
   let P := circleHsPiInclusion g₀ (Fin n)
@@ -235,15 +228,14 @@ private theorem exists_parametric_solution_of_smooth_retraction [I.Boundaryless]
     c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift
   exact ⟨T, hT, c, hcsm, hfinite.2.2.2, hfinite.1, hparam⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-open DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 theorem exists_parametric_solution_of_compact
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -252,8 +244,8 @@ theorem exists_parametric_solution_of_compact
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
     (c₀ : SmoothImmersion (I := I) (M := M))
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
-    (ht : 0 ∈ D.regular) (hg : MetricFamilySmoothOn D g) :
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval}
+    (ht : 0 ∈ D.regular) (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) :
     ∃ T : ℝ, 0 < T ∧ ∃ c : CurveMap M,
       c.SmoothOn (I := I) (Icc 0 T) ∧ c.ImmersedOn (I := I) (Icc 0 T) ∧
       (∀ z, c z 0 = c₀.map z) ∧
@@ -268,23 +260,22 @@ theorem exists_parametric_solution_of_compact
   let U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n)) := ⟨V, hV⟩
   have hrU : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U := hr
   let β : U := ⟨e (c₀.map 0), heV (mem_range_self _)⟩
-  have hG := metricFamilySmoothOn_retractionMetric g hg he hrU
+  have hG := DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_retractionMetric g hg he hrU
   exact exists_parametric_solution_of_smooth_retraction c₀ g ht he hrU heV hleft β hG
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 end
 
 section
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (exists_initial_interval_eq_of_parametric_curves_of_retraction)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (exists_initial_interval_eq_of_parametric_curves_of_retraction)
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open DifferentialGeometry.Geometry.Curvature
 
 theorem exists_initial_interval_eq_of_parametric_curves_of_compact
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -292,8 +283,8 @@ theorem exists_initial_interval_eq_of_parametric_curves_of_compact
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} {T : ℝ}
-    (hT : 0 < T) (hG : MetricFamilySmoothOn D g) (hJD : Icc (0 : ℝ) T ⊆ D.regular)
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval} {T : ℝ}
+    (hT : 0 < T) (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (hJD : Icc (0 : ℝ) T ⊆ D.regular)
     {c₁ c₂ : CurveMap M}
     (hc₁ : c₁.SmoothOn (I := I) (Icc 0 T))
     (hc₂ : c₂.SmoothOn (I := I) (Icc 0 T))
@@ -310,19 +301,19 @@ theorem exists_initial_interval_eq_of_parametric_curves_of_compact
   let : Nonempty M := ⟨c₀.map 0⟩
   obtain ⟨n, e, he, hemb, hi⟩ :=
     exists_embedding_euclidean_of_compact (I := I) (M := M)
-  let emb : Width.SmoothLoopEmbedding (I := I) (Q := M) n := ⟨e, he, hemb, hi⟩
+  let emb : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) n := ⟨e, he, hemb, hi⟩
   obtain ⟨ret, V, hV, heV, hret, hleft⟩ :=
     DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction
       he hemb.isEmbedding hi
   let U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n)) := ⟨V, hV⟩
   have hretU : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ ret U := hret
   let β : U := ⟨e (c₀.map 0), heV (mem_range_self _)⟩
-  have hGret := metricFamilySmoothOn_retractionMetric g hG he hretU
-  exact DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curves_of_retraction
+  have hGret := DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_retractionMetric g hG he hretU
+  exact DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curves_of_retraction
     c₀ g (hJD ⟨le_rfl, hT.le⟩) emb hretU heV hleft β hGret hT
     hc₁ hc₂ hi₁ hi₂ (fun _ => rfl) (fun z => (hinit z).symm) heq₁ heq₂
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 end
 
 end
@@ -332,9 +323,8 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
-open DifferentialGeometry.Geometry.Curvature
 
 theorem exists_parametric_solution_prod_of_compact
     {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -343,8 +333,8 @@ theorem exists_parametric_solution_prod_of_compact
     [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
     (c₀ : SmoothImmersion (I := I.prod 𝓘(ℝ, F)) (M := M × F))
-    (g : ℝ → SmoothRiemannianMetric (I.prod 𝓘(ℝ, F)) (M × F)) {D : RealTimeInterval}
-    (ht : 0 ∈ D.regular) (hg : MetricFamilySmoothOn D g) :
+    (g : ℝ → SmoothRiemannianMetric (I.prod 𝓘(ℝ, F)) (M × F)) {D : Analysis.TimeInterval.RealTimeInterval}
+    (ht : 0 ∈ D.regular) (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) :
     ∃ T : ℝ, 0 < T ∧ ∃ c : CurveMap (M × F),
       c.SmoothOn (I := I.prod 𝓘(ℝ, F)) (Icc 0 T) ∧
       c.ImmersedOn (I := I.prod 𝓘(ℝ, F)) (Icc 0 T) ∧
@@ -359,10 +349,10 @@ theorem exists_parametric_solution_prod_of_compact
   have hrU : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (I.prod 𝓘(ℝ, F)) ∞ r U := hr
   let β : U := ⟨e (c₀.map 0), heV (mem_range_self _)⟩
-  have hG := metricFamilySmoothOn_retractionMetric g hg he hrU
-  exact DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_parametric_solution_of_smooth_retraction
+  have hG := DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_retractionMetric g hg he hrU
+  exact DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.exists_parametric_solution_of_smooth_retraction
     c₀ g ht he hrU heV hleft β hG
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end

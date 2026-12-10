@@ -9,11 +9,11 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.Cusp
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Hyperbolic

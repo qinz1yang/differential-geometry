@@ -17,35 +17,34 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section SeparationTracedDistance
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold _root_.NNReal _root_.Topology _root_.ContDiff _root_.ENNReal
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
+theorem hdistC_of_sep {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
-    {Kh : ℕ → ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
+    {Kh : ℕ → EventData.ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
     (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
@@ -53,9 +52,9 @@ theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
     (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
-    {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters} {T₀ : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n))
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius)
@@ -72,7 +71,7 @@ theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvs) x,
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -83,8 +82,8 @@ theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed.{u}
-  obtain ⟨N, hN⟩ := DifferentialGeometry.Analysis.Order.exists_add_nat_inv_le_and_lt hε₀ (StandardCap.transitionEnd + 10)
+  obtain ⟨ε₀, hε₀, hC⟩ := LongTime.Dist.hdistC_of_traced_anySeed.{u}
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Analysis.Order.exists_add_nat_inv_le_and_lt hε₀ (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)
   have hhalf : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) := fun n => by
     have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     linarith [hroom n]
@@ -97,7 +96,7 @@ theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
   have hord' : ∀ m : ℕ, 2 ≤ (p (m + N)).modelOrder := fun m => by
     have := hord (m + N)
     omega
-  have hrad' : ∀ m : ℕ, StandardCap.transitionEnd + 10 < (p (m + N)).modelRadius := fun m =>
+  have hrad' : ∀ m : ℕ, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (p (m + N)).modelRadius := fun m =>
     (hN m).2.trans_le (hrad (m + N))
   intro φ hφ D T Kc hD hT hKc htr
   have hφ' : StrictMono (fun m => φ (m + N) - N) := fun a b hab => by
@@ -121,21 +120,22 @@ theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
   exact key
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem false_of_selection_eventSlab_late_closed_residual_cond :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.false_of_selection_eventSlab_late_closed_residual_cond :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
+    ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u} → ε ≤ Surgery.Topology.crossingNeckAccuracy.{u} → ε ≤ Surgery.Topology.coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
-      {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
+      {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) → (htj : ∀ n, t n < (K n).time (j n).succ) →
-      {Q T₀ : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
+      {Q T₀ : ℕ → ℝ} → {p pF : ℕ → Surgery.Topology.CutoffParameters} →
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-        GeometricCutoffRecord (K n).toHistory i (p n)} →
-      (recordsF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) →
+        Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)} →
+      (recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n)) →
       {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier} →
       {a₀ : ℝ} → (ha₀ : 0 < a₀) →
-      (hHI : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
+      (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((K n).initialMetric 0) x) →
       (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (hδF : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -152,16 +152,16 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond :
       {η : ℝ} →
       (hcws : ∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
         (hl : i.succ ≤ (j n).castSucc) (z : ((K n).stage (j n).castSucc).Carrier)
-        (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl z)
+        (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl z)
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x →
         ‖x.val‖ < ((n : ℝ) + 1) + 1 →
         t n - (K n).time i.succ ≤
           (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ →
         η * ((recordsK n i hi).static b).neck.scale ≤
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z) →
-      (Kh : ℕ → ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →
+      (Kh : ℕ → EventData.ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →
       (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) →
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
@@ -171,7 +171,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond :
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
-      (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
         ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)) →
       (L : ℕ → ℝ) → (hL : Tendsto L atTop atTop) →
       (Cg : ℝ) → (hCg : 2 ≤ Cg) →
@@ -204,7 +204,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond :
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - T / R n ≤ v →
           (Kh n).activeStage v = (Kh n).activeStage (σ n) →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvs) x,
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -246,7 +246,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond :
           ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) →
       (hclosG : ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -256,7 +256,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond :
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -280,7 +280,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_cond.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := EventData.ObservedHistory.false_of_selection_eventSlab_late_closed_cond.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -290,21 +290,21 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond :
     hdistW hsepK hr A hA hAκ R0 hR0 hR0R hLdef hdiv hball hκR hclosG hsel
   have hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop :=
     tendsto_atTop_mono (fun n => mul_le_mul_of_nonneg_right (hR0R n) (sq_nonneg _)) hdiv
-  have hnotK := RetainedCoreHistory.hnotK_of_capWindowScalar recordsK hRn hcws hsepK
+  have hnotK := Surgery.Topology.RetainedCoreHistory.hnotK_of_capWindowScalar recordsK hRn hcws hsepK
   have hdistC := hdistC_of_sep hjt htj hKh σ y R hσ hRpos d Tn aSeed haT hsT has pT
     seedTrace r L hL hroom htime hsmallS hclock hRr recordsK hcanK hacc hrad hord hT₀ hsepWK
   exact hB' hC1 hC2 hCt hphi hjt htj recordsF ha₀ hHI hcanK hδF hacc hrad hord hscaleK hpinchK0
     hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg
     hCg hgood hwin hdistC hdistW hκ r ρV hρV hroom
-    (hdistσ_of_retained (haT := haT) (hsT := hsT) (has := has) hA hAκ hr hR0 hR0R hLdef hdiv
+    (EventData.ObservedHistory.hdistσ_of_retained (haT := haT) (hsT := hsT) (has := has) hA hAκ hr hR0 hR0R hLdef hdiv
       hball) hκR hclosG hsel
 
 end ObservedHistory
 
 end SeparationTracedDistance
 
-theorem static_scale_ge_of_recenter {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (Rec : GeometricCutoffRecord H i p)
+theorem static_scale_ge_of_recenter {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (Rec : Surgery.Topology.GeometricCutoffRecord H i p)
     (hδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (b : (H.event i).RetainedBoundaryIndex) :
     (2 * Rec.nominalRadius ⟨b.1.1⟩ ^ 2)⁻¹ ≤ (Rec.static b).neck.scale := by
@@ -333,7 +333,7 @@ theorem static_scale_ge_of_recenter {H : ObservedHistory.{u}} {i : Fin H.eventCo
   rw [h2]
   exact hS
 
-theorem recenter_delta_tail_of_common {p : ℕ → CutoffParameters} {q : CutoffParameters}
+theorem recenter_delta_tail_of_common {p : ℕ → Surgery.Topology.CutoffParameters} {q : Surgery.Topology.CutoffParameters}
     (hpδ : ∀ n, (p n).delta = q.delta) (hprc : ∀ n, (p n).recenterConstant = q.recenterConstant)
     (hδq : Tendsto q.delta atTop (𝓝 0)) :
     ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ → (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
@@ -348,10 +348,10 @@ theorem recenter_delta_tail_of_common {p : ℕ → CutoffParameters} {q : Cutoff
     field_simp
   linarith
 
-theorem recordsK_smallness_of_native {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
-    {p : ℕ → CutoffParameters}
+theorem recordsK_smallness_of_native {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n))
     (N : DifferentialGeometry.RicciFlow.LongTime.CanonicalCurvatureHypotheses (fun n => (K n).toHistory))
     (hnomId : ∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h) :
@@ -362,10 +362,10 @@ theorem recordsK_smallness_of_native {K : ℕ → RetainedCoreHistory.{u}} {T₀
   obtain ⟨T, hT, h⟩ := N.recent_cutoff_smallness ε hε
   exact ⟨T, hT, fun τ hτ n i hti hi hh => (hnomId n i hi hh).trans_le (h τ hτ n i hti hh)⟩
 
-theorem eventually_neck_scale_gt_of_smallness {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
-    {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem eventually_neck_scale_gt_of_smallness {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
+    {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n))
     {s t Tn r R : ℕ → ℝ} {ρ : ℝ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htT : ∀ n, t n ≤ Tn n)
     (hhalf : ∀ n, Tn n - r n ^ 2 / 2 ≤ s n) (htime : ∀ n, 2 * r n ^ 2 < Tn n)
@@ -463,10 +463,10 @@ theorem eventually_neck_scale_gt_of_smallness {K : ℕ → RetainedCoreHistory.{
     _ < (2 * rn ^ 2)⁻¹ := hlt
     _ ≤ ((recordsK n i hi).static b).neck.scale := hS
 
-theorem sepK_eventually_of_smallness {K : ℕ → RetainedCoreHistory.{u}}
-    {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem sepK_eventually_of_smallness {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
     {t Tn r R : ℕ → ℝ} {ρ : ℝ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htT : ∀ n, t n ≤ Tn n)
     (hhalf : ∀ n, Tn n - r n ^ 2 / 2 ≤ t n) (htime : ∀ n, 2 * r n ^ 2 < Tn n)
@@ -539,7 +539,7 @@ theorem sepK_eventually_of_smallness {K : ℕ → RetainedCoreHistory.{u}}
     exact (lt_div_iff₀ hpos2).2 hkey
   exact hlt.trans_le (mul_le_mul_of_nonneg_left hSlow hη.le)
 
-theorem hdistC_of_native {K : ℕ → RetainedCoreHistory.{u}}
+theorem hdistC_of_native {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt (σ
@@ -550,7 +550,7 @@ theorem hdistC_of_native {K : ℕ → RetainedCoreHistory.{u}}
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
@@ -558,9 +558,9 @@ theorem hdistC_of_native {K : ℕ → RetainedCoreHistory.{u}}
     (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
-    {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters} {T₀ : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n))
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius)
@@ -580,7 +580,7 @@ theorem hdistC_of_native {K : ℕ → RetainedCoreHistory.{u}}
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v) ((K
+      ∀ tr : Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v) ((K
           n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono hvs) x,
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
@@ -605,4 +605,4 @@ theorem hdistC_of_native {K : ℕ → RetainedCoreHistory.{u}}
     (eventually_neck_scale_gt_of_smallness recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime hRpos hRr hTn
       hsel4 hδK (recordsK_smallness_of_native recordsK d.native hnomId))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

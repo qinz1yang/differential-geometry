@@ -347,14 +347,14 @@ theorem exists_uniform_boundary_energy_dyadic_decay
   have huLip (n : ℕ) : ∃ K : ℝ≥0, ∀ x y : closedDisk,
       riemannianEDistOf g (u n x) (u n y) ≤ (K : ℝ≥0∞) * edist x y := (hu n).2
   choose Ku hKu using huLip
-  let v : ℕ → ℝ → C(closedDisk, M) := fun n d => rotatedDiskMap (u n) (ζ d)
+  let v : ℕ → ℝ → C(closedDisk, M) := fun n d => MinimalSurface.Plateau.Energy.rotatedDiskMap (u n) (ζ d)
   let en : ℕ → ℝ → ℂ → ℝ := fun n d => diskMapEnergyDensity g (diskExtension (v n d))
   have hvLip (n : ℕ) (d : ℝ) (x y : closedDisk) :
       riemannianEDistOf g (v n d x) (v n d y) ≤ (Ku n : ℝ≥0∞) * edist x y :=
     riemannian_lipschitz_rotatedDiskMap g (hKu n) (ζ d) x y
   have hvtrace (n : ℕ) (d t : ℝ) :
       v n d (diskBoundary (t : loopCircle)) = γ ((Ψ n d t : ℝ) : loopCircle) :=
-    rotatedDiskMap_trace_lift (u n) γ (ψ n) (htrace n) d t
+    MinimalSurface.Plateau.Energy.rotatedDiskMap_trace_lift (u n) γ (ψ n) (htrace n) d t
   have hvtotal (n : ℕ) (d : ℝ) : riemannianDiskEnergy g (v n d) =
       riemannianDiskEnergy g (u n) :=
     integral_diskMapEnergyDensity_rotatedDiskMap g (u n) (ζ d)

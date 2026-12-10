@@ -31,7 +31,7 @@ private theorem capWindowPoint_of_stage_eq
   cases hy
   exact h
 
-theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem derivativeBoundBefore_double {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} {Ctime : ℝ≥0} {q t₀ : ℝ} (hq : 0 ≤ q)
     (h : G.DerivativeBoundBefore Ctime q t₀) :
     G.DerivativeBoundBefore (2 * Ctime) (2 * q) t₀ := by
@@ -73,7 +73,7 @@ theorem derivativeBound_inputs_extendAt (H : RetainedCoreHistory.{u})
   exact fun j hj => derivativeBoundBefore_double hq (hslab j hj)
 
 theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
-    {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
+    {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
@@ -150,10 +150,10 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
     have hquarter : (1 / 4 : ℝ) ≤ θ₁ := le_max_left _ _
     linarith only [hquarter]
   obtain ⟨Cbirth, hCb, hB5⟩ := hB5 ((θ₁ + 1) / 2) hΘ0 (by linarith only [hθ₁]) (2 * Ctime)
-  set Dcap : ℝ := 2 * StandardCap.transitionEnd + Real.sqrt (8 * Q) *
+  set Dcap : ℝ := 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * Q) *
     Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A + 1 with hDcap
-  have hDs : StandardCap.transitionEnd < Dcap := by
-    have hcap := StandardCap.transitionEnd_pos
+  have hDs : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap := by
+    have hcap := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     have hterm : 0 ≤ Real.sqrt (8 * Q) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
     linarith only [hcap, hterm]

@@ -44,23 +44,23 @@ import all Mathlib.Topology.Order.OrderClosed
 noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 universe u v w z
-abbrev StaticFamilyVolumePreparation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.E3 := EuclideanSpace ℝ (Fin 3)
 
-local instance StaticFamilyVolumePreparation.instMeasurableSpaceE3 : MeasurableSpace StaticFamilyVolumePreparation.E3 := borel StaticFamilyVolumePreparation.E3
-local instance StaticFamilyVolumePreparation.instBorelSpaceE3 : BorelSpace StaticFamilyVolumePreparation.E3 := ⟨rfl⟩
-local instance StaticFamilyVolumePreparation.instChartedSpaceE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace StaticFamilyVolumePreparation.E3 (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.instMeasurableSpaceE3 : MeasurableSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.E3 := borel DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.E3
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.instBorelSpaceE3 : BorelSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.E3 := ⟨rfl⟩
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.instChartedSpaceE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance StaticFamilyVolumePreparation.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-local instance StaticFamilyVolumePreparation.instMeasurableSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.instMeasurableSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
   borel (InsertionQuotient hB)
-local instance StaticFamilyVolumePreparation.instBorelSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.instBorelSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
 
 theorem exists_uniform_recentered_static_family_volume_bound :
     ∃ c : ℝ, 4 ≤ c ∧ ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
@@ -84,11 +84,11 @@ theorem exists_uniform_recentered_static_family_volume_bound :
           (∀ i, |metricScalarAt g ((d₀ i).offsetPoint (hσ i)) / metricScalarAt g (x₀ i) - 1| ≤ c * δ i) ∧
           (∀ i, metricScalarAt g (x₀ i) / 2 ≤ metricScalarAt g ((d₀ i).offsetPoint (hσ i))) ∧
           (∀ i, metricScalarAt g ((d₀ i).offsetPoint (hσ i)) ≤ (3 / 2 : ℝ) * metricScalarAt g (x₀ i)) ∧
-          (∀ i, StaticInsertionAdditionalProperties C (w i)) ∧
+          (∀ i, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w i)) ∧
           (∀ i, riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr (d i).precision_pos))
             (w i).data.outMetric (range (w i).data.capMap) ≤
               ENNReal.ofReal (8 * (metricScalarAt g (x₀ i)) ^ (-3 / 2 : ℝ)) *
-                riemannianVolumeMeasure (𝓡 3) StaticFamilyVolumePreparation.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
+                riemannianVolumeMeasure (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation.E3 DifferentialGeometry.Geometry.Neck.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨c, hc, C, hC, A, hA, hsmall, hfactory⟩ := exists_uniform_recentered_static_preparation.{u, v, w}
   obtain ⟨δv, hδv, _, hvolume⟩ := exists_canonicalStaticInsertionWitness_cap_volume_bound_of_scalar_lower A hA
   have hcpos : 0 < c := lt_of_lt_of_le (by norm_num) hc
@@ -129,4 +129,4 @@ theorem exists_uniform_recentered_static_family_volume_bound :
   exact hvolume (c * δ i) (d i).precision_pos hvsmall (m + 4) g ((d₀ i).offsetPoint (hσ i))
     (d i) D m ε (w i) (metricScalarAt g (x₀ i)) (d₀ i).scalar_pos (hb i).1
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

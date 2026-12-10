@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u uE uH v
 section Chart
@@ -36,4 +36,4 @@ structure ConeChart (m : ℕ) (g : SmoothRiemannianMetric I M) (U : Set M) where
         v.1 * w.1 + z.1 ^ 2 * metric.inner z.2 v.2 w.2
 end Chart
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

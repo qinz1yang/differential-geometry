@@ -17,9 +17,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool}
@@ -64,7 +64,7 @@ theorem boundedPlugSideSolidPoint_interior {z : ℂ} (hz : ‖z‖ < 3) (w : Cir
   (E.toTorus.pieceChart_isInteriorPoint _ _ (E.splitData h).ΘV clampDisc (q := (z, w))
     (isLocalDiffeomorphAt_clampDisc hz)).1
 
-theorem boundedPlugSideHostPoint_interior {z : ℂ} (hz : z ∈ SplitTube.pantsInterior) (ν : Circle) :
+theorem boundedPlugSideHostPoint_interior {z : ℂ} (hz : z ∈ MoveSplitCappedProfile.pantsInterior) (ν : Circle) :
     E.toTorus.cutCarrier.model.IsInteriorPoint (E.boundedPlugSideHostPoint h z ν) :=
   (E.toTorus.pieceChart_isInteriorPoint _ _ (E.splitData h).ΘH clampPants (q := (z, ν))
     (isLocalDiffeomorphAt_clampPants hz)).1
@@ -104,7 +104,7 @@ theorem boundedPlugSideHostPoint_collar (l : Fin 3) (θ ν : Circle) :
 
 section Lift
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 
 variable (hlin : E.IsLinearSeam j)
 
@@ -113,7 +113,7 @@ def boundedPlugSideLevel (t : Bool) (q : ℂ × Circle) : ℝ :=
     ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖))
 
 def boundedPlugSideDom (t : Bool) (q : ℂ × Circle) : Prop :=
-  ‖q.1‖ ≤ 3 ∧ -3 < sgnR t * E.boundedPlugSideLevel h t q
+  ‖q.1‖ ≤ 3 ∧ -3 < MoveSplitCappedCharts.sgnR t * E.boundedPlugSideLevel h t q
 
 def boundedPlugSideFibre (q : ℂ × Circle) : Circle :=
   q.2 ^ ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d) *
@@ -160,10 +160,10 @@ theorem boundedPlugSide_hostPoint_interior {t : Bool} {q : ℂ × Circle} (hq :
     ((le_norm_point_sub _ t (q := (q.2, ‖q.1‖)) (norm_nonneg _) hq.1).2 h3) hq.2
 
 theorem boundedPlugSide_isOpen_domain (t : Bool) :
-    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < sgnR t * stripLevel (E.plugHostSide h)
+    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < MoveSplitCappedCharts.sgnR t * stripLevel (E.plugHostSide h)
       ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖))} := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
-  have hc : ContinuousOn (fun q : ℂ × Circle => sgnR t * stripLevel (E.plugHostSide h)
+  have hc : ContinuousOn (fun q : ℂ × Circle => MoveSplitCappedCharts.sgnR t * stripLevel (E.plugHostSide h)
       ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖))) {q | ‖q.1‖ < 3} := by
     refine continuousOn_const.mul ((contDiff_stripLevel _).continuous.comp_continuousOn ?_)
     refine (sideData (E.plugHostSide h) t).continuousOn_point.comp
@@ -240,7 +240,7 @@ theorem boundedPlugSideLiftPoint_three (t : Bool) {q : ℂ × Circle} (h3 : ‖q
   unfold boundedPlugSideLiftPoint
   rw [ite_eq_right_of_eq_false _ _ (eq_false (by rw [h3]; norm_num)), h3,
     sideData_point_collar _ t (by norm_num) (by norm_num), hostChart_hostInv]
-  rw [show collarDepth 3 = 0 by simp [collarDepth]]
+  rw [show MoveSplitCappedSideModelFamily.collarDepth 3 = 0 by simp [MoveSplitCappedSideModelFamily.collarDepth]]
   exact E.boundedPlugSideHostPoint_collar h _ _ _
 
 theorem boundedPlugSideLiftPoint_interior_solid (t : Bool) {q : ℂ × Circle} (h32 : ‖q.1‖ < 3 / 2) :
@@ -402,7 +402,7 @@ def boundedPlugSideCharts : SplitCharts (boundedSplitInterior W) := by
     seam_ne_solid := ?_
     seam_neg := ?_ }
   · intro q hq
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := C.solid_local q hq)
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := C.solid_local q hq)
     filter_upwards [(isOpen_lt (continuous_norm.comp continuous_fst)
       continuous_const).mem_nhds hq] with p hp
     exact hf p hp
@@ -433,11 +433,11 @@ theorem boundedPlugSideCharts_tubeMap (q : SphereTwo × ℝ) :
     (E.boundedPlugSideCharts h hlin).tubeMap q = (E.boundedSplitCharts h hlin).tubeMap q := by
   unfold SplitCharts.tubeMap
   split_ifs with hn hp
-  · have hnorm : ‖(capModel (E.boundedSplitCharts h hlin).e₀ (SplitCharts.side q) q).1‖ < 3 := by
-      simp only [capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
+  · have hnorm : ‖(MoveSplitCappedModel.capModel (E.boundedSplitCharts h hlin).e₀ (SplitCharts.side q) q).1‖ < 3 := by
+      simp only [MoveSplitCappedModel.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
       have hh := (seamHeight_neg_iff q.1).mp hn
       linarith
-    change (if ‖(capModel (E.boundedSplitCharts h hlin).e₀ (SplitCharts.side q) q).1‖ = 3
+    change (if ‖(MoveSplitCappedModel.capModel (E.boundedSplitCharts h hlin).e₀ (SplitCharts.side q) q).1‖ = 3
       then _ else _) = _
     rw [ite_eq_right (ne_of_lt hnorm)]
     rfl
@@ -536,10 +536,10 @@ theorem boundedPlugSideLiftMap_local (t : Bool) (q : ℂ × Circle)
       ⟨E.boundedPlugSide_hostPoint_interior h hq h2 h3,
         E.boundedPlugSide_point_ne_zero h hq⟩)
   have hg := hc.comp W.model W.Carrier (boundedPlugSideInteriorVal_local (W := W) _)
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
   have hopen := E.boundedPlugSide_isOpen_domain h t
   have hmem : q ∈ {p : ℂ × Circle | ‖p.1‖ < 3 ∧
-      -3 < sgnR t * stripLevel (E.plugHostSide h)
+      -3 < MoveSplitCappedCharts.sgnR t * stripLevel (E.plugHostSide h)
         ((sideData (E.plugHostSide h) t).point (p.2, ‖p.1‖))} := ⟨h3, hq.2⟩
   filter_upwards [hopen.mem_nhds hmem] with p hp
   exact (E.boundedPlugSideCharts_liftMap_val h hlin t ⟨hp.1.le, hp.2⟩ hp.1).symm
@@ -571,4 +571,4 @@ theorem boundedPlugSideLiftMap_collar (t : Bool) (p : Torus) {s : ℝ}
 
 end Smooth
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

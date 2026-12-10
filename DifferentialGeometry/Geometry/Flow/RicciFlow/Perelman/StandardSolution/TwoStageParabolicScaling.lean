@@ -24,7 +24,7 @@ theorem parabolicTime_initialScalar {tau0 Q : ℝ} (htau0 : 0 < tau0) (hQ : 0 < 
   ring
 
 theorem parabolicInterval_initialScalar
-    (D : RealTimeInterval) (hzero : (0 : ℝ) ∈ D.carrier)
+    (D : Analysis.TimeInterval.RealTimeInterval) (hzero : (0 : ℝ) ∈ D.carrier)
     {tau0 Q : ℝ} (htau0 : 0 < tau0) (hQ : 0 < Q)
     (t : ℝ) (ht : t ∈ D.carrier) :
     let D₁ := parabolicInterval D 0 tau0⁻¹ hzero
@@ -52,7 +52,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem parabolicSolution_twoStage_metric
-    (G : SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {tau0 Q : ℝ} (htau0 : 0 < tau0) (hQ : 0 < Q) (t u : ℝ) :
     (parabolicSolution (parabolicSolution G 0 tau0⁻¹ (inv_pos.mpr htau0))
       (t / tau0) (tau0 * Q) (mul_pos htau0 hQ)).metric u =
@@ -70,7 +70,7 @@ variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [BoundarylessManifold I M] in
 theorem metricScalarAt_parabolicSolution_initial
-    (G : SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {tau0 : ℝ} (htau0 : 0 < tau0) (t : ℝ) (x : M) :
     metricScalarAt ((parabolicSolution G 0 tau0⁻¹ (inv_pos.mpr htau0)).metric (t / tau0)) x =
       tau0 * metricScalarAt (G.metric t) x := by

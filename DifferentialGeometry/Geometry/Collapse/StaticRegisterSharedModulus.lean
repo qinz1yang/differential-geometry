@@ -13,7 +13,7 @@ noncomputable section
 
 open Metric Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 

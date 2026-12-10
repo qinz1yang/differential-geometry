@@ -29,7 +29,7 @@ noncomputable section
 open Bundle Set Filter WithLp
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
 variable {M F Y : Type*} [MetricSpace M] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [MetricSpace Y]
@@ -50,8 +50,8 @@ omit [InnerProductSpace ℝ F] in
 theorem splittingProductEquiv_symm_val (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) :
     ((splittingProductEquiv e).symm x).2.val = e.symm (toLp 2 (0, (e x).snd)) := rfl
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -179,4 +179,4 @@ def realProductInitialDiffeomorph :=
   splittingProductInitialDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
     realFrameSplitting
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

@@ -18,20 +18,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
@@ -52,7 +51,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace BaseFaces
+
 
 theorem edgeFaceSet_disjoint_inter_M₂
     (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -132,9 +131,9 @@ theorem edgeFaceSet_disjoint_inter_M₂
     · exact Set.disjoint_left.mp (Kc.arc_disjoint hjj) ⟨_, hend e, rfl⟩ ⟨_, hend e', heq.symm⟩
 
 
-end BaseFaces
 
-namespace CornerLabels
+
+
 
 theorem horizontalLabel_unique
     (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -167,7 +166,7 @@ theorem horizontalLabel_unique
     ℓ₁ = ℓ₂ := by
   by_contra hne'
   obtain ⟨p, hp⟩ := hne
-  exact Set.disjoint_left.mp (BaseFaces.edgeFaceSet_disjoint_inter_M₂ C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ₁ ℓ₂
+  exact Set.disjoint_left.mp (BoundaryStage.edgeFaceSet_disjoint_inter_M₂ C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ₁ ℓ₂
     hne') ⟨h₁ hp, hM hp⟩ ⟨h₂ hp, hM hp⟩
 
 theorem horizontalLabel_unique_of_mem_image
@@ -240,7 +239,7 @@ theorem card_circleLabelsAt_le_two
     horizontalLabel_unique_of_mem_image C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hy h₁ h₂
   exact ⟨hH, vertical_card_le_one Kc y, h2⟩
 
-end CornerLabels
+
 
 namespace FacePartitionSupport
 
@@ -312,7 +311,7 @@ theorem face_partition_part1
   classical
   obtain ⟨hRX, hVe, -, hRsat, -⟩ := hG6
   have hβ2' : β 2 < 1 := by linarith
-  have hF1 := BoundaryStageChainWithBounds.wholeDiskBoundary_eq_wholeCircleFiber C hmap h0 hcore h1 h2 htr hztm h3βc hβ2' hγ hγ34
+  have hF1 := BoundaryStage.wholeDiskBoundary_eq_wholeCircleFiber C hmap h0 hcore h1 h2 htr hztm h3βc hβ2' hγ hγ34
     C.validity.c_two_lt_one_hundred_thousandth hC WF
   have hM₂c : IsClosed Kc.M₂ := isClosed_M₂ Kc
   have hRcc : IsClosed Kc.remainder := isClosed_sdiff_relInterior hM₂c Kc.edgePiece
@@ -325,13 +324,13 @@ theorem face_partition_part1
       C.toChain.stageMap 0 q ∈ C.toChain.stageMap 0 '' Kc.remainder → q ∈ Kc.remainder :=
     fun q hq h => hRsat ▸ ⟨hq, h⟩
   have hFBd : ∀ ℓ, Kc.edgeFaceSet ℓ ∩ Kc.M₂ ⊆ frontier Kc.M₂ := fun ℓ p hp =>
-    BoundaryStageChainWithBounds.edgeFaceSet_inter_M₂_subset_frontier C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ hp.2 hp.1
+    BoundaryStage.edgeFaceSet_inter_M₂_subset_frontier C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ hp.2 hp.1
   have hdisj : ∀ ℓ ℓ', ℓ ≠ ℓ' → Disjoint (Kc.edgeFaceSet ℓ ∩ Kc.M₂)
       (Kc.edgeFaceSet ℓ' ∩ Kc.M₂) := fun ℓ ℓ' hne =>
-    BaseFaces.edgeFaceSet_disjoint_inter_M₂ C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ ℓ' hne
+    BoundaryStage.edgeFaceSet_disjoint_inter_M₂ C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ ℓ' hne
   have hKcl : ∀ ℓ, ∃ G : Set (BA),
       IsClosed G ∧ ∀ y ∈ Bs.base 0, (Bs.fibre 0 y ⊆ Kc.edgeFaceSet ℓ ↔ y ∈ G) := fun ℓ =>
-    BoundaryStageChainWithBounds.exists_closed_fibreIn C WF (BoundaryStageChainWithBounds.isClosed_edgeFaceSet C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ)
+    BoundaryStage.exists_closed_fibreIn C WF (BoundaryStage.isClosed_edgeFaceSet C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ)
   have hF1' : ∀ y ∈ Bs.base 1, ∀ p ∈ Bs.fibre 1 y, C.toChain.heightRatio p = 4 * Δ →
       Bs.fibre 1 y ∩ {q | C.toChain.heightRatio q = 4 * Δ} =
         Bs.fibre 0 (C.toChain.stageMap 0 p) := fun y hy p hp hT => (hF1 y hy p hp hT).2
@@ -340,7 +339,7 @@ theorem face_partition_part1
         Kc.edgeFaceSet ℓ := by
     rintro p ⟨hpBd, hpR⟩
     obtain ⟨O, L, φ, hO, hyO, hL1, -, hφ, -, -, -⟩ := hG6c _ ⟨p, hpR, rfl⟩
-      (BoundaryStageChainWithBounds.not_mem_relInterior_circleBase (C := C.toChain) Kc hRsat hpBd hpR)
+      (BoundaryStage.not_mem_relInterior_circleBase (C := C.toChain) Kc hRsat hpBd hpR)
     obtain ⟨s, hs⟩ := Finset.card_pos.mp hL1
     have hmem : C.toChain.stageMap 0 p ∈ {y' | y' ∈ O ∧
         y' ∈ C.toChain.stageMap 0 '' Kc.remainder ∧ φ s y' = 0} :=
@@ -355,9 +354,9 @@ theorem face_partition_part1
     intro p hp q hq hqp
     obtain ⟨ℓ, hℓ⟩ := hsat1 p hp
     have hqR : q ∈ Kc.remainder := hRsat' q hq (by rw [hqp]; exact ⟨p, hp.2, rfl⟩)
-    exact ⟨BoundaryStageChainWithBounds.edgeFaceSet_inter_M₂_subset_frontier C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ hqR.1
+    exact ⟨BoundaryStage.edgeFaceSet_inter_M₂_subset_frontier C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ hqR.1
       (hℓ ⟨hq, hqp⟩), hqR⟩
-  have hsatHe := BoundaryStageChainWithBounds.horizontalFace_saturated C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er
+  have hsatHe := BoundaryStage.horizontalFace_saturated C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er
   have hHe : ∀ p ∈ frontier Kc.M₂ ∩ Bs.source 1, ∀ q ∈ Bs.source 1,
       C.toChain.stageMap 1 q = C.toChain.stageMap 1 p → q ∈ frontier Kc.M₂ ∩ Bs.source 1 :=
     fun p hp q hq hqp => hsatHe p hp q ⟨hq, hqp⟩
@@ -412,9 +411,9 @@ theorem face_partition_part1
     intro y hyΓ
     obtain ⟨p, hp, rfl⟩ := hyΓ
     obtain ⟨σ, φc, Oσ, hσ0, hσ, hσe, hσd, hOσ, hrange, hφ, hφr, hf⟩ :=
-      BoundaryStageChainWithBounds.circleChart_raw C WF (hB p (hRX hp.2))
+      BoundaryStage.circleChart_raw C WF (hB p (hRX hp.2))
     obtain ⟨O, L, ψ, hO, hyO, -, -, hψ, hsurj, hC₁, hcl⟩ := hG6c _ ⟨p, hp.2, rfl⟩
-      (BoundaryStageChainWithBounds.not_mem_relInterior_circleBase (C := C.toChain) Kc hRsat hp.1 hp.2)
+      (BoundaryStage.not_mem_relInterior_circleBase (C := C.toChain) Kc hRsat hp.1 hp.2)
     rw [hcf] at hψ hcl
     exact exists_halfChart_at (I := W.model) (by simp) (X := Bs.source 0) (Rc := Kc.remainder)
       (Bd := frontier Kc.M₂) (M₂ := Kc.M₂) (B₀ := Bs.base 0) (F := Kc.edgeFaceSet)
@@ -434,14 +433,14 @@ theorem face_partition_part1
         range φ = Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' range σ ∧
         ∀ x z, C.toChain.stageMap 0 (φ (x, z)) = σ x := by
     intro y hy
-    obtain ⟨σ, φ, O, h0, -, hσ, -, hO, hrange, hφ, hr, hf⟩ := BoundaryStageChainWithBounds.circleChart_raw C WF (hΓB y hy)
+    obtain ⟨σ, φ, O, h0, -, hσ, -, hO, hrange, hφ, hr, hf⟩ := BoundaryStage.circleChart_raw C WF (hΓB y hy)
     exact ⟨σ, φ, O, 0, h0, hσ, hO, hrange, hφ.isEmbedding.continuous, hφ.isEmbedding.injective,
       hr, hf⟩
   exact Surface.exists_partition_of_halfCharts (fib₀ := Bs.fibre 0) (fib₁ := Bs.fibre 1)
     (f₁ := C.toChain.stageMap 0) (f₂ := C.toChain.stageMap 1) (T := C.toChain.heightRatio)
     (c := 4 * Δ) (X₁ := Bs.source 0) (X₂ := Bs.source 1) (Bd := frontier Kc.M₂)
     (Rc := Kc.remainder) (B₀ := Bs.base 0) (fun _ => rfl) (fun _ => rfl) isClosed_frontier
-    hRcc.isCompact hRX (BoundaryStageChain.continuousOn_stageMap C.toChain (Bs := Bs) 0) hsat (fun y hy => hΓB y hy) hch hHe hdisk
+    hRcc.isCompact hRX (BoundaryStage.continuousOn_stageMap C.toChain (Bs := Bs) 0) hsat (fun y hy => hΓB y hy) hch hHe hdisk
     hF1'' hcover hrim Bsf d hdO hE
 
 end FacePartitionSupport

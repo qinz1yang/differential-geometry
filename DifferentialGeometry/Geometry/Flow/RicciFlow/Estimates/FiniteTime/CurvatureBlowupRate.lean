@@ -36,31 +36,31 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem curvature_norm_sq_doubling
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 T c0 Q0 : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
     (hT0 : 0 ≤ T) (hTspan : T ≤ cubicDoublingTime c0 Q0)
     (hsub : IsHeatPotSubsolutionOn
-      (RealTimeInterval.closed t0 (t0 + T) (le_add_of_nonneg_right hT0))
-      (flowG (I := I) S)
+      (Analysis.TimeInterval.RealTimeInterval.closed t0 (t0 + T) (le_add_of_nonneg_right hT0))
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       (fun t x => c0 * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 0 t x))
       (nablaKRm04NormSqIntrinsic (I := I) S 0))
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2) :
     ∀ s : Real, s ∈ Set.Icc t0 (t0 + T) -> ∀ x : M,
       nablaKRm04NormSqIntrinsic (I := I) S 0 s x ≤ 4 * Q0 ^ 2 := by
-  have hcar : ∀ s : Real, s ∈ (RealTimeInterval.closed 0 T hT0).carrier ->
-      s + t0 ∈ (RealTimeInterval.closed t0 (t0 + T)
+  have hcar : ∀ s : Real, s ∈ (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT0).carrier ->
+      s + t0 ∈ (Analysis.TimeInterval.RealTimeInterval.closed t0 (t0 + T)
         (le_add_of_nonneg_right hT0)).carrier := by
     intro s hs
     have hs' : s ∈ Set.Icc (0 : Real) T := hs
     exact ⟨by linarith [hs'.1], by linarith [hs'.2]⟩
-  have hreg : ∀ s : Real, s ∈ (RealTimeInterval.closed 0 T hT0).regular ->
-      s + t0 ∈ (RealTimeInterval.closed t0 (t0 + T)
+  have hreg : ∀ s : Real, s ∈ (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT0).regular ->
+      s + t0 ∈ (Analysis.TimeInterval.RealTimeInterval.closed t0 (t0 + T)
         (le_add_of_nonneg_right hT0)).regular := by
     intro s hs
     have hs' : s ∈ Set.Ioo (0 : Real) T := hs
     exact ⟨by linarith [hs'.1], by linarith [hs'.2]⟩
   have hshift := isHeatPotSubsolutionOn_timeShift_flowG
-    (Dsub' := RealTimeInterval.closed 0 T hT0) S
+    (Dsub' := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT0) S
     (fun t x => c0 * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 0 t x))
     (nablaKRm04NormSqIntrinsic (I := I) S 0) t0 hsub hcar hreg
   have hinit : ∀ x : M,
@@ -68,7 +68,7 @@ theorem curvature_norm_sq_doubling
     intro x
     simpa using hQ x
   have hle := cubic_heat_subsolution_le_curvature_norm_sq_barrier
-    (I := I) (flowG (I := I) (S.timeShift t0)) hc0 hQ0 hT0 hTspan
+    (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) (S.timeShift t0)) hc0 hQ0 hT0 hTspan
     (fun s x => nablaKRm04NormSqIntrinsic (I := I) S 0 (s + t0) x) hshift hinit
   intro s hs x
   have hs' : s - t0 ∈ Set.Icc (0 : Real) T :=
@@ -81,7 +81,7 @@ theorem curvature_norm_sq_doubling
   linarith
 
 def Rm04NormSqUnboundedOn
-    (S : SolutionFamily (I := I) (M := M)) (D : RealTimeInterval) : Prop :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : Analysis.TimeInterval.RealTimeInterval) : Prop :=
   ∀ K : Real, ∃ t : Real, ∃ x : M,
     t ∈ D.carrier ∧ K < nablaKRm04NormSqIntrinsic (I := I) S 0 t x
 
@@ -89,13 +89,13 @@ omit [SigmaCompactSpace M] in
 theorem curvatureDoublingSpan_le_of_rm04NormSqUnbounded
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 c0 Q0 : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
     (hsub : IsHeatPotSubsolutionOn
-      (RealTimeInterval.closedOpen alpha omega halphaomega) (flowG (I := I) S)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       (fun t x => c0 * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 0 t x))
       (nablaKRm04NormSqIntrinsic (I := I) S 0))
-    (hunb : Rm04NormSqUnboundedOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (hunb : Rm04NormSqUnboundedOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     (ht0 : t0 ∈ Set.Ico alpha omega)
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2) :
     cubicDoublingTime c0 Q0 ≤ omega - t0 := by
@@ -120,15 +120,15 @@ theorem curvatureDoublingSpan_le_of_rm04NormSqUnbounded
     intro t x h1 h2
     have hT0 : (0 : Real) ≤ t - t0 := by linarith
     have hTspan : t - t0 ≤ cubicDoublingTime c0 Q0 := by linarith
-    have hcar : (RealTimeInterval.closed t0 (t0 + (t - t0))
+    have hcar : (Analysis.TimeInterval.RealTimeInterval.closed t0 (t0 + (t - t0))
         (le_add_of_nonneg_right hT0)).carrier ⊆
-        (RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by
       intro s hs
       have hs' : s ∈ Set.Icc t0 (t0 + (t - t0)) := hs
       exact ⟨by linarith [hs'.1, ht0.1], by linarith [hs'.2]⟩
-    have hreg : (RealTimeInterval.closed t0 (t0 + (t - t0))
+    have hreg : (Analysis.TimeInterval.RealTimeInterval.closed t0 (t0 + (t - t0))
         (le_add_of_nonneg_right hT0)).regular ⊆
-        (RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
       intro s hs
       have hs' : s ∈ Set.Ioo t0 (t0 + (t - t0)) := hs
       exact ⟨by linarith [hs'.1, ht0.1], by linarith [hs'.2]⟩
@@ -159,7 +159,7 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormSqInFrame_cubic_heat_inequality
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (Rm04 : Real -> Tensor04Section (I := I) (M := M))
     (gInv : Real -> InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -169,7 +169,7 @@ theorem rm04NormSqInFrame_cubic_heat_inequality
       (rmReactionInFrame (I := I) Rm04 gInv frame))
     (horth : ∀ (t : Real) (x : M), InverseMetricOrthonormalAt (M := M) gInv t x)
     (hnabla : ∀ (t : Real) (x : M), 0 ≤ nablaRmNormSq t x)
-    (t : RealTimeInterval.RegularTime D) (x : M) :
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M) :
     ∃ d : Real,
       HasDerivWithinAt
         (fun s : Real => rm04NormSqInFrame (I := I) Rm04 gInv frame s x) d
@@ -186,7 +186,7 @@ theorem rm04NormSqInFrame_cubic_heat_inequality
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormSqInFrame_cubic_heat_inequality_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> Tensor04Section (I := I) (M := M))
     (gInv : Real -> InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -198,7 +198,7 @@ theorem rm04NormSqInFrame_cubic_heat_inequality_of_solution
     (h_lap : Rm04NormLaplacianComponentsOn rmNormLap roughLapInner nablaRmNormSq)
     (horth : ∀ (t : Real) (x : M), InverseMetricOrthonormalAt (M := M) gInv t x)
     (hnabla : ∀ (t : Real) (x : M), 0 ≤ nablaRmNormSq t x)
-    (t : RealTimeInterval.RegularTime D) (x : M) :
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M) :
     ∃ d : Real,
       HasDerivWithinAt
         (fun s : Real => rm04NormSqInFrame (I := I) Rm04 gInv frame s x) d

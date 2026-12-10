@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Conne
 
 public section
 
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +12,6 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

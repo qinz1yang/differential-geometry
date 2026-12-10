@@ -11,10 +11,9 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 private theorem periodic_le_on_interval
     {w : ℝ → ℝ → ℝ} {s v M : ℝ} (hsv : s < v)
@@ -129,10 +128,10 @@ private theorem ds_ds_le_mul_of_isLocalMax_quotient (c : ProductCurve M)
   exact sub_nonneg.mp hnonneg
 
 variable [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-  {D : RealTimeInterval} {a b s u : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 private theorem quotient_deriv_le_at_max
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc s u))
@@ -212,7 +211,7 @@ private theorem quotient_deriv_le_at_max
   linarith [hbound, hmul]
 
 theorem regularizedCurvature_div_angle_le
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc s u))
@@ -232,7 +231,7 @@ theorem regularizedCurvature_div_angle_le
     c.regularizedCurvature B.family.metric lambda 1 y τ / c.angle B.family.metric lambda y τ
   have hm : 0 < m := mul_pos hu₀ (Real.exp_pos _)
   have hC : 0 ≤ B.C := by
-    rw [RicciBackground.C]
+    rw [RicciFlow.Extinction.CurveShortening.RicciBackground.C]
     linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hA : 0 ≤ A := add_nonneg hC B.B₀_nonneg
   have hR : 0 ≤ R := div_nonneg hC hm.le
@@ -319,7 +318,7 @@ theorem regularizedCurvature_div_angle_le
   simpa only [f, A, R, m, div_mul_eq_mul_div] using hmul
 
 theorem curvature_le_of_initial_angle_and_curvature_bounds
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc s u))
@@ -349,7 +348,7 @@ theorem curvature_le_of_initial_angle_and_curvature_bounds
   exact hk.trans (hh.trans hbound)
 
 theorem curvature_le_curvatureEnvelope
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc s u))
@@ -392,7 +391,7 @@ theorem curvature_le_curvatureEnvelope
     hc hramp _ _ hu₀ hangle₀ hcurv₀ x t ht
 
 theorem exists_curvature_bound_on_Ico_of_isRampOn
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {T : ℝ} (hTb : T ≤ b)
     (hc : c.IsSolutionOn B.family.metric lambda (Ico a T))
@@ -416,4 +415,4 @@ theorem exists_curvature_bound_on_Ico_of_isRampOn
     (Icc_subset_Icc le_rfl (huT.le.trans hTb)) hcu hru x t ⟨ht.1, htu⟩
   exact hbound.trans ((hK ⟨t, ⟨ht.1, ht.2.le.trans hTb⟩, rfl⟩).trans (le_max_left _ _))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

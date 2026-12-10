@@ -49,7 +49,7 @@ private lemma mfderiv_self_comp_symm
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma pushforward_eq_mpullback_symm
     (Φ : M ≃ₘ⟮I, I⟯ M) (V : ∀ x : M, TangentSpace I x) (x : M) :
-    Diffeomorph.pushforward Φ V x = VectorField.mpullback I I (⇑Φ.symm) V x := by
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ V x = VectorField.mpullback I I (⇑Φ.symm) V x := by
   have hinv : (mfderiv I I (⇑Φ.symm) x).inverse = mfderiv I I (⇑Φ) (Φ.symm x) := by
     apply ContinuousLinearMap.inverse_eq
     · have h := mfderiv_symm_comp_self Φ (Φ.symm x)
@@ -66,7 +66,7 @@ private lemma pushforward_eq_mpullback_symm
     ((mfderiv I I (⇑Φ) (Φ.symm x)) (V (Φ.symm x)))
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem Diffeomorph.pushforward_mlieBracket
+theorem Geometry.Bundle.VectorField.Diffeomorph.pushforward_mlieBracket
     (Φ : M ≃ₘ⟮I, I⟯ M)
     (X Y : ∀ x : M, TangentSpace I x)
     (x : M)

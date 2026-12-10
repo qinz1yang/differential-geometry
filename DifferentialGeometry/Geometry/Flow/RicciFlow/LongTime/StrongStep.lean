@@ -14,24 +14,24 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def StrongAtIdx (X : ObservedHistory.{u}) (ε C1 C2 : ℝ) (k : Fin (X.eventCount + 1))
+def StrongAtIdx (X : EventData.ObservedHistory.{u}) (ε C1 C2 : ℝ) (k : Fin (X.eventCount + 1))
     (τ : ℝ) (x : (X.stage k).Carrier) : Prop :=
-  ∃ W : Geometry.Neck.SpatialCanonicalWitness (X.stageMetric k τ) ε C1 C2 x,
+  ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (X.stageMetric k τ) ε C1 C2 x,
     W.capTubeHasNeckChart ε ∧
-    ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+    ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
       ∃ (s' : ℝ) (G : (X.stage k).IncomingSlab (X.time k) s'),
         (∀ τ' ∈ Icc (X.time k) τ, G.flow.metric τ' = X.stageMetric k τ') ∧
         X.HistoryStrongNeckFull k G ε x τ
 
-def StrongAt (X : ObservedHistory.{u}) (ε C1 C2 : ℝ) (t : Icc (0 : ℝ) X.horizon)
+def StrongAt (X : EventData.ObservedHistory.{u}) (ε C1 C2 : ℝ) (t : Icc (0 : ℝ) X.horizon)
     (x : (X.stage (X.activeStage t)).Carrier) : Prop :=
   StrongAtIdx X ε C1 C2 (X.activeStage t) (t : ℝ) x
 
-theorem strongAtIdx_congr {X : ObservedHistory.{u}} {ε C1 C2 : ℝ}
+theorem strongAtIdx_congr {X : EventData.ObservedHistory.{u}} {ε C1 C2 : ℝ}
     {k k' : Fin (X.eventCount + 1)} (hk : k = k') {τ : ℝ} {y : (X.stage k).Carrier}
     {y' : (X.stage k').Carrier} (hy : HEq y y') (h : StrongAtIdx X ε C1 C2 k τ y) :
     StrongAtIdx X ε C1 C2 k' τ y' := by
@@ -39,7 +39,7 @@ theorem strongAtIdx_congr {X : ObservedHistory.{u}} {ε C1 C2 : ℝ}
   cases eq_of_heq hy
   exact h
 
-theorem strongAtIdx_transport {X Y : ObservedHistory.{u}} {kX : Fin (X.eventCount + 1)}
+theorem strongAtIdx_transport {X Y : EventData.ObservedHistory.{u}} {kX : Fin (X.eventCount + 1)}
     {kY : Fin (Y.eventCount + 1)} {τX τY : ℝ} (hstage : X.stage kX = Y.stage kY)
     (hmet : HEq (X.stageMetric kX τX) (Y.stageMetric kY τY))
     {x : (X.stage kX).Carrier} {y : (Y.stage kY).Carrier} (hxy : HEq x y)
@@ -54,9 +54,9 @@ theorem strongAtIdx_transport {X Y : ObservedHistory.{u}} {kX : Fin (X.eventCoun
   obtain ⟨W, hW, himp⟩ := h
   obtain ⟨W', hW', hrefl⟩ := s16d_witness_transport hstage hmet hxy W hW
   refine ⟨W'.enlargeConstants hC1 hC2, hW'.enlarge_constants hC1 hC2, fun nk hnk => ?_⟩
-  have hneckW : ∃ nk', W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk' := by
+  have hneckW : ∃ nk', W'.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk' := by
     change W'.alternative.monoConstant (zero_lt_one.trans_le W'.one_le_comparison_constant) hC2
-      W'.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck nk at hnk
+      W'.Q_pos.le = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk at hnk
     cases halt : W'.alternative with
     | neck data => exact ⟨data, rfl⟩
     | cap data deep =>
@@ -91,7 +91,7 @@ private theorem strongAt_of_slabs_aux (X : RetainedCoreHistory.{u}) {ε C1 C2 q 
         ((X.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl).flow.metric τ' =
           X.toHistory.stageMetric (Fin.last X.eventCount) τ' := by
       intro τ'
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_last, hfinal, ↓reduceDIte]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, hfinal, ↓reduceDIte]
       rfl
     have hq : q <
         ((X.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl).flow.scalar τ x := by
@@ -107,7 +107,7 @@ private theorem strongAt_of_slabs_aux (X : RetainedCoreHistory.{u}) {ε C1 C2 q 
   | cast i =>
     have hGm : ∀ τ' : ℝ, (X.toHistory.event i).incoming.flow.metric τ' =
         X.toHistory.stageMetric i.castSucc τ' := fun τ' =>
-      (ObservedHistory.stageMetric_castSucc_apply (H := X.toHistory) i τ').symm
+      (EventData.ObservedHistory.stageMetric_castSucc_apply (H := X.toHistory) i τ').symm
     have hq : q < (X.toHistory.event i).incoming.flow.scalar τ x := by
       change q < metricScalarAt ((X.toHistory.event i).incoming.flow.metric τ) x
       rw [hGm τ]
@@ -133,26 +133,26 @@ theorem strongAt_of_slabs (X : RetainedCoreHistory.{u}) {ε C1 C2 q : ℝ}
       (t : ℝ) < X.time i.succ := by
     intro i hi
     rw [hi] at hmem
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hmem
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hmem
     exact hmem.2
   exact strongAt_of_slabs_aux X hev hfin t htH _ hnext hreg x hx
 
 theorem strongAtIdx_affine {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
-    (A : AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount))
+    (A : Surgery.AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount))
     (hfinal : ∀ t : ℝ, HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
       (Kp.toHistory.stageMetric (Fin.last Kp.eventCount) t))
     {ε C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     (k : Fin (Kp.eventCount + 1)) (τ : ℝ) (y : (Kp.stage k).Carrier)
     (h : StrongAtIdx Kp.toHistory ε C1 C2 k τ y) :
     StrongAtIdx J.toHistory ε C1' C2' (A.stageIndex k) (τ + c)
-      (Topology.castPoint (A.stageIndex_stage k).symm y) := by
+      (LongTime.castPoint (A.stageIndex_stage k).symm y) := by
   refine strongAtIdx_transport (X := Kp.toHistory) (Y := J.toHistory)
     (A.stageIndex_stage k).symm (A.stageMetric_shift_heq hfinal k τ).symm
     (s16d_castPoint_heq _ y).symm hC1 hC2 (fun s' G hagree hN => ?_) h
   exact ⟨s' + c, A.incomingSlabTimeTranslate k G, A.incomingAgree_affine hfinal k G hagree,
     A.historyStrongNeckFull_affine k G hN⟩
 
-theorem strongAtIdx_samePresentation {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
+theorem strongAtIdx_samePresentation {H K : EventData.ObservedHistory.{u}} (R : H.SamePresentation K)
     {k : Fin (H.eventCount + 1)} {k' : Fin (K.eventCount + 1)} (hk : k.val = k'.val) {τ : ℝ}
     (hdom : τ ∈ H.stageDomain k) {x : (H.stage k).Carrier} {y : (K.stage k').Carrier}
     (hxy : HEq x y) {ε C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
@@ -168,13 +168,13 @@ theorem strongAtIdx_samePresentation {H K : ObservedHistory.{u}} (R : H.SamePres
   · rw [hkk]
     exact R.metric_heq k τ hdom
   · refine ⟨s', castSlab hstage htime G, ?_, ?_⟩
-    · exact ObservedHistory.incomingAgree_of_samePresentation R hk
+    · exact EventData.ObservedHistory.incomingAgree_of_samePresentation R hk
         (s16d_castSlab_heq hstage htime G)
-        (fun τ' hτ' => ObservedHistory.stageDomain_of_le H k hdom hτ'.1 hτ'.2) hagree
-    · exact ObservedHistory.HistoryStrongNeckFull.of_samePresentation R hk
+        (fun τ' hτ' => EventData.ObservedHistory.stageDomain_of_le H k hdom hτ'.1 hτ'.2) hagree
+    · exact EventData.ObservedHistory.HistoryStrongNeckFull.of_samePresentation R hk
         (s16d_castSlab_heq hstage htime G) hxy hN
 
-theorem strongAtIdx_restrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
+theorem strongAtIdx_restrict (H : EventData.ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     (k : Fin ((H.restrict b).eventCount + 1)) {τ : ℝ}
     (hdom : τ ∈ (H.restrict b).stageDomain k)
     {x : ((H.restrict b).stage k).Carrier} {ε C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1')
@@ -183,11 +183,11 @@ theorem strongAtIdx_restrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.hori
       τ x := by
   refine strongAtIdx_transport (X := H.restrict b) (Y := H) rfl
     (H.restrict_stageMetric b k τ hdom) HEq.rfl hC1 hC2 (fun s' G hagree hN => ?_) h
-  exact ⟨s', G, ObservedHistory.incomingAgree_of_restrict H b k G
-    (fun τ' hτ' => ObservedHistory.stageDomain_of_le _ k hdom hτ'.1 hτ'.2) hagree,
+  exact ⟨s', G, EventData.ObservedHistory.incomingAgree_of_restrict H b k G
+    (fun τ' hτ' => EventData.ObservedHistory.stageDomain_of_le _ k hdom hτ'.1 hτ'.2) hagree,
     H.historyStrongNeckFull_of_restrict b k G hN⟩
 
-theorem strongAt_prefix {H J : ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
+theorem strongAt_prefix {H J : EventData.ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
     {ε C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     (tH : Icc (0 : ℝ) H.horizon) (tJ : Icc (0 : ℝ) J.horizon) (htJ : (tJ : ℝ) = tH)
     (xH : (H.stage (H.activeStage tH)).Carrier) (xJ : (J.stage (J.activeStage tJ)).Carrier)
@@ -198,7 +198,7 @@ theorem strongAt_prefix {H J : ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
   have R : (J.restrict b).SamePresentation H := hIJ.presentation
   let tR : Icc (0 : ℝ) (J.restrict b).horizon := ⟨tH.1, tH.2.1, tH.2.2⟩
   have hk : (H.activeStage tH).val = ((J.restrict b).activeStage tR).val :=
-    congrArg Fin.val (ObservedHistory.SamePresentation.activeStage H R.symm tH)
+    congrArg Fin.val (EventData.ObservedHistory.SamePresentation.activeStage H R.symm tH)
   have hst : H.stage (H.activeStage tH) = (J.restrict b).stage ((J.restrict b).activeStage tR) :=
     R.symm.stageAt_eq tH
   have h1 := strongAtIdx_samePresentation R.symm hk (H.activeStage_mem tH)
@@ -209,7 +209,7 @@ theorem strongAt_prefix {H J : ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
   exact (s16d_castPoint_heq hst xH).trans hxy
 
 theorem strongAt_newWindow {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
-    (A : AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount))
+    (A : Surgery.AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount))
     (hhor : J.horizon = Kp.horizon + c)
     (hfinal : ∀ t : ℝ, HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
       (Kp.toHistory.stageMetric (Fin.last Kp.eventCount) t))
@@ -227,24 +227,24 @@ theorem strongAt_newWindow {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {offset : 
   obtain rfl : tJ = A.shiftTime hhor t' := Subtype.ext htJ
   have hst : J.toHistory.stageAt (A.shiftTime hhor t') = Kp.toHistory.stageAt t' :=
     A.stageAt_shift_eq hhor t'
-  let xK : (Kp.toHistory.stage (Kp.toHistory.activeStage t')).Carrier := Topology.castPoint hst xJ
+  let xK : (Kp.toHistory.stage (Kp.toHistory.activeStage t')).Carrier := LongTime.castPoint hst xJ
   have hxK : HEq xK xJ := s16d_castPoint_heq hst xJ
   have hqK : q < metricScalarAt (Kp.toHistory.stageMetric (Kp.toHistory.activeStage t') t') xK := by
-    rw [metricScalarAt_eq_of_heq hst (A.sliceMetric_shift_heq hhor hfinal t') hxK.symm] at hx
+    rw [SpatialCanonicalWitness.metricScalarAt_eq_of_heq hst (A.sliceMetric_shift_heq hhor hfinal t') hxK.symm] at hx
     exact hx
   have hK := strongAt_of_slabs Kp hev hfin t' ht'H hreg xK hqK
   have h1 := strongAtIdx_affine A hfinal hC1 hC2 (Kp.toHistory.activeStage t') t' xK hK
   refine strongAtIdx_congr (A.activeStage_shift_eq hhor t').symm ?_ h1
   exact (s16d_castPoint_heq _ xK).trans hxK
 
-theorem prefix_activeTime_eq {H J : ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
+theorem prefix_activeTime_eq {H J : EventData.ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
     (tH : Icc (0 : ℝ) H.horizon) (tJ : Icc (0 : ℝ) J.horizon) (htJ : (tJ : ℝ) = tH) :
     H.time (H.activeStage tH) = J.time (J.activeStage tJ) := by
   obtain rfl : tJ = ⟨tH.1, tH.2.1, tH.2.2.trans hIJ.horizon_le⟩ := Subtype.ext htJ
   let b : Icc (0 : ℝ) J.horizon := ⟨H.horizon, H.horizon_nonneg, hIJ.horizon_le⟩
   have R : (J.restrict b).SamePresentation H := hIJ.presentation
   let tR : Icc (0 : ℝ) (J.restrict b).horizon := ⟨tH.1, tH.2.1, tH.2.2⟩
-  have hc := ObservedHistory.SamePresentation.activeStage H R.symm tH
+  have hc := EventData.ObservedHistory.SamePresentation.activeStage H R.symm tH
   have e1 : H.time (H.activeStage tH) = (J.restrict b).time ((J.restrict b).activeStage tR) := by
     rw [← hc]
     exact R.symm.time_eq (H.activeStage tH)
@@ -255,7 +255,7 @@ theorem step_strong {H J Kp : RetainedCoreHistory.{u}}
     {c E B r qS ε C1 C2 C1c C2c C1' C2' : ℝ} {offset : ℕ} (ρL ρ : ℝ → ℝ)
     (hHE : H.horizon = E) (hJB : J.horizon = B)
     (hIJ : H.toHistory.IsPrefixOf J.toHistory)
-    (A : AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount))
+    (A : Surgery.AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount))
     (hhor : J.horizon = Kp.horizon + c)
     (hfinal : ∀ t : ℝ, HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
       (Kp.toHistory.stageMetric (Fin.last Kp.eventCount) t))
@@ -285,9 +285,9 @@ theorem step_strong {H J Kp : RetainedCoreHistory.{u}}
     let tH : Icc (0 : ℝ) H.toHistory.horizon := ⟨t, t.2.1, htH⟩
     have hstage : H.toHistory.stageAt tH = J.toHistory.stageAt t := hIJ.stageAt_eq tH
     let xH : (H.toHistory.stage (H.toHistory.activeStage tH)).Carrier :=
-      Topology.castPoint hstage.symm x
+      LongTime.castPoint hstage.symm x
     have hxH : HEq xH x := s16d_castPoint_heq hstage.symm x
-    have hscal := metricScalarAt_eq_of_heq hstage (hIJ.sliceMetric_heq tH) hxH
+    have hscal := SpatialCanonicalWitness.metricScalarAt_eq_of_heq hstage (hIJ.sliceMetric_heq tH) hxH
     have hregH : H.time (H.toHistory.activeStage tH) < (tH : ℝ) :=
       (prefix_activeTime_eq hIJ tH t rfl).trans_lt hreg
     have hxH' : (ρL tH ^ 2)⁻¹ < metricScalarAt
@@ -323,6 +323,6 @@ theorem step_strong {H J Kp : RetainedCoreHistory.{u}}
         (pow_le_pow_left₀ hρt.le (hρle t hEt) 2))).trans_lt hx
     exact strongAt_newWindow A hhor hfinal hC1c hC2c hev hfin t' t htJ ht'H hregK x hq
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

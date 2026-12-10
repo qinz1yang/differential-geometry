@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis
@@ -17,7 +17,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T ε t : ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T ε t : ℝ)
     (χ q : ℝ → M → ℝ) (x : M) (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (B a w : ℝ) (hε : 0 ≤ ε) (hχ : χ t x ∈ Icc 0 1)
     (hB : 0 ≤ B) (hw : 0 ≤ w) (hq : 0 ≤ q t x) (hqB : q t x ≤ B)
@@ -56,7 +56,7 @@ theorem parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support
   have hψP : parabolicOperatorWithDrift G T (fun _ _ => 0) ψ t x ≤ 2 * ε * φ t x := by
     have hg0 := DifferentialGeometry.metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
     have hp := mul_le_mul_of_nonneg_left F.parabolic_le hφ.1
-    simp only [gradientAt] at hψ
+    simp only [Family.gradientAt] at hψ
     dsimp only [ψ]
     nlinarith only [hψ, hp, hg0]
   have hp1 := mul_le_mul_of_nonneg_left hP (sq_nonneg (φ t x))
@@ -64,7 +64,7 @@ theorem parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support
   have hqterm := mul_le_mul_of_nonneg_left hqB (show 0 ≤ 2 * ε * φ t x by positivity)
   have hφterm := mul_le_mul_of_nonneg_left hφ.2 (show 0 ≤ 18 * ε * B by positivity)
   have hwterm := mul_nonneg (sq_nonneg (φ t x)) hw
-  simp only [gradientAt] at hψq
+  simp only [Family.gradientAt] at hψq
   dsimp only [ψ, φ] at hψq hp1 hp2 hcross hqterm hφterm hwterm ⊢
   simp only [pow_two]
   nlinarith only [hψq, hp1, hp2, hcross, hqterm, hφterm, hwterm]
@@ -72,7 +72,7 @@ theorem parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support
 variable [I.Boundaryless]
 
 theorem nonpositive_of_dissipation_and_cutoffs
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
     (q w : ℝ → M → ℝ) (a B : ℝ) (ha : 0 ≤ a) (hB : 0 ≤ B)
     (hcont : ContinuousOn (fun p : ℝ × M => q p.1 p.2) (Icc 0 T ×ˢ univ))
     (htime : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : M,
@@ -138,7 +138,7 @@ theorem nonpositive_of_dissipation_and_cutoffs
   simpa only [hn, one_pow, one_mul] using hb n t ht O
 
 theorem scalar_quadratic_reaction_bound_cutoffs
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
     (u w : ℝ → M → ℝ) (c A B : ℝ) (hc : 0 ≤ c) (hA : 0 ≤ A) (hB : 0 ≤ B)
     (hsmall : c * (A + 1) * T ≤ 1 / 2)
     (hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ univ))

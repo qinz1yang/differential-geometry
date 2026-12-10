@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -28,7 +28,7 @@ private theorem exists_orthonormalBasis_fin_three_of_orthonormal_pair
     ∃ B : Module.Basis (Fin 3) ℝ (TangentSpace 𝓘(ℝ, E) x),
       B 0 = v ∧ B 1 = w ∧
         ∀ i j : Fin 3, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 := by
-  let D := (Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := 𝓘(ℝ, E)) g x).metric
   let _ : InnerProductSpace.Core ℝ (TangentSpace 𝓘(ℝ, E) x) := D.toCore
   let _ : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace 𝓘(ℝ, E) x) _ _ _ D.toCore
@@ -36,10 +36,10 @@ private theorem exists_orthonormalBasis_fin_three_of_orthonormal_pair
     @InnerProductSpace.ofCore ℝ (TangentSpace 𝓘(ℝ, E) x) _ _ _ D.toCore.toCore
   have hg : ∀ a b : TangentSpace 𝓘(ℝ, E) x, g.inner x a b = Inner.inner ℝ a b := by
     intro a b
-    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g x) a b]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := 𝓘(ℝ, E)) g x) a b]
     change D.inner a b = Inner.inner ℝ a b
-    exact (Tensor0SBundle.MetricFiberData.toCore_inner D a b).symm
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D a b).symm
   have hcard : Module.finrank ℝ (TangentSpace 𝓘(ℝ, E) x) = Fintype.card (Fin 3) := by
     rw [Fintype.card_fin]
     exact hdim
@@ -127,7 +127,7 @@ private theorem ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of
   have hsec (i j : Fin 3) (hij : i ≠ j) :
       Rm (basis i) (basis j) (basis j) (basis i) =
         sectionalCurvature (I := 𝓘(ℝ, E)) g x (basis i) (basis j) :=
-    (sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal (I := 𝓘(ℝ, E)) g x
+    (Riemann.sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal (I := 𝓘(ℝ, E)) g x
       (basis i) (basis j) (by simpa using hON i i) (by simpa using hON j j)
       (by simpa [hij] using hON i j)).symm
   have hscal : metricScalarAt (I := 𝓘(ℝ, E)) g x =

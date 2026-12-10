@@ -10,7 +10,7 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Riemannian.BonnetMyers
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,7 +23,7 @@ omit [SigmaCompactSpace M] in
 theorem exists_ricciBoundedBelow_of_normSqRm_le
     (g : SmoothRiemannianMetric I M) {R : ℝ}
     (hRm : ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) g x 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
         (metricRm04At (I := I) (M := M) g x) ≤ R) :
     ∃ q : ℝ, 0 ≤ q ∧
       RicciBoundedBelow (I := I) g
@@ -39,7 +39,7 @@ theorem exists_ricciBoundedBelow_of_normSqRm_le
       dsimp [q]
       positivity
     have hsqrt : ∀ x : M,
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
           (metricRm04At (I := I) (M := M) g x)) ≤ Real.sqrt R := by
       intro x
       exact Real.sqrt_le_sqrt (hRm x)
@@ -72,4 +72,4 @@ theorem exists_ricciBoundedBelow_of_normSqRm_le
       exact mul_le_mul_of_nonneg_right (neg_le_neg hmul) hinner
     exact le_trans hcoef hbase
 
-end DifferentialGeometry.Geometry.Riemannian.BonnetMyers
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers

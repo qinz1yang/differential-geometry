@@ -35,7 +35,7 @@ theorem not_metric_segment_of_strictly_convex_boundary
     intro s hs v hv
     rw [dist_edist, hmetric, hmin s hs v hv, ENNReal.toReal_ofReal (abs_nonneg _)]
   obtain ⟨hfsmooth, hgeo, hspeed⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.contMDiffAt_and_geodesicEquationAt_of_metric_segment
+    DifferentialGeometry.Geometry.Geodesic.Minimizing.contMDiffAt_and_geodesicEquationAt_of_metric_segment
       (g := g) (hmetric := hmetric) (f := f) (t := t) (R := R) hR hdist
   have hlocal : IsLocalMin (u ∘ f) t := by
     filter_upwards [Metric.ball_mem_nhds t hR] with s hs

@@ -19,9 +19,9 @@ noncomputable section
 open Set Function
 open scoped _root_.Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-namespace TubeSystem
+
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
@@ -35,13 +35,13 @@ private def bandMap (T : TubeSystem M) (i : T.Index) : C(((Metric.sphere (0 : Eu
 
 omit [T2Space M] in
 private theorem boundary_component_eq
-    (T : TubeSystem M) [LocallyConnectedSpace T.core] (i : T.Index) (side : Bool) (p q : Sphere 2) :
+    (T : TubeSystem M) [LocallyConnectedSpace T.core] (i : T.Index) (side : Bool) (p q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ConnectedComponents.mk (T.coreBoundarySphere (i, side) p) =
       ConnectedComponents.mk (T.coreBoundarySphere (i, side) q) := by
-  have hconn : IsPreconnected (Set.univ : Set (Sphere 2)) := by
-    have : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+  have hconn : IsPreconnected (Set.univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) := by
+    have : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
       (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
-        (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+        (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
     exact isPreconnected_univ
   exact hconn.constant
     (ConnectedComponents.continuous_coe.comp
@@ -54,7 +54,7 @@ theorem card_connectedComponents_core_le
     Nat.card (ConnectedComponents T.core) ≤
       Nat.card (ConnectedComponents M) + Nat.card T.Index := by
   classical
-  let p : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
+  let p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   let a : T.Index → ConnectedComponents T.core :=
     fun i => ConnectedComponents.mk (T.coreBoundarySphere (i, false) p)
   let b : T.Index → ConnectedComponents T.core :=
@@ -115,6 +115,6 @@ theorem card_connectedComponents_core_le
     (fun i => (bandMap T i : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (-1 : ℝ) 1) → M)) (fun i => (bandMap T i).continuous)
     a b hcover hdisj hattach
 
-end TubeSystem
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem

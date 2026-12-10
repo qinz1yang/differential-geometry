@@ -13,11 +13,11 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+namespace DifferentialGeometry.Geometry.Metric.Isometry
 variable {E : Type*} [normedE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E]
 
-open DifferentialGeometry.CheegerGromovCompactness.MetricIsometry (isom_next_le isom_second_on isomNextBudget postBilin preBilin raisedKoszulOp)
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates (isom_next_le isom_second_on isomNextBudget postBilin preBilin raisedKoszulOp)
 
 private def ellipticJetEnvelope (D R : ℝ) : ℕ → ℝ
   | 0 => max 1 R
@@ -175,7 +175,7 @@ theorem exists_transition_cK_subseq_of_ellipticity (K : ℕ) (lam capLam : ℝ)
     {A : ℝ} (hHb : ∀ i q, 1 ≤ q → q ≤ K → ∀ x ∈ U, ‖iteratedFDeriv ℝ q (H i) x‖ ≤ A)
     (hGb : ∀ i q, 1 ≤ q → q ≤ K → ∀ y ∈ V, ‖iteratedFDeriv ℝ q (G i) y‖ ≤ A) :
     ∃ (φ : ℕ → ℕ) (τinf : E → E), StrictMono φ ∧ ContDiffOn ℝ K τinf U ∧
-      ∀ S : Set E, IsCompact S → S ⊆ U → MapCPConvergenceOn S K (fun k => τ (φ k)) τinf
+      ∀ S : Set E, IsCompact S → S ⊆ U → Analysis.Calculus.MapConvergence.MapCPConvergenceOn S K (fun k => τ (φ k)) τinf
  := by
   obtain ⟨M, hM⟩ := exists_transition_jet_bound_of_ellipticity (E := E) K lam capLam A
     hlam hlamcapLam
@@ -193,10 +193,10 @@ theorem exists_transition_cK_subseq_of_ellipticity (K : ℕ) (lam capLam : ℝ)
     · refine ⟨M, ?_⟩
       intro i x hx
       exact hbound i r (Nat.one_le_iff_ne_zero.mpr hr0) hr x (hSU hx)
-  obtain ⟨φ, τinf, hφ, hreg, hconv⟩ := exists_cP_subseq_on_of_le (K + 1)
+  obtain ⟨φ, τinf, hφ, hreg, hconv⟩ := Analysis.Calculus.Compactness.exists_cP_subseq_on_of_le (K + 1)
     (Nat.succ_le_succ (Nat.zero_le K))
     hU τ (fun i => (hτ i).of_le (by exact WithTop.coe_le_coe.mpr le_top)) hbdd
   exact ⟨φ, τinf, hφ, by simpa only [Nat.add_sub_cancel] using hreg,
     by simpa only [Nat.add_sub_cancel] using hconv⟩
 
-end DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+end DifferentialGeometry.Geometry.Metric.Isometry

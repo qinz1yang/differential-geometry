@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   (hInc : ∀ k : σ.ProtSeam, ∀ t,
@@ -105,4 +105,4 @@ theorem relativeTerminal_exists_groupedPresentation :
     Nonempty (RelativeGroupedPresentation σ) :=
   RelativeGrouping.exists_groupedPresentation _ (σ.relativeInitialGrouping hInc ht hp)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

@@ -12,11 +12,11 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 open Set unitInterval
 
@@ -138,8 +138,8 @@ lemma uc_trans_truncate_class
       change γ.extend s = p 1
       rw [p.target]
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover

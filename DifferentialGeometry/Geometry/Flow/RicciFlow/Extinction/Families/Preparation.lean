@@ -27,13 +27,13 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 structure FlatteningProfile where
   psi : ℝ → ℝ
@@ -80,17 +80,17 @@ def shortSegment (g : SmoothRiemannianMetric I Q) (p q : Q) : ℝ → Q := by
   classical
   exact if h : ∃ c : ℝ → Q, IsShortSegment g p q c then Classical.choose h else fun _ => p
 
-def polygonVertex (γ : Surgery.Topology.Circle → Q) (N : ℕ) (i : ℤ) : Q :=
-  γ (((i : ℝ) / N : ℝ) : Surgery.Topology.Circle)
+def polygonVertex (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (N : ℕ) (i : ℤ) : Q :=
+  γ (((i : ℝ) / N : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
 
 def flatPolygon (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
-    (N : ℕ) (γ : Surgery.Topology.Circle → Q) : Surgery.Topology.Circle → Q :=
+    (N : ℕ) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q :=
   AddCircle.liftIco (1 : ℝ) 0 (fun x : ℝ =>
     let i : ℤ := ⌊(N : ℝ) * x⌋
     shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (P.beta ((N : ℝ) * x - i)))
 
-def initialRamp (γ : Surgery.Topology.Circle → Q) : ProductCurve Q where
+def initialRamp (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q where
   map x _ := (γ x, x)
   y x _ := x
   degree := 1
@@ -102,8 +102,8 @@ variable [hT2 : T2Space Q] [hCompact : CompactSpace Q]
 include hT2 hCompact hConnected hBoundary
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem shortSegment_neighborhood (g : SmoothRiemannianMetric I Q) :
     ∃ radius : ℝ, 0 < radius ∧
       (∀ p q, riemannianEDistOf g p q < ENNReal.ofReal radius →
@@ -160,7 +160,7 @@ theorem shortSegment_neighborhood (g : SmoothRiemannianMetric I Q) :
           subst z
           exact hdiagW t p)
     obtain ⟨ρs, hρs, hρsU⟩ :=
-      DifferentialGeometry.Analysis.exists_uniform_diagonal_radius hU
+      DifferentialGeometry.Topology.Compactness.exists_uniform_diagonal_radius hU
         (fun x => hdiagU (mem_range_self x))
     have h0mem : (0 : ℝ) ∈ Ioo (-1 : ℝ) 2 := by norm_num
     have h1mem : (1 : ℝ) ∈ Ioo (-1 : ℝ) 2 := by norm_num
@@ -194,7 +194,7 @@ theorem shortSegment_neighborhood (g : SmoothRiemannianMetric I Q) :
           intro c hc
           have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) I c 0 :=
             (hc.1.contMDiffAt (isOpen_Ioo.mem_nhds h0mem)).mdifferentiableAt (by norm_num)
-          have hlim := riemannianEDistOf_div_tendsto_speed (I := I) g c 0 hmd
+          have hlim := Comparison.Distance.riemannianEDistOf_div_tendsto_speed (I := I) g c 0 hmd
           have hIoo : Ioo (0 : ℝ) 1 ∈ 𝓝[Ioi (0 : ℝ)] (0 : ℝ) := by
             rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
             refine ⟨Ioo (-1 : ℝ) 1, isOpen_Ioo.mem_nhds (by norm_num), ?_⟩
@@ -236,11 +236,11 @@ theorem shortSegment_neighborhood (g : SmoothRiemannianMetric I Q) :
               (((mfderiv 𝓘(ℝ, ℝ) I c₂ 0 (1 : ℝ) : E)) : TangentSpace I p)
               (((mfderiv 𝓘(ℝ, ℝ) I c₂ 0 (1 : ℝ) : E)) : TangentSpace I p)) ≤ ε :=
             (hnorm c₂ hc₂).trans_le hDlt.le
-          have hdiag : diagExp (I := I) g hEnorm
+          have hdiag : Exponential.Variation.Smoothness.diagExp (I := I) g hEnorm
                 (TotalSpace.mk' E p (((mfderiv 𝓘(ℝ, ℝ) I c₁ 0 (1 : ℝ) : E)) : TangentSpace I p)) =
-              diagExp (I := I) g hEnorm
+              Exponential.Variation.Smoothness.diagExp (I := I) g hEnorm
                 (TotalSpace.mk' E p (((mfderiv 𝓘(ℝ, ℝ) I c₂ 0 (1 : ℝ) : E)) : TangentSpace I p)) := by
-            rw [diagExp_apply, diagExp_apply, hvt c₁ hc₁, hvt c₂ hc₂]
+            rw [Exponential.Variation.diagExp_apply, Exponential.Variation.diagExp_apply, hvt c₁ hc₁, hvt c₂ hc₂]
           have := hinj hu1 hu2 hdiag
           exact congrArg Bundle.TotalSpace.snd this
         intro t ht
@@ -274,8 +274,8 @@ theorem shortSegment_neighborhood (g : SmoothRiemannianMetric I Q) :
           intro a b hab hb
           have h1 := DifferentialGeometry.riemannianEDistOf_le_arcLength (I := I) g hab
             ((hsmoothInf.of_le (ENat.LEInfty.out (m := (1 : ℕ∞ω)))).mono (subset_univ _))
-          have h2 : Variation.arcLength (I := I) g (shortGeodesic g hEnorm p q) a b = (b - a) * D := by
-            rw [Variation.arcLength]
+          have h2 : Comparison.Variation.Curve.arcLength (I := I) g (shortGeodesic g hEnorm p q) a b = (b - a) * D := by
+            rw [Comparison.Variation.Curve.arcLength]
             have hconst : (∫ u in a..b, D) = (b - a) * D := by
               rw [intervalIntegral.integral_const]; ring
             rw [← hconst]
@@ -575,24 +575,24 @@ theorem iteratedDeriv_comp_beta_mul_sub_eq_zero (P : FlatteningProfile) {F : Typ
 omit [CompleteSpace E] hCompact hConnected in
 omit hT2 hBoundary in
 theorem flatPolygon_add_one (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) (N : ℕ)
-    (γ : Surgery.Topology.Circle → Q) (x : ℝ) :
-    flatPolygon g P N γ ((x + 1 : ℝ) : Surgery.Topology.Circle) =
-      flatPolygon g P N γ (x : Surgery.Topology.Circle) := by
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (x : ℝ) :
+    flatPolygon g P N γ ((x + 1 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+      flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
   rw [AddCircle.coe_add_period (p := (1 : ℝ)) x]
 
 omit [CompleteSpace E] hCompact hConnected in
 omit hT2 hBoundary in
 theorem flatPolygon_add_int (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) (N : ℕ)
-    (γ : Surgery.Topology.Circle → Q) (k : ℤ) (x : ℝ) :
-    flatPolygon g P N γ ((x + k : ℝ) : Surgery.Topology.Circle) =
-      flatPolygon g P N γ (x : Surgery.Topology.Circle) := by
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (k : ℤ) (x : ℝ) :
+    flatPolygon g P N γ ((x + k : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+      flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
   have hx : (x + (k : ℝ) : ℝ) = x + k • (1 : ℝ) := by simp
   rw [hx, AddCircle.coe_add, AddCircle.coe_zsmul, AddCircle.coe_period, zsmul_zero, add_zero]
 
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem flatPolygon_coe_apply (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) (N : ℕ)
-    (γ : Surgery.Topology.Circle → Q) {x : ℝ} (hx : x ∈ Ico (0 : ℝ) 1) :
-    flatPolygon g P N γ (x : Surgery.Topology.Circle) =
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {x : ℝ} (hx : x ∈ Ico (0 : ℝ) 1) :
+    flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
       shortSegment g (polygonVertex γ N ⌊(N : ℝ) * x⌋)
         (polygonVertex γ N (⌊(N : ℝ) * x⌋ + 1))
         (P.beta ((N : ℝ) * x - ⌊(N : ℝ) * x⌋)) := by
@@ -601,10 +601,10 @@ theorem flatPolygon_coe_apply (g : SmoothRiemannianMetric I Q) (P : FlatteningPr
 
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem flatPolygon_apply_of_mem_Ico (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
-    (N : ℕ) (γ : Surgery.Topology.Circle → Q) {i : ℤ} {x : ℝ} (hN : 0 < N)
+    (N : ℕ) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {i : ℤ} {x : ℝ} (hN : 0 < N)
     (hi : 0 ≤ i) (hiN : i < N)
     (hx : x ∈ Ico ((i : ℝ) / N) (((i : ℝ) + 1) / N)) :
-    flatPolygon g P N γ (x : Surgery.Topology.Circle) =
+    flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
       shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
         (P.beta ((N : ℝ) * x - i)) := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
@@ -630,8 +630,8 @@ theorem flatPolygon_apply_of_mem_Ico (g : SmoothRiemannianMetric I Q) (P : Flatt
 omit [CompleteSpace E] hCompact hConnected in
 omit hT2 hBoundary in
 theorem flatPolygon_eventuallyEq_right (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
-    {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) :
-    (fun x : ℝ => flatPolygon g P N γ (x : Surgery.Topology.Circle))
+    {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) :
+    (fun x : ℝ => flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       =ᶠ[𝓝[Set.Ici ((i : ℝ) / N)] ((i : ℝ) / N)]
       (fun x : ℝ => shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
         (P.beta ((N : ℝ) * x - i))) := by
@@ -659,12 +659,12 @@ theorem flatPolygon_eventuallyEq_right (g : SmoothRiemannianMetric I Q) (P : Fla
 omit [CompleteSpace E] hCompact hConnected in
 omit hT2 hBoundary in
 theorem flatPolygon_eventuallyEq_left (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
-    {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q) {i : ℤ} (hi : 0 < i) (hiN : i < N)
+    {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {i : ℤ} (hi : 0 < i) (hiN : i < N)
     (hsegL : IsShortSegment g (polygonVertex γ N (i - 1)) (polygonVertex γ N i)
       (shortSegment g (polygonVertex γ N (i - 1)) (polygonVertex γ N i)))
     (hsegR : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1)))) :
-    (fun x : ℝ => flatPolygon g P N γ (x : Surgery.Topology.Circle))
+    (fun x : ℝ => flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       =ᶠ[𝓝[Set.Iic ((i : ℝ) / N)] ((i : ℝ) / N)]
       (fun x : ℝ => shortSegment g (polygonVertex γ N (i - 1)) (polygonVertex γ N i)
         (P.beta ((N : ℝ) * x - ((i : ℝ) - 1)))) := by
@@ -735,7 +735,7 @@ theorem IsShortSegment.speed_eq (g : SmoothRiemannianMetric I Q) {p q : Q} {c : 
     have hms : s ∈ Ioo (-1 : ℝ) 2 := ⟨by linarith [hs.1], by linarith [hs.2]⟩
     have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) I c s :=
       (hc.1.contMDiffAt (isOpen_Ioo.mem_nhds hms)).mdifferentiableAt (by norm_num)
-    have hlim := riemannianEDistOf_div_tendsto_speed (I := I) g c s hmd
+    have hlim := Comparison.Distance.riemannianEDistOf_div_tendsto_speed (I := I) g c s hmd
     have hIoo : Ioo (0 : ℝ) (1 - s) ∈ 𝓝[Ioi (0 : ℝ)] (0 : ℝ) :=
       Ioo_mem_nhdsGT (by linarith [hs.2])
     have hev : (fun h : ℝ => (riemannianEDistOf g (c (s + h)) (c s)).toReal / h)
@@ -818,15 +818,15 @@ theorem shortSegment_comp_beta_speed (g : SmoothRiemannianMetric I Q) (P : Flatt
 
 omit [CompleteSpace E] hCompact hConnected in
 private lemma flatPolygon_pointwise_speed (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
-    {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N)
+    {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N)
     (hseg : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
     {x : ℝ} (hxab : x ∈ Ioo ((i : ℝ) / N) (((i : ℝ) + 1) / N)) :
-    Real.sqrt (g.inner (flatPolygon g P N γ (x : Surgery.Topology.Circle))
+    Real.sqrt (g.inner (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (mfderiv 𝓘(ℝ, ℝ) I
-        (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))
+        (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I
-        (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ)))
+        (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ)))
     = (N : ℝ) * P.psi ((N : ℝ) * x - (i : ℝ)) *
       (riemannianEDistOf g (polygonVertex γ N i) (polygonVertex γ N (i + 1))).toReal := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
@@ -838,13 +838,13 @@ private lemma flatPolygon_pointwise_speed (g : SmoothRiemannianMetric I Q) (P : 
     linarith [h]
   have haI : (N : ℝ) * x - (i : ℝ) ∈ Ioo (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
   have hval := flatPolygon_apply_of_mem_Ico g P N γ hN hi hiN ⟨hxab.1.le, hxab.2⟩
-  have hev : (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) =ᶠ[𝓝 x]
+  have hev : (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =ᶠ[𝓝 x]
       (fun y : ℝ => shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
         (P.beta ((N : ℝ) * y - (i : ℝ)))) := by
     filter_upwards [isOpen_Ioo.mem_nhds hxab] with y hy
     exact flatPolygon_apply_of_mem_Ico g P N γ hN hi hiN ⟨hy.1.le, hy.2⟩
   have hmf : mfderiv 𝓘(ℝ, ℝ) I
-        (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x =
+        (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x =
       mfderiv 𝓘(ℝ, ℝ) I
         (fun y : ℝ => shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
           (P.beta ((N : ℝ) * y - (i : ℝ)))) x :=
@@ -854,15 +854,15 @@ private lemma flatPolygon_pointwise_speed (g : SmoothRiemannianMetric I Q) (P : 
 
 omit [CompleteSpace E] hCompact hConnected in
 private lemma flatPolygon_piece_integral (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
-    {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N)
+    {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N)
     (hseg : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1)))) :
     (∫ x in ((i : ℝ) / N)..(((i : ℝ) + 1) / N),
-        Real.sqrt (g.inner (flatPolygon g P N γ (x : Surgery.Topology.Circle))
+        Real.sqrt (g.inner (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
           (mfderiv 𝓘(ℝ, ℝ) I
-            (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))
+            (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I
-            (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))))
+            (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))))
       = (riemannianEDistOf g (polygonVertex γ N i) (polygonVertex γ N (i + 1))).toReal := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   have hNne : (N : ℝ) ≠ 0 := ne_of_gt hNR
@@ -870,11 +870,11 @@ private lemma flatPolygon_piece_integral (g : SmoothRiemannianMetric I Q) (P : F
     rw [div_lt_div_iff_of_pos_right hNR]
     linarith
   have hpoint : EqOn (fun x : ℝ => Real.sqrt
-        (g.inner (flatPolygon g P N γ (x : Surgery.Topology.Circle))
+        (g.inner (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
           (mfderiv 𝓘(ℝ, ℝ) I
-            (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))
+            (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I
-            (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))))
+            (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))))
       (fun x : ℝ => (N : ℝ) * P.psi ((N : ℝ) * x - (i : ℝ)) *
         (riemannianEDistOf g (polygonVertex γ N i) (polygonVertex γ N (i + 1))).toReal)
       (uIoo ((i : ℝ) / N) (((i : ℝ) + 1) / N)) := by
@@ -904,16 +904,16 @@ private lemma flatPolygon_piece_integral (g : SmoothRiemannianMetric I Q) (P : F
 
 omit [CompleteSpace E] hCompact hConnected in
 private lemma flatPolygon_piece_intervalIntegrable (g : SmoothRiemannianMetric I Q)
-    (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q) {i : ℤ}
+    (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {i : ℤ}
     (hi : 0 ≤ i) (hiN : i < N)
     (hseg : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1)))) :
     IntervalIntegrable (fun x : ℝ => Real.sqrt
-      (g.inner (flatPolygon g P N γ (x : Surgery.Topology.Circle))
+      (g.inner (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))
+          (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))))
+          (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))))
       volume ((i : ℝ) / N) (((i : ℝ) + 1) / N) := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   have hab : (i : ℝ) / N < ((i : ℝ) + 1) / N := by
@@ -945,7 +945,7 @@ private lemma integral_zero_one_eq_sum (F : ℝ → ℝ) (N : ℕ) (hN : 0 < N)
 
 omit [CompleteSpace E] hCompact hConnected in
 theorem flatPolygon_loopLength_eq_sum (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
-    {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q) (c : RegularLoop I Q)
+    {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (c : RegularLoop I Q)
     (hc : ∀ z, c z = flatPolygon g P N γ z)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
@@ -956,38 +956,38 @@ theorem flatPolygon_loopLength_eq_sum (g : SmoothRiemannianMetric I Q) (P : Flat
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   have hNne : (N : ℝ) ≠ 0 := ne_of_gt hNR
   have hlift : loopLift c.toContinuousLoop =
-      fun x : ℝ => flatPolygon g P N γ (x : Surgery.Topology.Circle) := by
+      fun x : ℝ => flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
     funext x
     rw [loopLift]
     exact hc _
   have hloop : loopLength g c.toContinuousLoop = ∫ x in Icc (0 : ℝ) 1, Real.sqrt
-      (g.inner (flatPolygon g P N γ (x : Surgery.Topology.Circle))
+      (g.inner (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))
+          (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))) := by
+          (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))) := by
     rw [loopLength]
     simp only [loopVelocity]
     rw [hlift]
   rw [hloop, ← MeasureTheory.restrict_Ioc_eq_restrict_Icc,
     ← intervalIntegral.integral_of_le zero_le_one]
   have hpieceInt : ∀ k < N, IntervalIntegrable (fun x : ℝ => Real.sqrt
-      (g.inner (flatPolygon g P N γ (x : Surgery.Topology.Circle))
+      (g.inner (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))
+          (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))))
+          (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))))
       volume ((k : ℝ) / N) (((k + 1 : ℕ) : ℝ) / N) := by
     intro k hk
     simpa only [Int.cast_natCast, Nat.cast_add, Nat.cast_one] using
       flatPolygon_piece_intervalIntegrable (I := I) g P hN γ (Int.natCast_nonneg k)
         (by exact_mod_cast hk) (hseg (k : ℤ) (Int.natCast_nonneg k) (by exact_mod_cast hk))
   rw [integral_zero_one_eq_sum (fun x : ℝ => Real.sqrt
-      (g.inner (flatPolygon g P N γ (x : Surgery.Topology.Circle))
+      (g.inner (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))
+          (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I
-          (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))))
+          (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))))
       N hN hpieceInt]
   rw [Finset.sum_congr rfl (fun k hk => by
     simpa only [Int.cast_natCast, Nat.cast_add, Nat.cast_one] using
@@ -1019,7 +1019,7 @@ theorem contMDiffOn_shortSegment_beta (g : SmoothRiemannianMetric I Q)
 
 omit [TopologicalSpace Q] in
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
-private theorem polygonVertex_add_int (γ : Surgery.Topology.Circle → Q) (N : ℕ) (i k : ℤ) :
+private theorem polygonVertex_add_int (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (N : ℕ) (i k : ℤ) :
     polygonVertex γ N (i + k * N) = polygonVertex γ N i := by
   rcases Nat.eq_zero_or_pos N with hN | hN
   · subst hN; simp
@@ -1044,12 +1044,12 @@ private theorem contDiffAt_chart_shortSegment (g : SmoothRiemannianMetric I Q) {
 
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 private theorem flatPolygon_eventuallyEq_left_zero (g : SmoothRiemannianMetric I Q)
-    (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
+    (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hsegR : IsShortSegment g (polygonVertex γ N 0) (polygonVertex γ N 1)
       (shortSegment g (polygonVertex γ N 0) (polygonVertex γ N 1)))
     (hsegL : IsShortSegment g (polygonVertex γ N (-1)) (polygonVertex γ N 0)
       (shortSegment g (polygonVertex γ N (-1)) (polygonVertex γ N 0))) :
-    (fun x : ℝ => flatPolygon g P N γ (x : Surgery.Topology.Circle))
+    (fun x : ℝ => flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       =ᶠ[𝓝[Set.Iic 0] 0]
       (fun x : ℝ => shortSegment g (polygonVertex γ N (-1)) (polygonVertex γ N 0)
         (P.beta ((N : ℝ) * x - (-1)))) := by
@@ -1085,8 +1085,8 @@ private theorem flatPolygon_eventuallyEq_left_zero (g : SmoothRiemannianMetric I
         rw [hdiv]
         linarith
     dsimp only
-    have hF : flatPolygon g P N γ ((x : ℝ) : Surgery.Topology.Circle)
-        = flatPolygon g P N γ ((x + 1 : ℝ) : Surgery.Topology.Circle) :=
+    have hF : flatPolygon g P N γ ((x : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+        = flatPolygon g P N γ ((x + 1 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
       (flatPolygon_add_one g P N γ x).symm
     rw [hF, flatPolygon_apply_of_mem_Ico g P N γ hN hmem0 hmem1 hx1]
     have hpvL : polygonVertex γ N ((N : ℤ) - 1) = polygonVertex γ N (-1) := by
@@ -1104,15 +1104,15 @@ private theorem flatPolygon_eventuallyEq_left_zero (g : SmoothRiemannianMetric I
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {N : ℕ}
-    (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
+    (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
     {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) :
-    ContDiffAt ℝ ∞ (fun x : ℝ => e.map (flatPolygon g P N γ (x : Surgery.Topology.Circle)))
+    ContDiffAt ℝ ∞ (fun x : ℝ => e.map (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       ((i : ℝ) / N) ∧
     ∀ m : ℕ, 0 < m →
-      iteratedDeriv m (fun x : ℝ => e.map (flatPolygon g P N γ (x : Surgery.Topology.Circle)))
+      iteratedDeriv m (fun x : ℝ => e.map (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
         ((i : ℝ) / N) = 0 := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   have hsegR : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
@@ -1171,7 +1171,7 @@ theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemanni
     rw [hR_def]
     dsimp only
     rw [mul_div_cancel₀ _ (ne_of_gt hNR), sub_self, P.beta_zero, hsegR.2.2.1]
-  have heL : (fun x : ℝ => flatPolygon g P N γ (x : Surgery.Topology.Circle))
+  have heL : (fun x : ℝ => flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       =ᶠ[𝓝[Iic ((i : ℝ) / N)] ((i : ℝ) / N)] L := by
     rcases eq_or_lt_of_le hi with h0 | h0
     · have hsegR' : IsShortSegment g (polygonVertex γ N 0) (polygonVertex γ N 1)
@@ -1191,7 +1191,7 @@ theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemanni
       exact flatPolygon_eventuallyEq_left_zero g P hN γ hsegR' hsegL'
     · rw [hL_def]
       exact flatPolygon_eventuallyEq_left g P hN γ h0 hiN hsegL hsegR
-  have heR : (fun x : ℝ => flatPolygon g P N γ (x : Surgery.Topology.Circle))
+  have heR : (fun x : ℝ => flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       =ᶠ[𝓝[Ici ((i : ℝ) / N)] ((i : ℝ) / N)] R := by
     rw [hR_def]
     exact flatPolygon_eventuallyEq_right g P hN γ hi hiN
@@ -1208,10 +1208,10 @@ theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemanni
     rw [div_lt_div_iff_of_pos_right hNR]
     linarith
   have hF₁ : ∀ x ∈ Icc a₁ ((i : ℝ) / N),
-      flatPolygon g P N γ (x : Surgery.Topology.Circle) = L x :=
+      flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = L x :=
     fun x hx => heqL (hsub₁ hx)
   have hF₁' : ∀ x ∈ Icc ((i : ℝ) / N) b₁,
-      flatPolygon g P N γ (x : Surgery.Topology.Circle) = R x :=
+      flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = R x :=
     fun x hx => heqR (hsub₁' hx)
   have hML : ContDiffOn ℝ ∞ (fun x : ℝ => e.map (L x))
       (Icc (max a₁ (((i : ℝ) - 1) / N)) ((i : ℝ) / N)) := by
@@ -1273,7 +1273,7 @@ theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemanni
           ⟨le_rfl, hb.le⟩, h1, h2]
   have hG : ContDiffAt ℝ ∞ (fun x : ℝ => if x ≤ (i : ℝ) / N then e.map (L x) else e.map (R x))
       ((i : ℝ) / N) :=
-    DifferentialGeometry.Analysis.SmoothExtension.contDiffAt_ite_of_jet_match ha hb hML hMR hjet
+    DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.contDiffAt_ite_of_jet_match ha hb hML hMR hjet
   have hEqOn : Set.EqOn (fun x : ℝ => if x ≤ (i : ℝ) / N then e.map (L x) else e.map (R x))
       (fun x : ℝ => e.map (R x)) (Ici ((i : ℝ) / N)) := by
     intro x hx
@@ -1281,7 +1281,7 @@ theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemanni
     · subst h
       simp only [ite_eq_left le_rfl, hLx, hRx]
     · simp only [ite_eq_right (not_le.mpr h)]
-  have hFG : (fun x : ℝ => e.map (flatPolygon g P N γ (x : Surgery.Topology.Circle)))
+  have hFG : (fun x : ℝ => e.map (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       =ᶠ[𝓝 ((i : ℝ) / N)]
       (fun x : ℝ => if x ≤ (i : ℝ) / N then e.map (L x) else e.map (R x)) := by
     refine Filter.eventuallyEq_iff_exists_mem.mpr
@@ -1315,12 +1315,12 @@ theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemanni
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem iteratedDeriv_map_flatPolygon_eq_zero (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {N : ℕ}
-    (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
+    (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
     {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) {m : ℕ} (hm : 0 < m) :
-    iteratedDeriv m (fun x : ℝ => e.map (flatPolygon g P N γ (x : Surgery.Topology.Circle)))
+    iteratedDeriv m (fun x : ℝ => e.map (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       ((i : ℝ) / N) = 0 :=
   (contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero g P e hN γ hseg hi hiN).2 m hm
 

@@ -13,7 +13,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry.CheegerGromovCompactness
+open Set DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator
@@ -34,7 +34,7 @@ theorem hessFun_eq_of_metric_eqOn_open_closure
       h g g O heq x hx k
   have hn (k : ℕ) : metricDerivNorm k h g g x = 0 := by
     unfold metricDerivNorm metricDiffCovDerivAt
-    rw [hj k, sub_self, (Tensor0SBundle.normSq0S_eq_zero_iff g x (k + 2) 0).mpr rfl,
+    rw [hj k, sub_self, (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff g x (k + 2) 0).mpr rfl,
       Real.sqrt_zero]
   have hh := abs_hessFun_sub_le_of_small_metric_derivatives g h f hf x 0
     (by norm_num) (fun k _ => (hn k).le) v w

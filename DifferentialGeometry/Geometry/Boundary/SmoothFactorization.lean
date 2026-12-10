@@ -11,11 +11,11 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 variable {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace G] [TopologicalSpace N] [ChartedSpace G N]
@@ -40,7 +40,7 @@ theorem contMDiffWithinAt_boundaryInclusion_comp_iff
       exact Manifold.Boundary.extChartAt_boundary_eq_proj (f x) (f y) hy
     · exact Manifold.Boundary.extChartAt_boundary_eq_proj (f x) (f x) (mem_chart_source H (f x).1)
   · intro hf
-    exact boundaryInclusion_contMDiff.contMDiffAt.comp_contMDiffWithinAt x hf
+    exact DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff.contMDiffAt.comp_contMDiffWithinAt x hf
 
 theorem contMDiff_boundaryInclusion_comp_iff {f : N → BoundaryManifold I M} :
     ContMDiff J I ∞ (boundaryInclusion I M ∘ f) ↔ ContMDiff J hI.boundaryI ∞ f := by

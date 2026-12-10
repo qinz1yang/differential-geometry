@@ -7,21 +7,20 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartCompo
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -35,7 +34,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-abbrev ComponentSobolevBoundDerivBridge.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+abbrev ComponentDerivativeSobolevBound.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 
@@ -91,10 +90,10 @@ theorem chartPushed_tensorChartComponentScalar_memW1p_two
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     DeGiorgi.MemW1p (p := (2 : ℝ≥0∞))
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-        (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx))
+        (ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx))
       (chartTargetEuclid (I := I) (M := M) β) := by
   have hsmooth :=
-    tensorChartComponentScalar_contMDiff
+    ChartComponent.tensorChartComponentScalar_contMDiff
       (I := I) (M := M) g r s S α Idx Jdx
   exact chartPushed_memW1p_two_of_contMDiff
     (I := I) (M := M) β hsmooth
@@ -110,20 +109,20 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_l
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) 2 k
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-            (tensorChartComponentScalar (I := I) (M := M)
+            (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx))
           (chartTargetEuclid (I := I) (M := M) β)) 2
         (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) <
       (⊤ : ℝ≥0∞) :=
   eLpNorm_chosenWeakPartialOrZero_chartPushed_lt_top_of_contMDiff
     (I := I) (M := M) β
-    (tensorChartComponentScalar_contMDiff
+    (ChartComponent.tensorChartComponentScalar_contMDiff
       (I := I) (M := M) g r s S α Idx Jdx) k
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_le_per_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) (α β : M)
+    (S : Variational.SmoothCcTensorH1 g r s) (α β : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (k : Fin (Module.finrank ℝ E)) :
@@ -132,7 +131,7 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_l
           (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
             (d := Module.finrank ℝ E) 2 k
             (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-              (tensorChartComponentScalar (I := I) (M := M)
+              (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                 g r s S.toCcTensor α Idx Jdx))
             (chartTargetEuclid (I := I) (M := M) β)) 2
           (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) ≤
@@ -145,7 +144,7 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_l
       (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) 2 k
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-          (tensorChartComponentScalar (I := I) (M := M)
+          (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S.toCcTensor α Idx Jdx))
         (chartTargetEuclid (I := I) (M := M) β)) 2
       (volume.restrict (chartTargetEuclid (I := I) (M := M) β))).toReal with ha_def
@@ -155,7 +154,7 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_l
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) 2 k
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-            (tensorChartComponentScalar (I := I) (M := M)
+            (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx))
           (chartTargetEuclid (I := I) (M := M) β)) 2
         (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) ≠ ⊤ := hfin.ne
@@ -163,7 +162,7 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_l
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) 2 k
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-            (tensorChartComponentScalar (I := I) (M := M)
+            (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx))
           (chartTargetEuclid (I := I) (M := M) β)) 2
         (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) =
@@ -188,13 +187,13 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_l
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (k : Fin (Module.finrank ℝ E)) :
-    ∀ S : SmoothCcTensorH1 g r s,
+    ∀ S : Variational.SmoothCcTensorH1 g r s,
       ∃ C : ℝ, 0 ≤ C ∧
         eLpNorm
             (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := Module.finrank ℝ E) 2 k
               (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-                (tensorChartComponentScalar (I := I) (M := M)
+                (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx))
               (chartTargetEuclid (I := I) (M := M) β)) 2
             (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) ≤
@@ -205,7 +204,7 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_l
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sum_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_le_per_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) (α β : M)
+    (S : Variational.SmoothCcTensorH1 g r s) (α β : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -214,7 +213,7 @@ theorem sum_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScal
             (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := Module.finrank ℝ E) 2 k
               (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-                (tensorChartComponentScalar (I := I) (M := M)
+                (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx))
               (chartTargetEuclid (I := I) (M := M) β)) 2
             (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) ≤
@@ -226,7 +225,7 @@ theorem sum_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScal
             (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := Module.finrank ℝ E) 2 k
               (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-                (tensorChartComponentScalar (I := I) (M := M)
+                (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx))
               (chartTargetEuclid (I := I) (M := M) β)) 2
             (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) ≤
@@ -240,7 +239,7 @@ theorem sum_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScal
             (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := Module.finrank ℝ E) 2 k
               (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-                (tensorChartComponentScalar (I := I) (M := M)
+                (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx))
               (chartTargetEuclid (I := I) (M := M) β)) 2
             (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) ≤
@@ -264,7 +263,7 @@ theorem sum_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScal
 omit [FiniteDimensional ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wkpNorm_one_two_decomposition
-    (u : ComponentSobolevBoundDerivBridge.EuclN E → ℝ) (Ω : Set (ComponentSobolevBoundDerivBridge.EuclN E)) :
+    (u : ComponentDerivativeSobolevBound.EuclN E → ℝ) (Ω : Set (ComponentDerivativeSobolevBound.EuclN E)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 2 u Ω =
       eLpNorm u 2 (volume.restrict Ω) +
@@ -317,23 +316,23 @@ theorem wkpNorm_one_two_decomposition
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wkpNorm_chartPushed_tensorChartComponentScalar_le_per_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) (α β : M)
+    (S : Variational.SmoothCcTensorH1 g r s) (α β : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ∃ C : ℝ, 0 ≤ C ∧
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) 1 2
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-            (tensorChartComponentScalar (I := I) (M := M)
+            (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx))
           (chartTargetEuclid (I := I) (M := M) β) ≤
         ENNReal.ofReal C * (‖S‖₊ + 1) := by
   classical
-  set u : ComponentSobolevBoundDerivBridge.EuclN E → ℝ :=
+  set u : ComponentDerivativeSobolevBound.EuclN E → ℝ :=
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-      (tensorChartComponentScalar (I := I) (M := M)
+      (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
         g r s S.toCcTensor α Idx Jdx) with hu_def
-  set Ω : Set (ComponentSobolevBoundDerivBridge.EuclN E) := chartTargetEuclid (I := I) (M := M) β with hΩ_def
+  set Ω : Set (ComponentDerivativeSobolevBound.EuclN E) := chartTargetEuclid (I := I) (M := M) β with hΩ_def
   have hMW1p : DeGiorgi.MemW1p (p := (2 : ℝ≥0∞)) u Ω := by
     rw [hu_def, hΩ_def]
     exact chartPushed_tensorChartComponentScalar_memW1p_two
@@ -385,21 +384,21 @@ theorem wkpNorm_chartPushed_tensorChartComponentScalar_le
     (α β : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ∀ S : SmoothCcTensorH1 g r s,
+    ∀ S : Variational.SmoothCcTensorH1 g r s,
       ∃ C : ℝ, 0 ≤ C ∧
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) 1 2
             (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-              (tensorChartComponentScalar (I := I) (M := M)
+              (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                 g r s S.toCcTensor α Idx Jdx))
             (chartTargetEuclid (I := I) (M := M) β) ≤
           ENNReal.ofReal C * (‖S‖₊ + 1) := fun S =>
   wkpNorm_chartPushed_tensorChartComponentScalar_le_per_section
     (I := I) (M := M) g r s S α β Idx Jdx
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial
 
 end

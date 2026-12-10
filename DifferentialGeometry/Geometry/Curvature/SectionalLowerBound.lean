@@ -13,9 +13,9 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel)
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel)
 
 universe u
 

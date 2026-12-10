@@ -71,7 +71,7 @@ theorem carrierGeometryOfCountEqZero_finite_volume (h : D.boundary.count = 0)
           letI := Manifold.interiorIsManifold D.carrier.model ∞
             (M := D.carrier.pieceInterior (D.components.piece i))
           g.model = .hyperbolic) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) M.Carrier
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M.Carrier
       (D.carrierGeometryOfCountEqZero h i g).metric Set.univ < ⊤ :=
   (D.carrierGeometryOfCountEqZero h i g).hyperbolic_finite_volume hg
 

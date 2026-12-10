@@ -11,17 +11,18 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff ENNReal NNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u uE uH uM
 theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bound
     (D r eps a₀ B : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀) (hB : 0 < B)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D) :
     ∃ θ ε₀ δ₀ : ℝ, 0 < θ ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
       ∀ c : ℝ, 0 < c → ∃ Qmin R εprod : ℝ,
@@ -32,11 +33,11 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bou
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
         (hmargin : D + 1 ≤ Dbig),
       ⌈eps⁻¹⌉₊ + 2 ≤ m → ζ ≤ ε₀ →
-      let inc : standardCapWindow D → standardCapWindow Dbig := TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow Dbig from by
+      let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig := TopologicalSpace.Opens.inclusion
+        (show StaticCap.standardCapWindow D ≤ StaticCap.standardCapWindow Dbig from by
           intro x hx
           change ‖x‖ < Dbig + 1
           change ‖x‖ < D + 1 at hx
@@ -44,15 +45,15 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bou
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       G.flow.metric (H.time last) = H.initialMetric last →
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage first).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       let J := Jbig ∘ inc;
       ∀ (q q₀ : ℝ), 0 < q → 0 < q₀ →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric first).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric first).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -63,8 +64,8 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bou
       (∀ x : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s,
         q₀ < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
-      ∀ (z : standardCapWindow D) (x : G.terminalRegularOpen)
-        (A : BackwardPointTrace H first last hle x.val), ‖z.val‖ < r →
+      ∀ (z : StaticCap.standardCapWindow D) (x : G.terminalRegularOpen)
+        (A : Surgery.Topology.BackwardPointTrace H first last hle x.val), ‖z.val‖ < r →
         A.point first le_rfl hle = J z →
       ∀ (Q : ℝ) (hQ : 0 < Q), c * Q ≤ metricScalarAt L.metric x →
       metricScalarAt L.metric x ≤ B * Q →
@@ -76,10 +77,10 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bou
         [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
         (hprod : SmoothRiemannianMetric Jp N), Module.finrank ℝ F = 2 →
       ∀ (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens G.terminalRegularOpen)
-        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), ThreeModel⟯ V),
+        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V),
       riemannianBallOf (scaleMetric Q hQ L.metric) x R ⊆ V →
       (∀ y : V, ∀ n : ℕ, n ≤ 2 →
-        metricDerivNorm n (Diffeomorph.pullbackMetricCross ((scaleMetric Q hQ L.metric).restrictOpen V) Φ)
+        Convergence.metricDerivNorm n (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((scaleMetric Q hQ L.metric).restrictOpen V) Φ)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ εprod) → False := by
   obtain ⟨C₀, hC₀, hscalar, η, ε₀, δ₀, hη, hε₀, hεhalf, hδ₀, hexclude⟩ :=
@@ -92,7 +93,7 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bou
   let Qmin := 2 * C₀ / (c * a₀)
   let R := 4 * Real.sqrt (2 * C₀ / c) * r
   let εprod := min (1 / 8) (((7 / 8 : ℝ) / (2 * C₀ / c)) / 23040)
-  have hr0 : 0 < r := by linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+  have hr0 : 0 < r := by linarith only [hr, DifferentialGeometry.Geometry.Neck.transitionEnd_pos, inv_pos.mpr heps]
   have hQmin : 0 < Qmin := by dsimp [Qmin]; positivity
   have hR : 0 < R := by dsimp [R]; positivity
   have hεprod : 0 < εprod := lt_min (by norm_num) (by positivity)
@@ -162,7 +163,7 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bou
 theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_bounds
     (D r eps a₀ c B : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀) (hc : 0 < c) (hB : 0 < B)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D) :
     ∃ θ Qmin R εprod ε₀ δ₀ : ℝ,
       0 < θ ∧ 0 < Qmin ∧ 0 < R ∧ 0 < εprod ∧ εprod ≤ 1 / 4 ∧
@@ -173,11 +174,11 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_bounds
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
         (hmargin : D + 1 ≤ Dbig),
       ⌈eps⁻¹⌉₊ + 2 ≤ m → ζ ≤ ε₀ →
-      let inc : standardCapWindow D → standardCapWindow Dbig := TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow Dbig from by
+      let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig := TopologicalSpace.Opens.inclusion
+        (show StaticCap.standardCapWindow D ≤ StaticCap.standardCapWindow Dbig from by
           intro x hx
           change ‖x‖ < Dbig + 1
           change ‖x‖ < D + 1 at hx
@@ -185,15 +186,15 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_bounds
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       G.flow.metric (H.time last) = H.initialMetric last →
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage first).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       let J := Jbig ∘ inc;
       ∀ (q q₀ : ℝ), 0 < q → 0 < q₀ →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric first).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric first).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -204,8 +205,8 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_bounds
       (∀ x : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s,
         q₀ < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
-      ∀ (z : standardCapWindow D) (x : G.terminalRegularOpen)
-        (A : BackwardPointTrace H first last hle x.val), ‖z.val‖ < r →
+      ∀ (z : StaticCap.standardCapWindow D) (x : G.terminalRegularOpen)
+        (A : Surgery.Topology.BackwardPointTrace H first last hle x.val), ‖z.val‖ < r →
         A.point first le_rfl hle = J z →
       ∀ (Q : ℝ) (hQ : 0 < Q), c * Q ≤ metricScalarAt L.metric x →
       metricScalarAt L.metric x ≤ B * Q →
@@ -217,10 +218,10 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_bounds
         [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
         (hprod : SmoothRiemannianMetric Jp N), Module.finrank ℝ F = 2 →
       ∀ (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens G.terminalRegularOpen)
-        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), ThreeModel⟯ V),
+        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V),
       riemannianBallOf (scaleMetric Q hQ L.metric) x R ⊆ V →
       (∀ y : V, ∀ n : ℕ, n ≤ 2 →
-        metricDerivNorm n (Diffeomorph.pullbackMetricCross ((scaleMetric Q hQ L.metric).restrictOpen V) Φ)
+        Convergence.metricDerivNorm n (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((scaleMetric Q hQ L.metric).restrictOpen V) Φ)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ εprod) → False := by
   obtain ⟨θ,ε₀,δ₀,hθ,hε₀,hεhalf,hδ₀,hall⟩ :=
@@ -232,7 +233,7 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_bounds
 theorem exists_uniform_recent_prepared_cap_product_exclusion
     (D r eps a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D) :
     ∃ θ Qmin R εprod ε₀ δ₀ : ℝ,
       0 < θ ∧ 0 < Qmin ∧ 0 < R ∧ 0 < εprod ∧ εprod ≤ 1 / 4 ∧
@@ -243,11 +244,11 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
         (hmargin : D + 1 ≤ Dbig),
       ⌈eps⁻¹⌉₊ + 2 ≤ m → ζ ≤ ε₀ →
-      let inc : standardCapWindow D → standardCapWindow Dbig := TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow Dbig from by
+      let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig := TopologicalSpace.Opens.inclusion
+        (show StaticCap.standardCapWindow D ≤ StaticCap.standardCapWindow Dbig from by
           intro x hx
           change ‖x‖ < Dbig + 1
           change ‖x‖ < D + 1 at hx
@@ -255,15 +256,15 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       G.flow.metric (H.time last) = H.initialMetric last →
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage first).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       let J := Jbig ∘ inc;
       ∀ (q q₀ : ℝ), 0 < q → 0 < q₀ →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric first).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric first).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -274,8 +275,8 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion
       (∀ x : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s,
         q₀ < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
-      ∀ (z : standardCapWindow D) (x : G.terminalRegularOpen)
-        (A : BackwardPointTrace H first last hle x.val), ‖z.val‖ < r →
+      ∀ (z : StaticCap.standardCapWindow D) (x : G.terminalRegularOpen)
+        (A : Surgery.Topology.BackwardPointTrace H first last hle x.val), ‖z.val‖ < r →
         A.point first le_rfl hle = J z →
       ∀ (Q : ℝ) (hQ : 0 < Q), Q = metricScalarAt L.metric x →
       2 * q₀ < Q → Qmin ≤ Q → q ≤ 4 * Q → Q * (s - H.time first) ≤ θ →
@@ -285,10 +286,10 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion
         [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
         (hprod : SmoothRiemannianMetric Jp N), Module.finrank ℝ F = 2 →
       ∀ (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens G.terminalRegularOpen)
-        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), ThreeModel⟯ V),
+        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V),
       riemannianBallOf (scaleMetric Q hQ L.metric) x R ⊆ V →
       (∀ y : V, ∀ n : ℕ, n ≤ 2 →
-        metricDerivNorm n (Diffeomorph.pullbackMetricCross ((scaleMetric Q hQ L.metric).restrictOpen V) Φ)
+        Convergence.metricDerivNorm n (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((scaleMetric Q hQ L.metric).restrictOpen V) Φ)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ εprod) → False := by
   obtain ⟨θ,Qmin,R,εprod,ε₀,δ₀,hθ,hQmin,hR,hεprod,hεquarter,hε₀,hεhalf,hδ₀,hexclude⟩ :=
@@ -309,7 +310,7 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion
 theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_upper_bound
     (D r eps a₀ B : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀) (hB : 0 < B)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D) :
     ∃ θ ε₀ δ₀ : ℝ, 0 < θ ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
       ∀ c : ℝ, 0 < c → ∃ Qmin R εprod : ℝ,
@@ -317,8 +318,8 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       G.flow.metric (H.time last) = H.initialMetric last →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       ∀ (q₀ Q : ℝ) (hq₀ : 0 < q₀) (hQ : 0 < Q), Qmin ≤ Q →
@@ -331,7 +332,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
         q₀ < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → s - θ / Q < H.time j.succ) →
-      ∀ {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ} (hmargin : D + 1 ≤ Dbig),
+      ∀ {fixed : StaticCap.StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ} (hmargin : D + 1 ≤ Dbig),
       ⌈eps⁻¹⌉₊ + 2 ≤ m → ζ ≤ ε₀ →
       ∀ (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed Dbig m ζ b),
@@ -351,18 +352,18 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
             (precision j hf hl b) (order j hf hl b))
         (w : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
           ∀ b : (H.event j).RetainedBoundaryIndex,
-          StandardCap.CanonicalStaticInsertionWitness (d j hf hl b)
+          Surgery.StandardCap.CanonicalStaticInsertionWitness (d j hf hl b)
             fixed.collarLength fixed.collar_pos Dbig m ζ)
         (Jbig : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-          (H.event j).RetainedBoundaryIndex → standardCapWindow Dbig → (H.stage j.succ).Carrier),
-      (∀ j hf hl b, IsSmoothEmbedding ThreeModel ThreeModel ∞ (Jbig j hf hl b)) →
-      (∀ j hf hl b x (v z : TangentSpace ThreeModel x),
+          (H.event j).RetainedBoundaryIndex → StaticCap.standardCapWindow Dbig → (H.stage j.succ).Carrier),
+      (∀ j hf hl b, IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Jbig j hf hl b)) →
+      (∀ j hf hl b x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (w j hf hl b).windowMetric.inner x v z =
           (S j hf hl b).neck.scale * (H.initialMetric j.succ).inner (Jbig j hf hl b x)
-            (mfderiv ThreeModel ThreeModel (Jbig j hf hl b) x v)
-            (mfderiv ThreeModel ThreeModel (Jbig j hf hl b) x z)) →
-      (∀ j hf hl b z, ∃ u : standardCapWindow D,
-        ‖u.val‖ ≤ StandardCap.transitionEnd ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j hf hl b) x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j hf hl b) x z)) →
+      (∀ j hf hl b z, ∃ u : StaticCap.standardCapWindow D,
+        ‖u.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
         Jbig j hf hl b ⟨u.val, by
           have hu := u.property
           change ‖u.val‖ < D + 1 at hu
@@ -376,14 +377,14 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
         [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
         (hprod : SmoothRiemannianMetric Jp N), Module.finrank ℝ F = 2 →
       ∀ (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens G.terminalRegularOpen)
-        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), ThreeModel⟯ V),
+        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V),
       riemannianBallOf (scaleMetric Q hQ L.metric) x R ⊆ V →
       (∀ y : V, ∀ n : ℕ, n ≤ 2 →
-        metricDerivNorm n (Diffeomorph.pullbackMetricCross
+        Convergence.metricDerivNorm n (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           ((scaleMetric Q hQ L.metric).restrictOpen V) Φ)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ εprod) →
-      Nonempty (BackwardPointTrace H first last hle x.val) := by
+      Nonempty (Surgery.Topology.BackwardPointTrace H first last hle x.val) := by
   obtain ⟨θ₀,ε₀,δ₀,hθ₀,hε₀,hεhalf,hδ₀,hall⟩ :=
     exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bound.{u, 0, 0, u}
       D r eps a₀ B C ha₀ hB heps hepssmall hr hfit
@@ -424,7 +425,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
       have hm := (lt_div_iff₀ hQ).mp ht
       exact (by nlinarith : Q * (s - H.time j.succ) ≤ θ).trans (min_le_left _ _)
     have hrmark : ‖u.val‖ < r := hu.trans_lt (by linarith [inv_pos.mpr heps])
-    let _ : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
+    let _ : Fact (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
     exact False.elim (hexclude (w j hf hl b) hmargin hm hζ H j.succ last hl s G L hinit
       (Jbig j hf hl b) (hJbig j hf hl b) (S j hf hl b).neck.scale q₀
       (S j hf hl b).neck.scale_pos hq₀ (hzero j hf hl b) parameters records hfixed hlower
@@ -436,7 +437,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
 theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_bounds
     (D r eps a₀ c B : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀) (hc : 0 < c) (hB : 0 < B)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D) :
     ∃ θ Qmin R εprod ε₀ δ₀ : ℝ,
       0 < θ ∧ 0 < Qmin ∧ 0 < R ∧ 0 < εprod ∧ εprod ≤ 1 / 4 ∧
@@ -444,8 +445,8 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       G.flow.metric (H.time last) = H.initialMetric last →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       ∀ (q₀ Q : ℝ) (hq₀ : 0 < q₀) (hQ : 0 < Q), Qmin ≤ Q →
@@ -458,7 +459,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
         q₀ < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → s - θ / Q < H.time j.succ) →
-      ∀ {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ} (hmargin : D + 1 ≤ Dbig),
+      ∀ {fixed : StaticCap.StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ} (hmargin : D + 1 ≤ Dbig),
       ⌈eps⁻¹⌉₊ + 2 ≤ m → ζ ≤ ε₀ →
       ∀ (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed Dbig m ζ b),
@@ -478,18 +479,18 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
             (precision j hf hl b) (order j hf hl b))
         (w : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
           ∀ b : (H.event j).RetainedBoundaryIndex,
-          StandardCap.CanonicalStaticInsertionWitness (d j hf hl b)
+          Surgery.StandardCap.CanonicalStaticInsertionWitness (d j hf hl b)
             fixed.collarLength fixed.collar_pos Dbig m ζ)
         (Jbig : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-          (H.event j).RetainedBoundaryIndex → standardCapWindow Dbig → (H.stage j.succ).Carrier),
-      (∀ j hf hl b, IsSmoothEmbedding ThreeModel ThreeModel ∞ (Jbig j hf hl b)) →
-      (∀ j hf hl b x (v z : TangentSpace ThreeModel x),
+          (H.event j).RetainedBoundaryIndex → StaticCap.standardCapWindow Dbig → (H.stage j.succ).Carrier),
+      (∀ j hf hl b, IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Jbig j hf hl b)) →
+      (∀ j hf hl b x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (w j hf hl b).windowMetric.inner x v z =
           (S j hf hl b).neck.scale * (H.initialMetric j.succ).inner (Jbig j hf hl b x)
-            (mfderiv ThreeModel ThreeModel (Jbig j hf hl b) x v)
-            (mfderiv ThreeModel ThreeModel (Jbig j hf hl b) x z)) →
-      (∀ j hf hl b z, ∃ u : standardCapWindow D,
-        ‖u.val‖ ≤ StandardCap.transitionEnd ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j hf hl b) x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j hf hl b) x z)) →
+      (∀ j hf hl b z, ∃ u : StaticCap.standardCapWindow D,
+        ‖u.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
         Jbig j hf hl b ⟨u.val, by
           have hu := u.property
           change ‖u.val‖ < D + 1 at hu
@@ -503,14 +504,14 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
         [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
         (hprod : SmoothRiemannianMetric Jp N), Module.finrank ℝ F = 2 →
       ∀ (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens G.terminalRegularOpen)
-        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), ThreeModel⟯ V),
+        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V),
       riemannianBallOf (scaleMetric Q hQ L.metric) x R ⊆ V →
       (∀ y : V, ∀ n : ℕ, n ≤ 2 →
-        metricDerivNorm n (Diffeomorph.pullbackMetricCross
+        Convergence.metricDerivNorm n (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           ((scaleMetric Q hQ L.metric).restrictOpen V) Φ)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ εprod) →
-      Nonempty (BackwardPointTrace H first last hle x.val) := by
+      Nonempty (Surgery.Topology.BackwardPointTrace H first last hle x.val) := by
   obtain ⟨θ,ε₀,δ₀,hθ,hε₀,hεhalf,hδ₀,hall⟩ :=
     exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_upper_bound
       D r eps a₀ B C ha₀ hB heps hepssmall hr hfit
@@ -520,7 +521,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
 theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
     (D r eps a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D) :
     ∃ θ Qmin R εprod ε₀ δ₀ : ℝ,
       0 < θ ∧ 0 < Qmin ∧ 0 < R ∧ 0 < εprod ∧ εprod ≤ 1 / 4 ∧
@@ -528,8 +529,8 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       G.flow.metric (H.time last) = H.initialMetric last →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       ∀ (q₀ Q : ℝ) (hq₀ : 0 < q₀) (hthreshold : 2 * q₀ < Q), Qmin ≤ Q →
@@ -542,7 +543,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
         q₀ < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → s - θ / Q < H.time j.succ) →
-      ∀ {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ} (hmargin : D + 1 ≤ Dbig),
+      ∀ {fixed : StaticCap.StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ} (hmargin : D + 1 ≤ Dbig),
       ⌈eps⁻¹⌉₊ + 2 ≤ m → ζ ≤ ε₀ →
       ∀ (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed Dbig m ζ b),
@@ -562,18 +563,18 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
             (precision j hf hl b) (order j hf hl b))
         (w : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
           ∀ b : (H.event j).RetainedBoundaryIndex,
-          StandardCap.CanonicalStaticInsertionWitness (d j hf hl b)
+          Surgery.StandardCap.CanonicalStaticInsertionWitness (d j hf hl b)
             fixed.collarLength fixed.collar_pos Dbig m ζ)
         (Jbig : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-          (H.event j).RetainedBoundaryIndex → standardCapWindow Dbig → (H.stage j.succ).Carrier),
-      (∀ j hf hl b, IsSmoothEmbedding ThreeModel ThreeModel ∞ (Jbig j hf hl b)) →
-      (∀ j hf hl b x (v z : TangentSpace ThreeModel x),
+          (H.event j).RetainedBoundaryIndex → StaticCap.standardCapWindow Dbig → (H.stage j.succ).Carrier),
+      (∀ j hf hl b, IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Jbig j hf hl b)) →
+      (∀ j hf hl b x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (w j hf hl b).windowMetric.inner x v z =
           (S j hf hl b).neck.scale * (H.initialMetric j.succ).inner (Jbig j hf hl b x)
-            (mfderiv ThreeModel ThreeModel (Jbig j hf hl b) x v)
-            (mfderiv ThreeModel ThreeModel (Jbig j hf hl b) x z)) →
-      (∀ j hf hl b z, ∃ u : standardCapWindow D,
-        ‖u.val‖ ≤ StandardCap.transitionEnd ∧
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j hf hl b) x v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j hf hl b) x z)) →
+      (∀ j hf hl b z, ∃ u : StaticCap.standardCapWindow D,
+        ‖u.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
         Jbig j hf hl b ⟨u.val, by
           have hu := u.property
           change ‖u.val‖ < D + 1 at hu
@@ -586,14 +587,14 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
         [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
         (hprod : SmoothRiemannianMetric Jp N), Module.finrank ℝ F = 2 →
       ∀ (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens G.terminalRegularOpen)
-        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), ThreeModel⟯ V),
+        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V),
       riemannianBallOf (scaleMetric Q (by linarith) L.metric) x R ⊆ V →
       (∀ y : V, ∀ n : ℕ, n ≤ 2 →
-        metricDerivNorm n (Diffeomorph.pullbackMetricCross
+        Convergence.metricDerivNorm n (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           ((scaleMetric Q (by linarith) L.metric).restrictOpen V) Φ)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O)
           ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ εprod) →
-      Nonempty (BackwardPointTrace H first last hle x.val) := by
+      Nonempty (Surgery.Topology.BackwardPointTrace H first last hle x.val) := by
   obtain ⟨θ,Qmin,R,εprod,ε₀,δ₀,hθ,hQmin,hR,hεprod,hεquarter,hε₀,hεhalf,hδ₀,htrace⟩ :=
     exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_bounds
       D r eps a₀ 1 1 C ha₀ (by norm_num) (by norm_num) heps hepssmall hr hfit
@@ -609,10 +610,10 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
     (by simpa only [hQeq] using hthreshold) hprod hdim O V Φ hcapture hproduct
 
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology NNReal ENNReal
 open scoped EuclideanSpace
@@ -626,7 +627,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
 private theorem exists_stage_covering_time_before
-    (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {t : ℝ} (ht : 0 ≤ t) :
+    (H : EventData.ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {t : ℝ} (ht : 0 ≤ t) :
     ∃ first : Fin (H.eventCount + 1), first ≤ last ∧ H.time first ≤ t ∧
       ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → t < H.time j.succ := by
   by_cases hlast : H.time last ≤ t
@@ -647,21 +648,21 @@ private theorem exists_stage_covering_time_before
 theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D)
-    (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
+    (H : ℕ → EventData.ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
     (s : ℕ → ℝ) (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (L : ∀ i, (G i).TerminalLimitMetric)
     (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (x : ∀ i, (G i).terminalRegularOpen) (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i)
     (hQlim : Tendsto Q atTop atTop) {a : ℝ} (ha : 0 < a) (hsa : ∀ i, a ≤ s i) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun i => {
           M := (G i).terminalRegularOpen
           basepoint := x i
           metric := scaleMetric (Q i) (hQ i) (L i).metric } };
-    ∀ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (subseq : ℕ → ℕ), StrictMono subseq →
-    ∀ (Phi : PointedRiemannianConvergenceMaps X P subseq) (Cm : MetricConvergenceData Phi),
+    ∀ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (subseq : ℕ → ℕ), StrictMono subseq →
+    ∀ (Phi : Convergence.PointedRiemannianConvergenceMaps X P subseq) (Cm : Convergence.MetricConvergenceData Phi),
     (∀ i, Cm.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i) →
     MetricComplete P →
     ∀ {F H' N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -669,8 +670,8 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
       [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
       [T2Space N] [ConnectedSpace N]
       (hprod : SmoothRiemannianMetric J N), Module.finrank ℝ F = 2 →
-    ∀ e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), ThreeModel⟯ P.M,
-    Diffeomorph.pullbackMetricCross P.metric e = hprod.prod (euclideanMetric (E := ℝ)) →
+    ∀ e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ P.M,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross P.metric e = hprod.prod (euclideanMetric (E := ℝ)) →
     ∀ (K : Set P.M), IsCompact K →
     (∀ y ∈ K, 0 < metricScalarAt P.metric y) →
     ∃ θ ε₀ δ₀ : ℝ, 0 < θ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
@@ -710,13 +711,13 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
           (parameters i).fixed.collarLength (parameters i).fixed.collar_pos (parameters i).modelRadius
           (parameters i).modelOrder (parameters i).modelAccuracy)
       (Jbig : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-        ((H i).event j).RetainedBoundaryIndex → standardCapWindow (parameters i).modelRadius → ((H i).stage j.succ).Carrier),
-    (∀ i j hj b, IsSmoothEmbedding ThreeModel ThreeModel ∞ (Jbig i j hj b)) →
-    (∀ i j hj b y (v z : TangentSpace ThreeModel y), (w i j hj b).windowMetric.inner y v z =
+        ((H i).event j).RetainedBoundaryIndex → StaticCap.standardCapWindow (parameters i).modelRadius → ((H i).stage j.succ).Carrier),
+    (∀ i j hj b, IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Jbig i j hj b)) →
+    (∀ i j hj b y (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y), (w i j hj b).windowMetric.inner y v z =
       ((records i j).static b).neck.scale * ((H i).initialMetric j.succ).inner (Jbig i j hj b y)
-        (mfderiv ThreeModel ThreeModel (Jbig i j hj b) y v) (mfderiv ThreeModel ThreeModel (Jbig i j hj b) y z)) →
-    (∀ i j hj b z, ∃ u : standardCapWindow (parameters i).modelRadius,
-      ‖u.val‖ ≤ StandardCap.transitionEnd ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig i j hj b) y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig i j hj b) y z)) →
+    (∀ i j hj b z, ∃ u : StaticCap.standardCapWindow (parameters i).modelRadius,
+      ‖u.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       Jbig i j hj b u = ((records i j).static b).inclusion (((records i j).static b).witness.cap z)) →
     ∀ᶠ i in atTop, ∃ first : Fin ((H (subseq i)).eventCount + 1),
       ∃ hle : first ≤ last (subseq i),
@@ -739,7 +740,7 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
     apply continuous_iff_continuousAt.mpr
     intro y
     exact (ENNReal.continuousAt_toReal (riemannianEDistOf_ne_top P.metric P.basepoint y)).comp
-      (Geometry.Riemannian.continuous_riemannianEDist P.metric P.basepoint).continuousAt
+      (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist P.metric P.basepoint).continuousAt
   obtain ⟨A₀,hA₀⟩ := hK.bddAbove_image hdistCont.continuousOn
   let A : ℝ := max A₀ 0
   have hA : 0 ≤ A := le_max_right _ _
@@ -749,12 +750,12 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
     rw [ENNReal.toReal_ofReal hA]
     exact (hA₀ ⟨y,hy,rfl⟩).trans (le_max_left _ _)
   obtain ⟨c,B,hc,hB,hcB,hscalar⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K hK hpositive
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K hK hpositive
   obtain ⟨θ,Qmin,R,εprod,ε₀,δ₀,hθ,hQmin,hR,hεprod,hεquarter,hε₀,hεhalf,hδ₀,htrace⟩ :=
-    ObservedHistory.exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_bounds
+    EventData.ObservedHistory.exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_bounds
       D r eps a₀ c B Ctime ha₀ hc hB heps hepssmall hr hfit
   have hclosed : RiemannianMetricComplete P.metric := ⟨hcomplete⟩
-  obtain ⟨O,hO,hcharts⟩ := exists_eventually_fixed_domain_diffeomorph_capturing_balls
+  obtain ⟨O,hO,hcharts⟩ := Convergence.exists_eventually_fixed_domain_diffeomorph_capturing_balls
     Phi Cm hcanonical e P.basepoint hA hR.le
     (lt_add_one (2 * (2 * A + R)))
     (hclosed.closedEBall_isCompact P.basepoint (2 * (2 * A + R) + 1))
@@ -807,12 +808,12 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
     (Phi.map i y) hlo hhi (hlargei.2.1.trans_le hlo) hprod hdim O V Ψ ?_ ?_
   · intro j hf hj b z
     obtain ⟨v,hv,hvmark⟩ := hmark (subseq i) j hj b z
-    have hD : StandardCap.transitionEnd < D + 1 := by
+    have hD : DifferentialGeometry.Geometry.Neck.transitionEnd < D + 1 := by
       have hri : 0 < r := by
-        linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+        linarith only [hr, DifferentialGeometry.Geometry.Neck.transitionEnd_pos, inv_pos.mpr heps]
       have hi : 0 < eps⁻¹ := inv_pos.mpr heps
-      linarith only [hr, hfit, StandardCap.transitionEnd_pos, hri, hi]
-    let u : standardCapWindow D := ⟨v.val,hv.trans_lt hD⟩
+      linarith only [hr, hfit, DifferentialGeometry.Geometry.Neck.transitionEnd_pos, hri, hi]
+    let u : StaticCap.standardCapWindow D := ⟨v.val,hv.trans_lt hD⟩
     exact ⟨u,hv,hvmark⟩
   · intro z hz
     have hz' : z ∈ riemannianClosedBallOf (X.obj (subseq i)).metric (Phi.map i y) R := by
@@ -835,22 +836,22 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 theorem exists_common_backward_trace_window_of_pointed_product_limit
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
+    (hr : DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r)
     (hfit : 64 * (r + eps⁻¹) < D) (B₀ : ℝ) (hB₀ : 0 < B₀) :
     ∃ θ ε₀ δ₀ : ℝ, 0 < θ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-    ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
+    ∀ (H : ℕ → EventData.ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
     (s : ℕ → ℝ) (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (L : ∀ i, (G i).TerminalLimitMetric),
     (∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
     ∀ (x : ∀ i, (G i).terminalRegularOpen) (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i),
     Tendsto Q atTop atTop → ∀ {a : ℝ}, 0 < a → (∀ i, a ≤ s i) →
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun i => {
           M := (G i).terminalRegularOpen
           basepoint := x i
           metric := scaleMetric (Q i) (hQ i) (L i).metric } };
-    ∀ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (subseq : ℕ → ℕ), StrictMono subseq →
-    ∀ (Phi : PointedRiemannianConvergenceMaps X P subseq) (Cm : MetricConvergenceData Phi),
+    ∀ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (subseq : ℕ → ℕ), StrictMono subseq →
+    ∀ (Phi : Convergence.PointedRiemannianConvergenceMaps X P subseq) (Cm : Convergence.MetricConvergenceData Phi),
     (∀ i, Cm.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i) →
     MetricComplete P →
     ∀ {F H' N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -858,8 +859,8 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
       [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
       [T2Space N] [ConnectedSpace N]
       (hprod : SmoothRiemannianMetric J N), Module.finrank ℝ F = 2 →
-    ∀ e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), ThreeModel⟯ P.M,
-    Diffeomorph.pullbackMetricCross P.metric e = hprod.prod (euclideanMetric (E := ℝ)) →
+    ∀ e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ P.M,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross P.metric e = hprod.prod (euclideanMetric (E := ℝ)) →
     (∀ y, metricScalarAt P.metric y ≤ B₀) →
     ∀ (K : Set P.M), IsCompact K → (∀ y ∈ K, 0 < metricScalarAt P.metric y) →
     ∀ (parameters : ℕ → CutoffParameters)
@@ -898,13 +899,13 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
           (parameters i).fixed.collarLength (parameters i).fixed.collar_pos (parameters i).modelRadius
           (parameters i).modelOrder (parameters i).modelAccuracy)
       (Jbig : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-        ((H i).event j).RetainedBoundaryIndex → standardCapWindow (parameters i).modelRadius → ((H i).stage j.succ).Carrier),
-    (∀ i j hj b, IsSmoothEmbedding ThreeModel ThreeModel ∞ (Jbig i j hj b)) →
-    (∀ i j hj b y (v z : TangentSpace ThreeModel y), (w i j hj b).windowMetric.inner y v z =
+        ((H i).event j).RetainedBoundaryIndex → StaticCap.standardCapWindow (parameters i).modelRadius → ((H i).stage j.succ).Carrier),
+    (∀ i j hj b, IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Jbig i j hj b)) →
+    (∀ i j hj b y (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y), (w i j hj b).windowMetric.inner y v z =
       ((records i j).static b).neck.scale * ((H i).initialMetric j.succ).inner (Jbig i j hj b y)
-        (mfderiv ThreeModel ThreeModel (Jbig i j hj b) y v) (mfderiv ThreeModel ThreeModel (Jbig i j hj b) y z)) →
-    (∀ i j hj b z, ∃ u : standardCapWindow (parameters i).modelRadius,
-      ‖u.val‖ ≤ StandardCap.transitionEnd ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig i j hj b) y v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig i j hj b) y z)) →
+    (∀ i j hj b z, ∃ u : StaticCap.standardCapWindow (parameters i).modelRadius,
+      ‖u.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       Jbig i j hj b u = ((records i j).static b).inclusion (((records i j).static b).witness.cap z)) →
     ∀ᶠ i in atTop, ∃ first : Fin ((H (subseq i)).eventCount + 1),
       ∃ hle : first ≤ last (subseq i),
@@ -913,7 +914,7 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
         ∀ y ∈ K, Nonempty (BackwardPointTrace (H (subseq i)) first (last (subseq i)) hle
           (Phi.map i y).val) := by
   obtain ⟨θ,ε₀,δ₀,hθ,hε₀,hεhalf,hδ₀,hall⟩ :=
-    ObservedHistory.exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_upper_bound
+    EventData.ObservedHistory.exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_upper_bound
       D r eps a₀ (B₀ + 1) Ctime ha₀ (add_pos hB₀ zero_lt_one) heps hepssmall hr hfit
   refine ⟨θ,ε₀,δ₀,hθ,hε₀,hδ₀,?_⟩
   intro H last s G L hinit x Q hQ hQlim a ha hsa X P subseq hsubseq Phi Cm hcanonical
@@ -931,7 +932,7 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
     apply continuous_iff_continuousAt.mpr
     intro y
     exact (ENNReal.continuousAt_toReal (riemannianEDistOf_ne_top P.metric P.basepoint y)).comp
-      (Geometry.Riemannian.continuous_riemannianEDist P.metric P.basepoint).continuousAt
+      (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist P.metric P.basepoint).continuousAt
   obtain ⟨A₀,hA₀⟩ := hK.bddAbove_image hdistCont.continuousOn
   let A : ℝ := max A₀ 0
   have hA : 0 ≤ A := le_max_right _ _
@@ -941,12 +942,12 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
     rw [ENNReal.toReal_ofReal hA]
     exact (hA₀ ⟨y,hy,rfl⟩).trans (le_max_left _ _)
   obtain ⟨c,B,hc,hB,hcB,hscalar⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K hK hpositive
-  obtain ⟨Nupper,hNupper⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K hK hpositive
+  obtain ⟨Nupper,hNupper⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains
     Cm hcanonical K hK 1 zero_lt_one
   obtain ⟨Qmin,R,εprod,hQmin,hR,hεprod,hεquarter,htrace⟩ := hall c hc
   have hclosed : RiemannianMetricComplete P.metric := ⟨hcomplete⟩
-  obtain ⟨O,hO,hcharts⟩ := exists_eventually_fixed_domain_diffeomorph_capturing_balls
+  obtain ⟨O,hO,hcharts⟩ := Convergence.exists_eventually_fixed_domain_diffeomorph_capturing_balls
     Phi Cm hcanonical e P.basepoint hA hR.le
     (lt_add_one (2 * (2 * A + R)))
     (hclosed.closedEBall_isCompact P.basepoint (2 * (2 * A + R) + 1))
@@ -1000,12 +1001,12 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
     (Phi.map i y) hlo hhi (hlargei.2.1.trans_le hlo) hprod hdim O V Ψ ?_ ?_
   · intro j hf hj b z
     obtain ⟨v,hv,hvmark⟩ := hmark (subseq i) j hj b z
-    have hD : StandardCap.transitionEnd < D + 1 := by
+    have hD : DifferentialGeometry.Geometry.Neck.transitionEnd < D + 1 := by
       have hri : 0 < r := by
-        linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+        linarith only [hr, DifferentialGeometry.Geometry.Neck.transitionEnd_pos, inv_pos.mpr heps]
       have hi : 0 < eps⁻¹ := inv_pos.mpr heps
-      linarith only [hr, hfit, StandardCap.transitionEnd_pos, hri, hi]
-    let u : standardCapWindow D := ⟨v.val,hv.trans_lt hD⟩
+      linarith only [hr, hfit, DifferentialGeometry.Geometry.Neck.transitionEnd_pos, hri, hi]
+    let u : StaticCap.standardCapWindow D := ⟨v.val,hv.trans_lt hD⟩
     exact ⟨u,hv,hvmark⟩
   · intro z hz
     have hz' : z ∈ riemannianClosedBallOf (X.obj (subseq i)).metric (Phi.map i y) R := by

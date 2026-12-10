@@ -13,11 +13,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Exponential
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH uP
@@ -28,12 +26,12 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
   [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-  {D : Fin (n + 1) → RealTimeInterval}
+  {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem finiteJointAction_endpoint_branch_jets
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I (8 : ℕ) (f i))
@@ -53,8 +51,8 @@ theorem finiteJointAction_endpoint_branch_jets
     (hvelocity : ∀ i : Fin n,
       (mfderiv I I (Phi i : M i.castSucc → M i.succ)
         (f i.castSucc (0, b i.castSucc))
-        (lVelocity (I := I) (fun r => f i.castSucc (0, r)) (b i.castSucc)) : E) =
-          lVelocity (I := I) (fun r => f i.succ (0, r)) (a i.succ))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f i.castSucc (0, r)) (b i.castSucc)) : E) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f i.succ (0, r)) (a i.succ))
     (p : M 0)
     (hfirst : (fun z => f 0 (z, a 0)) =ᶠ[𝓝 (0 : P)] fun _ => p)
     (C : ℝ) {V : Set P}
@@ -84,7 +82,7 @@ theorem finiteJointAction_endpoint_branch_jets
     let v := b (Fin.last n)
     let g := (S (Fin.last n)).metric (T - v ^ 2)
     let velocity : TangentSpace I q :=
-      show E from lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) v
+      show E from DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) v
     let clock := 2 * v ^ 2 * (S (Fin.last n)).scalar (T - v ^ 2) q -
       (1 / 2 : ℝ) * g.inner q velocity velocity
     HasMFDerivAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) F (q, v)
@@ -95,13 +93,13 @@ theorem finiteJointAction_endpoint_branch_jets
     (∀ ξ : P, abstractHessian g (fun y => F (y, v)) q
       (show TangentSpace I q from B ξ) (show TangentSpace I q from B ξ) =
         2 * ∑ i : Fin (n + 1), lRegularizedIndex (S i) T (fun r => f i (0, r))
-          (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0)
-          (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • ξ, r)) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
     laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q =
       2 * ∑ i : Fin (n + 1), ∑ k : Idx,
         lRegularizedIndex (S i) T (fun r => f i (0, r))
-          (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
-          (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0) (a i) (b i) ∧
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • basis k, r)) 0) (a i) (b i) ∧
     (∀ ξ : P, (fun u : ℝ => F (expMap g q (u • (show TangentSpace I q from B ξ)), v))
       =ᶠ[𝓝 0] (fun u => C + finiteJointAction S T f a b (u • ξ, v))) := by
   classical
@@ -109,7 +107,7 @@ theorem finiteJointAction_endpoint_branch_jets
   let v := b last
   let g := (S last).metric (T - v ^ 2)
   let velocity : TangentSpace I q :=
-    show E from lVelocity (I := I) (fun r => f last (0, r)) v
+    show E from DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f last (0, r)) v
   let clock := 2 * v ^ 2 * (S last).scalar (T - v ^ 2) q -
     (1 / 2 : ℝ) * g.inner q velocity velocity
   let J := 𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)
@@ -120,7 +118,7 @@ theorem finiteJointAction_endpoint_branch_jets
   have hf2 : ContMDiffAt J I 2 (f last) (0, v) :=
     (hf last).contMDiffAt.of_le (by norm_num)
   obtain ⟨hcenter, hloc⟩ :=
-    DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
       g q B hf2 hexp
   have hG0 : G (0, v) = (q, v) := by simp only [G, hcenter]
   have hA0 : A (q, v) = (0, v) := by simp only [A, v, last, hpsi0]
@@ -286,8 +284,8 @@ theorem finiteJointAction_endpoint_branch_jets
   have hhessian (ξ : P) : abstractHessian g (fun y => F (y, v)) q
       (show TangentSpace I q from B ξ) (show TangentSpace I q from B ξ) =
         2 * ∑ i : Fin (n + 1), lRegularizedIndex (S i) T (fun r => f i (0, r))
-          (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0)
-          (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0) (a i) (b i) := by
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • ξ, r)) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • ξ, r)) 0) (a i) (b i) := by
     rw [abstractHessian_eq_deriv_deriv_expMap_of_contMDiffAt_two g hslice]
     rw [(hray ξ).deriv.deriv_eq, deriv_const_add']
     exact (hasDerivAt_deriv_finiteJointAction_line S hS T f hf a b hgeo Phi hmetric
@@ -295,8 +293,8 @@ theorem finiteJointAction_endpoint_branch_jets
   have hlap : laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q =
       2 * ∑ i : Fin (n + 1), ∑ k : Idx,
         lRegularizedIndex (S i) T (fun r => f i (0, r))
-          (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
-          (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0) (a i) (b i) := by
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • basis k, r)) 0) (a i) (b i) := by
     let frame : Module.Basis Idx ℝ (TangentSpace I q) := basis.map B.toLinearEquiv
     have hframe : ∀ i j, g.inner q (frame i) (frame j) = if i = j then 1 else 0 := hON
     rw [laplacian_eq_sum_abstractHessian_of_contMDiffAt_two g hslice frame hframe]
@@ -306,10 +304,10 @@ theorem finiteJointAction_endpoint_branch_jets
     rw [← Finset.mul_sum, Finset.sum_comm]
   exact ⟨hFD, hgradient, hclock, hhessian, hlap, hray⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_finiteJointAction_endpoint_branch_with_jets
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I (8 : ℕ) (f i))
@@ -329,8 +327,8 @@ theorem exists_finiteJointAction_endpoint_branch_with_jets
     (hvelocity : ∀ i : Fin n,
       (mfderiv I I (Phi i : M i.castSucc → M i.succ)
         (f i.castSucc (0, b i.castSucc))
-        (lVelocity (I := I) (fun r => f i.castSucc (0, r)) (b i.castSucc)) : E) =
-          lVelocity (I := I) (fun r => f i.succ (0, r)) (a i.succ))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f i.castSucc (0, r)) (b i.castSucc)) : E) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f i.succ (0, r)) (a i.succ))
     (p : M 0)
     (hfirst : (fun z => f 0 (z, a 0)) =ᶠ[𝓝 (0 : P)] fun _ => p)
     (C : ℝ) {V : Set P} (hV : IsOpen V) (h0 : (0 : P) ∈ V)
@@ -361,7 +359,7 @@ theorem exists_finiteJointAction_endpoint_branch_with_jets
     let v := b (Fin.last n)
     let g := (S (Fin.last n)).metric (T - v ^ 2)
     let velocity : TangentSpace I q :=
-      show E from lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) v
+      show E from DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) v
     let clock := 2 * v ^ 2 * (S (Fin.last n)).scalar (T - v ^ 2) q -
       (1 / 2 : ℝ) * g.inner q velocity velocity
     HasMFDerivAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) F (q, v)
@@ -372,13 +370,13 @@ theorem exists_finiteJointAction_endpoint_branch_with_jets
     (∀ ξ : P, abstractHessian g (fun y => F (y, v)) q
       (show TangentSpace I q from B ξ) (show TangentSpace I q from B ξ) =
         2 * ∑ i : Fin (n + 1), lRegularizedIndex (S i) T (fun r => f i (0, r))
-          (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0)
-          (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • ξ, r)) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
     laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q =
       2 * ∑ i : Fin (n + 1), ∑ k : Idx,
         lRegularizedIndex (S i) T (fun r => f i (0, r))
-          (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
-          (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0) (a i) (b i) ∧
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f i (u • basis k, r)) 0) (a i) (b i) ∧
     (∀ ξ : P, (fun u : ℝ => F (expMap g q (u • (show TangentSpace I q from B ξ)), v))
       =ᶠ[𝓝 0] (fun u => C + finiteJointAction S T f a b (u • ξ, v))) := by
   obtain ⟨U, psi, F, hU, hqU, hpsi, hF, hpsi0, hF0, hdata⟩ :=

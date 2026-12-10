@@ -77,7 +77,7 @@ theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
     exact ContinuousLinearMap.isInvertible_of_injective
       (AddCircle.bijective_mfderiv_coe y).1
   obtain ⟨Φ, htΦ, -, hEq⟩ :=
-    Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       (I := 𝓘(ℝ, ℝ)) (J := 𝓘(ℝ, ℝ)) (M := ℝ) (N := AddCircle (1 : ℝ))
       (x := t) isOpen_univ (mem_univ t) AddCircle.contMDiff_coe.contMDiffOn hinv
   exact ⟨Φ, htΦ, hEq⟩
@@ -92,7 +92,7 @@ theorem isLocalDiffeomorphAt_of_comp_left {E F G H H' H'' M N P : Type*}
     (hgf : IsLocalDiffeomorphAt I K ∞ (g ∘ f) x) : IsLocalDiffeomorphAt J K ∞ g (f x) := by
   have h := hf.localInverse_isLocalDiffeomorphAt.comp (P := P) (K := K) (n := ∞)
     (hf.localInverse_left_inv hf.localInverse_mem_target ▸ hgf)
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ h
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h
   filter_upwards [hf.localInverse.open_source.mem_nhds hf.localInverse_mem_source] with y hy
   simp only [Function.comp_apply, hf.localInverse_right_inv hy]
 

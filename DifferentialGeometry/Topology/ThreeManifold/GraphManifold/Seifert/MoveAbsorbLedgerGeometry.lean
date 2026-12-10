@@ -11,8 +11,8 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Set Function
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
-namespace MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
+
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool}
 
@@ -351,7 +351,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : σ.IsAbsorbSeam j b)
       have hloc := (G.isLocalDiffeomorph q).comp (K := σ.toTorus.cutCarrier.model)
         (P := (σ.toTorus.contractRegion (σ.toTorus.seamPair j) hext hk).Carrier)
         ((σ.toTorus.crossRegion _ hext hk a).isLocalDiffeomorphAt _ _ ∞ hsrc)
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
       filter_upwards [(isOpen_lt continuous_collarCoord continuous_const).mem_nhds h1] with q' hq'
       exact hℓcross q' hq'
     · by_cases h2 : q.2.val 0 < 10
@@ -362,7 +362,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : σ.IsAbsorbSeam j b)
           (Λ.isLocalDiffeomorphAt _ _ ∞ hsrc)).comp (K := σ.toTorus.cutCarrier.model)
           (P := (σ.toTorus.contractRegion (σ.toTorus.seamPair j) hext hk).Carrier)
           (σ.toTorus.isLocalDiffeomorphAt_regionMap _ hext hk hA hint)
-        refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
+        refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
         filter_upwards [(isOpen_lt continuous_collarCoord continuous_const).mem_nhds h2]
           with q' hq'
         exact hℓ1 q' hq'
@@ -374,7 +374,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : σ.IsAbsorbSeam j b)
           change seamCoordinate ν b q ∈ (σ.toTorus.seamRegion _ hext hk j').source
           rw [σ.toTorus.seamRegion_source, seamCoordinate_apply]
           exact seamSign_mem_signedCollarSource b _ (by linarith) (by linarith)
-        refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+        refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
           (((seamCoordinate ν b).trans (σ.toTorus.seamRegion _ hext hk j')).isLocalDiffeomorphAt
             _ _ ∞ hsrc)
         have hO : IsOpen {q' : Torus × EuclideanHalfSpace 1 |
@@ -493,7 +493,7 @@ theorem exists_selectedAbsorbProduct (σ : MixedStage Q)
     (j : Fin σ.toTorus.pairing.count) (b : Bool) (h : σ.IsAbsorbSeam j b) :
     ∃ B : PlanarBase.{u} 1,
       Nonempty ((B.surface.Carrier × Circle) ≃ₘ⟮
-        (SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
+        (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
           (σ.selectedCarrier j).Carrier) := by
   let hext := TorusPresentation.externalPiece_not_mem_of_closed
     σ.toTorus (σ.toTorus.seamPair j)
@@ -503,5 +503,5 @@ theorem exists_selectedAbsorbProduct (σ : MixedStage Q)
   exact ⟨P.base, ⟨P.trivialization.trans (Φ.trans
     (σ.selectedRegionDiffeomorph j (fun k hl hr => h.eq_of_internal hl hr)))⟩⟩
 
-end MixedStage
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

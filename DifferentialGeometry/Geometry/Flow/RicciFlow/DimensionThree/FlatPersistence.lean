@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped _root_.Manifold ContDiff
 
@@ -43,7 +43,7 @@ private theorem mem_curvatureOperatorImageAnnihilatorAt_of_finrank_eq_zero
 omit [SigmaCompactSpace M] in
 private theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_ricci_flat_persistence
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b s : ℝ} (hs : s ∈ Ioo a b) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
@@ -99,7 +99,7 @@ private theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_r
 
 theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete_forward_uniqueness
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b s : ℝ} (hs : s ∈ Ioo a b) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
@@ -114,7 +114,7 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete_
           (metricRm04At (S.metric t) x) ≤ C)
     (hunique : ∀ u v, a < u → (huv : u < v) → v < b →
       ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-        (D := RealTimeInterval.closedOpen u v huv),
+        (D := Analysis.TimeInterval.RealTimeInterval.closedOpen u v huv),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico u v, ∀ x : M,
         normSq0S (I := I) (S₁.solution.metric t) x 4
           (metricRm04At (S₁.solution.metric t) x) ≤ C) →
@@ -156,7 +156,7 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete_
     have hsub : Ico u w ⊆ Ioo a b := fun q hq =>
       ⟨hu.1.trans_le hq.1, hq.2.trans hwb⟩
     let S' : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-        (D := RealTimeInterval.closedOpen u w huw) := {
+        (D := Analysis.TimeInterval.RealTimeInterval.closedOpen u w huw) := {
       solution := S
       isSolution := isSolutionOn_timeRestrict hS
         (fun q hq => D.regular_subset (hreg (hsub hq)))
@@ -200,7 +200,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete
     [ConnectedSpace N]
-    {D : RealTimeInterval} (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a b s : ℝ} (hs : s ∈ Ioo a b) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
@@ -232,7 +232,7 @@ end
 
 omit [SigmaCompactSpace M] in
 theorem metric_eq_on_of_curvatureOperatorImageAt_finrank_eq_zero
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hreg : Set.Ioo a b ⊆ D.regular)
     (hzero : ∀ t ∈ Set.Ioo a b, ∀ x, Module.finrank ℝ (curvatureOperatorImageAt
       (S.metric t) x ⟨metricRm04At (S.metric t) x,
@@ -268,7 +268,7 @@ theorem metric_eq_on_of_curvatureOperatorImageAt_finrank_eq_zero
 omit [SigmaCompactSpace M] in
 theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_compact
     [CompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b s : ℝ} (hs : s ∈ Ioo a b) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
@@ -309,7 +309,7 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_compact
     have hsub : Ico u w ⊆ Ioo a b := fun q hq =>
       ⟨hu.1.trans_le hq.1, hq.2.trans hwb⟩
     have heq := metric_eq_on_Ico_of_initial_of_compact S hS
-      (SolutionFamily.const (S.metric u))
+      (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (S.metric u))
       (isSolutionOn_const_of_ricciTensor_eq_zero (S.metric u) hRicci D)
       huw (hsub.trans hreg) (hsub.trans hreg) rfl
     exact heq v ⟨huv, hvw⟩

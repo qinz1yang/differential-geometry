@@ -14,10 +14,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
 
@@ -25,7 +25,6 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
@@ -36,14 +35,13 @@ universe u
 
 section TimeSecondaryBall
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem exists_prepared_time_secondary_ball
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -61,7 +59,7 @@ theorem exists_prepared_time_secondary_ball
         let ell := (lam0 / (C * L + 1)) / Real.sqrt Q
         let β := β0 / (C * L + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         q.neckRadius t ≤ r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -252,11 +250,11 @@ theorem exists_prepared_time_secondary_ball
 end TimeSecondaryBall
 
 private theorem exists_prepared_time_traced_region
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -270,7 +268,7 @@ private theorem exists_prepared_time_traced_region
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         let Q := H0 * (r ^ 2)⁻¹
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         q.neckRadius t ≤ r →
         ∀ (y : (H.stageAt t).Carrier) (dCenter : ℝ), 0 ≤ dCenter →
           dCenter + 1 / Real.sqrt H0 ≤ d0 →
@@ -358,7 +356,7 @@ universe u
 theorem exists_secondary_jets_of_traced_region
     (θ K0 : ℝ) (hθ : 0 < θ) (hK0 : 0 < K0) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
-      ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+      ∀ (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
         (y : (H.stageAt t).Carrier) (Rn : ℝ) (hRn : 0 < Rn),
         H.isTracedRegion t y (Real.sqrt Rn)⁻¹ (θ / Rn) (K0 * Rn) →
         ∀ m : ℕ, ∀ z ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) y
@@ -394,7 +392,7 @@ theorem exists_secondary_jets_of_traced_region
   have htr : H.isTracedRegion t y (2 * s) ((4 * θ) * s ^ 2)
       ((K0 / 4) / s ^ 2) := by
     rwa [hradius, hdepth, hcurvature]
-  have hb := ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion H t y
+  have hb := EventData.ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion H t y
     (by positivity : 0 < 4 * θ) hs (by positivity : 0 < K0 / 4) htr m z hz
   change curvDerivNorm m (H.stageMetric (H.activeStage t) t) z ≤
     D m / s ^ (m + 2) at hb
@@ -419,11 +417,11 @@ theorem exists_secondary_jets_of_traced_region
       ring
 
 theorem exists_prepared_time_secondary_jets
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -437,7 +435,7 @@ theorem exists_prepared_time_secondary_jets
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         let Q := H0 * (r ^ 2)⁻¹
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         q.neckRadius t ≤ r →
         ∀ (y : (H.stageAt t).Carrier) (dCenter : ℝ), 0 ≤ dCenter →
           dCenter + 1 / Real.sqrt H0 ≤ d0 →

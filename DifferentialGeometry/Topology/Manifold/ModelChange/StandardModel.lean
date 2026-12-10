@@ -11,9 +11,9 @@ open scoped ContDiff Manifold Topology
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Topology
+namespace DifferentialGeometry.Topology.Manifold.ModelChange
+
+
 
 universe u uE uH uF
 
@@ -230,6 +230,6 @@ theorem StandardModelCopy.compactSpace
     (c : StandardModelCopy I M F) [CompactSpace M] : CompactSpace c.Q :=
   c.equiv.toHomeomorph.compactSpace
 
-end Topology
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Topology.Manifold.ModelChange

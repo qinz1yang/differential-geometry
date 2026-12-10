@@ -49,15 +49,14 @@ set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 local instance instChartedSpaceFullMetricDerivatives {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance FullMetricDerivatives.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PreparedMetricJetBound.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 section
@@ -114,7 +113,7 @@ theorem finiteFullPreparedMetric_witness_curvature_jets (b : JetGB) :
     (fun p v z => (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b p v z).symm) j q).symm
 
 theorem finiteFullPreparedMetric_cap_derivatives {C : ℕ → ℝ}
-    (hw : ∀ b : JetGB, StaticInsertionAdditionalProperties C (w b)) (b : JetGB) :
+    (hw : ∀ b : JetGB, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b)) (b : JetGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ JetGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -225,7 +224,7 @@ theorem finiteFullPreparedMetric_curvature_jets_retainedInterior :
   exact hglobal.symm.trans horiginal
 
 theorem finiteFullPreparedMetric_curvature_jets_le_of_retained_bound {C : ℕ → ℝ}
-    (hw : ∀ b : JetGB, StaticInsertionAdditionalProperties C (w b))
+    (hw : ∀ b : JetGB, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b))
     (K : ℕ → ℝ) (hin : ∀ p : retainedCore f R, ∀ j ≤ m,
       Real.sqrt (normSq0S g (retainedCoreDomainMap f R U hRet p) (4 + j)
         (iterCov g 4 (metricRm04 g) j (retainedCoreDomainMap f R U hRet p))) ≤ K j) :
@@ -298,7 +297,7 @@ theorem finiteFullPreparedMetric_curvature_jets_le_of_retained_bound {C : ℕ �
     exact hsup.trans (le_max_right _ _)
 
 theorem finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound {C : ℕ → ℝ}
-    (hw : ∀ b : JetGB, StaticInsertionAdditionalProperties C (w b))
+    (hw : ∀ b : JetGB, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b))
     (hC : ∀ j ≤ m, 0 ≤ C j)
     (hratio : ∀ b : JetGB,
       |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
@@ -349,4 +348,4 @@ theorem finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound {C : ℕ 
       (Real.rpow_le_rpow (d b).scalar_pos.le hoffset (by positivity : (0 : ℝ) ≤ 1 + (j : ℝ) / 2))
       (hC j hj)
 end
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

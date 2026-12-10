@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {L : Type u} [Countable L]
@@ -135,4 +135,4 @@ theorem exists_pointedGHConverges_of_uniform_finite_nets (p : ∀ n, X n)
   obtain ⟨N, hN⟩ := hnets R hR η hη
   exact ⟨N, 0, fun n _ => hN n⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

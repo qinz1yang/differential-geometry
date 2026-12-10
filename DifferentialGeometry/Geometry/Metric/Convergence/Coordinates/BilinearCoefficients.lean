@@ -14,9 +14,9 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Coordinates
 
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -29,10 +29,10 @@ private theorem mapCPConvergence_smul_fixed
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {U K : Set X} (hU : IsOpen U) (hKU : K ⊆ U) {p : ℕ}
-    {f : ℕ → X → ℝ} {fInf : X → ℝ} (h : MapCPConvergenceOn K p f fInf)
+    {f : ℕ → X → ℝ} {fInf : X → ℝ} (h : Analysis.Calculus.MapConvergence.MapCPConvergenceOn K p f fInf)
     (hc : ∀ k, ContDiffOn ℝ (p : ℕ∞) (f k) U)
     (hInf : ContDiffOn ℝ (p : ℕ∞) fInf U) (A : Y) :
-    MapCPConvergenceOn K p (fun k x => f k x • A) (fun x => fInf x • A) := by
+    Analysis.Calculus.MapConvergence.MapCPConvergenceOn K p (fun k x => f k x • A) (fun x => fInf x • A) := by
   let L : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight A
   intro epsilon hepsilon
   obtain ⟨N, hN⟩ := h (epsilon / (‖L‖ + 1)) (by positivity)
@@ -42,9 +42,9 @@ private theorem mapCPConvergence_smul_fixed
   have heq : (fun y => f k y • A - fInf y • A) = fun y => (f k - fInf) y • A := by
     funext y
     exact (sub_smul (f k y) (fInf y) A).symm
-  rw [mapDerivNorm, heq, iteratedFDeriv_smul_const_apply hd]
+  rw [Analysis.Calculus.MapConvergence.mapDerivNorm, heq, iteratedFDeriv_smul_const_apply hd]
   calc
-    _ ≤ ‖L‖ * mapDerivNorm r (f k) fInf x := L.norm_compContinuousMultilinearMap_le _
+    _ ≤ ‖L‖ * Analysis.Calculus.MapConvergence.mapDerivNorm r (f k) fInf x := L.norm_compContinuousMultilinearMap_le _
     _ ≤ ‖L‖ * (epsilon / (‖L‖ + 1)) :=
       mul_le_mul_of_nonneg_left (hN k hk r hr x hx) (norm_nonneg L)
     _ ≤ epsilon := by
@@ -57,8 +57,8 @@ theorem mapCPConvergence_chartGramOnE_of_metricCP
     (p : ℕ)
     (hconv : MetricCPConvergenceOn ((extChartAt I a).symm '' K) p g gInf gRef)
     (i j : Fin (Module.finrank ℝ E)) :
-    MapCPConvergenceOn K p (fun k => chartGramOnE (g k) a i j)
-      (chartGramOnE gInf a i j) := by
+    Analysis.Calculus.MapConvergence.MapCPConvergenceOn K p (fun k => Coordinates.chartGramOnE (g k) a i j)
+      (Coordinates.chartGramOnE gInf a i j) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Kc : Set M := (extChartAt I a).symm '' K
   have hKc : IsCompact Kc :=
@@ -69,8 +69,8 @@ theorem mapCPConvergence_chartGramOnE_of_metricCP
     exact (extChartAt I a).map_target (hKt hy)
   have hrconv (r : ℕ) (hr : r ≤ p) (epsilon : ℝ) (hepsilon : 0 < epsilon) :
       ∃ N : ℕ, ∀ k ≥ N, ∀ y ∈ K,
-        mapDerivNorm r (chartGramOnE (g k) a i j) (chartGramOnE gInf a i j) y ≤ epsilon := by
-    obtain ⟨C, hC, hjet⟩ := chartJet_sub_le gRef a hKc hKchart r
+        Analysis.Calculus.MapConvergence.mapDerivNorm r (Coordinates.chartGramOnE (g k) a i j) (Coordinates.chartGramOnE gInf a i j) y ≤ epsilon := by
+    obtain ⟨C, hC, hjet⟩ := Compactness.chartJet_sub_le gRef a hKc hKchart r
     let delta : ℝ := epsilon / ((C + 1) * (r + 1))
     have hdelta : 0 < delta := by dsimp [delta]; positivity
     obtain ⟨N, hN⟩ := hconv delta hdelta
@@ -84,17 +84,17 @@ theorem mapCPConvergence_chartGramOnE_of_metricCP
         _ ≤ ∑ q ∈ Finset.range (r + 1), delta := by
           apply Finset.sum_le_sum
           intro q hq
-          exact (derivNorm_le_sup hKc
+          exact (Convergence.CovariantDerivative.derivNorm_le_sup hKc
             ((Nat.lt_succ_iff.mp (Finset.mem_range.mp hq)).trans hr) (g k) gInf gRef hx).trans
             (hN k hk).le
         _ = _ := by
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
     have hsmooth (G : SmoothRiemannianMetric I M) :
-        ContDiffAt ℝ (r : ℕ∞ω) (chartGramOnE G a i j) y :=
-      ((chartGramOnE_contDiffOn G a i j).contDiffAt
+        ContDiffAt ℝ (r : ℕ∞ω) (Coordinates.chartGramOnE G a i j) y :=
+      ((Coordinates.chartGramOnE_contDiffOn G a i j).contDiffAt
         ((isOpen_extChartAt_target a).mem_nhds (hKt hy))).of_le (by exact_mod_cast le_top)
     change ‖iteratedFDeriv ℝ r
-      (chartGramOnE (g k) a i j - chartGramOnE gInf a i j) y‖ ≤ epsilon
+      (Coordinates.chartGramOnE (g k) a i j - Coordinates.chartGramOnE gInf a i j) y‖ ≤ epsilon
     rw [iteratedFDeriv_sub_apply (hsmooth (g k)) (hsmooth gInf)]
     have hb := hjet (g k) gInf x hx i j
     rw [hxy] at hb
@@ -106,7 +106,7 @@ theorem mapCPConvergence_chartGramOnE_of_metricCP
         field_simp
   intro epsilon hepsilon
   have hevent : ∀ r ∈ Finset.range (p + 1), ∀ᶠ k in atTop, ∀ y ∈ K,
-      mapDerivNorm r (chartGramOnE (g k) a i j) (chartGramOnE gInf a i j) y ≤ epsilon := by
+      Analysis.Calculus.MapConvergence.mapDerivNorm r (Coordinates.chartGramOnE (g k) a i j) (Coordinates.chartGramOnE gInf a i j) y ≤ epsilon := by
     intro r hr
     obtain ⟨N, hN⟩ := hrconv r (Nat.lt_succ_iff.mp (Finset.mem_range.mp hr)) epsilon hepsilon
     exact eventually_atTop.mpr ⟨N, hN⟩
@@ -118,7 +118,7 @@ theorem mapCPConvergence_chartBilinear_of_metricCP
     (a : M) {K : Set E} (hK : IsCompact K) (hKt : K ⊆ (extChartAt I a).target)
     (p : ℕ)
     (hconv : MetricCPConvergenceOn ((extChartAt I a).symm '' K) p g gInf gRef) :
-    MapCPConvergenceOn K p
+    Analysis.Calculus.MapConvergence.MapCPConvergenceOn K p
       (fun k => pullbackMetricCoefficients (g k) (extChartAt I a).symm)
       (pullbackMetricCoefficients gInf (extChartAt I a).symm) := by
   classical
@@ -127,26 +127,26 @@ theorem mapCPConvergence_chartBilinear_of_metricCP
   let A (i j : Fin (Module.finrank ℝ E)) : E →L[ℝ] E →L[ℝ] ℝ :=
     (chartCoordCLM E i).smulRight (chartCoordCLM E j)
   have hc (G : SmoothRiemannianMetric I M) (i j : Fin (Module.finrank ℝ E)) :
-      ContDiffOn ℝ (p : ℕ∞) (chartGramOnE G a i j) U :=
-    (chartGramOnE_contDiffOn G a i j).of_le (by exact_mod_cast le_top)
+      ContDiffOn ℝ (p : ℕ∞) (Coordinates.chartGramOnE G a i j) U :=
+    (Coordinates.chartGramOnE_contDiffOn G a i j).of_le (by exact_mod_cast le_top)
   have hterm (i j : Fin (Module.finrank ℝ E)) :
-      MapCPConvergenceOn K p (fun k y => chartGramOnE (g k) a i j y • A i j)
-        (fun y => chartGramOnE gInf a i j y • A i j) := by
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn K p (fun k y => Coordinates.chartGramOnE (g k) a i j y • A i j)
+        (fun y => Coordinates.chartGramOnE gInf a i j y • A i j) := by
     have hs := mapCPConvergence_chartGramOnE_of_metricCP g gInf gRef a hK hKt p hconv i j
     exact mapCPConvergence_smul_fixed hU hKt hs
       (fun k => hc (g k) i j) (hc gInf i j) (A i j)
   have htc (G : SmoothRiemannianMetric I M) (i j : Fin (Module.finrank ℝ E)) :
-      ContDiffOn ℝ (p : ℕ∞) (fun y => chartGramOnE G a i j y • A i j) U :=
+      ContDiffOn ℝ (p : ℕ∞) (fun y => Coordinates.chartGramOnE G a i j y • A i j) U :=
     (hc G i j).smul contDiffOn_const
-  have hsum := MapCPConvergenceOn.sum_of_contDiffOn Finset.univ hU hKt
-    (fun i hi => MapCPConvergenceOn.sum_of_contDiffOn Finset.univ hU hKt
+  have hsum := Analysis.Calculus.MapConvergence.MapCPConvergenceOn.sum_of_contDiffOn Finset.univ hU hKt
+    (fun i hi => Analysis.Calculus.MapConvergence.MapCPConvergenceOn.sum_of_contDiffOn Finset.univ hU hKt
       (fun j hj => hterm i j) (fun j hj k => htc (g k) i j) (fun j hj => htc gInf i j))
     (fun i hi k => ContDiffOn.sum fun j hj => htc (g k) i j)
     (fun i hi => ContDiffOn.sum fun j hj => htc gInf i j)
-  have hgram : MapCPConvergenceOn K p
+  have hgram : Analysis.Calculus.MapConvergence.MapCPConvergenceOn K p
       (fun k y => chartGramBilin (g k) a ((extChartAt I a).symm y))
       (fun y => chartGramBilin gInf a ((extChartAt I a).symm y)) := by
-    simpa only [Finset.mem_univ, chartGramBilin, chartGramOnE, A] using hsum
+    simpa only [Finset.mem_univ, chartGramBilin, Coordinates.chartGramOnE, A] using hsum
   exact hgram.congr hU hKt
     (fun k y hy => (Bundle.ContMDiffRiemannianMetric.chartGramBilin_extChartAt_symm_eq
       (g k) a hy).symm)
@@ -183,15 +183,15 @@ theorem chartCoefficient_eq_embedding_pullback
 theorem constantMetric_chartCoefficients_converge
     (g : SmoothRiemannianMetric I M) (a : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I a).target) (p : ℕ) :
-    MapCPConvergenceOn K p
+    Analysis.Calculus.MapConvergence.MapCPConvergenceOn K p
       (fun _k => pullbackMetricCoefficients g (extChartAt I a).symm)
       (pullbackMetricCoefficients g (extChartAt I a).symm) := by
   apply mapCPConvergence_chartBilinear_of_metricCP (fun k => g) g g a hK hKt p
   intro epsilon hepsilon
-  exact ⟨0, fun k hk => by rw [metricDerivNormSupOn_self]; exact hepsilon⟩
+  exact ⟨0, fun k hk => by rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩
 
 theorem realMetric_chartCoefficients_converge (p : ℕ) :
-    MapCPConvergenceOn (Icc (-1 : ℝ) 1) p
+    Analysis.Calculus.MapConvergence.MapCPConvergenceOn (Icc (-1 : ℝ) 1) p
       (fun _k => pullbackMetricCoefficients (euclideanMetric (E := ℝ))
         (extChartAt 𝓘(ℝ, ℝ) (0 : ℝ)).symm)
       (pullbackMetricCoefficients (euclideanMetric (E := ℝ))
@@ -199,4 +199,4 @@ theorem realMetric_chartCoefficients_converge (p : ℕ) :
   exact constantMetric_chartCoefficients_converge euclideanMetric 0 isCompact_Icc
     (by simp only [extChartAt_model_space_eq_id, PartialEquiv.refl_target]; exact subset_univ _) p
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Coordinates

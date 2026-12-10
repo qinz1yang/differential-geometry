@@ -19,15 +19,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -143,10 +142,10 @@ theorem StageChain.edge_height
       exact (htd.mdifferentiableAt (by simp)).mul hρd
     have hdT : mvfderiv 𝓘(ℝ, E3) Tq p W = (C.scale p)⁻¹ * mvfderiv 𝓘(ℝ, E3) A p W -
         A p * (C.scale p ^ 2)⁻¹ * mvfderiv 𝓘(ℝ, E3) C.scale p W :=
-      mvfderiv_div_apply hAd hsd' hsp.ne' W
+      Operator.Gradient.mvfderiv_div_apply hAd hsd' hsp.ne' W
     have hdt : mvfderiv 𝓘(ℝ, E3) t p W = (ρ p)⁻¹ * mvfderiv 𝓘(ℝ, E3) L.edge.smoothing p W -
         L.edge.smoothing p * (ρ p ^ 2)⁻¹ * mvfderiv 𝓘(ℝ, E3) ρ p W :=
-      mvfderiv_div_apply hFd hρd hrp.ne' W
+      Operator.Gradient.mvfderiv_div_apply hFd hρd hrp.ne' W
     have b1 : |mvfderiv 𝓘(ℝ, E3) C.scale p W| ≤ κ * ρ j := by
       have h := (hsd p).2.2.1 W
       rw [hsqrt] at h
@@ -163,7 +162,7 @@ theorem StageChain.edge_height
       rw [hsqrt] at h
       exact h
     have b4 : |mvfderiv 𝓘(ℝ, E3) L.edge.smoothing p W| ≤ (1 + ε) * ρ j := by
-      have h := Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric
+      have h := DifferentialGeometry.Geometry.Metric.Splitting.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric
         (by linarith only [hε0]) L.edge.lipschitz_smoothing hFd W
       rw [hsqrt] at h
       exact h

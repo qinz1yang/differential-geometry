@@ -10,7 +10,7 @@ public section
 
 open Set Topology Metric
 
-namespace DifferentialGeometry.Topology.Metric
+namespace DifferentialGeometry.Topology.MetricSpace
 
 private theorem subset_interior_or_subset_compl_of_disjoint_frontier {E : Type*}
     [TopologicalSpace E] {A X : Set E} (hX : IsClosed X) (hA : IsPreconnected A)
@@ -194,4 +194,4 @@ theorem inter_ball_eq_of_frontier_subset_plane_of_mem_interior {E : Type*} [Norm
     · exact interior_subset (hHmX ⟨hlt, hxb⟩)
     · exact hplane x hxb heq
 
-end DifferentialGeometry.Topology.Metric
+end DifferentialGeometry.Topology.MetricSpace

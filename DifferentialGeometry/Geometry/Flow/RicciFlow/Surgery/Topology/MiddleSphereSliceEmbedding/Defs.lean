@@ -25,13 +25,13 @@ universe u
 
 def middleLevel : Icc (-2 : ℝ) 2 := ⟨0, by norm_num⟩
 
-def middleSphereSlice : Sphere 2 → TubeDomain := fun y => (y, middleLevel)
+def middleSphereSlice : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.ThreeManifold.TubeDomain := fun y => (y, middleLevel)
 
 namespace TubeSystem
 
-variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
+variable {M : Type*} [TopologicalSpace M] (T : DifferentialGeometry.Topology.ThreeManifold.TubeSystem M)
 
-def middleSphereSliceSmoothEmbedding : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.TubeSystem.middleSphereSliceSmoothEmbedding : Prop :=
   IsSmoothEmbedding (𝓡 2) ((𝓡 2).prod (𝓡∂ 1)) ∞ middleSphereSlice
 
 end TubeSystem

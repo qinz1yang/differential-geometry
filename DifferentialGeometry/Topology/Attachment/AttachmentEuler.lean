@@ -8,10 +8,10 @@ public import DifferentialGeometry.Topology.Simplex.AttachmentEuler
 
 set_option autoImplicit false
 noncomputable section
-open CategoryTheory CategoryTheory.Limits DifferentialGeometry.Topology
+open CategoryTheory CategoryTheory.Limits
 open Convexity.StdSimplex
 
-namespace DifferentialGeometry.Cell
+namespace DifferentialGeometry.Topology.Attachment
 variable {X : TopCat.{0}} (n : ℕ) (φ : C(CellBoundary n, X))
 
 def boundaryInclusion : TopCat.of (CellBoundary n) ⟶ TopCat.of (ClosedCell n) :=
@@ -39,12 +39,12 @@ theorem simplexAttachment_isPushout : IsPushout DifferentialGeometry.Simplex.Att
 theorem finiteHomologyType_cellAdjunction (k : Type) [Field k]
     (hX : DifferentialGeometry.Homology.finiteHomologyType k X) :
     DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of (CellAdjunctionSpace n φ)) :=
-  DifferentialGeometry.Simplex.Attachment.finiteHomologyType_of_attachment k (simplexAttachment_isPushout n φ) hX
+  DifferentialGeometry.Simplex.finiteHomologyType_of_attachment k (simplexAttachment_isPushout n φ) hX
 
 theorem eulerChar_cellAdjunction (k : Type) [Field k]
     (hX : DifferentialGeometry.Homology.finiteHomologyType k X) :
     DifferentialGeometry.Homology.eulerChar k (TopCat.of (CellAdjunctionSpace n φ)) =
       DifferentialGeometry.Homology.eulerChar k X + (-1 : ℤ)^n :=
-  DifferentialGeometry.Simplex.Attachment.eulerChar_attachment k (simplexAttachment_isPushout n φ) hX
+  DifferentialGeometry.Simplex.eulerChar_attachment k (simplexAttachment_isPushout n φ) hX
 
-end DifferentialGeometry.Cell
+end DifferentialGeometry.Topology.Attachment

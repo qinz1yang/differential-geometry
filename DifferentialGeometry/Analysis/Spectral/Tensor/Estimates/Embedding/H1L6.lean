@@ -8,23 +8,20 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
-open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
@@ -43,33 +40,33 @@ private theorem component_eLpNorm_six
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
-        (Idx : MIdxC E r) (Jdx : MIdxC E s),
-        eLpNorm (tensorChartComponentScalar (I := I) (M := M)
+      ∀ (S : Variational.SmoothCcTensorH1 g r s)
+        (Idx : ComponentL2.MIdxC E r) (Jdx : ComponentL2.MIdxC E s),
+        eLpNorm (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S.toCcTensor α Idx Jdx) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   obtain ⟨Cgrad, hCgrad, hgrad⟩ :=
-    exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_mul_h1Norm
+    NormEstimates.TensorComponent.exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_mul_h1Norm
       (I := I) (M := M) g r s α
   obtain ⟨Cw, hCw, hw⟩ :=
-    tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
+    ChartComponent.tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
       (I := I) (M := M) g r s α hCgrad hgrad
   obtain ⟨Cs, hCs, hs⟩ :=
-    sobolev_closed (I := I) (M := M) g
+    Sobolev.Manifold.Embedding.sobolev_closed (I := I) (M := M) g
       (p := (2 : ℝ)) (by norm_num) (by rw [hDim]; norm_num)
   refine ⟨Cs * Cw, mul_nonneg hCs hCw, ?_⟩
   intro S Idx Jdx
-  let u : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
+  let u : M → ℝ := ChartComponent.tensorChartComponentScalar (I := I) (M := M)
     g r s S.toCcTensor α Idx Jdx
   have hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u :=
-    tensorChartComponentScalar_contMDiff (I := I) (M := M)
+    ChartComponent.tensorChartComponentScalar_contMDiff (I := I) (M := M)
       g r s S.toCcTensor α Idx Jdx
   have hu_mem : MemWkpChart (I := I) (M := M) 1 2 u :=
-    tensorChartComponent_memWkpChart_one_two
+    ChartComponent.tensorChartComponent_memWkpChart_one_two
       (I := I) (M := M) g r s S α Idx Jdx
   have hu_mem' : MemWkpChart (I := I) (M := M) 1
       (ENNReal.ofReal (2 : ℝ)) u := by
@@ -95,17 +92,17 @@ private theorem component_eLpNorm_six
 theorem h1_lp6_fiber_rs
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensorH1 g r s,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : Variational.SmoothCcTensorH1 g r s,
       lpNorm (fun x => Real.sqrt
           (riemannianFiberNormSq (I := I) (M := M) g r s x
             (S.toCcTensor.toSection x))) 6
         (riemannianVolumeMeasure (I := I) (M := M) g) ≤ C * ‖S‖ := by
   classical
   let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
-  let K : Finset ((M × MIdxC E r) × MIdxC E s) :=
-    ((chartAtlasPOUFinset (I := I) (M := M)).product Finset.univ).product
+  let K : Finset ((M × ComponentL2.MIdxC E r) × ComponentL2.MIdxC E s) :=
+    ((Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)).product Finset.univ).product
       Finset.univ
-  obtain ⟨Cr, hCr, hrec⟩ := fiber_sq_le_comps (E := E) (I := I) (M := M) g r s
+  obtain ⟨Cr, hCr, hrec⟩ := ComponentL2.fiber_sq_le_comps (E := E) (I := I) (M := M) g r s
   choose Ca hCa hcomp using fun α : M =>
     component_eLpNorm_six (E := E) (I := I) (M := M) hDim g r s α
   let Csum : ℝ := ∑ q ∈ K, Ca q.1.1
@@ -115,13 +112,13 @@ theorem h1_lp6_fiber_rs
   let fiber : M → ℝ := fun x => Real.sqrt
     (riemannianFiberNormSq (I := I) (M := M) g r s x
       (S.toCcTensor.toSection x))
-  let comp : ((M × MIdxC E r) × MIdxC E s) → M → ℝ := fun q =>
-    tensorChartComponentScalar (I := I) (M := M)
+  let comp : ((M × ComponentL2.MIdxC E r) × ComponentL2.MIdxC E s) → M → ℝ := fun q =>
+    ChartComponent.tensorChartComponentScalar (I := I) (M := M)
       g r s S.toCcTensor q.1.1 q.1.2 q.2
   have hsum_sq (x : M) :
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ∑ Idx : MIdxC E r, ∑ Jdx : MIdxC E s,
-            (tensorChartComponentScalar (I := I) (M := M)
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
+          ∑ Idx : ComponentL2.MIdxC E r, ∑ Jdx : ComponentL2.MIdxC E s,
+            (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx x) ^ 2 =
         ∑ q ∈ K, (comp q x) ^ 2 := by
     simp [K, comp, Finset.sum_product]
@@ -199,7 +196,7 @@ theorem h1_lp6_fiber_rs
           = ∑ q ∈ K, eLpNorm (comp q) 6 μ := by
         refine Finset.sum_congr rfl (fun q _ => ?_)
         have hraw : AEStronglyMeasurable (comp q) μ :=
-          (tensorChartComponentScalar_contMDiff (I := I) (M := M)
+          (ChartComponent.tensorChartComponentScalar_contMDiff (I := I) (M := M)
             g r s S.toCcTensor q.1.1 q.1.2 q.2).continuous.aestronglyMeasurable
         simpa only [Real.norm_eq_abs] using (eLpNorm_norm (comp q) hraw)
       _ ≤ ∑ q ∈ K, ENNReal.ofReal (Ca q.1.1) * (‖S‖₊ : ℝ≥0∞) := by
@@ -241,4 +238,4 @@ theorem h1_lp6_fiber_rs
     ENNReal.coe_toReal, coe_nnNorm] at hreal
   simpa only [fiber, μ] using hreal
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding

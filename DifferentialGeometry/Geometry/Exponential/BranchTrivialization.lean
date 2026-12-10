@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -18,15 +18,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 private theorem exists_ball_trivialization_source
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _))) [MemTrivializationAtlas e]
     (hc : c ∈ e.baseSet) {W : Set (M × E)} (hW : IsOpen W) (hcW : (c, (0 : E)) ∈ W) :
@@ -54,16 +54,16 @@ private theorem exists_ball_trivialization_source
     exact (hAT ⟨hSA hz.1, hTr hz.2⟩).1.2
 
 private theorem isOpen_image_expMapIntrinsic_trivialization
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _))) [MemTrivializationAtlas e]
     {W : Set (M × E)} (hW : IsOpen W) (hWt : W ⊆ e.target)
     (hWB : MapsTo e.toOpenPartialHomeomorph.symm W B.hom.source) :
-    IsOpen ((fun z : M × E => (z.1, expMapIntrinsic g hEnorm z.1
+    IsOpen ((fun z : M × E => (z.1, Intrinsic.Geodesic.expMapIntrinsic g hEnorm z.1
       (e.symmL ℝ z.1 z.2))) '' W) := by
   let A := e.toOpenPartialHomeomorph.symm.trans B.hom
   have hWA : W ⊆ A.source := fun z hz => ⟨hWt hz, hWB hz⟩
-  have hEq : EqOn A (fun z : M × E => (z.1, expMapIntrinsic g hEnorm z.1
+  have hEq : EqOn A (fun z : M × E => (z.1, Intrinsic.Geodesic.expMapIntrinsic g hEnorm z.1
       (e.symmL ℝ z.1 z.2))) W := by
     intro z hz
     change B.hom (e.toOpenPartialHomeomorph.symm z) = _
@@ -73,16 +73,16 @@ private theorem isOpen_image_expMapIntrinsic_trivialization
       rw [← e.mk_symm hzbase, ← e.symmL_apply (R := ℝ) hzbase]
     calc
       B.hom (e.toOpenPartialHomeomorph.symm z) =
-          diagExp (I := I) g hEnorm (e.toOpenPartialHomeomorph.symm z) :=
+          Variation.Smoothness.diagExp (I := I) g hEnorm (e.toOpenPartialHomeomorph.symm z) :=
         B.hom_eq (hWB hz)
-      _ = (z.1, expMapIntrinsic g hEnorm z.1 (e.symmL ℝ z.1 z.2)) := by
+      _ = (z.1, Intrinsic.Geodesic.expMapIntrinsic g hEnorm z.1 (e.symmL ℝ z.1 z.2)) := by
         rw [he]
         rfl
   rw [← image_congr hEq]
   exact A.isOpen_image_of_subset_source hW hWA
 
 theorem exists_ball_trivialization_domain
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _))) [MemTrivializationAtlas e]
     (hc : c ∈ e.baseSet) {W : Set (M × E)} (hW : IsOpen W) (hcW : (c, (0 : E)) ∈ W) :
@@ -91,7 +91,7 @@ theorem exists_ball_trivialization_domain
         S ×ˢ Metric.ball (0 : E) r ⊆ W ∩ e.target ∧
         MapsTo e.toOpenPartialHomeomorph.symm (S ×ˢ Metric.ball (0 : E) r) B.hom.source ∧
         MapsTo B.inv V e.source ∧
-        let F : M × E → M × M := fun z => (z.1, expMapIntrinsic g hEnorm z.1
+        let F : M × E → M × M := fun z => (z.1, Intrinsic.Geodesic.expMapIntrinsic g hEnorm z.1
           (e.symmL ℝ z.1 z.2))
         let R : M × M → M × E := fun z => (z.1, (e (B.inv z)).2)
         ContMDiffOn (I.prod 𝓘(ℝ, E)) (I.prod I) ∞ F (S ×ˢ Metric.ball (0 : E) r) ∧
@@ -101,14 +101,14 @@ theorem exists_ball_trivialization_domain
         LeftInvOn R F (S ×ˢ Metric.ball (0 : E) r) ∧ RightInvOn R F V := by
   obtain ⟨S, hS, hcS, r, hr, hT, hTB⟩ := B.exists_ball_trivialization_source e hc hW hcW
   let T := S ×ˢ Metric.ball (0 : E) r
-  let F : M × E → M × M := fun z => (z.1, expMapIntrinsic g hEnorm z.1
+  let F : M × E → M × M := fun z => (z.1, Intrinsic.Geodesic.expMapIntrinsic g hEnorm z.1
     (e.symmL ℝ z.1 z.2))
   let R : M × M → M × E := fun z => (z.1, (e (B.inv z)).2)
   let V := F '' T
   have hTe : T ⊆ e.target := fun z hz => (hT hz).2
   have hTopen : IsOpen T := hS.prod Metric.isOpen_ball
   have hVopen : IsOpen V := B.isOpen_image_expMapIntrinsic_trivialization e hTopen hTe hTB
-  have hEF : ∀ z ∈ T, diagExp (I := I) g hEnorm (e.toOpenPartialHomeomorph.symm z) = F z := by
+  have hEF : ∀ z ∈ T, Variation.Smoothness.diagExp (I := I) g hEnorm (e.toOpenPartialHomeomorph.symm z) = F z := by
     intro z hz
     have hzbase : z.1 ∈ e.baseSet := e.mem_target.mp (hTe hz)
     have he : e.toOpenPartialHomeomorph.symm z =
@@ -156,7 +156,7 @@ theorem exists_ball_trivialization_domain
     fun z hz => mem_image_of_mem F hz, hVR, hleft, hright⟩
 
 theorem exists_starConvex_fixed_source_domain
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) :
     ∃ V : Set (M × M), IsOpen V ∧ (c, c) ∈ V ∧ V ⊆ B.dom ∧
       ∀ z ∈ V, ∃ U : Set E, IsOpen U ∧ StarConvex ℝ 0 U ∧
@@ -199,4 +199,4 @@ theorem exists_starConvex_fixed_source_domain
   rw [htotal, e.apply_eq_prod_continuousLinearEquivAt ℝ z.1 hp]
   exact L.apply_symm_apply _
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.DiagonalInverseBranch
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch

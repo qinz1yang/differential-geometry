@@ -37,16 +37,16 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -150,8 +150,8 @@ end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM uY
 
@@ -186,7 +186,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
         ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
           dist (Q p a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p)) →
       (∀ p ∈ P, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ P, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
@@ -203,8 +203,8 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
           scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g
         have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
         ∀ (Y : Type uY) [MetricSpace Y] (y₀ : Y)
-          (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b),
-        (∀ z ∈ ball p b⁻¹, SectionalBoundedBelowAt gR z (-b ^ 2)) →
+          (α : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b),
+        (∀ z ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt gR z (-b ^ 2)) →
         (∀ z ∈ ball p (200 * Δ), (Q p z).fst = ρ p * (α.toFun z).fst) →
         ∀ f : M → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f (ball p (100 * Δ)) →
         LipschitzWith (Real.toNNReal (1 + σ)) f →
@@ -218,7 +218,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
         ∃ hq : 99 / 100 ≤ ρ x / ρ p ∧ ρ x / ρ p ≤ 101 / 100,
           (letI := (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).rescale (ρ x / ρ p)⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
-            ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+            ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
               ∀ y, Φ.toFun y = @planeComparisonMap M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p)))
                 (fun z => (ρ p)⁻¹ • Q p z) p x Δ (ρ x / ρ p) y) ∧
           let J := Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
@@ -264,12 +264,12 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
   have hr : 0 < ρ p := hρpos p
   have hchart := DifferentialGeometry.Geometry.Metric.radial_scaled_chart_clauses (A := A) hr (hQp p hp) (hdist p hp) (hheight p hp)
     (hcover p hp) (hborder p hp) (hbordercover p hp)
-  have hsecR := radialScaled_sectional_bound g (r := 10000 * Δ) hr
+  have hsecR := Curvature.CurvatureRadius.radialScaled_sectional_bound g (r := 10000 * Δ) hr
     (fun z hz => hsec p hp z (by rwa [mul_assoc] at hz))
   have hvalR := radialScaled_value_clause (A := A) hr (hcent p hp).1
   have hCOR := radialScaled_collar_subset hr hCO
   have hFLR := MetricSpace.radialScaled_div_lipschitzWith hFL hr
-  have hρR := lipschitzWith_normalized_scale hρ hr
+  have hρR := DifferentialGeometry.Geometry.Metric.Scaling.lipschitzWith_normalized_scale hρ hr
   have hgradR (y : M) (hy : y ∈ closedBall p (20 * (Δ * ρ p)) ∩ {x | Δ * ρ p / 25 ≤
       infDist x A ∧ infDist x A ≤ 21 / 2 * (Δ * ρ p)}) :=
     radialScaled_low_collar_gradient g hEnorm hr

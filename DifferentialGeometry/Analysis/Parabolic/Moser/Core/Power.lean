@@ -19,7 +19,7 @@ open Set MeasureTheory
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Calculus
+namespace Parabolic.Moser.Core
 
 theorem weighted_energy_inequality {W dW mass dissipation source : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) (hdW : ContinuousOn dW (Icc a b))
@@ -94,7 +94,7 @@ theorem weighted_energy_inequality {W dW mass dissipation source : ℝ → ℝ} 
   rw [hrhs]
   linarith
 
-end Calculus
+end Parabolic.Moser.Core
 end Analysis
 end DifferentialGeometry
 
@@ -111,12 +111,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.Energy
+namespace DifferentialGeometry.Analysis.Parabolic.Moser.Core
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -139,7 +139,7 @@ theorem localized_energy_differential_of_supersolution
       (fun p : ℝ × M => error p.1 p.2))
     (t : ℝ)
     (hpde : ∀ x : M,
-      ΔG (I := I) g (smoothScalarSlice (I := I) g u hu t).toContMDiffMap x +
+      ΔG (I := I) g (Energy.smoothScalarSlice (I := I) g u hu t).toContMDiffMap x +
           dissipation t x ≤
         deriv (fun s => u s x) t)
     (hcross : ∀ x : M,
@@ -147,18 +147,18 @@ theorem localized_energy_differential_of_supersolution
           g.inner x
             (gradientFun (I := I) g cutoff.toFun x)
             (gradientFun (I := I) g
-              (smoothScalarSlice (I := I) g u hu t).toFun x) ≤
+              (Energy.smoothScalarSlice (I := I) g u hu t).toFun x) ≤
         (1 / 2 : ℝ) * cutoff.toFun x ^ 2 * dissipation t x + error t x) :
     (1 / 2 : ℝ) *
         ∫ x, cutoff.toFun x ^ 2 * dissipation t x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
       deriv
-          (fun s => localizedIntegral (I := I) (M := M) cutoff
-            (smoothScalarSlice (I := I) g u hu s)) t +
+          (fun s => Energy.localizedIntegral (I := I) (M := M) cutoff
+            (Energy.smoothScalarSlice (I := I) g u hu s)) t +
         ∫ x, error t x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let ut := smoothScalarSlice (I := I) g u hu t
+  let ut := Energy.smoothScalarSlice (I := I) g u hu t
   let test : SmoothScalar g :=
     ⟨fun x => cutoff.toFun x ^ 2, cutoff.smooth.pow 2⟩
   let : IsFiniteMeasure μ := by
@@ -278,7 +278,7 @@ theorem localized_energy_differential_of_supersolution
               exact integral_congr_ae (ae_of_all μ fun x => by
                 simpa only [mul_assoc] using (htest_pointwise x).symm)
         _ = -∫ x, cutoff.toFun x ^ 2 * ΔG (I := I) g ut.toContMDiffMap x ∂μ := by
-              simpa only [μ, test, ut, smoothScalarSlice_toFun,
+              simpa only [μ, test, ut, Energy.smoothScalarSlice_toFun,
                 hgradient] using hgreen
     linarith
   have hcross_integral :
@@ -294,13 +294,13 @@ theorem localized_energy_differential_of_supersolution
     exact integral_mono (hcross_int.const_mul 2)
       ((hdissipation_int.const_mul (1 / 2)).add herror_int)
       (fun x => by simpa only [mul_assoc] using hcross x)
-  have hmass := hasDerivAt_localizedIntegral
+  have hmass := Energy.hasDerivAt_localizedIntegral
     (I := I) (M := M) cutoff u hu t
   rw [hmass.deriv]
   rw [hlap_identity] at htime_le
   linarith
 
-end DifferentialGeometry.Analysis.Parabolic.Energy
+end DifferentialGeometry.Analysis.Parabolic.Moser.Core
 
 end
 
@@ -314,12 +314,12 @@ open scoped Manifold Topology ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -760,7 +760,7 @@ theorem localized_energy_positive_rpow_of_supersolution
       g.inner x
         (gradientFun (I := I) g cutoff.toFun x)
         (gradientFun (I := I) g cutoff.toFun x)
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
       connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ => by
@@ -769,10 +769,10 @@ theorem localized_energy_positive_rpow_of_supersolution
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
-    have hspace := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
+    have hspace := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
     exact (hspace.comp contMDiffOn_snd Set.mapsTo_snd_prod).congr (fun _ _ => rfl)
   have hgrad_joint : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M =>
@@ -799,7 +799,7 @@ theorem localized_energy_positive_rpow_of_supersolution
       (fun p : ℝ × M => error p.1 p.2) := by
     exact ((contMDiff_const.mul (contMDiff_rpow_of_pos hu hpos q)).mul
       (hcutoff_grad.comp contMDiff_snd))
-  have hmain := localized_energy_differential_of_supersolution
+  have hmain := Moser.Core.localized_energy_differential_of_supersolution
     (I := I) (M := M) g cutoff (fun s x => u s x ^ q) dissipation error
       (contMDiff_rpow_of_pos hu hpos q) hdissipation herror t
     (fun x => by
@@ -1014,7 +1014,7 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
   change weight a * mass a - weight b * mass b +
       (∫ t in a..b, weight t * (c * dirichlet t)) ≤
     ∫ t in a..b, (-dweight t) * mass t + weight t * (e * error t)
-  refine DifferentialGeometry.Analysis.Calculus.weighted_energy_inequality
+  refine DifferentialGeometry.Analysis.Parabolic.Moser.Core.weighted_energy_inequality
     hab hdweight hweight hweight_nonneg (hmass_smooth.of_le (by simp))
     (continuousOn_const.mul hdirichlet_cont)
     (continuousOn_const.mul herror_cont) ?_

@@ -7,22 +7,21 @@ import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordin
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
+
 
 open Filter _root_.Topology
 
 section HCGNormalCoord
 
-open Bundle
-open scoped _root_.Manifold ContDiff Bundle
-open DifferentialGeometry.Geometry.Riemannian
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Bundle
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
 
 universe u uE uH
 
@@ -34,7 +33,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_normal_coord_metric_limit_subsequence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (input : NormalCoordMetricBounds (I := I) X)
     (c : ∀ k : ℕ, (X.obj k).M)
     {U : Set E} (hU : IsOpen U)
@@ -47,11 +46,11 @@ theorem exists_normal_coord_metric_limit_subsequence
       U ⊆ Metric.ball (0 : E) (expMapC2Radius (I := I) (X.obj k).metric (c k))) :
     ∃ (φ : ℕ → ℕ) (gInf : E → (E →L[ℝ] E →L[ℝ] ℝ)),
       StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) gInf U ∧
-        MapCInfConvergenceOnCompacts U
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
           (fun k => normalCoordMetric (I := I) (X.obj (φ k)) (c (φ k))) gInf ∧
         ∀ z ∈ U, ∀ v : E,
           (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ gInf z v v ∧ gInf z v v ≤ 2 * ‖v‖ ^ 2 :=
-  exists_smooth_bilinear_form_limit_subsequence_on hU
+  Analysis.Calculus.Compactness.exists_smooth_bilinear_form_limit_subsequence_on hU
     (fun k => normalCoordMetric (I := I) (X.obj k) (c k))
     (normal_coord_metric_cont_diff_on_of_subset_exp_ball (I := I) c hsub)
     (fun r _K _hKcpt hKU =>
@@ -62,7 +61,7 @@ theorem exists_normal_coord_metric_limit_subsequence
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_finite_normal_coord_metric_limit_subsequence
     {ι : Type*} [Fintype ι]
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (input : NormalCoordMetricBounds (I := I) X)
     (c : ι → ∀ k : Nat, (X.obj k).M)
     {U : Set E} (hU : IsOpen U)
@@ -79,7 +78,7 @@ theorem exists_finite_normal_coord_metric_limit_subsequence
         (gInf : E → (ι → (E →L[Real] E →L[Real] Real))),
       StrictMono phi ∧
       ContDiffOn Real (∞ : WithTop ℕ∞) gInf U ∧
-      MapCInfConvergenceOnCompacts U
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
         (fun k z i ↦ normalCoordMetric (I := I) (X.obj (phi k))
           (c i (phi k)) z) gInf ∧
       ∀ z ∈ U, ∀ i v,
@@ -96,18 +95,18 @@ theorem exists_finite_normal_coord_metric_limit_subsequence
   have hsmooth : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (gLocal k) U :=
     fun k ↦ contDiffOn_pi.mpr (hsmooth_comp k)
   have hbdd_comp : ∀ i,
-      iteratedFDerivBoundsOnCompactsWithin U (fun k z ↦ gLocal k z i) := by
+      Analysis.Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U (fun k z ↦ gLocal k z i) := by
     intro i r K hK hKU
     exact ⟨input.metricC r, fun k z hz ↦
       input.metric_deriv k r (c i k) z (hdom k i (hKU hz))⟩
-  have hbdd : iteratedFDerivBoundsOnCompactsWithin U gLocal :=
-    iteratedFDerivBoundsOnCompactsWithin.pi hU hsmooth_comp hbdd_comp
+  have hbdd : Analysis.Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U gLocal :=
+    Analysis.Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin.pi hU hsmooth_comp hbdd_comp
   obtain ⟨phi, gInf, hphi, hginf, hconv⟩ :=
-    exists_cInf_subseq_on hU gLocal hsmooth hbdd
+    Analysis.Calculus.Compactness.exists_cInf_subseq_on hU gLocal hsmooth hbdd
   refine ⟨phi, gInf, hphi, hginf, hconv, ?_⟩
   intro z hz i v
   have htendAll : Tendsto (fun k ↦ gLocal (phi k) z) atTop (nhds (gInf z)) :=
-    tendsto_of_cInf hconv hz
+    Analysis.Calculus.MapConvergence.tendsto_of_cInf hconv hz
   have htend : Tendsto (fun k ↦ gLocal (phi k) z i) atTop
       (nhds (gInf z i)) := (tendsto_pi_nhds.mp htendAll) i
   have heval : Continuous
@@ -125,5 +124,5 @@ theorem exists_finite_normal_coord_metric_limit_subsequence
 
 end HCGNormalCoord
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric

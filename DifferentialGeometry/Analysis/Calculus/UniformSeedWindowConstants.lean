@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Calculus.SeedWindowScale
 public section
 
 
-open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 

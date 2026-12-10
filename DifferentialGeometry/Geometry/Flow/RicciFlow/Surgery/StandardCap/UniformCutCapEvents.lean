@@ -51,7 +51,7 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 universe u v w z
 local instance uniformCutCapStaticChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace StaticWitness.E3 (InsertionQuotient hB) :=
@@ -93,7 +93,7 @@ theorem exists_uniform_finite_full_metric :
         ∃ w : ∀ b : B, CanonicalStaticInsertionWitness (d b) A hA D m ε,
           (∀ b : B, |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
             metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
-          (∀ b : B, StaticInsertionAdditionalProperties C (w b)) ∧
+          (∀ b : B, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b)) ∧
         ∃ gRet : SmoothRiemannianMetric (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
           gRet = finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
             x₀ (fun _ => m + 6) d₀ (fun _ => rfl) hrec d hmap hside w ∧
@@ -230,7 +230,7 @@ theorem exists_uniform_disjoint_static_caps :
         ∃ w : ∀ b : B, CanonicalStaticInsertionWitness (d b) A hA D m ε,
           (∀ b : B, |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
             metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
-          (∀ b : B, StaticInsertionAdditionalProperties C (w b)) ∧
+          (∀ b : B, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b)) ∧
         ∃ gRet : SmoothRiemannianMetric (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
           (gRet = finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
             x₀ (fun _ => m + 6) d₀ (fun _ => rfl) hrec d hmap hside w ∧
@@ -304,8 +304,8 @@ theorem exists_uniform_terminal_cut_cap_events :
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [Nonempty M],
       ∀ (a s : ℝ) (has : a < s)
-        (incoming : SolutionFamily (I := I) (M := M)),
-        IsSolutionOn incoming (RealTimeInterval.closedOpen a s has) → ∀ (o : SmoothOrientation I M)
+        (incoming : SolutionBasic.SolutionFamily (I := I) (M := M)),
+        IsSolutionOn incoming (Analysis.TimeInterval.RealTimeInterval.closedOpen a s has) → ∀ (o : SmoothOrientation I M)
         (g : SmoothRiemannianMetric I (terminalRegularRegion incoming.metric a s)),
         IsTerminalLimitMetric incoming.metric a s g →
       ∀ {ι : Type z} [Finite ι] (precision : ι → ℝ) (hδ : ∀ i, 0 < precision i),
@@ -331,7 +331,7 @@ theorem exists_uniform_terminal_cut_cap_events :
         ∃ w : ∀ b : B, CanonicalStaticInsertionWitness (d b) A hA D m ε,
           (∀ b : B, |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
             metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
-          (∀ b : B, StaticInsertionAdditionalProperties C (w b)) ∧
+          (∀ b : B, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b)) ∧
         ∃ gRet : SmoothRiemannianMetric (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
           (gRet = finiteFullPreparedMetric I hδ f hf hdisj hs (terminalRegularRegion incoming.metric a s) g R hRet c hc
             x₀ (fun _ => m + 6) d₀ (fun _ => rfl) hrec d hmap hside w ∧
@@ -391,4 +391,4 @@ theorem exists_uniform_terminal_cut_cap_events :
   exact metricCutCapEventOn_of_retained_identity I a s has incoming g Fact.out transitionEnd_pos
     hδ f hf hdisj hs (fun i => (d₀ i).precision_lt_one) R hRet o
     hIncoming hTerminal hG gRet (fun p v z => (hMetric.1 p v z).symm)
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

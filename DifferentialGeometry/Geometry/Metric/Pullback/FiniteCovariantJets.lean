@@ -12,9 +12,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv DifferentialGeometry.Manifold
-open DifferentialGeometry.CheegerGromovCompactness
+open Bundle Filter Set DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla DifferentialGeometry.Manifold
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
@@ -130,7 +130,7 @@ private theorem pullbackError_model_eq
         TangentSpace I w →L[ℝ] TangentSpace I w →L[ℝ] ℝ)).uncurryLeft
   change tensor0SModelInChart (I := I) (M := M) 2 p A y = _
   ext slots
-  refine (tensor0SModelInChart_apply (I := I) (M := M) 2 p A y slots).trans ?_
+  refine (FixedChart.tensor0SModelInChart_apply (I := I) (M := M) 2 p A y slots).trans ?_
   change localPullInner g f z
       ((trivializationAt E (TangentSpace I) p).symmL ℝ z (slots 0))
       ((trivializationAt E (TangentSpace I) p).symmL ℝ z (slots 1)) -
@@ -282,7 +282,7 @@ theorem metricDerivNorm_eq_raw_pullbackError_of_map_jets
           (extChartAt I p p))
     (hmetric : ∀ᶠ z in 𝓝 p, q.inner z = localPullInner g h z)
     (k : ℕ) (hk : k ≤ n) :
-    metricDerivNorm k q G G p = tensor0SFiberNorm G p (2 + k)
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm k q G G p = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm G p (2 + k)
       (iteratedMetricCovariantDerivative G 2
         (fun z : M =>
           ((continuousMultilinearCurryFin1 ℝ (TangentSpace I z) ℝ).symm.toContinuousLinearMap.comp
@@ -312,9 +312,9 @@ theorem metricDerivNorm_eq_raw_pullbackError_of_map_jets
     iteratedMetricCovariantDerivative_eq_of_coordinate_jets G n 2 A B p
       (mem_interior_iff_mem_nhds.mp hp) (hB.congr_of_eventuallyEq hgerm) hB
       (fun j _ => (hgerm.iteratedFDeriv ℝ j).self_of_nhds) k hk
-  refine Eq.trans ?_ (congrArg (tensor0SFiberNorm G p (2 + k))
+  refine Eq.trans ?_ (congrArg (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm G p (2 + k))
     (hAB.trans (iteratedMetricCovariantDerivative_pullbackError_eq_of_map_jets
       (f := f) (h := h) (p := p) (n := n) g G hp hfp heq hf hh hjets k hk).symm))
-  apply metricDerivNorm_eq_iterated_inner_difference
+  apply Iterated.metricDerivNorm_eq_iterated_inner_difference
 
 end DifferentialGeometry.Geometry

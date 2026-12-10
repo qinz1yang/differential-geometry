@@ -11,8 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -20,7 +20,7 @@ universe u
 
 section Restrict
 
-variable (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
+variable (H : EventData.ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
 
 theorem tracedFamily_to_restrict
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} (hat : a ≤ t)
@@ -54,7 +54,7 @@ end Restrict
 
 section Heq
 
-private theorem sectional_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
+private theorem sectional_heq {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
     (hPQ : P = Q) (hgh : HEq g h) {p : P.Carrier} {q : Q.Carrier} (hpq : HEq p q) {c : ℝ} :
     SectionalBoundedBelowAt g p c ↔ SectionalBoundedBelowAt h q c := by
   subst Q
@@ -66,7 +66,7 @@ end Heq
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem tracedFamily_slice_of_tower (s : RegularSlice F.observation)
     {x0 : (s.history.stageAt (sliceTop s)).Carrier} {ρ τ K c : ℝ}
@@ -117,7 +117,7 @@ theorem sectional_slice_to_tower (s : RegularSlice F.observation)
   set H := sliceTowerHistory s
   set cut := sliceTowerTime s
   obtain ⟨q', rfl⟩ := restrictPoint_surjective H cut t q
-  have hq' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
+  have hq' := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq H cut t x0).symm (restrictPoint_heq H cut t q').symm r).mpr hq
   exact (sectional_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq H cut t q').symm).mp (hsec q' hq')
@@ -127,7 +127,7 @@ theorem volume_slice_to_tower (s : RegularSlice F.observation)
     (hvol : ∀ z ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage t) t) x0 r,
       ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
         ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-          ballVolume (s.history.stageMetric (s.history.activeStage t) t) z ρ) :
+          DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage t) t) z ρ) :
     ∀ z ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric
         ((sliceTowerHistory s).activeStage
           (restrictTime (sliceTowerHistory s) (sliceTowerTime s) t))
@@ -135,7 +135,7 @@ theorem volume_slice_to_tower (s : RegularSlice F.observation)
         (restrictPoint (sliceTowerHistory s) (sliceTowerTime s) t x0) r,
       ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
         ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-          ballVolume ((sliceTowerHistory s).stageMetric
+          DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
             ((sliceTowerHistory s).activeStage
               (restrictTime (sliceTowerHistory s) (sliceTowerTime s) t))
             (restrictTime (sliceTowerHistory s) (sliceTowerTime s) t)) z ρ := by
@@ -143,9 +143,9 @@ theorem volume_slice_to_tower (s : RegularSlice F.observation)
   set H := sliceTowerHistory s
   set cut := sliceTowerTime s
   obtain ⟨z', rfl⟩ := restrictPoint_surjective H cut t z
-  have hz' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
+  have hz' := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq H cut t x0).symm (restrictPoint_heq H cut t z').symm r).mpr hz
-  exact (hvol z' hz' ρ hρ hρr).trans_eq (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq (H.restrict_stageAt cut t)
+  exact (hvol z' hz' ρ hρ hρr).trans_eq (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ballVolume_heq (H.restrict_stageAt cut t)
     (H.restrict_sliceMetric cut t) (restrictPoint_heq H cut t z').symm ρ)
 
 end Slice

@@ -77,6 +77,6 @@ structure GeometricStructure (I : ModelWithCorners ℝ E H) (M : Type*)
   complete : RiemannianMetricComplete metric
   atlas : HasThurstonAtlas metric model
   hyperbolic_finite_volume : model = .hyperbolic →
-    Integral.Measure.riemannianVolumeMeasure I M metric Set.univ < ⊤
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M metric Set.univ < ⊤
 
 end DifferentialGeometry.Geometry

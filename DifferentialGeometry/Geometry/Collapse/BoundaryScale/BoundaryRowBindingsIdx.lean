@@ -9,9 +9,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -26,8 +26,8 @@ theorem eventually_exists_firstVolumeScale_envelope_succ :
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
         ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < euclideanThreeUnitBallVolume / 4 →
           ∀ᶠ n : ℕ in atTop, ∀ p q : (W n).Carrier,
-            firstVolumeScale (g n) p w - Λ / 2 * (riemannianEDistOf (g n) p q).toReal ≤
-              firstVolumeScale (g n) q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
+            Comparison.Volume.firstVolumeScale (g n) p w - Λ / 2 * (riemannianEDistOf (g n) p q).toReal ≤
+              Comparison.Volume.firstVolumeScale (g n) q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
   obtain ⟨δStar, hδStar, hH⟩ := H_envelope.{u}
   refine ⟨δStar, hδStar, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK W _ g B hcoll Λ w hΛ hw hwc
@@ -45,8 +45,8 @@ theorem eventually_exists_smooth_firstVolumeScale_between_and_small_on_collar_su
         ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < euclideanThreeUnitBallVolume / 4 →
           ∃ ρ : ∀ n, (W n).Carrier → ℝ,
             (∀ᶠ n in atTop, ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ (ρ n) ∧ (∀ p, 0 < ρ n p) ∧
-              (∀ p, firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧
-                ρ n p ≤ 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+              (∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧
+                ρ n p ≤ 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
               ∀ x y, ENNReal.ofReal |ρ n x - ρ n y| ≤
                 ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
@@ -64,8 +64,8 @@ theorem eventually_exists_smooth_firstVolumeScale_between_and_small_on_collar_su
         1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 <
           w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2) →
       ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ ρ ∧ (∀ p, 0 < ρ p) ∧
-        (∀ p, firstVolumeScale (g n) p w / 2 ≤ ρ p ∧
-          ρ p ≤ 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+        (∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 ≤ ρ p ∧
+          ρ p ≤ 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
         ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf (g n) x y := by
     intro n
     by_cases htail : 3 ≤ (n : ℝ) ∧ 2 * (1 + 2 / Λ) < n ∧
@@ -97,11 +97,11 @@ theorem standing_inequality_and_derivative_bounds_succ :
       (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
       (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∀ n : ℕ, 3 ≤ n → ∀ p : (W n).Carrier,
-        ENNReal.ofReal (2 * n * firstVolumeScale (g n) p (n : ℝ)⁻¹) < curvatureRadius (g n) p ∧
+        ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale (g n) p (n : ℝ)⁻¹) < CurvatureRadius.curvatureRadius (g n) p ∧
         ∀ {C w : ℝ}, C < n → (n : ℝ)⁻¹ ≤ w → w < euclideanThreeUnitBallVolume →
-          ∀ k ≤ K, ∀ q ∈ riemannianBallOf (g n) p (C * firstVolumeScale (g n) p w),
+          ∀ k ≤ K, ∀ q ∈ riemannianBallOf (g n) p (C * Comparison.Volume.firstVolumeScale (g n) p w),
             curvatureDerivativeNorm (g n) k q ≤
-              boundaryDerivativeConstant A K C w * (firstVolumeScale (g n) p w ^ (k + 2))⁻¹ := by
+              boundaryDerivativeConstant A K C w * (Comparison.Volume.firstVolumeScale (g n) p w ^ (k + 2))⁻¹ := by
   obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A W g B hcoll hder n hn p
@@ -121,16 +121,16 @@ theorem eventually_exists_smooth_firstVolumeScale_between_and_normalizedCenterMe
           ∃ ρ : ∀ n, (W n).Carrier → ℝ,
             (∀ᶠ n : ℕ in atTop, ∃ hρ : ∀ p, 0 < ρ n p,
               ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ (ρ n) ∧
-              (∀ p, firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧
-                ρ n p ≤ 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
+              (∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧
+                ρ n p ≤ 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
               (∀ x y, ENNReal.ofReal |ρ n x - ρ n y| ≤
                 ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
               ∀ p : (W n).Carrier,
                 w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-                    (ballVolume (g n) p (ρ n p)).toReal / ρ n p ^ 3 ∧
+                    (DifferentialGeometry.Geometry.Measure.ballVolume (g n) p (ρ n p)).toReal / ρ n p ^ 3 ∧
                 (∀ y ∈ riemannianBallOf (normalizedCenterMetric (g n) (ρ n p) (hρ p)) p
                     ((n : ℝ) / 4),
-                  SectionalBoundedBelowAt (normalizedCenterMetric (g n) (ρ n p) (hρ p)) y
+                  Comparison.SectionalBoundedBelowAt (normalizedCenterMetric (g n) (ρ n p) (hρ p)) y
                     (-(((n : ℝ) / 4) ^ 2)⁻¹)) ∧
                 (∀ R : ℝ, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
                   ∀ y ∈ riemannianBallOf (normalizedCenterMetric (g n) (ρ n p) (hρ p)) p R,
@@ -160,7 +160,7 @@ theorem eventually_exists_smooth_firstVolumeScale_between_and_normalizedCenterMe
       (le_mul_of_one_le_right (by norm_num : (0 : ℝ) ≤ 2) (one_le_pow₀ (n := 3) h1))
   have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
     (div_lt_self hw hS).trans (hwc.trans_le
-      (div_le_self euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
+      (div_le_self CurvatureRadius.euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
   filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail_succ hδ₀ hΛ hw]
     with n hn htail
   obtain ⟨hsm, hpos, hbd, hlip⟩ := hn
@@ -181,8 +181,8 @@ theorem eventually_exists_smooth_firstVolumeScale_strict_between_and_le_on_colla
               ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ (ρ n) ∧
               (∀ x y, ENNReal.ofReal |ρ n x - ρ n y| ≤
                 ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
-              ∀ p, firstVolumeScale (g n) p w / 2 < ρ n p ∧
-                ρ n p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+              ∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 < ρ n p ∧
+                ρ n p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (q : CuspHalfSpace),
               q.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun q) ≤ ε := by
   obtain ⟨δStar, hδStar, hH⟩ := eventually_exists_smooth_firstVolumeScale_strict_between_and_small_on_collar_succ.{u}

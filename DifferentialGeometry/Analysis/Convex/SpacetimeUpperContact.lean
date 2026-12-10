@@ -22,7 +22,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped BigOperators Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Convex
 
 theorem exists_measurable_directional_second_derivative_of_concave_sub_quadratic
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -896,4 +896,4 @@ theorem integral_sum_spatial_second_derivative_le_of_upper_contacts
   obtain ⟨ψ, hψ, hle, heq, hbound⟩ := hcontact p hp
   exact ⟨ψ, hψ, hle, heq, by linarith⟩
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Convex

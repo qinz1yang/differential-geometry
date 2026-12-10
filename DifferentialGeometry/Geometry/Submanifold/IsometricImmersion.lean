@@ -16,8 +16,8 @@ noncomputable section
 open Bundle Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.Geometry
 
@@ -179,11 +179,11 @@ theorem exists_isGeodesicAt_on_ioo_at_velocity
         IsGeodesicAt (I := IN) gN eta t) := by
   let _ : CompleteSpace EN := FiniteDimensional.completeSpace ℝ EN
   obtain ⟨eta, f, hf0, hetaProject, heta0, hfIntegral, _hgeodesic0⟩ :=
-    exists_geodesic_with_initial_velocity_at (I := IN) gN y w
+    Geodesic.Local.exists_geodesic_with_initial_velocity_at (I := IN) gN y w
   subst hetaProject
-  have hetaProject (t : ℝ) : projectCurve (I := IN) f t = (f t).proj := rfl
+  have hetaProject (t : ℝ) : Geodesic.Local.projectCurve (I := IN) f t = (f t).proj := rfl
   have hf0Project : (f 0).proj = y := by rw [hf0]
-  have hetaContinuous : ContinuousAt (projectCurve (I := IN) f) 0 := by
+  have hetaContinuous : ContinuousAt (Geodesic.Local.projectCurve (I := IN) f) 0 := by
     have hproject : Continuous (fun p : TangentBundle IN N ↦ p.proj) :=
       FiberBundle.continuous_proj EN (TangentSpace IN)
     exact hproject.continuousAt.comp hfIntegral.continuousAt
@@ -215,8 +215,8 @@ theorem exists_isGeodesicAt_on_ioo_at_velocity
     have htBoth := hdeltaSubset htBall
     exact ⟨hfOn.isMIntegralCurveAt
         (Metric.isOpen_ball.mem_nhds htBoth.1), htBoth.2⟩
-  refine ⟨projectCurve (I := IN) f, delta, hdelta, heta0, ?_, ?_, ?_⟩
-  · rw [show (projectCurve (I := IN) f) = (fun t ↦ (f t).proj) from rfl,
+  refine ⟨Geodesic.Local.projectCurve (I := IN) f, delta, hdelta, heta0, ?_, ?_, ?_⟩
+  · rw [show (Geodesic.Local.projectCurve (I := IN) f) = (fun t ↦ (f t).proj) from rfl,
       hmfderiv, hf0Velocity]
   · intro t ht
     have hfDifferentiable : MDifferentiableAt 𝓘(ℝ, ℝ) IN.tangent f t :=
@@ -253,7 +253,7 @@ private theorem exists_unit_speed_geodesic_data_at
     exact (hgeodesicAt t ht).hasGeodesicEquationAt gN
   have hsmooth : ContMDiffOn 𝓘(ℝ, ℝ) IN ∞ eta
       (Set.Ioo (-delta) delta) := by
-    apply isGeodesicOn_contMDiffOn_infty
+    apply Geodesic.Chart.isGeodesicOn_contMDiffOn_infty
       (I := IN) gN isOpen_Ioo hgeodesic
     intro t ht
     exact (hmdiff t ht).continuousAt.continuousWithinAt

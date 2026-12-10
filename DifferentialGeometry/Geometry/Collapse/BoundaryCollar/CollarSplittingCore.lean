@@ -15,8 +15,8 @@ noncomputable section
 section MoveCollarSplittingKleinerLott
 
 open Set Function Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+   DifferentialGeometry.Geometry.Connection
 open scoped Manifold ENNReal ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -111,7 +111,7 @@ theorem CuspEmbedding.exists_kleinerLott_of_contract [ConnectedSpace W.Carrier]
     calc 2 * (β ^ 2 / 20) * (β⁻¹ + β) = β / 10 * (β * β⁻¹) + β ^ 3 / 10 := by ring
       _ = β / 10 + β ^ 3 / 10 := by rw [hinvβ', mul_one]
       _ < β / 4 := by linarith only [h3, hβ]
-  obtain ⟨f, hf⟩ := @PointedBallApprox.exists_kleinerLott_with_first_coordinate W.Carrier
+  obtain ⟨f, hf⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox.exists_kleinerLott_with_first_coordinate W.Carrier
     ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
     (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) herr Topology.Torus
     (fun x => (η x - η p₀) / r) (fun x => (invFunOn e.toFun cuspDomain x).1)
@@ -160,9 +160,9 @@ end MoveCollarSplittingKleinerLott
 section MoveCollarSplittingProductCoordinates
 
 open Set Function Bundle Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
-  DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+   DifferentialGeometry.Geometry.Connection
+  DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ENNReal ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -268,7 +268,7 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract [ConnectedSpace W.C
       _ = β / 10 + β ^ 3 / 10 := by rw [hinvβ', mul_one]
       _ < β / 4 := by linarith only [h3, hβ]
   refine ⟨(invFunOn e.toFun cuspDomain p₀).1, by rw [hinv₀], ?_⟩
-  exact @PointedBallApprox.exists_kleinerLott_with_product_coordinates W.Carrier
+  exact @DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox.exists_kleinerLott_with_product_coordinates W.Carrier
     ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
     (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (div_nonneg (sq_nonneg β) (by norm_num))
     (by linarith only [hb1]) herr Topology.Torus
@@ -332,7 +332,7 @@ theorem cusp_splitting [ConnectedSpace W.Carrier]
       (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) / r) ∧
       ∀ x, r⁻¹ * (riemannianEDistOf g x ((P.cusp.collar i).toFun q₀)).toReal ≤ β⁻¹ + β →
         (f.toFun x).snd = (invFunOn (P.cusp.collar i).toFun cuspDomain x).1) ∧
-        @HasEuclideanSplitting.{u, 0} W.Carrier
+        @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{u, 0} W.Carrier
             ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) ((P.cusp.collar i).toFun q₀) 1 β ∧
         (∀ x x' : W.Carrier,
           r⁻¹ * (riemannianEDistOf g x ((P.cusp.collar i).toFun q₀)).toReal ≤ β⁻¹ + β + L →

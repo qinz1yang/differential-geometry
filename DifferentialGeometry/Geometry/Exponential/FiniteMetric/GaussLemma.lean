@@ -121,7 +121,7 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
   have hZ : ContDiffAt ℝ 2 Z ((0 : ℝ), t₀) :=
     (contMDiffAt_iff_contDiffAt.mp hZr).of_le (WithTop.coe_le_coe.mpr hr)
   have hflow : ∀ᶠ p in 𝓝 ((0 : ℝ), t₀), HasDerivAt (fun t => Z (p.1, t))
-      (DifferentialGeometry.MetricKoszul.metricSpray (g.chartInner q₀.proj) (Z p)) p.2 := by
+      (DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.metricSpray (g.chartInner q₀.proj) (Z p)) p.2 := by
     filter_upwards [hsrc] with p hp
     exact g.hasDerivAt_geodesicFlow_chart hr1 hp.1 q₀ hp.2
   have hZ01 : (Z ((0 : ℝ), t₀)).1 = extChartAt I q₀.proj q₀.proj :=

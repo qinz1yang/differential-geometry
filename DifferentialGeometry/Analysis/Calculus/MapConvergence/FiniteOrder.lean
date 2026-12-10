@@ -6,8 +6,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCPConvergenceOn
+
 
 open Filter _root_.Topology
 
@@ -18,12 +18,12 @@ variable {E F G P Q : Type*}
   [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
-theorem MapCPConvergenceOn.const_seq {K : Set E} {p : ℕ} (Φ : E → F) :
+theorem const_seq {K : Set E} {p : ℕ} (Φ : E → F) :
     MapCPConvergenceOn K p (fun _ => Φ) Φ := by
   intro ε hε
   exact ⟨0, fun _ _ _ _ _ _ => by simpa [mapDerivNorm, sub_self] using hε.le⟩
 
-theorem MapCPConvergenceOn.of_eventuallyEq {K : Set E} {p : ℕ}
+theorem of_eventuallyEq {K : Set E} {p : ℕ}
     {Φ : ℕ → E → F} {Φinf : E → F} (h : ∀ x ∈ K, ∀ k, Φ k =ᶠ[𝓝 x] Φinf) :
     MapCPConvergenceOn K p Φ Φinf := by
   intro ε hε
@@ -37,7 +37,7 @@ theorem MapCPConvergenceOn.of_eventuallyEq {K : Set E} {p : ℕ}
   rw [hval]
   simpa [mapDerivNorm, sub_self] using hε.le
 
-theorem MapCPConvergenceOn.prodMk_of_contDiffOn {U K : Set E} {p : ℕ}
+theorem prodMk_of_contDiffOn {U K : Set E} {p : ℕ}
     (hU : IsOpen U) (hKU : K ⊆ U)
     {u : ℕ → E → P} {uinf : E → P} {v : ℕ → E → Q} {vinf : E → Q}
     (hu : MapCPConvergenceOn K p u uinf) (hv : MapCPConvergenceOn K p v vinf)
@@ -64,7 +64,7 @@ theorem MapCPConvergenceOn.prodMk_of_contDiffOn {U K : Set E} {p : ℕ}
   exact max_le (hk1 k (le_trans (le_max_left k1 k2) hk) r hr x hx)
     (hk2 k (le_trans (le_max_right k1 k2) hk) r hr x hx)
 
-theorem MapCPConvergenceOn.add_of_contDiffOn {U K : Set E} {p : ℕ}
+theorem add_of_contDiffOn {U K : Set E} {p : ℕ}
     (hU : IsOpen U) (hKU : K ⊆ U)
     {u : ℕ → E → F} {uinf : E → F} {v : ℕ → E → F} {vinf : E → F}
     (hu : MapCPConvergenceOn K p u uinf) (hv : MapCPConvergenceOn K p v vinf)
@@ -97,7 +97,7 @@ theorem MapCPConvergenceOn.add_of_contDiffOn {U K : Set E} {p : ℕ}
           (hk2 k (le_trans (le_max_right k1 k2) hk) r hr x hx)
     _ = ε := by ring
 
-theorem MapCPConvergenceOn.sum_of_contDiffOn {ι : Type*} (s : Finset ι) {U K : Set E} {p : ℕ}
+theorem sum_of_contDiffOn {ι : Type*} (s : Finset ι) {U K : Set E} {p : ℕ}
     (hU : IsOpen U) (hKU : K ⊆ U) {Φ : ι → ℕ → E → F} {Φinf : ι → E → F}
     (h : ∀ i ∈ s, MapCPConvergenceOn K p (Φ i) (Φinf i))
     (hc : ∀ i ∈ s, ∀ k, ContDiffOn ℝ (p : ℕ∞) (Φ i k) U)
@@ -119,7 +119,7 @@ theorem MapCPConvergenceOn.sum_of_contDiffOn {ι : Type*} (s : Finset ι) {U K :
         (ContDiffOn.sum fun i hi => hic i (hsub i hi))
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-theorem MapCPConvergenceOn.tendstoUniformlyOn_iteratedFDeriv_comp_moving_of_contDiffOn
+theorem tendstoUniformlyOn_iteratedFDeriv_comp_moving_of_contDiffOn
     {K : Set E} {V K' : Set F} {p : ℕ}
     {A : ℕ → F → G} {Ainf : F → G} {B : ℕ → E → F} {Binf : E → F}
     (hV : IsOpen V) (hK' : IsCompact K') (hK'V : K' ⊆ V)
@@ -168,7 +168,7 @@ theorem MapCPConvergenceOn.tendstoUniformlyOn_iteratedFDeriv_comp_moving_of_cont
     _ < ε / 2 + ε / 2 := add_lt_add (hNB k hkB x hx) (hNA k hkA (B k x) hBxK')
     _ = ε := by ring
 
-theorem MapCPConvergenceOn.comp_of_contDiffOn
+theorem comp_of_contDiffOn
     {U K : Set E} {V K' : Set F} {p : ℕ} (hU : IsOpen U) (hV : IsOpen V)
     (hK : IsCompact K) (hKU : K ⊆ U) (hK' : IsCompact K') (hK'V : K' ⊆ V)
     {B : ℕ → E → F} {Binf : E → F} {A : ℕ → F → G} {Ainf : F → G}
@@ -286,7 +286,7 @@ theorem MapCPConvergenceOn.comp_of_contDiffOn
   exact htail.mono fun k hk x hx => by
     simpa [dist_eq_norm, norm_sub_rev] using hk x hx
 
-theorem MapCPConvergenceOn.comp_contDiff_left [ProperSpace F]
+theorem comp_contDiff_left [ProperSpace F]
     {U K : Set E} {p : ℕ} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     {B : ℕ → E → F} {Binf : E → F} (hB : MapCPConvergenceOn K p B Binf)
     (hBc : ∀ k, ContDiffOn ℝ (p : ℕ∞) (B k) U) (hBinfc : ContDiffOn ℝ (p : ℕ∞) Binf U)
@@ -309,7 +309,7 @@ theorem MapCPConvergenceOn.comp_contDiff_left [ProperSpace F]
     (fun _ => hΨ.contDiffOn) hΨ.contDiffOn (Set.mapsTo_univ _ _)
     (fun _ => Set.mapsTo_univ _ _) hBK' hBinfK'
 
-theorem MapCPConvergenceOn.comp_contDiffOn_right
+theorem comp_contDiffOn_right
     {U K : Set E} {V : Set F} {p : ℕ} (hU : IsOpen U) (hV : IsOpen V)
     (hK : IsCompact K) (hKU : K ⊆ U) {T : E → F} (hT : ContDiffOn ℝ (p : ℕ∞) T U)
     (hTmap : Set.MapsTo T U V) {A : ℕ → F → G} {Ainf : F → G}
@@ -322,5 +322,5 @@ theorem MapCPConvergenceOn.comp_contDiffOn_right
     (MapCPConvergenceOn.const_seq T) hA (fun _ => hT) hT hAc hAinfc hTmap (fun _ => hTmap)
     (Eventually.of_forall fun _ => Set.mapsTo_image T K) (Set.mapsTo_image T K)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCPConvergenceOn

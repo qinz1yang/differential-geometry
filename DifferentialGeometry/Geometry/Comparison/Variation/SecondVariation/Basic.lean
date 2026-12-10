@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.Sqrt
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -13,10 +12,10 @@ noncomputable section
 open Set Bundle MeasureTheory intervalIntegral
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+
+
+
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -51,18 +50,18 @@ noncomputable local instance secondVariationTrilinearNormedSpace :
     NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
   ContinuousLinearMap.toNormedSpace
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 def indexFormIntegrand
     (g : SmoothRiemannianMetric I M)
     (γ : ℝ → M) (V W : ∀ t, TangentSpace I (γ t)) (t : ℝ) : ℝ :=
   let nablaV : TangentSpace I (γ t) :=
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
       (I := I) g γ V t
   let nablaW : TangentSpace I (γ t) :=
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
       (I := I) g γ W t
   let gammaPrime : TangentSpace I (γ t) := mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)
   let riem : TangentSpace I (γ t) :=
@@ -84,8 +83,8 @@ lemma indexForm_eq_intervalIntegral
     indexForm (I := I) g γ a b V W =
       ∫ t in a..b, indexFormIntegrand (I := I) g γ V W t := rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma continuousOn_g_inner_along_curve
@@ -133,7 +132,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem second_variation_of_arcLength_eq_indexForm
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (f : ℝ → ℝ → M) (L : ℝ)
     (V : ∀ t : ℝ, TangentSpace I (γ t))
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hγ : IsGeodesicOn (I := I) g γ (Set.Icc 0 L)) (hfc : ∀ t : ℝ, f 0 t = γ t)
     (hVeq : ∀ t : ℝ, V t = mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ))
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -145,13 +144,13 @@ theorem second_variation_of_arcLength_eq_indexForm
       g.inner (γ t) (V t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)) = 0) :
     HasDerivAt
       (fun s : ℝ => deriv
-        (fun s' : ℝ => arcLength (I := I) g (fun t : ℝ => f s' t) 0 L) s)
+        (fun s' : ℝ => Curve.arcLength (I := I) g (fun t : ℝ => f s' t) 0 L) s)
       (indexForm (I := I) g γ 0 L V V) 0 := by
   classical
-  open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
+  open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong in
   have hfγ : (fun v : ℝ => f 0 v) = γ := by funext v; exact hfc v
-  set G : ℝ × ℝ → ℝ := fun p : ℝ × ℝ => speedSq (I := I) g f p.1 p.2 with hG
-  have hGcdiff : ContDiff ℝ (7 : ℕ) G := speedSq_contDiff (I := I) (M := M) g f hf
+  set G : ℝ × ℝ → ℝ := fun p : ℝ × ℝ => Curve.speedSq (I := I) g f p.1 p.2 with hG
+  have hGcdiff : ContDiff ℝ (7 : ℕ) G := Curve.speedSq_contDiff (I := I) (M := M) g f hf
   set velocityT : ℝ → ℝ → E := fun s t : ℝ =>
     mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ) with hvelT
   have hGpartial : ∀ s t : ℝ,
@@ -163,24 +162,24 @@ theorem second_variation_of_arcLength_eq_indexForm
       intro s t
       have hGslice : HasDerivAt (fun u : ℝ => G (u, t))
           (fderiv ℝ G (s, t) (1, 0)) s := by
-        have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v : ℝ => G (u, v)) s t
+        have := Coordinates.hasDerivAt_slice_fst (fun u v : ℝ => G (u, v)) s t
           ((hGcdiff.differentiable (by simp)).differentiableAt)
         exact this
       set fsh : ℝ → ℝ → M := fun a b : ℝ => f (s + a) b with hfsh
-      have hfsh_smooth : IsSmoothVariation (I := I) fsh := by
+      have hfsh_smooth : Coordinates.IsSmoothVariation (I := I) fsh := by
         have hshift : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
             (fun q : ℝ × ℝ => (s + q.1, q.2)) :=
           (contMDiff_const.add contMDiff_fst).prodMk contMDiff_snd
         exact (hf : ContMDiff _ _ _ _).comp hshift
-      have hS1 := speedSq_hasDerivAt (I := I) g fsh t hfsh_smooth
-      have hspeed_shift : ∀ a : ℝ, speedSq (I := I) g fsh a t
-          = speedSq (I := I) g f (s + a) t := fun a => rfl
+      have hS1 := Curve.speedSq_hasDerivAt (I := I) g fsh t hfsh_smooth
+      have hspeed_shift : ∀ a : ℝ, Curve.speedSq (I := I) g fsh a t
+          = Curve.speedSq (I := I) g f (s + a) t := fun a => rfl
       have hS1' : HasDerivAt (fun a : ℝ => G ((s + a), t))
           (2 * g.inner (fsh 0 t)
             (covDerivAlong (I := I) g (fun a : ℝ => fsh a t)
               (fun a : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => fsh a u) t (1 : ℝ)) 0)
             (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => fsh 0 u) t (1 : ℝ))) 0 := by
-        have heq : (fun a : ℝ => speedSq (I := I) g fsh a t)
+        have heq : (fun a : ℝ => Curve.speedSq (I := I) g fsh a t)
             = (fun a : ℝ => G ((s + a), t)) := by
           funext a; rw [hspeed_shift a]
         rw [heq] at hS1; exact hS1
@@ -200,7 +199,7 @@ theorem second_variation_of_arcLength_eq_indexForm
               (fun a : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => fsh a u) t (1 : ℝ)) 0
             = covDerivAlong (I := I) g (fun s' : ℝ => f s' t)
               (fun s' : ℝ => velocityT s' t) s :=
-        covDerivAlong_const_add_shift (I := I) g (fun s' : ℝ => f s' t)
+        Variation.Covariant.covDerivAlong_const_add_shift (I := I) g (fun s' : ℝ => f s' t)
           (fun s' : ℝ => velocityT s' t) s
       have hsh_velocityT_fun : (fun u : ℝ => fsh 0 u) = (fun u : ℝ => f s u) := by
         funext u; rw [hfsh]; simp
@@ -213,7 +212,7 @@ theorem second_variation_of_arcLength_eq_indexForm
       exact (ContinuousLinearMap.apply ℝ ℝ ((1, 0) : ℝ × ℝ)).contDiff.comp hfd
   have hderiv_sqrt : HasDerivAt
       (fun s : ℝ => deriv (fun s' : ℝ =>
-        arcLength (I := I) g (fun t : ℝ => f s' t) 0 L) s)
+        Curve.arcLength (I := I) g (fun t : ℝ => f s' t) 0 L) s)
       (indexForm (I := I) g γ 0 L V V) 0 := by
     as_aux_lemma =>
       set γ' : ∀ t : ℝ, TangentSpace I (γ t) := fun t : ℝ => mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)
@@ -232,7 +231,7 @@ theorem second_variation_of_arcLength_eq_indexForm
           HasDerivAt (fun s : ℝ => fderiv ℝ G (s, t) (1, 0)) (g_ss t) 0 := by
         as_aux_lemma =>
           intro t
-          have := TwoParameterDerivative.hasDerivAt_slice_fst
+          have := Coordinates.hasDerivAt_slice_fst
             (fun u v : ℝ => fderiv ℝ G (u, v) (1, 0)) 0 t
             ((hGpartial_cdiff.differentiable (by norm_num)).differentiableAt)
           simpa only [hg_ssdef] using this
@@ -247,19 +246,19 @@ theorem second_variation_of_arcLength_eq_indexForm
       have hVsec_eq : ∀ t : ℝ, Vsec t = V t := fun t => (hVeq t).symm
       have hVdiff : ∀ t₀ : ℝ, DifferentiableAt ℝ (chartRepAt (I := I) γ Vsec t₀) t₀ := by
         intro t₀
-        have h := variationField_chartRep_differentiableAt (I := I) f hf t₀
+        have h := FirstVariation.variationField_chartRep_differentiableAt (I := I) f hf t₀
         have hfun : (fun v : ℝ => f 0 v) = γ := hfγ
         rw [show (fun v : ℝ => f 0 v) = γ from hfγ] at h
         exact h
       have hγ'diff : ∀ t₀ : ℝ, DifferentiableAt ℝ (chartRepAt (I := I) γ γ' t₀) t₀ := by
         intro t₀
-        have h := velocityField_chartRep_differentiableAt (I := I) f hf t₀
+        have h := FirstVariation.velocityField_chartRep_differentiableAt (I := I) f hf t₀
         rw [show (fun v : ℝ => f 0 v) = γ from hfγ] at h
         exact h
       have hgeo0 : ∀ t ∈ Set.Icc (0 : ℝ) L, covDerivAlong (I := I) g γ γ' t = 0 := by
         intro t ht
         have hgeo : HasGeodesicEquationAt (I := I) g γ t := hγ t ht
-        exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
+        exact ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
           (hγ_smooth.contMDiffAt.of_le (by exact_mod_cast (by norm_num : (2 : ℕ) ≤ 8))) hgeo
       have hVnabperp : ∀ t ∈ Set.Icc (0 : ℝ) L,
           g.inner (γ t) (covDerivAlong (I := I) g γ Vsec t) (γ' t) = 0 := by
@@ -269,7 +268,7 @@ theorem second_variation_of_arcLength_eq_indexForm
           refine (hasDerivWithinAt_const t (Set.Icc 0 L) (0 : ℝ)).congr_of_mem ?_ ht
           intro s hs
           rw [hVsec_eq s]; exact hVperp s hs
-        have hmc := metric_compat_hasDerivAt_inner (I := I)
+        have hmc := FirstVariation.metric_compat_hasDerivAt_inner (I := I)
           (by exact_mod_cast (by norm_num : (1 : ℕ) ≤ 8)) g γ Vsec γ' t hγ_smooth
           (hVdiff t) (hγ'diff t)
         have hmcWithin : HasDerivWithinAt (fun s : ℝ => g.inner (γ s) (Vsec s) (γ' s))
@@ -285,9 +284,9 @@ theorem second_variation_of_arcLength_eq_indexForm
       have hgs_eq : ∀ t : ℝ,
           g_s t = 2 * g.inner (γ t) (covDerivAlong (I := I) g γ Vsec t) (γ' t) := by
         intro t
-        have hS1 := speedSq_hasDerivAt (I := I) g f t hf
+        have hS1 := Curve.speedSq_hasDerivAt (I := I) g f t hf
         have hGslice : HasDerivAt (fun u : ℝ => G (u, t)) (g_s t) 0 := by
-          have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v : ℝ => G (u, v)) 0 t
+          have := Coordinates.hasDerivAt_slice_fst (fun u v : ℝ => G (u, v)) 0 t
             ((hGcdiff.differentiable (by simp)).differentiableAt)
           simpa only [hg_sdef] using this
         have hS1' : HasDerivAt (fun u : ℝ => G (u, t))
@@ -297,7 +296,7 @@ theorem second_variation_of_arcLength_eq_indexForm
               (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))) 0 := hS1
         have huniq := hGslice.unique hS1'
         rw [huniq]
-        have hcomm := commute_ds_dt_intrinsic (I := I) g f hf t
+        have hcomm := FirstVariation.commute_ds_dt_intrinsic (I := I) g f hf t
         have hcov : covDerivAlong (I := I) g (fun s : ℝ => f s t)
               (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0
             = covDerivAlong (I := I) g γ Vsec t := by
@@ -334,16 +333,16 @@ theorem second_variation_of_arcLength_eq_indexForm
             exact (hf : ContMDiff _ _ _ _).comp hincl
           have hc0 : c 0 = γ t := by rw [hc]; exact hfc t
           have hvelTdiff : DifferentiableAt ℝ (chartRepAt (I := I) c velocityTsec 0) 0 := by
-            have := slice_longitudinalField_transverse_chartRep_differentiableAt (I := I) f hf t
+            have := Variation.Covariant.slice_longitudinalField_transverse_chartRep_differentiableAt (I := I) f hf t
             exact this
           have hWdiff : DifferentiableAt ℝ (chartRepAt (I := I) c Wsec 0) 0 :=
-            slice_secondCovDeriv_chartRep_differentiableAt (I := I) g f hf t
-          have hmc := metric_compat_hasDerivAt_inner (I := I)
+            Variation.Covariant.slice_secondCovDeriv_chartRep_differentiableAt (I := I) g f hf t
+          have hmc := FirstVariation.metric_compat_hasDerivAt_inner (I := I)
             (by exact_mod_cast (by norm_num : (1 : ℕ) ≤ 8)) g c Wsec velocityTsec 0
             hc_smooth hWdiff hvelTdiff
           have hcovW : covDerivAlong (I := I) g c Wsec 0 = W2 t := by
             rw [hW2def, hc, hWsec, hvelTsec]
-          have hcomm := commute_ds_dt_intrinsic (I := I) g f hf t
+          have hcomm := FirstVariation.commute_ds_dt_intrinsic (I := I) g f hf t
           have hcomm' : covDerivAlong (I := I) g (fun s' : ℝ => f s' t)
                 (fun s' : ℝ => velocityTsec s') 0
               = covDerivAlong (I := I) g γ Vsec t := by
@@ -405,14 +404,14 @@ theorem second_variation_of_arcLength_eq_indexForm
                   (fun v : ℝ => velocityS s v) t)
                   = (fun s : ℝ => covDerivAlong (I := I) g (fun s' : ℝ => f s' t)
                     (fun s' : ℝ => velocityT s' t) s) :=
-                (commute_ds_dt_intrinsic_shifted (I := I) g f hf t).symm
+                (Variation.Covariant.commute_ds_dt_intrinsic_shifted (I := I) g f hf t).symm
               rw [hsec_eq]
-              exact slice_secondCovDeriv_chartRep_differentiableAt (I := I) g f hf t
+              exact Variation.Covariant.slice_secondCovDeriv_chartRep_differentiableAt (I := I) g f hf t
             have houterR : DifferentiableAt ℝ (chartRepAt (I := I) (fun v : ℝ => f 0 v)
                 (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => f u v)
                   (fun u : ℝ => velocityS u v) 0) t) t :=
-              slice_secondCovDeriv_central_chartRep_differentiableAt (I := I) g f hf t
-            have hcomm := commute_ds_dt_curvature_innerS (I := I) g f hf t houterL houterR
+              Variation.Covariant.slice_secondCovDeriv_central_chartRep_differentiableAt (I := I) g f hf t
+            have hcomm := Variation.Covariant.commute_ds_dt_curvature_innerS (I := I) g f hf t houterL houterR
             have hfirst : covDerivAlong (I := I) g (fun s : ℝ => f s t)
                 (fun s : ℝ => covDerivAlong (I := I) g (fun v : ℝ => f s v)
                   (fun v : ℝ => velocityS s v) t) 0 = W2 t := by
@@ -420,7 +419,7 @@ theorem second_variation_of_arcLength_eq_indexForm
                   (fun v : ℝ => velocityS s v) t)
                   = (fun s : ℝ => covDerivAlong (I := I) g (fun s' : ℝ => f s' t)
                     (fun s' : ℝ => velocityT s' t) s) :=
-                (commute_ds_dt_intrinsic_shifted (I := I) g f hf t).symm
+                (Variation.Covariant.commute_ds_dt_intrinsic_shifted (I := I) g f hf t).symm
               rw [hsec_eq, hW2def]
             have hsecond : covDerivAlong (I := I) g (fun v : ℝ => f 0 v)
                 (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => f u v)
@@ -481,19 +480,19 @@ theorem second_variation_of_arcLength_eq_indexForm
               rw [hconstfun, mfderiv_const]
               rfl
             rw [hvel0]
-            exact covDerivAlong_zero (I := I) g (fun u : ℝ => f u t₀) 0
+            exact ParallelTransport.Derivative.covDerivAlong_zero (I := I) g (fun u : ℝ => f u t₀) 0
           have hAsec0 : Asec 0 = 0 := hAsec_endpoint 0 (fun u => hfix0 u)
           have hAsecL : Asec L = 0 := hAsec_endpoint L (fun u => hfixL u)
           have hAsecdiff : ∀ t₀ : ℝ, DifferentiableAt ℝ (chartRepAt (I := I) γ Asec t₀) t₀ := by
             intro t₀
-            have h := slice_secondCovDeriv_central_chartRep_differentiableAt (I := I) g f hf t₀
+            have h := Variation.Covariant.slice_secondCovDeriv_central_chartRep_differentiableAt (I := I) g f hf t₀
             rw [show (fun v : ℝ => f 0 v) = γ from hfγ] at h
             exact h
           have hDderiv : ∀ t ∈ Set.Icc (0 : ℝ) L,
               HasDerivAt (fun s : ℝ => g.inner (γ s) (Asec s) (γ' s))
                 (g.inner (γ t) (Bsec t) (γ' t)) t := by
             intro t ht
-            have hmc := metric_compat_hasDerivAt_inner (I := I)
+            have hmc := FirstVariation.metric_compat_hasDerivAt_inner (I := I)
               (by exact_mod_cast (by norm_num : (1 : ℕ) ≤ 8)) g γ Asec γ' t hγ_smooth
               (hAsecdiff t) (hγ'diff t)
             have hB2 : g.inner (γ t) (Asec t) (covDerivAlong (I := I) g γ γ' t) = 0 := by
@@ -526,7 +525,7 @@ theorem second_variation_of_arcLength_eq_indexForm
             have hsec : ContinuousOn
                 (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
                   (γ t) (Vsec t) : TangentBundle I M)) (Set.Icc 0 L) :=
-              sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn (I := I) γ Vsec hγ_C1On
+              ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn (I := I) γ Vsec hγ_C1On
                 (fun t _ => hVdiff t)
             refine hsec.congr (fun t _ => ?_)
             exact congrArg
@@ -537,18 +536,18 @@ theorem second_variation_of_arcLength_eq_indexForm
           have hγ'_total : ContinuousOn
               (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
                 (γ t) (γ' t) : TangentBundle I M)) (Set.Icc 0 L) :=
-            sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn (I := I) γ γ' hγ_C1On
+            ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn (I := I) γ γ' hγ_C1On
               (fun t _ => hγ'diff t)
           have hnablaV_diff : ∀ t₀ : ℝ, DifferentiableAt ℝ
               (chartRepAt (I := I) γ (covDerivAlong (I := I) g γ Vsec) t₀) t₀ := by
             intro t₀
-            have h := variationField_covDeriv_chartRep_differentiableAt (I := I) g f hf t₀
+            have h := FirstVariation.variationField_covDeriv_chartRep_differentiableAt (I := I) g f hf t₀
             rw [show (fun v : ℝ => f 0 v) = γ from hfγ] at h
             exact h
           have hnablaV_total : ContinuousOn
               (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
                 (γ t) (covDerivAlong (I := I) g γ Vsec t) : TangentBundle I M)) (Set.Icc 0 L) :=
-            sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn (I := I) γ
+            ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn (I := I) γ
               (covDerivAlong (I := I) g γ Vsec) hγ_C1On (fun t _ => hnablaV_diff t)
           have hnablaVsq_cont : ContinuousOn
               (fun t : ℝ => g.inner (γ t) (covDerivAlong (I := I) g γ Vsec t)
@@ -651,7 +650,7 @@ theorem second_variation_of_arcLength_eq_indexForm
           Real.sqrt (G (s', t))) s)
         ((1 / 2 : ℝ) * ∫ t in (0 : ℝ)..L, g_ss t) 0 at hgen'
       rw [hval] at hgen'
-      simpa only [arcLength, speedSq, G] using hgen'
+      simpa only [Curve.arcLength, Curve.speedSq, G] using hgen'
   exact hderiv_sqrt
 
 
@@ -662,10 +661,10 @@ theorem indexFormIntegrand_intervalIntegrable
     (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E)
     (_heDiff : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartRepAt
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt
           (I := I) γ (e i).toFun t) t)
     (_hParallel : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
         (I := I) g γ (e i).toFun t = 0)
     :
     ∀ i : Fin (Module.finrank ℝ E - 1),
@@ -689,7 +688,7 @@ theorem indexFormIntegrand_intervalIntegrable
   have he_total : ContinuousOn
       (fun t : ℝ => (TotalSpace.mk' E (γ t) ((e i).toFun t) : TangentBundle I M))
       (Set.Icc 0 L) :=
-    sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn
+    ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn
       (I := I) γ (e i).toFun _hγ_C1 (fun t ht => _heDiff i t ht)
   have hA : ContinuousOn (fun t : ℝ => g.inner (γ t) ((e i).toFun t) ((e i).toFun t))
       (Set.Icc 0 L) :=
@@ -783,11 +782,11 @@ theorem indexFormIntegrand_intervalIntegrable
         ((SectionAlongCurve.smulFun c (e i)).toFun) t
   rw [mfderivWithin_of_mem_nhds hmem]
   have hnabla :
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
         (I := I) g γ (SectionAlongCurve.smulFun c (e i)).toFun t
         = deriv c t • (e i).toFun t := by
     have key :=
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong_smulFun
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_smulFun
         (I := I) g γ c (e i).toFun t (hc_diff t) (_heDiff i t htIcc)
     rw [_hParallel i t htIcc, smul_zero, add_zero] at key
     exact key
@@ -828,9 +827,9 @@ theorem indexFormIntegrand_intervalIntegrable
   simp only [SectionAlongCurve.smulFun_toFun]
   rw [hnabla, hfac1, hfac2]
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 end

@@ -12,12 +12,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 set_option autoImplicit false
 
@@ -59,7 +55,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem nablaRmSupWeight_curvatureScaleSolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
     (t : Real) (x : M) :
     nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK) (K * t) x =
@@ -146,7 +142,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
 theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
     {T r₁ Ksec Clap Cconn : Real} {B : Set M} (p : M)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p B r₁ Ksec Clap Cconn
@@ -245,28 +241,28 @@ theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
     rw [hlhs, hrhs] at h
     exact le_of_mul_le_mul_left h hsk
   have hconc := hlap t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq hhess
-  have hconn : (flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t' =
-      (flowG (I := I) S).connection t := by
-    have h1 : (flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t' =
+  have hconn : (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t' =
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection t := by
+    have h1 : (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t' =
         leviCivitaConnection (I := I)
           ((curvatureScaleSolution (I := I) S hK).metric t') := rfl
-    have h2 : (flowG (I := I) S).connection t =
+    have h2 : (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection t =
         leviCivitaConnection (I := I) (S.metric t) := rfl
     rw [h1, h2, hmett, lcConn_scaleMetric]
-  have hlapEq : laplacianAt (I := I)
-        (flowG (I := I) (curvatureScaleSolution (I := I) S hK)) t' rho' x =
-      sk⁻¹ * laplacianAt (I := I) (flowG (I := I) S) t rho x := by
-    have hLdef : laplacianAt (I := I)
-          (flowG (I := I) (curvatureScaleSolution (I := I) S hK)) t' rho' x =
+  have hlapEq : Family.laplacianAt (I := I)
+        (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) (curvatureScaleSolution (I := I) S hK)) t' rho' x =
+      sk⁻¹ * Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t rho x := by
+    have hLdef : Family.laplacianAt (I := I)
+          (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) (curvatureScaleSolution (I := I) S hK)) t' rho' x =
         laplacian (I := I)
-          ((flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t')
+          ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t')
           ((curvatureScaleSolution (I := I) S hK).metric t') rho' x := rfl
-    have hRdef : laplacianAt (I := I) (flowG (I := I) S) t rho x =
-        laplacian (I := I) ((flowG (I := I) S).connection t) (S.metric t) rho x :=
+    have hRdef : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t rho x =
+        laplacian (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection t) (S.metric t) rho x :=
       rfl
     rw [hLdef, hRdef, hconn, hmett, hrho'_eq,
       laplacian_scaleMetric_const_smul_of_contMDiffOn (I := I) K hK
-        ((flowG (I := I) S).connection t) (S.metric t) sk hU hxU hrhoOn,
+        ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection t) (S.metric t) sk hU hxU hrhoOn,
       ← hskmul]
     field_simp
   have hwEq : nablaRmSupWeight (I := I)
@@ -275,7 +271,7 @@ theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
     rw [← hKt]
     exact nablaRmSupWeight_curvatureScaleSolution (I := I) S hK t x
   rw [hlapEq, hwEq]
-  calc sk⁻¹ * laplacianAt (I := I) (flowG (I := I) S) t rho x
+  calc sk⁻¹ * Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t rho x
       ≤ sk⁻¹ * (Clap + Cconn * nablaRmSupWeight (I := I) S t x) :=
         mul_le_mul_of_nonneg_left hconc hskinv.le
     _ = Clap / sk + Cconn * (nablaRmSupWeight (I := I) S t x / sk) := by
@@ -297,13 +293,13 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 theorem shi_local_all_orders_curvature_scale_of_flowLaplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega
         halphaomega))
     {T K R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hK : 0 < K) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega
         halphaomega).carrier)
     (hball : IsCompact {y : M |
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
@@ -312,7 +308,7 @@ theorem shi_local_all_orders_curvature_scale_of_flowLaplacianInput
     (hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →

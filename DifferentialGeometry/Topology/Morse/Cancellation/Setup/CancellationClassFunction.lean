@@ -9,8 +9,9 @@ public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
 namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open Set Filter DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine recombine_decompose morseNorm_sq_recombine)
+open Set Filter DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine recombine_decompose)
+open DifferentialGeometry.Topology.Morse.Attachment (morseNorm_sq_recombine)
 
 noncomputable section
 
@@ -29,8 +30,8 @@ def armPt (hk : d.k = 1) (ε : ℝ) (i : Fin 2) : Fin n → ℝ :=
 
 theorem armPt_mem_leftModelSphere (hk : d.k = 1) {ε : ℝ} (hε : 0 ≤ ε) (i : Fin 2) :
     d.armPt hk ε i ∈ d.leftModelSphere ε := by
-  refine ⟨Morse.CellAttachment.posPart_recombine d.hk _ _, ?_⟩
-  rw [armPt, Morse.CellAttachment.negPart_recombine, norm_smul, PiLp.norm_single, norm_one, mul_one,
+  refine ⟨Morse.Attachment.ModelCell.posPart_recombine d.hk _ _, ?_⟩
+  rw [armPt, Morse.Attachment.ModelCell.negPart_recombine, norm_smul, PiLp.norm_single, norm_one, mul_one,
     Real.norm_eq_abs, sq_abs, mul_pow, Real.sq_sqrt (by linarith)]
   split_ifs <;> ring
 
@@ -163,7 +164,7 @@ theorem exists_f_flow_lt_of_mem_captured {r : M} {hr : r ∈ crit} {x : M}
   refine ⟨T, ?_⟩
   have hzrm : morseNorm n z < D.rm r hr := hz1.trans_le (min_le_right _ _)
   have hzη : morseNorm n z < Real.sqrt η := hz1.trans_le (min_le_left _ _)
-  have hzsq : morseNorm n z ^ 2 < η := (Real.lt_sqrt (ModelField.morseNorm_nonneg z)).1 hzη
+  have hzsq : morseNorm n z ^ 2 < η := (Real.lt_sqrt (Morse.Strip.Foundations.morseNorm_nonneg z)).1 hzη
   have hsq := morseNorm_sq_eq_negPart_add_posPart (D.chart r hr).hk z
   rw [hz2, norm_zero] at hsq
   rw [← hzT, (D.chart r hr).hnorm z (hzrm.le.trans (D.hrm r hr).2), morseNormalForm_split, hz2,

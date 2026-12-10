@@ -14,7 +14,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
@@ -23,10 +22,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -184,16 +183,16 @@ structure BoundaryEnhancedPlaneSpec (R : BoundaryStageReferences Φ st E eta row
           BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))
 
 theorem eq_augmentedPrune_of_slots {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (Kp : BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²))
+    (Kp : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     (hbd : ∀ v ∈ (augmentedBoundarySubmodule :
-      Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ => ℝ²))), Kp v = v)
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))), Kp v = v)
     (hslot : ∀ v i, Kp v (Sum.inr i) = v (Sum.inr i)) :
     Kp = augmentedPrune (augIntProjCLM.comp (Kp.comp augIntInclCLM)) := by
   refine ContinuousLinearMap.ext fun x => PiLp.ext fun t => ?_
   rcases t with t | i
   · rw [augmentedPrune_apply_inl]
     have hmem : x - augIntInclCLM (augIntProjCLM x) ∈
-        (augmentedBoundarySubmodule : Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) := by
+        (augmentedBoundarySubmodule : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) := by
       intro i
       change x (Sum.inl i) - (augIntInclCLM (augIntProjCLM x)) (Sum.inl i) = 0
       rw [augIntInclCLM_apply_inl, augIntProjCLM_apply, sub_self]

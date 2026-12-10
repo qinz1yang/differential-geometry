@@ -11,8 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
+
 
 open Filter Set
 open scoped ContDiff _root_.Topology
@@ -80,7 +80,7 @@ theorem exists_chart_smooth_convergence
       (∀ k : ℕ, ContDiff ℝ ∞ (fun x : E => χ x * F k x)) ∧
       (∀ r : ℕ, ∃ M : ℝ, ∀ k : ℕ, ∀ x : E,
         ‖iteratedFDeriv ℝ r (fun y : E => χ y * F k y) x‖ ≤ M) ∧
-      MapCInfConvergenceOnCompacts (Set.univ : Set E)
+      MapConvergence.MapCInfConvergenceOnCompacts (Set.univ : Set E)
         (fun k => fun x : E => χ x * F (φ k) x) Φinf := by
   classical
   obtain ⟨χ, hχcd, hχcpt, hχone, hχsupp, -⟩ :=
@@ -156,5 +156,5 @@ theorem exists_chart_smooth_convergence
         exact ⟨M, fun k x _ => hM k x⟩)
   exact ⟨φ, Φinf, χ, hφ, hΦinf, hχcd, hχsupp, hχK, hΦcd, hbasebd, hconv⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.Compactness

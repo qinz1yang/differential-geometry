@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
@@ -28,15 +28,15 @@ open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.ThreeManifold
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
-  [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {v : M}
+  [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps : ℝ} {v : M}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem minimizer_mem_boundary_neck_band_of_minimizing
     (nk : SpatialNeck g eps v) (heps : eps < 1 / 20000)
     {K : Set M}
-    (hfront : frontier K = range (fun z : Sphere 2 => nk.map (z, 0)))
+    (hfront : frontier K = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (z, 0)))
     {gamma : ℝ → M} {a t b : ℝ} (hat : a < t) (htb : t < b)
     (hmin : ∀ s ∈ Icc a b, ∀ u ∈ Icc a b,
       riemannianEDistOf g (gamma s) (gamma u) = ENNReal.ofReal |s - u|)
@@ -44,13 +44,13 @@ private theorem minimizer_mem_boundary_neck_band_of_minimizing
     (ht : gamma t ∈ interior K) :
     gamma t ∈ nk.map '' (univ ×ˢ Icc (-50 : ℝ) 50) := by
   let _ : LocallyCompactSpace M :=
-    Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
+    Manifold.locallyCompact_of_finiteDimensional (M := M) CapCore.ThreeSpaceModel
   let _ : RegularSpace M := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) :=
+  let _ : Bundle.RiemannianBundle (TangentSpace CapCore.ThreeSpaceModel : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
+  let _ : IsContinuousRiemannianBundle DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace CapCore.ThreeSpaceModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
+  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric CapCore.ThreeSpaceModel M
   by_contra hband
   have hlen : (50 : ℝ) < eps⁻¹ := by
     apply (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
@@ -96,8 +96,8 @@ private theorem cone_accuracy_lt_twenty_thousandth :
 
 variable [SigmaCompactSpace M] {C1 C2 : ℝ} {x : M}
 
-theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps
-    (W : SpatialCanonicalWitness g eps C1 C2 x)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps
+    (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
     (hW : W.capTubeHasNeckChart eps) (heps : eps ≤ coneAccuracy)
     {gamma : ℝ → M} {a t b : ℝ} (hat : a < t) (htb : t < b)
     (hmin : ∀ s ∈ Icc a b, ∀ u ∈ Icc a b,
@@ -105,8 +105,8 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps
     (hx : gamma t = x)
     (hleft : C2 * metricScalarAt g (gamma a) < metricScalarAt g x)
     (hright : C2 * metricScalarAt g x < metricScalarAt g (gamma b)) :
-    ∃ neck : SpatialLocalNeck g eps x W.domain.carrier,
-      W.alternative = SpatialCanonicalAlternative.neck neck := by
+    ∃ neck : Perelman.CanonicalNeighborhood.SpatialLocalNeck g eps x W.domain.carrier,
+      W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck neck := by
   have hepssmall : eps < 1 / 20000 :=
     heps.trans_lt cone_accuracy_lt_twenty_thousandth
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
@@ -133,7 +133,7 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps
     exfalso
     obtain ⟨v, nk, hmap⟩ := hW data deep halt
     have hfront : frontier data.core.carrier =
-        range (fun z : Sphere 2 => nk.map (z, 0)) := by
+        range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (z, 0)) := by
       rw [← data.inner_boundary]
       ext y
       constructor
@@ -189,6 +189,6 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps
       (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)) hmul
     nlinarith [nk.Q_pos, Real.sq_sqrt nk.Q_pos.le, Real.sq_sqrt W.Q_pos.le]
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
 end

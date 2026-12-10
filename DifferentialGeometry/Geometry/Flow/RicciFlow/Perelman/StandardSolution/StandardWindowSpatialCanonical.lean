@@ -19,8 +19,8 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem le_mul_of_half_scalar_lower {τ c₀ T RS RQ : ℝ} (hτ : 0 ≤ τ) (hc₀ : 0 < c₀)
@@ -38,18 +38,18 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     ∃ Cw : ℝ, 1 ≤ Cw ∧ ∀ (Θ r : ℝ), Θ < 1 →
     ∃ (D : ℝ) (N : ℕ) (e : ℝ), r < D ∧ 0 < e ∧
     ∀ (Q : StandardSolution) (T : ℝ) (hT : 0 ≤ T), T ≤ Θ →
-    ∀ (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)), IsSolutionOn S (RealTimeInterval.closed 0 T hT) →
+    ∀ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := standardCapWindow D)), IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT) →
     (∀ τ ∈ Icc 0 T, ∀ i ≤ N, ∀ v : standardCapWindow D,
       metricDerivNorm i (S.metric τ)
         ((Q.val.metric τ).restrictOpen (standardCapWindow D))
-        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v < e) →
     ∀ z : standardCapWindow D, ‖z.val‖ < r →
     ∀ C2 : ℝ, Cw ≤ C2 →
-      (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) z v)| ≤
+      (∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) z v)| ≤
           C2 * S.scalar T z * Real.sqrt (S.scalar T z) *
             Real.sqrt ((S.metric T).inner z v v)) →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.metric T) ε Cw C2 z, W.capTubeHasNeckChart ε := by
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.metric T) ε Cw C2 z, W.capTubeHasNeckChart ε := by
   obtain ⟨Cold, δ₀, hCold, hδ₀, hδ₀1, hpipe⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{0} hε hε' 1
   obtain ⟨τQ, hτQ, hL6⟩ := exists_uniform_orientedWitness_of_standard_close_endpoint hδ₀ hδ₀1
@@ -69,7 +69,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
   obtain ⟨Cs, hCs, hstd⟩ :=
     StandardSolution.exists_spatialCanonicalWitness_with_margins heps₀ heps₀s hΘ₃1
   obtain ⟨δ₄, hδ₄, htr⟩ :=
-    Geometry.Neck.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
       (P := EuclideanSpace ℝ (Fin 3)) ha hsmall (m := 1 / 20) (by norm_num) (by norm_num) hCs hCs
       one_pos
   obtain ⟨Λ, hΛ, hplace⟩ := StandardSolution.exists_ball_placement hΘ₃1
@@ -96,11 +96,11 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       ⟨hT0, hTΘ.trans (le_max_left _ _)⟩ z (fun j hj =>
         ((hclose T hTT j (hj.trans ((le_max_left _ _).trans (le_max_right _ _))) z).le.trans
           ((min_le_right _ _).trans (min_le_left _ _))))).2
-    rw [metricScalarAt_restrictOpen] at hlow
+    rw [RicciRestriction.metricScalarAt_restrictOpen] at hlow
     have hτ : τ' ≤ T * S.scalar T z :=
       le_mul_of_half_scalar_lower hτ'.le hc₀ hT1 (hQlow Q z.val T ⟨hT0, hT1⟩) hlow
         (hΘ₃def ▸ hold)
-    obtain ⟨o⟩ := nonempty_tangentOrientationSection_standardCapWindow D
+    obtain ⟨o⟩ := DifferentialGeometry.Geometry.Neck.nonempty_tangentOrientationSection_standardCapWindow D
     have hOW := hwit Q T hT0 hTΘ S hS
       (fun τ hτ i hi v => (hclose τ hτ i (hi.trans (le_max_left _ _)) v).trans_le
         (min_le_left _ _)) o z (by linarith only [hz, hΛL])
@@ -110,7 +110,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
         lt_of_lt_of_le (by positivity) (hQlow Q z.val T ⟨hT0, hT1⟩)
       change 0 < metricScalarAt (S.metric T) z
       linarith only [h1, hlow]
-    have hwin : Ioo (T - (δ₀ * S.scalar T z)⁻¹) T ⊆ (RealTimeInterval.closed 0 T hT0).regular := by
+    have hwin : Ioo (T - (δ₀ * S.scalar T z)⁻¹) T ⊆ (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT0).regular := by
       have h1 : δ₀⁻¹ ≤ T * S.scalar T z := (hτ'def ▸ le_max_right τQ δ₀⁻¹).trans hτ
       have h2 : (δ₀ * S.scalar T z)⁻¹ ≤ T := by
         rw [inv_le_iff_one_le_mul₀ (mul_pos hδ₀ hRpos)]
@@ -121,7 +121,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       intro σ hσ
       exact ⟨by linarith only [hσ.1, h2], hσ.2⟩
     obtain ⟨B, hB⟩ := hpipe standardModelKappa (standardCapWindow D)
-      (RealTimeInterval.closed 0 T hT0) S hS δ₀ o z T le_rfl hwin hOW
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT0) S hS δ₀ o z T le_rfl hwin hOW
     have h1 : Cold ≤ max Cold (1000 * Cs) := le_max_left _ _
     have h2 : Cold ≤ C2 := h1.trans hC2
     exact ⟨((B.canonicalWitnessMono B.tolerance_lt.le hε').enlargeConstants h1 h2).toSpatial,
@@ -133,7 +133,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       Q.val.one_le_scalar T (Q.mem_domain_of_mem_Icc hΘ₃1 hTy) z.val
     have hsR : 1 ≤ Real.sqrt (metricScalarAt (Q.val.metric T) z.val) := Real.one_le_sqrt.mpr hR1
     have hne : Nonempty (standardCapWindow D) := ⟨z⟩
-    set F := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel)
+    set F := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       (standardCapWindow D) hne).symm with hFdef
     have hFsrc : F.source = (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))) :=
       (standardCapWindow D).openPartialHomeomorphSubtypeCoe_target hne
@@ -145,7 +145,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       have : ‖y‖ < D - 1 + 1 := hy
       linarith only [this]
     have hFz : F z.val = z := Subtype.ext ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := Topology.Manifold.ThreeSpaceModel) (standardCapWindow D) hne).right_inv' (by
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (standardCapWindow D) hne).right_inv' (by
         change z.val ∈ F.source
         rw [hFsrc]
         exact z.2))
@@ -157,7 +157,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     obtain ⟨hcptL, hplL⟩ := hplace Q T hTy L z.val hL0
     have hcpt := hcptL.of_isClosed_subset
       (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hsubL
-    have hsub : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (Q.val.metric T) z.val
+    have hsub : riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Q.val.metric T) z.val
         ((8 * Cs + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt Cs) /
           Real.sqrt (metricScalarAt (Q.val.metric T) z.val)) ⊆
         (standardCapWindow (D - 1) : Set (EuclideanSpace ℝ (Fin 3))) := by
@@ -169,8 +169,8 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       (hclose T hTT i (hi.trans (le_max_right _ _)) v).trans_le
         ((min_le_right _ _).trans (min_le_right _ _))) (D - 1) (by linarith only)
     have hC2' : 1000 * Cs ≤ C2 := (le_max_right _ _).trans hC2
-    have hgrad' : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (F z.val),
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) (F z.val) v)| ≤
+    have hgrad' : ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F z.val),
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) (F z.val) v)| ≤
           C2 * metricScalarAt (S.metric T) (F z.val) *
             Real.sqrt (metricScalarAt (S.metric T) (F z.val)) *
             Real.sqrt ((S.metric T).inner (F z.val) v v) := by

@@ -10,7 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal
@@ -20,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_tested_kappa_of_scalar_gap (ε C1 C2 : ℝ) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
+    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       HistoryCanonicalSupply F q.neckRadius ε C1 C2 →
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -30,7 +29,7 @@ theorem exists_tested_kappa_of_scalar_gap (ε C1 C2 : ℝ) :
       C2 * metricScalarAt (H.stageMetric (H.activeStage v) v) p <
         metricScalarAt (H.stageMetric (H.activeStage v) v) x →
       ∀ b : ℝ, H.isParabolicallyRmControlledBall v x b →
-        ENNReal.ofReal (κ * b ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x b := by
+        ENNReal.ofReal (κ * b ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x b := by
   obtain ⟨κ, hκ, hvol⟩ :=
     exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap.{u} ε C1 C2
   refine ⟨κ, hκ, ?_⟩
@@ -41,10 +40,10 @@ theorem exists_tested_kappa_of_scalar_gap (ε C1 C2 : ℝ) :
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hball.1
   exact hvol W hchart p hp hgap b hball.1
-    (ObservedHistory.isParabolicallyRmControlledBall.terminal_curvature_bound H hball x hx)
+    (EventData.ObservedHistory.isParabolicallyRmControlledBall.terminal_curvature_bound H hball x hx)
 
 theorem exists_tested_kappa_of_smallParabolicCurvature_and_scalar_gap (ε C1 C2 : ℝ) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
+    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       HistoryCanonicalSupply F q.neckRadius ε C1 C2 →
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -53,7 +52,7 @@ theorem exists_tested_kappa_of_smallParabolicCurvature_and_scalar_gap (ε C1 C2 
       ∀ x ∈ connectedComponent p,
       4 * max C2 1 * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) x →
       ∀ b : ℝ, H.isParabolicallyRmControlledBall t x b →
-        ENNReal.ofReal (κ * b ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x b := by
+        ENNReal.ofReal (κ * b ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x b := by
   obtain ⟨κ, hκ, hvol⟩ := exists_tested_kappa_of_scalar_gap.{u} ε C1 C2
   refine ⟨κ, hκ, ?_⟩
   intro P g F q hcan n H t p r hsmall hradius x hx hR b hball

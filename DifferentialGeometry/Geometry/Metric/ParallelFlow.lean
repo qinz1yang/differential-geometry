@@ -4,17 +4,19 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Complete
 public import DifferentialGeometry.Geometry.Connection.Flow
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
 public section
 
 open Bundle Manifold Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -40,7 +42,7 @@ private lemma differentiableAt_chartRepAt_mfderiv_curveAt
     (contMDiff_curveAt (I := I) (fun y : M ↦ X y) X.contMDiff hcomplete).tangentMap_const_apply
       (f := fun s y => curveAt (fun z : M ↦ X z) hcomplete y s) x v
         (WithTop.coe_le_coe.2 (le_top : (3 : ℕ∞) ≤ ⊤))
-  exact differentiableAt_chartRepAt_of_contMDiff_two hV t
+  exact ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiff_two hV t
 
 theorem pullbackMetric_curveAtDiffeomorph_eq_of_parallel
     (g : SmoothRiemannianMetric I M)
@@ -50,11 +52,11 @@ theorem pullbackMetric_curveAtDiffeomorph_eq_of_parallel
     (hpar : ∀ x : M,
       (leviCivitaConnection (I := I) g).toFun (fun y : M ↦ X y) x = 0)
     (t : ℝ) :
-    Diffeomorph.pullbackMetric g
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g
         (curveAtDiffeomorph (I := I) (fun y : M ↦ X y) X.contMDiff hcomplete t) = g := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   change g.inner (curveAt (fun y : M ↦ X y) hcomplete x t)
       (mfderiv I I
         (fun y ↦ curveAt (fun z : M ↦ X z) hcomplete y t) x v)
@@ -133,8 +135,8 @@ theorem inner_mfderiv_curveAt_eq_of_parallel
         fun y : M ↦ curveAt (fun z : M ↦ X z) hcomplete y t := by
     funext y
     rw [curveAtDiffeomorph_apply]
-  rw [Diffeomorph.pullbackMetric_inner] at h
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner] at h
   rw [hfun] at h
   exact h
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

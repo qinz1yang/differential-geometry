@@ -32,14 +32,14 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -86,13 +86,13 @@ theorem isJacobiAt_map_of_local_isometry
         covDerivAlong gN (fun r => f (γ r))
           (fun r => mfderiv I J f (γ r) (V r)) s := by
     filter_upwards [hγ, hV] with s hγs hVs
-    exact mfderiv_covDerivAlong_of_isLocalDiffeomorph (t := s) gP gN hf hmet γ V
+    exact Naturality.mfderiv_covDerivAlong_of_isLocalDiffeomorph (t := s) gP gN hf hmet γ V
       (hγs.mdifferentiableAt (by simp)) hVs
   have hsecond : mfderiv I J f (γ t)
       (covDerivAlong gP γ (fun r => covDerivAlong gP γ V r) t) =
       covDerivAlong gN (fun r => f (γ r))
         (fun r => mfderiv I J f (γ r) (covDerivAlong gP γ V r)) t :=
-    mfderiv_covDerivAlong_of_isLocalDiffeomorph (t := t) gP gN hf hmet γ
+    Naturality.mfderiv_covDerivAlong_of_isLocalDiffeomorph (t := t) gP gN hf hmet γ
       (fun r => covDerivAlong gP γ V r)
       (hγt.mdifferentiableAt (by simp)) hDVt
   have hsecond' : mfderiv I J f (γ t)
@@ -100,7 +100,7 @@ theorem isJacobiAt_map_of_local_isometry
       covDerivAlong gN (fun r => f (γ r))
         (fun r => covDerivAlong gN (fun s => f (γ s))
           (fun s => mfderiv I J f (γ s) (V s)) r) t :=
-    hsecond.trans (covDerivAlong_congr_curve (I := J) gN
+    hsecond.trans (Derivative.covDerivAlong_congr_curve (I := J) gN
       (fun r => mfderiv I J f (γ r) (covDerivAlong gP γ V r))
       (fun r => covDerivAlong gN (fun s => f (γ s))
         (fun s => mfderiv I J f (γ s) (V s)) r)
@@ -147,4 +147,4 @@ theorem isJacobiAt_map_of_local_isometry
   rw [map_add, hsecond', hcurvV, map_zero] at hmain
   exact hmain
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi

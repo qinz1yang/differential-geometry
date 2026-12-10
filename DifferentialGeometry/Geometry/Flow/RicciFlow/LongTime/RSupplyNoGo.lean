@@ -12,24 +12,25 @@ open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_output_scalar_ge_of_record {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem exists_output_scalar_ge_of_record {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hδ : R.delta b.1.1 ≤ 1 / 8646) :
     ∃ q : (H.stage i.succ).Carrier,
       ((R.nominalRadius ⟨b.1.1⟩) ^ 2)⁻¹ / 2 ≤ metricScalarAt (H.initialMetric i.succ) q := by
   classical
-  obtain ⟨ω⟩ : Nonempty (Sphere 2) := ⟨⟨EuclideanSpace.single 0 1, by simp⟩⟩
+  obtain ⟨ω⟩ : Nonempty (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := ⟨⟨EuclideanSpace.single 0 1, by simp⟩⟩
   have hSδ : (R.static b).delta < 1 := (R.static b).neck.delta_lt_one
   have hSδpos : 0 < (R.static b).delta := (R.static b).neck.delta_pos
   have hSinv : 1 < (R.static b).delta⁻¹ := (one_lt_inv₀ hSδpos).mpr hSδ
-  obtain ⟨x0, hx0def⟩ : ∃ x0 : neckRetainedCollar (R.static b).delta, x0.val = (ω, 1 / 2) :=
+  obtain ⟨x0, hx0def⟩ : ∃ x0 : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta, x0.val = (ω, 1 / 2) :=
     ⟨⟨(ω, 1 / 2), by norm_num, by linarith⟩, rfl⟩
   have hx02 : x0.val.2 = 1 / 2 := by rw [hx0def]
-  have hx0 : x0.val ∈ neckBuffer (R.static b).delta := by
+  have hx0 : x0.val ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.static b).delta := by
     refine ⟨?_, ?_⟩
     · rw [hx02]
       linarith
@@ -47,22 +48,22 @@ theorem exists_output_scalar_ge_of_record {H : ObservedHistory.{u}} {i : Fin H.e
   have hs2 : (if b.1.2 then (1 : ℝ) else -1) * (1 + x0.val.2) ∈ Icc (-2 : ℝ) 2 := by
     rw [hx02]
     split_ifs <;> constructor <;> norm_num
-  let w : TubeDomain := (x0.val.1, ⟨(if b.1.2 then (1 : ℝ) else -1) * (1 + x0.val.2), hs2⟩)
+  let w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain := (x0.val.1, ⟨(if b.1.2 then (1 : ℝ) else -1) * (1 + x0.val.2), hs2⟩)
   have htube := R.tube_eq b.1.1 w hin
-  rcases MetricCutCapEvent.regularCrossing_or_cap_of_admissible_node (H.event i) hold
+  rcases EventData.MetricCutCapEvent.regularCrossing_or_cap_of_admissible_node (H.event i) hold
       (p := z.val.val) (q := (H.event i).oldOutput z) ⟨z, rfl, rfl⟩ with hcross | ⟨b', z', hz'⟩
   · have hcross' : (H.event i).RegularCrossing ((H.event i).oldTerminal z).val
         ((H.event i).oldOutput z) := by
       rw [(H.event i).oldTerminal_eq z]
       exact hcross
-    have heq := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) hcross'
+    have heq := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) hcross'
     refine ⟨(H.event i).oldOutput z, ?_⟩
     have hδpos := (R.neck b.1.1).delta_pos
     have hδinv : (8646 : ℝ) ≤ (R.delta b.1.1)⁻¹ := by
       have h := inv_anti₀ hδpos hδ
       norm_num at h
       exact h
-    have hcl : (⟨_, hin⟩ : neckBuffer (R.delta b.1.1)) ∈ neckClosedTest (R.delta b.1.1) := by
+    have hcl : (⟨_, hin⟩ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta b.1.1)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest (R.delta b.1.1) := by
       change -(R.delta b.1.1)⁻¹ ≤ (if b.1.2 then (1 : ℝ) else -1) * (1 + x0.val.2) ∧
         (if b.1.2 then (1 : ℝ) else -1) * (1 + x0.val.2) ≤ (R.delta b.1.1)⁻¹
       rw [hx02]
@@ -103,24 +104,24 @@ theorem exists_output_scalar_ge_of_record {H : ObservedHistory.{u}} {i : Fin H.e
     obtain ⟨y, hy⟩ := h3
     have h4 := (H.event i).transition.trace.capping.coreEmbedding.injective hy
     have h5 : (H.event i).transition.trace.tubes.tube b'.val.1
-        (y, TubeSystem.boundaryLevel b'.val.2) =
+        (y, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b'.val.2) =
           (H.event i).transition.trace.tubes.tube b.1.1 w :=
       (congrArg Subtype.val h4).trans (((H.event i).oldTerminal_eq z).symm.trans
         ((congrArg Subtype.val hterm).trans ((congrArg Subtype.val hchart).trans htube.symm)))
     by_cases hα : b'.val.1 = b.1.1
     · rw [hα] at h5
       have h6 := ((H.event i).transition.trace.tubes.embedding b.1.1).injective h5
-      have h7 : ((TubeSystem.boundaryLevel b'.val.2 : Icc (-2 : ℝ) 2) : ℝ) =
+      have h7 : ((DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b'.val.2 : Icc (-2 : ℝ) 2) : ℝ) =
           (if b.1.2 then (1 : ℝ) else -1) * (1 + x0.val.2) :=
-        congrArg (fun v : TubeDomain => (v.2 : ℝ)) h6
+        congrArg (fun v : DifferentialGeometry.Topology.ThreeManifold.TubeDomain => (v.2 : ℝ)) h6
       rw [hx02] at h7
       rcases Bool.eq_false_or_eq_true b'.val.2 with hb' | hb' <;>
         rcases Bool.eq_false_or_eq_true b.1.2 with hb | hb <;>
-        simp only [hb', hb, TubeSystem.boundaryLevel] at h7 <;> norm_num at h7
+        simp only [hb', hb, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel] at h7 <;> norm_num at h7
     · exact Set.disjoint_left.mp ((H.event i).transition.trace.tubes.disjoint hα)
         ⟨_, rfl⟩ ⟨w, h5.symm⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -129,7 +130,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem ratio_of_scalar_bounds {n r ρ J : ℝ} (hn : 0 < n) (hρ : 0 < ρ) (hJ : 0 < J)
     (hnr : n ≤ 1 / J * r) (hsc : (n ^ 2)⁻¹ / 2 < (ρ ^ 2)⁻¹) : J ^ 2 * ρ ^ 2 < 2 * r ^ 2 := by
@@ -175,14 +176,14 @@ theorem affine_last_stage {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : �
   exact ⟨h1.symm.trans (A.stage_eq (Fin.last K.eventCount)),
     h2.symm.trans (A.initialMetric_heq (Fin.last K.eventCount))⟩
 
-private theorem exists_scalar_ge_transport {A B : OrientedThreeStage.{u}} (hAB : A = B)
+private theorem exists_scalar_ge_transport {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hAB : A = B)
     {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {c : ℝ}
     (h : ∃ y : A.Carrier, c ≤ metricScalarAt gA y) : ∃ y : B.Carrier, c ≤ metricScalarAt gB y := by
   subst hAB
   obtain rfl := eq_of_heq hg
   exact h
 
-theorem exists_scalar_ge_index {H : ObservedHistory.{u}} {a b : Fin (H.eventCount + 1)}
+theorem exists_scalar_ge_index {H : EventData.ObservedHistory.{u}} {a b : Fin (H.eventCount + 1)}
     (hab : a = b) {c : ℝ}
     (h : ∃ y : (H.stage a).Carrier, c ≤ metricScalarAt (H.initialMetric a) y) :
     ∃ y : (H.stage b).Carrier, c ≤ metricScalarAt (H.initialMetric b) y := by

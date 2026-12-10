@@ -24,30 +24,30 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Geometry.Metric.Convergence
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 
-def _root_.DifferentialGeometry.CheegerGromovCompactness.modelNoncollapseFactor : ℝ := 250 * 30 ^ 3
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor : ℝ := 250 * 30 ^ 3
 
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.modelNoncollapseFactor_pos : 0 < modelNoncollapseFactor := by
-  unfold modelNoncollapseFactor
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor_pos : 0 < DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor := by
+  unfold DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor
   norm_num
 
 structure NormalizedSequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
-    extends FlowSequence.{u} where
+    extends Compactness.Foundations.FlowSequence.{u} where
   depth : ℕ → ℝ
   scale : ℕ → ℝ
   depth_pos : ∀ i, 0 < depth i
@@ -63,7 +63,7 @@ structure NormalizedSequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
   source_bound : ∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (term i) C
   base_one : ∀ i, PointedFlowScalarAtBase (term i) 1
   noncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale
-    (term i).S (interval i) (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)
+    (term i).S (interval i) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)
   pinching : ∀ i, PhiAlmostNonnegative (term i).S (interval i).carrier
     (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)
   higher_good : ∀ i t, t ∈ Set.Icc (-depth i) 0 → ∀ x,
@@ -72,19 +72,19 @@ structure NormalizedSequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
 def BoundedAtDistance {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ C : ℝ, ∀ i, ∀ y,
-    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+    DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
       (X.term i).S.scalar 0 y ≤ C
 
 def TerminalDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∀ a : ℕ, ∃ C : ℝ, ∀ i, ∀ y,
-    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
-      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a ((X.term i).S.metric 0) y ≤ C
+    DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) a ((X.term i).S.metric 0) y ≤ C
 
-def _root_.DifferentialGeometry.CheegerGromovCompactness.subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P f) (k : ℕ → ℕ) (hk : StrictMono k) :
-    PointedRiemannianConvergenceMaps X P (f ∘ k) where
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {f : ℕ → ℕ}
+    (F : Convergence.PointedRiemannianConvergenceMaps X P f) (k : ℕ → ℕ) (hk : StrictMono k) :
+    Convergence.PointedRiemannianConvergenceMaps X P (f ∘ k) where
   partialDiffeomorph i := F.partialDiffeomorph (k i)
   source_exhausts := F.source_exhausts.comp_subseq hk
   base_mem i := F.base_mem (k i)
@@ -92,13 +92,13 @@ def _root_.DifferentialGeometry.CheegerGromovCompactness.subsequenceMaps {X : Po
 
 theorem blowup_limit_nonnegative {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
-    (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) P f)
-    (conv : MetricConvergenceData F)
+    (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
+    (F : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) P f)
+    (conv : Convergence.MetricConvergenceData F)
     (canonical_domains : ∀ k,
       conv.domain k = CanonicalMetricCompactness.canonicalSourceData F k) :
     SecLower P.metric 0 Set.univ := by
-  let Y : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel := X.toFlowSequence.atTime 0
+  let Y : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel := X.toFlowSequence.atTime 0
   have hQ : Filter.Tendsto (fun k => X.scale (f k)) Filter.atTop Filter.atTop :=
     X.scale_tendsto.comp hf.tendsto_atTop
   have hpin : ∀ i (y : (Y.obj i).M),
@@ -112,36 +112,36 @@ theorem blowup_limit_nonnegative {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     have h := X.pinching i 0 h0 y
     have hval : ((X.term i).S.rm04 (0:ℝ)) y =
         metricRm04At ((X.term i).S.metric 0) y := by
-      simp only [SolutionFamily.rm04]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04]
       exact metricRm04_apply _ _
     have hK : (X.term i).S.scalar (0:ℝ) y =
         metricScalarAt ((X.term i).S.metric 0) y := by
-      simp only [SolutionFamily.scalar]
-    simp only [Y, FlowSequence.atTime, PointedFlowData.atTime]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
+    simp only [Y, Compactness.Foundations.FlowSequence.atTime, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.atTime]
     refine fun n c v w => ?_
     have hh := h n c v w
     simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
       hval, hK] at hh ⊢
     exact hh
-  have hmain := sectional_nonnegative_of_pointed_admissible_pinching
+  have hmain := DifferentialGeometry.Geometry.Compactness.CheegerGromov.sectional_nonnegative_of_pointed_admissible_pinching
     (X := Y) (L := P) (F := F)
     conv canonical_domains hPhi X.scale (fun i => X.scale_pos i) hQ hpin
   intro x _ v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
+  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) v w w v := by
     funext i
     fin_cases i <;> simp [vec4]
   simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hmain x v w
 
 structure TerminalLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) where
-  space : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel
+  space : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
-  maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) space subseq
-  converges : MetricConvergenceData maps
+  maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) space subseq
+  converges : Convergence.MetricConvergenceData maps
   canonical_domains : ∀ k,
     converges.domain k = CanonicalMetricCompactness.canonicalSourceData maps k
-  capture : MetricSourceCapture maps
+  capture : Convergence.MetricSourceCapture maps
   precompact : ∀ i, IsCompact (closure (maps.partialDiffeomorph i).source)
   connected_domains : ∀ i, IsConnected (maps.partialDiffeomorph i).source
   nested : ∀ i, closure (maps.partialDiffeomorph i).source ⊆
@@ -149,7 +149,7 @@ structure TerminalLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   connected : ConnectedSpace space.M
   orientation : TangentOrientationSection space.M
   orientation_preserved : ∀ i y, y ∈ (maps.partialDiffeomorph i).source →
-    ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y),
+    ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph i) y),
       PreservesTangentOrientationAt orientation (X.orientation (subseq i))
         (maps.partialDiffeomorph i) y hf
   complete : MetricComplete space
@@ -160,18 +160,18 @@ structure TerminalLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 
 structure BackwardExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit X)
-    (D : RealTimeInterval) where
-  solution : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
+    (D : Analysis.TimeInterval.RealTimeInterval) where
+  solution : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := L.space.M)
   isSolution : IsSolutionOn solution D
   terminal : solution.metric 0 = L.space.metric
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
-  convergence : ConvergesOn (subsequenceMaps L.maps subseq strictMono) solution D
+  convergence : Compactness.Limits.ConvergesOn (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.subsequenceMaps L.maps subseq strictMono) solution D
   complete : ∀ t ∈ D.carrier,
     MetricComplete { L.space with metric := solution.metric t }
   nonnegative : ∀ t ∈ D.carrier, SecLower (solution.metric t) 0 Set.univ
   compact_time_bound : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
-    ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, FlowMetricBall.rmNormSq solution t x ≤ C
+    ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, Noncollapsing.FlowMetricBall.rmNormSq solution t x ≤ C
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -183,34 +183,34 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 theorem metricNoncollapsed_atTime_of_spatiallyKappaNoncollapsedBelowScale
-    {D : RealTimeInterval} (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D)
     {kappa radius : ℝ}
     (h : SpatiallyKappaNoncollapsedBelowScale F.S D kappa radius)
     {s : ℝ} (hs : s ∈ D.carrier) :
     MetricNoncollapsed (F.atTime s) kappa (Ioc 0 radius) := by
   intro y r hr hrpos hcurv
-  let B : FlowMetricBall F.S ⟨s, hs⟩ := ⟨y, r, hrpos⟩
+  let B : Noncollapsing.FlowMetricBall F.S ⟨s, hs⟩ := ⟨y, r, hrpos⟩
   have hB : B.IsSpatiallyRmControlled := hcurv
   have hvol := (h.2 ⟨s, hs⟩ B hr.2 hB).2
   rw [ENNReal.ofReal_mul' (pow_nonneg hrpos.le 3), ENNReal.ofReal_pow hrpos.le]
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  simp only [hdim, B, FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-    volumeMeasureOn_eq_metric, PointedFlowData.atTime,
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  simp only [hdim, B, Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+    volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.atTime,
     riemannianBallOf] at hvol ⊢
   with_unfolding_all exact hvol
 

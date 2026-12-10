@@ -42,7 +42,7 @@ structure BoundaryExitsData (W : CompactCarrier.{u}) (Bs : Type w) (n : ℕ) (ι
   cuspFront : Fin n → Set W.Carrier
   cuspFn : Fin n → W.Carrier → ℝ
 
-abbrev assembleBoundaryStagesC {W : CompactCarrier.{u}} {n : ℕ} {Et : BoundaryTori W n}
+abbrev assembleBoundaryStagesC {W : CompactCarrier.{u}} {n : ℕ} {Et : Geometrization.GraphPresentation.BoundaryTori W n}
     (zero : ZeroDomains W) (cusp : CuspCores W Et) (sl : SlimSubmersion W) (ed : EdgeHeightSubmersion W)
     (ci : SmoothSubmersion W 2) : SmoothDecompositionGeometry W Et where
   zero := zero
@@ -55,7 +55,7 @@ variable {W : CompactCarrier.{u}} {Bs : Type w} [TopologicalSpace Bs] {n : ℕ} 
 
 structure BoundaryExitsKernel (d : BoundaryExitsData W Bs n ι)
     (labels : Fin n → Set W.Carrier) where
-  Et : BoundaryTori W n
+  Et : Geometrization.GraphPresentation.BoundaryTori W n
   labels_eq : ∀ i, range (Et.torusMap i) = labels i
   zero : ZeroDomains W
   zero_link : ∃ σ : Fin zero.count ≃ ι, ∀ k,

@@ -11,15 +11,14 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Set MeasureTheory
 open scoped ContDiff _root_.Manifold _root_.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [UniformSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [IsManifold I ∞ M] [T2Space M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_le_add_lRegularizedAction_of_curvature_bound_on_carrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (K T : ℝ) {a b : ℝ} (ha : 0 < a) (hab : a < b)
     (hcarrier : Icc (T - b ^ 2) T ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,

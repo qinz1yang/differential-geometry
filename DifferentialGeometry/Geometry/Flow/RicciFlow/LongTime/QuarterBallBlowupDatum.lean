@@ -15,13 +15,13 @@ section
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Surgery.Topology
+   DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem scalar_abs_le_of_bounded_trace
-    (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+    (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {q : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
     {K : ℝ} (hA : A.isRmBoundedBy (hat := hat) K) :
@@ -32,12 +32,12 @@ theorem scalar_abs_le_of_bounded_trace
   rw [Real.sqrt_sq_eq_abs] at hroot
   have hh := scalar_abs_le_rm (H.stageMetric (H.activeStage t) t) q
   change |metricScalarAt (H.stageMetric (H.activeStage t) t) q| ≤
-    (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * _ at hh
-  norm_num [ThreeSpace] at hh
+    (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * _ at hh
+  norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] at hh
   exact hh.trans (mul_le_mul_of_nonneg_left hroot (by norm_num))
 
 theorem scalar_bddAbove_of_trace_family
-    (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) {K : ℝ}
+    (H : EventData.ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) {K : ℝ}
     (W : Set ((v : Icc (0 : ℝ) H.horizon) × (H.stageAt v).Carrier))
     (hW : ∀ z ∈ W, ∃ (hav : a ≤ z.1), z.1 ≤ t ∧
       ∃ A : BackwardPointTrace H (H.activeStage a) (H.activeStage z.1)
@@ -54,15 +54,14 @@ end
 
 end
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -72,7 +71,7 @@ universe u
 
 theorem blowup_datum (N : ℝ) (hN : 1 ≤ N) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
-      ∀ (w : ℝ) (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
+      ∀ (w : ℝ) (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
         (x0 : (H.stageAt top).Carrier) (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0),
@@ -86,7 +85,7 @@ theorem blowup_datum (N : ℝ) (hN : 1 ≤ N) :
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
             SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         (∃ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top), (a : ℝ) < v ∧
           ∃ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
@@ -110,7 +109,7 @@ theorem blowup_datum (N : ℝ) (hN : 1 ≤ N) :
                 (scaleMetric Q hQ (H.stageMetric (H.activeStage ts) ts)) y D,
             ∀ s : ℝ, 0 < s → s ≤ D →
               ENNReal.ofReal (w / 10 * (2 / 17) ^ 3 / Real.exp (25 / 16) * s ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel (H.stageAt ts).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt ts).Carrier
                   (scaleMetric Q hQ (H.stageMetric (H.activeStage ts) ts))
                   (riemannianBallOf (scaleMetric Q hQ (H.stageMetric (H.activeStage ts) ts)) x s) := by
   classical

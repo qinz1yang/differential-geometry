@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Coordinates.Lo
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 
 noncomputable section
@@ -18,8 +17,7 @@ namespace DifferentialGeometry.Geometry.Connection
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -245,7 +243,7 @@ theorem coordGInvMdiff
     (k l : CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I 𝓘(Real, Real)
       (fun y : M =>
-        inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
+        MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
           (extChartAt I x₀ y)) x := by
   let e := coordinateTrivializationAt (I := I) x₀
   let b := Module.finBasis Real E
@@ -258,7 +256,7 @@ theorem coordGInvMdiff
       (by simp)
   have heq :
       (fun y : M =>
-        inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
+        MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
           (extChartAt I x₀ y))
         =ᶠ[nhds x]
       fun y : M => localInvMetricCoeff (I := I) e b g k l y := by
@@ -266,12 +264,12 @@ theorem coordGInvMdiff
     have hyCoord : y ∈ coordinateFrameSet (I := I) x₀ := by
       simpa [e, coordinateFrameSet, coordinateTrivializationAt] using hy
     have hflat :
-        metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ y) =
+        MetricCompatibility.metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ y) =
           localMetricFlatBasis (I := I) e b g y := by
       ext v w
-      rw [flatChart_apply (I := I) g x₀ hyCoord v w]
+      rw [MetricCompatibility.flatChart_apply (I := I) g x₀ hyCoord v w]
       rw [localMetricFlatBasis_eq_inner (I := I) e b g hy v w]
-    unfold inverseMetricFlatModelInChartComponent localInvMetricCoeff
+    unfold MetricCompatibility.inverseMetricFlatModelInChartComponent localInvMetricCoeff
     rw [hflat]
     simp [e, b, coordCLM]
   exact hlocal.congr_of_eventuallyEq heq

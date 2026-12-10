@@ -13,7 +13,7 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 universe u v w
 private abbrev PreparedIC := (𝓡 2).prod 𝓘(ℝ)
 
@@ -62,7 +62,7 @@ theorem exists_uniform_prepared_collar_correspondence :
             d'.map = d.recenteringMap (cuttingSign_sq b) hrec ∧ d'.retainedSide = true ∧
             |metricScalarAt g (d.offsetPoint (cuttingSign_sq b)) / metricScalarAt g x₀ - 1| ≤ c * δ ∧
             ∃ out : CanonicalStaticInsertionWitness d' A hA D m ε,
-              StaticInsertionAdditionalProperties C out ∧
+              DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C out ∧
               ∀ (q : positiveCuttingCylinder (preparedCapWidth c δ)),
                 ∃ qorig : bufferedCylinder δ, qorig.val = (q.val.1, Topology.boolSign b + Topology.boolSign b * q.val.2) ∧
                   ∃ qnew : openCylinder (c * δ)⁻¹, qnew.val = q.val ∧
@@ -82,4 +82,4 @@ theorem exists_uniform_prepared_collar_correspondence :
   let qnew := Opens.inclusion (positiveCuttingCylinder_subset_controlled hwidth.2.2.le) q
   exact ⟨qorig, cuttingCollarCylinderMap_val hδ b _, qnew, rfl,
     preparedDatum_positive_collar d b hrec d' hmap hside hwidth.2.1 hwidth.2.2.le q⟩
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

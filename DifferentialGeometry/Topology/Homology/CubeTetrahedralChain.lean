@@ -80,7 +80,7 @@ private theorem integralChainHom_injective (n : ℕ) :
       DifferentialGeometry.Topology.integralChainHom n y) := by
   intro y z h
   have h' := congrArg (fun phi => phi (ULift.up (1 : ℤ))) h
-  erw [Topology.SimplexDegree.integralChainHom_apply_one, Topology.SimplexDegree.integralChainHom_apply_one] at h'
+  erw [DifferentialGeometry.Topology.Homology.integralChainHom_apply_one, DifferentialGeometry.Topology.Homology.integralChainHom_apply_one] at h'
   exact h'
 
 theorem hurewiczCubeChain_eq_integralChainHom_cubeTetrahedralChain (c : GenLoop (Fin 3) X x) :
@@ -88,7 +88,7 @@ theorem hurewiczCubeChain_eq_integralChainHom_cubeTetrahedralChain (c : GenLoop 
       (DifferentialGeometry.Topology.singularChainImageGen 3 c.val
         DifferentialGeometry.Topology.cubeTetrahedralChain) := by
   apply uliftCoefficients_hom_ext
-  erw [hurewiczCubeChain_apply_one c, Topology.SimplexDegree.integralChainHom_apply_one]
+  erw [hurewiczCubeChain_apply_one c, DifferentialGeometry.Topology.Homology.integralChainHom_apply_one]
 
 theorem cubeTetrahedralChain_image_boundary_eq_faces (c : GenLoop (Fin 3) X x) :
     (DifferentialGeometry.Topology.integralSingularChains X).d 3 2
@@ -123,7 +123,6 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X] {x : X}
 

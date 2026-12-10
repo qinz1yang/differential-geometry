@@ -12,27 +12,24 @@ public section
 noncomputable section
 
 open scoped Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature
 
 theorem exists_metricScalarAt_ne_zero :
-    ∃ g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace, ∃ x : DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace, metricScalarAt g x ≠ 0 :=
-  ⟨DifferentialGeometry.Geometry.Neck.StandardCap.metric, 0, by
-    rw [DifferentialGeometry.Geometry.Neck.StandardCap.metricScalarAt_zero]
+    ∃ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, ∃ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, metricScalarAt g x ≠ 0 :=
+  ⟨DifferentialGeometry.Geometry.Neck.metric, 0, by
+    rw [DifferentialGeometry.Geometry.Neck.metricScalarAt_zero]
     norm_num⟩
 
 theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
-    ∃ g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace,
-      (∀ x : DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace, metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) (M := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) g x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) (M := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace)) ∧
-      ∃ x : DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace, metricScalarAt g x ≠ 0 :=
-  ⟨DifferentialGeometry.Geometry.Neck.StandardCap.metric,
-    fun x => DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x,
+    ∃ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,
+      (∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) g x ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) ∧
+      ∃ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, metricScalarAt g x ≠ 0 :=
+  ⟨DifferentialGeometry.Geometry.Neck.metric,
+    fun x => DifferentialGeometry.Geometry.Curvature.metric_curvatureOperator_nonnegative x,
     0, by
-      rw [DifferentialGeometry.Geometry.Neck.StandardCap.metricScalarAt_zero]
+      rw [DifferentialGeometry.Geometry.Neck.metricScalarAt_zero]
       norm_num⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature

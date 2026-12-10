@@ -12,9 +12,9 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -45,7 +45,7 @@ theorem isClosed_unitTangent_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
     (VectorBundle.continuous_totalSpace_smul (𝕜 := ℝ) (F := E) (V := TangentSpace I)).comp
       ((continuous_const.dist hb).prodMk hv)
   have hend : Continuous (fun z => expMapIntrinsic (I := I) g hEnorm (b z)
-      (dist n (b z) • v z)) := (intrinsicExp_smooth (I := I) g hEnorm).continuous.comp hscale
+      (dist n (b z) • v z)) := (Intrinsic.intrinsicExp_smooth (I := I) g hEnorm).continuous.comp hscale
   have hset : {z : MetricUnitTangent (I := I) g |
       intrinsicGeodesic (I := I) g hEnorm (b z) (v z) (dist n (b z)) = n} =
       {z | expMapIntrinsic (I := I) g hEnorm (b z) (dist n (b z) • v z) = n} := by

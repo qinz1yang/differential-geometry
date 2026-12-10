@@ -11,13 +11,13 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hmetric_pt {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hmetric_pt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last)
     (t : Icc (0 : ℝ) (F.tower.history n).horizon) (ht0 : 0 < (t : ℝ))

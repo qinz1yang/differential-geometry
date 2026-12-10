@@ -7,9 +7,9 @@ public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 public section
 
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -58,4 +58,4 @@ theorem riemannianVolumeMeasure_ball_eq_of_le_deck_displacement
   exact (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_eq_of_le_deck_displacement
     ĝ g hp proj_isCoveringMap hpull hfiber hiso x r hx').2
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

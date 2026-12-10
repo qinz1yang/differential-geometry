@@ -56,7 +56,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -126,15 +126,15 @@ private theorem isLocalDiffeomorph_circleExp :
     IsLocalDiffeomorph 𝓘(ℝ, ℝ) (𝓡 1) ∞ Circle.exp := by
   let D := (ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℝ)
     (Units.mk0 (1 / (2 * Real.pi)) (by positivity))).toDiffeomorph
-  have he : AnnulusStraightening.cexp ∘ D = Circle.exp := by
+  have he : Seifert.cexp ∘ D = Circle.exp := by
     funext t
-    rw [Function.comp_apply, AnnulusStraightening.cexp_eq]
+    rw [Function.comp_apply, Seifert.cexp_eq]
     change Circle.exp (2 * Real.pi * ((1 / (2 * Real.pi)) * t)) = Circle.exp t
     congr 1
     field_simp
   rw [← he]
   exact DifferentialGeometry.isLocalDiffeomorph_comp
-    AnnulusStraightening.isLocalDiffeomorph_cexp D.isLocalDiffeomorph
+    Seifert.isLocalDiffeomorph_cexp D.isLocalDiffeomorph
 
 private theorem isLocalDiffeomorph_mobiusBandCover :
     IsLocalDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞ mobiusBandCover := by
@@ -145,7 +145,7 @@ private theorem isLocalDiffeomorph_mobiusBandCover :
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hE
   have hP : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
       (mobiusBandCover ∘ Prod.map Circle.exp id) q := by
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (Filter.Eventually.of_forall (fun a : ℝ × ℝ => mobiusBandCover_exp a.1 a.2))
     exact isLocalDiffeomorph_mobiusProj q
   have h := DifferentialGeometry.isLocalDiffeomorphAt_of_comp hP hE
@@ -169,7 +169,7 @@ private theorem mobiusIntervalCoordinates_norm (p : Circle × ℝ)
   constructor <;> linarith [hsq.1, hsq.2]
 
 theorem isLocalDiffeomorph_mobiusRegularBaseParam :
-    IsLocalDiffeomorph ((𝓡 1).prod (𝓡∂ 1)) (SurfaceModel.model mobiusSurface.{u}.kind)
+    IsLocalDiffeomorph ((𝓡 1).prod (𝓡∂ 1)) (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind)
       ∞ mobiusRegularBaseParam.{u} := by
   intro p
   let : ChartedSpace (EuclideanHalfSpace 2) mobiusSurface.{u}.Carrier :=
@@ -192,18 +192,18 @@ theorem isLocalDiffeomorph_mobiusRegularBaseParam :
     rwa [← hright w] at h
   let R : mobiusSurface.{u}.Carrier → MobiusCoverBase := fun w =>
     ((γ.symm w.val).1, Set.projIcc 0 1 zero_le_one (((γ.symm w.val).2 + 1) / 2))
-  have hraw : ContMDiff (SurfaceModel.model mobiusSurface.{u}.kind)
+  have hraw : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind)
       ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ (fun w : V => γ.symm w.val.val) := by
     change ContMDiff (𝓡∂ 2) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
       (fun w : V => γ.symm w.val.val)
     exact γ.symm.contMDiffOn.comp_contMDiff
       (mobiusAtlas.contMDiff_subtype_val.comp contMDiff_subtype_val)
       (fun w => w.property)
-  have hreal : ContMDiff (SurfaceModel.model mobiusSurface.{u}.kind)
+  have hreal : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind)
       𝓘(ℝ, ℝ) ∞ (fun w : V => ((γ.symm w.val.val).2 + 1) / 2) :=
     ((contMDiff_snd.comp hraw).add contMDiff_const).div₀ contMDiff_const
       (fun w => by norm_num)
-  have hinterval : ContMDiff (SurfaceModel.model mobiusSurface.{u}.kind) (𝓡∂ 1) ∞
+  have hinterval : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind) (𝓡∂ 1) ∞
       (fun w : V => (R w.val).2) := by
     apply contMDiff_iff_comp_subtypeVal_Icc.mpr
     refine ⟨(continuous_projIcc (a := (0 : ℝ)) (b := 1) (h := zero_le_one)).comp
@@ -211,7 +211,7 @@ theorem isLocalDiffeomorph_mobiusRegularBaseParam :
     convert hreal using 1
     funext w
     exact congrArg Subtype.val (Set.projIcc_of_mem zero_le_one (hbound w))
-  have hRsmooth : ContMDiff (SurfaceModel.model mobiusSurface.{u}.kind)
+  have hRsmooth : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind)
       ((𝓡 1).prod (𝓡∂ 1)) ∞ (fun w : V => R w.val) :=
     (contMDiff_fst.comp hraw).prodMk hinterval
   have hRi (w : V) : mobiusBaseIntervalCoordinates (R w.val) = γ.symm w.val.val := by
@@ -221,7 +221,7 @@ theorem isLocalDiffeomorph_mobiusRegularBaseParam :
     rw [Set.projIcc_of_mem zero_le_one (hbound w)]
     ring
   let Φ : PartialDiffeomorph ((𝓡 1).prod (𝓡∂ 1))
-      (SurfaceModel.model mobiusSurface.{u}.kind) MobiusCoverBase mobiusSurface.{u}.Carrier ∞ :=
+      (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind) MobiusCoverBase mobiusSurface.{u}.Carrier ∞ :=
     { toFun := mobiusRegularBaseParam
       invFun := R
       source := mobiusBaseIntervalCoordinates ⁻¹' γ.source
@@ -288,10 +288,10 @@ private theorem twistedCoverProjection_apply (p : MobiusCoverBase × Circle) :
 
 theorem contMDiff_twistedCoverProjection
     (hl : IsLocalDiffeomorph mobiusTwistedCoverModel C.model ∞ Ψ) :
-    ContMDiff C.model (SurfaceModel.model mobiusSurface.{u}.kind) ∞
+    ContMDiff C.model (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind) ∞
       (twistedCoverProjection Ψ honto) := by
   have hcomp : ContMDiff mobiusTwistedCoverModel
-      (SurfaceModel.model mobiusSurface.{u}.kind) ∞
+      (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind) ∞
       (twistedCoverProjection Ψ honto ∘ Ψ) := by
     convert contMDiff_mobiusRegularBaseParam.comp contMDiff_fst using 1
     funext p
@@ -311,7 +311,7 @@ theorem exists_twistedCoverTrivialization
     (b : mobiusSurface.{u}.Carrier) :
     ∃ V : TopologicalSpace.Opens mobiusSurface.{u}.Carrier, b ∈ V ∧
     ∃ e : ↥(TopologicalSpace.Opens.comap (twistedCoverProjectionMap Ψ honto hrel hl) V)
-        ≃ₘ⟮C.model, (SurfaceModel.model mobiusSurface.{u}.kind).prod (𝓡 1)⟯ (V × Circle),
+        ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind).prod (𝓡 1)⟯ (V × Circle),
       ∀ x, (e x).1.val = (twistedCoverProjectionMap Ψ honto hrel hl) x.val := by
   let sigma : MobiusCoverBase ≃ MobiusCoverBase :=
     { toFun := mobiusTwistedBaseDeck
@@ -345,7 +345,7 @@ theorem exists_twistedCoverTrivialization
     exact hrel x y
   obtain ⟨V, hb, e, he⟩ :=
     Fibration.exists_fibreBundle_of_freeInvolution
-      (IP := ((𝓡 1).prod (𝓡∂ 1))) (IF := 𝓡 1) (IM := SurfaceModel.model mobiusSurface.{u}.kind)
+      (IP := ((𝓡 1).prod (𝓡∂ 1))) (IF := 𝓡 1) (IM := Geometrization.GraphPresentation.SurfaceModel.model mobiusSurface.{u}.kind)
       (IC := C.model) (B := MobiusCoverBase) (F := Circle)
       (M := mobiusSurface.{u}.Carrier) (C := (⊤ : TopologicalSpace.Opens C.Carrier))
       sigma alpha mobiusRegularBaseParam q0 (twistedCoverProjectionMap Ψ honto hrel hl)
@@ -366,7 +366,7 @@ theorem exists_circleFibration_of_mobiusCover
     (hl : IsLocalDiffeomorph (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) C.model ∞ Ψ)
     (honto : Function.Surjective Ψ)
     (hrel : ∀ p q, Ψ p = Ψ q ↔ q = p ∨ q = mobiusTwistedDeck p) :
-    ∃ F : CircleFibration C ⊤, ∃ hbase : F.base = mobiusSurface.{u},
+    ∃ F : Geometrization.GraphPresentation.CircleFibration C ⊤, ∃ hbase : F.base = mobiusSurface.{u},
       ∀ p, hbase ▸ F.projection ⟨Ψ p, Set.mem_univ (Ψ p)⟩ =
         mobiusRegularBaseParam.{u} p.1 := by
   choose V hV e he using exists_twistedCoverTrivialization Ψ honto hrel hl
@@ -378,7 +378,7 @@ theorem exists_circleFibration_of_mobiusCover
     refine ⟨⟨Ψ (a, 1), mem_univ (Ψ (a, 1))⟩, ?_⟩
     exact (twistedCoverProjection_apply Ψ honto hrel (a, 1)).trans
       (Function.surjInv_eq mobiusRegularBaseParam_surjective b)
-  let F : CircleFibration C ⊤ :=
+  let F : Geometrization.GraphPresentation.CircleFibration C ⊤ :=
     { base := mobiusSurface
       projection := P
       surjective := hPonto

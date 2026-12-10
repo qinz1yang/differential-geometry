@@ -8,17 +8,17 @@ noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -82,12 +82,12 @@ theorem tensorChartComponentRaw_smul_pou
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (pouSmul (I := I) (M := M) g r s α S) α Idx Jdx =
       fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x := by
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x := by
   funext x
-  unfold tensorChartComponentRaw tensorTrivProj
+  unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
   rw [pouSmul_toSection_apply, ContinuousLinearMap.map_smul,
     ContinuousLinearMap.map_smul, smul_eq_mul]
 
@@ -98,9 +98,9 @@ theorem tensorChartComponentRaw_pouSmul_eq_tensorChartComponentPou
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (pouSmul (I := I) (M := M) g r s α S) α Idx Jdx =
-      tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx := by
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx := by
   rw [tensorChartComponentRaw_smul_pou (I := I) (M := M) g r s α S Idx Jdx]
   rfl
 
@@ -128,18 +128,18 @@ theorem pouSmul_tsupport_subset_chartSource
     intro hweight_zero
     exact hx (by rw [hweight_zero, zero_smul])
   refine (closure_mono h_support_sub).trans ?_
-  exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate
+  exact (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate
     I M) α
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponent_eq_tensorComponentEuclid_pouSmul
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s) (P₀ : CompIdx E r s) :
-    tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2 =
+    (S : SmoothCcTensor g r s) (P₀ : Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv.CompIdx E r s) :
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2 =
       tensorComponentEuclid (I := I) (M := M) g r s
         (pouSmul (I := I) (M := M) g r s α S) α P₀ := by
-  rw [tensorComponentEuclid_def, tensorChartComponent_def,
+  rw [tensorComponentEuclid_def, DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def,
     tensorChartComponentRaw_pouSmul_eq_tensorChartComponentPou
       (I := I) (M := M) g r s α S P₀.1 P₀.2]
 
@@ -149,22 +149,22 @@ theorem tensorChartComponent_isSmoothWeakSolution
     (S F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv.CompIdx E r s)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (hS_K : tsupport
-        (tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2) ⊆ K)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2) ⊆ K)
     (hweak : ∀ v : SmoothCcTensor g r s,
-      ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s
+      ∫ x, Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s
             (pouSmul (I := I) (M := M) g r s α S) v x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) :
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) :
     (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
-      (tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2)
       (tensorComponentWeakRHS (I := I) (M := M) g r s
         (pouSmul (I := I) (M := M) g r s α S) F α P₀) := by
   classical
   have hcomp_eq :
-      tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2 =
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2 =
         tensorComponentEuclid (I := I) (M := M) g r s
           (pouSmul (I := I) (M := M) g r s α S) α P₀ :=
     tensorChartComponent_eq_tensorComponentEuclid_pouSmul
@@ -182,9 +182,9 @@ theorem tensorChartComponent_isSmoothWeakSolution
     (pouSmul (I := I) (M := M) g r s α S) F α hK hK_target P₀
     hpou_support hF_support hpou_K hweak
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component
 
 end

@@ -17,7 +17,7 @@ namespace Schoenflies
 theorem IsArcBetween.mem_nhdsWithin_of_subarc {A B : Set Plane} {p q r : Plane}
     (hA : IsArcBetween A p q) (hB : IsArcBetween B p r) (hBA : B ⊆ A) :
     B ∈ 𝓝[A] p :=
-  DifferentialGeometry.Topology.Arc.IsArcBetween.mem_nhdsWithin_of_subarc hA hB hBA
+  DifferentialGeometry.Topology.Path.IsArcBetween.mem_nhdsWithin_of_subarc hA hB hBA
 
 theorem exists_polygonal_subarcs_of_polygonal_subsets
     {f : ℝ → Plane} (hf : ContinuousOn f unitInterval) (hi : InjOn f unitInterval)

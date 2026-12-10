@@ -23,16 +23,16 @@ end
 section
 noncomputable section
 open Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.SolutionFamily
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  [CompactSpace M] {D : RealTimeInterval}
+  [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_first_scalar_derivative_contact_above_scalar_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : SolutionFamily (I := I) (M := M)) (hS : RicciFlow.IsSolutionOn S D)
     {a b C q Q : ℝ} (hab : a ≤ b) (hinterval : Icc a b ⊆ D.regular)
     (hC : 0 < C) (hq : 0 < q) (hqQ : q ≤ Q)
     (hinitial : ∀ x : M,
@@ -132,7 +132,7 @@ theorem exists_first_scalar_derivative_contact_above_scalar_bound
     rw [max_eq_right hy] at hb
     exact ⟨hconvert τ y hy (sub_nonpos.mp hb.1), sub_nonpos.mp hb.2⟩
 
-end DifferentialGeometry.RicciFlow.SolutionFamily
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 end
 end

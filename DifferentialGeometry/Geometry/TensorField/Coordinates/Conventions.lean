@@ -60,10 +60,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates
 
-open Bundle Module
+
+open _root_.Bundle Module
 open scoped Manifold ContDiff Topology BigOperators
 
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K]
@@ -151,13 +151,13 @@ end Components
 
 section Contractions
 
-attribute [simp] DifferentialGeometry.Tensor0SBundle.model_contract_trace_apply
+attribute [simp] DifferentialGeometry.Geometry.TensorField.Algebra.model_contract_trace_apply
 
 @[simp]
 theorem contract_contravariant_first_model_apply
     {r : Nat} (alpha : Tensor0SModel 1 K E) (beta : Tensor0SModel r K E)
     (v : Fin (1 + r) -> E) :
-    modelTensorWithCovectorFirst (𝕜 := K) (E := E) r alpha beta v =
+    TensorField.Algebra.modelTensorWithCovectorFirst (𝕜 := K) (E := E) r alpha beta v =
       alpha (v ∘ Fin.castAdd r) * beta (v ∘ Fin.natAdd 1) := by
   change Bundle.continuousMultilinearMap.modelProduct 1 r alpha beta v =
     alpha (v ∘ Fin.castAdd r) * beta (v ∘ Fin.natAdd 1)
@@ -165,5 +165,5 @@ theorem contract_contravariant_first_model_apply
 
 end Contractions
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Coordinates

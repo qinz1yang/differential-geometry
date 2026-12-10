@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Function DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 

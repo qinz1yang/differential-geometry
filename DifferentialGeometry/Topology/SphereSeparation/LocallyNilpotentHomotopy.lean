@@ -19,10 +19,10 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 variable {R : Type*} [CommRing R]
 
-def ModuleEndomorphism.IsLocallyNilpotent {M : ModuleCat R} (f : M ⟶ M) : Prop :=
+def IsLocallyNilpotent {M : ModuleCat R} (f : M ⟶ M) : Prop :=
   ∀ x : M, ∃ k : ℕ, (f^[k]) x = 0
 
-namespace ModuleEndomorphism
+
 
 protected theorem IsLocallyNilpotent.congr {M : ModuleCat R} {f g : M ⟶ M}
     (hf : IsLocallyNilpotent f) (hfg : f = g) : IsLocallyNilpotent g := by
@@ -45,35 +45,35 @@ theorem iterate_smul {M : ModuleCat R} (f : M ⟶ M) (k : ℕ) (r : R) (x : M) :
 
 def locallyNilpotentSubmodule {M : ModuleCat R} (f : M ⟶ M) :
     Submodule R M :=
-  DifferentialGeometry.Module.End.locallyNilpotentSubmodule f.hom
+  DifferentialGeometry.Topology.Homology.Algebra.Module.End.locallyNilpotentSubmodule f.hom
 
 theorem locallyNilpotentSubmodule_eq_moduleEnd {M : ModuleCat R} (f : M ⟶ M) :
     locallyNilpotentSubmodule f =
-      DifferentialGeometry.Module.End.locallyNilpotentSubmodule f.hom :=
+      DifferentialGeometry.Topology.Homology.Algebra.Module.End.locallyNilpotentSubmodule f.hom :=
   rfl
 
 @[simp]
 theorem mem_locallyNilpotentSubmodule_iff {M : ModuleCat R} (f : M ⟶ M)
     (x : M) :
     x ∈ locallyNilpotentSubmodule f ↔ ∃ k : ℕ, (f^[k]) x = 0 :=
-  DifferentialGeometry.Module.End.mem_locallyNilpotentSubmodule_iff f.hom x
+  DifferentialGeometry.Topology.Homology.Algebra.Module.End.mem_locallyNilpotentSubmodule_iff f.hom x
 
 theorem isLocallyNilpotent_of_span
     {M : ModuleCat R} (f : M ⟶ M) (S : Set M)
     (hspan : Submodule.span R S = ⊤)
     (hS : ∀ x ∈ S, ∃ k : ℕ, (f^[k]) x = 0) :
     IsLocallyNilpotent f :=
-  DifferentialGeometry.Module.End.isLocallyNilpotent_of_span
+  DifferentialGeometry.Topology.Homology.Algebra.Module.End.isLocallyNilpotent_of_span
     f.hom S hspan hS
 
-end ModuleEndomorphism
+
 
 variable {K : ChainComplex (ModuleCat R) ℕ}
 
 theorem locallyNilpotent_cyclesMap_of_f
     (T : K ⟶ K) (n : ℕ)
-    (hT : ModuleEndomorphism.IsLocallyNilpotent (T.f n)) :
-    ModuleEndomorphism.IsLocallyNilpotent
+    (hT : SphereSeparation.IsLocallyNilpotent (T.f n)) :
+    SphereSeparation.IsLocallyNilpotent
       (HomologicalComplex.cyclesMap T n) := by
   intro z
   obtain ⟨k, hk⟩ := hT (K.iCycles n z)
@@ -98,9 +98,9 @@ theorem locallyNilpotent_cyclesMap_of_f
 
 theorem locallyNilpotent_homologyMap_of_cyclesMap
     (T : K ⟶ K) (n : ℕ)
-    (hT : ModuleEndomorphism.IsLocallyNilpotent
+    (hT : SphereSeparation.IsLocallyNilpotent
       (HomologicalComplex.cyclesMap T n)) :
-    ModuleEndomorphism.IsLocallyNilpotent
+    SphereSeparation.IsLocallyNilpotent
       (HomologicalComplex.homologyMap T n) := by
   intro x
   obtain ⟨z, rfl⟩ :=
@@ -126,15 +126,15 @@ theorem locallyNilpotent_homologyMap_of_cyclesMap
 
 theorem locallyNilpotent_homologyMap_of_f
     (T : K ⟶ K) (n : ℕ)
-    (hT : ModuleEndomorphism.IsLocallyNilpotent (T.f n)) :
-    ModuleEndomorphism.IsLocallyNilpotent
+    (hT : SphereSeparation.IsLocallyNilpotent (T.f n)) :
+    SphereSeparation.IsLocallyNilpotent
       (HomologicalComplex.homologyMap T n) :=
   locallyNilpotent_homologyMap_of_cyclesMap T n
     (locallyNilpotent_cyclesMap_of_f T n hT)
 
 theorem exactAt_of_homotopic_id_of_locallyNilpotent
     (T : K ⟶ K) (h : _root_.Homotopy T (𝟙 K)) (n : ℕ)
-    (hT : ModuleEndomorphism.IsLocallyNilpotent (T.f n)) :
+    (hT : SphereSeparation.IsLocallyNilpotent (T.f n)) :
     K.ExactAt n := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   rw [ModuleCat.isZero_iff_subsingleton]
@@ -152,7 +152,7 @@ theorem exactAt_of_homotopic_id_of_locallyNilpotent
 
 theorem exact_of_homotopic_id_of_degreewiseLocallyNilpotent
     (T : K ⟶ K) (h : _root_.Homotopy T (𝟙 K))
-    (hT : ∀ n : ℕ, ModuleEndomorphism.IsLocallyNilpotent (T.f n)) :
+    (hT : ∀ n : ℕ, SphereSeparation.IsLocallyNilpotent (T.f n)) :
     ∀ n : ℕ, K.ExactAt n :=
   fun n ↦ exactAt_of_homotopic_id_of_locallyNilpotent T h n (hT n)
 
@@ -191,7 +191,7 @@ theorem locallyNilpotent_chainCokernelEndomorphism
     (n : ℕ)
     (heventual : ∀ x : B.X n, ∃ k : ℕ,
       (cokernel.π i).f n (((TB.f n)^[k]) x) = 0) :
-    ModuleEndomorphism.IsLocallyNilpotent
+    SphereSeparation.IsLocallyNilpotent
       ((chainCokernelEndomorphism i TA TB h).f n) := by
   intro y
   obtain ⟨x, rfl⟩ :=
@@ -243,7 +243,7 @@ theorem quasiIso_of_cokernel_locallyNilpotent_homotopic_id
     {A B : ChainComplex (ModuleCat R) ℕ} (i : A ⟶ B) [Mono i]
     (T : cokernel i ⟶ cokernel i)
     (h : _root_.Homotopy T (𝟙 (cokernel i)))
-    (hT : ∀ n : ℕ, ModuleEndomorphism.IsLocallyNilpotent (T.f n)) :
+    (hT : ∀ n : ℕ, SphereSeparation.IsLocallyNilpotent (T.f n)) :
     QuasiIso i :=
   quasiIso_of_cokernel_acyclic i
     (exact_of_homotopic_id_of_degreewiseLocallyNilpotent T h hT)

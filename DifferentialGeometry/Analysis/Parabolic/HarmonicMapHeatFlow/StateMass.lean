@@ -5,20 +5,18 @@ public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Coeffi
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem bilin_coer_near
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -268,7 +266,7 @@ theorem harmonicMapFlowSpectralMassOperator_continuousOn
     funext u
     rfl
   rw [hfun]
-  exact integral_contOn_compact
+  exact Integration.Measure.Parametric.integral_contOn_compact
     (riemannianVolumeMeasure (I := I) (M := M) h)
     (fun u x => harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S u x)
     (isCompact_closedBall

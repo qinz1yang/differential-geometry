@@ -287,7 +287,7 @@ theorem exists_local_chart_perturbation_transverse
     exact φ.hasCompactSupport
   have hzero : (φ : P → ℝ) =ᶠ[𝓝 (r q₀)] 0 :=
     notMem_tsupport_iff_eventuallyEq.mp (fun h => (hφ h).2 (mem_singleton _))
-  let a := DifferentialGeometry.PartialDiffeomorph.extChartAt IQ ∞ q₀
+  let a := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt IQ ∞ q₀
   have hqa : q₀ ∈ a.source := mem_extChartAt_source q₀
   have hev : ∀ᶠ q in 𝓝 q₀,
       q ∈ a.source ∧ φ (l q) = 1 ∧ φ (r q) = 0 ∧ l q ∈ V ∧ r q ∈ V := by
@@ -363,9 +363,9 @@ theorem exists_finite_compact_coincidence_cover
   have hZ : IsCompact Z := hK.inter_right
     (isClosed_eq (hf.continuous.comp hl.continuous) (hf.continuous.comp hr.continuous))
   let e : Z → PartialDiffeomorph I 𝓘(ℝ, E) M E ∞ :=
-    fun i => DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ (f (l i))
+    fun i => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ (f (l i))
   let a : Z → PartialDiffeomorph IQ 𝓘(ℝ, EQ) Q EQ ∞ :=
-    fun i => DifferentialGeometry.PartialDiffeomorph.extChartAt IQ ∞ (i : Q)
+    fun i => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt IQ ∞ (i : Q)
   have hlocal (i : Z) : ∃ (ρ : P → ℝ) (U : Set Q) (B : Set P),
       ContMDiff IP 𝓘(ℝ) ∞ ρ ∧ HasCompactSupport ρ ∧
       (∀ x, ρ x ∈ Icc (0 : ℝ) 1) ∧ IsOpen U ∧ (i : Q) ∈ U ∧

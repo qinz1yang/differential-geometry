@@ -49,14 +49,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-structure RegularCutData (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure RegularCutData (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) where
   count : ℕ
   count_pos : 0 < count
   piece : Fin count → PieceFold W
@@ -89,7 +89,7 @@ structure RegularCutData (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W 
 
 namespace RegularCutData
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : RegularCutData W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : RegularCutData W E)
 
 abbrev Port := Fin D.seamCount × Bool ⊕ Fin n
 
@@ -480,7 +480,7 @@ theorem pieceDiffeomorph_apply (j : Fin D.count) (q : (D.piece j).Piece) :
 end RegularCutData
 
 theorem exists_torusPresentation_of_regularCutData {W : CompactCarrier.{u}} {n : ℕ}
-    {E : BoundaryTori W n} (D : RegularCutData W E) :
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : RegularCutData W E) :
     ∃ (T : TorusPresentation W) (hc : T.components.count = D.count),
       T.externalCount = n ∧ T.pairing.count = D.seamCount ∧
       (∀ i, Nonempty ((T.Component i).Carrier ≃ₘ⟮(T.Component i).model, 𝓡∂ 3⟯

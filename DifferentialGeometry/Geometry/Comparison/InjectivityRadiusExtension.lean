@@ -14,14 +14,14 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.CheegerGromovCompactness
+
+
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u
 
@@ -41,7 +41,7 @@ theorem exists_complete_metric_extension_with_injectivity
           0 < a → 0 < rho → a + rho ≤ R →
           IsCompact (riemannianClosedBallOf g x R) →
           (∀ y ∈ riemannianClosedBallOf g x R,
-            rho ^ 4 * Tensor0SBundle.normSq0S g y 4 (metricRm04At g y) ≤ 1) →
+            rho ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g y 4 (metricRm04At g y) ≤ 1) →
           (∀ y ∈ riemannianClosedBallOf g x a,
             ENNReal.ofReal (kappa * rho ^ Module.finrank Real E) ≤
               riemannianVolumeMeasure I M g (riemannianBallOf g y rho)) →
@@ -57,7 +57,7 @@ theorem exists_complete_metric_extension_with_injectivity
               Set.InjOn (fun v : TangentSpace I y => expMap g' y v)
                 {v | Real.sqrt (g'.inner y v v) < eta * rho} := by
   obtain ⟨iota, hiota, hinj⟩ :=
-    Riemannian.local_metric_injectivity
+    CheegerGromovTaylor.InjectivityRadius.local_metric_injectivity
       (I := I) hkappa
   refine ⟨iota, hiota, ?_⟩
   intro M _ _ _ _ _ _ g x a rho R ha hrho hR hcompact hcurv hvol
@@ -73,7 +73,7 @@ theorem exists_complete_metric_extension_with_injectivity
   have hcurvEq : ∀ m : Nat, ∀ z ∈ U,
       curvDerivNorm m g' z = curvDerivNorm m g z := by
     intro m z hz
-    exact DifferentialGeometry.CheegerGromovCompactness.curvDerivNorm_eq_of_metric_eventuallyEq
+    exact DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.curvDerivNorm_eq_of_metric_eventuallyEq
       g' g z (hloc z hz) m
   refine ⟨g', U, hcomplete, hU, hballU, heq, hle, hcurvEq, hclosed, ?_⟩
   intro y hy
@@ -91,7 +91,7 @@ theorem exists_complete_metric_extension_with_injectivity
     exact hvol y hy
   have hcontrol :
       ∀ z ∈ riemannianBallOf g' y rho,
-        rho ^ 4 * Tensor0SBundle.normSq0S g' z 4 (metricRm04At g' z) ≤ 1 := by
+        rho ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g' z 4 (metricRm04At g' z) ≤ 1 := by
     intro z hz
     rw [hballY] at hz
     have hzR : z ∈ riemannianClosedBallOf g x R :=
@@ -99,19 +99,19 @@ theorem exists_complete_metric_extension_with_injectivity
         (show riemannianEDistOf g y z ≤ ENNReal.ofReal rho from le_of_lt hz)
     have hzU : z ∈ U := hballU hzR
     have hnorm :=
-      DifferentialGeometry.CheegerGromovCompactness.curvDerivNormSq_eq_of_metric_eventuallyEq
+      DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.curvDerivNormSq_eq_of_metric_eventuallyEq
         g' g z (hloc z hzU) 0
     have hsq :
-        Tensor0SBundle.normSq0S g' z 4 (metricRm04At g' z) =
-          Tensor0SBundle.normSq0S g z 4 (metricRm04At g z) := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g' z 4 (metricRm04At g' z) =
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g z 4 (metricRm04At g z) := by
       change curvDerivNormSq 0 g' z = curvDerivNormSq 0 g z
       exact hnorm
     rw [hsq]
     exact hcurv z hzR
   exact hinj M g' hcomplete y rho hrho hcontrol hvol'
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison
 
 end

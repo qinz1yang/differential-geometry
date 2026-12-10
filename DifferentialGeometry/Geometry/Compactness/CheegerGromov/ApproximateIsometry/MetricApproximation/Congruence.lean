@@ -10,12 +10,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
+
 
 open scoped Manifold ContDiff _root_.Topology BigOperators ENNReal
-open Bundle Manifold
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -113,5 +112,5 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.congrSet {K K' : S
 
 end DataTransport
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation

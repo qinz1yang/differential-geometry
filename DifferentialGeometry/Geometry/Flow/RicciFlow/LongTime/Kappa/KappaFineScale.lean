@@ -18,10 +18,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def FineBarrierSpec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def FineBarrierSpec (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (a₀ E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0) (c : ℝ × ℝ × ℝ × ℕ) : Prop :=
-  0 < c.1 ∧ 0 < c.2.1 ∧ StandardCap.transitionEnd < c.2.2.1 ∧
-  ∀ (H : ObservedHistory.{u}), Nonempty (InitialIdentification P₀ g₀ H) →
+  0 < c.1 ∧ 0 < c.2.1 ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < c.2.2.1 ∧
+  ∀ (H : EventData.ObservedHistory.{u}), Nonempty (InitialIdentification P₀ g₀ H) →
   ∀ (parameters : CutoffParameters), parameters.recenterConstant ≤ Λ →
   ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
   ∀ (t : Icc (0 : ℝ) H.horizon) (W : ℝ), W ≤ E →
@@ -43,14 +43,14 @@ def FineBarrierSpec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     H.regularizedCost first (H.activeStage t) hle t (3 / a₀) 0 v p q < (A : WithTop ℝ) →
     q ∈ H.regularMinimizerEndpoints first (H.activeStage t) hle t (3 / a₀) v p
 
-theorem exists_fineBarrierSpec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem exists_fineBarrierSpec (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0) (hE : 0 ≤ E) (hr₀ : 0 < r₀) (hqcan : 0 < qcan)
     (hΛ : 0 < Λ) (hρ : 0 < ρ) :
     ∃ c : ℝ × ℝ × ℝ × ℕ,
       FineBarrierSpec P₀ g₀ (windowBarrierA₀ P₀ g₀) E A r₀ qcan Λ ρ Ctime c := by
   obtain ⟨ha₀, hinit, -⟩ := windowBarrierA₀_spec P₀ g₀
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, hbarrier⟩ :=
-    ObservedHistory.exists_window_regularCrossing_minimizer_of_fineCapRealization.{u}
+    EventData.ObservedHistory.exists_window_regularCrossing_minimizer_of_fineCapRealization.{u}
       A E r₀ qcan (windowBarrierA₀ P₀ g₀) Λ ρ Ctime hE hr₀ hqcan ha₀ hΛ hρ
   refine ⟨(δ₀, ε₀, R₀, m₀), hδ₀, hε₀, hR₀, ?_⟩
   intro H hid parameters hrecenter records t W hWE hδ hρp hderiv hfine p hball first hle v hvW
@@ -60,14 +60,14 @@ theorem exists_fineBarrierSpec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metr
   exact hbarrier H parameters hrecenter records hstart.1 hstart.2 t W hWE hδ hρp hderiv hfine
     p hball first hle v hvW q hcost
 
-def fineBarrierConsts (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def fineBarrierConsts (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0) : ℝ × ℝ × ℝ × ℕ :=
   if h : 0 ≤ E ∧ 0 < r₀ ∧ 0 < qcan ∧ 0 < Λ ∧ 0 < ρ then
     Classical.choose (exists_fineBarrierSpec P₀ g₀ E A r₀ qcan Λ ρ Ctime h.1 h.2.1
       h.2.2.1 h.2.2.2.1 h.2.2.2.2)
   else (1, 1, 1, 0)
 
-theorem fineBarrierConsts_spec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem fineBarrierConsts_spec (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {E A r₀ qcan Λ ρ : ℝ} (Ctime : ℝ≥0) (hE : 0 ≤ E) (hr₀ : 0 < r₀) (hqcan : 0 < qcan)
     (hΛ : 0 < Λ) (hρ : 0 < ρ) :
     FineBarrierSpec P₀ g₀ (windowBarrierA₀ P₀ g₀) E A r₀ qcan Λ ρ Ctime
@@ -78,33 +78,33 @@ theorem fineBarrierConsts_spec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metr
   exact Classical.choose_spec (exists_fineBarrierSpec P₀ g₀ E A r₀ qcan Λ ρ Ctime
     h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
 
-theorem exists_fineCapThreshold (fixed : StaticCapScaffold) (D' : ℝ) (m' : ℕ) (ε' : ℝ) :
-    ∃ δs : ℝ, 0 < δs ∧ (StandardCap.transitionEnd ≤ D' → 0 < ε' →
-      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s} {D ε : ℝ}
+theorem exists_fineCapThreshold (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (D' : ℝ) (m' : ℕ) (ε' : ℝ) :
+    ∃ δs : ℝ, 0 < δs ∧ (DifferentialGeometry.Geometry.Neck.transitionEnd ≤ D' → 0 < ε' →
+      ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s} {D ε : ℝ}
         {m : ℕ} {b : E.RetainedBoundaryIndex} (S : E.PresentedStaticCap fixed D m ε b),
         CanonicalInsertion S → S.delta ≤ δs →
           FineCapRealization S D' m' ε') := by
-  by_cases h : StandardCap.transitionEnd ≤ D' ∧ 0 < ε'
+  by_cases h : DifferentialGeometry.Geometry.Neck.transitionEnd ≤ D' ∧ 0 < ε'
   · obtain ⟨δs, hδs, hS⟩ := exists_fineCapRealization_of_canonicalInsertion.{u} fixed D' h.1 m' ε' h.2
     exact ⟨δs, hδs, fun _ _ => hS⟩
   · exact ⟨1, one_pos, fun hD hε => (h ⟨hD, hε⟩).elim⟩
 
-def fineCapThreshold.{v} (fixed : StaticCapScaffold) (D' : ℝ) (m' : ℕ) (ε' : ℝ) : ℝ :=
+def fineCapThreshold.{v} (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (D' : ℝ) (m' : ℕ) (ε' : ℝ) : ℝ :=
   Classical.choose (exists_fineCapThreshold.{v} fixed D' m' ε')
 
-theorem fineCapThreshold_spec (fixed : StaticCapScaffold) (D' : ℝ) (m' : ℕ) (ε' : ℝ) :
-    0 < fineCapThreshold.{u} fixed D' m' ε' ∧ (StandardCap.transitionEnd ≤ D' → 0 < ε' →
-      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s} {D ε : ℝ}
+theorem fineCapThreshold_spec (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (D' : ℝ) (m' : ℕ) (ε' : ℝ) :
+    0 < fineCapThreshold.{u} fixed D' m' ε' ∧ (DifferentialGeometry.Geometry.Neck.transitionEnd ≤ D' → 0 < ε' →
+      ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s} {D ε : ℝ}
         {m : ℕ} {b : E.RetainedBoundaryIndex} (S : E.PresentedStaticCap fixed D m ε b),
         CanonicalInsertion S → S.delta ≤ fineCapThreshold.{u} fixed D' m' ε' →
           FineCapRealization S D' m' ε') :=
   Classical.choose_spec (exists_fineCapThreshold.{u} fixed D' m' ε')
 
-def fineKappaConsts (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (ΛA Λrec : ℝ)
+def fineKappaConsts (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (ΛA Λrec : ℝ)
     (Eb r₀ qcan ρbar : ℝ → ℝ) (Ctime : ℝ≥0) (t : ℝ) : ℝ × ℝ × ℝ × ℕ :=
   fineBarrierConsts P₀ g₀ (Eb t) (ΛA * Eb t) (r₀ t) (qcan t) Λrec (ρbar t) Ctime
 
-def fineCapDelta (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (fixed : StaticCapScaffold)
+def fineCapDelta (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold)
     (ΛA Λrec : ℝ) (Eb r₀ qcan ρbar : ℝ → ℝ) (Ctime : ℝ≥0) (t : ℝ) : ℝ :=
   min (fineKappaConsts P₀ g₀ ΛA Λrec Eb r₀ qcan ρbar Ctime t).1
     (fineCapThreshold.{u} fixed
@@ -112,15 +112,15 @@ def fineCapDelta (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (fixed : S
       (fineKappaConsts P₀ g₀ ΛA Λrec Eb r₀ qcan ρbar Ctime t).2.2.2
       (fineKappaConsts P₀ g₀ ΛA Λrec Eb r₀ qcan ρbar Ctime t).2.1 / Λrec)
 
-theorem fineCapDelta_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
-    (fixed : StaticCapScaffold) (ΛA : ℝ) {Λrec : ℝ} (Eb r₀ qcan ρbar : ℝ → ℝ) (Ctime : ℝ≥0)
+theorem fineCapDelta_pos (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (ΛA : ℝ) {Λrec : ℝ} (Eb r₀ qcan ρbar : ℝ → ℝ) (Ctime : ℝ≥0)
     {t : ℝ} (hE : 0 ≤ Eb t) (hr₀ : 0 < r₀ t) (hqcan : 0 < qcan t) (hΛ : 0 < Λrec)
     (hρ : 0 < ρbar t) :
     0 < fineCapDelta P₀ g₀ fixed ΛA Λrec Eb r₀ qcan ρbar Ctime t :=
   lt_min (fineBarrierConsts_spec P₀ g₀ (A := ΛA * Eb t) Ctime hE hr₀ hqcan hΛ hρ).1
     (div_pos (fineCapThreshold_spec.{u} fixed _ _ _).1 hΛ)
 
-theorem fineWindowBarrier_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem fineWindowBarrier_slice {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (hid : Nonempty (InitialIdentification P g R.toHistory))
     (params : CutoffParameters) (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
     {E A r₀ qcan ρ : ℝ} (Ctime : ℝ≥0) (hE : 0 ≤ E) (hr₀ : 0 < r₀) (hqcan : 0 < qcan)
@@ -159,17 +159,17 @@ theorem fineWindowBarrier_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hspec := (fineBarrierConsts_spec P g (A := A) Ctime hE hr₀ hqcan hΛ hρ).2.2.2
   unfold sliceCost at hcost
   split_ifs at hcost with hle
-  · rw [ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor _ _ hle _
+  · rw [EventData.ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor _ _ hle _
       (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))] at hcost
     have hmem := hspec R.toHistory ⟨identification⟩ params le_rfl records t W hWE hδ hneck
       hderiv hfine x hball (R.toHistory.activeStage s) hle (Real.sqrt ((t : ℝ) - s)) hvW q hcost
     refine ⟨hle, ?_⟩
-    rw [ObservedHistory.regularMinimizerEndpoints_eq_of_scalar_lower_bound_le hfloor _ _ hle _
+    rw [EventData.ObservedHistory.regularMinimizerEndpoints_eq_of_scalar_lower_bound_le hfloor _ _ hle _
       (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))]
     exact hmem
   · exact absurd hcost (not_lt.mpr le_top)
 
-theorem surgeryActionBarrier_of_fineCap {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_fineCap {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -211,7 +211,7 @@ theorem surgeryActionBarrier_of_fineCap {P : OrientedThreeStage.{u}} {g : P.Metr
     rw [Real.sq_sqrt (by positivity)]
     ring
   have hball' : H.isParabolicallyRmControlledBall t x (r₀ t) :=
-    ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀t (hr₀nr.trans hϱ₀)
+    EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀t (hr₀nr.trans hϱ₀)
   have hthr := (fineCapThreshold_spec.{u} params.fixed
     (fineKappaConsts P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).2.2.1
     (fineKappaConsts P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).2.2.2

@@ -188,8 +188,8 @@ theorem IsPLCellOn.carriesFundamentalGroupOnto_boundary_of_annulus_end {M : Type
     {S B A A₀ A₁ D J T : Set M} (hS : IsPLCellOn 3 S B) (hD : IsPLCellOn 2 D J)
     (hA : IsAnnulusOn A A₀ A₁) (hAB : A ⊆ B) (hDB : D ⊆ B)
     (hJA : J ⊆ A) (h₀D : A₀ ⊆ D) (h₀J : Disjoint A₀ J) (hD₁ : Disjoint D A₁)
-    (hAT : A ⊆ T) (hcarry : CarriesFundamentalGroupOnto A₀ T) :
-    CarriesFundamentalGroupOnto J T := by
+    (hAT : A ⊆ T) (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₀ T) :
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T := by
   obtain ⟨f, hf, hfi, hfr⟩ := hA.exists_circle_embedding_first
   obtain ⟨F, hF, hFi, hFD, hF0, hF1⟩ :=
     hD.exists_annulus_embedding_to_inner_circle hf hfi hfr h₀D h₀J

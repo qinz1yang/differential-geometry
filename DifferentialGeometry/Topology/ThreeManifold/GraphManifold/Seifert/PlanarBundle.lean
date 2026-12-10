@@ -193,6 +193,8 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -206,7 +208,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def holeHeight (a b x : ℝ) : ℝ := b + Real.sqrt (1 / 4 - (x - a) ^ 2)
 
@@ -1179,7 +1181,7 @@ private theorem fibreGood_loc (F : CircleFibration C U)
 
 private theorem isGloballyTrivial_of_fibreGood_univ (F : CircleFibration C U)
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
-    (h : FibreGood F o univ) : CircleFibration.IsGloballyTrivial F := by
+    (h : FibreGood F o univ) : Seifert.IsGloballyTrivial F := by
   obtain ⟨hV, τ, -⟩ := h
   let V : TopologicalSpace.Opens F.base.Carrier := ⟨univ, hV⟩
   have hb : ∀ y, y ∈ V := fun y => mem_univ y
@@ -1225,12 +1227,12 @@ private theorem fibreGood_glue (F : CircleFibration C U)
     exact hx
   exact ⟨hV₁.union hV₂, τ.restrict hle, hτ.restrict hle⟩
 
-theorem CircleFibration.isGloballyTrivial_of_planarEmbedding (F : CircleFibration C U) {k : ℕ}
+theorem isGloballyTrivial_of_planarEmbedding (F : CircleFibration C U) {k : ℕ}
     (hk : k ∈ ({1, 2, 3} : Finset ℕ)) {ε : F.base.Carrier → ℂ}
     (hε : _root_.Topology.IsEmbedding ε)
     (hεs : ContMDiff (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℂ) ∞ ε)
     (hbij : ∀ x, Function.Bijective (mfderiv (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℂ) ε x))
-    (hrange : range ε = planarModel k) : CircleFibration.IsGloballyTrivial F := by
+    (hrange : range ε = planarModel k) : Seifert.IsGloballyTrivial F := by
   let o := complexPullbackOrientation hεs hbij
   have hgood := planarSweep hε hεs hk hrange (FibreGood F o) (fibreGood_mono F o)
     (fibreGood_loc F o) (fibreGood_glue F o)
@@ -1248,10 +1250,10 @@ theorem circleBundlesOverPlanarBases_planar (C : CompactCarrier.{u})
   have hrange : range (fun y => P.embedding (e y)) = planarModel k := by
     rw [← P.range_embedding]
     exact e.surjective.range_comp P.embedding
-  exact CircleFibration.exists_product_of_isGloballyTrivial
-    (CircleFibration.isGloballyTrivial_of_planarEmbedding F hk
+  exact Seifert.exists_product_of_isGloballyTrivial
+    (Seifert.isGloballyTrivial_of_planarEmbedding F hk
       (P.isSmoothEmbedding.isEmbedding.comp e.toHomeomorph.isEmbedding)
       (P.isSmoothEmbedding.contMDiff.comp e.contMDiff) (bijective_mfderiv_planarEmbedding F P e)
       hrange) P e
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

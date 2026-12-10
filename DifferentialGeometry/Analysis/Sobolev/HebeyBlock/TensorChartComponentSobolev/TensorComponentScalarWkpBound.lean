@@ -17,12 +17,10 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open Analysis.Laplacian.SmoothFChartResidualBilinearBound
+open DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,57 +43,57 @@ private lemma chartPushed_pou_mul_smooth_compactSupport
       ContDiff ℝ (⊤ : ℕ∞) v ∧ HasCompactSupport v ∧
       tsupport v ⊆ chartTargetEuclid (I := I) (M := M) β ∧
       (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β f)
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) β f)
         =ᵐ[(volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) β)] v := by
   classical
   set g_M : M → ℝ := fun x =>
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * f x with hg_M_def
   have hPOU_smooth :
       ContMDiff I 𝓘(ℝ, ℝ) ∞
-        (((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+        (((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
           : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
       : C^∞⟮I, M; ℝ⟯).contMDiff
   have hg_M_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ g_M := hPOU_smooth.mul hf
   have hg_M_support : tsupport g_M ⊆ (chartAt H β).source := by
     have h_subset_pou_support :
         tsupport g_M ⊆
-          tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+          tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
       have h_eq : g_M = fun x =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x • f x := by
         funext x; rfl
       rw [h_eq]
       exact tsupport_smul_subset_left
-        (f := fun x : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
+        (f := fun x : M => ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
           I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) (g := f)
     exact h_subset_pou_support.trans
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M β)
-  set v : EuclN → ℝ := chartPushedRaw I β g_M with hv_def
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M β)
+  set v : EuclN → ℝ := Integration.Measure.Chart.chartPushedRaw I β g_M with hv_def
   refine ⟨v, ?_, ?_, ?_, ?_⟩
   · rw [hv_def]
     exact
-      Analysis.Laplacian.SmoothFChartResidualBilinearBound.chartPushedRaw_contDiff
+      Elliptic.Regularity.SmoothFChartResidual.chartPushedRaw_contDiff
       (I := I) (M := M) (α := β) (u := g_M) hg_M_smooth hg_M_support
   · rw [hv_def]
     exact
-      Laplacian.DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
+      Elliptic.Regularity.DiffChart.ResidualRegularity.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
       (I := I) (M := M) (α := β) (f := g_M) hg_M_support
   · rw [hv_def]
     exact
       tsupport_chartPushedRaw_subset_chartTargetEuclid
       (I := I) (M := M) (α := β) (u := g_M) hg_M_support
   · refine (ae_restrict_iff'
-      (chartTargetEuclid_measurableSet (I := I) (M := M) β)).mpr ?_
+      (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) β)).mpr ?_
     refine Filter.Eventually.of_forall ?_
     intro y hy
     rw [hv_def]
     exact chartPushed_eq_chartPushedRaw_pou_mul_on_target
       (I := I) (M := M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β f hy
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) β f hy
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponentScalar_memWkpChart

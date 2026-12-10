@@ -59,6 +59,8 @@ import all Mathlib.Topology.NhdsWithin
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Topology.Manifold
+
 public section
 
 set_option autoImplicit false
@@ -68,7 +70,7 @@ noncomputable section
 open Bundle Set Filter Function
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteFlatSurface
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 private theorem scalarFlatJacobi_nonneg {j : ℝ → ℝ} (hc : Continuous j) (h0 : j 0 = 1)
     (hd0 : deriv j 0 = 0)
@@ -118,8 +120,8 @@ private theorem scalarFlatJacobi {j : ℝ → ℝ} (hc : Continuous j) (h0 : j 0
     hk0 hkDD (s := -s) (by linarith)
   simpa [k] using h
 
-open DifferentialGeometry.Geometry.FiniteSoul
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -192,8 +194,8 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)]
   [IsRiemannianManifold (𝓡 2) Z] [CompleteSpace Z]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2
   (TangentSpace (𝓡 2) : Z → Type _))
@@ -520,4 +522,4 @@ theorem exists_euclideanCover_of_finite_flat (hr : 3 ≤ r)
 
 end Plane
 
-end DifferentialGeometry.Geometry.FiniteFlatSurface
+end DifferentialGeometry.Geometry.Curvature.Surface

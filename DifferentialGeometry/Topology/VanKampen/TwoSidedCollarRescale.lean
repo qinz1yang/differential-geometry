@@ -19,7 +19,7 @@ noncomputable section
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 def realHomeomorphIoo (a : ℝ) (ha : 0 < a) :
     ℝ ≃ₜ Set.Ioo (-a) a :=
@@ -86,4 +86,4 @@ def ofOpenInterval
       exact realHomeomorphIoo_zero a ha]
   exact hzero s
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

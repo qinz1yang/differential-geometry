@@ -19,7 +19,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem det_polar_sph_bridge {c τ : ℝ} {a z : ℂ} {Θ : ℂ → ℝ} {g : ℂ → ℂ} (hτ : 0 ≤ τ)
     (ha : 1 + conj a * z ≠ 0) (hne : sphMoeb a z ≠ 0)
@@ -328,7 +328,7 @@ theorem sphPreFold_eq_apexTwo {z : ℂ} (hz : z ∈ σ.sphPieceApexTwo) :
 
 omit hs in
 theorem sphPreFold_eq_outer {z : ℂ} (hz : z ∈ σ.sphPieceOuter) :
-    σ.sphPreFold z = compactOuterGerm σ.p₃ z := by
+    σ.sphPreFold z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z := by
   obtain ⟨-, h3, -, h1, -, h2⟩ := hz
   simp only [sphPreFold, not_lt.2 h1.le, not_lt.2 h2.le, h3, ↓reduceIte]
 
@@ -434,13 +434,13 @@ theorem sphGood_apexTwo {z : ℂ} (hz : z ∈ σ.sphPieceApexTwo) (h2 : z ≠ σ
   ⟨(contDiffAt_const.add (((contDiffAt_rotTwo_sph hs hz.1).pow σ.p₂).div_const 2)), det_fderiv_sphApexTwo_pos hs hz.1 (rotTwo_ne_zero_sph hs hz.1 h2)⟩
 
 theorem sphGood_outer {z : ℂ} (hz : z ∈ σ.sphPieceOuter) :
-    ContDiffAt ℝ ∞ (compactOuterGerm σ.p₃) z ∧
-      0 < (fderiv ℝ (compactOuterGerm σ.p₃) z).det := by
+    ContDiffAt ℝ ∞ (DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃) z ∧
+      0 < (fderiv ℝ (DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃) z).det := by
   obtain ⟨hδ, hβ, hββ', hg, hga, hab, hb1, hg3, hga3, hab3, hb3⟩ := sphParams hs
   have hz0 : z ≠ 0 := norm_pos_iff.1 hz.1
   have h1 : ‖z‖ ≤ 1 := by linarith [hz.2.1]
-  refine ⟨contDiffAt_compactOuterGerm _ hz0,
-    det_fderiv_compactOuterGerm_pos (le_trans (by norm_num) σ.two_le_p₃) hz0 ?_⟩
+  refine ⟨DifferentialGeometry.Geometry.Euclidean.contDiffAt_compactOuterGerm _ hz0,
+    DifferentialGeometry.Geometry.Euclidean.det_fderiv_compactOuterGerm_pos (le_trans (by norm_num) σ.two_le_p₃) hz0 ?_⟩
   have := pow_le_one₀ (norm_nonneg z) h1 (n := σ.p₃)
   linarith
 
@@ -452,7 +452,7 @@ theorem sphGood_cornerOne {z : ℂ} (hz : z ∈ σ.sphPieceCornerOne) :
   have hpos1 : 0 < σ.sphModOne z + ((σ.sphBridgeOne z).re - 3 / 2) := by linarith
   have hpos2 : 0 < σ.sphModOne z - ((σ.sphBridgeTwo z).re - 3 / 2) := by linarith
   have hord : σ.sphAngleOneAtOne z ≤ σ.sphAngleTwoAtOne z :=
-    (DifferentialGeometry.Geometry.Euclidean.halfArg_lt_negHalfArg_of_re hm (by linarith) (by linarith) (sq_sphBridgeOne_one hs h1)
+    (DifferentialGeometry.Analysis.Complex.halfArg_lt_negHalfArg_of_re hm (by linarith) (by linarith) (sq_sphBridgeOne_one hs h1)
       (sq_sphBridgeTwo_one hs h2)).le
   exact ⟨contDiffAt_sphCornerOne hs _ _ _ _ h1 h2 hψ hpos1 hpos2,
     det_fderiv_sphCornerOne_pos hs hab hb1 hββ' h1 h2 hψ hpos1 hpos2 hord
@@ -466,7 +466,7 @@ theorem sphGood_cornerTwo {z : ℂ} (hz : z ∈ σ.sphPieceCornerTwo) :
   have hpos2 : 0 < σ.sphModTwo z + ((σ.sphBridgeTwo z).re + 3 / 2) := by linarith
   have hpos0 : 0 < σ.sphModTwo z - ((σ.sphBridgeZero z).re + 3 / 2) := by linarith
   have hord : σ.sphAngleTwoAtTwo z ≤ σ.sphAngleZeroAtTwo z :=
-    (DifferentialGeometry.Geometry.Euclidean.halfArg_lt_negHalfArg_of_re hm (by linarith) (by linarith) (sq_sphBridgeTwo_two hs h2)
+    (DifferentialGeometry.Analysis.Complex.halfArg_lt_negHalfArg_of_re hm (by linarith) (by linarith) (sq_sphBridgeTwo_two hs h2)
       (sq_sphBridgeZero_two hs h0)).le
   exact ⟨contDiffAt_sphCornerTwo_sph hs _ _ _ _ h2 h0 hpos2 hpos0,
     det_fderiv_sphCornerTwo_pos hs hab hb1 hββ' h2 h0 hpos2 hpos0 hord
@@ -481,7 +481,7 @@ theorem sphGood_cornerThree {z : ℂ} (hz : z ∈ σ.sphPieceCornerThree) :
   have hpos1 : 0 < σ.sphModThree z + (σ.sphBridgeOne z).re := by linarith
   have hpos0 : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re := by linarith
   have hord : σ.sphAngleOneAtThree z ≤ σ.sphAngleZeroAtThree z :=
-    (DifferentialGeometry.Geometry.Euclidean.halfArg_lt_negHalfArg_of_re hm r1 r0 (sq_sphBridgeOne_three hs h1)
+    (DifferentialGeometry.Analysis.Complex.halfArg_lt_negHalfArg_of_re hm r1 r0 (sq_sphBridgeOne_three hs h1)
       (sq_sphBridgeZero_three hs h0)).le
   refine ⟨contDiffAt_sphCornerThree_sph hs _ _ _ _ h1 h0 hψ hpos1 hpos0,
     det_fderiv_sphCornerThree_pos hs hab3 hb3 one_pos hδ h1 h0 hψ hpos1 hpos0 hord ?_⟩
@@ -722,4 +722,4 @@ end Spherical
 
 end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -15,7 +15,6 @@ noncomputable section
 open Bundle Filter Manifold Set Metric TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
 namespace DiskRegularity
@@ -236,7 +235,7 @@ theorem profile_regular_value_restriction_no_coincident_germs
   have hR : IsOpen R := hV.preimage q.continuous
   have hconnected : IsPreconnected R := by
     change IsPreconnected (Dᶜ : Set closedDisk)
-    exact isPreconnected_closedDisk_compl_of_finite hD hDinner
+    exact ClosedBall.isPreconnected_closedDisk_compl_of_finite hD hDinner
   let : PreconnectedSpace R := Subtype.preconnectedSpace hconnected
   let : LocallyCompactSpace R := hR.locallyCompactSpace
   have hrank (z : closedDisk) (hz : q z ∈ V) :

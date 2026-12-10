@@ -17,7 +17,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -26,7 +27,7 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
     (L : G.TerminalLimitMetric) {δ C1 C2 q : ℝ}
     (hδsmall : δ < 1 / 20000)
     (hcanonical : ∀ (x : P.Carrier) (t : ℝ), t ∈ Ioo a s → q < G.flow.scalar t x →
-      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (δ / 4) C1 C2 x t, W.capTubeHasNeckChart (δ / 4))
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) (δ / 4) C1 C2 x t, W.capTubeHasNeckChart (δ / 4))
     (A : ℝ) (y : G.terminalRegularOpen) (hA : 0 < A) (hqA : q < 4 * C2 * A)
     (hyA : metricScalarAt L.metric y ≤ A) (hnoncompact : ¬ IsCompact (connectedComponent y)) :
     ∃ (s : Finset {z : G.terminalRegularOpen //
@@ -47,21 +48,21 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ nk.cylindricalChart.domain) ∧
       (((K p).carrier = nk.map '' (univ ×ˢ Icc (-3 : ℝ) 3) ∧
-        frontier (K p).carrier = range (fun q : Sphere 2 => nk.map (q, -3)) ∪
-          range (fun q : Sphere 2 => nk.map (q, 3)) ∧
-        Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
-          (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-        ∃ (cneg : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
-          (cpos : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
+        frontier (K p).carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)) ∪
+          range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3)) ∧
+        Disjoint (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)))
+          (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3))) ∧
+        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, b))) ∧
+        ∃ (cneg : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)))
+          (cpos : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3))),
           cneg.radius < 1 ∧ cpos.radius < 1 ∧
           (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
             (cneg.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
           (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
             (cpos.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
-      (frontier (K p).carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+      (frontier (K p).carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
+        IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
+        ∃ c : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)),
           c.radius < 1 / 4 ∧ ∀ q,
             c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
               (c.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0)))) ∧
@@ -89,7 +90,7 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
   have hupper : ∃ z ∈ connectedComponent y, 4 * C2 * A < metricScalarAt L.metric z :=
     L.exists_scalar_gt_on_connectedComponent_of_not_isCompact y hnoncompact (4 * C2 * A)
   let _ : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace G.terminalRegularOpen
   obtain ⟨hlevelne, hlevel⟩ :=
     DifferentialGeometry.Topology.levelSet_nonempty_isCompact_of_isProper hproper hcont
       isPreconnected_connectedComponent isClosed_connectedComponent (mem_connectedComponent)
@@ -166,21 +167,21 @@ theorem exists_uniform_finite_spherical_barrier_cover
             {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
           (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ nk.cylindricalChart.domain) ∧
           (((K p).carrier = nk.map '' (univ ×ˢ Icc (-3 : ℝ) 3) ∧
-            frontier (K p).carrier = range (fun q : Sphere 2 => nk.map (q, -3)) ∪
-              range (fun q : Sphere 2 => nk.map (q, 3)) ∧
-            Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
-              (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-            ∃ (cneg : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
-              (cpos : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
+            frontier (K p).carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)) ∪
+              range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3)) ∧
+            Disjoint (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)))
+              (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3))) ∧
+            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, b))) ∧
+            ∃ (cneg : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)))
+              (cpos : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3))),
               cneg.radius < 1 ∧ cpos.radius < 1 ∧
               (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
                 (cneg.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
               (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
                 (cpos.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
-          (frontier (K p).carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+          (frontier (K p).carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
+            IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
+            ∃ c : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)),
               c.radius < 1 / 4 ∧ ∀ q,
                 c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
                   (c.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0)))) ∧
@@ -222,21 +223,21 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover
             {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
           (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ nk.cylindricalChart.domain) ∧
           (((K p).carrier = nk.map '' (univ ×ˢ Icc (-3 : ℝ) 3) ∧
-            frontier (K p).carrier = range (fun q : Sphere 2 => nk.map (q, -3)) ∪
-              range (fun q : Sphere 2 => nk.map (q, 3)) ∧
-            Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
-              (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-            ∃ (cneg : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
-              (cpos : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
+            frontier (K p).carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)) ∪
+              range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3)) ∧
+            Disjoint (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)))
+              (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3))) ∧
+            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, b))) ∧
+            ∃ (cneg : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)))
+              (cpos : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3))),
               cneg.radius < 1 ∧ cpos.radius < 1 ∧
               (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
                 (cneg.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
               (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
                 (cpos.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
-          (frontier (K p).carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+          (frontier (K p).carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
+            IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
+            ∃ c : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)),
               c.radius < 1 / 4 ∧ ∀ q,
                 c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
                   (c.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0)))) ∧
@@ -247,7 +248,7 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover
   obtain ⟨q, hq, hcover⟩ := hmain P a s G
   exact ⟨C2, q, hC2, hq, hcover L⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -261,47 +262,48 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem boundary_pair_of_neck_or_cap
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M} {δ : ℝ} {v : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {δ : ℝ} {v : M}
     (K : Geometry.Neck.CompactDomain M) (nk : Geometry.Neck.SpatialNeck g δ v)
     (hgeom : (K.carrier = nk.map '' (univ ×ˢ Icc (-3 : ℝ) 3) ∧
-        frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, -3)) ∪
-          range (fun q : Sphere 2 => nk.map (q, 3)) ∧
-        Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
-          (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-        ∃ (cneg : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
-          (cpos : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
+        frontier K.carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)) ∪
+          range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3)) ∧
+        Disjoint (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)))
+          (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3))) ∧
+        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, b))) ∧
+        ∃ (cneg : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, -3)))
+          (cpos : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 3))),
           cneg.radius < 1 ∧ cpos.radius < 1 ∧
           (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
             (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
           (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
             (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
-      (frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+      (frontier K.carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
+        IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
+        ∃ c : SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)),
           c.radius < 1 / 4 ∧ ∀ q,
             c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
               (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) :
     ∃ (level sign : Fin 2 → ℝ)
-      (collar : ∀ j, SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, level j))),
-      frontier K.carrier = ⋃ j, range (fun q : Sphere 2 => nk.map (q, level j)) ∧
+      (collar : ∀ j, SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, level j))),
+      frontier K.carrier = ⋃ j, range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, level j)) ∧
       ∀ j, |level j| ≤ 3 ∧ (sign j = 1 ∨ sign j = -1) ∧
-        IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, level j)) ∧
+        IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, level j)) ∧
         (collar j).radius < 1 ∧ ∀ q,
           (collar j).toFun q = nk.map (q.1, level j + sign j * (q.2 : ℝ)) ∧
             ((collar j).toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0) := by
   rcases hgeom with ⟨_, hf, _, hs, cm, cp, hcm, hcp, hm, hp⟩ | ⟨hf, hs, c, hc, hm⟩
   · let level : Fin 2 → ℝ := ![-3, 3]
     let sign : Fin 2 → ℝ := ![-1, 1]
-    let collar : ∀ j, SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, level j)) :=
+    let collar : ∀ j, SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, level j)) :=
       fun j => Fin.cases cm (fun j => Fin.cases cp (fun k => Fin.elim0 k) j) j
     refine ⟨level, sign, collar, ?_, ?_⟩
     · rw [hf]
@@ -333,7 +335,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_of_canonic
     (L : G.TerminalLimitMetric) {δ C1 C2 q : ℝ}
     (hδsmall : δ < 1 / 20000)
     (hcanonical : ∀ (x : P.Carrier) (t : ℝ), t ∈ Ioo a s → q < G.flow.scalar t x →
-      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (δ / 4) C1 C2 x t, W.capTubeHasNeckChart (δ / 4))
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) (δ / 4) C1 C2 x t, W.capTubeHasNeckChart (δ / 4))
     (A : ℝ) (y : G.terminalRegularOpen) (hA : 0 < A) (hqA : q < 4 * C2 * A)
     (hyA : metricScalarAt L.metric y ≤ A) (hnoncompact : ¬ IsCompact (connectedComponent y)) :
     ∃ (s : Finset {z : G.terminalRegularOpen //
@@ -350,12 +352,12 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_of_canonic
       ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
         (neck : ∀ p, Geometry.Neck.SpatialNeck L.metric δ (v p))
         (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-        (collar : ∀ i, SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
-          (fun z : Sphere 2 => (neck i.1).map (z, level i))),
+        (collar : ∀ i, SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel
+          (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))),
         (∀ p, frontier (K p.val).carrier =
-          ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
+          ⋃ j : Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck p).map (z, level (p, j)))) ∧
         (⋃ p ∈ s, frontier (K p).carrier) =
-          ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+          ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i)) ∧
         (∀ p, A < (1 - 4323 * δ) * metricScalarAt L.metric (v p) ∧
           (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
             2 * A < metricScalarAt L.metric ((neck p).map z) ∧
@@ -364,14 +366,14 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_of_canonic
             {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
           ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
         (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-          IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+          IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i)) ∧
           (collar i).radius < 1 ∧ ∀ z,
             (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
               ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
         IsCompact (⋃ i : {p // p ∈ s} × Fin 2,
-          range (fun z : Sphere 2 => (neck i.1).map (z, level i))) ∧
+          range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))) ∧
         Disjoint {z : G.terminalRegularOpen | metricScalarAt L.metric z ≤ A}
-          (⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i))) := by
+          (⋃ i : {p // p ∈ s} × Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))) := by
   classical
   obtain ⟨s, K, hs, hcov, hK, hcompact, hlow⟩ :=
     L.exists_finite_spherical_barrier_cover_of_canonical hδsmall hcanonical
@@ -383,16 +385,16 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_of_canonic
   let lev : {p // p ∈ s} × Fin 2 → ℝ := fun i => level i.1 i.2
   let sgn : {p // p ∈ s} × Fin 2 → ℝ := fun i => sign i.1 i.2
   let col : ∀ i : {p // p ∈ s} × Fin 2,
-      SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun z : Sphere 2 => (neck i.1).map (z, lev i)) :=
+      SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, lev i)) :=
     fun i => collar i.1 i.2
   have hunion : (⋃ p ∈ s, frontier (K p).carrier) =
-      ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, lev i)) := by
+      ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, lev i)) := by
     ext z
     constructor
     · intro hz
       obtain ⟨p, hp, hzp⟩ := mem_iUnion₂.mp hz
       have hzp' : z ∈ ⋃ j : Fin 2,
-          range (fun z : Sphere 2 => (neck ⟨p, hp⟩).map (z, level ⟨p, hp⟩ j)) :=
+          range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck ⟨p, hp⟩).map (z, level ⟨p, hp⟩ j)) :=
         (hfront ⟨p, hp⟩).subset hzp
       obtain ⟨j, hj⟩ := mem_iUnion.mp hzp'
       exact mem_iUnion.mpr ⟨(⟨p, hp⟩, j), hj⟩
@@ -430,12 +432,12 @@ theorem exists_uniform_finite_recorded_spherical_barriers
           ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
             (neck : ∀ p, Geometry.Neck.SpatialNeck L.metric δ (v p))
             (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-            (collar : ∀ i, SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
-              (fun z : Sphere 2 => (neck i.1).map (z, level i))),
+            (collar : ∀ i, SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel
+              (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))),
             (∀ p, frontier (K p.val).carrier =
-              ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
+              ⋃ j : Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck p).map (z, level (p, j)))) ∧
             (⋃ p ∈ s, frontier (K p).carrier) =
-              ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i)) ∧
             (∀ p, A < (1 - 4323 * δ) * metricScalarAt L.metric (v p) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
                 2 * A < metricScalarAt L.metric ((neck p).map z) ∧
@@ -444,14 +446,14 @@ theorem exists_uniform_finite_recorded_spherical_barriers
                 {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
               ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
             (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-              IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i)) ∧
               (collar i).radius < 1 ∧ ∀ z,
                 (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
                   ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
             IsCompact (⋃ i : {p // p ∈ s} × Fin 2,
-              range (fun z : Sphere 2 => (neck i.1).map (z, level i))) ∧
+              range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))) ∧
             Disjoint {z : G.terminalRegularOpen | metricScalarAt L.metric z ≤ A}
-              (⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i))) := by
+              (⋃ i : {p // p ∈ s} × Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))) := by
   obtain ⟨C2, hC2, hcoverage⟩ :=
     exists_uniform_canonical_constants_with_cap_neck_charts.{u}
       (by positivity : 0 < δ / 4) (by linarith : δ / 4 < 1 / 11)
@@ -483,12 +485,12 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers
           ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
             (neck : ∀ p, Geometry.Neck.SpatialNeck L.metric δ (v p))
             (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-            (collar : ∀ i, SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
-              (fun z : Sphere 2 => (neck i.1).map (z, level i))),
+            (collar : ∀ i, SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel
+              (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))),
             (∀ p, frontier (K p.val).carrier =
-              ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
+              ⋃ j : Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck p).map (z, level (p, j)))) ∧
             (⋃ p ∈ s, frontier (K p).carrier) =
-              ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i)) ∧
             (∀ p, A < (1 - 4323 * δ) * metricScalarAt L.metric (v p) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
                 2 * A < metricScalarAt L.metric ((neck p).map z) ∧
@@ -497,16 +499,16 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers
                 {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
               ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
             (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-              IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel CapCore.ThreeSpaceModel ∞ (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i)) ∧
               (collar i).radius < 1 ∧ ∀ z,
                 (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
                   ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
             IsCompact (⋃ i : {p // p ∈ s} × Fin 2,
-              range (fun z : Sphere 2 => (neck i.1).map (z, level i))) ∧
+              range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))) ∧
             Disjoint {z : G.terminalRegularOpen | metricScalarAt L.metric z ≤ A}
-              (⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i))) := by
+              (⋃ i : {p // p ∈ s} × Fin 2, range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (neck i.1).map (z, level i))) := by
   obtain ⟨C2, hC2, hmain⟩ := exists_uniform_finite_recorded_spherical_barriers.{u} hδ hδsmall
   obtain ⟨q, hq, hfamily⟩ := hmain P a s G
   exact ⟨C2, q, hC2, hq, hfamily L⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

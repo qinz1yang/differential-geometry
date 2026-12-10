@@ -6,7 +6,7 @@ public import Mathlib.Basic.Real.Basic
 public section
 
 noncomputable section
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {n : ℕ}
 
@@ -48,4 +48,4 @@ def orientationEquivBool (b : Module.Basis (Fin n) ℝ V) : Orientation ℝ V (F
     · exact ⟨true, by simpa using h.symm⟩
     · exact ⟨false, by simpa using h.symm⟩
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

@@ -14,9 +14,9 @@ noncomputable section
 open Bundle Set
 open scoped Bundle Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
-open Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 universe u uE uH
 
@@ -29,8 +29,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -42,7 +42,7 @@ variable (hEnorm : ∀ (x : M) (v : TangentSpace I x),
   ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-theorem IntrinsicBallChart.mem_target_and_norm_symm
+theorem mem_target_and_norm_symm
     (p : M) {r : Real} (c : IntrinsicBallChart (I := I) g hEnorm p r)
     {y : M} (hy : Manifold.riemannianEDist I p y < ENNReal.ofReal r) :
     y ∈ c.hom.target ∧ ‖c.hom.symm y‖ = (Manifold.riemannianEDist I p y).toReal := by
@@ -50,19 +50,19 @@ theorem IntrinsicBallChart.mem_target_and_norm_symm
     ne_of_lt (hy.trans ENNReal.ofReal_lt_top)
   obtain ⟨v, hvExp, hvLen⟩ :=
     minExp_of_ne_top (I := I) g hEnorm p y hyFin
-  let z : E := (normalFrame (I := I) g p).symm v
-  have hzFrame : normalFrame (I := I) g p z = v :=
-    (normalFrame (I := I) g p).apply_symm_apply v
+  let z : E := (NormalCoordinates.normalFrame (I := I) g p).symm v
+  have hzFrame : NormalCoordinates.normalFrame (I := I) g p z = v :=
+    (NormalCoordinates.normalFrame (I := I) g p).apply_symm_apply v
   have hzNorm : ‖z‖ = Real.sqrt (g.inner p v v) := by
-    have h := normalFrame_sqrt (I := I) g p z
+    have h := NormalCoordinates.normalFrame_sqrt (I := I) g p z
     rw [hzFrame] at h
     exact h.symm
   have hzBall : z ∈ Metric.ball (0 : E) r := by
     rw [Metric.mem_ball, dist_zero_right, hzNorm, hvLen]
     exact (ENNReal.lt_ofReal_iff_toReal_lt hyFin).mp hy
   have hmap : c.hom z = y := by
-    calc c.hom z = intrinsicFramedExp (I := I) g hEnorm p z := c.hom_eq hzBall
-      _ = expMapIntrinsic (I := I) g hEnorm p (normalFrame (I := I) g p z) := by
+    calc c.hom z = Coordinates.intrinsicFramedExp (I := I) g hEnorm p z := c.hom_eq hzBall
+      _ = expMapIntrinsic (I := I) g hEnorm p (NormalCoordinates.normalFrame (I := I) g p z) := by
         rw [intrinsicFrame_apply]
       _ = expMapIntrinsic (I := I) g hEnorm p v := by rw [hzFrame]
       _ = y := hvExp
@@ -74,7 +74,7 @@ theorem IntrinsicBallChart.mem_target_and_norm_symm
   rw [hinv, hzNorm, hvLen]
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-theorem IntrinsicBallChart.target_eq_eball
+theorem target_eq_eball
     (p : M) {r : Real} (c : IntrinsicBallChart (I := I) g hEnorm p r) :
     c.hom.target = Metric.eball p (ENNReal.ofReal r) := by
   ext y
@@ -90,7 +90,7 @@ theorem IntrinsicBallChart.target_eq_eball
     simpa only [PseudoEMetricSpace.edist_comm,
       IsRiemannianManifold.out (I := I)] using hy
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 end
 
@@ -105,7 +105,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Bundle Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 universe u uE uH
 
@@ -117,8 +117,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -129,7 +129,7 @@ variable (g : SmoothRiemannianMetric I M)
 variable (hEnorm : ∀ (x : M) (v : TangentSpace I x),
   ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
 
-theorem IntrinsicBallChart.image_ball_eq_eball
+theorem image_ball_eq_eball
     (p : M) {r s : Real} (c : IntrinsicBallChart (I := I) g hEnorm p r)
     (hsr : s ≤ r) :
     c.hom '' Metric.ball (0 : E) s = Metric.eball p (ENNReal.ofReal s) := by
@@ -151,7 +151,7 @@ theorem IntrinsicBallChart.image_ball_eq_eball
     exact (ENNReal.lt_ofReal_iff_toReal_lt
       (ne_of_lt (hydist.trans ENNReal.ofReal_lt_top))).mp hydist
 
-theorem IntrinsicBallChart.transition_maps_to_ball_of_edist_add_le
+theorem transition_maps_to_ball_of_edist_add_le
     (p q : M) {r r' s t : Real}
     (c : IntrinsicBallChart (I := I) g hEnorm p r)
     (d : IntrinsicBallChart (I := I) g hEnorm q r')
@@ -183,7 +183,7 @@ theorem IntrinsicBallChart.transition_maps_to_ball_of_edist_add_le
   rw [show c.hom z = d.hom w by exact hmap.symm]
   exact (d.hom.left_inv (by rw [d.source_eq]; exact _root_.Metric.ball_subset_ball htr hw)).symm ▸ hw
 
-theorem IntrinsicBallChart.overlap_on_ball_of_edist_add_le
+theorem overlap_on_ball_of_edist_add_le
     (p q : M) {r r' s : Real}
     (c : IntrinsicBallChart (I := I) g hEnorm p r)
     (d : IntrinsicBallChart (I := I) g hEnorm q r')
@@ -211,7 +211,7 @@ theorem IntrinsicBallChart.overlap_on_ball_of_edist_add_le
       ENNReal.add_lt_add_left hfin hcz
     _ ≤ ENNReal.ofReal r' := hmargin
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 end
 
@@ -219,7 +219,7 @@ end
 
 section
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 open _root_.Bundle Filter _root_.Topology
 open scoped _root_.Manifold ContDiff ENNReal
@@ -234,8 +234,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -246,7 +246,7 @@ variable (g : SmoothRiemannianMetric I M)
 variable (hEnorm : ∀ (x : M) (v : TangentSpace I x),
   ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
 
-theorem IntrinsicBallChart.disjoint_image_ball_of_add_le_edist
+theorem disjoint_image_ball_of_add_le_edist
     (p q : M) {r r' a b : Real}
     (c : IntrinsicBallChart (I := I) g hEnorm p r)
     (d : IntrinsicBallChart (I := I) g hEnorm q r')
@@ -264,7 +264,7 @@ theorem IntrinsicBallChart.disjoint_image_ball_of_add_le_edist
     _ = edist y p + edist y q := by rw [PseudoEMetricSpace.edist_comm]
     _ < ENNReal.ofReal a + ENNReal.ofReal b := ENNReal.add_lt_add hy hdy
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 namespace EMetric
 
@@ -280,7 +280,7 @@ theorem exists_subseq_eventually_edist_lt_or_ge
         (near i j = false → r ≤ edist (c i (phi k)) (c j (phi k))) := by
   classical
   obtain ⟨phi, hphi, h⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_subseq_eventually_eq
+    DifferentialGeometry.Analysis.Calculus.Compactness.exists_subseq_eventually_eq
       (fun p : ι × ι => fun k => decide (edist (c p.1 k) (c p.2 k) < r))
   choose near hnear using h
   refine ⟨phi, hphi, fun i j => near (i, j), ?_⟩

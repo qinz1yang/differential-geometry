@@ -14,8 +14,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 
@@ -31,7 +30,7 @@ theorem historyStrongNeck_of_product_chart (k : Fin (H.eventCount + 1)) {s : ℝ
     (hcan : H.StronglyCanonicalAt k G ε ε₁ C1 C2 y t)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens (H.stage k).Carrier)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ V)
     (hcapture : riemannianBallOf (G.flow.metric t) y
       (2 * (C1 / Real.sqrt (metricScalarAt (G.flow.metric t) y))) ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4)
@@ -39,7 +38,7 @@ theorem historyStrongNeck_of_product_chart (k : Fin (H.eventCount + 1)) {s : ℝ
     (hclose : ∀ z : V, z.val ∈ riemannianBallOf (G.flow.metric t) y
         (2 * (C1 / Real.sqrt (metricScalarAt (G.flow.metric t) y))) →
       ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross ((G.flow.metric t).restrictOpen V) Φ)
+      metricDerivNorm m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((G.flow.metric t).restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm z) ≤ eta) :
     H.toHistory.HistoryStrongNeck k G ε₁ y t := by
@@ -62,7 +61,7 @@ theorem hasStrongNeckAt_of_product_chart {ε ε₁ C1 C2 qcan : ℝ} (hε : ε �
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ))
     (V : TopologicalSpace.Opens (H.toHistory.stageAt v).Carrier)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ V)
     (hcapture : riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p
       (2 * (C1 / Real.sqrt
         (metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p))) ⊆ V)
@@ -74,7 +73,7 @@ theorem hasStrongNeckAt_of_product_chart {ε ε₁ C1 C2 qcan : ℝ} (hε : ε �
         (2 * (C1 / Real.sqrt
           (metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p))) →
       ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross
+      metricDerivNorm m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           ((H.toHistory.stageMetric (H.toHistory.activeStage v) v).restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm z) ≤ eta) :

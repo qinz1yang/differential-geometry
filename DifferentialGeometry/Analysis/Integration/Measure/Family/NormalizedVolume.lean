@@ -15,7 +15,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
 
 theorem antitoneOn_exp_mul_of_deriv_le_on
     {f f' : Real → Real} {K : Real} {J : Set Real}
@@ -61,7 +61,7 @@ theorem antitoneOn_exp_mul_of_deriv_le
   · intro t ht
     exact hle t (by simpa only [interior_Icc] using ht)
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Analysis.Integration.Measure.Family
 end
 end
 
@@ -71,7 +71,7 @@ noncomputable section
 
 open Set MeasureTheory
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
 
 theorem antitoneOn_exp_mul_volume_of_scalar_lower_bound
     {α : Type*} [MeasurableSpace α]
@@ -85,7 +85,7 @@ theorem antitoneOn_exp_mul_volume_of_scalar_lower_bound
     (hs : ∀ t ∈ interior J, ∀ x, -K ≤ s t x)
     (hInt : ∀ t ∈ interior J, Integrable (s t) (mu t)) :
     AntitoneOn (fun t => Real.exp (-K * t) * V t) J := by
-  apply DifferentialGeometry.Analysis.ODE.antitoneOn_exp_mul_of_deriv_le_on
+  apply DifferentialGeometry.Analysis.Integration.Measure.Family.antitoneOn_exp_mul_of_deriv_le_on
     (J := J) (f := V) (f' := fun t => -∫ x, s t x ∂ mu t) hJ hV
   · exact hV'
   · intro t ht
@@ -158,4 +158,4 @@ theorem antitoneOn_rpow_mul_volume_of_scalar_lower_bound
     exact mul_nonpos_of_nonneg_of_nonpos
       (le_of_lt (Real.rpow_pos_of_pos hpos' _)) hnonpos
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Family

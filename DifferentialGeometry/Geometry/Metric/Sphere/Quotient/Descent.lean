@@ -76,13 +76,13 @@ structure RoundSphereQuotient (E : Type uE) [NormedAddCommGroup E] [InnerProduct
   [finite : Finite Γ]
   ρ : Γ →* (E ≃ₗᵢ[ℝ] E)
   action_free : ∀ γ : Γ, ∀ q : sphere (0 : E) 1,
-    sphereDiffeo (n := n) (ρ γ) q = q → γ = 1
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (ρ γ) q = q → γ = 1
   proj : sphere (0 : E) 1 → Q
   proj_smooth : ContMDiff (𝓡 n) (𝓡 n) ∞ proj
   proj_smul : ∀ (γ : Γ) (q : sphere (0 : E) 1),
-    proj (sphereDiffeo (n := n) (ρ γ) q) = proj q
+    proj (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (ρ γ) q) = proj q
   proj_eq_imp : ∀ q₁ q₂ : sphere (0 : E) 1,
-    proj q₁ = proj q₂ → ∃ γ : Γ, sphereDiffeo (n := n) (ρ γ) q₁ = q₂
+    proj q₁ = proj q₂ → ∃ γ : Γ, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (ρ γ) q₁ = q₂
   sectionAt : ∀ x : Q, LocalSmoothSection E n Q proj x
 
 attribute [instance] RoundSphereQuotient.topos RoundSphereQuotient.charted RoundSphereQuotient.mfld
@@ -153,12 +153,12 @@ noncomputable def ofLocal
       image_opens_isOpen Φ (by exact Subset.rfl)⟩
   letI : SigmaCompactSpace V :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 n) V.2)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 n) V.2)
   letI : SigmaCompactSpace W :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 n) W.2)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 n) W.2)
   let e : V ≃ₘ⟮𝓡 n, 𝓡 n⟯ W :=
-    PartialDiffeomorph.toOpensDiffeo Φ (by exact Subset.rfl)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ (by exact Subset.rfl)
   refine
     { baseNeighborhood := W
       sphereNeighborhood := V
@@ -206,13 +206,13 @@ theorem mfderiv_toSphere_apply (r : S.baseNeighborhood) (v : TangentSpace (𝓡 
 omit [FiniteDimensional ℝ E] [NeZero n] in
 theorem pullback_inner_eval {x : Q} (hx : x ∈ S.baseNeighborhood)
     (v w : TangentSpace (𝓡 n) (⟨x, hx⟩ : S.baseNeighborhood)) :
-    (Diffeomorph.pullbackMetric
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
         ((roundMetric (E := E) (n := n)).restrictOpen S.sphereNeighborhood)
         S.localSection).inner ⟨x, hx⟩ v w
       = roundInner (n := n) (S.toSphere ⟨x, hx⟩)
           (mfderiv (𝓡 n) (𝓡 n) S.toSphere ⟨x, hx⟩ v)
           (mfderiv (𝓡 n) (𝓡 n) S.toSphere ⟨x, hx⟩ w) := by
-  simp only [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  simp only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
     mfderiv_toSphere_apply]
   rfl
 
@@ -269,7 +269,7 @@ theorem proj_injective_of_subsingleton_deckGroup [Subsingleton D.Γ] :
   obtain ⟨γ, hγ⟩ := D.proj_eq_imp a b hab
   have hγ1 : γ = 1 := Subsingleton.elim γ 1
   have hρ : D.ρ γ = 1 := by rw [hγ1, map_one]
-  have ha : sphereDiffeo (n := n) (D.ρ γ) a = a := by
+  have ha : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ) a = a := by
     rw [hρ]
     apply Subtype.ext
     simp
@@ -334,10 +334,10 @@ theorem subsingleton_deckGroup_iff_injective_proj :
     obtain ⟨γ, hγ⟩ := D.proj_eq_imp a b hab
     have hγ1 : γ = 1 := Subsingleton.elim γ 1
     have hρ : D.ρ γ = 1 := by rw [hγ1, map_one]
-    have ha : sphereDiffeo (n := n) (D.ρ γ) a = a := by
+    have ha : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ) a = a := by
       rw [hρ]
       apply Subtype.ext
-      rw [sphereDiffeo_coe]
+      rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
       simp
     rw [ha] at hγ
     exact hγ
@@ -350,14 +350,14 @@ theorem subsingleton_deckGroup_iff_injective_proj :
     refine ⟨fun γ γ' => ?_⟩
     obtain ⟨x⟩ : Nonempty (sphere (0 : E) 1) :=
       (NormedSpace.sphere_nonempty (x := (0 : E)) (r := 1)).mpr zero_le_one |>.coe_sort
-    have hγx : sphereDiffeo (n := n) (D.ρ γ) x = x := h (D.proj_smul γ x)
-    have hγ'x : sphereDiffeo (n := n) (D.ρ γ') x = x := h (D.proj_smul γ' x)
+    have hγx : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ) x = x := h (D.proj_smul γ x)
+    have hγ'x : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ') x = x := h (D.proj_smul γ' x)
     rw [D.action_free γ x hγx, D.action_free γ' x hγ'x]
 
 def gm (x : D.Q) : TangentSpace (𝓡 n) x →L[ℝ] TangentSpace (𝓡 n) x →L[ℝ] ℝ :=
   let xW : (D.sectionAt x).baseNeighborhood := ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩
   let e := (tangentOpenEquiv (D.sectionAt x).baseNeighborhood xW).toContinuousLinearMap
-  let g := (Diffeomorph.pullbackMetric
+  let g := (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x).sphereNeighborhood)
     (D.sectionAt x).localSection).inner xW
   ((ContinuousLinearMap.compL ℝ (TangentSpace (𝓡 n) x)
@@ -366,7 +366,7 @@ def gm (x : D.Q) : TangentSpace (𝓡 n) x →L[ℝ] TangentSpace (𝓡 n) x →
 omit [NeZero n] in
 theorem gm_apply (x : D.Q) (v w : TangentSpace (𝓡 n) x) :
     D.gm x v w =
-      (Diffeomorph.pullbackMetric
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
         ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x).sphereNeighborhood)
         (D.sectionAt x).localSection).inner ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩
           (tangentOpenEquiv (D.sectionAt x).baseNeighborhood
@@ -379,14 +379,14 @@ omit [NeZero n] in
 theorem gm_symm (x : D.Q) (v w : TangentSpace (𝓡 n) x) : D.gm x v w = D.gm x w v :=
   by
     simp only [D.gm_apply]
-    exact (Diffeomorph.pullbackMetric
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x).sphereNeighborhood)
       (D.sectionAt x).localSection).symm _ _ _
 
 omit [NeZero n] in
 theorem gm_pos (x : D.Q) (v : TangentSpace (𝓡 n) x) (hv : v ≠ 0) : 0 < D.gm x v v := by
   rw [D.gm_apply]
-  apply (Diffeomorph.pullbackMetric
+  apply (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x).sphereNeighborhood)
     (D.sectionAt x).localSection).pos
   intro h
@@ -398,12 +398,12 @@ omit [NeZero n] in
 theorem sections_agree {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighborhood) :
     ∃ γ : D.Γ,
       (D.sectionAt x₁).toSphere ⟨x, hx⟩
-          = sphereDiffeo (n := n) (D.ρ γ)
+          = DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)
               ((D.sectionAt x).toSphere ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩)
       ∧ ∀ v : TangentSpace (𝓡 n) x,
           mfderiv (𝓡 n) (𝓡 n) (D.sectionAt x₁).toSphere ⟨x, hx⟩
               (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood ⟨x, hx⟩ v)
-            = mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) (D.ρ γ))
+            = mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ))
                 ((D.sectionAt x).toSphere ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩)
                 (mfderiv (𝓡 n) (𝓡 n) (D.sectionAt x).toSphere
                   ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩
@@ -423,22 +423,22 @@ theorem sections_agree {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighbo
   simp only [ContinuousLinearMap.comp_apply] at hA1
   rw [hpq₁] at hA1
   rw [mfderiv_subtype_val_tangentOpenEquiv] at hA1
-  have hφ : MDifferentiableAt (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) (D.ρ γ))
+  have hφ : MDifferentiableAt (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ))
       ((D.sectionAt x).toSphere ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩) :=
-    (sphereDiffeo (n := n) (D.ρ γ)).contMDiff.mdifferentiableAt h0
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)).contMDiff.mdifferentiableAt h0
   have hp' : MDifferentiableAt (𝓡 n) (𝓡 n) D.proj
-      (sphereDiffeo (n := n) (D.ρ γ)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)
         ((D.sectionAt x).toSphere ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩)) :=
     D.proj_smooth.mdifferentiableAt h0
   have hA2 : mfderiv (𝓡 n) (𝓡 n) D.proj ((D.sectionAt x₁).toSphere ⟨x, hx⟩)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) (D.ρ γ))
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ))
         ((D.sectionAt x).toSphere ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩)
         (mfderiv (𝓡 n) (𝓡 n) (D.sectionAt x).toSphere
           ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩
           (tangentOpenEquiv (D.sectionAt x).baseNeighborhood
             ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩ v))) = v := by
     rw [← hγ, ← mfderiv_comp_apply _ hp' hφ,
-      show D.proj ∘ ⇑(sphereDiffeo (n := n) (D.ρ γ)) = D.proj from by
+      show D.proj ∘ ⇑(DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)) = D.proj from by
         funext y; exact D.proj_smul γ y]
     have hsx := ContinuousLinearMap.ext_iff.mp
       ((D.sectionAt x).dproj_sec D.proj_smooth ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩)
@@ -453,7 +453,7 @@ theorem sections_agree {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighbo
 omit [NeZero n] in
 theorem gm_locallyEq {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighborhood)
     (v w : TangentSpace (𝓡 n) x) :
-    D.gm x v w = (Diffeomorph.pullbackMetric
+    D.gm x v w = (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
         ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x₁).sphereNeighborhood)
         (D.sectionAt x₁).localSection).inner ⟨x, hx⟩
           (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood ⟨x, hx⟩ v)
@@ -482,7 +482,7 @@ theorem gm_coeff (x₀ : D.Q) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ
   have hfun : (fun r : (D.sectionAt x₁).baseNeighborhood =>
         D.gm (↑r) (frameVec (I := 𝓡 n) x₀ i ↑r) (frameVec (I := 𝓡 n) x₀ j ↑r))
       = fun r : (D.sectionAt x₁).baseNeighborhood =>
-        (Diffeomorph.pullbackMetric
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
           ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x₁).sphereNeighborhood)
           (D.sectionAt x₁).localSection).inner r
           (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood r (frameVec (I := 𝓡 n) x₀ i ↑r))
@@ -491,7 +491,7 @@ theorem gm_coeff (x₀ : D.Q) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ
     exact D.gm_locallyEq r.2 _ _
   rw [hfun]
   exact CovariantDerivative.metric_inner_contMDiffAt
-    (Diffeomorph.pullbackMetric
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x₁).sphereNeighborhood)
       (D.sectionAt x₁).localSection)
     (frameVec_sub_cmdiffAt (I := 𝓡 n) (D.sectionAt x₁).baseNeighborhood x₀ i hx₁
@@ -534,7 +534,7 @@ theorem gQuot_sectional_one (x : D.Q) (X Y : TangentSpace (𝓡 n) x) :
         (congrArg₂ (fun v w : TangentSpace (𝓡 n) x =>
           metricRm04StandardAt (I := 𝓡 n) D.gQuot x v w w v) hXW hYW)).symm
   have hmetric : D.gQuot.restrictOpen S.baseNeighborhood
-      = Diffeomorph.pullbackMetric
+      = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
           ((roundMetric (E := E) (n := n)).restrictOpen S.sphereNeighborhood) S.localSection := by
     apply SmoothRiemannianMetric.ext_inner
     intro r v w
@@ -547,12 +547,12 @@ theorem gQuot_sectional_one (x : D.Q) (X Y : TangentSpace (𝓡 n) x) :
         simpa only [vQ, wQ, mfderiv_subtype_val_apply] using!
           SmoothRiemannianMetric.restrictOpen_inner D.gQuot S.baseNeighborhood r v w
       _ = D.gm (r : D.Q) vQ wQ := D.gQuot_inner (r : D.Q) vQ wQ
-      _ = (Diffeomorph.pullbackMetric
+      _ = (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
           ((roundMetric (E := E) (n := n)).restrictOpen S.sphereNeighborhood)
           S.localSection).inner r (tangentOpenEquiv S.baseNeighborhood r vQ)
             (tangentOpenEquiv S.baseNeighborhood r wQ) := by
         exact D.gm_locallyEq (x₁ := x) r.2 vQ wQ
-      _ = (Diffeomorph.pullbackMetric
+      _ = (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
           ((roundMetric (E := E) (n := n)).restrictOpen S.sphereNeighborhood)
           S.localSection).inner r v w := by
         rw [show tangentOpenEquiv S.baseNeighborhood r vQ = v from by
@@ -560,7 +560,7 @@ theorem gQuot_sectional_one (x : D.Q) (X Y : TangentSpace (𝓡 n) x) :
           show tangentOpenEquiv S.baseNeighborhood r wQ = w from by
               exact tangentOpenEquiv_mfderiv_subtype_val S.baseNeighborhood r w]
   have hC : metricRm04StandardAt (I := 𝓡 n)
-        (Diffeomorph.pullbackMetric
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
           ((roundMetric (E := E) (n := n)).restrictOpen S.sphereNeighborhood)
           S.localSection) xW XW YW YW XW
       = metricRm04StandardAt (I := 𝓡 n) (roundMetric (E := E) (n := n)) (S.toSphere xW)
@@ -613,7 +613,7 @@ theorem gQuot_metricScalarAt_eq_six_mul
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
     simp
-  have hb := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := 𝓡 3) Dq.gQuot x
+  have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := 𝓡 3) Dq.gQuot x
   rw [hdim] at hb
   obtain ⟨bas, hbas⟩ := hb
   have hentry : ∀ i j : Fin 3,
@@ -640,7 +640,7 @@ theorem exists_roundSphereQuotient_metricScalarAt_const
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
     simp
-  have hb := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := 𝓡 3) Dq.gQuot x
+  have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := 𝓡 3) Dq.gQuot x
   rw [hdim] at hb
   obtain ⟨bas, hbas⟩ := hb
   have hentry : ∀ i j : Fin 3,

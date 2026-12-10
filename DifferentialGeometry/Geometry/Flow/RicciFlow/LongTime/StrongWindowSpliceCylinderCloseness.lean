@@ -7,7 +7,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
@@ -19,7 +18,7 @@ open scoped NNReal Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 
@@ -65,7 +64,7 @@ private theorem splicePost_sign (b : Bool) :
 theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ}
     (hη : 0 < η) {L : ℝ} (hL : 0 ≤ L) :
     ∃ D₀ : ℝ, 0 < D₀ ∧
-    ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime : ℝ≥0) (Dw θw : ℝ), 0 < Dw → θw < 1 →
+    ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime : ℝ≥0) (Dw θw : ℝ), 0 < Dw → θw < 1 →
     ∃ (Rw : ℝ) (mw : ℕ), Dw + 1 < Rw ∧
     ∀ qcan : ℝ, 0 < qcan →
     ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
@@ -87,7 +86,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
         ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ)
       (Sv : H.toHistory.SpliceSurvivor D k d.hl)
       (P : H.toHistory.SurvivorNeckPackage k Gk Sv.first Sv.hle) (u : Sv.U)
-      (ys : neckBuffer ((records d.j).static d.b).delta)
+      (ys : Neck.StaticCap.neckBuffer ((records d.j).static d.b).delta)
       (hys : 0 < ys.1.2 ∧ ys.1.2 < (((records d.j).static d.b).delta)⁻¹),
       ((records d.j).static d.b).witness.window d.x =
         ((records d.j).static d.b).witness.retained ⟨ys.1, hys.1.le, hys.2⟩ →
@@ -95,21 +94,21 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
         (records d.j).recenter_in_buffer d.b ys⟩ →
       |(d.scale)⁻¹ * Gk.flow.scalar t y - (1 - d.scale * (t - H.time d.j.succ))⁻¹| ≤ η ∧
       ∀ τ ∈ Icc 0 (d.scale * (t - H.time d.j.succ)),
-      ∀ w : neckBuffer ((records d.j).delta d.b.1.1), |w.1.2 - u.1.1.2| ≤ L →
+      ∀ w : Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1), |w.1.2 - u.1.1.2| ≤ L →
         ∃ hw : w ∈ Sv.U, ∀ q ≤ r,
           metricDerivNorm q (localPullMetric (scaleMetric d.scale d.scale_pos
               (P.gflow (H.time d.j.succ + τ / d.scale))) Sv.Ψ Sv.Ψ_diffeo)
-            (((cylFam τ).restrictOpen
-              (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
-            (((cylFam τ).restrictOpen
-              (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
+            (((LongTime.cylFam τ).restrictOpen
+              (Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
+            (((LongTime.cylFam τ).restrictOpen
+              (Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
             ⟨w, hw⟩ < η := by
   let Θ : ℝ := max θ₀ 0
   have hΘ0 : 0 ≤ Θ := le_max_right _ _
   have hΘ1 : Θ < 1 := max_lt hθ₀ one_pos
-  have hcorex := exists_far_window_cylinder_close hΘ0 hΘ1 r (half_pos hη) hL
+  have hcorex := LongTime.exists_far_window_cylinder_close hΘ0 hΘ1 r (half_pos hη) hL
   obtain ⟨εc, hεc, D₁, hD₁, hcore⟩ := hcorex
-  refine ⟨max D₁ (Neck.StandardCap.standardCapL + L + 2), lt_of_lt_of_le hD₁ (le_max_left _ _), ?_⟩
+  refine ⟨max D₁ (DifferentialGeometry.Geometry.Neck.standardCapL + L + 2), lt_of_lt_of_le hD₁ (le_max_left _ _), ?_⟩
   intro P₀ g₀ Ctime Dw θw hDw hθw
   have hHIx := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
   obtain ⟨a₀, ha₀, hHI⟩ := hHIx
@@ -167,9 +166,9 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
   have hscal : |q⁻¹ * Gk.flow.scalar t y - (1 - T)⁻¹| ≤ η := by
     have hcoreT := hcore Q T ⟨hT0, hTΘ⟩ d.x.val hxD₁ (Dw + L + 3) hfit
     obtain ⟨f, hf, -, hcl⟩ := hcoreT
-    have hxw : d.x.val ∈ standardCapWindow (Dw + L + 3) := hxD'
+    have hxw : d.x.val ∈ Neck.StaticCap.standardCapWindow (Dw + L + 3) := hxD'
     have h2 := (hcl (S.metric T) fun i hi v => (hclose T hTmem).1 i hi v).2 hxw
-    have hz : (⟨d.x.val, hxw⟩ : standardCapWindow (Dw + L + 3)) = z := Subtype.ext hzx.symm
+    have hz : (⟨d.x.val, hxw⟩ : Neck.StaticCap.standardCapWindow (Dw + L + 3)) = z := Subtype.ext hzx.symm
     have hST := H.capWindow_flow_metric_eq Gk d.hl hΞ hq hG hL' hS2 hS5 T hTmem
       (by rw [htT]; linarith only [hkt])
     rw [htT] at hST

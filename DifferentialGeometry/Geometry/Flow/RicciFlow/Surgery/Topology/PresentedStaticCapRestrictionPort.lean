@@ -12,10 +12,10 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -44,45 +44,47 @@ def weakenOrderAccuracy (w : CanonicalStaticInsertionWitness d A hA D m ε)
     (hm : m' ≤ m) (hε : ε ≤ ε') :
     (w.weakenOrderAccuracy hm hε).windowMetric = w.windowMetric := rfl
 
-end DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace MetricCutCapEvent.PresentedStaticCap
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+  {fixed : StaticCap.StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
   {b : E.RetainedBoundaryIndex}
 
 theorem restricted_window_closeness
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hD' : 0 < D') (hD'D : D' ≤ D) (hm : m' ≤ m) (hε : ε ≤ ε') :
-    metricDerivNormSupOn {x : standardCapWindow D' | ‖x.val‖ < D'} m'
+    metricDerivNormSupOn {x : StaticCap.standardCapWindow D' | ‖x.val‖ < D'} m'
       (S.witness.windowMetric.restrictOpenOfSubset
         (fun _ hx => hx.trans_le (add_le_add hD'D (le_refl 1)) :
-          standardCapWindow D' ≤ standardCapWindow D))
-      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D'))
-      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D')) < ε' := by
+          StaticCap.standardCapWindow D' ≤ StaticCap.standardCapWindow D))
+      (DifferentialGeometry.Geometry.Neck.standardCapMetric.restrictOpen (StaticCap.standardCapWindow D'))
+      (DifferentialGeometry.Geometry.Neck.standardCapMetric.restrictOpen (StaticCap.standardCapWindow D')) < ε' := by
   obtain ⟨x₀, δ, k, d, w, _, hmetric, _⟩ := hS
   have heq : w.windowMetric = S.witness.windowMetric :=
     SmoothRiemannianMetric.ext_inner fun x v z =>
       (hmetric x v z).trans (S.window_inner x v z).symm
   have hclose := ((w.weakenOrderAccuracy hm hε).restrictWindow hD' hD'D).window_closeness
-  rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
-    StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric, heq] at hclose
+  rw [Surgery.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
+    Surgery.StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric, heq] at hclose
   exact hclose
 
 def restrictCanonicalWindow
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hD' : 0 < D') (hD'D : D' ≤ D) (hm : m' ≤ m) (hε : ε ≤ ε') :
     E.PresentedStaticCap fixed D' m' ε' b := by
-  let hsub : standardCapWindow D' ≤ standardCapWindow D :=
+  let hsub : StaticCap.standardCapWindow D' ≤ StaticCap.standardCapWindow D :=
     fun _ hx => hx.trans_le (add_le_add hD'D (le_refl 1))
-  let incl : C(standardCapWindow D', standardCapWindow D) :=
+  let incl : C(StaticCap.standardCapWindow D', StaticCap.standardCapWindow D) :=
     ⟨TopologicalSpace.Opens.inclusion hsub,
-      (contMDiff_inclusion (I := ThreeModel) (n := ∞) hsub).continuous⟩
+      (contMDiff_inclusion (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (n := ∞) hsub).continuous⟩
   letI := S.witness.ballCharts
   letI := S.witness.ballSmooth
   letI := S.witness.retainedCharts
@@ -91,7 +93,7 @@ def restrictCanonicalWindow
   letI := S.witness.modelCoreSmooth
   letI := S.witness.quotientCharts
   letI := S.witness.quotientSmooth
-  let witness : StaticCapWitness S.neck fixed D' m' ε' := {
+  let witness : StaticCap.StaticCapWitness S.neck fixed D' m' ε' := {
     S.witness with
     radius_pos := hD'
     accuracy_pos := S.witness.accuracy_pos.trans_le hε
@@ -105,27 +107,27 @@ def restrictCanonicalWindow
       change (S.witness.windowMetric.restrictOpenOfSubset hsub).inner x V W =
         S.neck.scale * S.witness.metric.inner
           (S.witness.window (TopologicalSpace.Opens.inclusion hsub x))
-          (mfderiv ThreeModel ThreeModel
-            ((S.witness.window : standardCapWindow D → S.witness.Output) ∘
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            ((S.witness.window : StaticCap.standardCapWindow D → S.witness.Output) ∘
               TopologicalSpace.Opens.inclusion hsub) x V)
-          (mfderiv ThreeModel ThreeModel
-            ((S.witness.window : standardCapWindow D → S.witness.Output) ∘
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            ((S.witness.window : StaticCap.standardCapWindow D → S.witness.Output) ∘
               TopologicalSpace.Opens.inclusion hsub) x W)
       rw [SmoothRiemannianMetric.restrictSubset_inner]
       refine (S.witness.window_inner (TopologicalSpace.Opens.inclusion hsub x) V W).trans ?_
-      have hmd : MDifferentiableAt ThreeModel ThreeModel
-          (S.witness.window : standardCapWindow D → S.witness.Output)
+      have hmd : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (S.witness.window : StaticCap.standardCapWindow D → S.witness.Output)
           (TopologicalSpace.Opens.inclusion hsub x) :=
         S.witness.window_smooth.contMDiff.mdifferentiableAt (by simp)
-      have hmd' : MDifferentiableAt ThreeModel ThreeModel
+      have hmd' : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (TopologicalSpace.Opens.inclusion hsub) x :=
-        (contMDiff_inclusion (I := ThreeModel) (n := ∞) hsub).contMDiffAt.mdifferentiableAt
+        (contMDiff_inclusion (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (n := ∞) hsub).contMDiffAt.mdifferentiableAt
           (by decide : (∞ : WithTop ℕ∞) ≠ 0)
       rw [mfderiv_comp_apply x (f := TopologicalSpace.Opens.inclusion hsub)
-          (g := (S.witness.window : standardCapWindow D → S.witness.Output)) hmd hmd' V,
+          (g := (S.witness.window : StaticCap.standardCapWindow D → S.witness.Output)) hmd hmd' V,
         mfderiv_comp_apply x (f := TopologicalSpace.Opens.inclusion hsub)
-          (g := (S.witness.window : standardCapWindow D → S.witness.Output)) hmd hmd' W,
-        mfderiv_opens_incl (I := ThreeModel) hsub x]
+          (g := (S.witness.window : StaticCap.standardCapWindow D → S.witness.Output)) hmd hmd' W,
+        mfderiv_opens_incl (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hsub x]
       rfl
     window_closeness := S.restricted_window_closeness hS hD' hD'D hm hε
     window_deep := fun x hx hx' hc => S.witness.window_deep x hx (hsub hx') hc }
@@ -170,7 +172,7 @@ variable (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
 @[simp] theorem restrictCanonicalWindow_retainedPoint :
     (S.restrictCanonicalWindow hS hD' hD'D hm hε).retainedPoint = S.retainedPoint := rfl
 
-@[simp] theorem restrictCanonicalWindow_window (x : standardCapWindow D') :
+@[simp] theorem restrictCanonicalWindow_window (x : StaticCap.standardCapWindow D') :
     (S.restrictCanonicalWindow hS hD' hD'D hm hε).window x =
       S.window ⟨x.val, x.property.trans_le (add_le_add hD'D (le_refl 1))⟩ := rfl
 
@@ -178,10 +180,10 @@ variable (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (S.restrictCanonicalWindow hS hD' hD'D hm hε).witness.windowMetric =
       S.witness.windowMetric.restrictOpenOfSubset
         (fun _ hx => hx.trans_le (add_le_add hD'D (le_refl 1)) :
-          standardCapWindow D' ≤ standardCapWindow D) := rfl
+          StaticCap.standardCapWindow D' ≤ StaticCap.standardCapWindow D) := rfl
 
 theorem hasCanonicalWindow_restrictCanonicalWindow
-    (hcap : StandardCap.transitionEnd < D' + 1) :
+    (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D' + 1) :
     (S.restrictCanonicalWindow hS hD' hD'D hm hε).hasCanonicalWindow := by
   have hSdata := hS
   obtain ⟨x₀, δ, k, d, w, hscale, hmetric, hcover⟩ := hSdata
@@ -193,20 +195,20 @@ theorem hasCanonicalWindow_restrictCanonicalWindow
       (S.restrictCanonicalWindow hS hD' hD'D hm hε).witness.windowMetric := by
     rw [restrictCanonicalWindow_windowMetric]
     dsimp only [w']
-    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
-      StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric, heq]
+    rw [Surgery.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
+      Surgery.StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric, heq]
   refine ⟨x₀, δ, k, d, w', hscale, ?_, ?_⟩
   · intro x v z
     rw [heq']
     exact (S.restrictCanonicalWindow hS hD' hD'D hm hε).window_inner x v z
   · intro z
     obtain ⟨x, hx, hpoint⟩ := hcover z
-    let y : standardCapWindow D' := ⟨x.val, hx.trans_lt hcap⟩
+    let y : StaticCap.standardCapWindow D' := ⟨x.val, hx.trans_lt hcap⟩
     refine ⟨y, hx, ?_⟩
     change S.window
       ⟨x.val, (hx.trans_lt hcap).trans_le (add_le_add hD'D (le_refl 1))⟩ =
         S.inclusion (S.witness.cap z)
     exact hpoint
 
-end MetricCutCapEvent.PresentedStaticCap
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap

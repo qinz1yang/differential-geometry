@@ -13,8 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Filter TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -202,7 +202,7 @@ theorem boundaryCollarReversalTransport
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -381,7 +381,7 @@ theorem plugCoreCollarTransport_positive (i : Fin 2) :
     ((Bᵢ i).tori.source_eq 0 |>.symm.subset hp)
   have hxp : (Cᵢ i).model.IsInteriorPoint x :=
     (hloc.isInteriorPoint_iff (by simp)).mp
-      (DifferentialGeometry.Topology.ThreeManifold.Seifert.halfCollarModel_isInteriorPoint (by change (0 : ℝ) < 1 / 2; norm_num))
+      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.halfCollarModel_isInteriorPoint (by change (0 : ℝ) < 1 / 2; norm_num))
   obtain ⟨hb, ho⟩ := (Kᵢ i).core_positive x hxp
   have he : τ =ᶠ[nhds x] (Kᵢ i).core := by
     filter_upwards [τ.open_source.mem_nhds hx] with y hy
@@ -448,4 +448,4 @@ theorem plugCoreCollarTransport_reversal_iff {i : Fin 2} {C1 : CompactCarrier.{u
   · intro hrev
     exact hcR.mpr (reversesBoundaryOrientation_congrOn hrev (eqOn_refl _ _) he.symm)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

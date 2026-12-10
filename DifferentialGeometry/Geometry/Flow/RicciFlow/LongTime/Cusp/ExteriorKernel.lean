@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem portLoopMap_mem_region {L : LateCutFamily F K slices}
@@ -66,7 +66,7 @@ theorem hpersist_of_locallyConstant {L : LateCutFamily F K slices}
     (q' : Fin (E'.truncation i').count) (loop : freeLoop Torus) :
     Topology.IsEmbedding loop →
     ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) →
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+    DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
       ((E'.truncation i').cusp q').torusMetric (loopLift loop) →
     (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
       e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) →

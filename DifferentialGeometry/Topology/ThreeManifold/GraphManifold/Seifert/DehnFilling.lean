@@ -16,10 +16,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 
 noncomputable section
 open Multiplicative
-open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem markedMap_comp {X : Type*} [TopologicalSpace X] (f g : C(X, X)) (b : X)
     (γ : Path b (f b)) (δ : Path b (g b)) :
@@ -54,33 +53,32 @@ private theorem markedMap_refl {X : Type*} [TopologicalSpace X] (b : X) :
   exact Path.Homotopic.Quotient.trans_refl _
 
 theorem torusAut_comp (f g : C(Torus, Torus)) :
-    torusAut (g.comp f) = (torusAut g).comp (torusAut f) := by
-  rw [torusAut_eq (g.comp f) ((PathConnectedSpace.somePath torusBase (g torusBase)).trans
-    ((PathConnectedSpace.somePath torusBase (f torusBase)).map g.continuous))]
-  exact markedMap_comp f g torusBase _ _
+    DehnFilling.torusAut (g.comp f) = (DehnFilling.torusAut g).comp (DehnFilling.torusAut f) := by
+  rw [DehnFilling.torusAut_eq (g.comp f) ((PathConnectedSpace.somePath DehnFilling.torusBase (g DehnFilling.torusBase)).trans
+    ((PathConnectedSpace.somePath DehnFilling.torusBase (f DehnFilling.torusBase)).map g.continuous))]
+  exact markedMap_comp f g DehnFilling.torusBase _ _
 
-theorem torusAut_id : torusAut (ContinuousMap.id Torus) = MonoidHom.id _ := by
-  rw [torusAut_eq _ (Path.refl torusBase)]
-  exact markedMap_refl torusBase
+theorem torusAut_id : DehnFilling.torusAut (ContinuousMap.id Torus) = MonoidHom.id _ := by
+  rw [DehnFilling.torusAut_eq _ (Path.refl DehnFilling.torusBase)]
+  exact markedMap_refl DehnFilling.torusBase
 
 theorem torusMapMatrix_comp (f g : C(Torus, Torus)) :
-    torusMapMatrix (g.comp f) = torusMapMatrix g * torusMapMatrix f := by
-  rw [torusMapMatrix, torusMapMatrix, torusMapMatrix, ← LinearMap.toMatrix'_comp, torusAut_comp]
-  exact congrArg _ (LinearMap.ext fun v => by simp [coordinateLinear])
+    DehnFilling.torusMapMatrix (g.comp f) = DehnFilling.torusMapMatrix g * DehnFilling.torusMapMatrix f := by
+  rw [DehnFilling.torusMapMatrix, DehnFilling.torusMapMatrix, DehnFilling.torusMapMatrix, ← LinearMap.toMatrix'_comp, torusAut_comp]
+  exact congrArg _ (LinearMap.ext fun v => by simp [DehnFilling.coordinateLinear])
 
-theorem torusMapMatrix_id : torusMapMatrix (ContinuousMap.id Torus) = 1 := by
-  rw [torusMapMatrix, torusAut_id, ← LinearMap.toMatrix'_id]
-  exact congrArg _ (LinearMap.ext fun v => by simp [coordinateLinear])
+theorem torusMapMatrix_id : DehnFilling.torusMapMatrix (ContinuousMap.id Torus) = 1 := by
+  rw [DehnFilling.torusMapMatrix, torusAut_id, ← LinearMap.toMatrix'_id]
+  exact congrArg _ (LinearMap.ext fun v => by simp [DehnFilling.coordinateLinear])
 
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Geometry.Torus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open Multiplicative
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
-open scoped Manifold ContDiff
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+open scoped _root_.Manifold ContDiff
 
 theorem toAdd_torusCoordinates_eq (g : FundamentalGroup Torus torusBase) :
     toAdd (torusCoordinates g) =
@@ -111,51 +109,49 @@ theorem torusMapMatrix_eq_torusHomeomorphMatrix (e : Torus ≃ₜ Torus) :
     toAdd_torusCoordinates_eq, toAdd_torusCoordinates_eq,
     DifferentialGeometry.Topology.torusHomeomorphMatrix_mulVec]
 
-end DifferentialGeometry.Geometry.Torus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Geometry.Torus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open Multiplicative
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
-open scoped Manifold ContDiff
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+open scoped _root_.Manifold ContDiff
 
 theorem torusMatrix_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     torusMatrix φ = (DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph).val :=
-  DifferentialGeometry.Geometry.Torus.torusMapMatrix_eq_torusHomeomorphMatrix φ.toHomeomorph
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.torusMapMatrix_eq_torusHomeomorphMatrix φ.toHomeomorph
 
-end DifferentialGeometry.Geometry.Torus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem torusMatrix_trans (φ ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
-    torusMatrix (φ.trans ψ) = torusMatrix ψ * torusMatrix φ :=
+    DehnFilling.torusMatrix (φ.trans ψ) = DehnFilling.torusMatrix ψ * DehnFilling.torusMatrix φ :=
   torusMapMatrix_comp ⟨φ, φ.continuous⟩ ⟨ψ, ψ.continuous⟩
 
-theorem torusMatrix_refl : torusMatrix (Diffeomorph.refl ((𝓡 1).prod (𝓡 1)) Torus ∞) = 1 :=
+theorem torusMatrix_refl : DehnFilling.torusMatrix (Diffeomorph.refl ((𝓡 1).prod (𝓡 1)) Torus ∞) = 1 :=
   torusMapMatrix_id
 
 def torusUnit (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) : GL (Fin 2) ℤ :=
-  ⟨torusMatrix φ, torusMatrix φ.symm,
+  ⟨DehnFilling.torusMatrix φ, DehnFilling.torusMatrix φ.symm,
     by rw [← torusMatrix_trans, Diffeomorph.symm_trans_self, torusMatrix_refl],
     by rw [← torusMatrix_trans, Diffeomorph.self_trans_symm, torusMatrix_refl]⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Geometry.Torus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open Multiplicative
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
-open scoped Manifold ContDiff
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+open scoped _root_.Manifold ContDiff
 
 theorem torusUnit_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     torusUnit φ = DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph :=
   Units.ext (torusMatrix_eq_torusHomeomorphMatrix φ)
 
-end DifferentialGeometry.Geometry.Torus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -165,21 +161,21 @@ theorem torusUnit_symm (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).pro
 
 end ElementaryPresentation
 
-theorem isPrimitive_one_left (q : ℤ) : IsPrimitive (1, q) := Int.gcd_one_left q
+theorem isPrimitive_one_left (q : ℤ) : DehnFilling.IsPrimitive (1, q) := Int.gcd_one_left q
 
-instance : DecidablePred IsPrimitive := fun v => inferInstanceAs (Decidable (Int.gcd v.1 v.2 = 1))
+instance : DecidablePred DehnFilling.IsPrimitive := fun v => inferInstanceAs (Decidable (Int.gcd v.1 v.2 = 1))
 
 theorem isPrimitive_smulVec {A : Matrix (Fin 2) (Fin 2) ℤ} (hA : IsUnit A.det) {v : ℤ × ℤ}
-    (hv : IsPrimitive v) : IsPrimitive (smulVec A v) := by
-  rw [IsPrimitive, ← Int.isCoprime_iff_gcd_eq_one] at hv ⊢
+    (hv : DehnFilling.IsPrimitive v) : DehnFilling.IsPrimitive (DehnFilling.smulVec A v) := by
+  rw [DehnFilling.IsPrimitive, ← Int.isCoprime_iff_gcd_eq_one] at hv ⊢
   obtain ⟨u, w, huw⟩ := hv
   have hd := Int.isUnit_mul_self hA
   refine ⟨A.det * (u * A 1 1 - w * A 1 0), A.det * (w * A 0 0 - u * A 0 1), ?_⟩
   rw [Matrix.det_fin_two] at hd ⊢
-  simp only [smulVec]
+  simp only [DehnFilling.smulVec]
   linear_combination (A 0 0 * A 1 1 - A 0 1 * A 1 0) ^ 2 * huw + hd
 
-namespace PrimitiveSlope
+namespace DehnFilling.PrimitiveSlope
 
 theorem mk_eq_mk_iff {v w : ℤ × ℤ} (hv : IsPrimitive v) (hw : IsPrimitive w) :
     mk v hv = mk w hw ↔ w = v ∨ w = -v :=
@@ -210,9 +206,9 @@ instance : MulAction (GL (Fin 2) ℤ) PrimitiveSlope where
     simp only [smulVec, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
     congr 1 <;> ring
 
-end PrimitiveSlope
+end DehnFilling.PrimitiveSlope
 
-def meridianSlope : PrimitiveSlope := PrimitiveSlope.mk (1, 0) (by decide)
+def meridianSlope : DehnFilling.PrimitiveSlope := DehnFilling.PrimitiveSlope.mk (1, 0) (by decide)
 
 private theorem primitiveFillingUnit_trans
     (φ ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
@@ -220,14 +216,13 @@ private theorem primitiveFillingUnit_trans
   apply Units.ext
   exact torusMatrix_trans φ ψ
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open Multiplicative
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
-open scoped Manifold ContDiff
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+open scoped _root_.Manifold ContDiff
 
 theorem primitiveFillingCorrection_preserves_meridian
     (φ φ' ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus)
@@ -238,8 +233,8 @@ theorem primitiveFillingCorrection_preserves_meridian
     ElementaryPresentation.torusUnit_symm, mul_smul, mul_smul, hφ, hψ, ← hφ']
   exact inv_smul_smul (torusUnit φ') meridianSlope
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

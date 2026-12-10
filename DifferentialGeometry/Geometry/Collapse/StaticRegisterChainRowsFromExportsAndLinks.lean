@@ -11,8 +11,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,19 +20,19 @@ universe u
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_rows_link_of_geometricExports_of_stageRowsLink {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
+    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
-      ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
+      ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), RowsDecompositionLink A D Rw)
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (G : ClosedGeometricExportsWithoutCharts S) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAtChoice S G.choice Rw := by
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), ClosedRowsLinkAtChoice S G.choice Rw := by
   obtain ⟨Rw, L⟩ := hJ1 G.stages.A G.stages.cut
     (G.stages.geometry G.slim G.edge G.remainder G.faces G.rims)
   have hz : ZeroLink M.ψ.toEquiv Rw.zero S.zeroDomain S.zeroInnerBall S.zeroOuterBall
@@ -73,12 +72,12 @@ theorem closed_rows_of_chain_outputs74_of_assembler {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
+    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
-      ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
+      ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), RowsDecompositionLink A D Rw)
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (G : ClosedGeometricExportsWithoutCharts S) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S Rw := by
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), ClosedRowsLink S Rw := by
   obtain ⟨Rw, L⟩ := exists_rows_link_of_geometricExports_of_stageRowsLink hJ1 S G
   exact ⟨Rw, L.link⟩
 
@@ -86,12 +85,12 @@ theorem closed_strongCertificate_of_exports74_of_assembler {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
+    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
-      ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
+      ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), RowsDecompositionLink A D Rw)
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (G : ClosedGeometricExportsWithoutCharts S) :
-    Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
+    Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W)) := by
   obtain ⟨Rw, -⟩ := exists_rows_link_of_geometricExports_of_stageRowsLink hJ1 S G
   exact exists_strongCertificate_of_rows Rw
 

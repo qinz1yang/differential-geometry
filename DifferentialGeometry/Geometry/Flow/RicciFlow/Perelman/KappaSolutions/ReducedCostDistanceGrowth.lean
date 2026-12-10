@@ -20,9 +20,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory intervalIntegral
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -48,15 +47,15 @@ theorem integral_reducedCostGrowth_sum :
   rw [intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul,
-    DifferentialGeometry.Analysis.Calculus.integral_rpow_neg_three_quarters,
-    DifferentialGeometry.Analysis.Calculus.integral_rpow_neg_one_quarter,
-    DifferentialGeometry.Analysis.Calculus.integral_rpow_one_quarter]
+    DifferentialGeometry.Analysis.Integration.integral_rpow_neg_three_quarters,
+    DifferentialGeometry.Analysis.Integration.integral_rpow_neg_one_quarter,
+    DifferentialGeometry.Analysis.Integration.integral_rpow_one_quarter]
 
 theorem integral_reducedCostGrowth_tail {LM : ℝ} :
     (∫ s in (0 : ℝ)..1, Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) =
       Real.sqrt 3 * 4 * Real.sqrt (LM + 1) := by
   rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
-    DifferentialGeometry.Analysis.Calculus.integral_rpow_neg_three_quarters]
+    DifferentialGeometry.Analysis.Integration.integral_rpow_neg_three_quarters]
 
 private theorem sq_le_of_growthIntegrand {snd speed : ℝ → ℝ} {Lm LM : ℝ}
     (hLm : 0 ≤ Lm) (hLM : 0 ≤ LM)
@@ -66,7 +65,7 @@ private theorem sq_le_of_growthIntegrand {snd speed : ℝ → ℝ} {Lm LM : ℝ}
     (hbound : ∀ s ∈ Ioo (0 : ℝ) 1, |speed s| ≤ reducedCostGrowthIntegrand Lm LM s) :
     (snd 1 - snd 0) ^ 2 ≤ 9216 * (LM + 1 + Lm) := by
   simpa only [reducedCostGrowthIntegrand] using
-    DifferentialGeometry.Analysis.WeightedDerivativeBound.sq_sub_sq_le_of_abs_deriv_le_rpow
+    DifferentialGeometry.Analysis.Calculus.sq_sub_sq_le_of_abs_deriv_le_rpow
       hLm hLM hcont hderiv hint (fun s hs => by
         simpa only [reducedCostGrowthIntegrand] using hbound s hs)
 
@@ -75,7 +74,7 @@ section GradientEstimate
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance reducedCostGradientTopology : TopologicalSpace F.M := F.topology
 local instance reducedCostGradientCharted : ChartedSpace H F.M := F.charted
@@ -84,35 +83,35 @@ local instance reducedCostGradientT2 : T2Space F.M := F.t2
 local instance reducedCostGradientSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 def ReducedCostGradientBound
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) : Prop :=
   ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (_hdim : Module.finrank ℝ E = 3),
     ∀ (p : F.M) {tau : ℝ}, 0 < tau → ∀ Z : TangentSpace I p,
-      (Z, tau) ∈ lMinDomain (I := I) (M := F.M) F.S ancientTimeInterval 0 p →
-        (F.S.metric (-tau)).inner (lExp F.S ancientTimeInterval 0 p Z tau)
+      (Z, tau) ∈ lMinDomain (I := I) (M := F.M) F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p →
+        (F.S.metric (-tau)).inner (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau)
             (gradientFun (I := I) (F.S.metric (-tau))
-              (fun y : F.M => redLength F.S 0 p y tau) (lExp F.S ancientTimeInterval 0 p Z tau))
+              (fun y : F.M => redLength F.S 0 p y tau) (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau))
             (gradientFun (I := I) (F.S.metric (-tau))
-              (fun y : F.M => redLength F.S 0 p y tau) (lExp F.S ancientTimeInterval 0 p Z tau)) +
-          F.S.scalar (-tau) (lExp F.S ancientTimeInterval 0 p Z tau) ≤
-        3 * redLength F.S 0 p (lExp F.S ancientTimeInterval 0 p Z tau) tau / tau
+              (fun y : F.M => redLength F.S 0 p y tau) (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau)) +
+          F.S.scalar (-tau) (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau) ≤
+        3 * redLength F.S 0 p (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau) tau / tau
 
 theorem ReducedCostGradientBound.gradient_inner_self_le
     (h : ReducedCostGradientBound (I := I) F)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p : F.M) {tau : ℝ} (htau : 0 < tau) {Z : TangentSpace I p}
-    (hZ : (Z, tau) ∈ lMinDomain (I := I) (M := F.M) F.S ancientTimeInterval 0 p) :
-    (F.S.metric (-tau)).inner (lExp F.S ancientTimeInterval 0 p Z tau)
+    (hZ : (Z, tau) ∈ lMinDomain (I := I) (M := F.M) F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p) :
+    (F.S.metric (-tau)).inner (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau)
         (gradientFun (I := I) (F.S.metric (-tau))
-          (fun y : F.M => redLength F.S 0 p y tau) (lExp F.S ancientTimeInterval 0 p Z tau))
+          (fun y : F.M => redLength F.S 0 p y tau) (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau))
         (gradientFun (I := I) (F.S.metric (-tau))
-          (fun y : F.M => redLength F.S 0 p y tau) (lExp F.S ancientTimeInterval 0 p Z tau)) ≤
-      3 * redLength F.S 0 p (lExp F.S ancientTimeInterval 0 p Z tau) tau / tau := by
+          (fun y : F.M => redLength F.S 0 p y tau) (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau)) ≤
+      3 * redLength F.S 0 p (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau) tau / tau := by
   have hbound := h hF hdim p htau Z hZ
   obtain ⟨C, hC⟩ := hF.globalScalarBound
-  have hmem : -tau ∈ ancientTimeInterval.carrier := by
-    rw [ancientTimeInterval_carrier]
+  have hmem : -tau ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
     exact Set.mem_Iic.mpr (by linarith)
-  have hscalar : 0 ≤ F.S.scalar (-tau) (lExp F.S ancientTimeInterval 0 p Z tau) := (hC (-tau) hmem _).1
+  have hscalar : 0 ≤ F.S.scalar (-tau) (lExp F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 p Z tau) := (hC (-tau) hmem _).1
   linarith
 
 end GradientEstimate
@@ -122,7 +121,7 @@ section DistanceGrowth
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance reducedCostGrowthTopology : TopologicalSpace F.M := F.topology
 local instance reducedCostGrowthCharted : ChartedSpace H F.M := F.charted
@@ -131,7 +130,7 @@ local instance reducedCostGrowthT2 : T2Space F.M := F.t2
 local instance reducedCostGrowthSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 def ReducedCostDistanceGrowth
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) : Prop :=
   ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (_hdim : Module.finrank ℝ E = 3),
     ∀ (x a b : F.M) {tau : ℝ}, 0 < tau →
       redLength F.S 0 x b tau ≤ redLength F.S 0 x a tau →
@@ -174,8 +173,8 @@ private theorem sq_dist_le_of_growth_data {kappa : ℝ} (hF : IsAncientKappaSolu
   have hscalar : ∀ s ∈ Icc 0 tau, ∀ y : F.M, 0 ≤ F.S.scalar (0 - s) y := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
     intro s hs y
-    have hmem : -s ∈ ancientTimeInterval.carrier := by
-      rw [ancientTimeInterval_carrier]
+    have hmem : -s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+      rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
       exact Set.mem_Iic.mpr (by linarith [hs.1])
     simpa only [zero_sub] using (hC (-s) hmem y).1
   have hLm : 0 ≤ redLength F.S 0 x b tau := by
@@ -221,8 +220,8 @@ theorem reducedCost_two_point_of_near_regime {kappa : ℝ} (hF : IsAncientKappaS
   have hscalar : ∀ s ∈ Icc 0 tau, ∀ y : F.M, 0 ≤ F.S.scalar (0 - s) y := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
     intro s hs y
-    have hmem : -s ∈ ancientTimeInterval.carrier := by
-      rw [ancientTimeInterval_carrier]
+    have hmem : -s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+      rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
       exact Set.mem_Iic.mpr (by linarith [hs.1])
     simpa only [zero_sub] using (hC (-s) hmem y).1
   have hother : 0 ≤ lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=

@@ -7,10 +7,9 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set TopologicalSpace Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -14,9 +14,9 @@ noncomputable section
 open Set Filter Metric MeasureTheory MeasureTheory.Measure
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.QuasiconformalNull
+namespace DifferentialGeometry.Analysis.Calculus.Quasiconformal
 
-open MetricDifferentiability QuasiconformalACL CurveAbsoluteContinuity DirectionalEnergy
+open MetricDifferentiability DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous DirectionalEnergy
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
@@ -283,15 +283,15 @@ theorem image_null_in_linear_coordinates
   rw [he]
   exact hnull
 
-end DifferentialGeometry.QuasiconformalNull
+end DifferentialGeometry.Analysis.Calculus.Quasiconformal
 
-namespace DifferentialGeometry.MetricDifferentiability
+namespace DifferentialGeometry.Analysis.Calculus.Quasiconformal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-theorem HasGlobalDistortion.image_null (μ : Measure E) [IsAddHaarMeasure μ]
-    (f : E ≃ₜ E) (hf : HasGlobalDistortion f) (hdim : 2 ≤ Module.finrank ℝ E)
+theorem _root_.DifferentialGeometry.MetricDifferentiability.HasGlobalDistortion.image_null (μ : Measure E) [IsAddHaarMeasure μ]
+    (f : E ≃ₜ E) (hf : MetricDifferentiability.HasGlobalDistortion f) (hdim : 2 ≤ Module.finrank ℝ E)
     {s : Set E} (hs : μ s = 0) : μ (f '' s) = 0 := by
   obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero
     (by omega : Module.finrank ℝ E ≠ 0)
@@ -302,7 +302,7 @@ theorem HasGlobalDistortion.image_null (μ : Measure E) [IsAddHaarMeasure μ]
   have P' : ((Fin k → ℝ) × ℝ) ≃L[ℝ] (Fin (Module.finrank ℝ E) → ℝ) :=
     hk.symm ▸ P
   let e := P'.trans (Module.finBasis ℝ E).equivFunL.symm
-  exact QuasiconformalNull.image_null_in_linear_coordinates volume μ e f hf hs
+  exact Quasiconformal.image_null_in_linear_coordinates volume μ e f hf hs
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem quasiMeasurePreserving_symm_of_image_null (μ : Measure E) (f : E ≃ₜ E)
@@ -339,4 +339,4 @@ theorem ae_inverse_fderiv_comp (μ : Measure E) (f : E ≃ₜ E)
     have hd := hx'.comp (f x) hy.hasFDerivAt
     simpa only [Function.comp_def, Homeomorph.apply_symm_apply, hid] using hd.fderiv.symm
 
-end DifferentialGeometry.MetricDifferentiability
+end DifferentialGeometry.Analysis.Calculus.Quasiconformal

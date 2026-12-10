@@ -10,7 +10,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 theorem compact_region_eq_of_frontier_eq
     {S X : Type*} [TopologicalSpace S] [ConnectedSpace S]
@@ -94,4 +94,4 @@ theorem compact_region_eq_of_frontier_eq
     (show IsClopen (A ∪ B) from ⟨hcompact.isClosed, hopen⟩).eq_univ hnonempty
   exact hX (huniv ▸ hcompact)
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

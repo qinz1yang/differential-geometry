@@ -11,15 +11,15 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Tensor0SBundle
+  DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem tube_stage (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).eventCount}
     {q : ((sliceHistory F s).toHistory.stage (Fin.last (sliceHistory F s).eventCount)).Carrier}
@@ -49,7 +49,7 @@ theorem tube_stage (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).
   have hh : t ≤ (sliceTowerHistory s).horizon := ht2.trans (sliceTowerTime s).2.2
   let v : Icc (0 : ℝ) (sliceTowerHistory s).horizon := ⟨t, h0, hh⟩
   have hv : (sliceTowerHistory s).activeStage v = towerIdx s m :=
-    ObservedHistory.activeStage_eq_of_maximal _ v _ ht1 hmax
+    EventData.ObservedHistory.activeStage_eq_of_maximal _ v _ ht1 hmax
   have key : ∀ (m' : Fin ((sliceTowerHistory s).eventCount + 1))
       (hv' : (sliceTowerHistory s).activeStage v = m')
       (hav' : towerIdx s j.succ ≤ m') (hvt' : m' ≤ towerIdx s (Fin.last (sliceHistory F s).eventCount)),
@@ -62,7 +62,7 @@ theorem tube_stage (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).
     exact htube v hav' hvt' ht2
   exact key (towerIdx s m) hv ((Fin.castLE_le_castLE_iff _).mpr hm) ((Fin.castLE_le_castLE_iff _).mpr (Fin.le_last _))
 
-private theorem sm_aux_S146 (Ht : ObservedHistory.{u}) (m : Fin (Ht.eventCount + 1)) (i' : Fin Ht.eventCount)
+private theorem sm_aux_S146 (Ht : EventData.ObservedHistory.{u}) (m : Fin (Ht.eventCount + 1)) (i' : Fin Ht.eventCount)
     (hm : m = i'.castSucc) (t R Bd : ℝ) (u : (Ht.stage m).Carrier)
     (h : ∀ x ∈ riemannianBallOf (Ht.stageMetric m t) u R,
       Real.sqrt (normSq0S (Ht.stageMetric m t) x 4 (metricRm04At (Ht.stageMetric m t) x)) ≤ Bd) :
@@ -71,11 +71,11 @@ private theorem sm_aux_S146 (Ht : ObservedHistory.{u}) (m : Fin (Ht.eventCount +
         ((Ht.event i').incoming.flow.rm04 t x)) ≤ Bd := by
   subst hm
   have e : Ht.stageMetric i'.castSucc t = (Ht.event i').incoming.flow.metric t := by
-    simp [ObservedHistory.stageMetric]
+    simp [EventData.ObservedHistory.stageMetric]
   rw [e] at h
   intro x hx
   have := h x hx
-  rwa [SolutionFamily.rm04, metricRm04_apply]
+  rwa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply]
 
 theorem tube_slab (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).eventCount}
     {q : ((sliceHistory F s).toHistory.stage (Fin.last (sliceHistory F s).eventCount)).Carrier}
@@ -151,7 +151,7 @@ theorem tube_out (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).ev
   have e : (sliceTowerHistory s).stageMetric (towerIdx s i.succ)
       ((sliceHistory F s).time i.succ) =
       (sliceTowerHistory s).initialMetric (towerIdx s i.succ) :=
-    _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageMetric_initial _ _
+    _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageMetric_initial _ _
   rw [e] at key
   exact key
 
@@ -194,6 +194,6 @@ theorem tube (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).eventC
   rw [hm] at key
   intro x hx
   have h' := key x hx
-  rwa [SolutionFamily.rm04, metricRm04_apply]
+  rwa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply]
 
 end DifferentialGeometry.RicciFlow.LongTime

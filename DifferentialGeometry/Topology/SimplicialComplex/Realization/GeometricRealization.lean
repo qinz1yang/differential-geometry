@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Realization.Simpli
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Realization
 
 open Set _root_.Geometry _root_.Topology
 
@@ -74,14 +74,14 @@ theorem vertexEvaluation_injOn_space (P : PreAbstractSimplicialComplex ι) (v : 
     rw [dite_eq_left ⟨i, rfl⟩]
     congr 1
     exact hv (Exists.choose_spec (⟨i, rfl⟩ : ∃ j, v j = v i))
-  let g := interpolateVertices K hK w
+  let g := PiecewiseLinear.interpolateVertices K hK w
   have hinverse (x : (standardRealization P).space) :
       g ⟨vertexEvaluation v x, (vertexEvaluation_image_space P v K hfaces).subset
         (mem_image_of_mem _ x.2)⟩ = x.1 := by
     obtain ⟨s, hs, hx⟩ := (standardRealization_mem_space P x).mp x.2
     have hsk : s.image v ∈ K.faces := by rw [hfaces]; exact ⟨s, hs, rfl⟩
-    obtain ⟨A, hA, hg⟩ := interpolateVertices_affineOn K hK w ⟨s.image v, hsk⟩
-    change interpolateVertices K hK w _ = _
+    obtain ⟨A, hA, hg⟩ := PiecewiseLinear.interpolateVertices_affineOn K hK w ⟨s.image v, hsk⟩
+    change PiecewiseLinear.interpolateVertices K hK w _ = _
     rw [hg _ ((vertexEvaluation_image_face v s).subset (mem_image_of_mem _ hx))]
     apply AffineMap.eqOn_affineSpan
       (f := A.comp (vertexEvaluation v).toAffineMap) (g := AffineMap.id ℝ (ι → ℝ))
@@ -159,7 +159,7 @@ theorem geometricRealizationHomeomorph_inverse_affine
     congr 1
     exact hv (Exists.choose_spec (⟨i, rfl⟩ : ∃ j, v j = v i))
   have hsk : s.image v ∈ K.faces := by rw [hfaces]; exact ⟨s, hs, rfl⟩
-  obtain ⟨A, hA⟩ := exists_affineMap_of_affineIndependent (K.indep hsk) w
+  obtain ⟨A, hA⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent (K.indep hsk) w
   have hleft (x : ι → ℝ) (hx : x ∈ convexHull ℝ
       ((s.image (fun i => Pi.single i (1 : ℝ))) : Set (ι → ℝ))) :
       A (vertexEvaluation v x) = x := by
@@ -237,4 +237,4 @@ def standardGeometricHomeomorph (K : SimplicialComplex ℝ E) (hK : K.faces.Fini
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Realization

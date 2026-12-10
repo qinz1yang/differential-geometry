@@ -8,7 +8,7 @@ public section
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -19,8 +19,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [T2Space M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -35,8 +35,8 @@ theorem exists_smooth_minimizingDiagLog_neighborhood (g : SmoothRiemannianMetric
     let B := standardDiagonalInverseBranch (I := I) g hg p
     have hB0 : B.hom (TotalSpace.mk' E p 0) = (p, p) := by
       refine (B.hom_eq B.zero_mem).trans ?_
-      change (p, expMapIntrinsic (I := I) g hg p 0) = (p, p)
-      rw [expMapIntrinsic_zero]
+      change (p, Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hg p 0) = (p, p)
+      rw [Exponential.expMapIntrinsic_zero]
     have hpB : (p, p) ∈ B.hom.target := hB0 ▸ B.hom.map_source B.zero_mem
     obtain ⟨V, hV, hVopen, hpV⟩ := mem_nhds_iff.mp
       (inter_mem (B.hom.open_target.mem_nhds hpB)
@@ -60,7 +60,7 @@ theorem exists_uniform_smooth_minimizingDiagLog (g : SmoothRiemannianMetric I M)
   obtain ⟨ρ, hρ, hρU⟩ : ∃ ρ : ℝ≥0, 0 < ρ ∧
       ∀ x y, Manifold.riemannianEDist I x y ≤ (ρ : ℝ≥0∞) → (x, y) ∈ U := by
     let : PseudoEMetricSpace M := .ofRiemannianMetric I M
-    exact DifferentialGeometry.Analysis.exists_uniform_diagonal_radius hU hdiag
+    exact DifferentialGeometry.Topology.Compactness.exists_uniform_diagonal_radius hU hdiag
   exact ⟨ρ, U, hρ, hU, hρU, hs⟩
 
 end DifferentialGeometry.Geometry

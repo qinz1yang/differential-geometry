@@ -14,23 +14,21 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition (slimModelEnd slimModelIsInterval)
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -42,13 +40,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace StageChainWithAdjustmentBound
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem slim_arc_pieces74
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.slim_arc_pieces74
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
-    (D : StageChainCutChoice C.toStageChainWithPlanes) (k : Fin D.D₃.m) :
+    (D : Collapse.StageChainCutChoice C.toStageChainWithPlanes) (k : Fin D.D₃.m) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       range Pc.map = φ '' (C.slimMap ⁻¹' (D.D₃.arc k '' Icc 0 1)) ∧
       ∀ b : Bool, Pc.map '' slimModelEnd mo b =
@@ -61,15 +59,15 @@ theorem slim_arc_pieces74
 
 end StageChainWithAdjustmentBound
 
-theorem ClosedCutChoice.slim_arc_pieces {K : ℕ}
-    {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedCutChoice.slim_arc_pieces {K : ℕ}
+    {T : Collapse.ClosedStaticThresholds (Collapse.earlyDataShared K)} {R : Collapse.ClosedStaticRegister (Collapse.earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
-    (D : ClosedCutChoice S) (hK : 5 ≤ K) (k : Fin D.D₃.m) :
+    {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} {S : Collapse.ClosedChainOrientedRowsSource K R M δ εr Λz}
+    (D : Collapse.ClosedCutChoice S) (hK : 5 ≤ K) (k : Fin D.D₃.m) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       range Pc.map = M.ψ '' (S.chain.slimMap ⁻¹' (D.D₃.arc k '' Icc 0 1)) ∧
       ∀ b : Bool, Pc.map '' slimModelEnd mo b =
         M.ψ '' (S.chain.slimMap ⁻¹' {D.D₃.arc k (iccEnd b)}) :=
   S.chain.slim_arc_pieces74 hK M.ψ D.toStageChainCutChoice k
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

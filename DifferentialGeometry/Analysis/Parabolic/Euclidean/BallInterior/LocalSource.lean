@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-abbrev BallInteriorLocalSource.Euc (n : Type*) := EuclideanSpace Real n
+abbrev BallInterior.LocalSource.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
@@ -26,20 +26,20 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_local_
     (haTime : 0 ≤ aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (ht₁T : t₁ ≤ T)
     (hT : 0 ≤ T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -98,22 +98,22 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_local_
     aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
   let d2chi := parabolicBallCutoffSpatialFDeriv2
     aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.LocalSource.Euc n))
   let Qsource := parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)
   let U := parabolicCylinder (Ioo t₀ t₁) (Metric.ball center r)
-  let W : Real → BallInteriorLocalSource.Euc n → F := fun t x ↦ chi t x • u t x
+  let W : Real → BallInterior.LocalSource.Euc n → F := fun t x ↦ chi t x • u t x
   have hchiTime : ∀ s ∈ Icc (0 : Real) S,
       HasDerivAt chi (dtimeChi s) s := by
     intro s _hs
     exact parabolicBallCutoff_hasDerivAt
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR s
   have hchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (chi s : BallInteriorLocalSource.Euc n → Real) (dchi s x) x := by
+      HasFDerivAt (chi s : BallInterior.LocalSource.Euc n → Real) (dchi s x) x := by
     intro s _hs x
     exact parabolicBallCutoff_hasFDerivAt
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR s x
   have hdchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (dchi s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] Real)
+      HasFDerivAt (dchi s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] Real)
         (d2chi s x) x := by
     intro s _hs x
     exact parabolicBallCutoffSpatialFDeriv_hasFDerivAt
@@ -203,20 +203,20 @@ theorem parabolic_ball_schauder_estimate_of_local_source_commutator_bounds_of_sm
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -277,11 +277,11 @@ theorem parabolic_ball_schauder_estimate_of_local_source_commutator_bounds_of_sm
     aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
   let d2chi := parabolicBallCutoffSpatialFDeriv2
     aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.LocalSource.Euc n))
   let Qsource := parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)
-  let QT := parabolicCylinder (Ioc (0 : Real) T) (Set.univ : Set (BallInteriorLocalSource.Euc n))
+  let QT := parabolicCylinder (Ioc (0 : Real) T) (Set.univ : Set (BallInterior.LocalSource.Euc n))
   let U := parabolicCylinder (Ioo t₀ t₁) (Metric.ball center r)
-  let W : Real → BallInteriorLocalSource.Euc n → F := fun t x ↦ chi t x • u t x
+  let W : Real → BallInterior.LocalSource.Euc n → F := fun t x ↦ chi t x • u t x
   have haTlt : aTime < T :=
     (hat₀.trans_le ht₀t₁).trans (ht₁b.trans hbT)
   have hT : 0 ≤ T := (haTime.trans haTlt).le
@@ -292,12 +292,12 @@ theorem parabolic_ball_schauder_estimate_of_local_source_commutator_bounds_of_sm
     exact parabolicBallCutoff_hasDerivAt
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR s
   have hchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (chi s : BallInteriorLocalSource.Euc n → Real) (dchi s x) x := by
+      HasFDerivAt (chi s : BallInterior.LocalSource.Euc n → Real) (dchi s x) x := by
     intro s _hs x
     exact parabolicBallCutoff_hasFDerivAt
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR s x
   have hdchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (dchi s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] Real)
+      HasFDerivAt (dchi s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] Real)
         (d2chi s x) x := by
     intro s _hs x
     exact parabolicBallCutoffSpatialFDeriv_hasFDerivAt
@@ -354,7 +354,7 @@ theorem parabolic_ball_schauder_estimate_of_local_source_commutator_bounds_of_sm
       exact zero_smul Real (u p.time x)
     unfold parabolicSpatialJet
     rw [hWZero]
-    change iteratedFDeriv Real j (fun _ : BallInteriorLocalSource.Euc n ↦ (0 : F)) p.space = 0
+    change iteratedFDeriv Real j (fun _ : BallInterior.LocalSource.Euc n ↦ (0 : F)) p.space = 0
     rw [iteratedFDeriv_fun_zero]
     rfl
   have htimeSupport : ∀ p,
@@ -463,20 +463,20 @@ theorem parabolic_ball_schauder_estimate_of_local_source_bounds_of_small_defect
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -525,17 +525,17 @@ theorem parabolic_ball_schauder_estimate_of_local_source_bounds_of_small_defect
       parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
         a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
         Ksource Kdu Ku Bsource Mdu Mu A Ka omega T := by
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
-  let dtimeChi : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real := fun q ↦
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.LocalSource.Euc n))
+  let dtimeChi : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real := fun q ↦
     parabolicBallCutoffTimeDerivative
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
-  let dchi : ParabolicPoint (BallInteriorLocalSource.Euc n) → BallInteriorLocalSource.Euc n →L[Real] Real := fun q ↦
+  let dchi : ParabolicPoint (BallInterior.LocalSource.Euc n) → BallInterior.LocalSource.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
-  let d2chi : ParabolicPoint (BallInteriorLocalSource.Euc n) →
-      BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] Real := fun q ↦
+  let d2chi : ParabolicPoint (BallInterior.LocalSource.Euc n) →
+      BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv2
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
@@ -588,20 +588,20 @@ theorem parabolic_ball_schauder_estimate_of_local_jet_bounds_of_small_defect
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -650,15 +650,15 @@ theorem parabolic_ball_schauder_estimate_of_local_jet_bounds_of_small_defect
       parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
         a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
         Ksource Kdu Ku Bsource Mdu Mu A Ka omega T := by
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
-  let dtimeChi : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real := fun q ↦
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.LocalSource.Euc n))
+  let dtimeChi : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real := fun q ↦
     parabolicBallCutoffTimeDerivative
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR q.time q.space
-  let dchi : ParabolicPoint (BallInteriorLocalSource.Euc n) → BallInteriorLocalSource.Euc n →L[Real] Real := fun q ↦
+  let dchi : ParabolicPoint (BallInterior.LocalSource.Euc n) → BallInterior.LocalSource.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR q.time q.space
-  let d2chi : ParabolicPoint (BallInteriorLocalSource.Euc n) →
-      BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] Real := fun q ↦
+  let d2chi : ParabolicPoint (BallInterior.LocalSource.Euc n) →
+      BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv2
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR q.time q.space
   let Kcomm := parabolicBallCutoffOperatorCommutatorHolderConst
@@ -709,21 +709,21 @@ theorem parabolic_ball_schauder_estimate_of_buffered_gauge_bound_of_small_defect
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R Rout : Real}
+    (center : BallInterior.LocalSource.Euc n) {r R Rout : Real}
     (hr : 0 ≤ r) (hrR : r < R) (hbuffer : R + delta ≤ Rout)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -762,8 +762,8 @@ theorem parabolic_ball_schauder_estimate_of_buffered_gauge_bound_of_small_defect
   let Qout := parabolicCylinder J (Metric.ball center Rout)
   let Q := parabolicCylinder J (Metric.ball center R)
   let Qclosed := parabolicCylinder J (Metric.closedBall center R)
-  let e1 := continuousMultilinearCurryFin1 Real (BallInteriorLocalSource.Euc n) F
-  let e2 := hessianCurryEquiv (BallInteriorLocalSource.Euc n) F
+  let e1 := continuousMultilinearCurryFin1 Real (BallInterior.LocalSource.Euc n) F
+  let e2 := hessianCurryEquiv (BallInterior.LocalSource.Euc n) F
   have hdelta : 0 < delta := hepsilon.trans hepsilonDelta
   have hRRout : R < Rout := by
     calc
@@ -908,20 +908,20 @@ theorem parabolic_ball_schauder_estimate_of_cutoff_gauge_bound
     (haTime : 0 ≤ aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (ht₁T : t₁ ≤ T)
     (hT : 0 ≤ T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -966,17 +966,17 @@ theorem parabolic_ball_schauder_estimate_of_cutoff_gauge_bound
         (parabolicBallCutoffOperatorCommutatorSupConst
           aTime t₀ t₁ bTime r R A Mdu Mu)
         X Ka omega T := by
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
-  let dtimeChi : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real := fun q ↦
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.LocalSource.Euc n))
+  let dtimeChi : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real := fun q ↦
     parabolicBallCutoffTimeDerivative
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
-  let dchi : ParabolicPoint (BallInteriorLocalSource.Euc n) → BallInteriorLocalSource.Euc n →L[Real] Real := fun q ↦
+  let dchi : ParabolicPoint (BallInterior.LocalSource.Euc n) → BallInterior.LocalSource.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
-  let d2chi : ParabolicPoint (BallInteriorLocalSource.Euc n) →
-      BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] Real := fun q ↦
+  let d2chi : ParabolicPoint (BallInterior.LocalSource.Euc n) →
+      BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv2
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
@@ -1015,22 +1015,22 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_local_
     (haTime : 0 ≤ aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (ht₁T : t₁ ≤ T)
     (hT : 0 ≤ T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (c : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (b : n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (c : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -1108,22 +1108,22 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate_of_local_source_
     (haTime : 0 ≤ aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (ht₁T : t₁ ≤ T)
     (hT : 0 ≤ T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (c : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (b : n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (c : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -1175,20 +1175,20 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate_of_local_source_
         (fun t x ↦ u t x) ≤
       parabolicBallInteriorSchauderConst a p0 hA alpha
         aTime t₀ t₁ bTime r R
-        (Ksource + Schauder.lowerOrderHolderConst
+        (Ksource + Nondivergence.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
         (parabolicBallCutoffOperatorCommutatorHolderConst
           aTime t₀ t₁ bTime center hr hrR A Ka Kdu Ku Mdu Mu)
-        (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
+        (Bsource + Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu)
         (parabolicBallCutoffOperatorCommutatorSupConst
           aTime t₀ t₁ bTime r R A Mdu Mu)
         X Ka omega T := by
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.LocalSource.Euc n))
   let Qlocal := parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)
   have hQlocalQ : Qlocal ⊆ Q := by
     intro p hp
     exact ⟨hp.1, Set.mem_univ p.space⟩
-  let e := continuousMultilinearCurryFin1 Real (BallInteriorLocalSource.Euc n) F
+  let e := continuousMultilinearCurryFin1 Real (BallInterior.LocalSource.Euc n) F
   have heq : ∀ p ∈ Qlocal,
       e (parabolicSpatialJet 1 (fun t x ↦ u t x) p) =
         du p.time p.space := by
@@ -1224,7 +1224,7 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate_of_local_source_
     intro p hp
     exact huNorm p (hQlocalQ hp)
   have hlowerHolder : HolderWith
-      (Schauder.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
+      (Nondivergence.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
       (Qlocal.domRestrict
         (parabolicLowerOrderTerm b c (fun t x ↦ u t x))) :=
     parabolicLowerOrderTerm_holderWith_restrict
@@ -1232,7 +1232,7 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate_of_local_source_
         huHolderLocal hbNorm hcNorm hjetNorm huNormLocal
   have hlowerNorm : ∀ p, p ∈ Qlocal →
       ‖parabolicLowerOrderTerm b c (fun t x ↦ u t x) p‖ ≤
-        Schauder.lowerOrderSupConst Bb Bc Mdu Mu := by
+        Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu := by
     intro p hp
     exact norm_parabolicLowerOrderTerm_le b c (fun t x ↦ u t x)
       Bb Bc Mdu Mu hbNorm hcNorm hjetNorm huNormLocal p hp
@@ -1251,22 +1251,22 @@ theorem parabolic_ball_schauder_estimate_of_lower_order_bounds_of_small_defect
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (c : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (b : n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (c : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -1352,22 +1352,22 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (c : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (b : n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (c : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -1428,17 +1428,17 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
         (fun t x ↦ u t x) ≤
       parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
         a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-        (Ksource + Schauder.lowerOrderHolderConst
+        (Ksource + Nondivergence.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
         Kdu Ku
-        (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
+        (Bsource + Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu)
         Mdu Mu A Ka omega T := by
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.LocalSource.Euc n))
   let Qlocal := parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)
   have hQlocalQ : Qlocal ⊆ Q := by
     intro p hp
     exact ⟨hp.1, Set.mem_univ p.space⟩
-  let e := continuousMultilinearCurryFin1 Real (BallInteriorLocalSource.Euc n) F
+  let e := continuousMultilinearCurryFin1 Real (BallInterior.LocalSource.Euc n) F
   have heq : ∀ p ∈ Qlocal,
       e (parabolicSpatialJet 1 (fun t x ↦ u t x) p) =
         du p.time p.space := by
@@ -1474,7 +1474,7 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
     intro p hp
     exact huNorm p (hQlocalQ hp)
   have hlowerHolder : HolderWith
-      (Schauder.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
+      (Nondivergence.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
       (Qlocal.domRestrict
         (parabolicLowerOrderTerm b c (fun t x ↦ u t x))) :=
     parabolicLowerOrderTerm_holderWith_restrict
@@ -1482,7 +1482,7 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
         huHolderLocal hbNorm hcNorm hjetNorm huNormLocal
   have hlowerNorm : ∀ p, p ∈ Qlocal →
       ‖parabolicLowerOrderTerm b c (fun t x ↦ u t x) p‖ ≤
-        Schauder.lowerOrderSupConst Bb Bc Mdu Mu := by
+        Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu := by
     intro p hp
     exact norm_parabolicLowerOrderTerm_le b c (fun t x ↦ u t x)
       Bb Bc Mdu Mu hbNorm hcNorm hjetNorm huNormLocal p hp
@@ -1496,10 +1496,10 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
       hduNorm hd2uNorm hsmall
 
 def parabolicNondivergenceBufferedBallInteriorGaugeFactor
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Kb Bb : n → NNReal) (Kc Bc epsilon delta : NNReal)
     (A Ka omega : n → n → NNReal) (T : Real) : NNReal :=
@@ -1514,38 +1514,38 @@ def parabolicNondivergenceBufferedBallInteriorGaugeFactor
     epsilon 0 A Ka omega T
 
 def parabolicNondivergenceBufferedBallInteriorRpowGaugeFactor
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Kb Bb : n → NNReal) (Kc Bc delta : NNReal)
     (A Ka omega : n → n → NNReal) (T : Real) : NNReal :=
   parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
     a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-    (Schauder.lowerOrderHolderConst Kb Bb Kc
+    (Nondivergence.lowerOrderHolderConst Kb Bb Kc
       (bufferedParabolicSpatialGradientConst 1 delta + 2) 2 0 Bc 0)
     (bufferedParabolicSpatialGradientConst 1 delta + 2) 2 0 0 0
     A Ka omega T
 
 def parabolicNondivergenceBufferedBallInteriorLinearGaugeFactor
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Kb Bb : n → NNReal) (Kc Bc : NNReal)
     (A Ka omega : n → n → NNReal) (T : Real) : NNReal :=
   parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
     a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-    (Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
-    0 0 (Schauder.lowerOrderSupConst Bb Bc 1 0) 1 0 A Ka omega T
+    (Nondivergence.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
+    0 0 (Nondivergence.lowerOrderSupConst Bb Bc 1 0) 1 0 A Ka omega T
 
 def parabolicNondivergenceBufferedBallInteriorDataConst
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Ksource : NNReal) (Kb Bb : n → NNReal)
     (Kc Bc epsilon delta Bsource M : NNReal)
@@ -1564,10 +1564,10 @@ def parabolicNondivergenceBufferedBallInteriorDataConst
 omit [Nonempty n] in
 theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
     {alpha : NNReal} (halpha1 : alpha < 1)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Ksource : NNReal) (Kb Bb : n → NNReal)
     (Kc Bc epsilon delta Bsource C M : NNReal)
@@ -1723,10 +1723,10 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
 
 omit [Nonempty n] in
 theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Kb Bb : n → NNReal) (Kc Bc epsilon delta : NNReal)
     (halpha1 : alpha < 1) (hepsilon : 0 < epsilon)
@@ -1765,18 +1765,18 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
     ring
   have hlo : bufferedParabolicLowerOrderInterpolationHolderConst
       Kb Bb Kc Bc epsilon delta alpha 1 0 =
-    q * Schauder.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0 +
-      epsilon * Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0 := by
+    q * Nondivergence.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0 +
+      epsilon * Nondivergence.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0 := by
     unfold bufferedParabolicLowerOrderInterpolationHolderConst
     rw [hdu, hu]
     simp only [mul_zero, zero_div, zero_add, one_mul]
     calc
-      _ = Schauder.lowerOrderHolderConst Kb Bb Kc
+      _ = Nondivergence.lowerOrderHolderConst Kb Bb Kc
           (q * G + epsilon * 0) (q * 2 + epsilon * 0)
           (q * 0 + epsilon * 1) Bc (q * 0 + epsilon * 0) := by simp only [mul_zero, add_zero, zero_add, mul_one]
-      _ = Schauder.lowerOrderHolderConst Kb Bb Kc
+      _ = Nondivergence.lowerOrderHolderConst Kb Bb Kc
             (q * G) (q * 2) (q * 0) Bc (q * 0) +
-          Schauder.lowerOrderHolderConst Kb Bb Kc
+          Nondivergence.lowerOrderHolderConst Kb Bb Kc
             (epsilon * 0) (epsilon * 0) (epsilon * 1) Bc
               (epsilon * 0) :=
         parabolicLowerOrderHolderConst_add Kb Bb Kc Bc
@@ -1786,7 +1786,7 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
         rw [parabolicLowerOrderHolderConst_nnreal_mul,
           parabolicLowerOrderHolderConst_nnreal_mul]
   have hsup : parabolicLowerOrderInterpolationSupConst
-      Bb Bc epsilon 1 0 = epsilon * Schauder.lowerOrderSupConst Bb Bc 1 0 := by
+      Bb Bc epsilon 1 0 = epsilon * Nondivergence.lowerOrderSupConst Bb Bc 1 0 := by
     unfold parabolicLowerOrderInterpolationSupConst
     simp only [mul_zero, zero_div, zero_add, one_mul]
     simpa using parabolicLowerOrderSupConst_nnreal_mul epsilon Bb Bc 1 0
@@ -1795,27 +1795,27 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
   calc
     _ = parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
         a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-        (q * Schauder.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0 +
-          epsilon * Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
+        (q * Nondivergence.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0 +
+          epsilon * Nondivergence.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
         (q * G + epsilon * 0) (q * 2 + epsilon * 0)
-        (q * 0 + epsilon * Schauder.lowerOrderSupConst Bb Bc 1 0)
+        (q * 0 + epsilon * Nondivergence.lowerOrderSupConst Bb Bc 1 0)
         (q * 0 + epsilon * 1) (q * 0 + epsilon * 0) A Ka omega T := by simp only [mul_zero, add_zero, zero_add, mul_one]
     _ = parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
           a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-          (q * Schauder.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
+          (q * Nondivergence.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
           (q * G) (q * 2) (q * 0) (q * 0) (q * 0) A Ka omega T +
         parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
           a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-          (epsilon * Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
+          (epsilon * Nondivergence.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
           (epsilon * 0) (epsilon * 0)
-          (epsilon * Schauder.lowerOrderSupConst Bb Bc 1 0)
+          (epsilon * Nondivergence.lowerOrderSupConst Bb Bc 1 0)
           (epsilon * 1) (epsilon * 0) A Ka omega T := by
       exact parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst_add
         halpha1 a p0 hA aTime t₀ t₁ bTime center hr hrR
-        (q * Schauder.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
-        (epsilon * Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
+        (q * Nondivergence.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
+        (epsilon * Nondivergence.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
         (q * G) (epsilon * 0) (q * 2) (epsilon * 0)
-        (q * 0) (epsilon * Schauder.lowerOrderSupConst Bb Bc 1 0)
+        (q * 0) (epsilon * Nondivergence.lowerOrderSupConst Bb Bc 1 0)
         (q * 0) (epsilon * 1) (q * 0) (epsilon * 0) A Ka omega hT
     _ = _ := by
       rw [parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst_nnreal_mul,
@@ -1824,11 +1824,11 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
 
 omit [Nonempty n] in
 theorem tendsto_parabolicNondivergenceBufferedBallInteriorGaugeFactor_nhdsWithin_zero
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
     (alpha : NNReal) (halpha1 : alpha < 1)
-    (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Kb Bb : n → NNReal) (Kc Bc delta : NNReal)
     (A Ka omega : n → n → NNReal) {T : Real} (hT : 0 ≤ T) :
@@ -1879,11 +1879,11 @@ theorem tendsto_parabolicNondivergenceBufferedBallInteriorGaugeFactor_nhdsWithin
 
 omit [Nonempty n] in
 theorem exists_parabolicNondivergenceBufferedBallInteriorGaugeFactor_lt
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
     (alpha : NNReal) (halpha1 : alpha < 1)
-    (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Kb Bb : n → NNReal) (Kc Bc delta : NNReal) (hdelta : 0 < delta)
     (A Ka omega : n → n → NNReal) {T : Real} (hT : 0 ≤ T)
@@ -1907,11 +1907,11 @@ theorem exists_parabolicNondivergenceBufferedBallInteriorGaugeFactor_lt
 
 omit [Nonempty n] in
 theorem exists_parabolicNondivergenceBufferedBallInteriorGaugeFactor_mul_lt_one
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
     (alpha : NNReal) (halpha1 : alpha < 1)
-    (aTime t₀ t₁ bTime : Real) (center : BallInteriorLocalSource.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.LocalSource.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Kb Bb : n → NNReal) (Kc Bc delta : NNReal) (hdelta : 0 < delta)
     (A Ka omega : n → n → NNReal) {T : Real} (hT : 0 ≤ T)
@@ -1940,23 +1940,23 @@ theorem nondivergence_ball_schauder_estimate_of_buffered_gauge_bound_of_small_de
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R Rout : Real}
+    (center : BallInterior.LocalSource.Euc n) {r R Rout : Real}
     (hr : 0 ≤ r) (hrR : r < R) (hbuffer : R + delta ≤ Rout)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (c : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (b : n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (c : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -2101,23 +2101,23 @@ theorem nondivergence_ball_schauder_estimate_le_data_add_gauge
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R Rout : Real}
+    (center : BallInterior.LocalSource.Euc n) {r R Rout : Real}
     (hr : 0 ≤ r) (hrR : r < R) (hbuffer : R + delta ≤ Rout)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (c : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (b : n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (c : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -2204,22 +2204,22 @@ theorem nondivergence_ball_schauder_estimate_of_global_gauge_bound_of_small_defe
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (c : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (b : n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (c : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (huC2 : IsParabolicC2On
       (parabolicCylinder (Icc (0 : Real) S) Set.univ)
@@ -2272,9 +2272,9 @@ theorem nondivergence_ball_schauder_estimate_of_global_gauge_bound_of_small_defe
         (Bsource + parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon C M)
         (2 * M / epsilon + C * epsilon) M A Ka omega T := by
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
-  let e1 := continuousMultilinearCurryFin1 Real (BallInteriorLocalSource.Euc n) F
-  let e2 := hessianCurryEquiv (BallInteriorLocalSource.Euc n) F
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.LocalSource.Euc n))
+  let e1 := continuousMultilinearCurryFin1 Real (BallInterior.LocalSource.Euc n) F
+  let e2 := hessianCurryEquiv (BallInterior.LocalSource.Euc n) F
   have hduEq : ∀ p ∈ Q,
       e1 (parabolicSpatialJet 1 (fun t x ↦ u t x) p) =
         du p.time p.space := by
@@ -2385,23 +2385,23 @@ theorem nondivergence_centered_ball_schauder_estimate_of_small_defect
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : BallInteriorLocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (center : BallInterior.LocalSource.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (htimeRadius : t₁ - t₀ = 2 * r ^ 2)
-    (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (p0 : ParabolicPoint (BallInteriorLocalSource.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.LocalSource.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (c : ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n) F)
+    (b : n → ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (c : ParabolicPoint (BallInterior.LocalSource.Euc n) → Real)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (BallInteriorLocalSource.Euc n) (BallInteriorLocalSource.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (BallInteriorLocalSource.Euc n)
-      (BallInteriorLocalSource.Euc n →L[Real] BallInteriorLocalSource.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.LocalSource.Euc n) (BallInterior.LocalSource.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.LocalSource.Euc n)
+      (BallInterior.LocalSource.Euc n →L[Real] BallInterior.LocalSource.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : BallInteriorLocalSource.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.LocalSource.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : BallInteriorLocalSource.Euc n → BallInteriorLocalSource.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.LocalSource.Euc n → BallInterior.LocalSource.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)).domRestrict
@@ -2463,19 +2463,19 @@ theorem nondivergence_centered_ball_schauder_estimate_of_small_defect
       parabolicC2HolderRescaleConst 1 alpha
         (parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
           a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-          (Ksource + Schauder.lowerOrderHolderConst
+          (Ksource + Nondivergence.lowerOrderHolderConst
             Kb Bb Kc Kdu Ku Mdu Bc Mu)
           Kdu Ku
-          (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
+          (Bsource + Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu)
           Mdu Mu A Ka omega T) := by
   apply eParabolicC2HolderGaugeOn_centered_ball_le_of_parabolicCylinder
     hr htimeRadius center alpha
     (parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
       a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-      (Ksource + Schauder.lowerOrderHolderConst
+      (Ksource + Nondivergence.lowerOrderHolderConst
         Kb Bb Kc Kdu Ku Mdu Bc Mu)
       Kdu Ku
-      (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
+      (Bsource + Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu)
       Mdu Mu A Ka omega T)
     u du d2u
   · intro s hs

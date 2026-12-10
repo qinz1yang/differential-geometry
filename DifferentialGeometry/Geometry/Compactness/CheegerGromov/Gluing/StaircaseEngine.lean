@@ -11,17 +11,16 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing
 
-open Bundle Set _root_.Manifold Metric Filter
+
+open _root_.Bundle Set _root_.Manifold _root_.Metric Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -31,8 +30,8 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
 theorem exists_staircaseFramedSourceRadius
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -49,7 +48,7 @@ theorem exists_staircaseFramedSourceRadius
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     ∃ r : ℝ, 0 < r ∧
       ∀ (hEnorm : ∀ (y : Y.M) (v : TangentSpace I y),
           ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y v v))),
@@ -71,12 +70,12 @@ theorem exists_staircaseFramedSourceRadius
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   let hEnorm₀ : ∀ (y : Y.M) (v : TangentSpace I y),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y v v)) := by
     intro y v
     with_unfolding_all
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) Y.metric y v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) Y.metric y v
   refine ⟨min (metricCoerciveExpRadius (I := I) Y.metric x)
       (intrinsicFrameRadius (I := I) Y.metric hEnorm₀ x) / 2, ?_, ?_⟩
   · exact div_pos (lt_min (metricCoerciveExpRadius_pos (I := I) Y.metric x)
@@ -99,12 +98,12 @@ theorem exists_staircaseFramedSourceRadius
     rw [intrinsicFrameDiffeo_source]
     exact fun z hz =>
       ⟨(_root_.Metric.ball_subset_ball hle₁).trans
-          (framedExp_ball_subset_source (I := I) Y x) hz,
+          (NormalCoordinates.Metric.framedExp_ball_subset_source (I := I) Y x) hz,
         _root_.Metric.ball_subset_ball hle₂ hz⟩
 
 noncomputable def staircaseFramedSourceRadius
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y) (x : Y.M) : ℝ := by
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y) (x : Y.M) : ℝ := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -121,7 +120,7 @@ noncomputable def staircaseFramedSourceRadius
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   exact Classical.choose (show ∃ r : ℝ, 0 < r ∧
       ∀ (hEnorm : ∀ (y : Y.M) (v : TangentSpace I y),
           ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y v v))),
@@ -130,8 +129,8 @@ noncomputable def staircaseFramedSourceRadius
     exists_staircaseFramedSourceRadius (I := I) Y hcomplete x)
 
 theorem staircaseFramedSourceRadius_pos
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y) (x : Y.M) :
     0 < staircaseFramedSourceRadius (I := I) Y hcomplete x := by
   rw [staircaseFramedSourceRadius]
   let : TopologicalSpace Y.M := Y.topology
@@ -150,13 +149,13 @@ theorem staircaseFramedSourceRadius_pos
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   exact (Classical.choose_spec (exists_staircaseFramedSourceRadius (I := I) Y
     hcomplete x)).1
 
 theorem ball_subset_staircaseFramedSourceRadius
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -173,7 +172,7 @@ theorem ball_subset_staircaseFramedSourceRadius
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     ∀ (hEnorm : ∀ (y : Y.M) (v : TangentSpace I y),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y v v))),
       Metric.ball (0 : E) (staircaseFramedSourceRadius (I := I) Y hcomplete x) ⊆
@@ -195,14 +194,14 @@ theorem ball_subset_staircaseFramedSourceRadius
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   rw [staircaseFramedSourceRadius]
   exact (Classical.choose_spec (exists_staircaseFramedSourceRadius (I := I) Y
     hcomplete x)).2 hEnorm
 
 theorem eqOn_framedCoordMetric_intrinsicFrameMetric_staircaseFramedSourceRadius
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -218,11 +217,11 @@ theorem eqOn_framedCoordMetric_intrinsicFrameMetric_staircaseFramedSourceRadius
     letI : IsContinuousRiemannianBundle E
         (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     ∀ (hEnorm : ∀ (y : Y.M) (v : TangentSpace I y),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner y v v))),
-      Set.EqOn (framedCoordMetric (I := I) Y x)
-        (intrinsicFrameMetric (I := I) Y.metric hEnorm x)
+      Set.EqOn (NormalCoordinates.Metric.framedCoordMetric (I := I) Y x)
+        (Coordinates.intrinsicFrameMetric (I := I) Y.metric hEnorm x)
         (Metric.ball (0 : E) (staircaseFramedSourceRadius (I := I) Y hcomplete x)) := by
   intro hEnorm
   let : TopologicalSpace Y.M := Y.topology
@@ -240,18 +239,18 @@ theorem eqOn_framedCoordMetric_intrinsicFrameMetric_staircaseFramedSourceRadius
   let : IsContinuousRiemannianBundle E
       (fun y : Y.M => TangentSpace I y) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   exact fun z hz =>
-    framedCoordMetric_eq_intrinsicFrameMetric (I := I) Y hcomplete x hEnorm z
+    NormalCoordinates.Metric.framedCoordMetric_eq_intrinsicFrameMetric (I := I) Y hcomplete x hEnorm z
       (ball_subset_staircaseFramedSourceRadius (I := I) Y hcomplete x hEnorm hz)
 
 theorem exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
+    (hinj : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
     (hjets : ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
@@ -261,16 +260,16 @@ theorem exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     {A : ℝ} (hA : 0 < A) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      Nonempty (SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) := by
+      Nonempty (NormalCoordinates.Metric.SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) := by
   classical
   obtain ⟨ρ₁, hρ₁, hρ₁A, hchart⟩ :=
-    exists_uniform_intrinsicBallChart_on_ball_of_local_jets (I := I) X
+    NormalCoordinates.exists_uniform_intrinsicBallChart_on_ball_of_local_jets (I := I) X
       hcomplete hconn hinj hjets A hA
   obtain ⟨ρ₂, hρ₂, hρ₂A, C, hCnonneg, hCev⟩ :=
-    exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball_of_local_jets
+    NormalCoordinates.exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball_of_local_jets
       (I := I) X hcomplete hconn hinj hjets A hA
   let ρ : ℝ := min ρ₁ ρ₂
   have hρpos : 0 < ρ := lt_min hρ₁ hρ₂
@@ -342,23 +341,23 @@ theorem exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets
     let : EMetricSpace (X.obj (φ k)).M := (X.obj (φ k)).emetricSpace (I := I)
     let : IsRiemannianManifold I (X.obj (φ k)).M := ⟨fun _ _ => rfl⟩
     let : CompleteSpace (X.obj (φ k)).M :=
-      MetricComplete.complete (I := I) (X.obj (φ k)) (hcomplete.complete (φ k))
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (φ k)) (hcomplete.complete (φ k))
     let hEnorm : ∀ (y : (X.obj (φ k)).M) (v : TangentSpace I y),
         ‖v‖ₑ = ENNReal.ofReal
           (Real.sqrt ((X.obj (φ k)).metric.inner y v v)) := by
       intro y v
       with_unfolding_all
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I)
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I)
         (X.obj (φ k)).metric y v
     intro z hz v
     change (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤
-        framedCoordMetric (I := I) (X.obj (φ k)) x z v v ∧
-      framedCoordMetric (I := I) (X.obj (φ k)) x z v v ≤ 2 * ‖v‖ ^ 2
+        NormalCoordinates.Metric.framedCoordMetric (I := I) (X.obj (φ k)) x z v v ∧
+      NormalCoordinates.Metric.framedCoordMetric (I := I) (X.obj (φ k)) x z v v ≤ 2 * ‖v‖ ^ 2
     have hzρ₁ : z ∈ Metric.ball (0 : E) ρ₁ :=
       _root_.Metric.ball_subset_ball (min_le_left _ _)
         (_root_.Metric.ball_subset_ball (min_le_left _ _) hz)
-    have heq : Set.EqOn (framedCoordMetric (I := I) (X.obj (φ k)) x)
-        (intrinsicFrameMetric (I := I) (X.obj (φ k)).metric hEnorm x)
+    have heq : Set.EqOn (NormalCoordinates.Metric.framedCoordMetric (I := I) (X.obj (φ k)) x)
+        (Coordinates.intrinsicFrameMetric (I := I) (X.obj (φ k)).metric hEnorm x)
         (Metric.ball (0 : E) (min ρ (staircaseFramedSourceRadius (I := I)
           (X.obj (φ k)) (hcomplete.complete (φ k)) x))) :=
       (eqOn_framedCoordMetric_intrinsicFrameMetric_staircaseFramedSourceRadius
@@ -392,22 +391,22 @@ theorem exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets
     let : EMetricSpace (X.obj (φ j)).M := (X.obj (φ j)).emetricSpace (I := I)
     let : IsRiemannianManifold I (X.obj (φ j)).M := ⟨fun _ _ => rfl⟩
     let : CompleteSpace (X.obj (φ j)).M :=
-      MetricComplete.complete (I := I) (X.obj (φ j)) (hcomplete.complete (φ j))
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (φ j)) (hcomplete.complete (φ j))
     let hEnorm : ∀ (y : (X.obj (φ j)).M) (v : TangentSpace I y),
         ‖v‖ₑ = ENNReal.ofReal
           (Real.sqrt ((X.obj (φ j)).metric.inner y v v)) := by
       intro y v
       with_unfolding_all
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I)
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I)
         (X.obj (φ j)).metric y v
     have hpj : p ≤ j := le_trans (Nat.le_add_left p n) hnj
     have hx' : riemannianEDistOf (I := I) (X.obj (φ j)).metric
         (X.obj (φ j)).basepoint x ≤ ENNReal.ofReal (A / 2) :=
       hx.trans (ENNReal.ofReal_le_ofReal (min_le_left (A / 2) (n : ℝ)))
-    refine FramedCoordMetricDerivBound.of_eqOn (I := I) (X.obj (φ j)) x
+    refine NormalCoordinates.Metric.FramedCoordMetricDerivBound.of_eqOn (I := I) (X.obj (φ j)) x
       (U := Metric.ball (0 : E) (min ρ (staircaseFramedSourceRadius (I := I)
         (X.obj (φ j)) (hcomplete.complete (φ j)) x)))
-      (f := intrinsicFrameMetric (I := I) (X.obj (φ j)).metric hEnorm x)
+      (f := Coordinates.intrinsicFrameMetric (I := I) (X.obj (φ j)).metric hEnorm x)
       (p := p) (C := C p) Metric.isOpen_ball ?_ ?_
     · exact (eqOn_framedCoordMetric_intrinsicFrameMetric_staircaseFramedSourceRadius
         (I := I) (X.obj (φ j)) (hcomplete.complete (φ j)) x hEnorm).mono
@@ -418,31 +417,31 @@ theorem exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets
           (_root_.Metric.ball_subset_ball (min_le_left _ _) hz))
 
 theorem exists_subseq_seqBallFramedCoordMetricBounds_of_seqBoundedGeometry
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
-    (hgeom : SeqBoundedGeometry (I := I) X)
+    (hinj : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
     {A : ℝ} (hA : 0 < A) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      Nonempty (SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) :=
+      Nonempty (NormalCoordinates.Metric.SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) :=
   exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets (I := I) X hcomplete hconn hinj
     (fun _A _hA p => ⟨hgeom.C p, hgeom.nonneg p,
       Filter.Eventually.of_forall fun i => fun x _hx => hgeom.bound i p x⟩) hA
 
 theorem exists_subseq_seqBallFramedCoordMetricBounds_of_seqBallGeometry
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
-    (hball : SeqBallGeometry (I := I) X)
+    (hinj : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
+    (hball : CheegerGromov.Pointed.Bounds.SeqBallGeometry (I := I) X)
     {A : ℝ} (hA : 0 < A) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      Nonempty (SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) := by
+      Nonempty (NormalCoordinates.Metric.SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) := by
   refine exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets (I := I) X
     hcomplete hconn hinj ?_ hA
   intro A' hA' p
@@ -452,23 +451,23 @@ theorem exists_subseq_seqBallFramedCoordMetricBounds_of_seqBallGeometry
       hball.bound n p i hi x (hx.trans (ENNReal.ofReal_le_ofReal hn))⟩
 
 def StaircaseEngineFrontier
-    (Y : PointedRiemannianSeq.{u, uE, uH} (I := I)) : Prop :=
-  SeqMetricComplete (I := I) Y →
+    (Y : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) : Prop :=
+  CheegerGromov.Pointed.SeqMetricComplete (I := I) Y →
   (∀ i : ℕ,
     let _ : TopologicalSpace (Y.obj i).M := (Y.obj i).topology
     ConnectedSpace (Y.obj i).M) →
-  BaseInjBound (I := I) Y →
-  Nonempty (SeqBallFramedCoordMetricBounds (I := I) Y) →
-  ∃ C : CanonicalMetricCompactness (I := I) Y,
+  CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) Y →
+  Nonempty (NormalCoordinates.Metric.SeqBallFramedCoordMetricBounds (I := I) Y) →
+  ∃ C : CheegerGromov.Pointed.CanonicalMetricCompactness (I := I) Y,
     @ConnectedSpace C.compactness.limit.M C.compactness.limit.topology
 
 theorem exists_local_pointed_metric_compactness_of_staircaseEngineFrontier
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconnected : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
+    (hinj : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
     (hjets : ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
@@ -478,17 +477,17 @@ theorem exists_local_pointed_metric_compactness_of_staircaseEngineFrontier
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
-    (hfrontier : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
+            ENNReal.ofReal A → Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+    (hfrontier : ∀ Y : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I),
       StaircaseEngineFrontier (I := I) Y) :
-    ∃ P : MetricCompactLimit (I := I) X,
+    ∃ P : CheegerGromov.Pointed.Convergence.MetricCompactLimit (I := I) X,
       (∀ k : ℕ, P.convergence.metrics.domain k =
-        CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
+        CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
@@ -496,35 +495,35 @@ theorem exists_local_pointed_metric_compactness_of_staircaseEngineFrontier
     exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets (I := I) X
       hcomplete hconnected hinj hjets (A := 1) one_pos
   obtain ⟨C, hCconn⟩ := hfrontier (X.subseq φ) (hcomplete.subseq φ)
-    (PointedRiemannianSeq.connected_subseq hconnected φ) (hinj.subseq φ) hb
-  let C₀ : CanonicalMetricCompactness (I := I) X := C.ofSubsequence φ hφ
+    (CheegerGromov.Pointed.PointedRiemannianSeq.connected_subseq hconnected φ) (hinj.subseq φ) hb
+  let C₀ : CheegerGromov.Pointed.CanonicalMetricCompactness (I := I) X := C.ofSubsequence φ hφ
   refine ⟨C₀.compactness, C₀.domain_eq_canonical, C₀.reference_eq_limit, ?_⟩
   change @ConnectedSpace C.compactness.limit.M C.compactness.limit.topology
   exact hCconn
 
 theorem staircaseEngineFrontier_of_metricCompactSeedFrontier
-    (hseed : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
-      SeqMetricComplete (I := I) Y →
+    (hseed : ∀ Y : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I),
+      CheegerGromov.Pointed.SeqMetricComplete (I := I) Y →
       (∀ i : ℕ,
         let _ : TopologicalSpace (Y.obj i).M := (Y.obj i).topology
         ConnectedSpace (Y.obj i).M) →
-      BaseInjBound (I := I) Y →
+      CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) Y →
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-        ∃ b : MetricCompactSeed (I := I) (Y.subseq ψ),
-          Nonempty (BoundedGeometryNormalChartData (I := I) (Y.subseq ψ) b.decay)) :
-    ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
+        ∃ b : MetricCompactness.MetricCompactSeed (I := I) (Y.subseq ψ),
+          Nonempty (BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) (Y.subseq ψ) b.decay)) :
+    ∀ Y : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I),
       StaircaseEngineFrontier (I := I) Y := by
   intro Y hcomplete hconnected hinj _hbounds
   obtain ⟨ψ, hψ, b, hd⟩ := hseed Y hcomplete hconnected hinj
-  let C : CanonicalMetricCompactness (I := I) (Y.subseq ψ) :=
+  let C : CheegerGromov.Pointed.CanonicalMetricCompactness (I := I) (Y.subseq ψ) :=
     b.higherRegularityCanonicalMetricCompactness (Classical.choice hd)
-      (hcomplete.subseq ψ) (PointedRiemannianSeq.connected_subseq hconnected ψ)
+      (hcomplete.subseq ψ) (CheegerGromov.Pointed.PointedRiemannianSeq.connected_subseq hconnected ψ)
   have hCconn : @ConnectedSpace C.compactness.limit.M C.compactness.limit.topology :=
     b.higher_regularity_canonical_metric_compactness_connected (Classical.choice hd)
-      (hcomplete.subseq ψ) (PointedRiemannianSeq.connected_subseq hconnected ψ)
+      (hcomplete.subseq ψ) (CheegerGromov.Pointed.PointedRiemannianSeq.connected_subseq hconnected ψ)
   exact ⟨C.ofSubsequence ψ hψ, by
     change @ConnectedSpace C.compactness.limit.M C.compactness.limit.topology
     exact hCconn⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing

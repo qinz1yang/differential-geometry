@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutC
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -14,17 +16,17 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-abbrev CuttingSphereTwoSidedCollar.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CuttingSphereTwoSidedCollar.S2 := Metric.sphere (0 : CuttingSphereTwoSidedCollar.E3) 1
+abbrev FiniteCap.CuttingSphereTwoSidedCollar.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCap.CuttingSphereTwoSidedCollar.S2 := Metric.sphere (0 : CuttingSphereTwoSidedCollar.E3) 1
 
 def cuttingTwoSidedWidth (δ : ℝ) : ℝ := min (1 / 2) (δ⁻¹ / 2)
 
 def outwardRaw {δ : ℝ} (b : Bool)
-    (q : CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ)) : CuttingSphereTwoSidedCollar.S2 × ℝ :=
+    (q : FiniteCap.CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ)) : FiniteCap.CuttingSphereTwoSidedCollar.S2 × ℝ :=
   (q.1, Topology.boolSign b - Topology.boolSign b * q.2.val)
 
 theorem outwardRaw_mem {δ : ℝ} (hδ : 0 < δ) (b : Bool)
-    (q : CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ)) :
+    (q : FiniteCap.CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ)) :
     outwardRaw b q ∈ bufferedCylinder δ := by
   have hd := inv_pos.mpr hδ
   have hw : cuttingTwoSidedWidth δ ≤ δ⁻¹ / 2 := min_le_right _ _
@@ -34,18 +36,18 @@ theorem outwardRaw_mem {δ : ℝ} (hδ : 0 < δ) (b : Bool)
   cases b <;> norm_num [Topology.boolSign] <;> constructor <;> linarith [ht.1, ht.2]
 
 def cuttingOutwardCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
-    CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ) → bufferedCylinder δ :=
+    FiniteCap.CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ) → bufferedCylinder δ :=
   fun q => ⟨outwardRaw b q, outwardRaw_mem hδ b q⟩
 
 theorem cuttingOutwardCylinderMap_val {δ : ℝ} (hδ : 0 < δ) (b : Bool)
-    (q : CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ)) :
+    (q : FiniteCap.CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ)) :
     (cuttingOutwardCylinderMap hδ b q).val =
       (q.1, Topology.boolSign b - Topology.boolSign b * q.2.val) := rfl
 
 theorem isOpenEmbedding_cuttingOutwardCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
     _root_.Topology.IsOpenEmbedding (cuttingOutwardCylinderMap hδ b) := by
   have hv : _root_.Topology.IsOpenEmbedding
-      (fun q : CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ) =>
+      (fun q : FiniteCap.CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ) =>
         (q.1, q.2.val)) :=
     _root_.Topology.IsOpenEmbedding.id.prodMap isOpen_Ioo.isOpenEmbedding_subtypeVal
   have hr : _root_.Topology.IsOpenEmbedding (outwardRaw (δ := δ) b) := by
@@ -54,7 +56,7 @@ theorem isOpenEmbedding_cuttingOutwardCylinderMap {δ : ℝ} (hδ : 0 < δ) (b :
       funext q
       simp only [outwardRaw, sub_eq_add_neg, neg_mul]
     rw [he]
-    exact (cylinderAxialDiffeomorph (I := 𝓡 2) (M := CuttingSphereTwoSidedCollar.S2) (Topology.boolSign b) (-Topology.boolSign b)
+    exact (cylinderAxialDiffeomorph (I := 𝓡 2) (M := FiniteCap.CuttingSphereTwoSidedCollar.S2) (Topology.boolSign b) (-Topology.boolSign b)
       (by simpa only [neg_sq] using cuttingSign_sq b)).toHomeomorph.isOpenEmbedding.comp hv
   exact .of_isEmbedding_isOpenMap
     (hr.isEmbedding.codRestrict (bufferedCylinder δ) (outwardRaw_mem hδ b))
@@ -65,7 +67,7 @@ variable {ι M : Type*} {precision : ι → ℝ} [TopologicalSpace M]
 def cuttingSphereTwoSidedCollar (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M)
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) (b : ι × Bool) :
-    TwoSidedCollar (fun y : CuttingSphereTwoSidedCollar.S2 => cuttingSphereMap hδ f ⟨b, y⟩) := by
+    TwoSidedCollar (fun y : FiniteCap.CuttingSphereTwoSidedCollar.S2 => cuttingSphereMap hδ f ⟨b, y⟩) := by
   refine TwoSidedCollar.ofOpenInterval (lt_min (by norm_num) (half_pos (inv_pos.mpr (hδ b.1))))
     (f b.1 ∘ cuttingOutwardCylinderMap (hδ b.1) b.2)
     ((hf b.1).comp (isOpenEmbedding_cuttingOutwardCylinderMap (hδ b.1) b.2)) ?_
@@ -76,7 +78,7 @@ def cuttingSphereTwoSidedCollar (hδ : ∀ i, 0 < precision i)
 
 theorem cuttingSphereTwoSidedCollar_apply (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M)
-    (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) (b : ι × Bool) (y : CuttingSphereTwoSidedCollar.S2) (t : ℝ) :
+    (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) (b : ι × Bool) (y : FiniteCap.CuttingSphereTwoSidedCollar.S2) (t : ℝ) :
     (cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t) =
       f b.1 (cuttingOutwardCylinderMap (hδ b.1) b.2 (y,
         TwoSidedCollar.realHomeomorphIoo (cuttingTwoSidedWidth (precision b.1))
@@ -87,7 +89,7 @@ theorem cuttingOutward_mem_cutCore_iff (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M) (hf : ∀ i, Injective (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
     (b : ι × Bool)
-    (q : CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth (precision b.1))
+    (q : FiniteCap.CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth (precision b.1))
       (cuttingTwoSidedWidth (precision b.1))) :
     f b.1 (cuttingOutwardCylinderMap (hδ b.1) b.2 q) ∈ cutCore f ↔ q.2.val ≤ 0 := by
   rw [cutCore_chart_iff f hf hdisj]
@@ -102,7 +104,7 @@ theorem cuttingSphereTwoSidedCollar_mem_cutCore_iff (hδ : ∀ i, 0 < precision 
     (f : ∀ i : ι, bufferedCylinder (precision i) → M)
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    (b : ι × Bool) (y : CuttingSphereTwoSidedCollar.S2) (t : ℝ) :
+    (b : ι × Bool) (y : FiniteCap.CuttingSphereTwoSidedCollar.S2) (t : ℝ) :
     (cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t) ∈ cutCore f ↔ t ≤ 0 := by
   rw [cuttingSphereTwoSidedCollar_apply,
     cuttingOutward_mem_cutCore_iff hδ f (fun i => (hf i).injective) hdisj]

@@ -87,7 +87,7 @@ theorem exists_homeomorph_of_finite_disjoint_supported_isPLOn {ι M N : Type*} [
       rw [hcomp]
       exact h2
 
-namespace SupportedHomeomorphFamily
+
 
 variable {ι V Y : Type*} [TopologicalSpace Y] {tgt : ι → V} {K : ι → Set Y} {ψ : ι → Y ≃ₜ Y}
   {Ψ : V → Y ≃ₜ Y}
@@ -189,6 +189,6 @@ theorem image_subset_union (hfix : ∀ i, EqOn (ψ i) id (K i)ᶜ)
   · rw [apply_of_forall_notMem hΨfix fun i hi hxi => hx ⟨i, hi, hxi⟩]
     exact Or.inl hxA
 
-end SupportedHomeomorphFamily
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -65,9 +65,9 @@ theorem orientedBallChartTransport_of_ballChartTransport
       = mfderiv (𝓡 3) (𝓡 3) (fun x : (EuclideanSpace ℝ (Fin 3)) => c'.toBallChart.chart x) 0 := by
     rw [← hchain, Filter.EventuallyEq.mfderiv_eq hEq]
     rfl
-  have h3 : (SeamOrientation.chartTangentEquiv c h0c).toLinearEquiv.trans
+  have h3 : (ThreeManifold.ConnectedSum.chartTangentEquiv c h0c).toLinearEquiv.trans
       ((Φ.mfderivToContinuousLinearEquiv (by simp) (c.toBallChart.chart 0)).toLinearEquiv)
-      = (SeamOrientation.chartTangentEquiv c' h0c').toLinearEquiv := by
+      = (ThreeManifold.ConnectedSum.chartTangentEquiv c' h0c').toLinearEquiv := by
     refine LinearEquiv.ext fun v => ?_
     simp only [LinearEquiv.trans_apply, ContinuousLinearEquiv.coe_toLinearEquiv]
     exact DFunLike.congr_fun hkey v
@@ -75,13 +75,13 @@ theorem orientedBallChartTransport_of_ballChartTransport
   refine Diffeomorph.preservesOrientation_of_eq_at Φ M.orientation M'.orientation
     (c.toBallChart.chart 0) ?_
   rw [hΦ 0 (Metric.mem_closedBall_self (by norm_num))]
-  erw [ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c h0c,
-    ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
-      (SeamOrientation.chartTangentEquiv c h0c).toLinearEquiv
+  erw [DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_eq_map_chartTangentEquiv c h0c,
+    DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_map_map_trans
+      (ThreeManifold.ConnectedSum.chartTangentEquiv c h0c).toLinearEquiv
       ((Φ.mfderivToContinuousLinearEquiv (by simp) (c.toBallChart.chart 0)).toLinearEquiv)
-      (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation 0),
+      (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation 0),
     h3]
-  exact (ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c' h0c').symm
+  exact (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_eq_map_chartTangentEquiv c' h0c').symm
 
 theorem selfTransport_of_connectedBallChartTransport (h : connectedBallChartTransport.{u}) :
     SelfTransport.{u} :=

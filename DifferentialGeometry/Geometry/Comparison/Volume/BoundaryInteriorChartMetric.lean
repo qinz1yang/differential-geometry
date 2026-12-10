@@ -55,7 +55,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -89,7 +89,7 @@ theorem boundaryInteriorChart_localDiffeomorph (p : M) :
     I 𝓘(ℝ, E) ∞ hx
   exact hinc.comp 𝓘(ℝ, E) E hchart
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -100,7 +100,7 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -170,4 +170,4 @@ theorem boundaryInteriorChart_metric_isometry
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) F x w) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) F x z)
   exact hk.trans (hc.symm.trans hm.symm)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

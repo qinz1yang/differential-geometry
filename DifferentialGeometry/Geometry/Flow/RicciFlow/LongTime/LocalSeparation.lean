@@ -12,12 +12,13 @@ noncomputable section
 open Set Filter Function
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sepRhoPlus_future_sharp {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem sepRhoPlus_future_sharp {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
     {σ N c : ℝ} (hσ0 : 0 ≤ σ) (hσi : σ ≤ H.time i.succ) (hN : 0 < N) (hc : 0 < c)
     (hρc : p.neckRadius σ ^ 2 ≤ c / N)
@@ -74,10 +75,10 @@ theorem sepRhoPlus_future_sharp {H : ObservedHistory.{u}} {i : Fin H.eventCount}
       exact h1
     exact h5.trans hS.le
 
-theorem j6Loc_of_sepRhoPlus {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem j6Loc_of_sepRhoPlus {H : Surgery.Topology.RetainedCoreHistory.{u}} {p : Surgery.Topology.CutoffParameters}
     {T₀ σ N c : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (hanti : AntitoneOn p.neckRadius (Ici 0)) (hσ0 : 0 ≤ σ) (hN : 0 < N) (hc : 0 < c)
     (hρc : p.neckRadius σ ^ 2 ≤ c / N)
     (hpast : ∀ i hi b, H.time i.succ ≤ σ →
@@ -96,11 +97,11 @@ theorem j6Loc_of_sepRhoPlus {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     exact sepRhoPlus_future_sharp (records i hi) b hanti hσ0 hlt.le hN hc hρc
       (hΛδ i hi hlt) (hδ i hi hlt)
 
-theorem sel_orig_of_rescale (q : CutoffParameters) {c : ℝ} (hc : 0 < c) {R Tno : ℝ}
+theorem sel_orig_of_rescale (q : Surgery.Topology.CutoffParameters) {c : ℝ} (hc : 0 < c) {R Tno : ℝ}
     (h : R ≤ ((q.rescale c hc).neckRadius (Tno / c) ^ 2)⁻¹) :
     R ≤ c / q.neckRadius Tno ^ 2 := by
   change R ≤ ((q.neckRadius (c * (Tno / c)) / Real.sqrt c) ^ 2)⁻¹ at h
   rw [show c * (Tno / c) = Tno by field_simp, div_pow, Real.sq_sqrt hc.le, inv_div] at h
   exact h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

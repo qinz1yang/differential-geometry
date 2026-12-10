@@ -15,10 +15,9 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -41,28 +40,28 @@ private theorem metricTensorField_contDiffOn_time
   let V := (extChartAt I x).target
   have hxV : extChartAt I x x ∈ V :=
     (extChartAt I x).map_source (mem_extChartAt_source x)
-  have hgram := chartGramOnE_joint_contDiffOn (I := I) g (Icc c b) hg x
+  have hgram := Family.chartGramOnE_joint_contDiffOn (I := I) g (Icc c b) hg x
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I) x
   let basis := chartBasisFamily (I := I) x hx
   have hc (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
       ContDiffOn ℝ ∞
-        (fun t => component0S (I := I) basis
+        (fun t => TensorField.Coordinates.component0S (I := I) basis
           (metricTensorField (g t) x) slots)
         (Icc c b) := by
     have hm := (hgram (slots 0) (slots 1)).comp
       (contDiffOn_id.prodMk contDiffOn_const) (fun _ ht => ⟨ht, hxV⟩)
     apply hm.congr
     intro t _ht
-    simp only [Function.comp_def, id_eq, component0S_apply, metricTensorField_apply,
-      basis, chartBasisFamily_apply, chartGramOnE, chartGramMatrix_apply]
+    simp only [Function.comp_def, id_eq, TensorField.Coordinates.component0S_apply, metricTensorField_apply,
+      basis, chartBasisFamily_apply, Coordinates.chartGramOnE, Coordinates.chartGramMatrix_apply]
     erw [(extChartAt I x).left_inv (mem_extChartAt_source x)]
   have hsum : ContDiffOn ℝ ∞
-      (fun t => ∑ slots, component0S (I := I) basis
+      (fun t => ∑ slots, TensorField.Coordinates.component0S (I := I) basis
         (metricTensorField (g t) x) slots •
-        tensor0SBasis (I := I) basis 2 slots) (Icc c b) :=
+        TensorField.Coordinates.tensor0SBasis (I := I) basis 2 slots) (Icc c b) :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
-  simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
+  simpa only [← TensorField.Coordinates.tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
 omit [I.Boundaryless] in
 private theorem metric_timeJet_eval
@@ -91,24 +90,24 @@ private theorem exists_field_of_chart_components
     (hT : ∀ p : M, ∀ slots : Fin 2 → Fin (Module.finrank ℝ E),
       ContMDiffAt I 𝓘(ℝ) ∞
         (fun x => T x (fun k => chartBasisVecFiber (I := I) p (slots k) x)) p) :
-    ∃ B : Tensor0SField (I := I) (M := M) (n := ∞) 2,
+    ∃ B : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2,
       ∀ x, B x = T x := by
-  let := tensor0SBundleTopology (𝕜 := ℝ) (I := I) (M := M) 2
+  let := TensorField.tensor0SBundleTopology (𝕜 := ℝ) (I := I) (M := M) 2
   refine ⟨⟨T, ?_⟩, fun _ => rfl⟩
-  let basis := chartModelBasis E
+  let basis := Analysis.Multilinear.Coordinates.chartModelBasis E
   refine (contMDiff_multilinearSection_iff_coord (TangentSpace I) ∞ basis T).mpr ?_
   intro slots p
   refine (hT p slots).congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_)
   let e := trivializationAt E (TangentSpace I) p
   have hrepr := continuousMultilinearMap_basis_repr (𝕜 := ℝ) basis 2
-    ((trivializationAt (Tensor0SModel 2 ℝ E)
+    ((trivializationAt (TensorField.Tensor0SModel 2 ℝ E)
       (Bundle.continuousMultilinearMap ℝ 2 E (TangentSpace I)) p)
         ⟨x, T x⟩).2 slots
   refine hrepr.trans ?_
-  change (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) 2 x (T x)).compContinuousLinearMap
+  change (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) 2 x (T x)).compContinuousLinearMap
     (fun _ : Fin 2 => e.symmL ℝ x) (fun k => basis (slots k)) = _
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-  exact tensor0SSpaceFiberContinuousLinearEquiv_apply_apply (I := I) 2 x (T x)
+  exact TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply (I := I) 2 x (T x)
     (fun k => chartBasisVecFiber (I := I) p (slots k) x)
 
 private theorem exists_metric_timeJet_field
@@ -119,7 +118,7 @@ private theorem exists_metric_timeJet_field
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc c b ×ˢ (univ : Set M)))
     (hcb : c < b) (q : ℕ) {t : ℝ} (ht : t ∈ Icc c b) :
-    ∃ B : Tensor0SField (I := I) (M := M) (n := ∞) 2,
+    ∃ B : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2,
       ∀ x, B x = iteratedDerivWithin q
         (fun s => metricTensorField (g s) x) (Icc c b) t := by
   let T := fun x => iteratedDerivWithin q
@@ -130,16 +129,16 @@ private theorem exists_metric_timeJet_field
   have hV : IsOpen V := isOpen_extChartAt_target p
   have hpV : extChartAt I p p ∈ V :=
     (extChartAt I p).map_source (mem_extChartAt_source p)
-  have hgram := chartGramOnE_joint_contDiffOn (I := I) g (Icc c b) hg p
+  have hgram := Family.chartGramOnE_joint_contDiffOn (I := I) g (Icc c b) hg p
   have hjet := DifferentialGeometry.Analysis.Calculus.contDiffOn_iteratedDerivWithin_time
     (uniqueDiffOn_Icc hcb) hV (hgram (slots 0) (slots 1)) q
   have hmaps : MapsTo (fun y : E => (t, y)) V (Icc c b ×ˢ V) := fun _ hy => ⟨ht, hy⟩
   have hcoord : ContDiffOn ℝ ∞ (fun y => iteratedDerivWithin q
-      (fun s => chartGramOnE (I := I) (g s) p (slots 0) (slots 1) y)
+      (fun s => Coordinates.chartGramOnE (I := I) (g s) p (slots 0) (slots 1) y)
       (Icc c b) t) V :=
     hjet.comp (f := fun y : E => (t, y)) (contDiffOn_const.prodMk contDiffOn_id) hmaps
   have hlocal : ContMDiffAt I 𝓘(ℝ) ∞ (fun x : M => iteratedDerivWithin q
-      (fun s => chartGramOnE (I := I) (g s) p (slots 0) (slots 1)
+      (fun s => Coordinates.chartGramOnE (I := I) (g s) p (slots 0) (slots 1)
         (extChartAt I p x)) (Icc c b) t) p :=
     (hcoord.contDiffAt (hV.mem_nhds hpV)).contMDiffAt.comp p
       (contMDiffAt_extChartAt (I := I) (x := p))
@@ -156,7 +155,7 @@ private theorem exists_metric_timeJet_field
       using hx
   apply congrArg (fun f : ℝ → ℝ => iteratedDerivWithin q f (Icc c b) t)
   funext s
-  simp only [chartGramOnE, chartGramMatrix_apply, (extChartAt I p).left_inv hxs]
+  simp only [Coordinates.chartGramOnE, Coordinates.chartGramMatrix_apply, (extChartAt I p).left_inv hxs]
 
 theorem exists_time_derivative_fields
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
@@ -166,7 +165,7 @@ theorem exists_time_derivative_fields
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc c b ×ˢ (univ : Set M)))
     (hcb : c < b) :
-    ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
+    ∃ B : ℕ → ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2,
       (∀ t, B 0 t = metricTensorField (g t)) ∧
       ∀ q t, t ∈ Icc c b → ∀ x,
         B q t x = iteratedDerivWithin q
@@ -175,7 +174,7 @@ theorem exists_time_derivative_fields
   classical
   choose C hC using fun q (t : Icc c b) =>
     exists_metric_timeJet_field hg hcb (q + 1) t.property
-  let B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2 := fun q t =>
+  let B : ℕ → ℝ → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2 := fun q t =>
     match q with
     | 0 => metricTensorField (g t)
     | q + 1 => if ht : t ∈ Icc c b then C q ⟨t, ht⟩ else 0

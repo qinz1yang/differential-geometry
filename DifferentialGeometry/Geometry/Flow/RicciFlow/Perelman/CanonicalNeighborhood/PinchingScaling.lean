@@ -12,7 +12,6 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative
@@ -21,9 +20,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+  [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-theorem parabolicRescale {S S' : SolutionFamily (I := I) (M := M)} {Phi : ℝ → ℝ}
+theorem parabolicRescale {S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {Phi : ℝ → ℝ}
     {Q θ a s : ℝ} (hQ : 0 < Q)
     (hpinch : DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative S (Icc a s) Phi)
     (hleft : a ≤ s - θ / Q)

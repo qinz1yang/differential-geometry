@@ -12,9 +12,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (sideHeight)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (sideHeight)
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {S : σ.SplitData h}
@@ -23,13 +23,13 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   (D : σ.SideData S K a δ₂) (hC : σ.CappedConditions S a δ₂)
 
 theorem capSeam_zero_of_seam {d : Fin σ.toTorus.pairing.count} (hd : d ≠ j) (τ : Torus) :
-    SplitTube.coreMap K (σ.toTorus.seam d (τ, 0)) =
+    Seifert.coreMap K (σ.toTorus.seam d (τ, 0)) =
       capSeam D hC ⟨d, hd⟩ ((sideTwist D d true).symm τ, 0) := by
   rw [capSeam_apply, capSeamFun, fixedCapPresentation_seam,
     Diffeomorph.apply_symm_apply, mul_zero]
 
 theorem exists_capSeam_of_sideCollar {c : Fin σ.toTorus.pairing.count} (hc : c ≠ j) (β : Bool)
-    (τ : Torus) : ∃ τ', SplitTube.coreMap K (σ.toTorus.cutMap (σ.toTorus.sideCollar
+    (τ : Torus) : ∃ τ', Seifert.coreMap K (σ.toTorus.cutMap (σ.toTorus.sideCollar
       (σ.seamSide c β) (τ, halfZero))) = capSeam D hC ⟨c, hc⟩ (τ', 0) := by
   have e := σ.cutMap_sideCollar_eq_seam c β τ 0 le_rfl one_pos
   have h0 : sideHeight β 0 = 0 := by cases β <;> simp [sideHeight]
@@ -58,7 +58,7 @@ theorem exists_capSeam_of_cutMap_eq {k₀ : Fin σ.toTorus.components.count}
     (hk₀ : k₀ ≠ σ.seamPiece j b ∧ k₀ ≠ σ.hostPiece j b) {x y : σ.toTorus.cutCarrier.Carrier}
     (hx : x ∈ σ.toTorus.components.piece k₀) (hxy : x ≠ y)
     (he : σ.toTorus.cutMap x = σ.toTorus.cutMap y) :
-    ∃ c t, SplitTube.coreMap K (σ.toTorus.cutMap x) = capSeam D hC c (t, 0) := by
+    ∃ c t, Seifert.coreMap K (σ.toTorus.cutMap x) = capSeam D hC c (t, 0) := by
   obtain ⟨d, τ, hτ, hb⟩ := σ.toTorus.exists_seam_of_cutMap_eq_of_ne hxy he
   have hd : d ≠ j := ne_of_mem_block hk₀ hx hb
   exact ⟨⟨d, hd⟩, _, by rw [hτ]; exact capSeam_zero_of_seam D hC hd τ⟩
@@ -66,14 +66,14 @@ theorem exists_capSeam_of_cutMap_eq {k₀ : Fin σ.toTorus.components.count}
 theorem passive_eq_solid (k : {k : Fin σ.toTorus.components.count //
     k ≠ σ.seamPiece j b ∧ k ≠ σ.hostPiece j b}) (q : (capCut D hC).Piece k.1) (t : Bool)
     (q' : (discPlanarBase.{u} 1).surface.Carrier × Circle)
-    (he : SplitTube.coreMap K (σ.toTorus.cutMap (passivePt D hC q)) = D.solid t q') :
-    ∃ c τ, SplitTube.coreMap K (σ.toTorus.cutMap (passivePt D hC q)) = capSeam D hC c (τ, 0) := by
+    (he : Seifert.coreMap K (σ.toTorus.cutMap (passivePt D hC q)) = D.solid t q') :
+    ∃ c τ, Seifert.coreMap K (σ.toTorus.cutMap (passivePt D hC q)) = capSeam D hC c (τ, 0) := by
   obtain ⟨hcore, hne⟩ := passive_core D hC k q
   rcases D.image t q' with ⟨w, hw⟩ | ⟨y, hy, hycore, hyq⟩
-  · rw [hw, SplitTube.coreMap_of_mem K hcore] at he
+  · rw [hw, Seifert.coreMap_of_mem K hcore] at he
     exact absurd he (K.coreInclusion_ne_cap_of_forall_ne ⟨_, hcore⟩ hne _ w)
   · rw [hyq] at he
-    have hcut := SplitTube.coreMap_injOn K hcore hycore he
+    have hcut := Seifert.coreMap_injOn K hcore hycore he
     have hxy : passivePt D hC q ≠ y := by
       intro hxy
       have hk : passivePt D hC q ∈ (capTorus D hC).components.piece k.1 :=
@@ -104,9 +104,9 @@ theorem capMap_overlap : ∀ (i i' : CapPiece σ j b) (q : capPart D hC i) (q' :
     capMap D hC i q = capMap D hC i' q' →
       (⟨i, q⟩ : Σ i, capPart D hC i) = ⟨i', q'⟩ ∨ ∃ c t, capMap D hC i q = capSeam D hC c (t, 0)
   | .inl k, .inl k', q, q', he => by
-    change SplitTube.coreMap K (σ.toTorus.cutMap (passivePt D hC q)) =
-      SplitTube.coreMap K (σ.toTorus.cutMap (passivePt D hC q')) at he
-    have hcut := SplitTube.coreMap_injOn K (passive_core D hC k q).1
+    change Seifert.coreMap K (σ.toTorus.cutMap (passivePt D hC q)) =
+      Seifert.coreMap K (σ.toTorus.cutMap (passivePt D hC q')) at he
+    have hcut := Seifert.coreMap_injOn K (passive_core D hC k q).1
       (passive_core D hC k' q').1 he
     by_cases hxy : passivePt D hC q = passivePt D hC q'
     · left
@@ -161,11 +161,11 @@ theorem capMap_covers : ⋃ i, range (capMap D hC i) = univ := by
       obtain ⟨t, q, hq⟩ := D.core_mem z.val hreg (by rw [hz]; exact y.2)
       refine mem_iUnion.mpr ⟨.inr t, discTheta q, ?_⟩
       change D.solid t (discTheta.symm (discTheta q)) = _
-      rw [Diffeomorph.symm_apply_apply, hq, hz, SplitTube.coreMap_val]
+      rw [Diffeomorph.symm_apply_apply, hq, hz, Seifert.coreMap_val]
     · push Not at hk
       refine mem_iUnion.mpr ⟨.inl ⟨k, hk⟩, (z : (capCut D hC).Piece k), ?_⟩
-      change SplitTube.coreMap K (σ.toTorus.cutMap z.val) = _
-      rw [hz, SplitTube.coreMap_val]
+      change Seifert.coreMap K (σ.toTorus.cutMap z.val) = _
+      rw [hz, Seifert.coreMap_val]
   · obtain ⟨⟨a', t'⟩, w, rfl⟩ := mem_iUnion.mp hx
     obtain rfl := hC.index a'
     obtain ⟨q, hq⟩ := D.cap_mem t' w
@@ -208,7 +208,7 @@ def capComponentSystem (c : ConnectedComponents N.Carrier) :
   (capSystem D hC).restrict c (exists_capPiece_comp D hC c)
 
 def capCutSystem (c : ConnectedComponents N.Carrier) :
-    EmbeddedCutSystem (NoCuts.carrier (N.component c)) .withBoundary :=
+    EmbeddedCutSystem (Geometrization.carrier (N.component c)) .withBoundary :=
   (capComponentSystem D hC c).toCutSystem
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

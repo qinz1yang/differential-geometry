@@ -14,8 +14,8 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem hasDerivAt_integral_eq_zero_of_conjugate_heat
     [I.Boundaryless] [T2Space M] [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (σ u : ℝ → M → ℝ) {t : ℝ}
     (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure G))
     (hu : FunctionRegularAt u)
@@ -38,7 +38,7 @@ theorem hasDerivAt_integral_eq_zero_of_conjugate_heat
         -ΔG (I := I) (G.metric t) ⟨u t, huSmooth⟩ x + σ t x * u t x) :
     HasDerivAt
       (fun s => ∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M) G s)) 0 t := by
-  have hvariation := DifferentialGeometry.Integral.Measure.volume_variation_formula
+  have hvariation := DifferentialGeometry.Analysis.Integration.Measure.Family.volume_variation_formula
     (I := I) (M := M) (g_fam := metricFamilyForMeasure G) (f := u) (t₀ := t)
     hg hu
   have hvariation' : HasDerivAt
@@ -84,7 +84,7 @@ theorem hasDerivAt_integral_eq_zero_of_conjugate_heat
 
 theorem integral_eq_of_conjugate_heat
     [I.Boundaryless] [T2Space M] [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (σ u : ℝ → M → ℝ) {a b : ℝ} (hab : a ≤ b)
     (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure G))
     (hu : FunctionRegularAt u)

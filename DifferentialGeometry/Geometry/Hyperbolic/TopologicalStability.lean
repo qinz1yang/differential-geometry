@@ -68,7 +68,7 @@ noncomputable section
 section
 open scoped Manifold ContDiff Bundle ENNReal Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace manifold_semilocallySimplyConnectedSpace)
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace manifold_semilocallySimplyConnectedSpace)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 private theorem cylindricalCore_homeomorph
@@ -78,13 +78,13 @@ private theorem cylindricalCore_homeomorph
   simp only [Topology.cylindricalCore, F.image_compl, Set.image_iUnion, Set.image_image]
 
 private theorem compact_cylindricalCore_of_compact_core
-    {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (ProjectiveOrthogonalGroup.PO n 1)} {r : ℝ}
-    (D : CuspTruncation.FiniteCuspTruncation hn Γ r) (hΓ : IsDiscrete (SetLike.coe Γ))
+    {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO n 1)} {r : ℝ}
+    (D : LorentzModel.Cusps.FiniteCuspTruncation hn Γ r) (hΓ : IsDiscrete (SetLike.coe Γ))
     (d : ℝ) (hd : 0 ≤ d) :
     IsCompact (Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) (fun _ => d)) := by
   let C (ξ : D.centers) : Type :=
-    (Quotient.mk (@MulAction.orbitRel (CuspCrossSections.endStabilizer hn Γ {ξ.val}) (DifferentialGeometry.Hyperbolic.HUpper n) _
-      (EquivariantMap.subAction hn (CuspCrossSections.endStabilizer hn Γ {ξ.val})))) ''
+    (Quotient.mk (@MulAction.orbitRel (LorentzModel.Cusps.CrossSections.endStabilizer hn Γ {ξ.val}) (DifferentialGeometry.Hyperbolic.HUpper n) _
+      (LorentzModel.EquivariantMaps.subAction hn (LorentzModel.Cusps.CrossSections.endStabilizer hn Γ {ξ.val})))) ''
         Busemann.horosphere ξ.val (D.level ξ)
   let _ : Finite D.centers := D.finite_centers
   let _ : ∀ ξ : D.centers, CompactSpace (C ξ) := fun ξ =>
@@ -96,11 +96,11 @@ private theorem compact_cylindricalCore_of_compact_core
   · exact fun _ => hd
 
 private theorem source_cylindricalCore_properties
-    {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (ProjectiveOrthogonalGroup.PO n 1)} {r : ℝ}
-    (D : CuspTruncation.FiniteCuspTruncation hn Γ r) (hΓ : IsDiscrete (SetLike.coe Γ))
+    {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO n 1)} {r : ℝ}
+    (D : LorentzModel.Cusps.FiniteCuspTruncation hn Γ r) (hΓ : IsDiscrete (SetLike.coe Γ))
     {Y : Type*} [TopologicalSpace Y]
     (F : @MulAction.orbitRel.Quotient Γ (DifferentialGeometry.Hyperbolic.HUpper n) _
-      (EquivariantMap.subAction hn Γ) ≃ₜ Y) (o : Y) :
+      (LorentzModel.EquivariantMaps.subAction hn Γ) ≃ₜ Y) (o : Y) :
     let e (ξ : D.centers) := fun z => F (D.horoballCylinderMap hΓ ξ z)
     (∀ d : ℝ, 0 ≤ d → IsCompact (Topology.cylindricalCore e (fun _ => d))) ∧
     (∃ B : ℝ, ∀ d : ℝ, B < d → o ∈ interior (Topology.cylindricalCore e (fun _ => d))) ∧
@@ -145,8 +145,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   (hsec : ∀ (x : M) (v w : TangentSpace I x),
     Curvature.metricRm04StandardAt g x v w w v =
       (-1 / 4 : ℝ) * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem eventually_source_horosphere_diameter_le :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -171,9 +171,9 @@ private theorem eventually_source_horosphere_diameter_le :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let pH := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r),
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r),
       letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
       letI : PseudoMetricSpace M := g.toPseudoMetricSpace
       ∀ᶠ t : ℝ in Filter.atTop, ∀ ξ : D.centers,
@@ -203,11 +203,11 @@ private theorem eventually_source_horosphere_diameter_le :
     dsimp only [σ]
     rw [MonoidHom.range_comp]
     exact hρ.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
-  let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+  let _ := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σ.range
   let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let C (ξ : D.centers) : Type :=
-    (Quotient.mk (@MulAction.orbitRel (CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}) H₃ _
-      (EquivariantMap.subAction (by decide : 1 ≤ 3) (CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val})))) ''
+    (Quotient.mk (@MulAction.orbitRel (LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}) H₃ _
+      (LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) (LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val})))) ''
       Busemann.horosphere ξ.val (D.level ξ)
   let _ : Finite D.centers := D.finite_centers
   let _ : ∀ ξ : D.centers, CompactSpace (C ξ) := fun ξ =>
@@ -218,22 +218,22 @@ private theorem eventually_source_horosphere_diameter_le :
       Metric.ediam (pH '' Busemann.horosphere ξ.val (D.level ξ - t)) ≤ ENNReal.ofReal (1 / 10) := by
     apply Filter.eventually_all.mpr
     intro ξ
-    let P := CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
+    let P := LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
     have hinv (γ : P) (z : H₃) :
-        pH ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (γ : ProjectiveOrthogonalGroup.PO 3 1) z) = pH z := by
+        pH ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (γ : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) z) = pH z := by
       rw [← normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i,
         ← normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i]
       apply congrArg F
       exact Quotient.sound ⟨⟨γ.val, γ.property.1⟩, rfl⟩
-    have hlim := HorosphereProjection.tendsto_ediam_image_horosphere (by decide : 1 ≤ 3) P ξ.val (D.level ξ)
-      (CuspCrossSections.horospherical_endStabilizer (by decide : 1 ≤ 3) σ.range hΓ (D.region_nonempty ξ))
+    have hlim := LorentzModel.Horosphere.tendsto_ediam_image_horosphere (by decide : 1 ≤ 3) P ξ.val (D.level ξ)
+      (LorentzModel.Cusps.CrossSections.horospherical_endStabilizer (by decide : 1 ≤ 3) σ.range hΓ (D.region_nonempty ξ))
       (D.isCompact_quotient_horosphere_of_compact_core hΓ ξ) pH
       (lipschitzWith_normalizedUniversalCoverProjection_original_metric g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i) hinv
     exact ENNReal.tendsto_nhds_zero.mp hlim _ (by norm_num)
   exact hdiam
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem source_closedBall_eight_subset_cusp :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -258,9 +258,9 @@ private theorem source_closedBall_eight_subset_cusp :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let pH := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r),
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r),
       let e (ξ : D.centers) := normalizedUniversalCoverCuspCylinderMap g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ
       ∀ (ξ : D.centers) (d : Set.Ici (0 : ℝ)), 6 ≤ d.val → ∀ c,
         riemannianClosedBallOf g (e ξ (c,d)) 8 ⊆ pH '' {z | Busemann.busemann ξ.val z < D.level ξ} := by
@@ -291,8 +291,8 @@ private theorem source_closedBall_eight_subset_cusp :
   rw [← normalizedUniversalCoverCuspCylinderMap_image_pos g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ]
   exact ⟨q, lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1) hq, rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_source_depth_and_scale (T : ℝ) (s : ℕ) :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -317,9 +317,9 @@ private theorem exists_source_depth_and_scale (T : ℝ) (s : ℕ) :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let pH := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r),
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r),
       let e (ξ : D.centers) := normalizedUniversalCoverCuspCylinderMap g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ
       letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
       letI : PseudoMetricSpace M := g.toPseudoMetricSpace
@@ -359,7 +359,7 @@ private theorem exists_source_depth_and_scale (T : ℝ) (s : ℕ) :
     dsimp only [σ]
     rw [MonoidHom.range_comp]
     exact hρ.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
-  let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+  let _ := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σ.range
   let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) (by norm_num) x₀ hsec i
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
@@ -466,17 +466,17 @@ private theorem projection_image_eq_of_quotient_image_eq
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 open DifferentialGeometry.Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
 
 private theorem exists_cusp_center_or_pair_of_nonempty_thinRegion
     {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (PO n 1)} {r : ℝ}
-    (D : CuspTruncation.FiniteCuspTruncation hn Γ r) (S : Set (BoundaryH n))
-    (hS : (OrbifoldThinRegions.thinRegion hn Γ r S).Nonempty) :
-    let π := Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ))
-    (∃ ξ : D.centers, π '' interior (OrbifoldThinRegions.thinRegion hn Γ r S) =
-      π '' interior (OrbifoldThinRegions.thinRegion hn Γ r {ξ.val})) ∨
+    (D : LorentzModel.Cusps.FiniteCuspTruncation hn Γ r) (S : Set (BoundaryH n))
+    (hS : (LorentzModel.Orbifolds.thinRegion hn Γ r S).Nonempty) :
+    let π := Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (LorentzModel.EquivariantMaps.subAction hn Γ))
+    (∃ ξ : D.centers, π '' interior (LorentzModel.Orbifolds.thinRegion hn Γ r S) =
+      π '' interior (LorentzModel.Orbifolds.thinRegion hn Γ r {ξ.val})) ∨
       ∃ ξ η : BoundaryH n, ξ ≠ η ∧ S = {ξ, η} := by
   obtain ⟨z, hz⟩ := hS
   rcases hz.2 with ⟨ξ, hξ, _⟩ | ⟨ξ, η, hne, heq, _⟩
@@ -484,34 +484,34 @@ private theorem exists_cusp_center_or_pair_of_nonempty_thinRegion
     obtain ⟨γ, hγ⟩ := D.covers_centers ξ ⟨z, hz⟩
     let η : D.centers := ⟨(poBoundaryMulAction hn).smul (γ : PO n 1) ξ, hγ⟩
     refine Or.inl ⟨η, ?_⟩
-    exact OrbifoldThinRegions.quotient_interior_thinRegion_eq_of_image_eq hn Γ r γ
+    exact LorentzModel.Orbifolds.quotient_interior_thinRegion_eq_of_image_eq hn Γ r γ
       (by simp only [Set.image_singleton]; rfl)
   · exact Or.inr ⟨ξ, η, hne, heq⟩
 
 private theorem card_centers_le_of_endCount_le
     {Γ Λ : Subgroup (PO 3 1)} {r ε : ℝ}
-    (D : CuspTruncation.FiniteCuspTruncation (by decide) Γ r)
-    (E : CuspTruncation.FiniteCuspTruncation (by decide) Λ r)
+    (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide) Γ r)
+    (E : LorentzModel.Cusps.FiniteCuspTruncation (by decide) Λ r)
     (hΓ : IsDiscrete (SetLike.coe Γ)) (hΛ : IsDiscrete (SetLike.coe Λ))
     [MeasureTheory.HasFundamentalDomain Γ (PO 3 1)]
     [MeasureTheory.HasFundamentalDomain Λ (PO 3 1)]
     (hcovΓ : MeasureTheory.covolume Γ (PO 3 1) ≠ ⊤)
     (hcovΛ : MeasureTheory.covolume Λ (PO 3 1) ≠ ⊤)
     (hr : 0 < r) (hre : r < ε)
-    (hgeomΓ : ∀ z : HUpper 3, BoundaryStabilizer.ElementaryGeometry (by decide)
+    (hgeomΓ : ∀ z : HUpper 3, LorentzModel.Boundary.ElementaryGeometry (by decide)
       (Margulis.smallSubgroup (by decide) Γ ε z))
-    (hgeomΛ : ∀ z : HUpper 3, BoundaryStabilizer.ElementaryGeometry (by decide)
+    (hgeomΛ : ∀ z : HUpper 3, LorentzModel.Boundary.ElementaryGeometry (by decide)
       (Margulis.smallSubgroup (by decide) Λ ε z))
     {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
-    (e : @MulAction.orbitRel.Quotient Γ (HUpper 3) _ (EquivariantMap.subAction (by decide) Γ) ≃ₜ M)
-    (f : @MulAction.orbitRel.Quotient Λ (HUpper 3) _ (EquivariantMap.subAction (by decide) Λ) ≃ₜ N)
-    (hcount : Geometry.Topology.endCount M ≤ Geometry.Topology.endCount N) :
+    (e : @MulAction.orbitRel.Quotient Γ (HUpper 3) _ (LorentzModel.EquivariantMaps.subAction (by decide) Γ) ≃ₜ M)
+    (f : @MulAction.orbitRel.Quotient Λ (HUpper 3) _ (LorentzModel.EquivariantMaps.subAction (by decide) Λ) ≃ₜ N)
+    (hcount : DifferentialGeometry.Topology.Ends.endCount M ≤ DifferentialGeometry.Topology.Ends.endCount N) :
     Nat.card D.centers ≤ Nat.card E.centers := by
-  have hD : Geometry.Topology.endCount M = (D.centers.ncard : ℕ∞) :=
-    (Geometry.Topology.endCount_homeomorph e).symm.trans
+  have hD : DifferentialGeometry.Topology.Ends.endCount M = (D.centers.ncard : ℕ∞) :=
+    (DifferentialGeometry.Topology.Ends.endCount_homeomorph e).symm.trans
       (D.endCount_quotient_eq_ncard_centers hΓ (by decide) hcovΓ hr hre hgeomΓ)
-  have hE : Geometry.Topology.endCount N = (E.centers.ncard : ℕ∞) :=
-    (Geometry.Topology.endCount_homeomorph f).symm.trans
+  have hE : DifferentialGeometry.Topology.Ends.endCount N = (E.centers.ncard : ℕ∞) :=
+    (DifferentialGeometry.Topology.Ends.endCount_homeomorph f).symm.trans
       (E.endCount_quotient_eq_ncard_centers hΛ (by decide) hcovΛ hr hre hgeomΛ)
   rw [hD, hE] at hcount
   simpa only [Nat.card_coe_set_eq] using ENat.natCast_le_natCast.mp hcount
@@ -523,32 +523,32 @@ section
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
 private theorem exists_busemann_height_of_horosphereGraphChart
-    {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (ProjectiveOrthogonalGroup.PO n 1)} {r : ℝ}
-    (D : CuspTruncation.FiniteCuspTruncation hn Γ r)
+    {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO n 1)} {r : ℝ}
+    (D : LorentzModel.Cusps.FiniteCuspTruncation hn Γ r)
     (hΓ : IsDiscrete (SetLike.coe Γ)) (ξ : D.centers)
     {Y : Type*} [TopologicalSpace Y]
     (F : (@MulAction.orbitRel.Quotient Γ (DifferentialGeometry.Hyperbolic.HUpper n) _
-      (EquivariantMap.subAction hn Γ)) ≃ₜ Y)
+      (LorentzModel.EquivariantMaps.subAction hn Γ)) ≃ₜ Y)
     (pH : DifferentialGeometry.Hyperbolic.HUpper n → Y)
     (hproj : ∀ z, F (Quotient.mk
       (@MulAction.orbitRel Γ (DifferentialGeometry.Hyperbolic.HUpper n) _
-        (EquivariantMap.subAction hn Γ)) z) = pH z) :
+        (LorentzModel.EquivariantMaps.subAction hn Γ)) z) = pH z) :
     ∃ B : Y → ℝ, ∀ z, Busemann.busemann ξ.val z < D.level ξ →
       B (pH z) = 2 * Busemann.busemann ξ.val z := by
-  let P := CuspCrossSections.endStabilizer hn Γ {ξ.val}
+  let P := LorentzModel.Cusps.CrossSections.endStabilizer hn Γ {ξ.val}
   let πP := Quotient.mk (@MulAction.orbitRel P (DifferentialGeometry.Hyperbolic.HUpper n) _
-    (EquivariantMap.subAction hn P))
+    (LorentzModel.EquivariantMaps.subAction hn P))
   let πΓ := Quotient.mk (@MulAction.orbitRel Γ (DifferentialGeometry.Hyperbolic.HUpper n) _
-    (EquivariantMap.subAction hn Γ))
+    (LorentzModel.EquivariantMaps.subAction hn Γ))
   let E := D.horosphereHeightHomeomorph hΓ ξ
   let A := D.horosphereGraphChart hΓ ξ
   refine ⟨fun y => 2 * (A.symm (F.symm y)).2, ?_⟩
   intro z hz
-  have hzthin : z ∈ interior (OrbifoldThinRegions.thinRegion hn Γ r {ξ.val}) :=
+  have hzthin : z ∈ interior (LorentzModel.Orbifolds.thinRegion hn Γ r {ξ.val}) :=
     D.horoball_inside ξ (show z ∈ Busemann.horoball ξ.val (D.level ξ) from hz.le)
   have hu : E (πP z) ∈ A.source := by
     rw [D.horosphereGraphChart_source]
-    change E.symm (E (πP z)) ∈ πP '' interior (OrbifoldThinRegions.thinRegion hn Γ r {ξ.val})
+    change E.symm (E (πP z)) ∈ πP '' interior (LorentzModel.Orbifolds.thinRegion hn Γ r {ξ.val})
     rw [E.symm_apply_apply]
     exact ⟨z, hzthin, rfl⟩
   have hA : A (E (πP z)) = πΓ z := by
@@ -566,15 +566,15 @@ end
 section
 open Set
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
 
 local instance TopologicalStability.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) :
     MulAction Δ (HUpper 3) :=
-  EquivariantMap.subAction (by decide) Δ
+  EquivariantMaps.subAction (by decide) Δ
 
 variable {Γ Λ : Subgroup (PO 3 1)} [DiscreteTopology Γ] [DiscreteTopology Λ]
   {r s : ℝ} (D : FiniteCuspTruncation (by decide) Γ r)
@@ -586,23 +586,23 @@ local notation "QΓ" => MulAction.orbitRel.Quotient Γ (HUpper 3)
 local notation "QΛ" => MulAction.orbitRel.Quotient Λ (HUpper 3)
 local notation "πΛ" => Quotient.mk (MulAction.orbitRel Λ (HUpper 3))
 local notation "CΓ" => fun ξ : D.centers =>
-  (Quotient.mk (MulAction.orbitRel (CuspCrossSections.endStabilizer (by decide) Γ (Set.singleton (Subtype.val ξ))) (HUpper 3))) ''
+  (Quotient.mk (MulAction.orbitRel (CrossSections.endStabilizer (by decide) Γ (Set.singleton (Subtype.val ξ))) (HUpper 3))) ''
     Busemann.horosphere (Subtype.val ξ) (D.level ξ)
 local notation "CΛ" => fun η : E.centers =>
-  (Quotient.mk (MulAction.orbitRel (CuspCrossSections.endStabilizer (by decide) Λ (Set.singleton (Subtype.val η))) (HUpper 3))) ''
+  (Quotient.mk (MulAction.orbitRel (CrossSections.endStabilizer (by decide) Λ (Set.singleton (Subtype.val η))) (HUpper 3))) ''
     Busemann.horosphere (Subtype.val η) (E.level η)
 local notation "Pairs" => {p : BoundaryH 3 × BoundaryH 3 // Prod.fst p ≠ Prod.snd p}
-local notation "AP" => fun p : Pairs => CuspCrossSections.endStabilizer (by decide) Λ (Set.insert (Prod.fst (Subtype.val p)) (Set.singleton (Prod.snd (Subtype.val p))))
+local notation "AP" => fun p : Pairs => CrossSections.endStabilizer (by decide) Λ (Set.insert (Prod.fst (Subtype.val p)) (Set.singleton (Prod.snd (Subtype.val p))))
 local notation "AS" => fun p : Pairs =>
   {z : MulAction.orbitRel.Quotient (AP p) (HUpper 3) //
-    AxisGeometry.quotientAxisDistance 2 (AP p) (Prod.fst (Subtype.val p)) (Prod.snd (Subtype.val p)) (Subtype.property p)
+    Geodesic.quotientAxisDistance 2 (AP p) (Prod.fst (Subtype.val p)) (Prod.snd (Subtype.val p)) (Subtype.property p)
       (endStabilizer_pair_mapsTo_pair Λ (Prod.fst (Subtype.val p)) (Prod.snd (Subtype.val p))) z = Real.arsinh 1}
 
 variable [IsCancelSMul Λ (HUpper 3)]
 
 private local instance (S : Set (BoundaryH 3)) :
-    IsCancelSMul (CuspCrossSections.endStabilizer (Nat.succ_le_succ (Nat.zero_le 2)) Λ S) (HUpper 3) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.succ_le_succ (Nat.zero_le 2)) (show CuspCrossSections.endStabilizer (by decide) Λ S ≤ Λ from inf_le_left)
+    IsCancelSMul (CrossSections.endStabilizer (Nat.succ_le_succ (Nat.zero_le 2)) Λ S) (HUpper 3) :=
+  LorentzModel.isCancelSMul_subAction (Nat.succ_le_succ (Nat.zero_le 2)) (show CrossSections.endStabilizer (by decide) Λ S ≤ Λ from inf_le_left)
 
 private abbrev SelectedSection (c : E.centers ⊕ Pairs) : Type :=
   Sum.elim (fun η => (CΛ η : Type)) (fun p => AS p) c
@@ -617,11 +617,11 @@ private local instance selectedSectionTopologicalSpace (c : E.centers ⊕ Pairs)
 private def selectedChart (c : E.centers ⊕ Pairs) : OpenPartialHomeomorph ((T c) × ℝ) QΛ := by
   cases c with
   | inl η => exact E.horosphereGraphChart hΛ η
-  | inr p => exact OrbifoldThinRegions.axialGraphChart 2 Λ p.val.1 p.val.2 p.property (by decide) s
+  | inr p => exact Orbifolds.axialGraphChart 2 Λ p.val.1 p.val.2 p.property (by decide) s
 
 local notation "A" => selectedChart E
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 end
 
 section
@@ -629,14 +629,14 @@ open scoped Manifold ContDiff Bundle ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open Integral.Measure (riemannianVolumeMeasure)
-open ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-local notation "B₃" => HyperbolicBoundary.BoundaryH 3
+local notation "B₃" => LorentzModel.Boundary.BoundaryH 3
 
 universe u v
 
@@ -647,8 +647,8 @@ variable {M : Type u} [TopologicalSpace M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hyperbolic_topological_stability_of_cusp_count_le
     (g : SmoothRiemannianMetric (𝓡 3) M) (hg : RiemannianMetricComplete g)
     (hvol : riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
@@ -666,14 +666,14 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
           (∀ (x : N) (v w : TangentSpace (𝓡 3) x),
             Curvature.metricRm04StandardAt h x v w w v =
               (-1 / 4 : ℝ) * (h.inner x v v * h.inner x w w - h.inner x v w * h.inner x v w)) →
-          Geometry.Topology.endCount M ≤ Geometry.Topology.endCount N →
+          DifferentialGeometry.Topology.Ends.endCount M ≤ DifferentialGeometry.Topology.Ends.endCount N →
           ∀ Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞,
-            PartialDiffeomorph.isMetricApproximationOn Φ
+            DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
               (riemannianClosedBallOf g o ((n : ℝ) + 1)) (n + 1) (1 / ((n : ℝ) + 1)) g h →
             Nonempty (M ≃ₜ N) := by
   classical
   obtain ⟨δ₀, hδ₀, hthickness⟩ := exists_pos_deck_displacement_of_metric_approximation g o
-  obtain ⟨ε, hε, hgeometry⟩ := BoundaryStabilizer.exists_margulis_geometry_constant (by decide : 1 ≤ 3)
+  obtain ⟨ε, hε, hgeometry⟩ := LorentzModel.Boundary.exists_margulis_geometry_constant (by decide : 1 ≤ 3)
   let r : ℝ := min 1 (min (ε / 2) δ₀)
   have hr : 0 < r := lt_min zero_lt_one (lt_min (half_pos hε) hδ₀)
   have hr1 : r ≤ 1 := min_le_left _ _
@@ -709,7 +709,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
   let hΓ : IsDiscrete (SetLike.coe σ.range) :=
     (exists_normalizedUniversalCoverThinRegionCharts g hg (-1 / 4) neg_one_div_four_lt_zero o hsec i).choose
-  let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+  let _ := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σ.range
   let _ : DiscreteTopology σ.range := isDiscrete_iff_discreteTopology.mp hΓ
   let _ : IsCancelSMul σ.range H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
@@ -719,8 +719,8 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   obtain ⟨hfd, hcov⟩ := hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover
     g hg (-1 / 4) neg_one_div_four_lt_zero o hsec hvol i
   let _ : MeasureTheory.HasFundamentalDomain σ.range (PO 3 1) := hfd
-  let D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r :=
-    Classical.choice (CuspTruncation.exists_finite_cusp_truncation
+  let D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r :=
+    Classical.choice (LorentzModel.Cusps.exists_finite_cusp_truncation
       (by decide) (by decide) σ.range hΓ hcov hr hrε (hgeometry σ.range hΓ))
   let e (ξ : D.centers) := normalizedUniversalCoverCuspCylinderMap
     g hg (-1 / 4) neg_one_div_four_lt_zero o hsec i D ξ
@@ -743,7 +743,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
     have hnR : (99 : ℝ) ≤ n := by exact_mod_cast hn99
     exact one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 100) (by linarith only [hnR])
   have hp : 1 ≤ n + 1 := Nat.succ_pos n
-  have hbaseApprox : PartialDiffeomorph.isMetricApproximationOn Φ
+  have hbaseApprox : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g o 1) (n + 1) δ g h :=
     hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 from le_add_of_nonneg_left (Nat.cast_nonneg n))) le_rfl le_rfl
   let oTarget : N := Φ o
@@ -775,7 +775,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρTarget
   let hΛ : IsDiscrete (SetLike.coe σTarget.range) :=
     (exists_normalizedUniversalCoverThinRegionCharts h hh (-1 / 4) neg_one_div_four_lt_zero oTarget hsecN iTarget).choose
-  let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σTarget.range
+  let _ := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σTarget.range
   let _ : DiscreteTopology σTarget.range := isDiscrete_iff_discreteTopology.mp hΛ
   let _ : IsCancelSMul σTarget.range H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
@@ -785,17 +785,17 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   obtain ⟨hfdTarget, hcovTarget⟩ := hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover
     h hh (-1 / 4) neg_one_div_four_lt_zero oTarget hsecN hvolN iTarget
   let _ : MeasureTheory.HasFundamentalDomain σTarget.range (PO 3 1) := hfdTarget
-  let E : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σTarget.range r :=
-    Classical.choice (CuspTruncation.exists_finite_cusp_truncation
+  let E : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σTarget.range r :=
+    Classical.choice (LorentzModel.Cusps.exists_finite_cusp_truncation
       (by decide) (by decide) σTarget.range hΛ hcovTarget hr hrε (hgeometry σTarget.range hΛ))
-  have hclosedGeometry (z : H₃) : BoundaryStabilizer.ElementaryGeometry (by decide : 1 ≤ 3)
-      (OrbifoldStrata.closedSmallSubgroup (by decide : 1 ≤ 3) σTarget.range r z) :=
-    OrbifoldStrata.closedSmallSubgroup_geometry (by decide) σTarget.range hrε z (hgeometry σTarget.range hΛ z)
+  have hclosedGeometry (z : H₃) : LorentzModel.Boundary.ElementaryGeometry (by decide : 1 ≤ 3)
+      (LorentzModel.Orbifolds.closedSmallSubgroup (by decide : 1 ≤ 3) σTarget.range r z) :=
+    LorentzModel.Orbifolds.closedSmallSubgroup_geometry (by decide) σTarget.range hrε z (hgeometry σTarget.range hΛ z)
   have hcount : Nat.card D.centers ≤ Nat.card E.centers :=
     card_centers_le_of_endCount_le D E hΓ hΛ hcov hcovTarget hr hrε
       (hgeometry σ.range hΓ) (hgeometry σTarget.range hΛ) eSource eTarget hends
   have hthickNative : ∀ S : Set B₃,
-      Φ o ∉ pHTarget '' OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r S := by
+      Φ o ∉ pHTarget '' LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r S := by
     apply not_mem_image_thinRegion_of_forall_deck_displacement_gt
       h hh (-1 / 4) neg_one_div_four_lt_zero oTarget hsecN iTarget (Φ o) δ₀ r hrδ
     have hlong := hthickness N h hh Φ hsecN (n + 1) δ (hδsmall.trans (by norm_num)) hbaseApprox
@@ -816,7 +816,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
     exact hoCore
   have hthick : ∀ S : Set B₃, χ (eSource.symm o) ∉
       Quotient.mk (MulAction.orbitRel σTarget.range H₃) ''
-        OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r S := by
+        LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r S := by
     intro S hmem
     obtain ⟨z, hz, hzeq⟩ := hmem
     apply hthickNative S
@@ -830,31 +830,31 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
       _ = Φ o := by change eTarget (eTarget.symm (Φ (eSource (eSource.symm o)))) = Φ o
                     rw [eTarget.apply_symm_apply, eSource.apply_symm_apply]
   let C (ξ : D.centers) : Type :=
-    (Quotient.mk (@MulAction.orbitRel (CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}) H₃ _
-      (EquivariantMap.subAction (by decide) (CuspCrossSections.endStabilizer (by decide) σ.range {ξ.val})))) ''
+    (Quotient.mk (@MulAction.orbitRel (LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}) H₃ _
+      (LorentzModel.EquivariantMaps.subAction (by decide) (LorentzModel.Cusps.CrossSections.endStabilizer (by decide) σ.range {ξ.val})))) ''
       Busemann.horosphere ξ.val (D.level ξ)
   let CTarget (η : E.centers) : Type :=
-    (Quotient.mk (@MulAction.orbitRel (CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σTarget.range {η.val}) H₃ _
-      (EquivariantMap.subAction (by decide) (CuspCrossSections.endStabilizer (by decide) σTarget.range {η.val})))) ''
+    (Quotient.mk (@MulAction.orbitRel (LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σTarget.range {η.val}) H₃ _
+      (LorentzModel.EquivariantMaps.subAction (by decide) (LorentzModel.Cusps.CrossSections.endStabilizer (by decide) σTarget.range {η.val})))) ''
       Busemann.horosphere η.val (E.level η)
   let Pairs := {p : B₃ × B₃ // p.1 ≠ p.2}
-  let AP (p : Pairs) := CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σTarget.range {p.val.1, p.val.2}
+  let AP (p : Pairs) := LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σTarget.range {p.val.1, p.val.2}
   have hpair (p : Pairs) (a : AP p) :
-      (HyperbolicBoundary.poBoundaryMulAction (by decide : 1 ≤ 3)).smul (a : PO 3 1) p.val.1 ∈ ({p.val.1, p.val.2} : Set B₃) ∧
-      (HyperbolicBoundary.poBoundaryMulAction (by decide : 1 ≤ 3)).smul (a : PO 3 1) p.val.2 ∈ ({p.val.1, p.val.2} : Set B₃) := by
+      (LorentzModel.Boundary.poBoundaryMulAction (by decide : 1 ≤ 3)).smul (a : PO 3 1) p.val.1 ∈ ({p.val.1, p.val.2} : Set B₃) ∧
+      (LorentzModel.Boundary.poBoundaryMulAction (by decide : 1 ≤ 3)).smul (a : PO 3 1) p.val.2 ∈ ({p.val.1, p.val.2} : Set B₃) := by
     have he := (ElementaryEnds.mem_setStabilizer (by decide : 1 ≤ 3) {p.val.1, p.val.2} a).mp a.property.2
     exact ⟨he.subset ⟨p.val.1, Or.inl rfl, rfl⟩, he.subset ⟨p.val.2, Or.inr rfl, rfl⟩⟩
   let ASection (p : Pairs) : Type :=
-    {q : @MulAction.orbitRel.Quotient (AP p) H₃ _ (EquivariantMap.subAction (by decide) (AP p)) //
-      AxisGeometry.quotientAxisDistance 2 (AP p) p.val.1 p.val.2 p.property (hpair p) q = Real.arsinh 1}
-  let TgtSection := CuspTruncation.FiniteCuspTruncation.SelectedSection E
-  let _ : ∀ c, TopologicalSpace (TgtSection c) := CuspTruncation.FiniteCuspTruncation.selectedSectionTopologicalSpace E
-  let targetChart := CuspTruncation.FiniteCuspTruncation.selectedChart E
+    {q : @MulAction.orbitRel.Quotient (AP p) H₃ _ (LorentzModel.EquivariantMaps.subAction (by decide) (AP p)) //
+      LorentzModel.Geodesic.quotientAxisDistance 2 (AP p) p.val.1 p.val.2 p.property (hpair p) q = Real.arsinh 1}
+  let TgtSection := LorentzModel.Cusps.FiniteCuspTruncation.SelectedSection E
+  let _ : ∀ c, TopologicalSpace (TgtSection c) := LorentzModel.Cusps.FiniteCuspTruncation.selectedSectionTopologicalSpace E
+  let targetChart := LorentzModel.Cusps.FiniteCuspTruncation.selectedChart E
   have hrepSource (z : H₃) : eSource (Quotient.mk (MulAction.orbitRel σ.range H₃) z) = pH z :=
     normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) neg_one_div_four_lt_zero o hsec i z
   have hrepTarget (z : H₃) : eTarget (Quotient.mk (MulAction.orbitRel σTarget.range H₃) z) = pHTarget z :=
     normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk h hh (-1 / 4) neg_one_div_four_lt_zero oTarget hsecN iTarget z
-  have happrox (ξ : D.centers) (c : C ξ) : PartialDiffeomorph.isMetricApproximationOn Φ
+  have happrox (ξ : D.centers) (c : C ξ) : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g (e ξ (c, d)) 9) (n + 1) δ g h :=
     hΦ.mono (hballs ξ c) le_rfl le_rfl
   have hcollarTwo (ξ : D.centers) (c : C ξ) :
@@ -866,17 +866,17 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
       (f : C(TgtSection label, ℝ)) (θ : C ξ ≃ₜ TgtSection label),
       (∀ q, (q, f.toFun q) ∈ (targetChart label).source) ∧
       ∀ c, χ (D.horoballCylinderMap hΓ ξ (c, d)) = targetChart label (θ.toFun c, f.toFun (θ.toFun c)) := by
-    let PSource := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range {ξ.val}
-    let _ : MulAction PSource H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) PSource
+    let PSource := LorentzModel.Cusps.CrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range {ξ.val}
+    let _ : MulAction PSource H₃ := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) PSource
     let _ : IsCancelSMul PSource H₃ :=
-      EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2) (show PSource ≤ σ.range from inf_le_left)
+      LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 2) (show PSource ≤ σ.range from inf_le_left)
     let : ChartedSpace (Fin 2 → ℝ) (C ξ) := D.horosphereQuotientChartedSpace hΓ ξ
     have hlabel := hthin N h hh oTarget hsecN iTarget ε hrε (hgeometry σTarget.range hΛ)
       Φ (n + 1) δ (hδsmall.trans (by norm_num)) ξ d hdT (happrox ξ)
     let S : Set B₃ := hlabel.choose
     have hball : ∀ c : C ξ, riemannianBallOf h (Φ (e ξ (c,d))) 2 ⊆
-        pHTarget '' interior (OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r S) := hlabel.choose_spec
-    have hS : (OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r S).Nonempty := by
+        pHTarget '' interior (LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r S) := hlabel.choose_spec
+    have hS : (LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r S).Nonempty := by
       obtain ⟨c, hc⟩ := (D.isConnected_quotient_horosphere ξ).nonempty
       let c₀ : C ξ := ⟨c, hc⟩
       have hcenter : Φ (e ξ (c₀,d)) ∈ riemannianBallOf h (Φ (e ξ (c₀,d))) 2 := by
@@ -889,16 +889,16 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
     let B : M → ℝ := hBex.choose
     have hB : ∀ z, Busemann.busemann ξ.val z < D.level ξ → B (pH z) = 2 * Busemann.busemann ξ.val z := hBex.choose_spec
     rcases exists_cusp_center_or_pair_of_nonempty_thinRegion E S hS with ⟨ηTarget, hrel⟩ | ⟨a, b, hab, hrel⟩
-    · have himage : pHTarget '' interior (OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r S) =
-          pHTarget '' interior (OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r {ηTarget.val}) :=
+    · have himage : pHTarget '' interior (LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r S) =
+          pHTarget '' interior (LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r {ηTarget.val}) :=
         projection_image_eq_of_quotient_image_eq _ eTarget pHTarget hrepTarget hrel
       have hballCusp (c : C ξ) : riemannianBallOf h (Φ (e ξ (c,d))) 2 ⊆
-          pHTarget '' interior (OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r {ηTarget.val}) :=
+          pHTarget '' interior (LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r {ηTarget.val}) :=
         (hball c).trans himage.le
-      let PTarget := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σTarget.range {ηTarget.val}
-      let _ : MulAction PTarget H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) PTarget
+      let PTarget := LorentzModel.Cusps.CrossSections.endStabilizer (Nat.le_add_left 1 2) σTarget.range {ηTarget.val}
+      let _ : MulAction PTarget H₃ := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) PTarget
       let _ : IsCancelSMul PTarget H₃ :=
-        EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2) (show PTarget ≤ σTarget.range from inf_le_left)
+        LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 2) (show PTarget ≤ σTarget.range from inf_le_left)
       let : ChartedSpace (Fin 2 → ℝ) (CTarget ηTarget) := E.horosphereQuotientChartedSpace hΛ ηTarget
       obtain ⟨A, hA, η, f, hf, _, hsource, hgraph, _⟩ :=
         exists_cusp_image_graph_of_metric_approximation g hg o hsec h hh oTarget hsecN Φ hp
@@ -913,21 +913,21 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
           (fun c => e ξ (c,d)) (fun c => D.horoballCylinderMap hΓ ξ (c,d)) (hβ ξ)
           η.toHomeomorph f' hgraph
     · have hballAxis (c : C ξ) : riemannianBallOf h (Φ (e ξ (c,d))) 2 ⊆
-          pHTarget '' interior (OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r {a,b}) :=
+          pHTarget '' interior (LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r {a,b}) :=
         (hball c).trans ((congrArg (fun L : Set B₃ => pHTarget '' interior
-          (OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r L)) hrel).le)
+          (LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r L)) hrel).le)
       have havoid (c : C ξ) : Φ (e ξ (c,d)) ∉ pHTarget ''
-          (AxisGeometry.axis a b ∩ OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r {a,b}) := by
+          (LorentzModel.Geodesic.axis a b ∩ LorentzModel.Orbifolds.thinRegion (by decide : 1 ≤ 3) σTarget.range r {a,b}) := by
         apply not_mem_axial_core_of_metric_approximation_in_cusp g hg o hsec h hh oTarget hsecN
           Φ (e ξ (c,d)) hp hδsmall (happrox ξ c) i iTarget D ξ a b hab r
         · linarith only [hr, hr1]
         · exact (riemannianClosedBallOf_mono g (e ξ (c,d)) (by linarith only [hr1] : 8 * r ≤ 8)).trans (hcollar ξ c)
       let PTarget := AP ⟨(a,b), hab⟩
-      let _ : MulAction PTarget H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) PTarget
+      let _ : MulAction PTarget H₃ := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) PTarget
       let _ : DiscreteTopology PTarget := isDiscrete_iff_discreteTopology.mp (hΛ.mono (show PTarget ≤ σTarget.range from inf_le_left))
       let _ : IsCancelSMul PTarget H₃ :=
-        EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2) (show PTarget ≤ σTarget.range from inf_le_left)
-      let : ChartedSpace (Fin 2 → ℝ) (ASection ⟨(a,b), hab⟩) := AxisGeometry.axisSectionChartedSpace 2 (AP ⟨(a,b), hab⟩) a b hab (hpair ⟨(a,b), hab⟩)
+        LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 2) (show PTarget ≤ σTarget.range from inf_le_left)
+      let : ChartedSpace (Fin 2 → ℝ) (ASection ⟨(a,b), hab⟩) := LorentzModel.Geodesic.axisSectionChartedSpace 2 (AP ⟨(a,b), hab⟩) a b hab (hpair ⟨(a,b), hab⟩)
       obtain ⟨A, hA, η, f, hf, _, hsource, hgraph, _⟩ :=
         exists_axial_image_graph_of_metric_approximation g hg o hsec h hh oTarget hsecN Φ hp
           (by norm_num : (2 : ℝ) < 9) hδsmall i D ξ d.val hd B hB (happrox ξ) (hcollarTwo ξ) (hdiam ξ)
@@ -935,9 +935,9 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
       let f' : TgtSection (Sum.inr ⟨(a,b), hab⟩) → ℝ := f
       refine ⟨Sum.inr ⟨(a,b), hab⟩, ⟨f', hf.continuous⟩, η.toHomeomorph.symm, ?_, ?_⟩
       · exact graph_source_of_transHomeomorph eTarget A.toOpenPartialHomeomorph
-          (OrbifoldThinRegions.axialGraphChart 2 σTarget.range a b hab (by decide) r) hA f' hsource
+          (LorentzModel.Orbifolds.axialGraphChart 2 σTarget.range a b hab (by decide) r) hA f' hsource
       · exact conjugate_graph_equation eSource eTarget Φ.toOpenPartialHomeomorph
-          A.toOpenPartialHomeomorph (OrbifoldThinRegions.axialGraphChart 2 σTarget.range a b hab (by decide) r) hA
+          A.toOpenPartialHomeomorph (LorentzModel.Orbifolds.axialGraphChart 2 σTarget.range a b hab (by decide) r) hA
           (fun c => e ξ (c,d)) (fun c => D.horoballCylinderMap hΓ ξ (c,d)) (hβ ξ)
           η.toHomeomorph f' hgraph
   choose choice f θ hgraph hmatch using hgraphs

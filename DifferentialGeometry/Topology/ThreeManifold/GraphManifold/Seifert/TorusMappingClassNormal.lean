@@ -19,9 +19,8 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
 namespace IsotopicDiffeomorph
 
@@ -86,7 +85,7 @@ theorem exists_isotopic_chart_correction (φ : TDiff) {Φ : ℝ × ℝ → ℝ �
     Diffeomorph.exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination
       (F := Φ) (W := univ) isOpen_univ hΦ.contDiffOn (S := S)
       (fun p hp => hS p hp.1) hK (fun p hp => ⟨hKS hp, mem_univ p⟩) hinj hQ hKQ
-  obtain ⟨P, hPs, -, hPf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨P, hPs, -, hPf⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (isLocalDiffeomorph_torusCover.isLocalDiffeomorphOn Q) hQ (hKne.mono hKQ) hQinj
   have hPapp (p : ℝ × ℝ) : P.symm.symm p = torusCover p := congrFun hPf p
   have hDm : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ × ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞
@@ -127,7 +126,7 @@ theorem exists_isotopic_chart_correction (φ : TDiff) {Φ : ℝ × ℝ → ℝ �
     conv_lhs => rw [← hΘz]
     exact Diffeomorph.symm_apply_apply _ _
 
-theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (hfix : ∀ z, φ (alphaCircle z) = alphaCircle z) :
     ∃ Φ : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ),
       (∀ p, φ (torusCover p) = torusCover (Φ p)) ∧
@@ -244,7 +243,7 @@ theorem torusCover_fract (x y : ℝ) : torusCover (Int.fract x, y) = torusCover 
   rw [← torusCover_add_int (Int.fract x, y) ⌊x⌋ 0]
   simp [Int.fract_add_floor]
 
-theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (hfix : ∀ z, φ (alphaCircle z) = alphaCircle z) {δ : ℝ}
     (hband : ∀ p : ℝ × ℝ, |p.1| < δ → φ (torusCover p) = torusCover p) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧
@@ -307,7 +306,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
       linarith [hp.1.1, hp.1.2, hp.2.1, hp.2.2, min_le_left ε (1 / 4)]
   have hB₁0 : ((0 : ℝ), (0 : ℝ)) ∈ B₁ :=
     ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
-  have h₁ : torusMatrix ψ₁ = 1 := (torusMatrix_eq_of_isotopic hψ₁).symm.trans h
+  have h₁ : DehnFilling.torusMatrix ψ₁ = 1 := (torusMatrix_eq_of_isotopic hψ₁).symm.trans h
   obtain ⟨Φ₁, hlift₁, hdeck₁, hzero₁, hinj₁'⟩ := exists_lift_of_fixed_alpha ψ₁ h₁ hψ₁α
   have hΦ₁c : ContDiff ℝ ∞ Φ₁ := contMDiff_iff_contDiff.mp Φ₁.contMDiff
   have hΦ₁B : ∀ p ∈ B₁, Φ₁ p = p :=
@@ -379,17 +378,17 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
 theorem linearTorusDiffeomorph_one : linearTorusDiffeomorph 1 = torusRefl :=
   Diffeomorph.ext fun x => linearTorusMap_one x
 
-theorem isotopicDiffeomorph_refl_of_fst_eq (θ : TDiff) (h : torusMatrix θ = 1)
+theorem isotopicDiffeomorph_refl_of_fst_eq (θ : TDiff) (h : DehnFilling.torusMatrix θ = 1)
     (hθ : ∀ u v v' : Circle, (θ (u, v)).1 = (θ (u, v')).1) :
     IsotopicDiffeomorph θ torusRefl := by
   have hu : torusUnit θ = 1 := Units.ext h
   have h' := isotopicDiffeomorph_linear_of_fst_eq θ hθ
   rwa [hu, linearTorusDiffeomorph_one] at h'
 
-theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (hα : ∀ z, heightOnCircle φ z = 1) {δ : ℝ}
     (hband : ∀ p : ℝ × ℝ, |p.1| < δ → φ (torusCover p) = torusCover p) :
-    ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ torusMatrix ψ = 1 ∧
+    ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ DehnFilling.torusMatrix ψ = 1 ∧
       (∀ z, ψ (alphaCircle z) = alphaCircle z) ∧
       ∀ p : ℝ × ℝ, |p.1| < δ → ψ (torusCover p) = torusCover p := by
   have hφα (z : Circle) : φ (z, 1) = ((φ (z, 1)).1, 1) := Prod.ext rfl (hα z)
@@ -429,7 +428,7 @@ theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
       contMDiff_invFun :=
         (contMDiff_fst.comp (φ.contMDiff.comp (contMDiff_fst.prodMk contMDiff_const))).prodMk
           contMDiff_snd }
-  have hΘs : torusMatrix Θ.symm = 1 := by
+  have hΘs : DehnFilling.torusMatrix Θ.symm = 1 := by
     refine torusMatrix_eq_of_torusLift (Φ := fun p => ((Φ (p.1, 0)).1, p.2))
       ((hΦ.continuous.fst.comp (continuous_fst.prodMk continuous_const)).prodMk continuous_snd)
       (fun p => ?_) 1 (fun p m n => ?_)
@@ -438,7 +437,7 @@ theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
       exact Prod.ext (hã p.1).symm rfl
     · simp only [hper]
       simp
-  have hΘ : torusMatrix Θ = 1 := by
+  have hΘ : DehnFilling.torusMatrix Θ = 1 := by
     have h1 := torusMatrix_trans Θ Θ.symm
     rw [Diffeomorph.self_trans_symm, torusMatrix_refl, hΘs, one_mul] at h1
     exact h1.symm
@@ -461,7 +460,7 @@ theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
     rw [hband p hp, h0, h1]
     rw [torusCover_eq, torusCover_eq]
 
-theorem exists_isotopic_eqOn_nhds_alpha (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_eqOn_nhds_alpha (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (hα : ∀ z, heightOnCircle φ z = 1) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧
       ∃ U : Set Torus, IsOpen U ∧ range alphaCircle ⊆ U ∧ ∀ p ∈ U, ψ p = p := by
@@ -485,12 +484,12 @@ theorem swapTDiff_torusCover (p : ℝ × ℝ) : swapTDiff (torusCover p) = torus
 theorem swapTDiff_trans_self : swapTDiff.trans swapTDiff = torusRefl :=
   Diffeomorph.ext fun _ => rfl
 
-theorem torusMatrix_swapTDiff_conj {φ : TDiff} (h : torusMatrix φ = 1) :
-    torusMatrix (swapTDiff.trans (φ.trans swapTDiff)) = 1 := by
+theorem torusMatrix_swapTDiff_conj {φ : TDiff} (h : DehnFilling.torusMatrix φ = 1) :
+    DehnFilling.torusMatrix (swapTDiff.trans (φ.trans swapTDiff)) = 1 := by
   rw [torusMatrix_trans, torusMatrix_trans, h, mul_one, ← torusMatrix_trans,
     swapTDiff_trans_self, torusMatrix_refl]
 
-theorem exists_isotopic_eqOn_nhds_axes_of_beta (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_eqOn_nhds_axes_of_beta (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     {U : Set Torus} (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p)
     (hβ : ∀ w, (φ (betaCircle w)).1 = 1) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∃ V : Set Torus, IsOpen V ∧
@@ -541,4 +540,4 @@ theorem exists_isotopic_eqOn_nhds_axes_of_beta (φ : TDiff) (h : torusMatrix φ 
       rw [swapTDiff_torusCover, hband₂ (p.2, p.1) (by rw [abs_lt]; exact hp.2)]
       rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

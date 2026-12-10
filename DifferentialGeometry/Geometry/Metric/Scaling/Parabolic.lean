@@ -12,13 +12,13 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.Defs
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem lVelocity_comp_affine_time
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
@@ -39,7 +39,7 @@ private theorem lVelocity_comp_affine_time
     modelLinearMapToTangent (x := u) (y := r u)
       (A := ContinuousLinearMap.toSpanSingleton ℝ q)
   have hrM : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) r u A :=
-    HasFDerivAt.hasMFDerivAt_model hshift.hasFDerivAt
+    DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model hshift.hasFDerivAt
   have hgamma' : MDifferentiableAt 𝓘(ℝ, ℝ) J gamma (r u) := by
     rw [hr]
     exact hgamma
@@ -72,8 +72,8 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem scalar_add_speedSq_eq_of_parabolic_localPullMetric
     {gM : SmoothRiemannianMetric I M} {gN : SmoothRiemannianMetric J N}
     (Phi : M → N) (hPhi : IsLocalDiffeomorph I J ∞ Phi)

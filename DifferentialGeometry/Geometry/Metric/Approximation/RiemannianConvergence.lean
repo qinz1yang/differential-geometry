@@ -8,16 +8,16 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConverge
 public section
 
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric
 
 set_option autoImplicit false
 
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u uE uH
 
@@ -33,7 +33,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem MetricConvergenceData.eventually_pointedBallApprox
+theorem eventually_pointedBallApprox
     (C : MetricConvergenceData Phi)
     (href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (P : ProperMetricOn L)
@@ -118,7 +118,7 @@ theorem MetricConvergenceData.eventually_pointedBallApprox
       exact hε }
   exact ⟨f, fun _ => rfl⟩
 
-theorem MetricConvergenceData.pointedGHConverges
+theorem pointedGHConverges
     (C : MetricConvergenceData Phi)
     (href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (P : ProperMetricOn L)
@@ -144,7 +144,7 @@ theorem MetricConvergenceData.pointedGHConverges
   filter_upwards [C.eventually_pointedBallApprox href P Q hε hεR] with k hk
   exact ⟨hk.choose⟩
 
-theorem MetricConvergenceData.pointedGHConverges_of_complete_connected
+theorem pointedGHConverges_of_complete_connected
     (C : MetricConvergenceData Phi)
     (href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (hcomplete : MetricComplete L) (hconn : ConnectedSpace L.M)
@@ -158,4 +158,4 @@ theorem MetricConvergenceData.pointedGHConverges_of_complete_connected
   C.pointedGHConverges href (properMetricOn L hcomplete hconn)
     (fun k => properMetricOn (X.obj (subseq k)) (hsource k) (hsourceConn k))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData

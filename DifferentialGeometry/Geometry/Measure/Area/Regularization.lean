@@ -139,7 +139,6 @@ section
 
 noncomputable section
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry

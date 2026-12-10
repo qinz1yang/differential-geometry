@@ -17,7 +17,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
@@ -26,9 +26,9 @@ universe u
 
 theorem exists_chartedSpace_isManifold_of_sphericalFrontier
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [T2Space M]
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
     {ι : Type u} [Finite ι] (e : ι → C(Sphere 2, M))
-    (he : ∀ i, IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (e i))
+    (he : ∀ i, IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (e i))
     (hdisj : Pairwise fun i j => Disjoint (Set.range (e i)) (Set.range (e j)))
     {V : Set M} (hVc : IsCompact V)
     (hVreg : closure (interior V) = V)
@@ -36,15 +36,15 @@ theorem exists_chartedSpace_isManifold_of_sphericalFrontier
     ∃ c : ChartedSpace (EuclideanHalfSpace 3) V,
       letI := c
       IsManifold (𝓡∂ 3) ∞ V ∧
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : V → M) ∧
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Subtype.val : V → M) ∧
       Subtype.val '' (𝓡∂ 3).boundary V = ⋃ i, Set.range (e i) := by
   let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
       (Module.one_lt_rank_of_one_lt_finrank (by simp)) (0 : EuclideanSpace ℝ (Fin 3))
       zero_le_one)
-  let d (i : ι) : SmoothTwoSidedCollar (𝓡 2) ThreeModel (e i) :=
+  let d (i : ι) : SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (e i) :=
     Classical.choice (exists_smoothTwoSidedCollar_of_smoothSphereEmbedding (e i) (he i))
-  let e' : ι → PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel (Sphere 2 × ℝ) M ∞ :=
+  let e' : ι → PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Sphere 2 × ℝ) M ∞ :=
     fun i => (d i).toPartialDiffeomorph
   have hzero : ∀ i q, (q, (0 : ℝ)) ∈ (e' i).source := by
     intro i q

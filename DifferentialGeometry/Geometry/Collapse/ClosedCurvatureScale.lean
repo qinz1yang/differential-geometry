@@ -43,6 +43,8 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+
 public section
 
 set_option autoImplicit false
@@ -56,49 +58,49 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 universe u
 
 theorem closedManifold_curvatureScale_ballVolume_bounds
     (N : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N.Carrier)
-    (hneg : ¬ SectionalBoundedBelow g 0) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
+    (hneg : ¬ Comparison.SectionalBoundedBelow g 0) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
     (p : N.Carrier) :
-    curvatureRadius g p ≠ ⊤ ∧ 0 < (curvatureRadius g p).toReal ∧ 0 < firstVolumeScale g p w ∧
-      (ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
+    curvatureRadius g p ≠ ⊤ ∧ 0 < (curvatureRadius g p).toReal ∧ 0 < Comparison.Volume.firstVolumeScale g p w ∧
+      (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
         4 * Real.pi * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 ∧
-      ((curvatureRadius g p).toReal < firstVolumeScale g p w →
-        w < (ballVolume g p (curvatureRadius g p).toReal).toReal /
+      ((curvatureRadius g p).toReal < Comparison.Volume.firstVolumeScale g p w →
+        w < (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal /
           (curvatureRadius g p).toReal ^ 3) ∧
-      (firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
-        (ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
+      (Comparison.Volume.firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
+        (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
           (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w) ∧
-      (firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
-        (curvatureRadius g p).toReal ≤ 2 * firstVolumeScale g p w →
+      (Comparison.Volume.firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
+        (curvatureRadius g p).toReal ≤ 2 * Comparison.Volume.firstVolumeScale g p w →
         w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-          (ballVolume g p (curvatureRadius g p).toReal).toReal /
+          (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal /
             (curvatureRadius g p).toReal ^ 3) :=
   curvatureScale_ballVolume_bounds g (by simp) hneg hw hwc p
 
 theorem compactCarrier_curvatureScale_ballVolume_bounds (W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u})
     [W.model.Boundaryless] [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
-    (hneg : ¬ SectionalBoundedBelow g 0) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
+    (hneg : ¬ Comparison.SectionalBoundedBelow g 0) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
     (p : W.Carrier) :
-    curvatureRadius g p ≠ ⊤ ∧ 0 < (curvatureRadius g p).toReal ∧ 0 < firstVolumeScale g p w ∧
-      (ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
+    curvatureRadius g p ≠ ⊤ ∧ 0 < (curvatureRadius g p).toReal ∧ 0 < Comparison.Volume.firstVolumeScale g p w ∧
+      (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
         4 * Real.pi * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 ∧
-      ((curvatureRadius g p).toReal < firstVolumeScale g p w →
-        w < (ballVolume g p (curvatureRadius g p).toReal).toReal /
+      ((curvatureRadius g p).toReal < Comparison.Volume.firstVolumeScale g p w →
+        w < (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal /
           (curvatureRadius g p).toReal ^ 3) ∧
-      (firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
-        (ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
+      (Comparison.Volume.firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
+        (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal / (curvatureRadius g p).toReal ^ 3 ≤
           (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w) ∧
-      (firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
-        (curvatureRadius g p).toReal ≤ 2 * firstVolumeScale g p w →
+      (Comparison.Volume.firstVolumeScale g p w ≤ (curvatureRadius g p).toReal →
+        (curvatureRadius g p).toReal ≤ 2 * Comparison.Volume.firstVolumeScale g p w →
         w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-          (ballVolume g p (curvatureRadius g p).toReal).toReal /
+          (DifferentialGeometry.Geometry.Measure.ballVolume g p (curvatureRadius g p).toReal).toReal /
             (curvatureRadius g p).toReal ^ 3) :=
   curvatureScale_ballVolume_bounds g (by simp) hneg hw hwc p
 
@@ -109,7 +111,7 @@ end
 section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -117,7 +119,7 @@ universe u
 theorem compactCarrier_exists_bound_curvDerivNorm (W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ k : ℕ, k ≤ K → ∀ x : W.Carrier,
-      CheegerGromovCompactness.curvDerivNorm k g x ≤ B := by
+      CurvatureOperator.Derivatives.curvDerivNorm k g x ≤ B := by
   obtain ⟨B, hB, hbound⟩ := exists_bound_curvatureDerivativeNorm_of_compactSpace g K
   exact ⟨B, hB, fun k hk x => curvatureDerivativeNorm_eq_curvDerivNorm g k x ▸ hbound k hk x⟩
 

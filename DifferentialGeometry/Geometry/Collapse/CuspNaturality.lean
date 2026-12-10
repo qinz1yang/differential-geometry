@@ -15,14 +15,13 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Collapse
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Connection DifferentialGeometry.CheegerGromovCompactness
+open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+  DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Convergence
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
@@ -42,7 +41,7 @@ theorem cuspInterior_subset {p : CuspHalfSpace} (hp : p ∈ cuspInterior) :
 
 instance sigmaCompact_cuspInterior : SigmaCompactSpace cuspInterior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen halfCollarModel cuspInterior.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen halfCollarModel cuspInterior.isOpen)
 
 section Interior
 
@@ -163,14 +162,14 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
         (mfderiv halfCollarModel (𝓡 3) D y w)) →
       metricDerivNorm k qe hP hP x = metricDerivNorm k qv hV hV (D x) := by
     intro qe qv hP hV h1 h2
-    have e1 : qe = Diffeomorph.pullbackMetricCross qv D :=
+    have e1 : qe = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross qv D :=
       SmoothRiemannianMetric.ext_inner (fun y v w =>
-        (h1 y v w).trans (Diffeomorph.pullbackMetricCross_inner qv D y v w).symm)
-    have e2 : hP = Diffeomorph.pullbackMetricCross hV D :=
+        (h1 y v w).trans (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner qv D y v w).symm)
+    have e2 : hP = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross hV D :=
       SmoothRiemannianMetric.ext_inner (fun y v w =>
-        (h2 y v w).trans (Diffeomorph.pullbackMetricCross_inner hV D y v w).symm)
+        (h2 y v w).trans (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner hV D y v w).symm)
     rw [e1, e2]
-    exact metricDerivNorm_pullbackCross qv hV hV D k x
+    exact Naturality.metricDerivNorm_pullbackCross qv hV hV D k x
   refine main _ _ _ _ ?_ ?_
   · intro y v w
     have hF2 : ContMDiff (𝓡 3) W.model ∞ (fun z : V => f z) := Metric.Pullback.contMDiff_restrict f V hfV

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLapla
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -12,14 +11,11 @@ open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open MeasureTheory
 open scoped Manifold Topology Bundle ContDiff BigOperators ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Connection.Laplacian
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 section NormedSpaceModel
 
@@ -99,8 +95,8 @@ lemma rawTensorConnLapIter_one
 
 end NormedSpaceModelLemmas
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Connection.Laplacian
 
 end

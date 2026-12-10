@@ -15,23 +15,25 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem j16_slice_of_traced (H : ObservedHistory.{u})
     (Tn aSeed σ : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ)
     (pT : (H.stageAt Tn).Carrier)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) (Rn Ln : ℝ) (hR : 0 < Rn)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, 1 ≤ a → ∀ R ν : ℝ, (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
     (aP : ℝ) (haP : 0 ≤ aP)
     (hpin : ∀ (s : Icc (0 : ℝ) H.horizon) (x : (H.stageAt s).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage s) s) (aP + s) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage s) s) (aP + s) x)
     (Rad B σ₁ σ₂ : ℝ) (hσ₂ : σ₂ < 0) (Dw Dd : ℝ) (hDd : 0 < Dd)
     (K : ℝ) (hK : 0 ≤ K)
     (htr : H.isTracedRegion σ y ((Dw + 2 * (Dd + max Rad 0) + 2 * 1) / Real.sqrt Rn)
@@ -43,7 +45,7 @@ theorem j16_slice_of_traced (H : ObservedHistory.{u})
       v < H.time j'.succ → (σ : ℝ) + σ₁ / Rn ≤ v → v ≤ σ + σ₂ / Rn →
     ∀ x₁ ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y (Dw / Real.sqrt Rn),
     ∀ (hjσ : j'.castSucc ≤ H.activeStage σ)
-      (tr : BackwardPointTrace H j'.castSucc (H.activeStage σ) hjσ x₁),
+      (tr : Surgery.Topology.BackwardPointTrace H j'.castSucc (H.activeStage σ) hjσ x₁),
     ∀ (h1 : H.activeStage aSeed ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ H.activeStage Tn) (w : (H.stage j'.castSucc).Carrier),
       riemannianEDistOf ((H.event j').incoming.flow.metric v)
@@ -116,7 +118,7 @@ theorem j16_slice_of_traced (H : ObservedHistory.{u})
     linarith
   have hpinJ : ∀ (k : Fin (H.eventCount + 1)) (τ : ℝ), τ ∈ H.stageDomain k →
       (σ : ℝ) - θb / Rn ≤ τ → τ ≤ σ → ∀ q : (H.stage k).Carrier,
-        InFixedHamiltonIveyRegion (H.stageMetric k τ) (aP + τ) q := by
+        Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric k τ) (aP + τ) q := by
     intro k τ hdom hτθ hτσ q
     let τI : Icc (0 : ℝ) H.horizon := ⟨τ, by linarith, hτσ.trans σ.2.2⟩
     have hk : H.activeStage τI = k := (H.mem_stageDomain_iff τI k).mp hdom
@@ -141,20 +143,20 @@ theorem j16_slice_of_traced (H : ObservedHistory.{u})
     _ ≤ C * Rn := mul_le_mul_of_nonneg_right hC9 hR.le
     _ ≤ C * Rw := mul_le_mul_of_nonneg_left hRw (by linarith)
 
-end ObservedHistory
 
-theorem ObservedHistory.j16_of_depthExt (Kh : ℕ → ObservedHistory.{u})
+
+theorem j16_of_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (ha1 : ∀ n, 1 ≤ (aSeed n : ℝ))
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (aP n + s) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (aP n + s) x)
     (hDext : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
@@ -164,7 +166,7 @@ theorem ObservedHistory.j16_of_depthExt (Kh : ℕ → ObservedHistory.{u})
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -215,9 +217,9 @@ theorem ObservedHistory.j16_of_depthExt (Kh : ℕ → ObservedHistory.{u})
   filter_upwards [htr, hE, hW] with i htri hEi hWi
   intro C hC
   simp only [Function.comp_apply] at htri hEi hWi
-  exact Topology.ObservedHistory.j16_slice_of_traced (Kh (φ (ψ i))) (Tn (φ (ψ i)))
+  exact EventData.ObservedHistory.j16_slice_of_traced (Kh (φ (ψ i))) (Tn (φ (ψ i)))
     (aSeed (φ (ψ i))) (σ (φ (ψ i))) (haT _) (hsT _) (has _) (pT _) (seedTrace _) (y _)
     (R (φ (ψ i))) (L (φ (ψ i))) (hR _) hPhi hbound (aP _) (haP _) (hpin _) Rad B σ₁ σ₂ hσ₂
     Dw Dd hDd K hK htri hEi (ha1 _) hWi C hC
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

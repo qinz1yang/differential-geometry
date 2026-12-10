@@ -20,10 +20,10 @@ universe u uE uH
 open Bundle Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall
+
+
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -66,7 +66,7 @@ noncomputable def ballDiffeo {p : M}
     change c.restrictBall '' c.restrictBall.source = c.restrictBall.target
     exact c.restrictBall.toPartialEquiv.image_source_eq_target
   rw [← hV]
-  exact PartialDiffeomorph.toOpensDiffeo c.restrictBall hsub
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo c.restrictBall hsub
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in
@@ -151,7 +151,7 @@ noncomputable def localMetric (g : SmoothRiemannianMetric I M) {p : M}
   letI : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
   letI : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   letI : SigmaCompactSpace c.image := c.imageSigma
-  exact Diffeomorph.pullbackMetricCross
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (g.restrictOpen (I := I) c.image) c.ballDiffeo
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
@@ -166,7 +166,7 @@ theorem localMetric_inner (g : SmoothRiemannianMetric I M) {p : M}
   let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
   let : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   let : SigmaCompactSpace c.image := c.imageSigma
-  rw [localMetric, Diffeomorph.pullbackMetricCross_inner,
+  rw [localMetric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     SmoothRiemannianMetric.restrictOpen_inner]
   rw [ballDiffeo_apply]
   rw [show mfderiv (modelWithCornersSelf Real E) I
@@ -299,7 +299,7 @@ theorem total_cov_const (g : SmoothRiemannianMetric I M) {p : M}
           (c.totalMetric g) (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) z).symm v)) =
-      MetricKoszul.koszulVec (E := E) hco
+      Geodesic.Equation.koszulVec (E := E) hco
         (fderiv Real (c.metric g) z) v w := by
   have hsub := c.inner_subset
   have hEq :
@@ -334,7 +334,7 @@ theorem total_cov_fderiv (g : SmoothRiemannianMetric I M) {p : M}
           ((tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) z).symm v)) =
       fderiv Real V z v +
-        MetricKoszul.koszulVec (E := E) hco
+        Geodesic.Equation.koszulVec (E := E) hco
           (fderiv Real (c.metric g) z) v (V z) := by
   have hsub := c.inner_subset
   have hEq :
@@ -386,13 +386,13 @@ theorem accel_eq (g : SmoothRiemannianMetric I M) {p : M}
     (hz : z.1 ∈ Metric.ball (0 : E) (c.radius / 4))
     (hco : IsCoercive (c.metric g z.1)) :
     c.accel g z =
-      -MetricKoszul.koszulVec (E := E) hco
+      -Geodesic.Equation.koszulVec (E := E) hco
         (fderiv Real (c.metric g) z.1) z.2 z.2 := by
   unfold accel
   rw [c.total_cov_const g z.1 hz hco z.2 z.2]
 
 end NormalBallChart
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalBall

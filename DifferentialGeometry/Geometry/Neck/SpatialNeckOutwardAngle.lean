@@ -7,23 +7,22 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeckSideData
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -31,10 +30,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-  {p : N} {epsilon : ℝ} {W : SpatialNeckWitness h yStar p epsilon}
+
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+  {p : N} {epsilon : ℝ} {W : SpatialNeck.SpatialNeckWitness h yStar p epsilon}
   (D : SpatialNeckSideData W)
 
 private theorem marked_ne_outward (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -69,8 +68,8 @@ theorem outward_comparisonAngle_le (hEnorm : IsMetricNorm (I := I) h)
     rw [abs_of_pos (by positivity : 0 < 5 * Real.pi)]
     linarith [Real.pi_pos]
   have hp := D.marked_mem_lower (5 * Real.pi) hs (by positivity)
-  have hpavoid : p ∉ W.embedding '' {z : spatialNeckBuffer epsilon | z.val.2 = 5 * Real.pi} := by
-    change p ∈ (W.embedding '' {z : spatialNeckBuffer epsilon | z.val.2 = 5 * Real.pi})ᶜ
+  have hpavoid : p ∉ W.embedding '' {z : SpatialNeck.spatialNeckBuffer epsilon | z.val.2 = 5 * Real.pi} := by
+    change p ∈ (W.embedding '' {z : SpatialNeck.spatialNeckBuffer epsilon | z.val.2 = 5 * Real.pi})ᶜ
     rw [← (D.slice_spec (5 * Real.pi) hs).2.2.2.2.2.1]
     exact Or.inl hp
   obtain ⟨u, hu, huend, hurad⟩ := completeMetric_exists_unit_arm h hEnorm p x
@@ -132,6 +131,6 @@ theorem outward_distance_loss (hEnorm : IsMetricNorm (I := I) h)
 
 end CompatibleMetric
 
-end SpatialNeckSideData
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeckSideData

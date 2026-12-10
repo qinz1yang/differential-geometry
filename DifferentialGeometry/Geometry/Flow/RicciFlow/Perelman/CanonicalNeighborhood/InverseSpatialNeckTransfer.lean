@@ -13,12 +13,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -26,12 +25,12 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {subseq : ℕ → ℕ}
-  {Phi : PointedRiemannianConvergenceMaps X L subseq}
+variable {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {subseq : ℕ → ℕ}
+  {Phi : Convergence.PointedRiemannianConvergenceMaps X L subseq}
 
 theorem eventually_spatialNeck_inverse_transport_on_compact
-    (C : MetricConvergenceData Phi)
+    (C : Convergence.MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (K : Set L.M) (hK : IsCompact K)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) :
@@ -60,14 +59,14 @@ theorem eventually_spatialNeck_inverse_transport_on_compact
     (Geometry.Neck.neckSourceTolerance_pos ha).le le_rfl le_rfl hbase houter htarget
 
 private theorem spatialNeck_cast_map
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x y : M} (h : x = y)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x y : M} (h : x = y)
     (nk : Geometry.Neck.SpatialNeck g eps x) : (h ▸ nk : Geometry.Neck.SpatialNeck g eps y).map = nk.map := by
   cases h
   rfl
 
 theorem eventually_spatialNeck_inverse_transport_of_window_subset_ball
-    (C : MetricConvergenceData Phi)
+    (C : Convergence.MetricConvergenceData Phi)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n)
     {alpha r R factor : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hr : 0 ≤ r) (hfactor : 1 < factor) (hbuffer : factor * r < R)
@@ -85,7 +84,7 @@ theorem eventually_spatialNeck_inverse_transport_of_window_subset_ball
   have hopen : IsOpen (riemannianBallOf L.metric L.basepoint R) :=
     isOpen_lt (by
       unfold riemannianEDistOf
-      exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
+      exact Comparison.Distance.continuous_riemannianEDist _ _) continuous_const
   have hAK : A ⊆ interior K := by
     have hsubset : riemannianBallOf L.metric L.basepoint R ⊆ K :=
       fun y hy => (show riemannianEDistOf L.metric L.basepoint y < ENNReal.ofReal R from hy).le
@@ -94,11 +93,11 @@ theorem eventually_spatialNeck_inverse_transport_of_window_subset_ball
     apply hinterior
     exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
       ((mul_nonneg (zero_lt_one.trans hfactor).le hr).trans_lt hbuffer)).mpr hbuffer)
-  have hconv : metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi) K 0 := by
+  have hconv : Convergence.metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi) K 0 := by
     have heq : C.domain = CanonicalMetricCompactness.canonicalSourceData Phi := funext hcanonical
     rw [← heq]
     exact C.converges K hcompact 0
-  filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hr hfactor hbuffer hcompact hconv,
+  filter_upwards [Convergence.pointed_metric_eventually_inverse_ball_capture L.basepoint hr hfactor hbuffer hcompact hconv,
     eventually_spatialNeck_inverse_transport_on_compact C hcanonical K hcompact ha hsmall] with n hcapture htransport
   intro x hscalar nk hwindow
   have hx : x ∈ riemannianClosedBallOf (X.obj (subseq n)).metric (X.obj (subseq n)).basepoint r := by
@@ -130,7 +129,7 @@ theorem eventually_spatialNeck_inverse_transport_of_window_subset_ball
   have hnk : nk'.map = nk.map := spatialNeck_cast_map hright.symm nk
   exact ⟨hxcap.1, out, by simpa only [hnk] using hout⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -139,12 +138,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -152,12 +150,12 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {subseq : ℕ → ℕ}
-  {Phi : PointedRiemannianConvergenceMaps X L subseq}
+variable {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {subseq : ℕ → ℕ}
+  {Phi : Convergence.PointedRiemannianConvergenceMaps X L subseq}
 
 theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
-    (C : MetricConvergenceData Phi)
+    (C : Convergence.MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete L)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32)
@@ -187,7 +185,7 @@ theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
   let A := riemannianClosedBallOf L.metric L.basepoint ((1 + 1) * (rho + R))
   obtain ⟨K, hK, hAK⟩ := exists_compact_superset hAcompact
   have hAK' : A ⊆ interior K := hAK
-  obtain ⟨k1, hk1⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨k1, hk1⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains
     C hcanonical K hK 1 zero_lt_one
   filter_upwards [eventually_spatialNeck_inverse_transport_on_compact C hcanonical K hK
     ha (by linarith), eventually_ge_atTop k0, eventually_ge_atTop k1]
@@ -232,4 +230,4 @@ theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
   exact ⟨(Phi.partialDiffeomorph k).symm (nk.map y), hinverse,
     (Phi.partialDiffeomorph k).right_inv htarget⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

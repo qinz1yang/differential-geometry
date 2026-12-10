@@ -168,30 +168,30 @@ theorem confinedTubePiercingConditions_of_single_trace_motions
     exact ⟨fun h => hde (edge_eq_of_ends_eq hends' h hd.symm).symm,
       fun h => hne e (h.trans hd)⟩
   have hΨid : ∀ w y, (∀ d, (ends d).2 = w → y ∉ K d) → Ψ w y = y :=
-    fun w y hy => SupportedHomeomorphFamily.apply_of_forall_notMem
+    fun w y hy => PiecewiseLinear.apply_of_forall_notMem
       (tgt := fun e => (ends e).2) hΨfix hy
   have hΨK : ∀ w d y, (ends d).2 = w → y ∈ K d → Ψ w y = ψ d y :=
-    fun w d y hd hy => SupportedHomeomorphFamily.apply_of_mem_support
+    fun w d y hd hy => PiecewiseLinear.apply_of_mem_support
       (tgt := fun e => (ends e).2) hΨeq hd hy
   have hΨψ : ∀ e y, (∀ d, (ends d).2 = (ends e).2 → d ≠ e → y ∉ K d) →
       Ψ (ends e).2 y = ψ e y :=
-    fun e y hy => SupportedHomeomorphFamily.apply_of_forall_notMem_other
+    fun e y hy => PiecewiseLinear.apply_of_forall_notMem_other
       (tgt := fun e => (ends e).2) hfix hΨeq hΨfix hy
   have hΨmem : ∀ w (T : Set M₂), (∀ d, (ends d).2 = w → K d ⊆ T ∨ Disjoint (K d) T) →
       ∀ y, Ψ w y ∈ T ↔ y ∈ T :=
-    fun w T hT y => SupportedHomeomorphFamily.apply_mem_iff (tgt := fun e => (ends e).2) hfix
+    fun w T hT y => PiecewiseLinear.apply_mem_iff (tgt := fun e => (ends e).2) hfix
       hΨeq hΨfix hT y
   have hΨinter₁ : ∀ w (T A : Set M₂), (∀ d, (ends d).2 = w → Disjoint (K d) T) →
       Ψ w '' A ∩ T = A ∩ T :=
-    fun w T A hT => SupportedHomeomorphFamily.image_inter_eq (tgt := fun e => (ends e).2) hfix
+    fun w T A hT => PiecewiseLinear.image_inter_eq (tgt := fun e => (ends e).2) hfix
       hΨeq hΨfix hT A
   have hΨinter₂ : ∀ e (T A : Set M₂),
       (∀ d, (ends d).2 = (ends e).2 → d ≠ e → Disjoint (K d) T) →
       Ψ (ends e).2 '' A ∩ T = ψ e '' A ∩ T :=
-    fun e T A hT => SupportedHomeomorphFamily.image_inter_eq_image_inter
+    fun e T A hT => PiecewiseLinear.image_inter_eq_image_inter
       (tgt := fun e => (ends e).2) hfix hKK hΨeq hΨfix hT A
   have hΨsub : ∀ w (A : Set M₂), Ψ w '' A ⊆ A ∪ ⋃ d, ⋃ (_ : (ends d).2 = w), K d :=
-    fun w A => SupportedHomeomorphFamily.image_subset_union (tgt := fun e => (ends e).2) hfix
+    fun w A => PiecewiseLinear.image_subset_union (tgt := fun e => (ends e).2) hfix
       hΨeq hΨfix w A
   have hfixSp : ∀ e w, w ≠ (ends e).2 → ∀ y ∈ Sp e, Ψ w y = y :=
     fun e w hw y hy => hΨid w y fun d hd hyd =>

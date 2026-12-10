@@ -9,7 +9,7 @@ public section
 open Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E F S : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -47,7 +47,7 @@ theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_extChartAt_of_leftInv
     change r (f (G q.1 q.2)) ∈ (extChartAt I p).source
     rw [hleft]
     exact hchart hq
-  have hcomp := contDiffOn_and_continuousOn_spatial_iteratedFDeriv_comp
+  have hcomp := Analysis.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_comp
     (G := fun t x => f (G t x)) (R := fun y => extChartAt I p (r y))
     hV hΩ hmap hR hGs hjets
   refine ⟨?_, ?_⟩
@@ -68,4 +68,4 @@ theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_extChartAt_of_leftInv
       rw [hleft (G q.1 x)]
     exact congrArg (fun u : S → E => iteratedFDeriv ℝ k u q.2) hfun.symm
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Manifold

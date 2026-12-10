@@ -49,7 +49,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source
 
 
 universe u uE uH
@@ -58,13 +58,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.sigmaCompact PointedFlowData.t2
+attribute [local instance] Foundations.PointedFlowData.topology Foundations.PointedFlowData.charted
+  Foundations.PointedFlowData.smooth Foundations.PointedFlowData.sigmaCompact Foundations.PointedFlowData.t2
 
 theorem eventually_scalar_le_on_backward_interval_of_tendstoUniformlyOn
     {ι X : Type*} {l : Filter ι} {K : Set X}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (F : ι → PointedFlowData.{u, uE, uH} (I := I) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (F : ι → Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
     (f : ∀ i, X → (F i).M) {q : ι → ℝ} {σ b : ℝ} {C : ℝ≥0}
     (hC : 0 < C)
     (hslab : Icc (b - (6 * C * max σ 1)⁻¹) b ⊆ D.carrier)
@@ -90,4 +90,4 @@ theorem eventually_scalar_le_on_backward_interval_of_tendstoUniformlyOn
     rw [hwithin.derivWithin (uniqueDiffWithinAt_Iic t)]
     exact hderiv.hasDerivAt
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source

@@ -16,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 local instance radialStageRowsCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
@@ -25,7 +25,7 @@ local instance radialStageRowsCarrierChartedSpace :
 local instance radialStageRows_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier :=
   carrier.smooth
 
-local instance radialSlims_count_subsingleton : Subsingleton (Fin radialSlims.count) :=
+local instance radialSlims_count_subsingleton : Subsingleton (Fin RadialTorusSlimCores.radialSlims.count) :=
   inferInstanceAs (Subsingleton (Fin 1))
 
 theorem radialSlimStage_slabImage_union_facePoints_subset_interior :
@@ -38,8 +38,8 @@ def radialSlimComponent : Component radialCut.D₃ :=
     (radialSlimInterval_preconnected.connectedComponentIn ⟨-(1 / 2 : ℝ), ⟨le_refl _, by norm_num⟩,
       rfl⟩).symm⟩
 
-theorem radialSlim_piece_range (j : Fin radialSlims.count) :
-    range (radialSlims.piece j).map = radialSlims.union := by
+theorem radialSlim_piece_range (j : Fin RadialTorusSlimCores.radialSlims.count) :
+    range (RadialTorusSlimCores.radialSlims.piece j).map = RadialTorusSlimCores.radialSlims.union := by
   have hj : j = ⟨0, by decide⟩ := Subsingleton.elim _ _
   subst hj
   ext x
@@ -53,7 +53,7 @@ theorem radialSlim_piece_range (j : Fin radialSlims.count) :
     exact hk
 
 def radialSlimCut : SlimCutPieces radialStage radialCut where
-  pieces := radialSlims
+  pieces := RadialTorusSlimCores.radialSlims
   componentEquiv :=
     { toFun := fun _ => radialSlimComponent
       invFun := fun _ => ⟨0, by decide⟩
@@ -69,19 +69,19 @@ def radialSlimCut : SlimCutPieces radialStage radialCut where
     exact radialCut_slimSet.symm
   shared_eq e F he := radial_shared_eq e F he
 
-theorem radialCut_edgeSet : radialCut.edgeSet = radialEdgeBundle.edgePiece :=
-  edgeSet_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+theorem radialCut_edgeSet : radialCut.edgeSet = RadialEdgeBundle.radialEdgeBundle.edgePiece :=
+  edgeSet_ofBundles RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores radialSlimStage RadialEdgeBundle.radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
 
 theorem radialCut_circleRegion : radialCut.circleRegion = radialCircleBundle.region :=
-  circleRegion_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+  circleRegion_ofBundles RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores radialSlimStage RadialEdgeBundle.radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
 
-theorem radialCut_slimRegion_eq : radialCut.M₂ = slimExcisedRegion radialSlims := by
-  change zeroCuspComplement radialZeros radialCuspCores \
-      Topology.relInterior (zeroCuspComplement radialZeros radialCuspCores) radialCut.slimSet = _
+theorem radialCut_slimRegion_eq : radialCut.M₂ = slimExcisedRegion RadialTorusSlimCores.radialSlims := by
+  change zeroCuspComplement RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores \
+      Topology.relInterior (zeroCuspComplement RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores) radialCut.slimSet = _
   rw [radialCut_slimSet]
   rfl
 
@@ -91,19 +91,19 @@ theorem radialCut_thirdRegion_eq_circleRegion : radialCut.M₃ = radialCircleBun
   exact radialThirdRegion_eq_circleRegion
 
 theorem radialEdge_cutFacts : EdgeCutFacts radialStage radialCut :=
-  edgeCutFacts_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+  edgeCutFacts_ofBundles RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores radialSlimStage RadialEdgeBundle.radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
 
 def radialCircleFacts : CircleCutFacts radialStage radialCut :=
-  circleCutFactsOfBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+  circleCutFactsOfBundles RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores radialSlimStage RadialEdgeBundle.radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
     (radialCut_thirdRegion_eq_circleRegion.trans radialCut_circleRegion.symm)
 
 def radialEdgeModels :
     EdgeComponentModels (edgeBundleOfCut radialStage radialCut radialEdge_cutFacts) :=
-  edgeModelsOfBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+  edgeModelsOfBundles RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores radialSlimStage RadialEdgeBundle.radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
     radialEdgeComponentModels
@@ -114,4 +114,4 @@ def radialCutRows : CutRows radialStage radialCut where
   circleFacts := radialCircleFacts
   edgeModels := radialEdgeModels
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

@@ -46,10 +46,10 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -57,15 +57,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem inverseIntrinsicGeodesic_isMIntegralCurveOn
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
     (hmetric : ∀ x ∈ j.source, ∀ v w : TangentSpace I x,
       h.inner x v w =
         g.inner (j x) (mfderiv I I (j : N → M) x v) (mfderiv I I (j : N → M) x w))
@@ -76,7 +76,7 @@ theorem inverseIntrinsicGeodesic_isMIntegralCurveOn
   let gamma := intrinsicGeodesic g hNorm p v
   have hJ : IsOpen (gamma ⁻¹' j.target) :=
     j.open_target.preimage (intrinsicGeodesic_contMDiff g hNorm p v).continuous
-  have hgeo : IsGeodesicOn h (fun s => j.symm (gamma s)) (gamma ⁻¹' j.target) := by
+  have hgeo : Equation.IsGeodesicOn h (fun s => j.symm (gamma s)) (gamma ⁻¹' j.target) := by
     intro t ht
     have hAt := intrinsicGeodesic_inverse_isGeodesicAt h g hNorm j hmetric p v ht
     exact hAt.hasGeodesicEquationAt
@@ -84,11 +84,11 @@ theorem inverseIntrinsicGeodesic_isMIntegralCurveOn
     j.symm.contMDiffOn.continuousOn.comp
       (intrinsicGeodesic_contMDiff g hNorm p v).continuous.continuousOn (fun t ht => ht)
   simpa only [h.geodesicSpray_eq_geodesicVectorField_fun] using
-    isMIntegralCurveOn_velocityLift h hJ hgeo hcont
+    Geodesic.Flow.isMIntegralCurveOn_velocityLift h hJ hgeo hcont
 
 theorem inverseIntrinsicGeodesic_eq_geodesicFlow_on_interval
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
     (hmetric : ∀ x ∈ j.source, ∀ v w : TangentSpace I x,
       h.inner x v w =
         g.inner (j x) (mfderiv I I (j : N → M) x v) (mfderiv I I (j : N → M) x w))
@@ -133,7 +133,7 @@ theorem inverseIntrinsicGeodesic_eq_geodesicFlow_on_interval
 
 theorem bufferedMinimizingLift_eq_geodesicFlow
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam : lam ≤ 1 / 10)
     (hcpt : IsCompact (riemannianClosedBallOf h n 10))
     (hsrc : riemannianClosedBallOf h n 10 ⊆ j.source)
@@ -165,7 +165,7 @@ theorem bufferedMinimizingLift_eq_geodesicFlow
 
 omit [IsManifold I ∞ N] [T3Space N] in
 theorem inverseIntrinsicGeodesic_velocityLift_zero
-    (g : SmoothRiemannianMetric I M) (hNorm : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I M) (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (j : PartialDiffeomorph I I N M ∞) (q : N) (hq : q ∈ j.source)
     (w : TangentSpace I (j q)) :
     let alpha := fun s => j.symm (intrinsicGeodesic g hNorm (j q) w s)
@@ -213,4 +213,4 @@ theorem realInverse_geodesicFlow_on_interval (q : ℝ) (w : TangentSpace 𝓘(�
   · intro t ht
     trivial
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

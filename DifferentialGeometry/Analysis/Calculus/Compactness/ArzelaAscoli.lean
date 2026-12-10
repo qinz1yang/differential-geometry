@@ -158,7 +158,7 @@ theorem arzela_ascoli_subseq_tendsto_of_pointwise_compact
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Analysis.Calculus.Compactness
 
 open Filter Set Topology
 open scoped Topology
@@ -217,7 +217,7 @@ theorem arzelaAscoli_subseq_vec
 
 end VectorTarget
 
-end CheegerGromovCompactness
+end Analysis.Calculus.Compactness
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Analysis
@@ -301,7 +301,7 @@ theorem exists_lipschitz_subseq_limit_of_eventually_lipschitzOn_closedBall
   have hequi : Equicontinuous (fun n => (G n : X → ℝ)) :=
     (LipschitzWith.uniformEquicontinuous _ K hg).equicontinuous
   obtain ⟨sigma, limit, hsigma, hconv⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.arzelaAscoli_subseq_tendstoUniformlyOnCompacts
+    DifferentialGeometry.Analysis.Calculus.Compactness.arzelaAscoli_subseq_tendstoUniformlyOnCompacts
       G hequi hbound
   have hpoint (x : X) : Tendsto (fun n => G (sigma n) x) atTop (𝓝 (limit x)) :=
     (hconv {x} isCompact_singleton).tendsto_at (mem_singleton x)

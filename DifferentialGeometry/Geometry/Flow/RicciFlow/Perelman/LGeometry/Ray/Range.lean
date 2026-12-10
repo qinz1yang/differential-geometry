@@ -11,19 +11,19 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x)
     (g : SmoothRiemannianMetric I M) (B r A Q : ℝ)
     (hB : 0 ≤ B) (hr : 0 < r) (hA : 0 ≤ A)
@@ -48,7 +48,7 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
     let : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
     let : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    exact isOpen_lt (continuous_riemannianEDist g x) continuous_const
+    exact isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g x) continuous_const
   have hOK : O ⊆ K := by
     intro y hy
     exact (show riemannianEDistOf g x y < ENNReal.ofReal r from hy).le
@@ -66,7 +66,7 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
     have hEi := integrableOn_inner_lVelocity_lRegularizedCurve S hS T x Z g
       (fun u hu => lRegularizedDomain_segment S T x Z hsdom hu.1 hu.2)
     have hEint : IntervalIntegrable (fun u =>
-        g.inner (alpha u) (lVelocity (I := I) alpha u) (lVelocity (I := I) alpha u))
+        g.inner (alpha u) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha u) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha u))
         volume 0 s := by
       rw [intervalIntegrable_iff_integrableOn_Icc_of_le hs.1]
       exact hEi
@@ -81,7 +81,7 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
           have hbound := hspeed q hqB hqdom
             (fun u hu => hstay u ⟨hu.1, hu.2.trans hq.2⟩)
           exact (hcompare q hqB (alpha q) (hstay q hq)
-            (lVelocity (I := I) alpha q)).trans
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q)).trans
               (mul_le_mul_of_nonneg_left hbound hA)
         _ = s * (A * Q) := by
           simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul]
@@ -136,10 +136,10 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
- [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+ [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem mem_lRegularizedDomain_and_edist_lt_of_local_gradient_ricci_bounds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     (g : SmoothRiemannianMetric I M) {b r A G K R : ℝ}
     (hb : 0 < b) (hr : 0 < r) (hA : 0 ≤ A) (hG : 0 ≤ G) (hK : 0 ≤ K)
     (hslab : Icc (T - b ^ 2) T ⊆ D.regular)
@@ -203,7 +203,7 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_local_gradient_ricci_bounds
 theorem exists_pos_lRegularizedCurve_mem_ball_of_local_gradient_ricci_bounds
     {B r A G K R : ℝ} (hB : 0 < B) (hr : 0 < r) (hA : 0 ≤ A) (hG : 0 ≤ G) (hK : 0 ≤ K) :
     ∃ b ∈ Ioc (0 : ℝ) B,
-      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ (T : ℝ) (x : M) (g : SmoothRiemannianMetric I M),
       Icc (T - B ^ 2) T ⊆ D.regular →
       IsCompact {y : M | riemannianEDistOf g x y ≤ ENNReal.ofReal r} →

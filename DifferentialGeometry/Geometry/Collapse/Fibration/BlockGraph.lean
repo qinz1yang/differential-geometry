@@ -9,9 +9,8 @@ set_option autoImplicit false
 noncomputable section
 
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Geometry.Collapse.Fibration
 
-open DifferentialGeometry.Geometry.Collapse
 
 theorem blockGraph_norm_le_fderiv_of_own_block {κ : Type*} [Fintype κ] {V : κ → Type*}
     [∀ t, NormedAddCommGroup (V t)] [∀ t, InnerProductSpace ℝ (V t)]
@@ -54,4 +53,4 @@ theorem blockGraph_norm_le_fderiv_of_own_block {κ : Type*} [Fintype κ] {V : κ
         rw [hcomp, ← hnorm, ← hval]
     _ ≤ ‖fderiv ℝ (blockGraph φ) a x‖ := PiLp.norm_apply_le _ _
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Geometry.Collapse.Fibration

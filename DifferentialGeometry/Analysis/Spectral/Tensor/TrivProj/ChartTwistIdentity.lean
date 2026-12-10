@@ -7,23 +7,20 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBou
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -94,7 +91,7 @@ theorem triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
     (T : TensorRSSpace r s I b) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b T =
-      chartRSTwistInv (I := I) (M := M) α b r s (TensorRSSpace.toModel T) := by
+      ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s (TensorRSSpace.toModel T) := by
   classical
   have hb' : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := hb
   refine ContinuousLinearMap.ext ?_
@@ -146,7 +143,7 @@ theorem triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
     (T (Tensor0SSpace.ofModel
       (α'.compContinuousLinearMap
         (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))))]
-  rw [chartRSTwistInv_apply]
+  rw [ChartTensor.InnerBounds.chartRSTwistInv_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -155,9 +152,9 @@ theorem tensorTrivProj_eq_chartRSTwistInv_toFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    tensorTrivProj (I := I) (M := M) g r s S α b =
-      chartRSTwistInv (I := I) (M := M) α b r s (S.toFun b) := by
-  rw [tensorTrivProj]
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b =
+      ChartTensor.InnerBounds.chartRSTwistInv (I := I) (M := M) α b r s (S.toFun b) := by
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj]
   exact triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
     (I := I) (M := M) r s α hb (S.toSection b)
 
@@ -167,15 +164,15 @@ theorem chartRSTwist_tensorTrivProj_eq_toFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    chartRSTwist (I := I) (M := M) α b r s
-        (tensorTrivProj (I := I) (M := M) g r s S α b) =
+    ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b) =
       S.toFun b := by
   rw [tensorTrivProj_eq_chartRSTwistInv_toFun (I := I) (M := M) g r s α S hb]
-  exact chartRSTwist_chartRSTwistInv (I := I) (M := M) α hb r s (S.toFun b)
+  exact ChartTensor.InnerBounds.chartRSTwist_chartRSTwistInv (I := I) (M := M) α hb r s (S.toFun b)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
 end

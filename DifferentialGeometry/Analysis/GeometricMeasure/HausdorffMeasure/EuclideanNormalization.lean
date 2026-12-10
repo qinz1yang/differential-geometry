@@ -12,9 +12,9 @@ public section
 open Metric Set MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
+namespace DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+open DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
 theorem isodiametric_volume_le (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n))) :
     volume A ≤
@@ -40,7 +40,7 @@ theorem isodiametric_volume_le (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n))) 
       volume_le_normalized_diameter_pow_of_neg_mem hnpos K hsym
     _ ≤ realUnitBallVolume (n : ℝ) * (ediam A / 2) ^ n := by gcongr
 
-end DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
+end DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
 
 namespace MeasureTheory
 
@@ -59,7 +59,7 @@ theorem volume_le_hausdorffContentOuter_euclidean (n : ℕ) (δ : ℝ≥0∞) :
   by_cases hC : ediam C < δ
   · rw [hausdorffCoverCost,
       extend_eq (m := fun C (_ : ediam C < δ) => (ediam C / 2) ^ (n : ℝ)) (s := C) hC]
-    exact isodiametric_volume_le n C
+    exact DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.isodiametric_volume_le n C
   · rw [hausdorffCoverCost,
       extend_eq_top (m := fun C (_ : ediam C < δ) => (ediam C / 2) ^ (n : ℝ)) (s := C) hC,
       ENNReal.mul_top (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne']

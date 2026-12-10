@@ -11,9 +11,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,10 +20,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 private theorem contributor_window_dist_bound_BGR {d d₁ d₂ a r₁ r₂ : ℝ}
     (ha : 0 ≤ a) (h₁ : d₁ ≤ 80 * a * r₁) (h₂ : d₂ ≤ 8 * a * r₂)
@@ -109,8 +108,8 @@ theorem contributor_boundary_zero_slot
     have hb := S.toBoundarySupplyCore.block_eq_zero_of_le_rho hrd hprem i
       (show rd ≤ S.rho (R.planes.pre ⟨y, hy⟩).val by linarith)
     rw [hy']
-    change blockRestrict (Φ.stageTagsAug st) (S.boundaryOriginalMap _) (Sum.inr i) = 0
-    rw [BoundaryInteriorSlots.stageTagsAug, blockRestrict_disjSum_inr,
+    change DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTagsAug st) (S.boundaryOriginalMap _) (Sum.inr i) = 0
+    rw [BoundaryInteriorSlots.stageTagsAug, DifferentialGeometry.Geometry.Metric.BlockMap.blockRestrict_disjSum_inr,
       BoundarySupplyCore.boundaryOriginalMap_boundary_block, hb, map_zero]
   · have hmeet := (BoundaryCollar.mem_boundarySupportList_iff_edist
       (P := S.boundaryCollar.toBoundaryCollar)).mp hi
@@ -159,14 +158,14 @@ theorem pre_band_r
   rw [hblk, boundaryBlock_snd] at hv hvpos
   have hη0 : 0 ≤ S.boundaryCollar.height i p := by linarith only [hp.2.1]
   have hr1 : r < 1 := by linarith only [hr]
-  have hdivr := marker_division hu hv hη0 hp.2.2 hr1
+  have hdivr := DifferentialGeometry.Geometry.Metric.marker_division hu hv hη0 hp.2.2 hr1
   have hq : S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val *
       boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) /
       boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) =
       S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val := mul_div_cancel_right₀ _ hvpos.ne'
   rw [hq] at hdivr
-  have hshift := height_shift_lt (r := r) (by linarith only [hr])
-  have hηq := height_band hp.2.1 hp.2.2 (hdivr.trans hshift)
+  have hshift := DifferentialGeometry.Geometry.Metric.height_shift_lt (r := r) (by linarith only [hr])
+  have hηq := DifferentialGeometry.Geometry.Metric.height_band hp.2.1 hp.2.2 (hdivr.trans hshift)
   have hχ : boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) = 1 :=
     boundaryProfile_eq_one ⟨by linarith only [hηq.1], by linarith only [hηq.2]⟩
   exact ⟨hband, hηq.1, hηq.2, hχ⟩
@@ -277,7 +276,7 @@ theorem contributor_boundary_marker_slot
       riemannianEDistOf g (R.planes.ref ⟨y, hy⟩).val x <
         ENNReal.ofReal (boundaryStageDomain Δ st * S.rho (R.planes.ref ⟨y, hy⟩)) := by
     refine ⟨_, hsupp, ?_⟩
-    have h1 := riemannianEDistOf_val_le_completion W g S.completion.metric
+    have h1 := DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g S.completion.metric
       S.completion.inner_le (R.planes.ref ⟨y, hy⟩) (R.planes.pre ⟨y, hy⟩)
     rw [inducedMetricSpace_hmetric S.completion.metric, dist_comm] at h1
     exact lt_of_le_of_lt h1 ((ENNReal.ofReal_lt_ofReal_iff hCpos).mpr hpre.2)
@@ -300,7 +299,7 @@ theorem contributor_boundary_marker_slot
     have : S.rho (R.planes.ref ⟨y, hy⟩) * θ ≤ 2 * rd * (1 / 100) :=
       mul_le_mul hRa.le hθ.le hθ0.le (by positivity)
     linarith
-  have hh := model_height_band hηq.1 hηq.2 hmodel hRθ
+  have hh := DifferentialGeometry.Geometry.Metric.model_height_band hηq.1 hηq.2 hmodel hRθ
   exact R.plane_le_ker_marker_of_listed_slot hslot hy hi hh
 
 theorem rsel_cmp (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) (x₀ : W.pieceInterior ⊤)

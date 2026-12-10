@@ -13,7 +13,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry UpperHalfPlane Matrix
 open scoped Manifold ContDiff MatrixGroups UpperHalfPlane
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 def logPoint (p : ModelCoordinates) : ℍ :=
   ⟨(p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I, by simp [-Complex.ofReal_exp, Real.exp_pos]⟩
@@ -61,7 +61,7 @@ theorem mobiusLogMap_one (p : ModelCoordinates) : mobiusLogMap 1 0 p = p := by
 
 theorem contDiff_coe_logPoint :
     ContDiff ℝ ∞ (fun p : ModelCoordinates => (logPoint p : ℂ)) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (DifferentialGeometry.Geometry.CoordinateMetrics.coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (DifferentialGeometry.Geometry.Thurston.Models.coord j).contDiff
   have hof : ContDiff ℝ ∞ (fun x : ℝ => (x : ℂ)) := Complex.ofRealCLM.contDiff
   exact (hof.comp (hc 0)).add ((hof.comp (hc 1).exp).mul contDiff_const)
 
@@ -70,7 +70,7 @@ theorem continuous_logPoint : Continuous logPoint :=
 
 theorem contDiff_mobiusLogMap {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (t : ℝ) :
     ContDiff ℝ ∞ (mobiusLogMap g t) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (DifferentialGeometry.Geometry.CoordinateMetrics.coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (DifferentialGeometry.Geometry.Thurston.Models.coord j).contDiff
   have hw := contDiff_coe_logPoint
   have hfun : (fun p : ModelCoordinates => ((g • logPoint p : ℍ) : ℂ)) =
       fun p => num g (logPoint p) * (denom g (logPoint p))⁻¹ := by
@@ -94,7 +94,7 @@ theorem contDiff_mobiusLogMap {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (t : ℝ
     exact (hc 2).add contDiff_const
 
 def logPointDeriv (q : ModelCoordinates) : ModelCoordinates →L[ℝ] ℂ :=
-  Complex.ofRealCLM ∘L DifferentialGeometry.Geometry.CoordinateMetrics.coord 0 + Complex.I • (Complex.ofRealCLM ∘L (Real.exp (q 1) • DifferentialGeometry.Geometry.CoordinateMetrics.coord 1))
+  Complex.ofRealCLM ∘L DifferentialGeometry.Geometry.Thurston.Models.coord 0 + Complex.I • (Complex.ofRealCLM ∘L (Real.exp (q 1) • DifferentialGeometry.Geometry.Thurston.Models.coord 1))
 
 theorem logPointDeriv_apply (q v : ModelCoordinates) :
     logPointDeriv q v = (v 0 : ℂ) + ((Real.exp (q 1) * v 1 : ℝ) : ℂ) * Complex.I := by
@@ -106,11 +106,11 @@ theorem logPointDeriv_apply (q v : ModelCoordinates) :
 theorem hasFDerivAt_logPoint (q : ModelCoordinates) :
     HasFDerivAt (fun p : ModelCoordinates => (logPoint p : ℂ)) (logPointDeriv q) q := by
   have h0 : HasFDerivAt (fun p : ModelCoordinates => ((p 0 : ℝ) : ℂ))
-      (Complex.ofRealCLM ∘L DifferentialGeometry.Geometry.CoordinateMetrics.coord 0) q :=
-    Complex.ofRealCLM.hasFDerivAt.comp q (DifferentialGeometry.Geometry.CoordinateMetrics.coord 0).hasFDerivAt
+      (Complex.ofRealCLM ∘L DifferentialGeometry.Geometry.Thurston.Models.coord 0) q :=
+    Complex.ofRealCLM.hasFDerivAt.comp q (DifferentialGeometry.Geometry.Thurston.Models.coord 0).hasFDerivAt
   have h1 : HasFDerivAt (fun p : ModelCoordinates => ((Real.exp (p 1) : ℝ) : ℂ))
-      (Complex.ofRealCLM ∘L (Real.exp (q 1) • DifferentialGeometry.Geometry.CoordinateMetrics.coord 1)) q :=
-    Complex.ofRealCLM.hasFDerivAt.comp q (DifferentialGeometry.Geometry.CoordinateMetrics.coord 1).hasFDerivAt.exp
+      (Complex.ofRealCLM ∘L (Real.exp (q 1) • DifferentialGeometry.Geometry.Thurston.Models.coord 1)) q :=
+    Complex.ofRealCLM.hasFDerivAt.comp q (DifferentialGeometry.Geometry.Thurston.Models.coord 1).hasFDerivAt.exp
   have hfun : (fun p : ModelCoordinates => (logPoint p : ℂ)) =
       fun p => ((p 0 : ℝ) : ℂ) + Complex.I * ((Real.exp (p 1) : ℝ) : ℂ) :=
     funext fun p => by
@@ -143,12 +143,12 @@ theorem fderiv_mobiusLogMap_two {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (t : �
     (p v : ModelCoordinates) : fderiv ℝ (mobiusLogMap g t) p v 2 = v 2 := by
   have hd : DifferentiableAt ℝ (mobiusLogMap g t) p :=
     (contDiff_mobiusLogMap hg t).differentiable (by decide) p
-  have h := (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2).hasFDerivAt.comp p hd.hasFDerivAt
-  have hfun : (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 ∘ mobiusLogMap g t) = fun q : ModelCoordinates => q 2 + t :=
+  have h := (DifferentialGeometry.Geometry.Thurston.Models.coord 2).hasFDerivAt.comp p hd.hasFDerivAt
+  have hfun : (DifferentialGeometry.Geometry.Thurston.Models.coord 2 ∘ mobiusLogMap g t) = fun q : ModelCoordinates => q 2 + t :=
     funext fun q => by simp [mobiusLogMap]
   rw [hfun] at h
-  have h' : HasFDerivAt (fun q : ModelCoordinates => q 2 + t) (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2) p :=
-    (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2).hasFDerivAt.add_const t
+  have h' : HasFDerivAt (fun q : ModelCoordinates => q 2 + t) (DifferentialGeometry.Geometry.Thurston.Models.coord 2) p :=
+    (DifferentialGeometry.Geometry.Thurston.Models.coord 2).hasFDerivAt.add_const t
   have := congrArg (fun L : ModelCoordinates →L[ℝ] ℝ => L v) (h.unique h')
   simpa using this
 
@@ -167,12 +167,11 @@ private theorem inner_algebra {α β s E δ N v0 v1 w0 w1 a0 a1 b0 b1 : ℝ} (hs
   rw [h1, h2, hA, hE]
   field_simp
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
 open DifferentialGeometry
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem mobiusLogMap_fderiv_inner {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (t : ℝ)
     (p v w : ModelCoordinates) :

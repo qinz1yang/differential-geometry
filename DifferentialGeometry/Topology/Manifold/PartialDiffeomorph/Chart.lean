@@ -22,7 +22,7 @@ import all Mathlib.Tactic.NormNum.Result
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -44,7 +44,7 @@ protected noncomputable def extChartAt (n : WithTop ℕ∞) [IsManifold I n M] (
 theorem extChartAt_toPartialEquiv (n : WithTop ℕ∞) [IsManifold I n M] (x : M) :
     (PartialDiffeomorph.extChartAt I n x).toPartialEquiv = _root_.extChartAt I x := rfl
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 namespace DifferentialGeometry.Manifold.PartialDiffeomorph
 
@@ -55,8 +55,8 @@ variable {E E' M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_source_apply_eq_of_linearEquiv (L : E ≃L[ℝ] E') (x : M) (y : P) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E') M P ∞, x ∈ Φ.source ∧ Φ x = y := by
-  let c := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) ∞ x
-  let d := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, E') ∞ y
+  let c := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) ∞ x
+  let d := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt 𝓘(ℝ, E') ∞ y
   let Ld := L.toDiffeomorph.toPartialDiffeomorph
   let τ := (DifferentialGeometry.Topology.translateDiffeomorph
     (extChartAt 𝓘(ℝ, E') y y - L (extChartAt 𝓘(ℝ, E) x x))).toPartialDiffeomorph

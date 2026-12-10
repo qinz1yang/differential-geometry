@@ -13,20 +13,20 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -42,7 +42,7 @@ theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetri
           metricFormAt g b u₀ w| ≤ a * metricSeminormAt g b w := by
   obtain ⟨K, hKc, hKb, hKsrc⟩ : ∃ K : Set M, IsCompact K ∧ K ∈ 𝓝 b ∧ K ⊆ (chartAt H b).source := by
     have : LocallyCompactSpace M := by
-      have : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+      have : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
       infer_instance
     obtain ⟨K, hK1, hK2, hK3⟩ := local_compact_nhds
       ((chartAt H b).open_source.mem_nhds (mem_chart_source H b))
@@ -53,7 +53,7 @@ theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetri
     (FiberBundle.continuous_proj E (TangentSpace I)).comp continuous_subtype_val
   have hvec : Continuous (fun p => (⟨base p, vec p⟩ : TangentBundle I M)) := continuous_subtype_val
   let Sph : Set E := {w : E | metricFormAt g b w w = 1}
-  have hSph : IsCompact Sph := gUnitSphere_isCompact g b
+  have hSph : IsCompact Sph := Exponential.gUnitSphere_isCompact g b
   let D : Set (MetricUnitTangent (I := I) g × E) := {p | base p ∈ K} ×ˢ Sph
   have hD : IsCompact D := (metricUnitOn_compact g hKc).prod hSph
   let F : MetricUnitTangent (I := I) g × E → ℝ := fun x =>
@@ -71,7 +71,7 @@ theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetri
     (f := fun p => Metric.infDist (base p) Y) hvec ((Metric.continuous_infDist_pt Y).comp hbase)
   have hend : Continuous (fun p => expMapIntrinsic g hEnorm (base p)
       (Metric.infDist (base p) Y • vec p)) :=
-    (intrinsicExp_smooth g hEnorm).continuous.comp hscale
+    (Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).continuous.comp hscale
   let bad : Set (MetricUnitTangent (I := I) g × E) :=
     (D ∩ F ⁻¹' {r | a ≤ |r|}) ∩
       {x | expMapIntrinsic g hEnorm (base x.1) (Metric.infDist (base x.1) Y • vec x.1) ∈ Y}
@@ -99,7 +99,7 @@ theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetri
       rfl
     have hle : a ≤ |F (⟨⟨y, u⟩, hu⟩, w)| := hxF
     rw [hFval] at hle
-    have hcs := abs_inner_le_sqrt_mul_sqrt g y (u - u₀) w
+    have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g y (u - u₀) w
     have hw' : g.inner y w w = 1 := hw
     rw [hw', Real.sqrt_one, mul_one] at hcs
     have := hclose u huV
@@ -149,7 +149,7 @@ theorem eventually_infDist_chart_increment_le (g : SmoothRiemannianMetric I M)
       Metric.infDist ((extChartAt I b).symm (extChartAt I b z + t • w)) Y -
         Metric.infDist z Y ≤ t * c := by
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hgrad⟩ :=
-    DifferentialGeometry.Geometry.Collapse.infDist_upper_support_of_isClosed g hEnorm hY hYne hzY
+    DifferentialGeometry.Geometry.Comparison.infDist_upper_support_of_isClosed g hEnorm hY hYne hzY
   set φ := extChartAt I b with hφ
   set y₀ := φ z with hy₀def
   have hzs : z ∈ φ.source := by rw [hφ, extChartAt_source]; exact hz
@@ -198,4 +198,4 @@ theorem eventually_infDist_chart_increment_le (g : SmoothRiemannianMetric I M)
   rw [hk0, hkt] at hs
   linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

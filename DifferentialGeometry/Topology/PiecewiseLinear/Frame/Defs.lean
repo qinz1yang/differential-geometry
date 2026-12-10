@@ -260,9 +260,9 @@ structure EdgeCollarData {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea
   endpoint_subset :
     (∀ e, Ab₀ e ⊆ interior (Cp (ends e).2) ∧ Ab₁ e ∩ Cp (ends e).2 = ∅)
   carriesFundamentalGroupOnto :
-    (∀ e, CarriesFundamentalGroupOnto (Ab₀ e) (Tn e) ∧
-    CarriesFundamentalGroupOnto (Ab₁ e) (Tn e) ∧
-    CarriesFundamentalGroupOnto (Ab₀ e) (Sn e))
+    (∀ e, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₀ e) (Tn e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₁ e) (Tn e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₀ e) (Sn e))
   disjoint_interior :
     (∀ w w', w ≠ w' → (¬ ∃ e : EdgeIndex 𝒦 𝒦',
     (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) →

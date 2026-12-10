@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -146,7 +146,7 @@ theorem exists_local_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank �
     exact zero_ne_one h
   obtain ⟨W, hW⟩ := exists_not_mem_span_singleton_dim_two hdim hU₀
   have hco₀ : IsCoercive (B t₀) := g.isCoercive_chartInner x₀ (hYt t₀ hS₀)
-  have hgram := DifferentialGeometry.Analysis.bilin_gram_pos_of_linearIndependent (hBsymm t₀)
+  have hgram := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.bilin_gram_pos_of_linearIndependent (hBsymm t₀)
     hco₀ hW
   rw [hBUU t₀ hS₀, one_mul, hBsymm t₀ (U t₀) W] at hgram
   have hψFl : ∀ t, (g.geodesicFlow p t).proj ∈ (chartAt H x₀).source →
@@ -224,7 +224,7 @@ theorem exists_local_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank �
     rw [← hUeq t hts] at h2
     exact ⟨h1.trans hgs.2, h2.trans hgs.1⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -235,7 +235,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -402,4 +402,4 @@ theorem exists_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 
     (S := Icc a b) hξ'c hξ' h0 hw' hwp'
   exact ⟨ξ, hξc, hξ, hξ0⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -14,8 +14,8 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -28,7 +28,7 @@ theorem BackwardExtension.exists_scalar_le_one_of_compact
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     [CompactSpace L.space.M] {a : ℝ} {ha : a ≤ 0}
-    (B : BackwardExtension L (RealTimeInterval.closed a 0 ha))
+    (B : BackwardExtension L (Analysis.TimeInterval.RealTimeInterval.closed a 0 ha))
     {t : ℝ} (ht : t ∈ Icc a 0) :
     ∃ x : L.space.M, B.solution.scalar t x ≤ 1 := by
   obtain ⟨x, hx⟩ := exists_scalar_le_at_earlier_time_of_compact B.solution B.isSolution ht.2
@@ -46,11 +46,11 @@ theorem BackwardExtension.metricDistance_sub_terminal_le_of_left_endpoint_ge
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {T a : ℝ} (ha : a < 0) (hTa : T ≤ a)
-    (B : BackwardExtension L (RealTimeInterval.closed a 0 ha.le))
+    (B : BackwardExtension L (Analysis.TimeInterval.RealTimeInterval.closed a 0 ha.le))
     {Q : ℝ} (hQ : 0 ≤ Q) (hterminal : ∀ x : L.space.M, metricScalarAt L.space.metric x ≤ Q)
     {t : ℝ} (ht : t ∈ Icc a 0) (x y : L.space.M) :
-    0 ≤ Geometry.Metric.metricDistance (B.solution.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ∧
-      Geometry.Metric.metricDistance (B.solution.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ≤
+    0 ≤ DifferentialGeometry.Geometry.Neck.metricDistance (B.solution.metric t) x y - DifferentialGeometry.Geometry.Neck.metricDistance L.space.metric x y ∧
+      DifferentialGeometry.Geometry.Neck.metricDistance (B.solution.metric t) x y - DifferentialGeometry.Geometry.Neck.metricDistance L.space.metric x y ≤
         (20 / 3 : ℝ) * Real.sqrt (2 * (-T) * Q) * Real.sqrt (-T) := by
   have hoperator : ∀ r ∈ Icc a 0, ∀ z : L.space.M,
       metricAlgebraicCurvatureTensorAt (B.solution.metric r) z ∈
@@ -59,7 +59,7 @@ theorem BackwardExtension.metricDistance_sub_terminal_le_of_left_endpoint_ge
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       (B.solution.metric r) z (by simp [ThreeSpace])).mpr
     intro v w
-    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
+    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [vec4]
     simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using
@@ -73,12 +73,12 @@ theorem BackwardExtension.metricDistance_sub_terminal_le_of_left_endpoint_ge
       rw [B.terminal]
       exact hterminal z) ht x y
   rw [B.terminal] at h
-  have h' : 0 ≤ Geometry.Metric.metricDistance (B.solution.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ∧
-      Geometry.Metric.metricDistance (B.solution.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ≤
+  have h' : 0 ≤ DifferentialGeometry.Geometry.Neck.metricDistance (B.solution.metric t) x y - DifferentialGeometry.Geometry.Neck.metricDistance L.space.metric x y ∧
+      DifferentialGeometry.Geometry.Neck.metricDistance (B.solution.metric t) x y - DifferentialGeometry.Geometry.Neck.metricDistance L.space.metric x y ≤
         (20 / 3 : ℝ) * Real.sqrt (2 * (-a) * Q) *
           (Real.sqrt (-a) - Real.sqrt (t - a)) := by
     simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
-      show (3 : ℝ) - 1 = 2 by norm_num, zero_sub, Geometry.Metric.metricDistance] using h
+      show (3 : ℝ) - 1 = 2 by norm_num, zero_sub, DifferentialGeometry.Geometry.Neck.metricDistance] using h
   refine ⟨h'.1, h'.2.trans ?_⟩
   have hcoeff : (20 / 3 : ℝ) * Real.sqrt (2 * (-a) * Q) ≤
       (20 / 3 : ℝ) * Real.sqrt (2 * (-T) * Q) :=
@@ -97,19 +97,19 @@ theorem exists_uniform_scalar_bounded_point_and_diameter_of_compact
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit X)
     [CompactSpace L.space.M] (T : ℝ) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ (a : ℝ) (ha : a < 0), T ≤ a →
-      ∀ B : BackwardExtension L (RealTimeInterval.closed a 0 ha.le),
+      ∀ B : BackwardExtension L (Analysis.TimeInterval.RealTimeInterval.closed a 0 ha.le),
         ∀ t ∈ Icc a 0, (∃ z : L.space.M, B.solution.scalar t z ≤ 1) ∧
-          ∀ x y : L.space.M, Geometry.Metric.metricDistance (B.solution.metric t) x y ≤ D := by
+          ∀ x y : L.space.M, DifferentialGeometry.Geometry.Neck.metricDistance (B.solution.metric t) x y ≤ D := by
   let _ : ConnectedSpace L.space.M := L.connected
   let _ : EMetricSpace L.space.M := L.space.emetricSpace
   have hfinite (x y : L.space.M) : edist x y ≠ ⊤ :=
     riemannianEDistOf_ne_top L.space.metric x y
   let _ : MetricSpace L.space.M := EMetricSpace.toMetricSpace hfinite
-  have hdist (x y : L.space.M) : dist x y = Geometry.Metric.metricDistance L.space.metric x y := rfl
+  have hdist (x y : L.space.M) : dist x y = DifferentialGeometry.Geometry.Neck.metricDistance L.space.metric x y := rfl
   obtain ⟨R, hR, hball⟩ :=
     (isCompact_univ : IsCompact (univ : Set L.space.M)).isBounded.subset_closedBall_lt
       0 L.space.basepoint
-  have hdiam (x y : L.space.M) : Geometry.Metric.metricDistance L.space.metric x y ≤ 2 * R := by
+  have hdiam (x y : L.space.M) : DifferentialGeometry.Geometry.Neck.metricDistance L.space.metric x y ≤ 2 * R := by
     have hx := hball (mem_univ x)
     have hy := hball (mem_univ y)
     rw [Metric.mem_closedBall] at hx hy

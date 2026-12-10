@@ -12,17 +12,17 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 def NoPositiveDistanceCurvatureEscapeShell (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -43,7 +43,7 @@ theorem positiveDistanceCurvatureEscape_of_subsequenceCurvatureEscape
     PositiveDistanceCurvatureEscape X := by
   obtain ⟨radius, subseq, hradius, _hmono, hinner, points, hdist, hscal⟩ := h
   refine ⟨radius, hradius, hinner, fun r hr C => ?_⟩
-  have hclose : ∀ᶠ k : ℕ in Filter.atTop, Geometry.Metric.metricDistance
+  have hclose : ∀ᶠ k : ℕ in Filter.atTop, DifferentialGeometry.Geometry.Neck.metricDistance
       ((X.term (subseq k)).S.metric 0) (X.term (subseq k)).basepoint (points k) < r :=
     hdist.eventually (eventually_lt_nhds hr)
   have hlarge : ∀ᶠ k : ℕ in Filter.atTop,

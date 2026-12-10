@@ -10,12 +10,12 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,7 +33,7 @@ theorem exists_minimal_twisted_geodesic_with_endpoint_tangent
       γ L = F (γ 0) ∧
       (∀ t, g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1) ∧
       curveEnergy (I := I) g γ 0 L = L ∧
-      (∀ c, SmoothNearInterval (I := I) c L → IsTwistedPath F L c →
+      (∀ c, Comparison.SmoothNearInterval (I := I) c L → Comparison.IsTwistedPath F L c →
         L ≤ curveEnergy (I := I) g c 0 L) ∧
       (∀ v : TangentSpace I (γ 0),
         g.inner (γ L) (mfderiv I I F (γ 0) v) (mfderiv 𝓘(ℝ, ℝ) I γ L 1) =
@@ -41,7 +41,7 @@ theorem exists_minimal_twisted_geodesic_with_endpoint_tangent
       (mfderiv I I F (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) : E) =
         (mfderiv 𝓘(ℝ, ℝ) I γ L 1 : E) := by
   obtain ⟨p, L, γ, hL, _, _, h0, h1, hγ, hg, hspeed, hEγ, hmin⟩ :=
-    exists_minimal_twisted_geodesic g F F.continuous hfree
+    Comparison.exists_minimal_twisted_geodesic g F F.continuous hfree
   have htw : γ L = F (γ 0) := h1.trans (congrArg F h0.symm)
   have hpair (v : TangentSpace I (γ 0)) :
       g.inner (γ L) (mfderiv I I F (γ 0) v) (mfderiv 𝓘(ℝ, ℝ) I γ L 1) =
@@ -58,7 +58,7 @@ theorem exists_minimal_twisted_geodesic_with_endpoint_tangent
       filter_upwards [Ioo_mem_nhds (show (-1 : ℝ) < 0 by norm_num) (show (0 : ℝ) < 1 by norm_num)] with s hs
       change curveEnergy (I := I) g (fun t => f (0, t)) 0 L ≤ _
       rw [hcenter', hEγ]
-      exact hmin _ (smoothNearInterval_slice (isOpen_univ.prod isOpen_Ioo) hstrip hf hs) (htwf s)
+      exact hmin _ (Comparison.smoothNearInterval_slice (isOpen_univ.prod isOpen_Ioo) hstrip hf hs) (htwf s)
     have hfirst := firstVariation_curveEnergy_geodesic_of_smooth_near_slice g f hL
       (isOpen_univ.prod isOpen_Ioo) (fun _ hp => ⟨mem_univ _, hcc hp.2⟩) hf
       (by rw [hcenter']; exact hg.isGeodesicOn _) (by
@@ -89,4 +89,4 @@ theorem exists_minimal_twisted_geodesic_with_endpoint_tangent
   have hpos := g.pos (γ L) (u - w) (sub_ne_zero.mpr hne)
   linarith
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic

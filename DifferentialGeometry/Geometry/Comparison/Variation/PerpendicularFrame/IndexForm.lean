@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalComplem
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -17,14 +16,12 @@ open scoped Topology Manifold ContDiff RealInnerProductSpace
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,8 +41,8 @@ omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [Fintype ι] [DecidableEq ι]
   [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma g_inner_contDiff
     (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {v w : ∀ t : ℝ, TangentSpace I (γ t)}
@@ -158,8 +155,8 @@ theorem perpCurvOp_apply
         (F i t) * y j := by
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem perpCurv_smooth
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -322,8 +319,8 @@ theorem perpLift_inner
   rw [PiLp.inner_apply]
   simp [map_sum, map_smul, hON, mul_ite]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem perpFrame_expand
@@ -356,19 +353,19 @@ theorem perpLift_coeff
     (F : ι → ∀ t : ℝ, TangentSpace I (γ t))
     (Y : ∀ t : ℝ, TangentSpace I (γ t)) (t : ℝ)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
-    (hvel : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))
+    (hvel : 0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     (hFperp : ∀ i, g.inner (γ t) (F i t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hYperp : g.inner (γ t) (Y t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0) :
     perpFrameLift (I := I) F (perpCoeff (I := I) g F Y) t = Y t := by
   symm
   simpa only [perpFrameLift, perpCoeff_apply] using
     perpFrame_expand (I := I) g (fun i => F i t)
-      (curveVelocity (I := I) γ t) (Y t) hcard hvel hFperp hYperp hON
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Y t) hcard hvel hFperp hYperp hON
 
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -377,12 +374,12 @@ theorem perpCoeff_ne_zero
     (F : ι → ∀ t : ℝ, TangentSpace I (γ t))
     (Y : ∀ t : ℝ, TangentSpace I (γ t)) (t : ℝ)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
-    (hvel : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))
+    (hvel : 0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     (hFperp : ∀ i, g.inner (γ t) (F i t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hYperp : g.inner (γ t) (Y t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0)
     (hYne : Y t ≠ 0) :
@@ -393,8 +390,8 @@ theorem perpCoeff_ne_zero
     hFperp hYperp hON]
   exact perpLift_zero (I := I) F (perpCoeff (I := I) g F Y) t hcoeff
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem perpCurv_coeff
@@ -402,12 +399,12 @@ theorem perpCurv_coeff
     (F : ι → ∀ t : ℝ, TangentSpace I (γ t))
     (Y : ∀ t : ℝ, TangentSpace I (γ t)) (t : ℝ)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
-    (hvel : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))
+    (hvel : 0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     (hFperp : ∀ i, g.inner (γ t) (F i t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hYperp : g.inner (γ t) (Y t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0)
     (i : ι) :
@@ -415,8 +412,8 @@ theorem perpCurv_coeff
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
-          (Y t) (curveVelocity (I := I) γ t)
-          (curveVelocity (I := I) γ t)) =
+          (Y t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+          (Connection.ParallelTransport.curveVelocity (I := I) γ t)) =
       perpCurvOp (I := I) g γ F t (perpCoeff (I := I) g F Y t) i := by
   classical
   let : NormedAddCommGroup (E →L[ℝ] E) :=
@@ -432,13 +429,13 @@ theorem perpCurv_coeff
   let : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
     ContinuousLinearMap.toNormedSpace
   have hYexp := perpFrame_expand (I := I) g (fun j => F j t)
-    (curveVelocity (I := I) γ t) (Y t) hcard hvel hFperp hYperp hON
+    (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Y t) hcard hvel hFperp hYperp hON
   have hcurv := congrArg
     (fun Z : TangentSpace I (γ t) =>
       (DifferentialGeometry.Geometry.Curvature.riemannOp
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (γ t))
-        Z (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
+        Z (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     hYexp
   have hpair := congrArg (fun Z : TangentSpace I (γ t) =>
     g.inner (γ t) (F i t) Z) hcurv
@@ -452,9 +449,9 @@ theorem perpCurv_coeff
     ((DifferentialGeometry.Geometry.Curvature.riemannOp
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       (γ t))
-      (F j t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))]
-  simp only [curveVelocity]
+      (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))]
+  simp only [Connection.ParallelTransport.curveVelocity]
   ring
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -473,14 +470,14 @@ theorem perpCoeff_ode
       (chartRepAt (I := I) γ
         (fun s => covDerivAlong (I := I) g γ Y s) t) t)
     (hFpar : ∀ i, covDerivAlong (I := I) g γ (F i) t = 0)
-    (hY : IsJacobiAt (I := I) g γ Y t)
+    (hY : Variation.Jacobi.IsJacobiAt (I := I) g γ Y t)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
-    (hvel : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))
+    (hvel : 0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     (hFperp : ∀ i, g.inner (γ t) (F i t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hYperp : g.inner (γ t) (Y t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0) :
     HasDerivAt (perpCoeff (I := I) g F Y)
@@ -500,7 +497,7 @@ theorem perpCoeff_ode
         (fun i => g.inner (γ t) (F i t)
           (covDerivAlong (I := I) g γ Y t)) t :=
       hasDerivAt_pi.mpr fun i =>
-        parInner_deriv (I := I) hn g γ (F i) Y t hγ
+        Variation.Jacobi.parInner_deriv (I := I) hn g γ (F i) Y t hγ
           (hFdiff i) hYdiff (hFpar i)
     have hL := L.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t hpi
     change HasDerivAt
@@ -518,7 +515,7 @@ theorem perpCoeff_ode
             (perpCoeff (I := I) g F Y t))) t := by
       rw [hasDerivAt_pi]
       intro i
-      have hi := parInner_d2 (I := I) hn g γ (F i) Y t hγ
+      have hi := Variation.Jacobi.parInner_d2 (I := I) hn g γ (F i) Y t hγ
         (hFdiff i) hDYdiff (hFpar i) hY
       rw [perpCurv_coeff (I := I) g γ F Y t hcard hvel
         hFperp hYperp hON i] at hi
@@ -560,7 +557,7 @@ theorem perpLift_covDeriv
   change covDerivAlong (I := I) g γ
       (fun s => ∑ i, y s i • F i s) t =
     ∑ i, deriv y t i • F i t
-  rw [covDerivAlong_expand (I := I) g γ Finset.univ
+  rw [Connection.ParallelTransport.Derivative.covDerivAlong_expand (I := I) g γ Finset.univ
     (fun i s => y s i) F t (fun i _ => hyi i)
     (fun i _ => hFdiff i) (fun i _ => hpar i)]
   exact Finset.sum_congr rfl fun i _ => by rw [hderiv i]
@@ -683,12 +680,12 @@ theorem perpLift_integrand
     (hpar : ∀ i, covDerivAlong (I := I) g γ (F i) t = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0) :
-    indexFormIntegrand (I := I) g γ
+    SecondVariation.indexFormIntegrand (I := I) g γ
         (fun s => perpFrameLift (I := I) F y s)
         (fun s => perpFrameLift (I := I) F z s) t =
       DifferentialGeometry.Analysis.ODE.indexIntegrand
         (perpCurvOp (I := I) g γ F) y (deriv y) z (deriv z) t := by
-  delta indexFormIntegrand
+  delta SecondVariation.indexFormIntegrand
   simp only [DifferentialGeometry.Analysis.ODE.indexIntegrand]
   rw [perpLift_covDeriv (I := I) g γ F y t hy hFdiff hpar,
     perpLift_covDeriv (I := I) g γ F z t hz hFdiff hpar]
@@ -710,21 +707,21 @@ theorem perpLift_indexForm
       covDerivAlong (I := I) g γ (F i) t = 0)
     (hON : ∀ t ∈ uIcc a b, ∀ i j,
       g.inner (γ t) (F i t) (F j t) = if i = j then 1 else 0) :
-    indexForm (I := I) g γ a b
+    SecondVariation.indexForm (I := I) g γ a b
         (fun t => perpFrameLift (I := I) F y t)
         (fun t => perpFrameLift (I := I) F z t) =
       DifferentialGeometry.Analysis.ODE.indexForm
         (perpCurvOp (I := I) g γ F) a b y (deriv y) z (deriv z) := by
-  rw [indexForm_eq_intervalIntegral,
+  rw [SecondVariation.indexForm_eq_intervalIntegral,
     DifferentialGeometry.Analysis.ODE.indexForm_def]
   refine intervalIntegral.integral_congr fun t ht => ?_
   exact perpLift_integrand (I := I) g γ F y z t
     (hy t ht) (hz t ht) (fun i => hFdiff i t ht)
     (fun i => hpar i t ht) (hON t ht)
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
 
 end

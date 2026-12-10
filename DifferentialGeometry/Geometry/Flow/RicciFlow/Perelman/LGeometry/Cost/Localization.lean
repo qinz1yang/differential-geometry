@@ -20,18 +20,17 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 private theorem metric_upper_from_curvature
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (C T b : ℝ) (hb : 0 ≤ b) (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
       normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C)
@@ -55,7 +54,7 @@ private theorem metric_upper_from_curvature
 
 omit [I.Boundaryless] [CompactSpace M] in
 private theorem lagrangian_integrable
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T b : ℝ) (hb : 0 ≤ b) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (lRegularizedLagrangian S T α) volume 0 b := by
@@ -68,7 +67,7 @@ private theorem lagrangian_integrable
 
 omit [CompactSpace M] in
 private theorem action_upper_from_curvature
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (C T b : ℝ) (hb : 0 ≤ b) (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
       normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C)
@@ -88,13 +87,13 @@ private theorem action_upper_from_curvature
   have hE := integrableOn_inner_mfderiv_self_of_contMDiffOn (S.metric T) hα.contMDiffOn
     (a := 0) (b := b)
   have hEi : IntervalIntegrable (fun s => (S.metric T).inner (α s)
-      (lVelocity α s) (lVelocity α s)) volume 0 b := by
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s)) volume 0 b := by
     apply IntegrableOn.intervalIntegrable
-    simpa only [uIcc_of_le hb, lVelocity] using hE
+    simpa only [uIcc_of_le hb, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hE
   have hp : ∀ s ∈ Icc 0 b, lRegularizedLagrangian S T α s ≤
-      (Q / 2) * (S.metric T).inner (α s) (lVelocity α s) (lVelocity α s) + 2 * b ^ 2 * R := by
+      (Q / 2) * (S.metric T).inner (α s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s) + 2 * b ^ 2 * R := by
     intro s hs
-    have hm := metric_upper_from_curvature S hS C T b hb hreg hRm s hs (α s) (lVelocity α s)
+    have hm := metric_upper_from_curvature S hS C T b hb hreg hRm s hs (α s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α s)
     have hpot := lRegularizedPot_upper_rm S C T b hb hRm s hs (α s)
     change 2 * s ^ 2 * S.scalar (T - s ^ 2) (α s) ≤ 2 * b ^ 2 * R at hpot
     unfold lRegularizedLagrangian
@@ -107,11 +106,11 @@ private theorem action_upper_from_curvature
   change lRegularizedAction S T α 0 b ≤ _ at hi
   simp only [sub_zero, smul_eq_mul] at hi
   convert hi using 1
-  dsimp only [Q, R, curveEnergy, lVelocity]
+  dsimp only [Q, R, curveEnergy, DifferentialGeometry.Geometry.Metric.Defs.lVelocity]
   ring
 
 theorem exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (C T b r : ℝ) (hb : 0 < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
@@ -173,7 +172,7 @@ theorem exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound
     ring
 
 theorem exists_contMDiff_lCost_minimizer_in_ball_of_distance_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (C T b r : ℝ) (hb : 0 < b) (hr : 0 < r)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
@@ -185,7 +184,7 @@ theorem exists_contMDiff_lCost_minimizer_in_ball_of_distance_le
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α 0 = x ∧ α b = y ∧
       lLength S T (squareRootReparametrization α) 0 (b ^ 2) = lCost S T x y (b ^ 2) ∧
       ∀ s ∈ Icc 0 b, riemannianEDistOf (S.metric T) x (α s) < ENNReal.ofReal r := by
-  obtain ⟨α₀, hα₀, h0, h1, _, hgap⟩ := exists_contMDiff_curve_energy_eq_and_radius_bound
+  obtain ⟨α₀, hα₀, h0, h1, _, hgap⟩ := DifferentialGeometry.Geometry.Metric.CurveEnergy.exists_contMDiff_curve_energy_eq_and_radius_bound
     (S.metric T) (RiemannianMetricComplete.of_compact _) C b r hb hr x y hdist htime hsmall
   exact exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound S hS C T b r hb hreg hRm
     x y α₀ (hα₀.of_le (by simp)) h0 h1 hgap

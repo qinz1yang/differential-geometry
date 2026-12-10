@@ -167,7 +167,7 @@ theorem exists_capBall_twisted (b : T.Boundary) :
         apply Subtype.ext
         simp only
         rw [hS, hsign]
-      refine IsLocalDiffeomorphAt.of_eventuallyEq heqΦ ?_
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heqΦ ?_
       have hsrc : S (D x) ∈ (C.capBallChart b).chart.source := by
         rw [C.capBallChart_source, mem_ball_zero_iff, hS, norm_smul]
         have hDx := norm_lt_one_of_diffeo hfixS hball hx1
@@ -185,7 +185,7 @@ theorem exists_capBall_twisted (b : T.Boundary) :
           · exact hΦout y (not_le.mp hy1)
         · exact Filter.eventuallyEq_of_mem
             ((isOpen_lt continuous_const continuous_norm).mem_nhds h1) fun y hy => hΦout y hy
-      exact IsLocalDiffeomorphAt.of_eventuallyEq heqΦ (P.isLocalDiffeomorphAt _ _ ∞ hxP)
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heqΦ (P.isLocalDiffeomorphAt _ _ ∞ hxP)
   · intro x hx y hy hxy
     have hx' : ‖x‖ < 1 + e.radius := mem_ball_zero_iff.mp hx
     have hy' : ‖y‖ < 1 + e.radius := mem_ball_zero_iff.mp hy
@@ -330,7 +330,7 @@ theorem isLocalDiffeomorphAt_shellTwist
         fun y hy => ?_
       rw [shellTwist_of_le A J r hJ0 hr (le_of_lt hy)]
       cases sb <;> rfl
-    exact IsLocalDiffeomorphAt.of_eventuallyEq heq (L.toDiffeomorph.isLocalDiffeomorph x)
+    exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq (L.toDiffeomorph.isLocalDiffeomorph x)
   · push Not at hx
     have hx0 : x ≠ 0 := norm_ne_zero_iff.mp (by linarith)
     let P := Manifold.spherePolarChart (n := 2) poleS2
@@ -338,7 +338,7 @@ theorem isLocalDiffeomorphAt_shellTwist
     have heq : shellTwist A J r =ᶠ[𝓝 x] P ∘ G ∘ P.symm := by
       refine Filter.eventuallyEq_of_mem (isOpen_compl_singleton.mem_nhds hx0) fun y _ => ?_
       rfl
-    refine IsLocalDiffeomorphAt.of_eventuallyEq heq ?_
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq ?_
     have h1 : IsLocalDiffeomorphAt 𝓘(ℝ, E3) ((𝓡 2).prod 𝓘(ℝ)) ∞ P.symm x :=
       P.symm.isLocalDiffeomorphAt _ _ ∞ (show x ∈ P.target from hx0)
     have h2 := h1.comp _ _ (G.isLocalDiffeomorph _)

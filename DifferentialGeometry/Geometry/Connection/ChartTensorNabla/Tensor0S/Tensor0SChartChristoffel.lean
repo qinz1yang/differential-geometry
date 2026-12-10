@@ -25,14 +25,12 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -187,20 +185,20 @@ variable
 noncomputable def tensor0SChartChristoffelCorrection (s : ℕ) (α : M)
     (T : Π b : M, Tensor0SSpace s I b) (b : M) :
     TangentSpace I b →L[ℝ] Tensor0SSpace s I b :=
-  (Tensor0SNabla.tensor0SCovariantDerivative I M s cov T) b -
+  (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov T) b -
     tensor0SIntrinsicChartCLM (I := I) s α T b
 
 omit [CompleteSpace E] in
 lemma tensor0SChartChristoffelCorrection_def (s : ℕ) (α : M)
     (T : Π b : M, Tensor0SSpace s I b) (b : M) :
     tensor0SChartChristoffelCorrection (I := I) cov s α T b =
-      (Tensor0SNabla.tensor0SCovariantDerivative I M s cov T) b -
+      (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov T) b -
         tensor0SIntrinsicChartCLM (I := I) s α T b := rfl
 
 omit [CompleteSpace E] in
 theorem tensor0SCovariantDerivative_chart_decomp (s : ℕ) (α : M)
     (T : Π b : M, Tensor0SSpace s I b) (b : M) :
-    (Tensor0SNabla.tensor0SCovariantDerivative I M s cov T) b =
+    (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov T) b =
       tensor0SIntrinsicChartCLM (I := I) s α T b +
         tensor0SChartChristoffelCorrection (I := I) cov s α T b := by
   classical
@@ -210,7 +208,7 @@ theorem tensor0SCovariantDerivative_chart_decomp (s : ℕ) (α : M)
 omit [CompleteSpace E] in
 theorem tensor0SCovariantDerivative_chart_decomp_apply (s : ℕ) (α : M)
     (T : Π b : M, Tensor0SSpace s I b) (b : M) (v : TangentSpace I b) :
-    (Tensor0SNabla.tensor0SCovariantDerivative I M s cov T) b v =
+    (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov T) b v =
       tensor0SIntrinsicChartCLM (I := I) s α T b v +
         tensor0SChartChristoffelCorrection (I := I) cov s α T b v := by
   classical
@@ -222,7 +220,7 @@ theorem tensor0SCovariantDerivative_chart_decomp_vectorField
     (s : ℕ) (α : M)
     (T : Π b : M, Tensor0SSpace s I b)
     (X : Π b : M, TangentSpace I b) (b : M) :
-    (Tensor0SNabla.tensor0SCovariantDerivative I M s cov T) b (X b) =
+    (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov T) b (X b) =
       tensor0SIntrinsicChartCLM (I := I) s α T b (X b) +
         tensor0SChartChristoffelCorrection (I := I) cov s α T b (X b) :=
   tensor0SCovariantDerivative_chart_decomp_apply (I := I) cov s α T b (X b)

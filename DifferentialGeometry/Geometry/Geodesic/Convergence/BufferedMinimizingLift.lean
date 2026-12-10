@@ -56,10 +56,10 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -67,8 +67,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -77,13 +77,13 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [CompleteSpace M] in
 omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 private theorem edistOf_eq_ofReal_dist (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (x y : M) : riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (x y : M) : riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
   rw [riemannianEDistOf_eq_riemannianEDist g hNorm,
     ← IsRiemannianManifold.out (I := I), edist_dist]
 
 theorem intrinsicMinimizingGeodesic_mem_buffered_image
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam : lam ≤ 1 / 10)
     (hcpt : IsCompact (riemannianClosedBallOf h n 10))
     (hsrc : riemannianClosedBallOf h n 10 ⊆ j.source)
@@ -147,7 +147,7 @@ theorem intrinsicMinimizingGeodesic_mem_buffered_image
 
 theorem intrinsicMinimizingGeodesic_buffered_inverse
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam : lam ≤ 1 / 10)
     (hcpt : IsCompact (riemannianClosedBallOf h n 10))
     (hsrc : riemannianClosedBallOf h n 10 ⊆ j.source)
@@ -171,12 +171,12 @@ theorem intrinsicMinimizingGeodesic_buffered_inverse
     (congrArg (j.symm : M → N) heq.symm).trans (j.left_inv hxs)
   exact ⟨hleft.symm ▸ hx, hleft.symm ▸ hxs, (congrArg (j : N → M) hleft).trans heq⟩
 
-theorem isMetricNorm_euclideanMetric : IsMetricNorm (euclideanMetric (E := ℝ)) := by
+theorem isMetricNorm_euclideanMetric : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (euclideanMetric (E := ℝ)) := by
   intro x v
   rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
     Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
 
-instance BufferedMinimizingLift.realRiemannianContinuous :
+instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
   isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
@@ -213,4 +213,4 @@ theorem realBuffered_minimizing_lift {q : ℝ} (hq : q ∈ Metric.ball 0 3)
     (by norm_num : (0 : ℝ) ≤ 0) (by norm_num) (hball ▸ isCompact_closedBall 0 10) hsource
     (fun x hx v => by rw [heq]; simp) (fun x hx v => by rw [heq]; simp) hqr hw ht
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

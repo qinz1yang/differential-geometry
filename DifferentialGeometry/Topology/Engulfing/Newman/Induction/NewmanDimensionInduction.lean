@@ -38,7 +38,7 @@ theorem newmanConclusion_of_separated_faces
     image_uncoveredFaces_disjoint _ _ _ hsep
   obtain ⟨δ, hδ, hδavoid⟩ := exists_uncoveredFaces_avoidance_tolerance
     P.source P.target P.source_finite hH P.map P.obstacle_closed havoid
-  let H₀ := skeletalStage P.target R (q + 1) ∅
+  let H₀ := DifferentialGeometry.Topology.SimplicialComplex.Expansion.skeletalStage P.target R (q + 1) ∅
   let P₀ : NewmanProblem E M n p q :=
     { source := P.source
       fixed := P.fixed
@@ -58,7 +58,7 @@ theorem newmanConclusion_of_separated_faces
       localData := P.localData
       codimension := P.codimension
       connectivity := P.connectivity
-      decomposition := engulfingDecomposition_skeletalStage_empty _ _ _ _ hRH hR q }
+      decomposition := DifferentialGeometry.Topology.SimplicialComplex.Expansion.engulfingDecomposition_skeletalStage_empty _ _ _ _ hRH hR q }
   obtain ⟨g₀, h₀, hfix₀, hnear₀, hcover₀, hcompact₀⟩ :=
     hlower E P₀ (min (ε / 2) δ) (lt_min (half_pos hε) hδ)
   let Good : C(P.source.space, M) → Prop := fun g =>
@@ -67,25 +67,25 @@ theorem newmanConclusion_of_separated_faces
   have hGood₀ : Good g₀ := ⟨hfix₀,
     hδavoid g₀ (fun x => (hnear₀ x).trans_le (min_le_right _ _))⟩
   let : CompactSpace P.source.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces _ P.source_finite)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces _ P.source_finite)
   have hQcompact : IsCompact (Subtype.val ⁻¹' Q.space : Set P.source.space) :=
-    ((isCompact_space_of_finite_faces Q
+    ((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces Q
       (hH.subset (uncoveredFaces_faces_subset _ _ _ _))).isClosed.preimage
         continuous_subtype_val).isCompact
   have hstep : ∀ (F : Finset (Finset E)) (s : Finset E), s ∈ P.target.faces →
-      s.card = q + 1 → s ∉ (skeletalStage P.target R (q + 1) F).faces →
+      s.card = q + 1 → s ∉ (DifferentialGeometry.Topology.SimplicialComplex.Expansion.skeletalStage P.target R (q + 1) F).faces →
       ∀ (g : C(P.source.space, M)) (V : Set M), IsOpen V →
       NewmanConnectivity M V p → Good g →
-      P.obstacle ∪ g '' (Subtype.val ⁻¹' (skeletalStage P.target R (q + 1) F).space) ⊆ V →
-      g '' (Subtype.val ⁻¹' finiteSimplexBoundary s) ⊆ V →
+      P.obstacle ∪ g '' (Subtype.val ⁻¹' (DifferentialGeometry.Topology.SimplicialComplex.Expansion.skeletalStage P.target R (q + 1) F).space) ⊆ V →
+      g '' (Subtype.val ⁻¹' DifferentialGeometry.Topology.SimplicialComplex.Expansion.finiteSimplexBoundary s) ⊆ V →
       ∀ η : ℝ, 0 < η → ∃ (g' : C(P.source.space, M)) (h : M ≃ₜ M),
         Good g' ∧ (∀ x : P.source.space, x.1 ∈ P.fixed.space → g' x = g x) ∧
         (∀ x, dist (g' x) (g x) < η) ∧
         P.obstacle ∪ g' '' (Subtype.val ⁻¹'
-          (skeletalStage P.target R (q + 1) (insert s F)).space) ⊆ h '' V ∧
+          (DifferentialGeometry.Topology.SimplicialComplex.Expansion.skeletalStage P.target R (q + 1) (insert s F)).space) ⊆ h '' V ∧
         IsCompact (closure {x | h x ≠ x}) := by
     intro F s hs hcard hnew g V hV hconn hg hcovered _ η hη
-    let T := skeletalStage P.target R (q + 1) (insert s F)
+    let T := DifferentialGeometry.Topology.SimplicialComplex.Expansion.skeletalStage P.target R (q + 1) (insert s F)
     have hfixed : InjOn g (Subtype.val ⁻¹' P.fixed.space) := by
       intro x hx y hy hxy
       apply P.fixed_injective hx hy
@@ -110,16 +110,16 @@ theorem newmanConclusion_of_separated_faces
         localData := P.localData.withMap g hg.1
         codimension := P.codimension
         connectivity := hconn
-        decomposition := engulfingDecomposition_skeletalStage_insert _ _ _ _ _ hcard g
+        decomposition := DifferentialGeometry.Topology.SimplicialComplex.Expansion.engulfingDecomposition_skeletalStage_insert _ _ _ _ _ hcard g
           (fun x hx => hcovered (Or.inr ⟨x, hx, rfl⟩)) }
     have hsT : s ∈ T.faces :=
       ⟨hs, Or.inr (Or.inr ⟨s, Finset.mem_insert_self _ _, subset_rfl⟩)⟩
     have hother : ∀ t ∈ T.faces, t ≠ s →
         ∀ x : P.source.space, x.1 ∈ convexHull ℝ (t : Set E) → g x ∈ V := by
       intro t ht hts x hx
-      have htold := skeletalStage_mem_insert_of_ne P.target R (q + 1) F hcard ht hts
+      have htold := DifferentialGeometry.Topology.SimplicialComplex.Expansion.skeletalStage_mem_insert_of_ne P.target R (q + 1) F hcard ht hts
       exact hcovered (Or.inr ⟨x,
-        (skeletalStage P.target R (q + 1) F).convexHull_subset_space htold hx, rfl⟩)
+        (DifferentialGeometry.Topology.SimplicialComplex.Expansion.skeletalStage P.target R (q + 1) F).convexHull_subset_space htold hx, rfl⟩)
     have hsQ : s ∈ Q.faces := by
       refine ⟨hs, s, hs, ?_, subset_rfl⟩
       exact fun hsR => hnew ⟨hs, Or.inl hsR⟩
@@ -135,7 +135,7 @@ theorem newmanConclusion_of_separated_faces
     · exact fun x hx => (hfix x hx).trans (hg.1 x hx)
     · exact (hτcontrol g' (fun x _ => (hnear x).trans_le (min_le_right _ _))).2
     · exact fun x => (hnear x).trans_le (min_le_left _ _)
-  obtain ⟨g, h, hg, hfix, hnear, hcover, hcompact⟩ := exists_engulfing_of_skeletal_steps
+  obtain ⟨g, h, hg, hfix, hnear, hcover, hcompact⟩ := DifferentialGeometry.Topology.SimplicialComplex.Expansion.exists_engulfing_of_skeletal_steps
     P.source P.target R P.fixed hH (q + 1) hbound g₀ Good hGood₀
     (h₀.isOpenMap _ P.open_openSet) (fun V => NewmanConnectivity M V p)
     (P.connectivity.image h₀) (fun _ e hconn => hconn.image e) hcover₀ hstep (half_pos hε)
@@ -157,12 +157,12 @@ theorem relativeNewmanAt_succ
   classical
   obtain ⟨N, hsep⟩ := exists_barycentric_subdivision_separating P.source P.source_finite
     P.map P.open_openSet P.obstacle_closed P.obstacle_subset
-  let G := barycentricSubdivisionIter P.source N
-  let L := barycentricSubdivisionIter P.fixed N
-  let H := barycentricSubdivisionIter P.target N
-  have hGspace : G.space = P.source.space := barycentricSubdivisionIter_space _ _
-  have hLspace : L.space = P.fixed.space := barycentricSubdivisionIter_space _ _
-  have hHspace : H.space = P.target.space := barycentricSubdivisionIter_space _ _
+  let G := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter P.source N
+  let L := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter P.fixed N
+  let H := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter P.target N
+  have hGspace : G.space = P.source.space := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space _ _
+  have hLspace : L.space = P.fixed.space := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space _ _
+  have hHspace : H.space = P.target.space := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space _ _
   let e : G.space ≃ₜ P.source.space := Homeomorph.setCongr hGspace
   let f : C(G.space, M) := P.map.comp ⟨e, e.continuous⟩
   have hf (x : G.space) : f x = P.map ⟨x.1, hGspace ▸ x.2⟩ := rfl
@@ -179,11 +179,11 @@ theorem relativeNewmanAt_succ
     { source := G
       fixed := L
       target := H
-      source_finite := barycentricSubdivisionIter_finite_faces _ P.source_finite N
-      fixed_subcomplex := barycentricSubdivisionIter_faces_subset P.fixed_subcomplex N
-      target_subcomplex := barycentricSubdivisionIter_faces_subset P.target_subcomplex N
-      source_dimension := barycentricSubdivisionIter_face_card_le_nat _ P.source_dimension N
-      target_dimension := barycentricSubdivisionIter_face_card_le_nat _ P.target_dimension N
+      source_finite := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_finite_faces _ P.source_finite N
+      fixed_subcomplex := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_faces_subset P.fixed_subcomplex N
+      target_subcomplex := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_faces_subset P.target_subcomplex N
+      source_dimension := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_face_card_le_nat _ P.source_dimension N
+      target_dimension := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_face_card_le_nat _ P.target_dimension N
       map := f
       fixed_injective := hfixinj
       obstacle := P.obstacle
@@ -192,7 +192,7 @@ theorem relativeNewmanAt_succ
       open_openSet := P.open_openSet
       obstacle_subset := P.obstacle_subset
       localData := P.localData.refine G L hGspace
-        (barycentricSubdivisionIter_refines _ N) (by rw [hLspace]) f hf
+        (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_refines _ N) (by rw [hLspace]) f hf
       codimension := P.codimension
       connectivity := P.connectivity
       decomposition := P.decomposition.subdivide N f hf }

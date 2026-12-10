@@ -10,7 +10,7 @@ noncomputable section
 open MeasureTheory Set Manifold
 open scoped ENNReal ContDiff Manifold
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,7 +26,7 @@ theorem exists_integral_sq_chartDensity_mul_chartInverse_le
     (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ F : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) q),
+      ∀ F : Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I) (M := M) q),
         let x := fun z => (extChartAt I α).symm ((toEuclidean (E := E)).symm z)
         MemLp (fun z => chartDensity q α (x z) * F (x z)) 2 (volume.restrict Ω) ∧
           (∫ z in Ω, (chartDensity q α (x z) * F (x z)) ^ 2) ≤ C * ‖F‖ ^ 2 := by
@@ -41,9 +41,9 @@ theorem exists_integral_sq_chartDensity_mul_chartInverse_le
     (continuousOn_extChartAt_symm (I := I) α).comp e.symm.continuous.continuousOn
       (fun _ hz => ht hz)
   have hρ : ContinuousOn ρ (closure Ω) := by
-    apply (chartDensity_continuousOn q α).comp hxc
+    apply (Riemannian.chartDensity_continuousOn q α).comp hxc
     intro z hz
-    rw [trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     simpa only [x, extChartAt_source] using (extChartAt I α).map_target (ht hz)
   obtain ⟨B, hB⟩ := hΩc.exists_bound_of_continuousOn hρ
   let A : ℝ := max B 0
@@ -86,4 +86,4 @@ theorem exists_integral_sq_chartDensity_mul_chartInverse_le
     _ ≤ A ^ 2 * (‖R‖ ^ 2 * ‖F‖ ^ 2) := mul_le_mul_of_nonneg_left hUsq (sq_nonneg _)
     _ = _ := by ring
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Chart

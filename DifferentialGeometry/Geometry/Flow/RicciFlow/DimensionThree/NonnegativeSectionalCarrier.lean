@@ -12,13 +12,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Manifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree
 
-open DifferentialGeometry.Analysis (coefficientSectional coefficientRm04 coefficientGram
-  jet2_congr_of_eventuallyEq)
+open DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet (coefficientSectional)
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04 coefficientGram jet2_congr_of_eventuallyEq)
 
 section Germ
 
@@ -57,21 +57,21 @@ theorem exists_smooth_sectional_nonneg_of_finite_metric_of_boundarylessManifold
     (by simp)
   have hsec' : ∀ x (v w : TangentSpace 𝓘(ℝ, E) x), 0 ≤ g'.sectionalCurvature x v w := by
     intro x v w
-    rw [sectionalCurvature_finitePullback_interiorAtlas g g'
+    rw [DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_finitePullback_interiorAtlas g g'
       (fun y a b => DifferentialGeometry.Geometry.finitePullbackMetric_inner g Ψ hn _ y a b)
       x v w]
     exact hsec _ _ _
   obtain ⟨h', hh'⟩ := exists_smooth_sectional_nonneg_of_finite_metric (I := 𝓘(ℝ, E)) (M := M)
     hdim le_rfl g' hsec'
-  exact exists_sectionalBoundedBelow_of_diffeomorph (interiorAtlasDiffeomorph I ∞ (M := M)) h' hh'
+  exact Curvature.Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph (interiorAtlasDiffeomorph I ∞ (M := M)) h' hh'
 
 end Main
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree
 
 universe v
 

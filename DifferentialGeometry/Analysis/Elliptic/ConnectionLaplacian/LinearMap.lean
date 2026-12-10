@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Connection.Laplacian
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

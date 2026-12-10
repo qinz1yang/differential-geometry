@@ -12,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -96,4 +96,4 @@ theorem exists_crystallographic_normalizerDeck_axis (G : Subgroup (E3 ≃ᵃⁱ[
   exact crystallographic_normalizer_preserves_axis g.val.linearIsometryEquiv
     γ.val.linearIsometryEquiv ho (hpos g) (hconj γ) q hq hfixed
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

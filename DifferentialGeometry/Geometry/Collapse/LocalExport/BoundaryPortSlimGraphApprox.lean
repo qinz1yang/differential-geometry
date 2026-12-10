@@ -15,8 +15,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Q3Map
 
@@ -52,17 +50,17 @@ def stageDomain : BlockTag L Z → Set X
 
 theorem proj_map_apply_of_not_mem {t : Finset (BlockTag L Z)} {a : BlockTag L Z} (ha : a ∉ t)
     (p : X) : Collapse.projectedGlobalMap L Z t p a = 0 := by
-  simp only [Collapse.projectedGlobalMap, blockRestrict_apply, ha, ite_false]
+  simp only [Collapse.projectedGlobalMap, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ha, ite_false]
 
 theorem stage_projection_eq_block_map :
-    Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) = blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) := by
+    Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) = DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) := by
   funext p
   refine PiLp.ext fun t => ?_
   have hz : ∀ t, isZeroSlimTag L Z t = false → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
-      blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) p t := by
+      DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) p t := by
     intro t ht
     have hmem : t ∉ slimOrZeroTags L Z := by simp [slimOrZeroTags, ht]
-    rw [proj_map_apply_of_not_mem L Z hmem, blockMap_apply]
+    rw [proj_map_apply_of_not_mem L Z hmem, DifferentialGeometry.Geometry.Metric.blockMap_apply]
     rcases t with j | j | j | k | bb <;> simp_all [isZeroSlimTag, stageCutoff] <;> rfl
   have hq : ∀ t, isZeroSlimTag L Z t = true → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
       globalBlockMap L Z p t := by
@@ -78,11 +76,11 @@ theorem stage_projection_eq_block_map :
   · exact hz _ rfl
 
 theorem contMDiff_stage_projection (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
       (Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z)) := by
   rw [stage_projection_eq_block_map]
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
-  refine contMDiff_blockMap (U := stageDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
+  refine DifferentialGeometry.Geometry.Metric.contMDiff_blockMap (U := stageDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
     (fun i => ?_) (fun i => ?_)
   · rcases i with j | j | j | i | bb
     · exact isOpen_empty
@@ -140,7 +138,7 @@ theorem mvfderiv_stage_projection_apply (hΔ : 0 < Δ) (he : e ≤ 1 / 8) (x : X
     (w : TangentSpace 𝓘(ℝ, E3) x) (t : BlockTag L Z) :
     mvfderiv 𝓘(ℝ, E3) (Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z)) x w t =
       mvfderiv 𝓘(ℝ, E3)
-        (fun y => blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) y t) x w := by
+        (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) y t) x w := by
   have hF := (contMDiff_stage_projection L Z hΔ he x).mdifferentiableAt (by simp)
   rw [stage_projection_eq_block_map] at hF ⊢
   exact DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply hF w t
@@ -162,12 +160,12 @@ variable (Q : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K
 
 theorem slim_graph_approx_tag_eq_zero (t : BlockTag Q Z) {x : X}
     (hx : x ∉ tsupport (stageCutoff Q Z t)) (w : TangentSpace 𝓘(ℝ, E3) x) :
-    blockMap (blockRadius Q Z) (stageCutoff Q Z)
+    DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z) (stageCutoff Q Z)
         (blockCoord Q Z) x t = 0 ∧
-      mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius Q Z)
+      mvfderiv 𝓘(ℝ, E3) (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z)
         (stageCutoff Q Z) (blockCoord Q Z) y t) x w = 0 := by
   refine ⟨?_, DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply_eq_zero_of_notMem_tsupport hx w⟩
-  rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
+  rw [DifferentialGeometry.Geometry.Metric.blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
 
 theorem slim_graph_approx_slim_tag (hΔ : 1 ≤ Δ) (i j : Q.slim.finite_centres.toFinset) {x : X}
@@ -178,11 +176,11 @@ theorem slim_graph_approx_slim_tag (hΔ : 1 ≤ Δ) (i j : Q.slim.finite_centres
     (hder : |ρ j.1 / ρ i.1 * mvfderiv 𝓘(ℝ, E3)
       (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x w - σ * dη| ≤ θ * ν)
     (hdv : |σ * dη| ≤ 2 * ν) :
-    ‖(ρ i.1)⁻¹ • blockMap (blockRadius Q Z) (stageCutoff Q Z)
+    ‖(ρ i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z) (stageCutoff Q Z)
         (blockCoord Q Z) x (.inr (.inl j)) -
       sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (σ * a + c))‖ ≤
         4 * sgpBlockBound * θ ∧
-    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius Q Z)
+    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z)
         (stageCutoff Q Z) (blockCoord Q Z) y (.inr (.inl j)))
         x w -
       sgpBlockEmbed (fderiv ℝ (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1)) (σ * a + c)
@@ -200,7 +198,7 @@ theorem slim_graph_approx_slim_tag (hΔ : 1 ≤ Δ) (i j : Q.slim.finite_centres
   have hU : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
       (fun y => ρ j.1 / ρ i.1 * (Q.slim.centre j.1 hj).coord y) x :=
     hηd.const_smul (ρ j.1 / ρ i.1)
-  have heq : (fun y => blockMap (blockRadius Q Z)
+  have heq : (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z)
       (stageCutoff Q Z) (blockCoord Q Z) y (.inr (.inl j)))
         =ᶠ[𝓝 x]
       fun y => ρ i.1 • sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1)
@@ -230,11 +228,11 @@ theorem slim_graph_approx_zero_tag (i : Q.slim.finite_centres.toFinset) (k : Z.f
       mvfderiv 𝓘(ℝ, E3) (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x w -
         σ * dη| ≤ θ * ν)
     (hdv : |σ * dη| ≤ 2 * ν) :
-    ‖(ρ i.1)⁻¹ • blockMap (blockRadius Q Z) (stageCutoff Q Z)
+    ‖(ρ i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z) (stageCutoff Q Z)
         (blockCoord Q Z) x (.inr (.inr (.inr (.inl k)))) -
       sgpBlockEmbed (zeroModelBlock ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius /
         ρ i.1) (σ * a + c))‖ ≤ 4 * sgpBlockBound * θ ∧
-    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius Q Z)
+    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z)
         (stageCutoff Q Z) (blockCoord Q Z) y
         (.inr (.inr (.inr (.inl k))))) x w -
       sgpBlockEmbed (fderiv ℝ (zeroModelBlock ((Z.zero k.1
@@ -248,7 +246,7 @@ theorem slim_graph_approx_zero_tag (i : Q.slim.finite_centres.toFinset) (k : Z.f
   have hB0 : 0 ≤ sgpBlockBound := by linarith [one_le_sgpBlockBound]
   have hU : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => Zk.radius / ρ i.1 * Zk.radial y) x :=
     hrad.const_smul (Zk.radius / ρ i.1)
-  have heq : (fun y => blockMap (blockRadius Q Z)
+  have heq : (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z)
       (stageCutoff Q Z) (blockCoord Q Z) y
         (.inr (.inr (.inr (.inl k))))) =ᶠ[𝓝 x]
       fun y => ρ i.1 • sgpBlockEmbed (zeroModelBlock (Zk.radius / ρ i.1)
@@ -299,7 +297,7 @@ theorem tag_weight_nonneg
 theorem norm_le_of_active_block_weight
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
-    (i : L.slim.finite_centres.toFinset) (A : BlockSpace (fun _ : BlockTag L Z => ℝ²)) {κ Nc : ℝ}
+    (i : L.slim.finite_centres.toFinset) (A : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) {κ Nc : ℝ}
     (hA : ∀ t, ‖A t‖ ≤ κ * tagWeight L Z i t)
     (huniq : ∀ k₁ (hk₁ : k₁ ∈ Z.centres) k₂ (hk₂ : k₂ ∈ Z.centres),
       zeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₁ hk₁ → zeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₂ hk₂ →
@@ -430,12 +428,12 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
         zsgn k * mvfderiv 𝓘(ℝ, E3)
           (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w| ≤ θ * ν)
     (t : BlockTag Q Z) :
-    ‖(ρ i.1)⁻¹ • blockMap (blockRadius Q Z) (stageCutoff Q Z)
+    ‖(ρ i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z) (stageCutoff Q Z)
         (blockCoord Q Z) x t -
       fullTag Q Z i sgn c zsgn zc t
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ ≤
         4 * sgpBlockBound * θ * tagWeight Q Z i t ∧
-    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius Q Z)
+    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z)
         (stageCutoff Q Z) (blockCoord Q Z) y t) x w -
       fderiv ℝ (fullTag Q Z i sgn c zsgn zc t)
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
@@ -449,7 +447,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
     mul_nonneg (mul_nonneg (by norm_num) (zero_le_one.trans hB)) hθ0
   have hκν : 0 ≤ 4 * sgpBlockBound * θ * ν := mul_nonneg hκ hν
   have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := mul_pos (by norm_num) hΔ0
-  set Fq := blockMap (blockRadius Q Z) (stageCutoff Q Z)
+  set Fq := DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z) (stageCutoff Q Z)
     (blockCoord Q Z) with hFq
   have hdv : ∀ σ : ℝ, |σ| ≤ 1 → |σ * mvfderiv 𝓘(ℝ, E3)
       (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w| ≤ 2 * ν := by
@@ -480,12 +478,12 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
     rw [hz]
     simp [tsupport]
   have hown :
-    ‖(ρ i.1)⁻¹ • blockMap (blockRadius Q Z) (stageCutoff Q Z)
+    ‖(ρ i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z) (stageCutoff Q Z)
         (blockCoord Q Z) x (.inr (.inl i)) -
       fullTag Q Z i sgn c zsgn zc (.inr (.inl i))
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ ≤
         4 * sgpBlockBound * θ * tagWeight Q Z i (.inr (.inl i)) ∧
-    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius Q Z)
+    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z)
         (stageCutoff Q Z) (blockCoord Q Z) y (.inr (.inl i))) x w -
       fderiv ℝ (fullTag Q Z i sgn c zsgn zc (.inr (.inl i)))
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
@@ -502,7 +500,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
     have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (Q.slim.centre i.1 hi).coord x :=
       ((Q.slim.centre i.1 hi).contMDiffOn_coord.contMDiffAt
         (isOpen_ball.mem_nhds hxL)).mdifferentiableAt (by simp)
-    have heq : (fun y => blockMap (blockRadius Q Z)
+    have heq : (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius Q Z)
         (stageCutoff Q Z) (blockCoord Q Z) y (.inr (.inl i))) =ᶠ[𝓝 x]
         fun y => ρ i.1 • sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) 1
           ((Q.slim.centre i.1 hi).coord y)) := by

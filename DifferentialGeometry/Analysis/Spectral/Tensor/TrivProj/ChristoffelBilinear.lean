@@ -6,22 +6,18 @@ public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -40,10 +36,10 @@ noncomputable def chartChristoffelBilin
   ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
       ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-            (chartChristoffel (I := I) g α i j k (extChartAt I α b) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -53,17 +49,17 @@ lemma chartChristoffelBilin_apply
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) j *
-                chartChristoffel (I := I) g α i j k (extChartAt I α b)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) i *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w) j *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
   classical
   simp only [chartChristoffelBilin, sum_apply, ContinuousLinearMap.smulRight_apply,
     smul_apply, smul_smul, mul_assoc]; rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
 end

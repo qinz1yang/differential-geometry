@@ -22,7 +22,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Coordinates
+namespace DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem
 
 variable {n : WithTop ℕ∞}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -48,4 +48,4 @@ theorem exists_diffeomorph_of_bijective_mfderiv (hn : 1 ≤ n) (hn' : n ≠ ∞)
     ∃ Φ : M ≃ₘ^n⟮I, J⟯ N, ⇑Φ = f :=
   ⟨(isLocalDiffeomorph_of_bijective_mfderiv hn hn' hf hbij).diffeomorphOfBijective hf', rfl⟩
 
-end DifferentialGeometry.Coordinates
+end DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem

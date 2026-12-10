@@ -35,12 +35,9 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 theorem exists_norm_ccTensorToHs_three_le_iteratedDeriv
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
@@ -49,7 +46,7 @@ theorem exists_norm_ccTensorToHs_three_le_iteratedDeriv
       (∀ j ≤ 4, ∀ x ∈ Set.Icc (0 : ℝ) 1,
         |iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 S.toSection
           (y : AddCircle (1 : ℝ))) x| ≤ B) →
-      ‖ccTensorToHs g 0 3 S‖ ≤ C * B := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 3 S‖ ≤ C * B := by
   simpa only [show 2 * (2 : ℕ) = 4 by norm_num] using
     exists_norm_sobolev_le_iteratedDeriv_sup_of_le_even g 2
       (by norm_num : (3 : ℝ) ≤ 4)
@@ -63,7 +60,7 @@ theorem exists_norm_sub_ccTensorToHs_three_le_iteratedDeriv
           (y : AddCircle (1 : ℝ))) x -
           iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 T.toSection
             (y : AddCircle (1 : ℝ))) x| ≤ B) →
-      ‖ccTensorToHs g 0 3 S - ccTensorToHs g 0 3 T‖ ≤ C * B := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 3 S - TensorHilbert.CovariantJet.ccTensorToHs g 0 3 T‖ ≤ C * B := by
   simpa only [show 2 * (2 : ℕ) = 4 by norm_num] using
     exists_norm_sub_sobolev_le_iteratedDeriv_sup_of_le_even g 2
       (by norm_num : (3 : ℝ) ≤ 4)

@@ -25,9 +25,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncien
 
 open Filter Set
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (intrinsicReducedVolume)
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -35,7 +34,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+  {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
 local instance AncientRegularPoleMonotonicity.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceAncientRegularPoleMonotonicity : ChartedSpace H F.M := F.charted

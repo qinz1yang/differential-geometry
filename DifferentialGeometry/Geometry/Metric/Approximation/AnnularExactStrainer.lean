@@ -8,14 +8,15 @@ public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
 public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
 
+open DifferentialGeometry.Geometry.Comparison
+
 public section
 
 set_option autoImplicit false
 
 open Set Metric Real
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature
     {κ s c θ : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s) (hc : 0 ≤ c) (hcs : c ≤ 2 * s)
@@ -64,9 +65,9 @@ theorem exists_annular_strainer_angle {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1
     ((hev.filter_mono nhdsWithin_le_nhds).and (Ioc_mem_nhdsGT one_pos)).exists
   exact ⟨θ, hθ'.1, hθ'.2, hθ⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -76,7 +77,7 @@ theorem exists_annular_strainer_endpoints_of_angle {σ θ : ℝ} (hσ : 0 < σ)
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
         ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (p : X) (o : C) (H : RadialConeData o) {δ : ℝ} (φ : KleinerLottApprox p o δ)
+    (p : X) (o : C) (H : RadialConeData o) {δ : ℝ} (φ : KleinerLottApproximation.KleinerLottApprox p o δ)
     (hδ1 : δ < 1 / 100) (hδ2 : δ < (1 - cos θ) / 600)
     (hcomp : fourPointComparison ((1 / 60) ^ 2) (ball p 21))
     (q : X) (hq1 : 1 / 10 ≤ dist p q) (hq2 : dist p q ≤ 10)
@@ -185,7 +186,7 @@ theorem exists_annular_exact_scale_strainer {σ : ℝ} (hσ : 0 < σ) (hσone : 
       (∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
         Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
           ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
-      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApprox p o δ →
+      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ →
       δ < δσ → fourPointComparison ((1 / 60) ^ 2) (ball p 21) →
       ∀ q : X, 1 / 10 ≤ dist p q → dist p q ≤ 10 → ∀ lam : ℝ, Λσ ≤ lam →
       ∃ a b z : X,
@@ -241,4 +242,4 @@ theorem exists_annular_exact_scale_strainer {σ : ℝ} (hσ : 0 < σ) (hσone : 
   rw [harg]
   exact hfinal
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

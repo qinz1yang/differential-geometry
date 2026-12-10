@@ -13,31 +13,30 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-theorem selection_htime {R0 r : ℝ} (hR0 : 0 < R0) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.selection_htime {R0 r : ℝ} (hR0 : 0 < R0) :
     2 * (Real.sqrt (R0 * r ^ 2) / 4) ^ 2 / R0 ≤ r ^ 2 / 2 := by
   rw [div_pow, Real.sq_sqrt (by positivity)]
   rw [div_le_div_iff₀ hR0 (by norm_num)]
   nlinarith [sq_nonneg r]
 
-theorem selection_hspace {R0 r : ℝ} (hR0 : 0 < R0) (hr : 0 < r) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.selection_hspace {R0 r : ℝ} (hR0 : 0 < R0) (hr : 0 < r) :
     2 * (Real.sqrt (R0 * r ^ 2) / 4) / Real.sqrt R0 ≤ r / 2 := by
   rw [Real.sqrt_mul hR0.le, Real.sqrt_sq hr.le]
   have hs : 0 < Real.sqrt R0 := Real.sqrt_pos.mpr hR0
   rw [div_le_div_iff₀ hs (by norm_num)]
   nlinarith
 
-theorem selection_step (H : ObservedHistory.{u}) (q : CutoffParameters)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.selection_step (H : EventData.ObservedHistory.{u}) (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -91,11 +90,11 @@ theorem selection_step (H : ObservedHistory.{u}) (q : CutoffParameters)
     div_pos (Real.sqrt_pos.mpr (by positivity)) (by norm_num)
   have hsel := H.exists_localized_canonical_time_control_point_selection q hC1 hC2 hCtime hanti
     hcanonical hderivative T p r A _ hr hA hL aSeed haT haSeed seedTrace x hx hR hbad
-    (selection_htime hR) (selection_hspace hR hr)
+    (EventData.ObservedHistory.selection_htime hR) (EventData.ObservedHistory.selection_hspace hR hr)
   obtain ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, -, hwin, -, -, hgood⟩ := hsel
   exact ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, hwin, hgood⟩
 
-theorem window_of_large_L {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.window_of_large_L {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
     (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) (hL : max 1 T' ≤ L) :
     Tn - r ^ 2 / 2 ≤ s - T' / Q := by
   have h1 : 1 ≤ L := (le_max_left _ _).trans hL
@@ -104,13 +103,13 @@ theorem window_of_large_L {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
   have : T' / Q ≤ L ^ 2 / Q := div_le_div_of_nonneg_right hL2 hQ.le
   linarith
 
-theorem window_room {Tn s L Q r : ℝ} (hQ : 0 < Q) (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.window_room {Tn s L Q r : ℝ} (hQ : 0 < Q) (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) :
     L * L ≤ Q * (s - (Tn - r ^ 2 / 2)) := by
   have h : L ^ 2 / Q ≤ s - (Tn - r ^ 2 / 2) := by linarith
   rw [div_le_iff₀ hQ] at h
   nlinarith
 
-theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffParameters)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.selection_of_bad_sequence {Kh : ℕ → EventData.ObservedHistory.{u}} (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : ∀ n, AntitoneOn (q n).neckRadius (Ici 0))
@@ -162,7 +161,7 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) - T / R n) ∧
       Tendsto (fun n => R n * ((σ n : ℝ) - ((Tn n : ℝ) - r n ^ 2 / 2))) atTop atTop ∧
       Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop := by
-  have key := fun n => selection_step (Kh n) (q n) hC1 hC2 hCtime (hanti n) (hcanonical n)
+  have key := fun n => EventData.ObservedHistory.selection_step (Kh n) (q n) hC1 hC2 hCtime (hanti n) (hcanonical n)
     (hderivative n) (Tn n) (pT n) (r n) A (hr n) hA (aSeed n) (haT n) (haSeed n) (seedTrace n)
     (x n) (hx n) (hR n) (hbad n)
   choose σ has hsT y hsel hQ hRQ hQρ hwin hgood using key
@@ -174,7 +173,7 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
       metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n) := by
     intro T hT
     filter_upwards [hL.eventually_ge_atTop (max 1 T)] with n hn
-    exact window_of_large_L (hQ n) (hwin n) hn
+    exact EventData.ObservedHistory.window_of_large_L (hQ n) (hwin n) hn
   refine ⟨σ, y, fun n => metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
     (y n), hsT, has, fun n => Real.sqrt (R0 n * r n ^ 2) / 4, fun _ => rfl, hQ, hRQ, hQρ, hL,
     hsel, hgood, ?_, hwin', ?_, ?_⟩
@@ -184,7 +183,7 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
     rw [haSeed n]
     linarith
   · refine tendsto_atTop_mono (fun n => ?_) (hL.atTop_mul_atTop₀ hL)
-    exact window_room (hQ n) (hwin n)
+    exact EventData.ObservedHistory.window_room (hQ n) (hwin n)
   · have h200 : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 200) atTop atTop :=
       tendsto_sqrt_div_atTop hdiv (by norm_num)
     refine tendsto_atTop_mono (fun n => ?_) h200

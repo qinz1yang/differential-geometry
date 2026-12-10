@@ -8,14 +8,12 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNormBo
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -125,7 +123,7 @@ private theorem ricciEigen3_core
         RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
           l1 l2 l3 basis := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
@@ -135,8 +133,8 @@ private theorem ricciEigen3_core
   let T := ricciEndAt (I := I) g Ric
   have hT : T.IsSymmetric := by
     intro X Y
-    rw [MetricFiberData.toCore_inner D (T X) Y,
-      MetricFiberData.toCore_inner D X (T Y)]
+    rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (T X) Y,
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D X (T Y)]
     change g.inner x (T X) Y = g.inner x X (T Y)
     calc
       g.inner x (T X) Y = Ric (vec2 X Y) := by
@@ -155,10 +153,10 @@ private theorem ricciEigen3_core
     intro i j
     have hinner :
         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
     have hob := ob.inner_eq_ite i j
     change g.inner x (basis i) (basis j) = delta3 i j
-    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x)
       (basis i) (basis j)]
     change D.inner (basis i) (basis j) = delta3 i j
     change D.inner (ob i) (ob j) = delta3 i j
@@ -188,10 +186,10 @@ private theorem ricciEigen3_core
                   change g.inner x (ob i) (ob j) = delta3 i j
                   have hinner :
                       Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-                    MetricFiberData.toCore_inner D (ob i) (ob j)
+                    DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
                   have hob := ob.inner_eq_ite i j
-                  rw [← TangentMetricData.realizes_inner
-                    (tangentMetricData (I := I) g x) (ob i) (ob j)]
+                  rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+                    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) (ob i) (ob j)]
                   change D.inner (ob i) (ob j) = delta3 i j
                   rw [← hinner]
                   simpa [delta3] using hob
@@ -281,7 +279,7 @@ theorem metricTrace_eq_ricciEnd
       LinearMap.trace Real (TangentSpace I x)
         (ricciEndAt (I := I) g Ric) := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
@@ -291,20 +289,20 @@ theorem metricTrace_eq_ricciEnd
   let b := stdOrthonormalBasis Real (TangentSpace I x)
   have hinner (a c : TangentSpace I x) : inner Real a c = g.inner x a c := by
     change D.inner a c = g.inner x a c
-    exact TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) a c
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) a c
   have horth : ∀ i j : Fin (Module.finrank Real (TangentSpace I x)),
       g.inner x (b.toBasis i) (b.toBasis j) = if i = j then 1 else 0 := by
     intro i j
     rw [← hinner]
     exact b.inner_eq_ite i j
-  have hinv : MetricInverseInBasis (I := I) g x b.toBasis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) g b.toBasis horth
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x b.toBasis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g b.toBasis horth
   rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
     (I := I) g b.toBasis
-    (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv]
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv]
   rw [LinearMap.trace_eq_sum_inner (ricciEndAt (I := I) g Ric) b]
-  simp only [identityInvMetric, diagonalInvMetric, ite_mul, one_mul, zero_mul,
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
   apply Finset.sum_congr rfl
   intro i _
@@ -320,7 +318,7 @@ theorem metricTrace_pos_of_posDef
       0 < Ric (vec2 (I := I) v v)) :
     0 < DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) g Ric := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
@@ -485,7 +483,7 @@ theorem coordInner0S_four_delta3_eq_standardRmNormSq3
   unfold coordInner0S
   rw [sum_delta3_slots4_contract]
   rw [sum_fin_four_fun]
-  unfold standardRmNormSq3 standardRmCompAt rm04CompAt component0S
+  unfold standardRmNormSq3 standardRmCompAt rm04CompAt TensorField.Coordinates.component0S
     tensor0SComponent DifferentialGeometry.Geometry.Curvature.slots4
   simp [Fin.sum_univ_three]
 
@@ -496,7 +494,7 @@ theorem normSq0S_four_eq_standardRmNormSq3
     (horth : OrthonormalBasisAt (I := I) g x basis) :
     normSq0S (I := I) g x 4 Rm04 =
       standardRmNormSq3 (standardRmCompAt (I := I) basis Rm04) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
     orthonormal_invBasis3 (I := I) g basis horth
   rw [normSq0S_eq_coord (I := I) g x 4 basis delta3 hinv Rm04]
   exact coordInner0S_four_delta3_eq_standardRmNormSq3 (I := I)
@@ -733,7 +731,7 @@ theorem scalarRealizesRicciTraceAt_delta3 {x : M}
       Ric DifferentialGeometry.Geometry.Curvature.delta3 basis := by
   classical
   have hinv :
-      Tensor0SBundle.MetricInverseInBasis (I := I) g x basis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   unfold DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt

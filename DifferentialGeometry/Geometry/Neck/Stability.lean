@@ -16,13 +16,12 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 private theorem exists_spatialNeck_at_coordinate_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)
     (hreserve : 13000 * eps ≤ alpha) (u : Sphere 2)
     (hshift : |a| * eps ≤ 1 / 2) :
@@ -56,8 +55,8 @@ private theorem exists_spatialNeck_at_coordinate_of_tolerance
 
 theorem exists_neck_of_tendsto_centers
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {ι : Type*} {l : Filter ι} [l.NeBot]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {ι : Type*} {l : Filter ι} [l.NeBot]
     {x : ι → M} {p : M} (hx : Tendsto x l (𝓝 p))
     {eps alpha : ℝ} (hsmall : alpha < 1 / 11) (hreserve : 13000 * eps ≤ alpha)
     (hnecks : ∀ᶠ n in l, Nonempty (SpatialNeck g eps (x n))) :
@@ -78,7 +77,7 @@ theorem exists_neck_of_tendsto_centers
   have hdist : ∀ᶠ n in l, riemannianEDistOf g (x n) p < ENNReal.ofReal r := by
     have hc : Tendsto (fun y : M => riemannianEDistOf g p y)
         (𝓝 p) (𝓝 (riemannianEDistOf g p p)) :=
-      (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g p).tendsto p
+      (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g p).tendsto p
     rw [riemannianEDistOf_self] at hc
     exact ((hc.comp hx).eventually (Iio_mem_nhds (ENNReal.ofReal_pos.mpr hr))).mono
       (fun n hn => (riemannianEDistOf_comm g (x n) p).trans_lt hn)

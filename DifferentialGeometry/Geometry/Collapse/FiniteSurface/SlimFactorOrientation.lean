@@ -20,11 +20,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Splitting DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Manifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
   SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
@@ -44,7 +44,7 @@ variable {M : Type*} [instMetricM : MetricSpace M] [instChartedM : ChartedSpace 
   [instRiemannianM : IsRiemannianManifold 𝓘(ℝ, E3) M] [instCompleteM : CompleteSpace M]
   [instContinuousM : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-  {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+  {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
   {Y : Type*} [instMetricY : MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
   {c : SlimChart g hEnorm Δ σ α} {K : ℕ}
@@ -120,7 +120,7 @@ theorem SlimSurfaceFactor.product_eq_carrier {P : SlimProductModel c K}
   let slimZeroCharts := splittingFactorChartedSpace P.G hk P.enorm P.e
   let slimZeroManifold := splittingFactor_isManifold_one P.G hk P.enorm P.e
   funext q
-  rw [splittingProductDiffeomorph_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Approximation.splittingProductDiffeomorph_apply]
   change _ = P.e.symm (toLp 2 (q.1, (P.e (Q.zeroCarrier P q.2).val).snd))
   rw [Q.zeroCarrier_val, IsometryEquiv.apply_symm_apply]
   rfl

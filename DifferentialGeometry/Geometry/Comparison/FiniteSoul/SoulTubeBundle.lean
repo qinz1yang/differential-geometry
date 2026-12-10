@@ -32,11 +32,11 @@ noncomputable section
 open Bundle Set Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Point
 
@@ -232,7 +232,7 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
   · rw [h2] at hslice
     obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier g hr2 hnorm hdim hSc ⟨hSne.some,
       hSne.some_mem⟩ hslice
-    let _ := DifferentialGeometry.Geometry.Topology.embeddedSliceChartedSpace hShat
+    let _ := DifferentialGeometry.Geometry.Comparison.Soul.embeddedSliceChartedSpace hShat
     obtain ⟨hc, ht, hm, b, hb, hbinj, hbS, R, hRb, hR⟩ := hrest
     have instC_LFR49 : CompactSpace Shat := hc
     have instT_LFR49 : T2Space Shat := ht
@@ -240,4 +240,4 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
     exact finish hslice (by norm_num) (EB := Fin 2 → ℝ) (Module.finrank_fin_fun ℝ) b hb hbinj hbS
       ⟨R, hRb, hR⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

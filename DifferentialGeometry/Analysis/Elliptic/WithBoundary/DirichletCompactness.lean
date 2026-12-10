@@ -14,11 +14,11 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -31,7 +31,7 @@ abbrev DirichletCompactness.halfSpaceModel (n : ℕ) [NeZero n] :
 
 variable [T2Space M] [CompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -183,7 +183,7 @@ theorem exists_smoothScalarDirichlet_wkpNormChart_bound
             (n := n) (M := M) 1 2 s.toFun ≤
           ENNReal.ofReal C * ENNReal.ofReal ‖s‖ := by
   obtain ⟨C₀, hC₀_nonneg, hC₀_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.EquivalenceReverse.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
       (n := n) (M := M) g
   refine ⟨2 * C₀, mul_nonneg (by norm_num) hC₀_nonneg, ?_⟩
   intro s
@@ -411,7 +411,7 @@ theorem H1ComplDirichletToLp_isCompactOperator
     rw [← h_s_isometric k]
     linarith [h_x_norm k]
   obtain ⟨C₀, hC₀_nonneg, hC₀_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.EquivalenceReverse.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
       (n := n) (M := M) g
   have h_wkp_bound : ∀ k : ℕ,
       DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
@@ -532,10 +532,10 @@ theorem resolventDirichletL2_isCompactOperator
     ((fun v => H1ComplDirichletToLp g v) ∘ fun f => resolventDirichlet g f)
   exact (H1ComplDirichletToLp_isCompactOperator g).comp_clm (resolventDirichlet g)
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end

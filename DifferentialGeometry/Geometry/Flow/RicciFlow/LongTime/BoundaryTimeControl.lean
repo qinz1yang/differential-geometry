@@ -11,16 +11,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_position (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon) :
     (∃ j : Fin H.eventCount, H.time j.castSucc < (σ : ℝ) ∧ (σ : ℝ) < H.time j.succ) ∨
@@ -138,6 +139,6 @@ theorem exists_strictMono_interior_or_boundary {Kh : ℕ → ObservedHistory.{u}
         (σ := fun n => σ (ψ n)) (y := fun n => y (ψ n)) (fun n => Or.inr (h n))
         (fun n => hsel (ψ n)) n)⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

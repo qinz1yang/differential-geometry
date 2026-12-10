@@ -15,20 +15,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -61,14 +59,14 @@ theorem blockProjection_eq_blockRestrict_stageTags_one (x : W.pieceInterior ⊤)
     letI := S.family.instMetricC
     Collapse.projectedGlobalMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
       (zeroSlimEdgeTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x =
-      (blockRestrict (S.stageTags 1) (S.interiorMapOn x) :
-        BlockSpace (fun _ : S.IntTag => ℝ²)) := by
+      (DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn x) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) := by
   unfold Collapse.projectedGlobalMap
   rw [← S.interiorMapOn_eq_cgpGlobalMap]
   exact DifferentialGeometry.Analysis.blockRestrict_congr _ _ (S.stageTags_one_eq_edgeModelBlockTags) _
 
 def edgeModelOf (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ) :
-    ℝ → BlockSpace (fun _ : S.IntTag => ℝ²) :=
+    ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   letI := S.family.instMetricN
@@ -92,7 +90,7 @@ theorem edgeModelOf_own (u : ℝ) :
   edgeModelGraph_own_block S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c a rfl u
 
 theorem edgeModelOf_blockRestrict (u : ℝ) :
-    blockRestrict (S.stageTags 1) (S.edgeModelOf a sgn c u) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.edgeModelOf a sgn c u) =
       S.edgeModelOf a sgn c u := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -132,7 +130,7 @@ theorem edgeValue_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
           (zeroSlimEdgeTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x -
         edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i.1 sgn c
           (S.family.edgeB.coord i.1 x)‖ < eg) :
-    ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
+    ‖(S.rho i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
       S.edgeModelOf i sgn c (S.edgeEta i.1 x)‖ < eg := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hpoint := S.blockProjection_eq_blockRestrict_stageTags_one x
@@ -157,7 +155,7 @@ theorem edgeDerivUnit_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
             (mvfderiv 𝓘(ℝ, E3) (S.family.edgeB.coord i.1) x w)‖ < eg) :
     ∀ w : TangentSpace 𝓘(ℝ, E3) x, (S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w = 1 →
       ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-          (fun y => blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
+          (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
         fderiv ℝ (S.edgeModelOf i sgn c) (S.edgeEta i.1 x)
           (mvfderiv 𝓘(ℝ, E3) (S.edgeEta i.1) x w)‖ < eg := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
@@ -169,12 +167,12 @@ theorem edgeDeriv_homog (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
     {x : W.pieceInterior ⊤} {eg : ℝ}
     (h : ∀ w : TangentSpace 𝓘(ℝ, E3) x, (S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w = 1 →
       ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-          (fun y => blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
+          (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
         fderiv ℝ (S.edgeModelOf i sgn c) (S.edgeEta i.1 x)
           (mvfderiv 𝓘(ℝ, E3) (S.edgeEta i.1) x w)‖ < eg) :
     ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-          (fun y => blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
+          (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
         fderiv ℝ (S.edgeModelOf i sgn c) (S.edgeEta i.1 x)
           (mvfderiv 𝓘(ℝ, E3) (S.edgeEta i.1) x w)‖ ≤
         eg * Real.sqrt ((S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w) := by
@@ -183,7 +181,7 @@ theorem edgeDeriv_homog (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
   intro w
   refine DifferentialGeometry.Analysis.norm_le_mul_sqrt_of_unit
     (fun w => (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-      (fun y => blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
+      (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
         fderiv ℝ (S.edgeModelOf i sgn c) (S.edgeEta i.1 x)
           (mvfderiv 𝓘(ℝ, E3) (S.edgeEta i.1) x w))
     (fun w => (S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w) ?_ ?_ ?_ ?_ h w
@@ -316,11 +314,11 @@ theorem edge_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
             (letI := inducedMetricSpace S.completion.metric
              dist x i.1 < 100 * Δ * S.rho i.1) →
             |S.edgeEta i.1 x| ≤ 8 * Δ → S.edgeHeightRaw x ≤ 8 * Δ →
-            ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
+            ‖(S.rho i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
               S.edgeModelOf i sgn c (S.edgeEta i.1 x)‖ < eg ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-                  (fun y => blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
+                  (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
                 fderiv ℝ (S.edgeModelOf i sgn c) (S.edgeEta i.1 x)
                   (mvfderiv 𝓘(ℝ, E3) (S.edgeEta i.1) x w)‖ ≤
                 eg * Real.sqrt ((S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w) :=

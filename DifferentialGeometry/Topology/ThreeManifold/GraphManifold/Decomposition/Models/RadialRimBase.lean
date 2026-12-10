@@ -9,7 +9,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance radialRimBaseCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -18,19 +18,19 @@ local instance radialRimBase_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ car
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-def radialRimSeam (c : Circle) : radialNegativeSeam :=
+def radialRimSeam (c : Circle) : RadialEdgeBundle.radialNegativeSeam :=
   ⟨((1, c), -(3 / 4 : ℝ)), by constructor <;> norm_num⟩
 
 theorem radialRimSeam_smooth : ContMDiff (𝓡 1) signedCollarModel ∞ radialRimSeam := by
   apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
-    radialNegativeSeam radialRimSeam).mp
+    RadialEdgeBundle.radialNegativeSeam radialRimSeam).mp
   exact (contMDiff_const.prodMk contMDiff_id).prodMk contMDiff_const
 
 def radialRimCarrier (c : Circle) : carrier.Carrier :=
-  negativeSeamToCarrier (radialRimSeam c)
+  RadialEdgeBundle.negativeSeamToCarrier (radialRimSeam c)
 
 theorem radialRimCarrier_height (c : Circle) : height (radialRimCarrier c) =
-    -(3 / 4 : ℝ) := height_negativeSeam _
+    -(3 / 4 : ℝ) := RadialEdgeBundle.height_negativeSeam _
 
 def radialRimPoint (c : Circle) : radialCircleDomain :=
   ⟨radialRimCarrier c, by
@@ -41,7 +41,7 @@ def radialRimPoint (c : Circle) : radialCircleDomain :=
 theorem radialRimPoint_smooth : ContMDiff (𝓡 1) (𝓡∂ 3) ∞ radialRimPoint := by
   apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
     radialCircleDomain radialRimPoint).mp
-  exact negativeSeamToCarrier_smooth.comp radialRimSeam_smooth
+  exact RadialEdgeBundle.negativeSeamToCarrier_smooth.comp radialRimSeam_smooth
 
 def radialRimBase (c : Circle) : radialCircleBase := radialCircleProjection (radialRimPoint c)
 
@@ -60,11 +60,11 @@ theorem radialRimBase_norm (c : Circle) : ‖(radialRimBase c).val.val‖ ^ 2 = 
   exact mul_left_cancel₀ (by norm_num : (2 : ℝ) ≠ 0) hh
 
 theorem radialRimBase_complex (c : Circle) :
-    modelPlaneComplex (radialRimBase c).val.val = seamSecond (-(3 / 4 : ℝ)) • (c : ℂ) := by
+    SolidTorus.modelPlaneComplex (radialRimBase c).val.val = seamSecond (-(3 / 4 : ℝ)) • (c : ℂ) := by
   rw [radialRimBase,
-    show modelPlaneComplex (radialCircleProjection (radialRimPoint c)).val.val =
+    show SolidTorus.modelPlaneComplex (radialCircleProjection (radialRimPoint c)).val.val =
         sphereSecond (radialRimPoint c).val.val from
-      modelPlaneComplex.apply_symm_apply _]
+      SolidTorus.modelPlaneComplex.apply_symm_apply _]
   change sphereSecond (cliffordSeamMap ((1, c), -(3 / 4 : ℝ))) = _
   exact sphereSecond_cliffordSeamMap _
 
@@ -76,7 +76,7 @@ theorem radialRimBase_cbase (c : Circle) : radialRimBase c ∈ radialCircleBundl
 
 theorem radial_projection_rim_iff {p : radialCircleDomain} {c : Circle} :
     radialCircleProjection p = radialRimBase c ↔
-      height p.val = -(3 / 4 : ℝ) ∧ edgeLongitude p.val = c := by
+      height p.val = -(3 / 4 : ℝ) ∧ RadialEdgeBundle.edgeLongitude p.val = c := by
   constructor
   · intro hp
     have hh := radialCircleProjection_height p
@@ -84,9 +84,9 @@ theorem radial_projection_rim_iff {p : radialCircleDomain} {c : Circle} :
     have ht : height p.val = -(3 / 4 : ℝ) := hh.trans (by norm_num)
     refine ⟨ht, ?_⟩
     change unitOf (sphereSecond p.val.val) = c
-    have hz : modelPlaneComplex (radialCircleProjection p).val.val =
+    have hz : SolidTorus.modelPlaneComplex (radialCircleProjection p).val.val =
         sphereSecond p.val.val :=
-      modelPlaneComplex.apply_symm_apply _
+      SolidTorus.modelPlaneComplex.apply_symm_apply _
     rw [hp, radialRimBase_complex] at hz
     rw [← hz]
     exact unitOf_smul (seamSecond_pos (by norm_num)) _
@@ -98,9 +98,9 @@ theorem radial_projection_rim_iff {p : radialCircleDomain} {c : Circle} :
     rw [ht] at hn
     apply Subtype.ext
     apply Subtype.ext
-    apply modelPlaneComplex.injective
-    rw [show modelPlaneComplex (radialCircleProjection p).val.val =
-        sphereSecond p.val.val from modelPlaneComplex.apply_symm_apply _,
+    apply SolidTorus.modelPlaneComplex.injective
+    rw [show SolidTorus.modelPlaneComplex (radialCircleProjection p).val.val =
+        sphereSecond p.val.val from SolidTorus.modelPlaneComplex.apply_symm_apply _,
       radialRimBase_complex]
     rw [hn]
     rw [← hc]
@@ -108,13 +108,13 @@ theorem radial_projection_rim_iff {p : radialCircleDomain} {c : Circle} :
       (unitOf (sphereSecond p.val.val) : ℂ)
     exact (norm_smul_unitOf (sphereSecond p.val.val)).symm
 
-theorem radial_rim_fibre (c : Circle) : radialEdgeBundle.rim c =
+theorem radial_rim_fibre (c : Circle) : RadialEdgeBundle.radialEdgeBundle.rim c =
     radialCircleBundle.fibre (radialRimBase c) := by
   ext p
   constructor
   · rintro ⟨q, hq, rfl⟩
     have ht : height q.val = -(3 / 4 : ℝ) := hq.2
-    have hc : edgeLongitude q.val = c := hq.1
+    have hc : RadialEdgeBundle.edgeLongitude q.val = c := hq.1
     have hd : q.val ∈ radialCircleDomain := by
       change -1 < height q.val ∧ height q.val < 0
       rw [ht]
@@ -130,7 +130,7 @@ theorem radial_rim_fibre (c : Circle) : radialEdgeBundle.rim c =
       norm_num
     exact ⟨⟨q.val, hd⟩, ⟨hc, ht⟩, rfl⟩
 
-theorem radial_vertical_height : radialEdgeBundle.vertical =
+theorem radial_vertical_height : RadialEdgeBundle.radialEdgeBundle.vertical =
     {p : carrier.Carrier | height p = -(3 / 4 : ℝ)} := by
   ext p
   constructor
@@ -144,8 +144,8 @@ theorem radial_vertical_height : radialEdgeBundle.vertical =
       norm_num
     exact ⟨⟨p, hn⟩, ⟨mem_univ _, hp⟩, rfl⟩
 
-theorem radial_edge_region : radialEdgeBundle.edgePiece ∩ radialCircleBundle.region =
-    radialEdgeBundle.vertical := by
+theorem radial_edge_region : RadialEdgeBundle.radialEdgeBundle.edgePiece ∩ radialCircleBundle.region =
+    RadialEdgeBundle.radialEdgeBundle.vertical := by
   rw [radial_edge_height, radialCircleBundle_region, radial_vertical_height]
   ext p
   constructor
@@ -158,4 +158,4 @@ theorem radial_edge_region : radialEdgeBundle.edgePiece ∩ radialCircleBundle.r
     rw [hp]
     norm_num
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

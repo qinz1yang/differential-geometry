@@ -7,8 +7,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
+
 
 open scoped _root_.Manifold ContDiff
 
@@ -25,30 +25,30 @@ theorem tensor02CovDerivNormWith_add_le_of_metric_equiv (p : ℕ) :
         [IsManifold I ((∞ : WithTop ℕ∞) + 1) M']
         {u : Set M'} (_ : IsOpen u)
         (g₀ g₁ : SmoothRiemannianMetric I M')
-        (δ₀ δ₁ : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+        (δ₀ δ₁ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
           (I := I) (M := M') (n := (∞ : WithTop ℕ∞)) 2)
         (eps0 eps1 : ℝ), 0 ≤ eps0 → eps0 ≤ 1 → 0 ≤ eps1 →
         (∀ x ∈ u, ∀ v : TangentSpace I x,
           (1 + eps0)⁻¹ * g₁.inner x v v ≤ g₀.inner x v v ∧
             g₀.inner x v v ≤ (1 + eps0) * g₁.inner x v v) →
         (∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + j)
-            (iterCov (I := I) g₁ 2
-              (Tensor0SBundle.metricTensorField (I := I) g₀) j x)) ≤ eps0) →
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + j)
+            (Convergence.CovariantDerivative.iterCov (I := I) g₁ 2
+              (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g₀) j x)) ≤ eps0) →
         (∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
-            (iterCov (I := I) g₀ 2 δ₀ r x)) ≤ eps0) →
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
+            (Convergence.CovariantDerivative.iterCov (I := I) g₀ 2 δ₀ r x)) ≤ eps0) →
         (∀ x ∈ u, ∀ k, k ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x (2 + k)
-            (iterCov (I := I) g₁ 2 δ₁ k x)) ≤ eps1) →
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₁ x (2 + k)
+            (Convergence.CovariantDerivative.iterCov (I := I) g₁ 2 δ₁ k x)) ≤ eps1) →
         ∀ x ∈ u, ∀ r, 0 < r → r ≤ p →
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + r)
-            (iterCov (I := I) g₀ 2
-              (δ₀ + δ₁ : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g₀ x (2 + r)
+            (Convergence.CovariantDerivative.iterCov (I := I) g₀ 2
+              (δ₀ + δ₁ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
                 (I := I) (M := M') (n := (∞ : WithTop ℕ∞)) 2) r x)) ≤
             eps0 + eps1 * C := by
   obtain ⟨C₀, hC₀, hbound⟩ :=
-    exists_uniform_iterated_covariant_derivative_add_norm_bound (E := E) (H := H) (I := I) p
+    Convergence.CovariantDerivative.exists_uniform_iterated_covariant_derivative_add_norm_bound (E := E) (H := H) (I := I) p
   refine ⟨C₀, hC₀, ?_⟩
   intro C hC M' _ _ _ _ _ _ _ _ u hu g₀ g₁ δ₀ δ₁ eps0 eps1 heps0 heps01 heps1
     hequiv hgK hδ₀ hδ₁ x hx r hr0 hrp
@@ -57,5 +57,5 @@ theorem tensor02CovDerivNormWith_add_le_of_metric_equiv (p : ℕ) :
   have hmul : eps1 * C₀ ≤ eps1 * C := mul_le_mul_of_nonneg_left hC heps1
   linarith
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm

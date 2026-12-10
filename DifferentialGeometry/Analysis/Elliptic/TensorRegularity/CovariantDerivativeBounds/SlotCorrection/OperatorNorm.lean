@@ -12,13 +12,12 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -30,11 +29,11 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b))
     (x : Tensor0SSpace n I b) :
-    ‖tensorSlotSubstCLM (I := I) n b Φ x‖ ≤
+    ‖SlotSubstitution.tensorSlotSubstCLM (I := I) n b Φ x‖ ≤
       (∏ i : Fin n, ‖Φ i‖) * ‖x‖ := by
   classical
   have hsubst_eq :
-      tensorSlotSubstCLM (I := I) n b Φ x =
+      SlotSubstitution.tensorSlotSubstCLM (I := I) n b Φ x =
         (tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b).symm
           ((ContinuousMultilinearMap.compContinuousLinearMapL
               (𝕜 := ℝ) (E := fun _ : Fin n => E) (F := ℝ) Φ)
@@ -42,7 +41,7 @@ lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
     change ((tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b).symm
           : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ →L[ℝ]
               Tensor0SSpace n I b).comp
-        ((tangentSlotCompositionContinuousLinearMap (I := I) (M := M) n b Φ).comp
+        ((SlotSubstitution.tangentSlotCompositionContinuousLinearMap (I := I) (M := M) n b Φ).comp
           ((tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b)
             : Tensor0SSpace n I b →L[ℝ]
               ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ)) x =
@@ -53,7 +52,7 @@ lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
     rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
     rfl
   rw [hsubst_eq]
-  rw [tensor0SSpace_continuousLinearEquiv_symm_norm_apply (𝕜 := ℝ) (E := E)
+  rw [DifferentialGeometry.Geometry.TensorField.Norm.tensor0SSpace_continuousLinearEquiv_symm_norm_apply (𝕜 := ℝ) (E := E)
       (I := I) (M := M) n b _]
   have hopBound :
       ‖ContinuousMultilinearMap.compContinuousLinearMapL
@@ -79,7 +78,7 @@ lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
         (∏ i : Fin n, ‖Φ i‖) *
           ‖(tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b) x‖ :=
     hCLM_le.trans (mul_le_mul_of_nonneg_right hopBound hCLEx_nn)
-  rw [tensor0SSpace_continuousLinearEquiv_norm_apply (𝕜 := ℝ) (E := E)
+  rw [DifferentialGeometry.Geometry.TensorField.Norm.tensor0SSpace_continuousLinearEquiv_norm_apply (𝕜 := ℝ) (E := E)
       (I := I) (M := M) n b x] at hCLM_le'
   exact hCLM_le'
 
@@ -88,7 +87,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaComp
 lemma tangentSlotCLM_factor_norm_le (n : ℕ) (b : M)
     (k : Fin n) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
     (i : Fin n) :
-    ‖tangentSlotCLM (I := I) n k Φ i‖ ≤ max ‖Φ‖ 1 := by
+    ‖SlotSubstitution.tangentSlotCLM (I := I) n k Φ i‖ ≤ max ‖Φ‖ 1 := by
   classical
   by_cases hi : i = k
   · rw [hi, tangentSlotCLM_self]
@@ -102,7 +101,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaComp
     [T2Space M] in
 lemma tangentSlotCLM_prod_norm_le (n : ℕ) (b : M)
     (k : Fin n) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) :
-    (∏ i : Fin n, ‖tangentSlotCLM (I := I) n k Φ i‖) ≤
+    (∏ i : Fin n, ‖SlotSubstitution.tangentSlotCLM (I := I) n k Φ i‖) ≤
       (max ‖Φ‖ 1) ^ n := by
   classical
   have h_pow : (max ‖Φ‖ 1) ^ n = ∏ _i : Fin n, max ‖Φ‖ 1 := by
@@ -115,7 +114,7 @@ lemma tangentSlotCLM_prod_norm_le (n : ℕ) (b : M)
 def tensorSlotSubstTensor (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b)) :
     TensorRSSpace n n I b :=
-  tensorSlotSubstCLM (I := I) n b Φ
+  SlotSubstitution.tensorSlotSubstCLM (I := I) n b Φ
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 @[simp] lemma tensorSlotSubstTensor_apply (n : ℕ) (b : M)
@@ -123,13 +122,13 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
     (x : Tensor0SSpace n I b) :
     (show Tensor0SSpace n I b →L[ℝ] Tensor0SSpace n I b from
       tensorSlotSubstTensor (I := I) n b Φ) x =
-      tensorSlotSubstCLM (I := I) n b Φ x := rfl
+      SlotSubstitution.tensorSlotSubstCLM (I := I) n b Φ x := rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensorSlotSubstCLM_opNorm_le (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b)) :
     ‖tensorSlotSubstTensor (I := I) n b Φ‖ ≤ ∏ i : Fin n, ‖Φ i‖ := by
-  refine tensorRSSpace_opNorm_le_bound (𝕜 := ℝ) (E := E) (I := I) (M := M)
+  refine DifferentialGeometry.Geometry.TensorField.Norm.tensorRSSpace_opNorm_le_bound (𝕜 := ℝ) (E := E) (I := I) (M := M)
     (tensorSlotSubstTensor (I := I) n b Φ)
     (Finset.prod_nonneg (fun _ _ => norm_nonneg _)) ?_
   intro x
@@ -139,9 +138,9 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensorSlotSubstCLM_tangentSlotCLM_opNorm_le (n : ℕ) (b : M)
     (k : Fin n) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) :
     ‖tensorSlotSubstTensor (I := I) n b
-        (tangentSlotCLM (I := I) n k Φ)‖ ≤ (max ‖Φ‖ 1) ^ n :=
+        (SlotSubstitution.tangentSlotCLM (I := I) n k Φ)‖ ≤ (max ‖Φ‖ 1) ^ n :=
   (tensorSlotSubstCLM_opNorm_le (I := I) n b
-      (tangentSlotCLM (I := I) n k Φ)).trans
+      (SlotSubstitution.tangentSlotCLM (I := I) n k Φ)).trans
     (tangentSlotCLM_prod_norm_le (I := I) n b k Φ)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -149,7 +148,7 @@ theorem tensorSlotSubstCLM_inputSlotChartCLM_opNorm_le (r : ℕ)
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin r) :
     ‖tensorSlotSubstTensor (I := I) r b
-        (tangentSlotCLM (I := I) r k
+        (SlotSubstitution.tangentSlotCLM (I := I) r k
           (chartLeviCivitaParallelCLM (I := I) g α b X))‖ ≤
       (max ‖chartLeviCivitaParallelCLM (I := I) g α b X‖ 1) ^ r :=
   tensorSlotSubstCLM_tangentSlotCLM_opNorm_le (I := I) r b k _
@@ -165,7 +164,7 @@ theorem chartTensorRSInputSlotCorrection_opNorm_le (r s : ℕ)
   set Φ : TangentSpace I b →L[ℝ] TangentSpace I b :=
     chartLeviCivitaParallelCLM (I := I) g α b X with hΦ_def
   set Ψ : Fin r → (TangentSpace I b →L[ℝ] TangentSpace I b) :=
-    tangentSlotCLM (I := I) r k Φ with hΨ_def
+    SlotSubstitution.tangentSlotCLM (I := I) r k Φ with hΨ_def
   set M_F : ℝ := (max ‖Φ‖ 1) ^ r with hM_F_def
   have hM_F_nn : 0 ≤ M_F := by
     have h1 : 0 ≤ max ‖Φ‖ 1 := le_trans zero_le_one (le_max_right _ _)
@@ -175,32 +174,32 @@ theorem chartTensorRSInputSlotCorrection_opNorm_le (r s : ℕ)
     exact tangentSlotCLM_prod_norm_le (I := I) r b k Φ
   have hRHS_nn : 0 ≤ M_F * ‖T b‖ :=
     mul_nonneg hM_F_nn (norm_nonneg _)
-  refine tensorRSSpace_opNorm_le_bound (𝕜 := ℝ) (E := E) (I := I) (M := M)
+  refine DifferentialGeometry.Geometry.TensorField.Norm.tensorRSSpace_opNorm_le_bound (𝕜 := ℝ) (E := E) (I := I) (M := M)
     (chartTensorRSInputSlotCorrection (I := I) r s g α T X b k) hRHS_nn ?_
   intro x
   have hcomp : (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
       chartTensorRSInputSlotCorrection (I := I) r s g α T X b k) x =
       (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
-        (tensorSlotSubstCLM (I := I) r b Ψ x) := by
+        (SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ x) := by
     change ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b).comp
-        (tensorSlotSubstCLM (I := I) r b Ψ)) x =
+        (SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ)) x =
       (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
-        (tensorSlotSubstCLM (I := I) r b Ψ x)
+        (SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ x)
     rw [ContinuousLinearMap.comp_apply]
   rw [hcomp]
   have hT_apply :
       ‖(show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
-          (tensorSlotSubstCLM (I := I) r b Ψ x)‖ ≤
-        ‖T b‖ * ‖tensorSlotSubstCLM (I := I) r b Ψ x‖ :=
-    tensorRSSpace_norm_apply_le (𝕜 := ℝ) (E := E) (I := I) (M := M) (T b) _
+          (SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ x)‖ ≤
+        ‖T b‖ * ‖SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ x‖ :=
+    DifferentialGeometry.Geometry.TensorField.Norm.tensorRSSpace_norm_apply_le (𝕜 := ℝ) (E := E) (I := I) (M := M) (T b) _
   have hsubst :
-      ‖tensorSlotSubstCLM (I := I) r b Ψ x‖ ≤
+      ‖SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ x‖ ≤
         (∏ i : Fin r, ‖Ψ i‖) * ‖x‖ :=
     tensorSlotSubstCLM_apply_norm_le (I := I) r b Ψ x
   have hTb_nn : 0 ≤ ‖T b‖ := norm_nonneg _
   have hx_nn : 0 ≤ ‖x‖ := norm_nonneg _
   have h_step1 :
-      ‖T b‖ * ‖tensorSlotSubstCLM (I := I) r b Ψ x‖ ≤
+      ‖T b‖ * ‖SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ x‖ ≤
         ‖T b‖ * ((∏ i : Fin r, ‖Ψ i‖) * ‖x‖) :=
     mul_le_mul_of_nonneg_left hsubst hTb_nn
   have h_step2 :
@@ -212,12 +211,12 @@ theorem chartTensorRSInputSlotCorrection_opNorm_le (r s : ℕ)
   have h_rearrange : ‖T b‖ * (M_F * ‖x‖) = M_F * ‖T b‖ * ‖x‖ := by ring
   have hChain1 :
       ‖(show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
-          (tensorSlotSubstCLM (I := I) r b Ψ x)‖ ≤
+          (SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ x)‖ ≤
         ‖T b‖ * ((∏ i : Fin r, ‖Ψ i‖) * ‖x‖) :=
     hT_apply.trans h_step1
   have hChain2 :
       ‖(show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
-          (tensorSlotSubstCLM (I := I) r b Ψ x)‖ ≤
+          (SlotSubstitution.tensorSlotSubstCLM (I := I) r b Ψ x)‖ ≤
         ‖T b‖ * (M_F * ‖x‖) :=
     hChain1.trans h_step2
   rw [h_rearrange] at hChain2
@@ -234,7 +233,7 @@ theorem chartTensorRSOutputSlotCorrection_opNorm_le (r s : ℕ)
   set Φ : TangentSpace I b →L[ℝ] TangentSpace I b :=
     chartLeviCivitaParallelCLM (I := I) g α b X with hΦ_def
   set Ψ : Fin s → (TangentSpace I b →L[ℝ] TangentSpace I b) :=
-    tangentSlotCLM (I := I) s l Φ with hΨ_def
+    SlotSubstitution.tangentSlotCLM (I := I) s l Φ with hΨ_def
   set M_F : ℝ := (max ‖Φ‖ 1) ^ s with hM_F_def
   have hM_F_nn : 0 ≤ M_F := by
     have h1 : 0 ≤ max ‖Φ‖ 1 := le_trans zero_le_one (le_max_right _ _)
@@ -244,21 +243,21 @@ theorem chartTensorRSOutputSlotCorrection_opNorm_le (r s : ℕ)
     exact tangentSlotCLM_prod_norm_le (I := I) s b l Φ
   have hRHS_nn : 0 ≤ M_F * ‖T b‖ :=
     mul_nonneg hM_F_nn (norm_nonneg _)
-  refine tensorRSSpace_opNorm_le_bound (𝕜 := ℝ) (E := E) (I := I) (M := M)
+  refine DifferentialGeometry.Geometry.TensorField.Norm.tensorRSSpace_opNorm_le_bound (𝕜 := ℝ) (E := E) (I := I) (M := M)
     (chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l) hRHS_nn ?_
   intro x
   have hcomp : (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
       chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l) x =
-      tensorSlotSubstCLM (I := I) s b Ψ
+      SlotSubstitution.tensorSlotSubstCLM (I := I) s b Ψ
         ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) x) := by
-    change ((tensorSlotSubstCLM (I := I) s b Ψ).comp
+    change ((SlotSubstitution.tensorSlotSubstCLM (I := I) s b Ψ).comp
         (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)) x =
-      tensorSlotSubstCLM (I := I) s b Ψ
+      SlotSubstitution.tensorSlotSubstCLM (I := I) s b Ψ
         ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) x)
     rw [ContinuousLinearMap.comp_apply]
   rw [hcomp]
   have hsubst :
-      ‖tensorSlotSubstCLM (I := I) s b Ψ
+      ‖SlotSubstitution.tensorSlotSubstCLM (I := I) s b Ψ
           ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) x)‖ ≤
         (∏ i : Fin s, ‖Ψ i‖) *
           ‖(show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) x‖ :=
@@ -266,7 +265,7 @@ theorem chartTensorRSOutputSlotCorrection_opNorm_le (r s : ℕ)
   have hT_apply :
       ‖(show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) x‖ ≤
         ‖T b‖ * ‖x‖ :=
-    tensorRSSpace_norm_apply_le (𝕜 := ℝ) (E := E) (I := I) (M := M) (T b) x
+    DifferentialGeometry.Geometry.TensorField.Norm.tensorRSSpace_norm_apply_le (𝕜 := ℝ) (E := E) (I := I) (M := M) (T b) x
   have hTb_nn : 0 ≤ ‖T b‖ := norm_nonneg _
   have hx_nn : 0 ≤ ‖x‖ := norm_nonneg _
   have h_prod_nn : 0 ≤ ∏ i : Fin s, ‖Ψ i‖ :=
@@ -283,12 +282,12 @@ theorem chartTensorRSOutputSlotCorrection_opNorm_le (r s : ℕ)
     exact mul_le_mul_of_nonneg_right hΨ_prod_le h_inner_nn
   have h_rearrange : M_F * (‖T b‖ * ‖x‖) = M_F * ‖T b‖ * ‖x‖ := by ring
   have hChain1 :
-      ‖tensorSlotSubstCLM (I := I) s b Ψ
+      ‖SlotSubstitution.tensorSlotSubstCLM (I := I) s b Ψ
           ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) x)‖ ≤
         (∏ i : Fin s, ‖Ψ i‖) * (‖T b‖ * ‖x‖) :=
     hsubst.trans h_step1
   have hChain2 :
-      ‖tensorSlotSubstCLM (I := I) s b Ψ
+      ‖SlotSubstitution.tensorSlotSubstCLM (I := I) s b Ψ
           ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) x)‖ ≤
         M_F * (‖T b‖ * ‖x‖) :=
     hChain1.trans h_step2

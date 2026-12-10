@@ -39,8 +39,8 @@ theorem geodesicAnnulus_one [PreconnectedSpace M]
   simp only [geodesicAnnulus, projIcc_of_mem zero_le_one (right_mem_Icc.mpr zero_le_one)]
   exact (geodesicInterpolation_spec g).2.1 _ _ h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem geodesicAnnulus_lipschitz_of_strip
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ₀ γ₁ : loopCircle → M} {K : ℝ≥0}
     (hK : ∀ z w : ℂ,
@@ -66,8 +66,8 @@ def geodesicAnnulusArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   riemannianArea g
     (extendedGeodesicStrip g (fun t => γ₀ (t : loopCircle)) (fun t => γ₁ (t : loopCircle))) unitSquare
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_geodesicAnnulus_area_bound [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ ρ C : ℝ≥0, 0 < ρ ∧ 0 < C ∧ ∀ (γ₀ γ₁ : loopCircle → M) (L₀ L₁ D : ℝ≥0),

@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Helpers
 
@@ -80,8 +80,8 @@ theorem exists_local_unitNormal_field
   have hr1 : 1 ≤ r := one_le_two.trans hr
   have hk0 : ((r : ℕ∞) : ℕ∞ω) ≠ 0 := by exact_mod_cast (zero_lt_one.trans_le hr1).ne'
   set m : ℕ∞ω := ((r - 1 : ℕ∞) : ℕ∞ω) with hm
-  have hm1 : m + 1 ≤ (r : ℕ∞ω) := coe_sub_one_add_one_le_tube hr1
-  have hmn : m ≤ (r : ℕ∞ω) + 1 := coe_sub_one_le_add_one_tube
+  have hm1 : m + 1 ≤ (r : ℕ∞ω) := Exponential.coe_sub_one_add_one_le_tube hr1
+  have hmn : m ≤ (r : ℕ∞ω) + 1 := Exponential.coe_sub_one_le_add_one_tube
   have hmr : m ≤ (r : ℕ∞ω) := (le_add_of_nonneg_right zero_le_one).trans hm1
   obtain ⟨c, A, hA, hs₀c, hdimA, himage⟩ := hS s₀ hs₀
   set D : Submodule ℝ E := A.direction with hD
@@ -305,4 +305,4 @@ theorem exists_local_unitNormal_field_through
     · change -ν v₀.proj = v₀.snd
       rw [hva, ha1, neg_one_smul]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

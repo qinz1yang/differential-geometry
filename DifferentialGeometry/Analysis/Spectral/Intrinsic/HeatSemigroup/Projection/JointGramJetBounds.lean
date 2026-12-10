@@ -12,19 +12,11 @@ section
 open Bundle Manifold MeasureTheory Set Filter Topology
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Calculus
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -132,8 +124,8 @@ lemma norm_iteratedFDerivWithin_compFst_le_ofOrder
   rw [hcomp] at hbound
   exact hbound
 
-end Calculus
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection
 
 end

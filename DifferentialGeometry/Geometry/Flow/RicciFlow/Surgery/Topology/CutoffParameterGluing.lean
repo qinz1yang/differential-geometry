@@ -109,7 +109,7 @@ namespace GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
   {p : ℕ → CutoffParameters} {n : ℕ}
 
 def diagonalParameters (R : GeometricCutoffRecord H i (p n))

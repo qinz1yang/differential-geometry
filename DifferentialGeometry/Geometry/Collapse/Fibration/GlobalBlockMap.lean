@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeSupportRows
 public import DifferentialGeometry.Geometry.Collapse.Fibration.SupportRows
 
+open DifferentialGeometry.Analysis.Calculus.Cutoff
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -14,44 +16,42 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 section Transition
 
-def edgeTransition (y : ℝ) : ℝ := 1 - CutoffProfile.value (1 + y)
+def edgeTransition (y : ℝ) : ℝ := 1 - Profile.value (1 + y)
 
 theorem edgeTransition_contDiff : ContDiff ℝ ∞ edgeTransition :=
-  contDiff_const.sub (CutoffProfile.contDiff.comp (contDiff_const.add contDiff_id))
+  contDiff_const.sub (Profile.contDiff.comp (contDiff_const.add contDiff_id))
 
 theorem edgeTransition_eq_zero {y : ℝ} (hy : y ≤ 0) : edgeTransition y = 0 := by
-  rw [edgeTransition, CutoffProfile.one_of_le_one (by linarith), sub_self]
+  rw [edgeTransition, Profile.one_of_le_one (by linarith), sub_self]
 
 theorem edgeTransition_eq_one {y : ℝ} (hy : 1 ≤ y) : edgeTransition y = 1 := by
-  rw [edgeTransition, CutoffProfile.zero_of_two_le (by linarith), sub_zero]
+  rw [edgeTransition, Profile.zero_of_two_le (by linarith), sub_zero]
 
 theorem edgeTransition_mem_Icc (y : ℝ) : edgeTransition y ∈ Icc (0 : ℝ) 1 := by
-  have h := CutoffProfile.mem_Icc (1 + y)
+  have h := Profile.mem_Icc (1 + y)
   rw [edgeTransition]
   constructor <;> linarith [h.1, h.2]
 
 theorem edgeTransition_monotone : Monotone edgeTransition := fun a b hab => by
-  have := CutoffProfile.antitone_value (show 1 + a ≤ 1 + b by linarith)
+  have := Profile.antitone_value (show 1 + a ≤ 1 + b by linarith)
   rw [edgeTransition, edgeTransition]
   linarith
 
 theorem abs_deriv_edgeTransition_le (y : ℝ) :
-    |deriv edgeTransition y| ≤ max 1 CutoffProfile.derivBound := by
-  have hd : HasDerivAt edgeTransition (-(deriv CutoffProfile.value (1 + y) * 1)) y := by
+    |deriv edgeTransition y| ≤ max 1 Profile.derivBound := by
+  have hd : HasDerivAt edgeTransition (-(deriv Profile.value (1 + y) * 1)) y := by
     have h1 : HasDerivAt (fun y : ℝ => 1 + y) 1 y := (hasDerivAt_id y).const_add 1
-    have h2 := ((CutoffProfile.contDiff.differentiable (by simp)) (1 + y)).hasDerivAt.comp y h1
+    have h2 := ((Profile.contDiff.differentiable (by simp)) (1 + y)).hasDerivAt.comp y h1
     exact h2.const_sub 1
   rw [hd.deriv, abs_neg, mul_one]
-  exact (CutoffProfile.abs_deriv_le_derivBound (1 + y)).trans (le_max_right _ _)
+  exact (Profile.abs_deriv_le_derivBound (1 + y)).trans (le_max_right _ _)
 
 theorem descendingIntervalProfile_eq_one_sub_cfsRamp (a b x : ℝ) :
     descendingIntervalProfile a b x = 1 - cfsRamp edgeTransition a b x := by
@@ -82,8 +82,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -274,8 +274,8 @@ section GlobalMap
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def planeAxis : ℝ →L[ℝ] ℝ² :=
   (ContinuousLinearMap.id ℝ ℝ).smulRight (EuclideanSpace.single (0 : Fin 2) (1 : ℝ))
@@ -351,8 +351,8 @@ def cgpCoord (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
 
 def cgpGlobalMap (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) :
-    X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
-  blockMap (cgpRadius L Z) (cgpCutoff L Z) (cgpCoord L Z)
+    X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
+  DifferentialGeometry.Geometry.Metric.blockMap (cgpRadius L Z) (cgpCutoff L Z) (cgpCoord L Z)
 
 section Domains
 
@@ -516,9 +516,9 @@ theorem contMDiff_cgpGlobalMap
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z) := by
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z) := by
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
-  refine contMDiff_blockMap (U := cgpDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
+  refine DifferentialGeometry.Geometry.Metric.contMDiff_blockMap (U := cgpDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
     (fun i => ?_) (fun i => ?_)
   · rcases i with j | j | j | i | bb
     · exact isOpen_ball
@@ -695,7 +695,7 @@ end Identities
 theorem globalBlockMap_smooth_and_block_identities (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z) ∧
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z) ∧
       (∀ p, (cgpGlobalMap L Z p (cgpScaleTag L Z)).snd = ρ p) ∧
       (∀ p, ‖(cgpGlobalMap L Z p (cgpEdgeTag L Z)).fst‖ =
           ρ p * cgpHeight L p * cgpEdgeMarker L p ∧
@@ -728,8 +728,8 @@ section Wrapper
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -742,14 +742,14 @@ attribute [local instance] LocalChartFamilyWithZero.instMetricN
 
 abbrev cgpGlobalMap'
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V) :
-    X → BlockSpace (fun _ : GlobalBlockIndex W.toLocalChartFamily W.zero => ℝ²) :=
+    X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex W.toLocalChartFamily W.zero => ℝ²) :=
   cgpGlobalMap W.toLocalChartFamily W.zero
 
 theorem contMDiff_cgpGlobalMap'
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
     (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ W.edge.centres, tsupport (W.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex W.toLocalChartFamily W.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex W.toLocalChartFamily W.zero => ℝ²)) ∞
       (cgpGlobalMap' W) :=
   contMDiff_cgpGlobalMap W.toLocalChartFamily W.zero hΔ he hmargin
 

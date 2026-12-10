@@ -22,7 +22,7 @@ open Complex Filter Set Metric
 open DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ConeShape
 
@@ -116,16 +116,15 @@ theorem hasDerivAt_chartInv {ζ : ℂ} (hζ : 0 < ζ.im) :
 
 end ConeShape
 
-namespace ConeLayout
+
 
 def coreHyp : ℂ := ⟨-(201 / 1000), 49 / 50⟩
 
 theorem coreHyp_im_pos : 0 < coreHyp.im := by
   simp [coreHyp]
 
-end ConeLayout
 
-open ConeLayout
+
 
 namespace ConeShape
 
@@ -133,7 +132,7 @@ variable (σ : ConeShape)
 
 def coreMap (z : ℂ) : ℂ := Geometry.Hyperbolic.coneDisc coreHyp (σ.fermiChart z)
 
-def coreInv (w : ℂ) : ℂ := σ.chartInv (discInv coreHyp w)
+def coreInv (w : ℂ) : ℂ := σ.chartInv (DifferentialGeometry.Geometry.Hyperbolic.discInv coreHyp w)
 
 theorem norm_coreMap_lt_one {z : ℂ} (hz : 0 < z.im) : ‖σ.coreMap z‖ < 1 :=
   Geometry.Hyperbolic.norm_coneDisc_lt_one coreHyp_im_pos (σ.fermiChart_im_pos hz)
@@ -188,11 +187,11 @@ theorem contDiffAt_coreMap {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.cor
 
 theorem contDiffAt_coreInv {w : ℂ} (hw : ‖w‖ < 1) : ContDiffAt ℝ ∞ σ.coreInv w := by
   have hζ := DifferentialGeometry.Geometry.Hyperbolic.discInv_im_pos coreHyp_im_pos hw
-  have h1 : ContDiffAt ℂ ∞ (discInv coreHyp) w := by
-    unfold discInv
+  have h1 : ContDiffAt ℂ ∞ (DifferentialGeometry.Geometry.Hyperbolic.discInv coreHyp) w := by
+    unfold DifferentialGeometry.Geometry.Hyperbolic.discInv
     exact (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)).div
       (contDiffAt_const.sub contDiffAt_id) (Complex.one_sub_ne_zero_of_norm_lt_one hw)
-  have h2 : ContDiffAt ℂ ∞ σ.chartInv (discInv coreHyp w) := by
+  have h2 : ContDiffAt ℂ ∞ σ.chartInv (DifferentialGeometry.Geometry.Hyperbolic.discInv coreHyp w) := by
     unfold chartInv
     exact ((contDiffAt_const.mul contDiffAt_id).add contDiffAt_const).div
       (contDiffAt_id.add contDiffAt_const) (σ.add_chartScale_ne hζ)
@@ -223,7 +222,7 @@ theorem coreMap_injOn {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
 
 end ConeShape
 
-namespace ConeLayout
+
 
 theorem normSq_coneDisc_coreHyp (ζ : ℂ) :
     normSq (Geometry.Hyperbolic.coneDisc coreHyp ζ) =
@@ -263,7 +262,7 @@ theorem outer_core_of_norm_le {ζ : ℂ} (hζ : 0 < ζ.im) (h : ‖Geometry.Hype
   have hY : ζ.im ≤ 6 / 5 := by nlinarith [sq_nonneg (ζ.re + 201 / 1000)]
   nlinarith [sq_nonneg (ζ.re + 201 / 1000)]
 
-end ConeLayout
+
 
 namespace ConeShape
 
@@ -296,11 +295,10 @@ theorem mem_triangle_of_coreMap_le (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ R
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open ConeLayout
 
 namespace ConeShape
 
@@ -369,8 +367,8 @@ theorem coreInv_smul_mem_triangle (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Re
   have hζt := DifferentialGeometry.Geometry.Hyperbolic.discInv_im_pos ha htw
   have hzt := σ.coreInv_im_pos htw
   have hchart : σ.fermiChart (σ.coreInv ((t : ℂ) * σ.coreMap z)) =
-      discInv coreHyp ((t : ℂ) * σ.coreMap z) := σ.fermiChart_chartInv hζt
-  have hback : discInv coreHyp (σ.coreMap z) = σ.fermiChart z := DifferentialGeometry.Geometry.Hyperbolic.discInv_coneDisc ha hY
+      DifferentialGeometry.Geometry.Hyperbolic.discInv coreHyp ((t : ℂ) * σ.coreMap z) := σ.fermiChart_chartInv hζt
+  have hback : DifferentialGeometry.Geometry.Hyperbolic.discInv coreHyp (σ.coreMap z) = σ.fermiChart z := DifferentialGeometry.Geometry.Hyperbolic.discInv_coneDisc ha hY
   refine ⟨hzt, fun i => ?_⟩
   fin_cases i
   · change 0 ≤ σ.wallSide 0 _
@@ -486,4 +484,4 @@ theorem isPreconnected_coreOut (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.
 
 end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

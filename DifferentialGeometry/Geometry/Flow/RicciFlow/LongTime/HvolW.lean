@@ -9,22 +9,20 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public section
 section ImageVolumeLowerSource
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {st : ℝ} {acc : ℝ → ℝ}
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
@@ -46,9 +44,9 @@ theorem image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDi
     {R : ℝ} (hRn : R ≤ (acc t)⁻¹) (hδ : acc t ≤ 1 / 8)
     {S : Set (Hm).Carrier} (hS : IsOpen S) (hSR : S ⊆ riemannianClosedBallOf (Hm).metric y R) :
     ENNReal.ofReal (2 / 3) *
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) (Hm).Carrier
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (Hm).Carrier
           (Hm).metric S ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3)
         (postStage F.observation t).Carrier
         (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
         (mp t ht '' S) := by
@@ -60,7 +58,7 @@ theorem image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDi
   let : MeasurableSpace (dom t) := borel _
   have : BorelSpace (dom t) := ⟨rfl⟩
   let : SigmaCompactSpace (dom t) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (dom t).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (dom t).isOpen)
   obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo hD t ht
   have hsub := closedBall_subset_buffer hD t ht y hy hRn
   have hAU : S ⊆ (dom t : Set _) := fun x hx => hD.2.2.1 t ht (hsub (hSR hx))
@@ -104,7 +102,7 @@ theorem image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDi
       (mul_le_mul_of_nonneg_right hδ' hnn).trans hlo
     change (Hm).metric.inner x.val v v ≤ _
     nlinarith
-  have hle := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on gp
+  have hle := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_le_on gp
     ((Hm).metric.restrictOpen (dom t)) hSopen.measurableSet (by norm_num : (0 : ℝ) < 8 / 7) hcomp
   rw [hS2] at hle
   have hc : ENNReal.ofReal (2 / 3) * ENNReal.ofReal (Real.sqrt ((8 / 7 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) ≤ 1 := by
@@ -127,41 +125,38 @@ end DifferentialGeometry.RicciFlow.LongTime
 end
 end ImageVolumeLowerSource
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory Filter
 open Manifold DifferentialGeometry.RicciFlow.LongTime Function
-open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem vol_univ_transport {Q Q' : OrientedThreeStage.{u}} (e : Q = Q') {m : Q.Metric}
+theorem vol_univ_transport {Q Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (e : Q = Q') {m : Q.Metric}
     {m' : Q'.Metric} (hm : HEq m m') (c : ℝ) (hc : 0 < c) :
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) Q.Carrier
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) Q.Carrier
       (scaleMetric c hc m) univ =
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) Q'.Carrier
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) Q'.Carrier
       (scaleMetric c hc m') univ := by
   subst e
   rw [eq_of_heq hm]
 
-theorem post_vol_univ_eq {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+theorem post_vol_univ_eq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
     (s : RegularSlice O) :
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) (postStage O s.time).Carrier
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (postStage O s.time).Carrier
       (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) (postMetric O s.time)) univ =
     normalizedTotalVolume s :=
   vol_univ_transport (postStage_regularSlice O s) (postMetric_regularSlice O s) _ _
 
-theorem core_image {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem core_image {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ)
     (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
@@ -179,8 +174,8 @@ theorem core_image {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hxD : x ∈ riemannianBallOf H.metric H.basepoint D) (hD2 : D + 2 ≤ (α t)⁻¹) :
     IsOpen (map t ht '' riemannianBallOf H.metric x 2) ∧
     map t ht '' riemannianBallOf H.metric x 2 ⊆ map t ht '' (sourceSlice Ω t : Set H.Carrier) ∧
-    ENNReal.ofReal (2 / 3) * ballVolume H.metric x 2 ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
+    ENNReal.ofReal (2 / 3) * DifferentialGeometry.Geometry.Measure.ballVolume H.metric x 2 ≤
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3)
         (postStage F.observation t).Carrier
         (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t))
         (map t ht '' riemannianBallOf H.metric x 2) := by
@@ -225,11 +220,11 @@ theorem core_image {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hf.isOpenMap _ (hS.preimage continuous_subtype_val)
   · exact image_volume_lower hstart hD t ht x hy hRn hδ hS hSR
 
-theorem hvolw {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hvolw {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hV : NormalizedVolumeBounded Hp)
     (hMGL : ∃ a c : ℝ, 0 < a ∧ 0 < c ∧ ∀ H : FiniteVolumeHyperbolicModel.{u}, ∃ x : H.Carrier,
-      ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ ballVolume H.metric y 2) :
+      ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric y 2) :
     ∃ v V : ℝ, 0 < v ∧ 0 ≤ V ∧
       ∀ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
         (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -304,7 +299,7 @@ theorem hvolw {P : OrientedThreeStage.{u}} {g : P.Metric}
   let : MeasurableSpace (postStage F.observation s.time).Carrier := borel _
   have : BorelSpace (postStage F.observation s.time).Carrier := ⟨rfl⟩
   refine ⟨(postStage F.observation s.time).Carrier, inferInstance,
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3)
       (postStage F.observation s.time).Carrier
       (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) (postMetric F.observation s.time)),
     fun i => map i s.time (hi' i) '' riemannianBallOf (model i).metric (x i) 2, ?_, ?_, ?_, ?_⟩

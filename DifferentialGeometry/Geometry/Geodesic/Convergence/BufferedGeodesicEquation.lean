@@ -39,10 +39,10 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,8 +50,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -93,15 +93,15 @@ theorem metric_identity_of_partialDiffeomorph_inverse
 
 theorem intrinsicGeodesic_inverse_isGeodesicAt
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
     (hmetric : ∀ x ∈ j.source, ∀ v w : TangentSpace I x,
       h.inner x v w =
         g.inner (j x) (mfderiv I I (j : N → M) x v) (mfderiv I I (j : N → M) x w))
     (p : M) (v : TangentSpace I p) {t : ℝ}
     (ht : intrinsicGeodesic g hNorm p v t ∈ j.target) :
-    IsGeodesicAt h (fun s => j.symm (intrinsicGeodesic g hNorm p v s)) t := by
+    Equation.IsGeodesicAt h (fun s => j.symm (intrinsicGeodesic g hNorm p v s)) t := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  exact isGeodesicAt_map_of_local_isometry_on g h j.open_target
+  exact Naturality.LocalIsometry.isGeodesicAt_map_of_local_isometry_on g h j.open_target
     (fun y => j.symm.isLocalDiffeomorphAt I I ∞ y.property)
     (metric_identity_of_partialDiffeomorph_inverse h g j hmetric) ht
     (DifferentialGeometry.Geometry.isGeodesicAt_of_isGeodesicOn g univ_mem
@@ -110,7 +110,7 @@ theorem intrinsicGeodesic_inverse_isGeodesicAt
 
 theorem intrinsicMinimizingGeodesic_buffered_isGeodesicAt
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam : lam ≤ 1 / 10)
     (hcpt : IsCompact (riemannianClosedBallOf h n 10))
     (hsrc : riemannianClosedBallOf h n 10 ⊆ j.source)
@@ -126,7 +126,7 @@ theorem intrinsicMinimizingGeodesic_buffered_isGeodesicAt
     {q : N} (hq : q ∈ riemannianBallOf h n 3)
     {w : TangentSpace I (j q)} (hw : w ∈ inwardMinimizingDirections g hNorm (j n) (j q))
     {t : ℝ} (ht : t ∈ Icc 0 (dist (j n) (j q))) :
-    IsGeodesicAt h (fun s => j.symm (intrinsicGeodesic g hNorm (j q) w s)) t := by
+    Equation.IsGeodesicAt h (fun s => j.symm (intrinsicGeodesic g hNorm (j q) w s)) t := by
   obtain ⟨x, hx, heq⟩ := intrinsicMinimizingGeodesic_mem_buffered_image
     h g hNorm j n hlam0 hlam hcpt hsrc hlower hupper hq hw ht
   have hxs : x ∈ j.source := hsrc (by
@@ -138,7 +138,7 @@ theorem intrinsicMinimizingGeodesic_buffered_isGeodesicAt
 theorem realInverse_isGeodesicAt (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q) (t : ℝ) :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-    IsGeodesicAt g (fun s => j.symm (intrinsicGeodesic g isMetricNorm_euclideanMetric q w s)) t := by
+    Equation.IsGeodesicAt g (fun s => j.symm (intrinsicGeodesic g isMetricNorm_euclideanMetric q w s)) t := by
   let g := euclideanMetric (E := ℝ)
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
   apply intrinsicGeodesic_inverse_isGeodesicAt g g isMetricNorm_euclideanMetric j
@@ -149,4 +149,4 @@ theorem realInverse_isGeodesicAt (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q) (
     rfl
   · trivial
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

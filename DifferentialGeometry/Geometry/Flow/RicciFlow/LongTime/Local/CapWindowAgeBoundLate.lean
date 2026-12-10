@@ -23,14 +23,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_time_succ_of_activeStage_eq)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (activeStage_eq_of_time_mem backwardSurvivorInitialMetric_inner_le_exp)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (lt_time_succ_of_activeStage_eq)
 
 namespace RetainedCoreHistory
 
@@ -60,7 +61,7 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late :
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
       (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
@@ -80,8 +81,8 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late :
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, ?_⟩
   intro H p T₀ records hcan hRp hmp hζp pF recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ hHI
     hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
-  have : IsManifold ThreeModel 1 (H.stage k).Carrier :=
-    IsManifold.of_le (I := ThreeModel) (M := (H.stage k).Carrier) (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (H.stage k).Carrier :=
+    IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage k).Carrier) (n := ∞) (by decide)
   obtain ⟨G, L, hGL⟩ := hwindow H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ θcap
     hqcan hθ hHI hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
   have hL := hGL.2.2.1
@@ -107,7 +108,7 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late :
   have hTmem : T ∈ Icc 0 Θ := ⟨hT0, hTΘ⟩
   have hclT := (hclose T ⟨hT0, le_rfl⟩).2
   have hRS : c₀ / (1 - T) / 2 ≤ metricScalarAt (S.metric T) z := by
-    have h := (hlower Q (standardCapWindow D) (S.metric T) T hTmem z
+    have h := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (S.metric T) T hTmem z
       (fun i hi => (hclT i hi z).le)).2
     rw [metricScalarAt_restrictOpen] at h
     have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
@@ -123,7 +124,7 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late :
   have hpoint : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
   have hscalarT : metricScalarAt (S.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hgt,
-      ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
+      EventData.ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
         (Gk.flow.metric t) hL, hpoint]
     rfl
   have h1T : 0 < 1 - T := by linarith only [hTΘ, hΘ1]
@@ -167,7 +168,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ H.toHistory.activeStage t)
       (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x → ‖x.val‖ < D + 1 →
       qcan ≤ Cbirth * ((records j hj).static b).neck.scale →
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
@@ -219,8 +220,8 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
     rw [hk, hτeq]
   let v : Icc (0 : ℝ) H.toHistory.horizon :=
     ⟨t', (H.toHistory.time_nonneg _).trans hTjt'.le, ht't.le.trans t.2.2⟩
-  have : IsManifold ThreeModel 1 (H.toHistory.stage (H.toHistory.activeStage v)).Carrier :=
-    IsManifold.of_le (I := ThreeModel)
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (H.toHistory.stage (H.toHistory.activeStage v)).Carrier :=
+    IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := (H.toHistory.stage (H.toHistory.activeStage v)).Carrier) (n := ∞) (by decide)
   have hjv : j.succ ≤ H.toHistory.activeStage v := H.toHistory.le_activeStage v j.succ hTjt'.le
   have hvt : v ≤ t := ht't.le
@@ -232,7 +233,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
   have hB := hB H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ τ hqcan
     hτΘ.le hHI hlow
   have hslab (k : Fin (H.eventCount + 1)) (hk : k = H.toHistory.activeStage v)
-      [IsManifold ThreeModel 1 (H.stage k).Carrier]
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (H.stage k).Carrier]
       (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s)
       (hGk : Gk.flow.metric (H.time k) = H.initialMetric k)
       (hder : H.EventSlabsDerivative C qcan k) (hs : t' < s)
@@ -268,18 +269,18 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
           C qcan t' :=
         ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).derivativeBoundBefore_mono
           ht't.le (hfinal hlt htl)
-      have : IsManifold ThreeModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
-        IsManifold.of_le (I := ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
+      have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
+        IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
           (n := ∞) (by decide)
       apply hslab (Fin.last H.eventCount) hk.symm H.horizon
         ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.horizon_slab_initial_metric hlt) hder
         (ht't.trans_le t.2.2) hdbb
       intro z
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)]
+      rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hlt)]
       rfl
     · obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hk
       have hti : t' < H.time i.succ :=
-        ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory v i hi.symm
+        EventData.ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory v i hi.symm
       have hit : i.castSucc ≤ H.toHistory.activeStage t := hi ▸ hkt
       have hder : H.EventSlabsDerivative C qcan i.castSucc :=
         fun j' hj' => hslabs j' (hj'.trans_le hit)
@@ -288,13 +289,13 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
         · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono ht't.le
             (hcurrent i heq)
         · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono hti.le (hslabs i hlt)
-      have : IsManifold ThreeModel 1 (H.stage i.castSucc).Carrier :=
-        IsManifold.of_le (I := ThreeModel) (M := (H.stage i.castSucc).Carrier) (n := ∞)
+      have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (H.stage i.castSucc).Carrier :=
+        IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage i.castSucc).Carrier) (n := ∞)
           (by decide)
       apply hslab i.castSucc hi (H.time i.succ) (H.toHistory.event i).incoming
         (H.event_initial i) hder hti hdbb
       intro z
-      rw [ObservedHistory.stageMetric_castSucc_apply]
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
       rfl
   have hMs := hscal v hjv hvt
   have h1τ : 0 < 1 - τ := sub_pos.mpr (hτΘ.trans hΘ1)

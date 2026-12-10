@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology NNReal ENNReal
 
-namespace DifferentialGeometry.CurveAbsoluteContinuity
+namespace DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
@@ -233,4 +233,4 @@ theorem dist_pow_le_lintegral_derivative_pow {g g' : ℝ → E} {a b : ℝ}
       simpa only [← ENNReal.ofReal_pow (norm_nonneg _), Measure.restrict_apply_univ,
         Real.volume_uIoc, ← ENNReal.ofReal_pow (abs_nonneg _), mul_comm] using hh
 
-end DifferentialGeometry.CurveAbsoluteContinuity
+end DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous

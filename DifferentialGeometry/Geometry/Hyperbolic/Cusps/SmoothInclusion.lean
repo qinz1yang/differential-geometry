@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Bundle ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
@@ -31,8 +31,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_normalizedUniversalCoverCuspPartialDiffeomorph :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -58,25 +58,25 @@ theorem exists_normalizedUniversalCoverCuspPartialDiffeomorph :
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
         (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (Nat.le_add_left 1 2) σ.range r)
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (Nat.le_add_left 1 2) σ.range r)
         (ξ : D.centers),
-      let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
-      letI := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
-      letI := EquivariantMap.subAction (Nat.le_add_left 1 2) P
+      let P := LorentzModel.Cusps.CrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
+      letI := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) σ.range
+      letI := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
       letI : IsCancelSMul σ.range H₃ :=
         isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
-      letI : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
+      letI : IsCancelSMul P H₃ := LorentzModel.isCancelSMul_subAction
         (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
       letI : ContinuousConstSMul P H₃ :=
-        ⟨fun γ => (HyperbolicAction.contMDiff_po_smul 2 ∞ (γ : PO 3 1)).continuous⟩
+        ⟨fun γ => (LorentzModel.contMDiff_po_smul 2 ∞ (γ : PO 3 1)).continuous⟩
       ∃ hΓ : IsDiscrete (SetLike.coe σ.range),
-      letI := OrbifoldCompactness.properlyDiscontinuous_subAction
+      letI := LorentzModel.Orbifolds.properlyDiscontinuous_subAction
         (Nat.le_add_left 1 2) P (hΓ.mono inf_le_left)
       let QP := MulAction.orbitRel.Quotient P H₃
       let πP := Quotient.mk (MulAction.orbitRel P H₃)
       let F := (normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i :
         MulAction.orbitRel.Quotient σ.range H₃ → M) ∘
-        EquivariantMap.quotientInclusion (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
+        LorentzModel.quotientInclusion (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
       ∃ Φ : PartialDiffeomorph I₃ I QP M ∞,
         Φ.source = D.openHoroballQuotient hΓ ξ ∧
         Φ.target = (normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i) ''
@@ -108,14 +108,14 @@ theorem exists_normalizedUniversalCoverCuspPartialDiffeomorph :
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   intro i ρ σ r D ξ P
   dsimp only
-  let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
-  let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
+  let := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) σ.range
+  let := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
   let : IsCancelSMul σ.range H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
-  let : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
+  let : IsCancelSMul P H₃ := LorentzModel.isCancelSMul_subAction
     (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
   let : ContinuousConstSMul P H₃ :=
-    ⟨fun γ => (HyperbolicAction.contMDiff_po_smul 2 ∞ (γ : PO 3 1)).continuous⟩
+    ⟨fun γ => (LorentzModel.contMDiff_po_smul 2 ∞ (γ : PO 3 1)).continuous⟩
   let : DiscreteTopology ρ.range :=
     discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by
@@ -126,12 +126,12 @@ theorem exists_normalizedUniversalCoverCuspPartialDiffeomorph :
       (inferInstance : DiscreteTopology ρ.range)).image
         (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
   refine ⟨hΓ, ?_⟩
-  let := OrbifoldCompactness.properlyDiscontinuous_subAction
+  let := LorentzModel.Orbifolds.properlyDiscontinuous_subAction
     (Nat.le_add_left 1 2) P (hΓ.mono inf_le_left)
   let QP := MulAction.orbitRel.Quotient P H₃
   let πP := Quotient.mk (MulAction.orbitRel P H₃)
   let e := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
-  let j := EquivariantMap.quotientInclusion (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
+  let j := LorentzModel.quotientInclusion (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
   let F : QP → M := e ∘ j
   let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
   have hrep (p : H₃) : F (πP p) = pH p :=
@@ -142,7 +142,7 @@ theorem exists_normalizedUniversalCoverCuspPartialDiffeomorph :
       funext (normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg κ hκ x₀ hsec i)
     rw [heq]
     exact normalizedUniversalCoverProjection_isLocalDiffeomorph g hg κ hκ x₀ hsec i
-  have hex := @CuspTruncation.FiniteCuspTruncation.exists_openHoroballQuotientPartialDiffeomorph_of_projection
+  have hex := @LorentzModel.Cusps.FiniteCuspTruncation.exists_openHoroballQuotientPartialDiffeomorph_of_projection
     2 σ.range r D hΓ ξ (inferInstance : IsCancelSMul σ.range H₃)
     E₃ inferInstance inferInstance H inferInstance I M inferInstance inferInstance e hprojection
   obtain ⟨Φ, hsource, htarget, hmap⟩ := hex

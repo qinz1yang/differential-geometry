@@ -14,21 +14,20 @@ open scoped Manifold ContDiff BigOperators
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 private theorem scalar0_ccOperatorFieldComp
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (S T : SmoothCcTensor g 0 0) (x : AddCircle (1 : ℝ)) :
-    TensorRSField.scalar0 (ccOperatorFieldComp g 0 0 0 S T).toSection x =
+    TensorRSField.scalar0 (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S T).toSection x =
       TensorRSField.scalar0 S.toSection x * TensorRSField.scalar0 T.toSection x := by
   let f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯ :=
     ⟨TensorRSField.scalar0 S.toSection, TensorRSField.scalar0_smooth S.toSection⟩
   have hS : scalarCc g f = S := SmoothCcTensor.ext_scalar0 (scalar0_scalarCc g f)
-  rw [← hS, operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
+  rw [← hS, DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
     scalar0_smul_cc, scalar0_scalarCc]
 
 private theorem scalar0_sum {ι : Type*}
@@ -52,7 +51,7 @@ theorem parameterDerivativeCcTensor_scalarCompOn
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
     (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ U) :
     parameterDerivativeCcTensor g (SmoothCcTensor.scalarCompOn u F hF hu) =
-      ∑ i, ccOperatorFieldComp g 0 0 0
+      ∑ i, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0
         (SmoothCcTensor.scalarCompOn u
           (fun z => fderiv ℝ F z (Pi.single i 1))
           ((hF.fderiv_of_isOpen hU (by simp)).clm_apply contDiffOn_const) hu)
@@ -84,17 +83,17 @@ theorem parameterDerivativeCcTensor_sub
     (S T : SmoothCcTensor g 0 0) :
     parameterDerivativeCcTensor g (S - T) =
       parameterDerivativeCcTensor g S - parameterDerivativeCcTensor g T := by
-  simp only [parameterDerivativeCcTensor, covGrad_sub, operatorFieldApplication_sub_right]
+  simp only [parameterDerivativeCcTensor, covGrad_sub, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_sub_right]
 
 private theorem norm_parameterDerivativeCcTensor_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 0,
-      ‖ccTensorToHs g 0 (n : ℝ) (parameterDerivativeCcTensor g S)‖ ≤
-        C * ‖ccTensorToHs g 0 ((n : ℝ) + 1) S‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) (parameterDerivativeCcTensor g S)‖ ≤
+        C * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) S‖ := by
   refine ⟨‖parameterDerivativeHs g n‖, norm_nonneg _, ?_⟩
   intro S
   have h := (parameterDerivativeHs g n).le_opNorm
-    (ccTensorToHs g 0 ((n : ℝ) + 1) S)
+    (TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) S)
   rw [parameterDerivativeHs_apply_ccTensorToHs] at h
   exact h
 
@@ -105,47 +104,47 @@ private theorem absolute_bound_of_difference {ι : Type*} [Fintype ι]
     (hbound : ∀ (u v : ι → SmoothCcTensor g 0 0)
       (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ K)
       (hv : ∀ x, (fun i => TensorRSField.scalar0 (v i).toSection x) ∈ K),
-      (∑ i, ‖ccTensorToHs g 0 σ (u i)‖) ≤ R →
-      (∑ i, ‖ccTensorToHs g 0 σ (v i)‖) ≤ R →
-      ‖ccTensorToHs g 0 σ
+      (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (u i)‖) ≤ R →
+      (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (v i)‖) ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ
         (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)) -
           SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x)))‖ ≤
-        C * ∑ i, ‖ccTensorToHs g 0 σ (u i - v i)‖) :
+        C * ∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (u i - v i)‖) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (u : ι → SmoothCcTensor g 0 0)
       (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ K),
-      (∑ i, ‖ccTensorToHs g 0 σ (u i)‖) ≤ R →
-      ‖ccTensorToHs g 0 σ
+      (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (u i)‖) ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ
         (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)))‖ ≤ A := by
   classical
   by_cases hex : ∃ v : ι → SmoothCcTensor g 0 0,
       (∀ x, (fun i => TensorRSField.scalar0 (v i).toSection x) ∈ K) ∧
-      (∑ i, ‖ccTensorToHs g 0 σ (v i)‖) ≤ R
+      (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (v i)‖) ≤ R
   · obtain ⟨v, hv, hnv⟩ := hex
-    let B := ‖ccTensorToHs g 0 σ
+    let B := ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ
       (SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x)))‖
     have hR : 0 ≤ R := (Finset.sum_nonneg (fun _ _ => norm_nonneg _)).trans hnv
     refine ⟨C * (2 * R) + B, by positivity, ?_⟩
     intro u hu hnu
-    have hsum : ∑ i, ‖ccTensorToHs g 0 σ (u i - v i)‖ ≤ 2 * R := by
+    have hsum : ∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (u i - v i)‖ ≤ 2 * R := by
       calc
-        _ ≤ ∑ i, (‖ccTensorToHs g 0 σ (u i)‖ + ‖ccTensorToHs g 0 σ (v i)‖) := by
+        _ ≤ ∑ i, (‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (u i)‖ + ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (v i)‖) := by
           apply Finset.sum_le_sum
           intro i _
-          rw [show ccTensorToHs g 0 σ (u i - v i) =
-            ccTensorToHs g 0 σ (u i) - ccTensorToHs g 0 σ (v i) from
+          rw [show TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (u i - v i) =
+            TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (u i) - TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (v i) from
               (ccToHsLin g 0 σ).map_sub _ _]
           exact norm_sub_le _ _
         _ ≤ 2 * R := by rw [Finset.sum_add_distrib]; linarith
     have hd := (hbound u v hu hv hnu hnv).trans (mul_le_mul_of_nonneg_left hsum hC)
-    have h := norm_le_norm_sub_add (ccTensorToHs g 0 σ
+    have h := norm_le_norm_sub_add (TensorHilbert.CovariantJet.ccTensorToHs g 0 σ
       (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x))))
-      (ccTensorToHs g 0 σ (SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x))))
+      (TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x))))
     have heq := (ccToHsLin g 0 σ).map_sub
       (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)))
       (SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x)))
-    change ccTensorToHs g 0 σ _ =
-      ccTensorToHs g 0 σ (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x))) -
-      ccTensorToHs g 0 σ (SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x))) at heq
+    change TensorHilbert.CovariantJet.ccTensorToHs g 0 σ _ =
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x))) -
+      TensorHilbert.CovariantJet.ccTensorToHs g 0 σ (SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x))) at heq
     rw [← heq] at h
     exact h.trans (add_le_add hd le_rfl)
   · exact ⟨0, le_rfl, fun u hu hnu => False.elim (hex ⟨u, hu, hnu⟩)⟩
@@ -159,15 +158,15 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_h2_sub_le_of_isCompact
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u v : ι → SmoothCcTensor g 0 0)
       (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ K)
       (hv : ∀ x, (fun i => TensorRSField.scalar0 (v i).toSection x) ∈ K),
-      (∑ i, ‖ccTensorToHs g 0 2 (u i)‖) ≤ R →
-      (∑ i, ‖ccTensorToHs g 0 2 (v i)‖) ≤ R →
-      ‖ccTensorToHs g 0 2
+      (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (u i)‖) ≤ R →
+      (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (v i)‖) ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2
         (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)) -
           SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x)))‖ ≤
-        C * ∑ i, ‖ccTensorToHs g 0 2 (u i - v i)‖ := by
+        C * ∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (u i - v i)‖ := by
   have hn (W : SmoothCcTensor g 0 0) :
-      ‖ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 1) W‖ = ‖ccTensorToHs g 0 2 W‖ :=
-    congrArg (fun σ : ℝ => ‖ccTensorToHs g 0 σ W‖) (by norm_num)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 1) W‖ = ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 W‖ :=
+    congrArg (fun σ : ℝ => ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ W‖) (by norm_num)
   simpa only [hn] using
     exists_norm_comp_sub_le g 1 F hF hU hK hKU R
 
@@ -179,19 +178,19 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
     (R : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : ι → SmoothCcTensor g 0 0)
       (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ K),
-      (∑ i, ‖ccTensorToHs g 0 ((n : ℝ) + 1) (u i)‖) ≤ R →
-      ‖ccTensorToHs g 0 ((n : ℝ) + 2)
+      (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (u i)‖) ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2)
         (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)))‖ ≤
-        C * (1 + ∑ i, ‖ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖) := by
+        C * (1 + ∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖) := by
   classical
   have hnorm {a b : ℝ} (h : a = b) (W : SmoothCcTensor g 0 0) :
-      ‖ccTensorToHs g 0 a W‖ = ‖ccTensorToHs g 0 b W‖ :=
-    congrArg (fun σ : ℝ => ‖ccTensorToHs g 0 σ W‖) h
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 a W‖ = ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 b W‖ :=
+    congrArg (fun σ : ℝ => ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ W‖) h
   have habs (G : (ι → ℝ) → ℝ) (hG : ContDiffOn ℝ ∞ G U) :
       ∃ A : ℝ, 0 ≤ A ∧ ∀ (u : ι → SmoothCcTensor g 0 0)
         (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ K),
-        (∑ i, ‖ccTensorToHs g 0 ((n : ℝ) + 1) (u i)‖) ≤ R →
-        ‖ccTensorToHs g 0 ((n : ℝ) + 1)
+        (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (u i)‖) ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1)
           (SmoothCcTensor.scalarCompOn u G hG (fun x => hKU (hu x)))‖ ≤ A := by
     obtain ⟨C, hC, hc⟩ := exists_norm_comp_sub_le
       g n G hG hU hK hKU R
@@ -215,43 +214,43 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
   let Pu := SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x))
   let Gu (i : ι) := SmoothCcTensor.scalarCompOn u (G i) (hG i) (fun x => hKU (hu x))
   let L₁ := ccToHsLin g 0 ((n : ℝ) + 1)
-  let N := ∑ i, ‖ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖
+  let N := ∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖
   have hN : 0 ≤ N := Finset.sum_nonneg (fun i _ => norm_nonneg _)
-  have hGu (i : ι) : ‖ccTensorToHs g 0 ((n : ℝ) + 1) (Gu i)‖ ≤ A₀ :=
+  have hGu (i : ι) : ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (Gu i)‖ ≤ A₀ :=
     (ha i u hu hnu).trans (hAi i)
   have hDu (i : ι) :
-      ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g (u i))‖ ≤
-        D * ‖ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g (u i))‖ ≤
+        D * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖ := by
     simpa only [hnorm (by norm_num : ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1),
       hnorm (by norm_num; ring : ((n + 1 : ℕ) : ℝ) + 1 = (n : ℝ) + 2)] using hd (u i)
   have hprod (i : ι) :
-      ‖L₁ (ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)))‖ ≤
-        Q * ‖ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖ := by
+      ‖L₁ (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)))‖ ≤
+        Q * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖ := by
     have h := hp (Gu i) (parameterDerivativeCcTensor g (u i))
     simp_rw [hnorm (by norm_num : ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1)] at h
-    change ‖L₁ _‖ ≤ P * ‖ccTensorToHs g 0 ((n : ℝ) + 1) (Gu i)‖ *
-      ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g (u i))‖ at h
+    change ‖L₁ _‖ ≤ P * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (Gu i)‖ *
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g (u i))‖ at h
     calc
-      _ ≤ P * ‖ccTensorToHs g 0 ((n : ℝ) + 1) (Gu i)‖ *
-          ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g (u i))‖ := h
-      _ ≤ P * A₀ * (D * ‖ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖) :=
+      _ ≤ P * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (Gu i)‖ *
+          ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g (u i))‖ := h
+      _ ≤ P * A₀ * (D * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖) :=
         mul_le_mul (mul_le_mul_of_nonneg_left (hGu i) hP) (hDu i)
           (norm_nonneg _) (mul_nonneg hP hA₀)
-      _ = Q * ‖ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖ := by dsimp only [Q]; ring
+      _ = Q * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) (u i)‖ := by dsimp only [Q]; ring
   have hder : ‖L₁ (parameterDerivativeCcTensor g Pu)‖ ≤ Q * N := by
     have heq : parameterDerivativeCcTensor g Pu =
-        ∑ i, ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) :=
+        ∑ i, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) :=
       parameterDerivativeCcTensor_scalarCompOn g u F hF hU (fun x => hKU (hu x))
     rw [heq, map_sum]
     exact (norm_sum_le _ _).trans ((Finset.sum_le_sum (fun i _ => hprod i)).trans_eq
       (Finset.mul_sum _ _ _).symm)
-  have hval : ‖ccTensorToHs g 0 (n : ℝ) Pu‖ ≤ V :=
-    (ccToHs_norm_mono g 0 (by linarith : (n : ℝ) ≤ (n : ℝ) + 1) Pu).trans (hv u hu hnu)
-  have hgraph : ‖ccTensorToHs g 0 ((n : ℝ) + 2) Pu‖ ≤
-      H * (‖ccTensorToHs g 0 (n : ℝ) Pu‖ + ‖L₁ (parameterDerivativeCcTensor g Pu)‖) := by
+  have hval : ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) Pu‖ ≤ V :=
+    (TensorHilbert.CovariantJet.ccToHs_norm_mono g 0 (by linarith : (n : ℝ) ≤ (n : ℝ) + 1) Pu).trans (hv u hu hnu)
+  have hgraph : ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n : ℝ) + 2) Pu‖ ≤
+      H * (‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) Pu‖ + ‖L₁ (parameterDerivativeCcTensor g Pu)‖) := by
     exact hh Pu
   calc
-    _ ≤ H * (‖ccTensorToHs g 0 (n : ℝ) Pu‖ + ‖L₁ (parameterDerivativeCcTensor g Pu)‖) := hgraph
+    _ ≤ H * (‖TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ) Pu‖ + ‖L₁ (parameterDerivativeCcTensor g Pu)‖) := hgraph
     _ ≤ H * (V + Q * N) := mul_le_mul_of_nonneg_left (add_le_add hval hder) hH
     _ ≤ H * ((V + Q) * (1 + N)) := by
       apply mul_le_mul_of_nonneg_left _ hH
@@ -266,19 +265,19 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_h2_le_of_h1_bound
     (R : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : ι → SmoothCcTensor g 0 0)
       (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ K),
-      (∑ i, ‖ccTensorToHs g 0 1 (u i)‖) ≤ R →
-      ‖ccTensorToHs g 0 2
+      (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (u i)‖) ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2
         (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)))‖ ≤
-        C * (1 + ∑ i, ‖ccTensorToHs g 0 2 (u i)‖) := by
+        C * (1 + ∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (u i)‖) := by
   classical
   have hnorm {a b : ℝ} (h : a = b) (W : SmoothCcTensor g 0 0) :
-      ‖ccTensorToHs g 0 a W‖ = ‖ccTensorToHs g 0 b W‖ :=
-    congrArg (fun σ : ℝ => ‖ccTensorToHs g 0 σ W‖) h
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 a W‖ = ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 b W‖ :=
+    congrArg (fun σ : ℝ => ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 σ W‖) h
   have habs (G : (ι → ℝ) → ℝ) (hG : ContDiffOn ℝ ∞ G U) :
       ∃ A : ℝ, 0 ≤ A ∧ ∀ (u : ι → SmoothCcTensor g 0 0)
         (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ K),
-        (∑ i, ‖ccTensorToHs g 0 1 (u i)‖) ≤ R →
-        ‖ccTensorToHs g 0 1
+        (∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (u i)‖) ≤ R →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1
           (SmoothCcTensor.scalarCompOn u G hG (fun x => hKU (hu x)))‖ ≤ A := by
     obtain ⟨C, hC, hc⟩ := exists_norm_comp_sub_le
       g 0 G hG hU hK hKU R
@@ -303,45 +302,45 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_h2_le_of_h1_bound
   let Pu := SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x))
   let Gu (i : ι) := SmoothCcTensor.scalarCompOn u (G i) (hG i) (fun x => hKU (hu x))
   let L₁ := ccToHsLin g 0 1
-  let N := ∑ i, ‖ccTensorToHs g 0 2 (u i)‖
+  let N := ∑ i, ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (u i)‖
   have hN : 0 ≤ N := Finset.sum_nonneg (fun i _ => norm_nonneg _)
-  have hGu (i : ι) : ‖ccTensorToHs g 0 1 (Gu i)‖ ≤ A₀ :=
+  have hGu (i : ι) : ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (Gu i)‖ ≤ A₀ :=
     (ha i u hu hnu).trans (hAi i)
   have hDu (i : ι) :
-      ‖ccTensorToHs g 0 1 (parameterDerivativeCcTensor g (u i))‖ ≤
-        D * ‖ccTensorToHs g 0 2 (u i)‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (parameterDerivativeCcTensor g (u i))‖ ≤
+        D * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (u i)‖ := by
     simpa only [hnorm (by norm_num : ((1 : ℕ) : ℝ) = 1),
       hnorm (by norm_num : ((1 : ℕ) : ℝ) + 1 = 2)] using hd (u i)
   have hprod (i : ι) :
-      ‖L₁ (ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)))‖ ≤
-        Q * ‖ccTensorToHs g 0 2 (u i)‖ := by
+      ‖L₁ (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)))‖ ≤
+        Q * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (u i)‖ := by
     have h := hp (Gu i) (parameterDerivativeCcTensor g (u i))
     simp_rw [hnorm (by norm_num : ((1 : ℕ) : ℝ) = 1)] at h
-    change ‖L₁ _‖ ≤ P * ‖ccTensorToHs g 0 1 (Gu i)‖ *
-      ‖ccTensorToHs g 0 1 (parameterDerivativeCcTensor g (u i))‖ at h
+    change ‖L₁ _‖ ≤ P * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (Gu i)‖ *
+      ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (parameterDerivativeCcTensor g (u i))‖ at h
     calc
-      _ ≤ P * ‖ccTensorToHs g 0 1 (Gu i)‖ *
-          ‖ccTensorToHs g 0 1 (parameterDerivativeCcTensor g (u i))‖ := h
-      _ ≤ P * A₀ * (D * ‖ccTensorToHs g 0 2 (u i)‖) :=
+      _ ≤ P * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (Gu i)‖ *
+          ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (parameterDerivativeCcTensor g (u i))‖ := h
+      _ ≤ P * A₀ * (D * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (u i)‖) :=
         mul_le_mul (mul_le_mul_of_nonneg_left (hGu i) hP) (hDu i)
           (norm_nonneg _) (mul_nonneg hP hA₀)
-      _ = Q * ‖ccTensorToHs g 0 2 (u i)‖ := by dsimp only [Q]; ring
+      _ = Q * ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 (u i)‖ := by dsimp only [Q]; ring
   have hder : ‖L₁ (parameterDerivativeCcTensor g Pu)‖ ≤ Q * N := by
     have heq : parameterDerivativeCcTensor g Pu =
-        ∑ i, ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) :=
+        ∑ i, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 (Gu i) (parameterDerivativeCcTensor g (u i)) :=
       parameterDerivativeCcTensor_scalarCompOn g u F hF hU (fun x => hKU (hu x))
     rw [heq, map_sum]
     exact (norm_sum_le _ _).trans ((Finset.sum_le_sum (fun i _ => hprod i)).trans_eq
       (Finset.mul_sum _ _ _).symm)
-  have hval : ‖ccTensorToHs g 0 0 Pu‖ ≤ V :=
-    (ccToHs_norm_mono g 0 (by norm_num : (0 : ℝ) ≤ 1) Pu).trans (hv u hu hnu)
-  have hgraph : ‖ccTensorToHs g 0 2 Pu‖ ≤
-      H * (‖ccTensorToHs g 0 0 Pu‖ + ‖L₁ (parameterDerivativeCcTensor g Pu)‖) := by
+  have hval : ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 0 Pu‖ ≤ V :=
+    (TensorHilbert.CovariantJet.ccToHs_norm_mono g 0 (by norm_num : (0 : ℝ) ≤ 1) Pu).trans (hv u hu hnu)
+  have hgraph : ‖TensorHilbert.CovariantJet.ccTensorToHs g 0 2 Pu‖ ≤
+      H * (‖TensorHilbert.CovariantJet.ccTensorToHs g 0 0 Pu‖ + ‖L₁ (parameterDerivativeCcTensor g Pu)‖) := by
     simpa only [hnorm (by norm_num : ((0 : ℕ) : ℝ) + 2 = 2),
       hnorm (by norm_num : ((0 : ℕ) : ℝ) = 0),
       hnorm (by norm_num : ((0 : ℕ) : ℝ) + 1 = 1), L₁, ccToHsLin_apply] using hh Pu
   calc
-    _ ≤ H * (‖ccTensorToHs g 0 0 Pu‖ + ‖L₁ (parameterDerivativeCcTensor g Pu)‖) := hgraph
+    _ ≤ H * (‖TensorHilbert.CovariantJet.ccTensorToHs g 0 0 Pu‖ + ‖L₁ (parameterDerivativeCcTensor g Pu)‖) := hgraph
     _ ≤ H * (V + Q * N) := mul_le_mul_of_nonneg_left (add_le_add hval hder) hH
     _ ≤ H * ((V + Q) * (1 + N)) := by
       apply mul_le_mul_of_nonneg_left _ hH

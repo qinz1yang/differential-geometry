@@ -15,7 +15,6 @@ import all DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -26,9 +25,9 @@ namespace DifferentialGeometry.RicciFlow
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
 open scoped _root_.Manifold ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-open DifferentialGeometry.Tensor0SBundle (fin4ikjl)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates (fin4ikjl)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -39,12 +38,12 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M]
 
 abbrev Tensor02Fam : Type _ :=
   Real -> (x : M) ->
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x
 
 def metric02
     (G : Real -> SmoothRiemannianMetric I M) :
     Tensor02Fam (E := E) (H := H) (I := I) (M := M) :=
-  fun t x => Tensor0SBundle.metricTensorField (I := I) (G t) x
+  fun t x => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G t) x
 
 @[simp]
 theorem metric02_apply
@@ -77,9 +76,9 @@ theorem trace_free_ricci_apply
     (Ric t x - (((1 : Real) / 3) * scalar t x) • metric02 (I := I) G t x) v =
         Ric t x v -
           ((((1 : Real) / 3) * scalar t x) • metric02 (I := I) G t x) v :=
-      Tensor0SSpace.sub_apply 2 x _ _ v
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 2 x _ _ v
     _ = _ := by
-      rw [Tensor0SSpace.smul_apply, metric02_apply]
+      rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, metric02_apply]
       simp only [smul_eq_mul]
 
 abbrev traceFreeRicciNormSqAt (scalar ricciNormSq : Real) : Real :=
@@ -310,7 +309,7 @@ theorem trace_free_ricci_reaction_relation_of_diagonal_components
     (by intro t x; exact diagReact3_eq (M := M) l1 l2 l3 t x)
 
 theorem curvReact3_frame
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -345,7 +344,7 @@ theorem curvReact3_frame
   exact react3_diag l1 l2 l3
 
 theorem canonReact3_frame
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -364,7 +363,7 @@ theorem canonReact3_frame
     curvReact3_frame (I := I) S Rm04 gInv frame t x l1 l2 l3 hInv hRic hRm]
 
 theorem curv3_frame_neg
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -399,7 +398,7 @@ theorem curv3_frame_neg
   exact curv3_neg_eq l1 l2 l3
 
 theorem canon3_frame_neg
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -494,12 +493,12 @@ theorem ricciCubeInv_diag {x : M}
     simp [T, LinearMap.comp_apply, hT2, map_smul, pow_three, smul_smul,
       mul_assoc]
   have hinv :
-      MetricInverseInBasis (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3 :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   unfold ricciCubeInvAt
   change LinearMap.trace Real (TangentSpace I x) (T.comp (T.comp T)) =
     DifferentialGeometry.Geometry.Curvature.ricciEigenTraceCube3 l1 l2 l3
-  rw [linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 hinv]
   unfold DifferentialGeometry.Geometry.Curvature.ricciEigenTraceCube3
   simp only [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3,
@@ -514,7 +513,7 @@ theorem ricciCubeInv_diag {x : M}
   simp [DifferentialGeometry.Geometry.Curvature.delta3, horth 0 0, horth 1 1, horth 2 2]
 
 def ricciCube
-    (S : SolutionFamily (I := I) (M := M)) : Real -> M -> Real :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) : Real -> M -> Real :=
   fun t x => ricciCubeInvAt (I := I) (S.metric t) (S.ricciAt t x)
 
 private theorem sum_delta4
@@ -565,18 +564,18 @@ private theorem coordPair04 {x : M}
     (Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) :
     coordInner0S (I := I) (x := x) 4 DifferentialGeometry.Geometry.Curvature.delta3
-        Rm04 (ricciTensorProduct (I := I) Ric) basis =
+        Rm04 (DifferentialGeometry.Geometry.Metric.Family.ricciTensorProduct (I := I) Ric) basis =
       curvRicAt (I := I) Ric Rm04 basis := by
   classical
   unfold coordInner0S curvRicAt
   rw [sum_delta4]
   rw [sum4ikjl]
   have hpair : ∀ (v : Fin 4 → TangentSpace I x),
-      ricciTensorProduct (I := I) Ric v =
+      DifferentialGeometry.Geometry.Metric.Family.ricciTensorProduct (I := I) Ric v =
         Ric (fun q : Fin 2 => if q = 0 then v 0 else v 2) *
           Ric (fun q : Fin 2 => if q = 0 then v 1 else v 3) := by
     intro v
-    rw [ricciTensorProduct_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Family.ricciTensorProduct_apply]
     congr 2
   have hslots2 (i j : Fin 3) :
       (fun q : Fin 2 => if q = 0 then basis i else basis j) =
@@ -594,28 +593,28 @@ theorem curvRic_inner {x : M}
     (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
     (Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) g x basis
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       DifferentialGeometry.Geometry.Curvature.delta3) :
     curvRicAt (I := I) Ric Rm04 basis =
-      inner0S (I := I) g x 4 Rm04 (ricciTensorProduct (I := I) Ric) := by
+      inner0S (I := I) g x 4 Rm04 (DifferentialGeometry.Geometry.Metric.Family.ricciTensorProduct (I := I) Ric) := by
   rw [inner0S_eq_coord (I := I) g x 4 basis DifferentialGeometry.Geometry.Curvature.delta3 hinv]
   exact (coordPair04 (I := I) Ric Rm04 basis).symm
 
 theorem reactAt_eq_react
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t : Real} {x : M}
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
       (I := I) (S.metric t) x basis) :
     reactAt (I := I) (S.ricciAt t x) (S.rm04 t x) basis =
-      ricciReact (I := I) S t x := by
+      DifferentialGeometry.Geometry.Metric.Family.ricciReact (I := I) S t x := by
   have hinv :
-      MetricInverseInBasis (I := I) (S.metric t) x basis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) (S.metric t) basis
       horth
-  unfold reactAt ricciReact
+  unfold reactAt DifferentialGeometry.Geometry.Metric.Family.ricciReact
   rw [curvRic_inner (I := I) (S.metric t) (S.ricciAt t x)
     (S.rm04 t x) basis hinv]
 
@@ -628,10 +627,10 @@ theorem react_frame {x : M}
     (h₂ : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis₂) :
     reactAt (I := I) Ric Rm04 basis₁ =
       reactAt (I := I) Ric Rm04 basis₂ := by
-  have hinv₁ : MetricInverseInBasis (I := I) g x basis₁
+  have hinv₁ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis₁
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis₁ h₁
-  have hinv₂ : MetricInverseInBasis (I := I) g x basis₂
+  have hinv₂ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis₂
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis₂ h₂
   unfold reactAt
@@ -721,7 +720,7 @@ theorem ricciNorm_inner {x : M}
     (g : SmoothRiemannianMetric I M)
     (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) g x basis
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       DifferentialGeometry.Geometry.Curvature.delta3) :
     ricciNormAt (I := I) Ric basis =
       normSq0S (I := I) g x 2 Ric := by
@@ -738,10 +737,10 @@ theorem ricciNorm_frame {x : M}
     (h₂ : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis₂) :
     ricciNormAt (I := I) Ric basis₁ =
       ricciNormAt (I := I) Ric basis₂ := by
-  have hinv₁ : MetricInverseInBasis (I := I) g x basis₁
+  have hinv₁ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis₁
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis₁ h₁
-  have hinv₂ : MetricInverseInBasis (I := I) g x basis₂
+  have hinv₂ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis₂
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis₂ h₂
   rw [ricciNorm_inner (I := I) g Ric basis₁ hinv₁,
@@ -883,7 +882,7 @@ theorem trace_free_ricci_reaction_relation_at_point {x : M}
 
 private theorem raiseRicci_delta
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (t : Real) (x : M)
@@ -896,7 +895,7 @@ private theorem raiseRicci_delta
   simp [hInv]
 
 theorem ricci_norm_sq_in_frame_eq_basis
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
     (t : Real) (x : M)
@@ -933,7 +932,7 @@ theorem ricci_norm_sq_in_frame_eq_basis
   rw [hRicAt i j, hraised i j]
 
 theorem ricci_norm_curvature_reaction_in_frame_eq_basis
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -978,7 +977,7 @@ theorem ricci_norm_curvature_reaction_in_frame_eq_basis
   simp_rw [hraised, hRmAt]
 
 theorem trace_free_ricci_reaction_relation_of_frame_basis
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -1030,7 +1029,7 @@ theorem trace_free_ricci_reaction_relation_of_frame_basis
   exact hpoint
 
 theorem trace_free_ricci_reaction_relation_of_first_trace
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -1079,7 +1078,7 @@ theorem trace_free_ricci_reaction_relation_of_first_trace
     (hcurv t x) (hRicFirst t x) (hScalarTrace t x)
 
 theorem trace_free_ricci_reaction_relation_of_diagonal_frame_components
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -1141,7 +1140,7 @@ theorem trace_free_ricci_reaction_relation_of_diagonal_frame_components
       (hInv t x) (hRic t x) (hRm t x)
 
 theorem trace_free_ricci_reaction_relation_of_curvature_trace
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -1201,7 +1200,7 @@ theorem trace_free_ricci_reaction_relation_of_curvature_trace
     l1 l2 l3 hscalar hcube hInv hRic hRm
 
 theorem trace_free_ricci_reaction_relation_of_first_trace_frame
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)

@@ -22,7 +22,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -55,7 +55,7 @@ theorem fibredRefinementFibration_projection {W : CompactCarrier.{u}} {k : Carri
 
 def rawGraphPresentationOfFibredRefinement {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k)
-    (F : ∀ i, (R.system i).toTorusPresentation.Fibration) : RawGraphPresentation W :=
+    (F : ∀ i, (R.system i).toTorusPresentation.Fibration) : Geometrization.GraphPresentation.RawGraphPresentation W :=
   R.splice.toTorusPresentation.withFibration (fibredRefinementFibration T R F)
 
 theorem rawGraphPresentationOfFibredRefinement_toTorusPresentation
@@ -114,7 +114,7 @@ private def localRawRecastDiffeomorph (C : CompactCarrier.{u}) (k : CarrierModel
   exact Diffeomorph.refl _ _ _
 
 private theorem localRawCutMap_bijective {C : CompactCarrier.{u}}
-    (R : RawGraphPresentation C) (h : R.pairing.count = 0) :
+    (R : Geometrization.GraphPresentation.RawGraphPresentation C) (h : R.pairing.count = 0) :
     Bijective R.toTorusPresentation.cutMap := by
   constructor
   · intro x y hxy
@@ -129,7 +129,7 @@ private theorem localRawCutMap_bijective {C : CompactCarrier.{u}}
       Homeomorph.apply_symm_apply]
 
 private theorem localRawPiece_surjective {C : CompactCarrier.{u}} [ConnectedSpace C.Carrier]
-    (R : RawGraphPresentation C) (h : R.pairing.count = 0) (j : Fin R.components.count) :
+    (R : Geometrization.GraphPresentation.RawGraphPresentation C) (h : R.pairing.count = 0) (j : Fin R.components.count) :
     Surjective (fun x : R.components.piece j => R.toTorusPresentation.cutMap x.val) := by
   let T := R.toTorusPresentation
   have hb := localRawCutMap_bijective R h
@@ -151,7 +151,7 @@ private theorem localRawPiece_surjective {C : CompactCarrier.{u}} [ConnectedSpac
   exact ⟨⟨z, hz⟩, hez⟩
 
 private def localRawClosedPieceDiffeomorph {C : CompactCarrier.{u}} [ConnectedSpace C.Carrier]
-    (R : RawGraphPresentation C) (hk : R.cutCarrier.kind ≠ .withBoundary)
+    (R : Geometrization.GraphPresentation.RawGraphPresentation C) (hk : R.cutCarrier.kind ≠ .withBoundary)
     (j : Fin R.components.count) :
     R.components.piece j ≃ₘ⟮R.cutCarrier.model, C.model⟯ C.Carrier := by
   have hint : ∀ x : R.components.piece j, R.cutCarrier.model.IsInteriorPoint x := by
@@ -174,15 +174,15 @@ private def localRawClosedPieceDiffeomorph {C : CompactCarrier.{u}} [ConnectedSp
       (R.toTorusPresentation.pairing_count_eq_zero_of_kind_ne hk) j
 
 private def localRawClosedWholeFibration {C : CompactCarrier.{u}} [ConnectedSpace C.Carrier]
-    (R : RawGraphPresentation C) (hk : R.cutCarrier.kind ≠ .withBoundary) :
-    CircleFibration C ⊤ :=
+    (R : Geometrization.GraphPresentation.RawGraphPresentation C) (hk : R.cutCarrier.kind ≠ .withBoundary) :
+    Geometrization.GraphPresentation.CircleFibration C ⊤ :=
   (R.fibration ⟨0, R.components.count_pos⟩).ofDiffeomorph
     ((Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
       (localRawClosedPieceDiffeomorph R hk ⟨0, R.components.count_pos⟩).symm)
 
 private def localRawPresentationFibration {W : CompactCarrier.{u}}
     (T : TorusPresentation W) {i : Fin T.components.count}
-    (R : RawGraphPresentation (T.Component i)) (hk : R.cutCarrier.kind = .withBoundary) :
+    (R : Geometrization.GraphPresentation.RawGraphPresentation (T.Component i)) (hk : R.cutCarrier.kind = .withBoundary) :
     (R.toTorusPresentation.cutSystemOfKind .withBoundary hk).toTorusPresentation.Fibration := by
   let S := R.toTorusPresentation.cutSystemOfKind .withBoundary hk
   intro j
@@ -201,7 +201,7 @@ private def localRawPresentationFibration {W : CompactCarrier.{u}}
 
 private def localRawOfPieceFibration {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (hk : T.cutCarrier.kind = .withBoundary) (i : Fin T.components.count)
-    (F : CircleFibration (T.Component i) ⊤) :
+    (F : Geometrization.GraphPresentation.CircleFibration (T.Component i) ⊤) :
     ((T.ofPiece i).cutSystemOfKind .withBoundary hk).toTorusPresentation.Fibration := by
   let S := (T.ofPiece i).cutSystemOfKind .withBoundary hk
   intro j
@@ -218,7 +218,7 @@ private def localRawOfPieceFibration {W : CompactCarrier.{u}} (T : TorusPresenta
     (Manifold.topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier).symm)
 
 private def localRawClosedSystemFibration (C : CompactCarrier.{u}) (hk : C.kind = .closed)
-    [ConnectedSpace C.Carrier] (F : CircleFibration C ⊤) :
+    [ConnectedSpace C.Carrier] (F : Geometrization.GraphPresentation.CircleFibration C ⊤) :
     (closedCutSystem C hk).toTorusPresentation.Fibration := by
   let S := closedCutSystem C hk
   intro j
@@ -246,7 +246,7 @@ private def localRawClosedSystemFibration (C : CompactCarrier.{u}) (hk : C.kind 
     (Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).symm)
 
 private def localRawFibredCutSystem {W : CompactCarrier.{u}} (T : TorusPresentation W)
-    (R : ∀ i, RawGraphPresentation (T.Component i))
+    (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T.Component i))
     (port : ∀ i, Fin (R i).externalCount ≃ T.OwnedSide i)
     (hcollar : ∀ i j p, p ∈ halfCollarSource →
       ((R i).external.collar j p).val = T.pieceCollar i (port i j) p)
@@ -268,11 +268,11 @@ private def localRawFibredCutSystem {W : CompactCarrier.{u}} (T : TorusPresentat
           (TorusPresentation.component_kind_eq_closed hT i) F⟩
 
 theorem exists_rawPiecewisePresentation {W : CompactCarrier.{u}} (T : TorusPresentation W)
-    (R : ∀ i, RawGraphPresentation (T.Component i))
+    (R : ∀ i, Geometrization.GraphPresentation.RawGraphPresentation (T.Component i))
     (port : ∀ i, Fin (R i).externalCount ≃ T.OwnedSide i)
     (hcollar : ∀ i j p, p ∈ halfCollarSource →
       ((R i).external.collar j p).val = T.pieceCollar i (port i j) p) :
-    ∃ G : RawGraphPresentation W, ∃ hc : G.externalCount = T.externalCount,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W, ∃ hc : G.externalCount = T.externalCount,
       ∃ e : (Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count) ≃ Fin G.pairing.count,
         (∀ j p, p ∈ halfCollarSource →
           G.external.collar (Fin.cast hc.symm j) p = T.external.collar j p) ∧

@@ -10,17 +10,17 @@ noncomputable section
 
 open Set Metric Bundle Manifold
 open scoped Manifold ContDiff Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM uY
 
@@ -95,7 +95,7 @@ theorem edgeLowCollarSmoothing_gradient_pinning :
   have hτsmall : τ < 1 / 10000 :=
     (hττ₀.trans (min_le_right _ _)).trans_lt (by norm_num)
   obtain ⟨F, O, hO, hCO, hFO, hF0, hFL, hval, -, -, hgrad, -⟩ :=
-    exists_edge_low_collar_smoothing g hEnorm hA hΔpos hτ hτsmall hQp hdist hheight hcover hpA
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_edge_low_collar_smoothing g hEnorm hA hΔpos hτ hτsmall hQp hdist hheight hcover hpA
       hborder hbordercover hκ hκΔ (fun z hz => hsecκ z (_root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hz))
       hε hε1 hμ (by linarith only [hμ1]) hθ hρ hρp hρs.contMDiffOn (by linarith only [hlam])
   refine ⟨F, hF0, hFL, hval, fun f hfs hfL hfval htest x hx hfx hη hη' => ?_⟩

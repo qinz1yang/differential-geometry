@@ -11,9 +11,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u w z
 
@@ -88,4 +88,4 @@ theorem exists_riemannian_point_cone_of_compactSpace {M : Type*} [m : MetricSpac
   exact ⟨R₀, fun R hR hRR => ⟨riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hR,
     hR₀ R hR hRR⟩⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

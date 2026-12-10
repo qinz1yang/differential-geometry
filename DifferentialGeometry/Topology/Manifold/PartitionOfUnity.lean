@@ -63,7 +63,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -101,7 +101,7 @@ theorem exists_countable_compactly_supported_chart_partition
   · intro p
     exact ρ.sum_eq_one (mem_univ p)
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.Manifold
 
 end
 

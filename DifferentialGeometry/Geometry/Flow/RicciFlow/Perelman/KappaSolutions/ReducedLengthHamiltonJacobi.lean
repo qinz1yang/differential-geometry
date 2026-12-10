@@ -69,9 +69,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u uE uH
@@ -79,7 +77,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 local instance ReducedLengthHamiltonJacobi.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance ReducedLengthHamiltonJacobi.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance ReducedLengthHamiltonJacobi.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
@@ -114,7 +112,7 @@ private theorem ancient_lCost_terminal_upper_test_deriv_le
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
     exact h.comp_continuous (continuous_const.prodMk continuous_id)
       (fun a ↦ by change 0 - a ^ 2 ≤ 0; nlinarith [sq_nonneg a])
-  apply DifferentialGeometry.Analysis.Calculus.hasDerivAt_le_of_eventually_le_add_intervalIntegral hphi hlag
+  apply DifferentialGeometry.Analysis.Integration.hasDerivAt_le_of_eventually_le_add_intervalIntegral hphi hlag
   filter_upwards [hupper.filter_mono nhdsWithin_le_nhds,
     (eventually_gt_nhds hb).filter_mono nhdsWithin_le_nhds,
     self_mem_nhdsWithin] with a haupper ha hab
@@ -138,7 +136,7 @@ theorem ancient_lCost_hamilton_jacobi_upper_test_terminal
   let g := F.S.metric (-(b ^ 2))
   let v := gradientFun g (phi b) q
   obtain ⟨eta, heta, _, heta0, hetav⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_curve
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.exists_smooth_curve
       q v Set.univ isOpen_univ (Set.mem_univ q)
   let alpha : ℝ → F.M := fun a ↦ eta (a - b)
   have hshift : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun a : ℝ ↦ a - b) :=
@@ -169,7 +167,7 @@ theorem ancient_lCost_hamilton_jacobi_upper_test_terminal
   have hbound := ancient_lCost_terminal_upper_test_deriv_le F hF hb p alpha
     (halpha.of_le (by simp)) (fun a ↦ phi a (alpha a)) hcurve
     (by simpa only [halphab] using heq) (htend.eventually hupper)
-  simp only [lRegularizedLagrangian, lVelocity, zero_sub] at hbound
+  simp only [lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, zero_sub] at hbound
   erw [halphav, halphab] at hbound
   change deriv (fun a ↦ phi a q) b + (1 / 2 : ℝ) * g.inner q v v -
     2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q ≤ 0
@@ -229,7 +227,7 @@ theorem ancient_lCost_hamilton_jacobi_lower_test_terminal
   have hsq := metric_inner_self_nonneg g (alpha b) (v - w)
   simp only [map_sub, sub_apply] at hsq
   have hsym := g.symm (alpha b) v w
-  simp only [lRegularizedLagrangian, lVelocity, zero_sub] at heqderiv
+  simp only [lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, zero_sub] at heqderiv
   change deriv (fun a ↦ phi a q) b + g.inner (alpha b) w v -
     ((1 / 2 : ℝ) * g.inner (alpha b) v v +
       2 * b ^ 2 * F.S.scalar (-(b ^ 2)) (alpha b)) = 0 at heqderiv

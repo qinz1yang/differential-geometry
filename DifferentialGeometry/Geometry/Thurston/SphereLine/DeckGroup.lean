@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston.SphereLine
 
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -84,7 +84,7 @@ theorem eq_one_of_line_eq_one {γ : CylinderIsometry} (hγ : γ ∈ G) (hline : 
   by_contra hne
   have hdet := horient γ hγ
   rw [hline, lineSign_one] at hdet
-  obtain ⟨y, hy⟩ := exists_fixed_of_det_eq_one γ.1 hdet
+  obtain ⟨y, hy⟩ := Analysis.LinearAlgebra.exists_fixed_of_det_eq_one γ.1 hdet
   apply hfree γ hγ hne (y, 0)
   refine Prod.ext hy ?_
   change γ.2 0 = 0
@@ -317,4 +317,4 @@ theorem cylinderDiscreteFreeGroup_classification :
 
 end Classification
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston.SphereLine

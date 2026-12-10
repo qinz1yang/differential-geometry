@@ -14,14 +14,13 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace Manifold Bundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -39,16 +38,16 @@ private theorem exists_window_point_of_edist_le {p : CutoffParameters}
     (b : (H.toHistory.event j).RetainedBoundaryIndex) {M dd Dcap Dstar : ℝ}
     (hsM : ((records j).static b).neck.scale ≤ 4 * M)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
-    (xz : standardCapWindow p.modelRadius) (hxzn : ‖xz.val‖ ≤ StandardCap.transitionEnd)
+    (xz : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius) (hxzn : ‖xz.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd)
     (q : (H.toHistory.stage j.succ).Carrier)
     (hnear : riemannianEDistOf (H.toHistory.initialMetric j.succ)
       (((records j).static b).window xz) q ≤ ENNReal.ofReal dd)
-    (hdd0 : 0 ≤ dd) (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) * dd < Dcap) :
-    ∃ x : standardCapWindow p.modelRadius,
+    (hdd0 : 0 ≤ dd) (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) * dd < Dcap) :
+    ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius,
       ‖x.val‖ < Dcap ∧ ((records j).static b).window x = q := by
   obtain ⟨x₀, δ, kk, d, w, -, hinner, -⟩ := hcan j b
   have hspos : 0 < ((records j).static b).neck.scale := ((records j).static b).neck.scale_pos
-  have hlocW : IsLocalDiffeomorph ThreeModel ThreeModel ∞ ((records j).static b).window :=
+  have hlocW : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ((records j).static b).window :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
       ((records j).static b).window_smooth.contMDiff
       (fun q => (((records j).static b).window_smooth.isImmersion.isImmersionAt
@@ -56,14 +55,14 @@ private theorem exists_window_point_of_edist_le {p : CutoffParameters}
   have hinjW := ((records j).static b).window_smooth.isEmbedding.injective
   have hsmall := w.properties.window_close
   change Geometry.Metric.metricDerivENormSupOn
-    {y : standardCapWindow p.modelRadius |
-      (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
-    w.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius))
-      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) <
+    {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius |
+      (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
+    w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)) <
         ENNReal.ofReal p.modelAccuracy at hsmall
   simp only [Geometry.Neck.StandardCap.distance_zero] at hsmall
   rw [H.toHistory.event_output j] at hinner
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   set sc := ((records j).static b).neck.scale with hsc
   have hL : 0 < Real.sqrt (2 * sc) :=
     Real.sqrt_pos.mpr (mul_pos (by norm_num) hspos)
@@ -80,14 +79,14 @@ private theorem exists_window_point_of_edist_le {p : CutoffParameters}
     have h1 : Real.sqrt (2 * sc) * dd ≤ Real.sqrt (8 * M) * dd :=
       mul_le_mul_of_nonneg_right hL8 hdd0
     have h2 : Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖) ≤
-        2 * StandardCap.transitionEnd := by
+        2 * DifferentialGeometry.Geometry.Neck.transitionEnd := by
       rw [← mul_assoc, hLU]
       exact mul_le_mul_of_nonneg_left hxzn (by norm_num)
     calc
       Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖ + dd) =
           Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖) +
             Real.sqrt (2 * sc) * dd := mul_add _ _ _
-      _ ≤ 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) * dd := add_le_add h2 h1
+      _ ≤ 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) * dd := add_le_add h2 h1
       _ < Dcap := hwin
   have hxzD : ‖xz.val‖ < Dcap := by
     have h0 : 0 ≤ Real.sqrt (8 * M) * dd := mul_nonneg (Real.sqrt_nonneg _) hdd0
@@ -102,34 +101,34 @@ private theorem exists_window_point_of_edist_le {p : CutoffParameters}
   have hr'pos : 0 < r' := by
     rw [hr']
     linarith only [hgap]
-  have hbd : ∀ x : standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
-      ∀ v : TangentSpace ThreeModel x,
-        (1 - p.modelAccuracy) * Geometry.Neck.StandardCap.metric.inner x.val v v ≤
+  have hbd : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        (1 - p.modelAccuracy) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤
             w.windowMetric.inner x v v ∧
           w.windowMetric.inner x v v ≤
-            (1 + p.modelAccuracy) * Geometry.Neck.StandardCap.metric.inner x.val v v := by
+            (1 + p.modelAccuracy) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v := by
     intro x hx v
     have hn := Geometry.Metric.metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hsmall (Nat.zero_le _)
       (x := x) hx
     simpa only [SmoothRiemannianMetric.restrictOpen_inner] using
       Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) w.windowMetric x
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)) w.windowMetric x
         hn.le v
   have hacc0 := p.modelAccuracy_pos
-  have hball := Geometry.Neck.StandardCap.window_ball_subset_image_ball_of_metric_bounds
+  have hball := DifferentialGeometry.Geometry.Neck.window_ball_subset_image_ball_of_metric_bounds
     (H.toHistory.initialMetric j.succ) (D := p.modelRadius) (R := Dcap) (r := r')
     (by linarith only [hDstar, hDmodel])
     hL hU hdd0 ((records j).static b).window hlocW hinjW
     (fun x hx v => by
       obtain ⟨hlo, -⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
-      have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
       rw [Real.sq_sqrt (mul_nonneg (by norm_num) hspos.le)]
       nlinarith only [hlo, hi, hn, hacc, hspos])
     (fun x hx v => by
       obtain ⟨-, hup⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
-      have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
       rw [Real.sq_sqrt (div_nonneg (by norm_num) hspos.le), div_mul_eq_mul_div,
         le_div_iff₀ hspos]
       nlinarith only [hup, hi, hn, hacc, hspos])
@@ -154,7 +153,7 @@ theorem capWindowPoint_at_event_of_not_regularCrossing {p : CutoffParameters}
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow) (j : Fin H.eventCount)
     {y : (H.stage j.succ).Carrier}
     (hy : ∀ p' : (H.stage j.castSucc).Carrier, ¬ (H.toHistory.event j).RegularCrossing p' y)
-    {Dcap θ : ℝ} (hD : StandardCap.transitionEnd < Dcap + 1) (hθ : 0 ≤ θ) :
+    {Dcap θ : ℝ} (hD : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap + 1) (hθ : 0 ≤ θ) :
     H.CapWindowPoint records j.succ y (H.time j.succ) Dcap θ := by
   obtain ⟨b, zc, hzc⟩ := (records j).exists_cap_of_not_regularCrossing_target hy
   obtain ⟨-, -, -, -, -, -, -, hcap⟩ := hcan j b
@@ -175,7 +174,7 @@ theorem capWindowPoint_at_event_of_edist_le {p : CutoffParameters}
     (hq : ∀ p' : (H.stage j.castSucc).Carrier, ¬ (H.toHistory.event j).RegularCrossing p' q)
     {M dd Dcap θ : ℝ} (hM : metricScalarAt (H.initialMetric j.succ) q ≤ M)
     (hnear : riemannianEDistOf (H.initialMetric j.succ) q y ≤ ENNReal.ofReal dd)
-    (hdd : 0 ≤ dd) (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) * dd < Dcap)
+    (hdd : 0 ≤ dd) (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) * dd < Dcap)
     (hDmodel : Dcap ≤ p.modelRadius) (hθ : 0 ≤ θ) :
     H.CapWindowPoint records j.succ y (H.time j.succ) Dcap θ := by
   obtain ⟨b, zc, hzc⟩ := (records j).exists_cap_of_not_regularCrossing_target hq

@@ -8,14 +8,13 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open Bundle
 open Filter Set
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -39,4 +38,4 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf g p r,
       curvatureDerivativeNorm g k q ≤ A w * (r ^ (k + 2))⁻¹
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale

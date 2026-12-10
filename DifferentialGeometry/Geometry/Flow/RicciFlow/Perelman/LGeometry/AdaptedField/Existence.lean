@@ -27,14 +27,10 @@ open DifferentialGeometry.Geometry.Operator
 open _root_.Bundle Filter Set
 open scoped _root_.Bundle _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Analysis.ODE.Flow
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
 
 universe u uE uH
 
@@ -45,12 +41,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem movingMetric_chartGram_contDiffOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     {Omega : Set Real}
     (hreg : ∀ s ∈ Omega, T - s ^ 2 ∈ D.regular) (x₀ : M)
@@ -58,7 +54,7 @@ private theorem movingMetric_chartGram_contDiffOn
     ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) ∞
       (fun p : Real × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric (T - p.1 ^ 2)) x₀ p.2 i j)
       (Omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   have htau : ContMDiffOn (modelWithCornersSelf Real Real)
@@ -69,14 +65,14 @@ private theorem movingMetric_chartGram_contDiffOn
       (fun p : Real × M => (T - p.1 ^ 2, p.2))
       (Omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     (htau.comp contMDiffOn_fst Set.mapsTo_fst_prod).prodMk contMDiffOn_snd
-  exact (DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.chartGramMatrix_contDiffOn
+  exact (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartGramMatrix_contDiffOn
     (I := I) hS.smoothMetric (J := D.regular) (fun _ hs => hs) x₀ i j).comp hmap
     (fun p hp => ⟨hreg p.1 hp.1, hp.2⟩)
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem movingCov_smooth
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (Y : ∀ s, TangentSpace I (alpha s))
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)
@@ -100,7 +96,7 @@ private theorem movingCov_smooth
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem movingRicciPair_smooth
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (q : SmoothRiemannianMetric I M)
     (alpha : Real → M)
@@ -133,14 +129,14 @@ private theorem movingRicciPair_smooth
           chartCoord (E := E) k (vrep s) *
             (let x := (extChartAt I (alpha t)).symm (u s)
              S.ricciAt (tau s) x
-               (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (alpha t) k x)
-                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (alpha t) j x)))
+               (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (alpha t) k x)
+                 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (alpha t) j x)))
   let wrep : Real → E := fun s ↦
-    ∑ i : Fin (Module.finrank Real E), coeff s i • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i
+    ∑ i : Fin (Module.finrank Real E), coeff s i • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i
   let f : Real → Real := fun s ↦
     ∑ i : Fin (Module.finrank Real E),
       ∑ j : Fin (Module.finrank Real E),
-        chartGramOnE (I := I) q (alpha t) i j (u s) *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) q (alpha t) i j (u s) *
           chartCoord (E := E) i (urep s) * chartCoord (E := E) j (wrep s)
   have halphaAt : ContMDiffAt (modelWithCornersSelf Real Real) I ∞ alpha t :=
     halpha.contMDiffAt
@@ -189,7 +185,7 @@ private theorem movingRicciPair_smooth
   have hinv (i j : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s ↦ chartInvGramOnE (I := I) (S.metric (tau s))
         (alpha t) i j (u s)) t := by
-    have hraw := (MetricFamilySmoothOn.chartInvGramOnE_contDiffOn
+    have hraw := (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ hs ↦ hs) (alpha t) i j).contDiffAt
         (hopen.mem_nhds hpair)
@@ -198,14 +194,14 @@ private theorem movingRicciPair_smooth
       (fun s ↦
         let x := (extChartAt I (alpha t)).symm (u s)
         S.ricciAt (tau s) x
-          (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (alpha t) k x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (alpha t) j x))) t := by
+          (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (alpha t) k x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (alpha t) j x))) t := by
     have hraw := (chartRicci_joint (I := I) S hS (alpha t) k j).contDiffAt
       (hopen.mem_nhds hpair)
     with_unfolding_all exact hraw.comp t hbase
   have hcoordV (k : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s ↦ chartCoord (E := E) k (vrep s)) t :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap.contDiff.contDiffAt.comp t hvrep
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap.contDiff.contDiffAt.comp t hvrep
   have hcoeff (i : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s ↦ coeff s i) t := by
     dsimp only [coeff]
@@ -215,17 +211,17 @@ private theorem movingRicciPair_smooth
     dsimp only [wrep]
     exact ContDiffAt.sum fun i _ ↦ (hcoeff i).smul contDiffAt_const
   have hqgram (i j : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
-      (fun s ↦ chartGramOnE (I := I) q (alpha t) i j (u s)) t := by
-    have hraw := (chartGramOnE_contDiffOn (I := I) q (alpha t) i j).contDiffAt
+      (fun s ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) q (alpha t) i j (u s)) t := by
+    have hraw := (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) q (alpha t) i j).contDiffAt
       (isOpen_extChartAt_target (alpha t) |>.mem_nhds
         (interior_subset hu_mem))
     exact hraw.comp t huInf
   have hcoordU (i : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s ↦ chartCoord (E := E) i (urep s)) t :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.contDiffAt.comp t hurep
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.contDiffAt.comp t hurep
   have hcoordW (j : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s ↦ chartCoord (E := E) j (wrep s)) t :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.contDiffAt.comp t hwrep
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.contDiffAt.comp t hwrep
   have hf : ContDiffAt Real ∞ f t := by
     dsimp only [f]
     exact ContDiffAt.sum fun i _ ↦ ContDiffAt.sum fun j _ ↦
@@ -253,7 +249,7 @@ private theorem movingRicciPair_smooth
     rw [ricciSharp_chart (E := E) (I := I)
       (S.metric (tau s)) (alpha t) hxbase]
     dsimp only [wrep, coeff]
-    simp only [← metricRicciAt_apply_eq_ricciTensor, SolutionFamily.ricciAt, chartInvGramOnE_def, chartCoord_def, vrep,
+    simp only [← metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, chartInvGramOnE_def, chartCoord_def, vrep,
       chartRepAtBase_apply]
     rw [hu_eq]
   have hRround :
@@ -265,19 +261,19 @@ private theorem movingRicciPair_smooth
   change q.inner x (U s)
       (ricciSharp (I := I) (S.metric (tau s)) x (V s)) = f s
   rw [← hUround, ← hRround]
-  rw [inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) q (alpha t)]
-  change (∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) q (alpha t) x i j *
+  rw [ParallelTransport.inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) q (alpha t)]
+  change (∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) q (alpha t) x i j *
       chartCoord (E := E) i (urep s) * chartCoord (E := E) j (wrep s)) =
-    ∑ i, ∑ j, chartGramOnE (I := I) q (alpha t) i j (u s) *
+    ∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) q (alpha t) i j (u s) *
       chartCoord (E := E) i (urep s) * chartCoord (E := E) j (wrep s)
-  simp only [chartGramOnE_def, hu_eq]
+  simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hu_eq]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem adaptCoeff_smooth
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (q : SmoothRiemannianMetric I M)
     (alpha : Real → M)
@@ -378,7 +374,7 @@ private theorem sumField_smooth
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 theorem exists_lAdaptedField_on_Icc
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)
     {a b : Real} (hab : a ≤ b) {J : Set Real} (hJ : IsOpen J) (hseg : Set.Icc a b ⊆ J)
@@ -394,7 +390,7 @@ theorem exists_lAdaptedField_on_Icc
   classical
   let q := S.metric (T - b ^ 2)
   obtain ⟨eps, heps, F, hFsmooth0, hFdiff0, _, hFON0⟩ :=
-    Geometry.Riemannian.exists_smooth_parallel_orthonormal_frame_on_Ioo (E := E) q alpha halpha hab
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.exists_smooth_parallel_orthonormal_frame_on_Ioo (E := E) q alpha halpha hab
   let U : Set Real := J ∩ Set.Ioo (a - eps) (b + eps)
   have hU : IsOpen U := hJ.inter isOpen_Ioo
   have hsegU : Set.Icc a b ⊆ U := by
@@ -474,7 +470,7 @@ theorem exists_lAdaptedField_on_Icc
     dsimp only [P]
     rw [hzb]
     dsimp only [z0]
-    exact (Geometry.Riemannian.expand_orthonormal q (alpha b) hcard
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.expand_orthonormal q (alpha b) hcard
       (fun i ↦ F i b) (hFON b (hIcc ⟨hab, le_rfl⟩)) V).symm
   refine ⟨P, Omega', hOmega, hIcc, hOmegaRegularity, hPsmooth, hPb, ?_⟩
   intro s hs
@@ -496,7 +492,7 @@ theorem exists_lAdaptedField_on_Icc
     exact ((hasDerivAt_pi.mp hzDeriv) i).deriv
   have htermDiff (i : Fin (Module.finrank Real E)) : DifferentiableAt Real
       (chartRepAt (I := I) alpha (fun r ↦ z r i • F i r) s) s := by
-    rw [chartRepAt_smulFun]
+    rw [ParallelTransport.Derivative.chartRepAt_smulFun]
     exact (hziDiff i).smul (hFdiff i s hs)
   have hAapply (i : Fin (Module.finrank Real E)) :
       (A () s (z s)) i = ∑ j, aij s i j * z s j := by
@@ -506,10 +502,10 @@ theorem exists_lAdaptedField_on_Icc
         (∑ j, aij s i j * z s j) • F i s +
           z s i • covDerivAlong (I := I) g alpha (F i) s) := by
     dsimp only [P]
-    rw [covDerivAlong_sum (I := I) g alpha Finset.univ
+    rw [ParallelTransport.Derivative.covDerivAlong_sum (I := I) g alpha Finset.univ
       (fun i r ↦ z r i • F i r) s (fun i _ ↦ htermDiff i)]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [covDerivAlong_smulFun (I := I) g alpha (fun r ↦ z r i) (F i) s
+    rw [ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g alpha (fun r ↦ z r i) (F i) s
       (hziDiff i) (hFdiff i s hs), hziDeriv i, hAapply i]
   let B : Fin (Module.finrank Real E) → TangentSpace I (alpha s) := fun j ↦
     (-2 * s) • ricciSharp (I := I) g (alpha s) (F j s) -
@@ -520,7 +516,7 @@ theorem exists_lAdaptedField_on_Icc
     rfl
   have hBexp (j : Fin (Module.finrank Real E)) :
       B j = ∑ i, aij s i j • F i s := by
-    have hexp := Geometry.Riemannian.expand_orthonormal q (alpha s) hcard_s
+    have hexp := DifferentialGeometry.Geometry.Metric.Coordinates.expand_orthonormal q (alpha s) hcard_s
       (fun i ↦ F i s) (hFON s hs) (B j)
     rw [hexp]
   have hswap :
@@ -549,7 +545,7 @@ theorem exists_lAdaptedField_on_Icc
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 theorem exists_lAdaptedField
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)
     {a b c : Real} (ha : a < 0) (hb : 0 < b) (hc : b < c)

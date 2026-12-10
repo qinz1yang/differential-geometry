@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -60,7 +60,7 @@ theorem exists_complete_metric_extensions_on_growing_balls
         tendsto_natCast_atTop_atTop
     simpa only [sub_zero] using tendsto_const_nhds.sub (tendsto_const_nhds.div_atTop hd)
   choose N hN using fun n => eventually_atTop.mp (hcompact (r n) (hr n).1 (hr n).2)
-  obtain ⟨sigma, hsigma, hsigN⟩ := exists_strictMono_ge N
+  obtain ⟨sigma, hsigma, hsigN⟩ := Analysis.Calculus.Compactness.exists_strictMono_ge N
   choose g U hcomplete hU hKU hsame hmono hd hopen hclosed hpairs using fun n =>
     Geometry.exists_complete_metric_extension_of_riemannianClosedBall
       (X.obj (sigma n)).metric (X.obj (sigma n)).basepoint (hN n (sigma n) (hsigN n))
@@ -103,9 +103,9 @@ private theorem exists_growing_complete_extensions
   rw [hopen n R hn.le] at hy
   exact hsame n y (hKU n (hy.le.trans (ENNReal.ofReal_le_ofReal hn.le)))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -121,22 +121,22 @@ private theorem exists_complete_extensions_with_inner_bounds
     (hcompact : ∀ R : ℝ, 0 < R → R < rho →
       ∀ᶠ n in atTop, IsCompact (riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint R))
     (hjets : ∀ R : ℝ, 0 < R → R < rho → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
+      ∀ᶠ n in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
     (hvol : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
         ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
-          Integral.Measure.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a)) :
     ∃ (sigma : ℕ → ℕ), StrictMono sigma ∧
       ∃ g : ∀ n, SmoothRiemannianMetric I (X.obj (sigma n)).M,
         let Y : PointedRiemannianSeq I := { obj := fun n => { X.obj (sigma n) with metric := g n } }
         SeqMetricComplete Y ∧
         (∀ R : ℝ, 0 < R → R < rho → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-          ∀ᶠ n in atTop, HasLocalCurvDerivBound (Y.obj n) (Y.obj n).basepoint R p C) ∧
+          ∀ᶠ n in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (Y.obj n) (Y.obj n).basepoint R p C) ∧
         (∀ r : ℝ, 0 < r → r < rho → ∃ η : ℝ, 0 < η ∧
           ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint r,
-            HasInjRadiusAt (I := I) (Y.obj n) x η) ∧
+            Bounds.HasInjRadiusAt (I := I) (Y.obj n) x η) ∧
         ∀ R : ℝ, 0 < R → R < rho → ∀ᶠ n in atTop,
           riemannianClosedBallOf (g n) (X.obj (sigma n)).basepoint R =
             riemannianClosedBallOf (X.obj (sigma n)).metric (X.obj (sigma n)).basepoint R ∧
@@ -155,8 +155,8 @@ private theorem exists_complete_extensions_with_inner_bounds
       change x ∈ riemannianClosedBallOf (g n) (X.obj (sigma n)).basepoint R at hx
       rwa [hclosed n R hR.le hRn] at hx
     have hxU := hKU n (riemannianClosedBallOf_mono _ _ hRn.le hxg)
-    change curvDerivNorm p (g n) x ≤ C
-    rw [curvDerivNorm_eq_of_metric_eventuallyEq (g n) (X.obj (sigma n)).metric x
+    change Curvature.CurvatureOperator.Derivatives.curvDerivNorm p (g n) x ≤ C
+    rw [Curvature.CurvatureOperator.Derivatives.curvDerivNorm_eq_of_metric_eventuallyEq (g n) (X.obj (sigma n)).metric x
       (by
         filter_upwards [(hU n).mem_nhds hxU] with y hy
         intro v w
@@ -188,12 +188,12 @@ private theorem exists_pointed_limit_for_complete_extensions
     (hcompact : ∀ R : ℝ, 0 < R → R < rho →
       ∀ᶠ n in atTop, IsCompact (riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint R))
     (hjets : ∀ R : ℝ, 0 < R → R < rho → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
+      ∀ᶠ n in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
     (hvol : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
         ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
-          Integral.Measure.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a)) :
     ∃ (sigma : ℕ → ℕ), StrictMono sigma ∧
       ∃ g : ∀ n, SmoothRiemannianMetric I (X.obj (sigma n)).M,
@@ -201,7 +201,7 @@ private theorem exists_pointed_limit_for_complete_extensions
         ∃ (f : ℕ → ℕ), StrictMono f ∧ ∃ (r : ℕ → ℝ),
           (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
           ∃ (L : PointedRiemannianManifold.{u, uE, uH} I)
-            (F : PointedRiemannianConvergenceMaps Y L f) (C : MetricConvergenceData F),
+            (F : Convergence.PointedRiemannianConvergenceMaps Y L f) (C : Convergence.MetricConvergenceData F),
             (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
             (∀ n, F.target n = riemannianBallOf (g (f n)) (X.obj (sigma (f n))).basepoint (r n)) ∧
             (∀ x : L.M, riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal rho) ∧
@@ -220,15 +220,15 @@ private theorem exists_pointed_limit_for_complete_extensions
   have hYconn (n) : ConnectedSpace (Y.obj n).M := hconn (sigma n)
   obtain ⟨phi, hphi, hpair⟩ :=
     exists_subsequence_pairwise_metric_approximation_within_radius Y hc hYconn hrho hgjets hginj
-  let P : ∀ n, ProperMetricOn ((Y.subseq phi).obj n) :=
-    fun n => properMetricOn (Y.obj (phi n)) (hc.complete (phi n)) (hYconn (phi n))
+  let P : ∀ n, CheegerGromov.Pointed.Metric.ProperMetricOn ((Y.subseq phi).obj n) :=
+    fun n => CheegerGromov.Pointed.Metric.properMetricOn (Y.obj (phi n)) (hc.complete (phi n)) (hYconn (phi n))
   have hB : ∀ r : ℝ, 0 < r → r < rho → ∀ eps : ℝ, 0 < eps → eps < 1 → ∀ p : ℕ,
       ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
         letI : MetricSpace (Y.obj (phi k)).M := (P k).ms
         letI : MetricSpace (Y.obj (phi l)).M := (P l).ms
         ∃ Ψ : PartialDiffeomorph I I (Y.obj (phi k)).M (Y.obj (phi l)).M ∞,
           Ψ (Y.obj (phi k)).basepoint = (Y.obj (phi l)).basepoint ∧
-          Nonempty (PartialDiffeomorphMetricApproximation
+          Nonempty (ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
             (Metric.closedBall (Y.obj (phi k)).basepoint r) eps p Ψ
               (Y.obj (phi k)).metric (Y.obj (phi l)).metric) := by
     intro r hr hrrho eps heps heps1 p
@@ -289,7 +289,7 @@ private theorem exists_pointed_limit_for_complete_extensions
   refine ⟨sigma, hsigma, g, f, hf, r, hr, hrlim, L, F', C.metrics.ofSeqSubseq phi,
     ?_, htarg, hradial, hcpt, ?_⟩
   · intro n
-    change MetricSourceData.ofSeqSubseq phi n (C.metrics.domain n) = _
+    change Convergence.MetricSourceData.ofSeqSubseq phi n (C.metrics.domain n) = _
     rw [hcanonical n]
     rfl
   · intro R hR hRrho
@@ -301,16 +301,16 @@ theorem exists_canonical_pointed_convergence_of_eventually_compact_inner_balls
     (hcompact : ∀ R : ℝ, 0 < R → R < rho →
       ∀ᶠ n in atTop, IsCompact (riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint R))
     (hjets : ∀ R : ℝ, 0 < R → R < rho → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
+      ∀ᶠ n in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
     (hvol : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
         ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
-          Integral.Measure.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a)) :
     ∃ (f : ℕ → ℕ), StrictMono f ∧
       ∃ (L : PointedRiemannianManifold.{u, uE, uH} I)
-        (F : PointedRiemannianConvergenceMaps X L f) (C : MetricConvergenceData F),
+        (F : Convergence.PointedRiemannianConvergenceMaps X L f) (C : Convergence.MetricConvergenceData F),
         (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
         (∀ x : L.M, riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal rho) ∧
         (∀ R : ℝ, 0 ≤ R → R < rho → IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧
@@ -328,12 +328,12 @@ theorem exists_canonical_pointed_convergence_of_eventually_compact_inner_balls
         intro R hR hRrho
         filter_upwards [hagree R hR hRrho] with n hn
         exact fun y hy => (hn.2 y hy).symm)
-  let hF : PointedRiemannianConvergenceMaps (X.subseq sigma) L f := F0
+  let hF : Convergence.PointedRiemannianConvergenceMaps (X.subseq sigma) L f := F0
   let Fo := hF.ofSeqSubseq sigma
-  let hCo : MetricConvergenceData Fo := C0.ofSeqSubseq sigma
+  let hCo : Convergence.MetricConvergenceData Fo := C0.ofSeqSubseq sigma
   refine ⟨sigma ∘ f, hsigma.comp hf, L, Fo, hCo, ?_, hradial, hcpt, ?_⟩
   · intro n
-    change MetricSourceData.ofSeqSubseq sigma n (C0.domain n) = _
+    change Convergence.MetricSourceData.ofSeqSubseq sigma n (C0.domain n) = _
     rw [hC0 n]
     rfl
   · intro R hR hRrho
@@ -354,17 +354,17 @@ theorem exists_pointed_convergence_with_uniform_metric_bounds_of_compact_inner_b
     (hcompact : ∀ R : ℝ, 0 < R → R < rho →
       ∀ᶠ n in atTop, IsCompact (riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint R))
     (hjets : ∀ R : ℝ, 0 < R → R < rho → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
+      ∀ᶠ n in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
     (hvol : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
         ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
-          Integral.Measure.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a)) :
     ∃ (f : ℕ → ℕ), StrictMono f ∧
       ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
       ∃ (L : PointedRiemannianManifold.{u, uE, uH} I)
-        (F : PointedRiemannianConvergenceMaps X L f) (C : MetricConvergenceData F),
+        (F : Convergence.PointedRiemannianConvergenceMaps X L f) (C : Convergence.MetricConvergenceData F),
         (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
         (∀ x : L.M, riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal rho) ∧
         (∀ R : ℝ, 0 ≤ R → R < rho → IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧
@@ -380,14 +380,14 @@ theorem exists_pointed_convergence_with_uniform_metric_bounds_of_compact_inner_b
     F.exists_restriction_with_uniform_metric_bounds C hcanonical hrho hradial hcompactL
   exact ⟨f ∘ phi, hf.comp hphi, r, hr, hrlim, L, F', C', hC', hradial, hcompactL, hcapture, hbounds⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -402,21 +402,21 @@ theorem exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     (hcompact : ∀ R : ℝ, 0 < R → R < rho →
       ∀ᶠ n in atTop, IsCompact (riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint R))
     (hjets : ∀ R : ℝ, 0 < R → R < rho → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
+      ∀ᶠ n in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C)
     (hvol : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
         ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
-          Integral.Measure.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a)) :
     ∃ (f : ℕ → ℕ), StrictMono f ∧
       ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
       ∃ (L : PointedRiemannianManifold.{u, uE, uH} I)
-        (F : PointedRiemannianConvergenceMaps X.connectedComponent L f),
+        (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent L f),
         let U := fun i => connectedComponentOpen (I := I) (X.obj i).basepoint
         let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i)
         let F' := F.liftTargetOpen U hp
-        ∃ C : MetricConvergenceData F',
+        ∃ C : Convergence.MetricConvergenceData F',
         (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
         (∀ x : L.M, riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal rho) ∧
         (∀ R : ℝ, 0 ≤ R → R < rho → IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧
@@ -433,7 +433,7 @@ theorem exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     filter_upwards [hcompact R hR hRrho] with n hn
     exact (X.obj n).isCompact_closedBall_connectedComponent R hn
   have hjetsC : ∀ R : ℝ, 0 < R → R < rho → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.connectedComponent.obj n)
+      ∀ᶠ n in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.connectedComponent.obj n)
         (X.connectedComponent.obj n).basepoint R p C := by
     intro R hR hRrho p
     obtain ⟨C, hC, hCn⟩ := hjets R hR hRrho p
@@ -465,6 +465,6 @@ theorem exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     rw [hd]
     exact hn x hx v
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

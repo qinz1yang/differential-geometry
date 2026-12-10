@@ -445,7 +445,7 @@ theorem variationalSolution_compare_norm
   set A₁ : ℝ → E →L[ℝ] E := fun τ => fderiv ℝ (f τ) (α₁ τ)
   set A₂ : ℝ → E →L[ℝ] E := fun τ => fderiv ℝ (f τ) (α₂ τ)
   have hy₁_bd : ∀ τ ∈ Icc (t₀ - T) (t₀ + T), ‖y₁ τ‖ ≤ ‖δ‖ * exp (M * T) :=
-    IsVariationalSolutionOn.norm_le_exp_of_mem_Icc (le_of_lt hT) hM h₁ hA₁_bd
+    C1Regularity.norm_le_exp_of_mem_Icc (le_of_lt hT) hM h₁ hA₁_bd
   set w : ℝ → E := fun τ => y₁ τ - y₂ τ
   have hbound_aux : ∀ τ ∈ Icc (t₀ - T) (t₀ + T),
       ‖A₁ τ (y₁ τ) - A₂ τ (y₂ τ)‖ ≤ M * ‖w τ‖ + ε * (‖δ‖ * exp (M * T)) := by

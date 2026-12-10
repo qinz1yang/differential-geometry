@@ -12,7 +12,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 open Set Topology Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.Handle
 
 universe u
 
@@ -37,4 +37,4 @@ theorem IsSmoothHandleStage.transport {Y Z : Type*} [TopologicalSpace Y] [Topolo
   simp only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply]
   exact hf
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.Handle

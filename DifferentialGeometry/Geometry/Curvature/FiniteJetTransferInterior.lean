@@ -4,14 +4,13 @@ public import DifferentialGeometry.Geometry.Curvature.FiniteJetTransfer
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter TopologicalSpace DifferentialGeometry.TensorLieDeriv
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
+open Bundle Set Filter TopologicalSpace DifferentialGeometry.Geometry.Connection.TensorNabla
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -64,7 +63,7 @@ variable [T2Space M]
 theorem abs_metricRm04_sub_le_of_chart_jet_replacement_interior (G : SmoothRiemannianMetric I M)
     (U : Opens M) [T2Space U] [BoundarylessManifold I U] (g' : SmoothRiemannianMetric I U)
     (T T' : (x : M) → Tensor0SSpace 2 I x) (x : U) {ε K : ℝ} (hε : ε ≤ 1 / 2)
-    (hsmall : ∀ k : ℕ, k ≤ 2 → tensor0SFiberNorm G x (2 + k)
+    (hsmall : ∀ k : ℕ, k ≤ 2 → DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm G x (2 + k)
       (iteratedMetricCovariantDerivative G 2 T k x) ≤ ε)
     (hx : I.IsInteriorPoint (x : M))
     (hT : ContDiffAt ℝ 2

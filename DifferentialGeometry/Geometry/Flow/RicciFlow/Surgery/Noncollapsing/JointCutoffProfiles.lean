@@ -24,7 +24,7 @@ theorem exists_two_register_cutoff_parameters
       (∀ (n : ℕ) (t : ℝ), (n : ℝ) ≤ t →
         q.delta t < b n ∧ q.delta t < c n ∧
         q.delta t < b (n + 1) ∧ q.delta t < c (n + 1)) ∧
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
         (R : GeometricCutoffRecord H i q) (n : ℕ),
         (n : ℝ) ≤ H.time i.succ →
         ∀ α : (H.event i).transition.trace.tubes.Index,

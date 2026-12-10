@@ -32,21 +32,20 @@ import all Mathlib.Topology.Metrizable.Basic
 noncomputable section
 set_option autoImplicit false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Geometry.Operator.Tensor
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -149,7 +148,7 @@ noncomputable def curvatureInsertion (g : SmoothRiemannianMetric I M) :
   -rsDomDomCongrSection (I := I) (M := M) g 2 4
     curvatureInsertionPerm
     (curvatureInsertionReindex (I := I) (M := M) g
-      (slotExtendIter (I := I) (M := M) g 1 3 1
+      (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 1 3 1
         (slotFreeOpCc (I := I) (M := M) g 1)))
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -161,7 +160,7 @@ private lemma curvatureInsertion_trace_value
           (rsDomDomCongrSection (I := I) (M := M) g 2 4
             curvatureInsertionPerm
             (curvatureInsertionReindex (I := I) (M := M) g
-              (slotExtendIter (I := I) (M := M) g 1 3 1
+              (Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 1 3 1
                 (slotFreeOpCc (I := I) (M := M) g 1)))).toSection x) D) v =
       -Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -186,7 +185,7 @@ private lemma curvatureInsertion_trace_value
     funext i
     fin_cases i <;> rfl
   rw [hout]
-  simp only [slotExtendIter, Nat.add_zero]
+  simp only [Analysis.Calculus.CovariantDerivative.OperatorApplication.slotExtendIter, Nat.add_zero]
   set D' : Tensor0SSpace 2 I x :=
     Tensor0SSpace.ofModel (I := I) (x := x)
       (ContinuousMultilinearMap.domDomCongr
@@ -195,9 +194,9 @@ private lemma curvatureInsertion_trace_value
   have hreindex :
       curvatureInsertionReindexFiber (I := I) x
         (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (slotExtend (I := I) (M := M) g 1 3
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 3
             (slotFreeOpCc (I := I) (M := M) g 1)).toSection x) D =
-        DifferentialGeometry.Integral.Connection.slotExtendFib (I := I) (M := M) 1 3 x
+        DifferentialGeometry.Geometry.OperatorField.Defs.Connection.slotExtendFib (I := I) (M := M) 1 3 x
           (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
             (slotFreeOpCc (I := I) (M := M) g 1).toSection x) D' := by
     rw [hD'_def]
@@ -210,7 +209,7 @@ private lemma curvatureInsertion_trace_value
         (![v 2, v 3, v 0] : Fin 3 → E) from by
     funext i
     fin_cases i <;> rfl]
-  rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval
+  rw [DifferentialGeometry.Geometry.OperatorField.Basic.Connection.slotExtendFib_apply_eval
     (I := I) (M := M) 1 3 x
     (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
       (slotFreeOpCc (I := I) (M := M) g 1).toSection x)
@@ -294,7 +293,7 @@ private lemma curvatureInsertion_trace_value
       -Tensor0SSpace.toModel D
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x Rv)
           (fun _ : Fin 1 ↦ v 1))
-  rw [TensorMultilinear.tensor0S_curry_toModel_apply
+  rw [Multilinear.Bundle.tensor0S_curry_toModel_apply
       (I := I) (M := M),
     hD'_def, Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]

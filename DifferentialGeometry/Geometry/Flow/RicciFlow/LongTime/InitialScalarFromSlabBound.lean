@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem initial_scalar_le_of_slab_scalar_bound (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) {M t₁ : ℝ}
@@ -38,7 +38,7 @@ theorem initial_scalar_le_of_slab_scalar_bound (Hp : DifferentialGeometry.RicciF
   have hC : (0 : ℝ) ≤ Ctime * M := mul_nonneg Ctime.coe_nonneg hM.le
   have hslab : ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).flow.scalar
       ((sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount)) y ≤ 2 * M := by
-    refine OrientedThreeStage.IncomingSlab.scalar_le_two_mul_of_derivativeBoundBefore
+    refine DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.scalar_le_two_mul_of_derivativeBoundBefore
       ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl) (Ctime := Ctime)
       (qcan := M) (M := M) (t := t₁) (u := (sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount))
       (v := (sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount)) y

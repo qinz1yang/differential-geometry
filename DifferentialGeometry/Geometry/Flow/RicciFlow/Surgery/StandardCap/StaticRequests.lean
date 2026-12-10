@@ -11,11 +11,11 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 abbrev RequestE3 := EuclideanSpace ℝ (Fin 3)
 
 def closedModelBall (D : ℝ) : Set RequestE3 :=
-  {x | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x).toReal ≤ D}
+  {x | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x).toReal ≤ D}
 
 theorem closedModelBall_eq (D : ℝ) :
     closedModelBall D = Metric.closedBall (0 : RequestE3) D := by
@@ -123,12 +123,12 @@ def IsSatisfied (P : StaticRequest) : Prop :=
   (∀ h0 : (0 : RequestE3) ∈ U, J ⟨0, h0⟩ = p) ∧
   metricDerivENormSupOn {x : U | x.val ∈ closedModelBall P.radius} P.order
     (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric Q hQ g) J hJ hinj)
-    (Geometry.Neck.StandardCap.metric.restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) < ENNReal.ofReal P.error
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) < ENNReal.ofReal P.error
 
 theorem IsSatisfied.contains_tip {P : StaticRequest}
     (h : P.IsSatisfied g Q hQ U J hJ hinj p) : (0 : RequestE3) ∈ U := by
   apply h.1
-  change (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 0).toReal ≤ P.radius
+  change (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 0).toReal ≤ P.radius
   rw [Geometry.Neck.StandardCap.distance_zero, norm_zero]
   exact P.radius_pos.le
 
@@ -143,7 +143,7 @@ theorem IsSatisfied.mono {P P' : StaticRequest} (hPP' : P.DominatedBy P')
     (L := {x : U | x.val ∈ closedModelBall P'.radius})
     (fun _ hx => hball hx) hPP'.2.1
     (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric Q hQ g) J hJ hinj)
-    (Geometry.Neck.StandardCap.metric.restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U)
   exact (hm.trans_lt h.2.2).trans_le (ENNReal.ofReal_le_ofReal hPP'.2.2)
 
 theorem IsSatisfied.of_mem_combine {ps : List StaticRequest}
@@ -158,10 +158,10 @@ theorem IsSatisfied.of_mem_combineWithLoss {ps : List (StaticRequest × ℝ)}
     (hcomparison : consumerNorm ≤ ENNReal.ofReal A * metricDerivENormSupOn
       {x : U | x.val ∈ closedModelBall P.radius} P.order
       (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric Q hQ g) J hJ hinj)
-      (Geometry.Neck.StandardCap.metric.restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)) :
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U)) :
     P.IsSatisfied g Q hQ U J hJ hinj p ∧ consumerNorm < ENNReal.ofReal P.error := by
   have hweak := h.mono g Q hQ U J hJ hinj p (withLoss_dominatedBy_combineWithLoss hP)
   exact ⟨hweak.mono g Q hQ U J hJ hinj p (dominatedBy_withLoss P A),
     norm_lt_error_of_le_mul_of_lt_withLoss P A hA hweak.2.2 hcomparison⟩
 end StaticRequest
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embeddi
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -12,10 +11,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
+
+
+namespace Basic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,9 +22,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -36,7 +33,7 @@ namespace TensorHs
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
-protected def cast {σ τ : ℝ} (h : σ = τ)
+protected def _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.cast {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     TensorHs (I := I) (M := M) g r s τ where
   coeff := T.coeff
@@ -44,59 +41,59 @@ protected def cast {σ τ : ℝ} (h : σ = τ)
     subst h; exact T.weighted_summable
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma cast_coeff {σ τ : ℝ} (h : σ = τ)
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.cast_coeff {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (TensorHs.cast (I := I) (M := M) h T).coeff i = T.coeff i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma cast_coeff_fun {σ τ : ℝ} (h : σ = τ)
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.cast_coeff_fun {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     (TensorHs.cast (I := I) (M := M) h T).coeff = T.coeff := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma cast_rfl {σ : ℝ}
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.cast_rfl {σ : ℝ}
     (T : TensorHs (I := I) (M := M) g r s σ) :
     TensorHs.cast (I := I) (M := M) (rfl : σ = σ) T = T := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma cast_add {σ τ : ℝ} (h : σ = τ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.cast_add {σ τ : ℝ} (h : σ = τ)
     (S T : TensorHs (I := I) (M := M) g r s σ) :
     TensorHs.cast (I := I) (M := M) h (S + T) =
       TensorHs.cast (I := I) (M := M) h S + TensorHs.cast (I := I) (M := M) h T := by
   ext i
-  simp only [cast_coeff, add_coeff]
+  simp only [TensorHs.cast_coeff, TensorHs.add_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma cast_smul {σ τ : ℝ} (h : σ = τ) (c : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.cast_smul {σ τ : ℝ} (h : σ = τ) (c : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     TensorHs.cast (I := I) (M := M) h (c • T) =
       c • TensorHs.cast (I := I) (M := M) h T := by
   ext i
-  simp only [cast_coeff, smul_coeff]
+  simp only [TensorHs.cast_coeff, TensorHs.smul_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma norm_cast {σ τ : ℝ} (h : σ = τ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.norm_cast {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     ‖TensorHs.cast (I := I) (M := M) h T‖ = ‖T‖ := by
   subst h; rfl
 
-def castEquiv {σ τ : ℝ} (h : σ = τ) :
+def _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.castEquiv {σ τ : ℝ} (h : σ = τ) :
     TensorHs (I := I) (M := M) g r s σ ≃ₗᵢ[ℝ]
       TensorHs (I := I) (M := M) g r s τ where
   toFun := TensorHs.cast (I := I) (M := M) h
   invFun := TensorHs.cast (I := I) (M := M) h.symm
-  map_add' := cast_add (I := I) (M := M) h
-  map_smul' := cast_smul (I := I) (M := M) h
-  left_inv T := by ext i; simp only [cast_coeff]
-  right_inv T := by ext i; simp only [cast_coeff]
-  norm_map' := norm_cast (I := I) (M := M) h
+  map_add' := TensorHs.cast_add (I := I) (M := M) h
+  map_smul' := TensorHs.cast_smul (I := I) (M := M) h
+  left_inv T := by ext i; simp only [TensorHs.cast_coeff]
+  right_inv T := by ext i; simp only [TensorHs.cast_coeff]
+  norm_map' := TensorHs.norm_cast (I := I) (M := M) h
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma castEquiv_coeff {σ τ : ℝ} (h : σ = τ)
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.castEquiv_coeff {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    (castEquiv (I := I) (M := M) h T).coeff i = T.coeff i := rfl
+    (TensorHs.castEquiv (I := I) (M := M) h T).coeff i = T.coeff i := rfl
 
 end TensorHs
 
@@ -105,7 +102,7 @@ namespace TensorHs
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorSobolevWeight_add (i : TensorEigenIdx (I := I) (M := M) g r s)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.tensorSobolevWeight_add (i : TensorEigenIdx (I := I) (M := M) g r s)
     (σ τ : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i (σ + τ) =
       tensorSobolevWeight (I := I) (M := M) i σ *
@@ -115,7 +112,7 @@ lemma tensorSobolevWeight_add (i : TensorEigenIdx (I := I) (M := M) g r s)
     (lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)) σ τ
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorSobolevWeight_neg (i : TensorEigenIdx (I := I) (M := M) g r s)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.tensorSobolevWeight_neg (i : TensorEigenIdx (I := I) (M := M) g r s)
     (σ : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i (-σ) =
       (tensorSobolevWeight (I := I) (M := M) i σ)⁻¹ := by
@@ -124,13 +121,13 @@ lemma tensorSobolevWeight_neg (i : TensorEigenIdx (I := I) (M := M) g r s)
     (le_trans zero_le_one (one_le_one_add_lambda (I := I) (M := M) i)) σ
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorSobolevWeight_sub (i : TensorEigenIdx (I := I) (M := M) g r s)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.tensorSobolevWeight_sub (i : TensorEigenIdx (I := I) (M := M) g r s)
     (σ τ : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i (σ - τ) =
       tensorSobolevWeight (I := I) (M := M) i σ *
         (tensorSobolevWeight (I := I) (M := M) i τ)⁻¹ := by
-  rw [sub_eq_add_neg, tensorSobolevWeight_add (I := I) (M := M),
-    tensorSobolevWeight_neg (I := I) (M := M)]
+  rw [sub_eq_add_neg, TensorHs.tensorSobolevWeight_add (I := I) (M := M),
+    TensorHs.tensorSobolevWeight_neg (I := I) (M := M)]
 
 end TensorHs
 
@@ -139,7 +136,7 @@ namespace TensorHs
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma fractionalPower_weight_term (i : TensorEigenIdx (I := I) (M := M) g r s)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.fractionalPower_weight_term (i : TensorEigenIdx (I := I) (M := M) g r s)
     (θ σ : ℝ) (c : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
         (tensorSobolevWeight (I := I) (M := M) i θ * c) ^ 2 =
@@ -156,16 +153,16 @@ lemma fractionalPower_weight_term (i : TensorEigenIdx (I := I) (M := M) g r s)
           ring
     _ = tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
             tensorSobolevWeight (I := I) (M := M) i (θ + θ) * c ^ 2 := by
-          rw [tensorSobolevWeight_add (I := I) (M := M) i θ θ]
+          rw [TensorHs.tensorSobolevWeight_add (I := I) (M := M) i θ θ]
     _ = tensorSobolevWeight (I := I) (M := M) i
             ((σ - 2 * θ) + (θ + θ)) * c ^ 2 := by
-          rw [tensorSobolevWeight_add (I := I) (M := M) i (σ - 2 * θ)
+          rw [TensorHs.tensorSobolevWeight_add (I := I) (M := M) i (σ - 2 * θ)
             (θ + θ)]
     _ = tensorSobolevWeight (I := I) (M := M) i σ * c ^ 2 := by
           rw [hsum]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma fractionalPower_weighted_summable {σ : ℝ} (θ : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.fractionalPower_weighted_summable {σ : ℝ} (θ : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
       tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
@@ -177,65 +174,65 @@ lemma fractionalPower_weighted_summable {σ : ℝ} (θ : ℝ)
       (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
           (T.coeff i) ^ 2) := by
     funext i
-    exact fractionalPower_weight_term (I := I) (M := M) i θ σ (T.coeff i)
+    exact TensorHs.fractionalPower_weight_term (I := I) (M := M) i θ σ (T.coeff i)
   rw [h_eq]
   exact T.weighted_summable
 
-def fractionalPowerFun {σ : ℝ} (θ : ℝ)
+def _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.fractionalPowerFun {σ : ℝ} (θ : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     TensorHs (I := I) (M := M) g r s (σ - 2 * θ) where
   coeff i := tensorSobolevWeight (I := I) (M := M) i θ * T.coeff i
-  weighted_summable := fractionalPower_weighted_summable (I := I) (M := M) θ T
+  weighted_summable := TensorHs.fractionalPower_weighted_summable (I := I) (M := M) θ T
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma fractionalPowerFun_coeff {σ : ℝ} (θ : ℝ)
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.fractionalPowerFun_coeff {σ : ℝ} (θ : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    (fractionalPowerFun (I := I) (M := M) θ T).coeff i =
+    (TensorHs.fractionalPowerFun (I := I) (M := M) θ T).coeff i =
       tensorSobolevWeight (I := I) (M := M) i θ * T.coeff i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma fractionalPowerFun_add {σ : ℝ} (θ : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.fractionalPowerFun_add {σ : ℝ} (θ : ℝ)
     (S T : TensorHs (I := I) (M := M) g r s σ) :
-    fractionalPowerFun (I := I) (M := M) θ (S + T) =
-      fractionalPowerFun (I := I) (M := M) θ S +
-        fractionalPowerFun (I := I) (M := M) θ T := by
+    TensorHs.fractionalPowerFun (I := I) (M := M) θ (S + T) =
+      TensorHs.fractionalPowerFun (I := I) (M := M) θ S +
+        TensorHs.fractionalPowerFun (I := I) (M := M) θ T := by
   ext i
-  simp only [fractionalPowerFun_coeff, add_coeff]
+  simp only [TensorHs.fractionalPowerFun_coeff, TensorHs.add_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma fractionalPowerFun_smul {σ : ℝ} (θ : ℝ) (c : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.fractionalPowerFun_smul {σ : ℝ} (θ : ℝ) (c : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    fractionalPowerFun (I := I) (M := M) θ (c • T) =
-      c • fractionalPowerFun (I := I) (M := M) θ T := by
+    TensorHs.fractionalPowerFun (I := I) (M := M) θ (c • T) =
+      c • TensorHs.fractionalPowerFun (I := I) (M := M) θ T := by
   ext i
-  simp only [fractionalPowerFun_coeff, smul_coeff]
+  simp only [TensorHs.fractionalPowerFun_coeff, TensorHs.smul_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma norm_fractionalPowerFun {σ : ℝ} (θ : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.norm_fractionalPowerFun {σ : ℝ} (θ : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    ‖fractionalPowerFun (I := I) (M := M) θ T‖ = ‖T‖ := by
-  have h_target_sq : ‖fractionalPowerFun (I := I) (M := M) θ T‖ ^ 2 =
+    ‖TensorHs.fractionalPowerFun (I := I) (M := M) θ T‖ = ‖T‖ := by
+  have h_target_sq : ‖TensorHs.fractionalPowerFun (I := I) (M := M) θ T‖ ^ 2 =
       ∑' i, tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
         (tensorSobolevWeight (I := I) (M := M) i θ * T.coeff i) ^ 2 := by
-    have h := norm_sq_eq_tsum (I := I) (M := M)
-      (fractionalPowerFun (I := I) (M := M) θ T)
-    simpa only [fractionalPowerFun_coeff] using h
+    have h := TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+      (TensorHs.fractionalPowerFun (I := I) (M := M) θ T)
+    simpa only [TensorHs.fractionalPowerFun_coeff] using h
   have h_source_sq : ‖T‖ ^ 2 =
       ∑' i, tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum (I := I) (M := M) T
+    TensorHs.norm_sq_eq_tsum (I := I) (M := M) T
   have h_terms : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
           (tensorSobolevWeight (I := I) (M := M) i θ * T.coeff i) ^ 2 =
         tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 :=
-    fun i => fractionalPower_weight_term (I := I) (M := M) i θ σ (T.coeff i)
-  have h_sq_eq : ‖fractionalPowerFun (I := I) (M := M) θ T‖ ^ 2 =
+    fun i => TensorHs.fractionalPower_weight_term (I := I) (M := M) i θ σ (T.coeff i)
+  have h_sq_eq : ‖TensorHs.fractionalPowerFun (I := I) (M := M) θ T‖ ^ 2 =
       ‖T‖ ^ 2 := by
     rw [h_target_sq, h_source_sq]
     exact tsum_congr h_terms
-  have h1 : 0 ≤ ‖fractionalPowerFun (I := I) (M := M) θ T‖ := norm_nonneg _
+  have h1 : 0 ≤ ‖TensorHs.fractionalPowerFun (I := I) (M := M) θ T‖ := norm_nonneg _
   have h2 : 0 ≤ ‖T‖ := norm_nonneg T
   have := congrArg Real.sqrt h_sq_eq
   rwa [Real.sqrt_sq h1, Real.sqrt_sq h2] at this
@@ -426,77 +423,77 @@ namespace TensorHs
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma lambdaPower_weighted_summable {σ : ℝ} (sh : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.lambdaPower_weighted_summable {σ : ℝ} (sh : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
       tensorSobolevWeight (I := I) (M := M) i (σ - sh) *
         (tensorSobolevWeight (I := I) (M := M) i (sh / 2) *
           T.coeff i) ^ 2) := by
-  have h := fractionalPower_weighted_summable (I := I) (M := M)
+  have h := TensorHs.fractionalPower_weighted_summable (I := I) (M := M)
     (σ := σ) (sh / 2) T
   have heq : σ - 2 * (sh / 2) = σ - sh := by ring
   rwa [heq] at h
 
-def lambdaPowerFun {σ : ℝ} (sh : ℝ)
+def _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.lambdaPowerFun {σ : ℝ} (sh : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     TensorHs (I := I) (M := M) g r s (σ - sh) where
   coeff i := tensorSobolevWeight (I := I) (M := M) i (sh / 2) * T.coeff i
-  weighted_summable := lambdaPower_weighted_summable (I := I) (M := M) sh T
+  weighted_summable := TensorHs.lambdaPower_weighted_summable (I := I) (M := M) sh T
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma lambdaPowerFun_coeff {σ : ℝ} (sh : ℝ)
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.lambdaPowerFun_coeff {σ : ℝ} (sh : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    (lambdaPowerFun (I := I) (M := M) sh T).coeff i =
+    (TensorHs.lambdaPowerFun (I := I) (M := M) sh T).coeff i =
       tensorSobolevWeight (I := I) (M := M) i (sh / 2) * T.coeff i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma lambdaPowerFun_add {σ : ℝ} (sh : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.lambdaPowerFun_add {σ : ℝ} (sh : ℝ)
     (S T : TensorHs (I := I) (M := M) g r s σ) :
-    lambdaPowerFun (I := I) (M := M) sh (S + T) =
-      lambdaPowerFun (I := I) (M := M) sh S +
-        lambdaPowerFun (I := I) (M := M) sh T := by
+    TensorHs.lambdaPowerFun (I := I) (M := M) sh (S + T) =
+      TensorHs.lambdaPowerFun (I := I) (M := M) sh S +
+        TensorHs.lambdaPowerFun (I := I) (M := M) sh T := by
   ext i
-  simp only [lambdaPowerFun_coeff, add_coeff]
+  simp only [TensorHs.lambdaPowerFun_coeff, TensorHs.add_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma lambdaPowerFun_smul {σ : ℝ} (sh : ℝ) (c : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.lambdaPowerFun_smul {σ : ℝ} (sh : ℝ) (c : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    lambdaPowerFun (I := I) (M := M) sh (c • T) =
-      c • lambdaPowerFun (I := I) (M := M) sh T := by
+    TensorHs.lambdaPowerFun (I := I) (M := M) sh (c • T) =
+      c • TensorHs.lambdaPowerFun (I := I) (M := M) sh T := by
   ext i
-  simp only [lambdaPowerFun_coeff, smul_coeff]
+  simp only [TensorHs.lambdaPowerFun_coeff, TensorHs.smul_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma norm_lambdaPowerFun {σ : ℝ} (sh : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.norm_lambdaPowerFun {σ : ℝ} (sh : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    ‖lambdaPowerFun (I := I) (M := M) sh T‖ = ‖T‖ := by
-  have h_target_sq : ‖lambdaPowerFun (I := I) (M := M) sh T‖ ^ 2 =
+    ‖TensorHs.lambdaPowerFun (I := I) (M := M) sh T‖ = ‖T‖ := by
+  have h_target_sq : ‖TensorHs.lambdaPowerFun (I := I) (M := M) sh T‖ ^ 2 =
       ∑' i, tensorSobolevWeight (I := I) (M := M) i (σ - sh) *
         (tensorSobolevWeight (I := I) (M := M) i (sh / 2) *
           T.coeff i) ^ 2 := by
-    have h := norm_sq_eq_tsum (I := I) (M := M)
-      (lambdaPowerFun (I := I) (M := M) sh T)
-    simpa only [lambdaPowerFun_coeff] using h
+    have h := TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+      (TensorHs.lambdaPowerFun (I := I) (M := M) sh T)
+    simpa only [TensorHs.lambdaPowerFun_coeff] using h
   have h_source_sq : ‖T‖ ^ 2 =
       ∑' i, tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum (I := I) (M := M) T
+    TensorHs.norm_sq_eq_tsum (I := I) (M := M) T
   have h_terms : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       tensorSobolevWeight (I := I) (M := M) i (σ - sh) *
           (tensorSobolevWeight (I := I) (M := M) i (sh / 2) *
             T.coeff i) ^ 2 =
         tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 := by
     intro i
-    have h := fractionalPower_weight_term (I := I) (M := M)
+    have h := TensorHs.fractionalPower_weight_term (I := I) (M := M)
       i (sh / 2) σ (T.coeff i)
     have heq : σ - 2 * (sh / 2) = σ - sh := by ring
     rwa [heq] at h
-  have h_sq_eq : ‖lambdaPowerFun (I := I) (M := M) sh T‖ ^ 2 = ‖T‖ ^ 2 := by
+  have h_sq_eq : ‖TensorHs.lambdaPowerFun (I := I) (M := M) sh T‖ ^ 2 = ‖T‖ ^ 2 := by
     rw [h_target_sq, h_source_sq]
     exact tsum_congr h_terms
-  have h1 : 0 ≤ ‖lambdaPowerFun (I := I) (M := M) sh T‖ := norm_nonneg _
+  have h1 : 0 ≤ ‖TensorHs.lambdaPowerFun (I := I) (M := M) sh T‖ := norm_nonneg _
   have h2 : 0 ≤ ‖T‖ := norm_nonneg T
   have := congrArg Real.sqrt h_sq_eq
   rwa [Real.sqrt_sq h1, Real.sqrt_sq h2] at this
@@ -571,14 +568,14 @@ theorem tensorFractionalPower_tensorHsInclusion
     (θ : ℝ) (hτσ : τ ≤ σ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     tensorFractionalPower (I := I) (M := M) (g := g) (r := r) (s := s) θ
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hτσ T) =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hτσ T) =
+      SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (sub_le_sub_right hτσ (2 * θ))
         (tensorFractionalPower (I := I) (M := M) (g := g) (r := r) (s := s) θ T) := by
   refine TensorHs.ext ?_
   funext i
-  rw [tensorFractionalPower_coeff, tensorHsInclusion_coeff_apply,
-    tensorHsInclusion_coeff_apply, tensorFractionalPower_coeff]
+  rw [tensorFractionalPower_coeff, SobolevScale.Embedding.tensorHsInclusion_coeff_apply,
+    SobolevScale.Embedding.tensorHsInclusion_coeff_apply, tensorFractionalPower_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorFractionalPower_comp_tensorHsInclusion
@@ -586,8 +583,8 @@ theorem tensorFractionalPower_comp_tensorHsInclusion
     {τ σ : ℝ}
     (θ : ℝ) (hτσ : τ ≤ σ) :
     (tensorFractionalPower (I := I) (M := M) (g := g) (r := r) (s := s) θ).comp
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hτσ) =
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hτσ) =
+      (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (sub_le_sub_right hτσ (2 * θ))).comp
         (tensorFractionalPower (I := I) (M := M) (σ := σ)
           θ) := by
@@ -631,9 +628,9 @@ theorem tensorHsEquivOfFractionalPower_norm
   (tensorHsEquivOfFractionalPower (I := I) (M := M) (g := g) (r := r) (s := s)
     σ τ).norm_map T
 
-end TensorHeatEquation
-end Parabolic
-end Analysis
-end DifferentialGeometry
+end Basic
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
 
 end

@@ -16,7 +16,6 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Topology.Manifold
 
 theorem exists_sphereProd_band_openPartialHomeomorph {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 3 / 2) :
     ∃ j : OpenPartialHomeomorph (sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × ℝ)

@@ -13,9 +13,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -23,7 +23,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [I.Boundaryless]
 
-theorem MetricCPConvergenceOn.tendsto_metricRm04StandardAt
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.tendsto_metricRm04StandardAt
     {G : ℕ → SmoothRiemannianMetric I M} {g R : SmoothRiemannianMetric I M}
     {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)
     {x : M} (hx : x ∈ K) (v w u z : TangentSpace I x) :
@@ -57,19 +57,19 @@ theorem MetricCPConvergenceOn.tendsto_metricRm04StandardAt
   obtain ⟨N, hN⟩ := hc d hd
   refine ⟨N, fun k hk => ?_⟩
   have hjet (q : ℕ) (hq : q ≤ 2) : metricDerivNorm q (G k) g g x ≤ d :=
-    (derivNorm_le_sup hK hq (G k) g g hx).trans (hN k hk).le
+    (Convergence.CovariantDerivative.derivNorm_le_sup hK hq (G k) g g hx).trans (hN k hk).le
   have hb := DifferentialGeometry.Geometry.Curvature.metricRm04_difference_le_of_metricDerivNorm_le
     g (G k) x hd.le hd1 hdn hjet v w u z
   rw [Real.dist_eq]
   exact hb.trans_lt hdA
 
-theorem MetricCPConvergenceOn.tendsto_normSq_metricRm04At
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.tendsto_normSq_metricRm04At
     {G : ℕ → SmoothRiemannianMetric I M} {g R : SmoothRiemannianMetric I M}
     {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)
     {x : M} (hx : x ∈ K) :
     Tendsto (fun n => normSq0S (G n) x 4 (metricRm04At (G n) x)) atTop
       (𝓝 (normSq0S g x 4 (metricRm04At g x))) := by
-  apply tendsto_normSq0S_of_chart_components G g x (fun n => metricRm04At (G n) x)
+  apply Family.tendsto_normSq0S_of_chart_components G g x (fun n => metricRm04At (G n) x)
     (metricRm04At g x)
   · intro i j
     exact hconv.tendsto_inner hK hx _ _
@@ -84,11 +84,11 @@ theorem MetricCPConvergenceOn.tendsto_normSq_metricRm04At
       fin_cases j <;> rfl
     simpa only [metricRm04StandardAt_apply, hv] using h
 
-theorem MetricCPConvergenceOn.tendsto_curvDerivNorm_zero
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.tendsto_curvDerivNorm_zero
     {G : ℕ → SmoothRiemannianMetric I M} {g R : SmoothRiemannianMetric I M}
     {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)
     {x : M} (hx : x ∈ K) :
-    Tendsto (fun n => curvDerivNorm 0 (G n) x) atTop (𝓝 (curvDerivNorm 0 g x)) := by
+    Tendsto (fun n => CurvatureOperator.Derivatives.curvDerivNorm 0 (G n) x) atTop (𝓝 (CurvatureOperator.Derivatives.curvDerivNorm 0 g x)) := by
   change Tendsto (fun n => Real.sqrt (normSq0S (G n) x 4 (metricRm04 (G n) x))) atTop
     (𝓝 (Real.sqrt (normSq0S g x 4 (metricRm04 g x))))
   simpa only [metricRm04_apply] using (hconv.tendsto_normSq_metricRm04At hK hx).sqrt
@@ -98,21 +98,21 @@ theorem curvDerivNorm_zero_le_of_open_cover_metric_limits
     (G : ∀ n, ℕ → SmoothRiemannianMetric I (U n)) (g R : SmoothRiemannianMetric I M)
     (hconv : ∀ n, ∀ K : Set (U n), IsCompact K →
       MetricCPConvergenceOn K 2 (G n) (g.restrictOpen (U n)) (R.restrictOpen (U n)))
-    {C : ℝ} (hbound : ∀ n (x : U n), ∀ᶠ i in atTop, curvDerivNorm 0 (G n i) x ≤ C)
-    (x : M) : curvDerivNorm 0 g x ≤ C := by
+    {C : ℝ} (hbound : ∀ n (x : U n), ∀ᶠ i in atTop, CurvatureOperator.Derivatives.curvDerivNorm 0 (G n i) x ≤ C)
+    (x : M) : CurvatureOperator.Derivatives.curvDerivNorm 0 g x ≤ C := by
   obtain ⟨n, hx⟩ := hcover x
   let y : U n := ⟨x,hx⟩
   have h := le_of_tendsto
     ((hconv n {y} isCompact_singleton).tendsto_curvDerivNorm_zero isCompact_singleton
       (mem_singleton y)) (hbound n y)
-  rwa [curvDerivNorm_restrictOpen] at h
+  rwa [CurvatureOperator.Derivatives.curvDerivNorm_restrictOpen] at h
 
 omit [I.Boundaryless] in
-theorem MetricCPConvergenceOn.eventually_curvDerivNorm_zero_le [BoundarylessManifold I M]
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.eventually_curvDerivNorm_zero_le [BoundarylessManifold I M]
     {G : ℕ → SmoothRiemannianMetric I M} {g R : SmoothRiemannianMetric I M}
     {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)
-    {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ x ∈ K, curvDerivNorm 0 g x ≤ C) :
-    ∀ᶠ k in atTop, ∀ x ∈ K, curvDerivNorm 0 (G k) x ≤ 4 * (C + 1) := by
+    {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm 0 g x ≤ C) :
+    ∀ᶠ k in atTop, ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm 0 (G k) x ≤ 4 * (C + 1) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   let delta := min (1 / 2 : ℝ) (1 / (n^2 * (C + 360) + 1))
@@ -126,7 +126,7 @@ theorem MetricCPConvergenceOn.eventually_curvDerivNorm_zero_le [BoundarylessMani
   filter_upwards [eventually_ge_atTop N] with k hk
   intro x hx
   have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm a (G k) g g x ≤ delta :=
-    (derivNorm_le_sup hK ha (G k) g g hx).trans (hN k hk).le
+    (Convergence.CovariantDerivative.derivNorm_le_sup hK ha (G k) g g hx).trans (hN k hk).le
   have hh := sqrt_normSq_metricRm04At_le_of_metricDerivNorm_le
     g (G k) x hdhalf hjet
   have hcurv := hbound x hx
@@ -153,9 +153,9 @@ theorem eventually_curvDerivNorm_zero_le_of_uniform_metric_approximation [Bounda
       metricDerivNormSupOn K 2 (G i t) (g t) R < ε)
     (hlip : ∀ s ∈ U, ∀ t ∈ U, ∀ q : ℕ, q ≤ 2 → ∀ x ∈ K,
       metricDerivNorm q (g s) (g t) R x ≤ L * dist s t)
-    (hcurv : ∀ t ∈ U, ∀ x ∈ K, curvDerivNorm 0 (g t) x ≤ C) :
+    (hcurv : ∀ t ∈ U, ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm 0 (g t) x ≤ C) :
     ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ U, ∀ x ∈ K,
-      curvDerivNorm 0 (G i t) x ≤ 4 * (C + 1) := by
+      CurvatureOperator.Derivatives.curvDerivNorm 0 (G i t) x ≤ 4 * (C + 1) := by
   classical
   by_contra! hnot
   choose n hn t ht x hx hbad using hnot
@@ -172,4 +172,4 @@ theorem eventually_curvDerivNorm_zero_le_of_uniform_metric_approximation [Bounda
   obtain ⟨i, hi⟩ := (hcp.eventually_curvDerivNorm_zero_le hK hC (hcurv a ha)).exists
   exact (not_lt_of_ge (hi (x (rho i)) (hx (rho i)))) (hbad (rho i))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature

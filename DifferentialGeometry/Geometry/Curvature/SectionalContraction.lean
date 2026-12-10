@@ -16,12 +16,9 @@ open scoped Topology Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -31,14 +28,14 @@ theorem sectionalCurvatureNumerator_eq_inner_chartRiemann
     (g : SmoothRiemannianMetric I M) (p : M) (v w : TangentSpace I p) :
     sectionalCurvatureNumerator g p v w = g.inner p v (chartRiemannCLM g p v w w) := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) p
+  let b := DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) p
   have hrepr (X : TangentSpace I p) : b.repr X =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr X := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr X := by
     simp [b, tangentSpaceModelContinuousLinearEquiv_apply]
   have hgram (l m : Fin (Module.finrank ℝ E)) :
-      chartGramOnE g p l m (extChartAt I p p) = g.inner p (b l) (b m) := by
-    rw [chartGramOnE_def, (extChartAt I p).left_inv (mem_extChartAt_source p),
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g p l m (extChartAt I p p) = g.inner p (b l) (b m) := by
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, (extChartAt I p).left_inv (mem_extChartAt_source p),
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
       chartBasisVecFiber_self, chartBasisVecFiber_self]
   have hin (m : Fin (Module.finrank ℝ E)) :
       g.inner p v (b m) = ∑ l, b.repr v l * g.inner p (b l) (b m) := by
@@ -50,7 +47,7 @@ theorem sectionalCurvatureNumerator_eq_inner_chartRiemann
       chartRiemannTensor g p i j k m (extChartAt I p p)) • b m)
   simp only [map_sum, map_smul, smul_eq_mul]
   simp_rw [hin, Finset.mul_sum]
-  rw [sectionalCurvatureNumerator_def]
+  rw [Riemann.sectionalCurvatureNumerator_def]
   simp only [chartRiemannLower, Finset.mul_sum, hrepr]
   apply Finset.sum_congr rfl
   intro i _
@@ -72,7 +69,7 @@ theorem sectionalCurvature_eq_riemann [I.Boundaryless] [T2Space M]
       g.inner p v (riemannOp (leviCivitaConnection g) p v w w) /
         (g.inner p v v * g.inner p w w - (g.inner p v w) ^ 2) := by
   have hriem := riemannOp_eq_chartRiemannCLM_apply (g := g) (x := p) (v := v) (w := w) (u := w)
-  rw [sectionalCurvature_def, sectionalCurvatureNumerator_eq_inner_chartRiemann,
-    sectionalCurvatureDenominator_def, hriem]
+  rw [Riemann.sectionalCurvature_def, sectionalCurvatureNumerator_eq_inner_chartRiemann,
+    Riemann.sectionalCurvatureDenominator_def, hriem]
 
 end DifferentialGeometry.Geometry

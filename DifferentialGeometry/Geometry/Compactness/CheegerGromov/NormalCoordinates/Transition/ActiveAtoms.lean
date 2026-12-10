@@ -9,7 +9,7 @@ public section
 noncomputable section
 open Set Filter Bundle
 open scoped ContDiff Manifold Topology ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -17,15 +17,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   [∀ k, IsManifold I ∞ (M k)] [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [∀ k, PseudoEMetricSpace (M k)]
   [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
 
-theorem IntrinsicBallChart.eventually_mapsTo_target_of_near
+theorem Intrinsic.Framed.IntrinsicBallChart.eventually_mapsTo_target_of_near
     {ι : Type*} [Finite ι]
     (g : ∀ k, SmoothRiemannianMetric I (M k))
     (hEnorm : ∀ k (x : M k) (v : TangentSpace I x),
@@ -58,15 +58,15 @@ theorem IntrinsicBallChart.eventually_mapsTo_target_of_near
   rw [← heq]
   exact (c j k).hom.map_source (by rw [(c j k).source_eq]; exact hw)
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential
 end
 
 noncomputable section
 open Set Filter
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E P H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -116,5 +116,5 @@ theorem eventually_recenter_apply_eq_of_configuration_convergence
   exact (c k).recenter_apply_inv_of_mem_target a hr (hball k) (ht q hq i hi)
     (hk (q, 0) ⟨q, hq, rfl⟩ i).2 (hc q hq i hi)
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end

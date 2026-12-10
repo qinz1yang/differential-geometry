@@ -26,9 +26,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -42,35 +40,35 @@ variable {a : ℝ} {T : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma abs_coeff_le_norm {σ : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
-    |T.coeff i| ≤ (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))⁻¹ * ‖T‖ := by
-  have hw_pos : 0 < tensorSobolevWeight (I := I) (M := M) i σ :=
-    tensorSobolevWeight_pos (I := I) (M := M) i σ
-  have hsqrt_pos : 0 < Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) :=
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ) :
+    |T.coeff i| ≤ (Real.sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ))⁻¹ * ‖T‖ := by
+  have hw_pos : 0 < Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ :=
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i σ
+  have hsqrt_pos : 0 < Real.sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) :=
     Real.sqrt_pos.mpr hw_pos
-  have h_term_le : tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 ≤ ‖T‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum]
+  have h_term_le : Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 ≤ ‖T‖ ^ 2 := by
+    rw [Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
     refine Summable.le_tsum T.weighted_summable i (fun j _ => ?_)
-    have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) j σ :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) j σ
+    have hw : 0 ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) j σ :=
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) j σ
     positivity
-  have hsq : (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * |T.coeff i|) ^ 2 ≤ ‖T‖ ^
+  have hsq : (Real.sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) * |T.coeff i|) ^ 2 ≤ ‖T‖ ^
     2 := by
     rw [mul_pow, Real.sq_sqrt hw_pos.le, sq_abs]; exact h_term_le
-  have hle : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * |T.coeff i| ≤ ‖T‖ := by
-    have h1 : 0 ≤ Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * |T.coeff i| :=
+  have hle : Real.sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) * |T.coeff i| ≤ ‖T‖ := by
+    have h1 : 0 ≤ Real.sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) * |T.coeff i| :=
       mul_nonneg hsqrt_pos.le (abs_nonneg _)
     nlinarith [hsq, h1, norm_nonneg T]
   rw [inv_mul_eq_div, le_div_iff₀ hsqrt_pos, mul_comm]
   exact hle
 
 def coeffCLM {σ : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    TensorHs (I := I) (M := M) g r s σ →L[ℝ] ℝ :=
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun T => T.coeff i
-      map_add' := fun S T => by simp only [TensorHs.add_coeff]
-      map_smul' := fun c T => by simp only [TensorHs.smul_coeff, RingHom.id_apply, smul_eq_mul] }
-    (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))⁻¹
+      map_add' := fun S T => by simp only [Spectral.Tensor.SobolevScale.TensorHs.add_coeff]
+      map_smul' := fun c T => by simp only [Spectral.Tensor.SobolevScale.TensorHs.smul_coeff, RingHom.id_apply, smul_eq_mul] }
+    (Real.sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ))⁻¹
     (fun T => by
       change ‖T.coeff i‖ ≤ _
       rw [Real.norm_eq_abs]
@@ -78,7 +76,7 @@ def coeffCLM {σ : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s) :
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma coeffCLM_apply {σ : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ) :
     coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) i T = T.coeff i := rfl
 
 theorem sq_eq_base_add_integral_of_indefinite
@@ -132,10 +130,10 @@ theorem sq_eq_base_add_integral_of_indefinite
 
 structure CrossScaleField (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (a : ℝ) (T : ℝ) where
-  highRegularity : timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T
-  lowRegularity : timeH1 (TensorHs (I := I) (M := M) g r s a) T
+  highRegularity : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T
+  lowRegularity : timeH1 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T
   link : ∀ᵐ t ∂(timeMeasure T),
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith) (highRegularity t) = lowRegularity.toFun t
 
 namespace CrossScaleField
@@ -179,21 +177,21 @@ lemma ae_coeffFun_eq_highRegularity_coeff :
     ∀ᵐ t ∂(timeMeasure T), ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       u.coeffFun i t = (u.highRegularity t).coeff i := by
   filter_upwards [u.link] with t ht i
-  have := congrArg (fun T => TensorHs.coeff T i) ht
-  simpa only [coeffFun, tensorHsInclusion_coeff_apply] using this.symm
+  have := congrArg (fun T => Spectral.Tensor.SobolevScale.TensorHs.coeff T i) ht
+  simpa only [coeffFun, Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply] using this.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma ae_finset_top_sq_le (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) :
     ∀ᵐ t ∂(timeMeasure T),
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u.coeffFun i t) ^ 2 ≤
+      ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u.coeffFun i t) ^ 2 ≤
         ‖u.highRegularity t‖ ^ 2 := by
   filter_upwards [u.ae_coeffFun_eq_highRegularity_coeff] with t ht
-  have hsum_eq : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u.coeffFun i t) ^ 2 =
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) * ((u.highRegularity t).coeff i) ^ 2 :=
+  have hsum_eq : ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u.coeffFun i t) ^ 2 =
+      ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) * ((u.highRegularity t).coeff i) ^ 2 :=
     Finset.sum_congr rfl (fun i _ => by rw [ht i])
-  rw [hsum_eq, TensorHs.norm_sq_eq_tsum]
+  rw [hsum_eq, Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
   refine Summable.sum_le_tsum S (fun i _ => ?_) (u.highRegularity t).weighted_summable
-  exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)) (sq_nonneg _)
+  exact mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)) (sq_nonneg _)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma intervalIntegrable_deriv_coeffFun
@@ -229,42 +227,42 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma ae_abs_finset_crossPairing_le :
     ∀ᵐ τ ∂(timeMeasure T),
       ∀ S : Finset (TensorEigenIdx (I := I) (M := M) g r s),
-        |∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+        |∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           (u.coeffFun i τ * (u.lowRegularity.deriv τ).coeff i)| ≤
             ‖u.highRegularity τ‖ * ‖u.lowRegularity.deriv τ‖ := by
   filter_upwards [u.ae_coeffFun_eq_highRegularity_coeff] with τ hs S
   set f : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (a + 2)) * u.coeffFun i τ with
+    fun i => Real.sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2)) * u.coeffFun i τ with
                hf_def
   set d : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i a) * (u.lowRegularity.deriv τ).coeff i with
+    fun i => Real.sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a) * (u.lowRegularity.deriv τ).coeff i with
                hd_def
   have hsummand : ∀ i,
-      tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
         (u.coeffFun i τ * (u.lowRegularity.deriv τ).coeff i) = f i * d i := by
     intro i
-    rw [hf_def, hd_def, tensorSobolevWeight_mid_eq_sqrt_mul_sqrt (I := I) (M := M) i a]
+    rw [hf_def, hd_def, Spectral.Tensor.SobolevScale.Pairing.tensorSobolevWeight_mid_eq_sqrt_mul_sqrt (I := I) (M := M) i a]
     ring
   rw [Finset.sum_congr rfl (fun i _ => hsummand i)]
   have hCS : (∑ i ∈ S, f i * d i) ^ 2 ≤ (∑ i ∈ S, (f i) ^ 2) * ∑ i ∈ S, (d i) ^ 2 :=
     Finset.sum_mul_sq_le_sq_mul_sq S f d
   have hfsq : ∑ i ∈ S, (f i) ^ 2 ≤ ‖u.highRegularity τ‖ ^ 2 := by
     have heq : ∑ i ∈ S, (f i) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) * ((u.highRegularity τ).coeff i) ^ 2 := by
+        ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) * ((u.highRegularity τ).coeff i) ^ 2 := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hf_def, mul_pow, Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)),
+      rw [hf_def, mul_pow, Real.sq_sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)),
         hs i]
-    rw [heq, TensorHs.norm_sq_eq_tsum]
+    rw [heq, Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
     refine Summable.sum_le_tsum S (fun i _ => ?_) (u.highRegularity τ).weighted_summable
-    exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)) (sq_nonneg _)
+    exact mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)) (sq_nonneg _)
   have hdsq : ∑ i ∈ S, (d i) ^ 2 ≤ ‖u.lowRegularity.deriv τ‖ ^ 2 := by
     have heq : ∑ i ∈ S, (d i) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i a * ((u.lowRegularity.deriv τ).coeff i) ^ 2 := by
+        ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * ((u.lowRegularity.deriv τ).coeff i) ^ 2 := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hd_def, mul_pow, Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i a)]
-    rw [heq, TensorHs.norm_sq_eq_tsum]
+      rw [hd_def, mul_pow, Real.sq_sqrt (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a)]
+    rw [heq, Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
     refine Summable.sum_le_tsum S (fun i _ => ?_) (u.lowRegularity.deriv τ).weighted_summable
-    exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i a) (sq_nonneg _)
+    exact mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a) (sq_nonneg _)
   have hsq_le : (∑ i ∈ S, f i * d i) ^ 2 ≤ (‖u.highRegularity τ‖ * ‖u.lowRegularity.deriv τ‖) ^ 2 := by
     refine le_trans hCS ?_
     rw [mul_pow]
@@ -310,7 +308,7 @@ lemma integrableOn_normMul :
 omit [NeZero (Module.finrank ℝ E)] in
 lemma exists_uniform_bound (hT : 0 < T) :
     ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ S : Finset (TensorEigenIdx (I := I) (M := M) g r s),
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 ≤ B := by
+      ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 ≤ B := by
   have hμ_ne : timeMeasure T ≠ 0 := timeMeasure_ne_zero hT
   have : (ae (timeMeasure T)).NeBot := MeasureTheory.ae_neBot.2 hμ_ne
   have hcombine : ∀ᵐ t₀ ∂(timeMeasure T), t₀ ∈ Icc (0 : ℝ) T ∧
@@ -321,34 +319,34 @@ lemma exists_uniform_bound (hT : 0 < T) :
   set C : ℝ := 2 * ∫ s in Set.Icc (0 : ℝ) T, ‖u.highRegularity s‖ * ‖u.lowRegularity.deriv s‖ with hC_def
   set R : ℝ := ‖u.highRegularity t₀‖ ^ 2 with hR_def
   refine ⟨R + C, fun t ht S => ?_⟩
-  have hsum_ftc : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 =
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t₀) ^ 2 +
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+  have hsum_ftc : ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 =
+      ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t₀) ^ 2 +
+        ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           ∫ s in t₀..t, 2 * (u.coeffFun i s) * (u.lowRegularity.deriv s).coeff i := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [u.coeffFun_sq_eq i ht₀mem ht, mul_add]
   rw [hsum_ftc]
-  have hterm0 : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t₀) ^ 2 ≤
+  have hterm0 : ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t₀) ^ 2 ≤
     R := by
     have hlevel : a + 1 ≤ a + 2 := by linarith only
     have hweight (i : TensorEigenIdx (I := I) (M := M) g r s) :
-        tensorSobolevWeight (I := I) (M := M) i (a + 1) ≤
-          tensorSobolevWeight (I := I) (M := M) i (a + 2) :=
-      Real.rpow_le_rpow_of_exponent_le (one_le_one_add_lambda (I := I) (M := M) i) hlevel
+        Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) ≤
+          Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) :=
+      Real.rpow_le_rpow_of_exponent_le (Spectral.Tensor.SobolevScale.one_le_one_add_lambda (I := I) (M := M) i) hlevel
     calc
-      _ = ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+      _ = ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           ((u.highRegularity t₀).coeff i) ^ 2 :=
         Finset.sum_congr rfl (fun i _ => by rw [ht₀coeff i])
-      _ ≤ ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) *
+      _ ≤ ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) *
           ((u.highRegularity t₀).coeff i) ^ 2 :=
         Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_right (hweight i) (sq_nonneg _))
       _ ≤ R := by
-        rw [hR_def, TensorHs.norm_sq_eq_tsum]
+        rw [hR_def, Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
         exact Summable.sum_le_tsum S
-          (fun i _ => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2))
+          (fun i _ => mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2))
             (sq_nonneg _)) (u.highRegularity t₀).weighted_summable
-  have hterm1 : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+  have hterm1 : ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
         ∫ s in t₀..t, 2 * (u.coeffFun i s) * (u.lowRegularity.deriv s).coeff i ≤ C := by
     have hintegrable : ∀ i, IntervalIntegrable
         (fun τ => 2 * (u.coeffFun i τ) * (u.lowRegularity.deriv τ).coeff i) volume t₀ t := by
@@ -357,9 +355,9 @@ lemma exists_uniform_bound (hT : 0 < T) :
         continuousOn_const.mul ((u.continuousOn_coeffFun i).mono (uIcc_subset_Icc ht₀mem ht))
       have hd := u.intervalIntegrable_deriv_coeffFun i ht₀mem ht
       exact hd.continuousOn_mul hcont
-    set G : ℝ → ℝ := fun τ => ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+    set G : ℝ → ℝ := fun τ => ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
       (2 * (u.coeffFun i τ) * (u.lowRegularity.deriv τ).coeff i) with hG_def
-    have hsum_int : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+    have hsum_int : ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           ∫ τ in t₀..t, 2 * (u.coeffFun i τ) * (u.lowRegularity.deriv τ).coeff i =
         ∫ τ in t₀..t, G τ := by
       rw [hG_def,
@@ -378,7 +376,7 @@ lemma exists_uniform_bound (hT : 0 < T) :
       have hae := ae_restrict_of_ae_restrict_of_subset hsub hfull
       filter_upwards [hae] with τ hτ
       have hbnd := hτ S
-      have hGeq : G τ = 2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+      have hGeq : G τ = 2 * ∑ i ∈ S, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           (u.coeffFun i τ * (u.lowRegularity.deriv τ).coeff i) := by
         rw [hG_def, Finset.mul_sum]
         refine Finset.sum_congr rfl (fun i _ => by rw [mul_assoc]; exact mul_left_comm _ _ _)
@@ -408,23 +406,23 @@ lemma exists_uniform_bound (hT : 0 < T) :
 omit [NeZero (Module.finrank ℝ E)] in
 lemma summable_coeffFun_sq (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-      tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2) := by
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2) := by
   obtain ⟨B, hB⟩ := u.exists_uniform_bound hT
   refine summable_of_sum_le (c := B)
-    (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1)) (sq_nonneg _))
+    (fun i => mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1)) (sq_nonneg _))
     (fun S => hB t ht S)
 
 open Classical in
-protected def repr (t : ℝ) : TensorHs (I := I) (M := M) g r s (a + 1) :=
+protected def repr (t : ℝ) : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) :=
   if h : Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-      tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2) then
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2) then
     { coeff := fun i => u.coeffFun i t, weighted_summable := h }
   else 0
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma repr_coeff_of_summable {t : ℝ}
     (h : Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-      tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2))
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (u.repr t).coeff i = u.coeffFun i t := by
   rw [CrossScaleField.repr, dite_eq_left h]
@@ -438,8 +436,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma normSq_repr (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     ‖u.repr t‖ ^ 2 =
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 := by
-  rw [TensorHs.norm_sq_eq_tsum]
+      ∑' i, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2 := by
+  rw [Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
   exact tsum_congr (fun i => by rw [u.repr_coeff hT ht])
 
 end CrossScaleField

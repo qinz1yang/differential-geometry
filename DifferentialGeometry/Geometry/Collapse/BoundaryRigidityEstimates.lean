@@ -15,9 +15,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -25,10 +25,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 section Generic
 
 variable {ι κ : Type*} [Fintype κ] [DecidableEq ι] [DecidableEq κ]
@@ -48,7 +48,7 @@ theorem boundarySubmodule_le_range [Fintype κ] [DecidableEq ι] [DecidableEq κ
     split_ifs
     · rfl
     · exact (hv t).symm
-  · exact blockRestrict_disjSum_inr s v t
+  · exact BlockMap.blockRestrict_disjSum_inr s v t
 
 end Generic
 
@@ -107,7 +107,7 @@ section Value
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-theorem _root_.DifferentialGeometry.MetricGeometry.CloudManifold.adjustmentMap_step_estimates {F' : Type*}
+theorem _root_.DifferentialGeometry.Geometry.Metric.CloudManifold.adjustmentMap_step_estimates {F' : Type*}
     [NormedAddCommGroup F']
     [NormedSpace ℝ F'] (O : CloudManifold k K ε cw S T r P) (Q : Submodule ℝ H)
     (pr : H →L[ℝ] H) (hπ : ∀ v, Q.starProjection v = pr v) (ψ : H → ℝ)
@@ -231,7 +231,7 @@ theorem rho_le_of_dist_lt (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 2)
   let _ := inducedMetricSpace S.completion.metric
   have hlip := S.scale_spec.2.1 q.val a.val
   have hd : riemannianEDistOf g q.val a.val ≤ ENNReal.ofReal (dist q a) := by
-    have h1 := riemannianEDistOf_val_le_completion W g S.completion.metric
+    have h1 := DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g S.completion.metric
       S.completion.inner_le q a
     rwa [inducedMetricSpace_hmetric S.completion.metric q a] at h1
   have h1 : ENNReal.ofReal |S.rho q - S.rho a| ≤ ENNReal.ofReal (Λ * (C * S.rho a)) := by
@@ -258,14 +258,14 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 theorem stageProj_inr (st : Fin 3)
     (v : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (i : Fin S.boundaryCollar.cusp.count) : Φ.stageProj st v (Sum.inr i) = v (Sum.inr i) :=
-  blockRestrict_disjSum_inr _ v i
+  BlockMap.blockRestrict_disjSum_inr _ v i
 
 theorem scaleMarker_stageProj {st : Fin 3} (h : S.scaleTag ∈ Φ.stageTags st)
     (v : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.scaleMarker (Φ.stageProj st v) = S.scaleMarker v := by
   change (blockRestrict (Φ.stageTagsAug st) v (Sum.inl S.scaleTag)).snd =
     (v (Sum.inl S.scaleTag)).snd
-  rw [stageTagsAug, blockRestrict_disjSum_inl h]
+  rw [stageTagsAug, BlockMap.blockRestrict_disjSum_inl h]
 
 theorem boundarySubmodule_le_stageQ (st : Fin 3) :
     augmentedBoundarySubmodule ≤ Φ.stageQ st :=
@@ -335,7 +335,7 @@ theorem contributor_boundary_zero (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {r
       (show rd ≤ S.rho (R.planes.pre ⟨y, hy⟩).val by linarith)
     rw [hy']
     change blockRestrict (Φ.stageTagsAug st) (S.boundaryOriginalMap _) (Sum.inr i) = 0
-    rw [BoundaryInteriorSlots.stageTagsAug, blockRestrict_disjSum_inr,
+    rw [BoundaryInteriorSlots.stageTagsAug, BlockMap.blockRestrict_disjSum_inr,
       BoundarySupplyCore.boundaryOriginalMap_boundary_block, hb, map_zero]
   · have hmeet := (BoundaryCollar.mem_boundarySupportList_iff_edist
       (P := S.boundaryCollar.toBoundaryCollar)).mp hi

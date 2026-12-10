@@ -10,8 +10,7 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
@@ -25,12 +24,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [BoundarylessManifold I M] in
 theorem tensorHsInclusion_smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M)
     {τ σ : ℝ} (hτσ : τ ≤ σ) (T : SmoothCcTensor g₀ 0 2) :
-    tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hτσ
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hτσ
         (smoothCcToTensorHs (I := I) (M := M) g₀ σ T) =
       smoothCcToTensorHs (I := I) (M := M) g₀ τ T := by
-  refine TensorHs.ext ?_
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
-  rw [tensorHsInclusion_coeff_apply, smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
+  rw [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
 
 end DifferentialGeometry.Analysis.Spectral
 

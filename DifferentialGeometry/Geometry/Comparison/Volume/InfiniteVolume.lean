@@ -11,10 +11,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -24,8 +24,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [ConnectedSpace M] [NoncompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianVolumeMeasure_univ_eq_top_of_complete_noncompact_ricci_nonnegative
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -46,9 +46,9 @@ theorem riemannianVolumeMeasure_univ_eq_top_of_complete_noncompact_ricci_nonnega
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := hcomplete.complete
   let _ : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   let _ : ProperSpace M :=
     HopfRinow.properSpace_riemMetric (I := I) (M := M)
       hcomplete.complete g hEnorm
@@ -132,7 +132,7 @@ theorem riemannianVolumeMeasure_univ_eq_top_of_complete_noncompact_ricci_nonnega
     have hrR : r j ≤ R := by
       dsimp only [r, R]
       linarith [hd_pos j]
-    have hBG := segmentBall_vol_pow (I := I) g hEnorm (q j)
+    have hBG := Segment.Ball.segmentBall_vol_pow (I := I) g hEnorm (q j)
       (s := r j) (R := R) (hr_pos j) hrR hRic
     rw [hball_eq (q j), hball_eq (q j)] at hBG
     have hbase_subset : Metric.ball p 1 ⊆ Metric.ball (q j) R := by
@@ -197,4 +197,4 @@ theorem riemannianVolumeMeasure_univ_eq_top_of_complete_noncompact_ricci_nonnega
         (fun j => (Metric.isOpen_ball.measurableSet).nullMeasurableSet)
         (fun j k hjk => (hdisj hjk).aedisjoint)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

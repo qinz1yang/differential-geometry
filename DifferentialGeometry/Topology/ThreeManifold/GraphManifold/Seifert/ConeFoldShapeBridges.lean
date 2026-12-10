@@ -14,9 +14,9 @@ open Complex
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -335,6 +335,6 @@ theorem bridgeTwo_refl_two (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
 
 end Cusp
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

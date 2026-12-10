@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem large_cloud_affine_marker_locality
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -154,4 +154,4 @@ theorem exists_large_cloud_nearest_map_affine_marker_locality
   exact (large_cloud_affine_marker_locality I hI r P hε (by linarith) hr x htubex K c
     hcontrib).2.2 z hz (p z) hηq hvalz
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

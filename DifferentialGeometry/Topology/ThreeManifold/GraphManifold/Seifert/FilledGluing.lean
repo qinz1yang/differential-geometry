@@ -133,9 +133,9 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling
 
-namespace ConeFilling
+
 
 variable (c : ConeFilling)
 
@@ -546,7 +546,7 @@ theorem exists_externalPort {j : Fin 3} (hj : j ≠ 1) : ∃ i, externalPort i =
   · exact absurd rfl hj
   · exact ⟨1, rfl⟩
 
-def cutExternal : BoundaryTori c.filledCutCarrier.{u} 2 where
+def cutExternal : Geometrization.GraphPresentation.BoundaryTori c.filledCutCarrier.{u} 2 where
   collar i := (productCollar 3 (Or.inr rfl) (externalPort i)).trans partialDiffeomorphSumInl
   source_eq i := by
     change (productCollar.{u} 3 (Or.inr rfl) (externalPort i)).source ∩ _ ⁻¹' univ = _
@@ -585,7 +585,7 @@ theorem cut_boundary : (𝓡∂ 3).boundary FilledCut.{u} =
   rw [gluing_block]
   ext x
   change (𝓡∂ 3).IsBoundaryPoint x ↔ _
-  simp only [mem_union, mem_range, BoundaryTori.image, mem_iUnion, cutExternal_torusMap]
+  simp only [mem_union, mem_range, Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, cutExternal_torusMap]
   rcases x with a | b
   · rw [cut_isBoundaryPoint_inl_iff, productSet_isBoundaryPoint_iff']
     constructor
@@ -614,7 +614,7 @@ theorem cut_external_disjoint :
     Disjoint (⋃ i, c.gluing.{u}.block i) c.cutExternal.image := by
   rw [gluing_block, Set.disjoint_left]
   rintro x hx hy
-  simp only [BoundaryTori.image, mem_iUnion, mem_range, cutExternal_torusMap] at hy
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, mem_range, cutExternal_torusMap] at hy
   obtain ⟨i, s, rfl⟩ := hy
   rcases hx with ⟨t, ht⟩ | ⟨t, ht⟩
   · exact Sum.inl_ne_inr ht.symm
@@ -778,7 +778,7 @@ theorem conePoint_externalCollar_zero (i : Fin 2) (t : Torus) :
       (productCollar_far i (zero_mem_halfCollarSource t)))).1]
   exact planarCollar_zero_val (Or.inr rfl) _ t.1
 
-def external : BoundaryTori c.filledCarrier.{u} 2 where
+def external : Geometrization.GraphPresentation.BoundaryTori c.filledCarrier.{u} 2 where
   collar := c.externalCollar
   source_eq := c.externalCollar_source
   boundary_zero i t := by
@@ -795,7 +795,7 @@ theorem filled_boundary : (𝓡∂ 3).boundary c.filledSet.{u} = c.external.imag
   ext y
   change (𝓡∂ 3).IsBoundaryPoint y ↔ _
   rw [filledSet_isBoundaryPoint_iff]
-  simp only [BoundaryTori.image, mem_iUnion, mem_range]
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, mem_range]
   constructor
   · intro hy
     have h3 : 3 < ‖y.val.1.down‖ := by
@@ -964,6 +964,6 @@ theorem external_seam_disjoint (i : Fin 2) :
   unfold seamDepth at h1
   linarith
 
-end ConeFilling
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling

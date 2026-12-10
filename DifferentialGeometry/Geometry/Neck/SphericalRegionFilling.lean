@@ -18,20 +18,19 @@ public section
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology
   (exists_smoothBoundaryAtlas_union_connectedComponentIn_closed_exterior)
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
 universe u
-variable {P : OrientedThreeStage.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
 
 private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
-    (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
+    (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
     {ι : Type u} [Finite ι] {eps : ℝ}
     (point : ι → U)
     (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)) (level : ι → ℝ)
@@ -46,7 +45,7 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
       ⋃ i ∈ {i | Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i))) C},
         range (fun q : Sphere 2 => (neck i).map (q, level i))) :
     let J := {i : ι // Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i))) C}
-    ∃ (S : SmoothSphericalRegion P) (label : J ≃ S.Boundary),
+    ∃ (S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion P) (label : J ≃ S.Boundary),
       S.region = Subtype.val '' (W ∪ C) ∧
       Subtype.val '' interior W ⊆ interior S.region ∧
       (∀ i q, (S.sphere (label i) q).val = ((neck i.val).map (q, level i.val)).val) ∧
@@ -56,13 +55,13 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
         (∀ q t, t ∈ Ioo (-r) r → (q, level i.val + σ * t) ∈ (neck i.val).map.source) →
         (∀ q t, t ∈ Ioo (-r) r →
           ((neck i.val).map (q, level i.val + σ * t) ∈ W ↔ t ≤ 0)) →
-        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeModel
+        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (fun q : Sphere 2 => (S.sphere (label i) q).val),
           c.radius < r ∧ ∀ p,
             c.toFun p = ((neck i.val).map (p.1, level i.val + σ * (p.2 : ℝ))).val ∧
             (c.toFun p ∈ S.region ↔ (p.2 : ℝ) ≤ 0) ∧
             (c.toFun p ∈ interior S.region ↔ (p.2 : ℝ) < 0) := by
-  have hsmooth (i : ι) : IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
+  have hsmooth (i : ι) : IsSmoothEmbedding SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞
       (fun q : Sphere 2 => (neck i).map (q, level i)) :=
     (neck i).isSmoothEmbedding_level (hlevel i)
   let V := W ∪ C
@@ -136,7 +135,7 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
     let c₁ := c₀.mapAmbient (Subtype.val : U → P.Carrier)
       (DifferentialGeometry.isLocalDiffeomorph_subtype_val U)
       Subtype.val_injective
-    let c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeModel
+    let c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (fun q : Sphere 2 => (S.sphere (label i) q).val) :=
       { c₁ with zero_eq := fun q => (c₁.zero_eq q).trans (hlabels i q).symm }
     refine ⟨c, hcr.trans_le hr'r, ?_⟩
@@ -160,7 +159,7 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
       exact hinside' p.1 p.2 ht
 
 theorem exists_smoothSphericalRegion_union_compact_exterior_component
-    (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
+    (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
     {ι : Type u} [Finite ι] {eps : ℝ}
     (point : ι → U)
     (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)) (level : ι → ℝ)
@@ -178,7 +177,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
       (connectedComponentIn (interior W)ᶜ x ∩ connectedComponentIn W y).Nonempty) :
     let C := connectedComponentIn (interior W)ᶜ x
     let J := {i : ι // Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i))) C}
-    ∃ (S : SmoothSphericalRegion P) (label : J ≃ S.Boundary),
+    ∃ (S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion P) (label : J ≃ S.Boundary),
       S.region = Subtype.val '' (W ∪ C) ∧
       Subtype.val '' interior W ⊆ interior S.region ∧
       (∀ i q, (S.sphere (label i) q).val = ((neck i.val).map (q, level i.val)).val) ∧
@@ -188,7 +187,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
         (∀ q t, t ∈ Ioo (-r) r → (q, level i.val + σ * t) ∈ (neck i.val).map.source) →
         (∀ q t, t ∈ Ioo (-r) r →
           ((neck i.val).map (q, level i.val + σ * t) ∈ W ↔ t ≤ 0)) →
-        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeModel
+        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (fun q : Sphere 2 => (S.sphere (label i) q).val),
           c.radius < r ∧ ∀ p,
             c.toFun p = ((neck i.val).map (p.1, level i.val + σ * (p.2 : ℝ))).val ∧
@@ -197,7 +196,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
-  let e : ι → PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder U ∞ := fun i =>
+  let e : ι → PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder U ∞ := fun i =>
     (((Diffeomorph.refl SphereModel (Sphere 2) ∞).prodCongr
       (DifferentialGeometry.Topology.translateDiffeomorph (level i))).toPartialDiffeomorph).trans
       (neck i).map
@@ -211,7 +210,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin (2 + 1))) U :=
     inferInstanceAs (ChartedSpace ThreeSpace U)
   let _ : IsManifold (𝓡 (2 + 1)) ∞ U :=
-    inferInstanceAs (IsManifold Topology.Manifold.ThreeSpaceModel ∞ U)
+    inferInstanceAs (IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ U)
   obtain ⟨_, hregular, hfront, _⟩ :=
     exists_smoothBoundaryAtlas_union_connectedComponentIn_closed_exterior
       (n := 2)
@@ -229,7 +228,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
       simpa only [heq, zero_add, C, mem_ofPred_eq] using hfront)
 
 theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
-    (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
+    (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
     [PreconnectedSpace U] {ι : Type u} [Finite ι] {eps : ℝ}
     (point : ι → U)
     (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)) (level : ι → ℝ)
@@ -255,7 +254,7 @@ theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
       (∀ i, i ∈ chosen ↔ IsCompact (connectedComponentIn (interior W)ᶜ (rep i))) ∧
     let C := ⋃ i ∈ chosen, connectedComponentIn (interior W)ᶜ (rep i)
     let J := {i : ι // Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i))) C}
-    ∃ (S : SmoothSphericalRegion P) (label : J ≃ S.Boundary) (hSU : S.region ⊆ U),
+    ∃ (S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion P) (label : J ≃ S.Boundary) (hSU : S.region ⊆ U),
       S.region = Subtype.val '' (W ∪ C) ∧
       Subtype.val '' interior W ⊆ interior S.region ∧
       (∀ i q, (S.sphere (label i) q).val = ((neck i.val).map (q, level i.val)).val) ∧
@@ -267,7 +266,7 @@ theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
         (∀ q t, t ∈ Ioo (-r) r → (q, level i.val + σ * t) ∈ (neck i.val).map.source) →
         (∀ q t, t ∈ Ioo (-r) r →
           ((neck i.val).map (q, level i.val + σ * t) ∈ W ↔ t ≤ 0)) →
-        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeModel
+        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (fun q : Sphere 2 => (S.sphere (label i) q).val),
           c.radius < r ∧ ∀ p,
             c.toFun p = ((neck i.val).map (p.1, level i.val + σ * (p.2 : ℝ))).val ∧
@@ -323,8 +322,8 @@ theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
 
 theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (P : OrientedThreeStage.{u}) (U : TopologicalSpace.Opens P.Carrier)
-        [PreconnectedSpace U] (g : SmoothRiemannianMetric ThreeModel U)
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (U : TopologicalSpace.Opens P.Carrier)
+        [PreconnectedSpace U] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
         (ι : Type u) [Finite ι] (point : ι → U)
         (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)) (level : ι → ℝ),
         (∀ i, |level i| ≤ 4) →
@@ -345,7 +344,7 @@ theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
       (∀ i, i ∈ chosen ↔ IsCompact (connectedComponentIn (interior W)ᶜ (rep i))) ∧
     let C := ⋃ i ∈ chosen, connectedComponentIn (interior W)ᶜ (rep i)
     let J := {i : ι // Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i))) C}
-    ∃ (S : SmoothSphericalRegion P) (label : J ≃ S.Boundary) (hSU : S.region ⊆ U),
+    ∃ (S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion P) (label : J ≃ S.Boundary) (hSU : S.region ⊆ U),
       S.region = Subtype.val '' (W ∪ C) ∧
       Subtype.val '' interior W ⊆ interior S.region ∧
       (∀ i q, (S.sphere (label i) q).val = ((neck i.val).map (q, level i.val)).val) ∧
@@ -357,7 +356,7 @@ theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
         (∀ q t, t ∈ Ioo (-r) r → (q, level i.val + σ * t) ∈ (neck i.val).map.source) →
         (∀ q t, t ∈ Ioo (-r) r →
           ((neck i.val).map (q, level i.val + σ * t) ∈ W ↔ t ≤ 0)) →
-        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeModel
+        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (fun q : Sphere 2 => (S.sphere (label i) q).val),
           c.radius < r ∧ ∀ p,
             c.toFun p = ((neck i.val).map (p.1, level i.val + σ * (p.2 : ℝ))).val ∧

@@ -21,22 +21,18 @@ public import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace RSTensor
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Estimates
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+
+
+open _root_.Bundle Manifold Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.TensorMetricLowering DifferentialGeometry.Tensor0SNabla
-    DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -80,16 +76,16 @@ theorem normSqRS_eq_normSq0S_lowerAllSpace
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M) (r s : ℕ)
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (A : TensorRSSpace r s I x) :
-    normSqRS (I := I) (g := g) (x := x) r s A =
-      normSq0S (I := I) g x (r + s) (lowerAllSpace g r s x A) := by
+    FiberMetric.normSqRS (I := I) (g := g) (x := x) r s A =
+      FiberMetric.normSq0S (I := I) g x (r + s) (lowerAllSpace g r s x A) := by
   classical
   have hMfd : IsManifold I 1 M := inferInstance
   let := hMfd
-  rw [normSqRS_identity_eq_componentL2SqRS (I := I) g x r s basis hinv A,
-    normSq0S_identity_eq_sum_sq (I := I) g x (r + s) basis hinv (lowerAllSpace g r s x A)]
-  unfold componentL2SqRS
+  rw [TensorRS.normSqRS_identity_eq_componentL2SqRS (I := I) g x r s basis hinv A,
+    Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x (r + s) basis hinv (lowerAllSpace g r s x A)]
+  unfold TensorRS.componentL2SqRS
   have hsplit : ∀ F : (Fin (r + s) → Idx) → ℝ,
       (∑ idx : Fin (r + s) → Idx, F idx) =
         ∑ a : Fin r → Idx, ∑ b : Fin s → Idx, F (Fin.append a b) := by
@@ -117,31 +113,31 @@ theorem normSqRS_eq_normSq0S_lowerAllSpace
     · simp [Fin.append_right]
   have hbij :
       (∑ slots : Fin (r + s) → Idx,
-          component0S (I := I) basis (lowerAllSpace g r s x A) slots ^ 2) =
+          Coordinates.component0S (I := I) basis (lowerAllSpace g r s x A) slots ^ 2) =
         ∑ up : Fin r → Idx, ∑ low : Fin s → Idx,
-          component0S (I := I) basis (lowerAllSpace g r s x A) (Fin.append up low) ^ 2 :=
-    hsplit (fun slots => component0S (I := I) basis (lowerAllSpace g r s x A) slots ^ 2)
+          Coordinates.component0S (I := I) basis (lowerAllSpace g r s x A) (Fin.append up low) ^ 2 :=
+    hsplit (fun slots => Coordinates.component0S (I := I) basis (lowerAllSpace g r s x A) slots ^ 2)
   rw [hbij]
   refine Finset.sum_congr rfl fun up _ => Finset.sum_congr rfl fun low _ => ?_
   congr 1
   have hgram : ∀ i j : Idx, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0 := by
     intro i j
-    have hsum : (∑ k : Idx, identityInvMetric (Idx := Idx) i k * g.inner x (basis k) (basis j))
+    have hsum : (∑ k : Idx, Tensor0S.Coordinates.identityInvMetric (Idx := Idx) i k * g.inner x (basis k) (basis j))
         = g.inner x (basis i) (basis j) := by
       rw [Finset.sum_eq_single i]
-      · rw [identityInvMetric_apply_self, one_mul]
+      · rw [Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
       · intro k _ hk
-        rw [show identityInvMetric (Idx := Idx) i k = 0 from
-          diagonalInvMetric_eq_zero_of_ne (Ne.symm hk), zero_mul]
+        rw [show Tensor0S.Coordinates.identityInvMetric (Idx := Idx) i k = 0 from
+          Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne (Ne.symm hk), zero_mul]
       · intro hni; exact absurd (Finset.mem_univ i) hni
     rw [← hsum]; exact (hinv i j).1
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have hsep : Tensor0SSpace.ofModel
       (separableFormAt (I := I) (M := M) g x r (fun i => e (basis (up i)))) =
-      basisTensor0S (I := I) basis up := by
-    apply ext0S_basis (I := I) basis
+      Coordinates.basisTensor0S (I := I) basis up := by
+    apply Coordinates.ext0S_basis (I := I) basis
     intro jdx
-    rw [component0S_apply, basisTensor0S_component]
+    rw [Coordinates.component0S_apply, Coordinates.basisTensor0S_component]
     calc
       Tensor0SSpace.ofModel
           (separableFormAt (I := I) (M := M) g x r (fun i => e (basis (up i))))
@@ -165,19 +161,19 @@ theorem normSqRS_eq_normSq0S_lowerAllSpace
         · rw [ite_eq_right h]
           obtain ⟨i, hi⟩ := Function.ne_iff.mp h
           exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
-  rw [componentRSField_apply, component0S_apply]
-  change A (basisTensor0S (I := I) basis up) (fun a => basis (low a)) =
+  rw [Coordinates.componentRSField_apply, Coordinates.component0S_apply]
+  change A (Coordinates.basisTensor0S (I := I) basis up) (fun a => basis (low a)) =
     Tensor0SSpace.eval (lowerAllSpace g r s x A) (fun a => basis (Fin.append up low a))
   rw [lowerAllSpace_eval]
   simp only [Fin.append_left, Fin.append_right]
   have hsepModel :
       separableFormAt (I := I) (M := M) g x r (fun i => e (basis (up i))) =
-        Tensor0SSpace.toModel (basisTensor0S (I := I) basis up) := by
+        Tensor0SSpace.toModel (Coordinates.basisTensor0S (I := I) basis up) := by
     rw [← hsep, Tensor0SSpace.toModel_ofModel]
   rw [hsepModel, TensorRSSpace.toModel_apply_toModel,
     Tensor0SSpace.toModel_apply_model_vector]
   simp only [ContinuousLinearEquiv.symm_apply_apply]
 
-end RSTensor
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Estimates

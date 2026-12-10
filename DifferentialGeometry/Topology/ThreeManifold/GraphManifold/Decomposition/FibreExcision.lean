@@ -130,12 +130,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration
 
 def fibreExcisionPolar :
     PartialDiffeomorph (torusModel.prod 𝓘(ℝ)) (𝓘(ℝ, ℂ).prod (𝓡 1))
@@ -713,7 +713,7 @@ theorem exists_fibreExcisionCarrier_of_tube
 
 theorem exists_regularFibreExcision
     (C : ConnectedClosedOrientedManifold.{u} 3)
-    (F : CircleFibration (NoCuts.carrier C) ⊤) :
+    (F : CircleFibration (Geometrization.carrier C) ⊤) :
     ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
         PlaneLift.{u} F.base.Carrier ∞,
     ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
@@ -736,7 +736,7 @@ theorem exists_regularFibreExcision
           ι (E.collar 0 (t, s)) =
             φ (ULift.up ((1 + s.val 0 / 2) • (t.1 : ℂ)), t.2) := by
   obtain ⟨β, φ, hβ, hsource, htarget, hbase, hprojection⟩ := F.exists_regularFibreTube
-  let : SecondCountableTopology C.Carrier := (NoCuts.carrier C).secondCountable
+  let : SecondCountableTopology C.Carrier := (Geometrization.carrier C).secondCountable
   have hφ : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source := by
     intro p hp
     rw [hsource]
@@ -747,4 +747,4 @@ theorem exists_regularFibreExcision
   obtain ⟨hu, he⟩ := hprojection z t hz
   exact he
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration

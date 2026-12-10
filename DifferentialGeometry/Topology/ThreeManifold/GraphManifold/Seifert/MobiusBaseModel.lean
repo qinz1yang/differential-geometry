@@ -98,7 +98,7 @@ open DifferentialGeometry.Topology.SmoothBoundaryAtlas
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -394,7 +394,7 @@ instance : SecondCountableTopology mobiusSet.{u} :=
   letI : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanHalfSpace 2) mobiusSet.{u}
 
-def mobiusSurface : CompactSurface.{u} := by
+def mobiusSurface : Geometrization.GraphPresentation.CompactSurface.{u} := by
   haveI : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
   exact
     { kind := .withBoundary
@@ -939,4 +939,4 @@ theorem mobiusBase_embedding_apply (θ y : ℝ) (h : ULift.up (mobiusProj (θ, y
 
 end Base
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -13,15 +13,15 @@ open Filter Function MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-  [ChartedSpace H M] [IsManifold I ∞ M] {D : RealTimeInterval}
+  [ChartedSpace H M] [IsManifold I ∞ M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem chartGramOp_inner_deriv_ae_of_timeH1
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
     (τ : ℝ → ℝ) (γ : ℝ → M) (p : M) (a b : ℝ)
     (u : timeH1 E (b - a))
     (hsrc : MapsTo γ (Icc a b) (chartAt H p).source)
@@ -55,7 +55,7 @@ theorem chartGramOp_inner_deriv_ae_of_timeH1
     exact Filter.eventually_bot
 
 theorem integral_mul_inner_mfderiv_eq_integral_chartGramOp_of_timeH1
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
     (τ w : ℝ → ℝ) (γ : ℝ → M) (p : M) (a b : ℝ) (hab : a ≤ b)
     (u : timeH1 E (b - a))
     (hsrc : MapsTo γ (Icc a b) (chartAt H p).source)
@@ -82,4 +82,4 @@ theorem integral_mul_inner_mfderiv_eq_integral_chartGramOp_of_timeH1
   simpa only [timeMeasure, uIoc_of_le (sub_nonneg.mpr hab),
     restrict_Ioc_eq_restrict_Icc] using hweighted
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram

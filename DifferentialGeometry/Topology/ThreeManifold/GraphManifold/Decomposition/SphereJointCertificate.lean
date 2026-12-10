@@ -10,13 +10,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def sphereJointCertificate : DecompositionCertificate sphereW (BoundaryTori.empty sphereW) :=
+def sphereJointCertificate : DecompositionCertificate sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) :=
   ofLayers sphereVertexLayer sphereEdgeLayer sphereCircleRegion spherePortLayer sphereSeamLayer
     sphereFaceLayer sphereHandleEndLayer sphereRimLayer sphereArcLayer sphereCoverLayer
     sphereVerticalLayer sphereRimRegionLayer sphereProtectionLayer
@@ -24,7 +24,7 @@ def sphereJointCertificate : DecompositionCertificate sphereW (BoundaryTori.empt
 theorem sphereJointCertificate_rimProduct : sphereJointCertificate.RimProduct :=
   ofLayers_rimProduct_iff.2 sphereRimLayer_rimProduct
 
-def sphereStrongCertificate : StrongCertificate sphereW (BoundaryTori.empty sphereW) :=
+def sphereStrongCertificate : StrongCertificate sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) :=
   ⟨sphereJointCertificate, sphereJointCertificate_rimProduct⟩
 
 theorem sphereStrongCertificate_handleCount : sphereStrongCertificate.1.handleCount = 2 :=
@@ -78,7 +78,7 @@ theorem sphere_cover_vertical_protection :
     CoverLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges
         sphereJointAdaptedEdgeRimData.circ ∧
       VerticalLayer sphereW sphereJointAdaptedEdgeRimData.edges sphereJointAdaptedEdgeRimData.circ ∧
-      ProtectionLayer sphereW (BoundaryTori.empty sphereW) sphereJointAdaptedEdgeRimData.edges
+      ProtectionLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereJointAdaptedEdgeRimData.edges
         sphereJointAdaptedEdgeRimData.circ sphereSeamLayer sphereJointAdaptedEdgeRimData.rims :=
   ⟨sphereCoverLayer, sphereVerticalLayer, sphereProtectionLayer⟩
 

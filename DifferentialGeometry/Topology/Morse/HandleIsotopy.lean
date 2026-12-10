@@ -62,9 +62,9 @@ private theorem exists_ambient_collar
     · intro x hx
       change x ∈ ι.target ∩ ι.symm ⁻¹' Φ.target at hx
       exact hx.2
-namespace DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+namespace DifferentialGeometry.Topology.Morse
 
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open DifferentialGeometry.Topology.Handle
 
 noncomputable section
@@ -74,7 +74,7 @@ attribute [local instance] cellBoundaryChartedSpace cellBoundaryIsManifold close
 theorem exists_isotopy_cocoreAttachingEmbedding
     {n k : ℕ} (hk : k ≤ n) [NeZero k] [NeZero (n - k)]
     {O : TopologicalSpace.Opens (MorseModel n)} (f : MorseModel n → ℝ) (c ε r : ℝ)
-    (data : MorseChart n k hk c 𝓘(ℝ, MorseModel n) (fun x : O => f x))
+    (data : Attachment.ManifoldHandle.MorseChart n k hk c 𝓘(ℝ, MorseModel n) (fun x : O => f x))
     (hε : 0 < ε) (hr : r ≠ 0)
     (hR : Real.sqrt (2 * ε + 2 * r ^ 2) < data.R)
     (hR' : Real.sqrt (2 * ε + 2 * r ^ 2) < data.smoothRadius) :
@@ -87,11 +87,11 @@ theorem exists_isotopy_cocoreAttachingEmbedding
       ∃ K : Set (MorseModel n), IsCompact K ∧ K ⊆ O ∧
         (∀ t, Set.EqOn (H t) id Kᶜ ∧ Set.EqOn (H t).symm id Kᶜ) ∧
         ∀ (q : AttachingRegion k (n - k)) (t : ℝ), t ∈ Set.Ioo (-δ) δ →
-          H t ((cocoreAttachingEmbedding hk c ε r data hε hR.le q).val : MorseModel n) =
+          H t ((Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hR.le q).val : MorseModel n) =
             (data.χ (recombine hk
               (Real.sqrt (2 * ε + r ^ 2 * ‖q.2.val‖ ^ 2 - 2 * t) • q.1.val)
               (r • q.2.val)) : MorseModel n) ∧
-          f (H t ((cocoreAttachingEmbedding hk c ε r data hε hR.le q).val : MorseModel n)) =
+          f (H t ((Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hR.le q).val : MorseModel n)) =
             c - ε + t := by
   obtain ⟨δ, hδ, hδε, Φ, hΦ, hi, hformula, _, hheight, hsource, hzero, _, _⟩ :=
     exists_isSmoothEmbedding_cocore_collar hk c ε r data hr hε hR hR'
@@ -114,7 +114,7 @@ theorem exists_isotopy_cocoreAttachingEmbedding
   have htδ : t ∈ Set.Ioo (-δ) δ :=
     ⟨lt_trans (neg_lt_neg (half_lt_self hδ)) ht.1, lt_trans ht.2 (half_lt_self hδ)⟩
   have hstart : Ψ ((q.1, q.2.val), 0) =
-      ((cocoreAttachingEmbedding hk c ε r data hε hR.le q).val : MorseModel n) := by
+      ((Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hR.le q).val : MorseModel n) := by
     rw [hval, hzero]
   rw [hstart, hval] at heq
   refine ⟨?_, ?_⟩
@@ -124,4 +124,4 @@ theorem exists_isotopy_cocoreAttachingEmbedding
 
 end
 
-end DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+end DifferentialGeometry.Topology.Morse

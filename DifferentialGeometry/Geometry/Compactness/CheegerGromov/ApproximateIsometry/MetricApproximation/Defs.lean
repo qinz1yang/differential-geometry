@@ -13,10 +13,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
 
-open Bundle
+
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -37,7 +37,7 @@ variable [T2Space N] [IsManifold I ∞ N] [SigmaCompactSpace N]
 structure SmoothPullbackMetricTensor
     (Phi : M -> N) (h : SmoothRiemannianMetric I N) where
   tensor :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2
   tensor_apply :
     forall x : M, forall v : Fin 2 -> TangentSpace I x,
@@ -57,11 +57,11 @@ structure MapMetricApproximation
   pullbackTensor : SmoothPullbackMetricTensor (I := I) Phi h
   c0_small :
     forall x : M, x ∈ K ->
-      metricTensorErrorNorm (I := I) pullbackTensor.tensor g x <= eps
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) pullbackTensor.tensor g x <= eps
   cov_deriv_small :
     forall a : Nat, 1 <= a -> a <= p ->
       forall x : M, x ∈ K ->
-        tensor02CovDerivNormWith (I := I) a pullbackTensor.tensor g g x <= eps
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a pullbackTensor.tensor g g x <= eps
 
 structure DiffeomorphMetricApproximation
     (K : Set M) (L : Set N) (eps : Real) (p : Nat)
@@ -80,7 +80,7 @@ structure MapMetricApproximationOn
   eps_lt_one : eps < 1
   smoothOn : ContMDiffOn I I (∞ : WithTop ℕ∞) Phi K
   pullback :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2
   pullback_apply :
     forall x : M, x ∈ K -> forall v : Fin 2 -> TangentSpace I x,
@@ -90,11 +90,11 @@ structure MapMetricApproximationOn
           (mfderiv I I Phi x (v 1))
   c0_small :
     forall x : M, x ∈ K ->
-      metricTensorErrorNorm (I := I) pullback g x <= eps
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) pullback g x <= eps
   cov_deriv_small :
     forall a : Nat, 1 <= a -> a <= p ->
       forall x : M, x ∈ K ->
-        tensor02CovDerivNormWith (I := I) a pullback g g x <= eps
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a pullback g g x <= eps
 
 structure PartialDiffeomorphMetricApproximation
     (K : Set M) (eps : Real) (p : Nat)
@@ -114,7 +114,7 @@ structure MapMetricApproximationBoundsOn
   cov_nonneg : 0 <= cov
   smoothOn : ContMDiffOn I I (∞ : WithTop ℕ∞) Phi K
   pullback :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2
   pullback_apply :
     forall x : M, x ∈ K -> forall v : Fin 2 -> TangentSpace I x,
@@ -124,11 +124,11 @@ structure MapMetricApproximationBoundsOn
           (mfderiv I I Phi x (v 1))
   c0_small :
     forall x : M, x ∈ K ->
-      metricTensorErrorNorm (I := I) pullback g x <= c0
+      DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) pullback g x <= c0
   cov_small :
     forall a : Nat, 1 <= a -> a <= p ->
       forall x : M, x ∈ K ->
-        tensor02CovDerivNormWith (I := I) a pullback g g x <= cov
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a pullback g g x <= cov
 
 def MapMetricApproximationBoundsOn.toMetricApproximation
     {K : Set M} {c0 cov eps : Real} {p : Nat} {Phi : M -> N}
@@ -219,5 +219,5 @@ end MapLevel
 
 end FixedDomain
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation

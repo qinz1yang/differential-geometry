@@ -13,23 +13,22 @@ open scoped Manifold ContDiff ENNReal BigOperators NNReal Topology
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 theorem exists_lp_h2_composition_bound_of_bounded_range
     {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (ι → ℝ) → ℝ) (hF : ContDiff ℝ (⊤ : ℕ∞) F) (R : ℝ) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (μ : Measure Ω) [IsFiniteMeasure μ] {p : ℝ≥0∞}
-      {u : Ω → PiLp 2 (fun _ : ι => TensorHs g 0 0 2)},
-      MemLp u p μ → ∀ (a : Ω → TensorHs g 0 0 1), AEStronglyMeasurable a μ →
+      {u : Ω → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2)},
+      MemLp u p μ → ∀ (a : Ω → Tensor.SobolevScale.TensorHs g 0 0 1), AEStronglyMeasurable a μ →
       (∀ᵐ t ∂μ, ‖P (u t)‖ ≤ R) →
       (∀ᵐ t ∂μ, ∀ x, scalarH1ToContinuous g (a t) x =
         F (scalarH1PiToContinuous g (P (u t)) x)) →
-      ∃ v : Lp (TensorHs g 0 0 2) p μ,
+      ∃ v : Lp (Tensor.SobolevScale.TensorHs g 0 0 2) p μ,
         (fun t => J (v t)) =ᵐ[μ] a ∧ ∀ᵐ t ∂μ, ‖v t‖ ≤ C * (1 + ‖u t‖) := by
   intro J P
   let A := scalarH1PiToContinuous (ι := ι) g
@@ -65,17 +64,17 @@ theorem exists_timeL2_h2_composition_bound_of_bounded_range
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (ι → ℝ) → ℝ) (hF : ContDiff ℝ (⊤ : ℕ∞) F) (R : ℝ) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ)
-      (u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 2)) T)
-      (a : ℝ → TensorHs g 0 0 1),
+      (u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2)) T)
+      (a : ℝ → Tensor.SobolevScale.TensorHs g 0 0 1),
       AEStronglyMeasurable a (timeMeasure T) →
       (∀ᵐ t ∂timeMeasure T, ‖P (u t)‖ ≤ R) →
       (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (a t) x =
         F (scalarH1PiToContinuous g (P (u t)) x)) →
-      ∃ v : timeL2 (TensorHs g 0 0 2) T,
+      ∃ v : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T,
         (fun t => J (v t)) =ᵐ[timeMeasure T] a ∧
         ‖v‖ ≤ C * (Real.sqrt T + ‖u‖) := by
   intro J P

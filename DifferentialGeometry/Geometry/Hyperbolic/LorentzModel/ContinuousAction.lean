@@ -13,16 +13,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Def
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.ContinuousAction
 
 open DifferentialGeometry.Hyperbolic
 open DifferentialGeometry.Hyperbolic.HUpper
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.StabilizerCompact
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 open Matrix
 open scoped Topology
 
@@ -135,7 +132,7 @@ theorem continuous_actH :
         dist_triangle _ _ _
     _ = dist p.2 x₀ + dist (actH p.1 x₀) (actH A₀ x₀) := by
         rw [show dist (actH p.1 p.2) (actH p.1 x₀) = dist (p.1 • p.2) (p.1 • x₀) from rfl]
-        rw [HyperbolicAction.dist_smul]
+        rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.dist_smul]
     _ < ε / 2 + ε / 2 := add_lt_add hp2 hp1
     _ = ε := by ring
 

@@ -58,34 +58,34 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.not_isEmpty_stage_of_ne_last (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.not_isEmpty_stage_of_ne_last (H : EventData.ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) (hj : j ≠ Fin.last H.eventCount) :
     ¬ IsEmpty (H.stage j).Carrier := by
   intro h
-  exact hj (letI := h; ObservedHistory.empty_stage_is_last H j)
+  exact hj (letI := h; EventData.ObservedHistory.empty_stage_is_last H j)
 
-theorem ObservedHistory.nonempty_stage_of_ne_last (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.nonempty_stage_of_ne_last (H : EventData.ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) (hj : j ≠ Fin.last H.eventCount) :
     Nonempty (H.stage j).Carrier :=
-  not_isEmpty_iff.mp (ObservedHistory.not_isEmpty_stage_of_ne_last H j hj)
+  not_isEmpty_iff.mp (EventData.ObservedHistory.not_isEmpty_stage_of_ne_last H j hj)
 
-theorem MetricCutCapEvent.nonempty_discarded_of_isEmpty_output
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.nonempty_discarded_of_isEmpty_output
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
     (hQ : IsEmpty Q.Carrier) : Nonempty E.discarded.Carrier :=
   E.transition.nonempty_output_piece.resolve_left fun h => hQ.false h.some
 
 theorem RetainedCoreEvent.nonempty_discarded_of_isEmpty_output
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s)
     (hQ : IsEmpty Q.Carrier) : Nonempty E.discarded.Carrier :=
   E.transition.nonempty_output_piece.resolve_left fun h => hQ.false h.some
 
-theorem ObservedHistory.exists_extinctionEvent_of_isExtinctAtHorizon (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_extinctionEvent_of_isExtinctAtHorizon (H : EventData.ObservedHistory.{u})
     [Nonempty (H.stage 0).Carrier] (hempty : H.IsExtinctAtHorizon) :
     ∃ i : Fin H.eventCount, i.succ = Fin.last H.eventCount ∧
       Nonempty (H.stage i.castSucc).Carrier ∧ IsEmpty (H.stage i.succ).Carrier ∧
       Nonempty (H.event i).discarded.Carrier := by
   have hlast : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := hempty
-  have hn : 0 < H.eventCount := @Topology.ObservedHistory.eventCount_pos_of_empty H _ hlast
+  have hn : 0 < H.eventCount := @EventData.ObservedHistory.eventCount_pos_of_empty H _ hlast
   let i : Fin H.eventCount := ⟨H.eventCount - 1, by omega⟩
   have hsucc : i.succ = Fin.last H.eventCount := by
     apply Fin.ext
@@ -98,7 +98,7 @@ theorem ObservedHistory.exists_extinctionEvent_of_isExtinctAtHorizon (H : Observ
 
 namespace RetainedCoreEvent
 
-def extinctionHistory {P Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
+def extinctionHistory {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
     (E : RetainedCoreEvent P Q 0 s) : RetainedCoreHistory.{u} where
   horizon := s
   horizon_nonneg := hs.le
@@ -123,7 +123,7 @@ def extinctionHistory {P Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
   finalSlab := fun h => absurd h (lt_irrefl s)
   horizon_slab_initial_metric := fun h => absurd h (lt_irrefl s)
 
-theorem extinctionHistory_stage_last {P Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
+theorem extinctionHistory_stage_last {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
     (E : RetainedCoreEvent P Q 0 s) :
     (extinctionHistory hs E).stage (Fin.last (extinctionHistory hs E).eventCount) = Q := rfl
 
@@ -145,27 +145,27 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (a : ℝ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (a : ℝ) :
     ∃ s : ℝ, a < s ∧ ∃ G : P.IncomingSlab a s,
       Nonempty G.TerminalLimitMetric ∧ G.flow.metric a = g := by
   obtain ⟨b, hab, S, hS⟩ := exists_closedSlab_of_metric P g a
   exact ⟨b, hab, S.restrictIncoming le_rfl S.lt le_rfl,
-    ⟨OrientedThreeStage.ClosedSlab.endpointTerminalLimitMetric P S⟩, hS⟩
+    ⟨DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.endpointTerminalLimitMetric P S⟩, hS⟩
 
-theorem OrientedThreeStage.exists_retainedCoreEvent_of_isEmpty_output_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
-    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2) (Sphere 2) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_retainedCoreEvent_of_isEmpty_output_of_attaching_eq_refl
+    {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
+    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ∞)
+    (hout : (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X)
       |>.outwardNormalFirstIsStandardSphereOrientation)
     (g : P.Metric) :
     ∃ (s : ℝ) (_ : 0 < s) (E : RetainedCoreEvent P Q 0 s),
       E.incoming.flow.metric 0 = g ∧ E.transition.boundaryFrameReversing ∧
         E.toMetricCutCapEvent.hasCutCapCompletion := by
   obtain ⟨s, hs, G, hL, hmet⟩ :=
-    OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g 0
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g 0
   let E : RetainedCoreEvent P Q 0 s :=
-    RetainedCoreEvent.ofEmptyOutput X G hL.some (OrientedThreeStage.metricOfIsEmpty Q)
+    RetainedCoreEvent.ofEmptyOutput X G hL.some (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricOfIsEmpty Q)
   exact ⟨s, hs, E, hmet, X.boundaryFrameReversing_of_attaching_eq_refl h hout,
     E.toMetricCutCapEvent_hasCutCapCompletion_of_attaching_eq_refl h hout⟩
 
@@ -197,7 +197,7 @@ theorem hasControlledExtinctionWithin_pos
   lt_of_not_ge fun hB => not_hasControlledExtinctionWithin_of_nonpos hB h
 
 theorem hasControlledExtinctionWithin_of_retainedCoreHistory_time
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (H : RetainedCoreHistory.{u})
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (H : RetainedCoreHistory.{u})
     [Nonempty P.Carrier]
     (A : InitialIdentification P g H.toHistory)
     (hbfr : ∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing)
@@ -213,29 +213,29 @@ theorem hasControlledExtinctionWithin_of_retainedCoreHistory_time
 
 namespace RetainedCoreEvent
 
-theorem extinctionHistory_time_last {P Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
+theorem extinctionHistory_time_last {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
     (E : RetainedCoreEvent P Q 0 s) :
     (extinctionHistory hs E).time (Fin.last (extinctionHistory hs E).eventCount) = s := rfl
 
-private def extinctionHistory_initial {P Q : OrientedThreeStage.{u}} {g : P.Metric}
+private def extinctionHistory_initial {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {s : ℝ} (hs : 0 < s) (E : RetainedCoreEvent P Q 0 s)
     (hm : E.incoming.flow.metric 0 = g) :
     InitialIdentification P g (extinctionHistory hs E).toHistory := by
-  refine ⟨Diffeomorph.refl ThreeModel P.Carrier ∞,
+  refine ⟨Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier ∞,
     Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation, ?_⟩
   intro x v w
   change (E.incoming.flow.metric 0).inner x
-    (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x v)
-    (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x w) = g.inner x v w
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (id : P.Carrier → P.Carrier) x v)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (id : P.Carrier → P.Carrier) x w) = g.inner x v w
   rw [mfderiv_id, hm]
   rfl
 
 theorem hasControlledExtinctionWithin_of_extinctionEvent
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s) (hQ : IsEmpty Q.Carrier)
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s) (hQ : IsEmpty Q.Carrier)
     (E : RetainedCoreEvent
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) Q 0 s)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) Q 0 s)
     (hm : E.incoming.flow.metric 0 = g)
     (hbfr : E.transition.boundaryFrameReversing)
     (hctrl : E.toMetricCutCapEvent.poincareStandardDiscarded)
@@ -243,7 +243,7 @@ theorem hasControlledExtinctionWithin_of_extinctionEvent
     HasControlledExtinctionWithin M.toClosedOrientedManifold g B := by
   refine hasControlledExtinctionWithin_mono (B := s) (B' := B) hB ?_
   refine @hasControlledExtinctionWithin_of_retainedCoreHistory_time
-    (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g
+    (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g
     (extinctionHistory hs E) M.connected.toNonempty (extinctionHistory_initial hs E hm)
     (fun i => ?_) (fun i => ?_) ?_
   · fin_cases i
@@ -255,10 +255,10 @@ theorem hasControlledExtinctionWithin_of_extinctionEvent
 
 end RetainedCoreEvent
 
-theorem OrientedThreeStage.ClosedSlab.not_singularEndpoint {P : OrientedThreeStage.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.not_singularEndpoint {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {u v : ℝ} (G : P.ClosedSlab u v) :
     ¬ (G.restrictIncoming le_rfl G.lt le_rfl).SingularEndpoint :=
-  fun h => OrientedThreeStage.IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint _
+  fun h => DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint _
     h (G.terminalRegularRegion_eq_univ P)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -280,9 +280,9 @@ universe u
 
 open DifferentialGeometry.Topology
 
-def boundaryFrameReversingData (P : OrientedThreeStage.{u})
+def boundaryFrameReversingData (P : ThreeManifold.EventData.OrientedThreeStage.{u})
     (T : SphericalTubeSystem P.toClosedOrientedManifold)
-    (attaching : T.Boundary → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2) : Prop :=
+    (attaching : T.Boundary → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : Prop :=
   ∀ (b : T.Boundary) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (v w : TangentSpace (𝓡 2) z),
     let f : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 →
@@ -305,24 +305,24 @@ def boundaryFrameReversingData (P : OrientedThreeStage.{u})
 
 namespace OrientedThreeStage
 
-variable {P : OrientedThreeStage.{u}}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}}
 
 namespace IncomingSlab
 
 variable {a s : ℝ} (G : P.IncomingSlab a s)
 
-def HasTerminalCurvatureBound : Prop :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.HasTerminalCurvatureBound : Prop :=
   ∃ a' ∈ Ico a s, ∃ K : ℝ, 0 ≤ K ∧
     ∀ x : P.Carrier, ∀ t ∈ Ico a' s, G.riemannNorm t x ≤ K
 
-theorem terminalRegularRegion_eq_univ_of_hasTerminalCurvatureBound
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.terminalRegularRegion_eq_univ_of_hasTerminalCurvatureBound
     (h : G.HasTerminalCurvatureBound) : G.terminalRegularRegion = univ := by
   obtain ⟨a', ha', K, hK, hb⟩ := h
   apply eq_univ_of_forall
   intro x
   exact ⟨univ, isOpen_univ, mem_univ x, a', ha', K, hK, fun y _ t ht => hb y t ht⟩
 
-theorem hasTerminalCurvatureBound_of_terminalRegularRegion_eq_univ
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.hasTerminalCurvatureBound_of_terminalRegularRegion_eq_univ
     (h : G.terminalRegularRegion = univ) : G.HasTerminalCurvatureBound := by
   have hloc : ∀ x : P.Carrier, ∃ U ∈ 𝓝 x, ∃ d ∈ Ico a s, ∃ K : ℝ,
       ∀ t ∈ Ioo d s, ∀ y ∈ U, G.riemannNorm t y ≤ K := by
@@ -342,24 +342,24 @@ theorem hasTerminalCurvatureBound_of_terminalRegularRegion_eq_univ
   intro y t ht
   exact (hK t ⟨hde.trans_le ht.1, ht.2⟩ y).trans (le_max_left _ _)
 
-theorem terminalRegularRegion_eq_univ_iff_hasTerminalCurvatureBound :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.terminalRegularRegion_eq_univ_iff_hasTerminalCurvatureBound :
     G.terminalRegularRegion = univ ↔ G.HasTerminalCurvatureBound :=
   ⟨G.hasTerminalCurvatureBound_of_terminalRegularRegion_eq_univ,
     G.terminalRegularRegion_eq_univ_of_hasTerminalCurvatureBound⟩
 
-theorem not_hasTerminalCurvatureBound_of_singularEndpoint (h : G.SingularEndpoint) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.not_hasTerminalCurvatureBound_of_singularEndpoint (h : G.SingularEndpoint) :
     ¬ G.HasTerminalCurvatureBound := by
   rintro ⟨a', ha', K, hK, hb⟩
   obtain ⟨t, ht, x, hx⟩ := h (K + 1) (by linarith) a' ha'
   exact absurd (hb x t ⟨ht.1.le, ht.2⟩) (not_le.mpr (by linarith))
 
-theorem hasTerminalCurvatureBound_of_forall_bound_Icc
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.hasTerminalCurvatureBound_of_forall_bound_Icc
     {a' : ℝ} (ha' : a' ∈ Ico a s) {K : ℝ} (hK : 0 ≤ K)
     (h : ∀ x : P.Carrier, ∀ t ∈ Icc a' s, G.riemannNorm t x ≤ K) :
     G.HasTerminalCurvatureBound :=
   ⟨a', ha', K, hK, fun x t ht => h x t ⟨ht.1, ht.2.le⟩⟩
 
-theorem le_riemannNorm_at_right_of_hasTerminalCurvatureBound
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.le_riemannNorm_at_right_of_hasTerminalCurvatureBound
     (h : G.HasTerminalCurvatureBound) {x : P.Carrier}
     (hcont : Tendsto (fun t : ℝ => G.riemannNorm t x) (𝓝[<] s) (𝓝 (G.riemannNorm s x))) :
     ∃ K : ℝ, 0 ≤ K ∧ G.riemannNorm s x ≤ K := by
@@ -368,14 +368,14 @@ theorem le_riemannNorm_at_right_of_hasTerminalCurvatureBound
     filter_upwards [Ioo_mem_nhdsLT ha'.2] with t ht
     exact hb x t ⟨ht.1.le, ht.2⟩)⟩
 
-theorem subset_terminalRegularRegion_of_forall_bound_Icc
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.subset_terminalRegularRegion_of_forall_bound_Icc
     {U : Set P.Carrier} (hU : IsOpen U) {a' : ℝ} (ha' : a' ∈ Ico a s) {K : ℝ} (hK : 0 ≤ K)
     (h : ∀ y ∈ U, ∀ t ∈ Icc a' s, G.riemannNorm t y ≤ K) :
     U ⊆ G.terminalRegularRegion := by
   intro y hy
   exact ⟨U, hU, hy, a', ha', K, hK, fun z hz t ht => h z hz t ⟨ht.1, ht.2.le⟩⟩
 
-theorem mapsTo_terminalRegularRegion_of_hasTerminalCurvatureBound
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.mapsTo_terminalRegularRegion_of_hasTerminalCurvatureBound
     (h : G.HasTerminalCurvatureBound) {A : Type*} (f : A → P.Carrier) (u : Set A) :
     MapsTo f u G.terminalRegularRegion := by
   rw [G.terminalRegularRegion_eq_univ_of_hasTerminalCurvatureBound h]
@@ -383,35 +383,35 @@ theorem mapsTo_terminalRegularRegion_of_hasTerminalCurvatureBound
 
 end IncomingSlab
 
-theorem ClosedSlab.hasTerminalCurvatureBound {u v : ℝ} (G : P.ClosedSlab u v) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.hasTerminalCurvatureBound {u v : ℝ} (G : P.ClosedSlab u v) :
     (G.restrictIncoming le_rfl G.lt le_rfl).HasTerminalCurvatureBound :=
-  (IncomingSlab.terminalRegularRegion_eq_univ_iff_hasTerminalCurvatureBound _).mp
+  (ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.terminalRegularRegion_eq_univ_iff_hasTerminalCurvatureBound _).mp
     (G.terminalRegularRegion_eq_univ P)
 
-theorem IncomingSlab.hasTerminalCurvatureBound_of_eq_closedSlabRestriction {u v : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.hasTerminalCurvatureBound_of_eq_closedSlabRestriction {u v : ℝ}
     (H : P.ClosedSlab u v) {G' : P.IncomingSlab u v}
     (h : H.restrictIncoming le_rfl H.lt le_rfl = G') : G'.HasTerminalCurvatureBound :=
   h ▸ H.hasTerminalCurvatureBound
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}}
+variable {P Q D N : ThreeManifold.EventData.OrientedThreeStage.{u}}
 
-theorem retained_terminal_of_hasTerminalCurvatureBound (X : SmoothCutCapTransition P Q D N)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.SmoothCutCapTransition.retained_terminal_of_hasTerminalCurvatureBound (X : ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
     {a s : ℝ} (G : P.IncomingSlab a s) (h : G.HasTerminalCurvatureBound) :
     ∀ x : X.trace.tubes.core, x ∈ X.trace.retainedCore → x.1 ∈ G.terminalRegularRegion :=
   fun x _ => by
     rw [G.terminalRegularRegion_eq_univ_of_hasTerminalCurvatureBound h]
     exact Set.mem_univ x.1
 
-theorem boundaryFrameReversing_of_isEmpty_index (X : SmoothCutCapTransition P Q D N)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.SmoothCutCapTransition.boundaryFrameReversing_of_isEmpty_index (X : ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
     [IsEmpty X.trace.tubes.Index] : X.boundaryFrameReversing :=
-  haveI : IsEmpty (SphericalTubeSystem.ofSmoothCutCapTransition X).Index := ‹_›
+  haveI : IsEmpty (ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).Index := ‹_›
   fun b _ _ _ => isEmptyElim b.1
 
-theorem boundaryFrameReversing_iff_data (X : SmoothCutCapTransition P Q D N) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.SmoothCutCapTransition.boundaryFrameReversing_iff_data (X : ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) :
     X.boundaryFrameReversing ↔
-      boundaryFrameReversingData P (SphericalTubeSystem.ofSmoothCutCapTransition X)
+      boundaryFrameReversingData P (ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X)
         X.attaching :=
   Iff.rfl
 
@@ -435,26 +435,26 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem nonempty_metricCutCapEvent_of_isEmpty_output
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
+    {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
     (g : P.Metric) (a : ℝ) :
-    ∃ b : ℝ, a < b ∧ Nonempty (MetricCutCapEvent P Q a b) := by
-  obtain ⟨b, hab, G, hL, -⟩ := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g a
+    ∃ b : ℝ, a < b ∧ Nonempty (EventData.MetricCutCapEvent P Q a b) := by
+  obtain ⟨b, hab, G, hL, -⟩ := _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g a
   exact ⟨b, hab,
-    (MetricCutCapEvent.nonempty_iff_of_isEmpty_output (P := P) (Q := Q) (a := a) (s := b)).mpr
-      ⟨D, N, X, G, hL, SmoothCutCapTransition.retainedCore_eq_empty_of_isEmpty X⟩⟩
+    (EventData.MetricCutCapEvent.nonempty_iff_of_isEmpty_output (P := P) (Q := Q) (a := a) (s := b)).mpr
+      ⟨D, N, X, G, hL, DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.retainedCore_eq_empty_of_isEmpty X⟩⟩
 
 theorem nonempty_retainedCoreEvent_of_isEmpty_output
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
+    {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
     (g : P.Metric) (a : ℝ) :
     ∃ b : ℝ, a < b ∧ Nonempty (RetainedCoreEvent P Q a b) := by
-  obtain ⟨b, hab, G, hL, -⟩ := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g a
+  obtain ⟨b, hab, G, hL, -⟩ := _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g a
   exact ⟨b, hab,
     (RetainedCoreEvent.nonempty_iff_of_isEmpty_output (P := P) (Q := Q) (a := a) (s := b)).mpr
-      ⟨D, N, X, G, hL, SmoothCutCapTransition.retainedCore_eq_empty_of_isEmpty X⟩⟩
+      ⟨D, N, X, G, hL, DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.retainedCore_eq_empty_of_isEmpty X⟩⟩
 
 namespace RetainedCoreEvent
 
-theorem exists_extinctHistory {P Q : OrientedThreeStage.{u}} {g : P.Metric} {s : ℝ} (hs : 0 < s)
+theorem exists_extinctHistory {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {s : ℝ} (hs : 0 < s)
     (hQ : IsEmpty Q.Carrier) (E : RetainedCoreEvent P Q 0 s)
     (hm : E.incoming.flow.metric 0 = g)
     (hbfr : E.transition.boundaryFrameReversing)
@@ -466,12 +466,12 @@ theorem exists_extinctHistory {P Q : OrientedThreeStage.{u}} {g : P.Metric} {s :
         (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
   refine ⟨extinctionHistory hs E, ?_, rfl, ?_, ?_, ?_⟩
-  · refine ⟨Diffeomorph.refl ThreeModel P.Carrier ∞,
+  · refine ⟨Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier ∞,
       Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation, ?_⟩
     intro x v w
     change (E.incoming.flow.metric 0).inner x
-      (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x v)
-      (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x w) = g.inner x v w
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (id : P.Carrier → P.Carrier) x v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (id : P.Carrier → P.Carrier) x w) = g.inner x v w
     rw [mfderiv_id, hm]
     rfl
   · intro i
@@ -488,7 +488,7 @@ end RetainedCoreEvent
 namespace RetainedCoreHistory
 
 theorem appendEventCompatible_of_finalSlab_eq_closedPrefix (H : RetainedCoreHistory.{u})
-    {Q : OrientedThreeStage.{u}} {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hhor : H.horizon < s)
@@ -500,7 +500,7 @@ theorem appendEventCompatible_of_finalSlab_eq_closedPrefix (H : RetainedCoreHist
   rfl
 
 theorem nonempty_eventMasterFlow_of_finalSlab_eq_closedPrefix (H : RetainedCoreHistory.{u})
-    {Q : OrientedThreeStage.{u}} {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hne : H.time (Fin.last H.eventCount) < H.horizon) (hhor : H.horizon < s)
@@ -511,7 +511,7 @@ theorem nonempty_eventMasterFlow_of_finalSlab_eq_closedPrefix (H : RetainedCoreH
     (H.appendEventCompatible_of_finalSlab_eq_closedPrefix E hhor hcap)
 
 theorem appendEvent_isPrefixOf_of_finalSlab_eq_closedPrefix (H : RetainedCoreHistory.{u})
-    {Q : OrientedThreeStage.{u}} {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)

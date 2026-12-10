@@ -80,7 +80,7 @@ private theorem exists_nonnegative_canonical_slab
     (hsol : gradientRicciSoliton (I := I) g f σ)
     (hcone : ∀ y : M, metricAlgebraicCurvatureTensorAt g y ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    ∃ (D : RealTimeInterval) (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)),
+    ∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
       IsSolutionOn S D ∧ ∃ s : ℝ, s < 0 ∧ Icc s 0 ⊆ D.regular ∧
       (∀ r ∈ Icc s 0, ∀ x : M,
         (⟨metricRm04At (S.metric r) x,
@@ -92,7 +92,7 @@ private theorem exists_nonnegative_canonical_slab
     isOpen_lt continuous_const (continuous_const.sub (continuous_const.mul continuous_id))
   obtain ⟨a, b, hzero, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp
     (hopen.mem_nhds (show 0 ∈ canonicalTimeDomain σ from by simp [canonicalTimeDomain]))
-  let D := RealTimeInterval.openInterval a b 0 hzero
+  let D := Analysis.TimeInterval.RealTimeInterval.openInterval a b 0 hzero
   have hD : D.carrier ⊆ canonicalTimeDomain σ := hsub
   let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
   have hS : IsSolutionOn S D := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD

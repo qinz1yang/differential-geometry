@@ -12,7 +12,7 @@ noncomputable section
 open Filter Function MeasureTheory Set
 open scoped Manifold ContDiff Interval Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -20,9 +20,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-theorem MetricConnectionFamilyOn.exists_timeH1_extChartAt
+theorem exists_timeH1_extChartAt
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (p : M) {L : ℝ} (gamma : ℝ → M) (tau : ℝ → ℝ)
@@ -42,23 +42,23 @@ theorem MetricConnectionFamilyOn.exists_timeH1_extChartAt
   have hmdiff : ∀ᵐ r ∂timeMeasure L, MDifferentiableAt 𝓘(ℝ, ℝ) I gamma r :=
     ae_mono (Measure.restrict_mono Icc_subset_uIcc le_rfl)
       (hAC.ae_mdifferentiableAt_of_extChartAt p hsrc)
-  obtain ⟨c, hc, hcLower⟩ := chartGramOp_lower hG (mapsTo_iff_image_subset.mp hreg)
+  obtain ⟨c, hc, hcLower⟩ := Operator.Family.Gram.chartGramOp_lower hG (mapsTo_iff_image_subset.mp hreg)
     (isCompact_Icc.image_of_continuousOn htau) p (mapsTo_iff_image_subset.mp hchart)
     (isCompact_Icc.image_of_continuousOn (hAC.continuousOn.mono Icc_subset_uIcc))
   have hcoer : ∀ᵐ r ∂timeMeasure L, ∀ v : E,
-      c * ‖v‖ ^ 2 ≤ inner ℝ (chartGramOp G p (tau r, f r) v) v := by
+      c * ‖v‖ ^ 2 ≤ inner ℝ (Operator.Family.Gram.chartGramOp G p (tau r, f r) v) v := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
     exact hcLower (tau r, f r) ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩
   have hIntChart : Integrable (fun r ↦ inner ℝ
-      (chartGramOp G p (tau r, f r) (deriv f r)) (deriv f r))
+      (Operator.Family.Gram.chartGramOp G p (tau r, f r) (deriv f r)) (deriv f r))
       (timeMeasure L) := by
     refine hInt.congr ?_
     filter_upwards [hmdiff, ae_restrict_mem measurableSet_Icc] with r hmd hr
-    exact (chartGramOp_inner_deriv G p (tau r) hmd (hsrc (Icc_subset_uIcc hr))).symm
+    exact (Operator.Family.Gram.chartGramOp_inner_deriv G p (tau r) hmd (hsrc (Icc_subset_uIcc hr))).symm
   exact timeH1.exists_of_absolutelyContinuousOnInterval_of_integrable_coercive_energy
-    (f := f) (A := fun r ↦ chartGramOp G p (tau r, f r)) hc hAC hcoer hIntChart
+    (f := f) (A := fun r ↦ Operator.Family.Gram.chartGramOp G p (tau r, f r)) hc hAC hcoer hIntChart
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
 
 end
 
@@ -67,7 +67,7 @@ noncomputable section
 open Filter Function MeasureTheory Set
 open scoped Manifold ContDiff Interval Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -75,9 +75,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-theorem MetricConnectionFamilyOn.exists_timeH1_extChartAt_of_carrier
+theorem exists_timeH1_extChartAt_of_carrier
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (p : M) {L : ℝ} (gamma : ℝ → M) (tau : ℝ → ℝ)
@@ -99,20 +99,20 @@ theorem MetricConnectionFamilyOn.exists_timeH1_extChartAt_of_carrier
     intro r hr
     exact (extChartAt I p).map_source (by
       simpa only [extChartAt_source] using hsrc (Icc_subset_uIcc hr))
-  obtain ⟨c, hc, hcLower⟩ := chartGramOp_lower_of_carrier hG (mapsTo_iff_image_subset.mp hreg)
+  obtain ⟨c, hc, hcLower⟩ := Operator.Family.Gram.chartGramOp_lower_of_carrier hG (mapsTo_iff_image_subset.mp hreg)
     (isCompact_Icc.image_of_continuousOn htau) p (mapsTo_iff_image_subset.mp hchart)
     (isCompact_Icc.image_of_continuousOn (hAC.continuousOn.mono Icc_subset_uIcc))
   have hcoer : ∀ᵐ r ∂timeMeasure L, ∀ v : E,
-      c * ‖v‖ ^ 2 ≤ inner ℝ (chartGramOp G p (tau r, f r) v) v := by
+      c * ‖v‖ ^ 2 ≤ inner ℝ (Operator.Family.Gram.chartGramOp G p (tau r, f r) v) v := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
     exact hcLower (tau r, f r) ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩
   have hIntChart : Integrable (fun r ↦ inner ℝ
-      (chartGramOp G p (tau r, f r) (deriv f r)) (deriv f r))
+      (Operator.Family.Gram.chartGramOp G p (tau r, f r) (deriv f r)) (deriv f r))
       (timeMeasure L) := by
     refine hInt.congr ?_
     filter_upwards [hmdiff, ae_restrict_mem measurableSet_Icc] with r hmd hr
-    exact (chartGramOp_inner_deriv G p (tau r) hmd (hsrc (Icc_subset_uIcc hr))).symm
+    exact (Operator.Family.Gram.chartGramOp_inner_deriv G p (tau r) hmd (hsrc (Icc_subset_uIcc hr))).symm
   exact timeH1.exists_of_absolutelyContinuousOnInterval_of_integrable_coercive_energy
-    (f := f) (A := fun r ↦ chartGramOp G p (tau r, f r)) hc hAC hcoer hIntChart
+    (f := f) (A := fun r ↦ Operator.Family.Gram.chartGramOp G p (tau r, f r)) hc hAC hcoer hIntChart
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn

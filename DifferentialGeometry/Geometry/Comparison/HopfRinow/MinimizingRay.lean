@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.EMetricSpace.Geodesic
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,13 +15,11 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,15 +29,15 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 private theorem radial_eq_of_end
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (hu : g.inner p u u = 1)
     {r L : ℝ} (hr : 0 ≤ r) (hrL : r ≤ L)
     (hL : riemannianEDist I p
@@ -51,11 +48,11 @@ private theorem radial_eq_of_end
   have h0 : γ 0 = p := by
     change expMapIntrinsic (I := I) g hEnorm p ((0 : ℝ) • u) = p
     rw [zero_smul]
-    exact expMapIntrinsic_zero (I := I) g hEnorm p
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm p
   have hγ : ∀ s t, 0 ≤ s → s ≤ t → t ≤ L →
       edist (γ s) (γ t) ≤ ENNReal.ofReal (t - s) := by
     intro s t hs hst htL
-    have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p u (s := s) (t := t) hst
+    have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p u (s := s) (t := t) hst
     rw [hu, Real.sqrt_one, one_mul] at h
     rw [IsRiemannianManifold.out (I := I) (γ s) (γ t)]
     simpa only [γ, expMapIntrinsic_def,
@@ -70,15 +67,15 @@ private theorem radial_eq_of_end
   rw [IsRiemannianManifold.out (I := I) (γ 0) (γ r)] at h
   rw [h0] at h
   simpa only [γ, sub_zero] using h
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 private theorem pair_eq_of_radial
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (hu : g.inner p u u = 1)
     (hradial : ∀ ⦃t : ℝ⦄, 0 ≤ t →
       riemannianEDist I p
@@ -92,11 +89,11 @@ private theorem pair_eq_of_radial
   have h0 : γ 0 = p := by
     change expMapIntrinsic (I := I) g hEnorm p ((0 : ℝ) • u) = p
     rw [zero_smul]
-    exact expMapIntrinsic_zero (I := I) g hEnorm p
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm p
   have hγ : ∀ a b, 0 ≤ a → a ≤ b → b ≤ t →
       edist (γ a) (γ b) ≤ ENNReal.ofReal (b - a) := by
     intro a b ha hab hb
-    have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p u (s := a) (t := b) hab
+    have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p u (s := a) (t := b) hab
     rw [hu, Real.sqrt_one, one_mul] at h
     rw [IsRiemannianManifold.out (I := I) (γ a) (γ b)]
     simpa only [γ, expMapIntrinsic_def,
@@ -110,8 +107,8 @@ private theorem pair_eq_of_radial
     (γ := γ) (L := t) hγ hend s t hs hst le_rfl
   rw [IsRiemannianManifold.out (I := I) (γ s) (γ t)] at h
   simpa only [γ] using h
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem exists_minimizing_ray
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
@@ -119,8 +116,8 @@ theorem exists_minimizing_ray
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) :
-    ∃ gamma : ℝ → M, IsMinimizingRay (I := I) g p gamma := by
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g) (p : M) :
+    ∃ gamma : ℝ → M, Geodesic.Minimizing.IsMinimizingRay (I := I) g p gamma := by
   classical
   have hball_compact (R : ℝ) (hR : 0 ≤ R) :
       IsCompact {q : M | riemannianEDist I p q ≤ ENNReal.ofReal R} := by
@@ -128,20 +125,20 @@ theorem exists_minimizing_ray
         ((fun v : E ↦ expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from v)) ''
           {v : E | Real.sqrt (g.inner p v v) ≤ R}) :=
-      (gLenBall_isCompact (I := I) g p R).image
+      (Exponential.gLenBall_isCompact (I := I) g p R).image
         (expMapIntrinsic_continuous (I := I) g hEnorm p)
     have hdist : Continuous (fun q : M ↦ riemannianEDist I p q) := by
       simpa only [riemannianEDist_comm] using
-        (continuous_riemannianEDist_to (I := I) p)
+        (Exponential.continuous_riemannianEDist_to (I := I) p)
     have hclosed :
         IsClosed {q : M | riemannianEDist I p q ≤ ENNReal.ofReal R} :=
       isClosed_le hdist continuous_const
     refine himg.of_isClosed_subset hclosed ?_
     intro q hq
     have hfin : riemannianEDist I p q ≠ ⊤ :=
-      riemannianEDist_ne_top (I := I) p q
+      Exponential.riemannianEDist_ne_top (I := I) p q
     obtain ⟨v, hv_exp, hv_len⟩ :=
-      minExp_of_ne_top (I := I) g hEnorm p q hfin
+      Exponential.minExp_of_ne_top (I := I) g hEnorm p q hfin
     refine ⟨v, ?_, hv_exp⟩
     change Real.sqrt (g.inner p v v) ≤ R
     rw [hv_len]
@@ -169,13 +166,13 @@ theorem exists_minimizing_ray
         (continuous_const_smul (radius n))
     have hdist : Continuous (fun q : M ↦ riemannianEDist I p q) := by
       simpa only [riemannianEDist_comm] using
-        (continuous_riemannianEDist_to (I := I) p)
+        (Exponential.continuous_riemannianEDist_to (I := I) p)
     have heq : IsClosed {u : TangentSpace I p |
         riemannianEDist I p
           (expMapIntrinsic (I := I) g hEnorm p (radius n • u)) =
             ENNReal.ofReal (radius n)} :=
       isClosed_eq (hdist.comp hexp) continuous_const
-    have hunit := gUnitSphere_isClosed (I := I) g p
+    have hunit := Exponential.gUnitSphere_isClosed (I := I) g p
     rw [show K n =
         {u : TangentSpace I p | g.inner p u u = 1} ∩
           {u : TangentSpace I p |
@@ -187,8 +184,8 @@ theorem exists_minimizing_ray
     exact hunit.inter heq
   have hK_nonempty (n : ℕ) : (K n).Nonempty := by
     obtain ⟨q, hqfar⟩ := hfar (radius n) (radius_pos n).le
-    have hfin : riemannianEDist I p q ≠ ⊤ := riemannianEDist_ne_top (I := I) p q
-    obtain ⟨v, hv_exp, hv_len⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
+    have hfin : riemannianEDist I p q ≠ ⊤ := Exponential.riemannianEDist_ne_top (I := I) p q
+    obtain ⟨v, hv_exp, hv_len⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm p q hfin
     let L : ℝ := (riemannianEDist I p q).toReal
     have hRL : radius n < L := by
       have hreal :=
@@ -231,7 +228,7 @@ theorem exists_minimizing_ray
     exact radial_eq_of_end (I := I) g hEnorm p u hu.1
       (radius_pos n).le (by simp [radius]) hu.2
   have hK0 : IsCompact (K 0) :=
-    (gUnitSphere_isCompact (I := I) g p).of_isClosed_subset
+    (Exponential.gUnitSphere_isCompact (I := I) g p).of_isClosed_subset
       (hK_closed 0) (fun u hu ↦ by
         change g.inner p u u = 1 ∧
           riemannianEDist I p
@@ -263,7 +260,7 @@ theorem exists_minimizing_ray
   let gamma : ℝ → M := fun t ↦ expMapIntrinsic (I := I) g hEnorm p (t • u)
   refine ⟨gamma, ?_, ?_, ?_⟩
   · simp only [gamma, zero_smul]
-    exact expMapIntrinsic_zero (I := I) g hEnorm p
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm p
   · have hgamma : gamma = intrinsicGeodesic (I := I) g hEnorm p u := by
       funext t
       change expMapIntrinsic (I := I) g hEnorm p (t • u) =
@@ -276,9 +273,9 @@ theorem exists_minimizing_ray
   · intro s t hs hst
     exact pair_eq_of_radial (I := I) g hEnorm p u hu hradial hs hst
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.HopfRinow
 
 end
 
@@ -289,10 +286,10 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -303,7 +300,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
 
-theorem exists_isometric_ray (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (p : M) :
+theorem exists_isometric_ray (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (p : M) :
     ∃ c : ℝ≥0 → M, Isometry c ∧ c 0 = p := by
   obtain ⟨gamma, hgamma⟩ := exists_minimizing_ray g hEnorm p
   let c : ℝ≥0 → M := fun s => gamma s
@@ -321,7 +318,7 @@ theorem exists_isometric_ray (g : SmoothRiemannianMetric I M) (hEnorm : IsMetric
     ring
   · rw [dist_comm, hdist t s hts, NNReal.dist_eq, abs_of_nonneg (sub_nonneg.mpr (show (t : ℝ) ≤ s from hts))]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.HopfRinow
 
 end
 

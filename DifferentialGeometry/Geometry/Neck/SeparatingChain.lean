@@ -11,7 +11,7 @@ noncomputable section
 open Set Topology
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Geometry.Affine DifferentialGeometry.Geometry.Boundary
 open scoped EuclideanSpace
 

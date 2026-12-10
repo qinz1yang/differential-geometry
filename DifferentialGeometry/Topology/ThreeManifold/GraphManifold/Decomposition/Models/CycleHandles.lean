@@ -63,7 +63,7 @@ theorem cycleHandleRadius_pd_exists :
     ∃ D : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞,
       D.source = cycleHandleInterval ∧ D.target = cycleHandleRadius '' cycleHandleInterval ∧
         (D : ℝ → ℝ) = cycleHandleRadius :=
-  DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     cycleHandleRadius_local isOpen_Ioo ⟨0, by constructor <;> norm_num⟩
       cycleHandleRadius_strict.injOn
 
@@ -94,7 +94,7 @@ def cycleHandleAngle (b : Bool) : PartialDiffeomorph (𝓡 2) (𝓡 2) (Euclidea
       (Diffeomorph.refl (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).toPartialDiffeomorph)
 
 def cycleHandleChart (b : Bool) : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3)
-    ((EuclideanSpace ℝ (Fin 2)) × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
+    ((EuclideanSpace ℝ (Fin 2)) × ℝ) (Geometrization.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
   (((DifferentialGeometry.Topology.PartialDiffeomorph.prod (cycleHandleAngle b)
     ((cycleHandleTime b).toPartialDiffeomorph.trans cycleHandleRadiusPD)).trans
       (spherePolarChart (n := 2) southPole)).trans (cycleBallAmbient false))
@@ -164,7 +164,7 @@ private theorem cycleHandleInclusion_mem (b : Bool) (p : ClosedCell 2 × Icc (0 
     dsimp [cycleHandleInclusion]
     constructor <;> linarith [p.2.property.1, p.2.property.2]⟩
 
-def cycleS3Handle (b : Bool) : EdgeHandle (NoCuts.carrier standardThreeSphereLift.{0}) where
+def cycleS3Handle (b : Bool) : EdgeHandle (Geometrization.carrier standardThreeSphereLift.{0}) where
   map := cycleHandleChart b ∘ cycleHandleInclusion
   smooth := by
     intro p

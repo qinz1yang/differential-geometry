@@ -10,9 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -21,13 +18,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def eventBlockRequest (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Λrec : ℝ)
+def eventBlockRequest (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Λrec : ℝ)
     (Cderiv : ℝ≥0) (m : ℕ) (rad : ℝ) : ℝ × ℝ × ℕ × ℝ :=
   kappaEventRequest P₀ g₀ Λrec Cderiv
     ((eventLevelE (12 * (3 : ℝ) ^ m) + 1) * Real.sqrt ((3 : ℝ) ^ m))
     (Real.sqrt ((3 : ℝ) ^ m)) (rad / 100) ((rad ^ 2)⁻¹) 1
 
-def ureBlockRequest (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Λrec : ℝ)
+def ureBlockRequest (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Λrec : ℝ)
     (Cderiv : ℝ≥0) (m : ℕ) (rad : ℝ) : ℝ × ℝ × ℕ × ℝ :=
   ureRequest P₀ g₀ Λrec Cderiv
     (ureBlockD (12 * (3 : ℝ) ^ m) * Real.sqrt ((3 : ℝ) ^ m))
@@ -56,7 +53,7 @@ theorem ureBlockD_pos (A : ℝ) : 0 < ureBlockD A := by
       Real.exp (9 / 2) + 4
   positivity
 
-theorem eventNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventNodeData_of_blocks {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
@@ -87,7 +84,7 @@ theorem eventNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
         2 * r ^ 2 < (t : ℝ) →
         (∀ s ∈ Icc ((t : ℝ) / 2) t, N.params.delta s < diagonalAccuracy N.params.delta A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         N.params.neckRadius t / 100 ≤ r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
@@ -115,7 +112,7 @@ theorem eventNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hd := hdomE (blk i)
   have h3 : (1 : ℝ) ≤ (3 : ℝ) ^ blk i := one_le_pow₀ (by norm_num)
   refine ⟨Real.sqrt_nonneg _, div_pos hri (by norm_num), inv_pos.mpr (pow_pos hri 2), one_pos,
-    ?_, by linarith, ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball
+    ?_, by linarith, EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball
       (div_pos hri (by norm_num)) (by linarith), hδ.trans hd.2.2.2,
     hnr1 _ (H.time_nonneg _), ?_, ?_, ?_, ?_⟩
   · refine Real.le_sqrt_of_sq_le ?_
@@ -146,7 +143,7 @@ theorem eventNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
       positivity
     exact mul_le_mul (by linarith) hr3 hr0.le hE0
 
-theorem lt_time_succ_of_activeStage_le (H : ObservedHistory.{u})
+theorem lt_time_succ_of_activeStage_le (H : EventData.ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount) (hf : H.activeStage a ≤ i.castSucc) :
     (a : ℝ) < H.time i.succ := by
   have hv := Fin.le_iff_val_le_val.mp hf
@@ -160,7 +157,7 @@ theorem lt_time_succ_of_activeStage_le (H : ObservedHistory.{u})
     omega
   exact lt_of_lt_of_le h1 h2
 
-theorem ureNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem ureNodeData_of_blocks {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
@@ -191,7 +188,7 @@ theorem ureNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
         2 * r ^ 2 < (t : ℝ) →
         (∀ s ∈ Icc ((t : ℝ) / 2) t, N.params.delta s < diagonalAccuracy N.params.delta A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
@@ -225,7 +222,7 @@ theorem ureNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hri := hrad (blk i + 1)
     have hd := hdomU (blk i)
     refine ⟨Real.sqrt_nonneg _, div_pos hri (by norm_num), inv_pos.mpr (pow_pos hri 2), one_pos,
-      ?_, ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball
+      ?_, EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball
         (div_pos hri (by norm_num)) (by linarith), hδ.trans hd.2.2.2,
       hnr1 _ (H.time_nonneg _), ?_, ?_, ?_⟩
     · refine Real.le_sqrt_of_sq_le ?_
@@ -257,7 +254,7 @@ theorem ureNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hr3 : r ≤ Real.sqrt ((3 : ℝ) ^ blk i) := Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg r])
     exact mul_le_mul (ureBlockD_mono hAm.le) hr3 hr0.le (ureBlockD_pos _).le
 
-theorem nodes_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nodes_of_retention {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
@@ -309,7 +306,7 @@ theorem nodes_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
         2 * r ^ 2 < (t : ℝ) →
         (∀ s ∈ Icc ((t : ℝ) / 2) t, N.params.delta s < diagonalAccuracy N.params.delta A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         N.params.neckRadius t / 100 ≤ r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
@@ -322,7 +319,7 @@ theorem nodes_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
         2 * r ^ 2 < (t : ℝ) →
         (∀ s ∈ Icc ((t : ℝ) / 2) t, N.params.delta s < diagonalAccuracy N.params.delta A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
@@ -333,7 +330,7 @@ theorem nodes_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
     eventNodeData_of_blocks N rad Df εf cap mf hrad hnr1 hev hdomE,
     ureNodeData_of_blocks N rad Df εf cap mf hrad hnr1 hev hdomU⟩
 
-theorem nonempty_kappaNoncollapsing_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappaNoncollapsing_of_retention {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
@@ -385,7 +382,7 @@ theorem nonempty_kappaNoncollapsing_of_retention {P : OrientedThreeStage.{u}} {g
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -397,7 +394,7 @@ theorem nonempty_kappaNoncollapsing_of_retention {P : OrientedThreeStage.{u}} {g
           (A * r),
         ∀ ρ' : ℝ, 0 < ρ' → ρ' < N.params.neckRadius v / 100 → ρ' < r / 100 →
           H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
+          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -406,7 +403,7 @@ theorem nonempty_kappaNoncollapsing_of_retention {P : OrientedThreeStage.{u}} {g
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)

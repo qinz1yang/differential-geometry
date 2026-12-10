@@ -29,14 +29,14 @@ theorem orderedNormalizedBoundary_modTwoTopChain
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {m : ℕ}
     (hK : Topology.PiecewiseLinear.IsCombinatorialManifold (m + 1) K) :
     let _ := linearOrderOfSTO (WellOrderingRel : E → E → Prop)
-    Topology.SimplicialComplex.orderedNormalizedBoundary (k := ZMod 2)
+    DifferentialGeometry.Topology.PiecewiseLinear.orderedNormalizedBoundary (k := ZMod 2)
       K.toPreAbstractSimplicialComplex m
       (fun _ : {s : Finset E // s ∈ K.faces ∧ s.card = m + 2} => (1 : ZMod 2)) = 0 := by
   dsimp
   let r := linearOrderOfSTO (WellOrderingRel : E → E → Prop)
   let _ := r
   ext t
-  change Topology.SimplicialComplex.orderedNormalizedBoundary (k := ZMod 2)
+  change DifferentialGeometry.Topology.PiecewiseLinear.orderedNormalizedBoundary (k := ZMod 2)
     K.toPreAbstractSimplicialComplex m (fun _ => 1) t = 0
   rw [Topology.PiecewiseLinear.orderedNormalizedBoundary_apply_eq_sum_faceCofaces r K m
     (fun _ : Finset E => (1 : ZMod 2)) t]
@@ -85,20 +85,20 @@ theorem bettiNumber_top_pos_mod_two
       let X := Topology.SimplicialComplex.orderedSimplicialSet K.toPreAbstractSimplicialComplex
       let R := ModuleCat.of (ZMod 2) (ZMod 2)
       let C := X.normalizedChainComplex R
-      let eTop := Topology.SimplicialComplex.orderedNormalizedChainEquiv (k := ZMod 2)
+      let eTop := DifferentialGeometry.Topology.PiecewiseLinear.orderedNormalizedChainEquiv (k := ZMod 2)
         K.toPreAbstractSimplicialComplex (m + 1)
-      let ePrev := Topology.SimplicialComplex.orderedNormalizedChainEquiv (k := ZMod 2)
+      let ePrev := DifferentialGeometry.Topology.PiecewiseLinear.orderedNormalizedChainEquiv (k := ZMod 2)
         K.toPreAbstractSimplicialComplex m
       let z := eTop.symm
         (fun _ : {s : Finset E // s ∈ K.faces ∧ s.card = m + 2} => (1 : ZMod 2))
       let _ : FiniteDimensional (ZMod 2) (C.X (m + 1)) :=
-        DifferentialGeometry.SSet.finiteDimensional_normalizedChainComplex_X X R (m + 1)
+        DifferentialGeometry.Topology.SimplicialSet.SSet.finiteDimensional_normalizedChainComplex_X X R (m + 1)
       let _ : FiniteDimensional (ZMod 2) (C.sc' (m + 2) (m + 1) m).X₂ := by
         change FiniteDimensional (ZMod 2) (C.X (m + 1))
         infer_instance
       have hzcycle : C.d (m + 1) m z = 0 := by
         apply ePrev.injective
-        simpa [Topology.SimplicialComplex.orderedNormalizedBoundary, X, C, ePrev, eTop, z]
+        simpa [DifferentialGeometry.Topology.PiecewiseLinear.orderedNormalizedBoundary, X, C, ePrev, eTop, z]
           using orderedNormalizedBoundary_modTwoTopChain (m := m) K hK
       have hzne : z ≠ 0 := by
         intro hz
@@ -122,7 +122,7 @@ theorem bettiNumber_top_pos_mod_two
         ext x
         rw [show x = 0 from Subsingleton.elim _ _, map_zero]
         rfl
-      have hker := DifferentialGeometry.ShortComplex.finrank_ker_eq_homology_add_range
+      have hker := DifferentialGeometry.Topology.PiecewiseLinear.finrank_ker_eq_homology_add_range
         (C.sc' (m + 2) (m + 1) m)
       have hhomPos : 0 < Module.finrank (ZMod 2) (C.homology (m + 1)) := by
         change Module.finrank (ZMod 2) (LinearMap.ker (C.d (m + 1) m).hom) =
@@ -137,7 +137,7 @@ theorem bettiNumber_top_pos_mod_two
       have hnorm := (isoOfQuasiIsoAt (X.toNormalizedChainComplex R) (m + 1)).toLinearEquiv.finrank_eq
       change Module.finrank (ZMod 2) ((X.chainComplex R).homology (m + 1)) =
         Module.finrank (ZMod 2) (C.homology (m + 1)) at hnorm
-      have hreal := (DifferentialGeometry.SSet.realizationHomologyIso R X (m + 1)).toLinearEquiv.finrank_eq
+      have hreal := (DifferentialGeometry.Topology.SimplicialSet.SSet.realizationHomologyIso R X (m + 1)).toLinearEquiv.finrank_eq
       let F := (singularHomologyFunctor (ModuleCat (ZMod 2)) (m + 1)).obj R
       let e : _root_.SSet.toTop.obj X ≅ TopCat.of K.space :=
         TopCat.isoOfHomeo (by simpa [X] using
@@ -164,10 +164,10 @@ universe u
 open scoped _root_.Manifold ContDiff
 
 open _root_.DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 private theorem bijective_of_surjective_linearMap_int_of_nonempty_linearEquiv_int
     {A : Type*} [AddCommGroup A] [Module ℤ A] (h : Nonempty (A ≃ₗ[ℤ] ℤ))
@@ -205,7 +205,7 @@ private theorem bijective_of_surjective_linearMap_int_of_nonempty_linearEquiv_in
   · rw [map_zsmul, hform, smul_eq_mul, hkk, mul_one]
 
 theorem exists_unique_fundamentalClass_of_exists_of_localOrientationClass_generator_of_nonempty_linearEquiv_int
-    (o : TangentOrientationSection M) (x : M)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x : M)
     (hexists : ∃ z : IntegralHomology M 3, ∀ y : M,
       absoluteToRelative M ({y}ᶜ) 3 z = localOrientationClass o y)
     (hlocal : Function.Bijective (fun k : ℤ => k • localOrientationClass o x))

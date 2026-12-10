@@ -25,17 +25,16 @@ public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.ThreeManifold Bundle Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Speed
 
@@ -96,16 +95,16 @@ theorem deepCusp_torusMetric_inner (H : HyperbolicCusp) (b : ℝ) (p : Torus)
 
 theorem exists_scale_short_geodesic (g : SmoothRiemannianMetric torusModel Torus)
     (γ : freeLoop Torus) (hsm : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift γ))
-    (hgeo : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic g (loopLift γ)) :
+    (hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic g (loopLift γ)) :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ (c : ℝ) (hc : 0 < c), c ≤ c₀ →
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+      DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
         (scaleMetric c hc g) (loopLift γ) ∧
       ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ s : ℝ,
         let v := mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift γ) s 1;
         (scaleMetric c hc g).inner (loopLift γ s) v v ≤ L ^ 2 :=
-  DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_scale_geodesic_speed_lt
+  DifferentialGeometry.Geometry.Geodesic.exists_scale_geodesic_speed_lt
     g (loopLift γ) hsm hgeo
 
 end Scaling
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

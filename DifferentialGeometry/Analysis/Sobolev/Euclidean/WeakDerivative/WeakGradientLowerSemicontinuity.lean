@@ -30,7 +30,7 @@ theorem integral_weakGrad_sq_le_liminf_comp_fderiv_on_subset
     (∫ x in Ω, ‖hw.weakGrad x‖ ^ 2) ≤
       liminf (fun n => ∫ x in Ω, ‖fderiv ℝ (P ∘ U n) x‖ ^ 2) atTop := by
   obtain ⟨_, _, hv, _, _, _, _, _, henergy⟩ :=
-    exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz hP hD U v hLip hae hB
+    MetricTarget.exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz hP hD U v hLip hae hB
   have heq := (DeGiorgi.MemW1pWitness.restrict hΩ hsub hw).ae_eq hΩ hv
   have hint : (∫ x in Ω, ‖hw.weakGrad x‖ ^ 2) = ∫ x in Ω, ‖hv.weakGrad x‖ ^ 2 :=
     integral_congr_ae (heq.mono fun x hx => congrArg (fun z : E => ‖z‖ ^ 2) hx)

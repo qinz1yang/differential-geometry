@@ -86,9 +86,9 @@ noncomputable def standardRoundCovering : RoundCovering ((Metric.sphere (0 : Euc
       (Homeomorph.isLocalHomeomorph (Homeomorph.refl ((Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1))))
   isRound := by
     intro x
-    refine ⟨PartialDiffeomorph.refl (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1)), Set.mem_univ x, ?_⟩
+    refine ⟨DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1)), Set.mem_univ x, ?_⟩
     intro y _ V W
-    simp only [PartialDiffeomorph.refl, PartialEquiv.refl_coe, mfderiv_id]
+    simp only [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl, PartialEquiv.refl_coe, mfderiv_id]
     rfl
 
 theorem standardRoundCovering_degree : standardRoundCovering.degree = 1 := by

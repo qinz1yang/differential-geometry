@@ -27,8 +27,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -39,8 +37,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem tensorHsInclusion_appHs_scalarCc_zero
     (g : SmoothRiemannianMetric I M) (a : C^∞⟮I, M; ℝ⟯)
-    (u : TensorHs g 0 0 ((0 : ℕ) : ℝ)) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    (u : Tensor.SobolevScale.TensorHs g 0 0 ((0 : ℕ) : ℝ)) :
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
     J (appHs g 0 0 0 (scalarCc g a) u) =
       scalarH0ContinuousMul g ⟨a, a.2.continuous⟩ (J u) := by

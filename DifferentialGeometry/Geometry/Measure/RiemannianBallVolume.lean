@@ -22,12 +22,12 @@ noncomputable def riemannianBallVolume {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) M) (p : M) (r : ℝ) : ℝ :=
-  ((DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M) g)
+  ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M) g)
     (DifferentialGeometry.riemannianBallOf (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) g p r)).toReal
 
 end DifferentialGeometry.Geometry.Measure
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -36,6 +36,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 def ballVolume (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) : ℝ≥0∞ :=
-  (Integral.Measure.riemannianVolumeMeasure I M g) (riemannianBallOf g p r)
+  (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) (riemannianBallOf g p r)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Measure

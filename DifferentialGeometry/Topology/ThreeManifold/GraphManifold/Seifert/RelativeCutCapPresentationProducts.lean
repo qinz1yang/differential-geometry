@@ -17,13 +17,13 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def relativeCapNativeProductPiece {W : CompactCarrier.{u}} {kind : CarrierModel}
     (S : EmbeddedCutSystem W kind) (i : Fin S.count) {k : ℕ}
     (B : PlanarBase.{u} k)
     (e :
-      (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         kind.model⟯ S.Piece i)
     (port : Fin k ≃ Fin (S.torusCount i))
     (hcollar : ∀ l p, p ∈ halfCollarSource →
@@ -39,4 +39,4 @@ def relativeCapNativeProductPiece {W : CompactCarrier.{u}} {kind : CarrierModel}
     rw [S.sideCollar_eq, S.sideOf_port, S.sideCollar_apply, hcollar l p hp]
     rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

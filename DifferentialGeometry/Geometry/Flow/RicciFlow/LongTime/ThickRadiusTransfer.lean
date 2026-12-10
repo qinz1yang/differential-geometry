@@ -11,17 +11,16 @@ open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem thick_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thick_transfer {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H) (start : ℝ)
     (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
@@ -37,9 +36,9 @@ theorem thick_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
         Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) :
     ∃ w0 : ℝ, 0 < w0 ∧ ∃ T : ℝ, ∀ t (ht : start ≤ t), T ≤ t → ∀ w' : ℝ, 0 < w' → w' ≤ w0 →
       ∀ y ∈ riemannianBallOf H.metric H.basepoint (α t)⁻¹, ∀ r : ℝ, 0 < r →
-        curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+        CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r →
-        ENNReal.ofReal (w' * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+        ENNReal.ofReal (w' * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) r →
         y ∈ riemannianBallOf H.metric H.basepoint w'⁻¹ := by
   have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
@@ -68,7 +67,7 @@ theorem thick_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hlow, hup, hvol⟩ := hT t ht hTt y hy
   obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds _ _ hc₀ hlow hup hr hcr
   have hc3 : c₀ ^ 3 ≤ r ^ 3 := pow_le_pow_left₀ hc₀.le hr1 3
-  have h2 : ENNReal.ofReal (w' * c₀ ^ 3) ≤ ENNReal.ofReal 2 * ballVolume H.metric y 4 :=
+  have h2 : ENNReal.ofReal (w' * c₀ ^ 3) ≤ ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume H.metric y 4 :=
     ((ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hc3 hw'.le)).trans hth).trans
       (hvol r hr hr8)
   set wm : ℝ := w' * c₀ ^ 3 / 2 with hwm
@@ -77,7 +76,7 @@ theorem thick_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1 : w' ≤ 2 / c₀ ^ 3 := hw'le.trans (min_le_left _ _)
     rw [le_div_iff₀ (by positivity)] at h1
     rw [hwm]; linarith only [h1]
-  have hBV : ENNReal.ofReal wm ≤ ballVolume H.metric y 4 := by
+  have hBV : ENNReal.ofReal wm ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric y 4 := by
     rw [hwm, ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]
     exact ENNReal.div_le_of_le_mul' h2
   have hd := hlog wm hwm0 hwm1 y hBV

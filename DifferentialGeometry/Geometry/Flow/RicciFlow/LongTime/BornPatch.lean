@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace Manifold Bundle
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
@@ -29,16 +29,16 @@ theorem exists_window_point_of_edist_le (H : RetainedCoreHistory.{u})
     (b : (H.toHistory.event j).RetainedBoundaryIndex) {M dd Dcap Dstar Z : ℝ}
     (hsM : ((records j).static b).neck.scale ≤ 4 * M)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
-    (xz : standardCapWindow p.modelRadius) (hxzn : ‖xz.val‖ ≤ Z)
+    (xz : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius) (hxzn : ‖xz.val‖ ≤ Z)
     (q : (H.toHistory.stage j.succ).Carrier)
     (hnear : riemannianEDistOf (H.toHistory.initialMetric j.succ)
       (((records j).static b).window xz) q ≤ ENNReal.ofReal dd)
     (hdd0 : 0 ≤ dd) (hwin : 2 * Z + Real.sqrt (8 * M) * dd < Dcap) :
-    ∃ x : standardCapWindow p.modelRadius,
+    ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius,
       ‖x.val‖ < Dcap ∧ ((records j).static b).window x = q := by
   obtain ⟨x₀, δ, kk, d, w, -, hinner, -⟩ := hcan j b
   have hspos : 0 < ((records j).static b).neck.scale := ((records j).static b).neck.scale_pos
-  have hlocW : IsLocalDiffeomorph ThreeModel ThreeModel ∞ ((records j).static b).window :=
+  have hlocW : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ((records j).static b).window :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
       ((records j).static b).window_smooth.contMDiff
       (fun q => (((records j).static b).window_smooth.isImmersion.isImmersionAt
@@ -46,14 +46,14 @@ theorem exists_window_point_of_edist_le (H : RetainedCoreHistory.{u})
   have hinjW := ((records j).static b).window_smooth.isEmbedding.injective
   have hsmall := w.properties.window_close
   change Geometry.Metric.metricDerivENormSupOn
-    {y : standardCapWindow p.modelRadius |
-      (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
-    w.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius))
-      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) <
+    {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius |
+      (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
+    w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)) <
         ENNReal.ofReal p.modelAccuracy at hsmall
   simp only [Geometry.Neck.StandardCap.distance_zero] at hsmall
   rw [H.toHistory.event_output j] at hinner
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   set sc := ((records j).static b).neck.scale with hsc
   have hL : 0 < Real.sqrt (2 * sc) := Real.sqrt_pos.mpr (by positivity)
   have hU : 0 < Real.sqrt (2 / sc) := Real.sqrt_pos.mpr (by positivity)
@@ -84,33 +84,33 @@ theorem exists_window_point_of_edist_le (H : RetainedCoreHistory.{u})
   have hr'pos : 0 < r' := by
     rw [hr']
     linarith
-  have hbd : ∀ x : standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
-      ∀ v : TangentSpace ThreeModel x,
-        (1 - p.modelAccuracy) * Geometry.Neck.StandardCap.metric.inner x.val v v ≤
+  have hbd : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        (1 - p.modelAccuracy) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤
             w.windowMetric.inner x v v ∧
           w.windowMetric.inner x v v ≤
-            (1 + p.modelAccuracy) * Geometry.Neck.StandardCap.metric.inner x.val v v := by
+            (1 + p.modelAccuracy) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v := by
     intro x hx v
     have hn := Geometry.Metric.metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hsmall (Nat.zero_le _)
       (x := x) hx
     simpa only [SmoothRiemannianMetric.restrictOpen_inner] using
       Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) w.windowMetric x
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)) w.windowMetric x
         hn.le v
   have hacc0 := p.modelAccuracy_pos
-  have hball := Geometry.Neck.StandardCap.window_ball_subset_image_ball_of_metric_bounds
+  have hball := DifferentialGeometry.Geometry.Neck.window_ball_subset_image_ball_of_metric_bounds
     (H.toHistory.initialMetric j.succ) (D := p.modelRadius) (R := Dcap) (r := r')
     (by linarith) hL hU hdd0 ((records j).static b).window hlocW hinjW
     (fun x hx v => by
       obtain ⟨hlo, -⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
-      have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
       rw [Real.sq_sqrt (by positivity)]
       nlinarith)
     (fun x hx v => by
       obtain ⟨-, hup⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
-      have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
       rw [Real.sq_sqrt (by positivity), div_mul_eq_mul_div, le_div_iff₀ hspos]
       nlinarith)
     xz hxzD (q) hnear hmargin
@@ -131,13 +131,13 @@ theorem bornPoint_window_capture (H : RetainedCoreHistory.{u}) {p : CutoffParame
     (b : (H.toHistory.event e).RetainedBoundaryIndex) {M dd Dcap Z : ℝ}
     (hsM : ((records e).static b).neck.scale ≤ 4 * M)
     (hDmodel : Dcap ≤ p.modelRadius)
-    (z : standardCapWindow p.modelRadius) (hz : ‖z.val‖ ≤ Z)
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius) (hz : ‖z.val‖ ≤ Z)
     (P q : (H.toHistory.stage j).Carrier)
     (hP : HEq (((records e).static b).window z) P)
     (hnear : riemannianEDistOf (H.toHistory.stageMetric j (H.toHistory.time j)) P q ≤
       ENNReal.ofReal dd)
     (hdd : 0 ≤ dd) (hwin : 2 * Z + Real.sqrt (8 * M) * dd < Dcap) :
-    ∃ x : standardCapWindow p.modelRadius,
+    ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius,
       ‖x.val‖ < Dcap ∧ HEq (((records e).static b).window x) q := by
   subst hj
   have hP' : ((records e).static b).window z = P := eq_of_heq hP

@@ -13,16 +13,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 
 universe u
 
 theorem exists_scalar_high_tail_on_segment
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) {γ : ℝ → M} {L ρ Q : ℝ}
     (hγ : ContinuousOn γ (Icc 0 L)) (hL : 0 ≤ L) (hρ : L < ρ)
@@ -41,7 +41,7 @@ theorem exists_scalar_high_tail_on_segment
   have hf : ContinuousOn (fun v => metricScalarAt g (γ v)) (Icc 0 L) :=
     (metricScalar_smooth g).continuous.comp_continuousOn hγ
   obtain ⟨s, hs, hQ, hlast, hclosed, hopen⟩ :=
-    Analysis.Order.exists_last_threshold hf hL hseed hend
+    DifferentialGeometry.Topology.Order.exists_last_threshold hf hL hseed hend
   have hmem (v : ℝ) (hv : v ∈ Icc (0 : ℝ) (L - s)) : s + v ∈ Icc (0 : ℝ) L :=
     ⟨by linarith [hs.1, hv.1], by linarith [hv.2]⟩
   refine ⟨s, hs, hQ, hlast, ?_, ?_, ?_, ?_, ?_⟩
@@ -63,7 +63,7 @@ theorem exists_scalar_high_tail_on_segment
     ring
 
 theorem exists_scalar_high_tail_geodesic_of_complete
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [T2Space (TangentBundle ThreeModel M)]
     [SigmaCompactSpace M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric ThreeModel M)
@@ -73,7 +73,7 @@ theorem exists_scalar_high_tail_geodesic_of_complete
     let L := (riemannianEDistOf g p x).toReal
     ∃ (γ : ℝ → M) (s : ℝ), s ∈ Ioo (0 : ℝ) L ∧
       γ 0 = p ∧ γ L = x ∧ ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
-      (∀ v, IsGeodesicAt g γ v) ∧
+      (∀ v, Equation.IsGeodesicAt g γ v) ∧
       (∀ v, g.inner (γ v) (mfderiv 𝓘(ℝ, ℝ) ThreeModel γ v 1)
         (mfderiv 𝓘(ℝ, ℝ) ThreeModel γ v 1) = 1) ∧
       (∀ a ∈ Icc (0 : ℝ) L, ∀ b ∈ Icc (0 : ℝ) L,
@@ -99,7 +99,7 @@ theorem exists_scalar_high_tail_geodesic_of_complete
     intro h
     rw [h] at hseed
     exact (lt_trans hseed hhigh).false
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   obtain ⟨γ, hstart, hend, hsmooth, hgeo, hunit, hdist⟩ :=
     DifferentialGeometry.Geometry.exists_unitSpeed_minimizing_geodesic_of_complete
       g hcomplete p x hpx
@@ -118,4 +118,4 @@ theorem exists_scalar_high_tail_geodesic_of_complete
     simpa only [hstart] using hclosed v hv
   · simpa only [hend] using hdistend
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

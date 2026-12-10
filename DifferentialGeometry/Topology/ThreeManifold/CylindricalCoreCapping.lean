@@ -91,16 +91,16 @@ open scoped Manifold ContDiff
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
 open Set _root_.Metric
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 local instance CylindricalCoreCapping.cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
@@ -111,7 +111,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
 private theorem capCore_cap_and_frontier (b : T.Boundary) :
-    Nonempty (CapCore (range (C.cap b))) ∧
+    Nonempty (ThreeManifold.CapCore (range (C.cap b))) ∧
       frontier (range (C.cap b)) = range (C.coreInclusion.comp (T.coreBoundarySphere b)) := by
   obtain ⟨B, hB, hBf⟩ := Manifold.exists_partialDiffeomorph_extension_closedCell
     (C.cap b) (C.cap_embedding b)
@@ -122,7 +122,7 @@ private theorem capCore_cap_and_frontier (b : T.Boundary) :
       exact ⟨⟨z, mem_closedBall_zero_iff.mp hz⟩, (hBf _).symm⟩
     · rintro ⟨z, rfl⟩
       exact ⟨z.val, mem_closedBall_zero_iff.mpr z.property, hBf z⟩
-  refine ⟨⟨CapCore.ball B hB hball⟩, ?_⟩
+  refine ⟨⟨ThreeManifold.CapCore.ball B hB hball⟩, ?_⟩
   rw [← hball, ← B.image_frontier_of_isCompact (isCompact_closedBall _ _) hB,
     frontier_closedBall _ one_ne_zero]
   ext y
@@ -217,7 +217,7 @@ theorem isPoincareStandard_component_of_cylindrical_core_boundary_ranges
     have hcoords : (w', (0 : ℝ)) = (z, t) :=
       U.injOn (hU ⟨mem_univ _, by norm_num⟩) (hU hzt) (hw'.trans heq)
     exact (congrArg Prod.snd hcoords).symm
-  obtain ⟨capK⟩ := CapCore.nonempty_union_cylinder cap₀ V hV hfront hside
+  obtain ⟨capK⟩ := ThreeManifold.CapCore.nonempty_union_cylinder cap₀ V hV hfront hside
   apply C.isPoincareStandard_component_of_capCore_union_cap capK b₁
     (ConnectedComponents.mk (C.coreInclusion x))
   rw [himage, union_comm (range (C.cap b₀)), hcover, ClosedOrientedManifold.componentSet_mk]
@@ -258,16 +258,16 @@ theorem isPoincareStandard_component_of_finite_cylindrical_core
   · exact hboundary
 
 theorem isPoincareStandard_component_of_returned_cylinder
-    (R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M.Carrier ∞)
+    (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M.Carrier ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
     (b₀ b₁ : T.Boundary)
     (hzero : range (fun z : Sphere 2 => R (z, 0)) = range (T.boundarySphere b₀))
     (hone : range (fun z : Sphere 2 => R (z, 1)) = range (T.boundarySphere b₁))
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
-        (⋃ a, T.tube a '' {q : TubeDomain | (-1 : ℝ) ≤ q.2.val ∧ q.2.val ≤ 1}) =
+        (⋃ a, T.tube a '' {q : ThreeManifold.TubeDomain | (-1 : ℝ) ≤ q.2.val ∧ q.2.val ≤ 1}) =
       range (T.boundarySphere b₀) ∪ range (T.boundarySphere b₁))
     (hfront : frontier ((⋃ a, T.tube a ''
-        {q : TubeDomain | (-1 : ℝ) ≤ q.2.val ∧ q.2.val ≤ 1}) ∪
+        {q : ThreeManifold.TubeDomain | (-1 : ℝ) ≤ q.2.val ∧ q.2.val ≤ 1}) ∪
         R '' (univ ×ˢ Icc (0 : ℝ) 1)) ⊆
       ⋃ b : {b : T.Boundary // b ≠ b₀ ∧ b ≠ b₁}, range (T.boundarySphere b.val))
     (x : T.core) (hx : x.val ∈ R '' (univ ×ˢ Icc (0 : ℝ) 1)) :
@@ -283,19 +283,17 @@ end DifferentialGeometry.Topology.SphericalCapping
 section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] (T : TubeSystem M)
+  [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] (T : TubeSystem M)
 
-omit [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] in
+omit [ChartedSpace ThreeSpace M] [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] in
 private theorem boundarySphere_subset_closedBands
     (b : T.Boundary) : range (T.boundarySphere b) ⊆
       ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
@@ -307,13 +305,13 @@ omit [CompactSpace M] in
 theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
-        (T : TubeSystem M) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (point : T.Index → M)
+        [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        (T : TubeSystem M) (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) (point : T.Index → M)
         (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)),
         (∀ i (q : TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
         ∀ b : T.Boundary,
           let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
-          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞) (p : M)
+          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞) (p : M)
             (nk : Geometry.Neck.SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
@@ -327,7 +325,7 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
                 ⋃ c : {c : T.Boundary // c ≠ b}, range (T.boundarySphere c.val) ∧
             ¬ Nonempty (Geometry.Neck.SpatialNeck g eps (nk.map (nk.center,a)))) ∨
           (∃ (c : T.Boundary), c ≠ b ∧ ∃ (ρ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2)
-            (R : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞),
+            (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = T.boundarySphere c (ρ q)) ∧
@@ -396,21 +394,21 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
     · rintro ⟨d,hd⟩
       exact ⟨⟨⟨d.val,d.property.1⟩,fun he => d.property.2 (congrArg Subtype.val he)⟩,hd⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
 theorem exists_cut_neck_standard_or_stopped_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M N : ClosedOrientedManifold.{u} 3) (T : SphericalTubeSystem M)
-        (C : SphericalCapping M N T) (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M.Carrier)
+        (C : SphericalCapping M N T) (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M.Carrier)
         (point : T.Index → M.Carrier) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)),
-        (∀ i (q : TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
+        (∀ i (q : ThreeManifold.TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
         ∀ b : T.Boundary,
-          let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
+          let W := ⋃ i, T.tube i '' {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
           (∀ q : Sphere 2, isPoincareStandard
             (N.component (ConnectedComponents.mk (C.coreInclusion (T.coreBoundarySphere b q)))).Carrier) ∨
-          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M.Carrier ∞) (p : M.Carrier)
+          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M.Carrier ∞) (p : M.Carrier)
             (nk : Geometry.Neck.SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
@@ -423,7 +421,7 @@ theorem exists_cut_neck_standard_or_stopped_tolerance :
               range (fun q : Sphere 2 => nk.map (q,a)) ∪
                 ⋃ c : {c : T.Boundary // c ≠ b}, range (T.boundarySphere c.val) ∧
             ¬ Nonempty (Geometry.Neck.SpatialNeck g eps (nk.map (nk.center,a)))) := by
-  obtain ⟨eta,heta,hpath⟩ := TubeSystem.exists_cut_neck_cylinder_stop_or_return_tolerance.{u}
+  obtain ⟨eta,heta,hpath⟩ := ThreeManifold.TubeSystem.exists_cut_neck_cylinder_stop_or_return_tolerance.{u}
   refine ⟨eta,heta,?_⟩
   intro eps heps M N T C g point neck hmap b W
   rcases hpath eps heps M.Carrier T.toTopological g point neck hmap b with hstop | hreturn

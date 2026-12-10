@@ -14,7 +14,7 @@ open scoped BigOperators
 
 open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin
 
 theorem weightedEnergy_hasDerivWithinAt {ι : Type*} (s : Finset ι)
     (w w' : ι → ℝ) (u F : ℝ → ι → ℝ) (lambda : ι → ℝ) {t : ℝ}
@@ -185,15 +185,13 @@ theorem galerkinEnergy_uniform_bound {ι : Type*}
   simpa using hkey
 
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin
 
 end
 
 end
 
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -205,7 +203,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -218,37 +215,37 @@ variable {g : SmoothRiemannianMetric I M} {r s₀ : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma lambda_mul_tensorSobolevWeight
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀) (σ : ℝ) :
-    Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i *
-        tensorSobolevWeight (I := I) (M := M) i σ =
-      tensorSobolevWeight (I := I) (M := M) i (σ + 1) -
-        tensorSobolevWeight (I := I) (M := M) i σ := by
-  have hpos : (0 : ℝ) < 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  unfold tensorSobolevWeight
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀) (σ : ℝ) :
+    Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i *
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ =
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1) -
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ := by
+  have hpos : (0 : ℝ) < 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i :=
+    lt_of_lt_of_le one_pos (Tensor.SobolevScale.one_le_one_add_lambda (I := I) (M := M) i)
+  unfold Tensor.SobolevScale.tensorSobolevWeight
   rw [Real.rpow_add_one hpos.ne' σ]
   ring
 
 noncomputable def galerkinEnergy
-    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) : ℝ :=
-  ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) : ℝ :=
+  ∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma galerkinEnergy_nonneg
-    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) :
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) :
     0 ≤ galerkinEnergy (I := I) (M := M) s u σ t := by
   unfold galerkinEnergy
   refine Finset.sum_nonneg (fun i _ => ?_)
-  have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i σ
+  have hw : 0 ≤ Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ :=
+    Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ
   positivity
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma galerkinEnergy_continuousOn
-    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {J : Set ℝ}
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {J : Set ℝ}
     (hu : ∀ i ∈ s, ContinuousOn (fun t => u t i) J) :
     ContinuousOn (galerkinEnergy (I := I) (M := M) s u σ) J := by
   unfold galerkinEnergy
@@ -257,13 +254,13 @@ lemma galerkinEnergy_continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma galerkinEnergy_hasDerivWithinAt
-    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
-    (du : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {t : ℝ}
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
+    (du : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {t : ℝ}
     (hu : ∀ i ∈ s,
       HasDerivWithinAt (fun s => u s i) (du t i) (Set.Ici t) t) :
     HasDerivWithinAt (galerkinEnergy (I := I) (M := M) s u σ)
-      (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ *
+      (∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
         (2 * u t i * du t i)) (Set.Ici t) t := by
   unfold galerkinEnergy
   apply HasDerivWithinAt.fun_sum
@@ -271,59 +268,59 @@ lemma galerkinEnergy_hasDerivWithinAt
   have hsq : HasDerivWithinAt (fun s => (u s i) ^ 2)
       (2 * u t i ^ 1 * du t i) (Set.Ici t) t :=
     (hu i hi).fun_pow 2
-  have := hsq.const_mul (tensorSobolevWeight (I := I) (M := M) i σ)
+  have := hsq.const_mul (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
   simpa [pow_one] using this
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinEnergy_deriv_identity
-    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
-    (F : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) :
-    (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ *
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
+    (F : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) :
+    (∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
         (2 * u t i *
-          (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
+          (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
       -2 * galerkinEnergy (I := I) (M := M) s u (σ + 1) t +
         2 * galerkinEnergy (I := I) (M := M) s u σ t +
-        2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i) := by
-  change (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ *
+        2 * ∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i) := by
+  change (∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
       (2 * u t i *
-        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
-    -2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u t i) ^ 2) +
-      2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2) +
-      2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i)
-  exact DifferentialGeometry.Analysis.Parabolic.weightedEnergy_deriv_identity (s := s)
-    (w := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
-    (w' := fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1))
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
+    -2 * (∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u t i) ^ 2) +
+      2 * (∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2) +
+      2 * ∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i)
+  exact DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.weightedEnergy_deriv_identity (s := s)
+    (w := fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
+    (w' := fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1))
     (u := u t) (F := F t)
-    (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
+    (lambda := fun i => Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
     (fun i _ => by
       have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
       linarith)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinEnergy_hasDerivWithinAt_ode
-    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
-    (F : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {t : ℝ}
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
+    (F : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {t : ℝ}
     (hu : ∀ i ∈ s,
       HasDerivWithinAt (fun s => u s i)
-        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i)
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i)
         (Set.Ici t) t) :
     HasDerivWithinAt (galerkinEnergy (I := I) (M := M) s u σ)
       (-2 * galerkinEnergy (I := I) (M := M) s u (σ + 1) t +
         2 * galerkinEnergy (I := I) (M := M) s u σ t +
-        2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ *
+        2 * ∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (u t i * F t i)) (Set.Ici t) t := by
   change HasDerivWithinAt (fun r => ∑ i ∈ s,
-      tensorSobolevWeight (I := I) (M := M) i σ * (u r i) ^ 2)
-    (-2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u t i) ^ 2) +
-      2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2) +
-      2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i))
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (u r i) ^ 2)
+    (-2 * (∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u t i) ^ 2) +
+      2 * (∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2) +
+      2 * ∑ i ∈ s, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i))
     (Set.Ici t) t
-  exact DifferentialGeometry.Analysis.Parabolic.weightedEnergy_hasDerivWithinAt (s := s)
-    (w := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
-    (w' := fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1))
-    (u := u) (F := F) (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
+  exact DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.weightedEnergy_hasDerivWithinAt (s := s)
+    (w := fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
+    (w' := fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1))
+    (u := u) (F := F) (lambda := fun i => Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
     (fun i hi => hu i hi)
     (fun i _ => by
       have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
@@ -520,19 +517,19 @@ theorem energy_hier_l1_bound
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_energy_uniform_bound_perScale
-    {U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ₀ Cδ : ℝ} {Cmid seed B0 : ℕ → ℝ}
     (hCδ : Cδ < 2) (hCmid : ∀ k, 0 ≤ Cmid k)
     (hcont : ∀ N, ∀ i ∈ sseq N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun r => U N r i)
-        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
-      2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
+      2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
           (U N t i * Fseq N t i) ≤
         Cδ * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ) + 1) t +
           Cmid k * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t +
@@ -542,29 +539,29 @@ theorem galerkin_energy_uniform_bound_perScale
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) 0 ≤ B0 k) :
     ∀ k : ℕ, ∃ Bound : ℝ, ∀ N, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t ≤ Bound := by
-  refine DifferentialGeometry.Analysis.Parabolic.galerkinEnergy_uniform_bound
-    (sseq := sseq) (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
-    (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
-    (fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ hCmid hcont hderiv hclosure hinit
+  refine DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinEnergy_uniform_bound
+    (sseq := sseq) (lambda := fun i => Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
+    (w := fun i σ => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
+    (fun i σ => Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ hCmid hcont hderiv hclosure hinit
   intro i σ
   have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_energy_uniform_bound
-    {U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ₀ Cδ Cmid : ℝ} {seed B0 : ℕ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid)
     (hcont : ∀ N, ∀ i ∈ sseq N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun r => U N r i)
-        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
-      2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
+      2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
           (U N t i * Fseq N t i) ≤
         Cδ * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ) + 1) t +
           Cmid * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t +
@@ -574,10 +571,10 @@ theorem galerkin_energy_uniform_bound
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) 0 ≤ B0 k) :
     ∀ k : ℕ, ∃ Bound : ℝ, ∀ N, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t ≤ Bound := by
-  refine DifferentialGeometry.Analysis.Parabolic.galerkinEnergy_uniform_bound
-    (sseq := sseq) (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
-    (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
-    (fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ
+  refine DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinEnergy_uniform_bound
+    (sseq := sseq) (lambda := fun i => Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
+    (w := fun i σ => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
+    (fun i σ => Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ
     (fun _ => hCmid) hcont hderiv hclosure hinit
   intro i σ
   have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
@@ -589,11 +586,9 @@ end Analysis
 end DifferentialGeometry
 
 namespace DifferentialGeometry
-namespace RicciFlow
-namespace IntrinsicSpectral
+namespace Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+
 open DifferentialGeometry.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -606,9 +601,9 @@ variable {g : SmoothRiemannianMetric I M} {r s₀ : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_energy_l1_bound
-    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ₀ Cδ Sbd : ℝ} {Cmid seed B0 : ℕ → ℝ} {A S : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : ∀ k, 0 ≤ Cmid k) (hseed : ∀ k, 0 ≤ seed k)
     (hS0 : ∀ N, S N 0 = 0)
@@ -621,10 +616,10 @@ theorem galerkin_energy_l1_bound
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun r => U N r i)
-        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
-      2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
+      2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
           (U N t i * Fseq N t i) ≤
         Cδ * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ) + 1) t +
           (Cmid k + A N t) *
@@ -648,7 +643,7 @@ theorem galerkin_energy_l1_bound
         -2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ) + 1) t +
           2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t +
           2 * ∑ i ∈ sseq N,
-            tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
               (U N t i * Fseq N t i)
       with hMk'
     have hMnonneg : ∀ k, ∀ t ∈ Set.Icc (0 : ℝ) T, 0 ≤ Mk k t := by
@@ -793,9 +788,9 @@ theorem energy_l1_single
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_l1_single
-    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ Cδ Cmid seed B0 c₀ Sbd : ℝ} {A S : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid) (hseed : 0 ≤ seed) (hc₀ : 0 ≤ c₀)
     (hS0 : ∀ N, S N 0 = 0)
@@ -808,10 +803,10 @@ theorem galerkin_l1_single
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun u => U N u i)
-        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
-      2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
+      2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (U N t i * Fseq N t i) ≤
         Cδ * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ + 1) t +
           (Cmid + A N t) * galerkinEnergy (I := I) (M := M) (sseq N) (U N) σ t +
@@ -829,7 +824,7 @@ theorem galerkin_l1_single
     (Y' := fun t =>
       -2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ + 1) t +
         2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) σ t +
-        2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
+        2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (U N t i * Fseq N t i))
     (by linarith) (by linarith) hseed hc₀ (hS0 N) (hSnn N) (hScont N)
     (hSderiv N) (hSbd N)
@@ -843,9 +838,9 @@ theorem galerkin_l1_single
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_rider_bound_at
-    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ ρ Cδ Cmid seed B0 c₀ Crid B : ℝ} {P : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid) (hseed : 0 ≤ seed)
     (hc₀ : 0 ≤ c₀) (hCrid : 0 ≤ Crid)
@@ -860,10 +855,10 @@ theorem galerkin_rider_bound_at
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun u => U N u i)
-        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
-      2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
+      2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (U N t i * Fseq N t i) ≤
         Cδ * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ + 1) t +
           (Cmid +
@@ -895,9 +890,9 @@ theorem galerkin_rider_bound_at
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinRiderBound
-    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ Cδ Cmid seed B0 c₀ Crid B : ℝ} {P : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid) (hseed : 0 ≤ seed)
     (hc₀ : 0 ≤ c₀) (hCrid : 0 ≤ Crid)
@@ -912,10 +907,10 @@ theorem galerkinRiderBound
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun u => U N u i)
-        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
-      2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
+      2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (U N t i * Fseq N t i) ≤
         Cδ * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ + 1) t +
           (Cmid +
@@ -1007,9 +1002,9 @@ theorem energy_l1_diss
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinRiderDiss
-    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ Cδ Cmid seed B0 c₀ Crid B : ℝ} {P D : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid) (hseed : 0 ≤ seed)
     (hc₀ : 0 ≤ c₀) (hCrid : 0 ≤ Crid)
@@ -1031,10 +1026,10 @@ theorem galerkinRiderDiss
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun u => U N u i)
-        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
-      2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
+      2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (U N t i * Fseq N t i) ≤
         Cδ * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ + 1) t +
           (Cmid +
@@ -1083,7 +1078,7 @@ theorem galerkinRiderDiss
       (Y' := fun u =>
         -2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ + 1) u +
           2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) σ u +
-          2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
+          2 * ∑ i ∈ sseq N, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
             (U N u i * Fseq N u i))
       (A := fun u =>
         Crid * (1 + galerkinEnergy (I := I) (M := M) (sseq N) (U N) σ u))
@@ -1104,6 +1099,6 @@ theorem galerkinRiderDiss
   · apply (le_div_iff₀ hc).2
     nlinarith
 
-end IntrinsicSpectral
-end RicciFlow
+
+end Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin
 end DifferentialGeometry

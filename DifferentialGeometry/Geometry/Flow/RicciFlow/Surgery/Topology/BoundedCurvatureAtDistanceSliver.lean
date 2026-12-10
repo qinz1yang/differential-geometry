@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Slic
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -23,7 +22,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
-    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
       (p₀ : CutoffParameters) (δbound ρbound : ℝ) {p : CutoffParameters}
@@ -38,7 +37,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       (∀ x, |(H.toHistory.event j).incoming.flow.scalar t x -
           (H.toHistory.event j).incoming.flow.scalar t₀ x| ≤
         (H.toHistory.event j).incoming.flow.scalar t y / 4) →
-      (∀ x (v : TangentSpace ThreeModel x),
+      (∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         ((H.toHistory.event j).incoming.flow.metric t₀).inner x v v ≤
           Real.exp 1 * ((H.toHistory.event j).incoming.flow.metric t).inner x v v) →
       (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1 C2 q t₀ →
@@ -75,7 +74,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
-    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
       (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -91,7 +90,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
       Λ ≤ G.flow.scalar t y * t₀ →
       (∀ x, |G.flow.scalar t x - G.flow.scalar t₀ x| ≤ G.flow.scalar t y / 4) →
-      (∀ x (v : TangentSpace ThreeModel x),
+      (∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (G.flow.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.metric t).inner x v v) →
       G.SpatiallyCanonicalBefore ε C1 C2 q t₀ →
       H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →

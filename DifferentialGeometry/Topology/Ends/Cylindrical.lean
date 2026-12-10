@@ -11,7 +11,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 open Set
 
@@ -206,4 +206,4 @@ theorem endCount_eq_card_of_finite_cylindrical_ends
   (endCount_eq_natCast_iff _).mpr
     (hasExactlyEnds_of_finite_cylindrical_ends C e he hopen hdisjoint hcore)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

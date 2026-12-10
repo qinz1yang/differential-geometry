@@ -11,14 +11,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Mea
 noncomputable section
 
 open Set Filter MeasureTheory MeasureTheory.Measure Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
-namespace DifferentialGeometry.BoundaryGeodesic
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary BoundaryTopology
-open MobiusBoundary Horospherical AsymptoticRays HorosphereProjection
-open EuclideanBoundary GeodesicFlow BoundaryMeasure
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary GeodesicFlow DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure
 
 variable {n m : ℕ}
 
@@ -70,7 +69,7 @@ def backwardEndpoint (v : Tangent m) : BoundaryH (m + 1) :=
 theorem continuous_backwardEndpoint : Continuous (backwardEndpoint (m := m)) := by
   apply isEmbedding_val.continuous_iff.mpr
   have hx : Continuous (fun v : Tangent m => v.1.val) :=
-    LorentzExtremal.continuous_val.comp continuous_fst
+    Orbifolds.continuous_val.comp continuous_fst
   have hξ : Continuous (fun v : Tangent m => v.2.val) :=
     isEmbedding_val.continuous.comp continuous_snd
   have hL := (ContinuousAction.continuous_lorB_pair.comp (hx.prodMk hξ)).neg
@@ -170,4 +169,4 @@ theorem endpoints_smul_standard (g : IsometryGroup m) :
   rw [endpoints_smul, endpoints_standard]
   rfl
 
-end DifferentialGeometry.BoundaryGeodesic
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

@@ -7,13 +7,12 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -28,5 +27,5 @@ theorem metricCovDeriv_succ_apply [IsManifold I 2 M]
       metricCovDerivStep (I := I) h j (metricCovDeriv (I := I) g h j) x := rfl
   rw [this, metricCovDerivStep_apply]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

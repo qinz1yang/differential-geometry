@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictEdgeComparison
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
+open DifferentialGeometry.Analysis.Calculus.Cutoff
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -14,14 +16,14 @@ section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Analysis.Calculus.Cutoff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem isClosed_marker_union {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} (hM : IsClosed M) (hV : IsClosed V) {m w : ι → X → ℝ}
@@ -185,7 +187,7 @@ end Generic
 
 section Carrier
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.isClosed_edgePiece {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -193,7 +195,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.isClosed_edgePiece {Δ : �
       (g : SmoothRiemannianMetric W.model W.Carrier)
       (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
     ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -273,8 +275,8 @@ end
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Analysis.Calculus.Cutoff DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -282,10 +284,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem one_sub_cfsRamp_eq_edgeHeightProfile (u : ℝ) :
     1 - cfsRamp edgeTransition 8 9 u = edgeHeightProfile u := by
@@ -304,7 +306,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 open Classical in
 def edgeBlockU (j : W.pieceInterior ⊤)
-    (y : BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)) : ℝ :=
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)) : ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if hj : j ∈ S.family.edgeB.centres then
@@ -313,7 +315,7 @@ def edgeBlockU (j : W.pieceInterior ⊤)
 
 open Classical in
 def edgeBlockV (j : W.pieceInterior ⊤)
-    (y : BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)) : ℝ :=
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)) : ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if hj : j ∈ S.family.edgeB.centres then
@@ -349,7 +351,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 open Classical in
 def edgeBlockU (j : W.pieceInterior ⊤)
-    (y : BlockSpace (fun _ : BoundaryMap.IntTag M Bscale F ⊕ Fin P.cusp.count => ℝ²)) : ℝ :=
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : LocalExport.IntTag M Bscale F ⊕ Fin P.cusp.count => ℝ²)) : ℝ :=
   letI := inducedMetricSpace M.metric
   letI := M.complete
   if hj : j ∈ F.edgeB.centres then
@@ -358,7 +360,7 @@ def edgeBlockU (j : W.pieceInterior ⊤)
 
 open Classical in
 def edgeBlockV (j : W.pieceInterior ⊤)
-    (y : BlockSpace (fun _ : BoundaryMap.IntTag M Bscale F ⊕ Fin P.cusp.count => ℝ²)) : ℝ :=
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : LocalExport.IntTag M Bscale F ⊕ Fin P.cusp.count => ℝ²)) : ℝ :=
   letI := inducedMetricSpace M.metric
   letI := M.complete
   if hj : j ∈ F.edgeB.centres then
@@ -366,8 +368,8 @@ def edgeBlockV (j : W.pieceInterior ⊤)
   else 0
 
 def heightT (x : W.pieceInterior ⊤) : ℝ :=
-  (BoundaryMap.boundaryOriginalMap P M Bscale F x.val (Sum.inl BoundaryMap.edgeTag)).fst 0 /
-    (BoundaryMap.boundaryOriginalMap P M Bscale F x.val (Sum.inl BoundaryMap.scaleTag)).snd
+  (LocalExport.boundaryOriginalMap P M Bscale F x.val (Sum.inl LocalExport.edgeTag)).fst 0 /
+    (LocalExport.boundaryOriginalMap P M Bscale F x.val (Sum.inl LocalExport.scaleTag)).snd
 
 def heightSet : Set (W.pieceInterior ⊤) :=
   {x | heightT P M Bscale F x ≤ 4 * Δ}
@@ -376,25 +378,25 @@ def edgePieceOriginal (M₂ : Set (W.pieceInterior ⊤)) : Set (W.pieceInterior 
   letI := inducedMetricSpace M.metric
   letI := M.complete
   {x | x ∈ M₂ ∧ x ∈ heightSet P M Bscale F ∧ ∃ i ∈ F.edgeB.centres,
-    edgeBlockV P M Bscale F i (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho i ∧
-      |edgeBlockU P M Bscale F i (BoundaryMap.boundaryOriginalMap P M Bscale F x.val)| < 4 * Δ * Bscale.rho i}
+    edgeBlockV P M Bscale F i (LocalExport.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho i ∧
+      |edgeBlockU P M Bscale F i (LocalExport.boundaryOriginalMap P M Bscale F x.val)| < 4 * Δ * Bscale.rho i}
 
 theorem edgeBlockU_V_boundaryOriginalMap (x : W.pieceInterior ⊤) (j : W.pieceInterior ⊤) :
     letI := inducedMetricSpace M.metric
     letI := M.complete
     j ∈ F.edgeB.centres →
-      edgeBlockU P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) =
+      edgeBlockU P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val) =
         Bscale.rho j * (F.edgeB.coord j x * F.edgeB.cutoff j x) ∧
-      edgeBlockV P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) =
+      edgeBlockV P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val) =
         Bscale.rho j * F.edgeB.cutoff j x := by
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
   intro hj
-  have hslot : ∀ t : BoundaryMap.IntTag M Bscale F,
-      BoundaryMap.boundaryOriginalMap P M Bscale F x.val (Sum.inl t) = BoundaryMap.interiorMapOn M Bscale F x t := by
+  have hslot : ∀ t : LocalExport.IntTag M Bscale F,
+      LocalExport.boundaryOriginalMap P M Bscale F x.val (Sum.inl t) = LocalExport.interiorMapOn M Bscale F x t := by
     intro t
-    change BoundaryMap.interiorMapW M Bscale F x.val t = _
-    rw [BoundaryMap.interiorMapW_val M Bscale F x]
+    change LocalExport.interiorMapW M Bscale F x.val t = _
+    rw [LocalExport.interiorMapW_val M Bscale F x]
   constructor
   · unfold edgeBlockU
     rw [dite_eq_left hj, hslot]
@@ -409,17 +411,17 @@ theorem edgeBlockU_V_boundaryOriginalMap (x : W.pieceInterior ⊤) (j : W.pieceI
 theorem heightT_eq (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace M.metric
     letI := M.complete
-    (BoundaryMap.boundaryOriginalMap P M Bscale F x.val (Sum.inl BoundaryMap.scaleTag)).snd = Bscale.rho x ∧
-      (BoundaryMap.boundaryOriginalMap P M Bscale F x.val (Sum.inl BoundaryMap.edgeTag)).fst 0 =
+    (LocalExport.boundaryOriginalMap P M Bscale F x.val (Sum.inl LocalExport.scaleTag)).snd = Bscale.rho x ∧
+      (LocalExport.boundaryOriginalMap P M Bscale F x.val (Sum.inl LocalExport.edgeTag)).fst 0 =
         Bscale.rho x * F.edgeBMarker x * F.edgeBHeight x := by
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
   constructor
-  · change (BoundaryMap.interiorMapW M Bscale F x.val BoundaryMap.scaleTag).snd = _
-    rw [BoundaryMap.interiorMapW_val M Bscale F x]
+  · change (LocalExport.interiorMapW M Bscale F x.val LocalExport.scaleTag).snd = _
+    rw [LocalExport.interiorMapW_val M Bscale F x]
     change Bscale.rho x * 1 = Bscale.rho x
     rw [mul_one]
-  · rw [BoundaryMap.boundaryOriginalMap_edgePrime_formula P M Bscale F x]
+  · rw [LocalExport.boundaryOriginalMap_edgePrime_formula P M Bscale F x]
     change ((Bscale.rho x * F.edgeBMarker x) •
       planeAxis (F.edgeBHeight x)) 0 = _
     simp [planeAxis_apply]
@@ -428,7 +430,7 @@ theorem smoothing_div_rho_lt_of_mem_heightSet (hΔ : 1 ≤ Δ) (x i : W.pieceInt
     letI := inducedMetricSpace M.metric
     letI := M.complete
     i ∈ F.edgeB.centres → x ∈ heightSet P M Bscale F →
-      edgeBlockV P M Bscale F i (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho i →
+      edgeBlockV P M Bscale F i (LocalExport.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho i →
       F.edgeB.smoothing x / Bscale.rho x < 401 / 100 * Δ := by
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
@@ -517,36 +519,36 @@ theorem continuous_edgeBlock
     letI := M.complete
     Continuous (heightT P M Bscale F) ∧ ∀ j ∈ F.edgeB.centres,
       Continuous (fun x : W.pieceInterior ⊤ =>
-        edgeBlockV P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val)) ∧
+        edgeBlockV P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val)) ∧
       Continuous (fun x : W.pieceInterior ⊤ =>
-        edgeBlockU P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val)) := by
+        edgeBlockU P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val)) := by
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
-  have hFc : Continuous fun x : W.pieceInterior ⊤ => BoundaryMap.boundaryOriginalMap P M Bscale F x.val :=
-    (BoundaryMap.boundaryOriginalMap_smooth P M Bscale F htransportBall htransportZero hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).continuous.comp
+  have hFc : Continuous fun x : W.pieceInterior ⊤ => LocalExport.boundaryOriginalMap P M Bscale F x.val :=
+    (LocalExport.boundaryOriginalMap_smooth P M Bscale F htransportBall htransportZero hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).continuous.comp
       continuous_subtype_val
-  have hslot : ∀ t, Continuous fun x : W.pieceInterior ⊤ => BoundaryMap.boundaryOriginalMap P M Bscale F x.val t :=
+  have hslot : ∀ t, Continuous fun x : W.pieceInterior ⊤ => LocalExport.boundaryOriginalMap P M Bscale F x.val t :=
     fun t => (PiLp.continuous_apply 2 _ t).comp hFc
   refine ⟨?_, fun j hj => ?_⟩
   · have h1 : Continuous fun x : W.pieceInterior ⊤ =>
-        (BoundaryMap.boundaryOriginalMap P M Bscale F x.val (Sum.inl BoundaryMap.edgeTag)).fst 0 :=
+        (LocalExport.boundaryOriginalMap P M Bscale F x.val (Sum.inl LocalExport.edgeTag)).fst 0 :=
       (PiLp.continuous_apply 2 (fun _ : Fin 2 => ℝ) 0).comp
         ((WithLp.continuous_fst (p := 2) (α := ℝ²) (β := ℝ)).comp (hslot _))
     have h2 : Continuous fun x : W.pieceInterior ⊤ =>
-        (BoundaryMap.boundaryOriginalMap P M Bscale F x.val (Sum.inl BoundaryMap.scaleTag)).snd :=
+        (LocalExport.boundaryOriginalMap P M Bscale F x.val (Sum.inl LocalExport.scaleTag)).snd :=
       (WithLp.continuous_snd (p := 2) (α := ℝ²) (β := ℝ)).comp (hslot _)
     exact h1.div h2 fun x => by
       rw [(heightT_eq P M Bscale F x).1]
       exact (Bscale.rho_pos x).ne'
-  let tj : BoundaryMap.IntTag M Bscale F ⊕ Fin P.cusp.count :=
+  let tj : LocalExport.IntTag M Bscale F ⊕ Fin P.cusp.count :=
     Sum.inl (Sum.inr (Sum.inr (Sum.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩)))
-  have hV' : (fun x : W.pieceInterior ⊤ => edgeBlockV P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val)) =
-      fun x => (BoundaryMap.boundaryOriginalMap P M Bscale F x.val tj).snd := by
+  have hV' : (fun x : W.pieceInterior ⊤ => edgeBlockV P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val)) =
+      fun x => (LocalExport.boundaryOriginalMap P M Bscale F x.val tj).snd := by
     funext x
     unfold edgeBlockV
     rw [dite_eq_left hj]
-  have hU' : (fun x : W.pieceInterior ⊤ => edgeBlockU P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val)) =
-      fun x => (BoundaryMap.boundaryOriginalMap P M Bscale F x.val tj).fst 0 := by
+  have hU' : (fun x : W.pieceInterior ⊤ => edgeBlockU P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val)) =
+      fun x => (LocalExport.boundaryOriginalMap P M Bscale F x.val tj).fst 0 := by
     funext x
     unfold edgeBlockU
     rw [dite_eq_left hj]
@@ -604,14 +606,14 @@ theorem isClosed_edgePiece_original {Δ : ℝ} (hΔ : 2 ≤ Δ) :
   have hVc : IsClosed (heightSet P M Bscale F) := isClosed_le hTc continuous_const
   have hblock := fun x j hj => edgeBlockU_V_boundaryOriginalMap P M Bscale F x j hj
   have hERRu : ∀ j ∈ F.edgeB.centres, ∀ x,
-      |edgeBlockU P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) -
+      |edgeBlockU P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val) -
         Bscale.rho j * (F.edgeB.coord j x * F.edgeB.cutoff j x)| <
         (1 / 1000 : ℝ) * Bscale.rho x := by
     intro j hj x
     rw [(hblock x j hj).1, sub_self, abs_zero]
     exact mul_pos (by norm_num) (Bscale.rho_pos x)
   have hERRv : ∀ j ∈ F.edgeB.centres, ∀ x,
-      |edgeBlockV P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) -
+      |edgeBlockV P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val) -
         Bscale.rho j * F.edgeB.cutoff j x| < (1 / 1000 : ℝ) * Bscale.rho x := by
     intro j hj x
     rw [(hblock x j hj).2, sub_self, abs_zero]
@@ -619,34 +621,34 @@ theorem isClosed_edgePiece_original {Δ : ℝ} (hΔ : 2 ≤ Δ) :
   have hFM : ∀ j ∈ F.edgeB.centres, ∀ x, dist x j < 100 * Δ * Bscale.rho j →
       |F.edgeB.coord j x| < 6 * Δ →
       F.edgeB.smoothing x / Bscale.rho x < 6 * Δ →
-      edgeBlockV P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho j := by
+      edgeBlockV P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho j := by
     intro j hj x hx hη ht
     rw [(hblock x j hj).2,
       F.edgeB.cutoff_eq_one_of_le hΔ0 hj (mem_ball.mpr hx)
         (le_of_lt (lt_trans hη (by linarith only [hΔ0])))
         (le_of_lt (lt_trans ht (by linarith only [hΔ0]))), mul_one]
   have hAM0 : ∀ j ∈ F.edgeB.centres, ∀ x, F.edgeB.cutoff j x = 0 →
-      |edgeBlockV P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val)| ≤ Bscale.rho j / 32 := by
+      |edgeBlockV P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val)| ≤ Bscale.rho j / 32 := by
     intro j hj x h0
     rw [(hblock x j hj).2, h0, mul_zero, abs_zero]
     exact div_nonneg (le_of_lt (Bscale.rho_pos j)) (by norm_num)
   have hEZ : ∀ x ∈ heightSet P M Bscale F, ∀ i ∈ F.edgeB.centres,
-      edgeBlockV P M Bscale F i (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho i →
-      |edgeBlockU P M Bscale F i (BoundaryMap.boundaryOriginalMap P M Bscale F x.val)| ≤ 4 * Δ * Bscale.rho i →
+      edgeBlockV P M Bscale F i (LocalExport.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho i →
+      |edgeBlockU P M Bscale F i (LocalExport.boundaryOriginalMap P M Bscale F x.val)| ≤ 4 * Δ * Bscale.rho i →
       F.edgeB.smoothing x / Bscale.rho x < 401 / 100 * Δ := by
     intro x hxV i hi hvi _
     exact smoothing_div_rho_lt_of_mem_heightSet P M Bscale F (le_trans (by norm_num) hΔ) x i hi hxV hvi
   have hEntry : ∀ x ∈ M₂, x ∈ heightSet P M Bscale F →
       (∃ j ∈ F.edgeB.centres,
-        edgeBlockV P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho j ∧
-        |edgeBlockU P M Bscale F j (BoundaryMap.boundaryOriginalMap P M Bscale F x.val)| < 3 * Δ * Bscale.rho j) →
+        edgeBlockV P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val) = Bscale.rho j ∧
+        |edgeBlockU P M Bscale F j (LocalExport.boundaryOriginalMap P M Bscale F x.val)| < 3 * Δ * Bscale.rho j) →
       x ∈ edgePieceOriginal P M Bscale F M₂ := by
     intro x hx hxV ⟨j, hj, hvj, huj⟩
     exact ⟨hx, hxV, j, hj, hvj,
       lt_trans huj (mul_lt_mul_of_pos_right (by linarith only [hΔ0]) (Bscale.rho_pos j))⟩
   have hres := hK W g M.metric M.inner_le Bscale.rho Bscale.rho_pos
     hscaleIndex (c₃ := 1 / 1000) hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 (by norm_num)
-    hσL hbη h3b hbH hLΛ hμΔ oM F (fun x => BoundaryMap.boundaryOriginalMap P M Bscale F x.val) id
+    hσL hbη h3b hbH hLΛ hμΔ oM F (fun x => LocalExport.boundaryOriginalMap P M Bscale F x.val) id
     (edgeBlockU P M Bscale F) (edgeBlockV P M Bscale F) hERRu hERRv hFM hAM0
     M₂ (heightSet P M Bscale F) (edgePieceOriginal P M Bscale F M₂) hM hVc
     (fun j hj => ((hc j hj).1).continuousOn) (fun j hj => ((hc j hj).2).continuousOn) hM₂

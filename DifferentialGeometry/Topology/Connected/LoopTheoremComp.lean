@@ -93,7 +93,6 @@ public section
 set_option autoImplicit false
 open Set Topology
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Topology
 
 theorem connectedComponentIn_range_family_torus {E : Type*} [TopologicalSpace E] [T2Space E]
     {ι : Type} [Finite ι] [TopologicalSpace ι] [DiscreteTopology ι]

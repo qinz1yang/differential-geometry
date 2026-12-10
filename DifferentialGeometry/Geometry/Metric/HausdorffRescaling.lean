@@ -9,7 +9,7 @@ noncomputable section
 open Set Metric
 open scoped Pointwise ENNReal
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem hausdorffEDist_smul₀
     {𝕜 E : Type*} [NormedDivisionRing 𝕜] [SeminormedAddCommGroup E]
@@ -69,4 +69,4 @@ theorem hausdorffEDist_rescaled_closedBall
   rw [← image_inter_preimage, ← image_inter_preimage, hpre]
   exact hausdorffEDist_rescaled_image o hr _ _
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

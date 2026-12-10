@@ -18,12 +18,10 @@ open scoped Manifold ContDiff Topology ENNReal NNReal InnerProductSpace RealInne
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.TensorField
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -49,14 +47,14 @@ def dirichletEnergyVariation
       (g t).inner x
         (gradientFun (I := EnergyVariation.halfSpaceModel n) (g t) u.toFun x)
         (gradientFun (I := EnergyVariation.halfSpaceModel n) (g t) v.toFun x)
-    ∂(riemannianVolumeMeasure (I := EnergyVariation.halfSpaceModel n) (M := M) (g t))
+    ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := EnergyVariation.halfSpaceModel n) (M := M) (g t))
 
 omit [T2Space M] [CompactSpace M] in
 private theorem deriv_gradient_inner_self
     {q : SmoothRiemannianMetric (EnergyVariation.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (u : SmoothScalarDirichlet q) (x : M) :
     deriv (fun s => (G.metric s).inner x
       (gradientFun (I := EnergyVariation.halfSpaceModel n) (G.metric s) u.toFun x)
@@ -93,9 +91,9 @@ private theorem deriv_gradient_inner_self
 
 theorem hasDerivAt_dirichletEnergy_self
     {q : SmoothRiemannianMetric (EnergyVariation.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (u : SmoothScalarDirichlet q) :
     HasDerivAt (fun s => dirichletEnergy (G.metric s) u u)
       (dirichletEnergyVariation G.metric t u u) t := by
@@ -132,7 +130,7 @@ theorem abs_dirichletEnergyVariation_self_le
     (gradientFun (I := EnergyVariation.halfSpaceModel n) (g t) u.toFun x)
     (gradientFun (I := EnergyVariation.halfSpaceModel n) (g t) u.toFun x)
   have hint : Integrable (fun x => (C + (1 / 2) * B) * e x)
-      (riemannianVolumeMeasure (I := EnergyVariation.halfSpaceModel n) (M := M) (g t)) :=
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := EnergyVariation.halfSpaceModel n) (M := M) (g t)) :=
     (dirichletEnergy_integrable (g t) u u).const_mul _
   have hb := norm_integral_le_of_norm_le hint (f := fun x =>
     -deriv (fun s => (g s).inner x) t
@@ -163,9 +161,9 @@ theorem abs_dirichletEnergyVariation_self_le
 
 theorem exists_dirichletEnergyVariation_bound
     {q : SmoothRiemannianMetric (EnergyVariation.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hreg : K ⊆ D.regular) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ K, ∀ u : SmoothScalarDirichlet q,
       |dirichletEnergyVariation G.metric t u u| ≤ C * dirichletEnergy (G.metric t) u u := by
@@ -188,9 +186,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 theorem differentiableAt_dirichletFinEnergy
     {q : SmoothRiemannianMetric (EnergyVariation.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (J : V →ₗ[ℝ] SmoothScalarDirichlet q) :
     DifferentiableAt ℝ (fun s => dirichletFinEnergy (G.metric s) J) t := by
   apply differentiableAt_clm_apply.mpr
@@ -211,9 +209,9 @@ theorem differentiableAt_dirichletFinEnergy
 
 theorem hasDerivWithinAt_dirichletFinEnergy
     {q : SmoothRiemannianMetric (EnergyVariation.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
     {γ : ℝ → V} {v : V} {S : Set ℝ} (hγ : HasDerivWithinAt γ v S t) :
     HasDerivWithinAt
@@ -240,9 +238,9 @@ theorem hasDerivWithinAt_dirichletFinEnergy
 
 theorem hasDerivWithinAt_dirichletGalerkin_energy
     {q : SmoothRiemannianMetric (EnergyVariation.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := EnergyVariation.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := EnergyVariation.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
     (X : Cₛ^∞⟮EnergyVariation.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (EnergyVariation.halfSpaceModel n) : M → Type _)⟯) (a : ℝ)

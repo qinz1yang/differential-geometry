@@ -41,6 +41,9 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -51,17 +54,17 @@ open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
-def OrientedBallEmbedding.toBallChart {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U]
+def Reconstruction.OrientedBallEmbedding.toBallChart {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U]
     [IsManifold ThreeModel ∞ U] {o : ManifoldOrientation ThreeModel U 3}
     (e : OrientedBallEmbedding U o) : BallChart 3 (𝓡 3) U where
   chart := e.chart
   closedBall_subset_source := e.closedBall_subset_source
 
-theorem OrientedBallEmbedding.comp_chart_apply {U : Type u} [TopologicalSpace U]
+theorem Reconstruction.OrientedBallEmbedding.comp_chart_apply {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     {o : ManifoldOrientation ThreeModel U 3} (e : OrientedBallEmbedding U o)
     (Φ : Diffeomorph ThreeModel ThreeModel U U ∞) (x : ThreeSpace) :
@@ -71,7 +74,7 @@ theorem OrientedBallEmbedding.comp_chart_apply {U : Type u} [TopologicalSpace U]
   rw [OpenPartialHomeomorph.trans_apply]
   rfl
 
-theorem OrientedBallEmbedding.preserves_orientation_comp {U : Type u} [TopologicalSpace U]
+theorem Reconstruction.OrientedBallEmbedding.preserves_orientation_comp {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     {o : ManifoldOrientation ThreeModel U 3} (e : OrientedBallEmbedding U o)
     (Φ : Diffeomorph ThreeModel ThreeModel U U ∞) (hΦ : Φ.preservesOrientation o o) :
@@ -119,16 +122,16 @@ theorem OrientedBallEmbedding.preserves_orientation_comp {U : Type u} [Topologic
         (NormedSpace.fromTangentSpace x).symm.toLinearEquiv).orientation) =
     o.orientation (e.chart x) at hpres
   rw [hL, OrientedBallEmbedding.comp_chart_apply e Φ x,
-    ← DifferentialGeometry.VectorBundle.map_orientation_trans_between A B, hpres,
+    ← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between A B, hpres,
     hΦ (e.chart x)]
 
-theorem OrientedBallEmbedding.isCompact_closedBall_image {U : Type u} [TopologicalSpace U]
+theorem Reconstruction.OrientedBallEmbedding.isCompact_closedBall_image {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     {o : ManifoldOrientation ThreeModel U 3} (e : OrientedBallEmbedding U o) :
     IsCompact (e.chart '' Metric.closedBall (0 : ThreeSpace) 1) :=
   e.toBallChart.isCompact_closedBall_image
 
-def OrientedBallEmbedding.comp {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U]
+def Reconstruction.OrientedBallEmbedding.comp {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U]
     [IsManifold ThreeModel ∞ U] {o : ManifoldOrientation ThreeModel U 3}
     (e : OrientedBallEmbedding U o) (Φ : Diffeomorph ThreeModel ThreeModel U U ∞)
     (hΦ : Φ.preservesOrientation o o) : OrientedBallEmbedding U o where
@@ -143,7 +146,7 @@ def OrientedBallEmbedding.comp {U : Type u} [TopologicalSpace U] [ChartedSpace T
 
 def orientedBallChartIsotopicAwayFromCompact {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (b b' : OrientedBallEmbedding U o) (C : Set U) :
+    (o : ManifoldOrientation ThreeModel U 3) (b b' : Reconstruction.OrientedBallEmbedding U o) (C : Set U) :
     Prop :=
   ∃ (J : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞) (K : Set U),
     IsCompact K ∧ Disjoint K C ∧ J 0 = Diffeomorph.refl ThreeModel U ∞ ∧
@@ -157,7 +160,7 @@ def orientedBallChartIsotopicAwayFromCompact {U : Type u} [TopologicalSpace U]
 def orientedBallChartStraighteningAwayFromCompact : Prop :=
   ∀ (U : Type u) [TopologicalSpace U] [ChartedSpace ThreeSpace U]
     [IsManifold ThreeModel ∞ U] [T2Space U] [ConnectedSpace U]
-    (o : ManifoldOrientation ThreeModel U 3) (b b' : OrientedBallEmbedding U o) (C : Set U),
+    (o : ManifoldOrientation ThreeModel U 3) (b b' : Reconstruction.OrientedBallEmbedding U o) (C : Set U),
     IsCompact C →
     Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C →
     Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C →
@@ -266,7 +269,7 @@ private lemma exists_orientedAmbientIsotopy_matching_finset
     {ι : Type u} {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     [T2Space U] [ConnectedSpace U] (o : ManifoldOrientation ThreeModel U 3)
-    (E E' : ι → OrientedBallEmbedding U o)
+    (E E' : ι → Reconstruction.OrientedBallEmbedding U o)
     (hdisj : ∀ i j, i ≠ j →
       Disjoint ((E i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
         ((E j).chart '' Metric.closedBall (0 : ThreeSpace) 1))
@@ -294,7 +297,7 @@ private lemma exists_orientedAmbientIsotopy_matching_finset
       Diffeomorph.preservesOrientation_refl o, fun i hi => by simp at hi⟩
   · intro a l ha ih E E' hdisj hdisj'
     obtain ⟨H, K, hH0, hHc, hHi, hK, hKfix, hKfixi, hH1o, hmatch⟩ := ih E E' hdisj hdisj'
-    let Ba : OrientedBallEmbedding U o := (E a).comp (H 1) hH1o
+    let Ba : Reconstruction.OrientedBallEmbedding U o := (E a).comp (H 1) hH1o
     let C : Set U := ⋃ i : {i : ι // i ∈ l},
       (E' i.1).chart '' Metric.closedBall (0 : ThreeSpace) 1
     have hC : IsCompact C := by
@@ -323,7 +326,7 @@ private lemma exists_orientedAmbientIsotopy_matching_finset
     have hBa : Ba.chart '' Metric.closedBall (0 : ThreeSpace) 1 =
         H 1 '' ((E a).chart '' Metric.closedBall (0 : ThreeSpace) 1) := by
       have hfun : (Ba.chart : ThreeSpace → U) = ⇑(H 1) ∘ ⇑((E a).chart) :=
-        funext fun x => OrientedBallEmbedding.comp_chart_apply (E a) (H 1) x
+        funext fun x => Reconstruction.OrientedBallEmbedding.comp_chart_apply (E a) (H 1) x
       rw [hfun, Set.image_comp]
     have hdisjBa : Disjoint (Ba.chart '' Metric.closedBall (0 : ThreeSpace) 1) C := by
       rw [hBa, Set.disjoint_left]
@@ -378,7 +381,7 @@ theorem ballEmbeddingAmbientIsotopic_of_orientedBallChartStraighteningAwayFromCo
     {ι : Type u} [Finite ι]
     {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     [T2Space U] [ConnectedSpace U] (o : ManifoldOrientation ThreeModel U 3)
-    (e e' : ι → OrientedBallEmbedding U o)
+    (e e' : ι → Reconstruction.OrientedBallEmbedding U o)
     (he : ∀ i j, i ≠ j →
       Disjoint ((e i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
         ((e j).chart '' Metric.closedBall (0 : ThreeSpace) 1))
@@ -396,7 +399,7 @@ theorem ballEmbeddingAmbientIsotopic_of_orientedBallChartStraighteningAwayFromCo
 theorem ballEmbeddingIsotopy_of_orientedBallChartStraighteningAwayFromCompact
     (h : orientedBallChartStraighteningAwayFromCompact.{u})
     (horient : isotopyPreservesOrientation.{u}) :
-    ballEmbeddingIsotopy.{u} := by
+    Reconstruction.ballEmbeddingIsotopy.{u} := by
   rw [Topology.ThreeManifold.ballEmbeddingIsotopy_iff_ambientIsotopic]
   intro ι _ U _ _ _ _ _ o e e' he he'
   exact ballEmbeddingAmbientIsotopic_of_orientedBallChartStraighteningAwayFromCompact
@@ -499,14 +502,14 @@ theorem not_ballChartStraighteningAwayFromCompact :
 
 theorem orientedBallChartIsotopicAwayFromCompact_self {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    {o : ManifoldOrientation ThreeModel U 3} (b : OrientedBallEmbedding U o) (C : Set U) :
+    {o : ManifoldOrientation ThreeModel U 3} (b : Reconstruction.OrientedBallEmbedding U o) (C : Set U) :
     orientedBallChartIsotopicAwayFromCompact o b b C :=
   ⟨fun _ => Diffeomorph.refl ThreeModel U ∞, ∅, isCompact_empty, by simp, rfl,
     contMDiff_snd, contMDiff_snd, (fun _ _ _ => rfl), (fun _ _ _ => rfl), fun _ _ => rfl⟩
 
 theorem orientedBallChartIsotopicAwayFromCompact_of_eqOn_closedBall {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    {o : ManifoldOrientation ThreeModel U 3} (b b' : OrientedBallEmbedding U o) (C : Set U)
+    {o : ManifoldOrientation ThreeModel U 3} (b b' : Reconstruction.OrientedBallEmbedding U o) (C : Set U)
     (h : ∀ x ∈ Metric.closedBall (0 : ThreeSpace) 1, b'.chart x = b.chart x) :
     orientedBallChartIsotopicAwayFromCompact o b b' C :=
   ⟨fun _ => Diffeomorph.refl ThreeModel U ∞, ∅, isCompact_empty, by simp, rfl,
@@ -515,7 +518,7 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_eqOn_closedBall {U : Type u}
 
 theorem ballChartIsotopicAwayFromCompact_of_orientedBallChartIsotopicAwayFromCompact
     {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    {o : ManifoldOrientation ThreeModel U 3} {b b' : OrientedBallEmbedding U o} {C : Set U}
+    {o : ManifoldOrientation ThreeModel U 3} {b b' : Reconstruction.OrientedBallEmbedding U o} {C : Set U}
     (h : orientedBallChartIsotopicAwayFromCompact o b b' C) :
     Topology.ThreeManifold.ballChartIsotopicAwayFromCompact b.toBallChart b'.toBallChart C := by
   obtain ⟨J, K, hK, hKC, hJ0, hJc, hJi, hfix, hfixi, hmatch⟩ := h
@@ -524,19 +527,19 @@ theorem ballChartIsotopicAwayFromCompact_of_orientedBallChartIsotopicAwayFromCom
 theorem orientedBallChartStraighteningAwayFromCompact_hypotheses_satisfiable {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     (o : ManifoldOrientation ThreeModel U 3)
-    (b : OrientedBallEmbedding U o) :
-    ∃ (b' : OrientedBallEmbedding U o) (C : Set U), IsCompact C ∧
+    (b : Reconstruction.OrientedBallEmbedding U o) :
+    ∃ (b' : Reconstruction.OrientedBallEmbedding U o) (C : Set U), IsCompact C ∧
       Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C ∧
       Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C ∧
       orientedBallChartIsotopicAwayFromCompact o b b' C :=
   ⟨b, ∅, isCompact_empty, by simp, by simp,
     orientedBallChartIsotopicAwayFromCompact_self b ∅⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
 
 theorem isotopyPreservesOrientation_satisfiable {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
@@ -562,4 +565,4 @@ theorem isotopyPreservesOrientation_of_eqOn_compl_of_isCompact {U : Type u} [Top
   refine Diffeomorph.preservesOrientation_of_eventuallyEq_id (x₀ := x) (J t) ?_
   exact Filter.eventuallyEq_of_mem hmem fun y hy => hfix t hy
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold

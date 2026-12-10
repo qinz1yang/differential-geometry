@@ -10,7 +10,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -85,6 +85,6 @@ theorem ptRes_eq_zero_of_exists [ConnectedSpace M] (hn : 1 ≤ n) (c : singularH
 
 end charted
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

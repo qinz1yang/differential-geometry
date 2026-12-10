@@ -24,7 +24,7 @@ theorem metricFiberCompatible_of_foldPairs
     (g : SmoothRiemannianMetric I X)
     (N : TopologicalSpace.Opens X) (F : N → M) (hF : IsLocalDiffeomorph I I ∞ F)
     (hpair : ∀ y y' : N, F y = F y' → ∃ γ : X ≃ₘ⟮I, I⟯ X,
-      Diffeomorph.pullbackMetric g γ = g ∧ γ (y : X) = (y' : X) ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g γ = g ∧ γ (y : X) = (y' : X) ∧
         ∃ U : TopologicalSpace.Opens X, (y : X) ∈ U ∧
           ∃ hUN : (U : Set X) ⊆ N, ∃ hmaps : Set.MapsTo γ (U : Set X) N,
             ∀ z : U, F ⟨γ (z : X), hmaps z.property⟩ =
@@ -86,7 +86,7 @@ theorem metricFiberCompatible_of_foldPairs
     (g.restrictOpen N).inner y' (B.symm v) (B.symm w)
   rw [SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner]
   erw [hinv, hinv]
-  have hiso := Diffeomorph.pullbackMetric_inner g γ (y : X) (A.symm v) (A.symm w)
+  have hiso := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner g γ (y : X) (A.symm v) (A.symm w)
   rw [hmetric, hγ] at hiso
   exact hiso
 

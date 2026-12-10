@@ -28,7 +28,7 @@ noncomputable section
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   {e : B → X} (c : TwoSidedCollar e)
@@ -218,4 +218,4 @@ theorem injective_fundamentalGroup_map_domain {K : Set X} [PathConnectedSpace K]
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]
   exact congrArg CategoryTheory.End.asHom hpq
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

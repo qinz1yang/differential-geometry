@@ -28,11 +28,11 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -64,7 +64,7 @@ theorem exists_curvDerivNorm_bound_of_compactSpace
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     [CompactSpace M] (g : SmoothRiemannianMetric I M) (K : ℕ) :
-    ∃ B : ℝ, ∀ k ≤ K, ∀ x : M, curvDerivNorm k g x ≤ B := by
+    ∃ B : ℝ, ∀ k ≤ K, ∀ x : M, Curvature.CurvatureOperator.Derivatives.curvDerivNorm k g x ≤ B := by
   obtain ⟨B, hB⟩ := exists_curvDerivNorm_bound_of_isCompact g K isCompact_univ
   exact ⟨B, fun k hk x => hB k hk x (mem_univ x)⟩
 
@@ -83,7 +83,7 @@ theorem exists_finite_cheeger_gromov_limit_of_real_family
       riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (M a) (gM a)
         (riemannianBallOf (gM a) x r))
     (αR : ℝ → ℝ) (hcurv : ∀ R > 0, ∀ a ≥ αR R, ∀ x : M a, ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (gM a) x R, curvDerivNorm k (gM a) y ≤ A R)
+      ∀ y ∈ riemannianBallOf (gM a) x R, Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (gM a) y ≤ A R)
     {η H : ℝ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hH : Tendsto H atTop atTop)
     (hsec : ∀ a ≥ α₀, ∀ x : M a, ∀ y ∈ riemannianBallOf (gM a) x (H a),
       SectionalBoundedBelowAt (gM a) y (-η a))
@@ -108,7 +108,7 @@ theorem exists_finite_cheeger_gromov_limit_of_real_family
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (gM (α (φ i)))
               ((j i : N → M (α (φ i))) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -154,7 +154,7 @@ theorem exists_finite_cheeger_gromov_limit_C1_in_charts
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -170,7 +170,7 @@ theorem exists_finite_cheeger_gromov_limit_C1_in_charts
         ∀ (ψ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
             (EuclideanSpace ℝ (Fin n)) N K) (L : Set (EuclideanSpace ℝ (Fin n))),
           IsCompact L → L ⊆ ψ.source →
-          MapCPConvergenceOn L 1
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L 1
             (fun i => pullbackMetricCoefficients (g (φ i)) ((j i : N → X (φ i)) ∘ ψ))
             (fun u => (G.inner (ψ u) : EuclideanSpace ℝ (Fin n) →L[ℝ]
                 EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ).bilinearComp
@@ -184,4 +184,4 @@ theorem exists_finite_cheeger_gromov_limit_C1_in_charts
   exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hpt, fun ψ L hL hLψ =>
     (hcharts ψ L hL hLψ).mono_order (by omega)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

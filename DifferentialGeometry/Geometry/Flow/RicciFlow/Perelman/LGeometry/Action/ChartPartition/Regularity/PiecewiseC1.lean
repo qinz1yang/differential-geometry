@@ -16,7 +16,6 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,11 +25,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
@@ -82,7 +81,7 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one
       simpa only [extChartAt_source] using hsrc i (hshift hr))
   have hlocal : IsLocalMinOn
       (lChartAction S D T (t i.castSucc) (p i))
-      (sameTimeEnds (u i)) (u i) :=
+      (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u i)) (u i) :=
     lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer S hS.smoothMetric hSc T a b t ht.monotone
       ht0 htlast p gamma hgamma u hsrc hrep hreg hmin i hpos
   exact (lChartAction_minimizer_contDiffOn_one S hS T (t i.castSucc) (p i) hL

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGl
 public section
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold
 

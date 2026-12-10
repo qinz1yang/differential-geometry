@@ -36,7 +36,7 @@ theorem gradientFun_metricInner_self_eq_zero_of_covariantDerivative_eq_zero
   change mfderiv I 𝓘(ℝ, ℝ)
     (fun y => g.inner y (V y) (V y)) x z = 0
   obtain ⟨W, hW, _⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply
+    TensorNabla.exists_cov_zero_at_apply
       (I := I) (leviCivitaConnection g) x z
   have hm := IsMetricCompatible.mvfderiv_inner
     (leviCivitaConnection_isMetricCompatible g) (x := x) (W x)

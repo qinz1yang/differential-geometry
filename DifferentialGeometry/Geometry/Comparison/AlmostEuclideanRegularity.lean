@@ -16,9 +16,8 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison (euclideanUnitBallVolume)
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Comparison.Volume.Model (euclideanUnitBallVolume)
+open DifferentialGeometry.Geometry.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -76,7 +75,7 @@ theorem metricScalarAt_le_of_almost_euclidean_balls
   have hE := hEuc z hzball ρ hρ0 hρr0
   have hpi : 3 < Real.pi := Real.pi_gt_three
   have hcoef : 1 ≤ (1 - ε) * euclideanUnitBallVolume 3 := by
-    rw [euclideanUnitBallVolume_three_eq]
+    rw [Comparison.Volume.euclideanUnitBallVolume_three_eq]
     nlinarith
   have hle : ENNReal.ofReal (ρ ^ 3) ≤
       ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) := by

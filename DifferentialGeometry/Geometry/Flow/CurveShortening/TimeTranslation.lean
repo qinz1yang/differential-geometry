@@ -8,7 +8,7 @@ public section
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -60,7 +60,7 @@ theorem IsSolutionOn.time_translate {c : CurveMap M}
     rw [velocity_time_translate τ hmap htime (hK t ht)]
     exact hc.equation x (t + τ) (hmap ht)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -69,7 +69,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -96,6 +96,6 @@ theorem parabolic_equation_time_translate {c : CurveMap M}
   rw [velocity_time_translate τ hmap htime (hK t ht)]
   exact heq x (t + τ) (hmap ht)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

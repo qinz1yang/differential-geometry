@@ -559,7 +559,6 @@ private theorem positive_on_ball_of_positive
 
 end DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Analysis
 
 theorem DifferentialGeometry.Analysis.planar_hopf_inward_pos
     {A : ℂ → Matrix (Fin 2) (Fin 2) ℝ}

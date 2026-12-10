@@ -17,13 +17,12 @@ noncomputable section
 open Bundle
 open scoped Bundle Manifold ContDiff ENNReal Topology BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
-open Exponential
-open Variation
+
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 universe u uE uH
 
@@ -36,8 +35,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E]
   [T2Space (TangentBundle I M)] in
 noncomputable def intrinsicMetricJet
@@ -56,8 +55,8 @@ noncomputable def intrinsicMetricJet
         (intrinsicLaunchJet (I := I) g hEnorm p u a b i (r, 1))
         (intrinsicLaunchJet (I := I) g hEnorm p u a b (n - i) (r, 1))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E]
   [T2Space (TangentBundle I M)] in
 @[simp]
@@ -77,16 +76,16 @@ theorem intrinsicMetricJet_zero
         (intrinsicLaunchJ (I := I) g hEnorm p u a b (r, 1)) := by
   simp only [intrinsicMetricJet, Nat.zero_add, Finset.sum_range_one,
     Nat.choose_zero_right, Nat.cast_one, one_mul, Nat.zero_sub]
-  let hMetric : IsMetricNorm (I := I) (M := M) g := by
-    unfold IsMetricNorm
+  let hMetric : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
+    unfold DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
     exact hEnorm
   have hzero : intrinsicLaunchJet (I := I) g hEnorm p u a b 0 (r, 1) =
       intrinsicLaunchJ (I := I) g hEnorm p u a b (r, 1) := by
     exact intrinsicLaunchJet_zero (I := I) g hMetric p u a b (r, 1)
   rw [hzero]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E]
   [T2Space (TangentBundle I M)] in
 theorem intrinsicMetric_line
@@ -98,77 +97,77 @@ theorem intrinsicMetric_line
     (hEnorm : ∀ x : M, ∀ v : TangentSpace I x,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (z a b : E) (r : Real) :
-    intrinsicFrameMetric (I := I) g hEnorm p (z + r • a) b b =
+    Coordinates.intrinsicFrameMetric (I := I) g hEnorm p (z + r • a) b b =
       intrinsicMetricJet (I := I) g hEnorm p
         (tangentSpaceModelContinuousLinearEquiv (I := I) p
-          (normalFrame (I := I) g p z))
+          (NormalCoordinates.normalFrame (I := I) g p z))
         (tangentSpaceModelContinuousLinearEquiv (I := I) p
-          (normalFrame (I := I) g p a))
+          (NormalCoordinates.normalFrame (I := I) g p a))
         (tangentSpaceModelContinuousLinearEquiv (I := I) p
-          (normalFrame (I := I) g p b)) 0 r := by
-  let hMetric : IsMetricNorm (I := I) (M := M) g := by
-    unfold IsMetricNorm
+          (NormalCoordinates.normalFrame (I := I) g p b)) 0 r := by
+  let hMetric : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
+    unfold DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
     exact hEnorm
   have hJ :
       intrinsicLaunchJ (I := I) g hEnorm p
           (tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p z))
+            (NormalCoordinates.normalFrame (I := I) g p z))
           (tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p a))
+            (NormalCoordinates.normalFrame (I := I) g p a))
           (tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p b)) (r, 1) =
-        intrinsicJacobi (I := I) g hEnorm p
+            (NormalCoordinates.normalFrame (I := I) g p b)) (r, 1) =
+        Variation.intrinsicJacobi (I := I) g hEnorm p
           (show TangentSpace I p from
             tangentSpaceModelContinuousLinearEquiv (I := I) p
-                (normalFrame (I := I) g p z) +
+                (NormalCoordinates.normalFrame (I := I) g p z) +
               r • tangentSpaceModelContinuousLinearEquiv (I := I) p
-                (normalFrame (I := I) g p a))
+                (NormalCoordinates.normalFrame (I := I) g p a))
           (show TangentSpace I p from
             tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p b)) 1 := by
+              (NormalCoordinates.normalFrame (I := I) g p b)) 1 := by
     convert intrinsicLaunchJ_at (I := I) g hMetric p
       (tangentSpaceModelContinuousLinearEquiv (I := I) p
-        (normalFrame (I := I) g p z))
+        (NormalCoordinates.normalFrame (I := I) g p z))
       (tangentSpaceModelContinuousLinearEquiv (I := I) p
-        (normalFrame (I := I) g p a))
+        (NormalCoordinates.normalFrame (I := I) g p a))
       (tangentSpaceModelContinuousLinearEquiv (I := I) p
-        (normalFrame (I := I) g p b)) r 1 using 1
+        (NormalCoordinates.normalFrame (I := I) g p b)) r 1 using 1
   have hu :
       (show TangentSpace I p from
         tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p z) +
+            (NormalCoordinates.normalFrame (I := I) g p z) +
           r • tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p a)) =
-        normalFrame (I := I) g p z + r • normalFrame (I := I) g p a := by
+            (NormalCoordinates.normalFrame (I := I) g p a)) =
+        NormalCoordinates.normalFrame (I := I) g p z + r • NormalCoordinates.normalFrame (I := I) g p a := by
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) p).injective
     exact tangentSpaceModelContinuousLinearEquiv_apply (I := I) p
-      (normalFrame (I := I) g p z + r • normalFrame (I := I) g p a)
+      (NormalCoordinates.normalFrame (I := I) g p z + r • NormalCoordinates.normalFrame (I := I) g p a)
   have hb :
       (show TangentSpace I p from
         tangentSpaceModelContinuousLinearEquiv (I := I) p
-          (normalFrame (I := I) g p b)) = normalFrame (I := I) g p b := by
+          (NormalCoordinates.normalFrame (I := I) g p b)) = NormalCoordinates.normalFrame (I := I) g p b := by
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) p).injective
     rfl
   have hbase :
       (show TangentSpace I p from
         tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p z) +
+              (NormalCoordinates.normalFrame (I := I) g p z) +
             r • tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p a) +
+              (NormalCoordinates.normalFrame (I := I) g p a) +
           (0 : Real) • tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p b)) =
-        normalFrame (I := I) g p z + r • normalFrame (I := I) g p a := by
+            (NormalCoordinates.normalFrame (I := I) g p b)) =
+        NormalCoordinates.normalFrame (I := I) g p z + r • NormalCoordinates.normalFrame (I := I) g p a := by
     have hmodel :
         tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p z) +
+              (NormalCoordinates.normalFrame (I := I) g p z) +
             r • tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p a) +
+              (NormalCoordinates.normalFrame (I := I) g p a) +
           (0 : Real) • tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p b) =
+            (NormalCoordinates.normalFrame (I := I) g p b) =
           tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p z) +
+              (NormalCoordinates.normalFrame (I := I) g p z) +
             r • tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p a) := by
+              (NormalCoordinates.normalFrame (I := I) g p a) := by
       rw [zero_smul, add_zero]
     have ht := congrArg
       (tangentSpaceModelContinuousLinearEquiv (I := I) p).symm hmodel
@@ -176,8 +175,8 @@ theorem intrinsicMetric_line
     rfl
   rw [intrinsicMetricJet_zero, intrinsic_metric_jacobi, hJ,
     intrinsicFrame_apply,
-    (normalFrame (I := I) g p).map_add,
-    (normalFrame (I := I) g p).map_smul]
+    (NormalCoordinates.normalFrame (I := I) g p).map_add,
+    (NormalCoordinates.normalFrame (I := I) g p).map_smul]
   unfold expMapIntrinsic intrinsicLaunch3
   rw [hu, hb]
   congr 3
@@ -185,8 +184,8 @@ theorem intrinsicMetric_line
     (fun v : TangentSpace I p => intrinsicGeodesic (I := I) g hMetric p v 1)
     hbase.symm using 1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E]
   [T2Space (TangentBundle I M)] in
 theorem intrinsicMetricJet_deriv
@@ -219,8 +218,8 @@ theorem intrinsicMetricJet_deriv
       (fun s : Real => ∑ i ∈ Finset.range (n + 1),
         (n.choose i : Real) *
           g.inner (f s 1)
-            (Variation.covFstIter (I := I) g f i V s 1)
-            (Variation.covFstIter (I := I) g f (n - i) V s 1)) =
+            (Comparison.Variation.Covariant.covFstIter (I := I) g f i V s 1)
+            (Comparison.Variation.Covariant.covFstIter (I := I) g f (n - i) V s 1)) =
         intrinsicMetricJet (I := I) g hEnorm p u a b n := by
     funext s
     simp only [intrinsicMetricJet, intrinsicLaunchJet, f, V]
@@ -228,15 +227,15 @@ theorem intrinsicMetricJet_deriv
       (∑ i ∈ Finset.range (n + 2),
         ((n + 1).choose i : Real) *
           g.inner (f r 1)
-            (Variation.covFstIter (I := I) g f i V r 1)
-            (Variation.covFstIter (I := I) g f (n + 1 - i) V r 1)) =
+            (Comparison.Variation.Covariant.covFstIter (I := I) g f i V r 1)
+            (Comparison.Variation.Covariant.covFstIter (I := I) g f (n + 1 - i) V r 1)) =
         intrinsicMetricJet (I := I) g hEnorm p u a b (n + 1) r := by
     simp only [intrinsicMetricJet, intrinsicLaunchJet, f, V]
   simpa only [hfun, hsum] using
-    Variation.hasDerivAt_binomial_inner_covFstIter (I := I) (f := f) g V hV n r 1
+    Comparison.Variation.hasDerivAt_binomial_inner_covFstIter (I := I) (f := f) g V hV n r 1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E]
   [T2Space (TangentBundle I M)] in
 theorem intrinsicMetricJet_iter
@@ -258,8 +257,8 @@ theorem intrinsicMetricJet_iter
       exact deriv_eq fun r =>
         intrinsicMetricJet_deriv (I := I) g hEnorm p u a b n r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E]
   [T2Space (TangentBundle I M)] in
 theorem intrinsicMetric_diag_jet
@@ -272,69 +271,69 @@ theorem intrinsicMetric_diag_jet
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (z a b : E) (n : Nat)
     (hsmooth :
-      ContDiffAt Real ∞ (intrinsicFrameMetric (I := I) g hEnorm p) z) :
-    iteratedFDeriv Real n (intrinsicFrameMetric (I := I) g hEnorm p) z
+      ContDiffAt Real ∞ (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) z) :
+    iteratedFDeriv Real n (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) z
         (fun _ => a) b b =
       intrinsicMetricJet (I := I) g hEnorm p
         (tangentSpaceModelContinuousLinearEquiv (I := I) p
-          (normalFrame (I := I) g p z))
+          (NormalCoordinates.normalFrame (I := I) g p z))
         (tangentSpaceModelContinuousLinearEquiv (I := I) p
-          (normalFrame (I := I) g p a))
+          (NormalCoordinates.normalFrame (I := I) g p a))
         (tangentSpaceModelContinuousLinearEquiv (I := I) p
-          (normalFrame (I := I) g p b)) n 0 := by
+          (NormalCoordinates.normalFrame (I := I) g p b)) n 0 := by
   have haff :
       ContDiffAt Real ∞ (fun r : Real => z + r • a) 0 :=
     (contDiff_const.add (contDiff_id.smul contDiff_const)).contDiffAt
   have hline :
       ContDiffAt Real ∞
         (fun r : Real =>
-          intrinsicFrameMetric (I := I) g hEnorm p (z + r • a)) 0 := by
+          Coordinates.intrinsicFrameMetric (I := I) g hEnorm p (z + r • a)) 0 := by
     have hsmooth0 :
-        ContDiffAt Real ∞ (intrinsicFrameMetric (I := I) g hEnorm p)
+        ContDiffAt Real ∞ (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p)
           (z + (0 : Real) • a) := by
       simpa only [zero_smul, add_zero] using hsmooth
     change ContDiffAt Real ∞
-      (intrinsicFrameMetric (I := I) g hEnorm p ∘ fun r : Real => z + r • a) 0
+      (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p ∘ fun r : Real => z + r • a) 0
     exact hsmooth0.comp 0 haff
   have hdiag :
       iteratedDeriv n
           (fun r : Real =>
-            intrinsicFrameMetric (I := I) g hEnorm p (z + r • a) b b) 0 =
+            Coordinates.intrinsicFrameMetric (I := I) g hEnorm p (z + r • a) b b) 0 =
         iteratedFDeriv Real n
-          (intrinsicFrameMetric (I := I) g hEnorm p) z
+          (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) z
           (fun _ => a) b b := by
     calc
       iteratedDeriv n
           (fun r : Real =>
-            intrinsicFrameMetric (I := I) g hEnorm p (z + r • a) b b) 0 =
+            Coordinates.intrinsicFrameMetric (I := I) g hEnorm p (z + r • a) b b) 0 =
           iteratedDeriv n
             (fun r : Real =>
-              intrinsicFrameMetric (I := I) g hEnorm p (z + r • a)) 0 b b :=
+              Coordinates.intrinsicFrameMetric (I := I) g hEnorm p (z + r • a)) 0 b b :=
         iteratedDeriv_apply₂ hline n b b
       _ = iteratedFDeriv Real n
-            (intrinsicFrameMetric (I := I) g hEnorm p) z
+            (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) z
             (fun _ => a) b b := by
         exact congrArg
           (fun B : E →L[Real] E →L[Real] Real => B b b)
           (iteratedDeriv_line hsmooth n)
   have hfun :
       (fun r : Real =>
-        intrinsicFrameMetric (I := I) g hEnorm p (z + r • a) b b) =
+        Coordinates.intrinsicFrameMetric (I := I) g hEnorm p (z + r • a) b b) =
         intrinsicMetricJet (I := I) g hEnorm p
           (tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p z))
+            (NormalCoordinates.normalFrame (I := I) g p z))
           (tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p a))
+            (NormalCoordinates.normalFrame (I := I) g p a))
           (tangentSpaceModelContinuousLinearEquiv (I := I) p
-            (normalFrame (I := I) g p b)) 0 := by
+            (NormalCoordinates.normalFrame (I := I) g p b)) 0 := by
     funext r
     exact intrinsicMetric_line (I := I) g hEnorm p z a b r
   rw [hfun, intrinsicMetricJet_iter] at hdiag
   exact hdiag.symm
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
 end

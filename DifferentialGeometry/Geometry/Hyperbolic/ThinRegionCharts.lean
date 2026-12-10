@@ -40,10 +40,10 @@ open scoped Manifold ContDiff Bundle ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open ProjectiveOrthogonalGroup (PO)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
@@ -52,21 +52,21 @@ local notation "K₂" => 𝓘(ℝ, Fin 2 → ℝ)
 local notation "J₂" => ModelWithCorners.prod K₂ 𝓘(ℝ, ℝ)
 
 local instance (Γ : Subgroup (PO 3 1)) : MulAction Γ H₃ :=
-  EquivariantMap.subAction (Nat.le_add_left 1 2) Γ
+  LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) Γ
 
 private local instance (Γ : Subgroup (PO 3 1)) : ContinuousConstSMul Γ H₃ :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul 2 ∞ (γ : PO 3 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul 2 ∞ (γ : PO 3 1)).continuous⟩
 
 private local instance (Γ : Subgroup (PO 3 1)) : ContMDiffConstSMul I₃ ∞ Γ H₃ :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul 2 ∞ (γ : PO 3 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul 2 ∞ (γ : PO 3 1)⟩
 
 private local instance (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] :
     ProperlyDiscontinuousSMul Γ H₃ :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) Γ
+  LorentzModel.Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) Γ
     (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))
 
 theorem thin_pair_preserved (Γ : Subgroup (PO 3 1)) (ξ η : BoundaryH 3)
-    (γ : CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) Γ {ξ, η}) :
+    (γ : LorentzModel.Cusps.CrossSections.endStabilizer (Nat.le_add_left 1 2) Γ {ξ, η}) :
     (poBoundaryMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1) ξ ∈ ({ξ, η} : Set (BoundaryH 3)) ∧
       (poBoundaryMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1) η ∈ ({ξ, η} : Set (BoundaryH 3)) := by
   have he := (ElementaryEnds.mem_setStabilizer (Nat.le_add_left 1 2) {ξ, η} γ).mp γ.property.2
@@ -94,8 +94,8 @@ private theorem thin_chart_transHomeomorph
     DifferentialGeometry.isLocalDiffeomorph_comp (f := A) (g := e) he hA
   exact ⟨B.toPartialDiffeomorph (hB.isLocalDiffeomorphOn B.source), rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_normalizedUniversalCoverThinRegionCharts :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -126,30 +126,30 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
       letI : IsCancelSMul σ.range H₃ :=
         isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let e := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
-      (∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (Nat.le_add_left 1 2) σ.range r)
+      (∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (Nat.le_add_left 1 2) σ.range r)
         (ξ : D.centers),
-        let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
-        letI : MulAction P H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) P
-        letI : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
+        let P := LorentzModel.Cusps.CrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
+        letI : MulAction P H₃ := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
+        letI : IsCancelSMul P H₃ := LorentzModel.isCancelSMul_subAction
           (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
         let S := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
         letI : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
         ∃ Φ : PartialDiffeomorph J₂ I (S × ℝ) M ∞,
           Φ.toOpenPartialHomeomorph = (D.horosphereGraphChart hΓ ξ).transHomeomorph e) ∧
       (∀ (ξ η : BoundaryH 3) (hne : ξ ≠ η) (r : ℝ),
-        let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range {ξ, η}
-        letI : MulAction P H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) P
+        let P := LorentzModel.Cusps.CrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range {ξ, η}
+        letI : MulAction P H₃ := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
         letI : DiscreteTopology P := isDiscrete_iff_discreteTopology.mp
           (hΓ.mono (show P ≤ σ.range from inf_le_left))
-        letI : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
+        letI : IsCancelSMul P H₃ := LorentzModel.isCancelSMul_subAction
           (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
         let hpair := thin_pair_preserved σ.range ξ η
         let S := {q : MulAction.orbitRel.Quotient P H₃ //
-          AxisGeometry.quotientAxisDistance 2 P ξ η hne hpair q = Real.arsinh 1}
-        letI : ChartedSpace (Fin 2 → ℝ) S := AxisGeometry.axisSectionChartedSpace 2 P ξ η hne hpair
+          LorentzModel.Geodesic.quotientAxisDistance 2 P ξ η hne hpair q = Real.arsinh 1}
+        letI : ChartedSpace (Fin 2 → ℝ) S := LorentzModel.Geodesic.axisSectionChartedSpace 2 P ξ η hne hpair
         ∃ Φ : PartialDiffeomorph J₂ I (S × ℝ) M ∞,
           Φ.toOpenPartialHomeomorph =
-            (OrbifoldThinRegions.axialGraphChart 2 σ.range ξ η hne (by decide) r).transHomeomorph e) := by
+            (LorentzModel.Orbifolds.axialGraphChart 2 σ.range ξ η hne (by decide) r).transHomeomorph e) := by
   intro gN ĝ hĝ i ρ σ
   let : DiscreteTopology ρ.range :=
     discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
@@ -182,23 +182,23 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp (hcomp p) (hπ p)
   constructor
   · intro r D ξ P
-    let : MulAction P H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) P
-    let : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
+    let : MulAction P H₃ := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
+    let : IsCancelSMul P H₃ := LorentzModel.isCancelSMul_subAction
       (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
     intro S
     let : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
     exact thin_chart_transHomeomorph (D.horosphereGraphChart hΓ ξ) e
       (D.isLocalDiffeomorph_horosphereGraphChart ξ) he
   · intro ξ η hne r P
-    let : MulAction P H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) P
+    let : MulAction P H₃ := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
     let : DiscreteTopology P := isDiscrete_iff_discreteTopology.mp
       (hΓ.mono (show P ≤ σ.range from inf_le_left))
-    let : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
+    let : IsCancelSMul P H₃ := LorentzModel.isCancelSMul_subAction
       (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
     intro hpair S
-    let : ChartedSpace (Fin 2 → ℝ) S := AxisGeometry.axisSectionChartedSpace 2 P ξ η hne hpair
+    let : ChartedSpace (Fin 2 → ℝ) S := LorentzModel.Geodesic.axisSectionChartedSpace 2 P ξ η hne hpair
     exact thin_chart_transHomeomorph
-      (OrbifoldThinRegions.axialGraphChart 2 σ.range ξ η hne (by decide) r) e
-      (OrbifoldThinRegions.isLocalDiffeomorph_axialGraphAmbientPoint 2 σ.range ξ η hne) he
+      (LorentzModel.Orbifolds.axialGraphChart 2 σ.range ξ η hne (by decide) r) e
+      (LorentzModel.Orbifolds.isLocalDiffeomorph_axialGraphAmbientPoint 2 σ.range ξ η hne) he
 
 end DifferentialGeometry.Geometry.Hyperbolic

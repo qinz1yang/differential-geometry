@@ -12,12 +12,12 @@ noncomputable section
 
 open Set Topology TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) {k : CarrierModel}
   [ChartedSpace k.Space P.QuotientSpace] [IsManifold k.model ∞ P.QuotientSpace]
@@ -156,4 +156,4 @@ def surgeryPresentation (O : ManifoldOrientation k.model P.QuotientSpace 3)
   externalPiece := external
   external_owned := hex
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

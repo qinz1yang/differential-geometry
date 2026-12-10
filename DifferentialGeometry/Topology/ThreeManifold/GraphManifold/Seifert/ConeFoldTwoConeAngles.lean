@@ -16,14 +16,14 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
 def angleTwoConeC (z : ℂ) : ℝ :=
-  halfArg (coneProfile σ.constK (σ.etaOne z)) ((σ.bridgeTwoC z).re + 3 / 2) (σ.bridgeTwoC z).im
+  DifferentialGeometry.Geometry.Euclidean.halfArg (coneProfile σ.constK (σ.etaOne z)) ((σ.bridgeTwoC z).re + 3 / 2) (σ.bridgeTwoC z).im
 
 theorem rotOne_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
     σ.rotOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
@@ -281,7 +281,7 @@ theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z �
     exact σ.bridgeTwoC_cone_pos hθ hz
   have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := -(3 / 2)) (b := 3 / 2) (by norm_num) hA₀pos hB
     hw hPd hP0 hH hpos
-  have he2 : (fun t : ℝ => σ.angleTwoConeC (γ t)) = fun t : ℝ => halfArg A₀
+  have he2 : (fun t : ℝ => σ.angleTwoConeC (γ t)) = fun t : ℝ => DifferentialGeometry.Geometry.Euclidean.halfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t)) (σ.wallTwo (γ t))
         (innerCofactor K (e t) η₁ (σ.cofTwoC (γ t)))).re - -(3 / 2))
       (DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t)) (σ.wallTwo (γ t))
@@ -332,6 +332,6 @@ theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z �
       exact mul_neg_of_pos_of_neg this hκneg
     exact div_neg_of_neg_of_pos this hsq
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

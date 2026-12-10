@@ -16,11 +16,13 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace TubeSystem
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type u} [TopologicalSpace M] (T : TubeSystem M)
 
@@ -107,7 +109,7 @@ private theorem neckTubeSystem_middleSphereSeparation :
 
 section CutSystem
 
-variable [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
 structure PuncturedCoreCutSystem (c : ConnectedComponents ↥T.core) : Type u where
   n : ℕ
@@ -125,11 +127,12 @@ structure PuncturedCoreCutSystem (c : ConnectedComponents ↥T.core) : Type u wh
   base : SimplyConnectedSpace ↥(W 0)
 
 namespace PuncturedCoreCutSystem
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] {T : TubeSystem M} {c : ConnectedComponents ↥T.core}
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] {T : TubeSystem M} {c : ConnectedComponents ↥T.core}
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 def toCutChain (d : T.PuncturedCoreCutSystem c) : T.PuncturedCoreCutChain c where
   n := d.n
   W := d.W
@@ -144,7 +147,7 @@ def toCutChain (d : T.PuncturedCoreCutSystem c) : T.PuncturedCoreCutChain c wher
   pathConnected_right := d.pathConnected_right
   terminal := d.terminal
 
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem simplyConnectedSpace_puncturedCoreComponent (d : T.PuncturedCoreCutSystem c) :
     SimplyConnectedSpace ↥(T.puncturedCoreComponent c) :=
   T.simplyConnectedSpace_puncturedCoreComponent_of_cutChain d.toCutChain d.base
@@ -155,9 +158,10 @@ end CutSystem
 
 end TubeSystem
 
-namespace SmoothCutCapTransition
+namespace Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem hasPuncturedCoreCutChain_of_isEmpty_index
     [IsEmpty E.trace.tubes.Index] [LocallyConnectedSpace ↥E.trace.tubes.core]
@@ -200,6 +204,6 @@ theorem hasPuncturedCoreCutSystem_of_componentwisePuncturedCoreOfParent
        terminal := ch.terminal
        base := hsc }⟩
 
-end SmoothCutCapTransition
+end Surgery.SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

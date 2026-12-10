@@ -11,10 +11,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}}
@@ -29,7 +29,7 @@ theorem MetricSmoothUpTo.timeTranslate {g : ℝ → P.Metric} {J J' : Set ℝ}
     hV.preimage (continuous_id.sub continuous_const), htV,
     (fun z i j => A (z.1 - a, z.2) i j), ?_, ?_⟩
   · intro i j
-    have hmap : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+    have hmap : ContMDiff (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ∞
         (fun z : ℝ × P.Carrier => (z.1 - a, z.2)) :=
       (contMDiff_fst.sub contMDiff_const).prodMk contMDiff_snd
     exact (hA i j).comp hmap.contMDiffOn (fun z hz => ⟨hz.1, hz.2⟩)
@@ -37,29 +37,29 @@ theorem MetricSmoothUpTo.timeTranslate {g : ℝ → P.Metric} {J J' : Set ℝ}
     exact hEq (s - a) ⟨hs.1, hJ hs.2⟩ x hx i j
 
 def translatedFlow
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier))
     (a : ℝ) :
-    SolutionFamily (I := ThreeModel) (M := P.Carrier) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) :=
   (S.timeShift (-a))
 
 private theorem translatedFlow_metric_eq
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier))
     (a : ℝ) :
     (translatedFlow S a).metric = fun t => S.metric (t - a) := rfl
 
-theorem translatedFlow_equation {D D' : RealTimeInterval}
-    {S : SolutionFamily (I := ThreeModel) (M := P.Carrier)}
-    (hS : IsSolutionOn S D) (a : ℝ)
+theorem translatedFlow_equation {D D' : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)}
+    (hS : RicciFlow.IsSolutionOn S D) (a : ℝ)
     (hcarrier : D'.carrier = {t | t - a ∈ D.carrier})
     (hregular : D'.regular = {t | t - a ∈ D.regular}) :
-    IsSolutionOn (translatedFlow S a) D' := by
-  apply isSolutionOn_cast (isSolutionOn_timeShift hS (-a))
+    RicciFlow.IsSolutionOn (translatedFlow S a) D' := by
+  apply RicciFlow.isSolutionOn_cast (RicciFlow.isSolutionOn_timeShift hS (-a))
   · rw [hcarrier]
     ext t
-    simp only [RealTimeInterval.timeShift_carrier, mem_ofPred_eq, sub_eq_add_neg]
+    simp only [Analysis.TimeInterval.RealTimeInterval.timeShift_carrier, mem_ofPred_eq, sub_eq_add_neg]
   · rw [hregular]
     ext t
-    simp only [RealTimeInterval.timeShift_regular, mem_ofPred_eq, sub_eq_add_neg]
+    simp only [Analysis.TimeInterval.RealTimeInterval.timeShift_regular, mem_ofPred_eq, sub_eq_add_neg]
 
 def IncomingSlab.timeTranslate {s e : ℝ} (G : P.IncomingSlab s e) (a : ℝ) :
     P.IncomingSlab (s + a) (e + a) where
@@ -136,4 +136,4 @@ theorem IncomingSlab.timeTranslate_singularEndpoint_iff {s e : ℝ}
     · linarith [ht.2]
     · simpa only [timeTranslate_riemannNorm, add_sub_cancel_right] using hx
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

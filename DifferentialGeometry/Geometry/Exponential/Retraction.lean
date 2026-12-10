@@ -11,7 +11,7 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -52,9 +52,9 @@ theorem injective_mfderiv_retractionGraph
   exact hv.trans ((congrArg (mfderiv (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F) p
     (retractionGraph e r x)) hvw).trans hw.symm)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Exponential
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -69,12 +69,12 @@ def retractionMetricOfRetraction (g : SmoothRiemannianMetric I M)
     (fun x : U => retractionGraph e r x) (contMDiff_retractionGraph he hr)
     (injective_mfderiv_retractionGraph he hr)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Exponential
 
 noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Exponential
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -134,9 +134,9 @@ private theorem retractionMetricOfRetraction_inner_map_aux
   change g.inner p v w + (euclideanMetric (E := F)).inner 0 0 0 = g.inner p v w
   rw [map_zero, add_zero]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Exponential
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -166,4 +166,4 @@ theorem exists_isometric_immersion_of_retraction
   exact ⟨retractionMetricOfRetraction g he hr, rfl,
     fun p v w => retractionMetricOfRetraction_inner_map_aux g he hr hEU hleft p v w⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Exponential

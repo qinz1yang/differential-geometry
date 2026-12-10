@@ -8,16 +8,15 @@ public section
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace CurveMap
+section
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem length_pos_of_immersed
@@ -65,19 +64,19 @@ theorem two_pi_le_mul_length_of_curvature_le_of_totalCurvature_ge [I.Boundaryles
     2 * Real.pi ≤ K * c.length g t :=
   h2π.trans (c.totalCurvature_le_mul_length_of_curvature_le g hc hi ht hK)
 
-end CurveMap
+end
 
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M]
   [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-namespace CurveMap
 
-end CurveMap
 
-namespace CurveMap
 
-end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+
+
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

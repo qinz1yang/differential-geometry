@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -136,7 +136,7 @@ private theorem twoTensorLeftKernel_eq_ker_tensor02BilinForm
     change
       ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A) v)
           (fun _ : Fin 1 ↦ w) = 0 at h
-    rw [Tensor0SBundle.tensor0S_curry_one_apply] at h
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_one_apply] at h
     rw [tensor02BilinForm_apply]
     exact h
   · intro hv
@@ -149,7 +149,7 @@ private theorem twoTensorLeftKernel_eq_ker_tensor02BilinForm
     rw [hm]
     change ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A) v)
       (fun _ : Fin 1 => m 0) = 0
-    rw [Tensor0SBundle.tensor0S_curry_one_apply]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_one_apply]
     have h := congrArg (fun L : TangentSpace I x →ₗ[ℝ] ℝ => L (m 0)) hv
     rw [tensor02BilinForm_apply] at h
     exact h

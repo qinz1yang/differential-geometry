@@ -8,9 +8,9 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Metric
+open Set _root_.Metric
 
 private theorem product_change_bound
     {U V A B : Type*} [MetricSpace A] [MetricSpace B]
@@ -32,22 +32,22 @@ private theorem product_change_bound
   apply (sq_le_sq₀ dist_nonneg hε).mp
   linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Metric
+open Set _root_.Metric
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 variable {p c : X} {a : A} {b : B} {j k : ℕ} {ε δ C : ℝ}
 
 theorem exists_recentered_splitting_compatibility_witnesses
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) ε)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) ε)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε)
     (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
       WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j))))
-    (E : KleinerLottApprox (0 : EuclideanSpace ℝ (Fin j)) 0 ε)
-    (F : KleinerLottApprox
+    (E : KleinerLottApproximation.KleinerLottApprox (0 : EuclideanSpace ℝ (Fin j)) 0 ε)
+    (F : KleinerLottApproximation.KleinerLottApprox
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k - j))), b)) a ε)
     (hcomp : ∀ x ∈ ball p ε⁻¹,
       dist (WithLp.toLp 2 (E.toFun (Q (ψ.toFun x).fst).fst,
@@ -55,8 +55,8 @@ theorem exists_recentered_splitting_compatibility_witnesses
         (φ.toFun x) ≤ ε)
     (hδ : 0 < δ) (hδone : δ < 1) (hC : 0 ≤ C)
     (hε : ε ≤ recenterTolerance δ (C + 1)) (hc : dist p c ≤ C) :
-    ∃ (Ec : KleinerLottApprox (0 : EuclideanSpace ℝ (Fin j)) 0 δ)
-      (Fc : KleinerLottApprox
+    ∃ (Ec : KleinerLottApproximation.KleinerLottApprox (0 : EuclideanSpace ℝ (Fin j)) 0 δ)
+      (Fc : KleinerLottApproximation.KleinerLottApprox
         (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k - j))), (ψ.toFun c).snd))
         (φ.toFun c).snd δ),
       ∀ x ∈ ball c δ⁻¹,
@@ -112,7 +112,7 @@ theorem exists_recentered_splitting_compatibility_witnesses
   let addT : EuclideanSpace ℝ (Fin j) ≃ᵢ EuclideanSpace ℝ (Fin j) :=
     IsometryEquiv.addRight tc
   have hAddT : addT 0 = tc := by change 0 + tc = tc; exact zero_add tc
-  let Ec : KleinerLottApprox (0 : EuclideanSpace ℝ (Fin j))
+  let Ec : KleinerLottApproximation.KleinerLottApprox (0 : EuclideanSpace ℝ (Fin j))
       (0 : EuclideanSpace ℝ (Fin j)) δ :=
     (Er.comapSourceIsometryAt addT 0 hAddT).mapTargetIsometryAt
       (IsometryEquiv.subRight uc) 0 (by change uc - uc = 0; exact sub_self uc)
@@ -161,18 +161,18 @@ theorem exists_recentered_splitting_compatibility_witnesses
   linarith [hrepair (Q (ψ.toFun x).fst).fst
     (WithLp.toLp 2 ((Q (ψ.toFun x).fst).snd, (ψ.toFun x).snd)), hcomp x hxold]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Metric
+open Set _root_.Metric
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 variable {p : X} {a : A} {b : B} {j k : ℕ} {ε δ C : ℝ}
 
 theorem SplittingCompatible.recenterEuclidean
-    {φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) ε}
-    {ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε}
+    {φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) ε}
+    {ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε}
     (hcomp : SplittingCompatible φ ψ ε) (c : X)
     (hδ : 0 < δ) (hδone : δ < 1) (hC : 0 ≤ C)
     (hε : ε ≤ recenterTolerance δ (C + 1)) (hc : dist p c ≤ C) :
@@ -186,7 +186,7 @@ theorem SplittingCompatible.recenterEuclidean
     φ ψ Q E F hcompat hδ hδone hC hε hc
   refine ⟨hjk, Q, Ec, Fc, ?_⟩
   intro x hx
-  simpa only [KleinerLottApprox.recenterEuclidean_apply,
+  simpa only [KleinerLottApproximation.KleinerLottApprox.recenterEuclidean_apply,
     WithLp.toLp_fst, WithLp.toLp_snd] using (hnew x hx).le
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

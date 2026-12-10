@@ -157,7 +157,7 @@ private theorem tangent_orthonormal_span
     (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
     Submodule.span ℝ (Set.range B) = ⊤ := by
   classical
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
@@ -165,10 +165,10 @@ private theorem tangent_orthonormal_span
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg : ∀ v w : TangentSpace I x, g.inner x v w = Inner.inner ℝ v w := by
     intro v w
-    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v w]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v w]
     change D.inner v w = Inner.inner ℝ v w
-    exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
   have hON : Orthonormal ℝ B := by
     rw [orthonormal_iff_ite]
     intro i j
@@ -198,7 +198,7 @@ theorem metric_doubleOrthonormalContraction_independent
   let L' : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ := tangentBilin L
   change (∑ i, ∑ j, K' (B i) (B j) * L' (B i) (B j)) =
     ∑ i, ∑ j, K' (C i) (C j) * L' (C i) (C j)
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
@@ -206,10 +206,10 @@ theorem metric_doubleOrthonormalContraction_independent
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg : ∀ v w : TangentSpace I x, g.inner x v w = Inner.inner ℝ v w := by
     intro v w
-    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v w]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v w]
     change D.inner v w = Inner.inner ℝ v w
-    exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
   have hB' : ∀ i j, ⟪B i, B j⟫_ℝ = if i = j then (1 : ℝ) else 0 := by
     intro i j
     rw [← hg]
@@ -237,7 +237,7 @@ theorem metric_doubleOrthonormalContraction_eq_invGram
     ∑ k, ∑ l, (metricGramMatrix (I := I) g x b)⁻¹ k l *
       (∑ m, ∑ n, (metricGramMatrix (I := I) g x b)⁻¹ m n *
         (K' (b m) (b k) * L' (b n) (b l)))
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
@@ -245,10 +245,10 @@ theorem metric_doubleOrthonormalContraction_eq_invGram
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg : ∀ v w : TangentSpace I x, g.inner x v w = Inner.inner ℝ v w := by
     intro v w
-    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v w]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v w]
     change D.inner v w = Inner.inner ℝ v w
-    exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
   have hB' : ∀ i j, ⟪B i, B j⟫_ℝ = if i = j then (1 : ℝ) else 0 := by
     intro i j
     rw [← hg]

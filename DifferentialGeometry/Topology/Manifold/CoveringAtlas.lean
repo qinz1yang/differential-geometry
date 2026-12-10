@@ -169,7 +169,7 @@ theorem covering_lift_contMDiffAt {A : Type*} [TopologicalSpace A] [ChartedSpace
     ContMDiffAt I I ∞ f x := by
   let := coveringChartedSpace (H := H) hp
   let := covering_isManifold hp I
-  exact contMDiffAt_of_continuousAt_of_comp_isLocalDiffeomorphAt
+  exact Covering.contMDiffAt_of_continuousAt_of_comp_isLocalDiffeomorphAt
     (projection_isLocalDiffeomorphAt hp I (f x)) hf hpf
 
 theorem covering_sheetInverse_contMDiff (e : OpenPartialHomeomorph C M)

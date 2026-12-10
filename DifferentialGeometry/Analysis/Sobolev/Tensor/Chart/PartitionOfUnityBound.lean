@@ -6,13 +6,13 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multipli
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution
 
 noncomputable section
 
@@ -43,8 +43,8 @@ lemma tensorChartComponent_ae_eq_chartPushed_componentRaw
         (tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2) := by
   filter_upwards [self_mem_ae_restrict (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet]
     with y hy
-  rw [tensorChartComponent_def]
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def]
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
     (tensorChartComponentPou (I := I) (M := M) g r s S α P₀.1 P₀.2) hy]
   unfold tensorChartComponentPou
   rfl
@@ -53,15 +53,15 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartSmoothExt_pou_value_bounded
     (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ y : EuclN, |Chart.smoothExtension (I := I) (M := M) α
+      ∀ y : EuclN, |Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y| ≤ C := by
   classical
-  let f : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
+  let f : EuclN → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   have hCD : ContDiff ℝ (⊤ : ℕ∞) f :=
-    contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
+    Spectral.Tensor.ChartTensor.Components.contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
   have hHCS : HasCompactSupport f :=
-    hasCompactSupport_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
+    Spectral.Tensor.ChartTensor.Components.hasCompactSupport_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
   have hK_compact : IsCompact (closure (Function.support f)) := by
     change IsCompact (closure (Function.support f)) at hHCS
     exact hHCS
@@ -94,7 +94,7 @@ lemma chartSmoothExt_pou_value_bounded
       have hf : f y = 0 := by
         by_contra hfy
         exact h (by simp [Function.support, hfy])
-      rw [show Chart.smoothExtension (I := I) (M := M) α
+      rw [show Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y = 0 by simpa [f] using hf]
       simp
 
@@ -130,7 +130,7 @@ lemma tensorChartComponentRaw_eq_zero_of_notMem_chart_source
       change x ∉ (trivializationAt (TensorRSModel r s ℝ E)
         (fun x : M => TensorRSSpace r s I x) α).baseSet
       exact hx_base
-    rw [tensorChartComponentRaw_def]
+    rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def]
     unfold tensorTrivProj
     have hCLM_zero : (trivializationAt (TensorRSModel r s ℝ E)
         (fun x : M => TensorRSSpace r s I x) α).continuousLinearMapAt ℝ x = 0 := by
@@ -192,7 +192,7 @@ private lemma norm_iteratedFDeriv_sum_mul_le_of_bounded
 
 private lemma norm_iteratedFDerivWithin_comp_contDiffOn_le
     {d kmax : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
-    (Φ : SmoothDiffeoBoundedAtOrder d Ω Ω' kmax)
+    (Φ : ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder d Ω Ω' kmax)
     (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
     {u : EuclideanSpace ℝ (Fin d) → ℝ} (hu : ContDiffOn ℝ (⊤ : ℕ∞) u Ω')
     {n : ℕ} (hn : n ≤ kmax) {x : EuclideanSpace ℝ (Fin d)} (hx : x ∈ Ω) {C : ℝ}
@@ -244,7 +244,7 @@ private lemma uniform_iteratedFDeriv_bound_on_compact_of_contDiffOn
 
 private noncomputable def transitionCoeffOnEuclid
     (r s : ℕ) (γ α : M) (P₀ Q : TensorCompIdx (E := E) r s) (y : EuclN) : ℝ :=
-  transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
+  Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
     ((extChartAt I γ).symm ((toEuclidean (E := E)).symm y))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -252,7 +252,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 @[simp] private lemma transitionCoeffOnEuclid_def
     (r s : ℕ) (γ α : M) (P₀ Q : TensorCompIdx (E := E) r s) (y : EuclN) :
     transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s γ α P₀ Q y =
-      transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
+      Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
         ((extChartAt I γ).symm ((toEuclidean (E := E)).symm y)) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
@@ -266,11 +266,11 @@ private lemma transitionCoeffOnEuclid_contDiffOn_overlap
   have h_chart_symm : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I γ).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) γ) :=
-    DifferentialGeometry.Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm (I := I) γ
+    DifferentialGeometry.Analysis.Elliptic.contMDiffOn_chart_symm (I := I) γ
   have h_tc : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q)
+      (Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q)
       ((chartAt H γ).source ∩ (chartAt H α).source) :=
-    contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
+    Spectral.Tensor.EllipticBridge.ChartTransition.contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
   have h_maps : Set.MapsTo
       (fun y : EuclN => (extChartAt I γ).symm ((toEuclidean (E := E)).symm y))
       (chartOverlapEuclid (I := I) (M := M) γ α)
@@ -291,7 +291,7 @@ private lemma transitionCoeffOnEuclid_contDiffOn_overlap
       chartTargetEuclid (I := I) (M := M) γ :=
     chartOverlapEuclid_subset_chartTarget (I := I) (M := M) γ α
   have h_comp : ContMDiffOn 𝓘(ℝ, EuclN) 𝓘(ℝ, ℝ) ∞
-      (fun y : EuclN => transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
+      (fun y : EuclN => Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q
         ((extChartAt I γ).symm ((toEuclidean (E := E)).symm y)))
       (chartOverlapEuclid (I := I) (M := M) γ α) :=
     h_tc.comp (h_chart_symm.mono h_sub) h_maps
@@ -306,7 +306,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [SigmaCompactSpace M] in
 private lemma lintegral_comp_toFun_le_const
     {d kmax : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
-    (Φ : SmoothDiffeoBoundedAtOrder d Ω Ω' kmax)
+    (Φ : ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder d Ω Ω' kmax)
     (hΩ_open : IsOpen Ω)
     (F : EuclideanSpace ℝ (Fin d) → ℝ≥0∞) :
     (∫⁻ y in Ω, F (Φ.toFun y) ∂(volume : Measure (EuclideanSpace ℝ (Fin d)))) ≤
@@ -430,7 +430,7 @@ irreducible_def pouCoordValue (γ : M) (z : EuclN) : ℝ :=
 irreducible_def rawChartFderivNorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s)
     (γ : M) (Q : TensorCompIdx (E := E) r s) (j : ℕ) (z : EuclN) : ℝ :=
-  ‖iteratedFDeriv ℝ j (chartPushedRaw (I := I) (M := M) γ
+  ‖iteratedFDeriv ℝ j (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
     (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)) z‖
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -447,7 +447,7 @@ private irreducible_def pouWeightedF0
   ENNReal.ofReal (
     ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-    ‖iteratedFDeriv ℝ m (chartPushedRaw (I := I) (M := M) α
+    ‖iteratedFDeriv ℝ m (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
       (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)) y‖ ^ 2)
 
 private irreducible_def pouWeightedG
@@ -480,10 +480,10 @@ private lemma pouWeightedIntegrand_comp_aemeasurable
     (γ : M) (m : ℕ) {Ω Ω' : Set EuclN}
     (hΩ : MeasurableSet Ω) (hΩ'_open : IsOpen Ω')
     (hΩ'_target : Ω' ⊆ chartTargetEuclid (I := I) (M := M) γ)
-    (Φ : SmoothDiffeoBoundedAtOrder (Module.finrank ℝ E) Ω Ω' m)
+    (Φ : ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder (Module.finrank ℝ E) Ω Ω' m)
     (hv : ∀ Q : TensorCompIdx (E := E) r s,
       ContDiffOn ℝ (⊤ : ℕ∞)
-        (chartPushedRaw (I := I) (M := M) γ
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
           (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)) Ω') :
     ∀ Q : TensorCompIdx (E := E) r s, ∀ j : ℕ,
       AEMeasurable
@@ -494,12 +494,12 @@ private lemma pouWeightedIntegrand_comp_aemeasurable
         rawChartFderivNorm (I := I) (M := M) g r s T γ Q j y) Ω' := by
     intro Q j
     have hwithin : ContinuousOn (fun y : EuclN => iteratedFDerivWithin ℝ j
-        (chartPushedRaw (I := I) (M := M) γ
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
           (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)) Ω' y) Ω' :=
       (hv Q).continuousOn_iteratedFDerivWithin
         (by exact_mod_cast (le_top : (j : ℕ∞) ≤ (⊤ : ℕ∞))) hΩ'_open.uniqueDiffOn
     have hglobal : ContinuousOn (fun y : EuclN => ‖iteratedFDeriv ℝ j
-        (chartPushedRaw (I := I) (M := M) γ
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
           (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)) y‖) Ω' :=
       hwithin.norm.congr (fun y hy => by
         exact (congrArg norm
@@ -517,7 +517,7 @@ private lemma pouWeightedIntegrand_comp_aemeasurable
         (chartTargetEuclid (I := I) (M := M) γ) := by
       refine h_symm.comp h_toE ?_
       intro y hy
-      simpa [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] using hy
+      simpa [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] using hy
     have h_pou : Continuous ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
       (chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯).contMDiff.continuous
     have h := h_pou.comp_continuousOn (h_symm_cont.mono hΩ'_target)
@@ -542,7 +542,7 @@ private lemma lintegral_pouWeightedF0_le
     (γ α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
     {Ω Ω' C : Set EuclN} (hΩ_open : IsOpen Ω) (hC : MeasurableSet C)
     (hΩ'_target : Ω' ⊆ chartTargetEuclid (I := I) (M := M) γ)
-    (Φ : SmoothDiffeoBoundedAtOrder (Module.finrank ℝ E) Ω Ω' m)
+    (Φ : ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder (Module.finrank ℝ E) Ω Ω' m)
     (a : ℝ≥0∞) (ha : a ≠ ⊤)
     (hpt : ∀ y ∈ Ω ∩ C,
       pouWeightedF0 (I := I) (M := M) g r s T γ α P₀ m y ≤
@@ -616,7 +616,7 @@ private lemma lintegral_pouWeightedF0_le
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma chartAtlasPOU_sum_eq_one_on_chartTarget
     (α : M) (y : EuclN) :
-    (∑ γ ∈ chartAtlasPOUFinset (I := I) (M := M),
+    (∑ γ ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) = 1 := by
   classical
@@ -628,12 +628,12 @@ lemma chartAtlasPOU_sum_eq_one_on_chartTarget
   rw [← hsum_fin]
   exact (finsum_eq_sum_of_support_subset
     (f := fun γ : M => ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-    (s := chartAtlasPOUFinset (I := I) (M := M))
+    (s := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))
     (by
       intro γ hγ_support
       by_contra hγ
       have hzero : ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0 :=
-        chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hγ x
+        Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hγ x
       exact hγ_support (by simpa [Function.support] using hzero))).symm
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -690,22 +690,22 @@ lemma iteratedWeakSobolevNorm_tensorChartComp_le_rawClassical
           (chartTargetEuclid (I := I) (M := M) α) ≤
         ENNReal.ofReal C * (∑ m ∈ Finset.range (k + 1),
           eLpNorm (fun y =>
-            ‖iteratedFDeriv ℝ m (chartPushedRaw (I := I) (M := M) α
+            ‖iteratedFDeriv ℝ m (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
               (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx)) y‖) 2
-            (volume.restrict (tsupport (Chart.smoothExtension (I := I) (M := M) α
+            (volume.restrict (tsupport (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))))) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set η : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
+  set η : EuclN → ℝ := Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hη_def
-  set v : EuclN → ℝ := chartPushedRaw (I := I) (M := M) α
+  set v : EuclN → ℝ := Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx) with hv_def
   set K : Set EuclN := tsupport η with hK_def
   set f : EuclN → ℝ := tensorChartComp (I := I) (M := M) g r s T α Idx Jdx with hf_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η := by
     rw [hη_def]
-    exact contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
+    exact Spectral.Tensor.ChartTensor.Components.contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
   obtain ⟨Cη, hCη_nn, hη_bound⟩ :=
     exists_iteratedFDeriv_bound_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α k
   have hf_eq : f = fun y : EuclN => η y * v y := by
@@ -714,15 +714,15 @@ lemma iteratedWeakSobolevNorm_tensorChartComp_le_rawClassical
       (I := I) (M := M) g r s T α Idx Jdx
   have hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f := by
     rw [hf_def]
-    exact (tensorChartComponent_contMDiff (I := I) (M := M) g r s T α Idx Jdx).contDiff
+    exact (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_contMDiff (I := I) (M := M) g r s T α Idx Jdx).contDiff
   have hf_compact : HasCompactSupport f := by
     rw [hf_def]
-    exact tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s T α Idx Jdx
+    exact DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s T α Idx Jdx
   have hf_sub : tsupport f ⊆ Ω := by
-    rw [hf_def, tensorChartComp_def, tensorChartComponent_def]
-    exact DifferentialGeometry.Analysis.Laplacian.SmoothFChartResidualBilinearBound.tsupport_chartPushedRaw_subset_chartTargetEuclid
+    rw [hf_def, tensorChartComp_def, DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def]
+    exact DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.tsupport_chartPushedRaw_subset_chartTargetEuclid
       (I := I) (M := M)
-      (tensorChartComponentPou_support_subset_chart_source (I := I) (M := M) g r s T α Idx Jdx)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentPou_support_subset_chart_source (I := I) (M := M) g r s T α Idx Jdx)
   have hts_f_η : tsupport f ⊆ tsupport η := by
     have hsup : Function.support f ⊆ Function.support η := by
       intro z hz
@@ -752,7 +752,7 @@ lemma iteratedWeakSobolevNorm_tensorChartComp_le_rawClassical
       · obtain ⟨z, hz_target, hzy⟩ := hy_target
         have hy_symm : (toEuclidean (E := E)).symm y = z := by
           rw [← hzy]; exact (toEuclidean (E := E)).symm_apply_apply z
-        have hval : Chart.smoothExtension (I := I) (M := M) α
+        have hval : Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y =
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -778,7 +778,7 @@ lemma iteratedWeakSobolevNorm_tensorChartComp_le_rawClassical
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
           else 0) = 0
         rw [ite_eq_right]
-        rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
+        rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
         exact hy_target
     have hKP_compact : IsCompact KP :=
       by
@@ -1182,13 +1182,13 @@ lemma chartPushedRaw_raw_eq_sum_transCoeffE_raw_on_pou_tsupport
     {x : M} (hx : x ∈ tsupport
         ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) ∩
       tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
-    chartPushedRaw (I := I) (M := M) α
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
         ((toEuclidean (E := E)) (extChartAt I α x)) =
       ∑ Q : TensorCompIdx (E := E) r s,
         transCoeffE (I := I) (M := M) r s γ α P₀ Q
             ((toEuclidean (E := E)) (extChartAt I γ x)) *
-          chartPushedRaw (I := I) (M := M) γ
+          Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
             (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)
             ((toEuclidean (E := E)) (extChartAt I γ x)) := by
   classical
@@ -1201,61 +1201,61 @@ lemma chartPushedRaw_raw_eq_sum_transCoeffE_raw_on_pou_tsupport
   have hx_ext_α : x ∈ (extChartAt I α).source := by
     rw [extChartAt_source (I := I)]; exact hxα
   have hL :
-      chartPushedRaw (I := I) (M := M) α
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
           ((toEuclidean (E := E)) (extChartAt I α x)) =
         tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2 x := by
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
       (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-      (toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α hxα)]
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α hxα)]
     congr 1
     rw [(toEuclidean (E := E)).symm_apply_apply, (extChartAt I α).left_inv hx_ext_α]
-  have hsum := tensorChartComponentRaw_eq_transitionCoeff_sum
+  have hsum := Spectral.Tensor.EllipticBridge.ChartTransition.tensorChartComponentRaw_eq_transitionCoeff_sum
     (I := I) (M := M) g r s T γ α P₀ ⟨hxγ, hxα⟩
   have hQ : ∀ Q : TensorCompIdx (E := E) r s,
       transCoeffE (I := I) (M := M) r s γ α P₀ Q
           ((toEuclidean (E := E)) (extChartAt I γ x)) *
-        chartPushedRaw (I := I) (M := M) γ
+        Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
           (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)
           ((toEuclidean (E := E)) (extChartAt I γ x)) =
-        transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
+        Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
           tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2 x := by
     intro Q
     have hR :
-        chartPushedRaw (I := I) (M := M) γ
+        Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
             (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)
             ((toEuclidean (E := E)) (extChartAt I γ x)) =
           tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2 x := by
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) γ
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) γ
         (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)
-        (toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) γ hxγ)]
+        (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) γ hxγ)]
       congr 1
       rw [(toEuclidean (E := E)).symm_apply_apply, (extChartAt I γ).left_inv hx_ext_γ]
     have htrans := transCoeffE_apply (I := I) (M := M) r s γ α P₀ Q hxγ
-    have hcutα : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 1 :=
-      chartKernelCutoff_eqOn_one (I := I) (M := M) α hx.2
-    have hcutγ : ((chartKernelCutoff (I := I) (M := M) γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 1 :=
-      chartKernelCutoff_eqOn_one (I := I) (M := M) γ hx.1
+    have hcutα : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 1 :=
+      Spectral.Tensor.EllipticBridge.chartKernelCutoff_eqOn_one (I := I) (M := M) α hx.2
+    have hcutγ : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 1 :=
+      Spectral.Tensor.EllipticBridge.chartKernelCutoff_eqOn_one (I := I) (M := M) γ hx.1
     have htrans_eq : transCoeffE (I := I) (M := M) r s γ α P₀ Q
           ((toEuclidean (E := E)) (extChartAt I γ x)) =
-        transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x := by
+        Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x := by
       rw [htrans]
-      rw [transportCoeffManifold_apply]
+      rw [Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold_apply]
       rw [hcutα, hcutγ]
       ring
     rw [htrans_eq, hR]
   calc
-    chartPushedRaw (I := I) (M := M) α
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
         ((toEuclidean (E := E)) (extChartAt I α x))
         = tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2 x := hL
     _ = ∑ Q : TensorCompIdx (E := E) r s,
-          transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
+          Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
             tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2 x := hsum
     _ = ∑ Q : TensorCompIdx (E := E) r s,
           transCoeffE (I := I) (M := M) r s γ α P₀ Q
               ((toEuclidean (E := E)) (extChartAt I γ x)) *
-            chartPushedRaw (I := I) (M := M) γ
+            Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
               (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)
               ((toEuclidean (E := E)) (extChartAt I γ x)) := by
       refine Finset.sum_congr rfl ?_
@@ -1265,7 +1265,7 @@ lemma chartPushedRaw_raw_eq_sum_transCoeffE_raw_on_pou_tsupport
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tsupport_chartSmoothExt_pou_subset_chartImage
     (α : M) :
-    tsupport (Chart.smoothExtension (I := I) (M := M) α
+    tsupport (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
       (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
         (tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
@@ -1276,7 +1276,7 @@ lemma tsupport_chartSmoothExt_pou_subset_chartImage
   have hPOU_tsupp : tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
       (chartAt H α).source :=
     chartAtlasPOU_isSubordinate (I := I) (M := M) α
-  have hη_support_KP : Function.support (Chart.smoothExtension (I := I) (M := M) α
+  have hη_support_KP : Function.support (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆ KP := by
     intro y hy
     by_contra hyK
@@ -1285,7 +1285,7 @@ lemma tsupport_chartSmoothExt_pou_subset_chartImage
     · obtain ⟨z, hz_target, hzy⟩ := hy_target
       have hy_symm : (toEuclidean (E := E)).symm y = z := by
         rw [← hzy]; exact (toEuclidean (E := E)).symm_apply_apply z
-      have hval : Chart.smoothExtension (I := I) (M := M) α
+      have hval : Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y =
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -1309,7 +1309,7 @@ lemma tsupport_chartSmoothExt_pou_subset_chartImage
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
         else 0) = 0
       rw [ite_eq_right]
-      rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
+      rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
       exact hy_target
   have hKP_compact : IsCompact KP := by
     have hts_compact : IsCompact (tsupport
@@ -1385,12 +1385,12 @@ lemma eLpNorm_pou_weighted_raw_transition_le
     (γ α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∫⁻ y in chartTargetEuclid (I := I) (M := M) α ∩
-          tsupport (Chart.smoothExtension (I := I) (M := M) α
+          tsupport (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)),
         ENNReal.ofReal (
           ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-          ‖iteratedFDeriv ℝ m (chartPushedRaw (I := I) (M := M) α
+          ‖iteratedFDeriv ℝ m (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
             (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)) y‖ ^ 2)
         ∂(volume : Measure EuclN) ≤
       ENNReal.ofReal C * (∑ Q : TensorCompIdx (E := E) r s,
@@ -1399,16 +1399,16 @@ lemma eLpNorm_pou_weighted_raw_transition_le
             ENNReal.ofReal (
               ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
                 ((extChartAt I γ).symm ((toEuclidean (E := E)).symm z)) *
-              ‖iteratedFDeriv ℝ m' (chartPushedRaw (I := I) (M := M) γ
+              ‖iteratedFDeriv ℝ m' (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
                 (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)) z‖ ^ 2)
             ∂(volume : Measure EuclN)) := by
   classical
-  set v_α : EuclN → ℝ := chartPushedRaw (I := I) (M := M) α
+  set v_α : EuclN → ℝ := Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2) with hvα_def
   set v_γ : (Q : TensorCompIdx (E := E) r s) → EuclN → ℝ := fun Q =>
-    chartPushedRaw (I := I) (M := M) γ
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
       (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2) with hvγ_def
-  set K_α : Set EuclN := tsupport (Chart.smoothExtension (I := I) (M := M) α
+  set K_α : Set EuclN := tsupport (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) with hKα_def
   set K_M : Set M := tsupport
       ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) ∩
@@ -1430,7 +1430,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
     simpa only [K_α] using tsupport_chartSmoothExt_pou_subset_chartImage
       (I := I) (M := M) α
   have hΩα_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_measurableSet (I := I) (M := M) α
+    Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α
   have hKα_meas : MeasurableSet K_α :=
     (isClosed_tsupport _).measurableSet
   have hΩαγ_meas : MeasurableSet Ω_αγ := hΩαγ_open.measurableSet
@@ -1449,7 +1449,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
     set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
     have hy_target' : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
       (show (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target from by
-        simpa [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] using hy_target)
+        simpa [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] using hy_target)
     have hPOUγ_ne : ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≠ 0 := by
       intro hz
       exact hyF (by simp only [hz, zero_mul])
@@ -1679,12 +1679,12 @@ lemma eLpNorm_pou_weighted_raw_transition_le
       exact chartTransitionEuclid_eq_chartα_image (I := I) (M := M) α γ hxα
     have h_vα : v_α y = tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2 x := by
       calc
-        v_α y = chartPushedRaw (I := I) (M := M) α
+        v_α y = Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
             (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2) y := by
               rw [hvα_def]
         _ = tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
-              rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
+              rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
         _ = tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2 x := by
               rfl
     have h_vγ : ∀ Q, v_γ Q (Φ.toFun y) =
@@ -1693,28 +1693,28 @@ lemma eLpNorm_pou_weighted_raw_transition_le
       have hz_target : Φ.toFun y ∈ chartTargetEuclid (I := I) (M := M) γ :=
         hΩγα_subset_target (Φ.bijOn.mapsTo hy)
       calc
-        v_γ Q (Φ.toFun y) = chartPushedRaw (I := I) (M := M) γ
+        v_γ Q (Φ.toFun y) = Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
             (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2) (Φ.toFun y) := by
               rw [hvγ_def]
         _ = tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2
               ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) := by
-              rw [chartPushedRaw_apply_of_mem (I := I) (M := M) γ _ hz_target]
+              rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) γ _ hz_target]
         _ = tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2 x := by
               congr 1
               rw [hΦy, (toEuclidean (E := E)).symm_apply_apply]
               exact (extChartAt I γ).left_inv hx_ext_γ
     have h_cQ : ∀ Q, transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s γ α P₀ Q (Φ.toFun y) =
-        transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x := by
+        Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x := by
       intro Q
       rw [transitionCoeffOnEuclid_def, hΦy, (toEuclidean (E := E)).symm_apply_apply]
       congr 1
       exact (extChartAt I γ).left_inv hx_ext_γ
-    have hsum := tensorChartComponentRaw_eq_transitionCoeff_sum
+    have hsum := Spectral.Tensor.EllipticBridge.ChartTransition.tensorChartComponentRaw_eq_transitionCoeff_sum
       (I := I) (M := M) g r s T γ α P₀ ⟨hxγ, hxα⟩
     calc
       v_α y = tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2 x := h_vα
       _ = ∑ Q : TensorCompIdx (E := E) r s,
-            transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
+            Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
               tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2 x := hsum
       _ = ∑ Q : TensorCompIdx (E := E) r s,
             transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s γ α P₀ Q (Φ.toFun y) *
@@ -1830,7 +1830,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
     have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α := hΩαγ_subset_target hy
     have hy_target' : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
       (show (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target from by
-        simpa [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] using hy_target)
+        simpa [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] using hy_target)
     have hxα : x ∈ (chartAt H α).source := by
       have hx_source : x ∈ (extChartAt I α).source :=
         (extChartAt I α).map_target hy_target'
@@ -1932,7 +1932,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
                   ENNReal.ofReal (
                     ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
                       ((extChartAt I γ).symm ((toEuclidean (E := E)).symm z)) *
-                    ‖iteratedFDeriv ℝ m' (chartPushedRaw (I := I) (M := M) γ
+                    ‖iteratedFDeriv ℝ m' (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) γ
                       (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2)) z‖ ^ 2)
                   ∂(volume : Measure EuclN)) := by
             simp only [pouWeightedIntegrand, pouCoordValue, rawChartFderivNorm]

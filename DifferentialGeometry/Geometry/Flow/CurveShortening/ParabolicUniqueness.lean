@@ -10,9 +10,8 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -20,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem curveShorteningLocalUniqueness_of_parabolic_short_time
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     (hparabolic : ∀ (s T : ℝ), a ≤ s → s < T → T ≤ b →
       ∀ d₁ d₂ : CurveMap M,
@@ -112,7 +111,7 @@ theorem curveShorteningLocalUniqueness_of_parabolic_short_time
   intro z t ht
   exact hnormal z t ⟨ht.1, ht.2.trans (min_le_right T (s + ε))⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -120,9 +119,8 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -130,8 +128,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private theorem parabolic_short_time_uniqueness_of_zero_start
-    (hzero : ∀ (D₀ : RealTimeInterval) (g₀ : ℝ → SmoothRiemannianMetric I M)
-      (T : ℝ), 0 < T → MetricFamilySmoothOn D₀ g₀ → Icc 0 T ⊆ D₀.regular →
+    (hzero : ∀ (D₀ : Analysis.TimeInterval.RealTimeInterval) (g₀ : ℝ → SmoothRiemannianMetric I M)
+      (T : ℝ), 0 < T → DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D₀ g₀ → Icc 0 T ⊆ D₀.regular →
       ∀ d₁ d₂ : CurveMap M,
         d₁.SmoothOn (I := I) (Icc 0 T) → d₁.ImmersedOn (I := I) (Icc 0 T) →
         d₂.SmoothOn (I := I) (Icc 0 T) → d₂.ImmersedOn (I := I) (Icc 0 T) →
@@ -141,8 +139,8 @@ private theorem parabolic_short_time_uniqueness_of_zero_start
           d₂.speed g₀ x t ^ (-2 : ℤ) • d₂.Dx g₀ d₂.X x t) →
         (∀ z, d₁ z 0 = d₂ z 0) →
         ∃ δ > 0, ∀ z t, t ∈ Icc 0 (min T δ) → d₁ z t = d₂ z t)
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    {a b : ℝ} (hab : a < b) (hG : MetricFamilySmoothOn D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {a b : ℝ} (hab : a < b) (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (hJD : Icc a b ⊆ D.regular)
     (c₁ c₂ : CurveMap M)
     (hc₁ : c₁.SmoothOn (I := I) (Icc a b))
@@ -192,7 +190,7 @@ private theorem parabolic_short_time_uniqueness_of_zero_start
       linarith
   simpa only [d₁, d₂, sub_add_cancel] using hagree z (t - a) htshift
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -201,9 +199,8 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -212,7 +209,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [CompactSpace M]
 
 theorem curveShorteningLocalUniqueness_of_compact
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b) :
     curveShorteningLocalUniqueness (I := I) (M := M) B := by
   apply curveShorteningLocalUniqueness_of_parabolic_short_time B
@@ -226,7 +223,7 @@ theorem curveShorteningLocalUniqueness_of_compact
   refine ⟨δ, hδ, ?_⟩
   simpa only [min_eq_right hδT] using heq
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 end

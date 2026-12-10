@@ -19,13 +19,13 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 theorem exists_timeH1_steklovAverage
     {f : ℝ → X} (hf : MemLp f 2 volume) (h T : ℝ) :
     ∃ w : timeH1 X T,
-      (∀ t ∈ Icc (0 : ℝ) T, w.toFun t = steklovAverage h f t) ∧
+      (∀ t ∈ Icc (0 : ℝ) T, w.toFun t = Integration.Lp.steklovAverage h f t) ∧
       w.deriv =ᵐ[timeMeasure T] (fun t => h⁻¹ • (f (t + h) - f t)) := by
   have hshift : MemLp (fun t => f (t + h)) 2 volume :=
     hf.comp_measurePreserving (measurePreserving_add_right volume h)
   have hd : MemLp (fun t => h⁻¹ • (f (t + h) - f t)) 2 (timeMeasure T) :=
     ((hshift.sub hf).const_smul h⁻¹).restrict (Icc (0 : ℝ) T)
-  let w : timeH1 X T := timeH1.mk (steklovAverage h f 0) (hd.toLp _)
+  let w : timeH1 X T := timeH1.mk (Integration.Lp.steklovAverage h f 0) (hd.toLp _)
   have hwderiv : w.deriv =ᵐ[timeMeasure T] (fun t => h⁻¹ • (f (t + h) - f t)) :=
     hd.coeFn_toLp
   refine ⟨w, ?_, hwderiv⟩
@@ -43,9 +43,9 @@ theorem exists_timeH1_steklovAverage
   rw [timeH1.toFun_apply, hid, intervalIntegral.integral_smul,
     intervalIntegral.integral_sub (hsint 0 t) (hfint 0 t),
     intervalIntegral.integral_comp_add_right]
-  change steklovAverage h f 0 + h⁻¹ • ((∫ s in 0 + h..t + h, f s) -
-    ∫ s in (0 : ℝ)..t, f s) = steklovAverage h f t
-  unfold steklovAverage
+  change Integration.Lp.steklovAverage h f 0 + h⁻¹ • ((∫ s in 0 + h..t + h, f s) -
+    ∫ s in (0 : ℝ)..t, f s) = Integration.Lp.steklovAverage h f t
+  unfold Integration.Lp.steklovAverage
   rw [zero_add, ← smul_add]
   congr 1
   rw [← add_sub_assoc, intervalIntegral.integral_add_adjacent_intervals
@@ -108,7 +108,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 
 theorem timeL2.coeFn_steklovAverage (h : ℝ) (u : timeL2 X T) :
     u.steklovAverage h =ᵐ[timeMeasure T]
-      fun t => DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t := by
+      fun t => DifferentialGeometry.Analysis.Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t := by
   filter_upwards [LpToLpRestrictCLM_coeFn ℝ (Icc (0 : ℝ) T)
     (Lp.steklovAverage h u.zeroExtension),
     ae_restrict_of_ae (Lp.coeFn_steklovAverage h u.zeroExtension)] with t hrestrict havg
@@ -116,7 +116,7 @@ theorem timeL2.coeFn_steklovAverage (h : ℝ) (u : timeL2 X T) :
     (Lp.steklovAverage h u.zeroExtension)) t = _
   rw [hrestrict, havg]
   exact (by
-    simp only [DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage]
+    simp only [DifferentialGeometry.Analysis.Integration.Lp.steklovAverage]
     congr 1
     exact intervalIntegral.integral_congr_ae
       (u.coeFn_zeroExtension.mono fun _ hx _ => hx))
@@ -129,7 +129,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 
 theorem timeH1.toFunL2_eq_steklovAverage (u : timeL2 X T) (w : timeH1 X T)
     (hw : ∀ t ∈ Icc (0 : ℝ) T,
-      w.toFun t = steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) :
+      w.toFun t = Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) :
     w.toFunL2 = u.steklovAverage h := by
   apply Lp.ext
   filter_upwards [coeFn_ofContinuousOn w.continuousOn_toFun,
@@ -138,14 +138,14 @@ theorem timeH1.toFunL2_eq_steklovAverage (u : timeL2 X T) (w : timeH1 X T)
 
 theorem timeH1.norm_toFunL2_le_of_steklovAverage (u : timeL2 X T) (w : timeH1 X T)
     (hw : ∀ t ∈ Icc (0 : ℝ) T,
-      w.toFun t = steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) :
+      w.toFun t = Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) :
     ‖w.toFunL2‖ ≤ ‖u‖ := by
   rw [w.toFunL2_eq_steklovAverage u hw]
   exact u.norm_steklovAverage_le h
 
 theorem tendsto_toFunL2_steklovAverage (u : timeL2 X T) (w : ℝ → timeH1 X T)
     (hw : ∀ h t, t ∈ Icc (0 : ℝ) T →
-      (w h).toFun t = steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) :
+      (w h).toFun t = Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) :
     Tendsto (fun h => (w h).toFunL2) (𝓝[≠] 0) (𝓝 u) := by
   have heq : (fun h => (w h).toFunL2) = (fun h => u.steklovAverage h) :=
     funext fun h => (w h).toFunL2_eq_steklovAverage u (hw h)
@@ -155,7 +155,7 @@ theorem tendsto_toFunL2_steklovAverage (u : timeL2 X T) (w : ℝ → timeH1 X T)
 theorem exists_timeH1_steklovAverage_timeL2_tendsto (u : timeL2 X T) :
     ∃ w : ℝ → timeH1 X T,
       (∀ h t, t ∈ Icc (0 : ℝ) T →
-        (w h).toFun t = steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) ∧
+        (w h).toFun t = Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) ∧
       (∀ h, (w h).deriv =ᵐ[timeMeasure T] (fun t => h⁻¹ •
         ((Icc (0 : ℝ) T).indicator u (t + h) - (Icc (0 : ℝ) T).indicator u t))) ∧
       (∀ h, ‖(w h).toFunL2‖ ≤ ‖u‖) ∧
@@ -173,7 +173,7 @@ theorem exists_timeH1_steklovAverage_timeL2
     {T : ℝ} (u : timeL2 X T) (h : ℝ) :
     ∃ w : timeH1 X T,
       (∀ t ∈ Icc (0 : ℝ) T,
-        w.toFun t = steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) ∧
+        w.toFun t = Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) ∧
       w.deriv =ᵐ[timeMeasure T] (fun t => h⁻¹ •
         ((Icc (0 : ℝ) T).indicator u (t + h) - (Icc (0 : ℝ) T).indicator u t)) := by
   have hu : MemLp ((Icc (0 : ℝ) T).indicator (fun t => u t)) 2 volume :=
@@ -184,8 +184,8 @@ theorem exists_timeH1_steklovAverage_timeL2
 theorem steklovAverage_compLpL_timeL2 {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [CompleteSpace X] [CompleteSpace Y]
     (L : X →L[ℝ] Y) {T : ℝ} (u : timeL2 X T) (h t : ℝ) :
-    steklovAverage h ((Icc (0 : ℝ) T).indicator (L.compLpL 2 (timeMeasure T) u)) t =
-      L (steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) := by
+    Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator (L.compLpL 2 (timeMeasure T) u)) t =
+      L (Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) := by
   have hu : MemLp ((Icc (0 : ℝ) T).indicator (fun s => u s)) 2 volume :=
     (memLp_indicator_iff_restrict (f := fun s => u s)
       measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
@@ -199,20 +199,20 @@ theorem steklovAverage_compLpL_timeL2 {Y : Type*} [NormedAddCommGroup Y] [Normed
     by_cases hsm : s ∈ Icc (0 : ℝ) T
     · simpa only [indicator_of_mem hsm] using hs hsm
     · simp only [indicator_of_notMem hsm, map_zero]
-  have havg : steklovAverage h ((Icc (0 : ℝ) T).indicator
+  have havg : Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator
         (L.compLpL 2 (timeMeasure T) u)) t =
-      steklovAverage h (fun s => L ((Icc (0 : ℝ) T).indicator u s)) t := by
-    simp only [DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage]
+      Integration.Lp.steklovAverage h (fun s => L ((Icc (0 : ℝ) T).indicator u s)) t := by
+    simp only [DifferentialGeometry.Analysis.Integration.Lp.steklovAverage]
     congr 1
     exact intervalIntegral.integral_congr_ae (hL.mono fun _ hx _ => hx)
   rw [havg]
-  exact steklovAverage_comp_continuousLinearMap L
+  exact Integration.Lp.steklovAverage_comp_continuousLinearMap L
     ((hu.locallyIntegrable (by norm_num)).integrableOn_isCompact isCompact_uIcc).intervalIntegrable
 
 theorem steklovAverage_indicator_Icc_right_eq_zero
     (f : ℝ → X) (T : ℝ) {h : ℝ} (hh : 0 ≤ h) :
-    steklovAverage h ((Icc (0 : ℝ) T).indicator f) T = 0 := by
-  unfold steklovAverage
+    Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator f) T = 0 := by
+  unfold Integration.Lp.steklovAverage
   rw [intervalIntegral.integral_of_le (le_add_of_nonneg_right hh)]
   have hzero : (∫ s in Ioc T (T + h), (Icc (0 : ℝ) T).indicator f s) = 0 :=
     setIntegral_eq_zero_of_forall_eq_zero fun s hs =>
@@ -223,7 +223,7 @@ theorem exists_timeH1_steklovAverage_timeL2_terminal_zero
     {T : ℝ} (hT : 0 ≤ T) (u : timeL2 X T) {h : ℝ} (hh : 0 ≤ h) :
     ∃ w : timeH1 X T,
       (∀ t ∈ Icc (0 : ℝ) T,
-        w.toFun t = steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) ∧
+        w.toFun t = Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) ∧
       w.deriv =ᵐ[timeMeasure T] (fun t => h⁻¹ •
         ((Icc (0 : ℝ) T).indicator u (t + h) - (Icc (0 : ℝ) T).indicator u t)) ∧
       w.toFun T = 0 := by
@@ -234,7 +234,7 @@ theorem exists_timeH1_steklovAverage_timeL2_terminal_zero
 theorem ae_hasDerivWithinAt_steklovAverage [CompleteSpace X]
     {f : ℝ → X} (hf : MemLp f 2 volume) (h T : ℝ) :
     ∀ᵐ t ∂timeMeasure T,
-      HasDerivWithinAt (steklovAverage h f) (h⁻¹ • (f (t + h) - f t)) (Icc (0 : ℝ) T) t := by
+      HasDerivWithinAt (Integration.Lp.steklovAverage h f) (h⁻¹ • (f (t + h) - f t)) (Icc (0 : ℝ) T) t := by
   obtain ⟨w, hw, hwd⟩ := exists_timeH1_steklovAverage hf h T
   filter_upwards [w.ae_hasDerivWithinAt_toFun, hwd, ae_restrict_mem measurableSet_Icc]
     with t ht hd htmem
@@ -243,18 +243,18 @@ theorem ae_hasDerivWithinAt_steklovAverage [CompleteSpace X]
 
 theorem ae_tendsto_steklovAverage [CompleteSpace X]
     {f : ℝ → X} (hf : LocallyIntegrable f volume) :
-    ∀ᵐ t, Tendsto (fun h => steklovAverage h f t) (𝓝[≠] 0) (𝓝 (f t)) := by
+    ∀ᵐ t, Tendsto (fun h => Integration.Lp.steklovAverage h f t) (𝓝[≠] 0) (𝓝 (f t)) := by
   have hfint (a b : ℝ) : IntervalIntegrable f volume a b :=
     (hf.integrableOn_isCompact isCompact_uIcc).intervalIntegrable
   filter_upwards [LocallyIntegrable.ae_hasDerivAt_integral hf] with t ht
   have hlim := (ht 0).tendsto_slope_zero
   simpa only [intervalIntegral.integral_interval_sub_left
-    (hfint 0 (t + _)) (hfint 0 t), steklovAverage] using hlim
+    (hfint 0 (t + _)) (hfint 0 t), Integration.Lp.steklovAverage] using hlim
 
 theorem ae_tendsto_steklovAverage_timeL2 [CompleteSpace X]
     {T : ℝ} (u : timeL2 X T) :
     ∀ᵐ t ∂timeMeasure T,
-      Tendsto (fun h => steklovAverage h ((Icc (0 : ℝ) T).indicator u) t)
+      Tendsto (fun h => Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t)
         (𝓝[≠] 0) (𝓝 (u t)) := by
   have hu : MemLp ((Icc (0 : ℝ) T).indicator (fun t => u t)) 2 volume :=
     (memLp_indicator_iff_restrict (f := fun t => u t)
@@ -271,16 +271,16 @@ theorem exists_timeH1_cutoff_steklovAverage_timeL2 [CompleteSpace X]
     ∃ w : timeH1 X T,
       w.initial = 0 ∧
       (∀ t ∈ Icc (0 : ℝ) T,
-        w.toFun t = ζ t • steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) ∧
+        w.toFun t = ζ t • Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t) ∧
       w.deriv =ᵐ[timeMeasure T] (fun t =>
-        _root_.deriv ζ t • steklovAverage h ((Icc (0 : ℝ) T).indicator u) t +
+        _root_.deriv ζ t • Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t +
           ζ t • (h⁻¹ • ((Icc (0 : ℝ) T).indicator u (t + h) -
             (Icc (0 : ℝ) T).indicator u t))) ∧
       w.toFun T = 0 := by
   obtain ⟨W, hW, hWd, _, _⟩ := exists_timeH1_steklovAverage_timeL2_tendsto u
   let v : timeH1 X T := W h
   have hv : ∀ t ∈ Icc (0 : ℝ) T,
-      v.toFun t = steklovAverage h ((Icc (0 : ℝ) T).indicator u) t := hW h
+      v.toFun t = Integration.Lp.steklovAverage h ((Icc (0 : ℝ) T).indicator u) t := hW h
   have hvd : v.deriv =ᵐ[timeMeasure T] (fun t => h⁻¹ •
       ((Icc (0 : ℝ) T).indicator u (t + h) - (Icc (0 : ℝ) T).indicator u t)) := hWd h
   let z := timeH1.ofContDiffOn hT ζ hζ

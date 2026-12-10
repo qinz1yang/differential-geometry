@@ -17,8 +17,8 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow
-namespace HamiltonPositiveRicci
+namespace DifferentialGeometry.RicciFlow.Perelman.DimensionThree.PositiveRicci
+
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff
@@ -33,14 +33,14 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 def hamiltonRescaledBall
     {g0 : SmoothRiemannianMetric I M}
-    (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (Q : HamiltonBlowup M) (hsel : hamiltonBlowupPointSelection (I := I) P Q)
+    (P : DimensionThree.PositiveRicci.HamiltonFiniteTimeFlow (I := I) (M := M) g0)
+    (Q : DimensionThree.PositiveRicci.HamiltonBlowup M) (hsel : DimensionThree.PositiveRicci.hamiltonBlowupPointSelection (I := I) P Q)
     (i : Nat) (r : Real) (hr : 0 < r) :
-    Perelman.FlowMetricBall (hamiltonRescaledSolution (I := I) P Q hsel i)
-      (hamiltonRescaledInitialTime (I := I) P Q hsel i) where
+    Noncollapsing.FlowMetricBall (DimensionThree.PositiveRicci.hamiltonRescaledSolution (I := I) P Q hsel i)
+      (DimensionThree.PositiveRicci.hamiltonRescaledInitialTime (I := I) P Q hsel i) where
   center := Q.point i
   radius := r
   radius_pos := hr
 
-end HamiltonPositiveRicci
-end DifferentialGeometry.RicciFlow
+
+end DifferentialGeometry.RicciFlow.Perelman.DimensionThree.PositiveRicci

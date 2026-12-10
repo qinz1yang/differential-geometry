@@ -34,7 +34,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -42,10 +42,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem shi_curvDerivNorm_parabolicClosedWindow_on_terminal_ball
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {T Q θ K r : ℝ} (hQ : 0 < Q) (hθ : 0 < θ)
     (hK : 0 < K) (hr : 0 < r)
     (hcarrier : Icc (T - θ / Q) T ⊆ D.carrier)
@@ -56,7 +56,7 @@ theorem shi_curvDerivNorm_parabolicClosedWindow_on_terminal_ball
       ∀ x ∈ riemannianClosedBallOf (S.metric T) p (r / Real.sqrt Q),
         curvDerivNormSq 0 (S.metric t) x ≤ (K * Q) ^ 2) :
     let S₀ := parabolicSolution S T Q hQ
-    IsSolutionOn S₀ (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+    IsSolutionOn S₀ (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
       IsCompact (riemannianClosedBallOf (S₀.metric 0) p r) ∧
       (∀ s ∈ Icc (-θ) 0, ∀ x ∈ riemannianClosedBallOf (S₀.metric 0) p r,
         curvDerivNormSq 0 (S₀.metric s) x ≤ K ^ 2) ∧

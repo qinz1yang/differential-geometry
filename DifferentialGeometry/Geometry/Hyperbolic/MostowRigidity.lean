@@ -15,7 +15,7 @@ public section
 noncomputable section
 
 open scoped Manifold ContDiff Bundle ENNReal
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open MeasureTheory
 
 namespace DifferentialGeometry.Hyperboloid
@@ -40,7 +40,7 @@ private theorem exists_equivariant_isometry_of_projective_lattice_isomorphism
   let a : G ≃* ρ'.range := MonoidHom.ofInjective (f := ρ') ((projectiveOrthogonalGroupEquiv 2).toMulEquiv.injective.comp hρ)
   let b : K ≃* σ'.range := MonoidHom.ofInjective (f := σ') ((projectiveOrthogonalGroupEquiv 2).toMulEquiv.injective.comp hσ)
   let f : ρ'.range ≃* σ'.range := a.symm.trans (φ.trans b)
-  obtain ⟨g, hg⟩ := DifferentialGeometry.ProjectiveOrthogonalGroup.mostow_rigidity 3 (by norm_num) ρ'.range σ'.range
+  obtain ⟨g, hg⟩ := DifferentialGeometry.Geometry.Hyperbolic.Rigidity.mostow_rigidity 3 (by norm_num) ρ'.range σ'.range
     hdiscρ hdiscσ hvolρ hvolσ f
   let e : H3 ≃ᵢ H3 := (projectiveOrthogonalGroupEquiv 2).toMulEquiv.symm g
   have hconj (γ : G) : σ (φ γ) = e * ρ γ * e⁻¹ := by
@@ -57,7 +57,7 @@ private theorem exists_equivariant_isometry_of_projective_lattice_isomorphism
 
 end DifferentialGeometry.Hyperboloid
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -160,12 +160,12 @@ private theorem isometry_eq_of_homotopic_of_compact_thick_part
   exact hfa.symm.trans ((congrArg
     (fun k : Hyperboloid E ≃ᵢ Hyperboloid F => @proj Y _ ⟨u x₀⟩ (eY (k z))) hfg).trans hgb)
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 namespace DifferentialGeometry
 
 open Geometry.Hyperbolic
-open Geometry.Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -256,8 +256,8 @@ private theorem isDiscrete_projective_range
   rw [MonoidHom.range_comp]
   exact h.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem existsUnique_isometry_of_normalized_cover_data
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (κ : ℝ) (hκ : κ < 0) (u : C(M, N)) (x₀ : M)
@@ -385,7 +385,7 @@ private theorem existsUnique_isometry_of_normalized_cover_data
       change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
       simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_comm]
     have hba : bNorm = aNorm :=
-      Geometry.Riemannian.Topology.UniversalCover.isometry_eq_of_homotopic_of_compact_thick_part
+      DifferentialGeometry.Topology.Covering.UniversalCover.isometry_eq_of_homotopic_of_compact_thick_part
         u x₀ eM eN
         (fun x r _ => by simpa only [projM, hgball, IsometryEquiv.coe_toHomeomorph] using hpball x r)
         (fun x r _ => by simpa only [projN, hhball, IsometryEquiv.coe_toHomeomorph] using hqball x r)
@@ -394,14 +394,14 @@ private theorem existsUnique_isometry_of_normalized_cover_data
   apply IsometryEquiv.ext
   exact congrFun hfun
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem mostow_prasad_rigidity
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (κ : ℝ) (u : ContinuousMap.HomotopyEquiv M N)
     (hκ : κ < 0) (hg : RiemannianMetricComplete g) (hh : RiemannianMetricComplete h)
-    (hvolg : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < (⊤ : ℝ≥0∞))
-    (hvolh : Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < (⊤ : ℝ≥0∞))
+    (hvolg : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < (⊤ : ℝ≥0∞))
+    (hvolh : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < (⊤ : ℝ≥0∞))
     (hsecg : ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
       Geometry.Curvature.metricRm04StandardAt g p v w w v =
         κ * (g.inner p v v * g.inner p w w - g.inner p v w * g.inner p v w))

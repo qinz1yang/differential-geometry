@@ -15,11 +15,11 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -37,7 +37,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [T2Space M] [CompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
 noncomputable def smoothScalarDirichletMulFun
@@ -536,7 +536,7 @@ private lemma H1ComplDirichletToLp_smoothMulH1ComplDirichlet_on_smooth
     (φ : C^∞⟮DirichletSmoothMul.halfSpaceModel n, M; ℝ⟯) (v : SmoothScalarDirichlet g) :
     H1ComplDirichletToLp g
         (smoothMulH1ComplDirichlet g φ (smoothToH1ComplDirichlet g v)) =
-      smoothMulLp g φ
+      Regularity.SmoothScalar.smoothMulLp g φ
         (H1ComplDirichletToLp g (smoothToH1ComplDirichlet g v)) := by
   rw [smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet,
     H1ComplDirichletToLp_smoothToH1ComplDirichlet,
@@ -550,7 +550,7 @@ private lemma H1ComplDirichletToLp_smoothMulH1ComplDirichlet_on_smooth
   have hv : (smoothToLpDirichlet g v : M → ℝ) =ᵐ[
       riemannianVolumeMeasure (I := DirichletSmoothMul.halfSpaceModel n) (M := M) g] v.toFun :=
     MemLp.coeFn_toLp v.memLp_two
-  have hrhs := smoothMulLp_apply_coeFn g φ (smoothToLpDirichlet g v)
+  have hrhs := Regularity.SmoothScalar.smoothMulLp_apply_coeFn g φ (smoothToLpDirichlet g v)
   refine hlhs.trans ?_
   refine EventuallyEq.symm ?_
   filter_upwards [hrhs, hv] with x hx hvx
@@ -560,13 +560,13 @@ private lemma H1ComplDirichletToLp_smoothMulH1ComplDirichlet_on_smooth
     (g : SmoothRiemannianMetric (DirichletSmoothMul.halfSpaceModel n) M)
     (φ : C^∞⟮DirichletSmoothMul.halfSpaceModel n, M; ℝ⟯) (u : H1ComplDirichlet g) :
     H1ComplDirichletToLp g (smoothMulH1ComplDirichlet g φ u) =
-      smoothMulLp g φ (H1ComplDirichletToLp g u) := by
+      Regularity.SmoothScalar.smoothMulLp g φ (H1ComplDirichletToLp g u) := by
   have hmaps :
       (fun w => H1ComplDirichletToLp g (smoothMulH1ComplDirichlet g φ w)) =
-        fun w => smoothMulLp g φ (H1ComplDirichletToLp g w) := by
+        fun w => Regularity.SmoothScalar.smoothMulLp g φ (H1ComplDirichletToLp g w) := by
     apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet g)
       ((H1ComplDirichletToLp g).comp (smoothMulH1ComplDirichlet g φ)).continuous
-      ((smoothMulLp g φ).comp (H1ComplDirichletToLp g)).continuous
+      ((Regularity.SmoothScalar.smoothMulLp g φ).comp (H1ComplDirichletToLp g)).continuous
     funext v
     exact H1ComplDirichletToLp_smoothMulH1ComplDirichlet_on_smooth g φ v
   exact congrFun hmaps u
@@ -618,10 +618,10 @@ theorem smoothMulH1ComplDirichlet_mul
       Pi.one_apply, one_mul]
   exact congrFun hmaps u
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end

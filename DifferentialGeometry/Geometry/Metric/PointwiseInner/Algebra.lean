@@ -13,11 +13,11 @@ public section
 
 noncomputable section
 
-open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix RealInnerProductSpace
 
 namespace DifferentialGeometry
-namespace TensorMetric
+namespace Geometry.Metric.PointwiseInner
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -45,9 +45,9 @@ theorem tensorInnerPointwise_0s_add_left
       refine Finset.sum_congr rfl ?_
       intro j _
       have hcurry :
-          (S₁ + S₂).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-            S₁.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) +
-              S₂.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
+          (S₁ + S₂).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+            S₁.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) +
+              S₂.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
         ext m
         simp [ContinuousMultilinearMap.curryLeft_apply,
               add_apply]
@@ -75,9 +75,9 @@ theorem tensorInnerPointwise_0s_add_right
       refine Finset.sum_congr rfl ?_
       intro j _
       have hcurry :
-          (T₁ + T₂).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-            T₁.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) +
-              T₂.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
+          (T₁ + T₂).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+            T₁.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) +
+              T₂.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := by
         ext m
         simp [ContinuousMultilinearMap.curryLeft_apply,
               add_apply]
@@ -103,8 +103,8 @@ theorem tensorInnerPointwise_0s_smul_left
       refine Finset.sum_congr rfl ?_
       intro j _
       have hcurry :
-          (c • S).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-            c • S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
+          (c • S).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+            c • S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
         ext m
         simp [ContinuousMultilinearMap.curryLeft_apply,
               smul_apply]
@@ -130,8 +130,8 @@ theorem tensorInnerPointwise_0s_smul_right
       refine Finset.sum_congr rfl ?_
       intro j _
       have hcurry :
-          (c • T).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-            c • T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
+          (c • T).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+            c • T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := by
         ext m
         simp [ContinuousMultilinearMap.curryLeft_apply,
               smul_apply]
@@ -275,7 +275,7 @@ theorem tensorInnerPointwise_0s_nonneg
         simpa [hGinv] using gramMatrixAt_inv_posSemidef (I := I) (M := M) g x
       have hGinv_herm : Ginv.IsHermitian := hGinv_psd.isHermitian
       set Sfam : Fin n → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ :=
-        fun i => S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) with hSfam_def
+        fun i => S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) with hSfam_def
       have hspec := hGinv_herm.spectral_theorem
       set U : Matrix (Fin n) (Fin n) ℝ :=
         (hGinv_herm.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ) with hU_def
@@ -406,7 +406,7 @@ theorem tensorInnerPointwise_0s_eq_zero_iff
       have hGinv_herm : Ginv.IsHermitian :=
         gramMatrixAt_inv_isHermitian (I := I) (M := M) g x
       set Sfam : Fin n → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ :=
-        fun i => S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) with hSfam_def
+        fun i => S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) with hSfam_def
       have hspec := hGinv_herm.spectral_theorem
       set U : Matrix (Fin n) (Fin n) ℝ :=
         (hGinv_herm.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ) with hU_def
@@ -623,14 +623,14 @@ theorem tensorInnerPointwise_0s_eq_zero_iff
           refine ContinuousLinearMap.ext ?_
           intro v
           have hexp : v = ∑ i : Fin n,
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v i) • ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) :=
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr v).symm
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v i) • ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) :=
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr v).symm
           rw [hexp]
           rw [map_sum]
           refine Finset.sum_eq_zero ?_
           intro i _
           rw [ContinuousLinearMap.map_smul]
-          have : S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) = 0 := by
+          have : S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) = 0 := by
             have := hSfam_zero i
             rwa [hSfam_def] at this
           rw [this]
@@ -848,7 +848,7 @@ theorem abs_tensorInnerPointwise_le_mul
   exact h1
 
 
-end TensorMetric
+end Geometry.Metric.PointwiseInner
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry
@@ -871,7 +871,7 @@ private theorem inner_le_sqrt_inner_sub_smul_self_aux
     (hνT : g.inner p ν T = 0) (hνν : g.inner p ν ν = 1) :
     g.inner p W ν ≤
       Real.sqrt (g.inner p (W - a • T) (W - a • T)) := by
-  let D := (DifferentialGeometry.Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g p).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := 𝓘(ℝ, E)) g p).metric
   let _ : InnerProductSpace.Core ℝ (TangentSpace 𝓘(ℝ, E) p) := D.toCore
   let _ : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) p) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace 𝓘(ℝ, E) p) _ _ _ D.toCore
@@ -879,10 +879,10 @@ private theorem inner_le_sqrt_inner_sub_smul_self_aux
     @InnerProductSpace.ofCore ℝ (TangentSpace 𝓘(ℝ, E) p) _ _ _ D.toCore.toCore
   have hg : ∀ v w : TangentSpace 𝓘(ℝ, E) p, g.inner p v w = Inner.inner ℝ v w := by
     intro v w
-    rw [← DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner
-      (DifferentialGeometry.Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g p) v w]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := 𝓘(ℝ, E)) g p) v w]
     change D.inner v w = Inner.inner ℝ v w
-    exact (DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
   have hνnorm : ‖ν‖ = 1 := by
     have hsq : ‖ν‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, ← hg ν ν, hνν]

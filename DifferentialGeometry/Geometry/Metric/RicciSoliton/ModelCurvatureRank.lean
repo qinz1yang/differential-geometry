@@ -307,10 +307,10 @@ theorem roundThreeCylinderShrinkerMetric_curvatureOperatorRankAt
       (modelWithCornersSelf Real Real) x.2) = 1 := by
     change Module.finrank Real Real = 1
     simp
-  obtain ⟨bM, hbM⟩ := Tensor0SBundle.exists_orthonormal_basis
+  obtain ⟨bM, hbM⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
     (I := modelWithCornersSelf Real (EuclideanSpace Real (Fin 2)))
       roundTwoSphereShrinkerMetric x.1
-  obtain ⟨bN, hbN⟩ := Tensor0SBundle.exists_orthonormal_basis
+  obtain ⟨bN, hbN⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
     (I := modelWithCornersSelf Real Real) (euclideanMetric (E := Real)) x.2
   let eM : Fin (Module.finrank Real
       (TangentSpace (modelWithCornersSelf Real (EuclideanSpace Real (Fin 2))) x.1)) ≃ Fin 2 :=

@@ -20,14 +20,13 @@ open Set Metric Filter Topology
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem modelSide_ge_dist_of_complete_perimeter_budget_buffer
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
     (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + ε))
-    (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω)
+    (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ z ∈ Ω)
     {p q : X} {L : ℝ} (hcomplete : IsComplete (closedBall p L))
     (H : MinimizingHinge p q) (hsum : dist H.center p + dist H.center q < 79 * L / 202) :
     dist p q ≤ H.modelSide κ := by
@@ -35,16 +34,16 @@ theorem modelSide_ge_dist_of_complete_perimeter_budget_buffer
   have hbad : H.modelSide κ < dist p q := lt_of_not_ge hn
   let M := dist H.center p + dist H.center q + 1
   have hM : 0 < M := by dsimp only [M]; positivity
-  let r : X → ℝ := fun x => cappedEndpointComparisonRadius κ x M
+  let r : X → ℝ := fun x => DifferentialGeometry.Geometry.Comparison.cappedEndpointComparisonRadius κ x M
   have hrpos (x : X) : 0 < r x := by
     obtain ⟨Ω, hΩ, hcomp, hx⟩ := hlocal x
-    exact cappedEndpointComparisonRadius_pos_of_local_fourPointComparison hκ hM hΩ hcomp hx
+    exact DifferentialGeometry.Geometry.Comparison.cappedEndpointComparisonRadius_pos_of_local_fourPointComparison hκ hM hΩ hcomp hx
   have hr0M : r p < M :=
-    (cappedEndpointComparisonRadius_le_armSum_of_bad_hinge hκ hM.le H hbad).trans_lt (by
+    (DifferentialGeometry.Geometry.Comparison.cappedEndpointComparisonRadius_le_armSum_of_bad_hinge hκ hM.le H hbad).trans_lt (by
       dsimp only [M]
       linarith)
   have hr0L : r p < 79 * L / 202 :=
-    (cappedEndpointComparisonRadius_le_armSum_of_bad_hinge hκ hM.le H hbad).trans_lt hsum
+    (DifferentialGeometry.Geometry.Comparison.cappedEndpointComparisonRadius_le_armSum_of_bad_hinge hκ hM.le H hbad).trans_lt hsum
   have hsmallcomplete : IsComplete (closedBall p (((101 : ℝ) / 100) * r p / (1 - (121 : ℝ) / 200))) := by
     apply Metric.isComplete_closedBall_of_add_dist_le hcomplete
     rw [dist_self]
@@ -55,7 +54,7 @@ theorem modelSide_ge_dist_of_complete_perimeter_budget_buffer
     intro x hx
     obtain ⟨Ω, hΩ, hcomp, hxΩ⟩ := hlocal x
     obtain ⟨ρ, c, hρ, hc, hbound⟩ :=
-      exists_uniform_cappedComparisonRadius_lower_bound hκ hM hΩ hcomp hxΩ
+      DifferentialGeometry.Geometry.Comparison.exists_uniform_cappedComparisonRadius_lower_bound hκ hM hΩ hcomp hxΩ
     refine ⟨c, hc, ?_⟩
     filter_upwards [Metric.ball_mem_nhds x hρ] with y hy using hbound y hy
   obtain ⟨pstar, hpstar, hle, hminimum⟩ :=
@@ -86,10 +85,10 @@ theorem modelSide_ge_dist_of_complete_perimeter_budget_buffer
     norm_num at hm
     dsimp only [ℓ]
     nlinarith [hrpos pstar]
-  have hshort (y : X) (hy : y ∈ ball pstar ℓ) : endpointHingeComparison κ y (3 * ℓ / 5) :=
-    endpointHingeComparison_of_lt_cappedRadius hM.le (hnear y hy)
-  have henlarge : endpointHingeComparison κ pstar ℓ := by
-    apply endpointHingeComparison_enlarge_three_fifths hκ hℓ
+  have hshort (y : X) (hy : y ∈ ball pstar ℓ) : DifferentialGeometry.Geometry.Comparison.endpointHingeComparison κ y (3 * ℓ / 5) :=
+    DifferentialGeometry.Geometry.Comparison.endpointHingeComparison_of_lt_cappedRadius hM.le (hnear y hy)
+  have henlarge : DifferentialGeometry.Geometry.Comparison.endpointHingeComparison κ pstar ℓ := by
+    apply DifferentialGeometry.Geometry.Comparison.endpointHingeComparison_enlarge_three_fifths hκ hℓ
       (hshort pstar (by simpa only [mem_ball, dist_self] using hℓ)) hshort
     · intro y hy z hz
       have hleft : (dist z pstar + dist pstar pstar + dist z pstar) / 2 < ℓ := by
@@ -109,7 +108,7 @@ theorem modelSide_ge_dist_of_complete_perimeter_budget_buffer
     · intro z hz
       exact hlocal z
   have hcap : min ℓ M ≤ r pstar :=
-    le_cappedEndpointComparisonRadius (le_min hℓ.le hM.le) (min_le_right _ _)
+    DifferentialGeometry.Geometry.Comparison.le_cappedEndpointComparisonRadius (le_min hℓ.le hM.le) (min_le_right _ _)
       (henlarge.mono (min_le_left _ _))
   have hgreater : r pstar < min ℓ M := lt_min (by
     dsimp only [ℓ]
@@ -120,24 +119,23 @@ end Metric.MinimizingHinge
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem comparisonAngle_le_of_complete_perimeter_budget_buffer
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
     (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + ε))
-    (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω)
+    (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ DifferentialGeometry.Geometry.Comparison.fourPointComparison κ Ω ∧ z ∈ Ω)
     {p q : X} {L : ℝ} (hcomplete : IsComplete (closedBall p L))
     (H : MinimizingHinge p q) (hsum : dist H.center p + dist H.center q < 79 * L / 202)
     (ha : 0 < dist H.center p) (hb : 0 < dist H.center q) :
-    comparisonAngleNegCurvature κ (dist H.center p) (dist H.center q) (dist p q) ≤ H.germAngle κ :=
+    DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature κ (dist H.center p) (dist H.center q) (dist p q) ≤ H.germAngle κ :=
   (H.comparisonAngle_le_iff_dist_le_modelSide hκ ha hb).mpr
     (modelSide_ge_dist_of_complete_perimeter_budget_buffer hκ hcurves hlocal hcomplete H hsum)
 
 end Metric.MinimizingHinge
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem endpointHingeComparison_of_complete_perimeter_budget_buffer
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X] {κ : ℝ} (hκ : 0 ≤ κ)
@@ -157,7 +155,7 @@ theorem endpointHingeComparison_of_complete_perimeter_budget_buffer
     (by rw [hcenter, ha]; exact hR) (by rw [hcenter, hb]; exact hS)
   rwa [hcenter, ha, hb, hangle] at ht
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -167,7 +165,7 @@ set_option autoImplicit false
 
 open Set Metric Real Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_cosh_midpoint_of_expanded_intrinsic_8_buffer
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -255,7 +253,7 @@ theorem exists_cosh_midpoint_of_expanded_intrinsic_8_buffer
     IccExtend_of_mem hA σ t'.property]
   exact hmid
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -264,7 +262,7 @@ set_option autoImplicit false
 open Set Metric Real Topology
 open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem hyperbolicInterpolate_le_of_expanded_intrinsic_8_buffer
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -324,4 +322,4 @@ theorem hyperbolicInterpolate_le_of_expanded_intrinsic_8_buffer
   intro t ht
   simpa only [f, IccExtend_left, IccExtend_right] using hall t ht
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

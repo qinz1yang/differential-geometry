@@ -20,10 +20,10 @@ namespace DifferentialGeometry.Topology
 universe u
 
 def integralChainsFunctor : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} ℤ) ℕ :=
-  (singularChainComplexFunctor (ModuleCat.{u} ℤ)).obj SingularPair.integerCoefficients
+  (singularChainComplexFunctor (ModuleCat.{u} ℤ)).obj Homology.integerCoefficients
 
 def integralHomologyFunctor (n : ℕ) : TopCat.{u} ⥤ ModuleCat.{u} ℤ :=
-  (singularHomologyFunctor (ModuleCat.{u} ℤ) n).obj SingularPair.integerCoefficients
+  (singularHomologyFunctor (ModuleCat.{u} ℤ) n).obj Homology.integerCoefficients
 
 variable (X : Type u) [TopologicalSpace X]
 
@@ -38,7 +38,7 @@ def integralHomologyMap (n : ℕ) (f : C(X, Y)) :
   (integralHomologyFunctor n).map (TopCat.ofHom f)
 
 def singularSimplexChain {n : ℕ} (f : C(Convexity.StdSimplex ℝ (Fin (n + 1)), X)) :
-    SingularPair.integerCoefficients ⟶ (IntegralChains X).X n :=
+    Homology.integerCoefficients ⟶ (IntegralChains X).X n :=
   (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm f)
 

@@ -16,7 +16,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem exists_fixed_cutoff_chart_patch_with_coordinate_convergence
     {E F H G X α : Type*}
@@ -116,7 +116,7 @@ end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem exists_fixed_cutoff_chart_patch_preserving_chart_convergence
     {E X α : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -208,7 +208,7 @@ theorem exists_fixed_cutoff_chart_patch_preserving_chart_convergence
     by_cases hxT : σ a x ∈ T
     · exact Or.inl ⟨(hKW hx).1, (hKW hx).2, hxT⟩
     · exact Or.inr ⟨(hKW hx).1, (hKW hx).2, fun hs ↦ hxT (hχT ⟨(hKW hx).2, hs⟩)⟩
-  apply DifferentialGeometry.Analysis.MapCPConvergenceOn.of_open_cover_compact hU hV hK hKUV
+  apply DifferentialGeometry.Analysis.Calculus.MapConvergence.of_open_cover_compact hU hV hK hKUV
     (fun i ↦ g i ∘ σ a) (fun i ↦ (d a i).symm) (fun i ↦ (d a i).target) id
   · intro L hL hLU
     apply mapCPConvergenceOn_chart_inverse_comp_of_partialDiffeomorph_transitions

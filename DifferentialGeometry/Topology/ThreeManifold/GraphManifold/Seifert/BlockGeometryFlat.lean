@@ -195,7 +195,7 @@ open scoped Manifold ContDiff Topology
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -654,7 +654,7 @@ def pieceInteriorCongr (Ψ : U ≃ₘ⟮C.model, D.model⟯ V) :
 end PieceInterior
 
 def PlanarBase.diffeomorph {k : ℕ} (P : PlanarBase.{u} k) (Q : PlanarBase.{v} k) :
-    P.surface.Carrier ≃ₘ⟮SurfaceModel.model P.surface.kind, SurfaceModel.model Q.surface.kind⟯
+    P.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind, Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind⟯
       Q.surface.Carrier :=
   P.isSmoothEmbedding.diffeomorphOfRangeEq Q.isSmoothEmbedding
     (P.range_embedding.trans Q.range_embedding.symm)
@@ -692,4 +692,4 @@ theorem T2Interval.interiorGeometry_model {W : CompactCarrier.{u}} (B : T2Interv
     B.interiorGeometry.model = ThurstonModel.euclidean :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

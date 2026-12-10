@@ -12,9 +12,7 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -22,7 +20,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem late_derivative_tests_of_flow_of_supplies_K {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem late_derivative_tests_of_flow_of_supplies_K {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -40,7 +38,7 @@ theorem late_derivative_tests_of_flow_of_supplies_K {P : OrientedThreeStage.{u}}
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
           (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -51,7 +49,7 @@ theorem late_derivative_tests_of_flow_of_supplies_K {P : OrientedThreeStage.{u}}
             (v.val = s.time → HEq yv y) ∧
             hasSmallParabolicCurvature s.history v yv (a * r) ∧
             ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
             ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
                 (s.history.activeStage (sliceTop s))
                 (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,

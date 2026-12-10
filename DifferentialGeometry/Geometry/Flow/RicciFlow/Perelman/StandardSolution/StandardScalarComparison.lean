@@ -8,10 +8,10 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Perelman.StandardSolution
 
 theorem exists_uniform_scalar_bound_of_standard_metric_close_on_opens
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
@@ -19,7 +19,7 @@ theorem exists_uniform_scalar_bound_of_standard_metric_close_on_opens
       ∀ (U : Opens (EuclideanSpace ℝ (Fin 3))) (g : SmoothRiemannianMetric (𝓡 3) U)
         (S : StandardSolution) (τ : ℝ), τ ∈ Icc 0 θ → ∀ x : U,
         (∀ j ≤ 2, metricDerivNorm j g ((S.val.metric τ).restrictOpen U)
-          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ ε) →
         |metricScalarAt g x| ≤ A := by
   obtain ⟨ε, P, hε, hP, hcurv⟩ :=
     exists_uniform_curvature_bound_of_standard_metric_close_on_opens θ hθ hθ1
@@ -38,7 +38,7 @@ theorem exists_uniform_scalar_lower_bound_of_standard_metric_close_on_opens
       ∀ (U : Opens (EuclideanSpace ℝ (Fin 3))) (g : SmoothRiemannianMetric (𝓡 3) U)
         (S : StandardSolution) (t : ℝ), t ∈ Icc 0 θ → ∀ x : U,
         (∀ j ≤ 2, metricDerivNorm j g ((S.val.metric t).restrictOpen U)
-          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ ε) →
         1 / 2 ≤ metricScalarAt g x := by
   obtain ⟨ε,hε,hcomparison⟩ := exists_uniform_standard_metric_scalar_lower_comparison θ hθ hθ1
   refine ⟨ε,hε,?_⟩
@@ -50,7 +50,7 @@ theorem exists_uniform_scalar_lower_bound_of_standard_metric_close_on_opens
     rw [S.lifetime_eq_one]
     exact ENNReal.ofReal_lt_one.mpr (ht.2.trans_lt hθ1)
   have hlower := S.val.one_le_scalar t hdom x.val
-  rw [metricScalarAt_restrictOpen] at hcompare
+  rw [RicciRestriction.metricScalarAt_restrictOpen] at hcompare
   linarith
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Perelman.StandardSolution

@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-theorem singular_time_gt_closed_end {P : OrientedThreeStage.{u}} {a b s : ℝ}
+theorem singular_time_gt_closed_end {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b s : ℝ}
     (F : P.ClosedSlab a b) (G : P.IncomingSlab a s)
     (hi : G.flow.metric a = F.flow.metric a)
     (hs : G.SingularEndpoint) : b < s := by
@@ -27,9 +27,9 @@ theorem singular_time_gt_closed_end {P : OrientedThreeStage.{u}} {a b s : ℝ}
   have hmetric : G.flow.metric t = F.flow.metric t :=
     heq t ⟨ht.1.le, lt_min ht.2 (ht.2.trans_le hsb)⟩
   have hnorm : G.riemannNorm t x =
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
         (F.flow.metric t) x 4 (F.flow.rm04 t x)) := by
-    change Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
+    change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
       (G.flow.metric t) x 4 (metricRm04 (G.flow.metric t) x)) = _
     rw [hmetric]
     rfl
@@ -37,7 +37,7 @@ theorem singular_time_gt_closed_end {P : OrientedThreeStage.{u}} {a b s : ℝ}
   have hb := hbound t ⟨ht.1.le,ht.2.le.trans hsb⟩ x
   linarith
 
-theorem closed_slabs_agree {P : OrientedThreeStage.{u}} {a b c : ℝ}
+theorem closed_slabs_agree {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b c : ℝ}
     (F : P.ClosedSlab a b) (G : P.ClosedSlab a c)
     (hi : F.flow.metric a = G.flow.metric a) :
     ∀ t ∈ Icc a (min b c), F.flow.metric t = G.flow.metric t := by
@@ -58,7 +58,7 @@ theorem closed_slabs_agree {P : OrientedThreeStage.{u}} {a b c : ℝ}
   exact hcoeff.of_subset_closure hF hG Ico_subset_Icc_self
     (by rw [closure_Ico hab.ne]) ht
 
-theorem incoming_agrees_with_closed_tail {P : OrientedThreeStage.{u}} {a b s : ℝ}
+theorem incoming_agrees_with_closed_tail {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b s : ℝ}
     (F : P.ClosedSlab a b) (G : P.IncomingSlab a s)
     (hi : G.flow.metric a = F.flow.metric a) (hbs : b < s) :
     ∀ t ∈ Icc a b, G.flow.metric t = F.flow.metric t := by
@@ -66,7 +66,7 @@ theorem incoming_agrees_with_closed_tail {P : OrientedThreeStage.{u}} {a b s : �
   exact closed_slabs_agree (G.closedPrefix b F.lt hbs) F hi t
     ⟨ht.1,le_min ht.2 ht.2⟩
 
-theorem singular_event_after_horizon {Q : OrientedThreeStage.{u}}
+theorem singular_event_after_horizon {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -78,7 +78,7 @@ theorem singular_event_after_horizon {Q : OrientedThreeStage.{u}}
       (hi.trans (H.horizon_slab_initial_metric ht).symm) hs
   · exact ht ▸ E.incoming.lt
 
-theorem singular_event_compatible {Q : OrientedThreeStage.{u}}
+theorem singular_event_compatible {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -90,7 +90,7 @@ theorem singular_event_compatible {Q : OrientedThreeStage.{u}}
     (hi.trans (H.horizon_slab_initial_metric ht).symm)
     (singular_event_after_horizon H E hi hs) t htime
 
-theorem singular_event_preserves_prefix {Q : OrientedThreeStage.{u}}
+theorem singular_event_preserves_prefix {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -110,7 +110,7 @@ theorem closed_extension_compatible
       H.initialMetric (Fin.last H.eventCount)) : H.extendHorizonCompatible T S := by
   rcases H.time_le_horizon.lt_or_eq with ht | ht
   · intro t htime
-    rw [ObservedHistory.stageMetric_last_of_lt (H := H.toHistory) (h := ht)]
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := H.toHistory) (h := ht)]
     exact closed_slabs_agree S (H.finalSlab ht)
       (hi.trans (H.horizon_slab_initial_metric ht).symm) t
       ⟨htime.1,le_min (htime.2.trans hT) htime.2⟩

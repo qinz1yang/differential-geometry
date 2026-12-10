@@ -150,7 +150,7 @@ theorem laplacian_parameterTangent
       simpa only [show x - 1 / 2 + 1 = x + 1 / 2 by ring] using Set.Ioo_subset_Ico_self hz
     exact (AddCircle.coe_eq_coe_iff_of_mem_Ico hyI hzI).mp hyz
   obtain ⟨Φ, hΦsrc, _, hΦfun⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (isLocalDiffeomorph_coe.isLocalDiffeomorphOn U) hUopen ⟨x, hxU⟩ hinj
   have hxΦ : x ∈ Φ.source := by rwa [hΦsrc]
   have hmetric : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace 𝓘(ℝ) y,

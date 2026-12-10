@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] [CompactSpace M]
 
 theorem hamilton_ivey_pinching_scaled
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {t0 T C : Real} (hT : 0 ≤ T) (hC : 0 < C)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
@@ -74,7 +74,7 @@ theorem hamilton_ivey_pinching_scaled
   linarith only [h]
 
 theorem hamilton_ivey_pinching_normalized
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {t0 T : Real} (hT : 0 ≤ T)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
@@ -99,7 +99,7 @@ theorem hamilton_ivey_pinching_normalized
   simpa only [add_comm] using h
 
 theorem hamilton_ivey_pinching_positive_time
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {s t : Real} (hst : s < t)
     (hslab : Set.Icc s t ⊆ D.carrier)
@@ -118,7 +118,7 @@ theorem hamilton_ivey_pinching_positive_time
       linarith only [hnu])
 
 theorem hamilton_ivey_negative_ratio_tendsto_zero
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {t0 C : Real} (hC : 0 < C)
     (hdim : Module.finrank Real E = 3)

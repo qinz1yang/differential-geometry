@@ -13,9 +13,9 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,22 +27,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem plateauDiskDensity_of_diffeomorph (g : SmoothRiemannianMetric I Q)
     (Φ : Q ≃ₘ⟮I, I'⟯ Q') (γ : ContinuousFreeLoop Q)
     (h : PlateauDiskDensity (I := I') (Q := Q')
-      (Diffeomorph.pullbackMetricCross g Φ.symm)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
       ((⟨fun q => Φ q, Φ.continuous⟩ : C(Q, Q')).comp γ)) :
     PlateauDiskDensity (I := I) (Q := Q) g γ := by
-  have hf : ∀ x y : Q, riemannianEDistOf (Diffeomorph.pullbackMetricCross g Φ.symm)
+  have hf : ∀ x y : Q, riemannianEDistOf (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
       (Φ x) (Φ y) ≤ (1 : ℝ≥0) * riemannianEDistOf g x y := by
     intro x y
     rw [DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross]
     simp only [Diffeomorph.symm_apply_apply, ENNReal.coe_one, one_mul, le_refl]
   intro v
-  let v' : DiskCompetitor (Diffeomorph.pullbackMetricCross g Φ.symm)
+  let v' : DiskCompetitor (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
       ((⟨fun q => Φ q, Φ.continuous⟩ : C(Q, Q')).comp γ) :=
-    DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g (Diffeomorph.pullbackMetricCross g Φ.symm)
+    DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
       ⟨fun q => Φ q, Φ.continuous⟩ 1 hf γ v
   obtain ⟨w, hw, ht⟩ := h v'
   have hv'map : ⇑v'.1.map = fun z : Disk => Φ (v.1.map z) := rfl
-  have hlim : diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) (⇑v'.1.map) =
+  have hlim : diskArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) (⇑v'.1.map) =
       diskArea g (⇑v.1.map) := by
     rw [hv'map, DifferentialGeometry.Geometry.diskArea_pullbackMetricCross g Φ.symm (fun z : Disk => Φ (v.1.map z))]
     congr 1
@@ -50,34 +50,34 @@ theorem plateauDiskDensity_of_diffeomorph (g : SmoothRiemannianMetric I Q)
     exact Φ.symm_apply_apply (v.1.map z)
   refine ⟨fun j => (w j).compDiffeomorph Φ.symm, ?_, ?_⟩
   · intro j θ
-    rw [SmoothDisk.comp_diffeomorph_map, hw j θ]
+    rw [MinimalSurface.Plateau.SmoothDisk.comp_diffeomorph_map, hw j θ]
     simp
   · have hfun : (fun j => diskArea g (⇑((w j).compDiffeomorph Φ.symm).map)) =
-        fun j => diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) (⇑(w j).map) := by
+        fun j => diskArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) (⇑(w j).map) := by
       funext j
       exact (DifferentialGeometry.Geometry.diskArea_pullbackMetricCross g Φ.symm (⇑(w j).map)).symm
     rw [hfun, ← hlim]
     exact ht
 
 theorem plateauDiskDensity_of_standardModelCopy
-    (c : Geometry.Topology.StandardModelCopy I Q E) (g : SmoothRiemannianMetric I Q)
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E) (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q)
     (h : PlateauDiskDensity (I := 𝓘(ℝ, E)) (Q := c.Q)
-      (Diffeomorph.pullbackMetricCross g c.equiv.symm)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm)
       ((⟨fun q => c.equiv q, c.equiv.continuous⟩ : C(Q, c.Q)).comp γ)) :
     PlateauDiskDensity (I := I) (Q := Q) g γ :=
   plateauDiskDensity_of_diffeomorph g c.equiv γ h
 
 theorem smooth_exact_disk_density_of_standardModelCopy
-    (c : Geometry.Topology.StandardModelCopy I Q E)
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (h : PlateauDiskDensity (I := 𝓘(ℝ, E)) (Q := c.Q)
-      (Diffeomorph.pullbackMetricCross g c.equiv.symm)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm)
       ((⟨fun q => c.equiv q, c.equiv.continuous⟩ : C(Q, c.Q)).comp γ.toContinuousLoop))
     (v : DiskCompetitor g γ.toContinuousLoop) :
-    ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
+    ∃ w : ℕ → MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
       (∀ j θ, (w j).map (diskBoundary θ) = γ θ) ∧
       Filter.Tendsto (fun j => diskArea g (w j).map) Filter.atTop (𝓝 (diskArea g v.1.map)) :=
   plateauDiskDensity_of_standardModelCopy c g γ.toContinuousLoop h v
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea

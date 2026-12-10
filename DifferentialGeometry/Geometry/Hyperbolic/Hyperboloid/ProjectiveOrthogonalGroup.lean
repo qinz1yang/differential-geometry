@@ -15,9 +15,9 @@ open scoped Matrix
 
 namespace DifferentialGeometry.Hyperboloid
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open DifferentialGeometry.Hyperbolic (LorVec HUpper lorB tc)
-open DifferentialGeometry.HyperbolicAction (LorGrp matOf poPermHom poMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (LorGrp matOf poPermHom poMulAction)
 
 def lorentzCoordinates (n : ℕ) :
     LorVec n ≃ₗ[ℝ] ℝ × EuclideanSpace ℝ (Fin n) where
@@ -69,7 +69,7 @@ def projectiveUpperIsometry (n : ℕ) (q : PO (n + 1) 1) :
     HUpper (n + 1) ≃ᵢ HUpper (n + 1) where
   toEquiv := poPermHom (by omega : 1 ≤ n + 1) q
   isometry_toFun := Isometry.of_dist_eq
-    (DifferentialGeometry.HyperbolicAction.po_dist_smul (by omega : 1 ≤ n + 1) q)
+    (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.po_dist_smul (by omega : 1 ≤ n + 1) q)
 
 def projectiveIsometryHom (n : ℕ) : PO (n + 1) 1 →*
     (Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ
@@ -106,7 +106,7 @@ private theorem projectiveIsometryHom_injective (n : ℕ) :
     Function.Injective (projectiveIsometryHom n) := by
   apply (injective_iff_map_eq_one (projectiveIsometryHom n)).mpr
   intro q hq
-  apply DifferentialGeometry.HyperbolicFaithful.po_smul_eq_one (by omega : 1 ≤ n + 1)
+  apply DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.po_smul_eq_one (by omega : 1 ≤ n + 1)
   intro x
   apply (hUpperIsometryEquiv (n + 1)).injective
   have h := congrArg (fun F => F (hUpperIsometryEquiv (n + 1) x)) hq
@@ -154,7 +154,7 @@ theorem projectiveLorentzMatrix_mem (n : ℕ)
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) :
     MatrixSum.ofMatrix (projectiveLorentzMatrix n F) ∈
       unitary (MatrixSum (Fin (n + 1)) (Fin 1) ℝ) := by
-  obtain ⟨g, hg⟩ := DifferentialGeometry.MobiusBoundary.exists_lorGrp_of_lorB_preserving
+  obtain ⟨g, hg⟩ := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.exists_lorGrp_of_lorB_preserving
     (projectiveLorentzMatrix n F) (projectiveLorentzMatrix_preserves n F)
   rw [← hg]
   exact g.property
@@ -183,14 +183,14 @@ private theorem projectiveRepresentative_action (n : ℕ)
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) (x : HUpper (n + 1)) :
     (poMulAction (by omega : 1 ≤ n + 1)).smul (projectiveRepresentative n F) x =
       (hUpperIsometryEquiv (n + 1)).symm (F (hUpperIsometryEquiv (n + 1) x)) := by
-  have h := DifferentialGeometry.HyperbolicAction.po_smul_mk
+  have h := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.po_smul_mk
     (by omega : 1 ≤ n + 1) (projectiveLorentzLift n F) x
   change (poMulAction (by omega : 1 ≤ n + 1)).smul (projectiveRepresentative n F) x = _ at h
   rw [h]
   apply DifferentialGeometry.Hyperbolic.HUpper.ext
-  rw [DifferentialGeometry.HyperbolicAction.smul_val]
-  change DifferentialGeometry.HyperbolicAction.upperize (projectiveLorentzMatrix n F *ᵥ x.val) = _
-  rw [projectiveLorentzMatrix_upper, DifferentialGeometry.HyperbolicAction.upperize,
+  rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.smul_val]
+  change DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.upperize (projectiveLorentzMatrix n F *ᵥ x.val) = _
+  rw [projectiveLorentzMatrix_upper, DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.upperize,
     ite_eq_left ((hUpperIsometryEquiv (n + 1)).symm (F (hUpperIsometryEquiv (n + 1) x))).future]
 
 theorem projectiveIsometryHom_representative (n : ℕ)
@@ -234,7 +234,7 @@ theorem continuous_projectiveRepresentative (n : ℕ) :
   have hM := (MatrixSum.continuous_ofMatrix (Fin (n + 1)) (Fin 1) ℝ).comp
     (continuous_projectiveLorentzMatrix n)
   have hL : Continuous (projectiveLorentzLift n) := hM.subtype_mk _
-  exact (DifferentialGeometry.StabilizerCompact.continuous_quotientGroupMk'_to_projectiveOrthogonalGroup (n := n + 1)).comp hL
+  exact (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.continuous_quotientGroupMk'_to_projectiveOrthogonalGroup (n := n + 1)).comp hL
 
 def projectiveOrthogonalGroupEquiv (n : ℕ) :
     (Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ

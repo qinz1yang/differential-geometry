@@ -10,17 +10,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace BoundedGeometry
 
-open Bundle Filter _root_.Manifold
+open _root_.Bundle Filter _root_.Manifold
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.ConjugatePoint
+open DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
 
 universe u uE uH
 
@@ -28,15 +26,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private local instance seedDecompositionMeasurableSpaceE : MeasurableSpace E := borel E
 private local instance seedDecompositionBorelSpaceE : BorelSpace E := ⟨rfl⟩
 
 omit [CompleteSpace E] in
 theorem InjectivityRadiusDecay.dist_eq_riemannianSequenceDistance_of_realizesDistance
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X) (h : hd.RealizesDistance) :
     hd.dist = riemannianSequenceDistance (I := I) X := by
   funext k x y
@@ -45,7 +43,7 @@ theorem InjectivityRadiusDecay.dist_eq_riemannianSequenceDistance_of_realizesDis
 
 omit [CompleteSpace E] in
 theorem InjectivityRadiusDecay.realizesDistance_of_dist_eq_riemannianSequenceDistance
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X)
     (hconn : ∀ k : ℕ,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -80,31 +78,31 @@ theorem InjectivityRadiusDecay.realizesDistance_of_dist_eq_riemannianSequenceDis
       exact riemannianEDist_ne_top (I := I) x y)).symm
 
 omit [CompleteSpace E] in
-theorem MetricCompactSeed.decay_dist_eq_riemannianSequenceDistance
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactSeed (I := I) X) :
-    b.decay.dist = riemannianSequenceDistance (I := I) X :=
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactSeed.decay_dist_eq_riemannianSequenceDistance
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (b : Gluing.MetricCompactness.MetricCompactSeed (I := I) X) :
+    b.decay.dist = InjectivityRadiusDecay.riemannianSequenceDistance (I := I) X :=
   InjectivityRadiusDecay.dist_eq_riemannianSequenceDistance_of_realizesDistance
     b.decay b.realizes
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem riemannianSequenceDistance_comm
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)} (k : ℕ)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)} (k : ℕ)
     (x y : (X.obj k).M) :
-    riemannianSequenceDistance (I := I) X k x y =
-      riemannianSequenceDistance (I := I) X k y x := by
-  simp only [riemannianSequenceDistance]
+    InjectivityRadiusDecay.riemannianSequenceDistance (I := I) X k x y =
+      InjectivityRadiusDecay.riemannianSequenceDistance (I := I) X k y x := by
+  simp only [InjectivityRadiusDecay.riemannianSequenceDistance]
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   exact congrArg ENNReal.toReal (edist_comm x y)
 
 theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : ℕ,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hinj : BaseInjBound (I := I) X)
-    (hball : SeqBallGeometry (I := I) X)
+    (hinj : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
+    (hball : CheegerGromov.Pointed.Bounds.SeqBallGeometry (I := I) X)
     (A : ℝ) (hA : 0 < A) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       ∃ a C : ℝ, 0 < a ∧ 0 ≤ C ∧
@@ -115,7 +113,7 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
             ((X.subseq ψ).obj k).emetricSpace (I := I)
           ∀ x : ((X.subseq ψ).obj k).M,
             edist ((X.subseq ψ).obj k).basepoint x ≤ ENNReal.ofReal A →
-              HasInjRadiusAt (I := I) ((X.subseq ψ).obj k) x
+              CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) ((X.subseq ψ).obj k) x
                 (a * (min hinj.ρ 1) ^ Module.finrank ℝ E *
                   Real.exp (-C *
                     (edist ((X.subseq ψ).obj k).basepoint x).toReal)) := by
@@ -123,11 +121,11 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
   obtain ⟨N, hN⟩ := exists_nat_ge (2 * A + 3)
   let σ : ℕ → ℕ := fun k => N + k
   let X' := X.subseq σ
-  have hcomplete' : SeqMetricComplete (I := I) X' := hcomplete.subseq σ
+  have hcomplete' : CheegerGromov.Pointed.SeqMetricComplete (I := I) X' := hcomplete.subseq σ
   have hconn' : ∀ k : ℕ,
       let _ : TopologicalSpace (X'.obj k).M := (X'.obj k).topology
-      ConnectedSpace (X'.obj k).M := PointedRiemannianSeq.connected_subseq hconn σ
-  let hbase' : BaseInjBound (I := I) X' := hinj.subseq σ
+      ConnectedSpace (X'.obj k).M := CheegerGromov.Pointed.PointedRiemannianSeq.connected_subseq hconn σ
+  let hbase' : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X' := hinj.subseq σ
   have hrm' : ∀ k : ℕ,
       letI : TopologicalSpace (X'.obj k).M := (X'.obj k).topology
       letI : ChartedSpace H (X'.obj k).M := (X'.obj k).charted
@@ -136,7 +134,7 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
       letI : EMetricSpace (X'.obj k).M := (X'.obj k).emetricSpace (I := I)
       ∀ y : (X'.obj k).M,
         edist (X'.obj k).basepoint y ≤ ENNReal.ofReal (2 * A + 3) →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) (X'.obj k).metric y 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (X'.obj k).metric y 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I)
             (M := (X'.obj k).M) (X'.obj k).metric y)) ≤ hball.C N 0 := by
     intro k
@@ -148,10 +146,10 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
     intro y hy
     have hy' : riemannianEDistOf (I := I) (X'.obj k).metric
         (X'.obj k).basepoint y ≤ ENNReal.ofReal (N : ℝ) := by
-      rw [PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X'.obj k)]
+      rw [CheegerGromov.Pointed.PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X'.obj k)]
       exact hy.trans (ENNReal.ofReal_le_ofReal hN)
     have hjet := hball.bound N 0 (σ k) (Nat.le_add_right N k) y hy'
-    exact (normSq0S_metricRm04At_le_curvDerivNorm (I := I) (X'.obj k).metric y).trans hjet
+    exact (InjectivityRadiusDecay.normSq0S_metricRm04At_le_curvDerivNorm (I := I) (X'.obj k).metric y).trans hjet
   have hpull' : ∀ k : ℕ,
       letI : TopologicalSpace (X'.obj k).M := (X'.obj k).topology
       letI : ChartedSpace H (X'.obj k).M := (X'.obj k).charted
@@ -168,7 +166,7 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
         (X'.obj k).riemBundle_cont (I := I)
       letI : EMetricSpace (X'.obj k).M := (X'.obj k).emetricSpace (I := I)
       letI : CompleteSpace (X'.obj k).M :=
-        MetricComplete.complete (I := I) (X'.obj k) (hcomplete'.complete k)
+        CheegerGromov.Pointed.MetricComplete.complete (I := I) (X'.obj k) (hcomplete'.complete k)
       letI : IsRiemannianManifold I (X'.obj k).M := ⟨fun _ _ => rfl⟩
       ∀ (x : (X'.obj k).M)
         (hEnorm : ∀ (y : (X'.obj k).M) (w : TangentSpace I y),
@@ -178,12 +176,12 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
           ∀ t, t ∈ Set.Ioo (0 : ℝ) 1 →
             ¬ IsConjVec (I := I) (X'.obj k).metric hEnorm x
               ((t • normalFrame (I := I) (X'.obj k).metric x z : TangentSpace I x) : E)) →
-        ricciBoundedBelowOn (I := I) (X'.obj k).metric
+        Comparison.BonnetMyers.ricciBoundedBelowOn (I := I) (X'.obj k).metric
           {y : (X'.obj k).M | riemannianEDist I x y < ENNReal.ofReal R}
           (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)) →
         intrinsicPullVol (I := I) (X'.obj k).metric hEnorm x R ≤
           (MeasureTheory.volume : MeasureTheory.Measure E).toSphere Set.univ *
-            ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R) := by
+            ENNReal.ofReal (Comparison.Volume.Bishop.hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R) := by
     intro k
     let : TopologicalSpace (X'.obj k).M := (X'.obj k).topology
     let : ChartedSpace H (X'.obj k).M := (X'.obj k).charted
@@ -200,24 +198,24 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
       (X'.obj k).riemBundle_cont (I := I)
     let : EMetricSpace (X'.obj k).M := (X'.obj k).emetricSpace (I := I)
     let : CompleteSpace (X'.obj k).M :=
-      MetricComplete.complete (I := I) (X'.obj k) (hcomplete'.complete k)
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X'.obj k) (hcomplete'.complete k)
     let : IsRiemannianManifold I (X'.obj k).M := ⟨fun _ _ => rfl⟩
     intro x hEnorm q R hq hR hno hRic
     exact intrinsicPullVol_le_hyperbolic_of_ricciBoundedBelowOn
       (I := I) (X'.obj k).metric hEnorm x hq hR hno hRic
   obtain ⟨a, C, ha, hC, hdec⟩ :=
-    exists_exponential_injectivityRadius_lower_bound (I := I) X' hcomplete' hconn' hbase' A hA
+    InjectivityRadiusDecay.exists_exponential_injectivityRadius_lower_bound (I := I) X' hcomplete' hconn' hbase' A hA
       (hball.C N 0) (hball.nonneg N 0) hrm' hpull'
   refine ⟨σ, fun i j hij => Nat.add_lt_add_left hij N, a, C, ha, hC, ?_⟩
   intro k
-  simpa only [BaseInjBound.subseq, hbase', X', σ] using hdec k
+  simpa only [CheegerGromov.Pointed.Bounds.BaseInjBound.subseq, hbase', X', σ] using hdec k
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end BoundedGeometry
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -232,8 +230,8 @@ def StaircaseSeedDecayFrontier
   (∀ i : ℕ,
     let _ : TopologicalSpace (Y.obj i).M := (Y.obj i).topology
     ConnectedSpace (Y.obj i).M) →
-  BaseInjBound (I := I) Y →
-  Nonempty (SeqBallGeometry (I := I) Y) →
+  Bounds.BaseInjBound (I := I) Y →
+  Nonempty (Bounds.SeqBallGeometry (I := I) Y) →
   ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
     ∃ hd : InjectivityRadiusDecay (I := I) (Y.subseq ψ), hd.RealizesDistance
 
@@ -244,11 +242,11 @@ def StaircaseSeedPackingFrontier
   (∀ i : ℕ,
     let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
     ConnectedSpace (X.obj i).M) →
-  BaseInjBound (I := I) X →
-  Nonempty (SeqBallGeometry (I := I) X) →
+  Bounds.BaseInjBound (I := I) X →
+  Nonempty (Bounds.SeqBallGeometry (I := I) X) →
   hd.RealizesDistance →
   Nonempty (∀ D : ℝ, 0 < D → hd.PackingBound D) ∧
-    ∃ vol : BallMultiplicityBound (I := I) X, vol.dist = hd.dist
+    ∃ vol : Covering.BallMultiplicityBound (I := I) X, vol.dist = hd.dist
 
 def StaircaseSeedChartFrontier
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
@@ -257,10 +255,10 @@ def StaircaseSeedChartFrontier
   (∀ i : ℕ,
     let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
     ConnectedSpace (X.obj i).M) →
-  BaseInjBound (I := I) X →
-  Nonempty (SeqBallGeometry (I := I) X) →
+  Bounds.BaseInjBound (I := I) X →
+  Nonempty (Bounds.SeqBallGeometry (I := I) X) →
   hd.RealizesDistance →
-  Nonempty (BoundedGeometryNormalChartData (I := I) X hd)
+  Nonempty (NormalChart.BoundedGeometryNormalChartData (I := I) X hd)
 
 omit [CompleteSpace E] in
 theorem staircaseMetricCompactSeedFrontier_of_seedFrontiers
@@ -281,8 +279,8 @@ theorem staircaseMetricCompactSeedFrontier_of_seedFrontiers
       let _ : TopologicalSpace ((Y.subseq ψ).obj i).M := ((Y.subseq ψ).obj i).topology
       ConnectedSpace ((Y.subseq ψ).obj i).M :=
     PointedRiemannianSeq.connected_subseq hconn ψ
-  have hinj' : BaseInjBound (I := I) (Y.subseq ψ) := hinj.subseq ψ
-  have hball' : Nonempty (SeqBallGeometry (I := I) (Y.subseq ψ)) :=
+  have hinj' : Bounds.BaseInjBound (I := I) (Y.subseq ψ) := hinj.subseq ψ
+  have hball' : Nonempty (Bounds.SeqBallGeometry (I := I) (Y.subseq ψ)) :=
     ⟨(Classical.choice hball).subseq ψ hψ.id_le⟩
   obtain ⟨hpackAll, hvol⟩ := hpack (Y.subseq ψ) hd hcomplete' hconn' hinj' hball' hreal
   obtain ⟨vol, hvolEq⟩ := hvol
@@ -312,62 +310,62 @@ theorem exists_seedComponents_of_metricCompactSeedFrontier
     (hconn : ∀ i : ℕ,
       let _ : TopologicalSpace (Y.obj i).M := (Y.obj i).topology
       ConnectedSpace (Y.obj i).M)
-    (hinj : BaseInjBound (I := I) Y)
-    (hball : Nonempty (SeqBallGeometry (I := I) Y)) :
+    (hinj : Bounds.BaseInjBound (I := I) Y)
+    (hball : Nonempty (Bounds.SeqBallGeometry (I := I) Y)) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       ∃ hd : InjectivityRadiusDecay (I := I) (Y.subseq ψ),
         hd.RealizesDistance ∧
           Nonempty (∀ D : ℝ, 0 < D → hd.PackingBound D) ∧
-          (∃ vol : BallMultiplicityBound (I := I) (Y.subseq ψ),
+          (∃ vol : Covering.BallMultiplicityBound (I := I) (Y.subseq ψ),
             vol.dist = hd.dist) ∧
-          Nonempty (BoundedGeometryNormalChartData (I := I) (Y.subseq ψ) hd) := by
+          Nonempty (NormalChart.BoundedGeometryNormalChartData (I := I) (Y.subseq ψ) hd) := by
   obtain ⟨ψ, hψ, b, hd⟩ := h hcomplete hconn hinj hball
   exact ⟨ψ, hψ, b.decay, b.realizes, ⟨b.packAll⟩, ⟨b.volume, b.dist_eq⟩, hd⟩
 
 theorem staircaseSeedDecayFrontier_of_seqBoundedGeometry
     (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hgeom : SeqBoundedGeometry (I := I) Y) :
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) Y) :
     StaircaseSeedDecayFrontier (I := I) Y := by
   intro hcomplete hconn hinj _hball
   obtain ⟨hd, hreal⟩ :=
-    exists_injectivity_radius_decay (I := I) Y hcomplete hconn hgeom hinj
+    InjectivityRadiusDecay.exists_injectivity_radius_decay (I := I) Y hcomplete hconn hgeom hinj
   exact ⟨id, strictMono_id, hd, hreal⟩
 
 theorem staircaseSeedPackingFrontier_of_seqBoundedGeometry
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hd : InjectivityRadiusDecay (I := I) X)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) X) :
     StaircaseSeedPackingFrontier (I := I) X hd := by
   intro hcomplete hconn _hinj _hball hreal
-  exact ⟨⟨fun D hD => packInputOfBg (I := I) X hgeom hd hreal hcomplete hconn D hD⟩,
-    (volInputOfBg (I := I) X hgeom hd hreal hcomplete hconn 1 (by norm_num)).1,
-    (volInputOfBg (I := I) X hgeom hd hreal hcomplete hconn 1 (by norm_num)).2⟩
+  exact ⟨⟨fun D hD => Covering.packInputOfBg (I := I) X hgeom hd hreal hcomplete hconn D hD⟩,
+    (Covering.volInputOfBg (I := I) X hgeom hd hreal hcomplete hconn 1 (by norm_num)).1,
+    (Covering.volInputOfBg (I := I) X hgeom hd hreal hcomplete hconn 1 (by norm_num)).2⟩
 
 theorem staircaseSeedChartFrontier_of_seqBoundedGeometry
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hd : InjectivityRadiusDecay (I := I) X)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) X) :
     StaircaseSeedChartFrontier (I := I) X hd := by
   intro hcomplete hconn _hinj _hball hreal
-  exact nonempty_bounded_geometry_normal_chart_data (I := I) X hcomplete hconn hgeom hd hreal
+  exact NormalChart.nonempty_bounded_geometry_normal_chart_data (I := I) X hcomplete hconn hgeom hd hreal
 
 omit [CompleteSpace E] in
 theorem exists_injectivityRadiusDecay_of_uniform_exponential_decay
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (base : BaseInjBound (I := I) X)
+    (base : Bounds.BaseInjBound (I := I) X)
     (hconn : ∀ k : ℕ,
       let _ : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (a C : ℝ) (ha : 0 < a) (hC : 0 ≤ C)
     (h : ∀ (k : ℕ) (x : (X.obj k).M),
-      HasInjRadiusAt (I := I) (X.obj k) x
+      Bounds.HasInjRadiusAt (I := I) (X.obj k) x
         (a * (min base.ρ 1) ^ Module.finrank ℝ E *
           Real.exp (-C *
-            riemannianSequenceDistance (I := I) X k x (X.obj k).basepoint))) :
+            InjectivityRadiusDecay.riemannianSequenceDistance (I := I) X k x (X.obj k).basepoint))) :
     ∃ hd : InjectivityRadiusDecay (I := I) X, hd.RealizesDistance := by
   let hd : InjectivityRadiusDecay (I := I) X :=
     { baseInj := base
-      dist := riemannianSequenceDistance (I := I) X
+      dist := InjectivityRadiusDecay.riemannianSequenceDistance (I := I) X
       a := a
       C := C
       a_pos := ha
@@ -383,22 +381,22 @@ theorem exists_local_pointed_metric_compactness_of_seqBoundedGeometry
     (hconnected : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hgeom : SeqBoundedGeometry (I := I) X)
-    (hinj : BaseInjBound (I := I) X) :
-    ∃ P : MetricCompactLimit (I := I) X,
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) X)
+    (hinj : Bounds.BaseInjBound (I := I) X) :
+    ∃ P : Convergence.MetricCompactLimit (I := I) X,
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) :=
   exists_local_pointed_metric_compactness_of_metricCompactSeed X hcomplete hconnected
     (exists_metricCompactSeed_of_seqBoundedGeometry (I := I) X hcomplete hconnected hgeom hinj)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry
 
 end

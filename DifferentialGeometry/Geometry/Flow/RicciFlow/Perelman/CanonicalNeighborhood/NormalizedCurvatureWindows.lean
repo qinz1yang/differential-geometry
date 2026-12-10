@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 public section
 
 noncomputable section
@@ -13,8 +15,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -30,7 +32,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ} 
               Icc (-c / Q) 0 ⊆ (X.interval i).carrier ∧
                 ∀ t ∈ Icc (-c / Q) 0,
                   ∀ y ∈ riemannianClosedBallOf ((X.term i).S.metric 0) p (c / Real.sqrt Q),
-                    Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S t y) ≤ C * Q := by
+                    Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S t y) ≤ C * Q := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     canonical_neighborhood_local_propagation.{u}
   refine ⟨epsStar, c / 3, 4 * C, hepsStar, by positivity, by positivity, ?_⟩
@@ -108,7 +110,7 @@ theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ} :
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ Q : ℝ, 1 ≤ Q → ∀ p : (X.term i).M, (X.term i).S.scalar 0 p ≤ Q →
-              ∀ m : ℕ, curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) p ≤
+              ∀ m : ℕ, CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m ((X.term i).S.metric 0) p ≤
                 B m * Q * Real.sqrt Q ^ m := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
@@ -168,7 +170,7 @@ theorem exists_curvDerivNorm_bound_on_terminal_cylinder {kappa : ℝ} :
             Ico (-(2 * tau)) 0 ⊆ (X.interval i).regular ∧
             ∀ m : ℕ, ∀ t ∈ Icc (-tau) 0,
               ∀ y ∈ riemannianClosedBallOf ((X.term i).S.metric 0) (X.term i).basepoint r,
-                curvDerivNorm m ((X.term i).S.metric t) y ≤ B m := by
+                CurvatureOperator.Derivatives.curvDerivNorm m ((X.term i).S.metric t) y ≤ B m := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
   let B : ℕ → ℝ := fun m =>

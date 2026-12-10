@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -17,8 +16,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowCurvatureBoundedOnCompactWindows
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -27,44 +26,44 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-namespace FlowCurvatureBoundedOnCompactWindows
+
 
 omit [I.Boundaryless] in
 theorem metricEquiv_open
     {a b : Real} (h0 : (0 : Real) ∈ Set.Ioo a b)
     (X : PointedFlowSeq.{u, uE, uH} (I := I))
-    (hD : X.D = RealTimeInterval.openInterval a b 0 h0)
+    (hD : X.D = Analysis.TimeInterval.RealTimeInterval.openInterval a b 0 h0)
     (hcurv : FlowCurvatureBoundedOnCompactWindows (I := I) X) (n : Nat) :
-    let beta := RealTimeInterval.openWindowLeft a 0 n
-    let psi := RealTimeInterval.openWindowRight b 0 n
+    let beta := Analysis.TimeInterval.RealTimeInterval.openWindowLeft a 0 n
+    let psi := Analysis.TimeInterval.RealTimeInterval.openWindowRight b 0 n
     ∃ A Bmax : Real, 0 ≤ A ∧ 1 ≤ Bmax ∧
       (∀ t : Real, t ∈ Set.Icc beta psi →
-        metricEquivalenceFactor 1 A t 0 ≤ Bmax) ∧
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor 1 A t 0 ≤ Bmax) ∧
       ∀ k : Nat,
         letI : TopologicalSpace (X.term k).M := (X.term k).topology
         letI : ChartedSpace H (X.term k).M := (X.term k).charted
         letI : T2Space (X.term k).M := (X.term k).t2
         letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
         letI : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
-        MetricUniformEquivalentOnWindow (I := I) Set.univ beta psi
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) Set.univ beta psi
           ((X.term k).S.metric 0)
           (fun _ t => (X.term k).S.metric t)
-          (fun t => metricEquivalenceFactor 1 A t 0) := by
+          (fun t => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor 1 A t 0) := by
   dsimp only
-  let beta := RealTimeInterval.openWindowLeft a 0 n
-  let psi := RealTimeInterval.openWindowRight b 0 n
+  let beta := Analysis.TimeInterval.RealTimeInterval.openWindowLeft a 0 n
+  let psi := Analysis.TimeInterval.RealTimeInterval.openWindowRight b 0 n
   have hzeroWindow : (0 : Real) ∈ Set.Icc beta psi := by
-    simpa only [beta, psi, RealTimeInterval.openWindow] using
-      RealTimeInterval.initial_mem_window h0 n
+    simpa only [beta, psi, Analysis.TimeInterval.RealTimeInterval.openWindow] using
+      Analysis.TimeInterval.RealTimeInterval.initial_mem_window h0 n
   have hbetaPsi : beta ≤ psi := hzeroWindow.1.trans hzeroWindow.2
   have hcarrier : Set.Icc beta psi ⊆ X.D.carrier := by
     intro t ht
     rw [hD]
-    exact RealTimeInterval.openWindow_subset h0 n ht
+    exact Analysis.TimeInterval.RealTimeInterval.openWindow_subset h0 n ht
   have hregular : Set.Icc beta psi ⊆ X.D.regular := by
     intro t ht
     rw [hD]
-    exact RealTimeInterval.openWindow_subset h0 n ht
+    exact Analysis.TimeInterval.RealTimeInterval.openWindow_subset h0 n ht
   obtain ⟨C, hC, hcurvC⟩ := hcurv.bound_on_window beta psi hcarrier
   let A : Real := (Module.finrank Real E : Real) ^ 2 * Real.sqrt C
   have hA : 0 ≤ A := by
@@ -94,9 +93,9 @@ theorem metricEquiv_open
       have htPsi : t ≤ psi := ht.2
       linarith
   have hB : ∀ t : Real, t ∈ Set.Icc beta psi →
-      metricEquivalenceFactor 1 A t 0 ≤ Bmax := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor 1 A t 0 ≤ Bmax := by
     intro t ht
-    rw [metricEquivalenceFactor]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor]
     simp only [one_mul, sub_zero]
     dsimp only [Bmax]
     apply Real.exp_le_exp.mpr
@@ -109,28 +108,28 @@ theorem metricEquiv_open
   let : T2Space (X.term k).M := (X.term k).t2
   let : IsManifold I ∞ (X.term k).M := (X.term k).smooth
   let : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
-  let Sseq : Nat → DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := (X.term k).M) :=
+  let Sseq : Nat → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := (X.term k).M) :=
     fun _ => (X.term k).S
   have hSseq : ∀ i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (Sseq i) _ :=
     fun _ => (X.term k).isSolution
-  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I) Sseq Set.univ
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.twoTensorQuadBound_of_solutions (I := I) Sseq Set.univ
     beta psi C (fun _ t ht x _ => by
-      simpa only [PointedFlowData.rmNormSq, Sseq, SolutionFamily.family_metric] using
+      simpa only [PointedFlowData.rmNormSq, Sseq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
         hcurvC k t ht x)
   have hequiv0 : ∀ i : Nat,
-      MetricUniformEquivalentOn (I := I) Set.univ
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ
         ((X.term k).S.metric 0) ((Sseq i).metric 0) 1 := by
     intro i
     refine ⟨le_rfl, ?_⟩
     intro x _ v
     simp only [Sseq, inv_one, one_mul]
     exact ⟨le_rfl, le_rfl⟩
-  have hequiv := metric_uniform_equivalent_on_window_of_solutions (I := I)
+  have hequiv := Compactness.Metric.Bounds.metric_uniform_equivalent_on_window_of_solutions (I := I)
     Sseq hSseq Set.univ beta psi 0 1 A ((X.term k).S.metric 0)
     hregular hzeroWindow le_rfl hA hequiv0 hquad.2
   simpa only [Sseq] using hequiv
 
-end FlowCurvatureBoundedOnCompactWindows
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowCurvatureBoundedOnCompactWindows

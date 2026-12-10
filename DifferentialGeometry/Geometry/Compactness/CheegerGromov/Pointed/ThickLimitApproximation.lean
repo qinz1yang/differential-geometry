@@ -11,13 +11,12 @@ public import DifferentialGeometry.Topology.Manifold.Background
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
+open DifferentialGeometry.Topology.Manifold.Background
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -25,7 +24,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-protected def PartialDiffeomorphMetricApproximation.symm
+protected def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation.symm
     {M N : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (Φ : PartialDiffeomorph ThreeModel ThreeModel M.M N.M ∞)
     {U : Set M.M} {ε : ℝ} {p : ℕ}
@@ -51,7 +50,7 @@ protected def PartialDiffeomorphMetricApproximation.symm
 theorem eventually_partial_approximation
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
-    (Φ : PointedRiemannianConvergenceMaps X L σ) (C : MetricConvergenceData Φ)
+    (Φ : Convergence.PointedRiemannianConvergenceMaps X L σ) (C : Convergence.MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
     (K : Set L.M) (hK : IsCompact K) (U : Set L.M) (hU : U ⊆ interior K)
     (p : ℕ) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
@@ -64,14 +63,14 @@ theorem eventually_partial_approximation
 theorem canonical_sup_le_of_approximation
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
-    (Φ : PointedRiemannianConvergenceMaps X L σ) (n : ℕ)
+    (Φ : Convergence.PointedRiemannianConvergenceMaps X L σ) (n : ℕ)
     (U : Opens L.M) (hU : (U : Set L.M) ⊆ Φ.source n)
     (K : Set L.M) (hKU : K ⊆ U) {ε : ℝ} {p : ℕ}
     (D : MapMetricApproximationOn (U : Set L.M) ε p (Φ.map n) L.metric (X.obj (σ n)).metric) :
     (CanonicalMetricCompactness.canonicalSourceData Φ n).derivNormSupOn K p ≤ ε := by
-  let G := PartialDiffeomorph.pullbackMetricOn (Φ.partialDiffeomorph n) U hU (X.obj (σ n)).metric
+  let G := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (Φ.partialDiffeomorph n) U hU (X.obj (σ n)).metric
   rw [canonicalSourceData_derivNormSupOn_eq_of_open_pullback Φ n U hU G K hKU p
-    (fun x v w => PartialDiffeomorph.pullbackMetricOn_inner _ _ _ _ x v w)]
+    (fun x v w => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner _ _ _ _ x v w)]
   apply Real.sSup_le ?_ D.eps_pos.le
   rintro r ⟨a, ha, x, _, rfl⟩
   exact pullback_metric_deriv_norm_le (Φ.partialDiffeomorph n) U hU (Subset.refl _)
@@ -88,12 +87,12 @@ theorem exists_canonical_convergence_of_approximations
       ∀ᶠ n in atTop, Nonempty (MapMetricApproximationOn K ε p
         (B n) L.metric (X.obj (σ n)).metric)) :
     ∃ k : ℕ → ℕ, StrictMono k ∧
-      ∃ Φ : PointedRiemannianConvergenceMaps X L (σ ∘ k),
-        ∃ C : MetricConvergenceData Φ,
+      ∃ Φ : Convergence.PointedRiemannianConvergenceMaps X L (σ ∘ k),
+        ∃ C : Convergence.MetricConvergenceData Φ,
           ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n := by
   let : LocallyCompactSpace L.M := Manifold.locallyCompact_of_finiteDimensional ThreeModel
   obtain ⟨k, hk, Φ, hmap, _, _, _, _⟩ :=
-    PointedRiemannianConvergenceMaps.exists_subsequence_restriction_of_eventually_contains_compacts
+    Convergence.PointedRiemannianConvergenceMaps.exists_subsequence_restriction_of_eventually_contains_compacts
       B hbase hsource
   obtain ⟨C, hC, _⟩ := exists_metricConvergenceData_canonicalSourceData Φ (by
     intro K hK p ε hε
@@ -113,4 +112,4 @@ theorem exists_canonical_convergence_of_approximations
     exact (canonical_sup_le_of_approximation Φ n U hU K hKA D').trans_lt hηε)
   exact ⟨k, hk, Φ, C, hC⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

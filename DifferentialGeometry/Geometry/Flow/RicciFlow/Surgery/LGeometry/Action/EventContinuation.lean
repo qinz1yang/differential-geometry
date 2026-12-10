@@ -12,7 +12,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -44,7 +45,7 @@ theorem exists_regularizedC1ActionValues_extend_at_event
     apply (Real.lt_sqrt hw0).mpr
     have htime := H.time_strictMono i.castSucc_lt_succ
     linarith
-  have hclock : ∀ r ∈ Icc w d, T - r ^ 2 ∈ (RealTimeInterval.closed
+  have hclock : ∀ r ∈ Icc w d, T - r ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closed
       (H.time i.castSucc) (H.time i.succ) E.incoming.lt.le).carrier := by
     intro r hr
     have hr0 := hw0.trans hr.1
@@ -86,13 +87,13 @@ theorem exists_regularizedC1ActionValues_extend_at_event
     rw [uIoo_of_le hwv.le] at hr
     have hsq := (sq_lt_sq₀ hw0 (hw0.trans hr.1.le)).mpr hr.1
     have hrt : T - r ^ 2 < H.time i.succ := by linarith
-    have hv : lVelocity (I := ThreeModel) (fun _ : ℝ => x.val) r = 0 := by
-      simp only [lVelocity, mfderiv_const]
+    have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun _ : ℝ => x.val) r = 0 := by
+      simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
       rfl
     rw [H.stageRegularizedLagrangian_castSucc]
-    dsimp only [f, S, SolutionFamily.scalar]
+    dsimp only [f, S, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
     rw [L.closedSolution_before W hrt,
-      DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen, DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen]
+      DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricScalarAt_restrictOpen, DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricScalarAt_restrictOpen]
     simp only [lRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
     rfl
   have hfi' : IntervalIntegrable f volume w v :=
@@ -252,6 +253,6 @@ theorem tendsto_sInf_regularizedCost_after_event_of_minimum
       (i.castSucc_le_succ.trans hl) T B u v p q)
     (lower := lower) (A := A) (w := w) hlower hbound hupper'
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

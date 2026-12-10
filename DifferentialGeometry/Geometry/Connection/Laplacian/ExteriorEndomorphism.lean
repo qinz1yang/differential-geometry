@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.HomConnectionGen DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.HomBundle.General DifferentialGeometry.Geometry.Connection
 open scoped Bundle Manifold ContDiff RealInnerProductSpace BigOperators
 
 namespace CovariantDerivative
@@ -70,7 +70,7 @@ end CovariantDerivative
 
 open Bundle
 open DifferentialGeometry
-open DifferentialGeometry.HomConnectionGen DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.HomBundle.General DifferentialGeometry.Geometry.Connection
 open scoped Bundle Manifold ContDiff RealInnerProductSpace BigOperators
 
 namespace CovariantDerivative

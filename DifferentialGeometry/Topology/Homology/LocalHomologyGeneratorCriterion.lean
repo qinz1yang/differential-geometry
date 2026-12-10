@@ -23,8 +23,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 theorem euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv
     (e : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) ≃ₗ[ℤ] ℤ) :

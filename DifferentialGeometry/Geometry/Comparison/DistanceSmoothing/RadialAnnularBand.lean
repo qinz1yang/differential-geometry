@@ -17,22 +17,22 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology ContDiff Manifold ENNReal NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Geodesic
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -99,7 +99,7 @@ theorem one_sub_le_norm_gradFun_and_le_one_add (g : SmoothRiemannianMetric I M)
       have htri := abs_dist_sub_le y z p
       rw [abs_le]
       constructor <;> nlinarith [abs_le.mp htri]
-    exact grad_norm_le_lip_ne g hu hF
+    exact Operator.Gradient.grad_norm_le_lip_ne g hu hF
 
 theorem one_sub_le_norm_gradFun_and_le_one_add_on (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (p : M) {ε : ℝ} (hε : 0 ≤ ε) {F : M → ℝ}
@@ -110,7 +110,7 @@ theorem one_sub_le_norm_gradFun_and_le_one_add_on (g : SmoothRiemannianMetric I 
   one_sub_le_norm_gradFun_and_le_one_add g hEnorm p hε hlip (fun h => hpW (h ▸ hq))
     ((hF.contMDiffAt (hW.mem_nhds hq)).mdifferentiableAt (by simp))
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 end
 end
 
@@ -119,11 +119,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Real
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
@@ -155,8 +154,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -164,7 +163,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 theorem minimizingDirectionsTo_pairwise_lt_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ θ : ℝ}
-    (φ : KleinerLottApprox p o δ) (H : RadialConeData o)
+    (φ : KleinerLottApprox p o δ) (H : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hsec : ∀ y ∈ Metric.ball p 400, SectionalBoundedBelowAt g y (-(1 / 60) ^ 2))
     (hθ : 0 < θ) (hδ : δ < radialSmoothingConeError θ) :
     ∀ q ∈ {x : M | 1 / 20 < dist x p ∧ dist x p < 20},

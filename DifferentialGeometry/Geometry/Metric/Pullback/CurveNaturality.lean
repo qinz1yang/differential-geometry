@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
@@ -67,7 +67,7 @@ theorem riemannianCurveCurvature_comp_localPullMetric
     (contDiffAt_chartRepAt_of_section
       ((contMDiff_riemannianCurveUnitTangent g' hβ hi).contMDiffAt (x := s))).differentiableAt
       (by simp)
-  have hnat := covDerivAlong_map_localPullMetric G hld β (riemannianCurveUnitTangent g' β) s
+  have hnat := Connection.ParallelTransport.Naturality.covDerivAlong_map_localPullMetric G hld β (riemannianCurveUnitTangent g' β) s
     (hβ s) hTd
   unfold riemannianCurveCurvature
   rw [hT, ← hsp s, map_smul, hnat]

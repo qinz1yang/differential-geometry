@@ -16,7 +16,7 @@ section ContractionProductRules
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Tensor.Contraction
+namespace DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 def contractUpper {R Idx : Type*} [AddCommMonoid R] [Mul R] [Fintype Idx]
     {r s : Nat}
@@ -144,7 +144,7 @@ theorem contractUpper_first_product_of_scalar_derivation
     (hDsum (fun A z => theta z A * beta z A K))
     (fun A => by rw [hDmul, hthetaD A, hbetaD A K])
 
-end DifferentialGeometry.Tensor.Contraction
+end DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 end ContractionProductRules
 
@@ -152,9 +152,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Analysis.Multilinear.Coordinates
 
-open DifferentialGeometry.Tensor.Contraction (contractUpper)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (contractUpper)
 open scoped BigOperators
 
 def covariantCurvAction {R Idx : Type*} [CommRing R] [Fintype Idx] {n : Nat}
@@ -319,4 +319,4 @@ theorem contract_covariantCurvAction_eq_mixed {R Idx : Type*} [CommRing R]
   simp_rw [contractUpper_indicator]
   ring
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Analysis.Multilinear.Coordinates

@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
@@ -29,7 +28,7 @@ theorem simplexBoundaryLiftedChain_apply_boundary :
 theorem integralChainHom_simplexBoundaryLiftedChain :
     integralChainHom 2 (simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ))) =
       simplexBoundaryLiftedChain.{u} :=
-  (SimplexDegree.integralChainHom_ext (M := simplexBoundaryLiftedChain.{u})
+  (Homology.integralChainHom_ext (M := simplexBoundaryLiftedChain.{u})
     (c := simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ))) rfl).symm
 
 theorem simplexBoundaryLiftedChain_class_eq_integralHomologyClass :
@@ -43,7 +42,7 @@ theorem simplexBoundaryLiftedChain_class_eq_integralHomologyClass :
   exact (integralHomologyClassOf_congr (n := 1)
       (hz := simplexBoundaryLiftedChain_boundary) (hz' := hz)
       integralChainHom_simplexBoundaryLiftedChain.symm).trans
-    (SimplexDegree.integralHomologyClassOf_integralChainHom 1
+    (Homology.integralHomologyClassOf_integralChainHom 1
       (simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ)))
       simplexBoundaryLiftedChain_apply_boundary (hz := hz))
 
@@ -67,24 +66,24 @@ theorem class_eq_of_simplexBoundarySphereFilling (h : SimplexBoundarySphereFilli
   obtain ⟨z, hz | hz⟩ := h
   · exact (integralHomologyClassOf_eq_of_sub_eq 1 simplexBoundaryLiftedChain
       (integralChainHom 2 squareSphereFundamentalChain) simplexBoundaryLiftedChain_boundary
-      SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary z hz.symm).trans
-      SimplexDegree.squareSphereFundamentalClass_eq_classOf.symm
+      Homology.integralChainHom_squareSphereFundamentalChain_boundary z hz.symm).trans
+      Homology.squareSphereFundamentalClass_eq_classOf.symm
   · exact (integralHomologyClassOf_eq_of_sub_eq 1
       (integralChainHom 2 squareSphereFundamentalChain) simplexBoundaryLiftedChain
-      SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary simplexBoundaryLiftedChain_boundary
-      z hz.symm).symm.trans SimplexDegree.squareSphereFundamentalClass_eq_classOf
+      Homology.integralChainHom_squareSphereFundamentalChain_boundary simplexBoundaryLiftedChain_boundary
+      z hz.symm).symm.trans Homology.squareSphereFundamentalClass_eq_classOf
 
 theorem simplexBoundarySphereFilling_of_integralHomologyClass_eq
     (h : integralHomologyClass 1 (simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ)))
         simplexBoundaryLiftedChain_apply_boundary =
       integralHomologyClass 1 squareSphereFundamentalChain squareSphereFundamentalChain_boundary) :
     SimplexBoundarySphereFilling.{u} := by
-  obtain ⟨b, hb⟩ := SimplexDegree.exists_chain_of_integralHomologyClass_eq 1
+  obtain ⟨b, hb⟩ := Homology.exists_chain_of_integralHomologyClass_eq 1
     (simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ))) squareSphereFundamentalChain
     simplexBoundaryLiftedChain_apply_boundary squareSphereFundamentalChain_boundary h
   unfold SimplexBoundarySphereFilling
   exact ⟨integralChainHom 3 b, Or.inl (by
-    rw [integralChainHom_d 2 b, hb, SimplexDegree.integralChainHom_sub,
+    rw [integralChainHom_d 2 b, hb, Homology.integralChainHom_sub,
       integralChainHom_simplexBoundaryLiftedChain])⟩
 
 theorem simplexBoundarySphereFilling_iff_integralHomologyClass_eq :
@@ -96,7 +95,7 @@ theorem simplexBoundarySphereFilling_iff_integralHomologyClass_eq :
   ⟨fun h =>
       simplexBoundaryLiftedChain_class_eq_integralHomologyClass.symm.trans
         ((class_eq_of_simplexBoundarySphereFilling h).trans
-          SimplexDegree.squareSphereFundamentalClass_eq_integralHomologyClass),
+          Homology.squareSphereFundamentalClass_eq_integralHomologyClass),
     simplexBoundarySphereFilling_of_integralHomologyClass_eq⟩
 
 theorem simplexBoundarySphereFilling_iff_class_eq :
@@ -105,7 +104,7 @@ theorem simplexBoundarySphereFilling_iff_class_eq :
         squareSphereFundamentalClass.{u} :=
   by
     rw [simplexBoundaryLiftedChain_class_eq_integralHomologyClass,
-      SimplexDegree.squareSphereFundamentalClass_eq_integralHomologyClass]
+      Homology.squareSphereFundamentalClass_eq_integralHomologyClass]
     exact simplexBoundarySphereFilling_iff_integralHomologyClass_eq
 
 theorem not_simplexBoundarySphereFilling_of_class_eq_neg

@@ -10,7 +10,7 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicConvexity
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 

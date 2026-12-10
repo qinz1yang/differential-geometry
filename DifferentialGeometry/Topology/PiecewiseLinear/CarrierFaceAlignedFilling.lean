@@ -18,8 +18,8 @@ theorem SolidBandFilling.toFaceAlignedBandFilling_of_carrying_rims
     (hJ₀ : IsPolyhedralSphere (n := 3) 1 J₀)
     (hJ₁ : IsPolyhedralSphere (n := 3) 1 J₁)
     (hdis : Disjoint J₀ J₁)
-    (hcarry₀ : CarriesFundamentalGroupOnto J₀ S)
-    (hcarry₁ : CarriesFundamentalGroupOnto J₁ S)
+    (hcarry₀ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J₀ S)
+    (hcarry₁ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J₁ S)
     (hF : IsAnnulusOn F J₀ J₁) (hD : IsClosed D) (hDF : D ∩ F = J₀ ∪ J₁) :
     FaceAlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
   classical
@@ -49,7 +49,7 @@ theorem SolidBandFilling.toFaceAlignedBandFilling_of_carrying_rims
     · exact hdis
     · exact hdis.symm
     · exact (hkl rfl).elim
-  have hcarry (k : Fin 2) : CarriesFundamentalGroupOnto (L k) S := by
+  have hcarry (k : Fin 2) : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (L k) S := by
     fin_cases k
     · exact hcarry₀
     · exact hcarry₁

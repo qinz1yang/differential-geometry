@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open Filter Set
 open scoped Topology
@@ -52,4 +52,4 @@ theorem tendstoUniformlyOn_coordinate_pullback
     rw [(f i).extendToWholeSpace_apply x hx.1]
     exact hi ⟨x, hx.1⟩ hx.2
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

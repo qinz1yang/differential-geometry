@@ -11,8 +11,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -26,8 +25,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def oneDimIso : ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 1) :=
   (OrthonormalBasis.singleton (Fin 1) ℝ).repr
@@ -106,10 +105,10 @@ def slimChartedSpace1 (A : SmoothStageBasis C) :
 theorem edge_isManifold1 (A : SmoothStageBasis C) :
     let _ := A.edgeChartedSpace1
     IsManifold (𝓡 1) ∞ (C.finalBase 1) ∧
-      ContMDiff (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (Subtype.val : C.finalBase 1 → _) ∧
       ∀ y, Injective (mfderiv (𝓡 1)
-        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+        𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase 1 → _) y) :=
   by
     let κ := fun j : P.edge.finite_centres.toFinset =>
@@ -132,10 +131,10 @@ theorem edge_isManifold1 (A : SmoothStageBasis C) :
 theorem slim_isManifold1 (A : SmoothStageBasis C) :
     let _ := A.slimChartedSpace1
     IsManifold (𝓡 1) ∞ (C.finalBase 2) ∧
-      ContMDiff (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff (𝓡 1) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (Subtype.val : C.finalBase 2 → _) ∧
       ∀ y, Injective (mfderiv (𝓡 1)
-        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+        𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase 2 → _) y) :=
   by
     let κ := fun j : P.slim.finite_centres.toFinset =>

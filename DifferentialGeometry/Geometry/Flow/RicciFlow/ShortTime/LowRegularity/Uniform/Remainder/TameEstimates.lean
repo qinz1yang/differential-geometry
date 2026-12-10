@@ -7,28 +7,17 @@ public section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder
 
-open _root_.DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -55,9 +44,9 @@ theorem smoothN_h1_uniform
             ccTensorBilin (I := I) g T x v w = ccTensorBilin (I := I) g T x w v)
           (_hT'symm : ∀ (x : M) (v w : TangentSpace I x),
             ccTensorBilin (I := I) g T' x v w = ccTensorBilin (I := I) g T' x w v)
-          (hδ : gFibreOpBound (I := I) (M := M) g
+          (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T) δ₀)
-          (hδ' : gFibreOpBound (I := I) (M := M) g
+          (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T') δ₀)
           (R : ℝ), 0 ≤ R → R ≤ ρ →
           ‖smoothCcToTensorHs (I := I) (M := M) g
@@ -84,13 +73,13 @@ theorem smoothN_h1_uniform
   refine ⟨ρ, Ctop, B0, B1, hρ, hCtop, hB0, hB1, ?_⟩
   intro g hEq hjet T T' hTsymm hT'symm hδ hδ' R hR hRρ hT2 hT2'
   have hT2c :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
     rw [← smoothCcToTensorHs_eq_ccToHs]
     convert hT2 using 1
     rw [Nat.cast_one]
     rw [show (1 : ℝ) + 1 = 2 by norm_num]
   have hT2c' :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R := by
     rw [← smoothCcToTensorHs_eq_ccToHs]
     convert hT2' using 1
     rw [Nat.cast_one]
@@ -123,27 +112,27 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
           (hreal : ∀ T : SmoothCcTensor g 0 2,
             ‖smoothCcToTensorHs (I := I) (M := M) g
               (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-              gFibreOpBound (I := I) (M := M) g
+              DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) δ₀)
           (x y : smoothCore (I := I) (M := M) g R),
           ‖deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt hreal x -
               deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt hreal y‖ ≤
             Ctop * R *
-                ‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
+                ‖(x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
                   (((1 : ℕ) : ℝ) + 2)) - y.1.1‖ +
               B0 R *
-                ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+                ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
                   (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-                  ((x.1.1 : TensorHs (I := I) (M := M) g 0 2
+                  ((x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
                     (((1 : ℕ) : ℝ) + 2)) - y.1.1)‖ +
               B1 R *
-                  (‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
+                  (‖(x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
                     (((1 : ℕ) : ℝ) + 2))‖ +
-                    ‖(y.1.1 : TensorHs (I := I) (M := M) g 0 2
+                    ‖(y.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
                       (((1 : ℕ) : ℝ) + 2))‖) *
-                ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+                ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
                   (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-                  ((x.1.1 : TensorHs (I := I) (M := M) g 0 2
+                  ((x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
                     (((1 : ℕ) : ℝ) + 2)) - y.1.1)‖ := by
   obtain ⟨ρ, Ctop, B0, B1, hρ, hCtop, hB0, hB1, hsmooth⟩ :=
     smoothN_h1_uniform (I := I) (M := M) hDim gBase hΛ hδ₀_nonneg hδ₀_lt
@@ -169,7 +158,7 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
     hδS hδS' R hR hRρ hS2 hS2'
   have hS3 :
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) S‖ ≤
-        ‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
+        ‖(x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
           (((1 : ℕ) : ℝ) + 2))‖ := by
     calc
       _ ≤ ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) X‖ := by
@@ -181,7 +170,7 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
         rw [coreRep_spec]
   have hS3' :
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) S'‖ ≤
-        ‖(y.1.1 : TensorHs (I := I) (M := M) g 0 2
+        ‖(y.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
           (((1 : ℕ) : ℝ) + 2))‖ := by
     calc
       _ ≤ ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) Y‖ := by
@@ -193,7 +182,7 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
         rw [coreRep_spec]
   have hdiff3 :
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) (S - S')‖ ≤
-        ‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
+        ‖(x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
           (((1 : ℕ) : ℝ) + 2)) - y.1.1‖ := by
     calc
       _ = ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2)
@@ -210,9 +199,9 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
         rw [coreRep_spec, coreRep_spec]
   have hdiff2 :
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) (S - S')‖ ≤
-        ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-          ((x.1.1 : TensorHs (I := I) (M := M) g 0 2
+          ((x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
             (((1 : ℕ) : ℝ) + 2)) - y.1.1)‖ := by
     calc
       _ = ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1)
@@ -223,7 +212,7 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
           (X - Y)‖ :=
         norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g
           (((1 : ℕ) : ℝ) + 1) (X - Y)
-      _ = ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+      _ = ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
           (smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2)
             (X - Y))‖ := by
@@ -255,13 +244,13 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
         ‖smoothCcToTensorHs (I := I) (M := M) g
           (((1 : ℕ) : ℝ) + 1) (S - S')‖ ≤
       B1 R *
-          (‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
+          (‖(x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
             (((1 : ℕ) : ℝ) + 2))‖ +
-            ‖(y.1.1 : TensorHs (I := I) (M := M) g 0 2
+            ‖(y.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
               (((1 : ℕ) : ℝ) + 2))‖) *
-        ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-          ((x.1.1 : TensorHs (I := I) (M := M) g 0 2
+          ((x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
             (((1 : ℕ) : ℝ) + 2)) - y.1.1)‖ := by
     calc
       _ = B1 R *
@@ -272,18 +261,18 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
             ‖smoothCcToTensorHs (I := I) (M := M) g
               (((1 : ℕ) : ℝ) + 1) (S - S')‖) := by ring
       _ ≤ B1 R *
-          ((‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
+          ((‖(x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
                 (((1 : ℕ) : ℝ) + 2))‖ +
-              ‖(y.1.1 : TensorHs (I := I) (M := M) g 0 2
+              ‖(y.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
                 (((1 : ℕ) : ℝ) + 2))‖) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
               (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-              ((x.1.1 : TensorHs (I := I) (M := M) g 0 2
+              ((x.1.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2
                 (((1 : ℕ) : ℝ) + 2)) - y.1.1)‖) :=
         mul_le_mul_of_nonneg_left hprod (hB1 R hR)
       _ = _ := by ring
   exact add_le_add (add_le_add htop hlow) hmixed
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder
 
 end

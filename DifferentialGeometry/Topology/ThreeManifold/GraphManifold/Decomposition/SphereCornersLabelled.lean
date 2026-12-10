@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -26,7 +26,7 @@ section Regression
 
 variable {W : CompactCarrier.{u}}
 
-private theorem LabelledCornerCompatibility.dryCircleLink {n : ℕ} {E : BoundaryTori W n}
+private theorem LabelledCornerCompatibility.dryCircleLink {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {Pr : Prepared W E} {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibility Pr H circ K) :
     DryCircleLink Pr.rows.edge Pr.rows.circle circ := by
@@ -42,7 +42,7 @@ private theorem LabelledCornerCompatibility.dryCircleLink {n : ℕ} {E : Boundar
     rw [L.corner_center, he]
     exact Pr.rows.junctions.rim_fibre c (Pr.rows.edge.frontier_cbase_subset hc)
 
-theorem regressionC_projected {n : ℕ} {E : BoundaryTori W n} {Pr : Prepared W E}
+theorem regressionC_projected {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Pr : Prepared W E}
     {H : EdgeLayer W} {circ : CircleRegion W} (K : RimChartLayer W H circ)
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) (b : Bool)
     (V₀ : Set W.Carrier) (θ : Circle)
@@ -272,10 +272,10 @@ theorem circDefining_ncard_le (c : sphereCircleBaseOpens) :
   rw [h, Set.ncard_coe_finset]
   exact circDefining_depth c
 
-variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
-def sphereRowsOf : Rows sphereW (BoundaryTori.empty sphereW) where
+def sphereRowsOf : Rows sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
   cusp := sphereCuspCores
   slim := sphereSlimPieces
@@ -361,7 +361,7 @@ def sphereGlobalFaces : GlobalFaceFunctions (sphereRowsOf J) where
   double_registered c _ f f' hne h h' := circDefining_double_registered J c f f' hne h h'
   canonical_near_corner e c _ := circDefining_canonical J e c
 
-def spherePrepared : Prepared sphereW (BoundaryTori.empty sphereW) where
+def spherePrepared : Prepared sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) where
   rows := sphereRowsOf J
   globalFaces := sphereGlobalFaces J
 
@@ -506,7 +506,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -932,7 +932,7 @@ theorem circTube_region_sideW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
 
 end TubePointW
 
-variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
 theorem circTube_residual_descendedW {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}

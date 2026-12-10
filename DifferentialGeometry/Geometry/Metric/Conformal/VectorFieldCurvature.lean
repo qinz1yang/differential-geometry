@@ -40,7 +40,7 @@ private theorem hessian_derivative_skew_of_covariantDerivative_eq_zero
       riemannOp (leviCivitaConnection g) x (V x) (W x) (leviCivitaConnection g X x (Z x)) -
         leviCivitaConnection g X x (riemannOp (leviCivitaConnection g) x (V x) (W x) (Z x)) := by
   let cov := leviCivitaConnection g
-  let D := HomConnectionGen.homBundleCovariantDerivativeGen
+  let D := HomBundle.General.homBundleCovariantDerivativeGen
     I M E (TangentSpace I) E (TangentSpace I) cov cov
   have hcov : ContMDiffCovariantDerivative cov ∞ := inferInstance
   let A : Cₛ^∞⟮I; E →L[Real] E,
@@ -55,9 +55,9 @@ private theorem hessian_derivative_skew_of_covariantDerivative_eq_zero
       (fun y : M => TangentSpace I y →L[Real] TangentSpace I y)⟯ :=
     ⟨covApply D V A, contMDiffOn_univ.mp
       (covApply_contMDiffOn (cov := D) V.contMDiff (by simpa using A.contMDiff))⟩
-  have hleft := HomConnectionGen.homBundleCovariantDerivativeGen_apply
+  have hleft := HomBundle.General.homBundleCovariantDerivativeGen_apply
     I M E (TangentSpace I) E (TangentSpace I) cov cov BW Z x (V x)
-  have hright := HomConnectionGen.homBundleCovariantDerivativeGen_apply
+  have hright := HomBundle.General.homBundleCovariantDerivativeGen_apply
     I M E (TangentSpace I) E (TangentSpace I) cov cov BV Z x (W x)
   change D BW x (V x) (Z x) = cov (fun y => BW y (Z y)) x (V x) -
     BW x (cov Z x (V x)) at hleft
@@ -72,7 +72,7 @@ private theorem hessian_derivative_skew_of_covariantDerivative_eq_zero
     have hV' : cov V x = 0 := hV
     have hW' : cov W x = 0 := hW
     simpa only [hV', hW', zero_apply, sub_self] using ht.symm
-  have hcurv := HomConnection.riemannSec_homBundle_apply_eq
+  have hcurv := CurvatureOperator.TensorAction.riemannSec_homBundle_apply_eq
     I M E (TangentSpace I) E (TangentSpace I) cov cov V W A Z x
   rw [riemannSec_def, hbracket, map_zero] at hcurv
   change (D BW x (V x) - D BV x (W x) - 0) (Z x) = _ at hcurv
@@ -292,7 +292,7 @@ private theorem hessian_conformal_derivative_inner
   have hA := contMDiffOn_univ.mp
     (hcov.contMDiff.contMDiff (by simpa using X.contMDiff.contMDiffOn))
   have hHom : CovariantDerivative.ContMDiffCovariantDerivative
-      (HomConnectionGen.homBundleCovariantDerivativeGen
+      (HomBundle.General.homBundleCovariantDerivativeGen
         I M E (TangentSpace I) E (TangentSpace I) (leviCivitaConnection g) (leviCivitaConnection g)) ∞ :=
     inferInstance
   have hH := contMDiffOn_univ.mp
@@ -365,7 +365,7 @@ private theorem mvfderiv_eq_orthonormal_pair_of_finrank_eq_two
     mvfderiv I f x v =
       g.inner x v (B 0) * mvfderiv I f x (B 0) +
         g.inner x v (B 1) * mvfderiv I f x (B 1) := by
-  have hv := Riemannian.expand_orthonormal g x (ι := Fin 2) (by rw [Fintype.card_fin]; exact hn.symm) B hB v
+  have hv := DifferentialGeometry.Geometry.Metric.Coordinates.expand_orthonormal g x (ι := Fin 2) (by rw [Fintype.card_fin]; exact hn.symm) B hB v
   rw [Fin.sum_univ_two] at hv
   conv_lhs => rw [hv]
   rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
@@ -405,15 +405,15 @@ private theorem conformal_factor_curvature_identity
   rw [g.symm x (V x) (leviCivitaConnection g X x (V x))] at hcomm
   linear_combination 2 * hcomm - 2 * κ x * hA0 - htr + 2 * hderiv
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 
 theorem IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergence_of_finrank_eq_two
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank Real E = 2)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : IsConformalVectorField g X) (x : M) :
-    ΔG g ⟨divergenceG g X, divergence_g_contMDiff g X⟩ x +
+    ΔG g ⟨divergenceG g X, Analysis.Integration.DivergenceTheorem.Local.divergence_g_contMDiff g X⟩ x +
       scalarCurv g x * divergenceG g X x = -mvfderiv I (scalarCurv g) x (X x) := by
-  let φ : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, divergence_g_contMDiff g X⟩
+  let φ : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, Analysis.Integration.DivergenceTheorem.Local.divergence_g_contMDiff g X⟩
   let κ : C^∞⟮I, M; Real⟯ :=
     ⟨fun y => scalarCurv g y / 2, (scalarCurv_contMDiff g).div_const 2⟩
   have hφ : ∀ (y : M) (v w : TangentSpace I y),
@@ -455,7 +455,7 @@ theorem IsConformalVectorField.laplacian_divergence_of_constant_scalarCurv
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : IsConformalVectorField g X) {R : Real}
     (hR : ∀ y, scalarCurv g y = R) (x : M) :
-    ΔG g ⟨divergenceG g X, divergence_g_contMDiff g X⟩ x =
+    ΔG g ⟨divergenceG g X, Analysis.Integration.DivergenceTheorem.Local.divergence_g_contMDiff g X⟩ x =
       -R * divergenceG g X x := by
   have h := IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergence_of_finrank_eq_two g hn X hX x
   have hf : scalarCurv g = fun _ => R := funext hR

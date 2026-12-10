@@ -9,9 +9,6 @@ noncomputable section
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -105,7 +102,7 @@ theorem exists_chart_weak_energy_decay_of_exponent_lt_two
     let hzs (k : Fin (Module.finrank ℝ E)) :=
       DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hsB (hz k)
     have hsmall : θ * s ≤ s / 4 := by nlinarith
-    have hdec := integral_weakGrad_sq_le_of_harmonic_comparison_error hs (mul_nonneg hθ.le hs.le)
+    have hdec := Elliptic.Euclidean.Harmonic.integral_weakGrad_sq_le_of_harmonic_comparison_error hs (mul_nonneg hθ.le hs.le)
       hsmall hzs hh hEuler herr
     have hrati : θ * s / s = θ := by field_simp
     rw [hrati] at hdec
@@ -127,9 +124,6 @@ noncomputable section
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry

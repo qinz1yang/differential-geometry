@@ -35,7 +35,7 @@ theorem conormal_scalar_regression :
     ext; simp
   have hH : ((3 / 2 : ℝ) • ContinuousLinearMap.mul ℝ ℝ) (2 / 3) = ContinuousLinearMap.id ℝ ℝ := by
     ext; norm_num
-  exact BilinearConormal.apply_representer_pos (V := ℝ) (ContinuousLinearMap.mul ℝ ℝ)
+  exact Analysis.InnerProductSpace.apply_representer_pos (V := ℝ) (ContinuousLinearMap.mul ℝ ℝ)
     ((3 / 2 : ℝ) • ContinuousLinearMap.mul ℝ ℝ)
     (fun u v => by simp [mul_comm]) (fun u v => by simp [mul_comm])
     (fun v hv => by simpa using mul_self_pos.mpr hv) (δ := 1 / 2) (σ := 0) (m := 1)
@@ -45,7 +45,7 @@ theorem conormal_scalar_regression :
     (ContinuousLinearMap.id ℝ ℝ) (ContinuousLinearMap.id ℝ ℝ) (b := 1) hG hH (by norm_num)
     (by simp) (fun v => by simp) (by norm_num)
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 
 section PC
@@ -55,8 +55,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -80,7 +80,7 @@ theorem radialSublevel_band_package (g : SmoothRiemannianMetric I M)
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist p x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   obtain ⟨Φ, -, -, -, -, hval, -, -, -, htrack, -⟩ :=
     radialBand_gradient_product g hEnorm hε1 he hclose hlip hW hCW hηW hgrad
@@ -110,7 +110,7 @@ theorem radialSublevels_isotopic (g : SmoothRiemannianMetric I M)
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist p x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   have hK : IsCompact (η ⁻¹' Icc (1 / 8 : ℝ) 3) :=
     isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
@@ -134,8 +134,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem compact_alternative_sublevel_type [CompactSpace N] [Nonempty N] [ConnectedSpace M]
     [T2Space M] (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
@@ -168,11 +168,11 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

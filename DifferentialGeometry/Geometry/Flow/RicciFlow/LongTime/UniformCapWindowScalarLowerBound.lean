@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExc
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,7 +14,8 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -36,13 +36,13 @@ theorem cws_uniform_of_diagonal :
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n, 0 < δ₀ n ∧ δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-      ∀ {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ},
+      ∀ {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ},
       (∀ n, (K n).time (j n).castSucc < t n) → (∀ n, t n < (K n).time (j n).succ) →
-      ∀ {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
+      ∀ {Q T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters}
         {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-          GeometricCutoffRecord (K n).toHistory i (p n)},
-      (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) → ∀ {a₀ : ℝ},
-      (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
+          Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)},
+      (∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n)) → ∀ {a₀ : ℝ},
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((K n).initialMetric 0) x) →
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -54,9 +54,9 @@ theorem cws_uniform_of_diagonal :
       (∀ n i hi b, 1 ≤ a₀ * ((recordsK n i hi).static b).neck.scale) →
       ∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
         (hl : i.succ ≤ (j n).castSucc) (z : ((K n).stage (j n).castSucc).Carrier)
-        (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl z)
+        (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl z)
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x →
         ‖x.val‖ < ((n : ℝ) + 1) + 1 →
         t n - (K n).time i.succ ≤
@@ -64,7 +64,7 @@ theorem cws_uniform_of_diagonal :
         c * ((recordsK n i hi).static b).neck.scale ≤
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z := by
   obtain ⟨c, hc, hB⟩ :=
-    RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late.{u}
+    Surgery.Topology.RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late.{u}
   refine ⟨c, hc, fun C => ?_⟩
   have hθ0 : ∀ n : ℕ, 0 < 1 - 1 / ((n : ℝ) + 2) := fun n => by
     have : (1 : ℝ) / ((n : ℝ) + 2) < 1 := by
@@ -94,12 +94,12 @@ theorem cws_uniform_of_diagonal :
       field_simp] at h1
   have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (j n).castSucc :=
-    fun j' hj' => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
+    fun j' hj' => DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
       (hslabK n j' (hj'.trans_le (Fin.le_last _)))
   have hcur : ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore C (max (Q n) 1)
       (t n) :=
     ((K n).toHistory.event (j n)).incoming.derivativeBoundBefore_mono (htj n).le
-      (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
         (hslabK n (j n) (Fin.castSucc_lt_last (j n))))
   have hbirth' : max (Q n) 1 ≤ Cb n * q :=
     (hbirth n i hi b).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
@@ -139,13 +139,13 @@ theorem hnotK_of_diagonal_cws :
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n, 0 < δ₀ n ∧ δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-      ∀ {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ},
+      ∀ {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ},
       (∀ n, (K n).time (j n).castSucc < t n) → (∀ n, t n < (K n).time (j n).succ) →
-      ∀ {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
+      ∀ {Q T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters}
         {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-          GeometricCutoffRecord (K n).toHistory i (p n)},
-      (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) → ∀ {a₀ : ℝ},
-      (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
+          Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)},
+      (∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n)) → ∀ {a₀ : ℝ},
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((K n).initialMetric 0) x) →
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -164,9 +164,9 @@ theorem hnotK_of_diagonal_cws :
         R n < c * ((recordsK n i hi).static b).neck.scale) →
       ∀ n, ¬ ∃ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
           (hl : i.succ ≤ (j n).castSucc)
-          (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
+          (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
           (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-          (x : standardCapWindow (p n).modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
           A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (K n).time i.succ ≤
@@ -177,7 +177,7 @@ theorem hnotK_of_diagonal_cws :
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, ?_⟩
   intro K j t hjt htj Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hbirth
     hbirthA yG R hRn' hsep
-  exact RetainedCoreHistory.hnotK_of_capWindowScalar recordsK hRn'
+  exact Surgery.Topology.RetainedCoreHistory.hnotK_of_capWindowScalar recordsK hRn'
     (hdiag hjt htj recordsF hHI hcanK hδF hacc hrad hord hslabK hbirth hbirthA) hsep
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

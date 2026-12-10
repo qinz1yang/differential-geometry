@@ -57,11 +57,11 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
@@ -85,7 +85,7 @@ section Twist
 
 variable (A : E3 ≃ₗᵢ[ℝ] E3) (D : SphereMappingTorusIsotopy)
 
-def sphereRot (k : ℤ) : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2 := Geometry.sphereDiffeo (n := 2) (A ^ k)
+def sphereRot (k : ℤ) : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2 := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (A ^ k)
 
 theorem sphereRot_coe (k : ℤ) (x : S2) : ((sphereRot A k x : S2) : E3) = (A ^ k) (x : E3) :=
   rfl
@@ -248,7 +248,7 @@ theorem cylinderAct_zpow_vaddConst (c : ℝ) (k : ℤ) (p : SpatialNeckCylinder)
     rw [Prod.pow_fst]
   · change ((A, AffineIsometryEquiv.vaddConst ℝ c) ^ k).2 p.2 = p.2 + k * c
     rw [Prod.pow_snd]
-    exact line_zpow_apply (fun s => by simp) k p.2
+    exact SphereLine.line_zpow_apply (fun s => by simp) k p.2
 
 theorem cylinderUntwist_eq_iff {c : ℝ} (hc : c ≠ 0) (a b : SpatialNeckCylinder) :
     cylinderUntwist A D c a = cylinderUntwist A D c b ↔
@@ -322,4 +322,4 @@ theorem nonempty_diffeomorph_of_cyclic_presentation
   exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres
     pr.proj pr.isLocalDiffeomorph pr.surjective v hv (cylinderUntwist_surjective hc) hfib
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

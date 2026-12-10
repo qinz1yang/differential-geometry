@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped BigOperators
 
 theorem abs_starReaction_le {Idx : Type*} [Fintype Idx] {k : ℕ}

@@ -16,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 abbrev twoConeFactor (p₁ p₂ : ℕ) : Bool → Type
   | false => Multiplicative (ZMod p₁)
@@ -259,7 +259,7 @@ end TorusPresentation
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 theorem connectedSpace (B : SeifertBlock W d) : ConnectedSpace W.Carrier := by
   have himage : ∀ i, IsConnected (B.presentation.pieceImage i) := fun i =>
@@ -272,7 +272,7 @@ theorem connectedSpace (B : SeifertBlock W d) : ConnectedSpace W.Carrier := by
     cases o with
     | none => simpa [s] using (himage (B.piece none)).isPreconnected
     | some m =>
-      refine ((himage _).union ⟨B.presentation.seamTorus (B.seam m) torusBase, ?_, ?_⟩
+      refine ((himage _).union ⟨B.presentation.seamTorus (B.seam m) DehnFilling.torusBase, ?_, ?_⟩
         (himage _)).isPreconnected
       · rw [← B.rightPiece_seam m]
         exact ⟨_, B.presentation.right_owned _ (B.presentation.pairing.rightParam _ _).2,
@@ -306,17 +306,17 @@ theorem isSeparating_seam (B : SeifertBlock W d) (m : Fin d.fillingCount) :
 
 def TwoFillingDetection (B : SeifertBlock W d) : Prop :=
   ∀ r : Fin d.ports, ∃ (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ)
-    (Φ : FundamentalGroup W.Carrier (B.presentation.external.boundaryMap (B.free r) torusBase) →*
+    (Φ : FundamentalGroup W.Carrier (B.presentation.external.boundaryMap (B.free r) DehnFilling.torusBase) →*
       TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) (A : (Multiplicative ℤ × Multiplicative ℤ) →* (Multiplicative ℤ × Multiplicative ℤ)),
     2 ≤ p₁ ∧ 2 ≤ p₂ ∧ Function.Injective A ∧ ∀ g,
-      Φ (FundamentalGroup.map (B.presentation.external.boundaryMap (B.free r)) torusBase g) =
+      Φ (FundamentalGroup.map (B.presentation.external.boundaryMap (B.free r)) DehnFilling.torusBase g) =
         twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (A (DifferentialGeometry.Topology.torusFundamentalGroup g))
 
 theorem isGoodBlock_of_twoFillingDetection (B : SeifertBlock W d) (H : B.TwoFillingDetection) :
     B.IsGoodBlock := by
   refine B.isGoodBlock_iff.2 fun r x => ?_
   obtain ⟨p₁, p₂, q₁, r₁, s₁, q₂, r₂, s₂, Φ, A, hp₁, hp₂, hA, hΦ⟩ := H r
-  rw [← DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ torusBase x]
+  rw [← DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ DehnFilling.torusBase x]
   intro g g' h
   have h' := congrArg Φ h
   rw [hΦ, hΦ] at h'
@@ -333,7 +333,7 @@ theorem twistedIBundleData_fillingCount : twistedIBundleData.fillingCount = 2 :=
   rfl
 
 theorem filledBlockGoodness_of_twoFillingDetection
-    (H : ∀ (W : CompactCarrier.{u}) (d : SeifertData) (B : SeifertBlock W d),
+    (H : ∀ (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) (B : SeifertBlock W d),
       d.fillingCount = 2 → B.TwoFillingDetection) : FilledBlockGoodness.{u} := by
   intro W d B hports hst
   by_cases h1 : d.fillingCount ≤ 1
@@ -342,4 +342,4 @@ theorem filledBlockGoodness_of_twoFillingDetection
     have hk3 := d.k_le_three
     exact B.isGoodBlock_of_twoFillingDetection (H W d B (by omega))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

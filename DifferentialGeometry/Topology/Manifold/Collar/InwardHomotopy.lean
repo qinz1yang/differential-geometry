@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPr
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 open scoped Manifold ContDiff Topology ContinuousMap unitInterval
 
 universe u

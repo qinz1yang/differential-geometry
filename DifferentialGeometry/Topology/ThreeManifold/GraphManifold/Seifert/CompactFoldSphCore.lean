@@ -16,6 +16,8 @@ public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+open DifferentialGeometry.Geometry.Euclidean
+
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
@@ -27,7 +29,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem sphCanonF_lt_one {τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 0 ≤ x) (hx : x ≤ 1) :
     sphCanonF τ x < 1 := by
@@ -151,7 +153,7 @@ theorem sector_rotTwo_sph {z : ℂ} (hz : z ∈ σ.triangle) :
 theorem sector_three_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ z.im ∧ 0 ≤ -(exp (-((σ.θ₃ : ℂ) * I)) * z).im :=
   ⟨im_nonneg_of_mem_sph hs hz, by
-    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape.wallSide_one_eq_neg_im]
     exact ((mem_triangle_iff_sph hs).1 hz).2.1⟩
 
 theorem sector_rotOne_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -201,7 +203,7 @@ theorem sector_rotTwo_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 
 omit hs in
 theorem sector_three_pos_sph {z : ℂ} (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < z.im ∧ 0 < -(exp (-((σ.θ₃ : ℂ) * I)) * z).im :=
-  ⟨hpos 0, by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im]; exact hpos 1⟩
+  ⟨hpos 0, by rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape.wallSide_one_eq_neg_im]; exact hpos 1⟩
 
 omit hs in
 theorem discAngle_mem_Icc_sph {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ Real.pi / 2) (hw : w ≠ 0)
@@ -341,8 +343,8 @@ theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have r1 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeOne hs (mem_sphDomOne hs hz h0 h1)).2
   have r2 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)).1
   simp only [sub_re, div_ofNat_re, Complex.re_ofNat] at r1 r2
-  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Icc r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
-  have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r2.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Icc r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
+  have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r2.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
   exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb
     (Analysis.Real.convex_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a1 a2)
@@ -379,8 +381,8 @@ theorem sphAngleCornerTwo_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have r2 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)).2
   have r0 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeZero hs (mem_sphDomZero hs hz h0 h2)).2
   simp only [add_re, div_ofNat_re, Complex.re_ofNat] at r2 r0
-  have a2 := DifferentialGeometry.Analysis.halfArg_mem_Icc r2.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
-  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
+  have a2 := DifferentialGeometry.Analysis.halfArg_mem_Icc r2.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
   unfold sphAngleCornerTwo sphLensSwitch sphPsiTwo sphAngleTwoAtTwo sphAngleZeroAtTwo
   exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb
     (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a2 a0)
@@ -417,8 +419,8 @@ theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     ⟨by linarith only [hb.2], by linarith only [hb.1]⟩
   have r0 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeZero hs (mem_sphDomZero hs hz h0 h2)).1
   have r1 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeOne hs (mem_sphDomOne hs hz h0 h1)).1
-  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
-  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Icc r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Icc r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
   unfold sphAngleCornerThree sphNuThree sphAngleZeroAtThree sphAngleOneAtThree
   exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb'
     (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a0 a1)
@@ -540,7 +542,7 @@ theorem sphPreFold_bounds {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
       (ne_vertexTwo_of_germ_le_sph hs c2)
   · have := norm_sphBridgeTwo_lt hs hz (ne_vertexOne_of_germ_le_sph hs c1)
       (ne_vertexTwo_of_germ_le_sph hs c2)
-    exact ⟨_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz, by linarith only [this]⟩
+    exact ⟨_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz, by linarith only [this]⟩
   · exact sphCornerThree_bounds hs ho ho' _ _ hz h0 (ne_vertexOne_of_germ_le_sph hs c1)
       (ne_vertexTwo_of_germ_le_sph hs c2)
 
@@ -896,7 +898,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     obtain ⟨-, -, -, a1, a2, hd, -⟩ := hdisc ζ h2
     have hg := hann ζ h1 h2
     rw [show E' = σ.sphPreFold ∘ σ.sphChartTwo from rfl,
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.det_fderiv_comp ((hGsm _ hg).differentiableAt (by simp))
+      DifferentialGeometry.Analysis.det_fderiv_comp ((hGsm _ hg).differentiableAt (by simp))
         ((contDiffAt_sphChartTwo hd).differentiableAt (by simp))]
     exact mul_pos (hGdet _ hg a1 a2) (det_fderiv_sphChartTwo_pos hd)
   have hE' : ContDiffOn ℝ ∞ E' {ζ | r - δ < ‖ζ - c‖ ∧ ‖ζ - c‖ < r + δ} := fun ζ hζ =>
@@ -1192,7 +1194,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     rcases hz.1 with h | h
     · rw [(hevW z h).fderiv_eq]
       rw [show (fun u => Q (σ.rotTwo u)) = Q ∘ σ.rotTwo from rfl,
-        DifferentialGeometry.Topology.ThreeManifold.Seifert.det_fderiv_comp ((hQs.contDiffAt).differentiableAt (by simp))
+        DifferentialGeometry.Analysis.det_fderiv_comp ((hQs.contDiffAt).differentiableAt (by simp))
           ((contDiffAt_rotTwo_sph hs h.1).differentiableAt (by simp))]
       exact mul_pos (hQpos _) (det_fderiv_rotTwo_pos_sph hs h.1)
     · rw [(hevG z h).fderiv_eq]
@@ -1270,4 +1272,4 @@ end Spherical
 
 end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Ehresmann.CircleFibre
+namespace DifferentialGeometry.Topology.Ehresmann
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -72,4 +72,4 @@ theorem exists_circleSlabs (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p)
       congr 2
       ring
 
-end DifferentialGeometry.Topology.Ehresmann.CircleFibre
+end DifferentialGeometry.Topology.Ehresmann

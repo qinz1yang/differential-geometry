@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 namespace CuspIncompressibility
@@ -199,7 +199,7 @@ theorem conformalHarmonic_image_germs_eq_of_regular_interior_collision_limit
   let Q := chartGramBilin g p p
   let proj := chartLeadingPlaneProjection g p p ξ
   let F : ℂ → ℂ := fun z => proj (X z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+  let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
     (fun i => (2 : ℝ) * (w * ξ i).re)
   with_reducible
     obtain ⟨N, e₁, e₂, O, hpacket⟩ :=

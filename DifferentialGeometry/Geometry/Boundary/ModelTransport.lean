@@ -25,7 +25,7 @@ import all Mathlib.Topology.Metrizable.Basic
 noncomputable section
 open Set Function Topology
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 namespace DifferentialGeometry.Geometry.Boundary
 

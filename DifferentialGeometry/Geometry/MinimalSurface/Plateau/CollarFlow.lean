@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry
 open DifferentialGeometry.Analysis.ODE DifferentialGeometry.Topology.Ehresmann
 open scoped Manifold ContDiff Topology
 
@@ -206,7 +206,7 @@ theorem hasDerivAt_collarFlow_pairing (G : SmoothRiemannianMetric 𝓘(ℝ, E) N
     HasDerivAt (fun s => G.inner (collarFlow X hXc s x)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc s) x v)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc s) x v))
-      (RicciFlow.DeTurck.lieDerivMetric G X (collarFlow X hXc s₀ x)
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric G X (collarFlow X hXc s₀ x)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc s₀) x v)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc s₀) x v)) s₀ := by
   rw [show collarFlow X hXc =
@@ -215,7 +215,7 @@ theorem hasDerivAt_collarFlow_pairing (G : SmoothRiemannianMetric 𝓘(ℝ, E) N
 
 theorem collarFlow_pairing_le (G : SmoothRiemannianMetric 𝓘(ℝ, E) N) (x : N)
     (v : TangentSpace 𝓘(ℝ, E) x) {τ : ℝ} (hτ : 0 ≤ τ)
-    (hlie : ∀ s ∈ Icc (0 : ℝ) τ, RicciFlow.DeTurck.lieDerivMetric G X (collarFlow X hXc s x)
+    (hlie : ∀ s ∈ Icc (0 : ℝ) τ, DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric G X (collarFlow X hXc s x)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc s) x v)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc s) x v) ≤ 0) :
     G.inner (collarFlow X hXc τ x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc τ) x v)

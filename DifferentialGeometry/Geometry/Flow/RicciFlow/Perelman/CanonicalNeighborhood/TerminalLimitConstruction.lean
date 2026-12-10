@@ -15,33 +15,32 @@ open scoped Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (P : MetricCompactLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) (X.toFlowSequence.atTime 0))
+    (P : Convergence.MetricCompactLimit.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X.toFlowSequence.atTime 0))
     (hcanonical : ∀ k, P.convergence.metrics.domain k =
       CanonicalMetricCompactness.canonicalSourceData P.maps k)
-    (capture : MetricSourceCapture P.maps)
+    (capture : Convergence.MetricSourceCapture P.maps)
     (precompact : ∀ i, IsCompact (closure (P.maps.partialDiffeomorph i).source))
     (connected_domains : ∀ i, IsConnected (P.maps.partialDiffeomorph i).source)
     (nested : ∀ i, closure (P.maps.partialDiffeomorph i).source ⊆
       (P.maps.partialDiffeomorph (i + 1)).source)
     (orientation : TangentOrientationSection P.limit.M)
     (orientation_preserved : ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-      ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
+      ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
         PreservesTangentOrientationAt orientation (X.orientation (P.subseq i))
           (P.maps.partialDiffeomorph i) y hf)
     (scalar_bound : ∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C)
@@ -49,11 +48,11 @@ def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → �
     (hconnected : ConnectedSpace P.limit.M) :
     TerminalLimit X := by
   have hscalar_one : metricScalarAt P.limit.metric P.limit.basepoint = 1 :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_base_eq_of_metricCG_canonical_domains
       P.convergence.metrics hcanonical
       (c := 1) (fun k => by
         have hk := X.base_one (P.subseq k)
-        simp only [PointedFlowScalarAtBase, SolutionFamily.scalar] at hk ⊢
+        simp only [PointedFlowScalarAtBase, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] at hk ⊢
         exact hk)
   exact {
     space := P.limit
@@ -78,17 +77,17 @@ def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → �
 
 theorem terminal_limit_of_metric_compact_limit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (P : MetricCompactLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) (X.toFlowSequence.atTime 0))
+    (P : Convergence.MetricCompactLimit.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X.toFlowSequence.atTime 0))
     (hcanonical : ∀ k, P.convergence.metrics.domain k =
       CanonicalMetricCompactness.canonicalSourceData P.maps k)
-    (capture : MetricSourceCapture P.maps)
+    (capture : Convergence.MetricSourceCapture P.maps)
     (precompact : ∀ i, IsCompact (closure (P.maps.partialDiffeomorph i).source))
     (connected_domains : ∀ i, IsConnected (P.maps.partialDiffeomorph i).source)
     (nested : ∀ i, closure (P.maps.partialDiffeomorph i).source ⊆
       (P.maps.partialDiffeomorph (i + 1)).source)
     (orientation : TangentOrientationSection P.limit.M)
     (orientation_preserved : ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-      ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
+      ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
         PreservesTangentOrientationAt orientation (X.orientation (P.subseq i))
           (P.maps.partialDiffeomorph i) y hf)
     (scalar_bound : ∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C)
@@ -103,18 +102,18 @@ theorem terminal_limit_global_bound_of_frontier {kappa sigma : ℝ} {Phi : ℝ �
     (hcompactness : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X →
-        ∃ P : MetricCompactLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) (X.toFlowSequence.atTime 0),
+        ∃ P : Convergence.MetricCompactLimit.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X.toFlowSequence.atTime 0),
           (∀ k, P.convergence.metrics.domain k =
             CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
           ConnectedSpace P.limit.M ∧
-          MetricSourceCapture P.maps ∧
+          Convergence.MetricSourceCapture P.maps ∧
           (∀ i, IsCompact (closure (P.maps.partialDiffeomorph i).source)) ∧
           (∀ i, IsConnected (P.maps.partialDiffeomorph i).source) ∧
           (∀ i, closure (P.maps.partialDiffeomorph i).source ⊆
             (P.maps.partialDiffeomorph (i + 1)).source) ∧
           (∃ o : TangentOrientationSection P.limit.M,
             ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-              ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
+              ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
                 PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                   (P.maps.partialDiffeomorph i) y hf) ∧
           (∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C) ∧
@@ -134,7 +133,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section x_descaf_design_111_11
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 set_option autoImplicit false
 noncomputable section
@@ -142,12 +141,12 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -155,7 +154,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem NormalizedSequence.eventually_orientedWitness_of_terminal_scalar_gt_two
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (P : MetricCompactLimit (X.toFlowSequence.atTime 0))
+    (P : Convergence.MetricCompactLimit (X.toFlowSequence.atTime 0))
     (hcanonical : ∀ i, P.convergence.metrics.domain i =
       CanonicalMetricCompactness.canonicalSourceData P.maps i)
     (K : Set P.limit.M) (hK : IsCompact K)
@@ -172,7 +171,7 @@ theorem NormalizedSequence.eventually_orientedWitness_of_terminal_scalar_gt_two
     have heta : 0 < eta := by
       dsimp only [eta]
       linarith [hscalar q0 hq0]
-    obtain ⟨i0, hi0⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
+    obtain ⟨i0, hi0⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains
       P.convergence.metrics hcanonical K hK eta heta
     filter_upwards [Filter.eventually_ge_atTop i0] with i hi
     refine ⟨(hi0 i hi).1, fun q hq => ?_⟩
@@ -196,7 +195,7 @@ theorem NormalizedSequence.eventually_orientedWitness_of_terminal_scalar_gt_two
 theorem NormalizedSequence.eventually_orientedWitness_mono_of_terminal_scalar_gt_two
     {eps epsTarget kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (P : MetricCompactLimit (X.toFlowSequence.atTime 0))
+    (P : Convergence.MetricCompactLimit (X.toFlowSequence.atTime 0))
     (hcanonical : ∀ i, P.convergence.metrics.domain i =
       CanonicalMetricCompactness.canonicalSourceData P.maps i)
     (heps : eps ≤ epsTarget) (hepsTarget : epsTarget < 1)
@@ -217,7 +216,7 @@ theorem NormalizedSequence.eventually_orientedWitness_mono_of_terminal_scalar_gt
 theorem NormalizedSequence.eventually_canonicalWitness_alternative_eq_neck_or_cap
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (P : MetricCompactLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) (X.toFlowSequence.atTime 0))
+    (P : Convergence.MetricCompactLimit.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X.toFlowSequence.atTime 0))
     (hcanonical : ∀ i, P.convergence.metrics.domain i =
       CanonicalMetricCompactness.canonicalSourceData P.maps i)
     {C2 : ℝ} (K : Set P.limit.M) (hK : IsCompact K)
@@ -230,14 +229,14 @@ theorem NormalizedSequence.eventually_canonicalWitness_alternative_eq_neck_or_ca
           W.domain.carrier,
           ∃ hdepth : ∀ z ∈ cap.tube,
             10000 / Real.sqrt ((X.term (P.subseq i)).S.scalar 0 (P.maps.map i q)) ≤
-              Geometry.Metric.metricDistance ((X.term (P.subseq i)).S.metric 0) (P.maps.map i q) z,
+              DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (P.subseq i)).S.metric 0) (P.maps.map i q) z,
             W.alternative = CanonicalAlternative.cap cap hdepth := by
   by_cases hne : K.Nonempty
   · obtain ⟨q0, hq0, hmin⟩ := hK.exists_isMinOn hne
-      (metricScalar_smooth (I := Topology.Manifold.ThreeSpaceModel) P.limit.metric).continuous.continuousOn
+      (metricScalar_smooth (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P.limit.metric).continuous.continuousOn
     let eta : ℝ := (metricScalarAt P.limit.metric q0 - C2) / 2
     have heta : 0 < eta := by dsimp only [eta]; linarith [hscalar q0 hq0]
-    obtain ⟨i0, hi0⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
+    obtain ⟨i0, hi0⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains
       P.convergence.metrics hcanonical K hK eta heta
     filter_upwards [Filter.eventually_ge_atTop i0] with i hi
     refine ⟨(hi0 i hi).1, fun q hq beta C1 W => ?_⟩

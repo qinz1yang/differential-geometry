@@ -12,9 +12,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPresentation
 
-namespace PrimitiveFillingPresentation
+
 
 variable {W W' : CompactCarrier.{u}} {n r : ℕ}
   (B : PrimitiveFillingPresentation W n r) (B' : PrimitiveFillingPresentation W' n r)
@@ -46,15 +46,15 @@ theorem cutDiffeomorph_solid_germ
     (hgerm : ∀ m p, p ∈ halfCollarSource → p.2.val 0 < δ →
       g (some m) (B.presentation.pieceCollar (B.piece (some m)) ((B.solid m).port 0) p) =
         B'.presentation.pieceCollar (B'.piece (some m)) ((B'.solid m).port 0)
-          (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+          (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
             (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2))
     (m : Fin n) (p : Torus × EuclideanHalfSpace 1)
     (hp : p ∈ halfCollarSource) (hlt : p.2.val 0 < δ) :
     B.cutDiffeomorph B' g (B.presentation.pairing.leftCollar (B.seam m) p) =
       B'.presentation.pairing.leftCollar (B'.seam m)
-        (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+        (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
           (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2) := by
-  let f := primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+  let f := DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
     (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m))
   have h := B.cutDiffeomorph_piece B' g (some m)
     (B.presentation.pieceCollar (B.piece (some m)) ((B.solid m).port 0) p)
@@ -64,6 +64,6 @@ theorem cutDiffeomorph_solid_germ
       (show (f p.1, p.2) ∈ halfCollarSource from hp), B.solid_port, B'.solid_port] at h
   exact h
 
-end PrimitiveFillingPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPresentation

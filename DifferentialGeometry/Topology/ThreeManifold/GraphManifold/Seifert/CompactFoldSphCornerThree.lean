@@ -19,9 +19,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -40,9 +40,9 @@ def sphCornerThree (σ : CompactShape) (a b w δ : ℝ) (z : ℂ) : ℂ :=
     exp ((σ.sphAngleCornerThree a b w δ z : ℂ) * I)
 
 theorem sphCornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
-    (hψ : 0 < ‖z‖ + z.re) : σ.sphCornerThree a b w δ z = compactOuterGerm σ.p₃ z := by
+    (hψ : 0 < ‖z‖ + z.re) : σ.sphCornerThree a b w δ z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z := by
   rw [sphCornerThree, sphAngleCornerThree, sphOuterRadial, timeCutoff_eq_zero_of_le hab hd,
-    compactOuterGerm, Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
+    DifferentialGeometry.Geometry.Euclidean.compactOuterGerm, Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
       Real.pi * I + (σ.p₃ : ℂ) * (((-discAngle z : ℝ) : ℂ) * I) by push_cast; ring,
@@ -282,6 +282,6 @@ theorem sphCornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + 
 
 end Spherical
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

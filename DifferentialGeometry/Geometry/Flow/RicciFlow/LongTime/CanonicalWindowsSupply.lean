@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem canonicalWindowsSupply_of_heq {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalWindowsSupply_of_heq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q) (p : ℕ → CutoffParameters)
     (old : ∀ n (i : Fin (F.tower.history n).eventCount),
@@ -28,11 +28,11 @@ theorem canonicalWindowsSupply_of_heq {P : OrientedThreeStage.{u}} {g : P.Metric
     (hbridge : ∀ n i, HEq (records n i).static (old n i).static)
     (hwin : ∀ n i b, ((old n i).static b).hasCanonicalWindow) :
     CanonicalWindowsSupply records := fun n i =>
-  MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+  EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     rfl rfl rfl rfl HEq.rfl (hfixed n).1 (hfixed n).2.1 (hfixed n).2.2.1 (hfixed n).2.2.2
     (old n i).static (records n i).static (hbridge n i) (hwin n i)
 
-def diagonalRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
+def diagonalRecords {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (old : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
@@ -47,7 +47,7 @@ def diagonalRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     CutoffRecords F (CutoffParameters.diagonal p) :=
   fun n i => (old n i).diagonalParameters (hstatic n) hcompat (htime n i)
 
-theorem canonicalWindowsSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalWindowsSupply_of_diagonal {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (old : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
@@ -62,18 +62,18 @@ theorem canonicalWindowsSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.M
       (F.tower.history n).toHistory.time i.succ ≤ (n : ℝ)) :
     CanonicalWindowsSupply (diagonalRecords F p old hstatic hcompat htime) :=
   fun n i =>
-  MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+  EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     rfl rfl rfl rfl HEq.rfl (hstatic n).1.symm (hstatic n).2.1.symm (hstatic n).2.2.1.symm
     (hstatic n).2.2.2.1.symm (old n i).static
     ((old n i).diagonalParameters (hstatic n) hcompat (htime n i)).static
     ((old n i).diagonalParameters_preserves (hstatic n) hcompat (htime n i)).2.2.2.2 (hwin n i)
 
-theorem canonicalWindowsSupply_restrictModelWindow {P : OrientedThreeStage.{u}}
+theorem canonicalWindowsSupply_restrictModelWindow {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q) (hwin : CanonicalWindowsSupply records)
     {D ε : ℝ} {m : ℕ} (hD : 0 < D) (hDq : D ≤ q.modelRadius) (hm : m ≤ q.modelOrder)
     (hε : q.modelAccuracy ≤ ε)
-    (hcap : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < D + 1) :
+    (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D + 1) :
     CanonicalWindowsSupply (F := F)
       (q := q.withModelWindow D m ε hD (q.modelAccuracy_pos.trans_le hε))
       (fun n i => (records n i).restrictModelWindow (hwin n i) hD hDq hm hε) :=
@@ -87,7 +87,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem RetainedCoreHistory.hasCanonicalCutoffRecords_appendEvent_spliceAfter
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)

@@ -10,10 +10,9 @@ noncomputable section
 open Filter Manifold Set
 open scoped ContDiff Manifold Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -24,10 +23,10 @@ theorem exists_affine_chart_upper_support_of_geodesic_upper_support
     (g : SmoothRiemannianMetric I M) (p : M)
     {f : M → ℝ} {s : Set E} {L : ℝ≥0}
     (hf : LipschitzOnWith L (f ∘ (extChartAt I p).symm) s)
-    {γ : ℝ → M} (hγ : IsGeodesicAt (I := I) g γ 0)
+    {γ : ℝ → M} (hγ : Equation.IsGeodesicAt (I := I) g γ 0)
     (hp : γ 0 ∈ (chartAt H p).source) (hs : s ∈ 𝓝 (extChartAt I p (γ 0)))
     {C D : ℝ} (hC : 0 ≤ C)
-    (hΓ : ∀ i j k, ‖chartChristoffel g p i j k (extChartAt I p (γ 0))‖ ≤ C)
+    (hΓ : ∀ i j k, ‖Connection.ChartBridge.Christoffel.chartChristoffel g p i j k (extChartAt I p (γ 0))‖ ≤ C)
     {φ : ℝ → ℝ} (hφ : ContDiffAt ℝ 2 φ 0) (htouch : φ 0 = f (γ 0))
     (hupper : (fun r => f (γ r)) ≤ᶠ[𝓝 (0 : ℝ)] φ)
     (hsecond : deriv (deriv φ) 0 ≤ D * ‖deriv ((extChartAt I p) ∘ γ) 0‖ ^ 2) :
@@ -63,4 +62,4 @@ theorem exists_affine_chart_upper_support_of_geodesic_upper_support
   refine ⟨ψ, hψ, ?_, hψupper, hψsecond⟩
   simpa only [Function.comp_apply, hzero] using hψzero
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

@@ -9,9 +9,9 @@ public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Center
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.HyperbolicAction
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 open DifferentialGeometry.Hyperbolic
 open Matrix
@@ -25,7 +25,7 @@ def matOf (g : LorGrp n) : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℝ :=
 
 theorem lorB_eq_dotProduct (x y : LorVec n) :
     lorB x y = x ⬝ᵥ ((pmOneMat : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℝ) *ᵥ y) := by
-  rw [DifferentialGeometry.ProjectiveOrthogonalGroup.Center.pmOneMat_eq_diagonal]
+  rw [DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.pmOneMat_eq_diagonal]
   change lorB x y = ∑ a : Fin n ⊕ Fin 1, x a * (Matrix.diagonal _ *ᵥ y) a
   rw [Fintype.sum_sum_type]
   simp only [Matrix.mulVec_diagonal, Sum.elim_inl, Sum.elim_inr]
@@ -228,7 +228,7 @@ protected theorem dist_smul (g : LorGrp n) (x y : HUpper n) :
 
 theorem smul_eq_self_of_mem_center (hn : 1 ≤ n) (z : LorGrp n)
     (hz : z ∈ Subgroup.center (LorGrp n)) (x : HUpper n) : z • x = x := by
-  rcases DifferentialGeometry.ProjectiveOrthogonalGroup.Center.center_coe_eq hn hz with h1 | h1
+  rcases DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.center_coe_eq hn hz with h1 | h1
   · have hz1 : z = 1 := by
       apply Subtype.ext
       exact h1
@@ -284,8 +284,8 @@ theorem po_dist_smul (hn : 1 ≤ n) (g : PO n 1) (x y : HUpper n) :
   let := poMulAction hn
   obtain ⟨A, rfl⟩ := QuotientGroup.mk'_surjective (Subgroup.center (LorGrp n)) g
   rw [po_smul_mk hn, po_smul_mk hn]
-  exact HyperbolicAction.dist_smul A x y
+  exact LorentzModel.dist_smul A x y
 
-end HyperbolicAction
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

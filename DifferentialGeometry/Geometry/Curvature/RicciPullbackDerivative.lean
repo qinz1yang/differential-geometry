@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
@@ -60,7 +60,7 @@ theorem rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0STensor
     g (metricRicci g)
-    (totalNabla0S_regularity 2 (metricCov g) (metricCov_smooth g) (metricRicci g)) x
+    (Regularity.totalNabla0S_regularity 2 (metricCov g) (metricCov_smooth g) (metricRicci g)) x
   rw [hbase] at h
   exact h
 

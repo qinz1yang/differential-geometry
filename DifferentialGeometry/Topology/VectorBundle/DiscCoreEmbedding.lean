@@ -36,12 +36,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.VectorBundle
 
-open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Manifold.RegularLevel
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))

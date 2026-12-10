@@ -40,7 +40,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 local instance flatThreeSpaceMeasurable :

@@ -19,7 +19,6 @@ noncomputable section
 
 open Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology Interval
@@ -30,11 +29,11 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegLag_time_cont_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha) :
@@ -47,32 +46,32 @@ theorem lRegLag_time_cont_on_carrier
   let timeLift : P → {t : ℝ // t ∈ D.carrier} := fun q ↦
     ⟨q.1.1 - q.1.2 ^ 2, q.2⟩
   let velLift : P → TangentBundle I M := fun q ↦
-    ⟨alpha q.1.2, lVelocity (I := I) alpha q.1.2⟩
+    ⟨alpha q.1.2, DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2⟩
   have htime : Continuous timeLift := by
     exact (((continuous_fst.comp continuous_subtype_val).sub
       ((continuous_snd.comp continuous_subtype_val).pow 2)).subtype_mk _)
   have hvel : Continuous velLift := by
     exact
-      (DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
         (I := I) (M := M) (n := (1 : WithTop ℕ∞)) (by simp) halpha).comp
         (continuous_snd.comp continuous_subtype_val)
   have hbase : Continuous (fun q : P ↦ alpha q.1.2) :=
     halpha.continuous.comp (continuous_snd.comp continuous_subtype_val)
   have hquad :=
-    metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+    DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
       (I := I) (M := M) S.metric hMet
       (K := D.carrier) (fun _ ht ↦ ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P ↦
       (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
-        (lVelocity (I := I) alpha q.1.2)
-        (lVelocity (I := I) alpha q.1.2)) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)) := by
     have heq : (DifferentialGeometry.metricTimeBundleQuad
         (I := I) S.metric D.carrier ∘ fun q : P ↦
           (timeLift q, velLift q)) = fun q : P ↦
         (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
-          (lVelocity (I := I) alpha q.1.2)
-          (lVelocity (I := I) alpha q.1.2) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2) := by
       funext q
       rfl
     rw [heq] at hkin0
@@ -81,8 +80,8 @@ theorem lRegLag_time_cont_on_carrier
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : ℝ) *
           (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
-            (lVelocity (I := I) alpha q.1.2)
-            (lVelocity (I := I) alpha q.1.2) +
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2)) :=
     continuous_const.mul hkin |>.add
       ((continuous_const.mul
@@ -92,8 +91,8 @@ theorem lRegLag_time_cont_on_carrier
       lRegularizedLagrangian S q.1 alpha q.2) = fun q : P ↦
         (1 / 2 : ℝ) *
             (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
-              (lVelocity (I := I) alpha q.1.2)
-              (lVelocity (I := I) alpha q.1.2) +
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2) +
           2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2) := by
     funext q
     rfl
@@ -103,8 +102,8 @@ theorem lRegLag_time_cont_on_carrier
   exact hlag
 
 theorem lRegLag_integrable_on_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha)

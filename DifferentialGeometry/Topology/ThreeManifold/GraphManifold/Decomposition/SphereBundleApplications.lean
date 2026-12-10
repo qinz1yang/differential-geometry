@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -24,9 +24,9 @@ attribute [local instance] uliftChartedSpace isManifold_ulift
 theorem exists_rawGraphPresentation_counts_of_sphereTwoTimesCircle_diffeomorph
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (e : W.Carrier ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ SphereTwoTimesCircle) :
-    ∃ G : RawGraphPresentation W,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W,
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 0 := by
-  let C := NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u}
+  let C := Geometrization.carrier sphereTwoTimesCircleLift.ulift.{0, u}
   let d : C.Carrier ≃ₘ⟮C.model, W.model⟯ W.Carrier :=
     (sphereTwoTimesCircleUliftProduct.{u}.trans
       ((uliftDiffeomorph (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)).symm.prodCongr
@@ -34,7 +34,7 @@ theorem exists_rawGraphPresentation_counts_of_sphereTwoTimesCircle_diffeomorph
   have : PreconnectedSpace C.Carrier :=
     (d.toHomeomorph.connectedSpace_iff.mpr inferInstance).toPreconnectedSpace
   obtain ⟨G, h, hc, hp, -⟩ :=
-    exists_rawGraphPresentation_of_carrierDiffeomorph sphereTwoTimesCircleUliftRawGraphPresentation.{u} d
+    Geometrization.exists_rawGraphPresentation_of_carrierDiffeomorph sphereTwoTimesCircleUliftRawGraphPresentation.{u} d
   exact ⟨G, hc, hp, h⟩
 
 end Counts
@@ -44,7 +44,7 @@ theorem exists_rawGraphPresentation_of_sphereBundle (W : CompactCarrier.{u})
     (hp : ContMDiff W.model (𝓡 1) ∞ p) (hsub : ∀ x, Surjective (mfderiv W.model (𝓡 1) p x))
     (f : ClosureSphere.{u} → W.Carrier) (hf : IsSmoothEmbedding (𝓡 2) W.model ∞ f)
     (hr : range f = p ⁻¹' {1}) :
-    ∃ G : RawGraphPresentation W,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W,
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 0 := by
   obtain ⟨e⟩ := exists_sphereTwoTimesCircle_of_sphereBundle W hW p hp hsub f hf hr
   exact exists_rawGraphPresentation_counts_of_sphereTwoTimesCircle_diffeomorph W e

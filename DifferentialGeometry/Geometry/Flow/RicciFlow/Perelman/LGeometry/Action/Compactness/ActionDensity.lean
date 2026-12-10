@@ -20,7 +20,6 @@ open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -30,12 +29,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lAction_chart_lim
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
@@ -88,12 +87,12 @@ theorem lAction_chart_lim
     Icc_subset_Icc (hleft i) (hright i)
   let kin : Fin m → Nat → Real := fun i n ↦
     ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) (S.family D) (p i)
+      (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
       ((u i n).deriv r)
   let kinLim : Fin m → Real := fun i ↦
     ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) (S.family D) (p i)
+      (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r) ((uLim i).deriv r))
       ((uLim i).deriv r)
   let pot : Fin m → Nat → Real := fun i n ↦
@@ -117,7 +116,7 @@ theorem lAction_chart_lim
       exact ⟨by linarith [hleft i, hr.1], by
         linarith [hr2, hright i]⟩
     simpa only [kin, kinLim] using
-      chartKin_tendsto (I := I) hMet (p i) hL
+      DifferentialGeometry.Geometry.Operator.Family.Gram.chartKin_tendsto (I := I) hMet (p i) hL
         (fun r : Real ↦ T - (t i.castSucc + r) ^ 2) htc htreg
         (hKc i) (hKchart i) (u i) (uLim i) (huK i) (huLimK i)
         (hu i) (hdu i)
@@ -182,8 +181,8 @@ theorem lAction_chart_lim
 
 omit [CompactSpace M] in
 theorem lAction_h1_lim
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
@@ -223,8 +222,8 @@ theorem lAction_h1_lim
 
 omit [CompactSpace M] in
 theorem lAction_c1_dense
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)

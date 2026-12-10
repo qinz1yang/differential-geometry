@@ -13,9 +13,8 @@ noncomputable section
 open Set Filter Metric
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {Y : Type*} [MetricSpace Y]
 
@@ -126,14 +125,14 @@ theorem exists_ray_near (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSp
     (z := σ n 1) (by rw [hz0, ← hLr]; field_simp)
     (by rw [hz1, ← hLr]; field_simp)
   have hK2 := mul_radialConeKernel_le_of_ray hcomp ⟨hγ, hγ0⟩ (x n) hL1'
-  rw [radialConeKernel_comm q (γ 1) (x n)] at hK2
+  rw [DifferentialGeometry.Geometry.Metric.radialConeKernel_comm q (γ 1) (x n)] at hK2
   have hd1 : dist q (γ 1) = 1 := by rw [dist_of_ray ⟨hγ, hγ0⟩]; simp
   have hdL : dist q (γ (L n)) = Lr := dist_of_ray ⟨hγ, hγ0⟩ (L n)
   have hLn : ((L n : ℝ≥0) : ℝ) = Lr := rfl
   rw [hLn, NNReal.coe_one, one_mul] at hK2
   have hbadn := hbad n γ ⟨hγ, hγ0⟩
   change η * Lr < dist (x n) (γ (L n)) at hbadn
-  unfold radialConeKernel at hK1 hK2
+  unfold DifferentialGeometry.Geometry.Metric.radialConeKernel at hK1 hK2
   rw [hz0, hd1] at hK1
   rw [hdL, hd1, ← hLr, dist_comm (γ (L n)) (x n)] at hK2
   set d1 := dist (σ n 1) (γ 1) with hd1def
@@ -294,4 +293,4 @@ theorem exists_uniform_dist_le_of_ray (hcomp : fourPointComparison 0 (univ : Set
     have h3 : dist (γ s) (σ u) ^ 2 ≤ (D + ω * R) ^ 2 := by nlinarith
     exact (sq_le_sq₀ dist_nonneg (by positivity)).mp h3
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Comparison

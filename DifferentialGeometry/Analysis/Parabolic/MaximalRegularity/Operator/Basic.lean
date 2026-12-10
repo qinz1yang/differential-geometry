@@ -24,9 +24,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -39,14 +37,14 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 variable {a : ℝ} {T : ℝ}
 
 def solutionModeCoeff (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) : timeL2 ℝ T :=
   perModeConvolutionL2 (TensorEigenIdx.lambda (I := I) (M := M) i)
     (tensor_lambda_nonneg (I := I) (M := M) i) hT
     (timeModeCoeff (I := I) (M := M) f i)
 
 def derivModeCoeff (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) : timeL2 ℝ T :=
   perModeConvolutionDerivL2 (TensorEigenIdx.lambda (I := I) (M := M) i)
     (tensor_lambda_nonneg (I := I) (M := M) i) hT
@@ -54,7 +52,7 @@ def derivModeCoeff (hT : 0 ≤ T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_solutionModeCoeff_le (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
       T * ‖timeModeCoeff (I := I) (M := M) f i‖ := by
@@ -64,7 +62,7 @@ theorem norm_solutionModeCoeff_le (hT : 0 ≤ T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     TensorEigenIdx.lambda (I := I) (M := M) i *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
@@ -78,7 +76,7 @@ theorem lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem one_add_lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
@@ -100,7 +98,7 @@ theorem one_add_lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sqrt_lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     Real.sqrt (TensorEigenIdx.lambda (I := I) (M := M) i) *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
@@ -131,7 +129,7 @@ theorem sqrt_lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (hT : 0 < T) (hT1 : T ≤ 1)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (1 / 2 : ℝ) *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ≤
@@ -172,7 +170,7 @@ theorem one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (hT : 0 < T) (hT1 : T 
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_derivModeCoeff_le (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
       2 * ‖timeModeCoeff (I := I) (M := M) f i‖ :=
@@ -183,26 +181,26 @@ theorem norm_derivModeCoeff_le (hT : 0 ≤ T)
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorSobolevWeight_add_two
     (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (σ + 2) =
-      tensorSobolevWeight (I := I) (M := M) i σ *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 2) =
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
   have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  rw [tensorSobolevWeight, tensorSobolevWeight, Real.rpow_add hbase_pos,
+    lt_of_lt_of_le one_pos (Spectral.Tensor.SobolevScale.one_le_one_add_lambda (I := I) (M := M) i)
+  rw [Spectral.Tensor.SobolevScale.tensorSobolevWeight, Spectral.Tensor.SobolevScale.tensorSobolevWeight, Real.rpow_add hbase_pos,
     show ((2 : ℝ)) = ((2 : ℕ) : ℝ) from by norm_num, Real.rpow_natCast]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_solutionModeCoeff_le (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i (a + 2) *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
-      (1 + T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
+      (1 + T) ^ 2 * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
   have hperMode := one_add_lambda_mul_norm_solutionModeCoeff_le (I := I) (M := M)
     (a := a) hT f i
-  have hwa_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
+  have hwa_nonneg : 0 ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a :=
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a
   have hlam_nonneg : 0 ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
   have hsol_nonneg : 0 ≤ ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ :=
@@ -216,27 +214,27 @@ theorem weighted_solutionModeCoeff_le (hT : 0 ≤ T)
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ :=
       mul_nonneg hlam_nonneg hsol_nonneg
     nlinarith [hperMode, hlhs_nonneg, hrhs_nonneg]
-  calc tensorSobolevWeight (I := I) (M := M) i (a + 2) *
+  calc Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) *
           ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2
-      = tensorSobolevWeight (I := I) (M := M) i a *
+      = Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           (((1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
             ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖) ^ 2) := by
         rw [tensorSobolevWeight_add_two (I := I) (M := M) i a]; ring
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i a *
+    _ ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           (((1 + T) * ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2) :=
         mul_le_mul_of_nonneg_left hsq hwa_nonneg
-    _ = (1 + T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
+    _ = (1 + T) ^ 2 * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorSobolevWeight_add_one
     (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (σ + 1) =
-      tensorSobolevWeight (I := I) (M := M) i σ *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1) =
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) := by
   have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  rw [tensorSobolevWeight, tensorSobolevWeight, Real.rpow_add hbase_pos,
+    lt_of_lt_of_le one_pos (Spectral.Tensor.SobolevScale.one_le_one_add_lambda (I := I) (M := M) i)
+  rw [Spectral.Tensor.SobolevScale.tensorSobolevWeight, Spectral.Tensor.SobolevScale.tensorSobolevWeight, Real.rpow_add hbase_pos,
     Real.rpow_one]
 
 private theorem weighted_sq_le_of_half_power_mul_le {w b u v C : ℝ}
@@ -255,15 +253,15 @@ private theorem weighted_sq_le_of_half_power_mul_le {w b u v C : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_solutionModeCoeff_Ha1_le (hT : 0 < T) (hT1 : T ≤ 1)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ^ 2 ≤
-      (2 * Real.sqrt T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
+      (2 * Real.sqrt T) ^ 2 * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
   rw [tensorSobolevWeight_add_one (I := I) (M := M) i a]
   exact weighted_sq_le_of_half_power_mul_le
-    (tensorSobolevWeight_nonneg (I := I) (M := M) i a)
+    (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a)
     (add_nonneg zero_le_one (tensor_lambda_nonneg (I := I) (M := M) i))
     (norm_nonneg _)
     (one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (I := I) (M := M)
@@ -271,89 +269,89 @@ theorem weighted_solutionModeCoeff_Ha1_le (hT : 0 < T) (hT1 : T ≤ 1)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_solutionModeCoeff_Ha1 (hT : 0 < T) (hT1 : T ≤ 1)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
+    Summable (fun i => Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
       ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ^ 2) := by
   have hdom : Summable (fun i => (2 * Real.sqrt T) ^ 2 *
-      (tensorSobolevWeight (I := I) (M := M) i a *
+      (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2)) :=
     (summable_weight_mul_norm_timeModeCoeff_sq
       (I := I) (M := M) h_compact (f := f)).mul_left _
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1))
+  · exact mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1))
       (sq_nonneg _)
   · exact weighted_solutionModeCoeff_Ha1_le (I := I) (M := M) (a := a) hT hT1 f i
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_solutionModeCoeff (hT : 0 ≤ T)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 2) *
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
+    Summable (fun i => Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 2) *
       ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2) := by
   have hdom : Summable (fun i => (1 + T) ^ 2 *
-      (tensorSobolevWeight (I := I) (M := M) i a *
+      (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2)) :=
     (summable_weight_mul_norm_timeModeCoeff_sq
       (I := I) (M := M) h_compact (f := f)).mul_left _
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2))
+  · exact mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2))
       (sq_nonneg _)
   · exact weighted_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_derivModeCoeff_le (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i a *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
-      2 ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
+      2 ^ 2 * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
   have hbase := norm_derivModeCoeff_le (I := I) (M := M) (a := a) hT f i
-  have hwa_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
+  have hwa_nonneg : 0 ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a :=
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a
   have hsq : ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
       2 ^ 2 * ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2 := by
     nlinarith [hbase, norm_nonneg (derivModeCoeff (I := I) (M := M) (a := a) hT f i),
       norm_nonneg (timeModeCoeff (I := I) (M := M) f i)]
-  calc tensorSobolevWeight (I := I) (M := M) i a *
+  calc Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2
-      ≤ tensorSobolevWeight (I := I) (M := M) i a *
+      ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           (2 ^ 2 * ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) :=
         mul_le_mul_of_nonneg_left hsq hwa_nonneg
-    _ = 2 ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
+    _ = 2 ^ 2 * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_derivModeCoeff (hT : 0 ≤ T)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    Summable (fun i => tensorSobolevWeight (I := I) (M := M) i a *
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
+    Summable (fun i => Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
       ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2) := by
   have hdom : Summable (fun i => 2 ^ 2 *
-      (tensorSobolevWeight (I := I) (M := M) i a *
+      (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2)) :=
     (summable_weight_mul_norm_timeModeCoeff_sq
       (I := I) (M := M) h_compact (f := f)).mul_left _
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i a)
+  · exact mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a)
       (sq_nonneg _)
   · exact weighted_derivModeCoeff_le (I := I) (M := M) (a := a) hT f i
 
 def maximalRegularityDerivField (a : ℝ) {T : ℝ} (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    timeL2 (TensorHs (I := I) (M := M) g r s a) T :=
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T :=
   timeL2OfModes (I := I) (M := M)
     (fun i => derivModeCoeff (I := I) (M := M) (a := a) hT f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDerivField_timeModeCoeff (hT : 0 ≤ T)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     timeModeCoeff (I := I) (M := M)
         (maximalRegularityDerivField (I := I) (M := M) a hT f) i =
@@ -362,16 +360,16 @@ theorem maximalRegularityDerivField_timeModeCoeff (hT : 0 ≤ T)
     (summable_derivModeCoeff (I := I) (M := M) (a := a) hT h_compact f) i
 
 def maximalRegularitySolutionField (a : ℝ) {T : ℝ} (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T :=
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T :=
   timeL2OfModes (I := I) (M := M)
     (fun i => solutionModeCoeff (I := I) (M := M) (a := a) hT f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularitySolutionField_timeModeCoeff (hT : 0 ≤ T)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     timeModeCoeff (I := I) (M := M)
         (maximalRegularitySolutionField (I := I) (M := M) a hT f) i =
@@ -380,17 +378,17 @@ theorem maximalRegularitySolutionField_timeModeCoeff (hT : 0 ≤ T)
     (summable_solutionModeCoeff (I := I) (M := M) (a := a) hT h_compact f) i
 
 def maximalRegularitySolutionFieldHa1 (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T :=
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)) T :=
   timeL2OfModes (I := I) (M := M) (σ := a + 1)
     (fun i => solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularitySolutionFieldHa1_timeModeCoeff (hT : 0 < T)
     (hT1 : T ≤ 1)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     timeModeCoeff (I := I) (M := M)
         (maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f) i =
@@ -401,10 +399,10 @@ theorem maximalRegularitySolutionFieldHa1_timeModeCoeff (hT : 0 < T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularitySolutionFieldHa1_norm_le
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f‖ ≤
       2 * Real.sqrt T * ‖f‖ := by
   refine norm_le_of_weighted_perMode_le (I := I) (M := M) (b := a + 1)
@@ -416,9 +414,9 @@ theorem maximalRegularitySolutionFieldHa1_norm_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularitySolutionFieldHa1_add (hT : 0 < T) (hT1 : T ≤ 1)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f f' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT (f + f') =
       maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f +
         maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f' := by
@@ -436,9 +434,9 @@ theorem maximalRegularitySolutionFieldHa1_add (hT : 0 < T) (hT1 : T ≤ 1)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularitySolutionFieldHa1_sub (hT : 0 < T) (hT1 : T ≤ 1)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f f' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT (f - f') =
       maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f -
         maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f' := by
@@ -448,15 +446,15 @@ theorem maximalRegularitySolutionFieldHa1_sub (hT : 0 < T) (hT1 : T ≤ 1)
   rw [hadd, add_sub_cancel_right]
 
 def maximalRegularityOp (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    timeH1 (TensorHs (I := I) (M := M) g r s a) T :=
-  TimeSobolev.timeH1.mk (0 : TensorHs (I := I) (M := M) g r s a)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
+    timeH1 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T :=
+  TimeSobolev.timeH1.mk (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (maximalRegularityDerivField (I := I) (M := M) a hT.le f)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_timeDeriv
     (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     TimeSobolev.timeH1.timeDeriv _ T
         (maximalRegularityOp (I := I) (M := M) a hT f) =
       maximalRegularityDerivField (I := I) (M := M) a hT.le f :=
@@ -464,18 +462,18 @@ theorem maximalRegularityOp_timeDeriv
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_trace0 (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     TimeSobolev.timeH1.trace0 _ T
         (maximalRegularityOp (I := I) (M := M) a hT f) = 0 :=
   rfl
 
 noncomputable def tensorSpectralFrame (a : ℝ) {T : ℝ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s)) :
     SpectralFrame (TensorEigenIdx (I := I) (M := M) g r s)
-      (TensorHs (I := I) (M := M) g r s a) T where
-  weight := fun i => tensorSobolevWeight (I := I) (M := M) i a
-  weight_pos := fun i => tensorSobolevWeight_pos (I := I) (M := M) i a
+      (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T where
+  weight := fun i => Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a
+  weight_pos := fun i => Spectral.Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i a
   coeff := fun f i => timeModeCoeff (I := I) (M := M) f i
   synth := fun g => timeL2OfModes (I := I) (M := M) (σ := a) g
   coeff_synth := by
@@ -505,10 +503,10 @@ noncomputable def tensorSpectralFrame (a : ℝ) {T : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_norm_Ha2_le
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularitySolutionField (I := I) (M := M) a hT.le f‖ ≤
       (1 + T) * ‖f‖ := by
   refine norm_le_of_weighted_perMode_le (I := I) (M := M) (b := a + 2)
@@ -519,10 +517,10 @@ theorem maximalRegularityOp_norm_Ha2_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_norm_deriv_le
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularityDerivField (I := I) (M := M) a hT.le f‖ ≤
       2 * ‖f‖ := by
   refine norm_le_of_weighted_perMode_le (I := I) (M := M) (b := a)
@@ -533,10 +531,10 @@ theorem maximalRegularityOp_norm_deriv_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_norm_le
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularityOp (I := I) (M := M) a hT f‖ ≤ 2 * ‖f‖ := by
   have hnormsq := TimeSobolev.timeH1.norm_sq_eq
     (maximalRegularityOp (I := I) (M := M) a hT f)

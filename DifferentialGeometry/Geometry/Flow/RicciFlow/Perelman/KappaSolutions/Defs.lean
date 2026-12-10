@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -27,8 +27,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [SigmaCompactSpace M]
 
 def CurvatureOperatorNonnegative
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) : Prop :=
-  ∀ t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier,
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) : Prop :=
+  ∀ t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T).carrier,
     ∀ x : M,
       (⟨S.rm04 t x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
@@ -37,27 +37,27 @@ def CurvatureOperatorNonnegative
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)
 
 structure KappaSolution
-    (S : SolutionFamily (I := I) (M := M)) (T kappa : Real) : Prop where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T kappa : Real) : Prop where
   nonempty : Nonempty M
   connected : ConnectedSpace M
-  isSolution : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T)
-  complete : ∀ t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier,
+  isSolution : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T)
+  complete : ∀ t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T).carrier,
     DifferentialGeometry.RiemannianMetricComplete (I := I) (S.metric t)
   curvatureOperator_nonnegative : CurvatureOperatorNonnegative (I := I) S T
   kappa_pos : 0 < kappa
-  noncollapsed : KappaNoncollapsedOnAllScales S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T) kappa
+  noncollapsed : KappaNoncollapsedOnAllScales S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T) kappa
   bounded_curvature :
-    ∀ t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier,
-      ∃ C : Real, 0 ≤ C ∧ ∀ x : M, FlowMetricBall.rmNormSq S t x ≤ C
+    ∀ t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T).carrier,
+      ∃ C : Real, 0 ≤ C ∧ ∀ x : M, Noncollapsing.FlowMetricBall.rmNormSq S t x ≤ C
   nonflat :
-    ¬ (∀ t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier,
+    ¬ (∀ t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T).carrier,
       ∀ x : M, S.rm04 t x = 0)
 
 theorem KappaSolution.curvatureOperator_nonnegative_at
     {T kappa : Real}
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : KappaSolution (I := I) S T kappa)
-    {t : Real} (ht : t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier)
+    {t : Real} (ht : t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.ancient T).carrier)
     (x : M) :
     (⟨S.rm04 t x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule

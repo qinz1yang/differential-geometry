@@ -19,14 +19,14 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle (normSq0S)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric (normSq0S)
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 section Topological
 
@@ -34,14 +34,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem lInjDomain_subset_of_le
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) {tau rho : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) {tau rho : ℝ}
     (h : tau ≤ rho) :
     lInjDomain S D T x rho ⊆ lInjDomain S D T x tau := by
   rintro Z ⟨sigma, hsigma, hmin⟩
   exact ⟨sigma, lt_of_le_of_lt h hsigma, hmin⟩
 
 theorem mem_lInjDomain_of_mem_lMinDomain_of_lt
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     {Z : E} {tau sigma : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (htau : tau < sigma) : Z ∈ lInjDomain S D T x tau :=
   ⟨sigma, htau, hmin⟩
@@ -54,7 +54,7 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem lMinDomain_subset_lInjDomain_iff_lCutDomain_eq_empty
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ) :
     {Z : E | (Z, tau) ∈ lMinDomain S D T x} ⊆ lInjDomain S D T x tau ↔
       lCutDomain S D T x tau = ∅ := by
   constructor
@@ -71,7 +71,7 @@ theorem lMinDomain_subset_lInjDomain_iff_lCutDomain_eq_empty
     exact hcut
 
 theorem not_lMinDomain_subset_lInjDomain_of_mem_lCutDomain
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ) {Z : E}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ) {Z : E}
     (hZ : Z ∈ lCutDomain S D T x tau) :
     ¬ {Z : E | (Z, tau) ∈ lMinDomain S D T x} ⊆ lInjDomain S D T x tau := by
   intro hsub
@@ -79,7 +79,7 @@ theorem not_lMinDomain_subset_lInjDomain_of_mem_lCutDomain
   exact hnot (hsub hmin)
 
 theorem mem_lMinDomain_of_mem_lInjDomain_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M) {Z : E} {tau sigma : ℝ} (htau : 0 < tau)
     (hsigma : tau ≤ sigma) (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (hRm : ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -95,7 +95,7 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
 theorem mem_lMinDomain_of_mem_lInjDomain
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) {Z : TangentSpace I x} {tau : ℝ} (htau : 0 < tau)
     (hZ : Z ∈ lInjDomain S D T x tau) :
     (Z, tau) ∈ lMinDomain S D T x := by
@@ -118,10 +118,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [PreconnectedSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem upperRightDiniLE_normalized_riemannianEDistOf_of_lt_two_mul
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T tau K r : ℝ} (ht : T - tau ∈ D.regular)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric (T - tau)))
     (hK : 0 ≤ K) (hr : 0 < r) (x y : ℝ → M)
@@ -156,7 +156,7 @@ theorem upperRightDiniLE_normalized_riemannianEDistOf_of_lt_two_mul
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem upperRightDiniLE_normalized_riemannianEDistOf_of_two_mul_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T tau K r : ℝ} (ht : T - tau ∈ D.regular)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric (T - tau)))
     (hr : 0 < r) (x y : ℝ → M)

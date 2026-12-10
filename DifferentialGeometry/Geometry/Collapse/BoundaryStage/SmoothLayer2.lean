@@ -15,7 +15,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -26,12 +26,12 @@ namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -48,7 +48,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace BoundarySupplyCore
+
 
 theorem edgeBMarker_eq_one (hΔ : 0 < Δ) (j : EdgeIdx (M := M) (Bscale := Bscale) (F := F))
     (q : W.pieceInterior ⊤)
@@ -61,7 +61,7 @@ theorem edgeBMarker_eq_one (hΔ : 0 < Δ) (j : EdgeIdx (M := M) (Bscale := Bscal
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
   have hζ := edgeCutoff_eq_one hΔ j q hd hη ht
-  rw [edgeCutoffW_val] at hζ
+  rw [CoreLayer1.edgeCutoffW_val] at hζ
   have hsum : 1 ≤ F.edgeBSum q := by
     unfold LocalChartFamilyWithEdgeFamilyOn.edgeBSum
     have h := Finset.single_le_sum
@@ -83,7 +83,7 @@ theorem edgeBMarker_eq_one (hΔ : 0 < Δ) (j : EdgeIdx (M := M) (Bscale := Bscal
   rw [hH, one_mul]
   exact cfsRamp_eq_one (fun y hy => edgeTransition_eq_one hy) (by norm_num) hsum
 
-end BoundarySupplyCore
+
 
 theorem mem_markerStageSlotsWithScale_stageCore_circle {j q : W.pieceInterior ⊤}
     (hj : j ∈ stageCentres M Bscale F 0)
@@ -156,7 +156,7 @@ theorem scaleMarker_adjust {st : Fin 3}
     exact hst (Finset.inl_mem_disjSum.mp h)
   have h0 : ∀ y, scaleMarker M Bscale F P (Φ.stageProj st y) = 0 := by
     intro y
-    simp only [scaleMarker, blockMarkerCLM_apply, Slots.stageProj, blockRestrict_apply, hnot,
+    simp only [scaleMarker, blockMarkerCLM_apply, Slots.stageProj, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, hnot,
       ite_false]
     rfl
   have hP := Slots.starProjection_stageQ (Φ := Φ) st
@@ -168,7 +168,7 @@ section ChainP02b
 variable {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
   {bcut bder κ : ℝ}
 
-namespace BoundaryStageChain
+
 
 theorem stageCloud_two_of_tsupport (C : Chain D Kj Ξ Sg eg c cw bcut bder κ)
     (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
@@ -213,16 +213,16 @@ theorem cutoff_deriv (C : Chain D Kj Ξ Sg eg c cw bcut bder κ)
     rw [g₂_apply_of_augmentedPlane, g₁_apply_of_augmentedPlane, ← hmap]
     exact cutoff_deriv_two C p
 
-end BoundaryStageChain
 
-namespace BoundaryStageChainWithBounds
+
+
 
 theorem bcut_nonneg (C : Chain D Kj Ξ Sg eg c cw bcut bder κ) (p : W.Carrier) : 0 ≤ bcut := by
-  have h := (norm_nonneg _).trans (BoundaryStageChain.cutoff_deriv_zero C p).2
+  have h := (norm_nonneg _).trans (BoundaryStage.cutoff_deriv_zero C p).2
   have h2 := mul_nonneg h (Bscale.rho_pos p).le
   rwa [div_mul_cancel₀ _ (Bscale.rho_pos p).ne'] at h2
 
-end BoundaryStageChainWithBounds
+
 
 end ChainP02b
 
@@ -296,10 +296,10 @@ theorem deriv_step_core {Γ Sg eg : Fin 3 → ℝ} (DP : AugmentedPlaneModel P M
     (H := BA)
     (Φ.stageQ st)
     (DP.stagePlane st (Φ.stageProj st (Φ.stageMap q.val)))
-    (BoundaryAugmentedPlaneModel.plane_le_stageQ (DP := DP) st _ hx) σ.map (Φ.cutoff st)
+    (BoundaryStage.plane_le_stageQ (DP := DP) st _ hx) σ.map (Φ.cutoff st)
     (y q.val) (Φ.stageProj st (Φ.stageMap q.val))
     (σ.map_value hx hball) ((σ.map_contDiffAt hx hball).differentiableAt (by simp))
-    (BoundaryStageSlot.map_deriv σ hx hball) hwx ha' hψd (hψI _) hcut hbcut hΞ hL hH₀
+    (BoundaryStage.map_deriv σ hx hball) hwx ha' hψd (hψI _) hcut hbcut hΞ hL hH₀
     (Bscale.rho_pos q.val) (Real.sqrt_nonneg _) (mvfderiv W.model y q.val v)
     (mvfderiv W.model Φ.stageMap q.val v) (hfirst v)
     (deriv_step_normal (st := st) DP q hcore v) (hprior v)
@@ -320,14 +320,14 @@ theorem circle_cutoff_one_of_window (hmap : Φ.stageMap = boundaryOriginalMap P 
       ball (Φ.stageProj 0 (Φ.stageMap q.val))
         (8 * Ξ₀⁻¹ * DP.stageRadius 0 (Sg 0) (Φ.stageProj 0 (Φ.stageMap q.val)))).Nonempty)
     (qi : W.pieceInterior ⊤) (hqi : Φ.stageProj 0 (Φ.stageMap qi.val) = i) :
-    BoundarySupplyCore.circleCutoffW j qi.val = 1 := by
+    CoreLayer1.circleCutoffW j qi.val = 1 := by
   have h := (DP.circle_spec.full_marker Ξ₀ (Sg 0) hΞ hsg hsgΞ (Classical.arbitrary _) (.inl j) rfl
     q hq7 i hi hwin).1
   rw [← hqi, Slots.stageProj_zero h0, ContinuousLinearMap.id_apply, hmap,
-    BoundarySupplyCore.markerCLM_boundaryOriginalMap] at h
+    BoundaryStage.markerCLM_boundaryOriginalMap] at h
   have hR := Bscale.rho_pos (markerCentre (M := M) (Bscale := Bscale) (F := F) (.inl j))
   have h2 : Bscale.rho (markerCentre (M := M) (Bscale := Bscale) (F := F) (.inl j)) *
-      BoundarySupplyCore.markerCutoffW (.inl j) qi.val =
+      CoreLayer1.markerCutoffW (.inl j) qi.val =
       Bscale.rho (markerCentre (M := M) (Bscale := Bscale) (F := F) (.inl j)) * 1 := by
     rw [h, mul_one]
   exact mul_left_cancel₀ hR.ne' h2
@@ -339,7 +339,7 @@ variable {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 �
   {bcut bder κ cadj : ℝ}
   (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
 
-namespace BoundaryStageChainWithBounds
+
 
 theorem fibre_subset_circleFace_of_mem {Bs : Bases C.toChain}
     (h0 : Φ.stageTags 0 = Finset.univ)
@@ -366,7 +366,7 @@ theorem fibre_disjoint_faces_of_labels_empty {Bs : Bases C.toChain}
   rw [hL] at hf
   exact Finset.notMem_empty f hf
 
-end BoundaryStageChainWithBounds
+
 
 end CircleFaces
 
@@ -418,7 +418,7 @@ theorem remainder_subset_source {C : Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs 
         linarith)
       (by
         have h2 : dist q j < 2 * Bscale.rho j := mem_ball.mp hqj
-        have := BoundarySupply.circleEta_norm_lt hj h2
+        have := BoundaryStage.circleEta_norm_lt hj h2
         linarith)
   · exfalso
     have hr := Bscale.rho_pos j
@@ -571,13 +571,13 @@ def BoundaryLandingExitsOfBufferedDecomposition.geometry
   corners := X.corners
 
 theorem boundary_rows_of_decomposition74b_of_assembler
-    (hJ1 : ∀ (Et : BoundaryTori W P.cusp.count) (Ag : SmoothDecompositionGeometry W Et)
+    (hJ1 : ∀ (Et : Geometrization.GraphPresentation.BoundaryTori W P.cusp.count) (Ag : SmoothDecompositionGeometry W Et)
       (Dc : CutChoice Ag), CutGeometry Ag Dc →
       ∃ Rw : Rows W Et, RowsDecompositionLink Ag Dc Rw)
     (C : Chain D Kj Ξ Sg eg c cw bcut bder κ) (dec : BoundaryDecompositionSourceBufferedFive C)
     (geom : BoundaryGeometricExportsSourceBufferedFive C dec)
     (X : BoundaryLandingExitsOfBufferedDecomposition C dec) :
-    ∃ Et : BoundaryTori W P.cusp.count,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori W P.cusp.count,
       (∀ i, range (Et.torusMap i) = P.cusp.component i) ∧
       ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C dec Et Rw := by
   obtain ⟨Rw, L⟩ := hJ1 X.zc.Et X.stages.stageGeometry X.stages.cut X.geometry
@@ -608,9 +608,9 @@ theorem boundary_rows_of_decomposition74b_of_assembler
   have hM1 : zeroCuspComplement X.zc.zero X.zc.cusp = C.zeroDomainCuspCoreInteriorComplement :=
     zeroCuspComplement_eq X.zc
   have hS : X.stages.cut.slimSet = dec.slim.piece :=
-    BoundaryStageChainWithBounds.cut_slimSet_eq X.stages
+    BoundaryStage.cut_slimSet_eq X.stages
   have hE : X.stages.cut.edgeSet = dec.slim.edgePiece :=
-    BoundaryStageChainWithBounds.cut_edgeSet_eq X.stages
+    BoundaryStage.cut_edgeSet_eq X.stages
   have hreg := regionsLinkSrc_of_stage L.regions hM1 hS hE (M₂c := dec.slim.M₂)
     (M₃c := dec.slim.remainder) rfl rfl
   exact ⟨hz, hc, hslim, hedge, hcircle, hreg.1, hreg.2.1, hreg.2.2.1⟩
@@ -621,7 +621,7 @@ section SlotSteps
 
 variable {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
 
-namespace BoundaryStageSlot
+
 
 theorem boundaryBlockCLM_adjust_eq_zero (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
     (hcusp : ∀ (r : ℝ), 0 < r →
@@ -665,12 +665,12 @@ theorem boundaryBlockCLM_adjust_eq_zero (hmap : Φ.stageMap = boundaryOriginalMa
           DP.stageRadius st (Sg st) (Φ.stageProj st (Φ.stageMap p)) ≤
             5 / 3 * (Sg st * Bscale.rho p) := fun h => by
       obtain ⟨q, hq, hx⟩ := hloc h
-      have hc := BoundaryAugmentedPlaneModel.stageRadius_cmp (DP := DP) st hsg.le hx (q := q)
+      have hc := BoundaryStage.stageRadius_cmp (DP := DP) st hsg.le hx (q := q)
         (by rw [hq])
       rw [hq] at hc
       exact hc
     intro hρ hJ
-    have h := CloudManifold.adjustmentMap_step_estimates_of_radius_comparison
+    have h := DifferentialGeometry.Geometry.Metric.CloudManifold.adjustmentMap_step_estimates_of_radius_comparison
       (H := BA) O (Φ.stageQ st)
       (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
       (boundaryBlockCLM (M := M) (Bscale := Bscale) (F := F) i) (Φ.orthogonal_stageQ_le_ker st i)
@@ -681,7 +681,7 @@ theorem boundaryBlockCLM_adjust_eq_zero (hmap : Φ.stageMap = boundaryOriginalMa
           have e : Bscale.rho q = Bscale.rho p := by rw [hq]
           rw [e]
           exact hρ
-        exact BoundaryAugmentedPlaneModel.contributor_zero_window (DP := DP) hmap hcusp hΞ st hsg
+        exact SmoothLayer1.BoundaryAugmentedPlaneModel.contributor_zero_window (DP := DP) hmap hcusp hΞ st hsg
           hSgΞ hrd hprem hΛ hΔ hΛΔ hρq hx (by rw [hq]) (O.I_subset hyI) hwin i)
     exact h.2 hJ
 
@@ -704,15 +704,15 @@ theorem adjustment_step (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
         ‖z - Φ.stageMap p‖ + Ξs * (5 / 3 * (Sg st * Bscale.rho p)) ∧
       (20 * rd < Bscale.rho p → boundaryBlockCLM (M := M) (Bscale := Bscale) (F := F) i z = 0 →
         boundaryBlockCLM (M := M) (Bscale := Bscale) (F := F) i (Φ.adjust st sl.map z) = 0) :=
-  ⟨stage_value (DP := DP) sl hΞ hsg hψ p z hloc hz,
+  ⟨SmoothLayer1.stage_value (DP := DP) sl hΞ hsg hψ p z hloc hz,
     boundaryBlockCLM_adjust_eq_zero (DP := DP) hmap hcusp sl hΞ hsg hSgΞ hψ hrd hprem hΛ hΔ hΛΔ i p z
       hloc hz⟩
 
-end BoundaryStageSlot
+
 
 end SlotSteps
 
-namespace BoundaryStageReferences
+namespace SmoothLayer2.BoundaryStageReferences
 
 variable {st : Fin 3} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E}
@@ -791,12 +791,12 @@ theorem contributor_marker_window (hmap : Φ.stageMap = boundaryOriginalMap P M 
     have hsgpos : 0 ≤ sg := hsg.le
     linarith only [e1, s1, s2, s3, s4, hcx, hρq, hrd, hsgpos]
   have hyx : dist y (Φ.stageProj st (Φ.stageMap q.val)) < rd / 40 := hqx ▸ hdist
-  exact contributor_boundary_marker_slot R hmap hcusp hR.prune_slot hBA hθ hrd hrd4 hprem hΛ hΛC
+  exact SmoothLayer1.BoundaryStageReferences.contributor_boundary_marker_slot R hmap hcusp hR.prune_slot hBA hθ hrd hrd4 hprem hΛ hΛC
     hp hy (by linarith only [hrd4]) hyx
 
-end BoundaryStageReferences
+end SmoothLayer2.BoundaryStageReferences
 
-namespace BoundaryAugmentedPlaneModel
+namespace SmoothLayer2.BoundaryAugmentedPlaneModel
 
 theorem contributor_marker_window {Γ Sg eg : Fin 3 → ℝ}
     {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
@@ -830,19 +830,19 @@ theorem contributor_marker_window {Γ Sg eg : Fin 3 → ℝ}
   · exact BoundaryStageReferences.contributor_marker_window DP.circle hmap hcusp DP.circle_spec
       (fun _ ha _ hi y hy => by
         rw [hrow0]
-        exact BoundarySupplyCore.circleRow_value_bound ha hcircle hi y hy)
+        exact CoreLayer1.circleRow_value_bound ha hcircle hi y hy)
       _ hΞ hsg hsgΞ hθ hrd hrd4 hprem hΛ hΛC hp hρq hx hqx hy hwin
   · exact BoundaryStageReferences.contributor_marker_window DP.edge hmap hcusp DP.edge_spec
       (fun _ ha _ hi y hy => by
         rw [hrow1]
-        exact (BoundarySupplyCore.edgeRow_value_and_deriv_bounds ha hedge hi).1 y hy)
+        exact (CoreLayer1.edgeRow_value_and_deriv_bounds ha hedge hi).1 y hy)
       _ hΞ hsg hsgΞ hθ hrd hrd4 hprem hΛ hΛC hp hρq hx hqx hy hwin
   · exact BoundaryStageReferences.contributor_marker_window DP.slim hmap hcusp DP.slim_spec
       (fun _ ha _ hi y hy => by
         rw [hrow2]
-        exact (BoundarySupplyCore.slimRow_value_and_deriv_bounds ha hslim hi).1 y hy)
+        exact (CoreLayer1.slimRow_value_and_deriv_bounds ha hslim hi).1 y hy)
       _ hΞ hsg hsgΞ hθ hrd hrd4 hprem hΛ hΛC hp hρq hx hqx hy hwin
 
-end BoundaryAugmentedPlaneModel
+end SmoothLayer2.BoundaryAugmentedPlaneModel
 
 end DifferentialGeometry.Geometry.Collapse.BoundaryStage

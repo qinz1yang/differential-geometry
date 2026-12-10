@@ -32,7 +32,6 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 section
 
@@ -43,15 +42,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -65,25 +57,25 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma weight_two_rpow_eq_sq (g : SmoothRiemannianMetric I M)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (pp : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (2 * pp)
-      = ((1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ pp) ^ 2 := by
-  have hbase_pos : (0 : ℝ) < 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) (pp : ℝ) :
+    Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (2 * pp)
+      = ((1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ pp) ^ 2 := by
+  have hbase_pos : (0 : ℝ) < 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i := by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
-  unfold tensorSobolevWeight
+  unfold Tensor.SobolevScale.tensorSobolevWeight
   rw [show (2 : ℝ) * pp = pp * 2 by ring, Real.rpow_mul hbase_pos.le, Real.rpow_two]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma abs_le_sqrt_of_weight_sq_le (g : SmoothRiemannianMetric I M)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (pp : ℝ) {v C : ℝ}
-    (h : tensorSobolevWeight (I := I) (M := M) i (2 * pp) * v ^ 2 ≤ C) :
-    |v| ≤ Real.sqrt C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-pp) := by
-  have hbase_pos : (0 : ℝ) < 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) (pp : ℝ) {v C : ℝ}
+    (h : Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (2 * pp) * v ^ 2 ≤ C) :
+    |v| ≤ Real.sqrt C * (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-pp) := by
+  have hbase_pos : (0 : ℝ) < 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i := by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
   have hw := weight_two_rpow_eq_sq (I := I) (M := M) g i pp
   rw [hw] at h
-  set W : ℝ := (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ pp with hW_def
+  set W : ℝ := (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ pp with hW_def
   have hW_pos : 0 < W := Real.rpow_pos_of_pos hbase_pos _
   have hC_nn : 0 ≤ C := le_trans (by positivity) h
   have habs : |v| ≤ Real.sqrt C / W := by
@@ -100,38 +92,38 @@ lemma abs_le_sqrt_of_weight_sq_le (g : SmoothRiemannianMetric I M)
 
 omit [BoundarylessManifold I M] in
 lemma summable_sqrt_mul_weight_neg (g : SmoothRiemannianMetric I M)
-    (Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (hCm : Summable Cm)
-    (hCm_nn : ∀ i, 0 ≤ Cm i) {sW : ℝ} (hsW : ((weylSobolevExp (E := E) : ℕ) : ℝ) < sW) :
-    Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
-      Real.sqrt (Cm i) * tensorSobolevWeight (I := I) (M := M) i (-sW)) := by
-  have hbase_pos : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
-      (0 : ℝ) < 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := fun i => by
+    (Cm : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (hCm : Summable Cm)
+    (hCm_nn : ∀ i, 0 ≤ Cm i) {sW : ℝ} (hsW : ((Tensor.Spectrum.weylSobolevExp (E := E) : ℕ) : ℝ) < sW) :
+    Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      Real.sqrt (Cm i) * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-sW)) := by
+  have hbase_pos : ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2,
+      (0 : ℝ) < 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i := fun i => by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
-  have hweyl : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
-      tensorSobolevWeight (I := I) (M := M) i (-(2 * sW))) := by
-    refine tensorEigen_summable_negpow (I := I) (M := M) g (2 * sW) ?_
-    have h0 : (0 : ℝ) ≤ ((weylSobolevExp (E := E) : ℕ) : ℝ) := by positivity
+  have hweyl : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-(2 * sW))) := by
+    refine Tensor.Spectrum.tensorEigen_summable_negpow (I := I) (M := M) g (2 * sW) ?_
+    have h0 : (0 : ℝ) ≤ ((Tensor.Spectrum.weylSobolevExp (E := E) : ℕ) : ℝ) := by positivity
     nlinarith [h0]
-  have hw_sq : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
-      tensorSobolevWeight (I := I) (M := M) i (-sW) ^ 2
-        = tensorSobolevWeight (I := I) (M := M) i (-(2 * sW)) := by
+  have hw_sq : ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2,
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-sW) ^ 2
+        = Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-(2 * sW)) := by
     intro i
-    unfold tensorSobolevWeight
-    rw [← Real.rpow_natCast ((1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-sW)) 2,
+    unfold Tensor.SobolevScale.tensorSobolevWeight
+    rw [← Real.rpow_natCast ((1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-sW)) 2,
       ← Real.rpow_mul (hbase_pos i).le]
     congr 1; push_cast; ring
-  have hbound : ∀ i, Real.sqrt (Cm i) * tensorSobolevWeight (I := I) (M := M) i (-sW)
-      ≤ (Cm i + tensorSobolevWeight (I := I) (M := M) i (-(2 * sW))) / 2 := by
+  have hbound : ∀ i, Real.sqrt (Cm i) * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-sW)
+      ≤ (Cm i + Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-(2 * sW))) / 2 := by
     intro i
-    have h1 : Real.sqrt (Cm i) * tensorSobolevWeight (I := I) (M := M) i (-sW)
-        ≤ (Real.sqrt (Cm i) ^ 2 + tensorSobolevWeight (I := I) (M := M) i (-sW) ^ 2) / 2 := by
-      nlinarith [sq_nonneg (Real.sqrt (Cm i) - tensorSobolevWeight (I := I) (M := M) i (-sW)),
+    have h1 : Real.sqrt (Cm i) * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-sW)
+        ≤ (Real.sqrt (Cm i) ^ 2 + Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-sW) ^ 2) / 2 := by
+      nlinarith [sq_nonneg (Real.sqrt (Cm i) - Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-sW)),
         Real.sq_sqrt (hCm_nn i)]
     rw [Real.sq_sqrt (hCm_nn i), hw_sq i] at h1
     exact h1
-  have hnn : ∀ i, 0 ≤ Real.sqrt (Cm i) * tensorSobolevWeight (I := I) (M := M) i (-sW) :=
+  have hnn : ∀ i, 0 ≤ Real.sqrt (Cm i) * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-sW) :=
     fun i => mul_nonneg (Real.sqrt_nonneg _)
-      (tensorSobolevWeight_nonneg (I := I) (M := M) i _)
+      (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i _)
   exact Summable.of_nonneg_of_le hnn hbound ((hCm.add hweyl).div_const 2)
 
 end Spectral

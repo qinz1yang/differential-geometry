@@ -17,8 +17,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 
 section Directions
@@ -98,10 +98,10 @@ end DifferentialGeometry.Geometry.Metric
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -136,4 +136,4 @@ theorem rescaledCarrier_minimizingDirections {S : Type} [mS : MetricSpace S] [Ch
   have hYc : IsClosed Y := hY
   exact κΔ.finiteMinimizingDirectionsTo_nonempty_isCompact hr hnorm hYc hYne s
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Scaling

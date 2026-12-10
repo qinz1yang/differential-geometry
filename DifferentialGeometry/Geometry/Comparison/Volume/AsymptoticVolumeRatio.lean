@@ -18,13 +18,13 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Real
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -35,8 +35,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M]
@@ -50,7 +50,7 @@ def normalizedBallVolume (g : SmoothRiemannianMetric I M) (p : M)
     (R : Set.Ioi (0 : ℝ)) : ℝ≥0∞ :=
   ballVolume g p R.1 /
     ENNReal.ofReal
-      (euclideanUnitBallVolume (Module.finrank ℝ E) * R.1 ^ Module.finrank ℝ E)
+      (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) * R.1 ^ Module.finrank ℝ E)
 
 def asymptoticVolumeRatio (g : SmoothRiemannianMetric I M) (p : M) : ℝ≥0∞ :=
   ⨅ R : Set.Ioi (0 : ℝ), normalizedBallVolume g p R
@@ -63,34 +63,34 @@ theorem normalizedBallVolume_antitone [ConnectedSpace M] [CompleteSpace M]
   intro r R hrR
   let n : ℕ := Module.finrank ℝ E
   have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
-  have hω : 0 < euclideanUnitBallVolume n := euclideanUnitBallVolume_pos n
+  have hω : 0 < Volume.Model.euclideanUnitBallVolume n := Volume.Model.euclideanUnitBallVolume_pos n
   have hdenR : 0 < ENNReal.ofReal
-      (euclideanUnitBallVolume n * R.1 ^ n) :=
+      (Volume.Model.euclideanUnitBallVolume n * R.1 ^ n) :=
     ENNReal.ofReal_pos.mpr (mul_pos hω (pow_pos R.2 n))
   have hdenr : 0 < ENNReal.ofReal
-      (euclideanUnitBallVolume n * r.1 ^ n) :=
+      (Volume.Model.euclideanUnitBallVolume n * r.1 ^ n) :=
     ENNReal.ofReal_pos.mpr (mul_pos hω (pow_pos r.2 n))
-  have hrel := segmentBall_vol_pow (I := I) g hEnorm p r.2 hrR hRic
+  have hrel := Segment.Ball.segmentBall_vol_pow (I := I) g hEnorm p r.2 hrR hRic
   change ballVolume g p R.1 /
-      ENNReal.ofReal (euclideanUnitBallVolume n * R.1 ^ n) ≤
+      ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume n * R.1 ^ n) ≤
     ballVolume g p r.1 /
-      ENNReal.ofReal (euclideanUnitBallVolume n * r.1 ^ n)
+      ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume n * r.1 ^ n)
   apply (ENNReal.div_le_iff hdenR.ne' ENNReal.ofReal_ne_top).2
   rw [← ENNReal.mul_div_right_comm]
   apply (ENNReal.le_div_iff_mul_le (Or.inl hdenr.ne')
     (Or.inl ENNReal.ofReal_ne_top)).2
   calc
     ballVolume g p R.1 * ENNReal.ofReal
-        (euclideanUnitBallVolume n * r.1 ^ n) =
-        ENNReal.ofReal (euclideanUnitBallVolume n) *
+        (Volume.Model.euclideanUnitBallVolume n * r.1 ^ n) =
+        ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume n) *
           (ballVolume g p R.1 * ENNReal.ofReal (r.1 ^ n)) := by
       rw [ENNReal.ofReal_mul hω.le]
       ac_rfl
-    _ ≤ ENNReal.ofReal (euclideanUnitBallVolume n) *
+    _ ≤ ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume n) *
         (ENNReal.ofReal (R.1 ^ n) * ballVolume g p r.1) := by
       exact mul_le_mul_right hrel _
     _ = ballVolume g p r.1 * ENNReal.ofReal
-        (euclideanUnitBallVolume n * R.1 ^ n) := by
+        (Volume.Model.euclideanUnitBallVolume n * R.1 ^ n) := by
       rw [ENNReal.ofReal_mul hω.le]
       ac_rfl
 
@@ -107,7 +107,7 @@ theorem ballVolume_power_ratio [ConnectedSpace M] [CompleteSpace M]
     ENNReal.ofReal_pos.mpr (pow_pos hR n)
   have hdenr : 0 < ENNReal.ofReal (r ^ n) :=
     ENNReal.ofReal_pos.mpr (pow_pos hr n)
-  have hrel := segmentBall_vol_pow (I := I) g hEnorm p hr hrR hRic
+  have hrel := Segment.Ball.segmentBall_vol_pow (I := I) g hEnorm p hr hrR hRic
   apply (ENNReal.div_le_iff hdenR.ne' ENNReal.ofReal_ne_top).2
   rw [← ENNReal.mul_div_right_comm]
   apply (ENNReal.le_div_iff_mul_le (Or.inl hdenr.ne')
@@ -125,7 +125,7 @@ theorem ballVolume_radius_transfer [ConnectedSpace M] [CompleteSpace M]
   have hR : 0 < R := lt_of_lt_of_le hr hrR
   have hdenR : 0 < ENNReal.ofReal (R ^ n) :=
     ENNReal.ofReal_pos.mpr (pow_pos hR n)
-  have hrel := segmentBall_vol_pow (I := I) g hEnorm p hr hrR hRic
+  have hrel := Segment.Ball.segmentBall_vol_pow (I := I) g hEnorm p hr hrR hRic
   change ENNReal.ofReal ((r / R) ^ n) * ballVolume g p R ≤ ballVolume g p r
   rw [div_pow, ENNReal.ofReal_div_of_pos (pow_pos hR n),
     ← ENNReal.mul_div_right_comm]
@@ -155,19 +155,19 @@ theorem ballVolume_le_euclidean [ConnectedSpace M] [CompleteSpace M]
     (p : M) (hRic : RicciBoundedBelow (I := I) g 0)
     {R : ℝ} (hR : 0 < R) :
     ballVolume g p R ≤ ENNReal.ofReal
-      (euclideanUnitBallVolume (Module.finrank ℝ E) *
+      (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
         R ^ Module.finrank ℝ E) := by
   let n : ℕ := Module.finrank ℝ E
   have hn : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr (NeZero.ne n)
   have hRic0 : RicciBoundedBelow (I := I) g
       (-((Module.finrank ℝ E - 1 : ℕ) * (0 : ℝ) ^ 2)) := by
     simpa using hRic
-  have hupper := segmentBall_vol_le_euclidean (I := I) g hEnorm p
+  have hupper := Segment.Ball.segmentBall_vol_le_euclidean (I := I) g hEnorm p
     (q := 0) (le_refl 0) hR hRic0
   have hmodel :
       (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere univ *
-          ENNReal.ofReal (hyperbolicRadialVolume 0 (n - 1) R) =
-        ENNReal.ofReal (euclideanUnitBallVolume n * R ^ n) := by
+          ENNReal.ofReal (Bishop.hyperbolicRadialVolume 0 (n - 1) R) =
+        ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume n * R ^ n) := by
     rw [← ofReal_modelVolume_neg_sq 0 R n hn (le_refl 0)]
     norm_num only [zero_pow (by norm_num : (2 : ℕ) ≠ 0), neg_zero]
     rw [modelVolume_zero n R hn]
@@ -180,9 +180,9 @@ theorem normalizedBallVolume_le_one [ConnectedSpace M] [CompleteSpace M]
     (R : Set.Ioi (0 : ℝ)) :
     normalizedBallVolume g p R ≤ 1 := by
   let n : ℕ := Module.finrank ℝ E
-  have hω : 0 < euclideanUnitBallVolume n := euclideanUnitBallVolume_pos n
+  have hω : 0 < Volume.Model.euclideanUnitBallVolume n := Volume.Model.euclideanUnitBallVolume_pos n
   have hden : 0 < ENNReal.ofReal
-      (euclideanUnitBallVolume n * R.1 ^ n) :=
+      (Volume.Model.euclideanUnitBallVolume n * R.1 ^ n) :=
     ENNReal.ofReal_pos.mpr (mul_pos hω (pow_pos R.2 n))
   apply (ENNReal.div_le_iff hden.ne' ENNReal.ofReal_ne_top).2
   simpa only [one_mul] using ballVolume_le_euclidean g hEnorm p hRic R.2
@@ -213,13 +213,13 @@ theorem asymptoticVolumeRatio_mul_euclidean_le_ballVolume
     (g : SmoothRiemannianMetric I M) (p : M)
     {R : ℝ} (hR : 0 < R) :
     asymptoticVolumeRatio g p * ENNReal.ofReal
-        (euclideanUnitBallVolume (Module.finrank ℝ E) *
+        (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
           R ^ Module.finrank ℝ E) ≤
       ballVolume g p R := by
   let n : ℕ := Module.finrank ℝ E
-  have hω : 0 < euclideanUnitBallVolume n := euclideanUnitBallVolume_pos n
+  have hω : 0 < Volume.Model.euclideanUnitBallVolume n := Volume.Model.euclideanUnitBallVolume_pos n
   have hden : 0 < ENNReal.ofReal
-      (euclideanUnitBallVolume n * R ^ n) :=
+      (Volume.Model.euclideanUnitBallVolume n * R ^ n) :=
     ENNReal.ofReal_pos.mpr (mul_pos hω (pow_pos hR n))
   exact (ENNReal.le_div_iff_mul_le (Or.inl hden.ne')
     (Or.inl ENNReal.ofReal_ne_top)).mp
@@ -233,19 +233,19 @@ theorem ballVolume_lower_of_le_asymptoticVolumeRatio
     (g : SmoothRiemannianMetric I M) (p : M) {v R : ℝ}
     (hv : ENNReal.ofReal v ≤ asymptoticVolumeRatio g p) (hR : 0 < R) :
     ENNReal.ofReal v * ENNReal.ofReal
-        (euclideanUnitBallVolume (Module.finrank ℝ E) *
+        (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
           R ^ Module.finrank ℝ E) ≤
       ballVolume g p R := by
   have hmul :
       ENNReal.ofReal v * ENNReal.ofReal
-          (euclideanUnitBallVolume (Module.finrank ℝ E) *
+          (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
             R ^ Module.finrank ℝ E) ≤
         asymptoticVolumeRatio g p * ENNReal.ofReal
-          (euclideanUnitBallVolume (Module.finrank ℝ E) *
+          (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
             R ^ Module.finrank ℝ E) := by
     simpa only [mul_comm] using
       (mul_le_mul_right hv
-        (ENNReal.ofReal (euclideanUnitBallVolume (Module.finrank ℝ E) *
+        (ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
           R ^ Module.finrank ℝ E)))
   exact hmul.trans (asymptoticVolumeRatio_mul_euclidean_le_ballVolume g p hR)
 
@@ -262,14 +262,14 @@ theorem nonnegativeRicciAVR [ConnectedSpace M] [CompleteSpace M]
           ballVolume g p r) ∧
     (∀ ⦃R : ℝ⦄, 0 < R →
         ballVolume g p R ≤ ENNReal.ofReal
-          (euclideanUnitBallVolume (Module.finrank ℝ E) *
+          (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
             R ^ Module.finrank ℝ E)) ∧
     Tendsto (normalizedBallVolume g p) atTop
       (𝓝 (asymptoticVolumeRatio g p)) ∧
     asymptoticVolumeRatio g p ∈ Set.Icc (0 : ℝ≥0∞) 1 ∧
     ∀ ⦃R : ℝ⦄, 0 < R →
       asymptoticVolumeRatio g p * ENNReal.ofReal
-          (euclideanUnitBallVolume (Module.finrank ℝ E) *
+          (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
             R ^ Module.finrank ℝ E) ≤
         ballVolume g p R := by
   refine ⟨?_, ?_, ?_, tendsto_normalizedBallVolume_atTop g hEnorm p hRic,
@@ -377,10 +377,10 @@ private theorem avrComparison_ballVolume_le_add
   let A : Set M := riemannianBallOf g p r \ K
   have hball : MeasurableSet (riemannianBallOf g p r) := by
     have hcont : Continuous (fun x : M => riemannianEDistOf (I := I) g p x) :=
-      continuous_riemannianEDist (I := I) g p
+      Distance.continuous_riemannianEDist (I := I) g p
     exact (isOpen_lt hcont continuous_const).measurableSet
   have hA : MeasurableSet A := hball.diff hK
-  have hlocal := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on h (scaleMetric Q hQ g) hA
+  have hlocal := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_le_on h (scaleMetric Q hQ g) hA
     (Q := 1) one_pos (fun x hx v => by
       simpa only [scaleMetric_inner, one_mul] using hmetric x hx.2 v)
   have hscale : riemannianVolumeMeasure (I := I) (M := M) (scaleMetric Q hQ g) A =
@@ -527,8 +527,8 @@ end AsymptoticComparison
 section FiniteAsymptoticScalarCurvatureRatio
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 private theorem finiteAscr_alpha_bounds {C B : ℝ} (hC : 0 < C) (hB : 0 < B) :
     let a := min (1 / 2 : ℝ) (1 / (2 * Real.sqrt (C * B)))
@@ -725,7 +725,7 @@ theorem asymptoticVolumeRatio_pos_of_asymptoticScalarCurvatureRatio_ne_top
 
 end FiniteAsymptoticScalarCurvatureRatio
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 
 section
 
@@ -736,11 +736,11 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -750,8 +750,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M]
@@ -767,9 +767,9 @@ theorem asymptoticVolumeRatio_eq_zero_of_compactSpace [CompactSpace M]
   let _ : BorelSpace M := ⟨rfl⟩
   let n : ℕ := Module.finrank ℝ E
   let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
-  let omegaN : ℝ := euclideanUnitBallVolume n
+  let omegaN : ℝ := Volume.Model.euclideanUnitBallVolume n
   have hn : n ≠ 0 := NeZero.ne n
-  have homega : 0 < omegaN := euclideanUnitBallVolume_pos n
+  have homega : 0 < omegaN := Volume.Model.euclideanUnitBallVolume_pos n
   let _ : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g
@@ -816,6 +816,6 @@ theorem not_compactSpace_of_pos_le_asymptoticVolumeRatio
   rw [asymptoticVolumeRatio_eq_zero_of_compactSpace (I := I) g p] at hAVR
   exact (not_lt_of_ge hAVR) hv
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 end
 end

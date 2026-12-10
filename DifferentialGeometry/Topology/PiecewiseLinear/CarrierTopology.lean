@@ -22,9 +22,9 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem carriesGenerator_or_exists_isPLCell_of_polygon_disjoint_carrier
     {S K G : Set (EuclideanSpace ℝ (Fin 3))} (hS : IsCombinatorialSolidTorus S)
-    (hK : IsPLSphere 1 K) (hKS : K ⊆ frontier S) (hKgen : CarriesFundamentalGroupOnto K S)
+    (hK : IsPLSphere 1 K) (hKS : K ⊆ frontier S) (hKgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K S)
     (hG : IsPLSphere 1 G) (hGS : G ⊆ frontier S) (hGK : Disjoint G K) :
-    CarriesFundamentalGroupOnto G S ∨
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G S ∨
       ∃ (Δ : Set (EuclideanSpace ℝ (Fin 3))) (r : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)),
         IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ ∧ Δ ⊆ frontier S ∧
           G = r '' stdSimplexBoundary 2 := by
@@ -61,9 +61,9 @@ theorem IsPLHomeomorphInto.exists_carrier_subfamily_without_annular_disks
     (hendsA : ∀ j, Disjoint (J j) (Aa₀ ∪ Aa₁))
     (hendsB : ∀ j, Disjoint (J j) (Ba₀ ∪ Ba₁))
     (hdis : Pairwise fun j k => Disjoint (J j) (J k)) (htrace : Ab ∩ Bb = ⋃ j, J j)
-    (k : ι) (hcarry : CarriesFundamentalGroupOnto (J k) (u '' L.space)) :
+    (k : ι) (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (J k) (u '' L.space)) :
     ∃ I : Set ι, k ∈ I ∧
-      (∀ j, CarriesFundamentalGroupOnto (J j) (u '' L.space) → j ∈ I) ∧
+      (∀ j, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (J j) (u '' L.space) → j ∈ I) ∧
       (∀ j : I, ¬ ∃ D : Set M, IsPLCellOn 2 D (J j.1) ∧ D ⊆ Aa) ∧
       ∃ (K : Set M) (ψ : M ≃ₜ M), IsCompact K ∧ K ⊆ interior (u '' L.space) ∧
         EqOn ψ id Kᶜ ∧ IsPLOn 3 3 ψ (interior (u '' P)) ∧

@@ -10,19 +10,19 @@ set_option autoImplicit false
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.Geometry DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem largeCap_crossing_count_of_nonResurgery_SupFn (P : OrientedThreeStage.{u}) (g :
+theorem largeCap_crossing_count_of_nonResurgery_SupFn (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g :
     P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hNR : ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -63,19 +63,19 @@ theorem largeCap_crossing_count_of_nonResurgery_SupFn (P : OrientedThreeStage.{u
       ∀ (e₁ e₂ : Fin H.eventCount) (hf₁ : H.activeStage a ≤ e₁.castSucc)
         (hl₁ : e₁.succ ≤ H.activeStage t) (hf₂ : H.activeStage a ≤ e₂.castSucc)
         (hl₂ : e₂.succ ≤ H.activeStage t), e₁ < e₂ →
-        (∃ (b : (H.event e₁).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-          StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        (∃ (b : (H.event e₁).RetainedBoundaryIndex) (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+          Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
           ((records n e₁).static b).window z =
             A.point e₁.succ (hf₁.trans e₁.castSucc_lt_succ.le) hl₁ ∧
           ((records n e₁).static b).neck.scale ≤ 4 * (B * Q)) →
-      ∀ (b : (H.event e₂).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ → ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+      ∀ (b : (H.event e₂).RetainedBoundaryIndex) (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ → ‖z.val‖ ≤ Neck.transitionEnd + 10 →
         ((records n e₂).static b).neck.scale ≤ 4 * (B * Q) →
         ((records n e₂).static b).window z ≠
           A.point e₂.succ (hf₂.trans e₂.castSucc_lt_succ.le) hl₂) :
     ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -117,8 +117,8 @@ theorem largeCap_crossing_count_of_nonResurgery_SupFn (P : OrientedThreeStage.{u
           ∃ (hf : H.activeStage a ≤ e.castSucc)
             (hl : e.succ ≤ H.activeStage t)
             (b : (H.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+            Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
             ((records n e).static b).window z =
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀ := by

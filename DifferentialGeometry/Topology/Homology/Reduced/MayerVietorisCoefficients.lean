@@ -35,7 +35,7 @@ theorem smallChainAugmentation_coefficient_naturality :
 
 def augmentedSmallChainCoefficientMap :
     augmentedSmallChainComplex R X U ⟶ augmentedSmallChainComplex S X U :=
-  DifferentialGeometry.ChainComplex.augmentMap
+  DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.augmentMap
     (d_smallChainAugmentation R X U) (d_smallChainAugmentation S X U)
     (((SSet.chainComplexFunctor (ModuleCat.{u} k)).map φ).app
       (smallSingularSimplices X U : SSet)) φ

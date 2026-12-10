@@ -11,16 +11,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem not_exists_capPoint_of_diagonal_supply :
-    ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
+    ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
       DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q → Tendsto q.delta atTop (𝓝 0) →
       DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q →
@@ -29,10 +29,10 @@ theorem not_exists_capPoint_of_diagonal_supply :
         ((F.tower.history (ind n)).toHistory.event j').incoming.DerivativeBoundBefore C (Q n)
           (min ((F.tower.history (ind n)).time j'.succ) (tK n))) →
       ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) →
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
           T₀ n ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
       ∀ {j : ∀ n, Fin (F.tower.history (ind n)).eventCount} {t : ℕ → ℝ},
       (∀ n, (F.tower.history (ind n)).time (j n).castSucc < t n) →
       (∀ n, t n < (F.tower.history (ind n)).time (j n).succ) →
@@ -50,10 +50,10 @@ theorem not_exists_capPoint_of_diagonal_supply :
       ∀ n, ¬ ∃ (i : Fin (F.tower.history (ind n)).eventCount)
           (hi : T₀ n ≤ (F.tower.history (ind n)).time i.succ)
           (hl : i.succ ≤ (j n).castSucc)
-          (A : BackwardPointTrace (F.tower.history (ind n)).toHistory i.succ (j n).castSucc hl
+          (A : Surgery.Topology.BackwardPointTrace (F.tower.history (ind n)).toHistory i.succ (j n).castSucc hl
             (yG n))
           (b : ((F.tower.history (ind n)).toHistory.event i).RetainedBoundaryIndex)
-          (x : standardCapWindow (p n).modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
           A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (F.tower.history (ind n)).time i.succ ≤
@@ -72,17 +72,17 @@ theorem not_exists_capPoint_of_diagonal_supply :
     htK hslab hbirth hbirthA hRn' hsep
 
 theorem not_exists_capPoint_of_diagonal_supply_nominal :
-    ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
+    ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
       Tendsto q.delta atTop (𝓝 0) →
       ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q),
-      (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
+      (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
         p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
         p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
         m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
           T ≤ (F.tower.history k).time i.succ →
-          GeometricCutoffRecord (F.tower.history k).toHistory i p,
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
         (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((rs i hi).static b)) ∧
         ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
           (rs i hi).delta = (records k i).delta ∧
@@ -97,10 +97,10 @@ theorem not_exists_capPoint_of_diagonal_supply_nominal :
         ((F.tower.history (ind n)).toHistory.event j').incoming.DerivativeBoundBefore C (Q n)
           (min ((F.tower.history (ind n)).time j'.succ) (tK n))) →
       ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) →
-      ∃ (p : ℕ → CutoffParameters)
+      ∃ (p : ℕ → Surgery.Topology.CutoffParameters)
         (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
           T₀ n ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
+          Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
       ((∀ n, (p n).delta = q.delta) ∧ (∀ n, (p n).recenterConstant = q.recenterConstant) ∧
         ∀ n (i : Fin (F.tower.history (ind n)).eventCount)
           (hi : T₀ n ≤ (F.tower.history (ind n)).time i.succ),
@@ -132,10 +132,10 @@ theorem not_exists_capPoint_of_diagonal_supply_nominal :
       ∀ n, ¬ ∃ (i : Fin (F.tower.history (ind n)).eventCount)
           (hi : T₀ n ≤ (F.tower.history (ind n)).time i.succ)
           (hl : i.succ ≤ (j n).castSucc)
-          (A : BackwardPointTrace (F.tower.history (ind n)).toHistory i.succ (j n).castSucc hl
+          (A : Surgery.Topology.BackwardPointTrace (F.tower.history (ind n)).toHistory i.succ (j n).castSucc hl
             (yG n))
           (b : ((F.tower.history (ind n)).toHistory.event i).RetainedBoundaryIndex)
-          (x : standardCapWindow (p n).modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
           A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (F.tower.history (ind n)).time i.succ ≤
@@ -154,4 +154,4 @@ theorem not_exists_capPoint_of_diagonal_supply_nominal :
     (fun n i => records (ind n) i) (a₀ := a₀) (fun n x => hHI (ind n) x) hcan hδF hacc hrad hord
     htK hslab hbirth hbirthA hRn' hsep
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

@@ -20,10 +20,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem eventSlabsDerivative_qcanSup_upto {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -41,10 +41,10 @@ theorem eventSlabsDerivative_qcanSup_upto {pBase : CutoffParameters}
   exact h.1 n j y t ht ((qcanSup_mono S htk).trans_lt hR)
 
 theorem eventSlabDerivative_qcanSup_single {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -57,16 +57,16 @@ theorem eventSlabDerivative_qcanSup_single {pBase : CutoffParameters}
     (Fin.castSucc_lt_succ)
 
 theorem qcanSup_time_last_le {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pBase C P g)
     (H : RetainedCoreHistory.{u}) :
     qcanSup S (H.time (Fin.last H.eventCount)) ≤ qcanSup S H.horizon :=
   qcanSup_mono S H.time_le_horizon
 
 theorem eventSlabsDerivative_and_scalarScaleSeparation_at_lastEvent {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -97,10 +97,10 @@ theorem eventSlabsDerivative_and_scalarScaleSeparation_at_lastEvent {pBase : Cut
     fun n => qcanSup_time_last_le S (F.tower.history (ind n))⟩
 
 theorem exists_Qs_slabLocal {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))

@@ -15,16 +15,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -68,9 +66,9 @@ def zeroSlimTags : Finset (BlockTag L Z) :=
   Finset.univ.filter fun t => isZeroSlimTag L Z t = true
 
 open Classical in
-def projectedGlobalMap (t : Finset (BlockTag L Z)) (p : X) : BlockSpace (fun _ : BlockTag L Z
+def projectedGlobalMap (t : Finset (BlockTag L Z)) (p : X) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z
     => ℝ²) :=
-  blockRestrict t (globalBlockMap L Z p)
+  DifferentialGeometry.Geometry.Metric.blockRestrict t (globalBlockMap L Z p)
 
 def circleCoreSet (θ : ℝ) : Set X :=
   {p | ∃ j : L.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
@@ -95,7 +93,7 @@ variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K
 theorem projectedGlobalMap_apply_of_mem {t : Finset (BlockTag L Z)} {a : BlockTag L Z} (ha :
     a ∈ t)
     (p : X) : projectedGlobalMap L Z t p a = globalBlockMap L Z p a := by
-  simp only [projectedGlobalMap, blockRestrict_apply, ha, ite_true]
+  simp only [projectedGlobalMap, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ha, ite_true]
 
 theorem marker_projectedGlobalMap {t : Finset (BlockTag L Z)} {i : MarkerIndex L}
     (hi : markerTag L Z i ∈ t) (p : X) :
@@ -144,7 +142,7 @@ theorem marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
   have hΔ0 : 0 < Δ := by linarith
   simpa only [dist_comm] using
-    _root_.DifferentialGeometry.MetricGeometry.marker_scale_on_projected_cloud
+    _root_.DifferentialGeometry.Geometry.Metric.marker_scale_on_projected_cloud
       (f := projectedGlobalMap L Z t) (ρ := ρ) (Λ := Real.toNNReal Λ)
       (hρ := L.lipschitz_scale) (center := fun i => markerCentre L (ι i))
       (D := fun i => markerDomain L (ι i)) (Δ := Δ) hΔ
@@ -236,27 +234,27 @@ theorem slim_marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (
     (slimCoreSet L 8) (fun p hp => hp)
 
 theorem first_cloud_scale_control {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5) :
-    (∀ p, scaleRadius (scaleBlockTag L Z) sg (globalBlockMap L Z p) = sg * ρ p) ∧
-    (∀ x y : BlockSpace (fun _ : BlockTag L Z => ℝ²),
-      |scaleRadius (scaleBlockTag L Z) sg x - scaleRadius (scaleBlockTag L Z) sg y| ≤ sg *
+    (∀ p, DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg (globalBlockMap L Z p) = sg * ρ p) ∧
+    (∀ x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²),
+      |DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg x - DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg y| ≤ sg *
           dist x y) ∧
     ∀ x ∈ range (globalBlockMap L Z), ∀ y ∈ range (globalBlockMap L Z),
       dist y x ≤
-        L' * max (scaleRadius (scaleBlockTag L Z) sg y) (scaleRadius (scaleBlockTag L Z) sg
+        L' * max (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg y) (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg
             x) →
-      scaleRadius (scaleBlockTag L Z) sg x / (5 / 3) ≤ scaleRadius (scaleBlockTag L Z) sg y
+      DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg x / (5 / 3) ≤ DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg y
           ∧
-        scaleRadius (scaleBlockTag L Z) sg y ≤ (5 / 3) * scaleRadius (scaleBlockTag L Z) sg
+        DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg y ≤ (5 / 3) * DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg
             x := by
-  have hr : ∀ p, scaleRadius (scaleBlockTag L Z) sg (globalBlockMap L Z p) = sg * ρ p := by
+  have hr : ∀ p, DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg (globalBlockMap L Z p) = sg * ρ p := by
     intro p
-    rw [scaleRadius, globalBlockMap_scaleBlockTag_snd]
-  have hlip : ∀ x y : BlockSpace (fun _ : BlockTag L Z => ℝ²),
-      |scaleRadius (scaleBlockTag L Z) sg x - scaleRadius (scaleBlockTag L Z) sg y| ≤
+    rw [DifferentialGeometry.Geometry.Metric.scaleRadius, globalBlockMap_scaleBlockTag_snd]
+  have hlip : ∀ x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²),
+      |DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg x - DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg y| ≤
         sg * dist x y := by
     intro x y
     rw [dist_eq_norm]
-    exact abs_scaleRadius_sub_le _ hsg x y
+    exact DifferentialGeometry.Geometry.Metric.abs_scaleRadius_sub_le _ hsg x y
   refine ⟨hr, hlip, ?_⟩
   rintro _ ⟨p, rfl⟩ _ ⟨q, rfl⟩ hd
   rw [hr, hr] at hd ⊢

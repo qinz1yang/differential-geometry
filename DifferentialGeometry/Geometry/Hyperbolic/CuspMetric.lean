@@ -71,7 +71,7 @@ def standardCusp : HyperbolicCusp :=
     (DifferentialGeometry.Geometry.roundMetric (E := ℂ) (n := 1))
 
 def standardCuspCircleMetric : SmoothRiemannianMetric (𝓡 1) Circle :=
-  Diffeomorph.pullbackMetricCross AddCircle.flatMetric AddCircle.diffeomorphCircle.symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross AddCircle.flatMetric AddCircle.diffeomorphCircle.symm
 
 def standardCuspTorusMetric : SmoothRiemannianMetric torusModel Topology.Torus :=
   standardCuspCircleMetric.prod standardCuspCircleMetric

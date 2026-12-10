@@ -14,14 +14,12 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Metric.Comparison
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 
 omit [SigmaCompactSpace P] in
@@ -29,13 +27,13 @@ theorem SpatialNeck.exists_scale_invariant_transport_tolerance {alpha Lam : ℝ}
     (hsmall : 2 * alpha < 1 / 11) (hLam : 1 ≤ Lam) {order : ℕ}
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ order) :
     ∃ delta0 eta0 : ℝ, 0 < delta0 ∧ 0 < eta0 ∧
-      ∀ (g : SmoothRiemannianMetric ThreeSpaceModel P) (p : P) (nk : SpatialNeck g (neckModelTolerance alpha) p),
+      ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P) (p : P) (nk : SpatialNeck g (neckModelTolerance alpha) p),
         (metricScalarAt g p)⁻¹ ≤ Lam →
       ∀ U : TopologicalSpace.Opens P,
         (∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ U) →
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
-        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric ThreeSpaceModel N)
-        (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
+        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N)
+        (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
       ∀ delta : ℝ, 0 ≤ delta → delta ≤ delta0 →
         MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order delta →
         |metricScalarAt g' (F p) - metricScalarAt g p| ≤ eta0 * metricScalarAt g p →

@@ -12,9 +12,8 @@ noncomputable section
 
 open Manifold
 open scoped ContDiff
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,14 +29,14 @@ theorem curvatureVector_eq_speed_inv_sq_Dx_sub_tangent
         ((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) /
           c.speed g x t ^ 4) • c.X x t := by
   convert
-    (DifferentialGeometry.Geometry.Curvature.curvatureVector_eq_speed_inv_sq_smul_covDerivAlong_sub
+    (DifferentialGeometry.Geometry.Curve.Curvature.curvatureVector_eq_speed_inv_sq_smul_covDerivAlong_sub
       (g := g t) (γ := fun y => c.lift y t) hc) using 2 <;>
     simp only [CurveMap.curvatureVector, CurveMap.Ds, CurveMap.unitTangent, CurveMap.speed,
-      CurveMap.X, CurveMap.Dx, DifferentialGeometry.Geometry.Curvature.curvatureVector,
-      DifferentialGeometry.Geometry.Curvature.speed, DifferentialGeometry.Geometry.Curvature.velocity,
-      DifferentialGeometry.Geometry.Curvature.unitTangent] <;> rfl
+      CurveMap.X, CurveMap.Dx, DifferentialGeometry.Geometry.Curve.Curvature.curvatureVector,
+      DifferentialGeometry.Geometry.Curve.Curvature.speed, DifferentialGeometry.Geometry.Curve.Curvature.velocity,
+      DifferentialGeometry.Geometry.Curve.Curvature.unitTangent] <;> rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -45,10 +44,10 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -83,7 +82,7 @@ theorem trivToE_Dx_X_eq_chart (g : ℝ → SmoothRiemannianMetric I M) (c : Curv
   rfl
 
 end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -91,10 +90,10 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -103,14 +102,14 @@ private theorem chartGramBilin_trivToE
     (g : SmoothRiemannianMetric I M) (β b : M)
     (hb : b ∈ (trivializationAt E (TangentSpace I) β).baseSet)
     (V W : TangentSpace I b) :
-    Tensor.Coordinates.chartGramBilin g β b
+    DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g β b
       (trivToE I β b V) (trivToE I β b W) = g.inner b V W := by
   have hV := (trivializationAt E (TangentSpace I) β).symmL_continuousLinearMapAt
     (R := ℝ) hb V
   have hW := (trivializationAt E (TangentSpace I) β).symmL_continuousLinearMapAt
     (R := ℝ) hb W
-  rw [Tensor.Coordinates.chartGramBilin_apply]
-  change (∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g β b i j *
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply]
+  change (∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g β b i j *
     chartCoord (E := E) i (trivToE I β b V) * chartCoord (E := E) j (trivToE I β b W)) = _
   rw [← inner_eq_chartGramOnE_bilinear_on_baseSet g β (trivToE I β b V) (trivToE I β b W)]
   exact congrArg₂ (fun v w => g.inner b v w) hV hW
@@ -124,7 +123,7 @@ theorem trivToE_curvatureVector_eq_chart
     (hchart : c.lift x t ∈ (extChartAt I β).source) :
     let u := fun y => extChartAt I β (c.lift y t)
     let p := deriv u x
-    let G := Tensor.Coordinates.chartGramBilin (g t) β
+    let G := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (g t) β
       ((extChartAt I β).symm (u x))
     let σ := G p p
     let A := deriv (deriv u) x + chartChristoffelContraction (I := I) (g t) β p p (u x)
@@ -132,7 +131,7 @@ theorem trivToE_curvatureVector_eq_chart
       σ⁻¹ • A - ((σ ^ 2)⁻¹ * G A p) • p := by
   let u := fun y => extChartAt I β (c.lift y t)
   let p := deriv u x
-  let G := Tensor.Coordinates.chartGramBilin (g t) β
+  let G := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (g t) β
     ((extChartAt I β).symm (u x))
   let σ := G p p
   let A := deriv (deriv u) x + chartChristoffelContraction (I := I) (g t) β p p (u x)
@@ -171,19 +170,17 @@ theorem trivToE_curvatureVector_eq_chart
   rw [map_sub, map_smul, map_smul, hA, hp, hz, hscalar]
 
 end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor.Coordinates (chartGramBilin chartCoordCLM)
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear (chartGramBilin chartCoordCLM)
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -191,22 +188,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private theorem contDiffAt_chartGramBilin
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) {t : ℝ} {z : E}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) {t : ℝ} {z : E}
     (ht : t ∈ D.regular) (hz : z ∈ interior (extChartAt I β).target) :
     ContDiffAt ℝ ∞
       (fun q : ℝ × E => chartGramBilin (g q.1) β ((extChartAt I β).symm q.2)) (t, z) := by
   classical
   change ContDiffAt ℝ ∞
     (fun q : ℝ × E => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      chartGramOnE (g q.1) β i j q.2 •
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (g q.1) β i j q.2 •
         (chartCoordCLM E i).smulRight (chartCoordCLM E j)) (t, z)
   exact ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ =>
     ((hg.chartGramFamilyJointSmoothOn g β) i j ht hz).smul_const _
 
 private theorem contDiffAt_chartChristoffelContraction
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) {q : ℝ × E × E × E}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) {q : ℝ × E × E × E}
     (ht : q.1 ∈ D.regular) (hz : q.2.1 ∈ interior (extChartAt I β).target) :
     ContDiffAt ℝ ∞
       (fun q : ℝ × E × E × E =>
@@ -221,18 +218,18 @@ private theorem contDiffAt_chartChristoffelContraction
   have hcoords (i : Fin (Module.finrank ℝ E)) :
       ContDiff ℝ ∞ (chartCoord (E := E) i) := (chartCoordCLM E i).contDiff
   have hcoeff (i j k : Fin (Module.finrank ℝ E)) : ContDiffAt ℝ ∞
-      (fun q : ℝ × E × E × E => chartChristoffel (g q.1) β i j k q.2.1) q := by
+      (fun q : ℝ × E × E × E => Connection.ChartBridge.Christoffel.chartChristoffel (g q.1) β i j k q.2.1) q := by
     exact ContDiffAt.comp
-      (g := fun p : ℝ × E => chartChristoffel (g p.1) β i j k p.2)
+      (g := fun p : ℝ × E => Connection.ChartBridge.Christoffel.chartChristoffel (g p.1) β i j k p.2)
       (f := fun p : ℝ × E × E × E => (p.1, p.2.1)) q
-      (chartChristoffel_joint_contDiffAt g β (hg.chartGramFamilyJointSmoothOn g β) i j k ht hz)
+      (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartChristoffel_joint_contDiffAt g β (hg.chartGramFamilyJointSmoothOn g β) i j k ht hz)
       htz
   change ContDiffAt ℝ ∞
     (fun q : ℝ × E × E × E => ∑ k : Fin (Module.finrank ℝ E),
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (g q.1) β i j k q.2.1 * chartCoord (E := E) i q.2.2.1 *
+        Connection.ChartBridge.Christoffel.chartChristoffel (g q.1) β i j k q.2.1 * chartCoord (E := E) i q.2.2.1 *
           chartCoord (E := E) j q.2.2.2) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) q
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k) q
   exact ContDiffAt.sum fun k _ => (ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ =>
     ((hcoeff i j k).mul ((hcoords i).contDiffAt.comp q hv)).mul
       ((hcoords j).contDiffAt.comp q hw)).smul_const _
@@ -244,14 +241,14 @@ def curveShorteningChartRhs (g : ℝ → SmoothRiemannianMetric I M) (β : M)
   let A := q.2.2.2 + chartChristoffelContraction (g q.1) β q.2.2.1 q.2.2.1 q.2.1
   σ⁻¹ • A - (σ⁻¹ ^ 2 * G A q.2.2.1) • q.2.2.1
 
-def curveShorteningChartDomain (D : RealTimeInterval)
+def curveShorteningChartDomain (D : Analysis.TimeInterval.RealTimeInterval)
     (g : ℝ → SmoothRiemannianMetric I M) (β : M) : Set (ℝ × E × E × E) :=
   {q | q.1 ∈ D.regular ∧ q.2.1 ∈ interior (extChartAt I β).target ∧
     0 < chartGramBilin (g q.1) β ((extChartAt I β).symm q.2.1) q.2.2.1 q.2.2.1}
 
 private theorem contDiffAt_chartGramBilin_eval
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) {q : ℝ × E × E × E}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) {q : ℝ × E × E × E}
     (ht : q.1 ∈ D.regular) (hz : q.2.1 ∈ interior (extChartAt I β).target) :
     ContDiffAt ℝ ∞
       (fun q : ℝ × E × E × E =>
@@ -263,8 +260,8 @@ private theorem contDiffAt_chartGramBilin_eval
   exact (hG.clm_apply hp).clm_apply hp
 
 theorem isOpen_curveShorteningChartDomain
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) :
     IsOpen (curveShorteningChartDomain D g β) := by
   apply isOpen_iff_mem_nhds.mpr
   intro q hq
@@ -276,8 +273,8 @@ theorem isOpen_curveShorteningChartDomain
     (fun _ h => h)
 
 theorem contDiffOn_curveShorteningChartRhs
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) :
     ContDiffOn ℝ ∞ (curveShorteningChartRhs g β) (curveShorteningChartDomain D g β) := by
   intro q hq
   have htz : ContDiffAt ℝ ∞ (fun q : ℝ × E × E × E => (q.1, q.2.1)) q :=
@@ -298,7 +295,7 @@ def curveShorteningChartRhsJet (g : ℝ → SmoothRiemannianMetric I M) (β : M)
     (p : (ℝ × ℝ) × E × (ℝ →L[ℝ] E) × (ℝ →L[ℝ] (ℝ →L[ℝ] E))) : E :=
   curveShorteningChartRhs g β (p.1.1, p.2.1, p.2.2.1 1, p.2.2.2 1 1)
 
-def curveShorteningChartDomainJet (D : RealTimeInterval)
+def curveShorteningChartDomainJet (D : Analysis.TimeInterval.RealTimeInterval)
     (g : ℝ → SmoothRiemannianMetric I M) (β : M) :
     Set ((ℝ × ℝ) × E × (ℝ →L[ℝ] E) × (ℝ →L[ℝ] (ℝ →L[ℝ] E))) :=
   {p | (p.1.1, p.2.1, p.2.2.1 1, p.2.2.2 1 1) ∈ curveShorteningChartDomain D g β}
@@ -310,16 +307,16 @@ private theorem jet2_adapter_smooth : ContDiff ℝ ∞
   fun_prop
 
 theorem isOpen_curveShorteningChartDomainJet
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) :
     IsOpen (curveShorteningChartDomainJet D g β) := by
   rw [curveShorteningChartDomainJet]
   apply (isOpen_curveShorteningChartDomain hg β).preimage
   exact jet2_adapter_smooth.continuous
 
 theorem contDiffOn_curveShorteningChartRhsJet
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) :
     ContDiffOn ℝ ∞ (curveShorteningChartRhsJet g β)
       (curveShorteningChartDomainJet D g β) := by
   exact ContDiffOn.comp
@@ -329,7 +326,7 @@ theorem contDiffOn_curveShorteningChartRhsJet
     (contDiffOn_curveShorteningChartRhs hg β)
     jet2_adapter_smooth.contDiffOn (fun _ h => h)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -337,9 +334,9 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -350,7 +347,7 @@ theorem IsSolutionOn.hasDerivWithinAt_chart
     (hJ : UniqueDiffWithinAt ℝ J t) (hchart : c.lift x t ∈ (extChartAt I β).source) :
     let u := fun y => extChartAt I β (c.lift y t)
     let p := deriv u x
-    let G := Tensor.Coordinates.chartGramBilin (g t) β
+    let G := DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (g t) β
       ((extChartAt I β).symm (u x))
     let σ := G p p
     let A := deriv (deriv u) x + chartChristoffelContraction (I := I) (g t) β p p (u x)
@@ -378,7 +375,7 @@ theorem IsSolutionOn.hasDerivWithinAt_chart
   rw [← hcurv, ← hvel]
   exact hcoord.hasDerivWithinAt
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -386,7 +383,7 @@ section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -439,20 +436,19 @@ theorem CurveMap.IsSolutionOn.hasDerivAt_chartRhsJet
   (hc.hasDerivWithinAt_chartRhsJet β x t (mem_of_mem_nhds hJ)
     (uniqueDiffWithinAt_of_mem_nhds hJ) hchart).hasDerivAt hJ
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 noncomputable section
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor.Coordinates (chartGramBilin)
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear (chartGramBilin)
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -462,7 +458,7 @@ namespace CurveMap
 variable [I.Boundaryless]
 
 theorem chartJet_mem_curveShorteningChartDomainJet
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (β : M) (c : CurveMap M)
     {x t : ℝ}
     (ht : t ∈ D.regular)
@@ -504,21 +500,20 @@ theorem chartJet_mem_curveShorteningChartDomainJet
     exact (g t).pos (c.lift x t) (c.X x t) himm
 
 end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Tensor.Coordinates (chartGramBilin)
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear (chartGramBilin)
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -538,14 +533,14 @@ def curveShorteningParametricChartRhs
   curveShorteningChartDiffusionCoefficient g β (q.1, q.2.1, q.2.2.1) • q.2.2.2 +
     curveShorteningParametricChartReaction g β (q.1, q.2.1, q.2.2.1)
 
-def curveShorteningChartFirstJetDomain (D : RealTimeInterval)
+def curveShorteningChartFirstJetDomain (D : Analysis.TimeInterval.RealTimeInterval)
     (g : ℝ → SmoothRiemannianMetric I M) (β : M) : Set (ℝ × E × E) :=
   {q | q.1 ∈ D.regular ∧ q.2.1 ∈ interior (extChartAt I β).target ∧
     0 < chartGramBilin (g q.1) β ((extChartAt I β).symm q.2.1) q.2.2 q.2.2}
 
 private theorem contDiffAt_chartSpeedSq
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) {q : ℝ × E × E}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) {q : ℝ × E × E}
     (ht : q.1 ∈ D.regular) (hz : q.2.1 ∈ interior (extChartAt I β).target) :
     ContDiffAt ℝ ∞ (fun q : ℝ × E × E =>
       chartGramBilin (g q.1) β ((extChartAt I β).symm q.2.1) q.2.2 q.2.2) q := by
@@ -556,8 +551,8 @@ private theorem contDiffAt_chartSpeedSq
   exact (hG.clm_apply hp).clm_apply hp
 
 theorem isOpen_curveShorteningChartFirstJetDomain
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) :
     IsOpen (curveShorteningChartFirstJetDomain D g β) := by
   apply isOpen_iff_mem_nhds.mpr
   intro q hq
@@ -568,16 +563,16 @@ theorem isOpen_curveShorteningChartFirstJetDomain
   exact Filter.mem_of_superset (Filter.inter_mem ht (Filter.inter_mem hz hp)) (fun _ h => h)
 
 theorem contDiffOn_curveShorteningChartDiffusionCoefficient
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) :
     ContDiffOn ℝ ∞ (curveShorteningChartDiffusionCoefficient g β)
       (curveShorteningChartFirstJetDomain D g β) := by
   intro q hq
   exact ((contDiffAt_chartSpeedSq hg β hq.1 hq.2.1).inv (ne_of_gt hq.2.2)).contDiffWithinAt
 
 theorem contDiffOn_curveShorteningParametricChartReaction
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M) :
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M) :
     ContDiffOn ℝ ∞ (curveShorteningParametricChartReaction g β)
       (curveShorteningChartFirstJetDomain D g β) := by
   intro q hq
@@ -661,8 +656,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem contDiffOn_one_of_parametric_chart_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M)
     {G : ℝ → ℝ → E} {a b : ℝ} {V : Set ℝ} (hab : a < b) (hV : IsOpen V)
     (hG : ContinuousOn (Function.uncurry G) (Icc a b ×ˢ V))
     (hspace : ∀ t ∈ Icc a b, DifferentiableOn ℝ (G t) V)
@@ -696,23 +691,22 @@ theorem contDiffOn_one_of_parametric_chart_equation
     (contDiffOn_zero.mpr hR) (contDiffOn_zero.mpr hW)
   simpa only [Nat.cast_zero, zero_add, Function.uncurry_def] using h
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem contDiffOn_of_parametric_chart_equation_spatial_jets
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) (β : M)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (β : M)
     {G : ℝ → ℝ → E} {a b : ℝ} {V : Set ℝ} (hab : a < b) (hV : IsOpen V)
     (hGs : ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (G t) V)
     (hjets : ∀ r : ℕ, ContinuousOn
@@ -762,17 +756,16 @@ theorem contDiffOn_of_parametric_chart_equation_spatial_jets
   exact (Analysis.contDiffOn_and_equation_Icc_of_time_dependent_spatial_jets
     G a b hab V hV Φ Ω hΩ hΦ hmap hGs hjets hpde').1
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -801,6 +794,6 @@ theorem neg_deriv_speed_div_sq_div_speed_eq_half_deriv_chartDiffusionCoefficient
   rw [heq.deriv_eq]
   exact neg_deriv_speed_div_sq_div_speed_eq hc hi ht x
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

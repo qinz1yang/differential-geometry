@@ -10,11 +10,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,10 +26,10 @@ def LoopFamilyVelocityExtension (a b : ℝ) (γ : ℝ → ContinuousFreeLoop M) 
     ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M =>
         (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)) ∧
-    (∀ t ∈ Ico a b, ∀ z : Surgery.Topology.Circle,
+    (∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Ici t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z)))) ∧
-    ∀ t ∈ Ioc a b, ∀ z : Surgery.Topology.Circle,
+    ∀ t ∈ Ioc a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Iic t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z)))
 
@@ -75,4 +74,4 @@ theorem loopFamilyVelocityExtension_of_subset {a' b' : ℝ} {γ : ℝ → Contin
     fun t ht z => hIco t ⟨le_trans ha ht.1, lt_of_lt_of_le ht.2 hb⟩ z,
     fun t ht z => hIoc t ⟨lt_of_le_of_lt ha ht.1, le_trans ht.2 hb⟩ z⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

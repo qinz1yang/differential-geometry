@@ -17,9 +17,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.RadialBand
+open DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 local instance radialTorusEdgeCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
@@ -255,7 +255,7 @@ local instance edgeCellSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 
 def edgeClosedCellProduct :
     (ClosedCell 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ radialEdgeSet :=
-  ((DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm).prodCongr
+  ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unitDiscClosedCell.{0}.symm).prodCongr
     (Diffeomorph.refl (𝓡 1) Circle ∞)).trans edgeProduct
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

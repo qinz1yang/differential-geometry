@@ -112,16 +112,16 @@ private theorem coefficient_pullback_continuous_compact_posSemidef
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m)) :
     let B : M → EuclideanSpace ℝ (Fin m) →L[ℝ]
         EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ := fun p =>
-      CheegerGromovCompactness.pullbackForm (Q p, L.symm.toContinuousLinearMap)
+      Analysis.Calculus.MapConvergence.pullbackForm (Q p, L.symm.toContinuousLinearMap)
     Continuous B ∧ HasCompactSupport B ∧
       (∀ p y, 0 ≤ B p y y) ∧ ∃ C : ℝ, ∀ p, ‖B p‖ ≤ C := by
   let : NormedAddCommGroup ((EuclideanSpace ℝ (Fin m)) →L[ℝ]
       (EuclideanSpace ℝ (Fin m)) →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let B : M → EuclideanSpace ℝ (Fin m) →L[ℝ]
       EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ := fun p =>
-    CheegerGromovCompactness.pullbackForm (Q p, L.symm.toContinuousLinearMap)
+    Analysis.Calculus.MapConvergence.pullbackForm (Q p, L.symm.toContinuousLinearMap)
   have hB : Continuous B :=
-    (CheegerGromovCompactness.pullbackForm.contDiff
+    (Analysis.Calculus.MapConvergence.pullbackForm.contDiff
       (E := EuclideanSpace ℝ (Fin m)) (F := E)).continuous.comp
       (hQ.prodMk (continuous_const (y := L.symm.toContinuousLinearMap)))
   have hBc : HasCompactSupport B := by
@@ -129,14 +129,14 @@ private theorem coefficient_pullback_continuous_compact_posSemidef
     intro p hp
     by_contra hn
     have hz : Q p = 0 := not_ne_iff.mp hn
-    exact hp (by simp only [B, CheegerGromovCompactness.pullbackForm, hz,
+    exact hp (by simp only [B, Analysis.Calculus.MapConvergence.pullbackForm, hz,
       ContinuousLinearMap.bilinearComp_zero])
   exact ⟨hB, hBc, fun p y => (hQpos p).isNonneg.nonneg (L.symm y),
     hB.bounded_above_of_compact_support hBc⟩
 
 omit [FiniteDimensional ℝ E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -204,11 +204,11 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
     exact hchange
   have hdirE (n : ℕ) :
       (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,
-        dirichletEnergyDensity g (uE n) x) =
+        Analysis.Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (uE n) x) =
       ∫ z in Metric.ball (0 : ℂ) 1, diskMapEnergyDensity g (U n) z := by
     calc
       (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,
-          dirichletEnergyDensity g (uE n) x) =
+          Analysis.Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (uE n) x) =
           ∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,
             diskMapEnergyDensity g (U n) (e x) := by
         apply integral_congr_ae
@@ -228,7 +228,7 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
       (Eventually.of_forall fun z => hnonneg n z)
       (Eventually.of_forall Metric.ball_subset_closedBall)).trans (henergy n)
   have henergyE : ∀ n, (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,
-      dirichletEnergyDensity g (uE n) x) ≤ A := fun n =>
+      Analysis.Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (uE n) x) ≤ A := fun n =>
     (hdirE n).trans_le (hraw n)
   obtain ⟨hv, hbound⟩ :=
     DifferentialGeometry.Analysis.exists_weighted_chart_energy_le_liminf
@@ -238,7 +238,7 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
       measure_ball_ne_top uE vE hLipE haeE henergyE
   have hweighted (n : ℕ) :
       (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,
-        ρ (uE n x) * dirichletEnergyDensity g (uE n) x) =
+        ρ (uE n x) * Analysis.Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (uE n) x) =
       ∫ z in Metric.closedBall (0 : ℂ) 1,
         ρ (U n z) * diskMapEnergyDensity g (U n) z := by
     have hchange := e.measurePreserving.setIntegral_preimage_emb
@@ -252,7 +252,7 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
       inter_eq_left.mpr Metric.ball_subset_closedBall] at hrestrict
     calc
       (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,
-          ρ (uE n x) * dirichletEnergyDensity g (uE n) x) =
+          ρ (uE n x) * Analysis.Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (uE n) x) =
           ∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,
             ρ (U n (e x)) * diskMapEnergyDensity g (U n) (e x) := by
         apply integral_congr_ae
@@ -266,8 +266,8 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
           ρ (U n z) * diskMapEnergyDensity g (U n) z ∂ν) hrestrict
   refine ⟨hv, ?_⟩
   simpa only [hweighted] using hbound
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_weighted_chart_energy_le_liminf
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (center : M)

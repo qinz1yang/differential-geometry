@@ -13,9 +13,9 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
@@ -50,11 +50,11 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+        (∃ (D : Analysis.TimeInterval.RealTimeInterval) (S' : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := ballU H R)),
           IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+              (fun p : ℝ × ballU H R => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
                 (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
@@ -62,7 +62,7 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
             S'.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ s ≤ k + 1, ∀ r ∈ Icc t (2 * t), ∀ x : ballU H R,
           normSq0S (pullbackRestrict H (g r) f (ballU H R) hF hinj) x (2 + s)
-            (ricCovTower (pullbackRestrict H (g r) f (ballU H R) hF hinj)
+            (Bounds.ricCovTower (pullbackRestrict H (g r) f (ballU H R) hF hinj)
               (pullbackRestrict H (g r) f (ballU H R) hF hinj) s x) * r ^ (2 + s) ≤
             KShi ^ 2) →
         (∀ j ≤ k + 2, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
@@ -152,13 +152,13 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
     rw [metricPullbackError_eq_metricDerivNorm H (g t) t⁻¹ (inv_pos.2 ht) f U hF hinj q x,
       pullbackRestrict_scale H (g t) t⁻¹ (inv_pos.2 ht) f U hF hinj] at hlt
     obtain ⟨a, rfl⟩ : ∃ a, q = a + 1 := ⟨q - 1, by omega⟩
-    have e : metricDerivNorm (a + 1)
+    have e : Convergence.metricDerivNorm (a + 1)
         (scaleMetric t⁻¹ (inv_pos.2 ht) (pullbackRestrict H (g t) f U hF hinj))
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) x =
-        metricCovDerivNorm (a + 1)
+        Bounds.metricCovDerivNorm (a + 1)
           (scaleMetric t⁻¹ (inv_pos.2 ht) (pullbackRestrict H (g t) f U hF hinj))
           (H.metric.restrictOpen U) x := by
-      simp [metricDerivNorm, metricDiffCovDerivAt, metricCovDerivNorm, covDeriv_self_succ]
+      simp [Convergence.metricDerivNorm, Convergence.metricDiffCovDerivAt, Bounds.metricCovDerivNorm, covDeriv_self_succ]
     rw [e, metricCovDerivNorm_scaleMetric_left] at hlt
     have h2 : Real.sqrt (normSq0S (H.metric.restrictOpen U) x (a + 1 + 2)
         (metricCovDeriv (pullbackRestrict H (g t) f U hF hinj) (H.metric.restrictOpen U)

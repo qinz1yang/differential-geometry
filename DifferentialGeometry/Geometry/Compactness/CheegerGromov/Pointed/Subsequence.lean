@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,8 +15,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 
 open scoped _root_.Manifold ContDiff
 
@@ -28,7 +27,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-namespace PointedRiemannianConvergenceMaps
+namespace Convergence.PointedRiemannianConvergenceMaps
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 @[simp] theorem compSubseq_source
@@ -60,9 +59,9 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     (k : Nat) :
     (Φ.ofSubseq f).source k = Φ.source k := rfl
 
-end PointedRiemannianConvergenceMaps
+end Convergence.PointedRiemannianConvergenceMaps
 
-namespace MetricSourceData
+namespace Convergence.MetricSourceData
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] theorem compSubseq_supOn
@@ -98,9 +97,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     (MetricSourceData.ofSubseq (I := I) f k D).derivNormSupOn (I := I) K p =
       D.derivNormSupOn (I := I) K p := rfl
 
-end MetricSourceData
+end Convergence.MetricSourceData
 
-namespace MetricConvergenceData
+namespace Convergence.MetricConvergenceData
 
 def ofSeqSubseq
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -125,9 +124,9 @@ def ofSubseq
     MetricConvergenceData (I := I) (Φ.ofSubseq f) :=
   Cd.ofSeqSubseq f
 
-end MetricConvergenceData
+end Convergence.MetricConvergenceData
 
-namespace PointedRiemannianConverges
+namespace Convergence.PointedRiemannianConverges
 
 def ofSeqSubseq
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -148,9 +147,9 @@ def ofSubseq
     PointedRiemannianConverges (I := I) X L f (Φ.ofSubseq f) :=
   C.ofSeqSubseq f
 
-end PointedRiemannianConverges
+end Convergence.PointedRiemannianConverges
 
-namespace MetricCompactLimit
+namespace Convergence.MetricCompactLimit
 
 def ofSeqSubseq
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -192,7 +191,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
     (mc.compSubseq φ hφ).limit = mc.limit := rfl
 
-end MetricCompactLimit
+end Convergence.MetricCompactLimit
 
 section AncientWindow
 
@@ -208,10 +207,10 @@ theorem exists_ancient_window_subsequence
     (hgLip : ∀ n : ℕ, ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∃ L : ℝ, 0 ≤ L ∧
       ∀ (k : ℕ) (s : ℝ), s ∈ Set.Icc (-(n : ℝ)) 0 → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
         ∀ a : ℕ, a ≤ p → ∀ x : M, x ∈ K →
-        metricDerivNorm (I := I) a (gSeq k s) (gSeq k t) gRef x ≤ L * |s - t|)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (gSeq k s) (gSeq k t) gRef x ≤ L * |s - t|)
     (hbdd : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ≤ 0 → ∀ q : ℕ,
       ∀ K : Set M, IsCompact K → ∃ C : ℝ, ∀ k : ℕ, ∀ z : M, z ∈ K →
-        metricCovDerivNorm (I := I) q (gSeq (ρ k) t) gRef z ≤ C)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (ρ k) t) gRef z ≤ C)
     (hlow : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ≤ 0 → ∃ c : ℝ, 0 < c ∧
       ∀ (k : ℕ) (x : M) (v : TangentSpace I x),
         c * gRef.inner x v v ≤ (gSeq (ρ k) t).inner x v v) :
@@ -219,33 +218,33 @@ theorem exists_ancient_window_subsequence
       ∃ gInf : ℝ → SmoothRiemannianMetric I M,
         ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
           ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
-            metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef < ε := by
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef < ε := by
   classical
   refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n φ => ∃ gInf : ℝ → SmoothRiemannianMetric I M,
       ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
         ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
-          metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef < ε)
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef < ε)
     ?_ ?_ ?_
   · intro n φ hφ
     obtain ⟨e, he, hdense⟩ := DifferentialGeometry.Topology.exists_dense_seq_Icc (beta := -(n : ℝ)) (psiT := 0) (by linarith)
     have hgLip' : ∀ K' : Set M, IsCompact K' → ∀ p : ℕ, ∃ L : ℝ, 0 ≤ L ∧
         ∀ (k : ℕ) (s : ℝ), s ∈ Set.Icc (-(n : ℝ)) 0 → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
           ∀ a : ℕ, a ≤ p → ∀ x : M, x ∈ K' →
-            metricDerivNorm (I := I) a (gSeq (φ k) s) (gSeq (φ k) t) gRef x ≤ L * |s - t| := by
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (gSeq (φ k) s) (gSeq (φ k) t) gRef x ≤ L * |s - t| := by
       intro K' hK' p
       obtain ⟨L, hL, hLb⟩ := hgLip n K' hK' p
       exact ⟨L, hL, fun k s hs t ht a ha x hx => hLb (φ k) s hs t ht a ha x hx⟩
     have hbdd' : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
         ∀ q : ℕ, ∀ K' : Set M, IsCompact K' → ∃ C : ℝ, ∀ k : ℕ, ∀ z : M, z ∈ K' →
-          metricCovDerivNorm (I := I) q (gSeq ((φ ∘ ρ) k) t) gRef z ≤ C :=
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq ((φ ∘ ρ) k) t) gRef z ≤ C :=
       fun ρ hρ t ht q K' hK' => hbdd (φ ∘ ρ) (hφ.comp hρ) t ht.2 q K' hK'
     have hlow' : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
         ∃ c : ℝ, 0 < c ∧ ∀ (k : ℕ) (x : M) (v : TangentSpace I x),
           c * gRef.inner x v v ≤ (gSeq ((φ ∘ ρ) k) t).inner x v v :=
       fun ρ hρ t ht => hlow (φ ∘ ρ) (hφ.comp hρ) t ht.2
     obtain ⟨ψ, hψ, gInf, hconv⟩ :=
-      exists_metric_subsequence_tendsto_in_derivative_sup_norm_on_compacts_uniformly_on_time_interval
+      DifferentialGeometry.Geometry.Metric.Convergence.Window.exists_metric_subsequence_tendsto_in_derivative_sup_norm_on_compacts_uniformly_on_time_interval
         (I := I) hne (-(n : ℝ)) 0 gRef (fun k => gSeq (φ k)) e he hdense hgLip' hbdd' hlow'
     exact ⟨ψ, hψ, gInf, hconv⟩
   · intro n φ ψ hψ hP
@@ -264,5 +263,5 @@ theorem exists_ancient_window_subsequence
 
 end AncientWindow
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

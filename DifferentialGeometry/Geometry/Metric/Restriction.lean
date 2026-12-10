@@ -75,8 +75,8 @@ open Bundle
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.restrictOpen
     {g : SmoothRiemannianMetric I M} (hg : RiemannianMetricComplete g)
     (U : TopologicalSpace.Opens M) (hU : IsClosed (U : Set M)) :
@@ -112,23 +112,23 @@ theorem RiemannianMetricComplete.restrictOpen
   exact hU.isComplete
 
 
-namespace Geometry.Curvature
+namespace Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-theorem ricci_restrict {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem ricci_restrict {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [BoundarylessManifold ThreeModel M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M) (x : U)
     (v : TangentSpace ThreeModel (x : M)) :
-    ricciTensor (g.restrictOpen U) x v v = ricciTensor g (x : M) v v ∧
+    Curvature.ricciTensor (g.restrictOpen U) x v v = Curvature.ricciTensor g (x : M) v v ∧
       (g.restrictOpen U).inner x v v = g.inner (x : M) v v := by
   refine ⟨?_, SmoothRiemannianMetric.restrictOpen_inner g U x v v⟩
-  have h := ricciTensor_restrictOpen (I := ThreeModel) g U x v v
+  have h := Curvature.ricciTensor_restrictOpen (I := ThreeModel) g U x v v
   refine h.trans ?_
-  exact congrArg₂ (fun a b => ricciTensor g (x : M) a b)
+  exact congrArg₂ (fun a b => Curvature.ricciTensor g (x : M) a b)
     (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
     (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
 
-end Geometry.Curvature
+end Geometry.Metric
 
 end DifferentialGeometry

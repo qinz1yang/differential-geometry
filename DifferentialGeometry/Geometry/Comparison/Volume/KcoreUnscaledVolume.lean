@@ -14,17 +14,17 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Geometry.Measure DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Scaling
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 universe u
 
-theorem unscaled_centre_volume {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem unscaled_centre_volume {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g' : SmoothRiemannianMetric ThreeModel M) (w : M) (hQ : 0 < metricScalarAt g' w)
     {κ β : ℝ}
@@ -54,4 +54,4 @@ theorem unscaled_centre_volume {M : Type u} [TopologicalSpace M] [ChartedSpace T
   have hnt : ENNReal.ofReal (Real.sqrt c) ^ 3 ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
   exact (ENNReal.mul_le_mul_iff_right hne hnt).mp h1
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

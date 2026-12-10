@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
@@ -40,4 +40,4 @@ theorem paramDensity_comp_of_metric_inner_eq
   rw [paramDensity_apply, paramDensity_apply,
     paramGramMatrix_comp_of_metric_inner_eq g h hf hφ hmetric]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extensi
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 

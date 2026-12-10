@@ -5,23 +5,24 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleFamil
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+
 @[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function _root_.Metric Bundle DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open Set Function _root_.Metric Bundle DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 

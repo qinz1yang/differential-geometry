@@ -18,7 +18,7 @@ set_option autoImplicit false
 universe u uE uH
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -29,18 +29,18 @@ variable {I : ModelWithCorners Real E H}
 
 namespace MetricInnerPullbackTendsto
 
-theorem compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.MetricInnerPullbackTendsto.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X P subseq}
     {gInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real -> SmoothRiemannianMetric I P.M}
-    (h : MetricInnerPullbackTendsto (I := I) Φ gInf)
+    (h : Compactness.Foundations.MetricInnerPullbackTendsto (I := I) Φ gInf)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    MetricInnerPullbackTendsto (I := I) (Φ.compSubseq φ hφ) gInf := by
+    Compactness.Foundations.MetricInnerPullbackTendsto (I := I) (Φ.compSubseq φ hφ) gInf := by
   intro t ht x v w
   refine Filter.Tendsto.congr' ?_ ((h t ht x v w).comp hφ.tendsto_atTop)
   filter_upwards with k
@@ -50,32 +50,32 @@ end MetricInnerPullbackTendsto
 
 namespace MetricPullbackTendsto
 
-theorem compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.MetricPullbackTendsto.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X (L.atTime 0) subseq}
-    (h : MetricPullbackTendsto (I := I) Φ)
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq}
+    (h : Compactness.Foundations.MetricPullbackTendsto (I := I) Φ)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    MetricPullbackTendsto (I := I) (Φ.compSubseq φ hφ) :=
-  MetricInnerPullbackTendsto.compSubseq (I := I) h φ hφ
+    Compactness.Foundations.MetricPullbackTendsto (I := I) (Φ.compSubseq φ hφ) :=
+  Compactness.Foundations.MetricInnerPullbackTendsto.compSubseq (I := I) h φ hφ
 
 end MetricPullbackTendsto
 
 namespace MetricRicciPullbackTendsto
 
-theorem compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.MetricRicciPullbackTendsto.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X P subseq}
     {gInf : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       Real -> SmoothRiemannianMetric I P.M}
-    (h : MetricRicciPullbackTendsto (I := I) Φ gInf)
+    (h : Compactness.Foundations.MetricRicciPullbackTendsto (I := I) Φ gInf)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    MetricRicciPullbackTendsto (I := I) (Φ.compSubseq φ hφ) gInf := by
+    Compactness.Foundations.MetricRicciPullbackTendsto (I := I) (Φ.compSubseq φ hφ) gInf := by
   intro t ht x v w
   refine Filter.Tendsto.congr' ?_ ((h t ht x v w).comp hφ.tendsto_atTop)
   filter_upwards with k
@@ -85,15 +85,15 @@ end MetricRicciPullbackTendsto
 
 namespace RicciPullbackTendsto
 
-theorem compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.RicciPullbackTendsto.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X (L.atTime 0) subseq}
-    (h : RicciPullbackTendsto (I := I) Φ)
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq}
+    (h : Compactness.Foundations.RicciPullbackTendsto (I := I) Φ)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    RicciPullbackTendsto (I := I) (Φ.compSubseq φ hφ) :=
-  MetricRicciPullbackTendsto.compSubseq (I := I) h φ hφ
+    Compactness.Foundations.RicciPullbackTendsto (I := I) (Φ.compSubseq φ hφ) :=
+  Compactness.Foundations.MetricRicciPullbackTendsto.compSubseq (I := I) h φ hφ
 
 end RicciPullbackTendsto
 
@@ -103,14 +103,14 @@ end FunctionPullbackTendsto
 
 namespace ScalarPullbackTendsto
 
-theorem compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.ScalarPullbackTendsto.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X (L.atTime 0) subseq}
-    (h : ScalarPullbackTendsto (I := I) Φ)
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq}
+    (h : Compactness.Foundations.ScalarPullbackTendsto (I := I) Φ)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    ScalarPullbackTendsto (I := I) (Φ.compSubseq φ hφ) := by
+    Compactness.Foundations.ScalarPullbackTendsto (I := I) (Φ.compSubseq φ hφ) := by
   intro t ht x
   refine Filter.Tendsto.congr' ?_ ((h t ht x).comp hφ.tendsto_atTop)
   filter_upwards with k
@@ -120,14 +120,14 @@ end ScalarPullbackTendsto
 
 namespace RicNormPullback
 
-theorem compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.RicNormPullback.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X (L.atTime 0) subseq}
-    (h : RicNormPullback (I := I) Φ)
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq}
+    (h : Compactness.Foundations.RicNormPullback (I := I) Φ)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    RicNormPullback (I := I) (Φ.compSubseq φ hφ) := by
+    Compactness.Foundations.RicNormPullback (I := I) (Φ.compSubseq φ hφ) := by
   intro t ht x
   refine Filter.Tendsto.congr' ?_ ((h t ht x).comp hφ.tendsto_atTop)
   filter_upwards with k
@@ -137,14 +137,14 @@ end RicNormPullback
 
 namespace SourceDomainMetricData
 
-noncomputable def compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+noncomputable def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomainMetricData.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X P subseq}
     (φ : Nat -> Nat) (hφ : StrictMono φ) (k : Nat)
-    (D : SourceDomainMetricData (I := I) Φ (φ k)) :
-    SourceDomainMetricData (I := I) (Φ.compSubseq φ hφ) k where
+    (D : Compactness.Foundations.SourceDomainMetricData (I := I) Φ (φ k)) :
+    Compactness.Foundations.SourceDomainMetricData (I := I) (Φ.compSubseq φ hφ) k where
   topology := D.topology
   charted := D.charted
   t2 := D.t2
@@ -158,29 +158,29 @@ noncomputable def compSubseq
   limit_inner := D.limit_inner
   pullback_inner := D.pullback_inner
 
-theorem compSubseq_derivNormSupOn
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomainMetricData.compSubseq_derivNormSupOn
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X P subseq}
     (φ : Nat -> Nat) (hφ : StrictMono φ) (k : Nat)
-    (D : SourceDomainMetricData (I := I) Φ (φ k)) (K : Set P.M) (p : Nat) (t : Real) :
-    (compSubseq (I := I) φ hφ k D).derivNormSupOn (I := I) K p t =
+    (D : Compactness.Foundations.SourceDomainMetricData (I := I) Φ (φ k)) (K : Set P.M) (p : Nat) (t : Real) :
+    (Compactness.Foundations.SourceDomainMetricData.compSubseq (I := I) φ hφ k D).derivNormSupOn (I := I) K p t =
       D.derivNormSupOn (I := I) K p t := rfl
 
 end SourceDomainMetricData
 
 namespace SourceMetricConvergenceData
 
-noncomputable def compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+noncomputable def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceMetricConvergenceData.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
-    (Cd : SourceMetricConvergenceData (I := I) Φ)
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X P subseq}
+    (Cd : Compactness.Foundations.SourceMetricConvergenceData (I := I) Φ)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    SourceMetricConvergenceData (I := I) (Φ.compSubseq φ hφ) where
-  domain k := SourceDomainMetricData.compSubseq (I := I) φ hφ k (Cd.domain (φ k))
+    Compactness.Foundations.SourceMetricConvergenceData (I := I) (Φ.compSubseq φ hφ) where
+  domain k := Compactness.Foundations.SourceDomainMetricData.compSubseq (I := I) φ hφ k (Cd.domain (φ k))
   converges := by
     intro K hK p t ht ε hε
     obtain ⟨k0, hk0⟩ := Cd.converges K hK p t ht ε hε
@@ -192,16 +192,16 @@ end SourceMetricConvergenceData
 
 namespace SourceSpacetimeConvergenceData
 
-theorem compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceSpacetimeConvergenceData.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
-    {D : ∀ k : Nat, SourceDomainMetricData (I := I) Φ k}
-    (Hst : SourceSpacetimeConvergenceData (I := I) Φ D)
+    {Φ : Compactness.Foundations.PointedCGHMaps (I := I) X P subseq}
+    {D : ∀ k : Nat, Compactness.Foundations.SourceDomainMetricData (I := I) Φ k}
+    (Hst : Compactness.Foundations.SourceSpacetimeConvergenceData (I := I) Φ D)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    SourceSpacetimeConvergenceData (I := I) (Φ.compSubseq φ hφ)
-      (fun k => SourceDomainMetricData.compSubseq (I := I) φ hφ k (D (φ k))) where
+    Compactness.Foundations.SourceSpacetimeConvergenceData (I := I) (Φ.compSubseq φ hφ)
+      (fun k => Compactness.Foundations.SourceDomainMetricData.compSubseq (I := I) φ hφ k (D (φ k))) where
   converges_on_windows := by
     intro K hK p a b hwin ε hε
     obtain ⟨k0, hk0⟩ := Hst.converges_on_windows K hK p a b hwin ε hε
@@ -213,13 +213,13 @@ end SourceSpacetimeConvergenceData
 
 namespace PointedCGConverges
 
-noncomputable def compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+noncomputable def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGConverges.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat -> Nat}
-    (C : PointedCGConverges (I := I) X L subseq)
+    (C : Compactness.Foundations.PointedCGConverges (I := I) X L subseq)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    PointedCGConverges (I := I) X L (subseq ∘ φ) where
+    Compactness.Foundations.PointedCGConverges (I := I) X L (subseq ∘ φ) where
   maps := C.maps.compSubseq φ hφ
   metrics := C.metrics.compSubseq φ hφ
 
@@ -227,13 +227,13 @@ end PointedCGConverges
 
 namespace SmoothCGHConverges
 
-noncomputable def compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+noncomputable def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.compSubseq
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat -> Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq)
+    (h : Compactness.Foundations.SmoothCGHConverges (I := I) X L subseq)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
-    SmoothCGHConverges (I := I) X L (subseq ∘ φ) where
+    Compactness.Foundations.SmoothCGHConverges (I := I) X L (subseq ∘ φ) where
   spatial := h.spatial.compSubseq φ hφ
   metric_converges := h.metric_converges.compSubseq φ hφ
   scalar_converges := h.scalar_converges.compSubseq φ hφ
@@ -243,7 +243,7 @@ noncomputable def compSubseq
 
 end SmoothCGHConverges
 
-end CheegerGromovCompactness
+end Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 end DifferentialGeometry
 
 end
@@ -254,7 +254,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u uE uH
 
@@ -268,7 +268,7 @@ structure FiniteArcInjectivityEstimates
     (X : FiniteArcFlowSeq.{u, uE, uH} (I := I)) where
   radius : Real
   radius_pos : 0 < radius
-  bound : ∀ k : Nat, HasInjRadiusAt (I := I) ((X.term k).atTime (I := I) 0)
+  bound : ∀ k : Nat, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) ((X.term k).atTime (I := I) 0)
     ((X.term k).atTime (I := I) 0).basepoint radius
 
 omit [I.Boundaryless] [NeZero (Module.finrank Real E)] in
@@ -311,17 +311,17 @@ theorem nonempty_finiteArcInjectivityEstimates_iff_windowCompactnessEstimates_in
 noncomputable def finiteArcInjectivityEstimatesOfFlowInjOfVol
     (X : FiniteArcFlowSeq.{u, uE, uH} (I := I)) (A : Real) (hA : 0 < A)
     (hcov : ∀ k : Nat, A ≤ X.horizon k)
-    (hcomplete : SeqMetricComplete (I := I) ((X.window A hA hcov).atZero (I := I)))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) ((X.window A hA hcov).atZero (I := I)))
     (hconn : ∀ i : Nat,
       letI : TopologicalSpace (((X.window A hA hcov).atZero (I := I)).obj i).M :=
         (((X.window A hA hcov).atZero (I := I)).obj i).topology
       ConnectedSpace (((X.window A hA hcov).atZero (I := I)).obj i).M)
-    (hgeom : SeqBoundedGeometry (I := I) ((X.window A hA hcov).atZero (I := I)))
+    (hgeom : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) ((X.window A hA hcov).atZero (I := I)))
     (V : FlowNoncollapsingScale (I := I) (X.window A hA hcov))
-    (hvol : IsFlowNoncollapsingScaleBound (I := I) V) :
+    (hvol : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.IsFlowNoncollapsingScaleBound (I := I) V) :
     FiniteArcInjectivityEstimates X :=
   finiteArcInjectivityEstimatesOfWindowCompactnessEstimatesInjectivity X A hA hcov
-    (flowInjOfVol (I := I) (X.window A hA hcov) hcomplete hconn hgeom V hvol)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.flowInjOfVol (I := I) (X.window A hA hcov) hcomplete hconn hgeom V hvol)
 
 noncomputable def windowCompactnessEstimatesOfFiniteArcEstimates
     (X : FiniteArcFlowSeq.{u, uE, uH} (I := I)) (hes : FiniteArcEstimates X)
@@ -393,7 +393,7 @@ noncomputable section
 set_option autoImplicit false
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -416,11 +416,11 @@ structure AncientMetricInput
       ∀ (k : Nat) (s : Real), s ∈ Set.Icc (-(n : Real)) 0 →
         ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 → ∀ a : Nat, a ≤ p →
           ∀ x : M, x ∈ K →
-            metricDerivNorm (I := I) a (gSeq k s) (gSeq k t) gRef x ≤ L * |s - t|
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (gSeq k s) (gSeq k t) gRef x ≤ L * |s - t|
   covariant_derivative_bounds :
     ∀ (ρ : Nat → Nat), StrictMono ρ → ∀ t : Real, t ≤ 0 →
       ∀ q : Nat, ∀ K : Set M, IsCompact K → ∃ C : Real, ∀ k : Nat, ∀ z : M, z ∈ K →
-        metricCovDerivNorm (I := I) q (gSeq (ρ k) t) gRef z ≤ C
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (ρ k) t) gRef z ≤ C
   local_lower_bound : ∀ (ρ : Nat → Nat), StrictMono ρ → ∀ t : Real, t ≤ 0 →
     ∃ c : Real, 0 < c ∧ ∀ (k : Nat) (x : M) (v : TangentSpace I x),
       c * gRef.inner x v v ≤ (gSeq (ρ k) t).inner x v v
@@ -429,9 +429,9 @@ theorem nonempty_ancientMetricSubsequence
     [I.Boundaryless] [IsManifold I 1 M] [SigmaCompactSpace M] [WeaklyLocallyCompactSpace M]
     (gSeq : Nat → Real → SmoothRiemannianMetric I M) (gRef : SmoothRiemannianMetric I M)
     (hne : Nonempty M) (h : AncientMetricInput (I := I) gSeq gRef) :
-    Nonempty (AncientMetricSubsequence (I := I) gSeq gRef) := by
+    Nonempty (DifferentialGeometry.Geometry.Metric.Convergence.Window.AncientMetricSubsequence (I := I) gSeq gRef) := by
   obtain ⟨φ, hφ, gInf, hconv⟩ :=
-    exists_ancient_locally_uniform_subsequence (I := I) hne gSeq gRef
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.exists_ancient_locally_uniform_subsequence (I := I) hne gSeq gRef
       h.lipschitz_in_time h.covariant_derivative_bounds h.local_lower_bound
   exact ⟨{ subseq := φ, strictMono := hφ, limit := gInf, converges := hconv }⟩
 
@@ -440,22 +440,22 @@ theorem ancientMetricInput_const (gRef : SmoothRiemannianMetric I M) :
   lipschitz_in_time := by
     intro n K hK p
     exact ⟨0, le_rfl, fun k s hs t ht a ha x hx => by
-      rw [zero_mul, metricDerivNorm_self]⟩
+      rw [zero_mul, DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_self]⟩
   covariant_derivative_bounds := by
     intro ρ hρ t ht q K hK
-    obtain ⟨C, hC⟩ := metricCovDerivNorm_bddOn (I := I) hK q gRef gRef
+    obtain ⟨C, hC⟩ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) hK q gRef gRef
     exact ⟨C, fun k z hz => hC z hz⟩
   local_lower_bound := by
     intro ρ hρ t ht
     exact ⟨1, one_pos, fun k x v => by rw [one_mul]⟩
 
-end CheegerGromovCompactness
+end Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 end DifferentialGeometry
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -478,7 +478,7 @@ structure SameManifoldFlowSeq (I : ModelWithCorners Real E H) (M : Type u)
   horizon_pos : ∀ n : Nat, 0 < horizon n
   basepoint : Nat → M
   [t2TangentBundle : T2Space (TangentBundle I M)]
-  solution : (n : Nat) → SolutionFamily (I := I) (M := M)
+  solution : (n : Nat) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)
   isSolution : ∀ n : Nat, IsSolutionOn (I := I) (solution n) (arcInterval (horizon n))
 
 namespace SameManifoldFlowSeq
@@ -554,9 +554,9 @@ def SameManifoldWindowCompactness (Y : SameManifoldFlowSeq.{u, uE, uH} I M)
 omit [NeZero (Module.finrank Real E)] in
 theorem SameManifoldFlowSeq.nonempty_ancientMetricSubsequence [WeaklyLocallyCompactSpace M]
     (Y : SameManifoldFlowSeq.{u, uE, uH} I M) (gRef : SmoothRiemannianMetric I M)
-    (hne : Nonempty M) (h : AncientMetricInput (I := I) Y.metricFamily gRef) :
-    Nonempty (AncientMetricSubsequence (I := I) Y.metricFamily gRef) :=
-  DifferentialGeometry.CheegerGromovCompactness.nonempty_ancientMetricSubsequence
+    (hne : Nonempty M) (h : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMetricInput (I := I) Y.metricFamily gRef) :
+    Nonempty (DifferentialGeometry.Geometry.Metric.Convergence.Window.AncientMetricSubsequence (I := I) Y.metricFamily gRef) :=
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.nonempty_ancientMetricSubsequence
     (I := I) Y.metricFamily gRef hne h
 
 theorem sameManifoldWindowCompactness_of_finiteArcWindowCompactnessInput

@@ -8,17 +8,17 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Contraction
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,7 +44,7 @@ theorem exists_pureTrace_covariantJetNormSq_difference_bound
       ∀ (gT gU : SmoothRiemannianMetric I M)
         (R A D2 D3 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
         covariantJetNormSq (I := I) (M := M) g 3
-            (slotInsertEndoCc (I := I) (M := M) g (p + 1)
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g (p + 1)
               (metricComparisonDifferenceEndomorphismField (I := I) g gT -
                 metricComparisonDifferenceEndomorphismField (I := I) g gU)) ≤
           (B R * (D3 + D2 + A * D2)) ^ 2 →
@@ -70,7 +70,7 @@ theorem exists_pureTrace_covariantJetNormSq_difference_bound
     let Λ := metricComparisonDifferenceEndomorphismField (I := I) g gT -
       metricComparisonDifferenceEndomorphismField (I := I) g gU
     let D : SmoothCcTensor g (p + 2) (p + 2) :=
-      slotInsertEndoCc (I := I) (M := M) g (p + 1) Λ
+      Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g (p + 1) Λ
     let Q : ℝ := D3 + D2 + A * D2
     have hQ : 0 ≤ Q :=
       add_nonneg (add_nonneg hD3 hD2) (mul_nonneg hA hD2)
@@ -81,34 +81,34 @@ theorem exists_pureTrace_covariantJetNormSq_difference_bound
     have htrace :
         pureTrace (I := I) (M := M) g gT p -
             pureTrace (I := I) (M := M) g gU p =
-          ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D := by
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D := by
       rw [pureTrace_split (I := I) (M := M) g gT p,
         pureTrace_split (I := I) (M := M) g gU p]
       calc
-        (ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁
-              (slotInsertEndoCc (I := I) (M := M) g (p + 1)
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g (p + 1)
                 (metricComparisonDifferenceEndomorphismField (I := I) g gT)) + F₁) -
-            (ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁
-              (slotInsertEndoCc (I := I) (M := M) g (p + 1)
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g (p + 1)
                 (metricComparisonDifferenceEndomorphismField (I := I) g gU)) + F₁) =
-          ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁
-              (slotInsertEndoCc (I := I) (M := M) g (p + 1)
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g (p + 1)
                 (metricComparisonDifferenceEndomorphismField (I := I) g gT)) -
-            ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁
-              (slotInsertEndoCc (I := I) (M := M) g (p + 1)
+            OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g (p + 1)
                 (metricComparisonDifferenceEndomorphismField (I := I) g gU)) := by abel
-        _ = ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D := by
-          rw [← ccOperatorFieldComp_sub_right]
+        _ = OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D := by
+          rw [← OperatorField.ccOperatorFieldComp_sub_right]
           congr 1
           dsimp only [D, Λ]
           rw [slotInsertEndoCc_sub]
     rw [htrace]
     have hmain : covariantJetNormSq (I := I) (M := M) g 3
-        (ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D) ≤
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D) ≤
           Z * (B R * Q) ^ 2 := by
       calc
         covariantJetNormSq (I := I) (M := M) g 3
-            (ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D) ≤
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D) ≤
           C * (J3 * covariantJetNormSq (I := I) (M := M) g 2 D +
             J2 * covariantJetNormSq (I := I) (M := M) g 3 D) := by
               simpa only [J2, J3] using happ F₁ D
@@ -122,7 +122,7 @@ theorem exists_pureTrace_covariantJetNormSq_difference_bound
           ring
     calc
       covariantJetNormSq (I := I) (M := M) g 3
-          (ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D) ≤
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g (p + 2) (p + 2) p F₁ D) ≤
         Z * (B R * Q) ^ 2 := hmain
       _ = (B' R * Q) ^ 2 := by
         dsimp only [B']

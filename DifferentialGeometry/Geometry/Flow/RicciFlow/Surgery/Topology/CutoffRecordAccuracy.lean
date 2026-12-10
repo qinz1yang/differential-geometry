@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem GeometricCutoffRecord.exists_of_delta_le_of_neckRadius_le
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p q : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p q : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hdelta : p.delta (H.time i.succ) ≤ q.delta (H.time i.succ))
     (hneck : p.neckRadius (H.time i.succ) ≤ q.neckRadius (H.time i.succ))

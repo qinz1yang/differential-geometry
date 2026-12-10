@@ -8,21 +8,17 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Tensor
+namespace DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -43,23 +39,23 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 theorem continuous_riemannianFiberNormSq_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Integral.L2.SmoothCcTensor g r s) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) :
     Continuous (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)) := by
-  have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M) S
+  have hc := Integration.L2.SmoothSections.SmoothCcTensor.continuous_inner_self (I := I) (M := M) S
   refine hc.congr (fun x => ?_)
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (S.toSection x),
-    ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
+    ← Integration.L2.SmoothSections.SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem memLp_riemannianFiberNormSq_rpow
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Integral.L2.SmoothCcTensor g r s) (a : ℝ) (ha : 0 ≤ a) (p : ℝ≥0∞) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (a : ℝ) (ha : 0 ≤ a) (p : ℝ≥0∞) :
     MeasureTheory.MemLp
       (fun x => (riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)) ^ a) p
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) := by
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) := by
   have : MeasureTheory.IsFiniteMeasure
-    (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) :=
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g
   have hcont : Continuous
       (fun x => (riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)) ^ a) :=
@@ -74,18 +70,18 @@ theorem real_holder_three_nonneg
     (hf₁0 : ∀ x, 0 ≤ f₁ x) (hf₂0 : ∀ x, 0 ≤ f₂ x) (hf₃0 : ∀ x, 0 ≤ f₃ x)
     {α β γ : ℝ} (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ)
     (hABC : α⁻¹ + β⁻¹ + γ⁻¹ = 1) :
-    ∫ x, f₁ x * f₂ x * f₃ x ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) ≤
-      (∫ x, f₁ x ^ α ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g)) ^
+    ∫ x, f₁ x * f₂ x * f₃ x ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) ≤
+      (∫ x, f₁ x ^ α ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) ^
         (1 / α) *
-        ((∫ x, f₂ x ^ β ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g))
+        ((∫ x, f₂ x ^ β ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g))
           ^ (1 / β) *
-          (∫ x, f₃ x ^ γ ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g))
+          (∫ x, f₃ x ^ γ ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g))
             ^ (1 / γ)) := by
   classical
   set μ : MeasureTheory.Measure M :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g with hμ
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g with hμ
   have : MeasureTheory.IsFiniteMeasure μ :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   set α' : ℝ := (β⁻¹ + γ⁻¹)⁻¹ with hα'def
   have hβγpos : 0 < β⁻¹ + γ⁻¹ := by positivity
   have hα'pos : 0 < α' := by rw [hα'def]; positivity
@@ -179,6 +175,6 @@ theorem real_holder_three_nonneg
 
 end SecondOrderInterpInfra
 
-end DifferentialGeometry.Analysis.Sobolev.Tensor
+end DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
 end

@@ -48,16 +48,12 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Metric.Convergence
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
 
-open DifferentialGeometry.Tensor.Coordinates
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Operator
 
 section Charts
 
@@ -89,4 +85,4 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 end Time
-end DifferentialGeometry.Geometry.Metric.Convergence
+end DifferentialGeometry.Geometry.Metric.Coordinates

@@ -11,7 +11,7 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
 namespace DifferentialGeometry.Geometry.Curve
 
@@ -53,7 +53,7 @@ omit [T2Space M] in
 private theorem Ds_contMDiff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (V : (x : ℝ) → TangentSpace I (γ x))
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
-    (hi : ∀ x, DifferentialGeometry.Geometry.Curvature.velocity (I := I) γ x ≠ 0)
+    (hi : ∀ x, DifferentialGeometry.Geometry.Curve.Curvature.velocity (I := I) γ x ≠ 0)
     (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (γ x) (V x))) :
     ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
@@ -68,7 +68,7 @@ omit [T2Space M] in
 theorem iteratedDs_contMDiff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (V : (x : ℝ) → TangentSpace I (γ x))
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
-    (hi : ∀ x, DifferentialGeometry.Geometry.Curvature.velocity (I := I) γ x ≠ 0)
+    (hi : ∀ x, DifferentialGeometry.Geometry.Curve.Curvature.velocity (I := I) γ x ≠ 0)
     (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (γ x) (V x))) (m : ℕ) :
     ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
@@ -90,7 +90,7 @@ private theorem ds_inner (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     ds g γ (fun y => g.inner (γ y) (V y) (W y)) x =
       g.inner (γ x) (Ds g γ V x) (W x) +
         g.inner (γ x) (V x) (Ds g γ W x) := by
-  have hd := DifferentialGeometry.Geometry.Riemannian.Variation.inner_deriv_at
+  have hd := DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.inner_deriv_at
     (by simp : (1 : WithTop ℕ∞) ≤ ∞) g γ V W x hγ.contMDiffAt
     (chartRep_diff (I := I) γ V hV x) (chartRep_diff (I := I) γ W hW x)
   rw [ds, hd.deriv]
@@ -106,7 +106,7 @@ private theorem differentiableAt_inner_slice (g : SmoothRiemannianMetric I M) (�
     (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (γ x) (W x))) (x : ℝ) :
     DifferentiableAt ℝ (fun y => g.inner (γ y) (V y) (W y)) x :=
-  (DifferentialGeometry.Geometry.Riemannian.Variation.inner_deriv_at
+  (DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.inner_deriv_at
     (by simp : (1 : WithTop ℕ∞) ≤ ∞) g γ V W x hγ.contMDiffAt
     (chartRep_diff (I := I) γ V hV x) (chartRep_diff (I := I) γ W hW x)).differentiableAt
 
@@ -114,7 +114,7 @@ omit [T2Space M] in
 private theorem iterated_ds_inner (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (V W : (x : ℝ) → TangentSpace I (γ x))
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
-    (hi : ∀ x, DifferentialGeometry.Geometry.Curvature.velocity (I := I) γ x ≠ 0)
+    (hi : ∀ x, DifferentialGeometry.Geometry.Curve.Curvature.velocity (I := I) γ x ≠ 0)
     (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (γ x) (V x)))
     (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
@@ -170,7 +170,7 @@ theorem exists_iterated_ds_inner_bounds
     (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → ℝ → M) {J : Set ℝ}
     (hc : ∀ t ∈ J, ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x => γ x t))
     (hi : ∀ t ∈ J, ∀ x,
-      DifferentialGeometry.Geometry.Curvature.velocity (I := I) (fun y => γ y t) x ≠ 0)
+      DifferentialGeometry.Geometry.Curve.Curvature.velocity (I := I) (fun y => γ y t) x ≠ 0)
     (V W : (x t : ℝ) → TangentSpace I (γ x t))
     (hV : ∀ t ∈ J, ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (γ x t) (V x t)))
@@ -197,7 +197,7 @@ theorem exists_iterated_ds_inner_bounds
   apply Finset.sum_le_sum
   intro i hi'
   rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
-  have hinner := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt
+  have hinner := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt
     (g t) (γ x t) (iteratedDs (g t) (fun y => γ y t) i (fun y => V y t) x)
     (iteratedDs (g t) (fun y => γ y t) (m - i) (fun y => W y t) x)
   have hprod : Real.sqrt (normSq (g t) (fun y => γ y t)

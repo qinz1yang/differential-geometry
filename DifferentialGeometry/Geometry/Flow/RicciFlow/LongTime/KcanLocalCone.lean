@@ -7,16 +7,16 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology NNReal ENNReal
@@ -28,25 +28,25 @@ universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance opensSigmaCompact_O23 {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [SigmaCompactSpace X] (U : TopologicalSpace.Opens X) :
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [SigmaCompactSpace X] (U : TopologicalSpace.Opens X) :
     SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
 
 private theorem ricci_lower_of_localPull_O23 {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeModel N) (f : M → N)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (p : M) (c : ℝ)
-    (h : ∀ v : TangentSpace ThreeModel p,
-      -c * (localPullMetric (I := ThreeModel) (J := ThreeModel) g f hf).inner p v v ≤
-        ricciTensor (I := ThreeModel) (localPullMetric (I := ThreeModel) (J := ThreeModel) g f hf)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel N) (f : M → N)
+    (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f) (p : M) (c : ℝ)
+    (h : ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+      -c * (localPullMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g f hf).inner p v v ≤
+        ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (localPullMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g f hf)
           p v v) :
-    ∀ w : TangentSpace ThreeModel (f p),
-      -c * g.inner (f p) w w ≤ ricciTensor (I := ThreeModel) g (f p) w w := by
+    ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f p),
+      -c * g.inner (f p) w w ≤ ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g (f p) w w := by
   intro w
   obtain ⟨e, he⟩ := hf.isInvertible_mfderiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) p
-  have hw : mfderiv ThreeModel ThreeModel f p (e.symm w) = w := by rw [← he]; simp
+  have hw : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f p (e.symm w) = w := by rw [← he]; simp
   have := h (e.symm w)
   rw [ricciTensor_localPullMetric, localPullMetric_inner, hw] at this
   exact this
@@ -96,10 +96,10 @@ theorem ricci_lower_of_buffer
         (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) R) ∧
       ∀ z ∈ riemannianBallOf
         (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) R,
-        ∀ v : TangentSpace ThreeModel z,
-        -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * q₀ ^ 2) *
+        ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
+        -(((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace - 1 : ℕ) : ℝ) * q₀ ^ 2) *
             (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric).inner z v v ≤
-          ricciTensor (I := ThreeModel)
+          ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
             (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) z v v := by
   intro R hRrho
   set R' : ℝ := max R (rho / 2) with hR'def
@@ -114,7 +114,7 @@ theorem ricci_lower_of_buffer
     lt_min (mul_pos hAp hθ0) (pow_pos (mul_pos (half_pos hb) hsqrtA) 2)
   have hθA : θ ≤ A * θ0 := min_le_left _ _
   obtain ⟨α, hα, -, hαθ, hball⟩ :=
-    ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius hPhi hθ
+    EventData.ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius hPhi hθ
   have hαb : α ≤ b / 2 * Real.sqrt A := by
     have ht : 0 < b / 2 * Real.sqrt A := mul_pos (half_pos hb) hsqrtA
     exact (sq_le_sq₀ hα.le ht.le).1 (hαθ.trans (min_le_right _ _))
@@ -133,23 +133,23 @@ theorem ricci_lower_of_buffer
   have hAQ : 1 ≤ A * Q n := (hQ n).trans (le_mul_of_one_le_left hQp.le hA)
   have hsqrtQ : 0 < Real.sqrt (Q n) := Real.sqrt_pos.mpr hQp
   refine ⟨hn.1.of_isClosed_subset
-      (Geometry.Metric.isClosed_riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n) R)
-      (riemannianClosedBallOf_mono (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n)
+      (Geometry.Metric.isClosed_riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n) R)
+      (riemannianClosedBallOf_mono (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n)
         (hRR'.trans (le_add_of_nonneg_right hb.le))), ?_⟩
   intro z hz w
-  have hz' : z ∈ riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen))
+  have hz' : z ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen))
       (scaleMetric (Q n) hQp (L n).metric) (x n) R' :=
     le_of_lt (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hRR'))
-  have hsub : riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z (b / Real.sqrt (Q n)) ⊆
-      riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (scaleMetric (Q n) hQp (L n).metric) (x n) (R' + b) := by
-    have heq : riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z (b / Real.sqrt (Q n)) =
-        riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (scaleMetric (Q n) hQp (L n).metric) z b := by
-      rw [← riemannianClosedBallOf_scaleMetric (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (Q n) hQp]
+  have hsub : riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z (b / Real.sqrt (Q n)) ⊆
+      riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) (scaleMetric (Q n) hQp (L n).metric) (x n) (R' + b) := by
+    have heq : riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z (b / Real.sqrt (Q n)) =
+        riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) (scaleMetric (Q n) hQp (L n).metric) z b := by
+      rw [← riemannianClosedBallOf_scaleMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) (Q n) hQp]
       congr 1
       simpa only [mul_comm] using div_mul_cancel₀ b (ne_of_gt hsqrtQ)
     rw [heq]
-    exact riemannianClosedBallOf_subset_of_add_radius_le (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ hR'.le hb.le le_rfl hz'
-  have hcompact : IsCompact (riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z
+    exact riemannianClosedBallOf_subset_of_add_radius_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ hR'.le hb.le le_rfl hz'
+  have hcompact : IsCompact (riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z
       (b / Real.sqrt (Q n))) :=
     hn.1.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ z _) hsub
   have hstart' : (H n).time first ≤ s n - θ / (A * Q n) := by
@@ -190,15 +190,15 @@ theorem ricci_lower_of_buffer
     have h2 := Real.sqrt_le_sqrt (h := hnorm)
     rw [h1, Real.sqrt_sq (div_nonneg (mul_pos hAp hQp).le (sq_nonneg α))] at h2
     exact h2
-  have hR := fun v => Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := ThreeModel)
+  have hR := fun v => DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (S.metric (s n)) hroot v
   rw [hSs] at hR
   have key := ricci_lower_of_localPull_O23 (L n).metric _ _ p _ hR
   have key' := hfp ▸ key
   have hw := key' w
-  rw [scaleMetric_inner (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)), ricciTensor_scaleMetric (I := ThreeModel) (M := ↥((G n).terminalRegularOpen))]
-  have hfin : (((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ)) = 2 := by simp
-  have hfin3 : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by simp
+  rw [scaleMetric_inner (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen)), ricciTensor_scaleMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := ↥((G n).terminalRegularOpen))]
+  have hfin : (((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace - 1 : ℕ) : ℝ)) = 2 := by simp
+  have hfin3 : ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℕ) : ℝ) = 3 := by simp
   rw [hfin]
   rw [hfin3] at hw
   calc -(2 * q₀ ^ 2) * (Q n * (L n).metric.inner z w w)
@@ -249,7 +249,7 @@ theorem hvol_of_buffer_centre
     {κ a₀ : ℝ} (hκ : 0 < κ) (ha₀ : 0 < a₀)
     (hvx : ∀ᶠ n in atTop, ∀ b : ℝ, 0 < b → b ≤ a₀ →
       ENNReal.ofReal (κ * b ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel (G n).terminalRegularOpen
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G n).terminalRegularOpen
           (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             (x n) b)) :
@@ -257,11 +257,11 @@ theorem hvol_of_buffer_centre
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R ∧ a ^ 4 * J ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf
         (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) r,
-        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure ThreeModel (G n).terminalRegularOpen
+        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G n).terminalRegularOpen
           (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a) :=
-  normalized_ball_volume_of_centre (I := ThreeModel) (M := fun n => (G n).terminalRegularOpen)
+  normalized_ball_volume_of_centre (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := fun n => (G n).terminalRegularOpen)
     (fun n => scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) x hκ ha₀ hvx
     (ricci_lower_of_buffer Phi hPhi H s G L hinit x q Q hq hqQ hQ hderiv hfinal hpinch
       hpinchFinal hrho hbuffer)
@@ -314,23 +314,23 @@ theorem exists_normalized_terminal_pointed_convergence_kcan
     {κ a₀ : ℝ} (hκ : 0 < κ) (ha₀ : 0 < a₀)
     (hvx : ∀ᶠ n in atTop, ∀ b : ℝ, 0 < b → b ≤ a₀ →
       ENNReal.ofReal (κ * b ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel (G n).terminalRegularOpen
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G n).terminalRegularOpen
           (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             (x n) b)) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := (G n).terminalRegularOpen
             basepoint := x n
             metric := scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric } }
     ∃ (f : ℕ → ℕ), StrictMono f ∧
       ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
-      ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-        (F : PointedRiemannianConvergenceMaps X.connectedComponent P f),
-        let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint
+      ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent P f),
+        let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint
         let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i)
         let F' := F.liftTargetOpen U hp
-        ∃ M : MetricConvergenceData F',
+        ∃ M : Convergence.MetricConvergenceData F',
         metricScalarAt P.metric P.basepoint = 1 ∧
         (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
         (∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho) ∧
@@ -338,27 +338,27 @@ theorem exists_normalized_terminal_pointed_convergence_kcan
           IsCompact (riemannianClosedBallOf P.metric P.basepoint R)) ∧
         (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint (r n) ⊆
           F'.target n) ∧
-        ∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ z ∈ F'.source n, ∀ v : TangentSpace ThreeModel z,
+        ∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ z ∈ F'.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           (1 - eps) * P.metric.inner z v v ≤
             (X.obj (f n)).metric.inner (F'.map n z)
-              (mfderiv ThreeModel ThreeModel (F'.map n) z v)
-              (mfderiv ThreeModel ThreeModel (F'.map n) z v) ∧
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) z v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) z v) ∧
           (X.obj (f n)).metric.inner (F'.map n z)
-              (mfderiv ThreeModel ThreeModel (F'.map n) z v)
-              (mfderiv ThreeModel ThreeModel (F'.map n) z v) ≤
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) z v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) z v) ≤
             (1 + eps) * P.metric.inner z v v := by
   have hvol : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ J : ℝ, 0 ≤ J →
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R ∧ a ^ 4 * J ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf
         (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) r,
-        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure ThreeModel (G n).terminalRegularOpen
+        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G n).terminalRegularOpen
           (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a) :=
     hvol_of_buffer_centre Phi hPhi H s G L hinit x q Q hq hqQ hQ hderiv hfinal hpinch
       hpinchFinal hrho hbuffer hκ ha₀ hvx
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hM, hradial, hcompactP, hcapture, hbounds⟩ :=
-    ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces
+    EventData.ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces
       Phi hPhi (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) s G L hinit
       x q Q hq hqQ hQ (fun n j _ => hderiv n j) hfinal (fun n j _ => hpinch n j)
       hpinchFinal hrho (by
@@ -369,7 +369,7 @@ theorem exists_normalized_terminal_pointed_convergence_kcan
         obtain ⟨first, htrace, hstart⟩ := hn.2.2
         exact ⟨hn.1, hn.2.1, first, Fin.le_last first, htrace, hstart⟩) hvol
   have hbase : metricScalarAt P.metric P.basepoint = 1 :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M hM (by
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_base_eq_of_metricCG_canonical_domains M hM (by
       intro n
       change metricScalarAt (scaleMetric (Q (f n)) (zero_lt_one.trans_le (hQ (f n)))
         (L (f n)).metric) (x (f n)) = 1

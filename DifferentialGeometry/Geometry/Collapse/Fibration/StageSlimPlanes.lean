@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -19,8 +18,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
 
@@ -48,7 +47,7 @@ theorem slim_normal_of_rank
           (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
         (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -59,7 +58,7 @@ theorem slim_normal_of_rank
         cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p →
       sgpNormalSpec P eg (LinearMap.range (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i
         sgn c zsgn zc) ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p) :
-          ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) i.1 q :=
+          ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) i.1 q :=
   hrk
 
 open Classical in
@@ -99,7 +98,7 @@ theorem slimStagePlanes_of_row
           (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
         (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -132,7 +131,7 @@ theorem slimStagePlanes_of_row
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) q =
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
-  let D : StagePlaneData X (BlockSpace
+  let D : StagePlaneData X (DifferentialGeometry.Geometry.Metric.BlockSpace
       (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ
       P.toLocalChartFamily.slim.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) :=
@@ -146,7 +145,7 @@ theorem slimStagePlanes_of_row
         (zcf (ref ⟨x, hx⟩)))
         ((P.slim.centre (ref ⟨x, hx⟩).1 ((Set.Finite.mem_toFinset _).mp (ref ⟨x, hx⟩).2)).coord
           (pre ⟨x, hx⟩)) : ℝ →ₗ[ℝ]
-              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
     fun x hx => D.plane_of_mem hx
   have hpoint := fun x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2) =>
     point P.toLocalChartFamily P.zero hΔ hΛ hLΛ (ref ⟨x, hx⟩) (sgnf _) (cf _) (zsgnf _)

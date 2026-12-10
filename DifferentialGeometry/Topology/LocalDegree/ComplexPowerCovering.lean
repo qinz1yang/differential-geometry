@@ -20,7 +20,7 @@ noncomputable section
 
 open Set Metric Filter
 open scoped Topology unitInterval
-open DifferentialGeometry.MetricGeometry.CloudCounterexample (realPlaneIso)
+open DifferentialGeometry.Geometry.Metric (realPlaneIso)
 
 namespace DifferentialGeometry.Topology
 

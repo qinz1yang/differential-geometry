@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -26,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem eventually_stage_ray_necks_of_timeCore
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime) (hε : ε ≤ coneAccuracy)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
@@ -35,7 +35,7 @@ theorem eventually_stage_ray_necks_of_timeCore
     (r : ℕ → ℝ) (htime : ∀ i, 2 * r i ^ 2 < (t i : ℝ))
     (hsmall : ∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory
       (t i) (p i) (r i))
-    (hvol : ∀ i, ENNReal.ofReal (Awork⁻¹ * r i ^ 3) ≤ ballVolume
+    (hvol : ∀ i, ENNReal.ofReal (Awork⁻¹ * r i ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       ((F.tower.history (idx i)).toHistory.stageMetric
         ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i))
     (htlim : Tendsto (fun i => (t i : ℝ)) atTop atTop)
@@ -48,15 +48,15 @@ theorem eventually_stage_ray_necks_of_timeCore
     let stage := fun i => (F.tower.history (idx i)).toHistory.stageAt (t i)
     let metric := fun i => (F.tower.history (idx i)).toHistory.stageMetric
       ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun i =>
           { M := (stage i).Carrier
             basepoint := anchor i
             metric := scaleMetric (Q i) (hQ i) (metric i) } }
     ∀ (σ : ℕ → ℕ), StrictMono σ →
-    ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-      (maps : PointedRiemannianConvergenceMaps X Pl σ)
-      (M : MetricConvergenceData maps),
+    ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (maps : Convergence.PointedRiemannianConvergenceMaps X Pl σ)
+      (M : Convergence.MetricConvergenceData maps),
       (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
       (∀ R : ℝ, 0 ≤ R → R < rho →
         IsCompact (riemannianClosedBallOf Pl.metric Pl.basepoint R)) →
@@ -81,10 +81,10 @@ theorem eventually_stage_ray_necks_of_timeCore
       (∀ᶠ v : Ico (0 : ℝ) rho in
           comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
         ∀ᶠ n in atTop,
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (X.obj (σ n)).metric ε C1 C2 (γ n v),
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (X.obj (σ n)).metric ε C1 C2 (γ n v),
             W.capTubeHasNeckChart ε ∧
-              ∃ neck : Geometry.Neck.SpatialLocalNeck (X.obj (σ n)).metric ε (γ n v) W.domain.carrier,
-                W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck neck) ∧
+              ∃ neck : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalNeck (X.obj (σ n)).metric ε (γ n v) W.domain.carrier,
+                W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck neck) ∧
       ∀ᶠ v : Ico (0 : ℝ) rho in
           comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
         Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
@@ -103,10 +103,10 @@ theorem eventually_stage_ray_necks_of_timeCore
   have hsource : ∀ᶠ v : Ico (0 : ℝ) rho in
       comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
       ∀ᶠ n in atTop,
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (X.obj (σ n)).metric ε C1 C2 (γ n v),
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (X.obj (σ n)).metric ε C1 C2 (γ n v),
           W.capTubeHasNeckChart ε ∧
-            ∃ neck : Geometry.Neck.SpatialLocalNeck (X.obj (σ n)).metric ε (γ n v) W.domain.carrier,
-              W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck neck := by
+            ∃ neck : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalNeck (X.obj (σ n)).metric ε (γ n v) W.domain.carrier,
+              W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck neck := by
     have hvpos : ∀ᶠ v : Ico (0 : ℝ) rho in
         comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho), 0 < (v : ℝ) :=
       (tendsto_comap : Tendsto (Subtype.val : Ico (0 : ℝ) rho → ℝ) _ (𝓝 rho)).eventually
@@ -166,7 +166,7 @@ theorem eventually_stage_ray_necks_of_timeCore
   have hhighNorm : Tendsto (fun n =>
       metricScalarAt (X.obj (σ n)).metric (γ n (ell n))) atTop atTop := by
     exact hhigh.congr fun n => (hnorm n (ell n)).symm
-  exact eventually_spatial_neck_on_limit_ray_of_source_necks M hcanonical halpha halphaSmall
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_spatial_neck_on_limit_ray_of_source_necks M hcanonical halpha halphaSmall
     ell hell hcompact γ hstart hmin ray hconv hhighNorm hblow
     (hsource.mono fun v hv => hv.mono fun n hn _hR => by
       obtain ⟨_W, _hchart, neck, _hneck⟩ := hn

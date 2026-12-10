@@ -13,12 +13,12 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
+open DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -51,9 +51,9 @@ theorem edgeCylinderProductChart_of_carrier {N W : Type} [MetricSpace N] [Charte
   let _ := splittingFactorChartedSpace G hk hnorm e
   let _ := splittingFactor_isManifold_one G hk hnorm e
   obtain ⟨S, mS, cS, iS, hc, hconn, ho, φ, hφ, hφs, -, ⟨ψ, hψ⟩, κ, hκ, hsecS, hR⟩ :=
-    surfaceFactor_smoothCarrier_oriented_noncompact G hk hnorm hsec oN e
-  obtain ⟨Θ, he, hpull⟩ := exists_edgeCylinderProductChart G hk hnorm hsec e φ hφ hφs κ hκ
+    Collapse.surfaceFactor_smoothCarrier_oriented_noncompact G hk hnorm hsec oN e
+  obtain ⟨Θ, he, hpull⟩ := Collapse.exists_edgeCylinderProductChart G hk hnorm hsec e φ hφ hφs κ hκ
   refine ⟨S, mS, cS, iS, ψ, κ, Θ, hc, hconn, ho, hsecS, hR, fun p => ?_, hpull⟩
   rw [he, hψ]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Splitting

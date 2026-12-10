@@ -15,22 +15,18 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
-  (metricDiffAt metricDiffSq metricDiffSq_def tensorInnerPointwise
-    tensorInnerPointwise_eq_inner0S traceNormSq_le)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (metricDiffAt metricDiffSq metricDiffSq_def traceNormSq_le)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS (tensorInnerPointwise_eq_inner0S)
 
 open Bundle _root_.Manifold MeasureTheory Set
-open _root_.DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -97,7 +93,7 @@ end Density
 section Dissipation
 
 def forwardUniqueDissipation (g₁ : Real → SmoothRiemannianMetric I M)
-    (Sfield : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Sfield : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (t : Real) : Real :=
   ∫ x, normSq0S (I := I) (g₁ t) x 5 (metricNabla0S (I := I) (g₁ t) Sfield x)
@@ -105,7 +101,7 @@ def forwardUniqueDissipation (g₁ : Real → SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem dissipation_nonneg (g₁ : Real → SmoothRiemannianMetric I M)
-    (Sfield : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Sfield : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (t : Real) :
     0 ≤ forwardUniqueDissipation (I := I) (M := M) g₁ Sfield t :=
@@ -126,7 +122,7 @@ end RicciDiff
 section RateSplit
 
 def rateRest (g₁ g₂ : Real → SmoothRiemannianMetric I M)
-    (Adot : Real → (x : M) → Tensor0SSpace 3 I x) (t : Real) (x : M) : Real :=
+    (Adot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x) (t : Real) (x : M) : Real :=
   (movingReact0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x)
       (metricDiffAt (I := I) (g₁ t) (g₂ t) x) +
     2 * inner0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x)
@@ -142,8 +138,8 @@ def rateRest (g₁ g₂ : Real → SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 theorem rateIntegrand_eq (g₁ g₂ : Real → SmoothRiemannianMetric I M)
-    (Adot : Real → (x : M) → Tensor0SSpace 3 I x)
-    (Sdot : Real → (x : M) → Tensor0SSpace 4 I x) (t : Real) (x : M) :
+    (Adot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x)
+    (Sdot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x) (t : Real) (x : M) :
     forwardUniqueDensityDot (I := I) g₁ g₂ Adot Sdot t x +
         (1 / 2 : Real) * traceTimeDerivMetric (I := I) g₁ t x *
           forwardUniqueDensity (I := I) g₁ g₂ t x =
@@ -165,12 +161,12 @@ section SPart
 
 theorem sPart_le
     (g₁ g₂ : Real → SmoothRiemannianMetric I M)
-    (Sdot : Real → (x : M) → Tensor0SSpace 4 I x)
-    (Sfield : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Sdot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
+    (Sfield : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
-    (U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (U : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5)
-    (rem : (x : M) → Tensor0SSpace 4 I x)
+    (rem : (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
     {t ε C_U C_rem : Real} (hε : 0 < ε)
     (hcar : ∀ x, Sfield x = rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)
     (hSdec : ∀ x, Sdot t x =
@@ -182,28 +178,28 @@ theorem sPart_le
       C_rem * forwardUniqueDensity (I := I) g₁ g₂ t x)
     (hilap : Integrable (fun x => inner0S (I := I) (g₁ t) x 4
         (roughLap0SField (I := I) (g₁ t) Sfield x) (Sfield x))
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
     (hidiv : Integrable (fun x => inner0S (I := I) (g₁ t) x 4
         (covDiv0SField (I := I) (g₁ t) U x) (Sfield x))
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
     (hirem : Integrable (fun x => inner0S (I := I) (g₁ t) x 4 (rem x) (Sfield x))
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
     (hinab : Integrable (fun x => inner0S (I := I) (g₁ t) x 5
         (metricNabla0S (I := I) (g₁ t) Sfield x) (U x))
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
     (hidis : Integrable (fun x => normSq0S (I := I) (g₁ t) x 5
         (metricNabla0S (I := I) (g₁ t) Sfield x))
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
     (hidens : Integrable (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t))) :
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t))) :
     (∫ x, 2 * inner0S (I := I) (g₁ t) x 4 (Sdot t x)
         (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (g₁ t))) ≤
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t))) ≤
       (ε - 2) * forwardUniqueDissipation (I := I) (M := M) g₁ Sfield t +
         (ε⁻¹ * C_U + C_rem + 1) * forwardUniqueEnergy (I := I) (M := M) g₁ g₂ t := by
   classical
   rw [forwardUniqueDissipation, forwardUniqueEnergy, riemannianMeasureFamily_def]
-  set μ := riemannianVolumeMeasure (I := I) (M := M) (g₁ t) with hμ
+  set μ := Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t) with hμ
   have hsplitPt : ∀ x, 2 * inner0S (I := I) (g₁ t) x 4 (Sdot t x)
         (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x) =
       2 * inner0S (I := I) (g₁ t) x 4
@@ -268,7 +264,7 @@ theorem sPart_le
         ε * normSq0S (I := I) (g₁ t) x 5 (metricNabla0S (I := I) (g₁ t) Sfield x) +
           ε⁻¹ * C_U * forwardUniqueDensity (I := I) g₁ g₂ t x := by
       intro x
-      refine le_trans (neg_two_mul_inner0S_le (I := I) (g₁ t) x 5 _ _ hε) ?_
+      refine le_trans (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.neg_two_mul_inner0S_le (I := I) (g₁ t) x 5 _ _ hε) ?_
       have hmul : ε⁻¹ * normSq0S (I := I) (g₁ t) x 5 (U x) ≤
           ε⁻¹ * (C_U * forwardUniqueDensity (I := I) g₁ g₂ t x) :=
         mul_le_mul_of_nonneg_left (hU x) (by positivity)
@@ -328,8 +324,8 @@ section RestPart
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem rateRest_le (g₁ g₂ : Real → SmoothRiemannianMetric I M)
-    (Adot : Real → (x : M) → Tensor0SSpace 3 I x)
-    (Sfield : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Adot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x)
+    (Sfield : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     {t δ C_A C_R C_Ric C_V : Real} (hδ : 0 < δ)
     (hreact : ∀ x,
@@ -357,7 +353,7 @@ theorem rateRest_le (g₁ g₂ : Real → SmoothRiemannianMetric I M)
   have hhdot : normSq0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x) =
       4 * normSq0S (I := I) (g₁ t) x 2
         (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x) := by
-    rw [metricDiffDot, normSq0S_smul]
+    rw [metricDiffDot, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]
     ring
   have hh : 2 * inner0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x)
         (metricDiffAt (I := I) (g₁ t) (g₂ t) x) ≤
@@ -377,7 +373,7 @@ theorem rateRest_le (g₁ g₂ : Real → SmoothRiemannianMetric I M)
       (δ * C_A + δ⁻¹) * forwardUniqueDensity (I := I) g₁ g₂ t x +
         δ * C_A * normSq0S (I := I) (g₁ t) x 5
           (metricNabla0S (I := I) (g₁ t) Sfield x) := by
-    refine le_trans (two_mul_inner0S_le (I := I) (g₁ t) x 3 _ _ hδ) ?_
+    refine le_trans (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.two_mul_inner0S_le (I := I) (g₁ t) x 3 _ _ hδ) ?_
     have hc : normSq0S (I := I) (g₁ t) x 3 (connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) =
         connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x := (connectionDifferenceSq_def (I := I) _ _ x).symm
     have hcle := connectionDifferenceSq_le_dens (I := I) g₁ g₂ t x
@@ -416,8 +412,8 @@ theorem rateRest_le (g₁ g₂ : Real → SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem intRateRest_le (g₁ g₂ : Real → SmoothRiemannianMetric I M)
-    (Adot : Real → (x : M) → Tensor0SSpace 3 I x)
-    (Sfield : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Adot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x)
+    (Sfield : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     {t δ C_A C_R C_Ric C_V : Real} (hδ : 0 < δ)
     (hreact : ∀ x,
@@ -436,19 +432,19 @@ theorem intRateRest_le (g₁ g₂ : Real → SmoothRiemannianMetric I M)
         normSq0S (I := I) (g₁ t) x 5 (metricNabla0S (I := I) (g₁ t) Sfield x)))
     (hvol : ∀ x, (1 / 2 : Real) * traceTimeDerivMetric (I := I) g₁ t x ≤ C_V)
     (hirest : Integrable (fun x => rateRest (I := I) g₁ g₂ Adot t x)
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
     (hidis : Integrable (fun x => normSq0S (I := I) (g₁ t) x 5
         (metricNabla0S (I := I) (g₁ t) Sfield x))
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)))
     (hidens : Integrable (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
-      (riemannianVolumeMeasure (I := I) (M := M) (g₁ t))) :
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t))) :
     (∫ x, rateRest (I := I) g₁ g₂ Adot t x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (g₁ t))) ≤
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t))) ≤
       (C_R + 4 * C_Ric + 1 + δ * C_A + δ⁻¹ + C_V) *
           forwardUniqueEnergy (I := I) (M := M) g₁ g₂ t +
         δ * C_A * forwardUniqueDissipation (I := I) (M := M) g₁ Sfield t := by
   rw [forwardUniqueEnergy, forwardUniqueDissipation, riemannianMeasureFamily_def]
-  set μ := riemannianVolumeMeasure (I := I) (M := M) (g₁ t) with hμ
+  set μ := Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t) with hμ
   have hI : Integrable (fun x =>
       (C_R + 4 * C_Ric + 1 + δ * C_A + δ⁻¹ + C_V) *
           forwardUniqueDensity (I := I) g₁ g₂ t x +
@@ -466,13 +462,13 @@ section Capstone
 
 theorem forwardUniqueRate_le
     (g₁ g₂ : Real → SmoothRiemannianMetric I M)
-    (Adot : Real → (x : M) → Tensor0SSpace 3 I x)
-    (Sdot : Real → (x : M) → Tensor0SSpace 4 I x)
-    (Sfield : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Adot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x)
+    (Sdot : Real → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
+    (Sfield : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
-    (U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (U : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5)
-    (rem : (x : M) → Tensor0SSpace 4 I x)
+    (rem : (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
     {t ε δ C_A C_R C_Ric C_V C_U C_rem : Real}
     (hε : 0 < ε) (hδ : 0 < δ) (habs : δ * C_A + ε ≤ 1)
     (hcar : ∀ x, Sfield x = rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)

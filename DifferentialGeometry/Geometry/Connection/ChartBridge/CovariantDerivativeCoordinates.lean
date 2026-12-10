@@ -14,16 +14,11 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold Set DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity
 open scoped Manifold _root_.Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [InnerProductSpace Real E]
@@ -39,25 +34,25 @@ variable [I.Boundaryless]
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem nablaRicChartComp
     (g : SmoothRiemannianMetric I M)
-    (Ric : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Ric : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hRic : ∀ y : M, Ric y = metricRicciAt (I := I) g y)
     (α : M) (K : Fin 3 → Fin (Module.finrank Real E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     metricNabla0S (I := I) g Ric x
-        (fun a : Fin 3 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K a) x) =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) (K 0)
+        (fun a : Fin 3 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K a) x) =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) (K 0)
           (chartRicciTensor (I := I) g α (K 1) (K 2))
           (extChartAt I α x) -
         ∑ m : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) g α (K 0) (K 1) m (extChartAt I α x) *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α (K 0) (K 1) m (extChartAt I α x) *
             chartRicciTensor (I := I) g α m (K 2) (extChartAt I α x) -
         ∑ m : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) g α (K 0) (K 2) m (extChartAt I α x) *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α (K 0) (K 2) m (extChartAt I α x) *
             chartRicciTensor (I := I) g α (K 1) m (extChartAt I α x) := by
   classical
   let V : Fin 2 → (y : M) → TangentSpace I y :=
-    fun q y => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K q.succ) y
+    fun q y => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K q.succ) y
   let f : M → Real := fun y => Ric y (fun q : Fin 2 => V q y)
   let gE : E → Real := chartRicciTensor (I := I) g α (K 1) (K 2)
   let y₀ : E := extChartAt I α x
@@ -65,7 +60,7 @@ theorem nablaRicChartComp
     exists_globalSmooth_chartBasisVec_ext_alpha (I := I) α (K 0) hx
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) := ⟨Xext, hXext⟩
-  have hXx : X x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 0) x := by
+  have hXx : X x = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K 0) x := by
     exact hXeq x hxU
   have hxbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
@@ -75,17 +70,17 @@ theorem nablaRicChartComp
           TotalSpace E (TangentSpace I : M → Type _))) x := by
     intro q
     exact
-      ((DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α (K q.succ)) x hxbase).contMDiffAt
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α (K q.succ)) x hxbase).contMDiffAt
         ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hxbase)
   have hpair : MDifferentiableAt I 𝓘(Real, Real) f x := by
     exact
-      (tensor0SField_eval_cmdAt_slots (I := I) Ric V hV_at).mdifferentiableAt
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SField_eval_cmdAt_slots (I := I) Ric V hV_at).mdifferentiableAt
         (by simp)
   have hV : ∀ q : Fin 2, MDiffAt (T% (V q)) x :=
     fun q => (hV_at q).mdifferentiableAt (by simp)
   have hVmodel : ∀ q : Fin 2,
       DifferentiableWithinAt Real
-        (TensorLieDeriv.tangentFieldModelInChart
+        (TensorNabla.tangentFieldModelInChart
           (𝕜 := Real) (I := I) x (V q))
         (Set.range I) (extChartAt I x x) :=
     fun q =>
@@ -95,7 +90,7 @@ theorem nablaRicChartComp
       MDifferentiableAt I 𝓘(Real, Real)
         (fun p : M =>
           (Module.finBasis Real E).coord i
-            (TensorLieDeriv.tangentFieldModelInChart
+            (TensorNabla.tangentFieldModelInChart
               (𝕜 := Real) (I := I) x (V q) (extChartAt I x p))) x :=
     fun q i =>
       tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
@@ -105,7 +100,7 @@ theorem nablaRicChartComp
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s := 2) (metricCov (I := I) g) X V Ric x hpair hV hVmodel hcoord
   have hslots :
-      (fun a : Fin 3 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K a) x) =
+      (fun a : Fin 3 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K a) x) =
         Fin.cons (X x) (fun q : Fin 2 => V q x) := by
     funext a
     refine Fin.cases ?_ (fun q => ?_) a
@@ -113,19 +108,19 @@ theorem nablaRicChartComp
     · rfl
   have hleft :
       metricNabla0S (I := I) g Ric x
-          (fun a : Fin 3 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K a) x) =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (fun a : Fin 3 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K a) x) =
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 (metricCov (I := I) g) X Ric x (fun q : Fin 2 => V q x) := by
     rw [metricNabla0S_apply, hslots]
     exact
-      totalNabla0SFun_apply_section
+      TensorNabla.Iterated.totalNabla0SFun_apply_section
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 (metricCov (I := I) g) X Ric x (fun q : Fin 2 => V q x)
   have hVslots : ∀ y : M,
       (fun q : Fin 2 => V q y) =
         vec2 (I := I)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 1) y)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 2) y) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K 1) y)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K 2) y) := by
     intro y
     funext q
     fin_cases q <;> rfl
@@ -167,37 +162,37 @@ theorem nablaRicChartComp
     rw [hy, (extChartAt I α).right_inv hyTarget]
   have hderiv :
       mvfderiv (I := I) f x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 0) x) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) (K 0) gE y₀ := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K 0) x) =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) (K 0) gE y₀ := by
     change
       (mfderiv I 𝓘(Real) f x : TangentSpace I x →L[Real] Real)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 0) x) =
-        (fderiv Real gE y₀) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (K 0))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K 0) x) =
+        (fderiv Real gE y₀) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (K 0))
     rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt
       (I := I) α hpair hxchart hxint (K 0)]
     change
       (fderiv Real (scalarOnE (I := I) α f) y₀)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (K 0)) =
-        (fderiv Real gE y₀) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (K 0))
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (K 0)) =
+        (fderiv Real gE y₀) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (K 0))
     rw [hscalar.fderiv_eq (𝕜 := Real)]
   have hderivX :
       mvfderiv (I := I) f x (X x) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) (K 0) gE y₀ := by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) (K 0) gE y₀ := by
     rw [hXx, hderiv]
   have hcov : ∀ q : Fin 2,
       ((metricCov (I := I) g) (V q) x) (X x) =
         ∑ m : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x := by
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m x := by
     intro q
     rw [hXx]
     change
       (leviCivitaConnection (I := I) g).toFun
-          (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K q.succ) y) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 0) x) =
+          (fun y : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K q.succ) y) x
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (K 0) x) =
         ∑ m : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m x
     exact
       leviCivitaConnection_chartBasisVec_alpha_basis_apply
         (I := I) g α (K 0) (K q.succ) hx
@@ -206,7 +201,7 @@ theorem nablaRicChartComp
           (Function.update (fun r : Fin 2 => V r x) q
             (((metricCov (I := I) g) (V q) x) (X x))) =
         ∑ m : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ *
             chartRicciTensor (I := I) g α
               (if q = 0 then m else K 1)
               (if q = 1 then m else K 2) y₀ := by
@@ -216,30 +211,30 @@ theorem nablaRicChartComp
       Ric x
           (Function.update (fun r : Fin 2 => V r x) q
             (∑ m : Fin (Module.finrank Real E),
-              chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x)) =
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m x)) =
         (Ric x).toMultilinearMap
           (Function.update (fun r : Fin 2 => V r x) q
             (∑ m : Fin (Module.finrank Real E),
-              chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x)) from rfl]
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m x)) from rfl]
     rw [MultilinearMap.map_update_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [MultilinearMap.map_update_smul]
     rw [show
       (Ric x).toMultilinearMap
           (Function.update (fun r : Fin 2 => V r x) q
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x)) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m x)) =
         Ric x
           (Function.update (fun r : Fin 2 => V r x) q
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x)) from rfl]
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m x)) from rfl]
     have hupd :
         Function.update (fun r : Fin 2 => V r x) q
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m x) =
           vec2 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
               (if q = 0 then m else K 1) x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α
               (if q = 1 then m else K 2) x) := by
       funext r
       fin_cases q <;> fin_cases r <;>

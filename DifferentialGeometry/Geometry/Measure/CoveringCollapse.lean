@@ -36,7 +36,7 @@ noncomputable section
 
 open Set Function MeasureTheory
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -71,7 +71,7 @@ theorem nat_mul_volume_ball_le_of_short_deck_displacement
     (N : ℝ≥0∞) * riemannianVolumeMeasure J Y h (riemannianBallOf h (p x) R) ≤
       riemannianVolumeMeasure I X g (riemannianBallOf g x (R + ((N - 1 : ℕ) : ℝ) * δ)) := by
   let V : TopologicalSpace.Opens X := ⟨riemannianBallOf g x R,
-    isOpen_lt (Riemannian.continuous_riemannianEDist g x) continuous_const⟩
+    isOpen_lt (Comparison.Distance.continuous_riemannianEDist g x) continuous_const⟩
   have hmetric (y : X) (v w : TangentSpace I y) :
       g.inner y v w = h.inner (p y) (mfderiv I J p y v) (mfderiv I J p y w) := by
     rw [← hpull, localPullMetric_inner]

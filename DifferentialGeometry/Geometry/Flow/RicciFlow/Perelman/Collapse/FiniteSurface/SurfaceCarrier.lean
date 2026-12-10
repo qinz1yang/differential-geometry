@@ -13,13 +13,13 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
+open DifferentialGeometry.Geometry.Metric.Splitting DifferentialGeometry.Manifold
   DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -51,7 +51,7 @@ private theorem smoothCarrier_surface_of_nonneg_metric {Z : Type u} [MetricSpace
             Nonempty (S ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
               (Nonempty (S ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) ∧
                 ∀ (x : S) (v w : TangentSpace (𝓡 2) x), κ.sectionalCurvature x v w = 0)) := by
-  let L := splittingSurfaceModelEquiv
+  let L := Collapse.splittingSurfaceModelEquiv
   let ZE := LinearModelChange Z L
   let _ : IsManifold (𝓡 2) ((k + 2 : ℕ) : ℕ∞ω) ZE := LinearModelChange.isManifold L
   let φ₀ : Diffeomorph (𝓡 2) 𝓘(ℝ, P) ZE Z ((k + 2 : ℕ) : ℕ∞ω) :=
@@ -63,9 +63,9 @@ private theorem smoothCarrier_surface_of_nonneg_metric {Z : Type u} [MetricSpace
     TopologicalSpace.metrizableSpace_of_t3_secondCountable ZE
   let _ : MetricSpace ZE := TopologicalSpace.metrizableSpaceMetric ZE
   obtain ⟨s, A, -, -, ⟨f, -, -⟩, -⟩ :=
-    exists_smoothCarrier_metric_with_derivative_orders (E := E2) (X := ZE) (K := k + 1)
+    Compactness.CheegerGromov.Limit.SmoothCarrier.exists_smoothCarrier_metric_with_derivative_orders (E := E2) (X := ZE) (K := k + 1)
       (by omega) hE
-  let S := SmoothCarrier A
+  let S := Compactness.CheegerGromov.Limit.SmoothCarrier A
   let Φ : Diffeomorph (𝓡 2) 𝓘(ℝ, P) S Z ((k + 2 : ℕ) : ℕ∞ω) := f.trans φ₀
   have hS : IsManifold (𝓡 2) ((k + 1 + 1 : ℕ) : ℕ∞ω) S :=
     IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
@@ -76,8 +76,8 @@ private theorem smoothCarrier_surface_of_nonneg_metric {Z : Type u} [MetricSpace
   have hn2 : (2 : ℕ∞ω) ≤ ((k + 1 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 2 ≤ k + 1 by omega)
   have hsecS : ∀ (x : S) (v w : TangentSpace (𝓡 2) x), 0 ≤ κ.sectionalCurvature x v w := by
     intro x v w
-    have hcurv := sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross κ h' hn2 hn2
-      (DifferentialGeometry.PartialDiffeomorph.ofLE Φ.toPartialDiffeomorph
+    have hcurv := Curvature.sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross κ h' hn2 hn2
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Φ.toPartialDiffeomorph
         (by exact_mod_cast (show 3 ≤ k + 2 by omega)))
       (fun q _ v' w' => hκ q v' w') (mem_univ x) v w
     exact hcurv.symm ▸ hsecZ _ _ _
@@ -128,10 +128,10 @@ theorem surfaceFactor_smoothCarrier {N W : Type u} [MetricSpace N] [ChartedSpace
   have hk2 : 2 ≤ k := by exact_mod_cast hk
   obtain ⟨-, hcZ, hconnZ, -⟩ := surfaceFactor_of_exactSplitting G hk hnorm hsec hD e
   have hsecZ : ∀ (x : Z) (v w : TangentSpace 𝓘(ℝ, P) x),
-      0 ≤ (inducedMetricNat G hk hnorm e).sectionalCurvature x v w :=
-    fun x v w => inducedMetric_sectionalCurvature_nonneg G hk hnorm e hsec x v w
+      0 ≤ (Collapse.inducedMetricNat G hk hnorm e).sectionalCurvature x v w :=
+    fun x v w => Curvature.inducedMetric_sectionalCurvature_nonneg G hk hnorm e hsec x v w
   obtain ⟨S, mS, cS, iS, hcS, hconnS, φ, hφ, hφs, κ, hinner, hsecS, hclass⟩ :=
-    smoothCarrier_surface_of_nonneg_metric (inducedMetricNat G hk hnorm e) hk2 hsecZ
+    smoothCarrier_surface_of_nonneg_metric (Collapse.inducedMetricNat G hk hnorm e) hk2 hsecZ
   exact ⟨S, mS, cS, iS, hcS, hconnS, φ, hφ, hφs, κ, hinner, hsecS, hclass⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

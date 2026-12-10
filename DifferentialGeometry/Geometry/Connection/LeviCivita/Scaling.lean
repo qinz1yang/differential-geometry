@@ -8,8 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -86,29 +84,29 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricSharp_scaleMetric_smul
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
     (alpha : Module.Dual Real (TangentSpace I x)) :
-    metricSharp (I := I) (scaleMetric (I := I) c hc g) x (c • alpha) =
-      metricSharp (I := I) g x alpha := by
-  apply metricFlatLinear_injective (I := I) g x
+    DifferentialGeometry.Geometry.Metric.metricSharp (I := I) (scaleMetric (I := I) c hc g) x (c • alpha) =
+      DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha := by
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext w
-  simp only [metricFlatLinear_apply]
-  have hraw := inner_metricSharp (I := I)
+  simp only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
+  have hraw := DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I)
     (scaleMetric (I := I) c hc g) x (c • alpha) w
   have hscaled :
       c * g.inner x
-          (metricSharp (I := I) (scaleMetric (I := I) c hc g) x (c • alpha)) w =
+          (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) (scaleMetric (I := I) c hc g) x (c • alpha)) w =
         c * alpha w := by
     simpa [scaleMetric_inner, smul_eq_mul] using hraw
   have hcancel :
       g.inner x
-          (metricSharp (I := I) (scaleMetric (I := I) c hc g) x (c • alpha)) w =
+          (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) (scaleMetric (I := I) c hc g) x (c • alpha)) w =
         alpha w :=
     mul_left_cancel₀ (ne_of_gt hc) hscaled
   calc
     g.inner x
-        (metricSharp (I := I) (scaleMetric (I := I) c hc g) x (c • alpha)) w =
+        (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) (scaleMetric (I := I) c hc g) x (c • alpha)) w =
         alpha w := hcancel
-    _ = g.inner x (metricSharp (I := I) g x alpha) w :=
-        (inner_metricSharp (I := I) g x alpha w).symm
+    _ = g.inner x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha) w :=
+        (DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x alpha w).symm
 
 omit [SigmaCompactSpace M] [T2Space M] in
 omit [CompleteSpace E] in
@@ -118,15 +116,15 @@ theorem lcConn_scaleMetric_apply
     (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
     leviCivitaConnection (scaleMetric c hc g) Y x v =
       leviCivitaConnection g Y x v := by
-  apply metricFlatLinear_injective g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective g x
   ext w
-  simp only [metricFlatLinear_apply]
-  let X := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
+  simp only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
+  let X := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
   have hX := DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x v
   have hleft := leviCivitaConnection_inner_eq_koszulScalar_tangent
     (scaleMetric c hc g) X Y x hX hY w
   have hright := leviCivitaConnection_inner_eq_koszulScalar_tangent g X Y x hX hY w
-  simp only [X, TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt, scaleMetric_inner,
+  simp only [X, TensorNabla.tangentConstInChart_self_continuousLinearMapAt, scaleMetric_inner,
     koszulScalar_scaleMetric] at hleft hright
   apply mul_left_cancel₀ (ne_of_gt hc)
   rw [hleft, hright]

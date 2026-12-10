@@ -34,10 +34,10 @@ section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -54,7 +54,7 @@ theorem metricCauchySchwarzBound_of_unit_self_bound
     {δ : ℝ}
     (hunit : ∀ (x : M) (u : TangentSpace I x),
       q.inner x u u = 1 → |A x u u| ≤ δ) :
-    metricCauchySchwarzBound (I := I) (M := M) q A δ := by
+    DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q A δ := by
   intro x v w
   exact
     let C := q.toRiemannianMetric.toCore x
@@ -83,7 +83,7 @@ theorem metricCauchySchwarzBound_of_unit_self_bound
         rw [← hsq u, hu]
         norm_num
       have hbound :=
-        DifferentialGeometry.Tensor.Multilinear.abs_bilinForm_le_of_unit_self_le
+        DifferentialGeometry.Analysis.Multilinear.abs_bilinForm_le_of_unit_self_le
           (A x) (hsymm x) hnormunit v w
       rwa [hnorm v, hnorm w] at hbound
 
@@ -91,9 +91,9 @@ omit [Module.Finite ℝ E] in
 theorem perturbedInner_self_upper_bound
     (g : SmoothRiemannianMetric I M)
     (h : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound g h δ)
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound g h δ)
     (x : M) (v : TangentSpace I x) :
-    perturbedInner g h x v v ≤ (1 + δ) * g.inner x v v := by
+    DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h x v v ≤ (1 + δ) * g.inner x v v := by
   have hnn : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g x v
   have hbound := hδ x v v
   have hsq : Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x v v) = g.inner x v v := by
@@ -104,22 +104,22 @@ theorem perturbedInner_self_upper_bound
       _ = δ * (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x v v)) := by ring
       _ = δ * g.inner x v v := by rw [hsq]
   have hle : h x v v ≤ δ * g.inner x v v := le_of_abs_le hdiag
-  rw [perturbedInner_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner_apply]
   nlinarith [hle]
 
 omit [Module.Finite ℝ E] in
 theorem gInner_self_le_of_gFibreOpBound
     (g : SmoothRiemannianMetric I M)
     (h : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound g h δ)
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound g h δ)
     (x : M) (v : TangentSpace I x) :
     g.inner x v v + h x v v ≤ (1 + δ) * g.inner x v v := by
   have h := perturbedInner_self_upper_bound (I := I) (M := M) g h hδ x v
-  rwa [perturbedInner_apply] at h
+  rwa [DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner_apply] at h
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity
 
 end

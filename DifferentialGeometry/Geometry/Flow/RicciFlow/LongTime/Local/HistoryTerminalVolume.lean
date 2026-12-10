@@ -4,35 +4,34 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 end
 
 noncomputable section
 
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
@@ -41,7 +40,7 @@ private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric) (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
         (Fin.le_last first) G K))
     (p : G.terminalRegularOpen) {r : ℝ} (c : ℝ)
@@ -65,7 +64,7 @@ private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and
   have hr : 0 < r := hρ.trans hρr
   obtain ⟨R, hρR, hRr⟩ := exists_between hρr
   have hclosedR : IsClosed (riemannianClosedBallOf L.metric p R) :=
-    isClosed_le (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist L.metric p)
+    isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist L.metric p)
       continuous_const
   have hcompactR : IsCompact (riemannianClosedBallOf L.metric p R) :=
     hcompact.of_isClosed_subset hclosedR (riemannianClosedBallOf_mono L.metric p hRr.le)
@@ -73,7 +72,7 @@ private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and
     have hsq : ρ ^ 2 < r ^ 2 := by nlinarith
     linarith
   filter_upwards [Ioo_mem_nhdsLT hs, Ioo_mem_nhdsLT htime,
-    OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
       L p hρ hρR hcompactR] with t ht htroom htball
   have hroom' : H.time first ≤ t - ρ ^ 2 := by linarith [htroom.1]
   refine ⟨ht.1, ht.2, hroom', ?_, ?_⟩
@@ -99,7 +98,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
       H.initialMetric (Fin.last H.eventCount))
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
         (Fin.le_last first) G K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc),
@@ -134,12 +133,12 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
       ∀ (ρ : ℝ), 0 < ρ → ρ ≤ σ →
         A.toHistory.isParabolicallyRmControlledBall time q ρ →
           ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf
                 (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen L.metric
         (riemannianBallOf L.metric p r) := by
   apply L.volume_ball_ge_of_eventually_volume_ball_ge p hr hcompact
   intro ρ hρ hρr
@@ -160,12 +159,12 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
   have hmetric : A.toHistory.stageMetric (Fin.last H.eventCount) t = G.flow.metric t :=
     A.toHistory.stageMetric_last_of_lt (h := H.time_le_horizon.trans_lt ht) t
   change ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-    riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
       (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
       (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ) at hvol
   rw [hvolume] at hvol
   change ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-    riemannianVolumeMeasure ThreeModel (A.toHistory.stage (Fin.last H.eventCount)).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stage (Fin.last H.eventCount)).Carrier
       (A.toHistory.stageMetric (Fin.last H.eventCount) t)
       (riemannianBallOf (A.toHistory.stageMetric (Fin.last H.eventCount) t) p.val ρ) at hvol
   rwa [hmetric] at hvol
@@ -179,7 +178,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
     {c : ℝ} (hfirst : H.time first ≤ c) (hcs : c ≤ s)
-    (S : SolutionFamily (I := ThreeModel)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
         (Fin.le_last first) G K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc),
@@ -197,7 +196,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
             (Fin.le_last first) G K))
     (U : Set (H.stage (Fin.last H.eventCount)).Carrier)
     (p : G.terminalRegularOpen) (hpU : p.val ∈ U)
-    (B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed c s hcs)) S ⟨s, hcs, le_rfl⟩)
+    (B : Noncollapsing.FlowMetricBall (D := (Analysis.TimeInterval.RealTimeInterval.closed c s hcs)) S ⟨s, hcs, le_rfl⟩)
     (hB : B.IsParabolicallyRmControlled)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric p B.radius))
     (himage : H.toHistory.backwardSurvivorIncomingFootprintMap first (Fin.last H.eventCount)
@@ -211,12 +210,12 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
       ∀ (ρ : ℝ), 0 < ρ → ρ ≤ σ →
         A.toHistory.isParabolicallyRmControlledBall time q ρ →
           ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf
                 (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) :
     ENNReal.ofReal κ * ENNReal.ofReal B.radius ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen L.metric
         (riemannianBallOf L.metric p B.radius) := by
   have hstart : c ≤ s - B.radius ^ 2 :=
     (hB.1 ⟨le_rfl, sub_le_self s (sq_nonneg B.radius)⟩).1
@@ -236,7 +235,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomin
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
     {c : ℝ} (hfirst : H.time first ≤ c) (hcs : c ≤ s)
-    (S : SolutionFamily (I := ThreeModel)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
         (Fin.le_last first) G K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc),
@@ -255,7 +254,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomin
     (U : Set (H.stage (Fin.last H.eventCount)).Carrier)
     (x p : G.terminalRegularOpen) (hpU : p.val ∈ U)
     {Q r a R : ℝ} (hQ : 0 < Q) (hr : 0 ≤ r) (hra : r + a ≤ R)
-    (B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed c s hcs)) S ⟨s, hcs, le_rfl⟩)
+    (B : Noncollapsing.FlowMetricBall (D := (Analysis.TimeInterval.RealTimeInterval.closed c s hcs)) S ⟨s, hcs, le_rfl⟩)
     (hB : B.IsParabolicallyRmControlled)
     (hradius : B.radius = a / Real.sqrt Q)
     (hcompact : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ L.metric) x R))
@@ -271,12 +270,12 @@ theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomin
       ∀ (ρ : ℝ), 0 < ρ → ρ ≤ σ →
         A.toHistory.isParabolicallyRmControlledBall time q ρ →
           ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf
                 (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) :
     ENNReal.ofReal (κ * a ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel G.terminalRegularOpen (scaleMetric Q hQ L.metric)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen (scaleMetric Q hQ L.metric)
         (riemannianBallOf (scaleMetric Q hQ L.metric) p a) := by
   have hsqrt : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   have hscale : Real.sqrt Q * B.radius = a := by
@@ -286,7 +285,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomin
   have hsmall : IsCompact
       (riemannianClosedBallOf (scaleMetric Q hQ L.metric) p a) :=
     hcompact.of_isClosed_subset
-      (isClosed_le (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
+      (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist
         (scaleMetric Q hQ L.metric) p) continuous_const)
       (riemannianClosedBallOf_subset_of_add_radius_le (scaleMetric Q hQ L.metric)
         hr ha.le hra hp)
@@ -295,7 +294,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomin
     exact hsmall
   have hv := H.terminal_volume_ball_ge_of_tested_incoming_footprint_flow_ball G L hinit hs
     first K hfirst hcs S hslabs hlast U p hpU B hB hphysical himage hrσ htested
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hscaled :=
     (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
       L.metric Q hQ p B.radius (ENNReal.ofReal κ)).mpr (by simpa only [hdim] using hv)

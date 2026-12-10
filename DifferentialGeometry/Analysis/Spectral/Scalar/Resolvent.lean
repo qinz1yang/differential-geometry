@@ -12,17 +12,16 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Spectral.Scalar
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -34,22 +33,22 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 noncomputable def resolventL2 (g : SmoothRiemannianMetric I M) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  (H1ComplToLp (I := I) (M := M) g).comp (Laplacian.resolvent (I := I) (M := M) g)
+  (Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g).comp (Elliptic.Operator.resolvent (I := I) (M := M) g)
 
 @[simp] lemma resolventL2_apply (g : SmoothRiemannianMetric I M)
     (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     resolventL2 (I := I) (M := M) g f =
-      H1ComplToLp (I := I) (M := M) g (Laplacian.resolvent (I := I) (M := M) g f) := rfl
+      Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g (Elliptic.Operator.resolvent (I := I) (M := M) g f) := rfl
 
 private lemma inner_resolventL2_eq_inner_resolvent
     (g : SmoothRiemannianMetric I M)
     (f h : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     ⟪resolventL2 (I := I) (M := M) g f, h⟫_ℝ =
-      ⟪Laplacian.resolvent (I := I) (M := M) g f,
-        Laplacian.resolvent (I := I) (M := M) g h⟫_ℝ := by
+      ⟪Elliptic.Operator.resolvent (I := I) (M := M) g f,
+        Elliptic.Operator.resolvent (I := I) (M := M) g h⟫_ℝ := by
   rw [resolventL2_apply]
-  have hvar := resolvent_inner_eq_lpFunctional (I := I) (M := M) g h
-    (Laplacian.resolvent (I := I) (M := M) g f)
+  have hvar := Elliptic.Operator.resolvent_inner_eq_lpFunctional (I := I) (M := M) g h
+    (Elliptic.Operator.resolvent (I := I) (M := M) g f)
   rw [← hvar]
   exact real_inner_comm _ _
 
@@ -70,8 +69,8 @@ theorem resolventL2_isSelfAdjoint (g : SmoothRiemannianMetric I M) :
   intro f h
   exact resolventL2_symm (I := I) (M := M) g f h
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Scalar
 
 end

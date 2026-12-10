@@ -13,15 +13,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function _root_.Metric MeasureTheory
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -18,18 +17,17 @@ open TangentBundle
   (chartFiberCoord chartFiberCoord_self_zero extChartAt_tangent_eq_at_proj
     extChartAt_tangent_zero_apply_chartFiber)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Geodesic.Local
 
 section ChartPushLiftDecomposition
 
@@ -101,14 +99,14 @@ theorem chartPushedFlow_eq_lift_proj_eventually
       (f t).proj ∈ (chartAt H p).source)
     (hd : ∀ᶠ t in 𝓝 (0 : ℝ),
       HasDerivAt (chartPushLift (I := I) f 0)
-        (chartPhaseVF (I := I) g p (chartPushLift (I := I) f 0 t)) t ∧
+        (Geodesic.Flow.chartPhaseVF (I := I) g p (chartPushLift (I := I) f 0 t)) t ∧
       chartPushLift (I := I) f 0 t ∈
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) :
     ∃ (Φ : (E × E) × ℝ → E × E),
       Φ (((extChartAt I p p, v_chart) : E × E), 0) =
         (extChartAt I p p, v_chart) ∧
       (∀ᶠ t in 𝓝 (0 : ℝ),
-        (f t).proj = chartFlowGeodesicCurve (I := I) Φ p v_chart t) := by
+        (f t).proj = Orbit.chartFlowGeodesicCurve (I := I) Φ p v_chart t) := by
   classical
   set c : ℝ → E × E := chartPushLift (I := I) f 0 with hc_def
   have hc0 : c 0 = ((extChartAt I p p, v_chart) : E × E) := by
@@ -119,7 +117,7 @@ theorem chartPushedFlow_eq_lift_proj_eventually
       rw [hproj, hf0_fiber]
     · rw [hf0_proj]; exact mem_chart_source H p
   obtain ⟨Φ, hΦ_initial, hc_eq_orbit⟩ :=
-    exists_chartFlow_orbit_eq_chartPhase_solution_eventually
+    Orbit.exists_chartFlow_orbit_eq_chartPhase_solution_eventually
       (I := I) (g := g) (p := p) (v_chart := v_chart) (c := c) hc0 hd
   refine ⟨Φ, hΦ_initial, ?_⟩
   filter_upwards [hc_eq_orbit, hf_chart_source_eventually] with t ht_eq ht_source
@@ -135,7 +133,7 @@ theorem chartPushedFlow_eq_lift_proj_eventually
     have := congrArg Prod.fst ht_eq
     rw [hc_fst] at this
     exact this.symm
-  unfold chartFlowGeodesicCurve chartFlowOrbit
+  unfold Orbit.chartFlowGeodesicCurve Orbit.chartFlowOrbit
   rw [h_orbit_fst]
   have ht_source' : (f t).proj ∈ (extChartAt I p).source := by
     rw [extChartAt_source]; exact ht_source
@@ -149,17 +147,17 @@ theorem exists_chartFlowGeodesicCurve_eventually_eq_of_chart_phase
     (hproj : ∀ t, (f t).proj = γ t)
     (hf0 : f 0 = (⟨p, v_chart⟩ : TangentBundle I M))
     (hf_int_at0 : IsMIntegralCurveAt f
-      (geodesicVectorFieldChart (I := I) g p) 0)
+      (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) 0)
     (hd : ∀ᶠ t in 𝓝 (0 : ℝ),
       HasDerivAt (chartPushLift (I := I) f 0)
-        (chartPhaseVF (I := I) g p (chartPushLift (I := I) f 0 t)) t ∧
+        (Geodesic.Flow.chartPhaseVF (I := I) g p (chartPushLift (I := I) f 0 t)) t ∧
       chartPushLift (I := I) f 0 t ∈
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) :
     ∃ (Φ : (E × E) × ℝ → E × E),
       Φ (((extChartAt I p p, v_chart) : E × E), 0) =
         (extChartAt I p p, v_chart) ∧
       (∀ᶠ t in 𝓝 (0 : ℝ),
-        γ t = chartFlowGeodesicCurve (I := I) Φ p v_chart t) := by
+        γ t = Orbit.chartFlowGeodesicCurve (I := I) Φ p v_chart t) := by
   classical
   have hf0_proj : (f 0).proj = p := by rw [hf0]
   have hf0_fiber : chartFiberCoord (I := I) p (f 0) = v_chart := by
@@ -223,34 +221,34 @@ theorem exists_chartFlowGeodesicCurve_eventually_eq_of_chart_phase
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPushedFlow_eq_maximalGeodesicChosenCurve_eventually_of_chart_phase
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p)
-    {t₁ : ℝ} (ht₁ : t₁ ∈ maximalGeodesicInterval (I := I) g p v)
+    {t₁ : ℝ} (ht₁ : t₁ ∈ Geodesic.Maximal.maximalGeodesicInterval (I := I) g p v)
     {f : ℝ → TangentBundle I M}
     (hproj_chosen : ∀ t, (f t).proj =
-      maximalGeodesicChosenCurve (I := I) g p v ht₁ t)
+      Geodesic.Maximal.maximalGeodesicChosenCurve (I := I) g p v ht₁ t)
     (hf0 : f 0 = (⟨p, v⟩ : TangentBundle I M))
     (hf_int_at0 : IsMIntegralCurveAt f
-      (geodesicVectorFieldChart (I := I) g p) 0)
+      (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) 0)
     (hd : ∀ᶠ t in 𝓝 (0 : ℝ),
       HasDerivAt (chartPushLift (I := I) f 0)
-        (chartPhaseVF (I := I) g p (chartPushLift (I := I) f 0 t)) t ∧
+        (Geodesic.Flow.chartPhaseVF (I := I) g p (chartPushLift (I := I) f 0 t)) t ∧
       chartPushLift (I := I) f 0 t ∈
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) :
     ∃ (Φ : (E × E) × ℝ → E × E),
       Φ (((extChartAt I p p, (v : E)) : E × E), 0) =
         (extChartAt I p p, (v : E)) ∧
       (∀ᶠ t in 𝓝 (0 : ℝ),
-        maximalGeodesicChosenCurve (I := I) g p v ht₁ t =
-          chartFlowGeodesicCurve (I := I) Φ p (v : E) t) :=
+        Geodesic.Maximal.maximalGeodesicChosenCurve (I := I) g p v ht₁ t =
+          Orbit.chartFlowGeodesicCurve (I := I) Φ p (v : E) t) :=
   exists_chartFlowGeodesicCurve_eventually_eq_of_chart_phase
     (I := I) (g := g) (p := p) (v_chart := (v : E))
-    (γ := maximalGeodesicChosenCurve (I := I) g p v ht₁)
+    (γ := Geodesic.Maximal.maximalGeodesicChosenCurve (I := I) g p v ht₁)
     (f := f) hproj_chosen hf0 hf_int_at0 hd
 
 end HeadlineBridge
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates
 
 end

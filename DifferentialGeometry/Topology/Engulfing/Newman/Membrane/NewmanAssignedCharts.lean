@@ -44,7 +44,7 @@ theorem facesInAssignedCharts.exists_tolerance (K : SimplicialComplex ℝ E)
 def AdaptedPiecewiseLinearChart.refineSource {K L : SimplicialComplex ℝ E}
     {f : C(K.space, M)} {X : Set M} {n p : ℕ} (b : AdaptedPiecewiseLinearChart K L f X n p)
     (P J : SimplicialComplex ℝ E) (hspace : P.space = K.space)
-    (hJL : simplicialRefines J L) (hJspace : J.space ⊆ L.space)
+    (hJL : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J L) (hJspace : J.space ⊆ L.space)
     (g : C(P.space, M)) (hg : ∀ x, g x = f ⟨x.1, hspace ▸ x.2⟩) :
     AdaptedPiecewiseLinearChart P J g X n p where
   toBufferedChart := b.toBufferedChart
@@ -82,9 +82,9 @@ theorem exists_refinement_with_assigned_local_charts {n p d : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) (f : C(K.space, M))
     {X : Set M} (hX : IsClosed X) (hlocal : hasAdaptedPiecewiseLinearCharts K L f X n p) :
     ∃ P J : SimplicialComplex ℝ E,
-      P.faces.Finite ∧ simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      J.faces ⊆ P.faces ∧ J.space = L.space ∧ simplicialRefines J L ∧
-      (∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn P A C) ∧
+      P.faces.Finite ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
+      J.faces ⊆ P.faces ∧ J.space = L.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J L ∧
+      (∀ A C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn P A C) ∧
       ∃ (hspace : P.space = K.space) (g : C(P.space, M)),
         (∀ x, g x = f ⟨x.1, hspace ▸ x.2⟩) ∧
         ∃ b : P.faces → AdaptedPiecewiseLinearChart P J g X n p,
@@ -94,10 +94,10 @@ theorem exists_refinement_with_assigned_local_charts {n p d : ℕ}
   obtain ⟨P, I, hP, hspace, href, hdim, hexp, hcharts⟩ :=
     exists_chart_refinement_preserving_expansions K hK f
       (fun i => (b.data i).toBufferedChart) b.covers hd
-  let J := complexRestriction P L
-  have hJP : J.faces ⊆ P.faces := complexRestriction_faces_subset P L
-  have hJS : J.space = L.space := complexRestriction_space_of_refines P K L href hspace hLK
-  have hJL : simplicialRefines J L := complexRestriction_refines_right P L
+  let J := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction P L
+  have hJP : J.faces ⊆ P.faces := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset P L
+  have hJS : J.space = L.space := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines P K L href hspace hLK
+  have hJL : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J L := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right P L
   let g : C(P.space, M) := f.comp
     ⟨fun x => ⟨x.1, hspace ▸ x.2⟩, continuous_subtype_val.subtype_mk _⟩
   have hg : ∀ x, g x = f ⟨x.1, hspace ▸ x.2⟩ := fun _ => rfl
@@ -115,16 +115,16 @@ def assignedMapCondition (K L : SimplicialComplex ℝ E) (f : C(K.space, M))
 def assignedChartSimplexStep (K L : SimplicialComplex ℝ E) (f : C(K.space, M))
     {n : ℕ} (b : K.faces → BufferedChart M n) (X U : Set M)
     (Base Region : Set E) (p q : ℕ) : Prop :=
-  ∀ (C : Set E) (V B : Finset E), IsCompact C → isSubcomplexSpace K C → Base ⊆ C →
-    C ⊆ K.space → C ⊆ (skeleton K p).space → V ∈ K.faces → V.card ≤ q + 2 →
-    SimplexAttachment C V B → C ∪ convexHull ℝ (V : Set E) ⊆ Region →
+  ∀ (C : Set E) (V B : Finset E), IsCompact C → DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K C → Base ⊆ C →
+    C ⊆ K.space → C ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space → V ∈ K.faces → V.card ≤ q + 2 →
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment C V B → C ∪ convexHull ℝ (V : Set E) ⊆ Region →
     ∀ (g : C(K.space, M)) (H : M ≃ₜ M), assignedMapCondition K L f b g →
       X ∪ g '' (Subtype.val ⁻¹' C) ⊆ H '' U →
       ∀ ε : ℝ, 0 < ε → ∃ (g' : C(K.space, M)) (G : M ≃ₜ M),
         (∀ x : K.space, x.1 ∈ L.space → g' x = g x) ∧
         (∀ x, dist (g' x) (g x) < ε) ∧
         X ∪ g' '' (Subtype.val ⁻¹' (C ∪
-          (convexHull ℝ (V : Set E) ∩ (skeleton K q).space))) ⊆ G '' (H '' U) ∧
+          (convexHull ℝ (V : Set E) ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space))) ⊆ G '' (H '' U) ∧
         IsCompact (closure {x | G x ≠ x})
 
 omit [FiniteDimensional ℝ E] in

@@ -10,9 +10,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open CovariantDerivativeAlong AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -36,7 +36,7 @@ private theorem derivAlongWithin_univ_eq_covDerivAlong_of_eq_zero
     cov.derivAlongWithin γ Z univ t = covDerivAlong g γ Z t := by
   simp only [CovariantDerivative.derivAlongWithin, covDerivAlong_def,
     chartCovDerivAlong_def, chartRepAt, hZ, map_zero,
-    ChartChristoffel.contraction_zero_right, add_zero, derivWithin_univ]
+    ParallelTransport.contraction_zero_right, add_zero, derivWithin_univ]
   rfl
 
 private theorem curvature_section_apply_contMDiffAt
@@ -151,13 +151,13 @@ private theorem covDerivAlong_curvature_of_eq_zero
 theorem jacobi_second_covariant_derivative_eq_zero
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (J : ∀ t, TangentSpace I (γ t)) {t : ℝ}
-    (hJac : IsJacobiAt g γ J t) (hJ : J t = 0) :
+    (hJac : Variation.Jacobi.IsJacobiAt g γ J t) (hJ : J t = 0) :
     covDerivAlong g γ (fun s => covDerivAlong g γ J s) t = 0 := by
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : SeminormedAddCommGroup
       (TangentSpace I (γ t) →L[ℝ] TangentSpace I (γ t) →L[ℝ] TangentSpace I (γ t)) :=
     (inferInstance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E)).toSeminormedAddCommGroup
-  rw [jacobi_d2_eq g γ J hJac, hJ, map_zero, zero_apply, zero_apply, neg_zero]
+  rw [Variation.Jacobi.jacobi_d2_eq g γ J hJac, hJ, map_zero, zero_apply, zero_apply, neg_zero]
 
 theorem jacobi_third_covariant_derivative_of_eq_zero
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -165,7 +165,7 @@ theorem jacobi_third_covariant_derivative_of_eq_zero
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hJ : MDifferentiableAt 𝓘(ℝ, ℝ) I.tangent
       (fun s => (⟨γ s, J s⟩ : TangentBundle I M)) t)
-    (hJac : ∀ᶠ s in 𝓝 t, IsJacobiAt g γ J s) (hzero : J t = 0) :
+    (hJac : ∀ᶠ s in 𝓝 t, Variation.Jacobi.IsJacobiAt g γ J s) (hzero : J t = 0) :
     covDerivAlong g γ
       (fun s => covDerivAlong g γ (fun r => covDerivAlong g γ J r) s) t =
       -riemannOp (leviCivitaConnection g) (γ t) (covDerivAlong g γ J t)
@@ -175,10 +175,10 @@ theorem jacobi_third_covariant_derivative_of_eq_zero
         (-1 : ℝ) • riemannOp (leviCivitaConnection g) (γ s) (J s)
           (curveVelocity γ s) (curveVelocity γ s) := by
     filter_upwards [hJac] with s hs
-    simpa only [neg_one_smul] using jacobi_d2_eq g γ J hs
-  rw [covDerivAlong_congr_of_eventuallyEq g γ heq, covDerivAlong_smul]
+    simpa only [neg_one_smul] using Variation.Jacobi.jacobi_d2_eq g γ J hs
+  rw [ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq g γ heq, Derivative.covDerivAlong_smul]
   have hv := curveVelocity_contMDiffAt hγ
   rw [covDerivAlong_curvature_of_eq_zero g J (curveVelocity γ) (curveVelocity γ)
     (hγ.of_le (by norm_num)) hJ hv hv hzero, neg_one_smul]
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

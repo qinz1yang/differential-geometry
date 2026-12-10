@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Function Manifold Bundle
 open scoped ContDiff Manifold Topology ENNReal NNReal
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 namespace DifferentialGeometry.Geometry.Boundary
 

@@ -153,7 +153,6 @@ section
 
 noncomputable section
 open Set Filter MeasureTheory
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Topology ENNReal NNReal ContDiff
 
 namespace DeGiorgi
@@ -337,7 +336,6 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal Topology
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)

@@ -13,9 +13,8 @@ noncomputable section
 
 open Set Function Filter
 open scoped Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -27,11 +26,11 @@ structure PartialBoundaryThresholdValidityWithCollarBounds (K : ℕ) (D : Bounda
   cuspCollarBallVolume_le : ∀ (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier)
     (K' : ℕ) (δ : ℝ), 2 ≤ K' → 0 ≤ δ → δ ≤ D.δStar → ∀ B : NearlyCuspidalBoundary W g K' δ,
     ∀ (i : Fin B.count) (p : CuspHalfSpace), p.2.val 0 ≤ 96 → ∀ r : ℝ, r ≤ 1 →
-      ballVolume g ((B.collar i).toFun p) r ≤ ENNReal.ofReal (D.C₀ * δ ^ 2 * r)
+      DifferentialGeometry.Geometry.Measure.ballVolume g ((B.collar i).toFun p) r ≤ ENNReal.ofReal (D.C₀ * δ ^ 2 * r)
   distanceToBoundary_lt_top_and_curvatureRadius_le_add_three : ∀ (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier)
     (K' : ℕ) (δ : ℝ), 2 ≤ K' → 0 ≤ δ → δ ≤ D.δStar → NearlyCuspidalBoundary W g K' δ →
     ConnectedSpace W.Carrier → ∀ p, distanceToBoundary W g p < ⊤ ∧
-      curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3
+      CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3
 
 def boundaryEarlyDataSrc (K : ℕ) (δ : ℝ) (hδ : 0 < δ) : BoundaryEarlyData :=
   { closedEarlyData K with δStar := δ, δStar_pos := hδ, C₀ := 1000, C₀_pos := by norm_num }
@@ -48,7 +47,7 @@ def boundaryThresholdsSrc (D : BoundaryEarlyData) : BoundaryThresholdsWithDetail
       threeSplittingExclusionBound := threeSplittingExclusionThreshold.{0, 0}
       threeSplittingExclusionBound_pos := threeSplittingExclusionThreshold_pos
       I₁ := ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
-      I₁_pos := VolumeComparison.sectionalThree_hyperbolic_integral_pos }
+      I₁_pos := Comparison.Volume.sectionalThree_hyperbolic_integral_pos }
   cuspUp := fun _ _ _ _ _ => 1
   cuspUp_pos := fun _ _ _ _ _ => one_pos
   cuspRadii := fun _ _ _ _ _ _ => 0
@@ -98,7 +97,7 @@ theorem ballVolume_le (hv : PartialBoundaryThresholdValidityWithCollarBounds K D
     (hK : 2 ≤ K') (n : ℕ)
     (B : NearlyCuspidalBoundary W g K' (boundaryCounterexampleRatio D.δStar (n + 1)))
     (i : Fin B.count) (p : CuspHalfSpace) (hp : p.2.val 0 ≤ 96) (r : ℝ) (hr : r ≤ 1) :
-    ballVolume g ((B.collar i).toFun p) r ≤
+    DifferentialGeometry.Geometry.Measure.ballVolume g ((B.collar i).toFun p) r ≤
       ENNReal.ofReal (1000 * boundaryCounterexampleRatio D.δStar (n + 1) ^ 2 * r) := by
   rw [← hv.C₀_eq]
   exact hv.cuspCollarBallVolume_le W g K' _ hK
@@ -110,7 +109,7 @@ theorem curvatureRadius_le (hv : PartialBoundaryThresholdValidityWithCollarBound
     {g : SmoothRiemannianMetric W.model W.Carrier} {K' : ℕ} (hK : 2 ≤ K') (n : ℕ)
     (B : NearlyCuspidalBoundary W g K' (boundaryCounterexampleRatio D.δStar (n + 1)))
     (p : W.Carrier) :
-    curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3 :=
+    CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3 :=
   (hv.distanceToBoundary_lt_top_and_curvatureRadius_le_add_three W g K' _ hK
     (boundaryCounterexampleRatio_pos D.δStar_pos (Nat.le_add_left 1 n)).le
     (boundaryCounterexampleRatio_le _ _) B inferInstance p).2

@@ -6,7 +6,7 @@ public section
 
 noncomputable section
 
-open Bundle Set Filter Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Bundle Set Filter Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry

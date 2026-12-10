@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embeddi
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -12,7 +11,7 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -20,7 +19,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -174,29 +173,29 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem crossPairing_self_eq_normSq
     (v : TensorHs (I := I) (M := M) g r s (a + 2)) :
     crossPairing (I := I) (M := M) v
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith) v) =
-      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      ‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a + 1 ≤ a + 2 by linarith) v‖ ^ 2 := by
   rw [TensorHs.norm_sq_eq_tsum]
   unfold crossPairing
   refine tsum_congr (fun i => ?_)
-  rw [tensorHsInclusion_coeff_apply, tensorHsInclusion_coeff_apply, sq]
+  rw [SobolevScale.Embedding.tensorHsInclusion_coeff_apply, SobolevScale.Embedding.tensorHsInclusion_coeff_apply, sq]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsInclusion_norm_sq_le
     (v : TensorHs (I := I) (M := M) g r s (a + 2)) :
-    ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    ‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith) v‖ ^ 2 ≤
       ‖v‖ *
-        ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        ‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a ≤ a + 2 by linarith) v‖ := by
   rw [← crossPairing_self_eq_normSq (I := I) (M := M) v]
   refine le_trans (le_abs_self _) ?_
   exact abs_crossPairing_le (I := I) (M := M) v
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) v)
 
-end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing
 
 end

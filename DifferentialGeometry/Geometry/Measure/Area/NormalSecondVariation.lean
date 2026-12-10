@@ -21,7 +21,7 @@ open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian Riemannian.Variation Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative DifferentialGeometry.Geometry.Comparison.Variation DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -101,7 +101,7 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F p a
   let B : M → E →L[ℝ] E →L[ℝ] ℝ := fun x => g.inner x
   let gN := g.pullback (fun q : N => U q) hU hi
-  let G := fun t => (Diffeomorph.pullbackMetric g (Φ t)).pullback
+  let G := fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).pullback
     (fun q : N => U q) hU hi
   have hUon : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := by
     intro q hq
@@ -263,11 +263,11 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     have hacc : (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
         (centralVariationAcceleration (I := 𝓘(ℝ, E)) g f) 0 : E) = DA v :=
       covDerivAlong_centralAcceleration_compactSupportFlow g X hX hXc γ 0
-    have hindex : indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
+    have hindex : SecondVariation.indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
         (centralVariationField (I := 𝓘(ℝ, E)) f)
         (centralVariationField (I := 𝓘(ℝ, E)) f) 0 =
         B (U z) (D v) (D v) - φ z ^ 2 * K v := by
-      unfold indexFormIntegrand
+      unfold SecondVariation.indexFormIntegrand
       rw [hD, hfieldzero, hvel, hbase, hXnormal]
       let n : E := ν z
       change B (U z) (D v) (D v) -
@@ -288,7 +288,7 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
         fun t => B (F (t, z)) (P (0, v) (t, z)) (P (0, v) (t, z)) :=
       Eventually.of_forall (fun t => hcoefeq t v v)
     apply (hd.congr_of_eventuallyEq heq.deriv).congr_deriv
-    change 2 * (indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
+    change 2 * (SecondVariation.indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
         (centralVariationField (I := 𝓘(ℝ, E)) f)
         (centralVariationField (I := 𝓘(ℝ, E)) f) 0 +
       B (F (0, z))
@@ -315,9 +315,9 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     rw [heq]
     exact hc.of_le (by simp)
   have hG₀ : G 0 = gN := by
-    have hpull : Diffeomorph.pullbackMetric g (Φ 0) = g :=
+    have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ 0) = g :=
       (congrArg (fun Ψ : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M M ∞ =>
-        Diffeomorph.pullbackMetric g Ψ) hΦ₀).trans (Diffeomorph.pullbackMetric_refl g)
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Ψ) hΦ₀).trans (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl g)
     exact congrArg (fun k : SmoothRiemannianMetric 𝓘(ℝ, E) M =>
       k.pullback (fun q : N => U q) hU hi) hpull
   have h00 : (G 0).inner z (b 0) (b 0) = 1 := by

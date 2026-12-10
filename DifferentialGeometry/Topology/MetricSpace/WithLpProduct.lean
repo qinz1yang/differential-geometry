@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Metric
+namespace DifferentialGeometry.Topology.MetricSpace
 
 theorem withLp_prod_ext {α β : Type*} {u v : WithLp 2 (α × β)} (h1 : u.fst = v.fst)
     (h2 : u.snd = v.snd) : u = v :=
@@ -84,4 +84,4 @@ theorem dist_toLp_eq_dist_of_same_snd {α β : Type*} [PseudoMetricSpace α] [Ps
 
 end WithLp
 
-end DifferentialGeometry.Metric
+end DifferentialGeometry.Topology.MetricSpace

@@ -15,14 +15,14 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (eq_of_mem_Ioo_of_mem_Icc exists_mem_Ioo_not_mem_range exists_stage_nhds exists_transfer_family IsHistoryLGeodesicPrefix HasPrefixFamily isHistoryLGeodesicPrefix_congr hasPrefixFamily_step lo_le_of_lt_b)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_mem_stageDomain)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (eq_of_mem_Ioo_of_mem_Icc exists_mem_Ioo_not_mem_range exists_stage_nhds exists_transfer_family IsHistoryLGeodesicPrefix HasPrefixFamily isHistoryLGeodesicPrefix_congr hasPrefixFamily_step lo_le_of_lt_b)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -103,7 +103,7 @@ theorem IsHistoryLGeodesicOn.truncate (hfk : first ≤ k) (hkl : k ≤ last) (hv
 variable {p : (H.stage last).Carrier}
 
 theorem mem_historyLExpDomain_of_le (hfk : first ≤ k) (hkl : k ≤ last) (hv₁ : 0 < v₁)
-    (h12 : v₁ ≤ v₂) (hk : T - v₁ ^ 2 ∈ H.stageDomain k) {Z : TangentSpace ThreeModel p}
+    (h12 : v₁ ≤ v₂) (hk : T - v₁ ^ 2 ∈ H.stageDomain k) {Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p}
     (hZ : Z ∈ H.historyLExpDomain hle T v₂ p) : Z ∈ H.historyLExpDomain hkl T v₁ p := by
   obtain ⟨α, hα, hinit⟩ := hZ
   exact ⟨_, hα.truncate hfk hkl hv₁ h12 hk, hinit.truncate hv₁ hfk hk⟩
@@ -123,9 +123,9 @@ section BaseBound
 variable {first last : Fin (H.eventCount + 1)} {T v : ℝ} {p : (H.stage last).Carrier}
   {α₀ : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exists_hasPrefixFamily_base_lt {Z₀ : ThreeSpace} {m : ℝ} (hv : 0 < v) (hm : 0 < m)
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem exists_hasPrefixFamily_base_lt {Z₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} {m : ℝ} (hv : 0 < v) (hm : 0 < m)
     (hlower : T - v ^ 2 ∈ H.stageDomain first) (hZ₀ : H.HasHistoryLInitialVector T α₀ p Z₀) :
     ∃ c₁, 0 < c₁ ∧ c₁ < m ∧ HasPrefixFamily H T v p α₀ Z₀ c₁ := by
   classical
@@ -168,31 +168,31 @@ private theorem exists_hasPrefixFamily_base_lt {Z₀ : ThreeSpace} {m : ℝ} (hv
     linarith [hs.2]⟩
   let e := (W₀.localDiffeomorph ⟨last, W₀.le, le_rfl⟩).mfderivToContinuousLinearEquiv
     (by simp) x
-  let L : ThreeSpace →L[ℝ] ThreeSpace :=
-    (e.symm : TangentSpace ThreeModel (W₀.f ⟨last, W₀.le, le_rfl⟩ x) →L[ℝ]
-      TangentSpace ThreeModel x)
-  have hLe : ∀ Z : ThreeSpace, mfderiv ThreeModel ThreeModel (W₀.f ⟨last, W₀.le, le_rfl⟩) x
+  let L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace :=
+    (e.symm : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W₀.f ⟨last, W₀.le, le_rfl⟩ x) →L[ℝ]
+      TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x)
+  have hLe : ∀ Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W₀.f ⟨last, W₀.le, le_rfl⟩) x
       (L Z) = Z := fun Z => e.apply_symm_apply Z
   have hLZ₀ : L Z₀ = Zx₀ := by
     have h : e Zx₀ = Z₀ := hZx₀
     have h2 : e.symm (e Zx₀) = Zx₀ := e.symm_apply_apply Zx₀
     rw [h] at h2
     exact h2
-  let V : Set ThreeSpace := L ⁻¹' V'
+  let V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := L ⁻¹' V'
   have hV : IsOpen V := hV'.preimage L.continuous
   have hZ₀V : Z₀ ∈ V := by
     change L Z₀ ∈ V'
     rw [hLZ₀]
     exact hZV'
-  let β₀ : ThreeSpace × ℝ → W₀.X := fun q => fam (L q.1, q.2)
-  have hβ₀ : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β₀ (V ×ˢ K) := by
-    have hmap : ContMDiff (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
-        (fun q : ThreeSpace × ℝ => (L q.1, q.2)) :=
+  let β₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ → W₀.X := fun q => fam (L q.1, q.2)
+  have hβ₀ : ContMDiffOn (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ β₀ (V ×ˢ K) := by
+    have hmap : ContMDiff (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
+        (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ => (L q.1, q.2)) :=
       (L.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd
     exact hfam.comp hmap.contMDiffOn fun q hq => ⟨hq.1, hq.2⟩
   have hcurveZ : ∀ Z ∈ V, IsLRegularizedCurveOn W₀.S W₀.D T (fun s => β₀ (Z, s)) K x (L Z) :=
     fun Z hZ => hfamc (L Z) hZ
-  let A : ThreeSpace → (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier :=
+  let A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier :=
     fun Z j r => if h : r ≤ c₁ ∧ lo₀ ≤ j.val then W₀.f ⟨j.val, h.2, j.property.2⟩ (β₀ (Z, r))
       else α₀ j r
   have hA : ∀ Z (j : H.StageInterval first last) r (h : r ≤ c₁ ∧ lo₀ ≤ j.val),
@@ -253,7 +253,7 @@ variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {T v : ℝ
   {p : (H.stage last).Carrier}
   {α₀ : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
 
-private theorem hasPrefixFamily_of_window (hv : 0 < v) {Z₀ : ThreeSpace}
+private theorem hasPrefixFamily_of_window (hv : 0 < v) {Z₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hα₀ : H.IsHistoryLGeodesicOn hle T v α₀) (hZ₀ : H.HasHistoryLInitialVector T α₀ p Z₀)
     {c : ℝ} (hc : 0 < c) (hcv : c ≤ v) (hne : T - c ^ 2 ∉ range H.time)
     {lo hi : Fin (H.eventCount + 1)} (hlo : first ≤ lo) (hhi : hi ≤ last)
@@ -292,7 +292,7 @@ private theorem hasPrefixFamily_of_window (hv : 0 < v) {Z₀ : ThreeSpace}
   · exact hasPrefixFamily_step hc''S.2 hlo hhi W γ hγ href hac'' h hcW.2 hcv hne
 
 private theorem isHistoryLGeodesicOn_of_prefix
-    {A : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier} {Z : ThreeSpace}
+    {A : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier} {Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     {c : ℝ} (hc : 0 < c) {k : Fin (H.eventCount + 1)} (hfk : first ≤ k) (hkl : k ≤ last)
     (hk : T - c ^ 2 ∈ Ioo (H.time k) (H.stageEndTime k))
     (hP : IsHistoryLGeodesicPrefix H T p A Z c)
@@ -323,9 +323,9 @@ section StepExposed
 variable {first last : Fin (H.eventCount + 1)} {T v : ℝ} {p : (H.stage last).Carrier}
   {α₀ : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exists_window_family_step {Z₀ : ThreeSpace} {c c' : ℝ}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem exists_window_family_step {Z₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} {c c' : ℝ}
     (hP : HasPrefixFamily H T v p α₀ Z₀ c) {lo' hi' : Fin (H.eventCount + 1)} (hlo' : first ≤ lo')
     (hhi' : hi' ≤ last) (W' : H.LWindow lo' hi' T) (γ' : ℝ → W'.X)
     (hγ' : IsLRegularizedGeodesicOn W'.S W'.D T γ' (Ioo W'.a W'.b))
@@ -334,11 +334,11 @@ private theorem exists_window_family_step {Z₀ : ThreeSpace} {c c' : ℝ}
       W'.f j (γ' r) = α₀ ⟨j.val, hlo'.trans j.property.1, j.property.2.trans hhi'⟩ r)
     (hc : W'.a < c) (hcc' : c < c') (hc'b : c' < W'.b) (hc'v : c' ≤ v)
     (hne : T - c' ^ 2 ∉ range H.time) :
-    ∃ V₂ : Set ThreeSpace, IsOpen V₂ ∧ Z₀ ∈ V₂ ∧ ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧
-      c ∈ K ∧ c' ∈ K ∧ K ⊆ Ioo W'.a W'.b ∧ ∃ β₂ : ThreeSpace × ℝ → W'.X,
-        ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β₂ (V₂ ×ˢ K) ∧
+    ∃ V₂ : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, IsOpen V₂ ∧ Z₀ ∈ V₂ ∧ ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧
+      c ∈ K ∧ c' ∈ K ∧ K ⊆ Ioo W'.a W'.b ∧ ∃ β₂ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ → W'.X,
+        ContMDiffOn (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ β₂ (V₂ ×ˢ K) ∧
         (∀ Z ∈ V₂, IsLRegularizedGeodesicOn W'.S W'.D T (fun s => β₂ (Z, s)) K) ∧
-        ∃ A' : ThreeSpace → (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
+        ∃ A' : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
           (∀ Z ∈ V₂, IsHistoryLGeodesicPrefix H T p (A' Z) Z c') ∧
           ∀ Z ∈ V₂, ∀ (j : H.StageInterval first last) (h : lo' ≤ j.val ∧ j.val ≤ hi') (r : ℝ),
             c < r → A' Z j r = W'.f ⟨j.val, h⟩ (β₂ (Z, r)) := by
@@ -381,7 +381,7 @@ private theorem exists_window_family_step {Z₀ : ThreeSpace} {c c' : ℝ}
     exact fun s hs =>
       ⟨by linarith only [hc, hs.1], by linarith only [hc'b, hs.2]⟩
   obtain ⟨V₂, hV₂, hZ₀V₂, hV₂V₁, K, hK, hKc, hK₀K, hc'K, hKJ, β₂, hβ₂, hgeo₂, hβ₂γ', hβ₂β₁⟩ :=
-    exists_lRegularizedGeodesicFamily_along W'.S W'.solution T isOpen_Ioo hγ' hV₁ hZ₀V₁
+    Surgery.LGeometry.Exponential.exists_lRegularizedGeodesicFamily_along W'.S W'.solution T isOpen_Ioo hγ' hV₁ hZ₀V₁
       isOpen_Ioo isPreconnected_Ioo hη₁W' hβ₁ hgeo₁ hβ₁γ' hcK₀ hcb
   have hc'pos : 0 < c' := hcpos.trans hcc'
   have hc'0 : 0 ≤ T - c' ^ 2 := by
@@ -402,7 +402,7 @@ private theorem exists_window_family_step {Z₀ : ThreeSpace} {c c' : ℝ}
     have h1 := stageEndTime_le_time_of_lt (not_le.1 h)
     have h2 : c ^ 2 < c' ^ 2 := pow_lt_pow_left₀ hcc' hcpos.le two_ne_zero
     linarith only [h1, h2, hkc.2, hkc'.1]
-  let A' : ThreeSpace → (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier :=
+  let A' : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier :=
     fun Z j r => if r ≤ c then A Z j r else
       if h : lo' ≤ j.val ∧ j.val ≤ hi' then W'.f ⟨j.val, h⟩ (β₂ (Z, r)) else A Z j r
   have hA'le : ∀ Z j r, r ≤ c → A' Z j r = A Z j r := fun Z j r h => ite_eq_left h
@@ -486,17 +486,17 @@ section Export
 variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {T v : ℝ}
   {p : (H.stage last).Carrier}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiffOn_window_family_historyLCurve (hv : 0 < v)
-    {Z₀ : TangentSpace ThreeModel p} (hZ₀ : Z₀ ∈ H.historyLExpOpenDomain hle T v p)
+    {Z₀ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p} (hZ₀ : Z₀ ∈ H.historyLExpOpenDomain hle T v p)
     {s₀ : ℝ} (hs₀ : s₀ ∈ Ioo 0 v) :
-    ∃ V : Set ThreeSpace, IsOpen V ∧ Z₀ ∈ V ∧ V ⊆ H.historyLExpOpenDomain hle T v p ∧
-      ∃ hVdom : (∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p),
+    ∃ V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, IsOpen V ∧ Z₀ ∈ V ∧ V ⊆ H.historyLExpOpenDomain hle T v p ∧
+      ∃ hVdom : (∀ Z ∈ V, (Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) ∈ H.historyLExpDomain hle T v p),
       ∃ (lo hi : Fin (H.eventCount + 1)) (hlo : first ≤ lo) (hhi : hi ≤ last)
         (W : H.LWindow lo hi T) (K : Set ℝ), IsOpen K ∧ s₀ ∈ K ∧ K ⊆ Ioo W.a W.b ∧
-        ∃ β : ThreeSpace × ℝ → W.X,
-          ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K) ∧
+        ∃ β : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ → W.X,
+          ContMDiffOn (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ β (V ×ˢ K) ∧
           (∀ Z ∈ V, IsLRegularizedGeodesicOn W.S W.D T (fun r => β (Z, r)) K) ∧
           ∀ Z (hZ : Z ∈ V) (j : H.StageInterval lo hi),
             ∀ r ∈ K ∩ Ioo (H.regularizedStageStart T W.a j.val)
@@ -546,7 +546,7 @@ theorem exists_contMDiffOn_window_family_historyLCurve (hv : 0 < v)
       (hrep Z hZ ⟨k', hfk', hk'l⟩ hk'W c' (hc₁.2.trans hc'.1))
     filter_upwards [Ioo_mem_nhdsLT (hc₁.2.trans hc'.1)] with r hr
     exact hrep Z hZ ⟨k', hfk', hk'l⟩ hk'W r hr.1
-  have hdom : ∀ Z ∈ V₂ ∩ V₃, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p :=
+  have hdom : ∀ Z ∈ V₂ ∩ V₃, (Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) ∈ H.historyLExpDomain hle T v p :=
     fun Z hZ => historyLExpOpenDomain_subset_historyLExpDomain (hV₃sub hZ.2)
   refine ⟨V₂ ∩ V₃, hV₂.inter hV₃, ⟨hZ₀V₂, hZ₀V₃⟩, fun Z hZ => hV₃sub hZ.2, hdom, lo, hi, hlo,
     hhi, W, K ∩ Ioo c₁ c', hK.inter isOpen_Ioo,
@@ -582,18 +582,18 @@ section SeamExport
 variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {T v : ℝ}
   {p : (H.stage last).Carrier}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiffOn_seam_window_family_historyLCurve (hv : 0 < v)
-    {Z₀ : TangentSpace ThreeModel p} (hZ₀ : Z₀ ∈ H.historyLExpOpenDomain hle T v p)
+    {Z₀ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p} (hZ₀ : Z₀ ∈ H.historyLExpOpenDomain hle T v p)
     (i : Fin H.eventCount) (hlo : first ≤ i.castSucc) (hhi : i.succ ≤ last)
     (hw : Real.sqrt (T - H.time i.succ) ∈ Ioo 0 v) :
-    ∃ V : Set ThreeSpace, IsOpen V ∧ Z₀ ∈ V ∧ V ⊆ H.historyLExpOpenDomain hle T v p ∧
-      ∃ hVdom : (∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p),
+    ∃ V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, IsOpen V ∧ Z₀ ∈ V ∧ V ⊆ H.historyLExpOpenDomain hle T v p ∧
+      ∃ hVdom : (∀ Z ∈ V, (Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) ∈ H.historyLExpDomain hle T v p),
       ∃ (W : H.LWindow i.castSucc i.succ T) (K : Set ℝ), IsOpen K ∧
         Real.sqrt (T - H.time i.succ) ∈ K ∧ K ⊆ Ioo W.a W.b ∧
-        ∃ β : ThreeSpace × ℝ → W.X,
-          ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K) ∧
+        ∃ β : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ → W.X,
+          ContMDiffOn (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ β (V ×ˢ K) ∧
           (∀ Z ∈ V, IsLRegularizedGeodesicOn W.S W.D T (fun r => β (Z, r)) K) ∧
           ∀ Z (hZ : Z ∈ V) (j : H.StageInterval i.castSucc i.succ),
             ∀ r ∈ K ∩ Ioo (H.regularizedStageStart T W.a j.val)
@@ -666,4 +666,4 @@ theorem exists_contMDiffOn_seam_window_family_historyLCurve (hv : 0 < v)
 
 end SeamExport
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

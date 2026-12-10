@@ -175,7 +175,7 @@ theorem CuspEmbedding.isOpen_image_openness
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
       simp [Module.finrank_prod]
     have hopen : IsOpen (e.toFun '' U) :=
-      DifferentialGeometry.Topology.Manifold.IsOpenMapOn.image_of_injective_immersion
+      DifferentialGeometry.Topology.Manifold.image_of_injective_immersion
         hU hUint hf hinj himm hdim
     exact Filter.mem_of_superset (hopen.mem_nhds ⟨p, ⟨hp, hpos⟩, rfl⟩) (by
       rintro _ ⟨q, hq, rfl⟩

@@ -26,8 +26,8 @@ noncomputable section
 
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
+
 
 variable {K : Type*} [NontriviallyNormedField K]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace K E]
@@ -129,5 +129,5 @@ theorem tensorialAt_applyInput_evalOutput {r s : ℕ} {x : M}
 
 end TensorRSSpace
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField

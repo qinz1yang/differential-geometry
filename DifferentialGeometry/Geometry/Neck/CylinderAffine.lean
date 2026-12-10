@@ -15,8 +15,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Neck.StaticCap
+open DifferentialGeometry.Geometry.Metric.Product
 open DifferentialGeometry.Geometry.Metric
 
 def cylinderAxialAffine (u lam : ℝ) (hlam : lam ≠ 0) :
@@ -61,18 +61,18 @@ theorem cylinderAxialAffine_mfderiv (u lam : ℝ) (hlam : lam ≠ 0) (x : Spatia
 
 def cylinderAxialAffineInto (ε δ u lam : ℝ) (hlam : lam ≠ 0)
     (W : TopologicalSpace.Opens (neckBuffer δ))
-    (hW : ∀ z : spatialNeckBuffer ε, ∃ h : cylinderAxialAffine u lam hlam z.val ∈ neckBuffer δ,
+    (hW : ∀ z : Neck.SpatialNeck.spatialNeckBuffer ε, ∃ h : cylinderAxialAffine u lam hlam z.val ∈ neckBuffer δ,
       (⟨cylinderAxialAffine u lam hlam z.val, h⟩ : neckBuffer δ) ∈ W) :
-    spatialNeckBuffer ε → W :=
+    Neck.SpatialNeck.spatialNeckBuffer ε → W :=
   fun z => ⟨⟨cylinderAxialAffine u lam hlam z.val, (hW z).1⟩, (hW z).2⟩
 
 section AxialAffineInto
 
 variable {ε δ u lam : ℝ} {hlam : lam ≠ 0} {W : TopologicalSpace.Opens (neckBuffer δ)}
-  {hW : ∀ z : spatialNeckBuffer ε, ∃ h : cylinderAxialAffine u lam hlam z.val ∈ neckBuffer δ,
+  {hW : ∀ z : Neck.SpatialNeck.spatialNeckBuffer ε, ∃ h : cylinderAxialAffine u lam hlam z.val ∈ neckBuffer δ,
     (⟨cylinderAxialAffine u lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
 
-theorem cylinderAxialAffineInto_val (z : spatialNeckBuffer ε) :
+theorem cylinderAxialAffineInto_val (z : Neck.SpatialNeck.spatialNeckBuffer ε) :
     ((cylinderAxialAffineInto ε δ u lam hlam W hW z : neckBuffer δ) : NeckCylinder) =
       cylinderAxialAffine u lam hlam z.val := rfl
 
@@ -81,16 +81,16 @@ theorem cylinderAxialAffineInto_isLocalDiffeomorph :
       (cylinderAxialAffineInto ε δ u lam hlam W hW) := by
   intro z
   have h0 : IsLocalDiffeomorph SpatialNeckCylinderModel SpatialNeckCylinderModel ∞
-      (fun x : spatialNeckBuffer ε => cylinderAxialAffine u lam hlam x) :=
-    DifferentialGeometry.isLocalDiffeomorph_restrict_open (spatialNeckBuffer ε)
+      (fun x : Neck.SpatialNeck.spatialNeckBuffer ε => cylinderAxialAffine u lam hlam x) :=
+    DifferentialGeometry.isLocalDiffeomorph_restrict_open (Neck.SpatialNeck.spatialNeckBuffer ε)
       ((cylinderAxialAffine u lam hlam).isLocalDiffeomorph.isLocalDiffeomorphOn _)
   have h1 : IsLocalDiffeomorphAt SpatialNeckCylinderModel NeckCylinderModel ∞
-      (fun x : spatialNeckBuffer ε =>
+      (fun x : Neck.SpatialNeck.spatialNeckBuffer ε =>
         (⟨cylinderAxialAffine u lam hlam x.val, (hW x).1⟩ : neckBuffer δ)) z :=
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun x => (hW x).1) (h0 z)
   exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun x => (hW x).2) h1
 
-theorem cylinderAxialAffineInto_mfderiv (z : spatialNeckBuffer ε)
+theorem cylinderAxialAffineInto_mfderiv (z : Neck.SpatialNeck.spatialNeckBuffer ε)
     (a : TangentSpace SpatialNeckCylinderModel z) :
     mfderiv SpatialNeckCylinderModel NeckCylinderModel
         (cylinderAxialAffineInto ε δ u lam hlam W hW) z a =
@@ -107,15 +107,15 @@ theorem cylinderAxialAffineInto_mfderiv (z : spatialNeckBuffer ε)
     (contMDiff_subtype_val (I := NeckCylinderModel) (U := neckBuffer δ) (n := ∞)).mdifferentiableAt
       (by decide)
   have hv0 : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel
-      (Subtype.val : spatialNeckBuffer ε → SpatialNeckCylinder) z :=
-    (contMDiff_subtype_val (I := SpatialNeckCylinderModel) (U := spatialNeckBuffer ε)
+      (Subtype.val : Neck.SpatialNeck.spatialNeckBuffer ε → SpatialNeckCylinder) z :=
+    (contMDiff_subtype_val (I := SpatialNeckCylinderModel) (U := Neck.SpatialNeck.spatialNeckBuffer ε)
       (n := ∞)).mdifferentiableAt (by decide)
   have hE : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel
       (cylinderAxialAffine u lam hlam) z.val :=
     (cylinderAxialAffine u lam hlam).mdifferentiable (by decide) z.val
   have hcomp : (fun x => ((F x : neckBuffer δ) : NeckCylinder)) =
       (cylinderAxialAffine u lam hlam) ∘
-        (Subtype.val : spatialNeckBuffer ε → SpatialNeckCylinder) :=
+        (Subtype.val : Neck.SpatialNeck.spatialNeckBuffer ε → SpatialNeckCylinder) :=
     rfl
   have h1 : mfderiv SpatialNeckCylinderModel NeckCylinderModel
       (fun x => ((F x : neckBuffer δ))) z a =
@@ -149,7 +149,7 @@ theorem localPull_affine_cylinderMetric (g : SmoothRiemannianMetric (𝓡 2) Spa
       ((scaleMetric κ hκ g).prod
         (scaleMetric (κ * lam ^ 2)
           (mul_pos hκ (lt_of_le_of_ne (sq_nonneg lam) (pow_ne_zero 2 hlam).symm))
-          lineMetric)).restrictOpen (spatialNeckBuffer ε) := by
+          lineMetric)).restrictOpen (Neck.SpatialNeck.spatialNeckBuffer ε) := by
   have hline (t p q : ℝ) : lineMetric.inner t p q = p * q := by
     exact mul_comm q p
   apply SmoothRiemannianMetric.ext_inner

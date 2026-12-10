@@ -39,7 +39,7 @@ theorem diskMapCovariantPartial_congr_of_eventuallyEq
     have hc : Continuous (fun t : ℝ => z + t • v) :=
       continuous_const.add (continuous_id.smul continuous_const)
     simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
-  apply DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+  apply DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
   · exact hl.eventually h
   · filter_upwards [hl.eventually (eventually_eventually_nhds.2 h)] with t ht
     have ht' : U =ᶠ[𝓝 (z + t • v)] V := ht

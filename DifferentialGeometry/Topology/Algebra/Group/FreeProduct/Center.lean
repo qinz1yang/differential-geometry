@@ -11,7 +11,7 @@ noncomputable section
 
 universe u v
 
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 open Monoid.CoprodI
 
@@ -113,4 +113,4 @@ theorem freelyIndecomposable_of_center_nontrivial (G : Type u) [Group G] (z : G)
     apply e.symm.injective
     simpa only [map_mul, MulEquiv.symm_apply_apply] using hc (e.symm x)
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_uniform_small_scale_nets_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -50,7 +50,7 @@ theorem exists_uniform_small_scale_nets_of_local_comparison_and_dimH
   obtain ⟨y, hy, hxy⟩ := hnet x hx
   exact ⟨y, hy, by simpa only [mul_comm s ε] using hxy⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -60,7 +60,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem compact_directions_and_proper_tangent_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -112,7 +112,7 @@ theorem compact_directions_and_proper_tangent_of_intrinsic_eight_comparison_and_
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -120,9 +120,9 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem tangent_geometry_and_blowup_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -207,4 +207,4 @@ theorem tangent_geometry_and_blowup_of_intrinsic_eight_comparison_and_dimH
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

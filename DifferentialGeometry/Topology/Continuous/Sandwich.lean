@@ -11,7 +11,7 @@ open Set Filter
 
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Continuous
 
 theorem continuousOn_of_cube_and_sqrt_bounds
     {f : ℝ → ℝ} {k : ℝ → ℝ → ℝ}
@@ -109,4 +109,4 @@ theorem continuousOn_of_cube_and_sqrt_bounds
         apply (le_div_iff₀ (pow_pos ha 3)).mpr
         simpa only [mul_comm] using hupper a t ha hat
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Continuous

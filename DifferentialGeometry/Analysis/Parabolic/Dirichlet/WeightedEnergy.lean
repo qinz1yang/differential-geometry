@@ -13,12 +13,11 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -49,7 +48,7 @@ theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
     2 * dirichletWeakForm h X a u (smoothScalarDirichletMul q φ u) ≤
       ((2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ) *
         dirichletMass h u u := by
-  let μ : Measure M := riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) h
+  let μ : Measure M := Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) h
   let v : SmoothScalarDirichlet q := smoothScalarDirichletMul q φ u
   let C : ℝ := (2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ
   have hpoint (x : M) :
@@ -143,8 +142,8 @@ theorem two_mul_dirichletWeakFormCompl_smoothMulH1ComplDirichlet_le
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)
+    (hvol : Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) h ≤
+      Cv • Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)
     (φ : C^∞⟮WeightedEnergy.halfSpaceModel n, M; ℝ⟯)
     {δ Cφ Cgrad : ℝ} (hδ : 0 < δ)
     (hφ : ∀ x : M, δ ≤ φ x ∧ φ x ≤ Cφ)
@@ -189,19 +188,19 @@ theorem two_mul_dirichletWeakFormCompl_smoothMulH1ComplDirichlet_le
 
 theorem abs_dirichletMassVariationCompl_smoothMulH1ComplDirichlet_le
     {q : SmoothRiemannianMetric (WeightedEnergy.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ B)
+      |Family.traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ x : M, ∀ v : TangentSpace (WeightedEnergy.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
         (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) (G.metric t) ≤
-      Cv • riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)
+    (hvol : Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) (G.metric t) ≤
+      Cv • Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)
     (φ : C^∞⟮WeightedEnergy.halfSpaceModel n, M; ℝ⟯) {Cφ : ℝ}
     (hφ : ∀ x : M, |φ x| ≤ Cφ)
     (u : H1ComplDirichlet q) :
@@ -247,9 +246,9 @@ private theorem two_mul_add_le_of_weighted_bounds
 
 private theorem exists_uniform_volumeDensity_bounds
     {q : SmoothRiemannianMetric (WeightedEnergy.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular) :
     ∃ L : ℝ, 1 ≤ L ∧ ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x ∧
@@ -312,7 +311,7 @@ private theorem norm_le_mul_norm_smoothMulLp
     (q : SmoothRiemannianMetric (WeightedEnergy.halfSpaceModel n) M)
     (φ : C^∞⟮WeightedEnergy.halfSpaceModel n, M; ℝ⟯)
     {L : ℝ} (hLpos : 0 < L) (hφ : ∀ x : M, L⁻¹ ≤ φ x)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)) :
+    (u : Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)) :
     ‖u‖ ≤ L * ‖smoothMulLp q φ u‖ := by
   apply Lp.norm_le_mul_norm_of_ae_le_mul
   filter_upwards [smoothMulLp_apply_coeFn q φ u] with x hx
@@ -327,9 +326,9 @@ private theorem norm_le_mul_norm_smoothMulLp
 
 theorem exists_uniform_volumeDensity_energy_bound
     {q : SmoothRiemannianMetric (WeightedEnergy.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮WeightedEnergy.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (WeightedEnergy.halfSpaceModel n) : M → Type _)⟯)
@@ -338,7 +337,7 @@ theorem exists_uniform_volumeDensity_energy_bound
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ Bv)
+      |Family.traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ Bv)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v : TangentSpace (WeightedEnergy.halfSpaceModel n) x,
@@ -346,8 +345,8 @@ theorem exists_uniform_volumeDensity_energy_bound
           (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q) :
+      Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) (G.metric t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico (0 : ℝ) T, ∀ u : H1ComplDirichlet q,
       2 * (dirichletMassVariationComplOnIco hG hreg Bv htrace
           hCg hequiv Cv hCv0 hCvtop hvol t u
@@ -417,9 +416,9 @@ theorem exists_uniform_volumeDensity_energy_bound
 
 theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_energy_bound
     {q : SmoothRiemannianMetric (WeightedEnergy.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮WeightedEnergy.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (WeightedEnergy.halfSpaceModel n) : M → Type _)⟯}
@@ -433,15 +432,15 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_energy_
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ Bv}
+      |Family.traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)}
+      (Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∃ U : ℝ → Lp ℝ 2
-          (riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q),
+          (Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q),
         ContinuousOn U (Icc (0 : ℝ) T) ∧
         (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
         U 0 = f₀ ∧
@@ -507,9 +506,9 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_energy_
 
 theorem IsWeakEvolutionSolution.eq_zero
     {q : SmoothRiemannianMetric (WeightedEnergy.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮WeightedEnergy.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (WeightedEnergy.halfSpaceModel n) : M → Type _)⟯}
@@ -523,9 +522,9 @@ theorem IsWeakEvolutionSolution.eq_zero
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ Bv}
+      |Family.traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)}
+      (Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u) (hf₀ : f₀ = 0) : u = 0 := by
@@ -555,9 +554,9 @@ theorem IsWeakEvolutionSolution.eq_zero
 
 theorem IsWeakEvolutionSolution.unique
     {q : SmoothRiemannianMetric (WeightedEnergy.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeightedEnergy.halfSpaceModel n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮WeightedEnergy.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (WeightedEnergy.halfSpaceModel n) : M → Type _)⟯}
@@ -571,9 +570,9 @@ theorem IsWeakEvolutionSolution.unique
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ Bv}
+      |Family.traceTimeDerivMetric (I := WeightedEnergy.halfSpaceModel n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)}
+      (Riemannian.riemannianVolumeMeasure (I := WeightedEnergy.halfSpaceModel n) (M := M) q)}
     {u v : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)
@@ -582,9 +581,9 @@ theorem IsWeakEvolutionSolution.unique
 
 theorem exists_uniform_weak_evolution_norm_sq_le_initial
     {q : SmoothRiemannianMetric (WeightedEnergy.halfSpaceModel n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := (WeightedEnergy.halfSpaceModel n)) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := (WeightedEnergy.halfSpaceModel n)) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := (WeightedEnergy.halfSpaceModel n)) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := (WeightedEnergy.halfSpaceModel n)) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮(WeightedEnergy.halfSpaceModel n); EuclideanSpace ℝ (Fin n),
       (TangentSpace (WeightedEnergy.halfSpaceModel n) : M → Type _)⟯)
@@ -598,10 +597,10 @@ theorem exists_uniform_weak_evolution_norm_sq_le_initial
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := (WeightedEnergy.halfSpaceModel n)) G.metric t x| ≤ Bv)
+      |Family.traceTimeDerivMetric (I := (WeightedEnergy.halfSpaceModel n)) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := (WeightedEnergy.halfSpaceModel n)) (M := M) q))
+      (f₀ : Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := (WeightedEnergy.halfSpaceModel n)) (M := M) q))
       (u : timeL2 (H1ComplDirichlet q) T),
       IsWeakEvolutionSolution hG hT hreg X a Bx Bv hX htrace f₀ u →
         ‖u‖ ^ 2 ≤ C * ‖f₀‖ ^ 2 := by

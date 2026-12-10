@@ -15,9 +15,8 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def bombieriGiustiInvScale (k : ℕ) : ℝ :=
   1 / (k + 1 : ℝ)
@@ -347,9 +346,9 @@ theorem spatialMoserCutoffGradientConstant_reciprocalLocalizer_le
         spatialMoserCutoffGradientConstant (I := I) g rho := by
   unfold spatialMoserCutoffGradientConstant
   calc
-    16 * CutoffProfile.derivBound ^ 2 *
+    16 * Calculus.Cutoff.Profile.derivBound ^ 2 *
           (bombieriGiustiReciprocalLocalizer rho lower upper k).gradientSqSup ≤
-        16 * CutoffProfile.derivBound ^ 2 *
+        16 * Calculus.Cutoff.Profile.derivBound ^ 2 *
           ((bombieriGiustiDescendingLevel lower upper (2 * k + 1) -
               bombieriGiustiDescendingLevel lower upper (2 * k + 2))⁻¹ ^ 2 *
             rho.gradientSqSup) :=
@@ -358,7 +357,7 @@ theorem spatialMoserCutoffGradientConstant_reciprocalLocalizer_le
         (mul_nonneg (by norm_num) (sq_nonneg _))
     _ = (bombieriGiustiDescendingLevel lower upper (2 * k + 1) -
             bombieriGiustiDescendingLevel lower upper (2 * k + 2))⁻¹ ^ 2 *
-          (16 * CutoffProfile.derivBound ^ 2 * rho.gradientSqSup) := by
+          (16 * Calculus.Cutoff.Profile.derivBound ^ 2 * rho.gradientSqSup) := by
       ring
 
 omit [Module.Finite ℝ E] in

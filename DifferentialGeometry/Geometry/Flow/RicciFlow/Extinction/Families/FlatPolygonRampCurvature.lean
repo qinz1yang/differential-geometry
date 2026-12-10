@@ -127,23 +127,23 @@ theorem FlatteningProfile.intervalIntegral_abs_deriv_arctan_piece_le_pi (P : Fla
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ Q] in
 theorem initialRamp_const_X (q : Q) (x t : ℝ) :
-    (initialRamp (fun _ : Surgery.Topology.Circle => q)).X (I := I) x t = (0, 1) := by
+    (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).X (I := I) x t = (0, 1) := by
   refine Prod.ext ?_ ?_
   · change mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ =>
-      (initialRamp (fun _ : Surgery.Topology.Circle => q)).projection.lift y t) x (1 : ℝ) = 0
+      (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).projection.lift y t) x (1 : ℝ) = 0
     have hlift : (fun y : ℝ =>
-      (initialRamp (fun _ : Surgery.Topology.Circle => q)).projection.lift y t) = fun _ => q := rfl
+      (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).projection.lift y t) = fun _ => q := rfl
     rw [hlift, mfderiv_const]
     rfl
-  · simpa only [CurveShortening.ProductCurve.X] using
-      initialRamp_X_snd (I := I) (fun _ : Surgery.Topology.Circle => q) x t
+  · simpa only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.X] using
+      initialRamp_X_snd (I := I) (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q) x t
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem initialRamp_const_speed (g : SmoothRiemannianMetric I Q) (q : Q) {lambda : ℝ}
     (hlambda : 0 < lambda) (x t : ℝ) :
-    (initialRamp (fun _ : Surgery.Topology.Circle => q)).speed (fun _ : ℝ => g) lambda x t =
+    (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).speed (fun _ : ℝ => g) lambda x t =
       lambda := by
-  rw [CurveShortening.ProductCurve.speed, CurveShortening.ProductCurve.inner,
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner,
     initialRamp_const_X (I := I) q x t]
   simp only [ContinuousLinearMap.map_zero, zero_add, mul_one]
   rw [Real.sqrt_sq_eq_abs, abs_of_pos hlambda]
@@ -151,9 +151,9 @@ theorem initialRamp_const_speed (g : SmoothRiemannianMetric I Q) (q : Q) {lambda
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem initialRamp_const_unitTangent (g : SmoothRiemannianMetric I Q) (q : Q) {lambda : ℝ}
     (hlambda : 0 < lambda) (x t : ℝ) :
-    (initialRamp (fun _ : Surgery.Topology.Circle => q)).unitTangent (fun _ : ℝ => g) lambda x t =
+    (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).unitTangent (fun _ : ℝ => g) lambda x t =
       (0, lambda⁻¹) := by
-  rw [CurveShortening.ProductCurve.unitTangent, initialRamp_const_X (I := I) q x t,
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.unitTangent, initialRamp_const_X (I := I) q x t,
     initialRamp_const_speed (I := I) g q hlambda x t]
   ext <;> simp
 
@@ -161,7 +161,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 private theorem initialRamp_const_unitTangent_fst (g : SmoothRiemannianMetric I Q) (q : Q)
     {lambda : ℝ} (hlambda : 0 < lambda) (t : ℝ) :
     (fun z : ℝ =>
-      ((initialRamp (fun _ : Surgery.Topology.Circle => q)).unitTangent (fun _ : ℝ => g) lambda z t).1)
+      ((initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).unitTangent (fun _ : ℝ => g) lambda z t).1)
       = fun _ => 0 := by
   funext z
   rw [initialRamp_const_unitTangent (I := I) g q hlambda z t]
@@ -170,7 +170,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 private theorem initialRamp_const_unitTangent_snd (g : SmoothRiemannianMetric I Q) (q : Q)
     {lambda : ℝ} (hlambda : 0 < lambda) (t : ℝ) :
     (fun z : ℝ =>
-      ((initialRamp (fun _ : Surgery.Topology.Circle => q)).unitTangent (fun _ : ℝ => g) lambda z t).2)
+      ((initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).unitTangent (fun _ : ℝ => g) lambda z t).2)
       = fun _ => lambda⁻¹ := by
   funext z
   rw [initialRamp_const_unitTangent (I := I) g q hlambda z t]
@@ -178,38 +178,38 @@ private theorem initialRamp_const_unitTangent_snd (g : SmoothRiemannianMetric I 
 omit [CompleteSpace E] in
 theorem initialRamp_const_curvatureVector_eq_zero (g : SmoothRiemannianMetric I Q) (q : Q)
     {lambda : ℝ} (hlambda : 0 < lambda) (x t : ℝ) :
-    (initialRamp (fun _ : Surgery.Topology.Circle => q)).curvatureVector (fun _ : ℝ => g) lambda x t =
+    (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).curvatureVector (fun _ : ℝ => g) lambda x t =
       0 := by
-  rw [CurveShortening.ProductCurve.curvatureVector, CurveShortening.ProductCurve.Ds,
-    CurveShortening.ProductCurve.Dx,
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvatureVector, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.Ds,
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.Dx,
     initialRamp_const_unitTangent_fst (I := I) g q hlambda t,
     initialRamp_const_unitTangent_snd (I := I) g q hlambda t,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong_zero]
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_zero]
   rw [deriv_const, show ((0 : TangentSpace I
-    ((initialRamp (fun _ : Surgery.Topology.Circle => q)).projection.lift x t)), (0 : ℝ)) =
-      (0 : TangentSpace I ((initialRamp (fun _ : Surgery.Topology.Circle => q)).projection.lift x t) × ℝ)
+    ((initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).projection.lift x t)), (0 : ℝ)) =
+      (0 : TangentSpace I ((initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).projection.lift x t) × ℝ)
     from rfl, smul_zero]
 
 omit [CompleteSpace E] in
 theorem initialRamp_const_curvature_eq_zero (g : SmoothRiemannianMetric I Q) (q : Q)
     {lambda : ℝ} (hlambda : 0 < lambda) (x t : ℝ) :
-    (initialRamp (fun _ : Surgery.Topology.Circle => q)).curvature (fun _ : ℝ => g) lambda x t =
+    (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).curvature (fun _ : ℝ => g) lambda x t =
       0 := by
-  rw [CurveShortening.ProductCurve.curvature, CurveShortening.ProductCurve.curvatureSq,
-    CurveShortening.ProductCurve.normSq,
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvature, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvatureSq,
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.normSq,
     initialRamp_const_curvatureVector_eq_zero (I := I) g q hlambda x t]
-  rw [CurveShortening.ProductCurve.inner]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner]
   simp
 
 omit [CompleteSpace E] in
 theorem initialRamp_const_totalCurvature_eq_zero (g : SmoothRiemannianMetric I Q) (q : Q)
     {lambda : ℝ} (hlambda : 0 < lambda) (t : ℝ) :
-    (initialRamp (fun _ : Surgery.Topology.Circle => q)).totalCurvature (fun _ : ℝ => g) lambda t =
+    (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).totalCurvature (fun _ : ℝ => g) lambda t =
       0 := by
-  rw [CurveShortening.ProductCurve.totalCurvature, CurveShortening.ProductCurve.integral]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.totalCurvature, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral]
   have hzero : (fun x : ℝ =>
-      (initialRamp (fun _ : Surgery.Topology.Circle => q)).curvature (fun _ : ℝ => g) lambda x t *
-        (initialRamp (fun _ : Surgery.Topology.Circle => q)).speed (fun _ : ℝ => g) lambda x t)
+      (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).curvature (fun _ : ℝ => g) lambda x t *
+        (initialRamp (fun _ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => q)).speed (fun _ : ℝ => g) lambda x t)
       = fun _ => 0 := by
     funext x
     rw [initialRamp_const_curvature_eq_zero (I := I) g q hlambda x t, zero_mul]
@@ -226,12 +226,11 @@ section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -239,22 +238,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] in
 private theorem initialRamp_speed_of_velocity
-    (g : SmoothRiemannianMetric I Q) (c : Surgery.Topology.Circle → Q)
+    (g : SmoothRiemannianMetric I Q) (c : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (γ : ℝ → Q) (φ a : ℝ → ℝ) (d lambda x t : ℝ)
-    (hbase : c (x : Surgery.Topology.Circle) = γ (φ x))
-    (hvel : (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : Surgery.Topology.Circle)) x (1 : ℝ) : E) =
+    (hbase : c (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = γ (φ x))
+    (hvel : (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ) : E) =
       a x • (mfderiv 𝓘(ℝ, ℝ) I γ (φ x) (1 : ℝ) : E))
     (hnorm : g.inner (γ (φ x)) (mfderiv 𝓘(ℝ, ℝ) I γ (φ x) (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I γ (φ x) (1 : ℝ)) = d ^ 2) :
     (initialRamp c).speed (fun _ : ℝ => g) lambda x t =
       Real.sqrt (d ^ 2 * a x ^ 2 + lambda ^ 2) := by
-  rw [ProductCurve.speed, ProductCurve.inner, initialRamp_X_snd]
-  change Real.sqrt (g.inner (c (x : Surgery.Topology.Circle))
-    (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : Surgery.Topology.Circle)) x (1 : ℝ))
-    (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : Surgery.Topology.Circle)) x (1 : ℝ)) + _) = _
-  have hinner : g.inner (c (x : Surgery.Topology.Circle))
-      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : Surgery.Topology.Circle)) x (1 : ℝ))
-      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : Surgery.Topology.Circle)) x (1 : ℝ)) =
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner, initialRamp_X_snd]
+  change Real.sqrt (g.inner (c (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+    (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
+    (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ)) + _) = _
+  have hinner : g.inner (c (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => c (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ)) =
       g.inner (γ (φ x)) (a x • mfderiv 𝓘(ℝ, ℝ) I γ (φ x) (1 : ℝ))
         (a x • mfderiv 𝓘(ℝ, ℝ) I γ (φ x) (1 : ℝ)) := by
     have hkey : ∀ (p q : Q) (v : TangentSpace I p) (w : TangentSpace I q),
@@ -270,13 +269,13 @@ private theorem initialRamp_speed_of_velocity
   ring
 
 theorem initialRamp_Dx_unitTangent_of_reparam_geodesic
-    (g : SmoothRiemannianMetric I Q) (c : Surgery.Topology.Circle → Q)
+    (g : SmoothRiemannianMetric I Q) (c : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (γ : ℝ → Q) (φ a : ℝ → ℝ) (d : ℝ) {lambda x : ℝ} (hlambda : 0 < lambda)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ (φ x))
-    (hgeo : Geometry.Riemannian.Geodesic.HasGeodesicEquationAt g γ (φ x))
+    (hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.HasGeodesicEquationAt g γ (φ x))
     (hφ : ∀ᶠ s in 𝓝 x, DifferentiableAt ℝ φ s)
     (ha : DifferentiableAt ℝ a x)
-    (hc : (fun s : ℝ => c (s : Surgery.Topology.Circle)) =ᶠ[𝓝 x] fun s => γ (φ s))
+    (hc : (fun s : ℝ => c (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =ᶠ[𝓝 x] fun s => γ (φ s))
     (hderiv : deriv φ =ᶠ[𝓝 x] a)
     (hnorm : ∀ᶠ s in 𝓝 x, g.inner (γ (φ s))
       (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ))
@@ -290,10 +289,10 @@ theorem initialRamp_Dx_unitTangent_of_reparam_geodesic
   have hγev : ∀ᶠ s in 𝓝 x, ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ (φ s) :=
     hφx.continuousAt ((contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by decide)).mp hγ)
   have hcev : ∀ᶠ s in 𝓝 x,
-      (fun z : ℝ => c (z : Surgery.Topology.Circle)) =ᶠ[𝓝 s] fun z => γ (φ z) :=
+      (fun z : ℝ => c (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =ᶠ[𝓝 s] fun z => γ (φ z) :=
     eventually_eventually_nhds.mpr hc
   have hvelev : ∀ᶠ s in 𝓝 x,
-      (mfderiv 𝓘(ℝ, ℝ) I (fun z : ℝ => c (z : Surgery.Topology.Circle)) s (1 : ℝ) : E) =
+      (mfderiv 𝓘(ℝ, ℝ) I (fun z : ℝ => c (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) s (1 : ℝ) : E) =
         a s • (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) : E) := by
     filter_upwards [hcev, hγev, hφ, hderiv] with s hcs hγs hφs hds
     have hm := congrArg (fun L : ℝ →L[ℝ] E => L 1) (hcs.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
@@ -319,7 +318,7 @@ theorem initialRamp_Dx_unitTangent_of_reparam_geodesic
         (a s / Real.sqrt (d ^ 2 * a s ^ 2 + lambda ^ 2)) •
           (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) : E) := by
     filter_upwards [hspeed, hvelev] with s hss hvs
-    change (_⁻¹ • (mfderiv 𝓘(ℝ, ℝ) I (fun z : ℝ => c (z : Surgery.Topology.Circle)) s (1 : ℝ)) : E) = _
+    change (_⁻¹ • (mfderiv 𝓘(ℝ, ℝ) I (fun z : ℝ => c (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) s (1 : ℝ)) : E) = _
     have hv := congrArg (fun v : E =>
       ((initialRamp c).speed (fun _ : ℝ => g) lambda s t)⁻¹ • v) hvs
     change (_ : E) = (_ : E) at hv
@@ -331,23 +330,23 @@ theorem initialRamp_Dx_unitTangent_of_reparam_geodesic
   have hsnd : (fun s => ((initialRamp c).unitTangent (fun _ : ℝ => g) lambda s t).2)
       =ᶠ[𝓝 x] fun s => (Real.sqrt (d ^ 2 * a s ^ 2 + lambda ^ 2))⁻¹ := by
     filter_upwards [hspeed] with s hss
-    simp only [ProductCurve.unitTangent, Prod.smul_snd, initialRamp_X_snd, smul_eq_mul, mul_one, hss]
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.unitTangent, Prod.smul_snd, initialRamp_X_snd, smul_eq_mul, mul_one, hss]
   have hpos : 0 < d ^ 2 * a x ^ 2 + lambda ^ 2 := by positivity
   have hdiff : DifferentiableAt ℝ
       (fun s => a s / Real.sqrt (d ^ 2 * a s ^ 2 + lambda ^ 2)) x :=
     ha.div ((((ha.pow 2).const_mul (d ^ 2)).add_const (lambda ^ 2)).sqrt hpos.ne')
       (Real.sqrt_pos.mpr hpos).ne'
   apply Prod.ext
-  · change (covDerivAlong g (fun s : ℝ => c (s : Surgery.Topology.Circle))
+  · change (covDerivAlong g (fun s : ℝ => c (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (fun s => ((initialRamp c).unitTangent (fun _ : ℝ => g) lambda s t).1) x : E) = _
     rw [covDerivAlong_congr_curve g _
       (fun s => (a s / Real.sqrt (d ^ 2 * a s ^ 2 + lambda ^ 2)) •
         mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ)) hc hfst]
-    exact covDerivAlong_smul_reparam_geodesic_velocity g hγ hgeo hφx hdiff
+    exact DifferentialGeometry.Geometry.Connection.ParallelTransport.covDerivAlong_smul_reparam_geodesic_velocity g hγ hgeo hφx hdiff
   · exact hsnd.deriv_eq
 
 private theorem curvature_mul_speed_eq_sqrt_inner_Dx
-    (g : SmoothRiemannianMetric I Q) (c : ProductCurve Q) (lambda x t : ℝ)
+    (g : SmoothRiemannianMetric I Q) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (lambda x t : ℝ)
     (hspeed : 0 < c.speed (fun _ : ℝ => g) lambda x t) :
     c.curvature (fun _ : ℝ => g) lambda x t * c.speed (fun _ : ℝ => g) lambda x t =
       Real.sqrt (c.inner (fun _ : ℝ => g) lambda x t
@@ -357,7 +356,7 @@ private theorem curvature_mul_speed_eq_sqrt_inner_Dx
   let S := c.speed (fun _ : ℝ => g) lambda x t
   have hscale : c.inner (fun _ : ℝ => g) lambda x t (S⁻¹ • v) (S⁻¹ • v) =
       S⁻¹ ^ 2 * c.inner (fun _ : ℝ => g) lambda x t v v := by
-    simp only [ProductCurve.inner, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
       DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self]
     ring
   change Real.sqrt (c.inner (fun _ : ℝ => g) lambda x t (S⁻¹ • v) (S⁻¹ • v)) * S = _
@@ -367,13 +366,13 @@ private theorem curvature_mul_speed_eq_sqrt_inner_Dx
   rw [mul_right_comm, inv_mul_cancel₀ hspeed.ne', one_mul]
 
 theorem initialRamp_curvature_mul_speed_of_reparam_geodesic
-    (g : SmoothRiemannianMetric I Q) (c : Surgery.Topology.Circle → Q)
+    (g : SmoothRiemannianMetric I Q) (c : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (γ : ℝ → Q) (φ a : ℝ → ℝ) (d : ℝ) {lambda x : ℝ} (hlambda : 0 < lambda)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ (φ x))
-    (hgeo : Geometry.Riemannian.Geodesic.HasGeodesicEquationAt g γ (φ x))
+    (hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.HasGeodesicEquationAt g γ (φ x))
     (hφ : ∀ᶠ s in 𝓝 x, DifferentiableAt ℝ φ s)
     (ha : DifferentiableAt ℝ a x)
-    (hc : (fun s : ℝ => c (s : Surgery.Topology.Circle)) =ᶠ[𝓝 x] fun s => γ (φ s))
+    (hc : (fun s : ℝ => c (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =ᶠ[𝓝 x] fun s => γ (φ s))
     (hderiv : deriv φ =ᶠ[𝓝 x] a)
     (hnorm : ∀ᶠ s in 𝓝 x, g.inner (γ (φ s))
       (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ))
@@ -397,7 +396,7 @@ theorem initialRamp_curvature_mul_speed_of_reparam_geodesic
     have hv' : v = w := hv
     rw [hv']
   have hinner := hkey _ _ _ _ hc.eq_of_nhds hDx
-  change Real.sqrt (g.inner (c (x : Surgery.Topology.Circle))
+  change Real.sqrt (g.inner (c (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     ((initialRamp c).Dx (fun _ : ℝ => g) ((initialRamp c).unitTangent (fun _ => g) lambda) x t).1
     ((initialRamp c).Dx (fun _ : ℝ => g) ((initialRamp c).unitTangent (fun _ => g) lambda) x t).1 +
     lambda ^ 2 * ((initialRamp c).Dx (fun _ : ℝ => g)
@@ -425,7 +424,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -434,7 +432,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem initialRamp_flatPolygon_curvature_mul_speed
     (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) {N : ℕ} (hN : 0 < N)
-    (γ : Surgery.Topology.Circle → Q) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N)
     (hseg : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
     {lambda x : ℝ} (hlambda : 0 < lambda)
@@ -482,7 +480,7 @@ theorem initialRamp_flatPolygon_curvature_mul_speed
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 c (φ x) :=
     (hseg.1.contMDiffAt (isOpen_Ioo.mem_nhds hφbig)).of_le (show (2 : WithTop ℕ∞) ≤ ∞ from WithTop.coe_le_coe.mpr le_top)
   have hgeo := hseg.2.1 (φ x) hφbig
-  have hc : (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) =ᶠ[𝓝 x]
+  have hc : (fun y : ℝ => flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =ᶠ[𝓝 x]
       fun y => c (φ y) := by
     filter_upwards [isOpen_Ioo.mem_nhds hx] with y hy
     exact flatPolygon_apply_of_mem_Ico g P N γ hN hi hiN ⟨hy.1.le, hy.2⟩
@@ -526,7 +524,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -535,7 +532,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem initialRamp_flatPolygon_totalCurvature_le_of_integrand
     (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) {N : ℕ} (hN : 0 < N)
-    (γ : Surgery.Topology.Circle → Q) {lambda : ℝ} (hlambda : 0 < lambda)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {lambda : ℝ} (hlambda : 0 < lambda)
     (hintegrand : ∀ i : ℕ, i < N → ∀ x ∈ Ioo ((i : ℝ) / N) (((i : ℝ) + 1) / N),
       (initialRamp (flatPolygon g P N γ)).curvature (fun _ => g) lambda x 0 *
           (initialRamp (flatPolygon g P N γ)).speed (fun _ => g) lambda x 0 =
@@ -593,7 +590,7 @@ private theorem initialRamp_flatPolygon_totalCurvature_le_of_integrand
 
 theorem initialRamp_flatPolygon_totalCurvature_le [T2Space Q] [I.Boundaryless]
     (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) {N : ℕ} (hN : 0 < N)
-    (γ : Surgery.Topology.Circle → Q)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))

@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 variable {E F G H H' H'' M P N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -120,4 +120,4 @@ theorem isImmersionAtOfComplement_of_localInverse (ι : X → Y)
 
 end LocalInverse
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

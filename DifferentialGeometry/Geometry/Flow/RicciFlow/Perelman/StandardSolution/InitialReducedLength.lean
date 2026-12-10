@@ -48,9 +48,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
@@ -121,12 +120,12 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redLength_initial_ball_early
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 < T) (K : ℝ)
     (hsmall : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
@@ -181,10 +180,10 @@ theorem redLength_initial_ball_early
     (initialFan_early_algebra Λ Q R b C (Real.exp_pos _).le hQ hR.le hb
       (min_le_right _ _) (by simpa only [hb2] using hsmall))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_redLength_initial_ball_late [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T K : ℝ)
     (hlate : compactCurvatureControlTime (Module.finrank ℝ E) K ≤ T)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
@@ -220,7 +219,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
       |ricciTensor (I := I) (S.metric t) z v v| ≤
         ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B) *
           (S.metric t).inner z v v :=
-    fun t ht z v ↦ ricci_quadratic_form_bound_of_solution_curvature_bound
+    fun t ht z v ↦ DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       (I := I) S z v (hB t ht z)
   have hcompleteT : RiemannianMetricComplete (I := I) (S.metric T) :=
     complete_of_ricBound S hS hslab hregular

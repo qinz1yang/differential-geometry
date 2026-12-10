@@ -16,119 +16,112 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
 variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold CapCore.ThreeSpaceModel ∞ N] [T2Space N]
   [SigmaCompactSpace N]
 
-def SpatialCanonicalWitness.localPullOfInjective {g : SmoothRiemannianMetric ThreeSpaceModel M}
-    {eps C1 C2 : ℝ} {f : N → M} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
-    {w : N} (W : SpatialCanonicalWitness g eps C1 C2 (f w)) {R : ℝ} (hR : 2 * W.radius < R)
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.localPullOfInjective {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M}
+    {eps C1 C2 : ℝ} {f : N → M} (hf : IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ f) (hinj : Injective f)
+    {w : N} (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 (f w)) {R : ℝ} (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
-    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
+    (hneck : ∀ n, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ range f)
-    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
+    (hcap : ∀ c d, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ range f) :
-    SpatialCanonicalWitness (localPullMetric g f hf) eps C1 C2 w :=
+    Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (localPullMetric g f hf) eps C1 C2 w :=
   let e := Classical.choose (DifferentialGeometry.Geometry.exists_isometric_inverse_of_injective g hf hinj w)
   have hspec := Classical.choose_spec (DifferentialGeometry.Geometry.exists_isometric_inverse_of_injective g hf hinj w)
   hspec.2.1 w ▸ W.pushforward e hspec.2.2 hR hcpt (hspec.1 ▸ hsrc)
     (fun n hn z hz => hspec.1 ▸ hneck n hn z hz)
     (fun c d hc i z hz => hspec.1 ▸ hcap c d hc i z hz)
 
-theorem SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {f : N → M}
-    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
-    {w : N} {W : SpatialCanonicalWitness g eps C1 C2 (f w)} (hW : W.capTubeHasNeckChart alpha)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {f : N → M}
+    (hf : IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ f) (hinj : Injective f)
+    {w : N} {W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 (f w)} (hW : W.capTubeHasNeckChart alpha)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
-    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
+    (hneck : ∀ n, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ range f)
-    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
+    (hcap : ∀ c d, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ range f)
-    (hchart : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
+    (hchart : ∀ c d, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
       (∀ z, c.tubeMap z = nk.map z) →
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ range f) :
-    (Geometry.Neck.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
+    (Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
   have hspec := Classical.choose_spec (DifferentialGeometry.Geometry.exists_isometric_inverse_of_injective g hf hinj w)
   set e := Classical.choose (DifferentialGeometry.Geometry.exists_isometric_inverse_of_injective g hf hinj w)
   have hsrc' : riemannianClosedBallOf g (f w) R ⊆ e.source := by rw [hspec.1]; exact hsrc
-  exact SpatialCanonicalWitness.capTubeHasNeckChart_cast _
+  exact Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.capTubeHasNeckChart_cast _
     (hW.pushforward e hspec.2.2 hR hcpt hsrc' _ _
       fun c d hc v nk hnk z hz => by rw [hspec.1]; exact hchart c d hc v nk hnk z hz)
 
 theorem exists_spatialCanonicalWitness_scaleMetric_localPullMetric
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {f : N → M}
-    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f) {c : ℝ} (hc : 0 < c)
-    {w : N} (W : SpatialCanonicalWitness g eps C1 C2 (f w)) (hW : W.capTubeHasNeckChart alpha)
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {f : N → M}
+    (hf : IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ f) (hinj : Injective f) {c : ℝ} (hc : 0 < c)
+    {w : N} (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 (f w)) (hW : W.capTubeHasNeckChart alpha)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
-    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
+    (hneck : ∀ n, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ range f)
-    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
+    (hcap : ∀ c d, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ range f)
-    (hchart : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
+    (hchart : ∀ c d, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
       (∀ z, c.tubeMap z = nk.map z) →
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ range f) :
-    ∃ W' : SpatialCanonicalWitness (scaleMetric c hc (localPullMetric g f hf)) eps C1 C2 w,
+    ∃ W' : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (scaleMetric c hc (localPullMetric g f hf)) eps C1 C2 w,
       W'.capTubeHasNeckChart alpha :=
-  ⟨((Geometry.Neck.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).scaleMetric c hc),
-    (Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective hf hinj hW hR hcpt hsrc hneck hcap hchart).scaleMetric c hc⟩
+  ⟨((Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).scaleMetric c hc),
+    (Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective hf hinj hW hR hcpt hsrc hneck hcap hchart).scaleMetric c hc⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Icc_of_mem_window)
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace ObservedHistory
 
-theorem mem_stageDomain_activeStage_of_le (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.mem_stageDomain_activeStage_of_le (H : EventData.ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
     {v' : ℝ} (h1 : H.time (H.activeStage v) ≤ v') (h2 : v' ≤ v) :
     v' ∈ H.stageDomain (H.activeStage v) := by
   have hmem := H.activeStage_mem v
   generalize H.activeStage v = k at h1 hmem ⊢
   cases k using Fin.lastCases with
   | last =>
-    simp only [stageDomain, Fin.lastCases_last] at hmem ⊢
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] at hmem ⊢
     exact ⟨h1, h2.trans hmem.2⟩
   | cast i =>
-    simp only [stageDomain, Fin.lastCases_castSucc] at hmem ⊢
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem ⊢
     exact ⟨h1, h2.trans_lt hmem.2⟩
 
-theorem abs_derivWithin_scalar_le_of_survivor_maps (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.abs_derivWithin_scalar_le_of_survivor_maps (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {R θ q qD C : ℝ} (hR : 0 < R) (hC : 0 ≤ C) (hqD : q ≤ R * qD)
     {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
-    {h : ℝ → SmoothRiemannianMetric ThreeModel W}
+    {h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
     (a : Icc (0 : ℝ) H.horizon) (ha : (a : ℝ) = t - θ / R)
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
       (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hp : ∀ s ∈ Icc (-θ) 0, ∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
       (t : ℝ) + s / R ∈ H.stageDomain j.val →
         h s = scaleMetric R hR
@@ -143,7 +136,7 @@ theorem abs_derivWithin_scalar_le_of_survivor_maps (H : ObservedHistory.{u})
     (z : W) (hz : qD < metricScalarAt (h s) z) :
     |derivWithin (fun s' => metricScalarAt (h s') z) (Iic s) s| ≤
       C * metricScalarAt (h s) z ^ 2 := by
-  have hvI := ObservedHistory.mem_Icc_of_mem_window hR ha
+  have hvI := EventData.ObservedHistory.mem_Icc_of_mem_window hR ha
     (⟨hs.1.le, hs.2.le⟩ : s ∈ Icc (-θ) 0)
   let v : Icc (0 : ℝ) H.horizon := ⟨(t : ℝ) + s / R, a.2.1.trans hvI.1, hvI.2.trans t.2.2⟩
   have hav : a ≤ v := hvI.1
@@ -218,18 +211,18 @@ theorem abs_derivWithin_stageMetric_scalar_le_of_derivative_bounds {Ctime : NNRe
     have hval : ∀ v' : ℝ, metricScalarAt (H.toHistory.stageMetric (Fin.last H.eventCount) v') p =
         ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).flow.scalar v' p := by
       intro v'
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)]
+      rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hlt)]
       rfl
     simp only [hval] at hq ⊢
     exact hfinal hlt hkt p v ⟨hv, hvt⟩ hq
   | cast i =>
     have hnext : (v : ℝ) < H.time i.succ := by
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
       exact hmem.2
     have hval : ∀ v' : ℝ, metricScalarAt (H.toHistory.stageMetric i.castSucc v') p =
         (H.toHistory.event i).incoming.flow.scalar v' p := by
       intro v'
-      rw [ObservedHistory.stageMetric_castSucc_apply]
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
       rfl
     simp only [hval] at hq ⊢
     rcases hmono.lt_or_eq with hlt | heq

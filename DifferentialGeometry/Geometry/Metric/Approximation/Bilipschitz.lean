@@ -7,13 +7,13 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallAppr
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R ε a : ℝ}
 
-namespace PointedBallApprox
+
 
 theorem distortion_le_of_dist_bounds (ha : 0 ≤ a)
     (f : BallCarrier p R → Y)
@@ -65,5 +65,5 @@ def ofIsometryEquiv (e : X ≃ᵢ Y) (p : X) (hε : 0 < ε) (hεR : ε < R) :
     refine ⟨⟨e.symm y, hx⟩, ?_⟩
     simpa using hε
 
-end PointedBallApprox
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

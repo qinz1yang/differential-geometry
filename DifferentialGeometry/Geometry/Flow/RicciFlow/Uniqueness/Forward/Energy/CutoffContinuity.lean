@@ -10,8 +10,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

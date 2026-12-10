@@ -11,9 +11,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -65,8 +63,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -170,7 +168,7 @@ theorem edge_support_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K
     rwa [Real.coe_toNNReal _ hΛ]
   have hend' : ((Real.toNNReal Λ : NNReal) : ℝ) < s' / (100000000 * Δ ^ 2) := by
     rwa [Real.coe_toNNReal _ hΛ]
-  have hcb := @DifferentialGeometry.MetricGeometry.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
+  have hcb := @DifferentialGeometry.Geometry.Metric.Approximation.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
     Δ τ b' s' (Real.toNNReal Λ) ρ L.lipschitz_scale hρ F G hΔ hτ hτsmall hscale' hend'
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs hlen.le
   dsimp only at hcb
@@ -248,7 +246,7 @@ theorem edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
   have hS' : tsupport (L.edge.cutoff j) ⊆ closedBall j ((14 * Δ) * ρ j) := by
     rw [show (14 * Δ) * ρ j = 14 * Δ * ρ j by ring]
     exact hS
-  exact MetricGeometry.support_scale_buffer_of_lipschitz
+  exact DifferentialGeometry.Geometry.Metric.support_scale_buffer_of_lipschitz
     L.lipschitz_scale (hρ p) (hρ j) hR (by linarith) (by rwa [Real.coe_toNNReal _ hΛ]) hgap hS'
     (by rw [show 100 * Δ * ρ j = (100 * Δ) * ρ j by ring]) hmeet
 

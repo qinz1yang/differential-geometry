@@ -22,14 +22,16 @@ noncomputable section
 open Set Filter
 open scoped NNReal Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem hasSpatialCanonicalTimeControl_mono {H : ObservedHistory.{u}} {eps C1 C2 C1' C2' : ℝ}
     {Ctime Ctime' : ℝ≥0} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2') (hCtime : Ctime ≤ Ctime')
@@ -53,8 +55,8 @@ theorem false_of_not_good_of_eventually_good {eps C C1' C2' : ℝ} {Ctime' : ℝ
   obtain ⟨i, hi⟩ := hev.exists
   exact hbad (ψ i) (hasSpatialCanonicalTimeControl_mono hC1 hC2 hCt hi)
 
-theorem exists_witness_monoEps {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+theorem exists_witness_monoEps {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {eps eps' C1 C2 : ℝ} {x : M} (heps : eps ≤ eps') (hsmall : eps' < 1 / 11)
     (h : ∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps) :
     ∃ W : SpatialCanonicalWitness g eps' C1 C2 x, W.capTubeHasNeckChart eps' :=
@@ -104,6 +106,6 @@ theorem goodConstants_accommodate {C : ℝ} (hC : 1 ≤ C) (C1 C2 : ℝ) (Ctime 
     fun H t y hbad hgood => false_of_not_good_of_eventually_good_decoupled hη hsmall
       (le_max_right _ _) (le_max_right _ _) (le_max_right _ _) H t y hbad hgood⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

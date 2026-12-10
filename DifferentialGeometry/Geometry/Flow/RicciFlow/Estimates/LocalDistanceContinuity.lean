@@ -10,7 +10,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -20,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless] in
 private theorem min_restrictOpen_edist_eq
@@ -43,7 +42,7 @@ private theorem min_restrictOpen_edist_eq
       min_eq_right hlow]
 
 theorem continuousOn_min_edist_of_compact_protected_domain
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (V : Opens M) (C : Set M) (hC : IsCompact C)
@@ -114,7 +113,7 @@ theorem continuousOn_min_edist_of_compact_protected_domain
     simpa only [d] using hupper s t hs ht x
 
 theorem continuousOn_min_edist_toReal_of_compact_protected_domain
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (V : Opens M) (C : Set M) (hC : IsCompact C)

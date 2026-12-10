@@ -11,12 +11,12 @@ noncomputable section
 open Set Function Metric Bundle
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.InjectivityRadius
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+
+
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 section RawExpMap
 
@@ -30,12 +30,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma exists_metric_ball_subset_expMapDiffeo_source
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r₀ : ℝ, 0 < r₀ ∧
-      Metric.ball (0 : E) r₀ ⊆ (expMapDiffeo (I := I) g p).source := by
+      Metric.ball (0 : E) r₀ ⊆ (NormalCoordinates.expMapDiffeo (I := I) g p).source := by
   classical
-  have h_open : IsOpen (expMapDiffeo (I := I) g p).source :=
-    (expMapDiffeo (I := I) g p).open_source
-  have h_mem : (0 : E) ∈ (expMapDiffeo (I := I) g p).source :=
-    zero_mem_expMapDiffeo_source (I := I) g p
+  have h_open : IsOpen (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
+    (NormalCoordinates.expMapDiffeo (I := I) g p).open_source
+  have h_mem : (0 : E) ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
+    NormalCoordinates.zero_mem_expMapDiffeo_source (I := I) g p
   exact Metric.isOpen_iff.mp h_open (0 : E) h_mem
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -43,15 +43,15 @@ lemma injOn_expMap_on_expMapDiffeo_source
     (g : SmoothRiemannianMetric I M) (p : M) :
     InjOn (fun v : E =>
       (expMap (I := I) g p (show TangentSpace I p from v) : M))
-      (expMapDiffeo (I := I) g p).source := by
+      (NormalCoordinates.expMapDiffeo (I := I) g p).source := by
   classical
-  have h_inj_diffeo : InjOn (expMapDiffeo (I := I) g p)
-      (expMapDiffeo (I := I) g p).source :=
-    (expMapDiffeo (I := I) g p).toPartialEquiv.injOn
+  have h_inj_diffeo : InjOn (NormalCoordinates.expMapDiffeo (I := I) g p)
+      (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
+    (NormalCoordinates.expMapDiffeo (I := I) g p).toPartialEquiv.injOn
   intro v hv w hw hvw
   apply h_inj_diffeo hv hw
-  rw [expMapDiffeo_apply_eq (I := I) g p hv,
-      expMapDiffeo_apply_eq (I := I) g p hw]
+  rw [NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hv,
+      NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hw]
   exact hvw
 
 end RawExpMap
@@ -740,8 +740,8 @@ theorem framedInjRadius_eq_injRadius (g : SmoothRiemannianMetric I M) (p : M) :
 
 end InjectivityRadius
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.InjectivityRadius
 
 end

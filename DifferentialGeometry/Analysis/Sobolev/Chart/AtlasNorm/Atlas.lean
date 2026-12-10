@@ -45,13 +45,13 @@ def wkpNormChartWithPartition
 theorem MemWkpChartWithPartition_chartAtlasPOU
     [T2Space M] [SigmaCompactSpace M] (k : ℕ) (p : ℝ≥0∞) (u : M → ℝ) :
     MemWkpChartWithPartition (I := I) (M := M) k p
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) u ↔
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) u ↔
       MemWkpChart (I := I) (M := M) k p u := Iff.rfl
 
 theorem wkpNormChartWithPartition_chartAtlasPOU
     [T2Space M] [SigmaCompactSpace M] (k : ℕ) (p : ℝ≥0∞) (u : M → ℝ) :
     wkpNormChartWithPartition (I := I) (M := M) k p
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) u =
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) u =
       wkpNormChart (I := I) (M := M) k p u := rfl
 
 omit [IsManifold I ∞ M] in
@@ -472,7 +472,7 @@ theorem chartAt_transition_hasFDerivWithinAt_overlap
           (tangentCoordChange I α β ((extChartAt I α).symm y))
           ((extChartAt I α) ''
             ((chartAt H α).source ∩ (chartAt H β).source)) y :=
-  DifferentialGeometry.Integral.Measure.extChartAt_transition_hasFDerivWithinAt_on_overlap_image
+  DifferentialGeometry.Analysis.Integration.Measure.Riemannian.extChartAt_transition_hasFDerivWithinAt_on_overlap_image
     (I := I) α β Set.inter_subset_left Set.inter_subset_right
 
 end Chart

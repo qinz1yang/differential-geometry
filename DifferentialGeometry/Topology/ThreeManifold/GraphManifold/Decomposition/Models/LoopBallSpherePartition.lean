@@ -126,7 +126,7 @@ theorem loopBallSphere_middle (x : ClosedCell 3) (hx : ‖x.val‖ = 1)
   let h := (ballCoord x.val).2
   let ξ := (ballCoord x.val).1
   let t : Set.Icc (0 : ℝ) 1 := ⟨(5/6)*(h+3/5),by constructor <;> dsimp [h] <;> linarith [hm.1,hm.2]⟩
-  let θ := unitOf (modelPlaneComplex ξ)
+  let θ := unitOf (SolidTorus.modelPlaneComplex ξ)
   refine ⟨θ,t,?_⟩
   apply Subtype.ext
   apply ballCoord_injective
@@ -157,10 +157,10 @@ theorem loopBallSphere_middle (x : ClosedCell 3) (hx : ‖x.val‖ = 1)
     dsimp only [Prod.fst, Prod.snd] at h
     nlinarith [norm_nonneg u, norm_nonneg ξ]
   have hplane : ‖ξ‖ • planeOfCircle θ = ξ := by
-    apply modelPlaneComplex.injective
-    rw [map_smul,modelPlaneComplex,planeOfCircle,LinearIsometryEquiv.symm_apply_apply]
-    rw [← modelPlaneComplex.norm_map]
-    exact norm_smul_unitOf (modelPlaneComplex ξ)
+    apply SolidTorus.modelPlaneComplex.injective
+    rw [map_smul,SolidTorus.modelPlaneComplex,planeOfCircle,LinearIsometryEquiv.symm_apply_apply]
+    rw [← SolidTorus.modelPlaneComplex.norm_map]
+    exact norm_smul_unitOf (SolidTorus.modelPlaneComplex ξ)
   have hξne : ξ ≠ 0 := by
     intro hzero
     have hzero' : ‖ξ‖ = 0 := by rw [hzero, norm_zero]

@@ -10,13 +10,12 @@ public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 set_option autoImplicit false
 noncomputable section
-open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemannian
+open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 
 namespace MetricTruncationNorm
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
@@ -82,7 +81,7 @@ private def translatedAnnulus (R : ℝ) (hR : transitionEnd + 4 ≤ R) : Opens M
 
 private def annulusTranslation (R : ℝ) (hR : transitionEnd + 4 ≤ R) :
     fixedAnnulus ≃ₘ⟮𝓡 3, 𝓡 3⟯ translatedAnnulus R hR :=
-  PartialDiffeomorph.toOpensDiffeo
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo
     (radialTranslationDiffeomorph (translatedShift R)) (annulus_in_source R hR)
 
 private theorem translation_norm (R : ℝ) (hR : transitionEnd + 4 ≤ R) (q : fixedAnnulus) :
@@ -93,14 +92,14 @@ private theorem translation_mfderiv (R : ℝ) (hR : transitionEnd + 4 ≤ R)
     (q : fixedAnnulus) (v : TangentSpace (𝓡 3) q) :
     mfderiv (𝓡 3) (𝓡 3) (annulusTranslation R hR) q v =
       mfderiv (𝓡 3) (𝓡 3) (radialTranslationDiffeomorph (translatedShift R)) (q : MetricTruncationNorm.E3) v :=
-  PartialDiffeomorph.mfderiv_toOpensDiffeo _ (annulus_in_source R hR) q v
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo _ (annulus_in_source R hR) q v
 
 private theorem pullback_reference (R : ℝ) (hR : transitionEnd + 4 ≤ R) :
-    Diffeomorph.pullbackMetric (metric.restrictOpen (translatedAnnulus R hR))
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (metric.restrictOpen (translatedAnnulus R hR))
       (annulusTranslation R hR) = fixedReference := by
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
-  rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
     fixedReference, SmoothRiemannianMetric.restrictOpen_inner,
     translation_mfderiv, translation_mfderiv]
   exact (endTranslationDiffeomorph_metric_inner _ _ (annulus_in_end R hR q.property) v w).symm
@@ -115,17 +114,17 @@ private theorem translation_cutoff (R : ℝ) (hR : transitionEnd + 4 ≤ R) (q :
 
 private def transportedMetric (g : SmoothRiemannianMetric (𝓡 3) MetricTruncationNorm.E3)
     (R : ℝ) (hR : transitionEnd + 4 ≤ R) : SmoothRiemannianMetric (𝓡 3) fixedAnnulus :=
-  Diffeomorph.pullbackMetric (g.restrictOpen (translatedAnnulus R hR)) (annulusTranslation R hR)
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.restrictOpen (translatedAnnulus R hR)) (annulusTranslation R hR)
 
 private theorem transported_norm (g : SmoothRiemannianMetric (𝓡 3) MetricTruncationNorm.E3)
     (R : ℝ) (hR : transitionEnd + 4 ≤ R) (j : ℕ) (q : fixedAnnulus) :
     metricDerivNorm j (transportedMetric g R hR) fixedReference fixedReference q =
       metricDerivNorm j g metric metric (annulusTranslation R hR q : MetricTruncationNorm.E3) := by
-  have hp := metricDerivNorm_pullback (g.restrictOpen (translatedAnnulus R hR))
+  have hp := Convergence.CovariantDerivative.metricDerivNorm_pullback (g.restrictOpen (translatedAnnulus R hR))
     (metric.restrictOpen (translatedAnnulus R hR)) (metric.restrictOpen (translatedAnnulus R hR))
     (annulusTranslation R hR) j q
   rw [pullback_reference] at hp
-  exact hp.trans (metricDerivNorm_restrictOpen g metric metric _ j _)
+  exact hp.trans (DerivativeNorm.Restriction.metricDerivNorm_restrictOpen g metric metric _ j _)
 
 private theorem transported_truncation (g : SmoothRiemannianMetric (𝓡 3) MetricTruncationNorm.E3)
     (R : ℝ) (hR : 2 < R) (hlarge : transitionEnd + 4 ≤ R) :
@@ -137,8 +136,8 @@ private theorem transported_truncation (g : SmoothRiemannianMetric (𝓡 3) Metr
   have hcap := congrArg
     (fun h : SmoothRiemannianMetric (𝓡 3) fixedAnnulus => h.inner q v w)
     (pullback_reference R hlarge)
-  simp only [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner] at hcap
-  simp only [transportedMetric, Diffeomorph.pullbackMetric_inner,
+  simp only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner] at hcap
+  simp only [transportedMetric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictOpen_inner, convexComb_inner, smul_eq_mul]
   have ht := metricTruncation_inner g R hR (annulusTranslation R hlarge q : MetricTruncationNorm.E3)
     (mfderiv (𝓡 3) (𝓡 3) (annulusTranslation R hlarge) q v)
@@ -182,7 +181,7 @@ private theorem fixed_interpolation_bound (k : ℕ) :
         metricDerivNorm j
           (g.convexComb fixedReference fixedCutoff fixedCutoff_smooth fixedCutoff_mem)
           fixedReference fixedReference q ≤ C * B :=
-  DifferentialGeometry.Geometry.Metric.exists_uniform_metricDerivNorm_convexComb_bound
+  DifferentialGeometry.Geometry.Neck.StandardCap.exists_uniform_metricDerivNorm_convexComb_bound
     fixedReference k fixedBand_compact fixedCutoff fixedCutoff_smooth fixedCutoff_mem
 
 private theorem norm_eq_on_open (g h ref : SmoothRiemannianMetric (𝓡 3) MetricTruncationNorm.E3)
@@ -194,9 +193,9 @@ private theorem norm_eq_on_open (g h ref : SmoothRiemannianMetric (𝓡 3) Metri
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     exact he y y.property v w
-  have hp := metricDerivNorm_restrictOpen g ref ref U j x
+  have hp := DerivativeNorm.Restriction.metricDerivNorm_restrictOpen g ref ref U j x
   rw [hh] at hp
-  exact hp.symm.trans (metricDerivNorm_restrictOpen h ref ref U j x)
+  exact hp.symm.trans (DerivativeNorm.Restriction.metricDerivNorm_restrictOpen h ref ref U j x)
 
 theorem exists_uniform_metricTruncation_derivative_bound (k : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (g : SmoothRiemannianMetric (𝓡 3) MetricTruncationNorm.E3)
@@ -217,7 +216,7 @@ theorem exists_uniform_metricTruncation_derivative_bound (k : ℕ) :
     · let U : Opens MetricTruncationNorm.E3 := ⟨{y | R - 1 < ‖y‖}, isOpen_lt continuous_const continuous_norm⟩
       have he := norm_eq_on_open (metricTruncation g R hR) metric metric U
         (fun y hy v w => metricTruncation_inner_end g R hR hy.le v w) j ⟨x, hend⟩
-      rw [metricDerivNorm_self] at he
+      rw [DerivativeNorm.metricDerivNorm_self] at he
       exact he.le.trans (mul_nonneg (zero_le_one.trans (le_max_left _ _)) hB)
     · obtain ⟨q, hq, hqx⟩ := band_preimage R hlarge x ⟨not_lt.mp hcore, not_lt.mp hend⟩
       have hh := hb (transportedMetric g R hlarge) B hB

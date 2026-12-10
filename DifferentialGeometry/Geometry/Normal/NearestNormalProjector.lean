@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 open scoped ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Normal
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -77,4 +77,4 @@ theorem norm_actualZeroSetNormalProjector_sub_le [FiniteDimensional ℝ H]
     abel
   rwa [heq]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Normal

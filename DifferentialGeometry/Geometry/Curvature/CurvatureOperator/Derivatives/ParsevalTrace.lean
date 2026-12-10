@@ -7,7 +7,6 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -20,8 +19,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -781,7 +779,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_eq_of_pointwise_eq_leftMid
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X X' Y Y' Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A)
     (x : M) (hX_eq : X x = X' x) (hY_eq : Y x = Y' x) :
     nablaTensor0SCurv (I := I) g s X Y Z A x = nablaTensor0SCurv (I := I) g s X' Y' Z A x := by
   classical
@@ -800,7 +798,7 @@ omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_add_left
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X X' Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         (X + X') Y Z A x =
       nablaTensor0SCurv (I := I) g s X Y Z A x + nablaTensor0SCurv (I := I) g s X' Y Z A x := by
@@ -829,7 +827,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_smul_left
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         (c • X) Y Z A x =
       c • nablaTensor0SCurv (I := I) g s X Y Z A x := by
@@ -855,7 +853,7 @@ omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_add_mid
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Y' Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         X (Y + Y') Z A x =
       nablaTensor0SCurv (I := I) g s X Y Z A x + nablaTensor0SCurv (I := I) g s X Y' Z A x := by
@@ -885,7 +883,7 @@ omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_smul_mid
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         X (c • Y) Z A x =
       c • nablaTensor0SCurv (I := I) g s X Y Z A x := by
@@ -908,7 +906,7 @@ theorem nablaTensor0SCurv_smul_mid
 def nablaTensor0SCurvBilin
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] Tensor0SSpace s I x :=
   LinearMap.mk₂ ℝ
     (fun v w => nablaTensor0SCurv (I := I) g s
@@ -997,7 +995,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem nablaTensor0SCurvBilin_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M)
     (v w : TangentSpace I x) :
     nablaTensor0SCurvBilin (I := I) g s Z A hA x v w =
       nablaTensor0SCurv (I := I) g s
@@ -1010,7 +1008,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem nablaTensor0SCurvBilin_apply_smooth
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurvBilin (I := I) g s Z A hA x (X x) (Y x) =
       nablaTensor0SCurv (I := I) g s X Y Z A x := by
   rw [nablaTensor0SCurvBilin_apply]
@@ -1027,7 +1025,7 @@ omit [SigmaCompactSpace M] in
 theorem parsevalFrame_eq_orthoFrame_diag_nablaTensor0SCurv
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A)
     {N : ℕ} (V : Fin N → Π b : M, TangentSpace I b)
     (hV : ∀ a, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => (⟨b, V a b⟩ : TotalSpace E (TangentSpace I))))
@@ -1042,7 +1040,7 @@ theorem parsevalFrame_eq_orthoFrame_diag_nablaTensor0SCurv
           (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
             (smoothOrthoFrame_smooth (I := I) g x i)) Z A x := by
   classical
-  have hconv := parseval_family_sum_bilin_eq (I := I) (M := M) g x
+  have hconv := DifferentialGeometry.Geometry.Metric.OrthonormalFrame.parseval_family_sum_bilin_eq (I := I) (M := M) g x
     (W := fun a : Fin N => V a x) (hW := fun u => hPar x u)
     (e := fun i : Fin (Module.finrank ℝ E) => smoothOrthoFrame (I := I) g x i x)
     (horth := fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j)

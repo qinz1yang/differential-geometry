@@ -6,7 +6,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWind
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 
@@ -17,7 +16,8 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal BigOperators
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -25,11 +25,11 @@ theorem exists_window_sumAction_gt_of_insertedCapBirth
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
-    ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, StandardCap.transitionEnd < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+    ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       parameters.recenterConstant ≤ c →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ (t : Icc (0 : ℝ) H.horizon) (W : ℝ), W ≤ E →
       (∀ j : Fin H.eventCount, t.val - W ^ 2 ≤ H.time j.succ → H.time j.succ ≤ t.val →
@@ -50,7 +50,7 @@ theorem exists_window_sumAction_gt_of_insertedCapBirth
       0 ≤ v → v ≤ W → t.val - v ^ 2 ∈ H.stageDomain first →
       t.val - v ^ 2 ≤ H.time i.succ →
       ∀ alpha : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (alpha j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t (alpha j)) volume
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
       (∀ j, ∀ s ∈ Ioo
@@ -74,15 +74,15 @@ theorem exists_window_sumAction_gt_of_insertedCapBirth
     exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmControlledBall.{u,0,0,u}
       A B E rTerm Cderiv hB hE hrTerm
   obtain ⟨D, -, haD, R, hDR, m₀, -, ε₀, δ₀, hε₀, -, hδ₀, hprepared⟩ :=
-    hprepared (I := ThreeModel) StandardCap.transitionEnd
-  have hR : StandardCap.transitionEnd < R := by
-    have hh := le_max_right (1 : ℝ) (StandardCap.transitionEnd + r)
+    hprepared (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) DifferentialGeometry.Geometry.Neck.transitionEnd
+  have hR : DifferentialGeometry.Geometry.Neck.transitionEnd < R := by
+    have hh := le_max_right (1 : ℝ) (DifferentialGeometry.Geometry.Neck.transitionEnd + r)
     linarith
   let Qmin := max qmin (max (qDeriv / Cbirth) (1 / a₀))
   have hQmin : 0 < Qmin := (one_div_pos.mpr ha₀).trans_le
     ((le_max_right _ _).trans (le_max_right _ _))
   obtain ⟨δscale, hδscale, hscale⟩ :=
-    exists_uniform_static_cap_scale_lower_bound c ρ Qmin hc hρ hQmin
+    Surgery.Topology.exists_uniform_static_cap_scale_lower_bound c ρ Qmin hc hρ hQmin
   refine ⟨m₀, R, ε₀, min δ₀ δscale, hR, hε₀, lt_min hδ₀ hδscale, ?_⟩
   intro H parameters hpc records hfixed hscalarInitial t W hWE hδ hρp hderiv
     i b hfine p hball first hfirst hbirth v hv hvW hlower hstart
@@ -105,9 +105,9 @@ theorem exists_window_sumAction_gt_of_insertedCapBirth
   have haq : 1 ≤ a₀ * q := by simpa only [mul_comm] using (div_le_iff₀ ha₀).mp ha
   obtain ⟨x₀, δ, k, datum, w, J, hJ, -, hmetric, hcap⟩ := hfine
   obtain ⟨x, hx, hpoint⟩ := hcap z
-  have hzero : ∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+  have hzero : ∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
       q * (H.initialMetric i.succ).inner (J x)
-        (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x z) := by
     intro x v z
     rw [← H.event_output i]
     exact hmetric x v z
@@ -125,11 +125,11 @@ theorem exists_window_sumAction_gt_of_nonregularNode
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
-    ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, StandardCap.transitionEnd < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+    ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       parameters.recenterConstant ≤ c →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ (t : Icc (0 : ℝ) H.horizon) (W : ℝ), W ≤ E →
       (∀ j : Fin H.eventCount, t.val - W ^ 2 ≤ H.time j.succ → H.time j.succ ≤ t.val →
@@ -149,7 +149,7 @@ theorem exists_window_sumAction_gt_of_nonregularNode
       ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
       0 ≤ v → v ≤ W → t.val - v ^ 2 ∈ H.stageDomain first →
       ∀ alpha : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j)) →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (alpha j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t (alpha j)) volume
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
       (∀ j, ∀ s ∈ Ioo
@@ -227,17 +227,17 @@ theorem exists_window_sumAction_gt_of_nonregularNode
     (hfine i b hwin hbirth) p hball first (hf.trans i.castSucc_lt_succ.le) hbirth v hv hvW
     hlower hstart.le alpha halpha hint hscalar hterminal hnode z hbirthLabel
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_contMDiff_family_action_lt)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_contMDiff_family_action_lt)
 
 theorem exists_window_regularCrossing_of_sumAction_lt
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
-    ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, StandardCap.transitionEnd < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+    ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       parameters.recenterConstant ≤ c →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ (t : Icc (0 : ℝ) H.horizon) (W : ℝ), W ≤ E →
       (∀ j : Fin H.eventCount, t.val - W ^ 2 ≤ H.time j.succ → H.time j.succ ≤ t.val →
@@ -261,7 +261,7 @@ theorem exists_window_regularCrossing_of_sumAction_lt
         ∀ x : (H.stage j.val).Carrier,
           -B ≤ metricScalarAt (H.stageMetric j.val (t.val - r ^ 2)) x) →
       ∀ alpha : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (alpha j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (alpha j)
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t (alpha j)) volume
         (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val)) →
@@ -338,11 +338,11 @@ theorem exists_window_regularCrossing_minimizer_of_fineCapRealization
     (A E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
-    ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, StandardCap.transitionEnd < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+    ∃ m₀ : ℕ, ∃ R₀ ε₀ δ₀ : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
+      ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       parameters.recenterConstant ≤ c →
-      ∀ records : ∀ j, GeometricCutoffRecord H j parameters,
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      ∀ records : ∀ j, Surgery.Topology.GeometricCutoffRecord H j parameters,
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
       ∀ (t : Icc (0 : ℝ) H.horizon) (W : ℝ), W ≤ E →
       (∀ j : Fin H.eventCount, t.val - W ^ 2 ≤ H.time j.succ → H.time j.succ ≤ t.val →
@@ -419,4 +419,4 @@ theorem exists_window_regularCrossing_minimizer_of_fineCapRealization
   exact hregular H parameters hpc records hfixed hscalarInitial t W hWE hδ hρp hderiv hfine
     p hball first hle v hv hvW hpast hscalar gamma hgamma hint hrecent hnode hsmall i hf hl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

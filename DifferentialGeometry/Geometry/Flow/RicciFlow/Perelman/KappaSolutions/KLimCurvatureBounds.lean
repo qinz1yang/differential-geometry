@@ -13,8 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -23,7 +22,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance klimCurvatureTopology : TopologicalSpace F.M := F.topology
 local instance klimCurvatureCharted : ChartedSpace H F.M := F.charted
@@ -47,8 +46,8 @@ theorem pointedFlow_rmNormLeScalar_of_nonnegativeOperator
       zero_mul, add_zero] using h
   have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := I) F.S hdim t x hnonnegative
-  simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionFamily.family] using hbound
+  simpa only [PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hbound
 
 variable {kappa : ℝ}
 
@@ -108,7 +107,7 @@ theorem terminalCurvatureNormalizedFlowSeq_three_rmNormSq_bound_mul
     ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).rmNormSq (I := I) s z ≤
       3 * B ^ 2 := by
   let G := (terminalCurvatureNormalizedFlowSeq F hK x hQ).term i
-  have hsign : ∀ t ∈ ancientTimeInterval.carrier,
+  have hsign : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier,
       PointedFlowNonnegativeCurvatureOperator (I := I) G t :=
     fun t ht => terminalCurvatureNormalizedFlowSeq_nonnegativeCurvatureOperator
       F hK x hQ i ht

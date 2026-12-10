@@ -10,21 +10,21 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-theorem DiagonalInverseBranch.exists_cutoff_uniform_energy_gap
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+theorem exists_cutoff_uniform_energy_gap
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {D : Set (M × M)} (hD : IsOpen D) (hcD : (c, c) ∈ D) :
@@ -34,7 +34,7 @@ theorem DiagonalInverseBranch.exists_cutoff_uniform_energy_gap
         (∀ p ∈ closure U, χ =ᶠ[nhds p] 1) ∧
         closure U ×ˢ tsupport χ ⊆ B.dom ∩ D ∧ range χ ⊆ Icc 0 1 ∧
         ∃ b : ℝ, 0 < b ∧ ∃ K : Set M, IsCompact K ∧ K ⊆ tsupport χ ∧
-          (∀ p ∈ closure U, ∀ q ∈ K, b ≤ branchEnergy g (B.fixed p) q) ∧
+          (∀ p ∈ closure U, ∀ q ∈ K, b ≤ Inverse.branchEnergy g (B.fixed p) q) ∧
           ∀ q ∉ K, Operator.laplacian cov g χ q = 0 ∧
             Operator.gradientFun g χ q = 0 := by
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -95,11 +95,11 @@ theorem DiagonalInverseBranch.exists_cutoff_uniform_energy_gap
   · intro p hp q hq
     exact hgap (p, q) ⟨hp, hq⟩
 
-namespace DiagonalInverseBranch
+
 
 theorem exists_branch_cutoff_in
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) (hB : (0 : E) ∈ B.hom.source)
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Inverse.Branch.ExponentialInverseBranch g hEnorm p) (hB : (0 : E) ∈ B.hom.source)
     {V : Set M} (hV : IsOpen V) (hpV : p ∈ V) :
     ∃ χ : M → ℝ, ContMDiff I 𝓘(ℝ,ℝ) ∞ χ ∧ HasCompactSupport χ ∧
       χ =ᶠ[nhds p] 1 ∧ tsupport χ ⊆ B.dom ∩ V ∧ Set.range χ ⊆ Set.Icc 0 1 := by
@@ -116,6 +116,6 @@ theorem exists_branch_cutoff_in
   refine ⟨χ, hχ, hc, ?_, hs, hb⟩
   simpa only [nhdsSet_singleton] using h1
 
-end DiagonalInverseBranch
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential.DiagonalInverseBranch

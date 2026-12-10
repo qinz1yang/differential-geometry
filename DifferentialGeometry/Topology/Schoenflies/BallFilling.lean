@@ -35,7 +35,7 @@ public section
 
 noncomputable section
 open Set Function Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
@@ -57,7 +57,6 @@ theorem isSmoothEmbedding_partialDiffeomorph_comp_coe
       (isSmoothEmbedding_coe_sphere (E := E3) (n := 2))
   exact hFO.comp hc (by simp)
 
-open DifferentialGeometry.Topology.Manifold in
 theorem exists_diffeomorph_ball_eq_of_frontier (F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞)
     (hS : sphere (0 : E3) 1 ⊆ F.source) {U : Set E3} (hU : IsOpen U)
     (hbd : Bornology.IsBounded U) (hconn : IsPreconnected U) (hfront : frontier U = F '' sphere 0 1)
@@ -111,7 +110,7 @@ theorem exists_diffeomorph_ball_eq_of_frontier (F : PartialDiffeomorph 𝓘(ℝ,
         hAS ▸ mem_image_of_mem A (mem_sphere_zero_iff_norm.mpr h.symm)
       exact fun hb => (ne_of_lt (mem_ball_zero_iff.mp hb)) (mem_sphere_zero_iff_norm.mp hAx)
   obtain ⟨D, hDball, V, hV, hSV, hVA, hDA⟩ :=
-    exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph_of_compl_ball
+    DifferentialGeometry.Topology.Diffeomorph.exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph_of_compl_ball
       A (hAsource ▸ hS) hAS hAmap
   have hDb : D '' ball 0 1 = ball 0 1 := by
     have h := D.toHomeomorph.image_interior (closedBall (0 : E3) 1)

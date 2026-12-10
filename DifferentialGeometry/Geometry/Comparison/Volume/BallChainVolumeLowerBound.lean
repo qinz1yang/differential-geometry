@@ -13,9 +13,9 @@ noncomputable section
 open Bundle MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,7 +34,7 @@ theorem ball_volume_lower_of_nearby_center
       4 ^ Module.finrank ℝ E) * riemannianVolumeMeasure I M g (riemannianBallOf g x r) ≤
       riemannianVolumeMeasure I M g (riemannianBallOf g y r) := by
   let _ : T2Space (TangentBundle I M) :=
-    DifferentialGeometry.FiberBundle.t2Space_totalSpace (F := E) (E := TangentSpace I)
+    DifferentialGeometry.Topology.FiberBundle.t2Space_totalSpace (F := E) (E := TangentSpace I)
   have hsub : riemannianBallOf g x r ⊆ riemannianBallOf g y (2 * r) := by
     intro z hz
     change riemannianEDistOf g y z < ENNReal.ofReal (2 * r)
@@ -49,7 +49,7 @@ theorem ball_volume_lower_of_nearby_center
         rw [← ENNReal.ofReal_add hr.le hr.le]
         congr 1
         ring
-  have hbase := riemannianBallOf_volume_ratio_ge_of_ricci_lower g hg y hq hr
+  have hbase := Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_lower g hg y hq hr
     (by linarith : r ≤ 2 * r) hRic
   have hratio : r / (2 * (2 * r)) = (1 / 4 : ℝ) := by field_simp; ring
   have hexp : -(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (2 * r)) =
@@ -99,4 +99,4 @@ theorem ball_volume_lower_of_chain
         _ ≤ _ := hnext
   exact hmain N le_rfl
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

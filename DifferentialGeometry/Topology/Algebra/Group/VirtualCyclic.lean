@@ -6,7 +6,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Group
+namespace DifferentialGeometry.Topology.Algebra.Group
 
 variable {G G' : Type*} [Group G] [Group G']
 
@@ -32,4 +32,4 @@ theorem isVirtuallyCyclic_of_finite_ker_of_isCyclic_range (f : G →* G')
   let : Finite (G ⧸ C) := Finite.of_surjective _ hsurj
   exact ⟨C, inferInstance, Subgroup.finiteIndex_of_finite_quotient⟩
 
-end DifferentialGeometry.Group
+end DifferentialGeometry.Topology.Algebra.Group

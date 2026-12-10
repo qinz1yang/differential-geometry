@@ -6,30 +6,24 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.C
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (
-  riemannianFiberNormSq riemannianFiberNormSq_add_le
-  riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg
-  riemannianFiberNormSq_sub_le riemannianFiberNormSq_zero tensorInnerPointwise_smul_left
-  tensorInnerPointwise_smul_right)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg riemannianFiberNormSq_sub_le riemannianFiberNormSq_zero)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 
 set_option autoImplicit false
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Geometry.Metric.Contraction
 open DifferentialGeometry.Analysis.Sobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -71,16 +65,16 @@ omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem doubleTrace_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
-        ((iteratedCovGrad (I := I) g 4 2 i
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
           (cometricDoubleTraceField (I := I) g 2)).toSection x) ≤
       selfTraceC (E := E) i := by
   match i with
   | 0 =>
-      rw [iteratedCovGrad_zero]
+      rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero]
       simpa only [selfTraceC, ite_eq_left] using
         (cometricTrace_riemannianFiberNormSq (I := I) (M := M) g x)
   | (i' + 1) =>
-      rw [iteratedCovGrad_eq_zero_of_covGrad_eq_zero
+      rw [Tensor.CovGrad.ConnectionDifference.RaisedKoszul.iteratedCovGrad_eq_zero_of_covGrad_eq_zero
         (I := I) (M := M) g 4 2
         (cometricDoubleTraceField (I := I) g 2)
         (cometricDoubleTraceField_covGrad_eq_zero (I := I) g 2) i']
@@ -95,32 +89,32 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpa
 omit [I.Boundaryless] in
 private theorem traceSelf_eq (g : SmoothRiemannianMetric I M) :
     traceHessianCoeff (I := I) (M := M) g g =
-      reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
         (cometricDoubleTraceField (I := I) g 2) traceHessianSlotPerm := by
-  apply DifferentialGeometry.Integral.L2.SmoothCcTensor.ext
+  apply DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [traceHessianCoeff_toSection, reindexCoefficientInputSlots_toSection]
+  rw [traceHessianCoeff_toSection, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection]
   apply ContinuousLinearMap.ext
   intro D
-  rw [reindexCoefficientInputSlotsFiber_apply, cometricDoubleTraceField_toSection,
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply, cometricDoubleTraceField_toSection,
     traceHessianFib, ContinuousLinearMap.comp_apply, domDomCongrFib_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem pureSelf_eq (g : SmoothRiemannianMetric I M) :
-    cometricDoubleTraceCoefficient (I := I) (M := M) g g =
+    Tensor.CovGrad.RicciDeTurck.SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g g =
       cometricDoubleTraceField (I := I) g 2 := by
-  apply DifferentialGeometry.Integral.L2.SmoothCcTensor.ext
+  apply DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [cometricDoubleTraceCoefficient_toSection, cometricDoubleTraceField_toSection]
+  rw [Tensor.CovGrad.RicciDeTurck.SectionDifference.cometricDoubleTraceCoefficient_toSection, cometricDoubleTraceField_toSection]
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem traceSelf_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
-        ((iteratedCovGrad (I := I) g 4 2 i
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
           (traceHessianCoeff (I := I) (M := M) g g)).toSection x) ≤
       selfTraceC (E := E) i := by
   rw [traceSelf_eq (I := I) (M := M) g]
@@ -133,8 +127,8 @@ omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem pureSelf_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
-        ((iteratedCovGrad (I := I) g 4 2 i
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g g)).toSection x) ≤
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g g)).toSection x) ≤
       selfTraceC (E := E) i := by
   rw [pureSelf_eq (I := I) (M := M) g]
   exact doubleTrace_grid (I := I) (M := M) g i x
@@ -143,64 +137,64 @@ omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem ricciSelf_riemannianFiberNormSq_le
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
-        ((iteratedCovGrad (I := I) g 4 2 i
-          (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g)).toSection x) ≤
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g)).toSection x) ≤
       (10 / 4 : ℝ) *
         riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
-          ((iteratedCovGrad (I := I) g 4 2 i
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
             (cometricDoubleTraceField (I := I) g 2)).toSection x) := by
   classical
   set R3 := cometricDoubleTraceField (I := I) g 2 with hR3
-  set R1 := reindexCoefficientInputSlots (I := I) (M := M) g 4 2 R3 koszulSlotPerm with hR1
-  set R2 := reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-    (rsDomDomCongrSection (I := I) (M := M) g 4 2
-      (Equiv.swap (0 : Fin 2) 1) R3) koszulSlotPerm with hR2
-  set A := ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g with hA
+  set R1 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2 R3 Tensor.CovGrad.RicciDeTurck.SectionDifference.koszulSlotPerm with hR1
+  set R2 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+    (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 4 2
+      (Equiv.swap (0 : Fin 2) 1) R3) Tensor.CovGrad.RicciDeTurck.SectionDifference.koszulSlotPerm with hR2
+  set A := Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g with hA
   have hid : A + A = R1 + R2 - R3 := by
     rw [hA, hR1, hR2, hR3, ricciSelf_eq (I := I) (M := M) g]
     module
   have hiter :
-      iteratedCovGrad (I := I) g 4 2 i A +
-          iteratedCovGrad (I := I) g 4 2 i A =
-        iteratedCovGrad (I := I) g 4 2 i R1 +
-          iteratedCovGrad (I := I) g 4 2 i R2 -
-          iteratedCovGrad (I := I) g 4 2 i R3 := by
+      DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i A +
+          DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i A =
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R1 +
+          DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R2 -
+          DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R3 := by
     rw [← iteratedCovGrad_add, hid, iteratedCovGrad_sub, iteratedCovGrad_add]
   have hsec :
-      (iteratedCovGrad (I := I) g 4 2 i A).toSection x +
-          (iteratedCovGrad (I := I) g 4 2 i A).toSection x =
-        (iteratedCovGrad (I := I) g 4 2 i R1).toSection x +
-          (iteratedCovGrad (I := I) g 4 2 i R2).toSection x -
-          (iteratedCovGrad (I := I) g 4 2 i R3).toSection x := by
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i A).toSection x +
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i A).toSection x =
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R1).toSection x +
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R2).toSection x -
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R3).toSection x := by
     have hcg := congrArg (fun T : SmoothCcTensor g 4 (2 + i) =>
       (T.toSection x : TensorRSSpace 4 (2 + i) I x)) hiter
     simpa only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
       ContMDiffSection.coe_add, ContMDiffSection.coe_sub,
       Pi.add_apply, Pi.sub_apply] using hcg
-  set PA0 := (iteratedCovGrad (I := I) g 4 2 i A).toSection x with hPA0
-  set PA := (iteratedCovGrad (I := I) g 4 2 i R1).toSection x with hPA
-  set PB := (iteratedCovGrad (I := I) g 4 2 i R2).toSection x with hPB
-  set PC := (iteratedCovGrad (I := I) g 4 2 i R3).toSection x with hPC
+  set PA0 := (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i A).toSection x with hPA0
+  set PA := (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R1).toSection x with hPA
+  set PB := (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R2).toSection x with hPB
+  set PC := (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i R3).toSection x with hPC
   have hbA :
       riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x PA =
         riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x PC := by
     rw [hPA, hPC, hR1]
     exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
-      (I := I) (M := M) g 4 2 R3 koszulSlotPerm i x
+      (I := I) (M := M) g 4 2 R3 Tensor.CovGrad.RicciDeTurck.SectionDifference.koszulSlotPerm i x
   have hbB :
       riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x PB =
         riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x PC := by
     rw [hPB, hPC, hR2]
     rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
       (I := I) (M := M) g 4 2
-      (rsDomDomCongrSection (I := I) (M := M) g 4 2
-        (Equiv.swap (0 : Fin 2) 1) R3) koszulSlotPerm i x]
+      (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 4 2
+        (Equiv.swap (0 : Fin 2) 1) R3) Tensor.CovGrad.RicciDeTurck.SectionDifference.koszulSlotPerm i x]
     exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
       (I := I) (M := M) g 4 2 (Equiv.swap (0 : Fin 2) 1) R3
-      (rsDomDomCongrSection (I := I) (M := M) g 4 2
+      (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g 4 2
         (Equiv.swap (0 : Fin 2) 1) R3)
       (fun y d => by
-        rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
+        rw [DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
   have hnegC :
       riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x (-PC) =
         riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x PC := by
@@ -240,8 +234,8 @@ omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem ricciSelf_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
-        ((iteratedCovGrad (I := I) g 4 2 i
-          (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g)).toSection x) ≤
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
+          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g)).toSection x) ≤
       selfTraceC (E := E) i := by
   match i with
   | 0 =>
@@ -254,10 +248,10 @@ private theorem ricciSelf_grid
       have hz : gFibreOpBound (I := I) (M := M) g z 0 := by
         intro y v w
         simp only [z, zero_apply, abs_zero, zero_mul, le_refl]
-      have hricci := riemannianFiberNormSq_ricciDeTurckPrincipalCoefficientFiber_le
+      have hricci := OperatorField.riemannianFiberNormSq_ricciDeTurckPrincipalCoefficientFiber_le
         (I := I) (M := M) g g z htie
           (show (0 : ℝ) < 1 by norm_num) (show (0 : ℝ) ≤ 0 by norm_num) hz x
-      rw [iteratedCovGrad_zero, ricciDeTurckPrincipalCoefficient_toSection]
+      rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero, Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient_toSection]
       refine hricci.trans (le_of_eq ?_)
       simp only [selfTraceC, ite_eq_left, sub_zero, div_one, mul_one]
       ring
@@ -266,7 +260,7 @@ private theorem ricciSelf_grid
       have htrace := doubleTrace_grid (I := I) (M := M) g (i' + 1) x
       have htrace_nn := riemannianFiberNormSq_nonneg
         (I := I) (M := M) g 4 (2 + (i' + 1)) x
-          ((iteratedCovGrad (I := I) g 4 2 (i' + 1)
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 (i' + 1)
             (cometricDoubleTraceField (I := I) g 2)).toSection x)
       simp only [selfTraceC, Nat.succ_ne_zero, ite_false] at htrace ⊢
       linarith
@@ -275,29 +269,29 @@ omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem phiSelf_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
-        ((iteratedCovGrad (I := I) g 4 2 i
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
           (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g -
-            cometricDoubleTraceCoefficient (I := I) (M := M) g g)).toSection x) ≤
+            Tensor.CovGrad.RicciDeTurck.SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g g)).toSection x) ≤
       phiSelfC (E := E) i := by
   classical
   let ρA : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
+    traceHessianSlotPerm⁻¹ * DeTurckLie.deTurckLieSecondOrderDivSlotPermA
   let ρB : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
-  set A := (iteratedCovGrad (I := I) g 4 2 i
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+    traceHessianSlotPerm⁻¹ * DeTurckLie.deTurckLieSecondOrderDivSlotPermATranspose
+  set A := (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
+    (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
       (traceHessianCoeff (I := I) (M := M) g g) ρA)).toSection x with hA
-  set B := (iteratedCovGrad (I := I) g 4 2 i
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+  set B := (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
+    (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
       (traceHessianCoeff (I := I) (M := M) g g) ρB)).toSection x with hB
-  set R := (iteratedCovGrad (I := I) g 4 2 i
-    (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g)).toSection x with hR
-  set P := (iteratedCovGrad (I := I) g 4 2 i
-    (cometricDoubleTraceCoefficient (I := I) (M := M) g g)).toSection x with hP
+  set R := (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
+    (Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g)).toSection x with hR
+  set P := (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
+    (Tensor.CovGrad.RicciDeTurck.SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g g)).toSection x with hP
   have hsec :
-      (iteratedCovGrad (I := I) g 4 2 i
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
         (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g -
-          cometricDoubleTraceCoefficient (I := I) (M := M) g g)).toSection x =
+          Tensor.CovGrad.RicciDeTurck.SectionDifference.cometricDoubleTraceCoefficient (I := I) (M := M) g g)).toSection x =
         A + B - (R + R) - P := by
     rw [deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g g,
       iteratedCovGrad_sub, iteratedCovGrad_sub,
@@ -343,6 +337,6 @@ theorem phiSelf_grid
   linarith [hAB, hRR, hmid, hout, hAbound, hBbound, hRbound, hPbound,
     selfTraceC_nonneg (E := E) i]
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect
 
 end

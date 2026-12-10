@@ -14,8 +14,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 universe uE uH uM uQ
 
@@ -262,7 +261,7 @@ theorem exists_smooth_intervalCompletion [CompactSpace M]
     Eventually.of_forall (fun y ↦ by simpa only [hx] using (hbounds y).1)
   have hmax : ∀ x, u x = b → IsLocalMax u x := fun x hx ↦
     Eventually.of_forall (fun y ↦ by simpa only [hx] using (hbounds y).2)
-  let B := BoundaryManifold I M
+  let B := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M
   have hK₀ := (isClopen_boundary_level_of_two_values (I := I) hab.ne hu.continuous hboundary).isOpen
   have hK₁ := (isClopen_boundary_level_of_two_values (I := I) hab.ne.symm hu.continuous
     (fun x hx ↦ (hboundary x hx).symm)).isOpen

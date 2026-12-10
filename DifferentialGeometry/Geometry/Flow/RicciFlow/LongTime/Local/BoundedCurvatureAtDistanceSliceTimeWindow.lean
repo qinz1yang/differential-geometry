@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -68,7 +67,7 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_w
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap)
     (hnot : ¬ H.CapWindowPoint records k (pc 0) t Dcap θcap) :
@@ -135,7 +134,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_window
         (pp k) (δ k), (G.closedPrefix t ht hts).flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t → a ≤ t - τ →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)

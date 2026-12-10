@@ -14,12 +14,10 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Cha
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.NormalizedDerivative
 
-open DerivativeEccentricity
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E] [Nontrivial E]
@@ -28,8 +26,8 @@ variable [MeasurableSpace E] [BorelSpace E]
 
 section Boundary
 
-open HyperbolicBoundary Horospherical EuclideanBoundary GeodesicFlow
-open BoundaryChartAction BoundaryChartConformal
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary GeodesicFlow
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
 
 variable {m : ℕ} [Nonempty (Fin m)]
 

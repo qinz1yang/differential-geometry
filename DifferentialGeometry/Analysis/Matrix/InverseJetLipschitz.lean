@@ -13,9 +13,9 @@ noncomputable section
 open Set
 open scoped Matrix Matrix.Norms.Operator BigOperators ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Calculus
+namespace DifferentialGeometry.Analysis.Matrix
+
+
 
 private lemma exists_uniform_iteratedFDerivWithin_bound
     {P R : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -460,8 +460,8 @@ theorem exists_iteratedFDeriv_inv_lipschitz_on_compact
   rw [hEq]
   exact hC x hx
 
-end Calculus
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Matrix
 
 end

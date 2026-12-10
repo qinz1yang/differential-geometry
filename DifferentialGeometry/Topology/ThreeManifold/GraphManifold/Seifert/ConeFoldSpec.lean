@@ -10,9 +10,9 @@ noncomputable section
 open Complex Set Filter Topology
 open scoped ContDiff ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -102,6 +102,6 @@ theorem f_real_of_mem_foldWall {i : Fin 3} {z : ℂ} (hz : z ∈ σ.foldWall i) 
 
 end FoldData
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

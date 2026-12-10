@@ -12,13 +12,13 @@ public import Mathlib.Analysis.Complex.Trigonometric
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+open Filter
 
 namespace DifferentialGeometry.AsymptoticRays
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.BoundaryTopology
-open DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.GromovBoundary
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 

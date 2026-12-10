@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 
 public section
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem sinh_half_sq_eq_of_equal_comparison_sides {κ L c : ℝ}
     (hκ : 0 < κ) (hL : 0 < L) (hc : 0 ≤ c) (hcL : c ≤ 2 * L) :
@@ -45,4 +45,4 @@ theorem cos_half_mul_sinh_le_of_comparison_angle_lower_bound {κ L c σ : ℝ}
   have := mul_le_mul_of_nonneg_left hcos (sq_nonneg (Real.sinh (Real.sqrt κ * L)))
   nlinarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ENNReal
 
@@ -27,8 +27,8 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.exists_preimage_of_riemannianEDistOf_lt (e : CuspEmbedding W g K δ X)
     {q₀ : CuspHalfSpace} {a : ℝ} (hup : q₀.2.val 0 + a < cuspDepth) {y : W.Carrier}
     (hy : riemannianEDistOf g (e.toFun q₀) y < ENNReal.ofReal (Real.sqrt (1 - δ) * (a / 2))) :
@@ -223,7 +223,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
   have hFq : ∀ q ∈ cuspDomain, F (e.toFun q) = WithLp.toLp 2 ((q.2.val 0 - z₀) / r, φT q.1) := by
     intro q hq
     simp only [F, collarSplit_inv e hq]
-  refine @hasEuclideanSplitting_one_of_bilipschitz_product W.Carrier mX Y _ (e.toFun q₀)
+  refine @DifferentialGeometry.Geometry.Metric.Approximation.hasEuclideanSplitting_one_of_bilipschitz_product W.Carrier mX Y _ (e.toFun q₀)
     (φT q₀.1) β a hβ hβ1 ha ha1 herr F ?_ ?_ ?_
   · rw [hFq q₀ hq₀, ← hz₀, sub_self, zero_div]
   · intro x x' hx hx'

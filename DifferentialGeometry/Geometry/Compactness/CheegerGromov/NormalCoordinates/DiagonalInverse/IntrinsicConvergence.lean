@@ -10,11 +10,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,19 +26,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
 
-theorem IntrinsicBallChart.exists_recentered_diagonal_inverse_convergence
+theorem exists_recentered_diagonal_inverse_convergence
     (g : ∀ k, SmoothRiemannianMetric I (M k))
-    (hEnorm : ∀ k, IsMetricNorm (I := I) (g k))
+    (hEnorm : ∀ k, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (g k))
     {p : ∀ k, M k} {ρ : ℝ} (hρ : 0 < ρ)
     (c : ∀ k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (p k) ρ)
     {a : E} (ha : a ∈ Metric.ball (0 : E) (ρ / 8))
     (hell : ∀ k z, z ∈ Metric.ball (0 : E) ρ → ∀ v : E,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ∧
-      intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ≤ 2 * ‖v‖ ^ 2)
+      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ∧
+      Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k) z v v ≤ 2 * ‖v‖ ^ 2)
     {B : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ContDiffOn ℝ ∞ B (Metric.ball (0 : E) ρ))
     (hconv : MapCInfConvergenceOnCompacts (Metric.ball (0 : E) ρ)
-      (fun k => intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k)) B) :
+      (fun k => Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k)) B) :
     let nc := fun k => (c k).toNormalBallChart (g k) (hEnorm k) (p k) hρ
     let hr8 : 0 < 8 * (ρ / 32) := by positivity
     let hball : ∀ k, Metric.ball a (8 * (ρ / 32)) ⊆ Metric.ball (0 : E) (nc k).radius := by
@@ -70,7 +70,7 @@ theorem IntrinsicBallChart.exists_recentered_diagonal_inverse_convergence
           (e k z).2 ∈ Metric.ball (0 : E) (cc k).radius) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ k z 0 = z) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q,
-          IsIntegralCurveOn (Φ k z) (fun _ => MetricKoszul.metricSpray ((cc k).metric (g k)))
+          IsIntegralCurveOn (Φ k z) (fun _ => Geodesic.Equation.MetricSpray.metricSpray ((cc k).metric (g k)))
             (Icc 0 1)) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (0 : ℝ) 1,
           (Φ k z t).1 ∈ Metric.ball (0 : E) (ρ / 32)) ∧
@@ -102,8 +102,8 @@ theorem IntrinsicBallChart.exists_recentered_diagonal_inverse_convergence
     hconv.congr Metric.isOpen_ball
       (fun k z hz => (c k).metric_eq_intrinsicFrameMetric (g k) (hEnorm k) (p k) hρ hz)
       (fun _ _ => rfl)
-  exact exists_recentered_diagonal_inverse_convergence_of_metric_convergence g hEnorm nc a
+  exact Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.exists_recentered_diagonal_inverse_convergence_of_metric_convergence g hEnorm nc a
     (by positivity : 0 < ρ / 32) (fun _ => le_rfl) (hball 0) hnormal hB hnormalConv
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end

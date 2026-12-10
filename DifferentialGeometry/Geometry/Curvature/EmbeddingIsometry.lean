@@ -8,7 +8,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature

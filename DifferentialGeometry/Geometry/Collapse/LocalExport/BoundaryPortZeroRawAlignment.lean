@@ -13,17 +13,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instMetricSpaceN
   LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instChartedSpaceN
@@ -44,7 +42,7 @@ theorem exists_coisometry_of_no_splitting {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 
         σ⁻¹ ≤ Lmax → β 1 ≤ η →
         ∀ (p c : X), p ∈ U₁ → ∀ (hc : c ∈ P.zero.centres), (P.zero.zero c hc).radius / 10 ≤ dist c p →
           dist c p ≤ 10 * (P.zero.zero c hc).radius →
-          ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p (k + 1)
+          ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p (k + 1)
             ν →
           ∀ (B : Type) [MetricSpace B] (b₀ : B) {ε₂ : ℝ}, 3 * ε₂ ≤ σ →
           ∀ ψ : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin k) × B))
@@ -58,7 +56,7 @@ theorem exists_coisometry_of_no_splitting {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 
                 A₀ (@KleinerLottApprox.toFun X _ (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ _ _ _
                   ψ x).fst‖ ≤ 50 * τz := by
   have hkn : k ≤ Module.finrank ℝ E3 := by rw [finrank_euclideanSpace_fin]; exact hk3
-  obtain ⟨σ, hσ, hσ1, hprop⟩ := exists_scaled_raw_coisometry_parameter_riemannian.{0}
+  obtain ⟨σ, hσ, hσ1, hprop⟩ := DifferentialGeometry.Geometry.Metric.Approximation.exists_scaled_raw_coisometry_parameter_riemannian.{0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) (j := 1) (k := k) le_rfl hk hkn hτ hτ1 hν hν1
     ha0 (by push_cast; linarith) ha2
   obtain ⟨η, hη, hprop⟩ := hprop 0 le_rfl
@@ -66,7 +64,7 @@ theorem exists_coisometry_of_no_splitting {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
     Λz U₁ U₂ Ue₁ Ue₂ P hLc hβ1 p c hpU hc h1 h2 hno B _ b₀ ε₂ hε₂ ψ
   have hrp := hρ p
-  have hmR := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hrp
+  have hmR := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hrp
   set gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
     scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrp) 2) g with hgR
   have hsecR : ∀ y, (ρ p)⁻¹ * dist y p < σ⁻¹ → SectionalBoundedBelowAt gR y (-σ) := by

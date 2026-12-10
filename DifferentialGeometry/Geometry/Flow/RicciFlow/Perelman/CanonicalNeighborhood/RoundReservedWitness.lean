@@ -18,16 +18,16 @@ section RoundImageVolume
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -37,15 +37,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem roundModelComponentVolume
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     {δ κ : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness δ κ S D x t)
     (hround : IsShrinkingSphericalSpaceFormFlow W.model)
     (hδ : δ ≤ 1 / 2)
     (hbuffer : 2 * (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) ≤ modelRadius δ) :
     ENNReal.ofReal ((κ / 32) / (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (connectedComponent x) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) (connectedComponent x) := by
   obtain ⟨K,hKuniv⟩ := exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     W.model hround W.model_scalar_base (eps := 1 / 2) (by norm_num) (by norm_num)
   let _ : ConnectedSpace W.model.M := W.model_ancient.connected
@@ -56,17 +56,17 @@ theorem roundModelComponentVolume
   simpa only [hcoef] using hv
 
 theorem exists_ball_volume_of_roundModelWitness (κ C1 C2 : ℝ) (hκ : 0 < κ) :
-    ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier)} {δ ε : ℝ} {x : P.Carrier} {t : ℝ}
+    ∃ k : ℝ, 0 < k ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
+      {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.Carrier)} {δ ε : ℝ} {x : P.Carrier} {t : ℝ}
       (W : WindowedModelWitness δ κ S D x t)
-      (V : Geometry.Neck.SpatialCanonicalWitness (S.metric t) ε C1 C2 x),
+      (V : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.metric t) ε C1 C2 x),
       IsShrinkingSphericalSpaceFormFlow W.model → δ ≤ 1 / 2 →
       2 * (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) ≤ modelRadius δ →
       V.domain.carrier = connectedComponent x →
       ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ 1 →
       ENNReal.ofReal (k * r^3) ≤
-        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier (S.metric t)
+        riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier (S.metric t)
           (riemannianBallOf (S.metric t) x r) := by
   obtain ⟨k,hk,hball⟩ := exists_ball_volume_of_normalizedComponentVolume.{u} C1 C2 (κ/32)
     (by positivity)
@@ -76,7 +76,7 @@ theorem exists_ball_volume_of_roundModelWitness (κ C1 C2 : ℝ) (hκ : 0 < κ) 
   rw [hwhole]
   exact roundModelComponentVolume W hround hδ hbuffer
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end RoundImageVolume
 
@@ -85,14 +85,14 @@ section RoundReservedWitness
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -104,8 +104,8 @@ theorem exists_reservedCanonical_of_roundWindow
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) :
     ∃ C δ₀ : ℝ, 1 ≤ C ∧ 0 < δ₀ ∧ δ₀ < 1 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
         {δ κ : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness δ κ S D x t),
         δ ≤ δ₀ → IsSolutionOn S D →
         Ioo (t - (δ * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -137,16 +137,16 @@ theorem exists_reservedCanonical_of_roundWindow
 theorem exists_roundWindow_ball_bound {ε κ : ℝ}
     (hε : 0 < ε) (hsmall : ε < 1 / 11) (hκ : 0 < κ) :
     ∃ δ₀ k : ℝ, 0 < δ₀ ∧ 0 < k ∧
-      ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-        {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier)}
+      ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
+        {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.Carrier)}
         {δ : ℝ} {x : P.Carrier} {t : ℝ} (W : WindowedModelWitness δ κ S D x t),
         δ ≤ δ₀ → IsSolutionOn S D →
         Ioo (t - (δ * S.scalar t x)⁻¹) t ⊆ D.regular →
         IsShrinkingSphericalSpaceFormFlow W.model →
-        ∀ r : ℝ, 0 < r → r^4 * DifferentialGeometry.Tensor0SBundle.normSq0S
+        ∀ r : ℝ, 0 < r → r^4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S
           (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ 1 →
-        ENNReal.ofReal (k*r^3) ≤ DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
-          Topology.Manifold.ThreeSpaceModel P.Carrier (S.metric t) (riemannianBallOf (S.metric t) x r) := by
+        ENNReal.ofReal (k*r^3) ≤ DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
+          DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier (S.metric t) (riemannianBallOf (S.metric t) x r) := by
   obtain ⟨C,d,_,hd,_,hprod⟩ := exists_reservedCanonical_of_roundWindow.{u} hε hsmall
   obtain ⟨k,hk,hball⟩ := exists_ball_volume_of_reservedCanonicalWitness.{u} ε C C (κ/32) (by positivity)
   refine ⟨d,k,hd,hk,?_⟩
@@ -154,7 +154,7 @@ theorem exists_roundWindow_ball_bound {ε κ : ℝ}
   obtain ⟨V⟩ := hprod W hδ hS hreg hround
   exact hball V r hr hcurv
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end RoundReservedWitness
 

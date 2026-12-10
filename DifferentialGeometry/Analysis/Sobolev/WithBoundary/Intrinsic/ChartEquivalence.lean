@@ -34,11 +34,11 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 open DifferentialGeometry.Geometry.Operator.WithBoundary
-open DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp
+open DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic
 
 private lemma tangentSectionAction_continuous_of_X_interior_support
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u)
@@ -135,7 +135,7 @@ private theorem integral_tangentSectionAction_eq_neg_no_u_interior_support
   have hX_div_cs : HasCompactSupport (divergenceGWithBoundary (I := I) g X) :=
     hasCompactSupport_divergence_g_with_boundary (I := I) g hX
   have hAct_cs : HasCompactSupport (tangentSectionAction (I := I) X u) :=
-    hasCompactSupport_tangentSectionAction (I := I) hX u
+    Integration.DivergenceTheorem.Global.hasCompactSupport_tangentSectionAction (I := I) hX u
   have hMul_cont : Continuous (fun x : M =>
       u x * divergenceGWithBoundary (I := I) g X x) :=
     hu_cont.mul hX_div_cont
@@ -158,11 +158,11 @@ private theorem integral_tangentSectionAction_eq_neg_no_u_interior_support
   have h_int_mul : Integrable (fun x : M =>
       u x * divergenceGWithBoundary (I := I) g X x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hMul_cont hMul_cs
   have h_int_act : Integrable (tangentSectionAction (I := I) X u)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hAct_cont hAct_cs
   have h_int_split :
       ∫ x, (u x * divergenceGWithBoundary (I := I) g X x +
@@ -253,7 +253,7 @@ theorem MemW1pIntrinsicLp_withBoundary_of_contMDiff_interior
     (p : ℝ≥0∞)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (hu_int : tsupport u ⊆ I.interior M) :
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.MemW1pIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.MemW1pIntrinsicLpWithBoundary
       (I := I) (M := M) g p u := by
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
@@ -364,41 +364,41 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
           ∑ j : Fin (Module.finrank ℝ E),
             gradChartCoeffWithin (I := I) g α u i y *
               gradChartCoeffWithin (I := I) g α u j y *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α y i j := by
     intro y _hy
     unfold gradChartLocalWithin
     rw [show (g.inner y (∑ i : Fin (Module.finrank ℝ E),
               gradChartCoeffWithin (I := I) g α u i y •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y)
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y)
             (∑ j : Fin (Module.finrank ℝ E),
               gradChartCoeffWithin (I := I) g α u j y •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y))
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y))
         = ∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               gradChartCoeffWithin (I := I) g α u i y *
                 gradChartCoeffWithin (I := I) g α u j y *
-                  g.inner y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y)
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y) from ?_]
+                  g.inner y (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y) from ?_]
     · refine Finset.sum_congr rfl (fun i _ => ?_)
       refine Finset.sum_congr rfl (fun j _ => ?_)
       rfl
     · rw [show (g.inner y (∑ i : Fin (Module.finrank ℝ E),
             gradChartCoeffWithin (I := I) g α u i y •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y))
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y))
           = ∑ i : Fin (Module.finrank ℝ E),
               gradChartCoeffWithin (I := I) g α u i y •
-                g.inner y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y) from ?_]
+                g.inner y (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y) from ?_]
       · rw [sum_apply]
         refine Finset.sum_congr rfl (fun i _ => ?_)
         rw [smul_apply, smul_eq_mul]
-        rw [show (g.inner y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y))
+        rw [show (g.inner y (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y))
               (∑ j : Fin (Module.finrank ℝ E),
                 gradChartCoeffWithin (I := I) g α u j y •
-                  DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y) =
+                  DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y) =
             ∑ j : Fin (Module.finrank ℝ E),
               gradChartCoeffWithin (I := I) g α u j y *
-                g.inner y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y) from ?_]
+                g.inner y (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y) from ?_]
         · rw [Finset.mul_sum]
           refine Finset.sum_congr rfl (fun j _ => ?_)
           ring
@@ -415,7 +415,7 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
   refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
   · exact continuousOn_gradChartCoeffWithin_source (I := I) g α hu i
   · exact continuousOn_gradChartCoeffWithin_source (I := I) g α hu j
-  · exact Parabolic.TensorSpectral.chartGramMatrix_entry_continuousOn_chartSource (I := I) g α i j
+  · exact Spectral.Tensor.UniformChartBounds.Metric.chartGramMatrix_entry_continuousOn_chartSource (I := I) g α i j
 
 private lemma g_inner_gradFun_gradFun_continuous
     (g : SmoothRiemannianMetric I M)
@@ -527,7 +527,7 @@ theorem MemW1pIntrinsicLp_withBoundary_of_contMDiff
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (p : ℝ≥0∞)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.MemW1pIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.MemW1pIntrinsicLpWithBoundary
       (I := I) (M := M) g p u := by
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
@@ -548,19 +548,19 @@ theorem w1pNormIntrinsicLp_withBoundary_lt_top_of_contMDiff
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (p : ℝ≥0∞)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
       (I := I) (M := M) g p u < ⊤ := by
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
   have hmem :
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.MemW1pIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.MemW1pIntrinsicLpWithBoundary
       (I := I) (M := M) g p u :=
     MemW1pIntrinsicLp_withBoundary_of_contMDiff (I := I) (M := M) g p hu
   obtain ⟨hu_p, G, hG_weak, hG_p⟩ := hmem
   unfold
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
   rw [ENNReal.add_lt_top]
   refine ⟨hu_p, ?_⟩
   refine lt_of_le_of_lt (iInf_le_of_le G (iInf_le _ hG_weak)) ?_
@@ -575,20 +575,20 @@ theorem w1pNormIntrinsicLp_withBoundary_lt_top_of_contMDiff_interior
     (p : ℝ≥0∞)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (hu_int : tsupport u ⊆ I.interior M) :
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
       (I := I) (M := M) g p u < ⊤ := by
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
   have hmem :
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.MemW1pIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.MemW1pIntrinsicLpWithBoundary
       (I := I) (M := M) g p u :=
     MemW1pIntrinsicLp_withBoundary_of_contMDiff_interior
       (I := I) (M := M) g p hu hu_int
   obtain ⟨hu_p, G, hG_weak, hG_p⟩ := hmem
   unfold
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
   rw [ENNReal.add_lt_top]
   refine ⟨hu_p, ?_⟩
   refine lt_of_le_of_lt (iInf_le_of_le G (iInf_le _ hG_weak)) ?_
@@ -600,7 +600,7 @@ private lemma smooth_u_eq_zero_of_w1pNormIntrinsicLp_withBoundary_zero
     {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (h_zero :
-      DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+      DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
       (I := I) (M := M) g p u = 0) :
     u = (fun _ => (0 : ℝ)) := by
   classical
@@ -647,7 +647,7 @@ theorem wkpNormChart_le_const_mul_w1pNormIntrinsicLp_withBoundary_smooth_finite
       DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
         (n := n) (M := M) 1 p u < ⊤)
     (h_intr_pos :
-      DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+      DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
         (I := modelWithCornersEuclideanHalfSpace n) (M := M) g p u ≠ 0) :
     ∃ C : ℝ, 0 ≤ C ∧
       DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
@@ -657,7 +657,7 @@ theorem wkpNormChart_le_const_mul_w1pNormIntrinsicLp_withBoundary_smooth_finite
             (I := modelWithCornersEuclideanHalfSpace n) (M := M) g p u := by
   classical
   have h_intr_lt_top :
-      DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+      DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
         (I := modelWithCornersEuclideanHalfSpace n) (M := M) g p u < ⊤ :=
     w1pNormIntrinsicLp_withBoundary_lt_top_of_contMDiff
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) g p hu_smooth
@@ -665,14 +665,14 @@ theorem wkpNormChart_le_const_mul_w1pNormIntrinsicLp_withBoundary_smooth_finite
       DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
         (n := n) (M := M) 1 p u ≠ ⊤ := h_chart_lt_top.ne
   have h_intr_ne_top :
-      DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+      DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
         (I := modelWithCornersEuclideanHalfSpace n) (M := M) g p u ≠ ⊤ :=
     h_intr_lt_top.ne
   set a : ℝ :=
     (DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
       (n := n) (M := M) 1 p u).toReal with ha_def
   set b : ℝ :=
-    (DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+    (DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) g p u).toReal with hb_def
   have ha_nn : 0 ≤ a := ENNReal.toReal_nonneg
   have hb_pos : 0 < b := by
@@ -687,7 +687,7 @@ theorem wkpNormChart_le_const_mul_w1pNormIntrinsicLp_withBoundary_smooth_finite
       (n := n) (M := M) 1 p u = ENNReal.ofReal a from
     (ENNReal.ofReal_toReal h_chart_ne_top).symm]
   rw [show
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+    DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
       (I := modelWithCornersEuclideanHalfSpace n) (M := M) g p u = ENNReal.ofReal b from
     (ENNReal.ofReal_toReal h_intr_ne_top).symm]
   rw [← ENNReal.ofReal_mul hC_nn]
@@ -726,7 +726,7 @@ theorem wkpNormChart_le_const_mul_w1pNormIntrinsicLp_withBoundary_smooth
       DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart_lt_top_of_memWkpChart
       (n := n) (M := M) hp_one h_mem_chart
   by_cases h_intr_zero :
-      DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.w1pNormIntrinsicLpWithBoundary
+      DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.w1pNormIntrinsicLpWithBoundary
         (I := modelWithCornersEuclideanHalfSpace n) (M := M) g p u = 0
   · refine ⟨0, le_refl _, ?_⟩
     have h_u_zero : u = (fun _ : M => (0 : ℝ)) :=

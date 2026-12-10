@@ -10,8 +10,6 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -187,7 +185,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
       exact integral_congr_ae ((ae_restrict_of_ae_restrict_of_subset hballρ hbase).mono
         fun x hx => (hx j).symm)
     exact heq.trans_le hmetric
-  have herr := integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison hR
+  have herr := Elliptic.Euclidean.Harmonic.integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison hR
     (by norm_num : (0 : ℝ) ≤ 3 / 4) hLz hza hh htrace hEuler B hK hzK hhK hzb hBLip
     (hBsymm (z b)) hlam (hcoerce (z b) hzb)
     (fun x hx => hHolder x (hballη hx) b hbη) hminz
@@ -204,7 +202,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
       rw [show (9 : ℝ) / 4 = 3 / 4 + 3 / 2 by norm_num, Real.rpow_add hR]
       ring
     exact hp.trans_eq hid
-  have hexcess := integral_weakGrad_sub_average_sq_le_of_harmonic_comparison hR hs hsR hza hh hEuler
+  have hexcess := Elliptic.Euclidean.Harmonic.integral_weakGrad_sub_average_sq_le_of_harmonic_comparison hR hs hsR hza hh hEuler
   have hratio : 0 ≤ s / R ∧ s / R ≤ 1 := ⟨div_nonneg hs hR.le, (div_le_one hR).mpr (by linarith only [hsR, hR])⟩
   have hpow : (s / R) ^ 4 ≤ 1 := pow_le_one₀ hratio.1 hratio.2
   have hcoef : 2 + 16384 * (s / R) ^ 4 ≤ 16386 := by linarith only [hpow]
@@ -228,8 +226,6 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -341,8 +337,6 @@ open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry

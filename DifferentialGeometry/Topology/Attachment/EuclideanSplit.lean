@@ -6,7 +6,7 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.EuclideanSplit
+namespace DifferentialGeometry.Topology.Attachment
 
 noncomputable section
 
@@ -242,4 +242,4 @@ theorem continuous_recombine {n k : ℕ} (hk : k ≤ n) :
 
 end
 
-end DifferentialGeometry.Topology.EuclideanSplit
+end DifferentialGeometry.Topology.Attachment

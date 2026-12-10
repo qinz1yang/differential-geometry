@@ -15,23 +15,21 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_boundary_diffeomorph_of_core_ball_chart
     (cap : LocalCap S D eps x t U)
-    (A : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
+    (A : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :
-    ∃ e : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
+    ∃ e : Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ Sphere 2,
       (∀ q, A (e q) = cap.tubeMap (q, 0)) ∧
       (∀ q, cap.tubeMap (e.symm q, 0) = A q) := by
   let _ : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
@@ -57,13 +55,13 @@ theorem LocalCap.exists_boundary_diffeomorph_of_core_ball_chart
 
 theorem LocalCap.exists_ball_chart_eqOn_tube_neighborhood_of_core_ball_chart
     (cap : LocalCap S D eps x t U)
-    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    (A : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :
-    ∃ B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,
+    ∃ B : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source ∧
       B '' Metric.closedBall (0 : ThreeSpace) 1 = U ∧
-      ∃ F : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace,
+      ∃ F : ThreeSpace ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ ThreeSpace,
         F '' Metric.closedBall (0 : ThreeSpace) 1 = Metric.closedBall (0 : ThreeSpace) 1 ∧
         (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1, B ((1 / 2 : ℝ) • z) = A (F z)) ∧
         (∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1,
@@ -88,13 +86,13 @@ theorem LocalCap.exists_ball_chart_eqOn_tube_neighborhood_of_core_ball_chart
 
 theorem LocalCap.exists_ball_chart_of_core_ball_chart
     (cap : LocalCap S D eps x t U)
-    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    (A : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :
-    ∃ B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,
+    ∃ B : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source ∧
       B '' Metric.closedBall (0 : ThreeSpace) 1 = U ∧
-      ∃ F : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace,
+      ∃ F : ThreeSpace ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ ThreeSpace,
         F '' Metric.closedBall (0 : ThreeSpace) 1 = Metric.closedBall (0 : ThreeSpace) 1 ∧
         (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1, B ((1 / 2 : ℝ) • z) = A (F z)) ∧
         ∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1,

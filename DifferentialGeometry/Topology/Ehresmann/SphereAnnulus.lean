@@ -12,9 +12,9 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 section Conclusion
 

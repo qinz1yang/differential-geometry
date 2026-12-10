@@ -7,9 +7,9 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric.NearestPoint
 open scoped BigOperators ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem two_center_cloud_has_normal_disc_coordinates :
     dist (center false) (center true) = 1 ∧
@@ -56,7 +56,7 @@ theorem two_center_cloud_has_normal_disc_coordinates :
                  (fun y => qAmbient y - ((x : (EuclideanSpace ℝ (Fin 2))) + tangent.starProjection (y - x))) z‖ ≤
                    C j * δ * 2 * ((2 : ℝ)⁻¹) ^ j) ∧
             (∀ y : W, y ∈ nearestQuarterBase S (fun _point => 2) W → ∀ n : (EuclideanSpace ℝ (Fin 2)), ‖n‖ ≤ 2 / 4 →
-              n ∈ (actualZeroSetTangentSpace 1 W y)ᗮ →
+              n ∈ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace 1 W y)ᗮ →
               ∃ hz : (y : (EuclideanSpace ℝ (Fin 2))) + n ∈ Ω, q ⟨(y : (EuclideanSpace ℝ (Fin 2))) + n, hz⟩ = y) ∧
             (∃ e : nearestDiscDomain Ω W q (nearestQuarterBase S (fun _point => 2) W) (2 / 4) ≃ₜ
                 actualNormalDisc 1 W (nearestQuarterBase S (fun _point => 2) W) (2 / 4),
@@ -167,4 +167,4 @@ theorem two_center_cloud_has_normal_disc_coordinates :
       simpa only [zΩ, z₀, x₀, sub_self, map_zero, add_zero] using hb
     linarith
 
-end DifferentialGeometry.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.Geometry.Metric

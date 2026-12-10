@@ -53,13 +53,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 abbrev SurgeryE2 := EuclideanSpace ℝ (Fin 2)
 abbrev SurgeryE3 := EuclideanSpace ℝ (Fin 3)
@@ -100,4 +100,4 @@ theorem exists_surgeryHalfCoordinates_of_euclidean
 
 end HalfCoordinates
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

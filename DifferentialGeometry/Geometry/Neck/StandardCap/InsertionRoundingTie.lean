@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
@@ -65,12 +65,12 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
     metricCovDeriv (insertedPullbackMetric hA hAB hη h) gRef m q =
       metricCovDeriv (h.restrictOpenOfSubset (Geometry.Neck.insertionCylinder_le_original hAB)) gRef m q := by
   let : SigmaCompactSpace (Geometry.Neck.insertionCylinder A B) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (Geometry.Neck.insertionCylinder A B).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (Geometry.Neck.insertionCylinder A B).isOpen)
   let W : Opens (Geometry.Neck.insertionCylinder A B) :=
     ⟨{y | -5 * A / 4 < y.val.2},
       isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)⟩
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel W.isOpen)
   let h₀ : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (Geometry.Neck.insertionCylinder A B) :=
     h.restrictOpenOfSubset (Geometry.Neck.insertionCylinder_le_original hAB)
   have hf : ContMDiff DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel 𝓘(ℝ) ∞
@@ -88,7 +88,7 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
     exact insertedPullbackMetric_rounded_inner hA hAB hη h y (show -5 * A / 4 ≤ y.val.2 from (show -5 * A / 4 < y.val.2 from hy).le) v w
   have hjet : metricCovDeriv (insertedPullbackMetric hA hAB hη h) gRef m q =
       metricCovDeriv r gRef m q :=
-    DFunLike.ext _ _ (metricCovDeriv_eq_of_eqOn
+    DFunLike.ext _ _ (Convergence.CovariantDerivative.Norm.metricCovDeriv_eq_of_eqOn
       (insertedPullbackMetric hA hAB hη h) r gRef W heq m ⟨q, hW⟩)
   exact hjet.trans (Geometry.Neck.StandardCap.metricCovDeriv_conformalFactor_eq_at_height_zero
     (Geometry.Neck.insertionCylinder A B) h₀ gRef q hq m)

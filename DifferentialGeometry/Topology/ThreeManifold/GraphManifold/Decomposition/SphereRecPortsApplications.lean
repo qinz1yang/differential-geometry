@@ -18,24 +18,24 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E) (DQ : X.Q.Components)
 
 theorem exists_componentPorts (i : Fin DQ.count) :
-    ∃ (m : ℕ) (E' : BoundaryTori (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) m),
+    ∃ (m : ℕ) (E' : Geometrization.GraphPresentation.BoundaryTori (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) m),
       (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier = E'.image ∧
       ∀ a, ∃ a' : Fin X.B.torusCount, ∀ p ∈ halfCollarSource,
         (E'.collar a p).val = X.capping.core (X.B.tori.collar a' p) ∧
           X.fold (X.B.tori.collar a' p) = E.collar (Fin.cast X.hn a') p := by
   refine ⟨_, X.componentTori DQ i, X.componentTori_boundary DQ i, fun a => ?_⟩
-  refine ⟨(PortRestriction.componentPortEquiv X.capping.retained DQ i a).1, fun p hp => ?_⟩
+  refine ⟨(GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1, fun p hp => ?_⟩
   obtain ⟨h1, h2⟩ := X.componentTori_collar DQ i a hp
   exact ⟨h1.trans h2, X.componentTori_fold DQ i a hp⟩
 
 theorem sum_card_componentPorts :
-    ∑ i, Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i) = n :=
-  (PortRestriction.sum_card_componentPorts X.capping.retained DQ).trans X.hn
+    ∑ i, Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i) = n :=
+  (GraphManifold.Decomposition.sum_card_componentPorts X.capping.retained DQ).trans X.hn
 
 end SphereCutCapped
 

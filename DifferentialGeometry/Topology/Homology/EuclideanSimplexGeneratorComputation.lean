@@ -12,10 +12,10 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 theorem liftedTetrahedronFace_zero (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)) :
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.orientedSimplexFace i q).weights i = 0 := by
+    (DifferentialGeometry.Topology.ThreeManifold.orientedSimplexFace i q).weights i = 0 := by
   change (q.weights.mapDomain i.succAbove) i = 0
   apply Finsupp.mapDomain_of_notMem_range
   rintro ⟨j, hj⟩
@@ -24,14 +24,14 @@ theorem liftedTetrahedronFace_zero (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fi
 def liftedTetrahedronSimplex : C(Convexity.StdSimplex ℝ (Fin 4), liftedSphereSpace.{u} 1) where
   toFun q := (ULift.up (positiveTetrahedron q) : liftedSphereSpace.{u} 1)
   continuous_toFun :=
-    (Homeomorph.ulift (X := ThreeSpace) :
-        liftedSphereSpace.{u} 1 ≃ₜ ThreeSpace).symm.continuous.comp
+    (Homeomorph.ulift (X := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+        liftedSphereSpace.{u} 1 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).symm.continuous.comp
       positiveTetrahedron.continuous
 
 theorem liftedTetrahedronSimplex_face_ne_zero (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)) :
-    liftedTetrahedronSimplex (DifferentialGeometry.RicciFlow.Surgery.Topology.orientedSimplexFace i q) ≠ (0 : liftedSphereSpace.{u} 1) := by
+    liftedTetrahedronSimplex (DifferentialGeometry.Topology.ThreeManifold.orientedSimplexFace i q) ≠ (0 : liftedSphereSpace.{u} 1) := by
   intro hh
-  exact positiveTetrahedron_face_ne_zero (DifferentialGeometry.RicciFlow.Surgery.Topology.orientedSimplexFace i q) i
+  exact positiveTetrahedron_face_ne_zero (DifferentialGeometry.Topology.ThreeManifold.orientedSimplexFace i q) i
     (liftedTetrahedronFace_zero i q) (ULift.up_inj.mp hh)
 
 def euclideanStandardSimplexBoundaryChain :
@@ -62,21 +62,21 @@ def simplexBoundaryLiftedChain :
     integralSingularCoefficients ⟶
       (integralSingularChains (liftedHomotopySphere.{u} 1)).X 2 :=
   euclideanStandardSimplexBoundaryChain ≫
-    (integralSingularChainMap SimplexDegree.boundarySphereMap).f 2
+    (integralSingularChainMap Homology.boundarySphereMap).f 2
 
 theorem simplexBoundaryLiftedChain_boundary :
     simplexBoundaryLiftedChain ≫
       (integralSingularChains (liftedHomotopySphere.{u} 1)).d 2 1 = 0 := by
   rw [simplexBoundaryLiftedChain, Category.assoc,
-    (integralSingularChainMap SimplexDegree.boundarySphereMap).comm 2 1, ← Category.assoc,
+    (integralSingularChainMap Homology.boundarySphereMap).comm 2 1, ← Category.assoc,
     euclideanStandardSimplexBoundaryChain_boundary, Limits.zero_comp]
 
 theorem euclideanStandardSimplexBoundarySphereClass_eq_map :
     ThreeManifold.euclideanStandardSimplexBoundarySphereClass.{u} =
-      integralSingularHomologyMap 2 SimplexDegree.boundarySphereMap
+      integralSingularHomologyMap 2 Homology.boundarySphereMap
         euclideanStandardSimplexBoundaryClass.{u} := by
   unfold ThreeManifold.euclideanStandardSimplexBoundarySphereClass
-  rw [show integralSingularHomologyMap 2 SimplexDegree.boundarySphereMap =
+  rw [show integralSingularHomologyMap 2 Homology.boundarySphereMap =
       (integralSingularHomologyMap 2
         (liftedSphereHomeomorph.{u} 1).toHomotopyEquiv.invFun).comp
       (integralSingularHomologyMap 2
@@ -114,13 +114,13 @@ theorem simplexBoundarySphereAlignment_of_filling (h : SimplexBoundarySphereFill
   · left
     refine (integralHomologyClassOf_eq_of_sub_eq 1 simplexBoundaryLiftedChain
       (integralChainHom 2 squareSphereFundamentalChain) simplexBoundaryLiftedChain_boundary
-      SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary z hz.symm).trans ?_
-    exact SimplexDegree.squareSphereFundamentalClass_eq_classOf.symm
+      Homology.integralChainHom_squareSphereFundamentalChain_boundary z hz.symm).trans ?_
+    exact Homology.squareSphereFundamentalClass_eq_classOf.symm
   · left
     exact (integralHomologyClassOf_eq_of_sub_eq 1
       (integralChainHom 2 squareSphereFundamentalChain) simplexBoundaryLiftedChain
-      SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary simplexBoundaryLiftedChain_boundary
-      z hz.symm).symm.trans SimplexDegree.squareSphereFundamentalClass_eq_classOf
+      Homology.integralChainHom_squareSphereFundamentalChain_boundary simplexBoundaryLiftedChain_boundary
+      z hz.symm).symm.trans Homology.squareSphereFundamentalClass_eq_classOf
 
 theorem isSphereHomologyGenerator_of_simplexBoundarySphereAlignment
     (halign : SimplexBoundarySphereAlignment.{u})
@@ -130,7 +130,7 @@ theorem isSphereHomologyGenerator_of_simplexBoundarySphereAlignment
   rcases halign with h | h
   · rwa [h]
   · rw [h]
-    exact SimplexDegree.isSphereHomologyGenerator_neg 1 hg
+    exact Homology.isSphereHomologyGenerator_neg 1 hg
 
 theorem euclideanStandardSimplexClassGenerator_of_simplexBoundarySphereAlignment
     (halign : SimplexBoundarySphereAlignment.{u})

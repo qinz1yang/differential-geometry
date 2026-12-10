@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 
 variable {E P : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -110,14 +110,14 @@ theorem invVelocitySum_hasFDerivAt_of_zero_section_derivative
   apply e.hasFDerivAt_symm htarget
   simpa only [hdiag] using hforward
 
-end DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 end
 
 noncomputable section
 open Set Filter
 open scoped ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 
 variable {E P : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -139,7 +139,7 @@ theorem exists_diagonal_invVelocity_compactRootTube_buffered
     (hmu : ∀ p ∈ K, ∀ i, 0 ≤ mu p i)
     (hsum : ∀ p ∈ K, ∑ i, mu p i = 1) (heta : eta < 1)
     {configuration : ℕ → P → (ι → ℝ) × (ι → E)}
-    (hconfiguration : MapCInfConvergenceOnCompacts S configuration
+    (hconfiguration : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts S configuration
       (fun p => (mu p, fun _ => center p))) :
     ∃ (D : Set (P × E)),
       Nonempty (Analysis.CompactRootTube D S K
@@ -172,14 +172,14 @@ theorem exists_diagonal_invVelocity_compactRootTube_buffered
   exact hconfiguration.eventually_configuration_pairs_mem hDcompact hfst
     (hcenterC.continuousOn.mono (image_subset_iff.mpr hfst)) hV hpair
 
-end DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 end
 
 noncomputable section
 open Filter Set
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 
 variable {E P : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -197,10 +197,10 @@ theorem exists_invVelocity_root
         (configurationInf q.1).2 q.2) PhiInf)
     (hS : IsOpen S) (hV : IsOpen V)
     (hfst : MapsTo Prod.fst D S)
-    (hconfiguration : MapCInfConvergenceOnCompacts S configuration configurationInf)
+    (hconfiguration : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts S configuration configurationInf)
     (hconfigurationC : ∀ k, ContDiffOn ℝ ∞ (configuration k) S)
     (hconfigurationInfC : ContDiffOn ℝ ∞ configurationInf S)
-    (hinverse : MapCInfConvergenceOnCompacts V
+    (hinverse : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k => ((e k).symm : E × E → E × E)) eInf.symm)
     (hinverseC : ∀ᶠ k in atTop, ContDiffOn ℝ ∞ ((e k).symm : E × E → E × E) V)
     (hinverseInfC : ContDiffOn ℝ ∞ (eInf.symm : E × E → E × E) V)
@@ -208,7 +208,7 @@ theorem exists_invVelocity_root
       (q.2, (configuration k q.1).2 i) ∈ V)
     (hmapInf : ∀ q ∈ D, ∀ i, (q.2, (configurationInf q.1).2 i) ∈ V)
     : ∃ N : Nat, ∃ Phi : Nat → P → E,
-      MapCInfConvergenceOnCompacts T.parameterDomain Phi PhiInf ∧
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts T.parameterDomain Phi PhiInf ∧
       (∀ k, ContDiffOn ℝ ∞ (Phi k) T.parameterDomain) ∧
       (∀ k ≥ N, ∀ p ∈ closure T.parameterDomain,
         dist (Phi k p) (PhiInf p) < T.rho / 2 ∧
@@ -220,7 +220,7 @@ theorem exists_invVelocity_root
         dist y (PhiInf p) < T.rho →
           (invVelocitySum (e k) (configuration k p).1 (configuration k p).2 y = 0 ↔
             y = Phi k p) := by
-  have hcfg : MapCInfConvergenceOnCompacts D
+  have hcfg : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts D
       (fun k q => configuration k q.1) (fun q => configurationInf q.1) :=
     hconfiguration.precomp T.isOpen_domain hS contDiff_fst.contDiffOn hfst
       hconfigurationC hconfigurationInfC
@@ -228,13 +228,13 @@ theorem exists_invVelocity_root
     fun k => (hconfigurationC k).comp contDiff_fst.contDiffOn hfst
   have hcfgInfC : ContDiffOn ℝ ∞ (fun q : P × E => configurationInf q.1) D :=
     hconfigurationInfC.comp contDiff_fst.contDiffOn hfst
-  have hF : MapCInfConvergenceOnCompacts D
+  have hF : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts D
       (fun k q => invVelocitySum (e k) (configuration k q.1).1
         (configuration k q.1).2 q.2)
       (fun q => invVelocitySum eInf (configurationInf q.1).1
         (configurationInf q.1).2 q.2) :=
     invVelocityConfiguration_tail T.isOpen_domain hV hinverse hcfg
-      (mapCInfConvergence_const Prod.snd) hinverseC hinverseInfC hcfgC hcfgInfC
+      (Analysis.Calculus.MapConvergence.mapCInfConvergence_const Prod.snd) hinverseC hinverseInfC hcfgC hcfgInfC
       (fun _ => contDiff_snd.contDiffOn) contDiff_snd.contDiffOn hmap hmapInf
   have hFC : ∀ᶠ k in atTop, ContDiffOn ℝ ∞
       (fun q : P × E => invVelocitySum (e k) (configuration k q.1).1
@@ -244,14 +244,14 @@ theorem exists_invVelocity_root
       contDiff_snd.contDiffOn hkmap
   exact T.exists_cInf_tail hFC hF
 
-end DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 end
 
 noncomputable section
 open Filter Set
 open scoped ContDiff Topology Manifold
 
-namespace DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 
 variable {E P : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -267,7 +267,7 @@ variable {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
   {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   (p₀ : ∀ k, M k)
-  (c : ∀ k, Geometry.Riemannian.NormalCoordinates.NormalBallChart (I := I) (p₀ k))
+  (c : ∀ k, DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart (I := I) (p₀ k))
 
 theorem exists_source_invVelocity_root
     (T : Analysis.CompactRootTube D W₀ K
@@ -275,10 +275,10 @@ theorem exists_source_invVelocity_root
         (configurationInf q.1).2 q.2) PhiInf)
     (hS : IsOpen S) (hV : IsOpen V)
     (hfst : MapsTo Prod.fst D S)
-    (hconfiguration : MapCInfConvergenceOnCompacts S configuration configurationInf)
+    (hconfiguration : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts S configuration configurationInf)
     (hconfigurationC : ∀ k, ContDiffOn ℝ ∞ (configuration k) S)
     (hconfigurationInfC : ContDiffOn ℝ ∞ configurationInf S)
-    (hinverse : MapCInfConvergenceOnCompacts V
+    (hinverse : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k => ((e k).symm : E × E → E × E)) eInf.symm)
     (hinverseC : ∀ᶠ k in atTop, ContDiffOn ℝ ∞ ((e k).symm : E × E → E × E) V)
     (hinverseInfC : ContDiffOn ℝ ∞ (eInf.symm : E × E → E × E) V)
@@ -288,8 +288,8 @@ theorem exists_source_invVelocity_root
     (hchartDomain : ∀ k p y, (p, y) ∈ D → y ∈ Metric.ball (0 : E) (c k).radius) :
     ∃ (N : Nat) (F : ∀ k, P → M k) (Phi : Nat → P → E),
       (∀ k p, F k p = (c k).hom (Phi k p)) ∧
-      MapCInfConvergenceOnCompacts T.parameterDomain Phi PhiInf ∧
-      MapCInfConvergenceOnCompacts T.parameterDomain
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts T.parameterDomain Phi PhiInf ∧
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts T.parameterDomain
         (fun k p => (c k).inv (F k p)) PhiInf ∧
       (∀ k, ContDiffOn ℝ ∞ (Phi k) T.parameterDomain) ∧
       (∀ k ≥ N, ContMDiffOn 𝓘(ℝ, P) I ∞ (F k) T.parameterDomain) ∧
@@ -338,14 +338,14 @@ theorem exists_source_invVelocity_root
     have heq := (huniq k hk p hp (PhiInf p) (by simpa using T.rho_pos)).mp hz
     exact congrArg (fun y => (c k).hom y) heq.symm
 
-end DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 end
 
 noncomputable section
 open Set Filter
 open scoped ContDiff Topology Manifold
 
-namespace DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {ι : Type*} [Fintype ι]
@@ -354,19 +354,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem exists_source_invVelocity_root_near
     {p₀ : ∀ k, M k}
-    (c : ∀ k, Geometry.Riemannian.NormalCoordinates.NormalBallChart (I := I) (p₀ k))
+    (c : ∀ k, DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart (I := I) (p₀ k))
     {U : Set E} (hU : IsOpen U) {a : E} (ha : a ∈ U)
     (mu : E → ι → ℝ) (xi : ℕ → E → ι → E)
     (hmuC : ContDiffOn ℝ ∞ mu U)
     (hconfigurationC : ∀ k, ContDiffOn ℝ ∞ (fun z => (mu z, xi k z)) U)
-    (hconfiguration : MapCInfConvergenceOnCompacts U
+    (hconfiguration : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => (mu z, xi k z)) (fun z => (mu z, fun _ => z - a)))
     (hmu : ∀ i, 0 ≤ mu a i) (hsum : ∑ i, mu a i = 1)
     (e : ℕ → OpenPartialHomeomorph (E × E) (E × E))
     (eInf : OpenPartialHomeomorph (E × E) (E × E))
     {q ε R : ℝ} (hq : 0 < q) (hε : 0 < ε) (hR : 0 < R)
     (hchart : ∀ k, R ≤ (c k).radius)
-    (hinverse : MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) ε)
+    (hinverse : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) ε)
       (fun k => ((e k).symm : E × E → E × E)) eInf.symm)
     (hinverseC : ∀ᶠ k in atTop, ContDiffOn ℝ ∞ ((e k).symm : E × E → E × E)
       (Metric.ball (0 : E × E) ε))
@@ -382,8 +382,8 @@ theorem exists_source_invVelocity_root_near
       (∀ z ∈ closure W, z - a ∈ Metric.ball (0 : E) q ∧
         z - a ∈ Metric.ball (0 : E) ε ∧ z - a ∈ Metric.ball (0 : E) R) ∧ 0 < r ∧
       (∀ k z, F k z = (c k).hom (Phi k z)) ∧
-      MapCInfConvergenceOnCompacts W Phi (fun z => z - a) ∧
-      MapCInfConvergenceOnCompacts W (fun k z => (c k).inv (F k z)) (fun z => z - a) ∧
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W Phi (fun z => z - a) ∧
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W (fun k z => (c k).inv (F k z)) (fun z => z - a) ∧
       (∀ k, ContDiffOn ℝ ∞ (Phi k) W) ∧
       (∀ k ≥ N, ContMDiffOn (modelWithCornersSelf ℝ E) I ∞ (F k) W) ∧
       (∀ k ≥ N, ∀ z ∈ closure W,
@@ -411,7 +411,7 @@ theorem exists_source_invVelocity_root_near
   have hSU : S ⊆ U := inter_subset_left
   have hcenterC : ContDiffOn ℝ ∞ (fun z : E => z - a) S :=
     (contDiff_id.sub contDiff_const).contDiffOn
-  have hconfigurationS : MapCInfConvergenceOnCompacts S
+  have hconfigurationS : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts S
       (fun k z => (mu z, xi k z)) (fun z => (mu z, fun _ => z - a)) :=
     fun K hK hKS => hconfiguration K hK (hKS.trans hSU)
   obtain ⟨D, ⟨T⟩, hDcompact, hfst, hsnd, hpair, hmap⟩ :=
@@ -455,5 +455,5 @@ theorem exists_source_invVelocity_root_near
   exact ⟨hsnd (subset_closure hrootD), htarget, hcoords, hdist, hroot,
     hNmap k ((le_max_right N Nmap).trans hk) (z, Phi k z) (subset_closure hrootD)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness.NormalBranchHessian
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 end

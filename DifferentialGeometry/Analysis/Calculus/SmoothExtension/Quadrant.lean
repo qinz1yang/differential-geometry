@@ -56,7 +56,7 @@ private theorem exists_contDiff_extension_quadrant_local
       closure_Ioi, closure_univ] using hq
   let H : ℝ × (ℝ × E) → F := fun q => if q.1 ≤ 0 then Φ q else h q
   have hH : ContDiffOn ℝ ∞ H (univ ×ˢ V) :=
-    SmoothExtension.contDiffOn_glue_of_jet_param_of_uniqueDiffOn
+    Calculus.SmoothExtension.JetGluing.contDiffOn_glue_of_jet_param_of_uniqueDiffOn
       ((uniqueDiffOn_Ici 0).prod uniqueDiffOn_univ) hVclo Φ h
       hΦ.contDiffOn hh hjmatch
   have hHeq : EqOn H h (Ici 0 ×ˢ V) := by

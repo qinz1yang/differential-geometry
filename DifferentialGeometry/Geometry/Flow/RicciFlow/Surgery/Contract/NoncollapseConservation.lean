@@ -25,18 +25,17 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-open DifferentialGeometry.RicciFlow.Perelman (FlowMetricBall KappaNoncollapsedBelowScale
-  SpatiallyKappaNoncollapsedBelowScale kappaNoncollapsedBelowScale_of_metric_eqOn
-  spatiallyKappaNoncollapsedBelowScale_of_metric_eqOn)
+open DifferentialGeometry.RicciFlow.Noncollapsing (FlowMetricBall KappaNoncollapsedBelowScale)
+open DifferentialGeometry.RicciFlow.Perelman (SpatiallyKappaNoncollapsedBelowScale kappaNoncollapsedBelowScale_of_metric_eqOn spatiallyKappaNoncollapsedBelowScale_of_metric_eqOn)
 
-def surgeryRegion (S S' : SolutionFamily (I := I) (M := M)) : Set (Real × M) :=
+def surgeryRegion (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) : Set (Real × M) :=
   {p | ∃ V W : TangentSpace I p.2,
     (S'.metric p.1).inner p.2 V W ≠ (S.metric p.1).inner p.2 V W}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem not_mem_surgeryRegion_iff (S S' : SolutionFamily (I := I) (M := M)) (p : Real × M) :
+theorem not_mem_surgeryRegion_iff (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (p : Real × M) :
     p ∉ surgeryRegion S S' ↔ ∀ V W : TangentSpace I p.2,
       (S'.metric p.1).inner p.2 V W = (S.metric p.1).inner p.2 V W := by
   rw [show p ∈ surgeryRegion S S' ↔ ∃ V W : TangentSpace I p.2,
@@ -49,27 +48,27 @@ theorem not_mem_surgeryRegion_iff (S S' : SolutionFamily (I := I) (M := M)) (p :
     exact hne (h V W)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem metric_eq_of_forall_not_mem_surgeryRegion (S S' : SolutionFamily (I := I) (M := M))
+theorem metric_eq_of_forall_not_mem_surgeryRegion (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {s : Real} (h : ∀ x : M, (s, x) ∉ surgeryRegion S S') :
     S'.metric s = S.metric s := by
   refine SmoothRiemannianMetric.ext_inner fun x v w => ?_
   exact ((not_mem_surgeryRegion_iff S S' (s, x)).1 (h x)) v w
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegion_self (S : SolutionFamily (I := I) (M := M)) :
+theorem surgeryRegion_self (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     surgeryRegion S S = ∅ := by
   ext p
   rw [show p ∈ surgeryRegion S S ↔ ∃ V W : TangentSpace I p.2,
       (S.metric p.1).inner p.2 V W ≠ (S.metric p.1).inner p.2 V W from Set.mem_ofPred]
   simp
 
-def surgeryRegionMissesParabolicBalls (S S' : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+def surgeryRegionMissesParabolicBalls (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (rho : Real) : Prop :=
   ∀ (t : D.FlowTime) (r : Real), 0 < r → r ≤ rho →
     ∀ s ∈ Set.Icc ((t : Real) - r ^ 2) (t : Real), ∀ x : M, (s, x) ∉ surgeryRegion S S'
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionMissesParabolicBalls_iff (S S' : SolutionFamily (I := I) (M := M))
+theorem surgeryRegionMissesParabolicBalls_iff (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (rho : Real) :
     surgeryRegionMissesParabolicBalls S S' D rho ↔
       ∀ (t : D.FlowTime) (r : Real), 0 < r → r ≤ rho →
@@ -84,7 +83,7 @@ theorem surgeryRegionMissesParabolicBalls_iff (S S' : SolutionFamily (I := I) (M
     rw [h t r hr hrle s hs]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionMissesParabolicBalls_self (S : SolutionFamily (I := I) (M := M))
+theorem surgeryRegionMissesParabolicBalls_self (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (rho : Real) :
     surgeryRegionMissesParabolicBalls S S D rho := by
   intro t r hr hrle s hs x
@@ -93,7 +92,7 @@ theorem surgeryRegionMissesParabolicBalls_self (S : SolutionFamily (I := I) (M :
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem exists_surgeryRegion_of_not_surgeryRegionMissesParabolicBalls
-    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {rho : Real}
     (h : ¬ surgeryRegionMissesParabolicBalls S S' D rho) :
     ∃ (t : D.FlowTime) (r s : Real) (x : M), 0 < r ∧ r ≤ rho ∧
       s ∈ Set.Icc ((t : Real) - r ^ 2) (t : Real) ∧ (s, x) ∈ surgeryRegion S S' := by
@@ -106,14 +105,14 @@ theorem exists_surgeryRegion_of_not_surgeryRegionMissesParabolicBalls
   exact hc ⟨t, r, s, x, hr, hrle, hs, ⟨v, w, hne⟩⟩
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionMissesParabolicBalls_mono (S S' : SolutionFamily (I := I) (M := M))
+theorem surgeryRegionMissesParabolicBalls_mono (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {rho rho' : Real} (h : rho ≤ rho')
     (hmiss : surgeryRegionMissesParabolicBalls S S' D rho') :
     surgeryRegionMissesParabolicBalls S S' D rho :=
   fun t r hr hrle => hmiss t r hr (le_trans hrle h)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionMissesParabolicBalls_comp (S S' S'' : SolutionFamily (I := I) (M := M))
+theorem surgeryRegionMissesParabolicBalls_comp (S S' S'' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (rho : Real) (h₁ : surgeryRegionMissesParabolicBalls S S' D rho)
     (h₂ : surgeryRegionMissesParabolicBalls S' S'' D rho) :
     surgeryRegionMissesParabolicBalls S S'' D rho := by
@@ -123,7 +122,7 @@ theorem surgeryRegionMissesParabolicBalls_comp (S S' S'' : SolutionFamily (I := 
     rw [h₂' t r hr hrle s hs, h₁' t r hr hrle s hs]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem metric_eq_of_surgeryRegionMissesParabolicBalls (S S' : SolutionFamily (I := I) (M := M))
+theorem metric_eq_of_surgeryRegionMissesParabolicBalls (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {rho : Real} (hrho : 0 < rho) (h : surgeryRegionMissesParabolicBalls S S' D rho)
     (t : D.FlowTime) :
     S'.metric (t : Real) = S.metric (t : Real) :=
@@ -132,7 +131,7 @@ theorem metric_eq_of_surgeryRegionMissesParabolicBalls (S S' : SolutionFamily (I
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem metric_eq_of_surgeryRegionMissesParabolicBalls_of_mem
-    (S S' : SolutionFamily (I := I) (M := M)) {rho s : Real} (hrho : 0 < rho)
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {rho s : Real} (hrho : 0 < rho)
     (h : surgeryRegionMissesParabolicBalls S S' D rho)
     (hs : ∃ t : D.FlowTime, (t : Real) - rho ^ 2 ≤ s ∧ s ≤ (t : Real)) :
     S'.metric s = S.metric s := by
@@ -141,7 +140,7 @@ theorem metric_eq_of_surgeryRegionMissesParabolicBalls_of_mem
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem metricDomination_of_surgeryRegionMissesParabolicBalls
-    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {rho : Real}
     (h : surgeryRegionMissesParabolicBalls S S' D rho) :
     metricDomination S S' D rho := by
   intro t r hr hrle s hs x v
@@ -149,7 +148,7 @@ theorem metricDomination_of_surgeryRegionMissesParabolicBalls
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem surgeryRegionAgreesOnParabolicBalls_of_surgeryRegionMissesParabolicBalls
-    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {rho : Real}
     (h : surgeryRegionMissesParabolicBalls S S' D rho) :
     surgeryRegionAgreesOnParabolicBalls S S' D rho := by
   intro t B' hr s hs
@@ -160,7 +159,7 @@ theorem surgeryRegionAgreesOnParabolicBalls_of_surgeryRegionMissesParabolicBalls
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls
-    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {rho : Real}
     (h : surgeryRegionMissesParabolicBalls S S' D rho) :
     isSurgeryNoncollapsingStep S S' D rho :=
   ⟨metricDomination_of_surgeryRegionMissesParabolicBalls S S' h,
@@ -168,7 +167,7 @@ theorem isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem surgeryRegion_misses_parabolicBalls_of_agreesOn
-    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {rho : Real}
     (h : surgeryRegionAgreesOnParabolicBalls S S' D rho) :
     ∀ (t : D.FlowTime) (B' : FlowMetricBall S' t), B'.radius ≤ rho →
       ∀ s ∈ Set.Icc ((t : Real) - B'.radius ^ 2) (t : Real),
@@ -178,7 +177,7 @@ theorem surgeryRegion_misses_parabolicBalls_of_agreesOn
   exact (not_mem_surgeryRegion_iff S S' (s, x)).2 (hagree x (hball hx))
 
 theorem kappaNoncollapsedBelowScale_of_surgeryRegionMisses
-    (S S' : SolutionFamily (I := I) (M := M)) (kappa rho : Real)
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (kappa rho : Real)
     (h : KappaNoncollapsedBelowScale S D kappa rho)
     (hmiss : surgeryRegionMissesParabolicBalls S S' D rho) :
     KappaNoncollapsedBelowScale S' D kappa rho :=
@@ -186,7 +185,7 @@ theorem kappaNoncollapsedBelowScale_of_surgeryRegionMisses
     (isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls S S' hmiss)
 
 theorem spatiallyKappaNoncollapsedBelowScale_of_surgeryRegionMisses
-    (S S' : SolutionFamily (I := I) (M := M)) (kappa rho : Real)
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (kappa rho : Real)
     (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho)
     (hmiss : surgeryRegionMissesParabolicBalls S S' D rho) :
     SpatiallyKappaNoncollapsedBelowScale S' D kappa rho :=
@@ -195,59 +194,60 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_surgeryRegionMisses
 
 end DifferentialGeometry.RicciFlow.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section OldData
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M]
-variable [IsManifold ThreeModel 1 M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+variable [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-open DifferentialGeometry.RicciFlow.Perelman (KappaNoncollapsedBelowScale FlowMetricBall
-  mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale)
+open DifferentialGeometry.RicciFlow.Noncollapsing (KappaNoncollapsedBelowScale FlowMetricBall)
+open DifferentialGeometry.RicciFlow.Perelman (mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale)
 
-def OldData.noncollapsingBelowScale (d : OldData)
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.OldData.noncollapsingBelowScale (d : StandardCap.OldData)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (rho : Real) : Prop :=
   KappaNoncollapsedBelowScale S D d.noncollapsing rho
 
-theorem OldData.noncollapsingBelowScale_iff (d : OldData)
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (rho : Real) :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.OldData.noncollapsingBelowScale_iff (d : StandardCap.OldData)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) (rho : Real) :
     d.noncollapsingBelowScale S D rho ↔ KappaNoncollapsedBelowScale S D d.noncollapsing rho :=
   Iff.rfl
 
-theorem OldData.noncollapsingBelowScale_of_surgeryRegionMisses (d : OldData)
-    (S S' : SolutionFamily (I := ThreeModel) (M := M)) (rho : Real)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.OldData.noncollapsingBelowScale_of_surgeryRegionMisses (d : StandardCap.OldData)
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) (rho : Real)
     (h : d.noncollapsingBelowScale S D rho)
     (hmiss : surgeryRegionMissesParabolicBalls S S' D rho) :
     d.noncollapsingBelowScale S' D rho :=
   kappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' d.noncollapsing rho h
     (isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls S S' hmiss)
 
-theorem OldData.noncollapsingBelowScale_of_isSurgeryNoncollapsingStep (d : OldData)
-    (S S' : SolutionFamily (I := ThreeModel) (M := M)) (rho : Real)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.OldData.noncollapsingBelowScale_of_isSurgeryNoncollapsingStep (d : StandardCap.OldData)
+    (S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) (rho : Real)
     (h : d.noncollapsingBelowScale S D rho)
     (hstep : isSurgeryNoncollapsingStep S S' D rho) :
     d.noncollapsingBelowScale S' D rho :=
   kappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' d.noncollapsing rho h hstep
 
-theorem OldData.mul_pow_le_volume_toReal_of_noncollapsingBelowScale (d : OldData)
-    (S : SolutionFamily (I := ThreeModel) (M := M)) {rho : Real}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.OldData.mul_pow_le_volume_toReal_of_noncollapsingBelowScale (d : StandardCap.OldData)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) {rho : Real}
     (h : d.noncollapsingBelowScale S D rho) {t : D.FlowTime} (B : FlowMetricBall S t)
     (hr : B.radius ≤ rho) (hB : B.IsRmControlled) (hvol : B.volume ≠ ⊤) :
-    d.noncollapsing * B.radius ^ Module.finrank Real ThreeSpace ≤ (B.volume).toReal :=
+    d.noncollapsing * B.radius ^ Module.finrank Real DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≤ (B.volume).toReal :=
   mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale S h B hr hB hvol
 
-theorem OldData.not_noncollapsingBelowScale_of_volume_toReal_lt (d : OldData)
-    (S : SolutionFamily (I := ThreeModel) (M := M)) {rho : Real} {t : D.FlowTime}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.OldData.not_noncollapsingBelowScale_of_volume_toReal_lt (d : StandardCap.OldData)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) {rho : Real} {t : D.FlowTime}
     (B : FlowMetricBall S t) (hr : B.radius ≤ rho) (hB : B.IsRmControlled)
     (hvol : B.volume ≠ ⊤)
-    (hlt : (B.volume).toReal < d.noncollapsing * B.radius ^ Module.finrank Real ThreeSpace) :
+    (hlt : (B.volume).toReal < d.noncollapsing * B.radius ^ Module.finrank Real DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
     ¬ d.noncollapsingBelowScale S D rho := fun h =>
-  absurd (OldData.mul_pow_le_volume_toReal_of_noncollapsingBelowScale d S h B hr hB hvol)
+  absurd (StandardCap.OldData.mul_pow_le_volume_toReal_of_noncollapsingBelowScale d S h B hr hB hvol)
     (not_le_of_gt hlt)
 
 end OldData
@@ -255,7 +255,7 @@ end OldData
 section Data
 
 theorem exists_oldData_noncollapsing_eq (v : Real) (hv : 0 < v) :
-    ∃ d : OldData, d.noncollapsing = v :=
+    ∃ d : StandardCap.OldData, d.noncollapsing = v :=
   ⟨{ horizon := 1
      horizon_pos := one_pos
      initialParameter := 1
@@ -279,25 +279,25 @@ end Data
 
 section OldDataCountermodel
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M]
-variable [IsManifold ThreeModel 1 M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+variable [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-open DifferentialGeometry.RicciFlow.Perelman (KappaNoncollapsedBelowScale FlowMetricBall
-  mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale)
+open DifferentialGeometry.RicciFlow.Noncollapsing (KappaNoncollapsedBelowScale FlowMetricBall)
+open DifferentialGeometry.RicciFlow.Perelman (mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale)
 
 theorem exists_oldData_noncollapsing_not_noncollapsingBelowScale
-    (S : SolutionFamily (I := ThreeModel) (M := M)) {rho v : Real} (hv : 0 < v)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) {rho v : Real} (hv : 0 < v)
     {t : D.FlowTime} (B : FlowMetricBall S t) (hr : B.radius ≤ rho)
     (hB : B.IsRmControlled) (hvol : B.volume ≠ ⊤)
-    (hlt : (B.volume).toReal < v * B.radius ^ Module.finrank Real ThreeSpace) :
-    ∃ d : OldData, d.noncollapsing = v ∧ ¬ d.noncollapsingBelowScale S D rho := by
+    (hlt : (B.volume).toReal < v * B.radius ^ Module.finrank Real DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    ∃ d : StandardCap.OldData, d.noncollapsing = v ∧ ¬ d.noncollapsingBelowScale S D rho := by
   obtain ⟨d, hd⟩ := exists_oldData_noncollapsing_eq v hv
   exact ⟨d, hd, fun h => d.not_noncollapsingBelowScale_of_volume_toReal_lt S
     B hr hB hvol (by rw [hd]; exact hlt) h⟩
 
 end OldDataCountermodel
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

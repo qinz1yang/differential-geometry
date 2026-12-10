@@ -15,8 +15,6 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle CovariantDerivative Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_constant_rank
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
@@ -131,7 +129,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_con
   exact h
 
 theorem exists_uhlenbeck_isometry_with_constant_curvatureOperator_kernel_and_range
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a b t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) (hreg : Ioo a b ⊆ D.regular)
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -179,7 +177,7 @@ theorem exists_uhlenbeck_isometry_with_constant_curvatureOperator_kernel_and_ran
     S hS hdim ι hreg hι hmetric (fun t ht x v => hode x v t ht) hR q hrank hs ht x
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_on_interval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJ : J.OrdConnected) (hreg : J ⊆ D.regular)
@@ -237,7 +235,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_on_int
       (R a x).ker = (R b x).ker := by
     have hcc := hJ.out ha hb
     have hoo : Ioo a b ⊆ J := Ioo_subset_Icc_self.trans hcc
-    exact DifferentialGeometry.Analysis.ContinuousLinearMap.ker_eq_of_continuousOn_const_finrank
+    exact DifferentialGeometry.Analysis.Calculus.FDeriv.ker_eq_of_continuousOn_const_finrank
       (A := fun r => R r x) hab (hcont.mono hcc)
       (fun r hr => (hArank r (hcc hr)).trans (hArank a ha).symm)
       (fun u hu v hv =>

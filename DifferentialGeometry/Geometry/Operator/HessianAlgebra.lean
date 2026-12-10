@@ -12,9 +12,7 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff Matrix
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 namespace DifferentialGeometry.Geometry.Operator
 
@@ -83,21 +81,21 @@ omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
 private theorem chartChristoffel_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j k : Fin (Module.finrank Real E)) (y : E) :
-    chartChristoffel (I := I) (scaleMetric (I := I) c hc g) x₀ i j k y =
-      chartChristoffel (I := I) g x₀ i j k y := by
+    Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (scaleMetric (I := I) c hc g) x₀ i j k y =
+      Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j k y := by
   classical
   have hpd : ∀ a b m : Fin (Module.finrank Real E),
       partialDeriv (E := E) m
-          (chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ a b) y =
-        c * partialDeriv (E := E) m (chartGramOnE (I := I) g x₀ a b) y := by
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ a b) y =
+        c * partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x₀ a b) y := by
     intro a b m
-    rw [Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric (I := I) c hc g x₀ a b,
-      partialDeriv_const_mul (E := E) m c (chartGramOnE (I := I) g x₀ a b) y]
-  rw [chartChristoffel_def, chartChristoffel_def]
+    rw [Connection.ParallelTransport.Derivative.chartGramOnE_scaleMetric (I := I) c hc g x₀ a b,
+      partialDeriv_const_mul (E := E) m c (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x₀ a b) y]
+  rw [Connection.ChartBridge.chartChristoffel_def, Connection.ChartBridge.chartChristoffel_def]
   congr 1
   refine Finset.sum_congr rfl ?_
   intro l _
-  have hginv := congrFun₂ (Riemannian.CovariantDerivativeAlong.chartInvGramMatrix_scaleMetric (I := I) c hc g x₀
+  have hginv := congrFun₂ (Connection.ParallelTransport.Derivative.chartInvGramMatrix_scaleMetric (I := I) c hc g x₀
     ((extChartAt I x₀).symm y)) k l
   rw [Matrix.smul_apply, smul_eq_mul] at hginv
   rw [hginv, hpd l j i, hpd l i j, hpd i j l]

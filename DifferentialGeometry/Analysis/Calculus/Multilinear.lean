@@ -23,16 +23,16 @@ theorem differentiableWithinAt_of_basis_eval
       (fun y => f y (fun q => b (m q))) s x) : DifferentiableWithinAt 𝕜 f s x := by
   let _ : FiniteDimensional 𝕜 F := b.finiteDimensional_of_finite
   let _ : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin n => F) 𝕜) :=
-    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional n
-  let e := (DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b n).equivFun
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_finiteDimensional n
+  let e := (DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b n).equivFun
     |>.toContinuousLinearEquiv
   apply (e.comp_differentiableWithinAt_iff).mp
   apply differentiableWithinAt_pi.mpr
   intro m
   change DifferentiableWithinAt 𝕜
-    (fun y => (DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b n).repr
+    (fun y => (DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b n).repr
       (f y) m) s x
-  simpa only [DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr] using hf m
+  simpa only [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr] using hf m
 
 theorem differentiableAt_of_basis_eval
     {𝕜 P F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -57,17 +57,17 @@ theorem hasDerivWithinAt_of_basis_eval
     HasDerivWithinAt f f' s x := by
   let _ : FiniteDimensional 𝕜 F := b.finiteDimensional_of_finite
   let _ : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin n => F) 𝕜) :=
-    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional n
-  let e := (DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b n).equivFun
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_finiteDimensional n
+  let e := (DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b n).equivFun
     |>.toContinuousLinearEquiv
   have he : HasDerivWithinAt (fun y => e (f y)) (e f') s x := by
     apply hasDerivWithinAt_pi.mpr
     intro m
     change HasDerivWithinAt
-      (fun y => (DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b n).repr
+      (fun y => (DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b n).repr
         (f y) m)
-      ((DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b n).repr f' m) s x
-    simpa only [DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr]
+      ((DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b n).repr f' m) s x
+    simpa only [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr]
       using hf m
   have h := e.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt x he
   simpa only [Function.comp_def, ContinuousLinearEquiv.coe_coe,
@@ -102,8 +102,8 @@ theorem contDiffOn_of_basis_eval
   let _ : FiniteDimensional 𝕜 F := b.finiteDimensional_of_finite
   let _ : FiniteDimensional 𝕜
       (ContinuousMultilinearMap 𝕜 (fun _ : Fin n => F) 𝕜) :=
-    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional n
-  let e := (DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b' n).equivFun
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_finiteDimensional n
+  let e := (DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b' n).equivFun
     |>.toContinuousLinearEquiv
   have hf' : ∀ σ : Fin n → Fin (Fintype.card ι), ContDiffOn 𝕜 m
       (fun y => f y (fun q => b' (σ q))) s := by
@@ -114,9 +114,9 @@ theorem contDiffOn_of_basis_eval
     apply contDiffOn_pi.mpr
     intro σ
     change ContDiffOn 𝕜 m
-      (fun y => (DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b' n).repr
+      (fun y => (DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis b' n).repr
         (f y) σ) s
-    simpa only [DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr]
+    simpa only [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr]
       using hf' σ
   have h := e.symm.toContinuousLinearMap.contDiff.comp_contDiffOn he
   simpa only [Function.comp_def, ContinuousLinearEquiv.coe_coe,

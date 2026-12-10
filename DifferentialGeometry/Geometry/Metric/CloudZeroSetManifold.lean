@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open scoped BigOperators NNReal ContDiff Manifold Topology
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_buffered_normal_zero_set_manifold
@@ -138,4 +138,4 @@ theorem exists_uniform_cloud_zero_set_manifold
     (fun i hi => hrmin.trans_le (hlower i (hIS hi)))
     (fun i hi => hdim i (hIS hi)) _ hη hlocal
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

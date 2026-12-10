@@ -16,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem primitiveFillingComparison_of_pieceGerms
     {W W' : CompactCarrier.{u}} {n r : ℕ}
@@ -38,7 +38,7 @@ private theorem primitiveFillingComparison_of_pieceGerms
     (hsolid : ∀ m p, p ∈ halfCollarSource → p.2.val 0 < δ →
       g (some m) (B.presentation.pieceCollar (B.piece (some m)) ((B.solid m).port 0) p) =
         B'.presentation.pieceCollar (B'.piece (some m)) ((B'.solid m).port 0)
-          (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+          (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
             (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2)) :
     ∃ (H : B.presentation.cutCarrier.Carrier ≃ₘ⟮B.presentation.cutCarrier.model,
           B'.presentation.cutCarrier.model⟯ B'.presentation.cutCarrier.Carrier)
@@ -51,7 +51,7 @@ private theorem primitiveFillingComparison_of_pieceGerms
       (∀ m p, p ∈ halfCollarSource → p.2.val 0 < δ →
         H (B.presentation.pairing.leftCollar (B.seam m) p) =
           B'.presentation.pairing.leftCollar (B'.seam m)
-            (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+            (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
               (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2)) ∧
       (∀ x, q (B.presentation.pairing.quotientMap x) =
         B'.presentation.pairing.quotientMap (H x)) ∧
@@ -64,7 +64,7 @@ private theorem primitiveFillingComparison_of_pieceGerms
   let H := B.cutDiffeomorph B' g
   let e := B.seam.symm.trans B'.seam
   let A : Fin T.pairing.count → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) := fun k =>
-    primitiveFillingCorrection (T.pairing.matching k)
+    DehnFilling.primitiveFillingCorrection (T.pairing.matching k)
       (D.pairing.matching (e k)) (ψ (.inr (B.seam.symm k)))
   have hl : ∀ k t s (hs : 0 ≤ s), s < δ →
       H (T.pairing.leftCollar k (t, halfSpacePoint s hs)) =
@@ -85,7 +85,7 @@ private theorem primitiveFillingComparison_of_pieceGerms
     rw [B.filled_port, B'.filled_port] at hh
     have hc : D.pairing.matching (e k) (A k t) =
         ψ (.inr (B.seam.symm k)) (T.pairing.matching k t) :=
-      primitiveFillingCorrection_square _ _ _ t
+      DifferentialGeometry.Topology.FundamentalGroup.primitiveFillingCorrection_square _ _ _ t
     rw [hc]
     simpa only [TorusPresentation.sideCollar, e, Equiv.trans_apply,
       Equiv.apply_symm_apply] using hh
@@ -155,7 +155,7 @@ theorem exists_primitiveFillingComparison_of_mappingClassLinear
       (∀ m p, p ∈ halfCollarSource → p.2.val 0 < δ →
         H (B.presentation.pairing.leftCollar (B.seam m) p) =
           B'.presentation.pairing.leftCollar (B'.seam m)
-            (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+            (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
               (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2)) ∧
       (∀ x, q (B.presentation.pairing.quotientMap x) =
         B'.presentation.pairing.quotientMap (H x)) ∧
@@ -170,7 +170,7 @@ theorem exists_primitiveFillingComparison_of_mappingClassLinear
       ∀ p ∈ halfCollarSource, p.2.val 0 < δ →
         f (B.presentation.pieceCollar (B.piece (some m)) ((B.solid m).port 0) p) =
           B'.presentation.pieceCollar (B'.piece (some m)) ((B'.solid m).port 0)
-            (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+            (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
               (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2) := by
     intro m
     exact SolidTorusPiece.exists_comparison_germ_of_mappingClassLinear hT (B.solid m)
@@ -193,7 +193,7 @@ theorem exists_primitiveFillingComparison_of_mappingClassLinear
   have hs : ∀ m p, p ∈ halfCollarSource → p.2.val 0 < ε →
       g (some m) (B.presentation.pieceCollar (B.piece (some m)) ((B.solid m).port 0) p) =
         B'.presentation.pieceCollar (B'.piece (some m)) ((B'.solid m).port 0)
-          (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+          (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
             (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2) :=
     fun m p hp hlt => hf m p hp (lt_of_lt_of_le hlt (hεm m))
   exact ⟨ε, hε, hε1, primitiveFillingComparison_of_pieceGerms B B' ψ g ho ε hε hε1 hh hs⟩
@@ -217,9 +217,9 @@ theorem exists_primitiveFillingComparison_of_linearCorrection
           (ψ a p.1, p.2))
     (hslope : ∀ m, torusUnit (ψ (.inr m)) • B.slope m = B'.slope m)
     (hlinear : ∀ m,
-      primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+      DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
         (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) =
-      linearTorusDiffeomorph (torusUnit (primitiveFillingCorrection
+      linearTorusDiffeomorph (torusUnit (DehnFilling.primitiveFillingCorrection
         (B.presentation.pairing.matching (B.seam m))
         (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m))))) :
     ∃ (δ : ℝ), 0 < δ ∧ δ ≤ 1 ∧
@@ -235,7 +235,7 @@ theorem exists_primitiveFillingComparison_of_linearCorrection
       (∀ m p, p ∈ halfCollarSource → p.2.val 0 < δ →
         H (B.presentation.pairing.leftCollar (B.seam m) p) =
           B'.presentation.pairing.leftCollar (B'.seam m)
-            (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+            (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
               (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2)) ∧
       (∀ x, q (B.presentation.pairing.quotientMap x) =
         B'.presentation.pairing.quotientMap (H x)) ∧
@@ -250,7 +250,7 @@ theorem exists_primitiveFillingComparison_of_linearCorrection
       ∀ p ∈ halfCollarSource, p.2.val 0 < δ →
         f (B.presentation.pieceCollar (B.piece (some m)) ((B.solid m).port 0) p) =
           B'.presentation.pieceCollar (B'.piece (some m)) ((B'.solid m).port 0)
-            (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+            (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
               (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2) := by
     intro m
     obtain ⟨δ, hδ, f, hf⟩ := SolidTorusPiece.exists_linear_comparison_germ (B.solid m)
@@ -276,9 +276,9 @@ theorem exists_primitiveFillingComparison_of_linearCorrection
   have hs : ∀ m p, p ∈ halfCollarSource → p.2.val 0 < ε →
       g (some m) (B.presentation.pieceCollar (B.piece (some m)) ((B.solid m).port 0) p) =
         B'.presentation.pieceCollar (B'.piece (some m)) ((B'.solid m).port 0)
-          (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
+          (DehnFilling.primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
             (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m)) p.1, p.2) :=
     fun m p hp hlt => hf m p hp (lt_of_lt_of_le hlt (hεm m))
   exact ⟨ε, hε, hε1, primitiveFillingComparison_of_pieceGerms B B' ψ g ho ε hε hε1 hh hs⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

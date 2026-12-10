@@ -11,8 +11,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Estimates
+
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace Real E']
 
@@ -105,10 +105,10 @@ theorem bilinPerturbTri {B₀ B₁ : E' →L[Real] E' →L[Real] Real}
 
 theorem norm_pullbackForm_sub_le
     (B₀ B₁ : E' →L[Real] E' →L[Real] Real) (A : E' →L[Real] E') :
-    ‖pullbackForm (B₁, A) - B₀‖ ≤
+    ‖Calculus.MapConvergence.pullbackForm (B₁, A) - B₀‖ ≤
       ‖B₁‖ * ‖A - ContinuousLinearMap.id Real E'‖ * (1 + ‖A‖) + ‖B₁ - B₀‖ := by
   refine ContinuousLinearMap.opNorm_le_bound₂ _ (by positivity) fun v w ↦ ?_
-  simpa only [sub_apply, pullbackForm_apply, Real.norm_eq_abs, mul_assoc] using
+  simpa only [sub_apply, Calculus.MapConvergence.pullbackForm_apply, Real.norm_eq_abs, mul_assoc] using
     (bilinPerturbTri (B₀ := B₀) (B₁ := B₁) (A := A) v w)
 
 theorem quadPerturbNeumann {B₀ B₁ : E' →L[Real] E' →L[Real] Real}
@@ -133,5 +133,5 @@ theorem quadPerturbNeumann {B₀ B₁ : E' →L[Real] E' →L[Real] Real}
     gcongr
   gcongr
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Estimates

@@ -34,16 +34,16 @@ theorem rpowBarrier_hasDerivAt {Tst p K s : ℝ} (hs : s < Tst) :
   field_simp
 
 private def shiftMetricConnectionFamily
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (tau : ℝ) :
-    MetricConnectionFamily (I := I) (M := M) ℝ where
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (tau : ℝ) :
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ where
   metric := fun s => G.metric (s + tau)
   connection := fun s => G.connection (s + tau)
   metricCompatible := fun s => G.metricCompatible (s + tau)
 
 omit [I.Boundaryless] [CompactSpace M] in
 private theorem isHeatPotSubsolutionOn_timeShift
-    {Dsub Dsub' : RealTimeInterval}
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    {Dsub Dsub' : TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (V u : ℝ → M → ℝ) (tau : ℝ)
     (hsub : IsHeatPotSubsolutionOn Dsub G V u)
     (hcar : ∀ s : ℝ, s ∈ Dsub'.carrier → s + tau ∈ Dsub.carrier)
@@ -81,25 +81,25 @@ private theorem isHeatPotSubsolutionOn_timeShift
         (deriv (fun s : ℝ => u s x) (t + tau)) t :=
       HasDerivAt.comp_add_const t tau h2
     have hgoal : deriv (fun r : ℝ => u (r + tau) x) t ≤
-        laplacianAt (I := I) (shiftMetricConnectionFamily G tau) t
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (shiftMetricConnectionFamily G tau) t
           (fun y => u (t + tau) y) x + V (t + tau) x * u (t + tau) x := by
       rw [h3.deriv]
       change deriv (fun s : ℝ => u s x) (t + tau) ≤
-        laplacianAt (I := I) G (t + tau) (u (t + tau)) x +
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t + tau) (u (t + tau)) x +
           V (t + tau) x * u (t + tau) x
       exact hsub.equation_le (t + tau) (hreg t ht) x
     exact hgoal
 
 theorem le_rpow_of_heat_subsolution [Nonempty M]
     {T : ℝ}
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     {u : ℝ → M → ℝ} {R : ℝ → M → ℝ} {Tst c : ℝ}
     (hTT : T ≤ Tst)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => u q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hnonneg : ∀ t ∈ Ioo 0 T, ∀ x, 0 ≤ u t x)
     (hevol : ∀ t ∈ Ioo 0 T, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => u s x) d t ∧
-      d ≤ laplacianAt (I := I) G t (u t) x + (2 / (Tst - t) - 2 * R t x) * u t x)
+      d ≤ DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (u t) x + (2 / (Tst - t) - 2 * R t x) * u t x)
     (hlow : ∀ t ∈ Ioo 0 T, ∀ x, c ≤ R t x * (2 * (Tst - t)))
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
     ∃ C : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
@@ -128,7 +128,7 @@ theorem le_rpow_of_heat_subsolution [Nonempty M]
   · rw [← h0, hK₁, mul_assoc, ← Real.rpow_add hgap₀]
     norm_num
     exact hu₀ x
-  have hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed t₀ t htt.le) G V u :=
+  have hsub : IsHeatPotSubsolutionOn (TimeInterval.RealTimeInterval.closed t₀ t htt.le) G V u :=
     { jointSmooth := hu.mono (prod_mono (fun s hs =>
         (⟨ht₀.1.trans hs.1, hs.2.trans ht.2⟩ : s ∈ Ioo 0 T)) le_rfl)
       jointCont := hu.continuousOn.mono (prod_mono (fun s hs =>
@@ -143,7 +143,7 @@ theorem le_rpow_of_heat_subsolution [Nonempty M]
         exact hle }
   have hT' : (0 : ℝ) ≤ t - t₀ := sub_nonneg.mpr htt.le
   have hsh := isHeatPotSubsolutionOn_timeShift
-    (Dsub' := RealTimeInterval.closed 0 (t - t₀) hT') G V u t₀ hsub
+    (Dsub' := TimeInterval.RealTimeInterval.closed 0 (t - t₀) hT') G V u t₀ hsub
     (fun s hs => (⟨by linarith [hs.1], by linarith [hs.2]⟩ : s + t₀ ∈ Icc t₀ t))
     (fun s hs => (⟨by linarith [hs.1], by linarith [hs.2]⟩ : s + t₀ ∈ Ioo t₀ t))
   let b : ℝ → ℝ := fun s => K₁ * (Tst - t₀ - s) ^ (c - 2)

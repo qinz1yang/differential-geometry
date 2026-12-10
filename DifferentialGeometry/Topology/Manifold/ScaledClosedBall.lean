@@ -46,8 +46,8 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold IsManifold Filter
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Topology.Handle
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -197,7 +197,7 @@ theorem contMDiff_into_boundary
     {E H M F K N : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    [hI : HasSmoothBoundary E H I] [Nonempty hI.boundaryH] [IsManifold I ∞ M]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [Nonempty hI.boundaryH] [IsManifold I ∞ M]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace K]
     {J : ModelWithCorners ℝ F K} [TopologicalSpace N] [ChartedSpace K N]
     (f : N → BoundaryManifold I M)
@@ -261,7 +261,7 @@ theorem closedBallBoundaryForward_smooth {L : ℝ} (hL : 0 < L) :
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   have hi : ContMDiff (𝓡 2) (𝓡∂ 3) ∞
-      (boundaryInclusion (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}) := boundaryInclusion_contMDiff
+      (boundaryInclusion (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}) := DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff
   have hb : ContMDiff (𝓡 2) (𝓡 3) ∞
       (fun b : BoundaryManifold (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} => b.val.val) :=
     (isSmoothEmbedding_closedBall_inclusion hL).isImmersion.contMDiff.comp hi

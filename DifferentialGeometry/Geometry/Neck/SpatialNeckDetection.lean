@@ -36,6 +36,8 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Compact
 
+open DifferentialGeometry.Geometry.Metric.Convergence
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -47,10 +49,10 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Neck
 
 open _root_.Bundle _root_.Manifold Set
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalMetricCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
+open Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
@@ -58,8 +60,8 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+  {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
 local instance neckDetectionLimitTopology : TopologicalSpace L.M := L.topology
 local instance neckDetectionLimitCharted : ChartedSpace H L.M := L.charted
@@ -82,19 +84,19 @@ local instance neckDetectionApproxSigma (k : ℕ) :
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem neckDetection_normalized_reference
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M)
-    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric) :
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric) :
     scaleMetric (1 / 2) (by norm_num)
-        (Diffeomorph.pullbackMetricCross L.metric
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric
           ((Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)).trans e)) =
       unitCylinderMetric := by
   let Psi := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
-  have hcomp : Diffeomorph.pullbackMetric
-        (Diffeomorph.pullbackMetricCross L.metric e) Psi =
-      Diffeomorph.pullbackMetricCross L.metric (Psi.trans e) := by
+  have hcomp : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e) Psi =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric (Psi.trans e) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetric_inner, Diffeomorph.pullbackMetricCross_inner,
-      Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     have hd (a : TangentSpace SpatialNeckCylinderModel x) :
         mfderiv SpatialNeckCylinderModel I (Psi.trans e) x a =
           mfderiv SpatialNeckCylinderModel I e (Psi x)
@@ -107,26 +109,26 @@ private theorem neckDetection_normalized_reference
   exact Geometry.Metric.Cylinder.cylinderAxialScale_normalized_doubleSphereCylinderMetric
 
 theorem pointedCylinderLimit_eventually_spatialNeckWitness
-    (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
-    (C : MetricConvergenceData (I := I) Phi)
+    (Phi : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq)
+    (C : Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k : ℕ, C.domain k = canonicalSourceData Phi k)
     (hdimension : Module.finrank ℝ E = 3)
-    (hcomplete : ∀ k : ℕ, MetricComplete (X.obj k))
+    (hcomplete : ∀ k : ℕ, Compactness.CheegerGromov.Pointed.MetricComplete (X.obj k))
     (hscalar : ∀ k : ℕ, metricScalarAt (I := I) (X.obj k).metric (X.obj k).basepoint = 1)
     (yStar : SpatialNeckSphere)
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-      ∃ W : SpatialNeckWitness (X.obj (subseq k)).metric yStar
+      ∃ W : SpatialNeck.SpatialNeckWitness (X.obj (subseq k)).metric yStar
           (X.obj (subseq k)).basepoint epsilon,
-        ∀ x : spatialNeckBuffer epsilon,
+        ∀ x : SpatialNeck.spatialNeckBuffer epsilon,
           W.embedding x = Phi.map k
             (e (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (x : SpatialNeckCylinder))) := by
   let Psi := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
   let e' := Psi.trans e
-  let U := spatialNeckBuffer epsilon
+  let U := SpatialNeck.spatialNeckBuffer epsilon
   let Kbuffer : Set SpatialNeckCylinder :=
     (univ : Set SpatialNeckSphere) ×ˢ Icc (-epsilon⁻¹ - 1) (epsilon⁻¹ + 1)
   have hbuffer : IsCompact Kbuffer := isCompact_univ.prod isCompact_Icc
@@ -136,27 +138,27 @@ theorem pointedCylinderLimit_eventually_spatialNeckWitness
   let p := Nat.ceil epsilon⁻¹
   let A := metricJetScaleLoss (1 / 2) p
   have hA : 0 < A := metricJetScaleLoss_pos (1 / 2) p
-  let gRef := (Diffeomorph.pullbackMetricCross L.metric e').restrictOpen
+  let gRef := (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e').restrictOpen
     (I := SpatialNeckCylinderModel) U
   have hreference : scaleMetric (1 / 2) (by norm_num) gRef =
       unitCylinderMetric.restrictOpen (I := SpatialNeckCylinderModel) U := by
     have hglobal := neckDetection_normalized_reference e hmetric
     have hrestrict : scaleMetric (1 / 2) (by norm_num) gRef =
         (scaleMetric (1 / 2) (by norm_num)
-          (Diffeomorph.pullbackMetricCross L.metric e')).restrictOpen
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e')).restrictOpen
             (I := SpatialNeckCylinderModel) U := by
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
       rfl
     rw [hrestrict, hglobal]
-  obtain ⟨k0, hk0⟩ := pointedMaps_eventually_fixedDomain_metric_close Phi C hcanonical e' U
-    Kbuffer hbuffer hUbuffer (spatialNeckClosedCore epsilon)
+  obtain ⟨k0, hk0⟩ := Compactness.CheegerGromov.Pointed.Convergence.pointedMaps_eventually_fixedDomain_metric_close Phi C hcanonical e' U
+    Kbuffer hbuffer hUbuffer (SpatialNeck.spatialNeckClosedCore epsilon)
     (spatialNeckClosedCore_isCompact epsilon) p (epsilon / A) (div_pos hepsilon hA)
   refine ⟨k0, fun k hk => ?_⟩
   obtain ⟨f, hf, hfmap, hclose⟩ := hk0 k hk
   have hR : 0 < metricScalarAt (I := I) (X.obj (subseq k)).metric
       (X.obj (subseq k)).basepoint := by rw [hscalar]; norm_num
-  have hfmarked : f (spatialNeckCentralPoint epsilon hepsilon yStar) =
+  have hfmarked : f (SpatialNeck.spatialNeckCentralPoint epsilon hepsilon yStar) =
       (X.obj (subseq k)).basepoint := by
     rw [hfmap]
     change Phi.map k (e (Psi (yStar, 0))) = _
@@ -170,42 +172,42 @@ theorem pointedCylinderLimit_eventually_spatialNeckWitness
     rw [spatialNeckNormalizedMetric_inner, spatialNeckScale_inv_sq _ _ hR, hscalar,
       scaleMetric_inner, Geometry.Metric.immersionInducedMetric_inner]
   have hscaled : metricDerivNormSupOn (I := SpatialNeckCylinderModel)
-      (spatialNeckClosedCore epsilon) p
+      (SpatialNeck.spatialNeckClosedCore epsilon) p
       (scaleMetric (1 / 2) (by norm_num) gk)
       (scaleMetric (1 / 2) (by norm_num) gRef)
       (scaleMetric (1 / 2) (by norm_num) gRef) < epsilon := by
     calc
       _ ≤ A * metricDerivNormSupOn (I := SpatialNeckCylinderModel)
-          (spatialNeckClosedCore epsilon) p gk gRef gRef :=
+          (SpatialNeck.spatialNeckClosedCore epsilon) p gk gRef gRef :=
         metricDerivNormSupOn_scale_all_le (1 / 2) (by norm_num)
           (spatialNeckClosedCore_isCompact epsilon) p gk gRef gRef
       _ < A * (epsilon / A) := mul_lt_mul_of_pos_left hclose hA
       _ = epsilon := by field_simp [hA.ne']
   have hneckclose : metricDerivNormSupOn (I := SpatialNeckCylinderModel)
-      (spatialNeckClosedCore epsilon) (Nat.ceil epsilon⁻¹)
+      (SpatialNeck.spatialNeckClosedCore epsilon) (Nat.ceil epsilon⁻¹)
       (spatialNeckNormalizedMetric (X.obj (subseq k)).metric
         (X.obj (subseq k)).basepoint hR hf)
       (unitCylinderMetric.restrictOpen U) (unitCylinderMetric.restrictOpen U) < epsilon := by
     simpa only [hnormalized, hreference] using hscaled
-  let W := SpatialNeckWitness.ofEmbedding (X.obj (subseq k)).metric yStar
+  let W := SpatialNeck.SpatialNeckWitness.ofEmbedding (X.obj (subseq k)).metric yStar
     (X.obj (subseq k)).basepoint epsilon hdimension ⟨hcomplete (subseq k)⟩
     hepsilon hR f hf hfmarked hneckclose
   exact ⟨W, hfmap⟩
 
 theorem pointedCylinderLimit_eventually_isSpatialNeckCenter
-    (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
-    (C : MetricConvergenceData (I := I) Phi)
+    (Phi : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq)
+    (C : Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k : ℕ, C.domain k = canonicalSourceData Phi k)
     (hdimension : Module.finrank ℝ E = 3)
-    (hcomplete : ∀ k : ℕ, MetricComplete (X.obj k))
+    (hcomplete : ∀ k : ℕ, Compactness.CheegerGromov.Pointed.MetricComplete (X.obj k))
     (hscalar : ∀ k : ℕ, metricScalarAt (I := I) (X.obj k).metric (X.obj k).basepoint = 1)
     (yStar : SpatialNeckSphere)
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-      IsSpatialNeckCenter (X.obj (subseq k)).metric yStar
+      SpatialNeck.IsSpatialNeckCenter (X.obj (subseq k)).metric yStar
         (X.obj (subseq k)).basepoint epsilon := by
   obtain ⟨k0, hk0⟩ := pointedCylinderLimit_eventually_spatialNeckWitness
     Phi C hcanonical hdimension hcomplete hscalar yStar e hmarked hmetric epsilon hepsilon

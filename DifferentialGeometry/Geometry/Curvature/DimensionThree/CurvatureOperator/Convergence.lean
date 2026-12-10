@@ -10,8 +10,7 @@ noncomputable section
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open DifferentialGeometry.Analysis.Convex
 open scoped Manifold ContDiff Topology BigOperators
 

@@ -38,7 +38,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 instance : ChartedSpace (EuclideanHalfSpace 3) mobiusBundleCarrier.{u}.Carrier :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 3) mobiusBundleSet.{u})
@@ -46,7 +46,7 @@ instance : ChartedSpace (EuclideanHalfSpace 3) mobiusBundleCarrier.{u}.Carrier :
 instance : IsManifold (𝓡∂ 3) ∞ mobiusBundleCarrier.{u}.Carrier :=
   inferInstanceAs (IsManifold (𝓡∂ 3) ∞ mobiusBundleSet.{u})
 
-structure CorePieces {B : CompactSurface.{u}} (D : BaseMorseData B) where
+structure CorePieces {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B) where
   PlanarPieceIndex : Type
   [fintypePlanarPieceIndex : Fintype PlanarPieceIndex]
   MobiusPieceIndex : Type
@@ -55,18 +55,18 @@ structure CorePieces {B : CompactSurface.{u}} (D : BaseMorseData B) where
   kind_mem : ∀ j, kind j ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ j, PlanarBase.{u} (kind j)
   incl : ∀ j, (base j).surface.Carrier → D.core.Carrier
-  emb : ∀ j, Manifold.IsSmoothEmbedding (SurfaceModel.model (base j).surface.kind)
-    (SurfaceModel.model D.core.kind) ∞ (incl j)
+  emb : ∀ j, Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model (base j).surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ (incl j)
   mob : MobiusPieceIndex → MobiusBase.{u}
   inclM : ∀ m, (mob m).surface.Carrier → D.core.Carrier
-  embM : ∀ m, Manifold.IsSmoothEmbedding (SurfaceModel.model (mob m).surface.kind)
-    (SurfaceModel.model D.core.kind) ∞ (inclM m)
+  embM : ∀ m, Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model (mob m).surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ (inclM m)
 
 namespace CorePieces
 
 attribute [instance] CorePieces.fintypePlanarPieceIndex CorePieces.fintypeMobiusPieceIndex
 
-variable {B : CompactSurface.{u}} {D : BaseMorseData B} (Q : CorePieces D)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} {D : BaseMorseData B} (Q : CorePieces D)
 
 abbrev Side : Type := (Σ j : Q.PlanarPieceIndex, Fin (Q.kind j)) ⊕ Q.MobiusPieceIndex
 
@@ -104,37 +104,37 @@ theorem level_le_ιM (m : Q.MobiusPieceIndex) (x : (Q.mob m).surface.Carrier) : 
   (Q.inclM m x).2
 
 theorem isInteriorPoint_ιP (j : Q.PlanarPieceIndex) (x : (Q.base j).surface.Carrier) :
-    (SurfaceModel.model B.kind).IsInteriorPoint (Q.ιP j x) :=
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint (Q.ιP j x) :=
   D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le (Q.level_le_ιP j x))
 
 theorem isInteriorPoint_ιM (m : Q.MobiusPieceIndex) (x : (Q.mob m).surface.Carrier) :
-    (SurfaceModel.model B.kind).IsInteriorPoint (Q.ιM m x) :=
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint (Q.ιM m x) :=
   D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le (Q.level_le_ιM m x))
 
 theorem isSmoothEmbedding_ιP (j : Q.PlanarPieceIndex) :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model (Q.base j).surface.kind)
-      (SurfaceModel.model B.kind) ∞ (Q.ιP j) :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (Q.emb j)
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model (Q.base j).surface.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (Q.ιP j) :=
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (Q.emb j)
 
 theorem isSmoothEmbedding_ιM (m : Q.MobiusPieceIndex) :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model (Q.mob m).surface.kind)
-      (SurfaceModel.model B.kind) ∞ (Q.ιM m) :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (Q.embM m)
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model (Q.mob m).surface.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (Q.ιM m) :=
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (Q.embM m)
 
 end CorePieces
 
-theorem isBoundaryPoint_of_core_level {B : CompactSurface.{u}} {D : BaseMorseData B}
-    {k : SurfaceModel} {X : Type u} [TopologicalSpace X] [ChartedSpace (SurfaceModel.Space k) X]
-    [IsManifold (SurfaceModel.model k) ∞ X] {g : X → D.core.Carrier}
-    (hg : Manifold.IsSmoothEmbedding (SurfaceModel.model k) (SurfaceModel.model D.core.kind) ∞ g)
-    {x : X} (hx : D.f (g x).val = D.level 0) : (SurfaceModel.model k).IsBoundaryPoint x := by
+theorem isBoundaryPoint_of_core_level {B : Geometrization.GraphPresentation.CompactSurface.{u}} {D : BaseMorseData B}
+    {k : Geometrization.GraphPresentation.SurfaceModel} {X : Type u} [TopologicalSpace X] [ChartedSpace (Geometrization.GraphPresentation.SurfaceModel.Space k) X]
+    [IsManifold (Geometrization.GraphPresentation.SurfaceModel.model k) ∞ X] {g : X → D.core.Carrier}
+    (hg : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model k) (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ g)
+    {x : X} (hx : D.f (g x).val = D.level 0) : (Geometrization.GraphPresentation.SurfaceModel.model k).IsBoundaryPoint x := by
   exact Manifold.IsSmoothEmbedding.isBoundaryPoint_of_mem_boundary (by simp) hg
     ((D.core_isBoundaryPoint_iff (g x)).mpr hx)
 
-structure MobiusCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
+structure MobiusCore {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B) where
   pieces : CorePieces D
   cutCount : ℕ
-  cut : Fin cutCount → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+  cut : Fin cutCount → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
     (Circle × ℝ) B.Carrier ∞
   cut_source : ∀ c, (cut c).source = {p | -1 < p.2 ∧ p.2 < 1}
   cut_level : ∀ c t s, -1 < s → s < 1 → D.level 0 < D.f (cut c (t, s))
@@ -151,7 +151,7 @@ structure MobiusCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
 
 namespace MobiusCore
 
-variable {B : CompactSurface.{u}} {D : BaseMorseData B} (P : MobiusCore D)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} {D : BaseMorseData B} (P : MobiusCore D)
 
 theorem exists_pt_of_level {x : B.Carrier} (hx : D.level 0 ≤ D.f x) :
     ∃ y : P.pieces.Pt, (P.pieces.pt y).val = x := by
@@ -168,7 +168,7 @@ theorem bottomPoint_level (w : P.pieces.Side) (h : P.IsBottom w) :
   (P.bottom_collar w h).choose_spec.choose
 
 def bottomBicollar (w : P.pieces.Side) (h : P.IsBottom w) :
-    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
       B.Carrier ∞ :=
   Classical.choose (D.exists_levelBicollar 0 (P.bottomPoint_level w h))
 
@@ -257,7 +257,7 @@ theorem exists_bottom_of_level {y : B.Carrier} (hy : D.f y = D.level 0) :
   have key : ∃ (w : P.pieces.Side) (t : Circle), P.pieces.sidePt w (t, halfZero) = y := by
     rcases z with ⟨j, x⟩ | ⟨m, x⟩
     · have hb := isBoundaryPoint_of_core_level (P.pieces.emb j) (x := x) (hz ▸ hy)
-      have hb' : x ∈ (SurfaceModel.model (P.pieces.base j).surface.kind).boundary
+      have hb' : x ∈ (Geometrization.GraphPresentation.SurfaceModel.model (P.pieces.base j).surface.kind).boundary
           (P.pieces.base j).surface.Carrier := hb
       rw [(P.pieces.base j).boundary_exhausted] at hb'
       obtain ⟨l, t, ht⟩ := mem_iUnion.mp hb'
@@ -266,7 +266,7 @@ theorem exists_bottom_of_level {y : B.Carrier} (hy : D.f y = D.level 0) :
       rw [CorePieces.sidePt_inl, ht]
       exact hz
     · have hb := isBoundaryPoint_of_core_level (P.pieces.embM m) (x := x) (hz ▸ hy)
-      have hb' : x ∈ (SurfaceModel.model (P.pieces.mob m).surface.kind).boundary
+      have hb' : x ∈ (Geometrization.GraphPresentation.SurfaceModel.model (P.pieces.mob m).surface.kind).boundary
           (P.pieces.mob m).surface.Carrier := hb
       rw [(P.pieces.mob m).boundary_exhausted] at hb'
       obtain ⟨t, ht⟩ := hb'
@@ -320,29 +320,29 @@ theorem bottom_unique {w w' : P.pieces.Side} (h : P.IsBottom w) (h' : P.IsBottom
 
 section Lift
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {D : BaseMorseData F.base} (P : MobiusCore D)
 
 def cutLift (c : Fin P.cutCount) : LiftedBicollar F (P.cut c) :=
-  (CircleFibration.exists_liftFlow F (P.cut c) (R := 1 / 2) (by norm_num)
+  (Seifert.exists_liftFlow F (P.cut c) (R := 1 / 2) (by norm_num)
     (PlanarCore.mem_source_of_abs_le_half F (P.cut_source c))).choose
 
 theorem cutLift_width (c : Fin P.cutCount) : (cutLift F P c).width = 1 / 16 :=
-  (CircleFibration.exists_liftFlow F (P.cut c) (R := 1 / 2) (by norm_num)
+  (Seifert.exists_liftFlow F (P.cut c) (R := 1 / 2) (by norm_num)
     (PlanarCore.mem_source_of_abs_le_half F (P.cut_source c))).choose_spec.1.trans (by norm_num)
 
 def bottomLift (w : P.pieces.Side) (h : P.IsBottom w) : LiftedBicollar F (P.bottomBicollar w h) :=
-  (CircleFibration.exists_liftFlow F (P.bottomBicollar w h) (R := 1 / 2) (by norm_num)
+  (Seifert.exists_liftFlow F (P.bottomBicollar w h) (R := 1 / 2) (by norm_num)
     (PlanarCore.mem_source_of_abs_le_half F (P.bottomBicollar_spec w h).1)).choose
 
 theorem bottomLift_width (w : P.pieces.Side) (h : P.IsBottom w) :
     (bottomLift F P w h).width = 1 / 16 :=
-  (CircleFibration.exists_liftFlow F (P.bottomBicollar w h) (R := 1 / 2) (by norm_num)
+  (Seifert.exists_liftFlow F (P.bottomBicollar w h) (R := 1 / 2) (by norm_num)
     (PlanarCore.mem_source_of_abs_le_half F (P.bottomBicollar_spec w h).1)).choose_spec.1.trans
       (by norm_num)
 
 theorem exists_sideData (w : P.pieces.Side) :
-    ∃ (cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+    ∃ (cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (Circle × ℝ) F.base.Carrier ∞) (_ : cB.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool)
       (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (L : LiftedBicollar F cB),
       (∀ t s (hs : 0 ≤ s), s < 1 →
@@ -369,9 +369,9 @@ theorem exists_sideData (w : P.pieces.Side) :
 
 theorem exists_planarPieceMap (j : P.pieces.PlanarPieceIndex) :
     ∃ Φ : (P.pieces.base j).surface.Carrier × Circle → U,
-      ContMDiff ((SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1)) C.model ∞
+      ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1)) C.model ∞
         (fun q => (Φ q).val) ∧ Injective Φ ∧
-      (∀ q, Bijective (mfderiv ((SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1))
+      (∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1))
         C.model (fun q => (Φ q).val) q)) ∧
       (∀ q, F.projection (Φ q) = P.pieces.ιP j q.1) ∧
       range Φ = F.projection ⁻¹' range (P.pieces.ιP j) ∧
@@ -399,15 +399,15 @@ theorem exists_planarPieceMap (j : P.pieces.PlanarPieceIndex) :
 
 theorem exists_mobiusPieceMap
     (hMD5 : ∀ {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-      (F : CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
+      (F : Geometrization.GraphPresentation.CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
       (_hι : Manifold.IsSmoothEmbedding
-        (SurfaceModel.model M.surface.kind) (SurfaceModel.model F.base.kind) ∞ ι)
-      (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind) (Circle × ℝ)
+        (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+      (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ)
         F.base.Carrier ∞)
       (_hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
       (_hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
         ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
-      (_hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
+      (_hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
       (L : LiftedBicollar F c),
       ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
         Function.Injective χ ∧
@@ -458,4 +458,4 @@ end Lift
 
 end MobiusCore
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -26,7 +26,7 @@ theorem IsPiecewiseAffineOn.exists_lipschitzOnWith_of_isPolyhedron {E F : Type*}
   rw [← hgf hx, ← hgf hy]
   exact hk.dist_le_mul x y
 
-theorem AffineEquiv.apply_add_eq_add_linear (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ)
+theorem apply_add_eq_add_linear (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ)
     (z v : EuclideanSpace ℝ (Fin 3)) : A (z + v) = A z + A.linear v := by
   have h := A.map_vadd z v
   rw [vadd_eq_add, vadd_eq_add] at h
@@ -275,7 +275,7 @@ theorem exists_perturbed_blockSheetA {f g : EuclideanSpace ℝ (Fin 2) → M}
     obtain ⟨hgs, hgeq⟩ := hG x hx
     refine ⟨hgs, ?_⟩
     have h1 : A (ec (g x)) = A (ec (f x)) + A.linear (δ x) := by
-      rw [hgeq, AffineEquiv.apply_add_eq_add_linear]
+      rw [hgeq, PiecewiseLinear.apply_add_eq_add_linear]
     have h2 : A (ec (f x)) = (a (pA x), pA x) := Prod.ext (hgraph x hx) rfl
     have h3 : A.linear (δ x) = e (pA x) := by
       simp only [he, hσpA x hx]
@@ -543,7 +543,7 @@ theorem exists_perturbed_blockSheet_of_block {f g : EuclideanSpace ℝ (Fin 2) �
       have hg0 : (A₁ (ec (g x))).2.2 = 0 := by
         rw [hA₁t, hAℓ]
         exact (hG4 ht x hx).2.1 hxfr
-      have e := AffineEquiv.apply_add_eq_add_linear A₁ (ec (f x)) (δ x)
+      have e := PiecewiseLinear.apply_add_eq_add_linear A₁ (ec (f x)) (δ x)
       rw [← (hG x hx).2] at e
       have e2 := congrArg (fun w : ℝ × ℝ × ℝ => w.2.2) e
       simp only [Prod.snd_add] at e2
@@ -825,7 +825,7 @@ theorem IsStableCrossingBlock.exists_perturbation {f : EuclideanSpace ℝ (Fin 2
     obtain ⟨hfs, hd⟩ := hG1 x hx hxN
     refine ⟨hfs, ?_⟩
     have e : A (ec (g x)) - A (ec (f x)) = A.linear (ec (g x) - ec (f x)) := by
-      have h1 := AffineEquiv.apply_add_eq_add_linear A (ec (f x)) (ec (g x) - ec (f x))
+      have h1 := PiecewiseLinear.apply_add_eq_add_linear A (ec (f x)) (ec (g x) - ec (f x))
       rw [add_sub_cancel] at h1
       rw [h1, add_sub_cancel_left]
     rw [e]

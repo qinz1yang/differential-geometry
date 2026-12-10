@@ -17,7 +17,7 @@ open Set
 open scoped _root_.Manifold ContDiff
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -28,10 +28,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private noncomputable def lRicciEndo
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) :
     Real → (x : M) → TangentSpace I x →L[Real] TangentSpace I x :=
   fun r x => ricciSharp (I := I) (S.metric (T - r ^ 2)) x
 
@@ -39,7 +39,7 @@ private noncomputable def lClock : Real → Real := fun r => -2 * r
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem inner_lRicciEndo_symm
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (r : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (r : Real)
     (x : M) (v w : TangentSpace I x) :
     (S.metric (T - r ^ 2)).inner x
         (lRicciEndo S T r x v) w =
@@ -51,7 +51,7 @@ private theorem inner_lRicciEndo_symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem lRegularizedInner_deriv_neg_two_mul
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (V W : ∀ s, TangentSpace I (alpha s)) (s : Real)
     (ht : T - s ^ 2 ∈ D.regular)
@@ -89,7 +89,7 @@ private theorem lRegularizedInner_deriv_neg_two_mul
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem hasDerivAt_inner_of_isLAdaptedAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (V W : ∀ s, TangentSpace I (alpha s)) (s : Real)
     (ht : T - s ^ 2 ∈ D.regular)
@@ -111,7 +111,7 @@ theorem hasDerivAt_inner_of_isLAdaptedAt
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem metric_inner_eq_of_isLAdapted
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (V W : ∀ s, TangentSpace I (alpha s)) {a b : Real} (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.regular)
@@ -149,7 +149,7 @@ theorem metric_inner_eq_of_isLAdapted
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem IsLAdapted.eqOn_of_eq_at
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (α : ℝ → M) (P Q : ∀ s, TangentSpace I (α s))
     {K : Set ℝ} (hK : IsPreconnected K) {s₀ : ℝ} (hs₀ : s₀ ∈ K)
     (hreg : ∀ s ∈ K, T - s ^ 2 ∈ D.regular)
@@ -162,15 +162,15 @@ theorem IsLAdapted.eqOn_of_eq_at
   let R : ∀ s, TangentSpace I (α s) := fun s => P s + (-1 : ℝ) • Q s
   have hR (s : ℝ) (hs : s ∈ K) : DifferentiableAt ℝ (chartRepAt (I := I) α R s) s := by
     change DifferentiableAt ℝ (chartRepAt (I := I) α (fun s => P s + (-1 : ℝ) • Q s) s) s
-    rw [chartRepAt_add, chartRepAt_smul]
+    rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_add, DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_smul]
     exact (hP s hs).add ((hQ s hs).const_smul (-1))
   have hDR : IsLAdapted S T α R K := by
     intro s hs
     unfold IsLAdaptedAt
     dsimp only [R]
-    rw [covDerivAlong_add _ _ _ _ s (hP s hs) (by
-      rw [chartRepAt_smul]
-      exact (hQ s hs).const_smul (-1)), covDerivAlong_smul,
+    rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_add _ _ _ _ s (hP s hs) (by
+      rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_smul]
+      exact (hQ s hs).const_smul (-1)), DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_smul,
       hDP s hs, hDQ s hs, map_add, map_smul, smul_add]
     module
   have hRzero : R s₀ = 0 := by simp only [R, heq, neg_one_smul, add_neg_cancel]

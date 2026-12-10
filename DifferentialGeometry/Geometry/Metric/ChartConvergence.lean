@@ -88,8 +88,8 @@ theorem continuousOn_chart_symm_derivative {e : OpenPartialHomeomorph M E}
   dsimp only [Function.comp_apply, tangentMapWithin]
   rw [mfderivWithin_of_mem_nhds (hs.mem_nhds hq)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 theorem continuousOn_chart_quadratic (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) :

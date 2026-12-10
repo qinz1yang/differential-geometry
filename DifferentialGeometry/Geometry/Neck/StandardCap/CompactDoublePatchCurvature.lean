@@ -6,16 +6,13 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Neck.StandardCap
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoublePatchCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoublePatchCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoublePatchCurvature.S3 := Metric.sphere (0 : CompactDoublePatchCurvature.E4) 1

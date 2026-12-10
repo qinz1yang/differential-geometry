@@ -14,9 +14,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set _root_.Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
@@ -27,8 +26,8 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (halpha : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (alpha i))
@@ -51,8 +50,8 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
     (hvelocity : ∀ i : Fin n,
       (mfderiv I I (F i : M i.castSucc → M i.succ)
         (alpha i.castSucc (s i.castSucc.succ))
-        (lVelocity (I := I) (alpha i.castSucc) (s i.castSucc.succ)) : E) =
-          lVelocity (I := I) (alpha i.succ) (s i.succ.castSucc))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha i.castSucc) (s i.castSucc.succ)) : E) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha i.succ) (s i.succ.castSucc))
     :
     let v := s (Fin.last (n + 1));
     ∃ (terminalBasis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ
@@ -149,7 +148,7 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
     dsimp only [lRegularizedLagrangian]
     rw [hmetric i _ (hsource i), hvelocity i, hpoint i, hscalar i]
     rfl
-  obtain ⟨V, hV⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I)
+  obtain ⟨V, hV⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I)
     ((S (Fin.last n)).metric (T - (s (Fin.last (n + 1))) ^ 2))
     (alpha (Fin.last n) (s (Fin.last (n + 1))))
   change Module.Basis (Fin (Module.finrank ℝ E)) ℝ E at V
@@ -213,7 +212,7 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
     have hPdiff (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E))
         (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
         DifferentiableAt ℝ (chartRepAt (I := I) (alpha i) (P i k) r) r :=
-      differentiableAt_chartRepAt_of_contMDiffAt_two
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
         (((hP i k).contMDiffAt ((hOmega i).1.mem_nhds ((hOmega i).2.1 hr))).of_le
           (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))
     have hframe (i : Fin n) (k : Fin (Module.finrank ℝ E)) :

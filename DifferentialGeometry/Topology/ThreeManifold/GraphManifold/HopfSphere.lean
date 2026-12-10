@@ -51,7 +51,7 @@ theorem planeHeightCoordinates_symm_mem_sphere {w : ℂ} {t : ℝ} (h : ‖w‖ 
 
 abbrev SphereTwoLift : Type u := ULift.{u} (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
 
-def sphereTwoSurfaceLift : CompactSurface.{u} where
+def sphereTwoSurfaceLift : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := .closed
   Carrier := SphereTwoLift.{u}
   charts := uliftChartedSpace _ _
@@ -399,7 +399,7 @@ def hopfLower : TopologicalSpace.Opens SphereTwoLift.{u} :=
     isOpen_ne_fun contMDiff_sphereTwoHeight.continuous continuous_const⟩
 
 def hopfProjection :
-    C((⊤ : TopologicalSpace.Opens (NoCuts.carrier standardThreeSphereLift.{u}).Carrier),
+    C((⊤ : TopologicalSpace.Opens (Geometrization.carrier standardThreeSphereLift.{u}).Carrier),
       SphereTwoLift.{u}) :=
   ⟨fun x => hopfMap x.val, contMDiff_hopfMap.continuous.comp continuous_subtype_val⟩
 
@@ -412,7 +412,7 @@ theorem sphereTwoHeight_ne_of_mem_hopfLower {b : SphereTwoLift.{u}} (hb : b ∈ 
   hb
 
 theorem hopfProjection_apply
-    (x : (⊤ : TopologicalSpace.Opens (NoCuts.carrier standardThreeSphereLift.{u}).Carrier)) :
+    (x : (⊤ : TopologicalSpace.Opens (Geometrization.carrier standardThreeSphereLift.{u}).Carrier)) :
     hopfProjection x = hopfMap x.val :=
   rfl
 
@@ -566,7 +566,7 @@ theorem mem_hopfChart (b : SphereTwoLift.{u}) :
   · rw [decide_eq_true hb]
     exact hb
 
-def hopfCircleFibration : CircleFibration (NoCuts.carrier standardThreeSphereLift.{u}) ⊤ where
+def hopfCircleFibration : Geometrization.GraphPresentation.CircleFibration (Geometrization.carrier standardThreeSphereLift.{u}) ⊤ where
   base := sphereTwoSurfaceLift
   projection := hopfProjection
   surjective b := let ⟨p, hp⟩ := hopfMap_surjective b; ⟨⟨p, trivial⟩, hp⟩
@@ -580,12 +580,12 @@ def hopfCircleFibration : CircleFibration (NoCuts.carrier standardThreeSphereLif
 theorem hopfCircleFibration_base : hopfCircleFibration.{u}.base = sphereTwoSurfaceLift.{u} := rfl
 
 theorem hopfCircleFibration_projection_apply
-    (x : (⊤ : TopologicalSpace.Opens (NoCuts.carrier standardThreeSphereLift.{u}).Carrier)) :
+    (x : (⊤ : TopologicalSpace.Opens (Geometrization.carrier standardThreeSphereLift.{u}).Carrier)) :
     hopfCircleFibration.projection x = hopfMap x.val :=
   rfl
 
 def standardThreeSphereLiftHopfRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}) :=
-  RawGraphPresentation.ofClosedCircleFibration _ hopfCircleFibration
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier standardThreeSphereLift.{u}) :=
+  Geometrization.GraphPresentation.RawGraphPresentation.ofClosedCircleFibration _ hopfCircleFibration
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

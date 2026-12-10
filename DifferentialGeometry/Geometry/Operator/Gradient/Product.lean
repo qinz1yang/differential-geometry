@@ -26,7 +26,7 @@ theorem gradFun_mul
     gradFun (I := I) g (fun y : M => ρ y * u y) x =
       ρ x • gradFun (I := I) g u x + u x • gradFun (I := I) g ρ x := by
   classical
-  apply DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective
     (I := I) g x
   ext v
   change g.inner x

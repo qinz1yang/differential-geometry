@@ -10,12 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Function MeasureTheory Set
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -30,10 +29,10 @@ theorem reducedSourceGaussianTail_small (n : ℕ) [NeZero n]
     ∃ eps₀ : ℝ, 0 < eps₀ ∧ eps₀ < 1 ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ eps₀ →
         reducedSourceGaussianTail n (1 / (10 * Real.sqrt eps)) ≤ eta := by
-  obtain ⟨R, hR, htail⟩ := gaussianPosDef_uniform_tail (n := Fin n) eta heta
+  obtain ⟨R, hR, htail⟩ := Analysis.Integration.Gaussian.gaussianPosDef_uniform_tail (n := Fin n) eta heta
   have hstd : reducedSourceGaussianTail n R ≤ eta := by
     have hh := htail (1 : Matrix (Fin n) (Fin n) ℝ) Matrix.PosDef.one
-    rw [gaussianTail_posDef_eq_standard_gaussian _ Matrix.PosDef.one R] at hh
+    rw [Analysis.Integration.Gaussian.gaussianTail_posDef_eq_standard_gaussian _ Matrix.PosDef.one R] at hh
     simpa only [reducedSourceGaussianTail, Fintype.card_fin] using hh
   let d : ℝ := 1 / (10 * (R + 1))
   have hRone : 0 < R + 1 := by linarith
@@ -63,7 +62,7 @@ variable {E H M : Type*}
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -72,17 +71,17 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem lSourceGaussian_tail_eq_reducedSourceGaussianTail
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (R : ℝ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (R : ℝ) :
     (∫⁻ Z : E in {Z | R < Real.sqrt ((S.metric T).inner x Z Z)},
       ENNReal.ofReal (lSourceGaussian S T x Z) ∂modelHaar (E := E)) =
         reducedSourceGaussianTail (Module.finrank ℝ E) R := by
   rw [lSourceGaussian_tail_eq_spd S T x R]
   simpa only [reducedSourceGaussianTail, Fintype.card_fin] using
-    gaussianTail_posDef_eq_standard_gaussian (lSourceGram S T x) (lSourceGram_posDef S T x) R
+    Analysis.Integration.Gaussian.gaussianTail_posDef_eq_standard_gaussian (lSourceGram S T x) (lSourceGram_posDef S T x) R
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem original_min_and_nonconj
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -109,7 +108,7 @@ private theorem original_min_and_nonconj
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem original_ray_redLength_lower_of_fixed_set_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (r : ℝ) (hr : 0 < r) {U : Set M}
     (hRmQual : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
@@ -160,7 +159,7 @@ theorem original_ray_redLength_lower_of_fixed_set_rm
         n ^ 2 * Real.sqrt (normSq0S (I := I)
           (S.metric (T - s ^ 2)) (alpha s) 4
           (S.rm04 (T - s ^ 2) (alpha s))) := by
-      simpa only [n, SolutionFamily.scalar, SolutionFamily.rm04,
+      simpa only [n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
         metricRm04_apply,
         show Module.finrank ℝ (TangentSpace I (alpha s)) = Module.finrank ℝ E from rfl]
         using hsc0
@@ -170,12 +169,12 @@ theorem original_ray_redLength_lower_of_fixed_set_rm
       exact (neg_le_neg habs).trans (neg_abs_le _)
     have hkin : 0 ≤ (1 / 2 : ℝ) *
         (S.metric (T - s ^ 2)).inner (alpha s)
-          (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
       apply mul_nonneg (by norm_num)
-      by_cases hv : lVelocity (I := I) alpha s = 0
+      by_cases hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = 0
       · rw [hv, ((S.metric (T - s ^ 2)).inner (alpha s)).map_zero, zero_apply]
       · exact ((S.metric (T - s ^ 2)).pos (alpha s)
-          (lVelocity (I := I) alpha s) hv).le
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) hv).le
     have hscalar : -2 * b ^ 2 * K ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s) := by
       have h₁ : -2 * b ^ 2 * K ≤ -2 * s ^ 2 * K := by nlinarith
       have h₂ : -2 * s ^ 2 * K ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s) := by
@@ -223,10 +222,10 @@ theorem original_ray_redLength_lower_of_fixed_set_rm
 variable [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem redVolume_fixed_terminal_ball_split
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
-    (time : RealTimeInterval.FlowTime D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D)
     (hgT : RiemannianMetricComplete (I := I) (S.metric (time : ℝ)))
-    (B : FlowMetricBall S time)
+    (B : Noncollapsing.FlowMetricBall S time)
     (hRmQual : ∀ sigma : ℝ, 0 < sigma → Icc ((time : ℝ) - sigma) (time : ℝ) ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc ((time : ℝ) - sigma) (time : ℝ), ∀ y : M,
         normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ K)
@@ -294,7 +293,7 @@ theorem redVolume_fixed_terminal_ball_split
     exact measurableSet_lt measurable_const hnormMeas
   have hAsource : A ⊆ Ψ.source := by rw [hΨsource]; exact inter_subset_left
   have hImageMeas : MeasurableSet (Ψ '' A) :=
-    measurableSet_image_param_global (I := I) Ψ hAmeas hAsource
+    Analysis.Integration.Measure.Parametric.measurableSet_image_param_global (I := I) Ψ hAmeas hAsource
   have hImageBall : Ψ '' A ⊆ B.set := by
     rintro y ⟨Z, hZA, rfl⟩
     rw [hΨmap (hAsource hZA)]
@@ -316,8 +315,8 @@ theorem redVolume_fixed_terminal_ball_split
     exact sub_le_sub_right (sub_le_sub_right hneg _) _
   have hsmallEq : (∫⁻ Z in A, f Z ∂modelHaar (E := E)) =
       ∫⁻ y in Ψ '' A, ENNReal.ofReal (redDensity S T B.center y tau)
-        ∂riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) := by
-    rw [riemVol_param_lint (I := I) (S.metric (T - tau)) Ψ
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) := by
+    rw [Analysis.Integration.Measure.Parametric.riemVol_param_lint (I := I) (S.metric (T - tau)) Ψ
       (fun y ↦ ENNReal.ofReal (redDensity S T B.center y tau)) hAmeas hAsource]
     refine MeasureTheory.setLIntegral_congr_fun hAmeas ?_
     intro Z hZA
@@ -332,24 +331,24 @@ theorem redVolume_fixed_terminal_ball_split
       (lRedJac_mul_src_of_nonconj S T B.center Z tau hdom hnconj)
   have hsmall : (∫⁻ Z in A, f Z ∂modelHaar (E := E)) ≤
       ENNReal.ofReal c *
-        riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) B.set := by
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) B.set := by
     rw [hsmallEq]
     calc
       _ ≤ ∫⁻ _y in Ψ '' A, ENNReal.ofReal c
-          ∂riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) :=
+          ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) :=
         MeasureTheory.setLIntegral_mono' hImageMeas hImageDen
       _ ≤ ∫⁻ _y in B.set, ENNReal.ofReal c
-          ∂riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) :=
+          ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) :=
         MeasureTheory.lintegral_mono_set hImageBall
       _ = _ := by rw [MeasureTheory.setLIntegral_const]
   have hopen : IsOpen B.set := by
     have hd : Continuous (fun y : M ↦
         riemannianEDistOf (I := I) (S.metric T) B.center y) := by
       simpa only [riemannianEDistOf] using
-        DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
+        DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist
           (S.metric T) B.center
     exact isOpen_lt hd continuous_const
-  have hmove : riemannianVolumeMeasure (I := I) (M := M)
+  have hmove : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
         (S.metric (T - tau)) B.set ≤ ENNReal.ofReal v * B.volume := by
     exact (fixed_set_volume_comparison_of_rm S hS T B.radius hopen.measurableSet
       B.radius_pos hslab hreg hRm heps heps1).2

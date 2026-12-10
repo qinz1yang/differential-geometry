@@ -8,15 +8,13 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem div_two_mul_add_one_pos_and_mul_lt_half {L ε : ℝ} (hL : 0 ≤ L) (hε : 0 < ε) :
@@ -131,7 +129,7 @@ theorem exists_metric_limit_of_locally_bounded_of_time_lipschitz
   | inr hne =>
     let gSeq : ℕ → SmoothRiemannianMetric ThreeModel M := fun n => g (τ n)
     obtain ⟨φ, hφ, gInf, hInf⟩ :=
-      metricPreconv_gInf_of_eventual_pointwise_lower hne gRef gSeq hbdd hlow
+      Compactness.metricPreconv_gInf_of_eventual_pointwise_lower hne gRef gSeq hbdd hlow
     have hcauchy : ∀ x : M, ∀ v w : TangentSpace ThreeModel x,
         CauchySeq (fun k => (gSeq k).inner x v w) := by
       intro x v w
@@ -166,7 +164,7 @@ theorem exists_metric_limit_of_locally_bounded_of_time_lipschitz
       refine htime.trans ?_
       exact mul_le_mul_of_nonneg_right (le_max_left _ _) (abs_nonneg _)
     have hclose := hn₀ n hn q le_rfl x hx
-    have htriangle := metricDerivNorm_triangle q (g t) (gSeq (ψ n)) gInf gRef x
+    have htriangle := Convergence.CovariantDerivative.metricDerivNorm_triangle q (g t) (gSeq (ψ n)) gInf gRef x
     have hprod : L' * |t - τ (ψ n)| ≤ L' * δ :=
       mul_le_mul_of_nonneg_left habs.le hL'
     exact lt_of_le_add_of_le_of_lt_half (d := metricDerivNorm q (g t) gInf gRef x)
@@ -174,4 +172,4 @@ theorem exists_metric_limit_of_locally_bounded_of_time_lipschitz
       (v := metricDerivNorm q (gSeq (ψ n)) gInf gRef x)
       (b := L' * |t - τ (ψ n)|) (c := L' * δ) htriangle htime' hprod hLδ hclose
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

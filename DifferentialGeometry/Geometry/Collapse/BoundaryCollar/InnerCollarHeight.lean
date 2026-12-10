@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem CompactCarrier.exists_boundary_definingFunction (W : CompactCarrier.{u})
+theorem BoundaryCollar.exists_boundary_definingFunction (W : CompactCarrier.{u})
     (hb : ∃ y : W.Carrier, W.model.IsBoundaryPoint y) :
     ∃ (ρ : W.Carrier → ℝ) (O : Set W.Carrier), IsOpen O ∧ ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧
       (∀ x, 0 ≤ ρ x) ∧ (∀ x, ρ x = 0 ↔ W.model.IsBoundaryPoint x) ∧

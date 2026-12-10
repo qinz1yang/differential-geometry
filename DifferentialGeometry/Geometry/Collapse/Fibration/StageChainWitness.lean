@@ -11,16 +11,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -246,7 +245,7 @@ theorem exists_marker_witness (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3}
   have hu : ‖κ.comp (blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a))‖ ≤ 1 :=
     (ContinuousLinearMap.opNorm_comp_le _ _).trans (by nlinarith only [hb, hb0, hκ, hκ0])
-  exact exists_marked_witness O (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
+  exact Collapse.Fibration.exists_marked_witness O (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero q))
     (gafStageEnlargement P.toLocalChartFamily P.zero st) _ hu _
     (norm_blockMarkerCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) _)

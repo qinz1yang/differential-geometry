@@ -14,10 +14,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
 open DifferentialGeometry.Topology.Manifold (SmoothCompatibleAtlas)
 
@@ -33,14 +33,14 @@ theorem coefficientRm04_coefficientPullback_homeomorph {E : Type*} [NormedAddCom
     (hc : ContDiffOn ℝ (K - 1 : ℕ) c V) (hcsymm : ∀ z ∈ V, ∀ u v : E, c z u v = c z v u)
     (hcco : ∀ z ∈ V, IsCoercive (c z)) (hκ : ContDiff ℝ K κ) (hκs : ContDiff ℝ K κ.symm)
     (hmaps : MapsTo κ.symm U V) {y : E} (hy : y ∈ U) (X Y Z W : E) :
-    coefficientRm04 (coefficientPullback c κ.symm) y X Y Z W =
-      coefficientRm04 c (κ.symm y) (fderiv ℝ κ.symm y X) (fderiv ℝ κ.symm y Y)
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (Curvature.Coordinates.MetricJet.coefficientPullback c κ.symm) y X Y Z W =
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c (κ.symm y) (fderiv ℝ κ.symm y X) (fderiv ℝ κ.symm y Y)
         (fderiv ℝ κ.symm y Z) (fderiv ℝ κ.symm y W) := by
   have hK0 : ((K : ℕ) : ℕ∞ω) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  exact coefficientRm04_transition hU hV (hc.of_le (two_le_cast_pred hK)) hcsymm hcco
+  exact Curvature.Coordinates.MetricJet.coefficientRm04_transition hU hV (hc.of_le (two_le_cast_pred hK)) hcsymm hcco
     (hκs.of_le (three_le_cast hK)).contDiffOn hmaps
-    (fun z _ => isInvertible_fderiv_homeomorph_symm hK0 hκ hκs z)
-    (fun z _ u v => coefficientPullback_apply c κ.symm z u v) hy X Y Z W
+    (fun z _ => Curvature.Coordinates.MetricJet.isInvertible_fderiv_homeomorph_symm hK0 hκ hκs z)
+    (fun z _ u v => Curvature.Coordinates.MetricJet.coefficientPullback_apply c κ.symm z u v) hy X Y Z W
 
 theorem coefficientSectional_coefficientPullback_homeomorph {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {U V : Set E} (hU : IsOpen U) (hV : IsOpen V)
@@ -48,13 +48,13 @@ theorem coefficientSectional_coefficientPullback_homeomorph {E : Type*} [NormedA
     (hc : ContDiffOn ℝ (K - 1 : ℕ) c V) (hcsymm : ∀ z ∈ V, ∀ u v : E, c z u v = c z v u)
     (hcco : ∀ z ∈ V, IsCoercive (c z)) (hκ : ContDiff ℝ K κ) (hκs : ContDiff ℝ K κ.symm)
     (hmaps : MapsTo κ.symm U V) {y : E} (hy : y ∈ U) (v u : E) :
-    coefficientSectional (coefficientPullback c κ.symm) y v u =
-      coefficientSectional c (κ.symm y) (fderiv ℝ κ.symm y v) (fderiv ℝ κ.symm y u) := by
+    Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback c κ.symm) y v u =
+      Curvature.Coordinates.MetricJet.coefficientSectional c (κ.symm y) (fderiv ℝ κ.symm y v) (fderiv ℝ κ.symm y u) := by
   have hK0 : ((K : ℕ) : ℕ∞ω) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  exact coefficientSectional_transition hU hV (hc.of_le (two_le_cast_pred hK)) hcsymm hcco
+  exact Curvature.Coordinates.MetricJet.coefficientSectional_transition hU hV (hc.of_le (two_le_cast_pred hK)) hcsymm hcco
     (hκs.of_le (three_le_cast hK)).contDiffOn hmaps
-    (fun z _ => isInvertible_fderiv_homeomorph_symm hK0 hκ hκs z)
-    (fun z _ u' v' => coefficientPullback_apply c κ.symm z u' v') hy v u
+    (fun z _ => Curvature.Coordinates.MetricJet.isInvertible_fderiv_homeomorph_symm hK0 hκ hκs z)
+    (fun z _ u' v' => Curvature.Coordinates.MetricJet.coefficientPullback_apply c κ.symm z u' v') hy v u
 
 theorem coefficientRm04_nonneg_coefficientPullback_homeomorph {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {U V : Set E}
@@ -62,15 +62,15 @@ theorem coefficientRm04_nonneg_coefficientPullback_homeomorph {E : Type*}
     (hK : 3 ≤ K) (hc : ContDiffOn ℝ (K - 1 : ℕ) c V)
     (hcsymm : ∀ z ∈ V, ∀ u v : E, c z u v = c z v u) (hcco : ∀ z ∈ V, IsCoercive (c z))
     (hκ : ContDiff ℝ K κ) (hκs : ContDiff ℝ K κ.symm) (hmaps : MapsTo κ.symm U V)
-    (hsign : ∀ z ∈ V, ∀ v u : E, 0 ≤ coefficientRm04 c z v u u v) :
+    (hsign : ∀ z ∈ V, ∀ v u : E, 0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c z v u u v) :
     ∀ y ∈ U, ∀ v u : E,
-      0 ≤ coefficientRm04 (coefficientPullback c κ.symm) y v u u v ∧
-        0 ≤ coefficientSectional (coefficientPullback c κ.symm) y v u := by
+      0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (Curvature.Coordinates.MetricJet.coefficientPullback c κ.symm) y v u u v ∧
+        0 ≤ Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback c κ.symm) y v u := by
   have hK0 : ((K : ℕ) : ℕ∞ω) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  exact coefficientSectional_nonneg_of_pullback hU hV (hc.of_le (two_le_cast_pred hK)) hcsymm
+  exact Curvature.Coordinates.MetricJet.coefficientSectional_nonneg_of_pullback hU hV (hc.of_le (two_le_cast_pred hK)) hcsymm
     hcco (hκs.of_le (three_le_cast hK)).contDiffOn hmaps
-    (fun z _ => isInvertible_fderiv_homeomorph_symm hK0 hκ hκs z)
-    (fun z _ u v => coefficientPullback_apply c κ.symm z u v) hsign
+    (fun z _ => Curvature.Coordinates.MetricJet.isInvertible_fderiv_homeomorph_symm hK0 hκ hκs z)
+    (fun z _ u v => Curvature.Coordinates.MetricJet.coefficientPullback_apply c κ.symm z u v) hsign
 
 theorem coefficientSectional_chart_transition {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {X : Type*} [TopologicalSpace X] {ι : Type*}
@@ -86,8 +86,8 @@ theorem coefficientSectional_chart_transition {E : Type*} [NormedAddCommGroup E]
         (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u)
         (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u))
     (j d : ι) {u : E} (hu : u ∈ ((ψ j).symm.symm.trans (ψ d).symm).source) (v w : E) :
-    coefficientSectional (b j) u v w =
-      coefficientSectional (b d) (((ψ j).symm.symm.trans (ψ d).symm) u)
+    Curvature.Coordinates.MetricJet.coefficientSectional (b j) u v w =
+      Curvature.Coordinates.MetricJet.coefficientSectional (b d) (((ψ j).symm.symm.trans (ψ d).symm) u)
         (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u v)
         (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u w) := by
   have hmaps : MapsTo ((ψ j).symm.symm.trans (ψ d).symm)
@@ -101,9 +101,9 @@ theorem coefficientSectional_chart_transition {E : Type*} [NormedAddCommGroup E]
     rw [← OpenPartialHomeomorph.symm_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
       OpenPartialHomeomorph.symm_symm ((ψ j).symm)]
     exact htr d j
-  exact coefficientSectional_transition ((ψ j).symm.symm.trans (ψ d).symm).open_source (hΩ d)
+  exact Curvature.Coordinates.MetricJet.coefficientSectional_transition ((ψ j).symm.symm.trans (ψ d).symm).open_source (hΩ d)
     (hb d) (hbsymm d) (hbco d) (htr j d) hmaps
-    (fun z hz => isInvertible_fderiv_of_contDiffOn _ (by norm_num) (htr j d) hTs hz)
+    (fun z hz => Curvature.Coordinates.MetricJet.isInvertible_fderiv_of_contDiffOn _ (by norm_num) (htr j d) hTs hz)
     (fun z hz u' v' => by rw [hlaw j d z hz, ContinuousLinearMap.bilinearComp_apply]) hu v w
 
 private theorem mapsTo_homeomorph_symm_of_chart_eq {E X ι : Type*} [NormedAddCommGroup E]
@@ -146,8 +146,8 @@ theorem coefficientSectional_carrier_chart_transition {E : Type*} [NormedAddComm
     (htarget : ∀ j, (A.chart j).target = (ψ j).source)
     (hκ : ∀ j, ContDiff ℝ K (κ j) ∧ ContDiff ℝ K (κ j).symm)
     (j d : ι) {y : E} (hy : y ∈ ((A.chart j).symm.trans (A.chart d)).source) (v u : E) :
-    coefficientSectional (coefficientPullback (b j) (κ j).symm) y v u =
-      coefficientSectional (coefficientPullback (b d) (κ d).symm)
+    Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm) y v u =
+      Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback (b d) (κ d).symm)
         (((A.chart j).symm.trans (A.chart d)) y)
         (fderiv ℝ ((A.chart j).symm.trans (A.chart d)) y v)
         (fderiv ℝ ((A.chart j).symm.trans (A.chart d)) y u) := by
@@ -188,32 +188,31 @@ theorem coefficientSectional_carrier_chart_transition {E : Type*} [NormedAddComm
         (((ψ j).symm.symm.trans (ψ d).symm).open_source.mem_nhds hu)).differentiableAt
         (by norm_num))
       ((hκ j).2.differentiable hK0 _)
-  rw [coefficientSectional_transition (b := coefficientPullback (b j) (κ j).symm)
+  rw [Curvature.Coordinates.MetricJet.coefficientSectional_transition (b := Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm)
       (ψ j).open_source (hΩ j) (hb j) (hbsymm j) (hbco j)
       ((hκ j).2.of_le (three_le_cast hK)).contDiffOn (hmj.mono_right (hψΩ j))
-      (fun z _ => isInvertible_fderiv_homeomorph_symm hK0 (hκ j).1 (hκ j).2 z)
-      (fun z _ u' v' => coefficientPullback_apply (b j) (κ j).symm z u' v') hy'.1 v u,
+      (fun z _ => Curvature.Coordinates.MetricJet.isInvertible_fderiv_homeomorph_symm hK0 (hκ j).1 (hκ j).2 z)
+      (fun z _ u' v' => Curvature.Coordinates.MetricJet.coefficientPullback_apply (b j) (κ j).symm z u' v') hy'.1 v u,
     coefficientSectional_chart_transition ψ b Ω hΩ hψΩ hb hbsymm hbco htr hlaw j d hu,
-    coefficientSectional_transition (b := coefficientPullback (b d) (κ d).symm)
+    Curvature.Coordinates.MetricJet.coefficientSectional_transition (b := Curvature.Coordinates.MetricJet.coefficientPullback (b d) (κ d).symm)
       (ψ d).open_source (hΩ d) (hb d) (hbsymm d) (hbco d)
       ((hκ d).2.of_le (three_le_cast hK)).contDiffOn (hmd.mono_right (hψΩ d))
-      (fun z _ => isInvertible_fderiv_homeomorph_symm hK0 (hκ d).1 (hκ d).2 z)
-      (fun z _ u' v' => coefficientPullback_apply (b d) (κ d).symm z u' v') hSy,
+      (fun z _ => Curvature.Coordinates.MetricJet.isInvertible_fderiv_homeomorph_symm hK0 (hκ d).1 (hκ d).2 z)
+      (fun z _ u' v' => Curvature.Coordinates.MetricJet.coefficientPullback_apply (b d) (κ d).symm z u' v') hSy,
     hpt, hder v, hder u]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
 
-open DifferentialGeometry.Analysis
 
 private theorem chart_target_eq {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [MetricSpace X] (A : SmoothCompatibleAtlas E X ι) (j : ι) :
+    [MetricSpace X] (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (j : ι) :
     (SmoothCarrier.chart A j).target = (A.chart j).target :=
   rfl
 
 private theorem symm_toBase_eq_of_chart_eq {E X ι : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [MetricSpace X] {A : SmoothCompatibleAtlas E X ι}
+    [NormedSpace ℝ E] [MetricSpace X] {A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι}
     {ψ : OpenPartialHomeomorph E X} {κ : E ≃ₜ E} {j : ι}
     (hchart : A.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) (x : SmoothCarrier A) :
     ψ.symm (SmoothCarrier.toBase A x) = κ.symm (SmoothCarrier.chart A j x) := by
@@ -221,7 +220,7 @@ private theorem symm_toBase_eq_of_chart_eq {E X ι : Type*} [NormedAddCommGroup 
     Homeomorph.toOpenPartialHomeomorph_apply, Homeomorph.symm_apply_apply]
 
 private theorem mfderiv_toBase_transport {E X ι : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [MetricSpace X] [ChartedSpace E X] {A : SmoothCompatibleAtlas E X ι}
+    [NormedSpace ℝ E] [MetricSpace X] [ChartedSpace E X] {A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι}
     {ψ : OpenPartialHomeomorph E X} {κ : E ≃ₜ E} {j : ι}
     (hchart : A.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) {x : SmoothCarrier A}
     (hψd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) ψ.symm (SmoothCarrier.toBase A x))
@@ -241,14 +240,14 @@ theorem SmoothCarrier.inner_chart_symm_eq_coefficientPullback
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {X : Type*} [MetricSpace X] {ι : Type*} {K : ℕ} (hK : 1 ≤ K)
     (ψ : ι → OpenPartialHomeomorph E X) (hcover : ∀ x, ∃ j, x ∈ (ψ j).target)
-    (hM : letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    (hM : letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
       IsManifold 𝓘(ℝ, E) K X)
-    (A : SmoothCompatibleAtlas E X ι) (κ : ι → E ≃ₜ E)
+    (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (κ : ι → E ≃ₜ E)
     (hchart : ∀ j, A.chart j = (ψ j).symm.trans (κ j).toOpenPartialHomeomorph)
     (htarget : ∀ j, (A.chart j).target = (ψ j).source)
     (hcomp : A.IsCompatible (fun j => (ψ j).symm) K)
     (b : ι → E → E →L[ℝ] E →L[ℝ] ℝ) :
-    letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
     letI := hM
     letI : IsManifold 𝓘(ℝ, E) 1 X := IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
     ∀ (G : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E) ((K - 1 : ℕ) : ℕ∞ω) E
@@ -267,8 +266,8 @@ theorem SmoothCarrier.inner_chart_symm_eq_coefficientPullback
         G'.inner ((SmoothCarrier.chart A j).symm y)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j).symm y v)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j).symm y w) =
-          coefficientPullback (b j) (κ j).symm y v w := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+          Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm y v w := by
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
   have : IsManifold 𝓘(ℝ, E) K X := hM
   have : IsManifold 𝓘(ℝ, E) 1 X := IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
   intro G G' hG hG' j y hy v w
@@ -321,16 +320,16 @@ theorem SmoothCarrier.inner_chart_symm_eq_coefficientPullback
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j).symm y t), hinv t, hpy]
   have hpt := symm_toBase_eq_of_chart_eq (hchart j) ((SmoothCarrier.chart A j).symm y)
   rw [hpy] at hpt
-  rw [coefficientPullback_apply, ← hT v, ← hT w, ← hpt]
+  rw [Curvature.Coordinates.MetricJet.coefficientPullback_apply, ← hT v, ← hT w, ← hpt]
   exact (hG' ((SmoothCarrier.chart A j).symm y) _ _).trans (hG j _ hq.1 _ _)
 
 theorem SmoothCarrier.coefficientSectional_chart_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : Type*} [MetricSpace X] {ι : Type*} {K : ℕ} (hK : 3 ≤ K)
     (ψ : ι → OpenPartialHomeomorph E X) (hcover : ∀ x, ∃ j, x ∈ (ψ j).target)
-    (hM : letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    (hM : letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
       IsManifold 𝓘(ℝ, E) K X)
-    (A : SmoothCompatibleAtlas E X ι) (κ : ι → E ≃ₜ E)
+    (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (κ : ι → E ≃ₜ E)
     (hchart : ∀ j, A.chart j = (ψ j).symm.trans (κ j).toOpenPartialHomeomorph)
     (htarget : ∀ j, (A.chart j).target = (ψ j).source)
     (hκ : ∀ j, ContDiff ℝ K (κ j) ∧ ContDiff ℝ K (κ j).symm)
@@ -339,17 +338,17 @@ theorem SmoothCarrier.coefficientSectional_chart_eq
     (hψΩ : ∀ j, (ψ j).source ⊆ Ω j) (hb : ∀ j, ContDiffOn ℝ (K - 1 : ℕ) (b j) (Ω j))
     (hbsymm : ∀ j, ∀ u ∈ Ω j, ∀ v w : E, b j u v w = b j u w v)
     (hbco : ∀ j, ∀ u ∈ Ω j, IsCoercive (b j u)) :
-    letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
     ∀ (j : ι) (x : SmoothCarrier A), x ∈ (SmoothCarrier.chart A j).source → ∀ v u : E,
-      coefficientSectional (coefficientPullback (b j) (κ j).symm) (SmoothCarrier.chart A j x)
+      Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm) (SmoothCarrier.chart A j x)
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x v)
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x u) =
-        coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
+        Curvature.Coordinates.MetricJet.coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x v))
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x u)) := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
   have : IsManifold 𝓘(ℝ, E) K X := hM
   have : IsManifold 𝓘(ℝ, E) 1 X :=
     IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast (by omega : 1 ≤ K))
@@ -390,7 +389,7 @@ private theorem span_pair_map_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace
   exact h1
 
 private theorem chart_mem_transition_source {E X ι : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [MetricSpace X] (A : SmoothCompatibleAtlas E X ι) {j d : ι}
+    [NormedSpace ℝ E] [MetricSpace X] (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) {j d : ι}
     {x : SmoothCarrier A} (hxj : x ∈ (SmoothCarrier.chart A j).source)
     (hxd : x ∈ (SmoothCarrier.chart A d).source) :
     SmoothCarrier.chart A j x ∈ ((A.chart j).symm.trans (A.chart d)).source := by
@@ -402,7 +401,7 @@ private theorem chart_mem_transition_source {E X ι : Type*} [NormedAddCommGroup
   exact (SmoothCarrier.mem_chart_source_iff A d x).mp hxd
 
 private theorem transition_apply_chart {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [MetricSpace X] (A : SmoothCompatibleAtlas E X ι) {j : ι} (d : ι) {x : SmoothCarrier A}
+    [MetricSpace X] (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) {j : ι} (d : ι) {x : SmoothCarrier A}
     (hxj : x ∈ (SmoothCarrier.chart A j).source) :
     ((A.chart j).symm.trans (A.chart d)) (SmoothCarrier.chart A j x) =
       SmoothCarrier.chart A d x := by
@@ -411,7 +410,7 @@ private theorem transition_apply_chart {E X ι : Type*} [NormedAddCommGroup E] [
     (A.chart j).left_inv ((SmoothCarrier.mem_chart_source_iff A j x).mp hxj)]
 
 private theorem fderiv_transition_apply_chart {E X ι : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [MetricSpace X] (A : SmoothCompatibleAtlas E X ι) {j d : ι}
+    [NormedSpace ℝ E] [MetricSpace X] (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) {j d : ι}
     {x : SmoothCarrier A} (hxj : x ∈ (SmoothCarrier.chart A j).source)
     (hmem : SmoothCarrier.chart A j x ∈ ((A.chart j).symm.trans (A.chart d)).source) (w : E) :
     fderiv ℝ ((A.chart j).symm.trans (A.chart d)) (SmoothCarrier.chart A j x)
@@ -435,7 +434,7 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : Type*} [MetricSpace X] {ι : Type*} {K : ℕ} (hK : 3 ≤ K)
     (ψ : ι → OpenPartialHomeomorph E X) (hcover : ∀ x, ∃ j, x ∈ (ψ j).target)
-    (hM : letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    (hM : letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
       IsManifold 𝓘(ℝ, E) K X)
     (b : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (Ω : ι → Set E) (hΩ : ∀ j, IsOpen (Ω j))
     (hψΩ : ∀ j, (ψ j).source ⊆ Ω j) (hb : ∀ j, ContDiffOn ℝ (K - 1 : ℕ) (b j) (Ω j))
@@ -447,12 +446,12 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
         (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u))
     (htr : ∀ j d, ContDiffOn ℝ ((K - 1 + 1 : ℕ) : ℕ∞ω) ((ψ j).symm.symm.trans (ψ d).symm)
       ((ψ j).symm.symm.trans (ψ d).symm).source)
-    (A : SmoothCompatibleAtlas E X ι) (κ : ι → E ≃ₜ E)
+    (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (κ : ι → E ≃ₜ E)
     (hchart : ∀ j, A.chart j = (ψ j).symm.trans (κ j).toOpenPartialHomeomorph)
     (htarget : ∀ j, (A.chart j).target = (ψ j).source)
     (hκ : ∀ j, ContDiff ℝ K (κ j) ∧ ContDiff ℝ K (κ j).symm)
     (hcomp : A.IsCompatible (fun j => (ψ j).symm) K) :
-    letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
     letI := hM
     letI : IsManifold 𝓘(ℝ, E) 1 X :=
       IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast (by omega : 1 ≤ K))
@@ -473,11 +472,11 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
           G'.inner ((SmoothCarrier.chart A j).symm y)
               (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j).symm y w₁)
               (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j).symm y w₂) =
-            coefficientPullback (b j) (κ j).symm y w₁ w₂) ∧
+            Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm y w₁ w₂) ∧
         ∀ x : SmoothCarrier A, x ∈ (SmoothCarrier.chart A j).source →
           (∀ w₁ w₂ : E,
             G'.inner x w₁ w₂ =
-              coefficientPullback (b j) (κ j).symm (SmoothCarrier.chart A j x)
+              Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm (SmoothCarrier.chart A j x)
                 (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x w₁)
                 (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x w₂)) ∧
           (∀ w₁ w₂ : E,
@@ -510,30 +509,30 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
                 (G.inner (SmoothCarrier.toBase A x)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x v)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x u)) ^ 2 ∧
-            coefficientSectional (coefficientPullback (b j) (κ j).symm)
+            Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm)
                 (SmoothCarrier.chart A j x)
                 (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x v)
                 (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x u) =
-              coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
+              Curvature.Coordinates.MetricJet.coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
                 (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x v))
                 (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x u)) ∧
             (∀ d : ι, x ∈ (SmoothCarrier.chart A d).source →
-              coefficientSectional (coefficientPullback (b d) (κ d).symm)
+              Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback (b d) (κ d).symm)
                   (SmoothCarrier.chart A d x)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A d) x v)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A d) x u) =
-                coefficientSectional (coefficientPullback (b j) (κ j).symm)
+                Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm)
                   (SmoothCarrier.chart A j x)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x v)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x u) ∧
-              coefficientSectional (b d) ((ψ d).symm (SmoothCarrier.toBase A x))
+              Curvature.Coordinates.MetricJet.coefficientSectional (b d) ((ψ d).symm (SmoothCarrier.toBase A x))
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ d).symm (SmoothCarrier.toBase A x)
                     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x v))
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ d).symm (SmoothCarrier.toBase A x)
                     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x u)) =
-                coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
+                Curvature.Coordinates.MetricJet.coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
                     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x v))
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
@@ -541,25 +540,25 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
             ∀ v' u' : E,
               Submodule.span ℝ ({v', u'} : Set E) = Submodule.span ℝ ({v, u} : Set E) →
               LinearIndependent ℝ ![v', u'] ∧
-              coefficientSectional (coefficientPullback (b j) (κ j).symm)
+              Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm)
                   (SmoothCarrier.chart A j x)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x v')
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x u') =
-                coefficientSectional (coefficientPullback (b j) (κ j).symm)
+                Curvature.Coordinates.MetricJet.coefficientSectional (Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm)
                   (SmoothCarrier.chart A j x)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x v)
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x u) ∧
-              coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
+              Curvature.Coordinates.MetricJet.coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
                     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x v'))
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
                     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x u')) =
-                coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
+                Curvature.Coordinates.MetricJet.coefficientSectional (b j) ((ψ j).symm (SmoothCarrier.toBase A x))
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
                     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x v))
                   (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ j).symm (SmoothCarrier.toBase A x)
                     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x u)) := by
-  let _ : ChartedSpace E X := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+  let _ : ChartedSpace E X := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
   have : IsManifold 𝓘(ℝ, E) K X := hM
   have : IsManifold 𝓘(ℝ, E) 1 X :=
     IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast (by omega : 1 ≤ K))
@@ -574,14 +573,14 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
   have h3 : (3 : ℕ∞ω) ≤ ((K - 1 + 1 : ℕ) : ℕ∞ω) := by
     exact_mod_cast (by omega : 3 ≤ K - 1 + 1)
   have hbco : ∀ d, ∀ u ∈ Ω d, IsCoercive (b d u) := fun d u hu =>
-    isCoercive_of_half_sq_le (hblow d u hu)
+    Curvature.Coordinates.MetricJet.isCoercive_of_half_sq_le (hblow d u hu)
   have hB7 := SmoothCarrier.coefficientSectional_chart_eq hK ψ hcover hM A κ hchart htarget hκ
     hcomp b Ω hΩ hψΩ hb hbsymm hbco
   have hθ : SmoothCarrier.chart A j ∈ atlas E (SmoothCarrier A) := ⟨j, rfl⟩
   have hmaps : MapsTo (κ j).symm (ψ j).source (Ω j) :=
     (mapsTo_homeomorph_symm_of_chart_eq (hchart j) (htarget j)).mono_right (hψΩ j)
   have hinvκ : ∀ z ∈ (ψ j).source, (fderiv ℝ (κ j).symm z).IsInvertible := fun z _ =>
-    isInvertible_fderiv_homeomorph_symm hK0 (hκ j).1 (hκ j).2 z
+    Curvature.Coordinates.MetricJet.isInvertible_fderiv_homeomorph_symm hK0 (hκ j).1 (hκ j).2 z
   refine ⟨SmoothCarrier.inner_chart_symm_eq_coefficientPullback hK1 ψ hcover hM A κ hchart htarget
     hcomp b G G' hG hG' j, fun x hx => ?_⟩
   have hx' := (SmoothCarrier.mem_chart_source_iff A j x).mp hx
@@ -621,13 +620,13 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
     DFunLike.congr_fun ((mdifferentiable_of_mem_atlas (I := 𝓘(ℝ, E)) hθ).symm_comp_deriv hx) a
   refine ⟨fun w₁ w₂ => ?_, fun w₁ w₂ => hG j _ hq w₁ w₂,
     ⟨hlinvx.injective, hrinvx.surjective⟩, fun v u hvu => ?_⟩
-  · rw [coefficientPullback_apply (b j) (κ j).symm (SmoothCarrier.chart A j x)
+  · rw [Curvature.Coordinates.MetricJet.coefficientPullback_apply (b j) (κ j).symm (SmoothCarrier.chart A j x)
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x w₁)
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x w₂), ← hT w₁, ← hT w₂, ← hpt]
     exact (hG' x w₁ w₂).trans (hG j _ hq _ _)
   have hGco := ContinuousLinearMap.isCoercive_of_posDef (F := E) (G'.inner x) fun a ha =>
     G'.pos x a ha
-  have hpos := bilin_gram_pos_of_linearIndependent (E := E) (B := G'.inner x)
+  have hpos := Curvature.Coordinates.MetricJet.bilin_gram_pos_of_linearIndependent (E := E) (B := G'.inner x)
     (fun a c => G'.symm x a c) hGco hvu
   refine ⟨(by
       let f : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x
@@ -649,15 +648,15 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
     rw [transition_apply_chart A d hx, fderiv_transition_apply_chart A hx hmem v,
       fderiv_transition_apply_chart A hx hmem u] at hcar
     exact ⟨hcar.symm, (hB7 d x hxd v u).symm.trans (hcar.symm.trans (hB7 j x hx v u))⟩
-  · have hvu' := linearIndependent_pair_of_span_eq hvu hspan.symm
-    have hcd : ContDiffAt ℝ 2 (coefficientPullback (b j) (κ j).symm)
+  · have hvu' := Curvature.Coordinates.MetricJet.linearIndependent_pair_of_span_eq hvu hspan.symm
+    have hcd : ContDiffAt ℝ 2 (Curvature.Coordinates.MetricJet.coefficientPullback (b j) (κ j).symm)
         (SmoothCarrier.chart A j x) :=
-      ((contDiffOn_coefficientPullback_homeomorph_symm (ψ j).open_source hK1 (hb j)
+      ((Curvature.Coordinates.MetricJet.contDiffOn_coefficientPullback_homeomorph_symm (ψ j).open_source hK1 (hb j)
         (hκ j).2 hmaps).contDiffAt ((ψ j).open_source.mem_nhds hy)).of_le h2
-    have hcar := coefficientSectional_eq_of_span_eq hcd
+    have hcar := Curvature.Coordinates.MetricJet.coefficientSectional_eq_of_span_eq hcd
       (Filter.eventually_of_mem ((ψ j).open_source.mem_nhds hy)
-        (coefficientPullback_symm (hbsymm j) hmaps))
-      (isCoercive_coefficientPullback (hbco j) hmaps hinvκ _ hy)
+        (Curvature.Coordinates.MetricJet.coefficientPullback_symm (hbsymm j) hmaps))
+      (Curvature.Coordinates.MetricJet.isCoercive_coefficientPullback (hbco j) hmaps hinvκ _ hy)
       (by
         let f : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x
         have hf : Function.Injective f := hθli.injective
@@ -669,4 +668,4 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
       (span_pair_map_eq (E := E) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x) hspan)
     exact ⟨hvu', hcar, (hB7 j x hx v' u').symm.trans (hcar.trans (hB7 j x hx v u))⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

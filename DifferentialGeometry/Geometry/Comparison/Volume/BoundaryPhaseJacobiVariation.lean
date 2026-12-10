@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -31,7 +31,7 @@ theorem boundaryFlowJacobi_smooth (g : SmoothRiemannianMetric I N)
   change ContMDiffAt 𝓘(ℝ) I.tangent ∞
     (fun t => (⟨(g.geodesicFlow (σ 0) t).proj,
       mfderiv 𝓘(ℝ) I (fun s => (g.geodesicFlow (σ s) t).proj) 0 1⟩ : TangentBundle I N)) t₀
-  exact DifferentialGeometry.Geometry.Riemannian.Geodesic.contMDiffAt_geodesicFlowVariation
+  exact DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.contMDiffAt_geodesicFlowVariation
     g σ hσ t₀ ht₀
 
 theorem boundaryFlowJacobi_fiber_smooth (g : SmoothRiemannianMetric I N) (p : N)
@@ -50,7 +50,7 @@ theorem boundaryFlowJacobi_fiber_smooth (g : SmoothRiemannianMetric I N) (p : N)
     simpa only [σ, zero_smul, add_zero] using ht₀
   exact boundaryFlowJacobi_smooth g σ hσ t₀ hdom
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end
@@ -63,9 +63,9 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -112,7 +112,7 @@ theorem boundary_phase_local_variation_jacobi (g : SmoothRiemannianMetric I N)
   intro t ht
   exact ⟨boundaryFlowJacobiAt g ζ hζ t ht, boundaryFlowJacobi_smooth g ζ hζ t ht⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section
 
@@ -122,10 +122,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -219,6 +219,6 @@ theorem boundary_original_phase_angular_jacobi (g : SmoothRiemannianMetric I M)
   have hderApplied := congrArg (fun A : ℝ →L[ℝ] E => A (1 : ℝ)) hder
   exact ⟨hdom, hpoint, hchain.symm.trans hderApplied⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end

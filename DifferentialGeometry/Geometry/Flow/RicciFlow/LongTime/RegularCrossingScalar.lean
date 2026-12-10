@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHist
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,14 +13,15 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem scalar_stage_castSucc_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ)
@@ -57,7 +57,7 @@ theorem eventually_centerScalar_lt_of_regularCrossing (H : ObservedHistory.{u})
   exact ht
 
 theorem hanchor0_driver_of_kernel_comparable (Hs : ℕ → ObservedHistory.{u})
-    {K : ℕ → RetainedCoreHistory.{u}} (hHs : Hs = fun n => (K n).toHistory)
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} (hHs : Hs = fun n => (K n).toHistory)
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
     {j : ∀ n, Fin (K n).eventCount} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     (hjt : ∀ n, (K n).time (j n).castSucc < (ts n : ℝ))
@@ -104,6 +104,6 @@ theorem exists_badTime_comparable (H : ObservedHistory.{u}) (i : Fin H.eventCoun
   exact (hbad.and_eventually
     (H.eventually_centerScalar_lt_of_regularCrossing i hcross hlt)).exists
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

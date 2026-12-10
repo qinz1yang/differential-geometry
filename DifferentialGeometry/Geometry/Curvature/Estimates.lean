@@ -13,8 +13,8 @@ public section
 
 noncomputable section
 
-open _root_.Bundle _root_.Filter _root_.Set _root_.DifferentialGeometry.Tensor0SBundle
-open _root_.DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle _root_.Filter _root_.Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open _root_.DifferentialGeometry.Geometry.Curvature
 open _root_.DifferentialGeometry.Geometry.Connection
 open _root_.DifferentialGeometry.Geometry.Operator
@@ -29,8 +29,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private theorem continuous_tensor_eval_time
     {s : ℕ} {K : Set ℝ}
-    (A : (t : ℝ) → (x : M) → Tensor0SSpace s I x)
-    (hA : tensor0SFamilyContinuousOnSet s K A)
+    (A : (t : ℝ) → (x : M) → TensorField.Tensor0SSpace s I x)
+    (hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet s K A)
     (x : M) (v : Fin s → TangentSpace I x) :
     Continuous (fun t : K => A t x v) := by
   exact hA.eval_continuous continuous_subtype_val (fun t => t.2) continuous_const
@@ -38,20 +38,20 @@ private theorem continuous_tensor_eval_time
 
 private theorem continuous_metric_inner_time
     {K : Set ℝ} (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : tensor0SFamilyContinuousOnSet 2 K (fun t x => metricTensorField (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 K (fun t x => MetricCompatibility.Tensor.metricTensorField (g t) x))
     (x : M) (v w : TangentSpace I x) :
     Continuous (fun t : K => (g t).inner x v w) := by
-  simpa only [metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+  simpa only [MetricCompatibility.Tensor.metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one] using
-    continuous_tensor_eval_time (fun t x => metricTensorField (g t) x) hg x ![v, w]
+    continuous_tensor_eval_time (fun t x => MetricCompatibility.Tensor.metricTensorField (g t) x) hg x ![v, w]
 
 private theorem continuous_chartInvGram_time
     {K : Set ℝ} (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : tensor0SFamilyContinuousOnSet 2 K (fun t x => metricTensorField (g t) x))
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 K (fun t x => MetricCompatibility.Tensor.metricTensorField (g t) x))
     (x : M) :
     Continuous (fun t : K => chartInvGramMatrix (g t) x x) := by
   let G : K → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun t => chartGramMatrix (g t) x x
+    fun t => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g t) x x
   have hG : Continuous G := by
     apply continuous_pi
     intro i
@@ -61,7 +61,7 @@ private theorem continuous_chartInvGram_time
       (chartBasisVecFiber (I := I) x i x) (chartBasisVecFiber (I := I) x j x)
   have hd : ∀ t : K, (G t).det ≠ 0 := by
     intro t
-    exact ne_of_gt (chartGramMatrix_det_pos (g t) x
+    exact ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (g t) x
       (mem_baseSet_trivializationAt E (TangentSpace I) x))
   rw [continuous_iff_continuousAt]
   intro t
@@ -75,13 +75,13 @@ private theorem continuous_chartInvGram_time
 
 private theorem continuous_normSq0S_time
     {s : ℕ} {K : Set ℝ} (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : tensor0SFamilyContinuousOnSet 2 K (fun t x => metricTensorField (g t) x))
-    (x : M) (A : ℝ → Tensor0SSpace s I x)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 K (fun t x => MetricCompatibility.Tensor.metricTensorField (g t) x))
+    (x : M) (A : ℝ → TensorField.Tensor0SSpace s I x)
     (hA : ∀ v : Fin s → TangentSpace I x, Continuous (fun t : K => A t v)) :
     Continuous (fun t : K => normSq0S (g t) x s (A t)) := by
   rw [continuous_iff_continuousAt]
   intro t₀
-  apply tendsto_normSq0S_of_chart_components
+  apply DifferentialGeometry.Geometry.Metric.Family.tendsto_normSq0S_of_chart_components
     (fun t : K => g t) (g t₀) x (fun t : K => A t) (A t₀)
   · intro i j
     exact (continuous_metric_inner_time g hg x
@@ -92,10 +92,10 @@ private theorem continuous_normSq0S_time
 
 theorem continuous_rmDiffSq
     {K : Set ℝ} (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)
-    (hg₁ : tensor0SFamilyContinuousOnSet 2 K (fun t x => metricTensorField (g₁ t) x))
-    (hg₂ : tensor0SFamilyContinuousOnSet 2 K (fun t x => metricTensorField (g₂ t) x))
-    (hR₁ : tensor0SFamilyContinuousOnSet 4 K (fun t x => metricRm04At (g₁ t) x))
-    (hR₂ : tensor0SFamilyContinuousOnSet 4 K (fun t x => metricRm04At (g₂ t) x))
+    (hg₁ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 K (fun t x => MetricCompatibility.Tensor.metricTensorField (g₁ t) x))
+    (hg₂ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 K (fun t x => MetricCompatibility.Tensor.metricTensorField (g₂ t) x))
+    (hR₁ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 4 K (fun t x => metricRm04At (g₁ t) x))
+    (hR₂ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 4 K (fun t x => metricRm04At (g₂ t) x))
     (x : M) :
     Continuous (fun t : K => rmDiffSq (g₁ t) (g₂ t) x) := by
   classical
@@ -126,10 +126,10 @@ theorem continuous_rmDiffSq
 
 theorem tendsto_rmDiffSq_of_metricTensor_continuous
     {K : Set ℝ} (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)
-    (hg₁ : tensor0SFamilyContinuousOnSet 2 K (fun t x => metricTensorField (g₁ t) x))
-    (hg₂ : tensor0SFamilyContinuousOnSet 2 K (fun t x => metricTensorField (g₂ t) x))
-    (hR₁ : tensor0SFamilyContinuousOnSet 4 K (fun t x => metricRm04At (g₁ t) x))
-    (hR₂ : tensor0SFamilyContinuousOnSet 4 K (fun t x => metricRm04At (g₂ t) x))
+    (hg₁ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 K (fun t x => MetricCompatibility.Tensor.metricTensorField (g₁ t) x))
+    (hg₂ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 K (fun t x => MetricCompatibility.Tensor.metricTensorField (g₂ t) x))
+    (hR₁ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 4 K (fun t x => metricRm04At (g₁ t) x))
+    (hR₂ : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 4 K (fun t x => metricRm04At (g₂ t) x))
     {a : ℝ} (ha : a ∈ K) (hinit : g₁ a = g₂ a) (x : M) :
     Tendsto (fun t => rmDiffSq (g₁ t) (g₂ t) x) (𝓝[K] a) (𝓝 0) := by
   have hc : ContinuousOn (fun t => rmDiffSq (g₁ t) (g₂ t) x) K :=
@@ -206,9 +206,9 @@ theorem normSq_ricciDrift_le (g : SmoothRiemannianMetric I M) (x : M) :
         (normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) *
           normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
   let L :=
-    lowerTri (I := I) (metricRicciAt (I := I) g x)
+    TensorField.lowerTri (I := I) (metricRicciAt (I := I) g x)
       (riemannOp (metricCov (I := I) g) x)
-  have hL0 := normSq0S_lowerTri_le (I := I) g
+  have hL0 := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.normSq0S_lowerTri_le (I := I) g
     (metricRicciAt (I := I) g x)
     (riemannOp (metricCov (I := I) g) x)
   rw [lowerTri_riemannOp_self_eq_metricRm04At] at hL0

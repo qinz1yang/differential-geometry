@@ -6,8 +6,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open scoped ContDiff
 
@@ -121,5 +121,5 @@ theorem contDiffOn_finiteSelection_apply
       change ContDiffOn ℝ ∞ (g s) U
       exact hg s
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

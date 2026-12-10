@@ -26,13 +26,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -41,11 +39,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private theorem ambient_time_jet_chart_eq_local
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
-    {D : RealTimeInterval} (T : SolutionFamily (I := I) (M := U)) (hT : IsSolutionOn T D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U)) (hT : IsSolutionOn T D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b) (ht : t ≤ b)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hmetric : ∀ s, T.metric s = (g s).restrictOpen (I := I) U)
-    (B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (B : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (hBzero : ∀ s, B 0 s = metricTensorField (g s))
     (hB : ∀ q s, s ≤ b → ∀ x : M,
       HasDerivWithinAt (fun u => B q u x) (B (q + 1) s x) (Iic b) s)
@@ -54,7 +52,7 @@ private theorem ambient_time_jet_chart_eq_local
     B q t (x : M) (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)) =
       (iteratedDerivWithin q (fun s => metricTensorField (T.metric s) x) (Iic b) t)
         (fun j => chartBasisVecFiber (I := I) p (slots j) x) := by
-  obtain ⟨C, hCzero, hC⟩ := exists_ancient_ordinary_metric_time_jets T hT hcarrier hregular
+  obtain ⟨C, hCzero, hC⟩ := Evolution.Metric.exists_ancient_ordinary_metric_time_jets T hT hcarrier hregular
   let vM : Fin 2 → TangentSpace I (x : M) :=
     fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)
   let vU : Fin 2 → TangentSpace I x := fun j => chartBasisVecFiber (I := I) p (slots j) x
@@ -75,7 +73,7 @@ private theorem ambient_time_jet_chart_eq_local
       _ = (T.metric s).inner x (vU 0) (vU 1) := by
         rw [hmetric, SmoothRiemannianMetric.restrictOpen_inner]
         dsimp only [vM, vU]
-        rw [chartBasisVecFiber_open U p x hx, chartBasisVecFiber_open U p x hx]
+        rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartBasisVecFiber_open U p x hx, DifferentialGeometry.Geometry.Metric.Coordinates.chartBasisVecFiber_open U p x hx]
       _ = C 0 s x vU := by rw [hCzero, metricTensorField_apply]
   have heq : f q t = h q t :=
     (DifferentialGeometry.Analysis.derivWithin_tower_eq f h
@@ -88,13 +86,13 @@ private theorem ambient_time_jet_chart_eq_local
 
 private theorem ambient_time_jet_chart_eq_local_on_closedWindow
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
-    {D : RealTimeInterval} (T : SolutionFamily (I := I) (M := U)) (hT : IsSolutionOn T D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U)) (hT : IsSolutionOn T D)
     {a c b t : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (ht : t ∈ Icc c b)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hmetric : ∀ s, T.metric s = (g s).restrictOpen (I := I) U)
-    (B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (B : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (hBzero : ∀ s, B 0 s = metricTensorField (g s))
     (hB : ∀ q s, s ∈ Icc c b → ∀ x : M,
       HasDerivWithinAt (fun u => B q u x) (B (q + 1) s x) (Icc c b) s)
@@ -124,7 +122,7 @@ private theorem ambient_time_jet_chart_eq_local_on_closedWindow
       _ = (T.metric s).inner x (vU 0) (vU 1) := by
         rw [hmetric, SmoothRiemannianMetric.restrictOpen_inner]
         dsimp only [vM, vU]
-        rw [chartBasisVecFiber_open U p x hx, chartBasisVecFiber_open U p x hx]
+        rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartBasisVecFiber_open U p x hx, DifferentialGeometry.Geometry.Metric.Coordinates.chartBasisVecFiber_open U p x hx]
       _ = C 0 s x vU := by rw [hCzero, metricTensorField_apply]
   have heq : f q t = h q t :=
     (DifferentialGeometry.Analysis.derivWithin_tower_eq f h
@@ -139,14 +137,12 @@ end
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -156,9 +152,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [BoundarylessManifold I M] in
 private theorem uniform_metric_time_jets_on_compact_closedWindow
-    {D : ℕ → RealTimeInterval} {D₀ : RealTimeInterval}
-    (S : (n : ℕ) → SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) (D n))
-    (S₀ : SolutionFamily (I := I) (M := M)) (hS₀ : IsSolutionOn S₀ D₀)
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} {D₀ : Analysis.TimeInterval.RealTimeInterval}
+    (S : (n : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) (D n))
+    (S₀ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS₀ : IsSolutionOn S₀ D₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : ∀ n, Icc a b ⊆ (D n).carrier) (hregular : ∀ n, Ioo a b ⊆ (D n).regular)
     (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)
@@ -166,8 +162,8 @@ private theorem uniform_metric_time_jets_on_compact_closedWindow
     {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ∀ K : Set E, IsCompact K → K ⊆ U →
       ∀ r : ℕ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) ((S n).metric t) p i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (S₀.metric t) p i j) y‖ ≤ ε)
+        ‖iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) ((S n).metric t) p i j) y -
+          iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S₀.metric t) p i j) y‖ ≤ ε)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
     (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
@@ -179,7 +175,7 @@ private theorem uniform_metric_time_jets_on_compact_closedWindow
           (iteratedDerivWithin q
             (fun s => metricTensorField (S₀.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
             (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y‖ ≤ ε := by
-  let D' := RealTimeInterval.closed a b (hac.trans hcb).le
+  let D' := Analysis.TimeInterval.RealTimeInterval.closed a b (hac.trans hcb).le
   exact uniform_ordinary_metric_jets_on_compact_time_of_closed_interval
     (fun n => (S n))
     (fun n => isSolutionOn_timeRestrict (D' := D') (hS n) (hslab n) (hregular n))
@@ -190,12 +186,11 @@ end
 
 section
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -206,11 +201,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private theorem ambient_time_jet_eq_in_restricted_chart
     (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-    {D : RealTimeInterval} (T : SolutionFamily (I := I) (M := V)) (hT : IsSolutionOn T D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V)) (hT : IsSolutionOn T D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b) (ht : t ≤ b)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hmetric : ∀ s, T.metric s = (g s).restrictOpen (I := I) V)
-    (B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (B : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (hBzero : ∀ s, B 0 s = metricTensorField (g s))
     (hB : ∀ q s, s ≤ b → ∀ x : M,
       HasDerivWithinAt (fun u => B q u x) (B (q + 1) s x) (Iic b) s)
@@ -236,14 +231,14 @@ private theorem ambient_time_jet_eq_in_restricted_chart
 
 theorem local_extensions_uniform_mixed_coordinate_jets
     (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-    {D : RealTimeInterval} (T : ℕ → SolutionFamily (I := I) (M := V))
+    {D : Analysis.TimeInterval.RealTimeInterval} (T : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V))
     (hT : ∀ n, IsSolutionOn (T n) D)
-    (L : SolutionFamily (I := I) (M := M)) (hL : IsSolutionOn L D)
+    (L : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hL : IsSolutionOn L D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (G : ℕ → ℝ → SmoothRiemannianMetric I M)
     (hmetric : ∀ n s, (T n).metric s = (G n s).restrictOpen (I := I) V)
-    (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (C : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (B : ℕ → ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (C : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
     (hCzero : ∀ s, C 0 s = metricTensorField (L.metric s))
     (hB : ∀ n q s, s ≤ b → ∀ x : M,
@@ -254,8 +249,8 @@ theorem local_extensions_uniform_mixed_coordinate_jets
     {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ∀ K : Set E, IsCompact K → K ⊆ U →
       ∀ r : ℕ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G n t) (p : M) i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.metric t) (p : M) i j) y‖ ≤ ε)
+        ‖iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G n t) (p : M) i j) y -
+          iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L.metric t) (p : M) i j) y‖ ≤ ε)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
     (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
@@ -267,36 +262,36 @@ theorem local_extensions_uniform_mixed_coordinate_jets
   have hL₀ : IsSolutionOn L₀ D := isSolutionOn_restrictOpen L hL V
   have hgramEq (g : SmoothRiemannianMetric I M) (m : ℕ)
       (i' j' : Fin (Module.finrank ℝ E)) {y : E} (hy : y ∈ U) :
-      iteratedFDeriv ℝ m (chartGramOnE (I := I) (g.restrictOpen (I := I) V) p i' j') y =
-        iteratedFDeriv ℝ m (chartGramOnE (I := I) g (p : M) i' j') y := by
-    have hh : chartGramOnE (I := I) (g.restrictOpen (I := I) V) p i' j' =ᶠ[𝓝 y]
-        chartGramOnE (I := I) g (p : M) i' j' :=
+      iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g.restrictOpen (I := I) V) p i' j') y =
+        iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g (p : M) i' j') y := by
+    have hh : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g.restrictOpen (I := I) V) p i' j' =ᶠ[𝓝 y]
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g (p : M) i' j' :=
       Filter.eventuallyEq_of_mem (hU.mem_nhds hy)
-        (fun z hz => chartGramOnE_restrictOpen_on_target g V p (hUt hz) i' j')
+        (fun z hz => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_restrictOpen_on_target g V p (hUt hz) i' j')
     exact (hh.iteratedFDeriv ℝ m).self_of_nhds
   have hlocalGram (i j : Fin (Module.finrank ℝ E)) (Q : Set E) (hQ : IsCompact Q)
       (hQU : Q ⊆ U) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
-        ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) ((T n).metric t) p i j) y -
-          iteratedFDeriv ℝ m (chartGramOnE (I := I) (L₀.metric t) p i j) y‖ ≤ ε := by
+        ‖iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) ((T n).metric t) p i j) y -
+          iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L₀.metric t) p i j) y‖ ≤ ε := by
     obtain ⟨N, hN⟩ := hgram i j Q hQ hQU m ε hε
     refine ⟨N, fun n hn t ht y hy => ?_⟩
     rw [hmetric n t]
-    change ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) ((G n t).restrictOpen (I := I) V) p i j) y -
-      iteratedFDeriv ℝ m (chartGramOnE (I := I) ((L.metric t).restrictOpen (I := I) V) p i j) y‖ ≤ ε
+    change ‖iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) ((G n t).restrictOpen (I := I) V) p i j) y -
+      iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) ((L.metric t).restrictOpen (I := I) V) p i j) y‖ ≤ ε
     rw [hgramEq (G n t) m i j (hQU hy), hgramEq (L.metric t) m i j (hQU hy)]
     exact hN n hn t ht y hy
-  let coords (A : Tensor0SField (I := I) (M := M) (n := ∞) 2) (z : E) : ℝ :=
+  let coords (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2) (z : E) : ℝ :=
     A ((extChartAt I (p : M)).symm z)
       (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) ((extChartAt I (p : M)).symm z))
-  let actual (R : SolutionFamily (I := I) (M := V)) (s : ℝ) (z : E) : ℝ :=
+  let actual (R : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V)) (s : ℝ) (z : E) : ℝ :=
     (iteratedDerivWithin q
       (fun t => metricTensorField (R.metric t) ((extChartAt I p).symm z)) (Iic b) s)
       (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))
-  have hjetEq (R : SolutionFamily (I := I) (M := V)) (hR : IsSolutionOn R D)
+  have hjetEq (R : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V)) (hR : IsSolutionOn R D)
       (g : ℝ → SmoothRiemannianMetric I M)
       (hg : ∀ s, R.metric s = (g s).restrictOpen (I := I) V)
-      (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+      (A : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
       (hA₀ : ∀ s, A 0 s = metricTensorField (g s))
       (hA : ∀ k s, s ≤ b → ∀ x : M,
         HasDerivWithinAt (fun u => A k u x) (A (k + 1) s x) (Iic b) s)
@@ -319,13 +314,13 @@ theorem local_extensions_uniform_mixed_coordinate_jets
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private theorem ambient_time_jet_eq_in_restricted_chart_on_closedWindow
     (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-    {D : RealTimeInterval} (T : SolutionFamily (I := I) (M := V)) (hT : IsSolutionOn T D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V)) (hT : IsSolutionOn T D)
     {a c b t : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (ht : t ∈ Icc c b)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hmetric : ∀ s, T.metric s = (g s).restrictOpen (I := I) V)
-    (B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (B : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (hBzero : ∀ s, B 0 s = metricTensorField (g s))
     (hB : ∀ q s, s ∈ Icc c b → ∀ x : M,
       HasDerivWithinAt (fun u => B q u x) (B (q + 1) s x) (Icc c b) s)
@@ -351,17 +346,17 @@ private theorem ambient_time_jet_eq_in_restricted_chart_on_closedWindow
 
 theorem local_extensions_uniform_mixed_coordinate_jets_on_closedWindow
     (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-    {D : ℕ → RealTimeInterval} {D₀ : RealTimeInterval}
-    (T : (n : ℕ) → SolutionFamily (I := I) (M := V))
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} {D₀ : Analysis.TimeInterval.RealTimeInterval}
+    (T : (n : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V))
     (hT : ∀ n, IsSolutionOn (T n) (D n))
-    (L : SolutionFamily (I := I) (M := M)) (hL : IsSolutionOn L D₀)
+    (L : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hL : IsSolutionOn L D₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : ∀ n, Icc a b ⊆ (D n).carrier) (hregular : ∀ n, Ioo a b ⊆ (D n).regular)
     (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)
     (G : ℕ → ℝ → SmoothRiemannianMetric I M)
     (hmetric : ∀ n s, (T n).metric s = (G n s).restrictOpen (I := I) V)
-    (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (C : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (B : ℕ → ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (C : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
     (hCzero : ∀ s, C 0 s = metricTensorField (L.metric s))
     (hB : ∀ n q s, s ∈ Icc c b → ∀ x : M,
@@ -372,8 +367,8 @@ theorem local_extensions_uniform_mixed_coordinate_jets_on_closedWindow
     {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ∀ K : Set E, IsCompact K → K ⊆ U →
       ∀ r : ℕ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G n t) (p : M) i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.metric t) (p : M) i j) y‖ ≤ ε)
+        ‖iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G n t) (p : M) i j) y -
+          iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L.metric t) (p : M) i j) y‖ ≤ ε)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
     (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
@@ -385,37 +380,37 @@ theorem local_extensions_uniform_mixed_coordinate_jets_on_closedWindow
   have hL₀ : IsSolutionOn L₀ D₀ := isSolutionOn_restrictOpen L hL V
   have hgramEq (g : SmoothRiemannianMetric I M) (m : ℕ)
       (i' j' : Fin (Module.finrank ℝ E)) {y : E} (hy : y ∈ U) :
-      iteratedFDeriv ℝ m (chartGramOnE (I := I) (g.restrictOpen (I := I) V) p i' j') y =
-        iteratedFDeriv ℝ m (chartGramOnE (I := I) g (p : M) i' j') y := by
-    have hh : chartGramOnE (I := I) (g.restrictOpen (I := I) V) p i' j' =ᶠ[𝓝 y]
-        chartGramOnE (I := I) g (p : M) i' j' :=
+      iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g.restrictOpen (I := I) V) p i' j') y =
+        iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g (p : M) i' j') y := by
+    have hh : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g.restrictOpen (I := I) V) p i' j' =ᶠ[𝓝 y]
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g (p : M) i' j' :=
       Filter.eventuallyEq_of_mem (hU.mem_nhds hy)
-        (fun z hz => chartGramOnE_restrictOpen_on_target g V p (hUt hz) i' j')
+        (fun z hz => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_restrictOpen_on_target g V p (hUt hz) i' j')
     exact (hh.iteratedFDeriv ℝ m).self_of_nhds
   have hlocalGram (i j : Fin (Module.finrank ℝ E)) (Q : Set E) (hQ : IsCompact Q)
       (hQU : Q ⊆ U) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
-        ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) ((T n).metric t) p i j) y -
-          iteratedFDeriv ℝ m (chartGramOnE (I := I) (L₀.metric t) p i j) y‖ ≤ ε := by
+        ‖iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) ((T n).metric t) p i j) y -
+          iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (L₀.metric t) p i j) y‖ ≤ ε := by
     obtain ⟨N, hN⟩ := hgram i j Q hQ hQU m ε hε
     refine ⟨N, fun n hn t ht y hy => ?_⟩
     rw [hmetric n t]
-    change ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) ((G n t).restrictOpen (I := I) V) p i j) y -
-      iteratedFDeriv ℝ m (chartGramOnE (I := I) ((L.metric t).restrictOpen (I := I) V) p i j) y‖ ≤ ε
+    change ‖iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) ((G n t).restrictOpen (I := I) V) p i j) y -
+      iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) ((L.metric t).restrictOpen (I := I) V) p i j) y‖ ≤ ε
     rw [hgramEq (G n t) m i j (hQU hy), hgramEq (L.metric t) m i j (hQU hy)]
     exact hN n hn t ht y hy
-  let coords (A : Tensor0SField (I := I) (M := M) (n := ∞) 2) (z : E) : ℝ :=
+  let coords (A : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2) (z : E) : ℝ :=
     A ((extChartAt I (p : M)).symm z)
       (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) ((extChartAt I (p : M)).symm z))
-  let actual (R : SolutionFamily (I := I) (M := V)) (s : ℝ) (z : E) : ℝ :=
+  let actual (R : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V)) (s : ℝ) (z : E) : ℝ :=
     (iteratedDerivWithin q
       (fun t => metricTensorField (R.metric t) ((extChartAt I p).symm z)) (Icc c b) s)
       (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))
-  have hjetEq {D' : RealTimeInterval} (R : SolutionFamily (I := I) (M := V))
+  have hjetEq {D' : Analysis.TimeInterval.RealTimeInterval} (R : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V))
       (hR : IsSolutionOn R D') (hcarR : Icc a b ⊆ D'.carrier) (hregR : Ioo a b ⊆ D'.regular)
       (g : ℝ → SmoothRiemannianMetric I M)
       (hg : ∀ s, R.metric s = (g s).restrictOpen (I := I) V)
-      (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+      (A : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
       (hA₀ : ∀ s, A 0 s = metricTensorField (g s))
       (hA : ∀ k s, s ∈ Icc c b → ∀ x : M,
         HasDerivWithinAt (fun u => A k u x) (A (k + 1) s x) (Icc c b) s)

@@ -13,14 +13,13 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivativ
 
 section
 
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Analysis.Sobolev.HebeyBlock
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -59,18 +58,18 @@ theorem fibrewise_gram_twist_estimate
   · simp
   · simp
 
-end DifferentialGeometry.Analysis.Sobolev.HebeyBlock
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence
 
 end
 
 section
 
-namespace DifferentialGeometry.Analysis.Sobolev.Tensor
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence
 
-open _root_.Bundle DifferentialGeometry.Integral.Measure
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -87,10 +86,10 @@ theorem tensorPouSobolevHsNorm_equiv_tensorPouSobolevNorm
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧
       ∀ T : SmoothCcTensor g r s,
-        c * (tensorPouSobolevNorm (I := I) (M := M) g k T).toReal ≤
-            (tensorPouSobolevHsNorm (I := I) (M := M) g k T).toReal ∧
-          (tensorPouSobolevHsNorm (I := I) (M := M) g k T).toReal ≤
-            C * (tensorPouSobolevNorm (I := I) (M := M) g k T).toReal := by
+        c * (Sobolev.Tensor.tensorPouSobolevNorm (I := I) (M := M) g k T).toReal ≤
+            (Sobolev.Tensor.tensorPouSobolevHsNorm (I := I) (M := M) g k T).toReal ∧
+          (Sobolev.Tensor.tensorPouSobolevHsNorm (I := I) (M := M) g k T).toReal ≤
+            C * (Sobolev.Tensor.tensorPouSobolevNorm (I := I) (M := M) g k T).toReal := by
   match k with
   | 0 =>
     exact fibrewise_gram_twist_estimate (I := I) (M := M) g r s
@@ -113,9 +112,9 @@ theorem tensorPouSobolevHsNorm_equiv_tensorPouSobolevNorm
     have hc_le_C : c ≤ C := le_trans hc_le_one (le_trans hMc_ge_one hMc_le_C)
     refine ⟨c, C, hc_pos, hc_le_C, ?_⟩
     intro T
-    set P : ℝ := (tensorPouSobolevNorm (I := I) (M := M) g (k' + 1) T).toReal
+    set P : ℝ := (Sobolev.Tensor.tensorPouSobolevNorm (I := I) (M := M) g (k' + 1) T).toReal
       with hP_def
-    set Hs : ℝ := (tensorPouSobolevHsNorm (I := I) (M := M) g (k' + 1) T).toReal
+    set Hs : ℝ := (Sobolev.Tensor.tensorPouSobolevHsNorm (I := I) (M := M) g (k' + 1) T).toReal
       with hHs_def
     have hP_nn : 0 ≤ P := by rw [hP_def]; exact ENNReal.toReal_nonneg
     have hHs_nn : 0 ≤ Hs := by rw [hHs_def]; exact ENNReal.toReal_nonneg
@@ -147,37 +146,35 @@ theorem tensorPouSobolevHsNorm_one_equiv_tensorPouSobolevNorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧
       ∀ T : SmoothCcTensor g r s,
-        c * (tensorPouSobolevNorm (I := I) (M := M) g 1 T).toReal ≤
-            (tensorPouSobolevHsNorm (I := I) (M := M) g 1 T).toReal ∧
-          (tensorPouSobolevHsNorm (I := I) (M := M) g 1 T).toReal ≤
-            C * (tensorPouSobolevNorm (I := I) (M := M) g 1 T).toReal :=
+        c * (Sobolev.Tensor.tensorPouSobolevNorm (I := I) (M := M) g 1 T).toReal ≤
+            (Sobolev.Tensor.tensorPouSobolevHsNorm (I := I) (M := M) g 1 T).toReal ∧
+          (Sobolev.Tensor.tensorPouSobolevHsNorm (I := I) (M := M) g 1 T).toReal ≤
+            C * (Sobolev.Tensor.tensorPouSobolevNorm (I := I) (M := M) g 1 T).toReal :=
   tensorPouSobolevHsNorm_equiv_tensorPouSobolevNorm (I := I) (M := M) g r s 1
 
-end DifferentialGeometry.Analysis.Sobolev.Tensor
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence
 
 end
 
 section
 
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
-namespace SobolevScale
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -205,8 +202,8 @@ theorem tensorPouSobolevHs_order2_equiv_pouSobolev
 
 def tensorHsOrder2IsometryEquivTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    TensorHs (I := I) (M := M) g r s 2 ≃ₗᵢ[ℝ] TensorL2 r s g :=
-  (tensorHsEquivOfFractionalPower (I := I) (M := M)
+    TensorHs (I := I) (M := M) g r s 2 ≃ₗᵢ[ℝ] Integration.L2.Hilbert.TensorL2 r s g :=
+  (Basic.tensorHsEquivOfFractionalPower (I := I) (M := M)
       (g := g) (r := r) (s := s) 2 0).trans
     (tensorHsZeroEquivL2 (I := I) (M := M)
       (DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
@@ -241,7 +238,7 @@ private lemma smoothCcTensorHs2_norm_eq
         TensorPouSobolevHilbert g r s 2)‖ =
       ‖(⟨T⟩ : SmoothCcTensorHs g r s 2)‖ :=
     UniformSpace.Completion.norm_coe (⟨T⟩ : SmoothCcTensorHs g r s 2)
-  have h_eq : SmoothCcTensor.toHs (g := g) (r := r) (s := s) 2 T =
+  have h_eq : Sobolev.TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) 2 T =
       ((⟨T⟩ : SmoothCcTensorHs g r s 2) :
         TensorPouSobolevHilbert g r s 2) := rfl
   rw [h_eq] at h1
@@ -311,36 +308,33 @@ noncomputable def tensorPouSobolevHilbertOrder2ContinuousLinearEquivOfNormEquiv
       rw [hT_norm]
       exact h_equiv.2 T⟩
 
-end SobolevScale
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence
 
 end
 
 end
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
-namespace SobolevScale
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -352,7 +346,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 def order2ConnLapIterateL2Sum (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) : ℝ :=
   ∑ j ∈ Finset.range (2 + 1),
-    ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖
+    ‖SmoothCcTensor.toL2 (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem order2IterateNspec_nonneg (g : SmoothRiemannianMetric I M)
@@ -375,37 +369,37 @@ theorem exists_order2IterateNspec_le_tensorPouSobolevHsNorm
   have hCdrop_nn : ∀ j : ℕ, 0 ≤ Cdrop j := fun j =>
     (exists_rawConnLapIter_toHs_le_toHs (I := I) (M := M) g j 0).choose_spec.1
   have hCdrop_spec : ∀ (j : ℕ) (T : SmoothCcTensor g 0 2),
-      ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) 0
-          (rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤
-        Cdrop j * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖ := fun j T =>
+      ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) 0
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤
+        Cdrop j * ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖ := fun j T =>
     (exists_rawConnLapIter_toHs_le_toHs (I := I) (M := M) g j 0).choose_spec.2 T
   set Cj : ℕ → ℝ := fun j => Cl2 * Cdrop j with hCj_def
   have hCj_nn : ∀ j : ℕ, 0 ≤ Cj j := fun j => mul_nonneg hCl2_nn (hCdrop_nn j)
   have hterm : ∀ (j : ℕ), j ≤ 2 → ∀ T : SmoothCcTensor g 0 2,
-      ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤
+      ‖SmoothCcTensor.toL2 (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤
         Cj j * (tensorPouSobolevHsNorm (I := I) (M := M) g 2 T).toReal := by
     intro j hj T
     set N2 : ℝ := (tensorPouSobolevHsNorm (I := I) (M := M) g 2 T).toReal with hN2_def
     have hN2_nn : 0 ≤ N2 := ENNReal.toReal_nonneg
     have hstep2 :
-        ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤
-          Cl2 * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) 0
-            (rawTensorConnLapIter (I := I) g 0 2 j T)‖ :=
-      hCl2 (rawTensorConnLapIter (I := I) g 0 2 j T)
+        ‖SmoothCcTensor.toL2 (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤
+          Cl2 * ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) 0
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖ :=
+      hCl2 (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)
     have hstep3 :
-        ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) 0
-            (rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤
-          Cdrop j * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖ :=
+        ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) 0
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤
+          Cdrop j * ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖ :=
       hCdrop_spec j T
     have hstep4 :
-        ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖ ≤ N2 := by
+        ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖ ≤ N2 := by
       rw [hN2_def, ← tensorPouSobolevHilbert_norm_eq (I := I) (M := M) g 2 T]
       have h0j : (0 + j) ≤ 2 := by omega
       exact DifferentialGeometry.Analysis.Sobolev.toHs_norm_mono_order (I := I) (M := M) (g := g) (r := 0) (s := 2) h0j T
-    calc ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖
-        ≤ Cl2 * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) 0
-            (rawTensorConnLapIter (I := I) g 0 2 j T)‖ := hstep2
-      _ ≤ Cl2 * (Cdrop j * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖) :=
+    calc ‖SmoothCcTensor.toL2 (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖
+        ≤ Cl2 * ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) 0
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖ := hstep2
+      _ ≤ Cl2 * (Cdrop j * ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖) :=
             mul_le_mul_of_nonneg_left hstep3 hCl2_nn
       _ ≤ Cl2 * (Cdrop j * N2) :=
             mul_le_mul_of_nonneg_left
@@ -418,7 +412,7 @@ theorem exists_order2IterateNspec_le_tensorPouSobolevHsNorm
   have hN2_nn : 0 ≤ N2 := ENNReal.toReal_nonneg
   calc order2ConnLapIterateL2Sum (I := I) (M := M) g T
       = ∑ j ∈ Finset.range (2 + 1),
-          ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖ := rfl
+          ‖SmoothCcTensor.toL2 (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j T)‖ := rfl
     _ ≤ ∑ j ∈ Finset.range (2 + 1), Cj j * N2 := by
         refine Finset.sum_le_sum (fun j hj => ?_)
         exact hterm j (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) T
@@ -446,10 +440,10 @@ theorem exists_Order2NormEquivOnSmooth (g : SmoothRiemannianMetric I M) :
     exists_tensorPouSobolevHsNorm_le_order2IterateNspec (I := I) (M := M) g
   exact ⟨C₁, C₂, hC₁_nn, hC₂_nn, hC₁, hC₂⟩
 
-end SobolevScale
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence
 
 end

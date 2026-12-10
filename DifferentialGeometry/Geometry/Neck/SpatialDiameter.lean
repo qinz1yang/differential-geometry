@@ -15,19 +15,19 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 theorem exists_uniform_spatial_neck_core_diameter :
-    ∃ C : ℝ, 0 < C ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (x : M)
+    ∃ C : ℝ, 0 < C ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (eps : ℝ) (x : M)
       (nk : Geometry.Neck.SpatialNeck g eps x),
       ∀ v ∈ nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
         ∀ w ∈ nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
-          Geometry.Metric.metricDistance g v w ≤ C / Real.sqrt (metricScalarAt g x) := by
+          DifferentialGeometry.Geometry.Neck.metricDistance g v w ≤ C / Real.sqrt (metricScalarAt g x) := by
   obtain ⟨D, hD, hband⟩ := Geometry.Neck.exists_uniform_collar_band_diameter_of_axis (M := M)
   refine ⟨D + 40, by linarith, ?_⟩
   intro g eps x nk v hv w hw

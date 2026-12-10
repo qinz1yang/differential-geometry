@@ -39,26 +39,19 @@ import all Mathlib.Topology.Metrizable.Basic
 public section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter Topology DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Topology DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise norm_eq_sqrt_tensorInnerPointwise)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -78,10 +71,10 @@ lemma norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJet
       ∀ (p l : ℕ), l + p ≤ P →
         ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
           (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-          ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+          ∀ y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
             ‖iteratedFDeriv ℝ l
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-                  (iteratedCovGrad (I := I) g r s p X) α Idx Jdx) y‖ ≤
+                  (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s p X) α Idx Jdx) y‖ ≤
               C * euclideanChartComponentJetNormSum (I := I) (M := M) g r s X α (l + p) y := by
   obtain ⟨C, hC_nn, hC⟩ :=
     DifferentialGeometry.Analysis.Sobolev.norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
@@ -98,7 +91,7 @@ theorem euclideanChartComponentJetNormSum_le_fiberNormSum_uniform
           C * ∑ i ∈ Finset.range (N + 1),
             Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (s + i)
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-              ((iteratedCovGrad (I := I) g r s i D).toSection
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D).toSection
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) := by
   classical
   obtain ⟨Cpeel, hCpeel_nn, hCpeel⟩ :=
@@ -107,26 +100,26 @@ theorem euclideanChartComponentJetNormSum_le_fiberNormSum_uniform
       ∀ (D : SmoothCcTensor g r s) {z : EuclN},
         z ∈ chartPouKernel (I := I) (M := M) α →
         tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-          (iteratedCovGrad (I := I) g r s i D) α z ≤
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D) α z ≤
           Ci * Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (s + i)
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
-            ((iteratedCovGrad (I := I) g r s i D).toSection
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D).toSection
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))) := by
     intro i
     obtain ⟨Ci, hCi_nn, hCi⟩ :=
-      exists_zeroContentR_le_fiberNorm_on_pouKernel (I := I) (M := M) g r (s + i) α
+      Sobolev.Embedding.Tensor.exists_zeroContentR_le_fiberNorm_on_pouKernel (I := I) (M := M) g r (s + i) α
     refine ⟨Ci, hCi_nn, fun D {z} hz => ?_⟩
-    refine (hCi (iteratedCovGrad (I := I) g r s i D) hz).trans ?_
+    refine (hCi (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D) hz).trans ?_
     refine mul_le_mul_of_nonneg_left (le_of_eq ?_) hCi_nn
     let : Bundle.RiemannianBundle (fun w : M => TensorRSSpace r (s + i) I w) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r (s + i)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
-      ((iteratedCovGrad (I := I) g r s i D).toSection
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D).toSection
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))]
     exact norm_eq_sqrt_tensorInnerPointwise (I := I) (M := M) g r (s + i)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
-      ((iteratedCovGrad (I := I) g r s i D).toSection
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D).toSection
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
   choose Cfib hCfib_nn hCfib using h_fib
   set Cfibmax : ℝ := (Finset.range (N + 1)).sup' (by simp) Cfib with hCfibmax_def
@@ -140,14 +133,14 @@ theorem euclideanChartComponentJetNormSum_le_fiberNormSum_uniform
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   set Fib : ℕ → ℝ := fun i =>
     Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (s + i) b
-      ((iteratedCovGrad (I := I) g r s i D).toSection b)) with hFib_def
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D).toSection b)) with hFib_def
   have hFib_nn : ∀ i, 0 ≤ Fib i := fun i => Real.sqrt_nonneg _
   set FibSum : ℝ := ∑ i ∈ Finset.range (N + 1), Fib i with hFibSum_def
   have hFibSum_nn : 0 ≤ FibSum := Finset.sum_nonneg fun i _ => hFib_nn i
-  have hyK' : y ∈ chartImagePOUTsupport (I := I) (M := M) α := hyK
+  have hyK' : y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α := hyK
   have h_zc : ∀ i ∈ Finset.range (N + 1),
       tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-        (iteratedCovGrad (I := I) g r s i D) α y ≤ Cfibmax * Fib i := by
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D) α y ≤ Cfibmax * Fib i := by
     intro i hi
     have hiN : i < N + 1 := Finset.mem_range.mp hi
     have hzc := hCfib i D hyK
@@ -169,15 +162,15 @@ theorem euclideanChartComponentJetNormSum_le_fiberNormSum_uniform
       intro m hm
       have hmN : m ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
       have hpeel := hCpeel D m hmN 0 (by omega) q'.1 q'.2 y hyK'
-      have h0eq : (iteratedCovGrad (I := I) g r s 0 D) = D :=
-        DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_zero (I := I) g r s D
+      have h0eq : (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s 0 D) = D :=
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero (I := I) g r s D
       rw [h0eq] at hpeel
       have hreindex : (∑ i ∈ Finset.range (m + 1),
             tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-              (iteratedCovGrad (I := I) g r s (0 + i) D) α y) =
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s (0 + i) D) α y) =
           ∑ i ∈ Finset.range (m + 1),
             tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad (I := I) g r s i D) α y := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D) α y := by
         refine Finset.sum_congr rfl (fun i _ => ?_)
         congr 1 <;> rw [Nat.zero_add]
       rw [hreindex] at hpeel
@@ -185,7 +178,7 @@ theorem euclideanChartComponentJetNormSum_le_fiberNormSum_uniform
       refine mul_le_mul_of_nonneg_left ?_ hCpeel_nn
       calc (∑ i ∈ Finset.range (m + 1),
             tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad (I := I) g r s i D) α y)
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D) α y)
           ≤ ∑ i ∈ Finset.range (m + 1), Cfibmax * Fib i :=
             Finset.sum_le_sum (fun i hi => h_zc i
               (Finset.mem_range.mpr (lt_of_lt_of_le (Finset.mem_range.mp hi)
@@ -224,18 +217,18 @@ lemma bareChartJetContent_le_sqrt_fiberNormSq_sum
           C * ∑ i ∈ Finset.range (N + 1),
             Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (s + i)
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-              ((iteratedCovGrad (I := I) g r s i D).toSection
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i D).toSection
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) := by
   obtain ⟨C, hC, h⟩ := euclideanChartComponentJetNormSum_le_fiberNormSum_uniform (I := I) (M := M) g r s α N
   exact ⟨C, hC, h D⟩
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_1 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_1 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (_P l : ℕ),
       ¬l ≤ l + 0 → False := by
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_2 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_2 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (s P p l : ℕ),
       l + (p + 1) ≤ P →
         ∀ (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)),
@@ -243,14 +236,14 @@ theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJ
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_3 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_3 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (s _P p l : ℕ)
       (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)),
         ¬l + 1 + p ≤ l + (p + 1) → False := by
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_4 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_4 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (s P p l : ℕ),
       l + (p + 1) ≤ P →
         ∀ (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)),
@@ -258,14 +251,14 @@ theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJ
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_5 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_5 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (s _P p l : ℕ)
       (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)),
         ∀ l' < l + 1, ¬l' ≤ l → False := by
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_6 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_6 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (s P p l : ℕ),
       l + (p + 1) ≤ P →
         ∀ (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)) (_l' : ℕ),
@@ -273,7 +266,7 @@ theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJ
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_7 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_7 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (s P p l : ℕ),
       l + (p + 1) ≤ P →
         ∀ (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)),
@@ -281,14 +274,14 @@ theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJ
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_8 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_8 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (s _P p l : ℕ)
       (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)),
         ∀ l' ≤ l, ¬l - l' + p ≤ l + (p + 1) → False := by
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_9 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_9 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (s P p l : ℕ),
       l + (p + 1) ≤ P →
         ∀ (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)),
@@ -296,7 +289,7 @@ theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJ
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_10 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_10 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (r s P p l : ℕ),
       l + (p + 1) ≤ P →
         ∀ (_Jdx : Fin (s + (p + 1)) → Fin (Module.finrank ℝ E)),
@@ -304,7 +297,7 @@ theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJ
   intros
   omega
 
-theorem norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform._proof_1_11 :
+theorem Intrinsic.DeTurckCoefficients.Jets._proof_1_11 :
     ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (P p l : ℕ),
       l + p ≤ P → ¬p < P + 1 → False := by
   intros

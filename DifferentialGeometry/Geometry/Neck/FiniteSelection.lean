@@ -17,11 +17,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.mem_unit_slab_of_edist_le
-    {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     {eps : ℝ} {p x : M} (nk : SpatialNeck g eps p) {r : ℝ≥0}
     (hdist : edist p x ≤ r)
@@ -42,8 +42,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.mem_unit_slab_of_edist
       (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr hsmall
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connected_spatial_neck_cover_containing_of_scale_bound
-    {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     {C A : Set M} (hC : IsCompact C) (hconn : IsPreconnected C)
     (hA : A.Finite) (hAC : A ⊆ C)
@@ -84,8 +84,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connecte
       mem_unit_slab_of_edist_le g hmetric (neck p (hSC p.property)) hpq.le (hp p)⟩
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connected_spatial_neck_cover_containing_of_edist_eq
-    {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     {C A : Set M} (hC : IsCompact C) (hconn : IsPreconnected C)
     (hA : A.Finite) (hAC : A ⊆ C)
@@ -123,12 +123,12 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connecte
     g hmetric hC hconn hA hAC neck hr (hsep.anti (by exact_mod_cast hrs)) hscale⟩
 
 open scoped _root_.Bundle in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connected_spatial_neck_cover_containing
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     {C A : Set M} (hC : IsCompact C) (hconn : IsPreconnected C)
     (hA : A.Finite) (hAC : A ⊆ C)
     {eps : ℝ} (neck : ∀ p ∈ C, SpatialNeck g eps p) :
@@ -141,21 +141,21 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connected_spatia
         (fun p q : S =>
           (p : M) ∈ (neck q (hSC q.property)).map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∧
           (q : M) ∈ (neck p (hSC p.property)).map '' (univ ×ˢ Icc (-1 : ℝ) 1)) a b := by
-  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
   let : T3Space M := inferInstance
-  let : Bundle.RiemannianBundle (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+  let : Bundle.RiemannianBundle (fun x : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :=
     ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel M
+  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   exact exists_finite_connected_spatial_neck_cover_containing_of_edist_eq g (fun _ _ => rfl)
     hC hconn hA hAC neck
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with_disjoint_nonadjacent_slabs
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     {C : Set M} (hC : IsPreconnected C)
     {eps : ℝ} (neck : ∀ p ∈ C, SpatialNeck g eps p) (a b : C) :
     ∃ n : ℕ, ∃ p : Fin (n + 1) → C,
@@ -205,8 +205,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p) (a b : C),
           ∃ n : ℕ, ∃ p : Fin (n + 1) → C,
             p 0 = a ∧ p (Fin.last n) = b ∧ Function.Injective p ∧
@@ -245,8 +245,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p) (a b : C),
           ∃ n : ℕ, ∃ p : Fin (n + 1) → C,
             p 0 = a ∧ p (Fin.last n) = b ∧ Function.Injective p ∧
@@ -297,8 +297,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p) (a b : C),
           ∃ n : ℕ, ∃ p : Fin (n + 1) → C,
             p 0 = a ∧ p (Fin.last n) = b ∧ Function.Injective p ∧
@@ -344,8 +344,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p) (a b : C),
           ∃ n : ℕ, ∃ p : Fin (n + 1) → C,
             p 0 = a ∧ p (Fin.last n) = b ∧ Function.Injective p ∧
@@ -355,7 +355,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with
             ∀ j : Fin n,
               let nk₀ := neck (p j.castSucc) (p j.castSucc).property
               let nk₁ := neck (p j.succ) (p j.succ).property
-              ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Topology.Manifold.ThreeSpaceModel
+              ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
                   (fun q : Sphere 2 => nk₀.map (q, 0)),
                 c.radius < 1 ∧
                 (∀ x : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius,
@@ -385,8 +385,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with
 
 section
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ}
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ}
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.scalar_le_twice_of_intersect_unit_slabs
     {x y : M} (nx : SpatialNeck g eps x) (ny : SpatialNeck g eps y) (heps : eps ≤ 1 / 20000)

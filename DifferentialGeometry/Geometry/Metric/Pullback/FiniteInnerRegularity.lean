@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -21,8 +23,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]

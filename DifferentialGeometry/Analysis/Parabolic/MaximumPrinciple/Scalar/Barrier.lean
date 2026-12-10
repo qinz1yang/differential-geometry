@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Geometry.Curvature
@@ -50,7 +49,7 @@ private def strongBarrier
 
 private def strongStaticMetricFamily
     (g : SmoothRiemannianMetric I M) :
-    MetricConnectionFamily (I := I) (M := M) Real where
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real where
   metric := fun _ => g
   connection := fun _ => leviCivitaConnection (I := I) g
   metricCompatible := by
@@ -122,7 +121,7 @@ private theorem strongBarrierPhase_gradient
   rw [gradientFun_const, add_zero]
 
 private theorem strongBarrierPhase_parabolicOperator
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     {rho : M → Real} (hrho : ∀ x : M,
@@ -131,13 +130,13 @@ private theorem strongBarrierPhase_parabolicOperator
     parabolicOperatorWithDrift (I := I) G T X
         (strongBarrierPhase rho kappa tau) t x =
       2 * kappa * (t - tau) -
-        heatOperatorWithDrift (I := I) G t (X t) rho x := by
+        Family.heatOperatorWithDrift (I := I) G t (X t) rho x := by
   unfold parabolicOperatorWithDrift
   rw [strongBarrierPhase_time_derivWithin rho hT ht x]
-  have hheat : heatOperatorWithDrift (I := I) G t (X t)
+  have hheat : Family.heatOperatorWithDrift (I := I) G t (X t)
       (strongBarrierPhase rho kappa tau t) x =
-      heatOperatorWithDrift (I := I) G t (X t) rho x := by
-    have hsub := heatOperatorWithDrift_sub_const (I := I)
+      Family.heatOperatorWithDrift (I := I) G t (X t) rho x := by
+    have hsub := Family.heatOperatorWithDrift_sub_const (I := I)
       G t (X t) (-(kappa * (t - tau) ^ 2)) hrho x
     have heq : strongBarrierPhase rho kappa tau t =
         fun y => rho y - (-(kappa * (t - tau) ^ 2)) := by
@@ -185,7 +184,7 @@ private theorem expNegMulStrong_secondDeriv (alpha s : Real) :
   simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using hs.deriv
 
 private theorem exp_strongBarrierPhase_parabolicOperator
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     {rho : M → Real}
@@ -197,7 +196,7 @@ private theorem exp_strongBarrierPhase_parabolicOperator
           (-alpha * strongBarrierPhase rho kappa tau s y)) t x =
       Real.exp (-alpha * strongBarrierPhase rho kappa tau t x) *
         (-alpha * (2 * kappa * (t - tau) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) -
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
           alpha ^ 2 * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x)) := by
@@ -229,7 +228,7 @@ private theorem exp_strongBarrierPhase_parabolicOperator
   rw [strongBarrierPhase_parabolicOperator (I := I) G T hT X
     (fun y => hrho.mdifferentiable (by simp) y) ht x] at hchain
   rw [expNegMulStrong_deriv, expNegMulStrong_secondDeriv] at hchain
-  unfold gradientAt at hchain
+  unfold Family.gradientAt at hchain
   rw [strongBarrierPhase_gradient (I := I) (G.metric t)
     (hrho.mdifferentiable (by simp) x) kappa tau t] at hchain
   have hchain' :
@@ -238,19 +237,19 @@ private theorem exp_strongBarrierPhase_parabolicOperator
             (-alpha * strongBarrierPhase rho kappa tau s y)) t x =
         -alpha * Real.exp (-alpha * strongBarrierPhase rho kappa tau t x) *
             (2 * kappa * (t - tau) -
-              heatOperatorWithDrift (I := I) G t (X t) rho x) -
+              Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
           alpha ^ 2 * Real.exp
               (-alpha * strongBarrierPhase rho kappa tau t x) *
             (G.metric t).inner x
               (gradientFun (I := I) (G.metric t) rho x)
               (gradientFun (I := I) (G.metric t) rho x) := by
-    simpa [phi, expNegMulStrong, gradientAt_eq] using hchain
+    simpa [phi, expNegMulStrong, Family.gradientAt_eq] using hchain
   rw [hchain']
   ring
 
 private theorem strongBarrier_parabolicOperator
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     {rho : M → Real}
@@ -262,7 +261,7 @@ private theorem strongBarrier_parabolicOperator
       epsilon * Real.exp
           (-alpha * strongBarrierPhase rho kappa tau t x) *
         (-alpha * (2 * kappa * (t - tau) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) -
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
           alpha ^ 2 * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x)) := by
@@ -325,7 +324,7 @@ private theorem strongBarrier_parabolicOperator
       epsilon * (Real.exp
           (-alpha * strongBarrierPhase rho kappa tau t x) *
         (-alpha * (2 * kappa * (t - tau) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) -
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
           alpha ^ 2 * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x))) := hscale
@@ -333,7 +332,7 @@ private theorem strongBarrier_parabolicOperator
 
 theorem exists_annular_parabolic_subsolution
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t : Real} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
     (X : Real → (x : M) → TangentSpace I x)
     (rho : M → Real) (hrho : ContMDiff I 𝓘(Real, Real) ∞ rho)
@@ -347,7 +346,7 @@ theorem exists_annular_parabolic_subsolution
     (hgrad_ne : ∀ q ∈ Icc s t, ∀ x ∈ {x : M | r ≤ rho x ∧ rho x ≤ R},
       gradientFun (I := I) (G.metric q) rho x ≠ 0)
     (hheat : ContinuousOn (fun p : Real × M =>
-      heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+      Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
       (Icc s t ×ˢ {x : M | r ≤ rho x ∧ rho x ≤ R}))
     {c delta eta : Real} (hdelta : 0 < delta) (heta : 0 < eta) :
     ∃ f : Real → M → Real,
@@ -369,12 +368,12 @@ theorem exists_annular_parabolic_subsolution
       (gradientFun (I := I) (G.metric p.1) rho p.2)
       (gradientFun (I := I) (G.metric p.1) rho p.2)
   let heatAbs : Real × M → Real := fun p =>
-    |heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2|
+    |Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2|
   have hS : IsCompact S := isCompact_Icc.prod hK
   obtain ⟨m, B, hm, hB, hgrad_lower, hheat_upper⟩ :
       ∃ m B : Real, 0 < m ∧ 0 ≤ B ∧
         (∀ p ∈ S, m ≤ gradSq p) ∧
-        (∀ p ∈ S, heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2 ≤ B) := by
+        (∀ p ∈ S, Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2 ≤ B) := by
     by_cases hSne : S.Nonempty
     · obtain ⟨pm, hpm, hmin⟩ := hS.exists_isMinOn hSne hgrad
       obtain ⟨pB, hpB, hmax⟩ := hS.exists_isMaxOn hSne hheat.abs
@@ -505,17 +504,17 @@ theorem exists_annular_parabolic_subsolution
     have hheatBound := hheat_upper (q, x) ⟨hq, hxK⟩
     have hgradBound := hgrad_lower (q, x) ⟨hq, hxK⟩
     have hlin : -(2 * kappa * (q - t) -
-        heatOperatorWithDrift (I := I) G q (X q) rho x) ≤ 2 * kappa * gap + B := by
+        Family.heatOperatorWithDrift (I := I) G q (X q) rho x) ≤ 2 * kappa * gap + B := by
       have hqmul := mul_le_mul_of_nonneg_left hq.1 (by positivity : 0 ≤ 2 * kappa)
       dsimp only [Prod.fst, Prod.snd] at hheatBound
       dsimp only [gap]
       linarith only [hqmul, hheatBound]
     have hgradScale := mul_le_mul_of_nonneg_left hgradBound halpha.le
     have hlinGrad : -(2 * kappa * (q - t) -
-        heatOperatorWithDrift (I := I) G q (X q) rho x) ≤ alpha * gradSq (q, x) :=
+        Family.heatOperatorWithDrift (I := I) G q (X q) rho x) ≤ alpha * gradSq (q, x) :=
       hlin.trans (hdom.trans hgradScale)
     have hbracket : -alpha * (2 * kappa * (q - t) -
-        heatOperatorWithDrift (I := I) G q (X q) rho x) - alpha ^ 2 * gradSq (q, x) ≤ 0 := by
+        Family.heatOperatorWithDrift (I := I) G q (X q) rho x) - alpha ^ 2 * gradSq (q, x) ≤ 0 := by
       nlinarith only [mul_le_mul_of_nonneg_left hlinGrad halpha.le]
     have hvP : parabolicOperatorWithDrift (I := I) G T X v q x ≤ 0 := by
       change parabolicOperatorWithDrift (I := I) G T X
@@ -542,7 +541,7 @@ theorem exists_annular_parabolic_subsolution
     nlinarith only [hscaled]
 
 theorem strict_barrier_on_compact_set_of_isInteriorPoint
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 ≤ T)
     (X : Real → (x : M) → TangentSpace I x)
     {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty)
@@ -574,7 +573,7 @@ theorem strict_barrier_on_compact_set_of_isInteriorPoint
 
 theorem strict_barrier_on_compact_manifold_interior_region
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real → (x : M) → TangentSpace I x)
     (w : Real → M → Real)
@@ -635,7 +634,7 @@ theorem strict_barrier_on_compact_manifold_interior_region
 
 theorem strict_barrier_on_compact_set
     [I.Boundaryless]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 ≤ T)
     (X : Real → (x : M) → TangentSpace I x)
     {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty)
@@ -700,7 +699,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
     [I.Boundaryless]
     [T2Space M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty)
@@ -717,7 +716,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
         (gradientFun (I := I) (G.metric t) rho x)
         (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+      Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (Set.Icc 0 T ×ˢ K))
@@ -871,7 +870,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
     have hkt : 0 ≤ kappa * t := mul_nonneg hkappa_nonneg ht.1
     have hlin :
         -(2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
           2 * kappa * T + B := by
       nlinarith only [hheat, hkt]
     have hqmul : alpha * m ≤ alpha * (G.metric t).inner x
@@ -880,7 +879,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
       mul_le_mul_of_nonneg_left hgrad halpha.le
     have hlinq :
         -(2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
           alpha * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x) :=
@@ -888,7 +887,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
     have hmul := mul_le_mul_of_nonneg_left hlinq halpha.le
     have hbracket :
         -alpha * (2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) -
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
           alpha ^ 2 * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x) ≤ 0 := by
@@ -960,7 +959,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
 theorem scalar_strong_maximum_principle_of_compact_sublevel_barrier
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (u : Real → M → Real)
@@ -991,7 +990,7 @@ theorem scalar_strong_maximum_principle_of_compact_sublevel_barrier
         (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       r ≤ rho x → rho x ≤ R →
-      heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+      Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (hkappa : 0 < kappa) (hinit : R ≤ kappa * T ^ 2)
     (htime : R ≤ kappa * delta ^ 2)
     (halpha : 0 < alpha) (hdom : 2 * kappa * T + B ≤ alpha * m)
@@ -1133,7 +1132,7 @@ theorem scalar_strong_maximum_principle_of_compact_sublevel_barrier
     have hkt : 0 ≤ kappa * t := mul_nonneg hkappa_nonneg ht.1
     have hlin :
         -(2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
           2 * kappa * T + B := by
       nlinarith
     have hqmul : alpha * m ≤ alpha * (G.metric t).inner x
@@ -1142,7 +1141,7 @@ theorem scalar_strong_maximum_principle_of_compact_sublevel_barrier
       mul_le_mul_of_nonneg_left hgrad halpha.le
     have hlinq :
         -(2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
           alpha * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x) :=
@@ -1150,18 +1149,18 @@ theorem scalar_strong_maximum_principle_of_compact_sublevel_barrier
     have hmul := mul_le_mul_of_nonneg_left hlinq halpha.le
     have hbracket :
         -alpha * (2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) -
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
           alpha ^ 2 * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x) ≤ 0 := by
       calc
         -alpha * (2 * kappa * (t - T) -
-            heatOperatorWithDrift (I := I) G t (X t) rho x) -
+            Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
             alpha ^ 2 * (G.metric t).inner x
               (gradientFun (I := I) (G.metric t) rho x)
               (gradientFun (I := I) (G.metric t) rho x) =
           alpha * (-(2 * kappa * (t - T) -
-            heatOperatorWithDrift (I := I) G t (X t) rho x)) -
+            Family.heatOperatorWithDrift (I := I) G t (X t) rho x)) -
             alpha * (alpha * (G.metric t).inner x
               (gradientFun (I := I) (G.metric t) rho x)
               (gradientFun (I := I) (G.metric t) rho x)) := by ring
@@ -1243,7 +1242,7 @@ theorem scalar_strong_maximum_principle_of_compact_sublevel_barrier
 theorem scalar_strong_maximum_principle_of_barrier_interior_region
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (u : Real → M → Real)
@@ -1277,7 +1276,7 @@ theorem scalar_strong_maximum_principle_of_barrier_interior_region
         (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ U,
       r ≤ rho x → rho x ≤ R →
-      heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+      Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (hkappa : 0 < kappa) (hinit : R ≤ kappa * T ^ 2)
     (htime : R ≤ kappa * delta ^ 2)
     (halpha : 0 < alpha) (hdom : 2 * kappa * T + B ≤ alpha * m)
@@ -1418,7 +1417,7 @@ theorem scalar_strong_maximum_principle_of_barrier_interior_region
     have hkt : 0 ≤ kappa * t := mul_nonneg hkappa_nonneg ht.1
     have hlin :
         -(2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
           2 * kappa * T + B := by
       nlinarith
     have hqmul : alpha * m ≤ alpha * (G.metric t).inner x
@@ -1427,7 +1426,7 @@ theorem scalar_strong_maximum_principle_of_barrier_interior_region
       mul_le_mul_of_nonneg_left hgrad halpha.le
     have hlinq :
         -(2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
           alpha * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x) :=
@@ -1435,18 +1434,18 @@ theorem scalar_strong_maximum_principle_of_barrier_interior_region
     have hmul := mul_le_mul_of_nonneg_left hlinq halpha.le
     have hbracket :
         -alpha * (2 * kappa * (t - T) -
-          heatOperatorWithDrift (I := I) G t (X t) rho x) -
+          Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
           alpha ^ 2 * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x) ≤ 0 := by
       calc
         -alpha * (2 * kappa * (t - T) -
-            heatOperatorWithDrift (I := I) G t (X t) rho x) -
+            Family.heatOperatorWithDrift (I := I) G t (X t) rho x) -
             alpha ^ 2 * (G.metric t).inner x
               (gradientFun (I := I) (G.metric t) rho x)
               (gradientFun (I := I) (G.metric t) rho x) =
           alpha * (-(2 * kappa * (t - T) -
-            heatOperatorWithDrift (I := I) G t (X t) rho x)) -
+            Family.heatOperatorWithDrift (I := I) G t (X t) rho x)) -
             alpha * (alpha * (G.metric t).inner x
               (gradientFun (I := I) (G.metric t) rho x)
               (gradientFun (I := I) (G.metric t) rho x)) := by ring
@@ -1502,7 +1501,7 @@ theorem scalar_strong_maximum_principle_of_barrier
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (u : Real → M → Real)
@@ -1532,7 +1531,7 @@ theorem scalar_strong_maximum_principle_of_barrier
         (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       r ≤ rho x → rho x ≤ R →
-      heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+      Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (hkappa : 0 < kappa) (hinit : R ≤ kappa * T ^ 2)
     (htime : R ≤ kappa * delta ^ 2)
     (halpha : 0 < alpha) (hdom : 2 * kappa * T + B ≤ alpha * m)
@@ -1555,7 +1554,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_of_barrier
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
@@ -1570,7 +1569,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_of_barrier
         gradientFun (I := I) (G.metric t) (u t) y) x)
     (hu_super : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        laplacianAt (I := I) G t (u t) x)
+        Family.laplacianAt (I := I) G t (u t) x)
     {rho : M → Real}
     (hrho : ContMDiff I 𝓘(Real, Real) ∞ rho)
     (hrho_nonneg : ∀ x : M, 0 ≤ rho x)
@@ -1584,7 +1583,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_of_barrier
         (gradientFun (I := I) (G.metric t) rho x)
         (gradientFun (I := I) (G.metric t) rho x))
     (hlaplacian_upper : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
-      r ≤ rho x → rho x ≤ R → laplacianAt (I := I) G t rho x ≤ B)
+      r ≤ rho x → rho x ≤ R → Family.laplacianAt (I := I) G t rho x ≤ B)
     (hkappa : 0 < kappa) (hinit : R ≤ kappa * T ^ 2)
     (htime : R ≤ kappa * delta ^ 2)
     (halpha : 0 < alpha) (hdom : 2 * kappa * T + B ≤ alpha * m)
@@ -1594,13 +1593,13 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_of_barrier
   have hu_super' : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       0 ≤ parabolicOperatorWithDrift (I := I) G T X u t x := by
     intro t ht htpos x
-    simpa [parabolicOperatorWithDrift, heatOperatorWithDrift, driftTerm, X]
+    simpa [parabolicOperatorWithDrift, Family.heatOperatorWithDrift, Family.driftTerm, X]
       using hu_super t ht htpos x
   have hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       r ≤ rho x → rho x ≤ R →
-      heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B := by
+      Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B := by
     intro t ht htpos x hxr hxR
-    simpa [heatOperatorWithDrift, driftTerm, X]
+    simpa [Family.heatOperatorWithDrift, Family.driftTerm, X]
       using hlaplacian_upper t ht htpos x hxr hxR
   exact scalar_strong_maximum_principle_of_barrier (I := I)
     G hT X u hu_cont hu_nonneg hu_time hu_mdiff hu_grad hu_super'
@@ -1721,10 +1720,10 @@ theorem scalar_strong_maximum_principle_fixed_metric_of_compact_sublevel_barrier
     intro t ht htpos x
     have hlap := laplacianAt_eq_delta (I := I) G t
       (hu_space t ht htpos) rfl x
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift driftTerm
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.driftTerm
     rw [hlap]
     rw [show G.metric t = g from rfl]
-    have hzero : g.inner x ((fun _ _ => 0) t x) (gradientAt G t (u t) x) = 0 := by
+    have hzero : g.inner x ((fun _ _ => 0) t x) (Family.gradientAt G t (u t) x) = 0 := by
       simp only [map_zero, zero_apply]
     rw [hzero, add_zero]
     exact hu_super t ht htpos x
@@ -1737,10 +1736,10 @@ theorem scalar_strong_maximum_principle_fixed_metric_of_compact_sublevel_barrier
   · intro t ht htpos x hxr hxR
     have hlap := laplacianAt_eq_delta (I := I) G t hrho rfl x
     have habs := hlap_bound x (by exact ⟨hxr, hxR⟩)
-    unfold heatOperatorWithDrift driftTerm
+    unfold Family.heatOperatorWithDrift Family.driftTerm
     rw [hlap]
     rw [show G.metric t = g from rfl]
-    have hzero : g.inner x ((fun _ => 0) x) (gradientAt G t rho x) = 0 := by
+    have hzero : g.inner x ((fun _ => 0) x) (Family.gradientAt G t rho x) = 0 := by
       simp only [map_zero, zero_apply]
     rw [hzero, add_zero]
     exact le_trans (le_abs_self _) habs
@@ -1842,7 +1841,7 @@ theorem scalar_strong_maximum_principle_fixed_metric_with_drift_of_compact_suble
     intro t ht htpos x
     have hlap := laplacianAt_eq_delta (I := I) G t
       (hu_space t ht htpos) rfl x
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift driftTerm gradientAt
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift Family.driftTerm Family.gradientAt
     rw [hlap]
     rw [show G.metric t = g from rfl]
     exact hu_super t ht htpos x
@@ -1854,7 +1853,7 @@ theorem scalar_strong_maximum_principle_fixed_metric_with_drift_of_compact_suble
     exact hgrad_lower x hxr hxR
   · intro t ht htpos x hxr hxR
     have hlap := laplacianAt_eq_delta (I := I) G t hrho rfl x
-    unfold heatOperatorWithDrift driftTerm gradientAt
+    unfold Family.heatOperatorWithDrift Family.driftTerm Family.gradientAt
     rw [hlap]
     exact hheat_upper t ht htpos x hxr hxR
   · exact hkappa
@@ -1920,7 +1919,7 @@ theorem scalar_strong_maximum_principle_with_potential_of_barrier
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (V : Real → M → Real) (L : Real)
@@ -1953,7 +1952,7 @@ theorem scalar_strong_maximum_principle_with_potential_of_barrier
         (gradientFun (I := I) (G.metric t) rho x))
     (hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       r ≤ rho x → rho x ≤ R →
-      heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
+      Family.heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B)
     (hkappa : 0 < kappa) (hinit : R ≤ kappa * T ^ 2)
     (htime : R ≤ kappa * delta ^ 2)
     (halpha : 0 < alpha) (hdom : 2 * kappa * T + B ≤ alpha * m)

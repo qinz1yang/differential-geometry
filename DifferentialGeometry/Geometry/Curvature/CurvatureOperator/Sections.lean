@@ -8,9 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 

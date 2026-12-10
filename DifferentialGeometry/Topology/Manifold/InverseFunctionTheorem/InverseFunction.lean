@@ -58,7 +58,7 @@ theorem isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
   have hcoord : (fderiv ℝ (writtenInExtChartAt I J x f) (extChartAt I x x)).IsInvertible := by
     rwa [hmd.mfderiv, I.range_eq_univ, fderivWithin_univ] at hinv
   obtain ⟨Φ, hxΦ, hΦU, heq⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       (n := 1) le_rfl (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       hU hx (hf.of_le (by simp)) hcoord
   have hregular : ∀ y ∈ Φ.source,
@@ -70,7 +70,7 @@ theorem isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
     rwa [(hd.mdifferentiableAt one_ne_zero).mfderiv, I.range_eq_univ,
       fderivWithin_univ] at hinv'
   obtain ⟨Ψ, hxΨ, _, hΨ⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       Φ.open_source hxΦ (hf.mono hΦU) hregular
   exact ⟨Ψ, hxΨ, hΨ⟩
 

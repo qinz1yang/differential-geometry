@@ -9,7 +9,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem norm_sq_fin_two (v : EuclideanSpace ℝ (Fin 2)) : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq]
@@ -118,4 +118,4 @@ theorem halfdisc_third_point_close (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 ≤ 
 
 end Pure
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

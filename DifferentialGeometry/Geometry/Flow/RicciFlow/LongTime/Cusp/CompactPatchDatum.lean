@@ -17,7 +17,7 @@ universe u v
 
 section Restrict
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
 def restrictDom {F L F' L' : Fin (H.eventCount + 1)} (hFL : F ≤ L) (hFL' : F' ≤ L')
     (hF : F ≤ F') (hL : L' ≤ L) :
@@ -41,7 +41,7 @@ end Restrict
 
 section Datum
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
   {X : Type v} [TopologicalSpace X] (T₀ : ℝ)
   (m : ∀ t : ℝ, T₀ ≤ t → X → (postStage T t).Carrier)
 

@@ -8,13 +8,12 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise tensorInnerPointwise_nonneg)
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators NNReal
   RealInnerProductSpace InnerProductSpace
 
@@ -23,10 +22,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -41,7 +40,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def tensorChartComponentSqrtPou
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     M → ℝ :=
@@ -52,7 +51,7 @@ noncomputable def tensorChartComponentSqrtPou
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma tensorChartComponentSqrtPou_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) (b : M) :
     tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx b =
@@ -62,7 +61,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma tensorChartComponentSqrtPou_sq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) (b : M) :
     (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx b) ^ 2 =
@@ -76,7 +75,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorChartComponentSqrtPou_sq_le_const_mul_tensorInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E))
         (b : M),
@@ -86,11 +85,11 @@ lemma tensorChartComponentSqrtPou_sq_le_const_mul_tensorInner
             (S.toFun b) (S.toFun b) := by
   classical
   obtain ⟨K, hK_nn, h_norm⟩ :=
-    tensorTrivProj_norm_sq_le_const_mul_tensorInner
+    Spectral.Tensor.Estimates.ChartComponent.tensorTrivProj_norm_sq_le_const_mul_tensorInner
       (I := I) (M := M) (E := E) g r s α
-  set C_proj : ℝ := chartComponentProjectionUniformBound (E := E) r s with hC_proj_def
+  set C_proj : ℝ := Spectral.Tensor.Estimates.ChartComponent.chartComponentProjectionUniformBound (E := E) r s with hC_proj_def
   have hC_proj_nn : 0 ≤ C_proj :=
-    chartComponentProjectionUniformBound_nonneg (E := E) r s
+    Spectral.Tensor.Estimates.ChartComponent.chartComponentProjectionUniformBound_nonneg (E := E) r s
   refine ⟨C_proj ^ 2 * K, mul_nonneg (sq_nonneg _) hK_nn, ?_⟩
   intro S Idx Jdx b
   set ρ : M → ℝ := fun x : M =>
@@ -112,7 +111,7 @@ lemma tensorChartComponentSqrtPou_sq_le_const_mul_tensorInner
     have h_proj_le : ‖P_IJ T‖ ≤ C_proj * ‖T‖ :=
       (ContinuousLinearMap.le_opNorm _ _).trans
         (mul_le_mul_of_nonneg_right
-          (tensorChartComponentProjection_norm_le_uniform (E := E) r s Idx Jdx)
+          (Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentProjection_norm_le_uniform (E := E) r s Idx Jdx)
           (norm_nonneg _))
     have h_proj_sq_le : (P_IJ T) ^ 2 ≤ C_proj ^ 2 * ‖T‖ ^ 2 := by
       have h_abs : (P_IJ T) ^ 2 = ‖P_IJ T‖ ^ 2 := by
@@ -195,7 +194,7 @@ lemma support_sqrt_chartAtlasPOU_eq
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma tsupport_tensorChartComponentSqrtPou_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tsupport (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx) ⊆
@@ -215,7 +214,7 @@ lemma tsupport_tensorChartComponentSqrtPou_subset
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma continuous_tensorChartComponentSqrtPou
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     Continuous
@@ -229,7 +228,7 @@ lemma continuous_tensorChartComponentSqrtPou
   rw [continuous_iff_continuousAt]
   intro x
   by_cases hx_chart : x ∈ (chartAt H α).source
-  · have hRaw_on := tensorChartComponentRaw_contMDiffOn_chart_source
+  · have hRaw_on := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source
       (I := I) (M := M) g r s S α Idx Jdx
     have hRaw_at : ContinuousAt
         (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) x :=
@@ -261,7 +260,7 @@ lemma continuous_tensorChartComponentSqrtPou
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma measurable_tensorChartComponentSqrtPou
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     Measurable
@@ -273,7 +272,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sq_eLpNorm_tensorChartComponentSqrtPou_le_const_mul_tensorL2Inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         (eLpNorm (tensorChartComponentSqrtPou (I := I) (M := M)
@@ -299,7 +298,7 @@ private lemma sq_eLpNorm_tensorChartComponentSqrtPou_le_const_mul_tensorL2Inner
       rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]]
     exact ENNReal.ofReal_le_ofReal (h_pt S Idx Jdx b)
-  have h_inner_int := SmoothCcTensor.integrable_inner_cross
+  have h_inner_int := Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
     (I := I) (M := M) (g := g) (r := r) (s := s) S S
   have h_C_smul_int :
       Integrable (fun b : M => C *
@@ -342,7 +341,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem eLpNorm_tensorChartComponentSqrtPou_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm (tensorChartComponentSqrtPou (I := I) (M := M)
@@ -372,7 +371,7 @@ theorem eLpNorm_tensorChartComponentSqrtPou_le_uniform
     tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun with hS_total_def
   have hS_total_nn : 0 ≤ S_total := mul_nonneg hC_nn h_inner_nn
   have h_eLpNorm_le :=
-    NirenbergEuclidean.eLpNorm_two_le_ofReal_sqrt hS_total_nn (h_sq S Idx Jdx)
+    Nirenberg.H2Regularity.eLpNorm_two_le_ofReal_sqrt hS_total_nn (h_sq S Idx Jdx)
   have h_sqrt_factor :
       Real.sqrt S_total = Real.sqrt C *
         tensorL2Norm (I := I) (M := M) g r s S.toFun := by
@@ -389,7 +388,7 @@ theorem eLpNorm_tensorChartComponentSqrtPou_le_uniform
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 lemma lintegral_zero_iteratedFDeriv_integrand_eq_sq_eLpNorm_chartPushedRaw
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (basisIdx : Fin 0 → Fin (Module.finrank ℝ E)) :
@@ -407,7 +406,7 @@ lemma lintegral_zero_iteratedFDeriv_integrand_eq_sq_eLpNorm_chartPushedRaw
         ∂(volume :
           Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) =
       (eLpNorm
-          (chartPushedRaw I α
+          (Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentSqrtPou (I := I) (M := M)
               g r s S α Idx Jdx)) 2
           ((volume :
@@ -415,9 +414,9 @@ lemma lintegral_zero_iteratedFDeriv_integrand_eq_sq_eLpNorm_chartPushedRaw
             (chartTargetEuclid (I := I) (M := M) α))) ^ 2 := by
   classical
   rw [DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq
-    (chartPushedRaw I α
+    (Integration.Measure.Chart.chartPushedRaw I α
       (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx))
-    (chartPushedRaw_measurable (I := I) (M := M) α
+    (Integration.Measure.Chart.chartPushedRaw_measurable (I := I) (M := M) α
       (measurable_tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx)).aestronglyMeasurable]
   rw [← MeasureTheory.lintegral_indicator
         (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet,
@@ -437,11 +436,11 @@ lemma lintegral_zero_iteratedFDeriv_integrand_eq_sq_eLpNorm_chartPushedRaw
           tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
       rw [iteratedFDeriv_zero_apply]; rfl
     have hpush :
-        chartPushedRaw I α
+        Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentSqrtPou (I := I) (M := M)
               g r s S α Idx Jdx) y =
           tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx b :=
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
+      Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
     rw [hraw_eval, hpush]
     have hw_sq :
         (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx b) ^ 2 =
@@ -457,11 +456,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma eLpNorm_chartPushedRaw_sqrtPou_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ B : ℝ, 0 ≤ B ∧
-      ∀ (S : SmoothCcTensor g r s)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm
-            (chartPushedRaw I α
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentSqrtPou (I := I) (M := M)
                 g r s S α Idx Jdx)) 2
             ((volume :
@@ -476,7 +475,7 @@ private lemma eLpNorm_chartPushedRaw_sqrtPou_le_uniform
   have hKα_compact : IsCompact Kα := (isClosed_tsupport _).isCompact
   have hKα_sub : Kα ⊆ (chartAt H α).source := chartAtlasPOU_isSubordinate I M α
   obtain ⟨C, hC_pos, hC_bound⟩ :=
-    eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of_subset
+    Sobolev.Manifold.Measure.eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of_subset
       (I := I) (M := M) g α hKα_compact hKα_sub (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (by decide : (2 : ℝ≥0∞) ≠ ⊤)
   obtain ⟨D, hD_nn, hD_bound⟩ :=
@@ -493,9 +492,9 @@ private lemma eLpNorm_chartPushedRaw_sqrtPou_le_uniform
       g r s S α Idx Jdx
   have h_bridge :=
     hC_bound (u := w) hw_meas hw_support
-  rw [show DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-        = DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g
+  rw [show DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+        = DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g
       from rfl] at h_bridge
   refine h_bridge.trans ?_
   have h_intrinsic := hD_bound S Idx Jdx
@@ -523,11 +522,11 @@ private lemma sqrtPouChartConst_nonneg
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sqrtPouChartConst_spec
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     eLpNorm
-        (chartPushedRaw I α
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentSqrtPou (I := I) (M := M)
             g r s S α Idx Jdx)) 2
         ((volume :
@@ -541,14 +540,14 @@ private lemma sqrtPouChartConst_spec
 theorem tensorPouSobolevHsNorm_zero_le_tensorL2Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ S : SmoothCcTensor g r s,
+      ∀ S : Integration.L2.SmoothSections.SmoothCcTensor g r s,
         (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S).toReal ≤
           C * tensorL2Norm (I := I) (M := M) g r s S.toFun := by
   classical
   set N : ℝ := (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))) : ℝ) with hN_def
   have hN_nn : 0 ≤ N := by positivity
-  set Ksum : ℝ := ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  set Ksum : ℝ := ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       N * (sqrtPouChartConst (I := I) (M := M) g r s α) ^ 2 with hKsum_def
   have hKsum_nn : 0 ≤ Ksum := by
     refine Finset.sum_nonneg (fun α _ => ?_)
@@ -587,13 +586,13 @@ theorem tensorPouSobolevHsNorm_zero_le_tensorL2Norm
         (∑' α : M,
           ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)), A α IJ) =
-          ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+          ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
             ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
                 (Fin s → Fin (Module.finrank ℝ E)), A α IJ := by
       refine tsum_eq_sum ?_
       intro α hα
       have hPOU_zero : ∀ x : M, (chartAtlasPOU I M α : M → ℝ) x = 0 :=
-        fun x => chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
+        fun x => Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
       simp only [A, hPOU_zero, zero_mul, ENNReal.ofReal_zero,
         lintegral_zero, Finset.sum_const_zero]
     rw [h_tsum_eq]
@@ -616,7 +615,7 @@ theorem tensorPouSobolevHsNorm_zero_le_tensorL2Norm
               (I := I) (M := M) g r s α) hL_nn)]
           rw [mul_pow]
     have h_termwise :
-        ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+        ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
           (∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)), A α IJ) ≤
             ENNReal.ofReal
@@ -634,7 +633,7 @@ theorem tensorPouSobolevHsNorm_zero_le_tensorL2Norm
           congr 1
           rw [hN_def]
           ring
-    calc _ ≤ ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    calc _ ≤ ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
             ENNReal.ofReal
               (N * (sqrtPouChartConst (I := I) (M := M) g r s α) ^ 2 * L ^ 2) :=
           Finset.sum_le_sum h_termwise
@@ -660,9 +659,9 @@ theorem tensorPouSobolevHsNorm_zero_le_tensorL2Norm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma tensorL2Norm_toFun_eq_norm
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} (S : SmoothCcTensor g r s) :
+    (g : SmoothRiemannianMetric I M) {r s : ℕ} (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) :
     tensorL2Norm (I := I) (M := M) g r s S.toFun = ‖S‖ := by
-  have h_sq := SmoothCcTensor.norm_sq_eq_inner_self
+  have h_sq := Spectral.Tensor.Variational.H1Compl.norm_sq_eq_inner_self
     (I := I) (M := M) (g := g) (r := r) (s := s) S
   unfold tensorL2Norm
   rw [← h_sq, Real.sqrt_sq (norm_nonneg _)]
@@ -670,7 +669,7 @@ lemma tensorL2Norm_toFun_eq_norm
 theorem tensorPouSobolevHsNorm_zero_toReal_le_norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : SmoothCcTensor g r s,
+      ∀ T : Integration.L2.SmoothSections.SmoothCcTensor g r s,
         (tensorPouSobolevHsNorm (I := I) (M := M) g 0 T).toReal ≤ C * ‖T‖ := by
   obtain ⟨C, hC_nn, hC_bound⟩ :=
     tensorPouSobolevHsNorm_zero_le_tensorL2Norm (I := I) (M := M) g r s

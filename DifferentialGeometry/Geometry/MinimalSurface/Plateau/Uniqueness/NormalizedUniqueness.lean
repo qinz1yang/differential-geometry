@@ -61,7 +61,7 @@ theorem eq_diskBoundary_of_diskTrace_injective {Q : Type*} [TopologicalSpace Q]
     {q₂ : C(closedDisk, Q)} (hinj : Injective (diskTrace q₂)) {w : ℂ} (hw : ‖w‖ = 1)
     {θ : loopCircle} (hval : diskExtension q₂ w = diskTrace q₂ θ) :
     w = (diskBoundary θ : ℂ) := by
-  obtain ⟨θ', hθ'⟩ := exists_diskBoundary_eq_of_norm_eq_one hw
+  obtain ⟨θ', hθ'⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one hw
   have hmem : w ∈ closedDisk := by
     simpa [Metric.mem_closedBall, dist_zero_right] using hw.le
   have hpt : (⟨w, hmem⟩ : closedDisk) = diskBoundary θ' := Subtype.ext hθ'.symm
@@ -83,7 +83,7 @@ theorem normalized_uniqueness_of_unique_up_to_mobius {Q : Type*} [TopologicalSpa
   obtain ⟨a, c, ha, hc, hbranch⟩ := hmob
   let e : Fin 3 → ℂ := fun j => (diskBoundary (θ j) : ℂ)
   have he : Injective e := diskBoundary_coe_injective.comp hθ
-  have hen : ∀ j, ‖e j‖ = 1 := fun j => DifferentialGeometry.Geometry.diskBoundary_norm_coe (θ j)
+  have hen : ∀ j, ‖e j‖ = 1 := fun j => DifferentialGeometry.Analysis.Calculus.diskBoundary_norm_coe (θ j)
   rcases hbranch with hu | hu
   · have hfix : ∀ j, c * Complex.diskMoebius a (e j) = e j := by
       intro j

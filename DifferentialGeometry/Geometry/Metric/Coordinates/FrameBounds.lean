@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Matrix
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -29,7 +29,7 @@ private theorem gramE_entry_continuousOn
     ContinuousOn (fun x => Geometry.Metric.Convergence.gramE e g basis x i j) e.baseSet := by
   classical
   have h := (Geometry.Metric.Convergence.gCompField_mdiffOn e g basis ![i, j]).continuousOn
-  simpa [Geometry.Metric.Convergence.gramE, DifferentialGeometry.Geometry.Connection.frameComp0S_apply, Tensor0SBundle.metricTensorField_apply] using h
+  simpa [Geometry.Metric.Convergence.gramE, DifferentialGeometry.Geometry.Connection.frameComp0S_apply, Connection.MetricCompatibility.Tensor.metricTensorField_apply] using h
 
 omit [Fintype Idx] [DecidableEq Idx] in
 theorem exists_pos_bound_localFrame_on_compact [Finite Idx]
@@ -157,4 +157,4 @@ theorem exists_abs_gramInv_le_of_lower_bound
     _ ≤ Real.sqrt (Fintype.card Idx) / (lam * c) := by
       exact hnorm
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Metric.Coordinates

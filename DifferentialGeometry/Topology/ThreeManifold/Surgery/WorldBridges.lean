@@ -26,38 +26,38 @@ noncomputable section
 open Bundle Function Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
-noncomputable def TangentOrientationSection.ofSmoothOrientation {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel M) :
-    TangentOrientationSection M :=
-  TangentOrientationSection.ofManifoldOrientation
-    (cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation ThreeModel M n)
+noncomputable def _root_.DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofSmoothOrientation {M : Type u} [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) :
+    DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M :=
+  DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofManifoldOrientation
+    (cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel M n)
         Topology.Manifold.finrank_threeSpace_eq_three)
       (Classical.choose
         (DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
-          ThreeModel o)))
+          DifferentialGeometry.Topology.Manifold.Background.ThreeModel o)))
 
-noncomputable def OrientedThreeStage.ofSmoothOrientation (M : Type u) [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
-    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel M) :
-    OrientedThreeStage.{u} where
+noncomputable def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation (M : Type u) [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) :
+    EventData.OrientedThreeStage.{u} where
   Carrier := M
-  orientation := TangentOrientationSection.ofSmoothOrientation o
+  orientation := DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofSmoothOrientation o
 
-noncomputable def OrientedThreeStage.ofFiniteCapQuotient {M : Type u} [TopologicalSpace M]
+noncomputable def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofFiniteCapQuotient {M : Type u} [TopologicalSpace M]
     {ι : Type u} {precision : ι → ℝ} {L : ℝ}
     (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, DifferentialGeometry.Geometry.Neck.bufferedCylinder (precision i) → M)
     (hf : ∀ i, Topology.IsOpenEmbedding (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    [charts : ChartedSpace ThreeSpace
+    [charts : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
       (DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCapQuotient hL hδ f
         (fun i => (hf i).injective) hdisj)]
-    [smooth : IsManifold ThreeModel ∞
+    [smooth : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCapQuotient hL hδ f
         (fun i => (hf i).injective) hdisj)]
     [hausdorff : T2Space
@@ -66,17 +66,18 @@ noncomputable def OrientedThreeStage.ofFiniteCapQuotient {M : Type u} [Topologic
     [compact : CompactSpace
       (DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCapQuotient hL hδ f
         (fun i => (hf i).injective) hdisj)]
-    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel
+    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCapQuotient hL hδ f
-        (fun i => (hf i).injective) hdisj)) : OrientedThreeStage.{u} :=
-  OrientedThreeStage.ofSmoothOrientation
+        (fun i => (hf i).injective) hdisj)) : EventData.OrientedThreeStage.{u} :=
+  EventData.OrientedThreeStage.ofSmoothOrientation
     (DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCapQuotient hL hδ f
       (fun i => (hf i).injective) hdisj) o
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.RicciFlow.Surgery.Topology (TubeDomain Sphere)
+open DifferentialGeometry.Topology.ThreeManifold (TubeDomain)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (Sphere)
 
 private def sphereTwoPoint : Sphere 2 :=
   ⟨EuclideanSpace.single 0 1, by
@@ -127,26 +128,26 @@ theorem not_exists_levelPreserving_bufferedCylinder_to_tubeDomain (δ : ℝ) (h�
 
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 private noncomputable def threeSpaceSmoothOrientation :
-    DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel ThreeSpace :=
-  DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation ThreeSpace
-    (Orientation.reindex ℝ ThreeSpace (finCongr Topology.Manifold.finrank_threeSpace_eq_three).symm
+    DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace :=
+  DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+    (Orientation.reindex ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (finCongr Topology.Manifold.finrank_threeSpace_eq_three).symm
       ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
 
 
 private noncomputable def sphereThreeSmoothOrientation :
-    DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel (Sphere 3) :=
-  DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation ThreeModel
-    (cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation ThreeModel (Sphere 3) n)
+    DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :=
+  DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+    (cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) n)
         Topology.Manifold.finrank_threeSpace_eq_three.symm)
       (DifferentialGeometry.sphereOrientation 3 (by decide)))
 
-theorem nonempty_orientedThreeStage : Nonempty OrientedThreeStage.{0} :=
-  ⟨OrientedThreeStage.ofSmoothOrientation (Sphere 3) sphereThreeSmoothOrientation⟩
+theorem nonempty_orientedThreeStage : Nonempty EventData.OrientedThreeStage.{0} :=
+  ⟨EventData.OrientedThreeStage.ofSmoothOrientation (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) sphereThreeSmoothOrientation⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 
@@ -157,27 +158,27 @@ section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
 @[simp]
-theorem TangentOrientationSection.ofSmoothOrientation_apply
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
-    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel M) (x : M) :
-    (TangentOrientationSection.ofSmoothOrientation o).orientation x =
-      Orientation.reindex ℝ (TangentSpace ThreeModel x)
+theorem _root_.DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofSmoothOrientation_apply
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (x : M) :
+    (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofSmoothOrientation o).orientation x =
+      Orientation.reindex ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x)
         (finCongr Topology.Manifold.finrank_threeSpace_eq_three) (o.val x) := by
-  unfold TangentOrientationSection.ofSmoothOrientation
-  rw [TangentOrientationSection.ofManifoldOrientation_apply, Topology.Manifold.manifoldOrientation_cast_orientation]
+  unfold DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofSmoothOrientation
+  rw [DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofManifoldOrientation_apply, Topology.Manifold.manifoldOrientation_cast_orientation]
   exact congrArg
-    (Orientation.reindex ℝ (TangentSpace ThreeModel x) (finCongr Topology.Manifold.finrank_threeSpace_eq_three))
+    (Orientation.reindex ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) (finCongr Topology.Manifold.finrank_threeSpace_eq_three))
     (congrFun (Classical.choose_spec
       (DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
-        ThreeModel o)) x)
+        DifferentialGeometry.Topology.Manifold.Background.ThreeModel o)) x)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 
@@ -185,39 +186,39 @@ section
 noncomputable section
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 universe u
-def OrientedThreeStage.smoothOrientation (P : OrientedThreeStage.{u}) :
-    SmoothOrientation ThreeModel P.Carrier :=
-  smoothOrientationOfManifoldOrientation ThreeModel
-    (cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation ThreeModel P.Carrier n)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.smoothOrientation (P : EventData.OrientedThreeStage.{u}) :
+    SmoothOrientation Background.ThreeModel P.Carrier :=
+  smoothOrientationOfManifoldOrientation Background.ThreeModel
+    (cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation Background.ThreeModel P.Carrier n)
       finrank_threeSpace_eq_three.symm) P.toClosedOrientedManifold.orientation)
 
-theorem OrientedThreeStage.ofSmoothOrientation_smoothOrientation (P : OrientedThreeStage.{u}) :
-    OrientedThreeStage.ofSmoothOrientation P.Carrier P.smoothOrientation = P := by
-  have ho : TangentOrientationSection.ofSmoothOrientation P.smoothOrientation = P.orientation := by
-    have heq : (TangentOrientationSection.ofSmoothOrientation P.smoothOrientation).orientation =
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation_smoothOrientation (P : EventData.OrientedThreeStage.{u}) :
+    EventData.OrientedThreeStage.ofSmoothOrientation P.Carrier P.smoothOrientation = P := by
+  have ho : Background.TangentOrientationSection.ofSmoothOrientation P.smoothOrientation = P.orientation := by
+    have heq : (Background.TangentOrientationSection.ofSmoothOrientation P.smoothOrientation).orientation =
         P.orientation.orientation := by
       funext x
-      rw [TangentOrientationSection.ofSmoothOrientation_apply]
-      change Orientation.reindex ℝ (TangentSpace ThreeModel x) (finCongr finrank_threeSpace_eq_three)
-        ((cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation ThreeModel P.Carrier n)
+      rw [Background.TangentOrientationSection.ofSmoothOrientation_apply]
+      change Orientation.reindex ℝ (TangentSpace Background.ThreeModel x) (finCongr finrank_threeSpace_eq_three)
+        ((cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation Background.ThreeModel P.Carrier n)
           finrank_threeSpace_eq_three.symm) P.toClosedOrientedManifold.orientation).orientation x) = _
-      dsimp only [OrientedThreeStage.toClosedOrientedManifold]
+      dsimp only [EventData.OrientedThreeStage.toClosedOrientedManifold]
       rw [manifoldOrientation_cast_orientation (h := finrank_threeSpace_eq_three.symm)]
-      exact (Orientation.reindex ℝ (TangentSpace ThreeModel x) (finCongr finrank_threeSpace_eq_three)).apply_symm_apply
+      exact (Orientation.reindex ℝ (TangentSpace Background.ThreeModel x) (finCongr finrank_threeSpace_eq_three)).apply_symm_apply
         (P.orientation.orientation x)
-    cases ha : TangentOrientationSection.ofSmoothOrientation P.smoothOrientation with
+    cases ha : Background.TangentOrientationSection.ofSmoothOrientation P.smoothOrientation with
     | mk oa hlocalA =>
       cases hb : P.orientation with
       | mk ob hlocalB =>
         simp only [ha, hb] at heq
         cases heq
         rfl
-  exact congrArg (fun orientation : TangentOrientationSection P.Carrier =>
+  exact congrArg (fun orientation : Background.TangentOrientationSection P.Carrier =>
     { P with orientation := orientation }) ho
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 end
 
 end
@@ -232,18 +233,18 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold.EventData
 
 universe u
 
 abbrev ClosedOrientedManifold.ofSmoothOrientation (M : Type u) [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
-    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel M) :
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) :
     ClosedOrientedManifold.{u} 3 :=
   (OrientedThreeStage.ofSmoothOrientation M o).toClosedOrientedManifold
 
 abbrev ClosedOrientedManifold.smoothOrientation (P : ClosedOrientedManifold.{u} 3) :
-    DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel P.Carrier :=
+    DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier :=
   (OrientedThreeStage.ofClosedOrientedManifold P).smoothOrientation
 
 theorem ClosedOrientedManifold.ofSmoothOrientation_smoothOrientation

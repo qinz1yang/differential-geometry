@@ -42,9 +42,9 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.ProjectiveSpace
 
-open Set Manifold
+open Set _root_.Manifold
 open scoped ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -76,11 +76,11 @@ theorem sphereAntipodalDiffeomorph_ne_self (x : SphereTwo) :
   norm_num at hnorm
 
 abbrev cylinderDiagonalDiffeomorph : Cylinder ≃ₘ⟮CylinderI, CylinderI⟯ Cylinder :=
-  Geometry.cylinderDiagonalDiffeomorph
+  CylinderQuotient.cylinderDiagonalDiffeomorph
 
 theorem cylinderDiagonalDiffeomorph_ne_self (p : Cylinder) :
     cylinderDiagonalDiffeomorph p ≠ p :=
-  Geometry.cylinderDiagonalDiffeomorph_fixed_point_free p
+  CylinderQuotient.cylinderDiagonalDiffeomorph_fixed_point_free p
 
 private theorem twoPointQuotient_t2Space
     {X Q : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace Q]
@@ -124,7 +124,7 @@ end SphereAntipodalQuotient
 namespace CylinderDiagonalQuotient
 
 theorem isLocalHomeomorph_proj : IsLocalHomeomorph proj :=
-  Geometry.cylinderDiagonalQuotientMap_isLocalDiffeomorph.isLocalHomeomorph
+  ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.isLocalHomeomorph
 
 theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph CylinderI CylinderI ∞ proj :=
   Topology.Manifold.involutionQuotient_projection_isLocalDiffeomorph cylinderDiagonalDiffeomorph
@@ -132,6 +132,6 @@ theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph CylinderI CylinderI ∞ pro
 
 end CylinderDiagonalQuotient
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.ProjectiveSpace
 
 end

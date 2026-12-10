@@ -17,11 +17,11 @@ def spaceVectorField (v : E) (x : Hyperboloid E) : TangentSpace 𝓘(ℝ, E) x :
   (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm v
 
 theorem tangentConstAt_spaceVectorField (x : Hyperboloid E) (v : E) :
-    DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x (spaceVectorField v x)) = spaceVectorField v := by
+    DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x (spaceVectorField v x)) = spaceVectorField v := by
   funext y
-  have h := DifferentialGeometry.TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt
+  have h := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart_self_continuousLinearMapAt
     (𝕜 := Real) (I := 𝓘(ℝ, E)) x (spaceVectorField v x)
-  unfold TensorLieDeriv.tangentConstInChart at h ⊢
+  unfold DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart at h ⊢
   rw [tangent_trivializationAt_symmL] at h ⊢
   exact h
 

@@ -8,9 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.ThreeManifold.EventData
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -19,7 +19,7 @@ universe u
 
 private theorem requiresVolume_of_scalar_gap {P : OrientedThreeStage.{u}}
     {g : P.Metric} {ε C1 C2 : ℝ} {x p : P.Carrier}
-    (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x) (hp : p ∈ connectedComponent x)
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x) (hp : p ∈ connectedComponent x)
     (hgap : C2 * metricScalarAt g p < metricScalarAt g x) :
     W.alternative.requiresVolume := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
@@ -37,11 +37,11 @@ private theorem requiresVolume_of_scalar_gap {P : OrientedThreeStage.{u}}
 
 theorem exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       ∀ p ∈ connectedComponent x, C2 * metricScalarAt g p < metricScalarAt g x →
       ∀ r : ℝ, 0 < r → r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x r) := by
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g x r) := by
   obtain ⟨κ, hκ, hvol⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
   refine ⟨κ, hκ, ?_⟩
   intro P g x W hchart p hp hgap r hr hcurv

@@ -18,7 +18,7 @@ public section
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry
@@ -40,7 +40,7 @@ theorem continuous_sectional_contraction {P : Type*} [TopologicalSpace P]
   have hR : Continuous (fun p => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
       (E := fun x : M => Tensor0SSpace 4 I x) (b p) ((metricRm04 g) (b p))) :=
     (metricRm04 g).contMDiff.continuous.comp hb
-  have he := TensorMultilinear.continuous_section_apply_base b hb
+  have he := Multilinear.Bundle.continuous_section_apply_base b hb
     (fun p => (metricRm04 g) (b p)) hR V hV
   apply he.congr
   intro p

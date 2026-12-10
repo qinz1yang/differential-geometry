@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.Elementa
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Expansion
 
 open Set _root_.Geometry
 
@@ -29,11 +29,11 @@ theorem range_subtype_comp (V : Finset E) (f : E → F) :
 
 theorem simplexFacet_subtype_eq_image {V : Finset E} (f : E → F)
     (A : E →ᵃ[ℝ] F) (hA : EqOn f A (convexHull ℝ (V : Set E))) (i : V) :
-    simplexFacet (fun j : V => f j.1) i =
+    Engulfing.simplexFacet (fun j : V => f j.1) i =
       f '' convexHull ℝ (V.erase i.1 : Set E) := by
-  rw [image_convexHull_eq_of_eqOn_affineMap f A
+  rw [PiecewiseLinear.Polyhedral.Maps.image_convexHull_eq_of_eqOn_affineMap f A
     (hA.mono (convexHull_mono (Finset.erase_subset _ _)))]
-  unfold simplexFacet
+  unfold Engulfing.simplexFacet
   congr 1
   ext y
   constructor
@@ -63,7 +63,7 @@ theorem ProperSimplexRoof.split_lowerRoof_eq_image {V B : Finset E}
     exact mem_image_of_mem f hx
 
 structure SimplexAttachmentModel (C : Set E) (V B : Finset E) (f : E → F) where
-  split : SimplexSplit V
+  split : Engulfing.SimplexSplit V
   independent : AffineIndependent ℝ (fun i : V => f i.1)
   simplex_eq : convexHull ℝ (range (fun i : V => f i.1)) =
     f '' convexHull ℝ (V : Set E)
@@ -79,11 +79,11 @@ def SimplexAttachment.affineModel {C : Set E} {V B : Finset E}
     have hAi : InjOn A (convexHull ℝ (V : Set E)) := by
       intro x hx y hy he
       exact hf hx hy ((hA hx).trans (he.trans (hA hy).symm))
-    convert affineIndependent_of_injOn_convexHull h.independent A hAi using 1
+    convert PiecewiseLinear.Polyhedral.Maps.affineIndependent_of_injOn_convexHull h.independent A hAi using 1
     funext i
     exact hA (subset_convexHull ℝ _ i.2)
   simplex_eq := by
-    rw [range_subtype_comp, image_convexHull_eq_of_eqOn_affineMap f A hA]
+    rw [range_subtype_comp, PiecewiseLinear.Polyhedral.Maps.image_convexHull_eq_of_eqOn_affineMap f A hA]
   lowerRoof_eq := h.properRoof.split_lowerRoof_eq_image f A hA
   roof_subset := by
     rw [h.properRoof.split_lowerRoof_eq_image f A hA]
@@ -98,7 +98,7 @@ theorem nonempty_index (m : SimplexAttachmentModel C V B f) : Nonempty V :=
 
 theorem facet_subset_image (m : SimplexAttachmentModel C V B f)
     (i : V) (hi : i ∈ m.split.right) :
-    simplexFacet (fun j : V => f j.1) i ⊆ f '' C := by
+    Engulfing.simplexFacet (fun j : V => f j.1) i ⊆ f '' C := by
   intro y hy
   exact m.roof_subset (mem_iUnion₂.mpr ⟨i, hi, hy⟩)
 
@@ -129,7 +129,7 @@ theorem SimplexAttachment.affineModel_exists_inverse {C : Set E} {V B : Finset E
     convert m.independent using 1
     funext i
     exact (hA (subset_convexHull ℝ _ i.2)).symm
-  obtain ⟨I, hIA, _⟩ := exists_affine_inverse_on_affineSpan
+  obtain ⟨I, hIA, _⟩ := PiecewiseLinear.Polyhedral.Maps.exists_affine_inverse_on_affineSpan
     (h.properRoof.nonempty.mono h.properRoof.subset) A hAi
   have hleft : ∀ x ∈ convexHull ℝ (V : Set E), I (f x) = x := by
     intro x hx
@@ -143,4 +143,4 @@ theorem SimplexAttachment.affineModel_exists_inverse {C : Set E} {V B : Finset E
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Expansion

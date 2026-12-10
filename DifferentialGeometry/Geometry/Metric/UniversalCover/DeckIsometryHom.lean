@@ -9,18 +9,18 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Bundle
 open scoped Topology ContDiff Manifold
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def deckIsometryHom (g : SmoothRiemannianMetric I M) :
     let ĝ := liftedMetric (I := I) g
     letI : RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
@@ -50,8 +50,8 @@ def deckIsometryHom (g : SmoothRiemannianMetric I M) :
     exact mul_smul γ δ z
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 @[simp] theorem deckIsometryHom_apply (g : SmoothRiemannianMetric I M) :
     let ĝ := liftedMetric (I := I) g
     letI : RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
@@ -72,8 +72,8 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem deckIsometryHom_injective (g : SmoothRiemannianMetric I M) :
     let ĝ := liftedMetric (I := I) g
     letI : RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
@@ -96,4 +96,4 @@ theorem deckIsometryHom_injective (g : SmoothRiemannianMetric I M) :
   intro z
   exact congrArg (fun e : UniversalCover M ≃ᵢ UniversalCover M => e z) h
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

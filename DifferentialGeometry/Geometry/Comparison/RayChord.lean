@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -55,22 +55,22 @@ theorem rayChordLimit_le_two {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ 
 
 theorem radialConeKernel_of_ray {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q)
     (hσ : Isometry σ ∧ σ 0 = q) (s u : ℝ≥0) :
-    radialConeKernel q (γ s) (σ u) = ((s : ℝ) ^ 2 + (u : ℝ) ^ 2 - dist (γ s) (σ u) ^ 2) / 2 := by
-  rw [radialConeKernel, dist_of_ray hγ, dist_of_ray hσ]
+    DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u) = ((s : ℝ) ^ 2 + (u : ℝ) ^ 2 - dist (γ s) (σ u) ^ 2) / 2 := by
+  rw [DifferentialGeometry.Geometry.Metric.radialConeKernel, dist_of_ray hγ, dist_of_ray hσ]
 
 theorem radialConeKernel_le_mul_of_segment (hcomp : fourPointComparison 0 (univ : Set Y))
     {q b z : Y} (v : Y) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
     (hqz : dist q z = t * dist q b) (hzb : dist z b = (1 - t) * dist q b) :
-    radialConeKernel q z v ≤ t * radialConeKernel q b v := by
+    DifferentialGeometry.Geometry.Metric.radialConeKernel q z v ≤ t * DifferentialGeometry.Geometry.Metric.radialConeKernel q b v := by
   have h := quadratic_side_comparison_of_fourPointComparison hcomp (mem_univ q) (mem_univ b)
     (mem_univ z) (mem_univ v) ht hqz hzb
-  rw [radialConeKernel, radialConeKernel, hqz, dist_comm z v, dist_comm b v]
+  rw [DifferentialGeometry.Geometry.Metric.radialConeKernel, DifferentialGeometry.Geometry.Metric.radialConeKernel, hqz, dist_comm z v, dist_comm b v]
   rw [dist_comm v q] at h
   linarith
 
 theorem mul_radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
     {γ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (v : Y) {s t : ℝ≥0} (hst : s ≤ t) :
-    (t : ℝ) * radialConeKernel q (γ s) v ≤ s * radialConeKernel q (γ t) v := by
+    (t : ℝ) * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) v ≤ s * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ t) v := by
   rcases (zero_le : (0 : ℝ≥0) ≤ t).eq_or_lt with ht | ht
   · have hs : s = 0 := le_antisymm (hst.trans ht.ge) (zero_le : (0 : ℝ≥0) ≤ s)
     simp [← ht, hs]
@@ -84,35 +84,35 @@ theorem mul_radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Se
         rw [hγ.1.dist_eq, NNReal.dist_eq, dist_of_ray hγ, abs_of_nonpos (by linarith), sub_mul,
           one_mul, div_mul_cancel₀ _ htR.ne']
         ring)
-    calc (t : ℝ) * radialConeKernel q (γ s) v ≤ t * ((s / t) * radialConeKernel q (γ t) v) :=
+    calc (t : ℝ) * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) v ≤ t * ((s / t) * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ t) v) :=
           mul_le_mul_of_nonneg_left h htR.le
-      _ = s * radialConeKernel q (γ t) v := by field_simp
+      _ = s * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ t) v := by field_simp
 
 theorem mul_mul_radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     {s s' u u' : ℝ≥0} (hs : s ≤ s') (hu : u ≤ u') :
-    (s' : ℝ) * u' * radialConeKernel q (γ s) (σ u) ≤
-      s * u * radialConeKernel q (γ s') (σ u') := by
+    (s' : ℝ) * u' * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u) ≤
+      s * u * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s') (σ u') := by
   have h1 := mul_radialConeKernel_le_of_ray hcomp hγ (σ u) hs
   have h2 := mul_radialConeKernel_le_of_ray hcomp hσ (γ s') hu
-  rw [radialConeKernel_comm q (σ u), radialConeKernel_comm q (σ u')] at h2
-  calc (s' : ℝ) * u' * radialConeKernel q (γ s) (σ u)
-      = u' * (s' * radialConeKernel q (γ s) (σ u)) := by ring
-    _ ≤ u' * (s * radialConeKernel q (γ s') (σ u)) :=
+  rw [DifferentialGeometry.Geometry.Metric.radialConeKernel_comm q (σ u), DifferentialGeometry.Geometry.Metric.radialConeKernel_comm q (σ u')] at h2
+  calc (s' : ℝ) * u' * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u)
+      = u' * (s' * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u)) := by ring
+    _ ≤ u' * (s * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s') (σ u)) :=
         mul_le_mul_of_nonneg_left h1 (NNReal.coe_nonneg u')
-    _ = s * (u' * radialConeKernel q (γ s') (σ u)) := by ring
-    _ ≤ s * (u * radialConeKernel q (γ s') (σ u')) :=
+    _ = s * (u' * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s') (σ u)) := by ring
+    _ ≤ s * (u * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s') (σ u')) :=
         mul_le_mul_of_nonneg_left h2 (NNReal.coe_nonneg s)
-    _ = s * u * radialConeKernel q (γ s') (σ u') := by ring
+    _ = s * u * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s') (σ u') := by ring
 
 theorem radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     (s u : ℝ≥0) :
-    radialConeKernel q (γ s) (σ u) ≤ s * u * (1 - rayChordLimit γ σ ^ 2 / 2) := by
+    DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u) ≤ s * u * (1 - rayChordLimit γ σ ^ 2 / 2) := by
   rcases (zero_le : (0 : ℝ≥0) ≤ max s u).eq_or_lt with hM | hM
   · have hs : s = 0 := le_antisymm ((le_max_left s u).trans hM.ge) (zero_le : (0 : ℝ≥0) ≤ s)
     have hu : u = 0 := le_antisymm ((le_max_right s u).trans hM.ge) (zero_le : (0 : ℝ≥0) ≤ u)
-    simp [radialConeKernel, hs, hu, hγ.2, hσ.2]
+    simp [DifferentialGeometry.Geometry.Metric.radialConeKernel, hs, hu, hγ.2, hσ.2]
   · set M := max s u with hMdef
     have hMR : (0 : ℝ) < M := hM
     have hK := mul_mul_radialConeKernel_le_of_ray hcomp hγ hσ (le_max_left s u)
@@ -123,15 +123,15 @@ theorem radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y)
     have hL0 := rayChordLimit_nonneg γ σ
     have hLsq : (rayChordLimit γ σ * M) ^ 2 ≤ dist (γ M) (σ M) ^ 2 :=
       pow_le_pow_left₀ (mul_nonneg hL0 hMR.le) hL 2
-    have hdiag : radialConeKernel q (γ M) (σ M) ≤
+    have hdiag : DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ M) (σ M) ≤
         (M : ℝ) ^ 2 * (1 - rayChordLimit γ σ ^ 2 / 2) := by
       rw [radialConeKernel_of_ray hγ hσ]
       nlinarith [hLsq]
     have hsu : (0 : ℝ) ≤ s * u := mul_nonneg (NNReal.coe_nonneg s) (NNReal.coe_nonneg u)
-    have hchain : (M : ℝ) * M * radialConeKernel q (γ s) (σ u) ≤
+    have hchain : (M : ℝ) * M * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u) ≤
         (M : ℝ) * M * (s * u * (1 - rayChordLimit γ σ ^ 2 / 2)) := by
-      calc (M : ℝ) * M * radialConeKernel q (γ s) (σ u)
-          ≤ s * u * radialConeKernel q (γ M) (σ M) := hK
+      calc (M : ℝ) * M * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u)
+          ≤ s * u * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ M) (σ M) := hK
         _ ≤ s * u * ((M : ℝ) ^ 2 * (1 - rayChordLimit γ σ ^ 2 / 2)) :=
             mul_le_mul_of_nonneg_left hdiag hsu
         _ = (M : ℝ) * M * (s * u * (1 - rayChordLimit γ σ ^ 2 / 2)) := by ring
@@ -140,20 +140,20 @@ theorem radialConeKernel_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y)
 theorem le_radialConeKernel_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     {q : Y} {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q)
     {m s u : ℝ≥0} (hm : 0 < m) (hms : m ≤ s) (hmu : m ≤ u) :
-    s * u * (1 - (dist (γ m) (σ m) / m) ^ 2 / 2) ≤ radialConeKernel q (γ s) (σ u) := by
+    s * u * (1 - (dist (γ m) (σ m) / m) ^ 2 / 2) ≤ DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u) := by
   have hmR : (0 : ℝ) < m := hm
   have hK := mul_mul_radialConeKernel_le_of_ray hcomp hγ hσ hms hmu
-  have hdiag : radialConeKernel q (γ m) (σ m) =
+  have hdiag : DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ m) (σ m) =
       (m : ℝ) ^ 2 * (1 - (dist (γ m) (σ m) / m) ^ 2 / 2) := by
     rw [radialConeKernel_of_ray hγ hσ]
     field_simp
     ring
   rw [hdiag] at hK
   have hchain : (m : ℝ) * m * (s * u * (1 - (dist (γ m) (σ m) / m) ^ 2 / 2)) ≤
-      (m : ℝ) * m * radialConeKernel q (γ s) (σ u) := by
+      (m : ℝ) * m * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u) := by
     calc (m : ℝ) * m * (s * u * (1 - (dist (γ m) (σ m) / m) ^ 2 / 2))
         = s * u * ((m : ℝ) ^ 2 * (1 - (dist (γ m) (σ m) / m) ^ 2 / 2)) := by ring
-      _ ≤ m * m * radialConeKernel q (γ s) (σ u) := hK
+      _ ≤ m * m * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ s) (σ u) := hK
   exact le_of_mul_le_mul_left hchain (mul_pos hmR hmR)
 
 theorem sub_sq_add_mul_rayChordLimit_sq_le_dist_sq (hcomp : fourPointComparison 0 (univ : Set Y))
@@ -207,12 +207,12 @@ theorem antitoneOn_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Se
   intro s hs t ht hst
   have hsR : (0 : ℝ) < s := hs
   have htR : (0 : ℝ) < t := ht
-  have hK : (t : ℝ) ^ 2 * radialConeKernel q (γ (a * s)) (σ (b * s)) ≤
-      (s : ℝ) ^ 2 * radialConeKernel q (γ (a * t)) (σ (b * t)) := by
+  have hK : (t : ℝ) ^ 2 * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ (a * s)) (σ (b * s)) ≤
+      (s : ℝ) ^ 2 * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ (a * t)) (σ (b * t)) := by
     rcases (zero_le : (0 : ℝ≥0) ≤ a).eq_or_lt with ha | ha
-    · simp [← ha, hγ.2, radialConeKernel]
+    · simp [← ha, hγ.2, DifferentialGeometry.Geometry.Metric.radialConeKernel]
     rcases (zero_le : (0 : ℝ≥0) ≤ b).eq_or_lt with hb | hb
-    · simp [← hb, hσ.2, radialConeKernel, dist_comm]
+    · simp [← hb, hσ.2, DifferentialGeometry.Geometry.Metric.radialConeKernel, dist_comm]
     have haR : (0 : ℝ) < a := ha
     have hbR : (0 : ℝ) < b := hb
     have h := mul_mul_radialConeKernel_le_of_ray hcomp hγ hσ
@@ -220,8 +220,8 @@ theorem antitoneOn_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Se
       (mul_le_mul_of_nonneg_left hst (zero_le : (0 : ℝ≥0) ≤ b))
     push_cast at h
     have hab : (0 : ℝ) < a * b := mul_pos haR hbR
-    have h' : (a : ℝ) * b * ((t : ℝ) ^ 2 * radialConeKernel q (γ (a * s)) (σ (b * s))) ≤
-        (a : ℝ) * b * ((s : ℝ) ^ 2 * radialConeKernel q (γ (a * t)) (σ (b * t))) := by
+    have h' : (a : ℝ) * b * ((t : ℝ) ^ 2 * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ (a * s)) (σ (b * s))) ≤
+        (a : ℝ) * b * ((s : ℝ) ^ 2 * DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ (a * t)) (σ (b * t))) := by
       linarith
     exact le_of_mul_le_mul_left h' hab
   have hs2 := radialConeKernel_of_ray hγ hσ (a * s) (b * s)
@@ -304,7 +304,7 @@ theorem metricComparisonAngle_le_of_ray (hcomp : fourPointComparison 0 (univ : S
     {s s' u u' : ℝ≥0} (hs : 0 < s) (hss' : s ≤ s') (hu : 0 < u) (huu' : u ≤ u') :
     metricComparisonAngle (γ s') q (σ u') ≤ metricComparisonAngle (γ s) q (σ u) := by
   have hcos : ∀ x y : ℝ≥0, comparisonCosine (dist q (γ x)) (dist q (σ y)) (dist (γ x) (σ y)) =
-      radialConeKernel q (γ x) (σ y) / (x * y) := by
+      DifferentialGeometry.Geometry.Metric.radialConeKernel q (γ x) (σ y) / (x * y) := by
     intro x y
     rw [radialConeKernel_of_ray hγ hσ, dist_of_ray hγ, dist_of_ray hσ]
     ring
@@ -404,4 +404,4 @@ theorem sqrt_rayChord_triangle (hcomp : fourPointComparison 0 (univ : Set Y))
       rw [← add_div]
       exact div_le_div_of_nonneg_right (dist_triangle _ _ _) (NNReal.coe_nonneg t)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Comparison

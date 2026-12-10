@@ -40,7 +40,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem postStage_eq_observe_stage_last (O : ObservationTower P g) {t : ℝ} (ht : 0 ≤ t) :
     postStage O t = (O.observe t ht).stage (Fin.last (O.observe t ht).eventCount) := by
@@ -48,7 +48,7 @@ theorem postStage_eq_observe_stage_last (O : ObservationTower P g) {t : ℝ} (ht
     have hsub : (⟨max t 0, le_max_right t 0⟩ : {t : ℝ // 0 ≤ t}) = ⟨t, ht⟩ :=
       Subtype.ext (max_eq_left ht)
     exact congrArg (fun t : {t : ℝ // 0 ≤ t} => O.observe t.val t.property) hsub
-  exact congrArg (fun H : ObservedHistory => H.stage (Fin.last H.eventCount)) hobs
+  exact congrArg (fun H : EventData.ObservedHistory => H.stage (Fin.last H.eventCount)) hobs
 
 def timeIn (O : ObservationTower P g) (n : ℕ) {t : ℝ} (ht : 0 ≤ t) (htn : t ≤ n) :
     Icc (0 : ℝ) (O.history n).horizon :=
@@ -65,13 +65,13 @@ theorem postStage_eq_history (O : ObservationTower P g) (n : ℕ) {t : ℝ} (ht 
   rw [R.stage_eq (Fin.last (O.observe t ht).eventCount), hj]
   rfl
 
-theorem restrict_stageMetric_last_heq (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem restrict_stageMetric_last_heq (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (hlt : H.time (H.activeStage t) < t.1) :
     HEq ((H.restrict t).stageMetric (Fin.last (H.restrict t).eventCount) t.1)
       (H.stageMetric (H.activeStage t) t.1) := by
   have hf : (H.restrict t).time (Fin.last (H.restrict t).eventCount) <
       (H.restrict t).horizon := hlt
-  simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hf]
+  simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hf]
   exact heq_of_eq (H.closedPrefixAt_metric t hlt t.1)
 
 theorem postMetric_heq_observe (O : ObservationTower P g) {t : ℝ} (ht : 0 ≤ t) :
@@ -82,7 +82,7 @@ theorem postMetric_heq_observe (O : ObservationTower P g) {t : ℝ} (ht : 0 ≤ 
     have hsub : (⟨max t 0, le_max_right t 0⟩ : {t : ℝ // 0 ≤ t}) = ⟨t, ht⟩ :=
       Subtype.ext htime
     exact congrArg (fun t : {t : ℝ // 0 ≤ t} => O.observe t.val t.property) hsub
-  have hmetric : ∀ {H H' : ObservedHistory}, H = H' → ∀ t : ℝ,
+  have hmetric : ∀ {H H' : EventData.ObservedHistory}, H = H' → ∀ t : ℝ,
       HEq (H.stageMetric (Fin.last H.eventCount) t)
         (H'.stageMetric (Fin.last H'.eventCount) t) := by
     intro H H' h t
@@ -103,7 +103,7 @@ theorem postMetric_heq_history (O : ObservationTower P g) (n : ℕ) {t : ℝ} (h
   have hj : Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last (O.observe t ht).eventCount) =
       Fin.last (O.atIndex n t ht htn).eventCount := Fin.ext R.count_eq
   have hdom : t ∈ (O.observe t ht).stageDomain (Fin.last (O.observe t ht).eventCount) := by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
     exact ⟨(O.observe t ht).time_le_horizon, le_rfl⟩
   refine (R.metric_heq _ t hdom).trans ?_
   rw [hj]
@@ -166,12 +166,12 @@ theorem postStage_eq_of_no_event (O : ObservationTower P g) {a b : ℝ} (ha : 0 
   · exact key ht ht' h
   · exact (key ht' ht h).symm
 
-def stageDiffeo {S S' : OrientedThreeStage.{u}} (h : S = S') :
-    S.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ S'.Carrier := by
+def stageDiffeo {S S' : EventData.OrientedThreeStage.{u}} (h : S = S') :
+    S.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ S'.Carrier := by
   subst h
-  exact Diffeomorph.refl ThreeModel S.Carrier ∞
+  exact Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.Carrier ∞
 
-theorem heq_stageDiffeo_apply {S S' : OrientedThreeStage.{u}} (h : S = S')
+theorem heq_stageDiffeo_apply {S S' : EventData.OrientedThreeStage.{u}} (h : S = S')
     (x : S.Carrier) : HEq (stageDiffeo h x) x := by
   subst h
   exact HEq.rfl
@@ -179,29 +179,29 @@ theorem heq_stageDiffeo_apply {S S' : OrientedThreeStage.{u}} (h : S = S')
 def postStageEquiv (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ} (ht : t ∈ Ioo a b)
     (ht' : t' ∈ Ioo a b) :
-    (postStage O t).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ (postStage O t').Carrier :=
+    (postStage O t).Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ (postStage O t').Carrier :=
   stageDiffeo (postStage_eq_of_no_event O ha hno ht ht')
 
 open Classical in
 def postMetricAt (O : ObservationTower P g) (t₀ t : ℝ) : (postStage O t₀).Metric :=
   if h : postStage O t₀ = postStage O t then
-    Diffeomorph.pullbackMetric (postMetric O t) (stageDiffeo h)
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (postMetric O t) (stageDiffeo h)
   else postMetric O t₀
 
-theorem heq_pullbackMetric_stageDiffeo {S S' : OrientedThreeStage.{u}} (h : S = S')
-    (m : S'.Metric) : HEq (Diffeomorph.pullbackMetric m (stageDiffeo h)) m := by
+theorem heq_pullbackMetric_stageDiffeo {S S' : EventData.OrientedThreeStage.{u}} (h : S = S')
+    (m : S'.Metric) : HEq (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric m (stageDiffeo h)) m := by
   subst h
-  exact heq_of_eq (Diffeomorph.pullbackMetric_refl m)
+  exact heq_of_eq (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl m)
 
 theorem postMetricAt_of_eq (O : ObservationTower P g) {t₀ t : ℝ}
     (h : postStage O t₀ = postStage O t) :
-    postMetricAt O t₀ t = Diffeomorph.pullbackMetric (postMetric O t) (stageDiffeo h) := by
+    postMetricAt O t₀ t = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (postMetric O t) (stageDiffeo h) := by
   simp only [postMetricAt, dite_eq_left h]
 
 theorem postMetricAt_self (O : ObservationTower P g) (t₀ : ℝ) :
     postMetricAt O t₀ t₀ = postMetric O t₀ := by
   rw [postMetricAt_of_eq O rfl]
-  exact Diffeomorph.pullbackMetric_refl _
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl _
 
 theorem heq_postMetricAt (O : ObservationTower P g) {t₀ t : ℝ}
     (h : postStage O t₀ = postStage O t) :
@@ -267,38 +267,38 @@ theorem lt_horizon_staticIdx (O : ObservationTower P g) {b t : ℝ} (ht : t < b)
   rw [O.horizon_eq]
   exact ht.trans_le (Nat.le_ceil b)
 
-theorem exists_stage_flow (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
+theorem exists_stage_flow (H : EventData.ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     (J : Set ℝ) (s₀ : ℝ) (hs₀ : s₀ ∈ J)
     (hJ : ∀ s ∈ J, H.time j < s ∧ (∀ i : Fin H.eventCount, j = i.castSucc → s < H.time i.succ) ∧
       (j = Fin.last H.eventCount → s < H.horizon)) :
-    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier)),
+    ∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j).Carrier)),
       IsSolutionOn S D ∧ (H.stage j).MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.regular ∧
         ∀ s ∈ J, S.metric s = H.stageMetric j s := by
   cases j using Fin.lastCases with
   | last =>
     have h : H.time (Fin.last H.eventCount) < H.horizon :=
       (hJ s₀ hs₀).1.trans ((hJ s₀ hs₀).2.2 rfl)
-    refine ⟨RealTimeInterval.closed _ _ h.le, (H.finalSlab h).flow, (H.finalSlab h).equation,
+    refine ⟨Analysis.TimeInterval.RealTimeInterval.closed _ _ h.le, (H.finalSlab h).flow, (H.finalSlab h).equation,
       (H.finalSlab h).smoothUpTo, ?_, ?_⟩
     · intro s hs
       exact ⟨(hJ s hs).1, (hJ s hs).2.2 rfl⟩
     · intro s _
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
   | cast i =>
-    refine ⟨RealTimeInterval.closedOpen _ _ (H.time_strictMono (Fin.castSucc_lt_succ (i := i))),
+    refine ⟨Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.time_strictMono (Fin.castSucc_lt_succ (i := i))),
       (H.event i).incoming.flow, (H.event i).incoming.equation, (H.event i).incoming.smoothUpTo,
       ?_, ?_⟩
     · intro s hs
       exact ⟨(hJ s hs).1, (hJ s hs).2.1 i rfl⟩
     · intro s _
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
 
-theorem exists_flow_transfer {Q Q' : OrientedThreeStage.{u}} (e : Q = Q') (J : Set ℝ)
+theorem exists_flow_transfer {Q Q' : EventData.OrientedThreeStage.{u}} (e : Q = Q') (J : Set ℝ)
     (m : ℝ → Q.Metric) (m' : ℝ → Q'.Metric) (hm : ∀ s ∈ J, HEq (m s) (m' s)) :
-    (∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := Q'.Carrier)),
+    (∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := Q'.Carrier)),
       IsSolutionOn S D ∧ Q'.MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.regular ∧
         ∀ s ∈ J, S.metric s = m' s) →
-    (∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := Q.Carrier)),
+    (∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := Q.Carrier)),
       IsSolutionOn S D ∧ Q.MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.regular ∧
         ∀ s ∈ J, S.metric s = m s) := by
   subst e
@@ -307,7 +307,7 @@ theorem exists_flow_transfer {Q Q' : OrientedThreeStage.{u}} (e : Q = Q') (J : S
 
 theorem exists_stageFlow_of_no_event (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) :
-    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (postStage O t₀).Carrier)),
+    ∃ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (postStage O t₀).Carrier)),
       IsSolutionOn S D ∧ (postStage O t₀).MetricSmoothUpTo S.metric D.carrier ∧
         Ioo a b ⊆ D.regular ∧ ∀ s ∈ Ioo a b, S.metric s = postMetricAt O t₀ s := by
   refine exists_flow_transfer (postStage_eq_static O ha hno ht₀ ht₀) (Ioo a b)
@@ -348,9 +348,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem restrict_stageMetric_last_heq_gen (H : ObservedHistory.{u})
+theorem restrict_stageMetric_last_heq_gen (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) :
     HEq ((H.restrict t).stageMetric (Fin.last (H.restrict t).eventCount) t.1)
       (H.stageMetric (H.activeStage t) t.1) := by
@@ -362,9 +362,9 @@ theorem restrict_stageMetric_last_heq_gen (H : ObservedHistory.{u})
         (H.restrict t).horizon := hlt
     have key : H.stageMetric (H.activeStage t) t.1 = H.initialMetric (H.activeStage t) := by
       rw [← heq]
-      exact ObservedHistory.stageMetric_initial H _
+      exact EventData.ObservedHistory.stageMetric_initial H _
     rw [key]
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_last, hf, dite_false]
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, hf, dite_false]
     exact HEq.rfl
 
 theorem postMetric_heq_history_gen (O : ObservationTower P g) (n : ℕ) {t : ℝ} (ht : 0 ≤ t)
@@ -376,7 +376,7 @@ theorem postMetric_heq_history_gen (O : ObservationTower P g) (n : ℕ) {t : ℝ
   have hj : Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last (O.observe t ht).eventCount) =
       Fin.last (O.atIndex n t ht htn).eventCount := Fin.ext R.count_eq
   have hdom : t ∈ (O.observe t ht).stageDomain (Fin.last (O.observe t ht).eventCount) := by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
     exact ⟨(O.observe t ht).time_le_horizon, le_rfl⟩
   refine (R.metric_heq _ t hdom).trans ?_
   rw [hj]
@@ -400,19 +400,19 @@ theorem postMetric_heq_stageMetric_tower (F : DifferentialGeometry.RicciFlow.Sur
         ((F.tower.history n).toHistory.activeStage t) t.1) :=
   DifferentialGeometry.RicciFlow.LongTime.postMetric_heq_stageMetric F.observation n t
 
-theorem inner_eq_of_heq {S S' : OrientedThreeStage.{u}} (h : S = S') {m : S.Metric}
-    {m' : S'.Metric} (hm : HEq m m') (x : S.Carrier) (v w : TangentSpace ThreeModel x) :
-    m.inner x v w = m'.inner (cast (congrArg OrientedThreeStage.Carrier h) x) v w := by
+theorem inner_eq_of_heq {S S' : EventData.OrientedThreeStage.{u}} (h : S = S') {m : S.Metric}
+    {m' : S'.Metric} (hm : HEq m m') (x : S.Carrier) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+    m.inner x v w = m'.inner (cast (congrArg EventData.OrientedThreeStage.Carrier h) x) v w := by
   subst h
   rw [eq_of_heq hm]
   rfl
 
 theorem postMetric_inner_eq_stageMetric (O : ObservationTower P g) (n : ℕ)
     (t : Icc (0 : ℝ) (O.history n).horizon) (x : (postStage O t.1).Carrier)
-    (v w : TangentSpace ThreeModel x) :
+    (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     (postMetric O t.1).inner x v w =
       ((O.history n).stageMetric ((O.history n).activeStage t) t.1).inner
-        (cast (congrArg OrientedThreeStage.Carrier (postStage_eq_activeStage O n t)) x) v w :=
+        (cast (congrArg EventData.OrientedThreeStage.Carrier (postStage_eq_activeStage O n t)) x) v w :=
   inner_eq_of_heq (postStage_eq_activeStage O n t) (DifferentialGeometry.RicciFlow.LongTime.postMetric_heq_stageMetric O n t)
     x v w
 
@@ -422,7 +422,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem survivorMap_heq_of_eq (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
+theorem survivorMap_heq_of_eq (H : EventData.ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
     (hle : first ≤ last) {j j' : Fin (H.eventCount + 1)} (hj : j = j') (h1 : first ≤ j)
     (h2 : j ≤ last) (h1' : first ≤ j') (h2' : j' ≤ last)
     (w : H.backwardSurvivorDomain first last hle) :
@@ -431,7 +431,7 @@ theorem survivorMap_heq_of_eq (H : ObservedHistory.{u}) (first last : Fin (H.eve
   subst hj
   rfl
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem stageDiffeo_windowEmbed (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
@@ -470,21 +470,21 @@ theorem window_data_of_no_event (cores : PersistentHyperbolicCores F K)
     (hγ : ∀ t (ht : E.start ≤ t) x, γ t ht x = cores.map i₀ t (E.after_cores.trans ht)
       ((E.truncation i₀).cuspMap port (loop x, halfZero)))
     {t₀ : ℝ} (ht₀ : E.start < t₀) (hreg : t₀ ∉ F.observation.eventTimes) :
-    ∃ (I : Set ℝ) (D : RealTimeInterval)
+    ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
       (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
         (postStage F.observation t₀).Carrier),
-      IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀ ∧
+      IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀ ∧
       G t₀ = postMetric F.observation t₀ ∧
-      (∀ t ∈ I, ∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace ThreeModel x),
+      (∀ t ∈ I, ∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         HasDerivAt (fun r : ℝ => (G r).inner x A B)
-          (-2 * ricciTensor (I := ThreeModel) (G t) x A B) t) ∧
+          (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (G t) x A B) t) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
         (fun p : ℝ × (postStage F.observation t₀).Carrier => Φ p.1 p.2) (I ×ˢ univ) ∧
       Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage F.observation t₀).Carrier ∞ ∧
       ∀ t ∈ I, ∀ ht : E.start ≤ t,
         ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage F.observation t).Carrier,
-          G t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+          G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
           (∀ θ, ι (Φ t (γ t₀ ht₀.le θ)) = γ t ht θ) ∧
           (fun p => ι (Φ t p)) '' E.region t₀ = E.region t := by
   classical
@@ -526,9 +526,9 @@ theorem window_data_of_no_event (cores : PersistentHyperbolicCores F K)
   · intro t ht x A B
     have hts : t ∈ Ioo a0 b0 := hIno t (Ioo_subset_Icc_self ht)
     have hd := (hS.equation ⟨t, hDreg hts⟩ x A B).hasDerivAt (Dt.regular_mem_nhds (hDreg hts))
-    have hric : RicciAtFamily.toTensorField (I := ThreeModel) S.ricciAt t x A B =
-        ricciTensor (I := ThreeModel) (S.metric t) x A B :=
-      DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) _ x A B
+    have hric : DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) S.ricciAt t x A B =
+        ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (S.metric t) x A B :=
+      DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) _ x A B
     rw [hric] at hd
     exact hd
   · refine ContMDiff.contMDiffOn ?_
@@ -557,7 +557,7 @@ theorem window_data_of_no_event (cores : PersistentHyperbolicCores F K)
         Φd t t₀ (z i (t, x)) = z i (t₀, x) := fun i x hx => hmap i t htIcc t₀ ht₀Icc x hx
     refine ⟨stageDiffeo hp, ?_, ?_, ?_⟩
     · rw [hmeq t hnoI, postMetricAt_of_eq F.observation hp,
-        Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     · intro θ
       rw [hγ t₀ ht₀.le θ, hγ t hE θ]
       have hy₀ : (E.truncation i₀).cuspMap port (loop θ, halfZero) ∈
@@ -628,7 +628,7 @@ end Main
 
 section Consumer
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.Geometry
 
 variable {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
 

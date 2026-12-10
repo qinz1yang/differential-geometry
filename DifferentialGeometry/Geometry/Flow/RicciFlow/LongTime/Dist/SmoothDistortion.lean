@@ -11,19 +11,20 @@ set_option autoImplicit false
 
 
 open Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem edist_le_add_of_local_ricci_upper_bound {P : OrientedThreeStage.{u}}
-    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+theorem edist_le_add_of_local_ricci_upper_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier))
     (hS : IsSolutionOn S D) {a b ℓ : ℝ} (hab : a ≤ b) (hℓ : 0 < ℓ)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular) (p x : P.Carrier)
-    (hRic : ∀ t ∈ Ioo a b, ∀ z : P.Carrier, ∀ ξ : TangentSpace ThreeModel z,
+    (hRic : ∀ t ∈ Ioo a b, ∀ z : P.Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (S.metric t) p z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (S.metric t) x z < ENNReal.ofReal ℓ) →
       ricciTensor (S.metric t) z ξ ξ ≤ (3 / ℓ ^ 2) * (S.metric t).inner z ξ ξ) :
@@ -41,7 +42,7 @@ theorem smooth_distance_distortion (H : ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {t₁ t₂ ℓ : ℝ} (hℓ : 0 < ℓ) (h12 : t₁ ≤ t₂)
     (hk : H.time k ≤ t₁) (hnext : ∀ e : Fin H.eventCount, k = e.castSucc → t₂ < H.time e.succ)
     (hhor : t₂ ≤ H.horizon) (p q : (H.stage k).Carrier)
-    (hRic : ∀ t ∈ Ioo t₁ t₂, ∀ z : (H.stage k).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+    (hRic : ∀ t ∈ Ioo t₁ t₂, ∀ z : (H.stage k).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (H.stageMetric k t) p z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (H.stageMetric k t) q z < ENNReal.ofReal ℓ) →
       ricciTensor (H.stageMetric k t) z ξ ξ ≤ (3 / ℓ ^ 2) * (H.stageMetric k t).inner z ξ ξ) :
@@ -66,14 +67,14 @@ theorem smooth_distance_distortion (H : ObservedHistory.{u})
       (H.event e).incoming.equation h12 hℓ (fun t ht => ⟨hk.trans ht.1, lt_of_le_of_lt ht.2 hlt⟩)
       (fun t ht => ⟨lt_of_le_of_lt hk ht.1, ht.2.trans hlt⟩) p q hRic
 
-theorem ricciTensor_le_of_sqrt_rmNormSq_le {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem ricciTensor_le_of_sqrt_rmNormSq_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric)
     (x : P.Carrier) {K : ℝ} (hK : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ K)
-    (w : TangentSpace ThreeModel x) :
+    (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     ricciTensor g x w w ≤ 3 * K * g.inner x w w := by
-  have h := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_le_of_riemannOp_le (I := ThreeModel) g
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.abs_ricciTensor_le_of_riemannOp_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g
     (z := x) (Kr := Real.sqrt (normSq0S g x 4 (metricRm04At g x)))
     (fun a b c => sqrt_inner_riemannOp_le g x a b c) w w
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp
+  have hdim : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by simp
   have hsq : Real.sqrt (g.inner x w w) * Real.sqrt (g.inner x w w) = g.inner x w w := by
     rw [← pow_two, Real.sq_sqrt (metric_inner_self_nonneg g x w)]
   have hg : 0 ≤ g.inner x w w := metric_inner_self_nonneg g x w
@@ -103,22 +104,22 @@ theorem sqrt_rmNormSq_stage_le_of_pinched (H : ObservedHistory.{u}) {phi : ℝ �
     (z : (H.stage k).Carrier) :
     Real.sqrt (normSq0S (H.stageMetric k t) z 4 (metricRm04At (H.stageMetric k t) z)) ≤
       4 * Real.sqrt 3 * (1 + phi 1 + phi 0) * max (metricScalarAt (H.stageMetric k t) z) 1 := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
   cases k using Fin.lastCases with
   | last =>
     obtain ⟨h, hfp⟩ := hlast rfl
-    have := IsManifold.of_le (I := ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
+    have := IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
       (n := ∞) (m := 1) (by decide)
     have hb :=
-      Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
+      Surgery.Topology.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
       hphi hfp hdim ⟨⟨hk, hhor⟩, hat⟩ z
     rw [stageMetric_last_of_lt (h := h)]
     exact hb
   | cast e =>
-    have := IsManifold.of_le (I := ThreeModel) (M := (H.stage e.castSucc).Carrier)
+    have := IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage e.castSucc).Carrier)
       (n := ∞) (m := 1) (by decide)
     have hb :=
-      Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
+      Surgery.Topology.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
       hphi (hpinch e) hdim ⟨⟨hk, hnext e rfl⟩, hat⟩ z
     rw [stageMetric_castSucc_apply]
     exact hb
@@ -150,7 +151,7 @@ theorem smooth_distance_distortion_of_rmNorm_le (H : ObservedHistory.{u})
 theorem hsmooth_of_rmNorm_le (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (y : (H.stageAt s).Carrier) {Q θ Rad ℓ K : ℝ} (hℓ : 0 < ℓ) (hKℓ : K * ℓ ^ 2 ≤ 1)
     (hRm : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
@@ -176,4 +177,4 @@ theorem hsmooth_of_rmNorm_le (H : ObservedHistory.{u})
     (fun e he => H.lt_time_succ_of_activeStage_eq s e he) s.2.2 _ x
     (fun τ hτ z hz => hRm x hx τ (lt_of_le_of_lt hθt hτ.1) (lt_of_le_of_lt hjt hτ.1) hτ.2 z hz)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

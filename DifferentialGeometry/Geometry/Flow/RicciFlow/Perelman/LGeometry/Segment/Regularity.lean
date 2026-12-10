@@ -13,16 +13,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [RegularSpace M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [RegularSpace M] [PreconnectedSpace M] in
 theorem intervalIntegrable_lDensity_piecewise_Iic
-    (S : SolutionFamily (I := I) (M := M)) (T a c b : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T a c b : Real)
     (gamma0 gamma1 : Real -> M) (hac : a ≤ c) (hcb : c ≤ b)
     (h0 : IntervalIntegrable (lDensity S T gamma0) volume a c)
     (h1 : IntervalIntegrable (lDensity S T gamma1) volume c b) :
@@ -33,7 +32,7 @@ theorem intervalIntegrable_lDensity_piecewise_Iic
 
 omit [RegularSpace M] [PreconnectedSpace M] in
 theorem lLength_piecewise_Iic
-    (S : SolutionFamily (I := I) (M := M)) (T a c b : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T a c b : Real)
     (gamma0 gamma1 : Real -> M) (hac : a ≤ c) (hcb : c ≤ b)
     (h0 : IntervalIntegrable (lDensity S T gamma0) volume a c)
     (h1 : IntervalIntegrable (lDensity S T gamma1) volume c b) :
@@ -45,7 +44,7 @@ theorem lLength_piecewise_Iic
       (fun gamma delta s h => lDensity_congr S T s h) hac hcb gamma0 gamma1 h0 h1).2
 
 theorem isFiniteActionLCurve.mono
-    {S : SolutionFamily (I := I) (M := M)} {T : ℝ}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ}
     {Ω : Set (M × ℝ)} {a b c d : ℝ} {gamma : ℝ → M}
     (hgamma : isFiniteActionLCurve S T Ω a b gamma)
     (hcd : c ≤ d) (hsub : Icc c d ⊆ Icc a b) :
@@ -59,7 +58,7 @@ theorem isFiniteActionLCurve.mono
   exact hgamma.1.mono hsub'
 
 theorem isFiniteActionLCurve.piecewise_Iic
-    {S : SolutionFamily (I := I) (M := M)} {T : ℝ}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ}
     {Ω : Set (M × ℝ)} {a b c : ℝ} {gamma eta : ℝ → M}
     (hgamma : isFiniteActionLCurve S T Ω a b gamma)
     (heta : isFiniteActionLCurve S T Ω b c eta)

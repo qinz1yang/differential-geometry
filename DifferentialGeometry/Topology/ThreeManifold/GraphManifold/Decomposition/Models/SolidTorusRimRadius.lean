@@ -9,18 +9,18 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall
 
-local instance Rims.carrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
+local instance SolidTorusRimRadius.carrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
 
-local instance Rims.carrierSmooth : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
+local instance SolidTorusRimRadius.carrierSmooth : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
@@ -59,7 +59,7 @@ theorem re_lt_norm_qRim (τ : ℝ) : (qRim τ).re < ‖qRim τ‖ := by
 theorem zOf_qRim (τ : ℝ) : zOf (qRim τ) = zRim τ :=
   zOf_qOf rr_pos _
 
-def rimVec (τ : ℝ) : EuclideanSpace ℝ (Fin 2) := modelPlaneComplex.symm (qRim τ)
+def rimVec (τ : ℝ) : EuclideanSpace ℝ (Fin 2) := SolidTorus.modelPlaneComplex.symm (qRim τ)
 
 theorem norm_rimVec (τ : ℝ) : ‖rimVec τ‖ = rimRadius := by
   rw [rimVec, LinearIsometryEquiv.norm_map, norm_qRim]
@@ -79,9 +79,9 @@ theorem contDiff_rimVec : ContDiff ℝ ∞ rimVec := by
     convert h using 1
     funext τ
     apply Complex.ext <;> simp [qRim, qOf]
-  exact modelPlaneComplex.symm.contDiff.comp hq
+  exact SolidTorus.modelPlaneComplex.symm.contDiff.comp hq
 
-def rimPoint (τ : ℝ) : RadialBand.radialCircleBase :=
+def rimPoint (τ : ℝ) : Models.radialCircleBase :=
   ⟨⟨rimVec τ, by
     change ‖rimVec τ‖ < 1
     rw [norm_rimVec]
@@ -90,8 +90,8 @@ def rimPoint (τ : ℝ) : RadialBand.radialCircleBase :=
     rw [norm_rimVec, show rimRadius ^ 2 = 15 / 16 from Real.sq_sqrt (by norm_num)]
     norm_num⟩
 
-theorem qOfBase_rimPoint (τ : ℝ) : qOfBase (rimPoint τ) = qRim τ :=
-  modelPlaneComplex.apply_symm_apply _
+theorem qOfBase_rimPoint (τ : ℝ) : SolidTorusEdgeBase.qOfBase (rimPoint τ) = qRim τ :=
+  SolidTorus.modelPlaneComplex.apply_symm_apply _
 
 theorem contMDiff_rimPoint :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡 2) ∞ rimPoint := by
@@ -99,7 +99,7 @@ theorem contMDiff_rimPoint :
       (Subtype.val ∘ Subtype.val ∘ rimPoint :
         ℝ → EuclideanSpace ℝ (Fin 2)) :=
     contDiff_rimVec.contMDiff
-  exact (contMDiff_subtypeVal_comp_iff RadialBand.radialCircleBase rimPoint).mp
+  exact (contMDiff_subtypeVal_comp_iff Models.radialCircleBase rimPoint).mp
     ((contMDiff_subtypeVal_comp_iff loopCircleBase (Subtype.val ∘ rimPoint)).mp h)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

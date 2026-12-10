@@ -12,11 +12,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -31,7 +32,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window
     (hKU : ∀ y ∈ riemannianClosedBallOf L.metric x (r / Real.sqrt Q), y.val ∈ U)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-      ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
+      ∀ z ∈ U, ∀ A : Surgery.Topology.BackwardPointTrace H first last hle z,
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ), s - θ / Q ≤ t →
       q < (H.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
@@ -51,7 +52,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window
     (hscalar : ∀ y ∈ riemannianClosedBallOf L.metric x (r / Real.sqrt Q),
       metricScalarAt L.metric y ≤ 2 * Q)
     (htrace : ∀ y ∈ riemannianClosedBallOf L.metric x (r / Real.sqrt Q),
-      Nonempty (BackwardPointTrace H first last hle y.val))
+      Nonempty (Surgery.Topology.BackwardPointTrace H first last hle y.val))
     (hc : H.time first ≤ s - θ / Q) (htime : 6 * C * θ ≤ 1) :
     let B := 4 * Real.sqrt 3 * (1 + Phi 4 + Phi 0)
     ∀ m : ℕ, curvDerivNorm m (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) x ≤
@@ -70,7 +71,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window
   obtain ⟨hrange, gflow, _, _, hterminal, hsol, hRm⟩ :=
     H.exists_backwardSurvivorIncomingFootprint_curvature_bound_window first last hle G L
       hinit K U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs' htime'
-  let S : SolutionFamily (I := ThreeModel)
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K) := { metric := gflow }
   let f := H.backwardSurvivorIncomingFootprintMap first last hle G K
   have hf := H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K
@@ -80,7 +81,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window
     · intro y hy
       exact (show riemannianEDistOf L.metric x y < ENNReal.ofReal (r / Real.sqrt Q) from hy).le
     · exact isOpen_lt
-        (by unfold riemannianEDistOf; exact Geometry.Riemannian.continuous_riemannianEDist _ x)
+        (by unfold riemannianEDistOf; exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ x)
         continuous_const
   have hpinchBound : 4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) ≤ B * Q := by
     have hfour := hPhi.rescale_le hQ 4
@@ -102,14 +103,15 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window
   have hh := shi_curvDerivNorm_scaleMetric_of_localPullMetric_terminal S hsol L.metric f hf
     (H.backwardSurvivorIncomingFootprintMap_injective first last hle G K)
     hQpos hθ hB hr Subset.rfl Subset.rfl hterminal x hcompact hball hcurv
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 end HistorySurvivorIncomingDerivativesWindowSource
 
@@ -117,10 +119,11 @@ set_option autoImplicit false
 
 noncomputable section
 open Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff NNReal ENNReal
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -134,7 +137,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     (hKU : ∀ y ∈ riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q), y.val ∈ U)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-      ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
+      ∀ z ∈ U, ∀ A : Surgery.Topology.BackwardPointTrace H first last hle z,
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ), s - θ / Q ≤ t →
       q < (H.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
@@ -154,7 +157,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     (hscalar : ∀ y ∈ riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q),
       metricScalarAt L.metric y ≤ 2 * Q)
     (htrace : ∀ y ∈ riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q),
-      Nonempty (BackwardPointTrace H first last hle y.val))
+      Nonempty (Surgery.Topology.BackwardPointTrace H first last hle y.val))
     (hc : H.time first ≤ s - θ / Q) (htime : 6 * C * θ ≤ 1) :
     let B := 4 * Real.sqrt 3 * (1 + Phi 4 + Phi 0)
     ∀ y ∈ riemannianClosedBallOf L.metric x (a / Real.sqrt Q),
@@ -178,8 +181,9 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     hpinchFinal
     (fun z hz => hscalar z (hsub hz)) (fun z hz => htrace z (hsub hz)) hc htime m
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -18,22 +18,18 @@ public import DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -46,34 +42,34 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 section Field
 
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 @[simp] theorem nablaKRm04Field_zero
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     nablaKRm04Field (I := I) S t 0 = S.rm04 t := rfl
 
 end Field
 
 section Bridge
 
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 end Bridge
 
 section RicciIdentity
 
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04_nabla0SSectionRealizes
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) :
-    DifferentialGeometry.Tensor.RicciIdentity.Nabla0SSectionRealizes (I := I) (4 + k)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) :
+    DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Nabla0SSectionRealizes (I := I) (4 + k)
       (S.connection t) (nablaKRm04Field (I := I) S t k)
       (nablaKRm04Field (I := I) S t (k + 1)) := by
   intro y X slots
@@ -82,8 +78,8 @@ theorem nablaKRm04_nabla0SSectionRealizes
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04_nabla20SRealizesAt
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (x : M) :
-    DifferentialGeometry.Tensor.RicciIdentity.SecondNablaRealizesAt (I := I) (4 + k)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (x : M) :
+    DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.SecondNablaRealizesAt (I := I) (4 + k)
       (S.connection t) (nablaKRm04Field (I := I) S t k)
       (nablaKRm04Field (I := I) S t (k + 1)) x
       (nablaKRm04Field (I := I) S t (k + 2) x) := by
@@ -94,36 +90,36 @@ theorem nablaKRm04_nabla20SRealizesAt
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04_ricciIdentityAt
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (k : ℕ) (x : M) :
-    DifferentialGeometry.Tensor.RSTensor.Tensor0SRicciIdentityAt (I := I)
+    DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Tensor0SRicciIdentityAt (I := I)
       (S.rm13 (t : Real)) (nablaKRm04Field (I := I) S (t : Real) k x)
       (nablaKRm04Field (I := I) S (t : Real) (k + 2) x) := by
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (S.connection (t : Real)) (1 : WithTop ℕ∞) :=
-    SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
+    SolutionBasic.SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : (S.connection (t : Real)).torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (SolutionFamily.isLeviCivita_regular (I := I) S t)
+        (I := I) (SolutionBasic.SolutionFamily.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt] using htf x
-  exact DifferentialGeometry.Tensor.RicciIdentity.tensor0S_ricciIdentity_of_torsionFree
+  exact DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.tensor0S_ricciIdentity_of_torsionFree
     (I := I) (S.connection (t : Real)) hcov (S.rm13 (t : Real))
     (nablaKRm04Field (I := I) S (t : Real) k)
     (nablaKRm04Field (I := I) S (t : Real) (k + 1))
     (nablaKRm04Field (I := I) S (t : Real) k x)
     (nablaKRm04Field (I := I) S (t : Real) (k + 1) x)
     (nablaKRm04Field (I := I) S (t : Real) (k + 2) x)
-    (SolutionFamily.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
+    (SolutionBasic.SolutionFamily.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (nablaKRm04_nabla20SRealizesAt (I := I) S (t : Real) k x) htor
 
 end RicciIdentity
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -133,8 +129,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M]
 
 theorem nablaKRm04Field_eq_of_metric_eq
-    {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {t₁ t₂ : ℝ}
+    {S₁ : SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : SolutionBasic.SolutionFamily (I := I) (M := M)} {t₁ t₂ : ℝ}
     (hmetric : S₁.metric t₁ = S₂.metric t₂) (k : ℕ) :
     nablaKRm04Field S₁ t₁ k = nablaKRm04Field S₂ t₂ k := by
   induction k with
@@ -149,4 +145,4 @@ theorem nablaKRm04Field_eq_of_metric_eq
       rw [nablaKRm04Field_succ, nablaKRm04Field_succ]
       simp only [hconn, ih]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family

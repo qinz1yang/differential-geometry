@@ -14,8 +14,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +22,8 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem ClosedStaticRegister.wPrime_pos {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) : 0 < closedWPrime R.later.scale := by
@@ -41,8 +40,8 @@ theorem ClosedFamilyInstanceAtRegister.volume_exit {K : ℕ} {A : ℝ → ℝ}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (p : M.X) :
     0 < closedStaticVStar T R.later.scale ∧
-      closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
-  have h := volume_lower_at_modified_scale_of_pos M.gX p R.wPrime_pos (F.ρ_pos p)
+      closedStaticVStar T R.later.scale ≤ (DifferentialGeometry.Geometry.Measure.ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
+  have h := Comparison.Volume.volume_lower_at_modified_scale_of_pos M.gX p R.wPrime_pos (F.ρ_pos p)
     (F.ρ_bounds p).2.le
   have he : closedStaticVStar T R.later.scale =
       closedWPrime R.later.scale / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) := by
@@ -58,7 +57,7 @@ theorem ClosedFamilyInstanceDensity.volume_exit {K : ℕ} {A : ℝ → ℝ}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) (p : M.X) :
     0 < closedStaticVStar T R.later.scale ∧
-      closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 :=
+      closedStaticVStar T R.later.scale ≤ (DifferentialGeometry.Geometry.Measure.ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 :=
   F.toUnorientedInstance.volume_exit hv p
 
 theorem PartialClosedStaticThresholdValidity.volume_exit_on_tail {K : ℕ} {A : ℝ → ℝ}
@@ -69,7 +68,7 @@ theorem PartialClosedStaticThresholdValidity.volume_exit_on_tail {K : ℕ} {A : 
     ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
       ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz, ∀ p : M.X,
         0 < closedStaticVStar T R.later.scale ∧
-          closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
+          closedStaticVStar T R.later.scale ≤ (DifferentialGeometry.Geometry.Measure.ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := hv.family hf
   obtain ⟨-, -, -, -, -, -, δ, -, -, ht⟩ := h R
   refine ⟨δ, εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b

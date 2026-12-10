@@ -13,7 +13,6 @@ public section
 
 section
 
-open DifferentialGeometry.Geometry.Comparison
 
 set_option autoImplicit false
 
@@ -21,9 +20,8 @@ noncomputable section
 
 open Set Bundle Manifold Real
 open scoped Manifold ContDiff ENNReal InnerProductSpace
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -49,8 +47,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
@@ -59,7 +57,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 theorem exists_unit_dir (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (x z : M) (hxz : x ≠ z) :
     ∃ w : TangentSpace I x, g.inner x w w = 1 ∧ intrinsicGeodesic g hEnorm x w (dist x z) = z := by
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x z (by
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm x z (by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top x z)
   rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg] at hlen
@@ -80,7 +78,7 @@ theorem exists_geodesic_dist_eq_small (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (x : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ V : TangentSpace I x, g.inner x V V = 1 → ∀ s : ℝ, 0 ≤ s → s < ρ →
       dist x (intrinsicGeodesic g hEnorm x V s) = s := by
-  obtain ⟨ρ, hρ, h⟩ := radial_riemannianEDist_eq_of_small (I := I) g hEnorm x
+  obtain ⟨ρ, hρ, h⟩ := Exponential.radial_riemannianEDist_eq_of_small (I := I) g hEnorm x
   refine ⟨ρ, hρ, fun V hV s hs hsρ => ?_⟩
   have h1 := h hV hs hsρ
   rw [expMapIntrinsic_def, intrinsicGeodesic_smul g hEnorm x V s,
@@ -210,7 +208,7 @@ end DifferentialGeometry.Geometry.Comparison
 end
 end
 
-open DifferentialGeometry.Analysis.InnerProductSpace DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.Analysis.InnerProductSpace DifferentialGeometry.Geometry.Measure
 
 set_option autoImplicit false
 
@@ -218,11 +216,9 @@ noncomputable section
 
 open Set Bundle Manifold Real Metric
 open scoped Manifold ContDiff ENNReal NNReal InnerProductSpace
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -249,8 +245,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
@@ -546,7 +542,7 @@ theorem strainer_volume (hdim : Module.finrank ℝ E = 3)
       (lipschitzWith_distanceCoordinates_two a).continuous.continuousOn hstart hdesc
     exact ⟨z, hz, hfz⟩
   have hκ0 : 0 ≤ 1 - 2 * θ := by linarith
-  have hmeasure := ball_le_normalizedHausdorffMeasure_three hlip
+  have hmeasure := Analysis.Integration.Measure.ball_le_normalizedHausdorffMeasure_three hlip
     (show 0 < (⟨1 + θ, by positivity⟩ : ℝ≥0) from by exact_mod_cast (show 0 < 1 + θ by linarith))
     (show 0 ≤ (1 - 2 * θ) * s by positivity) himage
   have hvol : MeasureTheory.normalizedHausdorffMeasure 3 (Metric.ball q s) = ballVolume g q s := by

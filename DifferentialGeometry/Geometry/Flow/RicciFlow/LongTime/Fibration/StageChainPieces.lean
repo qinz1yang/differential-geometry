@@ -10,21 +10,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -38,11 +36,11 @@ namespace StageChainWithAdjustmentBound
 section Slim
 
 variable {cadj : ℝ}
-  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem slim_pieces
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.slim_pieces
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
     (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -65,7 +63,7 @@ theorem slim_pieces
       IsCompact (C.slimPiece K₃.carrier) ∧
       closure (interior (C.slimPiece K₃.carrier)) = C.slimPiece K₃.carrier ∧
       C.slimMap '' C.slimPiece K₃.carrier = D₃.carrier ∧
-      slimSlabCover P.toLocalChartAtlas ∩ (interior C.zeroUnion)ᶜ ⊆
+      Collapse.slimSlabCover P.toLocalChartAtlas ∩ (interior C.zeroUnion)ᶜ ⊆
         C.slimPiece K₃.carrier ∧
       C.slimPiece K₃.carrier ∩ frontier (interior C.zeroUnion)ᶜ ⊆
         Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece K₃.carrier :
@@ -74,9 +72,9 @@ theorem slim_pieces
         C.slimMap ⁻¹' (K₃.carrier ∩ C.slimFacePoints) ∧
       C.slimPiece K₃.carrier ∩ frontier C.zeroUnion =
         ⋃ k ∈ {k : P.zero.finite_centres.toFinset |
-            (frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∩
+            (frontier (Collapse.zspDomain P.toLocalChartFamily P.zero k C.E) ∩
               C.slimPiece K₃.carrier).Nonempty},
-          frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∧
+          frontier (Collapse.zspDomain P.toLocalChartFamily P.zero k C.E) ∧
       frontier (C.slimPiece K₃.carrier) = C.slimMap ⁻¹' (D₃.carrier \
         Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)) ∧
       (P.slim.centres = ∅ → C.slimPiece K₃.carrier = ∅) ∧
@@ -88,7 +86,7 @@ theorem slim_pieces
             (D₃.arc k 0),
           Nonempty (WholeSurfaceIntervalProduct C.slimSubmersion (D₃.toRegularEmbeddedArc k) F₀))) ∧
       (∀ k : Fin D₃.m, ∀ y ∈ ({D₃.arc k 0, D₃.arc k 1} :
-          Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))),
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))),
         (y ∈ C.slimFacePoints ∧
             y ∈ Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
             C.slimMap ⁻¹' {y} ⊆ C.slimPiece K₃.carrier ∩ frontier C.zeroUnion) ∨
@@ -150,4 +148,4 @@ end Slim
 
 end StageChainWithAdjustmentBound
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration

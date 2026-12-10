@@ -10,15 +10,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seed_along_trace {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seed_along_trace {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
@@ -31,7 +30,7 @@ theorem seed_along_trace {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∃ yv : (s.history.stageAt v).Carrier,
           hasSmallParabolicCurvature s.history v yv (a * r) ∧
           ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-            ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+            DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
           ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
               (s.history.activeStage (sliceTop s))
               (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,
@@ -55,7 +54,7 @@ theorem seed_along_trace {P : OrientedThreeStage.{u}} {g : P.Metric}
     rwa [hpoint] at hq
   exact henlarge s v yv r hr (hsize v hlv).1 (hsize v hlv).2 hseedv hvolv q hq'
 
-theorem seed_along_trace60 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seed_along_trace60 {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
@@ -68,7 +67,7 @@ theorem seed_along_trace60 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∃ yv : (s.history.stageAt v).Carrier,
           hasSmallParabolicCurvature s.history v yv (a * r) ∧
           ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-            ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+            DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
           ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
               (s.history.activeStage (sliceTop s))
               (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,
@@ -99,7 +98,7 @@ theorem seed_along_trace60 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∃ yv : (s.history.stageAt w).Carrier,
           hasSmallParabolicCurvature s.history w yv (a / 3 * (3 * r)) ∧
           ENNReal.ofReal (c₁ * (a / 3 * (3 * r)) ^ 3) ≤
-            ballVolume (s.history.stageMetric (s.history.activeStage w) w) yv (a / 3 * (3 * r)) ∧
+            DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage w) w) yv (a / 3 * (3 * r)) ∧
           ∃ A : BackwardPointTrace s.history (s.history.activeStage w)
               (s.history.activeStage (sliceTop s))
               (s.history.activeStage_mono (show w ≤ sliceTop s from w.property.2)) y,
@@ -118,7 +117,7 @@ theorem seed_along_trace60 {P : OrientedThreeStage.{u}} {g : P.Metric}
   field_simp
   ring
 
-theorem traced_of_seeds_ball {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem traced_of_seeds_ball {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
@@ -132,7 +131,7 @@ theorem traced_of_seeds_ball {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∃ yv : (s.history.stageAt v).Carrier,
           hasSmallParabolicCurvature s.history v yv (a * r) ∧
           ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-            ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+            DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
           ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
               (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono
                 (show v ≤ sliceTop s from v.property.2)) y,

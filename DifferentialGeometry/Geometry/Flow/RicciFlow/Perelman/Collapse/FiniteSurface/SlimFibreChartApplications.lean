@@ -16,16 +16,15 @@ noncomputable section
 open Set Filter Function Metric Bundle WithLp Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.ExactSplitting
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -65,7 +64,7 @@ theorem exists_sphere_or_torus_eventually_slimChart_zeroLevel {k : ℕ} (hk : 2 
     (hD : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ)
     {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] {p : ∀ i, M i} {y₀ : ∀ i, Y i} {β : ℕ → ℝ}
     (α : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 ((0 : ℝ), y₀ i)) (β i))
-    (c : ∀ i, SlimChart (g i) (hEnorm i) Δ σ (α i)) (hpt : ∀ i, j i q = p i)
+    (c : ∀ i, Collapse.SlimChart (g i) (hEnorm i) Δ σ (α i)) (hpt : ∀ i, j i q = p i)
     (hU : ∀ C' : Set N, IsCompact C' →
       TendstoUniformlyOn (fun i x => ((α i).toFun (j i x)).fst) (fun x => (Φ x).fst) atTop C') :
     ∃ (S : Type u) (_ : MetricSpace S) (_ : ChartedSpace E2 S) (_ : IsManifold (𝓡 2) ∞ S),
@@ -76,7 +75,7 @@ theorem exists_sphere_or_torus_eventually_slimChart_zeroLevel {k : ℕ} (hk : 2 
   obtain ⟨S, mS, cS, iS, hc, hconn, ho, φ, -, -, κ, -, -, htype⟩ :=
     surfaceFactor_smoothCarrier_oriented G hk hGnorm hsec oN hD Φ
   refine ⟨S, mS, cS, iS, hc, hconn, ho, htype.imp id And.left, ?_⟩
-  filter_upwards [eventually_nonempty_homeomorph_zeroLevel_slimChart hk G hGnorm g hEnorm hmetric
+  filter_upwards [Collapse.eventually_nonempty_homeomorph_zeroLevel_slimChart hk G hGnorm g hEnorm hmetric
     hK q j hexh hconv hdist hcover Φ hΔ hσ hσ1 hD α c hpt hU] with i ⟨h⟩
   exact ⟨h.trans φ.symm⟩
 
@@ -104,10 +103,10 @@ theorem eventually_nonempty_slimFibreChart {k : ℕ} (hk : 2 ≤ (k : ℕ∞))
     (hD : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ)
     {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] {p : ∀ i, M i} {y₀ : ∀ i, Y i} {β : ℕ → ℝ}
     (α : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 ((0 : ℝ), y₀ i)) (β i))
-    (c : ∀ i, SlimChart (g i) (hEnorm i) Δ σ (α i)) (hpt : ∀ i, j i q = p i)
+    (c : ∀ i, Collapse.SlimChart (g i) (hEnorm i) Δ σ (α i)) (hpt : ∀ i, j i q = p i)
     (hU : ∀ C' : Set N, IsCompact C' →
       TendstoUniformlyOn (fun i x => ((α i).toFun (j i x)).fst) (fun x => (Φ x).fst) atTop C') :
-    ∀ᶠ i in atTop, Nonempty (SlimZeroLevelChart (g i) (hEnorm i) Δ σ (α i)) := by
+    ∀ᶠ i in atTop, Nonempty (Collapse.SlimZeroLevelChart (g i) (hEnorm i) Δ σ (α i)) := by
   obtain ⟨S, mS, cS, iS, -, hconn, -, htype, hev⟩ :=
     exists_sphere_or_torus_eventually_slimChart_zeroLevel hk G hGnorm hsec oN g hEnorm hmetric hK q
       j hexh hconv hdist hcover Φ hΔ hσ hσ1 hD α c hpt hU
@@ -121,4 +120,4 @@ theorem eventually_nonempty_slimFibreChart {k : ℕ} (hk : 2 ≤ (k : ℕ∞))
   · obtain ⟨d⟩ := ht
     exact Or.inr ⟨ψ.trans d.toHomeomorph⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

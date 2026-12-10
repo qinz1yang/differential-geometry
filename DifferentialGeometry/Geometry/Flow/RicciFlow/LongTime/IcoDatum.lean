@@ -26,17 +26,17 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.CheegerGromovCompactness
+  DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem terminal_defect_of_flow_defect {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) (gbar : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen)
+theorem terminal_defect_of_flow_defect {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (G : P.IncomingSlab a s) (gbar : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen)
     (hconv : G.TerminalMetricConverges gbar) (z : G.terminalRegularOpen)
-    (V : TangentSpace ThreeModel z) {η a' : ℝ} (ha' : a' < s)
+    (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) {η a' : ℝ} (ha' : a' < s)
     (hdef : ∀ t ∈ Ico a' s,
       |2 * t * ricciTensor ((G.flow.metric t).restrictOpen G.terminalRegularOpen) z V V +
           ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner z V V| ≤
@@ -44,11 +44,11 @@ theorem terminal_defect_of_flow_defect {P : OrientedThreeStage.{u}} {a s : ℝ}
     |2 * s * ricciTensor gbar z V V + gbar.inner z V V| ≤ η * gbar.inner z V V := by
   classical
   let _ : SecondCountableTopology P.Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
+    ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   let _ : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace G.terminalRegularOpen
   have hK : IsCompact ({z} : Set G.terminalRegularOpen) := isCompact_singleton
-  set gt : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
+  set gt : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen :=
     fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen with hgt
   have hev : ∀ δ : ℝ, 0 < δ → ∀ᶠ t in 𝓝[<] s, ∀ j : ℕ, j ≤ 2 →
       metricDerivNorm j (gt t) gbar gbar z < δ := by
@@ -103,68 +103,68 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Geometry.Hyperbolic
+   DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem ricci_survivor_chart (K : ObservedHistory.{u}) (i : Fin K.eventCount)
-    (E : PartialDiffeomorph ThreeModel ThreeModel
+theorem ricci_survivor_chart (K : EventData.ObservedHistory.{u}) (i : Fin K.eventCount)
+    (E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (K.event i).incoming.terminalRegularOpen (K.stage i.succ).Carrier ∞)
-    (hiso : ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+    (hiso : ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (K.event i).outputMetric.inner (E z)
-        (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
         (K.event i).terminal.metric.inner z v w)
     (z : (K.event i).incoming.terminalRegularOpen) (hz : z ∈ E.source)
-    (v : TangentSpace ThreeModel z) :
+    (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) :
     ricciTensor (K.event i).outputMetric (E z)
-        (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z v) =
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) =
       ricciTensor (K.event i).terminal.metric z v v := by
   classical
   let U : TopologicalSpace.Opens (K.event i).incoming.terminalRegularOpen := ⟨E.source, E.open_source⟩
   let x : U := ⟨z, hz⟩
   let Phi : U → (K.stage i.succ).Carrier := fun y => E y.1
-  have hPhi : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Phi := fun y =>
-    (isLocalDiffeomorph_subtype_val (I := ThreeModel) U y).comp ThreeModel (K.stage i.succ).Carrier
-      (PartialDiffeomorph.isLocalDiffeomorphAt ThreeModel ThreeModel ∞ E y.2)
-  have hmf : ∀ y : U, mfderiv ThreeModel ThreeModel Phi y =
-      (mfderiv ThreeModel ThreeModel E y.1).comp
-        (mfderiv ThreeModel ThreeModel (Subtype.val : U → _) y) := by
+  have hPhi : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Phi := fun y =>
+    (isLocalDiffeomorph_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) U y).comp DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
+      (PartialDiffeomorph.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ E y.2)
+  have hmf : ∀ y : U, mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Phi y =
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E y.1).comp
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : U → _) y) := by
     intro y
-    have h1 : ContMDiffAt ThreeModel ThreeModel ∞ E y.1 :=
+    have h1 : ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ E y.1 :=
       E.contMDiffOn.contMDiffAt (E.open_source.mem_nhds y.2)
-    have h2 : ContMDiffAt ThreeModel ThreeModel ∞ (Subtype.val : U → _) y :=
+    have h2 : ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Subtype.val : U → _) y :=
       contMDiff_subtype_val.contMDiffAt
     exact mfderiv_comp y (h1.mdifferentiableAt (by simp)) (h2.mdifferentiableAt (by simp))
-  have hval : ∀ (y : U) (a : TangentSpace ThreeModel y),
-      mfderiv ThreeModel ThreeModel (Subtype.val : U → _) y a = a := fun y a =>
-    mfderiv_subtype_val_apply (I := ThreeModel) U y a
-  have hpull : localPullMetric (I := ThreeModel) (J := ThreeModel) (K.event i).outputMetric Phi hPhi =
+  have hval : ∀ (y : U) (a : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y),
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : U → _) y a = a := fun y a =>
+    mfderiv_subtype_val_apply (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) U y a
+  have hpull : localPullMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (K.event i).outputMetric Phi hPhi =
       (K.event i).terminal.metric.restrictOpen U := by
     apply SmoothRiemannianMetric.ext_inner
     intro y a b
     rw [localPullMetric_inner, hmf, SmoothRiemannianMetric.restrictOpen_inner]
     simp only [ContinuousLinearMap.comp_apply, hval]
     exact hiso y.1 y.2 a b
-  have h := ricciTensor_localPull (I := ThreeModel) (J := ThreeModel) (K.event i).outputMetric Phi hPhi x v v
-  have h2 := ricciTensor_restrictOpen (I := ThreeModel) (K.event i).terminal.metric U x v v
+  have h := ricciTensor_localPull (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (K.event i).outputMetric Phi hPhi x v v
+  have h2 := ricciTensor_restrictOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (K.event i).terminal.metric U x v v
   rw [hpull] at h
   have h3 : ricciTensor (K.event i).terminal.metric z v v =
       ricciTensor (K.event i).outputMetric (Phi x)
-        (mfderiv ThreeModel ThreeModel Phi x v) (mfderiv ThreeModel ThreeModel Phi x v) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Phi x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Phi x v) := by
     refine Eq.trans ?_ (h2.symm.trans h)
     rw [hval x v]
-  have e : ((mfderiv ThreeModel ThreeModel E x.1).comp
-      (mfderiv ThreeModel ThreeModel (Subtype.val : U → _) x)) v =
-      mfderiv ThreeModel ThreeModel E z v := by
-    exact congrArg (mfderiv ThreeModel ThreeModel E z) (hval x v)
+  have e : ((mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E x.1).comp
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Subtype.val : U → _) x)) v =
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v := by
+    exact congrArg (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z) (hval x v)
   rw [hmf, e] at h3
   exact h3.symm
 
-theorem weak_closed_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
+theorem weak_closed_event (K : EventData.ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ η t : ℝ} (hΛ : 1 ≤ Λ)
     (hKΛ : 2 * (9 * 189) < Λ ^ 2) (hδ : ∀ j, R.delta j ≤ 1 / 8646) (hη : η ≤ 1) (ht0 : 0 < t)
     (hts : t < K.time i.succ)
@@ -192,9 +192,9 @@ theorem weak_closed_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
   subst hzz
   have hmet : K.stageMetric i.succ (K.time i.succ) = (K.event i).outputMetric :=
     (K.stageMetric_initial i.succ).trans (K.event_output i).symm
-  obtain ⟨w, hw⟩ := ((PartialDiffeomorph.isLocalDiffeomorphAt ThreeModel ThreeModel ∞ E hmem
+  obtain ⟨w, hw⟩ := ((PartialDiffeomorph.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ E hmem
     ).mfderivToContinuousLinearEquiv (by simp)).surjective V
-  have hd : mfderiv ThreeModel ThreeModel E ⟨z, h⟩ w = V := hw
+  have hd : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E ⟨z, h⟩ w = V := hw
   have hdefR : ∀ t' ∈ Ico a' (K.time i.succ),
       |2 * t' * ricciTensor (((K.event i).incoming.flow.metric t').restrictOpen
           (K.event i).incoming.terminalRegularOpen) ⟨z, h⟩ w w +
@@ -208,8 +208,8 @@ theorem weak_closed_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     have hd'' : |2 * t' * ricciTensor ((K.event i).incoming.flow.metric t') z w w +
         ((K.event i).incoming.flow.metric t').inner z w w| ≤
         η * ((K.event i).incoming.flow.metric t').inner z w w := by
-      simpa only [DefectAt, ObservedHistory.stageMetric_castSucc_apply] using hd'
-    obtain ⟨e1, e2⟩ := DifferentialGeometry.Geometry.Curvature.ricci_restrict ((K.event i).incoming.flow.metric t')
+      simpa only [DefectAt, EventData.ObservedHistory.stageMetric_castSucc_apply] using hd'
+    obtain ⟨e1, e2⟩ := DifferentialGeometry.Geometry.Metric.ricci_restrict ((K.event i).incoming.flow.metric t')
       (K.event i).incoming.terminalRegularOpen ⟨z, h⟩ w
     rw [e1, e2]
     exact hd''
@@ -235,14 +235,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
+   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem mfderiv_val_lift (K : ObservedHistory.{u}) (j0 last : Fin (K.eventCount + 1))
+theorem mfderiv_val_lift (K : EventData.ObservedHistory.{u}) (j0 last : Fin (K.eventCount + 1))
     (hle : j0 ≤ last) {X : Type v} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     (φ : X → K.backwardSurvivorDomain j0 last hle) {B : Set X} (hB : IsOpen B)
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ B) {p : X} (hp : p ∈ B) (w : TangentSpace (𝓡 3) p) :
@@ -258,7 +258,7 @@ theorem mfderiv_val_lift (K : ObservedHistory.{u}) (j0 last : Fin (K.eventCount 
   simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
   rfl
 
-theorem metric_compare_sharp (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem metric_compare_sharp (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier) {t s η δ ε : ℝ}
     (ht0 : 0 < t) (hts : t ≤ s) (hs2 : s ≤ 2 * t) (hs : s ≤ K.horizon) (hη0 : 0 ≤ η)
     (_ : 0 ≤ δ) (hε : 0 < ε) (hε1 : ε ≤ 1) (hη : 10 * η ≤ ε) (hδ : 10 * δ ≤ ε)
@@ -266,7 +266,7 @@ theorem metric_compare_sharp (H : FiniteVolumeHyperbolicModel.{u}) (K : Observed
     (hle : j0 ≤ last) {B : Set H.Carrier} (hB : IsOpen B)
     (hW : ∀ r ∈ Icc t s, DefectAllAt K j0 J B η r)
     (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
-    (hφ : ContMDiffOn ThreeModel ThreeModel ∞ φ B)
+    (hφ : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ φ B)
     (hφJ : ∀ p ∈ B, K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p)
     (hck : ∀ p ∈ B, Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < δ) :
     ∀ p ∈ B, Geometry.Hyperbolic.ckErr H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) 0 p < ε := by
@@ -294,14 +294,14 @@ theorem metric_compare_sharp (H : FiniteVolumeHyperbolicModel.{u}) (K : Observed
   refine lt_of_le_of_lt (ckErr_zero_le_of_quad H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) p
     (e := 3 * ε / 10) (by linarith only [hε]) (fun w => ?_)) (by linarith only [hε])
   rw [mfderiv_val_lift K j0 last hle φ hB hφ hp w]
-  have hch' := hch (mfderiv ThreeModel ThreeModel φ p w)
+  have hch' := hch (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w)
   rw [pushInner_eq_pullback H K j0 last hle J hB φ hφ hφJ t hp w] at hch'
   have hlo := pullback_inner_ge_of_ckErr H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
   have hup := pullback_inner_le_of_ckErr H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
-  set a := t⁻¹ * (K.stageMetric j0 t).inner (J p) (mfderiv ThreeModel ThreeModel J p w)
-    (mfderiv ThreeModel ThreeModel J p w) with ha
-  set b := s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv ThreeModel ThreeModel φ p w)
-    (mfderiv ThreeModel ThreeModel φ p w) with hb
+  set a := t⁻¹ * (K.stageMetric j0 t).inner (J p) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J p w)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J p w) with ha
+  set b := s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ p w) with hb
   have hch1 : a ≤ (s / t) ^ η * b := by simpa only [ha, hb, div_eq_inv_mul] using hch'.1
   have hch2 : b ≤ (s / t) ^ η * a := by simpa only [ha, hb, div_eq_inv_mul] using hch'.2
   have hhh : 0 ≤ H.metric.inner p w w := metric_inner_self_nonneg _ _ _
@@ -328,7 +328,7 @@ theorem metric_compare_sharp (H : FiniteVolumeHyperbolicModel.{u}) (K : Observed
   rw [abs_le]
   constructor <;> linarith only [hbup, hblo]
 
-theorem hevS {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem hevS {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ T₁ : ℝ, 0 < T₁ ∧ ∀ (n : ℕ) (j0 : Fin ((F.tower.history n).eventCount + 1)) {X : Type v}
@@ -386,21 +386,21 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Geometry.Hyperbolic
+   DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ckErr_and_defect_at_stage (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem ckErr_and_defect_at_stage (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier)
     {R t η η₀ ε₁ δ' ε : ℝ} (ht0 : 0 < t) (hj0 : actS K t = j0) (hη0 : 0 ≤ η)
     (hηη₀ : η / 2 ≤ η₀) (hε₁ : 0 < ε₁) (hε₁1 : ε₁ ≤ 1) (hε₁ε : ε₁ ≤ ε) (hη : 10 * (η / 2) ≤ ε₁)
     (hδ0 : 0 ≤ δ') (hδ : 10 * δ' ≤ ε₁)
     (hBne : (riemannianBallOf H.metric H.basepoint (2 * R)).Nonempty)
-    (hJ : ContMDiffOn (𝓡 3) ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
+    (hJ : ContMDiffOn (𝓡 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
       Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < δ')
     (hboot : ∀ s ∈ Icc t (2 * t),
@@ -415,7 +415,7 @@ theorem ckErr_and_defect_at_stage (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
       Geometry.Hyperbolic.ckErr H (K.stageMetric j r) r⁻¹
         (fun q => K.backwardSurvivorMap j0 last ordered j hj1 hj2 (φ q)) 0 p < ε) ∧
     (∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      ∀ V : TangentSpace ThreeModel (K.backwardSurvivorMap j0 last ordered j hj1 hj2 (φ p)),
+      ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.backwardSurvivorMap j0 last ordered j hj1 hj2 (φ p)),
         |2 * r * ricciTensor (K.stageMetric j r)
             (K.backwardSurvivorMap j0 last ordered j hj1 hj2 (φ p)) V V +
           (K.stageMetric j r).inner (K.backwardSurvivorMap j0 last ordered j hj1 hj2 (φ p)) V V| ≤
@@ -442,13 +442,13 @@ theorem ckErr_and_defect_at_stage (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
   · exact defectAt_mono K _ _ V r hηη₀
       (defect_clause_of_weak K j0 J _ hWr last ordered hj1 hj2 φ p hp (hφJ p hp) V)
 
-theorem ico_datum (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem ico_datum (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier)
     {R t η η₀ ε₁ δ' ε : ℝ} (ht0 : 0 < t) (h2t : 2 * t < K.horizon) (hj0 : actS K t = j0)
     (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (hηη₀ : η / 2 ≤ η₀) (hε₁ : 0 < ε₁) (hε₁1 : ε₁ ≤ 1) (hε₁ε : ε₁ ≤ ε)
     (hη : 10 * (η / 2) ≤ ε₁) (hδ0 : 0 ≤ δ') (hδ : 10 * δ' ≤ ε₁)
     (hBne : (riemannianBallOf H.metric H.basepoint (2 * R)).Nonempty)
-    (hJ : ContMDiffOn (𝓡 3) ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
+    (hJ : ContMDiffOn (𝓡 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
       Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < δ')
     (hboot : ∀ s ∈ Icc t (2 * t),
@@ -468,7 +468,7 @@ theorem ico_datum (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
               (stages r hr).2 (φ q)) 0 p < ε) ∧
       (∀ (r : Icc (0 : ℝ) K.horizon) (hr : (r : ℝ) ∈ Ico a b), (r : ℝ) ∈ Icc t (2 * t) →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          ∀ V : TangentSpace ThreeModel (K.backwardSurvivorMap j0 last ordered (K.activeStage r)
+          ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.backwardSurvivorMap j0 last ordered (K.activeStage r)
               (stages r hr).1 (stages r hr).2 (φ p)),
             |2 * (r : ℝ) * ricciTensor (K.stageMetric (K.activeStage r) r)
                 (K.backwardSurvivorMap j0 last ordered (K.activeStage r) (stages r hr).1

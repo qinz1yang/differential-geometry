@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardPara
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 
@@ -13,8 +13,8 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+   DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -24,7 +24,7 @@ universe u
 
 theorem seeds_core
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
-      ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
+      ∀ (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
         (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
@@ -43,7 +43,7 @@ theorem seeds_core
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
             SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
           (top : ℝ) - 3 / 4 * τ * r0 ^ 2 ≤ v →
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
@@ -51,12 +51,12 @@ theorem seeds_core
               (r0 / 4),
             metricScalarAt (H.stageMetric (H.activeStage v) v) q ≤ K₀ * τ⁻¹ * (r0 ^ 2)⁻¹) ∧
         ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
-          Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage a) a)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {w K τ₁ τ₂ : ℝ} (hw : 0 < w) (hK : 0 < K) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ a c c₁ : ℝ, 0 < a ∧ 2 * a ^ 2 < c ∧ 0 < c₁ ∧
-      ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon),
+      ∀ (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon),
         (∀ v : Icc (0 : ℝ) H.horizon, v ≤ top → ∀ x,
           curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
             (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)
@@ -72,13 +72,13 @@ theorem seeds_core
               (r0 / 40) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹)) →
           (∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ r0 →
             ENNReal.ofReal (w * ρ' ^ 3) ≤
-              Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) y ρ') →
+              DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) y ρ') →
           ∀ (v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ top), (top : ℝ) - c * r0 ^ 2 ≤ v.val →
             ∃ yv : (H.stageAt v).Carrier,
               (v.val = top → HEq yv y) ∧
               hasSmallParabolicCurvature H v yv (a * r0) ∧
               ENNReal.ofReal (c₁ * (a * r0) ^ 3) ≤
-                Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage v) v) yv (a * r0) ∧
+                DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) yv (a * r0) ∧
               ∃ A : BackwardPointTrace H (H.activeStage v) (H.activeStage top)
                   (H.activeStage_mono hvt) y,
                 A.point (H.activeStage v) le_rfl
@@ -212,7 +212,7 @@ theorem seeds_core
       have hwin : ((top : Icc (0 : ℝ) H.horizon) : ℝ) - τ₂ * r0 ^ 2 ≤ v := by
         linarith only [hv, mul_le_mul_of_nonneg_right hκm2 hr0sq.le]
       have hinputs := inputs_of_traced_family (hat := hat) X hK0 hr1ρ hKr1 hTF v hav hvt hwin
-      have htopvol : ENNReal.ofReal (w * (κ * r0) ^ 3) ≤ Geometry.Collapse.ballVolume
+      have htopvol : ENNReal.ofReal (w * (κ * r0) ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
           (H.stageMetric (H.activeStage top) top) y (κ * r0) :=
         hyvol (κ * r0) hr1 (by linarith only [hr1ρ, hr0])
       obtain ⟨_, hvolv⟩ := hkl H top y (κ * r0)

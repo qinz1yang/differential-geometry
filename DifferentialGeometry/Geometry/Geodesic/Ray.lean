@@ -15,10 +15,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped ContDiff ENNReal Manifold NNReal Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 
 namespace DifferentialGeometry.Geometry
 
@@ -29,8 +29,8 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_unitSpeed_minimizing_riemannian_geodesic
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -45,7 +45,7 @@ theorem exists_unitSpeed_minimizing_riemannian_geodesic
       ∀ t, g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1 := by
   let : MetricSpace M := riemMetricSpace (I := I) (M := M)
   have hLpos : 0 < dist p q := dist_pos.mpr hpq
-  obtain ⟨v, hv, hvnorm⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing
+  obtain ⟨v, hv, hvnorm⟩ := Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing
     (I := I) g hEnorm p q
   have hvnorm' : Real.sqrt (g.inner p v v) = dist p q := by
     rw [riemMetric_dist_eq (I := I)]
@@ -67,10 +67,10 @@ theorem exists_unitSpeed_minimizing_riemannian_geodesic
     rw [← intrinsicGeodesic_smul (I := I) g hEnorm p w L,
       ← expMapIntrinsic_def, hLw, hv]
   have hdist_le {s t : ℝ} (hst : s ≤ t) : dist (γ s) (γ t) ≤ t - s := by
-    have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p w hst
+    have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p w hst
     rw [hw, Real.sqrt_one, one_mul] at h
     rw [riemMetric_dist_eq (I := I)]
-    exact (ENNReal.toReal_le_toReal (riemannianEDist_ne_top (I := I) _ _)
+    exact (ENNReal.toReal_le_toReal (Exponential.riemannianEDist_ne_top (I := I) _ _)
       ENNReal.ofReal_ne_top).mpr h |>.trans_eq (ENNReal.toReal_ofReal (sub_nonneg.mpr hst))
   have hgeogerms (t : ℝ) : IsGeodesicAt (I := I) g γ t :=
     isGeodesicAt_of_isGeodesicOn g (U := univ) (Filter.univ_mem)
@@ -78,7 +78,7 @@ theorem exists_unitSpeed_minimizing_riemannian_geodesic
       (intrinsicGeodesic_contMDiff g hEnorm p w).continuous.continuousOn
   have hunit (t : ℝ) : g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)
       (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1 :=
-    (intrinsicGeodesic_speedSq_eq g hEnorm p w t).trans hw
+    (Exponential.intrinsicGeodesic_speedSq_eq g hEnorm p w t).trans hw
   let : PseudoEMetricSpace M := (inferInstance : MetricSpace M).toPseudoMetricSpace.toPseudoEMetricSpace
   have hlip : LipschitzWith 1 γ := by
     refine LipschitzWith.of_dist_le_mul fun s t ↦ ?_
@@ -92,8 +92,8 @@ theorem exists_unitSpeed_minimizing_riemannian_geodesic
     (show dist (γ 0) (γ L) = L - 0 by rw [hzero, hend, sub_zero])
   exact ⟨γ, hisom, hzero, hend, hgeogerms, hunit⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isometric_riemannian_segment
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -124,8 +124,8 @@ theorem exists_isometric_riemannian_segment
   · exact hzero
   · exact hend
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_unitSpeed_minimizing_geodesic_of_complete
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete (I := I) g)
     (p q : M) (hpq : p ≠ q) :
@@ -160,8 +160,8 @@ theorem exists_unitSpeed_minimizing_geodesic_of_complete
   rw [hd]
   exact hisom.dist_eq ⟨s, hs⟩ ⟨t, ht⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_riemannian_ray [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete (I := I) g)
     (p : M) :
@@ -188,8 +188,8 @@ theorem exists_riemannian_ray [NoncompactSpace M]
   exact hisom.dist_eq s t
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_distance_parametrized_minimizer_of_complete [PreconnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete (I := I) g)
     (p q : M) :

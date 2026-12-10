@@ -10,7 +10,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.Sp
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -23,19 +22,19 @@ open scoped Manifold ContDiff NNReal Topology Pointwise
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow.Surgery (quality_common_prefix_open_stage)
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (history_isPrefixOf_of_le)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain (history_isPrefixOf_of_le)
 open DifferentialGeometry.RicciFlow.Surgery (quality_prefix_stage)
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
-open DifferentialGeometry.RicciFlow.Surgery (derivative_bound_of_translated_germ)
-open DifferentialGeometry.RicciFlow.Surgery (own_threshold_native_tail_stageMetric)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (derivative_bound_of_translated_germ)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (own_threshold_native_tail_stageMetric)
 
-theorem qcan_le_threshold {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {E B : ℝ}
-    (L : PreparedSpatialState pBase C P g E B) :
+theorem qcan_le_threshold {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {E B : ℝ}
+    (L : History.PreparedSpatialState pBase C P g E B) :
     L.prepared.qcan ≤ L.prepared.Qall ∧ L.prepared.Qall ≤ (L.radius ^ 2)⁻¹ := by
   refine ⟨?_, L.threshold_le⟩
   apply le_trans ((le_max_left L.prepared.qcan L.prepared.qs).trans
@@ -43,9 +42,9 @@ theorem qcan_le_threshold {pBase : CutoffParameters} {C : ClosedBirthConstants}
   rw [L.prepared.Qall_eq]
   exact le_max_left _ _
 
-theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem History.PreparedSpatial.PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -86,19 +85,19 @@ theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan
   rw [hTime] at hstrict
   linarith
 
-theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem History.PreparedSpatialChain.scalar_time_derivative_at_native_threshold
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower)
     (Q : ℝ → ℝ)
-    (hQ : ∀ v : ℝ, 0 ≤ v → ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
+    (hQ : ∀ v : ℝ, 0 ≤ v → ∃ m : ℕ, Surgery.preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
       (S.state m).prepared.qcan ≤ Q v) :
     ∀ (n : ℕ) (v : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
       (z : ((F.tower.history n).toHistory.stageAt v).Carrier),
@@ -126,7 +125,7 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold
       exact htop
     | cast i =>
       rw [hj] at hd
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hd
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hd
       simpa only [hj, H.stageEndTime_castSucc] using hd.2
   obtain ⟨m, hlow, hupp, hQm⟩ := hQ (v : ℝ) v.2.1
   let L := S.state m
@@ -134,10 +133,10 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold
   let K := (S.state (max (n + 1) (m + 1))).history.toHistory
   have hHK : H.IsPrefixOf K :=
     ((S.state (n + 1)).initial.restrict_isPrefixOf (S.observationTime n)).1.trans
-      (Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (n + 1) (max (n + 1) (m + 1))
+      (History.PreparedSpatialChain.history_isPrefixOf_of_le S (n + 1) (max (n + 1) (m + 1))
         (le_max_left _ _))
   have hJK : J.IsPrefixOf K :=
-    Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (m + 1) (max (n + 1) (m + 1))
+    History.PreparedSpatialChain.history_isPrefixOf_of_le S (m + 1) (max (n + 1) (m + 1))
       (le_max_right _ _)
   have hvJ : (v : ℝ) < J.horizon := by
     change (v : ℝ) < (S.state (m + 1)).history.horizon
@@ -155,7 +154,7 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold
   have hlastTime : J.time lastL ≤ (v : ℝ) := by
     calc J.time lastL = L.history.time (Fin.last L.history.eventCount) := hprefix.1.symm
       _ ≤ L.history.horizon := L.history.time_le_horizon
-      _ = preparedSpatialHorizon m := L.horizon_eq
+      _ = Surgery.preparedSpatialHorizon m := L.horizon_eq
       _ ≤ (v : ℝ) := hlow
   have hlastle : lastL ≤ k := by
     rw [← hkactive]
@@ -180,13 +179,13 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold
   rw [hGerm.derivWithin_eq_of_nhds, hGerm.eq_of_nhds]
   exact hbound
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow.Surgery
 
-def TimeDerivativeSupplyAt {P : OrientedThreeStage.{u}} {g : P.Metric}
+def TimeDerivativeSupplyAt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Q : ℝ → ℝ) (Ctime : ℝ≥0) : Prop :=
   (∀ n (j : Fin (F.tower.history n).eventCount)
       (y : ((F.tower.history n).stage j.castSucc).Carrier) (t : ℝ),
@@ -205,21 +204,21 @@ def TimeDerivativeSupplyAt {P : OrientedThreeStage.{u}} {g : P.Metric}
       |derivWithin (fun v => ((F.tower.history n).finalSlab h).flow.scalar v y) (Iic t) t| ≤
         Ctime * ((F.tower.history n).finalSlab h).flow.scalar t y ^ 2)
 
-theorem timeDerivativeSupply_of_supplyAt {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem timeDerivativeSupply_of_supplyAt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Q ρ : ℝ → ℝ} {Ctime : ℝ≥0}
     (h : TimeDerivativeSupplyAt F Q Ctime) (hle : ∀ t, Q t ≤ (ρ t ^ 2)⁻¹) :
     TimeDerivativeSupply F ρ Ctime :=
   ⟨fun n j y t ht hR => h.1 n j y t ht ((hle t).trans_lt hR),
     fun n hh y t ht hR => h.2 n hh y t ht ((hle t).trans_lt hR)⟩
 
-theorem eventSlabsDerivative_of_supplyAt {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventSlabsDerivative_of_supplyAt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Q : ℝ → ℝ} {Ctime : ℝ≥0}
     (h : TimeDerivativeSupplyAt F Q Ctime) (n : ℕ) (c : ℝ) (hc : ∀ t, Q t ≤ c)
     (k : Fin ((F.tower.history n).eventCount + 1)) :
     (F.tower.history n).EventSlabsDerivative Ctime c k :=
   fun j _ y t ht hR => h.1 n j y t ht ((hc t).trans_lt hR)
 
-theorem timeDerivativeSupplyAt_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem timeDerivativeSupplyAt_of_diagonal {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Q : ℝ → ℝ) (Ctime : ℝ≥0)
     (hdiag : ∀ (n : ℕ) (v : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
       (z : ((F.tower.history n).toHistory.stageAt v).Carrier),
@@ -234,7 +233,7 @@ theorem timeDerivativeSupplyAt_of_diagonal {P : OrientedThreeStage.{u}} {g : P.M
     TimeDerivativeSupplyAt F Q Ctime := by
   constructor
   · intro n j y t ht hR
-    let H : ObservedHistory.{u} := (F.tower.history n).toHistory
+    let H : EventData.ObservedHistory.{u} := (F.tower.history n).toHistory
     have ht' : t ∈ Ioo (H.time j.castSucc) (H.time j.succ) := ht
     have hlt : t < H.horizon := ht'.2.trans_le (H.time_le_horizon_at _)
     let v : Icc (0 : ℝ) H.horizon :=
@@ -250,10 +249,10 @@ theorem timeDerivativeSupplyAt_of_diagonal {P : OrientedThreeStage.{u}} {g : P.M
       subst hk
       exact fun z h1 h2 => hdiag n v z h1 hlt h2
     have hmain := key j.castSucc hact y ht'.1
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hmain
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hmain
     exact hmain hR
   · intro n h y t ht hR
-    let H : ObservedHistory.{u} := (F.tower.history n).toHistory
+    let H : EventData.ObservedHistory.{u} := (F.tower.history n).toHistory
     have ht' : t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon := ht
     let v : Icc (0 : ℝ) H.horizon :=
       ⟨t, (H.time_nonneg _).trans ht'.1.le, ht'.2.le⟩
@@ -269,14 +268,14 @@ theorem timeDerivativeSupplyAt_of_diagonal {P : OrientedThreeStage.{u}} {g : P.M
       exact fun z h1 h2 => hdiag n v z h1 ht'.2 h2
     have h' : H.time (Fin.last H.eventCount) < H.horizon := h
     have hmain := key (Fin.last H.eventCount) hact y ht'.1
-    simp only [ObservedHistory.stageMetric_last_of_lt (h := h')] at hmain
+    simp only [EventData.ObservedHistory.stageMetric_last_of_lt (h := h')] at hmain
     exact hmain hR
 
 theorem timeDerivativeSupply_of_astra_threshold {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -286,14 +285,14 @@ theorem timeDerivativeSupply_of_astra_threshold {pBase : CutoffParameters}
       (S.state m).prepared.qcan ≤ Q v) :
     TimeDerivativeSupplyAt F Q C.Ctime :=
   timeDerivativeSupplyAt_of_diagonal F Q C.Ctime
-    (PreparedSpatialChain.scalar_time_derivative_at_native_threshold S εcut Dcut mcut W
+    (History.PreparedSpatialChain.scalar_time_derivative_at_native_threshold S εcut Dcut mcut W
       hshift hoffset F hTower Q hQ)
 
 theorem timeDerivativeSupply_of_astra_const_threshold {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -303,7 +302,7 @@ theorem timeDerivativeSupply_of_astra_const_threshold {pBase : CutoffParameters}
     TimeDerivativeSupplyAt F (fun _ => c) C.Ctime :=
   timeDerivativeSupply_of_astra_threshold S εcut Dcut mcut W hshift hoffset F hTower
     (fun _ => c) fun v hv => by
-      obtain ⟨m, h1, h2⟩ := PreparedSpatialChain.exists_geometric_open_band v hv
+      obtain ⟨m, h1, h2⟩ := History.PreparedSpatialChain.exists_geometric_open_band v hv
       exact ⟨m, h1, h2, hc m⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

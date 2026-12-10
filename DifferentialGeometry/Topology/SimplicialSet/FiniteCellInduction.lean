@@ -13,7 +13,7 @@ open CategoryTheory CategoryTheory.Limits Simplicial
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 def isInitialOfIsEmptyNondegenerate (X : _root_.SSet.{u}) [IsEmpty X.N] : IsInitial X := by
   have hbot : (⊥ : X.Subcomplex) = ⊤ := by
@@ -62,4 +62,4 @@ theorem finite_cell_induction (P : _root_.SSet.{u} → Prop)
             (by rw [← hn]; exact card_costar_nondegenerate_lt s) (costar s)
             inferInstance inferInstance rfl
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

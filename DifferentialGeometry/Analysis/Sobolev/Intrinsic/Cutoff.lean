@@ -14,17 +14,16 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
 open DifferentialGeometry
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.SmoothRiemannianMetric
-open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -174,7 +173,7 @@ theorem hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
     obtain ⟨χ, hχsmooth, hχcs, hχone⟩ :=
       DifferentialGeometry.Analysis.exists_bump_nhds (I := I) (M := M) hcs.isCompact
     let Yχ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-      Connection.sectionSmul (I := I) χ hχsmooth Y
+      DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) χ hχsmooth Y
     have hYχsupport : Function.support (fun x : M => (Yχ x : E)) ⊆
         Function.support χ := by
       intro x hx
@@ -186,14 +185,14 @@ theorem hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
     have hYχcs : HasCompactSupport (fun x : M => (Yχ x : E)) :=
       HasCompactSupport.of_support_subset_isCompact hχcs.isCompact
         (hYχsupport.trans (subset_tsupport χ))
-    have hint := (DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_divergence_of_lipschitz
+    have hint := (DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_divergence_of_lipschitz
       (I := I) (M := M) g Yχ hYχcs hu).1
     have hact : (fun x : M => tangentSectionAction (I := I) Yχ u x) =
         fun x : M => tangentSectionAction (I := I) Y u x := by
       funext x
       by_cases hx : x ∈ tsupport u
       · have hχx : χ x = 1 := hχone.self_of_nhdsSet hx
-        simp only [tangentSectionAction, Yχ, Connection.sectionSmul_apply, hχx, one_smul]
+        simp only [tangentSectionAction, Yχ, DifferentialGeometry.Geometry.Connection.sectionSmul_apply, hχx, one_smul]
         rfl
       · have hux : u =ᶠ[𝓝 x] (fun _ : M => (0 : ℝ)) :=
           notMem_tsupport_iff_eventuallyEq.mp hx
@@ -209,7 +208,7 @@ theorem hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
       simpa only [tangentSectionAction] using
         (inner_gradFun (I := I) g u x (Y x)).symm)
   · intro X hX
-    have hibp := (DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_divergence_of_lipschitz
+    have hibp := (DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_divergence_of_lipschitz
       (I := I) (M := M) g X hX hu).2
     calc
       ∫ x, g.inner x (gradFun (I := I) g u x) (X x) ∂μ =
@@ -231,14 +230,14 @@ theorem grad_norm_aesm_of_lipschitz_of_hasCompactSupport
   classical
   let K : Set M := tsupport u
   let S : Finset M :=
-    (DifferentialGeometry.Integral.DivergenceTheorem.pouFinset_for_compactSet
+    (DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.pouFinset_for_compactSet
       (I := I) (M := M) hcs.isCompact).toFinset
   let source : M → Set M := fun α => (chartAt H α).source
   let gram : M → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → M → ℝ :=
     fun α i j => (source α).piecewise
       (fun x => chartInvGramMatrix (I := I) g α x i j) (fun _ => 0)
   let part : M → Fin (Module.finrank ℝ E) → M → ℝ := fun α i x =>
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
       (scalarOnE (I := I) α u) (extChartAtExt (I := I) α x)
   let q : M → M → ℝ := fun α x =>
     ∑ i, ∑ j, gram α i j x * part α j x * part α i x
@@ -258,10 +257,10 @@ theorem grad_norm_aesm_of_lipschitz_of_hasCompactSupport
       (hsource α)
   have hpart (α : M) (i : Fin (Module.finrank ℝ E)) :
       Measurable (part α i) := by
-    unfold part DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold part DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     exact (measurable_fderiv_apply_const ℝ
       (scalarOnE (I := I) α u)
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)).comp
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)).comp
         (extChartAtExt_measurable (I := I) (α := α))
   have hq (α : M) : Measurable (q α) := by
     unfold q
@@ -289,7 +288,7 @@ theorem grad_norm_aesm_of_lipschitz_of_hasCompactSupport
     exact (chartAtlasPOU I M).sum_finsupport' x (Set.mem_univ x) hsubset
   have hqsum_eq : qsum =ᵐ[riemannianVolumeMeasure I M g]
       fun x => g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g u x) := by
-    filter_upwards [DifferentialGeometry.Analysis.Sobolev.Chart.ae_mdiff_of_lip
+    filter_upwards [DifferentialGeometry.Analysis.Sobolev.Manifold.ae_mdiff_of_lip
       (I := I) (M := M) g hu] with x hxmd
     by_cases hxK : x ∈ K
     · have hterm : ∀ α ∈ S,
@@ -385,7 +384,7 @@ private theorem isCompact_riemannianClosedBallOf_of_complete
     let _ : T2Space (TangentBundle I M) := inferInstance
     exact hg.closedEBall_isCompact p R
 
-namespace Metric
+
 
 theorem exists_lipschitz_cutoff
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
@@ -416,7 +415,7 @@ theorem exists_lipschitz_cutoff
     simpa only [hL] using riemTent_lip g x hρ y z
   have hηrange (y : M) : η y ∈ Set.Icc (0 : ℝ) 1 :=
     riemTent_mem_Icc g x hρ y
-  have hηcont : Continuous η := intrinsic_lip_cont g hηlip
+  have hηcont : Continuous η := Lipschitz.intrinsic_lip_cont g hηlip
   have hηsupp : Function.support η ⊆ riemannianBallOf g x r := by
     have hrad : 3 * ρ / 4 = r := by dsimp only [ρ]; ring
     simpa only [hrad, riemannianBallOf] using riemTent_support g x hρ
@@ -430,7 +429,7 @@ theorem exists_lipschitz_cutoff
     HasCompactSupport.of_support_subset_isCompact hball (hηsupp.trans hballsub)
   have hgrad (y : M) : Real.sqrt
       (g.inner y (gradFun (I := I) g η y) (gradFun (I := I) g η y)) ≤ 3 / r :=
-    Geometry.Riemannian.grad_norm_le_lip_all g hηlip
+    DifferentialGeometry.Geometry.Operator.Gradient.grad_norm_le_lip_all g hηlip
   have hηzero (y : M) (hy : y ∉ riemannianBallOf g x r) :
       gradFun (I := I) g η y = 0 := by
     have hz : η y = 0 := by
@@ -461,8 +460,8 @@ theorem exists_lipschitz_cutoff
   · exact hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
       g hηlip hηcs
 
-end Metric
 
-end DifferentialGeometry.Geometry
+
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
 end

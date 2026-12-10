@@ -10,8 +10,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -271,7 +270,7 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
     exact hdim.symm
   have hnorm (v : E) (hv : ∀ i : Fin 2, B v (P (b i)) = 0) : B v v = (ℓ v) ^ 2 := by
     have h : B v v = ∑ i : Option (Fin 2), (B (frame i) v) ^ 2 :=
-      inner_self_eq_sum_sq g (U z) hcard frame hframe v
+      DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq g (U z) hcard frame hframe v
     change B v v = (B (ν₀ z) v) ^ 2
     rw [h]
     simp only [Fintype.sum_option, frame, Option.elim_none, Option.elim_some]

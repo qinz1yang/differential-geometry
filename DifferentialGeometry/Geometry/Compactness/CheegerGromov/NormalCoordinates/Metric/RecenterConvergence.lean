@@ -9,9 +9,9 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E P H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -67,5 +67,5 @@ theorem eventually_recenter_hom_mem_target (a : E) {r : ℝ} (hr : 0 < r)
     (c k).inv_recenter_hom a hr (hball k) (hk hz)⟩
   exact ((c k).recenter a hr (hball k)).restrictBall.map_source (hk hz)
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end

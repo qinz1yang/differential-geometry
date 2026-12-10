@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_regularCrossing_of_protected
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hOld : (H.event i).old = (H.event i).transition.trace.retainedCore)
     (x : (H.event i).incoming.terminalRegularOpen)
@@ -38,7 +38,7 @@ theorem exists_regularCrossing_of_protected
   exact ⟨F x, hcross x hx⟩
 
 theorem terminal_scalar_le_of_eventually
-    {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
     (T : G.TerminalLimitMetric) (x : G.terminalRegularOpen) {L : ℝ}
     (h : ∀ᶠ t in 𝓝[<] s, metricScalarAt (G.flow.metric t) x.val ≤ L) :
     metricScalarAt T.metric x ≤ L := by
@@ -50,7 +50,7 @@ theorem terminal_scalar_le_of_eventually
   linarith [this.1]
 
 theorem exists_regularCrossing_of_flow_nonpos
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hOld : (H.event i).old = (H.event i).transition.trace.retainedCore)
     (x : (H.event i).incoming.terminalRegularOpen)
@@ -62,7 +62,7 @@ theorem exists_regularCrossing_of_flow_nonpos
       (inv_nonneg.mpr (sq_nonneg _)))
 
 theorem survivor_chart_of_protected_anchor
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646)
@@ -72,13 +72,13 @@ theorem survivor_chart_of_protected_anchor
     {x : (H.event i).incoming.terminalRegularOpen} (hx : x ∈ U)
     (hanchor : metricScalarAt (H.event i).terminal.metric x ≤
       ((p.protectedRadius (H.time i.succ)) ^ 2)⁻¹) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       U ⊆ E.source ∧
       (∀ z ∈ E.source, (H.event i).RegularCrossing z.val (E z)) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (H.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w := by
   obtain ⟨q, hq⟩ := exists_regularCrossing_of_protected R R.old_eq_retained x hanchor
   obtain ⟨E, hUE, _, hcrossE, hmetric⟩ :=
@@ -86,7 +86,7 @@ theorem survivor_chart_of_protected_anchor
   exact ⟨E, hUE, hcrossE, hmetric⟩
 
 theorem survivor_chart_of_flow_scalar
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646)
@@ -97,13 +97,13 @@ theorem survivor_chart_of_flow_scalar
     {x : (H.event i).incoming.terminalRegularOpen} (hx : x ∈ U)
     (hflowx : ∀ᶠ t in 𝓝[<] (H.time i.succ),
       metricScalarAt ((H.event i).incoming.flow.metric t) x.val ≤ 0) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       U ⊆ E.source ∧
       (∀ z ∈ E.source, (H.event i).RegularCrossing z.val (E z)) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (H.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w :=
   survivor_chart_of_protected_anchor R hr hΛ hKΛ hδ hnom hU
     (fun y hy => terminal_scalar_le_of_eventually (H.event i).terminal y (hflowU y hy)) hx
@@ -126,7 +126,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem mem_terminalRegularRegion_of_bound {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem mem_terminalRegularRegion_of_bound {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {x : P.Carrier} {V : Set P.Carrier} (hV : IsOpen V) (hxV : x ∈ V)
     {a' : ℝ} (ha' : a' ∈ Ico a s) {B : ℝ}
     (hB : ∀ y ∈ V, ∀ t ∈ Ico a' s, G.riemannNorm t y ≤ B) :
@@ -134,13 +134,13 @@ theorem mem_terminalRegularRegion_of_bound {P : OrientedThreeStage.{u}} {a s : �
   ⟨V, hV, hxV, a', ha', max B 0, le_max_right _ _,
     fun y hy t ht => (hB y hy t ht).trans (le_max_left _ _)⟩
 
-theorem flow_scalar_le_of_riemannNorm {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem flow_scalar_le_of_riemannNorm {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (t : ℝ) (y : P.Carrier) {K r : ℝ}
     (h : G.riemannNorm t y ≤ K / r ^ 2) :
     metricScalarAt (G.flow.metric t) y ≤ (9 * K) / r ^ 2 :=
   scalar_le_nine_rm_bound P (G.flow.metric t) y h
 
-theorem isPreconnected_preimage_terminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem isPreconnected_preimage_terminalRegularOpen {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {Y : Set P.Carrier} (hY : IsPreconnected Y)
     (hsub : Y ⊆ G.terminalRegularRegion) :
     IsPreconnected {y : G.terminalRegularOpen | y.val ∈ Y} := by
@@ -157,7 +157,7 @@ theorem isPreconnected_preimage_terminalRegularOpen {P : OrientedThreeStage.{u}}
   exact hY
 
 theorem survivor_chart_of_rm_bound
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * (9 * K) < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646)
@@ -170,14 +170,14 @@ theorem survivor_chart_of_rm_bound
     {x : (H.stage i.castSucc).Carrier} (hx : x ∈ Y)
     (hflowx : ∀ᶠ t in 𝓝[<] (H.time i.succ),
       metricScalarAt ((H.event i).incoming.flow.metric t) x ≤ 0) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       (∀ y ∈ Y, ∃ h : y ∈ (H.event i).incoming.terminalRegularRegion,
         (⟨y, h⟩ : (H.event i).incoming.terminalRegularOpen) ∈ E.source) ∧
       (∀ z ∈ E.source, (H.event i).RegularCrossing z.val (E z)) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (H.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w := by
   have hreg : Y ⊆ (H.event i).incoming.terminalRegularRegion := fun y hy =>
     mem_terminalRegularRegion_of_bound (H.event i).incoming hV (hYV hy) ha' hB

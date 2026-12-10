@@ -13,10 +13,10 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -45,9 +45,9 @@ theorem scale_bounds_of_scalar_bounds_of_local_pullback
   · nlinarith
   · linarith
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -91,13 +91,12 @@ theorem scalar_normalized_image_ball_of_local_pullback
   rintro _ ⟨x, hx, rfl⟩
   exact hK x hx
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Comparison
 
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Comparison
 
 open _root_.Bundle Filter _root_.Manifold MeasureTheory
-open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -121,7 +120,7 @@ theorem staticScalarNormalized_rmNormSq_le
         (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
         (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric z (x i)).toReal <
       r * Real.sqrt (metricScalarAt (I := I) g (x i))) :
-    Tensor0SBundle.normSq0S (I := I)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
       ((Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
         (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric z 4
@@ -150,7 +149,7 @@ theorem staticScalarNormalized_smallBall_volume
     (kappa : ℝ)
     (hnc : ∀ (p : M) (rho : ℝ), 0 < rho →
       (∀ z ∈ riemannianBallOf (I := I) g p rho,
-        rho ^ 4 * Tensor0SBundle.normSq0S (I := I) g z 4
+        rho ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 4
           (metricRm04At (I := I) g z) ≤ 1) →
       ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf (I := I) g p rho))
@@ -177,7 +176,7 @@ theorem staticScalarNormalized_smallBall_volume
   have hu : 0 < u := div_pos hs ha
   have hur : u < r := (div_lt_iff₀ ha).mpr (hsHalf.trans_lt hlarge)
   have hcontrol : ∀ z ∈ riemannianBallOf (I := I) g (x i) u,
-      u ^ 4 * Tensor0SBundle.normSq0S (I := I) g z 4
+      u ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 4
         (metricRm04At (I := I) g z) ≤ 1 := by
     intro z hz
     have hdist : (riemannianEDistOf (I := I) g z (x i)).toReal < u := by
@@ -222,4 +221,4 @@ theorem staticScalarNormalized_smallBall_volume
       ac_rfl
     _ ≤ _ := mul_le_mul_right hvol _
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Comparison

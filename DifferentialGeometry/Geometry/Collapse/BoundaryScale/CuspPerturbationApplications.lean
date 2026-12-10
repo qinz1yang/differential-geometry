@@ -44,8 +44,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff ENNReal
@@ -65,8 +65,8 @@ theorem ballVolume_firstVolumeScale_eq_of_distanceToBoundary_pos (W : CompactCar
     (g : SmoothRiemannianMetric W.model W.Carrier) (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w)
     (hwc : w < euclideanThreeUnitBallVolume) :
-    ballVolume g p (firstVolumeScale g p w) = ENNReal.ofReal (w * firstVolumeScale g p w ^ 3) :=
-  ballVolume_firstVolumeScale_eq_of_pos g p hw
+    DifferentialGeometry.Geometry.Measure.ballVolume g p (Comparison.Volume.firstVolumeScale g p w) = ENNReal.ofReal (w * Comparison.Volume.firstVolumeScale g p w ^ 3) :=
+  Comparison.Volume.ballVolume_firstVolumeScale_eq_of_pos g p hw
     (firstVolumeScale_pos_of_distanceToBoundary_pos W g p hd hw hwc)
 
 end DifferentialGeometry.Geometry.Collapse

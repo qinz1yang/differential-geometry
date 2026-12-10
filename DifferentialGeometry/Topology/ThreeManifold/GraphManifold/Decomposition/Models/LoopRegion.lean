@@ -171,7 +171,7 @@ theorem loopRegionRim_domain (b : Bool) (θ : Circle) (v : ℝ × ℝ) (hv : v �
   change ‖(loopBaseCorner b v).val‖ < 1 at hb
   rw [loopBaseCorner_val b v hv, loopCornerChart_apply] at hb
   dsimp only [Prod.fst] at he
-  rw [← he, modelPlaneComplex.symm.norm_map] at hb
+  rw [← he, SolidTorus.modelPlaneComplex.symm.norm_map] at hb
   change sphereFirst _ ≠ 0
   intro hz
   have hh := norm_sphereFirst_sq_add

@@ -35,16 +35,16 @@ noncomputable section
 
 open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -58,9 +58,9 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     (r : ℕ → ℝ) (hr : ∀ i, 0 < r i) {N : Type*} [mN : MetricSpace N] {p : ∀ i, M i} {n : N}
     (hGH : @PointedGHConverges M (fun i => (mM i).rescale (r i)⁻¹ (inv_pos.mpr (hr i))) N mN p n)
-    {C : Type*} [MetricSpace C] {o : C} (Hc : RadialConeData o)
+    {C : Type*} [MetricSpace C] {o : C} (Hc : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsec : ∀ i, ∀ y ∈ @Metric.ball (M i)
         ((mM i).rescale (r i)⁻¹ (inv_pos.mpr (hr i))).toPseudoMetricSpace (p i) (Hb i),
@@ -69,7 +69,7 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
     {δ ε e : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e)
     (he1 : e < 1 / 40) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R → ∀ᶠ i in atTop,
-      Nonempty (@KleinerLottApprox (M i) C
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox (M i) C
         ((mM i).rescale (R * r i)⁻¹ (inv_pos.mpr (mul_pos hR (hr i)))) _ (p i) o δ) ∧
       (letI := (mM i).rescale (R * r i)⁻¹ (inv_pos.mpr (mul_pos hR (hr i)))
       let gR := scaleMetric ((R * r i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (mul_pos hR (hr i))) 2) (g i)
@@ -177,9 +177,9 @@ theorem exists_uniform_scale_interval_cone_radial_witnesses
     (hmetric : ∀ α a b, riemannianEDistOf (g α) a b = ENNReal.ofReal (dist a b))
     (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x)
     {ι : Type*} {N C : ι → Type*} [mN : ∀ b, MetricSpace (N b)] [mC : ∀ b, MetricSpace (C b)]
-    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, RadialConeData (o b))
+    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, DifferentialGeometry.Geometry.Metric.RadialConeData (o b))
     (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
         (n b) (o b) τ))
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
@@ -196,7 +196,7 @@ theorem exists_uniform_scale_interval_cone_radial_witnesses
     (he1 : e < 1 / 40) :
     ∃ V : ℝ, T ≤ V ∧ ∃ α₀ : ℕ, ∀ α : ℕ, α₀ < α → ∀ p : M α, ∃ s ∈ Icc T V,
       ∃ hs : 0 < s, ∃ b : ι,
-        Nonempty (@KleinerLottApprox (M α) (C b)
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (M α) (C b)
           ((mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ α p)))) (mC b)
           p (o b) δ) ∧
         (letI := (mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ α p)))
@@ -246,9 +246,9 @@ theorem uniform_scale_interval_radial_value
     (hmetric : ∀ α a b, riemannianEDistOf (g α) a b = ENNReal.ofReal (dist a b))
     (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x)
     {ι : Type*} {N C : ι → Type*} [mN : ∀ b, MetricSpace (N b)] [mC : ∀ b, MetricSpace (C b)]
-    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, RadialConeData (o b))
+    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, DifferentialGeometry.Geometry.Metric.RadialConeData (o b))
     (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
         (n b) (o b) τ))
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
@@ -265,7 +265,7 @@ theorem uniform_scale_interval_radial_value
     (he1 : e < 1 / 40) :
     ∃ V : ℝ, T ≤ V ∧ ∃ α₀ : ℕ, ∀ α : ℕ, α₀ < α → ∀ p : M α, ∃ s ∈ Icc T V,
       ∃ hs : 0 < s, ∃ b : ι,
-        Nonempty (@KleinerLottApprox (M α) (C b)
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (M α) (C b)
           ((mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ α p)))) (mC b)
           p (o b) δ) ∧
         ∃ η : M α → ℝ, η p = 0 ∧ (∀ x, |η x - dist x p / (s * ρ α p)| < e) ∧

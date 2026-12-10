@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -30,7 +30,7 @@ def ZeroLink (ψ : X ≃ W.Carrier) (Zr : ZeroDomains W) {ι : Type w}
     ∃ (F : X → ℝ) (N : Set X), IsOpen N ∧ frontier (dom (σ i)) ⊆ N ∧
       (∀ z ∈ N, F z = uv (σ i) z) ∧ ∀ x, Zr.ratio i x = F (ψ.symm x)
 
-def SlimLink {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W} {C : CuspCores W E}
+def SlimLink {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W} {C : CuspCores W E}
     (ψ : X ≃ W.Carrier) (Sl : SlimPieces W Z C) {κ : Type w} (comp : κ → Set X)
     (slimSet : Set X) : Prop :=
   Sl.union = ψ '' slimSet ∧
@@ -54,7 +54,7 @@ def CircleLink {B : Type w} [TopologicalSpace B] (ψ : X ≃ W.Carrier) (R : Cir
     (∀ c, R.fibre c = ψ '' (q ⁻¹' {ι c})) ∧
     R.region = ψ '' reg
 
-def RegionsLink {n : ℕ} {E : BoundaryTori W n} (ψ : X ≃ W.Carrier) (Rw : Rows W E)
+def RegionsLink {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (ψ : X ≃ W.Carrier) (Rw : Rows W E)
     (M₁ M₂ M₃ : Set X) : Prop :=
   zeroCuspComplement Rw.zero Rw.cusp = ψ '' M₁ ∧ slimExcisedRegion Rw.slim = ψ '' M₂ ∧
     edgeExcisedRegion Rw.slim Rw.edge = ψ '' M₃

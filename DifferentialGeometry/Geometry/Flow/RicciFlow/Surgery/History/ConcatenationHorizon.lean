@@ -37,7 +37,7 @@ def concatenationLayerZero
     (hm : HEq (K.initialMetric 0) (H.initialMetric (Fin.last H.eventCount))) :
     ConcatenationLayer H K 0 where
   history := H
-  isPrefix := ObservedHistory.IsPrefixOf.refl _
+  isPrefix := EventData.ObservedHistory.IsPrefixOf.refl _
   count_eq := by simp
   stage_eq := hs.symm
   time_eq := by rw [K.time_zero,zero_add]
@@ -99,7 +99,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-def castClosedSlab {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
+def castClosedSlab {P P' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b a' b' : ℝ}
     (hP : P = P') (ha : a = a') (hb : b = b') (S : P.ClosedSlab a b) :
     P'.ClosedSlab a' b' := by
   cases hP
@@ -107,7 +107,7 @@ def castClosedSlab {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
   cases hb
   exact S
 
-theorem transport_closed_metric {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
+theorem transport_closed_metric {P P' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b a' b' : ℝ}
     (hP : P = P') (ha : a = a') (hb : b = b') (S : P.ClosedSlab a b) (t : ℝ) :
     HEq ((castClosedSlab hP ha hb S).flow.metric t) (S.flow.metric t) := by
   cases hP
@@ -151,7 +151,7 @@ theorem finite_history_concatenation
       exact L.history.time_le_horizon
     exact ⟨L.history,L.isPrefix,heq,L.count_eq,L.control,L.stage_eq,L.metric_heq⟩
 
-theorem marked_finite_history_concatenation {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem marked_finite_history_concatenation {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (H : RetainedCoreHistory.{u}) (A : InitialIdentification P g H.toHistory)
     (K : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) (hK : HistoryEventControl K)
     (hs : K.stage 0 = H.stage (Fin.last H.eventCount))

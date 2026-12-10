@@ -24,21 +24,21 @@ theorem eq_of_continuousOn_chartGram_of_eqOn_Ico
     (hcont₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (heq : ∀ t ∈ Ico c d, g₁ t = g₂ t) :
     g₁ d = g₂ d := by
   apply eq_of_chartGramMatrix_eq
   intro x i j
   let f₁ : Real → Real := fun t =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ t) x x i j
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ t) x x i j
   let f₂ : Real → Real := fun t =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ t) x x i j
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ t) x x i j
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
   have hf₁ : ContinuousOn f₁ (Ico a b) :=

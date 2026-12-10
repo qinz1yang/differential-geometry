@@ -60,9 +60,9 @@ noncomputable section
 open DifferentialGeometry.Analysis.Calculus
 
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.RicciFlow.Evolution.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -71,7 +71,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+  {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
 
 private local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
 
@@ -88,14 +88,14 @@ theorem abs_deriv_scalar_le_of_curvature_jets
       zero_pow (by decide : 6 ≠ 0), zero_pow (by decide : 4 ≠ 0), zero_mul, mul_zero, add_zero, le_refl]
   · let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
     have hd := (scalar_curvature_evolution S hS ⟨t, ht⟩ x).hasDerivAt (D.regular_mem_nhds ht)
-    have hlap := abs_laplacian_scalar_le_second_curvature S t x
-    have hric := ricTower_normSq_le S t 0 x
+    have hlap := Estimates.abs_laplacian_scalar_le_second_curvature S t x
+    have hric := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le S t 0 x
     have hric0 := normSq0S_nonneg (I := I) (S.metric t) x 2 (S.ricci t x)
     have htwo : Real.sqrt (nablaKRm04NormSqIntrinsic S 2 t x) ≤ Real.sqrt B₂ := by
-      rw [← curvNormSq_eq]
+      rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq]
       exact Real.sqrt_le_sqrt hsecond
     have hzero' : nablaKRm04NormSqIntrinsic S 0 t x ≤ B₀ := by
-      rw [← curvNormSq_eq]
+      rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq]
       exact hzero
     have hric' : normSq0S (S.metric t) x 2 (S.ricci t x) ≤ (Module.finrank ℝ E : ℝ) ^ 4 * B₀ :=
       hric.trans (mul_le_mul_of_nonneg_left hzero' (by positivity))
@@ -116,7 +116,7 @@ theorem abs_scalarDifferential_le_of_curvature_jet
   change |scalarDifferential S t x v| ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
     Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x) * Real.sqrt ((S.metric t).inner x v v) at hg
   have hroot : Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x) ≤ Real.sqrt B := by
-    rw [← curvNormSq_eq]
+    rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq]
     exact Real.sqrt_le_sqrt hfirst
   exact hg.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left hroot (by positivity)) (Real.sqrt_nonneg _))
@@ -145,8 +145,8 @@ theorem abs_derivWithin_scalar_le_on_Ioc_of_curvature_jets
 
 theorem exists_relative_scalar_derivative_bounds_of_curvature_jets
     (B : ℝ) (hB : 0 ≤ B) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (D : RealTimeInterval)
-      (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
+    ∃ C : ℝ, 0 < C ∧ ∀ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ (a b : ℝ), Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
       ∀ U : Set M,
       (∀ j ≤ 2, ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNormSq j (S.metric t) x ≤ B) →
@@ -190,7 +190,7 @@ section
 
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -205,7 +205,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem abs_derivWithin_scalar_le_of_terminal_curvature_jets
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b B : ℝ} (hab : a < b) (hB : 0 ≤ B)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular) (x : M)
     (hzero : curvDerivNormSq 0 (S.metric b) x ≤ B)
@@ -218,9 +218,9 @@ theorem abs_derivWithin_scalar_le_of_terminal_curvature_jets
     have hc := solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
       S hS hab hcarrier hregular k x
     have hh : nablaKRm04NormSqIntrinsic S k b x < B + 1 := by
-      rw [← curvNormSq_eq]
+      rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq]
       linarith
-    simpa only [← curvNormSq_eq] using hc.eventually (Iio_mem_nhds hh)
+    simpa only [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq] using hc.eventually (Iio_mem_nhds hh)
   obtain ⟨c, hcb, hc⟩ := (mem_nhdsLE_iff_exists_Ioc_subset).mp ((hnear 0 hzero).and (hnear 2 hsecond))
   have hmax : max a c < b := max_lt hab hcb
   apply DifferentialGeometry.Analysis.Calculus.abs_derivWithin_Iic_le_of_interior_bound
@@ -246,12 +246,12 @@ theorem exists_relative_scalar_derivative_bounds_of_terminal_curvature_jets
     ∃ C : ℝ, 0 < C ∧
       ∀ {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ (a b : ℝ), a < b → Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
       ∀ x : M, (∀ j ≤ 2, curvDerivNormSq j (S.metric b) x ≤ B) →
       1 / 2 ≤ S.scalar b x →
       (∀ v : TangentSpace I x,
-        |Perelman.CanonicalNeighborhood.scalarDifferential S b x v| ≤ C * S.scalar b x * Real.sqrt (S.scalar b x) *
+        |Evolution.Curvature.scalarDifferential S b x v| ≤ C * S.scalar b x * Real.sqrt (S.scalar b x) *
           Real.sqrt ((S.metric b).inner x v v)) ∧
       (|derivWithin (fun s => S.scalar s x) (Iic b) b| ≤ C * S.scalar b x ^ 2) := by
   let A := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B

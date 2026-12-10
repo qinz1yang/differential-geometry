@@ -11,16 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Model
 
@@ -36,22 +34,22 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 theorem first_cloud_plane_field_of_rank_and_hausdorff
-    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
+    (plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
     (hdim : ∀ x ∈ cgpGlobalMap L Z '' circleCloudSet L Z 7, Module.finrank ℝ (plane x) = 2)
     (hcs : ∀ x ∈ cgpGlobalMap L Z '' circleCloudSet L Z 7,
       hausdorffEDist (cgpGlobalMap L Z '' circleCloudSet L Z 8 ∩
-          ball x (scaleRadius (cgpScaleTag L Z) sg x / Γ))
-        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
-          ball x (scaleRadius (cgpScaleTag L Z) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag L Z) sg x)) :
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag L Z) sg x / Γ))
+        ((AffineSubspace.mk' x (plane x) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag L Z) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag L Z) sg x)) :
     (∀ x ∈ gafCloud L Z 0, Module.finrank ℝ (plane x) = gafStageDim 0 ∧
       plane x ≤ gafStageQ L Z 0) ∧
-    ∀ sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X,
+    ∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X,
       (∀ x ∈ gafCloudEnlarged L Z 0, cgpProjMap L Z (gafStageTags L Z 0) (sel x) = x) →
       ∀ x ∈ gafCloud L Z 0,
         hausdorffEDist (gafCloudEnlarged L Z 0 ∩ ball x (sg * ρ (sel x) / Γ))
-          ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
+          ((AffineSubspace.mk' x (plane x) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x))) := by
   constructor
   · intro x hx
@@ -69,8 +67,8 @@ theorem first_cloud_plane_field_of_rank_and_hausdorff
     have hF : cgpGlobalMap L Z (sel x) = x := by
       rw [← cgpProjMap_univ L Z]
       exact hsel x hxE
-    have hr : scaleRadius (cgpScaleTag L Z) sg x = sg * ρ (sel x) := by
-      have h0 : scaleRadius (cgpScaleTag L Z) sg (cgpGlobalMap L Z (sel x)) =
+    have hr : DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag L Z) sg x = sg * ρ (sel x) := by
+      have h0 : DifferentialGeometry.Geometry.Metric.scaleRadius (cgpScaleTag L Z) sg (cgpGlobalMap L Z (sel x)) =
           sg * ρ (sel x) :=
         (first_cloud_scale L Z (L' := 0) hsg (by norm_num)).1 (sel x)
       rw [hF] at h0
@@ -103,12 +101,12 @@ theorem first_test {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 <
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+      ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+          Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
           Module.finrank ℝ (plane x) = gafStageDim 0 ∧
             plane x ≤ gafStageQ P.toLocalChartFamily P.zero 0) ∧
-        (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+        (∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
           (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
             cgpProjMap P.toLocalChartFamily P.zero
               (gafStageTags P.toLocalChartFamily P.zero 0) (sel x) = x) →
@@ -116,7 +114,7 @@ theorem first_test {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 <
             hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 0 ∩
                 ball x (sg * ρ (sel x) / Γ))
               ((AffineSubspace.mk' x (plane x) :
-                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                 ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
         ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
           ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
@@ -125,7 +123,7 @@ theorem first_test {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 <
             (cgpGlobalMap P.toLocalChartFamily P.zero) q)
           Function.Surjective Pq ∧
           (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
-              (Pq v : BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+              (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
           (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
             1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
           ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by

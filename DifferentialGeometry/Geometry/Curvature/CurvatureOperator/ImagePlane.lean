@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -27,7 +27,7 @@ theorem exists_smooth_parallel_curvatureOperatorImagePlane
     [I.Boundaryless]
     (hE : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (hrank : ∀ x, Module.finrank ℝ
       (curvatureOperatorImageAt (I := I) g x ⟨A x, hA x⟩) = 1)
@@ -45,7 +45,7 @@ theorem exists_smooth_parallel_curvatureOperatorImagePlane
   have hPfiber (x : M) : P.fiber x =
       (tangentMetricData (I := I) g x).metric.orthogonal (L.fiber x) := by
     ext v
-    rw [hPmem, MetricFiberData.mem_orthogonal]
+    rw [hPmem, DifferentialGeometry.Geometry.Metric.MetricFiberData.mem_orthogonal]
     rfl
   refine ⟨P, ?_, ?_, ?_⟩
   · simpa only [hE, hLrank] using hPrank

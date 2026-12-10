@@ -14,9 +14,8 @@ open scoped ContDiff
 namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Gradient DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Geometry.Operator.Gradient DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]

@@ -9,7 +9,7 @@ public section
 
 open Set
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Continuous
 
 theorem exists_pos_le_of_continuousOn_pos {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc (0 : ℝ) 1)) (hpos : ∀ x ∈ Icc (0 : ℝ) 1, 0 < f x) :
@@ -18,4 +18,4 @@ theorem exists_pos_le_of_continuousOn_pos {f : ℝ → ℝ}
   refine ⟨f x₀ / 2, half_pos (hpos x₀ hx₀), fun x hx => ?_⟩
   exact (by linarith [hpos x₀ hx₀] : f x₀ / 2 ≤ f x₀).trans (hmin hx)
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Continuous

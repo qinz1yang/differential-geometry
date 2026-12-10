@@ -12,9 +12,8 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,11 +31,10 @@ private theorem velocity_fst (c : CurveMap (AddCircle (1 : ℝ) × M))
   rw [mfderiv_fst] at h
   exact (congrArg (fun L => L (1 : ℝ)) h).symm
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection
 open Filter
 
@@ -72,7 +70,7 @@ private theorem Dx_X_fst (c : CurveMap (AddCircle (1 : ℝ) × M))
     rw [mfderiv_prodMk (hy.fst.mdifferentiableAt (by decide))
       (hy.snd.mdifferentiableAt (by decide))]
     rfl
-  have hcongr := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+  have hcongr := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
     (AddCircle.flatMetric.prod g)
     (fun y => c.X (I := 𝓘(ℝ, ℝ).prod I) y t)
     (fun y => (V₁ y, V₂ y)) (Filter.EventuallyEq.refl _ _) hX
@@ -81,9 +79,9 @@ private theorem Dx_X_fst (c : CurveMap (AddCircle (1 : ℝ) × M))
     γ₁ γ₂ V₁ V₂ x hV₁ hV₂]
   rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 open Filter
 
@@ -113,11 +111,11 @@ theorem hasDerivWithinAt_fst_local_lift_of_parabolic_equation
     a • (c.Dx (fun _ => AddCircle.flatMetric.prod g) c.X x t).1 at hvel
   rw [velocity_fst c hJ hc, Dx_X_fst c g hcx] at hvel
   have hacc := AddCircle.covDerivAlong_curveVelocity_of_local_lift hψ hψeq
-  change Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong AddCircle.flatMetric
+  change Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong AddCircle.flatMetric
     (fun y => (c.lift y t).1)
     (fun y => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun z => (c.lift z t).1) y (1 : ℝ)) x = _ at hacc
   change mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun τ => (c.lift x τ).1) J t 1 =
-    a • Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong AddCircle.flatMetric
+    a • Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong AddCircle.flatMetric
       (fun y => (c.lift y t).1)
       (fun y => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun z => (c.lift z t).1) y (1 : ℝ)) x at hvel
   rw [hacc, smul_smul] at hvel
@@ -144,11 +142,11 @@ theorem hasDerivWithinAt_fst_local_lift_of_parabolic_equation
     exact hd.hasMFDerivWithinAt
   exact AddCircle.hasDerivWithinAt_of_local_lift ht hJ hφ hφeq hmf
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 open Set Filter
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -210,4 +208,4 @@ theorem fst_eq_id_of_parabolic_equation
   · intro z t ht
     exact (hsT (ht.1.trans ht.2)).elim
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

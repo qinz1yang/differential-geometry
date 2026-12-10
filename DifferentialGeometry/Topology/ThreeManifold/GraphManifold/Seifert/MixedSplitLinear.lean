@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -102,4 +102,4 @@ theorem seamTorus_linearize (k : Fin σ.toTorus.pairing.count) :
   change (σ.linearize hL).toTorus.seam k (t, 0) = σ.toTorus.seam k (t, 0)
   exact σ.seam_linearize_of_le hL k t (by norm_num)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

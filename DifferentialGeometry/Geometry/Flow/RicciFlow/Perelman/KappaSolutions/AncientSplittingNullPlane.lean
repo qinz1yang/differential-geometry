@@ -15,9 +15,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -97,13 +97,13 @@ theorem exists_null_plane_of_universal_cover_product
   · rw [hAA, hBB, hAB, zero_pow (by decide : 2 ≠ 0), sub_zero, mul_one]
     exact (G.S.metric t).pos y v hv
   · let gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (G.M × ℝ) :=
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Phi
     have hgP : ∀ (y' : G.M) (s' : ℝ) (v' w' : TangentSpace (𝓡 2) y') (a' c' : ℝ),
         gP.inner (y', s') (v', a') (w', c') =
           (G.S.metric t).inner y' v' w' + a' * c' := by
       intro y' s' v' w' a' c'
-      exact (Diffeomorph.pullbackMetricCross_inner
+      exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
         (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Phi
         (y', s') (v', a') (w', c')).trans (hproduct y' s' v' w' a' c')
     have hprodRm := metricRm04At_product_real_of_inner_eq (G.S.metric t) gP hgP y 0
@@ -142,9 +142,9 @@ theorem not_hasPositiveSectionalCurvature_of_universal_cover_product
   obtain ⟨x, a, b, hgram, hnull⟩ :=
     exists_null_plane_of_universal_cover_product F G Phi t hproduct
   have hpair : LinearIndependent ℝ ![a, b] :=
-    Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    DifferentialGeometry.Geometry.Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       (I := I) (M := F.M) (F.S.metric t) x a b
-      (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram)
+      (by simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] using hgram)
   exact (ne_of_gt (hpos x a b hpair)) hnull
 
 theorem exists_null_plane_of_negativeTimeUniversalCoverSplitting
@@ -167,7 +167,7 @@ theorem negativeTimeUniversalCoverSplitting_of_ancient_fixed_universal_cover_pro
       let _ : T2Space G.M := G.t2
       let _ : SigmaCompactSpace G.M := G.sigmaCompact
       ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-        (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
+        (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
         (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
         ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
           ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)

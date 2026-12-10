@@ -51,14 +51,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal InnerProductSpace Manifold RealInnerProductSpace Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -343,7 +341,7 @@ theorem abs_dirichletMass_le_norm
     (u v : SmoothScalarDirichlet h) :
     |dirichletMass h u v| ≤ ‖u‖ * ‖v‖ := by
   unfold dirichletMass
-  exact (DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two
+  exact (DifferentialGeometry.Analysis.Integration.L2.abs_integral_mul_le_eLpNorm_two
     u.memLp_two v.memLp_two).trans
       (mul_le_mul (dirichletScalar_eLpNorm_toReal_le_norm h u)
         (dirichletScalar_eLpNorm_toReal_le_norm h v)
@@ -372,7 +370,7 @@ theorem abs_dirichletEnergy_le_norm
         ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) h) :=
       integral_nonneg fun x =>
         mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-    have h := DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
+    have h := DifferentialGeometry.Analysis.Integration.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
     rw [abs_of_nonneg hnonneg] at h
     exact h
   unfold dirichletEnergy
@@ -431,7 +429,7 @@ theorem abs_dirichletDrift_le_norm
         ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) h) :=
       integral_nonneg fun x =>
         mul_nonneg (Real.sqrt_nonneg _) (abs_nonneg _)
-    have h := DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
+    have h := DifferentialGeometry.Analysis.Integration.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
     rw [abs_of_nonneg hnonneg] at h
     exact h
   have hfvnorm : (eLpNorm fv 2
@@ -636,6 +634,6 @@ theorem abs_dirichletWeakForm_le_of_metric_and_volume
     _ = (1 + Real.sqrt (max B 0) + |a|) *
         (Cv.toReal * Cg) * ‖u‖ * ‖v‖ := by ring
 
-end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end

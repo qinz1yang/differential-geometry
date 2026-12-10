@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm
   morseNorm_piNorm_le)
 
 noncomputable section
@@ -43,7 +43,7 @@ theorem morseNorm_zero : morseNorm n (0 : Fin n → ℝ) = 0 := by simp [morseNo
 
 theorem contDiff_cutoff (r₁ r₂ : ℝ) : ContDiff ℝ ∞ (cutoff (n := n) r₁ r₂) :=
   Real.smoothTransition.contDiff.comp
-    ((contDiff_const.sub ModelField.contDiff_morseNorm_sq).div_const _)
+    ((contDiff_const.sub Morse.Strip.Foundations.contDiff_morseNorm_sq).div_const _)
 
 theorem cutoff_nonneg (r₁ r₂ : ℝ) (y : Fin n → ℝ) : 0 ≤ cutoff r₁ r₂ y :=
   Real.smoothTransition.nonneg _
@@ -54,7 +54,7 @@ theorem cutoff_le_one (r₁ r₂ : ℝ) (y : Fin n → ℝ) : cutoff r₁ r₂ y
 theorem cutoff_eq_one {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h₁₂ : r₁ < r₂) {y : Fin n → ℝ}
     (hy : morseNorm n y ≤ r₁) : cutoff r₁ r₂ y = 1 := by
   apply Real.smoothTransition.one_of_one_le
-  have h2 : morseNorm n y ^ 2 ≤ r₁ ^ 2 := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy 2
+  have h2 : morseNorm n y ^ 2 ≤ r₁ ^ 2 := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hy 2
   have h3 : 0 < r₂ ^ 2 - r₁ ^ 2 := sub_pos.mpr (pow_lt_pow_left₀ h₁₂ h₁ two_ne_zero)
   rw [le_div_iff₀ h3]
   linarith
@@ -333,7 +333,7 @@ theorem three_quarter_lt : 3 * d.R / 4 < d.R := by linarith [d.R_pos]
 theorem half_lt_three_quarter : d.R / 2 < 3 * d.R / 4 := by linarith [d.R_pos]
 
 theorem modelY_eq_of_le {y : Fin n → ℝ} (hy : morseNorm n y ≤ 3 * d.R / 4) :
-    d.modelY y = ModelField.modelField d.k d.r₀ y := by
+    d.modelY y = Morse.Strip.Foundations.modelField d.k d.r₀ y := by
   unfold modelY
   rw [cutoff_eq_one d.three_quarter_pos.le d.three_quarter_lt hy, one_smul]
 
@@ -346,7 +346,7 @@ theorem modelY_eq_zero_of_notMem {y : Fin n → ℝ} (hy : y ∉ {y | morseNorm 
   d.modelY_eq_zero (le_of_lt (not_le.1 hy))
 
 theorem contDiff_modelY : ContDiff ℝ ∞ d.modelY :=
-  (contDiff_cutoff _ _).smul (ModelField.contDiff_modelField d.hr₀)
+  (contDiff_cutoff _ _).smul (Morse.Strip.Foundations.contDiff_modelField d.hr₀)
 
 theorem bumpY_nonneg (y : Fin n → ℝ) : 0 ≤ d.bumpY y := cutoff_nonneg _ _ _
 
@@ -369,12 +369,12 @@ theorem morseNorm_lt_of_bumpY_ne_zero {y : Fin n → ℝ} (hy : d.bumpY y ≠ 0)
 theorem contDiff_bumpY : ContDiff ℝ ∞ d.bumpY := contDiff_cutoff _ _
 
 theorem theta_mul_sq_le_one {r₀ : ℝ} (hr₀ : 0 < r₀) (y : Fin n → ℝ) :
-    ModelField.theta r₀ y * morseNorm n y ^ 2 ≤ 1 := by
-  have hpos := ModelField.thetaDen_pos hr₀ y
-  have hle : morseNorm n y ^ 2 ≤ ModelField.thetaDen r₀ y := by
-    unfold ModelField.thetaDen
-    exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg r₀) (ModelField.bump_nonneg r₀ y))
-  rw [ModelField.theta, inv_mul_eq_div, div_le_one hpos]
+    Morse.Strip.Foundations.theta r₀ y * morseNorm n y ^ 2 ≤ 1 := by
+  have hpos := Morse.Strip.Foundations.thetaDen_pos hr₀ y
+  have hle : morseNorm n y ^ 2 ≤ Morse.Strip.Foundations.thetaDen r₀ y := by
+    unfold Morse.Strip.Foundations.thetaDen
+    exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg r₀) (Morse.Strip.Foundations.bump_nonneg r₀ y))
+  rw [Morse.Strip.Foundations.theta, inv_mul_eq_div, div_le_one hpos]
   exact hle
 
 theorem dfV_push_modelY_bounds (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
@@ -386,14 +386,14 @@ theorem dfV_push_modelY_bounds (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
     by_cases hyR : morseNorm n y < d.R
     · rw [d.fderiv_comp_eq_nf hyR]
       unfold modelY
-      rw [map_smul, smul_eq_mul, ModelField.fderiv_nf_modelField]
+      rw [map_smul, smul_eq_mul, Morse.Strip.Foundations.fderiv_nf_modelField]
       have h1 := cutoff_nonneg (3 * d.R / 4) d.R y
       have h2 := cutoff_le_one (3 * d.R / 4) d.R y
       have h4 := theta_mul_sq_le_one d.hr₀ y
-      have h5 : 0 ≤ ModelField.theta d.r₀ y * morseNorm n y ^ 2 :=
-        mul_nonneg (ModelField.theta_pos d.hr₀ y).le (sq_nonneg _)
-      have h6 : -(ModelField.theta d.r₀ y * morseNorm n y ^ 2) ≤ 0 := neg_nonpos.mpr h5
-      have h7 : -1 ≤ -(ModelField.theta d.r₀ y * morseNorm n y ^ 2) := neg_le_neg h4
+      have h5 : 0 ≤ Morse.Strip.Foundations.theta d.r₀ y * morseNorm n y ^ 2 :=
+        mul_nonneg (Morse.Strip.Foundations.theta_pos d.hr₀ y).le (sq_nonneg _)
+      have h6 : -(Morse.Strip.Foundations.theta d.r₀ y * morseNorm n y ^ 2) ≤ 0 := neg_nonpos.mpr h5
+      have h7 : -1 ≤ -(Morse.Strip.Foundations.theta d.r₀ y * morseNorm n y ^ 2) := neg_le_neg h4
       constructor
       · have h8 := mul_le_mul_of_nonneg_left h7 h1
         linarith
@@ -408,7 +408,7 @@ theorem dfV_push_modelY_eq_neg_one (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {y : 
     dfV I f (d.push d.modelY) (d.χ y) = -1 := by
   unfold dfV
   rw [df_push_chart_nf hf _ (hy1.trans d.three_quarter_lt), d.modelY_eq_of_le hy1.le]
-  exact ModelField.fderiv_nf_modelField_eq_neg_one d.hk _ d.hr₀
+  exact Morse.Strip.Foundations.fderiv_nf_modelField_eq_neg_one d.hk _ d.hr₀
     ((div_le_self d.hr₀.le (by norm_num : (1 : ℝ) ≤ 2)).trans hy2)
 
 theorem dfV_push_modelY_neg (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {y : Fin n → ℝ}
@@ -416,11 +416,11 @@ theorem dfV_push_modelY_neg (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {y : Fin n �
     dfV I f (d.push d.modelY) (d.χ y) < 0 := by
   unfold dfV
   rw [df_push_chart_nf hf _ (hy1.trans d.three_quarter_lt), d.modelY_eq_of_le hy1.le]
-  exact ModelField.fderiv_nf_modelField_neg d.hk _ d.hr₀ hy0
+  exact Morse.Strip.Foundations.fderiv_nf_modelField_neg d.hk _ d.hr₀ hy0
 
 theorem pullback_push_modelY {y : Fin n → ℝ} (hy : morseNorm n y ≤ 3 * d.R / 4) :
     mfderiv I 𝓘(ℝ, Fin n → ℝ) d.χ.symm (d.χ y) (d.push d.modelY (d.χ y)) =
-      ModelField.modelField d.k d.r₀ y := by
+      Morse.Strip.Foundations.modelField d.k d.r₀ y := by
   rw [pullback_push _ (d.mem_ball_of_le (hy.trans d.three_quarter_lt.le)), d.modelY_eq_of_le hy]
 
 theorem support_push_modelY_subset :
@@ -500,7 +500,7 @@ theorem dfV_rate (x : M) : -1 ≤ dfV I f D.V x ∧ dfV I f D.V x ≤ 0 := D.rat
 
 theorem V_crit (p : M) (hp : p ∈ crit) : D.V p = 0 := by
   have h := D.model p hp 0 (by rw [morseNorm_zero]; exact D.rm_pos p hp)
-  rw [(D.chart p hp).hχ0, ModelField.modelField_zero] at h
+  rw [(D.chart p hp).hχ0, Morse.Strip.Foundations.modelField_zero] at h
   have hcomp := mfderiv_comp (I' := 𝓘(ℝ, Fin n → ℝ)) p
     ((D.chart p hp).mdifferentiableAt_chart
       ((D.chart p hp).symm_mem_ball (D.chart p hp).p_mem_image_ball))
@@ -838,7 +838,7 @@ theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space 
       exact hlt0 q₀ x hq₀ hxc
   have hmodel : ∀ p hp, ∀ y, morseNorm n y < (chart p hp).R / 2 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) (chart p hp).χ.symm ((chart p hp).χ y) (V ((chart p hp).χ y)) =
-        ModelField.modelField (chart p hp).k (chart p hp).r₀ y := by
+        Morse.Strip.Foundations.modelField (chart p hp).k (chart p hp).r₀ y := by
     intro p hp y hy
     have hq₀1 : bumpFun chart ⟨p, hp⟩ ((chart p hp).χ y) = 1 :=
       (chart p hp).pushFun_bumpY_chart_eq_one hy.le

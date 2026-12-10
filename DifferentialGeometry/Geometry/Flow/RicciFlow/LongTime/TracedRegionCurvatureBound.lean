@@ -17,11 +17,8 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal
 
 
@@ -55,7 +52,7 @@ theorem margins {r0 B δ C : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ)
     rw [e, div_le_iff₀ hBp]
     nlinarith [mul_nonneg (sq_nonneg r0) hB.le]
 
-theorem traced_region (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
+theorem traced_region (H : EventData.ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {r0 B K' c δ κr Kb : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ) (hκr : 0 < κr)
@@ -114,7 +111,7 @@ theorem traced_region (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
           (Xw.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvw)) z <
           ENNReal.ofReal r0 →
-      ∀ w' : TangentSpace ThreeModel z,
+      ∀ w' : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         ricciTensor (H.stageMetric (H.activeStage v) v) z w' w' ≤
           C / ((v : ℝ) - a'') * (H.stageMetric (H.activeStage v) v).inner z w' w' := by
     intro v hav hvw hva z hz w'
@@ -129,9 +126,9 @@ theorem traced_region (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon
     have hb := hrm v (haa.trans hav) (hvw.trans hwt) hv_ge z hz20
     have hR : ricciTensor (H.stageMetric (H.activeStage v) v) z w' w' ≤
         3 * (B / r0 ^ 2) * (H.stageMetric (H.activeStage v) v).inner z w' w' := by
-      have h1 := abs_ricciTensor_apply_le_finrank_mul_norm (I := ThreeModel)
+      have h1 := abs_ricciTensor_apply_le_finrank_mul_norm (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         (H.stageMetric (H.activeStage v) v) z w'
-      have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
+      have hfin : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
       rw [hfin] at h1
       exact (le_abs_self _).trans (h1.trans (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hb (by norm_num))

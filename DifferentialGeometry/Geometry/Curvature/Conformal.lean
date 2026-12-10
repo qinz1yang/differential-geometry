@@ -15,7 +15,7 @@ open scoped _root_.Manifold ContDiff
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -156,8 +156,8 @@ private theorem conformal_diffSec
       mvfderiv (I := I) F y (Y y) • Z y + mvfderiv (I := I) F y (Z y) • Y y -
         g.inner y (Y y) (Z y) • gradFun g F y := by
   funext y
-  change RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g y (Z y) (Y y) = _
-  rw [connectionDifference_conformalMetricOfContDiff, g.symm y (Z y) (Y y)]
+  change Connection.ConnectionDifference.connectionDifference (conformalMetricOfContDiff g F hF) g y (Z y) (Y y) = _
+  rw [DifferentialGeometry.Geometry.Metric.Conformal.connectionDifference_conformalMetricOfContDiff, g.symm y (Z y) (Y y)]
 
 private theorem inner_covDerivDiff_conformalMetric
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
@@ -170,9 +170,9 @@ private theorem inner_covDerivDiff_conformalMetric
       g.inner x (Y x) (Z x) * hessFun g F x (X x) w := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hA : CovariantDerivative.difference (leviCivitaConnection (conformalMetricOfContDiff g F hF)) (leviCivitaConnection g) =
-      RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
+      Connection.ConnectionDifference.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
   rw [covDerivDiff, conformal_diffSec]
-  simp only [hA, connectionDifference_conformalMetricOfContDiff, map_sub]
+  simp only [hA, DifferentialGeometry.Geometry.Metric.Conformal.connectionDifference_conformalMetricOfContDiff, map_sub]
   rw [inner_cov_difference_field g F hF Y Z x (X x) w]
   have hGw : g.inner x w (gradFun g F x) = mvfderiv (I := I) F x w := by
     rw [g.symm]
@@ -198,9 +198,9 @@ theorem metricRm04StdAt_conformalMetric_plane
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let uu : C^∞⟮I, M; Real⟯ := ⟨F, hF⟩
   have hm : conformalMetricOfContDiff g F hF = conformalMetric g uu := rfl
-  rw [hm, DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
-  rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp g x u v v u]
-  rw [riemannOp_conformalMetric]
+  rw [hm, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp g x u v v u]
+  rw [DifferentialGeometry.Geometry.Metric.Conformal.riemannOp_conformalMetric]
   rw [conformalMetric_inner]
   simp only [map_add, map_sub, map_smul, smul_eq_mul]
   rw [g.symm x u ((leviCivitaConnection g) (gradientFun g ⇑uu) x u),
@@ -221,21 +221,21 @@ theorem sectionalCurvature_conformalMetric_of_unit_orthogonal
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) (u v : TangentSpace I x)
     (hu : g.inner x u u = 1) (hv : g.inner x v v = 1) (huv : g.inner x u v = 0) :
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvature
+    DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvature
         (conformalMetricOfContDiff g F hF) x (Real.exp (-F x) • u) (Real.exp (-F x) • v) =
       Real.exp (-(2 * F x)) *
-        (DifferentialGeometry.Geometry.Riemannian.sectionalCurvature g x u v -
+        (DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvature g x u v -
           hessFun g F x u u - hessFun g F x v v +
           (mvfderiv (I := I) F x u) ^ 2 + (mvfderiv (I := I) F x v) ^ 2 -
           g.inner x (gradFun g F x) (gradFun g F x)) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_smul_smul _ _
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_smul_smul _ _
     (Real.exp_ne_zero _) (Real.exp_ne_zero _),
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
     metricRm04StdAt_conformalMetric_plane]
   simp only [conformalMetricOfContDiff_inner, hu, hv, huv, mul_one, mul_zero, zero_pow (by decide : 2 ≠ 0),
     sub_zero, add_zero]
-  rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal
     g x u v hu hv huv, Real.exp_neg]
   field_simp
 

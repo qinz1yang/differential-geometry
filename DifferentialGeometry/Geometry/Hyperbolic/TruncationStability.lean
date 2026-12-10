@@ -14,8 +14,8 @@ namespace DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeHyperbolicModel
 
 universe u v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isometry_close_of_truncation_count_le
     (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) {η : ℝ} (hη : 0 < η) :
     letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier
@@ -42,7 +42,7 @@ theorem exists_isometry_close_of_truncation_count_le
       (curvature_identity H) o hη
   refine ⟨ξ, hξ, n, hn, hr, ?_⟩
   intro H' Tr Tr' hcount Ω f hf
-  have hends : Geometry.Topology.endCount H.Carrier ≤ Geometry.Topology.endCount H'.Carrier := by
+  have hends : DifferentialGeometry.Topology.Ends.endCount H.Carrier ≤ DifferentialGeometry.Topology.Ends.endCount H'.Carrier := by
     rw [Tr.endCount_eq_count, Tr'.endCount_eq_count]
     exact ENat.natCast_le_natCast.mpr hcount
   exact hclose H'.Carrier H'.metric H'.complete H'.finite_volume

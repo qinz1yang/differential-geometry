@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
 
 public section
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem sinh_half_eq_mul_sin_comparison_half {κ L c : ℝ}
     (hκ : 0 < κ) (hL : 0 < L) (hc : 0 ≤ c) (hcL : c ≤ 2 * L) :
@@ -56,4 +56,4 @@ theorem sin_half_comparison_angle_lower_bound_of_shortening {κ L r c d θ : ℝ
   apply (div_le_iff₀ (Real.sinh_pos_iff.mpr hB)).mpr
   simpa only [mul_comm] using hsinh
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

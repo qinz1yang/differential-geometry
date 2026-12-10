@@ -10,7 +10,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 theorem exists_isOpen_subset_cone_of_finrank_two {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hdim : Module.finrank ℝ E = 2) {c : ℝ → E} {a b : ℝ} (hab : a ≤ b)
@@ -160,4 +160,4 @@ theorem exists_isOpen_subset_cone_of_finrank_two {E : Type*} [NormedAddCommGroup
     refine ⟨s, hsab, μ⁻¹, ⟨inv_nonneg.2 hμ.le, inv_le_one_of_one_le₀ hμ1.le⟩, ?_⟩
     rw [hcs, smul_smul, inv_mul_cancel₀ hμ.ne', one_smul]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

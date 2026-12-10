@@ -13,14 +13,12 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 section CylinderReparametrization
 
-def _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift (c : ℝ) : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞ where
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift (c : ℝ) : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞ where
   toPartialEquiv :=
     { toFun := fun y : Geometry.Neck.Cylinder => (y.1, y.2 + c)
       invFun := fun y : Geometry.Neck.Cylinder => (y.1, y.2 - c)
@@ -35,9 +33,9 @@ def _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift (c : ℝ) : Par
   contMDiffOn_toFun := (contMDiff_fst.prodMk (contMDiff_snd.add contMDiff_const)).contMDiffOn
   contMDiffOn_invFun := (contMDiff_fst.prodMk (contMDiff_snd.sub contMDiff_const)).contMDiffOn
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_symm_axial_fderiv (c : ℝ) (z : Geometry.Neck.Cylinder) :
-    fderiv ℝ (fun a : ℝ => ((cylinderAxialShift c).symm (z.1, a)).2) z.2 1 = 1 := by
-  have h : (fun a : ℝ => ((cylinderAxialShift c).symm (z.1, a)).2) = fun a : ℝ => a - c := rfl
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift_symm_axial_fderiv (c : ℝ) (z : Geometry.Neck.Cylinder) :
+    fderiv ℝ (fun a : ℝ => ((DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift c).symm (z.1, a)).2) z.2 1 = 1 := by
+  have h : (fun a : ℝ => ((DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift c).symm (z.1, a)).2) = fun a : ℝ => a - c := rfl
   rw [h]
   simp
 
@@ -46,8 +44,8 @@ end CylinderReparametrization
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.transition_eq_symm_of_map_eq_trans {nk₀ nk₁ : StrongNeck S D eps x t}

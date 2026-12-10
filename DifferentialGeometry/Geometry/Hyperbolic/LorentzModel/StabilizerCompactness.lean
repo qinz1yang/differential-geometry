@@ -8,15 +8,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Def
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.StabilizerCompact
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 open DifferentialGeometry.Hyperbolic
 open DifferentialGeometry.Hyperbolic.HUpper
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 open Matrix
 
 variable {n : ℕ}
@@ -296,4 +294,4 @@ theorem isCompact_stabilizer_basepoint (hn : 1 ≤ n) :
   rw [stabilizer_basepoint_po_eq_image hn]
   exact isCompact_stabLorSet.image continuous_quotientGroupMk'_to_projectiveOrthogonalGroup
 
-end DifferentialGeometry.StabilizerCompact
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

@@ -13,12 +13,12 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone
 
-open DifferentialGeometry.Tensor0SBundle
+
+
+
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Analysis.Convex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,11 +28,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 local instance parallelTensor02NormedAddCommGroup (x : M) :
     NormedAddCommGroup (Tensor0SSpace 2 I x) :=
-  Tensor0SBundle.tensor0SSpaceNormedAddCommGroup 2 x
+  TensorField.tensor0SSpaceNormedAddCommGroup 2 x
 
 local instance parallelTensor02NormedSpace (x : M) :
     NormedSpace ℝ (Tensor0SSpace 2 I x) :=
-  Tensor0SBundle.tensor0SSpaceNormedSpace 2 x
+  TensorField.tensor0SSpaceNormedSpace 2 x
 
 noncomputable def parallelTransportTensor02CLEOnIcc [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -40,7 +40,7 @@ noncomputable def parallelTransportTensor02CLEOnIcc [I.Boundaryless]
     {L : ℝ} (hL : 0 < L) :
     Tensor0SSpace 2 I (γ 0) ≃L[ℝ] Tensor0SSpace 2 I (γ L) :=
   tensor02PullbackCLE (I := I) (M := M)
-    (parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp]
@@ -51,10 +51,10 @@ theorem parallelTransportTensor02CLEOnIcc_eval [I.Boundaryless]
     (v w : TangentSpace I (γ 0)) :
     tensorBilinearEval (I := I) (M := M)
         (parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A)
-        (parallelTransportSectionOnIcc (I := I) g γ hγ hL v L)
-        (parallelTransportSectionOnIcc (I := I) g γ hγ hL w L) =
+        (ParallelTransport.Construction.parallelTransportSectionOnIcc (I := I) g γ hγ hL v L)
+        (ParallelTransport.Construction.parallelTransportSectionOnIcc (I := I) g γ hγ hL w L) =
       tensorBilinearEval (I := I) (M := M) A v w := by
-  let e := parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL
   change tensorBilinearEval (I := I) (M := M)
     (tensor02PullbackCLE (I := I) (M := M) e.symm A) (e v) (e w) = _
   rw [tensor02PullbackCLE_apply, tensor02PullbackCLM_eval]
@@ -69,7 +69,7 @@ theorem parallelTransportTensor02CLEOnIcc_quad [I.Boundaryless]
     (v : TangentSpace I (γ 0)) :
     tensorQuadraticForm (I := I) (M := M)
         (parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A)
-        (parallelTransportSectionOnIcc (I := I) g γ hγ hL v L) =
+        (ParallelTransport.Construction.parallelTransportSectionOnIcc (I := I) g γ hγ hL v L) =
       tensorQuadraticForm (I := I) (M := M) A v := by
   rw [← self, parallelTransportTensor02CLEOnIcc_eval, self]
 
@@ -84,7 +84,7 @@ theorem parallelTransportTensor02CLEOnIcc_mem_positiveSemidefiniteCone_iff
       A ∈ tensor02PositiveSemidefiniteCone (I := I) (M := M) := by
   exact tensor02PullbackCLE_mem_positiveSemidefiniteCone_iff
     (I := I) (M := M)
-      (parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL).symm A
+      (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL).symm A
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor02PositiveSemidefiniteCone_map_parallelTransportOnIcc
@@ -98,7 +98,7 @@ theorem tensor02PositiveSemidefiniteCone_map_parallelTransportOnIcc
       (tensor02PositiveSemidefiniteCone (I := I) (M := M) :
         ProperCone ℝ (Tensor0SSpace 2 I (γ L))) := by
   exact tensor02PositiveSemidefiniteCone_map_pullback (I := I) (M := M)
-    (parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor02PositiveSemidefinite_dualZeroFace_map_parallelTransportOnIcc
@@ -114,8 +114,8 @@ theorem tensor02PositiveSemidefinite_dualZeroFace_map_parallelTransportOnIcc
       ((tensor02PositiveSemidefiniteCone (I := I) (M := M) :
         ProperCone ℝ (Tensor0SSpace 2 I (γ L))).dualZeroFace
           (tensor02EvalSelfCLM (I := I) (M := M)
-            (parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL v))) := by
-  let e := parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL
+            (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL v))) := by
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL
   change (((tensor02PositiveSemidefiniteCone (I := I) (M := M) :
       ProperCone ℝ (Tensor0SSpace 2 I (γ 0))).dualZeroFace
         (tensor02EvalSelfCLM (I := I) (M := M) v)).map
@@ -137,7 +137,7 @@ theorem parallelTransportTensor02CLEOnIcc_mem_dualZeroFace_iff
     parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A ∈
         (tensor02PositiveSemidefiniteCone (I := I) (M := M)).dualZeroFace
           (tensor02EvalSelfCLM (I := I) (M := M)
-            (parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL v)) ↔
+            (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL v)) ↔
       A ∈ (tensor02PositiveSemidefiniteCone (I := I) (M := M)).dualZeroFace
         (tensor02EvalSelfCLM (I := I) (M := M) v) := by
   rw [mem_tensor02PositiveSemidefinite_dualZeroFace,
@@ -148,7 +148,7 @@ theorem parallelTransportTensor02CLEOnIcc_mem_dualZeroFace_iff
       (I := I) g γ hγ hL A |>.mp hA, ?_⟩
     rw [mem_twoTensorLeftKernel_iff] at hv ⊢
     intro w
-    have h := hv (parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL w)
+    have h := hv (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL w)
     rw [← parallelTransportTensor02CLEOnIcc_eval (I := I) g γ hγ hL A v w]
     exact h
   · rintro ⟨hA, hv⟩
@@ -156,7 +156,7 @@ theorem parallelTransportTensor02CLEOnIcc_mem_dualZeroFace_iff
       (I := I) g γ hγ hL A |>.mpr hA, ?_⟩
     rw [mem_twoTensorLeftKernel_iff] at hv ⊢
     intro w
-    let e := parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL
+    let e := ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL
     have h := hv (e.symm w)
     change tensorBilinearEval (I := I) (M := M)
       (parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A) (e v) w = 0
@@ -174,7 +174,7 @@ noncomputable def parallelTransportTensor02CLEBetween [I.Boundaryless]
     {a b : ℝ} (hab : a < b) :
     Tensor0SSpace 2 I (γ a) ≃L[ℝ] Tensor0SSpace 2 I (γ b) :=
   tensor02PullbackCLE (I := I) (M := M)
-    (parallelTransportLinearEquivBetween (I := I) g γ hγ hab).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp]
@@ -185,10 +185,10 @@ theorem parallelTransportTensor02CLEBetween_eval [I.Boundaryless]
     (v w : TangentSpace I (γ a)) :
     tensorBilinearEval (I := I) (M := M)
         (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A)
-        (parallelTransportLinearEquivBetween (I := I) g γ hγ hab v)
-        (parallelTransportLinearEquivBetween (I := I) g γ hγ hab w) =
+        (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab v)
+        (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab w) =
       tensorBilinearEval (I := I) (M := M) A v w := by
-  let e := parallelTransportLinearEquivBetween (I := I) g γ hγ hab
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab
   change tensorBilinearEval (I := I) (M := M)
     (tensor02PullbackCLE (I := I) (M := M) e.symm A) (e v) (e w) = _
   rw [tensor02PullbackCLE_apply, tensor02PullbackCLM_eval]
@@ -203,7 +203,7 @@ theorem parallelTransportTensor02CLEBetween_quad [I.Boundaryless]
     (v : TangentSpace I (γ a)) :
     tensorQuadraticForm (I := I) (M := M)
         (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A)
-        (parallelTransportLinearEquivBetween (I := I) g γ hγ hab v) =
+        (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab v) =
       tensorQuadraticForm (I := I) (M := M) A v := by
   rw [← self, parallelTransportTensor02CLEBetween_eval, self]
 
@@ -217,7 +217,7 @@ theorem parallelTransportTensor02CLEBetween_mem_positiveSemidefiniteCone_iff
         tensor02PositiveSemidefiniteCone (I := I) (M := M) ↔
       A ∈ tensor02PositiveSemidefiniteCone (I := I) (M := M) :=
   tensor02PullbackCLE_mem_positiveSemidefiniteCone_iff (I := I) (M := M)
-    (parallelTransportLinearEquivBetween (I := I) g γ hγ hab).symm A
+    (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab).symm A
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor02PositiveSemidefiniteCone_map_parallelTransportBetween
@@ -232,7 +232,7 @@ theorem tensor02PositiveSemidefiniteCone_map_parallelTransportBetween
       (tensor02PositiveSemidefiniteCone (I := I) (M := M) :
         ProperCone ℝ (Tensor0SSpace 2 I (γ b))) :=
   tensor02PositiveSemidefiniteCone_map_pullback (I := I) (M := M)
-    (parallelTransportLinearEquivBetween (I := I) g γ hγ hab).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem twoTensorLeftKernel_map_parallelTransportBetween [I.Boundaryless]
@@ -240,12 +240,12 @@ theorem twoTensorLeftKernel_map_parallelTransportBetween [I.Boundaryless]
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b) (A : Tensor0SSpace 2 I (γ a)) :
     (twoTensorLeftKernel (I := I) (M := M) A).map
-        (parallelTransportLinearEquivBetween (I := I) g γ hγ hab).toLinearMap =
+        (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab).toLinearMap =
       twoTensorLeftKernel (I := I) (M := M)
         (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A) := by
   convert DifferentialGeometry.Geometry.Metric.twoTensorLeftKernel_map_linearEquiv
       (I := I) (M := M) A
-      (parallelTransportLinearEquivBetween (I := I) g γ hγ hab) using 2
+      (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab) using 2
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -256,7 +256,7 @@ theorem twoTensorNullSpace_finrank_eq_parallelTransportBetween [I.Boundaryless]
     Module.finrank ℝ (twoTensorLeftKernel (I := I) (M := M)
         (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A)) =
       Module.finrank ℝ (twoTensorLeftKernel (I := I) (M := M) A) := by
-  let e := parallelTransportLinearEquivBetween (I := I) g γ hγ hab
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab
   have hmap := twoTensorLeftKernel_map_parallelTransportBetween
     (I := I) g γ hγ hab A
   rw [← hmap]
@@ -276,8 +276,8 @@ theorem tensor02PositiveSemidefinite_dualZeroFace_map_parallelTransportBetween
       ((tensor02PositiveSemidefiniteCone (I := I) (M := M) :
         ProperCone ℝ (Tensor0SSpace 2 I (γ b))).dualZeroFace
           (tensor02EvalSelfCLM (I := I) (M := M)
-            (parallelTransportLinearEquivBetween (I := I) g γ hγ hab v))) := by
-  let e := parallelTransportLinearEquivBetween (I := I) g γ hγ hab
+            (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab v))) := by
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g γ hγ hab
   change (((tensor02PositiveSemidefiniteCone (I := I) (M := M) :
       ProperCone ℝ (Tensor0SSpace 2 I (γ a))).dualZeroFace
         (tensor02EvalSelfCLM (I := I) (M := M) v)).map
@@ -289,7 +289,7 @@ theorem tensor02PositiveSemidefinite_dualZeroFace_map_parallelTransportBetween
     tensor02PositiveSemidefinite_dualZeroFace_map_pullback (I := I) (M := M)
       e.symm (e v)
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone

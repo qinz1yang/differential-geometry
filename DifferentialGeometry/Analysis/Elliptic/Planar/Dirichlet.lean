@@ -19,7 +19,7 @@ theorem planar_components_of_single {N : TopologicalSpace.Opens ℂ} {Ω : Set �
     (h : 0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + w x * ψ x ^ 2)) :
     0 ≤ (∫ x in Ω, ((fderiv ℝ ψ x 1) ^ 2 + (fderiv ℝ ψ x Complex.I) ^ 2)) +
       ∫ x in Ω, w x * ψ x ^ 2 := by
-  rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_norm_form N.isOpen hΩ hw hψ hc
+  rw [DifferentialGeometry.Analysis.Elliptic.Euclidean.integral_norm_form N.isOpen hΩ hw hψ hc
     hs] at h
   exact h
 

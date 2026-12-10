@@ -9,6 +9,8 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1En
 import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
 @[expose] public section
 
 noncomputable section
@@ -18,10 +20,10 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private theorem inner_bilinearComp_id {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
@@ -72,7 +74,7 @@ private theorem integral_heat_nirenberg_energy_le
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity q α
+    (hφ : ∀ z ∈ Ω, Integration.Measure.Chart.chartDensity q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) = 1)
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
@@ -165,7 +167,7 @@ private theorem integral_heat_nirenberg_energy_le
       (f := fun i => Ei i t) (fun i _ => integral_nonneg fun _ => sq_nonneg _)
         (Finset.mem_univ k)) ht
   have hVI : Integrable V (timeMeasure T) := by
-    let R := chartRestrictionLp q α hΩ.measurableSet hΩc
+    let R := Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2
     let A := R.comp J
     have hv := Sobolev.integrable_integral_sq_diffQuot_on_comp hΩ.measurableSet
@@ -173,7 +175,7 @@ private theorem integral_heat_nirenberg_energy_le
     apply hv.congr
     filter_upwards [] with t
     apply integral_congr_ae
-    have hc := chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
+    have hc := Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2 (J (u t))
     exact (Sobolev.diffQuot_congr_ae_on hΩ.measurableSet
       (isClosed_tsupport η).measurableSet k h hroomh hc).mono fun z hz => congrArg (fun r : ℝ => r^2) hz
@@ -227,8 +229,8 @@ private theorem integral_heat_nirenberg_energy_le
   exact hb
 
 private theorem exists_bounded_dirichlet_heat_form
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -245,20 +247,20 @@ private theorem exists_bounded_dirichlet_heat_form
       ∀ t (ht : t ∈ Ico (0 : ℝ) T) (u v : H1ComplDirichlet q),
         F t u v = dirichletWeakFormCompl (G.metric t) 0 0 0 (by intro x; simp)
           hCg (hequiv t ⟨ht.1, ht.2.le⟩) Cv hCv0 hCvtop (hvol t ⟨ht.1, ht.2.le⟩) u
-          (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q) v) := by
+          (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (G.metric t) q) v) := by
   let hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (0 : TangentSpace I_hs x) 0 ≤ (0 : ℝ) := by
     intro t ht x
     simp
   let F₀ := dirichletWeakFormComplOnIco G.metric (fun _ => 0) (fun _ => 0) 0 hX
     hCg hequiv Cv hCv0 hCvtop hvol
-  let S := fun t => smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q)
+  let S := fun t => smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (G.metric t) q)
   let : NormedAddCommGroup (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q) :=
     ContinuousLinearMap.toNormedAddCommGroup
   have hS : ContinuousOn S (Icc (0 : ℝ) T) :=
     ((contDiffOn_one_smoothMulH1ComplDirichlet q
-      (fun t => riemannianVolumeDensitySmoothMap (G.metric t) q) D.regular_isOpen
-      (riemannianVolumeDensity_swap_contMDiffOn_of_metricFamilySmoothOn hG q)).mono hreg).continuousOn
+      (fun t => Integration.Measure.riemannianVolumeDensitySmoothMap (G.metric t) q) D.regular_isOpen
+      (Integration.Measure.riemannianVolumeDensity_swap_contMDiffOn_of_metricFamilySmoothOn hG q)).mono hreg).continuousOn
   have hCSprod := isCompact_Icc.exists_bound_of_continuousOn hS
   let CS := hCSprod.choose
   have hCS := hCSprod.choose_spec
@@ -276,7 +278,7 @@ private theorem exists_bounded_dirichlet_heat_form
   let F := fun t => (F₀ t).bilinearComp (ContinuousLinearMap.id ℝ (H1ComplDirichlet q)) (S t)
   refine ⟨F, Cv.toReal * Cg * max CS 0, by positivity, ?_, ?_, ?_⟩
   · intro y z
-    exact AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
+    exact Integration.Lp.clm_apply_of_apply_aestronglyMeasurable
       (fun t => F₀ t y) (hF₀ y) (fun t => S t z)
       (memLp_of_continuousOn (hS.clm_apply continuousOn_const)).aestronglyMeasurable
   · filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
@@ -292,8 +294,8 @@ private theorem exists_bounded_dirichlet_heat_form
     rw [dirichletWeakFormComplOnIco, dite_eq_left ht]
 
 private theorem exists_heat_nirenberg_energy_bound
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -309,13 +311,13 @@ private theorem exists_heat_nirenberg_energy_bound
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
     (hηs : tsupport η ⊆ Ω) (hηb : ∀ z, |η z| ≤ 1)
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity q α
+    (hφ : ∀ z ∈ Ω, Integration.Measure.Chart.chartDensity q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) = 1)
     {lam : ℝ} (hlam : 0 < lam)
     (hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω, ∀ ξ : Fin (Module.finrank ℝ EuN) → ℝ,
       lam * ∑ i, (ξ i)^2 ≤ ∑ i, ∑ j,
-        Laplacian.MetricExtension.invGramOnEuclid (G.metric t) α i j y * ξ i * ξ j) :
+        Analysis.Elliptic.invGramOnEuclid (G.metric t) α i j y * ξ i * ξ j) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ C : ℝ, 0 ≤ C ∧ Metric.cthickening δ (tsupport η) ⊆ Ω ∧
       ∀ (u : timeL2 (H1ComplDirichlet q) T)
         (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
@@ -325,7 +327,7 @@ private theorem exists_heat_nirenberg_energy_bound
       (∀ᵐ t ∂timeMeasure T, ∀ ht : t ∈ Icc (0 : ℝ) T, ∀ z,
         w.deriv t z = dirichletWeakFormCompl (G.metric t) 0 0 0 (by intro x; simp)
           hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (u t)
-          (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q) z) +
+          (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (G.metric t) q) z) +
             inner ℝ (f t) (H1ComplDirichletToLp q z)) →
       ∀ k h, |h| ≤ δ → ∀ (ζ : ℝ → ℝ) (K : ℝ≥0), ContDiff ℝ 1 ζ → MemLp ζ ∞ volume →
         (∀ᵐ t ∂volume, 0 ≤ ζ t) → LipschitzWith K ζ → ζ 0 = 0 → ζ T = 0 →
@@ -437,8 +439,8 @@ private theorem exists_heat_nirenberg_energy_bound
     filter_upwards [hmem] with t ht
     rw [hF t ht]
     have hm (v : H1ComplDirichlet q) :
-        smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q) (L v) =
-          smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q * φ)
+        smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (G.metric t) q) (L v) =
+          smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (G.metric t) q * φ)
             (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroomh v) := by
       change ((smoothMulH1ComplDirichlet q _).comp (smoothMulH1ComplDirichlet q φ)) _ = _
       rw [smoothMulH1ComplDirichlet_mul]
@@ -466,8 +468,8 @@ private theorem exists_heat_nirenberg_energy_bound
   exact heat_nirenberg_energy_max_bound (show 0 ≤ 4 / lam by positivity) hA hUn hPn
 
 theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -491,7 +493,7 @@ theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
       (∀ᵐ t ∂timeMeasure T, ∀ ht : t ∈ Icc (0 : ℝ) T, ∀ z,
         w.deriv t z = dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
           hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (u t)
-          (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) z) +
+          (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (g t) q) z) +
             inner ℝ (f t) (H1ComplDirichletToLp q z)) →
       ∀ k h, |h| ≤ δ → ∀ (ζ : ℝ → ℝ) (K : ℝ≥0), ContDiff ℝ 1 ζ → MemLp ζ ∞ volume →
         (∀ᵐ t ∂volume, 0 ≤ ζ t) → LipschitzWith K ζ → ζ 0 = 0 → ζ T = 0 →
@@ -501,7 +503,7 @@ theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
             (∫ t, ζ t * ‖u t‖^2 ∂timeMeasure T) +
             (∫ t, ζ t * (∫ z in Ω, (f t
               ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))^2) ∂timeMeasure T)) := by
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => Geometry.Connection.leviCivitaConnection (g t)
       metricCompatible := fun t => Geometry.Connection.leviCivitaConnection_isMetricCompatible (g t) }
@@ -513,14 +515,14 @@ theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
   have hφ₀ := hφprod.choose_spec.2
   have hφ (z) (hz : z ∈ Ω) := hφ₀ z (subset_closure hz)
   have hlamprod :=
-    Laplacian.MetricExtension.exists_uniform_inv_gram_quadratic_lower_bound
+    Parabolic.Dirichlet.exists_uniform_inv_gram_quadratic_lower_bound
       (G := G) hG isCompact_Icc hreg α hΩc (hΩs.trans (image_mono interior_subset))
   let lam := hlamprod.choose
   have hlam := hlamprod.choose_spec.1
   have hcoer₀ := hlamprod.choose_spec.2
   have hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω, ∀ ξ : Fin (Module.finrank ℝ EuN) → ℝ,
       lam * ∑ i, (ξ i)^2 ≤ ∑ i, ∑ j,
-        Laplacian.MetricExtension.invGramOnEuclid (g t) α i j y * ξ i * ξ j := by
+        Analysis.Elliptic.invGramOnEuclid (g t) α i j y * ξ i * ξ j := by
     intro t ht y hy ξ
     have hb := hcoer₀ t ht y (subset_closure hy) (WithLp.toLp 2 ξ)
     change lam * ‖(WithLp.toLp 2 ξ : EuStd)‖^2 ≤ _ at hb

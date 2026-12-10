@@ -13,8 +13,8 @@ noncomputable section
 
 open scoped BigOperators RealInnerProductSpace Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
 
 open DifferentialGeometry.Analysis.InnerProductSpace
 
@@ -112,6 +112,6 @@ theorem metricComparisonDifference_slot_le
       exact hsum'.trans
         (mul_le_mul_of_nonneg_right hfactor hWnonneg)
 
-end TensorMetric
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Comparison

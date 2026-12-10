@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,12 +25,12 @@ private theorem radial_balls_exhaust
     (L : PointedRiemannianManifold.{u, uE, uH} I) {rho : ℝ}
     (hradial : ∀ x : L.M, riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal rho)
     (r : ℕ → ℝ) (hr : Monotone r) (hrlim : Tendsto r atTop (𝓝 rho)) :
-    ExhaustsByOpen (fun n => riemannianBallOf L.metric L.basepoint (r n)) := by
+    DifferentialGeometry.Topology.ExhaustsByOpen (fun n => riemannianBallOf L.metric L.basepoint (r n)) := by
   refine ⟨?_, ?_, ?_⟩
   · intro n
     exact isOpen_lt (by
       unfold riemannianEDistOf
-      exact Geometry.Riemannian.continuous_riemannianEDist L.metric L.basepoint) continuous_const
+      exact Comparison.Distance.continuous_riemannianEDist L.metric L.basepoint) continuous_const
   · intro n x hx
     exact hx.trans_le (ENNReal.ofReal_le_ofReal (hr (Nat.le_succ n)))
   · intro K hK
@@ -42,7 +42,7 @@ private theorem radial_balls_exhaust
       exact mem_iUnion.mpr ⟨n, (ENNReal.lt_ofReal_iff_toReal_lt hfinite).mpr hn⟩
     have hopen : ∀ n, IsOpen (riemannianBallOf L.metric L.basepoint (r n)) := by
       intro n
-      exact isOpen_lt (by unfold riemannianEDistOf; exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
+      exact isOpen_lt (by unfold riemannianEDistOf; exact Comparison.Distance.continuous_riemannianEDist _ _) continuous_const
     have hmono : Monotone (fun n => riemannianBallOf L.metric L.basepoint (r n)) := by
       intro n m hnm x hx
       exact hx.trans_le (ENNReal.ofReal_le_ofReal (hr hnm))
@@ -165,7 +165,7 @@ theorem PointedRiemannianConvergenceMaps.exists_restriction_with_uniform_metric_
     refine ⟨hpoint.1, ?_⟩
     simpa only [factor, div_mul_cancel₀ _ (hr n).1.ne'] using hpoint.2.2.1
   choose N hN using fun n => eventually_atTop.mp (hready n)
-  obtain ⟨phi, hphi, hphiN⟩ := exists_strictMono_ge N
+  obtain ⟨phi, hphi, hphiN⟩ := Analysis.Calculus.Compactness.exists_strictMono_ge N
   let Ψ := fun n => Topology.PartialDiffeomorph.restrict (F.partialDiffeomorph (phi n))
     (riemannianBallOf L.metric L.basepoint (R n)) (hexhaust.isOpen n)
   have hsource (n) : (Ψ n).source = riemannianBallOf L.metric L.basepoint (R n) := by
@@ -227,4 +227,4 @@ theorem PointedRiemannianConvergenceMaps.exists_restriction_with_uniform_metric_
   exact ⟨phi, hphi, r, hr, hrlim, F', hmap, fun _ => rfl, fun _ => inter_subset_left,
     hcapture, hbounds, C', hC'⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

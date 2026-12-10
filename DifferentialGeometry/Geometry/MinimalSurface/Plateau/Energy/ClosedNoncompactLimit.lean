@@ -21,8 +21,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_closed_disk_harmonic_minimizing_limit_energy_le_inf
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (hregular : HomogeneouslyRegularMetric g)
@@ -39,7 +39,7 @@ theorem exists_closed_disk_harmonic_minimizing_limit_energy_le_inf
       (∀ᵐ z ∂volume.restrict (ball (0 : ℂ) 1),
         Tendsto (fun n => diskExtension (u n) z) atTop (𝓝 (v z : M))) ∧
       v =ᵐ[volume.restrict (ball (0 : ℂ) 1)] diskExtension q ∧
-      IsWeaklyMonotoneOnce τ ∧ τ 0 = 0 ∧
+      DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ ∧ τ 0 = 0 ∧
       τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
       τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle) ∧
       diskTrace q = (loopInComponent γ).comp τ ∧ DiskSmoothInterior (E := E) q ∧
@@ -77,7 +77,7 @@ theorem exists_closed_disk_harmonic_minimizing_limit_energy_le_inf
       Tendsto (fun n => diskExtension (u n) z) atTop (𝓝 (V z : M)) := by
     filter_upwards [hae', hVae] with z hz hVz
     rwa [hVz]
-  have hσ (n : ℕ) : IsWeaklyMonotoneOnce (σ n) := hσ₀ (φ (ψ n))
+  have hσ (n : ℕ) : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (σ n) := hσ₀ (φ (ψ n))
   have ht (n : ℕ) : diskTrace (u n) = γ.comp (σ n) := htrace₀ (φ (ψ n))
   have hlift (n : ℕ) := (hσ n).exists_monotone_lift_of_three_fixed_points
     (a := 1 / 3) (b := 2 / 3) (by norm_num) (by norm_num) (by norm_num)

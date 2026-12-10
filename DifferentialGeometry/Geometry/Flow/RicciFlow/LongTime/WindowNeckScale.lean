@@ -16,12 +16,13 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hscale_of_fineBudget {H : ObservedHistory.{u}} {p : CutoffParameters} {T₀ a M : ℝ}
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
+theorem hscale_of_fineBudget {H : EventData.ObservedHistory.{u}} {p : Surgery.Topology.CutoffParameters} {T₀ a M : ℝ}
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e p)
     (hbud : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
       p.recenterConstant * p.delta (H.time e.succ) ≤ 1 / 2 ∧
         2 * M * (p.delta (H.time e.succ) ^ 4 * p.neckRadius (H.time e.succ) ^ 2) ≤ 1) :
@@ -40,14 +41,14 @@ theorem hscale_of_fineBudget {H : ObservedHistory.{u}} {p : CutoffParameters} {T
     linarith
   exact h2.trans_lt hlow
 
-def WindowNeckScaleBudget (H : ObservedHistory.{u}) (p : CutoffParameters)
+def WindowNeckScaleBudget (H : EventData.ObservedHistory.{u}) (p : Surgery.Topology.CutoffParameters)
     (T₀ a R : ℝ) : Prop :=
   ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
     R ≤ (p.neckRadius (H.time e.succ) ^ 2)⁻¹
 
-theorem hscale_of_windowNeck {H : ObservedHistory.{u}} {p : CutoffParameters}
+theorem hscale_of_windowNeck {H : EventData.ObservedHistory.{u}} {p : Surgery.Topology.CutoffParameters}
     {T₀ a R r Qb : ℝ}
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e p)
     (hW : WindowNeckScaleBudget H p T₀ a R)
     (hδ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
       p.recenterConstant * p.delta (H.time e.succ) ≤ 1 / 2 ∧
@@ -69,7 +70,7 @@ theorem hscale_of_windowNeck {H : ObservedHistory.{u}} {p : CutoffParameters}
   rw [max_eq_right h3]
   linarith
 
-theorem eventually_windowDelta_le_rescale (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
+theorem eventually_windowDelta_le_rescale (H : ℕ → EventData.ObservedHistory.{u}) {q : Surgery.Topology.CutoffParameters}
     {c : ℕ → ℝ} (hc : ∀ k, 0 < c k) {a : ℕ → ℝ} (hδlim : Tendsto q.delta atTop (𝓝 0))
     (hca : Tendsto (fun k => c k * a k) atTop atTop) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ k in atTop, ∀ e : Fin (H k).eventCount, a k < (H k).time e.succ →
@@ -80,11 +81,11 @@ theorem eventually_windowDelta_le_rescale (H : ℕ → ObservedHistory.{u}) {q :
   change q.delta (c k * (H k).time e.succ) ≤ ε
   exact hk _ (mul_le_mul_of_nonneg_left hae.le (hc k).le)
 
-theorem hscale_eventually_of_windowNeck (H : ℕ → ObservedHistory.{u})
-    {p : ℕ → CutoffParameters} {T₀ a R r : ℕ → ℝ} {Qb Λ : ℝ} (hQb : 1 ≤ Qb)
+theorem hscale_eventually_of_windowNeck (H : ℕ → EventData.ObservedHistory.{u})
+    {p : ℕ → Surgery.Topology.CutoffParameters} {T₀ a R r : ℕ → ℝ} {Qb Λ : ℝ} (hQb : 1 ≤ Qb)
     (hΛ : ∀ k, (p k).recenterConstant ≤ Λ)
     (records : ∀ k (e : Fin (H k).eventCount), T₀ k ≤ (H k).time e.succ →
-      GeometricCutoffRecord (H k) e (p k))
+      Surgery.Topology.GeometricCutoffRecord (H k) e (p k))
     (hδW : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ e : Fin (H k).eventCount,
       a k < (H k).time e.succ → (p k).delta ((H k).time e.succ) ≤ ε)
     (hW : ∀ᶠ k in atTop, WindowNeckScaleBudget (H k) (p k) (T₀ k) (a k) (R k))
@@ -115,10 +116,10 @@ theorem hscale_eventually_of_windowNeck (H : ℕ → ObservedHistory.{u})
   have h8 := mul_le_mul_of_nonneg_left hd4 (show (0 : ℝ) ≤ 8 * Qb by linarith)
   exact ⟨by linarith, by linarith⟩
 
-theorem hscale_eventually_rescale (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
+theorem hscale_eventually_rescale (H : ℕ → EventData.ObservedHistory.{u}) {q : Surgery.Topology.CutoffParameters}
     {c : ℕ → ℝ} (hc : ∀ k, 0 < c k) {T₀ a R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Qb)
     (records : ∀ k (e : Fin (H k).eventCount), T₀ k ≤ (H k).time e.succ →
-      GeometricCutoffRecord (H k) e (q.rescale (c k) (hc k)))
+      Surgery.Topology.GeometricCutoffRecord (H k) e (q.rescale (c k) (hc k)))
     (hδlim : Tendsto q.delta atTop (𝓝 0)) (hca : Tendsto (fun k => c k * a k) atTop atTop)
     (hRlim : Tendsto R atTop atTop)
     (hW : ∀ᶠ k in atTop,
@@ -163,19 +164,20 @@ theorem exists_not_windowNeckScale (Qb : ℝ) :
   linarith
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem exists_crossSlab_ceiling_windowNeck :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_crossSlab_ceiling_windowNeck :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
-    (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
+    (H : EventData.ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (_ : 0 ≤ a₀)
     (_ : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (hσT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (H.stageAt σ).Carrier) {R : ℝ} (L : ℝ) (_ : 0 < R)
     (_ : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
       (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
@@ -194,18 +196,18 @@ theorem exists_crossSlab_ceiling_windowNeck :
     (_ : (σ : ℝ) - L ^ 2 / R ≤ a) (_ : (σ : ℝ) - a ≤ T / R) (_ : 1 ≤ R * a)
     {z : (H.stageAt σ).Carrier}
     (_ : metricScalarAt (H.stageMetric (H.activeStage σ) σ) z ≤ Cball * R)
-    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
+    (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
     (_ : 0 < ℓ) (_ : K * ℓ ^ 2 ≤ 1) (_ : ℓ ≤ r / 50) (_ : 1 / r ^ 2 ≤ K)
     (_ : 2 * Real.sqrt 3 * (6 * Qb / 2 + max (6 * Qb) (2 * Real.exp 4)) * R ≤ K)
     (_ : ℓ ≤ localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))
     (_ : 2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) ≤ L / 2 / Real.sqrt R)
-    {q : CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (a : ℝ))
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
+    {q : Surgery.Topology.CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (a : ℝ))
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e q)
     (_ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ →
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (_ : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (_ : StandardCap.transitionEnd + 10 < q.modelRadius)
+    (_ : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius)
     (_ : q.modelAccuracy ≤ ε₀) (_ : 2 ≤ q.modelOrder)
     (_ : WindowNeckScaleBudget H q T₀ (a : ℝ) R)
     (_ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → (a : ℝ) < H.time e.succ →
@@ -221,7 +223,7 @@ theorem exists_crossSlab_ceiling_windowNeck :
         metricScalarAt (H.stageMetric (H.activeStage v) v)
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ≤
           2 * (Qb * R) := by
-  obtain ⟨ε₀, hε₀, hB⟩ := exists_crossSlab_ceiling.{u}
+  obtain ⟨ε₀, hε₀, hB⟩ := EventData.ObservedHistory.exists_crossSlab_ceiling.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ D hC2 H Tn aSeed a σ haT pT r hsmall hclock seedTrace
     a₀ ha₀ hpin hσT has y R L hR hgood hQb hstep haS haσ hσlast haL hdepth hRa z hz A hℓ hKℓ hℓr hKr
@@ -233,4 +235,4 @@ theorem exists_crossSlab_ceiling_windowNeck :
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

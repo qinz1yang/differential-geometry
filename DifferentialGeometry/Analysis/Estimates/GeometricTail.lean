@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Estimates
 
 open scoped BigOperators
 
@@ -31,4 +31,4 @@ theorem exists_half_pow_le_three_quarter_pow (β : ℝ) (hβ : 0 < β) :
     norm_num
   nlinarith [hid]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Estimates

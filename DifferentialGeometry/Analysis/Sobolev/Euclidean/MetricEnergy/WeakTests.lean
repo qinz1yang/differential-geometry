@@ -249,7 +249,7 @@ theorem integral_metric_energy_variation_eq_zero_of_continuous_test
     apply (hm.comp_aemeasurable hum.aemeasurable).aestronglyMeasurable.congr
     filter_upwards [huK] with x hx
     exact Set.piecewise_eq_of_mem K (fderiv ℝ A) 0 hx
-  obtain ⟨δ, hδ, C, hC, hbound⟩ := exists_compact_metric_range_bounds hU hA hK hKU 0 le_rfl
+  obtain ⟨δ, hδ, C, hC, hbound⟩ := Calculus.Variation.exists_compact_metric_range_bounds hU hA hK hKU 0 le_rfl
   have hbound₀ : ∀ᵐ x ∂μ, ‖A (u x)‖ ≤ C ∧ ‖fderiv ℝ A (u x)‖ ≤ C := by
     filter_upwards [huK] with x hx
     simpa only [zero_smul, add_zero] using

@@ -14,17 +14,12 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle _root_.Manifold Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold Set
 open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -42,13 +37,13 @@ theorem nablaKRmChartJoint
     (x₀ : M)
     (hgram : ∀ i j : Fin (Module.finrank Real E),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (k : ℕ) (K : Fin (4 + k) → Fin (Module.finrank Real E))
     {t : Real} (ht : t ∈ J) :
     ContMDiffWithinAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun p : Real × M =>
-        nablaKRm04Field (I := I)
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I)
           (solutionOfMetric (I := I)
              g) p.1 k p.2
           (fun a : Fin (4 + k) =>
@@ -64,11 +59,11 @@ theorem nablaKRmChartJoint
             (fun a : Fin 4 => chartBasisVecFiber (I := I) x₀ (K a) p.2))
         (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
     intro K t ht
-    exact DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn (I := I) g g x₀ hgram hgram K ht
+    exact DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.riemann04_chart_jointContMDiffOn (I := I) g g x₀ hgram hgram K ht
   have hmain : ∀ (k : ℕ) (K : Fin (4 + k) → Fin (Module.finrank Real E)) {t : Real},
       t ∈ J → ContMDiffWithinAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M =>
-          nablaKRm04Field (I := I) S p.1 k p.2
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S p.1 k p.2
             (fun a : Fin (4 + k) => chartBasisVecFiber (I := I) x₀ (K a) p.2))
         (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
     intro k
@@ -77,25 +72,25 @@ theorem nablaKRmChartJoint
         intro K t ht
         refine (hbase K ht).congr ?_ ?_
         · intro p hp
-          simp only [nablaKRm04Field_zero, S, solutionOfMetric, SolutionFamily.rm04,
+          simp only [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, S, solutionOfMetric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
             metricRm04]
           rfl
-        · simp only [nablaKRm04Field_zero, S, solutionOfMetric, SolutionFamily.rm04,
+        · simp only [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, S, solutionOfMetric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
             metricRm04]
           rfl
     | succ k ih =>
         intro K t ht
         have hstep :=
           DifferentialGeometry.Geometry.Coordinates.contMDiffWithinAt_metricNabla_chartComponents
-            (I := I) g (fun r => nablaKRm04Field (I := I) S r k) x₀ hgram
+            (I := I) g (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S r k) x₀ hgram
             (fun L t ht => ih L ht) K ht
         refine hstep.congr ?_ ?_
         · intro p hp
-          simp only [nablaKRm04Field_succ, metricNabla0S, S, solutionOfMetric,
-            SolutionFamily.connection, metricCov]
+          simp only [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_succ, metricNabla0S, S, solutionOfMetric,
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, metricCov]
           rfl
-        · simp only [nablaKRm04Field_succ, metricNabla0S, S, solutionOfMetric,
-            SolutionFamily.connection, metricCov]
+        · simp only [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_succ, metricNabla0S, S, solutionOfMetric,
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, metricCov]
           rfl
   exact hmain k K ht
 

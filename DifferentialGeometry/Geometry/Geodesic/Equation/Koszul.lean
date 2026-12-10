@@ -9,8 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace MetricKoszul
+namespace DifferentialGeometry.Geometry.Geodesic.Equation
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 def koszulCov
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (v w : E) :
@@ -287,5 +287,5 @@ theorem koszul_vec_sub_le
           (norm_nonneg (C - B)))
         (inv_nonneg.mpr hcB.le))
 
-end MetricKoszul
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Geodesic.Equation

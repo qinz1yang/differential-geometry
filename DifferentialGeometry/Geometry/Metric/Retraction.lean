@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -59,22 +59,22 @@ theorem retractionBilinearForm_map_eq_zero_of_mem_ker
   simp only [retractionBilinearForm_apply, hRJ u, hw, map_zero, sub_self,
     inner_zero_left, add_zero]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 noncomputable section
 
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -86,15 +86,15 @@ def retractionMetric (g : SmoothRiemannianMetric I M)
     {r : F → M} {U : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) : SmoothRiemannianMetric 𝓘(ℝ, F) U :=
   (g.prod (euclideanMetric (E := F))).pullback
-    (fun x : U => retractionGraph e r x) (contMDiff_retractionGraph he hr)
-    (injective_mfderiv_retractionGraph he hr)
+    (fun x : U => Exponential.retractionGraph e r x) (Exponential.contMDiff_retractionGraph he hr)
+    (Exponential.injective_mfderiv_retractionGraph he hr)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -105,7 +105,7 @@ private theorem retractionMetric_eq_ofRetraction
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {r : F → M} {U : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) :
-    retractionMetric g he hr = retractionMetricOfRetraction g he hr := by
+    retractionMetric g he hr = Exponential.retractionMetricOfRetraction g he hr := by
   rfl
 
 theorem retractionMetric_inner_map
@@ -118,7 +118,7 @@ theorem retractionMetric_inner_map
     (retractionMetric g he hr).inner ⟨e p, hEU (mem_range_self p)⟩
       (mfderiv I 𝓘(ℝ, F) e p v) (mfderiv I 𝓘(ℝ, F) e p w) = g.inner p v w := by
   obtain ⟨gF, hgF, hmap⟩ :=
-    (exists_isometric_immersion_of_retraction (I := I) he hr).2.2 g hEU hleft
+    (Exponential.exists_isometric_immersion_of_retraction (I := I) he hr).2.2 g hEU hleft
   subst gF
   rw [retractionMetric_eq_ofRetraction]
   exact hmap p v w
@@ -142,4 +142,4 @@ theorem retractionMetric_inner_comp
       (hc.mdifferentiableAt (by simp)) w]
   exact retractionMetric_inner_map g he hr hEU hleft (c x) _ _
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

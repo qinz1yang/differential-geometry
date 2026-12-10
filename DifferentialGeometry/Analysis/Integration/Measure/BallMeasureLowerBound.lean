@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Metric MeasureTheory
 open scoped NNReal ENNReal
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Analysis
 
@@ -60,9 +60,9 @@ noncomputable section
 
 open Set Metric MeasureTheory
 open scoped NNReal ENNReal
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
-namespace DifferentialGeometry.Geometry.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem volume_euclidean_ball_three (v : EuclideanSpace ℝ (Fin 3)) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     volume (ball v ρ) = ENNReal.ofReal (euclideanUnitBallVolume 3 * ρ ^ 3) := by
@@ -83,4 +83,4 @@ theorem ball_le_normalizedHausdorffMeasure_three
   exact DifferentialGeometry.Analysis.le_normalizedHausdorffMeasure_of_lipschitzOn_image
     (n := 3) (by norm_num) hf hK hρ himage
 
-end DifferentialGeometry.Geometry.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

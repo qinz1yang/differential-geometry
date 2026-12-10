@@ -11,12 +11,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.NormalizedFundamentalDoma
 noncomputable section
 
 open scoped Manifold ContDiff Bundle ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
-open DifferentialGeometry.ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -30,8 +30,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace (Hyperboloid E₃) := borel (Hyperboloid E₃)
 private local instance : BorelSpace (Hyperboloid E₃) := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),

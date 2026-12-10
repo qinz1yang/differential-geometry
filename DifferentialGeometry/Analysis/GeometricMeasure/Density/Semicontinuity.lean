@@ -17,7 +17,7 @@ noncomputable section
 
 variable {N n : ℕ} {U : Set (EuclideanSpace ℝ (Fin N))}
 
-namespace DifferentialGeometry.Analysis.Integration.Measure
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Density
 
 open DifferentialGeometry.Analysis.GeometricMeasure (isRelCompactOpenIn)
 
@@ -280,11 +280,10 @@ theorem besicovitch_ratio_cover_estimate :
     _ = (C : ℝ≥0∞) * t * ν (thickening ρ₀ A) := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_assoc]
 
-end DifferentialGeometry.Analysis.Integration.Measure
+end DifferentialGeometry.Analysis.GeometricMeasure.Density
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure
 
-open DifferentialGeometry.Analysis.Integration.Measure
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity
 
@@ -320,9 +319,9 @@ theorem weight_portmanteau_of_radonConverges :
   have hlim := varifold_weight_integral_tendsto_of_radonConverges N n U Vi V hconv
   have hfin : ∀ (X : Varifold n U) (K : Set (EuclideanSpace ℝ (Fin N))), IsCompact K → K ⊆ U →
       X.weight K ≠ ∞ := fun X ↦ X.weight_finite_on_compact
-  exact ⟨measure_open_le_liminf_of_tendsto_integral N U (fun i ↦ (Vi i).weight)
+  exact ⟨Density.measure_open_le_liminf_of_tendsto_integral N U (fun i ↦ (Vi i).weight)
       V.weight (fun i ↦ hfin (Vi i)) (hfin V) hlim,
-    limsup_measure_compact_le_of_tendsto_integral N U (fun i ↦ (Vi i).weight)
+    Density.limsup_measure_compact_le_of_tendsto_integral N U (fun i ↦ (Vi i).weight)
       V.weight V.isOpen_domain (fun i ↦ hfin (Vi i)) (hfin V) hlim⟩
 
 end Varifold

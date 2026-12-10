@@ -11,15 +11,15 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
+namespace Coordinates
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap
+open _root_.Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -35,8 +35,8 @@ variable {r s : ℕ} [CompleteSpace 𝕜]
 
 def tensorRSFieldSmulByFun
     (φ : M → 𝕜) (hφ : ContMDiff I 𝓘(𝕜) n φ)
-    (α : TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
-    TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) :=
+    (α : Coordinates.Field.TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
+    Coordinates.Field.TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) :=
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   ⟨fun x => φ x • α x, by
     let := tensorRSBundleFiber (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
@@ -54,14 +54,14 @@ omit [IsManifold I (n + 1) M] [CompleteSpace 𝕜] in
 @[simp]
 theorem tensorRSField_smulByFun_apply
     (φ : M → 𝕜) (hφ : ContMDiff I 𝓘(𝕜) n φ)
-    (α : TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) (x : M) :
+    (α : Coordinates.Field.TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) (x : M) :
     tensorRSFieldSmulByFun n φ hφ α x = φ x • α x :=
   rfl
 
 def tensor0SFieldSmulByFun
     (φ : M → 𝕜) (hφ : ContMDiff I 𝓘(𝕜) n φ)
-    (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
-    Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) :=
+    (α : Coordinates.Field.Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
+    Coordinates.Field.Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) :=
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
   ⟨fun x => φ x • α x, hφ.smul_section α.contMDiff⟩
 
@@ -69,13 +69,13 @@ omit [IsManifold I (n + 1) M] [CompleteSpace 𝕜] in
 @[simp]
 theorem tensor0SField_smulByFun_apply
     (φ : M → 𝕜) (hφ : ContMDiff I 𝓘(𝕜) n φ)
-    (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) (x : M) :
+    (α : Coordinates.Field.Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) (x : M) :
     tensor0SFieldSmulByFun n φ hφ α x = φ x • α x :=
   rfl
 
 end SmulByFun
 
-noncomputable def Tensor0SField.fromScalarField [CompleteSpace 𝕜]
+noncomputable def Field.Tensor0SField.fromScalarField [CompleteSpace 𝕜]
     (f : M → 𝕜) (hf : ContMDiff I 𝓘(𝕜) n f) :
     Tensor0SField n 0 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) :=
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) 0
@@ -99,18 +99,18 @@ noncomputable def Tensor0SField.fromScalarField [CompleteSpace 𝕜]
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
-theorem Tensor0SField.fromScalarField_apply [CompleteSpace 𝕜]
+theorem Field.Tensor0SField.fromScalarField_apply [CompleteSpace 𝕜]
     (f : M → 𝕜) (hf : ContMDiff I 𝓘(𝕜) n f) (x : M) (v : Fin 0 → TangentSpace I x) :
     Tensor0SField.fromScalarField n f hf x v = f x := by
   unfold Tensor0SField.fromScalarField
   exact ContinuousMultilinearMap.constOfIsEmpty_apply _ _ _ _
 
-noncomputable def Tensor0SField.toScalarField
+noncomputable def Field.Tensor0SField.toScalarField
     (α : Tensor0SField n 0 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) : M → 𝕜 :=
   fun x => Tensor0SSpace.toModel (α x) Fin.elim0
 
 omit [IsManifold I (n + 1) M] in
-theorem Tensor0SField.toScalarField_contMDiff [CompleteSpace 𝕜]
+theorem Field.Tensor0SField.toScalarField_contMDiff [CompleteSpace 𝕜]
     (hM : IsManifold I (n + 1) M)
     (α : Tensor0SField n 0 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     ContMDiff I 𝓘(𝕜) n α.toScalarField := by
@@ -144,14 +144,14 @@ theorem Tensor0SField.toScalarField_contMDiff [CompleteSpace 𝕜]
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
-theorem Tensor0SField.toScalarField_fromScalarField [CompleteSpace 𝕜]
+theorem Field.Tensor0SField.toScalarField_fromScalarField [CompleteSpace 𝕜]
     (f : M → 𝕜) (hf : ContMDiff I 𝓘(𝕜) n f) :
     Tensor0SField.toScalarField n (Tensor0SField.fromScalarField n f hf) = f := by
   ext x
   exact Tensor0SField.fromScalarField_apply n f hf x Fin.elim0
 
 @[simp]
-theorem Tensor0SField.fromScalarField_toScalarField [CompleteSpace 𝕜]
+theorem Field.Tensor0SField.fromScalarField_toScalarField [CompleteSpace 𝕜]
     (α : Tensor0SField n 0 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     Tensor0SField.fromScalarField n (Tensor0SField.toScalarField n α)
       (Tensor0SField.toScalarField_contMDiff n
@@ -169,7 +169,7 @@ theorem Tensor0SField.fromScalarField_toScalarField [CompleteSpace 𝕜]
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
-theorem Tensor0SField.toScalarField_add
+theorem Field.Tensor0SField.toScalarField_add
     (α β : Tensor0SField n 0 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     (α + β).toScalarField n = α.toScalarField n + β.toScalarField n := by
   ext x
@@ -179,7 +179,7 @@ theorem Tensor0SField.toScalarField_add
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
-theorem Tensor0SField.toScalarField_smulByFun
+theorem Field.Tensor0SField.toScalarField_smulByFun
     (φ : M → 𝕜) (hφ : ContMDiff I 𝓘(𝕜) n φ)
     (α : Tensor0SField n 0 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     (tensor0SFieldSmulByFun n φ hφ α).toScalarField n = φ * α.toScalarField n := by
@@ -197,7 +197,7 @@ noncomputable def tensor0SSpaceEvalScalar (x : M) :
 omit n in
 omit [FiniteDimensional 𝕜 E] in
 @[simp]
-theorem Tensor0SSpace.evalScalar_apply (x : M) (c : Tensor0SSpace 0 I x) :
+theorem _root_.DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.evalScalar_apply (x : M) (c : Tensor0SSpace 0 I x) :
     tensor0SSpaceEvalScalar (𝕜 := 𝕜) (I := I) (M := M) x c = c Fin.elim0 := by
   change
     (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 0 x c) Fin.elim0 = c Fin.elim0
@@ -205,20 +205,20 @@ theorem Tensor0SSpace.evalScalar_apply (x : M) (c : Tensor0SSpace 0 I x) :
   rfl
 
 omit n in
-noncomputable def Tensor0SSpace.toTensorRSSpace {s : ℕ} {x : M} (A : Tensor0SSpace s I x) :
+noncomputable def _root_.DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toTensorRSSpace {s : ℕ} {x : M} (A : Tensor0SSpace s I x) :
     TensorRSSpace 0 s I x :=
   (tensor0SSpaceEvalScalar (𝕜 := 𝕜) (I := I) (M := M) x).smulRight A
 
 omit n in
 omit [FiniteDimensional 𝕜 E] in
 @[simp]
-theorem Tensor0SSpace.toRS0_apply {s : ℕ} {x : M}
+theorem _root_.DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toRS0_apply {s : ℕ} {x : M}
     (A : Tensor0SSpace s I x) (c : Tensor0SSpace 0 I x) :
-    Tensor0SBundle.Tensor0SSpace.toTensorRSSpace A c =
+    TensorField.Tensor0SSpace.toTensorRSSpace A c =
       tensor0SSpaceEvalScalar (𝕜 := 𝕜) (I := I) (M := M) x c • A :=
   rfl
 
-noncomputable def Tensor0SField.toTensorRSField {s : ℕ}
+noncomputable def Field.Tensor0SField.toTensorRSField {s : ℕ}
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     TensorRSField n 0 s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) :=
   by
@@ -277,7 +277,7 @@ noncomputable def Tensor0SField.toTensorRSField {s : ℕ}
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
-theorem Tensor0SField.toRS0_apply {s : ℕ}
+theorem Field.Tensor0SField.toRS0_apply {s : ℕ}
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
     (x : M) (c : Tensor0SSpace 0 I x) :
     α.toTensorRSField n x c =
@@ -285,7 +285,7 @@ theorem Tensor0SField.toRS0_apply {s : ℕ}
   rfl
 
 omit [IsManifold I (n + 1) M] in
-theorem Tensor0SField.toRS0_eq {s : ℕ}
+theorem Field.Tensor0SField.toRS0_eq {s : ℕ}
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
     (x : M) :
     α.toTensorRSField n x = Tensor0SSpace.toTensorRSSpace (α x) := by
@@ -293,14 +293,14 @@ theorem Tensor0SField.toRS0_eq {s : ℕ}
   rw [Tensor0SField.toRS0_apply, Tensor0SSpace.toRS0_apply]
 
 end
-end Tensor0SBundle
+end Coordinates
 
-namespace Tensor0SBundle
+namespace Coordinates
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap
+open _root_.Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -311,7 +311,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M] [IsManifold I (n + 1) M]
 variable {s q : ℕ}
 
-noncomputable def Tensor0SField.domDomCongr {s s' : ℕ} (e : Fin s ≃ Fin s')
+noncomputable def Field.Tensor0SField.domDomCongr {s s' : ℕ} (e : Fin s ≃ Fin s')
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     Tensor0SField n s' (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) := by
   letI : ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I :=
@@ -320,7 +320,7 @@ noncomputable def Tensor0SField.domDomCongr {s s' : ℕ} (e : Fin s ≃ Fin s')
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
-theorem Tensor0SField.domDomCongr_apply {s s' : ℕ} (e : Fin s ≃ Fin s')
+theorem Field.Tensor0SField.domDomCongr_apply {s s' : ℕ} (e : Fin s ≃ Fin s')
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
     (x : M) :
     Tensor0SField.domDomCongr n e α x = Tensor0SSpace.domDomCongr (α x) e := by
@@ -332,16 +332,16 @@ theorem Tensor0SField.domDomCongr_apply {s s' : ℕ} (e : Fin s ≃ Fin s')
   simp only [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
 
 noncomputable def tensor0SFieldProduct
-    (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
-    (β : Tensor0SField n q (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
-    Tensor0SField n (s + q) (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) := by
+    (α : Coordinates.Field.Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
+    (β : Coordinates.Field.Tensor0SField n q (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
+    Coordinates.Field.Tensor0SField n (s + q) (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) := by
   letI : ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I :=
     TangentBundle.contMDiffVectorBundle
   exact MultilinearSection.product (F := E) (E := TangentSpace I) (IB := I) n α β
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
-theorem Tensor0SField.domDomCongr_zero {s s' : ℕ} (e : Fin s ≃ Fin s') :
+theorem Field.Tensor0SField.domDomCongr_zero {s s' : ℕ} (e : Fin s ≃ Fin s') :
     Tensor0SField.domDomCongr n e
         (0 : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) = 0 := by
   apply DFunLike.ext _ _
@@ -355,7 +355,7 @@ theorem Tensor0SField.domDomCongr_zero {s s' : ℕ} (e : Fin s ≃ Fin s') :
   simp
 
 @[simp]
-theorem Tensor0SField.domDomCongr_refl {s : ℕ}
+theorem Field.Tensor0SField.domDomCongr_refl {s : ℕ}
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     Tensor0SField.domDomCongr n (Equiv.refl (Fin s)) α = α := by
   let _ : ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I :=
@@ -363,7 +363,7 @@ theorem Tensor0SField.domDomCongr_refl {s : ℕ}
   unfold Tensor0SField.domDomCongr
   exact MultilinearSection.domDomCongr_refl n α
 
-theorem Tensor0SField.domDomCongr_trans {s s' s'' : ℕ}
+theorem Field.Tensor0SField.domDomCongr_trans {s s' s'' : ℕ}
     (e₁ : Fin s ≃ Fin s') (e₂ : Fin s' ≃ Fin s'')
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     Tensor0SField.domDomCongr n e₂ (Tensor0SField.domDomCongr n e₁ α) =
@@ -373,7 +373,7 @@ theorem Tensor0SField.domDomCongr_trans {s s' s'' : ℕ}
   unfold Tensor0SField.domDomCongr
   exact MultilinearSection.domDomCongr_trans n e₁ e₂ α
 
-theorem Tensor0SField.domDomCongr_add {s s' : ℕ} (e : Fin s ≃ Fin s')
+theorem Field.Tensor0SField.domDomCongr_add {s s' : ℕ} (e : Fin s ≃ Fin s')
     (α β : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     Tensor0SField.domDomCongr n e (α + β) =
       Tensor0SField.domDomCongr n e α + Tensor0SField.domDomCongr n e β := by
@@ -384,17 +384,17 @@ theorem Tensor0SField.domDomCongr_add {s s' : ℕ} (e : Fin s ≃ Fin s')
 
 @[simp]
 theorem tensor0SField_product_zero
-    (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
+    (α : Coordinates.Field.Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     tensor0SFieldProduct n α
-        (0 : Tensor0SField n q (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) = 0 := by
+        (0 : Coordinates.Field.Tensor0SField n q (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) = 0 := by
   let _ : ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I :=
     TangentBundle.contMDiffVectorBundle
   unfold tensor0SFieldProduct
   exact MultilinearSection.product_zero n α
 
 theorem tensor0SField_product_add_left
-    (α β : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
-    (γ : Tensor0SField n q (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
+    (α β : Coordinates.Field.Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
+    (γ : Coordinates.Field.Tensor0SField n q (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     tensor0SFieldProduct n (α + β) γ =
       tensor0SFieldProduct n α γ + tensor0SFieldProduct n β γ := by
   let _ : ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I :=
@@ -403,20 +403,20 @@ theorem tensor0SField_product_add_left
   exact MultilinearSection.product_add_left n α β γ
 
 theorem tensor0SField_product_domDomCongr_left {s' : ℕ} (e : Fin s ≃ Fin s')
-    (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
-    (β : Tensor0SField n q (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
-    tensor0SFieldProduct n (Tensor0SField.domDomCongr n e α) β =
-      Tensor0SField.domDomCongr n
+    (α : Coordinates.Field.Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
+    (β : Coordinates.Field.Tensor0SField n q (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
+    tensor0SFieldProduct n (Coordinates.Field.Tensor0SField.domDomCongr n e α) β =
+      Coordinates.Field.Tensor0SField.domDomCongr n
         (finSumFinEquiv.symm.trans
           ((Equiv.sumCongr e (Equiv.refl (Fin q))).trans finSumFinEquiv))
         (tensor0SFieldProduct n α β) := by
   let _ : ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I :=
     TangentBundle.contMDiffVectorBundle
-  unfold tensor0SFieldProduct Tensor0SField.domDomCongr
+  unfold tensor0SFieldProduct Coordinates.Field.Tensor0SField.domDomCongr
   exact MultilinearSection.product_domDomCongr_left n e α β
 
 omit [IsManifold I (n + 1) M] in
-theorem Tensor0SField.domDomCongr_id_of_valPres {s : ℕ} (e : Fin s ≃ Fin s)
+theorem Field.Tensor0SField.domDomCongr_id_of_valPres {s : ℕ} (e : Fin s ≃ Fin s)
     (he : ∀ i, ((e i : Fin s) : ℕ) = (i : ℕ))
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     Tensor0SField.domDomCongr n e α = α := by
@@ -432,5 +432,5 @@ theorem Tensor0SField.domDomCongr_id_of_valPres {s : ℕ} (e : Fin s ≃ Fin s)
   rfl
 
 end
-end Tensor0SBundle
-end DifferentialGeometry
+end Coordinates
+end DifferentialGeometry.Geometry.TensorField

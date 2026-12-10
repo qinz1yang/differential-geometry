@@ -31,8 +31,6 @@ import all Mathlib.Topology.Neighborhoods
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -43,8 +41,8 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -56,10 +54,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 omit [SigmaCompactSpace M] in
 theorem covTailBoundSolution
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (order : Nat)
     (hdim : Module.finrank Real E = 3)
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hbound : exists K : Real, forall t : Real, forall x : M,
       alpha <= t -> t < omega ->
         normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) <= K)
@@ -88,7 +86,7 @@ theorem covTailBoundSolution
   have htShit2 : tShi <= t2 :=
     (le_max_right t1 tShi).trans hMaxT2.le
   have hAlphaT2 : alpha < t2 := hAlphaShi.trans_le htShit2
-  let D := RealTimeInterval.closedOpen alpha omega hAlphaOmega
+  let D := Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega
   let gSeq : Nat -> Real -> SmoothRiemannianMetric I M :=
     fun _ t => S.metric t
   let gRef : SmoothRiemannianMetric I M := S.metric alpha
@@ -101,7 +99,7 @@ theorem covTailBoundSolution
     exact hEquivTail t
       ⟨ht1t2.trans ht.1, lt_of_le_of_lt ht.2 hPsi.2⟩ x v
   have hShiWindow : forall psi : Real, psi ∈ Set.Ico t2 omega ->
-      MovingShiBoundOn (I := I) Set.univ t2 psi gSeq order KShi := by
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I) Set.univ t2 psi gSeq order KShi := by
     intro psi hPsi q hq i t ht x hx
     exact hShi psi ⟨htShit2.trans hPsi.1, hPsi.2⟩ q hq i t
       ⟨htShit2.trans ht.1, ht.2⟩ x hx
@@ -113,23 +111,23 @@ theorem covTailBoundSolution
           forall s : Real, s ∈ Set.Icc t2 psi ->
             forall v : Fin (q + 2) -> TangentSpace I x,
               HasDerivAt
-                (fun r : Real => metricCovDeriv (I := I) (gSeq i r) gRef q x v)
-                (((-2 : Real) • nablaRicReal (I := I) gSeq gRef q i s x) v) s := by
+                (fun r : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (gSeq i r) gRef q x v)
+                (((-2 : Real) • DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.nablaRicReal (I := I) gSeq gRef q i s x) v) s := by
     intro psi hPsi q _hq1 _hqOrder i x _hx
-    exact (hevComp_of_solutions (I := I) (β := t2) (ψ := psi)
+    exact (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.hevComp_of_solutions (I := I) (β := t2) (ψ := psi)
       (N := q) (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl)
       (fun _ t ht => by
         change t ∈ Set.Ioo alpha omega
         exact ⟨lt_of_lt_of_le hAlphaT2 ht.1, lt_of_le_of_lt ht.2 hPsi.2⟩)
-      (fun _ p hp V x0 => solutionTowerSwap_regularity (I := I) gRef S hS q hDreg p hp V x0)) i x
+      (fun _ p hp V x0 => DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTowerSwap_regularity (I := I) gRef S hS q hDreg p hp V x0)) i x
   obtain ⟨initialC, hinitC0, hinit⟩ :=
-    exists_metricCovDerivNorm_bound (I := I) (S.metric t2) gRef
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.exists_metricCovDerivNorm_bound (I := I) (S.metric t2) gRef
   have htime : forall t : Real, t ∈ Set.Ico t2 omega ->
       |t - t2| <= omega - t2 := by
     intro t ht
     rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
     linarith [ht.2]
-  have hpos := covOrder_Ico_tail (I := I)
+  have hpos := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.covOrder_Ico_tail (I := I)
     (K := Set.univ) (U := Set.univ) (t0 := t2) (omega := omega)
     (gSeq := gSeq) (gRef := gRef)
     isCompact_univ isOpen_univ (subset_refl Set.univ) order
@@ -162,7 +160,7 @@ theorem covTailBoundSolution
       MetricCovDerivOrderBoundOn (I := I) Set.univ 0
         (S.metric s) gRef C0 := by
     intro s hs
-    apply covOrder_zero_le (I := I)
+    apply DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covOrder_zero_le (I := I)
     refine ⟨hLambda, ?_⟩
     intro x _hx v
     exact hEquivTail s ⟨ht1t2.trans hs.1, hs.2⟩ x v

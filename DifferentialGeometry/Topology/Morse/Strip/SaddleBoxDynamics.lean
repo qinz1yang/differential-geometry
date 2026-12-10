@@ -13,8 +13,8 @@ noncomputable section
 
 open Set Filter Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm)
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -212,7 +212,7 @@ theorem chart_ode (hk : (ch D).k = 1) {x : M} {t₀ t₁ : ℝ}
         saddleQ ((ch D).χ.symm (D.flow t₀ x)) - (u - t₀) := by
   set z : ℝ → MorseModel 2 := fun s => (ch D).χ.symm (D.flow s x) with hz
   have hder : ∀ u ∈ Icc t₀ t₁,
-      HasDerivAt z (ModelField.modelField 1 (ch D).r₀ (z u)) u := by
+      HasDerivAt z (Strip.Foundations.modelField 1 (ch D).r₀ (z u)) u := by
     intro u hu
     have h := GradientLikeStrip.hasDerivAt_symm_flow (D := D) (Finset.mem_singleton_self p)
       (image_mono (fun y (hy : y ∈ annulus D) => hy.2) (hin u hu))
@@ -581,8 +581,8 @@ noncomputable section
 
 open Set Filter Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm)
 
 section
 

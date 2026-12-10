@@ -6,10 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Deriv
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -17,8 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -40,23 +36,23 @@ private theorem curvatureAction0SAt_vec2_eq
     {x : M}
     (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
     (X Y U V : TangentSpace I x) :
-    DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) Rm13 Ric X Y
+    DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) Rm13 Ric X Y
         (DifferentialGeometry.Geometry.Curvature.vec2 U V) =
       - (Rm13 x
-            (DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S (I := I) Ric
+            (DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S (I := I) Ric
               (DifferentialGeometry.Geometry.Curvature.vec2 U V) 0)
             (DifferentialGeometry.Geometry.Curvature.vec3 X Y U) +
           Rm13 x
-            (DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S (I := I) Ric
+            (DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S (I := I) Ric
               (DifferentialGeometry.Geometry.Curvature.vec2 U V) 1)
             (DifferentialGeometry.Geometry.Curvature.vec3 X Y V)) := by
-  rw [DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt]
+  rw [DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt]
   simp [Fin.sum_univ_two, DifferentialGeometry.Geometry.Curvature.vec2,
     DifferentialGeometry.Geometry.Curvature.vec2]
 
 omit [SigmaCompactSpace M] in
 private theorem contractedCurvatureAction_left_eq
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -65,7 +61,7 @@ private theorem contractedCurvatureAction_left_eq
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
     (hinvAt :
-      Tensor0SBundle.MetricInverseInBasis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) (M := M) g x basis gInvAt)
     (t : Real) (i j : Idx)
     (hLower : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x (Rm13 t x)
@@ -83,7 +79,7 @@ private theorem contractedCurvatureAction_left_eq
     (hbasis : forall a : Idx, basis a = frame a x) :
     (∑ k : Idx, ∑ l : Idx,
         gInv t x k l *
-          DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 t)
+          DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 t)
             (S.ricci t x) (frame k x) (frame i x)
             (DifferentialGeometry.Geometry.Curvature.vec2 (frame j x) (frame l x))) =
       rmRicciContractionCompInFrame (I := I) S
@@ -96,7 +92,7 @@ private theorem contractedCurvatureAction_left_eq
     intro a b
     simpa [hbasis] using hRic a b
   have hInvAt : forall a b : Idx, gInvAt a b = gInvAt b a := by
-    exact Tensor0SBundle.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInvAt hinvAt
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInvAt hinvAt
   have hmain :=
     DifferentialGeometry.Geometry.Curvature.contracted_curvatureAction0SAt_vec2_eq
       (I := I) g basis gInvAt hinvAt (Rm13 t) (Rm04 t x) (S.ricci t x)
@@ -112,7 +108,7 @@ private theorem contractedCurvatureAction_left_eq
 
 omit [SigmaCompactSpace M] in
 private theorem contractedCurvatureAction_right_eq
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -121,7 +117,7 @@ private theorem contractedCurvatureAction_right_eq
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
     (hinvAt :
-      Tensor0SBundle.MetricInverseInBasis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) (M := M) g x basis gInvAt)
     (t : Real) (i j : Idx)
     (hLower : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x (Rm13 t x)
@@ -139,7 +135,7 @@ private theorem contractedCurvatureAction_right_eq
     (hbasis : forall a : Idx, basis a = frame a x) :
     (∑ k : Idx, ∑ l : Idx,
         gInv t x k l *
-          DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 t)
+          DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 t)
             (S.ricci t x) (frame k x) (frame j x)
             (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame l x))) =
       rmRicciContractionCompInFrame (I := I) S
@@ -152,7 +148,7 @@ private theorem contractedCurvatureAction_right_eq
     intro a b
     simpa [hbasis] using hRic a b
   have hInvAt : forall a b : Idx, gInvAt a b = gInvAt b a := by
-    exact Tensor0SBundle.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInvAt hinvAt
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInvAt hinvAt
   have hmain :=
     DifferentialGeometry.Geometry.Curvature.contracted_curvatureAction0SAt_vec2_eq
       (I := I) g basis gInvAt hinvAt (Rm13 t) (Rm04 t x) (S.ricci t x)
@@ -164,7 +160,7 @@ private theorem contractedCurvatureAction_right_eq
   calc
     (∑ k : Idx, ∑ l : Idx,
         gInv t x k l *
-          DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 t)
+          DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 t)
             (S.ricci t x) (frame k x) (frame j x)
             (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame l x)))
         =
@@ -195,9 +191,9 @@ private theorem contractedCurvatureAction_right_eq
 
 omit [SigmaCompactSpace M] in
 theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -210,25 +206,25 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (hNabla2 : Nabla2RicciTensorComponentsInFrameOn
       (I := I) frame nabla2RicTensor nabla2Ric)
-    (hRicciId : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hRicciId : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
-      DifferentialGeometry.Tensor.RSTensor.Tensor0SRicciIdentityAt (I := I) (Rm13 (t : Real))
+      DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Tensor0SRicciIdentityAt (I := I) (Rm13 (t : Real))
         (S.ricci (t : Real) x) (nabla2RicTensor (t : Real) x))
-    (hRicTrace13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hRicTrace13 : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D,
       DifferentialGeometry.Geometry.Curvature.ricciTensorRealizesRm13Trace (I := I)
         (S.ricci (t : Real)) (Rm13 (t : Real)))
-    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hLower : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
         (S.metric (t : Real)) x
         (Rm13 (t : Real) x) (Rm04 (t : Real) x))
-    (hPair : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hPair : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       forall W X Y Z : TangentSpace I x,
         Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 W X Y Z) =
           Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 Y Z W X))
-    (hOutput : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hOutput : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
     (hRic : RicciSymmetricInFrameOnRegular (I := I) S D frame)
@@ -238,7 +234,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
   classical
   intro t x i j
   have hinvAt :
-      Tensor0SBundle.MetricInverseInBasis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) (M := M) (S.metric (t : Real)) x
         (hframe.toBasisAt (hcover x))
         (fun a b : Idx => gInv (t : Real) x a b) :=
@@ -263,7 +259,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
       forall k l : Idx,
         nabla2Ric (t : Real) x k i j l -
             nabla2Ric (t : Real) x i k j l =
-          DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+          DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
             (S.ricci (t : Real) x)
             (frame k x) (frame i x)
             (DifferentialGeometry.Geometry.Curvature.vec2 (frame j x) (frame l x)) := by
@@ -292,7 +288,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
       forall k l : Idx,
         nabla2Ric (t : Real) x k j i l -
             nabla2Ric (t : Real) x j k i l =
-          DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+          DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
             (S.ricci (t : Real) x)
             (frame k x) (frame j x)
             (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame l x)) := by
@@ -324,7 +320,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
           (t : Real) x i j +
         (∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
-            DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+            DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
               (S.ricci (t : Real) x)
               (frame k x) (frame i x)
               (DifferentialGeometry.Geometry.Curvature.vec2 (frame j x) (frame l x))) := by
@@ -336,7 +332,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
         ∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
             (nabla2Ric (t : Real) x i k j l +
-              DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I)
+              DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I)
                 (Rm13 (t : Real))
                 (S.ricci (t : Real) x)
                 (frame k x) (frame i x)
@@ -352,7 +348,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
             gInv (t : Real) x k l * nabla2Ric (t : Real) x i k j l) +
           (∑ k : Idx, ∑ l : Idx,
             gInv (t : Real) x k l *
-              DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I)
+              DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I)
                 (Rm13 (t : Real))
                 (S.ricci (t : Real) x)
                 (frame k x) (frame i x)
@@ -365,7 +361,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
           gInv (t : Real) x k l * nabla2Ric (t : Real) x j k i l) +
         (∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
-            DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+            DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
               (S.ricci (t : Real) x)
               (frame k x) (frame j x)
               (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame l x))) := by
@@ -377,7 +373,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
         ∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
             (nabla2Ric (t : Real) x j k i l +
-              DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I)
+              DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I)
                 (Rm13 (t : Real))
                 (S.ricci (t : Real) x)
                 (frame k x) (frame j x)
@@ -393,7 +389,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
             gInv (t : Real) x k l * nabla2Ric (t : Real) x j k i l) +
           (∑ k : Idx, ∑ l : Idx,
             gInv (t : Real) x k l *
-              DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I)
+              DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I)
                 (Rm13 (t : Real))
                 (S.ricci (t : Real) x)
                 (frame k x) (frame j x)
@@ -436,7 +432,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
           (t : Real) x i j +
         (∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
-            DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+            DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
               (S.ricci (t : Real) x)
               (frame k x) (frame i x)
               (DifferentialGeometry.Geometry.Curvature.vec2 (frame j x) (frame l x))) := hleftCurv
@@ -457,7 +453,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
           (t : Real) x i j +
         (∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
-            DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+            DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
               (S.ricci (t : Real) x)
               (frame k x) (frame j x)
               (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame l x))) :=
@@ -474,9 +470,9 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
 
 omit [SigmaCompactSpace M] in
 theorem ricciSecCommLocalId
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -488,28 +484,28 @@ theorem ricciSecCommLocalId
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (hNabla2 : Nab2RicLocal
       (I := I) frame u nabla2RicTensor nabla2Ric)
-    (hRicciId : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hRicciId : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
-      DifferentialGeometry.Tensor.RSTensor.Tensor0SRicciIdentityAt (I := I) (Rm13 (t : Real))
+      DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Tensor0SRicciIdentityAt (I := I) (Rm13 (t : Real))
         (S.ricci (t : Real) x) (nabla2RicTensor (t : Real) x))
-    (hRicTrace13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hRicTrace13 : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D,
       DifferentialGeometry.Geometry.Curvature.ricciTensorRealizesRm13Trace (I := I)
         (S.ricci (t : Real)) (Rm13 (t : Real)))
-    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hLower : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
         (S.metric (t : Real)) x
         (Rm13 (t : Real) x) (Rm04 (t : Real) x))
-    (hPair : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hPair : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       forall W X Y Z : TangentSpace I x,
         Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 W X Y Z) =
           Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 Y Z W X))
-    (hOutput : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hOutput : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
-    (hRic : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hRic : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       x ∈ u -> forall i j : Idx,
         ricciCompInFrame (I := I) S frame (t : Real) x i j =
@@ -518,7 +514,7 @@ theorem ricciSecCommLocalId
   classical
   intro t x hx i j
   have hinvAt :
-      Tensor0SBundle.MetricInverseInBasis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) (M := M) (S.metric (t : Real)) x
         (hframe.toBasisAt hx)
         (fun a b : Idx => gInv (t : Real) x a b) :=
@@ -539,7 +535,7 @@ theorem ricciSecCommLocalId
       forall k l : Idx,
         nabla2Ric (t : Real) x k i j l -
             nabla2Ric (t : Real) x i k j l =
-          DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+          DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
             (S.ricci (t : Real) x)
             (frame k x) (frame i x)
             (DifferentialGeometry.Geometry.Curvature.vec2 (frame j x) (frame l x)) := by
@@ -568,7 +564,7 @@ theorem ricciSecCommLocalId
       forall k l : Idx,
         nabla2Ric (t : Real) x k j i l -
             nabla2Ric (t : Real) x j k i l =
-          DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+          DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
             (S.ricci (t : Real) x)
             (frame k x) (frame j x)
             (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame l x)) := by
@@ -600,7 +596,7 @@ theorem ricciSecCommLocalId
           (t : Real) x i j +
         (∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
-            DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+            DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
               (S.ricci (t : Real) x)
               (frame k x) (frame i x)
               (DifferentialGeometry.Geometry.Curvature.vec2 (frame j x) (frame l x))) := by
@@ -612,7 +608,7 @@ theorem ricciSecCommLocalId
         ∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
             (nabla2Ric (t : Real) x i k j l +
-              DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I)
+              DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I)
                 (Rm13 (t : Real))
                 (S.ricci (t : Real) x)
                 (frame k x) (frame i x)
@@ -628,7 +624,7 @@ theorem ricciSecCommLocalId
             gInv (t : Real) x k l * nabla2Ric (t : Real) x i k j l) +
           (∑ k : Idx, ∑ l : Idx,
             gInv (t : Real) x k l *
-              DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I)
+              DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I)
                 (Rm13 (t : Real))
                 (S.ricci (t : Real) x)
                 (frame k x) (frame i x)
@@ -641,7 +637,7 @@ theorem ricciSecCommLocalId
           gInv (t : Real) x k l * nabla2Ric (t : Real) x j k i l) +
         (∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
-            DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+            DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
               (S.ricci (t : Real) x)
               (frame k x) (frame j x)
               (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame l x))) := by
@@ -653,7 +649,7 @@ theorem ricciSecCommLocalId
         ∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
             (nabla2Ric (t : Real) x j k i l +
-              DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I)
+              DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I)
                 (Rm13 (t : Real))
                 (S.ricci (t : Real) x)
                 (frame k x) (frame j x)
@@ -669,7 +665,7 @@ theorem ricciSecCommLocalId
             gInv (t : Real) x k l * nabla2Ric (t : Real) x j k i l) +
           (∑ k : Idx, ∑ l : Idx,
             gInv (t : Real) x k l *
-              DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I)
+              DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I)
                 (Rm13 (t : Real))
                 (S.ricci (t : Real) x)
                 (frame k x) (frame j x)
@@ -712,7 +708,7 @@ theorem ricciSecCommLocalId
           (t : Real) x i j +
         (∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
-            DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+            DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
               (S.ricci (t : Real) x)
               (frame k x) (frame i x)
               (DifferentialGeometry.Geometry.Curvature.vec2 (frame j x) (frame l x))) := hleftCurv
@@ -733,7 +729,7 @@ theorem ricciSecCommLocalId
           (t : Real) x i j +
         (∑ k : Idx, ∑ l : Idx,
           gInv (t : Real) x k l *
-            DifferentialGeometry.Tensor.RSTensor.curvatureAction0SAt (I := I) (Rm13 (t : Real))
+            DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.curvatureAction0SAt (I := I) (Rm13 (t : Real))
               (S.ricci (t : Real) x)
               (frame k x) (frame j x)
               (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame l x))) :=
@@ -749,12 +745,12 @@ theorem ricciSecCommLocalId
             ring
 
 def RicciContractedCommutatorsInFrame
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     contractedNabla2RicLeftInFrame (M := M) gInv nabla2Ric (t : Real) x i j =
         (1 / 2 : Real) *
@@ -777,13 +773,13 @@ def RicciContractedCommutatorsInFrame
           (t : Real) x i j
 
 def RicciContractedCommutatorsInFrameOnLocal
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (u : Set M)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall i j : Idx,
       contractedNabla2RicLeftInFrame (M := M) gInv nabla2Ric (t : Real) x i j =
@@ -809,9 +805,9 @@ def RicciContractedCommutatorsInFrameOnLocal
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem RicciContractedCommutatorsInFrame.toLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -825,12 +821,12 @@ theorem RicciContractedCommutatorsInFrame.toLocal
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem ricci_trace_terms_eq_of_differentiatedBianchi
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (hbianchi : DifferentiatedContractedBianchiInFrame
       (D := D) (M := M) gInv nabla2Ric)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
       (i j : Idx) :
     contractedNabla2RicTraceAInFrame (M := M) gInv nabla2Ric
         (t : Real) x i j =
@@ -842,13 +838,13 @@ theorem ricci_trace_terms_eq_of_differentiatedBianchi
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem traceTermsEqLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (u : Set M)
     (hbianchi : DifferentiatedContractedBianchiInFrameOnLocal
       (D := D) (M := M) gInv nabla2Ric u)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
       (hx : x ∈ u)
     (i j : Idx) :
     contractedNabla2RicTraceAInFrame (M := M) gInv nabla2Ric
@@ -862,8 +858,8 @@ theorem traceTermsEqLocal
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciCommLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -888,8 +884,8 @@ theorem ricciCommLocal
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem RicciContractedCommutatorsInFrame_of_differentiatedBianchi_and_commutators
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -907,9 +903,9 @@ theorem RicciContractedCommutatorsInFrame_of_differentiatedBianchi_and_commutato
 
 omit [SigmaCompactSpace M] in
 theorem RicciContractedCommutatorsInFrame_of_differentiatedBianchi_and_tensor0S_ricciIdentity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -926,25 +922,25 @@ theorem RicciContractedCommutatorsInFrame_of_differentiatedBianchi_and_tensor0S_
       (D := D) (M := M) gInv nabla2Ric)
     (hNabla2 : Nabla2RicciTensorComponentsInFrameOn
       (I := I) frame nabla2RicTensor nabla2Ric)
-    (hRicciId : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hRicciId : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
-      DifferentialGeometry.Tensor.RSTensor.Tensor0SRicciIdentityAt (I := I) (Rm13 (t : Real))
+      DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Tensor0SRicciIdentityAt (I := I) (Rm13 (t : Real))
         (S.ricci (t : Real) x) (nabla2RicTensor (t : Real) x))
-    (hRicTrace13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hRicTrace13 : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D,
       DifferentialGeometry.Geometry.Curvature.ricciTensorRealizesRm13Trace (I := I)
         (S.ricci (t : Real)) (Rm13 (t : Real)))
-    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hLower : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
         (S.metric (t : Real)) x
         (Rm13 (t : Real) x) (Rm04 (t : Real) x))
-    (hPair : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hPair : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       forall W X Y Z : TangentSpace I x,
         Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 W X Y Z) =
           Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 Y Z W X))
-    (hOutput : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hOutput : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
     (hRic : RicciSymmetricInFrameOnRegular (I := I) S D frame)
@@ -962,9 +958,9 @@ theorem RicciContractedCommutatorsInFrame_of_differentiatedBianchi_and_tensor0S_
 
 omit [SigmaCompactSpace M] in
 theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -981,18 +977,18 @@ theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
       (D := D) (M := M) gInv nabla2Ric)
     (hNabla2 : Nabla2RicciTensorComponentsInFrameOn
       (I := I) frame nabla2RicTensor nabla2Ric)
-    (hRicciId : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hRicciId : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
-      DifferentialGeometry.Tensor.RSTensor.Tensor0SRicciIdentityAt (I := I) (Rm13 (t : Real))
+      DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Tensor0SRicciIdentityAt (I := I) (Rm13 (t : Real))
         (S.ricci (t : Real) x) (nabla2RicTensor (t : Real) x))
-    (hRicTrace13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hRicTrace13 : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D,
       DifferentialGeometry.Geometry.Curvature.ricciTensorRealizesRm13Trace (I := I)
         (S.ricci (t : Real)) (Rm13 (t : Real)))
-    (hRm13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+    (hRm13 : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
         (S.connection (t : Real)) (Rm13 (t : Real)))
-    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hLower : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
         (S.metric (t : Real)) x
@@ -1000,12 +996,12 @@ theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
     RicciContractedCommutatorsInFrame
       (I := I) S D Rm04 gInv frame nabla2Ric := by
   have hOutput :=
-    SolutionFamily.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hPair :=
-    SolutionFamily.rm04_pair_symm_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04_pair_symm_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hInput :=
-    SolutionFamily.rm04_input_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
-  have hTrace : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04_input_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
+  have hTrace : forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
         (S.ricci (t : Real) x) (Rm04 (t : Real) x)
@@ -1124,8 +1120,8 @@ private theorem ricciVariationExpandedRHSInFrame_eq_decomposed
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciVariationExpandedRHS_eq_evolutionRHS_of_commutators
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -1147,8 +1143,8 @@ theorem ricciVariationExpandedRHS_eq_evolutionRHS_of_commutators
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciEvolutionEquationInFrame_of_variation_expanded
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -1168,8 +1164,8 @@ theorem ricciEvolutionEquationInFrame_of_variation_expanded
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciEvolutionEquationInFrameOnLocal_of_variation_expanded
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -1191,8 +1187,8 @@ theorem ricciEvolutionEquationInFrameOnLocal_of_variation_expanded
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciEvolution_of_variation_commutators
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -1211,8 +1207,8 @@ theorem ricciEvolution_of_variation_commutators
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciEvolutionEquationInFrameOnLocal_of_variation_commutators
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -1233,8 +1229,8 @@ theorem ricciEvolutionEquationInFrameOnLocal_of_variation_commutators
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciEvolutionLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)

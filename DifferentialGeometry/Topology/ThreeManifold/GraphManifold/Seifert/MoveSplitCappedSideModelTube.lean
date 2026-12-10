@@ -52,6 +52,9 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.IntermediateValue
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -65,7 +68,7 @@ universe u
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 → w ≠ 0)
     (h : ‖w - (sideData l t).famC 3‖ ≤ (sideData l t).famR 3) :
@@ -73,7 +76,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
   rw [famC_three, famR_three] at h
   unfold sideData at h
   split_ifs at h with hl hp
-  · simp only [zeroData] at h
+  · simp only [MoveSplitCappedSideModelFamily.zeroData] at h
     have hp0 : (sidePort l t).val ≠ 0 := by fin_cases l <;> cases t <;> simp_all [sidePort]
     have e : circleSign (sidePort l t) (hostChart l w) =
         ‖w - planarCenter 3 (sidePort l t)‖ - 1 / 2 := by
@@ -163,7 +166,7 @@ theorem stripLevel_of_one_le (l : Fin 3) {w : ℂ} (hw : 1 ≤ |w.im|) :
   rw [stripLevel_eq, stripBump_of_one_le hw, stripWidth_of_one_le hw, mul_zero, zero_sub]
 
 theorem strip_stripLevel (l : Fin 3) (w : ℂ) : strip l (w.im, stripLevel l w) = w :=
-  (stripDiffeo l).right_inv w
+  (MoveSplitCappedModel.stripDiffeo l).right_inv w
 
 theorem stripWidth_le_three_halves (Y : ℝ) (hY : |Y| ≤ 1) : stripWidth Y ≤ 3 / 2 := by
   have hB := stripBump_le_one Y
@@ -384,18 +387,18 @@ theorem tubeMap_of_nonpos
 theorem tubeMap_of_pos' {p : S2} (h : ℝ) (hp : 0 < seamHeight (heightOf p)) :
     C.tubeMap (p, h) = C.hostMap (hostChart C.host (strip C.host
       (bandHeight C.host.val (heightOf p) / angleScale h, h)),
-      unitOf (planeOf p) ^ C.e₁ * bandPhase C.e₀ C.d (heightOf p) h) :=
+      unitOf (planeOf p) ^ C.e₁ * MoveSplitCappedModel.bandPhase C.e₀ C.d (heightOf p) h) :=
   C.tubeMap_of_pos (q := (p, h)) hp
 
 end SplitCharts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 def sideLevel (t : Bool) (q : ℂ × Circle) : ℝ :=
@@ -407,7 +410,7 @@ theorem sideDom_iff {t : Bool} {q : ℂ × Circle} :
 
 theorem sideLevel_of_le (t : Bool) {q : ℂ × Circle} (h2 : ‖q.1‖ ≤ 2) :
     E.sideLevel h t q =
-      stripLevel (E.hostSide h) ((vRadius (E.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
+      stripLevel (E.hostSide h) ((MoveSplitCappedSideModelFamily.vRadius (E.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
   unfold sideLevel
   rw [(sideData (E.hostSide h) t).point_of_le_two (q := (q.2, ‖q.1‖)) h2]
 
@@ -479,7 +482,7 @@ theorem exists_tubeMap_eq_liftMap (t : Bool) {q : ℂ × Circle} (hq : E.sideDom
       (E.splitCharts h hlin).liftMap t q := by
   have he₁ := (E.splitCharts h hlin).he₁
   by_cases h32 : ‖q.1‖ ≤ 3 / 2
-  · have hR : 2 ≤ vRadius (E.hostSide h) (2 * ‖q.1‖) :=
+  · have hR : 2 ≤ MoveSplitCappedSideModelFamily.vRadius (E.hostSide h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)
     rw [E.sideLevel_of_le h t (by linarith)] at hlev ⊢
     have hu := eq_exp_of_level hR hlev
@@ -495,7 +498,7 @@ theorem exists_tubeMap_eq_liftMap (t : Bool) {q : ℂ × Circle} (hq : E.sideDom
     rw [SplitCharts.tubeMap_of_nonpos _ (E.splitCharts_seam_zero h hlin) _ hsp,
       planeOf_capPoint s hz, SplitCharts.liftMap_of_le _ t h32]
     have hside : SplitCharts.side (capPoint s ((1 / 3 : ℝ) • q.1),
-        stripLevel (E.hostSide h) ((vRadius (E.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ))) = s := by
+        stripLevel (E.hostSide h) ((MoveSplitCappedSideModelFamily.vRadius (E.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ))) = s := by
       apply SplitCharts.side_eq_of_sgnR
       rw [heightOf_capPoint s hz, ← mul_assoc, sgnR_mul_self, one_mul]
       exact Real.sqrt_pos.mpr (by nlinarith [norm_nonneg ((1 / 3 : ℝ) • q.1)])
@@ -522,7 +525,7 @@ theorem exists_tubeMap_eq_liftMap (t : Bool) {q : ℂ × Circle} (hq : E.sideDom
     have hx1 : |x| < 1 := hx.trans sqrt_three_half_lt_one
     have hpos := seamHeight_pos_of_lt hx
     set φ : Circle := (E.liftFib h hlin q *
-      (bandPhase (E.splitCharts h hlin).e₀ (E.splitCharts h hlin).d x
+      (MoveSplitCappedModel.bandPhase (E.splitCharts h hlin).e₀ (E.splitCharts h hlin).d x
         (E.sideLevel h t q))⁻¹) ^ (E.splitCharts h hlin).e₁ with hφ
     refine ⟨bandPoint (x, φ), ?_⟩
     rw [SplitCharts.tubeMap_of_pos' _ _ (by rwa [heightOf_bandPoint hx1]),
@@ -551,7 +554,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
     have hζn : ‖ζ‖ ≤ 3 / 2 := by
       rw [hζ, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 3)]
       linarith
-    have hR : 2 ≤ vRadius l (2 * ‖ζ‖) := two_le_vRadius _ (by positivity) (by linarith)
+    have hR : 2 ≤ MoveSplitCappedSideModelFamily.vRadius l (2 * ‖ζ‖) := two_le_vRadius _ (by positivity) (by linarith)
     obtain ⟨hL, -⟩ := stripLevel_exp l hR s hlv
     have hlev : E.sideLevel h t (ζ, Circle.exp (sgnR s * hostTheta lv)) = lv := by
       rw [E.sideLevel_of_le h t (by dsimp only; linarith)]
@@ -584,7 +587,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       have := three_lt_of_inside_port l t hne hc
       rw [hwl] at this
       linarith [sgnR_mul_lt_three (t := t) hlv]
-    have hv3 : vRadius l 3 = hostRadius l.val 0 := by
+    have hv3 : MoveSplitCappedSideModelFamily.vRadius l 3 = hostRadius l.val 0 := by
       rw [vRadius_of_two_le l (by norm_num)]
       norm_num
     have h0 : ‖w - (sideData l t).famC 0‖ ≤ (sideData l t).famR 0 := by
@@ -612,8 +615,8 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       push Not at hc
       have e := (sideData l t).point_of_le_two (q := (u, ρ)) (by dsimp only; linarith)
       rw [hpt] at e
-      have hv : 2 ≤ vRadius l (2 * ρ) := two_le_vRadius l (by linarith [hρ.1]) (by linarith)
-      have hn : ‖w‖ = vRadius l (2 * ρ) := by
+      have hv : 2 ≤ MoveSplitCappedSideModelFamily.vRadius l (2 * ρ) := two_le_vRadius l (by linarith [hρ.1]) (by linarith)
+      have hn : ‖w‖ = MoveSplitCappedSideModelFamily.vRadius l (2 * ρ) := by
         rw [e, norm_mul, Circle.norm_coe, mul_one, Complex.norm_real,
           Real.norm_of_nonneg (by linarith)]
       have := (strictAntiOn_vRadius l).antitoneOn (mem_Ici.mpr (by linarith [hρ.1]))
@@ -621,7 +624,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       linarith
     have hρ0 : 0 < ρ := by linarith
     set X : Circle := unitOf (planeOf p) ^ (E.splitCharts h hlin).e₁ *
-      bandPhase (E.splitCharts h hlin).e₀ (E.splitCharts h hlin).d (heightOf p) lv with hX
+      MoveSplitCappedModel.bandPhase (E.splitCharts h hlin).e₀ (E.splitCharts h hlin).d (heightOf p) lv with hX
     set φ : Circle := (X * (u ^ ((E.splitCharts h hlin).e₀ * (E.splitCharts h hlin).d))⁻¹) ^
       (E.splitCharts h hlin).e₁ with hφ
     set ζ : ℂ := (ρ : ℝ) • (φ : ℂ) with hζ
@@ -647,4 +650,4 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
 
 end Lift
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

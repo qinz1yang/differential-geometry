@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Variation
 
-open Bundle Manifold Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology
 
@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem metricTime_hasDerivWithinAt_terminal
     (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ} {x : M}
-    {A B : ℝ → Tensor0SSpace r I x} {a b : ℝ} (hab : a < b)
+    {A B : ℝ → TensorField.Tensor0SSpace r I x} {a b : ℝ} (hab : a < b)
     (hA : ContinuousWithinAt A (Set.Iio b) b)
     (hB : ContinuousWithinAt B (Set.Iio b) b)
     (hcor : ContinuousWithinAt
@@ -43,7 +43,7 @@ theorem metricTime_hasDerivWithinAt_terminal
 
 theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower
     (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ} {x : M}
-    (A : ℝ → Tensor0SSpace r I x) (B : ℕ → ℝ → Tensor0SSpace r I x)
+    (A : ℝ → TensorField.Tensor0SSpace r I x) (B : ℕ → ℝ → TensorField.Tensor0SSpace r I x)
     {a b : ℝ} (hab : a < b)
     (hzero : ∀ t ∈ Set.Ioc a b, B 0 t = A t)
     (hB : ∀ q, ContinuousWithinAt (B q) (Set.Iio b) b)
@@ -92,7 +92,7 @@ theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower
 open Set in
 theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower_Icc
     (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ} {x : M}
-    (A : ℝ → Tensor0SSpace r I x) (B : ℕ → ℝ → Tensor0SSpace r I x)
+    (A : ℝ → TensorField.Tensor0SSpace r I x) (B : ℕ → ℝ → TensorField.Tensor0SSpace r I x)
     {c a b : ℝ} (hca : c ≤ a) (hab : a < b)
     (hzero : ∀ t ∈ Set.Ioc a b, B 0 t = A t)
     (hB : ∀ q, ContinuousWithinAt (B q) (Set.Iio b) b)
@@ -138,6 +138,6 @@ theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower_Icc
     (Filter.eventuallyEq_of_mem (hlocal t ht) fun s hs => heq q s hs)
     (heq q t ht)).differentiableWithinAt
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Variation
 
 end

@@ -19,20 +19,19 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Convergence
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.MetricGeometry
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -64,7 +63,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
       MapCPConvergenceOn L 1
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → M i) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
-        (chartCoeff G x))
+        (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε)
     (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
@@ -91,7 +90,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
     (hborder : ∀ i, ∀ a ∈ A i ∩ ball (j i q) (190 * Δ), (Q i a).snd ≤ τ * Δ)
     (hbordercover : ∀ i, ∀ t : ℝ, |t| ≤ 100 * Δ →
       ∃ a ∈ A i ∩ ball (j i q) (190 * Δ), dist (Q i a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
-    (hsec : ∀ i, ∀ z ∈ ball (j i q) (1000 * Δ), SectionalBoundedBelowAt (g i) z (-κs ^ 2))
+    (hsec : ∀ i, ∀ z ∈ ball (j i q) (1000 * Δ), Comparison.SectionalBoundedBelowAt (g i) z (-κs ^ 2))
     (hF : ∀ i x, |F i x - infDist x (A i)| < μ * Δ)
     (OF : ∀ i, Set (M i)) (hOF : ∀ i, IsOpen (OF i))
     (hCO : ∀ i, closedBall (j i q) (20 * Δ) ∩
@@ -106,7 +105,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
       Real.sqrt ((g i).inner y (gradFun (g i) (fun z => F i z / ρ i z) y - gradFun (g i) (F i) y)
         (gradFun (g i) (fun z => F i z / ρ i z) y - gradFun (g i) (F i) y)) ≤ 100 * Δ * Λ)
     (hHs : ∀ i, ∀ x ∈ ball (j i q) (20 * Δ), infDist x (A i) < 41 / 4 * Δ →
-      ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ (F i) (ρ i)) x)
+      ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Collapse.edgeRowHeight Δ (F i) (ρ i)) x)
     (hρ : ∀ i, LipschitzWith Λ (ρ i)) (hρp : ∀ i, ρ i (j i q) = 1)
     (hρs : ∀ i, ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (ρ i) (ball (j i q) (100 * Δ)))
     (Of : ∀ i, Set (M i)) (hOf : ∀ i, IsOpen (Of i))
@@ -121,29 +120,29 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
     ∀ᶠ i in atTop,
       ∃ O : TopologicalSpace.Opens (M i),
       (O : Set (M i)) ⊆ ball (j i q) (20 * Δ) ∧
-      (∀ y ∈ ball (j i q) (100 * Δ), |f i y| ≤ 4 * Δ → edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ → y ∈ O) ∧
+      (∀ y ∈ ball (j i q) (100 * Δ), |f i y| ≤ 4 * Δ → Collapse.edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ → y ∈ O) ∧
       ∀ (a₀ b₀ : ℝ), -(4 * Δ) < a₀ → ∀ (h0 : (0 : ℝ) ∈ Ioo a₀ b₀), b₀ < 4 * Δ →
       letI := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
       letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
       ∃ (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => f i y))
         (hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞
-          (fun y : O => 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y))
-        (hreg : ∀ y : O, f i y = 0 → 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y →
+          (fun y : O => 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y))
+        (hreg : ∀ y : O, f i y = 0 → 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y →
           Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) (fun y : O => f i y) y))
-        (hregb : ∀ y : O, f i y = 0 → 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y = 0 →
+        (hregb : ∀ y : O, f i y = 0 → 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y = 0 →
           Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-            (fun y : O => ((f i y, 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y) : ℝ × ℝ)) y)),
+            (fun y : O => ((f i y, 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y) : ℝ × ℝ)) y)),
         letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
         let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
         Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯
-          {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y}) ∧
-        CompactSpace {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y} ∧
-        ConnectedSpace {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y} ∧
-        (∃ Θ' : {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y} × Q₀ → O,
+          {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y}) ∧
+        CompactSpace {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y} ∧
+        ConnectedSpace {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y} ∧
+        (∃ Θ' : {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y} × Q₀ → O,
           ContMDiff ((𝓡∂ (1 + 1)).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ Θ' ∧
-          (∀ p, f i (Θ' p) = p.2 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) (Θ' p)) ∧
+          (∀ p, f i (Θ' p) = p.2 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) (Θ' p)) ∧
           (∀ x, Θ' (x, ⟨0, h0⟩) = x) ∧ Injective Θ' ∧
-          (∃ r' : ℝ, 0 < r' ∧ (∀ p, 4 * Δ - edgeRowHeight Δ (F i) (ρ i) p.1 < r' → edgeRowHeight Δ (F i) (ρ i) (Θ' p) = edgeRowHeight Δ (F i) (ρ i) p.1) ∧
+          (∃ r' : ℝ, 0 < r' ∧ (∀ p, 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) p.1 < r' → Collapse.edgeRowHeight Δ (F i) (ρ i) (Θ' p) = Collapse.edgeRowHeight Δ (F i) (ρ i) p.1) ∧
             ∃ (U : Set O) (hU : IsOpen U),
             ∃ D : ℝ → (⟨U, hU⟩ : TopologicalSpace.Opens O) ≃ₘ⟮𝓘(ℝ, ℝ).prod (𝓡 2), 𝓘(ℝ, ℝ).prod (𝓡 2)⟯
                 (⟨U, hU⟩ : TopologicalSpace.Opens O),
@@ -152,25 +151,25 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
               D 0 = Diffeomorph.refl _ _ ∞ ∧ (∀ s t, (D s).trans (D t) = D (s + t)) ∧
               (∀ p, ∃ hp : (p.1 : O) ∈ U, Θ' p = (D (p.2 : ℝ) ⟨p.1, hp⟩ : O)) ∧
               (∀ z : (⟨U, hU⟩ : TopologicalSpace.Opens O), f i (z : O) = 0 →
-                -r' ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) (z : O) → ∀ t ∈ Ioo a₀ b₀, f i (D t z : O) = t) ∧
-              ∀ (z : (⟨U, hU⟩ : TopologicalSpace.Opens O)) (t : ℝ), |4 * Δ - edgeRowHeight Δ (F i) (ρ i) (z : O)| < r' →
-                edgeRowHeight Δ (F i) (ρ i) (D t z : O) = edgeRowHeight Δ (F i) (ρ i) (z : O)) ∧
+                -r' ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) (z : O) → ∀ t ∈ Ioo a₀ b₀, f i (D t z : O) = t) ∧
+              ∀ (z : (⟨U, hU⟩ : TopologicalSpace.Opens O)) (t : ℝ), |4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) (z : O)| < r' →
+                Collapse.edgeRowHeight Δ (F i) (ρ i) (D t z : O) = Collapse.edgeRowHeight Δ (F i) (ρ i) (z : O)) ∧
           ∃ O' : Set O, IsOpen O' ∧
-            (∀ y : O, f i y ∈ Ioo a₀ b₀ → 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y → y ∈ O') ∧
+            (∀ y : O, f i y ∈ Ioo a₀ b₀ → 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y → y ∈ O') ∧
             ∃ R : O → O, ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ R O' ∧
               ∀ (y : O) (hy : f i y ∈ Ioo a₀ b₀),
-                0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y →
-                ∃ hR : f i (R y) = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) (R y),
+                0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y →
+                ∃ hR : f i (R y) = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) (R y),
                   Θ' (⟨R y, hR⟩, ⟨f i y, hy⟩) = y) ∧
-        ∀ y : {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y},
-          (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ edgeRowHeight Δ (F i) (ρ i) y = 4 * Δ := by
+        ∀ y : {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ (F i) (ρ i) y},
+          (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ Collapse.edgeRowHeight Δ (F i) (ρ i) y = 4 * Δ := by
   have hΔ0 : 0 < Δ := by linarith
   have hΔi : 0 < Δ⁻¹ := inv_pos.mpr hΔ0
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast (show 2 ≤ k by omega)
   have _ : CompleteSpace N := complete_of_proper
   have _ : SecondCountableTopology N := secondCountable_of_proper
   obtain ⟨S, mS, cS, _iS, ψ, κ0, Θ, _hcS, _hconnS, ⟨oS⟩, hsecS, hRS, he, hpull, hvert⟩ :=
-    ExactSplitting.exists_productChart_of_metricSplitting G hk2 hGnorm hGsec oN e
+    Comparison.Splitting.exists_productChart_of_metricSplitting G hk2 hGnorm hGsec oN e
   let _ := mS
   let _ := cS
   let _ : RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x) := ⟨κ0.toRiemannianMetric⟩
@@ -204,7 +203,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
     (isCompact_singleton (x := q))
   have hΘV : ∀ p : ℝ × S,
       mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ p ((1 : ℝ), (0 : E2)) = V (Θ p) := fun p =>
-    mfderiv_edgeCylinder_eq_verticalField G e Θ (fun p => hvert p (200 * Δ) hℓ) V hVdir p
+    Collapse.mfderiv_edgeCylinder_eq_verticalField G e Θ (fun p => hvert p (200 * Δ) hℓ) V hVdir p
   have hΘfst : ∀ p : ℝ × S, (e (Θ p)).fst = p.1 := fun p => by
     rw [he]
     rfl
@@ -219,10 +218,10 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
   have _hlcS : LocallyCompactSpace S := inferInstance
   have _hscS : SecondCountableTopology S := inferInstance
   let _ : MetricSpace S := mS.rescale Δ⁻¹ hΔi
-  exact eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving hk G hGnorm hGsec g hEnorm hmetric q j hexh
+  exact Collapse.eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving hk G hGnorm hGsec g hEnorm hmetric q j hexh
     hconv hdist hcover e heq hΔ hhdef hW hW9 hh h4 hb hrange hQ κ Θ hΘfst hΘrad hpull V hVdir
     hVcont hΘV hGN hdir hσ hσ1 hε hεN hbudget hμ hμ1 hτ hτ1 hΛ hκs hκsΔ hGgrad hGval Q A U F f ρ
     hU hQU hQp hQdist hheight hQcover hAc hpA hborder hbordercover hsec hF OF hOF hCO hFs hFgrad
     hquot hHs hρ hρp hρs Of hOf hOfb hfs hflip hfval hftest
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

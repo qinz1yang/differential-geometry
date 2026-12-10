@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
@@ -17,30 +16,30 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff NNReal ENNReal Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 private theorem full_clock_action_factor_lt_sqrt_two
     (A : ℝ) (hA : 1 ≤ A) :
-    preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4 <
-      Real.sqrt 2 * preparedSpatialPhysicalActionFactor A := by
-  let zA := 2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40
+    Surgery.preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4 <
+      Real.sqrt 2 * Surgery.preparedSpatialPhysicalActionFactor A := by
+  let zA := 2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40
   have hzA : 0 ≤ zA := by
     dsimp only [zA]
-    nlinarith [sq_nonneg DifferentialGeometry.Analysis.CutoffProfile.derivBound]
-  have hbound : 0 ≤ DifferentialGeometry.Analysis.SingularBarrier.bound zA :=
-    DifferentialGeometry.Analysis.SingularBarrier.bound_nonneg hzA
+    nlinarith [sq_nonneg DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound]
+  have hbound : 0 ≤ DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zA :=
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound_nonneg hzA
   have hsqrtPos : 0 < Real.sqrt (2 : ℝ) := Real.sqrt_pos.mpr (by norm_num)
   have hsqrtSq : (Real.sqrt (2 : ℝ)) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have hsqrtLe : Real.sqrt (2 : ℝ) ≤ 2 := by nlinarith
   have hfrac : (9 : ℝ) ≤ 32 / Real.sqrt 2 :=
     (le_div_iff₀ hsqrtPos).mpr (by nlinarith)
   have hexponent : (9 : ℝ) ≤
-      DifferentialGeometry.Analysis.SingularBarrier.bound zA / 2 + 32 / Real.sqrt 2 := by
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zA / 2 + 32 / Real.sqrt 2 := by
     linarith
-  have hD : Real.exp (9 : ℝ) + 1 ≤ preparedSpatialPhysicalActionFactor A := by
+  have hD : Real.exp (9 : ℝ) + 1 ≤ Surgery.preparedSpatialPhysicalActionFactor A := by
     change Real.exp (9 : ℝ) + 1 ≤
-      Real.exp (DifferentialGeometry.Analysis.SingularBarrier.bound zA / 2 +
+      Real.exp (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zA / 2 +
         32 / Real.sqrt 2) + 1
     exact add_le_add (Real.exp_le_exp.mpr hexponent) le_rfl
   have hexp4 : (5 : ℝ) ≤ Real.exp 4 := by
@@ -57,13 +56,13 @@ private theorem full_clock_action_factor_lt_sqrt_two
     rw [hexp9]
     nlinarith
   have hslack : 3 * (Real.exp (9 / 2 : ℝ) + 4) <
-      preparedSpatialPhysicalActionFactor A := by linarith
-  have hfactorPos : 0 < preparedSpatialPhysicalActionFactor A := by
-    unfold preparedSpatialPhysicalActionFactor
+      Surgery.preparedSpatialPhysicalActionFactor A := by linarith
+  have hfactorPos : 0 < Surgery.preparedSpatialPhysicalActionFactor A := by
+    unfold Surgery.preparedSpatialPhysicalActionFactor
     positivity
   have hratio : (4 / 3 : ℝ) < Real.sqrt 2 := by nlinarith
-  have hfirst : preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4 <
-      (4 / 3 : ℝ) * preparedSpatialPhysicalActionFactor A := by linarith
+  have hfirst : Surgery.preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4 <
+      (4 / 3 : ℝ) * Surgery.preparedSpatialPhysicalActionFactor A := by linarith
   exact hfirst.trans (mul_lt_mul_of_pos_right hratio hfactorPos)
 
 private theorem full_clock_physical_request_box_bounds_of_le_start
@@ -79,8 +78,8 @@ private theorem full_clock_physical_request_box_bounds_of_le_start
     T / 2 < s ∧ T ≤ 2 * s ∧ T < (3 : ℝ) ^ (m + 1) ∧
     v ≤ Real.sqrt ((3 : ℝ) ^ m) ∧ r < Real.sqrt ((3 : ℝ) ^ m) ∧
     rNext / 100 ≤ rhoTest ∧
-    (preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4) * r <
-      preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) *
+    (Surgery.preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4) * r <
+      Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) *
         Real.sqrt (2 * (3 : ℝ) ^ m) := by
   have hB : 0 < (3 : ℝ) ^ m := pow_pos (by norm_num) m
   have hrecent : T / 2 < s := by nlinarith
@@ -92,54 +91,54 @@ private theorem full_clock_physical_request_box_bounds_of_le_start
     (Real.le_sqrt hv hB.le).mpr (by nlinarith)
   have hradius : r < Real.sqrt ((3 : ℝ) ^ m) :=
     (Real.lt_sqrt hr.le).mpr (by nlinarith)
-  let zA := 2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40
+  let zA := 2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40
   let zB := 2 * (12 * (3 : ℝ) ^ m) +
-    160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40
+    160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40
   have hzA : 0 ≤ zA := by
     dsimp only [zA]
-    nlinarith [sq_nonneg DifferentialGeometry.Analysis.CutoffProfile.derivBound]
+    nlinarith [sq_nonneg DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound]
   have hzAB : zA ≤ zB := by
     dsimp only [zA, zB]
     linarith
   have hsq : zA ^ 2 ≤ zB ^ 2 := pow_le_pow_left₀ hzA hzAB 2
-  have hbound : DifferentialGeometry.Analysis.SingularBarrier.bound zA ≤
-      DifferentialGeometry.Analysis.SingularBarrier.bound zB := by
-    unfold DifferentialGeometry.Analysis.SingularBarrier.bound
+  have hbound : DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zA ≤
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zB := by
+    unfold DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
     nlinarith
-  have hfactor : preparedSpatialPhysicalActionFactor A ≤
-      preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) := by
-    change Real.exp (DifferentialGeometry.Analysis.SingularBarrier.bound zA / 2 +
+  have hfactor : Surgery.preparedSpatialPhysicalActionFactor A ≤
+      Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) := by
+    change Real.exp (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zA / 2 +
       32 / Real.sqrt 2) + 1 ≤
-      Real.exp (DifferentialGeometry.Analysis.SingularBarrier.bound zB / 2 +
+      Real.exp (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound zB / 2 +
         32 / Real.sqrt 2) + 1
     refine add_le_add ?_ le_rfl
     apply Real.exp_le_exp.mpr
     linarith
-  have hfactorPos : 0 < preparedSpatialPhysicalActionFactor A := by
-    unfold preparedSpatialPhysicalActionFactor
+  have hfactorPos : 0 < Surgery.preparedSpatialPhysicalActionFactor A := by
+    unfold Surgery.preparedSpatialPhysicalActionFactor
     positivity
   refine ⟨Real.sqrt_nonneg _, by positivity, by positivity, hrecent, htwo, hband,
     hclock, hradius, by linarith, ?_⟩
   calc
-    (preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4) * r <
-        (Real.sqrt 2 * preparedSpatialPhysicalActionFactor A) * r :=
+    (Surgery.preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4) * r <
+        (Real.sqrt 2 * Surgery.preparedSpatialPhysicalActionFactor A) * r :=
       mul_lt_mul_of_pos_right (full_clock_action_factor_lt_sqrt_two A hA) hr
-    _ < (Real.sqrt 2 * preparedSpatialPhysicalActionFactor A) *
+    _ < (Real.sqrt 2 * Surgery.preparedSpatialPhysicalActionFactor A) *
         Real.sqrt ((3 : ℝ) ^ m) :=
       mul_lt_mul_of_pos_left hradius
         (mul_pos (Real.sqrt_pos.mpr (by norm_num)) hfactorPos)
-    _ ≤ (Real.sqrt 2 * preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m)) *
+    _ ≤ (Real.sqrt 2 * Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m)) *
         Real.sqrt ((3 : ℝ) ^ m) :=
       mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hfactor (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
-    _ = preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) *
+    _ = Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) *
         Real.sqrt (2 * (3 : ℝ) ^ m) := by
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
       ring
 
-theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain.full_clock_physical_requests_of_saved_data
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
     (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
@@ -149,7 +148,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
     (rNext : ℕ → ℝ)
     (hrNext : ∀ m, 0 < rNext m ∧ (S.state (m + 1)).radius = rNext m)
     (hRequested : ∀ m,
-      let req := preparedSpatialPhysicalQualityRequest request m (rNext m)
+      let req := Surgery.preparedSpatialPhysicalQualityRequest request m (rNext m)
       εcut m = req.1 ∧ Dcut m = req.2.1 ∧ mcut m = req.2.2.1 ∧
         S.accuracy m ≤ req.2.2.2)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
@@ -164,7 +163,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
         q.protectedRadius t = (S.observation n).parameters.protectedRadius t)
     (hForward : ∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
         let s := (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift;
-        s ∈ Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+        s ∈ Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
         q.delta s = S.accuracy m ∧
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
@@ -180,7 +179,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translatePresentedStaticCap
+            (fun z => Surgery.translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -205,8 +204,8 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
           (F.tower.history n).time j.succ =
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
-            Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
+            Ioc (Surgery.preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
+          ((Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -228,7 +227,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
               HEq raw.witness.retained (((W m).fineRecords i).static b).witness.retained ∧
               HEq raw.witness.collapse (((W m).fineRecords i).static b).witness.collapse ∧
               raw.witness.windowMetric = (((W m).fineRecords i).static b).witness.windowMetric ∧
-              (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
+              (∀ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
               (∀ z : Topology.Manifold.ThreeBall,
@@ -238,26 +237,26 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
-              (∀ x (v z : TangentSpace ThreeModel x), raw.witness.metric.inner x v z =
+              (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), raw.witness.metric.inner x v z =
                 ((F.tower.history n).initialMetric j.succ).inner (raw.inclusion x)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x v)
-                  (mfderiv ThreeModel ThreeModel raw.inclusion x z)) ∧
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.inclusion x z)) ∧
               ∃ (x₀ : ((S.state (m + 1)).native.toHistory.event i).incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
                 (d : normalizedDatum ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ δ k)
-                (w : StandardCap.CanonicalStaticInsertionWitness d
+                (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d
                   (W m).fineParameters.fixed.collarLength (W m).fineParameters.fixed.collar_pos
                   (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder (W m).fineParameters.modelAccuracy),
                 metricScalarAt ((S.state (m + 1)).native.toHistory.event i).terminal.metric x₀ = raw.neck.scale ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((S.state (m + 1)).native.toHistory.event i).outputMetric.inner ((((W m).fineRecords i).static b).window x)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x v)
-                    (mfderiv ThreeModel ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
-                (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (((W m).fineRecords i).static b).window x z)) ∧
+                (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
-                    (mfderiv ThreeModel ThreeModel raw.window x v)
-                    (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
-                  ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel raw.window x z)) ∧
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow (W m).fineParameters.modelRadius,
+                  ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) :
       ∀ n : ℕ,
@@ -271,7 +270,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
         t.val - v ^ 2 ∈ H.stageDomain first →
       let nodeA : Fin H.eventCount → ℝ := fun i =>
-        preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n i)) *
+        Surgery.preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n i)) *
           Real.sqrt (2 * (3 : ℝ) ^ (block n i))
       let nodeE : Fin H.eventCount → ℝ := fun i => Real.sqrt ((3 : ℝ) ^ (block n i))
       let nodeR : Fin H.eventCount → ℝ := fun i => rNext (block n i) / 100
@@ -298,7 +297,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
             S.neck.scale = ((records n i).static b).neck.scale)) ∧
       ∀ (i : Fin H.eventCount), first ≤ i.succ → i.succ ≤ H.activeStage t →
         t.val - v ^ 2 ≤ H.time i.succ →
-        (preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4) * r < nodeA i := by
+        (Surgery.preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4) * r < nodeA i := by
   classical
   choose _hBlock nativeIndex hCountLo _hCountHi _hIndex hBirth hBirthBand
     _hPresentation hDelta hRawRadius hRawOrder hRawAccuracy hCap using hRawBlock
@@ -308,9 +307,9 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
         (hParameters 0 0 ⟨le_rfl, by norm_num⟩).2.1
       _ = (S.state 1).parameters.neckRadius 0 := rfl
       _ = (S.state 0).parameters.neckRadius 0 :=
-        ((S.successor 0).parameters_past 0 (by norm_num [preparedSpatialHorizon])).2.1
+        ((S.successor 0).parameters_past 0 (by norm_num [Surgery.preparedSpatialHorizon])).2.1
       _ = (S.state 0).radius :=
-        (S.state 0).radius_after 0 (by norm_num [preparedSpatialHorizon])
+        (S.state 0).radius_after 0 (by norm_num [Surgery.preparedSpatialHorizon])
       _ ≤ 1 := S.initial_radius_le
   intro n H t x r A v rhoTest hr hA hv hfull hsmall hAccuracy hPoleBall hTest
     _first _hle _hpast nodeA nodeE nodeR nodeQ nodeRho
@@ -318,7 +317,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
       (hstart : t.val - v ^ 2 ≤ H.time i.succ) :
       0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧
       t.val < (3 : ℝ) ^ (block n i + 1) ∧ v ≤ nodeE i ∧ nodeR i ≤ rhoTest ∧
-      (preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4) * r < nodeA i := by
+      (Surgery.preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4) * r < nodeA i := by
     have hbirth : H.time i.succ ≤ t.val :=
       (H.time_strictMono.monotone hl).trans (H.activeStage_time_le t)
     have hrecent : t.val / 2 < H.time i.succ := by
@@ -342,7 +341,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
   intro i _hf hl hstart req
   obtain ⟨hE, hR, hQ, hBand, hClock, hRTest, _hFit⟩ := hBounds i hl hstart
   have hReq := hRequested (block n i)
-  simp only [preparedSpatialPhysicalQualityRequest,
+  simp only [Surgery.preparedSpatialPhysicalQualityRequest,
     ite_eq_left (hrNext (block n i)).1] at hReq
   change εcut (block n i) = req.1 ∧ Dcut (block n i) = req.2.1 ∧
     mcut (block n i) = req.2.2.1 ∧ S.accuracy (block n i) ≤ req.2.2.2 at hReq
@@ -378,4 +377,4 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
       hReq.2.2.1.symm.le.trans (hRawOrder n i),
       (hRawAccuracy n i).trans hReq.1.le, hCanonical, hScale⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

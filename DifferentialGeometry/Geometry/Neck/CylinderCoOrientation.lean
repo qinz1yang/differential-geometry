@@ -10,7 +10,6 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section CylinderCoOrientation
 
@@ -265,12 +264,12 @@ end CoOrientedClosure
 
 section TransitionReduction
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
 theorem partialDiffeomorph_trans_symm_axial_fderiv
-    {Φ Ψ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞}
+    {Φ Ψ : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder N ∞}
     {ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
     (h : Ψ = ψ.trans Φ) {z : Cylinder} (hz : z ∈ Φ.source) :
     fderiv ℝ (fun a : ℝ => (Ψ.symm (Φ (z.1, a))).2) z.2 1 =

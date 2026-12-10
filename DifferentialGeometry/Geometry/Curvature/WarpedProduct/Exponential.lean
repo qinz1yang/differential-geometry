@@ -158,7 +158,7 @@ private theorem halfLineExp_deriv (κ : ℝ) (p : EuclideanHalfSpace 1)
 private theorem halfLineExp_grad (κ : ℝ) (p : EuclideanHalfSpace 1) :
     gradFun halfLineMetric (halfLineExp κ) p =
       (-κ * halfLineExp κ p) • halfLineUnit p := by
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq
     halfLineMetric
   intro w
   rw [gradFun_metricDual_mvfderiv]
@@ -272,7 +272,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
   let h := halfLineMetric.warpedProduct g (halfLineExp κ) (halfLineExp_smooth κ)
     (fun q => Real.exp_pos (-κ * halfLineDepth q))
   let Φ := Diffeomorph.prodComm I (𝓡∂ 1) M (EuclideanHalfSpace 1) ∞
-  have heq : g.exponentialWarpedEnd κ = Diffeomorph.pullbackMetricCross h Φ := rfl
+  have heq : g.exponentialWarpedEnd κ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ := rfl
   have hd : mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I)
       (Prod.swap : M × EuclideanHalfSpace 1 → EuclideanHalfSpace 1 × M) p =
       (ContinuousLinearMap.snd ℝ E (EuclideanSpace ℝ (Fin 1))).prod
@@ -280,7 +280,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
     exact (mfderiv_prodMk mdifferentiableAt_snd mdifferentiableAt_fst).trans
       (by rw [mfderiv_snd, mfderiv_fst]; rfl)
   have ht := metricRm04Standard_pullbackCross h Φ p (0, u) (v, 0) (w, 0) (0, z)
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross h Φ) p
+  change metricRm04StandardAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ) p
       (0, u) (v, 0) (w, 0) (0, z) =
     metricRm04StandardAt h (p.2, p.1)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p (0, u))
@@ -288,7 +288,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p (w, 0))
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p (0, z)) at ht
   erw [hd] at ht
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross h Φ) p
+  change metricRm04StandardAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ) p
       (0, u) (v, 0) (w, 0) (0, z) =
     metricRm04StandardAt h (p.2, p.1) (u, 0) (0, v) (0, w) (z, 0) at ht
   rw [heq]
@@ -456,7 +456,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_sectional
   let G := halfLineMetric.warpedProduct g (halfLineExp κ) (halfLineExp_smooth κ)
     (fun q => Real.exp_pos (-κ * halfLineDepth q))
   let Φ := Diffeomorph.prodComm I (𝓡∂ 1) M (EuclideanHalfSpace 1) ∞
-  have heq : g.exponentialWarpedEnd κ = Diffeomorph.pullbackMetricCross G Φ := rfl
+  have heq : g.exponentialWarpedEnd κ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G Φ := rfl
   have hd : mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I)
       (Prod.swap : M × EuclideanHalfSpace 1 → EuclideanHalfSpace 1 × M) p =
       (ContinuousLinearMap.snd ℝ E (EuclideanSpace ℝ (Fin 1))).prod
@@ -464,20 +464,20 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_sectional
     exact (mfderiv_prodMk mdifferentiableAt_snd mdifferentiableAt_fst).trans
       (by rw [mfderiv_snd, mfderiv_fst]; rfl)
   have ht := metricRm04Standard_pullbackCross G Φ p v w w v
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross G Φ) p v w w v =
+  change metricRm04StandardAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G Φ) p v w w v =
     metricRm04StandardAt G (p.2, p.1)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p v)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p w)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p w)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p v) at ht
   erw [hd] at ht
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross G Φ) p v w w v =
+  change metricRm04StandardAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G Φ) p v w w v =
     metricRm04StandardAt G (p.2, p.1) (v.2, v.1) (w.2, w.1) (w.2, w.1) (v.2, v.1) at ht
   have hG (a b : TangentSpace (I.prod (𝓡∂ 1)) p) :
       G.inner (p.2, p.1) (a.2, a.1) (b.2, b.1) =
       (g.exponentialWarpedEnd κ).inner p a b := by
-    have hi := Diffeomorph.pullbackMetricCross_inner G Φ p a b
-    change (Diffeomorph.pullbackMetricCross G Φ).inner p a b =
+    have hi := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner G Φ p a b
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G Φ).inner p a b =
       G.inner (p.2, p.1)
         (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p a)
         (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p b) at hi

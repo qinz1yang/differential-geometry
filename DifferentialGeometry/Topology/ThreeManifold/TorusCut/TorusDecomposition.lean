@@ -32,21 +32,21 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
 open DifferentialGeometry.Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.NoCuts
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusCut
 universe u
 
 def torusDecomposition (M : ConnectedClosedOrientedManifold.{u} 3) : TorusDecomposition M where
-  carrier := carrier M
-  components := components M
-  boundary := boundary M
-  reconstructionAtlas := smoothGluing M
-  reconstruction := reconstruction M
+  carrier := Geometrization.carrier M
+  components := Geometrization.components M
+  boundary := Geometrization.boundary M
+  reconstructionAtlas := Geometrization.smoothGluing M
+  reconstruction := Geometrization.reconstruction M
   leftPiece := fun i => i.elim0
   rightPiece := fun i => i.elim0
   left_owned := fun i => i.elim0
   right_owned := fun i => i.elim0
 
-end DifferentialGeometry.Topology.ThreeManifold.NoCuts
+end DifferentialGeometry.Topology.ThreeManifold.TorusCut
 end
 
 set_option autoImplicit false

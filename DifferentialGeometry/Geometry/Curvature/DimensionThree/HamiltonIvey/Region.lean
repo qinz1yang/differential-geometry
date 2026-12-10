@@ -362,12 +362,12 @@ theorem hamiltonIveyConvexBarrier_scaling
   exact max_div_div_right hc.le _ _
 
 def reactionSectionalSum3 (l1 l2 l3 : Real) : Real :=
-  DifferentialGeometry.Dim3Reaction.sectionalReaction12 l1 l2 l3 +
-    DifferentialGeometry.Dim3Reaction.sectionalReaction13 l1 l2 l3 +
-    DifferentialGeometry.Dim3Reaction.sectionalReaction23 l1 l2 l3
+  DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12 l1 l2 l3 +
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13 l1 l2 l3 +
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23 l1 l2 l3
 
 def reactionPinchHeight3 (l1 l2 l3 : Real) : Real :=
-  -DifferentialGeometry.Dim3Reaction.sectionalReaction23 l1 l2 l3
+  -DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23 l1 l2 l3
 
 private theorem hamiltonIveyBarrierLog_nonpos_of_subregion
     {K τ X : Real} (hK : 0 < K) (hden : 0 < 1 + 2 * K * τ) (hXpos : 0 < X)
@@ -634,9 +634,9 @@ theorem pinchingRatioLog_reaction_derivative_eq
         - reactionPinchHeight3 l1 l2 l3 * (-l3) - 2 * (-l3) ^ 3 =
       2 * (l1 * l2 * (l1 + l2 - l3) - l3 * (l1 ^ 2 + l2 ^ 2)) := by
   unfold reactionSectionalSum3 reactionPinchHeight3 sectionalSum3
-    DifferentialGeometry.Dim3Reaction.sectionalReaction12
-    DifferentialGeometry.Dim3Reaction.sectionalReaction13
-    DifferentialGeometry.Dim3Reaction.sectionalReaction23
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23
   ring
 
 theorem pinchingRatioLog_reaction_derivative_ge
@@ -795,9 +795,9 @@ theorem hamiltonIveyBarrier_rescaled_reaction_derivative_ge_on_boundary
 theorem reactionSectionalSum3_ge_quadratic (l1 l2 l3 : Real) :
     (4 / 3 : Real) * sectionalSum3 l1 l2 l3 ^ 2 ≤ reactionSectionalSum3 l1 l2 l3 := by
   unfold reactionSectionalSum3 sectionalSum3
-    DifferentialGeometry.Dim3Reaction.sectionalReaction12
-    DifferentialGeometry.Dim3Reaction.sectionalReaction13
-    DifferentialGeometry.Dim3Reaction.sectionalReaction23
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23
   nlinarith [sq_nonneg (l1 - l2), sq_nonneg (l2 - l3), sq_nonneg (l3 - l1)]
 
 theorem hamiltonIveyBarrier_reaction_derivative_pos_on_boundary
@@ -864,13 +864,13 @@ theorem hamiltonIveyBarrier_reaction_derivative_pos_on_boundary
       rw [hl1, hl2, hlog]
       have h1 : reactionSectionalSum3 l3 l3 l3 = 12 * l3 ^ 2 := by
         unfold reactionSectionalSum3
-          DifferentialGeometry.Dim3Reaction.sectionalReaction12
-          DifferentialGeometry.Dim3Reaction.sectionalReaction13
-          DifferentialGeometry.Dim3Reaction.sectionalReaction23
+          DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12
+          DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13
+          DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23
         ring
       have h2 : reactionPinchHeight3 l3 l3 l3 = -4 * l3 ^ 2 := by
         unfold reactionPinchHeight3
-          DifferentialGeometry.Dim3Reaction.sectionalReaction23
+          DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23
         ring
       rw [h1, h2]
       have h3 : 12 * l3 ^ 2 - (0 - 2) * (-4 * l3 ^ 2) - (-l3) * (2 * K / (1 + 2 * K * τ)) =
@@ -1228,9 +1228,9 @@ theorem hamiltonIveyConvexBarrier_failure_pinch_pos
 def sectionalReactionMatrix3 (l : Fin 3 → Real) : Matrix (Fin 3) (Fin 3) Real :=
   fun i j =>
     if i = j then
-      if i = 0 then DifferentialGeometry.Dim3Reaction.sectionalReaction12 (l 0) (l 1) (l 2)
-      else if i = 1 then DifferentialGeometry.Dim3Reaction.sectionalReaction13 (l 0) (l 1) (l 2)
-      else DifferentialGeometry.Dim3Reaction.sectionalReaction23 (l 0) (l 1) (l 2)
+      if i = 0 then DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12 (l 0) (l 1) (l 2)
+      else if i = 1 then DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13 (l 0) (l 1) (l 2)
+      else DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23 (l 0) (l 1) (l 2)
     else 0
 
 theorem sectionalReactionMatrix3_trace
@@ -1296,9 +1296,9 @@ private theorem supportHalfspace_reaction_derivative_eq
     dsimp [u, v]
     ring
   unfold reactionSectionalSum3 reactionPinchHeight3
-    DifferentialGeometry.Dim3Reaction.sectionalReaction12
-    DifferentialGeometry.Dim3Reaction.sectionalReaction13
-    DifferentialGeometry.Dim3Reaction.sectionalReaction23
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23
   rw [hl1, hl2, hz]
   dsimp [u, v]
   have hden : a + 3 ≠ 0 := by

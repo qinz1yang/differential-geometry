@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientSourceRegularity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
 @[expose] public section
 
 noncomputable section
@@ -12,13 +14,13 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -34,8 +36,8 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_lp_weak_hessian_equation_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -44,14 +46,14 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω)
     {a b : ℝ} (ha : 0 < a) (hb : b < T) (hab : a ≤ b)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
@@ -93,7 +95,7 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
   let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
   let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
@@ -131,7 +133,7 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
     intro φ hφ hφc hφs
     exact integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       (hU.locallyIntegrable (by norm_num)) ((hV i).locallyIntegrable (by norm_num)) i
-      (hfirst i) φ hφ hφc (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+      (hfirst i) φ hφ hφc (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
   have htime (k) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ p, V k p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, DR k p * φ p ∂ν := by
@@ -141,7 +143,7 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
     exact hc.trans (integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((Lp.memLp R).locallyIntegrable (by norm_num))
       ((Lp.memLp (DR k)).locallyIntegrable (by norm_num)) k (hDR k) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl)))
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl)))
   have hKsym (k i l) : K k i l = K k l i := by
     apply Lp.ext
     apply (Measure.ae_prod_iff_ae_ae
@@ -155,20 +157,20 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
       (hilLp.locallyIntegrable (by norm_num)) (hliLp.locallyIntegrable (by norm_num))
   have hρall : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ Ω) :=
     (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
-      (prod_mono Subset.rfl (subset_closure.trans (hΩs.trans (image_mono interior_subset))))
+      (_root_.Set.prod_mono Subset.rfl (subset_closure.trans (hΩs.trans (image_mono interior_subset))))
   have hAall (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ Ω) :=
     weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α
       (subset_closure.trans hΩs) i j
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hlift (f : ℝ × EuStd → ℝ) (hc : ContinuousOn f (D.regular ×ˢ Ω)) : MemLp f ∞ ν := by
-    have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
+    have hb := (hc.mono (_root_.Set.prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+      (_root_.Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
   have hPO : Ioo a b ×ˢ Ω₀ ⊆ D.regular ×ˢ Ω :=
-    prod_mono (fun t ht => hreg ⟨ha.le.trans ht.1.le, ht.2.le.trans hb.le⟩) hsub
+    _root_.Set.prod_mono (fun t ht => hreg ⟨ha.le.trans ht.1.le, ht.2.le.trans hb.le⟩) hsub
   have hHint (k i) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ p, V k p * fderiv ℝ φ p (0, EuclideanSpace.single i 1) ∂ν) =
@@ -177,7 +179,7 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
     exact integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((hV k).locallyIntegrable (by norm_num))
       ((Lp.memLp (H k i)).locallyIntegrable (by norm_num)) i (hsecond k i) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
   have hKint (k i j) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ p, H k i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) =
@@ -186,7 +188,7 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
     exact integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((Lp.memLp (H k i)).locallyIntegrable (by norm_num))
       ((Lp.memLp (K k i j)).locallyIntegrable (by norm_num)) j (hK k i j) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
   have hDQint (k l) : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ p, Q k p * fderiv ℝ φ p (0, EuclideanSpace.single l 1) ∂ν) =
@@ -195,7 +197,7 @@ theorem exists_lp_weak_hessian_equation_of_heat_timeH1
     exact integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((Lp.memLp (Q k)).locallyIntegrable (by norm_num))
       ((Lp.memLp (DQ k l)).locallyIntegrable (by norm_num)) l (hDQ k l) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
   have hd {B : ℝ × EuStd → ℝ} (hB : ContDiffOn ℝ (⊤ : ℕ∞) B (D.regular ×ˢ Ω))
       (v : ℝ × EuStd) : ContDiffOn ℝ (⊤ : ℕ∞) (fun p => fderiv ℝ B p v) (D.regular ×ˢ Ω) :=
     (hB.fderiv_of_isOpen (m := ∞) (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const

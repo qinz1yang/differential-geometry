@@ -25,9 +25,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -38,10 +38,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp BackwardPointTrace.apply_point_eq_of_stage_eq)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_time_succ_of_activeStage_eq)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (activeStage_eq_of_time_mem backwardSurvivorInitialMetric_inner_le_exp)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (BackwardPointTrace.apply_point_eq_of_stage_eq)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (lt_time_succ_of_activeStage_eq)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (initialMetric_inner_le_exp_of_normSq_le_of_eq_last)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (initialMetric_inner_le_exp_of_normSq_le_of_eq_last)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (normSq_stageMetric_le_of_backwardPointTrace_of_final)
 
 private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u})
@@ -51,16 +52,16 @@ private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u}
     (b : (H.toHistory.event j).RetainedBoundaryIndex) {M dd Dcap Dstar : ℝ}
     (hsM : (R.static b).neck.scale ≤ 4 * M)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
-    (xz : standardCapWindow p.modelRadius) (hxzn : ‖xz.val‖ ≤ StandardCap.transitionEnd)
+    (xz : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius) (hxzn : ‖xz.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd)
     (q : (H.toHistory.stage j.succ).Carrier)
     (hnear : riemannianEDistOf (H.toHistory.initialMetric j.succ)
       ((R.static b).window xz) q ≤ ENNReal.ofReal dd)
-    (hdd0 : 0 ≤ dd) (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) * dd < Dcap) :
-    ∃ x : standardCapWindow p.modelRadius,
+    (hdd0 : 0 ≤ dd) (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) * dd < Dcap) :
+    ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius,
       ‖x.val‖ < Dcap ∧ (R.static b).window x = q := by
   obtain ⟨x₀, δ, kk, d, w, -, hinner, -⟩ := hcan b
   have hspos : 0 < (R.static b).neck.scale := (R.static b).neck.scale_pos
-  have hlocW : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (R.static b).window :=
+  have hlocW : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (R.static b).window :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
       (R.static b).window_smooth.contMDiff
       (fun q => ((R.static b).window_smooth.isImmersion.isImmersionAt
@@ -68,14 +69,14 @@ private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u}
   have hinjW := (R.static b).window_smooth.isEmbedding.injective
   have hsmall := w.properties.window_close
   change Geometry.Metric.metricDerivENormSupOn
-    {y : standardCapWindow p.modelRadius |
-      (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
-    w.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius))
-      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) <
+    {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius |
+      (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
+    w.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)) <
         ENNReal.ofReal p.modelAccuracy at hsmall
   simp only [Geometry.Neck.StandardCap.distance_zero] at hsmall
   rw [H.toHistory.event_output j] at hinner
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   set sc := (R.static b).neck.scale with hsc
   have hL : 0 < Real.sqrt (2 * sc) := Real.sqrt_pos.mpr (by positivity)
   have hU : 0 < Real.sqrt (2 / sc) := Real.sqrt_pos.mpr (by positivity)
@@ -88,7 +89,7 @@ private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u}
     have h1 : Real.sqrt (2 * sc) * dd ≤ Real.sqrt (8 * M) * dd :=
       mul_le_mul_of_nonneg_right hL8 hdd0
     have h2 : Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖) ≤
-        2 * StandardCap.transitionEnd := by
+        2 * DifferentialGeometry.Geometry.Neck.transitionEnd := by
       rw [← mul_assoc, hLU]
       linarith
     nlinarith
@@ -105,33 +106,33 @@ private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u}
   have hr'pos : 0 < r' := by
     rw [hr']
     linarith
-  have hbd : ∀ x : standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
-      ∀ v : TangentSpace ThreeModel x,
-        (1 - p.modelAccuracy) * Geometry.Neck.StandardCap.metric.inner x.val v v ≤
+  have hbd : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        (1 - p.modelAccuracy) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤
             w.windowMetric.inner x v v ∧
           w.windowMetric.inner x v v ≤
-            (1 + p.modelAccuracy) * Geometry.Neck.StandardCap.metric.inner x.val v v := by
+            (1 + p.modelAccuracy) * DifferentialGeometry.Geometry.Neck.metric.inner x.val v v := by
     intro x hx v
     have hn := Geometry.Metric.metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hsmall (Nat.zero_le _)
       (x := x) hx
     simpa only [SmoothRiemannianMetric.restrictOpen_inner] using
       Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) w.windowMetric x
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius)) w.windowMetric x
         hn.le v
   have hacc0 := p.modelAccuracy_pos
-  have hball := Geometry.Neck.StandardCap.window_ball_subset_image_ball_of_metric_bounds
+  have hball := DifferentialGeometry.Geometry.Neck.window_ball_subset_image_ball_of_metric_bounds
     (H.toHistory.initialMetric j.succ) (D := p.modelRadius) (R := Dcap) (r := r')
     (by linarith) hL hU hdd0 (R.static b).window hlocW hinjW
     (fun x hx v => by
       obtain ⟨hlo, -⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
-      have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
       rw [Real.sq_sqrt (by positivity)]
       nlinarith)
     (fun x hx v => by
       obtain ⟨-, hup⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
-      have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric x.val v
       rw [Real.sq_sqrt (by positivity), div_mul_eq_mul_div, le_div_iff₀ hspos]
       nlinarith)
     xz hxzD (q) hnear hmargin
@@ -165,7 +166,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
       (∀ s ∈ Icc (H.toHistory.time (H.toHistory.activeStage t)) (t : ℝ),
         normSq0S (H.toHistory.stageMetric (H.toHistory.activeStage t) s) q 4
           (metricRm04At (H.toHistory.stageMetric (H.toHistory.activeStage t) s) q) ≤ C) →
-      ∀ w : TangentSpace ThreeModel q,
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
         (H.toHistory.initialMetric (H.toHistory.activeStage t)).inner q w w ≤
           Real.exp (18 * Real.sqrt C * ((t : ℝ) - H.toHistory.time (H.toHistory.activeStage t))) *
             (H.toHistory.stageMetric (H.toHistory.activeStage t) t).inner q w w)
@@ -190,12 +191,12 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
       metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x ≤ M)
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap) :
     ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ H.toHistory.activeStage t)
       (A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl (pc 0))
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap ∧
       ((records j hj).static b).neck.scale ≤ 4 * M ∧
       ((records j hj).static b).neck.scale * ((t : ℝ) - H.time j.succ) ≤
@@ -298,7 +299,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
     have : 0 ≤ M := by linarith
     positivity
   have hlocal : ∀ q : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj,
-      q.val ∈ S → ∀ v : TangentSpace ThreeModel q,
+      q.val ∈ S → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
         (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
           le_rfl hlj).inner q v v ≤
         Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
@@ -326,9 +327,9 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
       let v : Icc (0 : ℝ) H.toHistory.horizon :=
         ⟨s, (H.toHistory.time_nonneg _).trans hs.1, hs.2.trans t.2.2⟩
       have hav : H.toHistory.activeStage v = H.toHistory.activeStage t :=
-        ObservedHistory.activeStage_eq_of_time_mem H.toHistory v _ hs.1 (fun i' h =>
+        EventData.ObservedHistory.activeStage_eq_of_time_mem H.toHistory v _ hs.1 (fun i' h =>
           hs.2.trans_lt
-            (ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory t i' h))
+            (EventData.ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory t i' h))
       have huv : u' ≤ v := by
         change H.toHistory.time j.succ ≤ s
         exact (H.toHistory.time_strictMono.monotone hlj).trans hs.1
@@ -342,7 +343,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
         (H.toHistory.activeStage_mono hu't) le_rfl
       rw [BackwardPointTrace.endpoint_eq] at heq
       exact heq.symm.le.trans hb
-    have h1 := ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp H.toHistory hlj q hb1 v
+    have h1 := EventData.ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp H.toHistory hlj q hb1 v
     have h2 := hcmp q.val _ hb2 v
     rw [Real.sqrt_sq hΛ0] at h1 h2
     rw [SmoothRiemannianMetric.restrictOpen_inner]
@@ -373,7 +374,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
     (H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj j.succ le_rfl hlj)
     (H.toHistory.backwardSurvivorMap_isLocalDiffeomorph _ _ hlj j.succ le_rfl hlj) one_pos
     (fun x v => by
-      rw [one_mul, ObservedHistory.backwardSurvivorInitialMetric, localPullMetric_inner])
+      rw [one_mul, EventData.ObservedHistory.backwardSurvivorInitialMetric, localPullMetric_inner])
     y' z'
   have hΦz : H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj j.succ le_rfl
       hlj z' = As.point j.succ le_rfl hlj :=
@@ -400,7 +401,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
     rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul]
     refine hz''.le.trans (ENNReal.ofReal_le_ofReal ?_)
     exact mul_le_mul_of_nonneg_left hmono (Real.exp_pos _).le
-  have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+  have hwin' : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       (Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i) < Dcap := by
     rw [← mul_assoc]
@@ -450,18 +451,18 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap) :
     ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ (H.toHistory.activeStage t))
       (A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl (pc 0))
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         (t : ℝ) - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ := by
   obtain ⟨j, hj, hl, A, b, x, hx, hxn, -, hage⟩ :=
     exists_cap_capture_of_chain_point_without_trace_of_comparison_O3L H T₀ records hcan hscale
       hacc hphi hpinch hut hT₀u (fun _ => ⟨h, hfinalPinch⟩)
-      (fun q _ hb w => ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
+      (fun q _ hb w => EventData.ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
         H.toHistory hlastA h q (H.toHistory.activeStage_time_le t) t.2.2 hb w)
       pc δ hδ hchain z hz hzt hslabs
       (fun j hj => absurd (hj.trans hlastA) (Fin.castSucc_ne_last j))
@@ -499,12 +500,12 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_O
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap)
     (hnot : ¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
       (A : BackwardPointTrace H.toHistory j.succ k hl (pc 0))
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         (t : ℝ) - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹) :
     ∀ j ≤ N, ∀ z ∈ riemannianBallOf (H.toHistory.stageMetric k t) (pc j) (δ j),
@@ -539,7 +540,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
     (hnot : ¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ (Fin.last H.eventCount))
       (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         t - H.time j.succ ≤ θ * (((records j hj).static b).neck.scale)⁻¹)
     {Nc : ℕ} (pc : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δc : ℕ → ℝ) (hpc0 : pc 0 = y)
@@ -558,7 +559,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
         (pp k) (δ k), (G.closedPrefix t ht hts).flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
@@ -650,7 +651,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     ring
   have hnot' : ¬ (∃ (j : Fin H'.eventCount) (hj : T₀ ≤ H'.time j.succ) (hl : j.succ ≤ (Fin.last H.eventCount))
       (A : BackwardPointTrace H'.toHistory j.succ (Fin.last H.eventCount) hl (P 0))
-      (b : (H'.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H'.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records' j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         t - H'.time j.succ ≤ θ * (((records' j hj).static b).neck.scale)⁻¹) := by
     rw [hP0]
@@ -750,7 +751,7 @@ private theorem false_of_counterexample_scalar_bound_O3L {n : ℕ} {B K Q R Z : 
     exact (not_lt_of_ge h1) ((mul_nonneg hcoef hR.le).trans_lt hbad)
 
 private theorem terminal_volume_lower_bound_of_local_bound_O3L
-    (P : OrientedThreeStage.{u}) {a t : ℝ} (S : P.ClosedSlab a t)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) {a t : ℝ} (S : P.ClosedSlab a t)
     (x : (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
     (y : P.Carrier) {κ ρ r : ℝ} (hr : 0 ≤ r)
     (hxy : riemannianEDistOf (S.flow.metric t) y x.val < ENNReal.ofReal r)
@@ -758,14 +759,14 @@ private theorem terminal_volume_lower_bound_of_local_bound_O3L
       riemannianEDistOf (S.flow.metric t) y w < ENNReal.ofReal ρ →
       ∀ b : ℝ, 0 < b → b ≤ ρ →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel P.Carrier (S.flow.metric t)
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (S.flow.metric t)
             (riemannianBallOf (S.flow.metric t) w b)) :
     ∀ z : (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen,
       riemannianEDistOf (S.endpointTerminalLimitMetric P).metric x z <
         ENNReal.ofReal (ρ - r) →
       ∀ b : ℝ, 0 < b → b ≤ ρ - r →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
             (S.endpointTerminalLimitMetric P).metric
             (riemannianBallOf (S.endpointTerminalLimitMetric P).metric z b) := by
@@ -776,7 +777,7 @@ private theorem terminal_volume_lower_bound_of_local_bound_O3L
       (riemannianEDistOf_triangle (S.flow.metric t))
   let Pvol : P.Carrier → ℝ → Prop := fun w b =>
     ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel P.Carrier (S.flow.metric t)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (S.flow.metric t)
         (riemannianBallOf (S.flow.metric t) w b)
   have hnc' : ∀ w : P.Carrier, edist y w < ENNReal.ofReal ρ →
       ∀ b : ℝ, 0 < b → b ≤ ρ → Pvol w b := by
@@ -793,11 +794,11 @@ private theorem terminal_volume_lower_bound_of_local_bound_O3L
     change IsClosed (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularRegion
     rw [S.terminalRegularRegion_eq_univ P]
     exact isClosed_univ
-  have heq := riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
+  have heq := Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
     (S.flow.metric t) (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
     hclosed z b
   dsimp only at heq
-  change _ ≤ riemannianVolumeMeasure ThreeModel
+  change _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
     ((S.flow.metric t).restrictOpen
       (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
@@ -834,7 +835,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
     (hΛ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (G n).flow.scalar (t n) (y n))
     (hΛt : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (G n).flow.scalar (t n) (y n) * t n)
     (hW : ∀ n x, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (Fin.last (H n).eventCount))
     (hder : ∀ n, (G n).DerivativeBoundBefore Ctime (q n) (t n))
@@ -846,14 +847,14 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
         riemannianEDistOf ((G n).flow.metric (t n)) (y n) w < ENNReal.ofReal (ρ n) →
         ∀ b : ℝ, 0 < b → b ≤ ρ n →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((H n).stage (Fin.last (H n).eventCount)).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stage (Fin.last (H n).eventCount)).Carrier
               ((G n).flow.metric (t n)) (riemannianBallOf ((G n).flow.metric (t n)) w b)))
     (hρ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)))
     (hnot : ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hj : T₀ n ≤ (H n).time j.succ)
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < Dn n + 1 ∧
         t n - (H n).time j.succ ≤ θ * (((records n j hj).static b).neck.scale)⁻¹)
     (z : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
@@ -1000,7 +1001,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
-    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
       (_ : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -1016,7 +1017,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
       0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
       Λ ≤ G.flow.scalar t y * t →
       (∀ x, q < G.flow.scalar t x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) →
       H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
       G.DerivativeBoundBefore Ctime q t → G.GradientBoundBefore Cgrad q t →
@@ -1026,12 +1027,12 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
         riemannianEDistOf (G.flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
         ∀ b : ℝ, 0 < b → b ≤ ρ →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
               (G.flow.metric (t)) (riemannianBallOf (G.flow.metric (t)) w b)) →
       Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
       (¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
         (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-        (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+        (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           t - H.time j.succ ≤ θ * (((records j hj).static b).neck.scale)⁻¹) →
       ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
@@ -1041,22 +1042,22 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
+  have hDn (n : ℕ) : DifferentialGeometry.Geometry.Neck.transitionEnd < DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n := by
     linarith [hn0 n]
   have hK1 : (1 : ℝ) ≤ max Cq 1 := le_max_right _ _
   choose ε₀ hε₀ hsc using fun n : ℕ =>
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
-      (StandardCap.transitionEnd + 1 + n) (hDn n)
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) (hDn n)
   by_contra hcon
   push Not at hcon
   choose H hend s G hG T₀ p records hcan hRrad hord hζ t ht hts hT₀ y q ρ hq hqy hΛ hΛt hW
     hslabs hder hgrad hpinch hpinchG hnc hρ hnot z hz hbad using fun n : ℕ =>
-    hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
-      (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith [hn0 n])
+    hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n)
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith [hn0 n])
       (by linarith [hn0 n]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
-  have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := hRrad n
+  have hradius (n : ℕ) : DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n ≤ (p n).modelRadius := hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := (hζ n).trans (min_le_left _ _)
   have hscale (n : ℕ) (i : Fin (H n).eventCount) (hi : T₀ n ≤ (H n).time i.succ)
       (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : Topology.Manifold.ThreeBall) :
@@ -1066,7 +1067,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
     hsc n ((H n).toHistory.event i) (hradius n) ((hζ n).trans (min_le_right _ _))
       (hord n) ((records n i hi).static b) (hcan n i hi b) w
   refine false_of_terminal_counterexamples_late_O3L heps hκ hphi hA hθ rfl
-    (fun n => StandardCap.transitionEnd + 1 + n) ?_ H hend s G hG T₀ records hcan hscale hacc
+    (fun n => DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) ?_ H hend s G hG T₀ records hcan hscale hacc
     hradius t ht hts hT₀ y q ρ hq hqy hΛ hΛt hW hslabs hder hgrad hpinch hpinchG hnc hρ
     (fun n ⟨j, hj, hl, A, b, x, h1, h2, h3⟩ => absurd h3 (not_le.mpr (hnot n j hj hl A b x h1 h2)))
     z hz hbad
@@ -1093,7 +1094,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
     (hnot : ¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ (Fin.last H.eventCount))
       (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         t - H.time j.succ ≤ θ * (((records j hj).static b).neck.scale)⁻¹)
     {Nc : ℕ} (pc : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δc : ℕ → ℝ) (hpc0 : pc 0 = y)
@@ -1112,7 +1113,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
         (pp k) (δ k), S.flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf (S.flow.metric t)
@@ -1206,7 +1207,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
     ring
   have hnot' : ¬ (∃ (j : Fin H'.eventCount) (hj : T₀ ≤ H'.time j.succ) (hl : j.succ ≤ (Fin.last H.eventCount))
       (A : BackwardPointTrace H'.toHistory j.succ (Fin.last H.eventCount) hl (P 0))
-      (b : (H'.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H'.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records' j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         t - H'.time j.succ ≤ θ * (((records' j hj).static b).neck.scale)⁻¹) := by
     rw [hP0]
@@ -1267,7 +1268,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
     (hΛ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (S n).flow.scalar (t n) (y n))
     (hΛt : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (S n).flow.scalar (t n) (y n) * t n)
     (hW : ∀ n x, q n < (S n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S n).flow.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((S n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (Fin.last (H n).eventCount))
     (hder : ∀ n, ((S n).restrictIncoming le_rfl (S n).lt le_rfl).DerivativeBoundBefore Ctime (q n) (t n))
@@ -1279,14 +1280,14 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
         riemannianEDistOf ((S n).flow.metric (t n)) (y n) w < ENNReal.ofReal (ρ n) →
         ∀ b : ℝ, 0 < b → b ≤ ρ n →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((H n).stage (Fin.last (H n).eventCount)).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stage (Fin.last (H n).eventCount)).Carrier
               ((S n).flow.metric (t n)) (riemannianBallOf ((S n).flow.metric (t n)) w b)))
     (hρ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ ρ n * Real.sqrt ((S n).flow.scalar (t n) (y n)))
     (hnot : ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hj : T₀ n ≤ (H n).time j.succ)
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < Dn n + 1 ∧
         t n - (H n).time j.succ ≤ θ * (((records n j hj).static b).neck.scale)⁻¹)
     (z : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
@@ -1387,7 +1388,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
         ((H n).stage (Fin.last (H n).eventCount))).metric (x n) zz < ENNReal.ofReal (σ n) →
       ∀ b : ℝ, 0 < b → b ≤ σ n →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen
             ((Asl n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))).metric
             (riemannianBallOf ((Asl n).endpointTerminalLimitMetric
@@ -1420,11 +1421,11 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
       change IsClosed ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularRegion
       rw [(Asl n).terminalRegularRegion_eq_univ _]
       exact isClosed_univ
-    have heq := riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
+    have heq := Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
       ((Asl n).flow.metric (t n))
       ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen hUc zz b
     dsimp only at heq
-    change _ ≤ riemannianVolumeMeasure ThreeModel
+    change _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen
       (((Asl n).flow.metric (t n)).restrictOpen
         ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen)
@@ -1518,7 +1519,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
-    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
       (_ : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
@@ -1534,7 +1535,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
       0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
       Λ ≤ S.flow.scalar t y * t →
       (∀ x, q < S.flow.scalar t x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) →
       H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
       (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -1545,12 +1546,12 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
         riemannianEDistOf (S.flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
         ∀ b : ℝ, 0 < b → b ≤ ρ →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
               (S.flow.metric (t)) (riemannianBallOf (S.flow.metric (t)) w b)) →
       Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
       (¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
         (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-        (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+        (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           t - H.time j.succ ≤ θ * (((records j hj).static b).neck.scale)⁻¹) →
       ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
@@ -1560,22 +1561,22 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
+  have hDn (n : ℕ) : DifferentialGeometry.Geometry.Neck.transitionEnd < DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n := by
     linarith [hn0 n]
   have hK1 : (1 : ℝ) ≤ max Cq 1 := le_max_right _ _
   choose ε₀ hε₀ hsc using fun n : ℕ =>
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
-      (StandardCap.transitionEnd + 1 + n) (hDn n)
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) (hDn n)
   by_contra hcon
   push Not at hcon
   choose H hend t S hS T₀ p records hcan hRrad hord hζ hT₀ y q ρ hq hqy hΛ hΛt hW
     hslabs hder hgrad hpinch hpinchS hnc hρ hnot z hz hbad using fun n : ℕ =>
-    hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
-      (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith [hn0 n])
+    hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n)
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith [hn0 n])
       (by linarith [hn0 n]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
-  have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := hRrad n
+  have hradius (n : ℕ) : DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n ≤ (p n).modelRadius := hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := (hζ n).trans (min_le_left _ _)
   have hscale (n : ℕ) (i : Fin (H n).eventCount) (hi : T₀ n ≤ (H n).time i.succ)
       (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : Topology.Manifold.ThreeBall) :
@@ -1585,7 +1586,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
     hsc n ((H n).toHistory.event i) (hradius n) ((hζ n).trans (min_le_right _ _))
       (hord n) ((records n i hi).static b) (hcan n i hi b) w
   refine false_of_closed_counterexamples_late_O3L heps hκ hphi hA hθ rfl
-    (fun n => StandardCap.transitionEnd + 1 + n) ?_ H hend t S hS T₀ records hcan hscale hacc
+    (fun n => DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) ?_ H hend t S hS T₀ records hcan hscale hacc
     hradius hT₀ y q ρ hq hqy hΛ hΛt hW hslabs hder hgrad hpinch hpinchS hnc hρ
     (fun n ⟨j, hj, hl, A, b, x, h1, h2, h3⟩ => absurd h3 (not_le.mpr (hnot n j hj hl A b x h1 h2)))
     z hz hbad

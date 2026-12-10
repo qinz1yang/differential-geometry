@@ -39,7 +39,7 @@ private theorem tensor04CurvatureOperatorMatrixAt_rank_le_image_finrank
   exact (Matrix.rank_mul_le_left _ _).trans (Matrix.rank_mul_le_right _ _)
 
 private theorem tensor04CurvatureOperatorMatrixAt_continuousOn_time
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (x : M) (b : Module.Basis (Fin 3) ℝ (TangentSpace I x)) :
     ContinuousOn (fun t => tensor04CurvatureOperatorMatrixAt b
       (metricRm04At (S.metric t) x)) D.carrier := by
@@ -52,7 +52,7 @@ private theorem tensor04CurvatureOperatorMatrixAt_continuousOn_time
     (fun r => r.property) continuous_const (fun _ => continuous_const)
 
 theorem curvatureOperatorImageAt_finrank_eventually_ge
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) (x : M) {t : ℝ} (ht : t ∈ D.carrier) :
     ∀ᶠ r in 𝓝[D.carrier] t,
       Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
@@ -86,7 +86,7 @@ theorem curvatureOperatorImageAt_finrank_eventually_ge
   exact hraw.trans (tensor04CurvatureOperatorMatrixAt_rank_le_image_finrank _ x b)
 
 theorem isClosed_curvatureOperatorImageAt_finrank_le_on_closed_set
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) (x : M) (k : ℕ)
     {K : Set ℝ} (hK : IsClosed K) (hcar : K ⊆ D.carrier) :
     IsClosed ({t : ℝ | Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
@@ -119,7 +119,7 @@ theorem isClosed_curvatureOperatorImageAt_finrank_le_on_closed_set
   exact hK.isClosedMap_subtype_val _ hclosed
 
 theorem isClosed_curvatureOperatorImageAt_finrank_le_on_Icc
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) (x : M) (k : ℕ)
     {a b : ℝ} (hcar : Icc a b ⊆ D.carrier) :
     IsClosed ({t : ℝ | Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x

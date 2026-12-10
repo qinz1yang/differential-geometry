@@ -21,7 +21,8 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.LGeometry.Action
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem exists_weighted_upper_neighborhood
@@ -31,26 +32,26 @@ private theorem exists_weighted_upper_neighborhood
     ∃ e : ℝ, 0 < e ∧ ∃ d : ℝ, k < d ∧ ∀ v ∈ Ioo k d,
       (D + e) / r - A * (1 - 2 * v ^ 2 / r ^ 2) < 1 / 10 ∧
       0 < 2 * v * (C + e) + 2 * r * v ∧
-      DifferentialGeometry.Analysis.SingularBarrier.value
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
           ((D + e) / r - A * (1 - 2 * v ^ 2 / r ^ 2)) *
           (2 * v * (C + e) + 2 * r * v) <
-        DifferentialGeometry.Analysis.SingularBarrier.value
+        DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
           (D / r - A * (1 - 2 * k ^ 2 / r ^ 2)) *
           (2 * k * C + 2 * r * k) + η := by
   let arg : ℝ × ℝ → ℝ := fun z =>
     (D + z.1) / r - A * (1 - 2 * z.2 ^ 2 / r ^ 2)
   let factor : ℝ × ℝ → ℝ := fun z => 2 * z.2 * (C + z.1) + 2 * r * z.2
   let envelope : ℝ × ℝ → ℝ := fun z =>
-    DifferentialGeometry.Analysis.SingularBarrier.value (arg z) * factor z
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (arg z) * factor z
   have harg0 : arg (0, k) < 1 / 10 := by
     simpa only [arg, add_zero] using harg
   have hfactor0 : 0 < factor (0, k) := by
     simpa only [factor, add_zero] using hpositive
   have hargContinuous : Continuous arg := by dsimp only [arg]; fun_prop
   have hfactorContinuous : Continuous factor := by dsimp only [factor]; fun_prop
-  have hphi : ContinuousAt DifferentialGeometry.Analysis.SingularBarrier.value
+  have hphi : ContinuousAt DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
       (arg (0, k)) :=
-    DifferentialGeometry.Analysis.SingularBarrier.contDiffOn.continuousOn.continuousAt
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.contDiffOn.continuousOn.continuousAt
       (isOpen_Iio.mem_nhds harg0)
   have henvelope : ContinuousAt envelope (0, k) :=
     (hphi.comp hargContinuous.continuousAt).mul hfactorContinuous.continuousAt
@@ -68,8 +69,8 @@ private theorem exists_weighted_upper_neighborhood
     exact max_lt (by linarith) (by linarith [hv.2])
   simpa only [arg, factor, envelope, add_zero] using hδnear hd
 
-theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_canonical_cap_windows
-    (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_canonical_cap_windows
+    (H : EventData.ObservedHistory.{u})
     (i : Fin H.eventCount) (last : Fin (H.eventCount + 1)) (hl : i.succ ≤ last)
     {T B r A k b C : ℝ}
     (hr : 0 < r) (hk : 0 < k) (hkb : k < b)
@@ -81,18 +82,18 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
       ∀ x : (H.stage j.val).Carrier,
         -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) x)
     (p : (H.stage last).Carrier)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ c : (H.event i).RetainedBoundaryIndex,
       (H.event i).PresentedStaticCap fixed D m ε c)
     (hOld : (H.event i).old = (H.event i).transition.trace.retainedCore)
     (hcanonical : ∀ c, (S c).hasCanonicalWindow)
     (hε : ε ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < D)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < D)
     (O z : (H.event i).old)
     (hO : ∀ c, (H.event i).oldOutput O ∉ (S c).window ''
-      {x : standardCapWindow D | ‖x.val‖ ≤ StandardCap.transitionEnd + 10})
+      {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hz : ∀ c, (H.event i).oldOutput z ∉ (S c).window ''
-      {x : standardCapWindow D | ‖x.val‖ ≤ StandardCap.transitionEnd + 10})
+      {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hinside : riemannianEDistOf (H.event i).outputMetric
         ((H.event i).oldOutput O) ((H.event i).oldOutput z) <
       ENNReal.ofReal (r * (A * (1 - 2 * k ^ 2 / r ^ 2) + 1 / 10)))
@@ -124,14 +125,14 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
     exact (H.event_output i).symm
   have hpost : H.physicalWeightedCost i.succ last hl T B r A k p
         (E.oldOutput O) (E.oldOutput z) =
-      ((DifferentialGeometry.Analysis.SingularBarrier.value
+      ((DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
           (Dreal / r - A * (1 - 2 * k ^ 2 / r ^ 2)) *
           (2 * k * C + 2 * r * k) : ℝ) : WithTop ℝ) := by
     have hins : riemannianEDistOf E.outputMetric (E.oldOutput O) (E.oldOutput z) <
         ENNReal.ofReal (r * (A * (1 - 2 * k ^ 2 / r ^ 2) + 1 / 10)) := hinside
     have hcostE : H.regularizedCost i.succ last hl T B 0 k p (E.oldOutput z) =
         (C : WithTop ℝ) := hcost
-    simp only [ObservedHistory.physicalWeightedCost, hpostMetric, hins,
+    simp only [EventData.ObservedHistory.physicalWeightedCost, hpostMetric, hins,
       ite_true, hcostE, WithTop.map_coe, Dreal, Dplus]
   have hterminal := E.oldTerminal_edist_le_of_outside_canonical_cap_windows
     S hOld hcanonical hε hD O z hO hz
@@ -142,7 +143,7 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
   obtain ⟨e, he, dweight, hkweight, hweight⟩ :=
     exists_weighted_upper_neighborhood r A k C Dreal η harg hpositive hη
   obtain ⟨t₀, ht₀, hlimit⟩ :=
-    OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_edist_le _
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_edist_le _
       E.terminal (E.oldTerminal O) (E.oldTerminal z) hterminalFinite e he
   have htime : ∀ᶠ v in 𝓝 k, t₀ < T - v ^ 2 := by
     have hc : ContinuousAt (fun v : ℝ => T - v ^ 2) k := by fun_prop
@@ -166,7 +167,7 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
         O.val.val z.val.val ≤ ENNReal.ofReal (Dreal + e) := by
       have ht := hlimit (T - v ^ 2) ⟨hvtime, hbefore⟩
       have hb := ht.trans (add_le_add hterminal le_rfl)
-      rw [ObservedHistory.stageMetric_castSucc_apply]
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
       rw [ENNReal.ofReal_add hDnonneg he.le, hDreal]
       simpa only [E.oldTerminal_eq O, E.oldTerminal_eq z] using hb
     have hdistReal :
@@ -189,8 +190,8 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
     have hargLe : argV ≤ (Dreal + e) / r - A * (1 - 2 * v ^ 2 / r ^ 2) :=
       sub_le_sub_right (div_le_div_of_nonneg_right hdistReal hr.le) _
     have hargV : argV < 1 / 10 := hargLe.trans_lt hargUpper
-    have hphiPos := DifferentialGeometry.Analysis.SingularBarrier.pos hargV
-    have hphiLe := DifferentialGeometry.Analysis.SingularBarrier.monotoneOn
+    have hphiPos := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos hargV
+    have hphiLe := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.monotoneOn
       hargV hargUpper hargLe
     have hcostLt := haction v hvaction
     have hcostFinite : H.regularizedCost i.castSucc last
@@ -207,19 +208,19 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
         le_rfl
     have hvalue : H.physicalWeightedCost i.castSucc last
         (i.castSucc_le_succ.trans hl) T B r A v p O.val.val z.val.val =
-        ((DifferentialGeometry.Analysis.SingularBarrier.value argV *
+        ((DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value argV *
           (2 * v * L + 2 * r * v) : ℝ) : WithTop ℝ) := by
-      simp only [ObservedHistory.physicalWeightedCost, hinsideV, ite_true,
+      simp only [EventData.ObservedHistory.physicalWeightedCost, hinsideV, ite_true,
         hcostEq, WithTop.map_coe, argV]
     rw [hvalue, hpost, ← WithTop.coe_add]
     apply WithTop.coe_lt_coe.mpr
     calc
-      DifferentialGeometry.Analysis.SingularBarrier.value argV *
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value argV *
           (2 * v * L + 2 * r * v) ≤
-          DifferentialGeometry.Analysis.SingularBarrier.value argV *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value argV *
             (2 * v * (C + e) + 2 * r * v) :=
         mul_le_mul_of_nonneg_left hfactorLe hphiPos.le
-      _ ≤ DifferentialGeometry.Analysis.SingularBarrier.value
+      _ ≤ DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
           ((Dreal + e) / r - A * (1 - 2 * v ^ 2 / r ^ 2)) *
             (2 * v * (C + e) + 2 * r * v) :=
         mul_le_mul_of_nonneg_right hphiLe hfactorUpper.le
@@ -229,7 +230,7 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
   intro v hv
   exact hd ⟨hv.1, hv.2.trans_le (min_le_left _ _)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.LGeometry.Action
 end
 end
 
@@ -240,14 +241,15 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem physicalWeightedCost_nonnegative_of_recent_half_clock
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters)
     (a₀ : ℝ) (ha₀ : 0 < a₀)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T r A v : ℝ) (hr : 0 < r) (hv : 0 < v)
@@ -289,7 +291,7 @@ private theorem physicalWeightedCost_nonnegative_of_recent_half_clock
         have hh := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hv)
           ((by positivity : 0 < r / 4).trans_le hmargin)
         nlinarith only [hh]
-      have hpos := mul_pos (DifferentialGeometry.Analysis.SingularBarrier.pos harg) hfactor
+      have hpos := mul_pos (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos harg) hfactor
       simp only [physicalWeightedCost, ite_eq_left hinside, hcost, WithTop.map_coe]
       exact WithTop.coe_le_coe.mpr hpos.le
   · simp only [physicalWeightedCost, ite_eq_right hinside]
@@ -299,7 +301,7 @@ private theorem exists_incoming_stage_traced_minimum_eq_at_event
     (H : ObservedHistory.{u})
     (aSeed t : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (p x : (H.stageAt t).Carrier)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (B r A k b : ℝ) (hr : 0 < r) (hk : 0 < k) (hkb : k < b)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
@@ -390,17 +392,17 @@ private theorem exists_incoming_stage_traced_minimum_eq_at_event
     (H.activeStage_mono hat) hstage
 
 theorem traced_physical_weighted_minimum_right_control_of_event_window_data
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters)
     (a₀ : ℝ) (ha₀ : 0 < a₀)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
     (r A k : ℝ) (hr : 0 < r) (hk : 0 < k)
     (hhalf : k ^ 2 < r ^ 2 / 2) (hT : 2 * r ^ 2 < t.val)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (i : Fin H.eventCount) (hfSeed : H.activeStage aSeed ≤ i.castSucc)
     (hl : i.succ ≤ H.activeStage t)
@@ -409,13 +411,13 @@ theorem traced_physical_weighted_minimum_right_control_of_event_window_data
     (S : ∀ c : (H.event i).RetainedBoundaryIndex,
       (H.event i).PresentedStaticCap parameters.fixed Dcap ncap εcap c)
     (hcanonical : ∀ c, (S c).hasCanonicalWindow)
-    (hε : εcap ≤ 1 / 2) (hD : StandardCap.transitionEnd + 10 < Dcap)
+    (hε : εcap ≤ 1 / 2) (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < Dcap)
     (O z : (H.event i).old)
     (hOin : O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl))
     (hO : ∀ c, (H.event i).oldOutput O ∉ (S c).window ''
-      {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hz : ∀ c, (H.event i).oldOutput z ∉ (S c).window ''
-      {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (L : ℝ)
     (hinside : riemannianEDistOf (H.event i).outputMetric
         ((H.event i).oldOutput O) ((H.event i).oldOutput z) <
@@ -486,10 +488,10 @@ theorem traced_physical_weighted_minimum_right_control_of_event_window_data
     apply (div_lt_iff₀ hr).mpr
     dsimp only [dPost]
     nlinarith only [hd]
-  let postValue : ℝ := DifferentialGeometry.Analysis.SingularBarrier.value
+  let postValue : ℝ := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
     (dPost.toReal / r - A * (1 - 2 * k ^ 2 / r ^ 2)) * (2 * k * L + 2 * r * k)
   have hpostpos : 0 < postValue :=
-    mul_pos (DifferentialGeometry.Analysis.SingularBarrier.pos harg) hpositive
+    mul_pos (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos harg) hpositive
   have hpostMetric : H.stageMetric i.succ (t.val - k ^ 2) = (H.event i).outputMetric := by
     rw [hevent, H.stageMetric_initial]
     exact (H.event_output i).symm
@@ -583,7 +585,7 @@ theorem traced_physical_weighted_minimum_right_control_of_event_window_data
   filter_upwards [Ioo_mem_nhdsGT hkd] with v hv
   exact (hrightη v hv).2.2.2.2.2.2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 end
 
@@ -592,12 +594,12 @@ noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators NNReal
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (weighted_infimum_antitone_on_fixed_regular_stage)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (weighted_infimum_antitone_on_fixed_regular_stage)
 
 private theorem weighted_restart_sq_lt_sq (k w : ℝ) (hk : 0 < k) (hkw : k < w) :
     k ^ 2 < w ^ 2 := by
@@ -634,19 +636,19 @@ private theorem weighted_restart_guard_lt (C r : ℝ) (hr : 0 < r) :
 private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
     (a₀ : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) (r A : ℝ)
     (hr : 0 < r) (hA : 1 ≤ A) (hT : 2 * r ^ 2 < t.val)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (hSupportAt :
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
@@ -689,8 +691,8 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
@@ -710,13 +712,13 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -730,7 +732,7 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -743,7 +745,7 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -766,13 +768,13 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
     (S : ∀ c : (H.event eventIndex).RetainedBoundaryIndex,
       (H.event eventIndex).PresentedStaticCap parameters.fixed Dcap ncap εcap c)
     (hcanonical : ∀ c, (S c).hasCanonicalWindow)
-    (hε : εcap ≤ 1 / 2) (hD : StandardCap.transitionEnd + 10 < Dcap)
+    (hε : εcap ≤ 1 / 2) (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < Dcap)
     (O z : (H.event eventIndex).old)
     (hOin : O.val.val = seedTrace.point eventIndex.castSucc hfSeed (eventIndex.castSucc_le_succ.trans hl))
     (hO : ∀ c, (H.event eventIndex).oldOutput O ∉ (S c).window ''
-      {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hz : ∀ c, (H.event eventIndex).oldOutput z ∉ (S c).window ''
-      {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (L : ℝ)
     (hinside : riemannianEDistOf (H.event eventIndex).outputMetric
         ((H.event eventIndex).oldOutput O) ((H.event eventIndex).oldOutput z) <
@@ -783,8 +785,8 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
         ((H.event eventIndex).oldOutput O) ((H.event eventIndex).oldOutput z) =
       H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A k)
     (hclockEnd : H.time eventIndex.castSucc < t.val - b ^ 2) :
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ),
       (∀ (i : Fin H.eventCount) (_hf : eventIndex.castSucc ≤ i.castSucc) (_hl : i.succ ≤ H.activeStage t),
@@ -891,20 +893,20 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
     (a₀ c : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
     (hSupport :
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+    ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
       parameters.recenterConstant ≤ c →
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
     ∀ (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) (r A : ℝ),
       0 < r → 1 ≤ A → 2 * r ^ 2 < t.val →
       H.isParabolicallyRmControlledBall t p r →
     ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
       (aSeed : ℝ) = t.val - r ^ 2 →
-    ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    ∀ seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p,
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
@@ -948,8 +950,8 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
@@ -969,13 +971,13 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -989,7 +991,7 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -1002,7 +1004,7 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -1016,17 +1018,17 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
         (∀ᶠ w in 𝓝 v, M w ≠ ⊤ ∧ 0 ≤ m w ∧ m w ≤ W (q, t.val - w ^ 2)) ∧
         ∃ psi : ℝ → ℝ, ∃ d : ℝ,
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0)
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters)
     (hrecenter : parameters.recenterConstant ≤ c)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) (r A : ℝ)
     (hr : 0 < r) (hA : 1 ≤ A) (hT : 2 * r ^ 2 < t.val)
     (hseed : H.isParabolicallyRmControlledBall t p r)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (hpole : H.time (H.activeStage t) < t.val)
     (k b : ℝ) (hk : 0 < k) (hkb : k < b)
@@ -1038,13 +1040,13 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
     (S : ∀ c : (H.event eventIndex).RetainedBoundaryIndex,
       (H.event eventIndex).PresentedStaticCap parameters.fixed Dcap ncap εcap c)
     (hcanonical : ∀ c, (S c).hasCanonicalWindow)
-    (hε : εcap ≤ 1 / 2) (hD : StandardCap.transitionEnd + 10 < Dcap)
+    (hε : εcap ≤ 1 / 2) (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < Dcap)
     (O z : (H.event eventIndex).old)
     (hOin : O.val.val = seedTrace.point eventIndex.castSucc hfSeed (eventIndex.castSucc_le_succ.trans hl))
     (hO : ∀ c, (H.event eventIndex).oldOutput O ∉ (S c).window ''
-      {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hz : ∀ c, (H.event eventIndex).oldOutput z ∉ (S c).window ''
-      {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (L : ℝ)
     (hinside : riemannianEDistOf (H.event eventIndex).outputMetric
         ((H.event eventIndex).oldOutput O) ((H.event eventIndex).oldOutput z) <
@@ -1055,8 +1057,8 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
         ((H.event eventIndex).oldOutput O) ((H.event eventIndex).oldOutput z) =
       H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A k)
     (hclockEnd : H.time eventIndex.castSucc < t.val - b ^ 2) :
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ),
       (∀ (i : Fin H.eventCount) (_hf : eventIndex.castSucc ≤ i.castSucc) (_hl : i.succ ≤ H.activeStage t),
@@ -1104,20 +1106,20 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
     (a₀ c : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
     (hSupport :
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+    ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
       parameters.recenterConstant ≤ c →
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
     ∀ (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) (r A : ℝ),
       0 < r → 1 ≤ A → 2 * r ^ 2 < t.val →
       H.isParabolicallyRmControlledBall t p r →
     ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
       (aSeed : ℝ) = t.val - r ^ 2 →
-    ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    ∀ seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p,
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
@@ -1160,8 +1162,8 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
@@ -1181,13 +1183,13 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -1201,7 +1203,7 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -1214,7 +1216,7 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -1228,17 +1230,17 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
         (∀ᶠ w in 𝓝 v, M w ≠ ⊤ ∧ 0 ≤ m w ∧ m w ≤ W (q, t.val - w ^ 2)) ∧
         ∃ psi : ℝ → ℝ, ∃ d : ℝ,
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0)
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters)
     (hrecenter : parameters.recenterConstant ≤ c)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) (r A : ℝ)
     (hr : 0 < r) (hA : 1 ≤ A) (hT : 2 * r ^ 2 < t.val)
     (hseed : H.isParabolicallyRmControlledBall t p r)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (k b : ℝ) (hk : 0 < k) (hkb : k < b)
     (hbhalf : b ^ 2 ≤ r ^ 2 / 2)
@@ -1249,13 +1251,13 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
     (S : ∀ c : (H.event eventIndex).RetainedBoundaryIndex,
       (H.event eventIndex).PresentedStaticCap parameters.fixed Dcap ncap εcap c)
     (hcanonical : ∀ c, (S c).hasCanonicalWindow)
-    (hε : εcap ≤ 1 / 2) (hD : StandardCap.transitionEnd + 10 < Dcap)
+    (hε : εcap ≤ 1 / 2) (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < Dcap)
     (O z : (H.event eventIndex).old)
     (hOin : O.val.val = seedTrace.point eventIndex.castSucc hfSeed (eventIndex.castSucc_le_succ.trans hl))
     (hO : ∀ c, (H.event eventIndex).oldOutput O ∉ (S c).window ''
-      {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hz : ∀ c, (H.event eventIndex).oldOutput z ∉ (S c).window ''
-      {y : standardCapWindow Dcap | ‖y.val‖ ≤ StandardCap.transitionEnd + 10})
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dcap | ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (L : ℝ)
     (hinside : riemannianEDistOf (H.event eventIndex).outputMetric
         ((H.event eventIndex).oldOutput O) ((H.event eventIndex).oldOutput z) <
@@ -1266,8 +1268,8 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
         ((H.event eventIndex).oldOutput O) ((H.event eventIndex).oldOutput z) =
       H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A k)
     (hclockEnd : H.time eventIndex.castSucc < t.val - b ^ 2) :
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ),
       (∀ (i : Fin H.eventCount) (_hf : eventIndex.castSucc ≤ i.castSucc) (_hl : i.succ ≤ H.activeStage t),
@@ -1311,4 +1313,4 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
     eventIndex hfSeed hl hevent S hcanonical hε hD O z hOin hO hz L hinside hcost hcontact
     hclockEnd
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

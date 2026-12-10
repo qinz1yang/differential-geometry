@@ -28,14 +28,14 @@ theorem liftedSphereDegreeFunctional_injective (n : ℕ) :
 
 def simplexBoundaryLiftedSphereClass :
     integralSingularHomology 2 (liftedHomotopySphere.{u} 1) :=
-  integralHomologyClass 1 (SimplexDegree.simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ)))
-    SimplexDegree.simplexBoundaryLiftedChain_apply_boundary
+  integralHomologyClass 1 (Homology.simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ)))
+    Homology.simplexBoundaryLiftedChain_apply_boundary
 
 theorem simplexBoundaryLiftedSphereClass_eq_classOf :
     simplexBoundaryLiftedSphereClass.{u} =
-      integralHomologyClassOf 1 SimplexDegree.simplexBoundaryLiftedChain
-        SimplexDegree.simplexBoundaryLiftedChain_boundary :=
-  SimplexDegree.simplexBoundaryLiftedChain_class_eq_integralHomologyClass.symm
+      integralHomologyClassOf 1 Homology.simplexBoundaryLiftedChain
+        Homology.simplexBoundaryLiftedChain_boundary :=
+  Homology.simplexBoundaryLiftedChain_class_eq_integralHomologyClass.symm
 
 def HasSimplexBoundarySphereDegreeFunctional : Prop :=
   ∃ φ : integralSingularHomology 2 (liftedHomotopySphere.{u} 1) →ₗ[ℤ] ℤ,
@@ -55,25 +55,25 @@ theorem eq_of_apply_squareSphereFundamentalClass_eq_one
   rw [hk, map_zsmul, map_zsmul, hφ, hψ]
 
 theorem simplexBoundarySphereFilling_iff_liftedSphereDegreeFunctional_apply_eq :
-    SimplexDegree.SimplexBoundarySphereFilling.{u} ↔
+    Homology.SimplexBoundarySphereFilling.{u} ↔
       liftedSphereDegreeFunctional.{u} 1 simplexBoundaryLiftedSphereClass.{u} =
         liftedSphereDegreeFunctional.{u} 1 squareSphereFundamentalClass.{u} := by
-  rw [SimplexPrism.simplexBoundarySphereFilling_iff_liftedSphereTopEquiv_eq]
+  rw [Homology.simplexBoundarySphereFilling_iff_liftedSphereTopEquiv_eq]
   exact Iff.rfl
 
 theorem simplexBoundarySphereFilling_of_hasSimplexBoundarySphereDegreeFunctional
     (h : HasSimplexBoundarySphereDegreeFunctional.{u}) :
-    SimplexDegree.SimplexBoundarySphereFilling.{u} := by
+    Homology.SimplexBoundarySphereFilling.{u} := by
   obtain ⟨φ, hsquare, hsimplex⟩ := h
   have hgen : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u} :=
     (isSphereHomologyGenerator_iff_exists_functional 1 squareSphereFundamentalClass.{u}).mpr
       ⟨φ, hsquare⟩
-  exact SimplexPrism.simplexBoundarySphereFilling_of_isSphereHomologyGenerator_and_functional
+  exact Homology.simplexBoundarySphereFilling_of_isSphereHomologyGenerator_and_functional
     hgen φ hsquare hsimplex
 
 theorem hasSimplexBoundarySphereDegreeFunctional_iff_filling_and_isSphereHomologyGenerator :
     HasSimplexBoundarySphereDegreeFunctional.{u} ↔
-      SimplexDegree.SimplexBoundarySphereFilling.{u} ∧
+      Homology.SimplexBoundarySphereFilling.{u} ∧
         IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u} := by
   constructor
   · intro h
@@ -86,13 +86,13 @@ theorem hasSimplexBoundarySphereDegreeFunctional_iff_filling_and_isSphereHomolog
     obtain ⟨e, he⟩ := hgen
     refine ⟨e.toLinearMap, he, ?_⟩
     rw [simplexBoundaryLiftedSphereClass_eq_classOf,
-      SimplexDegree.simplexBoundarySphereFilling_iff_class_eq.mp hfilling]
+      Homology.simplexBoundarySphereFilling_iff_class_eq.mp hfilling]
     exact he
 
 theorem simplexBoundarySphereFilling_of_liftedSphereDegreeFunctional_apply_eq_one
     (hsquare : liftedSphereDegreeFunctional.{u} 1 squareSphereFundamentalClass.{u} = 1)
     (hsimplex : liftedSphereDegreeFunctional.{u} 1 simplexBoundaryLiftedSphereClass.{u} = 1) :
-    SimplexDegree.SimplexBoundarySphereFilling.{u} :=
+    Homology.SimplexBoundarySphereFilling.{u} :=
   simplexBoundarySphereFilling_of_hasSimplexBoundarySphereDegreeFunctional
     ⟨liftedSphereDegreeFunctional 1, hsquare, hsimplex⟩
 
@@ -110,7 +110,7 @@ theorem hasSimplexBoundarySphereDegreeFunctional_iff_liftedSphereDegreeFunctiona
 
 theorem simplexBoundarySphereFilling_iff_liftedSphereDegreeFunctional_apply_eq_one_or_eq_neg
     (hgen : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u}) :
-    SimplexDegree.SimplexBoundarySphereFilling.{u} ↔
+    Homology.SimplexBoundarySphereFilling.{u} ↔
       (liftedSphereDegreeFunctional.{u} 1 simplexBoundaryLiftedSphereClass.{u} = 1 ∧
         liftedSphereDegreeFunctional.{u} 1 squareSphereFundamentalClass.{u} = 1) ∨
       (liftedSphereDegreeFunctional.{u} 1 simplexBoundaryLiftedSphereClass.{u} = -1 ∧
@@ -133,8 +133,8 @@ theorem simplexBoundarySphereFilling_iff_liftedSphereDegreeFunctional_apply_eq_o
 
 theorem euclideanStandardSimplexClass_generator_of_hasSimplexBoundarySphereDegreeFunctional
     (h : HasSimplexBoundarySphereDegreeFunctional.{u}) :
-    Function.Bijective (fun z : ℤ => z • SimplexDegree.euclideanStandardSimplexClass.{u}) :=
-  SimplexDegree.euclideanStandardSimplexClass_generator_of_simplexBoundarySphereFilling
+    Function.Bijective (fun z : ℤ => z • Homology.euclideanStandardSimplexClass.{u}) :=
+  Homology.euclideanStandardSimplexClass_generator_of_simplexBoundarySphereFilling
     (simplexBoundarySphereFilling_of_hasSimplexBoundarySphereDegreeFunctional h)
     ((hasSimplexBoundarySphereDegreeFunctional_iff_filling_and_isSphereHomologyGenerator.mp
       h).2)

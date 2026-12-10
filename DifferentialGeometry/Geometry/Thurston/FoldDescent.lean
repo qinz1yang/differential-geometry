@@ -225,25 +225,25 @@ theorem GeometricStructure.ofFold_model [SigmaCompactSpace M]
 theorem foldMetric_eq_pullback (g : SmoothRiemannianMetric I X) (Φ : M ≃ₘ⟮I, I⟯ X)
     (hcompat : metricFiberCompatible g Φ.symm Φ.symm.isLocalDiffeomorph) :
     foldMetric g Φ.symm Φ.symm.isLocalDiffeomorph Φ.symm.surjective hcompat =
-      Diffeomorph.pullbackMetricCross g Φ := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ := by
   apply localPullMetric_injective_of_surjective Φ.symm Φ.symm.isLocalDiffeomorph
     Φ.symm.surjective
-  rw [foldMetric_pullback, ← Diffeomorph.pullbackMetricCross_eq_localPullMetric]
-  exact (Diffeomorph.pullbackMetricCross_symm_eq_iff
+  rw [foldMetric_pullback, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+  exact (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff
     (g := g) (Φ := Φ)).mp rfl |>.symm
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.T2Interval
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 universe u
 
-def T2Interval.interiorGeometryOfFold {W : CompactCarrier.{u}} (B : T2Interval W) :
+def interiorGeometryOfFold {W : CompactCarrier.{u}} (B : T2Interval W) :
     B.presentation.cutCarrier.InteriorGeometry
       (B.presentation.components.piece (B.piece none)) := B.interiorGeometry
 
-theorem T2Interval.interiorGeometryOfFold_model {W : CompactCarrier.{u}} (B : T2Interval W) :
+theorem interiorGeometryOfFold_model {W : CompactCarrier.{u}} (B : T2Interval W) :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace
       B.presentation.cutCarrier.model ∞
       (M := B.presentation.cutCarrier.pieceInterior
@@ -255,4 +255,4 @@ theorem T2Interval.interiorGeometryOfFold_model {W : CompactCarrier.{u}} (B : T2
     B.interiorGeometryOfFold.model = B.interiorGeometry.model :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.T2Interval

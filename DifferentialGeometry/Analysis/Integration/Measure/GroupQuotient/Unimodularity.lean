@@ -12,10 +12,10 @@ public section
 noncomputable section
 
 open Set Function MeasureTheory MeasureTheory.Measure
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped ENNReal
 
-namespace DifferentialGeometry.LatticeMeasure
+namespace DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient
 
 section Group
 
@@ -67,7 +67,7 @@ theorem volume_isMulRightInvariant (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) [hfd : HasFundamentalDomain Γ (PO n 1)]
     (hcov : covolume Γ (PO n 1) ≠ ⊤) :
     IsMulRightInvariant (volume : Measure (PO n 1)) := by
-  let : Countable Γ := DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.countable_of_isDiscrete Γ disc
+  let : Countable Γ := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.countable_of_isDiscrete Γ disc
   let : InnerRegular (volume : Measure (PO n 1)) := by
     change InnerRegular (Measure.haar : Measure (PO n 1))
     infer_instance
@@ -78,4 +78,4 @@ theorem volume_isMulRightInvariant (Γ : Subgroup (PO n 1))
 
 end PO
 
-end DifferentialGeometry.LatticeMeasure
+end DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient

@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [MetricSpace X]
 
@@ -123,4 +123,4 @@ theorem selected_points_unit_interval :
       exact mem_closedBall_self (by norm_num))
   simpa only [mul_one] using h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

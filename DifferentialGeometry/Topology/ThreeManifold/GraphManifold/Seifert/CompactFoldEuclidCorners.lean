@@ -23,7 +23,7 @@ open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def innerRadial (p : ℕ) (a b r₀ d : ℝ) : ℝ :=
   (1 - timeCutoff a b d) * d ^ p / 2 + timeCutoff a b d * (3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀))
@@ -129,12 +129,12 @@ theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
   have := Analysis.Real.convex_comb_pos hτ0 hτ1 h2 h3
   linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -831,6 +831,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_r
 
 end DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

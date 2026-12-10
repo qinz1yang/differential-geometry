@@ -12,8 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH uP
@@ -24,10 +23,10 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
   [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-  {D : Fin (n + 1) → RealTimeInterval}
+  {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
 
 def finiteJointAction
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (T : ℝ) (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (a b : Fin (n + 1) → ℝ) (z : P × ℝ) : ℝ :=
   (∑ i : Fin n, lRegularizedAction (S i.castSucc) T
@@ -37,7 +36,7 @@ def finiteJointAction
 
 omit [I.Boundaryless] in
 theorem contDiffOn_finiteJointAction
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (a b : Fin (n + 1) → ℝ) {V : Set P} (hV : IsOpen V)
@@ -60,7 +59,7 @@ theorem contDiffOn_finiteJointAction
 
 theorem exists_finiteJointAction_endpoint_branch
     [FiniteDimensional ℝ P]
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T C : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (a b : Fin (n + 1) → ℝ) {V : Set P} (hV : IsOpen V) (h0 : (0 : P) ∈ V)
@@ -89,7 +88,7 @@ theorem exists_finiteJointAction_endpoint_branch
     ((hf last).contMDiffAt ((hV.prod (hK last)).mem_nhds ⟨h0, hb last⟩)).of_le
       (by norm_num)
   obtain ⟨hcenter, hloc⟩ :=
-    DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
       ((S last).metric (T - (b last) ^ 2)) q B hlast2 hexp
   let W : Set (P × ℝ) := V ×ˢ K last
   let U : Set (M last × ℝ) := hloc.localInverse.source ∩ hloc.localInverse ⁻¹' W

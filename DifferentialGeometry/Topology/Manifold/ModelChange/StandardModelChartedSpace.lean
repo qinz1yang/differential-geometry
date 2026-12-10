@@ -8,9 +8,9 @@ public section
 noncomputable section
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.Geometry.Topology (standardCharts standardDiffeomorph standard_mfld)
+open DifferentialGeometry.Topology.Manifold.ModelChange (standardCharts standardDiffeomorph standard_mfld)
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Manifold.ModelChange
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -24,4 +24,4 @@ theorem exists_standard_chartedSpace :
   · exact standard_mfld (I := I) (M := Q) (ContinuousLinearEquiv.refl ℝ E)
   · exact ⟨standardDiffeomorph (I := I) (M := Q) (ContinuousLinearEquiv.refl ℝ E)⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Manifold.ModelChange

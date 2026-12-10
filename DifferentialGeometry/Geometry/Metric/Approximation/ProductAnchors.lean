@@ -11,9 +11,9 @@ set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 theorem supplied_anchor_distance_error {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {q : X} {y₀ : Y} {ν : ℝ} (F : KleinerLottApprox q y₀ ν)
@@ -60,10 +60,10 @@ theorem supplied_positive_anchor_value_bound {X Y : Type*}
   apply abs_lt.mpr
   constructor <;> linarith
 
-end KleinerLottApprox
-end DifferentialGeometry.MetricGeometry
+end KleinerLottApproximation.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem comparison_cosine_long_anchor_scalar_bound
     {B s η A C D E l t u r v : ℝ}
@@ -142,9 +142,9 @@ private theorem comparison_cosine_long_anchor_scalar_bound
       div_le_div_of_nonneg_left (by positivity) hs0 hdenlo
     _ = 20 * B ^ 2 / s + 4 * η := by field_simp
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem comparison_cosine_opposite_anchor_scalar_bound {H s A C L : ℝ}
     (hH : 0 ≤ H) (hs : 2 * H < s)
@@ -180,9 +180,9 @@ private theorem comparison_cosine_opposite_anchor_scalar_bound {H s A C L : ℝ}
       _ = 32 * H / s := by field_simp; ring
   linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem product_positive_anchor_data {Y : Type*} [MetricSpace Y]
     (y₀ : Y) (x : WithLp 2 (ℝ × Y)) {B s : ℝ} (hs : 0 ≤ s)
@@ -203,7 +203,7 @@ private theorem product_positive_anchor_data {Y : Type*} [MetricSpace Y]
   · simpa only [WithLp.toLp_snd, abs_of_nonneg dist_nonneg] using hr
   · nlinarith only [hsq]
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 theorem supplied_positive_anchor_comparison_cosine_bound {X Y : Type*}
     [MetricSpace X] [MetricSpace Y] {q : X} {y₀ : Y} {ν R s : ℝ}
@@ -240,10 +240,10 @@ theorem supplied_positive_anchor_comparison_cosine_bound {X Y : Type*}
   convert hh using 1
   ring
 
-end KleinerLottApprox
-end DifferentialGeometry.MetricGeometry
+end KleinerLottApproximation.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 theorem supplied_negative_anchor_comparison_cosine_bound {X Y : Type*}
     [MetricSpace X] [MetricSpace Y] {q : X} {y₀ : Y} {ν R s : ℝ}
@@ -322,4 +322,4 @@ theorem supplied_opposite_anchor_comparison_cosine_bound {X Y : Type*}
     constructor <;> linarith
   exact comparison_cosine_opposite_anchor_scalar_bound (by linarith) hs hA hC hL
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

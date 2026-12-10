@@ -13,17 +13,17 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem trace_transfer_point {Hh : ObservedHistory.{u}} {f l f' l' : Fin (Hh.eventCount + 1)}
+theorem trace_transfer_point {Hh : EventData.ObservedHistory.{u}} {f l f' l' : Fin (Hh.eventCount + 1)}
     (hf : f = f') (hl : l = l') {hle : f ≤ l} {hle' : f' ≤ l'} {x : (Hh.stage l).Carrier}
-    {x' : (Hh.stage l').Carrier} (hx : HEq x x') (A : BackwardPointTrace Hh f l hle x)
+    {x' : (Hh.stage l').Carrier} (hx : HEq x x') (A : Surgery.Topology.BackwardPointTrace Hh f l hle x)
     (j : Fin (Hh.eventCount + 1)) (h1 : f' ≤ j) (h2 : j ≤ l') :
     (backwardPointTraceCast (hle' := hle') hf hl hx A).point j h1 h2 =
       A.point j (hf.le.trans h1) (h2.trans hl.ge) := by
@@ -33,10 +33,11 @@ theorem trace_transfer_point {Hh : ObservedHistory.{u}} {f l f' l' : Fin (Hh.eve
   rfl
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
+variable (K : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-theorem weighted_stage_rescale (j : Fin (K.eventCount + 1)) (t ρ : ℝ)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.weighted_stage_rescale (j : Fin (K.eventCount + 1)) (t ρ : ℝ)
     (z : (K.stage j).Carrier) :
     (ρ / Real.sqrt c) ^ 4 * normSq0S ((K.rescale c hc).toHistory.stageMetric j t) z 4
         (metricRm04At ((K.rescale c hc).toHistory.stageMetric j t) z) =
@@ -45,9 +46,9 @@ theorem weighted_stage_rescale (j : Fin (K.eventCount + 1)) (t ρ : ℝ)
   rw [K.rescale_stage_metric c hc j t]
   exact DifferentialGeometry.Geometry.Curvature.weighted_normSq0S_rm04_scaleMetric _ c hc ρ z
 
-theorem isRmControlled_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.isRmControlled_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
     {x : (K.toHistory.stageAt t).Carrier}
-    (tr : BackwardPointTrace K.toHistory (K.toHistory.activeStage a) (K.toHistory.activeStage t)
+    (tr : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage a) (K.toHistory.activeStage t)
       (K.toHistory.activeStage_mono hat) x) {ρ : ℝ} (hρ : tr.isRmControlled (hat := hat) ρ) :
     (K.seedTraceRescale hc hat tr).isRmControlled (hat := K.rescaleTime_mono hc hat)
       (ρ / Real.sqrt c) := by
@@ -90,12 +91,12 @@ theorem isRmControlled_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : 
   · have hf0 : K.toHistory.activeStage a ≤ i.castSucc := ha.ge.trans hf
     have hl0 : i.succ ≤ K.toHistory.activeStage t := hl.trans ht.le
     intro xS
-    refine (OrientedThreeStage.IncomingSlab.TerminalLimitMetric.weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc ρ xS _
+    refine (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc ρ xS _
       ?_).trans_le (hρ.2 i hf0 hl0)
     exact DifferentialGeometry.heq_of_opens_val ((K.toHistory.event i).incoming.rescale_terminalRegularOpen c hc)
       _ _ (hpt _ _ _ hf0 _)
 
-theorem hasSmallParabolicCurvature_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.hasSmallParabolicCurvature_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
     (p : (K.toHistory.stageAt t).Carrier) {r : ℝ}
     (h : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory t p r) :
     DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K.rescale c hc).toHistory (K.rescaleTime hc t)
@@ -109,7 +110,7 @@ theorem hasSmallParabolicCurvature_rescale (t : Icc (0 : ℝ) K.toHistory.horizo
     obtain ⟨x, rfl⟩ : ∃ x, K.castRescale hc t x = xS :=
       ⟨cast (congrArg (fun j => (K.stage j).Carrier) (K.activeStage_rescaleTime hc t)) xS,
         by
-          unfold castRescale
+          unfold Surgery.Topology.RetainedCoreHistory.castRescale
           exact (cast_cast _ _ _).trans (cast_eq _ _)⟩
     have hx : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p r := by
       have h1 : riemannianEDistOf ((K.rescale c hc).toHistory.stageMetric
@@ -132,23 +133,21 @@ theorem hasSmallParabolicCurvature_rescale (t : Icc (0 : ℝ) K.toHistory.horizo
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 
-theorem lateCoreAt_of_normalizedS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateCoreAt_of_normalizedS {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     (hPN : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -193,7 +192,7 @@ theorem lateCoreAt_of_normalizedS {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((F.tower.history n).toHistory.activeStage t) t) p (A * r) ∧
       ((k : ℝ) + 1) * (r ^ 2)⁻¹ ≤ metricScalarAt ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) x ∧
-      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
+      ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε := by
     intro k
@@ -249,7 +248,7 @@ theorem lateCoreAt_of_normalizedS {P : OrientedThreeStage.{u}} {g : P.Metric}
         ℝ) = ((F.tower.history (ind k)).rescaleTime (hc k) (Tn k) : ℝ) - 1 ^ 2 := fun k => by
     change (aSeed k : ℝ) / r k ^ 2 = (Tn k : ℝ) / r k ^ 2 - 1 ^ 2
     rw [hclock k, sub_div, div_self (hc k).ne', one_pow]
-  have hsel := ObservedHistory.selection_of_bad_sequence
+  have hsel := EventData.ObservedHistory.selection_of_bad_sequence
     (Kh := fun k => ((F.tower.history (ind k)).rescale (r k ^ 2) (hc k)).toHistory)
     (fun k => q.rescale (r k ^ 2) (hc k)) le_rfl le_rfl le_rfl
     (fun k => RetainedCoreHistory.neckRadius_rescale_antitone (hc k) hanti)
@@ -293,13 +292,13 @@ theorem lateCoreAt_of_normalizedS {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [le_sub_iff_add_le, le_div_iff₀ (hc k)]
   linarith [htime k]
 
-theorem canonicalLateCore_of_normalizedS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateCore_of_normalizedS {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     (hPN : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
+      let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →

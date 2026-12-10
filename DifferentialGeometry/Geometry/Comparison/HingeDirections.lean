@@ -12,7 +12,6 @@ open Set Filter Topology
 
 namespace Metric.MinimizingHinge
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X] {p q : X}
 
@@ -71,11 +70,11 @@ theorem germAngle_eq_dist_directions (H : MinimizingHinge p q) [HasAnglesAt H.ce
     H.germAngle κ = dist (H.leftRepresentative ha).direction (H.rightRepresentative hb).direction := by
   have hzero := (H.leftRepresentative ha).tendsto_comparisonAngle_dist_direction
     (H.rightRepresentative hb)
-  have hdiff := tendsto_comparisonAngleNegCurvature_sub_curvature_zero_of_radial
+  have hdiff := DifferentialGeometry.Geometry.Comparison.tendsto_comparisonAngleNegCurvature_sub_curvature_zero_of_radial
     hκ ha hb H.center (IccExtend dist_nonneg H.left) (IccExtend dist_nonneg H.right)
     (fun _ ht => H.left_radial ⟨ht.1.le, ht.2⟩)
     (fun _ ht => H.right_radial ⟨ht.1.le, ht.2⟩)
-  apply germComparisonAngle_eq_of_tendsto
+  apply DifferentialGeometry.Geometry.Comparison.germComparisonAngle_eq_of_tendsto
   simpa only [H.leftRepresentative_path ha, H.rightRepresentative_path hb,
     sub_add_cancel, zero_add] using hdiff.add hzero
 

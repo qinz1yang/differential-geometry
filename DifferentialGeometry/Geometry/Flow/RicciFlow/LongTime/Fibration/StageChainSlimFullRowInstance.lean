@@ -3,21 +3,21 @@ module
 public import DifferentialGeometry.Geometry.Collapse.Fibration.DihedralTinyCharts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
 
+open DifferentialGeometry.Geometry.Collapse
+
 public section
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] dihedralTinyMetricSpace
 
@@ -49,4 +49,4 @@ theorem full_row_dihedralTiny (Kj : ℕ) :
         StageChainWithAdjustmentBound.full_row
           (P := dihedralTinyZeroSublevelCharts β₂ γc Lmax σs ζ hβ) C hεr hK⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration

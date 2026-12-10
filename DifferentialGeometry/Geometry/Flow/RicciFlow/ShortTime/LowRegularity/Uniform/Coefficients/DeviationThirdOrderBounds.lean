@@ -9,20 +9,17 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Topology DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold Set Filter Topology ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis (norm_sq_add_le norm_sq_sub_le)
@@ -46,12 +43,12 @@ theorem phi_dev_h3_uniform
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
         ∀ (T T' : SmoothCcTensor g 0 2)
           {δ : ℝ} (_hδ_lt : δ < 1)
-          (hδ : gFibreOpBound g (ccTensorBilinSymm (I := I) g T) δ)
+          (hδ : gFibreOpBound g (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ)
           {δ' : ℝ} (_hδ'_lt : δ' < 1)
-          (hδ' : gFibreOpBound g (ccTensorBilinSymm (I := I) g T') δ')
+          (hδ' : gFibreOpBound g (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T') δ')
           {R : ℝ}, 0 ≤ R → R ≤ ρ →
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R →
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R →
           ∀ {s : ℝ}, 0 ≤ s → s ≤ 1 →
             (∀ x : M,
               riemannianFiberNormSq (I := I) (M := M) g 4 2 x
@@ -60,13 +57,13 @@ theorem phi_dev_h3_uniform
                     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g).toSection x) ≤
                 (C * R) ^ 2) ∧
               (∑ i ∈ Finset.range 4,
-                ‖iteratedCovGrad (I := I) g 4 2 i
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i
                   (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g
                       (metricPerturbationPath (I := I) g T T' hδ hδ' s) -
                     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g)‖ ^ 2) ≤
                 (C *
-                  (‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ +
-                    ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T'‖)) ^ 2 := by
+                  (‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ +
+                    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T'‖)) ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, h⟩ :=
     exists_principalDefect_path_bound (I := I) (M := M) gBase
       (exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
@@ -79,18 +76,18 @@ theorem phi_dev_h3_uniform
     traceHessianCoeff (I := I) (M := M) g g₁ -
       traceHessianCoeff (I := I) (M := M) g g
   let DRs : SmoothCcTensor g 4 2 :=
-    ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g₁ -
-      ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g
+    Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g₁ -
+      Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g
   let Dev : SmoothCcTensor g 4 2 :=
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g₁ -
       deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
   let ρA : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
+    traceHessianSlotPerm⁻¹ * DeTurckLie.deTurckLieSecondOrderDivSlotPermA
   let ρAT : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
+    traceHessianSlotPerm⁻¹ * DeTurckLie.deTurckLieSecondOrderDivSlotPermATranspose
   have hdev_eq : Dev =
-      reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρA +
-        reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρAT -
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρA +
+        DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρAT -
           (DRs + DRs) := by
     dsimp [Dev, DTHs, DRs]
     rw [deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g g₁,
@@ -106,6 +103,6 @@ theorem phi_dev_h3_uniform._proof_1_2 {E : Type*}
     (i : ℕ) (hi4 : i < 4) : ¬ i + 1 ≤ 4 → False :=
   fun h => h (Nat.succ_le_of_lt hi4)
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients
 
 end

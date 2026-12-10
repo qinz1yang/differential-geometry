@@ -20,39 +20,37 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem slab_ricci_inner_jointCont {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    {S : DifferentialGeometry.RicciFlow.SolutionFamily (I := ThreeModel) (M := P.Carrier)}
+theorem slab_ricci_inner_jointCont {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)}
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S D) {J : Set ℝ} (hJ : J ⊆ D.carrier) :
-    Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel P.Carrier =>
+    Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier =>
       ricciTensor (S.metric q.1.1) q.2.proj q.2.2 q.2.2) ∧
-    Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel P.Carrier =>
+    Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier =>
       (S.metric q.1.1).inner q.2.proj q.2.2 q.2.2) :=
   DifferentialGeometry.RicciFlow.continuous_ricci_inner_of_smooth_metricFamily
-    (I := ThreeModel) (M := P.Carrier) S hS hJ
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) S hS hJ
 
-theorem ricci_jointly_continuous (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
+theorem ricci_jointly_continuous (K : EventData.ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     {J : Set ℝ} (hJ : J ⊆ K.stageDomain j) (hlt : ∀ r ∈ J, r < K.horizon) :
-    Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel (K.stage j).Carrier =>
+    Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage j).Carrier =>
       ricciTensor (K.stageMetric j q.1.1) q.2.proj q.2.2 q.2.2) ∧
-    Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel (K.stage j).Carrier =>
+    Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage j).Carrier =>
       (K.stageMetric j q.1.1).inner q.2.proj q.2.2 q.2.2) := by
   cases j using Fin.lastCases with
   | last =>
     have hdom : K.stageDomain (Fin.last K.eventCount) =
         Icc (K.time (Fin.last K.eventCount)) K.horizon := by
       ext τ
-      exact ObservedHistory.mem_stageDomain_last K τ
+      exact EventData.ObservedHistory.mem_stageDomain_last K τ
     by_cases h : K.time (Fin.last K.eventCount) < K.horizon
     · have hm : ∀ τ, K.stageMetric (Fin.last K.eventCount) τ = (K.finalSlab h).flow.metric τ :=
-        fun τ => ObservedHistory.stageMetric_last_of_lt (H := K) (h := h) τ
+        fun τ => EventData.ObservedHistory.stageMetric_last_of_lt (H := K) (h := h) τ
       simp only [hm]
       exact slab_ricci_inner_jointCont (K.finalSlab h).equation (J := J)
         (fun r hr => by rw [hdom] at hJ; exact hJ hr)
@@ -61,14 +59,14 @@ theorem ricci_jointly_continuous (K : ObservedHistory.{u}) (j : Fin (K.eventCoun
         have h1 := hJ hr
         rw [hdom] at h1
         exact h (lt_of_le_of_lt h1.1 (hlt r hr))
-      have hc : ∀ f : {r : ℝ // r ∈ J} × TangentBundle ThreeModel
+      have hc : ∀ f : {r : ℝ // r ∈ J} × TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (K.stage (Fin.last K.eventCount)).Carrier → ℝ, Continuous f := fun f =>
         continuous_iff_continuousAt.mpr (fun q => absurd q.1.2 (hempty q.1.1))
       exact ⟨hc _, hc _⟩
   | cast i =>
     have hdom : K.stageDomain i.castSucc = Ico (K.time i.castSucc) (K.time i.succ) := by
-      rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
-    simp only [ObservedHistory.stageMetric_castSucc_apply]
+      rw [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc]
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact slab_ricci_inner_jointCont (K.event i).incoming.equation (J := J)
       (fun r hr => by rw [hdom] at hJ; exact hJ hr)
 
@@ -84,20 +82,18 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem defect_open_stage (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
+theorem defect_open_stage (K : EventData.ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     {s s' : ℝ} (hss' : s < s') (hdom : Icc s s' ⊆ K.stageDomain j)
     (hlt : ∀ r ∈ Icc s s', r < K.horizon) {η : ℝ} (hη : 0 < η) (T : Set (K.stage j).Carrier)
-    (h0 : ∀ z ∈ T, ∀ V : TangentSpace ThreeModel z, DefectAt K j z V (η / 2) s) :
+    (h0 : ∀ z ∈ T, ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z, DefectAt K j z V (η / 2) s) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ s' - s ∧
-      ∀ r ∈ Icc s (s + ε), ∀ z ∈ T, ∀ V : TangentSpace ThreeModel z, DefectAt K j z V η r := by
+      ∀ r ∈ Icc s (s + ε), ∀ z ∈ T, ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z, DefectAt K j z V η r := by
   obtain ⟨hR, hG⟩ := ricci_jointly_continuous K j hdom hlt
   refine DifferentialGeometry.Geometry.Metric.uniform_quadratic_bound_of_compact (K.stageMetric j s)
     (fun r x V => (K.stageMetric j r).inner x V V)
@@ -108,16 +104,16 @@ theorem defect_open_stage (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     simp only [map_smul, smul_apply, smul_eq_mul]
     ring
 
-theorem defectAll_of_stage (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem defectAll_of_stage (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η r : ℝ} {j : Fin (K.eventCount + 1)}
     (hact : actS K r = j)
     (h : ∀ (h : j0 ≤ j), ∀ x ∈ B, ∀ z : (K.stage j).Carrier, TrackedAt K h J x z →
-      ∀ V : TangentSpace ThreeModel z, DefectAt K j z V η r) :
+      ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z, DefectAt K j z V η r) :
     DefectAllAt K j0 J B η r := by
   subst hact
   exact h
 
-theorem hopen (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem hopen (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η t : ℝ} (hη : 0 < η) (ht0 : 0 < t)
     (h2t : 2 * t ≤ K.horizon) :
     ∀ s ∈ Ico t (2 * t), WeakAt K j0 J B (η / 2) s →

@@ -44,14 +44,11 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
@@ -68,7 +65,7 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_bound
         (d : normalizedDatum g x₀ δ k),
         metricDerivENormSupOn {x : insertionBall δ⁻¹ | ‖(x : NormalizedInsertionNorm.E3)‖ ≤ transitionEnd + D} m
           (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
-          (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) <
+          (Neck.metric.restrictOpen (insertionBall δ⁻¹)) (Neck.metric.restrictOpen (insertionBall δ⁻¹)) <
           ENNReal.ofReal (C * (δ + Real.sqrt δ)) := by
   obtain ⟨C, hC, hbound⟩ := exists_insertedMetric_ball_error_bound A hA D hD m
   refine ⟨C, hC, ?_⟩
@@ -129,7 +126,7 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_lt
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
         metricDerivENormSupOn {x : insertionBall δ⁻¹ | ‖(x : NormalizedInsertionNorm.E3)‖ ≤ transitionEnd + D} m
           (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
-          (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) <
+          (Neck.metric.restrictOpen (insertionBall δ⁻¹)) (Neck.metric.restrictOpen (insertionBall δ⁻¹)) <
           ENNReal.ofReal ε := by
   obtain ⟨C, hC, hb⟩ := exists_normalizedDatum_insertedMetric_ball_error_bound A hA D hD m
   obtain ⟨δ₀, hδ₀, hδ₀half, hmod⟩ := exists_pos_precision_for_bound A hA D hD C ε hε

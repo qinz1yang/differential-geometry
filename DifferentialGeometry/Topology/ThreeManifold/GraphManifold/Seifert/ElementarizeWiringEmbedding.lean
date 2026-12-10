@@ -59,11 +59,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Core
 
-variable {B : CompactSurface.{u}} (D : BaseMorseData B)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} (D : BaseMorseData B)
 
 theorem isImmersionAtOfComplement_ambientChart_val (y : D.core.Carrier) :
     IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞
@@ -88,12 +88,12 @@ theorem isImmersionAtOfComplement_ambientChart_val (y : D.core.Carrier) :
   exact h1.symm.trans h2
 
 theorem isInteriorPoint_core_val (y : D.core.Carrier) :
-    (SurfaceModel.model B.kind).IsInteriorPoint y.val :=
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint y.val :=
   D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le y.2)
 
-theorem exists_translation_surfaceModel (k : SurfaceModel) :
+theorem exists_translation_surfaceModel (k : Geometrization.GraphPresentation.SurfaceModel) :
     ∃ v : EuclideanSpace ℝ (Fin 2), v ≠ 0 ∧
-      ∀ u, u ∈ range (SurfaceModel.model k) ↔ u + v ∈ range (SurfaceModel.model k) := by
+      ∀ u, u ∈ range (Geometrization.GraphPresentation.SurfaceModel.model k) ↔ u + v ∈ range (Geometrization.GraphPresentation.SurfaceModel.model k) := by
   cases k with
   | closed =>
     refine ⟨EuclideanSpace.single 0 1, ?_, fun u => ?_⟩
@@ -110,11 +110,11 @@ theorem exists_translation_surfaceModel (k : SurfaceModel) :
       rw [range_modelWithCornersEuclideanHalfSpace]
       simp
 
-theorem isSmoothEmbedding_val_comp_of_core {k : SurfaceModel} {X : Type u} [TopologicalSpace X]
-    [ChartedSpace (SurfaceModel.Space k) X] [IsManifold (SurfaceModel.model k) ∞ X]
+theorem isSmoothEmbedding_val_comp_of_core {k : Geometrization.GraphPresentation.SurfaceModel} {X : Type u} [TopologicalSpace X]
+    [ChartedSpace (Geometrization.GraphPresentation.SurfaceModel.Space k) X] [IsManifold (Geometrization.GraphPresentation.SurfaceModel.model k) ∞ X]
     {g : X → D.core.Carrier}
-    (hg : IsSmoothEmbedding (SurfaceModel.model k) (SurfaceModel.model D.core.kind) ∞ g) :
-    IsSmoothEmbedding (SurfaceModel.model k) (SurfaceModel.model B.kind) ∞
+    (hg : IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model k) (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ g) :
+    IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model k) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
       (fun x => (g x).val) := by
   refine ⟨?_, Topology.IsEmbedding.subtypeVal.comp hg.isEmbedding⟩
   obtain ⟨F, _hFadd, _hFspace, hF⟩ := hg.isImmersion
@@ -138,4 +138,4 @@ theorem isSmoothEmbedding_val_comp_of_core {k : SurfaceModel} {X : Type u} [Topo
 
 end Core
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

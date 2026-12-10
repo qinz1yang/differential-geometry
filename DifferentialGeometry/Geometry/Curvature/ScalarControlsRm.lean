@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -48,7 +48,7 @@ private theorem scalarControlsRm_firstTrace
     algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
       (g := g) (Rm04 := metricRm04 g)
       (hRm04 := (metricCurvatureSections g).rm04Realizes) B
-  have hinv : MetricInverseInBasis g x B delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis g x B delta3 :=
     orthonormal_invBasis3 g B hB
   have hRicFirst : RicciRealizesRm04FirstTraceAt
       (metricRicciAt g x) (metricRm04At g x) delta3 B :=
@@ -72,12 +72,12 @@ private theorem scalarControlsRm_ricci_nonneg
       algebraicCurvatureOperatorNonnegativeCone) :
     RicciNonnegAt (I := I) (metricRicciAt g x) := by
   classical
-  have hinv : MetricInverseInBasis g x B delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis g x B delta3 :=
     orthonormal_invBasis3 g B hB
   have hcoord (i : Fin 3) :
-      B.coord i = tangentFlatLinear (I := I) g x (B i) := by
+      B.coord i = DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x (B i) := by
     ext v
-    simpa [delta3, tangentFlatLinear_apply] using
+    simpa [delta3, DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply] using
       (basis_coord_eq_sum_inv_inner (I := I) g B delta3 hinv i v)
   intro v
   have htrace : metricRicciAt g x (vec2 (I := I) v v) =
@@ -97,10 +97,10 @@ theorem normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (hRm : metricAlgebraicCurvatureTensorAt g x ∈
       algebraicCurvatureOperatorNonnegativeCone) :
-    normSq0S g x 4 (metricRm04 g x) ≤ 100 ^ 2 * (metricScalarAt g x) ^ 2 := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04 g x) ≤ 100 ^ 2 * (metricScalarAt g x) ^ 2 := by
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
   obtain ⟨B, hB⟩ := exists_orthonormalBasisAt g x hdimx
-  have hinv : MetricInverseInBasis g x B delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis g x B delta3 :=
     orthonormal_invBasis3 g B hB
   have hsymm : RicciSymAt (I := I) (metricRicciAt g x) :=
     ricciSym_of_basis B (metricRicciAt g x)
@@ -121,15 +121,15 @@ theorem metricRicciAt_le_scalar_of_unit_of_ricci_nonnegative
       metricScalarAt (I := I) (M := M) g x := by
   classical
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
   let : InnerProductSpace ℝ (TangentSpace I x) :=
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have huInner : Inner.inner ℝ u u = 1 := by
-    calc Inner.inner ℝ u u = D.inner u u := MetricFiberData.toCore_inner D u u
-      _ = g.inner x u u := TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) u u
+    calc Inner.inner ℝ u u = D.inner u u := DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D u u
+      _ = g.inner x u u := DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) u u
       _ = 1 := hu
   have huON : Orthonormal ℝ ((↑) : ({u} : Set (TangentSpace I x)) → TangentSpace I x) := by
     rw [orthonormal_iff_ite]
@@ -145,11 +145,11 @@ theorem metricRicciAt_le_scalar_of_unit_of_ricci_nonnegative
   have hbu : basis iu = u := by rw [hbasis]
   have hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
-    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x)]
     change D.inner (basis i) (basis j) = _
-    rw [← MetricFiberData.toCore_inner D]
+    rw [← DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D]
     exact orthonormal_iff_ite.mp orthBasis.orthonormal i j
-  have hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := s)) := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := s)) := by
     have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
     simpa [identityInvMetric, diagonalInvMetric] using h i j

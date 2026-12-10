@@ -14,39 +14,38 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem hasDerivAt_lRegularizedAction_tail_eq_endpoint_inner
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T c b : ℝ) (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
     (hgeo : IsLRegularizedGeodesicOn S D T (f 0) (uIcc c b))
     (hfix : ∀ u, f u c = f 0 c) :
     HasDerivAt (fun u ↦ lRegularizedAction S T (f u) c b)
       ((S.metric (T - b ^ 2)).inner (f 0 b)
-        (lVelocity (I := I) (fun u ↦ f u b) 0)
-        (lVelocity (I := I) (f 0) b)) 0 := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u b) 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b)) 0 := by
   have ht : ∀ s ∈ uIcc c b, T - s ^ 2 ∈ D.regular := fun s hs ↦ (hgeo s hs).1
-  have hzero : lVelocity (I := I) (fun u ↦ f u c) 0 = 0 := by
+  have hzero : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u c) 0 = 0 := by
     have heq : (fun u ↦ f u c) = fun _ ↦ f 0 c := funext hfix
-    rw [heq, lVelocity, mfderiv_const]
+    rw [heq, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   have heuler : ∀ s ∈ uIcc c b,
       lRegularizedEulerPair S T (f 0) s
-        (lVelocity (I := I) (fun u ↦ f u s) 0) = 0 := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0) = 0 := by
     intro s hs
     simp only [lRegularizedEulerPair]
     rw [(hgeo s hs).2.2.2, sub_self, map_zero]
   have hint : (∫ s in c..b,
       lRegularizedEulerPair S T (f 0) s
-        (lVelocity (I := I) (fun u ↦ f u s) 0)) = 0 := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u s) 0)) = 0 := by
     calc
       _ = ∫ _s in c..b, (0 : ℝ) :=
         intervalIntegral.integral_congr fun s hs ↦ heuler s hs
@@ -55,7 +54,7 @@ private theorem hasDerivAt_lRegularizedAction_tail_eq_endpoint_inner
   simpa only [hzero, map_zero, zero_apply, hint, sub_zero] using hfirst
 
 theorem redLength_upper_support_of_fixed_germ_variation
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b : ℝ) {c : ℝ} (hc : 0 < c) (hcb : c < b)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hmin : lRegularizedAction S T alpha 0 b = lCost S T (alpha 0) (alpha b) (b ^ 2))
@@ -65,7 +64,7 @@ theorem redLength_upper_support_of_fixed_germ_variation
     (hfix : ∀ u, f u =ᶠ[𝓝 c] alpha)
     (hback : ∀ s ∈ Icc (0 : ℝ) b, T - s ^ 2 ∈ D.carrier)
     (hRm : ∃ B : ℝ, ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
         (S.metric t) y 4 (S.rm04 t y) ≤ B) :
     let phi : ℝ → ℝ := fun u ↦
       (lRegularizedAction S T alpha 0 c + lRegularizedAction S T (f u) c b) / (2 * b)
@@ -74,8 +73,8 @@ theorem redLength_upper_support_of_fixed_germ_variation
       (∀ u, redLength S T (alpha 0) (f u b) (b ^ 2) ≤ phi u) ∧
       HasDerivAt phi
         ((S.metric (T - b ^ 2)).inner (f 0 b)
-          (lVelocity (I := I) (fun u ↦ f u b) 0)
-          (lVelocity (I := I) (f 0) b) / (2 * b)) 0 := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u b) 0)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b) / (2 * b)) 0 := by
   classical
   have hb : 0 < b := hc.trans hcb
   have hcentral : lRegularizedAction S T (f 0) c b =
@@ -156,7 +155,7 @@ theorem redLength_upper_support_of_fixed_germ_variation
     convert (hd.const_add (lRegularizedAction S T alpha 0 c)).div_const (2 * b) using 1
 
 theorem exists_redLength_upper_support_of_fixed_germ_variation
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b : ℝ) {c : ℝ} (hc : 0 < c) (hcb : c < b)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hmin : lRegularizedAction S T alpha 0 b = lCost S T (alpha 0) (alpha b) (b ^ 2))
@@ -166,14 +165,14 @@ theorem exists_redLength_upper_support_of_fixed_germ_variation
     (hfix : ∀ u, f u =ᶠ[𝓝 c] alpha)
     (hback : ∀ s ∈ Icc (0 : ℝ) b, T - s ^ 2 ∈ D.carrier)
     (hRm : ∃ B : ℝ, ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ B) :
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ B) :
     ∃ phi : ℝ → ℝ,
       phi 0 = redLength S T (alpha 0) (alpha b) (b ^ 2) ∧
       (∀ u, redLength S T (alpha 0) (f u b) (b ^ 2) ≤ phi u) ∧
       HasDerivAt phi
         ((S.metric (T - b ^ 2)).inner (f 0 b)
-          (lVelocity (I := I) (fun u ↦ f u b) 0)
-          (lVelocity (I := I) (f 0) b) / (2 * b)) 0 := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u b) 0)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b) / (2 * b)) 0 := by
   refine ⟨fun u ↦
     (lRegularizedAction S T alpha 0 c + lRegularizedAction S T (f u) c b) / (2 * b), ?_⟩
   exact (redLength_upper_support_of_fixed_germ_variation (I := I) S hS T b hc hcb

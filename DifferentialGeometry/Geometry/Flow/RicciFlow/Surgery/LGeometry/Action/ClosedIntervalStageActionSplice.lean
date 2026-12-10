@@ -12,7 +12,8 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -29,9 +30,9 @@ theorem exists_regularizedExtendedAction_eq_add
       ∀ y : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - s ^ 2)) y)
     (alpha : (j : H.StageInterval middle last) → ℝ → (H.stage j.val).Carrier)
     (beta : (j : H.StageInterval first middle) → ℝ → (H.stage j.val).Carrier)
-    (hAlpha : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (alpha j)
+    (hAlpha : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (alpha j)
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T w j.val))
-    (hBeta : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (beta j)
+    (hBeta : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (beta j)
       (H.regularizedStageStart T w j.val) (H.regularizedStageEnd T v j.val))
     (hmatch : alpha ⟨middle, le_rfl, hml⟩ w = beta ⟨middle, hfm, le_rfl⟩ w)
     (hAlphaNodes : ∀ (i : Fin H.eventCount) (hf : middle ≤ i.castSucc) (hl : i.succ ≤ last),
@@ -51,7 +52,7 @@ theorem exists_regularizedExtendedAction_eq_add
     (hBetaAction : H.regularizedExtendedAction first middle T B w v beta =
       ((Aold : ℝ) : WithTop ℝ)) :
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) ∧
       gamma ⟨last, hfm.trans hml, le_rfl⟩ u = alpha ⟨last, hml, le_rfl⟩ u ∧
       gamma ⟨first, le_rfl, hfm.trans hml⟩ v = beta ⟨first, le_rfl, hfm⟩ v ∧
@@ -141,12 +142,12 @@ theorem exists_regularizedExtendedAction_eq_add
   have hLeEnd : w ≤ H.regularizedStageEnd T v middle := by
     simpa only [hStartMiddle] using
       (H.regularizedStage_bounds hw hwv hMiddleIcc hlower ⟨middle, hfm, le_rfl⟩).2.1
-  have hMiddleAC : Manifold.absolutelyContinuousOnInterval ThreeModel
+  have hMiddleAC : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((Iic w).piecewise (alpha ⟨middle, le_rfl, hml⟩) (beta ⟨middle, hfm, le_rfl⟩))
       (H.regularizedStageStart T u middle) (H.regularizedStageEnd T v middle) := by
     obtain ⟨eta, heta, hEta, _, _, _, _⟩ :=
       Manifold.exists_absolutelyContinuousOnInterval_piecewise_of_le
-        (I := ThreeModel) (M := (H.stage middle).Carrier)
+        (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage middle).Carrier)
         (L := fun _ _ => 0) (hL := fun _ _ _ _ => rfl)
         (a := H.regularizedStageStart T u middle) (b := w)
         (c := H.regularizedStageEnd T v middle)
@@ -156,7 +157,7 @@ theorem exists_regularizedExtendedAction_eq_add
         intervalIntegrable_const intervalIntegrable_const hmatch
     subst eta
     exact hEta
-  have hGammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+  have hGammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) := by
     rintro ⟨j, hj⟩
     rcases lt_trichotomy j middle with hjm | heq | hmj
@@ -316,4 +317,4 @@ theorem exists_regularizedExtendedAction_eq_add
     rw [Finset.sum_add_distrib, hNewSum, hOldSum, hAlphaAction, hBetaAction]
     rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

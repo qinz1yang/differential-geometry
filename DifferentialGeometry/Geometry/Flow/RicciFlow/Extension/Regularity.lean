@@ -19,8 +19,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -35,10 +33,6 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 
-open DifferentialGeometry.Integral
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -59,7 +53,7 @@ theorem metricVariationEquationOn_of_pde
         (Set.Ici a) t) :
     MetricVariationEquationOn (I := I)
       ({ metric := g } :
-        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen a b hab) := by
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) := by
   intro t x X Y
   have ht : (t : ℝ) ∈ Set.Ioo a b := t.2
   have htmem : (t : ℝ) ∈ Set.Ico a b := Set.Ioo_subset_Ico_self ht
@@ -68,10 +62,10 @@ theorem metricVariationEquationOn_of_pde
       (Set.Ico a b) (t : ℝ) :=
     (hpde (t : ℝ) htmem x X Y).mono Set.Ico_subset_Ici_self
   simpa [MetricVariationEquationOn,
-    DifferentialGeometry.RicciFlow.MetricConnectionFamilyVariationEquationOn,
-    SolutionFamily.family, RicciAtFamily.toTensorField, SolutionFamily.ricciAt,
-    SolutionFamily.ricciAt,
-    DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen,
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyVariationEquationOn,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen,
     metricRicciAt_apply_eq_ricciTensor] using h
 
 omit [I.Boundaryless] in
@@ -81,7 +75,7 @@ theorem solutionOn_of_joint [I.Boundaryless]
     (hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hpde : ∀ t ∈ Set.Ico a b, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivWithinAt (fun s : ℝ => (g s).inner x v w)
@@ -89,21 +83,21 @@ theorem solutionOn_of_joint [I.Boundaryless]
         (Set.Ici a) t) :
     IsSolutionOn (I := I)
       ({ metric := g } :
-        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen a b hab) := by
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) := by
   have hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     fun x₀ i j => (hjoint x₀ i j).mono (Set.prod_mono_left Set.Ioo_subset_Ico_self)
   have hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     fun x₀ i j => (hjoint x₀ i j).continuousOn
   refine
-    { smoothMetric := metricFamilySmoothOn_of_chartGram (I := I) g hab hsmooth hcont
+    { smoothMetric := DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_chartGram (I := I) g hab hsmooth hcont
       smoothConnection := ?_
       equation := metricVariationEquationOn_of_pde (I := I) g hab hpde
       scalarCont := ?_
@@ -113,59 +107,59 @@ theorem solutionOn_of_joint [I.Boundaryless]
       ricciNormSpace := ?_
       ricciNormGrad := ?_ }
   · intro t
-    simpa [SolutionFamily.family, SolutionFamily.connection,
-      DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt]
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
+      DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.connectionAt]
       using leviCivitaConnection_contMDiffCovariantDerivative (I := I) (g (t : ℝ))
   · exact (DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint (I := I) g (Set.Ico a b) hjoint).congr
       (fun _ _ => rfl)
   · intro K t ht hK x
-    simpa [SolutionFamily.scalar] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
       (scalarTime_of_joint (I := I) g (Set.Ico a b) (uniqueDiffOn_Ico a b) hjoint t
         (hK ht) x).mono hK
-  · refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
+  · refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
       (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
         (I := I) g (Set.Ico a b) hjoint).1
       (fun t _ x => ?_)
-    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
-  · refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
+  · refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
       (DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint (I := I) g (Set.Ico a b) hjoint)
       (fun t _ x => ?_)
-    simp only [SolutionFamily.rm04, metricRm04_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply]
   · intro t ht x
-    have h := (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := M)
+    have h := (DifferentialGeometry.Geometry.Connection.MetricTrace.contMDiff_normSq_twoTensor (I := I) (M := M)
       (g (t : ℝ)) (metricRicci (I := I) (M := M) (g (t : ℝ)))).mdifferentiableAt
       (by simp) (x := x)
     refine h.congr_of_eventuallyEq ?_
     filter_upwards with y
-    simp only [ricciNorm,
-      SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicci_apply]
   · intro t ht x
     have hs : ContMDiff I 𝓘(ℝ, ℝ) ∞
-        (ricciNorm (I := I)
-          ({ metric := g } : SolutionFamily (I := I) (M := M)) (t : ℝ)) := by
-      refine (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := M)
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
+          ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ)) := by
+      refine (DifferentialGeometry.Geometry.Connection.MetricTrace.contMDiff_normSq_twoTensor (I := I) (M := M)
         (g (t : ℝ)) (metricRicci (I := I) (M := M) (g (t : ℝ)))).congr ?_
       intro y
-      simp only [ricciNorm,
-        SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
+      simp only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicci_apply]
     exact gradientFun_mdiffAt (I := I) (g (t : ℝ)) hs x
 
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem isSolutionOn_of_metric_extension
     {α omega b : ℝ} (hαb : α < b) (hαω : α < omega)
     (g_ext : ℝ → SmoothRiemannianMetric I M)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen α omega hαω))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen α omega hαω))
     (hagree : ∀ s : ℝ, s < omega → g_ext s = S.metric s)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
         (Set.Ioo α b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
         (Set.Ico α b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hpde : ∀ t ∈ Set.Ico α b, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivWithinAt (fun s : ℝ => (g_ext s).inner x v w)
@@ -173,15 +167,15 @@ theorem isSolutionOn_of_metric_extension
         (Set.Ici α) t) :
     IsSolutionOn (I := I)
       ({ metric := g_ext } :
-        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen α b hαb) := by
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closedOpen α b hαb) := by
   have hnormSmooth (t : ℝ) : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (ricciNorm (I := I)
-        ({ metric := g_ext } : SolutionFamily (I := I) (M := M)) t) := by
-    refine (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := M)
+      (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
+        ({ metric := g_ext } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) t) := by
+    refine (DifferentialGeometry.Geometry.Connection.MetricTrace.contMDiff_normSq_twoTensor (I := I) (M := M)
       (g_ext t) (metricRicci (I := I) (M := M) (g_ext t))).congr ?_
     intro y
-    simp only [ricciNorm,
-      SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicci_apply]
   refine
     { smoothMetric := ?_
       smoothConnection := ?_
@@ -192,7 +186,7 @@ theorem isSolutionOn_of_metric_extension
       rm04Cont := ?_
       ricciNormSpace := ?_
       ricciNormGrad := ?_ }
-  · exact metricFamilySmoothOn_of_chartGram (I := I) g_ext hαb hsmooth hcont
+  · exact DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_chartGram (I := I) g_ext hαb hsmooth hcont
   · intro t
     exact leviCivitaConnection_contMDiffCovariantDerivative (I := I) (g_ext (t : ℝ))
   · exact metricVariationEquationOn_of_pde (I := I) g_ext hαb hpde
@@ -249,42 +243,42 @@ theorem isSolutionOn_of_metric_extension
           ⟨hα, (hKsub htK).2⟩ x
     exact hmain.mono hKsub
   · have hinterior :
-        DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+        DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
           (Set.Ioo α b) (fun t x => metricRicciAt (I := I) (g_ext t) x) :=
       DifferentialGeometry.Geometry.Curvature.ricciCont_interior_of_chartGram (I := I) g_ext α b hsmooth
     have hhalf :
-        DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+        DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
           (Set.Ico α omega) (fun t x => metricRicciAt (I := I) (g_ext t) x) := by
-      refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
+      refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
         hS.ricciCont (fun t ht x => ?_)
       have h : g_ext t = S.metric t := hagree t ht.2
-      simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt, h]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, h]
     have hglued :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.of_union_closedOpen
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_union_closedOpen
         (I := I) (M := M) (a := α) (c := omega) (b := b) hαω hhalf hinterior
-    refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
+    refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
       hglued (fun t _ x => ?_)
-    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   · have hinterior :
-        DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
+        DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
           (Set.Ioo α b)
           (fun t x => DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (g_ext t) x) :=
       DifferentialGeometry.Geometry.Curvature.rm04Cont_interior_of_chartGram (I := I) g_ext α b hsmooth
     have hhalf :
-        DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
+        DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
           (Set.Ico α omega)
           (fun t x => DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (g_ext t)
             x) := by
-      refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
+      refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
         hS.rm04Cont (fun t ht x => ?_)
       have h : g_ext t = S.metric t := hagree t ht.2
-      simp only [SolutionFamily.rm04, metricRm04_apply, h]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply, h]
     have hglued :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.of_union_closedOpen
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_union_closedOpen
         (I := I) (M := M) (a := α) (c := omega) (b := b) hαω hhalf hinterior
-    refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
+    refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
       hglued (fun t _ x => ?_)
-    simp only [SolutionFamily.rm04, metricRm04_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply]
   · intro t ht x
     exact (hnormSmooth (t : ℝ)).mdifferentiableAt (by simp) (x := x)
   · intro t ht x

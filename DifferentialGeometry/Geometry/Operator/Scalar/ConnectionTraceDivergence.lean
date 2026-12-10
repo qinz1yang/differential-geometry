@@ -7,10 +7,8 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceAlgeb
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 
 set_option autoImplicit false
 
@@ -19,10 +17,9 @@ namespace DifferentialGeometry.Geometry.Operator
 noncomputable section
 
 open Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped _root_.Manifold ContDiff
 
 variable {M : Type*}
@@ -43,16 +40,16 @@ private theorem gInvFun_mdifferentiableAt
     (g : SmoothRiemannianMetric I M)
     (x : M) (i j : CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I 𝓘(Real, Real) (gInvFun (I := I) g x i j) x :=
-  (gInvComp_contMDiffAt (I := I) g x i j).mdifferentiableAt (by norm_num)
+  (MetricCompatibility.gInvComp_contMDiffAt (I := I) g x i j).mdifferentiableAt (by norm_num)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private theorem compFun_mdifferentiableAt
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (x : M) (p i j : CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I 𝓘(Real, Real) (compFun (I := I) A x p i j) x :=
-  (tensorRS_eval_constInChart_coordinateFrame_contMDiffAt
+  (NablaComponents.TensorRS.tensorRS_eval_constInChart_coordinateFrame_contMDiffAt
     (𝕜 := Real) (I := I) (M := M) A x
     (fun _ : Fin 1 => p)
     (fun q : Fin 2 => if q = 0 then i else j)).mdifferentiableAt (by norm_num)
@@ -60,7 +57,7 @@ private theorem compFun_mdifferentiableAt
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private theorem compFun_center
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (x : M) (p i j : CoordinateIdx (𝕜 := Real) E) :
     compFun (I := I) A x p i j x =
@@ -73,7 +70,7 @@ private theorem compFun_center
     change IsManifold I ∞ M
     infer_instance
   have hconst :
-      Tensor0SSpace.constInChart (𝕜 := Real) (E := E) (H := H)
+      TensorField.Tensor0SSpace.constInChart (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 1 x
           ((continuousMultilinearMapBasis
             (𝕜 := Real) (F := E) (Module.finBasis Real E) 1)
@@ -81,7 +78,7 @@ private theorem compFun_center
         basisTensor0S (I := I)
           (coordinateFrameAtBasis (I := I) x (coordinateFrameAt_mem (I := I) x))
           (fun _ : Fin 1 => p) :=
-    DifferentialGeometry.Tensor.Coordinates.constInChart_basisTensor0S_coordFrame
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.constInChart_basisTensor0S_coordFrame
       (𝕜 := Real) (I := I) (M := M) (r := 1) x (coordinateFrameAt_mem (I := I) x)
       (fun _ : Fin 1 => p)
   rw [compFun]
@@ -94,17 +91,17 @@ private theorem gInvFun_center
     (g : SmoothRiemannianMetric I M)
     (x : M) (i j : CoordinateIdx (𝕜 := Real) E) :
     gInvFun (I := I) g x i j x =
-      inverseMetricFlatModelInChartComponent (I := I) g x i j (extChartAt I x x) := rfl
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j (extChartAt I x x) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private theorem connTraceCoeff_one_center
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (x : M) (p : CoordinateIdx (𝕜 := Real) E) :
     (coordinateFrameAt_isLocalFrame_one (I := I) x).coeff p x
-        ((DifferentialGeometry.Tensor.RSTensor.connTraceField (I := I) g A).toFun x) =
+        ((DifferentialGeometry.Geometry.Connection.MetricTrace.connTraceField (I := I) g A).toFun x) =
       ∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
           gInvFun (I := I) g x i j x * compFun (I := I) A x p i j x := by
@@ -128,15 +125,15 @@ omit [SigmaCompactSpace M] in
 private theorem connTraceRawDiv_eq_productSum
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (x : M)
     (hcov : cov = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
     (hGamma : ∀ d a k : CoordinateIdx (𝕜 := Real) E,
-      christoffelSymbolInFrame cov
+      Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k =
-      christoffelSymbolInFrame cov
+      Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x a d k) :
     connTraceRawDiv (I := I) g A x =
@@ -154,17 +151,17 @@ private theorem connTraceRawDiv_eq_productSum
             ∑ j : CoordinateIdx (𝕜 := Real) E,
               gInvFun (I := I) g x i j x * compFun (I := I) A x p i j x) *
             (∑ a : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame cov
+              Connection.christoffelSymbolInFrame cov
                 (coordinateFrameAt (I := I) x)
                 (coordinateFrameAt_isLocalFrame_one (I := I) x) x p a a)) := by
   classical
-  set Z := DifferentialGeometry.Tensor.RSTensor.connTraceField (I := I) g A with hZ
+  set Z := DifferentialGeometry.Geometry.Connection.MetricTrace.connTraceField (I := I) g A with hZ
   have hbridge :=
     DifferentialGeometry.Geometry.Connection.divergence_g_eq_coordinateFrame_covariant_divergence
       (I := I) g Z x
   have hrawdef :
       connTraceRawDiv (I := I) g A x =
-        DifferentialGeometry.Integral.DivergenceTheorem.divergenceG (I := I) g Z x := rfl
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g Z x := rfl
   rw [hrawdef, hbridge]
   subst hcov
   rw [Finset.sum_add_distrib]
@@ -219,14 +216,14 @@ private theorem connTraceRawDiv_eq_productSum
     calc
       (∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ l : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+          Connection.christoffelSymbolInFrame (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x p l p *
             (coordinateFrameAt_isLocalFrame_one (I := I) x).coeff l x (Z.toFun x))
           =
         ∑ l : CoordinateIdx (𝕜 := Real) E,
           (∑ p : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame
+            Connection.christoffelSymbolInFrame
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x p l p) *
@@ -244,13 +241,13 @@ private theorem connTraceRawDiv_eq_productSum
             ∑ j : CoordinateIdx (𝕜 := Real) E,
               gInvFun (I := I) g x i j x * compFun (I := I) A x p i j x) *
             (∑ a : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame
+              Connection.christoffelSymbolInFrame
                 (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
                 (coordinateFrameAt (I := I) x)
                 (coordinateFrameAt_isLocalFrame_one (I := I) x) x p a a) := by
           exact symmetric_trace_sum_mul
             (fun p a k =>
-              christoffelSymbolInFrame
+              Connection.christoffelSymbolInFrame
                 (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
                 (coordinateFrameAt (I := I) x)
                 (coordinateFrameAt_isLocalFrame_one (I := I) x) x p a k)
@@ -267,7 +264,7 @@ theorem connTraceRaw_eq_gamma
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     (g : SmoothRiemannianMetric I M)
     (hcov : cov = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (nablaChristoffelVariation :
       M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
@@ -275,10 +272,10 @@ theorem connTraceRaw_eq_gamma
     (x : M)
     (hzero :
       ∀ d i j : CoordinateIdx (𝕜 := Real) E,
-        inverseMetricCovDerivForMetricCompInFrame
+        MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame
           (I := I)
           (fun y : M => fun a b : CoordinateIdx (𝕜 := Real) E =>
-            inverseMetricFlatModelInChartComponent (I := I) g x a b
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x a b
               (extChartAt I x y))
           cov (coordinateFrameAt (I := I) x)
           (coordinateFrameAt_isLocalFrame_one (I := I) x)
@@ -288,7 +285,7 @@ theorem connTraceRaw_eq_gamma
         mvfderiv (I := I) (compFun (I := I) A x k i j) x
             (coordinateFrameAt (I := I) x d x) +
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame cov
+            Connection.christoffelSymbolInFrame cov
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k *
               componentRS (I := I)
@@ -297,7 +294,7 @@ theorem connTraceRaw_eq_gamma
                 (A x) (fun _ : Fin 1 => a)
                 (fun q : Fin 2 => if q = 0 then i else j)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame cov
+            Connection.christoffelSymbolInFrame cov
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
               componentRS (I := I)
@@ -306,7 +303,7 @@ theorem connTraceRaw_eq_gamma
                 (A x) (fun _ : Fin 1 => k)
                 (fun q : Fin 2 => if q = 0 then a else j)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame cov
+            Connection.christoffelSymbolInFrame cov
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
               componentRS (I := I)
@@ -315,10 +312,10 @@ theorem connTraceRaw_eq_gamma
                 (A x) (fun _ : Fin 1 => k)
                 (fun q : Fin 2 => if q = 0 then i else a)))
     (hGamma : ∀ d a k : CoordinateIdx (𝕜 := Real) E,
-      christoffelSymbolInFrame cov
+      Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k =
-      christoffelSymbolInFrame cov
+      Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x a d k) :
     connTraceRawDiv (I := I) g A x =
@@ -346,7 +343,7 @@ theorem connTraceRaw_eq_gamma
   set Gamma : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
       CoordinateIdx (𝕜 := Real) E -> Real :=
     fun d a c =>
-      christoffelSymbolInFrame cov
+      Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a c with hGammaDef
   have hUtrace :=
@@ -371,16 +368,16 @@ theorem connTraceRaw_of_components
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     (g : SmoothRiemannianMetric I M)
     (hcov : cov = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
-    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (nablaChristoffelVariation :
       M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
         CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
     (hzero : ∀ x : M, ∀ d i j : CoordinateIdx (𝕜 := Real) E,
-      inverseMetricCovDerivForMetricCompInFrame
+      MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame
         (I := I)
         (fun y : M => fun a b : CoordinateIdx (𝕜 := Real) E =>
-          inverseMetricFlatModelInChartComponent (I := I) g x a b
+          MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x a b
             (extChartAt I x y))
         cov (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x)
@@ -390,7 +387,7 @@ theorem connTraceRaw_of_components
         mvfderiv (I := I) (compFun (I := I) A x k i j) x
             (coordinateFrameAt (I := I) x d x) +
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame cov
+            Connection.christoffelSymbolInFrame cov
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k *
               componentRS (I := I)
@@ -399,7 +396,7 @@ theorem connTraceRaw_of_components
                 (A x) (fun _ : Fin 1 => a)
                 (fun q : Fin 2 => if q = 0 then i else j)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame cov
+            Connection.christoffelSymbolInFrame cov
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
               componentRS (I := I)
@@ -408,7 +405,7 @@ theorem connTraceRaw_of_components
                 (A x) (fun _ : Fin 1 => k)
                 (fun q : Fin 2 => if q = 0 then a else j)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame cov
+            Connection.christoffelSymbolInFrame cov
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
               componentRS (I := I)
@@ -417,10 +414,10 @@ theorem connTraceRaw_of_components
                 (A x) (fun _ : Fin 1 => k)
                 (fun q : Fin 2 => if q = 0 then i else a)))
     (hGamma : ∀ x : M, ∀ d a k : CoordinateIdx (𝕜 := Real) E,
-      christoffelSymbolInFrame cov
+      Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k =
-      christoffelSymbolInFrame cov
+      Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x)
         (coordinateFrameAt_isLocalFrame_one (I := I) x) x a d k) :
     ∀ x : M,

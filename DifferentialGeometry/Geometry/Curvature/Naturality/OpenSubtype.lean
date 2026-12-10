@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.O
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -221,7 +220,7 @@ theorem metricCov_restrictOpen_apply_section
         (restrictOpenTangentField (I := I) U (fun y : M => Y y)) x)
         (restrictOpenTangentField (I := I) U (fun y : M => X y) x) =
       (metricCov (I := I) (M := M) g (fun y : M => Y y) (x : M)) (X (x : M)) := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq (g.restrictOpen (I := I) U)
+  apply LeviCivita.Koszul.eq_of_inner_eq (g.restrictOpen (I := I) U)
   intro ζ
   let ζM : TangentSpace I (x : M) := ζ
   obtain ⟨Z, hZx⟩ :=

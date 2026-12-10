@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 @[expose] public section
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Hyperboloid
 
@@ -44,7 +44,7 @@ theorem riemannianVolumeMeasure_ball_eq_of_center (x y : Hyperboloid E) (r : ℝ
 
 theorem riemannianVolumeMeasure_ball_pos (x : Hyperboloid E) {r : ℝ} (hr : 0 < r) :
     0 < riemannianVolumeMeasure 𝓘(ℝ, E) (Hyperboloid E) riemannianMetric (Metric.ball x r) := by
-  let _ := Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure (riemannianMetric (E := E))
+  let _ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (riemannianMetric (E := E))
   exact Metric.measure_ball_pos
     (riemannianVolumeMeasure 𝓘(ℝ, E) (Hyperboloid E) riemannianMetric) x hr
 

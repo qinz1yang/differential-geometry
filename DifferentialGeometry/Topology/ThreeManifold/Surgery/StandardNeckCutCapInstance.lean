@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckCutCapInstance
 
 universe u
 
@@ -20,9 +20,9 @@ abbrev NeckE3 := EuclideanSpace ℝ (Fin 3)
 
 abbrev NeckE4 := EuclideanSpace ℝ (Fin 4)
 
-def neckLastCoord (z : Sphere 3) : ℝ := (z.1 : NeckE4).ofLp (Fin.last 3)
+def neckLastCoord (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) : ℝ := (z.1 : NeckE4).ofLp (Fin.last 3)
 
-def neckInitCoord (z : Sphere 3) : NeckE3 :=
+def neckInitCoord (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) : NeckE3 :=
   WithLp.toLp 2 fun i : Fin 3 => (z.1 : NeckE4).ofLp i.castSucc
 
 private theorem toLp_snocR_ofLp_last {n : ℕ} (f : Fin n → ℝ) (a : ℝ) :
@@ -33,11 +33,11 @@ private theorem toLp_snocR_ofLp_castSucc {n : ℕ} (f : Fin n → ℝ) (a : ℝ)
     (WithLp.toLp 2 (snocR f a)).ofLp i.castSucc = f i := by
   rw [WithLp.ofLp_toLp, snocR_castSucc]
 
-private theorem norm_neckLastCoord (z : Sphere 3) : ‖(z.1 : NeckE4)‖ = 1 := by
+private theorem norm_neckLastCoord (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) : ‖(z.1 : NeckE4)‖ = 1 := by
   have h := z.2
   rwa [Metric.mem_sphere, dist_eq_norm, sub_zero] at h
 
-private theorem norm_sq_neckLastCoord_le (z : Sphere 3) : neckLastCoord z ^ 2 ≤ 1 := by
+private theorem norm_sq_neckLastCoord_le (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) : neckLastCoord z ^ 2 ≤ 1 := by
   have h1 : ‖(z.1 : NeckE4)‖ ^ 2 = ∑ i : Fin 4, ((z.1 : NeckE4).ofLp i) ^ 2 := by
     rw [EuclideanSpace.norm_sq_eq]
     simp [Real.norm_eq_abs, sq_abs]
@@ -54,7 +54,7 @@ private theorem norm_sq_neckLastCoord_le (z : Sphere 3) : neckLastCoord z ^ 2 �
   rw [hz] at h3
   exact h3
 
-private theorem norm_sq_neckInitCoord (z : Sphere 3) :
+private theorem norm_sq_neckInitCoord (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :
     ‖neckInitCoord z‖ ^ 2 = 1 - neckLastCoord z ^ 2 := by
   have h1 : ‖(z.1 : NeckE4)‖ ^ 2 = ∑ i : Fin 4, ((z.1 : NeckE4).ofLp i) ^ 2 := by
     rw [EuclideanSpace.norm_sq_eq]
@@ -90,7 +90,7 @@ private theorem one_four_le_abs_neckLastCoord_of_mem_core
   have hvpos : 0 < ‖neckInitCoord z.1‖ := by
     have h2 : 0 < ‖neckInitCoord z.1‖ ^ 2 := by rw [hvnorm]; nlinarith [hc.1, hc.2]
     nlinarith [norm_nonneg (neckInitCoord z.1)]
-  set y : Sphere 2 :=
+  set y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 :=
     ⟨(‖neckInitCoord z.1‖)⁻¹ • neckInitCoord z.1, by
       rw [Metric.mem_sphere, dist_eq_norm, sub_zero, norm_smul, Real.norm_eq_abs,
         abs_of_nonneg (inv_nonneg.mpr (norm_nonneg _))]
@@ -121,7 +121,7 @@ private theorem one_four_le_abs_neckLastCoord_of_mem_core
     ⟨(y, ⟨t, htmem⟩), htlt, htube⟩
   exact z.2 (Set.mem_iUnion.mpr ⟨PUnit.unit, hmem⟩)
 
-private theorem mem_core_iff (z : Sphere 3) :
+private theorem mem_core_iff (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :
     z ∈ standardNeckTubeSystem.core ↔ 1 / 4 ≤ |neckLastCoord z| := by
   constructor
   · intro hz
@@ -138,16 +138,16 @@ private theorem mem_core_iff (z : Sphere 3) :
       linarith
     linarith
 
-private theorem continuous_neckLastCoord : Continuous fun z : Sphere 3 => neckLastCoord z := by
-  have h : (fun z : Sphere 3 => neckLastCoord z) =
-      fun z : Sphere 3 => EuclideanSpace.proj (Fin.last 3) (z.1 : NeckE4) := by
+private theorem continuous_neckLastCoord : Continuous fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 => neckLastCoord z := by
+  have h : (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 => neckLastCoord z) =
+      fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 => EuclideanSpace.proj (Fin.last 3) (z.1 : NeckE4) := by
     funext z
     rfl
   rw [h]
   exact (EuclideanSpace.proj (Fin.last 3)).continuous.comp continuous_subtype_val
 
 private theorem isClosed_core : IsClosed standardNeckTubeSystem.core := by
-  have hset : standardNeckTubeSystem.core = {z : Sphere 3 | 1 / 4 ≤ |neckLastCoord z|} :=
+  have hset : standardNeckTubeSystem.core = {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 | 1 / 4 ≤ |neckLastCoord z|} :=
     Set.ext fun z => mem_core_iff z
   rw [hset]
   exact isClosed_Ici.preimage (continuous_abs.comp continuous_neckLastCoord)
@@ -216,7 +216,7 @@ private theorem isOpen_coreUpper : IsOpen coreUpper := by
   rw [hcompl]
   exact isClosed_coreLower.isOpen_compl
 
-def neckCoreInclusion (x : standardNeckTubeSystem.core) : Sphere 3 ⊕ Sphere 3 :=
+def neckCoreInclusion (x : standardNeckTubeSystem.core) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 :=
   if neckLastCoord x.1 ≤ -(1 / 4) then Sum.inl x.1 else Sum.inr x.1
 
 private theorem neckCoreInclusion_of_mem_lower {x : standardNeckTubeSystem.core}
@@ -267,17 +267,17 @@ theorem isEmbedding_neckCoreInclusion : Topology.IsEmbedding neckCoreInclusion :
     isCompact_iff_compactSpace.mp isClosed_core.isCompact
   exact (continuous_neckCoreInclusion.isClosedEmbedding injective_neckCoreInclusion).isEmbedding
 
-private theorem norm_le_one_of_mem_closedBall (v : Topology.Manifold.ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
+private theorem norm_le_one_of_mem_closedBall (v : Topology.Manifold.ThreeBall) : ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ 1 := by
   have h := v.2
   rwa [Metric.mem_closedBall, dist_eq_norm, sub_zero] at h
 
-private theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ Topology.Manifold.ThreeBall := by
+private theorem mem_threeBall_of_norm_le {v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ Topology.Manifold.ThreeBall := by
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
   exact h
 
 def capRadius : ℝ := Real.sqrt (5 / 3)
 
-def capW (v : Topology.Manifold.ThreeBall) : NeckE3 := capRadius • (v : ThreeSpace)
+def capW (v : Topology.Manifold.ThreeBall) : NeckE3 := capRadius • (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
 
 def capDen (v : Topology.Manifold.ThreeBall) : ℝ := 1 + ‖capW v‖ ^ 2
 
@@ -291,13 +291,13 @@ private theorem capRadius_sq : capRadius ^ 2 = 5 / 3 := by
 private theorem capRadius_pos : 0 < capRadius := Real.sqrt_pos.mpr (by norm_num)
 
 private theorem norm_capW_sq (v : Topology.Manifold.ThreeBall) :
-    ‖capW v‖ ^ 2 = 5 / 3 * ‖(v : ThreeSpace)‖ ^ 2 := by
+    ‖capW v‖ ^ 2 = 5 / 3 * ‖(v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ^ 2 := by
   rw [capW, norm_smul, mul_pow, capRadius, Real.norm_of_nonneg (Real.sqrt_nonneg _),
     Real.sq_sqrt (by norm_num)]
 
 private theorem norm_capW_sq_le (v : Topology.Manifold.ThreeBall) : ‖capW v‖ ^ 2 ≤ 5 / 3 := by
   rw [norm_capW_sq]
-  nlinarith [norm_nonneg (v : ThreeSpace), norm_le_one_of_mem_closedBall v]
+  nlinarith [norm_nonneg (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), norm_le_one_of_mem_closedBall v]
 
 private theorem capDen_pos (v : Topology.Manifold.ThreeBall) : 0 < capDen v := by
   rw [capDen]
@@ -351,13 +351,13 @@ private theorem norm_capPoint (side : Bool) (v : Topology.Manifold.ThreeBall) : 
   rw [h3, norm_capU_sq_add_capC_sq v] at h2
   nlinarith [norm_nonneg (capPoint side v)]
 
-def standardNeckCapFun (side : Bool) (v : Topology.Manifold.ThreeBall) : Sphere 3 :=
+def standardNeckCapFun (side : Bool) (v : Topology.Manifold.ThreeBall) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 :=
   ⟨capPoint side v, by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
     exact norm_capPoint side v⟩
 
 private theorem continuous_capW : Continuous fun v : Topology.Manifold.ThreeBall => capW v := by
-  have h : (fun v : Topology.Manifold.ThreeBall => capW v) = fun v : Topology.Manifold.ThreeBall => capRadius • (v : ThreeSpace) := by
+  have h : (fun v : Topology.Manifold.ThreeBall => capW v) = fun v : Topology.Manifold.ThreeBall => capRadius • (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
     funext v
     rw [capW]
   rw [h]
@@ -381,7 +381,7 @@ private theorem continuous_capU_coord (i : Fin 3) :
   rw [h]
   have hw : Continuous fun v : Topology.Manifold.ThreeBall => (capW v).ofLp i := by
     have h2 : (fun v : Topology.Manifold.ThreeBall => (capW v).ofLp i) =
-        fun v : Topology.Manifold.ThreeBall => capRadius * ((v : ThreeSpace).ofLp i) := by
+        fun v : Topology.Manifold.ThreeBall => capRadius * ((v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).ofLp i) := by
       funext v
       rw [capW]
       rfl
@@ -417,7 +417,7 @@ theorem continuous_capPoint (side : Bool) : Continuous (capPoint side) := by
     · simp only [ite_true]
       exact continuous_capC.neg
 
-def standardNeckCap (side : Bool) : C(Topology.Manifold.ThreeBall, Sphere 3) :=
+def standardNeckCap (side : Bool) : C(Topology.Manifold.ThreeBall, DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :=
   ⟨standardNeckCapFun side, (continuous_capPoint side).subtype_mk _⟩
 
 private theorem standardNeckCap_apply (side : Bool) (v : Topology.Manifold.ThreeBall) :
@@ -471,7 +471,7 @@ private theorem injective_capPoint (side : Bool) : Function.Injective (capPoint 
       field_simp
       exact div_self (capDen_ne_zero w)
     simpa [smul_smul, hc, one_smul] using h2
-  have hv : (v : ThreeSpace) = (w : ThreeSpace) := by
+  have hv : (v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = (w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
     have h1 := congrArg (fun u : NeckE3 => capRadius⁻¹ • u) hW
     have hc : capRadius⁻¹ * capRadius = 1 :=
       inv_mul_cancel₀ (ne_of_gt capRadius_pos)
@@ -486,7 +486,7 @@ private theorem isEmbedding_standardNeckCapFun (side : Bool) :
     Topology.IsEmbedding (standardNeckCapFun side) := by
   have hc : CompactSpace Topology.Manifold.ThreeBall := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
   have hcont : Continuous (standardNeckCapFun side) :=
-    show Continuous fun v : Topology.Manifold.ThreeBall => (⟨capPoint side v, _⟩ : Sphere 3) from
+    show Continuous fun v : Topology.Manifold.ThreeBall => (⟨capPoint side v, _⟩ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) from
       (continuous_capPoint side).subtype_mk _
   exact (hcont.isClosedEmbedding (injective_standardNeckCapFun side)).isEmbedding
 
@@ -503,7 +503,7 @@ private theorem capSign_eq_lastCoord (side : Bool) (v : Topology.Manifold.ThreeB
     (if side then -capC v else capC v) = capSign side * capC v := by
   cases side <;> simp [capSign]
 
-private theorem self_toLp_snocR (z : Sphere 3) :
+private theorem self_toLp_snocR (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :
     z.1 = WithLp.toLp 2 (snocR (fun i : Fin 3 => (z.1 : NeckE4).ofLp i.castSucc)
       ((z.1 : NeckE4).ofLp (Fin.last 3))) := by
   apply WithLp.ofLp_injective 2
@@ -513,7 +513,7 @@ private theorem self_toLp_snocR (z : Sphere 3) :
   · intro j
     rw [toLp_snocR_ofLp_castSucc]
 
-private theorem exists_standardNeckCapFun_eq (side : Bool) {z : Sphere 3}
+private theorem exists_standardNeckCapFun_eq (side : Bool) {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3}
     (hz : -(1 / 4) ≤ capSign side * neckLastCoord z) :
     ∃ v : Topology.Manifold.ThreeBall, standardNeckCapFun side v = z := by
   set s : ℝ := capSign side with hsdef
@@ -602,7 +602,7 @@ private theorem exists_standardNeckCapFun_eq (side : Bool) {z : Sphere 3}
 
 private theorem range_standardNeckCapFun_false :
     Set.range (standardNeckCapFun false) =
-      {z : Sphere 3 | -(1 / 4) ≤ neckLastCoord z} := by
+      {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 | -(1 / 4) ≤ neckLastCoord z} := by
   ext z
   constructor
   · rintro ⟨v, rfl⟩
@@ -614,7 +614,7 @@ private theorem range_standardNeckCapFun_false :
 
 private theorem range_standardNeckCapFun_true :
     Set.range (standardNeckCapFun true) =
-      {z : Sphere 3 | neckLastCoord z ≤ 1 / 4} := by
+      {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 | neckLastCoord z ≤ 1 / 4} := by
   ext z
   constructor
   · rintro ⟨v, rfl⟩
@@ -626,39 +626,39 @@ private theorem range_standardNeckCapFun_true :
   · intro hz
     exact exists_standardNeckCapFun_eq true (by simpa [capSign] using hz)
 
-private theorem coe_coreBoundarySphere (b : standardNeckTubeSystem.Boundary) (y : Sphere 2) :
-    ((standardNeckTubeSystem.coreBoundarySphere b y : standardNeckTubeSystem.core) : Sphere 3) =
+private theorem coe_coreBoundarySphere (b : standardNeckTubeSystem.Boundary) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
+    ((standardNeckTubeSystem.coreBoundarySphere b y : standardNeckTubeSystem.core) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) =
       standardNeckTubeFun (y, TubeSystem.boundaryLevel b.2) := rfl
 
 private theorem neckLastCoord_coreBoundarySphere (b : standardNeckTubeSystem.Boundary)
-    (y : Sphere 2) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     neckLastCoord ((standardNeckTubeSystem.coreBoundarySphere b y :
-      standardNeckTubeSystem.core) : Sphere 3) = (TubeSystem.boundaryLevel b.2 : ℝ) / 4 := by
+      standardNeckTubeSystem.core) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) = (TubeSystem.boundaryLevel b.2 : ℝ) / 4 := by
   rw [coe_coreBoundarySphere]
   exact tubeMap_lastCoord (y, TubeSystem.boundaryLevel b.2)
 
-private theorem norm_sphereToThreeBall (y : Sphere 2) :
-    ‖(Topology.Manifold.sphereToThreeBall y : ThreeSpace)‖ = 1 := by
+private theorem norm_sphereToThreeBall (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
+    ‖(Topology.Manifold.sphereToThreeBall y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = 1 := by
   have h := y.2
   rwa [Metric.mem_sphere, dist_eq_norm, sub_zero] at h
 
-private theorem norm_coe_sphereTwo (y : Sphere 2) : ‖(y : ThreeSpace)‖ = 1 := by
+private theorem norm_coe_sphereTwo (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : ‖(y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ = 1 := by
   have h := y.2
   rwa [Metric.mem_sphere, dist_eq_norm, sub_zero] at h
 
 private theorem ofLp_smul_apply (c : ℝ) (x : NeckE3) (j : Fin 3) :
     (c • x).ofLp j = c * x.ofLp j := rfl
 
-private theorem capW_sphereToThreeBall (y : Sphere 2) :
-    capW (Topology.Manifold.sphereToThreeBall y) = capRadius • (y : ThreeSpace) := rfl
+private theorem capW_sphereToThreeBall (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
+    capW (Topology.Manifold.sphereToThreeBall y) = capRadius • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := rfl
 
-private theorem norm_capW_sphereToThreeBall (y : Sphere 2) :
+private theorem norm_capW_sphereToThreeBall (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ‖capW (Topology.Manifold.sphereToThreeBall y)‖ ^ 2 = 5 / 3 := by
   rw [capW_sphereToThreeBall, norm_smul, mul_pow,
     Real.norm_of_nonneg (le_of_lt capRadius_pos), capRadius_sq, norm_coe_sphereTwo]
   ring
 
-private theorem capC_sphereToThreeBall (y : Sphere 2) :
+private theorem capC_sphereToThreeBall (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     capC (Topology.Manifold.sphereToThreeBall y) = -(1 / 4) := by
   rw [capC, capDen, norm_capW_sphereToThreeBall]
   norm_num
@@ -671,13 +671,13 @@ private theorem three_quarters_capRadius : (3 / 4) * capRadius = Real.sqrt (15 /
   rw [show (15 : ℝ) / 16 = ((3 / 4) * Real.sqrt (5 / 3)) ^ 2 from hsq.symm,
     Real.sqrt_sq (by positivity)]
 
-private theorem capU_sphereToThreeBall (y : Sphere 2) :
-    capU (Topology.Manifold.sphereToThreeBall y) = Real.sqrt (15 / 16) • (y : ThreeSpace) := by
+private theorem capU_sphereToThreeBall (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
+    capU (Topology.Manifold.sphereToThreeBall y) = Real.sqrt (15 / 16) • (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
   have hcoef : 2 / (1 + 5 / 3 : ℝ) = 3 / 4 := by norm_num
   rw [capU, capW_sphereToThreeBall, capDen, norm_capW_sphereToThreeBall, hcoef,
     smul_smul, three_quarters_capRadius]
 
-private theorem standardNeckCapFun_sphereToThreeBall (side : Bool) (y : Sphere 2) :
+private theorem standardNeckCapFun_sphereToThreeBall (side : Bool) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     standardNeckCapFun side (Topology.Manifold.sphereToThreeBall y) =
       standardNeckTubeFun (y, TubeSystem.boundaryLevel side) := by
   apply Subtype.ext
@@ -704,24 +704,24 @@ private theorem standardNeckCapFun_sphereToThreeBall (side : Bool) (y : Sphere 2
     rw [hsqrt, ofLp_smul_apply]
 
 private theorem coreBoundarySphere_false_lastCoord (a : standardNeckTubeSystem.Index)
-    (y : Sphere 2) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     neckLastCoord ((standardNeckTubeSystem.coreBoundarySphere (a, false) y :
-      standardNeckTubeSystem.core) : Sphere 3) = -(1 / 4) := by
+      standardNeckTubeSystem.core) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) = -(1 / 4) := by
   rw [neckLastCoord_coreBoundarySphere]
   norm_num [TubeSystem.boundaryLevel]
 
 private theorem coreBoundarySphere_true_lastCoord (a : standardNeckTubeSystem.Index)
-    (y : Sphere 2) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     neckLastCoord ((standardNeckTubeSystem.coreBoundarySphere (a, true) y :
-      standardNeckTubeSystem.core) : Sphere 3) = 1 / 4 := by
+      standardNeckTubeSystem.core) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) = 1 / 4 := by
   rw [neckLastCoord_coreBoundarySphere]
   norm_num [TubeSystem.boundaryLevel]
 
 private theorem exists_coreBoundarySphere_eq_of_lastCoord_eq
-    (a : standardNeckTubeSystem.Index) (side : Bool) {z : Sphere 3}
+    (a : standardNeckTubeSystem.Index) (side : Bool) {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3}
     (hz : neckLastCoord z = if side then (1 : ℝ) / 4 else -(1 / 4)) :
-    ∃ y : Sphere 2, ((standardNeckTubeSystem.coreBoundarySphere (a, side) y :
-      standardNeckTubeSystem.core) : Sphere 3) = z := by
+    ∃ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ((standardNeckTubeSystem.coreBoundarySphere (a, side) y :
+      standardNeckTubeSystem.core) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) = z := by
   have hc : neckLastCoord z = (TubeSystem.boundaryLevel side : ℝ) / 4 := by
     rw [hz]
     cases side <;> norm_num [TubeSystem.boundaryLevel]
@@ -730,7 +730,7 @@ private theorem exists_coreBoundarySphere_eq_of_lastCoord_eq
     cases side <;> norm_num [TubeSystem.boundaryLevel]
   have hnorm : ‖neckInitCoord z‖ = Real.sqrt (15 / 16) := by
     rw [← hinit, Real.sqrt_sq (norm_nonneg _)]
-  set y : Sphere 2 :=
+  set y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 :=
     ⟨(Real.sqrt (15 / 16))⁻¹ • neckInitCoord z, by
       rw [Metric.mem_sphere, dist_eq_norm, sub_zero, norm_smul,
         Real.norm_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)), hnorm]
@@ -754,26 +754,26 @@ private theorem exists_coreBoundarySphere_eq_of_lastCoord_eq
       congr 1
       cases side <;> norm_num [TubeSystem.boundaryLevel]
     rw [hsqrt]
-    have hy : (y : ThreeSpace) = (Real.sqrt (15 / 16))⁻¹ • neckInitCoord z := rfl
+    have hy : (y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = (Real.sqrt (15 / 16))⁻¹ • neckInitCoord z := rfl
     rw [hy, ofLp_smul_apply]
     have hne : Real.sqrt (15 / 16) ≠ 0 := by positivity
     rw [← mul_assoc, mul_inv_cancel₀ hne, one_mul]
     rfl
 
 private theorem mem_coreLower_coreBoundarySphere_false (a : standardNeckTubeSystem.Index)
-    (y : Sphere 2) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     standardNeckTubeSystem.coreBoundarySphere (a, false) y ∈ coreLower :=
   le_of_eq (coreBoundarySphere_false_lastCoord a y)
 
 private theorem mem_coreUpper_coreBoundarySphere_true (a : standardNeckTubeSystem.Index)
-    (y : Sphere 2) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     standardNeckTubeSystem.coreBoundarySphere (a, true) y ∈ coreUpper :=
   le_of_eq (coreBoundarySphere_true_lastCoord a y)
 
 private theorem range_neckCoreInclusion :
     Set.range neckCoreInclusion =
-      (Sum.inl '' {z : Sphere 3 | neckLastCoord z ≤ -(1 / 4)}) ∪
-        (Sum.inr '' {z : Sphere 3 | 1 / 4 ≤ neckLastCoord z}) := by
+      (Sum.inl '' {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 | neckLastCoord z ≤ -(1 / 4)}) ∪
+        (Sum.inr '' {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 | 1 / 4 ≤ neckLastCoord z}) := by
   ext x
   constructor
   · rintro ⟨x₀, rfl⟩
@@ -806,16 +806,16 @@ private theorem range_neckCoreInclusion :
         simp only [coreLower, Set.mem_ofPred_eq]
         linarith [hz]), hzx]
 
-def standardNeckCapInl : C(Topology.Manifold.ThreeBall, Sphere 3 ⊕ Sphere 3) :=
+def standardNeckCapInl : C(Topology.Manifold.ThreeBall, DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :=
   ⟨fun v => Sum.inl (standardNeckCapFun false v),
     continuous_inl.comp (standardNeckCap false).continuous⟩
 
-def standardNeckCapInr : C(Topology.Manifold.ThreeBall, Sphere 3 ⊕ Sphere 3) :=
+def standardNeckCapInr : C(Topology.Manifold.ThreeBall, DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :=
   ⟨fun v => Sum.inr (standardNeckCapFun true v),
     continuous_inr.comp (standardNeckCap true).continuous⟩
 
 def standardNeckCapSum (b : standardNeckTubeSystem.Boundary) :
-    C(Topology.Manifold.ThreeBall, Sphere 3 ⊕ Sphere 3) :=
+    C(Topology.Manifold.ThreeBall, DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) :=
   if b.2 then standardNeckCapInr else standardNeckCapInl
 
 private theorem standardNeckCapSum_false :
@@ -837,16 +837,16 @@ private theorem standardNeckCapSum_true_apply (v : Topology.Manifold.ThreeBall) 
   rfl
 
 private theorem range_standardNeckCapInl :
-    Set.range (standardNeckCapInl : Topology.Manifold.ThreeBall → Sphere 3 ⊕ Sphere 3) =
-      Sum.inl '' {z : Sphere 3 | -(1 / 4) ≤ neckLastCoord z} := by
-  have h : (standardNeckCapInl : Topology.Manifold.ThreeBall → Sphere 3 ⊕ Sphere 3) =
+    Set.range (standardNeckCapInl : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) =
+      Sum.inl '' {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 | -(1 / 4) ≤ neckLastCoord z} := by
+  have h : (standardNeckCapInl : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) =
       Sum.inl ∘ standardNeckCapFun false := rfl
   rw [h, Set.range_comp, range_standardNeckCapFun_false]
 
 private theorem range_standardNeckCapInr :
-    Set.range (standardNeckCapInr : Topology.Manifold.ThreeBall → Sphere 3 ⊕ Sphere 3) =
-      Sum.inr '' {z : Sphere 3 | neckLastCoord z ≤ 1 / 4} := by
-  have h : (standardNeckCapInr : Topology.Manifold.ThreeBall → Sphere 3 ⊕ Sphere 3) =
+    Set.range (standardNeckCapInr : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) =
+      Sum.inr '' {z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 | neckLastCoord z ≤ 1 / 4} := by
+  have h : (standardNeckCapInr : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) =
       Sum.inr ∘ standardNeckCapFun true := rfl
   rw [h, Set.range_comp, range_standardNeckCapFun_true]
 
@@ -866,7 +866,7 @@ theorem isEmbedding_standardNeckCapSum (b : standardNeckTubeSystem.Boundary) :
   · rw [standardNeckCapSum_eq_inl_of (by simpa using hb)]
     exact Topology.IsEmbedding.inl.comp (isEmbedding_standardNeckCapFun false)
 
-def standardNeckCapping : Capping standardNeckTubeSystem (Sphere 3 ⊕ Sphere 3) where
+def standardNeckCapping : Capping standardNeckTubeSystem (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) where
   coreInclusion := ⟨neckCoreInclusion, continuous_neckCoreInclusion⟩
   coreEmbedding := isEmbedding_neckCoreInclusion
   cap := standardNeckCapSum
@@ -998,7 +998,7 @@ def standardNeckCapping : Capping standardNeckTubeSystem (Sphere 3 ⊕ Sphere 3)
     · exact absurd rfl hne
 
 abbrev standardNeckCutCap :
-    CutCapTopology (Sphere 3) (Sphere 3) (Sphere 3) (Sphere 3 ⊕ Sphere 3) where
+    CutCapTopology (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) where
   tubes := standardNeckTubeSystem
   capping := standardNeckCapping
   presentation := Homeomorph.refl _
@@ -1007,28 +1007,28 @@ abbrev standardNeckCutCap :
 theorem standardNeckCutCap_cap_false_mem_range_inl :
     ∀ y : Topology.Manifold.ThreeBall, standardNeckCutCap.presentation
       (standardNeckCutCap.capping.cap (PUnit.unit, false) y) ∈
-        Set.range (Sum.inl : Sphere 3 → Sphere 3 ⊕ Sphere 3) := by
+        Set.range (Sum.inl : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) := by
   intro y
   exact ⟨standardNeckCapFun false y, (standardNeckCapSum_false_apply y).symm⟩
 
 theorem standardNeckCutCap_cap_true_mem_range_inr :
     ∀ y : Topology.Manifold.ThreeBall, standardNeckCutCap.presentation
       (standardNeckCutCap.capping.cap (PUnit.unit, true) y) ∈
-        Set.range (Sum.inr : Sphere 3 → Sphere 3 ⊕ Sphere 3) := by
+        Set.range (Sum.inr : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) := by
   intro y
   exact ⟨standardNeckCapFun true y, (standardNeckCapSum_true_apply y).symm⟩
 
-theorem standardNeckCutCap_coreBoundarySphere_false_mem_retainedCore (y : Sphere 2) :
+theorem standardNeckCutCap_coreBoundarySphere_false_mem_retainedCore (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     standardNeckCutCap.tubes.coreBoundarySphere (PUnit.unit, false) y ∈
       standardNeckCutCap.retainedCore := by
   refine ⟨((standardNeckTubeSystem.coreBoundarySphere (PUnit.unit, false) y :
-    standardNeckTubeSystem.core) : Sphere 3), ?_⟩
+    standardNeckTubeSystem.core) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3), ?_⟩
   change neckCoreInclusion
     (standardNeckTubeSystem.coreBoundarySphere (PUnit.unit, false) y) = Sum.inl _
   exact neckCoreInclusion_of_mem_lower (mem_coreLower_coreBoundarySphere_false PUnit.unit y)
 
 theorem standardNeckCutCap_coreBoundarySphere_true_not_mem_retainedCore
-    (y : Sphere 2) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     standardNeckCutCap.tubes.coreBoundarySphere (PUnit.unit, true) y ∉
       standardNeckCutCap.retainedCore := by
   rintro ⟨q, hq⟩
@@ -1057,36 +1057,36 @@ theorem standardNeckCutCap_nondegenerate :
     standardNeckTubeSystem_boundarySphere_ne⟩
 
 structure StandardNeckCutCapInputs where
-  cylinderEmbedding : ∃ g : Sphere 2 × ℝ → Sphere 3,
-    IsSmoothEmbedding ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ g ∧
+  cylinderEmbedding : ∃ g : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3,
+    IsSmoothEmbedding ((𝓡 2).prod 𝓘(ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ g ∧
       ∀ z : TubeDomain, g (z.1, (z.2 : ℝ)) = standardNeckTubeFun z
   [coreChartsModel : ChartedSpace
     DifferentialGeometry.Manifold.EuclideanHalfSpaceProdModel standardNeckTubeSystem.core]
   [coreSmoothModel : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ standardNeckTubeSystem.core]
-  core_induced_model : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞
-    (Subtype.val : standardNeckTubeSystem.core → Sphere 3)
+  core_induced_model : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
+    (Subtype.val : standardNeckTubeSystem.core → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3)
   core_boundary_model : ((𝓡 2).prod (𝓡∂ 1)).boundary standardNeckTubeSystem.core =
     ⋃ b : standardNeckTubeSystem.Boundary, Set.range (standardNeckTubeSystem.coreBoundarySphere b)
-  core_inclusion_model : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞
+  core_inclusion_model : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
     standardNeckCapping.coreInclusion
   cap_smooth :
     letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBallChartedSpace
-    ∀ b, IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (standardNeckCapping.cap b)
+    ∀ b, IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (standardNeckCapping.cap b)
   core_positive :
     letI : ChartedSpace (EuclideanHalfSpace 3) standardNeckTubeSystem.core :=
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdChartedSpace standardNeckTubeSystem.core
     letI : IsManifold (𝓡∂ 3) ∞ standardNeckTubeSystem.core :=
       DifferentialGeometry.Manifold.euclideanHalfSpaceProd_isManifold standardNeckTubeSystem.core
     ∀ x : standardNeckTubeSystem.core, (𝓡∂ 3).IsInteriorPoint x →
-      ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : standardNeckTubeSystem.core → Sphere 3) x),
-      ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
+      ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (Subtype.val : standardNeckTubeSystem.core → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) x),
+      ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           standardNeckCapping.coreInclusion x),
         Orientation.map (Fin 3)
-          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-            (Subtype.val : standardNeckTubeSystem.core → Sphere 3) x).toLinearMap hi).symm.trans
+          ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (Subtype.val : standardNeckTubeSystem.core → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) x).toLinearMap hi).symm.trans
             (LinearEquiv.ofBijective
-              (mfderiv (𝓡∂ 3) ThreeModel standardNeckCapping.coreInclusion x).toLinearMap hj))
+              (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel standardNeckCapping.coreInclusion x).toLinearMap hj))
           (sphereThreeStage.orientation.orientation x.1) =
             (sphereThreeStage.sum sphereThreeStage).orientation.orientation
               (standardNeckCapping.coreInclusion x)
@@ -1094,24 +1094,24 @@ structure StandardNeckCutCapInputs where
     letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBallChartedSpace
     letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBall_isManifold
     ∀ b, ∀ x : Topology.Manifold.ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
-    ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-        (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
-    ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (standardNeckCapping.cap b) x),
+    ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x),
+    ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (standardNeckCapping.cap b) x),
       Orientation.map (Fin 3)
-        ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
+        ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (Subtype.val : Topology.Manifold.ThreeBall → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) x).toLinearMap hi).symm.trans
           (LinearEquiv.ofBijective
-            (mfderiv (𝓡∂ 3) ThreeModel (standardNeckCapping.cap b) x).toLinearMap hj))
+            (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (standardNeckCapping.cap b) x).toLinearMap hj))
         ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
           (if b.2 then (1 : ℝˣ) else -1) •
             (sphereThreeStage.sum sphereThreeStage).orientation.orientation
               (standardNeckCapping.cap b x)
-  presentation_positive : ∀ x : Sphere 3 ⊕ Sphere 3,
-    ∃ hf : Function.Bijective (mfderiv ThreeModel ThreeModel
-        (Diffeomorph.refl ThreeModel (Sphere 3 ⊕ Sphere 3) ∞) x),
+  presentation_positive : ∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3,
+    ∃ hf : Function.Bijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) ∞) x),
       Orientation.map (Fin 3)
-        (LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel
-          (Diffeomorph.refl ThreeModel (Sphere 3 ⊕ Sphere 3) ∞) x).toLinearMap hf)
+        (LinearEquiv.ofBijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) ∞) x).toLinearMap hf)
         ((sphereThreeStage.sum sphereThreeStage).orientation.orientation x) =
           Sum.elim (fun q => sphereThreeStage.orientation.orientation q)
             (fun d => sphereThreeStage.orientation.orientation d) x :=
@@ -1120,7 +1120,7 @@ structure StandardNeckCutCapInputs where
 theorem standardNeckTubeIsSmoothEmbedding_of_inputs (h : StandardNeckCutCapInputs) :
     standardNeckTubeIsSmoothEmbedding := by
   obtain ⟨g, hg, hsub⟩ := h.cylinderEmbedding
-  exact standardNeckTubeIsSmoothEmbedding_of_cylinder_isSmoothEmbedding g hg hsub
+  exact StandardNeckRegularity.standardNeckTubeIsSmoothEmbedding_of_cylinder_isSmoothEmbedding g hg hsub
 
 def standardNeckCutCapTransition (h : StandardNeckCutCapInputs) :
     CutCapTransitionData sphereThreeStage sphereThreeStage sphereThreeStage
@@ -1148,22 +1148,22 @@ def standardNeckCutCapTransition (h : StandardNeckCutCapInputs) :
     (coreSmooth := coreSmooth3)
     (core_induced :=
       @DifferentialGeometry.Manifold.isSmoothEmbedding_coreSubtype_of_euclideanHalfSpaceProd
-        (Sphere 3) _ _ (standardNeckCutCap.tubes.core) h.coreChartsModel
+        (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) _ _ (standardNeckCutCap.tubes.core) h.coreChartsModel
         h.core_induced_model)
     (core_boundary :=
       (@DifferentialGeometry.Manifold.euclideanHalfSpaceProd_boundary
         standardNeckCutCap.tubes.core _ h.coreChartsModel).trans h.core_boundary_model)
     (core_inclusion_smooth :=
       @DifferentialGeometry.Manifold.isSmoothEmbedding_coreInclusion_of_euclideanHalfSpaceProd
-        (standardNeckCutCap.tubes.core) (Sphere 3 ⊕ Sphere 3) _ h.coreChartsModel
+        (standardNeckCutCap.tubes.core) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) _ h.coreChartsModel
         _ _
         standardNeckCapping.coreInclusion h.core_inclusion_model)
     (cap_smooth := h.cap_smooth)
-    (attaching := fun _ => Diffeomorph.refl (𝓡 2) (Sphere 2) ∞)
+    (attaching := fun _ => Diffeomorph.refl (𝓡 2) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ∞)
     (attaching_eq := fun _ => rfl)
     (core_positive := h.core_positive)
     (cap_positive := h.cap_positive)
-    (presentation := Diffeomorph.refl ThreeModel (Sphere 3 ⊕ Sphere 3) ∞)
+    (presentation := Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3 ⊕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3) ∞)
     (presentation_eq := rfl)
     (presentation_positive := fun x => by
       obtain ⟨hf, hfx⟩ := h.presentation_positive x
@@ -1183,4 +1183,4 @@ theorem nonempty_smoothCutCapTransition_of_standardNeckInputs
   obtain ⟨S⟩ := nonempty_cutCapTransitionData_of_standardNeckInputs h
   exact ⟨S.toSmoothCutCapTransition⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckCutCapInstance

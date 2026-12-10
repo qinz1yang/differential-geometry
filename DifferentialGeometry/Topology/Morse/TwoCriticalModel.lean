@@ -12,7 +12,7 @@ open Set Filter Function
 namespace DifferentialGeometry.Topology.Morse
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.IndexOnePartner
+open DifferentialGeometry.Topology.Morse.Handle.Partners
 
 noncomputable section
 
@@ -865,17 +865,17 @@ theorem exists_smooth_two_critical_model {l : ℕ} (hl : l < n) (i₀ : Fin n) {
         (QuadraticMap.associated (R := ℝ) (DifferentialGeometry.Topology.Morse.chartHessianAt F₀ (A x))).SeparatingLeft) ∧
       sigNeg (DifferentialGeometry.Topology.Morse.chartHessianAt (F₀ ∘ A) x) = sigNeg (DifferentialGeometry.Topology.Morse.chartHessianAt F₀ (A x)) := by
     intro x hx
-    have hF₀x : ContDiffAt ℝ 2 F₀ (A x) := (hF₀.of_le MorseExistence.two_le_infty).contDiffAt
+    have hF₀x : ContDiffAt ℝ 2 F₀ (A x) := (hF₀.of_le Strip.Foundations.two_le_infty).contDiffAt
     have hAx : ContDiffAt ℝ 2 (⇑A) x := A.contDiff.contDiffAt
     have hBx : ContDiffAt ℝ 2 (⇑B) (A x) := B.contDiff.contDiffAt
-    refine ⟨MorseExistence.separatingLeft_chartHessianAt_comp_iff hF₀x hAx hBx
+    refine ⟨Strip.Foundations.separatingLeft_chartHessianAt_comp_iff hF₀x hAx hBx
       (Eventually.of_forall fun y => hBA y) (Eventually.of_forall fun y => hAB y) hx, ?_⟩
     apply QuadraticMap.Equivalent.sigNeg_eq
     refine ⟨{ e.toLinearEquiv with map_app' := ?_ }⟩
     intro v
     change (fderiv ℝ (fderiv ℝ F₀) (A x)) (A v) (A v) =
       (fderiv ℝ (fderiv ℝ (F₀ ∘ A)) x) v v
-    rw [MorseExistence.fderiv_fderiv_comp_of_fderiv_eq_zero hF₀x hAx hx, A.fderiv]
+    rw [Strip.Foundations.fderiv_fderiv_comp_of_fderiv_eq_zero hF₀x hAx hx, A.fderiv]
   refine ⟨F₀ ∘ A, A ⁻¹' K₀, t₁, t₂, hF₀.comp A.contDiff, ?_, ?_, ?_, ?_, ht, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_⟩
   · exact e.toHomeomorph.isCompact_preimage.2 hK₀

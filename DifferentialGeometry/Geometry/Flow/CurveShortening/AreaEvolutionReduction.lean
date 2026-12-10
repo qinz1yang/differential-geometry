@@ -11,11 +11,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -23,13 +22,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace M]
   [hNonempty : Nonempty M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
-theorem areaIntegratingFactor_eq_exp_integral_div (G : SolutionFamily (I := I) (M := M))
+theorem areaIntegratingFactor_eq_exp_integral_div (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (s v : ℝ) :
-    areaIntegratingFactor G s v = Real.exp (∫ w in s..v, scalarMinimum G w / 2) := by
-  rw [areaIntegratingFactor, intervalIntegral.integral_div]
+    AreaEvolution.Basic.areaIntegratingFactor G s v = Real.exp (∫ w in s..v, AreaEvolution.Basic.scalarMinimum G w / 2) := by
+  rw [AreaEvolution.Basic.areaIntegratingFactor, intervalIntegral.integral_div]
   congr 1
   ring
 
@@ -51,4 +50,4 @@ theorem rfs_csf_boundary_isotopy_of_constantLoopFamily_identity
   · intro t _ z
     exact congrArg (fun f : ContinuousFreeLoop M => f z) (hconst t₀ t)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

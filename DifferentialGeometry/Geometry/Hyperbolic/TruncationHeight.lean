@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Hyperbolic
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.Geometry.Hyperbolic

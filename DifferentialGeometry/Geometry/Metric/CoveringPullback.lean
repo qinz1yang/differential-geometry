@@ -9,7 +9,7 @@ open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -32,4 +32,4 @@ theorem localPullMetric_deck_isometry (g : SmoothRiemannianMetric I M)
     exact hc.symm
   rw [localPullMetric_inner, localPullMetric_inner, hd v, hd w, hdeck]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

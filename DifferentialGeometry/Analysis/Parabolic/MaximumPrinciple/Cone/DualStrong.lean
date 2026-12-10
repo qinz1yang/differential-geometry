@@ -16,7 +16,6 @@ noncomputable section
 open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff
 
@@ -35,14 +34,14 @@ theorem properCone_dualScalarization_eq_zero_of_terminal_eq_zero
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (phi : StrongDual Real F) (hphi : ProperCone.IsDualElement C phi)
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi))
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C)
     (hgrad_cont : ∀ rho : M → Real,
@@ -55,7 +54,7 @@ theorem properCone_dualScalarization_eq_zero_of_terminal_eq_zero
     (hlaplacian_cont : ∀ rho : M → Real,
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M ↦
-        laplacianAt (I := I) G p.1 rho p.2)
+        Family.laplacianAt (I := I) G p.1 rho p.2)
         (spacetimeSlab (M := M) tau))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
@@ -74,29 +73,29 @@ theorem properCone_dualScalarization_eq_zero_of_terminal_eq_zero
   have hwtime : ∀ t : Real, t ∈ Set.Icc 0 tau → 0 < t → ∀ x : M,
       DifferentiableWithinAt Real (fun s ↦ w s x) (Set.Icc 0 tau) t := by
     intro t ht htpos x
-    have htreg : t ∈ (RealTimeInterval.closed 0 T hT).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).regular := by
       change t ∈ Set.Ioo 0 T
       exact ⟨htpos, lt_of_le_of_lt ht.2 htau.2⟩
     exact (hsol.timeDiff t htreg x).differentiableWithinAt
   have hwmdiff : ∀ t : Real, t ∈ Set.Icc 0 tau → 0 < t → ∀ x : M,
       MDifferentiableAt I 𝓘(Real, Real) (w t) x := by
     intro t ht _ x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T hT).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, ht.2.trans htau.2.le⟩
     exact (hsol.sliceSmooth t htcarrier).mdifferentiable (by simp) x
   have hwgrad : ∀ t : Real, t ∈ Set.Icc 0 tau → 0 < t → ∀ x : M,
       MDiffAt (T% fun z : M ↦ gradientFun (I := I) (G.metric t) (w t) z) x := by
     intro t ht _ x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T hT).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, ht.2.trans htau.2.le⟩
     exact gradientFun_mdiffAt (I := I) (G.metric t) (hsol.sliceSmooth t htcarrier) x
   have hwsuper : ∀ t : Real, t ∈ Set.Icc 0 tau → 0 < t → ∀ x : M,
       0 ≤ derivWithin (fun s ↦ w s x) (Set.Icc 0 tau) t -
-        laplacianAt (I := I) G t (w t) x - V t x * w t x := by
+        Family.laplacianAt (I := I) G t (w t) x - V t x * w t x := by
     intro t ht htpos x
-    have htreg : t ∈ (RealTimeInterval.closed 0 T hT).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 T hT).regular := by
       change t ∈ Set.Ioo 0 T
       exact ⟨htpos, lt_of_le_of_lt ht.2 htau.2⟩
     have huniq : UniqueDiffWithinAt Real (Set.Icc 0 tau) t :=
@@ -115,14 +114,14 @@ theorem properCone_mem_dualZeroFace_of_terminal_eq_zero
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (phi : StrongDual Real F) (hphi : ProperCone.IsDualElement C phi)
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi))
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C)
     (hgrad_cont : ∀ rho : M → Real,
@@ -135,7 +134,7 @@ theorem properCone_mem_dualZeroFace_of_terminal_eq_zero
     (hlaplacian_cont : ∀ rho : M → Real,
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M ↦
-        laplacianAt (I := I) G p.1 rho p.2)
+        Family.laplacianAt (I := I) G p.1 rho p.2)
         (spacetimeSlab (M := M) tau))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
@@ -153,18 +152,18 @@ theorem properCone_dualScalarization_eq_zero_of_terminal_eq_zero_of_metricFamily
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (phi : StrongDual Real F) (hphi : ProperCone.IsDualElement C phi)
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi))
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -188,18 +187,18 @@ theorem properCone_mem_dualZeroFace_of_terminal_eq_zero_of_metricFamilySmoothOn
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (phi : StrongDual Real F) (hphi : ProperCone.IsDualElement C phi)
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi))
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
       G.connection t = leviCivitaConnection (I := I) (G.metric t))
@@ -226,10 +225,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle Set
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField Set
 open DifferentialGeometry.Analysis.Convex
-open DifferentialGeometry.Analysis.InnerProductSpace
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff
 
@@ -252,7 +249,7 @@ theorem parallelTensorNullDirection_of_terminal_null
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (tr : ∀ x y : M, Tensor0SSpace 2 I x ≃L[Real] Tensor0SSpace 2 I y)
     (hC : ∀ x y : M,
@@ -266,7 +263,7 @@ theorem parallelTensorNullDirection_of_terminal_null
     (v₀ : TangentSpace I x₀)
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V
         (dualScalarization (fun t : Real => fun x : M => tr x x₀ (u t x))
           (tensor02EvalSelfCLM (I := I) (M := M) v₀ :
             StrongDual Real (Tensor0SSpace 2 I x₀))))
@@ -283,7 +280,7 @@ theorem parallelTensorNullDirection_of_terminal_null
     (hlaplacian_cont : ∀ rho : M → Real,
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M ↦
-        laplacianAt (I := I) G p.1 rho p.2)
+        Family.laplacianAt (I := I) G p.1 rho p.2)
         (spacetimeSlab (M := M) tau))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
@@ -338,7 +335,7 @@ theorem parallelTensorNullSpace_of_terminal_null
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (tr : ∀ x y : M, Tensor0SSpace 2 I x ≃L[Real] Tensor0SSpace 2 I y)
     (hC : ∀ x y : M,
@@ -352,7 +349,7 @@ theorem parallelTensorNullSpace_of_terminal_null
     (v₀ : TangentSpace I x₀)
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V
         (dualScalarization (fun t : Real => fun x : M => tr x x₀ (u t x))
           (tensor02EvalSelfCLM (I := I) (M := M) v₀ :
             StrongDual Real (Tensor0SSpace 2 I x₀))))
@@ -369,7 +366,7 @@ theorem parallelTensorNullSpace_of_terminal_null
     (hlaplacian_cont : ∀ rho : M → Real,
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M ↦
-        laplacianAt (I := I) G p.1 rho p.2)
+        Family.laplacianAt (I := I) G p.1 rho p.2)
         (spacetimeSlab (M := M) tau))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
@@ -407,7 +404,7 @@ theorem parallelTensorNullSpace_eq_transported_terminal_of_constant_finrank
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (tr : ∀ x y : M, Tensor0SSpace 2 I x ≃L[Real] Tensor0SSpace 2 I y)
     (hC : ∀ x y : M,
@@ -424,7 +421,7 @@ theorem parallelTensorNullSpace_eq_transported_terminal_of_constant_finrank
     (hsol : ∀ v₀ : TangentSpace I x₀,
       v₀ ∈ twoTensorLeftKernel (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) →
       IsHeatPotSupersolutionOn
-        (RealTimeInterval.closed 0 T hT) G V
+        (TimeInterval.RealTimeInterval.closed 0 T hT) G V
         (dualScalarization (fun t : Real => fun x : M => tr x x₀ (u t x))
           (tensor02EvalSelfCLM (I := I) (M := M) v₀ :
             StrongDual Real (Tensor0SSpace 2 I x₀))))
@@ -440,7 +437,7 @@ theorem parallelTensorNullSpace_eq_transported_terminal_of_constant_finrank
     (hlaplacian_cont : ∀ rho : M → Real,
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M ↦
-        laplacianAt (I := I) G p.1 rho p.2)
+        Family.laplacianAt (I := I) G p.1 rho p.2)
         (spacetimeSlab (M := M) tau))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)

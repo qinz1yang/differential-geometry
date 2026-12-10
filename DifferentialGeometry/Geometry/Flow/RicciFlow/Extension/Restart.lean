@@ -21,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M]
 
 theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) {ε : ℝ} (hε : 0 < ε) (k : ℝ → SmoothRiemannianMetric I M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) {ε : ℝ} (hε : 0 < ε) (k : ℝ → SmoothRiemannianMetric I M)
     (hk : ∀ t ∈ Ico 0 Tm, k t = S.metric t)
     (hksmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (k p.1).inner p.2⟩ :
@@ -102,13 +102,13 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
       HasDerivAt (fun s => (G s).inner x v w) (-2 * ricciTensor (I := I) (G t) x v w) t := by
     intro t ht x v w
     have h := metricDerivAt (I := I) _ hGsol ⟨t, ht⟩ x v w
-    rwa [show ((⟨t, ht⟩ : RealTimeInterval.RegularTime _) : ℝ) = t from rfl,
-      SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] at h
+    rwa [show ((⟨t, ht⟩ : Analysis.TimeInterval.RealTimeInterval.RegularTime _) : ℝ) = t from rfl,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] at h
   have hGgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => Tensor.Coordinates.chartGramMatrix (I := I) (G p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G p.1) x₀ p.2 i j)
         (Icc (Tm / 3) (Tm + c) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
-    fun x₀ i j => chartGramMatrix_joint_contMDiffOn_of_pullback G _ hGsmooth G id contMDiff_id
+    fun x₀ i j => DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback G _ hGsmooth G id contMDiff_id
       (fun t _ x u v => by rw [mfderiv_id]; rfl) x₀ i j
   set TT : ℝ := Tm + c - Tm / 2 with hTT
   let rr : ℝ → SmoothRiemannianMetric I M := fun u => G (Tm / 2 + u)
@@ -117,7 +117,7 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
     (contMDiff_const.add contMDiff_fst).prodMk contMDiff_snd
   have hrr_gram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => Tensor.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
         (Ico 0 TT ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     refine (hGgram x₀ i j).comp hshift.contMDiffOn (fun q hq => ⟨⟨?_, ?_⟩, hq.2⟩)
@@ -150,7 +150,7 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
       (fun x₀ i j => (hrr_gram x₀ i j).mono (prod_mono Ioo_subset_Ico_self subset_rfl))
       (fun x₀ i j => (hrr_gram x₀ i j).continuousOn) hrr_pde hagree_overlap
   have hwide : 0 < Tm + ε₁ := by linarith
-  let Shat : SolutionFamily (I := I) (M := M) :=
+  let Shat : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := g_ext }
   refine ⟨ε₁, hε₁, hwide, Shat, ?_, ?_⟩
   · exact isSolutionOn_of_metric_extension hwide hTm g_ext S hS hagree hsmooth_ext hcont_ext
@@ -160,12 +160,12 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
     refine ⟨?_, ?_, ?_⟩
     · change S.metric t = g_ext t
       exact hteq.symm
-    · change S.connection t = (SolutionFamily.connection { metric := g_ext }) t
-      simp only [SolutionFamily.connection]
+    · change S.connection t = (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection { metric := g_ext }) t
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection]
       congr 1
       exact hteq.symm
-    · change S.ricci t = SolutionFamily.ricci { metric := g_ext } t
-      simp only [SolutionFamily.ricci]
+    · change S.ricci t = DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci { metric := g_ext } t
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci]
       congr 1
       exact hteq.symm
 

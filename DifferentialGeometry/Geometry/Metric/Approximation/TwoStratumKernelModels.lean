@@ -12,14 +12,14 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem plane_circle_coordinate_enclosure (q : WithLp 2 (EuclideanSpace ℝ (Fin 2) × Unit))
     (hq : ‖q.fst‖ ≤ 8) : dist q (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ())) < 10 :=
   dist_lt_ten_of_circle_coordinate id (fun x => x.fst) rfl (by simp) (by simp) (by simp) hq
 
 def unitPlaneSplitting :
-    KleinerLottApprox (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ()))
+    KleinerLottApproximation.KleinerLottApprox (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ()))
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), ())) (1 / 4) :=
   (IsometryEquiv.refl _).toKleinerLottApprox rfl (by norm_num) (by norm_num)
 
@@ -46,7 +46,7 @@ theorem unitPlaneSplitting_orthogonal_alignment :
   exists_orthogonal_alignment_of_splittingCompatible_equal_rank unitPlaneSplitting
     unitPlaneSplitting unitPlaneSplitting_compatible (by norm_num)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace ContinuousLinearMap
 

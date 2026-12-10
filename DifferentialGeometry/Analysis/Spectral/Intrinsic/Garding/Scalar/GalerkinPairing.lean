@@ -5,9 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.LaplacianDifference.TameBou
 
 public section
 
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -17,11 +15,10 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,15 +34,15 @@ theorem cc_finite_diss
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       h.inner y v w = q.inner y v w + k y v w)
     (hsmall :
-      MetricRealization.metricCauchySchwarzBound
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound
         (I := I) q k ((1 : ℝ) / 4)) (n : ℕ) :
     ∃ Cmid : ℝ, 0 ≤ Cmid ∧
-      ∀ (T : TensorHs (I := I) (M := M) q 0 0 0)
+      ∀ (T : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0)
         (hT : (Function.support T.coeff).Finite),
         2 * ∑ i ∈ hT.toFinset,
-            tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
               (T.coeff i *
-                tensorL2Coeff (I := I) (M := M)
+                Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) q 0 0)
                   (SmoothCcTensor.toL2
@@ -53,11 +50,11 @@ theorem cc_finite_diss
                       (tensorHsSmoothRepr (I := I) (M := M) T hT))) i) ≤
           ((5 : ℝ) / 3) *
               (∑ i ∈ hT.toFinset,
-                tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+                Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
                   (T.coeff i) ^ 2) +
             Cmid *
               (∑ i ∈ hT.toFinset,
-                tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+                Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                   (T.coeff i) ^ 2) := by
   classical
   obtain ⟨Cmid, hCmid_nn, hmain⟩ :=
@@ -72,27 +69,27 @@ theorem cc_finite_diss
   let A : SmoothCcTensor q 0 0 := scalarLapDiffCc (I := I) q h U
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
   have hrepr
-      (i : Parabolic.TensorSpectral.TensorEigenIdx
+      (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
         (I := I) (M := M) q 0 0) :
-      tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 U) i =
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 U) i =
         T.coeff i := by
     dsimp only [U]
     rw [SmoothCcTensor.toL2_apply,
       tensorHsSmoothRepr_toL2 (I := I) (M := M) (le_refl (0 : ℝ)) T hT,
-      tensorHsToL2_tensorL2Coeff (I := I) (M := M) (le_refl (0 : ℝ))]
+      Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff (I := I) (M := M) (le_refl (0 : ℝ))]
   have hhs (m : ℕ) :
-      ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) U =
-        tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) T.coeff hT := by
-    apply TensorHs.ext
+      CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) U =
+        Tensor.SobolevScale.tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) T.coeff hT := by
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    rw [ccTensorToHs_coeff, tensorHsOfFiniteSupport_coeff]
+    rw [CovariantJet.ccTensorToHs_coeff, Tensor.SobolevScale.tensorHsOfFiniteSupport_coeff]
     exact hrepr i
   have henergy (m : ℕ) :
-      ‖tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) T.coeff hT‖ ^ 2 =
+      ‖Tensor.SobolevScale.tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) T.coeff hT‖ ^ 2 =
         ∑ i ∈ hT.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * (T.coeff i) ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum]
-    simp only [tensorHsOfFiniteSupport_coeff]
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * (T.coeff i) ^ 2 := by
+    rw [Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
+    simp only [Tensor.SobolevScale.tensorHsOfFiniteSupport_coeff]
     rw [tsum_eq_sum (s := hT.toFinset)]
     intro i hi
     have hcoeff : T.coeff i = 0 := by
@@ -100,15 +97,15 @@ theorem cc_finite_diss
       exact hi (hT.mem_toFinset.mpr (Function.mem_support.mpr hne))
     norm_num [hcoeff]
   have hmain' :
-      2 * tensorL2Inner (I := I) (M := M) q 0 0
+      2 * Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun A.toFun ≤
         ((5 : ℝ) / 3) *
             (∑ i ∈ hT.toFinset,
-              tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
                 (T.coeff i) ^ 2) +
           Cmid *
             (∑ i ∈ hT.toFinset,
-              tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                 (T.coeff i) ^ 2) := by
     have h := hmain U
     rw [hhs (n + 1), hhs n, henergy (n + 1), henergy n] at h
@@ -123,19 +120,19 @@ theorem cc_a2_closure
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       h.inner y v w = q.inner y v w + k y v w)
     (hsmall :
-      MetricRealization.metricCauchySchwarzBound
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound
         (I := I) q k ((1 : ℝ) / 4)) (n : ℕ) :
     ∃ Cmid : ℝ, 0 ≤ Cmid ∧
       ∀ (S : Finset
-          (Parabolic.TensorSpectral.TensorEigenIdx
+          (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
             (I := I) (M := M) q 0 0))
-        (T : TensorHs (I := I) (M := M) q 0 0 0)
+        (T : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0)
         (hT : (Function.support T.coeff).Finite),
         hT.toFinset ⊆ S →
           2 * ∑ i ∈ S,
-              tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                 (T.coeff i *
-                  tensorL2Coeff (I := I) (M := M)
+                  Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                     (tensorResolventL2_isCompactOperator
                       (I := I) (M := M) q 0 0)
                     (SmoothCcTensor.toL2
@@ -143,11 +140,11 @@ theorem cc_a2_closure
                         (tensorHsSmoothRepr (I := I) (M := M) T hT))) i) ≤
             ((5 : ℝ) / 3) *
                 (∑ i ∈ S,
-                  tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+                  Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
                     (T.coeff i) ^ 2) +
               Cmid *
                 (∑ i ∈ S,
-                  tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+                  Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                     (T.coeff i) ^ 2) := by
   classical
   obtain ⟨Cmid, hCmid, hcore⟩ :=
@@ -162,13 +159,13 @@ theorem cc_a2_closure
     exact hi (hT.mem_toFinset.mpr (Function.mem_support.mpr hne))
   have hlhs :
       (∑ i ∈ hT.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (T.coeff i * tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+            (T.coeff i * Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
               (SmoothCcTensor.toL2 A) i)) =
         ∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (T.coeff i * tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+            (T.coeff i * Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
               (SmoothCcTensor.toL2 A) i) := by
     apply Finset.sum_subset hsub
@@ -176,20 +173,20 @@ theorem cc_a2_closure
     rw [hcoeff hi, zero_mul, mul_zero]
   have hhi :
       (∑ i ∈ hT.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
             (T.coeff i) ^ 2) =
         ∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
             (T.coeff i) ^ 2 := by
     apply Finset.sum_subset hsub
     intro i _ hi
     norm_num [hcoeff hi]
   have hlo :
       (∑ i ∈ hT.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
             (T.coeff i) ^ 2) =
         ∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
             (T.coeff i) ^ 2 := by
     apply Finset.sum_subset hsub
     intro i _ hi

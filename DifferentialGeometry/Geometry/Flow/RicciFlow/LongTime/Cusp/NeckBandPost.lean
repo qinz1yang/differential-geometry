@@ -24,7 +24,7 @@ universe u
 
 section SliceBandPost
 
-open Set Filter Manifold
+open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -33,54 +33,54 @@ open scoped Manifold ContDiff _root_.Topology
 
 section Cast
 
-def castChart {A X : OrientedThreeStage.{u}} {Y : Type*} [TopologicalSpace Y] (h : X = A)
+def castChart {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} {Y : Type*} [TopologicalSpace Y] (h : X = A)
     (c : C(Y, A.Carrier)) : C(Y, X.Carrier) :=
   ⟨fun y => carrierHomeo h.symm (c y), (carrierHomeo h.symm).continuous.comp c.continuous⟩
 
-def castHeight {A X : OrientedThreeStage.{u}} (h : X = A) (Z : A.Carrier → ℝ) :
+def castHeight {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : X = A) (Z : A.Carrier → ℝ) :
     X.Carrier → ℝ :=
   fun x => Z (carrierHomeo h x)
 
-theorem carrierHomeo_symm_cancel {A X : OrientedThreeStage.{u}} (h : X = A) (x : X.Carrier) :
+theorem carrierHomeo_symm_cancel {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : X = A) (x : X.Carrier) :
     carrierHomeo h.symm (carrierHomeo h x) = x := by
   subst h
   rfl
 
-theorem carrierHomeo_cancel {A X : OrientedThreeStage.{u}} (h : X = A) (a : A.Carrier) :
+theorem carrierHomeo_cancel {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : X = A) (a : A.Carrier) :
     carrierHomeo h (carrierHomeo h.symm a) = a := by
   subst h
   rfl
 
-theorem inner_eq_of_heq_homeo {A X : OrientedThreeStage.{u}} (h : X = A) {gX : X.Metric}
-    {gA : A.Metric} (hg : HEq gX gA) (p : X.Carrier) (v w : TangentSpace ThreeModel p) :
+theorem inner_eq_of_heq_homeo {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : X = A) {gX : X.Metric}
+    {gA : A.Metric} (hg : HEq gX gA) (p : X.Carrier) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) :
     gX.inner p v w = gA.inner (carrierHomeo h p) v w := by
   subst h
   rw [eq_of_heq hg]
   rfl
 
-private theorem scaleMetric_heq {A X : OrientedThreeStage.{u}} (h : X = A) {gX : X.Metric}
+private theorem scaleMetric_heq {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : X = A) {gX : X.Metric}
     {gA : A.Metric} (hg : HEq gX gA) (c : ℝ) (hc : 0 < c) :
     HEq (scaleMetric c hc gX) (scaleMetric c hc gA) := by
   subst h
   rw [eq_of_heq hg]
 
-theorem band_transport {A X : OrientedThreeStage.{u}} (h : X = A) {gA : A.Metric}
-    {gX : X.Metric} (hg : HEq gX gA) {δ a C : ℝ} {c : C(neckBuffer δ, A.Carrier)}
+theorem band_transport {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : X = A) {gA : A.Metric}
+    {gX : X.Metric} (hg : HEq gX gA) {δ a C : ℝ} {c : C(Neck.StaticCap.neckBuffer δ, A.Carrier)}
     {Z : A.Carrier → ℝ} (h1 : IsOpen (Set.range c))
-    (h2 : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ Z (Set.range c))
+    (h2 : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ Z (Set.range c))
     (h3 : closure {p : A.Carrier | p ∈ Set.range c ∧ |Z p| < 20} ⊆ Set.range c)
     (h4 : ∀ p ∈ Set.range c, |Z p| < 20 → a ≤ metricScalarAt gA p)
-    (h5 : ∀ p ∈ Set.range c, |Z p| < 20 → ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ C * gA.inner p w w) :
+    (h5 : ∀ p ∈ Set.range c, |Z p| < 20 → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+      (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ C * gA.inner p w w) :
     IsOpen (Set.range (castChart h c)) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (castHeight h Z) (Set.range (castChart h c)) ∧
+      ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ (castHeight h Z) (Set.range (castChart h c)) ∧
       closure {p : X.Carrier | p ∈ Set.range (castChart h c) ∧
           |castHeight h Z p| < 20} ⊆ Set.range (castChart h c) ∧
       (∀ p ∈ Set.range (castChart h c), |castHeight h Z p| < 20 →
         a ≤ metricScalarAt gX p) ∧
       (∀ p ∈ Set.range (castChart h c), |castHeight h Z p| < 20 →
-        ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (castHeight h Z) p w) ^ 2 ≤
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (castHeight h Z) p w) ^ 2 ≤
             C * gX.inner p w w) := by
   subst h
   rw [eq_of_heq hg]
@@ -90,9 +90,9 @@ end Cast
 
 section Stage
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
 
-theorem activeStage_eq_castSucc (H : ObservedHistory.{u}) (i : Fin H.eventCount) {s : ℝ}
+theorem activeStage_eq_castSucc (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) {s : ℝ}
     (hs : s ∈ Icc (0 : ℝ) H.horizon) (h0 : H.time i.castSucc ≤ s) (h1 : s < H.time i.succ) :
     H.activeStage ⟨s, hs⟩ = i.castSucc := by
   refine H.activeStage_eq_of_maximal ⟨s, hs⟩ i.castSucc h0 (fun k hk => ?_)
@@ -105,8 +105,8 @@ theorem postStage_eq_castSucc (i : Fin (F.tower.history n).toHistory.eventCount)
     (h1 : s < (F.tower.history n).toHistory.time i.succ) :
     postStage F.observation s = (F.tower.history n).toHistory.stage i.castSucc := by
   have hs : s ∈ Icc (0 : ℝ) (F.tower.history n).toHistory.horizon :=
-    ⟨(ObservedHistory.time_nonneg _ _).trans h0,
-      (h1.trans_le (ObservedHistory.time_le_horizon_at _ _)).le⟩
+    ⟨(EventData.ObservedHistory.time_nonneg _ _).trans h0,
+      (h1.trans_le (EventData.ObservedHistory.time_le_horizon_at _ _)).le⟩
   refine (postStage_eq_stageAt_tower F n ⟨s, hs⟩).trans ?_
   exact congrArg (F.tower.history n).toHistory.stage
     (activeStage_eq_castSucc _ i hs h0 h1)
@@ -117,8 +117,8 @@ theorem postMetric_heq_event_incoming_flow (i : Fin (F.tower.history n).toHistor
     HEq (postMetric F.observation s)
       (((F.tower.history n).toHistory.event i).incoming.flow.metric s) := by
   have hs : s ∈ Icc (0 : ℝ) (F.tower.history n).toHistory.horizon :=
-    ⟨(ObservedHistory.time_nonneg _ _).trans h0,
-      (h1.trans_le (ObservedHistory.time_le_horizon_at _ _)).le⟩
+    ⟨(EventData.ObservedHistory.time_nonneg _ _).trans h0,
+      (h1.trans_le (EventData.ObservedHistory.time_le_horizon_at _ _)).le⟩
   refine (postMetric_heq_stageMetric_tower F n ⟨s, hs⟩).trans ?_
   have hact := activeStage_eq_castSucc (F.tower.history n).toHistory i hs h0 h1
   have key : ∀ j j' : Fin ((F.tower.history n).toHistory.eventCount + 1), j = j' →
@@ -128,21 +128,21 @@ theorem postMetric_heq_event_incoming_flow (i : Fin (F.tower.history n).toHistor
     subst hjj
     exact HEq.rfl
   refine (key _ _ hact).trans ?_
-  simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+  simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
   exact HEq.rfl
 
 end Stage
 
 section Band
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
   {i : Fin (F.tower.history n).toHistory.eventCount} {δ : ℝ} {k : ℕ}
-  {neck : NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
+  {neck : Neck.StaticCap.NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
   (B : IncomingBackwardNeck (F.tower.history n).toHistory i neck r)
 
 def postSliceChart {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
     (h1 : s < (F.tower.history n).toHistory.time i.succ) :
-    C(neckBuffer δ, (postStage F.observation s).Carrier) :=
+    C(Neck.StaticCap.neckBuffer δ, (postStage F.observation s).Carrier) :=
   castChart (postStage_eq_castSucc F n i h0 h1) B.sliceChart
 
 def postSliceHeight {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
@@ -151,7 +151,7 @@ def postSliceHeight {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSuc
   castHeight (postStage_eq_castSucc F n i h0 h1) B.sliceHeight
 
 def postSliceMetric (s : ℝ) :
-    SmoothRiemannianMetric ThreeModel (postStage F.observation s).Carrier :=
+    SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (postStage F.observation s).Carrier :=
   scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos B.radius_pos 2)) (postMetric F.observation s)
 
 theorem postSliceMetric_heq {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
@@ -182,7 +182,7 @@ theorem postSliceHeight_apply {s : ℝ} (h0 : (F.tower.history n).toHistory.time
       B.sliceHeight (carrierHomeo (postStage_eq_castSucc F n i h0 h1) p) := rfl
 
 theorem postSliceMetric_inner (s : ℝ) (p : (postStage F.observation s).Carrier)
-    (v w : TangentSpace ThreeModel p) :
+    (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) :
     (postSliceMetric F n B s).inner p v w =
       (r ^ 2)⁻¹ * (postMetric F.observation s).inner p v w :=
   scaleMetric_inner _ _ _ _ _ _
@@ -190,7 +190,7 @@ theorem postSliceMetric_inner (s : ℝ) (p : (postStage F.observation s).Carrier
 theorem postSliceMetric_inner_eq {s : ℝ}
     (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
     (h1 : s < (F.tower.history n).toHistory.time i.succ) (p : (postStage F.observation s).Carrier)
-    (v w : TangentSpace ThreeModel p) :
+    (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) :
     (postSliceMetric F n B s).inner p v w =
       (B.sliceMetric s).inner (carrierHomeo (postStage_eq_castSucc F n i h0 h1) p)
         v w :=
@@ -202,7 +202,7 @@ theorem slice_band_estimates_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
       ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
       IsOpen (Set.range (postSliceChart F n B h0 h1)) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F n B h0 h1)
+      ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F n B h0 h1)
         (Set.range (postSliceChart F n B h0 h1)) ∧
       closure {p : (postStage F.observation s).Carrier |
           p ∈ Set.range (postSliceChart F n B h0 h1) ∧
@@ -211,8 +211,8 @@ theorem slice_band_estimates_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
       (∀ p ∈ Set.range (postSliceChart F n B h0 h1), |postSliceHeight F n B h0 h1 p| < 20 →
         3 / 5 ≤ metricScalarAt (postSliceMetric F n B s) p) ∧
       (∀ p ∈ Set.range (postSliceChart F n B h0 h1), |postSliceHeight F n B h0 h1 p| < 20 →
-        ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p w) ^ 2 ≤
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p w) ^ 2 ≤
             2 * (postSliceMetric F n B s).inner p w w) := by
   obtain ⟨d, hd, h⟩ := B.slice_band_estimates hk hδ
   refine ⟨d, hd, fun s h0 hs1 h1 => ?_⟩
@@ -225,7 +225,7 @@ theorem not_mem_middle_sphere_of_slice_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 400
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
       ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
       ∀ q : C(closedDisk, (postStage F.observation s).Carrier),
-        DiskSmoothInterior (E := ThreeSpace) q →
+        DiskSmoothInterior (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) q →
         (∀ θ : loopCircle, diskTrace q θ ∉
           closure {p : (postStage F.observation s).Carrier |
             p ∈ Set.range (postSliceChart F n B h0 h1) ∧
@@ -259,23 +259,23 @@ end SliceBandPost
 
 section Transport
 
-theorem band_transport_wide {A X : OrientedThreeStage.{u}} (h : X = A) {gA : A.Metric}
-    {gX : X.Metric} (hg : HEq gX gA) {δ a C : ℝ} {c : C(neckBuffer δ, A.Carrier)}
+theorem band_transport_wide {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : X = A) {gA : A.Metric}
+    {gX : X.Metric} (hg : HEq gX gA) {δ a C : ℝ} {c : C(Neck.StaticCap.neckBuffer δ, A.Carrier)}
     {Z : A.Carrier → ℝ} {T : Set ℝ} (h1 : IsOpen (Set.range c))
-    (h2 : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ Z (Set.range c))
+    (h2 : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ Z (Set.range c))
     (h3 : closure {p : A.Carrier | p ∈ Set.range c ∧ Z p ∈ T} ⊆ Set.range c)
     (h4 : ∀ p ∈ Set.range c, Z p ∈ T → a ≤ metricScalarAt gA p)
-    (h5 : ∀ p ∈ Set.range c, Z p ∈ T → ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ C * gA.inner p w w) :
+    (h5 : ∀ p ∈ Set.range c, Z p ∈ T → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+      (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ C * gA.inner p w w) :
     IsOpen (Set.range (castChart h c)) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (castHeight h Z) (Set.range (castChart h c)) ∧
+      ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ (castHeight h Z) (Set.range (castChart h c)) ∧
       closure {p : X.Carrier | p ∈ Set.range (castChart h c) ∧
           castHeight h Z p ∈ T} ⊆ Set.range (castChart h c) ∧
       (∀ p ∈ Set.range (castChart h c), castHeight h Z p ∈ T →
         a ≤ metricScalarAt gX p) ∧
       (∀ p ∈ Set.range (castChart h c), castHeight h Z p ∈ T →
-        ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (castHeight h Z) p w) ^ 2 ≤
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (castHeight h Z) p w) ^ 2 ≤
             C * gX.inner p w w) := by
   subst h
   rw [eq_of_heq hg]
@@ -285,9 +285,9 @@ end Transport
 
 section Post
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
   {i : Fin (F.tower.history n).toHistory.eventCount} {δ : ℝ} {k : ℕ}
-  {neck : NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
+  {neck : Neck.StaticCap.NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
   (B : IncomingBackwardNeck (F.tower.history n).toHistory i neck r)
 
 theorem slice_band_estimates_wide_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
@@ -295,7 +295,7 @@ theorem slice_band_estimates_wide_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
       ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
       IsOpen (Set.range (postSliceChart F n B h0 h1)) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F n B h0 h1)
+      ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F n B h0 h1)
         (Set.range (postSliceChart F n B h0 h1)) ∧
       ∀ T : Set ℝ, (∀ z ∈ T, |z| ≤ δ⁻¹) →
         closure {p : (postStage F.observation s).Carrier |
@@ -306,8 +306,8 @@ theorem slice_band_estimates_wide_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
           postSliceHeight F n B h0 h1 p ∈ T →
           3 / 5 ≤ metricScalarAt (postSliceMetric F n B s) p) ∧
         (∀ p ∈ Set.range (postSliceChart F n B h0 h1),
-          postSliceHeight F n B h0 h1 p ∈ T → ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p w) ^ 2 ≤
+          postSliceHeight F n B h0 h1 p ∈ T → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p w) ^ 2 ≤
             2 * (postSliceMetric F n B s).inner p w w) := by
   obtain ⟨d, hd, h⟩ := B.slice_band_estimates_wide hk hδ
   refine ⟨d, hd, fun s h0 hs1 h1 => ?_⟩
@@ -324,7 +324,7 @@ theorem slice_band_estimates_center_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000)
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
       ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
       IsOpen (Set.range (postSliceChart F n B h0 h1)) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F n B h0 h1)
+      ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F n B h0 h1)
         (Set.range (postSliceChart F n B h0 h1)) ∧
       ∀ c₀ w : ℝ, |c₀| + w ≤ δ⁻¹ →
         closure {p : (postStage F.observation s).Carrier |
@@ -335,8 +335,8 @@ theorem slice_band_estimates_center_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000)
           |postSliceHeight F n B h0 h1 p - c₀| < w →
           3 / 5 ≤ metricScalarAt (postSliceMetric F n B s) p) ∧
         (∀ p ∈ Set.range (postSliceChart F n B h0 h1),
-          |postSliceHeight F n B h0 h1 p - c₀| < w → ∀ v : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p v) ^ 2 ≤
+          |postSliceHeight F n B h0 h1 p - c₀| < w → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p v) ^ 2 ≤
             2 * (postSliceMetric F n B s).inner p v v) := by
   obtain ⟨d, hd, h⟩ := slice_band_estimates_wide_post F n B hk hδ
   refine ⟨d, hd, fun s h0 hs1 h1 => ?_⟩
@@ -353,7 +353,7 @@ end Post
 
 section Flow
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 theorem scalar_lower_on_neckSlab_flow (R : GeometricCutoffRecord H i p)
     (hδ : ∀ b : (H.event i).RetainedBoundaryIndex, R.delta b.1.1 ≤ 1 / 40000) :
@@ -372,8 +372,8 @@ theorem scalar_lower_on_neckSlab_flow (R : GeometricCutoffRecord H i p)
           |(R.backward b.1.1).sliceHeight x - c₀| < w →
           3 / 5 ≤ metricScalarAt ((R.backward b.1.1).sliceMetric s) x) ∧
         (∀ x ∈ Set.range (R.backward b.1.1).sliceChart,
-          |(R.backward b.1.1).sliceHeight x - c₀| < w → ∀ v : TangentSpace ThreeModel x,
-            (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (R.backward b.1.1).sliceHeight x v) ^ 2 ≤
+          |(R.backward b.1.1).sliceHeight x - c₀| < w → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+            (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) (R.backward b.1.1).sliceHeight x v) ^ 2 ≤
               2 * ((R.backward b.1.1).sliceMetric s).inner x v v) :=
     fun b => (R.backward b.1.1).slice_band_estimates_center (R.two_le_order b.1.1) (hδ b)
   choose d hd hband using hex
@@ -402,10 +402,10 @@ end Flow
 
 section Retained
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
   (i : Fin (T.history N).eventCount) {p : CutoffParameters}
 
-theorem metricScalarAt_eq_of_heq_homeo {A X : OrientedThreeStage.{u}} (h : X = A)
+theorem metricScalarAt_eq_of_heq_homeo {A X : ThreeManifold.EventData.OrientedThreeStage.{u}} (h : X = A)
     {gX : X.Metric} {gA : A.Metric} (hg : HEq gX gA) (x : X.Carrier) :
     metricScalarAt gX x = metricScalarAt gA (carrierHomeo h x) := by
   subst h
@@ -422,7 +422,7 @@ theorem postMetric_heq_flow (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.history N)
     subst hjj
     exact HEq.rfl
   refine (key _ _ hact).trans ?_
-  simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+  simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
   exact HEq.rfl
 
 theorem metricScalarAt_postMetric_sliceHomeo (s : ℝ) (hs0 : 0 ≤ s)
@@ -471,7 +471,7 @@ end Retained
 
 section Consumer
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} (N : ℕ) (i : Fin (F.observation.history N).eventCount)
   {p : CutoffParameters}
 

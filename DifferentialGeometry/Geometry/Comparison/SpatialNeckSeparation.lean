@@ -20,21 +20,21 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Metric.Distance
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
+private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (x : M)
     (r : ℝ) : IsClosed (riemannianClosedBallOf g x r) := by
-  have hdist : Continuous (fun z => riemannianEDistOf g x z) := continuous_riemannianEDist g x
+  have hdist : Continuous (fun z => riemannianEDistOf g x z) := Distance.continuous_riemannianEDist g x
   exact isClosed_le hdist continuous_const
 
 private theorem ofReal_le_of_le_add {a b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c)
@@ -42,7 +42,7 @@ private theorem ofReal_le_of_le_add {a b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c)
   rw [← ENNReal.ofReal_add hb hc] at h
   exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg hb hc)).mp h
 
-private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric ThreeSpaceModel M)
+private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     {x y : M} {ell r : ℝ} (hell : 0 < ell) (hy : ENNReal.ofReal ell ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) :
@@ -71,7 +71,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
 
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem minimizingArm_edistOf_eq {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+private theorem minimizingArm_edistOf_eq {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M}
     (a : Topology.ThreeManifold.MinimizingArm g x) {y z : ℝ} (hy : y ∈ Icc (0 : ℝ) a.length)
     (hz : z ∈ Icc (0 : ℝ) a.length) :
     riemannianEDistOf g (a.point y) (a.point z) = ENNReal.ofReal |y - z| := by
@@ -87,24 +87,24 @@ private theorem minimizingArm_edistOf_eq {g : SmoothRiemannianMetric ThreeSpaceM
     exact (by simp : (0 : ℝ≥0∞) ≠ ⊤) htop
   · exact (ENNReal.ofReal_toReal hne).symm.trans (congrArg ENNReal.ofReal hd)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem minimizingArm_continuousOn_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem minimizingArm_continuousOn_point {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M}
     (a : Topology.ThreeManifold.MinimizingArm g x) : ContinuousOn a.point (Icc 0 a.length) := by
-  let : RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
+  let : RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
+  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
   let : RegularSpace M := inferInstance
-  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric ThreeSpaceModel M
+  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   have hlip : LipschitzOnWith 1 a.point (Icc 0 a.length) := by
     intro y hy z hz
-    rw [IsRiemannianManifold.out (I := ThreeSpaceModel) (a.point y) (a.point z), ENNReal.coe_one,
+    rw [IsRiemannianManifold.out (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (a.point y) (a.point z), ENNReal.coe_one,
       one_mul, edist_dist, Real.dist_eq]
     exact le_of_eq (minimizingArm_edistOf_eq a hy hz)
   exact hlip.continuousOn
 
-private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {D r : ℝ} (hD : 7 < D)
     (hcentral : nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆
       riemannianClosedBallOf g x (7 / Real.sqrt (metricScalarAt g x)))
@@ -148,7 +148,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpace
   · exact absurd (hT hyT) (disjoint_left.mp hWW' hyW)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizing_arms_of_locally_separating_central_sphere
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D r : ℝ} (hD : 28 ≤ D) (hr : 3 * (D / Real.sqrt (metricScalarAt g x)) < r)
     (hK : IsCompact (riemannianClosedBallOf g x r))
     (hcentral : nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆

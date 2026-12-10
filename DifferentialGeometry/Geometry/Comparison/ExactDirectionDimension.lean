@@ -25,7 +25,7 @@ noncomputable section
 open Set Metric
 open scoped NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Metric.EuclideanCone
 
@@ -84,7 +84,7 @@ theorem geodesic_or_pointed_line_of_cone_comparison
           exact (habseg ⟨f, hf, hf0, hf1, by simpa only [hab] using hfd⟩).elim
     exact ⟨a, b, hab, hcover, exists_pointed_line_isometry_of_two_directions hab.ge hcover⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 end
 section
@@ -92,7 +92,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem directions_geodesic_or_tangent_line_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -151,14 +151,14 @@ theorem directions_geodesic_or_tangent_line_of_intrinsic_eight_comparison_and_di
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 section
 set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 variable (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
@@ -220,16 +220,16 @@ theorem tangent_dimH_eq_of_intrinsic_eight_comparison_and_local_dimH_lower
     hcurves p hR hdim hlocal hq8)
     (hlower.trans (dimH_closedBall_le_tangent_of_intrinsic_8_buffer hcurves p hR hlocal hq))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 section
 set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem exists_tangent_polynomial_net_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -348,16 +348,16 @@ theorem exists_tangent_polynomial_net_of_intrinsic_eight_comparison_and_dimH
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 section
 set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem direction_covering_and_dimH_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -442,10 +442,10 @@ theorem direction_covering_and_dimH_of_intrinsic_eight_comparison_and_dimH
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_global_exact_tangent_direction_dimH_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -593,4 +593,4 @@ theorem exists_global_integer_dimH_of_local_comparison_and_dimH
     exists_global_exact_tangent_direction_dimH_of_local_comparison_and_dimH hcurves hdim hlocal
   exact ⟨m, hmn, hglobal, hopen⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

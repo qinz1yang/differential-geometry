@@ -366,7 +366,7 @@ private theorem continuousOn_iteratedFDeriv_spatial_Icc_aux
     exact continuousOn_empty _
 
 
-namespace IteratedDerivative
+namespace Calculus.IteratedDerivative
 
 theorem continuousOn_iteratedFDeriv_spatial_Icc
     {f : ℝ × E → F} {a b : ℝ} {V : Set E}
@@ -375,7 +375,7 @@ theorem continuousOn_iteratedFDeriv_spatial_Icc
       (Icc a b ×ˢ V) :=
   continuousOn_iteratedFDeriv_spatial_Icc_aux hV hf m (by exact_mod_cast le_top)
 
-end IteratedDerivative
+end Calculus.IteratedDerivative
 
 theorem continuousOn_iteratedFDeriv_spatial_Icc
     {f : ℝ × E → F} {a b : ℝ} {V : Set E} {n : ℕ∞ω}

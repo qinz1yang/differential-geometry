@@ -11,7 +11,7 @@ noncomputable section
 
 open Monoid.CoprodI
 
-namespace DifferentialGeometry.GroupTheory.FirstLetter
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 variable {ι : Type*} {M : ι → Type*} [∀ i, Group (M i)] [DecidableEq ι] [∀ i, DecidableEq (M i)]
 
@@ -153,9 +153,9 @@ theorem finite_setOf_firstIdx_mul_ne (P : Option ι → Prop) (s : Monoid.Coprod
       exact hab.trans hga
     · exact Or.inl hga
 
-end DifferentialGeometry.GroupTheory.FirstLetter
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
-namespace DifferentialGeometry.GroupTheory.FirstLetter
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 variable {M : Bool → Type*} [∀ i, Group (M i)] [∀ i, DecidableEq (M i)]
 
@@ -196,4 +196,4 @@ theorem finite_of_finite_setOf_firstIdx_ne (a : M true) (ha : a ≠ 1) (b : M fa
     exact hboth.1.union hboth.2
   exact Set.finite_univ_iff.mp huniv
 
-end DifferentialGeometry.GroupTheory.FirstLetter
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

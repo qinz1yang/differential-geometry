@@ -8,8 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -21,7 +20,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance terminalGaussianTopology : TopologicalSpace F.M := F.topology
 local instance terminalGaussianCharted : ChartedSpace H F.M := F.charted
@@ -37,13 +36,13 @@ theorem ancient_lCost_ge_terminal_distance_sq
   let : ConnectedSpace F.M := hF.connected
   let : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
-  have htime (s : ℝ) : T - s ^ 2 ∈ ancientTimeInterval.carrier := by
+  have htime (s : ℝ) : T - s ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
     change T - s ^ 2 ≤ 0
     nlinarith [sq_nonneg s]
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   exact Perelman.lCost_ge_riemannianEDistOf_sq_div F.S F.isSolution T p q htau
     (F.S.metric 0) (fun s _ => htime s)
-    (fun s _ => CanonicalNeighborhood.ancientModel_metric_zero_le F hF (htime s))
+    (fun s _ => KappaSolutions.ancientModel_metric_zero_le F hF (htime s))
     (fun s _ z => (hC (T - s ^ 2) (htime s) z).1)
 
 theorem ancient_redLength_ge_terminal_distance_sq

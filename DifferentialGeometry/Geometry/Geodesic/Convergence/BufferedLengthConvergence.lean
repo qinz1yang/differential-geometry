@@ -14,9 +14,9 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -25,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem bufferedPullback_lengths_tendsto
     (hSeq : ℕ → SmoothRiemannianMetric I N) (hInf hRef : SmoothRiemannianMetric I N)
@@ -65,7 +65,7 @@ theorem realIdentity_buffered_lengths_tendsto :
   apply bufferedPullback_lengths_tendsto (fun _i : ℕ => g) g g (fun _i : ℕ => g)
     (fun _i : ℕ => j) (0 : ℝ) (hball ▸ isCompact_closedBall 0 10)
   · intro epsilon hepsilon
-    exact ⟨0, fun _i _hi => by rw [metricDerivNormSupOn_self]; exact hepsilon⟩
+    exact ⟨0, fun _i _hi => by rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩
   · exact Eventually.of_forall (fun _i x _hx => by trivial)
   · exact Eventually.of_forall (fun _i x _hx v => by
       change g.inner x v v = g.inner x (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id x v)
@@ -77,4 +77,4 @@ theorem realIdentity_buffered_lengths_tendsto :
     norm_num [Real.dist_eq]
   · exact tendsto_const_nhds
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

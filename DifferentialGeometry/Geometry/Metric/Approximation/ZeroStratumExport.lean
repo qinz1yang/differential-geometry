@@ -3,14 +3,15 @@ module
 public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 
+open DifferentialGeometry.Geometry.Comparison
+
 public section
 
 set_option autoImplicit false
 
 open Set Metric Real
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -28,7 +29,7 @@ theorem zero_stratum_partial_export {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone 
       20 * Λ' ≤ T → T ≤ U → ∀ (hlower : ∀ p, T * ρ p ≤ r p), (∀ p, r p ≤ U * ρ p) →
       ∃ I : Set X, I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (r i)) ∧
         (∀ i ∈ I, (ball i (r i) ∩
-          {q | @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}
+          {q | @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}
           ).Nonempty) ∧
         ((∀ i ∈ I, fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2) (ball i (21 * r i)) ∧
             fourPointComparison 0 (univ : Set (N i)) ∧
@@ -36,14 +37,14 @@ theorem zero_stratum_partial_export {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone 
               Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
               ∀ s t, dist (f s) (f t) = dist x y * dist s t) ∧
             (∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-              R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox (N i) (C i)
+              R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApproximation.KleinerLottApprox (N i) (C i)
                 ((mN i).rescale R⁻¹ (inv_pos.mpr hR)) (mC i) (n₀ i) (o i) δ₁)) ∧
-            δ i < δ' ∧ Nonempty (@KleinerLottApprox X (C i)
+            δ i < δ' ∧ Nonempty (@KleinerLottApproximation.KleinerLottApprox X (C i)
               (m.rescale (r i)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos i)).trans_le (hlower i))))
               (mC i) i (o i) (δ i))) →
           (∀ i ∈ I, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
-            @HasEuclideanSplitting.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1 (β 1)) ∧
-          {q | @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
+            @SplittingRank.HasEuclideanSplitting.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1 (β 1)) ∧
+          {q | @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
             ⋃ i ∈ I, ball i (r i / 10) ∧
           ∀ i ∈ I, ∀ K : Set (N i), IsCompact K → ∀ a b : N i,
             ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a) →
@@ -74,7 +75,7 @@ theorem annular_strainer_outward_anchor_calibration {σ : ℝ} (hσ : 0 < σ) (h
       (∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
         Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
           ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
-      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApprox p o δ →
+      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ →
       δ < δσ → fourPointComparison ((1 / 60) ^ 2) (ball p 21) →
       ∀ q : X, 1 / 10 ≤ dist p q → dist p q ≤ 10 → ∀ lam : ℝ, Λσ ≤ lam →
       ∃ b : X, dist q b = σ⁻¹ / lam ∧
@@ -106,4 +107,4 @@ theorem annular_strainer_outward_anchor_calibration {σ : ℝ} (hσ : 0 < σ) (h
   rw [hqp] at h
   exact ⟨b, hqb, h⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

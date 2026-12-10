@@ -8,9 +8,8 @@ noncomputable section
 
 open scoped Manifold
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 
@@ -18,29 +17,28 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
 
-def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolevExponent
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+def fixedAmbientSobolevExponent
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ)
     (d : SmoothImmersion (I := I) (M := M)) :
-    PiLp 2 (fun _ : Fin N => TensorHs g₀ 0 0 σ) :=
+    PiLp 2 (fun _ : Fin N => Tensor.SobolevScale.TensorHs g₀ 0 0 σ) :=
   WithLp.toLp 2 (fun i =>
-    ccTensorToHs g₀ 0 σ (scalarCc g₀ (ambientCoordinate d e.map e.smooth i)))
+    TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 σ (scalarCc g₀ (ambientCoordinate d e.map e.smooth i)))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
 
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 
 open scoped Manifold
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi)
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {n : ℕ}
 
@@ -53,7 +51,7 @@ def referenceCircleSymmetricCoefficientFacts
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
     (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
     (δ ρ : ℝ)
-    (alpha : Metric.closedBall f₀ δ → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀
+    (alpha : Metric.closedBall f₀ δ → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀
       0 0 1)
     (reaction : Metric.closedBall f₀ δ → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →
       CircleHsPi g₀ (Fin n) 1) : Prop :=
@@ -74,13 +72,13 @@ def referenceCircleSymmetricCoefficientFacts
 def referenceCirclePrincipalNormBounds
     {P X : Type*} [NormedAddCommGroup X]
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (ρ : ℝ)
-    (alpha : P → ℝ → X → TensorHs g₀ 0 0 1) : Prop :=
+    (alpha : P → ℝ → X → Tensor.SobolevScale.TensorHs g₀ 0 0 1) : Prop :=
   ∀ f t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ →
-    let E₁ := tensorHsCongrL g₀ 0 0
+    let E₁ := Tensor.SobolevScale.Basic.tensorHsCongrL g₀ 0 0
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
     ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (E₁ (alpha f t z))‖ ≤ (1 / 4 : ℝ) ∧
     ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (alpha f t z))‖ ≤ (1 / 4 : ℝ)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end

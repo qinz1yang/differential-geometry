@@ -39,20 +39,17 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -67,9 +64,9 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lapDiff_short_time_uniform_bound_core_apply
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     ∃ ρ : Real, 0 < ρ ∧ ρ ≤ 1 ∧
       ∀ (T : D.RegularTime), (T : Real) ∈ Set.Icc a b →
@@ -83,7 +80,7 @@ theorem lapDiff_short_time_uniform_bound_core_apply
               ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ (C2 : Real)) ∧
             ∀ s ∈ Set.Icc (0 : Real) h,
               ∀ v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)),
-                tensorHsZeroEquivL2 (I := I) (M := M)
+                Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
                     (tensorResolventL2_isCompactOperator
                       (I := I) (M := M) (g_fam (T : Real)) 0 0)
                     (lapDiff (I := I) (M := M) g_fam T s v.1) =
@@ -99,7 +96,7 @@ theorem lapDiff_short_time_uniform_bound_core_apply
     dsimp only [ε]
     positivity
   obtain ⟨ρ₀, hρ₀, hmetric⟩ :=
-    CheegerGromovCompactness.metric_c1_span (I := I) g_fam hG hab hε
+    DifferentialGeometry.Geometry.Metric.Convergence.metric_c1_span (I := I) g_fam hG hab hε
   let ρ : Real := min 1 ρ₀
   have hρ : 0 < ρ := lt_min zero_lt_one hρ₀
   have hρone : ρ ≤ 1 := min_le_left _ _
@@ -107,12 +104,12 @@ theorem lapDiff_short_time_uniform_bound_core_apply
   refine ⟨ρ, hρ, hρone, ?_⟩
   intro T hT h hh hhρ hleft
   let : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
         TensorL2 0 0 (g_fam (T : Real))) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   let : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
-        TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0) :=
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   have hvar (s : Real) (hs : s ∈ Set.Icc (0 : Real) h) :
       (T : Real) - s ∈ Set.Icc a b := by
@@ -123,19 +120,19 @@ theorem lapDiff_short_time_uniform_bound_core_apply
       abs_of_nonneg hs.1]
     exact hs.2.trans (hhρ.trans hρle)
   have hmod (s : Real) (hs : s ∈ Set.Icc (0 : Real) h) :
-      CheegerGromovCompactness.metricDerivNormSupOn (I := I) Set.univ 1
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Set.univ 1
           (g_fam ((T : Real) - s))
           (g_fam (T : Real)) (g_fam (T : Real)) ≤ ε :=
     hmetric (T : Real) hT (T - s) (hvar s hs) (hdist s hs)
   have hsmall (s : Real) (hs : s ∈ Set.Icc (0 : Real) h) :
       (Module.finrank Real E : Real) *
-          CheegerGromovCompactness.metricDerivNormSupOn (I := I) Set.univ 1
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Set.univ 1
             (g_fam ((T : Real) - s))
             (g_fam (T : Real)) (g_fam (T : Real)) ≤
         (1 / 2 : Real) := by
     calc
       (Module.finrank Real E : Real) *
-          CheegerGromovCompactness.metricDerivNormSupOn (I := I) Set.univ 1
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Set.univ 1
             (g_fam ((T : Real) - s))
             (g_fam (T : Real)) (g_fam (T : Real)) ≤
           d * ε := by
@@ -167,7 +164,7 @@ theorem lapDiff_short_time_uniform_bound_core_apply
     exact (hC ⟨s, hs, rfl⟩).trans (le_max_left _ _)
   have hcore : ∀ s ∈ Set.Icc (0 : Real) h,
       ∀ v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)),
-        tensorHsZeroEquivL2 (I := I) (M := M)
+        Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : Real)) 0 0)
             (lapDiff (I := I) (M := M) g_fam T s v.1) =

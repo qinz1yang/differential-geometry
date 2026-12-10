@@ -9,8 +9,7 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -21,13 +20,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem continuousOn_loopFamilyLeastArea_of_smoothOn
     [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → ContinuousFreeLoop M)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
+    (hγ : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, IsContractibleLoop (γ t)) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) := by
+    ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) := by
   obtain ⟨Γ, hΓ, hagree⟩ :=
-    exists_continuousOn_contractibleRegularLoop_family_of_smoothOn γ hγ hctr
+    DifferentialGeometry.Geometry.Flow.CurveShortening.exists_continuousOn_contractibleRegularLoop_family_of_smoothOn γ hγ hctr
   exact continuousOn_loopFamilyLeastArea_of_continuousRegularFamily B γ Γ hΓ hagree
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

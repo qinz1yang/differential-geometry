@@ -16,33 +16,33 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open KappaSolutions
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 section
 
-private theorem atTime_cast {D D' : RealTimeInterval} (h : D = D')
-    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (s : ℝ) :
+private theorem atTime_cast {D D' : Analysis.TimeInterval.RealTimeInterval} (h : D = D')
+    (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D) (s : ℝ) :
     (h ▸ F).atTime s = F.atTime s := by
   cases h
   rfl
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 @[simp] theorem highCurvatureArcSeq_atTime [SigmaCompactSpace M] {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) (s : ℝ) :
     ((highCurvatureArcSeq hT S hS x t htmem htpos hpos).term i).atTime s =
@@ -50,9 +50,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   exact atTime_cast (highCurvatureInterval_eq_arcInterval S x t htpos hpos i) _ s
 
 theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] {T theta A : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
+    [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)] {T theta A : ℝ} (hT : 0 < T)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hmax : ∀ i s, s ∈ Icc 0 (t i) → ∀ y : M,
@@ -66,7 +66,7 @@ theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedS
       ∀ k m : ℕ, ∀ s ∈ Icc (-A) 0,
         ∀ y : ((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
             A hA hcov).term k).M,
-          curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m
+          CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m
             (((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
               A hA hcov).term k).S.metric s) y ≤
             shiLocalUniformBound 3 m 16 4 * 16 := by
@@ -100,8 +100,8 @@ theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedS
         (rescaledMetric S (t (k + N)) (S.scalar (t (k + N)) (x (k + N)))
           (hpos (k + N)) s)).complete
     · refine ⟨fun a b hab => ⟨243, by norm_num, fun k s hs => ?_⟩⟩
-      let rmBound (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) : Prop :=
-        ∀ y : P.M, Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) P.metric y 4
+      let rmBound (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) : Prop :=
+        ∀ y : P.M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P.metric y 4
           (metricRm04At P.metric y) ≤ 243
       change rmBound ((Y.term k).atTime s)
       rw [htime]
@@ -112,7 +112,7 @@ theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedS
       exact (hN (k + N) (Nat.le_add_left _ _)).2.1 s
         ((hN (k + N) (Nat.le_add_left _ _)).1.1 hsi)
     · refine ⟨rho, hrho, fun k => ?_⟩
-      change HasInjRadiusAt ((Y.term k).atTime 0) (((Y.term k).atTime 0).basepoint) rho
+      change Bounds.HasInjRadiusAt ((Y.term k).atTime 0) (((Y.term k).atTime 0).basepoint) rho
       rw [htime]
       exact (hN (k + N) (Nat.le_add_left _ _)).2.2.1 _
     · intro k
@@ -120,8 +120,8 @@ theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedS
       rw [htime]
       exact ‹ConnectedSpace M›
   · intro k m s hs
-    let derivBound (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) : Prop :=
-      ∀ y : P.M, curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m P.metric y ≤
+    let derivBound (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) : Prop :=
+      ∀ y : P.M, CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m P.metric y ≤
         shiLocalUniformBound 3 m 16 4 * 16
     change derivBound ((Y.term k).atTime s)
     rw [htime]
@@ -132,12 +132,12 @@ end
 section
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_highCurvatureArcSeq_window_movingShi_bounds [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] {T theta A : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
+    [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)] {T theta A : ℝ} (hT : 0 < T)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hmax : ∀ i s, s ∈ Icc 0 (t i) → ∀ y : M,
@@ -151,19 +151,19 @@ theorem exists_highCurvatureArcSeq_window_movingShi_bounds [CompactSpace M] [Con
       (∀ k m : ℕ, ∀ s ∈ Icc (-A) 0,
         ∀ y : ((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
             A hA hcov).term k).M,
-          curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m
+          CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m
             (((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
               A hA hcov).term k).S.metric s) y ≤
             shiLocalUniformBound 3 m 16 4 * 16) ∧
       ∀ n : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ k : ℕ,
-        MovingShiBoundOn univ (-A) 0
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn univ (-A) 0
           (fun _ s => ((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
             A hA hcov).term k).S.metric s) n K := by
   have hmain := exists_highCurvatureArcSeq_window_estimates
     hT S hS x t htmem htpos hpos hmax htheta htlower hscalar hA
   obtain ⟨N, hcov, hest, hspatial⟩ := hmain
   exact ⟨N, hcov, hest, hspatial, fun n =>
-    movingShiBoundOn_of_curvDerivNorm_on_closed_interval
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.movingShiBoundOn_of_curvDerivNorm_on_closed_interval
       (((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window A hA hcov)
       n (fun m => shiLocalUniformBound 3 m 16 4 * 16)
       (fun k m _ s hs y => hspatial k m s hs y)⟩

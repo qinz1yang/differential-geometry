@@ -10,9 +10,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -26,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private theorem ancient_rmNormSq_le_on_backward_ball
-    (U : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (U : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hU : IsAncientKappaSolution kappa U)
     (p q : U.M) {A r : ℝ} (hr : 0 ≤ r)
     (hbase : redLength U.S 0 p q 1 ≤ A)
@@ -52,22 +52,22 @@ private theorem ancient_rmNormSq_le_on_backward_ball
       3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2 :=
     (hU.scalar_monotoneOn x htzero (by norm_num) ht).trans
       (hscalarOne.trans (mul_le_mul_of_nonneg_left hlength (by norm_num)))
-  have htmem : t ∈ ancientTimeInterval.carrier := by
-    simpa only [ancientTimeInterval_carrier, mem_Iic] using htzero
+  have htmem : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic] using htzero
   have hroot : Real.sqrt (U.rmNormSq (I := I) t x) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2) :=
     (hU.rmNorm_le_scalar t htmem x).trans
       (mul_le_mul_of_nonneg_left hscalar (sq_nonneg _))
   have hnonneg : 0 ≤ U.rmNormSq (I := I) t x := by
-    simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
+    simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       normSq0S_nonneg (I := I) (U.S.metric t) x 4 (U.S.rm04 t x)
   have hsq := (sq_le_sq₀ (Real.sqrt_nonneg (U.rmNormSq (I := I) t x))
     (by positivity : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
       (3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2))).2 hroot
   rwa [Real.sq_sqrt hnonneg] at hsq
 
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 variable (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)

@@ -17,8 +17,8 @@ noncomputable section
 
 open Set Function Filter Metric
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.VectorField DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.VectorField DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
@@ -31,26 +31,26 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanHalfSpace (n + 1)) B]
     [IsManifold (𝓡∂ (n + 1)) ∞ B] {N : ℕ}
     {aA : ℝ} [Fact ((0 : ℝ) < aA)]
-    {cA : BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA → A}
+    {cA : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA → A}
     (hcA : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ cA)
     (hcA0 : ∀ p, cA (p, ⟨0, le_rfl, (Fact.out : (0 : ℝ) < aA).le⟩) = p)
     {rA : A → ℝ} (hrA : Continuous rA) (hrA0 : ∀ x, 0 ≤ rA x)
     (hrcA : ∀ q, rA (cA q) = q.2.val)
-    {πA : A → BoundaryManifold (𝓡∂ (n + 1)) A} (hπA : ContinuousOn πA {x | rA x < aA})
-    (hπcA : ∀ q : BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA, q.2.val < aA → πA (cA q) = q.1)
+    {πA : A → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A} (hπA : ContinuousOn πA {x | rA x < aA})
+    (hπcA : ∀ q : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA, q.2.val < aA → πA (cA q) = q.1)
     (hcπA : ∀ x (hx : rA x < aA), cA (πA x, ⟨rA x, hrA0 x, hx.le⟩) = x)
     {aB : ℝ} [Fact ((0 : ℝ) < aB)]
-    {cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
+    {cB : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
     {rB : B → ℝ} (hrB : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) ∞ rB) (hrcB : ∀ q, rB (cB q) = q.2.val)
-    {πB : B → BoundaryManifold (𝓡∂ (n + 1)) B}
+    {πB : B → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B}
     (hπB : ContMDiffOn (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ πB
       {y | rB y < aB})
-    (hπcB : ∀ q : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB, q.2.val < aB → πB (cB q) = q.1)
-    {e : BoundaryManifold (𝓡∂ (n + 1)) B → EuclideanSpace ℝ (Fin N)}
+    (hπcB : ∀ q : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB, q.2.val < aB → πB (cB q) = q.1)
+    {e : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B → EuclideanSpace ℝ (Fin N)}
     (he : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
       ∞ e)
-    {ret : EuclideanSpace ℝ (Fin N) → BoundaryManifold (𝓡∂ (n + 1)) B}
+    {ret : EuclideanSpace ℝ (Fin N) → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B}
     {U : Set (EuclideanSpace ℝ (Fin N))} (hU : IsOpen U) (heU : range e ⊆ U)
     (hret : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
       (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
@@ -59,34 +59,34 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     {g : A → EuclideanSpace ℝ (Fin N) × ℝ}
     (hg : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) 1 g {x | rA x < δ'})
     (hge : ∀ x, rA x < δ' → (g x).1 ∈ range e)
-    {u : BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
+    {u : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
     (hu : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
       1 u)
     (hui : ∀ p, Injective (mfderiv (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N)) u p))
-    (hgu : ∀ p : BoundaryManifold (𝓡∂ (n + 1)) A, g p = (u p, 0))
-    {w : BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
+    (hgu : ∀ p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A, g p = (u p, 0))
+    {w : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
     (hw : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) 1 w)
     (hwg : ∀ p, w p = derivWithin
       (fun t => g (cA (p, projIcc 0 aA (Fact.out : (0 : ℝ) < aA).le t))) (Icc 0 aA) 0)
     (hlam : ∀ p, 0 < (w p).2)
     {δ : ℕ → ℝ} (hδpos : ∀ j, 0 < δ j) (hδlim : Tendsto δ atTop (𝓝 0))
-    {us : ℕ → BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
+    {us : ℕ → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
     (hus : ∀ j, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ (us j))
     (husU : ∀ j p, ‖us j p - u p‖ ≤ δ j / (j + 1))
-    (husC : ∀ (p : BoundaryManifold (𝓡∂ (n + 1)) A)
+    (husC : ∀ (p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A)
       (K : Set (EuclideanSpace ℝ (Fin (n + 1 - 1)))), IsCompact K →
       K ⊆ (extChartAt (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) p).target →
       MapCPConvergenceOn K 1
         (fun j y => us j ((extChartAt (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) p).symm y))
         (fun y => u ((extChartAt (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) p).symm y)))
-    {ws : ℕ → BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
+    {ws : ℕ → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
     (hws : ∀ j, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) ∞ (ws j))
     (hwsU : TendstoUniformly ws w atTop)
-    (hwsC : ∀ (p : BoundaryManifold (𝓡∂ (n + 1)) A)
+    (hwsC : ∀ (p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A)
       (K : Set (EuclideanSpace ℝ (Fin (n + 1 - 1)))), IsCompact K →
       K ⊆ (extChartAt (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) p).target →
       MapCPConvergenceOn K 1
@@ -98,7 +98,7 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     (hfX : ∀ j x, rA x < δ' → f j x = cB (ret (straightenBlend rA (δ j) (M j) g x).1,
       projIcc 0 aB (Fact.out : (0 : ℝ) < aB).le (straightenBlend rA (δ j) (M j) g x).2))
     (hX2 : ∀ j x, rA x < δ' → (straightenBlend rA (δ j) (M j) g x).2 ∈ Ico 0 aB)
-    (p : BoundaryManifold (𝓡∂ (n + 1)) A) :
+    (p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A) :
     ∃ V ∈ 𝓝 (p : A), ∀ᶠ j in atTop,
       InjOn (f j) V ∧ ∀ x ∈ V, (mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) (f j) x).IsInvertible := by
   have ha : (0 : ℝ) < aA := Fact.out
@@ -159,7 +159,7 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
   have hGd : HasFDerivWithinAt G L S (y₀, 0) :=
     ((hGS.differentiableOn one_ne_zero) _ hz₀).hasFDerivWithinAt
   have hchart : ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {m : ℕ∞}
-      {v : BoundaryManifold (𝓡∂ (n + 1)) A → F}, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, F) m v →
+      {v : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → F}, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, F) m v →
       ContDiffOn ℝ m (fun y => v (φ.symm y)) φ.target := fun hv =>
     contMDiffOn_iff_contDiffOn.mp (hv.comp_contMDiffOn
       ((contMDiffOn_extChartAt_symm (n := ∞) p).of_le (by exact_mod_cast le_top)))

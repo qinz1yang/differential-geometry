@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -19,11 +18,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -51,14 +49,14 @@ theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_frame_trace_sum
         tensorChartComponentProjection (E := E) r s Idx Jdx
           ((trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-            ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                   (leviCivitaConnection (I := I) g)).toFun
-                (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+                (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                   (leviCivitaConnection (I := I) g))
                   (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
                   (fun z : M => T₀.toSection z)) b
                 ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) -
-              (TensorRSNabla.tensorRSCovariantDerivative I M r s
+              (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                   (leviCivitaConnection (I := I) g)).toFun
                 (fun z : M => T₀.toSection z) b
                 ((leviCivitaConnection (I := I) g).toFun
@@ -80,14 +78,14 @@ theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_frame_trace_sum
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun)
           (fun z : M => T₀.toSection z) b =
         ∑ i : Fin (Module.finrank ℝ E),
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+          ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g)).toFun
-              (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+              (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g))
                 (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
                 (fun z : M => T₀.toSection z)) b
               ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) -
-            (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g)).toFun
               (fun z : M => T₀.toSection z) b
               ((leviCivitaConnection (I := I) g).toFun
@@ -101,14 +99,14 @@ theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_frame_trace_sum
       rawTensorConnLap (I := I) g r s
           (fun z : M => T₀.toSection z) b =
         ∑ i : Fin (Module.finrank ℝ E),
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+          ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g)).toFun
-              (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+              (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g))
                 (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
                 (fun z : M => T₀.toSection z)) b
               ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) -
-            (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g)).toFun
               (fun z : M => T₀.toSection z) b
               ((leviCivitaConnection (I := I) g).toFun
@@ -122,14 +120,14 @@ theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_frame_trace_sum
   have hApply : L (rawTensorConnLap (I := I) g r s
         (fun z : M => T₀.toSection z) b) =
       L (∑ i : Fin (Module.finrank ℝ E),
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+          ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g)).toFun
-              (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+              (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g))
                 (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
                 (fun z : M => T₀.toSection z)) b
               ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) -
-            (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
                 (leviCivitaConnection (I := I) g)).toFun
               (fun z : M => T₀.toSection z) b
               ((leviCivitaConnection (I := I) g).toFun

@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Function Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
@@ -21,7 +20,7 @@ universe u
 
 section Events
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem countable_eventTimes (O : ObservationTower P g) : O.eventTimes.Countable :=
   Set.Countable.of_finite_inter_Icc O.eventTimes_finite_Icc
@@ -30,7 +29,7 @@ end Events
 
 section Minimizer
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem exists_smooth_minimizer (M : PrescribedCuspMeridianTop cores) (tmin : ℝ) :
@@ -59,7 +58,7 @@ end Minimizer
 
 section Window
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
 
@@ -74,7 +73,7 @@ theorem ht_left_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
     {Φ : ℝ → (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t₀).Carrier}
     (hι : ∀ t ∈ I, ∀ ht : T ≤ t,
       ∃ ι : (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t).Carrier,
-        G t = Diffeomorph.pullbackMetricCross (postMetric O t) ι ∧
+        G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric O t) ι ∧
         (∀ θ, ι (Φ t (γ t₀ ht₀ θ)) = γ t ht θ) ∧
         (fun p => ι (Φ t p)) '' W t₀ = W t)
     (hcmp : ∀ ε > (0 : ℝ), ∀ᶠ s in 𝓝 t₀, ∀ (p : (postStage O t₀).Carrier)
@@ -119,11 +118,11 @@ theorem ht_left_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
     rw [← hγι θ, ← hψ, ψ.symm_apply_apply]
   · intro p _ w
     have key := hcs (ψ.symm p) (mfderiv (𝓡 3) (𝓡 3) ψ.symm p w)
-    rw [hG₀, hGι, ← Diffeomorph.pullbackMetricCross_trans_inner] at key
-    have hgs : Diffeomorph.pullbackMetricCross
-        (Diffeomorph.pullbackMetricCross (postMetric O s) ψ) ψ.symm = postMetric O s :=
-      Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl
-    conv_rhs => rw [← hgs, Diffeomorph.pullbackMetricCross_inner]
+    rw [hG₀, hGι, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans_inner] at key
+    have hgs : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric O s) ψ) ψ.symm = postMetric O s :=
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl
+    conv_rhs => rw [← hgs, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact key
 
 theorem ht_right_of_transport {t₀ : ℝ} (ht₀ : T ≤ t₀)

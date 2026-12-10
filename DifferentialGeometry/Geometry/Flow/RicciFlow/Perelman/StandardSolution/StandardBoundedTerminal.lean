@@ -9,9 +9,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
+open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
@@ -25,23 +24,23 @@ theorem standard_smooth_terminal_families_of_curvature_bound
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) (EuclideanSpace ℝ (Fin 3)),
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = Geometry.Neck.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.Geometry.Neck.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.Geometry.Neck.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : (EuclideanSpace ℝ (Fin 3)),
-            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : (EuclideanSpace ℝ (Fin 3)),
-            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
+            Convergence.metricDerivNorm N (G s) (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : (EuclideanSpace ℝ (Fin 3))) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContinuousOn
-              (fun p : ℝ × (EuclideanSpace ℝ (Fin 3)) => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × (EuclideanSpace ℝ (Fin 3)) => iteratedFDeriv ℝ r (Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
           (∀ t ∈ Ico 0 T, ∀ (x : (EuclideanSpace ℝ (Fin 3))) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t) ∧
           (∀ (x₀ : (EuclideanSpace ℝ (Fin 3))) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × (EuclideanSpace ℝ (Fin 3)) => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
+              (fun p : ℝ × (EuclideanSpace ℝ (Fin 3)) => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
               (Icc 0 T ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
           ∀ t ∈ Icc 0 T, ∀ (x : (EuclideanSpace ℝ (Fin 3))) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
@@ -53,7 +52,7 @@ theorem standard_smooth_terminal_families_of_curvature_bound
   obtain ⟨he, hc, hl⟩ := hb S hTS hRm
   obtain ⟨G, hEq, hComp, hEquiv, hCov, hLip, hJets⟩ :=
     exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3)))
-      inferInstance Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric_complete
+      inferInstance DifferentialGeometry.Geometry.Neck.metric Geometry.Neck.StandardCap.metric_complete
       S.metric T Λ hT hΛ C L hL he hc hl
   have hpde : ∀ t ∈ Ico 0 T, ∀ (x : (EuclideanSpace ℝ (Fin 3))) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (G s).inner x v w)

@@ -11,7 +11,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -27,11 +26,11 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem cubic_heat_subsolution_le_curvature_norm_sq_barrier
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {c0 Q0 T : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
     (hT0 : 0 ≤ T) (hTspan : T ≤ cubicDoublingTime c0 Q0)
     (u : Real -> M -> Real)
-    (hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed 0 T hT0) G
+    (hsub : IsHeatPotSubsolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT0) G
       (fun t x => c0 * Real.sqrt (u t x)) u)
     (hinit : ∀ x : M, u 0 x ≤ Q0 ^ 2) :
     ∀ t : Real, t ∈ Set.Icc 0 T -> ∀ x : M,

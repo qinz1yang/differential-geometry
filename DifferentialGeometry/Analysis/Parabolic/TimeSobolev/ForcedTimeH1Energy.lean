@@ -36,7 +36,7 @@ theorem timeL2.integral_mul_bilinear_le_of_forced_timeH1_test_identity
     ℓ hζsmooth hζ hζpos hζlip
   intro s hs
   let U : ℝ → X := (Icc (0 : ℝ) T).indicator u
-  let W : ℝ → X := fun t => DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s U t
+  let W : ℝ → X := fun t => DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s U t
   let Q : ℝ → X := fun t => s⁻¹ • (U (t + s) - U t)
   obtain ⟨w, hwi, hw, hwd, hwT⟩ :=
     exists_timeH1_cutoff_steklovAverage_timeL2 hT u s hζsmooth.contDiffOn hζ0 hζT

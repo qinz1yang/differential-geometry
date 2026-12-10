@@ -35,9 +35,9 @@ theorem mfderiv_ne_zero_of_deriv_vertical_pos {f : M → ℝ} {j : S × ℝ → 
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Topology.Morse
+namespace DifferentialGeometry.Topology.Collar
 
-variable {m : ℕ} {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ (MorseModel (m + 1)) H}
+variable {m : ℕ} {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ (Morse.MorseModel (m + 1)) H}
   [I.Boundaryless] {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {G : Type} [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
@@ -50,7 +50,7 @@ theorem not_isCriticalPointAt_of_vertical_chart {f : M → ℝ} {c : ℝ}
     (hj : ContMDiffOn (J.prod 𝓘(ℝ, ℝ)) I k j (univ ×ˢ Ioo a b))
     (hvert : ∀ x : S, ∀ s ∈ Ioo a b, 0 < deriv (fun s : ℝ => f (j (x, s))) s)
     (hlevel : ∀ z, f z = c → z ∈ j '' (univ ×ˢ Ioo a b)) :
-    ∀ z : M, f z = c → ¬ IsCriticalPointAt I f z := by
+    ∀ z : M, f z = c → ¬ Morse.IsCriticalPointAt I f z := by
   intro z hz hcrit
   obtain ⟨p, hp, rfl⟩ := hlevel z hz
   have hk0 : (k : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (Nat.one_le_iff_ne_zero.mp hk)
@@ -61,7 +61,7 @@ theorem not_isCriticalPointAt_of_vertical_chart {f : M → ℝ} {c : ℝ}
 
 theorem nonempty_diffeomorph_levelSet_of_vertical_chart [Nonempty S] [CompactSpace S]
     [T2Space S] (hdim : Module.finrank ℝ F = m) {f : M → ℝ} {c : ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hreg : ∀ x : M, f x = c → ¬ IsCriticalPointAt I f x)
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hreg : ∀ x : M, f x = c → ¬ Morse.IsCriticalPointAt I f x)
     {k : ℕ} (hk : 1 ≤ k) {a b : ℝ} {j : S × ℝ → M}
     (hj : ContMDiffOn (J.prod 𝓘(ℝ, ℝ)) I k j (univ ×ˢ Ioo a b))
     (hjinj : InjOn j (univ ×ˢ Ioo a b))
@@ -69,19 +69,19 @@ theorem nonempty_diffeomorph_levelSet_of_vertical_chart [Nonempty S] [CompactSpa
     (hvert : ∀ x : S, ∀ s ∈ Ioo a b, 0 < deriv (fun s : ℝ => f (j (x, s))) s)
     (hcross : ∀ x : S, ∃ s ∈ Ioo a b, f (j (x, s)) = c)
     (hlevel : ∀ z, f z = c → z ∈ j '' (univ ×ˢ Ioo a b)) :
-    letI := manifoldLevelSetChartedSpace I f c hf hreg
-    Nonempty (LevelSetSpace f c ≃ₘ⟮𝓘(ℝ, MorseModel m), J⟯ S) := by
-  let _ := manifoldLevelSetChartedSpace I f c hf hreg
-  have _ := manifoldLevelSetIsManifold I f c hf hreg
-  have hdimL : Module.finrank ℝ (MorseModel m) = Module.finrank ℝ F := by
+    letI := Morse.manifoldLevelSetChartedSpace I f c hf hreg
+    Nonempty (Morse.LevelSetSpace f c ≃ₘ⟮𝓘(ℝ, Morse.MorseModel m), J⟯ S) := by
+  let _ := Morse.manifoldLevelSetChartedSpace I f c hf hreg
+  have _ := Morse.manifoldLevelSetIsManifold I f c hf hreg
+  have hdimL : Module.finrank ℝ (Morse.MorseModel m) = Module.finrank ℝ F := by
     rw [Module.finrank_fin_fun, hdim]
-  have hdimM : Module.finrank ℝ (F × ℝ) = Module.finrank ℝ (MorseModel (m + 1)) := by
+  have hdimM : Module.finrank ℝ (F × ℝ) = Module.finrank ℝ (Morse.MorseModel (m + 1)) := by
     rw [Module.finrank_prod, Module.finrank_fin_fun, hdim, Module.finrank_self]
   exact nonempty_diffeomorph_of_vertical_chart hdimL hdimM
-    (contMDiff_levelSetInclusion I f c hf hreg)
-    (mfderiv_manifoldLevelSetInclusion_injective I f c hf hreg) Subtype.val_injective
+    (Morse.contMDiff_levelSetInclusion I f c hf hreg)
+    (Morse.mfderiv_manifoldLevelSetInclusion_injective I f c hf hreg) Subtype.val_injective
     (fun y => y.2) (fun z hz => ⟨⟨z, hz⟩, rfl⟩)
     (fun z _ => (hf z).mdifferentiableAt (by simp)) hk hj hjinj hjd
     (fun _ _ => BoundarylessManifold.isInteriorPoint) hvert hcross hlevel
 
-end DifferentialGeometry.Topology.Morse
+end DifferentialGeometry.Topology.Collar

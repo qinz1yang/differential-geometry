@@ -11,18 +11,17 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Out
 
@@ -38,16 +37,16 @@ theorem exists_closed_realization_gram (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
-    {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
-    ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U.withGram ∧
-      ClosedStrategyBelow T U ∧ closedFamilyAtDensity K Wseq gseq T ∧
-      ∀ R : ClosedStaticRegister D T, ∃ εr δ' Λz : ℝ, ∃ δ : ℝ, δ < δ' ∧ ∀ m, R.later.tail ≤ m →
-        ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
-          circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) := by
+    (hg : ∀ m, Collapse.closedCollapseHypotheses (Wseq m) (gseq m) K A (Collapse.closedCounterexampleRatio (m + 2)))
+    {D : Collapse.ClosedEarlyData} (U : Collapse.ClosedStaticThresholds D) :
+    ∃ T : Collapse.ClosedStaticThresholds D, Collapse.ClosedStaticStrategyRefines T U.withGram ∧
+      Collapse.ClosedStrategyBelow T U ∧ Collapse.closedFamilyAtDensity K Wseq gseq T ∧
+      ∀ R : Collapse.ClosedStaticRegister D T, ∃ εr δ' Λz : ℝ, ∃ δ : ℝ, δ < δ' ∧ ∀ m, R.later.tail ≤ m →
+        ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), ∃ F : Collapse.ClosedFamilyInstanceDensity K R M δ εr Λz,
+          Collapse.circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) := by
   obtain ⟨T, hTU, -, -, hfam⟩ :=
     exists_closed_realization_density K hK A hA Wseq gseq hf hg U.withGram
-  have hb : ClosedStrategyBelow T U.withGram := hTU.below
+  have hb : Collapse.ClosedStrategyBelow T U.withGram := hTU.below
   refine ⟨T, hTU, hb.transitive U.withGram_below, hfam, fun R => ?_⟩
   obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
   obtain ⟨-, -, -, -, -, -, δc, -, hδc, ht⟩ := hF R
@@ -58,4 +57,4 @@ theorem exists_closed_realization_gram (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
   exact ⟨M, F, (F.gram hb).1⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

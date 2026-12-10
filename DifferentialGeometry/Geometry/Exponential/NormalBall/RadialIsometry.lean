@@ -13,14 +13,14 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology Bundle
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
-namespace NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+
+
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -39,7 +39,7 @@ theorem norm_inv_eq_riemannianEDist
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g.inner x) v v)))
     {p : M} (c : NormalBallChart (I := I) p)
-    (hhom : EqOn c.hom (intrinsicFramedExp (I := I) g hEnorm p)
+    (hhom : EqOn c.hom (Intrinsic.Framed.Coordinates.intrinsicFramedExp (I := I) g hEnorm p)
       (Metric.ball (0 : E) c.radius))
     {y : M}
     (hy : Manifold.riemannianEDist I p y < ENNReal.ofReal c.radius) :
@@ -48,11 +48,11 @@ theorem norm_inv_eq_riemannianEDist
   obtain ⟨v, hvExp, hvLen⟩ :=
     Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing
       (I := I) g hEnorm p y
-  let z : E := (normalFrame (I := I) g p).symm v
-  have hzFrame : normalFrame (I := I) g p z = v := by
-    exact (normalFrame (I := I) g p).apply_symm_apply v
+  let z : E := (NormalCoordinates.normalFrame (I := I) g p).symm v
+  have hzFrame : NormalCoordinates.normalFrame (I := I) g p z = v := by
+    exact (NormalCoordinates.normalFrame (I := I) g p).apply_symm_apply v
   have hzNorm : ‖z‖ = Real.sqrt (g.inner p v v) := by
-    have h := normalFrame_sqrt (I := I) g p z
+    have h := NormalCoordinates.normalFrame_sqrt (I := I) g p z
     rw [hzFrame] at h
     exact h.symm
   have hyFin : Manifold.riemannianEDist I p y ≠ (⊤ : ENNReal) :=
@@ -64,11 +64,11 @@ theorem norm_inv_eq_riemannianEDist
     exact hyReal
   have hmap : c.hom z = y := by
     calc
-      c.hom z = intrinsicFramedExp (I := I) g hEnorm p z := hhom hzBall
-      _ = Exponential.expMapIntrinsic (I := I) g hEnorm p
-          (normalFrame (I := I) g p z) := by
-        rw [intrinsicFrame_apply]
-      _ = Exponential.expMapIntrinsic (I := I) g hEnorm p v := by
+      c.hom z = Intrinsic.Framed.Coordinates.intrinsicFramedExp (I := I) g hEnorm p z := hhom hzBall
+      _ = Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
+          (NormalCoordinates.normalFrame (I := I) g p z) := by
+        rw [Intrinsic.Framed.intrinsicFrame_apply]
+      _ = Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p v := by
         rw [hzFrame]
       _ = y := hvExp
   refine ⟨⟨z, hzBall, hmap⟩, ?_⟩
@@ -77,8 +77,8 @@ theorem norm_inv_eq_riemannianEDist
     exact c.hom.left_inv (c.ball_subset hzBall)
   rw [hinv, hzNorm, hvLen]
 
-end NormalBallChart
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart

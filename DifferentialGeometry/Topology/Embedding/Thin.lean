@@ -10,7 +10,7 @@ open scoped Manifold
 namespace DifferentialGeometry.Topology
 
 theorem isThin_sphere (k : ℕ) (hk : 1 ≤ k) :
-    IndexOnePartner.isThin (I := 𝓘(ℝ, Fin k → ℝ)) (k - 1)
+    Morse.Handle.Partners.isThin (I := 𝓘(ℝ, Fin k → ℝ)) (k - 1)
       (Metric.sphere (0 : Fin k → ℝ) 1) := by
   classical
   let n := k - 1

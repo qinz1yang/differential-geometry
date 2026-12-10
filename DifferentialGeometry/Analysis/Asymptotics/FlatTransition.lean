@@ -96,7 +96,6 @@ end DifferentialGeometry.Analysis
 
 end
 
-open DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.Analysis.Calculus
 
@@ -107,7 +106,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Asymptotics
 
 private theorem coefficient_tendsto :
     Tendsto terminalGermCoefficient (𝓝[>] 0)
@@ -190,4 +189,4 @@ theorem tendsto_deriv_deriv_terminalAngleDeficit_div_exp :
   rw [hg]
   field_simp
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Asymptotics

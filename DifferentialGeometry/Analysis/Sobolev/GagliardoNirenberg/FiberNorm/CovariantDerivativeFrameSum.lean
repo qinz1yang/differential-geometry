@@ -9,22 +9,17 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Tensor
+namespace DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -41,34 +36,33 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 section GeneralValenceRS
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
-    DifferentialGeometry.TensorRSNabla DifferentialGeometry.TensorMultilinear
+open _root_.Bundle
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma fiberNormSqComponent_covGradBundleEquiv_symm_apply_eq_finCons
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (T : Tensor0SBundle.TensorRSSpace r (s + 1) I x)
+    (T : DifferentialGeometry.Geometry.TensorField.TensorRSSpace r (s + 1) I x)
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (K : Fin r → Fin n) (J : Fin s → Fin n) (a : Fin n) :
-    DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r s
-        ((Tensor0SBundle.covGradBundleEquiv (I := I) (M := M) r s x).symm T (e a)) n e K J =
-      DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r s
+        ((DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x).symm T (e a)) n e K J =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
         (s + 1) T n e K
         (Fin.cons a J) := by
-  unfold DifferentialGeometry.TensorMetric.fiberNormSqComponent
-  set ωK : Tensor0SBundle.Tensor0SSpace r I x :=
+  unfold DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent
+  set ωK : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x :=
     (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
       (fun k => g.inner x (e (K k))) with hωK
-  change Tensor0SBundle.Tensor0SSpace.eval
-      ((show Tensor0SBundle.Tensor0SSpace r I x →L[ℝ] Tensor0SBundle.Tensor0SSpace s I x from
-        ((Tensor0SBundle.covGradBundleEquiv (I := I) (M := M) r s x).symm T) (e a)) ωK)
+  change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
+      ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I x from
+        ((DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x).symm T) (e a)) ωK)
       (fun k => e (J k)) =
-    Tensor0SBundle.Tensor0SSpace.eval
-      ((show Tensor0SBundle.Tensor0SSpace r I x →L[ℝ]
-        Tensor0SBundle.Tensor0SSpace (s + 1) I x from T) ωK)
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
+      ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x →L[ℝ]
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (s + 1) I x from T) ωK)
       (fun k => e (((Fin.cons a J) : Fin (s + 1) → Fin n) k))
-  rw [Tensor0SBundle.covGradBundleEquiv_symm_apply_eval (I := I) (M := M) r s x T (e a) ωK
+  rw [DifferentialGeometry.Geometry.TensorField.Reindexing.covGradBundleEquiv_symm_apply_eval (I := I) (M := M) r s x T (e a) ωK
     (fun k => e (J k))]
   congr 1
   exact (Fin.comp_cons e a J).symm
@@ -76,12 +70,12 @@ private lemma fiberNormSqComponent_covGradBundleEquiv_symm_apply_eq_finCons
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (S : Tensor0SBundle.TensorRSSpace r s I x)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (S : DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I x)
     {n : ℕ} (e : Fin n → TangentSpace I x) (hn : n = Module.finrank ℝ E)
     (horth : ∀ a b : Fin n, g.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) :
     riemannianFiberNormSq (I := I) (M := M) g r s x S =
       ∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n,
-        (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I)
           (M := M) g x r s S n e K J) ^ 2 := by
   classical
   subst hn
@@ -106,7 +100,7 @@ theorem riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
   have hbse : ∀ i : Fin (Module.finrank ℝ E), bse i = e i := fun i => by
     rw [hbse_def, coe_basisOfLinearIndependentOfCardEqFinrank]
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x S]
-  rw [DifferentialGeometry.TensorMetric.tensorInnerPointwise_eq_sum_componentS_mul (I := I)
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.tensorInnerPointwise_eq_sum_componentS_mul (I := I)
     (M := M) g r s x e bse
     rfl hbse horth S S]
   refine Finset.sum_congr rfl (fun K _ => Finset.sum_congr rfl (fun J _ => ?_))
@@ -116,27 +110,27 @@ omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_covGradBundleEquiv_eq_sum_frame_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (Φ : TangentSpace I x →L[ℝ] Tensor0SBundle.TensorRSSpace r s I x)
+    (Φ : TangentSpace I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I x)
     {n : ℕ} (e : Fin n → TangentSpace I x) (hn : n = Module.finrank ℝ E)
     (horth : ∀ a b : Fin n, g.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) :
     riemannianFiberNormSq (I := I) (M := M) g r (s + 1) x
-        (Tensor0SBundle.covGradBundleEquiv (I := I) (M := M) r s x Φ) =
+        (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x Φ) =
       ∑ a : Fin n, riemannianFiberNormSq (I := I) (M := M) g r s x (Φ (e a)) := by
   classical
-  set T : Tensor0SBundle.TensorRSSpace r (s + 1) I x :=
-    Tensor0SBundle.covGradBundleEquiv (I := I) (M := M) r s x Φ with hT_def
+  set T : DifferentialGeometry.Geometry.TensorField.TensorRSSpace r (s + 1) I x :=
+    DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x Φ with hT_def
   rw [riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame (I := I) (M := M) g r
     (s + 1) x T e hn
     horth]
   have hΦeq : ∀ a : Fin n,
-      Φ (e a) = (Tensor0SBundle.covGradBundleEquiv (I := I) (M := M) r s x).symm T (e a) := by
+      Φ (e a) = (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x).symm T (e a) := by
     intro a
     rw [hT_def]
     rw [ContinuousLinearEquiv.symm_apply_apply]
   have hper : ∀ a : Fin n,
       riemannianFiberNormSq (I := I) (M := M) g r s x (Φ (e a)) =
         ∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n,
-          (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
             (s + 1) T
             n e K (Fin.cons a J)) ^ 2 := by
     intro a
@@ -157,33 +151,33 @@ theorem riemannianFiberNormSq_covGradBundleEquiv_eq_sum_frame_rs
     · exact Fin.cons_self_tail J''
   have hperK : ∀ K : Fin r → Fin n,
       (∑ a : Fin n, ∑ J : Fin s → Fin n,
-          (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
             (s + 1) T
             n e K (Fin.cons a J)) ^ 2) =
         ∑ J'' : Fin (s + 1) → Fin n,
-          (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
             (s + 1) T
             n e K J'') ^ 2 := by
     intro K
     rw [show (∑ a : Fin n, ∑ J : Fin s → Fin n,
-          (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
             (s + 1) T
             n e K (Fin.cons a J)) ^ 2) =
         ∑ p : Fin n × (Fin s → Fin n),
-          (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
             (s + 1) T
             n e K (Fin.cons p.1 p.2)) ^ 2 from
       (Fintype.sum_prod_type (fun p : Fin n × (Fin s → Fin n) =>
-        (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
           (s + 1) T
           n e K (Fin.cons p.1 p.2)) ^ 2)).symm]
     exact Fintype.sum_bijective _ hcons_bij
       (fun p : Fin n × (Fin s → Fin n) =>
-        (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
           (s + 1) T
           n e K (Fin.cons p.1 p.2)) ^ 2)
       (fun J'' : Fin (s + 1) → Fin n =>
-        (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
           (s + 1) T
           n e K J'') ^ 2)
       (fun p => rfl)
@@ -194,11 +188,11 @@ omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_covGradBundleEquiv_le_card_mul_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (Φ : TangentSpace I x →L[ℝ] Tensor0SBundle.TensorRSSpace r s I x) (b : ℝ)
+    (Φ : TangentSpace I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I x) (b : ℝ)
     (hbound : ∀ v : TangentSpace I x, g.inner x v v = 1 →
       riemannianFiberNormSq (I := I) (M := M) g r s x (Φ v) ≤ b) :
     riemannianFiberNormSq (I := I) (M := M) g r (s + 1) x
-        (Tensor0SBundle.covGradBundleEquiv (I := I) (M := M) r s x Φ) ≤
+        (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x Φ) ≤
       (Module.finrank ℝ E : ℝ) * b := by
   classical
   let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g.toRiemannianMetric.toCore x
@@ -238,6 +232,6 @@ theorem riemannianFiberNormSq_covGradBundleEquiv_le_card_mul_rs
 
 end GeneralValenceRS
 
-end DifferentialGeometry.Analysis.Sobolev.Tensor
+end DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
 end

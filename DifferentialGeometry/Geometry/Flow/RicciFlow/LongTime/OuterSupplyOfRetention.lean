@@ -4,15 +4,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopFwd
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -21,7 +17,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem historyCanonicalSupply_congr {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem historyCanonicalSupply_congr {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ ρ' : ℝ → ℝ} {ε C1 C2 : ℝ}
     (h : HistoryCanonicalSupply F ρ ε C1 C2) (hρ : ∀ t : ℝ, 0 ≤ t → ρ t = ρ' t) :
     HistoryCanonicalSupply F ρ' ε C1 C2 := by
@@ -29,7 +25,7 @@ theorem historyCanonicalSupply_congr {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [← hρ (t : ℝ) t.2.1] at hx
   exact h n t x hx
 
-theorem timeDerivativeSupply_congr_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem timeDerivativeSupply_congr_mono {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ ρ' : ℝ → ℝ} {C C' : ℝ≥0}
     (h : TimeDerivativeSupply F ρ C) (hρ : ∀ t : ℝ, 0 ≤ t → ρ t = ρ' t) (hC : C ≤ C') :
     TimeDerivativeSupply F ρ' C' := by
@@ -46,7 +42,7 @@ theorem timeDerivativeSupply_congr_mono {P : OrientedThreeStage.{u}} {g : P.Metr
     exact (h2 n hh y t ht hy).trans (mul_le_mul_of_nonneg_right hc (sq_nonneg _))
 
 theorem outerSupply_of_scrsPlus {pB : CutoffParameters}
-    {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower pB Γ P g Cdist cMax Dstar εReserve}
     (hS : SameConstructionRetentionSupplyPlus T)

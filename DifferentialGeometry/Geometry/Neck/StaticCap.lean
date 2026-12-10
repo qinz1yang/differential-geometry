@@ -17,63 +17,62 @@ public section
 noncomputable section
 
 open Bundle Manifold Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology InnerProductSpace NNReal ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 theorem standardCapMetric_eq_metric :
-    Geometry.Neck.StandardCap.standardCapMetric = DifferentialGeometry.Geometry.Neck.StandardCap.metric := by
-  have hstd : ∀ (x v w : ThreeSpace),
-      (DifferentialGeometry.Geometry.Neck.StandardCap.metric).inner x v w =
-        standardCapInner x v w := by
+    DifferentialGeometry.Geometry.Neck.standardCapMetric = DifferentialGeometry.Geometry.Neck.metric := by
+  have hstd : ∀ (x v w : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
+      (DifferentialGeometry.Geometry.Neck.metric).inner x v w =
+        DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapInner x v w := by
     intro x v w
     by_cases hx : x = 0
     · subst x
-      rw [DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_zero, standardCapInner,
+      rw [DifferentialGeometry.Geometry.Neck.metric_inner_zero, DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapInner,
         ite_eq_left rfl]
-    · rw [DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_of_ne_zero hx,
-        standardCapInner, ite_eq_right hx]
-      rw [DifferentialGeometry.Geometry.Riemannian.radialBilinearField_apply]
-      simp only [Geometry.Neck.StandardCap.standardCapWarp_eq_warpingFunction]
+    · rw [DifferentialGeometry.Geometry.Neck.metric_inner_of_ne_zero hx,
+        DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapInner, ite_eq_right hx]
+      rw [DifferentialGeometry.Geometry.Metric.radialBilinearField_apply]
+      simp only [DifferentialGeometry.Geometry.Neck.standardCapWarp_eq_warpingFunction]
       field_simp
   refine SmoothRiemannianMetric.ext_inner fun x v w => ?_
-  exact (Geometry.Neck.StandardCap.standardCapMetric_inner x v w).trans (hstd x v w).symm
+  exact (DifferentialGeometry.Geometry.Neck.standardCapMetric_inner x v w).trans (hstd x v w).symm
 
-theorem standardCap_edist_zero (x : ThreeSpace) :
-    riemannianEDistOf Geometry.Neck.StandardCap.standardCapMetric 0 x = ENNReal.ofReal ‖x‖ := by
+theorem standardCap_edist_zero (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    riemannianEDistOf DifferentialGeometry.Geometry.Neck.standardCapMetric 0 x = ENNReal.ofReal ‖x‖ := by
   rw [standardCapMetric_eq_metric]
   apply le_antisymm
   · simpa only [edist_dist, dist_zero_left] using
       DifferentialGeometry.Geometry.Metric.riemannianEDistOf_le_edist_of_inner_le
-        (DifferentialGeometry.Geometry.Neck.StandardCap.metric)
-        (fun x v => DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_le x v) 0 x
+        (DifferentialGeometry.Geometry.Neck.metric)
+        (fun x v => DifferentialGeometry.Geometry.Neck.metric_inner_le x v) 0 x
   · simpa only [norm_zero, sub_zero, abs_of_nonneg (norm_nonneg _)] using
       DifferentialGeometry.Geometry.Metric.abs_norm_sub_le_riemannianEDistOf_of_radial_inner
-        (DifferentialGeometry.Geometry.Neck.StandardCap.metric)
+        (DifferentialGeometry.Geometry.Neck.metric)
         (fun x => by
-          rw [DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_radial,
+          rw [DifferentialGeometry.Geometry.Neck.metric_inner_radial,
             real_inner_self_eq_norm_sq])
-        (fun x v => DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_radial x v)
+        (fun x v => DifferentialGeometry.Geometry.Neck.metric_inner_radial x v)
         (fun x v => SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-          (DifferentialGeometry.Geometry.Neck.StandardCap.metric) x x v) 0 x
+          (DifferentialGeometry.Geometry.Neck.metric) x x v) 0 x
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
-namespace StaticCapScaffold
+namespace StaticCap.StaticCapScaffold
 
 @[simp] theorem ofCollarLength_collarLength (A : ℝ) (hA : 0 < A) :
     (ofCollarLength A hA).collarLength = A := rfl
 
-end StaticCapScaffold
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end StaticCap.StaticCapScaffold
+end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Riemannian
 
 theorem norm_le_add_of_quad_edist
     (g : SmoothRiemannianMetric (𝓡 3) (EuclideanSpace ℝ (Fin 3)))
@@ -89,7 +88,7 @@ theorem norm_le_add_of_quad_edist
     intro y z
     have hfin : riemannianEDistOf (I := 𝓡 3) metric z y ≠ ⊤ :=
       riemannianEDistOf_ne_top (I := 𝓡 3) metric z y
-    have hrad := ENNReal.toReal_mono hfin (radial_difference_le_edist z y)
+    have hrad := ENNReal.toReal_mono hfin (StandardCap.radial_difference_le_edist z y)
     rw [ENNReal.toReal_ofReal (abs_nonneg _)] at hrad
     have h1 : ‖y‖ - ‖z‖ ≤ |‖y‖ - ‖z‖| := le_abs_self _
     rw [riemannianEDistOf_comm]
@@ -98,16 +97,16 @@ theorem norm_le_add_of_quad_edist
     (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3))
     metric g hc hu hf ha hzy
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
 theorem isPreconnected_neckCentralDomain (δ : ℝ) : IsPreconnected (neckCentralDomain δ) := by
   apply (_root_.Topology.IsInducing.subtypeVal.isPreconnected_image).mp
   have himage : (Subtype.val : neckBuffer δ → NeckCylinder) '' neckCentralDomain δ =
-      (univ : Set (Sphere 2)) ×ˢ Ioo (-δ⁻¹) δ⁻¹ := by
+      (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ Ioo (-δ⁻¹) δ⁻¹ := by
     ext p
     constructor
     · rintro ⟨q, hq, rfl⟩
@@ -123,7 +122,7 @@ theorem isCompact_standardCapWindow_norm_le (D : ℝ) :
     IsCompact {y : standardCapWindow D | ‖y.val‖ ≤ D} := by
   rw [Subtype.isCompact_iff]
   have himage : Subtype.val '' {y : standardCapWindow D | ‖y.val‖ ≤ D} =
-      Metric.closedBall (0 : ThreeSpace) D := by
+      Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) D := by
     ext z
     constructor
     · rintro ⟨y, hy, rfl⟩
@@ -134,7 +133,7 @@ theorem isCompact_standardCapWindow_norm_le (D : ℝ) :
   rw [himage]
   exact isCompact_closedBall 0 D
 
-variable (δ : ℝ) (ζ a : Sphere 2 ≃ₜ Sphere 2) (B : Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
+variable (δ : ℝ) (ζ a : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (B : Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
   (hboundary : ∀ y, B (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a y))
 
 include hboundary in
@@ -162,21 +161,21 @@ theorem staticCapGluingRel_reparametrize_iff
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.isOpenEmbedding_chart {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+theorem StaticCap.NormalizedNeck.isOpenEmbedding_chart {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {k : ℕ}
     (N : NormalizedNeck h δ k) : Topology.IsOpenEmbedding N.chart :=
   ⟨N.chart_smooth.isEmbedding, Manifold.isOpen_range_of_isSmoothEmbedding
-    (by simp [ThreeSpace]) N.chart_smooth⟩
+    (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) N.chart_smooth⟩
 
 theorem nonempty_tangentOrientationSection_standardCapWindow (D : ℝ) :
-    Nonempty (TangentOrientationSection (standardCapWindow D)) := by
+    Nonempty (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection (StaticCap.standardCapWindow D)) := by
   let e := (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)).symm
   let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation
     (EuclideanSpace ℝ (Fin 3))
@@ -189,17 +188,17 @@ theorem nonempty_tangentOrientationSection_standardCapWindow (D : ℝ) :
   let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) 3 :=
     cast (congrArg (fun n =>
       DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) hdim) O
-  let oE : TangentOrientationSection (EuclideanSpace ℝ (Fin 3)) :=
+  let oE : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection (EuclideanSpace ℝ (Fin 3)) :=
     { orientation := O₃.orientation, locally_constant := O₃.locally_constant }
-  exact ⟨oE.restrictOpen (standardCapWindow D)⟩
+  exact ⟨oE.restrictOpen (StaticCap.standardCapWindow D)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
 theorem mem_neckBuffer_iff {δ : ℝ}
-    {z : DifferentialGeometry.RicciFlow.Surgery.Topology.NeckCylinder} :
-    z ∈ DifferentialGeometry.RicciFlow.Surgery.Topology.neckBuffer δ ↔
+    {z : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder} :
+    z ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ ↔
       -δ⁻¹ - 1 < z.2 ∧ z.2 < δ⁻¹ + 1 :=
   Iff.rfl
 

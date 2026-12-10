@@ -63,7 +63,7 @@ theorem sphereTwoTimesCircleLiftOrientation_orientation
       Orientation.reindex ℝ (EuclideanSpace ℝ (Fin 3))
         (finCongr sphereTwoTimesCircleLiftOrientation.dimension_eq)
         (sphereTwoTimesCircleLiftSmoothOrientation.val x) := by
-  simp only [sphereTwoTimesCircleLiftOrientation, ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation]
+  simp only [sphereTwoTimesCircleLiftOrientation, DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation]
   rw [Classical.choose_spec
     (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
       (𝓡 3) sphereTwoTimesCircleLiftSmoothOrientation)]

@@ -89,8 +89,8 @@ theorem CuspEmbedding.frontier_image_height_lt {W : CompactCarrier.{u}}
       rw [this] at hq'h
       exact absurd hq' (ne_of_lt hq'h)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.ofReal_mul_abs_height_sub_le_pathELength {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {c : ℝ → CuspHalfSpace} {a b : ℝ} (hab : a ≤ b)
@@ -155,8 +155,8 @@ theorem CuspEmbedding.ofReal_mul_abs_height_sub_le_pathELength {W : CompactCarri
     _ ≤ ∫⁻ t in Ioo a b, ‖mfderiv 𝓘(ℝ, ℝ) W.model (e.toFun ∘ c) t 1‖ₑ :=
         setLIntegral_mono' measurableSet_Ioo hpt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.exists_exit_le_pathELength {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {γ : ℝ → W.Carrier}
@@ -233,8 +233,8 @@ theorem CuspEmbedding.exists_exit_le_pathELength {W : CompactCarrier.{u}}
     _ = pathELength W.model γ 0 s := pathELength_congr fun t ht => hce t ht
     _ ≤ pathELength W.model γ 0 1 := pathELength_mono le_rfl hs1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.ofReal_le_riemannianEDistOf_of_not_mem_image_height_lt
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (e : CuspEmbedding W g K δ X) {h : ℝ} (hh : h < cuspDepth)

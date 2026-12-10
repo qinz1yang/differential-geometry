@@ -418,11 +418,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Splitting
+open DifferentialGeometry.Geometry.Geodesic.Convergence
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -475,7 +475,7 @@ theorem exists_edgeCylinderProductChart_vertical {N W S : Type} [MetricSpace N] 
   clear_value Θ
   have he : ∀ p : ℝ × S, e (Θ p) = WithLp.toLp 2 (p.1, (e (φ p.2 : N)).snd) := by
     intro p
-    rw [hΘ, hΨdef, splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
+    rw [hΘ, hΨdef, DifferentialGeometry.Geometry.Metric.Approximation.splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
       IsometryEquiv.apply_symm_apply]
     rfl
   have hk1 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
@@ -525,12 +525,12 @@ theorem exists_edgeCylinderProductChart_vertical {N W S : Type} [MetricSpace N] 
         (mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2).map_zero
       dsimp only
       rw [h0]
-      exact mfderiv_splittingProductDiffeomorph_fst G hk hnorm e (p.1, φ p.2) (1 : ℝ)
-    rw [hfr, hΘ, ← splittingProductDiffeomorph_vertical G hk hnorm e (p.1, φ p.2) (1 : ℝ) ℓ]
+      exact DifferentialGeometry.Geometry.Metric.Approximation.mfderiv_splittingProductDiffeomorph_fst G hk hnorm e (p.1, φ p.2) (1 : ℝ)
+    rw [hfr, hΘ, ← DifferentialGeometry.Geometry.Metric.Approximation.splittingProductDiffeomorph_vertical G hk hnorm e (p.1, φ p.2) (1 : ℝ) ℓ]
     apply Set.mem_singleton_iff.mpr
     apply e.injective
-    rw [e.apply_symm_apply, hΨdef, splittingProductDiffeomorph_apply,
-      splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
+    rw [e.apply_symm_apply, hΨdef, DifferentialGeometry.Geometry.Metric.Approximation.splittingProductDiffeomorph_apply,
+      DifferentialGeometry.Geometry.Metric.Approximation.splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
       splittingFactorProductEquiv_apply, e.apply_symm_apply, e.apply_symm_apply]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, smul_eq_mul, mul_one]
 

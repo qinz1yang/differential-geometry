@@ -12,13 +12,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -55,7 +53,7 @@ private theorem tangent_gInner_smul_right (g : SmoothRiemannianMetric I M) (p : 
 omit [ConnectedSpace M] in
 private theorem tangent_mem_sliceTangent_of_minimizing
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {C B : Set M} (hconv : IsTotallyConvex (I := I) g C) (hBC : B ⊆ C)
+    {C B : Set M} (hconv : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hBC : B ⊆ C)
     (hCB : C \ B = maxSliceLocus I C) {x : M} (hx : x ∈ C \ B)
     {u : TangentSpace I x} (hu : g.inner x u u = 1)
     (hmem : intrinsicGeodesic (I := I) g hEnorm x u (Metric.infDist x B) ∈ B) :
@@ -88,7 +86,7 @@ private theorem tangent_infDist_step_of_inner_nonpos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C B : Set M} (hconv : IsTotallyConvex (I := I) g C) (hBC : B ⊆ C)
+    {C B : Set M} (hconv : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hBC : B ⊆ C)
     (hCB : C \ B = maxSliceLocus I C)
     (hshift : HasOrthogonalBoundaryShiftTangent (I := I) g hEnorm C B)
     {x : M} (hx : x ∈ C \ B)
@@ -148,7 +146,7 @@ private theorem tangent_infDist_step_of_inner_nonpos
     filter_upwards [self_mem_nhdsWithin] with h hh
     have hh0 : (0 : ℝ) < h := hh
     have hdle : dist (intrinsicGeodesic (I := I) g hEnorm x e h) x ≤ h := by
-      have hd := Collapse.dist_intrinsicGeodesic_le_mul (I := I) g hEnorm x e hh0.le
+      have hd := Geodesic.dist_intrinsicGeodesic_le_mul (I := I) g hEnorm x e hh0.le
       rw [intrinsicGeodesic_zero (I := I) g hEnorm x e, he, Real.sqrt_one, one_mul,
         sub_zero] at hd
       rw [dist_comm]
@@ -209,7 +207,7 @@ private theorem tangent_infDist_step_of_inner_pos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C B : Set M} (hconv : IsTotallyConvex (I := I) g C) (hBC : B ⊆ C)
+    {C B : Set M} (hconv : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hBC : B ⊆ C)
     (hCB : C \ B = maxSliceLocus I C)
     (hshift : HasOrthogonalBoundaryShiftTangent (I := I) g hEnorm C B)
     {x : M} (hx : x ∈ C \ B)
@@ -251,10 +249,10 @@ private theorem tangent_infDist_step_of_inner_pos
       hτcont.continuousOn h0 hlc ht
   have hτshift : ∀ t₀ s : ℝ, intrinsicGeodesic (I := I) g hEnorm (τ t₀)
       (curveVelocity (I := I) τ t₀) s = τ (s + t₀) := fun t₀ s =>
-    (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm x u t₀) s).symm
+    (congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm x u t₀) s).symm
   have hτvel : ∀ t₀ : ℝ, g.inner (τ t₀) (curveVelocity (I := I) τ t₀)
       (curveVelocity (I := I) τ t₀) = 1 := fun t₀ =>
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u t₀).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u t₀).trans hu
   have hδpos : 0 < min (min (ρ₀ / 4) ρ₁) (l / 4) :=
     lt_min (lt_min (by linarith) hρ₁) (by linarith)
   filter_upwards [Ioo_mem_nhdsGT hδpos, hcore] with h hh hzcore
@@ -310,7 +308,7 @@ private theorem tangent_infDist_step_of_inner_pos
     exact sub_le_sub_mul_of_nonneg_of_le_one hh0.le hc1
   · have hrz : 0 < dist (τ t₀) z := by rw [dist_comm, ← hrdef]; exact hrpos
     have hdrz : dist (τ t₀) z = r := by rw [dist_comm, ← hrdef]
-    obtain ⟨W, hW, hWz⟩ := soul_unit_minimizing_initial (I := I) g hEnorm (τ t₀) z hrz
+    obtain ⟨W, hW, hWz⟩ := Exponential.soul_unit_minimizing_initial (I := I) g hEnorm (τ t₀) z hrz
     rw [hdrz] at hWz
     have hminW : dist (τ t₀) (intrinsicGeodesic (I := I) g hEnorm (τ t₀) W r) = r := by
       rw [hWz]; exact hdrz
@@ -388,7 +386,7 @@ private theorem tangent_infDist_step_of_inner_pos
       filter_upwards [Ioo_mem_nhdsGT hrpos] with s hs
       rw [← hCB]
       refine ⟨hwsegC ⟨hs.1.le, hs.2.le⟩, fun hmemB => ?_⟩
-      have hdw := Collapse.dist_intrinsicGeodesic_le_mul (I := I) g hEnorm (τ t₀) w
+      have hdw := Geodesic.dist_intrinsicGeodesic_le_mul (I := I) g hEnorm (τ t₀) w
         (s := 0) (t := s) hs.1.le
       rw [intrinsicGeodesic_zero, hw, Real.sqrt_one, one_mul, sub_zero] at hdw
       have hle := Metric.infDist_le_dist_of_mem (x := τ t₀) hmemB
@@ -411,7 +409,7 @@ private theorem tangent_infDist_step
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C B : Set M} (hconv : IsTotallyConvex (I := I) g C) (hBC : B ⊆ C)
+    {C B : Set M} (hconv : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hBC : B ⊆ C)
     (hCB : C \ B = maxSliceLocus I C)
     (hshift : HasOrthogonalBoundaryShiftTangent (I := I) g hEnorm C B)
     {x : M} (hx : x ∈ C \ B)
@@ -437,17 +435,17 @@ private theorem tangent_exists_local_upper_support
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C B : Set M} (hconv : IsTotallyConvex (I := I) g C) (hB : IsClosed B)
+    {C B : Set M} (hconv : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hB : IsClosed B)
     (hBne : B.Nonempty) (hBC : B ⊆ C) (hCB : C \ B = maxSliceLocus I C)
     (hshift : HasOrthogonalBoundaryShiftTangent (I := I) g hEnorm C B)
     {γ : ℝ → M} {a b : ℝ} (hab : a < b)
-    (hgeo : Geodesic.IsGeodesicOn (I := I) g γ (Icc a b))
+    (hgeo : Geodesic.Equation.IsGeodesicOn (I := I) g γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hmaps : MapsTo γ (Icc a b) C)
     (hIoo : ∀ t ∈ Ioo a b, γ t ∉ B) {s : ℝ} (hs : s ∈ Ioo a b) :
     ∃ c : ℝ, ∀ᶠ y in 𝓝 s,
       Metric.infDist (γ y) B ≤ Metric.infDist (γ s) B + c * (y - s) := by
   obtain ⟨q, v, r, heq⟩ :=
-    exists_intrinsicGeodesic_eqOn_of_isGeodesicOn (I := I) g hEnorm hab hgeo hcont
+    Soul.exists_intrinsicGeodesic_eqOn_of_isGeodesicOn (I := I) g hEnorm hab hgeo hcont
   set σ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm q v with hσdef
   have hγeq : ∀ y ∈ Icc a b, γ y = σ (y - r) := fun y hy => heq hy
   have hγs : γ s = σ (s - r) := hγeq s (Ioo_subset_Icc_self hs)
@@ -479,7 +477,7 @@ private theorem tangent_exists_local_upper_support
     have hcvsq : g.inner (σ (s - r)) (curveVelocity (I := I) σ (s - r))
         (curveVelocity (I := I) σ (s - r)) = n ^ 2 := by
       rw [hnsq]
-      exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q v (s - r)
+      exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q v (s - r)
     have he : g.inner (σ (s - r)) (n⁻¹ • curveVelocity (I := I) σ (s - r))
         (n⁻¹ • curveVelocity (I := I) σ (s - r)) = 1 := by
       rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (σ (s - r)), hcvsq, inv_pow,
@@ -489,7 +487,7 @@ private theorem tangent_exists_local_upper_support
       intro t
       rw [intrinsicGeo_smul_apply (I := I) g hEnorm (σ (s - r))
         (curveVelocity (I := I) σ (s - r)) n⁻¹ t]
-      exact (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm q v (s - r))
+      exact (congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm q v (s - r))
         (n⁻¹ * t)).symm
     have hnege : g.inner (σ (s - r))
         ((-1 : ℝ) • (n⁻¹ • curveVelocity (I := I) σ (s - r)))
@@ -590,12 +588,12 @@ theorem concaveOn_infDist_boundary_tangent
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C B : Set M} (hconv : IsTotallyConvex (I := I) g C) (hB : IsClosed B)
+    {C B : Set M} (hconv : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hB : IsClosed B)
     (hBne : B.Nonempty) (hBC : B ⊆ C) (hCB : C \ B = maxSliceLocus I C)
     (hshift : HasOrthogonalBoundaryShiftTangent (I := I) g hEnorm C B)
     (hcore : HasOpenCore (I := I) g C B)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
-    (hgeo : Geodesic.IsGeodesicOn (I := I) g γ (Icc a b))
+    (hgeo : Geodesic.Equation.IsGeodesicOn (I := I) g γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hmaps : MapsTo γ (Icc a b) C) :
     ConcaveOn ℝ (Icc a b) (fun s => Metric.infDist (γ s) B) := by
   rcases eq_or_lt_of_le hab with rfl | hab'
@@ -634,7 +632,7 @@ theorem concaveOn_infDist_intrinsicGeodesic_tangent
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C B : Set M} (hconv : IsTotallyConvex (I := I) g C) (hB : IsClosed B)
+    {C B : Set M} (hconv : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hB : IsClosed B)
     (hBne : B.Nonempty) (hBC : B ⊆ C) (hCB : C \ B = maxSliceLocus I C)
     (hshift : HasOrthogonalBoundaryShiftTangent (I := I) g hEnorm C B)
     (hcore : HasOpenCore (I := I) g C B)
@@ -650,11 +648,11 @@ theorem isTotallyConvex_superlevel_infDist_tangent
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C B : Set M} (hconv : IsTotallyConvex (I := I) g C) (hB : IsClosed B)
+    {C B : Set M} (hconv : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hB : IsClosed B)
     (hBne : B.Nonempty) (hBC : B ⊆ C) (hCB : C \ B = maxSliceLocus I C)
     (hshift : HasOrthogonalBoundaryShiftTangent (I := I) g hEnorm C B)
     (hcore : HasOpenCore (I := I) g C B) (t : ℝ) :
-    IsTotallyConvex (I := I) g {x ∈ C | t ≤ Metric.infDist x B} := by
+    Soul.SoulConvexCore.IsTotallyConvex (I := I) g {x ∈ C | t ≤ Metric.infDist x B} := by
   intro γ a b hab hgeo hcont ha hbb y hy
   have hmaps : MapsTo γ (Icc a b) C := hconv hab hgeo hcont ha.1 hbb.1
   refine ⟨hmaps hy, ?_⟩
@@ -667,6 +665,6 @@ theorem isTotallyConvex_superlevel_infDist_tangent
   simp only [smul_eq_mul] at hkey
   exact le_of_convex_combination_le hα hβ hsum ha.2 hbb.2 hkey
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 end

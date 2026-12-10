@@ -79,9 +79,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -135,10 +134,10 @@ private theorem pointedBallUpper_volume_le_image
   have hU : (U : Set M) ⊆ F.source := subset_rfl
   let V : Opens N := ⟨(F : M → N) '' (U : Set M), image_opens_isOpen F hU⟩
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
-  let e : U ≃ₘ⟮I, I⟯ V := PartialDiffeomorph.toOpensDiffeo F hU
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
+  let e : U ≃ₘ⟮I, I⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo F hU
   let B : Set U := (Subtype.val : U → M) ⁻¹' A
   have hB : MeasurableSet B := hA.preimage continuous_subtype_val.measurable
   have hvalB : (Subtype.val : U → M) '' B = A := by
@@ -220,7 +219,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-  {subseq : ℕ → ℕ} {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
+  {subseq : ℕ → ℕ} {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
 local instance pointedBallUpperTopology : TopologicalSpace L.M := L.topology
 local instance pointedBallUpperCharted : ChartedSpace H L.M := L.charted
@@ -248,7 +247,7 @@ private local instance pointedBallUpperSourceBorel (i : ℕ) :
     BorelSpace (X.obj i).M := ⟨rfl⟩
 
 theorem exists_pointed_limit_ball_volume_le_source
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete (I := I) L)
     {s r epsilon : ℝ} (hs : 0 < s) (hepsilon : 0 < epsilon)
@@ -270,13 +269,13 @@ theorem exists_pointed_limit_ball_volume_le_source
     RiemannianMetricComplete.closedEBall_isCompact hmetricComplete L.basepoint (s + 1)
   have hL : 0 < 1 + epsilon := by linarith
   have hr : 0 < r := (mul_pos hL hs).trans hbuffer
-  obtain ⟨k0, hk0⟩ := exists_pointed_full_ambient_quadratic_control
+  obtain ⟨k0, hk0⟩ := Convergence.exists_pointed_full_ambient_quadratic_control
     C hreference K hK (epsilon / (1 + epsilon)) (div_pos hepsilon hL)
   refine ⟨k0, fun k hk => ?_⟩
   let F := Phi.partialDiffeomorph k
   let A := riemannianBallOf L.metric L.basepoint s
   have hA : MeasurableSet A :=
-    (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
+    (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist
       (I := I) L.metric L.basepoint) continuous_const).measurableSet
   have hAK : A ⊆ K := by
     intro x hx
@@ -323,7 +322,7 @@ theorem exists_pointed_limit_ball_volume_le_source
   exact hv.trans (mul_le_mul_right (measure_mono himage) _)
 
 theorem pointed_ball_volume_upper_of_eventually
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete (I := I) L) {r : ℝ} (hr : 0 < r) (V : ℝ≥0∞)
     (hsource : ∀ᶠ k : ℕ in atTop,

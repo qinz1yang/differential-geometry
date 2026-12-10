@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.CloudCounterexample
+namespace DifferentialGeometry.Geometry.Metric
 
 def crossHeight (δ : ℝ) : ℝ := min (δ / 10) (1 / 100)
 def crossSmall (δ : ℝ) : ℝ := δ * crossHeight δ / (100 * (1 + δ))
@@ -165,4 +165,4 @@ theorem cross_bounds {δ : ℝ} (hδ : 0 < δ) :
     crossRadius_bounds hδ, crossRadius_lipschitz δ, crossRadius_zero hδ,
     crossRadius_point hδ, fun x hx y hy => cross_radius_inequality hδ x y⟩
 
-end DifferentialGeometry.MetricGeometry.CloudCounterexample
+end DifferentialGeometry.Geometry.Metric

@@ -42,7 +42,7 @@ structure IsSmoothEmbeddedLoop (γ : freeLoop M) : Prop where
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s : ℝ => γ (s : loopCircle)) t 1 ≠ 0
 
 def DiskWeakJordanTrace (γ : freeLoop M) (u : C(closedDisk, M)) : Prop :=
-  ∃ σ : C(loopCircle, loopCircle), IsWeaklyMonotoneOnce σ ∧ diskTrace u = γ.comp σ
+  ∃ σ : C(loopCircle, loopCircle), DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ ∧ diskTrace u = γ.comp σ
 
 structure IsMorreyDisk (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) (u : C(closedDisk, M)) : Prop where
@@ -104,7 +104,6 @@ theorem IsMorreyDisk.exists_pos_integral_energy_lt
 
 section ConstantLoops
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem diskArea_le_of_lipschitzDisk_of_constantLoops
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -195,7 +195,7 @@ theorem exists_partialDiffeomorph_extend_diskModel {m : ℕ} {N S : Type*} [Topo
       (hG ⟨x, hx'⟩).symm.trans (hxy.trans (hG ⟨y, hy'⟩))
     exact congrArg Subtype.val (D₀.injective (hιinj h1))
   obtain ⟨φ, hφs, hφG⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hloc
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hloc
       (isCompact_closedBall _ _) ⟨0, mem_closedBall_self zero_le_one⟩ hinj
   refine ⟨φ, hφs, fun z => ?_⟩
   have h1 : φ (z : EuclideanSpace ℝ (Fin (m + 1))) = G z := congrFun hφG z

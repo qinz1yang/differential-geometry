@@ -6,8 +6,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -15,13 +13,11 @@ noncomputable section
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace DeTurckCoefficients
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,7 +28,7 @@ def chartGramJetDiffSeminormSum (N : ℕ) (g₁ g₂ : SmoothRiemannianMetric I 
     (s : Set E) (y : E) : ℝ :=
   ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
     iteratedFDerivSeminorm N
-      (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y
+      (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a b z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a b z) s y
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartGramJetDiffSeminormSum_nonneg (N : ℕ)
@@ -56,21 +52,21 @@ lemma iteratedFDerivSeminorm_gramDiff_le_sum (N : ℕ)
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (s : Set E) (y : E)
     (a b : Fin (Module.finrank ℝ E)) :
     iteratedFDerivSeminorm N
-        (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y ≤
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a b z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a b z) s y ≤
       chartGramJetDiffSeminormSum (I := I) (M := M) N g₁ g₂ α s y := by
   classical
   have hb : iteratedFDerivSeminorm N
-        (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y ≤
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a b z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a b z) s y ≤
       ∑ b' : Fin (Module.finrank ℝ E), iteratedFDerivSeminorm N
-        (fun z => chartGramOnE (I := I) g₁ α a b' z - chartGramOnE (I := I) g₂ α a b' z) s y :=
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a b' z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a b' z) s y :=
     Finset.single_le_sum
       (f := fun b' => iteratedFDerivSeminorm N
-        (fun z => chartGramOnE (I := I) g₁ α a b' z - chartGramOnE (I := I) g₂ α a b' z) s y)
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a b' z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a b' z) s y)
       (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ b)
   refine hb.trans ?_
   exact Finset.single_le_sum
     (f := fun a' => ∑ b' : Fin (Module.finrank ℝ E), iteratedFDerivSeminorm N
-      (fun z => chartGramOnE (I := I) g₁ α a' b' z - chartGramOnE (I := I) g₂ α a' b' z) s y)
+      (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α a' b' z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α a' b' z) s y)
     (fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
     (Finset.mem_univ a)
 
@@ -86,9 +82,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartGramOnE_contDiffOn_int
     (g : SmoothRiemannianMetric I M) (α : M)
     (a b : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α a b)
+    ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b)
       (interior (extChartAt I α).target) :=
-  (chartGramOnE_contDiffOn (I := I) g α a b).mono interior_subset
+  (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g α a b).mono interior_subset
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_chartInvGramOnE_iteratedFDeriv_lipschitz_on_compact
@@ -131,14 +127,14 @@ theorem exists_chartInvGramOnE_iteratedFDeriv_lipschitz_on_compact
       (fun z => chartInvGramOnE (I := I) g₁ α k l z - chartInvGramOnE (I := I) g₂ α k l z)
       (fun z => ∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g₁ α k p z *
-          (chartGramOnE (I := I) g₂ α p q z - chartGramOnE (I := I) g₁ α p q z) *
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α p q z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α p q z) *
           chartInvGramOnE (I := I) g₂ α q l z) s := by
     intro z hz
-    exact invGramOnE_sub_eq (I := I) (M := M) g₁ g₂ α k l hz
+    exact Chart.invGramOnE_sub_eq (I := I) (M := M) g₁ g₂ α k l hz
   rw [iteratedFDerivWithin_congr hEqOn hyS N]
   have hcd_qp : ∀ q p : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ ∞ (fun z => chartInvGramOnE (I := I) g₁ α k p z *
-        (chartGramOnE (I := I) g₂ α p q z - chartGramOnE (I := I) g₁ α p q z) *
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α p q z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α p q z) *
         chartInvGramOnE (I := I) g₂ α q l z) s := by
     intro q p
     refine ((chartInvGramOnE_contDiffOn_int (I := I) g₁ α k p).mul
@@ -148,7 +144,7 @@ theorem exists_chartInvGramOnE_iteratedFDeriv_lipschitz_on_compact
   have hcd_q : ∀ q : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ ∞ (fun z => ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g₁ α k p z *
-          (chartGramOnE (I := I) g₂ α p q z - chartGramOnE (I := I) g₁ α p q z) *
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α p q z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α p q z) *
           chartInvGramOnE (I := I) g₂ α q l z) s := by
     intro q
     exact ContDiffOn.sum fun p _ => hcd_qp q p
@@ -157,7 +153,7 @@ theorem exists_chartInvGramOnE_iteratedFDeriv_lipschitz_on_compact
   have hterm_q : ∀ q : Fin (Module.finrank ℝ E),
       ‖iteratedFDerivWithin ℝ N (fun z => ∑ p : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g₁ α k p z *
-            (chartGramOnE (I := I) g₂ α p q z - chartGramOnE (I := I) g₁ α p q z) *
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α p q z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α p q z) *
             chartInvGramOnE (I := I) g₂ α q l z) s y‖ ≤
         ∑ p : Fin (Module.finrank ℝ E),
           2 ^ N * Bmax *
@@ -167,9 +163,9 @@ theorem exists_chartInvGramOnE_iteratedFDeriv_lipschitz_on_compact
       (fun p _ => hcd_qp q p) N hyS).trans ?_
     refine Finset.sum_le_sum fun p _ => ?_
     have hassoc : (fun z => chartInvGramOnE (I := I) g₁ α k p z *
-          (chartGramOnE (I := I) g₂ α p q z - chartGramOnE (I := I) g₁ α p q z) *
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α p q z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α p q z) *
           chartInvGramOnE (I := I) g₂ α q l z) =
-        (fun z => (chartGramOnE (I := I) g₂ α p q z - chartGramOnE (I := I) g₁ α p q z) *
+        (fun z => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₂ α p q z - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g₁ α p q z) *
           (chartInvGramOnE (I := I) g₁ α k p z * chartInvGramOnE (I := I) g₂ α q l z)) := by
       funext z; ring
     rw [hassoc]
@@ -206,9 +202,9 @@ theorem exists_chartInvGramOnE_iteratedFDeriv_lipschitz_on_compact
         refine mul_le_mul_of_nonneg_right ?_ h_nn_sem
         linarith
 
-end DeTurckCoefficients
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram
 
 end

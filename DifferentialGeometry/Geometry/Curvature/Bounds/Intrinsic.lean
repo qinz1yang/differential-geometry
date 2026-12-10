@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -16,10 +15,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 open scoped Manifold ContDiff BigOperators
 
@@ -40,13 +38,13 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem tower_bound_to_intrinsic
     (gRef : SmoothRiemannianMetric I M)
-    (T T' : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (T T' : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u) (hu : IsOpen u)
     {y : M} (hy : y ∈ u)
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gRef y (hframe.toBasisAt hy)
-      (Tensor0SBundle.identityInvMetric (Idx := Idx)))
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) gRef y (hframe.toBasisAt hy)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
     (N : ℕ) (Cpp Cppp : Real)
     (hbound :
       compL2 (iterCovComp (I := I) frame
@@ -57,9 +55,9 @@ theorem tower_bound_to_intrinsic
           (fun y' => christoffelSymbolInFrame
             (leviCivitaConnection (I := I) gRef) frame hframe y')
           (frameComp0S (I := I) T' frame) N y) + Cppp) :
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef y (2 + N)
         (iterCov (I := I) gRef 2 T N y)) ≤
-      Cpp * Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
+      Cpp * Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef y (2 + N)
         (iterCov (I := I) gRef 2 T' N y)) + Cppp := by
   rw [← Metric.Convergence.compL2_tower_eq (I := I) gRef T frame hframe hu hy hinv N,
     ← Metric.Convergence.compL2_tower_eq (I := I) gRef T' frame hframe hu hy hinv N]
@@ -113,16 +111,16 @@ theorem aN_intrinsic_point
             (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
           frame) s z) ≤ KShi)
     {y : M} (hy : y ∈ u)
-    (hinvON : Tensor0SBundle.MetricInverseInBasis (I := I) gRef y (hframe.toBasisAt hy)
-      (Tensor0SBundle.identityInvMetric (Idx := Idx))) :
+    (hinvON : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) gRef y (hframe.toBasisAt hy)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx))) :
     ∃ Cpp Cppp : Real, 0 ≤ Cpp ∧ 0 ≤ Cppp ∧
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef y (2 + N)
         (iterCov (I := I) gRef 2
           (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
             (I := I) (M := M) (leviCivitaConnection (I := I) g)
             (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
           N y)) ≤
-        Cpp * Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
+        Cpp * Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef y (2 + N)
           (iterCov (I := I) gRef 2 (metricTensorField (I := I) g) N y)) + Cppp := by
   classical
   let chrG : M → Idx → Idx → Idx → Real := fun y' => christoffelSymbolInFrame

@@ -8,13 +8,13 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Filter _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -35,9 +35,9 @@ theorem tendsto_metricScalarAt_of_jetConvergence [I.Boundaryless]
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a (gSeq k) gRef x <= B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gSeq k) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a gInf gRef x <= B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 -> metricDerivNorm (I := I) a (gSeq k) gInf gRef x < ε) :
     Tendsto (fun k : Nat => metricScalarAt (I := I) (gSeq k) x) atTop
@@ -70,9 +70,9 @@ theorem tendsto_metricRicciAt_of_jetConvergence [I.Boundaryless]
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a (gSeq k) gRef x <= B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gSeq k) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a gInf gRef x <= B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 -> metricDerivNorm (I := I) a (gSeq k) gInf gRef x < ε)
     (v w : TangentSpace I x) :
@@ -93,9 +93,9 @@ theorem tendsto_metricRicciNormSq_of_jetConvergence [I.Boundaryless]
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a (gSeq k) gRef x <= B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gSeq k) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a gInf gRef x <= B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 -> metricDerivNorm (I := I) a (gSeq k) gInf gRef x < ε) :
     Tendsto (fun k : Nat =>
@@ -119,5 +119,5 @@ theorem tendsto_metricRicciNormSq_of_jetConvergence [I.Boundaryless]
   refine ⟨k0, fun k hk => ?_⟩
   simpa [Real.dist_eq] using hk0 k hk (0 : Real) ⟨le_rfl, le_rfl⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature

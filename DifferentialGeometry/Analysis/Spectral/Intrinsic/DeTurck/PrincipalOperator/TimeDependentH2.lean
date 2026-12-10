@@ -11,13 +11,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral (metricH2)
 
 variable
@@ -42,7 +39,7 @@ theorem principalOperatorDomainBall_zero (g : SmoothRiemannianMetric I M)
 
 def principalOperatorOnBall (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
     principalOperatorDomainBall (I := I) (M := M) g ρ →
-      (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
+      (PrincipalOperator.rank2H4 (I := I) (M := M) g →L[ℝ]
         metricH2 (I := I) (M := M) g) :=
   fun T => lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T.1
 
@@ -138,13 +135,13 @@ theorem principalOperatorOnBall_continuous
             principalOperatorOnBall (I := I) (M := M) g ρ T)
         (𝓝 T) (𝓝 0) := by
     refine (ContinuousLinearMap.hasBasis_nhds_zero_of_basis
-      (E := PrincipalOperatorH2.rank2H4 (I := I) (M := M) g)
+      (E := PrincipalOperator.rank2H4 (I := I) (M := M) g)
       (F := metricH2 (I := I) (M := M) g)
       Metric.nhds_basis_closedBall).tendsto_right_iff.mpr ?_
     rintro ⟨S, ε⟩ ⟨hS, hε⟩
     obtain ⟨r, hr⟩ :=
       (NormedSpace.isVonNBounded_iff'
-        (E := PrincipalOperatorH2.rank2H4 (I := I) (M := M) g) ℝ).mp hS
+        (E := PrincipalOperator.rank2H4 (I := I) (M := M) g) ℝ).mp hS
     let B : ℝ := max r 0
     let D : ℝ := (C : ℝ) * B + 1
     have hB : 0 ≤ B := le_max_right r 0
@@ -202,7 +199,7 @@ theorem principalOperatorOnBall_continuous
 def timeDependentPrincipalOperatorH2 (g : SmoothRiemannianMetric I M) {ρ : ℝ}
     (hρ : 0 ≤ ρ) {T : ℝ}
     (f : timeL2 (metricH2 (I := I) (M := M) g) T) :
-    ℝ → (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
+    ℝ → (PrincipalOperator.rank2H4 (I := I) (M := M) g →L[ℝ]
       metricH2 (I := I) (M := M) g) :=
   fun t => principalOperatorOnBall (I := I) (M := M) g ρ
     (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hρ) f t)
@@ -300,6 +297,6 @@ theorem exists_timeDependentPrincipalOperatorH2_bounds
     timeDependentPrincipalOperatorH2_ae_norm_bound (I := I) (M := M) g hR hboundR f,
     timeDependentPrincipalOperatorH2_ae_eq (I := I) (M := M) g hR f hf⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 end

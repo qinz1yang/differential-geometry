@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -39,8 +39,8 @@ private theorem contDiff_softRadius (D₁ : ℝ) :
   exact (contDiff_const.add ((hρ.sub contDiff_const).exp)).log fun z => ne_of_gt (by positivity)
 
 omit [FiniteDimensional ℝ E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDist_smul_le_of_inner_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) {e : E} {B s s' : ℝ}
     (hB : 0 ≤ B) (hss : s ≤ s')
@@ -265,7 +265,7 @@ theorem riemannianEDist_ge_of_radial_lower_bound
             exact mul_le_mul_of_nonneg_left h3 (sq_nonneg _)
         _ = ⟪y, v⟫_ℝ ^ 2 * (1 - θ) / ρ ^ 2 := by rw [hαsq]; ring
         _ ≤ g.inner y v v := h2
-    · have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g₀ y y v
+    · have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g₀ y y v
       have hrad : ⟪y, v⟫_ℝ ^ 2 ≤ ‖y‖ ^ 2 * g₀.inner y v v := by
         have h := pow_le_pow_left₀ (abs_nonneg _) hcs 2
         rw [sq_abs, hrad y v, hself y, mul_pow,
@@ -333,4 +333,4 @@ theorem riemannianEDist_ge_of_radial_lower_bound
     exact le_abs_self _
   linarith
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

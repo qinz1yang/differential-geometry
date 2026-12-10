@@ -56,7 +56,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Bornology _root_.Bundle Filter Function Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -66,15 +65,15 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 def lInjDomain
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (tau : Real) : Set E :=
   {Z | ∃ sigma > tau, (Z, sigma) ∈ lMinDomain S D T x}
 
 theorem lInj_isOpen
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) :
     IsOpen (lInjDomain S D T x tau) := by
   classical
@@ -281,7 +280,7 @@ theorem lInj_isOpen
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lInj_local
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau) {Z : E}
     (hZ : Z ∈ lInjDomain S D T x tau) :
     IsLocalDiffeomorphAt 𝓘(Real, E) I ∞
@@ -298,7 +297,7 @@ theorem lInj_local
   exact lExp_localDiffeo S hS T x Z tau hdom hconj
 
 theorem lInj_inj
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
     Set.InjOn (fun Z : E => lExp S D T x Z tau) (lInjDomain S D T x tau) := by
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M

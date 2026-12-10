@@ -28,22 +28,22 @@ universe u
 
 open DifferentialGeometry.Geometry.Curvature
 
-theorem InitialIdentification.metricScalarAt_map {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {H : ObservedHistory.{u}} (d : InitialIdentification P g H) (x : P.Carrier) :
+theorem InitialIdentification.metricScalarAt_map {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {H : EventData.ObservedHistory.{u}} (d : InitialIdentification P g H) (x : P.Carrier) :
     metricScalarAt (H.initialMetric 0) (d.map x) = metricScalarAt g x := by
-  have hmetric : g = Diffeomorph.pullbackMetric (I := ThreeModel) (H.initialMetric 0) d.map := by
+  have hmetric : g = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (H.initialMetric 0) d.map := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     exact (d.metric_eq y v w).symm
-  have h := DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_pullback
-    (I := ThreeModel) (H.initialMetric 0) d.map x
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricScalarAt_pullback
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (H.initialMetric 0) d.map x
   rw [← hmetric] at h
   exact h.symm
 
-theorem InitialIdentification.stageZero_scalarLowerBound {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {H : ObservedHistory.{u}} (d : InitialIdentification P g H) {c : ℝ}
-    (h : InitialScalarBarrier g c) :
+theorem InitialIdentification.stageZero_scalarLowerBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    {g : P.Metric} {H : EventData.ObservedHistory.{u}} (d : InitialIdentification P g H) {c : ℝ}
+    (h : Extinction.Families.InitialScalarBarrier g c) :
     ∀ y : (H.stage 0).Carrier,
       -3 / (2 * (H.time 0 + c)) ≤ metricScalarAt (H.initialMetric 0) y := by
   intro y
@@ -53,22 +53,22 @@ theorem InitialIdentification.stageZero_scalarLowerBound {P : OrientedThreeStage
   rw [hmap, H.time_zero, zero_add]
   exact h x
 
-theorem InitialIdentification.historyScalarLowerBound {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {H : ObservedHistory.{u}} (d : InitialIdentification P g H) {parameters : CutoffParameters}
+theorem InitialIdentification.historyScalarLowerBound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {H : EventData.ObservedHistory.{u}} (d : InitialIdentification P g H) {parameters : CutoffParameters}
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
-    {c : ℝ} (hc : 0 < c) (h : InitialScalarBarrier g c) :
-    HistoryScalarLowerBound H c :=
+    {c : ℝ} (hc : 0 < c) (h : Extinction.Families.InitialScalarBarrier g c) :
+    Extinction.Families.HistoryScalarLowerBound H c :=
   (DifferentialGeometry.RicciFlow.historyScalarLowerBound_of_history cutoff hc
     (d.stageZero_scalarLowerBound h)).1
 
 theorem ObservationTower.historyScalarLowerBound_of_initialScalarBarrier
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     (parameters : ℝ → CutoffParameters)
     (cutoff : ∀ (b : ℝ) (hb : 0 < b),
       ∀ i : Fin (T.observe b hb.le).eventCount,
         GeometricCutoffRecord (T.observe b hb.le) i (parameters b))
-    {c : ℝ} (hc : 0 < c) (h : InitialScalarBarrier g c) :
-    ∀ (b : ℝ) (hb : 0 < b), HistoryScalarLowerBound (T.observe b hb.le) c :=
+    {c : ℝ} (hc : 0 < c) (h : Extinction.Families.InitialScalarBarrier g c) :
+    ∀ (b : ℝ) (hb : 0 < b), Extinction.Families.HistoryScalarLowerBound (T.observe b hb.le) c :=
   fun b hb => (T.observeInitial b hb.le).historyScalarLowerBound (cutoff b hb) hc h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

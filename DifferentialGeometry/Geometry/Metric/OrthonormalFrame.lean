@@ -17,7 +17,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -142,13 +142,13 @@ theorem sum_eval_update_mul_inner_eq_eval
   change inner ℝ (e a) (e b) = if a = b then 1 else 0
   exact (orthonormal_iff_ite.mp he) a b
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 end
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Filter DifferentialGeometry.Tensor0SBundle
+open Filter DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 open scoped Manifold Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -175,7 +175,7 @@ theorem mvfderiv_basisInvMetric_eq_zero_of_parallel_frame {n : ℕ} {x : M} {w :
     ext a b
     rw [Matrix.mul_apply, Matrix.one_apply]
     simpa only [Gram, Matrix.of_apply, hbx] using
-      (basisInvMetric_isInverse (I := I) g x (basisOf x) a b).1
+      (TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x (basisOf x) a b).1
   have hdet : (Gram x).det ≠ 0 := Matrix.det_ne_zero_of_left_inverse hprod
   have hmain := DifferentialGeometry.Analysis.mvfderiv_matrix_inv_eq_zero_of_entry_mvfderiv_eq_zero (I := I)
     (G := Gram) hGram hGram0 hdet i j
@@ -186,7 +186,7 @@ theorem mvfderiv_basisInvMetric_eq_zero_of_parallel_frame {n : ℕ} {x : M} {w :
       ext a b
       simp only [Gram, Matrix.of_apply]
       rw [hp a, hp b]
-    rw [basisInvMetric_eq_matrix_inv (I := I) g (basisOf p), hmat]
+    rw [TensorInner.Cotangent.basisInvMetric_eq_matrix_inv (I := I) g (basisOf p), hmat]
   rw [DifferentialGeometry.Analysis.mvfderiv_congr_of_eventuallyEq heq]
   exact hmain
 

@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -369,7 +369,7 @@ theorem sphereCutComponents_fullCollar_owned (i : Fin 2) :
 
 include hs hd hconnected hopen hdisjoint hcover hgerm in
 set_option backward.isDefEq.respectTransparency false in
-private theorem sphereCutComponents_retained_owned {n : ℕ} (E : BoundaryTori W n)
+private theorem sphereCutComponents_retained_owned {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) (i : Fin n) (k : Fin 2)
     (howner : ∀ t : Torus, E.torusMap i t ∈ A (sphereCutBoundarySide k)) (t : Torus) :
     sphereCutRetainedCollar c hs hd E i (t, halfZero) ∈
@@ -385,7 +385,7 @@ private theorem sphereCutComponents_retained_owned {n : ℕ} (E : BoundaryTori W
 
 include hs hd hconnected hopen hdisjoint hcover hgerm in
 set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutComponents_retained_full_owned {n : ℕ} (E : BoundaryTori W n)
+theorem sphereCutComponents_retained_full_owned {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) (i : Fin n) (k : Fin 2)
     (howner : ∀ t : Torus, E.torusMap i t ∈ A (sphereCutBoundarySide k)) :
     (sphereCutRetainedCollar c hs hd E i).target ⊆

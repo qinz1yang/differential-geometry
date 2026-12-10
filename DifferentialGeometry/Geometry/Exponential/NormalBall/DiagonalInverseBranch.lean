@@ -10,9 +10,9 @@ public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 noncomputable section
 open Set Bundle
 open scoped ContDiff Manifold
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open Exponential
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -20,8 +20,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -29,13 +29,13 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 def diagonalInverseBranch
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (c : NormalBallChart (I := I) p)
     (e : OpenPartialHomeomorph (E × E) (E × E))
     (hzero : (0 : E × E) ∈ e.source) (hezero : e 0 = 0)
     (hinv : ContDiffOn ℝ ∞ (e.symm : E × E → E × E) e.target)
     (hdiag : ∀ z ∈ e.source, c.pair (e z) = diagExp (I := I) g hEnorm (c.tangent z)) :
-    DiagonalInverseBranch (I := I) g hEnorm p := by
+    DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm p := by
   let A := c.tangentHome
   let P := c.pairHome
   let D := A.symm.trans (e.trans P)
@@ -80,15 +80,15 @@ def diagonalInverseBranch
       (B.target ∩ (B.symm : M × M → E × E) ⁻¹' A.source)
     exact c.tangentHome_contMDiffOn.comp' hBInv
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end
 
 noncomputable section
 open Set Bundle
 open scoped ContDiff Manifold
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open Exponential
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -96,13 +96,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) (M := M) g}
+  {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
   {p : M} (c : NormalBallChart (I := I) p)
   (e : OpenPartialHomeomorph (E × E) (E × E))
   (hzero : (0 : E × E) ∈ e.source) (hezero : e 0 = 0)
@@ -159,15 +159,15 @@ theorem diagonalInverseBranch_fiber_ball_subset_of_metric_lower_bound
   intro v
   exact c.norm_mfderiv_inv_le_of_metric_lower_bound g hy hlower v
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end
 
 noncomputable section
 open Set Bundle
 open scoped ContDiff Manifold
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open Exponential
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -175,15 +175,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 variable {g : SmoothRiemannianMetric I M}
-  {hEnorm : IsMetricNorm (I := I) (M := M) g}
+  {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
   {p : M} (c : NormalBallChart (I := I) p)
   (e : OpenPartialHomeomorph (E × E) (E × E))
   (hdiag : ∀ z ∈ e.source, c.pair (e z) = diagExp (I := I) g hEnorm (c.tangent z))
@@ -221,16 +221,16 @@ theorem diagonalInverseBranch_inv_apply
   exact c.tangentHome_trans_pairHome_symm_apply ha hb
     (c.diagonal_inverse_fst e hdiag hfence hab)
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end
 
 noncomputable section
 open Set Bundle
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open Exponential
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -238,15 +238,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 variable {g : SmoothRiemannianMetric I M}
-  {hEnorm : IsMetricNorm (I := I) (M := M) g} {p : M}
+  {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g} {p : M}
 
 theorem mem_recenter_target_of_inverse_pair_mem
     (c : NormalBallChart (I := I) p) (a : E) {r : ℝ} (hr : 0 < r)
@@ -267,5 +267,5 @@ theorem mem_recenter_target_of_inverse_pair_mem
   rw [(c.recenter a hr hball).diagonal_inverse_fst e hdiag hfence hpair] at hcoord
   exact (c.recenter_apply_inv_of_mem_target a hr hball hy hcoord rfl).2.2
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end

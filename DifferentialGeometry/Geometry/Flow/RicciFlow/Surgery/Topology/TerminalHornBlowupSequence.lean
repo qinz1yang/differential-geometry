@@ -135,7 +135,7 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness SpatialCanonicalAlternative)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
@@ -350,7 +350,6 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
@@ -395,9 +394,9 @@ theorem exists_eventually_isTracedRegion_of_forall_neckAlternative_at_top
           (A / Real.sqrt (R n)),
         c * R n ≤ metricScalarAt
             ((H n).toHistory.stageMetric ((H n).toHistory.activeStage (t n)) (t n)) x →
-        ∀ W : Geometry.Neck.SpatialCanonicalWitness
+        ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
             ((H n).toHistory.stageMetric ((H n).toHistory.activeStage (t n)) (t n)) ε C1 C2 x,
-          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk) :
+          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk) :
     ∀ A : ℝ, 0 < A → ∃ θ K : ℝ, 0 < θ ∧ 0 ≤ K ∧ ∀ᶠ n in atTop,
       (H n).toHistory.isTracedRegion (t n) (y n) (A / Real.sqrt (R n)) (θ / R n) (K * R n) := by
   intro A hA
@@ -464,7 +463,7 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -491,7 +490,7 @@ theorem extendAt_traced_limit_inputs (H : RetainedCoreHistory.{u})
       (v : ℝ) < H.extendAtTime hend G hG hat hτs → r ≤ ε →
       (H.extendAt hend G hG hat hτs).toHistory.isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           ((H.extendAt hend G hG hat hτs).toHistory.stageAt v).Carrier
           ((H.extendAt hend G hG hat hτs).toHistory.stageMetric
             ((H.extendAt hend G hG hat hτs).toHistory.activeStage v) v)
@@ -565,14 +564,15 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (ancientTimeInterval)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialNeck)
+open DifferentialGeometry.Geometry.Metric.Distance
+open DifferentialGeometry.Geometry.Neck (ancientTimeInterval)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 
 namespace ObservedHistory
 
@@ -582,18 +582,18 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem exists_canonical_convergence_of_eq {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {P Q : PointedRiemannianManifold.{u, 0, 0} ThreeModel} (hQ : Q = P) {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_canonical_convergence_of_eq {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel}
+    {P Q : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel} (hQ : Q = P) {f : ℕ → ℕ}
+    (F : Convergence.PointedRiemannianConvergenceMaps X P f) (C : Convergence.MetricConvergenceData F)
     (hC : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) :
-    ∃ (F' : PointedRiemannianConvergenceMaps X Q f) (C' : MetricConvergenceData F'),
+    ∃ (F' : Convergence.PointedRiemannianConvergenceMaps X Q f) (C' : Convergence.MetricConvergenceData F'),
       ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData F' n := by
   subst hQ
   exact ⟨F, C, hC⟩
 
-theorem exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set :
     ∃ epsW : ℝ, 0 < epsW ∧
-    ∀ (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
+    ∀ (H : ℕ → EventData.ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
     (∀ n, metricScalarAt ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n) = R n) →
     Tendsto R atTop atTop →
@@ -604,7 +604,7 @@ theorem exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set :
     (∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
       (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r)) →
     ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -646,14 +646,14 @@ theorem exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ∀ᶠ i in atTop,
       Nonempty (SpatialNeck
         ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i))) (t (ψ i))) ε (y (ψ i))) := by
-  obtain ⟨epsW, hepsW, hA⟩ := exists_ancientKappa_pointed_limit_of_isTracedRegion.{u}
+  obtain ⟨epsW, hepsW, hA⟩ := EventData.ObservedHistory.exists_ancientKappa_pointed_limit_of_isTracedRegion.{u}
   refine ⟨epsW, hepsW, ?_⟩
   intro H t y R hR hscal hRlim htraced κ ρ hκ hρ t₀ hsliver hnc Phi hPhi hpinch eps C1 C2 Cs Cq
     Ctime qs qcan heps hepsW' hqs hqcan hwit hderiv S V W hV hW hVW B hB hS hpoints
   obtain ⟨f, hf, P, F, ⟨C, hcan⟩, hPc, hconn, -, G, hG, hG0, hanc, -⟩ :=
     hA H t y R hR hscal hRlim htraced hκ hρ hsliver hnc hPhi hpinch heps hepsW' hqs hqcan hwit
       hderiv
-  let g : ∀ n, SmoothRiemannianMetric ThreeModel ((H n).stageAt (t n)).Carrier :=
+  let g : ∀ n, SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier :=
     fun n => (H n).stageMetric ((H n).activeStage (t n)) (t n)
   have hsq : ∀ n, 0 < Real.sqrt (R n) := fun n => Real.sqrt_pos.mpr (hR n)
   have hscaled : ∀ n (z : ((H n).stageAt (t n)).Carrier),
@@ -669,7 +669,7 @@ theorem exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set :
     rw [hcan]
     rfl
   obtain ⟨line, hline⟩ :=
-    exists_pointed_metric_line_of_eventual_minimizing_segments_intersecting_bounded_sets C href
+    Convergence.exists_pointed_metric_line_of_eventual_minimizing_segments_intersecting_bounded_sets C href
       hPc hconn (fun k => S (f k)) hB
       (fun k z hz => by
         change riemannianEDistOf (scaleMetric (R (f k)) (hR (f k)) (g (f k))) (y (f k)) z ≤ _
@@ -707,7 +707,7 @@ theorem exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set :
         obtain ⟨γ, hγ0, hγ1, hγs, hγmem, hγmin⟩ :=
           exists_distance_parametrized_minimizer_in_closedBall
             (scaleMetric (R (f k)) (hR (f k)) (g (f k))) (y (f k)) p q hA0 hpX.le hqX.le
-            (isClosed_le (continuous_riemannianEDist _ _) continuous_const).isCompact
+            (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ _) continuous_const).isCompact
         refine ⟨γ, _, ENNReal.toReal_nonneg, hγmin, ?_, ?_, ?_⟩
         · by_contra hmiss
           simp only [not_exists, not_and] at hmiss
@@ -729,8 +729,8 @@ theorem exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set :
         · change (riemannianEDistOf (scaleMetric (R (f k)) (hR (f k)) (g (f k))) (y (f k))
             (γ _)).toReal = A
           rw [hγ1, hqX, ENNReal.toReal_ofReal hA0])
-  obtain ⟨Phi', C', hcan'⟩ := exists_canonical_convergence_of_eq
-    (flowOfMetric_atTime ancientTimeInterval P G hG 0 hG0) F C hcan
+  obtain ⟨Phi', C', hcan'⟩ := EventData.ObservedHistory.exists_canonical_convergence_of_eq
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric_atTime ancientTimeInterval P G hG 0 hG0) F C hcan
   refine ⟨f, hf, fun ε hε hsmall => ?_⟩
   obtain ⟨_, _, -, -, k0, hk0⟩ :=
     Perelman.KappaSolutions.pointedAncientKappaLimit_eventually_spatialNeckWitness_of_intrinsic_line
@@ -771,10 +771,12 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -789,7 +791,7 @@ private theorem exists_subseq_scalar_le_on_normalized_balls_of_forall_radius_pos
     (hnc : ∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
       (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -798,7 +800,7 @@ private theorem exists_subseq_scalar_le_on_normalized_balls_of_forall_radius_pos
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
           (metricAlgebraicCurvatureTensorAt ((H n).stageMetric ((H n).activeStage v) v) x)
           (Phi (metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) x)))
-    {eps C1 C2 Cq : ℝ} (heps0 : 0 < eps) (heps : eps ≤ crossingNeckAccuracy.{u}) {qs : ℕ → ℝ}
+    {eps C1 C2 Cq : ℝ} (heps0 : 0 < eps) (heps : eps ≤ Surgery.Topology.crossingNeckAccuracy.{u}) {qs : ℕ → ℝ}
     (hqs : ∀ n, qs n ≤ R n * Cq)
     (hwit : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,
@@ -818,7 +820,7 @@ private theorem exists_subseq_scalar_le_on_normalized_balls_of_forall_radius_pos
       (div_le_div_of_nonneg_right (min_le_right _ _) (hR n).le)⟩)
     hκ hρ hsliver hnc hPhi hpinch heps0 heps hqs hwit
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
@@ -944,9 +946,9 @@ theorem exists_tolerance_false_of_deep_horn_sequence :
             ((H n).extendAtTime (hend n) (G n) (hG n) (hat n) (hτs n)))
           ((H n).extendAtTime (hend n) (G n) (hG n) (hat n) (hτs n))) eps (y n))) → False := by
   obtain ⟨epsW₀, hepsW₀, hline⟩ :=
-    ObservedHistory.exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set.{u}
+    EventData.ObservedHistory.exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set.{u}
   obtain ⟨etaD, hetaD, hdeepL⟩ :=
-    ObservedHistory.exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform.{u}
+    EventData.ObservedHistory.exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform.{u}
   refine ⟨min epsW₀ etaD, lt_min hepsW₀ hetaD, ?_⟩
   intro H hend s τ G hG hat hτs y R hR hscal hRlim hRt κ ε ε₁ C1 C2 qcan Cq Ctime phi hκ hε
     hεW hεcross hε₁ hqC hphi hpinch hpinchG hderiv hderivG hclass hcanG hnc hncG hballLow hballUp
@@ -1035,7 +1037,7 @@ theorem exists_tolerance_false_of_deep_horn_sequence :
     (fun n => hpinch n) hlast htop hε₁ (qcan := fun _ => qcan) hq hclass'
     (fun n hl => hterm n _ le_rfl (htop n) hl) hball0 htopneck
   obtain ⟨ψ, hψ, Qup, -, hQup⟩ :=
-    ObservedHistory.exists_subseq_scalar_le_on_normalized_balls_of_forall_radius_positive_depth
+    EventData.ObservedHistory.exists_subseq_scalar_le_on_normalized_balls_of_forall_radius_positive_depth
       (fun n => ((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory)
       (fun n => (H n).extendAtTime (hend n) (G n) (hG n) (hat n) (hτs n)) y R hR hRlim htraced0 hκ
       hε (t₀ := fun n => (H n).extendAtTime (hend n) (G n) (hG n) (hat n) (hτs n)) (by simp)
@@ -1130,7 +1132,8 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck SpatialLocalNeck)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialLocalNeck)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 open scoped NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -1165,7 +1168,7 @@ theorem extendAt_scalar_lower_on_ball_of_gradientBoundBefore {Cgrad : ℝ≥0} {
     x.val y hy).mpr ?_
   intro z hz
   rw [inv_mul_eq_div]
-  exact OrientedThreeStage.IncomingSlab.quarter_scalar_le_on_closedBall_of_gradientBoundBefore
+  exact DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.quarter_scalar_le_on_closedBall_of_gradientBoundBefore
     hgrad ⟨hat, hτs⟩ hq hA x.val hqR z
     (show riemannianEDistOf (G.flow.metric τ) x.val z < _ from hz).le
 
@@ -1316,7 +1319,8 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck SpatialLocalNeck)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialLocalNeck)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

@@ -35,7 +35,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 private theorem nonnegative_at_right_endpoint
@@ -55,8 +54,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [CompactSpace M] [SigmaCompactSpace M]
 
 private theorem ancient_ricci_pinching_regular
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a b c : ℝ} (hab : a ≤ b) (hb : b < 0) (hc : c < 1 / 3)
     (hinit : ∀ x : M, ∀ v : TangentSpace I x,
       c * S.scalar a x * (S.metric a).inner x v v ≤
@@ -65,12 +64,12 @@ private theorem ancient_ricci_pinching_regular
       c * S.scalar b x * (S.metric b).inner x v v ≤
         S.ricciAt b x (vec2 v v) := by
   let St := S.timeShift a
-  have hSt : IsSolutionOn St (ancientTimeInterval.timeShift a) := isSolutionOn_timeShift hS a
-  have hcarrier : Icc 0 (b - a) ⊆ (ancientTimeInterval.timeShift a).carrier := by
+  have hSt : IsSolutionOn St (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.timeShift a) := isSolutionOn_timeShift hS a
+  have hcarrier : Icc 0 (b - a) ⊆ (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.timeShift a).carrier := by
     intro s hs
     change s + a ≤ 0
     linarith [hs.2]
-  have hregular : Ioc 0 (b - a) ⊆ (ancientTimeInterval.timeShift a).regular := by
+  have hregular : Ioc 0 (b - a) ⊆ (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.timeShift a).regular := by
     intro s hs
     change s + a < 0
     linarith [hs.2]
@@ -91,20 +90,20 @@ private theorem ancient_ricci_pinching_regular
 
 omit [I.Boundaryless] [CompactSpace M] [SigmaCompactSpace M] in
 private theorem ancient_ricci_pinch_gap_continuous
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S ancientTimeInterval) (c : ℝ) (x : M) (v : TangentSpace I x) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (c : ℝ) (x : M) (v : TangentSpace I x) :
     ContinuousOn (fun s => S.ricciAt s x (vec2 v v) -
       c * S.scalar s x * (S.metric s).inner x v v) (Iic 0) := by
-  have h := tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2
+  have h := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2
     (pinchSecFamilyContinuousOnSet S hS c) x v v
   change ContinuousOn
-    (fun s => twoTensorSecToFamily (pinchSec S c) s x v v) ancientTimeInterval.carrier at h
+    (fun s => twoTensorSecToFamily (pinchSec S c) s x v v) DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier at h
   rw [pinchSec_eq S c] at h
   exact h
 
 private theorem ancient_ricci_pinching_preserved
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a b c : ℝ} (hab : a ≤ b) (hb : b ≤ 0) (hc : c < 1 / 3)
     (hinit : ∀ x : M, ∀ v : TangentSpace I x,
       c * S.scalar a x * (S.metric a).inner x v v ≤
@@ -125,8 +124,8 @@ private theorem ancient_ricci_pinching_preserved
       (ancient_ricci_pinching_regular S hS hdim hs.1.le (hs.2.trans_le hb) hc hinit x v)
 
 private theorem ancient_ricci_lower_bound_of_backward_pinching
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a c : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     (hc : Tendsto c atTop (𝓝 (1 / 3)))
     (hcUpper : ∀ i, c i < 1 / 3)
@@ -149,7 +148,7 @@ private theorem ancient_ricci_lower_bound_of_backward_pinching
 
 omit [I.Boundaryless] [CompactSpace M] [SigmaCompactSpace M] in
 private theorem ricci_einstein_of_sharp_lower_bound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hdim : Module.finrank ℝ E = 3) (b : ℝ) (x : M)
     (hlower : ∀ v : TangentSpace I x,
       (S.scalar b x / 3) * (S.metric b).inner x v v ≤
@@ -160,7 +159,7 @@ private theorem ricci_einstein_of_sharp_lower_bound
   let g : SmoothRiemannianMetric I M := S.metric b
   let Ric : Tensor02At (I := I) (M := M) x := S.ricciAt b x
   let T : TangentSpace I x →ₗ[ℝ] TangentSpace I x := ricciEndAt g Ric
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let _ : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
   let _ : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
@@ -168,22 +167,22 @@ private theorem ricci_einstein_of_sharp_lower_bound
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg : ∀ a b : TangentSpace I x, g.inner x a b = Inner.inner ℝ a b := by
     intro a b
-    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
-      (Tensor0SBundle.tangentMetricData (I := I) g x) a b]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) a b]
     change D.inner a b = Inner.inner ℝ a b
-    exact (Tensor0SBundle.MetricFiberData.toCore_inner D a b).symm
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D a b).symm
   have hfr : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
   have htr : LinearMap.trace ℝ (TangentSpace I x) T = S.scalar b x := by
     change LinearMap.trace ℝ (TangentSpace I x) (ricciEndAt g Ric) = S.scalar b x
     rw [← metricTrace_eq_ricciEnd g Ric]
-    exact (SolutionFamily.scalar_apply S b x).symm
+    exact (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply S b x).symm
   have hself : IsSelfAdjoint T := by
     rw [← LinearMap.isSymmetric_iff_isSelfAdjoint]
     intro u v
     rw [← hg (T u) v, ← hg u (T v)]
     change g.inner x (ricciEndAt g Ric u) v = g.inner x u (ricciEndAt g Ric v)
     rw [ricciEnd_inner, g.symm x u (ricciEndAt g Ric v), ricciEnd_inner]
-    exact SolutionFamily.ricciAt_symm S b x u v
+    exact DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm S b x u v
   have hhyp : ∀ v : TangentSpace I x,
       (Module.finrank ℝ (TangentSpace I x) : ℝ)⁻¹ *
         LinearMap.trace ℝ (TangentSpace I x) T * Inner.inner ℝ v v ≤
@@ -212,8 +211,8 @@ private theorem ricci_einstein_of_sharp_lower_bound
       rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
 
 theorem ancient_ricci_einstein_of_backward_pinching
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a c : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     (hc : Tendsto c atTop (𝓝 (1 / 3))) (hcUpper : ∀ i, c i < 1 / 3)
     (hinit : ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
@@ -227,8 +226,8 @@ theorem ancient_ricci_einstein_of_backward_pinching
     (ancient_ricci_lower_bound_of_backward_pinching S hS hdim ha hc hcUpper hinit b hb x)
 
 theorem ancient_scalar_constant_of_backward_pinching [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a c : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     (hc : Tendsto c atTop (𝓝 (1 / 3))) (hcUpper : ∀ i, c i < 1 / 3)
     (hinit : ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
@@ -243,12 +242,12 @@ theorem ancient_scalar_constant_of_backward_pinching [ConnectedSpace M]
   apply metricScalar_const_of_dScalar_zero g
   intro x X
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (S.ricciAt b x) hdim (SolutionFamily.ricciAt_symm S b x)
+    ricciEigen3 g (S.ricciAt b x) hdim (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm S b x)
   exact dScalar_zero_ein3_at g basis delta3 (orthonormal_invBasis3 g basis horth) hEinStatic X
 
 private theorem ancient_constant_sectional_of_backward_pinching [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a c : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     (hc : Tendsto c atTop (𝓝 (1 / 3))) (hcUpper : ∀ i, c i < 1 / 3)
     (hinit : ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
@@ -264,8 +263,8 @@ private theorem ancient_constant_sectional_of_backward_pinching [ConnectedSpace 
   refine ⟨R / 6, fun x X Y => ?_⟩
   let g := S.metric b
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (S.ricciAt b x) hdim (SolutionFamily.ricciAt_symm S b x)
-  have htrace := SolutionFamily.riemannFromRicci3DTraceDataAt S (t := b) (x := x) (basis := basis) horth
+    ricciEigen3 g (S.ricciAt b x) hdim (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm S b x)
+  have htrace := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.riemannFromRicci3DTraceDataAt S (t := b) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(S.ricciAt b x)) i j =
       ((-S.scalar b x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]
@@ -292,9 +291,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -309,7 +307,7 @@ private theorem continuousOn_timeSlice {P : Type*} [TopologicalSpace P]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance roundBackwardTopology : TopologicalSpace F.M := F.topology
 local instance roundBackwardCharted : ChartedSpace H F.M := F.charted
@@ -318,7 +316,7 @@ local instance roundBackwardC1 : IsManifold I 1 F.M := IsManifold.of_le (n := �
 local instance roundBackwardT2 : T2Space F.M := F.t2
 local instance roundBackwardSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
 local instance roundBackwardLimitTopology : TopologicalSpace L.M := L.topology
 local instance roundBackwardLimitCharted : ChartedSpace H L.M := L.charted
@@ -333,7 +331,7 @@ private theorem exists_backward_ricci_pinching_of_round_limit
     (q : ℕ → F.M) {phi : ℕ → ℕ} (hphi : StrictMono phi)
     (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
     (C : MetricConvergenceData (I := I) Phi)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
+    (hcanonical : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcompact : CompactSpace L.M) {R : ℝ} (hR : 0 < R)
     (hscalar : ∀ x : L.M, metricScalarAt L.metric x = R)
     (hEin : ∀ x : L.M, ∀ v : TangentSpace I x,
@@ -350,9 +348,9 @@ private theorem exists_backward_ricci_pinching_of_round_limit
         ((backwardSliceSequence F tau htau q).obj (phi k)).topology := fun _ => hconn
   obtain ⟨k0, e, _, hconv⟩ :=
     compactLimit_global_pullback_metric_convergence Phi C hcanonical hcompact hconnected
-  let G : ℕ → SmoothRiemannianMetric I L.M := fun k => Diffeomorph.pullbackMetric
+  let G : ℕ → SmoothRiemannianMetric I L.M := fun k => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     ((backwardSliceSequence F tau htau q).obj (phi (k0 + k))).metric (e k)
-  have hGconv : MetricCInfConvergenceOnCompacts G L.metric L.metric := hconv
+  have hGconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G L.metric L.metric := hconv
   let c : ℕ → ℝ := fun i => 1 / 3 - (1 / 3) / ((i : ℝ) + 1)
   have hc0 (i : ℕ) : 0 ≤ c i := by
     have hdiv : (1 / 3 : ℝ) / ((i : ℝ) + 1) ≤ 1 / 3 := by
@@ -408,7 +406,7 @@ private theorem ancient_constant_sectional_of_round_backward_convergence
     (q : ℕ → F.M) {phi : ℕ → ℕ} (hphi : StrictMono phi)
     (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
     (C : MetricConvergenceData (I := I) Phi)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
+    (hcanonical : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcompact : CompactSpace L.M) {R : ℝ} (hR : 0 < R)
     (hscalar : ∀ x : L.M, metricScalarAt L.metric x = R)
     (hEin : ∀ x : L.M, ∀ v : TangentSpace I x,
@@ -435,11 +433,11 @@ theorem ancient_scalar_monotone_of_spatially_constant
     (f' := fun t => 2 * normSq0S (F.S.metric t) x 2 (F.S.ricci t x))
   · intro t ht
     have ht' : t < 0 := by simpa only [interior_Iic, mem_Iio] using ht
-    have h := (smoothOfSolution F.S F.isSolution).scalarEvolution (flowG F.S)
+    have h := (smoothOfSolution F.S F.isSolution).scalarEvolution (DifferentialGeometry.Geometry.Metric.Family.flowG F.S)
       (fun _ => rfl) (fun _ => rfl) ⟨t, ht'⟩ x
     obtain ⟨R, hR⟩ := hconstant t ht'.le
     have hf : F.S.scalar t = fun _ => R := funext hR
-    simp only [hf, laplacianAt, laplacian_const, zero_add] at h
+    simp only [hf, Family.laplacianAt, laplacian_const, zero_add] at h
     exact h.mono interior_subset
   · intro t _ht
     exact mul_nonneg (by norm_num) (normSq0S_nonneg _ _ _ _)
@@ -451,7 +449,7 @@ private theorem ancient_positive_constant_sectional_of_round_backward_convergenc
     (q : ℕ → F.M) {phi : ℕ → ℕ} (hphi : StrictMono phi)
     (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
     (C : MetricConvergenceData (I := I) Phi)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
+    (hcanonical : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcompact : CompactSpace L.M) {R : ℝ} (hR : 0 < R)
     (hscalar : ∀ x : L.M, metricScalarAt L.metric x = R)
     (hEin : ∀ x : L.M, ∀ v : TangentSpace I x,
@@ -485,8 +483,8 @@ private theorem ancient_positive_constant_sectional_of_round_backward_convergenc
   refine ⟨Rb / 6, div_pos hRbPos (by norm_num), fun x X Y => ?_⟩
   let g := F.S.metric b
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (F.S.ricciAt b x) hdim (SolutionFamily.ricciAt_symm F.S b x)
-  have htrace := SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := b) (x := x) (basis := basis) horth
+    ricciEigen3 g (F.S.ricciAt b x) hdim (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm F.S b x)
+  have htrace := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := b) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt b x)) i j =
       ((-F.S.scalar b x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]
@@ -513,8 +511,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 private theorem ancient_eq_terminal_of_deriv_zero {f : ℝ → ℝ}
@@ -547,39 +544,39 @@ private theorem einstein3_ricci_reaction
     have hv : v = vec2 (v 0) (v 1) := by
       funext i
       fin_cases i <;> rfl
-    rw [hv, Tensor0SSpace.smul_apply, metricTensor0S_apply]
+    rw [hv, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, metricTensor0S_apply]
     exact hEin _ _
   have hmetric : normSq0S g x 2 (metricTensor0S g x) = 3 := by
     change metricTracePair0SAt g (metricTensor0S g x) = 3
     simpa only [hdim, Nat.cast_ofNat] using metricTracePair0SAt_metric g x
-  rw [hRic, normSq0S_smul, hmetric]
+  rw [hRic, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul, hmetric]
   ring
 
 private theorem ancient_einstein3_scalar_hasDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (hdim : Module.finrank ℝ E = 3) {t : ℝ} (ht : t < 0)
     (hconstant : ∃ R : ℝ, ∀ x : M, S.scalar t x = R)
     (hEin : ∀ x : M, ∀ v w : TangentSpace I x,
       S.ricciAt t x (vec2 v w) = (S.scalar t x / 3) * (S.metric t).inner x v w)
     (x : M) :
     HasDerivAt (fun s => S.scalar s x) ((2 / 3) * S.scalar t x ^ 2) t := by
-  have he := (smoothOfSolution S hS).scalarEvolution (flowG S)
+  have he := (smoothOfSolution S hS).scalarEvolution (DifferentialGeometry.Geometry.Metric.Family.flowG S)
     (fun _ => rfl) (fun _ => rfl) ⟨t, ht⟩ x
   obtain ⟨R, hR⟩ := hconstant
   have hf : S.scalar t = fun _ => R := funext hR
   have hricci : S.ricci t x = metricRicciAt (S.metric t) x := by
-    simpa only [SolutionFamily.family, SolutionFamily.ricciAt] using
-      SolutionFamily.ricci_apply S t x
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply S t x
   have hreaction : 2 * normSq0S (S.metric t) x 2 (S.ricci t x) =
       (2 / 3) * S.scalar t x ^ 2 := by
     rw [hricci]
     exact einstein3_ricci_reaction (S.metric t) hdim x (hEin x)
   rw [hreaction] at he
-  simp only [hf, laplacianAt, laplacian_const, zero_add] at he
-  simpa only [hR x] using he.hasDerivAt (ancientTimeInterval.regular_mem_nhds ht)
+  simp only [hf, Family.laplacianAt, laplacian_const, zero_add] at he
+  simpa only [hR x] using he.hasDerivAt (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_mem_nhds ht)
 
 private theorem ancient_einstein3_scalar_profile
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (hdim : Module.finrank ℝ E = 3)
     (hpositive : ∀ t ≤ 0, ∀ x : M, 0 < S.scalar t x)
     (hconstant : ∀ t ≤ 0, ∃ R : ℝ, ∀ x : M, S.scalar t x = R)
@@ -599,7 +596,7 @@ private theorem ancient_einstein3_scalar_profile
   exact ((hR x).trans (hR x₀).symm).trans (hprofile t ht)
 
 theorem ancient_einstein3_roundScaling
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (hdim : Module.finrank ℝ E = 3)
     (hpositive : ∀ t ≤ 0, ∀ x : M, 0 < S.scalar t x)
     (hconstant : ∀ t ≤ 0, ∃ R : ℝ, ∀ x : M, S.scalar t x = R)
@@ -636,8 +633,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -645,7 +641,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance roundFlowTopology : TopologicalSpace F.M := F.topology
 local instance roundFlowCharted : ChartedSpace H F.M := F.charted
@@ -654,7 +650,7 @@ local instance roundFlowC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (
 local instance roundFlowT2 : T2Space F.M := F.t2
 local instance roundFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
 local instance roundFlowLimitTopology : TopologicalSpace L.M := L.topology
 local instance roundFlowLimitCharted : ChartedSpace H L.M := L.charted
@@ -670,7 +666,7 @@ private theorem ancient_roundScaling_of_round_backward_convergence
     (q : ℕ → F.M) {phi : ℕ → ℕ} (hphi : StrictMono phi)
     (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
     (C : MetricConvergenceData (I := I) Phi)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
+    (hcanonical : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcompact : CompactSpace L.M) {R : ℝ} (hR : 0 < R)
     (hscalar : ∀ x : L.M, metricScalarAt L.metric x = R)
     (hEin : ∀ x : L.M, ∀ v : TangentSpace I x,
@@ -706,8 +702,8 @@ private theorem ancient_roundScaling_of_round_backward_convergence
   refine ⟨hT, hprofile, hmetric, fun t ht x X Y => ?_⟩
   let g := F.S.metric t
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (F.S.ricciAt t x) hdim (SolutionFamily.ricciAt_symm F.S t x)
-  have htrace := SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := t) (x := x) (basis := basis) horth
+    ricciEigen3 g (F.S.ricciAt t x) hdim (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm F.S t x)
+  have htrace := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := t) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt t x)) i j =
       ((-F.S.scalar t x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]
@@ -738,8 +734,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -747,7 +742,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance roundSpaceFormTopology : TopologicalSpace F.M := F.topology
 local instance roundSpaceFormCharted : ChartedSpace H F.M := F.charted
@@ -757,7 +752,7 @@ local instance roundSpaceFormT2 : T2Space F.M := F.t2
 local instance roundSpaceFormSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 
-variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
 local instance roundSpaceFormLimitTopology : TopologicalSpace L.M := L.topology
 local instance roundSpaceFormLimitCharted : ChartedSpace H L.M := L.charted
@@ -772,7 +767,7 @@ theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
     (q : ℕ → F.M) {phi : ℕ → ℕ} (hphi : StrictMono phi)
     (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
     (C : MetricConvergenceData (I := I) Phi)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
+    (hcanonical : ∀ k, C.domain k = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcompact : CompactSpace L.M) {R : ℝ} (hR : 0 < R)
     (hscalar : ∀ x : L.M, metricScalarAt L.metric x = R)
     (hEin : ∀ x : L.M, ∀ v : TangentSpace I x,
@@ -782,7 +777,7 @@ theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
       ∃ e : F.M ≃ₘ⟮I, 𝓡 3⟯ D.Q,
         ∀ (t : ℝ) (ht : t ≤ 0), F.S.metric t =
           scaleMetric (4 * (T - t)) (mul_pos (by norm_num) (by linarith))
-            (Diffeomorph.pullbackMetricCross D.gQuot e) := by
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross D.gQuot e) := by
   have hconnected : ∀ k : ℕ,
       @ConnectedSpace ((backwardSliceSequence F tau htau q).obj (phi k)).M
         ((backwardSliceSequence F tau htau q).obj (phi k)).topology := fun _ => hconn
@@ -804,7 +799,7 @@ theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
   refine ⟨hT, D, e, fun t ht => ?_⟩
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [hmetric t ht, scaleMetric_inner, scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+  rw [hmetric t ht, scaleMetric_inner, scaleMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   rw [hQ x v w]
   change ((T - t) / T) * (F.S.metric 0).inner x v w =
     (4 * (T - t)) * (c * (F.S.metric 0).inner x v w)

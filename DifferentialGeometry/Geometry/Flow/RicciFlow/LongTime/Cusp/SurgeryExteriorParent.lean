@@ -19,8 +19,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem injective_coreComponent_exterior {P Q D N : OrientedThreeStage.{u}}
-    (E : SmoothCutCapTransition P Q D N) (O : Set P.Carrier) (hO : IsOpen O)
+theorem injective_coreComponent_exterior {P Q D N : EventData.OrientedThreeStage.{u}}
+    (E : Surgery.SmoothCutCapTransition P Q D N) (O : Set P.Carrier) (hO : IsOpen O)
     (hOc : O ⊆ E.trace.tubes.core) [LocallyPathConnectedSpace ↥Oᶜ] (z : ↥Oᶜ)
     (hz : z.1 ∈ E.trace.tubes.core) :
     Function.Injective (FundamentalGroup.map
@@ -30,24 +30,24 @@ theorem injective_coreComponent_exterior {P Q D N : OrientedThreeStage.{u}}
   let T := E.trace.tubes
   have hopen : ∀ a, IsOpen (T.removedBand a) := E.removedBand_isOpen
   let : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-  have hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a) :=
+  have hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a) :=
     E.tube_smooth
-  let : SimplyConnectedSpace (Sphere 2) := sphereTwoSimplyConnectedSpace
+  let : SimplyConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := sphereTwoSimplyConnectedSpace
   let : Finite T.Index := T.finiteIndex.finite
   let cc := fun a => T.middleSphereCollar a (hopen a)
   have hnotcore : ∀ a, ∀ y ∈ T.removedBand a, y ∉ T.core := fun a y hy hc =>
     hc (mem_iUnion.mpr ⟨a, hy⟩)
-  have hnotO : ∀ a, ∀ p : Sphere 2 × ℝ, (cc a).toFun p ∈ Oᶜ := by
+  have hnotO : ∀ a, ∀ p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ, (cc a).toFun p ∈ Oᶜ := by
     intro a p h
     have : (cc a).toFun p ∈ T.removedBand a := by
       rw [← T.middleSphereCollar_range a (hopen a)]; exact ⟨p, rfl⟩
     exact hnotcore a _ this (hOc h)
-  let e' : T.Index → Sphere 2 → ↥Oᶜ := fun a y => ⟨(cc a).toFun (y, 0), hnotO a _⟩
-  let c' : ∀ a, TwoSidedCollar (e' a) := fun a =>
+  let e' : T.Index → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → ↥Oᶜ := fun a y => ⟨(cc a).toFun (y, 0), hnotO a _⟩
+  let c' : ∀ a, TwoSidedCollarSeparation.TwoSidedCollar (e' a) := fun a =>
     { toFun := fun p => ⟨(cc a).toFun p, hnotO a p⟩
       isOpenEmbedding_toFun := by
         refine ⟨(cc a).isOpenEmbedding_toFun.isEmbedding.codRestrict _ _, ?_⟩
-        have : range (fun p : Sphere 2 × ℝ => (⟨(cc a).toFun p, hnotO a p⟩ : ↥Oᶜ)) =
+        have : range (fun p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ => (⟨(cc a).toFun p, hnotO a p⟩ : ↥Oᶜ)) =
             Subtype.val ⁻¹' (cc a).range := by
           ext y
           constructor
@@ -104,7 +104,7 @@ theorem injective_coreComponent_exterior {P Q D N : OrientedThreeStage.{u}}
       ((continuous_const.prodMk ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk hpc)) :
         Continuous fun y : K => ((1 : I), (⟨y.1.1, hpc y⟩ : T.puncturedCore)))
   have hwO : ∀ y : K, T.coreFun ((1 : I), y.1.1) ∈ Oᶜ := fun y =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem.coreFun_one_not_mem T hO hOc (hpc y) y.1.2
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.coreFun_one_not_mem T hO hOc (hpc y) y.1.2
   have hwcore : ∀ y : K, T.coreFun ((1 : I), y.1.1) ∈ T.core := fun y =>
     T.coreFun_mem_core (p := ((1 : I), y.1.1)) (hpc y)
   let g : C(↥K, ↥Oᶜ) := ⟨fun y => ⟨T.coreFun ((1 : I), y.1.1), hwO y⟩,
@@ -145,8 +145,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem kernel_le_exterior_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) (OP : Set P.Carrier) (OQ : Set Q.Carrier)
+theorem kernel_le_exterior_of_regularCrossing {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (OP : Set P.Carrier) (OQ : Set Q.Carrier)
     (hOP : IsOpen OP) [LocallyPathConnectedSpace ↥OPᶜ]
     (hP : ∀ p ∈ OP, ∃ q, E.RegularCrossing p q)
     (hQ : ∀ q ∈ OQ, ∃ p, E.RegularCrossing p q)

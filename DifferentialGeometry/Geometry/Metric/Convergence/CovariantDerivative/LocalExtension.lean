@@ -14,8 +14,8 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -43,7 +43,7 @@ def SmoothMetricFamilyUpTo {d : ℕ} (b : Module.Basis (Fin d) ℝ E)
             ((trivializationAt E (TangentSpace I) p).localFrame b i x)
             ((trivializationAt E (TangentSpace I) p).localFrame b j x)
 
-namespace SmoothMetricFamily
+namespace Convergence.CovariantDerivative
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [IsManifold I 2 M]
@@ -186,6 +186,6 @@ theorem exists_covariantComponent_extension {d : ℕ} (b : Module.Basis (Fin d) 
       (g s).inner y (frame (m 0) y) (frame (m 1) y)
     exact heq s hs y hy (m 0) (m 1)
 
-end SmoothMetricFamily
+end Convergence.CovariantDerivative
 
 end DifferentialGeometry.Geometry.Metric

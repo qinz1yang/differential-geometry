@@ -24,28 +24,28 @@ def rawAmbient : EuclideanSpace ℝ (Fin a.augmentation.ambientDimension) →
     EuclideanSpace ℝ (Fin n) := by
   classical
   exact fun x => if hx : x ∈ a.augmentation.joint.space then
-    interpolateVertices a.augmentation.joint a.augmentation.joint_finite a.vertices ⟨x, hx⟩
+    PiecewiseLinear.interpolateVertices a.augmentation.joint a.augmentation.joint_finite a.vertices ⟨x, hx⟩
   else 0
 
 omit [FiniteDimensional ℝ E] in
 @[simp] theorem rawAmbient_subtype (x : a.augmentation.joint.space) :
     a.rawAmbient x.val =
-      interpolateVertices a.augmentation.joint a.augmentation.joint_finite a.vertices x := by
+      PiecewiseLinear.interpolateVertices a.augmentation.joint a.augmentation.joint_finite a.vertices x := by
   simp only [rawAmbient, dite_eq_left x.property]
 omit [FiniteDimensional ℝ E] in
 theorem rawAmbient_vertex {x : EuclideanSpace ℝ (Fin a.augmentation.ambientDimension)}
     (hx : x ∈ a.augmentation.joint.vertices) : a.rawAmbient x = a.vertices x := by
-  rw [show a.rawAmbient x = interpolateVertices a.augmentation.joint a.augmentation.joint_finite
+  rw [show a.rawAmbient x = PiecewiseLinear.interpolateVertices a.augmentation.joint a.augmentation.joint_finite
       a.vertices ⟨x, a.augmentation.joint.vertices_subset_space hx⟩ from
         a.rawAmbient_subtype ⟨x, a.augmentation.joint.vertices_subset_space hx⟩]
-  exact interpolateVertices_vertex _ _ _ _ hx
+  exact PiecewiseLinear.interpolateVertices_vertex _ _ _ _ hx
 omit [FiniteDimensional ℝ E] in
 theorem rawAmbient_affine : ∀ s ∈ a.augmentation.joint.faces,
     ∃ A : EuclideanSpace ℝ (Fin a.augmentation.ambientDimension) →ᵃ[ℝ]
       EuclideanSpace ℝ (Fin n), EqOn a.rawAmbient A
         (convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin a.augmentation.ambientDimension)))) := by
   intro s hs
-  obtain ⟨A, -, hA⟩ := interpolateVertices_affineOn a.augmentation.joint
+  obtain ⟨A, -, hA⟩ := PiecewiseLinear.interpolateVertices_affineOn a.augmentation.joint
     a.augmentation.joint_finite a.vertices ⟨s, hs⟩
   refine ⟨A, fun x hx => ?_⟩
   exact (a.rawAmbient_subtype ⟨x, a.augmentation.joint.convexHull_subset_space hs hx⟩).trans
@@ -81,11 +81,11 @@ theorem rawAmbient_affine_obstacle : ∀ s ∈ a.augmentation.obstacleImage.face
 
 omit [FiniteDimensional ℝ E] in
 def rawObstacleComplex : SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n)) :=
-  injectiveImageComplex a.augmentation.obstacleImage a.rawAmbient
+  PiecewiseLinear.Polyhedral.Maps.injectiveImageComplex a.augmentation.obstacleImage a.rawAmbient
     a.rawAmbient_affine_obstacle a.rawAmbient_injOn_obstacle
 omit [FiniteDimensional ℝ E] in
 theorem rawObstacleComplex_finite_faces : a.rawObstacleComplex.faces.Finite :=
-  injectiveImageComplex_finite_faces a.augmentation.obstacleImage
+  PiecewiseLinear.Polyhedral.Maps.injectiveImageComplex_finite_faces a.augmentation.obstacleImage
     (a.augmentation.joint_finite.subset a.augmentation.obstacleImage_faces)
     a.rawAmbient a.rawAmbient_affine_obstacle a.rawAmbient_injOn_obstacle
 omit [FiniteDimensional ℝ E] in
@@ -103,7 +103,7 @@ theorem rawAmbient_obstacleMap (y : T.space) :
   exact (a.correction.symm_apply_apply _).symm.trans (congrArg a.correction.symm h)
 omit [FiniteDimensional ℝ E] in
 theorem rawObstacleComplex_space : a.rawObstacleComplex.space = a.correction.symm '' T.space := by
-  rw [rawObstacleComplex, injectiveImageComplex_space, a.augmentation.obstacleImage_space]
+  rw [rawObstacleComplex, PiecewiseLinear.Polyhedral.Maps.injectiveImageComplex_space, a.augmentation.obstacleImage_space]
   apply Subset.antisymm
   · rintro _ ⟨_, ⟨y, rfl⟩, rfl⟩
     exact ⟨y.val, y.property, (a.rawAmbient_obstacleMap y).symm⟩
@@ -117,7 +117,7 @@ theorem rawObstacleComplex_faces :
       (ht : t ∈ a.augmentation.obstacleImage.faces) : t.image a.rawAmbient = t.image a.vertices := by
     apply Finset.image_congr
     intro x hx
-    exact a.rawAmbient_vertex (face_vertices_subset a.augmentation.joint
+    exact a.rawAmbient_vertex (PiecewiseLinear.Approximation.face_vertices_subset a.augmentation.joint
       ⟨t, a.augmentation.obstacleImage_faces ht⟩ hx)
   ext s
   change (∃ t ∈ a.augmentation.obstacleImage.faces, t.image a.rawAmbient = s) ↔ _

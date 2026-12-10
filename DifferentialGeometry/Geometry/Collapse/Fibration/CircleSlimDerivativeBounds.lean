@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,14 +20,14 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
 theorem norm_inv_smul_blockVector_le {κ : Type*} [Fintype κ] (t : κ) {R : ℝ} (hR : 0 < R)
-    (y : BlockSpace (fun _ : κ => ℝ²)) :
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) :
     ‖R⁻¹ • blockVectorCLM (V := fun _ : κ => ℝ²) t y‖ ≤ R⁻¹ * ‖y‖ := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
   have h1 := (blockVectorCLM (V := fun _ : κ => ℝ²) t).le_opNorm y
@@ -137,7 +136,7 @@ theorem circle_derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
   refine ⟨H, hH, fun i p hpi hη W => ?_⟩
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
-  set ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
+  set ℓ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
     (ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl i)
     with hℓ
   have hE := C.stage_smooth.2.2
@@ -181,7 +180,7 @@ theorem slim_derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
   refine ⟨H, hH, fun i p hpi hη W => ?_⟩
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
-  set ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+  set ℓ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
     (EuclideanSpace.proj (0 : Fin 2)).comp ((ρ i.1)⁻¹ •
       blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)))
     with hℓ

@@ -63,11 +63,11 @@ theorem metricCurvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
   have hcomp := standardRmComp_eq_diag (I := I) htrace hnegdiag
   ext i j
   change standardRmCompAt (I := I) basis Rm
-      (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
-      (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1 = _
+      (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1 = _
   rw [hcomp]
   fin_cases i <;> fin_cases j <;>
-    simp [curvatureOperatorDiagonal3, Tensor.LinearAlgebra.bivectorIndex3, Matrix.diagonal,
+    simp [curvatureOperatorDiagonal3, Analysis.LinearAlgebra.bivectorIndex3, Matrix.diagonal,
       standardRmDiag3, ricciDiag3, ricciEigenScalar3, delta3,
       sec12Ric3, sec13Ric3, sec23Ric3] <;> ring
 
@@ -203,8 +203,8 @@ theorem metricCurvatureOperatorRankAt_eq_zero_iff
       change tensor04StandardAt (I := I) (M := M)
         (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x :
           Tensor04At (I := I) (M := M) x)
-        (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-        (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1) = _
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basis (Analysis.LinearAlgebra.bivectorIndex3 j).1) = _
       rw [metricAlgebraicCurvatureTensorAt_coe, hzero]
       simp
     rw [hmat]

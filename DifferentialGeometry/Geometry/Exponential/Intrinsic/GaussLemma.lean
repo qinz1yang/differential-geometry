@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordin
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,15 +13,15 @@ noncomputable section
 open Bundle Manifold Set Filter Function MeasureTheory
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Variation
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
 
@@ -34,8 +33,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -43,7 +42,7 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 theorem intrinsic_gauss
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : E) :
     g.inner
         (expMapIntrinsic (I := I) g hEnorm p
@@ -60,7 +59,7 @@ theorem intrinsic_gauss
   let F : Real → Real → M := fun s t =>
     intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from u + s • w) t
-  have hF : IsSmoothVariation (I := I) F := by
+  have hF : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     change ContMDiff (𝓘(Real, Real).prod 𝓘(Real, Real)) I (8 : Nat)
       (fun q : Real × Real => F q.1 q.2)
     exact (intrinsicVar_smooth (I := I) g hEnorm p u w).of_le
@@ -103,11 +102,11 @@ theorem intrinsic_gauss
         (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from u) t)
     have hVcov : covDerivAlong (I := I) g γ V t = 0 := by
-      exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+      exact Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
         (I := I) g γ t hγC2 hgeo
     have hcomm := commute_ds_dt_intrinsic (I := I) g F hF t
     have hspeed :
-        (fun s : Real => speedSq (I := I) g F s t) =
+        (fun s : Real => Comparison.Variation.Curve.speedSq (I := I) g F s t) =
           (fun s : Real => g.inner p (u + s • w) (u + s • w)) := by
       funext s
       have hcurve : (fun r : Real => F s r) =
@@ -115,13 +114,13 @@ theorem intrinsic_gauss
             (show TangentSpace I p from u + s • w) := by
         funext r
         rfl
-      simp only [speedSq]
+      simp only [Comparison.Variation.Curve.speedSq]
       rw [hcurve]
       exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p
         (show TangentSpace I p from u + s • w) t
-    have hS1 := speedSq_hasDerivAt (I := I) g F t hF
+    have hS1 := Comparison.Variation.Curve.speedSq_hasDerivAt (I := I) g F t hF
     rw [hspeed] at hS1
-    have hlaunch := hasDerivAt_inner_add_smul_zero (I := I) g p u w
+    have hlaunch := GaussLemma.hasDerivAt_inner_add_smul_zero (I := I) g p u w
     have hcov_pair :
         g.inner (F 0 t)
           (covDerivAlong (I := I) g (fun s : Real => F s t)
@@ -210,7 +209,7 @@ theorem intrinsic_gauss
               (show TangentSpace I p from v))
           u w := by
     simpa only [W, F] using
-      intrinsic_jacobi_one (I := I) g hEnorm p u w
+      Variation.intrinsic_jacobi_one (I := I) g hEnorm p u w
   have hγ1 :
       γ 1 =
         expMapIntrinsic (I := I) g hEnorm p
@@ -225,7 +224,7 @@ theorem intrinsic_gauss
 
 theorem intrinsic_gauss_modelEquiv
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : E) :
     g.inner
         (expMapIntrinsic (I := I) g hEnorm p
@@ -294,8 +293,8 @@ theorem intrinsicFrame_radial_le
   by_cases hz : z = 0
   · subst z
     simp
-  let u : TangentSpace J p := normalFrame (I := J) g p z
-  let w : TangentSpace J p := normalFrame (I := J) g p v
+  let u : TangentSpace J p := NormalCoordinates.normalFrame (I := J) g p z
+  let w : TangentSpace J p := NormalCoordinates.normalFrame (I := J) g p v
   let q : N := intrinsicFramedExp (I := J) g hEnorm p z
   let U : TangentSpace J q :=
     (intrinsicVelocityLift (I := J) g hEnorm p u 1).snd
@@ -310,14 +309,14 @@ theorem intrinsicFrame_radial_le
               (show TangentSpace J p from b))
           (u : V) (w : V) := by
     dsimp only [W]
-    rw [intrinsicFrame_mfderiv]
-    exact (intrinsic_jacobi_one (I := J) g hEnorm p (u : V) (w : V)).trans rfl
+    rw [Framed.intrinsicFrame_mfderiv]
+    exact (Variation.intrinsic_jacobi_one (I := J) g hEnorm p (u : V) (w : V)).trans rfl
   have hq :
       q = expMapIntrinsic (I := J) g hEnorm p u := by
-    exact intrinsicFrame_apply (I := J) g hEnorm p z
+    exact Framed.intrinsicFrame_apply (I := J) g hEnorm p z
   have hgauss : g.inner q U W = Inner.inner Real z v := by
     rw [hW, hq]
-    simpa only [u, w, normalFrame_inner] using
+    simpa only [u, w, NormalCoordinates.normalFrame_inner] using
       intrinsic_gauss (I := J) g hEnorm p (u : V) (w : V)
   have hspeed :
       Real.sqrt (g.inner q U U) = ‖z‖ := by
@@ -325,7 +324,7 @@ theorem intrinsicFrame_radial_le
       (I := J) g hEnorm p u 1
     change g.inner q U U = g.inner p u u at hsq
     rw [hsq]
-    exact normalFrame_sqrt (I := J) g p z
+    exact NormalCoordinates.normalFrame_sqrt (I := J) g p z
   calc
     |Inner.inner Real z v| = |g.inner q U W| := by rw [hgauss]
     _ ≤ Real.sqrt (g.inner q U U) * Real.sqrt (g.inner q W W) :=
@@ -333,7 +332,7 @@ theorem intrinsicFrame_radial_le
         (I := J) (M := N) g q U W
     _ = ‖z‖ * Real.sqrt
         (intrinsicFrameMetric (I := J) g hEnorm p z v v) := by
-      rw [hspeed, intrinsicFrameMetric_apply]
+      rw [hspeed, Framed.intrinsicFrameMetric_apply]
 
 theorem intrinsicLift_norm_le
     (g : SmoothRiemannianMetric J N)
@@ -347,13 +346,13 @@ theorem intrinsicLift_norm_le
         ((intrinsicFramedExp (I := J) g hEnorm p) ∘ η) a b := by
   have h := Manifold.norm_sub_le_pathELength_comp_of_radial_bound
     g.toContinuousRiemannianMetric hEnorm (intrinsicFramedExp g hEnorm p) hab hη
-    (fun _ _ => ((intrinsicFrame_smooth g hEnorm p).of_le (by simp)).contMDiffAt)
+    (fun _ _ => ((Framed.intrinsicFrame_smooth g hEnorm p).of_le (by simp)).contMDiffAt)
     (fun t _ v => (le_abs_self _).trans (by
-      simpa only [intrinsicFrameMetric_apply] using! intrinsicFrame_radial_le g hEnorm p (η t) v))
+      simpa only [Framed.intrinsicFrameMetric_apply] using! intrinsicFrame_radial_le g hEnorm p (η t) v))
   simpa only [hηa, norm_zero, sub_zero] using h
 
 end IntrinsicFramedRadial
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Exponential.Intrinsic

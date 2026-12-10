@@ -16,8 +16,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 open DifferentialGeometry.Geometry.Neck (OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove)
 open DifferentialGeometry.Geometry.Neck (RecordedNeckSphere NeckFrontierState)
@@ -27,8 +26,8 @@ open DifferentialGeometry.Geometry.Neck.NeckFrontierState (region compact nonemp
 
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
   (eps C1 C2 t : ℝ) (ι : Type v)
 
 open scoped Classical in
@@ -62,7 +61,7 @@ private theorem canonical_frontier_step
               ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).map
                 ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).center,
                   RecordedNeckSphere.level (NeckFrontierState.sphere W i)))) ≤
-              Geometry.Metric.metricDistance (S.metric t)
+              DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t)
                 ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).map
                   ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).center,
                     RecordedNeckSphere.level (NeckFrontierState.sphere W i))) z),
@@ -281,9 +280,9 @@ private theorem canonical_fair_frontier_process [NoncompactSpace M]
 theorem exists_spatial_neck_proper_end_of_canonical_witnesses_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-        [SigmaCompactSpace M] (D : RealTimeInterval)
-        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+        [SigmaCompactSpace M] (D : Analysis.TimeInterval.RealTimeInterval)
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
         IsCompact W → closure (interior W) = W → IsPreconnected (interior W) →
         ∀ (ι : Type v) [Finite ι] (point : ι → M)
           (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i)) (level : ι → ℝ),
@@ -297,19 +296,19 @@ theorem exists_spatial_neck_proper_end_of_canonical_witnesses_tolerance :
             (∀ x : M, x ∉ interior W → C2 * S.scalar t anchor < S.scalar t x) →
             (∀ B : ℝ, IsCompact {x : M | S.scalar t x ≤ B}) →
             ∃ (i : ι) (Θ : Geometry.Neck.Cylinder → M),
-              ContMDiffOn Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+              ContMDiffOn Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
               IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
               (let U : TopologicalSpace.Opens Geometry.Neck.Cylinder :=
                 ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-               IsSmoothEmbedding Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
+               IsSmoothEmbedding Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
               Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ W =
                 range (fun z => (neck i).map (z, level i)) ∧
               (∀ z, Θ (z, 0) = (neck i).map (z, level i)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (s : ℝ≥0),
                 T ≤ s → B < S.scalar t (Θ (z, s.val))) ∧
               ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
-                (P : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+                (P : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
                 p ∈ range (fun z => (neck i).map (z, level i)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
                 (∀ z s, s ∈ Icc (0 : ℝ) 1 → Θ (z, s) = P (z, s)) ∧
@@ -329,7 +328,7 @@ theorem exists_spatial_neck_proper_end_of_canonical_witnesses_tolerance :
   let _ : Fintype ι := Fintype.ofFinite ι
   let sphere : ι → RecordedNeckSphere (S.metric t) eps := fun i =>
     RecordedNeckSphere.mk (point i) (neck i) (level i) (hlevel i)
-      (Diffeomorph.refl SphereModel (Sphere 2) ∞)
+      (Diffeomorph.refl DifferentialGeometry.Geometry.Neck.SphereModel (Sphere 2) ∞)
   let W₀ : NeckFrontierState (S.metric t) eps ι :=
     NeckFrontierState.mk W hW ⟨anchor, ha⟩ hreg Finset.univ sphere
       (by
@@ -352,9 +351,9 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          [SigmaCompactSpace M] (D : RealTimeInterval)
-          (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          [SigmaCompactSpace M] (D : Analysis.TimeInterval.RealTimeInterval)
+          (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
           IsCompact W → closure (interior W) = W → IsPreconnected (interior W) →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -369,17 +368,17 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
             Function.Injective origin ∧ frontier K ⊆ frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
-            (∀ i, ContMDiffOn Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+            (∀ i, ContMDiffOn Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
               (let U : TopologicalSpace.Opens Geometry.Neck.Cylinder :=
                 ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-               IsSmoothEmbedding Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+               IsSmoothEmbedding Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (s : ℝ≥0),
                 T ≤ s → B < S.scalar t (Θ i (z, s.val))) ∧
               ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
-                (P : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+                (P : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
                 (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -402,7 +401,7 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
   let _ : Fintype ι := Fintype.ofFinite ι
   let sphere : ι → RecordedNeckSphere (S.metric t) eps := fun i =>
     RecordedNeckSphere.mk (point i) (neck i) (level i) (hlevel i)
-      (Diffeomorph.refl SphereModel (Sphere 2) ∞)
+      (Diffeomorph.refl DifferentialGeometry.Geometry.Neck.SphereModel (Sphere 2) ∞)
   let W₀ : NeckFrontierState (S.metric t) eps ι :=
     NeckFrontierState.mk W hW ⟨anchor, ha⟩ hreg Finset.univ sphere
       (by
@@ -491,7 +490,7 @@ open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 
@@ -501,9 +500,9 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesse
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          [SigmaCompactSpace M] (D : Geometry.Curvature.RealTimeInterval)
-          (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          [SigmaCompactSpace M] (D : Analysis.TimeInterval.RealTimeInterval)
+          (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
           IsCompact W → closure (interior W) = W → IsPreconnected (interior W) →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -516,22 +515,22 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesse
           (∀ B : ℝ, IsCompact {x : M | S.scalar t x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Geometry.Neck.Cylinder → M)
             (charts : ChartedSpace (EuclideanHalfSpace 3) K)
-            (collar : ∀ i, DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Topology.Manifold.ThreeSpaceModel
+            (collar : ∀ i, DifferentialGeometry.Topology.SmoothTwoSidedCollar DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
               (fun z => Θ i (z, 0))),
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
             Function.Injective origin ∧ frontier K ⊆ frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
-            (∀ i, ContMDiffOn Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+            (∀ i, ContMDiffOn Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
               (let U : TopologicalSpace.Opens Geometry.Neck.Cylinder :=
                 ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-               IsSmoothEmbedding Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+               IsSmoothEmbedding Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (s : ℝ≥0),
                 T ≤ s → B < S.scalar t (Θ i (z, s.val))) ∧
               ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
-                (P : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+                (P : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
                 (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -546,7 +545,7 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesse
             K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ ∧
             (let _ := charts
              IsManifold (𝓡∂ 3) ∞ K ∧
-               IsSmoothEmbedding (𝓡∂ 3) Topology.Manifold.ThreeSpaceModel ∞ (Subtype.val : K → M) ∧
+               IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Subtype.val : K → M) ∧
                (∀ x : K, (𝓡∂ 3).IsBoundaryPoint x ↔ x.val ∈ frontier K) ∧
                (∀ x : K, (𝓡∂ 3).IsInteriorPoint x ↔ x.val ∈ interior K) ∧
                Subtype.val '' ((𝓡∂ 3).boundary K) = frontier K ∧

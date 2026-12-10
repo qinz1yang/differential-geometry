@@ -11,11 +11,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.NormalBall DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -38,7 +38,7 @@ theorem exists_uniform_chart_diagonal_inverse_of_metric_convergence
     (hrQuarter : ∀ k, Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) ((c k).radius / 4))
     {B : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ContDiffOn ℝ ∞ B (Metric.ball (0 : E) R))
-    (hconv : MapCInfConvergenceOnCompacts (Metric.ball (0 : E) R)
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) R)
       (fun k => (c k).metric (g k)) B) :
     ∃ (q : NNReal) (δ : ℝ) (η : NNReal)
         (Φ : ℕ → (E × E) → ℝ → E × E)
@@ -59,7 +59,7 @@ theorem exists_uniform_chart_diagonal_inverse_of_metric_convergence
           (e k z).2 ∈ Metric.ball (0 : E) (c k).radius) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ k z 0 = z) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q,
-          IsIntegralCurveOn (Φ k z) (fun _ => MetricKoszul.metricSpray ((c k).metric (g k)))
+          IsIntegralCurveOn (Φ k z) (fun _ => Geodesic.Equation.MetricSpray.metricSpray ((c k).metric (g k)))
             (Icc 0 1)) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (0 : ℝ) 1,
           (Φ k z t).1 ∈ Metric.ball (0 : E) r) ∧
@@ -74,7 +74,7 @@ theorem exists_uniform_chart_diagonal_inverse_of_metric_convergence
     rw [(hb k).1]
   · exact hrQuarter
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
 end
 
@@ -82,11 +82,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.NormalBall DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -112,7 +112,7 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
     (hBsymm : ∀ z ∈ Metric.ball (0 : E) R, ∀ v w : E, B z v w = B z w v)
     (hBell : ∀ z ∈ Metric.ball (0 : E) R, ∀ v : E,
       (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2)
-    (hconv : MapCInfConvergenceOnCompacts (Metric.ball (0 : E) R)
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) R)
       (fun k => (c k).metric (g k)) B) :
     ∃ (q : NNReal) (δ : ℝ) (η : NNReal)
         (Φ : ℕ → (E × E) → ℝ → E × E)
@@ -135,7 +135,7 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
           (e k z).2 ∈ Metric.ball (0 : E) (c k).radius) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ k z 0 = z) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q,
-          IsIntegralCurveOn (Φ k z) (fun _ => MetricKoszul.metricSpray ((c k).metric (g k)))
+          IsIntegralCurveOn (Φ k z) (fun _ => Geodesic.Equation.MetricSpray.metricSpray ((c k).metric (g k)))
             (Icc 0 1)) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (0 : ℝ) 1,
           (Φ k z t).1 ∈ Metric.ball (0 : E) r) ∧
@@ -151,12 +151,12 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
         (x, x) ∈ eInf.target ∧ eInf.symm (x, x) = (x, 0)) ∧
       ApproximatesLinearOn (eInf.symm : E × E → E × E)
         ((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E)) eInf.target etaInf ∧
-      MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
         (fun k => (e k : E × E → E × E)) eInf ∧
       ∃ ε : ℝ, 0 < ε ∧ ε < min δ δInf ∧
         eInf.symm '' Metric.closedBall (0 : E × E) ε ⊆ Metric.ball 0 qInf ∧
         (∀ᶠ k in Filter.atTop, MapsTo (e k).symm (Metric.closedBall 0 ε) (Metric.ball 0 qInf)) ∧
-        MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) ε)
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) ε)
           (fun k => ((e k).symm : E × E → E × E)) eInf.symm := by
   obtain ⟨q, δ, η, Φ, e, hq, hqWide, hδ, hη, hstage⟩ :=
     exists_uniform_chart_diagonal_inverse_of_metric_convergence g hEnorm c hr hrR
@@ -197,9 +197,9 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
     fun z hz => hinnerR z (hUrMid hz)
   have hBInfC : ContDiffOn ℝ ∞ BInf (Metric.ball (0 : E) r) :=
     (hB.mono hUsub).congr (fun z hz => hinnerU hz)
-  have hconvSmall : MapCInfConvergenceOnCompacts (Metric.ball (0 : E) r)
+  have hconvSmall : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) r)
       (fun k => (c k).metric (g k)) B := fun K hK hKU => hconv K hK (hKU.trans hUsub)
-  have hconvInner : MapCInfConvergenceOnCompacts (Metric.ball (0 : E) r)
+  have hconvInner : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) r)
       (fun k => (c k).metric (g k)) BInf :=
     hconvSmall.congr Metric.isOpen_ball (fun _ _ _ => rfl) hinnerU
   have hco : ∀ k z, z ∈ Metric.ball (0 : E) r → IsCoercive ((c k).metric (g k) z) :=
@@ -215,7 +215,7 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
   have hqInfSubset : Metric.ball (0 : E × E) qInf ⊆ Metric.closedBall 0 qInf :=
     Metric.ball_subset_closedBall
   obtain ⟨hforward, ε, hε, hεlt, hInfMap, hstageMap, hinvConv⟩ :=
-    exists_metricSpray_diagonal_inverse_convergence Metric.isOpen_ball hsmooth hBInfC hco hcoInf
+    Exponential.NormalCoordinates.exists_metricSpray_diagonal_inverse_convergence Metric.isOpen_ball hsmooth hBInfC hco hcoInf
       hconvInner (show (0 : ℝ) < qInf from hqInf) hqInfLt hδ hδInf
       (fun k z hz => ⟨(hstage k).2.2.2.2.2.2.2.2.1 z (hqSubset hz),
         (hstage k).2.2.2.2.2.2.2.2.2.1 z (hqSubset hz)⟩)
@@ -228,7 +228,7 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
     hqInf, hqInfLt, hδInf, hEtaInf, hsourceInf, htargetInf, hInfC, hInvC,
     hdiagInf, happroxInf, hforward, ε, hε, hεlt, hInfMap, hstageMap, hinvConv⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
 end
 
@@ -236,11 +236,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.NormalBall DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -265,7 +265,7 @@ theorem exists_recentered_chart_diagonal_inverse_convergence
     (hBsymm : ∀ z ∈ Metric.ball (0 : E) R, ∀ v w : E, B z v w = B z w v)
     (hBell : ∀ z ∈ Metric.ball (0 : E) R, ∀ v : E,
       (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2)
-    (hconv : MapCInfConvergenceOnCompacts (Metric.ball (0 : E) R)
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) R)
       (fun k => (c k).metric (g k)) B) :
     let hr8 : 0 < 8 * r := by positivity
     let hball : ∀ k, Metric.ball a (8 * r) ⊆ Metric.ball (0 : E) (c k).radius :=
@@ -292,7 +292,7 @@ theorem exists_recentered_chart_diagonal_inverse_convergence
           (e k z).2 ∈ Metric.ball (0 : E) (cc k).radius) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ k z 0 = z) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q,
-          IsIntegralCurveOn (Φ k z) (fun _ => MetricKoszul.metricSpray ((cc k).metric (g k)))
+          IsIntegralCurveOn (Φ k z) (fun _ => Geodesic.Equation.MetricSpray.metricSpray ((cc k).metric (g k)))
             (Icc 0 1)) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (0 : ℝ) 1,
           (Φ k z t).1 ∈ Metric.ball (0 : E) r) ∧
@@ -308,12 +308,12 @@ theorem exists_recentered_chart_diagonal_inverse_convergence
         (x, x) ∈ eInf.target ∧ eInf.symm (x, x) = (x, 0)) ∧
       ApproximatesLinearOn (eInf.symm : E × E → E × E)
         ((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E)) eInf.target etaInf ∧
-      MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
         (fun k => (e k : E × E → E × E)) eInf ∧
       ∃ ε : ℝ, 0 < ε ∧ ε < min δ δInf ∧
         eInf.symm '' Metric.closedBall (0 : E × E) ε ⊆ Metric.ball 0 qInf ∧
         (∀ᶠ k in Filter.atTop, MapsTo (e k).symm (Metric.closedBall 0 ε) (Metric.ball 0 qInf)) ∧
-        MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) ε)
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) ε)
           (fun k => ((e k).symm : E × E → E × E)) eInf.symm := by
   intro hr8 hball cc
   have hccconv := NormalBallChart.metric_recenter_convergence g c a hr8 hball hchart
@@ -332,7 +332,7 @@ theorem exists_recentered_chart_diagonal_inverse_convergence
     (fun z hz => hBsymm (a + z) (hmap hz))
     (fun z hz => hBell (a + z) (hmap hz)) hccconv
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
 end
 
@@ -340,11 +340,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.NormalBall DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -366,7 +366,7 @@ theorem exists_recentered_diagonal_inverse_convergence_of_metric_convergence
     (hell : ∀ k, (c k).MetricEquivOn (g k) (Metric.ball (0 : E) R))
     {B : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ContDiffOn ℝ ∞ B (Metric.ball (0 : E) R))
-    (hconv : MapCInfConvergenceOnCompacts (Metric.ball (0 : E) R)
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) R)
       (fun k => (c k).metric (g k)) B) :
     let hr8 : 0 < 8 * r := by positivity
     let hball : ∀ k, Metric.ball a (8 * r) ⊆ Metric.ball (0 : E) (c k).radius :=
@@ -393,7 +393,7 @@ theorem exists_recentered_diagonal_inverse_convergence_of_metric_convergence
           (e k z).2 ∈ Metric.ball (0 : E) (cc k).radius) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ k z 0 = z) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q,
-          IsIntegralCurveOn (Φ k z) (fun _ => MetricKoszul.metricSpray ((cc k).metric (g k)))
+          IsIntegralCurveOn (Φ k z) (fun _ => Geodesic.Equation.MetricSpray.metricSpray ((cc k).metric (g k)))
             (Icc 0 1)) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (0 : ℝ) 1,
           (Φ k z t).1 ∈ Metric.ball (0 : E) r) ∧
@@ -409,17 +409,17 @@ theorem exists_recentered_diagonal_inverse_convergence_of_metric_convergence
         (x, x) ∈ eInf.target ∧ eInf.symm (x, x) = (x, 0)) ∧
       ApproximatesLinearOn (eInf.symm : E × E → E × E)
         ((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E)) eInf.target etaInf ∧
-      MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
         (fun k => (e k : E × E → E × E)) eInf ∧
       ∃ ε : ℝ, 0 < ε ∧ ε < min δ δInf ∧
         eInf.symm '' Metric.closedBall (0 : E × E) ε ⊆ Metric.ball 0 qInf ∧
         (∀ᶠ k in Filter.atTop, MapsTo (e k).symm (Metric.closedBall 0 ε) (Metric.ball 0 qInf)) ∧
-        MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) ε)
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) ε)
           (fun k => ((e k).symm : E × E → E × E)) eInf.symm := by
   obtain ⟨hBsymm, hBell⟩ := NormalBallChart.metric_limit_symmetric_and_bounds g c hell hconv
   exact exists_recentered_chart_diagonal_inverse_convergence g hEnorm c a hr hchart htranslate
     hell hB hBsymm hBell hconv
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
 end

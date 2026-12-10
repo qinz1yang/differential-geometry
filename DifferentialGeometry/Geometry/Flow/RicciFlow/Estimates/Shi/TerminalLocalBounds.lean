@@ -7,17 +7,15 @@ public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Estimates.Shi
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -29,7 +27,7 @@ section Flow
 variable [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
 
 theorem curvature_derivative_bound_on_fixed_inner_ball
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b tau K R L : ℝ} (hab : a < b) (htau : 0 < tau) (hK : 0 < K)
     (hR : 0 < R) (hL : 0 < L)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
@@ -67,7 +65,7 @@ theorem curvature_derivative_bound_on_fixed_inner_ball
   exact hcapture (by simpa only [hfull, riemannianClosedBallOf, Set.mem_ofPred_eq] using hy)
 
 theorem exists_local_curvature_derivative_bounds_before_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p : M) :
     ∃ (U : Set M) (c : ℝ) (C : ℕ → ℝ), IsOpen U ∧ p ∈ U ∧
@@ -80,7 +78,7 @@ theorem exists_local_curvature_derivative_bounds_before_terminal
   have hcpt : IsCompact (riemannianClosedBallOf (I := I) h p 1) :=
     hcomplete.closedEBall_isCompact p 1
   obtain ⟨L, K, hL, hK, hmetric, hcurv⟩ :=
-    solution_compact_carrier_metric_curvature_bounds S hS hslab h hcpt
+    Compactness.Metric.solution_compact_carrier_metric_curvature_bounds S hS hslab h hcpt
   have hLp : 0 < L := zero_lt_one.trans_le hL
   let tau := (b - a) / 4
   have htau : 0 < tau := by dsimp [tau]; linarith
@@ -110,7 +108,7 @@ theorem exists_local_curvature_derivative_bounds_before_terminal
     (fun s hs y hy v => (hmetric s hs y hy v).1)
     (fun s hs y hy v => (hmetric s hs y hy v).2)
     (fun s hs y hy => by
-      simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero] using hcurv s hs y hy)
+      simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero] using hcurv s hs y hy)
     m t ⟨by linarith [ht.1], ht.2⟩ x
   change riemannianEDistOf (I := I) h p x ≤ ENNReal.ofReal r
   change riemannianEDistOf (I := I) h p x < ENNReal.ofReal r at hx
@@ -118,4 +116,4 @@ theorem exists_local_curvature_derivative_bounds_before_terminal
 
 end Flow
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Estimates.Shi

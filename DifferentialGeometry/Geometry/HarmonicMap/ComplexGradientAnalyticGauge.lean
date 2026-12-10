@@ -161,9 +161,9 @@ theorem IsMorreyDisk.exists_analytic_complex_gradient_gauge
     apply contDiffOn_pi.mpr
     intro k
     let xk : ℂ → ℝ := fun q =>
-      DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E k (X q)
+      DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E k (X q)
     have hxk : ContDiffOn ℝ ∞ xk (ball a R) :=
-      (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E k).contDiff.comp_contDiffOn hX
+      (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E k).contDiff.comp_contDiffOn hX
     have hd := hxk.fderiv_of_isOpen (m := ∞) isOpen_ball (by simp)
     have hd1 := hd.clm_apply (contDiffOn_const (c := (1 : ℂ)))
     have hdI := hd.clm_apply (contDiffOn_const (c := Complex.I))

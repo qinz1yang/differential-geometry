@@ -13,7 +13,7 @@ noncomputable section
 open Module Function
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -117,4 +117,4 @@ theorem exists_invariantAxis_integerCovector
     refine ⟨(N : ℤ) * m, ?_⟩
     simp only [smul_apply, smul_eq_mul, hm, Int.cast_mul, Int.cast_natCast]
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

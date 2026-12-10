@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.Attachment.Union
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.Attachment
 

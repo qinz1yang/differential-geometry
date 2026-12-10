@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Metric
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -55,7 +55,7 @@ private theorem chartBasisVecFiber_eq_chartInverse_mfderiv
     simpa only [extChartAt_source] using (extChartAt I α).map_target (interior_subset hz)
   rw [chartBasisVecFiber, TangentBundle.symmL_trivializationAt hsource,
     (extChartAt I α).right_inv (interior_subset hz), mfderivWithin_of_mem_nhds hrange,
-    chartModelBasis_apply]
+    Analysis.Multilinear.Coordinates.chartModelBasis_apply]
   have hlinD : mfderiv 𝓘(ℝ, EuclN) 𝓘(ℝ, E)
       (toEuclidean (E := E)).symm y =
       (toEuclidean (E := E)).symm.toContinuousLinearMap := by
@@ -76,7 +76,7 @@ theorem chartGramMatrix_pullback
     (α : M) {y : EuclN}
     (hy : y ∈ toEuclidean (E := E) '' interior (extChartAt I α).target)
     (i j : Fin (Module.finrank ℝ E)) :
-    chartGramMatrix (I := I) (g.pullback f hf himm) α
+    Coordinates.chartGramMatrix (I := I) (g.pullback f hf himm) α
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) i j =
       pullbackMetricCoefficients g
         (fun z => f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) y
@@ -95,7 +95,7 @@ theorem chartGramMatrix_pullback
       ((mdifferentiableAt_iff_differentiableAt.mpr (toEuclidean (E := E)).symm.differentiableAt))
   have hcomp := mfderiv_comp (I := 𝓘(ℝ, EuclN)) (I' := I) (I'' := J) y
     (hf.mdifferentiableAt (by simp)) hc
-  rw [chartGramMatrix_apply, SmoothRiemannianMetric.pullback_inner,
+  rw [Coordinates.chartGramMatrix_apply, SmoothRiemannianMetric.pullback_inner,
     chartBasisVecFiber_eq_chartInverse_mfderiv α hy i,
     chartBasisVecFiber_eq_chartInverse_mfderiv α hy j,
     pullbackMetricCoefficients_apply]

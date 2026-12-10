@@ -57,9 +57,8 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -67,7 +66,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance terminalTrichotomyReductionTopology : TopologicalSpace F.M := F.topology
 local instance terminalTrichotomyReductionCharted : ChartedSpace H F.M := F.charted
@@ -131,12 +130,12 @@ theorem exists_null_plane_of_terminalSurfaceProduct
   · rw [hAA, hBB, hAB, zero_pow (by decide : 2 ≠ 0), sub_zero, mul_one]
     exact (P.h).pos y v hv
   · let gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (P.S × ℝ) :=
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (UniversalCover.liftedMetric (I := I) (F.S.metric 0)) P.Phi
     have hgP : ∀ (y' : P.S) (s' : ℝ) (v' w' : TangentSpace (𝓡 2) y') (a' c' : ℝ),
         gP.inner (y', s') (v', a') (w', c') = P.h.inner y' v' w' + a' * c' := by
       intro y' s' v' w' a' c'
-      exact (Diffeomorph.pullbackMetricCross_inner
+      exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
         (UniversalCover.liftedMetric (I := I) (F.S.metric 0)) P.Phi
         (y', s') (v', a') (w', c')).trans (P.product y' s' v' w' a' c')
     have hprodRm := metricRm04At_product_real_of_inner_eq P.h gP hgP y 0
@@ -158,7 +157,7 @@ theorem exists_null_plane_of_terminalSurfaceProduct
       (v, 0) (0, 1) (0, 1) (v, 0)
     have hlift := UniversalCover.metricRm_lifted (I := I) (F.S.metric 0) (P.Phi p)
       a b b a
-    simpa only [metricRm04StandardAt_apply, SolutionFamily.family, SolutionFamily.rm04,
+    simpa only [metricRm04StandardAt_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using hlift.symm.trans (hpull.symm.trans hzero)
 
 theorem exists_positive_curvature_plane_of_terminalSurfaceProduct
@@ -211,16 +210,16 @@ theorem exists_positive_curvature_plane_of_terminalSurfaceProduct
     simpa only [a, b, p, mul_zero, add_zero] using hh
   refine ⟨x, a, b, ?_, ?_⟩
   · rw [hAA, hBB, hAB]
-    simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using
-      Geometry.Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
+    simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] using
+      DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
         (I := 𝓡 2) (M := P.S) P.h y v w hfli
   · let gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (P.S × ℝ) :=
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (UniversalCover.liftedMetric (I := I) (F.S.metric 0)) P.Phi
     have hgP : ∀ (y' : P.S) (s' : ℝ) (v' w' : TangentSpace (𝓡 2) y') (a' c' : ℝ),
         gP.inner (y', s') (v', a') (w', c') = P.h.inner y' v' w' + a' * c' := by
       intro y' s' v' w' a' c'
-      exact (Diffeomorph.pullbackMetricCross_inner
+      exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
         (UniversalCover.liftedMetric (I := I) (F.S.metric 0)) P.Phi
         (y', s') (v', a') (w', c')).trans (P.product y' s' v' w' a' c')
     have hprodRm := metricRm04At_product_real_of_inner_eq P.h gP hgP y 0
@@ -272,9 +271,9 @@ theorem not_hasPositiveSectionalCurvature_of_terminalSurfaceProduct
   intro hpos
   obtain ⟨x, a, b, hgram, hnull⟩ := exists_null_plane_of_terminalSurfaceProduct F P
   have hpair : LinearIndependent ℝ ![a, b] :=
-    Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    DifferentialGeometry.Geometry.Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       (I := I) (M := F.M) (F.S.metric 0) x a b
-      (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram)
+      (by simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] using hgram)
   exact (ne_of_gt (hpos x a b hpair)) hnull
 
 theorem not_hasPositiveSectionalCurvature_of_nonempty_terminalSurfaceProduct
@@ -291,7 +290,7 @@ theorem not_terminal_flat_of_terminalSurfaceProduct
   have hrm : F.S.rm04 0 x = 0 := by
     have h := hflat x
     rw [PointedFlowData.rmNormSq] at h
-    exact (Tensor0SBundle.normSq0S_eq_zero_iff (I := I) (F.S.metric 0) x 4
+    exact (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff (I := I) (F.S.metric 0) x 4
       (F.S.rm04 0 x)).mp h
   rw [hrm] at hpos
   simp at hpos
@@ -319,7 +318,7 @@ theorem not_hasPositiveSectionalCurvature_of_terminal_flat
     have hrm : F.S.rm04 0 F.basepoint = 0 := by
       have h := hflat F.basepoint
       rw [PointedFlowData.rmNormSq] at h
-      exact (Tensor0SBundle.normSq0S_eq_zero_iff (I := I) (F.S.metric 0) F.basepoint 4
+      exact (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff (I := I) (F.S.metric 0) F.basepoint 4
         (F.S.rm04 0 F.basepoint)).mp h
     rw [metricRm04StandardAt_apply]
     rw [show metricRm04At (I := I) (M := F.M) (F.S.metric 0) F.basepoint =
@@ -375,7 +374,7 @@ theorem terminalCurvatureDichotomy_of_terminalNullPlaneSplitting {kappa : ℝ}
   have hnotAll : ¬ ∀ x : F.M,
       CurvatureOperatorPositiveAt (I := I) (M := F.M) (F.S.metric 0) x :=
     fun h => hnotpos
-      ((hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+      ((DifferentialGeometry.Geometry.Compactness.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
         (I := I) (M := F.M) (F.S.metric 0) hdim).mpr h)
   have hnonneg : ∀ x : F.M,
       metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
@@ -387,9 +386,9 @@ theorem terminalCurvatureDichotomy_of_terminalNullPlaneSplitting {kappa : ℝ}
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
     have h := hK.nonnegativeCurvatureOperator 0 h0 x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   obtain ⟨x, a, b, hgram, hsec⟩ :=
-    exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
+    DifferentialGeometry.Geometry.Compactness.exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
       (F.S.metric 0) hdim hnonneg hnotAll
   exact hsplit x a b hgram hsec
 

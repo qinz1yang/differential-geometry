@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -27,18 +26,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def chartInnerOnE (g : SmoothRiemannianMetric I M) (α : M)
     (Y Z : Π x : M, TangentSpace I x) (y : E) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (chartESectionRepr (I := I) α Y ((extChartAt I α).symm y))) i *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (chartESectionRepr (I := I) α Z ((extChartAt I α).symm y))) j *
-        chartGramOnE (I := I) g α i j y
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j y
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartInnerOnE_def
@@ -47,11 +44,11 @@ omit [NeZero (Module.finrank ℝ E)] in
     chartInnerOnE (I := I) g α Y Z y =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Y ((extChartAt I α).symm y))) i *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Z ((extChartAt I α).symm y))) j *
-            chartGramOnE (I := I) g α i j y := rfl
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j y := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartInnerOnE_eq_g_inner
@@ -66,10 +63,10 @@ lemma chartInnerOnE_eq_g_inner
   have hb_inv : (extChartAt I α).symm (extChartAt I α b) = b :=
     (extChartAt I α).left_inv hb_source
   have hG : ∀ i j : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α i j (extChartAt I α b) =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α b) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j := by
     intro i j
-    unfold chartGramOnE
+    unfold DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE
     rw [hb_inv]
   have hYrepr : chartESectionRepr (I := I) α Y
       ((extChartAt I α).symm (extChartAt I α b)) =
@@ -89,11 +86,11 @@ lemma chartGramOnE_differentiableAt_int
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
     {y : E} (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartGramOnE (I := I) g α i j) y := by
-  have hcd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
+    DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y := by
+  have hcd : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
       (extChartAt I α).target :=
-    chartGramOnE_contDiffOn (I := I) g α i j
-  have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g α i j
+  have hcd_int : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
       (interior (extChartAt I α).target) :=
     hcd.mono interior_subset
   have hop_int : IsOpen (interior (extChartAt I α).target) := isOpen_interior
@@ -121,7 +118,7 @@ private lemma chartInnerOnE_eventuallyEq
 private def chartReprComp
     (α : M) (Y : Π x : M, TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
-  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
       (chartESectionRepr (I := I) α Y ((extChartAt I α).symm y))) i
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -129,7 +126,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     (α : M) (Y : Π x : M, TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) (y : E) :
     chartReprComp (I := I) α Y i y =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (chartESectionRepr (I := I) α Y ((extChartAt I α).symm y))) i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -144,7 +141,7 @@ private lemma chartReprComp_differentiableAt
       (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
       (extChartAt I α x) :=
     differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hY
-  exact (LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i)).differentiableAt.comp (extChartAt I α x) hY_pull
+  exact (LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i)).differentiableAt.comp (extChartAt I α x) hY_pull
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartReprComp_fderiv_apply
@@ -153,12 +150,12 @@ private lemma chartReprComp_fderiv_apply
     (hY : MDiffAt (T% Y) x)
     (i : Fin (Module.finrank ℝ E)) (w : E) :
     fderiv ℝ (chartReprComp (I := I) α Y i) (extChartAt I α x) w =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (fderiv ℝ (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
             (extChartAt I α x) w)) i := by
   classical
   set fE : E → E := chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm
-  set ci : E →L[ℝ] ℝ := ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
+  set ci : E →L[ℝ] ℝ := ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
   have hfun : chartReprComp (I := I) α Y i = ci ∘ fE := rfl
   have hfE_diff : DifferentiableAt ℝ fE (extChartAt I α x) :=
     differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hY
@@ -181,14 +178,14 @@ private lemma chartInnerOnE_summand_differentiableAt
     DifferentiableAt ℝ
       (fun y => chartReprComp (I := I) α Y i y *
                   chartReprComp (I := I) α Z j y *
-                  chartGramOnE (I := I) g α i j y) (extChartAt I α x) := by
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j y) (extChartAt I α x) := by
   have hYi : DifferentiableAt ℝ (chartReprComp (I := I) α Y i)
       (extChartAt I α x) :=
     chartReprComp_differentiableAt (I := I) α Y hx hY i
   have hZj : DifferentiableAt ℝ (chartReprComp (I := I) α Z j)
       (extChartAt I α x) :=
     chartReprComp_differentiableAt (I := I) α Z hx hZ j
-  have hG : DifferentiableAt ℝ (chartGramOnE (I := I) g α i j)
+  have hG : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
       (extChartAt I α x) :=
     chartGramOnE_differentiableAt_int (I := I) g α i j
       (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx)
@@ -219,17 +216,17 @@ private lemma chartInnerOnE_summand_fderiv_apply
     fderiv ℝ
         (fun y => chartReprComp (I := I) α Y i y *
                     chartReprComp (I := I) α Z j y *
-                    chartGramOnE (I := I) g α i j y)
+                    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j y)
         (extChartAt I α x) w =
       fderiv ℝ (chartReprComp (I := I) α Y i) (extChartAt I α x) w *
           chartReprComp (I := I) α Z j (extChartAt I α x) *
-          chartGramOnE (I := I) g α i j (extChartAt I α x) +
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) +
         chartReprComp (I := I) α Y i (extChartAt I α x) *
           fderiv ℝ (chartReprComp (I := I) α Z j) (extChartAt I α x) w *
-          chartGramOnE (I := I) g α i j (extChartAt I α x) +
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) +
         chartReprComp (I := I) α Y i (extChartAt I α x) *
           chartReprComp (I := I) α Z j (extChartAt I α x) *
-          fderiv ℝ (chartGramOnE (I := I) g α i j) (extChartAt I α x) w := by
+          fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) (extChartAt I α x) w := by
   classical
   have hYi : DifferentiableAt ℝ (chartReprComp (I := I) α Y i)
       (extChartAt I α x) :=
@@ -237,14 +234,14 @@ private lemma chartInnerOnE_summand_fderiv_apply
   have hZj : DifferentiableAt ℝ (chartReprComp (I := I) α Z j)
       (extChartAt I α x) :=
     chartReprComp_differentiableAt (I := I) α Z hx hZ j
-  have hG : DifferentiableAt ℝ (chartGramOnE (I := I) g α i j)
+  have hG : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
       (extChartAt I α x) :=
     chartGramOnE_differentiableAt_int (I := I) g α i j
       (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx)
   set y₀ : E := extChartAt I α x
   set u : E → ℝ := chartReprComp (I := I) α Y i
   set v : E → ℝ := chartReprComp (I := I) α Z j
-  set ggij : E → ℝ := chartGramOnE (I := I) g α i j
+  set ggij : E → ℝ := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j
   have huv : DifferentiableAt ℝ (fun y => u y * v y) y₀ := hYi.mul hZj
   have hfd_uv_g :
       fderiv ℝ (fun y => (u y * v y) * ggij y) y₀ =
@@ -257,7 +254,7 @@ private lemma chartInnerOnE_summand_fderiv_apply
     fderiv_fun_mul hYi hZj
   rw [show (fun y : E => chartReprComp (I := I) α Y i y *
                   chartReprComp (I := I) α Z j y *
-                  chartGramOnE (I := I) g α i j y) =
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j y) =
       (fun y : E => (u y * v y) * ggij y) from rfl]
   rw [hfd_uv_g]
   rw [add_apply, smul_apply,
@@ -279,20 +276,20 @@ private lemma chartInnerOnE_fderiv_apply
         ∑ j : Fin (Module.finrank ℝ E),
           (fderiv ℝ (chartReprComp (I := I) α Y i) (extChartAt I α x) w *
               chartReprComp (I := I) α Z j (extChartAt I α x) *
-              chartGramOnE (I := I) g α i j (extChartAt I α x) +
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) +
             chartReprComp (I := I) α Y i (extChartAt I α x) *
               fderiv ℝ (chartReprComp (I := I) α Z j) (extChartAt I α x) w *
-              chartGramOnE (I := I) g α i j (extChartAt I α x) +
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) +
             chartReprComp (I := I) α Y i (extChartAt I α x) *
               chartReprComp (I := I) α Z j (extChartAt I α x) *
-              fderiv ℝ (chartGramOnE (I := I) g α i j) (extChartAt I α x) w) := by
+              fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) (extChartAt I α x) w) := by
   classical
   have hF_eq : chartInnerOnE (I := I) g α Y Z =
       (fun y => ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           chartReprComp (I := I) α Y i y *
             chartReprComp (I := I) α Z j y *
-              chartGramOnE (I := I) g α i j y) := by
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j y) := by
     funext y
     unfold chartInnerOnE chartReprComp
     rfl
@@ -366,19 +363,19 @@ private lemma fderiv_chartGramOnE_apply_eq_partialDeriv_sum
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
     {y₀ : E} (w : E) :
-    fderiv ℝ (chartGramOnE (I := I) g α i j) y₀ w =
+    fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y₀ w =
       ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) k *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y₀ := by
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w) k *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y₀ := by
   classical
   have hw_decomp : w =
       ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) k • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k :=
-    (Module.Basis.sum_repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) w).symm
-  rw [show (fderiv ℝ (chartGramOnE (I := I) g α i j) y₀) w =
-        (fderiv ℝ (chartGramOnE (I := I) g α i j) y₀)
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w) k • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k :=
+    (Module.Basis.sum_repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) w).symm
+  rw [show (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y₀) w =
+        (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y₀)
           (∑ k : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) k • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) from by
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w) k • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) from by
     rw [← hw_decomp]]
   rw [map_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -389,13 +386,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma christoffelCorrection_repr_apply
     (g : SmoothRiemannianMetric I M) (α : M) (x : M) (Y : E)
     (v : TangentSpace I x) (i : Fin (Module.finrank ℝ E)) :
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (christoffelCorrection (I := I) g α x Y v)) i =
       ∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y) l *
-            chartChristoffel (I := I) g α k l i (extChartAt I α x) := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y) l *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α k l i (extChartAt I α x) := by
   classical
   rw [christoffelCorrection_apply]
   rw [map_sum]
@@ -431,32 +428,32 @@ private lemma mfderiv_g_inner_chart_expand
     (mfderiv I 𝓘(ℝ) (fun b => g.inner b (Y b) (Z b)) x) v =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (fderiv ℝ
                 (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
                 (extChartAt I α x) (trivToE (I := I) α x v))) i *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (chartESectionRepr (I := I) α Z x)) j *
-              chartGramOnE (I := I) g α i j (extChartAt I α x) +
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) +
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Y x)) i *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (fderiv ℝ
                   (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
                   (extChartAt I α x) (trivToE (I := I) α x v))) j *
-              chartGramOnE (I := I) g α i j (extChartAt I α x) +
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) +
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Y x)) i *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (chartESectionRepr (I := I) α Z x)) j *
               (∑ k : Fin (Module.finrank ℝ E),
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
                   ((∑ l : Fin (Module.finrank ℝ E),
-                      chartChristoffel (I := I) g α k i l (extChartAt I α x) *
-                        chartGramOnE (I := I) g α l j (extChartAt I α x)) +
+                      ChartBridge.Christoffel.chartChristoffel (I := I) g α k i l (extChartAt I α x) *
+                        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j (extChartAt I α x)) +
                   (∑ l : Fin (Module.finrank ℝ E),
-                      chartChristoffel (I := I) g α k j l (extChartAt I α x) *
-                        chartGramOnE (I := I) g α l i (extChartAt I α x))))) := by
+                      ChartBridge.Christoffel.chartChristoffel (I := I) g α k j l (extChartAt I α x) *
+                        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i (extChartAt I α x))))) := by
   classical
   have hx_source : x ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hx
@@ -470,17 +467,17 @@ private lemma mfderiv_g_inner_chart_expand
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun j _ => ?_)
   have hreprY : chartReprComp (I := I) α Y i (extChartAt I α x) =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (chartESectionRepr (I := I) α Y x)) i := by
     unfold chartReprComp; rw [hxinv]
   have hreprZ : chartReprComp (I := I) α Z j (extChartAt I α x) =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (chartESectionRepr (I := I) α Z x)) j := by
     unfold chartReprComp; rw [hxinv]
   have hfderivY :
       fderiv ℝ (chartReprComp (I := I) α Y i) (extChartAt I α x)
         (trivToE (I := I) α x v) =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (fderiv ℝ
             (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
             (extChartAt I α x) (trivToE (I := I) α x v))) i :=
@@ -488,7 +485,7 @@ private lemma mfderiv_g_inner_chart_expand
   have hfderivZ :
       fderiv ℝ (chartReprComp (I := I) α Z j) (extChartAt I α x)
         (trivToE (I := I) α x v) =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (fderiv ℝ
             (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
             (extChartAt I α x) (trivToE (I := I) α x v))) j :=
@@ -497,17 +494,17 @@ private lemma mfderiv_g_inner_chart_expand
   rw [fderiv_chartGramOnE_apply_eq_partialDeriv_sum (I := I) (y₀ := extChartAt I α x) g α i j
     (trivToE (I := I) α x v)]
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
           (extChartAt I α x)) =
     ∑ k : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
         ((∑ l : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α k i l (extChartAt I α x) *
-              chartGramOnE (I := I) g α l j (extChartAt I α x)) +
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α k i l (extChartAt I α x) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j (extChartAt I α x)) +
         (∑ l : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α k j l (extChartAt I α x) *
-              chartGramOnE (I := I) g α l i (extChartAt I α x))) from by
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α k j l (extChartAt I α x) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i (extChartAt I α x))) from by
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) g α i j k
       hx_int]]
@@ -520,19 +517,19 @@ private lemma g_inner_chartLeviCivita_Y_Z_expand
     g.inner x (chartLeviCivita (I := I) g α Y x v) (Z x) =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          ( ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ( ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (fderiv ℝ
                   (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
                   (extChartAt I α x) (trivToE (I := I) α x v))) i +
             ∑ k : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                     (chartESectionRepr (I := I) α Y x)) l *
-                  chartChristoffel (I := I) g α k l i (extChartAt I α x) ) *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                  ChartBridge.Christoffel.chartChristoffel (I := I) g α k l i (extChartAt I α x) ) *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (chartESectionRepr (I := I) α Z x)) j *
-            chartGramOnE (I := I) g α i j (extChartAt I α x) := by
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) := by
   classical
   have hx_source : x ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hx
@@ -569,17 +566,17 @@ private lemma g_inner_chartLeviCivita_Y_Z_expand
           christoffelCorrection (I := I) g α x
             (chartESectionRepr (I := I) α Y x) v) from
     (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base _]
-  rw [show ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+  rw [show ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (fderiv ℝ
           (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
           (extChartAt I α x) (trivToE (I := I) α x v) +
           christoffelCorrection (I := I) g α x
             (chartESectionRepr (I := I) α Y x) v)) i =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (fderiv ℝ
               (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v))) i +
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (christoffelCorrection (I := I) g α x
               (chartESectionRepr (I := I) α Y x) v)) i from by
     rw [map_add]; rfl]
@@ -594,19 +591,19 @@ private lemma g_inner_Y_chartLeviCivita_Z_expand
     g.inner x (Y x) (chartLeviCivita (I := I) g α Z x v) =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Y x)) i *
-            ( ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ( ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                   (fderiv ℝ
                     (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
                     (extChartAt I α x) (trivToE (I := I) α x v))) j +
               ∑ k : Fin (Module.finrank ℝ E),
                 ∑ l : Fin (Module.finrank ℝ E),
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
-                    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+                    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                       (chartESectionRepr (I := I) α Z x)) l *
-                    chartChristoffel (I := I) g α k l j (extChartAt I α x) ) *
-            chartGramOnE (I := I) g α i j (extChartAt I α x) := by
+                    ChartBridge.Christoffel.chartChristoffel (I := I) g α k l j (extChartAt I α x) ) *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) := by
   classical
   have hx_source : x ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hx
@@ -643,17 +640,17 @@ private lemma g_inner_Y_chartLeviCivita_Z_expand
           christoffelCorrection (I := I) g α x
             (chartESectionRepr (I := I) α Z x) v) from
     (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base _]
-  rw [show ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+  rw [show ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (fderiv ℝ
           (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
           (extChartAt I α x) (trivToE (I := I) α x v) +
           christoffelCorrection (I := I) g α x
             (chartESectionRepr (I := I) α Z x) v)) j =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (fderiv ℝ
               (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v))) j +
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (christoffelCorrection (I := I) g α x
               (chartESectionRepr (I := I) α Z x) v)) j from by
     rw [map_add]; rfl]
@@ -863,36 +860,36 @@ theorem chartLeviCivita_isMetricCompatibleOn
   set n := Module.finrank ℝ E with hn
   have hRHS_Y_distr :
     (∑ i : Fin n, ∑ j : Fin n,
-        ( ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ( ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (fderiv ℝ
                 (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
                 (extChartAt I α x) (trivToE (I := I) α x v))) i +
           ∑ k : Fin n,
             ∑ l : Fin n,
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                   (chartESectionRepr (I := I) α Y x)) l *
-                chartChristoffel (I := I) g α k l i (extChartAt I α x) ) *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                ChartBridge.Christoffel.chartChristoffel (I := I) g α k l i (extChartAt I α x) ) *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Z x)) j *
-          chartGramOnE (I := I) g α i j (extChartAt I α x)) =
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x)) =
     (∑ i : Fin n, ∑ j : Fin n,
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (fderiv ℝ
               (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v))) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Z x)) j *
-          chartGramOnE (I := I) g α i j (extChartAt I α x)) +
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x)) +
     (∑ i : Fin n, ∑ j : Fin n,
         (∑ k : Fin n, ∑ l : Fin n,
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Y x)) l *
-            chartChristoffel (I := I) g α k l i (extChartAt I α x)) *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α k l i (extChartAt I α x)) *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Z x)) j *
-          chartGramOnE (I := I) g α i j (extChartAt I α x)) := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x)) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [← Finset.sum_add_distrib]
@@ -900,36 +897,36 @@ theorem chartLeviCivita_isMetricCompatibleOn
     rw [add_mul, add_mul]
   have hRHS_Z_distr :
     (∑ i : Fin n, ∑ j : Fin n,
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Y x)) i *
-          ( ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ( ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (fderiv ℝ
                   (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
                   (extChartAt I α x) (trivToE (I := I) α x v))) j +
             ∑ k : Fin n,
               ∑ l : Fin n,
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                     (chartESectionRepr (I := I) α Z x)) l *
-                  chartChristoffel (I := I) g α k l j (extChartAt I α x) ) *
-          chartGramOnE (I := I) g α i j (extChartAt I α x)) =
+                  ChartBridge.Christoffel.chartChristoffel (I := I) g α k l j (extChartAt I α x) ) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x)) =
     (∑ i : Fin n, ∑ j : Fin n,
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Y x)) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (fderiv ℝ
               (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v))) j *
-          chartGramOnE (I := I) g α i j (extChartAt I α x)) +
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x)) +
     (∑ i : Fin n, ∑ j : Fin n,
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Y x)) i *
           (∑ k : Fin n, ∑ l : Fin n,
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (chartESectionRepr (I := I) α Z x)) l *
-              chartChristoffel (I := I) g α k l j (extChartAt I α x)) *
-          chartGramOnE (I := I) g α i j (extChartAt I α x)) := by
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k l j (extChartAt I α x)) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x)) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [← Finset.sum_add_distrib]
@@ -938,61 +935,61 @@ theorem chartLeviCivita_isMetricCompatibleOn
   rw [hRHS_Y_distr, hRHS_Z_distr]
   have hLHS_split :
     (∑ i : Fin n, ∑ j : Fin n,
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (fderiv ℝ
               (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v))) i *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Z x)) j *
-            chartGramOnE (I := I) g α i j (extChartAt I α x) +
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) +
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Y x)) i *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (fderiv ℝ
                 (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
                 (extChartAt I α x) (trivToE (I := I) α x v))) j *
-            chartGramOnE (I := I) g α i j (extChartAt I α x) +
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x) +
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Y x)) i *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α Z x)) j *
             (∑ k : Fin n,
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
                 ((∑ l : Fin n,
-                    chartChristoffel (I := I) g α k i l (extChartAt I α x) *
-                      chartGramOnE (I := I) g α l j (extChartAt I α x)) +
+                    ChartBridge.Christoffel.chartChristoffel (I := I) g α k i l (extChartAt I α x) *
+                      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j (extChartAt I α x)) +
                 (∑ l : Fin n,
-                    chartChristoffel (I := I) g α k j l (extChartAt I α x) *
-                      chartGramOnE (I := I) g α l i (extChartAt I α x)))))) =
+                    ChartBridge.Christoffel.chartChristoffel (I := I) g α k j l (extChartAt I α x) *
+                      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i (extChartAt I α x)))))) =
     (∑ i : Fin n, ∑ j : Fin n,
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (fderiv ℝ
               (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v))) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Z x)) j *
-          chartGramOnE (I := I) g α i j (extChartAt I α x)) +
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x)) +
     (∑ i : Fin n, ∑ j : Fin n,
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Y x)) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (fderiv ℝ
               (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v))) j *
-          chartGramOnE (I := I) g α i j (extChartAt I α x)) +
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (extChartAt I α x)) +
     (∑ i : Fin n, ∑ j : Fin n,
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Y x)) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (chartESectionRepr (I := I) α Z x)) j *
           (∑ k : Fin n,
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
               ((∑ l : Fin n,
-                  chartChristoffel (I := I) g α k i l (extChartAt I α x) *
-                    chartGramOnE (I := I) g α l j (extChartAt I α x)) +
+                  ChartBridge.Christoffel.chartChristoffel (I := I) g α k i l (extChartAt I α x) *
+                    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j (extChartAt I α x)) +
               (∑ l : Fin n,
-                  chartChristoffel (I := I) g α k j l (extChartAt I α x) *
-                    chartGramOnE (I := I) g α l i (extChartAt I α x))))) := by
+                  ChartBridge.Christoffel.chartChristoffel (I := I) g α k j l (extChartAt I α x) *
+                    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i (extChartAt I α x))))) := by
     rw [← Finset.sum_add_distrib]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -1000,20 +997,20 @@ theorem chartLeviCivita_isMetricCompatibleOn
     rw [← Finset.sum_add_distrib]
   rw [hLHS_split]
   have hGsymm : ∀ a b : Fin n,
-      chartGramOnE (I := I) g α a b (extChartAt I α x) =
-        chartGramOnE (I := I) g α b a (extChartAt I α x) := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b (extChartAt I α x) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α b a (extChartAt I α x) := by
     intro a b
-    exact chartGramOnE_symm (I := I) g α a b (extChartAt I α x)
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g α a b (extChartAt I α x)
   have hmatch :=
     christoffel_match
       (n := n)
-      (B := fun i => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (B := fun i => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (chartESectionRepr (I := I) α Y x)) i)
-      (D := fun j => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (D := fun j => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (chartESectionRepr (I := I) α Z x)) j)
-      (w := fun k => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k)
-      (G := fun a b => chartGramOnE (I := I) g α a b (extChartAt I α x))
-      (Γ := fun a b c => chartChristoffel (I := I) g α a b c (extChartAt I α x))
+      (w := fun k => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k)
+      (G := fun a b => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b (extChartAt I α x))
+      (Γ := fun a b c => ChartBridge.Christoffel.chartChristoffel (I := I) g α a b c (extChartAt I α x))
       hGsymm
   linear_combination hmatch
 

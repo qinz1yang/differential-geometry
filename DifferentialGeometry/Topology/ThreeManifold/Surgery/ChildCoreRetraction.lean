@@ -15,7 +15,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 private def productNeckTubeSystem : TubeSystem TubeDomain where
   Index := PUnit
@@ -38,7 +38,7 @@ private theorem mem_puncturedCore_productNeckTubeSystem (z : TubeDomain) :
 private theorem not_pathConnectedSpace_productNeckTubeSystem :
     ¬ PathConnectedSpace ↥productNeckTubeSystem.puncturedCore := by
   intro h
-  let x₀ : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [Sphere, PiLp.norm_single]⟩
+  let x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere, PiLp.norm_single]⟩
   let zpos : ↥productNeckTubeSystem.puncturedCore :=
     ⟨(x₀, ⟨1, by norm_num, by norm_num⟩), by
       rw [mem_puncturedCore_productNeckTubeSystem]
@@ -89,4 +89,4 @@ theorem exists_tubeSystem_nonemptyIndex_not_simplyConnectedSpace_puncturedCore :
   ⟨TubeDomain, inferInstance, productNeckTubeSystem, ⟨⟨PUnit.unit⟩,
     fun _ => not_pathConnectedSpace_productNeckTubeSystem inferInstance⟩⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

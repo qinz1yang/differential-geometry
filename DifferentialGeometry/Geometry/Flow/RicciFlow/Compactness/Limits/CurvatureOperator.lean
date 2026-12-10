@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -23,10 +23,10 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
 def RmPullbackTendsto
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (Φ : PointedCGHMaps (I := I) X (L.atTime 0) subseq) : Prop :=
+    (Φ : Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq) : Prop :=
   letI : TopologicalSpace L.M := L.topology
   letI : ChartedSpace H L.M := L.charted
   letI : IsManifold I ∞ L.M := L.smooth
@@ -55,7 +55,7 @@ namespace SmoothCGHConverges
 
 open DifferentialGeometry.Analysis.Spectral
 
-private theorem iInf_rayleigh_smul_one {a g : ℝ} (hg : 0 < g) :
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.iInf_rayleigh_smul_one {a g : ℝ} (hg : 0 < g) :
     (⨅ v : {v : ℝ // v ≠ 0},
       ⟪(a • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫ /
         ⟪(g • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫) = a / g := by
@@ -72,11 +72,11 @@ private theorem iInf_rayleigh_smul_one {a g : ℝ} (hg : 0 < g) :
   exact le_antisymm ((ciInf_le hbdd ⟨1, one_ne_zero⟩).trans_eq (hf _))
     (@le_ciInf ℝ {v : ℝ // v ≠ 0} _ ⟨⟨1, one_ne_zero⟩⟩ f (a / g) (fun v => by rw [hf v]))
 
-theorem rm_converges
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.rm_converges
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq)
+    (h : Foundations.SmoothCGHConverges (I := I) X L subseq)
     (hdim : Module.finrank Real E = 3) :
     RmPullbackTendsto (I := I) h.spatial.maps := by
   let : TopologicalSpace L.M := L.topology
@@ -129,18 +129,18 @@ theorem rm_converges
     rw [metricRm04StdAt_eq_ricci3 (I := I)
       ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)
       (by change Module.finrank Real E = 3; exact hdim)]
-    simp [DifferentialGeometry.RicciFlow.SolutionFamily.scalar]
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
     rfl
   · rw [metricRm04StdAt_eq_ricci3 (I := I) (L.S.metric t) x
       (by change Module.finrank Real E = 3; exact hdim)]
-    simp [DifferentialGeometry.RicciFlow.SolutionFamily.scalar]
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
     rfl
 
-theorem algebraicCurvatureIdentityQuadraticEval_converges
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.algebraicCurvatureIdentityQuadraticEval_converges
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq) :
+    (h : Foundations.SmoothCGHConverges (I := I) X L subseq) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
     letI : IsManifold I ∞ L.M := L.smooth
@@ -182,11 +182,11 @@ theorem algebraicCurvatureIdentityQuadraticEval_converges
       ((h.metric_converges t ht x (v i) (w j)).mul
         (h.metric_converges t ht x (w i) (v j))))
 
-theorem algebraicCurvatureOperatorQuadraticEval_converges
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.algebraicCurvatureOperatorQuadraticEval_converges
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq)
+    (h : Foundations.SmoothCGHConverges (I := I) X L subseq)
     (hdim : Module.finrank Real E = 3) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
@@ -253,11 +253,11 @@ theorem algebraicCurvatureOperatorQuadraticEval_converges
   exact (tendsto_const_nhds.mul tendsto_const_nhds).mul
     (h.rm_converges hdim t ht x (v i) (w i) (w j) (v j))
 
-theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.leastCurvatureOperatorEigenvalueAt_eventually_lt_add
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq)
+    (h : Foundations.SmoothCGHConverges (I := I) X L subseq)
     (hdim : Module.finrank Real E = 3) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
@@ -319,8 +319,8 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   obtain ⟨c, hidentity, hoperator⟩ :=
     exists_leastCurvatureOperatorEigenvalueAt_rayleigh_minimizer
       (I := I) g x basis horth A
-  let v : Fin 3 → TangentSpace I x := fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).1
-  let w : Fin 3 → TangentSpace I x := fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).2
+  let v : Fin 3 → TangentSpace I x := fun i => basis (Analysis.LinearAlgebra.bivectorIndex3 i).1
+  let w : Fin 3 → TangentSpace I x := fun i => basis (Analysis.LinearAlgebra.bivectorIndex3 i).2
   have hidentity' : algebraicCurvatureIdentityQuadraticEval (I := I) g c v w = 1 := by
     exact hidentity
   have hoperator' : algebraicCurvatureOperatorQuadraticEval (I := I) A c v w =
@@ -415,9 +415,9 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
       ⟪(leastCurvatureOperatorEigenvalueAt (I := I) g x A • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫ /
         ⟪(1 : ℝ →L[ℝ] ℝ) v.1, v.1⟫) =
       leastCurvatureOperatorEigenvalueAt (I := I) g x A := by
-    simpa using iInf_rayleigh_smul_one
+    simpa using Foundations.SmoothCGHConverges.iInf_rayleigh_smul_one
       (a := leastCurvatureOperatorEigenvalueAt (I := I) g x A) (g := 1) zero_lt_one
-  rw [iInf_rayleigh_smul_one (a := operatorSeq k) (g := identitySeq k) hkIdentity,
+  rw [Foundations.SmoothCGHConverges.iInf_rayleigh_smul_one (a := operatorSeq k) (g := identitySeq k) hkIdentity,
     hlim] at hk
   let : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
@@ -454,4 +454,4 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
 
 end SmoothCGHConverges
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits

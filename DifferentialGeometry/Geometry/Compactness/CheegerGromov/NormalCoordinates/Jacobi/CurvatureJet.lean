@@ -12,14 +12,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 open scoped Bundle Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi
+
 
 inductive IntrinsicJacobiJetAtom
   | pathT
@@ -348,8 +348,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def IntrinsicJacobiJetAtom.eval
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -369,17 +369,17 @@ noncomputable def IntrinsicJacobiJetAtom.eval
   | .pathT => varSnd (I := I) f q.1 q.2
   | .pathDt =>
       covSnd (I := I) g f (fun r t => varSnd (I := I) f r t) q.1 q.2
-  | .aJet n => covFstIter (I := I) g f n A q.1 q.2
+  | .aJet n => Comparison.Variation.Covariant.covFstIter (I := I) g f n A q.1 q.2
   | .aTime n =>
       covSnd (I := I) g f
-        (fun r t => covFstIter (I := I) g f n A r t) q.1 q.2
-  | .bJet n => covFstIter (I := I) g f n B q.1 q.2
+        (fun r t => Comparison.Variation.Covariant.covFstIter (I := I) g f n A r t) q.1 q.2
+  | .bJet n => Comparison.Variation.Covariant.covFstIter (I := I) g f n B q.1 q.2
   | .bTime n =>
       covSnd (I := I) g f
-        (fun r t => covFstIter (I := I) g f n B r t) q.1 q.2
+        (fun r t => Comparison.Variation.Covariant.covFstIter (I := I) g f n B r t) q.1 q.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem IntrinsicJacobiJetAtom.path_dt_zero
     [PseudoEMetricSpace M]
@@ -405,18 +405,18 @@ theorem IntrinsicJacobiJetAtom.path_dt_zero
     simpa only [gamma, f, Function.comp_def] using
       (intrinsicLaunch3_smooth (I := I) g hEnorm p u a b).comp hincl
   have hgeo :
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+      DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
         (I := I) g gamma := by
     simpa only [gamma, f, intrinsicLaunch3, zero_smul, add_zero] using
-      intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from u + r • a)
   have hz :=
-    (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+    (Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       (I := I) g gamma t hgamma).2 (hgeo.hasGeodesicEquationAt t)
   simpa only [IntrinsicJacobiJetAtom.eval, f, gamma, covSnd, varSnd] using hz
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem IntrinsicJacobiJetAtom.a_jet_eq_self
     [PseudoEMetricSpace M]
@@ -435,14 +435,14 @@ theorem IntrinsicJacobiJetAtom.a_jet_eq_self
     funext s v
     simp only [fb, fa, intrinsicLaunch3, zero_smul, add_zero]
   change
-    covFstIter (I := I) g fb n
+    Comparison.Variation.Covariant.covFstIter (I := I) g fb n
         (fun s v => varFst (I := I) fb s v) r t =
       intrinsicLaunchJet (I := I) g hEnorm p u a a n (r, t)
   rw [hf]
   exact intrinsicAJet_self (I := I) g hEnorm p u a n (r, t)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem IntrinsicJacobiJetAtom.a_time_eq_self
     [PseudoEMetricSpace M]
@@ -463,7 +463,7 @@ theorem IntrinsicJacobiJetAtom.a_time_eq_self
   change
     covSnd (I := I) g fb
         (fun s v =>
-          covFstIter (I := I) g fb n
+          Comparison.Variation.Covariant.covFstIter (I := I) g fb n
             (fun x y => varFst (I := I) fb x y) s v) r t =
       covSnd (I := I) g fa
         (fun s v =>
@@ -473,8 +473,8 @@ theorem IntrinsicJacobiJetAtom.a_time_eq_self
   funext s v
   exact intrinsicAJet_self (I := I) g hEnorm p u a n (s, v)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem IntrinsicJacobiJetAtom.a_jet_time_zero
     [PseudoEMetricSpace M]
@@ -488,20 +488,20 @@ theorem IntrinsicJacobiJetAtom.a_jet_time_zero
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), t)
   let A : forall s t : Real, TangentSpace I (f s t) := fun s t =>
     varFst (I := I) f s t
-  change covFstIter (I := I) g f n A r 0 = 0
+  change Comparison.Variation.Covariant.covFstIter (I := I) g f n A r 0 = 0
   have hzero : forall s, A s 0 = 0 := by
     intro s
     change varFst (I := I) f s 0 = 0
     unfold varFst
     have hconst : (fun x : Real => f x 0) = fun _ : Real => p := by
       funext x
-      exact intrinsicGeodesic_zero (I := I) g hEnorm p _
+      exact Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p _
     rw [hconst, mfderiv_const]
     rfl
-  exact covFstIter_zero_of (I := I) g f A 0 hzero n r
+  exact Comparison.Variation.Covariant.covFstIter_zero_of (I := I) g f A 0 hzero n r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem IntrinsicJacobiJetAtom.b_jet_time_zero
     [PseudoEMetricSpace M]
@@ -514,8 +514,8 @@ theorem IntrinsicJacobiJetAtom.b_jet_time_zero
   change intrinsicLaunchJet (I := I) g hEnorm p u a b n (r, 0) = 0
   exact intrinsicLaunchJet_time0 (I := I) g hEnorm p u a b n r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def CurvatureJetTerm.eval
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -533,12 +533,12 @@ noncomputable def CurvatureJetTerm.eval
         y.eval g hEnorm p u a b q
   | .scale c x, q => c • x.eval g hEnorm p u a b q
   | .curv k slots, q =>
-      curvOpN (I := I) g k
+      Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k
         (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))
         (fun i => (slots i).eval g hEnorm p u a b q)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem CurvatureJetTerm.eval_le_at
     [PseudoEMetricSpace M]
@@ -552,8 +552,8 @@ theorem CurvatureJetTerm.eval_le_at
     (hcurv : forall (k : Nat) (x : M)
       (v : Fin (k + 3) -> TangentSpace I x),
       Real.sqrt
-          (g.inner x (curvOpN (I := I) g k x v)
-            (curvOpN (I := I) g k x v)) <=
+          (g.inner x (Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k x v)
+            (Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k x v)) <=
         C k * ∏ i, Real.sqrt (g.inner x (v i) (v i)))
     (q : Real × Real)
     (hatom : forall (atom : IntrinsicJacobiJetAtom), P atom ->
@@ -598,7 +598,7 @@ theorem CurvatureJetTerm.eval_le_at
                   (z.eval (I := I) g hEnorm p u a b q)
                   (z.eval (I := I) g hEnorm p u a b q)) := by
           simpa only [CurvatureJetTerm.eval] using
-            Geometry.Riemannian.sqrt_inner_add_le (I := I) g x
+            DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) g x
               (y.eval (I := I) g hEnorm p u a b q)
               (z.eval (I := I) g hEnorm p u a b q)
         _ <= y.majorant C B + z.majorant C B :=
@@ -618,7 +618,7 @@ theorem CurvatureJetTerm.eval_le_at
                 (y.eval (I := I) g hEnorm p u a b q)
                 (y.eval (I := I) g hEnorm p u a b q)) := by
           rw [CurvatureJetTerm.eval.eq_def]
-          exact Geometry.Riemannian.sqrt_inner_smul (I := I) g x c
+          exact DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul (I := I) g x c
             (y.eval (I := I) g hEnorm p u a b q)
         _ <= |c| * y.majorant C B :=
           mul_le_mul_of_nonneg_left (ih hterm) (abs_nonneg c)
@@ -658,8 +658,8 @@ theorem CurvatureJetTerm.eval_le_at
           mul_le_mul_of_nonneg_left hprod (hC k)
         _ = (CurvatureJetTerm.curv k slots).majorant C B := rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem CurvatureJetTerm.eval_le_atoms
     [PseudoEMetricSpace M]
@@ -673,8 +673,8 @@ theorem CurvatureJetTerm.eval_le_atoms
     (hcurv : forall (k : Nat) (x : M)
       (v : Fin (k + 3) -> TangentSpace I x),
       Real.sqrt
-          (g.inner x (curvOpN (I := I) g k x v)
-            (curvOpN (I := I) g k x v)) <=
+          (g.inner x (Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k x v)
+            (Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k x v)) <=
         C k * ∏ i, Real.sqrt (g.inner x (v i) (v i)))
     (hatom : forall (atom : IntrinsicJacobiJetAtom), P atom ->
       forall q : Real × Real,
@@ -697,8 +697,8 @@ theorem CurvatureJetTerm.eval_le_atoms
     (I := I) g hEnorm p u a b C hC B P hcurv q
     (fun atom hatomP => hatom atom hatomP q) term hterm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem CurvatureJetTerm.eval_le_of
     [PseudoEMetricSpace M]
@@ -712,8 +712,8 @@ theorem CurvatureJetTerm.eval_le_of
     (hcurv : forall (k : Nat) (x : M)
       (v : Fin (k + 3) -> TangentSpace I x),
       Real.sqrt
-          (g.inner x (curvOpN (I := I) g k x v)
-            (curvOpN (I := I) g k x v)) <=
+          (g.inner x (Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k x v)
+            (Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k x v)) <=
         C k * ∏ i, Real.sqrt (g.inner x (v i) (v i)))
     (hatom : forall (atom : IntrinsicJacobiJetAtom) (q : Real × Real),
       Real.sqrt
@@ -735,13 +735,13 @@ theorem CurvatureJetTerm.eval_le_of
     hcurv (fun atom _ q => hatom atom q)
     term (CurvatureJetTerm.all_atoms_true term) q
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem CurvatureJetTerm.eval_le_geom
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
-    (hP : BoundedGeometry (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
+    (hP : CheegerGromov.Pointed.Bounds.BoundedGeometry (I := I) P)
     (p : P.M) (u a b : E) (B : IntrinsicJacobiJetAtom -> Real) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -756,12 +756,12 @@ theorem CurvatureJetTerm.eval_le_geom
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     let hEnorm : IsMetricNorm (I := I) (M := P.M) P.metric := by
       intro x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) P.metric x v
     (forall (atom : IntrinsicJacobiJetAtom) (q : Real × Real),
       Real.sqrt
@@ -792,23 +792,23 @@ theorem CurvatureJetTerm.eval_le_geom
     P.riemBundle_cont (I := I)
   let _ : EMetricSpace P.M := P.emetricSpace (I := I)
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let hEnorm : IsMetricNorm (I := I) (M := P.M) P.metric := by
     intro x v
     with_unfolding_all
       exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   dsimp only
   intro hatom term q
   apply CurvatureJetTerm.eval_le_of
     (I := I) P.metric hEnorm p u a b hP.C hP.nonneg B
   · intro k x v
-    exact HasCurvDerivBound.curv_op_n_le (I := I) P (hP.bound k) x v
+    exact CheegerGromov.Pointed.Bounds.HasCurvDerivBound.curv_op_n_le (I := I) P (hP.bound k) x v
   · exact hatom
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 private theorem IntrinsicJacobiJetAtom.eval_smooth
     [PseudoEMetricSpace M]
@@ -872,30 +872,30 @@ private theorem IntrinsicJacobiJetAtom.eval_smooth
       simpa only [IntrinsicJacobiJetAtom.eval, f] using hT
   | pathDt =>
       have hdt :=
-        cov_snd_smooth (I := I) g f
+        Comparison.Variation.Covariant.cov_snd_smooth (I := I) g f
           (fun r t => varSnd (I := I) f r t) hT
       simpa only [IntrinsicJacobiJetAtom.eval, f, covSnd] using hdt
   | aJet n =>
-      have hn := covFstIter_smooth (I := I) g f A hA n
+      have hn := Comparison.Variation.Covariant.covFstIter_smooth (I := I) g f A hA n
       simpa only [IntrinsicJacobiJetAtom.eval, f, A] using hn
   | aTime n =>
-      have hn := covFstIter_smooth (I := I) g f A hA n
+      have hn := Comparison.Variation.Covariant.covFstIter_smooth (I := I) g f A hA n
       have hdn :=
-        cov_snd_smooth (I := I) g f
-          (fun r t => covFstIter (I := I) g f n A r t) hn
+        Comparison.Variation.Covariant.cov_snd_smooth (I := I) g f
+          (fun r t => Comparison.Variation.Covariant.covFstIter (I := I) g f n A r t) hn
       simpa only [IntrinsicJacobiJetAtom.eval, f, A, covSnd] using hdn
   | bJet n =>
-      have hn := covFstIter_smooth (I := I) g f B hB n
+      have hn := Comparison.Variation.Covariant.covFstIter_smooth (I := I) g f B hB n
       simpa only [IntrinsicJacobiJetAtom.eval, f, B] using hn
   | bTime n =>
-      have hn := covFstIter_smooth (I := I) g f B hB n
+      have hn := Comparison.Variation.Covariant.covFstIter_smooth (I := I) g f B hB n
       have hdn :=
-        cov_snd_smooth (I := I) g f
-          (fun r t => covFstIter (I := I) g f n B r t) hn
+        Comparison.Variation.Covariant.cov_snd_smooth (I := I) g f
+          (fun r t => Comparison.Variation.Covariant.covFstIter (I := I) g f n B r t) hn
       simpa only [IntrinsicJacobiJetAtom.eval, f, B, covSnd] using hdn
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 private theorem CurvatureJetTerm.fin_sum_eval
     [PseudoEMetricSpace M]
@@ -923,8 +923,8 @@ private theorem CurvatureJetTerm.fin_sum_eval
           ∑ i, (terms i).eval g hEnorm p u a b q
       rw [Fin.sum_univ_succ, ih]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 private theorem CurvatureJetTerm.eval_launch_smooth
     [PseudoEMetricSpace M]
@@ -984,7 +984,7 @@ private theorem CurvatureJetTerm.eval_launch_smooth
         · convert ihx using 1; rfl
         · convert ihy using 1; rfl
       have hsum :=
-        contMDiff_sum_along (I := I)
+        Connection.ParallelTransport.Derivative.contMDiff_sum_along (I := I)
           (Finset.univ : Finset (Fin 2)) gamma fields hgamma
           (fun i _ => hfields i)
       have hfun :
@@ -1008,15 +1008,15 @@ private theorem CurvatureJetTerm.eval_launch_smooth
           (modelWithCornersSelf Real Real) ∞ (fun _ : Real => c) :=
         contMDiff_const
       convert
-        contMDiff_smul_bundleField_perp (I := I) hgamma hc ih using 1; rfl
+        Comparison.Variation.PerpendicularFrame.contMDiff_smul_bundleField_perp (I := I) hgamma hc ih using 1; rfl
   | curv k slots ih =>
       simpa only [CurvatureJetTerm.eval, gamma] using
-        curvOpN_smoothAlong (I := I) g k gamma
+        Curvature.CurvatureOperator.Derivatives.curvOpN_smoothAlong (I := I) g k gamma
           (fun i r => (slots i).eval g hEnorm p u a b (r, t))
           hgamma ih
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1052,7 +1052,7 @@ private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
           ∞ (fun q : Real × Real => ((q.1, (0 : Real)), q.2)) :=
       (contMDiff_fst.prodMk contMDiff_const).prodMk contMDiff_snd
     exact (intrinsicLaunch3_smooth (I := I) g hEnorm p u a b).comp hincl
-  have hf : IsSmoothVariation (I := I) f :=
+  have hf : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) f :=
     hfSmooth.of_le ENat.LEInfty.out
   have hA :
       ContMDiff
@@ -1062,7 +1062,7 @@ private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (f q.1 q.2) (A q.1 q.2) : TangentBundle I M)) := by
-    simpa only [f, A, IntrinsicJacobiJetAtom.eval, covFstIter_zero] using
+    simpa only [f, A, IntrinsicJacobiJetAtom.eval, Comparison.Variation.Covariant.covFstIter_zero] using
       IntrinsicJacobiJetAtom.eval_smooth (I := I) g hEnorm p u a b (.aJet 0)
   have hB :
       ContMDiff
@@ -1072,7 +1072,7 @@ private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (f q.1 q.2) (B q.1 q.2) : TangentBundle I M)) := by
-    simpa only [f, B, IntrinsicJacobiJetAtom.eval, covFstIter_zero] using
+    simpa only [f, B, IntrinsicJacobiJetAtom.eval, Comparison.Variation.Covariant.covFstIter_zero] using
       IntrinsicJacobiJetAtom.eval_smooth (I := I) g hEnorm p u a b (.bJet 0)
   have hslots3 (x y z : CurvatureJetTerm) :
       (fun i =>
@@ -1086,9 +1086,9 @@ private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
   cases atom with
   | pathT =>
       have hcomm :=
-        commute_ds_dt_intrinsic_shifted (I := I) g f hf t
+        Comparison.Variation.Covariant.commute_ds_dt_intrinsic_shifted (I := I) g f hf t
       simpa only [CurvatureJetTerm.launchDeriv, CurvatureJetTerm.eval,
-        IntrinsicJacobiJetAtom.eval, covFstIter_zero, f, A, covFst, covSnd,
+        IntrinsicJacobiJetAtom.eval, Comparison.Variation.Covariant.covFstIter_zero, f, A, covFst, covSnd,
         varFst, varSnd] using congrFun hcomm r
   | pathDt =>
       have hzero :
@@ -1108,13 +1108,13 @@ private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
             contMDiff_const.prodMk contMDiff_id
           exact hfSmooth.comp hincl
         have hgeo :
-            DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+            DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
               (I := I) g gamma := by
           simpa only [gamma, f, intrinsicLaunch3, zero_smul, add_zero] using
-            intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
+            Exponential.Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
               (show TangentSpace I p from u + s • a)
         have hz :=
-          (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+          (Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
             (I := I) g gamma t hgamma).2
             (hgeo.hasGeodesicEquationAt t)
         simpa only [IntrinsicJacobiJetAtom.eval, f, gamma, covSnd, varSnd] using hz
@@ -1124,38 +1124,38 @@ private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
               IntrinsicJacobiJetAtom.pathDt.eval (I := I) g hEnorm p u a b (s, t)) r =
           0
       rw [hzero]
-      exact covDerivAlong_zero (I := I) g (fun s : Real => f s t) r
+      exact Connection.ParallelTransport.Derivative.covDerivAlong_zero (I := I) g (fun s : Real => f s t) r
   | aJet n =>
       rfl
   | aTime n =>
-      have hn := covFstIter_smooth (I := I) g f A hA n
+      have hn := Comparison.Variation.Covariant.covFstIter_smooth (I := I) g f A hA n
       have hcomm :=
-        cov_commute_global (I := I) g f hf
-          (fun s v => covFstIter (I := I) g f n A s v) hn r t
+        Comparison.Variation.Covariant.cov_commute_global (I := I) g f hf
+          (fun s v => Comparison.Variation.Covariant.covFstIter (I := I) g f n A s v) hn r t
       have hsum :
           covFst (I := I) g f
                 (fun s v =>
                   covSnd (I := I) g f
-                    (fun x y => covFstIter (I := I) g f n A x y) s v) r t =
+                    (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n A x y) s v) r t =
             covSnd (I := I) g f
                 (fun s v =>
                   covFst (I := I) g f
-                    (fun x y => covFstIter (I := I) g f n A x y) s v) r t +
+                    (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n A x y) s v) r t +
               varCurv (I := I) g f
-                (fun s v => covFstIter (I := I) g f n A s v) r t := by
+                (fun s v => Comparison.Variation.Covariant.covFstIter (I := I) g f n A s v) r t := by
         calc
           _ = (covFst (I := I) g f
                   (fun s v =>
                     covSnd (I := I) g f
-                      (fun x y => covFstIter (I := I) g f n A x y) s v) r t -
+                      (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n A x y) s v) r t -
                 covSnd (I := I) g f
                   (fun s v =>
                     covFst (I := I) g f
-                      (fun x y => covFstIter (I := I) g f n A x y) s v) r t) +
+                      (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n A x y) s v) r t) +
               covSnd (I := I) g f
                 (fun s v =>
                   covFst (I := I) g f
-                    (fun x y => covFstIter (I := I) g f n A x y) s v) r t := by
+                    (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n A x y) s v) r t := by
                 abel
           _ = _ := by
             rw [hcomm]
@@ -1173,39 +1173,39 @@ private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
             (I := I) g hEnorm p u a b (r, t) = _
       rw [CurvatureJetTerm.eval.eq_def]
       simp only [CurvatureJetTerm.eval, IntrinsicJacobiJetAtom.eval, f, A,
-        covFstIter_zero, covFstIter_succ, varCurv, curvAlong_eq_op0,
+        Comparison.Variation.Covariant.covFstIter_zero, Comparison.Variation.Covariant.covFstIter_succ, varCurv, Curvature.CurvatureOperator.Derivatives.curvAlong_eq_op0,
         hslots3]
   | bJet n =>
       rfl
   | bTime n =>
-      have hn := covFstIter_smooth (I := I) g f B hB n
+      have hn := Comparison.Variation.Covariant.covFstIter_smooth (I := I) g f B hB n
       have hcomm :=
-        cov_commute_global (I := I) g f hf
-          (fun s v => covFstIter (I := I) g f n B s v) hn r t
+        Comparison.Variation.Covariant.cov_commute_global (I := I) g f hf
+          (fun s v => Comparison.Variation.Covariant.covFstIter (I := I) g f n B s v) hn r t
       have hsum :
           covFst (I := I) g f
                 (fun s v =>
                   covSnd (I := I) g f
-                    (fun x y => covFstIter (I := I) g f n B x y) s v) r t =
+                    (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n B x y) s v) r t =
             covSnd (I := I) g f
                 (fun s v =>
                   covFst (I := I) g f
-                    (fun x y => covFstIter (I := I) g f n B x y) s v) r t +
+                    (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n B x y) s v) r t +
               varCurv (I := I) g f
-                (fun s v => covFstIter (I := I) g f n B s v) r t := by
+                (fun s v => Comparison.Variation.Covariant.covFstIter (I := I) g f n B s v) r t := by
         calc
           _ = (covFst (I := I) g f
                   (fun s v =>
                     covSnd (I := I) g f
-                      (fun x y => covFstIter (I := I) g f n B x y) s v) r t -
+                      (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n B x y) s v) r t -
                 covSnd (I := I) g f
                   (fun s v =>
                     covFst (I := I) g f
-                      (fun x y => covFstIter (I := I) g f n B x y) s v) r t) +
+                      (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n B x y) s v) r t) +
               covSnd (I := I) g f
                 (fun s v =>
                   covFst (I := I) g f
-                    (fun x y => covFstIter (I := I) g f n B x y) s v) r t := by
+                    (fun x y => Comparison.Variation.Covariant.covFstIter (I := I) g f n B x y) s v) r t := by
                 abel
           _ = _ := by
             rw [hcomm]
@@ -1223,11 +1223,11 @@ private theorem IntrinsicJacobiJetAtom.launch_deriv_eval
             (I := I) g hEnorm p u a b (r, t) = _
       rw [CurvatureJetTerm.eval.eq_def]
       simp only [CurvatureJetTerm.eval, IntrinsicJacobiJetAtom.eval, f, B,
-        covFstIter_zero, covFstIter_succ, varCurv, curvAlong_eq_op0,
+        Comparison.Variation.Covariant.covFstIter_zero, Comparison.Variation.Covariant.covFstIter_succ, varCurv, Curvature.CurvatureOperator.Derivatives.curvAlong_eq_op0,
         hslots3]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 private theorem IntrinsicJacobiJetAtom.cov_fst_time_zero_of_const
     [PseudoEMetricSpace M]
@@ -1250,17 +1250,17 @@ private theorem IntrinsicJacobiJetAtom.cov_fst_time_zero_of_const
     atom.eval (I := I) g hEnorm p u a b (s, t)
   have hcurve : (fun s : Real => f s 0) =ᶠ[𝓝 r] fun _ : Real => p := by
     filter_upwards with s
-    exact intrinsicGeodesic_zero (I := I) g hEnorm p _
+    exact Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p _
   have hfield : ∀ᶠ s in 𝓝 r, (V s 0 : E) = c := by
     filter_upwards with s
     exact congrArg (fun z => (z : E)) (hconst s)
   have hcongr :=
-    covDerivAlong_congr_curve (I := I) g
+    Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g
       (fun s : Real => V s 0)
       (fun _ : Real => (show TangentSpace I p from c))
       hcurve hfield
   have hflat :=
-    covDerivAlong_const (I := I) g p
+    Connection.ParallelTransport.Derivative.covDerivAlong_const (I := I) g p
       (fun _ : Real => (show TangentSpace I p from c)) r (by fun_prop)
   change (covDerivAlong (I := I) g (fun s : Real => f s 0)
     (fun s : Real => V s 0) r : E) = 0
@@ -1268,8 +1268,8 @@ private theorem IntrinsicJacobiJetAtom.cov_fst_time_zero_of_const
     deriv_const _ _
   exact hcongr.trans (hflat.trans hzero)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem IntrinsicJacobiJetAtom.a_time_zero
     [PseudoEMetricSpace M]
@@ -1301,8 +1301,8 @@ theorem IntrinsicJacobiJetAtom.a_time_zero
   rw [hf]
   exact intrinsic_varSnd_initial_covariant_derivative (I := I) g hEnorm p u a a r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem IntrinsicJacobiJetAtom.b_time_zero
     [PseudoEMetricSpace M]
@@ -1312,11 +1312,11 @@ theorem IntrinsicJacobiJetAtom.b_time_zero
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (r : Real) :
     (IntrinsicJacobiJetAtom.bTime 0).eval (I := I) g hEnorm p u a b (r, 0) = b := by
-  simpa only [IntrinsicJacobiJetAtom.eval, covFstIter_zero] using
+  simpa only [IntrinsicJacobiJetAtom.eval, Comparison.Variation.Covariant.covFstIter_zero] using
     intrinsic_varSnd_initial_covariant_derivative (I := I) g hEnorm p u a b r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 private theorem IntrinsicJacobiJetAtom.time_curvature_time_zero
     [PseudoEMetricSpace M]
@@ -1329,19 +1329,19 @@ private theorem IntrinsicJacobiJetAtom.time_curvature_time_zero
         (slots3 (CurvatureJetTerm.atom (.aJet 0))
           (CurvatureJetTerm.atom .pathT) (CurvatureJetTerm.atom jet))).eval
         (I := I) g hEnorm p u a b (r, 0) = 0 := by
-  change curvOpN (I := I) g 0
+  change Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g 0
       (intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), 0))
       (fun i =>
         (slots3 (CurvatureJetTerm.atom (.aJet 0))
           (CurvatureJetTerm.atom .pathT) (CurvatureJetTerm.atom jet) i).eval
             (I := I) g hEnorm p u a b (r, 0)) = 0
-  apply curvOpN_zero_at (I := I) g 0 _ _ (0 : Fin 3)
+  apply Curvature.CurvatureOperator.Derivatives.curvOpN_zero_at (I := I) g 0 _ _ (0 : Fin 3)
   change (IntrinsicJacobiJetAtom.aJet 0).eval
     (I := I) g hEnorm p u a b (r, 0) = 0
   exact IntrinsicJacobiJetAtom.a_jet_time_zero (I := I) g hEnorm p u a b 0 r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem IntrinsicJacobiJetAtom.time_succ_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1374,8 +1374,8 @@ private theorem IntrinsicJacobiJetAtom.time_succ_zero
   rw [hcurv, add_zero] at hstep
   exact hstep.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem IntrinsicJacobiJetAtom.a_time_succ_time_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1400,8 +1400,8 @@ theorem IntrinsicJacobiJetAtom.a_time_succ_time_zero
         (I := I) g hEnorm p u a b 0
         (.aTime (n + 1)) (.aJet (n + 1)) (.aTime (n + 1 + 1)) rfl ih r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem IntrinsicJacobiJetAtom.b_time_succ_time_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1426,8 +1426,8 @@ theorem IntrinsicJacobiJetAtom.b_time_succ_time_zero
         (I := I) g hEnorm p u a b 0
         (.bTime (n + 1)) (.bJet (n + 1)) (.bTime (n + 1 + 1)) rfl ih r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CurvatureJetTerm.launch_deriv_eval
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1449,7 +1449,7 @@ theorem CurvatureJetTerm.launch_deriv_eval
       change
         covDerivAlong (I := I) g (fun s : Real => f s t)
             (fun s : Real => (0 : TangentSpace I (f s t))) r = 0
-      exact covDerivAlong_zero (I := I) g (fun s : Real => f s t) r
+      exact Connection.ParallelTransport.Derivative.covDerivAlong_zero (I := I) g (fun s : Real => f s t) r
   | atom atom =>
       exact IntrinsicJacobiJetAtom.launch_deriv_eval
         (I := I) g hEnorm p u a b atom r t
@@ -1464,9 +1464,9 @@ theorem CurvatureJetTerm.launch_deriv_eval
       have hY := CurvatureJetTerm.eval_launch_smooth
         (I := I) g hEnorm p u a b y t
       have hadd :=
-        covDerivAlong_add (I := I) g gamma X Y r
-          (chartRep_diff (I := I) gamma X hX r)
-          (chartRep_diff (I := I) gamma Y hY r)
+        Connection.ParallelTransport.Derivative.covDerivAlong_add (I := I) g gamma X Y r
+          (Connection.ParallelTransport.Derivative.chartRep_diff (I := I) gamma X hX r)
+          (Connection.ParallelTransport.Derivative.chartRep_diff (I := I) gamma Y hY r)
       calc
         covFst (I := I) g f
             (fun s v =>
@@ -1482,7 +1482,7 @@ theorem CurvatureJetTerm.launch_deriv_eval
           rfl
   | scale c x ih =>
       have hsmul :=
-        covDerivAlong_smul (I := I) g (fun s : Real => f s t) c
+        Connection.ParallelTransport.Derivative.covDerivAlong_smul (I := I) g (fun s : Real => f s t) c
           (fun s : Real => x.eval (I := I) g hEnorm p u a b (s, t)) r
       calc
         covFst (I := I) g f
@@ -1520,7 +1520,7 @@ theorem CurvatureJetTerm.launch_deriv_eval
           CurvatureJetTerm.eval_launch_smooth
             (I := I) g hEnorm p u a b (slots i) t
       have hcurv :=
-        curvOpN_covAlong (I := I) g k gamma Y r hgamma hY
+        Curvature.CurvatureOperator.Derivatives.curvOpN_covAlong (I := I) g k gamma Y r hgamma hY
       have hvel :
           ((mfderiv (modelWithCornersSelf Real Real) I gamma r :
               Real →L[Real] TangentSpace I (gamma r)) (1 : Real)) =
@@ -1535,26 +1535,26 @@ theorem CurvatureJetTerm.launch_deriv_eval
       have hlead :
           covDerivAlong (I := I) g gamma
               (fun s : Real =>
-                curvOpN (I := I) g k (gamma s) (fun i => Y i s)) r =
-            curvOpN (I := I) g (k + 1) (gamma r)
+                Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma s) (fun i => Y i s)) r =
+            Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g (k + 1) (gamma r)
                 (Fin.cons
                   ((mfderiv (modelWithCornersSelf Real Real) I gamma r :
                     Real →L[Real] TangentSpace I (gamma r)) (1 : Real))
                   (fun i => Y i r)) +
               ∑ i : Fin (k + 3),
-                curvOpN (I := I) g k (gamma r)
+                Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma r)
                   (Function.update (fun j => Y j r) i
                     (covDerivAlong (I := I) g gamma (Y i) r)) := by
         calc
           _ = (covDerivAlong (I := I) g gamma
                   (fun s : Real =>
-                    curvOpN (I := I) g k (gamma s) (fun i => Y i s)) r -
+                    Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma s) (fun i => Y i s)) r -
                 ∑ i : Fin (k + 3),
-                  curvOpN (I := I) g k (gamma r)
+                  Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma r)
                     (Function.update (fun j => Y j r) i
                       (covDerivAlong (I := I) g gamma (Y i) r))) +
               ∑ i : Fin (k + 3),
-                curvOpN (I := I) g k (gamma r)
+                Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma r)
                   (Function.update (fun j => Y j r) i
                     (covDerivAlong (I := I) g gamma (Y i) r)) := by
               abel
@@ -1562,19 +1562,19 @@ theorem CurvatureJetTerm.launch_deriv_eval
             rw [show
               covDerivAlong (I := I) g gamma
                     (fun s : Real =>
-                      curvOpN (I := I) g k (gamma s) (fun i => Y i s)) r -
+                      Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma s) (fun i => Y i s)) r -
                   ∑ i : Fin (k + 3),
-                    curvOpN (I := I) g k (gamma r)
+                    Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma r)
                       (Function.update (fun j => Y j r) i
                         (covDerivAlong (I := I) g gamma (Y i) r)) =
-                curvOpN (I := I) g (k + 1) (gamma r)
+                Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g (k + 1) (gamma r)
                   (Fin.cons
                     ((mfderiv (modelWithCornersSelf Real Real) I gamma r :
                       Real →L[Real] TangentSpace I (gamma r)) (1 : Real))
                     (fun i => Y i r)) by
-              simpa only [curvOpNDerivAlong] using hcurv]
+              simpa only [Curvature.CurvatureOperator.Derivatives.curvOpNDerivAlong] using hcurv]
       have hnext :
-          curvOpN (I := I) g (k + 1) (gamma r)
+          Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g (k + 1) (gamma r)
               (Fin.cons
                 ((mfderiv (modelWithCornersSelf Real Real) I gamma r :
                   Real →L[Real] TangentSpace I (gamma r)) (1 : Real))
@@ -1582,22 +1582,22 @@ theorem CurvatureJetTerm.launch_deriv_eval
             (CurvatureJetTerm.curv (k + 1)
               (Fin.cons (CurvatureJetTerm.atom (.aJet 0)) slots)).eval
                 (I := I) g hEnorm p u a b (r, t) := by
-        change curvOpN (I := I) g (k + 1) (gamma r) _ =
-          curvOpN (I := I) g (k + 1) (gamma r) _
+        change Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g (k + 1) (gamma r) _ =
+          Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g (k + 1) (gamma r) _
         congr 1
         funext j
         refine Fin.cases ?_ (fun i => ?_) j
         · exact hvel
         · rfl
       have hupdate (i : Fin (k + 3)) :
-          curvOpN (I := I) g k (gamma r)
+          Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma r)
               (Function.update (fun j => Y j r) i
                 (covDerivAlong (I := I) g gamma (Y i) r)) =
             (CurvatureJetTerm.curv k
               (Function.update slots i (slots i).launchDeriv)).eval
                 (I := I) g hEnorm p u a b (r, t) := by
-        change curvOpN (I := I) g k (gamma r) _ =
-          curvOpN (I := I) g k (gamma r) _
+        change Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma r) _ =
+          Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma r) _
         congr 1
         funext j
         by_cases hji : j = i
@@ -1606,7 +1606,7 @@ theorem CurvatureJetTerm.launch_deriv_eval
         · rw [Function.update_of_ne hji, Function.update_of_ne hji]
       have hsum :
           (∑ i : Fin (k + 3),
-              curvOpN (I := I) g k (gamma r)
+              Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma r)
                 (Function.update (fun j => Y j r) i
                   (covDerivAlong (I := I) g gamma (Y i) r))) =
             (CurvatureJetTerm.finSum (fun i =>
@@ -1620,7 +1620,7 @@ theorem CurvatureJetTerm.launch_deriv_eval
       change
         covDerivAlong (I := I) g gamma
             (fun s : Real =>
-              curvOpN (I := I) g k (gamma s) (fun i => Y i s)) r =
+              Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g k (gamma s) (fun i => Y i s)) r =
           (CurvatureJetTerm.curv (k + 1)
                 (Fin.cons (CurvatureJetTerm.atom (.aJet 0)) slots)).eval
               (I := I) g hEnorm p u a b (r, t) +
@@ -1630,8 +1630,8 @@ theorem CurvatureJetTerm.launch_deriv_eval
                   (I := I) g hEnorm p u a b (r, t)
       rw [hlead, hnext, hsum]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CurvatureJetTerm.launch_iter_eval
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1639,7 +1639,7 @@ theorem CurvatureJetTerm.launch_iter_eval
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (m : Nat) (term : CurvatureJetTerm) :
-    covFstIter (I := I) g
+    Comparison.Variation.Covariant.covFstIter (I := I) g
         (fun s v : Real =>
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), v))
         m (fun s v : Real =>
@@ -1651,12 +1651,12 @@ theorem CurvatureJetTerm.launch_iter_eval
       rfl
   | succ m ih =>
       funext r t
-      rw [covFstIter_succ, ih]
+      rw [Comparison.Variation.Covariant.covFstIter_succ, ih]
       exact CurvatureJetTerm.launch_deriv_eval
         (I := I) g hEnorm p u a b (term.launchIter m) r t
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_jacobi_correction_term_eval
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1673,7 +1673,7 @@ theorem intrinsic_jacobi_correction_term_eval
   let B : forall s v : Real, TangentSpace I (f s v) := fun s v =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (s, v)
   let W : forall s v : Real, TangentSpace I (f s v) := fun s v =>
-    covFstIter (I := I) g f n B s v
+    Comparison.Variation.Covariant.covFstIter (I := I) g f n B s v
   have hf :
       ContMDiff
         ((modelWithCornersSelf Real Real).prod
@@ -1777,12 +1777,12 @@ theorem intrinsic_jacobi_correction_term_eval
           (fun v => A r v)
           (fun v => varSnd (I := I) f r v)
           (fun v => W r v) t =
-        curvOpN (I := I) g 1 (f r t)
+        Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g 1 (f r t)
           (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             (varSnd (I := I) f r t) (A r t)
             (varSnd (I := I) f r t) (W r t)) := by
     simpa only [varSnd] using
-      curvDeriv_eq_op1 (I := I) g (fun v : Real => f r v)
+      Curvature.CurvatureOperator.Derivatives.curvDeriv_eq_op1 (I := I) g (fun v : Real => f r v)
         (fun v => A r v) (fun v => varSnd (I := I) f r v)
         (fun v => W r v) t hgammaT hAT hTT hWT
   have hderivA :
@@ -1790,13 +1790,13 @@ theorem intrinsic_jacobi_correction_term_eval
           (fun s => W s t)
           (fun s => varSnd (I := I) f s t)
           (fun s => varSnd (I := I) f s t) r =
-        curvOpN (I := I) g 1 (f r t)
+        Curvature.CurvatureOperator.Derivatives.curvOpN (I := I) g 1 (f r t)
           (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             (A r t) (W r t)
             (varSnd (I := I) f r t)
             (varSnd (I := I) f r t)) := by
     simpa only [A, varFst] using
-      curvDeriv_eq_op1 (I := I) g (fun s : Real => f s t)
+      Curvature.CurvatureOperator.Derivatives.curvDeriv_eq_op1 (I := I) g (fun s : Real => f s t)
         (fun s => W s t) (fun s => varSnd (I := I) f s t)
         (fun s => varSnd (I := I) f s t) r hgammaA hWA hTA hTA
   have hslots3 (x y z : CurvatureJetTerm) :
@@ -1818,7 +1818,7 @@ theorem intrinsic_jacobi_correction_term_eval
           (z.eval g hEnorm p u a b (r, t)) := by
     funext i
     fin_cases i <;> rfl
-  have hfvar : IsSmoothVariation (I := I) f :=
+  have hfvar : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) f :=
     hf.of_le ENat.LEInfty.out
   have hmix :
       covFst (I := I) g f
@@ -1826,7 +1826,7 @@ theorem intrinsic_jacobi_correction_term_eval
         covSnd (I := I) g f
           (fun s v => varFst (I := I) f s v) r t := by
     have hcomm :=
-      commute_ds_dt_intrinsic_shifted (I := I) g f hfvar t
+      Comparison.Variation.Covariant.commute_ds_dt_intrinsic_shifted (I := I) g f hfvar t
     simpa only [covFst, covSnd, varFst, varSnd] using
       congrFun hcomm r
   have hevalScale (c : Real) (term : CurvatureJetTerm) :
@@ -1834,18 +1834,18 @@ theorem intrinsic_jacobi_correction_term_eval
         c • term.eval (I := I) g hEnorm p u a b (r, t) := by
     change c • term.eval (I := I) g hEnorm p u a b (r, t) = _
     rfl
-  change jacobianStepCorrection (I := I) g f W r t =
+  change Comparison.Variation.Covariant.jacobianStepCorrection (I := I) g f W r t =
     (intrinsicJacobiCorrectionTerm n).eval (I := I) g hEnorm p u a b (r, t)
-  unfold jacobianStepCorrection
+  unfold Comparison.Variation.Covariant.jacobianStepCorrection
   rw [hderivT, hderivA]
-  simp only [curvAlong_eq_op0]
+  simp only [Curvature.CurvatureOperator.Derivatives.curvAlong_eq_op0]
   rw [hmix]
   simp only [intrinsicJacobiCorrectionTerm, CurvatureJetTerm.eval, hevalScale, hslots3,
-    hslots4, IntrinsicJacobiJetAtom.eval, covFstIter_zero, varCurv,
-    curvAlong_eq_op0, f, A, B, W]
+    hslots4, IntrinsicJacobiJetAtom.eval, Comparison.Variation.Covariant.covFstIter_zero, varCurv,
+    Curvature.CurvatureOperator.Derivatives.curvAlong_eq_op0, f, A, B, W]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_jacobi_residual_term_eval
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1878,8 +1878,8 @@ theorem intrinsic_jacobi_residual_term_eval
       simp only [intrinsicJacobiResidualTerm, CurvatureJetTerm.eval, hevalScale,
         sub_eq_add_neg, neg_one_smul]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsic_jacobi_correction_iter_eval
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1887,7 +1887,7 @@ theorem intrinsic_jacobi_correction_iter_eval
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (m n : Nat) :
-    covFstIter (I := I) g
+    Comparison.Variation.Covariant.covFstIter (I := I) g
         (fun s v : Real =>
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), v))
         m (fun s v : Real =>
@@ -1906,5 +1906,5 @@ theorem intrinsic_jacobi_correction_iter_eval
   exact CurvatureJetTerm.launch_iter_eval
     (I := I) g hEnorm p u a b m (intrinsicJacobiCorrectionTerm n)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi

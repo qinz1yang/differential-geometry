@@ -22,7 +22,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -30,10 +30,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem circle_value {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
@@ -47,7 +47,7 @@ theorem circle_value {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
       (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
         ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-        ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
+        ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) →
       (∀ p, 0 < distanceToBoundary W g p →
         n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
           (distanceToBoundary W g p).toReal / ρ p) →
@@ -138,11 +138,11 @@ theorem circle_value {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
   have hballN : @ball (W.pieceInterior ⊤)
       mN.toPseudoMetricSpace j η⁻¹ =
       @ball (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toPseudoMetricSpace j (η⁻¹ * ρ j) :=
-    rescale_inv_ball (inducedMetricSpace ĝ) hρj j η⁻¹
+    DifferentialGeometry.Geometry.Metric.Scaling.rescale_inv_ball (inducedMetricSpace ĝ) hρj j η⁻¹
   have hballW : @ball W.Carrier
       mW.toPseudoMetricSpace j.val η⁻¹ =
       riemannianBallOf g j.val (η⁻¹ * ρ j) :=
-    (rescale_inv_ball (inducedMetricSpace g) hρj j.val η⁻¹).trans
+    (DifferentialGeometry.Geometry.Metric.Scaling.rescale_inv_ball (inducedMetricSpace g) hρj j.val η⁻¹).trans
       (inducedMetricSpace_ball g j.val (η⁻¹ * ρ j))
   have hiso : ∀ x ∈ @ball (W.pieceInterior ⊤)
       mN.toPseudoMetricSpace j η⁻¹,

@@ -31,7 +31,7 @@ theorem loopRoundedShell_orbits :
   · rintro p ⟨⟨z, θ⟩, hp, rfl⟩
     have hs := loopCircleCoordinates_second (p := (z, θ)) (loopShellBase_source hp.1)
     have hh := norm_sphereSecond_sq_eq (loopCircleCoordinates (z, θ))
-    rw [hs, modelPlaneComplex.norm_map] at hh
+    rw [hs, SolidTorus.modelPlaneComplex.norm_map] at hh
     have hz : 1 / 8 ≤ ‖z‖ ^ 2 ∧ ‖z‖ ^ 2 ≤ 1 / 2 := hp.1
     change 0 ≤ cliffordHeight _ ∧ cliffordHeight _ ≤ 3 / 4
     constructor <;> linarith [hz.1, hz.2]
@@ -45,9 +45,9 @@ theorem loopRoundedShell_orbits :
     refine ⟨loopCircleCoordinates.symm p, ?_, loopCircleCoordinates.right_inv hne⟩
     refine ⟨?_, Set.mem_univ _⟩
     rw [loopCircleCoordinates_inverse]
-    change 1 / 8 ≤ ‖modelPlaneComplex.symm (sphereSecond p)‖ ^ 2 ∧
-      ‖modelPlaneComplex.symm (sphereSecond p)‖ ^ 2 ≤ 1 / 2
-    rw [modelPlaneComplex.symm.norm_map, norm_sphereSecond_sq_eq]
+    change 1 / 8 ≤ ‖SolidTorus.modelPlaneComplex.symm (sphereSecond p)‖ ^ 2 ∧
+      ‖SolidTorus.modelPlaneComplex.symm (sphereSecond p)‖ ^ 2 ≤ 1 / 2
+    rw [SolidTorus.modelPlaneComplex.symm.norm_map, norm_sphereSecond_sq_eq]
     constructor <;> linarith [hp.1, hp.2]
 
 theorem loopRoundedShell_cover :

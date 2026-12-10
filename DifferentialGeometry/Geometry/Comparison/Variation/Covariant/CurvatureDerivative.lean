@@ -16,17 +16,15 @@ set_option autoImplicit false
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Covariant
 
-open DifferentialGeometry.Integral.Measure
+
+
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -60,15 +58,15 @@ private theorem curvDeriv_left_at
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z s) : TangentBundle I M)))
     (hXt : X t = X' t) :
-    curvDerivAlong (I := I) g γ X Y Z t =
-      curvDerivAlong (I := I) g γ X' Y Z t := by
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X' Y Z t := by
   classical
   obtain ⟨B, hBsm, hBnear⟩ :=
     exists_smooth_chartBasisExtension (I := I) (γ t)
   obtain ⟨c, hcsm, hcval, hcexp⟩ :=
-    exists_frame_exp (I := I) γ X t hγ hX B hBnear
+    Derivative.exists_frame_exp (I := I) γ X t hγ hX B hBnear
   obtain ⟨c', hcsm', hcval', hcexp'⟩ :=
-    exists_frame_exp (I := I) γ X' t hγ hX' B hBnear
+    Derivative.exists_frame_exp (I := I) γ X' t hγ hX' B hBnear
   have hBcurve :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun s : Real =>
@@ -89,7 +87,7 @@ private theorem curvDeriv_left_at
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (γ s) (c i s • B i (γ s)) : TangentBundle I M)) := by
     intro i
-    exact contMDiff_smul_bundleField_perp (I := I)
+    exact PerpendicularFrame.contMDiff_smul_bundleField_perp (I := I)
       hγ (hcsm i) (hBcurve i)
   have hscaled' :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
@@ -97,33 +95,33 @@ private theorem curvDeriv_left_at
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (γ s) (c' i s • B i (γ s)) : TangentBundle I M)) := by
     intro i
-    exact contMDiff_smul_bundleField_perp (I := I)
+    exact PerpendicularFrame.contMDiff_smul_bundleField_perp (I := I)
       hγ (hcsm' i) (hBcurve i)
   have hsum :
-      curvDerivAlong (I := I) g γ
+      TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => ∑ i, c i s • B i (γ s)) Y Z t =
-        ∑ i, curvDerivAlong (I := I) g γ
+        ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => c i s • B i (γ s)) Y Z t := by
     simpa using curvDeriv_sum_left (I := I) g γ Finset.univ
       (fun i s => c i s • B i (γ s)) Y Z t hγ
       (fun i _ => hscaled i) hY hZ
   have hsum' :
-      curvDerivAlong (I := I) g γ
+      TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => ∑ i, c' i s • B i (γ s)) Y Z t =
-        ∑ i, curvDerivAlong (I := I) g γ
+        ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => c' i s • B i (γ s)) Y Z t := by
     simpa using curvDeriv_sum_left (I := I) g γ Finset.univ
       (fun i s => c' i s • B i (γ s)) Y Z t hγ
       (fun i _ => hscaled' i) hY hZ
   calc
-    curvDerivAlong (I := I) g γ X Y Z t =
-        curvDerivAlong (I := I) g γ
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+        TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => ∑ i, c i s • B i (γ s)) Y Z t :=
       curvDeriv_congr (I := I) g γ hcexp
         Filter.EventuallyEq.rfl Filter.EventuallyEq.rfl
-    _ = ∑ i, curvDerivAlong (I := I) g γ
+    _ = ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => c i s • B i (γ s)) Y Z t := hsum
-    _ = ∑ i, curvDerivAlong (I := I) g γ
+    _ = ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => c' i s • B i (γ s)) Y Z t := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [curvDeriv_smul_left (I := I) g γ (c i)
@@ -135,9 +133,9 @@ private theorem curvDeriv_left_at
         ((hcsm' i).contDiff.contDiffAt.differentiableAt (by simp))
         (hBcurve i) hY hZ]
       rw [hcEq i]
-    _ = curvDerivAlong (I := I) g γ
+    _ = TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => ∑ i, c' i s • B i (γ s)) Y Z t := hsum'.symm
-    _ = curvDerivAlong (I := I) g γ X' Y Z t :=
+    _ = TwoParameterFields.curvDerivAlong (I := I) g γ X' Y Z t :=
       (curvDeriv_congr (I := I) g γ hcexp'
         Filter.EventuallyEq.rfl Filter.EventuallyEq.rfl).symm
 
@@ -164,15 +162,15 @@ private theorem curvDeriv_mid_at
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z s) : TangentBundle I M)))
     (hYt : Y t = Y' t) :
-    curvDerivAlong (I := I) g γ X Y Z t =
-      curvDerivAlong (I := I) g γ X Y' Z t := by
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X Y' Z t := by
   classical
   obtain ⟨B, hBsm, hBnear⟩ :=
     exists_smooth_chartBasisExtension (I := I) (γ t)
   obtain ⟨c, hcsm, hcval, hcexp⟩ :=
-    exists_frame_exp (I := I) γ Y t hγ hY B hBnear
+    Derivative.exists_frame_exp (I := I) γ Y t hγ hY B hBnear
   obtain ⟨c', hcsm', hcval', hcexp'⟩ :=
-    exists_frame_exp (I := I) γ Y' t hγ hY' B hBnear
+    Derivative.exists_frame_exp (I := I) γ Y' t hγ hY' B hBnear
   have hBcurve :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun s : Real =>
@@ -193,7 +191,7 @@ private theorem curvDeriv_mid_at
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (γ s) (c i s • B i (γ s)) : TangentBundle I M)) := by
     intro i
-    exact contMDiff_smul_bundleField_perp (I := I)
+    exact PerpendicularFrame.contMDiff_smul_bundleField_perp (I := I)
       hγ (hcsm i) (hBcurve i)
   have hscaled' :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
@@ -201,33 +199,33 @@ private theorem curvDeriv_mid_at
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (γ s) (c' i s • B i (γ s)) : TangentBundle I M)) := by
     intro i
-    exact contMDiff_smul_bundleField_perp (I := I)
+    exact PerpendicularFrame.contMDiff_smul_bundleField_perp (I := I)
       hγ (hcsm' i) (hBcurve i)
   have hsum :
-      curvDerivAlong (I := I) g γ X
+      TwoParameterFields.curvDerivAlong (I := I) g γ X
           (fun s => ∑ i, c i s • B i (γ s)) Z t =
-        ∑ i, curvDerivAlong (I := I) g γ X
+        ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ X
           (fun s => c i s • B i (γ s)) Z t := by
     simpa using curvDeriv_sum_mid (I := I) g γ Finset.univ X
       (fun i s => c i s • B i (γ s)) Z t hγ hX
       (fun i _ => hscaled i) hZ
   have hsum' :
-      curvDerivAlong (I := I) g γ X
+      TwoParameterFields.curvDerivAlong (I := I) g γ X
           (fun s => ∑ i, c' i s • B i (γ s)) Z t =
-        ∑ i, curvDerivAlong (I := I) g γ X
+        ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ X
           (fun s => c' i s • B i (γ s)) Z t := by
     simpa using curvDeriv_sum_mid (I := I) g γ Finset.univ X
       (fun i s => c' i s • B i (γ s)) Z t hγ hX
       (fun i _ => hscaled' i) hZ
   calc
-    curvDerivAlong (I := I) g γ X Y Z t =
-        curvDerivAlong (I := I) g γ X
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+        TwoParameterFields.curvDerivAlong (I := I) g γ X
           (fun s => ∑ i, c i s • B i (γ s)) Z t :=
       curvDeriv_congr (I := I) g γ Filter.EventuallyEq.rfl hcexp
         Filter.EventuallyEq.rfl
-    _ = ∑ i, curvDerivAlong (I := I) g γ X
+    _ = ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ X
           (fun s => c i s • B i (γ s)) Z t := hsum
-    _ = ∑ i, curvDerivAlong (I := I) g γ X
+    _ = ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ X
           (fun s => c' i s • B i (γ s)) Z t := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [curvDeriv_smul_mid (I := I) g γ (c i) X
@@ -239,9 +237,9 @@ private theorem curvDeriv_mid_at
         ((hcsm' i).contDiff.contDiffAt.differentiableAt (by simp))
         hX (hBcurve i) hZ]
       rw [hcEq i]
-    _ = curvDerivAlong (I := I) g γ X
+    _ = TwoParameterFields.curvDerivAlong (I := I) g γ X
           (fun s => ∑ i, c' i s • B i (γ s)) Z t := hsum'.symm
-    _ = curvDerivAlong (I := I) g γ X Y' Z t :=
+    _ = TwoParameterFields.curvDerivAlong (I := I) g γ X Y' Z t :=
       (curvDeriv_congr (I := I) g γ Filter.EventuallyEq.rfl hcexp'
         Filter.EventuallyEq.rfl).symm
 
@@ -268,15 +266,15 @@ private theorem curvDeriv_right_at
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z' s) : TangentBundle I M)))
     (hZt : Z t = Z' t) :
-    curvDerivAlong (I := I) g γ X Y Z t =
-      curvDerivAlong (I := I) g γ X Y Z' t := by
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z' t := by
   classical
   obtain ⟨B, hBsm, hBnear⟩ :=
     exists_smooth_chartBasisExtension (I := I) (γ t)
   obtain ⟨c, hcsm, hcval, hcexp⟩ :=
-    exists_frame_exp (I := I) γ Z t hγ hZ B hBnear
+    Derivative.exists_frame_exp (I := I) γ Z t hγ hZ B hBnear
   obtain ⟨c', hcsm', hcval', hcexp'⟩ :=
-    exists_frame_exp (I := I) γ Z' t hγ hZ' B hBnear
+    Derivative.exists_frame_exp (I := I) γ Z' t hγ hZ' B hBnear
   have hBcurve :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun s : Real =>
@@ -297,7 +295,7 @@ private theorem curvDeriv_right_at
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (γ s) (c i s • B i (γ s)) : TangentBundle I M)) := by
     intro i
-    exact contMDiff_smul_bundleField_perp (I := I)
+    exact PerpendicularFrame.contMDiff_smul_bundleField_perp (I := I)
       hγ (hcsm i) (hBcurve i)
   have hscaled' :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
@@ -305,33 +303,33 @@ private theorem curvDeriv_right_at
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (γ s) (c' i s • B i (γ s)) : TangentBundle I M)) := by
     intro i
-    exact contMDiff_smul_bundleField_perp (I := I)
+    exact PerpendicularFrame.contMDiff_smul_bundleField_perp (I := I)
       hγ (hcsm' i) (hBcurve i)
   have hsum :
-      curvDerivAlong (I := I) g γ X Y
+      TwoParameterFields.curvDerivAlong (I := I) g γ X Y
           (fun s => ∑ i, c i s • B i (γ s)) t =
-        ∑ i, curvDerivAlong (I := I) g γ X Y
+        ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ X Y
           (fun s => c i s • B i (γ s)) t := by
     simpa using curvDeriv_sum_right (I := I) g γ Finset.univ X Y
       (fun i s => c i s • B i (γ s)) t hγ hX hY
       (fun i _ => hscaled i)
   have hsum' :
-      curvDerivAlong (I := I) g γ X Y
+      TwoParameterFields.curvDerivAlong (I := I) g γ X Y
           (fun s => ∑ i, c' i s • B i (γ s)) t =
-        ∑ i, curvDerivAlong (I := I) g γ X Y
+        ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ X Y
           (fun s => c' i s • B i (γ s)) t := by
     simpa using curvDeriv_sum_right (I := I) g γ Finset.univ X Y
       (fun i s => c' i s • B i (γ s)) t hγ hX hY
       (fun i _ => hscaled' i)
   calc
-    curvDerivAlong (I := I) g γ X Y Z t =
-        curvDerivAlong (I := I) g γ X Y
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+        TwoParameterFields.curvDerivAlong (I := I) g γ X Y
           (fun s => ∑ i, c i s • B i (γ s)) t :=
       curvDeriv_congr (I := I) g γ Filter.EventuallyEq.rfl
         Filter.EventuallyEq.rfl hcexp
-    _ = ∑ i, curvDerivAlong (I := I) g γ X Y
+    _ = ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ X Y
           (fun s => c i s • B i (γ s)) t := hsum
-    _ = ∑ i, curvDerivAlong (I := I) g γ X Y
+    _ = ∑ i, TwoParameterFields.curvDerivAlong (I := I) g γ X Y
           (fun s => c' i s • B i (γ s)) t := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [curvDeriv_smul_right (I := I) g γ (c i) X Y
@@ -343,9 +341,9 @@ private theorem curvDeriv_right_at
         ((hcsm' i).contDiff.contDiffAt.differentiableAt (by simp))
         hX hY (hBcurve i)]
       rw [hcEq i]
-    _ = curvDerivAlong (I := I) g γ X Y
+    _ = TwoParameterFields.curvDerivAlong (I := I) g γ X Y
           (fun s => ∑ i, c' i s • B i (γ s)) t := hsum'.symm
-    _ = curvDerivAlong (I := I) g γ X Y Z' t :=
+    _ = TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z' t :=
       (curvDeriv_congr (I := I) g γ Filter.EventuallyEq.rfl
         Filter.EventuallyEq.rfl hcexp').symm
 
@@ -380,17 +378,17 @@ theorem curvDeriv_congr_at
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z' s) : TangentBundle I M)))
     (hXt : X t = X' t) (hYt : Y t = Y' t) (hZt : Z t = Z' t) :
-    curvDerivAlong (I := I) g γ X Y Z t =
-      curvDerivAlong (I := I) g γ X' Y' Z' t := by
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+      TwoParameterFields.curvDerivAlong (I := I) g γ X' Y' Z' t := by
   calc
-    curvDerivAlong (I := I) g γ X Y Z t =
-        curvDerivAlong (I := I) g γ X' Y Z t :=
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+        TwoParameterFields.curvDerivAlong (I := I) g γ X' Y Z t :=
       curvDeriv_left_at (I := I) g γ X X' Y Z t
         hγ hX hX' hY hZ hXt
-    _ = curvDerivAlong (I := I) g γ X' Y' Z t :=
+    _ = TwoParameterFields.curvDerivAlong (I := I) g γ X' Y' Z t :=
       curvDeriv_mid_at (I := I) g γ X' Y Y' Z t
         hγ hX' hY hY' hZ hYt
-    _ = curvDerivAlong (I := I) g γ X' Y' Z' t :=
+    _ = TwoParameterFields.curvDerivAlong (I := I) g γ X' Y' Z' t :=
       curvDeriv_right_at (I := I) g γ X' Y' Z Z' t
         hγ hX' hY' hZ hZ' hZt
 
@@ -400,7 +398,7 @@ theorem curvDeriv_restrict
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (t : Real) (hγ : ContMDiff 𝓘(Real, Real) I ∞ γ) :
-    curvDerivAlong (I := I) g γ
+    TwoParameterFields.curvDerivAlong (I := I) g γ
         (fun s => X (γ s)) (fun s => Y (γ s)) (fun s => Z (γ s)) t =
       nablaRiemannOp (I := I) g (γ t)
         ((mfderiv 𝓘(Real, Real) I γ t : Real →L[Real] _) (1 : Real))
@@ -417,7 +415,7 @@ theorem curvDeriv_restrict
     smoothExtensionTangent_eq (I := I) (γ t) v
   have hR :
       (fun s : Real =>
-          curvAlong (I := I) g γ
+          TwoParameterFields.curvAlong (I := I) g γ
             (fun r => X (γ r)) (fun r => Y (γ r)) (fun r => Z (γ r)) s) =
         fun s : Real => riemannSec cov X Y Z (γ s) := by
     funext s
@@ -469,14 +467,14 @@ theorem curvDeriv_restrict
   have hDZsm :
       ContMDiff I (I.prod 𝓘(Real, E)) ∞ (T% (covApply cov D Z)) :=
     covApply_contMDiff (cov := cov) D.contMDiff Z.contMDiff
-  change curvDerivAlong (I := I) g γ
+  change TwoParameterFields.curvDerivAlong (I := I) g γ
       (fun s => X (γ s)) (fun s => Y (γ s)) (fun s => Z (γ s)) t =
     nablaRiemannOp (I := I) g (γ t) v (X (γ t)) (Y (γ t)) (Z (γ t))
   rw [show v = D (γ t) from hD.symm, nablaRiemannOp_sec]
   rw [show leviCivitaConnection (I := I) g = cov from rfl]
-  unfold curvDerivAlong
+  unfold TwoParameterFields.curvDerivAlong
   rw [hR, hRcov]
-  unfold curvAlong
+  unfold TwoParameterFields.curvAlong
   simp only
   rw [hXcov, hYcov, hZcov]
   rw [riemannOp_apply_smooth (cov := cov) hDXsm Y.contMDiff Z.contMDiff]
@@ -502,7 +500,7 @@ theorem curvDeriv_eq_nabla
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (γ s) (Z s) : TangentBundle I M))) :
-    curvDerivAlong (I := I) g γ X Y Z t =
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
       nablaRiemannOp (I := I) g (γ t)
         ((mfderiv 𝓘(Real, Real) I γ t : Real →L[Real] _) (1 : Real))
         (X t) (Y t) (Z t) := by
@@ -555,8 +553,8 @@ theorem curvDeriv_eq_nabla
   have hZval : Z t = Z₀ (γ t) :=
     (smoothExtensionTangent_eq (I := I) (γ t) (Z t)).symm
   calc
-    curvDerivAlong (I := I) g γ X Y Z t =
-        curvDerivAlong (I := I) g γ
+    TwoParameterFields.curvDerivAlong (I := I) g γ X Y Z t =
+        TwoParameterFields.curvDerivAlong (I := I) g γ
           (fun s => X₀ (γ s)) (fun s => Y₀ (γ s))
           (fun s => Z₀ (γ s)) t :=
       curvDeriv_congr_at (I := I) g γ
@@ -572,9 +570,9 @@ theorem curvDeriv_eq_nabla
           (X t) (Y t) (Z t) := by
       rw [← hXval, ← hYval, ← hZval]
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Covariant
 
 end

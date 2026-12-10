@@ -11,10 +11,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open Function _root_.Manifold Set
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
@@ -82,6 +81,6 @@ theorem pointedMaps_eventually_fixedDomainEmbedding
   exact ⟨pointedDomainEmbedding Phi e U k hU,
     pointedMaps_restrict_isSmoothEmbedding Phi e U k hU, fun _ => rfl⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

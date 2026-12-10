@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 section
@@ -22,7 +22,7 @@ variable {H : Type} [TopologicalSpace H]
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete
     [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
       (⟨metricRm04At (S.metric t) x,
@@ -78,7 +78,7 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete_existence_and_uniqueness
     [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
       (⟨metricRm04At (S.metric t) x,
@@ -99,14 +99,14 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete_exist
       ∃ (d : ℝ) (hsd : s < d),
         ∃ Q : CompleteBoundedCurvatureSolutionOn
           (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (M := N)
-          (D := RealTimeInterval.closedOpen s d hsd),
+          (D := Analysis.TimeInterval.RealTimeInterval.closedOpen s d hsd),
           Q.solution.metric s = h₀ ∧
           ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico s d, ∀ y : N,
             normSq0S (Q.solution.metric t) y 4
               (metricRm04At (Q.solution.metric t) y) ≤ C)
     (hclosedUnique : ∀ u v, a < u → (huv : u < v) → v < b →
       ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-        (D := RealTimeInterval.closed u v huv.le),
+        (D := Analysis.TimeInterval.RealTimeInterval.closed u v huv.le),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : M,
         normSq0S (S₁.solution.metric t) x 4
           (metricRm04At (S₁.solution.metric t) x) ≤ C) →
@@ -122,7 +122,7 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete_exist
   classical
   have hunique : ∀ u v, a < u → (huv : u < v) → v < b →
       ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
-        (D := RealTimeInterval.closedOpen u v huv),
+        (D := Analysis.TimeInterval.RealTimeInterval.closedOpen u v huv),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico u v, ∀ x : M,
         normSq0S (S₁.solution.metric t) x 4
           (metricRm04At (S₁.solution.metric t) x) ≤ C) →
@@ -186,7 +186,7 @@ variable {H : Type} [TopologicalSpace H]
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_compact
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
       (⟨metricRm04At (S.metric t) x,

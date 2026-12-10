@@ -151,7 +151,7 @@ theorem exists_closed_disk_extension_of_uniformContinuousOn_embedded_limit
       Tendsto (fun n => Φ (diskExtension (u n) z)) atTop (𝓝 (η z)) := by
     let c : Circle := ⟨z, mem_sphere_zero_iff_norm.mpr hz⟩
     have hc : radialDirection z = c := radialDirection_unit c
-    have hh := tendstoUniformly_diskExtension_boundary_of_tendsto_diskTrace htr
+    have hh := Analysis.Sobolev.Euclidean.Trace.tendstoUniformly_diskExtension_boundary_of_tendsto_diskTrace htr
       (fun _ : Unit => c)
     have hpoint := hh.tendsto_at ()
     change Tendsto (fun n => Φ (u n (diskRetraction z))) atTop

@@ -75,10 +75,9 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
 omit [IsManifold ThreeModel ∞ M] in
@@ -93,10 +92,10 @@ theorem surjective_singularHomologyMap_two_compl_singleton (x : M) :
     ← LinearMap.exact_iff.mp (integralRelative_exact_absolute 2 ({x}ᶜ : Set M)),
     hzero, LinearMap.ker_zero]
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
     (x : M) :
-    Function.Surjective (absoluteToRelative M ({x}ᶜ) 3) ↔
+    Function.Surjective (ThreeManifold.absoluteToRelative M ({x}ᶜ) 3) ↔
       Function.Injective
         (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) := by
   rw [absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero x]
@@ -113,7 +112,7 @@ theorem absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_comp
 omit [IsManifold ThreeModel ∞ M] in
 theorem absoluteToRelative_surjective_iff_bijective_singularHomologyMap_two_compl_singleton
     (x : M) :
-    Function.Surjective (absoluteToRelative M ({x}ᶜ) 3) ↔
+    Function.Surjective (ThreeManifold.absoluteToRelative M ({x}ᶜ) 3) ↔
       Function.Bijective
         (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) :=
   (absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton x).trans
@@ -122,7 +121,7 @@ theorem absoluteToRelative_surjective_iff_bijective_singularHomologyMap_two_comp
 omit [IsManifold ThreeModel ∞ M] in
 theorem absoluteToRelative_bijective_iff_subsingleton_punctured_and_injective_homologyMap_two
     (x : M) :
-    Function.Bijective (absoluteToRelative M ({x}ᶜ) 3) ↔
+    Function.Bijective (ThreeManifold.absoluteToRelative M ({x}ᶜ) 3) ↔
       Subsingleton (IntegralHomology ({x}ᶜ : Set M) 3) ∧
         Function.Injective
           (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) :=
@@ -139,11 +138,11 @@ theorem nonempty_linearEquiv_int_of_subsingleton_punctured_of_injective_singular
     (hinj : Function.Injective
       (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x₀}ᶜ : Set M)))) :
     Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) :=
-  ⟨(LinearEquiv.ofBijective ((absoluteToRelative M ({x₀}ᶜ) 3).hom)
-      ⟨absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃,
+  ⟨(LinearEquiv.ofBijective ((ThreeManifold.absoluteToRelative M ({x₀}ᶜ) 3).hom)
+      ⟨ThreeManifold.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃,
         (absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
           x₀).mpr hinj⟩).trans
-    (localIntegralHomologyEquivInt (M := M) x₀)⟩
+    (ThreeManifold.localIntegralHomologyEquivInt (M := M) x₀)⟩
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem subsingleton_integralHomology_compl_singleton_three_iff_noncompactPoincareDualityThreeZero
@@ -173,10 +172,10 @@ theorem injective_singularHomologyMap_two_compl_singleton_sphereThree (v : Spher
 
 theorem not_injective_singularHomologyMap_two_compl_origin_threeSpace :
     ¬ Function.Injective
-      (integralSingularHomologyMap 2 (singularSubspaceInclusion ({0}ᶜ : Set ThreeSpace))) :=
+      (integralSingularHomologyMap 2 (singularSubspaceInclusion ({0}ᶜ : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))) :=
   fun hinj => not_surjective_absoluteToRelative_threeSpace_compl_origin
     ((absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
-      (M := ThreeSpace) 0).mpr hinj)
+      (M := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).mpr hinj)
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem closedThreeManifoldPuncturedVanishing_iff_noncompactPoincareDuality
@@ -215,7 +214,7 @@ theorem exists_unique_fundamentalClass_of_punctured_noncompactPoincareDuality
     (hpd₂ : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (hpd₃ : noncompactPoincareDualityThreeZero ({x₀}ᶜ : Set M)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
-      absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x := by
+      ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = ThreeManifold.localOrientationClass o x := by
   have h₁ : Subsingleton (integralSingularCohomology 1 M) :=
     integralSingularCohomology_one_subsingleton (X := M)
   exact ThreeManifold.exists_unique_fundamentalClass_of_puncturedVanishing_through_connecting

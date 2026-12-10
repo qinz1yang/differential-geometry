@@ -14,18 +14,19 @@ noncomputable section
 
 open Set Filter Manifold MeasureTheory TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison.Distance DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology BigOperators NNReal
 
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
 private theorem strong_seed_traced_region
@@ -50,12 +51,12 @@ private theorem capture_terminal_quarter
     (U : Opens (H.stageAt t).Carrier)
     (hU : (U : Set (H.stageAt t).Carrier) =
       riemannianBallOf (H.stageMetric (H.activeStage t) t) p r)
-    (S : SolutionFamily (I := ThreeModel) (M := U))
-    (hS : IsSolutionOn S (RealTimeInterval.closed aSeed.val t.val hSeedTime))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed aSeed.val t.val hSeedTime))
     (hterminal : S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U)
     (hRm : ∀ s ∈ Icc aSeed.val t.val, ∀ z : U,
       normSq0S (S.metric s) z 4 (S.rm04 s z) ≤ ((3 * r ^ 2)⁻¹) ^ 2)
-    (f : U → (H.stageAt a).Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
+    (f : U → (H.stageAt a).Carrier) (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f)
     (hinj : Function.Injective f)
     (hpast : S.metric a = localPullMetric (H.stageMetric (H.activeStage a) a) f hf)
     (pU : U) (hpU : pU.val = p) (L core : ℝ) (hL : 0 < L)
@@ -66,16 +67,16 @@ private theorem capture_terminal_quarter
   classical
   have hSeedA' : (aSeed : ℝ) ≤ a := hSeedA
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hRic (s : ℝ) (hs : s ∈ Icc aSeed.val t.val) (z : U)
-      (w : TangentSpace ThreeModel z) :
+      (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) :
       |ricciTensor (S.metric s) z w w| ≤
         (r ^ 2)⁻¹ * (S.metric s).inner z w w := by
     have hnorm : Real.sqrt (normSq0S (S.metric s) z 4
         (metricRm04At (S.metric s) z)) ≤ (3 * r ^ 2)⁻¹ :=
       (Real.sqrt_le_iff).mpr ⟨by positivity, hRm s hs z⟩
     have hraw := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_apply_le_finrank_mul_norm (S.metric s) z w
-    have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     have hcoef : (3 : ℝ) * (3 * r ^ 2)⁻¹ = (r ^ 2)⁻¹ := by
       field_simp [hr.ne']
@@ -83,7 +84,7 @@ private theorem capture_terminal_quarter
       rw [← hcoef]
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hnorm (by norm_num))
         (metric_inner_self_nonneg _ _ _))
-  have hcompare (z : U) (w : TangentSpace ThreeModel z) :
+  have hcompare (z : U) (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) :
       (S.metric t).inner z w w ≤
         L ^ 2 * (localPullMetric (H.stageMetric (H.activeStage a) a) f hf).inner z w w := by
     have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
@@ -103,10 +104,10 @@ private theorem capture_terminal_quarter
         exact hz.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr])))
     simpa only [localPullMetric_subtype_val, ← hterminal] using hc
   let V := hf.image
-  let e : U ≃ₘ⟮ThreeModel, ThreeModel⟯ V :=
+  let e : U ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V :=
     DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage f hf hinj
-  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V ⟨e pU⟩
-  let Φ : PartialDiffeomorph ThreeModel ThreeModel U (H.stageAt a).Carrier ∞ :=
+  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel V ⟨e pU⟩
+  let Φ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (H.stageAt a).Carrier ∞ :=
     e.toPartialDiffeomorph.trans iV
   have hΦ : (Φ : U → (H.stageAt a).Carrier) = f := rfl
   have hsource : Φ.source = univ := by
@@ -125,7 +126,7 @@ private theorem capture_terminal_quarter
 theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     (a₀ c Rbirth : ℝ) (Cderiv : ℝ≥0)
     (ha₀ : 0 < a₀)
-    (hRbirth : StandardCap.transitionEnd ≤ Rbirth)
+    (hRbirth : DifferentialGeometry.Geometry.Neck.transitionEnd ≤ Rbirth)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
     (hWindow :
       ∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
@@ -139,7 +140,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
             0 ≤ v → v ≤ E → t.val - v ^ (2 : ℕ) ∈ H.stageDomain first →
           ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
           ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
-            (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+            (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) →
             (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
               (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
             gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
@@ -170,7 +171,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
               req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
               S.neck.scale = ((records i).static b).neck.scale →
               gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
-                S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ Rbirth}
+                S.window '' {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dbig | ‖z.val‖ ≤ Rbirth}
     )
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
@@ -181,7 +182,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     (r A : ℝ) (hA : 1 ≤ A) (hT : 2 * r ^ (2 : ℕ) < t.val)
     (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H t p r)
     (hvolume : ENNReal.ofReal (A⁻¹ * r ^ (3 : ℕ)) ≤
-      DifferentialGeometry.Geometry.Collapse.ballVolume
+      DifferentialGeometry.Geometry.Measure.ballVolume
         (H.stageMetric (H.activeStage t) t) p r)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ (2 : ℕ))
@@ -233,7 +234,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
         U = riemannianBallOf (H.stageMetric first a) O (r / 100) ∧
         IsOpen U ∧ 0 < κ₀ ∧ 0 < Dfull ∧ 0 < v ∧ v ^ (2 : ℕ) ≤ t.val ∧ r ≤ 2 * v ∧
         ENNReal.ofReal (κ₀ * v ^ (3 : ℕ)) ≤
-          riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
             (H.stageMetric first (t.val - v ^ (2 : ℕ))) U ∧
         ∀ y ∈ U,
           y ∈ E ∧
@@ -301,13 +302,13 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   obtain ⟨_, _, _, _, alpha, hAlpha, hAlphaTail1⟩ := hActionHalf
   obtain ⟨hAlpha0, hAlphab, hAlphaNodes, hAlphaAction⟩ := hAlphaTail1
   obtain ⟨a0, ha0t, ha0, V, hV, f, hFlowTail1⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p (strong_seed_traced_region H t p r hseed)
+    DifferentialGeometry.RicciFlow.Surgery.History.exists_common_flow_of_backwardTraces H t p (strong_seed_traced_region H t p r hseed)
   obtain ⟨hf, hinj, hcross, hlast, hFlowTail2⟩ := hFlowTail1
   obtain ⟨S, hS, hmetric, hRm⟩ := hFlowTail2
   have ha0eq : a0 = aSeed := Subtype.ext (ha0.trans hSeedClock.symm)
   subst a0
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel V.isOpen)
   have hpV : p ∈ V := by
     change p ∈ (V : Set (H.stageAt t).Carrier)
     rw [hV]
@@ -410,7 +411,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   have hUopen : IsOpen U :=
     isOpen_lt (continuous_riemannianEDist (H.stageMetric first a) O) continuous_const
   have hvolumeU : ENNReal.ofReal (κ₀ * v ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
         (H.stageMetric first (t.val - v ^ 2)) U := by
     have hpInner : p ∈ riemannianBallOf (H.stageMetric last t) p (r / 4) := by
       change riemannianEDistOf _ p p < ENNReal.ofReal (r / 4)
@@ -423,10 +424,10 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
       (seedTrace.restrictFirst (H.activeStage_mono has) hle)
       (r / 100) (by positivity) (by linarith only [hr])
     change ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * (r / 100) ^ 3) ≤
-      Geometry.Collapse.ballVolume (H.stageMetric first a) O (r / 100) at hh
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric first a) O (r / 100) at hh
     rw [← ha]
     change ENNReal.ofReal (κ₀ * v ^ 3) ≤
-      Geometry.Collapse.ballVolume (H.stageMetric first a) O (r / 100)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric first a) O (r / 100)
     apply (ENNReal.ofReal_le_ofReal ?_).trans hh
     calc
       κ₀ * v ^ 3 ≤ κ₀ * r ^ 3 :=
@@ -464,7 +465,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
       (Icc_subset_Icc has' le_rfl) (Ioo_subset_Ioo has' le_rfl)
       (fun s hs z => hRm s ⟨has'.trans hs.1, hs.2⟩ z)
       qV yV hbv hdistlt hcompactConnector hclockConnector
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hdim, Nat.cast_ofNat] at hBetaBound
   have hExpConnector : 2 * (3 : ℝ) ^ 2 * (3 * r ^ 2)⁻¹ * (t.val - a.val) = 9 / 2 := by
     rw [ha, hv2]
@@ -507,7 +508,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   let fConnector (j : H.StageInterval first middle) : V → (H.stage j.val).Carrier :=
     f ⟨j.val, (H.activeStage_mono has).trans j.property.1, j.property.2.trans hml⟩
   have hfConnector (j : H.StageInterval first middle) :
-      IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fConnector j) :=
+      IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fConnector j) :=
     hf ⟨j.val, (H.activeStage_mono has).trans j.property.1, j.property.2.trans hml⟩
   have hcrossConnector (i : Fin H.eventCount) (hi : first ≤ i.castSucc) (hl : i.succ ≤ middle)
       (z : V) :
@@ -544,7 +545,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   obtain ⟨_, _, _, _, beta, hBeta, hBetaTail1⟩ := hACValue
   obtain ⟨hBetab, hBetav, hBetaNodes, hBetaAction⟩ := hBetaTail1
   obtain ⟨gamma, hGamma, hGamma0, hGammaTail1⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_regularizedExtendedAction_eq_add H first middle last hfm hml
+    DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_regularizedExtendedAction_eq_add H first middle last hfm hml
       t.val (3 / a₀) 0 b v actionHalf (lRegularizedAction S t.val betaV b v)
       (le_refl 0) hb.le hbv.le hupperIcc hmiddle hlower hscalarClock
       alpha beta hAlpha hBeta (hAlphab.trans hBetab.symm)
@@ -575,7 +576,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
       t.val (3 / a₀) 0 v hupper hscalarClock x y hfiniteC1
   obtain ⟨hx, hyEnd, hNodes, hSumC1⟩ := hMinTail1
   have hAC (j : H.StageInterval first last) :
-      Manifold.absolutelyContinuousOnInterval ThreeModel (minimizer j)
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (minimizer j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val) :=
     Manifold.absolutelyContinuousOnInterval_of_contMDiffOn (hC1 j).contMDiffOn
   have hSumCost : (((∑ j : H.StageInterval first last,
@@ -635,6 +636,6 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   exact hCostLt.le.trans (WithTop.coe_le_coe.mpr (by
     linarith only [mul_le_mul_of_nonneg_left hrTwoV hD.le]))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

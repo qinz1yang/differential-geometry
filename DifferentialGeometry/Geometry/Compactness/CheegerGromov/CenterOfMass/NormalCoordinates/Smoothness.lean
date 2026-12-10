@@ -11,10 +11,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates
 
-open Bundle
+
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -26,8 +26,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 section NormalCoordinateSmoothness
 
 open Set _root_.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 
 variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
   [T2Space M'] [T2Space (TangentBundle I M')] [SigmaCompactSpace M']
@@ -35,14 +35,14 @@ variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I �
 variable [RiemannianBundle (fun x : M' => TangentSpace I x)]
 variable [PseudoEMetricSpace M'] [IsRiemannianManifold I M'] [CompleteSpace M']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] in
 theorem normalChartCenterOfMass_contDiffOn
     [Module.Finite ℝ E]
     [IsContinuousRiemannianBundle E (fun x : M' => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M')
-    (hEnorm : IsMetricNorm (I := I) (M := M') g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M') g)
     (p : M') {ι : Type} [Fintype ι] (join : M' → M' → ℝ → M') (r : ℝ)
     (H : ∀ params : (ι → ℝ) × (ι → E),
       CenterOfMassConditions (I := I) g params.1
@@ -148,5 +148,5 @@ theorem normalChartCenterOfMass_contDiffOn
 
 end NormalCoordinateSmoothness
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates

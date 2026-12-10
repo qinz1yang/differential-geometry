@@ -10,10 +10,10 @@ set_option autoImplicit false
 
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -69,4 +69,4 @@ theorem boundaryPhase_original_birth_limit (g : SmoothRiemannianMetric I M) (p :
   rw [hcenter] at hinverse
   exact hinverse.congr' heq.symm
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

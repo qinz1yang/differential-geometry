@@ -19,10 +19,10 @@ variable {E F H JH M N : Type*}
   [I.Boundaryless] [J.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace JH N] [IsManifold J ∞ N] [T2Space N]
-  {D : Geometry.Curvature.RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem PhiAlmostNonnegative.localPullback
-    {S : SolutionFamily (I := J) (M := N)} {W : Set ℝ} {Phi : ℝ → ℝ}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)} {W : Set ℝ} {Phi : ℝ → ℝ}
     (hS : PhiAlmostNonnegative S W Phi)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) :
     PhiAlmostNonnegative (S.localPullback f hf) W Phi := by

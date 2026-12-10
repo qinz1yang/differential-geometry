@@ -34,7 +34,7 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem metric_hasDerivWithinAt_fst_of_prod
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (Phi : N × P → M)
     (hPhi : IsLocalDiffeomorph (J.prod K) I ∞ Phi)
     (g : ℝ → SmoothRiemannianMetric J N) (h : ℝ → SmoothRiemannianMetric K P)
@@ -70,12 +70,12 @@ theorem metric_hasDerivWithinAt_fst_of_prod
     (mfderiv (J.prod K) I Phi (x, y) V)).hasDerivWithinAt (s := A)
   rw [hricci]
   apply HasDerivWithinAt.congr _ heq (heq t ht)
-  simpa only [SolutionFamily.ricciAt,
-    metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using hd
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hd
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem metric_hasDerivWithinAt_snd_of_prod
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (Phi : N × P → M)
     (hPhi : IsLocalDiffeomorph (J.prod K) I ∞ Phi)
     (g : ℝ → SmoothRiemannianMetric J N) (h : ℝ → SmoothRiemannianMetric K P)
@@ -111,18 +111,18 @@ theorem metric_hasDerivWithinAt_snd_of_prod
     (mfderiv (J.prod K) I Phi (x, y) V)).hasDerivWithinAt (s := A)
   rw [hricci]
   apply HasDerivWithinAt.congr _ heq (heq t ht)
-  simpa only [SolutionFamily.ricciAt,
-    metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using hd
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hd
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem isSolutionOn_fst_of_prod
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : ℝ → SmoothRiemannianMetric J N) (h : ℝ → SmoothRiemannianMetric K P)
     (Phi : N × P → M) (hPhi : IsLocalDiffeomorph (J.prod K) I ∞ Phi) (y₀ : P)
     {α β a : ℝ} (ha : a ∈ Ioo α β) (hreg : Ioo α β ⊆ D.regular)
     (hprod : ∀ t ∈ Ioo α β, localPullMetric (S.metric t) Phi hPhi = (g t).prod (h t)) :
     IsSolutionOn ({ metric := g } :
-      SolutionFamily (I := J) (M := N)) (RealTimeInterval.openInterval α β a ha) := by
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Analysis.TimeInterval.RealTimeInterval.openInterval α β a ha) := by
   let Y : N → M := fun x => Phi (x, y₀)
   have hY : ContMDiff J I ∞ Y :=
     hPhi.contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
@@ -158,10 +158,10 @@ theorem isSolutionOn_fst_of_prod
     intro p hp
     exact (hS.smoothMetric.metricCLMSmoothAt
       (D.regular_isOpen.mem_nhds (hreg hp.1))).contMDiffWithinAt
-  have hgram := chartGramMatrix_joint_contMDiffOn_of_pullback
+  have hgram := DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback
     S.metric (Ioo α β) hmetric g Y hY hinner
   have hjoint := DifferentialGeometry.Geometry.Metric.metricCLMSection_jointContMDiffOn_of_chartGram_Ioo g α β hgram
-  apply isSolutionOn_of_joint_metric (RealTimeInterval.openInterval α β a ha)
+  apply isSolutionOn_of_joint_metric (Analysis.TimeInterval.RealTimeInterval.openInterval α β a ha)
     isOpen_Ioo.uniqueDiffOn g hjoint
   intro t ht x u v
   exact metric_hasDerivWithinAt_fst_of_prod S hS Phi hPhi g h

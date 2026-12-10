@@ -6,9 +6,6 @@ import all DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakH
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -16,26 +13,21 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianTensorPairingLp
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.HessianLpClass
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
-open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaWeakRaw
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -78,34 +70,34 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma chosenChartFirstWeakPartial_ae_zero_off_support
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (j : Fin (Module.finrank ℝ E)) :
     chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α j
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+          Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
-  set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  set V : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+    Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
+  have hΩ_open : IsOpen Ω := Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_open : IsOpen V := hΩ_open.sdiff
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+    (Sobolev.Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
   have hV_subset : V ⊆ Ω := Set.sdiff_subset
   let f : EuclN → ℝ := DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
     (I := I) (M := M) (chartAtlasPOU I M) α
-    ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
+    ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
   unfold chosenChartFirstWeakPartial
   change DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
       (d := Module.finrank ℝ E) 2 j f Ω
     =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ))
   have h_memW1p_Ω : DeGiorgi.MemW1p 2 f Ω :=
-    (chartPushed_memWkp_two_of_laplacianDomain
+    (LaplacianDomain.Chart.chartPushed_memWkp_two_of_laplacianDomain
       (I := I) (M := M) g hu_h α).memW1p
   have h_zero : ∀ y ∈ V, f y = 0 := by
     intro y hy
-    exact chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M) α _
+    exact Sobolev.Approximation.Density.chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M) α _
       hy.1 hy.2
   have hV_off_support : V ⊆ Ω \ tsupport f := by
     intro y hy
@@ -122,17 +114,17 @@ private lemma chosenChartFirstWeakPartial_ae_zero_off_support
 private lemma chartChristoffelCorrectionWeak_ae_zero_off_support
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (k l : Fin (Module.finrank ℝ E)) :
     chartChristoffelCorrectionWeak (I := I) (M := M) (u_h := u_h) g α k l
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+          Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
   have h_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)),
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+          Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)),
       ∀ m : Fin (Module.finrank ℝ E),
         chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m y = 0 :=
     ae_all_iff.mpr fun m => chosenChartFirstWeakPartial_ae_zero_off_support
@@ -144,12 +136,12 @@ private lemma chartChristoffelCorrectionWeak_ae_zero_off_support
 private lemma chosenChartSecondWeakPartial_ae_zero_off_support
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (k l : Fin (Module.finrank ℝ E)) :
     chosenChartSecondWeakPartial (I := I) (M := M) (u_h := u_h) g α k l
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+          Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) :=
   laplacianDomainHessianChart_ae_zero_off_support
     (I := I) (M := M) g α hu_h k l
@@ -157,12 +149,12 @@ private lemma chosenChartSecondWeakPartial_ae_zero_off_support
 private lemma chartTensorWeakHessianRaw_ae_zero_off_support
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (k l : Fin (Module.finrank ℝ E)) :
     chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+          Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
   unfold chartTensorWeakHessianRaw
@@ -176,20 +168,20 @@ private lemma chartTensorWeakHessianRaw_ae_zero_off_support
 private lemma chartTensorWeakHessianRaw_memLp_chartTarget
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (k l : Fin (Module.finrank ℝ E)) :
     MemLp (chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hK_def
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set K : Set EuclN := Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hK_def
   set V : Set EuclN := Ω \ K with hV_def
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    Sobolev.Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α
   have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have hK_sub_Ω : K ⊆ Ω := chartImagePOUTsupport_subset_target (I := I) (M := M) α
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hK_sub_Ω : K ⊆ Ω := Sobolev.Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α
+  have hΩ_open : IsOpen Ω := Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
   have hV_meas : MeasurableSet V := hΩ_meas.diff hK_meas
   set H : EuclN → ℝ := chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l with hH_def
@@ -222,26 +214,26 @@ private lemma chartTensorWeakHessianRaw_memLp_chartTarget
 private lemma chartTensorPairingLocal_ae_eq_cutoff
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     chartTensorPairingLocal (I := I) (M := M) (u_h := u_h) g α φ =ᵐ[
         (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       (fun y : EuclN => ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
             ∑ l : Fin (Module.finrank ℝ E),
               cutoffInvGram (I := I) (M := M) g α i k y *
                 cutoffInvGram (I := I) (M := M) g α j l y *
-                DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+                DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
                   (I := I) (M := M) g α φ i j y *
                 chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
-  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
+  set K : Set EuclN := Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
+    (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have hV_meas : MeasurableSet (Ω \ K) := hΩ_meas.diff
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed.measurableSet
+    (Sobolev.Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed.measurableSet
   have hae_zero_all : ∀ᵐ y ∂(volume : Measure EuclN),
       ∀ k l : Fin (Module.finrank ℝ E), y ∈ Ω \ K →
         chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y = 0 :=
@@ -260,7 +252,7 @@ private lemma chartTensorPairingLocal_ae_eq_cutoff
   · have hη_one : chartCutoffα (I := I) (M := M) α y = 1 :=
       chartCutoffα_eq_one_on_K (I := I) (M := M) α y hyK
     simp only [cutoffInvGram,
-      DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub,
+      DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub,
       hη_one, one_mul]
   · rw [hy_zeros k l ⟨hyΩ, hyK⟩, mul_zero, mul_zero]
 
@@ -269,7 +261,7 @@ private lemma cutoffHessianPhiPub_bounded
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     (i j : Fin (Module.finrank ℝ E)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y : EuclN,
-      |DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+      |DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
         (I := I) (M := M) g α φ i j y| ≤ C := by
   classical
   set η := chartCutoffα (I := I) (M := M) α with hη_def
@@ -277,26 +269,26 @@ private lemma cutoffHessianPhiPub_bounded
   have hKη_compact : IsCompact Kη :=
     chartCutoffα_compactSupport (I := I) (M := M) α
   have h_cont : Continuous
-      (DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+      (DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
         (I := I) (M := M) g α φ i j) :=
-    DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub_continuous
+    DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub_continuous
       (I := I) (M := M) g α φ i j
   have h_zero_off : ∀ y : EuclN, y ∉ Kη →
-      DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+      DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
         (I := I) (M := M) g α φ i j y = 0 := by
     intro y hy
     have hη_zero : chartCutoffα (I := I) (M := M) α y = 0 :=
       image_eq_zero_of_notMem_tsupport hy
-    unfold DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+    unfold DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
     rw [hη_zero, zero_mul]
   by_cases hKη_ne : Kη.Nonempty
   · have h_norm_cont : ContinuousOn (fun y : EuclN =>
-        ‖DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+        ‖DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
           (I := I) (M := M) g α φ i j y‖) Kη :=
       h_cont.continuousOn.norm
     obtain ⟨y₀, _hy₀_K, hy₀_max⟩ :=
       hKη_compact.exists_isMaxOn hKη_ne h_norm_cont
-    set C := ‖DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+    set C := ‖DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
       (I := I) (M := M) g α φ i j y₀‖ with hC_def
     have hC_nn : 0 ≤ C := norm_nonneg _
     refine ⟨C, hC_nn, ?_⟩
@@ -304,9 +296,9 @@ private lemma cutoffHessianPhiPub_bounded
     by_cases hyK : y ∈ Kη
     · have h := hy₀_max hyK
       have h_eq :
-        |DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+        |DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
             (I := I) (M := M) g α φ i j y| =
-          ‖DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+          ‖DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
             (I := I) (M := M) g α φ i j y‖ := rfl
       rw [h_eq]; exact h
     · rw [h_zero_off y hyK, abs_zero]; exact hC_nn
@@ -320,24 +312,24 @@ private lemma cutoffHessianPhiPub_aestronglyMeasurable
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     (i j : Fin (Module.finrank ℝ E)) (μ : Measure EuclN) :
     AEStronglyMeasurable
-      (DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+      (DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
         (I := I) (M := M) g α φ i j) μ :=
-  (DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub_continuous
+  (DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub_continuous
     (I := I) (M := M) g α φ i j).aestronglyMeasurable
 
 private lemma cutoffTensorSummand_memLp_two
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j k l : Fin (Module.finrank ℝ E)) :
     MemLp (fun y : EuclN =>
         cutoffInvGram (I := I) (M := M) g α i k y *
           cutoffInvGram (I := I) (M := M) g α j l y *
-          DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+          DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
             (I := I) (M := M) g α φ i j y *
           chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   obtain ⟨C_ik, hC_ik_nn, hC_ik_bd⟩ :=
     cutoffInvGram_bounded (I := I) (M := M) g α i k
@@ -351,7 +343,7 @@ private lemma cutoffTensorSummand_memLp_two
     exact mul_nonneg (mul_nonneg hC_ik_nn hC_jl_nn) hC_φ_nn
   have h_H_lp : MemLp (chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
     chartTensorWeakHessianRaw_memLp_chartTarget (I := I) (M := M) g α hu_h k l
   set bdd_fn : EuclN → ℝ := fun y =>
     Ctot * |chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y|
@@ -359,31 +351,31 @@ private lemma cutoffTensorSummand_memLp_two
   have h_abs_H : MemLp (fun y => |chartTensorWeakHessianRaw
       (I := I) (M := M) (u_h := u_h) g α k l y|) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := h_H_lp.abs
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := h_H_lp.abs
   have hbdd_memLp : MemLp bdd_fn 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := h_abs_H.const_mul Ctot
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := h_abs_H.const_mul Ctot
   refine MemLp.mono hbdd_memLp ?_ ?_
   · have h_aesm_ik : AEStronglyMeasurable
         (cutoffInvGram (I := I) (M := M) g α i k)
         ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
       cutoffInvGram_aestronglyMeasurable (I := I) (M := M) g α i k _
     have h_aesm_jl : AEStronglyMeasurable
         (cutoffInvGram (I := I) (M := M) g α j l)
         ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
       cutoffInvGram_aestronglyMeasurable (I := I) (M := M) g α j l _
     have h_aesm_φ : AEStronglyMeasurable
-        (DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+        (DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
           (I := I) (M := M) g α φ i j)
         ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
       cutoffHessianPhiPub_aestronglyMeasurable (I := I) (M := M) g α φ i j _
     have h_aesm_H : AEStronglyMeasurable
         (chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l)
         ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
       h_H_lp.aestronglyMeasurable
     exact ((h_aesm_ik.mul h_aesm_jl).mul h_aesm_φ).mul h_aesm_H
   · refine Filter.Eventually.of_forall ?_
@@ -392,7 +384,7 @@ private lemma cutoffTensorSummand_memLp_two
     set H := chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y with hH_def
     set Gik := cutoffInvGram (I := I) (M := M) g α i k y with hGik_def
     set Gjl := cutoffInvGram (I := I) (M := M) g α j l y with hGjl_def
-    set Hφ := DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
+    set Hφ := DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.cutoffHessianPhiPub
       (I := I) (M := M) g α φ i j y with hHφ_def
     have h_abs_prod : |Gik * Gjl * Hφ * H| = |Gik| * |Gjl| * |Hφ| * |H| := by
       rw [abs_mul, abs_mul, abs_mul]
@@ -421,10 +413,10 @@ private lemma cutoffTensorSummand_memLp_two
 theorem chartTensorPairingLocal_memLp_two
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     MemLp (chartTensorPairingLocal (I := I) (M := M) (u_h := u_h) g α φ) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   refine MemLp.ae_eq
     (chartTensorPairingLocal_ae_eq_cutoff (I := I) (M := M) g α φ hu_h).symm ?_
@@ -441,20 +433,20 @@ theorem chartTensorPairingLocal_memLp_two
 noncomputable def chartTensorPairingLocalLp
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     Lp ℝ 2 ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
   (chartTensorPairingLocal_memLp_two (I := I) (M := M) g α φ hu_h).toLp _
 
 @[simp] lemma chartTensorPairingLocalLp_coeFn
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     (chartTensorPairingLocalLp (I := I) (M := M) g α φ hu_h :
         Lp ℝ 2 ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) =ᵐ[
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))) =ᵐ[
         (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       chartTensorPairingLocal (I := I) (M := M) (u_h := u_h) g α φ :=
   MemLp.coeFn_toLp _
 
@@ -502,7 +494,7 @@ lemma tensorHessPairingMChartContribution_zero_off_source
   have hsub :
       tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
         (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
   have hx_notsupp : x ∉ tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := fun h =>
     hx (hsub h)
   have hρ_zero : (chartAtlasPOU I M α : M → ℝ) x = 0 :=
@@ -525,41 +517,41 @@ lemma tensorHessPairingMChartContribution_eq_on_source
 private noncomputable def chartTensorPairingLocalRep
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) : EuclN → ℝ :=
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) : EuclN → ℝ :=
   (chartTensorPairingLocalLp (I := I) (M := M) g α φ hu_h :
     Lp ℝ 2 ((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α)))
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)))
 
 private lemma chartTensorPairingLocalRep_measurable
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     Measurable (chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h) :=
   (Lp.stronglyMeasurable _).measurable
 
 private lemma chartTensorPairingLocalRep_ae_eq
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h =ᵐ[
         (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       chartTensorPairingLocal (I := I) (M := M) (u_h := u_h) g α φ :=
   chartTensorPairingLocalLp_coeFn (I := I) (M := M) g α φ hu_h
 
 private lemma chartTensorPairingLocalRep_memLp_two
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     MemLp (chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
   Lp.memLp _
 
 private noncomputable def tensorContribSurrogate
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) (x : M) : ℝ :=
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) (x : M) : ℝ :=
   (chartAtlasPOU I M α : M → ℝ) x *
     DifferentialGeometry.Analysis.Sobolev.Chart.pullbackToManifold (I := I) α
       (chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h) x
@@ -567,7 +559,7 @@ private noncomputable def tensorContribSurrogate
 private lemma tensorContribSurrogate_measurable
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     Measurable (tensorContribSurrogate (I := I) (M := M) g φ α hu_h) := by
   classical
   refine Measurable.mul ?_ ?_
@@ -578,7 +570,7 @@ private lemma tensorContribSurrogate_measurable
 private lemma tensorContribSurrogate_zero_off_source
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     {x : M} (hx : x ∉ (chartAt H α).source) :
     tensorContribSurrogate (I := I) (M := M) g φ α hu_h x = 0 := by
   classical
@@ -590,7 +582,7 @@ private lemma tensorContribSurrogate_zero_off_source
 private lemma tensorContribSurrogate_tsupport_subset
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     tsupport (tensorContribSurrogate (I := I) (M := M) g φ α hu_h) ⊆
       (chartAt H α).source := by
   classical
@@ -608,12 +600,12 @@ private lemma tensorContribSurrogate_tsupport_subset
         tsupport fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
     closure_mono h_support_in_pou
   exact h_tsupp_in_pou.trans
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α)
 
 private lemma tensorContribSurrogate_eq_on_source
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     {x : M} (hx : x ∈ (chartAt H α).source) :
     tensorContribSurrogate (I := I) (M := M) g φ α hu_h x =
       (chartAtlasPOU I M α : M → ℝ) x *
@@ -627,7 +619,7 @@ private lemma tensorContribSurrogate_eq_on_source
 private lemma tensorContribSurrogate_ae_eq
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     tensorContribSurrogate (I := I) (M := M) g φ α hu_h =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g]
       tensorHessPairingMChartContribution (I := I) (M := M) (u_h := u_h) g φ α := by
@@ -637,14 +629,14 @@ private lemma tensorContribSurrogate_ae_eq
       chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h y ≠
       chartTensorPairingLocal (I := I) (M := M) (u_h := u_h) g α φ y } with hbadSet_def
   have h_bad_null : ((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α)) badSet = 0 := h_ae
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) badSet = 0 := h_ae
   obtain ⟨N, h_bad_sub_N, hN_meas, hN_null⟩ :=
     exists_measurable_superset_of_null h_bad_null
   have hN_null_inter : (volume : Measure EuclN)
-      (N ∩ chartTargetEuclid (I := I) (M := M) α) = 0 := by
+      (N ∩ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) = 0 := by
     rw [MeasureTheory.Measure.restrict_apply hN_meas] at hN_null
     exact hN_null
-  have hN_agree : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α, y ∉ N →
+  have hN_agree : ∀ y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α, y ∉ N →
       chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h y =
       chartTensorPairingLocal (I := I) (M := M) (u_h := u_h) g α φ y := by
     intro y _ hy_notN
@@ -662,10 +654,10 @@ private lemma tensorContribSurrogate_ae_eq
   · refine ⟨hx_source, ?_⟩
     simp only [Set.mem_ofPred_eq]
     have h_y_in_target : (toEuclidean (E := E)) ((extChartAt I α) x) ∈
-        chartTargetEuclid (I := I) (M := M) α := by
+        Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
       refine ⟨(extChartAt I α) x, ?_, rfl⟩
       have : x ∈ (extChartAt I α).source := by
-        rwa [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+        rwa [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
           (I := I) (M := M)]
       exact (extChartAt I α).map_source this
     by_contra h_not_in_N
@@ -684,13 +676,13 @@ private lemma tensorContribSurrogate_ae_eq
 private lemma chartPushedRaw_tensorContribSurrogate_le_rep
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) (y : EuclN) :
-    ‖DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) (y : EuclN) :
+    ‖DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
         (tensorContribSurrogate (I := I) (M := M) g φ α hu_h) y‖ₑ ≤
       ‖chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h y‖ₑ := by
   classical
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+  by_cases hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
+  · rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I) (M := M) α _ hy]
     have hy_target' : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
       rcases hy with ⟨w, hw_target, hwy⟩
@@ -701,7 +693,7 @@ private lemma chartPushedRaw_tensorContribSurrogate_le_rep
         (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈ (chartAt H α).source := by
       have : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈ (extChartAt I α).source :=
         (extChartAt I α).map_target hy_target'
-      rwa [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+      rwa [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
         (I := I) (M := M)] at this
     rw [tensorContribSurrogate_eq_on_source (I := I) (M := M) g φ α hu_h hx_source]
     have h_toE_extChart_x :
@@ -735,14 +727,14 @@ private lemma chartPushedRaw_tensorContribSurrogate_le_rep
         ≤ 1 * ‖chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h y‖ₑ := by
           gcongr
       _ = ‖chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h y‖ₑ := one_mul _
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
+  · rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_notMem
       (I := I) (M := M) α _ hy]
     simp
 
 private lemma tensorContribSurrogate_memLp_two
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     MemLp (tensorContribSurrogate (I := I) (M := M) g φ α hu_h) 2
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
@@ -752,19 +744,19 @@ private lemma tensorContribSurrogate_memLp_two
       (chartAt H α).source :=
     tensorContribSurrogate_tsupport_subset (I := I) (M := M) g φ α hu_h
   obtain ⟨C_α, hC_α_pos, hC_α_bnd⟩ :=
-    eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw
+    Integration.Measure.Chart.eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw
       (I := I) (M := M) g α (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) h_c_meas h_c_tsupp
   have h_chart_le : eLpNorm
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
         (tensorContribSurrogate (I := I) (M := M) g φ α hu_h)) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) ≤
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) ≤
     eLpNorm (chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :=
     eLpNorm_mono_eNorm
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_measurable
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_measurable
         (I := I) (M := M) α h_c_meas).aestronglyMeasurable
       (chartPushedRaw_tensorContribSurrogate_le_rep
         (I := I) (M := M) g φ α hu_h)
@@ -774,21 +766,21 @@ private lemma tensorContribSurrogate_memLp_two
   calc eLpNorm (tensorContribSurrogate (I := I) (M := M) g φ α hu_h) 2
         (riemannianVolumeMeasure (I := I) (M := M) g)
       ≤ ENNReal.ofReal C_α *
-          eLpNorm (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+          eLpNorm (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
             (tensorContribSurrogate (I := I) (M := M) g φ α hu_h)) 2
             ((volume : Measure EuclN).restrict
-              (chartTargetEuclid (I := I) (M := M) α)) := hC_α_bnd
+              (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := hC_α_bnd
     _ ≤ ENNReal.ofReal C_α *
           eLpNorm (chartTensorPairingLocalRep (I := I) (M := M) g α φ hu_h) 2
             ((volume : Measure EuclN).restrict
-              (chartTargetEuclid (I := I) (M := M) α)) := by gcongr
+              (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by gcongr
     _ < ⊤ :=
         ENNReal.mul_lt_top ENNReal.ofReal_lt_top h_rep_eLp_lt_top
 
 theorem tensorHessPairingMChartContribution_memLp_two
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     MemLp (tensorHessPairingMChartContribution (I := I) (M := M) (u_h := u_h) g φ α) 2
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
@@ -801,7 +793,7 @@ noncomputable def tensorHessPairingFunc
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
     (x : M) : ℝ :=
-  ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
     tensorHessPairingMChartContribution (I := I) (M := M) (u_h := u_h) g φ α x
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -810,13 +802,13 @@ omit [NeZero (Module.finrank ℝ E)] in
     {u_h : H1Compl (I := I) (M := M) g}
     (x : M) :
     tensorHessPairingFunc (I := I) (M := M) (u_h := u_h) g φ x =
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         tensorHessPairingMChartContribution (I := I) (M := M) (u_h := u_h) g φ α x := rfl
 
 theorem tensorHessPairingFunc_memLp_two
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     MemLp (tensorHessPairingFunc (I := I) (M := M) (u_h := u_h) g φ) 2
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
@@ -828,14 +820,14 @@ theorem tensorHessPairingFunc_memLp_two
 
 noncomputable def tensorHessPairingLp
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    (u_h_bundled : ↥(laplacianDomain (I := I) (M := M) g)) :
+    (u_h_bundled : ↥(Operator.laplacianDomain (I := I) (M := M) g)) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
   (tensorHessPairingFunc_memLp_two
     (I := I) (M := M) g φ u_h_bundled.2).toLp _
 
 @[simp] lemma tensorHessPairingLp_def
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    (u_h_bundled : ↥(laplacianDomain (I := I) (M := M) g)) :
+    (u_h_bundled : ↥(Operator.laplacianDomain (I := I) (M := M) g)) :
     tensorHessPairingLp (I := I) (M := M) g φ u_h_bundled =
       (tensorHessPairingFunc_memLp_two
         (I := I) (M := M) g φ u_h_bundled.2).toLp _ := rfl
@@ -844,7 +836,7 @@ def tensorPairingSmoothLeibnizDischarge
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     Prop :=
   ∀ᵐ x ∂(riemannianVolumeMeasure (I := I) (M := M) g),
-    (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    (∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       (chartAtlasPOU I M α : M → ℝ) x *
         chartTensorPairingLocal (I := I) (M := M)
           (u_h := smoothToH1Compl (I := I) (M := M) g v) g α φ
@@ -857,7 +849,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     tensorPairingSmoothLeibnizDischarge (I := I) (M := M) g φ v ↔
       ∀ᵐ x ∂(riemannianVolumeMeasure (I := I) (M := M) g),
-        (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+        (∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
           (chartAtlasPOU I M α : M → ℝ) x *
             chartTensorPairingLocal (I := I) (M := M)
               (u_h := smoothToH1Compl (I := I) (M := M) g v) g α φ
@@ -871,7 +863,7 @@ theorem tensorHessPairingFunc_aeEq_pou_weighted_chartLocal_smoothCase
     tensorHessPairingFunc (I := I) (M := M)
         (u_h := smoothToH1Compl (I := I) (M := M) g v) g φ
       =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
-      (fun x : M => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      (fun x : M => ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           chartTensorPairingLocal (I := I) (M := M)
             (u_h := smoothToH1Compl (I := I) (M := M) g v) g α φ
@@ -892,7 +884,7 @@ theorem tensorHessPairingFunc_aeEq_pou_weighted_chartLocal_smoothCase
     have h_pou_subord :
         tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
           (chartAt H α).source :=
-      DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
     have hx_notsupp : x ∉ tsupport
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := fun h => hx_source (h_pou_subord h)
     have hρ_zero : (chartAtlasPOU I M α : M → ℝ) x = 0 :=
@@ -904,7 +896,7 @@ theorem tensorHessPairingLp_smoothCase_of_discharge
     (h_discharge : tensorPairingSmoothLeibnizDischarge (I := I) (M := M) g φ v) :
     tensorHessPairingLp (I := I) (M := M) g φ
         ⟨smoothToH1Compl (I := I) (M := M) g v,
-          smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v⟩ =
+          Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v⟩ =
       hessPairingSmoothLp (I := I) (M := M) g φ v := by
   classical
   have h_step1 := tensorHessPairingFunc_aeEq_pou_weighted_chartLocal_smoothCase
@@ -920,19 +912,19 @@ theorem tensorHessPairingLp_smoothCase_of_discharge
   apply Lp.ext_iff.mpr
   set lhs := tensorHessPairingLp (I := I) (M := M) g φ
     ⟨smoothToH1Compl (I := I) (M := M) g v,
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v⟩
+      Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v⟩
   set rhs := hessPairingSmoothLp (I := I) (M := M) g φ v
   have h_lhs_coe := MemLp.coeFn_toLp
     (tensorHessPairingFunc_memLp_two (I := I) (M := M) g φ
-      (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v))
+      (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v))
   have h_rhs_coe := MemLp.coeFn_toLp
     (hessPairingChart_memLp_two (I := I) g φ
       (smoothScalarToContMDiffMap (I := I) (g := g) v))
   exact (h_lhs_coe.trans h_global_ae).trans h_rhs_coe.symm
 
-end HessianTensorPairingLp
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
 
 end

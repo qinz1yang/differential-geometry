@@ -19,7 +19,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 set_option autoImplicit false
 open Set Metric Function
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : Type u} [mX : MetricSpace X]
@@ -27,13 +27,13 @@ variable {X : Type u} [mX : MetricSpace X]
 def isEdgePoint (p : X) (Δ β σ : ℝ) : Prop :=
   ∃ (Y : Type v) (mY : MetricSpace Y), letI := mY
     ∃ (q : Y) (C : ℝ) (hC : 0 ≤ C), 200 * Δ < C ∧
-      Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β) ∧
-      Nonempty (KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ)
+      Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β) ∧
+      Nonempty (KleinerLottApproximation.KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ)
 
 theorem isEdgePoint_of_recentered_interval {Y : Type v} [mY : MetricSpace Y]
     {p : X} {q : Y} {Δ C β σ β' σ' c : ℝ} (hC : 0 ≤ C)
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
+    (G : KleinerLottApproximation.KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ)
     (a : X) (hc : 0 < c) (hβ' : β' < 1) (hσ' : 0 < σ') (hσ'one : σ' < 1)
     (hlength : 200 * Δ ≤ C) (hcontraction : 200 * Δ * (1 - c) ≤ σ' / 100)
     (hFerror : 3 * c * β ≤ β') (hFdomain : dist a p + β'⁻¹ / c + 2 * β ≤ β⁻¹)
@@ -53,8 +53,8 @@ theorem isEdgePoint_of_lipschitz_scale {Y : Type v} [MetricSpace Y]
     {p a : X} {q : Y} {Δ C β σ β' σ' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (hρ : LipschitzWith Λ ρ) (hρp : ρ p = 1) (hρa : 0 < ρ a)
     (hΔ : 1 ≤ Δ) (hC : 0 ≤ C)
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
+    (G : KleinerLottApproximation.KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ)
     (hβ' : 0 < β') (hσ' : 0 < σ')
     (hsmallβ' : β' < 1 / 10000) (hsmallσ' : σ' < 1 / 10000)
     (hscale : (Λ : ℝ) < 1 / (1000000 * Δ))
@@ -67,7 +67,7 @@ theorem isEdgePoint_of_lipschitz_scale {Y : Type v} [MetricSpace Y]
     let : MetricSpace X := mX.rescale (ρ a)⁻¹ (inv_pos.mpr hρa)
     isEdgePoint.{u, v} a Δ β' σ' := by
   have hclose : |ρ a - 1| ≤ 101 * Δ * Λ := by
-    have hh := abs_scale_ratio_sub_one_le hρ (p := p) (a := a) (by rw [hρp]; norm_num)
+    have hh := Scaling.abs_scale_ratio_sub_one_le hρ (p := p) (a := a) (by rw [hρp]; norm_num)
     rw [hρp, div_one, div_one] at hh
     exact hh.trans (by nlinarith [mul_le_mul_of_nonneg_left ha Λ.coe_nonneg])
   obtain ⟨_, _, hFerror, hFdomain, hcontraction, hGdomain, hGerror⟩ :=
@@ -158,7 +158,7 @@ theorem exists_halfPlane_map_of_isEdgePoint {X : Type u} [MetricSpace X] {p : X}
 
 theorem normSq_sub_le_of_halfPlane (z w : EuclideanSpace ℝ (Fin 2)) (h0 : 0 ≤ z 0 * w 0)
     (hz : 0 ≤ z 1) (hw : 0 ≤ w 1) : ‖z - w‖ ^ 2 ≤ ‖z‖ ^ 2 + ‖w‖ ^ 2 := by
-  rw [DifferentialGeometry.MetricGeometry.norm_sq_fin_two, DifferentialGeometry.MetricGeometry.norm_sq_fin_two, DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
+  rw [DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two, DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two, DifferentialGeometry.Geometry.Metric.Approximation.norm_sq_fin_two]
   simp only [PiLp.sub_apply]
   nlinarith [mul_nonneg hz hw]
 
@@ -210,7 +210,7 @@ theorem not_isEdgePoint_of_three_points {X : Type u} [MetricSpace X] {p x₁ x�
   · exact key x₂ x₃ h₂ h₃ h₂₃ h
 
 theorem not_isEdgePoint_of_hasEuclideanSplitting_two {X : Type u} [MetricSpace X] {p : X}
-    {β Δ b s : ℝ} (hβ : β ≤ 3 / 20) (h2 : HasEuclideanSplitting.{u, v} p 2 β) (hb : b ≤ 1 / 6)
+    {β Δ b s : ℝ} (hβ : β ≤ 3 / 20) (h2 : SplittingRank.HasEuclideanSplitting.{u, v} p 2 β) (hb : b ≤ 1 / 6)
     (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) : ¬ isEdgePoint.{u, v} p Δ b s := by
   rintro ⟨Y, mY, q, C, hC, -, ⟨F⟩, ⟨G⟩⟩
   obtain ⟨Y', mY', q', ⟨f⟩⟩ := h2
@@ -284,7 +284,7 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two {X : Type u} [MetricSpace X
       fin_cases i <;> simp [π, hFp, hGq]
     rw [this, norm_zero]
     norm_num
-  exact DifferentialGeometry.MetricGeometry.not_splitting_ge_two_at_halfplane_boundary_of_norm_le hβ (by linarith) π hπ hH hp0
+  exact DifferentialGeometry.Geometry.Metric.Approximation.not_splitting_ge_two_at_halfplane_boundary_of_norm_le hβ (by linarith) π hπ hH hp0
     (n := 2) le_rfl q' ⟨f⟩
 
 universe w
@@ -293,7 +293,7 @@ theorem not_isEdgePoint_of_thin_line {X : Type u} [mX : MetricSpace X] {p : X}
     {Δ b s δ D : ℝ} (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) (hδD : δ + D ≤ 1 / 100)
     (hthin : ∃ (Z : Type w) (mZ : MetricSpace Z) (z : Z), letI := mZ
       (∀ y y' : Z, dist y y' ≤ D) ∧
-      Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) δ)) :
+      Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) δ)) :
     ¬ isEdgePoint.{u, v} p Δ b s := by
   rintro ⟨Y, mY, q, C, hC, hCΔ, ⟨F⟩, ⟨G⟩⟩
   obtain ⟨Z, mZ, z, hZ, ⟨f⟩⟩ := hthin
@@ -539,10 +539,10 @@ theorem isEdgePoint_rescale_iff_of_ballIsometry (m : MetricSpace M) (m' : Metric
   let mR' := m'.rescale c'⁻¹ (inv_pos.mpr hc')
   have hN : Nonempty M' := ⟨p'⟩
   have hballR : @ball M mR.toPseudoMetricSpace p R = @ball M m.toPseudoMetricSpace p (R * c') :=
-    rescale_inv_ball m hc p R
+    Scaling.rescale_inv_ball m hc p R
   have hballR' : @ball M' mR'.toPseudoMetricSpace p' R =
       @ball M' m'.toPseudoMetricSpace p' (R * c') :=
-    rescale_inv_ball m' hc' p' R
+    Scaling.rescale_inv_ball m' hc' p' R
   have hdR : ∀ x ∈ @ball M' mR'.toPseudoMetricSpace p' R,
       ∀ y ∈ @ball M' mR'.toPseudoMetricSpace p' R,
         @dist M mR.toDist (φ x) (φ y) = @dist M' mR'.toDist x y := by
@@ -663,4 +663,4 @@ theorem infDist_weakEdge_eq_of_ballIsometry (φ : M' → M) (ρ : M → ℝ) (h�
 
 end WeakEdge
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

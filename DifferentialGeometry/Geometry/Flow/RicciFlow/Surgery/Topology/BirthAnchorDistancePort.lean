@@ -8,7 +8,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -28,7 +27,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {ε C1 C2 κ ρ : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
   {D q R : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
   {H : ℕ → RetainedCoreHistory.{u}}
@@ -72,7 +71,7 @@ private theorem eventually_incoming_scalar_le_at_normalized_distance_before_birt
   let r : ℝ := 2 * Dd * Lc * Real.sqrt (2 * A) + 1
   have hr0 : 0 < r := by dsimp [r]; positivity
   let D₂ : ℝ := Dcap + 1 + r
-  have hDcap0 : 0 < Dcap := StandardCap.transitionEnd_pos.trans hDcap
+  have hDcap0 : 0 < Dcap := DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hDcap
   obtain ⟨Cbirth, hCbirth, hP1⟩ := exists_capWindow_embedding_standard_close.{u} Ctime
   obtain ⟨RP, -, m₀, -, ζ₁, δ₀, hζ₁, hδ₀, hP1'⟩ :=
     hP1 Dcap D₂ η₃ hDcap0 (by dsimp [D₂]; linarith) hη₃
@@ -187,8 +186,8 @@ theorem eventually_scalar_le_at_normalized_distance_before_birth :
     | last => exact False.elim ((not_lt_of_ge (Fin.le_last _)) hkb)
     | cast j =>
       intro hmem z x hz hzx
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
-      rw [ObservedHistory.stageMetric_castSucc_apply] at hz hzx ⊢
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hz hzx ⊢
       have h := scalar_le_of_right_shift ((H n).toHistory.event j).incoming
         (v := v) (Rn := R n) (A := A) (A' := A + 1)
         (Dd := Dd) (D' := Dd + 1) (C₁ := C₁) (e := 1)

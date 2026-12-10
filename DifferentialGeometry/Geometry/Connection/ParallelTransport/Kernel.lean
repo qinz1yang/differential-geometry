@@ -311,7 +311,7 @@ def IsParallelSubmoduleFamily [I.Boundaryless]
   ∀ (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b),
     Submodule.map
-      (Riemannian.Variation.parallelTransportLinearEquivBetween
+      (ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g γ hγ hab).toLinearMap (S (γ a)) = S (γ b)
 
 namespace IsParallelSubmoduleFamily
@@ -323,7 +323,7 @@ theorem map_parallelTransportBetween [I.Boundaryless]
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b) :
     Submodule.map
-      (Riemannian.Variation.parallelTransportLinearEquivBetween
+      (ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g γ hγ hab).toLinearMap (S (γ a)) = S (γ b) :=
   h γ hγ hab
 
@@ -333,7 +333,7 @@ theorem parallelTransportBetween_mem_iff [I.Boundaryless]
     (h : IsParallelSubmoduleFamily g S)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b) {v : TangentSpace I (γ a)} :
-    Riemannian.Variation.parallelTransportLinearEquivBetween
+    ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g γ hγ hab v ∈ S (γ b) ↔ v ∈ S (γ a) := by
   rw [← h γ hγ hab]
   simp
@@ -345,13 +345,13 @@ theorem parallelTransportSectionOnIcc_mem [I.Boundaryless]
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {L : ℝ} (hL : 0 < L) {v : TangentSpace I (γ 0)} (hv : v ∈ S (γ 0))
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) L) :
-    Riemannian.Variation.parallelTransportSectionOnIcc
+    ParallelTransport.Construction.parallelTransportSectionOnIcc
         (I := I) g γ hγ hL v t ∈ S (γ t) := by
   rcases ht.1.eq_or_lt with rfl | ht_pos
   · simpa using hv
   · have hmem := (h.parallelTransportBetween_mem_iff hγ ht_pos).mpr hv
-    rw [Riemannian.Variation.parallelTransportLinearEquivBetween_zero_apply] at hmem
-    rw [Riemannian.Variation.parallelTransportSectionOnIcc_eq_of_mem
+    rw [ParallelTransport.Construction.parallelTransportLinearEquivBetween_zero_apply] at hmem
+    rw [ParallelTransport.Construction.parallelTransportSectionOnIcc_eq_of_mem
       (I := I) g γ hγ ht_pos hL v (t := t) ⟨ht.1, le_rfl⟩ ht] at hmem
     exact hmem
 
@@ -361,23 +361,23 @@ theorem orthogonal [I.Boundaryless]
     (h : IsParallelSubmoduleFamily g S) :
     IsParallelSubmoduleFamily g
       (fun x =>
-        (Tensor0SBundle.tangentMetricData (I := I) g x).metric.orthogonal (S x)) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric.orthogonal (S x)) := by
   intro γ hγ a b hab
-  let e := Riemannian.Variation.parallelTransportLinearEquivBetween
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween
     (I := I) g γ hγ hab
   calc
     Submodule.map e.toLinearMap
-        ((Tensor0SBundle.tangentMetricData (I := I) g (γ a)).metric.orthogonal
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g (γ a)).metric.orthogonal
           (S (γ a))) =
-      (Tensor0SBundle.tangentMetricData (I := I) g (γ b)).metric.orthogonal
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g (γ b)).metric.orthogonal
         (Submodule.map e.toLinearMap (S (γ a))) := by
-          apply Tensor0SBundle.MetricFiberData.map_orthogonal_of_inner_eq
+          apply DifferentialGeometry.Geometry.Metric.MetricFiberData.map_orthogonal_of_inner_eq
           intro v w
-          rw [Tensor0SBundle.TangentMetricData.realizes_inner,
-            Tensor0SBundle.TangentMetricData.realizes_inner]
-          exact Riemannian.Variation.parallelTransportLinearEquivBetween_inner
+          rw [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner,
+            DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner]
+          exact ParallelTransport.Construction.parallelTransportLinearEquivBetween_inner
             (I := I) g γ hγ hab v w
-    _ = (Tensor0SBundle.tangentMetricData (I := I) g (γ b)).metric.orthogonal
+    _ = (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g (γ b)).metric.orthogonal
         (S (γ b)) := by rw [h γ hγ hab]
 
 end IsParallelSubmoduleFamily
@@ -388,7 +388,7 @@ def IsParallelContinuousAlternatingSubmoduleFamily [I.Boundaryless]
       Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ)) : Prop :=
   ∀ (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b),
-    let e := (Riemannian.Variation.parallelTransportLinearEquivBetween
+    let e := (ParallelTransport.Construction.parallelTransportLinearEquivBetween
       (I := I) g γ hγ hab).toContinuousLinearEquiv
     Submodule.map
       (e.continuousAlternatingMapCongrLeft (ι := Fin 2)).toLinearMap
@@ -404,7 +404,7 @@ theorem contractionAnnihilator [I.Boundaryless]
     IsParallelSubmoduleFamily g
       (fun x => ContinuousAlternatingMap.contractionAnnihilator (K x)) := by
   intro γ hγ a b hab
-  let e := (Riemannian.Variation.parallelTransportLinearEquivBetween
+  let e := (ParallelTransport.Construction.parallelTransportLinearEquivBetween
     (I := I) g γ hγ hab).toContinuousLinearEquiv
   change Submodule.map e.toLinearMap
       (ContinuousAlternatingMap.contractionAnnihilator (K (γ a))) =
@@ -469,7 +469,7 @@ theorem exists_smooth_parallel_contractionAnnihilator_range [I.Boundaryless]
   apply exists_smooth_parallel_contractionAnnihilator hE g R rfl
   intro γ hγ a b hab
   change Submodule.map
-      (((Riemannian.Variation.parallelTransportLinearEquivBetween
+      (((ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g γ hγ hab).toContinuousLinearEquiv
           |>.continuousAlternatingMapCongrLeft (ι := Fin 2)).toLinearMap)
       (A (γ a)).range = (A (γ b)).range

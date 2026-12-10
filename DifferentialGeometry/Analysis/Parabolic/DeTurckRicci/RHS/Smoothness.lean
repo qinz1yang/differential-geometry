@@ -7,7 +7,7 @@ import all DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
 
 public section
 
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -17,9 +17,7 @@ open Bundle
 open scoped Manifold ContDiff
 open DifferentialGeometry
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,19 +34,19 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
         lieDerivMetric (I := I) g W x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source := by
   classical
   intro x₀ hx₀
   have h_frame_on : ∀ k : Fin (Module.finrank ℝ E),
       ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-        (fun b : M => TotalSpace.mk' E b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+        (fun b : M => TotalSpace.mk' E b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
         (chartAt H α).source := fun k => by
-    have h := DifferentialGeometry.Tensor.Coordinates.chartAlphaFrame_section_contMDiffOn (I := I) α k
+    have h := DifferentialGeometry.Geometry.Coordinates.Frame.chartAlphaFrame_section_contMDiffOn (I := I) α k
     exact h
   obtain ⟨S, hS_eq⟩ :=
     exists_contMDiffSection_eqOn_nhd
-      (s := fun k : Fin (Module.finrank ℝ E) => fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
+      (s := fun k : Fin (Module.finrank ℝ E) => fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
       (u := (chartAt H α).source) (p := x₀)
       h_frame_on ((chartAt H α).open_source) hx₀
   have hSk_smooth : ∀ k : Fin (Module.finrank ℝ E),
@@ -129,7 +127,7 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
         + g.inner b (S i b)
             ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S j b)) := by
     intro b
-    exact DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric
+    exact DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric
       (I := I) g W b (S i b) (S j b)
   have h_pair_S_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M => lieDerivMetric (I := I) g W b (S i b) (S j b)) := by
@@ -144,7 +142,7 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
       (fun b : M => lieDerivMetric (I := I) g W b (S i b) (S j b)) x₀ := h_pair_S_smooth x₀
   have h_chart_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M => lieDerivMetric (I := I) g W x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) x₀ := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) x₀ := by
     refine h_pair_S_at.congr_of_eventuallyEq ?_
     filter_upwards [hS_eq] with b hb
     rw [hb i, hb j]
@@ -158,19 +156,19 @@ theorem ricciTensor_chartFrameComponent_contMDiffOn
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
         ricciTensor (I := I) g x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source := by
   classical
   intro x₀ hx₀
   have h_frame_on : ∀ k : Fin (Module.finrank ℝ E),
       ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-        (fun b : M => TotalSpace.mk' E b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+        (fun b : M => TotalSpace.mk' E b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
         (chartAt H α).source := fun k => by
-    have h := DifferentialGeometry.Tensor.Coordinates.chartAlphaFrame_section_contMDiffOn (I := I) α k
+    have h := DifferentialGeometry.Geometry.Coordinates.Frame.chartAlphaFrame_section_contMDiffOn (I := I) α k
     exact h
   obtain ⟨S, hS_eq⟩ :=
     exists_contMDiffSection_eqOn_nhd
-      (s := fun k : Fin (Module.finrank ℝ E) => fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
+      (s := fun k : Fin (Module.finrank ℝ E) => fun b : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
       (u := (chartAt H α).source) (p := x₀)
       h_frame_on ((chartAt H α).open_source) hx₀
   have hSk_smooth : ∀ k : Fin (Module.finrank ℝ E),
@@ -184,7 +182,7 @@ theorem ricciTensor_chartFrameComponent_contMDiffOn
       (fun b : M => ricciTensor (I := I) g b ((S i) b) ((S j) b)) x₀ := h_scalar x₀
   have h_chart_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M => ricciTensor (I := I) g x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) x₀ := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) x₀ := by
     refine h_scalar_at.congr_of_eventuallyEq ?_
     filter_upwards [hS_eq] with b hb
     rw [hb i, hb j]
@@ -198,38 +196,38 @@ theorem combine_smoothness_of_summands
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
         deTurckRicciRHS (I := I) g_bg g x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source := by
   set W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I)
+    DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I)
       (smoothRiemannianMetricToInfty (I := I) g)
       (smoothRiemannianMetricToInfty (I := I) g_bg) with hW_def
   have hRic : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M => ricciTensor (I := I) g x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source :=
     ricciTensor_chartFrameComponent_contMDiffOn (I := I) g α i j
   have hLie : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M => lieDerivMetric (I := I) g W x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source :=
     lieDerivMetric_chart_basis_contMDiffOn (I := I) g W α i j
   have h_unfold : ∀ x : M,
       deTurckRicciRHS (I := I) g_bg g x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
         (-2 : ℝ) * (ricciTensor (I := I) g x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
           + lieDerivMetric (I := I) g W x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) := by
     intro x
     change ((-2 : ℝ) • ricciTensor (I := I)
             (smoothRiemannianMetricToInfty (I := I) g) x +
           lieDerivMetricClm (I := I) g W x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       (-2 : ℝ) * (ricciTensor (I := I) g x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
         + lieDerivMetric (I := I) g W x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
     rw [add_apply, add_apply,
       smul_apply, smul_apply,
       smul_eq_mul]
@@ -261,7 +259,7 @@ theorem evalFormTwoVar_diag_hasDerivWithinAt_deTurckRicciRHS_chainRule
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) x)
         (Set.Ici (0 : ℝ)) s
         ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (-(deTurckVF (I := I) (g_DT s) g_bg ((Φ_fam s : M → M) x)))))
+          (-(DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT s) g_bg ((Φ_fam s : M → M) x)))))
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
@@ -269,12 +267,12 @@ theorem evalFormTwoVar_diag_hasDerivWithinAt_deTurckRicciRHS_chainRule
       HasDerivWithinAt
         (fun s : ℝ => (g_DT t).inner ((Φ_fam s : M → M) x)
           (mfderiv I I (Φ_fam s : M → M) x v) (mfderiv I I (Φ_fam s : M → M) x w))
-        (- lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+        (- lieDerivMetric (I := I) (g_DT t) (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
             (mfderiv I I (Φ_fam t : M → M) x v)
             (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t)
     (h_joint : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       ∃ Q' : (ℝ × ℝ) →L[ℝ] ℝ,
-        HasFDerivWithinAt (DifferentialGeometry.RicciFlow.Pullback.evalFormTwoVar (I := I) g_DT Φ_fam x v w) Q'
+        HasFDerivWithinAt (DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.evalFormTwoVar (I := I) g_DT Φ_fam x v w) Q'
           ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t)) :
     ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
@@ -282,10 +280,10 @@ theorem evalFormTwoVar_diag_hasDerivWithinAt_deTurckRicciRHS_chainRule
           (mfderiv I I (Φ_fam s : M → M) x v) (mfderiv I I (Φ_fam s : M → M) x w))
         ( ((-2) * ricciTensor (I := I) (g_DT t) (Φ_fam t x)
               (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)
-            + lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+            + lieDerivMetric (I := I) (g_DT t) (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
                 (mfderiv I I (Φ_fam t : M → M) x v)
                 (mfderiv I I (Φ_fam t : M → M) x w))
-          + (- lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+          + (- lieDerivMetric (I := I) (g_DT t) (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
                 (mfderiv I I (Φ_fam t : M → M) x v)
                 (mfderiv I I (Φ_fam t : M → M) x w)) )
         (Set.Ici 0) t := by
@@ -296,7 +294,7 @@ theorem evalFormTwoVar_diag_hasDerivWithinAt_deTurckRicciRHS_chainRule
   have h_metric := hDT_deriv t ⟨ht.1.le, ht.2⟩ (Φ_fam t x)
     (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)
   rw [deTurckRicciRHS_apply] at h_metric
-  exact DifferentialGeometry.RicciFlow.Pullback.deTurck_evalForm_chain_hasDerivWithinAt
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.deTurck_evalForm_chain_hasDerivWithinAt
     (I := I) g_DT Φ_fam t ht.1.le x v w _ _ h_metric h_push_moving hQ'
 
 end DifferentialGeometry.Analysis.Parabolic

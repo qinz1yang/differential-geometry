@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -18,7 +18,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Nat → Type u}
   [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)] [∀ k, IsManifold I ∞ (M k)]
   [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup TensorField.tangentSpaceNormedSpace
 variable [∀ k, PseudoEMetricSpace (M k)] [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
@@ -34,11 +34,11 @@ variable
       (near i j = false → ENNReal.ofReal (ρ / 4) ≤ edist (x i k) (x j k)))
     (J : {a : ι × ι // near a.1 a.2 = true} → E → E)
     (hcont : ∀ a, ContinuousOn (J a) (Metric.ball (0 : E) (ρ / 2)))
-    (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
+    (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-theorem IntrinsicBallChart.eventually_chart_core_subset_image [Finite ι] :
+theorem eventually_chart_core_subset_image [Finite ι] :
     let D := IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv
     let U : TopologicalSpace.Opens E := ⟨Metric.ball (0 : E) (ρ / 8), Metric.isOpen_ball⟩
     let chartDomain : Set D.toGlueData.glued → ι → Set E := fun V i =>
@@ -53,7 +53,7 @@ theorem IntrinsicBallChart.eventually_chart_core_subset_image [Finite ι] :
       IntrinsicBallChart.transitionGlueCompactCore g hEnorm x hρ c near hclass J hcont hconv ⊆ V →
       ∀ (F : ∀ k, D.toGlueData.glued → M k),
       (∀ᶠ k in atTop, ContMDiffOn (modelWithCornersSelf ℝ E) I ∞ (F k) V) →
-      (∀ i, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (chartDomain V i)
+      (∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (chartDomain V i)
         (fun k => coords F i k) id) →
       (∀ i (L : Set E), IsCompact L → L ⊆ chartDomain V i →
         ∀ᶠ k in atTop, ∀ (z : E) (hz : z ∈ U), z ∈ L →
@@ -113,7 +113,7 @@ theorem IntrinsicBallChart.eventually_chart_core_subset_image [Finite ι] :
     rw [he_symm i z hzT]
     exact hcore (mem_iUnion.mpr ⟨i, ⟨⟨z, hz⟩, rfl⟩⟩)
   have hcoord : ∀ i,
-      CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
         ((e i).target ∩ (e i).symm ⁻¹' (V : Set _))
         (fun n z => coords F i n z) id := by
     intro i
@@ -164,6 +164,6 @@ theorem IntrinsicBallChart.eventually_chart_core_subset_image [Finite ι] :
   intro k hk i
   exact (hk i).trans (image_mono hLV)
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 end

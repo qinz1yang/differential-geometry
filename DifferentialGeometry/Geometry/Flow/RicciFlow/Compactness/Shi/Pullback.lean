@@ -7,18 +7,15 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold
 open scoped Manifold Topology ContDiff ENNReal
 
-open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,14 +35,14 @@ theorem movingShiBoundOn_pullback
     (gSeq : ℕ → ℝ → SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (U : Set N) (β ψ : ℝ) (Nord : ℕ) (KShi : ℝ) (V : Set M)
     (hV : ∀ x ∈ V, Φ x ∈ U)
-    (hShi : MovingShiBoundOn (I := I) U β ψ gSeq Nord KShi) :
-    MovingShiBoundOn (I := I) V β ψ
-      (fun i t => Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ) Nord KShi := by
+    (hShi : Bounds.Ricci.MovingShiBoundOn (I := I) U β ψ gSeq Nord KShi) :
+    Bounds.Ricci.MovingShiBoundOn (I := I) V β ψ
+      (fun i t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ) Nord KShi := by
   intro s hs i t ht x hx
-  rw [ricCovTower_normSq0S_pullback (I := I) (gSeq i t) Φ s x]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricCovTower_normSq0S_pullback (I := I) (gSeq i t) Φ s x]
   exact hShi s hs i t ht (Φ x) (hV x hx)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi
 
 end

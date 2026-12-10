@@ -19,7 +19,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate EuclideanSpace
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def lensPair : EuclideanSpace ℝ (Fin 4) ≃L[ℝ] ℂ × ℂ :=
   lensCoordinates.toContinuousLinearEquiv.trans (WithLp.prodContinuousLinearEquiv 2 ℝ ℂ ℂ)
@@ -90,10 +90,10 @@ theorem projection_eq_projection_iff (x y : sphere (0 : EuclideanSpace ℝ (Fin 
   · rintro ⟨γ, hγ⟩
     obtain ⟨ε, hε, h⟩ := exists_lensUnit_of_group γ
     refine ⟨ε, hε, ?_⟩
-    rw [← hγ, Geometry.sphereDiffeo_coe, h]
+    rw [← hγ, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, h]
   · rintro ⟨ε, hε, h⟩
     obtain ⟨γ, hγ⟩ := exists_group_of_pow_four hε
-    exact ⟨γ, Subtype.ext (lensPair.injective (by rw [Geometry.sphereDiffeo_coe, hγ, h]))⟩
+    exact ⟨γ, Subtype.ext (lensPair.injective (by rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, hγ, h]))⟩
 
 def lensDescend {α : Type*} (f : ℂ × ℂ → α)
     (hf : ∀ ε : Circle, ε ^ 4 = 1 → ∀ p, f (lensUnitAction ε p) = f p) :
@@ -423,11 +423,11 @@ theorem lensUnitAction_rotatePair (ε ν : Circle) (p : ℂ × ℂ) :
 
 def lensRotation (ν : Circle) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯
     sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
-  Geometry.sphereDiffeo (lensPairRotation ν ν)
+  DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (lensPairRotation ν ν)
 
 theorem lensPair_lensRotation (ν : Circle) (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     lensPair (lensRotation ν x : EuclideanSpace ℝ (Fin 4)) = rotatePair ν (lensPair x) := by
-  rw [lensRotation, Geometry.sphereDiffeo_coe, lensPair_lensPairRotation]
+  rw [lensRotation, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, lensPair_lensPairRotation]
   rfl
 
 def bundleRotate (ν : Circle) : mobiusLensGroup.Orbit → mobiusLensGroup.Orbit :=
@@ -1206,4 +1206,4 @@ theorem mobiusBundleSet_isBoundaryPoint_iff_base (y : mobiusBundleSet.{u}) :
   exact bundleQuartic_eq_zero_iff
     (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero x) hq)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

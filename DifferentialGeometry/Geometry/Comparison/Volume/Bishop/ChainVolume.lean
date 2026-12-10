@@ -41,11 +41,10 @@ noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open scoped ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -56,8 +55,8 @@ theorem ballVolume_small_of_sec (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
     {q w s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
     (hsec : ∀ z ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g z (-(q ^ 2)))
-    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p R) :
-    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p s := by
+    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p R) :
+    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p s := by
   rcases le_or_gt w 0 with hw | hw
   · have hle : w * s ^ 3 / Real.exp (2 * q * R) ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hw (by positivity))
@@ -71,29 +70,29 @@ theorem ballVolume_small_of_sec (g : SmoothRiemannianMetric I M)
   have hup :=
     DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
       (n := 3) (by norm_num) hq hR.le
-  have hω := euclideanUnitBallVolume_pos 3
-  set A : ℝ := euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (2 * q * R) with hA
+  have hω := Volume.Model.euclideanUnitBallVolume_pos 3
+  set A : ℝ := Volume.Model.euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (2 * q * R) with hA
   have hApos : 0 < A := by positivity
   have hexp : 0 < Real.exp (2 * q * R) := Real.exp_pos _
   have heq : ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) * ENNReal.ofReal A =
-      ENNReal.ofReal (w * R ^ 3) * ENNReal.ofReal (euclideanUnitBallVolume 3 * s ^ 3) := by
+      ENNReal.ofReal (w * R ^ 3) * ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume 3 * s ^ 3) := by
     rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
     congr 1
     rw [hA]
     field_simp
   have hchain : ENNReal.ofReal A * ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤
-      ENNReal.ofReal A * DifferentialGeometry.Geometry.Collapse.ballVolume g p s := by
+      ENNReal.ofReal A * DifferentialGeometry.Geometry.Measure.ballVolume g p s := by
     rw [mul_comm, heq]
-    calc ENNReal.ofReal (w * R ^ 3) * ENNReal.ofReal (euclideanUnitBallVolume 3 * s ^ 3)
-        ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p R * ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 s) :=
+    calc ENNReal.ofReal (w * R ^ 3) * ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume 3 * s ^ 3)
+        ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p R * ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 s) :=
           mul_le_mul' hvol (ENNReal.ofReal_le_ofReal heu)
-      _ ≤ ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 R) * DifferentialGeometry.Geometry.Collapse.ballVolume g p s := hcross
-      _ ≤ ENNReal.ofReal A * DifferentialGeometry.Geometry.Collapse.ballVolume g p s :=
+      _ ≤ ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 R) * DifferentialGeometry.Geometry.Measure.ballVolume g p s := hcross
+      _ ≤ ENNReal.ofReal A * DifferentialGeometry.Geometry.Measure.ballVolume g p s :=
           mul_le_mul' (ENNReal.ofReal_le_ofReal hup) le_rfl
   exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hApos).ne' ENNReal.ofReal_ne_top).mp
     hchain
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 end
 
@@ -107,11 +106,11 @@ noncomputable section
 
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -212,13 +211,13 @@ theorem ballVolume_through_centre (g : SmoothRiemannianMetric I M) (x : M) {q h 
         riemannianVolumeMeasure I M g (riemannianBallOf g x h) := mul_le_mul' le_rfl h1
     _ ≤ _ := h2
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 end
 
 end KcoreVolumeChainRev
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 set_option autoImplicit false
 
@@ -227,10 +226,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -402,17 +401,17 @@ theorem exists_ballVolume_lower_bound_of_centre_volume
 
 section ComponentBall
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem ballVolume_small_of_sec_component (g : SmoothRiemannianMetric ThreeModel M)
     (hg : RiemannianMetricComplete g) (p : M)
     {q w s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
     (hsec : ∀ z ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g z (-(q ^ 2)))
-    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ Geometry.Collapse.ballVolume g p R) :
-    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ Geometry.Collapse.ballVolume g p s := by
+    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p R) :
+    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p s := by
   let C := connectedComponentOpen (I := ThreeModel) p
   let : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := ThreeModel) p
   let : SigmaCompactSpace C :=
@@ -425,23 +424,23 @@ theorem ballVolume_small_of_sec_component (g : SmoothRiemannianMetric ThreeModel
     change riemannianEDistOf g p z < _ ↔
       riemannianEDistOf (g.restrictOpen C) pC z < _
     rw [Geometry.Metric.edistOf_restrictOpen_connCompOpen]
-  have hvolume (r : ℝ) : Geometry.Collapse.ballVolume (g.restrictOpen C) pC r = Geometry.Collapse.ballVolume g p r := by
+  have hvolume (r : ℝ) : DifferentialGeometry.Geometry.Measure.ballVolume (g.restrictOpen C) pC r = DifferentialGeometry.Geometry.Measure.ballVolume g p r := by
     let : MeasurableSpace M := borel M
     let : BorelSpace M := ⟨rfl⟩
     have hm := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset g C
       (Geometry.Metric.isOpen_riemannianBallOf g p r).measurableSet
       (Geometry.Metric.edistOf_ball_subset_connCompOpen g p r)
-    simpa only [hball, Geometry.Collapse.ballVolume] using hm
+    simpa only [hball, DifferentialGeometry.Geometry.Measure.ballVolume] using hm
   have hsecC : ∀ z ∈ riemannianBallOf (g.restrictOpen C) pC R,
       SectionalBoundedBelowAt (g.restrictOpen C) z (-(q ^ 2)) := by
     intro z hz
-    rw [DifferentialGeometry.Geometry.Collapse.sectionalBoundedBelowAt_restrictOpen_iff]
+    rw [DifferentialGeometry.Geometry.Curvature.CurvatureRadius.sectionalBoundedBelowAt_restrictOpen_iff]
     rw [← hball] at hz
     exact hsec z hz
   rw [← hvolume R] at hvol
   rw [← hvolume s]
-  exact ballVolume_small_of_sec _ hgC (by simp [ThreeSpace]) pC hq hs hsR hsecC hvol
+  exact ballVolume_small_of_sec _ hgC (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) pC hq hs hsR hsecC hvol
 
 end ComponentBall
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop

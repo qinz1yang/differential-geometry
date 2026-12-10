@@ -16,7 +16,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 structure AdaptedEdgeRimWithLocalCorners (Pr : PreparedGraphManifoldRows W E)
     (safe : SafeNeighbourhoods Pr.rows) where

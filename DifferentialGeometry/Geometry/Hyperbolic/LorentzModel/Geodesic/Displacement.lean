@@ -6,11 +6,11 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open _root_.DifferentialGeometry.Hyperbolic HyperbolicAction HyperbolicConvexity
+open _root_.DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 

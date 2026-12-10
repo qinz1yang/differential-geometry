@@ -10,11 +10,11 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff BigOperators Topology
 namespace DifferentialGeometry.Geometry.Metric
 private theorem sqrt_sum_sq_sub_le_closed {ι : Type*} [Fintype ι] {β ψ L : ℝ}
@@ -72,7 +72,7 @@ theorem metricCovDeriv_contDiffOn_time
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (gRef : SmoothRiemannianMetric I M) (a : ℕ) (x : M) :
     ContDiffOn ℝ ∞ (fun t => metricCovDeriv (g t) gRef a x) J := by
@@ -80,43 +80,43 @@ theorem metricCovDeriv_contDiffOn_time
   apply tensor0S_contDiffOn_of_components (coordinateFrameAtBasis (I := I) x hx)
   intro slots
   have hh := Geometry.Metric.Convergence.referenceCovariantMetricComponents_contMDiffOn g J hgram gRef x a
-    (fun q => slots (acEquiv a q))
+    (fun q => slots (Convergence.DerivativeNorm.acEquiv a q))
   have ht := hh.comp (contMDiffOn_id.prodMk contMDiffOn_const)
     (fun t ht => ⟨ht, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
   apply ht.contDiffOn.congr
   intro t _
-  rw [component0S_apply, metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
-    Tensor0SField.domDomCongr_apply]
-  change iterCov gRef 2 (metricTensorField (g t)) a x
-    (fun q => coordinateFrameAtBasis (I := I) x hx (slots (acEquiv a q))) = _
+  rw [TensorField.Coordinates.component0S_apply, metricCovDeriv_eq_covDerivOfField, Convergence.DerivativeNorm.covDerivOfField_eq_iterCov,
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply]
+  change iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField (g t)) a x
+    (fun q => coordinateFrameAtBasis (I := I) x hx (slots (Convergence.DerivativeNorm.acEquiv a q))) = _
   congr 1
   funext q
-  exact coordinateFrameAt_basis_apply (I := I) x hx (slots (acEquiv a q))
+  exact coordinateFrameAt_basis_apply (I := I) x hx (slots (Convergence.DerivativeNorm.acEquiv a q))
 
 theorem metricDerivNorm_le_of_closed_evolution
     (g : ℝ → SmoothRiemannianMetric I M) (β ψ : ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (gRef : SmoothRiemannianMetric I M) (a : ℕ)
-    (Ev : ℝ → (x : M) → Tensor0SSpace (a + 2) I x) (K : Set M)
+    (Ev : ℝ → (x : M) → TensorField.Tensor0SSpace (a + 2) I x) (K : Set M)
     (L : ℝ) (hL : 0 ≤ L)
     (hev : ∀ x ∈ K, ∀ s ∈ Ioo β ψ, ∀ v : Fin (a + 2) → TangentSpace I x,
       HasDerivAt (fun r => metricCovDeriv (g r) gRef a x v) (Ev s x v) s)
-    (hb : ∀ x ∈ K, ∀ s ∈ Ioo β ψ, Real.sqrt (normSq0S gRef x (a + 2) (Ev s x)) ≤ L) :
+    (hb : ∀ x ∈ K, ∀ s ∈ Ioo β ψ, Real.sqrt (TensorInner.FiberMetric.normSq0S gRef x (a + 2) (Ev s x)) ≤ L) :
     ∀ s ∈ Icc β ψ, ∀ t ∈ Icc β ψ, ∀ x ∈ K,
-      metricDerivNorm a (g s) (g t) gRef x ≤ L * |s - t| := by
+      Convergence.metricDerivNorm a (g s) (g t) gRef x ≤ L * |s - t| := by
   classical
   intro s hs t ht x hx
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gRef x
-  have hinv : MetricInverseInBasis gRef x basis
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis gRef x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis gRef x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
     have hh := metricInverseInBasis_of_orthonormal gRef basis hON
     intro i j
     simpa only [identityInvMetric, diagonalInvMetric] using hh i j
-  let c := fun slots r => component0S basis (metricCovDeriv (g r) gRef a x) slots
-  let c' := fun slots r => component0S basis (Ev r x) slots
+  let c := fun slots r => TensorField.Coordinates.component0S basis (metricCovDeriv (g r) gRef a x) slots
+  let c' := fun slots r => TensorField.Coordinates.component0S basis (Ev r x) slots
   have hc (slots : Fin (a + 2) → Fin (Module.finrank ℝ (TangentSpace I x))) :
       ContinuousOn (c slots) (Icc β ψ) := by
     have hh := (tensor0SEvalCLM (I := I) (fun q => basis (slots q))).continuous.comp_continuousOn
@@ -130,9 +130,9 @@ theorem metricDerivNorm_le_of_closed_evolution
     rw [← normSq0S_identity_eq_sum_sq gRef x (a + 2) basis hinv (Ev r x)]
     exact hb x hx r hr
   have hh := sqrt_sum_sq_sub_le_closed c c' hL hc hd hbound hs ht
-  have he : metricDerivNorm a (g s) (g t) gRef x =
+  have he : Convergence.metricDerivNorm a (g s) (g t) gRef x =
       Real.sqrt (∑ slots, (c slots s - c slots t) ^ 2) := by
-    rw [metricDerivNorm, metricDiffCovDerivAt,
+    rw [Convergence.metricDerivNorm, Convergence.metricDiffCovDerivAt,
       normSq0S_identity_eq_sum_sq gRef x (a + 2) basis hinv]
     congr 1
   rwa [he]

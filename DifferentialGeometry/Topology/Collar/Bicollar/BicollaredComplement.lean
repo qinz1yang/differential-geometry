@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology
 universe u
 
 def IsBicollared {X : Type u} [TopologicalSpace X] (S : Set X) : Prop :=
-  Nonempty (ThreeManifold.TwoSidedCollar (Subtype.val : S → X))
+  Nonempty (VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Subtype.val : S → X))
 
 theorem isBicollared_iff_exists_isOpenEmbedding {X : Type u} [TopologicalSpace X]
     (S : Set X) :
@@ -47,7 +47,7 @@ theorem compl_eq_negativeSide_or_positiveSide_of_isBicollared_frontier
     (hCclosed : IsClosed C)
     (hfrcompact : IsCompact (frontier C)) (hfrconn : IsConnected (frontier C))
     (hint : (interior C).Nonempty) (hcompl : Cᶜ.Nonempty)
-    (h : ThreeManifold.TwoSidedCollar (Subtype.val : frontier C → X)) :
+    (h : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Subtype.val : frontier C → X)) :
     Cᶜ = h.negativeSide ∨ Cᶜ = h.positiveSide := by
   have _ : CompactSpace ↥(frontier C) := isCompact_iff_compactSpace.mp hfrcompact
   have _ : ConnectedSpace ↥(frontier C) := isConnected_iff_connectedSpace.mp hfrconn

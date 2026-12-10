@@ -15,15 +15,15 @@ public section
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Manifold
+open Bundle DifferentialGeometry.Geometry.TensorField Manifold
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (unitModel)
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel (unitModel)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,7 +36,7 @@ omit [SigmaCompactSpace M] in
 theorem unitModel_of_deTurckRHSSection_realize
     (g₀ g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     (W : SmoothCcTensor g₀ 0 2)
     (hW : W.toSection =
       (deTurckRHSSection (I := I) g_bg

@@ -20,22 +20,17 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -49,7 +44,7 @@ def ccTensorRank4EvalAtUnitZeroSec (g : SmoothRiemannianMetric I M)
     (G : SmoothCcTensor g 0 4) : Π y : M, Tensor0SSpace 4 I y :=
   fun y =>
     (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 4 I y from G.toSection y)
-      (unitZeroSec (I := I) (M := M) y)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -66,8 +61,8 @@ theorem ccTensorFourUnitValueSection_contMDiff (g : SmoothRiemannianMetric I M)
     (IM := I) (IB := I) (b := id)
     (ϕ := fun y : M =>
       (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 4 I y from G.toSection y))
-    (v := fun y : M => unitZeroSec (I := I) (M := M) y)
-    G.toSection.contMDiff (unitZeroSec (I := I) (M := M)).contMDiff
+    (v := fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y)
+    G.toSection.contMDiff (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M)).contMDiff
 
 def decompositionKernelArgumentPairEvalCLM (x : M) (v : Fin 2 → E) :
     Tensor0SSpace 2 I x →L[ℝ] ℝ :=
@@ -94,8 +89,8 @@ def curvatureDecompositionMonomialFrameContraction (Gs : Π b : M, Tensor0SSpace
   ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
     (decompositionKernelArgumentPairEvalCLM (I := I) (M := M) x
         ![(B a x : E), (B b x : E)]).smulRight
-      (tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
-        (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x)))
+      (Curvature.tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
+        (Curvature.tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x)))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -105,7 +100,7 @@ lemma decompositionKernelContractionMonomialFibFixedFrame_apply
     (D : Tensor0SSpace 2 I x) :
     curvatureDecompositionMonomialFrameContraction (I := I) (M := M) Gs σ B x D =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        curvatureActionMonomialCLM (I := I) (M := M) x
+        Curvature.curvatureActionMonomialCLM (I := I) (M := M) x
           (Tensor0SSpace.toModel (𝕜 := ℝ) D ![(B a x : E), (B b x : E)]) σ
           (B a x) (B b x) (Gs x) := by
   rw [curvatureDecompositionMonomialFrameContraction, sum_apply]
@@ -113,7 +108,7 @@ lemma decompositionKernelContractionMonomialFibFixedFrame_apply
   rw [sum_apply]
   refine Finset.sum_congr rfl (fun b _ => ?_)
   rw [ContinuousLinearMap.smulRight_apply, decompositionKernelArgumentPairEvalCLM_apply,
-    curvatureDecompositionMonomialFib_apply]
+    Curvature.curvatureDecompositionMonomialFib_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -134,7 +129,7 @@ lemma decompositionKernelContractionMonomialFibFixedFrame_toModel
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [← Tensor0SSpace.toModelL_apply, map_sum, sum_apply]
   refine Finset.sum_congr rfl (fun b _ => ?_)
-  rw [Tensor0SSpace.toModelL_apply, curvatureDecompositionMonomialFib_toModel]
+  rw [Tensor0SSpace.toModelL_apply, Curvature.curvatureDecompositionMonomialFib_toModel]
   with_unfolding_all
     rfl
 
@@ -154,12 +149,12 @@ private theorem decompositionKernelContractionMonomialFibFixedFrame_apply_sectio
         (E := fun z : M => Tensor0SSpace 2 I z) x
         (curvatureDecompositionMonomialFrameContraction (I := I) (M := M) Gs σ B x (Y x))) := by
   classical
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
+  let _ := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
   have hperm : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
         (E := fun z : M => Tensor0SSpace 4 I z) x
-        (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) :=
-    slotPerm4Fib_apply_section_contMDiff (I := I) (M := M) σ
+        (Curvature.tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) :=
+    Curvature.slotPerm4Fib_apply_section_contMDiff (I := I) (M := M) σ
       ({ toFun := Gs
          contMDiff_toFun := hGs } :
         Cₛ^∞⟮I; Tensor0SModel 4 ℝ E, fun z : M => Tensor0SSpace 4 I z⟯)
@@ -169,12 +164,12 @@ private theorem decompositionKernelContractionMonomialFibFixedFrame_apply_sectio
           (E := fun z : M => Tensor0SSpace 2 I z) x
           ((decompositionKernelArgumentPairEvalCLM (I := I) (M := M) x
               ![(B a x : E), (B b x : E)]).smulRight
-            (tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
-              (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) (Y x))) := by
+            (Curvature.tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
+              (Curvature.tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) (Y x))) := by
     intro a b
     have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun x : M => Tensor0SSpace.toModel (𝕜 := ℝ) (Y x) ![(B a x : E), (B b x : E)]) := by
-      have h := TensorMultilinear.contMDiff_section_apply (n := 2)
+      have h := Multilinear.Bundle.contMDiff_section_apply (n := 2)
         (fun b => Y b) Y.contMDiff
         (![fun z => B a z, fun z => B b z])
         (by
@@ -190,23 +185,23 @@ private theorem decompositionKernelContractionMonomialFibFixedFrame_apply_sectio
     have hfeed1 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 3 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 3 ℝ E)
           (E := fun z : M => Tensor0SSpace 3 I z) x
-          (Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
-            (fun z => tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) (B a) x)) :=
-      Tensor0SPartialEval.contMDiff_tensor0SPartialEval I M (s := 3)
-        (fun z => tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) hperm (B a) (hB a)
+          (TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 3)
+            (fun z => Curvature.tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) (B a) x)) :=
+      TensorNabla.Tensor0S.contMDiff_tensor0SPartialEval I M (s := 3)
+        (fun z => Curvature.tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) hperm (B a) (hB a)
     have hpair : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
           (E := fun z : M => Tensor0SSpace 2 I z) x
-          (tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
-            (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x)))) :=
-      Tensor0SPartialEval.contMDiff_tensor0SPartialEval I M (s := 2)
-        (fun x => Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
-          (fun z => tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) (B a) x)
+          (Curvature.tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
+            (Curvature.tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x)))) :=
+      TensorNabla.Tensor0S.contMDiff_tensor0SPartialEval I M (s := 2)
+        (fun x => TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 3)
+          (fun z => Curvature.tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) (B a) x)
         hfeed1 (B b) (hB b)
     have hsmul := ContMDiff.smul_section
       (f := fun x : M => Tensor0SSpace.toModel (𝕜 := ℝ) (Y x) ![(B a x : E), (B b x : E)])
-      (s := fun x : M => tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
-        (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) hscalar hpair
+      (s := fun x : M => Curvature.tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
+        (Curvature.tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) hscalar hpair
     refine hsmul.congr ?_
     intro x
     rfl
@@ -216,8 +211,8 @@ private theorem decompositionKernelContractionMonomialFibFixedFrame_apply_sectio
       { toFun := fun x : M =>
           (decompositionKernelArgumentPairEvalCLM (I := I) (M := M) x
               ![(B a x : E), (B b x : E)]).smulRight
-            (tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
-              (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) (Y x)
+            (Curvature.tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
+              (Curvature.tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) (Y x)
         contMDiff_toFun := hsummand a b }
   let Stot : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
     ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b
@@ -267,10 +262,10 @@ private def kcOuterPairBilin (g : SmoothRiemannianMetric I M) (x : M)
     { toFun := fun X => ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         (chartInvGramMatrix (I := I) g x x k l *
           K X ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k))) •
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k))) •
           (ContinuousLinearMap.flip L
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l)))
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l)))
       map_add' := fun X X' => by
         ext Y'
         simp only [add_apply, FunLike.coe_sum,
@@ -300,9 +295,9 @@ private lemma kcOuterPairBilin_apply (g : SmoothRiemannianMetric I M) (x : M)
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
           (K X ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) *
             L X' ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l))) := by
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l))) := by
   rw [kcOuterPairBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
   simp only [sum_apply, smul_apply, smul_eq_mul,
     ContinuousLinearMap.flip_apply]
@@ -321,27 +316,27 @@ private theorem kc_double_frame_bilin_trace_eq_fixed
       ∑ m, ∑ n, chartInvGramMatrix (I := I) g x x m n *
         (∑ k, ∑ l, chartInvGramMatrix (I := I) g x x k l *
           (K ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m))
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) *
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) *
             L ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E n))
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E n))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l)))) := by
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l)))) := by
   classical
   have hG : metricGramMatrix (I := I) g x
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x := by
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x := by
     ext i j
     simp only [metricGramMatrix, Matrix.of_apply,
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
       ← DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x i,
       ← DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x j]
   have h := metric_doubleOrthonormalContraction_eq_invGram_sum (I := I) (M := M) g x K L
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) B hB
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) B hB
   rw [hG] at h
   simp only [chartInvGramMatrix] at h ⊢
-  simpa only [DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis]
+  simpa only [DifferentialGeometry.Geometry.Coordinates.Frame.tangent_model_equiv_symm_chart_basis]
     using h
 
 private def kcToModelEvalCLM (s : ℕ) (x : M) (v : Fin s → E) :
@@ -384,9 +379,9 @@ private lemma kcPairEvaluationScalarCLM_apply (s : ℕ) (x : M) (G : Tensor0SSpa
       Tensor0SSpace.toModel (𝕜 := ℝ) G (Fin.cons (p : E) (Fin.cons (q : E) v)) := by
   rw [kcPairEvaluationScalarCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
     ContinuousLinearMap.comp_apply, kcToModelEvalCLM_apply,
-    TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+    Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
       (T := (tensor0SCurry (𝕜 := ℝ) (I := I) (M := M) (s + 1) x G) p) (v0 := q) (vs := v),
-    TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+    Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
       (T := G) (v0 := p)
       (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)]
   rfl
@@ -429,18 +424,18 @@ theorem decompositionKernelContractionMonomialBiContrFib_eq_fixedFrame_on_neighb
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         kcPairEvaluationScalarCLM (I := I) (M := M) 0 y D ![] (Bf a) (Bf b) *
           kcPairEvaluationScalarCLM (I := I) (M := M) 2 y
-            (tensorRank4PermuteCLM (I := I) (M := M) y σ (Gs y)) v (Bf a) (Bf b) := by
+            (Curvature.tensorRank4PermuteCLM (I := I) (M := M) y σ (Gs y)) v (Bf a) (Bf b) := by
     intro Bf
     refine Finset.sum_congr rfl (fun a _ => ?_)
     refine Finset.sum_congr rfl (fun b _ => ?_)
-    rw [kcPairEvaluationScalarCLM_apply, kcPairEvaluationScalarCLM_apply, slotPerm4Fib_toModel,
+    rw [kcPairEvaluationScalarCLM_apply, kcPairEvaluationScalarCLM_apply, Curvature.slotPerm4Fib_toModel,
       ContinuousMultilinearMap.domDomCongr_apply]
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
   exact metric_doubleOrthonormalContraction_independent (I := I) g₁ y
     (kcPairEvaluationScalarCLM (I := I) (M := M) 0 y D ![])
-    (kcPairEvaluationScalarCLM (I := I) (M := M) 2 y (tensorRank4PermuteCLM (I := I) (M := M) y σ (Gs y))
+    (kcPairEvaluationScalarCLM (I := I) (M := M) 2 y (Curvature.tensorRank4PermuteCLM (I := I) (M := M) y σ (Gs y))
       v)
     (fun a => smoothOrthoFrame (I := I) g₁ y a y)
     (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)
@@ -457,8 +452,8 @@ private theorem decompositionKernelContractionMonomialBiContrFib_eq_doubleContra
   classical
   simp only [curvatureDecompositionMonomialOrthonormalFrameBiContraction,
     curvatureDecompositionMonomialFrameContraction,
-    curvatureDoubleContraction, curvatureActionMonomialTrace, curvatureActionMonomialFrameTrace,
-    decompositionKernelArgumentPairEvalCLM_apply, curvatureActionMonomialCLM,
+    curvatureDoubleContraction, Curvature.curvatureActionMonomialTrace, Curvature.curvatureActionMonomialFrameTrace,
+    decompositionKernelArgumentPairEvalCLM_apply, Curvature.curvatureActionMonomialCLM,
     ContinuousLinearMap.smulRight_apply, smul_apply, ContinuousLinearMap.comp_apply,
     Tensor0SSpace.eval, Tensor0SSpace.toModel_apply,
     LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
@@ -526,7 +521,7 @@ theorem decompositionKernelContractionField_toSection_eq_kernelFib_sum
         (decompositionKernelContractionField (I := I) (M := M)
           g₀ g₁ G σ₁ σ₂ σ₃ σ₄).toSection x) D =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        curvatureActionKernelCLM (I := I) (M := M) x
+        Curvature.curvatureActionKernelCLM (I := I) (M := M) x
           (Tensor0SSpace.toModel (𝕜 := ℝ) D
             ![(smoothOrthoFrame (I := I) g₁ x a x : E),
               (smoothOrthoFrame (I := I) g₁ x b x : E)])
@@ -542,7 +537,7 @@ theorem decompositionKernelContractionField_toSection_eq_kernelFib_sum
     ccTensorRank4EvalAtUnitZeroSec (I := I) (M := M) g₀ G with hGs_def
   set F : Equiv.Perm (Fin 4) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Tensor0SSpace 2 I x :=
-    fun σ a b => curvatureActionMonomialCLM (I := I) (M := M) x
+    fun σ a b => Curvature.curvatureActionMonomialCLM (I := I) (M := M) x
       (Tensor0SSpace.toModel (𝕜 := ℝ) D
         ![(smoothOrthoFrame (I := I) g₁ x a x : E),
           (smoothOrthoFrame (I := I) g₁ x b x : E)]) σ
@@ -568,7 +563,7 @@ theorem decompositionKernelContractionField_toSection_eq_kernelFib_sum
   rw [sub_apply, sub_apply,
     add_apply, happly σ₁, happly σ₂, happly σ₃, happly σ₄]
   have hker : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      curvatureActionKernelCLM (I := I) (M := M) x
+      Curvature.curvatureActionKernelCLM (I := I) (M := M) x
         (Tensor0SSpace.toModel (𝕜 := ℝ) D
           ![(smoothOrthoFrame (I := I) g₁ x a x : E),
             (smoothOrthoFrame (I := I) g₁ x b x : E)])
@@ -640,7 +635,7 @@ omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem decompositionKernelContractionField_zero_weight (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) :
     decompositionKernelContractionField (I := I) (M := M) g₀ g₁
-      (iteratedCovGrad (I := I) g₀ 0 2 2 (0 : SmoothCcTensor g₀ 0 2)) σ₁ σ₂ σ₃ σ₄ = 0 := by
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (0 : SmoothCcTensor g₀ 0 2)) σ₁ σ₂ σ₃ σ₄ = 0 := by
   rw [iteratedCovGrad_zero_section (I := I) (M := M) g₀ 0 2 2,
     decompositionKernelContractionField_zero_argument]
 
@@ -649,7 +644,7 @@ omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem decompositionKernelContractionField_self (g₀ : SmoothRiemannianMetric I M)
     (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) :
     decompositionKernelContractionField (I := I) (M := M) g₀ g₀
-      (iteratedCovGrad (I := I) g₀ 0 2 2
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2
         (metricDifferenceCcTensor (I := I) (M := M) g₀ g₀)) σ₁ σ₂ σ₃ σ₄ = 0 := by
   rw [metricDifferenceCcTensor_self, decompositionKernelContractionField_zero_weight]
 
@@ -657,43 +652,43 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem operatorFieldApplication_decompositionKernelContractionField
     (g₀ g₁ : SmoothRiemannianMetric I M) (G : SmoothCcTensor g₀ 0 4)
     (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) (W : SmoothCcTensor g₀ 0 2) :
-    operatorFieldApply (I := I) (M := M) g₀ 2 2
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
         (decompositionKernelContractionField (I := I) (M := M) g₀ g₁ G σ₁ σ₂ σ₃ σ₄) W =
-      operatorFieldApply (I := I) (M := M) g₀ 4 2
-        (curvatureActionKernelCoeffField (I := I) (M := M) g₀ g₁
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
+        (Curvature.curvatureActionKernelCoeffField (I := I) (M := M) g₀ g₁
           (ccTensorUnitValueSection (I := I) (M := M) g₀ W)
           (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ W)
           σ₁ σ₂ σ₃ σ₄) G := by
   classical
-  refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
-  rw [unitModel, unitModel]
+  refine Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
+  rw [Tensor.CovGrad.UnitModel.unitModel, Tensor.CovGrad.UnitModel.unitModel]
   refine congrArg Tensor0SSpace.toModel ?_
   rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (operatorFieldApply (I := I) (M := M) g₀ 2 2
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
         (decompositionKernelContractionField (I := I) (M := M) g₀ g₁ G σ₁ σ₂ σ₃ σ₄)
-        W).toSection x) (unitTensor (I := I) (M := M) x)) =
+        W).toSection x) (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) =
       (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         (decompositionKernelContractionField (I := I) (M := M) g₀ g₁ G σ₁ σ₂ σ₃ σ₄).toSection x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
+          (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) from rfl]
   rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (operatorFieldApply (I := I) (M := M) g₀ 4 2
-        (curvatureActionKernelCoeffField (I := I) (M := M) g₀ g₁
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
+        (Curvature.curvatureActionKernelCoeffField (I := I) (M := M) g₀ g₁
           (ccTensorUnitValueSection (I := I) (M := M) g₀ W)
           (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ W)
-          σ₁ σ₂ σ₃ σ₄) G).toSection x) (unitTensor (I := I) (M := M) x)) =
+          σ₁ σ₂ σ₃ σ₄) G).toSection x) (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) =
       (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (curvatureActionKernelCoeffField (I := I) (M := M) g₀ g₁
+        (Curvature.curvatureActionKernelCoeffField (I := I) (M := M) g₀ g₁
           (ccTensorUnitValueSection (I := I) (M := M) g₀ W)
           (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ W)
           σ₁ σ₂ σ₃ σ₄).toSection x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from G.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
+          (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) from rfl]
   rw [decompositionKernelContractionField_toSection_eq_kernelFib_sum (I := I) (M := M)
     g₀ g₁ G σ₁ σ₂ σ₃ σ₄ x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-      (unitTensor (I := I) (M := M) x))]
-  rw [curvatureDecompositionKernelCoeffField_toSection_eq_kernelFib_sum (I := I) (M := M)
+      (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))]
+  rw [Curvature.curvatureDecompositionKernelCoeffField_toSection_eq_kernelFib_sum (I := I) (M := M)
     g₀ g₁ (ccTensorUnitValueSection (I := I) (M := M) g₀ W)
     (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ W) σ₁ σ₂ σ₃ σ₄ x]
   rw [sum_apply]
@@ -702,9 +697,9 @@ theorem operatorFieldApplication_decompositionKernelContractionField
   refine Finset.sum_congr rfl (fun b _ => ?_)
   rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
 end

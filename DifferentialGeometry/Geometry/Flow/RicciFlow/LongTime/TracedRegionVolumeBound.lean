@@ -12,8 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
@@ -23,40 +22,40 @@ universe u
 
 section Abstract
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 end Abstract
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem hFEvol (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {C0 : ℝ} (hC0 : 0 ≤ C0) :
     ∃ b : ℝ, 0 < b ∧ ∀ (s : RegularSlice F.observation) (p : s.stage.Carrier) (ρ w : ℝ), 0 < ρ →
       ρ ≤ b * Real.sqrt s.time →
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
       (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
       ∀ q ∈ riemannianBallOf s.metric p ρ, ∀ q' : (s.history.stageAt (sliceTop s)).Carrier,
         HEq q' q → ∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ ρ →
         ENNReal.ofReal (w / (27 * Real.exp 5) * ρ' ^ 3) ≤
-          ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ' := by
+          DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ' := by
   obtain ⟨b, hb, hsec⟩ := slice_history_sectional_of_scalar Hp hC0
   refine ⟨b, hb, fun s p ρ w hρ hρb hvol hR q hq q' hq' ρ' hρ' hρ'ρ => ?_⟩
   have hgen : ∀ (j : Fin (s.history.eventCount + 1)) (hj : s.history.activeStage (sliceTop s) = j)
       (p q : (s.history.stage j).Carrier),
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume (s.history.stageMetric j s.time) p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric j s.time) p ρ →
       (∀ x ∈ riemannianBallOf (s.history.stageMetric j s.time) p (2 * ρ),
         metricScalarAt (s.history.stageMetric j s.time) x ≤ C0 / ρ ^ 2) →
       q ∈ riemannianBallOf (s.history.stageMetric j s.time) p ρ →
       ∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
       ENNReal.ofReal (w / (27 * Real.exp 5) * ρ' ^ 3) ≤
-        ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ' := by
+        DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ' := by
     intro j hj
     subst hj
     intro p q hvol hR hq q' hq'
     cases hq'
-    refine DifferentialGeometry.Geometry.Riemannian.VolumeComparison.centre_ball_volume_lower_bound _ (RiemannianMetricComplete.of_compact _) hρ ?_ hvol hq hρ' hρ'ρ
+    refine DifferentialGeometry.Geometry.Comparison.Volume.centre_ball_volume_lower_bound _ (RiemannianMetricComplete.of_compact _) hρ ?_ hvol hq hρ' hρ'ρ
     intro z hz
     exact hsec s (sliceTop s) z ρ hρ hρb (hR z hz)
   exact hgen (Fin.last _) s.history.activeStage_at_horizon p q hvol hR hq q' hq'
@@ -66,12 +65,11 @@ end Slice
 section Assembly
 
 open DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem exists_tracedRegion_and_ballVolume_lower_of_core (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hcore : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    (hcore : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
           ∃ (bF TF K τ₁ τ₂ θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
           ∀ (pp : CutoffParameters)
@@ -90,7 +88,7 @@ theorem exists_tracedRegion_and_ballVolume_lower_of_core (Hp : DifferentialGeome
             (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
             (∀ q ∈ riemannianBallOf s.metric p ρ,
               SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-            ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+            ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
             (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
             ∀ q ∈ riemannianBallOf s.metric p ρ,
               ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -99,7 +97,7 @@ theorem exists_tracedRegion_and_ballVolume_lower_of_core (Hp : DifferentialGeome
                 (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                   (Fin.last (sliceHistory F s).eventCount) hl q)
                 (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-                (x : standardCapWindow pp.modelRadius),
+                (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
                 B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
                   ‖x.val‖ < Dcap + 1 ∧
                   s.time - (sliceHistory F s).time j.succ ≤
@@ -114,7 +112,7 @@ theorem exists_tracedRegion_and_ballVolume_lower_of_core (Hp : DifferentialGeome
                     (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                       (s.history.activeStage_mono hut))
                     (θ' * ρ / 40) (τ₂ * (θ' * ρ) ^ 2) (K * ((θ' * ρ) ^ 2)⁻¹))) :
-    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
           ∃ (bF TF K τ₁ τ₂ w₁ θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < w₁ ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
           ∀ (pp : CutoffParameters)
@@ -133,7 +131,7 @@ theorem exists_tracedRegion_and_ballVolume_lower_of_core (Hp : DifferentialGeome
             (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
             (∀ q ∈ riemannianBallOf s.metric p ρ,
               SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-            ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+            ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
             (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
             ∀ q ∈ riemannianBallOf s.metric p ρ,
               ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -142,7 +140,7 @@ theorem exists_tracedRegion_and_ballVolume_lower_of_core (Hp : DifferentialGeome
                 (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                   (Fin.last (sliceHistory F s).eventCount) hl q)
                 (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-                (x : standardCapWindow pp.modelRadius),
+                (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
                 B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
                   ‖x.val‖ < Dcap + 1 ∧
                   s.time - (sliceHistory F s).time j.succ ≤
@@ -159,7 +157,7 @@ theorem exists_tracedRegion_and_ballVolume_lower_of_core (Hp : DifferentialGeome
                     (θ' * ρ / 40) (τ₂ * (θ' * ρ) ^ 2) (K * ((θ' * ρ) ^ 2)⁻¹)) ∧
                 (∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ θ' * ρ →
                   ENNReal.ofReal (w₁ * ρ' ^ 3) ≤
-                    ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ') := by
+                    DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ') := by
   intro w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap
   obtain ⟨bF, TF, K, τ₁, τ₂, θ₁, εF, hbF, hTF, hK, hτ₁, hτ₂, hθ₁, hεF, hcs⟩ :=
     hcore w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap
@@ -179,11 +177,11 @@ theorem exists_tracedRegion_and_ballVolume_lower_of_core (Hp : DifferentialGeome
   have hle : θ' * ρ ≤ ρ := (mul_le_mul_of_nonneg_right hθ1 hρ.le).trans_eq (one_mul ρ)
   exact hvolc s p ρ w hρ hρV hvol hR q hq q' hq' ρ' hρ' (hρ'le.trans hle)
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 theorem exists_tracedRegion_and_ballVolume_lower
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -198,10 +196,10 @@ theorem exists_tracedRegion_and_ballVolume_lower
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     (hshift : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -220,7 +218,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -229,7 +227,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -240,7 +238,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) (Fin.le_last _) q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ / 40)) →
@@ -248,7 +246,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
               (((records j hj).static b).window x) ≤ 9 * K / (θ' * ρ / 40) ^ 2 →
             s.time - (sliceHistory F s).time j.succ < τ * (θ' * ρ / 40) ^ 2 →
             40 * (θ' * ρ / 40) * Real.sqrt ((records j hj).static b).neck.scale ≤ 1)
-    (hCapWin : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
+    (hCapWin : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
       ∀ s : RegularSlice F.observation, Tc ≤ s.time → ∀ T₀ : ℝ, Tc ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -262,10 +260,10 @@ theorem exists_tracedRegion_and_ballVolume_lower
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
-        ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
+        ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))
-    (hBall : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    (hBall : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
           ∃ (K' τ₀ : ℝ), 0 < K' ∧ 0 < τ₀ ∧ ∀ τ₁ τ₂ : ℝ, 0 < τ₁ → τ₁ ≤ τ₀ → 0 < τ₂ → τ₂ ≤ τ₀ →
           ∃ (bF TF θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
@@ -285,7 +283,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
             (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
             (∀ q ∈ riemannianBallOf s.metric p ρ,
               SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-            ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+            ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
             (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
             ∀ q ∈ riemannianBallOf s.metric p ρ,
               ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -294,7 +292,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
                 (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                   (Fin.last (sliceHistory F s).eventCount) hl q)
                 (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-                (x : standardCapWindow pp.modelRadius),
+                (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
                 B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
                   ‖x.val‖ < Dcap + 1 ∧
                   s.time - (sliceHistory F s).time j.succ ≤
@@ -315,7 +313,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
                     Real.sqrt (normSq0S (s.history.stageMetric (s.history.activeStage v) v) z 4
                       (metricRm04At (s.history.stageMetric (s.history.activeStage v) v) z)) ≤
                       K' / (θ' * ρ / 40) ^ 2) :
-    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
           ∃ (bF TF K τ₁ τ₂ w₁ θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < w₁ ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
           ∀ (pp : CutoffParameters)
@@ -334,7 +332,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
             (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
             (∀ q ∈ riemannianBallOf s.metric p ρ,
               SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-            ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+            ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
             (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
             ∀ q ∈ riemannianBallOf s.metric p ρ,
               ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -343,7 +341,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
                 (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
                   (Fin.last (sliceHistory F s).eventCount) hl q)
                 (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-                (x : standardCapWindow pp.modelRadius),
+                (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
                 B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
                   ‖x.val‖ < Dcap + 1 ∧
                   s.time - (sliceHistory F s).time j.succ ≤
@@ -360,7 +358,7 @@ theorem exists_tracedRegion_and_ballVolume_lower
                     (θ' * ρ / 40) (τ₂ * (θ' * ρ) ^ 2) (K * ((θ' * ρ) ^ 2)⁻¹)) ∧
                 (∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ θ' * ρ →
                   ENNReal.ofReal (w₁ * ρ' ^ 3) ≤
-                    ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ') :=
+                    DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) q' ρ') :=
   exists_tracedRegion_and_ballVolume_lower_of_core Hp (hFEcore Hp hP2 hFront hshift hCapWin hBall)
 
 

@@ -18,15 +18,15 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.nonempty_union_cylinder
-    {X : Set M} (cap : CapCore X) (T : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
+theorem CapCore.nonempty_union_cylinder
+    {X : Set M} (cap : CapCore X) (T : PartialDiffeomorph Geometry.Neck.CylinderModel CapCore.ThreeSpaceModel Cylinder M ∞)
     (hT : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hfront : frontier X = range (fun q : Sphere 2 => T (q, 0)))
     (hside : ∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1, T (q, a) ∈ X → a = 0) :
@@ -88,9 +88,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.nonempty_union_cylinde
     exact ⟨CapCore.projective Z pr b' hb' B (hball.symm ▸ hBs) (hball.symm ▸ hX ▸ hBi)⟩
 
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.subset_or_nonempty_union_cylinder_of_frontier
+theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
     {K : Set M} (cap : CapCore K)
-    (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source)
     (hfront : frontier K = range (fun q : Sphere 2 => A (q,1))) :
     A '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ K ∨

@@ -49,7 +49,7 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 local instance instChartedSpaceMoveSplitCappedCollarAdapterDisc : ChartedSpace (EuclideanHalfSpace 2)
     (discPlanarBase.{u} 1).surface.Carrier :=
@@ -114,4 +114,4 @@ theorem exists_discCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
     congr 1
     ring
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

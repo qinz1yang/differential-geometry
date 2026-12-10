@@ -48,8 +48,8 @@ theorem DiskSmoothUpToBoundary.exists_within_speed_bound
     (hu.of_le (by simp)) hs le_rfl (isCompact_closedBall (0 : ℂ) 1)
   exact ⟨L, zero_le_one.trans hL, fun z hz v => hbound 0 (mem_singleton 0) z hz v⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem DiskSmoothUpToBoundary.exists_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)}
     (hu : DiskSmoothUpToBoundary (E := E) u) :

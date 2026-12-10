@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 

@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Metric Function
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u u' v
 
@@ -21,7 +21,7 @@ section BallLocality
 
 variable {X : Type u} {X' : Type u'} {Y : Type v} [MetricSpace X] [MetricSpace X'] [MetricSpace Y]
 
-def KleinerLottApprox.pullback {p : X} {q : Y} {δ : ℝ} (f : KleinerLottApprox p q δ)
+def KleinerLottApproximation.KleinerLottApprox.pullback {p : X} {q : Y} {δ : ℝ} (f : KleinerLottApprox p q δ)
     (φ : X' → X) {p' : X'} (hp : φ p' = p)
     (hdist : ∀ x ∈ ball p' δ⁻¹, ∀ y ∈ ball p' δ⁻¹, dist (φ x) (φ y) = dist x y)
     (honto : ball p δ⁻¹ ⊆ φ '' ball p' δ⁻¹) : KleinerLottApprox p' q δ where
@@ -60,7 +60,7 @@ theorem hasEuclideanSplitting_of_ballIsometry (φ : X' → X) {p' : X'} {p : X}
     (hp : φ p' = p) {R : ℝ}
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
     (honto : ball p R ⊆ φ '' ball p' R) {k : ℕ} {ε : ℝ} (hεR : ε⁻¹ ≤ R)
-    (h : HasEuclideanSplitting.{u, v} p k ε) : HasEuclideanSplitting.{u', v} p' k ε := by
+    (h : SplittingRank.HasEuclideanSplitting.{u, v} p k ε) : SplittingRank.HasEuclideanSplitting.{u', v} p' k ε := by
   obtain ⟨Y, mY, q, ⟨f⟩⟩ := h
   obtain ⟨hd, ho⟩ := ballIsometry_mono φ hp hεR hdist honto
   exact ⟨Y, mY, q, ⟨f.pullback φ hp hd ho⟩⟩
@@ -95,14 +95,14 @@ theorem splittingRank_eq_of_ballIsometry [Nonempty X'] (φ : X' → X) {p' : X'}
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
     (himage : φ '' ball p' R = ball p R) (β : ℕ → ℝ) (N : ℕ)
     (hβR : ∀ k ≤ N, (β k)⁻¹ ≤ R) :
-    splittingRank.{u', v} p' β N = splittingRank.{u, v} p β N := by
+    SplittingRank.splittingRank.{u', v} p' β N = SplittingRank.splittingRank.{u, v} p β N := by
   obtain ⟨hψp, hψd, hψo⟩ := ballIsometry_symm φ hp hR hdist himage
-  have hiff : ∀ k ≤ N, HasEuclideanSplitting.{u', v} p' k (β k) ↔
-      HasEuclideanSplitting.{u, v} p k (β k) := fun k hk =>
+  have hiff : ∀ k ≤ N, SplittingRank.HasEuclideanSplitting.{u', v} p' k (β k) ↔
+      SplittingRank.HasEuclideanSplitting.{u, v} p k (β k) := fun k hk =>
     ⟨hasEuclideanSplitting_of_ballIsometry (invFunOn φ (ball p' R)) hψp hψd hψo (hβR k hk),
       hasEuclideanSplitting_of_ballIsometry φ hp hdist himage.symm.subset (hβR k hk)⟩
   obtain ⟨hkN, hks, hkmax⟩ :=
-    (splittingRank_eq_iff p β N (splittingRank.{u, v} p β N)).mp rfl
+    (splittingRank_eq_iff p β N (SplittingRank.splittingRank.{u, v} p β N)).mp rfl
   exact (splittingRank_eq_iff p' β N _).mpr ⟨hkN, fun h0 => (hiff _ hkN).mpr (hks h0),
     fun j hkj hjN hj => hkmax j hkj hjN ((hiff j hjN).mp hj)⟩
 
@@ -121,16 +121,16 @@ theorem scaledSplittingRank_eq_of_ballIsometry (m : MetricSpace M) (m' : MetricS
         @dist M m.toDist (φ x) (φ y) = @dist M' m'.toDist x y)
     (himage : φ '' @ball M' m'.toPseudoMetricSpace p' (R * ρ p) =
       @ball M m.toPseudoMetricSpace p (R * ρ p)) :
-    @scaledSplittingRank.{u', v} M' m' ρ' hρ' β p' = @scaledSplittingRank.{u, v} M m ρ hρ β p := by
-  unfold scaledSplittingRank
+    @SplittingRankStrata.scaledSplittingRank.{u', v} M' m' ρ' hρ' β p' = @SplittingRankStrata.scaledSplittingRank.{u, v} M m ρ hρ β p := by
+  unfold SplittingRankStrata.scaledSplittingRank
   let mR := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))
   let mR' := m'.rescale (ρ' p')⁻¹ (inv_pos.mpr (hρ' p'))
   have hN : Nonempty M' := ⟨p'⟩
   have hballR : @ball M mR.toPseudoMetricSpace p R = @ball M m.toPseudoMetricSpace p (R * ρ p) :=
-    rescale_inv_ball m (hρ p) p R
+    Scaling.rescale_inv_ball m (hρ p) p R
   have hballR' : @ball M' mR'.toPseudoMetricSpace p' R =
       @ball M' m'.toPseudoMetricSpace p' (R * ρ p) := by
-    rw [rescale_inv_ball m' (hρ' p') p' R, hρp]
+    rw [Scaling.rescale_inv_ball m' (hρ' p') p' R, hρp]
   refine @splittingRank_eq_of_ballIsometry M M' mR mR' hN φ p' p hp R hR ?_ ?_ β 3 hβR
   · intro x hx y hy
     rw [hballR'] at hx hy
@@ -140,4 +140,4 @@ theorem scaledSplittingRank_eq_of_ballIsometry (m : MetricSpace M) (m' : MetricS
 
 end Scaled
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

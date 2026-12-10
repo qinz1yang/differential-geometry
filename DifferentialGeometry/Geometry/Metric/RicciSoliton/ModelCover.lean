@@ -150,13 +150,13 @@ theorem solitonModelCovering_deck_preserves
     (hπ : solitonModelCovering h Fpot g f cover)
     (γ : N ≃ₘ⟮J, J⟯ N)
     (hγ : ∀ x, cover (γ x) = cover x) :
-    Diffeomorph.pullbackMetricCross h γ = h ∧
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h γ = h ∧
       Fpot.comp γ.toContMDiffMap = Fpot := by
   have hcomp : cover ∘ (γ : N → N) = cover := by
     funext x
     exact hγ x
   constructor
-  · rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+  · rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact isometry_of_comp_eq_of_localPullMetric
       (solitonModelCovering_isLocalDiffeomorph hπ)
       (solitonModelCovering_metric_eq_localPull hπ).symm γ hcomp
@@ -172,7 +172,7 @@ theorem solitonModelCovering_deckGroup_preserves
     {cover : N → M}
     (hπ : solitonModelCovering h Fpot g f cover)
     (gamma : coveringDeckGroup cover) :
-    Diffeomorph.pullbackMetricCross h
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h
         (coveringDeckGroupDiffeomorph
           (solitonModelCovering_isLocalDiffeomorph hπ) gamma) = h ∧
       Fpot.comp
@@ -237,7 +237,7 @@ theorem solitonModelCovering_deckGroup_data
     (∀ gamma : coveringDeckGroup cover, ∀ x : N,
       gamma • x = x → gamma = 1) ∧
     (∀ gamma : coveringDeckGroup cover,
-      Diffeomorph.pullbackMetricCross h
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h
           (coveringDeckGroupDiffeomorph
             (solitonModelCovering_isLocalDiffeomorph hπ) gamma) = h ∧
         Fpot.comp

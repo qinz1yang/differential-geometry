@@ -14,11 +14,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section Deepest
 
@@ -78,8 +77,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -88,7 +87,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 theorem boundaryDistanceMax_pos (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
-    (hconv : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C) (hCne : C.Nonempty)
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C) (hCne : C.Nonempty)
     (hBne : (relBoundary I C).Nonempty) : 0 < boundaryDistanceMax I C := by
   obtain ⟨q, hq⟩ := maxSliceLocus_nonempty (I := I) hCne
   exact lt_of_lt_of_le (infDist_relBoundary_pos hEnorm hconv hCcomp.isClosed hBne hq)
@@ -96,7 +95,7 @@ theorem boundaryDistanceMax_pos (g : SmoothRiemannianMetric I M)
 
 theorem exists_mem_isOpen_infDist_lt (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
-    (hconv : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
     (hBne : (relBoundary I C).Nonempty) {x : M} (hxC : x ∈ C)
     (hpos : 0 < Metric.infDist x (relBoundary I C))
     {U : Set M} (hU : IsOpen U) (hxU : x ∈ U) :
@@ -107,13 +106,13 @@ theorem exists_mem_isOpen_infDist_lt (g : SmoothRiemannianMetric I M)
   have hfin : riemannianEDist I x z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top x z
-  obtain ⟨v, hv, hvlen⟩ := minExp_of_ne_top (I := I) g hEnorm x z hfin
+  obtain ⟨v, hv, hvlen⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm x z hfin
   have hτ0 : intrinsicGeodesic (I := I) g hEnorm x v 0 = x :=
     intrinsicGeodesic_zero (I := I) g hEnorm x v
   have hτ1 : intrinsicGeodesic (I := I) g hEnorm x v 1 = z := by
     rw [← expMapIntrinsic_smul_eq_intrinsicGeodesic g hEnorm x v 1, one_smul, hv]
   have hspeed : Real.sqrt (g.inner x v v) = Metric.infDist x (relBoundary I C) := by
-    rw [hvlen, Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I) x z, hzdist]
+    rw [hvlen, DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I) x z, hzdist]
   have hmaps : MapsTo (intrinsicGeodesic (I := I) g hEnorm x v) (Icc (0 : ℝ) 1) C :=
     hconv zero_le_one
       ((intrinsicGeodesic_isGeodesic (I := I) g hEnorm x v).isGeodesicOn _)
@@ -135,7 +134,7 @@ theorem exists_mem_isOpen_infDist_lt (g : SmoothRiemannianMetric I M)
     exact hball hmemball
   refine ⟨intrinsicGeodesic (I := I) g hEnorm x v (min (δ / 2) 1),
     ⟨hsU, hmaps ⟨hs0.le, hs1⟩⟩, ?_⟩
-  have hd := Collapse.dist_intrinsicGeodesic_le_mul g hEnorm x v hs1
+  have hd := Geodesic.dist_intrinsicGeodesic_le_mul g hEnorm x v hs1
   rw [hτ1, hspeed] at hd
   have h1 : Metric.infDist (intrinsicGeodesic (I := I) g hEnorm x v (min (δ / 2) 1))
       (relBoundary I C)
@@ -149,7 +148,7 @@ theorem exists_mem_isOpen_infDist_lt (g : SmoothRiemannianMetric I M)
 
 theorem maxSliceDim_deepest_lt (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
-    (hconv : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C) (hCne : C.Nonempty)
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C) (hCne : C.Nonempty)
     (hBne : (relBoundary I C).Nonempty) :
     maxSliceDim I (deepest I C) < maxSliceDim I C := by
   have hle : maxSliceDim I (deepest I C) ≤ maxSliceDim I C :=
@@ -181,9 +180,9 @@ theorem maxSliceDim_deepest_lt (g : SmoothRiemannianMetric I M)
   exact lt_irrefl _ hylt
 
 def ShavingConcavity (g : SmoothRiemannianMetric I M) : Prop :=
-  ∀ C : Set M, IsCompact C → C.Nonempty → IsTotallyConvex (I := I) g C →
+  ∀ C : Set M, IsCompact C → C.Nonempty → SoulConvexCore.IsTotallyConvex (I := I) g C →
     (relBoundary I C).Nonempty → ∀ t : ℝ,
-      IsTotallyConvex (I := I) g {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)}
+      SoulConvexCore.IsTotallyConvex (I := I) g {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [ConnectedSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -193,16 +192,16 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem ShavingConcavity.isTotallyConvex_deepest {g : SmoothRiemannianMetric I M}
     (hconc : ShavingConcavity (I := I) g)
     {C : Set M} (hCcomp : IsCompact C) (hCne : C.Nonempty)
-    (hconv : IsTotallyConvex (I := I) g C) (hBne : (relBoundary I C).Nonempty) :
-    IsTotallyConvex (I := I) g (deepest I C) :=
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hBne : (relBoundary I C).Nonempty) :
+    SoulConvexCore.IsTotallyConvex (I := I) g (deepest I C) :=
   hconc C hCcomp hCne hconv hBne (boundaryDistanceMax I C)
 
 theorem exists_deepest_of_shavingConcavity (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hconc : ShavingConcavity (I := I) g)
     {C : Set M} (hCcomp : IsCompact C) (hCne : C.Nonempty)
-    (hconv : IsTotallyConvex (I := I) g C) (hBne : (relBoundary I C).Nonempty) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hBne : (relBoundary I C).Nonempty) :
     deepest I C ⊆ C ∧ (deepest I C).Nonempty ∧ IsCompact (deepest I C) ∧
-      IsTotallyConvex (I := I) g (deepest I C) ∧
+      SoulConvexCore.IsTotallyConvex (I := I) g (deepest I C) ∧
       maxSliceDim I (deepest I C) < maxSliceDim I C :=
   ⟨deepest_subset, deepest_nonempty hCcomp hCne, hCcomp.of_isClosed_subset (isClosed_deepest hCcomp) deepest_subset,
     hconc.isTotallyConvex_deepest hCcomp hCne hconv hBne,
@@ -211,13 +210,13 @@ theorem exists_deepest_of_shavingConcavity (g : SmoothRiemannianMetric I M)
 theorem exists_soul_set_of_shavingConcavity (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hconc : ShavingConcavity (I := I) g)
     {C : Set M} (hCcomp : IsCompact C) (hCne : C.Nonempty)
-    (hconv : IsTotallyConvex (I := I) g C) :
-    ∃ S ⊆ C, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex (I := I) g S ∧
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g C) :
+    ∃ S ⊆ C, S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex (I := I) g S ∧
       relBoundary I S = ∅ ∧
       ((relBoundary I C).Nonempty → maxSliceDim I S < maxSliceDim I C) := by
   suffices H : ∀ n : ℕ, ∀ D : Set M, maxSliceDim I D = n → IsCompact D → D.Nonempty →
-      IsTotallyConvex (I := I) g D →
-      ∃ S ⊆ D, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex (I := I) g S ∧
+      SoulConvexCore.IsTotallyConvex (I := I) g D →
+      ∃ S ⊆ D, S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex (I := I) g S ∧
         relBoundary I S = ∅ ∧
         ((relBoundary I D).Nonempty → maxSliceDim I S < maxSliceDim I D) by
     exact H (maxSliceDim I C) C rfl hCcomp hCne hconv
@@ -241,24 +240,24 @@ theorem isTotallyConvex_deepest_of_sec_nonneg (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hconv : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hdim : maxSliceDim I C = Module.finrank ℝ E)
     (hBne : (relBoundary I C).Nonempty)
-    (hsupp : HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C)) :
-    IsTotallyConvex (I := I) g (deepest I C) :=
-  isTotallyConvex_superlevel_infDist_relBoundary_of_sec_nonneg (I := I) g hEnorm hsec
+    (hsupp : Nonnegative.HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C)) :
+    SoulConvexCore.IsTotallyConvex (I := I) g (deepest I C) :=
+  Nonnegative.isTotallyConvex_superlevel_infDist_relBoundary_of_sec_nonneg (I := I) g hEnorm hsec
     hconv hCclosed hdim hBne hsupp (boundaryDistanceMax I C)
 
 theorem exists_deepest_lower_dim_of_sec_nonneg (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hconv : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
+    {C : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
     (hCne : C.Nonempty) (hdim : maxSliceDim I C = Module.finrank ℝ E)
     (hBne : (relBoundary I C).Nonempty)
-    (hsupp : HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C)) :
+    (hsupp : Nonnegative.HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C)) :
     deepest I C ⊆ C ∧ (deepest I C).Nonempty ∧ IsCompact (deepest I C) ∧
-      IsTotallyConvex (I := I) g (deepest I C) ∧
+      SoulConvexCore.IsTotallyConvex (I := I) g (deepest I C) ∧
       maxSliceDim I (deepest I C) < maxSliceDim I C :=
   ⟨deepest_subset, deepest_nonempty hCcomp hCne, hCcomp.of_isClosed_subset (isClosed_deepest hCcomp) deepest_subset,
     isTotallyConvex_deepest_of_sec_nonneg g hEnorm hsec hconv hCcomp.isClosed hdim hBne hsupp,
@@ -269,8 +268,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)] in
 theorem maxSliceDim_rayBusemannSublevel (p : M) {t : ℝ} (ht : 0 < t) :
-    maxSliceDim I (rayBusemannSublevel p t) = Module.finrank ℝ E :=
-  maxSliceDim_eq_finrank_of_interior_nonempty (I := I)
+    maxSliceDim I (SoulConvexCore.rayBusemannSublevel p t) = Module.finrank ℝ E :=
+  Nonnegative.maxSliceDim_eq_finrank_of_interior_nonempty (I := I)
     ⟨p, rayBusemannSublevel_subset_interior p ht (self_mem_rayBusemannSublevel p le_rfl)⟩
 
 theorem relBoundary_rayBusemannSublevel_nonempty [NoncompactSpace M]
@@ -278,19 +277,19 @@ theorem relBoundary_rayBusemannSublevel_nonempty [NoncompactSpace M]
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (p : M) {t : ℝ} (ht : 0 < t) :
-    (relBoundary I (rayBusemannSublevel p t)).Nonempty := by
-  rcases eq_empty_or_nonempty (relBoundary I (rayBusemannSublevel p t)) with hB | hB
+    (relBoundary I (SoulConvexCore.rayBusemannSublevel p t)).Nonempty := by
+  rcases eq_empty_or_nonempty (relBoundary I (SoulConvexCore.rayBusemannSublevel p t)) with hB | hB
   · exfalso
-    have hloc : maxSliceLocus I (rayBusemannSublevel p t) = rayBusemannSublevel p t :=
+    have hloc : maxSliceLocus I (SoulConvexCore.rayBusemannSublevel p t) = SoulConvexCore.rayBusemannSublevel p t :=
       relBoundary_eq_empty_iff.mp hB
-    have hopen : IsOpen (rayBusemannSublevel p t) := by
+    have hopen : IsOpen (SoulConvexCore.rayBusemannSublevel p t) := by
       rw [← hloc]
-      exact isOpen_maxSliceLocus_of_maxSliceDim (I := I) hEnorm
+      exact Nonnegative.isOpen_maxSliceLocus_of_maxSliceDim (I := I) hEnorm
         (isTotallyConvex_rayBusemannSublevel g hEnorm hsec p t)
         (maxSliceDim_rayBusemannSublevel p ht)
-    have hclopen : IsClopen (rayBusemannSublevel p t) :=
+    have hclopen : IsClopen (SoulConvexCore.rayBusemannSublevel p t) :=
       ⟨isClosed_rayBusemannSublevel p t, hopen⟩
-    have huniv : rayBusemannSublevel p t = univ :=
+    have huniv : SoulConvexCore.rayBusemannSublevel p t = univ :=
       hclopen.eq_univ ⟨p, self_mem_rayBusemannSublevel p ht.le⟩
     have hcomp := isCompact_rayBusemannSublevel g hEnorm hsec p t
     rw [huniv] at hcomp
@@ -302,7 +301,7 @@ theorem exists_soul_set [NoncompactSpace M] (g : SmoothRiemannianMetric I M)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (hconc : ShavingConcavity (I := I) g) (p : M) :
-    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex (I := I) g S ∧
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex (I := I) g S ∧
       relBoundary I S = ∅ ∧ maxSliceDim I S < Module.finrank ℝ E := by
   obtain ⟨S, -, hSne, hScomp, hSconv, hSB, hSdim⟩ :=
     exists_soul_set_of_shavingConcavity g hEnorm hconc
@@ -315,14 +314,14 @@ theorem exists_soul_set [NoncompactSpace M] (g : SmoothRiemannianMetric I M)
 
 theorem isEmbeddedSlice_of_relBoundary_eq_empty {g : SmoothRiemannianMetric I M}
     (hEnorm : IsMetricNorm (I := I) g) {S : Set M}
-    (hSconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hSconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     IsEmbeddedSlice I (maxSliceDim I S) S := by
   have h := isEmbeddedSlice_maxSliceLocus (I := I) hEnorm hSconv
   rwa [relBoundary_eq_empty_iff.mp hB] at h
 
 theorem isInnerDirection_iff_mem_sliceTangent_of_relBoundary_eq_empty
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g) {S : Set M}
-    (hSconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) {x : M}
+    (hSconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) {x : M}
     (hx : x ∈ S) {v : TangentSpace I x} :
     IsInnerDirection (I := I) g hEnorm S x v ↔ v ∈ sliceTangent I S x := by
   have hloc : maxSliceLocus I S = S := relBoundary_eq_empty_iff.mp hB
@@ -348,7 +347,7 @@ theorem relBoundary_singleton (x : M) : relBoundary I ({x} : Set M) = ∅ := by
 
 theorem eq_singleton_of_maxSliceDim_eq_zero (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {S : Set M}
-    (hSconv : IsTotallyConvex (I := I) g S) (hSne : S.Nonempty)
+    (hSconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hSne : S.Nonempty)
     (hB : relBoundary I S = ∅) (hdim : maxSliceDim I S = 0) :
     ∃ x : M, S = {x} := by
   obtain ⟨x, hx⟩ := hSne
@@ -384,7 +383,7 @@ theorem exists_soul_set_isEmbeddedSlice [NoncompactSpace M]
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (hconc : ShavingConcavity (I := I) g) (p : M) :
-    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex (I := I) g S ∧
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex (I := I) g S ∧
       relBoundary I S = ∅ ∧ maxSliceDim I S < Module.finrank ℝ E ∧
       IsEmbeddedSlice I (maxSliceDim I S) S := by
   obtain ⟨S, hSne, hScomp, hSconv, hSB, hSdim⟩ := exists_soul_set g hEnorm hsec hconc p
@@ -393,6 +392,6 @@ theorem exists_soul_set_isEmbeddedSlice [NoncompactSpace M]
 
 end Geometry
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

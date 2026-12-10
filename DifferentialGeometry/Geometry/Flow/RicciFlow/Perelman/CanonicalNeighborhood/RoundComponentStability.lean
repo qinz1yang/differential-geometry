@@ -20,11 +20,10 @@ public section
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Coordinates DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -52,7 +51,7 @@ private theorem scaled_metric_deriv_sup_continuousOn
     contDiff_fst.snd.prodMk contDiff_snd
   have hgram : ContDiffOn ℝ ∞ (fun z : (ℝ × ℝ) × E =>
       chartGramOnE (g z.1.2) x i j z.2) ((univ ×ˢ A) ×ˢ (extChartAt I x).target) :=
-    (chartGramOnE_joint_contDiffOn g A hg x i j).comp harg.contDiffOn
+    (DifferentialGeometry.Geometry.Metric.Family.chartGramOnE_joint_contDiffOn g A hg x i j).comp harg.contDiffOn
       (fun _ hz => ⟨hz.1.2, hz.2⟩)
   have hexp : ContDiff ℝ ∞ (fun z : (ℝ × ℝ) × E => Real.exp z.1.1) :=
     Real.contDiff_exp.comp contDiff_fst.fst
@@ -65,40 +64,40 @@ private theorem scaled_metric_deriv_sup_continuousOn
   intro z _
   simp only [chartGramOnE, chartGramMatrix_apply, scaleMetric_inner]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M N : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
-  {D : RealTimeInterval}
+  [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem pullback_metric_joint_contMDiffOn
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     (Phi : N → M) (hPhi : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Phi) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+      (ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
       (fun p : ℝ × N => (⟨p.2, (localPullMetric (S.metric p.1) Phi hPhi).inner p.2⟩ :
-        TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
+        TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (D.regular ×ˢ (univ : Set N)) := by
   let _ : IsManifold ThreeModel 1 N := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
-  apply metricCLMSection_jointContMDiffOn_of_chartGram_on
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on
     (fun t => localPullMetric (S.metric t) Phi hPhi) D.regular
   intro x i j
-  exact chartGramMatrix_joint_contMDiffOn_of_pullback S.metric D.regular
+  exact DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback S.metric D.regular
     (hS.smoothMetric.metricCLMSection_contMDiffOn Subset.rfl)
     (fun t => localPullMetric (S.metric t) Phi hPhi) Phi hPhi.contMDiff
     (fun _ _ _ _ _ => localPullMetric_inner _ _ _ _ _ _) x i j
 
 private theorem scaled_pullback_deriv_sup_continuousAt
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     (Phi : N → M) (hPhi : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Phi)
     (k : SmoothRiemannianMetric ThreeModel N) {K : Set N} (hK : IsCompact K)
     (n : ℕ) {t r : ℝ} (ht : t ∈ D.regular) :
@@ -106,7 +105,7 @@ private theorem scaled_pullback_deriv_sup_continuousAt
       (scaleMetric (Real.exp p.1) (Real.exp_pos _)
         (localPullMetric (S.metric p.2) Phi hPhi)) k k) (r, t) := by
   have hmetric := pullback_metric_joint_contMDiffOn S hS Phi hPhi
-  have hc := CheegerGromovCompactness.scaled_metric_deriv_sup_continuousOn
+  have hc := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.scaled_metric_deriv_sup_continuousOn
     (fun u => localPullMetric (S.metric u) Phi hPhi) D.regular hmetric k hK n
   exact hc.continuousAt ((isOpen_univ.prod D.regular_isOpen).mem_nhds ⟨mem_univ r, ht⟩)
 
@@ -116,7 +115,7 @@ private theorem continuousAt_comp_two {X : Type*} [TopologicalSpace X]
     ContinuousAt (fun z => f (g z)) x := hf.comp hg
 
 private theorem normalized_pullback_deriv_sup_continuousAt
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     (Phi : N → M) (hPhi : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Phi)
     (k : SmoothRiemannianMetric ThreeModel N) {K : Set N} (hK : IsCompact K)
     (n : ℕ) {t : ℝ} {x : M} (ht : t ∈ D.regular) (hQ : 0 < S.scalar t x) :
@@ -137,7 +136,7 @@ private theorem normalized_pullback_deriv_sup_continuousAt
     (g := fun z : ℝ × M => (Real.log (S.scalar z.1 z.2), z.1)) hAt hparam
 
 private theorem eventually_normalized_pullback_metric_deriv_sup_lt
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     (Phi : N → M) (hPhi : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Phi)
     (k : SmoothRiemannianMetric ThreeModel N) {K : Set N} (hK : IsCompact K)
     (n : ℕ) {t eps : ℝ} {x : M} (ht : t ∈ D.regular) (hQ : 0 < S.scalar t x)
@@ -166,17 +165,17 @@ end
 
 noncomputable section
 open Set Function Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 attribute [local instance] RoundComponent.topology RoundComponent.charted RoundComponent.smooth
   RoundComponent.t2 RoundComponent.compact RoundComponent.connected
@@ -184,9 +183,9 @@ attribute [local instance] RoundComponent.topology RoundComponent.charted RoundC
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem RoundComponent.map_isLocalDiffeomorph
     {eps : ℝ} {x : M} {t : ℝ} {U : Set M} (R : RoundComponent S eps x t U) :
-    IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ R.map := by
+    IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ R.map := by
   intro z
-  exact R.map.isLocalDiffeomorphAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (by rw [R.source_eq]; trivial)
+  exact R.map.isLocalDiffeomorphAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (by rw [R.source_eq]; trivial)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem RoundComponent.exists_of_metric_deriv_reserve
@@ -208,13 +207,13 @@ private theorem RoundComponent.exists_of_metric_deriv_reserve
   have hb : ∀ j ≤ ⌈eps⁻¹⌉₊, ∀ z ∈ (univ : Set R.Z),
       metricDerivNorm j g R.metric R.metric z ≤ eps := by
     intro j hj z hz
-    exact ((derivNorm_le_sup isCompact_univ hj g R.metric R.metric hz).trans_lt hsmall).le.trans heta.le
-  let A := MapMetricApproximationOn.ofMetricDerivNorm (K := univ) (p := ⌈eps⁻¹⌉₊)
+    exact ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup isCompact_univ hj g R.metric R.metric hz).trans_lt hsmall).le.trans heta.le
+  let A := DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.MapMetricApproximationOn.ofMetricDerivNorm (K := univ) (p := ⌈eps⁻¹⌉₊)
     (F := (R.map : R.Z → M)) g R.metric
     (scaleMetric (S.scalar u y) hq (S.metric u)) heps (by linarith)
     (R.map.contMDiffOn_toFun.mono (by rw [R.source_eq]))
     (by intro z _ v; rw [metricTensorField_apply, localPullMetric_inner]) hb
-  let cmp := Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation A ({0} : Set ℝ)
+  let cmp := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.ofMapMetricApproximation A ({0} : Set ℝ)
   let R' : RoundComponent S eps y u U := {
     Z := R.Z
     topology := R.topology
@@ -251,17 +250,17 @@ private theorem RoundComponent.bilinear_bounds_of_metric_deriv_reserve
     (hsmall : metricDerivNormSupOn univ n
       (localPullMetric (scaleMetric (S.scalar u y) hq (S.metric u)) R.map R.map_isLocalDiffeomorph)
       R.metric R.metric < eta) :
-    ∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z),
+    ∀ z (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z),
       (1 - eta) * R.metric.inner z v v ≤ S.scalar u y * (S.metric u).inner (R.map z)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z v) ∧
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map z v) ∧
       S.scalar u y * (S.metric u).inner (R.map z)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z v) ≤
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map z v) ≤
           (1 + eta) * R.metric.inner z v v := by
   intro z v
   let g := localPullMetric (scaleMetric (S.scalar u y) hq (S.metric u))
     R.map R.map_isLocalDiffeomorph
   have hn : metricTensorErrorNorm (metricTensorField g) R.metric z ≤ eta :=
-    ((derivNorm_le_sup isCompact_univ (Nat.zero_le _) g R.metric R.metric (mem_univ z)).trans_lt hsmall).le
+    ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup isCompact_univ (Nat.zero_le _) g R.metric R.metric (mem_univ z)).trans_lt hsmall).le
   have h := tensor_apply_bounds_of_metricTensorErrorNorm_le (metricTensorField g) R.metric hn v
   simpa only [metricTensorField_apply, localPullMetric_inner, scaleMetric_inner, g] using h
 
@@ -277,9 +276,9 @@ private theorem RoundComponent.metric_deriv_sup_le
   have hjet : R.comparison.jet 0 0 = metricTensorField g - metricTensorField R.metric := by
     ext z v
     rw [R.comparison.jet_zero, R.comparison.pullback_eq 0 z (mem_univ z)]
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
+    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply,
       metricTensorField_apply, g, localPullMetric_inner]
-  apply metricDerivNormSupOn_le_of_forall univ n g R.metric R.metric eps heps
+  apply DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall univ n g R.metric R.metric eps heps
   intro j hj z _
   have h := R.comparison.close j 0 (by simpa using hj.trans hn) 0 (mem_singleton 0) z (mem_univ z)
   rw [hjet, tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm] at h
@@ -291,16 +290,16 @@ end
 
 noncomputable section
 open Set Filter Function Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 attribute [local instance] RoundComponent.topology RoundComponent.charted RoundComponent.smooth
   RoundComponent.t2 RoundComponent.compact RoundComponent.connected
@@ -319,11 +318,11 @@ theorem RoundComponent.eventually_exists_of_strict_metric_deriv_bound
           metricDerivNormSupOn univ ⌈eps⁻¹⌉₊
             (localPullMetric (scaleMetric (S.scalar z.1 z.2) hq (S.metric z.1))
               R.map R.map_isLocalDiffeomorph) R.metric R.metric < eta ∧
-          (∀ p (v : TangentSpace Topology.Manifold.ThreeSpaceModel p),
+          (∀ p (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel p),
             (1 - eta) * R.metric.inner p v v ≤ S.scalar z.1 z.2 * (S.metric z.1).inner (R.map p)
-              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) ∧
+              (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map p v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map p v) ∧
             S.scalar z.1 z.2 * (S.metric z.1).inner (R.map p)
-              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) ≤
+              (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map p v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map p v) ≤
                 (1 + eta) * R.metric.inner p v v) ∧
           ∃ R' : RoundComponent S eps z.2 z.1 U,
             R'.Z = R.Z ∧ HEq R'.metric R.metric ∧ HEq R'.map R.map ∧
@@ -362,11 +361,11 @@ theorem RoundComponent.eventually_exists_of_lt_tolerance
           metricDerivNormSupOn univ ⌈eps⁻¹⌉₊
             (localPullMetric (scaleMetric (S.scalar z.1 z.2) hq (S.metric z.1))
               R.map R.map_isLocalDiffeomorph) R.metric R.metric < eta ∧
-          (∀ p (v : TangentSpace Topology.Manifold.ThreeSpaceModel p),
+          (∀ p (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel p),
             (1 - eta) * R.metric.inner p v v ≤ S.scalar z.1 z.2 * (S.metric z.1).inner (R.map p)
-              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) ∧
+              (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map p v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map p v) ∧
             S.scalar z.1 z.2 * (S.metric z.1).inner (R.map p)
-              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) ≤
+              (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map p v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel R.map p v) ≤
                 (1 + eta) * R.metric.inner p v v) ∧
           ∃ R' : RoundComponent S eps z.2 z.1 U,
             R'.Z = R.Z ∧ HEq R'.metric R.metric ∧ HEq R'.map R.map ∧

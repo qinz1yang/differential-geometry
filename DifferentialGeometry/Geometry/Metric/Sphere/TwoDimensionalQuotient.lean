@@ -53,7 +53,7 @@ private theorem RoundSphereQuotient.proj_injective_or_antipodal_fibers
         have hsmul := D.proj_smul gamma y
         rw [hgamma] at hsmul
         have hnegY :
-            sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ) y = -y := by
+            DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ) y = -y := by
           apply Subtype.ext
           rfl
         rw [hnegY] at hsmul

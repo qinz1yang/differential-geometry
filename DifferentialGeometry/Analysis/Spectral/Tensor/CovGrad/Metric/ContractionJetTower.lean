@@ -4,25 +4,26 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,7 +37,7 @@ def fixedCoeffTowerOp (g : SmoothRiemannianMetric I M)
     (Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0)) :
     ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p)
   | 0, r => fun W =>
-      operatorFieldApply (I := I) (M := M) g (r + 0) (r + 0) (Φ₀ r) W
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (r + 0) (r + 0) (Φ₀ r) W
   | (p + 1), r => fun W =>
       covGrad (I := I) (M := M) g 0 (r + p)
           (fixedCoeffTowerOp g Φ₀ p r W) -
@@ -69,7 +70,7 @@ theorem fixedCoeffTower_base_operatorFieldApply (g : SmoothRiemannianMetric I M)
     (Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0))
     (r : ℕ) (W : SmoothCcTensor g 0 r) :
     fixedCoeffTowerOp (I := I) (M := M) g Φ₀ 0 r W =
-      operatorFieldApply (I := I) (M := M) g (r + 0) (r + 0) (Φ₀ r) W :=
+      DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (r + 0) (r + 0) (Φ₀ r) W :=
   rfl
 
 def fixedCoeffDiffOp (g : SmoothRiemannianMetric I M)
@@ -77,19 +78,19 @@ def fixedCoeffDiffOp (g : SmoothRiemannianMetric I M)
     DiffBilinOp (I := I) (M := M) g :=
   let op := fixedCoeffTowerOp (I := I) (M := M) g Φ₀
   let covGrad_op := fixedCoeffTower_covGrad_op (I := I) (M := M) g Φ₀
-  let hNF : ∀ (p r : ℕ), IsIteratedCovGradNormalForm (I := I) (M := M) g op p r :=
-    fun p => normalForm_of_base (I := I) (M := M) g op covGrad_op Φ₀
+  let hNF : ∀ (p r : ℕ), DifferentialGeometry.Geometry.Connection.OperatorField.IsIteratedCovGradNormalForm (I := I) (M := M) g op p r :=
+    fun p => DifferentialGeometry.Geometry.Connection.OperatorField.normalForm_of_base (I := I) (M := M) g op covGrad_op Φ₀
       (fun r W => fixedCoeffTower_base_operatorFieldApply (I := I) (M := M) g Φ₀ r W) p
   { op := op
     covGrad_op := covGrad_op
     kappa := fun p r => Classical.choose
-      (exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))
+      (DifferentialGeometry.Geometry.Connection.OperatorField.exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))
     kappa_nonneg := fun p r =>
       (Classical.choose_spec
-        (exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))).1
+        (DifferentialGeometry.Geometry.Connection.OperatorField.exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))).1
     riemannianFiberNormSq_op_le := fun p r W x =>
       (Classical.choose_spec
-        (exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))).2 W x }
+        (DifferentialGeometry.Geometry.Connection.OperatorField.exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))).2 W x }
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem fixedCoeffDiffOp_iteratedCovGrad_singleSum_le (g : SmoothRiemannianMetric I M)
@@ -117,23 +118,22 @@ end
 
 section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -147,7 +147,7 @@ def ricBackgroundSlotCoeff (g₀ : SmoothRiemannianMetric I M) : SmoothCcTensor 
   toSection :=
     { toFun := fun x : M =>
         TensorRSSpace.ofCLM
-          (slotInsertEndoFib (I := I) (M := M) 2 0 x (ricEndoRaisedFib (I := I) g₀ x))
+          (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 2 0 x (ricEndoRaisedFib (I := I) g₀ x))
       contMDiff_toFun :=
         slotInsertEndoFib_contMDiff (I := I) (M := M) g₀ 2 0
           (fun x : M => ricEndoRaisedFib (I := I) g₀ x)

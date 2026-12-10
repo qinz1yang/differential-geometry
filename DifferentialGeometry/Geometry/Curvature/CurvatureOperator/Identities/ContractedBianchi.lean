@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTr
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -21,8 +20,6 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 section NablaRicci
 
@@ -65,7 +62,7 @@ theorem orthonormal_frame_vector_expansion
       g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
     u = ∑ i : Fin (Module.finrank ℝ E), g.inner x u (B i) • B i := by
   classical
-  refine SmoothRiemannianMetric.eq_of_inner_eq g (fun ζ => ?_)
+  refine LeviCivita.Koszul.eq_of_inner_eq g (fun ζ => ?_)
   rw [g_inner_eq_orthonormal_parseval_sum (I := I) g x u ζ B hB]
   rw [map_sum]
   simp only [FunLike.coe_sum, Finset.sum_apply]
@@ -182,29 +179,29 @@ theorem metric_scalar_at_eq_chart_ricci_sum
       ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
         chartInvGramMatrix (I := I) g x x i j *
           ricciTensor (I := I) g x
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) := by
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i)
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) j) := by
   classical
   have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
   have hgram : forall i j : Fin (Module.finrank Real E),
-      g.inner x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j := by
+      g.inner x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x i j := by
     intro i j
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self, chartBasisVecFiber_self]
-    simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) g x
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self, chartBasisVecFiber_self]
+    simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
     intro i j
     constructor
     · change (∑ k : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) g x x i k *
-            g.inner x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) = _
+            g.inner x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) = _
       simp_rw [hgram]
       rw [← Matrix.mul_apply,
         chartInvGramMatrix_mul_chartGramMatrix (I := I) g x hbase, Matrix.one_apply]
     · change (∑ k : Fin (Module.finrank Real E),
-          g.inner x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) *
+          g.inner x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) *
             chartInvGramMatrix (I := I) g x x k j) = _
       simp_rw [hgram]
       rw [← Matrix.mul_apply,
@@ -217,20 +214,20 @@ theorem metric_scalar_at_eq_chart_ricci_sum
         ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) g x x i j *
             metricRicciAt (I := I) g x
-              (vec2 (I := I) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) :=
-      metricTracePair0SAt_eq_sum_basis (I := I) g (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+              (vec2 (I := I) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) :=
+      metricTracePair0SAt_eq_sum_basis (I := I) g (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
         (fun i j => chartInvGramMatrix (I := I) g x x i j) hinv
         (metricRicciAt (I := I) g x)
     _ = ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) g x x i j *
             ricciTensor (I := I) g x
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) := by
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i)
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) j) := by
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+      simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
       exact congrArg (fun r : ℝ => chartInvGramMatrix (I := I) g x x i j * r)
         (metricRicciAt_apply_eq_ricciTensor (I := I) g x
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
 
 omit [SigmaCompactSpace M] in
 theorem chart_ricci_sum_eq_smooth_orthonormal_sum
@@ -238,8 +235,8 @@ theorem chart_ricci_sum_eq_smooth_orthonormal_sum
     (∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
       chartInvGramMatrix (I := I) g x x i j *
         ricciTensor (I := I) g x
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)) =
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i)
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) j)) =
       ∑ i : Fin (Module.finrank Real E),
         ricciTensor (I := I) g x
           (smoothOrthoFrame (I := I) g x i x)
@@ -428,7 +425,7 @@ theorem nablaRicci_eq_frame_trace_nablaCurvSec
         (Finset.univ : Finset (Fin (Module.finrank ℝ E))).sum
           (fun i => fun b => g.inner b (S i b) (B i b)) from by
       funext b; rw [Finset.sum_apply]]
-    rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
+    rw [Coordinates.MetricCompatibility.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
     refine Finset.sum_congr rfl ?_
     intro i _
     have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
@@ -615,7 +612,7 @@ theorem nablaScalar_eq_frame_trace_nablaRicci
       (Finset.univ : Finset (Fin (Module.finrank ℝ E))).sum
         (fun i => fun b => ricciTensor (I := I) g b (B i b) (B i b)) from by
     funext b; rw [Finset.sum_apply]]
-  rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
+  rw [Coordinates.MetricCompatibility.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
   have hper : ∀ i, mvfderiv (I := I)
       (fun b => ricciTensor (I := I) g b (B i b) (B i b)) x (X x) =
       nablaRicci (I := I) g X (B i) (B i) x
@@ -953,7 +950,7 @@ end NablaCurvSymmetries
 
 section Metric
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -965,7 +962,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 theorem contracted_bianchi_metric
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
     metricTraceFirstTwo0STensor (I := I) g
-        (totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
+        (TensorNabla.Iterated.totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
           (metricRicci (I := I) g) x) (fun _ ↦ v) =
       (1 / 2 : ℝ) * g.inner x
         (gradientFun (I := I) g (metricScalarAt (I := I) g) x) v := by
@@ -973,17 +970,17 @@ theorem contracted_bianchi_metric
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
   let delta := identityInvMetric
     (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))
-  have hinv : MetricInverseInBasis (I := I) g x basis delta :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta :=
     metricInverseInBasis_of_orthonormal (I := I) g basis hON
   obtain ⟨nRm, hsecond, hsymm, hric, hscalar⟩ :=
-    exists_levi_civita_bianchi_trace_identities (I := I) g basis delta hinv
+    Curvature.Metric.exists_levi_civita_bianchi_trace_identities (I := I) g basis delta hinv
   have hinvSymm : ∀ i j, delta i j = delta j i :=
-    MetricInverseInBasis.symmetric (I := I) g x basis delta hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) g x basis delta hinv
   have hc := contracted_bianchi_of_second (I := I) basis delta nRm _ _
     (contractOfSecond (I := I) basis delta nRm _ _ hsymm hric hscalar hinvSymm)
     hsecond v
   change (∑ i, ∑ j, delta i j *
-    totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
+    TensorNabla.Iterated.totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
       (metricRicci (I := I) g) x (vec3 (basis i) (basis j) v)) =
     (1 / 2 : ℝ) * differential1FormFun (I := I)
       (fun y ↦ metricTracePair0SAt (I := I) g (metricRicci (I := I) g y))
@@ -1014,7 +1011,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates in
 omit [SigmaCompactSpace M] in
 theorem contracted_second_bianchi
     (g : SmoothRiemannianMetric I M)
@@ -1043,7 +1040,7 @@ theorem contracted_second_bianchi
   simp only [identityInvMetric, diagonalInvMetric, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h
   have heval (j : Fin (Module.finrank ℝ E)) :
-      totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
+      TensorNabla.Iterated.totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
           (metricRicci (I := I) g) x (vec3 (basis j) (basis j) (V x)) =
         nablaRicci (I := I) g (smoothOrthoFrame (I := I) g x j)
           (smoothOrthoFrame (I := I) g x j) V x := by
@@ -1055,7 +1052,7 @@ theorem contracted_second_bianchi
       simp only [A, B, basis, smoothOrthoFrameBasis_apply, ContMDiffSection.coeFn_mk]
       funext k
       fin_cases k <;> rfl
-    rw [← hs, totalNabla0SFun_apply_section (I := I) 2 _ B,
+    rw [← hs, TensorNabla.Iterated.totalNabla0SFun_apply_section (I := I) 2 _ B,
       nabla0S_two_apply (I := I) _ B B A]
     unfold nablaRicci
     have hfun : (fun p : M ↦ metricRicci (I := I) g p (vec2 (B p) (A p))) =

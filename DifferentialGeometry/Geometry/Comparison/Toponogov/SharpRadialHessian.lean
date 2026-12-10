@@ -15,13 +15,12 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open Exponential
-open Variation
-open CovariantDerivativeAlong
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -30,8 +29,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -39,9 +38,9 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (L : Real)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     (hL : 0 < L)
     (hu : g.inner p u u = 1)
     (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p (L • u) ∈
@@ -60,17 +59,17 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
           (I := I) (M := M))
     (Y : TangentSpace I
       (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1)) :
-    hessFun (I := I) g (branchRadius (I := I) g B)
+    hessFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B)
         (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y ≤
       (g.inner (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y -
         (g.inner (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1)
-          (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p (L • u)) 1)
+          (ParallelTransport.curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p (L • u)) 1)
           Y / L) ^ 2) / L := by
   let v : TangentSpace I p := L • u
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p v
   let q : M := γ 1
-  let V : TangentSpace I q := curveVelocity (I := I) γ 1
-  let Hess := hessFun (I := I) g (branchRadius (I := I) g B) q
+  let V : TangentSpace I q := ParallelTransport.curveVelocity (I := I) γ 1
+  let Hess := hessFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B) q
   have hv : 0 < g.inner p v v := by
     dsimp only [v]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
@@ -79,7 +78,7 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
     calc
       g.inner q V V = g.inner p v v := by
         with_unfolding_all exact
-          intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
+          Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
       _ = L ^ 2 := by
         dsimp only [v]
         rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu, mul_one]
@@ -92,20 +91,20 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
     ring
   have hZbound : Hess Z Z ≤ g.inner q Z Z / L := by
     simpa only [Hess, q, γ, v] using
-      branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
+      Hessian.branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
         (I := I) g hEnorm p u L B hL hu hsrc hmin hsec Z
   have hZV : Hess Z V = 0 := by
     simpa only [Hess, q, γ, v, V] using
-      branchHess_perp_radial_eq_zero (I := I) g hEnorm p v B hv hsrc Z hZperp
+      Hessian.branchHess_perp_radial_eq_zero (I := I) g hEnorm p v B hv hsrc Z hZperp
   have hsymm : Hess Z V = Hess V Z := by
     simpa only [Hess, q, γ, v, V] using
-      branchHess_symm (I := I) g hEnorm p v B hv hsrc Z V
+      Hessian.branchHess_symm (I := I) g hEnorm p v B hv hsrc Z V
   have hVZ : Hess V Z = 0 := hsymm.symm.trans hZV
   have hsrcv : (v : E) ∈ B.hom.source := by
     with_unfolding_all exact hsrc
   have hVV : Hess V V = 0 := by
     simpa only [Hess, q, γ, v, V] using
-      branchHess_radial (I := I) B (u := v) hsrcv hv
+      Comparison.Laplacian.branchHess_radial (I := I) B (u := v) hsrcv hv
   have hYdecomp : Y = Z + a • V := by
     dsimp only [Z]
     module
@@ -184,9 +183,9 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
 
 theorem branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (L : Real)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     (hL : 0 < L)
     (hu : g.inner p u u = 1)
     (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p (L • u) ∈
@@ -205,40 +204,40 @@ theorem branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
           (I := I) (M := M))
     (Y : TangentSpace I
       (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1)) :
-    hessFun (I := I) g (branchRadius (I := I) g B)
+    hessFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B)
         (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y ≤
       (g.inner (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y -
         (g.inner (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1)
-          (gradientFun (I := I) g (branchRadius (I := I) g B)
+          (gradientFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B)
             (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1)) Y) ^ 2) / L := by
   let v : TangentSpace I p := L • u
   let q : M := intrinsicGeodesic (I := I) g hEnorm p v 1
   let V : TangentSpace I q :=
-    curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p v) 1
+    ParallelTransport.curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p v) 1
   have hvsq : g.inner p v v = L ^ 2 := by
     dsimp only [v]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu, mul_one]
   have hv : 0 < g.inner p v v := hvsq.symm ▸ sq_pos_of_pos hL
-  have hgrad : gradientFun (I := I) g (branchRadius (I := I) g B) q =
+  have hgrad : gradientFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B) q =
       L⁻¹ • V := by
-    have h := grad_branchRadius (I := I) B hsrc hv
+    have h := Exponential.Inverse.grad_branchRadius (I := I) B hsrc hv
     rw [hvsq, Real.sqrt_sq_eq_abs, abs_of_pos hL] at h
     with_unfolding_all exact h
   have hradial : g.inner q
-      (gradientFun (I := I) g (branchRadius (I := I) g B) q) Y =
+      (gradientFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B) q) Y =
       g.inner q V Y / L := by
     rw [hgrad, ContinuousLinearMap.map_smul₂, smul_eq_mul]
     ring
   have h := branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
     (I := I) g hEnorm p u L B hL hu hsrc hmin hsec Y
-  change hessFun (I := I) g (branchRadius (I := I) g B) q Y Y ≤
+  change hessFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B) q Y Y ≤
     (g.inner q Y Y -
-      (g.inner q (gradientFun (I := I) g (branchRadius (I := I) g B) q) Y) ^ 2) / L
+      (g.inner q (gradientFun (I := I) g (Exponential.Inverse.branchRadius (I := I) g B) q) Y) ^ 2) / L
   rw [hradial]
   exact h
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Toponogov
 
 end

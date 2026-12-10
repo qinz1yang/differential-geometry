@@ -8,7 +8,7 @@ noncomputable section
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Sphere.Round
 
 theorem ricciTensor_roundSphere
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -42,4 +42,4 @@ theorem ricciTensor_scaledRoundSphere
   rw [ricciTensor_scaleMetric, ricciTensor_roundSphere, scaleMetric_inner]
   field_simp
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Sphere.Round

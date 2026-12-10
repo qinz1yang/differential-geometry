@@ -24,7 +24,7 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 theorem DifferentialGeometry.Geometry.exists_continuous_factor_of_leading_projection_contact_germs

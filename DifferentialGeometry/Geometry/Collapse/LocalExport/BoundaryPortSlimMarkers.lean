@@ -14,27 +14,25 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Generic
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 omit [Fintype κ] in
-theorem norm_inl_sub_le_augIntProj (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
+theorem norm_inl_sub_le_augIntProj (y x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
     ‖y (Sum.inl t) - x (Sum.inl t)‖ ≤ ‖augIntProjCLM (y - x)‖ := by
   have h : augIntProjCLM (y - x) t = y (Sum.inl t) - x (Sum.inl t) := by
     rw [augIntProjCLM_apply]
@@ -62,11 +60,11 @@ theorem boundaryOriginalMap_inl (x : W.pieceInterior ⊤) (t : S.IntTag) :
 
 theorem augIntProj_stageTwo (x : W.pieceInterior ⊤) :
     augIntProjCLM ((actualSlots S).stageProj 2 (S.boundaryOriginalMap x.val)) =
-      blockRestrict (S.stageTags 2) (S.interiorMapOn x) := by
+      DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) := by
   refine PiLp.ext fun t => ?_
   rw [augIntProjCLM_apply]
   simp only [BoundaryInteriorSlots.stageProj, BoundaryInteriorSlots.stageTagsAug,
-    blockRestrict_apply, Finset.inl_mem_disjSum, actualSlots_stageTags]
+    DifferentialGeometry.Geometry.Metric.blockRestrict_apply, Finset.inl_mem_disjSum, actualSlots_stageTags]
   split_ifs
   · exact S.boundaryOriginalMap_inl x t
   · rfl
@@ -219,7 +217,7 @@ theorem slim_scale_ratio (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * �
     3 / 5 * S.rho p.val ≤ S.rho q.val ∧ S.rho q.val ≤ 5 / 3 * S.rho p.val := by
   obtain ⟨i, hi⟩ := S.slim_full_marker hp
   obtain ⟨j, hj⟩ := S.slim_full_marker hq
-  exact scale_ratio_of_any_preimages
+  exact DifferentialGeometry.Geometry.Metric.scale_ratio_of_any_preimages
     (fun p : W.pieceInterior ⊤ =>
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val))
     (fun p : W.pieceInterior ⊤ => S.rho p.val) (fun j : S.SlimIdx => S.slimMarker j)
@@ -239,20 +237,18 @@ set_option autoImplicit false
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem stageDomain_zero (Δ : ℝ) : boundaryStageDomain Δ 0 = 10 :=
   rfl
@@ -278,9 +274,9 @@ theorem stageTags_zero : S.stageTags 0 = Finset.univ :=
   rfl
 
 open Classical in
-theorem blockRestrict_stageTags_zero (z : BlockSpace (fun _ : S.IntTag => ℝ²)) :
-    blockRestrict (S.stageTags 0) z = z := by
-  rw [S.stageTags_zero, blockRestrict_univ]
+theorem blockRestrict_stageTags_zero (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) :
+    DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) z = z := by
+  rw [S.stageTags_zero, DifferentialGeometry.Geometry.Metric.blockRestrict_univ]
   rfl
 
 theorem augIntProj_stageZero (x : W.pieceInterior ⊤) :

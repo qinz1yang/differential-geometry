@@ -131,11 +131,11 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypDiscs
 
-namespace ClosedTriangle
 
-namespace Hyp
+
+
 
 variable {σ : CompactShape} (D : σ.FoldData)
 
@@ -230,14 +230,14 @@ include hσ
 
 theorem norm_sub_vertexOne_lt {z : ℂ} (hz : z ∈ discOne D) :
     ‖z - σ.vertexOne‖ < 2 * radOne D := by
-  have h := Complex.norm_sub_le_two_mul_diskMoebius (HypFold.norm_vertexOne_lt_one hσ) hz.1
-  rw [← HypFold.norm_rotOne hσ] at h
+  have h := Complex.norm_sub_le_two_mul_diskMoebius (CompactFoldHypShape.norm_vertexOne_lt_one hσ) hz.1
+  rw [← CompactFoldHypShape.norm_rotOne hσ] at h
   linarith [hz.2]
 
 theorem norm_sub_vertexTwo_lt {z : ℂ} (hz : z ∈ discTwo D) :
     ‖z - σ.vertexTwo‖ < 2 * radTwo D := by
-  have h := Complex.norm_sub_le_two_mul_diskMoebius (HypFold.norm_vertexTwo_lt_one hσ) hz.1
-  rw [← HypFold.norm_rotTwo hσ] at h
+  have h := Complex.norm_sub_le_two_mul_diskMoebius (CompactFoldHypShape.norm_vertexTwo_lt_one hσ) hz.1
+  rw [← CompactFoldHypShape.norm_rotTwo hσ] at h
   linarith [hz.2]
 
 omit hσ in
@@ -320,9 +320,9 @@ theorem continuousOn_rotOne : ContinuousOn σ.rotOne (Metric.ball 0 1) := by
   intro z hz
   rw [mem_ball_zero_iff] at hz
   have hm :=
-    (Complex.contDiffAt_diskMoebius (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz)).continuousAt
+    (Complex.contDiffAt_diskMoebius (CompactFoldHypShape.one_sub_conj_vertexOne_mul_ne_zero hσ hz)).continuousAt
   have e : σ.rotOne = fun z => -exp (-((σ.θ₃ : ℂ) * I)) * Complex.diskMoebius σ.vertexOne z :=
-    funext (HypFold.rotOne_eq_mul_mob hσ)
+    funext (CompactFoldHypShape.rotOne_eq_mul_mob hσ)
   rw [e]
   exact (continuousAt_const.mul hm).continuousWithinAt
 
@@ -330,10 +330,10 @@ theorem continuousOn_rotTwo : ContinuousOn σ.rotTwo (Metric.ball 0 1) := by
   intro z hz
   rw [mem_ball_zero_iff] at hz
   have hne : 1 - conj σ.vertexTwo * z ≠ 0 := by
-    rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]; exact HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz
+    rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]; exact CompactFoldHypShape.one_sub_vertexTwo_mul_ne_zero hσ hz
   have hm := (Complex.contDiffAt_diskMoebius hne).continuousAt
   have e : σ.rotTwo = fun z => -exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo z :=
-    funext (HypFold.rotTwo_eq_mul_mob hσ)
+    funext (CompactFoldHypShape.rotTwo_eq_mul_mob hσ)
   rw [e]
   exact (continuousAt_const.mul hm).continuousWithinAt
 
@@ -460,7 +460,7 @@ theorem disjoint_discOne_discOneMirror : Disjoint (discOne D) (discOneMirror D) 
   linarith
 
 theorem norm_rotTwo_conj (z : ℂ) : ‖σ.rotTwo (conj z)‖ = ‖σ.rotTwo z‖ := by
-  rw [HypFold.norm_rotTwo hσ, HypFold.norm_rotTwo hσ]
+  rw [CompactFoldHypShape.norm_rotTwo hσ, CompactFoldHypShape.norm_rotTwo hσ]
   conv_lhs => rw [← (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
   rw [Complex.diskMoebius_conj_conj, Complex.norm_conj]
 
@@ -486,27 +486,27 @@ theorem f_of_mem_discOne {z : ℂ} (hz : z ∈ discOne D) :
     z ∈ D.U ∧ D.f z = 3 / 2 + σ.rotOne z ^ σ.p₁ / 2 := by
   refine D.f_apexOne z ⟨?_, ?_⟩
   · rw [CompactShape.eps_of_hyp σ hσ, ofReal_one, one_mul]
-    exact HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz.1
-  · rw [CompactShape.disc_eq_mob hσ, ← HypFold.norm_rotOne hσ]
+    exact CompactFoldHypShape.one_sub_conj_vertexOne_mul_ne_zero hσ hz.1
+  · rw [CompactShape.disc_eq_mob hσ, ← CompactFoldHypShape.norm_rotOne hσ]
     exact hz.2.trans_le (radOne_le_apex D)
 
 theorem f_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) :
     z ∈ D.U ∧ D.f z = -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 := by
   refine D.f_apexTwo z ⟨?_, ?_⟩
   · rw [CompactShape.eps_of_hyp σ hσ, ofReal_one, one_mul, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
-    exact HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz.1
-  · rw [CompactShape.disc_eq_mob hσ, ← HypFold.norm_rotTwo hσ]
+    exact CompactFoldHypShape.one_sub_vertexTwo_mul_ne_zero hσ hz.1
+  · rw [CompactShape.disc_eq_mob hσ, ← CompactFoldHypShape.norm_rotTwo hσ]
     exact hz.2.trans_le (radTwo_le_apex D)
 
 omit hσ in
 theorem f_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) (h0 : z ≠ 0) :
-    z ∈ D.U ∧ D.f z = compactOuterGerm σ.p₃ z :=
+    z ∈ D.U ∧ D.f z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z :=
   D.f_outer z (norm_pos_iff.mpr h0) (lt_of_lt_of_le hz (radThree_le_apex D))
 
 end Discs
 
-end Hyp
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypDiscs

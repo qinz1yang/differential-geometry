@@ -9,16 +9,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace RicciFlow
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -56,19 +55,19 @@ structure HasUniformConvexPerturbationJetBounds
     (∀ a : ℕ, a ≤ 3 →
       MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
     (∀ (T T' : SmoothCcTensor g 0 2) (R : ℝ), 0 ≤ R →
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R →
       ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
             (convexPerturbation (I := I) g T T' s)‖ ^ 2) ≤
           (C.secondOrder * R) ^ 2) ∧
     (∀ (T T' : SmoothCcTensor g 0 2) (R : ℝ), 0 ≤ R →
-      ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ R →
-      ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T'‖ ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ R →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T'‖ ≤ R →
       ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 0 2 j
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
             (convexPerturbation (I := I) g T T' s)‖ ^ 2) ≤
           (C.thirdOrder * R) ^ 2)
 
@@ -76,31 +75,31 @@ omit [BoundarylessManifold I M] in
 private theorem convex_hs_norm_le
     (g : SmoothRiemannianMetric I M) (q : ℝ)
     (T T' : SmoothCcTensor g 0 2) {R s : ℝ}
-    (hT : ‖ccTensorToHs (I := I) (M := M) g 2 q T‖ ≤ R)
-    (hT' : ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ ≤ R)
+    (hT : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q T‖ ≤ R)
+    (hT' : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q T'‖ ≤ R)
     (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 q
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q
       (convexPerturbation (I := I) g T T' s)‖ ≤ R := by
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have h1ms : (0 : ℝ) ≤ 1 - s := by linarith [hs.2]
   have hconv :
-      ‖ccTensorToHs (I := I) (M := M) g 2 q
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q
         (convexPerturbation (I := I) g T T' s)‖ ≤
-        (1 - s) * ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
-          s * ‖ccTensorToHs (I := I) (M := M) g 2 q T‖ := by
+        (1 - s) * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
+          s * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q T‖ := by
     rw [show convexPerturbation (I := I) g T T' s =
         (1 - s) • T' + s • T from rfl,
-      ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
+      TensorHilbert.CovariantJet.ccTensorToHs_add, TensorHilbert.CovariantJet.ccTensorToHs_smul, TensorHilbert.CovariantJet.ccTensorToHs_smul]
     simpa only [smul_eq_mul] using
       (convexOn_norm (convex_closedBall
-        (0 : _root_.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs
+        (0 : _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs
           (I := I) (M := M) g 0 2 q) R)).2
         (by simpa using hT') (by simpa using hT) h1ms hs0 (by ring)
   calc
-    ‖ccTensorToHs (I := I) (M := M) g 2 q
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q
         (convexPerturbation (I := I) g T T' s)‖ ≤
-        (1 - s) * ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
-          s * ‖ccTensorToHs (I := I) (M := M) g 2 q T‖ := hconv
+        (1 - s) * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
+          s * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 q T‖ := hconv
     _ ≤ (1 - s) * R + s * R := by
       gcongr
     _ = R := by ring
@@ -120,25 +119,25 @@ theorem convex_h23_of_act
     have hsum := covsum_hs_two (I := I) (M := M) g 2 hact₂
       (convexPerturbation (I := I) g T T' s)
     have hsum' : (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 0 2 j
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
           (convexPerturbation (I := I) g T T' s)‖) ≤
         h2CovsumC K.rankTwo * R := by
       exact hsum.trans
         (mul_le_mul_of_nonneg_left hpath (h2CovsumC_nonneg K.rankTwo))
     exact (Finset.sum_sq_le_sq_sum_of_nonneg
       (fun j _ => norm_nonneg
-        (iteratedCovGrad (I := I) g 0 2 j
+        (CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
           (convexPerturbation (I := I) g T T' s)))).trans
       (pow_le_pow_left₀
         (Finset.sum_nonneg fun j _ => norm_nonneg
-          (iteratedCovGrad (I := I) g 0 2 j
+          (CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
             (convexPerturbation (I := I) g T T' s))) hsum' 2)
   · intro T T' R hR hT hT' s hs
     have hpath := convex_hs_norm_le (I := I) (M := M) g 3 T T' hT hT' hs
     have hsum := covsum_hs_three (I := I) (M := M) g 2 hact₂ hact₃
       (convexPerturbation (I := I) g T T' s)
     have hsum' : (∑ j ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g 0 2 j
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
           (convexPerturbation (I := I) g T T' s)‖) ≤
         h3CovsumC K.rankTwo K.rankThree * R := by
       exact hsum.trans
@@ -146,11 +145,11 @@ theorem convex_h23_of_act
           (h3CovsumC_nonneg K.rankTwo K.rankThree))
     exact (Finset.sum_sq_le_sq_sum_of_nonneg
       (fun j _ => norm_nonneg
-        (iteratedCovGrad (I := I) g 0 2 j
+        (CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
           (convexPerturbation (I := I) g T T' s)))).trans
       (pow_le_pow_left₀
         (Finset.sum_nonneg fun j _ => norm_nonneg
-          (iteratedCovGrad (I := I) g 0 2 j
+          (CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
             (convexPerturbation (I := I) g T T' s))) hsum' 2)
 
 omit [BoundarylessManifold I M] in
@@ -171,7 +170,7 @@ theorem uniform_convex_perturbation_sobolev_two_three_bounds
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁) :
     HasUniformConvexPerturbationJetBounds (I := I) (M := M) gBase Λ
       (convexJetConstants

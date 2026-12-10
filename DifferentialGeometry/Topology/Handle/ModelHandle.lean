@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 namespace DifferentialGeometry.Topology.Handle.ModelHandle
 
-open DifferentialGeometry.Topology.EuclideanSplit
+open DifferentialGeometry.Topology.Attachment
 
 noncomputable section
 

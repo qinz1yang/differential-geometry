@@ -102,7 +102,7 @@ theorem exists_isotopy_fibre_of_transverse {n : ℕ∞} (hn : 1 ≤ n) {m : With
     rintro _ ⟨⟨t, x⟩, ⟨⟨ht, -⟩, hx⟩, rfl⟩
     exact hNsub t ht x hx
   obtain ⟨K, Φ₀, hK, hKN, hΦ₀, hself, hoff, himg, himgb⟩ :=
-    DifferentialGeometry.Analysis.ODE.exists_isotopy_regularSublevel_ENat hn hnk hΨ hB
+    DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.exists_isotopy_regularSublevel_ENat hn hnk hΨ hB
       htrans' htransb' hS hWS hN hSN
   have h0 : ∀ x : M, F (σ 0, x) = F (0, x) := fun x => by
     rw [hσ, Real.smoothTransition.zero]

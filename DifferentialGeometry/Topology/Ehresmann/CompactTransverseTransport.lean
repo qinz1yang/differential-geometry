@@ -163,7 +163,7 @@ theorem nonempty_diffeomorph_levelSet_of_compact_transport
   have hloc' : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → T (y, τ) ≤ 1 + 1 / 2 →
       y ∈ Q := fun τ hτ y hy _ => hloc τ hτ y hy
   obtain ⟨Ψ, -, himage, -⟩ :=
-    exists_ambientDiffeomorph_sublevel_of_compact_transport h T hh contMDiff_const a 1
+    Morse.exists_ambientDiffeomorph_sublevel_of_compact_transport h T hh contMDiff_const a 1
       (by norm_num : (0 : ℝ) < 1 / 2) hreg' hface hQ hloc'
   have himage' : Ψ '' {y | h (y, 0) = a} = {y | h (y, 1) = a} := by
     simpa only [T, zero_le_one, and_true] using himage

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
@@ -20,9 +22,9 @@ open scoped Manifold ContDiff _root_.Topology ENNReal BigOperators
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
+open QuasiLinear
 
-attribute [local instance] ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 
 variable {n : ℕ}
 
@@ -37,7 +39,7 @@ def circleSymmetricCoefficientFacts
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
     (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
     (δ ρ : ℝ)
-    (alpha : Metric.closedBall f₀ δ → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀
+    (alpha : Metric.closedBall f₀ δ → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀
       0 0 1)
     (reaction : Metric.closedBall f₀ δ → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →
       CircleHsPi g₀ (Fin n) 1) : Prop :=
@@ -58,7 +60,7 @@ def circleSymmetricCoefficientFacts
 def circlePrincipalNormBounds
     {n : ℕ} {P X : Type*} [NormedAddCommGroup X]
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (ρ : ℝ)
-    (alpha : P → ℝ → X → TensorHs g₀ 0 0 1) : Prop :=
+    (alpha : P → ℝ → X → Tensor.SobolevScale.TensorHs g₀ 0 0 1) : Prop :=
   ∀ f t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ →
     let E₁ := tensorHsCongrL g₀ 0 0
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
@@ -67,7 +69,7 @@ def circlePrincipalNormBounds
 
 def circleDerivativeH1
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    TensorHs g 0 0 (1 + 1) →L[ℝ] TensorHs g 0 0 1 :=
+    Tensor.SobolevScale.TensorHs g 0 0 (1 + 1) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 1 :=
   (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)).comp
     ((AddCircle.parameterDerivativeHs g 1).comp
       (tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1)))
@@ -75,16 +77,16 @@ def circleDerivativeH1
 def circleFirstJet
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι ⊕ ι => TensorHs g 0 0 1) :=
-  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι ⊕ ι => TensorHs g 0 0 1)).symm.toContinuousLinearMap.comp
+    PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (1 + 1)) →L[ℝ]
+      PiLp 2 (fun _ : ι ⊕ ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
+  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι ⊕ ι => Tensor.SobolevScale.TensorHs g 0 0 1)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun j => match j with
       | .inl i =>
-          (tensorHsInclusion (g := g) (r := 0) (s := 0)
+          (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by norm_num : (1 : ℝ) ≤ 1 + 1)).comp
-              (PiLp.proj 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) i)
+              (PiLp.proj 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (1 + 1)) i)
       | .inr i =>
           (circleDerivativeH1 g).comp
-            (PiLp.proj 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) i))
+            (PiLp.proj 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (1 + 1)) i))
 
 end DifferentialGeometry.Analysis.Parabolic

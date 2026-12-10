@@ -6,6 +6,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
+
 @[expose] public section
 
 noncomputable section
@@ -13,19 +15,18 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Function
 open scoped Manifold Topology ContDiff ENNReal NNReal Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicH1Lp
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -175,16 +176,16 @@ theorem add (g : SmoothRiemannianMetric I M)
                   ((G : M → E) x + (G' : M → E) x)
               = g.inner x ((G : M → E) x) ((G : M → E) x + (G' : M → E) x) +
                 g.inner x ((G' : M → E) x) ((G : M → E) x + (G' : M → E) x) :=
-                Sobolev.IntrinsicLp.inner_add_left g x ((G : M → E) x) ((G' : M → E) x)
+                Sobolev.Intrinsic.Lp.inner_add_left g x ((G : M → E) x) ((G' : M → E) x)
                   ((G : M → E) x + (G' : M → E) x)
             _ = (g.inner x ((G : M → E) x) ((G : M → E) x) +
                   g.inner x ((G : M → E) x) ((G' : M → E) x)) +
                 (g.inner x ((G' : M → E) x) ((G : M → E) x) +
                   g.inner x ((G' : M → E) x) ((G' : M → E) x)) := by
                 congr 1
-                · exact Sobolev.IntrinsicLp.inner_add_right g x ((G : M → E) x)
+                · exact Sobolev.Intrinsic.Lp.inner_add_right g x ((G : M → E) x)
                     ((G : M → E) x) ((G' : M → E) x)
-                · exact Sobolev.IntrinsicLp.inner_add_right g x ((G' : M → E) x)
+                · exact Sobolev.Intrinsic.Lp.inner_add_right g x ((G' : M → E) x)
                     ((G : M → E) x) ((G' : M → E) x)
             _ = g.inner x ((G : M → E) x) ((G : M → E) x) +
                   (g.inner x ((G : M → E) x) ((G' : M → E) x) +
@@ -374,8 +375,8 @@ def gradL2 (g : SmoothRiemannianMetric I M) :
 
 end H1Intrinsic
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
 
 end

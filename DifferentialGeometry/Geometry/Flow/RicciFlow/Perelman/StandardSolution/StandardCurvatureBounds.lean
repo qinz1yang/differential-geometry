@@ -9,16 +9,16 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.DerivativeBounds
 
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardCurvatureBounds.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds.E3 := EuclideanSpace ℝ (Fin 3)
 
 def PartialStandardSolution.pointedFlow (S : PartialStandardSolution) :
-    PointedFlowData (I := 𝓡 3) (lifetimeInterval S.lifetime S.lifetime_pos) where
-  M := StandardCurvatureBounds.E3
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData (I := 𝓡 3) (lifetimeInterval S.lifetime S.lifetime_pos) where
+  M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds.E3
   basepoint := 0
   S := S.toSolutionOn
   isSolution := S.isSolutionOn
@@ -27,23 +27,23 @@ def PartialStandardSolution.pointedFlow (S : PartialStandardSolution) :
     (S.pointedFlow.atTime t).metric = S.metric t := rfl
 
 theorem PartialStandardSolution.pointedFlow_complete (S : PartialStandardSolution)
-    (t : ℝ) (ht : t ∈ S.domain) : MetricComplete (S.pointedFlow.atTime t) := by
+    (t : ℝ) (ht : t ∈ S.domain) : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (S.pointedFlow.atTime t) := by
   exact (S.complete t ht).complete
 
 theorem PartialStandardSolution.initial_curvature_derivative_norm (S : PartialStandardSolution)
-    (k : ℕ) (x : StandardCurvatureBounds.E3) :
+    (k : ℕ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds.E3) :
     nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x =
-      normSq0S Geometry.Neck.StandardCap.metric x (4 + k)
-        (iterCov Geometry.Neck.StandardCap.metric 4
-          (metricRm04 Geometry.Neck.StandardCap.metric) k x) := by
+      normSq0S DifferentialGeometry.Geometry.Neck.metric x (4 + k)
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov DifferentialGeometry.Geometry.Neck.metric 4
+          (metricRm04 DifferentialGeometry.Geometry.Neck.metric) k x) := by
   unfold nablaKRm04NormSqIntrinsic
-  rw [nablaKRm_eq_iterCov]
-  change normSq0S (S.metric 0) x (4 + k) (iterCov (S.metric 0) 4
+  rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
+  change normSq0S (S.metric 0) x (4 + k) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (S.metric 0) 4
     (metricRm04 (S.metric 0)) k x) = _
   rw [S.initial]
 
 theorem standard_initial_curvature_derivative_bounds :
-    ∃ A : ℕ → ℝ, (∀ k, 0 < A k) ∧ ∀ S : PartialStandardSolution, ∀ k : ℕ, ∀ x : StandardCurvatureBounds.E3,
+    ∃ A : ℕ → ℝ, (∀ k, 0 < A k) ∧ ∀ S : PartialStandardSolution, ∀ k : ℕ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds.E3,
       Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x) ≤ A k := by
   choose A hA hbound using DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04
   refine ⟨A, hA, ?_⟩
@@ -54,9 +54,9 @@ theorem standard_initial_curvature_derivative_bounds :
 theorem PartialStandardSolution.curvature_derivative_bound_positive (S : PartialStandardSolution)
     {δ θ K : ℝ} (hδ : 0 < δ) (hδθ : δ ≤ θ)
     (hθT : ENNReal.ofReal θ < S.lifetime)
-    (hRm : ∀ t ∈ Icc 0 θ, ∀ x : StandardCurvatureBounds.E3,
+    (hRm : ∀ t ∈ Icc 0 θ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds.E3,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
-    (N k : ℕ) (hk : k ≤ N) (t : ℝ) (ht : t ∈ Icc δ θ) (x : StandardCurvatureBounds.E3) :
+    (N k : ℕ) (hk : k ≤ N) (t : ℝ) (ht : t ∈ Icc δ θ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds.E3) :
     Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k t x) ≤
       Real.sqrt (rmOpenBound 3 (K ^ 2) 0 δ θ N k) := by
   have hslab : Icc 0 θ ⊆ S.domain := fun s hs =>
@@ -79,7 +79,7 @@ theorem PartialStandardSolution.curvature_derivative_bound_positive (S : Partial
 theorem uniformStandardLifetime_curvature_derivative_bounds (δ θ : ℝ)
     (hδ : 0 < δ) (hδθ : δ ≤ θ) (hlt : ENNReal.ofReal θ < uniformStandardLifetime) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : StandardSolution, ∀ k : ℕ, k ≤ N →
-      ∀ t ∈ Icc δ θ, ∀ x : StandardCurvatureBounds.E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.val.toSolutionOn k t x) ≤ C := by
+      ∀ t ∈ Icc δ θ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds.E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.val.toSolutionOn k t x) ≤ C := by
   obtain ⟨hT, K, _, hRm⟩ := uniformStandardLifetime_slab θ (hδ.le.trans hδθ) hlt
   let B : ℕ → ℝ := fun k => Real.sqrt (rmOpenBound 3 (K ^ 2) 0 δ θ N k)
   refine ⟨∑ k ∈ Finset.range (N + 1), B k,

@@ -22,7 +22,7 @@ noncomputable section
 open Set Function Topology
 open scoped Pointwise unitInterval
 
-namespace DifferentialGeometry.Geometry.HyperbolicPiece
+namespace DifferentialGeometry.Geometry.Thurston
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
@@ -307,7 +307,7 @@ theorem cuspPiece_type [T2Space N] (k : κ) (hclosed : IsClosed (φ k '' collarH
   have hJ : IsCompact (φ k '' collarHalf ∩ p '' F) := (hF.image hp.continuous).inter_left hclosed
   obtain ⟨Q, hQ, hQs, hJQ⟩ := exists_compact_cuspPiece hp hsurj φ hφ s₀ t₀ k hclosed hJ
     inter_subset_left
-  refine ⟨{η | (η • F ∩ Q).Nonempty}, DifferentialGeometry.GroupTheory.finite_setOf_smul_inter_nonempty hF hQ, ?_⟩
+  refine ⟨{η | (η • F ∩ Q).Nonempty}, DifferentialGeometry.Topology.Algebra.Group.finite_setOf_smul_inter_nonempty hF hQ, ?_⟩
   rintro g ⟨z, ⟨f, hf, rfl⟩, hz⟩
   have hzJ : p (g • f) ∈ φ k '' collarHalf ∩ p '' F :=
     ⟨hz.2, f, hf, (coveringDeckGroup_map (p := p) g f).symm⟩
@@ -347,7 +347,7 @@ theorem freelyIndecomposable_of_cuspCollars [T2Space N] (hp : IsCoveringMap p)
     (hclosed : ∀ k, IsClosed (φ k '' collarHalf))
     (hcore : IsCompact (⋃ k, φ k '' collarOpenHalf)ᶜ) (s₀ : Ioo (0 : ℝ) 1)
     (hinj : ∀ k, Function.Injective (FundamentalGroup.map (collarTorus (hφ k) s₀) (1, 1)))
-    (y : N) : DifferentialGeometry.GroupTheory.FreelyIndecomposable (FundamentalGroup N y) := by
+    (y : N) : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable (FundamentalGroup N y) := by
   have := coveringDeckGroup_properlyDiscontinuousSMul hp hsurj
   obtain ⟨F, hF, hFne, hFK⟩ :=
     DifferentialGeometry.Topology.IsCoveringMap.exists_compact_lift_of_locallyCompact hp hsurj hcore
@@ -359,8 +359,8 @@ theorem freelyIndecomposable_of_cuspCollars [T2Space N] (hp : IsCoveringMap p)
       Infinite.of_injective _ (collarStabilizerEquiv hp hsurj φ hφ s₀ (1, 1) k₀ (hinj k₀)).injective
     exact Infinite.of_injective (fun x : MulAction.stabilizer (coveringDeckGroup p)
       (collarComponent hsurj φ s₀ (1, 1) k₀) => (x : coveringDeckGroup p)) Subtype.val_injective
-  have hΓ : DifferentialGeometry.GroupTheory.FreelyIndecomposable (coveringDeckGroup p) :=
-    DifferentialGeometry.GroupTheory.freelyIndecomposable_of_cuspedAction EuclideanSpace.one_lt_rank_euclideanThree hF hFne
+  have hΓ : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable (coveringDeckGroup p) :=
+    DifferentialGeometry.Topology.Algebra.Group.freelyIndecomposable_of_cuspedAction EuclideanSpace.one_lt_rank_euclideanThree hF hFne
       (cuspPiece hsurj φ s₀ (1, 1))
       (fun k => isClosed_cuspPiece hp hsurj φ hφ s₀ (1, 1) k (hclosed k))
       (fun k => MulAction.stabilizer (coveringDeckGroup p) (collarComponent hsurj φ s₀ (1, 1) k))
@@ -371,11 +371,11 @@ theorem freelyIndecomposable_of_cuspCollars [T2Space N] (hp : IsCoveringMap p)
       (cuspPiece_disj hsurj φ s₀ (1, 1) hdisjR)
       (cuspPiece_locfin hp hsurj φ hφ s₀ (1, 1) hclosed)
       (fun k => cuspPiece_type hp hsurj φ hφ s₀ (1, 1) k (hclosed k) hF)
-      (fun k => (DifferentialGeometry.Topology.ThreeManifold.Seifert.indecomposableNoncyclic_torus (1, 1)).of_mulEquiv
+      (fun k => (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.indecomposableNoncyclic_torus (1, 1)).of_mulEquiv
         (collarStabilizerEquiv hp hsurj φ hφ s₀ (1, 1) k (hinj k)))
   obtain ⟨e⟩ := (hsurj.nonempty_preimage.mpr (Set.singleton_nonempty y)).to_subtype
   exact hΓ.of_mulEquiv (fundamentalGroupEquivDeck' hp hsurj e).symm
 
 end Main
 
-end DifferentialGeometry.Geometry.HyperbolicPiece
+end DifferentialGeometry.Geometry.Thurston

@@ -11,17 +11,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def standardRegularSystem :
-    EmbeddedCutSystem (NoCuts.carrier sphereTwoTimesCircleLift) .withBoundary :=
+    EmbeddedCutSystem (Geometrization.carrier sphereTwoTimesCircleLift) .withBoundary :=
   productCarrierEmbeddedPieces.toCutSystem
 
 def standardRegularPiece (j : Fin standardRegularSystem.count) :
-    PieceFold (NoCuts.carrier sphereTwoTimesCircleLift) where
+    PieceFold (Geometrization.carrier sphereTwoTimesCircleLift) where
   Piece := standardRegularSystem.Piece j
   topology := standardRegularSystem.topology j
   charts := standardRegularSystem.charts j
@@ -64,8 +64,8 @@ theorem standardRegularLift_apply (c : Fin standardRegularSystem.seamCount) (b :
   cases b <;> rfl
 
 def standardRegularCut :
-    RegularCutData (NoCuts.carrier sphereTwoTimesCircleLift)
-      (BoundaryTori.empty (NoCuts.carrier sphereTwoTimesCircleLift)) where
+    RegularCutData (Geometrization.carrier sphereTwoTimesCircleLift)
+      (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier sphereTwoTimesCircleLift)) where
   count := standardRegularSystem.count
   count_pos := standardRegularSystem.count_pos
   piece := standardRegularPiece
@@ -131,7 +131,7 @@ def standardRegularCut :
       · exact i.elim0
   overlap := standardRegularSystem.overlap
   external_exhausted := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact closedCarrier_boundary_eq_empty _
   external_seam_disjoint i c := i.elim0
 

@@ -14,21 +14,19 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N] [SigmaCompactSpace N]
-  {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+  {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {F : N → M} {U : Set N}
 
-def MetricComparisonOn.reflectTime
+def reflectTime
     {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps)
     (tau : ℝ) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
@@ -58,7 +56,7 @@ def MetricComparisonOn.reflectTime
     rw [tensor02CovDerivNormWith_smul]
     simpa only [abs_pow, abs_neg, abs_one, one_pow, one_mul] using C.close a b hab _ (hmap hs) y hy
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
 end
 

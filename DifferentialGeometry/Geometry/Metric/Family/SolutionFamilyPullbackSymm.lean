@@ -16,21 +16,16 @@ public import DifferentialGeometry.Geometry.Metric.SolutionBasic.Defs
 
 section
 
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Set Function Filter Bundle Manifold
 open scoped Manifold Topology ContDiff ENNReal
 
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+
 
 section Pullback
 
@@ -55,8 +50,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 end
 
@@ -67,7 +62,7 @@ set_option autoImplicit false
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -76,9 +71,9 @@ variable {E F H G M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-  {D : Geometry.Curvature.RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-@[simp] theorem SolutionFamily.pullback_symm
+@[simp] theorem pullback_symm
     (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N) :
     (S.pullback Φ).pullback Φ.symm = S := by
   cases S with
@@ -86,9 +81,9 @@ variable {E F H G M N : Type*}
     unfold SolutionFamily.pullback
     congr 1
     funext t
-    rw [Diffeomorph.pullbackMetricCross_trans, Φ.symm_trans_self,
-      Diffeomorph.pullbackMetricCross_refl]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, Φ.symm_trans_self,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 end

@@ -14,8 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

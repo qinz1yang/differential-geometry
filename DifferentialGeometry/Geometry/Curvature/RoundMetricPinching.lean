@@ -9,8 +9,7 @@ noncomputable section
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -137,7 +136,7 @@ theorem metric_ricci_pinching_eventually_of_round_convergence [CompactSpace M]
   obtain ⟨k0, hk0⟩ := hconv univ isCompact_univ 2 delta hd0
   refine ⟨k0, fun k hk x => ?_⟩
   have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm a (gSeq k) g g x ≤ delta :=
-    (derivNorm_le_sup isCompact_univ ha (gSeq k) g g (mem_univ x)).trans (hk0 k hk).le
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup isCompact_univ ha (gSeq k) g g (mem_univ x)).trans (hk0 k hk).le
   refine ⟨?_, DifferentialGeometry.Geometry.metric_ricci_pinching_of_relative_two_jets g (gSeq k) hdim x hR hc hcUpper
     (hscalar x) (hEin x) hd0.le hd1 hdC hjet⟩
   have hKb : ∀ v : TangentSpace I x, |ricciTensor g x v v| ≤ (R / 3) * g.inner x v v := by
@@ -146,7 +145,7 @@ theorem metric_ricci_pinching_eventually_of_round_convergence [CompactSpace M]
     exact mul_nonneg (div_nonneg hR.le (by norm_num))
       (DifferentialGeometry.metric_inner_self_nonneg g x v)
   have hsmall : (Module.finrank ℝ E : ℝ) * delta ≤ 1 / 2 := by rw [hdim]; norm_num; linarith
-  have hs := metricScalar_difference_le_relative_two_jets g (gSeq k) x hd0.le
+  have hs := Curvature.metricScalar_difference_le_relative_two_jets g (gSeq k) x hd0.le
     (by linarith : delta ≤ 1) hsmall hjet hKb
   rw [hdim, hscalar x] at hs
   have hs' : |metricScalarAt (gSeq k) x - R| ≤ B * delta := by

@@ -12,7 +12,7 @@ noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -24,18 +24,18 @@ theorem volume_le_exp_mul_volume_of_scalar_lower_bound
     (g : ℝ → SmoothRiemannianMetric I M) {a t K : ℝ} (ha : a ≤ t)
     (hscalar : ∀ s ∈ Icc a t, ∀ x, -K ≤ metricScalarAt (g s) x)
     (hflow : IsSolutionOn ({ metric := g } :
-      SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a t ha)) :
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closed a t ha)) :
     riemannianVolumeMeasure I M (g t) univ ≤
       ENNReal.ofReal (Real.exp (K * (t - a))) *
         riemannianVolumeMeasure I M (g a) univ := by
-  let S : SolutionFamily (I := I) (M := M) :=
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := g }
-  have hS : IsSolutionOn S (RealTimeInterval.closed a t ha) := hflow
+  have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a t ha) := hflow
   let F : ℝ → ℝ := fun s => Real.exp (-K * s) *
     (riemannianVolumeMeasure I M (g s) univ).toReal
   have hcontV : ContinuousOn
       (fun s => (riemannianVolumeMeasure I M (g s) univ).toReal) (Icc a t) := by
-    have h := SolutionFamily.continuousOn_volume S hS
+    have h := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.continuousOn_volume S hS
     change ContinuousOn
       (fun s => (riemannianVolumeMeasure I M (g s) univ).toReal) (Icc a t) at h
     exact h
@@ -46,8 +46,8 @@ theorem volume_le_exp_mul_volume_of_scalar_lower_bound
     apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a t) hcont
     · intro s hs
       have hsi : s ∈ Ioo a t := by simpa only [interior_Icc] using hs
-      have hreg : s ∈ (RealTimeInterval.closed a t ha).regular := ⟨hsi.1, hsi.2⟩
-      exact (SolutionFamily.hasDerivAt_exp_mul_volume S hS K hreg).hasDerivWithinAt
+      have hreg : s ∈ (Analysis.TimeInterval.RealTimeInterval.closed a t ha).regular := ⟨hsi.1, hsi.2⟩
+      exact (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.hasDerivAt_exp_mul_volume S hS K hreg).hasDerivWithinAt
     · intro s hs
       have hsi : s ∈ Ioo a t := by simpa only [interior_Icc] using hs
       apply integral_nonpos

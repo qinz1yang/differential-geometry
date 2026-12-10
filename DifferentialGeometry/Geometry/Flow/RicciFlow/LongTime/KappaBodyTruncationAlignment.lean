@@ -12,11 +12,13 @@ noncomputable section
 open Set Filter Function
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC)
 
@@ -44,7 +46,7 @@ theorem finalBodyT_mono {ε C C' : ℝ} (hCC : C' ≤ C)
 
 theorem notKKernelExpT_of_le
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
-      ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
+      ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u} → ε ≤ Surgery.Topology.crossingNeckAccuracy.{u} → ε ≤ Surgery.Topology.coneAccuracy →
       ∃ C : ℝ, C ≤ LongTime.p6CoarseC.{u} ε ∧ NotKBodyT.{u} ε C) :
     NotKKernelExpT.{u} := by
   intro ε hε hs hW hX hN hc
@@ -53,13 +55,13 @@ theorem notKKernelExpT_of_le
 
 theorem finalKernelExpT_of_le
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
-      ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
+      ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u} → ε ≤ Surgery.Topology.crossingNeckAccuracy.{u} → ε ≤ Surgery.Topology.coneAccuracy →
       ∃ C : ℝ, C ≤ LongTime.p6CoarseC.{u} ε ∧ BodyT.{u} ε C) :
     KernelExpT.{u} := by
   intro ε hε hs hW hX hN hc
   obtain ⟨C, hC, hB⟩ := h ε hε hs hW hX hN hc
   exact finalBodyT_mono hC hB
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

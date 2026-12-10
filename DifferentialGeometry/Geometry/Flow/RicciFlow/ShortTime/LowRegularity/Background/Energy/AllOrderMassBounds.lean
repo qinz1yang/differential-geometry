@@ -8,18 +8,11 @@ public section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Energy
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,18 +22,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_galerkin_approximation_with_uniform_all_order_energy_bounds_background
-    (g₀ g_bg : SmoothRiemannianMetric I M) (K : LowRegularityBoundParameters)
+    (g₀ g_bg : SmoothRiemannianMetric I M) (K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters)
     {Rcap Ctop₂ Kr2 Kr1 Kcap T : ℝ}
     (hT : 0 < T) (hT1 : T ≤ 1)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
-      (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
-    (hlo : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (hlo : Background.Solution.IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ (fseq : ℕ → timeL2
-        (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
-      HasUniformGalerkinEnergyBounds (I := I) (M := M) g₀ gforce fseq := by
+        (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
+      Energy.HasUniformGalerkinEnergyBounds (I := I) (M := M) g₀ gforce fseq := by
   classical
   have hsol := And.left hlo
   obtain ⟨fseq, hpath⟩ := exists_galerkin_approximation_energy_five_bound_background (I := I) (M := M)
@@ -49,12 +42,12 @@ theorem exists_galerkin_approximation_with_uniform_all_order_energy_bounds_backg
   obtain ⟨κ, hhm, hκA⟩ := hgate.2.2.2.2.2
   have hrate : 0 ≤ K.threshold / (1 - K.threshold) ^ 2 :=
     div_nonneg hsol.threshold_nonneg (sq_nonneg _)
-  have hstate : 0 ≤ lowRegularityStateRadius K.top K.slope K.outer K.realize :=
-    (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos).le
+  have hstate : 0 ≤ LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize :=
+    (LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos).le
   have hκrate : κ * (K.threshold / (1 - K.threshold) ^ 2) ≤
       A * (K.threshold / (1 - K.threshold) ^ 2) :=
     mul_le_mul_of_nonneg_right hκA hrate
-  have hBstate : 0 ≤ B * lowRegularityStateRadius K.top K.slope K.outer K.realize :=
+  have hBstate : 0 ≤ B * LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize :=
     mul_nonneg hgate.2.1 hstate
   have habs : κ * (K.threshold / (1 - K.threshold) ^ 2) + ε < 1 := by
     linarith only [hκrate, hBstate, hbudget]
@@ -78,21 +71,21 @@ theorem exists_galerkin_approximation_with_uniform_all_order_energy_bounds_backg
       exact hΦ N t ht
 
 theorem per_mode_limit_weighted_energy_bound_all_orders_background
-    (g₀ g_bg : SmoothRiemannianMetric I M) (K : LowRegularityBoundParameters)
+    (g₀ g_bg : SmoothRiemannianMetric I M) (K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters)
     {Rcap Ctop₂ Kr2 Kr1 Kcap T : ℝ}
     (hT : 0 < T) (hT1 : T ≤ 1)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
-      (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
-    (hlo : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (hlo : Background.Solution.IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
-      Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      Summable (fun i => Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
+          (perModeConvolution (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t) ^ 2) ∧
-        ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        ∑' i, Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
+            (perModeConvolution (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t) ^ 2 ≤
           Cσ := by
   classical
@@ -103,7 +96,7 @@ theorem per_mode_limit_weighted_energy_bound_all_orders_background
   have hστ : σ ≤ 5 + (k : ℝ) := by linarith
   obtain ⟨Φ, hΦ⟩ := hpath.2 k
   refine ⟨Φ, ?_⟩
-  exact weightedEnergyLimit_bound (I := I) (M := M)
+  exact Galerkin.weightedEnergyLimit_bound (I := I) (M := M)
     g₀ gforce fseq hpath.1 hστ hΦ
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Energy

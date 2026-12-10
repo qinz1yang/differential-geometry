@@ -12,11 +12,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -31,19 +30,19 @@ variable {phi : ℕ → ℕ}
 
 omit [I.Boundaryless] in
 theorem exists_metricConvergenceData_canonicalSourceData
-    (Ψ : PointedRiemannianConvergenceMaps (I := I) X L phi)
+    (Ψ : Convergence.PointedRiemannianConvergenceMaps (I := I) X L phi)
     (hconv : ∀ K : Set L.M,
       (letI : TopologicalSpace L.M := L.topology; IsCompact K) →
       ∀ p : ℕ, ∀ ε : ℝ, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
         (CanonicalMetricCompactness.canonicalSourceData (I := I) Ψ k).derivNormSupOn
           (I := I) K p < ε) :
-    ∃ C : MetricConvergenceData (I := I) Ψ,
+    ∃ C : Convergence.MetricConvergenceData (I := I) Ψ,
       (∀ k : ℕ, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Ψ k) ∧
       (∀ k : ℕ,
         let D := C.domain k
-        letI : TopologicalSpace (MetricSourceDomain (I := I) Ψ k) := D.topology
-        letI : ChartedSpace H (MetricSourceDomain (I := I) Ψ k) := D.charted
-        letI : IsManifold I ∞ (MetricSourceDomain (I := I) Ψ k) := D.smooth
+        letI : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Ψ k) := D.topology
+        letI : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Ψ k) := D.charted
+        letI : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Ψ k) := D.smooth
         D.referenceMetric = D.limitMetric) := by
   classical
   refine ⟨⟨fun k => CanonicalMetricCompactness.canonicalSourceData (I := I) Ψ k,
@@ -57,25 +56,25 @@ theorem exists_metricConvergenceData_canonicalSourceData
 
 omit [I.Boundaryless] [CompleteSpace E] in
 theorem canonicalSourceData_referenceMetric_eq_limitMetric
-    (Ψ : PointedRiemannianConvergenceMaps (I := I) X L phi) (k : ℕ) :
+    (Ψ : Convergence.PointedRiemannianConvergenceMaps (I := I) X L phi) (k : ℕ) :
     let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Ψ k
-    letI : TopologicalSpace (MetricSourceDomain (I := I) Ψ k) := D.topology
-    letI : ChartedSpace H (MetricSourceDomain (I := I) Ψ k) := D.charted
-    letI : IsManifold I ∞ (MetricSourceDomain (I := I) Ψ k) := D.smooth
+    letI : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Ψ k) := D.topology
+    letI : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Ψ k) := D.charted
+    letI : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Ψ k) := D.smooth
     D.referenceMetric = D.limitMetric := by
   with_unfolding_all
     rfl
 
 omit [I.Boundaryless] in
 theorem exists_metricConvergenceData_canonicalSourceData_iff
-    (Ψ : PointedRiemannianConvergenceMaps (I := I) X L phi) :
-    (∃ C : MetricConvergenceData (I := I) Ψ,
+    (Ψ : Convergence.PointedRiemannianConvergenceMaps (I := I) X L phi) :
+    (∃ C : Convergence.MetricConvergenceData (I := I) Ψ,
       (∀ k : ℕ, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Ψ k) ∧
       (∀ k : ℕ,
         let D := C.domain k
-        letI : TopologicalSpace (MetricSourceDomain (I := I) Ψ k) := D.topology
-        letI : ChartedSpace H (MetricSourceDomain (I := I) Ψ k) := D.charted
-        letI : IsManifold I ∞ (MetricSourceDomain (I := I) Ψ k) := D.smooth
+        letI : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Ψ k) := D.topology
+        letI : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Ψ k) := D.charted
+        letI : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Ψ k) := D.smooth
         D.referenceMetric = D.limitMetric)) ↔
       (∀ K : Set L.M,
         (letI : TopologicalSpace L.M := L.topology; IsCompact K) →
@@ -97,8 +96,8 @@ theorem exists_metricConvergenceData_canonicalSourceData_iff
 
 end CanonicalSourceData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end
 
@@ -106,7 +105,7 @@ end
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 open Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -124,20 +123,20 @@ attribute [local instance] PointedRiemannianManifold.topology
 theorem canonicalSourceData_derivNormSupOn_eq_of_open_pullback
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}
-    (Psi : PointedRiemannianConvergenceMaps X P f) (i : ℕ)
+    (Psi : Convergence.PointedRiemannianConvergenceMaps X P f) (i : ℕ)
     (U : TopologicalSpace.Opens P.M) (hUsrc : (U : Set P.M) ⊆ Psi.source i)
     (G : SmoothRiemannianMetric I U) (K : Set P.M) (hKU : K ⊆ U) (p : ℕ)
     (hG : ∀ (x : U) (v w : TangentSpace I x),
       G.inner x v w = (X.obj (f i)).metric.inner (Psi.map i x)
         (mfderiv I I (Psi.map i) x v) (mfderiv I I (Psi.map i) x w)) :
     (CanonicalMetricCompactness.canonicalSourceData Psi i).derivNormSupOn K p =
-      metricDerivNormSupOn (Subtype.val ⁻¹' K) p G
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (Subtype.val ⁻¹' K) p G
         (P.metric.restrictOpen U) (P.metric.restrictOpen U) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let D := CanonicalMetricCompactness.canonicalSourceData Psi i
-  let V : TopologicalSpace.Opens P.M := metricSourceOpenSubset Psi i
+  let V : TopologicalSpace.Opens P.M := Convergence.metricSourceOpenSubset Psi i
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   let A : SmoothRiemannianMetric I V := D.pullbackMetric
   have hA : A.restrictOpenOfSubset hUsrc = G := by
     apply SmoothRiemannianMetric.ext_inner
@@ -164,16 +163,16 @@ theorem canonicalSourceData_derivNormSupOn_eq_of_open_pullback
     intro y v w
     rfl
   have hpt (y : U) (a : ℕ) :
-      metricDerivNorm a A (P.metric.restrictOpen V) (P.metric.restrictOpen V)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a A (P.metric.restrictOpen V) (P.metric.restrictOpen V)
           (⟨y, hUsrc y.property⟩ : V) =
-        metricDerivNorm a G (P.metric.restrictOpen U) (P.metric.restrictOpen U) y := by
-    have h := metricDerivNorm_flat hUsrc A (P.metric.restrictOpen V)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a G (P.metric.restrictOpen U) (P.metric.restrictOpen U) y := by
+    have h := DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.metricDerivNorm_flat hUsrc A (P.metric.restrictOpen V)
       (P.metric.restrictOpen V) a y
     rw [hA, hreference] at h
     exact h.symm
-  change metricDerivNormSupOn (Subtype.val ⁻¹' K : Set V) p
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (Subtype.val ⁻¹' K : Set V) p
     A (P.metric.restrictOpen V) (P.metric.restrictOpen V) = _
-  unfold metricDerivNormSupOn
+  unfold DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
   congr 1
   ext r
   constructor
@@ -186,21 +185,21 @@ theorem canonicalSourceData_derivNormSupOn_eq_of_open_pullback
 theorem canonicalSourceData_derivNormSupOn_eq_of_pullback
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
-    (Psi : PointedRiemannianConvergenceMaps X P phi) (k : ℕ)
+    (Psi : Convergence.PointedRiemannianConvergenceMaps X P phi) (k : ℕ)
     (G : SmoothRiemannianMetric I P.M) (K U : Set P.M) (p : ℕ)
     (hU : IsOpen U) (hKU : K ⊆ U) (hUsrc : U ⊆ Psi.source k)
     (hG : ∀ x ∈ U, ∀ v w : TangentSpace I x,
       G.inner x v w = (X.obj (phi k)).metric.inner (Psi.map k x)
         (mfderiv I I (Psi.map k) x v) (mfderiv I I (Psi.map k) x w)) :
     (CanonicalMetricCompactness.canonicalSourceData Psi k).derivNormSupOn K p =
-      metricDerivNormSupOn K p G P.metric P.metric := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p G P.metric P.metric := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let V : TopologicalSpace.Opens P.M := ⟨U, hU⟩
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   rw [canonicalSourceData_derivNormSupOn_eq_of_open_pullback Psi k V hUsrc
     (G.restrictOpen V) K hKU p (fun x v w => hG x x.property v w),
-    metricDerivNormSupOn_restrictOpen]
+    DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricDerivNormSupOn_restrictOpen]
   have himage : (Subtype.val : V → P.M) '' (Subtype.val ⁻¹' K) = K := by
     ext x
     constructor
@@ -213,21 +212,21 @@ theorem canonicalSourceData_derivNormSupOn_eq_of_pullback
 theorem exists_canonicalMetricConvergenceData_of_metric_extension
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
-    (Psi : PointedRiemannianConvergenceMaps X P phi)
+    (Psi : Convergence.PointedRiemannianConvergenceMaps X P phi)
     (G : ℕ → SmoothRiemannianMetric I P.M)
-    (hconv : MetricCInfConvergenceOnCompacts G P.metric P.metric)
+    (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G P.metric P.metric)
     (hG : ∀ K : Set P.M, IsCompact K → ∀ᶠ k in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Psi.source k ∧
         ∀ x ∈ U, ∀ v w : TangentSpace I x,
           (G k).inner x v w = (X.obj (phi k)).metric.inner (Psi.map k x)
             (mfderiv I I (Psi.map k) x v) (mfderiv I I (Psi.map k) x w)) :
-    ∃ C : MetricConvergenceData Psi,
+    ∃ C : Convergence.MetricConvergenceData Psi,
       (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Psi k) ∧
       (∀ k,
         let D := C.domain k
-        letI : TopologicalSpace (MetricSourceDomain Psi k) := D.topology
-        letI : ChartedSpace H (MetricSourceDomain Psi k) := D.charted
-        letI : IsManifold I ∞ (MetricSourceDomain Psi k) := D.smooth
+        letI : TopologicalSpace (Convergence.MetricSourceDomain Psi k) := D.topology
+        letI : ChartedSpace H (Convergence.MetricSourceDomain Psi k) := D.charted
+        letI : IsManifold I ∞ (Convergence.MetricSourceDomain Psi k) := D.smooth
         D.referenceMetric = D.limitMetric) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply exists_metricConvergenceData_canonicalSourceData Psi
@@ -243,16 +242,16 @@ theorem exists_canonicalMetricConvergenceData_of_metric_extension
 theorem exists_canonicalMetricConvergenceData_of_local_pullback
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}
-    (Psi : PointedRiemannianConvergenceMaps X P f)
+    (Psi : Convergence.PointedRiemannianConvergenceMaps X P f)
     (hlocal : ∀ K : Set P.M, IsCompact K →
       ∃ U : TopologicalSpace.Opens P.M, K ⊆ U ∧
         ∃ G : ℕ → SmoothRiemannianMetric I U,
-          MetricCInfConvergenceOnCompacts G (P.metric.restrictOpen U) (P.metric.restrictOpen U) ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (P.metric.restrictOpen U) (P.metric.restrictOpen U) ∧
           ∀ᶠ i in atTop, (U : Set P.M) ⊆ Psi.source i ∧
             ∀ (x : U) (v w : TangentSpace I x),
               (G i).inner x v w = (X.obj (f i)).metric.inner (Psi.map i x)
                 (mfderiv I I (Psi.map i) x v) (mfderiv I I (Psi.map i) x w)) :
-    ∃ C : MetricConvergenceData Psi,
+    ∃ C : Convergence.MetricConvergenceData Psi,
       ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, _href⟩ := exists_metricConvergenceData_canonicalSourceData Psi (by
@@ -270,6 +269,6 @@ theorem exists_canonicalMetricConvergenceData_of_local_pullback
     exact hN i ((le_max_left _ _).trans hi))
   exact ⟨C, hC⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

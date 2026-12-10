@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -86,11 +86,11 @@ theorem finiteOrderFlow_transport [CompleteSpace E] {n : WithTop ℕ∞} (hn : 1
     (hXO : F ⁻¹' X ⊆ O) (hF : ∀ p ∈ O, MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F') F p)
     (htransport : ∀ p ∈ O, mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F') F p ((1 : ℝ), V p.1 p.2) = 0)
     {s : ℝ} {x : M} (hx : F (s, x) ∈ X) (t : ℝ) :
-    F (t, finiteOrderFlow V s t x) = F (s, x) := by
-  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le hn
-  have hself := finiteOrderFlow_self V hW hK hsupp s x
-  have h := apply_graph_eq_of_transport V (γ := fun t => finiteOrderFlow V s t x)
-    (hasMFDerivAt_finiteOrderFlow V hW hK hsupp s · x) hFc hO hXO hF htransport (s := s)
+    F (t, Analysis.ODE.finiteOrderFlow V s t x) = F (s, x) := by
+  have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le hn
+  have hself := Analysis.ODE.finiteOrderFlow_self V hW hK hsupp s x
+  have h := apply_graph_eq_of_transport V (γ := fun t => Analysis.ODE.finiteOrderFlow V s t x)
+    (Analysis.ODE.hasMFDerivAt_finiteOrderFlow V hW hK hsupp s · x) hFc hO hXO hF htransport (s := s)
     (by simpa only [hself] using hx) t
   simpa only [hself] using h
 
@@ -103,20 +103,20 @@ theorem image_finiteOrderFlow_fibre [CompleteSpace E] {n : WithTop ℕ∞} (hn :
     (hXO : F ⁻¹' X ⊆ O) (hF : ∀ p ∈ O, MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F') F p)
     (htransport : ∀ p ∈ O, mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F') F p ((1 : ℝ), V p.1 p.2) = 0)
     (s t : ℝ) :
-    finiteOrderFlow V s t '' {x | F (s, x) ∈ X} = {x | F (t, x) ∈ X} := by
-  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le hn
+    Analysis.ODE.finiteOrderFlow V s t '' {x | F (s, x) ∈ X} = {x | F (t, x) ∈ X} := by
+  have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le hn
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    change F (t, finiteOrderFlow V s t x) ∈ X
+    change F (t, Analysis.ODE.finiteOrderFlow V s t x) ∈ X
     rw [finiteOrderFlow_transport hn V hV hK hsupp hFc hO hXO hF htransport hx t]
     exact hx
   · intro hy
-    refine ⟨finiteOrderFlow V t s y, ?_, ?_⟩
-    · change F (s, finiteOrderFlow V t s y) ∈ X
+    refine ⟨Analysis.ODE.finiteOrderFlow V t s y, ?_, ?_⟩
+    · change F (s, Analysis.ODE.finiteOrderFlow V t s y) ∈ X
       rw [finiteOrderFlow_transport hn V hV hK hsupp hFc hO hXO hF htransport hy s]
       exact hy
-    · rw [finiteOrderFlow_trans V hW hK hsupp, finiteOrderFlow_self V hW hK hsupp]
+    · rw [Analysis.ODE.finiteOrderFlow_trans V hW hK hsupp, Analysis.ODE.finiteOrderFlow_self V hW hK hsupp]
 
 end Flow
 
@@ -149,4 +149,4 @@ theorem exists_compactSupport_isotopy_fibre_Ck {r : ℕ} (hr : 1 ≤ r)
 
 end Packaged
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

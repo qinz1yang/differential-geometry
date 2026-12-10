@@ -392,29 +392,29 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
-theorem threeBall_isInteriorPoint_zero : (𝓡∂ 3).IsInteriorPoint (0 : ThreeBall) := by
+theorem threeBall_isInteriorPoint_zero : (𝓡∂ 3).IsInteriorPoint (0 : DifferentialGeometry.Topology.Manifold.ThreeBall) := by
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
   intro h
-  have hb : (0 : ThreeBall) ∈ (𝓡∂ 3).boundary ThreeBall := h
+  have hb : (0 : DifferentialGeometry.Topology.Manifold.ThreeBall) ∈ (𝓡∂ 3).boundary DifferentialGeometry.Topology.Manifold.ThreeBall := h
   rw [threeBall_boundary_eq_sphere] at hb
   obtain ⟨y, hy⟩ := hb
   have hy1 : (y : EuclideanSpace ℝ (Fin 3)) = 0 := by
-    have h2 := congrArg (fun z : ThreeBall => (z : EuclideanSpace ℝ (Fin 3))) hy
-    simp only [sphereToThreeBall, ContinuousMap.coe_mk] at h2
+    have h2 := congrArg (fun z : DifferentialGeometry.Topology.Manifold.ThreeBall => (z : EuclideanSpace ℝ (Fin 3))) hy
+    simp only [DifferentialGeometry.Topology.Manifold.sphereToThreeBall, ContinuousMap.coe_mk] at h2
     simpa using h2
   have hy2 : ‖(y : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
     simpa only [Metric.mem_sphere, dist_eq_norm, sub_zero] using y.2
   rw [hy1, norm_zero] at hy2
   exact absurd hy2.symm (by norm_num)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 end
 

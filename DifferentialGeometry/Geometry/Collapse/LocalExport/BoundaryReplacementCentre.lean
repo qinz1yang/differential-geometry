@@ -11,15 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem bcf02_slim_exclusion_scalar_BCF2K
     (Δ Λ σs rp rk dpk dqp dqk c : ℝ)
@@ -210,7 +209,7 @@ theorem ChartFamilyOn.slim_exclusion
     (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
     (hsl : ∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))
     (hqp : dist q p < 6 * Δ * ρ p) :
     ∃ k, ∃ hk : k ∈ L.slim.centres, dist q k < 9 * Δ * ρ k ∧
@@ -233,7 +232,7 @@ theorem LocalChartFamilyWithRankBoundOn.edgeB_centre_stratum_one
     j ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1 := by
   have hjU : j ∈ U₁ := F.edgeB_domain j hj (mem_ball_self (by have := hρ j; positivity))
   have h2 : scaledSplittingRank.{0, 0} ρ hρ β j ≠ 2 :=
-    scaledSplittingRank_ne_two_of_scaled_edge.{0, 0, 0} ρ hρ β (F.edgeB.strong j hj) hb hs hβ2
+    DifferentialGeometry.Geometry.Metric.Approximation.scaledSplittingRank_ne_two_of_scaled_edge.{0, 0, 0} ρ hρ β (F.edgeB.strong j hj) hb hs hβ2
   have hle : scaledSplittingRank.{0, 0} ρ hρ β j ≤ 2 := F.rank_le_two j hjU
   have hne : scaledSplittingRank.{0, 0} ρ hρ β j ≠ 0 := fun h => h0 h
   change scaledSplittingRank.{0, 0} ρ hρ β j = 1
@@ -251,7 +250,7 @@ theorem LocalChartFamilyWithRankBoundOn.centre_decision
     i ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1 ∧
       ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
             (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 ((0 : ℝ), z))
               (β 1))) := by
   have hiU : i ∈ U₁ := F.edgeB_domain i hi (mem_ball_self (by have := hρ i; positivity))

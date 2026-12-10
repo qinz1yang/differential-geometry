@@ -12,10 +12,9 @@ section
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold ENNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,16 +22,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [EMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 private theorem branch_source_tube
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g}
+    {p : M} (B : Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm p) :
     ∃ A ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ A, ∀ v : TangentSpace I y,
       Real.sqrt (g.inner y v v) < r → (⟨y, v⟩ : TangentBundle I M) ∈ B.hom.source := by
   let e := trivializationAt E (TangentSpace I) p
@@ -73,10 +72,10 @@ private theorem branch_source_tube
   exact hzv ▸ hz.2
 
 private theorem diagonalInverseBranch_eventually_branchEnergy_eq_half_dist_sq
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g}
+    {p : M} (B : Exponential.DiagonalExponential.DiagonalInverseBranch (I := I) g hEnorm p) :
     ∀ᶠ yz : M × M in 𝓝 (p, p), (yz ∈ B.dom) ∧
-      branchEnergy g (B.fixed yz.1) yz.2 = (1 / 2 : ℝ) * (riemannianEDist I yz.1 yz.2).toReal ^ 2 := by
+      Exponential.Inverse.branchEnergy g (B.fixed yz.1) yz.2 = (1 / 2 : ℝ) * (riemannianEDist I yz.1 yz.2).toReal ^ 2 := by
   obtain ⟨A, hA, r, hr, hsource⟩ := branch_source_tube B
   have hdist : {yz : M × M | edist yz.1 yz.2 < ENNReal.ofReal r} ∈ 𝓝 (p, p) :=
     (isOpen_lt (continuous_fst.edist continuous_snd) continuous_const).mem_nhds
@@ -88,7 +87,7 @@ private theorem diagonalInverseBranch_eventually_branchEnergy_eq_half_dist_sq
   have hydreal : (riemannianEDist I yz.1 yz.2).toReal < r := by
     simpa only [ENNReal.toReal_ofReal hr.le] using
       (ENNReal.toReal_lt_toReal hfin ENNReal.ofReal_ne_top).mpr hyd'
-  obtain ⟨v, hvexp, hvlen⟩ := minExp_of_ne_top (I := I) g hEnorm yz.1 yz.2 hfin
+  obtain ⟨v, hvexp, hvlen⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm yz.1 yz.2 hfin
   have hvdist : Real.sqrt (g.inner yz.1 v v) = (riemannianEDist I yz.1 yz.2).toReal := by
     exact hvlen
   have hvsource : (⟨yz.1, v⟩ : TangentBundle I M) ∈ B.hom.source :=
@@ -97,14 +96,14 @@ private theorem diagonalInverseBranch_eventually_branchEnergy_eq_half_dist_sq
       (B.fixed yz.1).hom.source := by
     change (⟨yz.1, v⟩ : TangentBundle I M) ∈ B.hom.source
     exact hvsource
-  have henergy : branchEnergy g (B.fixed yz.1) yz.2 =
+  have henergy : Exponential.Inverse.branchEnergy g (B.fixed yz.1) yz.2 =
       (1 / 2 : ℝ) * g.inner yz.1 v v := by
     rw [← hvexp]
-    exact branchEnergy_exp (B.fixed yz.1) hvfixed
+    exact Exponential.Inverse.branchEnergy_exp (B.fixed yz.1) hvfixed
   have htarget : yz ∈ B.dom := by
     have hh := B.hom.map_source hvsource
     have heq : B.hom (⟨yz.1, v⟩ : TangentBundle I M) = yz := by
-      exact (B.hom_eq hvsource).trans (by simp only [diagExp, hvexp, Prod.mk.eta])
+      exact (B.hom_eq hvsource).trans (by simp only [Exponential.Variation.Smoothness.diagExp, hvexp, Prod.mk.eta])
     exact heq ▸ hh
   have hsq : (riemannianEDist I yz.1 yz.2).toReal ^ 2 = g.inner yz.1 v v := by
     rw [← hvdist]
@@ -112,26 +111,26 @@ private theorem diagonalInverseBranch_eventually_branchEnergy_eq_half_dist_sq
   exact ⟨htarget, henergy.trans (congrArg (fun a : ℝ => (1 / 2 : ℝ) * a) hsq.symm)⟩
 
 private theorem exists_open_contMDiff_riemannianEDist_sq_of_complete_on_nhds
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (x : M) :
     ∃ U : Set (M × M), IsOpen U ∧ (x, x) ∈ U ∧
       ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
         (fun yz : M × M => (riemannianEDist I yz.1 yz.2).toReal ^ 2) U := by
-  let B := standardDiagonalInverseBranch (I := I) g hEnorm x
+  let B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm x
   have hnear := diagonalInverseBranch_eventually_branchEnergy_eq_half_dist_sq B
   obtain ⟨U, hUsub, hU, hxU⟩ := mem_nhds_iff.mp hnear
   have hUB : U ⊆ B.dom := fun yz hyz => (hUsub hyz).1
   have he : ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
-      (fun yz : M × M => 2 * branchEnergy g (B.fixed yz.1) yz.2) U :=
+      (fun yz : M × M => 2 * Exponential.Inverse.branchEnergy g (B.fixed yz.1) yz.2) U :=
     contMDiffOn_const.mul (B.contMDiffOn_branchEnergy_fixed.mono hUB)
   refine ⟨U, hU, hxU, he.congr ?_⟩
   intro yz hyz
   rw [(hUsub hyz).2]
   ring
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -139,8 +138,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_riemannianMetricComplete_local_distance_eq
@@ -223,8 +222,8 @@ theorem exists_open_contMDiff_riemannianEDistOf_sq
       ⟨⟨g'.inner, g'.contMDiff.continuous, by intro x v w; rfl⟩⟩
     let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
     let : CompleteSpace M := hcomplete.complete
-    have hEnorm : IsMetricNorm (I := I) g' :=
-      fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
+    have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g' :=
+      fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
     obtain ⟨Z, hZ, hpZ, hdZ⟩ := exists_open_contMDiff_riemannianEDist_sq_of_complete_on_nhds g' hEnorm p
     obtain ⟨A, B, hA, hpA, hB, hpB, hAB⟩ := mem_nhds_prod_iff'.mp (hZ.mem_nhds hpZ)
     let U : Set M := (A ∩ B) ∩ V
@@ -248,7 +247,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 omit [NeZero (Module.finrank ℝ E)] [IsRiemannianManifold I M] [CompleteSpace M] in
 omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 private theorem exists_open_contMDiff_riemannianEDist_sq_of_complete
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (x : M) :
     ∃ U : Set (M × M), IsOpen U ∧ (x, x) ∈ U ∧
       ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
@@ -259,7 +258,7 @@ private theorem exists_open_contMDiff_riemannianEDist_sq_of_complete
 
 end CompleteSpecialization
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance
 end
 end
 
@@ -267,17 +266,15 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation (curveVelocity)
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport (curveVelocity)
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -289,7 +286,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 private theorem gradient_dist_of_minimizing_exp
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (q : M) (v : TangentSpace I q) (hv : 0 < g.inner q v v)
     (hmin : Real.sqrt (g.inner q v v) =
       (riemannianEDist I q (intrinsicGeodesic (I := I) g hEnorm q v 1)).toReal)
@@ -302,20 +299,20 @@ private theorem gradient_dist_of_minimizing_exp
   obtain ⟨rho, hrho, hcontact, hbound, hgrad⟩ :=
     smooth_distance_upper_support_of_minimizing_exp (I := I) g hEnorm q v hv
       hmin
-  have heq := DifferentialGeometry.Geometry.Topology.gradientFun_eq_of_differentiable_lower_support (I := I) g
+  have heq := DifferentialGeometry.Geometry.Comparison.Busemann.Ray.gradientFun_eq_of_differentiable_lower_support (I := I) g
     (hrho.mdifferentiableAt (by simp)) hd
     (hmin.symm.trans hcontact.symm)
     hbound
   exact heq.symm.trans hgrad
 
 theorem gradient_riemannianEDist_normSq_eq_one_of_complete
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (q x : M) (hqx : q ≠ x) (hfin : riemannianEDist I q x ≠ ⊤)
     (hd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => (riemannianEDist I q y).toReal) x) :
     g.inner x (gradientFun (I := I) g (fun y => (riemannianEDist I q y).toReal) x)
       (gradientFun (I := I) g (fun y => (riemannianEDist I q y).toReal) x) = 1 := by
   obtain ⟨v, hexp, hlen⟩ :=
-    minExp_of_ne_top (I := I) g hEnorm q x hfin
+    Exponential.minExp_of_ne_top (I := I) g hEnorm q x hfin
   have hpos : 0 < (riemannianEDist I q x).toReal := ENNReal.toReal_pos (by
     rw [← IsRiemannianManifold.out (I := I)]
     exact fun hz => hqx (edist_eq_zero.mp hz)) hfin
@@ -331,14 +328,14 @@ theorem gradient_riemannianEDist_normSq_eq_one_of_complete
   have hspeed : g.inner (intrinsicGeodesic (I := I) g hEnorm q v 1)
       (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm q v) 1)
       (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm q v) 1) =
-        g.inner q v v := intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q v 1
+        g.inner q v v := Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q v 1
   rw [hspeed]
   simp only [inv_pow, Real.sq_sqrt hv.le]
   exact inv_mul_cancel₀ hv.ne'
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -346,8 +343,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem exists_open_gradient_riemannianEDistOf_normSq_eq_one_of_nonzero_finrank
     (g : SmoothRiemannianMetric I M) (p : M) :
@@ -367,8 +364,8 @@ private theorem exists_open_gradient_riemannianEDistOf_normSq_eq_one_of_nonzero_
     ⟨⟨g'.inner, g'.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) g' :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g' :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
   have hfun : (fun y => (riemannianEDist I q y).toReal) =ᶠ[𝓝 x]
       (fun y => (riemannianEDistOf g q y).toReal) := by
     filter_upwards [hU.mem_nhds hx] with y hy
@@ -381,7 +378,7 @@ private theorem exists_open_gradient_riemannianEDistOf_normSq_eq_one_of_nonzero_
   have hgrad : gradientFun g' (fun y => (riemannianEDist I q y).toReal) x =
       gradientFun g (fun y => (riemannianEDistOf g q y).toReal) x := by
     rw [gradientFun_congr_metric g g' _ (heq x hx)]
-    apply Connection.SmoothRiemannianMetric.eq_of_inner_eq g
+    apply Connection.LeviCivita.Koszul.eq_of_inner_eq g
     intro w
     rw [inner_gradientFun, inner_gradientFun, mvfderiv_real_eq_mfderiv,
       mvfderiv_real_eq_mfderiv, hfun.mfderiv_eq]
@@ -405,4 +402,4 @@ theorem exists_open_gradient_riemannianEDistOf_normSq_eq_one
   · let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
     exact exists_open_gradient_riemannianEDistOf_normSq_eq_one_of_nonzero_finrank g p
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance

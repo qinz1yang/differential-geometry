@@ -41,10 +41,9 @@ noncomputable section
 open Filter Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Topology.Manifold
@@ -67,7 +66,7 @@ local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 local instance ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry : T2Space V := inferInstance
 
 theorem gramOnEuclid_closedCellPullbackMetricFamily
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
@@ -75,7 +74,7 @@ theorem gramOnEuclid_closedCellPullbackMetricFamily
     (hy : y ∈ toEuclidean (E := V) '' interior (extChartAt (𝓡∂ (m + 1)) α).target)
     (i j : Fin (Module.finrank ℝ V)) :
     gramOnEuclid
-        ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y =
+        ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y =
       pullbackMetricCoefficients (g t)
         (fun z => Φ (c + r • closedCellShiftSucc m (-1) ((toEuclidean (E := V)).symm z))) y
         (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) := by
@@ -107,7 +106,7 @@ theorem gramOnEuclid_closedCellPullbackMetricFamily
   rw [hderiv, hvalue]
   rfl
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
 section ClosedCellAffineDensitySource
 
@@ -116,14 +115,13 @@ noncomputable section
 open Manifold Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 
-local instance ClosedCellAffineDensity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
+local instance ClosedCellCoefficients.ClosedCellAffineDensity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
@@ -149,7 +147,7 @@ private theorem closedCell_affine_argument_eq (c : V) (r : ℝ) (y : W) :
   abel
 
 theorem gramOnEuclid_closedCellPullbackMetricFamily_affine
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
@@ -159,7 +157,7 @@ theorem gramOnEuclid_closedCellPullbackMetricFamily_affine
       r • (toEuclidean (E := V)) (EuclideanSpace.basisFun (Fin (m + 1)) ℝ 0)
     let Ψ : W → M := fun z => Φ ((toEuclidean (E := V)).symm z)
     Matrix.of (fun i j => gramOnEuclid
-        ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y) =
+        ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y) =
       r ^ 2 • Matrix.of (fun i j => pullbackMetricCoefficients (g t) Ψ (b + r • y)
         (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) := by
   intro b Ψ
@@ -197,7 +195,7 @@ theorem gramOnEuclid_closedCellPullbackMetricFamily_affine
     exact congrArg Φ (closedCell_affine_argument_eq c r z).symm
   funext i j
   change gramOnEuclid
-      ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y =
+      ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y =
     r ^ 2 * pullbackMetricCoefficients (g t) Ψ (b + r • y)
       (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
   rw [gramOnEuclid_closedCellPullbackMetricFamily D g Φ c hr hsource t α hα hy i j,
@@ -206,7 +204,7 @@ theorem gramOnEuclid_closedCellPullbackMetricFamily_affine
     (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
 
 theorem densityOnEuclid_closedCellPullbackMetricFamily_affine
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
@@ -219,19 +217,19 @@ theorem densityOnEuclid_closedCellPullbackMetricFamily_affine
       Matrix.of (fun i j => pullbackMetricCoefficients (g t) Ψ (b + r • y)
         (EuclideanSpace.single i 1) (EuclideanSpace.single j 1))
     densityOnEuclid
-        ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α y =
+        ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α y =
       r ^ Module.finrank ℝ V * Real.sqrt G.det := by
   intro b Ψ G
   have hgram := gramOnEuclid_closedCellPullbackMetricFamily_affine
     D g Φ c hr hsource t α hα hy
   change Matrix.of (fun i j => gramOnEuclid
-    ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y) = r ^ 2 • G
+    ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y) = r ^ 2 • G
     at hgram
   rw [densityOnEuclid_eq_sqrt_det, hgram]
   simpa only [Fintype.card_fin] using Matrix.sqrt_det_sq_smul_of_nonneg G hr.le
 
 theorem weightedInvGramOnEuclid_closedCellPullbackMetricFamily_affine
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
@@ -245,18 +243,18 @@ theorem weightedInvGramOnEuclid_closedCellPullbackMetricFamily_affine
       Matrix.of (fun k l => pullbackMetricCoefficients (g t) Ψ (b + r • y)
         (EuclideanSpace.single k 1) (EuclideanSpace.single l 1))
     weightedInvGramOnEuclid
-        ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y =
+        ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α i j y =
       (r ^ Module.finrank ℝ V / r ^ 2) * (Real.sqrt G.det * G⁻¹ i j) := by
   intro b Ψ G
   have hgram := gramOnEuclid_closedCellPullbackMetricFamily_affine
     D g Φ c hr hsource t α hα hy
   change Matrix.of (fun k l => gramOnEuclid
-    ((closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α k l y) = r ^ 2 • G
+    ((DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource).metric t) α k l y) = r ^ 2 • G
     at hgram
   rw [weightedInvGramOnEuclid_eq_sqrt_det_mul_inv, hgram]
   simpa only [Fintype.card_fin] using
     Matrix.sqrt_det_mul_inv_sq_smul_of_nonneg G hr.le i j
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic.MetricExtension
 end
 end ClosedCellAffineDensitySource

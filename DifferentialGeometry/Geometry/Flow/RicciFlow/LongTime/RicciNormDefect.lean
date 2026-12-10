@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDef
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
 public import DifferentialGeometry.Geometry.Curvature.RicciBounds
 
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+
 public section
 
 section
@@ -14,18 +16,16 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem flow_scalar_nonpos_of_defect (K : ObservedHistory.{u}) (i : Fin K.eventCount)
+theorem flow_scalar_nonpos_of_defect (K : EventData.ObservedHistory.{u}) (i : Fin K.eventCount)
     {z : (K.stage i.castSucc).Carrier} {a' η : ℝ} (ha' : a' ∈ Ico (K.time i.castSucc) (K.time i.succ))
     (ha0 : 0 < a') (hη : η ≤ 1)
-    (hdef : ∀ t ∈ Ico a' (K.time i.succ), ∀ V : TangentSpace ThreeModel z,
+    (hdef : ∀ t ∈ Ico a' (K.time i.succ), ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       |2 * t * ricciTensor ((K.event i).incoming.flow.metric t) z V V +
           ((K.event i).incoming.flow.metric t).inner z V V| ≤
         η * ((K.event i).incoming.flow.metric t).inner z V V) :
@@ -34,7 +34,7 @@ theorem flow_scalar_nonpos_of_defect (K : ObservedHistory.{u}) (i : Fin K.eventC
   filter_upwards [Ico_mem_nhdsLT ha'.2] with t ht
   exact scalar_nonpos_of_quad_defect _ z (lt_of_lt_of_le ha0 ht.1) hη (hdef t ht)
 
-theorem tracked_survives_event_of_good (K : ObservedHistory.{u}) {i : Fin K.eventCount}
+theorem tracked_survives_event_of_good (K : EventData.ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ K0 η : ℝ}
     (hΛ : 1 ≤ Λ) {a' : ℝ} (ha' : a' ∈ Ico (K.time i.castSucc) (K.time i.succ)) (ha0 : 0 < a')
     (hK0 : 0 ≤ K0) (hKΛ : 2 * (9 * K0) < Λ ^ 2)
@@ -47,19 +47,19 @@ theorem tracked_survives_event_of_good (K : ObservedHistory.{u}) {i : Fin K.even
       (K.event i).incoming.riemannNorm t z ≤ K0 / t)
     {x₀ : X} (hx₀ : x₀ ∈ B) {z₀ : (K.stage i.castSucc).Carrier}
     (hz₀ : TrackedAt K hle J x₀ z₀) (hη : η ≤ 1)
-    (hdef : ∀ t ∈ Ico a' (K.time i.succ), ∀ V : TangentSpace ThreeModel z₀,
+    (hdef : ∀ t ∈ Ico a' (K.time i.succ), ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z₀,
       |2 * t * ricciTensor ((K.event i).incoming.flow.metric t) z₀ V V +
           ((K.event i).incoming.flow.metric t).inner z₀ V V| ≤
         η * ((K.event i).incoming.flow.metric t).inner z₀ V V) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (K.event i).incoming.terminalRegularOpen (K.stage i.succ).Carrier ∞,
       (∀ x ∈ B, ∀ z, TrackedAt K hle J x z →
         ∃ h : z ∈ (K.event i).incoming.terminalRegularRegion,
           (⟨z, h⟩ : (K.event i).incoming.terminalRegularOpen) ∈ E.source ∧
           TrackedAt K (hle.trans i.castSucc_lt_succ.le) J x (E ⟨z, h⟩)) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (K.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (K.event i).terminal.metric.inner z v w := by
   have hsq : Real.sqrt a' ^ 2 = a' := Real.sq_sqrt ha0.le
   refine tracked_survives_event K R (Real.sqrt_pos.mpr ha0) hΛ hKΛ hδ hnom hle J B hY hV ha'
@@ -77,7 +77,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
@@ -85,12 +85,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem sqrt_normSq_riemann_le_of_ricci_defect {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem sqrt_normSq_riemann_le_of_ricci_defect {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric)
     (x : P.Carrier) {t η : ℝ} (ht : 0 < t) (hη : η ≤ 1)
-    (hdef : ∀ V : TangentSpace ThreeModel x,
+    (hdef : ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       |2 * t * ricciTensor g x V V + g.inner x V V| ≤ η * g.inner x V V) :
     Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ 189 / t := by
-  have hq : ∀ V : TangentSpace ThreeModel x, |ricciTensor g x V V| ≤ (1 / t) * g.inner x V V := by
+  have hq : ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x, |ricciTensor g x V V| ≤ (1 / t) * g.inner x V V := by
     intro V
     have h1 := hdef V
     have hg : 0 ≤ g.inner x V V := metric_inner_self_nonneg _ _ _
@@ -108,15 +108,15 @@ theorem sqrt_normSq_riemann_le_of_ricci_defect {P : OrientedThreeStage.{u}} (g :
   calc Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ 63 * (3 * (1 / t)) := hthree.trans (by linarith)
     _ = 189 / t := by ring
 
-theorem riemannNorm_le_of_defect {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem riemannNorm_le_of_defect {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {t η : ℝ} (z : P.Carrier) (ht : 0 < t) (hη : η ≤ 1)
-    (hdef : ∀ V : TangentSpace ThreeModel z,
+    (hdef : ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       |2 * t * ricciTensor (G.flow.metric t) z V V + (G.flow.metric t).inner z V V| ≤
         η * (G.flow.metric t).inner z V V) :
     G.riemannNorm t z ≤ 189 / t :=
   sqrt_normSq_riemann_le_of_ricci_defect (G.flow.metric t) z ht hη hdef
 
-theorem tracked_survives_event_of_defect (K : ObservedHistory.{u}) {i : Fin K.eventCount}
+theorem tracked_survives_event_of_defect (K : EventData.ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ η : ℝ}
     (hΛ : 1 ≤ Λ) {a' : ℝ} (ha' : a' ∈ Ico (K.time i.castSucc) (K.time i.succ)) (ha0 : 0 < a')
     (hKΛ : 2 * (9 * 189) < Λ ^ 2)
@@ -127,21 +127,21 @@ theorem tracked_survives_event_of_defect (K : ObservedHistory.{u}) {i : Fin K.ev
     (hV : IsOpen {z | ∃ x ∈ B, TrackedAt K hle J x z})
     (hη : η ≤ 1)
     (hdef : ∀ z ∈ {z | ∃ x ∈ B, TrackedAt K hle J x z}, ∀ t ∈ Ico a' (K.time i.succ),
-      ∀ V : TangentSpace ThreeModel z,
+      ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         |2 * t * ricciTensor ((K.event i).incoming.flow.metric t) z V V +
             ((K.event i).incoming.flow.metric t).inner z V V| ≤
           η * ((K.event i).incoming.flow.metric t).inner z V V)
     {x₀ : X} (hx₀ : x₀ ∈ B) {z₀ : (K.stage i.castSucc).Carrier}
     (hz₀ : TrackedAt K hle J x₀ z₀) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (K.event i).incoming.terminalRegularOpen (K.stage i.succ).Carrier ∞,
       (∀ x ∈ B, ∀ z, TrackedAt K hle J x z →
         ∃ h : z ∈ (K.event i).incoming.terminalRegularRegion,
           (⟨z, h⟩ : (K.event i).incoming.terminalRegularOpen) ∈ E.source ∧
           TrackedAt K (hle.trans i.castSucc_lt_succ.le) J x (E ⟨z, h⟩)) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (K.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (K.event i).terminal.metric.inner z v w :=
   tracked_survives_event_of_good K R hΛ ha' ha0 (by norm_num) hKΛ hδ hnom hle J B hY hV
     (fun z hz t ht => riemannNorm_le_of_defect _ z (ha0.trans_le ht.1) hη (hdef z hz t ht))

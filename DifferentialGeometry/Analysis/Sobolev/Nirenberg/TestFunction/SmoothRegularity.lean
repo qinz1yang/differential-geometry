@@ -10,7 +10,7 @@ noncomputable section
 open MeasureTheory Metric Filter Topology Set Function
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ} [NeZero d]
 
@@ -151,4 +151,4 @@ theorem fderiv_nirenbergTestFunction_apply
     exact fderiv_eta_sq_times_diffQuot_apply (d := d) hη hu k j hh y
   rw [h_pointwise]
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

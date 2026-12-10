@@ -13,22 +13,20 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
-open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def ProductCurve.horizontalSpeedFraction (c : ProductCurve M)
+def horizontalSpeedFraction (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) : ℝ :=
   Real.sqrt (1 - c.angle g lambda x t ^ 2)
 
-namespace ProductCurve
+section
 
 variable (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
 
@@ -454,7 +452,7 @@ theorem horizontalSpeedFraction_deriv_contDiff {J : Set ℝ} (hlambda : 0 < lamb
 
 section
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 omit [CompleteSpace E] in
 theorem projection_velocity_sub_curvature
@@ -481,11 +479,11 @@ theorem projection_velocity_sub_curvature
       (by simp)
   have htau_rep_diff : DifferentiableAt ℝ (chartRepAt (I := I) (fun z => c.projection.lift z t)
       (fun z => c.projection.unitTangent g z t) x) x :=
-    chartRep_diff (fun z => c.projection.lift z t)
+    Connection.ParallelTransport.Derivative.chartRep_diff (fun z => c.projection.lift z t)
       (fun z => c.projection.unitTangent g z t)
       (CurveMap.unitTangent_contMDiff g c.projection J hc.smooth.1 hi t ht) x
   have hgrad :=
-    covDerivAlong_smulFun
+    Connection.ParallelTransport.Derivative.covDerivAlong_smulFun
         (g t) (fun z => c.projection.lift z t)
       (fun z => c.horizontalSpeedFraction g lambda z t)
       (fun z => c.projection.unitTangent g z t) x hhd htau_rep_diff
@@ -733,12 +731,12 @@ theorem curvature_mul_speed_integrable [SigmaCompactSpace M] [T2Space M] [I.Boun
 
 end
 
-end ProductCurve
+end
 
 variable [SigmaCompactSpace M] [hT2 : T2Space M] [hCompact : CompactSpace M]
     [hNonempty : Nonempty M] [hBoundary : I.Boundaryless]
-variable {D : RealTimeInterval} {a b s v : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b s v : ℝ}
 
 include hT2 hCompact hNonempty hBoundary
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

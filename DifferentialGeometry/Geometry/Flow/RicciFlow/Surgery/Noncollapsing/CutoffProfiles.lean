@@ -25,7 +25,7 @@ theorem withCommonProfile_delta (p : CutoffParameters) (b : ℕ → ℝ)
     (withCommonProfile p b hb).delta t = commonProfile b t := rfl
 
 theorem recorded_neck_budgets (p : CutoffParameters) (b : ℕ → ℝ) (hb : ∀ n, 0 < b n)
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (R : GeometricCutoffRecord H i (withCommonProfile p b hb))
     (n : ℕ) (hn : (n : ℝ) ≤ H.time i.succ)
     (α : (H.event i).transition.trace.tubes.Index) :
@@ -34,7 +34,7 @@ theorem recorded_neck_budgets (p : CutoffParameters) (b : ℕ → ℝ) (hb : ∀
   exact ⟨(R.delta_le α).trans_lt h₀, (R.delta_le α).trans_lt h₁⟩
 
 theorem recorded_nominal_radius_budget (p : CutoffParameters) (b : ℕ → ℝ)
-    (hb : ∀ n, 0 < b n) (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    (hb : ∀ n, 0 < b n) (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (R : GeometricCutoffRecord H i (withCommonProfile p b hb))
     (h : Nonempty (H.event i).transition.trace.tubes.Index) :
     R.nominalRadius h < commonProfile b (H.time i.succ) ^ 2 * p.neckRadius (H.time i.succ) :=

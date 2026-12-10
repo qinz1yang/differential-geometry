@@ -50,7 +50,7 @@ theorem eventually_boundary_dyadic_decay [T3Space M] [SecondCountableTopology M]
   have hΓW : ∀ t, Γ t ∈ (W : Set M) := by
     intro t
     obtain ⟨σ, hσ, htr⟩ := (hu 0).trace
-    obtain ⟨t', ht'⟩ := IsWeaklyMonotoneOnce.surjective hσ t
+    obtain ⟨t', ht'⟩ := DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.surjective hσ t
     have h := congrArg (fun f : freeLoop M => f t') htr
     change u 0 (diskBoundary t') = Γ (σ t') at h
     rw [← ht', ← h]

@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric Filter Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
-namespace DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 universe u
 
 theorem coefficientRm04_nonneg_of_normal_chart_limit
@@ -30,12 +30,12 @@ theorem coefficientRm04_nonneg_of_normal_chart_limit
     (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiffOn ℝ 2 b (ball 0 a))
     (hbpos : ∀ w ∈ ball (0 : E) a, ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b w v v)
     (hconv : ∀ D : Set E, IsCompact D → D ⊆ ball 0 a →
-      MapCPConvergenceOn D 2 (fun i => pullbackMetricCoefficients (g i) (Φ i)) b)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn D 2 (fun i => pullbackMetricCoefficients (g i) (Φ i)) b)
     {ε : ℕ → ℝ} (hε : Tendsto ε atTop (𝓝 0))
     (hsec : ∀ᶠ i in atTop, ∀ w ∈ ball (0 : E) a,
       SectionalBoundedBelowAt (g i) (Φ i w) (-ε i)) :
     ∀ w ∈ ball (0 : E) a, ∀ v u : E,
-      0 ≤ DifferentialGeometry.Analysis.coefficientRm04 b w v u u v := by
+      0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b w v u u v := by
   intro w hw v u
   have hsrc (i : ℕ) : ball (0 : E) a ⊆ (Φ i).source := by
     rw [hΦs i]
@@ -53,12 +53,12 @@ theorem coefficientRm04_nonneg_of_normal_chart_limit
       -ε i * (pullbackMetricCoefficients (g i) (Φ i) x v' v' *
           pullbackMetricCoefficients (g i) (Φ i) x u' u' -
           (pullbackMetricCoefficients (g i) (Φ i) x v' u') ^ 2) ≤
-        DifferentialGeometry.Analysis.coefficientRm04
+        DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04
           (pullbackMetricCoefficients (g i) (Φ i)) x v' u' u' v' := by
     filter_upwards [hsec] with i hi x hx v' u'
     exact coefficientRm04_lower_bound_of_sectionalBoundedBelowAt (g i) (Φ i) (hsrc i (hwD hx))
       (hi x (hwD hx)) v' u'
-  exact DifferentialGeometry.Analysis.nonneg_coefficientRm04_of_eventual_sectional_lower_bound
+  exact DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.nonneg_coefficientRm04_of_eventual_sectional_lower_bound
     Metric.isOpen_ball hwD hB hb (hconv {w} isCompact_singleton hwD) hpos hε hlow w
     (Set.mem_singleton w) v u
 
@@ -117,13 +117,13 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
       intro i x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i).metric x v
     ∀ (Q : ∀ i, (P i).M → (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))),
     (∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure _ (P i).M (P i).metric
       (riemannianBallOf (P i).metric (P i).basepoint r)) →
     (∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint R,
-      curvDerivNorm k (P i).metric y ≤ A R) →
+      CurvatureOperator.Derivatives.curvDerivNorm k (P i).metric y ≤ A R) →
     ∀ (η L : ℕ → ℝ), Tendsto η atTop (𝓝 0) → Tendsto L atTop atTop →
     (∀ i, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint (L i),
       SectionalBoundedBelowAt (P i).metric y (-η i)) →
@@ -150,7 +150,7 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
         EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ),
       (∀ j : Option (ℕ × ℕ), ∀ w ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),
         ∀ v u : EuclideanSpace ℝ (Fin n),
-          0 ≤ DifferentialGeometry.Analysis.coefficientRm04 (b j) w v u u v) ∧
+          0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (b j) w v u u v) ∧
       q none = p ∧ (∀ i, Φ none i 0 = (P (φ (ν i))).basepoint) ∧ StrictMono τ ∧
       (⋃ j : Option (ℕ × ℕ), ball (q j) (a (j.elim 0 Prod.fst) / 64)) = univ ∧
       (∀ j : Option (ℕ × ℕ),
@@ -217,13 +217,13 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
             (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b j u v v ∧ b j u v v ≤ 2 * ‖v‖ ^ 2) ∧
         ∀ D : Set (EuclideanSpace ℝ (Fin n)), IsCompact D →
           D ⊆ ball 0 (a (j.elim 0 Prod.fst)) →
-          MapCPConvergenceOn D (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1)
             (fun i => pullbackMetricCoefficients (P (φ (ν (τ i)))).metric (Φ j (τ i))) (b j)) ∧
       (∀ j d : Option (ℕ × ℕ),
         ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source ∧
         ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S →
           S ⊆ ((ψ j).trans (ψ d).symm).source →
-          MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
             ((ψ j).trans (ψ d).symm) ∧
           ∃ s : ℝ, 0 < s ∧ s < a (d.elim 0 Prod.fst) / 16 ∧ ∀ᶠ i in atTop,
             S ⊆ ((Φ j (τ i)).trans (Φ d (τ i)).symm).source ∧
@@ -350,4 +350,4 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
     (fun D hD hDs => (hB1.2.2.2 D hD hDs).mono_order hK2)
     (hη.comp hψ.tendsto_atTop) hsec'
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

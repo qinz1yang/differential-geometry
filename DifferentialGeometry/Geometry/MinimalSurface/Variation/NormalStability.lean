@@ -14,13 +14,12 @@ noncomputable section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian Riemannian.Variation Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative DifferentialGeometry.Geometry.Comparison.Variation DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -289,9 +288,9 @@ theorem hasDerivAt_deriv_areaDensity_param_normal_of_contMDiff
             (0 : TangentSpace 𝓘(ℝ, E) (f 0 r)) := by
           filter_upwards [hmemv v] with r hr
           exact hacc _ hr
-        rw [covDerivAlong_congr_of_eventuallyEq g (f 0) hzero]
+        rw [ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq g (f 0) hzero]
         exact covDerivAlong_zero g (f 0) 0
-      have hindex : indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
+      have hindex : SecondVariation.indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
           (centralVariationField (I := 𝓘(ℝ, E)) f)
           (centralVariationField (I := 𝓘(ℝ, E)) f) 0 =
           B (U z) (D v) (D v) - φ z ^ 2 * K v := by
@@ -322,7 +321,7 @@ theorem hasDerivAt_deriv_areaDensity_param_normal_of_contMDiff
           (map_zero (B (U z)))).trans rfl
       have hd := hasDerivAt_deriv_gramDiagonal_local g hV hF hzV v
       refine hd.congr_deriv ?_
-      change 2 * (indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
+      change 2 * (SecondVariation.indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
           (centralVariationField (I := 𝓘(ℝ, E)) f)
           (centralVariationField (I := 𝓘(ℝ, E)) f) 0 +
         g.inner (F (0, z))
@@ -515,7 +514,7 @@ theorem deriv_deriv_areaDensity_eq_jacobi (hdim : Module.finrank ℝ E = 3)
   have hIInorm (a c : ℂ) : B (Q a c) (Q a c) = (ℓ (Q a c)) ^ 2 := by
     have h' : B (Q a c) (Q a c) = ∑ i : Option (Fin 2),
         (B ((fun i : Option (Fin 2) => i.elim n (fun j => P (b j))) i) (Q a c)) ^ 2 :=
-      inner_self_eq_sum_sq g (U z) hcard _ hframe (Q a c)
+      DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq g (U z) hcard _ hframe (Q a c)
     change B (Q a c) (Q a c) = (ℓ (Q a c)) ^ 2
     rw [h']
     simp only [Fintype.sum_option, Option.elim_none, Option.elim_some]

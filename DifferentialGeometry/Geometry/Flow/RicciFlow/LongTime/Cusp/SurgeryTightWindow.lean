@@ -15,7 +15,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_left_const_activeStage (H : ObservedHistory.{u}) {τ : ℝ} (hτ : 0 < τ)
+theorem exists_left_const_activeStage (H : EventData.ObservedHistory.{u}) {τ : ℝ} (hτ : 0 < τ)
     (h1 : τ ≤ H.horizon) :
     ∃ ρ > 0, ∃ F' : Fin (H.eventCount + 1), ∀ t (h0' : 0 ≤ t) (h1' : t ≤ H.horizon),
       τ - ρ < t → t < τ → H.activeStage ⟨t, h0', h1'⟩ = F' := by
@@ -47,7 +47,7 @@ theorem exists_left_const_activeStage (H : ObservedHistory.{u}) {τ : ℝ} (hτ 
 
 section Tight
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem exists_tight_window (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
     (hτ₀ : cores.start < τ₀) (S : ∀ i, Set (cores.model i).Carrier)

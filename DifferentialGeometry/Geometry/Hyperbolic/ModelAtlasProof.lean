@@ -73,7 +73,7 @@ private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
     (g g' : SmoothRiemannianMetric I M) {W : Set M} (hW : IsOpen W)
     (heq : ∀ q ∈ W, g'.inner q = g.inner q) (κ : ℝ)
     (hsec : ∀ q ∈ W, ∀ v w : TangentSpace I q,
-      LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g q v w = κ)
+      LinearIndependent ℝ ![v, w] → Curvature.Riemann.SectionalCurvature.sectionalCurvature g q v w = κ)
     {q : M} (hq : q ∈ W) (X Y Z : TangentSpace I q) :
     Curvature.riemannOp (Connection.leviCivitaConnection g') q X Y Z =
       κ • (g'.inner q Y Z • X - g'.inner q X Z • Y) := by
@@ -125,8 +125,8 @@ private theorem model_chart_isInvertible_of_inner_preservation
     (LinearMap.ker_eq_bot.mpr hinj) (LinearMap.range_eq_top.mpr hsurj)
   exact ⟨D, rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem model_chart_of_complete_curvature_neg_one_on
     (g : SmoothRiemannianMetric I₃ M) (hg : RiemannianMetricComplete g)
     {W : Set M} (hW : IsOpen W) (p : M) (hp : p ∈ W)
@@ -158,7 +158,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E₃ M]
 private theorem modelAtlas_of_curvature_neg_one_sigmaCompact
     (g : SmoothRiemannianMetric I₃ M)
     (hsec : ∀ q (v w : TangentSpace I₃ q), LinearIndependent ℝ ![v, w] →
-      Riemannian.sectionalCurvature g q v w = -1) :
+      Curvature.Riemann.SectionalCurvature.sectionalCurvature g q v w = -1) :
     DifferentialGeometry.Geometry.ModelAtlas g (Hyperboloid.riemannianMetric (E := E₃)) := by
   intro p
   obtain ⟨g', W, hg', hW, hpW, heq, _⟩ :=
@@ -179,7 +179,7 @@ private theorem modelAtlas_of_curvature_neg_one_sigmaCompact
 private theorem has_hyperbolic_atlas_of_curvature_neg_one_sigmaCompact
     (g : SmoothRiemannianMetric I₃ M)
     (hsec : ∀ q (v w : TangentSpace I₃ q), LinearIndependent ℝ ![v, w] →
-      Riemannian.sectionalCurvature g q v w = -1) :
+      Curvature.Riemann.SectionalCurvature.sectionalCurvature g q v w = -1) :
     DifferentialGeometry.Geometry.HasThurstonAtlas g .hyperbolic := by
   intro x
   obtain ⟨φ, hx, hφ⟩ := modelAtlas_of_curvature_neg_one_sigmaCompact g hsec x
@@ -250,21 +250,21 @@ theorem has_hyperbolic_atlas_scaleMetric
     intro x a b
     rfl
   calc
-    Riemannian.sectionalCurvature (scaleMetric (-κ) (neg_pos.mpr hκ) g) p v w =
-        Riemannian.sectionalCurvature
+    Curvature.Riemann.SectionalCurvature.sectionalCurvature (scaleMetric (-κ) (neg_pos.mpr hκ) g) p v w =
+        Curvature.Riemann.SectionalCurvature.sectionalCurvature
           ((scaleMetric (-κ) (neg_pos.mpr hκ) g).restrictOpen U) pU vU wU :=
-      (Riemannian.sectionalCurvature_restrictOpen
+      (Curvature.Riemann.sectionalCurvature_restrictOpen
         (scaleMetric (-κ) (neg_pos.mpr hκ) g) U pU vU wU).symm
-    _ = Riemannian.sectionalCurvature
+    _ = Curvature.Riemann.SectionalCurvature.sectionalCurvature
         (scaleMetric (-κ) (neg_pos.mpr hκ) (g.restrictOpen U)) pU vU wU :=
       congrArg (fun metric : SmoothRiemannianMetric I₃ U =>
-        Riemannian.sectionalCurvature metric pU vU wU) hmetric
-    _ = (-κ)⁻¹ * Riemannian.sectionalCurvature (g.restrictOpen U) pU vU wU :=
-      Riemannian.sectionalCurvature_scaleMetric (-κ) (neg_pos.mpr hκ)
+        Curvature.Riemann.SectionalCurvature.sectionalCurvature metric pU vU wU) hmetric
+    _ = (-κ)⁻¹ * Curvature.Riemann.SectionalCurvature.sectionalCurvature (g.restrictOpen U) pU vU wU :=
+      Curvature.Riemann.sectionalCurvature_scaleMetric (-κ) (neg_pos.mpr hκ)
         (g.restrictOpen U) pU vU wU
-    _ = (-κ)⁻¹ * Riemannian.sectionalCurvature g p v w :=
+    _ = (-κ)⁻¹ * Curvature.Riemann.SectionalCurvature.sectionalCurvature g p v w :=
       congrArg (fun a : ℝ => (-κ)⁻¹ * a)
-        (Riemannian.sectionalCurvature_restrictOpen g U pU vU wU)
+        (Curvature.Riemann.sectionalCurvature_restrictOpen g U pU vU wU)
     _ = -1 := by
       rw [hcurvature p v w hvw]
       field_simp [ne_of_lt hκ]

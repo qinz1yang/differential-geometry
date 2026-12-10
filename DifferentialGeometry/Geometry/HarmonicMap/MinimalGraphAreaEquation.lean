@@ -13,10 +13,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -165,10 +165,10 @@ theorem complexDivergence_flux_of_harmonic_reparametrization
     {W : ∀ z, TangentSpace 𝓘(ℝ, E) (F z)}
     (hW : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun z => TotalSpace.mk' E (F z) (W z)) (O : Set ℂ)) (z : O) :
-    Analysis.complexDivergence (ImmersedDiskDivergence.fluxOne g F W)
-      (ImmersedDiskDivergence.fluxI g F W) z =
-      ImmersedDiskDivergence.immersedSectionDivergence g F W z := by
-  apply ImmersedDiskDivergence.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
+    Analysis.complexDivergence (MinimalSurface.Variation.fluxOne g F W)
+      (MinimalSurface.Variation.fluxI g F W) z =
+      MinimalSurface.Variation.immersedSectionDivergence g F W z := by
+  apply MinimalSurface.Variation.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
     O g F hF hiF hW z
   exact inverseGram_secondFundamental_trace_eq_zero_of_harmonic_reparametrization
     O g U F ψ hU hψ hmaps hbij hF hiF heq hconf htension z
@@ -218,7 +218,7 @@ private theorem graphCoordinateSection_covariant_chart
     exact hw0.comp 0 hl.contMDiff.contMDiffAt
   have hrep := (contDiffAt_chartRepAt_of_section hW0).differentiableAt (by simp)
   have ha : γ 0 ∈ (chartAt E a).source := by simpa [γ, hl0] using hchart z hz
-  have hkey := covDeriv_chartAt g γ W 0 a hγ ha hrep
+  have hkey := Connection.ParallelTransport.Derivative.covDeriv_chartAt g γ W 0 a hγ ha hrep
   have hbase : γ 0 ∈ T.baseSet := by
     simpa only [T, TangentBundle.trivializationAt_baseSet] using ha
   have hcoord : T.continuousLinearMapAt ℝ (γ 0) (covDerivAlong g γ W 0) =
@@ -239,14 +239,14 @@ private theorem graphCoordinateSection_covariant_chart
     exact deriv_comp_line hX
   have hcurve0 : chartCurve (I := 𝓘(ℝ, E)) a γ 0 =
       extChartAt 𝓘(ℝ, E) a (F z) := by
-    simp only [chartCurve_def, γ, line, zero_smul, add_zero]
+    simp only [Connection.ParallelTransport.chartCurve_def, γ, line, zero_smul, add_zero]
   have hLHS : T.continuousLinearMapAt ℝ (F z)
       (sourceSectionCovariantDerivative g F (graphCoordinateSection a N F) z v) =
       T.continuousLinearMapAt ℝ (γ 0) (covDerivAlong g γ W 0) := by
     have hγ0 : γ 0 = F z := by simp [γ, line]
     rw [← hγ0]
     congr 1
-  rw [chartCovDerivAlong_def, hconst.deriv_eq, deriv_const, zero_add,
+  rw [Connection.ParallelTransport.chartCovDerivAlong_def, hconst.deriv_eq, deriv_const, zero_add,
     hconst.eq_of_nhds, hcurve, hcurve0] at hcoord
   exact hLHS.trans (hcoord.trans (chartChristoffelContraction_symm g a _ _ _))
 
@@ -282,11 +282,11 @@ private theorem chartGraphArea_coordinate_stress
     (hgraph : ∀ y ∈ s, extChartAt 𝓘(ℝ, E) a (F y) =
       x₀ + L (y - c) + h y • N)
     {z : ℂ} (hz : z ∈ s) (hh : DifferentiableAt ℝ h z) :
-    (ImmersedDiskDivergence.fluxOne g F (graphCoordinateSection a N F) z,
-      ImmersedDiskDivergence.fluxI g F (graphCoordinateSection a N F) z) =
+    (MinimalSurface.Variation.fluxOne g F (graphCoordinateSection a N F) z,
+      MinimalSurface.Variation.fluxI g F (graphCoordinateSection a N F) z) =
         chartGraphAreaFlux g a x₀ c L N z (h z)
           (fderiv ℝ h z 1, fderiv ℝ h z Complex.I) ∧
-    ImmersedDiskDivergence.immersedSectionDivergence g F
+    MinimalSurface.Variation.immersedSectionDivergence g F
         (graphCoordinateSection a N F) z =
       chartGraphAreaSource g a x₀ c L N z (h z)
         (fderiv ℝ h z 1, fderiv ℝ h z Complex.I) := by
@@ -318,15 +318,15 @@ private theorem chartGraphArea_coordinate_stress
     rw [fderiv_chart_graph a x₀ c L N hs hgraph hz hh v, hgraph z hz] at hcov
     exact hcov
   constructor
-  · simp only [ImmersedDiskDivergence.fluxOne, ImmersedDiskDivergence.fluxI,
-      Geometry.diskMapConformalCoefficient, ImmersedDiskDivergence.gramB,
-      ImmersedDiskDivergence.gramC, riemannianAreaDensity, tangentTwoJacobian,
+  · simp only [MinimalSurface.Variation.fluxOne, MinimalSurface.Variation.fluxI,
+      Geometry.diskMapConformalCoefficient, MinimalSurface.Variation.gramB,
+      MinimalSurface.Variation.gramC, riemannianAreaDensity, tangentTwoJacobian,
       hmetric, hpartial, hpartial_mf, hsection]
     dsimp only [chartGraphAreaFlux, chartGraphAreaLagrangian, P, Z]
     congr 1 <;> ring
-  · simp only [ImmersedDiskDivergence.immersedSectionDivergence,
-      Geometry.diskMapConformalCoefficient, ImmersedDiskDivergence.gramB,
-      ImmersedDiskDivergence.gramC, riemannianAreaDensity, tangentTwoJacobian,
+  · simp only [MinimalSurface.Variation.immersedSectionDivergence,
+      Geometry.diskMapConformalCoefficient, MinimalSurface.Variation.gramB,
+      MinimalSurface.Variation.gramC, riemannianAreaDensity, tangentTwoJacobian,
       hmetric, hpartial, hpartial_mf, hcov]
     rfl
 
@@ -368,8 +368,8 @@ theorem complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
   have hnear (k : ℝ × ℝ → ℝ) :
       (fun q => k (chartGraphAreaFlux g a x₀ c L N q (h q)
         (fderiv ℝ h q 1, fderiv ℝ h q Complex.I))) =ᶠ[𝓝 (z : ℂ)]
-      (fun q => k (ImmersedDiskDivergence.fluxOne g F (graphCoordinateSection a N F) q,
-        ImmersedDiskDivergence.fluxI g F (graphCoordinateSection a N F) q)) := by
+      (fun q => k (MinimalSurface.Variation.fluxOne g F (graphCoordinateSection a N F) q,
+        MinimalSurface.Variation.fluxI g F (graphCoordinateSection a N F) q)) := by
     filter_upwards [O.isOpen.mem_nhds z.property] with q hq
     exact congrArg k (hid q hq).1.symm
   unfold Analysis.complexDivergence
@@ -432,7 +432,7 @@ theorem chartLeadingPlaneProjection_graph_area_equation
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
@@ -445,7 +445,7 @@ theorem chartLeadingPlaneProjection_graph_area_equation
     let Q := chartGramBilin g p (U a)
     let proj := chartLeadingPlaneProjection g p (U a) b
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let h : ℂ → ℝ := fun y => Q N (X (e.symm y) - X a)
     ∃ L : ℂ →L[ℝ] E,
@@ -462,7 +462,7 @@ theorem chartLeadingPlaneProjection_graph_area_equation
   let Q := chartGramBilin g p (U a)
   let proj := chartLeadingPlaneProjection g p (U a) b
   let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+  let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
     (fun i => (2 : ℝ) * (w * b i).re)
   let h : ℂ → ℝ := fun y => Q N (X (e.symm y) - X a)
   let F : ℂ → M := fun y => U (e.symm y)

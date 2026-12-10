@@ -18,11 +18,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Analysis
 
 universe uE uH uM
 
@@ -34,8 +33,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [mM : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -49,7 +48,7 @@ structure EdgeChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
   Y : Type
   [instY : MetricSpace Y]
   q : Y
-  split : KleinerLottApprox center (WithLp.toLp 2 ((0 : ℝ), q)) b
+  split : KleinerLottApproximation.KleinerLottApprox center (WithLp.toLp 2 ((0 : ℝ), q)) b
   Qn : M → WithLp 2 (ℝ × ℝ)
   Qn_fst : ∀ z, (Qn z).fst = (split.toFun z).fst
   coord : M → ℝ
@@ -72,7 +71,7 @@ structure EdgeChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     Δ / 10 ≤ F x / ρ x → F x / ρ x ≤ 10 * Δ →
     ∃ hq : 99 / 100 ≤ ρ x ∧ ρ x ≤ 101 / 100,
       (letI := mM.rescale (ρ x)⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
-        ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+        ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
           ∀ y, Φ.toFun y = @planeComparisonMap M mM Qn center x Δ (ρ x) y) ∧
       let J := Comparison.Toponogov.edgeReferenceCoordinates ![coord, fun z => F z / ρ z]
       ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * ρ x)) ∧
@@ -114,8 +113,8 @@ theorem exists_edgeCharts_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (h�
       J.Nonempty →
       (∀ p ∈ J, @isEdgePoint.{uM, 0} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) →
       (∀ p ∈ J, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
-      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       let A : Set M := closure
         {x | @isEdgePoint.{uM, 0} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
@@ -160,7 +159,7 @@ theorem exists_edgeCharts_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (h�
   have hpA : p ∈ A := (exists_coarse_border_chart_of_isEdgePoint hρ hρpos hΔ1 hτ hτsmall hscale hend
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs p (hJE p hp)).choose_spec.2.2.2.2.1
   obtain ⟨Y, mY, q, Fp, Qn, hQn, hcl⟩ := (hcent p hp).2
-  have hsecbR := radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
+  have hsecbR := Curvature.CurvatureRadius.radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
   have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let _ := m.rescale (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)

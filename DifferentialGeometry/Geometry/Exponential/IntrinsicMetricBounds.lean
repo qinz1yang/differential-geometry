@@ -11,15 +11,14 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Exponential
 
 def intrinsicNormalMetricRadius (n : ℕ) (K : ℝ) : ℝ :=
   Real.sqrt ((1 / (4 * (Real.exp 1 + 1))) / (Real.sqrt n * K + 1))
@@ -36,8 +35,8 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrFrameMetric_bound_of_rm04
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
@@ -77,12 +76,12 @@ theorem intrFrameMetric_bound_of_rm04
   have hsq : ‖z‖ ^ 2 ≤ κ / (C + 1) := by
     rw [← hradSq]
     exact (sq_le_sq₀ (norm_nonneg z) hr.le).2 hzNorm.le
-  let u : TangentSpace I p := normalFrame (I := I) g p z
-  let w : TangentSpace I p := normalFrame (I := I) g p v
+  let u : TangentSpace I p := NormalCoordinates.normalFrame (I := I) g p z
+  let w : TangentSpace I p := NormalCoordinates.normalFrame (I := I) g p v
   let k : ℝ := Real.sqrt (Module.finrank ℝ E) * K * g.inner p u u
   have hkEq : k = C * ‖z‖ ^ 2 := by
     dsimp only [k, C, u]
-    rw [normalFrame_normSq]
+    rw [NormalCoordinates.normalFrame_normSq]
   have hk0 : 0 ≤ k := by rw [hkEq]; positivity
   have hkκ : k ≤ κ := by
     rw [hkEq]
@@ -119,10 +118,10 @@ theorem intrFrameMetric_bound_of_rm04
   have hu1 := hupper 1 (by norm_num)
   have hl1 := hlower 1 (by norm_num)
   have hw : Real.sqrt (g.inner p w w) = ‖v‖ := by
-    exact normalFrame_sqrt (I := I) g p v
+    exact NormalCoordinates.normalFrame_sqrt (I := I) g p v
   simp only [one_mul, hw] at hu1 hl1
   let q : M := intrinsicGeodesic (I := I) g hEnorm p u 1
-  let J : TangentSpace I q := intrinsicJacobi (I := I) g hEnorm p u w 1
+  let J : TangentSpace I q := Variation.intrinsicJacobi (I := I) g hEnorm p u w 1
   have hsqrtU : Real.sqrt (g.inner q J J) ≤ (5 / 4 : ℝ) * ‖v‖ := by
     change Real.sqrt (g.inner q J J) ≤ _ at hu1
     linarith only [hu1, herror]
@@ -139,15 +138,15 @@ theorem intrFrameMetric_bound_of_rm04
     (show 0 ≤ (5 / 4 : ℝ) * ‖v‖ by positivity)).2 hsqrtU
   rw [Real.sq_sqrt hnonneg] at hLsq hUsq
   have heq : intrinsicFrameMetric (I := I) g hEnorm p z v v = g.inner q J J := by
-    rw [intrinsic_metric_jacobi (I := I) g hEnorm p z v v]
+    rw [Intrinsic.Framed.intrinsic_metric_jacobi (I := I) g hEnorm p z v v]
     dsimp only [q, J, u, w, intrinsicFramedExp, expMapIntrinsic]
-    rw [intrinsicFrameCLM_apply]
+    rw [Intrinsic.Framed.intrinsicFrameCLM_apply]
     rfl
   rw [heq]
   constructor
   · nlinarith only [hLsq, sq_nonneg ‖v‖]
   · nlinarith only [hUsq, sq_nonneg ‖v‖]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Exponential
 
 end

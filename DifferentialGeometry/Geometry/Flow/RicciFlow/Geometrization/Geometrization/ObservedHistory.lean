@@ -11,57 +11,57 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 universe u
 
 namespace HistoryReconstruction
-variable {H : ObservedHistory.{u}}
+variable {H : RicciFlow.EventData.ObservedHistory.{u}}
 
-theorem stages (K : HistoryReconstruction H)
-    (final : ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryReconstruction.stages (K : Surgery.Topology.HistoryReconstruction H)
+    (final : ThreeManifold.ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold)
     (j : Fin (H.eventCount + 1)) :
-    ComponentsGeometrize (H.stage j).toClosedOrientedManifold := by
+    ThreeManifold.ComponentsGeometrize (H.stage j).toClosedOrientedManifold := by
   induction j using Fin.reverseInduction with
   | last => exact final
   | cast i ih =>
     exact (K.reconstruction i).componentsGeometrize ih (K.discarded i) (K.cycles i)
 
-theorem initial {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (K : HistoryReconstruction H) (A : InitialIdentification P g H)
-    (final : ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold) :
-    ComponentsGeometrize P.toClosedOrientedManifold :=
-  componentsGeometrize_of_orientedDiffeomorph (initialOrientedDiffeomorph A)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryReconstruction.initial {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (K : Surgery.Topology.HistoryReconstruction H) (A : InitialIdentification P g H)
+    (final : ThreeManifold.ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold) :
+    ThreeManifold.ComponentsGeometrize P.toClosedOrientedManifold :=
+  ThreeManifold.componentsGeometrize_of_orientedDiffeomorph (Surgery.Topology.HistoryReconstruction.initialOrientedDiffeomorph A)
     (K.stages final 0)
 
-theorem geometrizes (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
-    (K : HistoryReconstruction H)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryReconstruction.geometrizes (M : ConnectedClosedOrientedManifold.{u} 3)
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    (K : Surgery.Topology.HistoryReconstruction H)
     (A : InitialIdentification
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H)
-    (final : ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold) :
-    Geometrizes M := by
-  apply (componentsGeometrize_iff M).mp
-  simpa only [OrientedThreeStage.ofClosedOrientedManifold_toClosedOrientedManifold]
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H)
+    (final : ThreeManifold.ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold) :
+    ThreeManifold.Geometrizes M := by
+  apply (ThreeManifold.componentsGeometrize_iff M).mp
+  simpa only [ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold_toClosedOrientedManifold]
     using K.initial A final
 
-theorem terminal (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
-    (K : HistoryReconstruction H)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryReconstruction.terminal (M : ConnectedClosedOrientedManifold.{u} 3)
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    (K : Surgery.Topology.HistoryReconstruction H)
     (A : InitialIdentification
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H)
-    (empty : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier) : Geometrizes M := by
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H)
+    (empty : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier) : ThreeManifold.Geometrizes M := by
   let : IsEmpty (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold.Carrier := empty
-  exact K.geometrizes M A (componentsGeometrize_of_isEmpty _)
+  exact K.geometrizes M A (ThreeManifold.componentsGeometrize_of_isEmpty _)
 
 end HistoryReconstruction
 
 theorem geometrizes_of_observation_supplies
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (T : ObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
-    (topology : ObservedTopologySupply T) (late : LateComponentSupply T) :
-    Geometrizes M := by
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    (topology : Surgery.Topology.ObservedTopologySupply T) (late : Surgery.Topology.LateComponentSupply T) :
+    ThreeManifold.Geometrizes M := by
   rcases DifferentialGeometry.RicciFlow.Surgery.marked_late_or_empty_prefixes T with
     ⟨a, ha, A, _, hempty, _⟩ | hlate
   · obtain ⟨K⟩ := topology a ha
@@ -73,11 +73,11 @@ theorem geometrizes_of_observation_supplies
 
 theorem geometrizes_of_rawSurgery_supplies
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
-    (topology : ObservedTopologySupply F.observation)
-    (late : LateComponentSupply F.observation) : Geometrizes M :=
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    (topology : Surgery.Topology.ObservedTopologySupply F.observation)
+    (late : Surgery.Topology.LateComponentSupply F.observation) : ThreeManifold.Geometrizes M :=
   geometrizes_of_observation_supplies M F.observation topology late
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LevelSet.Disk
 
 variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -57,7 +57,7 @@ theorem mapsTo_Ioo_of_noncritical_coordinate_boundary
     (fun x hx => by rw [fderiv_neg]; exact neg_ne_zero.mpr (hn x hx))
   exact fun x hx => ⟨by have hh := hl x hx; change -v x < R at hh; linarith, hu x hx⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LevelSet.Disk
 
 end
 

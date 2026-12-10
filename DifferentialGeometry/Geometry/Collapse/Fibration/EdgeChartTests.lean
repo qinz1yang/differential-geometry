@@ -12,15 +12,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Swap
 
@@ -341,10 +341,10 @@ theorem geodesic_point_dist (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     exact hv
   have hgeo' : intrinsicGeodesic gR hnR x v (dist x y) = y := hgeo
   have hzdef : z = intrinsicGeodesic gR hnR x v t := rfl
-  have h1 := dist_intrinsicGeodesic_le_mul gR hnR x v ht0
+  have h1 := Geodesic.dist_intrinsicGeodesic_le_mul gR hnR x v ht0
   rw [intrinsicGeodesic_zero, hvR, Real.sqrt_one, one_mul, sub_zero, ← hzdef] at h1
   have ht1' : t ≤ dist x y := ht1
-  have h2 := dist_intrinsicGeodesic_le_mul gR hnR x v ht1'
+  have h2 := Geodesic.dist_intrinsicGeodesic_le_mul gR hnR x v ht1'
   rw [hgeo', hvR, Real.sqrt_one, one_mul, ← hzdef] at h2
   have h3 := dist_triangle x z y
   change dist x z ≤ t at h1

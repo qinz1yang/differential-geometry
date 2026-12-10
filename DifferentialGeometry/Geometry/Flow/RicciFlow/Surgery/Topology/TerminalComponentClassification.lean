@@ -19,7 +19,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -35,11 +36,11 @@ theorem TerminalLimitMetric.exists_late_component_canonical_neighborhoods_with_c
         ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
           ∃ W : ∀ x : P.componentOpen c,
               CanonicalWitness (G.componentTimeShift c)
-                (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) eps C C x (t - a),
+                (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) eps C C x (t - a),
             ∀ x, (W x).capTubeHasNeckChart eps := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   obtain ⟨C, Q, hC, hQ, hcanonical⟩ :=
     G.exists_component_canonical_neighborhoods_with_cap_neck_charts heps hsmall
   obtain ⟨epsCan, hepsCan, hambient⟩ := G.exists_all_point_canonical_neighborhoods
@@ -91,15 +92,15 @@ theorem exists_component_poincareStandard_tolerance_of_spatial_neighborhoods :
         ∀ x : (P.toClosedOrientedManifold.component c).Carrier, q < G.flow.scalar t x.val →
         ¬ Nonempty (Geometry.Neck.SpatialNeck ((G.flow.metric t).restrictOpen (P.componentOpen c)) eps x) →
         Nonempty (Geometry.Neck.PositiveComponent (M := (P.toClosedOrientedManifold.component c).Carrier) univ) ∨
-        admitsConstantPositiveSectionalCurvature (I := ThreeModel)
+        admitsConstantPositiveSectionalCurvature (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (M := (P.toClosedOrientedManifold.component c).Carrier) ∨
         ∃ (K : Geometry.Neck.CompactDomain (P.toClosedOrientedManifold.component c).Carrier)
           (v : (P.toClosedOrientedManifold.component c).Carrier)
           (nk : Geometry.Neck.SpatialNeck ((G.flow.metric t).restrictOpen (P.componentOpen c)) eps v)
           (level : ℝ),
           0 < metricScalarAt ((G.flow.metric t).restrictOpen (P.componentOpen c)) x ∧
-          Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |level| ≤ 4 ∧
-          frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, level)) ∧
+          Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧ |level| ≤ 4 ∧
+          frontier K.carrier = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (z, level)) ∧
           riemannianBallOf ((G.flow.metric t).restrictOpen (P.componentOpen c)) x
             (1000 / Real.sqrt (metricScalarAt ((G.flow.metric t).restrictOpen
               (P.componentOpen c)) x)) ⊆ interior K.carrier) →
@@ -111,7 +112,7 @@ theorem exists_component_poincareStandard_tolerance_of_spatial_neighborhoods :
   intro eps heps P a s G g q0 q R C hq0 hqR hderiv c hspatial hterminal
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   obtain ⟨d, hd, hhigh⟩ := g.eventually_scalar_gt_on_closed_set hq0 hderiv hPhi hpinch
     (P.componentOpen_isClosed c) hqR hterminal
   obtain ⟨t, ht⟩ := exists_between hd.2
@@ -126,7 +127,7 @@ theorem exists_component_poincareStandard_tolerance_of_canonical_neighborhoods :
         (g : G.TerminalLimitMetric) (C1 C2 q R : ℝ),
       0 < q → q < R →
       (∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t, W.capTubeHasNeckChart eps) →
+        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t, W.capTubeHasNeckChart eps) →
       ∀ Ctime : ℝ≥0, (∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ Ctime * G.flow.scalar t x ^ 2) →
       ∀ c : ConnectedComponents P.Carrier,
@@ -160,7 +161,7 @@ theorem exists_component_poincareStandard_tolerance_of_canonical_neighborhoods :
         (P.toClosedOrientedManifold.component c) hr.some))
   · exact Or.inr (Or.inr hc)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 section UncutDiscardedClassificationMerge
 
@@ -173,12 +174,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem MetricCutCapEvent.exists_isPoincareStandard_discardedComponent_threshold_of_uncut
-    (E : MetricCutCapEvent P Q a s) :
-    ∃ L : ℝ, 0 < L ∧ ∀ (hc : SmoothCutCapCompletion E.transition),
-      let X := SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.exists_isPoincareStandard_discardedComponent_threshold_of_uncut
+    (E : EventData.MetricCutCapEvent P Q a s) :
+    ∃ L : ℝ, 0 < L ∧ ∀ (hc : ThreeManifold.Surgery.SmoothCutCapCompletion E.transition),
+      let X := ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
       ∀ (C : ConnectedComponents P.Carrier), X.cutIndices C = ∅ →
         ∀ (x : E.transition.trace.tubes.core), x ∈ X.coreComponentSet C →
           ∀ d : E.discarded.Carrier,
@@ -193,7 +194,7 @@ theorem MetricCutCapEvent.exists_isPoincareStandard_discardedComponent_threshold
   intro hc X C hC x hx d hxd hretain
   have hxd' : X.presentation (X.capping.coreInclusion x) = Sum.inr d := by
     exact (congrArg E.transition.presentation
-      (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion E.transition hc x)).trans
+      (ThreeManifold.Surgery.ofSmoothCutCapTransition_coreInclusion E.transition hc x)).trans
         ((congrFun E.transition.presentation_eq _).trans hxd)
   have hxnot : x ∉ E.transition.trace.retainedCore := by
     rintro ⟨q, hq⟩
@@ -215,8 +216,8 @@ theorem MetricCutCapEvent.exists_isPoincareStandard_discardedComponent_threshold
     exact hn ((Subtype.ext hwy : w = z) ▸ hw))
   exact X.isPoincareStandard_discardedComponent_of_cutIndices_eq_empty C hC x hx d hxd' hstd
 
-theorem MetricCutCapEvent.exists_poincareStandardDiscarded_threshold_of_isEmpty_index
-    (E : MetricCutCapEvent P Q a s) [IsEmpty E.transition.trace.tubes.Index] :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.exists_poincareStandardDiscarded_threshold_of_isEmpty_index
+    (E : EventData.MetricCutCapEvent P Q a s) [IsEmpty E.transition.trace.tubes.Index] :
     ∃ L : ℝ, 0 < L ∧
       ((∀ x : E.incoming.terminalRegularOpen, metricScalarAt E.terminal.metric x ≤ L →
         x.val ∈ Subtype.val '' E.transition.trace.retainedCore) →
@@ -228,7 +229,7 @@ theorem MetricCutCapEvent.exists_poincareStandardDiscarded_threshold_of_isEmpty_
     intro b
     exact False.elim ((inferInstance : IsEmpty E.transition.trace.tubes.Index).false b.1)
   let hc := E.transition.toSmoothCutCapCompletion hboundary
-  let X := SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
+  let X := ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
   let _ : IsEmpty X.tubes.Index := inferInstanceAs (IsEmpty E.transition.trace.tubes.Index)
   obtain ⟨x, d, hd, hxd, hx, hcut⟩ :=
     X.exists_core_presentation_eq_inr_component_of_isEmpty_index c
@@ -236,7 +237,7 @@ theorem MetricCutCapEvent.exists_poincareStandardDiscarded_threshold_of_isEmpty_
       Sum.inr d := by
     exact (congrFun E.transition.presentation_eq _).symm.trans
       ((congrArg E.transition.presentation
-        (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion E.transition hc x)).symm.trans hxd)
+        (ThreeManifold.Surgery.ofSmoothCutCapTransition_coreInclusion E.transition hc x)).symm.trans hxd)
   have hout := hclass hc (ConnectedComponents.mk x.val) hcut x hx d hxd' (fun y _ => hretain y)
   change ConnectedComponents.mk (α := E.discarded.Carrier) d = c at hd
   exact (congrArg (fun K : ConnectedComponents E.discarded.Carrier =>
@@ -244,11 +245,11 @@ theorem MetricCutCapEvent.exists_poincareStandardDiscarded_threshold_of_isEmpty_
       (E.discarded.toClosedOrientedManifold.component K).Carrier) hd).mp hout
 
 theorem GeometricCutoffRecord.exists_isPoincareStandard_discardedComponent_threshold_of_uncut
-    {H : ObservedHistory.{u}} (i : Fin H.eventCount) :
+    {H : EventData.ObservedHistory.{u}} (i : Fin H.eventCount) :
     ∃ L : ℝ, 0 < L ∧ ∀ (parameters : CutoffParameters),
       GeometricCutoffRecord H i parameters →
-      ∀ (hc : SmoothCutCapCompletion (H.event i).transition),
-        let X := SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
+      ∀ (hc : ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition),
+        let X := ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
         ∀ (C : ConnectedComponents (H.stage i.castSucc).Carrier), X.cutIndices C = ∅ →
           ∀ (x : (H.event i).transition.trace.tubes.core), x ∈ X.coreComponentSet C →
             ∀ d : (H.event i).discarded.Carrier,
@@ -267,7 +268,7 @@ theorem GeometricCutoffRecord.exists_isPoincareStandard_discardedComponent_thres
   exact interior_subset (R.protected_interior y (hy.trans hscale))
 
 theorem GeometricCutoffRecord.exists_poincareStandardDiscarded_threshold_of_isEmpty_index
-    {H : ObservedHistory.{u}} (i : Fin H.eventCount)
+    {H : EventData.ObservedHistory.{u}} (i : Fin H.eventCount)
     [IsEmpty (H.event i).transition.trace.tubes.Index] :
     ∃ L : ℝ, 0 < L ∧ ∀ parameters : CutoffParameters,
       GeometricCutoffRecord H i parameters →

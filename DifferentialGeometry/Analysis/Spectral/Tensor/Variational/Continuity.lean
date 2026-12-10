@@ -12,28 +12,26 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
 
 section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise_zero_left)
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -58,10 +56,10 @@ private lemma tensorCovDerivPointwiseInner_eq_zero_off_tsupport
   intro i _
   apply Finset.sum_eq_zero
   intro j _
-  have hSi : tensorCovDerivAt (I := I) (M := M) g r s S x
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) = 0 :=
-    tensorCovDerivAt_eq_zero_off_tsupport (I := I) (M := M) g r s S
-      hx ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  have hSi : CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) = 0 :=
+    CovariantGradient.tensorCovDerivAt_eq_zero_off_tsupport (I := I) (M := M) g r s S
+      hx ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
   rw [hSi, TensorRSSpace.toModel_zero, tensorInnerPointwise_zero_left]
   ring
 
@@ -107,42 +105,39 @@ theorem tensorCovDerivPointwiseInner_tsupport_subset_right
   exact tensorCovDerivPointwiseInner_tsupport_subset_left
     (I := I) (M := M) g r s T S
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 end
 
 end
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (lowerAllUpperIndices
     lowerAllUpperIndices_apply
     separableFormAt
     separableFormAt_apply
     tensorInnerPointwise)
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -168,9 +163,9 @@ lemma tensorCovDeriv_chartBasis_contMDiffOn
       (fun b : M =>
         TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun y : M => TensorRSSpace r s I y) b
-          (tensorCovDerivAt (I := I) (M := M) g r s S b
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   classical
   set covLC := tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
@@ -184,9 +179,9 @@ lemma tensorCovDeriv_chartBasis_contMDiffOn
       (S.toSection.contMDiff.contMDiffOn)
   have hX_on : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-    have := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α i
+    have := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α i
     exact this
   intro x₀ hx₀
   refine ContMDiffAt.contMDiffWithinAt ?_
@@ -197,7 +192,7 @@ lemma tensorCovDeriv_chartBasis_contMDiffOn
     hop.contMDiffAt (Filter.univ_mem)
   have hX_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)) x₀ :=
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)) x₀ :=
     (hX_on x₀ hx₀).contMDiffAt
       ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hx₀)
   exact hcov_at.clm_bundle_apply hX_at
@@ -213,9 +208,9 @@ lemma tensorCovDeriv_chartBasis_trivImage_contMDiffOn
       (fun b : M =>
         (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α
-          ⟨b, tensorCovDerivAt (I := I) (M := M) g r s S b
+          ⟨b, CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))⟩).2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))⟩).2)
       (trivializationAt E (TangentSpace I) α).baseSet := by
   classical
   have hsection := tensorCovDeriv_chartBasis_contMDiffOn (I := I) (M := M) g r s S α i
@@ -245,8 +240,8 @@ private noncomputable def separableFormBundleSectionLocal
     (Tensor0SSpace.ofModel
       (separableFormAt (I := I) (M := M) g b r
         (fun k : Fin r =>
-          DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
-            (I := I) (M := M) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k)))))
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
+            (I := I) (M := M) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k)))))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -257,23 +252,23 @@ private theorem trivializationAt_separableFormBundleSectionLocal_eval_basis
     (trivializationAt (Tensor0SModel r ℝ E)
         (fun y : M => Tensor0SSpace r I y) α
         (separableFormBundleSectionLocal (I := I) (M := M) g r α φ_first b)).2
-        (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)) =
+        (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)) =
       ∏ k : Fin r,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b (φ_first k) (ψ k) := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b (φ_first k) (ψ k) := by
   unfold separableFormBundleSectionLocal
   change ((separableFormAt (I := I) (M := M) g b r
         (fun k : Fin r =>
-          DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
-            (I := I) (M := M) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k)))).compContinuousLinearMap
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
+            (I := I) (M := M) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k)))).compContinuousLinearMap
         (fun _ : Fin r =>
-          DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
             (I := I) (M := M) α b))
-      (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)) = _
+      (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)) = _
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   rw [separableFormAt_apply]
   refine Finset.prod_congr rfl ?_
   intro k _
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -295,19 +290,19 @@ private lemma contMDiffOn_separableFormBundleSectionLocal
     (s := fun b => Tensor0SSpace.ofModel
       (separableFormAt (I := I) (M := M) g b r
         (fun k : Fin r =>
-          DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
-            (I := I) (M := M) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k)))))
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
+            (I := I) (M := M) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k)))))
   rw [hbaseSet_eq] at h_iff
   refine h_iff.mpr ?_
-  refine contMDiffOn_into_tensor0SModel_of_eval_basisTuple
+  refine DifferentialGeometry.Geometry.Metric.Coordinates.contMDiffOn_into_tensor0SModel_of_eval_basisTuple
     (I := I) (M := M) _ ?_
   intro ψ
   have h_prod_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun b : M => ∏ k : Fin r,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b (φ_first k) (ψ k))
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b (φ_first k) (ψ k))
       (trivializationAt E (TangentSpace I) α).baseSet := by
     refine contMDiffOn_finsetProd (fun k _ => ?_)
-    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α (φ_first k) (ψ k)
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α (φ_first k) (ψ k)
   refine h_prod_smooth.congr (fun b _hb => ?_)
   exact trivializationAt_separableFormBundleSectionLocal_eval_basis
     (I := I) (M := M) g r α φ_first ψ
@@ -323,11 +318,11 @@ private lemma contMDiffOn_lower_chartCov_at_basis
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun b : M => lowerAllUpperIndices (I := I) (M := M) g r s b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))
         (fun j : Fin (r + s) =>
-          DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
-            (I := I) (M := M) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ j))))
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
+            (I := I) (M := M) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ j))))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   intro x₀ hx₀
   refine ContMDiffAt.contMDiffWithinAt ?_
@@ -346,8 +341,8 @@ private lemma contMDiffOn_lower_chartCov_at_basis
         (fun b : M =>
           TotalSpace.mk' (TensorRSModel r s ℝ E)
             (E := fun y : M => TensorRSSpace r s I y) b
-            (tensorCovDerivAt (I := I) (M := M) g r s S b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))) x₀ :=
+            (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))) x₀ :=
     h_S_smooth_on.contMDiffAt
       ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hx₀)
   have h_applied : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
@@ -355,14 +350,14 @@ private lemma contMDiffOn_lower_chartCov_at_basis
         TotalSpace.mk' (Tensor0SModel s ℝ E)
           (E := fun y : M => Tensor0SSpace s I y) b
           ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
-              tensorCovDerivAt (I := I) (M := M) g r s S b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))
+              CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))
             (Tensor0SSpace.ofModel
               (separableFormAt (I := I) (M := M) g b r
                 (fun k : Fin r =>
-                  DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+                  DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
                     (I := I) (M := M) α b
-                    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)))))))) x₀ :=
+                    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)))))))) x₀ :=
     ContMDiffAt.clm_bundle_apply (𝕜 := ℝ) (n := (∞ : WithTop ℕ∞))
       (F₁ := Tensor0SModel r ℝ E) (F₂ := Tensor0SModel s ℝ E)
       (E₁ := fun y : M => Tensor0SSpace r I y)
@@ -371,38 +366,38 @@ private lemma contMDiffOn_lower_chartCov_at_basis
       (b := id)
       (ϕ := fun b : M =>
         (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
-          tensorCovDerivAt (I := I) (M := M) g r s S b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))
+          CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))
       (v := fun b : M =>
         Tensor0SSpace.ofModel
           (separableFormAt (I := I) (M := M) g b r
             (fun k : Fin r =>
-              DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
                 (I := I) (M := M) α b
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k))))))
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k))))))
       h_S_smooth_at h_sep_smooth_at
   have h_tangent_smooth_at : ∀ j : Fin s,
       ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
         (fun b : M =>
           TotalSpace.mk' E (E := fun y : M => TangentSpace I y) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (φ (Fin.natAdd r j)) b)) x₀ := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (φ (Fin.natAdd r j)) b)) x₀ := by
     intro j
-    exact (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α (φ (Fin.natAdd r j))).contMDiffAt
+    exact (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α (φ (Fin.natAdd r j))).contMDiffAt
       ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hx₀)
-  have h_eval := TensorMultilinear.contMDiffAt_section_apply (I := I) (M := M)
+  have h_eval := Multilinear.Bundle.contMDiffAt_section_apply (I := I) (M := M)
     (T := fun b : M =>
       (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
-          tensorCovDerivAt (I := I) (M := M) g r s S b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))
+          CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))
         (Tensor0SSpace.ofModel
           (separableFormAt (I := I) (M := M) g b r
             (fun k : Fin r =>
-              DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
                 (I := I) (M := M) α b
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)))))))
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)))))))
     h_applied
     (v := fun (j : Fin s) (b : M) =>
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (φ (Fin.natAdd r j)) b)
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (φ (Fin.natAdd r j)) b)
     h_tangent_smooth_at
   refine h_eval.congr_of_eventuallyEq ?_
   filter_upwards with b
@@ -419,18 +414,18 @@ private lemma contMDiffOn_loweredCompose_chartCov
     ContMDiffOn I 𝓘(ℝ, Tensor0SModel (r + s) ℝ E) ∞
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basisTuple
+  refine DifferentialGeometry.Geometry.Metric.Coordinates.contMDiffOn_into_tensor0SModel_of_eval_basisTuple
     (I := I) (M := M) _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
-    (TensorMetricLowering.loweredCompose_chartModelBasis_eq_lowerAllUpperIndices
+    (DifferentialGeometry.Geometry.Metric.PointwiseInner.loweredCompose_chartModelBasis_eq_lowerAllUpperIndices
       (I := I) (M := M) g r s α b
       (TensorRSSpace.toModel
-        (tensorCovDerivAt (I := I) (M := M) g r s S b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))) φ).symm)
+        (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))) φ).symm)
   exact contMDiffOn_lower_chartCov_at_basis (I := I) (M := M) g r s S α i φ
 
 omit [CompactSpace M] in
@@ -442,8 +437,8 @@ private lemma continuousOn_loweredCompose_chartCov
     ContinuousOn
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))))
       (trivializationAt E (TangentSpace I) α).baseSet :=
   (contMDiffOn_loweredCompose_chartCov (I := I) (M := M) g r s S α i).continuousOn
 
@@ -456,35 +451,35 @@ private lemma continuousOn_tensorInnerPointwise_chartCov
     ContinuousOn
       (fun b : M => tensorInnerPointwise (I := I) (M := M) g r s b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s T b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))))
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   classical
   have hSα := continuousOn_loweredCompose_chartCov (I := I) (M := M) g r s S α i
   have hTα := continuousOn_loweredCompose_chartCov (I := I) (M := M) g r s T α j
   have hchart :=
-    DifferentialGeometry.Tensor.TensorRSRiemannian.chartTensorInnerPointwise_continuousOn
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.chartTensorInnerPointwise_continuousOn
       (I := I) (M := M) g α r s
       (fun b : M => TensorRSSpace.toModel
-        (tensorCovDerivAt (I := I) (M := M) g r s S b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))
+        (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))
       (fun b : M => TensorRSSpace.toModel
-        (tensorCovDerivAt (I := I) (M := M) g r s T b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))
+        (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))
       hSα hTα
   refine ContinuousOn.congr hchart ?_
   intro b hb
   exact tensorInnerPointwise_bridge_identity
     (I := I) (M := M) g α r s hb
     (TensorRSSpace.toModel
-      (tensorCovDerivAt (I := I) (M := M) g r s S b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))
+      (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))
     (TensorRSSpace.toModel
-      (tensorCovDerivAt (I := I) (M := M) g r s T b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))
+      (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
@@ -499,7 +494,7 @@ private lemma chartTensorCovDerivPointwiseInner_continuousOn
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   refine ContinuousOn.mul ?_ ?_
-  · exact (Tensor.Tensor0SRiemannian.chartGramMatrix_inv_entry_contMDiffOn (I := I) (M := M) g α i j).continuousOn
+  · exact (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.chartGramMatrix_inv_entry_contMDiffOn (I := I) (M := M) g α i j).continuousOn
   · exact continuousOn_tensorInnerPointwise_chartCov (I := I) (M := M) g r s S T α i j
 
 omit [CompactSpace M] in
@@ -544,9 +539,9 @@ theorem tensorCovDerivPointwiseInner_integrable
     (tensorCovDerivPointwiseInner_hasCompactSupport
       (I := I) (M := M) g r s S T)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 end

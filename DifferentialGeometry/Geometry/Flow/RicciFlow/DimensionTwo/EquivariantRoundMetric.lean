@@ -59,7 +59,7 @@ theorem exists_isometryInvariant_roundMetric_of_rescaled_limit
         metricRm04StandardAt h₁ y X Y Y X =
           1 * (h₁.inner y X X * h₁.inner y Y Y - h₁.inner y X Y * h₁.inner y X Y)) ∧
       ∀ φ : N ≃ₘ⟮𝓘(ℝ, MM2), 𝓘(ℝ, MM2)⟯ N,
-        Diffeomorph.pullbackMetric h φ = h → Diffeomorph.pullbackMetric h₁ φ = h₁ := by
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h φ = h → DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h₁ φ = h₁ := by
   refine ⟨hlim, hround, fun φ hφ => ?_⟩
   have hflow := DifferentialGeometry.RicciFlow.ricci_flow_pullback_eq_of_initial_isometry
     g hT hjoint hpde φ (hg ▸ hφ)

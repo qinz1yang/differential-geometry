@@ -25,7 +25,7 @@ theorem ricciSharp_eq_smul_of_hasConstantSectionalCurvature
     {g : SmoothRiemannianMetric I M} {κ : ℝ}
     (hg : HasConstantSectionalCurvature g κ) (x : M) (v : TangentSpace I x) :
     ricciSharp g x v = (((Module.finrank ℝ E : ℝ) - 1) * κ) • v := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq g
+  apply LeviCivita.Koszul.eq_of_inner_eq g
   intro w
   rw [inner_ricciSharp, ricci_of_op g x κ
     (riemannOp_eq_smul_of_hasConstantSectionalCurvature hg x) v w]

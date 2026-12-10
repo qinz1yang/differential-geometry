@@ -11,8 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -43,7 +42,7 @@ theorem riemannianVolumeMeasure_ball_restrictOpen_eq_of_subset
         g U p x hball hx
   rw [hset]
   exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-    g U (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g p.val)
+    g U (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g p.val)
       continuous_const).measurableSet hball
 
 end DifferentialGeometry.Geometry

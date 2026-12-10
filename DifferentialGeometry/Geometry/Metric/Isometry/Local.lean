@@ -16,8 +16,8 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
-namespace IsLocalDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Isometry.IsLocalDiffeomorph
+
 
 open Set Filter
 open _root_.Topology
@@ -87,5 +87,5 @@ theorem exists_partialDiffeomorph_isometry
   exact DifferentialGeometry.Geometry.Curvature.metricScalarAt_eq_of_partialDiffeomorph_inner
     (I := I) (J := J) g h G Uo hUo hinner (x := x0) hx0G
 
-end IsLocalDiffeomorph
-end DifferentialGeometry.Geometry.Riemannian
+
+end DifferentialGeometry.Geometry.Metric.Isometry.IsLocalDiffeomorph

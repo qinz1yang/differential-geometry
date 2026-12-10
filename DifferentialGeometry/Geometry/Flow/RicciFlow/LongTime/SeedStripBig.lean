@@ -12,8 +12,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -37,7 +36,7 @@ theorem strip_time_ge {ℓ b₁ u r a a' w : ℝ} (hℓ : 0 < ℓ) (hb₁ : 0 < 
   have h3 : (1 + ℓ) * r ^ 2 ≤ u / 4 := by nlinarith [hsq, hb2, hℓ]
   nlinarith [h3]
 
-theorem seedStrip_big {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedStrip_big {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∀ σ ℓ wst A : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst → 0 < A →
       ∃ B T₁ b₁ : ℝ, 0 < B ∧ 0 < T₁ ∧ 0 < b₁ ∧
@@ -53,7 +52,7 @@ theorem seedStrip_big {P : OrientedThreeStage.{u}} {g : P.Metric}
             (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
             (σ * r) ∧
           ENNReal.ofReal (wst * (σ * r) ^ 3) ≤
-            ballVolume (N.stageMetric (N.activeStage w) w)
+            DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
               (σ * r)) →
         ∀ (w : Icc (0 : ℝ) N.horizon) (haw : a' ≤ w) (hwa : w ≤ a),

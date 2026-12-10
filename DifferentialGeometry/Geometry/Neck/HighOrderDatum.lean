@@ -7,7 +7,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

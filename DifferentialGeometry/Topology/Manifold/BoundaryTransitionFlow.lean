@@ -57,7 +57,7 @@ theorem compactSupportFlow_halfSpace_mem_iff
       (Φ t x ∈ {z : ℝ × G | 0 ≤ z.1} ↔ x ∈ {z : ℝ × G | 0 ≤ z.1}) ∧
       ((Φ t).symm x ∈ {z : ℝ × G | z.1 = 0} ↔ x ∈ {z : ℝ × G | z.1 = 0}) ∧
       ((Φ t).symm x ∈ {z : ℝ × G | 0 ≤ z.1} ↔ x ∈ {z : ℝ × G | 0 ≤ z.1}) := by
-  simpa only [DifferentialGeometry.Topology.Collar.frontier_prod_halfspace_self] using
+  simpa only [DifferentialGeometry.Topology.Manifold.frontier_prod_halfspace_self] using
     compactSupportFlow_mem_iff_of_boundary_tangent (E := G) X hX hsupp
       {z : ℝ × G | 0 ≤ z.1} (by
         intro p hp _
@@ -71,7 +71,7 @@ theorem compactSupportFlow_halfSpace_mem_iff
             rw [mfderiv_id]
             rfl
           rw [hval]
-          rw [DifferentialGeometry.Topology.Collar.frontier_prod_halfspace_self] at hy
+          rw [DifferentialGeometry.Topology.Manifold.frontier_prod_halfspace_self] at hy
           exact htangent y hy.1)
 
 theorem compactSupportFlow_halfSpace_image_eq

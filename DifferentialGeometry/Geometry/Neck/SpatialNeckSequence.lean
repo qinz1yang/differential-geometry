@@ -17,12 +17,11 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem sqrt_le_two_mul_sqrt_of_le_four_mul {x y : ℝ}
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x ≤ 4 * y) :
@@ -110,7 +109,7 @@ private theorem six_fifths_mul_step_sum (e x y : ℝ) :
   ring
 
 theorem exists_spatialNeck_sequence_along_isometric_curve
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {a b eps : ℝ} (hab : a < b)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {a b eps : ℝ} (hab : a < b)
     (hsmall : eps < 1 / 1000000)
     (gamma : C(Ico a b, M))
     (hgamma : ∀ s t, riemannianEDistOf g (gamma s) (gamma t) = edist s t)
@@ -131,7 +130,7 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
       Pairwise (fun i j => Disjoint ((nk i).map '' (univ ×ˢ ({0} : Set ℝ)))
         ((nk j).map '' (univ ×ˢ ({0} : Set ℝ)))) ∧
       ∃ eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-        ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞,
+        ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞,
           (∀ n, (univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Ψ n).source) ∧
             (∀ p, Ψ n (p, 0) = (nk n).map (p, 0)) ∧
             (∀ p, Ψ n (p, 1) = (nk (n + 1)).map (eta n p, 0)) ∧
@@ -233,7 +232,7 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
     · exact hdisjoint i j hlt
     · exact (hdisjoint j i hgt).symm
   · have hannuli : ∀ n, ∃ eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-        ∃ Ψ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞,
+        ∃ Ψ : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞,
           (univ ×ˢ Icc (0 : ℝ) 1 ⊆ Ψ.source) ∧
           (∀ p, Ψ (p, 0) = (nk n).map (p, 0)) ∧
           (∀ p, Ψ (p, 1) = (nk (n + 1)).map (eta p, 0)) ∧

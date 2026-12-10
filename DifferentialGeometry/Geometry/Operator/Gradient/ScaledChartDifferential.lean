@@ -9,7 +9,7 @@ public section
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Gradient
+namespace DifferentialGeometry.Geometry.Operator.Gradient
 
 theorem mvfderiv_scaled_chart_coordinate_of_mdifferentiableAt
     {E F H H' M N : Type*}
@@ -60,4 +60,4 @@ theorem mvfderiv_scaled_chart_coordinate
   mvfderiv_scaled_chart_coordinate_of_mdifferentiableAt Φ f c hc x
     (hf.mdifferentiable (by decide) x) w
 
-end DifferentialGeometry.Geometry.Gradient
+end DifferentialGeometry.Geometry.Operator.Gradient

@@ -15,25 +15,25 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Decomposition
 
-def loopVertexLayer : VertexLayer (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopVertexLayer : VertexLayer (Geometrization.carrier standardThreeSphereLift.{0}) where
   vertexCount := 2
   vertex := loopCertificateVertex
 
-def loopEdgeLayer : EdgeLayer (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopEdgeLayer : EdgeLayer (Geometrization.carrier standardThreeSphereLift.{0}) where
   handleCount := 1
   handle := fun _ => standardLoopBallHandleCycle.handle loopVertexIndex
   edgeCircleCount := 0
   edgeCircle := fun e => e.elim0
 
-def loopPortLayer : PortLayer (NoCuts.carrier standardThreeSphereLift.{0})
-    (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{0})) loopVertexLayer where
+def loopPortLayer : PortLayer (Geometrization.carrier standardThreeSphereLift.{0})
+    (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier standardThreeSphereLift.{0})) loopVertexLayer where
   external_exhausted := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact closedCarrier_boundary_eq_empty _
   externalOwner := fun i => i.elim0
   external_owned := fun i => i.elim0
 
-def loopSeamLayer : SeamLayer (NoCuts.carrier standardThreeSphereLift.{0})
+def loopSeamLayer : SeamLayer (Geometrization.carrier standardThreeSphereLift.{0})
     loopVertexLayer loopCircleRegionData where
   torusSeamCount := 0
   torusSeam := fun c => c.elim0
@@ -49,7 +49,7 @@ def loopSeamLayer : SeamLayer (NoCuts.carrier standardThreeSphereLift.{0})
   sphereSeam_disjoint := fun c => c.elim0
   sphere_torus_seam_disjoint := fun c => c.elim0
 
-theorem loopCoverLayer : CoverLayer (NoCuts.carrier standardThreeSphereLift.{0})
+theorem loopCoverLayer : CoverLayer (Geometrization.carrier standardThreeSphereLift.{0})
     loopVertexLayer loopEdgeLayer loopCircleRegionData where
   cover := by
     simp only [loopVertexLayer,loopEdgeLayer,iUnion_of_empty,union_empty,iUnion_const]
@@ -73,7 +73,7 @@ theorem loopCoverLayer : CoverLayer (NoCuts.carrier standardThreeSphereLift.{0})
       (interior_mono fun _ hp => Or.inr (mem_iUnion.mpr ⟨loopVertexIndex, hp⟩))
   circ_edgeCircle_disjoint := fun e => e.elim0
 
-theorem loopVerticalLayer : VerticalLayer (NoCuts.carrier standardThreeSphereLift.{0})
+theorem loopVerticalLayer : VerticalLayer (Geometrization.carrier standardThreeSphereLift.{0})
     loopEdgeLayer loopCircleRegionData where
   vertical_fibre := fun _h t => ⟨loopHandleBase t,loopHandle_vertical_fibre t⟩
   edgeCircle_vertical := fun e => e.elim0

@@ -19,7 +19,6 @@ noncomputable section
 open Bundle Filter Manifold Set Metric TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
@@ -68,7 +67,7 @@ theorem profile_alternate_negative_margin_and_compact_original_preimage
     rw [hessFun_restrictOpen_of_contMDiff g U ρ hρ]
     simpa only [mfderiv_subtype_val_apply] using hcontact (x : M) hx v hv
   have hqProfile : IsMorreyDisk
-      (BarrierProfile.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
+      (DifferentialGeometry.Geometry.Metric.Conformal.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
   obtain ⟨_, hqStrict, _⟩ :=
     IsMorreyDisk.profile_confinement (g.restrictOpen U) a ha ρU hρU hρUa
       hbaseU hcontactU hqProfile hγ (fun θ => (hγzero θ).le)
@@ -85,7 +84,7 @@ theorem profile_alternate_negative_margin_and_compact_original_preimage
     rw [hvalue]
     exact hqStrict z hnorm
   have haProfile : IsMorreyDisk
-      (BarrierProfile.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa)
+      (DifferentialGeometry.Geometry.Metric.Conformal.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa)
       (diskTrace (affineSubdisk q 0 r)) aOrig := haOrig
   obtain ⟨_, haStrict, _⟩ :=
     IsMorreyDisk.profile_confinement (g.restrictOpen U) a ha ρU hρU hρUa
@@ -96,7 +95,7 @@ theorem profile_alternate_negative_margin_and_compact_original_preimage
     · have hzle : ‖(z : ℂ)‖ ≤ 1 := by
         simpa only [mem_closedBall, dist_zero_right] using z.property
       have hzeq : ‖(z : ℂ)‖ = 1 := le_antisymm hzle (le_of_not_gt hz)
-      obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hzeq
+      obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one hzeq
       have hzθ : diskBoundary θ = z := Subtype.ext hθ
       obtain ⟨σ, _, htrace⟩ := haOrig.trace
       have hvalue : aOrig (diskBoundary θ) =

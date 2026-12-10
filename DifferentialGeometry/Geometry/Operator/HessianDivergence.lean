@@ -8,7 +8,7 @@ public section
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Operator
@@ -33,7 +33,7 @@ theorem trace_nabla_hessian
       (hessianSec (metricCov g) (metricCov_smooth g) f f.contMDiff)
       (nablaHessSec (metricCov g) (metricCov_smooth g) f f.contMDiff) :=
     totalNabla0S_realizes 2 (metricCov g) _
-      (totalNabla0S_regularity 2 (metricCov g) (metricCov_smooth g) _)
+      (TensorNabla.Regularity.totalNabla0S_regularity 2 (metricCov g) (metricCov_smooth g) _)
   have htrace (y : M) := (scalarLap_smooth (I := I) (metricCov g)
     (metricCov_smooth g) g (leviCivitaConnection_isMetricCompatible g)
     f f.contMDiff (x := y)).eq_trace (metricCov g) g f _
@@ -52,10 +52,10 @@ theorem hessian_divergence
           (fun _ : Fin 1 => Y) +
         metricRicciAt g x (Curvature.vec2 Y (gradientFun g f x)) := by
   classical
-  let b := Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv := fun i j => Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+  let b := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let gInv := fun i j => Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
     (I := I) g x i j (extChartAt I x x)
-  have hinv := Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+  have hinv := Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
     (I := I) g x
   let K := metricCurvatureSections (I := I) g
   let du := duSec (I := I) f f.contMDiff

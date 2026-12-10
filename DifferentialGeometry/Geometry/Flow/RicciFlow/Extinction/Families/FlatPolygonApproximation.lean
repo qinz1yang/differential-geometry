@@ -14,14 +14,14 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 theorem polygonVertex_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
-    (γ : Surgery.Topology.Circle → Q) (L : ℝ≥0)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (L : ℝ≥0)
     (hL : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y)
     {N : ℕ} (hN : 0 < N) (i : ℤ) :
     riemannianEDistOf g (polygonVertex γ N i) (polygonVertex γ N (i + 1)) ≤
@@ -70,7 +70,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 open DifferentialGeometry.Geometry.Measure
 
-open Surgery.Topology Width
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -78,14 +78,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 private theorem flatPolygon_edist_le_of_mem_Ico (g : SmoothRiemannianMetric I Q)
-    (P : FlatteningProfile) (γ : Surgery.Topology.Circle → Q) (L : ℝ≥0)
+    (P : FlatteningProfile) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (L : ℝ≥0)
     (hL : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y)
     {N : ℕ} (hN : 0 < N) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) {x : ℝ}
     (hx : x ∈ Ico ((i : ℝ) / N) (((i : ℝ) + 1) / N))
     (hseg : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1)))) :
-    riemannianEDistOf g (flatPolygon g P N γ (x : Surgery.Topology.Circle))
-      (γ (x : Surgery.Topology.Circle)) ≤ ENNReal.ofReal (2 * (L : ℝ) / N) := by
+    riemannianEDistOf g (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+      (γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ≤ ENNReal.ofReal (2 * (L : ℝ) / N) := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   let p := polygonVertex γ N i
   let q := polygonVertex γ N (i + 1)
@@ -107,7 +107,7 @@ private theorem flatPolygon_edist_le_of_mem_Ico (g : SmoothRiemannianMetric I Q)
         apply ENNReal.ofReal_le_one.mpr
         simpa only [sub_zero, abs_of_nonneg hb.1] using hb.2
       _ ≤ _ := polygonVertex_edist_le_of_lipschitz g γ L hL hN i
-  have hpx : riemannianEDistOf g p (γ (x : Surgery.Topology.Circle)) ≤
+  have hpx : riemannianEDistOf g p (γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ≤
       ENNReal.ofReal ((L : ℝ) / N) := by
     apply (hL _ _).trans
     apply (mul_le_mul' le_rfl (edist_proj_le' ((i : ℝ) / N) x)).trans
@@ -132,18 +132,18 @@ private theorem flatPolygon_edist_le_of_mem_Ico (g : SmoothRiemannianMetric I Q)
   ring
 
 theorem flatPolygon_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
-    (P : FlatteningProfile) (γ : Surgery.Topology.Circle → Q) (L : ℝ≥0)
+    (P : FlatteningProfile) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (L : ℝ≥0)
     (hL : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y)
     {N : ℕ} (hN : 0 < N)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
-    (z : Surgery.Topology.Circle) :
+    (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     riemannianEDistOf g (flatPolygon g P N γ z) (γ z) ≤
       ENNReal.ofReal (2 * (L : ℝ) / N) := by
   let x := AddCircle.equivIco (1 : ℝ) 0 z
   have hx : (x : ℝ) ∈ Ico (0 : ℝ) 1 := by simpa only [zero_add] using x.2
-  have hz : ((x : ℝ) : Surgery.Topology.Circle) = z := AddCircle.coe_equivIco
+  have hz : ((x : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = z := AddCircle.coe_equivIco
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   let i : ℤ := ⌊(N : ℝ) * (x : ℝ)⌋
   have hi : 0 ≤ i := Int.floor_nonneg.mpr (mul_nonneg hNR.le hx.1)

@@ -9,13 +9,10 @@ noncomputable section
 
 open Bundle Filter Set
 open scoped Topology Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 namespace DifferentialGeometry.Geometry.Metric.Family
 
@@ -31,10 +28,10 @@ private theorem chartGramFamilyJointSmoothOn_of_chartGramMatrix
     (hg : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I) (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (Ω ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (x₀ : M) :
-    chartGramFamilyJointSmoothOn (I := I) g x₀ Ω := by
+    ChartCurvature.chartGramFamilyJointSmoothOn (I := I) g x₀ Ω := by
   classical
   intro i j t y ht hy
   set e := trivializationAt E (TangentSpace I) x₀
@@ -65,7 +62,7 @@ private theorem chartGramFamilyJointSmoothOn_of_chartGramMatrix
       (Ω ×ˢ interior (extChartAt I x₀).target) :=
     hσ1.prodMk hσ2
   have hcomp : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × E => chartGramOnE (I := I) (g p.1) x₀ i j p.2)
+      (fun p : ℝ × E => Coordinates.chartGramOnE (I := I) (g p.1) x₀ i j p.2)
       (Ω ×ˢ interior (extChartAt I x₀).target) := by
     refine ((hg x₀ i j).comp hσ (fun p hp =>
       ⟨hp.1, hsubset (interior_subset hp.2)⟩)).congr ?_
@@ -81,7 +78,7 @@ theorem contMDiffOn_covDerivAlong_metricFamily
     (hg : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I) (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (Ω ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hα : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I ∞ α Ω)
     {Y : ∀ s, TangentSpace I (α s)}
@@ -144,12 +141,12 @@ theorem contMDiffOn_covDerivAlong_metricFamily
   let hG := chartGramFamilyJointSmoothOn_of_chartGramMatrix hΩ hg (α t)
   have hGamma (i j k : Fin (Module.finrank ℝ E)) :
       ContDiffAt ℝ ∞
-        (fun s => chartChristoffel (I := I) (g s) (α t) i j k (u s)) t := by
+        (fun s => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g s) (α t) i j k (u s)) t := by
     have hu_mem : u t ∈ interior (extChartAt I (α t)).target :=
       extChartAt_target_subset_interior_of_boundaryless (I := I) (α t)
         ((extChartAt I (α t)).map_source
           (mem_extChartAt_source (I := I) (α t)))
-    have hrawAt := Curvature.chartChristoffel_joint_contDiffAt (I := I)
+    have hrawAt := ChartCurvature.chartChristoffel_joint_contDiffAt (I := I)
       g (α t) hG i j k ht hu_mem
     let base : ℝ → ℝ × E := fun s => (s, u s)
     have hbase : ContDiffAt ℝ ∞ base t := contDiffAt_id.prodMk huInf
@@ -162,9 +159,9 @@ theorem contMDiffOn_covDerivAlong_metricFamily
     refine ContDiffAt.sum fun k _ => ?_
     refine (ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ => ?_).smul contDiffAt_const
     exact (((hGamma i j k).mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.contDiffAt.comp
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.contDiffAt.comp
         t hdu)).mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.contDiffAt.comp
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.contDiffAt.comp
         t hrepInf))
   have hchart : ContDiffAt ℝ ∞
       (fun s => chartCovDerivAlong (I := I) (g s)
@@ -192,10 +189,10 @@ theorem contMDiffOn_covDerivAlong_metricFamily
         (by
           change (↑(2 : ℕ∞) : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
           exact WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
-    have hYdiff := differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) hYsAt
+    have hYdiff := Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) hYsAt
     have halphaS : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I α s :=
       ((hα s hsOmega).contMDiffAt (hΩ.mem_nhds hsOmega)).mdifferentiableAt (by norm_num)
-    have hinv := covDeriv_chartAt (I := I) (g s) α Y s (α t) halphaS hs hYdiff
+    have hinv := Connection.ParallelTransport.Derivative.covDeriv_chartAt (I := I) (g s) α Y s (α t) halphaS hs hYdiff
     have hbase : α s ∈ e.baseSet := by
       simpa only [e, trivializationAt_baseSet_eq_chartAt_source] using hs
     have hcoord :

@@ -18,11 +18,11 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
 export Complex (im_ofReal_mul_exp_nonneg norm_ofReal_mul_exp)
 export DifferentialGeometry.Geometry.Euclidean (normSq_polar_sub)
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -341,6 +341,6 @@ theorem foldE_image_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
 
 end Branches
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

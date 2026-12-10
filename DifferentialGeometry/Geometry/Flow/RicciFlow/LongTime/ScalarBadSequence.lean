@@ -20,9 +20,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem seed_bad_times_tendsto_atTop
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (A : ℝ) (hA : 0 < A)
     (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
@@ -77,7 +77,6 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -86,7 +85,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_scalar_bad_sequence_of_not_larger_ball
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ} {A : ℝ}
     (hnot : ¬ LargerBallScalarAt F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
@@ -101,7 +100,7 @@ theorem exists_scalar_bad_sequence_of_not_larger_ball
       (∀ i, ∀ s ∈ Icc ((t i : ℝ) / 2) (t i), delta s < alpha A s) ∧
       (∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory
         (t i) (p i) (r i)) ∧
-      (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ ballVolume
+      (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
         ((F.tower.history (idx i)).toHistory.stageMetric
           ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i)) ∧
       (∀ i, r i ≤ Real.sqrt (t i : ℝ) / ((i : ℝ) + 1)) ∧
@@ -119,7 +118,7 @@ theorem exists_scalar_bad_sequence_of_not_larger_ball
         2 * r ^ 2 < (t : ℝ) ∧
         (∀ s ∈ Icc ((t : ℝ) / 2) t, delta s < alpha A s) ∧
         hasSmallParabolicCurvature (F.tower.history n).toHistory t p r ∧
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
           ((F.tower.history n).toHistory.stageMetric
             ((F.tower.history n).toHistory.activeStage t) t) p r ∧
         r ≤ Real.sqrt (t : ℝ) / ((i : ℝ) + 1) ∧
@@ -163,9 +162,9 @@ theorem exists_scalar_bad_sequence_of_not_larger_ball
     hx, hbad, hratio, hescape⟩
 
 theorem exists_prepared_scalar_bad_sequence
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (S : History.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ}
     {A : ℝ} (hA : 0 < A) (hnot : ¬ LargerBallScalarAt F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
@@ -180,7 +179,7 @@ theorem exists_prepared_scalar_bad_sequence
       (∀ i, ∀ s ∈ Icc ((t i : ℝ) / 2) (t i), delta s < alpha A s) ∧
       (∀ i, hasSmallParabolicCurvature (F.tower.history (idx i)).toHistory
         (t i) (p i) (r i)) ∧
-      (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ ballVolume
+      (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
         ((F.tower.history (idx i)).toHistory.stageMetric
           ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i)) ∧
       (∀ i, r i ≤ Real.sqrt (t i : ℝ) / ((i : ℝ) + 1)) ∧

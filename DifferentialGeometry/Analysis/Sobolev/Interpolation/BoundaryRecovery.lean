@@ -243,7 +243,7 @@ theorem exists_thin_annulus_recovery_maps_in_compact_neighborhood
     ∃ (v : ℕ → ℂ → F) (Lv : ℕ → ℝ≥0),
       (∀ n, LipschitzWith (Lv n) (v n)) ∧
       (∀ n z, z ∈ closedBall (0 : ℂ) 1 → v n z = f (a n • z)) ∧
-      let u : ℕ → ℂ → F := fun n => periodicLoopCone p (hb n)
+      let u : ℕ → ℂ → F := fun n => Calculus.Interpolation.periodicLoopCone p (hb n)
       let W : ℕ → ℂ → F := fun n => attachThinAnnulus (u n) (v n) T 1 (1 - a n)
       (∀ n, ∃ L : ℝ≥0, LipschitzWith L (W n)) ∧
       (∀ n z, ‖z‖ ≤ a n → W n z = f z) ∧
@@ -254,16 +254,16 @@ theorem exists_thin_annulus_recovery_maps_in_compact_neighborhood
     have hh := hTU (hKU hy)
     rwa [hTK y hy] at hh
   choose v Lv hv hveq using fun n => exists_lipschitz_inner_disk_rescaling hfD (ha n).1 (ha n).2
-  let u : ℕ → ℂ → F := fun n => periodicLoopCone p (hb n)
+  let u : ℕ → ℂ → F := fun n => Calculus.Interpolation.periodicLoopCone p (hb n)
   let W : ℕ → ℂ → F := fun n => attachThinAnnulus (u n) (v n) T 1 (1 - a n)
   have hTLip : LipschitzWith LT T := lipschitzWith_of_nnNorm_fderiv_le hT hLT
   have hau (n : ℕ) : 0 < 1 - a n := sub_pos.mpr (ha n).2
   have hal (n : ℕ) : 1 - a n < 1 := by linarith [(ha n).1]
   have huLip (n : ℕ) : ∃ L : ℝ≥0, LipschitzWith L (u n) :=
-    exists_lipschitzWith_periodicLoopCone p (hb n) (hbLip n)
+    Calculus.Interpolation.exists_lipschitzWith_periodicLoopCone p (hb n) (hbLip n)
   have huK (n : ℕ) {z : ℂ} (hz : ‖z‖ = 1) : u n z ∈ K := by
     obtain ⟨t, rfl⟩ := exists_circle_phase hz
-    rw [show u n = periodicLoopCone p (hb n) from rfl, periodicLoopCone_boundary]
+    rw [show u n = Calculus.Interpolation.periodicLoopCone p (hb n) from rfl, Calculus.Interpolation.periodicLoopCone_boundary]
     exact hbK n t
   have hvK (n : ℕ) {z : ℂ} (hz : ‖z‖ ≤ 1) : v n z ∈ K := by
     rw [hveq n z (by simpa only [mem_closedBall, dist_zero_right] using hz)]
@@ -292,12 +292,12 @@ theorem exists_thin_annulus_recovery_maps_in_compact_neighborhood
     rw [show W n = attachThinAnnulus (u n) (v n) T 1 (1 - a n) from rfl,
       attachThinAnnulus_outer _ _ _ (hau n)
         (by simp only [norm_circleMap_zero, abs_one, le_refl])]
-    exact periodicLoopCone_boundary p (hb n) t
+    exact Calculus.Interpolation.periodicLoopCone_boundary p (hb n) t
   have husphere (ε : ℝ) (hε : 0 < ε) :
       ∀ᶠ n in atTop, ∀ z : ℂ, ‖z‖ = 1 → dist (u n z) (f z) < ε := by
     filter_upwards [(Metric.tendstoUniformly_iff.mp hblim) ε hε] with n hn z hz
     obtain ⟨t, rfl⟩ := exists_circle_phase hz
-    rw [show u n = periodicLoopCone p (hb n) from rfl, periodicLoopCone_boundary, dist_comm]
+    rw [show u n = Calculus.Interpolation.periodicLoopCone p (hb n) from rfl, Calculus.Interpolation.periodicLoopCone_boundary, dist_comm]
     exact hn t
   have hfuc : UniformContinuousOn f (closedBall (0 : ℂ) 1) :=
     (isCompact_closedBall (0 : ℂ) 1).uniformContinuousOn_of_continuous hf
@@ -386,7 +386,7 @@ theorem exists_thin_annulus_recovery_maps
     ∃ (v : ℕ → ℂ → F) (Lv : ℕ → ℝ≥0),
       (∀ n, LipschitzWith (Lv n) (v n)) ∧
       (∀ n z, z ∈ closedBall (0 : ℂ) 1 → v n z = f (a n • z)) ∧
-      let u : ℕ → ℂ → F := fun n => periodicLoopCone p (hb n)
+      let u : ℕ → ℂ → F := fun n => Calculus.Interpolation.periodicLoopCone p (hb n)
       let W : ℕ → ℂ → F := fun n => attachThinAnnulus (u n) (v n) T 1 (1 - a n)
       (∀ n, ∃ L : ℝ≥0, LipschitzWith L (W n)) ∧
       (∀ n z, ‖z‖ ≤ a n → W n z = f z) ∧
@@ -704,13 +704,13 @@ theorem exists_periodic_boundary_energy_recovery_in_compact_neighborhood
     exists_thin_annulus_recovery_maps_in_compact_neighborhood hK hU hKU
       f hf hfs hfK T hT hLT hfix hmap
       a ha01 halim b hbper Kb hb hbK hbconv (f 0)
-  let u := fun n => periodicLoopCone (f 0) (hbper n)
+  let u := fun n => Calculus.Interpolation.periodicLoopCone (f 0) (hbper n)
   let W := fun n => attachThinAnnulus (u n) (v n) T 1 (1 - a n)
   have huLip (n : ℕ) : ∃ L : ℝ≥0, LipschitzWith L (u n) :=
-    exists_lipschitzWith_periodicLoopCone (f 0) (hbper n) (hb n)
+    Calculus.Interpolation.exists_lipschitzWith_periodicLoopCone (f 0) (hbper n) (hb n)
   choose Ku hKu using huLip
   have huBoundary (n : ℕ) (t : ℝ) : u n (circleMap 0 1 (2 * Real.pi * t - Real.pi)) = b n t :=
-    periodicLoopCone_boundary _ _ _
+    Calculus.Interpolation.periodicLoopCone_boundary _ _ _
   have hvBoundary (n : ℕ) (t : ℝ) : v n (circleMap 0 1 (2 * Real.pi * t - Real.pi)) =
       f (circleMap 0 (a n) (2 * Real.pi * t - Real.pi)) := by
     rw [hveq n _ (by

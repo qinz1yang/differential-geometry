@@ -12,18 +12,18 @@ open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery (reserve_quality_of_same_prepared_class)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (reserve_quality_of_same_prepared_class)
 
 theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong.{u} ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : Surgery.ClosedBirthConstants,
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.LongTime.εStrong.{u} ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+      (∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
           ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ cMax : ℝ, 0 < cMax →
@@ -36,7 +36,7 @@ theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_marg
       base.prepared.HasReserveQuality Dstar εReserve ∧
       base.DistanceData Cdist ∧
       ∀ (request : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -67,7 +67,7 @@ theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_marg
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (request n (S.state n) (future n) (r n)).2.2.2) ∧
       Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
@@ -102,10 +102,10 @@ theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_marg
     analytic base hHistory hbaseQuality hDistance hRadius hFit request hrequest
 
 theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_margin :
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : Surgery.ClosedBirthConstants,
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+      (∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
           ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ cMax : ℝ, 0 < cMax →
@@ -117,7 +117,7 @@ theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_marg
       base.radius * Real.sqrt base.prepared.Qall ≤ 100 * cMax ∧
       base.DistanceData Cdist ∧
       ∀ (request : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -146,7 +146,7 @@ theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_marg
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (request n (S.state n) (future n) (r n)).2.2.2) ∧
       Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
@@ -170,10 +170,10 @@ theorem exists_prepared_spatial_quality_chains_from_initial_with_small_test_marg
   exact ⟨S, future, r, hChain⟩
 
 theorem exists_prepared_spatial_quality_chains_from_initial :
-    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : Surgery.ClosedBirthConstants,
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
+      (∀ (H : EventData.ObservedHistory.{u}) (_ : InitialIdentification P g H),
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
           ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
@@ -181,7 +181,7 @@ theorem exists_prepared_spatial_quality_chains_from_initial :
       HEq base.initial (InitialIdentification.atZero P g) ∧
       base.offset = 0 ∧ base.radius ≤ 1 ∧ base.DistanceData Cdist ∧
       ∀ (request : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -209,7 +209,7 @@ theorem exists_prepared_spatial_quality_chains_from_initial :
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (request n (S.state n) (future n) (r n)).2.2.2) ∧
       Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
@@ -230,4 +230,4 @@ theorem exists_prepared_spatial_quality_chains_from_initial :
     makeChain request hrequest
   exact ⟨S, future, r, hInitial, hDistance, hState, hQuarter, hRequest, hW⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

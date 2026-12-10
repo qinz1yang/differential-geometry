@@ -23,13 +23,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a b d t : ℝ}
 
 theorem tensorHsInclusion_tensorHeatSemigroupHs (hbd : d ≤ b) (ht : 0 < t)
-    (U : TensorHs g r s a) :
-    tensorHsInclusion hbd
+    (U : Spectral.Tensor.SobolevScale.TensorHs g r s a) :
+    Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion hbd
         (tensorHeatSemigroupHs (g := g) (r := r) (s := s) ht (a := a) (b := b) U) =
       tensorHeatSemigroupHs (g := g) (r := r) (s := s) ht (a := a) (b := d) U := by
-  apply TensorHs.ext
+  apply Spectral.Tensor.SobolevScale.TensorHs.ext
   funext i
-  rw [tensorHsInclusion_coeff_apply, tensorHeatSemigroupHs_coeff, tensorHeatSemigroupHs_coeff]
+  rw [Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, tensorHeatSemigroupHs_coeff, tensorHeatSemigroupHs_coeff]
 
 end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 end
@@ -39,10 +39,9 @@ noncomputable section
 open MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
@@ -54,17 +53,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup
 end
 
 noncomputable section
 open MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
@@ -77,22 +75,22 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem strongPair_deriv_coeff_eq_neg_lambda_mul
-    (u : timeH1 (TensorHs g r s a) T)
-    (U : timeL2 (TensorHs g r s (a + 2)) T)
+    (u : timeH1 (Tensor.SobolevScale.TensorHs g r s a) T)
+    (U : timeL2 (Tensor.SobolevScale.TensorHs g r s (a + 2)) T)
     (hU : timeL2Inclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U) :
     ∀ᵐ t ∂timeMeasure T, ∀ i,
-      (tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (u.deriv t) i =
+      (Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (u.deriv t) i =
         -TensorEigenIdx.lambda i *
-          (tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (u.toFun t) i := by
-  have hUae : (fun t => tensorHsInclusion (I := I) (M := M)
+          (Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (u.toFun t) i := by
+  have hUae : (fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
       (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith) (U t))
       =ᵐ[timeMeasure T] u.toFun := by
-    have h := (tensorHsInclusion (I := I) (M := M)
+    have h := (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
       (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)).coeFn_compLpL
       (p := 2) (μ := timeMeasure T) U
-    have hU' : (tensorHsInclusion (I := I) (M := M)
+    have hU' : (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
       (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)).compLpL
         2 (timeMeasure T) U = timeH1.toTimeL2 _ T u := hU
     rw [hU', timeH1.toTimeL2_apply] at h
@@ -100,19 +98,19 @@ theorem strongPair_deriv_coeff_eq_neg_lambda_mul
   have hderiv : (fun t => u.deriv t) =ᵐ[timeMeasure T]
       fun t => tensorScaleLaplacian (I := I) (M := M) a (U t) := by
     exact (Filter.EventuallyEq.of_eq
-      (congrArg (fun f : timeL2 (TensorHs g r s a) T =>
-        (f : ℝ → TensorHs g r s a)) heq)).trans
+      (congrArg (fun f : timeL2 (Tensor.SobolevScale.TensorHs g r s a) T =>
+        (f : ℝ → Tensor.SobolevScale.TensorHs g r s a)) heq)).trans
       (timeScaleLaplacian_coeFn (I := I) (M := M) (τ := a) U)
   filter_upwards [hderiv, hUae] with t ht hUt
   intro i
-  rw [tensorHsHilbertBasis_repr_apply_apply,
-    tensorHsHilbertBasis_repr_apply_apply, ht, tensorScaleLaplacian_coeff,
-    ← hUt, tensorHsInclusion_coeff_apply]
+  rw [Tensor.SobolevScale.Embedding.tensorHsHilbertBasis_repr_apply_apply,
+    Tensor.SobolevScale.Embedding.tensorHsHilbertBasis_repr_apply_apply, ht, tensorScaleLaplacian_coeff,
+    ← hUt, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
   ring
 
 theorem strongPair_toFun_eq_heatSemigroup
-    (u : timeH1 (TensorHs g r s a) T)
-    (U : timeL2 (TensorHs g r s (a + 2)) T)
+    (u : timeH1 (Tensor.SobolevScale.TensorHs g r s a) T)
+    (U : timeL2 (Tensor.SobolevScale.TensorHs g r s (a + 2)) T)
     (hU : timeL2Inclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
@@ -121,11 +119,11 @@ theorem strongPair_toFun_eq_heatSemigroup
   rw [tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
     (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) ht.1]
   exact strongSolution_eq_abstractSpectralSemigroup
-    (tensorHsHilbertBasis (g := g) (r := r) (s := s) a)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (g := g) (r := r) (s := s) a)
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) u
     (strongPair_deriv_coeff_eq_neg_lambda_mul u U hU heq) ht
 
-end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup
 end
 
 noncomputable section
@@ -133,9 +131,8 @@ open Set Filter MeasureTheory
 open scoped Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
@@ -148,13 +145,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem strongPair_tensorHeatSemigroupHs_inclusion
-    (u : timeH1 (TensorHs g r s a) T)
-    (U : timeL2 (TensorHs g r s (a + 2)) T)
+    (u : timeH1 (Tensor.SobolevScale.TensorHs g r s a) T)
+    (U : timeL2 (Tensor.SobolevScale.TensorHs g r s (a + 2)) T)
     (hU : timeL2Inclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
     {b t : ℝ} (hab : a ≤ b) (ht : 0 < t) (htT : t ≤ T) :
-    tensorHsInclusion hab
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion hab
         (tensorHeatSemigroupHs (g := g) (r := r) (s := s) ht
           (a := a) (b := b) u.initial) = u.toFun t := by
   rw [tensorHsInclusion_tensorHeatSemigroupHs,
@@ -162,33 +159,33 @@ theorem strongPair_tensorHeatSemigroupHs_inclusion
   exact (strongPair_toFun_eq_heatSemigroup u U hU heq ⟨ht.le, htT⟩).symm
 
 theorem strongPair_field_eq_heatSemigroup_ae
-    (u : timeH1 (TensorHs g r s a) T)
-    (U : timeL2 (TensorHs g r s (a + 2)) T)
+    (u : timeH1 (Tensor.SobolevScale.TensorHs g r s a) T)
+    (U : timeL2 (Tensor.SobolevScale.TensorHs g r s (a + 2)) T)
     (hU : timeL2Inclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U) :
     ∀ᵐ t ∂timeMeasure T, ∀ ht : 0 < t,
       U t = tensorHeatSemigroupHs (g := g) (r := r) (s := s) ht
         (a := a) (b := a + 2) u.initial := by
-  let x := strongCross U u hU
+  let x := QuasiLinear.strongCross U u hU
   filter_upwards [x.link, ae_restrict_mem measurableSet_Icc] with t hlink hmem ht
-  apply tensorHsInclusion_injective (show a ≤ a + 2 by linarith)
-  change tensorHsInclusion _ (U t) = _ at hlink ⊢
+  apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (show a ≤ a + 2 by linarith)
+  change Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion _ (U t) = _ at hlink ⊢
   rw [hlink]
   exact (strongPair_tensorHeatSemigroupHs_inclusion u U hU heq
     (show a ≤ a + 2 by linarith) ht hmem.2).symm
 
 theorem strongPair_exists_sobolev_smoothing
-    (u : timeH1 (TensorHs g r s a) T)
-    (U : timeL2 (TensorHs g r s (a + 2)) T)
+    (u : timeH1 (Tensor.SobolevScale.TensorHs g r s a) T)
+    (U : timeL2 (Tensor.SobolevScale.TensorHs g r s (a + 2)) T)
     (hU : timeL2Inclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
     {b t : ℝ} (hab : a ≤ b) (ht : 0 < t) (htT : t ≤ T) (ht1 : t ≤ 1) :
-    ∃ V : TensorHs g r s b,
+    ∃ V : Tensor.SobolevScale.TensorHs g r s b,
       V = tensorHeatSemigroupHs (g := g) (r := r) (s := s) ht
         (a := a) (b := b) u.initial ∧
-      tensorHsInclusion hab V = u.toFun t ∧
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion hab V = u.toFun t ∧
       ‖V‖ ≤ Real.sqrt (tensorSmoothingConst (b - a)) *
         t ^ (-((b - a) / 2)) * ‖u.initial‖ := by
   refine ⟨tensorHeatSemigroupHs ht u.initial, rfl,
@@ -198,8 +195,8 @@ theorem strongPair_exists_sobolev_smoothing
       (norm_nonneg _))
 
 theorem strongPair_hasDerivAt
-    (u : timeH1 (TensorHs g r s a) T)
-    (U : timeL2 (TensorHs g r s (a + 2)) T)
+    (u : timeH1 (Tensor.SobolevScale.TensorHs g r s a) T)
+    (U : timeL2 (Tensor.SobolevScale.TensorHs g r s (a + 2)) T)
     (hU : timeL2Inclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
@@ -214,5 +211,5 @@ theorem strongPair_hasDerivAt
   filter_upwards [Ioo_mem_nhds ht.1 ht.2] with q hq
   exact strongPair_toFun_eq_heatSemigroup u U hU heq ⟨hq.1.le, hq.2.le⟩
 
-end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup
 end

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Filter Topology Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 noncomputable def germComparisonAngle {X : Type*} [MetricSpace X]
     (κ : ℝ) (γ β : ℝ → X) : ℝ :=
@@ -125,4 +125,4 @@ theorem germComparisonAngle_IccExtend_backward
   intro t ht
   exact IccExtend_of_mem _ _ ⟨ht.1.le, ht.2⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

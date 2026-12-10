@@ -46,24 +46,24 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-abbrev AssociativeFlattening.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.ConnectedSum.AssociativeFlattening.E3 := EuclideanSpace ℝ (Fin 3)
 
-abbrev ModelSphere : Type := Metric.sphere (0 : AssociativeFlattening.E3) 1
+abbrev ModelSphere : Type := Metric.sphere (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1
 
 def modelSpherePoint : ModelSphere :=
   Classical.choice (nonempty_sphere_of_neZero (n := 3))
 
-private theorem ball_one_subset_closedBall_two {x : AssociativeFlattening.E3} (hx : x ∈ ball (0 : AssociativeFlattening.E3) 1) :
-    x ∈ closedBall (0 : AssociativeFlattening.E3) 2 :=
+private theorem ball_one_subset_closedBall_two {x : ThreeManifold.ConnectedSum.AssociativeFlattening.E3} (hx : x ∈ ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
+    x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2 :=
   closedBall_two_subset_iff' (Metric.ball_subset_closedBall hx)
 
-private theorem sphere_one_subset_closedBall_two {x : AssociativeFlattening.E3} (hx : x ∈ sphere (0 : AssociativeFlattening.E3) 1) :
-    x ∈ closedBall (0 : AssociativeFlattening.E3) 2 :=
+private theorem sphere_one_subset_closedBall_two {x : ThreeManifold.ConnectedSum.AssociativeFlattening.E3} (hx : x ∈ sphere (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
+    x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2 :=
   closedBall_two_subset_iff' (Metric.sphere_subset_closedBall hx)
 
 private theorem chart_sphere_not_mem_chart_ball {M : Type*} [TopologicalSpace M]
-    [ChartedSpace AssociativeFlattening.E3 M] (c : BallChart 3 (𝓡 3) M) {z : AssociativeFlattening.E3} (hz : z ∈ sphere (0 : AssociativeFlattening.E3) 1) :
-    c.chart z ∉ c.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+    [ChartedSpace ThreeManifold.ConnectedSum.AssociativeFlattening.E3 M] (c : BallChart 3 (𝓡 3) M) {z : ThreeManifold.ConnectedSum.AssociativeFlattening.E3} (hz : z ∈ sphere (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
+    c.chart z ∉ c.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   rintro ⟨w, hw, hweq⟩
   have hzw : w = z :=
     c.chart.toPartialEquiv.injOn (c.ball_subset_source hw) (c.sphere_subset_source hz) hweq
@@ -87,11 +87,11 @@ abbrev rightSum (Y Z : ConnectedClosedOrientedManifold.{u} 3)
 
 abbrev disjointInr (Y : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) : Prop :=
-  ∀ x ∈ closedBall (0 : AssociativeFlattening.E3) 2, dY'.chart x ∉ δ.chart '' closedBall (0 : AssociativeFlattening.E3) 1
+  ∀ x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2, dY'.chart x ∉ δ.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1
 
 abbrev disjointInl (Y : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) : Prop :=
-  ∀ x ∈ closedBall (0 : AssociativeFlattening.E3) 2, δ.chart x ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1
+  ∀ x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2, δ.chart x ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1
 
 def factorChartInr (X Y : ConnectedClosedOrientedManifold.{u} 3)
     (δ : OrientedBallChart Y.toClosedOrientedManifold)
@@ -102,8 +102,8 @@ def factorChartInr (X Y : ConnectedClosedOrientedManifold.{u} 3)
 private theorem factorChartInr_spec (X Y : ConnectedClosedOrientedManifold.{u} 3)
     (δ : OrientedBallChart Y.toClosedOrientedManifold)
     (dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
-    {x : AssociativeFlattening.E3} (hx : x ∈ closedBall (0 : AssociativeFlattening.E3) 2) :
-    ∃ hx' : dY'.chart x ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1,
+    {x : ThreeManifold.ConnectedSum.AssociativeFlattening.E3} (hx : x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2) :
+    ∃ hx' : dY'.chart x ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1,
       (factorChartInr X Y δ dY' h1).toBallChart.chart x =
         inr (orientedBallChart X).toBallChart δ.toBallChart
           boundaryAttachment.1.toHomeomorph ⟨dY'.chart x, hx'⟩ :=
@@ -120,8 +120,8 @@ def factorChartInl (Y Z : ConnectedClosedOrientedManifold.{u} 3)
 private theorem factorChartInl_spec (Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (dY' : OrientedBallChart Y.toClosedOrientedManifold)
     (δ : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
-    {x : AssociativeFlattening.E3} (hx : x ∈ closedBall (0 : AssociativeFlattening.E3) 2) :
-    ∃ hx' : δ.chart x ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1,
+    {x : ThreeManifold.ConnectedSum.AssociativeFlattening.E3} (hx : x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2) :
+    ∃ hx' : δ.chart x ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1,
       (factorChartInl Y Z dY' δ h2).toBallChart.chart x =
         inl dY'.toBallChart (orientedBallChart Z).toBallChart
           boundaryAttachment.1.toHomeomorph ⟨δ.chart x, hx'⟩ :=
@@ -140,9 +140,9 @@ abbrev rightQuot (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
 
 private theorem inr_mem_factorChartInr_punctured (X Y : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
-    {y : δ.Punctured} (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1) :
+    {y : δ.Punctured} (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     inr (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1.toHomeomorph y
-      ∉ (factorChartInr X Y δ dY' h1).toBallChart.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+      ∉ (factorChartInr X Y δ dY' h1).toBallChart.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1 (ball_one_subset_closedBall_two hw)
@@ -156,7 +156,7 @@ private theorem inl_mem_factorChartInr_punctured (X Y : ConnectedClosedOrientedM
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
     (h2 : disjointInl Y δ dY') {x : (orientedBallChart X).toBallChart.Punctured} :
     inl (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1.toHomeomorph x
-      ∉ (factorChartInr X Y δ dY' h1).toBallChart.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+      ∉ (factorChartInr X Y δ dY' h1).toBallChart.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1 (ball_one_subset_closedBall_two hw)
@@ -172,7 +172,7 @@ theorem inr_mem_factorChartInl_punctured (Y Z : ConnectedClosedOrientedManifold.
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
     (h2 : disjointInl Y δ dY') {z : (orientedBallChart Z).toBallChart.Punctured} :
     inr dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1.toHomeomorph z
-      ∉ (factorChartInl Y Z dY' δ h2).toBallChart.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+      ∉ (factorChartInl Y Z dY' δ h2).toBallChart.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hgw⟩ := factorChartInl_spec Y Z dY' δ h2 (ball_one_subset_closedBall_two hw)
@@ -185,9 +185,9 @@ theorem inr_mem_factorChartInl_punctured (Y Z : ConnectedClosedOrientedManifold.
 
 theorem inl_mem_factorChartInl_punctured (Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
-    {y : dY'.Punctured} (hy : (y : Y.Carrier) ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1) :
+    {y : dY'.Punctured} (hy : (y : Y.Carrier) ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     inl dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1.toHomeomorph y
-      ∉ (factorChartInl Y Z dY' δ h2).toBallChart.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+      ∉ (factorChartInl Y Z dY' δ h2).toBallChart.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hgw⟩ := factorChartInl_spec Y Z dY' δ h2 (ball_one_subset_closedBall_two hw)
@@ -199,7 +199,7 @@ theorem inl_mem_factorChartInl_punctured (Y Z : ConnectedClosedOrientedManifold.
 
 def yPartRight (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
-    (y : δ.Punctured) (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1) :
+    (y : δ.Punctured) (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     rightQuot X Y Z δ dY' h2 :=
   inr (orientedBallChart X).toBallChart (factorChartInl Y Z dY' δ h2).toBallChart
     boundaryAttachment.1.toHomeomorph
@@ -211,7 +211,7 @@ def yPartMap (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
     (y : δ.Punctured) : rightQuot X Y Z δ dY' h2 := by
   classical
-  exact if hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1
+  exact if hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1
     then yPartRight X Y Z δ dY' h2 y hy
     else inl (orientedBallChart X).toBallChart (factorChartInl Y Z dY' δ h2).toBallChart
       boundaryAttachment.1.toHomeomorph
@@ -219,7 +219,7 @@ def yPartMap (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
 
 private theorem yPartMap_of_mem (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
-    {y : δ.Punctured} (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1) :
+    {y : δ.Punctured} (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     yPartMap X Y Z δ dY' h2 y = yPartRight X Y Z δ dY' h2 y hy := dite_eq_left hy
 
 private theorem yPartMap_boundary (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
@@ -231,7 +231,7 @@ private theorem yPartMap_boundary (X Y Z : ConnectedClosedOrientedManifold.{u} 3
         ((orientedBallChart X).toBallChart.boundaryMap ζ) := by
   have hmem :
       ((δ.boundaryMap (boundaryAttachment.1.toHomeomorph ζ)) : Y.Carrier)
-        ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1 := fun h =>
+        ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := fun h =>
     h2 (boundaryAttachment.1.toHomeomorph ζ)
       (sphere_one_subset_closedBall_two (boundaryAttachment.1.toHomeomorph ζ).2)
       (image_mono ball_subset_closedBall h)
@@ -290,7 +290,7 @@ private theorem leftMap_inl (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
 
 private theorem leftMap_inr (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
-    {y : δ.Punctured} (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1) :
+    {y : δ.Punctured} (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     leftMap X Y Z δ dY' h2 (inr (orientedBallChart X).toBallChart δ.toBallChart
       boundaryAttachment.1.toHomeomorph y) = yPartRight X Y Z δ dY' h2 y hy :=
   yPartMap_of_mem X Y Z δ dY' h2 hy
@@ -326,16 +326,16 @@ theorem flattenFun_rel (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     simp only [flattenFun, Sum.elim_inl, Sum.elim_inr, Function.comp_apply]
     obtain ⟨hx, hfζ⟩ := factorChartInr_spec X Y δ dY' h1
       (sphere_one_subset_closedBall_two ζ.2)
-    have hmem : dY'.chart (ζ : AssociativeFlattening.E3) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1 :=
+    have hmem : dY'.chart (ζ : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 :=
       chart_sphere_not_mem_chart_ball dY'.toBallChart ζ.2
     have hleft : leftMap X Y Z δ dY' h2
         ((factorChartInr X Y δ dY' h1).toBallChart.boundaryMap ζ :
           (leftSum X Y δ).Carrier) =
-        yPartRight X Y Z δ dY' h2 ⟨dY'.chart (ζ : AssociativeFlattening.E3), hx⟩ hmem := by
+        yPartRight X Y Z δ dY' h2 ⟨dY'.chart (ζ : ThreeManifold.ConnectedSum.AssociativeFlattening.E3), hx⟩ hmem := by
       rw [show ((factorChartInr X Y δ dY' h1).toBallChart.boundaryMap ζ :
           (leftSum X Y δ).Carrier) =
           inr (orientedBallChart X).toBallChart δ.toBallChart
-            boundaryAttachment.1.toHomeomorph ⟨dY'.chart (ζ : AssociativeFlattening.E3), hx⟩ from hfζ]
+            boundaryAttachment.1.toHomeomorph ⟨dY'.chart (ζ : ThreeManifold.ConnectedSum.AssociativeFlattening.E3), hx⟩ from hfζ]
       exact leftMap_inr X Y Z δ dY' h2 hmem
     refine hleft.trans ?_
     refine congrArg (inr (orientedBallChart X).toBallChart
@@ -349,16 +349,16 @@ theorem flattenFun_rel (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     simp only [flattenFun, Sum.elim_inl, Sum.elim_inr, Function.comp_apply]
     obtain ⟨hx, hfζ⟩ := factorChartInr_spec X Y δ dY' h1
       (sphere_one_subset_closedBall_two ζ.2)
-    have hmem : dY'.chart (ζ : AssociativeFlattening.E3) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1 :=
+    have hmem : dY'.chart (ζ : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 :=
       chart_sphere_not_mem_chart_ball dY'.toBallChart ζ.2
     have hleft : leftMap X Y Z δ dY' h2
         ((factorChartInr X Y δ dY' h1).toBallChart.boundaryMap ζ :
           (leftSum X Y δ).Carrier) =
-        yPartRight X Y Z δ dY' h2 ⟨dY'.chart (ζ : AssociativeFlattening.E3), hx⟩ hmem := by
+        yPartRight X Y Z δ dY' h2 ⟨dY'.chart (ζ : ThreeManifold.ConnectedSum.AssociativeFlattening.E3), hx⟩ hmem := by
       rw [show ((factorChartInr X Y δ dY' h1).toBallChart.boundaryMap ζ :
           (leftSum X Y δ).Carrier) =
           inr (orientedBallChart X).toBallChart δ.toBallChart
-            boundaryAttachment.1.toHomeomorph ⟨dY'.chart (ζ : AssociativeFlattening.E3), hx⟩ from hfζ]
+            boundaryAttachment.1.toHomeomorph ⟨dY'.chart (ζ : ThreeManifold.ConnectedSum.AssociativeFlattening.E3), hx⟩ from hfζ]
       exact leftMap_inr X Y Z δ dY' h2 hmem
     refine ((congrArg (inr (orientedBallChart X).toBallChart
       (factorChartInl Y Z dY' δ h2).toBallChart boundaryAttachment.1.toHomeomorph)
@@ -394,7 +394,7 @@ private theorem flattenMap_inl_inl (X Y Z : ConnectedClosedOrientedManifold.{u} 
 private theorem flattenMap_inl_inr (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
     (h2 : disjointInl Y δ dY') (y : δ.Punctured)
-    (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1) :
+    (hy : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     flattenMap X Y Z δ dY' h1 h2
         (inl (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
           boundaryAttachment.1.toHomeomorph
@@ -437,7 +437,7 @@ private theorem flattenMap_inr (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
 private def xPartLeft (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
     (y : dY'.Punctured)
-    (hy : (y : Y.Carrier) ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1) :
+    (hy : (y : Y.Carrier) ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     leftQuot X Y Z δ dY' h1 :=
   inl (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
     boundaryAttachment.1.toHomeomorph
@@ -449,7 +449,7 @@ private def xPartMap (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
     (y : dY'.Punctured) : leftQuot X Y Z δ dY' h1 := by
   classical
-  exact if hy : (y : Y.Carrier) ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1 then xPartLeft X Y Z δ dY' h1 y hy
+  exact if hy : (y : Y.Carrier) ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 then xPartLeft X Y Z δ dY' h1 y hy
     else inl (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
       boundaryAttachment.1.toHomeomorph
       ((factorChartInr X Y δ dY' h1).toBallChart.boundaryMap modelSpherePoint)
@@ -457,7 +457,7 @@ private def xPartMap (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
 private theorem xPartMap_of_mem (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
     {y : dY'.Punctured}
-    (hy : (y : Y.Carrier) ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1) :
+    (hy : (y : Y.Carrier) ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     xPartMap X Y Z δ dY' h1 y = xPartLeft X Y Z δ dY' h1 y hy := dite_eq_left hy
 
 private theorem xPartMap_boundary (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
@@ -467,7 +467,7 @@ private theorem xPartMap_boundary (X Y Z : ConnectedClosedOrientedManifold.{u} 3
       inr (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
         boundaryAttachment.1.toHomeomorph
         ((orientedBallChart Z).toBallChart.boundaryMap (boundaryAttachment.1.toHomeomorph ζ)) := by
-  have hmem : ((dY'.boundaryMap ζ) : Y.Carrier) ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1 := fun h =>
+  have hmem : ((dY'.boundaryMap ζ) : Y.Carrier) ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := fun h =>
     h1 ζ (sphere_one_subset_closedBall_two ζ.2) (image_mono ball_subset_closedBall h)
   rw [xPartMap_of_mem X Y Z δ dY' h1 hmem, xPartLeft]
   obtain ⟨hx, hfζ⟩ := factorChartInr_spec X Y δ dY' h1 (sphere_one_subset_closedBall_two ζ.2)
@@ -481,7 +481,7 @@ private theorem xPartMap_boundary (X Y Z : ConnectedClosedOrientedManifold.{u} 3
     (factorChartInr X Y δ dY' h1).toBallChart.chart ζ
   rw [show (factorChartInr X Y δ dY' h1).toBallChart.chart ζ =
       inr (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1.toHomeomorph
-        ⟨dY'.chart (ζ : AssociativeFlattening.E3), hx⟩ from hfζ]
+        ⟨dY'.chart (ζ : ThreeManifold.ConnectedSum.AssociativeFlattening.E3), hx⟩ from hfζ]
   exact congrArg (inr (orientedBallChart X).toBallChart δ.toBallChart
     boundaryAttachment.1.toHomeomorph) (Subtype.ext rfl)
 
@@ -545,7 +545,7 @@ private theorem flattenInvFun_rel (X Y Z : ConnectedClosedOrientedManifold.{u} 3
     simp only [flattenInvFun, Sum.elim_inl, Sum.elim_inr, Function.comp_apply]
     obtain ⟨hx, hgx⟩ := factorChartInl_spec Y Z dY' δ h2
       (sphere_one_subset_closedBall_two (boundaryAttachment.1.toHomeomorph ζ).2)
-    have hmem : δ.chart (boundaryAttachment.1.toHomeomorph ζ) ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1 :=
+    have hmem : δ.chart (boundaryAttachment.1.toHomeomorph ζ) ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 :=
       chart_sphere_not_mem_chart_ball δ.toBallChart (boundaryAttachment.1.toHomeomorph ζ).2
     have hq : ((factorChartInl Y Z dY' δ h2).toBallChart.boundaryMap
         (boundaryAttachment.1.toHomeomorph ζ) : (rightSum Y Z dY').Carrier) =
@@ -564,7 +564,7 @@ private theorem flattenInvFun_rel (X Y Z : ConnectedClosedOrientedManifold.{u} 3
     simp only [flattenInvFun, Sum.elim_inl, Sum.elim_inr, Function.comp_apply]
     obtain ⟨hx, hgx⟩ := factorChartInl_spec Y Z dY' δ h2
       (sphere_one_subset_closedBall_two (boundaryAttachment.1.toHomeomorph ζ).2)
-    have hmem : δ.chart (boundaryAttachment.1.toHomeomorph ζ) ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1 :=
+    have hmem : δ.chart (boundaryAttachment.1.toHomeomorph ζ) ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 :=
       chart_sphere_not_mem_chart_ball δ.toBallChart (boundaryAttachment.1.toHomeomorph ζ).2
     have hq : ((factorChartInl Y Z dY' δ h2).toBallChart.boundaryMap
         (boundaryAttachment.1.toHomeomorph ζ) : (rightSum Y Z dY').Carrier) =
@@ -641,7 +641,7 @@ private theorem flattenInv_flattenMap (X Y Z : ConnectedClosedOrientedManifold.{
               boundaryAttachment.1.toHomeomorph x,
               inl_mem_factorChartInr_punctured X Y δ dY' h1 h2⟩
         rw [flattenMap_inl_inl, flattenInv_inl]
-      · have hy' : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+      · have hy' : (y : Y.Carrier) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
           intro hmem
           obtain ⟨w, hw, hwe⟩ := hmem
           obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
@@ -651,7 +651,7 @@ private theorem flattenInv_flattenMap (X Y Z : ConnectedClosedOrientedManifold.{
             boundaryAttachment.1.toHomeomorph) (Subtype.ext hwe)).trans hy)
         have hy_mem : inr (orientedBallChart X).toBallChart δ.toBallChart
             boundaryAttachment.1.toHomeomorph y
-            ∉ (factorChartInr X Y δ dY' h1).toBallChart.chart '' ball (0 : AssociativeFlattening.E3) 1 :=
+            ∉ (factorChartInr X Y δ dY' h1).toBallChart.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 :=
           inr_mem_factorChartInr_punctured X Y δ dY' h1 hy'
         have hpt : p = ⟨inr (orientedBallChart X).toBallChart δ.toBallChart
             boundaryAttachment.1.toHomeomorph y, hy_mem⟩ := (Subtype.ext hy).symm
@@ -707,7 +707,7 @@ private theorem flattenMap_flattenInv (X Y Z : ConnectedClosedOrientedManifold.{
       obtain ⟨y, hy⟩ | ⟨z, hz⟩ :=
         jointly_surjective dY'.toBallChart (orientedBallChart Z).toBallChart
           boundaryAttachment.1.toHomeomorph (q : (rightSum Y Z dY').Carrier)
-      · have hyδ : (y : Y.Carrier) ∉ δ.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+      · have hyδ : (y : Y.Carrier) ∉ δ.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
           intro hmem
           obtain ⟨w, hw, hwe⟩ := hmem
           obtain ⟨hw', hgw⟩ := factorChartInl_spec Y Z dY' δ h2
@@ -717,7 +717,7 @@ private theorem flattenMap_flattenInv (X Y Z : ConnectedClosedOrientedManifold.{
             boundaryAttachment.1.toHomeomorph) (Subtype.ext hwe)).trans hy)
         have hy_mem : inl dY'.toBallChart (orientedBallChart Z).toBallChart
             boundaryAttachment.1.toHomeomorph y
-            ∉ (factorChartInl Y Z dY' δ h2).toBallChart.chart '' ball (0 : AssociativeFlattening.E3) 1 :=
+            ∉ (factorChartInl Y Z dY' δ h2).toBallChart.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 :=
           inl_mem_factorChartInl_punctured Y Z δ dY' h2 hyδ
         have hq : q = ⟨inl dY'.toBallChart (orientedBallChart Z).toBallChart
             boundaryAttachment.1.toHomeomorph y, hy_mem⟩ := Subtype.ext hy.symm
@@ -745,8 +745,8 @@ private theorem flattenMap_flattenInv (X Y Z : ConnectedClosedOrientedManifold.{
 def ConnectedSumFlatteningIsoCanonical : Prop :=
   ∀ (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold)
-    (h1 : ∀ x ∈ closedBall (0 : AssociativeFlattening.E3) 2, dY'.chart x ∉ δ.chart '' closedBall (0 : AssociativeFlattening.E3) 1)
-    (h2 : ∀ x ∈ closedBall (0 : AssociativeFlattening.E3) 2, δ.chart x ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1),
+    (h1 : ∀ x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2, dY'.chart x ∉ δ.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1)
+    (h2 : ∀ x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2, δ.chart x ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1),
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (smoothConnectedSum (leftSum X Y δ) Z (factorChartInr X Y δ dY' h1)
         (orientedBallChart Z) boundaryAttachment
@@ -798,8 +798,8 @@ theorem connectedSumFlatteningIsoCanonical_of_flatteningIso
 
 def connectedSumFlatteningMap (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold)
-    (h1 : ∀ x ∈ closedBall (0 : AssociativeFlattening.E3) 2, dY'.chart x ∉ δ.chart '' closedBall (0 : AssociativeFlattening.E3) 1)
-    (h2 : ∀ x ∈ closedBall (0 : AssociativeFlattening.E3) 2, δ.chart x ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1) :
+    (h1 : ∀ x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2, dY'.chart x ∉ δ.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1)
+    (h2 : ∀ x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2, δ.chart x ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     (smoothConnectedSum (leftSum X Y δ) Z (factorChartInr X Y δ dY' h1)
         (orientedBallChart Z) boundaryAttachment
         ).toConnectedClosedOrientedManifold.Carrier →
@@ -810,8 +810,8 @@ def connectedSumFlatteningMap (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
 
 theorem connectedSumFlatteningMap_bijective (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold)
-    (h1 : ∀ x ∈ closedBall (0 : AssociativeFlattening.E3) 2, dY'.chart x ∉ δ.chart '' closedBall (0 : AssociativeFlattening.E3) 1)
-    (h2 : ∀ x ∈ closedBall (0 : AssociativeFlattening.E3) 2, δ.chart x ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1) :
+    (h1 : ∀ x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2, dY'.chart x ∉ δ.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1)
+    (h2 : ∀ x ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2, δ.chart x ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     Function.Bijective (connectedSumFlatteningMap X Y Z δ dY' h1 h2) := by
   refine ⟨fun a b hab => ?_, fun b => ⟨flattenInv X Y Z δ dY' h1 h2 b, ?_⟩⟩
   · have hab' : flattenMap X Y Z δ dY' h1 h2 a = flattenMap X Y Z δ dY' h1 h2 b := hab
@@ -832,7 +832,7 @@ private theorem inl_notMem_fChart_closedBall (X Y : ConnectedClosedOrientedManif
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
     (h2 : disjointInl Y δ dY') {p : (orientedBallChart X).toBallChart.Punctured} :
     inl (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1.toHomeomorph p
-      ∉ (fChart X Y δ dY' h1).chart '' closedBall (0 : AssociativeFlattening.E3) 1 := by
+      ∉ (fChart X Y δ dY' h1).chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
@@ -847,9 +847,9 @@ private theorem inl_notMem_fChart_closedBall (X Y : ConnectedClosedOrientedManif
 private theorem inr_interiorToPunctured_notMem_fChart_closedBall
     (X Y : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
-    {y : δ.interior} (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1) :
+    {y : δ.interior} (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     inr (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1.toHomeomorph
-      (δ.interiorToPunctured y) ∉ (fChart X Y δ dY' h1).chart '' closedBall (0 : AssociativeFlattening.E3) 1 := by
+      (δ.interiorToPunctured y) ∉ (fChart X Y δ dY' h1).chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
@@ -866,7 +866,7 @@ private theorem inr_interiorToPunctured_notMem_gChart_closedBall
     (h2 : disjointInl Y δ dY')
     {z : (orientedBallChart Z).toBallChart.Punctured} :
     inr dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1.toHomeomorph z
-      ∉ (gChart Y Z δ dY' h2).chart '' closedBall (0 : AssociativeFlattening.E3) 1 := by
+      ∉ (gChart Y Z δ dY' h2).chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hgw⟩ := factorChartInl_spec Y Z dY' δ h2
@@ -879,9 +879,9 @@ private theorem inr_interiorToPunctured_notMem_gChart_closedBall
 private theorem inr_notMem_fChart_closedBall_of_notMem_chart
     (X Y : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h1 : disjointInr Y δ dY')
-    {y : δ.Punctured} (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1) :
+    {y : δ.Punctured} (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     inr (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1.toHomeomorph y
-      ∉ (fChart X Y δ dY' h1).chart '' closedBall (0 : AssociativeFlattening.E3) 1 := by
+      ∉ (fChart X Y δ dY' h1).chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
@@ -895,9 +895,9 @@ private theorem inr_notMem_fChart_closedBall_of_notMem_chart
 private theorem inl_notMem_gChart_closedBall_of_notMem_chart
     (Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
-    {q : dY'.Punctured} (hq : (q : Y.Carrier) ∉ δ.chart '' closedBall (0 : AssociativeFlattening.E3) 1) :
+    {q : dY'.Punctured} (hq : (q : Y.Carrier) ∉ δ.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     inl dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1.toHomeomorph q
-      ∉ (gChart Y Z δ dY' h2).chart '' closedBall (0 : AssociativeFlattening.E3) 1 := by
+      ∉ (gChart Y Z δ dY' h2).chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hgw⟩ := factorChartInl_spec Y Z dY' δ h2
@@ -909,8 +909,8 @@ private theorem inl_notMem_gChart_closedBall_of_notMem_chart
   exact hq ⟨w, hw, congrArg Subtype.val hinj⟩
 
 private theorem chart_smul_sphere_notMem_chart_ball {M : Type*} [TopologicalSpace M]
-    [ChartedSpace AssociativeFlattening.E3 M] (c : BallChart 3 (𝓡 3) M) {z : AssociativeFlattening.E3} (hz : z ∈ sphere (0 : AssociativeFlattening.E3) 1)
-    {r : ℝ} (hr1 : 1 ≤ r) (hr2 : r ≤ 2) : c.chart (r • z) ∉ c.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+    [ChartedSpace ThreeManifold.ConnectedSum.AssociativeFlattening.E3 M] (c : BallChart 3 (𝓡 3) M) {z : ThreeManifold.ConnectedSum.AssociativeFlattening.E3} (hz : z ∈ sphere (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1)
+    {r : ℝ} (hr1 : 1 ≤ r) (hr2 : r ≤ 2) : c.chart (r • z) ∉ c.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   rintro ⟨w, hw, hweq⟩
   have hsrc : r • z ∈ c.chart.source := by
     refine mem_chart_source_of_norm_le_two c ?_
@@ -924,13 +924,13 @@ private theorem chart_smul_sphere_notMem_chart_ball {M : Type*} [TopologicalSpac
     (mem_sphere_zero_iff_norm).mp hz, mul_one] at hw1
   linarith
 
-private theorem norm_radial_of_mem_sphere {z : AssociativeFlattening.E3} (hz : z ∈ sphere (0 : AssociativeFlattening.E3) 1) {r : ℝ}
+private theorem norm_radial_of_mem_sphere {z : ThreeManifold.ConnectedSum.AssociativeFlattening.E3} (hz : z ∈ sphere (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) {r : ℝ}
     (hr0 : 0 ≤ r) : ‖r • z‖ = r := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0, (mem_sphere_zero_iff_norm).mp hz, mul_one]
 
 private def chartClosedBallCompl (Y : ConnectedClosedOrientedManifold.{u} 3)
     (dY' : OrientedBallChart Y.toClosedOrientedManifold) : TopologicalSpace.Opens Y.Carrier :=
-  ⟨(dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1)ᶜ, dY'.isCompact_closedBall_image.isClosed.isOpen_compl⟩
+  ⟨(dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1)ᶜ, dY'.isCompact_closedBall_image.isClosed.isOpen_compl⟩
 
 private def goodInterior (Y : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) : TopologicalSpace.Opens δ.interior :=
@@ -939,14 +939,14 @@ private def goodInterior (Y : ConnectedClosedOrientedManifold.{u} 3)
 
 private def yPartInterior (Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
-    (y : δ.interior) (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1) :
+    (y : δ.interior) (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     (gChart Y Z δ dY' h2).interior :=
   let qI : dY'.interior :=
     ⟨δ.interiorToPunctured y, show ((δ.interiorToPunctured y : δ.Punctured) : Y.Carrier)
-      ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1 from hy⟩
+      ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 from hy⟩
   let qP : dY'.Punctured :=
     ⟨δ.interiorToPunctured y, fun h => hy (show ((δ.interiorToPunctured y : δ.Punctured)
-        : Y.Carrier) ∈ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1
+        : Y.Carrier) ∈ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1
         from image_mono Metric.ball_subset_closedBall h)⟩
   ⟨interiorLeft dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1 qI,
     inl_notMem_gChart_closedBall_of_notMem_chart Y Z δ dY' h2 (q := qP) y.2⟩
@@ -962,14 +962,14 @@ private theorem leftMap_interiorLeft (X Y Z : ConnectedClosedOrientedManifold.{u
 
 private theorem leftMap_interiorRight (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
     (δ dY' : OrientedBallChart Y.toClosedOrientedManifold) (h2 : disjointInl Y δ dY')
-    (y : δ.interior) (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1) :
+    (y : δ.interior) (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     leftMap X Y Z δ dY' h2
         (interiorRight (orientedBallChart X).toBallChart δ.toBallChart
           boundaryAttachment.1 y) =
       interiorRight (orientedBallChart X).toBallChart (gChart Y Z δ dY' h2) boundaryAttachment.1
         (yPartInterior Y Z δ dY' h2 y hy) := by
   have hmem : ((δ.interiorToPunctured y : δ.Punctured) : Y.Carrier)
-      ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1 := fun h =>
+      ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := fun h =>
     hy (image_mono Metric.ball_subset_closedBall h)
   rw [show leftMap X Y Z δ dY' h2
       (interiorRight (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1 y)
@@ -997,12 +997,12 @@ private theorem leftMap_collarMap (X Y Z : ConnectedClosedOrientedManifold.{u} 3
       collarMap_of_neg (orientedBallChart X).toBallChart (gChart Y Z δ dY' h2)
         boundaryAttachment.1 q ht]
     have hmem : ((δ.radialMap (boundaryAttachment.1.toHomeomorph q.1) (1 - (q.2 : ℝ)) hrad
-        : δ.Punctured) : Y.Carrier) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
+        : δ.Punctured) : Y.Carrier) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
       intro h
       obtain ⟨w, hw, hwe⟩ := h
       have hx2 : (1 - (q.2 : ℝ)) ≤ 2 := hrad.2
       have hpos : (0 : ℝ) ≤ 1 - (q.2 : ℝ) := by linarith [q.2.2]
-      refine h2 ((1 - (q.2 : ℝ)) • (boundaryAttachment.1.toHomeomorph q.1 : AssociativeFlattening.E3))
+      refine h2 ((1 - (q.2 : ℝ)) • (boundaryAttachment.1.toHomeomorph q.1 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3))
         (by
           rw [Metric.mem_closedBall, dist_zero_right,
             norm_radial_of_mem_sphere (boundaryAttachment.1.toHomeomorph q.1).2 hpos]
@@ -1017,8 +1017,8 @@ private theorem leftMap_collarMap (X Y Z : ConnectedClosedOrientedManifold.{u} 3
     rw [yPartMap_of_mem X Y Z δ dY' h2 hmem, yPartRight]
     refine congrArg (inr (orientedBallChart X).toBallChart (gChart Y Z δ dY' h2)
       boundaryAttachment.1.toHomeomorph) (Subtype.ext ?_)
-    have hbound : (1 - (q.2 : ℝ)) • (boundaryAttachment.1.toHomeomorph q.1 : AssociativeFlattening.E3)
-        ∈ closedBall (0 : AssociativeFlattening.E3) 2 := by
+    have hbound : (1 - (q.2 : ℝ)) • (boundaryAttachment.1.toHomeomorph q.1 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3)
+        ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2 := by
       have hpos : (0 : ℝ) ≤ 1 - (q.2 : ℝ) := by linarith [q.2.2]
       rw [Metric.mem_closedBall, dist_zero_right,
         norm_radial_of_mem_sphere (boundaryAttachment.1.toHomeomorph q.1).2 hpos]
@@ -1069,7 +1069,7 @@ private theorem collarMap_mem_gChart_interior {Y Z : ConnectedClosedOrientedMani
     have hr2 : 1 + (p.2 : ℝ) ≤ 2 := by
       have h := p.2.2.2
       linarith
-    have hmem : (1 + (p.2 : ℝ)) • (p.1 : AssociativeFlattening.E3) ∈ closedBall (0 : AssociativeFlattening.E3) 2 := by
+    have hmem : (1 + (p.2 : ℝ)) • (p.1 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2 := by
       rw [Metric.mem_closedBall, dist_zero_right,
         norm_radial_of_mem_sphere p.1.2 (by linarith)]
       exact hr2
@@ -1091,7 +1091,7 @@ private theorem flattenMap_collarMap (X Y Z : ConnectedClosedOrientedManifold.{u
   · have hr2 : 1 + (p.2 : ℝ) ≤ 2 := by
       have h := p.2.2.2
       linarith
-    have hmem : (1 + (p.2 : ℝ)) • (p.1 : AssociativeFlattening.E3) ∈ closedBall (0 : AssociativeFlattening.E3) 2 := by
+    have hmem : (1 + (p.2 : ℝ)) • (p.1 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) ∈ closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 2 := by
       rw [Metric.mem_closedBall, dist_zero_right,
         norm_radial_of_mem_sphere p.1.2 (by linarith)]
       exact hr2
@@ -1113,20 +1113,20 @@ private theorem flattenMap_collarMap (X Y Z : ConnectedClosedOrientedManifold.{u
       boundaryAttachment.1 p ht]
     have hr1 : 1 ≤ 1 + (p.2 : ℝ) := by linarith
     obtain ⟨hx', hfx⟩ := factorChartInr_spec X Y δ dY' h1 hmem
-    have hy : dY'.chart ((1 + (p.2 : ℝ)) • (p.1 : AssociativeFlattening.E3)) ∉ dY'.chart '' ball (0 : AssociativeFlattening.E3) 1 :=
+    have hy : dY'.chart ((1 + (p.2 : ℝ)) • (p.1 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3)) ∉ dY'.chart '' ball (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 :=
       chart_smul_sphere_notMem_chart_ball dY'.toBallChart p.1.2 hr1 hr2
     rw [show (fChart X Y δ dY' h1).radialMap p.1 (1 + (p.2 : ℝ))
           (by
             have hr := collar_left_radius p.2 ht
             exact ⟨hr.1, le_trans (le_of_lt hr.2) (by norm_num)⟩) =
         ⟨inr (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1.toHomeomorph
-          ⟨dY'.chart ((1 + (p.2 : ℝ)) • (p.1 : AssociativeFlattening.E3)), hx'⟩,
+          ⟨dY'.chart ((1 + (p.2 : ℝ)) • (p.1 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3)), hx'⟩,
           inr_mem_factorChartInr_punctured X Y δ dY' h1 hy⟩ from Subtype.ext hfx]
     change leftMap X Y Z δ dY' h2
         (inr (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1.toHomeomorph
-          ⟨dY'.chart ((1 + (p.2 : ℝ)) • (p.1 : AssociativeFlattening.E3)), hx'⟩) = _
+          ⟨dY'.chart ((1 + (p.2 : ℝ)) • (p.1 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3)), hx'⟩) = _
     rw [leftMap_inr X Y Z δ dY' h2
-        (y := ⟨dY'.chart ((1 + (p.2 : ℝ)) • (p.1 : AssociativeFlattening.E3)), hx'⟩) hy,
+        (y := ⟨dY'.chart ((1 + (p.2 : ℝ)) • (p.1 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3)), hx'⟩) hy,
       yPartRight]
     refine congrArg (inr (orientedBallChart X).toBallChart (gChart Y Z δ dY' h2)
       boundaryAttachment.1.toHomeomorph) (Subtype.ext ?_)
@@ -1161,7 +1161,7 @@ variable (X Y Z : ConnectedClosedOrientedManifold.{u} 3)
   (δ dY' : OrientedBallChart Y.toClosedOrientedManifold)
   (h1 : disjointInr Y δ dY') (h2 : disjointInl Y δ dY')
 
-local instance : ChartedSpace AssociativeFlattening.E3
+local instance : ChartedSpace ThreeManifold.ConnectedSum.AssociativeFlattening.E3
     (ConnectedSumQuotient (orientedBallChart X).toBallChart δ.toBallChart
       boundaryAttachment.1.toHomeomorph) :=
   (smoothConnectedSum X Y (orientedBallChart X) δ boundaryAttachment).charts
@@ -1171,7 +1171,7 @@ local instance : IsManifold (𝓡 3) ∞
       boundaryAttachment.1.toHomeomorph) :=
   (smoothConnectedSum X Y (orientedBallChart X) δ boundaryAttachment).smooth
 
-local instance : ChartedSpace AssociativeFlattening.E3 (rightQuot X Y Z δ dY' h2) :=
+local instance : ChartedSpace ThreeManifold.ConnectedSum.AssociativeFlattening.E3 (rightQuot X Y Z δ dY' h2) :=
   (smoothConnectedSum X (rightSum Y Z dY') (orientedBallChart X)
     (factorChartInl Y Z dY' δ h2) boundaryAttachment).charts
 
@@ -1179,7 +1179,7 @@ local instance : IsManifold (𝓡 3) ∞ (rightQuot X Y Z δ dY' h2) :=
   (smoothConnectedSum X (rightSum Y Z dY') (orientedBallChart X)
     (factorChartInl Y Z dY' δ h2) boundaryAttachment).smooth
 
-local instance : ChartedSpace AssociativeFlattening.E3
+local instance : ChartedSpace ThreeManifold.ConnectedSum.AssociativeFlattening.E3
     (ConnectedSumQuotient dY'.toBallChart (orientedBallChart Z).toBallChart
       boundaryAttachment.1.toHomeomorph) :=
   (smoothConnectedSum Y Z dY' (orientedBallChart Z) boundaryAttachment).charts
@@ -1189,7 +1189,7 @@ local instance : IsManifold (𝓡 3) ∞
       boundaryAttachment.1.toHomeomorph) :=
   (smoothConnectedSum Y Z dY' (orientedBallChart Z) boundaryAttachment).smooth
 
-local instance : ChartedSpace AssociativeFlattening.E3
+local instance : ChartedSpace ThreeManifold.ConnectedSum.AssociativeFlattening.E3
     (ConnectedSumQuotient (factorChartInr X Y δ dY' h1).toBallChart
       (orientedBallChart Z).toBallChart boundaryAttachment.1.toHomeomorph) :=
   (smoothConnectedSum (leftSum X Y δ) Z (factorChartInr X Y δ dY' h1)
@@ -1205,7 +1205,7 @@ private theorem interiorRight_notMem_dY'_closedBall_of_mem_fInterior
     {y : δ.interior}
     (hy : interiorRight (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1 y
       ∈ (fChart X Y δ dY' h1).interior) :
-    (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1 := by
+    (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1 := by
   intro hmem
   obtain ⟨w, hw, hwe⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
@@ -1271,7 +1271,7 @@ private theorem isLocalDiffeomorphAt_leftMap_of_interiorLeft
       (fun z => leftMap X Y Z δ dY' h2
         (interiorLeft (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1 z))
       x :=
-    IsLocalDiffeomorphAt.of_eventuallyEq
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (Filter.Eventually.of_forall fun z => leftMap_interiorLeft X Y Z δ dY' h2 z)
       ((smoothConnectedSum X (rightSum Y Z dY') (orientedBallChart X)
         (factorChartInl Y Z dY' δ h2) boundaryAttachment).interiorLeft_localDiffeomorph x)
@@ -1291,7 +1291,7 @@ private theorem isLocalDiffeomorphAt_leftMap_of_collarMap
       (fun q => leftMap X Y Z δ dY' h2
         (collarMap (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1 q))
       p :=
-    IsLocalDiffeomorphAt.of_eventuallyEq
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (Filter.Eventually.of_forall fun q => leftMap_collarMap X Y Z δ dY' h2 q)
       ((smoothConnectedSum X (rightSum Y Z dY') (orientedBallChart X)
         (factorChartInl Y Z dY' δ h2) boundaryAttachment).collar_localDiffeomorph p)
@@ -1304,14 +1304,14 @@ private theorem isLocalDiffeomorphAt_leftMap_of_collarMap
     (g := leftMap X Y Z δ dY' h2) hcomp hf
 
 private theorem isLocalDiffeomorphAt_leftMap_of_interiorRight
-    {y : δ.interior} (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : AssociativeFlattening.E3) 1) :
+    {y : δ.interior} (hy : (y : Y.Carrier) ∉ dY'.chart '' closedBall (0 : ThreeManifold.ConnectedSum.AssociativeFlattening.E3) 1) :
     IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (leftMap X Y Z δ dY' h2)
       (interiorRight (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1 y) := by
   have hcomp : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
       (fun v : goodInterior Y δ dY' => leftMap X Y Z δ dY' h2
         (interiorRight (orientedBallChart X).toBallChart δ.toBallChart boundaryAttachment.1
           (v : δ.interior))) (⟨y, hy⟩ : goodInterior Y δ dY') :=
-    IsLocalDiffeomorphAt.of_eventuallyEq
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (Filter.Eventually.of_forall fun v => leftMap_interiorRight_good X Y Z δ dY' h2 v)
       (isLocalDiffeomorph_yPartInteriorMap X Y Z δ dY' h2 (⟨y, hy⟩ : goodInterior Y δ dY'))
   have hf : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
@@ -1368,7 +1368,7 @@ private theorem isLocalDiffeomorph_flattenMap :
   rcases interior_collar_cover (factorChartInr X Y δ dY' h1).toBallChart
     (orientedBallChart Z).toBallChart boundaryAttachment.1 z with ⟨u, rfl⟩ | ⟨v, rfl⟩ | ⟨p, rfl⟩
   · have hgf :=
-      IsLocalDiffeomorphAt.of_eventuallyEq
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.Eventually.of_forall fun w => flattenMap_interiorLeft X Y Z δ dY' h1 h2 w)
         ((isLocalDiffeomorph_leftMap_of_mem_fInterior X Y Z δ dY' h1 h2) u)
     exact isLocalDiffeomorphAt_of_comp (I := 𝓡 3) (J := 𝓡 3) (K := 𝓡 3)
@@ -1389,7 +1389,7 @@ private theorem isLocalDiffeomorph_flattenMap :
     have hcomp :=
       isLocalDiffeomorph_comp (I := 𝓡 3) (J := 𝓡 3) (K := 𝓡 3) hRr hcod
     have hgf :=
-      IsLocalDiffeomorphAt.of_eventuallyEq
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.Eventually.of_forall fun w => flattenMap_interiorRight X Y Z δ dY' h1 h2 w)
         (hcomp v)
     exact isLocalDiffeomorphAt_of_comp (I := 𝓡 3) (J := 𝓡 3) (K := 𝓡 3)
@@ -1408,7 +1408,7 @@ private theorem isLocalDiffeomorph_flattenMap :
       isLocalDiffeomorph_comp (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) (J := 𝓡 3) (K := 𝓡 3)
         hRr hcod
     have hgf :=
-      IsLocalDiffeomorphAt.of_eventuallyEq
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.Eventually.of_forall fun q => flattenMap_collarMap X Y Z δ dY' h1 h2 q)
         (hcomp p)
     exact isLocalDiffeomorphAt_of_comp (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) (J := 𝓡 3) (K := 𝓡 3)
@@ -1517,8 +1517,8 @@ theorem connectedSumFlatteningIsoCanonical_holds : ConnectedSumFlatteningIsoCano
     S'.interiorRight_preserves_orientation (ψ v)
   have hpoint : Orientation.map (Fin 3) eB (S.orientation.orientation (IRL v))
       = S'.orientation.orientation (F (IRL v)) := by
-    have hpt : (S'.orientation.orientation (IRR (ψ v)) : Orientation ℝ AssociativeFlattening.E3 (Fin 3))
-        = (S'.orientation.orientation (F (IRL v)) : Orientation ℝ AssociativeFlattening.E3 (Fin 3)) := rfl
+    have hpt : (S'.orientation.orientation (IRR (ψ v)) : Orientation ℝ ThreeManifold.ConnectedSum.AssociativeFlattening.E3 (Fin 3))
+        = (S'.orientation.orientation (F (IRL v)) : Orientation ℝ ThreeManifold.ConnectedSum.AssociativeFlattening.E3 (Fin 3)) := rfl
     have hAeq : Orientation.map (Fin 3) eB (S.orientation.orientation (IRL v))
         = Orientation.map (Fin 3) (eA.trans eB) (P.orientation.orientation v) :=
       (congrArg (fun z => Orientation.map (Fin 3) eB z) hO.symm).trans

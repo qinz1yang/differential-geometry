@@ -21,7 +21,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
-variable {H : ObservedHistory.{u}}
+variable {H : EventData.ObservedHistory.{u}}
 
 theorem max_scalar_le_endpoint_of_deriv_nonneg
     (last first : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -56,7 +56,7 @@ theorem max_scalar_le_endpoint_of_deriv_nonneg
         ⟨A.point i.castSucc le_rfl hle, hcross.mem_terminalRegularRegion (H.event i)⟩
       have hstep := (H.event i).terminal.max_scalar_le_terminal_of_deriv_nonneg
         p (hbound i le_rfl hl) ⟨le_rfl,(H.event i).incoming.lt⟩
-      have hscalar := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i)
+      have hscalar := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i)
         (p := p) hcross
       change max q (metricScalarAt ((H.event i).incoming.flow.metric
         (H.time i.castSucc)) p.val) ≤ max q (metricScalarAt (H.event i).terminal.metric p) at hstep
@@ -92,7 +92,7 @@ theorem max_scalar_le_endpoint_at_time_of_deriv_nonneg
       hcross.mem_terminalRegularRegion (H.event j)⟩
   have hstep := (H.event j).terminal.max_scalar_le_terminal_of_deriv_nonneg p
     (hbound j hf hl) ht
-  have heq := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event j) (p := p) hcross
+  have heq := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event j) (p := p) hcross
   rw [H.event_output j] at heq
   rw [heq] at hstep
   dsimp only [B, restrictFirst] at htail
@@ -161,32 +161,32 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
 
 theorem shrinkingCylinderMetric_eq_flow (t : Set.Iio (1 : ℝ)) :
-    shrinkingCylinderMetric t =
-      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t.val := by
+    StaticCap.shrinkingCylinderMetric t =
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t.val := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  have hs := (Classical.choose_spec (exists_unique_shrinkingCylinderMetric t)).1 x v w
+  have hs := (Classical.choose_spec (StaticCap.exists_unique_shrinkingCylinderMetric t)).1 x v w
   have hf := DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner t.property x v w
   apply hs.trans
   apply Eq.trans _ hf.symm
-  unfold shrinkingCylinderInner
-  have hfst (u : TangentSpace NeckCylinderModel x) :
-      mfderiv NeckCylinderModel ThreeModel (fun p : NeckCylinder => p.1.1) x u =
+  unfold StaticCap.shrinkingCylinderInner
+  have hfst (u : TangentSpace StaticCap.NeckCylinderModel x) :
+      mfderiv StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun p : StaticCap.NeckCylinder => p.1.1) x u =
         dIncl x.1 u.1 := by
-    rw [show (fun p : NeckCylinder => (p.1.1 : ThreeSpace)) =
-      ((↑) : Sphere 2 → ThreeSpace) ∘ Prod.fst from rfl]
+    rw [show (fun p : StaticCap.NeckCylinder => (p.1.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) =
+      ((↑) : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∘ Prod.fst from rfl]
     rw [mfderiv_comp x
-      ((contMDiff_coe_sphere (E := ThreeSpace) (n := 2) (m := ∞)).mdifferentiableAt
+      ((contMDiff_coe_sphere (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2) (m := ∞)).mdifferentiableAt
         (by simp)) mdifferentiableAt_fst, mfderiv_fst]
     rfl
   rw [hfst v, hfst w, mfderiv_snd]
   rfl
 
 theorem pullback_shrinkingCylinderMetric_bufferedCylinderRotation
-    (δ : ℝ) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace) (t : Set.Iio (1 : ℝ)) :
-    Diffeomorph.pullbackMetric ((shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
+    (δ : ℝ) (e : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (t : Set.Iio (1 : ℝ)) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric ((StaticCap.shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
       (bufferedCylinderRotation δ e) =
-        (shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
+        (StaticCap.shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
   rw [shrinkingCylinderMetric_eq_flow]
   apply DifferentialGeometry.RicciFlow.pullback_shrinkingCylinderMetric_of_initial
     (bufferedCylinder δ) (bufferedCylinder δ) (bufferedCylinderRotation δ e) _ t.property
@@ -195,19 +195,19 @@ theorem pullback_shrinkingCylinderMetric_bufferedCylinderRotation
     pullback_referenceMetric_bufferedCylinderRotation δ e
 
 theorem pullbackMetricCross_shrinkingCylinderMetric_bufferedCylinderRotation
-    (δ : ℝ) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace) (t : Set.Iio (1 : ℝ)) :
-    Diffeomorph.pullbackMetricCross
-      ((shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
+    (δ : ℝ) (e : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (t : Set.Iio (1 : ℝ)) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+      ((StaticCap.shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
       (bufferedCylinderRotation δ e) =
-        (shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
-  rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+        (StaticCap.shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
   exact pullback_shrinkingCylinderMetric_bufferedCylinderRotation δ e t
 
 theorem pullback_shrinkingCylinderMetric_bufferedCylinderOrientation
     (δ σ : ℝ) (hσ : σ ^ 2 = 1) (t : Set.Iio (1 : ℝ)) :
-    Diffeomorph.pullbackMetric ((shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric ((StaticCap.shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
       (bufferedCylinderOrientation δ σ hσ) =
-        (shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
+        (StaticCap.shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
   rw [shrinkingCylinderMetric_eq_flow]
   apply DifferentialGeometry.RicciFlow.pullback_shrinkingCylinderMetric_of_initial
     (bufferedCylinder δ) (bufferedCylinder δ) (bufferedCylinderOrientation δ σ hσ) _ t.property
@@ -217,11 +217,11 @@ theorem pullback_shrinkingCylinderMetric_bufferedCylinderOrientation
 
 theorem pullbackMetricCross_shrinkingCylinderMetric_bufferedCylinderOrientation
     (δ σ : ℝ) (hσ : σ ^ 2 = 1) (t : Set.Iio (1 : ℝ)) :
-    Diffeomorph.pullbackMetricCross
-      ((shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+      ((StaticCap.shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
       (bufferedCylinderOrientation δ σ hσ) =
-        (shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
-  rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+        (StaticCap.shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
   exact pullback_shrinkingCylinderMetric_bufferedCylinderOrientation δ σ hσ t
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

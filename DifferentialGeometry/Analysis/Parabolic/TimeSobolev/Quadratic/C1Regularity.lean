@@ -13,7 +13,7 @@ noncomputable section
 open Filter MeasureTheory Set intervalIntegral
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 variable {T : ℝ}
@@ -55,7 +55,7 @@ theorem contDiffOn_one_intervalIntegral
   rw [contDiffOn_zero]
   exact hF.congr fun _ ht ↦ heq ht
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic
 
 end
 end
@@ -83,7 +83,7 @@ theorem primitive_c1
         (Icc (0 : ℝ) T) ∧
       EqOn (derivWithin (fun t ↦ c + ∫ r in (0 : ℝ)..t, F r)
         (Icc (0 : ℝ) T)) F (Icc (0 : ℝ) T) := by
-  exact DifferentialGeometry.Analysis.Calculus.contDiffOn_one_intervalIntegral hT F hF c
+  exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.contDiffOn_one_intervalIntegral hT F hF c
 
 end Primitive
 
@@ -113,10 +113,10 @@ theorem mom_rep_c1
   have hFint : IntegrableOn F (Icc (0 : ℝ) T) volume :=
     hF.integrableOn_compact isCompact_Icc
   obtain ⟨c, hc⟩ :=
-    DifferentialGeometry.Analysis.Calculus.Variations.exists_primitive_of_weak_euler
+    DifferentialGeometry.Analysis.Calculus.Variation.exists_primitive_of_weak_euler
       hT A hA C hC u F hFint hEuler
   obtain ⟨hc1, hderiv⟩ :=
-    DifferentialGeometry.Analysis.Calculus.contDiffOn_one_intervalIntegral hT F hF c
+    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.contDiffOn_one_intervalIntegral hT F hF c
   exact ⟨c, hc, hc1, hderiv⟩
 
 end Inner

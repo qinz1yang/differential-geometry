@@ -18,7 +18,7 @@ def IsSmoothPositiveCircleMap (σ : C(loopCircle, loopCircle)) : Prop :=
     (∀ t, ψ (t + 1) = ψ t + 1) ∧ (∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle))
 
 theorem IsSmoothPositiveCircleMap.weaklyMonotoneOnce {σ : C(loopCircle, loopCircle)}
-    (h : IsSmoothPositiveCircleMap σ) : IsWeaklyMonotoneOnce σ := by
+    (h : IsSmoothPositiveCircleMap σ) : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ := by
   obtain ⟨ψ, hψ, hm, hp, hl⟩ := h
   exact ⟨ψ, hψ.continuous, hl, Or.inl ⟨hm, hp⟩⟩
 

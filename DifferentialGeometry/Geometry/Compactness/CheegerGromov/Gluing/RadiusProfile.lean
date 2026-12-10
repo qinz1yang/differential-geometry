@@ -11,13 +11,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.SeqBallNormalChartData
 
-open Bundle Set Filter _root_.Topology
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+
+open _root_.Bundle Set Filter _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -26,25 +24,25 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-namespace SeqBallNormalChartData
+
 
 omit [CompleteSpace E] in
 def radiusProfileFloor
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (R : Real) : Real :=
   d.ratio * hd.mu R
 
 omit [CompleteSpace E] in
 def shellRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (s R : Real) : Real :=
   s * d.radiusProfileFloor R
 
 omit [CompleteSpace E] in
 theorem radiusProfileFloor_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (R : Real) :
     0 < d.radiusProfileFloor R :=
@@ -52,7 +50,7 @@ theorem radiusProfileFloor_pos
 
 omit [CompleteSpace E] in
 theorem shellRadius_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) {s R : Real} (hs : 0 < s) :
     0 < d.shellRadius s R :=
@@ -60,7 +58,7 @@ theorem shellRadius_pos
 
 omit [CompleteSpace E] in
 theorem radiusProfileFloor_le_chart_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) {j : Nat} {x : (X.obj j).M} {R : Real}
     (hR : hd.dist j x (X.obj j).basepoint ≤ R) :
@@ -78,7 +76,7 @@ theorem radiusProfileFloor_le_chart_radius
 
 omit [CompleteSpace E] in
 theorem shellRadius_lt_chart_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) {j : Nat} {x : (X.obj j).M} {s R : Real}
     (hR : hd.dist j x (X.obj j).basepoint ≤ R) (hs : s < 1) :
@@ -102,7 +100,7 @@ theorem shellRadius_lt_chart_radius
 
 omit [CompleteSpace E] in
 theorem phaseRadius_eq_shellRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (R : Real) :
     d.phaseRadius R = d.shellRadius (1 / 4) R := by
@@ -111,7 +109,7 @@ theorem phaseRadius_eq_shellRadius
 
 omit [CompleteSpace E] in
 theorem ball_phaseRadius_subset_shellRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) {R s : Real} (hs : 1 / 4 ≤ s) :
     Metric.ball (0 : E) (d.phaseRadius R) ⊆ Metric.ball (0 : E) (d.shellRadius s R) := by
@@ -122,7 +120,7 @@ theorem ball_phaseRadius_subset_shellRadius
 
 omit [CompleteSpace E] in
 theorem exists_metricBounds_shellRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (hreal : hd.RealizesDistance)
     {n j : Nat} (x : (X.obj j).M) (hn : hd.dist j x (X.obj j).basepoint ≤ (n : Real))
@@ -143,7 +141,7 @@ theorem exists_metricBounds_shellRadius
 
 omit [CompleteSpace E] in
 theorem exists_metricBounds_radiusProfileFloor_of_offShell
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (hreal : hd.RealizesDistance)
     {n j : Nat} (x : (X.obj j).M) (hn : hd.dist j x (X.obj j).basepoint ≤ (n : Real))
@@ -198,7 +196,7 @@ theorem exists_metricBounds_radiusProfileFloor_of_offShell
 
 omit [CompleteSpace E] in
 theorem exists_metricBounds_radiusProfileFloor_of_boundedGeometry
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d₀ : BoundedGeometryNormalChartData (I := I) X hd) (hreal : hd.RealizesDistance)
     {n j : Nat} (x : (X.obj j).M) (hn : hd.dist j x (X.obj j).basepoint ≤ (n : Real))
@@ -236,7 +234,7 @@ theorem exists_metricBounds_radiusProfileFloor_of_boundedGeometry
       hreal x hn hR d₀.metricC d₀.metricC_nonneg (fun q _ => le_rfl) hfull
   exact ⟨b, hb, hC⟩
 
-end SeqBallNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.SeqBallNormalChartData

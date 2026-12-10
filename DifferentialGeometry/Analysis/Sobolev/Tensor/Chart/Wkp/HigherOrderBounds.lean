@@ -24,12 +24,11 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -37,10 +36,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -149,7 +148,7 @@ theorem secTermJointK
     ∃ K : ℝ, 0 < K ∧ ∀ {v : EuclN → ℝ},
       MemWkp (d := Module.finrank ℝ E) k p v
           (chartTargetEuclid (I := I) (M := M) β) →
-      tsupport v ⊆ chartImagePOUTsupport (I := I) (M := M) β →
+      tsupport v ⊆ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) β →
       MemWkp (d := Module.finrank ℝ E) k p
           (secTransTerm (I := I) (M := M) r s β α P Q v)
           (chartTargetEuclid (I := I) (M := M) α) ∧
@@ -179,7 +178,7 @@ theorem secTermJointK
     have hs := (tsupport_mul_subset_right
       (f := transCoeffE (I := I) (M := M) r s β α P Q)
       (g := v)).trans hv_support
-    simpa only [chartImagePOUTsupport, Set.image_image, Function.comp_apply] using hs
+    simpa only [Approximation.Density.chartImagePOUTsupport, Set.image_image, Function.comp_apply] using hs
   have hcross := hK_cross hmul.1 hprod_support
   refine ⟨hcross.1, ?_⟩
   calc

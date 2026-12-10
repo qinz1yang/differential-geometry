@@ -11,15 +11,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter
-open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Collapse.Fibration
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
 theorem exists_marked_witness {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k K : ℕ}
     {ε cw Sg : ℝ} {S T : Set H} {sel : H → M} {ρM : M → ℝ} {P : H → Submodule ℝ H}
-    (O : CloudManifold k K ε cw S T (fun x => Sg * ρM (sel x)) P)
+    (O : DifferentialGeometry.Geometry.Metric.CloudManifold k K ε cw S T (fun x => Sg * ρM (sel x)) P)
     (F' : M → H) (At : Set M) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) (v : H →L[ℝ] ℝ) (hv : ‖v‖ ≤ 1)
     (η : M → E) (ζ : M → ℝ) {R ℓ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ) (hSg : 0 < Sg)
     (hSgε : Sg ≤ ε / 640) (hρpos : ∀ q, 0 < ρM q)
@@ -39,13 +38,13 @@ theorem exists_marked_witness {E M : Type*} [NormedAddCommGroup E] [NormedSpace 
   have hε := O.eps_pos
   have hε1 := O.eps_le
   have hεi : 0 < ε⁻¹ := inv_pos.mpr hε
-  obtain ⟨y, hyI, hwy⟩ := exists_selected_mem_ball O hwZ
+  obtain ⟨y, hyI, hwy⟩ := DifferentialGeometry.Geometry.Metric.exists_selected_mem_ball O hwZ
   have hy : ρM (sel y) ≤ 125 / 9 * R := by
     by_contra hcon
     have hlt : 5 / 3 * (Sg * (25 / 3 * R)) < Sg * ρM (sel y) := by
       have : 125 / 9 * R < ρM (sel y) := lt_of_not_ge hcon
       nlinarith
-    have h0 := marker_eq_zero_on_zeroSet O v hST hmcb (τ := Sg * (25 / 3 * R))
+    have h0 := DifferentialGeometry.Geometry.Metric.marker_eq_zero_on_zeroSet O v hST hmcb (τ := Sg * (25 / 3 * R))
       (fun i hi hri => hvanish i hi (by
         have : Sg * (25 / 3 * R) < Sg * ρM (sel i) := hri
         exact lt_of_mul_lt_mul_left this hSg.le)) hyI hlt hwZ hwy
@@ -103,7 +102,7 @@ theorem exists_marked_witness {E M : Type*} [NormedAddCommGroup E] [NormedSpace 
     calc ‖u (z - w)‖ ≤ ‖u‖ * ‖z - w‖ := u.le_opNorm _
       _ ≤ 1 * ‖z - w‖ := mul_le_mul_of_nonneg_right hu (norm_nonneg _)
       _ = ‖w - z‖ := by rw [one_mul, norm_sub_rev]
-  obtain ⟨hζ, hη⟩ := marker_vector_of_close_block_norm hR hℓ huclose hvclose hd1 hvw huw
+  obtain ⟨hζ, hη⟩ := DifferentialGeometry.Geometry.Metric.marker_vector_of_close_block_norm hR hℓ huclose hvclose hd1 hvw huw
   refine ⟨q, hqA, hζ, hη, ?_⟩
   have hq := hscale q (by linarith)
   have hsz := hratioT z hzT q hqA hqz
@@ -113,8 +112,8 @@ theorem exists_marked_witness {E M : Type*} [NormedAddCommGroup E] [NormedSpace 
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hz2 hSg.le) hε.le
   nlinarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Collapse.Fibration
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Collapse.Fibration
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Collapse.Fibration

@@ -11,12 +11,12 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 open _root_.Bundle _root_.Manifold _root_.MeasureTheory _root_.Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure MeasureTheory
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 section LocalVolume
@@ -30,13 +30,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space (TangentBundle I M)]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem local_volume_doubling_of_localDoubling
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) (hn : 2 ≤ Module.finrank ℝ E)
     {a r : ℝ} (ha : 0 ≤ a) (hr : 0 < r)
     (hRic : ∀ y ∈ riemannianBallOf (I := I) g x r, ∀ v : TangentSpace I y,
@@ -109,7 +109,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-theorem _root_.DifferentialGeometry.Geometry.Riemannian.local_entropy_volume_of_doubling [I.Boundaryless]
+theorem local_entropy_volume_of_doubling [I.Boundaryless]
     {a b : ℝ}
     (hdoubling : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
@@ -125,7 +125,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.local_entropy_volume_of_
       (∀ y ∈ riemannianBallOf (I := I) g x r, ∀ v : TangentSpace I y,
         -a * r⁻¹ ^ 2 * g.inner y v v ≤ metricRicciAt g y (fun _ => v)) →
       (∀ y ∈ riemannianBallOf (I := I) g x r, metricScalarAt g y ≤ b * r⁻¹ ^ 2) →
-      muSobolev g (r ^ 2) ≤
+      Analysis.Sobolev.Intrinsic.muSobolev g (r ^ 2) ≤
         ((Real.log ((riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r)).toReal /
           r ^ Module.finrank ℝ E) + C : ℝ) : EReal) := by
   refine ⟨cutoffEntropyConstant (Module.finrank ℝ E)
@@ -137,4 +137,4 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.local_entropy_volume_of_
 
 end LocalEntropy
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop

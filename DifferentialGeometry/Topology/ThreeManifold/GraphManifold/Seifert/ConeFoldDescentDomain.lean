@@ -125,9 +125,9 @@ open Complex Set Filter Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+section
 
 variable (σ : ConeShape)
 
@@ -239,9 +239,9 @@ theorem ne_vertexOne_of_mem_patchInt {z : ℂ} (hz : z ∈ σ.patchInt) : z ≠ 
   rw [σ.wallSide_one_vertexOne_eq_zero] at this
   exact lt_irrefl _ this
 
-end ConeShape
+end
 
-namespace ConeShape.FoldData
+namespace FoldData
 
 variable {σ : ConeShape} (D : σ.FoldData) (c : ConeFilling) (hθ : σ.θ₁ * c.p = Real.pi)
 
@@ -437,11 +437,11 @@ theorem isOpen_descentBase : IsOpen (D.descentBase c hθ) := by
       ((D.isOpen_patches c hθ).mem_nhds hz)) fun w hw => Or.inr hw
 
 def descentDomain : TopologicalSpace.Opens ModelCoordinates :=
-  ⟨{p | (logPoint p : ℂ) ∈ D.descentBase c hθ},
-    (D.isOpen_descentBase c hθ).preimage contDiff_coe_logPoint.continuous⟩
+  ⟨{p | (Hyperbolic.logPoint p : ℂ) ∈ D.descentBase c hθ},
+    (D.isOpen_descentBase c hθ).preimage Hyperbolic.contDiff_coe_logPoint.continuous⟩
 
 theorem mem_descentDomain {p : ModelCoordinates} :
-    p ∈ D.descentDomain c hθ ↔ (logPoint p : ℂ) ∈ D.descentBase c hθ :=
+    p ∈ D.descentDomain c hθ ↔ (Hyperbolic.logPoint p : ℂ) ∈ D.descentBase c hθ :=
   Iff.rfl
 
 theorem refl_zero_mem_patchZero {z : ℂ} (hz : z ∈ D.patchZero) : σ.refl 0 z ∈ D.patchZero := by
@@ -679,6 +679,6 @@ theorem patches_good (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ D.patches c hθ)
       exact ⟨hU, hv, hg.1, hg.2, hslit⟩
   · exact absurd h hd
 
-end ConeShape.FoldData
+end FoldData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

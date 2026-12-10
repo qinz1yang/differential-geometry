@@ -15,8 +15,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Integral.Measure
-open MeasureTheory Filter Topology Set DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open MeasureTheory Filter Topology Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_exists_ball_volume_lower (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ t ∈ Ioo 0 T, ∀ (x : M) (r : ℝ), 0 < r → r ≤ ρ → r ^ 2 ≤ t →
       (∀ u ∈ Icc (t - r ^ 2) t, ∀ y,
@@ -38,9 +38,9 @@ theorem surfaceFlow_exists_ball_volume_lower (hdim : Module.finrank ℝ E = 2)
           {y | riemannianEDistOf (S.metric t) x y < ENNReal.ofReal r} := by
   obtain ⟨κ, hκ, -, hcol⟩ := no_local_collapsing hT S hS hρ
   refine ⟨κ, hκ, fun t ht x r hr hrρ hrt hcurv => ?_⟩
-  let tt : RealTimeInterval.FlowTime (RealTimeInterval.closedOpen 0 T hT) :=
+  let tt : Analysis.TimeInterval.RealTimeInterval.FlowTime (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) :=
     ⟨t, (⟨ht.1.le, ht.2⟩ : t ∈ Ico 0 T)⟩
-  let B : FlowMetricBall S tt := ⟨x, r, hr⟩
+  let B : Noncollapsing.FlowMetricBall S tt := ⟨x, r, hr⟩
   have hctrl : B.IsRmControlled := by
     refine ⟨fun u hu => (⟨by linarith [hu.1], lt_of_le_of_lt hu.2 ht.2⟩ : u ∈ Ico 0 T),
       fun u hu y _ => ?_⟩
@@ -53,7 +53,7 @@ end DifferentialGeometry.Geometry
 end
 end
 
-open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 
@@ -61,7 +61,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
@@ -74,7 +74,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_normalized_scalar_upper (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∃ C : ℝ, ∀ t ∈ Ico 0 T, ∀ x, S.scalar t x *
       (2 * (surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) - t)) ≤

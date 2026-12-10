@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,15 +13,14 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.hanchor0_of_closure_data_window_q
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -61,8 +59,8 @@ theorem RetainedCoreHistory.hanchor0_of_closure_data_window_q
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - B / ((G n).flow.scalar (t n) (y n)) ≤ v →
-      q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      q n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.metric v).inner x w w))
     (hnc : ∀ Rad B : ℝ, ∀ᶠ n in atTop, ∀ (T : ℝ)
@@ -77,7 +75,7 @@ theorem RetainedCoreHistory.hanchor0_of_closure_data_window_q
         ∀ (b : ℝ), 0 < b → b ≤ ρ n →
           Bh.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (Bh.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Bh.toHistory.stageAt tm).Carrier
                 (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                 (riemannianBallOf (Bh.toHistory.stageMetric (Bh.toHistory.activeStage tm) tm)
                   yy b))
@@ -153,7 +151,7 @@ theorem RetainedCoreHistory.hanchor0_of_closure_data_window_q
 
 namespace RetainedCoreHistory
 
-private theorem exists_trace_of_stage_eq_P6M' (H : ObservedHistory.{u})
+private theorem exists_trace_of_stage_eq_P6M' (H : EventData.ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
@@ -164,7 +162,7 @@ private theorem activeStage_eq_of_mem_slab_P6M' (K : RetainedCoreHistory.{u})
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
     K.toHistory.activeStage τ = j.castSucc :=
   (K.toHistory.mem_stageDomain_iff τ j.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+    simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
 private theorem mem_ball_of_incoming_P6M (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
@@ -176,7 +174,7 @@ private theorem mem_ball_of_incoming_P6M (K : RetainedCoreHistory.{u}) (j : Fin 
   subst hm
   obtain rfl := eq_of_heq hx
   obtain rfl := eq_of_heq hy
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
 private theorem scalar_of_incoming_P6M (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
@@ -186,7 +184,7 @@ private theorem scalar_of_incoming_P6M (K : RetainedCoreHistory.{u}) (j : Fin K.
       (K.toHistory.event j).incoming.flow.scalar v z := by
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
 private theorem witness_of_stage_P6M (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
@@ -198,14 +196,14 @@ private theorem witness_of_stage_P6M (K : RetainedCoreHistory.{u}) (j : Fin K.ev
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_castSucc_apply] at h
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
 end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hW_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {K : ℕ → RetainedCoreHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hW_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (hσ : ∀ n, (σ n : ℝ) = t n) (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -265,7 +263,7 @@ theorem hW_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {K : ℕ → Reta
   rw [hσ n] at hw
   exact hw
 
-theorem hgrad_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hgrad_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -321,8 +319,8 @@ theorem hgrad_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C
       ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
       t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
       4 * R n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
-      ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
           (C2'.toNNReal : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x *
             Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar v x) *
             Real.sqrt

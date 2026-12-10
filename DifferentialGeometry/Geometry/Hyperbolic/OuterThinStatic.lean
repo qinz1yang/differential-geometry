@@ -12,8 +12,8 @@ open DifferentialGeometry.Geometry.Hyperbolic
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Integral.Measure MeasureTheory
+  DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian MeasureTheory
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.Geometry.Hyperbolic
@@ -26,7 +26,7 @@ theorem height_le_of_thick_gen (T : HyperbolicTruncation H) (i : Fin T.count) {A
       (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0 ∧ q.2.val 0 < b}) ≤
         ENNReal.ofReal (A * Real.exp (-a) * (b - a)))
     {ρ : ℝ} (hρ : 0 < ρ) (q : CuspHalfSpace) (hq : ρ + 1 < q.2.val 0) {w : ℝ} (hw : 0 < w)
-    (hth : ENNReal.ofReal w ≤ ballVolume H.metric (T.cuspMap i q) ρ) :
+    (hth : ENNReal.ofReal w ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric (T.cuspMap i q) ρ) :
     q.2.val 0 ≤ ρ + Real.log (2 * ρ * A + 1) + Real.log (1 / w) := by
   set h := q.2.val 0 with hh
   have hball := riemannianBallOf_subset_cuspMap_height_window T i q (r := ρ) hρ (by linarith)
@@ -67,7 +67,7 @@ theorem height_le_of_thick_gen (T : HyperbolicTruncation H) (i : Fin T.count) {A
 theorem log_bound_gen (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ C₀ C₁ : ℝ, 0 ≤ C₀ ∧ 0 ≤ C₁ ∧ ∀ w : ℝ, 0 < w → w ≤ 1 → ∀ y : H.Carrier,
-      ENNReal.ofReal w ≤ ballVolume H.metric y ρ →
+      ENNReal.ofReal w ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric y ρ →
       riemannianEDistOf H.metric x y ≤ ENNReal.ofReal (C₀ + C₁ * Real.log (1 / w)) := by
   obtain ⟨D0, hD0⟩ := exists_edist_core_le T x
   have hV : ∀ i : Fin T.count, ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : ℝ, 0 ≤ a → a ≤ b →
@@ -118,7 +118,7 @@ theorem log_bound_gen (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
 theorem matching_radius_gen (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w ≤ w₀ → ∀ y : H.Carrier,
-      ENNReal.ofReal (4 * w) ≤ ballVolume H.metric y ρ →
+      ENNReal.ofReal (4 * w) ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric y ρ →
       y ∈ riemannianBallOf H.metric x (1 / (2 * w)) := by
   obtain ⟨C₀, C₁, hC₀, hC₁, hmain⟩ := log_bound_gen T x hρ
   obtain ⟨w₀, hw₀, hineq⟩ :=
@@ -139,7 +139,7 @@ theorem outer_thin_static (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ
     (hρ : 0 < ρ) :
     ∃ n₀ : ℝ, 0 < n₀ ∧ ∀ n : ℝ, n₀ ≤ n → ∀ y : H.Carrier,
       y ∉ riemannianClosedBallOf H.metric x (n / 2) →
-      ballVolume H.metric y ρ < ENNReal.ofReal (4 / n) := by
+      DifferentialGeometry.Geometry.Measure.ballVolume H.metric y ρ < ENNReal.ofReal (4 / n) := by
   obtain ⟨w₀, hw₀, h⟩ := matching_radius_gen T x hρ
   refine ⟨1 / w₀, by positivity, fun n hn y hy => ?_⟩
   have hn0 : 0 < n := lt_of_lt_of_le (by positivity) hn
@@ -149,7 +149,7 @@ theorem outer_thin_static (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ
     linarith
   by_contra hcon
   have hcon := not_lt.mp hcon
-  have h1 : ENNReal.ofReal (4 * (1 / n)) ≤ ballVolume H.metric y ρ := by
+  have h1 : ENNReal.ofReal (4 * (1 / n)) ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric y ρ := by
     rw [show 4 * (1 / n) = 4 / n by ring]; exact hcon
   have h2 := h (1 / n) (by positivity) hw y h1
   apply hy

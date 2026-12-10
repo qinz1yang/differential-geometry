@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section TorusMaps
 
@@ -24,62 +24,62 @@ def torusFst : C(Torus, Torus) := ⟨fun x => (x.1, 1), by fun_prop⟩
 
 def torusSwap : C(Torus, Torus) := ⟨fun x => (x.2, x.1), by fun_prop⟩
 
-theorem torusMapMatrix_torusFst : torusMapMatrix torusFst = !![1, 0; 0, 0] := by
+theorem torusMapMatrix_torusFst : DehnFilling.torusMapMatrix torusFst = !![1, 0; 0, 0] := by
   refine Matrix.ext_iff_mulVec.2 fun v => ?_
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
-  have hA : torusAut torusFst g = FundamentalGroup.map torusFst torusBase g := by
-    rw [torusAut_eq torusFst (Path.refl torusBase)]
-    change fundamentalGroupChangeBasepoint (Path.refl torusBase)
-        (FundamentalGroup.map torusFst torusBase g) = FundamentalGroup.map torusFst torusBase g
+  have hA : DehnFilling.torusAut torusFst g = FundamentalGroup.map torusFst DehnFilling.torusBase g := by
+    rw [DehnFilling.torusAut_eq torusFst (Path.refl DehnFilling.torusBase)]
+    change fundamentalGroupChangeBasepoint (Path.refl DehnFilling.torusBase)
+        (FundamentalGroup.map torusFst DehnFilling.torusBase g) = FundamentalGroup.map torusFst DehnFilling.torusBase g
     exact (DFunLike.congr_fun
-      (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_refl torusBase)
-      (FundamentalGroup.map torusFst torusBase g)).trans (MulEquiv.refl_apply _)
+      (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_refl DehnFilling.torusBase)
+      (FundamentalGroup.map torusFst DehnFilling.torusBase g)).trans (MulEquiv.refl_apply _)
   rw [torusMapMatrix_mulVec, hA]
-  have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
-      (FundamentalGroup.map torusFst torusBase g) =
-        FundamentalGroup.map ContinuousMap.fst torusBase g := by
+  have h1 : FundamentalGroup.map ContinuousMap.fst DehnFilling.torusBase
+      (FundamentalGroup.map torusFst DehnFilling.torusBase g) =
+        FundamentalGroup.map ContinuousMap.fst DehnFilling.torusBase g := by
     obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
-  have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
-      (FundamentalGroup.map torusFst torusBase g) = 1 := by
-    refine Eq.trans ?_ (DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) torusBase g)
+  have h2 : FundamentalGroup.map ContinuousMap.snd DehnFilling.torusBase
+      (FundamentalGroup.map torusFst DehnFilling.torusBase g) = 1 := by
+    refine Eq.trans ?_ (DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) DehnFilling.torusBase g)
     obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
-  have h2' : fundamentalGroupCircleEquivInt (FundamentalGroup.map ContinuousMap.snd torusBase
-      (FundamentalGroup.map torusFst torusBase g)) = 1 := by
+  have h2' : fundamentalGroupCircleEquivInt (FundamentalGroup.map ContinuousMap.snd DehnFilling.torusBase
+      (FundamentalGroup.map torusFst DehnFilling.torusBase g)) = 1 := by
     rw [h2]
     exact map_one _
-  rw [toAdd_torusCoordinates (FundamentalGroup.map torusFst torusBase g),
+  rw [toAdd_torusCoordinates (FundamentalGroup.map torusFst DehnFilling.torusBase g),
     toAdd_torusCoordinates g, h1, h2']
   ext i
   fin_cases i <;> simp
 
-theorem torusMapMatrix_torusSwap : torusMapMatrix torusSwap = !![0, 1; 1, 0] := by
+theorem torusMapMatrix_torusSwap : DehnFilling.torusMapMatrix torusSwap = !![0, 1; 1, 0] := by
   refine Matrix.ext_iff_mulVec.2 fun v => ?_
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
-  have hA : torusAut torusSwap g = FundamentalGroup.map torusSwap torusBase g := by
-    rw [torusAut_eq torusSwap (Path.refl torusBase)]
-    change fundamentalGroupChangeBasepoint (Path.refl torusBase)
-        (FundamentalGroup.map torusSwap torusBase g) = FundamentalGroup.map torusSwap torusBase g
+  have hA : DehnFilling.torusAut torusSwap g = FundamentalGroup.map torusSwap DehnFilling.torusBase g := by
+    rw [DehnFilling.torusAut_eq torusSwap (Path.refl DehnFilling.torusBase)]
+    change fundamentalGroupChangeBasepoint (Path.refl DehnFilling.torusBase)
+        (FundamentalGroup.map torusSwap DehnFilling.torusBase g) = FundamentalGroup.map torusSwap DehnFilling.torusBase g
     exact (DFunLike.congr_fun
-      (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_refl torusBase)
-      (FundamentalGroup.map torusSwap torusBase g)).trans (MulEquiv.refl_apply _)
+      (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_refl DehnFilling.torusBase)
+      (FundamentalGroup.map torusSwap DehnFilling.torusBase g)).trans (MulEquiv.refl_apply _)
   rw [torusMapMatrix_mulVec, hA]
-  have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
-      (FundamentalGroup.map torusSwap torusBase g) =
-        FundamentalGroup.map ContinuousMap.snd torusBase g := by
+  have h1 : FundamentalGroup.map ContinuousMap.fst DehnFilling.torusBase
+      (FundamentalGroup.map torusSwap DehnFilling.torusBase g) =
+        FundamentalGroup.map ContinuousMap.snd DehnFilling.torusBase g := by
     obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
-  have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
-      (FundamentalGroup.map torusSwap torusBase g) =
-        FundamentalGroup.map ContinuousMap.fst torusBase g := by
+  have h2 : FundamentalGroup.map ContinuousMap.snd DehnFilling.torusBase
+      (FundamentalGroup.map torusSwap DehnFilling.torusBase g) =
+        FundamentalGroup.map ContinuousMap.fst DehnFilling.torusBase g := by
     obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
-  rw [toAdd_torusCoordinates (FundamentalGroup.map torusSwap torusBase g),
+  rw [toAdd_torusCoordinates (FundamentalGroup.map torusSwap DehnFilling.torusBase g),
     toAdd_torusCoordinates g, h1, h2]
   ext i
   fin_cases i <;> simp
@@ -90,12 +90,12 @@ section CircleDegree
 
 def circleMapTorus (u : C(Circle, Circle)) : C(Torus, Torus) := ⟨fun x => (u x.1, 1), by fun_prop⟩
 
-def circleDegree (u : C(Circle, Circle)) : ℤ := torusMapMatrix (circleMapTorus u) 0 0
+def circleDegree (u : C(Circle, Circle)) : ℤ := DehnFilling.torusMapMatrix (circleMapTorus u) 0 0
 
 theorem torusMapMatrix_circleMapTorus (u : C(Circle, Circle)) :
-    torusMapMatrix (circleMapTorus u) = !![circleDegree u, 0; 0, 0] := by
+    DehnFilling.torusMapMatrix (circleMapTorus u) = !![circleDegree u, 0; 0, 0] := by
   have h : circleMapTorus u = torusFst.comp ((circleMapTorus u).comp torusFst) := rfl
-  have hm := congrArg torusMapMatrix h
+  have hm := congrArg DehnFilling.torusMapMatrix h
   rw [torusMapMatrix_comp, torusMapMatrix_comp, torusMapMatrix_torusFst] at hm
   rw [hm]
   ext i j
@@ -281,13 +281,13 @@ end Pants
 section Theta
 
 theorem torusMapMatrix_fiberDirection :
-    torusMapMatrix (torusFst.comp torusSwap) = !![0, 1; 0, 0] := by
+    DehnFilling.torusMapMatrix (torusFst.comp torusSwap) = !![0, 1; 0, 0] := by
   rw [torusMapMatrix_comp, torusMapMatrix_torusFst, torusMapMatrix_torusSwap]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem torusMapMatrix_swap_circleMapTorus (v : C(Circle, Circle)) :
-    torusMapMatrix (torusSwap.comp (circleMapTorus v)) = !![0, 0; circleDegree v, 0] := by
+    DehnFilling.torusMapMatrix (torusSwap.comp (circleMapTorus v)) = !![0, 0; circleDegree v, 0] := by
   rw [torusMapMatrix_comp, torusMapMatrix_torusSwap, torusMapMatrix_circleMapTorus]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
@@ -332,7 +332,7 @@ def solidTheta (P : ProductFibredPiece T i k) (e : ℤ) : C(T.components.piece i
   P.fiberTorus ^ e
 
 theorem torusMapMatrix_solidTheta_comp (P : ProductFibredPiece T i k) (e : ℤ) (a : Fin k) :
-    torusMapMatrix ((P.solidTheta e).comp (P.portMap a)) = !![0, e; 0, 0] := by
+    DehnFilling.torusMapMatrix ((P.solidTheta e).comp (P.portMap a)) = !![0, e; 0, 0] := by
   rw [solidTheta, ContinuousMap.zpow_comp, fiberTorus_comp_portMap, torusMapMatrix_zpow,
     torusMapMatrix_fiberDirection]
   ext i j
@@ -345,7 +345,7 @@ def productTheta (P : ProductFibredPiece T i k) (hk : k = 3) (f : Fin k) (p q : 
 
 theorem torusMapMatrix_productTheta_comp (P : ProductFibredPiece T i k) (hk : k = 3)
     (f a : Fin k) (p q : ℤ) :
-    torusMapMatrix ((P.productTheta hk f p q).comp (P.portMap a)) =
+    DehnFilling.torusMapMatrix ((P.productTheta hk f p q).comp (P.portMap a)) =
       !![-q * circleDegree ((P.base.boundaryRetraction (by omega) f).comp
           (P.base.boundaryCircle a)), p;
         circleDegree ((P.base.pantsTransverse hk f).comp (P.base.boundaryCircle a)), 0] := by
@@ -363,12 +363,12 @@ end Theta
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 theorem isGoodBlock_of_one_filling (B : SeifertBlock W d) (hk : d.k = 3)
     (hd : d.fillingCount = 1) : B.IsGoodBlock := by
   let m : Fin d.fillingCount := ⟨0, by omega⟩
-  let M := torusMatrix (B.presentation.pairing.matching (B.seam m))
+  let M := DehnFilling.torusMatrix (B.presentation.pairing.matching (B.seam m))
   let p := (d.fillingSlope m).1
   let q := (d.fillingSlope m).2
   let f := B.port (.inr m)
@@ -399,7 +399,7 @@ theorem isGoodBlock_of_fillingCount_le_one (B : SeifertBlock W d) (hports : 0 < 
   have hk := d.ports_add_fillingCount
   have hk3 := d.k_le_three
   have hc : d.cones.length ≤ d.fillingCount := Nat.le_add_right _ _
-  simp only [SeifertData.IsSolidTorus, not_and, not_le] at hst
+  simp only [Seifert.Data.SeifertData.IsSolidTorus, not_and, not_le] at hst
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 h1 with h0 | h0
   · refine B.isGoodBlock_of_fillingCount_eq_zero ?_ h0
     by_contra hlt
@@ -412,4 +412,4 @@ theorem isGoodBlock_of_fillingCount_le_one (B : SeifertBlock W d) (hports : 0 < 
 
 end SeifertBlock
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

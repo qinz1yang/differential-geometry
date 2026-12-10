@@ -15,27 +15,27 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 set_option autoImplicit false
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal Topology
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (castPoint castPoint_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular crossing_iff_of_translated_event)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
-open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
-open DifferentialGeometry.RicciFlow.Surgery (own_threshold_native_tail_stageMetric)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (event_samePresentation_of_prefix)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (own_threshold_native_tail_stageMetric)
 open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq)
 
-namespace ReserveShiftedTracePresentation
-variable {K J : ObservedHistory.{u}} {c : ℝ} {offset : ℕ}
+namespace PreparedSpatial.ReserveShiftedTracePresentation
+variable {K J : EventData.ObservedHistory.{u}} {c : ℝ} {offset : ℕ}
   (A : ReserveShiftedTracePresentation K J c offset)
 
 private theorem traceEquiv_eq_backwardPointTraceShiftEquiv
     {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
     {p : (K.stage last).Carrier} :
     A.traceEquiv first last hle p =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftEquiv
+      DifferentialGeometry.RicciFlow.EventData.ObservedHistory.backwardPointTraceShiftEquiv
         A.count_eq A.stage_eq (fun i => A.crossing_iff i)
         first last hle p := by
   apply Equiv.ext
@@ -46,7 +46,7 @@ private theorem timeTraceEquiv_eq_backwardPointTraceShiftTimeEquiv
     (hhor : J.horizon = K.horizon + c)
     (a t : Icc (0 : ℝ) K.horizon) (hat : a ≤ t) (p : (K.stageAt t).Carrier) :
     A.timeTraceEquiv hhor a t hat p =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftTimeEquiv
+      DifferentialGeometry.RicciFlow.EventData.ObservedHistory.backwardPointTraceShiftTimeEquiv
         A.count_eq A.time_eq A.stage_eq (fun i => A.crossing_iff i)
         hhor a t hat p := by
   apply Equiv.ext
@@ -61,7 +61,7 @@ private theorem traceEquiv_point_heq {first last : Fin (K.eventCount + 1)} {hle 
       (B.point j hf hl) := by
   rw [A.traceEquiv_eq_backwardPointTraceShiftEquiv]
   exact
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftEquiv_point_heq
+    DifferentialGeometry.RicciFlow.EventData.ObservedHistory.backwardPointTraceShiftEquiv_point_heq
       A.count_eq A.stage_eq (fun i => A.crossing_iff i) B j hf hl
 
 private theorem timeTraceEquiv_point_heq (hhor : J.horizon = K.horizon + c)
@@ -77,7 +77,7 @@ private theorem timeTraceEquiv_point_heq (hhor : J.horizon = K.horizon + c)
         (K.activeStage_mono has) (K.activeStage_mono hst)) := by
   rw [A.timeTraceEquiv_eq_backwardPointTraceShiftTimeEquiv]
   exact
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftTimeEquiv_point_heq
+    DifferentialGeometry.RicciFlow.EventData.ObservedHistory.backwardPointTraceShiftTimeEquiv_point_heq
       A.count_eq A.time_eq A.stage_eq (fun i => A.crossing_iff i) hhor B s has hst
 
 private theorem timeTraceEquiv_controlled (hhor : J.horizon = K.horizon + c)
@@ -88,7 +88,7 @@ private theorem timeTraceEquiv_controlled (hhor : J.horizon = K.horizon + c)
       (hat := (A.shiftTime_le_iff hhor a t).mpr hat) r := by
   rw [A.timeTraceEquiv_eq_backwardPointTraceShiftTimeEquiv]
   exact
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTraceShiftTimeEquiv_isRmControlled
+    DifferentialGeometry.RicciFlow.EventData.ObservedHistory.backwardPointTraceShiftTimeEquiv_isRmControlled
       A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor B r hB
 
 private theorem transport_ball (hhor : J.horizon = K.horizon + c)
@@ -96,13 +96,13 @@ private theorem transport_ball (hhor : J.horizon = K.horizon + c)
     (hball : K.isParabolicallyRmControlledBall t p r) :
     J.isParabolicallyRmControlledBall (A.shiftTime hhor t)
       ((A.stageAt_shift_eq hhor t).symm ▸ p) r :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.isParabolicallyRmControlledBall_shift
+  DifferentialGeometry.RicciFlow.EventData.ObservedHistory.isParabolicallyRmControlledBall_shift
     A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor t p r hball
 
-end ReserveShiftedTracePresentation
+end PreparedSpatial.ReserveShiftedTracePresentation
 
 private theorem regularCrossing_iff_of_retained_event_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : RetainedCoreEvent P Q a s} {F : RetainedCoreEvent P' Q' a' s'}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s') (hE : HEq E F)
     {p : P.Carrier} {q : Q.Carrier} {p' : P'.Carrier} {q' : Q'.Carrier}
@@ -118,12 +118,12 @@ private theorem regularCrossing_iff_of_retained_event_heq
   rfl
 
 private theorem own_native_tail_clock_stage
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
-    (W : PreparedSpatialStepRetention L R d eta εcut Dcut mcut)
+    (W : PreparedSpatial.PreparedSpatialStepRetention L R d eta εcut Dcut mcut)
     (hLR : PreparedSpatialSuccessor L R activation eta d)
     (hshift : R.shift = L.history.time (Fin.last L.history.eventCount))
     (hoffset : R.offset = L.history.eventCount)
@@ -144,7 +144,7 @@ private theorem own_native_tail_clock_stage
     have hjR : jR = iFull.castSucc := Fin.ext rfl
     have hPresent := event_samePresentation_of_prefix hLR.initial_prefix.1 hLR.count_le iOld
     have hAffStage := L.affine.stageIndex_stage i.castSucc
-    rw [AffineEventPrefix.stageIndex_castSucc] at hAffStage
+    rw [Surgery.AffineEventPrefix.stageIndex_castSucc] at hAffStage
     have hRawStage := W.oldNativeRawPrefix.stage_eq i.castSucc
     change W.oldNative.stage iK.castSucc = L.native.stage i.castSucc at hRawStage
     have hStage : R.history.stage jR = W.oldNative.stage j := by
@@ -152,7 +152,7 @@ private theorem own_native_tail_clock_stage
       exact hPresent.incomingStage_eq.trans (hAffStage.trans hRawStage.symm)
     refine ⟨?_, hStage⟩
     have hAff := L.affine.stageIndex_time i.castSucc
-    rw [AffineEventPrefix.stageIndex_castSucc] at hAff
+    rw [Surgery.AffineEventPrefix.stageIndex_castSucc] at hAff
     have hRaw := W.oldNativeRawPrefix.time_eq i.castSucc
     change W.oldNative.time iK.castSucc = L.native.time i.castSucc at hRaw
     change R.history.time jR = W.oldNative.time j + L.shift
@@ -191,12 +191,12 @@ private theorem own_native_tail_clock_stage
       exact (R.affine.stageIndex_stage k).trans (W.oldNativeAffine.stageIndex_stage k).symm
 
 private theorem own_native_tail_trace_presentation
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
-    (W : PreparedSpatialStepRetention L R d eta εcut Dcut mcut)
+    (W : PreparedSpatial.PreparedSpatialStepRetention L R d eta εcut Dcut mcut)
     (hLR : PreparedSpatialSuccessor L R activation eta d)
     (hshift : R.shift = L.history.time (Fin.last L.history.eventCount))
     (hoffset : R.offset = L.history.eventCount)
@@ -262,7 +262,7 @@ private theorem own_native_tail_trace_presentation
       have hsucc : liftStage i.succ = (liftEvent i).succ := Fin.ext rfl
       have hdom : s + L.shift ∈ Ico (R.history.time (liftStage i.castSucc))
           (R.history.toHistory.stageEndTime (liftStage i.castSucc)) := by
-        simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hs
+        simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hs
         rw [hj, R.history.toHistory.stageEndTime_castSucc, ← hsucc]
         rw [← hj, (hStageTime i.castSucc).1]
         change s + L.shift ∈ Ico (W.oldNative.time i.castSucc + L.shift)
@@ -303,8 +303,8 @@ private theorem own_native_tail_trace_presentation
       have hqN : HEq qN q := castPoint_heq hQ q
       have hAP := L.affine.stageIndex_stage k.castSucc
       have hAQ := L.affine.stageIndex_stage k.succ
-      rw [AffineEventPrefix.stageIndex_castSucc] at hAP
-      rw [AffineEventPrefix.stageIndex_succ] at hAQ
+      rw [Surgery.AffineEventPrefix.stageIndex_castSucc] at hAP
+      rw [Surgery.AffineEventPrefix.stageIndex_succ] at hAQ
       let pL := castPoint hAP.symm pN
       let qL := castPoint hAQ.symm qN
       have hpL : HEq pL pN := castPoint_heq hAP.symm pN
@@ -347,8 +347,8 @@ private theorem own_native_tail_trace_presentation
       subst he
       have hP := W.oldNativeAffine.stageIndex_stage k.castSucc
       have hQ := W.oldNativeAffine.stageIndex_stage k.succ
-      rw [AffineEventPrefix.stageIndex_castSucc] at hP
-      rw [AffineEventPrefix.stageIndex_succ] at hQ
+      rw [Surgery.AffineEventPrefix.stageIndex_castSucc] at hP
+      rw [Surgery.AffineEventPrefix.stageIndex_succ] at hQ
       let pN := castPoint hP p
       let qN := castPoint hQ q
       have hpN : HEq pN p := castPoint_heq hP p
@@ -366,9 +366,9 @@ private theorem own_native_tail_trace_presentation
         (R.affine.event_heq k) (hp.trans hpN.symm) (hq.trans hqN.symm)
       exact hNew.trans hOld.symm
 
-theorem PreparedSpatialStepRetention.full_native_query_transport
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem PreparedSpatial.PreparedSpatialStepRetention.full_native_query_transport
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -414,12 +414,12 @@ theorem PreparedSpatialStepRetention.full_native_query_transport
   rwa [he] at hb
 
 theorem PreparedSpatialChain.native_query_transport_to_observation
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower)
     (j : ℕ) {εcut Dcut : ℝ} {mcut : ℕ}
-    (W : PreparedSpatialStepRetention (S.state j) (S.state (j + 1))
+    (W : PreparedSpatial.PreparedSpatialStepRetention (S.state j) (S.state (j + 1))
       (S.accuracy j) (1 / ((j : ℝ) + 2)) εcut Dcut mcut)
     (hshift : (S.state (j + 1)).shift =
       (S.state j).history.time (Fin.last (S.state j).history.eventCount))
@@ -459,7 +459,7 @@ theorem PreparedSpatialChain.native_query_transport_to_observation
   have hIndex : H.SamePresentation ((D.restrict a).restrict u) := by
     have h := F.observation.observe_eq_atIndex N U hU hUN
     change H.SamePresentation ((F.observation.history N).restrict _) at h
-    have gen : ∀ (X : ObservedHistory.{u}) (_ : F.observation.history N = X)
+    have gen : ∀ (X : EventData.ObservedHistory.{u}) (_ : F.observation.history N = X)
         (z : Icc (0 : ℝ) (F.observation.history N).horizon) (z' : Icc (0 : ℝ) X.horizon),
         H.SamePresentation ((F.observation.history N).restrict z) → (z : ℝ) = z' →
         H.SamePresentation (X.restrict z') := by
@@ -494,8 +494,8 @@ theorem PreparedSpatialChain.native_query_transport_to_observation
   have hballR := hW.2.2 xR y hxR r hball
   let xD := castPoint hRD xR
   have hxD : HEq xD xR := castPoint_heq hRD xR
-  have hballD := (isParabolicallyRmControlledBall_iff_of_isPrefixOf hpR tR xR xD hxD r).mpr hballR
-  exact (isParabolicallyRmControlledBall_iff_of_isPrefixOf hpH T x xD
+  have hballD := (Surgery.isParabolicallyRmControlledBall_iff_of_isPrefixOf hpR tR xR xD hxD r).mpr hballR
+  exact (Surgery.isParabolicallyRmControlledBall_iff_of_isPrefixOf hpH T x xD
     (hxD.trans (hxR.trans hxy.symm)) r).mp hballD
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History

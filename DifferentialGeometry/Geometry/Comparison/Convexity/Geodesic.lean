@@ -7,26 +7,22 @@ public import DifferentialGeometry.Topology.Path.PathConvex
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 open Set Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Convexity
+
+
 
 section IntrinsicBall
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -59,49 +55,49 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 noncomputable def minimizingVec
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) : TangentSpace I a :=
   Classical.choose
-    (hopf_rinow_expMapIntrinsic_surjective_minimizing
+    (Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing
       (I := I) g hEnorm a b)
 
 theorem minimizingVec_exp
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) :
     expMapIntrinsic (I := I) g hEnorm a (minimizingVec (I := I) g hEnorm a b) = b :=
   (Classical.choose_spec
-    (hopf_rinow_expMapIntrinsic_surjective_minimizing
+    (Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing
       (I := I) g hEnorm a b)).1
 
 theorem minimizingVec_len
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) :
     Real.sqrt (g.inner a (minimizingVec (I := I) g hEnorm a b)
         (minimizingVec (I := I) g hEnorm a b)) =
       (riemannianEDist I a b).toReal :=
   (Classical.choose_spec
-    (hopf_rinow_expMapIntrinsic_surjective_minimizing
+    (Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing
       (I := I) g hEnorm a b)).2
 
 noncomputable def minJoin
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) (t : ℝ) : M :=
   intrinsicGeodesic (I := I) g hEnorm a
     (minimizingVec (I := I) g hEnorm a b) t
 
 @[simp] theorem minJoin_zero
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) : minJoin (I := I) g hEnorm a b 0 = a := by
   exact intrinsicGeodesic_zero (I := I) g hEnorm a
     (minimizingVec (I := I) g hEnorm a b)
 
 @[simp] theorem minJoin_one
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) : minJoin (I := I) g hEnorm a b 1 = b := by
   change intrinsicGeodesic (I := I) g hEnorm a
     (minimizingVec (I := I) g hEnorm a b) 1 = b
@@ -109,53 +105,53 @@ noncomputable def minJoin
 
 theorem minJoin_cont
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) : Continuous (minJoin (I := I) g hEnorm a b) :=
   intrinsicGeodesic_continuous (I := I) g hEnorm a
     (minimizingVec (I := I) g hEnorm a b)
 
 theorem minJoin_edist_le
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) {t : ℝ} (ht : 0 ≤ t) :
     riemannianEDist I a (minJoin (I := I) g hEnorm a b t) ≤
       ENNReal.ofReal ((riemannianEDist I a b).toReal * t) := by
   simpa only [minJoin, intrinsicGeodesic_zero, minimizingVec_len, sub_zero] using
-    intrinsicGeodesic_riemannianEDist_le
+    Exponential.intrinsicGeodesic_riemannianEDist_le
       (I := I) g hEnorm a (minimizingVec (I := I) g hEnorm a b)
         (s := 0) (t := t) ht
 
 theorem minJoin_arcLength
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) :
-    Variation.arcLength (I := I) g (minJoin (I := I) g hEnorm a b) 0 1 =
+    Variation.Curve.arcLength (I := I) g (minJoin (I := I) g hEnorm a b) 0 1 =
       (riemannianEDist I a b).toReal := by
   have harc :
-      Variation.arcLength (I := I) g
+      Variation.Curve.arcLength (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm a
             (minimizingVec (I := I) g hEnorm a b)) 0 1 =
         Real.sqrt
           (g.inner a (minimizingVec (I := I) g hEnorm a b)
             (minimizingVec (I := I) g hEnorm a b)) := by
     have hI :
-        Variation.arcLength (I := I) g
+        Variation.Curve.arcLength (I := I) g
             (intrinsicGeodesic (I := I) g hEnorm a
               (minimizingVec (I := I) g hEnorm a b)) 0 1 =
           ∫ _t in (0 : ℝ)..1,
             Real.sqrt
               (g.inner a (minimizingVec (I := I) g hEnorm a b)
                 (minimizingVec (I := I) g hEnorm a b)) := by
-      unfold Variation.arcLength
+      unfold Variation.Curve.arcLength
       apply intervalIntegral.integral_congr
       intro t _
       dsimp only
       congr 1
-      exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm a
+      exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm a
         (minimizingVec (I := I) g hEnorm a b) t
     rw [hI, intervalIntegral.integral_const, smul_eq_mul]
     norm_num
-  change Variation.arcLength (I := I) g
+  change Variation.Curve.arcLength (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm a
         (minimizingVec (I := I) g hEnorm a b)) 0 1 =
     (riemannianEDist I a b).toReal
@@ -163,7 +159,7 @@ theorem minJoin_arcLength
 
 theorem minJoin_pathLen
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (a b : M) :
     Manifold.pathELength I (minJoin (I := I) g hEnorm a b) 0 1 =
       ENNReal.ofReal ((riemannianEDist I a b).toReal) := by
@@ -173,13 +169,13 @@ theorem minJoin_pathLen
       (intrinsicGeodesic_contMDiffOn (I := I) g hEnorm a
         (minimizingVec (I := I) g hEnorm a b)).mono
         (Set.subset_univ _)
-  rw [Geodesic.pathELength_eq_arcLength_riemannianBundle (I := I) g zero_le_one
-      (Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
+  rw [Variation.Curve.pathELength_eq_arcLength_riemannianBundle (I := I) g zero_le_one
+      (Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
         (I := I) g zero_le_one hγC1)
       (fun t _ => hEnorm (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))]
   change ENNReal.ofReal
-      (Variation.arcLength (I := I) g
+      (Variation.Curve.arcLength (I := I) g
         (minJoin (I := I) g hEnorm a b) 0 1) =
     ENNReal.ofReal ((riemannianEDist I a b).toReal)
   rw [minJoin_arcLength (I := I) g hEnorm a b]
@@ -188,19 +184,19 @@ omit [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in
 theorem intrinsicGeodesic_riemannianEDist_le_radius
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) {t : ℝ} (ht : 0 ≤ t) :
     riemannianEDist I p (intrinsicGeodesic (I := I) g hEnorm p v t)
       ≤ ENNReal.ofReal (Real.sqrt (g.inner p v v) * t) := by
   simpa only [intrinsicGeodesic_zero, sub_zero] using
-    intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v
+    Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v
       (s := 0) (t := t) ht
 
 omit [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in
 theorem smallNormalBall_radial_confined
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) {ρ : ℝ}
     (hv : Real.sqrt (g.inner p v v) < ρ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     intrinsicGeodesic (I := I) g hEnorm p v t ∈ smallNormalBall (I := I) p ρ := by
@@ -220,7 +216,7 @@ omit [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in
 theorem joinedIn_centre_smallNormalBall
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) {ρ : ℝ}
     (hv : Real.sqrt (g.inner p v v) < ρ) :
     JoinedIn (smallNormalBall (I := I) p ρ) p
@@ -256,8 +252,8 @@ theorem joinedIn_centre_smallNormalBall_of_complete_metric
     letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
     letI : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
     letI : CompleteSpace M := hcomplete.complete
-    let hEnorm : IsMetricNorm (I := I) (M := M) g :=
-      fun x w => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x w
+    let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g :=
+      fun x w => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x w
     JoinedIn (smallNormalBall (I := I) p ρ) p
       (expMapIntrinsic (I := I) g hEnorm p v) := by
   let : IsManifold I 1 M :=
@@ -273,15 +269,15 @@ theorem joinedIn_centre_smallNormalBall_of_complete_metric
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x w
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x w
   exact joinedIn_centre_smallNormalBall (I := I) (M := M) g hEnorm p v hv
 
 end IntrinsicBall
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Convexity
 
 end

@@ -13,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPresentation
 
 variable {W W' : CompactCarrier.{u}} {n r : ℕ}
   (B : PrimitiveFillingPresentation W n r) (B' : PrimitiveFillingPresentation W' n r)
@@ -50,13 +50,13 @@ def labelledPieceDiffeomorph (i : Fin B.presentation.components.count) :
 def cutDiffeomorph : B.presentation.cutCarrier.Carrier ≃ₘ⟮B.presentation.cutCarrier.model,
     B'.presentation.cutCarrier.model⟯
       B'.presentation.cutCarrier.Carrier :=
-  PrimitiveFillingComponents.diffeomorph B.presentation.components B'.presentation.components
+  Seifert.diffeomorph B.presentation.components B'.presentation.components
     (B.piece.symm.trans B'.piece) (B.labelledPieceDiffeomorph B' g)
 
 theorem cutDiffeomorph_piece (i : Option (Fin n))
     (x : B.presentation.components.piece (B.piece i)) :
     B.cutDiffeomorph B' g x.val = (g i x).val := by
-  rw [cutDiffeomorph, PrimitiveFillingComponents.diffeomorph_piece]
+  rw [cutDiffeomorph, Seifert.diffeomorph_piece]
   change (g (B.piece.symm (B.piece i)) ⟨x.val, _⟩).val = (g i x).val
   have he :
       (⟨B.piece.symm (B.piece i),
@@ -72,7 +72,7 @@ theorem cutDiffeomorph_image_piece (i : Option (Fin n)) :
       (B.presentation.components.piece (B.piece i) : Set B.presentation.cutCarrier.Carrier) =
         (B'.presentation.components.piece (B'.piece i) :
           Set B'.presentation.cutCarrier.Carrier) := by
-  rw [cutDiffeomorph, PrimitiveFillingComponents.diffeomorph_image_piece]
+  rw [cutDiffeomorph, Seifert.diffeomorph_image_piece]
   simp only [Equiv.trans_apply, Equiv.symm_apply_apply]
 
 theorem cutDiffeomorph_host_orientation
@@ -109,4 +109,4 @@ theorem cutDiffeomorph_host_orientation
   rw [he]
   exact ho x
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPresentation

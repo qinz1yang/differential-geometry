@@ -14,65 +14,64 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-theorem SmoothDisk.boundaryFluxDensity_congr (u : SmoothDisk (I := I) (Q := Q))
+theorem _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.boundaryFluxDensity_congr (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) {V V' : ∀ z : Disk, TangentSpace I (u.map z)}
-    (h : ∀ x : ℝ, V (diskBoundary (x : Surgery.Topology.Circle)) =
-      V' (diskBoundary (x : Surgery.Topology.Circle))) :
+    (h : ∀ x : ℝ, V (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+      V' (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :
     u.boundaryFluxDensity g V = u.boundaryFluxDensity g V' := by
   funext x
-  simp only [SmoothDisk.boundaryFluxDensity, h x]
+  simp only [MinimalSurface.Plateau.SmoothDisk.boundaryFluxDensity, h x]
 
-theorem SmoothDisk.boundaryFlux_congr (u : SmoothDisk (I := I) (Q := Q))
+theorem _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.boundaryFlux_congr (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) {V V' : ∀ z : Disk, TangentSpace I (u.map z)}
-    (h : ∀ x : ℝ, V (diskBoundary (x : Surgery.Topology.Circle)) =
-      V' (diskBoundary (x : Surgery.Topology.Circle))) :
+    (h : ∀ x : ℝ, V (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+      V' (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :
     u.boundaryFlux g V = u.boundaryFlux g V' := by
-  unfold SmoothDisk.boundaryFlux
-  rw [SmoothDisk.boundaryFluxDensity_congr u g h]
+  unfold MinimalSurface.Plateau.SmoothDisk.boundaryFlux
+  rw [MinimalSurface.Plateau.SmoothDisk.boundaryFluxDensity_congr u g h]
 
 omit [IsManifold I ∞ Q] in
-theorem SmoothDisk.isotopyVelocity_diskBoundary_eq_curveVelocity
-    (u : SmoothDisk (I := I) (Q := Q)) (Phi : ℝ → Diffeomorph I I Q Q ∞)
+theorem _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.isotopyVelocity_diskBoundary_eq_curveVelocity
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (J : Set ℝ) (t₀ : ℝ) (hid : ∀ q, Phi t₀ q = q)
     (γ : ℝ → ContinuousFreeLoop Q)
-    (hbdy : ∀ t ∈ J, ∀ z : Surgery.Topology.Circle, Phi t (γ t₀ z) = γ t z)
-    (htrace : ∀ z : Surgery.Topology.Circle, u.map (diskBoundary z) = γ t₀ z)
+    (hbdy : ∀ t ∈ J, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, Phi t (γ t₀ z) = γ t z)
+    (htrace : ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, u.map (diskBoundary z) = γ t₀ z)
     (x : ℝ) :
-    (u.isotopyVelocity Phi J t₀ hid (diskBoundary (x : Surgery.Topology.Circle)) : E) =
+    (u.isotopyVelocity Phi J t₀ hid (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) : E) =
       ((curveOfLoopFamily γ).velocity (I := I) J x t₀ : E) := by
-  have hfun : ∀ t ∈ J, Phi t (u.map (diskBoundary (x : Surgery.Topology.Circle))) =
+  have hfun : ∀ t ∈ J, Phi t (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) =
       (curveOfLoopFamily γ).lift x t := by
     intro t ht
-    simpa only [CurveMap.lift, curveOfLoopFamily, htrace (x : Surgery.Topology.Circle)]
-      using hbdy t ht (x : Surgery.Topology.Circle)
-  have hpt : Phi t₀ (u.map (diskBoundary (x : Surgery.Topology.Circle))) =
+    simpa only [CurveMap.lift, curveOfLoopFamily, htrace (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)]
+      using hbdy t ht (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+  have hpt : Phi t₀ (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) =
       (curveOfLoopFamily γ).lift x t₀ := by
-    simpa only [CurveMap.lift, curveOfLoopFamily, htrace (x : Surgery.Topology.Circle)]
-      using hid (γ t₀ (x : Surgery.Topology.Circle))
+    simpa only [CurveMap.lift, curveOfLoopFamily, htrace (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)]
+      using hid (γ t₀ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
   have hmain := mfderivWithin_congr (I := 𝓘(ℝ, ℝ)) (I' := I)
-    (f₁ := fun t : ℝ => Phi t (u.map (diskBoundary (x : Surgery.Topology.Circle))))
+    (f₁ := fun t : ℝ => Phi t (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))))
     (f := fun t : ℝ => (curveOfLoopFamily γ).lift x t) (s := J) (x := t₀) hfun hpt
   have hval := congrArg (fun L => L 1) hmain
   change ((mfderivWithin 𝓘(ℝ, ℝ) I
-      (fun t : ℝ => Phi t (u.map (diskBoundary (x : Surgery.Topology.Circle)))) J t₀ 1 :
-        TangentSpace I (Phi t₀ (u.map (diskBoundary (x : Surgery.Topology.Circle))))) : E) =
+      (fun t : ℝ => Phi t (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))) J t₀ 1 :
+        TangentSpace I (Phi t₀ (u.map (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))))) : E) =
     (((curveOfLoopFamily γ).velocity (I := I) J x t₀ :
       TangentSpace I ((curveOfLoopFamily γ).lift x t₀)) : E)
   exact congrArg (fun w => (w : E)) hval
 
 omit [IsManifold I ∞ Q] in
-theorem SmoothDisk.isotopyVelocity_congr_of_mem_nhds
-    (u : SmoothDisk (I := I) (Q := Q)) (Phi : ℝ → Diffeomorph I I Q Q ∞)
+theorem _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.isotopyVelocity_congr_of_mem_nhds
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (Phi : ℝ → Diffeomorph I I Q Q ∞)
     {J J' : Set ℝ} (t₀ : ℝ) (hid : ∀ q, Phi t₀ q = q) (hJ : J ∈ 𝓝 t₀)
     (hJ' : J' ∈ 𝓝 t₀) :
     u.isotopyVelocity Phi J t₀ hid = u.isotopyVelocity Phi J' t₀ hid := by
@@ -83,25 +82,25 @@ theorem SmoothDisk.isotopyVelocity_congr_of_mem_nhds
 
 theorem transportedAreaFirstVariation_of_isotopy_smoothOn_nhds
     [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [CompactSpace Q] [SigmaCompactSpace Q]
-    {D : RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
-    (u : SmoothDisk (I := I) (Q := Q)) (hconformal : u.IsConformal (W.family.metric t₀))
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
     (Phi : ℝ → Diffeomorph I I Q Q ∞) {T : Set ℝ} (hTopen : IsOpen T) (hT₀ : t₀ ∈ T)
     (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
       (univ ×ˢ T))
     (hid : ∀ q, Phi t₀ q = q) :
-    TransportedAreaFirstVariation W t₀ u Phi hid := by
+    DiskArea.PlateauMorreyFrontier.TransportedAreaFirstVariation W t₀ u Phi hid := by
   classical
-  let c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E :=
-    DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q :=
-    DifferentialGeometry.Geometry.Topology.StandardModelCopy.compactSpace c
+    DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy.compactSpace c
   have hreg : D.regular ∈ 𝓝 t₀ :=
     D.regular_isOpen.mem_nhds (W.regular ⟨ht₀.1, ht₀.2.le⟩)
   obtain ⟨-, hFluxT, hDerivT⟩ :=
-    SmoothDisk.hasDerivAt_transportedArea_isotopy_flux c W.smooth hreg u hconformal hharmonic
+    MinimalSurface.Plateau.SmoothDisk.hasDerivAt_transportedArea_isotopy_flux c W.smooth hreg u hconformal hharmonic
       hTopen hT₀ Phi hPhi hid
   have hslice (z : Disk) :
       MDifferentiableAt 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) t₀ :=
@@ -133,7 +132,7 @@ theorem transportedAreaFirstVariation_of_isotopy_smoothOn_nhds
         u.metricVariationDensity W.family.metric T t₀ ⟨z, hz⟩ from dite_eq_left hz,
       show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
         u.metricVariationDensity W.family.metric (Icc a b) t₀ ⟨z, hz⟩ from dite_eq_left hz]
-    simp only [SmoothDisk.metricVariationDensity]
+    simp only [MinimalSurface.Plateau.SmoothDisk.metricVariationDensity]
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds (hTopen.mem_nhds hT₀),
         derivWithin_of_mem_nhds (hTopen.mem_nhds hT₀),
@@ -155,13 +154,13 @@ theorem exists_diskBoundaryVelocityExtension_of_loopFamilyVelocityExtension
     [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [CompactSpace Q] [SigmaCompactSpace Q]
     {a b : ℝ} (γ : ℝ → ContinuousFreeLoop Q) (t₀ : ℝ) (ht₀ : t₀ ∈ Ioo a b)
     (hvel : LoopFamilyVelocityExtension (I := I) a b γ)
-    (u : SmoothDisk (I := I) (Q := Q))
-    (htrace : ∀ z : Surgery.Topology.Circle, u.map (diskBoundary z) = γ t₀ z) :
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
+    (htrace : ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, u.map (diskBoundary z) = γ t₀ z) :
     ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph I I Q Q ∞, ∃ hid : ∀ q, Φ t₀ q = q,
-      (∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z : Surgery.Topology.Circle,
+      (∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
         Φ t (γ t₀ z) = γ t z) ∧
       ∀ x : ℝ, (u.isotopyVelocity Φ (Icc a b) t₀ hid
-          (diskBoundary (x : Surgery.Topology.Circle)) : E) =
+          (diskBoundary (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) : E) =
         ((curveOfLoopFamily γ).velocity (I := I) (Icc a b) x t₀ : E) := by
   obtain ⟨X, hX, hvelIci, hvelIic⟩ := hvel
   obtain ⟨ε, hε, Φ, hΦ, hid, htraj⟩ :=
@@ -177,22 +176,22 @@ theorem exists_diskBoundaryVelocityExtension_of_loopFamilyVelocityExtension
         (Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε)) x t₀ := by
     simp only [CurveMap.velocity, CurveMap.lift, curveOfLoopFamily]
     rw [mfderivWithin_of_mem_nhds hIcc, mfderivWithin_of_mem_nhds hS]
-  rw [SmoothDisk.isotopyVelocity_congr_of_mem_nhds u Φ t₀ hid hIcc hS, hvelIcc]
-  exact SmoothDisk.isotopyVelocity_diskBoundary_eq_curveVelocity u Φ _ t₀ hid γ htraj htrace x
+  rw [MinimalSurface.Plateau.SmoothDisk.isotopyVelocity_congr_of_mem_nhds u Φ t₀ hid hIcc hS, hvelIcc]
+  exact MinimalSurface.Plateau.SmoothDisk.isotopyVelocity_diskBoundary_eq_curveVelocity u Φ _ t₀ hid γ htraj htrace x
 
 theorem exists_transportedAreaFirstVariation_of_loopFamilyVelocityExtension
     [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [CompactSpace Q] [SigmaCompactSpace Q]
-    {D : RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ} (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (γ : ℝ → ContinuousFreeLoop Q) (t₀ : ℝ) (ht₀ : t₀ ∈ Ioo a b)
     (hvel : LoopFamilyVelocityExtension (I := I) a b γ)
-    (u : SmoothDisk (I := I) (Q := Q)) (hconformal : u.IsConformal (W.family.metric t₀))
+    (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)) (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀)) :
     ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph I I Q Q ∞, ∃ hid : ∀ q, Φ t₀ q = q,
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Φ p.2 p.1)
         (univ ×ˢ (Ioo a b ∩ Ioo (t₀ - ε) (t₀ + ε))) ∧
-      (∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z : Surgery.Topology.Circle,
+      (∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
         Φ t (γ t₀ z) = γ t z) ∧
-      TransportedAreaFirstVariation W t₀ u Φ hid := by
+      DiskArea.PlateauMorreyFrontier.TransportedAreaFirstVariation W t₀ u Φ hid := by
   obtain ⟨X, hX, hvelIci, hvelIic⟩ := hvel
   obtain ⟨ε, hε, Φ, hΦ, hid, htraj⟩ :=
     Diffeomorph.exists_isotopy_of_velocityExtension (I := I) (M := Q)
@@ -205,4 +204,4 @@ theorem exists_transportedAreaFirstVariation_of_loopFamilyVelocityExtension
     hconformal hharmonic Φ (isOpen_Ioo.inter isOpen_Ioo)
     ⟨ht₀, by constructor <;> linarith⟩ hΦ' hid
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening

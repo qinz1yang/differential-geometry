@@ -10,21 +10,20 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.CurveEnergy
+namespace DifferentialGeometry.Analysis.Integration
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
-  {D : RealTimeInterval}
+  {D : TimeInterval.RealTimeInterval}
 
 theorem continuousOn_curveSpeedSq
     {g : ℝ → SmoothRiemannianMetric I M} {gamma : ℝ → M} {T a b : ℝ}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma)
     (hback : Set.MapsTo (fun s : ℝ => T - s) (Set.uIcc a b) D.carrier) :
     ContinuousOn (fun s : ℝ => (g (T - s)).inner (gamma s)
@@ -44,12 +43,12 @@ theorem continuousOn_curveSpeedSq
     exact (continuous_const.sub continuous_subtype_val).subtype_mk _
   have hvel : Continuous velocityLift := by
     exact
-      (DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
         (I := I) (M := M) (n := (1 : WithTop ℕ∞)) (by simp) hgamma).comp
         continuous_subtype_val
   have hinput : Continuous input := htime.prodMk hvel
   apply Continuous.congr
-    ((metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := I) (M := M)
+    ((DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := I) (M := M)
       g hg (K := D.carrier) (fun _ ht => ht)).comp hinput)
   intro s
   rfl
@@ -57,7 +56,7 @@ theorem continuousOn_curveSpeedSq
 theorem continuousOn_scalar_add_curveSpeedSq
     {g : ℝ → SmoothRiemannianMetric I M} {R : ℝ → M → ℝ} {gamma : ℝ → M}
     {T a b : ℝ}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (hR : ContinuousOn (fun q : ℝ × M => R q.1 q.2)
       (D.carrier ×ˢ (Set.univ : Set M)))
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma)
@@ -80,7 +79,7 @@ theorem continuousOn_scalar_add_curveSpeedSq
 theorem continuousOn_sqrt_mul_scalar_add_curveSpeedSq
     {g : ℝ → SmoothRiemannianMetric I M} {R : ℝ → M → ℝ} {gamma : ℝ → M}
     {T a b : ℝ}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (hR : ContinuousOn (fun q : ℝ × M => R q.1 q.2)
       (D.carrier ×ˢ (Set.univ : Set M)))
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma)
@@ -94,4 +93,4 @@ theorem continuousOn_sqrt_mul_scalar_add_curveSpeedSq
   Real.continuous_sqrt.continuousOn.mul
     (continuousOn_scalar_add_curveSpeedSq hg hR hgamma hback)
 
-end DifferentialGeometry.Analysis.CurveEnergy
+end DifferentialGeometry.Analysis.Integration

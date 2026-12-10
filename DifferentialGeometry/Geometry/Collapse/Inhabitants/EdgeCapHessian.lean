@@ -65,24 +65,18 @@ import all Mathlib.Topology.Separation.Regular
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric Filter
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
-open DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
-open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
-open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.StandardCap
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube (PlaneModel)
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel (PlaneModel)
 open scoped Manifold ContDiff Topology InnerProductSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] capPlaneDimensionFact
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapHessian
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 abbrev capKappa := scaledCapMetric capExampleEpsilon capExampleEpsilon_pos
 abbrev polar := capPolarPartial capExampleEpsilon capExampleEpsilon_pos
 
@@ -116,7 +110,7 @@ theorem endProjection_derivative (q : endDomain) (v : TangentSpace PlaneModel q)
 
 local instance endDomainSigmaCompact : SigmaCompactSpace endDomain :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen PlaneModel endDomain.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen PlaneModel endDomain.isOpen)
 
 def endPullMetric : SmoothRiemannianMetric PlaneModel endDomain :=
   localPullMetric capKappa endProjection endProjection_local
@@ -257,4 +251,4 @@ theorem realCollarPoint_height_hessian (u v : TangentSpace (𝓡 3) realCollarPo
   have hp := mul_pos he ht
   nlinarith
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapHessian
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

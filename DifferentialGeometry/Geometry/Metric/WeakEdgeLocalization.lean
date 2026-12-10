@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -85,4 +85,4 @@ theorem weak_edge_quotient_alternative {P ρ : X → ℝ} {K Λ : NNReal}
     have h2 := mul_le_mul_of_nonneg_right hΔ (hpos p).le
     nlinarith [mul_pos hΔ0 (hpos p)]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
-  DifferentialGeometry.Tensor.Coordinates
+  DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
 namespace DifferentialGeometry.VectorField
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -38,8 +38,8 @@ theorem metricFlat_gradientInChart (g : SmoothRiemannianMetric I M)
     (c.symm.contMDiffOn_toFun.contMDiffAt (c.symm.open_source.mem_nhds hc)).mdifferentiableAt (by simp)
   have hcomp := mfderiv_comp y hf hsymm
   ext w
-  rw [← hty, flatChart_apply g x (show (extChartAt I x).symm y ∈ coordinateFrameSet x by
-    simpa [coordinateFrameSet, coordinateTrivializationAt] using hy')]
+  rw [← hty, flatChart_apply g x (show (extChartAt I x).symm y ∈ DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet x by
+    simpa [DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet, DifferentialGeometry.Geometry.Coordinates.coordinateTrivializationAt] using hy')]
   rw [hty]
   have hcancel : (trivializationAt E (TangentSpace I) x).symmL ℝ ((extChartAt I x).symm y)
       (gradientInChart g f x y) = gradientFun g f ((extChartAt I x).symm y) := by
@@ -169,12 +169,12 @@ theorem linearizationAtZero_gradientFun_apply_metricSharp
     (hcrit : mfderiv I 𝓘(ℝ, ℝ) f x = 0) (v : TangentSpace I x) :
     linearizationAtZero ((gradientFun_contMDiffAt g hf).mdifferentiableAt (by simp))
         (gradientFun_eq_zero_of_mfderiv_eq_zero g f hcrit) v =
-      metricSharp g x
+      DifferentialGeometry.Geometry.Metric.metricSharp g x
         (fderiv ℝ (fderiv ℝ (fun z => f ((extChartAt I x).symm z)))
           (extChartAt I x x) v).toLinearMap := by
   apply (metricFlatEquiv g x).injective
   ext w
-  erw [metricFlatEquiv_apply, metricFlatEquiv_apply, inner_metricSharp,
+  erw [metricFlatEquiv_apply, metricFlatEquiv_apply, DifferentialGeometry.Geometry.Metric.inner_metricSharp,
     metric_inner_linearizationAtZero_gradientFun g hx hf hcrit]
   rfl
 

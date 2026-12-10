@@ -72,7 +72,7 @@ theorem compactSupportFlow_density_eq_mul_fixed_frame [T2Space M]
       (fun x : M => (⟨x, X x⟩ : TangentBundle 𝓘(ℝ, E) M)))
     (hXc : HasCompactSupport X) :
     let Φ := Diffeomorph.compactSupportFlow X hX hXc
-    let G := fun t => (Diffeomorph.pullbackMetric g (Φ t)).pullback
+    let G := fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).pullback
       (fun q : N => U q) hU hi
     (∀ t, riemannianAreaDensity g (Φ t ∘ U) z = riemannianAreaDensity g U z *
       tangentTwoJacobian (G t) (b 0) (b 1)) ∧
@@ -81,7 +81,7 @@ theorem compactSupportFlow_density_eq_mul_fixed_frame [T2Space M]
           deriv (deriv (fun s => tangentTwoJacobian (G s) (b 0) (b 1))) t := by
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
   let gD := g.pullback (fun q : N => U q) hU hi
-  let G := fun t => (Diffeomorph.pullbackMetric g (Φ t)).pullback
+  let G := fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).pullback
     (fun q : N => U q) hU hi
   have hUd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z :=
     DifferentialGeometry.mdifferentiableAt_subtype_iff.mp
@@ -90,11 +90,11 @@ theorem compactSupportFlow_density_eq_mul_fixed_frame [T2Space M]
       riemannianAreaDensity g U z * tangentTwoJacobian (G t) (b 0) (b 1) := by
     calc
       riemannianAreaDensity g (Φ t ∘ U) z =
-          riemannianAreaDensity (Diffeomorph.pullbackMetric g (Φ t)) U z :=
+          riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) U z :=
         (riemannianAreaDensity_pullback g (Φ t) hUd).symm
       _ = tangentTwoJacobian (G t) (x := z) (1 : ℂ) Complex.I :=
         (tangentTwoJacobian_induced_complex_basis N
-          (Diffeomorph.pullbackMetric g (Φ t)) U hU hi z).symm
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) U hU hi z).symm
       _ = tangentTwoJacobian gD (x := z) (1 : ℂ) Complex.I *
           tangentTwoJacobian (G t) (b 0) (b 1) :=
         tangentTwoJacobian_eq_reference_mul gD (G t) z b hb (1 : ℂ) Complex.I

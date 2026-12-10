@@ -21,6 +21,8 @@ public import Mathlib.Tactic
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Geometry.Exponential.Flat
+
 public section
 
 noncomputable section
@@ -30,11 +32,11 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-open DifferentialGeometry.Geometry.FlatEuclidean
-open DifferentialGeometry.Geometry.FlatSurface
+open DifferentialGeometry.Geometry.Exponential.Flat
+open DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem rawGraphPresentation_of_invariantAxisDeck (Q : ConnectedClosedOrientedManifold 3)
     (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (p : E3 → Q.Carrier)
@@ -46,7 +48,7 @@ theorem rawGraphPresentation_of_invariantAxisDeck (Q : ConnectedClosedOrientedMa
     (hdet : ∀ γ : G,
       0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearEquiv.toLinearMap)
     (q : E3) (hq : q ≠ 0) (hfix : ∀ γ : G, γ.val.linearIsometryEquiv q = q) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
+    Nonempty (GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) := by
   obtain ⟨b, hb, hfinite⟩ := exists_bieberbach_lattice G hdisc hcov hfree
   let instQuotient : Finite (G ⧸ affineTranslationKernel G) := hfinite
   let instLinear : Finite (affineLinearHom.comp G.subtype).range :=
@@ -79,8 +81,8 @@ theorem rawGraphPresentation_of_invariantAxisDeck (Q : ConnectedClosedOrientedMa
   obtain ⟨F, f, hF, hdF, he, hr, hvalue⟩ :=
     exists_torusFibre_of_primitiveDeckCoordinate Q G p hp hs hrel (a • ell)
       honto hscaled hinc hprimitive hzero c hplane
-  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
-    (closedCarrier_boundary_eq_empty Q) F hF hdF f he hr
+  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (Geometrization.carrier Q)
+    (GraphManifold.closedCarrier_boundary_eq_empty Q) F hF hdF f he hr
 
 theorem rawGraphPresentation_of_centralDeck (Q : ConnectedClosedOrientedManifold 3)
     (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (p : E3 → Q.Carrier)
@@ -92,7 +94,7 @@ theorem rawGraphPresentation_of_centralDeck (Q : ConnectedClosedOrientedManifold
     (hdet : ∀ γ : G,
       0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearEquiv.toLinearMap)
     (g : G) (hg : g ≠ 1) (hc : g ∈ Subgroup.center G) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
+    Nonempty (GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) := by
   obtain ⟨q, h⟩ := exists_centralDeck_fixedVector G hfree g hg hc
   exact rawGraphPresentation_of_invariantAxisDeck Q G p hp hs hrel hdisc hcov
     hfree hdet q h.1 h.2
@@ -112,7 +114,7 @@ theorem exists_torusFibre_of_cyclicDeck (Q : ConnectedClosedOrientedManifold 3)
       ContMDiff (𝓡 3) (𝓡 1) ∞ F ∧ (∀ z, Surjective (mfderiv (𝓡 3) (𝓡 1) F z)) ∧
       IsSmoothEmbedding torusModel (𝓡 3) ∞ f ∧ range f = F ⁻¹' {1} ∧
       (∀ x, F (p x) = AddCircle.diffeomorphCircle (ell x : AddCircle (1 : ℝ))) ∧
-      Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
+      Nonempty (GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) := by
   obtain ⟨ell, hel, hlin, hint, hk⟩ := exists_cyclicDeck_planeCoordinate
     (by simp) G hdisc hcov hfree hdet hcyclic
   obtain ⟨a, ha, hel', _hker, hint', hprim⟩ := DifferentialGeometry.Geometry.Exponential.exists_primitive_affine_covector G ell hel hlin
@@ -140,8 +142,8 @@ theorem exists_torusFibre_of_cyclicDeck (Q : ConnectedClosedOrientedManifold 3)
     exists_torusFibre_of_primitiveDeckCoordinate Q G p hp hs hrel ell' hel' hlin' hint'
       hprim hk' c hc
   refine ⟨ell', F, f, hel', hprim, hF, hdF, he, hr, hFp, ?_⟩
-  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
-    (closedCarrier_boundary_eq_empty Q) F hF hdF f he hr
+  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (Geometrization.carrier Q)
+    (GraphManifold.closedCarrier_boundary_eq_empty Q) F hF hdF f he hr
 
 theorem rawGraphPresentation_of_cyclicAffineCover
     (W : CompactCarrier.{u}) [instW : ConnectedSpace W.Carrier]
@@ -155,7 +157,7 @@ theorem rawGraphPresentation_of_cyclicAffineCover
     (hdet : ∀ γ : G,
       0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearEquiv.toLinearMap)
     (hcyclic : IsCyclic (affineLinearHom.comp G.subtype).range) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨Q, d, _hdo⟩ := exists_closedModel_of_boundary_eq_empty W hboundary
   have hp' : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (d ∘ p) := by
     intro x
@@ -184,7 +186,7 @@ theorem rawGraphPresentation_of_orderThreeNormalizerDeck
       γ.val.linearIsometryEquiv⁻¹ = g.val.linearIsometryEquiv ∨
       γ.val.linearIsometryEquiv * g.val.linearIsometryEquiv *
         γ.val.linearIsometryEquiv⁻¹ = g.val.linearIsometryEquiv⁻¹) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨b, hb, hf⟩ := exists_bieberbach_lattice G hdisc hcov hfree
   let instQuotient : Finite (G ⧸ affineTranslationKernel G) := hf
   let instLinear : Finite (affineLinearHom.comp G.subtype).range :=
@@ -215,7 +217,7 @@ theorem rawGraphPresentation_of_orderSixNormalizerDeck
       γ.val.linearIsometryEquiv⁻¹ = g.val.linearIsometryEquiv ∨
       γ.val.linearIsometryEquiv * g.val.linearIsometryEquiv *
         γ.val.linearIsometryEquiv⁻¹ = g.val.linearIsometryEquiv⁻¹) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨h3, hn⟩ := orderSix_square_cube_nontrivial g.val.linearIsometryEquiv ho
   have hsq : (g ^ 2).val.linearIsometryEquiv = g.val.linearIsometryEquiv ^ 2 :=
     map_pow (affineLinearHom.comp G.subtype) g 2
@@ -241,7 +243,7 @@ theorem rawGraphPresentation_of_sixElementDeck
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hdet : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
     (hc : Nat.card (affineLinearHom.comp G.subtype).range = 6) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨b, hb, hf⟩ := exists_bieberbach_lattice G hdisc hcov hfree
   let instQuotient : Finite (G ⧸ affineTranslationKernel G) := hf
   let instLinear : Finite (affineLinearHom.comp G.subtype).range :=
@@ -260,7 +262,7 @@ theorem rawGraphPresentation_of_sixElementDeck
 theorem nonempty_rawGraphPresentation_of_closedTorusCoordinates
     (Q : ConnectedClosedOrientedManifold.{u} 3)
     (e : Q.Carrier ≃ₘ⟮𝓡 3, torusModel.prod (𝓡 1)⟯ (Torus × Circle)) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
+    Nonempty (GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) := by
   let p : Q.Carrier → Circle := fun x => (e x).2
   let i : Torus → Torus × Circle := fun t => (t, 1)
   let f : Torus → Q.Carrier := e.symm ∘ i
@@ -303,14 +305,14 @@ theorem nonempty_rawGraphPresentation_of_closedTorusCoordinates
       refine ⟨(e x).1, ?_⟩
       change e.symm ((e x).1, 1) = x
       rw [← hx, e.symm_apply_apply]
-  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
-    (closedCarrier_boundary_eq_empty Q) p hp hsub f hf hr
+  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (Geometrization.carrier Q)
+    (GraphManifold.closedCarrier_boundary_eq_empty Q) p hp hsub f hf hr
 
 theorem nonempty_rawGraphPresentation_of_torusCoordinates
     (W : CompactCarrier.{u}) [instW : ConnectedSpace W.Carrier]
     (hboundary : W.model.boundary W.Carrier = ∅)
     (e : W.Carrier ≃ₘ⟮W.model, torusModel.prod (𝓡 1)⟯ (Torus × Circle)) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨Q, d, hd⟩ := exists_closedModel_of_boundary_eq_empty W hboundary
   obtain ⟨G⟩ := nonempty_rawGraphPresentation_of_closedTorusCoordinates Q (d.symm.trans e)
   exact nonempty_rawGraphPresentation_of_carrierDiffeomorph G d.symm
@@ -322,8 +324,8 @@ theorem rawGraphPresentation_of_periodicEuclideanCover
     (p : EuclideanSpace ℝ (Fin 3) → W.Carrier)
     (hp : IsLocalDiffeomorph (𝓡 3) W.model ∞ p) (hs : Surjective p)
     (hrel : ∀ x y, p x = p y ↔ ∃ m : Fin 3 → ℤ, y - x = ∑ i, m i • b i) :
-    Nonempty (RawGraphPresentation W) := by
-  obtain ⟨e, he⟩ := Geometry.FlatSurface.exists_diffeomorph_torus_of_periodicCover W b p hp hs hrel
+    Nonempty (GraphPresentation.RawGraphPresentation W) := by
+  obtain ⟨e, he⟩ := DifferentialGeometry.Geometry.Exponential.Flat.exists_diffeomorph_torus_of_periodicCover W b p hp hs hrel
   exact nonempty_rawGraphPresentation_of_torusCoordinates W hboundary e
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization

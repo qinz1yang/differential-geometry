@@ -21,7 +21,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,13 +34,13 @@ variable [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 def MetricVariationEquationOn
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop :=
-  DifferentialGeometry.RicciFlow.MetricConnectionFamilyVariationEquationOn (I := I) (S.family D)
-    (RicciAtFamily.toTensorField (I := I) S.ricciAt)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) : Prop :=
+  DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyVariationEquationOn (I := I) (S.family D)
+    (DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := I) S.ricciAt)
 
 structure IsSolutionOn
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop where
-  smoothMetric : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) : Prop where
+  smoothMetric : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D
     (S.family D).metric
   smoothConnection : DifferentialGeometry.Geometry.Connection.ConnectionFamilySmoothOn (I := I)
     (M := M) (S.family D)
@@ -51,27 +51,27 @@ structure IsSolutionOn
     ∀ {K : Set Real} {t : Real}, t ∈ K -> K ⊆ D.carrier -> ∀ x : M,
       DifferentiableWithinAt Real (fun s : Real => S.scalar s x) K t
   ricciCont :
-    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       D.carrier
       (fun t x => S.ricci t x)
   rm04Cont :
-    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
       D.carrier
       (fun t x => S.rm04 t x)
   ricciNormSpace :
     ∀ t : Real, t ∈ D.carrier -> ∀ x : M,
-      MDifferentiableAt I 𝓘(Real, Real) (ricciNorm (I := I) S t) x
+      MDifferentiableAt I 𝓘(Real, Real) (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t) x
   ricciNormGrad :
     ∀ t : Real, t ∈ D.carrier -> ∀ x : M,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (S.metric t)
-          (ricciNorm (I := I) S t) y) x
+          (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t) y) x
 
 namespace SolutionFamily
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivita
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) :
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.leviCivita
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     DifferentialGeometry.Geometry.Connection.IsLeviCivitaFamilyOn (I := I) (S.family D) := by
   intro t
   exact ⟨S.metricCompatible t,
@@ -80,7 +80,7 @@ theorem leviCivita
 
 end SolutionFamily
 structure ScalarContinuousOn
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) : Prop where
   scalar_continuousOn : ContinuousOn (fun q : Real × M => S.scalar q.1 q.2)
     (D.carrier ×ˢ (Set.univ : Set M))
 
@@ -88,8 +88,8 @@ namespace ScalarContinuousOn
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem continuous_subtype
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionFamily (I := I) (M := M)}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hreg : ScalarContinuousOn (I := I) (M := M) S D) :
     Continuous (fun q : {t : Real // t ∈ D.carrier} × M =>
       S.scalar q.1.1 q.2) := by
@@ -107,7 +107,7 @@ theorem continuous_subtype
 end ScalarContinuousOn
 
 structure CanonicalScalarRegularOn
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) : Prop where
   scalar_continuousOn : ContinuousOn (fun q : Real × M => S.scalar q.1 q.2)
     (D.carrier ×ˢ (Set.univ : Set M))
   scalar_time_within :
@@ -159,8 +159,8 @@ namespace CanonicalScalarRegularOn
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem toScalarContinuousOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionFamily (I := I) (M := M)}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hreg : CanonicalScalarRegularOn (I := I) (M := M) S D) :
     ScalarContinuousOn (I := I) (M := M) S D where
   scalar_continuousOn := hreg.scalar_continuousOn
@@ -168,23 +168,23 @@ theorem toScalarContinuousOn
 end CanonicalScalarRegularOn
 
 structure CanonicalRicciRegularOn
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop where
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) : Prop where
   ricci_cont :
-    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       D.carrier
       (fun t x => S.ricci t x)
   riemann_tensor_family_continuousOnSet :
-    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
       D.carrier
       (fun t x => S.rm04 t x)
   ricci_norm_space :
     ∀ t : Real, t ∈ D.carrier -> ∀ x : M,
-      MDifferentiableAt I 𝓘(Real, Real) (ricciNorm (I := I) S t) x
+      MDifferentiableAt I 𝓘(Real, Real) (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t) x
   ricci_norm_grad :
     ∀ t : Real, t ∈ D.carrier -> ∀ x : M,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (S.metric t)
-          (ricciNorm (I := I) S t) y) x
+          (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t) y) x
 
 namespace CanonicalRicciRegularOn
 
@@ -192,9 +192,9 @@ end CanonicalRicciRegularOn
 
 namespace SolutionFamily
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem scalar_continuousOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_continuousOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hreg : ScalarContinuousOn (I := I) (M := M) S D)
     (T : Real)
     (hT : Set.Icc 0 T ⊆ D.carrier) :
@@ -205,8 +205,8 @@ theorem scalar_continuousOn
 end SolutionFamily
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_timeShift
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionFamily (I := I) (M := M)}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D) (τ : Real) :
     IsSolutionOn (I := I) (S.timeShift τ) (D.timeShift τ) where
   smoothMetric := by
@@ -224,7 +224,7 @@ theorem isSolutionOn_timeShift
             (fun s : Real => (S.metric (s + τ)).inner x X Y)
             (D.timeShift τ).regular := by
         simpa [Function.comp_def] using hOld.comp haff.contDiffOn hmaps
-      simpa [SolutionFamily.family, SolutionFamily.timeShift] using hcomp
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift] using hcomp
     · intro x X Y
       have hOld := hS.smoothMetric.coeff_cont x X Y
       have htime : Continuous (fun s : Real => s + τ) :=
@@ -238,7 +238,7 @@ theorem isSolutionOn_timeShift
             (fun s : Real => (S.metric (s + τ)).inner x X Y)
             (D.timeShift τ).carrier := by
         simpa [Function.comp_def] using hOld.comp htime.continuousOn hmaps
-      simpa [SolutionFamily.family, SolutionFamily.timeShift] using hcomp
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift] using hcomp
     · have hmaps :
           Set.MapsTo (fun s : Real => s + τ) (D.timeShift τ).carrier D.carrier := by
         intro s hs
@@ -246,10 +246,10 @@ theorem isSolutionOn_timeShift
       have htime : Continuous (fun s : Real => s + τ) :=
         (continuous_id.add continuous_const)
       have hcont :=
-        DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.comp_time (I := I)
+        DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.comp_time (I := I)
           (M := M)
           hS.smoothMetric.metricTensor_cont htime hmaps
-      simpa [SolutionFamily.family, SolutionFamily.timeShift]
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift]
         using hcont
     · intro Idx _ frame u hframe i j
       have hOld :
@@ -274,19 +274,19 @@ theorem isSolutionOn_timeShift
                 (frame i p.2) (frame j p.2))
             ((D.timeShift τ).regular ×ˢ u) := by
         simpa [Function.comp_def] using hOld.comp hmapSmooth.contMDiffOn hmaps
-      simpa [SolutionFamily.family, SolutionFamily.timeShift]
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift]
         using hcomp
   smoothConnection := by
     intro t
-    let t' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D :=
+    let t' : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D :=
       ⟨(t : Real) + τ, t.2⟩
     have hOld := hS.smoothConnection t'
-    simpa [t', SolutionFamily.family, SolutionFamily.timeShift,
-      DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt,
-        SolutionFamily.connection] using hOld
+    simpa [t', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift,
+      DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.connectionAt,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using hOld
   equation := by
     intro t x X Y
-    let t' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D :=
+    let t' : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D :=
       ⟨(t : Real) + τ, t.2⟩
     have hOld := hS.equation t' x X Y
     have hshift :
@@ -320,7 +320,7 @@ theorem isSolutionOn_timeShift
       intro q hq
       exact ⟨hq.1, trivial⟩
     have hcomp := hS.scalarCont.comp hmapOn hmaps
-    simpa [SolutionFamily.scalar, SolutionFamily.timeShift, Function.comp_def] using hcomp
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift, Function.comp_def] using hcomp
   scalarTime := by
     intro K t ht hK x
     let shift : Real -> Real := fun s => s + τ
@@ -346,10 +346,10 @@ theorem isSolutionOn_timeShift
     have htime : Continuous (fun s : Real => s + τ) :=
       continuous_id.add continuous_const
     have hcont :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.comp_time (I := I)
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.comp_time (I := I)
         (M := M)
         hS.ricciCont htime hmaps
-    refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
+    refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
       hcont ?_
     intro s _ x
     rfl
@@ -361,10 +361,10 @@ theorem isSolutionOn_timeShift
     have htime : Continuous (fun s : Real => s + τ) :=
       continuous_id.add continuous_const
     have hcont :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.comp_time (I := I)
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.comp_time (I := I)
         (M := M)
         hS.rm04Cont htime hmaps
-    refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
+    refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
       hcont ?_
     intro s _ x
     rfl
@@ -379,20 +379,20 @@ theorem isSolutionOn_timeShift
 
 omit [SigmaCompactSpace M] in
 theorem isMetricEvolutionOn_of_isSolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionFamily (I := I) (M := M)}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D) :
-    DifferentialGeometry.RicciFlow.IsMetricEvolutionOn (I := I)
+    DifferentialGeometry.Geometry.Metric.Family.IsMetricEvolutionOn (I := I)
       (S.toMetricEvolutionData D) := by
   exact
     { smoothMetric := hS.smoothMetric
       smoothConnection := hS.smoothConnection
-      leviCivita := SolutionFamily.leviCivita (I := I) S
+      leviCivita := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.leviCivita (I := I) S
       equation := hS.equation }
 
 structure CompleteBoundedCurvatureSolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} where
-  solution : SolutionFamily (I := I) (M := M)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} where
+  solution : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)
   isSolution : IsSolutionOn (I := I) solution D
   complete : ∀ t : Real, t ∈ D.carrier →
     DifferentialGeometry.RiemannianMetricComplete (I := I) (solution.metric t)
@@ -404,9 +404,9 @@ structure CompleteBoundedCurvatureSolutionOn
 namespace CompleteBoundedCurvatureSolutionOn
 
 theorem isMetricEvolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D)) :
-    DifferentialGeometry.RicciFlow.IsMetricEvolutionOn (I := I)
+    DifferentialGeometry.Geometry.Metric.Family.IsMetricEvolutionOn (I := I)
       (S.solution.toMetricEvolutionData D) :=
   isMetricEvolutionOn_of_isSolutionOn S.isSolution
 
@@ -414,25 +414,25 @@ end CompleteBoundedCurvatureSolutionOn
 
 omit [SigmaCompactSpace M] in
 theorem metric_derivWithin_eq_neg_two_ricci
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (X Y : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real => (S.metric s).inner x X Y)
       ((-2 : Real) * S.ricciAt (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec2 X Y))
       D.carrier
       (t : Real) := by
-  simpa [MetricVariationEquationOn, RicciAtFamily.toTensorField] using
+  simpa [MetricVariationEquationOn, DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField] using
     hS.equation t x X Y
 
 omit [SigmaCompactSpace M] in
 theorem metricDerivAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (X Y : TangentSpace I x) :
     HasDerivAt
       (fun s : Real => (S.metric s).inner x X Y)
@@ -445,7 +445,7 @@ end DifferentialGeometry.RicciFlow
 
 section
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Connection
 open Bundle
 open scoped Manifold ContDiff Topology
@@ -468,10 +468,10 @@ variable [IsManifold I 1 M]
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_of_reg
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g : Real -> SmoothRiemannianMetric I M)
-    (hsmooth : MetricFamilySmoothOn (I := I) (M := M) D
-      ({ metric := g } : SolutionFamily (I := I) (M := M)).metric)
+    (hsmooth : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D
+      ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)).metric)
     (hpde : ∀ t ∈ D.regular, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivAt (fun s : Real => (g s).inner x v w)
         ((-2 : Real) * ricciTensor (I := I) (g t) x v w) t)
@@ -481,12 +481,12 @@ theorem isSolutionOn_of_reg
     (hscalarTime : ∀ t ∈ D.carrier, ∀ x : M,
       DifferentiableWithinAt Real (fun s : Real => metricScalarAt (I := I) (g s) x)
         D.carrier t)
-    (hricciCont : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
+    (hricciCont : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
       (fun t x => metricRicciAt (I := I) (g t) x))
-    (hrm04Cont : tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 D.carrier
+    (hrm04Cont : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 D.carrier
       (fun t x => metricRm04At (I := I) (g t) x)) :
     IsSolutionOn (I := I)
-      ({ metric := g } : SolutionFamily (I := I) (M := M)) D := by
+      ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) D := by
   refine
     { smoothMetric := hsmooth
       smoothConnection := ?_
@@ -498,8 +498,8 @@ theorem isSolutionOn_of_reg
       ricciNormSpace := ?_
       ricciNormGrad := ?_ }
   · intro t
-    simpa [SolutionFamily.family, SolutionFamily.connection,
-      MetricConnectionFamilyOn.connectionAt]
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
+      DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.connectionAt]
       using leviCivitaConnection_contMDiffCovariantDerivative (I := I)
         (g (t : Real))
   · intro t x X Y
@@ -507,32 +507,32 @@ theorem isSolutionOn_of_reg
         ((-2 : Real) * ricciTensor (I := I) (g (t : Real)) x X Y)
         D.carrier (t : Real) :=
       (hpde (t : Real) t.2 x X Y).hasDerivWithinAt
-    simpa [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using h
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using h
   · exact hscalarCont.congr (fun q _ => rfl)
   · intro K t htK hKsub x
     exact (hscalarTime t (hKsub htK) x).mono hKsub
-  · refine tensor0SFamilyContinuousOnSet.congr hricciCont (fun t _ x => ?_)
-    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
-  · refine tensor0SFamilyContinuousOnSet.congr hrm04Cont (fun t _ x => ?_)
-    simp only [SolutionFamily.rm04, metricRm04_apply]
+  · refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr hricciCont (fun t _ x => ?_)
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
+  · refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr hrm04Cont (fun t _ x => ?_)
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply]
   · intro t ht x
     have h := (contMDiff_normSq_twoTensor (I := I) (M := M)
       (g (t : Real)) (metricRicci (I := I) (M := M) (g (t : Real)))).mdifferentiableAt
       (by simp) (x := x)
     refine h.congr_of_eventuallyEq ?_
     filter_upwards with y
-    simp only [ricciNorm,
-      SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicci_apply]
   · intro t ht x
     have hsm : ContMDiff I 𝓘(Real, Real) ∞
-        (ricciNorm (I := I)
-          ({ metric := g } : SolutionFamily (I := I) (M := M))
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
+          ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
           (t : Real)) := by
       refine (contMDiff_normSq_twoTensor (I := I) (M := M)
         (g (t : Real)) (metricRicci (I := I) (M := M) (g (t : Real)))).congr ?_
       intro y
-      simp only [ricciNorm,
-        SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
+      simp only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicci_apply]
     exact gradientFun_mdiffAt (I := I) (g (t : Real)) hsm x
 
 end RicciFlow

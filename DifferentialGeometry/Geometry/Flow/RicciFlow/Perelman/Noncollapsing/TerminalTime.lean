@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -21,17 +21,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+theorem _root_.DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     (hreg : interior D.carrier ⊆ D.regular) {κ ρ : ℝ} {T : D.FlowTime}
-    (hlt : ∀ (t : D.FlowTime) (B : FlowMetricBall S t), (t : ℝ) < T → B.radius ≤ ρ →
+    (hlt : ∀ (t : D.FlowTime) (B : Noncollapsing.FlowMetricBall S t), (t : ℝ) < T → B.radius ≤ ρ →
       B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ)
-    (B : FlowMetricBall S T) (hρ : B.radius ≤ ρ) (hB : B.IsParabolicallyRmControlled) :
+    (B : Noncollapsing.FlowMetricBall S T) (hρ : B.radius ≤ ρ) (hB : B.IsParabolicallyRmControlled) :
     B.IsKappaNoncollapsed κ := by
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
   set t₀ : ℝ := (T : ℝ)
@@ -44,7 +44,7 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
     hreg (interior_mono hwin (by rw [interior_Icc]; exact hu))
   set V : Set M := riemannianBallOf (S.metric t₀) x r
   have hVmeas : MeasurableSet V :=
-    (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.metric t₀) x)
+    (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric t₀) x)
       continuous_const).measurableSet
   have htI : t₀ ∈ Icc (t₀ - r ^ 2) t₀ := ⟨sub_le_self _ (sq_nonneg r), le_rfl⟩
   have hkey : ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
@@ -82,7 +82,7 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
             c ^ 2 * (S.metric t₀).inner z v v ≤ (S.metric s).inner z v v := by
         intro z hz v
         have hzV : z ∈ V := lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hRr)
-        have hcmp := inner_le_exp_mul_inner_of_rmNormSq_le hS hr hwin hslabreg
+        have hcmp := Noncollapsing.inner_le_exp_mul_inner_of_rmNormSq_le hS hr hwin hslabreg
           (fun u hu => hcurv u hu z hzV) htI hsI v
         rw [habs1] at hcmp
         have hc2 : c ^ 2 * Real.exp (2 * a) = 1 := by
@@ -94,7 +94,7 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
               c ^ 2 * (Real.exp (2 * a) * (S.metric s).inner z v v) :=
             mul_le_mul_of_nonneg_left hcmp (by positivity)
           _ = (S.metric s).inner z v v := by rw [← mul_assoc, hc2, one_mul]
-      have hdist := Geometry.Riemannian.riemannianEDistOf_le_of_metric_lower_on_ball
+      have hdist := DifferentialGeometry.Geometry.Comparison.riemannianEDistOf_le_of_metric_lower_on_ball
         (S.metric t₀) (S.metric s) x y hc hbound hy
       have hlt' : (riemannianEDistOf (S.metric s) x y).toReal < c * R :=
         ENNReal.toReal_lt_of_lt_ofReal hy
@@ -103,7 +103,7 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
         simpa only [mul_comm] using hlt'.trans (mul_lt_mul_of_pos_left hRr hc)
       exact lt_of_le_of_lt hdist ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hdiv)
     let s' : D.FlowTime := ⟨s, hwin hsI⟩
-    let B' : FlowMetricBall S s' := ⟨x, r', hr'⟩
+    let B' : Noncollapsing.FlowMetricBall S s' := ⟨x, r', hr'⟩
     have hwin' : Icc (s - r' ^ 2) s ⊆ Icc (t₀ - r ^ 2) t₀ := by
       intro u hu
       refine ⟨?_, hu.2.trans hsI.2⟩
@@ -118,12 +118,12 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
       refine ⟨hwin'.trans hwin, fun u hu y hy => ?_⟩
       have h1 := hcurv u (hwin' hu) y (hsub hy)
       have hr4 : r' ^ 4 ≤ r ^ 4 := pow_le_pow_left₀ hr'.le (hr'R.trans hRr.le) 4
-      change r' ^ 4 * FlowMetricBall.rmNormSq S u y ≤ 1
-      rcases le_or_gt (FlowMetricBall.rmNormSq S u y) 0 with h | h
+      change r' ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S u y ≤ 1
+      rcases le_or_gt (Noncollapsing.FlowMetricBall.rmNormSq S u y) 0 with h | h
       · exact (mul_nonpos_of_nonneg_of_nonpos (pow_nonneg hr'.le 4) h).trans zero_le_one
       · exact (mul_le_mul_of_nonneg_right hr4 h.le).trans h1
     obtain ⟨hκ, hvol⟩ := hlt s' B' hsT ((hr'R.trans hRr.le).trans hρ) hB'
-    have hvolcmp := riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le hS hr hwin hslabreg hVmeas
+    have hvolcmp := Noncollapsing.riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le hS hr hwin hslabreg hVmeas
       (fun u hu y hy => hcurv u hu y hy) (subset_refl V) hsI htI
     rw [habs2] at hvolcmp
     have hmono : B'.volume ≤ riemannianVolumeMeasure I M (S.metric s) V :=
@@ -165,10 +165,10 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
   rwa [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hr.le] at hle
 
 theorem parabolicallyKappaNoncollapsedBelowScale_of_forall_time_lt
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     (hreg : interior D.carrier ⊆ D.regular) {κ ρ T : ℝ} (hρ : 0 < ρ)
     (hT : D.carrier ⊆ Iic T)
-    (hlt : ∀ (t : D.FlowTime) (B : FlowMetricBall S t), (t : ℝ) < T → B.radius ≤ ρ →
+    (hlt : ∀ (t : D.FlowTime) (B : Noncollapsing.FlowMetricBall S t), (t : ℝ) < T → B.radius ≤ ρ →
       B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) :
     ParabolicallyKappaNoncollapsedBelowScale S D κ ρ := by
   refine ⟨hρ, fun t B hr hB => ?_⟩

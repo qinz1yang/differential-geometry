@@ -7,41 +7,24 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.TensorFrameEnergy
 
 public section
 
-open DifferentialGeometry.TensorMetric
-  (coframeS
-    coframeS_apply
-    covariantTensorInnerPointwise
-    fiberNormSqSummand
-    lowerAllUpperIndices
-    lowerAllUpperIndices_apply
-    riemannianFiberNormSq
-    riemannianFiberNormSq_eq_tensorInnerPointwise
-    riemannianFiberNormSq_nonneg
-    riemannianFiberNormSq_slot0Curry_le_of_frame
-    riemannianFiberNormSq_sum_le_card_mul
-    slot0Curry
-    slot0Curry_apply
-    tensor00Scalar
-    tensor00Scalar_apply
-    tensorInnerPointwise
-    tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply tensor00Scalar tensor00Scalar_apply)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqSummand riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (riemannianFiberNormSq_slot0Curry_le_of_frame slot0Curry slot0Curry_apply)
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -61,7 +44,7 @@ private lemma riemannianFiberNormSq_eq_sum_toModel_sq
       ∑ ψ : Fin s → Fin n,
         Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Tr)
-              (unitZeroSec (I := I) (M := M) x))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
             (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (ψ k))) ^ 2 := by
   classical
   subst hn
@@ -101,14 +84,14 @@ private lemma riemannianFiberNormSq_eq_sum_toModel_sq
             (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (bse (ξ k))) =
         Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Tr)
-              (unitZeroSec (I := I) (M := M) x))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
             (fun j : Fin s => tangentSpaceModelContinuousLinearEquiv (I := I) x
               (bse (ξ (Fin.natAdd 0 j)))) := by
     intro ξ
     rw [lowerAllUpperIndices_apply (I := I) (M := M) g 0 s x (TensorRSSpace.toModel Tr)
       (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (bse (ξ k)))]
-    rw [toModel_tensorRS_apply (I := I) (M := M) 0 s x Tr (unitZeroSec (I := I) (M := M) x)]
-    rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel]
+    rw [toModel_tensorRS_apply (I := I) (M := M) 0 s x Tr (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel]
     rw [separableFormAt_zero (I := I) (M := M) g x
       (fun i : Fin 0 => tangentSpaceModelContinuousLinearEquiv (I := I) x
         (bse (ξ (Fin.castAdd s i))))]
@@ -121,7 +104,7 @@ private lemma riemannianFiberNormSq_eq_sum_toModel_sq
               (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (bse (ξ k))) =
         Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Tr)
-              (unitZeroSec (I := I) (M := M) x))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
             (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x
               (e (ξ (Fin.natAdd 0 k)))) ^ 2 := by
     intro ξ
@@ -153,10 +136,10 @@ private lemma orthoWeighted_frame_sum_collapse
     ∑ a : Fin n, g.inner x (e a) (e a₀) •
         Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Tr a)
-            (unitZeroSec (I := I) (M := M) x)) m =
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Tr a₀)
-          (unitZeroSec (I := I) (M := M) x)) m := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
   classical
   rw [Finset.sum_eq_single a₀]
   · rw [horth a₀ a₀, ite_eq_left rfl, one_smul]
@@ -177,7 +160,7 @@ private lemma frame_field_energy_eq_sum_trace_fiberNormSq
       field w m = ∑ a : Fin n, g.inner x (e a) w •
         Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Tr a)
-            (unitZeroSec (I := I) (M := M) x)) m) :
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m) :
     ∑ φ : Fin (s + 1) → Fin n,
         field (e (φ 0))
           (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (Fin.tail φ k))) ^ 2 =
@@ -198,7 +181,7 @@ private lemma frame_field_energy_eq_sum_trace_fiberNormSq
   let T : Fin n → (Fin s → TangentSpace I x) → ℝ := fun a m =>
     Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Tr a)
-        (unitZeroSec (I := I) (M := M) x))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
       (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (m k))
   have horthInner : ∀ i j : Fin n, inner ℝ (e i) (e j) = if i = j then 1 else 0 := by
     intro i j
@@ -284,7 +267,7 @@ theorem genuineTrace_le_of
     have hweight : ∀ (m : ℕ),
         ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
           (fun k => g.inner x (eF (K₀ k))) : Tensor0SSpace 0 I x) =
-          unitZeroSec (I := I) (M := M) x := by
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
       intro _
       have hcf : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
           (fun k => g.inner x (eF (K₀ k))) : Tensor0SSpace 0 I x) =
@@ -301,12 +284,12 @@ theorem genuineTrace_le_of
           exact k.elim0
         rw [h1, coframeS_apply (I := I) (M := M) g x 0 eF K₀ (fun k : Fin 0 => k.elim0)]
         simp
-      have hR : Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) m = 1 := by
-        rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
+      have hR : Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) m = 1 := by
+        rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
           ContinuousMultilinearMap.constOfIsEmpty_apply]
       rw [hL, hR]
     have hcoframe : coframeS (I := I) (M := M) g x 0 eF K₀ =
-        unitZeroSec (I := I) (M := M) x := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
       change ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
           (fun k => g.inner x (eF (K₀ k))) : Tensor0SSpace 0 I x) = _
       exact hweight 0
@@ -352,21 +335,21 @@ theorem genuineTrace_le_of
       have hslot : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
               slot0Curry (I := I) (M := M) g x s eF K₀
                 ((covGrad (I := I) (M := M) g 0 s S).toSection x) i)
-              (unitZeroSec (I := I) (M := M) x) =
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
             tensor0SCurry (I := I) (M := M) s x
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
                 (covGrad (I := I) (M := M) g 0 s S).toSection x)
-                (unitZeroSec (I := I) (M := M) x)) (eF i) := by
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (eF i) := by
         rw [slot0Curry_apply (I := I) (M := M) g x s eF K₀
           ((covGrad (I := I) (M := M) g 0 s S).toSection x) i
-          (unitZeroSec (I := I) (M := M) x)]
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)]
         rw [hcoframe]
         have hscalar : tensor00Scalar (I := I) (M := M) x
-            (unitZeroSec (I := I) (M := M) x) = 1 := by
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) = 1 := by
           rw [tensor00Scalar_apply (I := I) (M := M) x _ (fun k : Fin 0 => k.elim0)]
-          have hone : Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x)
+          have hone : Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
               (fun k : Fin 0 => k.elim0) = (1 : ℝ) := by
-            rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel]
+            rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel]
             simp
           rw [← hone]
           rfl
@@ -438,7 +421,7 @@ theorem exists_uniform_genuineCurvTracePureR_fiberNormSq_bound
             riemannianFiberNormSq (I := I) (M := M) g 0 s x T := by
     intro s
     obtain ⟨Ccurv, hCcurv_cont, hCcurv_nonneg, hCcurv_bound⟩ :=
-      exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
+      CurvatureOperator.Bounds.Uniform.exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
         (I := I) (M := M) g s
     have hCpt := (isCompact_univ (X := M)).image hCcurv_cont
     obtain ⟨C₀, hC₀⟩ := hCpt.bddAbove
@@ -494,7 +477,7 @@ theorem genuineThirdCurvFieldFibPureR_fiberNormEnergy_le
         ∑ a : Fin n, g.inner x (e a) w •
           Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Tr a)
-              (unitZeroSec (I := I) (M := M) x)) m := by
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
     intro w m; rw [genuineThirdCurvFieldFibPureR]
   rw [frame_field_energy_eq_sum_trace_fiberNormSq (I := I) (M := M) g s x e hn horth Tr
     (genuineThirdCurvFieldFibPureR (I := I) (M := M) g s S x e) hfield]

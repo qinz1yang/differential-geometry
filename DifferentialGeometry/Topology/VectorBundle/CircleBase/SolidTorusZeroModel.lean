@@ -13,7 +13,7 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped ContDiff Topology Manifold
-open DifferentialGeometry.Topology.Morse DifferentialGeometry.Manifold.RegularLevel
+open DifferentialGeometry.Topology.Morse
 
 namespace DifferentialGeometry.Topology.VectorBundle
 

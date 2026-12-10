@@ -10,10 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -46,14 +47,14 @@ private theorem crossingDepthLate_parameters
   exact ⟨hΔ0, hT'0, hT'lt, hgap, hTg0, hCΔ⟩
 
 private theorem crossingDepthLate_scalar_of_rm
-    {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
     {B : ℝ} (hB : 0 ≤ B)
     (hnorm : normSq0S g x 4 (metricRm04At g x) ≤ B ^ 2) :
     metricScalarAt g x ≤ 3 ^ 2 * B := by
   have hsc := scalar_abs_le_rm g x
-  have hfin : (Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) = 3 := by
-    change ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3
-    simp [ThreeSpace]
+  have hfin : (Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) : ℝ) = 3 := by
+    change ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℕ) : ℝ) = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hfin] at hsc
   exact (le_abs_self _).trans
     (hsc.trans (mul_le_mul_of_nonneg_left
@@ -62,15 +63,15 @@ private theorem crossingDepthLate_scalar_of_rm
 theorem depthExtendable_add_of_windowAnchorBound_late
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
-    {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
-    {H : ℕ → RetainedCoreHistory.{u}}
+    {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → Surgery.Topology.CutoffParameters} {δb : ℕ → ℝ}
+    {H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
-      GeometricCutoffRecord (H n).toHistory i (p n)}
-    (recordsF : ∀ n i, GeometricCutoffRecord (H n).toHistory i (pF n))
+      Surgery.Topology.GeometricCutoffRecord (H n).toHistory i (p n)}
+    (recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (H n).toHistory i (pF n))
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
-    {a₀ : ℝ} (ha₀ : 0 < a₀) (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) a₀ x ∧
+    {a₀ : ℝ} (ha₀ : 0 < a₀) (hHI : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((H n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
     (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
@@ -92,20 +93,20 @@ theorem depthExtendable_add_of_windowAnchorBound_late
     (hqR : ∀ n, qcan n < (G n).flow.scalar (t n) (y n))
     (hnot : ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hj : T₀ n ≤ (H n).time j.succ)
       (hl : j.succ ≤ Fin.last (H n).eventCount)
-      (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
+      (A : Surgery.Topology.BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
     {σ : ℕ → ℕ} (hσ : StrictMono σ) {Tstar M : ℝ} (hT : 0 < Tstar) (hM : 0 ≤ M) :
-    let K : ℕ → RetainedCoreHistory.{u} := fun n =>
+    let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun n =>
       (H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)
     let τ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon := fun n =>
       (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)
     ∀ ŷ : ∀ n, ((K n).toHistory.stageAt (τ n)).Carrier, (∀ n, HEq (ŷ n) (y n)) →
-    (∀ T : ℝ, 0 < T → T < Tstar → ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+    (∀ T : ℝ, 0 < T → T < Tstar → EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
       (fun n => (G n).flow.scalar (t n) (y n)) σ T) →
     (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       ∀ x ∈ riemannianBallOf ((K (σ i)).toHistory.stageMetric
@@ -114,7 +115,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late
       ∀ (w : Icc (0 : ℝ) (K (σ i)).toHistory.horizon),
         (w : ℝ) = t (σ i) - T' / (G (σ i)).flow.scalar (t (σ i)) (y (σ i)) →
       ∀ (hwt : w ≤ τ (σ i))
-        (Bt : BackwardPointTrace (K (σ i)).toHistory
+        (Bt : Surgery.Topology.BackwardPointTrace (K (σ i)).toHistory
           ((K (σ i)).toHistory.activeStage w)
           ((K (σ i)).toHistory.activeStage (τ (σ i)))
           ((K (σ i)).toHistory.activeStage_mono hwt) x),
@@ -123,7 +124,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late
           (Bt.point ((K (σ i)).toHistory.activeStage w) le_rfl
             ((K (σ i)).toHistory.activeStage_mono hwt)) ≤
           M * (G (σ i)).flow.scalar (t (σ i)) (y (σ i))) →
-    ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+    EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
       (fun n => (G n).flow.scalar (t n) (y n)) σ
       (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1))) := by
   intro K τ ŷ hŷ hext hanc A hA
@@ -136,7 +137,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
   have hev2 := hanc T' hT'0 hT'lt A hA
   obtain ⟨K₀, hK₀, hev3⟩ :=
-    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_late
+    Surgery.Topology.RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_late
       hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap hpinch hslab hat hts hderG hqR
       hnot hT₀
       (A := A) (T := Tg) (Q := 9 * K₁ + 4 * (M + 1)) hA hTg0
@@ -145,7 +146,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late
   filter_upwards [hev1, hev2, hσ.tendsto_atTop.eventually hev3,
     hσ.tendsto_atTop.eventually (hRt.eventually_gt_atTop Tg)] with i h1 h2 h3 h4
   generalize σ i = n at h1 h2 h3 h4 ⊢
-  have : IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier := by
+  have : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier := by
     infer_instance
   have hR := (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
   have hscalarBounds :
@@ -178,7 +179,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late
   obtain ⟨-, -, a, hat', ha, htr⟩ := h1
   by_cases hva : a ≤ v
   · obtain ⟨A₁, hA₁⟩ := htr x hx
-    have hpt := BackwardPointTrace.point_unique
+    have hpt := Surgery.Topology.BackwardPointTrace.point_unique
       (B.restrictFirst ((K n).toHistory.activeStage_mono hwv)
         ((K n).toHistory.activeStage_mono hvt))
       (A₁.restrictFirst ((K n).toHistory.activeStage_mono hva)
@@ -225,4 +226,4 @@ theorem depthExtendable_add_of_windowAnchorBound_late
       (hanchor.trans hanchorprop) htime v hwv hva'.le
     exact hstep.trans hstepprop
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

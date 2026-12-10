@@ -13,10 +13,10 @@ open DifferentialGeometry DifferentialGeometry.Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 
 theorem isPrime_of_center_nontrivial (P : ConnectedClosedOrientedManifold.{u} 3) (p : P.Carrier)
-    (z : FundamentalGroup P.Carrier p) (hz : z ≠ 1) (hc : ∀ x, x * z = z * x) : IsPrime P :=
-  isPrime_of_freelyIndecomposable P p (DifferentialGeometry.GroupTheory.freelyIndecomposable_of_center_nontrivial _ z hz hc)
+    (z : FundamentalGroup P.Carrier p) (hz : z ≠ 1) (hc : ∀ x, x * z = z * x) : ThreeManifold.IsPrime P :=
+  isPrime_of_freelyIndecomposable P p (DifferentialGeometry.Topology.Algebra.Group.FreeProduct.freelyIndecomposable_of_center_nontrivial _ z hz hc)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

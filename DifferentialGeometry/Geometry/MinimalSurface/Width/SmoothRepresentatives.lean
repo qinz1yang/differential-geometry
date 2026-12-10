@@ -46,8 +46,8 @@ theorem exists_smoothFamily_maximum_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   obtain ⟨S, hs, H, hCr, harea, _⟩ := exists_smooth_family_leastArea_approximation g e he hemb
     Γ₀ V hV (half_pos hε)
   refine ⟨S, hs, ?_, ?_, hCr⟩
-  · change LoopFamily.classOf (regularSphereFamilyInclusion e he₁ hemb S) = ξ
-    exact ((LoopFamily.classOf_eq_iff _ _).mpr ⟨H.symm⟩).trans hΓclass
+  · change DifferentialGeometry.Topology.LoopSpace.classOf (regularSphereFamilyInclusion e he₁ hemb S) = ξ
+    exact ((DifferentialGeometry.Topology.LoopSpace.classOf_eq_iff _ _).mpr ⟨H.symm⟩).trans hΓclass
   · obtain ⟨k, hk⟩ := regularFamilyMaximum_attained g e he hemb hi S
     have heq : (⟨Γ₀ k, V, hV k⟩ : lipschitzContractibleLoop g) =
         regularContractibleToLipschitz g (Γ k) := by

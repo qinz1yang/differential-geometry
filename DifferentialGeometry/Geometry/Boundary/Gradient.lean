@@ -10,20 +10,19 @@ noncomputable section
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Gradient
+open DifferentialGeometry.Geometry.Boundary.Normal
+open DifferentialGeometry.Geometry.Operator.Gradient
 
 namespace DifferentialGeometry.Geometry.Boundary
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ E H}
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
 set_option backward.isDefEq.respectTransparency false in
-private theorem mfderiv_inwardCoord_nonneg {f : M → ℝ} {x : BoundaryManifold I M}
+private theorem mfderiv_inwardCoord_nonneg {f : M → ℝ} {x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hmin : IsLocalMin f x.1) (hf : MDifferentiableAt I 𝓘(ℝ) f x.1) :
     (0 : ℝ) ≤ mfderiv I 𝓘(ℝ) f x.1 (inwardCoord (M := M) x) := by
   obtain ⟨γ, hγ0, hγ, hγd, -⟩ := exists_inward_curve x
@@ -47,12 +46,12 @@ private theorem mfderiv_inwardCoord_nonneg {f : M → ℝ} {x : BoundaryManifold
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem mfderiv_inwardCoord_pos_of_isLocalMin (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} {x : BoundaryManifold I M}
+    {f : M → ℝ} {x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hmin : IsLocalMin f x.1) (hf : MDifferentiableAt I 𝓘(ℝ) f x.1)
     (hreg : mfderiv I 𝓘(ℝ) f x.1 ≠ 0) :
     (0 : ℝ) < mfderiv I 𝓘(ℝ) f x.1 (inwardCoord (M := M) x) := by
-  have hminB : IsLocalMin (fun y : BoundaryManifold I M ↦ f y.1) x :=
-    hmin.comp_continuous (boundaryInclusion_contMDiff (I := I) (M := M)).continuous.continuousAt
+  have hminB : IsLocalMin (fun y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M ↦ f y.1) x :=
+    hmin.comp_continuous (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).continuous.continuousAt
   have hgrad : gradFun g f x.1 ∈ normalSubspace (M := M) g x := by
     intro w
     rw [inner_gradFun]
@@ -79,16 +78,16 @@ private theorem mfderiv_inwardCoord_pos_of_isLocalMin (g : SmoothRiemannianMetri
   exact lt_of_le_of_ne (mfderiv_inwardCoord_nonneg hmin hf) hne.symm
 
 private theorem outwardNormalDerivative_neg_of_isLocalMin (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} {x : BoundaryManifold I M}
+    {f : M → ℝ} {x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hmin : IsLocalMin f x.1) (hf : MDifferentiableAt I 𝓘(ℝ) f x.1)
     (hreg : mfderiv I 𝓘(ℝ) f x.1 ≠ 0) : outwardNormalDerivative g f x < 0 := by
   apply outwardNormalDerivative_neg_of_inner_gradient_inwardCoord_pos_at_local_min g
-    (hmin.comp_continuous (boundaryInclusion_contMDiff (I := I) (M := M)).continuous.continuousAt) hf
+    (hmin.comp_continuous (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).continuous.continuousAt) hf
   rw [inner_gradientFun]
   exact mfderiv_inwardCoord_pos_of_isLocalMin g hmin hf hreg
 
 private theorem outwardNormalDerivative_pos_of_isLocalMax (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} {x : BoundaryManifold I M}
+    {f : M → ℝ} {x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hmax : IsLocalMax f x.1) (hf : MDifferentiableAt I 𝓘(ℝ) f x.1)
     (hreg : mfderiv I 𝓘(ℝ) f x.1 ≠ 0) : 0 < outwardNormalDerivative g f x := by
   have hregneg : mfderiv I 𝓘(ℝ) (-f) x.1 ≠ 0 := by
@@ -112,7 +111,7 @@ private theorem normalizedGradient_scale_pos (g : SmoothRiemannianMetric I M)
   exact zero_ne_one hu
 
 theorem normalizedGradient_inner_outwardNormal_neg_of_isLocalMin
-    (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : BoundaryManifold I M}
+    (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hmin : IsLocalMin f x.1) (hf : MDifferentiableAt I 𝓘(ℝ) f x.1)
     (hreg : mfderiv I 𝓘(ℝ) f x.1 ≠ 0) :
     g.inner x.1 (normalizedGradient g f x.1) (outwardNormal g x) < 0 := by
@@ -121,7 +120,7 @@ theorem normalizedGradient_inner_outwardNormal_neg_of_isLocalMin
     (outwardNormalDerivative_neg_of_isLocalMin g hmin hf hreg)
 
 theorem normalizedGradient_inner_outwardNormal_pos_of_isLocalMax
-    (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : BoundaryManifold I M}
+    (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M}
     (hmax : IsLocalMax f x.1) (hf : MDifferentiableAt I 𝓘(ℝ) f x.1)
     (hreg : mfderiv I 𝓘(ℝ) f x.1 ≠ 0) :
     0 < g.inner x.1 (normalizedGradient g f x.1) (outwardNormal g x) := by

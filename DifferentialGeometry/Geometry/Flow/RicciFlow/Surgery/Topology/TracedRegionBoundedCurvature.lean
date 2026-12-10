@@ -16,7 +16,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 section BoundedCurvatureAtDistanceAfterEventBirthMetricSource
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 set_option autoImplicit false
 
@@ -36,7 +36,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
-    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
       (p₀ : CutoffParameters) (δbound ρbound : ℝ) {p : CutoffParameters}
@@ -48,7 +48,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       0 < q → q ≤ Cq * metricScalarAt g y → Λ ≤ metricScalarAt g y →
       Λ ≤ metricScalarAt g y * H.time j.succ →
       (∀ x, |metricScalarAt g x - metricScalarAt (H.initialMetric j.succ) x| ≤ metricScalarAt g y / 4) →
-      (∀ x (v : TangentSpace ThreeModel x),
+      (∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (H.initialMetric j.succ).inner x v v ≤
           Real.exp 1 * g.inner x v v) →
       H.EventSlabsSpatiallyCanonical ε C1 C2 q j.succ →
@@ -61,14 +61,14 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   obtain ⟨QB, ΛB, DB, RB, ζB, hQB, hΛB, hDB, hDRB, hζB, hB⟩ :=
     RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_event.{u} hεle κ
       C1 C2 hκ Ctime Cgrad hphi (4 * A) (by positivity) (2 * Cq) (θ / 2) (by positivity)
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   set Kc : ℝ := 2 * QB + 1 with hKc
-  set W : ℝ := 2 * StandardCap.transitionEnd +
+  set W : ℝ := 2 * DifferentialGeometry.Geometry.Neck.transitionEnd +
     Real.sqrt (8 * Kc) * (Real.sqrt (Real.exp 1) * A) with hW
   set Dcap : ℝ := max DB W + 1 with hDcap
   have hDBle : DB ≤ Dcap := by rw [hDcap]; linarith only [le_max_left DB W]
   have hWlt : W < Dcap := by rw [hDcap]; linarith only [le_max_right DB W]
-  have hTEDcap : StandardCap.transitionEnd < Dcap := hDB.trans_le hDBle
+  have hTEDcap : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap := hDB.trans_le hDBle
   obtain ⟨ε₀, hε₀, hsc⟩ :=
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u} Dcap hTEDcap
   refine ⟨2 * QB + 2, 4 * ΛB, Dcap, max RB Dcap, min ζB (min (1 / 2) ε₀), by linarith only [hQB],
@@ -228,7 +228,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       closure_minimal (fun w hw => hbound d₀ hd₀r.le hsub w hw)
         (isClosed_le (metricScalar_smooth (H.initialMetric j.succ)).continuous continuous_const)
         hcl
-    have hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * (Kc * R)) * d₀ < Dcap := by
+    have hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * (Kc * R)) * d₀ < Dcap := by
       have hKc0 : 0 < 8 * Kc := by rw [hKc]; linarith only [hQB]
       have hs8 := Real.sqrt_pos.mpr hKc0
       rw [show 8 * (Kc * R) = 8 * Kc * R by ring, Real.sqrt_mul hKc0.le]
@@ -257,7 +257,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
-    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
       (p₀ : CutoffParameters) (δbound ρbound : ℝ) {p : CutoffParameters}
@@ -307,7 +307,7 @@ open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetric_restrictOpen)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (scaleMetric_restrictOpen)
 
 universe u
 
@@ -327,7 +327,7 @@ theorem crossingNeckAccuracy_pos : 0 < crossingNeckAccuracy.{u} :=
 
 section LimitPullback
 
-open TopologicalSpace CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -338,22 +338,22 @@ end LimitPullback
 namespace ObservedHistory
 
 open DifferentialGeometry.Geometry.Neck (SpatialNeck)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open DifferentialGeometry.Geometry.Neck (neckModelTolerance)
 open DifferentialGeometry.Geometry.Neck (neckModelTolerance_le)
 open DifferentialGeometry.Geometry.Metric (monotone_and_cover_of_riemannianBallOf_eq)
 open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
-open DifferentialGeometry.CheegerGromovCompactness (neck_alternatives_of_local_flow_limit_at_shifted_times)
-open DifferentialGeometry.CheegerGromovCompactness (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology (neck_alternatives_of_local_flow_limit_at_shifted_times)
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
 
-attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.topology
-  CheegerGromovCompactness.PointedRiemannianManifold.charted
-  CheegerGromovCompactness.PointedRiemannianManifold.smooth
-  CheegerGromovCompactness.PointedRiemannianManifold.t2
-  CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
-theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
-    (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
+    (H : ℕ → EventData.ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ k, 0 < τ k) (hτ1 : ∀ k, τ k ≤ 1)
     (htraced : ∀ k : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
@@ -364,7 +364,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     (hnc : ∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
       (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -378,7 +378,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     (hwit : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,
         qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) p →
-        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
+        ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
           Wt.capTubeHasNeckChart eps) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       ∀ x ∈ riemannianBallOf ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i)))
@@ -392,7 +392,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
       (mul_nonpos_of_nonneg_of_nonpos hc (not_lt.mp hb))
   obtain ⟨W, h, hblock, hlip, -, hlow, hpinchW, -, f, hf, P, F, ⟨Cd, hcan⟩, hPc, hconn,
       -, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, -, -, ψ₁, hψ₁, hconv⟩ :=
-    exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule
+    EventData.ObservedHistory.exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule
       H t y R hR hRlim τ hτ htraced hκ hρ hsliver hnc hPhi hpinch
   let _ : ConnectedSpace P.M := hconn
   obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
@@ -409,14 +409,14 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
       have h1 := hb 0 ⟨neg_nonpos.mpr (hβτ k).le, le_rfl⟩
       rw [hG0 k] at h1
       exact h1
-  have hcone := CheegerGromovCompactness.curvatureOperator_nonnegative_of_local_pinching_limit
+  have hcone := DifferentialGeometry.Geometry.Compactness.CheegerGromov.curvatureOperator_nonnegative_of_local_pinching_limit
     (h := fun k n _ => h k n 0) (G := fun _ => P.metric) hf hVmono hVcover hψ₁
     (fun k K' hK' p η hη => (hconv0 k K' hK' p η hη).imp fun _ hj i hi =>
       (hj i hi).imp fun _ hb _ _ => hb) hRlim hPhi
     (fun k => (hpinchW k).mono fun n hn _ _ x => hn 0 ⟨neg_nonpos.mpr (hτ k).le, le_rfl⟩ x)
     0 le_rfl
   have hcompl : RiemannianMetricComplete P.metric :=
-    ⟨CheegerGromovCompactness.MetricComplete.complete P hPc⟩
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete P hPc⟩
   let E' : ℕ → Set ℝ := fun m => Iic 0 ∩
     ({s | t₀ m ≤ t m + s / R m} ∪ {s | ∃ i, t m + s / R m = (H m).time i})
   have hEs : ∀ m s, s ≤ 0 → s ∉ E' m →
@@ -445,7 +445,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
       rw [← this, mul_div_assoc']
       exact mul_div_cancel_left₀ s hRm.ne'
   obtain ⟨σ₀, hσ₀, hσ₀E⟩ := exists_tendsto_forall_notMem_of_finite_diff_Icc hsliver hE' le_rfl
-  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_of_survivor_maps.{u}
+  obtain ⟨D, hD, hB6⟩ := EventData.ObservedHistory.exists_neckAlternatives_of_survivor_maps.{u}
   obtain ⟨C, hC⟩ : ∃ C : ℝ, C = max 1 (max (2 * |C1|) C2) := ⟨_, rfl⟩
   have hC1 : 1 ≤ C := hC ▸ le_max_left _ _
   have hC0 : max (2 * |C1|) C2 ≤ C := hC ▸ le_max_right _ _
@@ -482,10 +482,10 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     (Geometry.Neck.neckModelTolerance_le alpha).trans_lt (by linarith only [halpha, hsmall2])
   have hεα : eps ≤ Geometry.Neck.neckModelTolerance alpha := heps
   obtain ⟨C', hC'⟩ := hslice P.metric hcompl hcone h2α (by
-    refine CheegerGromovCompactness.neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
+    refine DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
       hPc hconn hV hVF hφF (G := fun _ => P.metric) hψ₁ (σ := fun _ => σ₀)
       (fun _ _ k _ K' hK' p η hη =>
-        (CheegerGromovCompactness.tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz hf F Cd hcan
+        (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz hf F Cd hcan
           hPc hV hφF hψ₁ hconv0 hβτ hlip hσ₀ (fun m => (hσ₀E m).1) k K' hK' p hη).imp
           fun _ hj i hi => (hj i hi).imp fun _ hb =>
             ⟨⟨le_trans (neg_le_neg (le_trans (hβτle k) ((hτ1 k).trans (by
@@ -508,7 +508,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
       have hdom : ((t m : ℝ) + 0 / R m) ∈ (H m).stageDomain ((H m).activeStage (t m)) := by
         simpa using (H m).activeStage_mem (t m)
       rw [h0eq 0 ⟨neg_nonpos.mpr (hτ k).le, le_rfl⟩ hdom, zero_div, add_zero,
-        ObservedHistory.scaleMetric_restrictOpen]
+        EventData.ObservedHistory.scaleMetric_restrictOpen]
       exact FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset _ _ _ _
         (closedBall_one_subset_of_ball_eq _ _ _ k hWset _ hz)
     have hsmall := lt_of_le_of_lt
@@ -519,7 +519,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     have hqs' : qs m ≤ R m * qW :=
       (hqs m).trans (mul_le_mul_of_nonneg_left hqWs (hR m).le)
     have key := hB6 _ _ (hR m) hqs' (Real.exp_pos 1) a ha fs hfs hinj hp (hwit m) hsτ hst₀
-      (fun hv => lt_of_le_of_ne (ObservedHistory.activeStage_time_le _ _)
+      (fun hv => lt_of_le_of_ne (EventData.ObservedHistory.activeStage_time_le _ _)
         fun heq => hne _ heq.symm) z hcpt
       (fun y' _ u => by rw [he2]; exact hlowm (σ₀ m) hsIn y' u) hqz hsmall
     rcases key with nk | ⟨w, nk, h2, h3, h4⟩ | h5
@@ -532,7 +532,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     · exact Or.inr (Or.inr fun y' hy => (h5 y' hy).trans
         (mul_le_mul_of_nonneg_right hC0 hzpos.le)))
   refine ⟨f, hf, max (C' + 1) 1, le_max_right _ _, fun A hA => ?_⟩
-  filter_upwards [DifferentialGeometry.CheegerGromovCompactness.eventually_scalar_le_on_ball_of_limit_scalar_le F Cd hcan hPc hC' hA]
+  filter_upwards [DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.eventually_scalar_le_on_ball_of_limit_scalar_le F Cd hcan hPc hC' hA]
     with i hi
   intro x hx
   have hR0 := hR (f i)

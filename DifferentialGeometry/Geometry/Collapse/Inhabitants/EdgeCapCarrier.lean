@@ -37,17 +37,13 @@ set_option autoImplicit false
 
 noncomputable section
 open Bundle Manifold Set
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 def capExampleEpsilon : ℝ := smallFlatCircleScale / (2 * Real.pi * Real.sqrt 2)
 theorem capExampleEpsilon_pos : 0 < capExampleEpsilon := by
@@ -100,7 +96,7 @@ theorem capExample_axis_isometry : Isometry capExampleAxis := capExample_axis_ed
 theorem capExample_coord_smooth : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ capThreeCoord :=
   contMDiff_fst.comp capProductCoordinates.symm.contMDiff
 
-theorem capExample_sectional (x : E3) : SectionalBoundedBelowAt capExampleMetric x 0 :=
+theorem capExample_sectional (x : E3) : Comparison.SectionalBoundedBelowAt capExampleMetric x 0 :=
   capThreeSectional capExampleEpsilon capExampleEpsilon_pos x
 
 open DifferentialGeometry.Geometry.Operator
@@ -175,10 +171,10 @@ theorem capExample_coord_unit (x : E3) :
     exact hi.trans ((congrArg (fun a : ℝ => U.1 * U.1 + a) hz).trans (by norm_num [U]))
   have hinner : capExampleMetric.inner x (L.symm U) (L.symm U) =
       (capProductMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x) U U := by
-    change (Diffeomorph.pullbackMetricCross
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (capProductMetric capExampleEpsilon capExampleEpsilon_pos) Φ).inner x
         (L.symm U) (L.symm U) = _
-    rw [Diffeomorph.pullbackMetricCross_inner, hL]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hL]
     exact congrArg
       (fun v : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) (Φ x) =>
         (capProductMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x) v v)
@@ -212,7 +208,7 @@ theorem capExample_axis_mem (t : ℝ) : capExampleAxis t ∈ capThreeAxis := by
   simp only [capExampleAxis, capThreeAxis, capProductAxis, Set.mem_preimage,
     Set.mem_ofPred_eq, Diffeomorph.symm_apply_apply]
 
-theorem capExample_fourPoint : Comparison.Toponogov.fourPointComparison 0 (univ : Set E3) :=
+theorem capExample_fourPoint : DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set E3) :=
   (model_clauses_of_sectional_nonneg capExampleMetric capExampleMetricNorm
     capExample_sectional).2.1
 
@@ -223,21 +219,21 @@ theorem capExample_segments (x y : E3) : ∃ f : Icc (0 : ℝ) 1 → E3,
     capExample_sectional).2.2 x y
 
 theorem capExample_canonical_coord (x : E3) :
-    capThreeCoord x = Comparison.Toponogov.lineCoordinate capExampleAxis x := by
-  have hp := Comparison.Toponogov.sq_dist_isometry_line_projection
+    capThreeCoord x = DifferentialGeometry.Geometry.Comparison.lineCoordinate capExampleAxis x := by
+  have hp := DifferentialGeometry.Geometry.Comparison.sq_dist_isometry_line_projection
     capExample_fourPoint capExample_axis_isometry x (capThreeCoord x)
   have hm := Metric.infDist_le_dist_of_mem (x := x)
-    (capExample_axis_mem (Comparison.Toponogov.lineCoordinate capExampleAxis x))
+    (capExample_axis_mem (DifferentialGeometry.Geometry.Comparison.lineCoordinate capExampleAxis x))
   rw [capExample_axis_infDist] at hm
   rw [capExample_axis_nearest] at hp
   have hr : 0 ≤ capExampleEpsilon * ‖(capProductCoordinates.symm x).2‖ :=
     mul_nonneg capExampleEpsilon_pos.le (norm_nonneg _)
   have hd : 0 ≤ dist x
-      (capExampleAxis (Comparison.Toponogov.lineCoordinate capExampleAxis x)) := dist_nonneg
-  have hz : (capThreeCoord x - Comparison.Toponogov.lineCoordinate capExampleAxis x) ^ 2 = 0 := by
+      (capExampleAxis (DifferentialGeometry.Geometry.Comparison.lineCoordinate capExampleAxis x)) := dist_nonneg
+  have hz : (capThreeCoord x - DifferentialGeometry.Geometry.Comparison.lineCoordinate capExampleAxis x) ^ 2 = 0 := by
     nlinarith [sq_nonneg
-      (capThreeCoord x - Comparison.Toponogov.lineCoordinate capExampleAxis x)]
+      (capThreeCoord x - DifferentialGeometry.Geometry.Comparison.lineCoordinate capExampleAxis x)]
   have hzero := (sq_eq_zero_iff).mp hz
   exact sub_eq_zero.mp hzero
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

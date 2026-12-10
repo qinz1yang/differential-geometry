@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -32,15 +32,15 @@ def hostPiece (E : ElementaryPresentation W) (j : Fin E.toTorus.pairing.count) (
 
 def fillingDistance (E : ElementaryPresentation W) (j : Fin E.toTorus.pairing.count) : Bool → ℕ
   | true =>
-    PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • meridianSlope) fiberSlope
+    DehnFilling.PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • meridianSlope) fiberSlope
   | false =>
-    PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • fiberSlope) meridianSlope
+    DehnFilling.PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • fiberSlope) meridianSlope
 
 theorem fillingDistance_false (E : ElementaryPresentation W) (j : Fin E.toTorus.pairing.count) :
-    E.fillingDistance j false = PrimitiveSlope.delta
+    E.fillingDistance j false = DehnFilling.PrimitiveSlope.delta
       ((torusUnit (E.toTorus.pairing.matching j))⁻¹ • meridianSlope) fiberSlope := by
-  rw [PrimitiveSlope.delta_comm,
-    ← PrimitiveSlope.delta_smul (torusUnit (E.toTorus.pairing.matching j)), smul_inv_smul]
+  rw [DehnFilling.PrimitiveSlope.delta_comm,
+    ← DehnFilling.PrimitiveSlope.delta_smul (torusUnit (E.toTorus.pairing.matching j)), smul_inv_smul]
   rfl
 
 def IsMergeSeam (E : ElementaryPresentation W) (j : Fin E.toTorus.pairing.count) (b : Bool) :
@@ -87,19 +87,19 @@ end ElementaryPresentation
 open ElementaryPresentation
 
 def ElementaryBelow (n : ℕ) (A : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
-  SeifertFactor A ∨ ∃ E : ElementaryPresentation (NoCuts.carrier A), E.complexity < n
+  SeifertFactor A ∨ ∃ E : ElementaryPresentation (Geometrization.carrier A), E.complexity < n
 
 namespace ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-def IsTerminalElementary (E : ElementaryPresentation (NoCuts.carrier Q)) : Prop :=
+def IsTerminalElementary (E : ElementaryPresentation (Geometrization.carrier Q)) : Prop :=
   E.IsMoveFree ∧ SeifertFactor Q
 
-def Shrinks (E : ElementaryPresentation (NoCuts.carrier Q)) : Prop :=
-  ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity < E.complexity
+def Shrinks (E : ElementaryPresentation (Geometrization.carrier Q)) : Prop :=
+  ∃ E' : ElementaryPresentation (Geometrization.carrier Q), E'.complexity < E.complexity
 
-def SplitsBelow (E : ElementaryPresentation (NoCuts.carrier Q)) : Prop :=
+def SplitsBelow (E : ElementaryPresentation (Geometrization.carrier Q)) : Prop :=
   ∃ A B : ConnectedClosedOrientedManifold.{u} 3,
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (connectedSum A B).toClosedOrientedManifold Q.toClosedOrientedManifold) ∧
@@ -108,25 +108,25 @@ def SplitsBelow (E : ElementaryPresentation (NoCuts.carrier Q)) : Prop :=
 end ElementaryPresentation
 
 def MoveMerge : Prop :=
-  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q))
+  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool), E.IsMergeSeam j b →
-      ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity + 1 = E.complexity
+      ∃ E' : ElementaryPresentation (Geometrization.carrier Q), E'.complexity + 1 = E.complexity
 
 def MoveSplit : Prop :=
-  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q))
+  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool), E.IsSplitSeam j b → E.SplitsBelow
 
 def MoveAbsorb : Prop :=
-  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q))
+  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool), E.IsAbsorbSeam j b →
-      ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity + 1 = E.complexity
+      ∃ E' : ElementaryPresentation (Geometrization.carrier Q), E'.complexity + 1 = E.complexity
 
 def MoveTerminal : Prop :=
-  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q)),
+  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (Geometrization.carrier Q)),
     E.IsMoveFree → SeifertFactor Q
 
 def Progress : Prop :=
-  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q)),
+  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (Geometrization.carrier Q)),
     ¬ E.IsTerminalElementary → E.Shrinks ∨ E.SplitsBelow
 
 theorem progress_of_moves (hM : MoveMerge.{u}) (hS : MoveSplit.{u}) (hA : MoveAbsorb.{u})
@@ -146,7 +146,7 @@ theorem progress_of_moves (hM : MoveMerge.{u}) (hS : MoveSplit.{u}) (hA : MoveAb
 
 private theorem exists_factors_of_elementaryBelow {n : ℕ}
     (ih : ∀ m < n, ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (E : ElementaryPresentation (NoCuts.carrier Q)), E.complexity = m →
+      (E : ElementaryPresentation (Geometrization.carrier Q)), E.complexity = m →
         ∃ L : List (ConnectedClosedOrientedManifold.{u} 3), (∀ R ∈ L, SeifertFactor R) ∧
           Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
             (finiteConnectedSum L).toClosedOrientedManifold Q.toClosedOrientedManifold))
@@ -161,11 +161,11 @@ private theorem exists_factors_of_elementaryBelow {n : ℕ}
   · exact ih _ hE A E rfl
 
 def ElementarizeClosed : Prop :=
-  ∀ P : ConnectedClosedOrientedManifold.{u} 3, RawGraphPresentation (NoCuts.carrier P) →
-    Nonempty (ElementaryPresentation (NoCuts.carrier P))
+  ∀ P : ConnectedClosedOrientedManifold.{u} 3, Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier P) →
+    Nonempty (ElementaryPresentation (Geometrization.carrier P))
 
 def ElementarizeOnSubCollar : Prop :=
-  ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
+  ∀ (W : CompactCarrier.{u}) (G : Geometrization.GraphPresentation.RawGraphPresentation W),
     ∃ E : ElementaryPresentation W, ∃ h : E.toTorus.externalCount = G.externalCount,
       ∃ ψ : Fin G.externalCount →
           (DifferentialGeometry.Topology.Torus ≃ₘ⟮torusModel, torusModel⟯ DifferentialGeometry.Topology.Torus),
@@ -187,7 +187,7 @@ theorem elementarizeClosed_of_elementarizeOnSubCollar (h : ElementarizeOnSubColl
 theorem seifertRefinement_of_elementarizeClosed_of_progress (hE : ElementarizeClosed.{u})
     (hP : Progress.{u}) : SeifertRefinement.{u} := by
   suffices h : ∀ n, ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (E : ElementaryPresentation (NoCuts.carrier Q)), E.complexity = n →
+      (E : ElementaryPresentation (Geometrization.carrier Q)), E.complexity = n →
         ∃ L : List (ConnectedClosedOrientedManifold.{u} 3), (∀ R ∈ L, SeifertFactor R) ∧
           Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
             (finiteConnectedSum L).toClosedOrientedManifold Q.toClosedOrientedManifold) by
@@ -212,4 +212,4 @@ theorem seifertRefinement_of_elementarizeClosed_of_progress (hE : ElementarizeCl
       exact ⟨LA ++ LB, fun R hR => (List.mem_append.mp hR).elim (hLA R) (hLB R),
         ⟨(f.trans g).trans e⟩⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

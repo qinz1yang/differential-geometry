@@ -27,28 +27,21 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
 noncomputable section
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Connection
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -61,43 +54,43 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [I.Boundaryless] in
 theorem slotIteratedCovGradSq (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (A : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g r s A)‖ ^ 2 ≤
+    ‖CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) i
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s A)‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) *
-        ‖iteratedCovGrad (I := I) g r s i A‖ ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r s i A‖ ^ 2 := by
   let F : M → ℝ := fun x =>
     (Module.finrank ℝ E : ℝ) *
       riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-        ((iteratedCovGrad (I := I) g r s i A).toSection x)
+        ((CovariantGradient.iteratedCovGrad (I := I) g r s i A).toSection x)
   have hF : MeasureTheory.Integrable F
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
     dsimp only [F]
-    exact (integrable_riemannianFiberNormSq_toSection
+    exact (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad (I := I) g r s i A)).const_mul _
+      (CovariantGradient.iteratedCovGrad (I := I) g r s i A)).const_mul _
   have hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g
           (r + 1) ((s + 1) + i) x
-          ((iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-            (slotExtend (I := I) (M := M) g r s A)).toSection x) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) i
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s A)).toSection x) ≤
         F x := by
     intro x
     simpa only [F, Nat.add_assoc] using
       riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
         (I := I) (M := M) g r s A i x
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g (r + 1) ((s + 1) + i)
-    (iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-      (slotExtend (I := I) (M := M) g r s A))
+    (CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) i
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s A))
     F hF hpt
   have hint :
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g
           r (s + i) x
-          ((iteratedCovGrad (I := I) g r s i A).toSection x)
+          ((CovariantGradient.iteratedCovGrad (I := I) g r s i A).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ‖iteratedCovGrad (I := I) g r s i A‖ ^ 2 := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r s i A‖ ^ 2 := by
     rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g r (s + i)]
   dsimp only [F] at hsq
   rw [MeasureTheory.integral_const_mul, hint] at hsq
@@ -107,114 +100,114 @@ omit [I.Boundaryless] in
 theorem slotJet (g : SmoothRiemannianMetric I M) (r s m : ℕ)
     (A : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g (r + 1) (s + 1) j
-          (slotExtend (I := I) (M := M) g r s A)‖ ^ 2) ≤
+        ‖CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) j
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s A)‖ ^ 2) ≤
       (Module.finrank ℝ E : ℝ) *
         ∑ j ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
   calc
     (∑ j ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g (r + 1) (s + 1) j
-          (slotExtend (I := I) (M := M) g r s A)‖ ^ 2) ≤
+        ‖CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) j
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s A)‖ ^ 2) ≤
         ∑ j ∈ Finset.range (m + 1), (Module.finrank ℝ E : ℝ) *
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 :=
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 :=
       Finset.sum_le_sum fun j _ =>
         slotIteratedCovGradSq (I := I) (M := M) g r s j A
     _ = (Module.finrank ℝ E : ℝ) *
         ∑ j ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
       rw [Finset.mul_sum]
 
 omit [I.Boundaryless] in
 theorem slotIterJet (g : SmoothRiemannianMetric I M) (r s m w : ℕ)
     (A : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g (r + w) (s + w) j
-          (slotExtendIter (I := I) (M := M) g r s w A)‖ ^ 2) ≤
+        ‖CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) j
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w A)‖ ^ 2) ≤
       (Module.finrank ℝ E : ℝ) ^ w *
         ∑ j ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
   have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
   induction w with
   | zero =>
-    simpa only [slotExtendIter, Nat.add_zero, pow_zero, one_mul] using
+    simpa only [Calculus.CovariantDerivative.OperatorApplication.slotExtendIter, Nat.add_zero, pow_zero, one_mul] using
       le_refl (∑ j ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2)
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2)
   | succ w ih =>
     calc
       (∑ j ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g (r + (w + 1)) (s + (w + 1)) j
-            (slotExtendIter (I := I) (M := M) g r s (w + 1) A)‖ ^ 2) =
+          ‖CovariantGradient.iteratedCovGrad (I := I) g (r + (w + 1)) (s + (w + 1)) j
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s (w + 1) A)‖ ^ 2) =
           ∑ j ∈ Finset.range (m + 1),
-            ‖iteratedCovGrad (I := I) g ((r + w) + 1) ((s + w) + 1) j
-              (slotExtend (I := I) (M := M) g (r + w) (s + w)
-                (slotExtendIter (I := I) (M := M) g r s w A))‖ ^ 2 := rfl
+            ‖CovariantGradient.iteratedCovGrad (I := I) g ((r + w) + 1) ((s + w) + 1) j
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (r + w) (s + w)
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w A))‖ ^ 2 := rfl
       _ ≤ (Module.finrank ℝ E : ℝ) *
             ∑ j ∈ Finset.range (m + 1),
-              ‖iteratedCovGrad (I := I) g (r + w) (s + w) j
-                (slotExtendIter (I := I) (M := M) g r s w A)‖ ^ 2 :=
+              ‖CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) j
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w A)‖ ^ 2 :=
         slotJet (I := I) (M := M) g (r + w) (s + w) m _
       _ ≤ (Module.finrank ℝ E : ℝ) *
             ((Module.finrank ℝ E : ℝ) ^ w *
               ∑ j ∈ Finset.range (m + 1),
-                ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) :=
+                ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2) :=
         mul_le_mul_of_nonneg_left ih hfr
       _ = (Module.finrank ℝ E : ℝ) ^ (w + 1) *
             ∑ j ∈ Finset.range (m + 1),
-              ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by ring
+              ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem slotExtendIter_sub (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (A B : SmoothCcTensor g r s) :
-    slotExtendIter (I := I) (M := M) g r s w (A - B) =
-      slotExtendIter (I := I) (M := M) g r s w A -
-        slotExtendIter (I := I) (M := M) g r s w B := by
+    Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w (A - B) =
+      Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w A -
+        Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w B := by
   induction w with
   | zero => rfl
   | succ w ih =>
-    change slotExtend (I := I) (M := M) g (r + w) (s + w)
-        (slotExtendIter (I := I) (M := M) g r s w (A - B)) =
-      slotExtend (I := I) (M := M) g (r + w) (s + w)
-          (slotExtendIter (I := I) (M := M) g r s w A) -
-        slotExtend (I := I) (M := M) g (r + w) (s + w)
-          (slotExtendIter (I := I) (M := M) g r s w B)
-    rw [ih, slotExtend_sub]
+    change OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (r + w) (s + w)
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w (A - B)) =
+      OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (r + w) (s + w)
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w A) -
+        OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (r + w) (s + w)
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w B)
+    rw [ih, OperatorField.Basic.Spectral.slotExtend_sub]
 
 omit [I.Boundaryless] in
 theorem rspermSq (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (A : SmoothCcTensor g r s) (i : ℕ) :
-    ‖iteratedCovGrad (I := I) g r s i
-        (rsDomDomCongrSection (I := I) (M := M) g r s σ A)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s i A‖ ^ 2 := by
+    ‖CovariantGradient.iteratedCovGrad (I := I) g r s i
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ A)‖ ^ 2 =
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r s i A‖ ^ 2 := by
   rw [SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   refine MeasureTheory.integral_congr_ae
     (Filter.Eventually.of_forall fun x => ?_)
   exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
     (I := I) (M := M) g r s σ A
-      (rsDomDomCongrSection (I := I) (M := M) g r s σ A)
+      (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ A)
       (fun y d => by
-        rw [rsDomDomCongrSection_toSection,
+        rw [DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection,
           toModel_rsDomDomCongr_apply]) i x
 
 omit [I.Boundaryless] in
 theorem rspermJet (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (σ : Equiv.Perm (Fin s)) (A : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g r s j
-          (rsDomDomCongrSection (I := I) (M := M) g r s σ A)‖ ^ 2) =
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r s j
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ A)‖ ^ 2) =
       ∑ j ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 :=
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 :=
   Finset.sum_congr rfl fun i _ =>
     rspermSq (I := I) (M := M) g σ A i
 
 def monoExt (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (τ : Equiv.Perm (Fin (s + w))) (A : SmoothCcTensor g r s) :
     SmoothCcTensor g (r + w) (s + w) :=
-  rsDomDomCongrSection (I := I) (M := M) g (r + w) (s + w) τ
-    (slotExtendIter (I := I) (M := M) g r s w A)
+  DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g (r + w) (s + w) τ
+    (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w A)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem monoExtSub (g : SmoothRiemannianMetric I M) (r s w : ℕ)
@@ -223,23 +216,23 @@ theorem monoExtSub (g : SmoothRiemannianMetric I M) (r s w : ℕ)
       monoExt (I := I) (M := M) g r s w τ A -
         monoExt (I := I) (M := M) g r s w τ B := by
   rw [monoExt, slotExtendIter_sub,
-    Analysis.Sobolev.rsDomDomCongr_sub]
+    DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongr_sub]
   rfl
 
 omit [I.Boundaryless] in
 theorem monoExtJet (g : SmoothRiemannianMetric I M) (r s w m : ℕ)
     (τ : Equiv.Perm (Fin (s + w))) (A : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g (r + w) (s + w) j
+        ‖CovariantGradient.iteratedCovGrad (I := I) g (r + w) (s + w) j
           (monoExt (I := I) (M := M) g r s w τ A)‖ ^ 2) ≤
       (Module.finrank ℝ E : ℝ) ^ w *
         ∑ j ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
   rw [monoExt, rspermJet]
   exact slotIterJet (I := I) (M := M) g r s m w A
 
-end Connection
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
 
 end

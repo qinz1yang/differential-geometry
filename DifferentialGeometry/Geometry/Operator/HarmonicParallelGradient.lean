@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Set Manifold
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Operator
 

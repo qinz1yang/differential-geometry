@@ -15,7 +15,7 @@ open scoped ContDiff
 namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Normal
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -56,7 +56,7 @@ private theorem isMIntegralCurveOn_chartInverse (x : M) {v : (x : M) → Tangent
   rw [map_smul]
   exact congrArg (a • ·) h
 
-variable [FiniteDimensional ℝ E] [hI : HasSmoothBoundary E H I]
+variable [FiniteDimensional ℝ E] [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
 
 private theorem exists_inward_localFlow_of_model_strong
     {v : E → E} {U : Set E} {p : hI.boundaryE}
@@ -257,9 +257,9 @@ set_option backward.isDefEq.respectTransparency false in
 theorem exists_inward_localFlow
     {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
-    (x : BoundaryManifold I M)
+    (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (hinward : ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-      v x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x) :
+      v x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • inwardCoord x) :
     ∃ ε > 0, ∃ V : Set M, IsOpen V ∧ x.1 ∈ V ∧
       ∃ Φ : M × ℝ → M,
         (∀ y ∈ V, Φ (y, 0) = y) ∧
@@ -290,8 +290,8 @@ theorem exists_inward_localFlow
         (mem_extChartAt_source x.1), hva]
     have ha := boundaryInclusionMfderiv_model x a
     have hi := inwardCoord_eq x
-    change boundaryInclusionMfderiv x a + r • inwardCoord x = _
-    change boundaryInclusionMfderiv x a = fderiv ℝ (modelBoundaryParam I) p
+    change DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x a + r • inwardCoord x = _
+    change DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x a = fderiv ℝ (modelBoundaryParam I) p
       (tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x a) at ha
     change inwardCoord x = hI.inwardCoordE at hi
     rw [ha, hi]
@@ -344,9 +344,9 @@ theorem exists_inward_localFlow
 theorem exists_boundary_local_flow
     {v : (y : M) → TangentSpace I y}
     (hv : ContMDiff I I.tangent ∞ (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
-    (x : BoundaryManifold I M)
+    (x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
     (hinward : ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-      v x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x) :
+      v x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • inwardCoord x) :
     ∃ O : TopologicalSpace.Opens M, x.1 ∈ O ∧ ∃ ε > 0, ∃ Φ : M × ℝ → M,
       ContMDiffOn (I.prod 𝓘(ℝ)) I ∞ Φ ((O : Set M) ×ˢ Icc 0 ε) ∧
       (∀ y ∈ O, Φ (y, 0) = y) ∧
@@ -379,8 +379,8 @@ theorem exists_boundary_local_flow
         (mem_extChartAt_source x.1), hva]
     have ha := boundaryInclusionMfderiv_model x a
     have hi := inwardCoord_eq x
-    change boundaryInclusionMfderiv x a + r • inwardCoord x = _
-    change boundaryInclusionMfderiv x a = fderiv ℝ (modelBoundaryParam I) p
+    change DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x a + r • inwardCoord x = _
+    change DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x a = fderiv ℝ (modelBoundaryParam I) p
       (tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x a) at ha
     change inwardCoord x = hI.inwardCoordE at hi
     rw [ha, hi]

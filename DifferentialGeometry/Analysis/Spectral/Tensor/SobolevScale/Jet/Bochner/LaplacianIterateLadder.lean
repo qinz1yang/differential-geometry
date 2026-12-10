@@ -31,7 +31,6 @@ import all Mathlib.Tactic.Ring.Common
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -43,9 +42,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -57,20 +55,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorSobolevWeight_eq_one_add_lambda_pow (g₀ : SmoothRiemannianMetric I M)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) (n : ℕ) :
-    tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) =
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ n := by
-  unfold tensorSobolevWeight
+    Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) =
+      (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ n := by
+  unfold Tensor.SobolevScale.tensorSobolevWeight
   rw [Real.rpow_natCast]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma tensorL2Inner_self_eq_norm_toL2_sq (g₀ : SmoothRiemannianMetric I M)
     (r s : ℕ) (X : SmoothCcTensor g₀ r s) :
-    tensorL2Inner (I := I) (M := M) g₀ r s X.toFun X.toFun =
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ r s X.toFun X.toFun =
       ‖SmoothCcTensor.toL2 X‖ ^ 2 := by
   have h1 : (⟪SmoothCcTensor.toL2 X, SmoothCcTensor.toL2 X⟫_ℝ : ℝ) =
-      tensorL2Inner (I := I) (M := M) g₀ r s X.toFun X.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ r s X.toFun X.toFun := by
     rw [SmoothCcTensor.inner_toL2]
     exact SmoothCcTensor.inner_def X X
   rw [← h1, real_inner_self_eq_norm_sq]
@@ -96,29 +94,29 @@ private lemma oneMinusConnLapSmoothIter_comp
 omit [BoundarylessManifold I M] in
 private lemma norm_ccTensorToHs_zero_eq_toL2
     (g₀ : SmoothRiemannianMetric I M) (w : SmoothCcTensor g₀ 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ =
+    ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ =
       ‖SmoothCcTensor.toL2 w‖ := by
-  have hsq : ‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ ^ 2 =
+  have hsq : ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ ^ 2 =
       ‖SmoothCcTensor.toL2 w‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum,
+    rw [Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum,
       ← tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
         (SmoothCcTensor.toL2 w)]
     refine tsum_congr (fun i => ?_)
-    rw [ccTensorToHs_coeff]
-    unfold tensorSobolevWeight
+    rw [Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_coeff]
+    unfold Tensor.SobolevScale.tensorSobolevWeight
     rw [Real.rpow_zero, one_mul]
-  have h1 : 0 ≤ ‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ := norm_nonneg _
+  have h1 : 0 ≤ ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ := norm_nonneg _
   have h2 : 0 ≤ ‖SmoothCcTensor.toL2 w‖ := norm_nonneg _
   nlinarith [hsq, h1, h2,
-    sq_nonneg (‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ -
+    sq_nonneg (‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ -
       ‖SmoothCcTensor.toL2 w‖)]
 
 omit [BoundarylessManifold I M] in
 private lemma norm_ccTensorToHs_even_iter
     (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((2 : ℝ) * p) w‖ =
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 0
+    ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 ((2 : ℝ) * p) w‖ =
+      ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 0
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖ := by
   induction p generalizing w with
   | zero =>
@@ -138,8 +136,8 @@ private lemma norm_ccTensorToHs_even_iter
 omit [BoundarylessManifold I M] in
 private lemma norm_ccTensorToHs_odd_iter
     (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((2 : ℝ) * p + 1) w‖ =
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 1
+    ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 ((2 : ℝ) * p + 1) w‖ =
+      ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 1
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖ := by
   induction p generalizing w with
   | zero =>
@@ -159,35 +157,35 @@ private lemma norm_ccTensorToHs_odd_iter
 omit [BoundarylessManifold I M] in
 private lemma norm_sq_ccTensorToHs_one_eq_toL2_add_covGrad
     (g₀ : SmoothRiemannianMetric I M) (w : SmoothCcTensor g₀ 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g₀ 2 1 w‖ ^ 2 =
+    ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 1 w‖ ^ 2 =
       ‖SmoothCcTensor.toL2 w‖ ^ 2 +
         ‖SmoothCcTensor.toL2 (covGrad (I := I) (M := M) g₀ 0 2 w)‖ ^ 2 := by
   classical
-  have hterm : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx
+  have hterm : ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2,
-      tensorSobolevWeight (I := I) (M := M) i 1 *
-          ((ccTensorToHs (I := I) (M := M) g₀ 2 1 w).coeff i) ^ 2 =
-        tensorL2Coeff (I := I) (M := M)
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 1 *
+          ((Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 1 w).coeff i) ^ 2 =
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 w)) i *
-          tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 w) i := by
     intro i
-    rw [ccTensorToHs_coeff,
+    rw [Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_coeff,
       tensorL2Coeff_ofCompact_oneMinusConnLapSmooth (I := I) (M := M) g₀
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2) w i]
-    unfold tensorSobolevWeight
+    unfold Tensor.SobolevScale.tensorSobolevWeight
     rw [Real.rpow_one]
     ring
   have hcross := tensorL2Inner_eq_tsum_l2Coeff_cross
     (I := I) (M := M) (g₀ := g₀)
     (A := oneMinusConnLapSmooth (I := I) g₀ 0 2 w) (B := w)
   have hadd := oneMinusConnLapSmooth_l2Inner_eq_add_covGrad (I := I) (M := M) g₀ 0 2 w w
-  have heq : ‖ccTensorToHs (I := I) (M := M) g₀ 2 1 w‖ ^ 2 =
-      tensorL2Inner (I := I) (M := M) g₀ 0 2
+  have heq : ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 1 w‖ ^ 2 =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2
         (oneMinusConnLapSmooth (I := I) g₀ 0 2 w).toFun w.toFun := by
-    rw [TensorHs.norm_sq_eq_tsum, hcross]
+    rw [Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum, hcross]
     exact tsum_congr hterm
   rw [heq, hadd,
     tensorL2Inner_self_eq_norm_toL2_sq (I := I) (M := M) g₀ 0 2 w,
@@ -201,8 +199,8 @@ theorem smoothCcToTensorHs_even_norm_eq_toL2_iter (g₀ : SmoothRiemannianMetric
       ‖SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖ := by
   classical
   have hEq : smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p : ℕ) : ℝ) w =
-      ccTensorToHs (I := I) (M := M) g₀ 2 ((2 * p : ℕ) : ℝ) w :=
-    TensorHs.ext (funext fun _ => rfl)
+      Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 ((2 * p : ℕ) : ℝ) w :=
+    Tensor.SobolevScale.TensorHs.ext (funext fun _ => rfl)
   rw [hEq]
   have hcast : ((2 * p : ℕ) : ℝ) = (2 : ℝ) * p := by push_cast; ring
   rw [hcast, norm_ccTensorToHs_even_iter (I := I) (M := M) g₀ p w]
@@ -218,8 +216,8 @@ theorem smoothCcToTensorHs_odd_norm_sq_eq_toL2_iter_add_covGrad
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w))‖ ^ 2 := by
   classical
   have hEq : smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p + 1 : ℕ) : ℝ) w =
-      ccTensorToHs (I := I) (M := M) g₀ 2 ((2 * p + 1 : ℕ) : ℝ) w :=
-    TensorHs.ext (funext fun _ => rfl)
+      Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 ((2 * p + 1 : ℕ) : ℝ) w :=
+    Tensor.SobolevScale.TensorHs.ext (funext fun _ => rfl)
   rw [hEq]
   have hcast : ((2 * p + 1 : ℕ) : ℝ) = (2 : ℝ) * p + 1 := by push_cast; ring
   rw [hcast, norm_ccTensorToHs_odd_iter (I := I) (M := M) g₀ p w]
@@ -234,13 +232,13 @@ theorem smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
           (oneMinusConnLapSmooth (I := I) g₀ 0 2 w)‖ := by
   classical
   have hEq₁ : smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 2 : ℕ) : ℝ) w =
-      ccTensorToHs (I := I) (M := M) g₀ 2 ((j + 2 : ℕ) : ℝ) w :=
-    TensorHs.ext (funext fun _ => rfl)
+      Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 ((j + 2 : ℕ) : ℝ) w :=
+    Tensor.SobolevScale.TensorHs.ext (funext fun _ => rfl)
   have hEq₂ : smoothCcToTensorHs (I := I) (M := M) g₀ ((j : ℕ) : ℝ)
         (oneMinusConnLapSmooth (I := I) g₀ 0 2 w) =
-      ccTensorToHs (I := I) (M := M) g₀ 2 ((j : ℕ) : ℝ)
+      Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 ((j : ℕ) : ℝ)
         (oneMinusConnLapSmooth (I := I) g₀ 0 2 w) :=
-    TensorHs.ext (funext fun _ => rfl)
+    Tensor.SobolevScale.TensorHs.ext (funext fun _ => rfl)
   rw [hEq₁, hEq₂]
   have hcast : ((j + 2 : ℕ) : ℝ) = (j : ℝ) + 2 := by push_cast; ring
   rw [hcast]

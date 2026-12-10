@@ -14,7 +14,7 @@ noncomputable section
 open Set Function Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.HyperbolicPiece
+namespace DifferentialGeometry.Geometry.Thurston
 
 open DifferentialGeometry
 
@@ -33,11 +33,11 @@ theorem inner_riemannOp_le_zero_of_hyperbolic' (g : GeometricStructure (𝓡 3) 
   exact inner_riemannOp_le_zero_of_hasConstantSectionalCurvature_nonpos
     (hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic hA) (by norm_num) x v Y
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isCoveringMap_of_hyperbolic' [ConnectedSpace N] [Nonempty N]
     (g : GeometricStructure (𝓡 3) N) (hg : g.model = .hyperbolic) :
     ∃ p : E3 → N, IsCoveringMap p ∧ Function.Surjective p ∧
@@ -60,9 +60,9 @@ theorem exists_isCoveringMap_of_hyperbolic' [ConnectedSpace N] [Nonempty N]
     framedExpMap_surjective g.metric hEg x₀,
     framedExpMap_isLocalDiffeomorph_of_nonpos g.metric hEg x₀ hR⟩
 
-end DifferentialGeometry.Geometry.HyperbolicPiece
+end DifferentialGeometry.Geometry.Thurston
 
-namespace DifferentialGeometry.Geometry.HyperbolicPiece
+namespace DifferentialGeometry.Geometry.Thurston
 
 open DifferentialGeometry
 
@@ -83,4 +83,4 @@ theorem fundamentalGroupEquivDeck'_smul (hp : IsCoveringMap p) (hsurj : Function
   simp only [fundamentalGroupEquivDeck', MulEquiv.trans_apply, MulEquiv.inv'_symm_apply]
   exact h
 
-end DifferentialGeometry.Geometry.HyperbolicPiece
+end DifferentialGeometry.Geometry.Thurston

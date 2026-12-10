@@ -12,15 +12,15 @@ noncomputable section
 
 universe u uE uH uX uY
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average
 
-open Set Bundle _root_.Manifold
+
+open Set _root_.Bundle _root_.Manifold
 open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,7 +41,7 @@ theorem metricEnorm (g : SmoothRiemannianMetric I M) :
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   intro x v
-  exact (isMetricNorm_of_riemannianBundle (I := I) g) x v
+  exact (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (I := I) g) x v
 
 noncomputable def centerAverage (g : SmoothRiemannianMetric I M)
     {X : Type uX} {ι : Type} [Fintype ι] (μ : X → ι → ℝ)
@@ -291,7 +291,7 @@ theorem inputOfFill {qstar : X → M} (x : X)
     (hμ_nonneg : ∀ i : ι, 0 ≤ μ x i)
     (hμ_pos : ∃ i : ι, 0 < μ x i)
     (hstrict :
-      StrictDistanceConvexity (I := I) g (activeFill μ points qstar x) join (p x) (r x)) :
+      StrictDistance.StrictDistanceConvexity (I := I) g (activeFill μ points qstar x) join (p x) (r x)) :
     CenterOfMassConditions (I := I) g (μ x) (activeFill μ points qstar x) join (p x) (r x) := by
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
@@ -332,7 +332,7 @@ theorem inputOfFillSelf {qstar : X -> M} (x : X)
     (hμ_nonneg : forall i : ι, 0 ≤ μ x i)
     (hμ_pos : exists i : ι, 0 < μ x i)
     (hstrict :
-      StrictDistanceConvexity (I := I) g (activeFill μ points qstar x) join (qstar x) (r x)) :
+      StrictDistance.StrictDistanceConvexity (I := I) g (activeFill μ points qstar x) join (qstar x) (r x)) :
     CenterOfMassConditions (I := I) g (μ x) (activeFill μ points qstar x) join (qstar x)
       (r x) := by
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -447,5 +447,5 @@ theorem dist_le_on {s : Set X} {default target : X → M} {ε : ℝ}
     (join := join) (p := p x) (r := r x) (hOn x hx) (qstar := target x) hε hnear
 
 end centerAverage
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average

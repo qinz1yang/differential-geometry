@@ -20,9 +20,9 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace PortRestriction
+namespace Decomposition
 
-variable {Q : CompactCarrier.{u}} {m : ℕ} (T : BoundaryTori Q m) (DQ : Q.Components)
+variable {Q : CompactCarrier.{u}} {m : ℕ} (T : Geometrization.GraphPresentation.BoundaryTori Q m) (DQ : Q.Components)
 
 def portPiece (a : Fin m) : Fin DQ.count :=
   (T.existsUnique_collar_target_subset_piece DQ a).exists.choose
@@ -68,7 +68,7 @@ theorem portCollar_apply (i : Fin DQ.count) (a : ComponentPorts T DQ i)
     ((T.collar a.1).map_source' ((T.source_eq a.1).symm ▸ hp)))
 
 def restrictComponent (i : Fin DQ.count) :
-    BoundaryTori (DifferentialGeometry.Topology.componentCarrier Q DQ i) (Fintype.card (ComponentPorts T DQ i)) where
+    Geometrization.GraphPresentation.BoundaryTori (DifferentialGeometry.Topology.componentCarrier Q DQ i) (Fintype.card (ComponentPorts T DQ i)) where
   collar a := portCollar T DQ i (componentPortEquiv T DQ i a)
   source_eq a := portCollar_source T DQ i _
   boundary_zero a t := by
@@ -114,7 +114,7 @@ theorem boundary_restrictComponent (hT : Q.model.boundary Q.Carrier = T.image)
     obtain ⟨a, t, hat⟩ := mem_iUnion.mp hx'
     have ha : portPiece T DQ a = i := by
       by_contra hne
-      have hmem := target_subset_portPiece T DQ a (BoundaryTori.torusMap_mem_collar_target T a t)
+      have hmem := target_subset_portPiece T DQ a (Geometrization.GraphPresentation.BoundaryTori.torusMap_mem_collar_target T a t)
       rw [hat] at hmem
       exact Set.disjoint_left.mp (DQ.disjoint hne) hmem x.property
     refine mem_iUnion.mpr ⟨(componentPortEquiv T DQ i).symm ⟨a, ha⟩, t, Subtype.ext ?_⟩
@@ -131,35 +131,35 @@ theorem sum_card_componentPorts :
     (t := Finset.univ) (fun _ _ => Finset.mem_univ _)]
   exact Finset.card_fin m
 
-end PortRestriction
+end Decomposition
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E) (DQ : X.Q.Components)
 
 abbrev componentTori (i : Fin DQ.count) :=
-  PortRestriction.restrictComponent X.capping.retained DQ i
+  GraphManifold.Decomposition.restrictComponent X.capping.retained DQ i
 
 theorem componentTori_collar (i : Fin DQ.count)
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i)))
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     ((X.componentTori DQ i).collar a p).val =
         X.capping.retained.collar
-          (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1 p ∧
-      X.capping.retained.collar (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1 p =
+          (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1 p ∧
+      X.capping.retained.collar (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1 p =
         X.capping.core (X.B.tori.collar
-          (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1 p) :=
-  ⟨PortRestriction.restrictComponent_collar_apply _ DQ i a hp,
+          (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1 p) :=
+  ⟨GraphManifold.Decomposition.restrictComponent_collar_apply _ DQ i a hp,
     X.capping.retained_collar _ p hp⟩
 
 theorem componentTori_fold (i : Fin DQ.count)
-    (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
+    (a : Fin (Fintype.card (GraphManifold.Decomposition.ComponentPorts X.capping.retained DQ i)))
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
-    X.fold (X.B.tori.collar (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1 p) =
-      E.collar (Fin.cast X.hn (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1)
+    X.fold (X.B.tori.collar (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1 p) =
+      E.collar (Fin.cast X.hn (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1)
         p := by
-  have h := X.tori (Fin.cast X.hn (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1)
+  have h := X.tori (Fin.cast X.hn (GraphManifold.Decomposition.componentPortEquiv X.capping.retained DQ i a).1)
     p hp
   simpa using h
 
@@ -167,7 +167,7 @@ theorem componentTori_boundary (i : Fin DQ.count) :
     (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
         (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier =
       (X.componentTori DQ i).image :=
-  PortRestriction.boundary_restrictComponent _ DQ X.capping.boundary_exhausted i
+  GraphManifold.Decomposition.boundary_restrictComponent _ DQ X.capping.boundary_exhausted i
 
 end SphereCutCapped
 

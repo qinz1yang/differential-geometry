@@ -31,7 +31,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -447,4 +447,4 @@ theorem riemannianVolumeMeasure_map_eq_natCast_smul_of_localPullMetric
       _ = (k : ENNReal) • (riemannianVolumeMeasure (I := I) (M := N) gN) A :=
           (smul_eq_mul _ _).symm
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

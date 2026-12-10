@@ -14,7 +14,7 @@ open scoped Topology Manifold
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 

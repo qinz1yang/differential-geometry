@@ -20,21 +20,24 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
 
 
 
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Icc_of_mem_window)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -59,7 +62,7 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_
       (∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
         (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure Background.ThreeModel ((H n).stageAt v).Carrier
             ((H n).stageMetric ((H n).activeStage v) v)
             (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r)) →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -81,18 +84,18 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_
           |derivWithin (fun v' => metricScalarAt ((H n).stageMetric ((H n).activeStage v) v') p)
             (Iic (v : ℝ)) v| ≤
             Ctime * metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) p ^ 2) →
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} Background.ThreeModel :=
       { obj := fun n =>
           { M := ((H n).stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
     ∃ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
-      (h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)),
+      (h : ∀ k n, ℝ → SmoothRiemannianMetric Background.ThreeModel (W k n)),
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+        IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
             (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
@@ -103,7 +106,7 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_
           (a : ℝ) = t n - 2 * ((k + 2 : ℕ) : ℝ) / R n ∧
           ∃ f : (j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n))) →
               W k n → ((H n).stage j.val).Carrier,
-            ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+            ∃ hf : ∀ j, IsLocalDiffeomorph Background.ThreeModel Background.ThreeModel ∞ (f j),
               (∀ j, Function.Injective (f j)) ∧
               (∀ (i : Fin (H n).eventCount) (hi : (H n).activeStage a ≤ i.castSucc)
                   (hl : i.succ ≤ (H n).activeStage (t n)), ∀ x : W k n,
@@ -123,14 +126,14 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_
           r ≤ ρ * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 →
           IsCompact (riemannianClosedBallOf (h k n σ) z r) →
           (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-            r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+            r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
           ENNReal.ofReal (κ * r ^ 3) ≤
-            Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure Background.ThreeModel (W k n) (h k n σ)
               (riemannianBallOf (h k n σ) z r)) ∧
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ k : ℕ, 2 * C + 1 < ((k + 3 : ℕ) : ℝ) ∧ ∀ᶠ i in atTop,
         ∃ hy : (X.obj (ψ i)).basepoint ∈ W k (ψ i),
         ∃ K : CanonicalWitness ({ metric := h k (ψ i) } :
-            SolutionFamily (I := ThreeModel) (M := W k (ψ i))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := Background.ThreeModel) (M := W k (ψ i))) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
             ε C C ⟨_, hy⟩ 0, K.capTubeHasNeckChart ε := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
     exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
@@ -189,13 +192,13 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
     hf hPc hconn hV hG0 hG hψ hconv hRlim hPhi hpinchW
   have hbaseP : metricScalarAt P.metric P.basepoint = 1 := by
-    refine metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
+    refine DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
     · intro k
       filter_upwards [hblock k] with n hn z
       have hdom0 : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
         simpa using (H n).activeStage_mem (t n)
       rw [hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0, zero_div, add_zero,
-        metricScalarAt_scaleMetric, metricScalarAt_restrictOpen]
+        metricScalarAt_scaleMetric, RicciRestriction.metricScalarAt_restrictOpen]
       exact (metricScalarAt_scaleMetric (R n) (hR n) _ _).symm
     · intro n
       change metricScalarAt (scaleMetric (R n) (hR n)
@@ -226,7 +229,7 @@ theorem exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_ti
       (∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
         (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure Background.ThreeModel ((H n).stageAt v).Carrier
             ((H n).stageMetric ((H n).activeStage v) v)
             (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r)) →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -280,6 +283,6 @@ theorem exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_ti
     ⟨y (ψ i), hy⟩ (hscal (ψ i)) (neg_nonpos.mpr (Nat.cast_nonneg _)) (h k (ψ i)) hh0 K hKc hball
   exact ⟨Wt, hWt⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

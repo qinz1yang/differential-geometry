@@ -25,7 +25,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis
@@ -54,18 +54,18 @@ theorem rescalePinchingFunction_tendsto_zero_of_eventually_bounded
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  {F : PointedRiemannianConvergenceMaps (I := I) X L subseq}
+  {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+  {F : CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 private theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
-    (C : MetricConvergenceData F)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
+    (C : CheegerGromov.Pointed.Convergence.MetricConvergenceData F)
+    (hcanonical : ∀ k, C.domain k = CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData F k)
     {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i)
     (hQ : Tendsto (fun k => Q (subseq k)) atTop atTop)
@@ -77,14 +77,14 @@ private theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eve
     ∀ x : L.M, metricAlgebraicCurvatureTensorAt L.metric x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
   have hconv (K : Set L.M) (hK : IsCompact K) (m : ℕ) :
-      metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F) K m := by
+      CheegerGromov.Pointed.Convergence.metricSourceConvergesOn F (CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData F) K m := by
     have hc := C.converges K hK m
-    rwa [show C.domain = CanonicalMetricCompactness.canonicalSourceData F from
+    rwa [show C.domain = CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData F from
       funext hcanonical] at hc
   intro x
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
-  have hscalar := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
+  have hscalar := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains
     C hcanonical x
   have hbounded : ∀ᶠ k in atTop,
       metricScalarAt (X.obj (subseq k)).metric (F.map k x) ≤ metricScalarAt L.metric x + 1 :=
@@ -98,10 +98,10 @@ private theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eve
       (𝓝 (algebraicCurvatureIdentityQuadraticEval L.metric c v w)) := by
     unfold algebraicCurvatureIdentityQuadraticEval
     refine tendsto_finsetSum _ fun i _ => tendsto_finsetSum _ fun j _ => ?_
-    exact (((pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (v j)).mul
-      (pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (w j))).sub
-      ((pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (w j)).mul
-        (pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (v j)))).const_mul _
+    exact (((CheegerGromov.Pointed.Convergence.pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (v j)).mul
+      (CheegerGromov.Pointed.Convergence.pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (w j))).sub
+      ((CheegerGromov.Pointed.Convergence.pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (w j)).mul
+        (CheegerGromov.Pointed.Convergence.pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (v j)))).const_mul _
   have hcurvature :=
     DifferentialGeometry.Geometry.Curvature.pointedCurvatureOperatorQuadraticEval_tendsto_of_canonical_metric_convergence
     (fun K hK => hconv K hK 2) x n c v w
@@ -118,7 +118,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 private theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_innerProductSpace
     (G : ℕ → SmoothRiemannianMetric I M) (g : SmoothRiemannianMetric I M)
-    (hconv : MetricCInfConvergenceOnCompacts G g g)
+    (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G g g)
     {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ᶠ i in atTop, ∀ x : M, curvatureOperatorLowerBoundAt (G i) x
@@ -127,18 +127,18 @@ private theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_
     ∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
   intro x
-  let P : PointedRiemannianManifold I := {
+  let P : CheegerGromov.Pointed.PointedRiemannianManifold I := {
     M := M, topology := inferInstance, charted := inferInstance, smooth := inferInstance,
     t2 := inferInstance, sigmaCompact := inferInstance, t2TangentBundle := inferInstance,
     basepoint := x, metric := g }
-  let X : PointedRiemannianSeq I := ⟨fun i => { P with metric := G i }⟩
-  let F : PointedRiemannianConvergenceMaps X P id := {
-    partialDiffeomorph := fun _ => PartialDiffeomorph.refl M
+  let X : CheegerGromov.Pointed.PointedRiemannianSeq I := ⟨fun i => { P with metric := G i }⟩
+  let F : CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X P id := {
+    partialDiffeomorph := fun _ => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl M
     source_exhausts := ⟨fun _ => isOpen_univ, fun _ => subset_univ _,
       fun _ _ => ⟨0, fun _ _ => subset_univ _⟩⟩
     base_mem := fun _ => mem_univ _
     basepoint_map := fun _ => rfl }
-  obtain ⟨C, hC, _⟩ := exists_canonicalMetricConvergenceData_of_metric_extension F G
+  obtain ⟨C, hC, _⟩ := CheegerGromov.Pointed.exists_canonicalMetricConvergenceData_of_metric_extension F G
     hconv (by
       intro K _
       refine Eventually.of_forall fun i =>
@@ -157,7 +157,7 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
     [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : ℕ → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
-    (hconv : MetricCInfConvergenceOnCompacts g g₀ g₀)
+    (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts g g₀ g₀)
     {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
     {Q : ℕ → ℝ} (hscale : Tendsto Q atTop atTop)
     (hpinch : ∀ᶠ i in atTop, ∀ x : M, curvatureOperatorLowerBoundAt (g i) x
@@ -185,7 +185,7 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
   let f := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
   let g' : ℕ → SmoothRiemannianMetric J M := fun i => (g i).transContinuousLinearEquiv e
   let g₀' : SmoothRiemannianMetric J M := g₀.transContinuousLinearEquiv e
-  have hconv' : MetricCInfConvergenceOnCompacts g' g₀' g₀' :=
+  have hconv' : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts g' g₀' g₀' :=
     Geometry.Metric.Convergence.metricCInfConvOnCompacts_pullbackCross
       g g₀ g₀ f.symm hconv
   have hpinching' : ∀ᶠ i in atTop, ∀ x : M, curvatureOperatorLowerBoundAt (g' i) x
@@ -198,9 +198,9 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
       (rescalePinchingFunction (Q' i) Phi
         (metricScalarAt ((g i).transContinuousLinearEquiv e) x))
     rw [metricScalarAt_transContinuousLinearEquiv]
-    change curvatureOperatorLowerBoundAt (Diffeomorph.pullbackMetricCross (g i) f.symm) x
-      (metricAlgebraicCurvatureTensorAt (Diffeomorph.pullbackMetricCross (g i) f.symm) x) _
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+    change curvatureOperatorLowerBoundAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g i) f.symm) x
+      (metricAlgebraicCurvatureTensorAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g i) f.symm) x) _
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       curvatureOperatorLowerBoundAt_localPullMetric_iff]
     exact hi x
   have hnonneg :=
@@ -210,30 +210,30 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
   have hzero : curvatureOperatorLowerBoundAt g₀' x (metricAlgebraicCurvatureTensorAt g₀' x) 0 := by
     simpa only [curvatureOperatorLowerBoundAt, zero_mul, add_zero,
       mem_algebraicCurvatureOperatorNonnegativeCone] using hnonneg x
-  change curvatureOperatorLowerBoundAt (Diffeomorph.pullbackMetricCross g₀ f.symm) x
-    (metricAlgebraicCurvatureTensorAt (Diffeomorph.pullbackMetricCross g₀ f.symm) x) 0 at hzero
-  rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+  change curvatureOperatorLowerBoundAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g₀ f.symm) x
+    (metricAlgebraicCurvatureTensorAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g₀ f.symm) x) 0 at hzero
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
     curvatureOperatorLowerBoundAt_localPullMetric_iff] at hzero
   change curvatureOperatorLowerBoundAt g₀ x (metricAlgebraicCurvatureTensorAt g₀ x) 0 at hzero
   simpa only [curvatureOperatorLowerBoundAt, zero_mul, add_zero,
     mem_algebraicCurvatureOperatorNonnegativeCone] using hzero
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
 open TopologicalSpace DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
-attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  CheegerGromov.Pointed.PointedRiemannianManifold.smooth CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem curvatureOperator_nonnegative_of_local_pinching_limit
     {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} I} {P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} I}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M} {h : ∀ k n, ℝ → SmoothRiemannianMetric I (W k n)}
     {f : ℕ → ℕ} (hf : StrictMono f) {V : ℕ → Opens P.M} (hV : Monotone V)
     (hcover : ∀ x : P.M, ∃ k, x ∈ V k) {N : ℕ → ℕ}
@@ -242,7 +242,7 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit
     {G : ℝ → SmoothRiemannianMetric I P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-        metricDerivNormSupOn K p
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop) {Phi : ℝ → ℝ}
@@ -264,7 +264,7 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit
     push_cast
     linarith
   let _ : SigmaCompactSpace (V n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I (V n).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (V n).isOpen)
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   obtain ⟨i0, hi0⟩ := eventually_atTop.mp
     ((hψ.tendsto_atTop.eventually (eventually_ge_atTop (N n))).and
@@ -272,7 +272,7 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit
   let seq : ℕ → SmoothRiemannianMetric I (V n) := fun i =>
     localPullMetric (h n (f (ψ (i + i0))) t) (φ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
       (hφ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-  have hconvU : MetricCInfConvergenceOnCompacts seq ((G t).restrictOpen (V n))
+  have hconvU : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts seq ((G t).restrictOpen (V n))
       (P.metric.restrictOpen (V n)) := by
     intro K hK p η hη
     obtain ⟨j₀, hj₀⟩ := hconv n K hK p η hη
@@ -294,7 +294,7 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit
 
 section PinchingLimitWindow
 
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe w
 
@@ -303,17 +303,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem curvatureOperator_nonnegative_of_local_pinching_limit_on_window
-    {X : PointedRiemannianSeq.{w, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} Topology.Manifold.ThreeSpaceModel}
-    {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M} {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)}
+    {X : PointedRiemannianSeq.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+    {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M} {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W k n)}
     {f : ℕ → ℕ} (hf : StrictMono f) {V : ℕ → Opens P.M} (hV : Monotone V)
     (hcover : ∀ x : P.M, ∃ k, x ∈ V k) {N : ℕ → ℕ}
     {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (φ k j hj)}
     {T : ℝ} {c : ℕ → ℝ} (hcmono : Monotone c) (hcT : ∀ s ∈ Ioc (-T) 0, ∃ k, -c k < s)
-    {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
+    {G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-c k) 0,
-        metricDerivNormSupOn K p
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop) {Phi : ℝ → ℝ}
@@ -331,15 +331,15 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit_on_window
   have htn : t ∈ Icc (-c n) 0 :=
     ⟨(neg_le_neg (hcmono (le_max_right k l))).trans hl.le, ht.2⟩
   let _ : SigmaCompactSpace (V n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (V n).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (V n).isOpen)
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   obtain ⟨i0, hi0⟩ := eventually_atTop.mp
     ((hψ.tendsto_atTop.eventually (eventually_ge_atTop (N n))).and
       ((hQ.comp hfψ).eventually (eventually_gt_atTop (0 : ℝ))))
-  let seq : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (V n) := fun i =>
+  let seq : ℕ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (V n) := fun i =>
     localPullMetric (h n (f (ψ (i + i0))) t) (φ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
       (hφ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-  have hconvU : MetricCInfConvergenceOnCompacts seq ((G t).restrictOpen (V n))
+  have hconvU : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts seq ((G t).restrictOpen (V n))
       (P.metric.restrictOpen (V n)) := by
     intro K hK p η hη
     obtain ⟨j₀, hj₀⟩ := hconv n K hK p η hη
@@ -361,4 +361,4 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit_on_window
 
 end PinchingLimitWindow
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

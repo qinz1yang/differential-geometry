@@ -12,7 +12,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.HomConnectionGen
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,7 +27,7 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
 
 theorem homBundleCovariantDerivativeGen_id
     (cov : CovariantDerivative I F V) :
-    homBundleCovariantDerivativeGen I M F V F V cov cov
+    HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
       (fun y => ContinuousLinearMap.id ℝ (V y)) = 0 := by
   funext x
   ext v w
@@ -35,8 +35,8 @@ theorem homBundleCovariantDerivativeGen_id
     (I := I) (F := F) (V := V) (n := (⊤ : ℕ∞)) x w
   let Id : Cₛ^∞⟮I; F →L[ℝ] F, (fun y => V y →L[ℝ] V y)⟯ :=
     ⟨fun y => ContinuousLinearMap.id ℝ (V y), contMDiff_id.clm_bundle_id⟩
-  have hh := homBundleCovariantDerivativeGen_apply I M F V F V cov cov Id Y x v
-  change homBundleCovariantDerivativeGen I M F V F V cov cov
+  have hh := HomBundle.General.homBundleCovariantDerivativeGen_apply I M F V F V cov cov Id Y x v
+  change HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
     (fun y => ContinuousLinearMap.id ℝ (V y)) x v (Y x) = cov Y x v - cov Y x v at hh
   simpa only [hY, sub_self, Pi.zero_apply, zero_apply] using hh
 
@@ -56,7 +56,7 @@ theorem mvfderiv_trace_of_isMetricCompatible
     (v : TangentSpace I x) :
     mvfderiv I (fun y => LinearMap.trace ℝ (V y) (A y).toLinearMap) x v =
       LinearMap.trace ℝ (V x)
-        (homBundleCovariantDerivativeGen I M F V F V cov cov A x v).toLinearMap := by
+        (HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov A x v).toLinearMap := by
   exact DifferentialGeometry.Geometry.Connection.mvfderiv_trace_eq_trace_covariantDerivative (I := I) cov hA v
 
-end DifferentialGeometry.HomConnectionGen
+end DifferentialGeometry.Geometry.Connection.TensorNabla

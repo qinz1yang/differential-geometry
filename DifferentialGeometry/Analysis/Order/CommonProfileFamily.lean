@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Order.CommonProfile
 
 public section
 
-open DifferentialGeometry.Analysis.Order
 
 set_option autoImplicit false
 

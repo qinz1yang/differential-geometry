@@ -13,7 +13,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem exists_pointed_smooth_approx_near_Icc {f : ℝ → ℝ}
     (hf : ContDiff ℝ ((2 : ℕ) : ℕ∞) f) :

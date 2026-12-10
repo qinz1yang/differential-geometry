@@ -21,17 +21,17 @@ noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem regularizedCost_ge_neg_clock_of_recent
-    (H : ObservedHistory.{u}) {parameters : CutoffParameters}
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+    (H : ObservedHistory.{u}) {parameters : Surgery.Topology.CutoffParameters}
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T w : ℝ) (hw : 0 < w) (hT : 4 * w ^ 2 < T)
@@ -83,7 +83,7 @@ theorem regularizedCost_lt_action_budget_of_weighted_bootstrap
       apply sub_lt_iff_lt_add.mpr
       rw [div_lt_iff₀ hr]
       exact hd
-    have hphi := DifferentialGeometry.Analysis.SingularBarrier.one_le harg
+    have hphi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.one_le harg
     have hpositive : 0 < 2 * v * L + 2 * r * v := by
       have hh : 0 < 2 * v * (L + r) :=
         mul_pos (by positivity : (0 : ℝ) < 2 * v) (hshifted L hcost)
@@ -127,23 +127,23 @@ private theorem exists_nonpositive_clock_upper_support
     T r C v L phi m W hr hv hhalf hphi hL hm hcontact hupper hW hheat
 
 theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
-    (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P₀ g₀ H),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
+    (∀ (H : ObservedHistory.{u}) (_ : Surgery.Topology.InitialIdentification P₀ g₀ H),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ (Aact E rTerm qDeriv ρ : ℝ) (Cderiv : ℝ≥0),
       0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
     ∃ (m₀ : ℕ) (R₀ ε₀ δ₀ : ℝ), 0 < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+    ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       m₀ ≤ parameters.modelOrder → R₀ ≤ parameters.modelRadius →
       parameters.modelAccuracy ≤ ε₀ →
       (∀ i : Fin H.eventCount,
         parameters.recenterConstant * parameters.delta (H.time i.succ) ≤ 1 / 2) →
       (∀ i : Fin H.eventCount, parameters.delta (H.time i.succ) ≤ δ₀) →
       (∀ i : Fin H.eventCount, parameters.neckRadius (H.time i.succ) ≤ ρ) →
-    ∀ (records : ∀ i, GeometricCutoffRecord H i parameters)
-      (_identification : InitialIdentification P₀ g₀ H)
+    ∀ (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H i parameters)
+      (_identification : Surgery.Topology.InitialIdentification P₀ g₀ H)
       (t : Icc (0 : ℝ) H.horizon),
       (∀ (j : Fin (H.eventCount + 1)) (y : (H.stage j).Carrier),
         ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s < t.val →
@@ -156,10 +156,10 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
       H.isParabolicallyRmControlledBall t x rTerm →
     ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
       (aSeed : ℝ) = t.val - r ^ 2 →
-    ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    ∀ seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p,
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     D * r ≤ Aact →
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
@@ -184,8 +184,8 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
       riemannianEDistOf (H.stageMetric first (t.val - v ^ 2)) O q <
         ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
     ∃ gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
@@ -205,13 +205,13 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
           (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
             (Real.sqrt (t.val - H.time i.succ)))) ∧
       let g := H.stageMetric first (t.val - v ^ 2)
-      let V : TangentSpace ThreeModel q :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hEnd)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hEnd)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       let R := metricScalarAt g q
       ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
         IsOpen U ∧ (q, v) ∈ U ∧
-        ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
+        ContMDiffOn (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧ F (q, v) = L ∧
         (∀ z ∈ U, H.regularizedCost first last hle t.val (3 / a₀) 0 z.2 x z.1 ≤
           (F z : WithTop ℝ)) ∧
         gradientFun g (fun y => F (y, v)) q = V ∧
@@ -225,7 +225,7 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
           (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
             A * (1 - 2 * ((t.val - s) / r ^ 2))
         let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-          DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+          DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
           (2 * Real.sqrt (t.val - s) *
             (H.regularizedCost first last hle t.val (3 / a₀) 0
               (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
@@ -238,7 +238,7 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
           0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
-            (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+            (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
               laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -324,9 +324,9 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
   let g := H.stageMetric first (t.val - v ^ 2)
   have hjetTransport (y : (H.stage first).Carrier)
       (hy : gamma ⟨first, le_rfl, hle⟩ v = y) :
-      let Vy : TangentSpace ThreeModel y :=
-        Eq.mp (congrArg (TangentSpace ThreeModel) hy)
-          (lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
+      let Vy : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y :=
+        Eq.mp (congrArg (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hy)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v)
       gradientFun g (fun z => F (z, v)) y = Vy ∧
       HasDerivAt (fun w => F (y, w))
         (2 * v ^ 2 * metricScalarAt g y - (1 / 2 : ℝ) * g.inner y Vy Vy) v ∧
@@ -343,7 +343,7 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
   obtain ⟨hfinite, hlocalMin⟩ :=
     H.isLocalMin_physical_weighted_of_extended_minimum_and_same_support
       first last hle t.val (3 / a₀) r A hv x O q U F hU hqU' hupper' hinside hminimum
-  let trace : BackwardPointTrace H first last hle p :=
+  let trace : Surgery.Topology.BackwardPointTrace H first last hle p :=
     seedTrace.restrictFirst (H.activeStage_mono has) hle
   have hSeedRicci := hseed.ricci_le_on_past_seed_core_on_half_clock H t a hat p r v
     hv hhalf hclock trace
@@ -375,12 +375,12 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
     (riemannianEDistOf (H.stageMetric first s) O y).toReal / r -
       A * (1 - 2 * ((t.val - s) / r ^ 2))
   let actualWeighted : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
-    DifferentialGeometry.Analysis.SingularBarrier.value (actualArg s y) *
+    DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg s y) *
       (2 * Real.sqrt (t.val - s) *
         (H.regularizedCost first last hle t.val (3 / a₀) 0
           (Real.sqrt (t.val - s)) x y).untopD 0 + 2 * r * Real.sqrt (t.val - s))
   have hWheat' : -(C / r ^ 2) * actualWeighted t0 q -
-      (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+      (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
       deriv (fun s => W (q, s)) t0 -
         laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q := by
     simpa only [C, add_assoc] using hWheat
@@ -436,7 +436,7 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
         apply (sub_lt_iff_lt_add).mpr
         apply (div_lt_iff₀ hr).mpr
         linarith only [hd]
-      have hphi := DifferentialGeometry.Analysis.SingularBarrier.pos harg
+      have hphi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos harg
       generalize hc : H.regularizedCost first last hle t.val (3 / a₀) 0 w x y = cost
       cases cost using WithTop.recTopCoe with
       | top => simp only [WithTop.map_top]; exact le_top
@@ -491,14 +491,14 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
     rw [hMv]
     rfl
   obtain ⟨G, hGmetric⟩ := H.exists_stage_incomingSlab_metric first (hpast.1.trans hpast.2)
-  have htG : t0 ∈ (RealTimeInterval.closedOpen (H.time first)
+  have htG : t0 ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first)
       (H.stageEndTime first) G.lt).regular := hpast
-  have hcomplete : RiemannianMetricComplete (I := ThreeModel) (G.flow.metric t0) :=
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (G.flow.metric t0) :=
     RiemannianMetricComplete.of_compact _
-  have hmetricCont := DifferentialGeometry.Geometry.Riemannian.continuousAt_riemannianEDistOf
+  have hmetricCont := DifferentialGeometry.Geometry.Comparison.continuousAt_riemannianEDistOf
     G.flow.metric
     G.equation.smoothMetric.metricTensor_cont
-    ((RealTimeInterval.closedOpen _ _ G.lt).regular_mem_nhds htG) hcomplete O q
+    ((Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt).regular_mem_nhds htG) hcomplete O q
   have hdistCont : ContinuousAt
       (fun w : ℝ => riemannianEDistOf (H.stageMetric first (t.val - w ^ 2)) O q) v := by
     have hcomp : ContinuousAt
@@ -556,9 +556,9 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
     apply (sub_lt_iff_lt_add).mpr
     apply (div_lt_iff₀ hr).mpr
     exact hd.trans_eq (by ring)
-  have hphi := DifferentialGeometry.Analysis.SingularBarrier.pos harg
+  have hphi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos harg
   have hmformula : m v = 2 * v *
-      DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) * (L + r) := by
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) * (L + r) := by
     rw [hmv]
     dsimp only [actualWeighted]
     rw [show t.val - t0 = v ^ 2 by dsimp only [t0]; ring, Real.sqrt_sq hv.le, hcost]
@@ -573,14 +573,14 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
   have hUpperW : ∀ᶠ w in 𝓝[>] v, m w ≤ W (q, t.val - w ^ 2) :=
     (hNear.mono fun _ hw => hw.2.2).filter_mono nhdsWithin_le_nhds
   have hHeat : -(C / r ^ 2) * m v -
-      (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
+      (7 + r / v) * DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q) ≤
       deriv (fun s => W (q, s)) (t.val - v ^ 2) := by
     rw [hmv]
     exact hWheat'.trans (sub_le_self _ hWlap)
   obtain ⟨psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩ :=
     DifferentialGeometry.Analysis.Calculus.UpperSupport.exists_upper_support_of_heat_inequality
       t.val r C v L
-      (DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q))
+      (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value (actualArg t0 q))
       m (fun s => W (q, s)) hr hv hhalf hphi hLfloor hmformula hContactW hUpperW hWdiff hHeat
   exact ⟨L, hcost, hLbound, hLact, hinside,
     gamma, hgamma, hgammaAC, hgammaInt, hstart, hend, hnodes, hattain.trans hcost, hcross,
@@ -589,23 +589,23 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
     hMstage, hMv, hmv, hNear, psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩
 
 theorem distinct_pole_initializer_receives_half_clock_bootstrap_support
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
-    (∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P₀ g₀ H),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
+    (∀ (H : ObservedHistory.{u}) (_ : Surgery.Topology.InitialIdentification P₀ g₀ H),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ (Aact E rTerm qDeriv ρ : ℝ) (Cderiv : ℝ≥0),
       0 < E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
     ∃ (m₀ : ℕ) (R₀ ε₀ δ₀ : ℝ), 0 < R₀ ∧ 0 < ε₀ ∧ 0 < δ₀ ∧
-    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
+    ∀ (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters),
       m₀ ≤ parameters.modelOrder → R₀ ≤ parameters.modelRadius →
       parameters.modelAccuracy ≤ ε₀ →
       (∀ i : Fin H.eventCount,
         parameters.recenterConstant * parameters.delta (H.time i.succ) ≤ 1 / 2) →
       (∀ i : Fin H.eventCount, parameters.delta (H.time i.succ) ≤ δ₀) →
       (∀ i : Fin H.eventCount, parameters.neckRadius (H.time i.succ) ≤ ρ) →
-    ∀ (_records : ∀ i, GeometricCutoffRecord H i parameters)
-      (_identification : InitialIdentification P₀ g₀ H)
+    ∀ (_records : ∀ i, Surgery.Topology.GeometricCutoffRecord H i parameters)
+      (_identification : Surgery.Topology.InitialIdentification P₀ g₀ H)
       (t : Icc (0 : ℝ) H.horizon),
       (∀ (j : Fin (H.eventCount + 1)) (y : (H.stage j).Carrier),
         ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s < t.val →
@@ -618,13 +618,13 @@ theorem distinct_pole_initializer_receives_half_clock_bootstrap_support
       H.isParabolicallyRmControlledBall t x rTerm →
       H.time (H.activeStage t) < t.val →
       riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x < ENNReal.ofReal (A * r) →
-    let C := DifferentialGeometry.Analysis.SingularBarrier.bound
-      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+    let C := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     D * r ≤ Aact →
     ∃ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
       (aSeed : ℝ) = t.val - r ^ 2 ∧
-      ∃ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+      ∃ seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
           (H.activeStage_mono hSeedTime) p,
         seedTrace.isRmControlled (hat := hSeedTime) r ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -740,4 +740,4 @@ theorem distinct_pole_initializer_receives_half_clock_bootstrap_support
     a, has, hat, hclock, hstage, hpast, q, L, hcost, hminimum, hbootstrap,
     psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

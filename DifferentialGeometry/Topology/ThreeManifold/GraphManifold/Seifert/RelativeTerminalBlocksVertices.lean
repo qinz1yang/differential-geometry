@@ -22,7 +22,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceBlock
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceBlock
 
 variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W}
   {i : Fin T.components.count} (B : PieceBlock T i)
@@ -49,7 +49,7 @@ theorem relativePorts_incompressible (h : B.block.IsGoodBlock) :
   exact h r x
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  {T : TorusPresentation (NoCuts.carrier Q)} {i : Fin T.components.count} (B : PieceBlock T i)
+  {T : TorusPresentation (Geometrization.carrier Q)} {i : Fin T.components.count} (B : PieceBlock T i)
 
 theorem relativeData_ports_pos (hn : 0 < T.pairing.count) : 0 < B.data.ports := by
   have he : B.data.ports = Fintype.card (T.OwnedSide i) := by
@@ -62,4 +62,4 @@ theorem relativeVertex_indecomposableNoncyclic (h : B.block.IsGoodBlock)
     IndecomposableNoncyclic (FundamentalGroup (T.components.piece i) x) :=
   B.block.indecomposableNoncyclic h (Nat.ne_of_gt (B.relativeData_ports_pos hn)) x
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceBlock
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceBlock

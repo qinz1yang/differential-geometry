@@ -20,10 +20,9 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
-open DifferentialGeometry.Tensor0SBundle
 
 theorem ricCovTower_pullback
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,12 +36,12 @@ theorem ricCovTower_pullback
     [IsManifold I 1 N] [IsManifold I 2 N]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (s : ℕ) (x : M)
     (slots : Fin (2 + s) → TangentSpace I x) :
-    ricCovTower (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ)
-        (Diffeomorph.pullbackMetric (I := I) g Φ) s x slots
-      = ricCovTower (I := I) g g s (Φ x)
+    Bounds.ricCovTower (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) s x slots
+      = Bounds.ricCovTower (I := I) g g s (Φ x)
           (fun q => mfderiv I I (Φ : M → N) x (slots q)) := by
   classical
-  let gpb : SmoothRiemannianMetric I M := Diffeomorph.pullbackMetric (I := I) g Φ
+  let gpb : SmoothRiemannianMetric I M := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ
   have hinnerM : ∀ (h : SmoothRiemannianMetric I M) (y : M)
       (X Y Z W : TangentSpace I y),
       metricRm04StandardAt (I := I) h y X Y Z W =
@@ -101,32 +100,32 @@ theorem ricCovTower_pullback
     have hL := hsecM gpb y (v 0) (v 1)
     have hR := hsecN g (Φ y) (mfderiv I I (Φ : M → N) y (v 0))
       (mfderiv I I (Φ : M → N) y (v 1))
-    have hpb : ricciTensor (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ)
+    have hpb : ricciTensor (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ)
         y (v 0) (v 1) =
         ricciTensor (I := I) g (Φ y)
           (mfderiv I I (Φ : M → N) y (v 0))
           (mfderiv I I (Φ : M → N) y (v 1)) := by
-      obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-        (Diffeomorph.pullbackMetric (I := I) g Φ) y
+      obtain ⟨B, hB⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) y
       have hB' : ∀ i j, g.inner (Φ y)
             (mfderiv I I (Φ : M → N) y (B i))
             (mfderiv I I (Φ : M → N) y (B j)) =
           if i = j then (1 : ℝ) else 0 := by
         intro i j
-        rw [← Diffeomorph.pullbackMetric_inner (I := I) g Φ y (B i) (B j)]
+        rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner (I := I) g Φ y (B i) (B j)]
         exact hB i j
       rw [ricciTensor_eq_orthonormal_trace (I := I)
-            (Diffeomorph.pullbackMetric (I := I) g Φ) y (v 0) (v 1)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) y (v 0) (v 1)
             (fun i => B i) hB,
           ricciTensor_eq_orthonormal_trace (I := I) g (Φ y)
             (mfderiv I I (Φ : M → N) y (v 0))
             (mfderiv I I (Φ : M → N) y (v 1))
             (fun i => mfderiv I I (Φ : M → N) y (B i)) hB']
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [(Diffeomorph.pullbackMetric (I := I) g Φ).symm y
+      rw [(DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ).symm y
             (riemannOp (cov := leviCivitaConnection (I := I)
-              (Diffeomorph.pullbackMetric (I := I) g Φ)) y (B i) (v 0) (v 1)) (B i),
-          ← hinnerM (Diffeomorph.pullbackMetric (I := I) g Φ) y (B i) (v 0) (v 1) (B i),
+              (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ)) y (B i) (v 0) (v 1)) (B i),
+          ← hinnerM (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) y (B i) (v 0) (v 1) (B i),
           metricRm04Standard_pullback (I := I) g Φ y (B i) (v 0) (v 1) (B i),
           hinnerN g (Φ y) (mfderiv I I (Φ : M → N) y (B i))
             (mfderiv I I (Φ : M → N) y (v 0))
@@ -152,7 +151,7 @@ theorem ricCovTower_pullback
       (leviCivitaConnection (I := I) g)
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
     hAB s x (slots ∘ (acEquiv s).symm)
-  rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric (I := I) g Φ] at hpb
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric (I := I) g Φ] at hpb
   rw [covDerivOfField_apply_eq_iterCov, covDerivOfField_apply_eq_iterCov] at hpb
   have e1 : (slots ∘ ⇑(acEquiv s).symm) ∘ ⇑(acEquiv s) = slots := by
     funext i; simp [Function.comp, Equiv.symm_apply_apply]

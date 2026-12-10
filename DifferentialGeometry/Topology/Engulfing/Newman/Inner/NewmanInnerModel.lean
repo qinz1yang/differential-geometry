@@ -107,7 +107,7 @@ theorem exists_near_margin (hK : K.faces.Finite) {g : C(K.space, M)}
     ∃ δ : ℝ, 0 < δ ∧ ∀ g' : C(K.space, M),
       (∀ x, dist (g' x) (g x) < δ) → ∀ x, dist (g' x) (F x) < d.tolerance := by
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_space_of_finite_faces K hK)
+    (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   cases isEmpty_or_nonempty K.space with
   | inl he =>
     let : IsEmpty K.space := he

@@ -15,10 +15,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
+
+
+
 
 variable {d : ℕ}
 
@@ -27,33 +27,32 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 theorem classicalPartial_memWkp_and_wkpNorm_le
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
-    (hu_mem : MemWkp (d := d) (k + 1) p u Ω) (l : Fin d) :
-    MemWkp (d := d) k p
+    (hu_mem : Sobolev.Euclidean.MemWkp (d := d) (k + 1) p u Ω) (l : Fin d) :
+    Sobolev.Euclidean.MemWkp (d := d) k p
         (fun x => (fderiv ℝ u x) (EuclideanSpace.single l 1)) Ω ∧
-      iteratedWeakSobolevNorm (d := d) k p
+      Sobolev.Euclidean.iteratedWeakSobolevNorm (d := d) k p
           (fun x => (fderiv ℝ u x) (EuclideanSpace.single l 1)) Ω ≤
-        iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω := by
+        Sobolev.Euclidean.iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω := by
   classical
   have hu_W1 : DeGiorgi.MemW1p (d := d) p u Ω := hu_mem.memW1p
-  have h_ae := chosenWeakPartial_smooth_ae_eq (d := d) hp hΩ hu hu_W1 l
+  have h_ae := Sobolev.Euclidean.chosenWeakPartial_smooth_ae_eq (d := d) hp hΩ hu hu_W1 l
   constructor
-  · have h_chosen_mem : MemWkp (d := d) k p
-        (chosenWeakPartialOrZero (d := d) p l u Ω) Ω :=
+  · have h_chosen_mem : Sobolev.Euclidean.MemWkp (d := d) k p
+        (Sobolev.Euclidean.chosenWeakPartialOrZero (d := d) p l u Ω) Ω :=
       hu_mem.chosenWeakPartial_mem l
-    exact (MemWkp_congr_ae (d := d) hp hΩ h_ae).mp h_chosen_mem
-  · rw [← wkpNorm_congr_ae (d := d) hp hΩ h_ae]
-    exact wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k u l
+    exact (Sobolev.Euclidean.MemWkp_congr_ae (d := d) hp hΩ h_ae).mp h_chosen_mem
+  · rw [← Sobolev.Euclidean.wkpNorm_congr_ae (d := d) hp hΩ h_ae]
+    exact Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k u l
 
-end Euclidean
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
 
 end
 
 end IteratedSobolev
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -61,23 +60,21 @@ open Bundle Manifold Set Filter MeasureTheory Topology Function
 open scoped Manifold Topology ContDiff BigOperators Matrix InnerProductSpace
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
-open DifferentialGeometry.Analysis.Sobolev.NirenbergIteration
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -167,7 +164,7 @@ theorem classicalPartial_memWkp_of_memWkp_succ
     (hψ : MemWkp (d := d) (k + 1) 2 ψ Ω) (l : Fin d) :
     MemWkp (d := d) k 2
       (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) Ω :=
-  (DifferentialGeometry.Analysis.Sobolev.Euclidean.classicalPartial_memWkp_and_wkpNorm_le
+  (DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.classicalPartial_memWkp_and_wkpNorm_le
     (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ l).1
 
 omit [NeZero d] in
@@ -178,7 +175,7 @@ theorem wkpNorm_classicalPartial_le
     iteratedWeakSobolevNorm (d := d) k 2
         (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) Ω ≤
       iteratedWeakSobolevNorm (d := d) (k + 1) 2 ψ Ω :=
-  (DifferentialGeometry.Analysis.Sobolev.Euclidean.classicalPartial_memWkp_and_wkpNorm_le
+  (DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.classicalPartial_memWkp_and_wkpNorm_le
     (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ l).2
 
 private theorem exists_wkpNorm_smul_smooth_le_on_precompact
@@ -520,45 +517,45 @@ theorem tensorComponent_iterated_partial_isSmoothWeakSolution
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
-    (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
+    (P₀ : DirichletForm.CovChartMetricGramInv.CompIdx E r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
-    (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
+    (hT_K : tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
     (hweak : ∀ v : SmoothCcTensor g r s,
       ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun)
     (m : ℕ) (idx : Fin m → Fin (Module.finrank ℝ E)) :
-    (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
+    (WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
       (iterClassicalPartial (d := Module.finrank ℝ E) m idx
-        (tensorComponentEuclid (I := I) (M := M) g r s T α P₀))
+        (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀))
       (iteratedPerturbedSource (d := Module.finrank ℝ E)
-        (tensorPrincipalForm (I := I) (M := M) g α hK hK_target) m
-        (tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
-        (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀)
+        (WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target) m
+        (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
+        (WeakSolution.tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀)
         idx) := by
   classical
   have h_base :
-      (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
-        (tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
-        (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) :=
-    tensorComponent_isSmoothWeakSolution (I := I) (M := M)
+      (WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
+        (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
+        (WeakSolution.tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) :=
+    WeakSolution.tensorComponent_isSmoothWeakSolution (I := I) (M := M)
       g r s T F α hK hK_target P₀ hT_support hF_support hT_K hweak
   have h_base_source_smooth :
       ContDiff ℝ (⊤ : ℕ∞)
-        (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) :=
-    tensorComponentWeakRHS_contDiff (I := I) (M := M)
+        (WeakSolution.tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) :=
+    WeakSolution.tensorComponentWeakRHS_contDiff (I := I) (M := M)
       g r s T F α P₀ hT_support hF_support
   exact iterated_partial_isSmoothWeakSolution (d := Module.finrank ℝ E)
-    (tensorPrincipalForm (I := I) (M := M) g α hK hK_target) m h_base
+    (WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target) m h_base
     h_base_source_smooth idx
 
 end TensorMixed
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
 
 end

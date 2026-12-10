@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
 
+open DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Time
+
 @[expose] public section
 
 noncomputable section
@@ -11,20 +13,13 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Solution
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -34,16 +29,16 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-noncomputable abbrev FixedPoint.metricThirdOrderSobolevToMetricH2 (g : SmoothRiemannianMetric I M) :
+noncomputable abbrev metricThirdOrderSobolevToMetricH2 (g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
-  tensorHsInclusion (I := I) (M := M) (g := g)
+  Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
 noncomputable abbrev metricH2ToMetricH1 (g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
-  tensorHsInclusion (I := I) (M := M) (g := g)
+  Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
 private theorem clm_apply_sub_le
@@ -60,63 +55,63 @@ private theorem clm_apply_sub_le
 noncomputable def lowerScaleForce (g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   metricH2ToMetricH1 (I := I) (M := M) g
-    (zeroStateDeTurckRemainderH2 (I := I) (M := M) g g)
+    (Intrinsic.DeTurck.Remainder.zeroStateDeTurckRemainderH2 (I := I) (M := M) g g)
 
 omit [BoundarylessManifold I M] in
 theorem lowerScaleForce_eq_ccTensorToHs (g : SmoothRiemannianMetric I M) :
     lowerScaleForce (I := I) (M := M) g =
-      ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
         (deTurckSmoothRemainder (I := I) g g
           (0 : SmoothCcTensor g 0 2) (by norm_num)
-          (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g)) := by
-  apply TensorHs.ext
+          (Intrinsic.MetricRealization.Reconstruction.gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g)) := by
+  apply Tensor.SobolevScale.TensorHs.ext
   funext i
-  simp only [lowerScaleForce, metricH2ToMetricH1, zeroStateDeTurckRemainderH2,
-    tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+  simp only [lowerScaleForce, metricH2ToMetricH1, Intrinsic.DeTurck.Remainder.zeroStateDeTurckRemainderH2,
+    Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
 
 noncomputable def lowerScaleN
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   lowerScaleForce (I := I) (M := M) g +
     lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
       (lowRadialH3 (I := I) (M := M) g ρ u) +
     lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal u
       (lowRadialHs (I := I) (M := M) g ρ
-        (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u))
+        (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u))
 
 noncomputable def lowerScaleA
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)).comp
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)).comp
       (radialCLM (I := I) (M := M) g (by norm_num) ρ
-        (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)) +
+        (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)) +
     (lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal u).comp
       ((radialCLM (I := I) (M := M) g (by norm_num) ρ
-        (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)).comp
-          (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g))
+        (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)).comp
+          (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g))
 
 theorem lowerScaleN_frozen
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 < ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     lowerScaleN (I := I) (M := M) g hρ.le hδ0 hδ_le hreal u =
       lowerScaleForce (I := I) (M := M) g +
@@ -131,30 +126,30 @@ theorem lowerScaleA_le
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     ‖lowerScaleA (I := I) (M := M) g hρ hδ0 hδ_le hreal u‖ ≤
       ‖lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-        (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)‖ +
+        (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)‖ +
       ‖lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal u‖ := by
   let R3 :=
     radialCLM (I := I) (M := M) g (show (0 : ℝ) ≤ 3 by norm_num) ρ
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
   let R2 :=
     radialCLM (I := I) (M := M) g (show (0 : ℝ) ≤ 2 by norm_num) ρ
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
-  let J := FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+  let J := LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
   let A2 := lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-    (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+    (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
   let A1 := lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal u
   have hR3 : ‖R3‖ ≤ 1 :=
     radialCLM_norm (I := I) (M := M) g (by norm_num) hρ _
   have hR2 : ‖R2‖ ≤ 1 :=
     radialCLM_norm (I := I) (M := M) g (by norm_num) hρ _
   have hJ : ‖J‖ ≤ 1 :=
-    tensorHsInclusion_opNorm_le_one (I := I) (M := M)
+    Tensor.SobolevScale.Embedding.tensorHsInclusion_opNorm_le_one (I := I) (M := M)
       (g := g) (r := 0) (s := 2) (by norm_num)
   have hR2J : ‖R2.comp J‖ ≤ 1 := by
     calc
@@ -183,14 +178,14 @@ theorem lowerScaleA_aemeas
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     {u : Ω → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g}
     (hu : AEStronglyMeasurable u μ)
     (hA2 : AEStronglyMeasurable
       (fun x => lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-        (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))) μ)
+        (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))) μ)
     (hA1 : AEStronglyMeasurable
       (fun x => lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
         (u x)) μ) :
@@ -199,31 +194,31 @@ theorem lowerScaleA_aemeas
         g hρ hδ0 hδ_le hreal (u x)) μ := by
   have hv :
       AEStronglyMeasurable
-        (fun x => FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x)) μ :=
-    (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
+        (fun x => LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x)) μ :=
+    (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
   have hR3 :
       AEStronglyMeasurable
         (fun x => radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 3 by norm_num) ρ
-            (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))) μ :=
+            (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))) μ :=
     radialCLM_aemeas (I := I) (M := M) g (by norm_num) hv
   have hR2 :
       AEStronglyMeasurable
         (fun x => radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 2 by norm_num) ρ
-            (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))) μ :=
+            (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))) μ :=
     radialCLM_aemeas (I := I) (M := M) g (by norm_num) hv
   have hJ :
       AEStronglyMeasurable
-        (fun _ : Ω => FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g) μ :=
+        (fun _ : Ω => LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g) μ :=
     aestronglyMeasurable_const
   have hR2J :
       AEStronglyMeasurable
         (fun x =>
           (radialCLM (I := I) (M := M) g
             (show (0 : ℝ) ≤ 2 by norm_num) ρ
-              (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))).comp
-            (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g)) μ :=
+              (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))).comp
+            (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g)) μ :=
     (ContinuousLinearMap.compL ℝ
       (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
       (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)
@@ -233,10 +228,10 @@ theorem lowerScaleA_aemeas
       AEStronglyMeasurable
         (fun x =>
           (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-            (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))).comp
+            (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))).comp
             (radialCLM (I := I) (M := M) g
               (show (0 : ℝ) ≤ 3 by norm_num) ρ
-                (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x)))) μ :=
+                (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x)))) μ :=
     (ContinuousLinearMap.compL ℝ
       (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
       (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
@@ -249,8 +244,8 @@ theorem lowerScaleA_aemeas
             (u x)).comp
             ((radialCLM (I := I) (M := M) g
               (show (0 : ℝ) ≤ 2 by norm_num) ρ
-                (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))).comp
-                  (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g))) μ :=
+                (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u x))).comp
+                  (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g))) μ :=
     (ContinuousLinearMap.compL ℝ
       (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
       (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)
@@ -265,23 +260,23 @@ private theorem lowerScaleN_sub_eq
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u v : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     let A2 := lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
     let A1 := lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
     let Ru := lowRadialH3 (I := I) (M := M) g ρ u
     let Rv := lowRadialH3 (I := I) (M := M) g ρ v
     let Su := lowRadialHs (I := I) (M := M) g ρ
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
     let Sv := lowRadialHs (I := I) (M := M) g ρ
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)
     lowerScaleN (I := I) (M := M) g hρ hδ0 hδ_le hreal u -
         lowerScaleN (I := I) (M := M) g hρ hδ0 hδ_le hreal v =
-      (A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u) -
-          A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)) Ru +
-        A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v) (Ru - Rv) +
+      (A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u) -
+          A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)) Ru +
+        A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v) (Ru - Rv) +
         (A1 u - A1 v) Su + A1 v (Su - Sv) := by
   dsimp only
   simp only [lowerScaleN, sub_apply, map_sub]
@@ -291,80 +286,80 @@ private theorem lowerScaleN_sub_le
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u v : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     let A2 := lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
     let A1 := lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
     let Ru := lowRadialH3 (I := I) (M := M) g ρ u
     let Rv := lowRadialH3 (I := I) (M := M) g ρ v
     let Su := lowRadialHs (I := I) (M := M) g ρ
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
     let Sv := lowRadialHs (I := I) (M := M) g ρ
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)
     ‖lowerScaleN (I := I) (M := M) g hρ hδ0 hδ_le hreal u -
         lowerScaleN (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤
-      (‖A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u) -
-          A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)‖ * ‖Ru‖ +
-        ‖A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)‖ * ‖Ru - Rv‖) +
+      (‖A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u) -
+          A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)‖ * ‖Ru‖ +
+        ‖A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)‖ * ‖Ru - Rv‖) +
       (‖A1 u - A1 v‖ * ‖Su‖ + ‖A1 v‖ * ‖Su - Sv‖) := by
   dsimp only
   rw [show
     lowerScaleN (I := I) (M := M) g hρ hδ0 hδ_le hreal u -
         lowerScaleN (I := I) (M := M) g hρ hδ0 hδ_le hreal v =
       (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-          (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+          (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
             (lowRadialH3 (I := I) (M := M) g ρ u) -
         lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-          (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)
+          (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)
             (lowRadialH3 (I := I) (M := M) g ρ v)) +
       (lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal u
           (lowRadialHs (I := I) (M := M) g ρ
-            (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)) -
+            (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)) -
         lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v
           (lowRadialHs (I := I) (M := M) g ρ
-            (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v))) by
+            (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v))) by
       simp only [lowerScaleN]
       module]
   exact (norm_add_le _ _).trans
     (add_le_add
       (clm_apply_sub_le
         (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-          (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u))
+          (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u))
         (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-          (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v))
+          (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v))
         (lowRadialH3 (I := I) (M := M) g ρ u)
         (lowRadialH3 (I := I) (M := M) g ρ v))
       (clm_apply_sub_le
         (lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal u)
         (lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v)
         (lowRadialHs (I := I) (M := M) g ρ
-          (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u))
+          (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u))
         (lowRadialHs (I := I) (M := M) g ρ
-          (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v))))
+          (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v))))
 
 private theorem lowerScaleN_radial_le
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 < ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
     (u v : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     let A2 := lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal
     let A1 := lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal
     ‖lowerScaleN (I := I) (M := M) g hρ.le hδ0 hδ_le hreal u -
         lowerScaleN (I := I) (M := M) g hρ.le hδ0 hδ_le hreal v‖ ≤
-      (‖A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u) -
-          A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)‖ * ‖u‖ +
-        ‖A2 (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)‖ *
+      (‖A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u) -
+          A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)‖ * ‖u‖ +
+        ‖A2 (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)‖ *
           (‖u - v‖ + (1 / ρ) * max ‖u‖ ‖v‖ *
-            ‖FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u -
-              FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v‖)) +
+            ‖LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u -
+              LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v‖)) +
       (‖A1 u - A1 v‖ * ρ +
-        ‖A1 v‖ * ‖FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u -
-          FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v‖) := by
+        ‖A1 v‖ * ‖LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u -
+          LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v‖) := by
   dsimp only
   have htel := lowerScaleN_sub_le (I := I) (M := M)
     g hρ.le hδ0 hδ_le hreal u v
@@ -372,11 +367,11 @@ private theorem lowerScaleN_radial_le
   have hRu := lowRadialH3_le (I := I) (M := M) g hρ u
   have hRsub := lowRadialH3_sub (I := I) (M := M) g hρ u v
   have hSu := lowRadialHs_norm (I := I) (M := M) g hρ.le
-    (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+    (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
   have hSsub :=
     (lowRadialHs_lip (I := I) (M := M) g hρ.le).dist_le_mul
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
-      (FixedPoint.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u)
+      (LowRegularity.Solution.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g v)
   rw [NNReal.coe_one, one_mul, dist_eq_norm, dist_eq_norm] at hSsub
   refine htel.trans ?_
   gcongr
@@ -385,9 +380,9 @@ noncomputable def lowerScaleNBall
     (g : SmoothRiemannianMetric I M)
     {ρ δ R : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ) :
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ) :
   lowerState (I := I) (M := M) g 1 R →
       DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   fun u =>
@@ -401,14 +396,14 @@ noncomputable def lowerScaleNBall
     (g : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 < ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ) :
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ) :
     lowerScaleN (I := I) (M := M) g hρ.le hδ0 hδ_le hreal 0 =
       lowerScaleForce (I := I) (M := M) g := by
   simp only [lowerScaleN, map_zero, lowRadialH3_zero (I := I) (M := M) g hρ,
     lowRadialHs_zero (I := I) (M := M) g hρ.le, add_zero]
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Solution
 
 end

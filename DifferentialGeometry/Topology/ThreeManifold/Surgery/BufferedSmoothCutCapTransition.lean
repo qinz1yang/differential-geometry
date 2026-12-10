@@ -66,7 +66,9 @@ open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (TubeSystem ThreeSpace ThreeModel Sphere)
+open DifferentialGeometry.Topology.ThreeManifold (TubeSystem)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace Sphere)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel)
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -163,10 +165,10 @@ theorem bufferedCutCore_boundary :
 
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 include hs in
-theorem Capping.ofBufferedFiniteCaps_coreInclusion_isSmoothEmbedding :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps_coreInclusion_isSmoothEmbedding :
     letI : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
     letI := bufferedCutCoreChartedSpace hδ hδ1 f hf hdisj
     IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
@@ -186,7 +188,7 @@ theorem Capping.ofBufferedFiniteCaps_coreInclusion_isSmoothEmbedding :
     (bufferedCutCoreDiffeomorph hδ hδ1 f hf hdisj hs)
 
 include hs in
-theorem Capping.ofBufferedFiniteCaps_cap_isSmoothEmbedding (b : ι × Bool) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps_cap_isSmoothEmbedding (b : ι × Bool) :
     letI : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
     letI := threeBallChartedSpace
     IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
@@ -207,7 +209,7 @@ theorem Capping.ofBufferedFiniteCaps_cap_isSmoothEmbedding (b : ι × Bool) :
   rw [Capping.ofBufferedFiniteCaps_cap]
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 
@@ -222,7 +224,9 @@ open Manifold
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff
-open DifferentialGeometry.RicciFlow.Surgery.Topology (TubeSystem ThreeSpace ThreeModel Sphere)
+open DifferentialGeometry.Topology.ThreeManifold (TubeSystem)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace Sphere)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
@@ -284,7 +288,8 @@ open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel Sphere TangentOrientationSection)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace Sphere)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel TangentOrientationSection)
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
@@ -333,7 +338,8 @@ open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel Sphere TangentOrientationSection)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace Sphere)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel TangentOrientationSection)
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
@@ -440,7 +446,7 @@ theorem cap_positive_of_preserving_orientation
     rw [hlinear]
     erw [DifferentialGeometry.orientation_map_trans (A.toLinearEquiv.trans C) (I₁.symm.trans J),
       DifferentialGeometry.orientation_map_trans A.toLinearEquiv C]
-    erw [DifferentialGeometry.Topology.SeamOrientation.orientation_map_smulOfNeZero_tangent
+    erw [DifferentialGeometry.Topology.Manifold.orientation_map_smulOfNeZero_tangent
       (M := ThreeSpace) (0 : ThreeSpace) L hL, hA, orientation_map_bool_smul, hraw]
   rw [TangentOrientationSection.ofSmoothOrientation_apply]
   exact hfinal
@@ -462,58 +468,58 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold Background.ThreeModel ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
   (hL : 0 < L) (hδ : ∀ i, 0 < δ i) (hδ1 : ∀ i, δ i < 1)
   (f : ∀ i : ι, bufferedCylinder (δ i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
+  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f i))
 
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "ER" => EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)
 
-theorem Capping.ofBufferedFiniteCaps_core_positive_of_preserving_orientation
-    (o : SmoothOrientation ThreeModel M) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps_core_positive_of_preserving_orientation
+    (o : SmoothOrientation Background.ThreeModel M) :
     letI : ChartedSpace EuclideanHalfSpaceProdModel (cutCore f) :=
-      cutCoreBoundaryChartedSpace ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj
+      cutCoreBoundaryChartedSpace Background.ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj
     letI : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) :=
-      cutCore_isManifold ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs
-    letI : ChartedSpace ThreeSpace Q :=
-      finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q :=
+      cutCore_isManifold Background.ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+      finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
+    letI : IsManifold Background.ThreeModel ∞ Q :=
       finiteCapQuotient_isManifold finrank_threeSpace_eq_three hL hδ f hf hdisj hs
-    ∀ (oQ : SmoothOrientation ThreeModel Q),
+    ∀ (oQ : SmoothOrientation Background.ThreeModel Q),
       (∀ p : cutCore f,
-        tangentOrientationEquiv (differentialEquivOfBijective ((𝓡 2).prod (𝓡∂ 1)) ThreeModel
+        tangentOrientationEquiv (differentialEquivOfBijective ((𝓡 2).prod (𝓡∂ 1)) Background.ThreeModel
           (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
-          (finiteCoreInclusion_mfderiv_bijective ThreeModel finrank_threeSpace_eq_three
+          (finiteCoreInclusion_mfderiv_bijective Background.ThreeModel finrank_threeSpace_eq_three
             hL hδ f hf hdisj hs) p).toLinearEquiv
-          ((cutCoreSmoothOrientation ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs o).val p) =
+          ((cutCoreSmoothOrientation Background.ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs o).val p) =
             oQ.val (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj p)) →
       letI := bufferedCutCoreChartedSpace hδ hδ1 f hf hdisj
       ∀ x : (T).core,
-        ∃ hi : Bijective (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : (T).core → M) x),
-        ∃ hj : Bijective (mfderiv (𝓡∂ 3) ThreeModel
+        ∃ hi : Bijective (mfderiv (𝓡∂ 3) Background.ThreeModel (Subtype.val : (T).core → M) x),
+        ∃ hj : Bijective (mfderiv (𝓡∂ 3) Background.ThreeModel
             (Capping.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj).coreInclusion x),
           Orientation.map (Fin 3)
             ((LinearEquiv.ofBijective
-              (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : (T).core → M) x).toLinearMap hi).symm.trans
-              (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
+              (mfderiv (𝓡∂ 3) Background.ThreeModel (Subtype.val : (T).core → M) x).toLinearMap hi).symm.trans
+              (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) Background.ThreeModel
                 (Capping.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj).coreInclusion x).toLinearMap hj))
-            ((TangentOrientationSection.ofSmoothOrientation o).orientation x.val) =
-              (TangentOrientationSection.ofSmoothOrientation oQ).orientation
+            ((Background.TangentOrientationSection.ofSmoothOrientation o).orientation x.val) =
+              (Background.TangentOrientationSection.ofSmoothOrientation oQ).orientation
                 ((Capping.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj).coreInclusion x) := by
   let : ChartedSpace EuclideanHalfSpaceProdModel (cutCore f) :=
-    cutCoreBoundaryChartedSpace ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj
+    cutCoreBoundaryChartedSpace Background.ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj
   let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) :=
-    cutCore_isManifold ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
+    cutCore_isManifold Background.ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+    finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
+  let : IsManifold Background.ThreeModel ∞ Q :=
     finiteCapQuotient_isManifold finrank_threeSpace_eq_three hL hδ f hf hdisj hs
   intro oQ hpres
   let := bufferedCutCoreChartedSpace hδ hδ1 f hf hdisj
@@ -529,53 +535,53 @@ theorem Capping.ofBufferedFiniteCaps_core_positive_of_preserving_orientation
   let b := (Capping.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj).coreInclusion
   have ha : i ∘ D = a := rfl
   have hb : j ∘ D = b := rfl
-  have his : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ i :=
-    (cutCore_ambientInclusion_isSmoothEmbedding ThreeModel finrank_threeSpace_eq_three
+  have his : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) Background.ThreeModel ∞ i :=
+    (cutCore_ambientInclusion_isSmoothEmbedding Background.ThreeModel finrank_threeSpace_eq_three
       hδ f hf hdisj hs).contMDiff
-  have hjs : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ j :=
-    (finiteCoreInclusion_isSmoothEmbedding ThreeModel finrank_threeSpace_eq_three
+  have hjs : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) Background.ThreeModel ∞ j :=
+    (finiteCoreInclusion_isSmoothEmbedding Background.ThreeModel finrank_threeSpace_eq_three
       hL hδ f hf hdisj hs).contMDiff
-  let hbi := cutCore_ambientInclusion_mfderiv_bijective ThreeModel finrank_threeSpace_eq_three
+  let hbi := cutCore_ambientInclusion_mfderiv_bijective Background.ThreeModel finrank_threeSpace_eq_three
     hδ f hf hdisj hs
-  let hbj := finiteCoreInclusion_mfderiv_bijective ThreeModel finrank_threeSpace_eq_three
+  let hbj := finiteCoreInclusion_mfderiv_bijective Background.ThreeModel finrank_threeSpace_eq_three
     hL hδ f hf hdisj hs
   intro x
-  let d : ThreeSpace ≃L[ℝ] ER := D.mfderivToContinuousLinearEquiv (by simp) x
-  let ai := differentialEquivOfBijective ((𝓡 2).prod (𝓡∂ 1)) ThreeModel i hbi (D x)
-  let bj := differentialEquivOfBijective ((𝓡 2).prod (𝓡∂ 1)) ThreeModel j hbj (D x)
+  let d : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃L[ℝ] ER := D.mfderivToContinuousLinearEquiv (by simp) x
+  let ai := differentialEquivOfBijective ((𝓡 2).prod (𝓡∂ 1)) Background.ThreeModel i hbi (D x)
+  let bj := differentialEquivOfBijective ((𝓡 2).prod (𝓡∂ 1)) Background.ThreeModel j hbj (D x)
   let A := d.trans ai
   let B := d.trans bj
-  have hda : (A : ThreeSpace →L[ℝ] ThreeSpace) = mfderiv (𝓡∂ 3) ThreeModel a x := by
+  have hda : (A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = mfderiv (𝓡∂ 3) Background.ThreeModel a x := by
     have hchain := mfderiv_comp x (his.mdifferentiableAt (by simp))
       (D.contMDiff.mdifferentiableAt (by simp))
     rw [ha] at hchain
     exact hchain.symm
-  have hdb : (B : ThreeSpace →L[ℝ] ThreeSpace) = mfderiv (𝓡∂ 3) ThreeModel b x := by
+  have hdb : (B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = mfderiv (𝓡∂ 3) Background.ThreeModel b x := by
     have hchain := mfderiv_comp x (hjs.mdifferentiableAt (by simp))
       (D.contMDiff.mdifferentiableAt (by simp))
     rw [hb] at hchain
     exact hchain.symm
-  have hba : Bijective (mfderiv (𝓡∂ 3) ThreeModel a x) := by
+  have hba : Bijective (mfderiv (𝓡∂ 3) Background.ThreeModel a x) := by
     rw [← hda]
     exact A.bijective
-  have hbb : Bijective (mfderiv (𝓡∂ 3) ThreeModel b x) := by
+  have hbb : Bijective (mfderiv (𝓡∂ 3) Background.ThreeModel b x) := by
     rw [← hdb]
     exact B.bijective
   refine ⟨hba, hbb, ?_⟩
-  have hea : LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel a x).toLinearMap hba =
+  have hea : LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) Background.ThreeModel a x).toLinearMap hba =
       A.toLinearEquiv := by
     apply LinearEquiv.ext
     intro v
-    exact (congrArg (fun L : ThreeSpace →L[ℝ] ThreeSpace => L v) hda).symm
-  have heb : LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel b x).toLinearMap hbb =
+    exact (congrArg (fun L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L v) hda).symm
+  have heb : LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) Background.ThreeModel b x).toLinearMap hbb =
       B.toLinearEquiv := by
     apply LinearEquiv.ext
     intro v
-    exact (congrArg (fun L : ThreeSpace →L[ℝ] ThreeSpace => L v) hdb).symm
-  let oc := (cutCoreSmoothOrientation ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs o).val (D x)
+    exact (congrArg (fun L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => L v) hdb).symm
+  let oc := (cutCoreSmoothOrientation Background.ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs o).val (D x)
   let ocNew := tangentOrientationEquiv d.symm.toLinearEquiv oc
   have hoi : tangentOrientationEquiv ai.toLinearEquiv oc = o.val x.val :=
-    cutCoreSmoothOrientation_pushforward ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs o (D x)
+    cutCoreSmoothOrientation_pushforward Background.ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj hs o (D x)
   have hoj : tangentOrientationEquiv bj.toLinearEquiv oc = oQ.val (b x) := hpres (D x)
   have hcancel : tangentOrientationEquiv d.toLinearEquiv
       (tangentOrientationEquiv d.symm.toLinearEquiv oc) = oc :=
@@ -591,16 +597,16 @@ theorem Capping.ofBufferedFiniteCaps_core_positive_of_preserving_orientation
     rw [tangentOrientationEquiv_trans, hcancel]
     exact hoj
   change Orientation.map (Fin 3)
-    ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel a x).toLinearMap hba).symm.trans
-      (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel b x).toLinearMap hbb))
-    ((TangentOrientationSection.ofSmoothOrientation o).orientation x.val) =
-      (TangentOrientationSection.ofSmoothOrientation oQ).orientation (b x)
-  rw [hea, heb, TangentOrientationSection.ofSmoothOrientation_apply,
-    TangentOrientationSection.ofSmoothOrientation_apply]
+    ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) Background.ThreeModel a x).toLinearMap hba).symm.trans
+      (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) Background.ThreeModel b x).toLinearMap hbb))
+    ((Background.TangentOrientationSection.ofSmoothOrientation o).orientation x.val) =
+      (Background.TangentOrientationSection.ofSmoothOrientation oQ).orientation (b x)
+  rw [hea, heb, Background.TangentOrientationSection.ofSmoothOrientation_apply,
+    Background.TangentOrientationSection.ofSmoothOrientation_apply]
   exact DifferentialGeometry.orientation_map_inverse_trans_of_tangentOrientationEquiv
     finrank_threeSpace_eq_three A.toLinearEquiv B.toLinearEquiv ocNew hA hB
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 
@@ -619,7 +625,11 @@ open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel TubeSystem Capping CutCapTopology SmoothCutCapTransition OrientedThreeStage Sphere TangentOrientationSection buffered_boundary_orientation_signed)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace Sphere)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel TangentOrientationSection)
+open DifferentialGeometry.Topology.ThreeManifold (TubeSystem Capping CutCapTopology)
+open DifferentialGeometry.Topology.ThreeManifold.Surgery (SmoothCutCapTransition buffered_boundary_orientation_signed)
+open DifferentialGeometry.Topology.ThreeManifold.EventData (OrientedThreeStage)
 
 universe u
 

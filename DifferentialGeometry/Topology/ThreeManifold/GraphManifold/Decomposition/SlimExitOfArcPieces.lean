@@ -11,12 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   {A : SmoothDecompositionGeometry W E} {D : CutChoice A} {Bs : Type*} [TopologicalSpace Bs]
   [T2Space Bs] {q : W.Carrier → Bs} {ι : A.slim.Base → Bs} {src : Set W.Carrier} {N : ℕ}
   {pc : Fin N → Set Bs}

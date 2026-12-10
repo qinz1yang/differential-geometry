@@ -11,11 +11,11 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Filter Set _root_.MeasureTheory Integral.Measure
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
+open Filter Set _root_.MeasureTheory DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.Geometry.Comparison
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -80,7 +80,7 @@ theorem exists_seed_at_limit_point
       (fun y hy => hy.trans (ENNReal.ofReal_le_ofReal (by linarith)))
   let ν := riemannianVolumeMeasure (I := I) (M := P.M) P.metric
   have hopen : IsOpen (riemannianBallOf P.metric x (a / 4)) :=
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist P.metric x) continuous_const
+    isOpen_lt (Comparison.Distance.continuous_riemannianEDist P.metric x) continuous_const
   have hxball : x ∈ riemannianBallOf P.metric x (a / 4) := by
     change riemannianEDistOf P.metric x x < ENNReal.ofReal (a / 4)
     rw [riemannianEDistOf_self]
@@ -127,4 +127,4 @@ theorem exists_seed_at_limit_point
     rw [h3]
     exact hv.le.trans (measure_mono hsub)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

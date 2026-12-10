@@ -16,7 +16,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -47,11 +47,10 @@ theorem riemannianEDistOf_add_le_of_frontier
   rw [pathELength_add ht.1 ht.2.le] at htotal
   exact (not_lt_of_ge htotal) hlength
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Topology.Manifold
 
 namespace PartialDiffeomorph
 
-open DifferentialGeometry.Topology.Manifold
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]

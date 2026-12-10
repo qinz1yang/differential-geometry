@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -19,17 +19,17 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem scalar_ge_of_initial_scalar_ge_on_slab
-    {P : OrientedThreeStage.{u}} {D : RealTimeInterval} {a s c : ℝ} (hc : 0 < c)
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
-    (hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S D)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval} {a s c : ℝ} (hc : 0 < c)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) S D)
     (hcarrier : Ico a s ⊆ D.carrier) (hregD : Ioo a s ⊆ D.regular)
     (hinit : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt (S.metric a) x)
     {t : ℝ} (ht : t ∈ Ico a s) (x : P.Carrier) :
     -3 / (2 * c) ≤ metricScalarAt (S.metric t) x := by
-  have hfr : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
-    simp [ThreeSpace]
+  have hfr : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hb := DifferentialGeometry.RicciFlow.scalar_ge_of_initial_scalar_ge_on_Ico
-    (I := ThreeModel) (M := P.Carrier) (D := D.timeShift a)
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) (D := D.timeShift a)
     (S := S.timeShift a) (isSolutionOn_timeShift hS a) (T := s - a) (c := c) hc
     (by
       intro u hu
@@ -38,14 +38,14 @@ theorem scalar_ge_of_initial_scalar_ge_on_slab
       intro u hu
       exact hregD ⟨by linarith [hu.1], by linarith [hu.2]⟩)
     (fun y => by
-      change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * c)) ≤
+      change -((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) / (2 * c)) ≤
         metricScalarAt (S.metric (0 + a)) y
       rw [zero_add]
       have h := hinit y
       rw [neg_div] at h
       simpa only [hfr] using h)
     (t - a) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x
-  change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t - a + c))) ≤
+  change -((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) / (2 * (t - a + c))) ≤
     metricScalarAt (S.metric (t - a + a)) x at hb
   rw [sub_add_cancel] at hb
   have hd : -(3 / (2 * c)) ≤ -(3 / (2 * (t - a + c))) := by
@@ -56,17 +56,17 @@ theorem scalar_ge_of_initial_scalar_ge_on_slab
   linarith
 
 theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
-    {P : OrientedThreeStage.{u}} {D : RealTimeInterval} {a s c : ℝ} (has : a < s) (hc : 0 < c)
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
-    (hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S D)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval} {a s c : ℝ} (has : a < s) (hc : 0 < c)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) S D)
     (hcarrier : Icc a s ⊆ D.carrier) (hregD : Ioo a s ⊆ D.regular)
     (hinit : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt (S.metric a) x)
     {t : ℝ} (ht : t ∈ Icc a s) (x : P.Carrier) :
     -3 / (2 * c) ≤ metricScalarAt (S.metric t) x := by
-  have hfr : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
-    simp [ThreeSpace]
+  have hfr : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hb := DifferentialGeometry.RicciFlow.scalar_ge_of_initial_scalar_ge
-    (I := ThreeModel) (M := P.Carrier) (D := D.timeShift a)
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) (D := D.timeShift a)
     (S := S.timeShift a) (isSolutionOn_timeShift hS a)
     (T := s - a) (c := c) (by linarith) hc
     (by
@@ -76,14 +76,14 @@ theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
       intro u hu
       exact hregD ⟨by linarith [hu.1], by linarith [hu.2]⟩)
     (fun y => by
-      change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * c)) ≤
+      change -((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) / (2 * c)) ≤
         metricScalarAt (S.metric (0 + a)) y
       rw [zero_add]
       have h := hinit y
       rw [neg_div] at h
       simpa only [hfr] using h)
     (t - a) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x
-  change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t - a + c))) ≤
+  change -((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) / (2 * (t - a + c))) ≤
     metricScalarAt (S.metric (t - a + a)) x at hb
   rw [sub_add_cancel] at hb
   have hd : -(3 / (2 * c)) ≤ -(3 / (2 * (t - a + c))) := by
@@ -95,9 +95,9 @@ theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-theorem exists_stageMetric_scalar_ge :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_stageMetric_scalar_ge :
     ∃ b : ℝ, 0 < b ∧ ∀ (j : Fin (H.eventCount + 1)), ∀ t ∈ H.stageDomain j,
       ∀ x : (H.stage j).Carrier, -b ≤ metricScalarAt (H.stageMetric j t) x := by
   have hc : ∀ i : Fin (H.eventCount + 1), ∃ c : ℝ, 0 < c ∧
@@ -112,11 +112,11 @@ theorem exists_stageMetric_scalar_ge :
     intro j t ht x
     cases j using Fin.lastCases with
     | last =>
-      simp only [stageDomain, Fin.lastCases_last] at ht
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] at ht
       by_cases hfin : H.time (Fin.last H.eventCount) < H.horizon
       · have hmetric : H.stageMetric (Fin.last H.eventCount) t =
             (H.finalSlab hfin).flow.metric t := by
-          simp only [stageMetric, Fin.lastCases_last, dite_eq_left hfin]
+          simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hfin]
         rw [hmetric]
         exact scalar_ge_of_initial_scalar_ge_on_closed_slab hfin (hcpos _)
           (H.finalSlab hfin).flow (H.finalSlab hfin).equation (fun _ hu => hu) (fun _ hu => hu)
@@ -125,13 +125,13 @@ theorem exists_stageMetric_scalar_ge :
           le_antisymm (ht.2.trans (le_of_not_gt hfin)) ht.1
         have hmetric : H.stageMetric (Fin.last H.eventCount) t =
             H.initialMetric (Fin.last H.eventCount) := by
-          simp only [stageMetric, Fin.lastCases_last, dite_eq_right hfin]
+          simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right hfin]
         rw [hmetric]
         exact hcinit _ x
     | cast i =>
-      simp only [stageDomain, Fin.lastCases_castSucc] at ht
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at ht
       have hmetric : H.stageMetric i.castSucc t = (H.event i).incoming.flow.metric t := by
-        simp only [stageMetric, Fin.lastCases_castSucc]
+        simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
       rw [hmetric]
       exact scalar_ge_of_initial_scalar_ge_on_slab (hcpos _) (H.event i).incoming.flow
         (H.event i).incoming.equation (fun _ hu => hu) (fun _ hu => hu)
@@ -159,7 +159,7 @@ theorem exists_stageMetric_scalar_lower_bound :
       ∀ x : (H.stage j).Carrier, -b ≤ metricScalarAt (H.toHistory.stageMetric j t) x :=
   H.toHistory.exists_stageMetric_scalar_ge
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
 theorem exists_reducedVolume_eq_lintegral :
@@ -168,7 +168,7 @@ theorem exists_reducedVolume_eq_lintegral :
       H.reducedVolume k p T v =
         ∫⁻ q in H.toHistory.regularMinimizerEndpoints _ k hle T B₀ v p,
           H.toHistory.regularizedDensity _ k hle T B₀ v p q
-          ∂riemannianVolumeMeasure ThreeModel
+          ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (H.stage (H.toHistory.activeStage
               (projIcc 0 H.horizon H.horizon_nonneg (T - v ^ 2)))).Carrier
             (H.toHistory.stageMetric _ (T - v ^ 2)) := by

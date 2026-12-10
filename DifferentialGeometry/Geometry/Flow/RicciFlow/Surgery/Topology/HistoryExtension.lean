@@ -11,7 +11,8 @@ section RestrictionIdentities
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -110,7 +111,7 @@ theorem restrict_self :
     metric_heq := ?_ }
   intro j τ hτ
   exact H.restrict_stageMetric ⟨H.horizon, H.horizon_nonneg, le_rfl⟩ j τ hτ
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 end RestrictionIdentities
@@ -120,7 +121,8 @@ section CompatibilityChain
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -191,12 +193,12 @@ theorem SamePresentation.restrict {K : ObservedHistory.{u}}
   have hm₃ := K.restrict_stageMetric tK
     (Fin.cast (congrArg (· + 1) hc) j) τ hτK
   exact (hm₁.trans hm₂).trans hm₃.symm
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H K : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H K : EventData.ObservedHistory.{u}}
 
 theorem restrict_heq (A : InitialIdentification P g H)
     (B : InitialIdentification P g K) (hmap : HEq A.map B.map)
@@ -210,7 +212,8 @@ theorem restrict_restrict_map (A : InitialIdentification P g H)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -218,11 +221,11 @@ open Filter
 open scoped NNReal _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 variable {K K' : ObservedHistory.{u}} {a : Icc (0 : ℝ) K'.horizon}
 
-private theorem scalar_congr_heq {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
+private theorem scalar_congr_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x') :
     metricScalarAt g x = metricScalarAt g' x' := by
   subst hPQ
@@ -230,7 +233,7 @@ private theorem scalar_congr_heq {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g
   cases eq_of_heq hx
   rfl
 
-private theorem spatial_iff_heq {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
+private theorem spatial_iff_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x')
     {eps C1 C2 : ℝ} :
     (∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps) ↔
@@ -386,7 +389,7 @@ theorem hasSpatialCanonicalTimeControl_restrict_iff
   rw [hvv, ← e1, ← e2]
   exact h2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 end CompatibilityChain
@@ -400,26 +403,26 @@ universe u
 
 namespace ObservedHistory
 
-variable {H K L : ObservedHistory.{u}}
+variable {H K L : EventData.ObservedHistory.{u}}
 
-def IsPrefixOf (H K : ObservedHistory.{u}) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf (H K : EventData.ObservedHistory.{u}) : Prop :=
   ∃ h : H.horizon ≤ K.horizon,
     (K.restrict ⟨H.horizon, H.horizon_nonneg, h⟩).SamePresentation H
 
-theorem IsPrefixOf.horizon_le (h : H.IsPrefixOf K) : H.horizon ≤ K.horizon := h.choose
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.horizon_le (h : H.IsPrefixOf K) : H.horizon ≤ K.horizon := h.choose
 
-theorem IsPrefixOf.presentation (h : H.IsPrefixOf K) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.presentation (h : H.IsPrefixOf K) :
     (K.restrict ⟨H.horizon, H.horizon_nonneg, h.horizon_le⟩).SamePresentation H :=
   h.choose_spec
 
-@[refl] protected theorem IsPrefixOf.refl (H : ObservedHistory.{u}) : H.IsPrefixOf H :=
+@[refl] protected theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.refl (H : EventData.ObservedHistory.{u}) : H.IsPrefixOf H :=
   ⟨le_rfl, H.restrict_self⟩
 
-theorem restrict_isPrefixOf (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.restrict_isPrefixOf (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) : (H.restrict t).IsPrefixOf H :=
-  ⟨t.2.2, SamePresentation.refl _⟩
+  ⟨t.2.2, EventData.ObservedHistory.SamePresentation.refl _⟩
 
-@[trans] protected theorem IsPrefixOf.trans (h : H.IsPrefixOf K) (k : K.IsPrefixOf L) :
+@[trans] protected theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.trans (h : H.IsPrefixOf K) (k : K.IsPrefixOf L) :
     H.IsPrefixOf L := by
   rcases h with ⟨hHK, R⟩
   rcases k with ⟨hKL, S⟩
@@ -428,9 +431,9 @@ theorem restrict_isPrefixOf (H : ObservedHistory.{u})
     ⟨H.horizon, H.horizon_nonneg, hHK⟩
   refine ⟨hHK.trans hKL, ?_⟩
   exact ((L.restrict_restrict b a).symm.trans
-    (SamePresentation.restrict (L.restrict b) S a)).trans R
+    (EventData.ObservedHistory.SamePresentation.restrict (L.restrict b) S a)).trans R
 
-protected theorem IsPrefixOf.antisymm (h : H.IsPrefixOf K) (k : K.IsPrefixOf H) :
+protected theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.antisymm (h : H.IsPrefixOf K) (k : K.IsPrefixOf H) :
     H.SamePresentation K := by
   have he : H.horizon = K.horizon := le_antisymm h.horizon_le k.horizon_le
   have ht : (⟨H.horizon, H.horizon_nonneg, h.horizon_le⟩ : Icc (0 : ℝ) K.horizon) =
@@ -439,7 +442,7 @@ protected theorem IsPrefixOf.antisymm (h : H.IsPrefixOf K) (k : K.IsPrefixOf H) 
   rw [ht] at R
   exact R.symm.trans K.restrict_self
 
-theorem SamePresentation.eventTimes_eq (R : H.SamePresentation K) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SamePresentation.eventTimes_eq (R : H.SamePresentation K) :
     H.eventTimes = K.eventTimes := by
   ext t
   constructor
@@ -450,43 +453,43 @@ theorem SamePresentation.eventTimes_eq (R : H.SamePresentation K) :
     refine ⟨Fin.cast R.count_eq.symm i, ?_⟩
     exact (R.symm.time_eq i.succ).symm
 
-theorem IsPrefixOf.eventTimes (h : H.IsPrefixOf K) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.eventTimes (h : H.IsPrefixOf K) :
     H.eventTimes = K.eventTimes ∩ Ioc 0 H.horizon :=
   h.presentation.eventTimes_eq.symm.trans (K.restrict_eventTimes _)
 
-theorem SamePresentation.stageAt_eq (R : H.SamePresentation K)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SamePresentation.stageAt_eq (R : H.SamePresentation K)
     (t : Icc (0 : ℝ) H.horizon) :
     H.stageAt t = K.stageAt
       ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩ := by
   have hstage := R.stage_eq (H.activeStage t)
-  rw [SamePresentation.activeStage H R t] at hstage
+  rw [EventData.ObservedHistory.SamePresentation.activeStage H R t] at hstage
   exact hstage
 
-theorem IsPrefixOf.stageAt_eq (h : H.IsPrefixOf K)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.stageAt_eq (h : H.IsPrefixOf K)
     (t : Icc (0 : ℝ) H.horizon) :
     H.stageAt t = K.stageAt ⟨t.1, t.2.1, t.2.2.trans h.horizon_le⟩ := by
   let b : Icc (0 : ℝ) K.horizon := ⟨H.horizon, H.horizon_nonneg, h.horizon_le⟩
-  exact (SamePresentation.stageAt_eq h.presentation.symm t).trans
+  exact (EventData.ObservedHistory.SamePresentation.stageAt_eq h.presentation.symm t).trans
     (K.restrict_stageAt b ⟨t.1, t.2⟩)
 
-theorem SamePresentation.sliceMetric_heq (R : H.SamePresentation K)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SamePresentation.sliceMetric_heq (R : H.SamePresentation K)
     (t : Icc (0 : ℝ) H.horizon) :
     HEq (H.stageMetric (H.activeStage t) t.1)
       (K.stageMetric (K.activeStage
         ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩) t.1) := by
   have hm := R.metric_heq (H.activeStage t) t.1 (H.activeStage_mem t)
-  rw [SamePresentation.activeStage H R t] at hm
+  rw [EventData.ObservedHistory.SamePresentation.activeStage H R t] at hm
   exact hm
 
-theorem IsPrefixOf.sliceMetric_heq (h : H.IsPrefixOf K)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.sliceMetric_heq (h : H.IsPrefixOf K)
     (t : Icc (0 : ℝ) H.horizon) :
     HEq (H.stageMetric (H.activeStage t) t.1)
       (K.stageMetric (K.activeStage ⟨t.1, t.2.1, t.2.2.trans h.horizon_le⟩) t.1) := by
   let b : Icc (0 : ℝ) K.horizon := ⟨H.horizon, H.horizon_nonneg, h.horizon_le⟩
-  exact (SamePresentation.sliceMetric_heq h.presentation.symm t).trans
+  exact (EventData.ObservedHistory.SamePresentation.sliceMetric_heq h.presentation.symm t).trans
     (K.restrict_sliceMetric b ⟨t.1, t.2⟩)
 
-theorem empty_absorbing (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.empty_absorbing (H : EventData.ObservedHistory.{u})
     (a b : Icc (0 : ℝ) H.horizon) (hab : a.1 ≤ b.1)
     [IsEmpty (H.stageAt a).Carrier] : IsEmpty (H.stageAt b).Carrier := by
   have ha := H.empty_stage_is_last (H.activeStage a)
@@ -498,7 +501,7 @@ theorem empty_absorbing (H : ObservedHistory.{u})
   rw [hb, ← ha]
   exact inferInstanceAs (IsEmpty (H.stageAt a).Carrier)
 
-theorem no_event_after_empty (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.no_event_after_empty (H : EventData.ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) [IsEmpty (H.stageAt a).Carrier]
     {s : ℝ} (hs : s ∈ H.eventTimes) : s ≤ a.1 := by
   obtain ⟨i, rfl⟩ := hs
@@ -511,14 +514,14 @@ end ObservedHistory
 
 namespace InitialIdentification
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-variable {H K L : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+variable {H K L : EventData.ObservedHistory.{u}}
 
 def IsPrefixOf (A : InitialIdentification P g H) (B : InitialIdentification P g K) : Prop :=
   H.IsPrefixOf K ∧ HEq A.map B.map
 
 @[refl] protected theorem IsPrefixOf.refl (A : InitialIdentification P g H) : A.IsPrefixOf A :=
-  ⟨ObservedHistory.IsPrefixOf.refl H, HEq.rfl⟩
+  ⟨EventData.ObservedHistory.IsPrefixOf.refl H, HEq.rfl⟩
 
 @[trans] protected theorem IsPrefixOf.trans
     {A : InitialIdentification P g H} {B : InitialIdentification P g K}

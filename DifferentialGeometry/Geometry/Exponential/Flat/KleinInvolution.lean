@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 section Flat
 
@@ -26,8 +26,8 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 variable {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
   [T2Space S] [CompactSpace S] [ConnectedSpace S]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) S)
     (g : SmoothRiemannianMetric (𝓡 2) S)
     (hflat : ∀ x (v w z u : TangentSpace (𝓡 2) x), metricRm04StandardAt g x v w z u = 0) :
@@ -45,19 +45,19 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let _ : EMetricSpace S := EMetricSpace.ofRiemannianMetric (𝓡 2) S
   let _ : CompleteSpace S := (RiemannianMetricComplete.of_compact g).complete
-  have hEg : Riemannian.IsMetricNorm (I := 𝓡 2) (M := S) g := fun z v =>
-    Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 2) g z v
-  have hR := ClosedSurface.riemannOp_eq_zero_of_flat g hflat
+  have hEg : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 2) (M := S) g := fun z v =>
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 2) g z v
+  have hR := Exponential.Flat.riemannOp_eq_zero_of_flat g hflat
   obtain ⟨O, -⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) o
   let O2 : ManifoldOrientation (𝓡 2) S 2 :=
     Eq.rec (motive := fun m _ => ManifoldOrientation (𝓡 2) S m) O finrank_euclideanSpace_fin
   obtain ⟨p⟩ : Nonempty S := inferInstance
   let F : E2 → S := fun z =>
-    Riemannian.Exponential.expMapIntrinsic (I := 𝓡 2) g hEg p (show TangentSpace (𝓡 2) p from z)
+    Intrinsic.Geodesic.expMapIntrinsic (I := 𝓡 2) g hEg p (show TangentSpace (𝓡 2) p from z)
   obtain ⟨hloc, hisoF, hcovF, hsurjF⟩ :=
-    Riemannian.Exponential.flat_expMapIntrinsic_isLocalIsometry_isCoveringMap (I := 𝓡 2) g hEg hR p
+    Exponential.Flat.flat_expMapIntrinsic_isLocalIsometry_isCoveringMap (I := 𝓡 2) g hEg hR p
   obtain ⟨ΛF, hdiscF, hfibF⟩ :=
-    Riemannian.Exponential.flat_exists_translationLattice (I := 𝓡 2) (by simp) O2 g hEg hR p
+    Exponential.Flat.flat_exists_translationLattice (I := 𝓡 2) (by simp) O2 g hEg hR p
   have hfr : finrank ℝ (TangentSpace (𝓡 2) p) = 2 := finrank_euclideanSpace_fin
   let eI : TangentSpace (𝓡 2) p ≃ₗᵢ[ℝ] E2 :=
     ((stdOrthonormalBasis ℝ (TangentSpace (𝓡 2) p)).reindex (finCongr hfr)).repr
@@ -281,4 +281,4 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
 
 end Flat
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -16,11 +16,9 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,31 +32,31 @@ variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 variable [NeZero (Module.finrank Real E)]
 
 def uhlenbeckSpeed (g : SmoothRiemannianMetric I M)
-    (R : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (R : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
   (roughLap0SField (I := I) g R x - (2 : Real) • curvatureQuadraticCombination (I := I) g R x) -
       ricciDrift (I := I) g x +
-    (2 : Real) • lowerTri (I := I) (metricRicciAt (I := I) g x)
+    (2 : Real) • DifferentialGeometry.Geometry.TensorField.lowerTri (I := I) (metricRicciAt (I := I) g x)
       (riemannOp (metricCov (I := I) g) x)
 
 omit [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckSpeed_low {Idx : Type*} [Fintype Idx]
     (g : SmoothRiemannianMetric I M)
-    (R : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (R : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) (basis : Module.Basis Idx Real (TangentSpace I x)) :
     lowOfComp (I := I) g basis
         (fun i j k l =>
-          Tensor0SSpace.eval (roughLap0SField (I := I) g R x)
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (roughLap0SField (I := I) g R x)
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) -
-            2 * Tensor0SSpace.eval (curvatureQuadraticCombination (I := I) g R x)
+            2 * DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (curvatureQuadraticCombination (I := I) g R x)
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) -
-            Tensor0SSpace.eval (ricciDrift (I := I) g x)
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (ricciDrift (I := I) g x)
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) +
-            2 * Tensor0SSpace.eval (metricRicciAt (I := I) g x)
+            2 * DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (metricRicciAt (I := I) g x)
               (fun q : Fin 2 =>
                 if q = 0 then
                   riemannOp (metricCov (I := I) g) x
@@ -67,15 +65,15 @@ theorem uhlenbeckSpeed_low {Idx : Type*} [Fintype Idx]
       uhlenbeckSpeed (I := I) g R x := by
   apply lowOfComp_ext (I := I)
   intro i j k l
-  rw [uhlenbeckSpeed, Tensor0SSpace.eval_add, Tensor0SSpace.eval_sub,
-    Tensor0SSpace.eval_sub, Tensor0SSpace.eval_smul, Tensor0SSpace.eval_smul,
-    lowerTri_apply]
+  rw [uhlenbeckSpeed, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_add, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_sub,
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_sub, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_smul, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_smul,
+    DifferentialGeometry.Geometry.TensorField.lowerTri_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
-    (R : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (R : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) :
     normSq0S (I := I) g x 4 (uhlenbeckSpeed (I := I) g R x) ≤
@@ -91,7 +89,7 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
   let Q := curvatureQuadraticCombination (I := I) g R x
   let D := ricciDrift (I := I) g x
   let C :=
-    lowerTri (I := I) (metricRicciAt (I := I) g x)
+    DifferentialGeometry.Geometry.TensorField.lowerTri (I := I) (metricRicciAt (I := I) g x)
       (riemannOp (metricCov (I := I) g) x)
   have hL :
       normSq0S (I := I) g x 4 L ≤
@@ -110,7 +108,7 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
           (normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) *
             normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
     simpa only [D] using DifferentialGeometry.Geometry.normSq_ricciDrift_le (I := I) g x
-  have hC0 := normSq0S_lowerTri_le (I := I) g
+  have hC0 := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.normSq0S_lowerTri_le (I := I) g
     (metricRicciAt (I := I) g x)
     (riemannOp (metricCov (I := I) g) x)
   rw [lowerTri_riemannOp_self_eq_metricRm04At] at hC0
@@ -127,7 +125,7 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
     calc
       normSq0S (I := I) g x 4 ((2 : Real) • Q) =
           (2 : Real) ^ 2 * normSq0S (I := I) g x 4 Q :=
-        Tensor0SBundle.normSq0S_smul (I := I) g (2 : Real) Q
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul (I := I) g (2 : Real) Q
       _ = 4 * normSq0S (I := I) g x 4 Q := by norm_num
   rw [h2Q] at hLQ
   have hLQD := normSq0S_sub_le (I := I) g x 4 (L - (2 : Real) • Q) D
@@ -139,7 +137,7 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
     calc
       normSq0S (I := I) g x 4 ((2 : Real) • C) =
           (2 : Real) ^ 2 * normSq0S (I := I) g x 4 C :=
-        Tensor0SBundle.normSq0S_smul (I := I) g (2 : Real) C
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul (I := I) g (2 : Real) C
       _ = 4 * normSq0S (I := I) g x 4 C := by norm_num
   rw [h2C] at hout
   change normSq0S (I := I) g x 4 (((L - (2 : Real) • Q) - D) +

@@ -34,14 +34,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -175,7 +174,7 @@ theorem intrinsicGeodesic_radialScaled_eq (g : SmoothRiemannianMetric I M)
 theorem mem_inwardMinimizingDirections_radialScaled_iff {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm (I := I) (M := M) g} {R : ℝ} (hR : 0 < R) {n q : M}
     {v : TangentSpace I q} :
-    R⁻¹ • v ∈ inwardMinimizingDirections (I := I) g hEnorm n q ↔
+    R⁻¹ • v ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm n q ↔
       (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
       letI := m.rescale R⁻¹ (inv_pos.mpr hR)
       letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
@@ -186,7 +185,7 @@ theorem mem_inwardMinimizingDirections_radialScaled_iff {g : SmoothRiemannianMet
       letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
       let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
       have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
-      v ∈ inwardMinimizingDirections (I := I) gR hnR n q) := by
+      v ∈ Comparison.Soul.inwardMinimizingDirections (I := I) gR hnR n q) := by
   have hgeo := intrinsicGeodesic_radialScaled_eq g hEnorm hR q v
   have hinner : g.inner q (R⁻¹ • v) (R⁻¹ • v) =
       (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner q v v := by
@@ -194,7 +193,7 @@ theorem mem_inwardMinimizingDirections_radialScaled_iff {g : SmoothRiemannianMet
       smul_eq_mul]
     ring
   have hsmul := intrinsicGeo_smul_apply (I := I) g hEnorm q v R⁻¹ (dist n q)
-  calc R⁻¹ • v ∈ inwardMinimizingDirections (I := I) g hEnorm n q
+  calc R⁻¹ • v ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm n q
       ↔ g.inner q (R⁻¹ • v) (R⁻¹ • v) = 1 ∧
           intrinsicGeodesic (I := I) g hEnorm q (R⁻¹ • v) (dist n q) = n := Iff.rfl
     _ ↔ (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner q v v = 1 ∧
@@ -213,10 +212,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -229,7 +228,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem radialScaled_field_pairing_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (n q : M)
     (V : TangentSpace I q) {a : ℝ}
-    (hV : ∀ w ∈ inwardMinimizingDirections (I := I) g hEnorm n q, g.inner q V w ≤ -a) :
+    (hV : ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm n q, g.inner q V w ≤ -a) :
     (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
@@ -240,7 +239,7 @@ theorem radialScaled_field_pairing_le (g : SmoothRiemannianMetric I M)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
     have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
-    ∀ w ∈ inwardMinimizingDirections (I := I) gR hnR n q, gR.inner q (R • V) w ≤ -a) := by
+    ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) gR hnR n q, gR.inner q (R • V) w ≤ -a) := by
   intro hmetric gR hnR w hw
   have hw' := (mem_inwardMinimizingDirections_radialScaled_iff (g := g) (hEnorm := hEnorm) hR (n := n)
     (q := q) (v := w)).mpr hw

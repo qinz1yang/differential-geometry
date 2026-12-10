@@ -17,7 +17,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.VectorField
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.VectorField
 
 theorem deriv_collarTransition_eq_zero_of_one_le {t : ℝ} (ht : 1 ≤ t) :
     deriv collarTransition t = 0 := by

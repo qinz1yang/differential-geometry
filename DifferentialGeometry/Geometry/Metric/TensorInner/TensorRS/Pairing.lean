@@ -10,9 +10,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -27,7 +27,7 @@ noncomputable def unitZeroSec :
     Cₛ^∞⟮I; Tensor0SModel 0 ℝ E, (fun y : M => Tensor0SSpace 0 I y)⟯ :=
   ⟨fun _ : M => Tensor0SSpace.ofModel
       (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)),
-    contMDiff_unitZeroSection (I := I) (M := M)⟩
+    Connection.contMDiff_unitZeroSection (I := I) (M := M)⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
@@ -36,12 +36,12 @@ omit [BoundarylessManifold I M] [T2Space M] in
       Tensor0SSpace.ofModel
         (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) := rfl
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
 
-namespace DifferentialGeometry.TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
 
-open Bundle Manifold
-open _root_.DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 open DifferentialGeometry.Geometry.Connection
@@ -58,11 +58,11 @@ variable [CompactSpace M] [I.Boundaryless]
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 private theorem lowerAllUpperIndices_zero (g : SmoothRiemannianMetric I M) (s : Nat) (x : M)
     (W : TensorRSSpace 0 s I x) (w : Fin (0 + s) → TangentSpace I x) :
-    lowerAllUpperIndices (I := I) (M := M) g 0 s x (TensorRSSpace.toModel W)
+    PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g 0 s x (TensorRSSpace.toModel W)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (w i)) =
       (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from W)
         (unitZeroSec (I := I) (M := M) x) (fun j : Fin s => w (Fin.natAdd 0 j)) := by
-  rw [lowerAllUpperIndices_apply, separableFormAt_zero]
+  rw [PointwiseInner.lowerAllUpperIndices_apply, separableFormAt_zero]
   rw [show (ContinuousMultilinearMap.constOfIsEmpty Real (fun _ : Fin 0 => E) (1 : Real)) =
       Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) from rfl]
   rw [← toModel_tensorRS_apply (I := I) (M := M) 0 s x W (unitZeroSec (I := I) (M := M) x)]
@@ -72,27 +72,27 @@ omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryles
 private theorem tensorInnerPointwise_self_eq_normSq0S
     (g : SmoothRiemannianMetric I M) (s : Nat) (x : M)
     (W : TensorRSSpace 0 s I x) :
-    tensorInnerPointwise (I := I) (M := M) g 0 s x
+    PointwiseInner.tensorInnerPointwise (I := I) (M := M) g 0 s x
         (TensorRSSpace.toModel W) (TensorRSSpace.toModel W) =
-      normSq0S (I := I) g x s
+      FiberMetric.normSq0S (I := I) g x s
         ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from W)
           (unitZeroSec (I := I) (M := M) x)) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  rw [show tensorInnerPointwise (I := I) (M := M) g 0 s x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  rw [show PointwiseInner.tensorInnerPointwise (I := I) (M := M) g 0 s x
         (TensorRSSpace.toModel W) (TensorRSSpace.toModel W) =
-      covariantTensorInnerPointwise (I := I) (M := M) (0 + s) g x
-        (lowerAllUpperIndices (I := I) (M := M) g 0 s x (TensorRSSpace.toModel W))
-        (lowerAllUpperIndices (I := I) (M := M) g 0 s x (TensorRSSpace.toModel W)) from rfl]
-  rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (0 + s)
+      PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (0 + s) g x
+        (PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g 0 s x (TensorRSSpace.toModel W))
+        (PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g 0 s x (TensorRSSpace.toModel W)) from rfl]
+  rw [FiberNorm.tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (0 + s)
     basis hON _ _]
-  rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) g x s basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON) _]
+  rw [Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) g x s basis
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON) _]
   symm
   refine Fintype.sum_equiv
     (Equiv.arrowCongr (finCongr (Nat.zero_add s).symm) (Equiv.refl _)) _ _ ?_
   intro slots
-  rw [Tensor0SBundle.component0S_apply]
+  rw [Coordinates.component0S_apply]
   rw [lowerAllUpperIndices_zero (I := I) g s x W]
   rw [sq]
   congr 1 <;>
@@ -105,9 +105,9 @@ private theorem tensorInnerPointwise_self_eq_normSq0S
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 theorem tensorInnerPointwise_eq_inner0S (g : SmoothRiemannianMetric I M) (s : Nat) (x : M)
     (W₁ W₂ : TensorRSSpace 0 s I x) :
-    tensorInnerPointwise (I := I) (M := M) g 0 s x
+    PointwiseInner.tensorInnerPointwise (I := I) (M := M) g 0 s x
         (TensorRSSpace.toModel W₁) (TensorRSSpace.toModel W₂) =
-      inner0S (I := I) g x s
+      FiberMetric.inner0S (I := I) g x s
         ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from W₁)
           (unitZeroSec (I := I) (M := M) x))
         ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from W₂)
@@ -120,13 +120,13 @@ theorem tensorInnerPointwise_eq_inner0S (g : SmoothRiemannianMetric I M) (s : Na
           (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from W₂)
             (unitZeroSec (I := I) (M := M) x) := rfl
   have h := tensorInnerPointwise_self_eq_normSq0S (I := I) g s x (W₁ + W₂)
-  rw [TensorRSSpace.toModel_add, hunit, normSq0S_add,
-    tensorInnerPointwise_add_left, tensorInnerPointwise_add_right,
-    tensorInnerPointwise_add_right,
+  rw [TensorRSSpace.toModel_add, hunit, FiberMetric.normSq0S_add,
+    PointwiseInner.tensorInnerPointwise_add_left, PointwiseInner.tensorInnerPointwise_add_right,
+    PointwiseInner.tensorInnerPointwise_add_right,
     tensorInnerPointwise_self_eq_normSq0S (I := I) g s x W₁,
     tensorInnerPointwise_self_eq_normSq0S (I := I) g s x W₂,
-    tensorInnerPointwise_symm (I := I) (M := M) g 0 s x
+    PointwiseInner.tensorInnerPointwise_symm (I := I) (M := M) g 0 s x
       (TensorRSSpace.toModel W₂) (TensorRSSpace.toModel W₁)] at h
   linarith
 
-end DifferentialGeometry.TensorMetric
+end DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS

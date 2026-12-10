@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology ENNReal NNReal BigOperators
 
 universe uE uH uM uF uG uC

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Submanifold
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
-open DifferentialGeometry.Geometry.Riemannian.Geodesic (chartChristoffelContraction)
+open DifferentialGeometry.Geometry.Geodesic.Equation (chartChristoffelContraction)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]

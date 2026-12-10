@@ -7,9 +7,9 @@ public section
 
 open Filter Set
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
-theorem MapCInfConvergenceOnCompacts.eventually_dist_comp_lt
+theorem eventually_dist_comp_lt
     {E F G : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -31,4 +31,4 @@ theorem MapCInfConvergenceOnCompacts.eventually_dist_comp_lt
   filter_upwards [(Metric.tendstoUniformlyOn_iff.mp hcomp) ε hε] with k hk x hx
   simpa only [dist_comm] using hk x hx
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts

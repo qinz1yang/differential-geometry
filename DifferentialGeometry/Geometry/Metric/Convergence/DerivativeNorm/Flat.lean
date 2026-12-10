@@ -6,14 +6,13 @@ public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+
 
 open scoped Manifold ContDiff _root_.Topology
 open TopologicalSpace
@@ -115,13 +114,13 @@ theorem restrictSubset_pull
     [T2Space V]
     (g : SmoothRiemannianMetric I U) :
     g.restrictOpenOfSubset (I := I) hVU =
-      Diffeomorph.pullbackMetric (I := I)
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
         (g.restrictOpen (I := I) (nestedOpen (M := M) (U := U) (V := V)))
         (flatNestedDiffeo (H := H) (I := I) (M := M) hVU) := by
   apply metric_ext
   intro x v w
   rw [SmoothRiemannianMetric.restrictSubset_inner,
-    Diffeomorph.pullbackMetric_inner,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictOpen_inner,
     flatNested_mfderiv (I := I)]
   rfl
@@ -140,16 +139,16 @@ theorem metricDerivNorm_eq_of_pullbackMetric
     (A B C : SmoothRiemannianMetric I P)
     (gk gInf gRef : SmoothRiemannianMetric I Q)
     (F : P ≃ₘ⟮I, I⟯ Q)
-    (hA : A = Diffeomorph.pullbackMetric (I := I) gk F)
-    (hB : B = Diffeomorph.pullbackMetric (I := I) gInf F)
-    (hC : C = Diffeomorph.pullbackMetric (I := I) gRef F)
+    (hA : A = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gk F)
+    (hB : B = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gInf F)
+    (hC : C = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gRef F)
     (a : Nat) (x : P) :
     metricDerivNorm (I := I) a A B C x =
       metricDerivNorm (I := I) a gk gInf gRef (F x) := by
   subst A
   subst B
   subst C
-  exact metricDerivNorm_pullback (E := E) (H := H) (I := I)
+  exact Convergence.CovariantDerivative.metricDerivNorm_pullback (E := E) (H := H) (I := I)
     (M := P) (N := Q) gk gInf gRef F a x
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -166,7 +165,7 @@ theorem metricDerivNorm_flat
       metricDerivNorm (I := I) a gk gInf gRef (Opens.inclusion hVU x) := by
   let W := nestedOpen (M := M) (U := U) (V := V)
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I W.isOpen)
   let : IsManifold I 1 V :=
     IsManifold.of_le (I := I) (M := V) (n := ∞) (by decide)
   let : IsManifold I 2 V :=
@@ -201,9 +200,9 @@ theorem metricDerivNorm_flat
         (restrictSubset_pull (I := I) hVU gInf)
         (restrictSubset_pull (I := I) hVU gRef) a x
     _ = metricDerivNorm (I := I) a gk gInf gRef ((F x : W) : U) :=
-      metricDerivNorm_restrictOpen (I := I) gk gInf gRef W a (F x)
+      DerivativeNorm.Restriction.metricDerivNorm_restrictOpen (I := I) gk gInf gRef W a (F x)
     _ = metricDerivNorm (I := I) a gk gInf gRef (Opens.inclusion hVU x) := by
       rfl
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat

@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -20,25 +20,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem volume_riemannianBallOf_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
-    Integral.Measure.riemannianVolumeMeasure I M (scaleMetric c hc g)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M (scaleMetric c hc g)
         (riemannianBallOf (scaleMetric c hc g) p (Real.sqrt c * r)) =
       ENNReal.ofReal (Real.sqrt c) ^ Module.finrank ℝ E *
-        Integral.Measure.riemannianVolumeMeasure I M g (riemannianBallOf g p r) := by
-  rw [riemannianBallOf_scaleMetric, Integral.Measure.volume_scale_apply]
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g (riemannianBallOf g p r) := by
+  rw [riemannianBallOf_scaleMetric, Analysis.Integration.Measure.Riemannian.volume_scale_apply]
 
 theorem ballVolume_scaleMetric_finrank (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (p : M) (r : ℝ) :
-    DifferentialGeometry.Geometry.Collapse.ballVolume (scaleMetric c hc g) p
+    DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric c hc g) p
         (Real.sqrt c * r) =
       ENNReal.ofReal (Real.sqrt c) ^ Module.finrank ℝ E *
-        DifferentialGeometry.Geometry.Collapse.ballVolume g p r :=
+        DifferentialGeometry.Geometry.Measure.ballVolume g p r :=
   volume_riemannianBallOf_scaleMetric c hc g p r
 
 theorem ballVolume_scaleMetric_le_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {p : M} {w t : ℝ} :
-    DifferentialGeometry.Geometry.Collapse.ballVolume (scaleMetric c hc g) p (Real.sqrt c * t) ≤
+    DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric c hc g) p (Real.sqrt c * t) ≤
         ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) ↔
-      DifferentialGeometry.Geometry.Collapse.ballVolume g p t ≤ ENNReal.ofReal (w * t ^ 3) := by
+      DifferentialGeometry.Geometry.Measure.ballVolume g p t ≤ ENNReal.ofReal (w * t ^ 3) := by
   have hvol : ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) =
       ENNReal.ofReal (Real.sqrt c) ^ 3 * ENNReal.ofReal (w * t ^ 3) := by
     rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg c), ← ENNReal.ofReal_mul (by positivity)]
@@ -52,8 +52,8 @@ theorem ballVolume_scaleMetric_le_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ
 theorem le_ballVolume_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {p : M} {w t : ℝ} :
     ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) ≤
-        DifferentialGeometry.Geometry.Collapse.ballVolume (scaleMetric c hc g) p (Real.sqrt c * t) ↔
-      ENNReal.ofReal (w * t ^ 3) ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p t := by
+        DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric c hc g) p (Real.sqrt c * t) ↔
+      ENNReal.ofReal (w * t ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p t := by
   have hvol : ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) =
       ENNReal.ofReal (Real.sqrt c) ^ 3 * ENNReal.ofReal (w * t ^ 3) := by
     rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg c), ← ENNReal.ofReal_mul (by positivity)]
@@ -64,4 +64,4 @@ theorem le_ballVolume_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ
     (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne')
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Scaling

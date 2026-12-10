@@ -28,7 +28,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -38,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M]
 
 theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals_of_terminal_convergence
-    (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → Analysis.TimeInterval.RealTimeInterval)
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n))
     (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
@@ -49,7 +49,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals
       (fun i => (S n i).metric (b n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc (a n) (b n) → t ∈ Icc (a m) (b m) →
       (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
@@ -59,7 +59,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I (U n),
         (∀ n, g n (b n) = R n) ∧
-        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le)) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n)) (Analysis.TimeInterval.RealTimeInterval.closed (a n) (b n) (hab n).le)) ∧
         (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (a n) (b n),
             metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
@@ -69,7 +69,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals
             (g m t).restrictOpenOfSubset (inf_le_right : U n ⊓ U m ≤ U m) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
   obtain ⟨rho, hrho, hG⟩ :=
     exists_common_solution_subsequence_on_open_sets_of_terminal_convergence
       U D S hS R a b hab hslab hreg hterminal hcurv N
@@ -90,8 +90,8 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals
     (hrho.tendsto_atTop.eventually (hcompat n m t htn htm))
 
 theorem exists_common_compatible_solution_subsequence_on_open_sets_of_terminal_convergence
-    (U : ℕ → TopologicalSpace.Opens M) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (U : ℕ → TopologicalSpace.Opens M) {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n))
     (hS : ∀ n i, IsSolutionOn (S n i) D)
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     {a b : ℝ} (hab : a < b)
@@ -100,7 +100,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_terminal_c
       (fun i => (S n i).metric b) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
       (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
@@ -110,7 +110,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_terminal_c
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I (U n),
         (∀ n, g n b = R n) ∧
-        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed a b hab.le)) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le)) ∧
         (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
             metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
@@ -127,7 +127,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_terminal_c
 
 theorem exists_global_solution_subsequence_of_terminal_convergence_on_open_cover
     (U : ℕ → TopologicalSpace.Opens M) (hcover : ∀ x : M, ∃ n, x ∈ U n)
-    {D : RealTimeInterval} (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n))
     (hS : ∀ n i, IsSolutionOn (S n i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
@@ -135,7 +135,7 @@ theorem exists_global_solution_subsequence_of_terminal_convergence_on_open_cover
       (fun i => (S n i).metric b) (R.restrictOpen (U n)) (R.restrictOpen (U n)))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
       (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
@@ -145,7 +145,7 @@ theorem exists_global_solution_subsequence_of_terminal_convergence_on_open_cover
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ G : ℝ → SmoothRiemannianMetric I M,
         G b = R ∧
-        IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a b hab.le) ∧
+        IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) ∧
         ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
             metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
@@ -170,22 +170,22 @@ theorem exists_global_solution_subsequence_of_terminal_convergence_on_open_cover
 omit [NeZero (Module.finrank ℝ E)]
 
 theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_convergence
-    (U : ℕ → TopologicalSpace.Opens M) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (U : ℕ → TopologicalSpace.Opens M) {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n))
     (hS : ∀ n i, IsSolutionOn (S n i) D)
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hgram : ∀ n k (x : U n) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × U n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           ((S n k).metric p.1) x p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet))
     (hinitial : ∀ n, MetricCInfConvergenceOnCompacts
       (fun i => (S n i).metric a) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
       (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
@@ -195,10 +195,10 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_co
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I (U n),
         (∀ n, g n a = R n) ∧
-        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed a b hab.le)) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le)) ∧
         (∀ n (x : U n) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-            (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+            (fun p : ℝ × U n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
               (g n p.1) x p.2 i j)
             (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet)) ∧
         (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
@@ -210,7 +210,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_co
             (g m t).restrictOpenOfSubset (inf_le_right : U n ⊓ U m ≤ U m) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (U n).isOpen)
   obtain ⟨rho, hrho, hG⟩ :=
     exists_common_solution_subsequence_on_open_sets_of_initial_convergence
       U (fun _ => D) S hS R (fun _ => a) (fun _ => b)
@@ -233,20 +233,20 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_co
 
 theorem exists_global_solution_subsequence_of_initial_convergence_on_open_cover
     (U : ℕ → TopologicalSpace.Opens M) (hcover : ∀ x : M, ∃ n, x ∈ U n)
-    {D : RealTimeInterval} (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U n))
     (hS : ∀ n i, IsSolutionOn (S n i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hgram : ∀ n k (x : U n) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × U n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           ((S n k).metric p.1) x p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet))
     (hinitial : ∀ n, MetricCInfConvergenceOnCompacts
       (fun i => (S n i).metric a) (R.restrictOpen (U n)) (R.restrictOpen (U n)))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
       (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
@@ -256,10 +256,10 @@ theorem exists_global_solution_subsequence_of_initial_convergence_on_open_cover
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ G : ℝ → SmoothRiemannianMetric I M,
         G a = R ∧
-        IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a b hab.le) ∧
+        IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) ∧
         (∀ (x : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-            (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+            (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
               (G p.1) x p.2 i j)
             (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet)) ∧
         ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
@@ -276,7 +276,7 @@ theorem exists_global_solution_subsequence_of_initial_convergence_on_open_cover
     obtain ⟨n, hxn⟩ := hcover x
     have heq := (hG n a ⟨le_rfl, hab.le⟩).trans (hga n)
     exact congrArg (fun h : SmoothRiemannianMetric I (U n) => h.inner ⟨x, hxn⟩ v w) heq
-  have hGgram := chartGramMatrix_joint_contMDiffOn_of_restrict_open_cover G (Icc a b)
+  have hGgram := DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_restrict_open_cover G (Icc a b)
     U hcover (fun n x i j => (hggram n x i j).congr (fun p hp => by rw [hG n p.1 hp.1]))
   refine ⟨rho, hrho, G, hGa, hGsol, hGgram, ?_⟩
   intro n K hK p η hη

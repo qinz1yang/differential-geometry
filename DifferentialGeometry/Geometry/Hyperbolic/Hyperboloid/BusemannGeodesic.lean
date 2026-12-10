@@ -43,12 +43,12 @@ theorem abs_two_mul_log_time_sub_inner_sub_le_of_isGeodesicOn
     (U : TopologicalSpace.Opens (Hyperboloid E))
     (h : SmoothRiemannianMetric 𝓘(ℝ, E) U) (ξ : Metric.sphere (0 : E) 1)
     {K : Set U} {p : ℕ} (hp : 1 ≤ p)
-    (hsmall : CheegerGromovCompactness.metricCkENormOn K p h
+    (hsmall : DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn K p h
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U)
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U) ≤ ENNReal.ofReal (1 / 100))
     (γ : ℝ → U)
     (hγ : ∀ t ∈ Set.Icc (0 : ℝ) 1, ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 γ t)
-    (hgeo : Geometry.Riemannian.Geodesic.IsGeodesicOn h γ (Set.Icc (0 : ℝ) 1))
+    (hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn h γ (Set.Icc (0 : ℝ) 1))
     (hmem : ∀ t ∈ Set.Icc (0 : ℝ) 1, γ t ∈ K)
     (hunit : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       h.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1)
@@ -78,12 +78,12 @@ theorem not_periodic_two_mul_log_time_sub_inner_of_isGeodesicOn
     (U : TopologicalSpace.Opens (Hyperboloid E))
     (h : SmoothRiemannianMetric 𝓘(ℝ, E) U) (ξ : Metric.sphere (0 : E) 1)
     {K : Set U} {p : ℕ} (hp : 1 ≤ p)
-    (hsmall : CheegerGromovCompactness.metricCkENormOn K p h
+    (hsmall : DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn K p h
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U)
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U) ≤ ENNReal.ofReal (1 / 100))
     (γ : ℝ → U) {T : ℝ} (hT : 0 < T)
     (hγ : ∀ t ∈ Set.Icc (0 : ℝ) T, ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 γ t)
-    (hgeo : Geometry.Riemannian.Geodesic.IsGeodesicOn h γ (Set.Icc (0 : ℝ) T))
+    (hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn h γ (Set.Icc (0 : ℝ) T))
     (hmem : ∀ t ∈ Set.Icc (0 : ℝ) T, γ t ∈ K)
     (hunit : ∀ t ∈ Set.Icc (0 : ℝ) T,
       h.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1)

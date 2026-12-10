@@ -31,7 +31,7 @@ private theorem loopArcLayer_endUnion :
     · exact mem_iUnion.mpr ⟨false,hp⟩
     · exact mem_iUnion.mpr ⟨true,hp⟩
 
-def loopArcLayer : ArcLayer (NoCuts.carrier standardThreeSphereLift.{0})
+def loopArcLayer : ArcLayer (Geometrization.carrier standardThreeSphereLift.{0})
     loopEdgeLayer loopCircleRegionData loopFaceLayer loopHandleEndLayer loopRimChartLayer where
   arcFaceCount := 1
   arcFace := fun _ => Set.range loopBallAnnulus

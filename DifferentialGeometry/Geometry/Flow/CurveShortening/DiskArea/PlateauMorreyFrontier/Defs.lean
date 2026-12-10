@@ -13,9 +13,9 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauMorreyFrontier
 
-open Surgery.Topology CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,18 +26,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit hT2 hCompact hBoundary hSigma in
 structure PlateauSpanningFrontier (g : SmoothRiemannianMetric I Q)
     (gamma : ContinuousFreeLoop Q) where
-  disk : SmoothDisk (I := I) (Q := Q)
-  sigma : SmoothWeaklyMonotoneCircleMap
+  disk : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q)
+  sigma : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap
   trace : ∀ theta, disk.map (diskBoundary theta) = gamma (sigma.map theta)
   conformal : disk.IsConformal g
   harmonic : disk.IsHarmonic g
   minimizing : ∀ v : DiskCompetitor g gamma, diskArea g disk.map ≤ diskArea g v.1.map
 
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit hT2 hCompact hBoundary hSigma in
 structure TransportedAreaFirstVariation (W : SmoothMetricWindow (I := I) (M := Q) D a b)
-    (t₀ : ℝ) (u : SmoothDisk (I := I) (Q := Q))
+    (t₀ : ℝ) (u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q))
     (Phi : ℝ → Diffeomorph I I Q Q ∞) (hid : ∀ q, Phi t₀ q = q) : Prop where
   flux_integrable : IntervalIntegrable
     (u.boundaryFluxDensity (W.family.metric t₀)
@@ -50,12 +50,12 @@ structure TransportedAreaFirstVariation (W : SmoothMetricWindow (I := I) (M := Q
     (Icc a b) t₀
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
-protected def SmoothWeaklyMonotoneCircleMap.id : SmoothWeaklyMonotoneCircleMap where
-  map := ContinuousMap.id Surgery.Topology.Circle
+protected def _root_.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap.id : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap where
+  map := ContinuousMap.id DifferentialGeometry.Topology.Homotopy.LoopModel.Circle
   lift := fun t => t
   smooth_lift := contDiff_id
   monotone_lift := monotone_id
   increment := fun _ => rfl
   lift_eq := fun _ => rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauMorreyFrontier

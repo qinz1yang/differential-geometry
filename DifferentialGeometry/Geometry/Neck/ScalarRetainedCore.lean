@@ -15,7 +15,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+namespace DifferentialGeometry.Geometry.Neck
 
 variable {M : Type*} [TopologicalSpace M] {ι : Type*} {δ : ι → ℝ}
   {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,17 +26,17 @@ variable {M : Type*} [TopologicalSpace M] {ι : Type*} {δ : ι → ℝ}
 def scalarSublevelComponents
     (U : Opens M) (g : SmoothRiemannianMetric I U)
     (f : ∀ i, bufferedCylinder (δ i) → M) (K : ℝ) :
-    Set (ConnectedComponents (cutCore f)) :=
+    Set (ConnectedComponents (DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f)) :=
   {c | ∃ x : U, metricScalarAt g x ≤ K ∧
-    ∃ hx : x.val ∈ cutCore f, ConnectedComponents.mk (⟨x.val, hx⟩ : cutCore f) = c}
+    ∃ hx : x.val ∈ DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f, ConnectedComponents.mk (⟨x.val, hx⟩ : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f) = c}
 
 omit [Fact (Module.finrank ℝ E = 3)] [I.Boundaryless] [T2Space M] in
 theorem retainedCore_component_meets_scalar_sublevel_of_image_subset
     (U : Opens M) (g : SmoothRiemannianMetric I U)
     (f : ∀ i, bufferedCylinder (δ i) → M) (K : ℝ)
-    {S : Set M} (R : Set S) (hS : cutCore f ⊆ S)
-    (hR : (Subtype.val : S → M) '' R ⊆ (Subtype.val : cutCore f → M) ''
-      retainedCore f (scalarSublevelComponents U g f K)) :
+    {S : Set M} (R : Set S) (hS : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f ⊆ S)
+    (hR : (Subtype.val : S → M) '' R ⊆ (Subtype.val : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f → M) ''
+      DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f (scalarSublevelComponents U g f K)) :
     ∀ c : ConnectedComponents S,
       (∃ p : S, ConnectedComponents.mk p = c ∧ p ∈ R) →
       ∃ x : U, ∃ hx : x.val ∈ S,
@@ -57,27 +57,27 @@ theorem scalarSublevelComponents_protected [Finite ι]
     (x₀ : ι → U) (order : ι → ℕ)
     (d : ∀ i, normalizedDatum g (x₀ i) (δ i) (order i))
     (horder : ∀ i, 2 ≤ order i) (hδ : ∀ i, δ i ≤ 1 / 2)
-    (hdisj : Pairwise fun i j => Disjoint (range (neckAmbientMap U (d i)))
-      (range (neckAmbientMap U (d j))))
+    (hdisj : Pairwise fun i j => Disjoint (range (DifferentialGeometry.Topology.ThreeManifold.Surgery.neckAmbientMap U (d i)))
+      (range (DifferentialGeometry.Topology.ThreeManifold.Surgery.neckAmbientMap U (d j))))
     (K : ℝ) (hhigh : ∀ i, K < (1 - 4323 * δ i) * metricScalarAt g (x₀ i)) :
-    let f := fun i => neckAmbientMap U (d i)
+    let f := fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.neckAmbientMap U (d i)
     let R := scalarSublevelComponents U g f K
     (∀ x : U, metricScalarAt g x ≤ K →
-      x.val ∈ interior ((Subtype.val : cutCore f → M) '' retainedCore f R)) ∧
-    (∀ c : ConnectedComponents (cutCore f),
-      (∃ x : cutCore f, ConnectedComponents.mk x = c ∧ x ∈ retainedCore f R) →
+      x.val ∈ interior ((Subtype.val : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f → M) '' DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f R)) ∧
+    (∀ c : ConnectedComponents (DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f),
+      (∃ x : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f, ConnectedComponents.mk x = c ∧ x ∈ DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f R) →
       ∃ x : U, metricScalarAt g x ≤ K ∧
-        ∃ hx : x.val ∈ cutCore f, ConnectedComponents.mk (⟨x.val, hx⟩ : cutCore f) = c) := by
+        ∃ hx : x.val ∈ DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f, ConnectedComponents.mk (⟨x.val, hx⟩ : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f) = c) := by
   intro f R
   let : LocallyPathConnectedSpace M :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
-  have hopen := (isClopen_retained_discardedCore (fun i => (d i).precision_pos) f
-    (fun i => isOpenEmbedding_neckAmbientMap U (d i)) hdisj R).1.isOpen
+  have hopen := (DifferentialGeometry.Topology.ThreeManifold.Surgery.isClopen_retained_discardedCore (fun i => (d i).precision_pos) f
+    (fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.isOpenEmbedding_neckAmbientMap U (d i)) hdisj R).1.isOpen
   constructor
   · intro x hx
     have hint := scalar_sublevel_mem_interior_cutCore U g x₀ order d horder hδ K hhigh x hx
-    let p : cutCore f := ⟨x.val, interior_subset hint⟩
-    have hmem : p ∈ retainedCore f R := ⟨x, hx, p.property, rfl⟩
+    let p : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f := ⟨x.val, interior_subset hint⟩
+    have hmem : p ∈ DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f R := ⟨x, hx, p.property, rfl⟩
     exact DifferentialGeometry.Topology.mem_interior_image_val_of_isOpen hopen hmem hint
   · intro c hc
     obtain ⟨p, hp, hr⟩ := hc
@@ -90,18 +90,18 @@ theorem scalarSublevelComponents_protected_of_common_radius [Finite ι]
     (x₀ : ι → U) (order : ι → ℕ)
     (d : ∀ i, normalizedDatum g (x₀ i) (δ i) (order i))
     (horder : ∀ i, 2 ≤ order i) (hδ : ∀ i, δ i ≤ 1 / 8646)
-    (hdisj : Pairwise fun i j => Disjoint (range (neckAmbientMap U (d i)))
-      (range (neckAmbientMap U (d j))))
+    (hdisj : Pairwise fun i j => Disjoint (range (DifferentialGeometry.Topology.ThreeManifold.Surgery.neckAmbientMap U (d i)))
+      (range (DifferentialGeometry.Topology.ThreeManifold.Surgery.neckAmbientMap U (d j))))
     (h ρ : ℝ) (hh : 0 < h) (hρ : 0 < ρ) (hhρ : 2 * h ≤ ρ)
     (hscale : ∀ i, metricScalarAt g (x₀ i) = (h ^ 2)⁻¹) :
-    let f := fun i => neckAmbientMap U (d i)
+    let f := fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.neckAmbientMap U (d i)
     let R := scalarSublevelComponents U g f (ρ ^ 2)⁻¹
     (∀ x : U, metricScalarAt g x ≤ (ρ ^ 2)⁻¹ →
-      x.val ∈ interior ((Subtype.val : cutCore f → M) '' retainedCore f R)) ∧
-    (∀ c : ConnectedComponents (cutCore f),
-      (∃ x : cutCore f, ConnectedComponents.mk x = c ∧ x ∈ retainedCore f R) →
+      x.val ∈ interior ((Subtype.val : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f → M) '' DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f R)) ∧
+    (∀ c : ConnectedComponents (DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f),
+      (∃ x : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f, ConnectedComponents.mk x = c ∧ x ∈ DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f R) →
       ∃ x : U, metricScalarAt g x ≤ (ρ ^ 2)⁻¹ ∧
-        ∃ hx : x.val ∈ cutCore f, ConnectedComponents.mk (⟨x.val, hx⟩ : cutCore f) = c) := by
+        ∃ hx : x.val ∈ DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f, ConnectedComponents.mk (⟨x.val, hx⟩ : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f) = c) := by
   apply scalarSublevelComponents_protected U g x₀ order d horder
     (fun i => (hδ i).trans (by norm_num)) hdisj (ρ ^ 2)⁻¹
   intro i
@@ -121,15 +121,15 @@ theorem scalarSublevelComponents_retained_subset_of_frontier_removed
     (U : Opens M) (g : SmoothRiemannianMetric I U)
     (f : ∀ i, bufferedCylinder (δ i) → M) (a : ℝ) (K : Set M)
     (hlow : ∀ x : U, metricScalarAt g x ≤ a → x.val ∈ K)
-    (hfront : frontier K ⊆ ⋃ i, removedSlab (f i)) :
-    (Subtype.val : cutCore f → M) '' retainedCore f (scalarSublevelComponents U g f a) ⊆
+    (hfront : frontier K ⊆ ⋃ i, DifferentialGeometry.Topology.ThreeManifold.Surgery.removedSlab (f i)) :
+    (Subtype.val : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f → M) '' DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f (scalarSublevelComponents U g f a) ⊆
       interior K := by
   rintro x ⟨p, hp, rfl⟩
   obtain ⟨q, hq, hqc, hcomp⟩ := hp
-  let C : Set M := (Subtype.val : cutCore f → M) '' connectedComponent p
+  let C : Set M := (Subtype.val : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f → M) '' connectedComponent p
   have hC : IsPreconnected C :=
     isPreconnected_connectedComponent.image Subtype.val continuous_subtype_val.continuousOn
-  have hqcomp : (⟨q.val, hqc⟩ : cutCore f) ∈ connectedComponent p :=
+  have hqcomp : (⟨q.val, hqc⟩ : DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f) ∈ connectedComponent p :=
     ConnectedComponents.coe_eq_coe'.mp hcomp
   have hmeet : (C ∩ K).Nonempty := ⟨q.val, ⟨⟨q.val, hqc⟩, hqcomp, rfl⟩, hlow q hq⟩
   have hdisj : Disjoint C (frontier K) := by
@@ -139,4 +139,4 @@ theorem scalarSublevelComponents_retained_subset_of_frontier_removed
   exact DifferentialGeometry.Topology.isPreconnected_subset_interior_of_meets_of_disjoint_frontier
     hC hmeet hdisj ⟨p, mem_connectedComponent, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Surgery
+end DifferentialGeometry.Geometry.Neck

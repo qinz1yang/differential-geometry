@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem actualCloud_support_scale_all_preimages
     {M H I : Type*} [MetricSpace M] [PseudoMetricSpace H]
@@ -53,4 +53,4 @@ theorem actualCloud_support_scale_all_preimages
   have hup := mul_le_mul_of_nonneg_left hc.2 hσ
   constructor <;> nlinarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

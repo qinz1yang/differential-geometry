@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Fields
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -37,4 +37,4 @@ theorem scalarOnE_contDiffAt_of_contMDiffOn
       (extChartAt_target_mem_nhds' hy)
   exact ((hf.contMDiffAt (hU.mem_nhds hyU)).comp y hsymm).contDiffAt
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Fields

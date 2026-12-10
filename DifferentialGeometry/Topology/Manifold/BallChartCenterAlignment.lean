@@ -51,17 +51,17 @@ open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
 theorem orientedBallChartIsotopicAwayFromCompact_of_common_center {U : Type u}
-    [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U] [T2Space U]
-    (o : ManifoldOrientation ThreeModel U 3) (b b' : OrientedBallEmbedding U o) (C : Set U)
+    [TopologicalSpace U] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] [IsManifold Background.ThreeModel ∞ U] [T2Space U]
+    (o : ManifoldOrientation Background.ThreeModel U 3) (b b' : Reconstruction.OrientedBallEmbedding U o) (C : Set U)
     (hC : IsCompact C)
-    (hdisj : Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C)
-    (hdisj' : Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C)
-    (hcenter : b.chart (0 : ThreeSpace) = b'.chart (0 : ThreeSpace)) :
+    (hdisj : Disjoint (b.chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) C)
+    (hdisj' : Disjoint (b'.chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) C)
+    (hcenter : b.chart (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = b'.chart (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :
     orientedBallChartIsotopicAwayFromCompact o b b' C :=
   DifferentialGeometry.Topology.Manifold.orientedBallChartIsotopicAwayFromCompact_of_center_eq o b b' C hC hdisj hdisj'
     (b.transition_fderiv_det_pos b' (DifferentialGeometry.Topology.Manifold.ballChart_center_mem_target_of_center_eq b.toBallChart
@@ -69,59 +69,59 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_common_center {U : Type u}
     hcenter
 
 private def orientedBallChartIsotopyConcat {U : Type u} [TopologicalSpace U]
-    [ChartedSpace ThreeSpace U] (J J' : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞) :
-    ℝ → Diffeomorph ThreeModel ThreeModel U U ∞ :=
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] (J J' : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞) :
+    ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞ :=
   fun t => (J (Real.smoothTransition t)).trans (J' (Real.smoothTransition t))
 
 private lemma orientedBallChartIsotopyConcat_zero {U : Type u} [TopologicalSpace U]
-    [ChartedSpace ThreeSpace U] (J J' : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞)
-    (hJ : J 0 = Diffeomorph.refl ThreeModel U ∞)
-    (hJ' : J' 0 = Diffeomorph.refl ThreeModel U ∞) :
-    orientedBallChartIsotopyConcat J J' 0 = Diffeomorph.refl ThreeModel U ∞ := by
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] (J J' : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞)
+    (hJ : J 0 = Diffeomorph.refl Background.ThreeModel U ∞)
+    (hJ' : J' 0 = Diffeomorph.refl Background.ThreeModel U ∞) :
+    orientedBallChartIsotopyConcat J J' 0 = Diffeomorph.refl Background.ThreeModel U ∞ := by
   change (J (Real.smoothTransition 0)).trans (J' (Real.smoothTransition 0)) = _
   rw [Real.smoothTransition.zero, hJ, hJ', Diffeomorph.refl_trans]
 
 private lemma contMDiff_orientedBallChartIsotopyConcat {U : Type u} [TopologicalSpace U]
-    [ChartedSpace ThreeSpace U] (J J' : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞)
-    (hJ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞ (fun q : ℝ × U => J q.1 q.2))
-    (hJ' : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] (J J' : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞)
+    (hJ : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞ (fun q : ℝ × U => J q.1 q.2))
+    (hJ' : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => J' q.1 q.2)) :
-    ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => orientedBallChartIsotopyConcat J J' q.1 q.2) := by
-  have hσ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
+  have hσ : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × U => Real.smoothTransition q.1) :=
     (Real.smoothTransition.contDiff.contMDiff).comp contMDiff_fst
-  have h₁ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+  have h₁ : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => J (Real.smoothTransition q.1) q.2) :=
     hJ.comp (hσ.prodMk contMDiff_snd)
-  have h₂ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+  have h₂ : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => J' (Real.smoothTransition q.1) (J (Real.smoothTransition q.1) q.2)) :=
     hJ'.comp (hσ.prodMk h₁)
   exact h₂
 
 private lemma contMDiff_orientedBallChartIsotopyConcat_symm {U : Type u} [TopologicalSpace U]
-    [ChartedSpace ThreeSpace U] (J J' : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞)
-    (hJ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] (J J' : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞)
+    (hJ : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => (J q.1).symm q.2))
-    (hJ' : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    (hJ' : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => (J' q.1).symm q.2)) :
-    ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+    ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => (orientedBallChartIsotopyConcat J J' q.1).symm q.2) := by
-  have hσ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
+  have hσ : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × U => Real.smoothTransition q.1) :=
     (Real.smoothTransition.contDiff.contMDiff).comp contMDiff_fst
-  have h₁ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+  have h₁ : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => (J' (Real.smoothTransition q.1)).symm q.2) :=
     hJ'.comp (hσ.prodMk contMDiff_snd)
-  have h₂ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+  have h₂ : ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
       (fun q : ℝ × U => (J (Real.smoothTransition q.1)).symm
         ((J' (Real.smoothTransition q.1)).symm q.2)) :=
     hJ.comp (hσ.prodMk h₁)
   exact h₂
 
 protected theorem orientedBallChartIsotopicAwayFromCompact.trans {U : Type u} [TopologicalSpace U]
-    [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    {o : ManifoldOrientation ThreeModel U 3} {b b₀ b' : OrientedBallEmbedding U o} {C : Set U}
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] [IsManifold Background.ThreeModel ∞ U]
+    {o : ManifoldOrientation Background.ThreeModel U 3} {b b₀ b' : Reconstruction.OrientedBallEmbedding U o} {C : Set U}
     (h : orientedBallChartIsotopicAwayFromCompact o b b₀ C)
     (h' : orientedBallChartIsotopicAwayFromCompact o b₀ b' C) :
     orientedBallChartIsotopicAwayFromCompact o b b' C := by
@@ -161,7 +161,7 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
   let c : DifferentialGeometry.Topology.OrientedBallChart M :=
     DifferentialGeometry.Topology.orientedBallChart
       DifferentialGeometry.Topology.standardThreeSphereLift.{0}
-  set s : ThreeSpace := (3 / 2 : ℝ) • EuclideanSpace.single (0 : Fin 3) (1 : ℝ) with hsdef
+  set s : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := (3 / 2 : ℝ) • EuclideanSpace.single (0 : Fin 3) (1 : ℝ) with hsdef
   have hnorm : ‖s‖ = 3 / 2 := by
     rw [hsdef, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
     simp
@@ -172,33 +172,33 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
   have hρlt : ρ + 1 / 8 < ‖s‖ := by norm_num [hρdef, hnorm]
   have hρpos : 0 < ρ := lt_trans zero_lt_one hρgt1
   have hρle : ρ ≤ 2 := by norm_num [hρdef]
-  let b : OrientedBallEmbedding M.Carrier M.orientation :=
-    OrientedBallEmbedding.ofOrientedBallChart c
-  let b' : OrientedBallEmbedding M.Carrier M.orientation :=
-    OrientedBallEmbedding.ofOrientedBallChart (c.affine s (1 / 8) hr hs)
-  let C : Set M.Carrier := c.chart '' Metric.sphere (0 : ThreeSpace) ρ
+  let b : Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
+  let b' : Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    Reconstruction.OrientedBallEmbedding.ofOrientedBallChart (c.affine s (1 / 8) hr hs)
+  let C : Set M.Carrier := c.chart '' Metric.sphere (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ
   have hb : b.chart = c.chart := rfl
   have hb' : b'.chart = (c.affine s (1 / 8) hr hs).chart := rfl
-  have hsrc : ∀ {x : ThreeSpace}, ‖x‖ ≤ 2 → x ∈ c.chart.source := fun hx =>
+  have hsrc : ∀ {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}, ‖x‖ ≤ 2 → x ∈ c.chart.source := fun hx =>
     c.closedBall_subset_source (by simpa [Metric.mem_closedBall, dist_eq_norm] using hx)
-  have hsrc1 : ∀ {x : ThreeSpace}, ‖x‖ ≤ 1 → x ∈ c.chart.source := fun hx =>
+  have hsrc1 : ∀ {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}, ‖x‖ ≤ 1 → x ∈ c.chart.source := fun hx =>
     hsrc (by linarith only [hx])
-  have hsrcρ : ∀ {x : ThreeSpace}, ‖x‖ ≤ ρ → x ∈ c.chart.source := fun hx =>
+  have hsrcρ : ∀ {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}, ‖x‖ ≤ ρ → x ∈ c.chart.source := fun hx =>
     hsrc (hx.trans hρle)
-  have hcontSph : ContinuousOn (c.chart : ThreeSpace → M.Carrier)
-      (Metric.sphere (0 : ThreeSpace) ρ) :=
+  have hcontSph : ContinuousOn (c.chart : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → M.Carrier)
+      (Metric.sphere (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ) :=
     c.chart.contMDiffOn_toFun.continuousOn.mono fun x hx => by
       rw [Metric.mem_sphere, dist_eq_norm, sub_zero] at hx
       exact hsrc (hx.le.trans hρle)
-  have hcontBall : ContinuousOn (c.chart : ThreeSpace → M.Carrier)
-      (Metric.closedBall (0 : ThreeSpace) ρ) :=
+  have hcontBall : ContinuousOn (c.chart : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → M.Carrier)
+      (Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ) :=
     c.chart.contMDiffOn_toFun.continuousOn.mono fun x hx => by
       rw [Metric.mem_closedBall, dist_eq_norm, sub_zero] at hx
       exact hsrc (le_trans hx hρle)
-  have hC : IsCompact C := (isCompact_sphere (0 : ThreeSpace) ρ).image_of_continuousOn hcontSph
-  have hCclosed : IsClosed (c.chart '' Metric.closedBall (0 : ThreeSpace) ρ) :=
-    ((isCompact_closedBall (0 : ThreeSpace) ρ).image_of_continuousOn hcontBall).isClosed
-  have hdisj : Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C := by
+  have hC : IsCompact C := (isCompact_sphere (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ).image_of_continuousOn hcontSph
+  have hCclosed : IsClosed (c.chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ) :=
+    ((isCompact_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ).image_of_continuousOn hcontBall).isClosed
+  have hdisj : Disjoint (b.chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) C := by
     rw [hb, Set.disjoint_left]
     rintro y ⟨x, hx, rfl⟩ ⟨z, hz, hzy⟩
     have hx1 : ‖x‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
@@ -207,7 +207,7 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
       c.chart.toPartialEquiv.injOn (hsrc1 hx1) (hsrcρ hzρ.le) hzy.symm
     rw [← hinj] at hzρ
     exact absurd (hzρ ▸ hx1) (not_le.mpr hρgt1)
-  have hdisj' : Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C := by
+  have hdisj' : Disjoint (b'.chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) C := by
     rw [hb', Set.disjoint_left]
     rintro y ⟨x, hx, rfl⟩ ⟨z, hz, hzy⟩
     rw [DifferentialGeometry.Topology.OrientedBallChart.affine_apply] at hzy
@@ -240,7 +240,7 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
     simp only [γ, hJ0, Diffeomorph.coe_refl, id_eq, hb]
   have hγ1 : γ 1 = c.chart s := by
     simpa only [γ, hb', DifferentialGeometry.Topology.OrientedBallChart.affine_apply, smul_zero,
-      add_zero] using hmatch (0 : ThreeSpace) (Metric.mem_closedBall_self zero_le_one)
+      add_zero] using hmatch (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (Metric.mem_closedBall_self zero_le_one)
   have hb0notC : b.chart 0 ∉ C := fun hmem =>
     Set.disjoint_left.mp hdisj ⟨0, Metric.mem_closedBall_self zero_le_one, rfl⟩ hmem
   have havoid : ∀ t, γ t ∉ C := by
@@ -251,12 +251,12 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
       exact hfixi t htK
     rw [← heq] at ht
     exact hb0notC ht
-  have hUopen : IsOpen (c.chart '' Metric.ball (0 : ThreeSpace) ρ) :=
+  have hUopen : IsOpen (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ) :=
     c.chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball fun x hx => by
       rw [Metric.mem_ball, dist_eq_norm, sub_zero] at hx
       exact hsrcρ hx.le
-  have hsame : γ ⁻¹' (c.chart '' Metric.closedBall (0 : ThreeSpace) ρ)
-      = γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ) := by
+  have hsame : γ ⁻¹' (c.chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ)
+      = γ ⁻¹' (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ) := by
     ext t
     constructor
     · rintro ⟨y, hy, hyw⟩
@@ -269,19 +269,19 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
         simpa [Metric.mem_ball, dist_eq_norm] using lt_of_le_of_ne hy2 hne, hyw⟩
     · rintro ⟨y, hy, hyw⟩
       exact ⟨y, Metric.ball_subset_closedBall hy, hyw⟩
-  have hUclosed : IsClosed (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ)) := by
+  have hUclosed : IsClosed (γ ⁻¹' (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ)) := by
     rw [← hsame]
     exact hCclosed.preimage hγcont
-  have h0mem : (0 : ℝ) ∈ γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ) :=
-    ⟨(0 : ThreeSpace), by simpa using hρpos, hγ0.symm⟩
-  have hsep : Set.Icc (0 : ℝ) 1 ⊆ (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))
-      ∪ (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))ᶜ :=
+  have h0mem : (0 : ℝ) ∈ γ ⁻¹' (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ) :=
+    ⟨(0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), by simpa using hρpos, hγ0.symm⟩
+  have hsep : Set.Icc (0 : ℝ) 1 ⊆ (γ ⁻¹' (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ))
+      ∪ (γ ⁻¹' (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ))ᶜ :=
     fun _ _ => em _
-  have hUpre : IsOpen (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ)) :=
+  have hUpre : IsOpen (γ ⁻¹' (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ)) :=
     hUopen.preimage hγcont
   rcases IsPreconnected.subset_or_subset (s := Set.Icc (0 : ℝ) 1)
-      (u := γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))
-      (v := (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))ᶜ)
+      (u := γ ⁻¹' (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ))
+      (v := (γ ⁻¹' (c.chart '' Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ρ))ᶜ)
       hUpre hUclosed.isOpen_compl disjoint_compl_right hsep isPreconnected_Icc with hsub | hsub
   · obtain ⟨y, hy, hyw⟩ := hsub ⟨zero_le_one, le_rfl⟩
     rw [Metric.mem_ball, dist_eq_norm, sub_zero] at hy
@@ -292,7 +292,7 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
     linarith only [hy, hρlt]
   · exact absurd h0mem (hsub ⟨le_rfl, zero_le_one⟩)
 
-theorem BallMarking.relativeTransitionTube_singleton
+theorem relativeTransitionTube_singleton
     {M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}
     (c : DifferentialGeometry.Topology.OrientedBallChart M) :
     (DifferentialGeometry.Topology.BallMarking.singleton c).RelativeTransitionTube
@@ -324,7 +324,7 @@ theorem relativeCollarUniqueness_conclusion_of_self {S : Type u} [TopologicalSpa
     hU' p t ht⟩, Diffeomorph.refl (𝓡∂ 3) (EuclideanHalfSpace 3) ∞, fun p t _ => rfl,
     fun z _ => rfl, fun z _ => rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology
 

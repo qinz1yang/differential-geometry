@@ -17,10 +17,10 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
 section Restrict
 
@@ -44,7 +44,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_restrictOpen (g : Smo
     have h := metricRm04StandardAt_restrictOpen (I := I) g U y (w 0) (w 1) (w 2) (w 3)
     simp only [mfderiv_subtype_val_apply] at h
     exact h
-  rw [normSq0S_restrictOpen_apply (I := I) g U 4 y
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply (I := I) g U 4 y
     (metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y), hRm]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
@@ -54,7 +54,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_scaleMetric (c : ℝ)
       (c⁻¹) ^ 2 * normSq0S (I := I) g x 4 (metricRm04At (I := I) g x) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have h :=
-    DifferentialGeometry.Geometry.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
+    DifferentialGeometry.Geometry.Metric.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
       (I := I) (M := M) g (Real.sqrt c) (Real.sqrt_pos.2 hc) 0 x
   have h' : Real.sqrt
       (normSq0S (I := I) (M := M) (scaleMetric (I := I) c hc g) x 4
@@ -74,9 +74,9 @@ end Restrict
 theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_roundCylinder (y : NeckCylinder) :
     normSq0S roundCylinderMetric y 4 (metricRm04At roundCylinderMetric y) = 1 := by
   have hprod : (roundCylinderMetric : SmoothRiemannianMetric NeckCylinderModel NeckCylinder) =
-      (scaleMetric 2 (by norm_num) (Geometry.roundMetric (E := ThreeSpace) (n := 2))).prod
+      (scaleMetric 2 (by norm_num) (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2))).prod
         (euclideanMetric (E := ℝ)) := by
-    rw [roundCylinderMetric_eq_geometry]
+    rw [DifferentialGeometry.Geometry.Neck.roundCylinderMetric_eq_geometry]
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     rw [Geometry.Metric.roundCylinderMetric_inner, SmoothRiemannianMetric.prod_inner]

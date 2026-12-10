@@ -13,8 +13,8 @@ open Bundle Manifold Set Function
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace Analysis.Integration.Measure.Chart.PartitionOfUnity
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -43,11 +43,11 @@ theorem exists_chartAtlasPOU_dominated_cutoff
     [T2Space M] [SigmaCompactSpace M]
     (α : M) :
     ∃ (χ : C^∞⟮I, M; ℝ⟯) (K : ℝ) (ε : ℝ), 0 < K ∧ 0 < ε ∧
-      (∀ x : M, 0 ≤ χ x ∧ χ x ≤ K * (chartAtlasPOU I M α : M → ℝ) x) ∧
-      (∀ x : M, ((chartAtlasPOU I M α : M → ℝ) x ≥ ε) → χ x = 1) ∧
-      tsupport (χ : M → ℝ) ⊆ tsupport (chartAtlasPOU I M α : M → ℝ) := by
+      (∀ x : M, 0 ≤ χ x ∧ χ x ≤ K * (Riemannian.chartAtlasPOU I M α : M → ℝ) x) ∧
+      (∀ x : M, ((Riemannian.chartAtlasPOU I M α : M → ℝ) x ≥ ε) → χ x = 1) ∧
+      tsupport (χ : M → ℝ) ⊆ tsupport (Riemannian.chartAtlasPOU I M α : M → ℝ) := by
   classical
-  set ρ : C^∞⟮I, M; ℝ⟯ := chartAtlasPOU I M α with hρ_def
+  set ρ : C^∞⟮I, M; ℝ⟯ := Riemannian.chartAtlasPOU I M α with hρ_def
   have hρ_contMDiff : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ρ : M → ℝ) := ρ.contMDiff
   have hχ_contMDiff : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => DifferentialGeometry.Analysis.smoothStep ((ρ : M → ℝ) x)) :=
@@ -60,7 +60,7 @@ theorem exists_chartAtlasPOU_dominated_cutoff
     refine ⟨?_, ?_⟩
     · exact DifferentialGeometry.Analysis.smoothStep_nonneg _
     · have hρ_nonneg : 0 ≤ (ρ : M → ℝ) x := by
-        exact (chartAtlasPOU I M).nonneg α x
+        exact (Riemannian.chartAtlasPOU I M).nonneg α x
       exact Analysis.smoothStep.le_four_mul hρ_nonneg
   · intro x hx
     exact DifferentialGeometry.Analysis.smoothStep_of_ge hx
@@ -70,6 +70,6 @@ theorem exists_chartAtlasPOU_dominated_cutoff
       tsupport_comp_subset h_zero (ρ : M → ℝ)
     exact h_subset
 
-end Measure
-end Integral
+
+end Analysis.Integration.Measure.Chart.PartitionOfUnity
 end DifferentialGeometry

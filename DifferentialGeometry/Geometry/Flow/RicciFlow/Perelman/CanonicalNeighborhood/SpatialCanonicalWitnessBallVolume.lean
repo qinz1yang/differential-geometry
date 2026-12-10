@@ -27,20 +27,20 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier} {eps : ℝ}
-      (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x), W.domain.carrier = connectedComponent x →
-      Geometry.Neck.SpatialRoundComponent g eps x W.domain.carrier →
+    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier} {eps : ℝ}
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x), W.domain.carrier = connectedComponent x →
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponent g eps x W.domain.carrier →
       SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
+        riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   set A := max C1 1 with hAdef
   set B := max C2 1 with hBdef
   have hA : 1 ≤ A := le_max_right _ _
@@ -61,7 +61,7 @@ theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
   have hball : riemannianBallOf g x L ⊆ W.domain.carrier := by
     rw [whole]
     exact DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
-      (I := Topology.Manifold.ThreeSpaceModel) g x L
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x L
   have hdomain : W.domain.carrier ⊆ riemannianBallOf g x L := by
     refine W.inside_ball.trans (riemannianBallOf_mono g x ?_)
     have hrad : W.radius ≤ A / Real.sqrt Q :=
@@ -71,14 +71,14 @@ theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
     linarith
   set q := 3 * Real.sqrt (B * Q) with hqdef
   have hq : 0 ≤ q := by positivity
-  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * q ^ 2) * g.inner y v v ≤
-        ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v v := by
+        ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y v v := by
     intro y hy v
     have hrm : Real.sqrt (normSq0S g y 4 (metricRm04At g y)) ≤ B * Q :=
       (W.rm_bound y (hball hy)).trans
         (mul_le_mul_of_nonneg_right (le_max_left _ _) hQ.le)
-    have hlow := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := Topology.Manifold.ThreeSpaceModel) g hrm v
+    have hlow := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g hrm v
     have hinner : 0 ≤ g.inner y v v := by
       rcases eq_or_ne v 0 with hv | hv
       · subst v
@@ -95,12 +95,12 @@ theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
       nlinarith [mul_pos (zero_lt_one.trans_le hB) hQ]
     exact (mul_le_mul_of_nonneg_right hcoef hinner).trans hlow
   have hmain :=
-    Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_ratio_ge_of_ricci_lower g
+    DifferentialGeometry.Geometry.Comparison.Volume.Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_lower g
       (RiemannianMetricComplete.of_compact g) x hq hr hrL hRic
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at hmain
   have hU : ENNReal.ofReal (4 * Real.sqrt 3 * Real.pi / (Q * Real.sqrt Q)) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x L) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x L) := by
     rw [← whole] at hsc
     exact (D.volume_lower_of_simplyConnected).trans (measure_mono hdomain)
   have hexp : q * ((3 - 1 : ℕ) : ℝ) * L = 18 * A * Real.sqrt B := by
@@ -132,16 +132,16 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 open _root_.Manifold _root_.Bundle in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_riemannianEDistOf_eq_of_lt {E : Type*} [NormedAddCommGroup E]
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_riemannianEDistOf_eq_of_lt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
@@ -155,7 +155,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_riemannianEDist
   change ENNReal.ofReal a ≤ riemannianEDist I x w at haw
   obtain ⟨γ, h0, h1, hγ, hlen⟩ := exists_lt_of_riemannianEDist_lt hwb
   have hcont : ContinuousOn (fun t => riemannianEDist I x (γ t)) (Icc 0 1) :=
-    (Geometry.Riemannian.continuous_riemannianEDist g x).comp_continuousOn hγ.continuousOn
+    (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g x).comp_continuousOn hγ.continuousOn
   have hmem : ENNReal.ofReal a ∈ Icc (riemannianEDist I x (γ 0))
       (riemannianEDist I x (γ 1)) := by
     rw [h0, h1, riemannianEDist_self]
@@ -177,9 +177,9 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_riemannianEDist
   rw [ENNReal.ofReal_sub b ha]
   exact lt_tsub_iff_left.mpr hsum
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.ball_subset_image_closedBall_of_spatialNeck {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {v : M} (nk : Geometry.Neck.SpatialNeck g eps v)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ball_subset_image_closedBall_of_spatialNeck {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {v : M} (nk : Geometry.Neck.SpatialNeck g eps v)
     (z : Geometry.Neck.Cylinder) {R : ℝ} (hR : 0 < R) (hz : |z.2| + R < eps⁻¹) :
     riemannianBallOf (scaleMetric (metricScalarAt g v) nk.Q_pos g) (nk.map z)
         (R * Real.sqrt (1 - eps)) ⊆
@@ -193,7 +193,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.ball_subset_image_clos
     intro y hy
     exact ⟨hy.1, by
       constructor <;> linarith [hy.2.1, hy.2.2, neg_abs_le z.2, le_abs_self z.2]⟩
-  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
+  have hcapture := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
     (scaleMetric (metricScalarAt g v) nk.Q_pos g) nk.map z
     (L := (Real.sqrt (1 - eps))⁻¹) hR (inv_pos.mpr hsqrt)
     (nk.cylinder.isCompact_closedBall z hR.le)
@@ -206,15 +206,15 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.ball_subset_image_clos
       simpa only [inv_pow, Real.sq_sqrt hminus.le] using hh)
   rwa [div_inv_eq_mul] at hcapture
 
-private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
+private theorem ball_volume_of_positive {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {x : P.Carrier} {eps C1 C2 : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
     (whole : W.domain.carrier = connectedComponent x)
     (sec : SecLower g (C2⁻¹ * metricScalarAt g x) W.domain.carrier)
     (hvolU : ENNReal.ofReal (C2⁻¹ / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g W.domain.carrier)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g W.domain.carrier)
     {r : ℝ} (hr : 0 < r) (hcurv : r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1) :
     ENNReal.ofReal (1 / (27 * max C1 1 ^ 3 * max C2 1) * r ^ 3) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   set A := max C1 1 with hAdef
   set B := max C2 1 with hBdef
   have hA : 1 ≤ A := le_max_right _ _
@@ -232,7 +232,7 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
   have hball : riemannianBallOf g x L ⊆ W.domain.carrier := by
     rw [whole]
     exact DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
-      (I := Topology.Manifold.ThreeSpaceModel) g x L
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x L
   have hdomain : W.domain.carrier ⊆ riemannianBallOf g x L := by
     refine W.inside_ball.trans (DifferentialGeometry.riemannianBallOf_mono g x ?_)
     have hrad : W.radius ≤ A / Real.sqrt Q :=
@@ -240,12 +240,12 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
     have hApos : 0 ≤ A / Real.sqrt Q := by positivity
     rw [hLdef, mul_div_assoc]
     linarith
-  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-      0 ≤ ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v v := by
+  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+      0 ≤ ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y v v := by
     intro y hy v
-    have hs : Geometry.Riemannian.SectionalBoundedBelowAt (I := Topology.Manifold.ThreeSpaceModel) g y (C2⁻¹ * Q) :=
+    have hs : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y (C2⁻¹ * Q) :=
       fun a b => sec y (hball hy) a b
-    have hlow := Geometry.Riemannian.ricci_lower_of_sectionalBoundedBelowAt g y hs v
+    have hlow := DifferentialGeometry.Geometry.Comparison.ricci_lower_of_sectionalBoundedBelowAt g y hs v
     have hinner : 0 ≤ g.inner y v v := by
       rcases eq_or_ne v 0 with hv | hv
       · subst v
@@ -256,14 +256,14 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
       positivity
     exact le_trans (by positivity) hlow
   have hmain :=
-    Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_ratio_ge_of_ricci_nonneg g
+    DifferentialGeometry.Geometry.Comparison.Volume.Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_nonneg g
       (RiemannianMetricComplete.of_compact g) x hr hrL hRic
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at hmain
   have hinv : B⁻¹ ≤ C2⁻¹ := inv_anti₀ (zero_lt_one.trans_le hC2) hB
   have hQs : 0 < Q * Real.sqrt Q := mul_pos hQ hsQ
   have hU : ENNReal.ofReal (B⁻¹ / (Q * Real.sqrt Q)) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x L) :=
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x L) :=
     (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hinv hQs.le)).trans
       (hvolU.trans (measure_mono hdomain))
   have hcoef : 1 / (27 * A ^ 3 * B) * r ^ 3 = (r / L) ^ 3 * (B⁻¹ / (Q * Real.sqrt Q)) := by
@@ -275,18 +275,18 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
   rw [hcoef, ENNReal.ofReal_mul (by positivity)]
   exact (mul_le_mul' le_rfl hU).trans hmain
 
-private theorem ricci_lower_on_domain {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x) {B : ℝ}
+private theorem ricci_lower_on_domain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {x : P.Carrier} {eps C1 C2 : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x) {B : ℝ}
     (hB : C2 ≤ B) (hBpos : 0 < B) :
-    ∀ y ∈ W.domain.carrier, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+    ∀ y ∈ W.domain.carrier, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) *
           (3 * Real.sqrt (B * metricScalarAt g x)) ^ 2) * g.inner y v v ≤
-        ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v v := by
+        ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y v v := by
   intro y hy v
   have hQ : 0 < metricScalarAt g x := W.Q_pos
   have hrm : Real.sqrt (normSq0S g y 4 (metricRm04At g y)) ≤ B * metricScalarAt g x :=
     (W.rm_bound y hy).trans (mul_le_mul_of_nonneg_right hB hQ.le)
-  have hlow := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := Topology.Manifold.ThreeSpaceModel) g hrm v
+  have hlow := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g hrm v
   have hinner : 0 ≤ g.inner y v v := by
     rcases eq_or_ne v 0 with hv | hv
     · subst v
@@ -305,10 +305,10 @@ private theorem ricci_lower_on_domain {P : OrientedThreeStage.{u}} {g : P.Metric
     linarith
   exact (mul_le_mul_of_nonneg_right hcoef hinner).trans hlow
 
-private theorem exists_tube_distance {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
-    (cap : Geometry.Neck.SpatialLocalCap g eps x W.domain.carrier)
-    (deep : ∀ y ∈ cap.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ Geometry.Metric.metricDistance g x y)
+private theorem exists_tube_distance {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {x : P.Carrier} {eps C1 C2 : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
+    (cap : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x W.domain.carrier)
+    (deep : ∀ y ∈ cap.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance g x y)
     {v : P.Carrier} (hvT : v ∈ cap.tube) :
     ∃ D : ℝ, 10000 / Real.sqrt (metricScalarAt g x) ≤ D ∧ D ≤ 2 * W.radius ∧
       riemannianBallOf g x D ⊆ W.domain.carrier ∧
@@ -385,19 +385,19 @@ private theorem exists_tube_distance {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨hwT, hwlt⟩ := iInf_lt_iff.mp hw
     exact ⟨w, hwT, hwlt⟩
 
-private theorem ball_volume_near_tube {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps : ℝ} {U : Set P.Carrier} (cap : Geometry.Neck.SpatialLocalCap g eps x U)
+private theorem ball_volume_near_tube {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {x : P.Carrier} {eps : ℝ} {U : Set P.Carrier} (cap : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x U)
     {v : P.Carrier} (nk : Geometry.Neck.SpatialNeck g eps v) (hmap : ∀ z, cap.tubeMap z = nk.map z)
     {ν : ℝ}
     (hvol : ∀ (z : Geometry.Neck.Cylinder) (ρ : ℝ), 0 < ρ → ρ ≤ 1 → |z.2| + ρ < eps⁻¹ →
-      ENNReal.ofReal (ν * ρ ^ 3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier
+      ENNReal.ofReal (ν * ρ ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier
         (scaleMetric (metricScalarAt g v) nk.Q_pos g)
         (riemannianBallOf (scaleMetric (metricScalarAt g v) nk.Q_pos g) (nk.map z) ρ))
     {w w' : P.Carrier} (hwT : w ∈ cap.tube) {s : ℝ} (hs : 0 < s)
     (hsle : s ≤ 1 / (4 * Real.sqrt (metricScalarAt g v)))
     (hww' : riemannianEDistOf g w w' < ENNReal.ofReal (1 / (2 * Real.sqrt (metricScalarAt g v)))) :
     ENNReal.ofReal (ν * s ^ 3) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g w' s) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g w' s) := by
   have hsQv : 0 < Real.sqrt (metricScalarAt g v) := Real.sqrt_pos.mpr nk.Q_pos
   obtain ⟨z₀, hz₀, hz₀eq⟩ : ∃ z₀ ∈ (univ : Set (Sphere 2)) ×ˢ Icc (0 : ℝ) 1,
       cap.tubeMap z₀ = w := by
@@ -408,7 +408,7 @@ private theorem ball_volume_near_tube {P : OrientedThreeStage.{u}} {g : P.Metric
     rw [lt_inv_comm₀ (by norm_num) nk.eps_pos]
     linarith
   have hz₀abs : |z₀.2| ≤ 1 := abs_le.mpr ⟨by linarith [hz₀.2.1], hz₀.2.2⟩
-  have hcapture := _root_.DifferentialGeometry.Geometry.Neck.ball_subset_image_closedBall_of_spatialNeck nk z₀ one_pos
+  have hcapture := _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ball_subset_image_closedBall_of_spatialNeck nk z₀ one_pos
     (by linarith : |z₀.2| + 1 < eps⁻¹)
   have hminus : 0 < 1 - eps := by linarith [nk.eps_pos]
   have hsqrt1 : 1 / 2 ≤ Real.sqrt (1 - eps) := by
@@ -451,7 +451,7 @@ private theorem ball_volume_near_tube {P : OrientedThreeStage.{u}} {g : P.Metric
         ring
     _ ≤ _ := hvolw
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.cap_constant_le {A B σ Q D s r ν : ℝ} (hApos : 0 < A) (hBpos : 0 < B)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cap_constant_le {A B σ Q D s r ν : ℝ} (hApos : 0 < A) (hBpos : 0 < B)
     (hQ : 0 < Q) (hν : 0 < ν) (hr : 0 < r) (hDpos : 0 < D) (hσ : 0 < σ)
     (hDQ : D * Real.sqrt Q ≤ 2 * A) (hsσ : σ / Real.sqrt Q ≤ s) :
     Real.exp (-(12 * A * Real.sqrt B)) * ν * σ ^ 3 / (64 * A ^ 3) * r ^ 3 ≤
@@ -491,20 +491,20 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.cap_constant_le {A B �
           (mul_nonneg hν.le (pow_nonneg hσQ 3))
           (mul_nonneg (Real.exp_pos _).le (pow_nonneg hr2D 3))
 
-private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
-    (cap : Geometry.Neck.SpatialLocalCap g eps x W.domain.carrier)
-    (deep : ∀ y ∈ cap.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ Geometry.Metric.metricDistance g x y)
+private theorem ball_volume_of_cap {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {x : P.Carrier} {eps C1 C2 : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
+    (cap : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x W.domain.carrier)
+    (deep : ∀ y ∈ cap.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance g x y)
     {v : P.Carrier} (nk : Geometry.Neck.SpatialNeck g eps v) (hmap : ∀ z, cap.tubeMap z = nk.map z)
     {ν : ℝ} (hν : 0 < ν)
     (hvol : ∀ (z : Geometry.Neck.Cylinder) (ρ : ℝ), 0 < ρ → ρ ≤ 1 → |z.2| + ρ < eps⁻¹ →
-      ENNReal.ofReal (ν * ρ ^ 3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier
+      ENNReal.ofReal (ν * ρ ^ 3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier
         (scaleMetric (metricScalarAt g v) nk.Q_pos g)
         (riemannianBallOf (scaleMetric (metricScalarAt g v) nk.Q_pos g) (nk.map z) ρ))
     {r : ℝ} (hr : 0 < r) (hcurv : r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1) :
     ENNReal.ofReal (Real.exp (-(12 * max C1 1 * Real.sqrt (max C2 1))) * ν *
         min (1 / (4 * Real.sqrt (max C2 1))) 5000 ^ 3 / (64 * max C1 1 ^ 3) * r ^ 3) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   have hApos : 0 < max C1 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hBpos : 0 < max C2 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hB : C2 ≤ max C2 1 := le_max_left _ _
@@ -543,7 +543,7 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hsD : s ≤ D / 2 := min_le_right _ _
   have hsle : s ≤ δ := min_le_left _ _
   have hDw : ENNReal.ofReal D ≤ riemannianEDistOf g x w := hDtube w hwT
-  obtain ⟨w', hxw', hw'w⟩ := _root_.DifferentialGeometry.Geometry.Neck.exists_riemannianEDistOf_eq_of_lt g (x := x) (w := w)
+  obtain ⟨w', hxw', hw'w⟩ := _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_riemannianEDistOf_eq_of_lt g (x := x) (w := w)
     (a := D - s) (b := D + δ) (by linarith)
     ((ENNReal.ofReal_le_ofReal (by linarith)).trans hDw) hwlt
   have hsub : riemannianBallOf g w' s ⊆ riemannianBallOf g x D := by
@@ -569,13 +569,13 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
       ring
     linarith
   have hvolw := ball_volume_near_tube cap nk hmap hvol hwT hs hsle hww'
-  have hRic : ∀ y ∈ riemannianBallOf g x D, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+  have hRic : ∀ y ∈ riemannianBallOf g x D, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) *
           (3 * Real.sqrt (max C2 1 * metricScalarAt g x)) ^ 2) * g.inner y v v ≤
-        ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v v := fun y hy =>
+        ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y v v := fun y hy =>
     ricci_lower_on_domain W hB hBpos y (hBx hy)
   have hmain :=
-    Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_ratio_ge_of_ricci_lower g
+    DifferentialGeometry.Geometry.Comparison.Volume.Bishop.riemannianBallOf_volume_ratio_ge_of_ricci_lower g
       (RiemannianMetricComplete.of_compact g) x (by positivity) hr hrD hRic
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at hmain
@@ -597,7 +597,7 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
             have h2 : 10000 / Real.sqrt (metricScalarAt g x) =
                 2 * (5000 / Real.sqrt (metricScalarAt g x)) := by ring
             linarith
-  have hreal := _root_.DifferentialGeometry.Geometry.Neck.cap_constant_le hApos hBpos hQ hν hr hDpos hσ hDQ hsσ
+  have hreal := _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cap_constant_le hApos hBpos hQ hν hr hDpos hσ hDQ hsσ
   have hc0 : 0 ≤ Real.exp (-(3 * Real.sqrt (max C2 1 * metricScalarAt g x) *
       ((3 - 1 : ℕ) : ℝ) * D)) * (r / (2 * D)) ^ 3 :=
     mul_nonneg (Real.exp_pos _).le
@@ -608,17 +608,17 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
         exact ENNReal.ofReal_le_ofReal hreal
     _ ≤ ENNReal.ofReal (Real.exp (-(3 * Real.sqrt (max C2 1 * metricScalarAt g x) *
           ((3 - 1 : ℕ) : ℝ) * D)) * (r / (2 * D)) ^ 3) *
-          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x D) :=
+          riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x D) :=
         mul_le_mul' le_rfl (hvolw.trans (measure_mono hsub))
     _ ≤ _ := hmain
 
 theorem exists_ball_volume_of_spatialCanonicalWitness (ε C1 C2 : ℝ) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       W.alternative.requiresVolume → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x r) := by
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g x r) := by
   obtain ⟨κn, hκn, hneck⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
   obtain ⟨ν, hν, hvol⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
   set κp := 1 / (27 * max C1 1 ^ 3 * max C2 1) with hκpdef
@@ -650,12 +650,12 @@ theorem exists_ball_volume_of_spatialCanonicalWitness (ε C1 C2 : ℝ) :
     exact hreq.elim
 
 theorem exists_ball_volume_of_spatialCanonicalWitness_of_simplyConnected (ε C1 C2 : ℝ) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
+        riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   obtain ⟨κ₄, hκ₄, h₄⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
   obtain ⟨κr, hκr, hround⟩ := exists_ball_volume_of_spatialRoundComponent.{u} C1 C2
   refine ⟨min κ₄ κr, lt_min hκ₄ hκr, ?_⟩

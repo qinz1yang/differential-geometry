@@ -18,7 +18,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 
-abbrev AntipodalPresentation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.AntipodalPresentation.E3 := EuclideanSpace ℝ (Fin 3)
 
 end DifferentialGeometry.Topology
 
@@ -40,19 +40,19 @@ theorem antipodal_projection_eq_iff (x y : S3) :
     · left
       apply Subtype.ext
       have hv := congrArg Subtype.val hγ
-      simpa only [DifferentialGeometry.Geometry.sphereDiffeo_coe, h,
+      simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, h,
         LinearIsometryEquiv.coe_one, id_eq] using hv
     · right
       have hv := congrArg Subtype.val hγ
       have hneg : -(x : E4) = (y : E4) := by
-        simpa only [DifferentialGeometry.Geometry.sphereDiffeo_coe, h,
+        simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, h,
           antipodalIsometry, LinearIsometryEquiv.coe_neg] using hv
       exact (neg_eq_iff_eq_neg.mp hneg)
   · rintro (h | h)
     · subst y
       refine ⟨1, ?_⟩
       apply Subtype.ext
-      simp only [DifferentialGeometry.Geometry.sphereDiffeo_coe,
+      simp only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe,
         Subgroup.coe_one, LinearIsometryEquiv.coe_one, id_eq]
     · refine ⟨⟨antipodalIsometry, Or.inr rfl⟩, ?_⟩
       apply Subtype.ext
@@ -60,7 +60,7 @@ theorem antipodal_projection_eq_iff (x y : S3) :
       rw [h, neg_neg]
 
 theorem exists_antipodal_diffeomorph_of_presentation
-    {Z : Type*} [TopologicalSpace Z] [ChartedSpace AntipodalPresentation.E3 Z]
+    {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeManifold.AntipodalPresentation.E3 Z]
     (p : S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (hsurj : Surjective p)
     (hfibers : ∀ x y : S3,
@@ -92,7 +92,7 @@ theorem exists_antipodal_diffeomorph_of_presentation
   exact (congrArg e.symm (heq x)).symm.trans (e.symm_apply_apply _)
 
 theorem exists_oriented_antipodal_diffeomorph_of_presentation
-    {Z : Type*} [TopologicalSpace Z] [ChartedSpace AntipodalPresentation.E3 Z] [IsManifold (𝓡 3) ∞ Z]
+    {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeManifold.AntipodalPresentation.E3 Z] [IsManifold (𝓡 3) ∞ Z]
     (p : S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (hsurj : Function.Surjective p)
     (hfibers : ∀ x y : S3,
@@ -117,15 +117,15 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-abbrev AntipodalPresentation.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev AntipodalPresentation.S3 := Metric.sphere (0 : AntipodalPresentation.E4) 1
+abbrev ThreeManifold.AntipodalPresentation.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev ThreeManifold.AntipodalPresentation.S3 := Metric.sphere (0 : AntipodalPresentation.E4) 1
 
 theorem isPoincareStandard_of_antipodal_presentation
-    {Z : Type u} [TopologicalSpace Z] [ChartedSpace AntipodalPresentation.E3 Z]
-    (p : AntipodalPresentation.S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
+    {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeManifold.AntipodalPresentation.E3 Z]
+    (p : ThreeManifold.AntipodalPresentation.S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (hsurj : Surjective p)
-    (hfibers : ∀ x y : AntipodalPresentation.S3,
-      p x = p y ↔ x = y ∨ (x : AntipodalPresentation.E4) = -(y : AntipodalPresentation.E4)) :
+    (hfibers : ∀ x y : ThreeManifold.AntipodalPresentation.S3,
+      p x = p y ↔ x = y ∨ (x : ThreeManifold.AntipodalPresentation.E4) = -(y : ThreeManifold.AntipodalPresentation.E4)) :
     isPoincareStandard Z := by
   obtain ⟨e, _, _⟩ := SphericalSpaceFormGroup.exists_antipodal_diffeomorph_of_presentation
     p hp hsurj hfibers
@@ -134,7 +134,7 @@ theorem isPoincareStandard_of_antipodal_presentation
   exact isPoincareStandard_of_diffeomorph (e.symm.trans L.val)
     isPoincareStandard_projectiveThreeSpaceLift
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Topology.ProjectiveSpace
 
 theorem exists_antipodal_quotient_diffeomorph
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

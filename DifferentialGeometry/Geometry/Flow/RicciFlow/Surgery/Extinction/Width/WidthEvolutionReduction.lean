@@ -13,14 +13,14 @@ open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.ODE
 open Set Filter
 open scoped Topology ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Width
 
 open Surgery.Topology
 open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
-def HistoryWidthEventJumpFrontier (H : ObservedHistory.{u})
+def HistoryWidthEventJumpFrontier (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) : Prop :=
@@ -30,19 +30,19 @@ def HistoryWidthEventJumpFrontier (H : ObservedHistory.{u})
         ENNReal.ofReal (historyWidth H h0 terminal t))
         (𝓝[<] (historyStageTime H i.succ))
 
-def HistoryWidthIncrementFrontier (H : ObservedHistory.{u}) : Prop :=
+def HistoryWidthIncrementFrontier (H : EventData.ObservedHistory.{u}) : Prop :=
   (∀ (i : Fin H.eventCount)
       (p : ConnectedComponents (H.stage i.castSucc).Carrier)
       (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier),
       ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ ε > 0, ∃ δ > 0,
         ∀ h ∈ Ioo (0 : ℝ) δ, t + h < H.time i.succ →
-          (componentWidth (H.stage i.castSucc)
+          (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
               ((H.event i).incoming.flow.metric (t + h)) p hSC -
-            componentWidth (H.stage i.castSucc)
+            DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
               ((H.event i).incoming.flow.metric t) p hSC) / h ≤
             -2 * Real.pi - componentHalfScalar (H.stage i.castSucc)
               (H.event i).incoming.flow p t *
-              componentWidth (H.stage i.castSucc)
+              DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage i.castSucc)
                 ((H.event i).incoming.flow.metric t) p hSC + ε) ∧
   (∀ (hfin : H.time (Fin.last H.eventCount) < H.horizon)
       (p : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -50,25 +50,25 @@ def HistoryWidthIncrementFrontier (H : ObservedHistory.{u}) : Prop :=
         ((H.stage (Fin.last H.eventCount)).component p).Carrier),
       ∀ t ∈ Ico (H.time (Fin.last H.eventCount)) H.horizon, ∀ ε > 0, ∃ δ > 0,
         ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ H.horizon →
-          (componentWidth (H.stage (Fin.last H.eventCount))
+          (DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
               ((H.finalSlab hfin).flow.metric (t + h)) p hSC -
-            componentWidth (H.stage (Fin.last H.eventCount))
+            DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
               ((H.finalSlab hfin).flow.metric t) p hSC) / h ≤
             -2 * Real.pi - componentHalfScalar (H.stage (Fin.last H.eventCount))
               (H.finalSlab hfin).flow p t *
-              componentWidth (H.stage (Fin.last H.eventCount))
+              DifferentialGeometry.Geometry.MinimalSurface.Width.componentWidth (H.stage (Fin.last H.eventCount))
                 ((H.finalSlab hfin).flow.metric t) p hSC + ε)
 
-def HistoryWidthDiniFrontier (H : ObservedHistory.{u})
+def HistoryWidthDiniFrontier (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
     (c : ℝ) : Prop :=
   ∀ t ∈ Ico (0 : ℝ) H.horizon, t ∉ H.eventTimes →
-    UpperRightDiniLE (observedHistoryWidthValue H h0 terminal) t
-      (-2 * Real.pi + 3 * observedHistoryWidthValue H h0 terminal t / (4 * (t + c)))
+    UpperRightDiniLE (Families.observedHistoryWidthValue H h0 terminal) t
+      (-2 * Real.pi + 3 * Families.observedHistoryWidthValue H h0 terminal t / (4 * (t + c)))
 
-theorem historyWidthEventJumpFrontier_of_childComparison (H : ObservedHistory.{u})
+theorem historyWidthEventJumpFrontier_of_childComparison (H : EventData.ObservedHistory.{u})
     (parameters : CutoffParameters)
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
@@ -78,7 +78,7 @@ theorem historyWidthEventJumpFrontier_of_childComparison (H : ObservedHistory.{u
     HistoryWidthEventJumpFrontier H h0 terminal :=
   fun i => historyWidth_event_jump_of_childComparison H parameters cutoff h0 terminal i (hchild i)
 
-theorem historyWidthIncrementFrontier_of_rampDeformation (H : ObservedHistory.{u})
+theorem historyWidthIncrementFrontier_of_rampDeformation (H : EventData.ObservedHistory.{u})
     (hinc : ∀ (i : Fin H.eventCount)
       (p : ConnectedComponents (H.stage i.castSucc).Carrier)
       (_hSC : SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier),
@@ -91,22 +91,22 @@ theorem historyWidthIncrementFrontier_of_rampDeformation (H : ObservedHistory.{u
       ComponentInteriorRampDeformation (H.stage (Fin.last H.eventCount))
         (H.time (Fin.last H.eventCount)) H.horizon (H.finalSlab hfin).lt p) :
     HistoryWidthIncrementFrontier H :=
-  ⟨fun i p hSC => incoming_component_incrementBound_of_rampFamilyDeformation
+  ⟨fun i p hSC => Families.incoming_component_incrementBound_of_rampFamilyDeformation
       (H.event i).incoming p hSC (hinc i p hSC),
-    fun hfin p hSC => closed_component_incrementBound_of_rampFamilyDeformation
+    fun hfin p hSC => Families.closed_component_incrementBound_of_rampFamilyDeformation
       (H.finalSlab hfin) p hSC (hclosed hfin p hSC)⟩
 
-theorem historyWidthDiniFrontier_of_incrementFrontier (H : ObservedHistory.{u})
+theorem historyWidthDiniFrontier_of_incrementFrontier (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
-    {c : ℝ} (hc : 0 < c) (hscalar : HistoryScalarLowerBound H c)
+    {c : ℝ} (hc : 0 < c) (hscalar : Families.HistoryScalarLowerBound H c)
     (hincrement : HistoryWidthIncrementFrontier H) :
     HistoryWidthDiniFrontier H h0 terminal c :=
-  observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds H h0 terminal hc hscalar
+  Families.observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds H h0 terminal hc hscalar
     hincrement.1 hincrement.2
 
-theorem observedComparisonRecord_of_historyWidthFrontiers (H : ObservedHistory.{u})
+theorem observedComparisonRecord_of_historyWidthFrontiers (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -114,13 +114,13 @@ theorem observedComparisonRecord_of_historyWidthFrontiers (H : ObservedHistory.{
     (hinitial : historyWidth H h0 terminal (historyStageTime H 0) ≤ A)
     (hjump : HistoryWidthEventJumpFrontier H h0 terminal)
     (hdini : HistoryWidthDiniFrontier H h0 terminal c) :
-    Nonempty (ObservedComparisonRecord H c A) :=
-  observedComparisonRecord_of_historyWidth H h0 terminal hc hHpos hinitial
-    (fun t ht => observedHistoryWidthValue_not_event_continuousAt H h0 terminal t ht)
+    Nonempty (Families.ObservedComparisonRecord H c A) :=
+  Families.observedComparisonRecord_of_historyWidth H h0 terminal hc hHpos hinitial
+    (fun t ht => Families.observedHistoryWidthValue_not_event_continuousAt H h0 terminal t ht)
     (fun i _ => historyWidth_rightContinuousAt_event H h0 terminal i)
     hjump hdini
 
-theorem scalarComparisonHypotheses_of_historyWidthFrontiers (H : ObservedHistory.{u})
+theorem scalarComparisonHypotheses_of_historyWidthFrontiers (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -131,7 +131,7 @@ theorem scalarComparisonHypotheses_of_historyWidthFrontiers (H : ObservedHistory
   ⟨_, (observedComparisonRecord_of_historyWidthFrontiers H h0 terminal hc hHpos le_rfl
     hjump hdini).some.hypotheses⟩
 
-theorem scalarWeightedWidth_antitoneOn_of_historyWidthFrontiers (H : ObservedHistory.{u})
+theorem scalarWeightedWidth_antitoneOn_of_historyWidthFrontiers (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -144,22 +144,22 @@ theorem scalarWeightedWidth_antitoneOn_of_historyWidthFrontiers (H : ObservedHis
   exact ⟨W, scalarWeightedWidth_antitoneOn h⟩
 
 theorem observedComparisonRecord_of_childComparison_of_incrementFrontier
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+    (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
     {c A : ℝ} (hc : 0 < c) (hHpos : 0 < H.horizon)
-    (hscalar : HistoryScalarLowerBound H c)
+    (hscalar : Families.HistoryScalarLowerBound H c)
     (hinitial : historyWidth H h0 terminal (historyStageTime H 0) ≤ A)
     (hchild : ∀ i : Fin H.eventCount, ChildComparisonData (cutoff i))
     (hincrement : HistoryWidthIncrementFrontier H) :
-    Nonempty (ObservedComparisonRecord H c A) :=
+    Nonempty (Families.ObservedComparisonRecord H c A) :=
   observedComparisonRecord_of_historyWidthFrontiers H h0 terminal hc hHpos hinitial
     (historyWidthEventJumpFrontier_of_childComparison H parameters cutoff h0 terminal hchild)
     (historyWidthDiniFrontier_of_incrementFrontier H h0 terminal hc hscalar hincrement)
 
-theorem historyWidthEventJumpFrontier_of_eventCount_eq_zero (H : ObservedHistory.{u})
+theorem historyWidthEventJumpFrontier_of_eventCount_eq_zero (H : EventData.ObservedHistory.{u})
     (hcount : H.eventCount = 0)
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
@@ -167,27 +167,27 @@ theorem historyWidthEventJumpFrontier_of_eventCount_eq_zero (H : ObservedHistory
     HistoryWidthEventJumpFrontier H h0 terminal :=
   fun i => Fin.elim0 (hcount ▸ i)
 
-theorem historyWidthEventJumpFrontier_atZero (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (h0 : ∀ c : ConnectedComponents ((ObservedHistory.atZero P g).stage 0).Carrier,
-      SimplyConnectedSpace (((ObservedHistory.atZero P g).stage 0).component c).Carrier)
-    (terminal : ConnectedComponents ((ObservedHistory.atZero P g).stage
-      (Fin.last (ObservedHistory.atZero P g).eventCount)).Carrier) :
-    HistoryWidthEventJumpFrontier (ObservedHistory.atZero P g) h0 terminal :=
+theorem historyWidthEventJumpFrontier_atZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (h0 : ∀ c : ConnectedComponents ((EventData.ObservedHistory.atZero P g).stage 0).Carrier,
+      SimplyConnectedSpace (((EventData.ObservedHistory.atZero P g).stage 0).component c).Carrier)
+    (terminal : ConnectedComponents ((EventData.ObservedHistory.atZero P g).stage
+      (Fin.last (EventData.ObservedHistory.atZero P g).eventCount)).Carrier) :
+    HistoryWidthEventJumpFrontier (EventData.ObservedHistory.atZero P g) h0 terminal :=
   fun i => Fin.elim0 i
 
-theorem historyWidthIncrementFrontier_atZero (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    HistoryWidthIncrementFrontier (ObservedHistory.atZero P g) := by
+theorem historyWidthIncrementFrontier_atZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
+    HistoryWidthIncrementFrontier (EventData.ObservedHistory.atZero P g) := by
   refine ⟨fun i => Fin.elim0 i, ?_⟩
   intro hfin
   exact absurd hfin (lt_irrefl 0)
 
-theorem historyWidthDiniFrontier_atZero (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (h0 : ∀ c : ConnectedComponents ((ObservedHistory.atZero P g).stage 0).Carrier,
-      SimplyConnectedSpace (((ObservedHistory.atZero P g).stage 0).component c).Carrier)
-    (terminal : ConnectedComponents ((ObservedHistory.atZero P g).stage
-      (Fin.last (ObservedHistory.atZero P g).eventCount)).Carrier) (c : ℝ) :
-    HistoryWidthDiniFrontier (ObservedHistory.atZero P g) h0 terminal c := by
+theorem historyWidthDiniFrontier_atZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (h0 : ∀ c : ConnectedComponents ((EventData.ObservedHistory.atZero P g).stage 0).Carrier,
+      SimplyConnectedSpace (((EventData.ObservedHistory.atZero P g).stage 0).component c).Carrier)
+    (terminal : ConnectedComponents ((EventData.ObservedHistory.atZero P g).stage
+      (Fin.last (EventData.ObservedHistory.atZero P g).eventCount)).Carrier) (c : ℝ) :
+    HistoryWidthDiniFrontier (EventData.ObservedHistory.atZero P g) h0 terminal c := by
   intro t ht
   exact absurd ht.2 (not_lt_of_ge ht.1)
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Width

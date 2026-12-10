@@ -27,23 +27,20 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open Analysis.Laplacian.SmoothFChartResidualBilinearBound
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -86,48 +83,48 @@ private lemma memWkp_finsetSum
 omit [CompleteSpace E] in
 private lemma chartTransitionTransportCLM_memWkp
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) (k : ℕ)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (k : ℕ)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β))
     (hf : MemWkp (d := Module.finrank ℝ E) k 2
       (fun y => (f : EuclN → ℝ) y)
       (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) k 2
-      (fun y => ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q f :
+      (fun y => ((ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q f :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set d : ℕ := Module.finrank ℝ E with hd_def
-  set cM : M → ℝ := transportCoeffManifold (I := I) (M := M) r s β α P₀ Q
+  set cM : M → ℝ := ChartTransition.transportCoeffManifold (I := I) (M := M) r s β α P₀ Q
     with hcM_def
-  set cE : EuclN → ℝ := chartPushedRaw (I := I) (M := M) α cM with hcE_def
+  set cE : EuclN → ℝ := Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α cM with hcE_def
   set T : EuclN → ℝ := fun y => (f : EuclN → ℝ) y with hT_def
   set Tα : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hTα_def
   set Tβ : Set EuclN := chartTargetEuclid (I := I) (M := M) β with hTβ_def
   have hTα_open : IsOpen Tα := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hTβ_open : IsOpen Tβ := chartTargetEuclid_isOpen (I := I) (M := M) β
   have hcM_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ cM :=
-    contMDiff_transportCoeffManifold (I := I) (M := M) r s β α P₀ Q
+    ChartTransition.contMDiff_transportCoeffManifold (I := I) (M := M) r s β α P₀ Q
   have hcM_support_α : tsupport cM ⊆ (chartAt H α).source :=
-    tsupport_transportCoeffManifold_subset_sourceα (I := I) (M := M) r s β α P₀ Q
+    ChartTransition.tsupport_transportCoeffManifold_subset_sourceα (I := I) (M := M) r s β α P₀ Q
   have hcM_support_β : tsupport cM ⊆ (chartAt H β).source :=
-    tsupport_transportCoeffManifold_subset_sourceβ (I := I) (M := M) r s β α P₀ Q
+    ChartTransition.tsupport_transportCoeffManifold_subset_sourceβ (I := I) (M := M) r s β α P₀ Q
   set Kc : Set M := tsupport cM with hKc_def
   have hKc_compact : IsCompact Kc := (isClosed_tsupport cM).isCompact
   have hKc_in_α : Kc ⊆ (chartAt H α).source := hcM_support_α
   have hKc_in_β : Kc ⊆ (chartAt H β).source := hcM_support_β
   have hcE_smooth : ContDiff ℝ ∞ cE :=
-    Analysis.Laplacian.SmoothFChartResidualBilinearBound.chartPushedRaw_contDiff
+    Elliptic.Regularity.SmoothFChartResidual.chartPushedRaw_contDiff
       (I := I) (M := M) hcM_smooth hcM_support_α
   have hcE_smooth' : ContDiff ℝ (⊤ : ℕ∞) cE := hcE_smooth
   have hcE_compact : HasCompactSupport cE :=
-    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
+    Elliptic.Regularity.DiffChart.ResidualRegularity.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
       (I := I) (M := M) hcM_support_α
   obtain ⟨Ccoeff, _hCcoeff_nn, hCcoeff_bound⟩ :=
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
       (d := d) hcE_smooth' hcE_compact k
   have hcE_tsupp_subset :
       tsupport cE ⊆ (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' Kc :=
-    tsupport_chartPushedRaw_subset_chartImage (I := I) (M := M) α hcM_support_α
+    EigenvectorWeakSolution.Cutoff.tsupport_chartPushedRaw_subset_chartImage (I := I) (M := M) α hcM_support_α
   obtain ⟨Ωαβ, Ωβα, hΩαβ_open, hΩβα_open, hΩαβ_subset_target,
     hΩβα_subset_target, _hΩαβ_overlap, _hΩβα_overlap, hKc_image_in_Ωαβ, Φ,
     hΦ_eq, _hΦ_inv_eq⟩ :=
@@ -136,7 +133,7 @@ private lemma chartTransitionTransportCLM_memWkp
   set KEα : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' Kc with hKEα_def
   have hKEα_compact : IsCompact KEα :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKc_compact hKc_in_α
+    Sobolev.Tools.chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKc_compact hKc_in_α
   have hKEα_in_Ωαβ : KEα ⊆ Ωαβ := hKc_image_in_Ωαβ
   have hcE_tsupp_Ωαβ : tsupport cE ⊆ Ωαβ := hcE_tsupp_subset.trans hKEα_in_Ωαβ
   set KEβ : Set EuclN := Φ.toFun '' KEα with hKEβ_def
@@ -195,13 +192,13 @@ private lemma chartTransitionTransportCLM_memWkp
   have hw_memWkp_Tα : MemWkp (d := d) k 2 w Tα :=
     MemWkp.extend_zero (d := d) (by norm_num)
       hΩαβ_open hTα_open hΩαβ_subset_target hw_memWkp_Ωαβ hw_support_Ωαβ hw_compact
-  have h_coeFn : (fun y => ((chartTransitionTransportCLM
+  have h_coeFn : (fun y => ((ChartTransition.chartTransitionTransportCLM
         (I := I) (M := M) r s β α P₀ Q f :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict Tα]
       (fun y => cE y *
         (f : EuclN → ℝ) (chartTransitionEuclid (I := I) (M := M) α β y)) :=
-    chartTransitionTransportCLM_coeFn_aeEq
+    ChartTransition.chartTransitionTransportCLM_coeFn_aeEq
       (I := I) (M := M) r s β α P₀ Q f
   have h_pointwise : (fun y => cE y *
         (f : EuclN → ℝ) (chartTransitionEuclid (I := I) (M := M) α β y)) = w := by
@@ -221,7 +218,7 @@ private lemma chartTransitionTransportCLM_memWkp
           (f : EuclN → ℝ) (Φ.toFun y) := by
         simp only [hv_def, hT_def, hχ_Φy, one_mul]
       simp only [hw_def, hT_eq, hv_Φy]
-  have h_ae : (fun y => ((chartTransitionTransportCLM
+  have h_ae : (fun y => ((ChartTransition.chartTransitionTransportCLM
         (I := I) (M := M) r s β α P₀ Q f :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict Tα] w := by
@@ -233,10 +230,10 @@ omit [CompleteSpace E] in
 theorem tensorL2ChartComponentCutoff_memWkp_of_pou
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) (k : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (k : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) k 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) k 2
@@ -251,34 +248,34 @@ theorem tensorL2ChartComponentCutoff_memWkp_of_pou
         (I := I) (M := M) g r s u α P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict Tα]
-      (fun y => ∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ∑ Q : TensorCompIdx (E := E) r s,
-          ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-              (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
+      (fun y => ∑ β ∈ ChartTransition.transportChartCenters (I := I) (M := M) α,
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          ((ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
+              (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) :=
-    tensorL2ChartComponentCutoff_ae_eq_pou_transport_sum
+    ChartTransition.tensorL2ChartComponentCutoff_ae_eq_pou_transport_sum
       (I := I) (M := M) g r s u α P₀
   refine (MemWkp_congr_ae (d := d) (by norm_num) hTα_open h_decomp).mpr ?_
   refine memWkp_finsetSum (d := d) (by norm_num) hTα_open
-    (transportChartCenters (I := I) (M := M) α)
-    (fun β y => ∑ Q : TensorCompIdx (E := E) r s,
-      ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-          (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
+    (ChartTransition.transportChartCenters (I := I) (M := M) α)
+    (fun β y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+      ((ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
+          (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
     (fun β _ => ?_)
   refine memWkp_finsetSum (d := d) (by norm_num) hTα_open
-    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+    (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
     (fun Q y =>
-      ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-          (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
+      ((ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
+          (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
     (fun Q _ => ?_)
   exact chartTransitionTransportCLM_memWkp (I := I) (M := M) r s β α P₀ Q k
-    (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) (h_pou β Q)
+    (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u β Q) (h_pou β Q)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound
 
 end

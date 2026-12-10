@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +39,7 @@ theorem one_le_scaledSplittingRank (P : BoundaryCollarWithProductOrSeparation W 
     1 ≤ @scaledSplittingRank.{u, 0} W.Carrier (inducedMetricSpace g) ρ hρ βs
       ((P.cusp.collar i).toFun q₀) := by
   have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
-  exact @le_splittingRank.{u, 0} W.Carrier
+  exact @DifferentialGeometry.Geometry.Metric.Approximation.le_splittingRank.{u, 0} W.Carrier
     ((inducedMetricSpace g).rescale (ρ ((P.cusp.collar i).toFun q₀))⁻¹ (inv_pos.mpr (hρ _)))
     ((P.cusp.collar i).toFun q₀) βs 3 1 (by norm_num)
     (P.adapted i (βs 1) γ L (ρ ((P.cusp.collar i).toFun q₀)) q₀ (hρ _) hβ hβγ hγ1 hL hδβ hεβ

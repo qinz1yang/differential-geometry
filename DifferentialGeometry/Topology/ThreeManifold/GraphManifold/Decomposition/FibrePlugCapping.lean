@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -56,7 +56,7 @@ theorem exists_fibrePlugCapping :
     E.exists_boundedSplitSignedTube j true h hlin
   have hboundary : W.model.boundary W.Carrier =
       (E.toTorus.external.shrink hδ hδ1).image := by
-    rw [BoundaryTori.shrink_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.shrink_image]
     exact E.toTorus.external_exhausted
   have havoid (r : Fin E.toTorus.externalCount) :
       Disjoint ((E.toTorus.external.shrink hδ hδ1).collar r).target d.target :=

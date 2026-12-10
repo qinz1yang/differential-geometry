@@ -14,7 +14,6 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Set
 open scoped Manifold ContDiff
 
@@ -32,7 +31,7 @@ theorem canonical_strict_of_slabs {K : RetainedCoreHistory.{u}} {ε C1s C2s qs :
     (hbirth : K.time (K.toHistory.activeStage t) < (t : ℝ)) :
     ∀ x : (K.toHistory.stageAt t).Carrier,
       qs < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         (K.toHistory.stageMetric (K.toHistory.activeStage t) t) ε C1s C2s x,
         W.capTubeHasNeckChart ε := by
   have hdom := K.toHistory.activeStage_mem t
@@ -42,15 +41,15 @@ theorem canonical_strict_of_slabs {K : RetainedCoreHistory.{u}} {ε C1s C2s qs :
   | last =>
     have hfinal : K.time (Fin.last K.eventCount) < K.horizon := hbirth.trans htop
     intro x hx
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at hx ⊢
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at hx ⊢
     exact hfin hfinal x t ⟨hbirth, htop⟩ hx
   | cast i =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
     intro x hx
-    rw [ObservedHistory.stageMetric_castSucc_apply] at hx ⊢
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hx ⊢
     exact hev i x t ⟨hbirth, hdom.2⟩ hx
 
-theorem canonical_native_overlap {A : ObservedHistory.{u}} {K : RetainedCoreHistory.{u}}
+theorem canonical_native_overlap {A : EventData.ObservedHistory.{u}} {K : RetainedCoreHistory.{u}}
     {tA : Icc (0 : ℝ) A.horizon} {tK : Icc (0 : ℝ) K.horizon}
     (hstage : A.stageAt tA = K.toHistory.stageAt tK)
     (hmetric : HEq (A.stageMetric (A.activeStage tA) tA)
@@ -61,17 +60,17 @@ theorem canonical_native_overlap {A : ObservedHistory.{u}} {K : RetainedCoreHist
     (hBirth : K.time (K.toHistory.activeStage tK) = (tK : ℝ) → K.toHistory.activeStage tK ≠ 0 →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
       Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage tK)) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
         ε Cbirth (max Cbirth Cgrad) y, W.capTubeHasNeckChart ε)
     (hStrict : K.time (K.toHistory.activeStage tK) < (tK : ℝ) →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
       qs < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage tK) tK) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         (K.toHistory.stageMetric (K.toHistory.activeStage tK) tK) ε C1s C2s y,
         W.capTubeHasNeckChart ε) :
     ∀ x : (A.stageAt tA).Carrier,
       Qall < metricScalarAt (A.stageMetric (A.activeStage tA) tA) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.stageMetric (A.activeStage tA) tA)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (A.stageMetric (A.activeStage tA) tA)
         ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x, W.capTubeHasNeckChart ε := by
   have hBirthAll : Qbirth ≤ Qall := by
     rw [hQall]
@@ -117,13 +116,13 @@ theorem closed_of_native_overlap (J K : RetainedCoreHistory.{u}) (b : ℝ)
       K.time (K.toHistory.activeStage tK) = (tK : ℝ) → K.toHistory.activeStage tK ≠ 0 →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage tK)) y →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
           ε Cbirth (max Cbirth Cgrad) y, W.capTubeHasNeckChart ε)
     (hStrict : ∀ tK : Icc (0 : ℝ) K.horizon, (tK : ℝ) < K.horizon →
       K.time (K.toHistory.activeStage tK) < (tK : ℝ) →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
         qs < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage tK) tK) y →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           (K.toHistory.stageMetric (K.toHistory.activeStage tK) tK) ε C1s C2s y,
           W.capTubeHasNeckChart ε)
     (hshift : ∀ T : Icc (0 : ℝ) J.horizon, (T : ℝ) < J.horizon →
@@ -137,7 +136,7 @@ theorem closed_of_native_overlap (J K : RetainedCoreHistory.{u}) (b : ℝ)
         ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
           Qall < metricScalarAt
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x,
             W.capTubeHasNeckChart ε := by
@@ -154,7 +153,7 @@ theorem closed_of_native_slabs (J K : RetainedCoreHistory.{u}) (b : ℝ)
       K.time (K.toHistory.activeStage tK) = (tK : ℝ) → K.toHistory.activeStage tK ≠ 0 →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage tK)) y →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
           ε Cbirth (max Cbirth Cgrad) y, W.capTubeHasNeckChart ε)
     (hev : ∀ j : Fin K.eventCount,
       (K.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qs (K.time j.succ))
@@ -172,7 +171,7 @@ theorem closed_of_native_slabs (J K : RetainedCoreHistory.{u}) (b : ℝ)
         ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
           Qall < metricScalarAt
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x,
             W.capTubeHasNeckChart ε :=

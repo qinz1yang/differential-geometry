@@ -16,7 +16,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def sphInnerRadial (p : ℕ) (a b τ x : ℝ) : ℝ :=
   (1 - Analysis.Parabolic.Energy.timeCutoff a b x) * x ^ p / 2 + Analysis.Parabolic.Energy.timeCutoff a b x * (3 / 2 + compactProfileSlope * sphCanonF τ x)
@@ -192,4 +192,4 @@ theorem sphCirc_deriv_eq {a z : ℂ} :
   rw [sphRayDir]
   ring
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

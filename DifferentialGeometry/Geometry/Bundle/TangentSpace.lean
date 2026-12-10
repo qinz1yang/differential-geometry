@@ -85,7 +85,7 @@ theorem tangentLinearMapOfModel_toModel
   apply tangentLinearMapToModel_injective
   rw [tangentLinearMapToModel_ofModel]
 
-theorem ModelWithCorners.hasMFDerivAt_model (I : ModelWithCorners 𝕜 E H) {x : H} :
+theorem Geometry.Bundle.ModelWithCorners.hasMFDerivAt_model (I : ModelWithCorners 𝕜 E H) {x : H} :
     HasMFDerivAt I 𝓘(𝕜, E) I x
       (tangentLinearMapOfModel (I := I) (I' := 𝓘(𝕜, E))
         (x := x) (y := I x) (ContinuousLinearMap.id 𝕜 E)) := by
@@ -93,7 +93,7 @@ theorem ModelWithCorners.hasMFDerivAt_model (I : ModelWithCorners 𝕜 E H) {x :
   exact (hasFDerivWithinAt_id (𝕜 := 𝕜) (I x) _).congr'
     I.rightInvOn (Set.mem_range_self x)
 
-theorem ModelWithCorners.hasMFDerivWithinAt_model
+theorem Geometry.Bundle.ModelWithCorners.hasMFDerivWithinAt_model
     (I : ModelWithCorners 𝕜 E H) {s : Set H} {x : H} :
     HasMFDerivWithinAt I 𝓘(𝕜, E) I s x
       (tangentLinearMapOfModel (I := I) (I' := 𝓘(𝕜, E))
@@ -139,7 +139,7 @@ theorem modelLinearMapToTangent_toSpanSingleton
         ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(𝕜, E')) y).symm w) := by
   rfl
 
-theorem HasFDerivAt.hasMFDerivAt_model
+theorem Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {f : E → E'} {x : E} {A : E →L[𝕜] E'}
     (h : HasFDerivAt f A x) :

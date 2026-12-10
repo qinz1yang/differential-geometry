@@ -11,10 +11,10 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry Manifold Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u v
 
@@ -33,10 +33,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ F] in
 theorem localPullInner_pullbackMetricCross_symm_comp (g : SmoothRiemannianMetric J N)
     (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X) :
-    localPullInner (I := I') (J := I) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) x =
+    localPullInner (I := I') (J := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) x =
       localPullInner (I := I') (J := J) g f x := by
   ext a b
-  rw [localPullInner_apply, localPullInner_apply, Diffeomorph.pullbackMetricCross_inner,
+  rw [localPullInner_apply, localPullInner_apply, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     Diffeomorph.mfderiv_comp_symm, Diffeomorph.mfderiv_comp_symm]
   have hx : ψ ((ψ.symm ∘ f) x) = f x := by simp
   rw [hx]
@@ -56,14 +56,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [SigmaCompactSpace M₀] [T2Space M] [SigmaCompactSpace M] in
 theorem paramDensity_pullbackMetricCross (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (f : E → M) :
-    paramDensity (I := I₀) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) =
+    paramDensity (I := I₀) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) =
       paramDensity (I := I) g f := by
   funext w
-  have hG : paramGramMatrix (I := I₀) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) w =
+  have hG : paramGramMatrix (I := I₀) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) w =
       paramGramMatrix (I := I) g f w := by
     ext i j
     have h := congrArg (fun L : TangentSpace 𝓘(ℝ, E) w →L[ℝ] TangentSpace 𝓘(ℝ, E) w →L[ℝ] ℝ =>
-      L (Tensor.Coordinates.chartModelBasis E i) (Tensor.Coordinates.chartModelBasis E j))
+      L (Multilinear.Coordinates.chartModelBasis E i) (Multilinear.Coordinates.chartModelBasis E j))
       (localPullInner_pullbackMetricCross_symm_comp (I' := 𝓘(ℝ, E)) g ψ f w)
     rw [paramGramMatrix_apply, paramGramMatrix_apply]
     exact h
@@ -71,4 +71,4 @@ theorem paramDensity_pullbackMetricCross (g : SmoothRiemannianMetric I M)
 
 end Volume
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

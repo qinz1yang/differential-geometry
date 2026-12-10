@@ -18,16 +18,14 @@ noncomputable section
 
 universe uE
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 open Set
-open Bundle Manifold
+open _root_.Bundle Manifold
 open scoped ContDiff Manifold BigOperators
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -100,15 +98,15 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
     (hcomp : ∀ slots : Fin (2 + a) → Fin (Module.finrank Real E),
       |iterCovComp (I := 𝓘(Real, E)) (M := V)
           (fun i _ ↦ (stdOrthonormalBasis Real E).toBasis i)
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
+          (fun y ↦ Coordinates.Connection.christoffelSymbolInFrame
             (Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i)
             (constantBasis_isLocalFrameOn V
               (stdOrthonormalBasis Real E).toBasis) y)
           (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
+            (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) G -
+              MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i))
           a z slots| ≤ B) :
     metricDerivNorm (I := 𝓘(Real, E)) a G g g z ≤
@@ -130,14 +128,14 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
     have h := (stdOrthonormalBasis Real E).inner_eq_ite i j
     with_unfolding_all
       exact h
-  have hinv0 : Tensor0SBundle.MetricInverseInBasis
+  have hinv0 : TensorInner.Cotangent.MetricInverseInBasis
       (I := 𝓘(Real, E)) g0 z e
-      (Tensor0SBundle.identityInvMetric
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real E))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := 𝓘(Real, E)) g0 e hON0
     with_unfolding_all
-      change Tensor0SBundle.MetricInverseInBasis
+      change TensorInner.Cotangent.MetricInverseInBasis
         (I := modelWithCornersSelf Real E) g0 z e
           (fun i j => if i = j then 1 else 0)
     exact h
@@ -153,46 +151,46 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
     rw [hg0]
     exact hequiv v
   obtain ⟨b, hbON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := 𝓘(Real, E)) g z
-  have hbinv : Tensor0SBundle.MetricInverseInBasis
+  have hbinv : TensorInner.Cotangent.MetricInverseInBasis
       (I := 𝓘(Real, E)) g z b
-      (Tensor0SBundle.identityInvMetric
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace 𝓘(Real, E) z)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := 𝓘(Real, E)) g b hbON
     with_unfolding_all
-      change Tensor0SBundle.MetricInverseInBasis
+      change TensorInner.Cotangent.MetricInverseInBasis
         (I := modelWithCornersSelf Real E) g z b
           (fun i j => if i = j then 1 else 0)
     exact h
-  rw [metricDerivNorm_eq_iterCov (I := 𝓘(Real, E)) G g g a b hbinv]
-  apply Tensor0SBundle.sqrt_normSq0S_le_of_metric_equiv_of_component_bound
+  rw [DerivativeNorm.metricDerivNorm_eq_iterCov (I := 𝓘(Real, E)) G g g a b hbinv]
+  apply TensorInner.Estimates.sqrt_normSq0S_le_of_metric_equiv_of_component_bound
     (I := 𝓘(Real, E)) g0 g z (2 + a) e hinv0
       (C := C) (B := B) hC hequiv' _ hB
   intro slots
   with_unfolding_all
     change
       |iterCov (I := modelWithCornersSelf Real E) g 2
-        (Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real E) G -
-          Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real E) g)
+        (MetricCompatibility.Tensor.metricTensorField (I := modelWithCornersSelf Real E) G -
+          MetricCompatibility.Tensor.metricTensorField (I := modelWithCornersSelf Real E) g)
         a z (fun q ↦ e (slots q))| ≤ B
   have ht := Geometry.Metric.Convergence.iterCovComp_eq_iterCov (I := 𝓘(Real, E)) g
-    (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-      Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
+    (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) G -
+      MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) g)
     frame hframe isOpen_univ a (Set.mem_univ z) slots
   have ht' :
       iterCovComp (I := 𝓘(Real, E)) frame
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
+          (fun y ↦ Coordinates.Connection.christoffelSymbolInFrame
             (Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g) frame hframe y)
           (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g) frame)
+            (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) G -
+              MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) g) frame)
           a z slots =
         iterCov (I := 𝓘(Real, E)) g 2
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
+          (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) G -
+            MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) g)
           a z (fun q ↦ e (slots q)) := by
     have htuple : frameTuple (I := modelWithCornersSelf Real E) frame z slots =
         fun q ↦ e (slots q) := by
@@ -203,16 +201,16 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
     exact ht
   calc
     |iterCov (I := 𝓘(Real, E)) g 2
-        (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-          Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
+        (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) G -
+          MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) g)
         a z (fun q ↦ e (slots q))| =
         |iterCovComp (I := 𝓘(Real, E)) frame
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
+          (fun y ↦ Coordinates.Connection.christoffelSymbolInFrame
             (Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g) frame hframe y)
           (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g) frame)
+            (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) G -
+              MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) g) frame)
           a z slots| := congrArg abs ht'.symm
     _ ≤ B := by simpa only [e, frame, hframe] using hcomp slots
 
@@ -227,15 +225,15 @@ theorem metricDerivNorm_le_of_iterCovComp_le
     (hcomp : ∀ slots : Fin (2 + a) → Fin (Module.finrank Real E),
       |iterCovComp (I := 𝓘(Real, E)) (M := V)
           (fun i _ ↦ (stdOrthonormalBasis Real E).toBasis i)
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
+          (fun y ↦ Coordinates.Connection.christoffelSymbolInFrame
             (Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i)
             (constantBasis_isLocalFrameOn V
               (stdOrthonormalBasis Real E).toBasis) y)
           (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
+            (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) G -
+              MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i))
           a z slots| ≤ B) :
     metricDerivNorm (I := 𝓘(Real, E)) a G g g z ≤
@@ -257,7 +255,7 @@ theorem metric_iterCovComp_mdifferentiableAt
     (hQcd : ContDiffOn Real (∞ : WithTop ℕ∞) Q V)
     (hBco : ∀ z : E, z ∈ V → IsCoercive (B z)) :
     let Gamma := fun z i j m ↦ e.coord m
-      (MetricKoszul.raisedKoszulOp (B z) (fderiv Real B z)
+      (Geodesic.Equation.MetricSpray.raisedKoszulOp (B z) (fderiv Real B z)
         (e i) (e j))
     let base := fun z (slots : Fin 2 → Fin (Module.finrank Real E)) ↦
       (Q z - B z) (e (slots 0)) (e (slots 1))
@@ -268,13 +266,13 @@ theorem metric_iterCovComp_mdifferentiableAt
             (fun i _ ↦ e i) Gamma base q y slots) (z : E) := by
   dsimp only
   let : NormedAddCommGroup (E →L[Real] E →L[Real] E) :=
-    MetricKoszul.sprayVecBilinNormedGroup
+    Geodesic.Equation.sprayVecBilinNormedGroup
   let : NormedSpace Real (E →L[Real] E →L[Real] E) :=
-    MetricKoszul.sprayVecBilinNormedSpace
+    Geodesic.Equation.sprayVecBilinNormedSpace
   let raised : E → E →L[Real] E →L[Real] E := fun z =>
-    MetricKoszul.raisedKoszulOp (B z) (fderiv Real B z)
+    Geodesic.Equation.MetricSpray.raisedKoszulOp (B z) (fderiv Real B z)
   have hraised : ContDiffOn Real (∞ : WithTop ℕ∞) raised V := by
-    have hraw := MetricKoszul.raisedOp_smooth V.2 hBcd hBco
+    have hraw := Geodesic.Equation.raisedOp_smooth V.2 hBcd hBco
     with_unfolding_all
       exact hraw
   have hchr : ∀ d i j : Fin (Module.finrank Real E),
@@ -304,5 +302,5 @@ theorem metric_iterCovComp_mdifferentiableAt
     (fun z s => (Q z - B z) (e (s 0)) (e (s 1)))
     hframe hchr hbase z.2 q slots
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

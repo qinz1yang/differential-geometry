@@ -122,8 +122,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -281,7 +281,7 @@ private def upperWindowMetric : SmoothRiemannianMetric halfCollarModel cuspWindo
     (fun q : cuspWindow => cuspTruncationUpperCollar.{u} q.val)
     upperWindow_smooth.{u} upperWindow_immersion.{u}
 
-private def upperWindowTensor : Tensor0SField (I := halfCollarModel)
+private def upperWindowTensor : TensorField.Coordinates.Field.Tensor0SField (I := halfCollarModel)
     (M := cuspWindow) ∞ 2 :=
   metricTensorField upperWindowMetric.{u} -
     metricTensorField (standardHyperbolicCusp.metric.restrictOpen cuspWindow)
@@ -330,15 +330,15 @@ private theorem compactWindow_contains (p : CuspHalfSpace) (hp : p ∈ cuspDomai
     exact max_eq_left p.2.property
 
 private theorem upperError_bound : ∃ C : ℝ, 0 < C ∧ ∀ p ∈ cuspDomain,
-    tensor0SFiberNorm standardHyperbolicCusp.metric p 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm standardHyperbolicCusp.metric p 2
       (cuspMetricError (W := annulusCircleCarrier.{u}) cuspTruncationMetric.{u}
         standardHyperbolicCusp cuspTruncationUpperCollar.{u} p) ≤ C := by
-  obtain ⟨C, hC, hb⟩ := DifferentialGeometry.Geometry.Tensor.exists_pos_bound_norm_on_compact
+  obtain ⟨C, hC, hb⟩ := DifferentialGeometry.Geometry.Metric.Tensor.exists_pos_bound_norm_on_compact
     (standardHyperbolicCusp.metric.restrictOpen cuspWindow) upperWindowTensor.{u}
     (isCompact_range compactWindowMap_continuous)
   refine ⟨C, hC, fun p hp => ?_⟩
   have hh := hb ⟨p, window_subset p hp⟩ (compactWindow_contains p hp)
-  rw [normSq0S_restrictOpen_apply, upperWindowTensor_error.{u}] at hh
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply, upperWindowTensor_error.{u}] at hh
   exact hh
 
 private theorem upperCollar_boundary_image :

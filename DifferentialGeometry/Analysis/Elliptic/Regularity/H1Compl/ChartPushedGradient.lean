@@ -15,21 +15,17 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace H1ComplGradientChartBridge
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.H1ComplToLpChartBridge
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -45,7 +41,7 @@ noncomputable def chartPushedPartial
     (j : Fin (Module.finrank ℝ E)) (v : SmoothScalar g) : EuclN → ℝ :=
   fun y =>
     (fderiv ℝ (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed (I := I) (M := M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v.toFun) y)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α v.toFun) y)
       (EuclideanSpace.single j 1)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -54,7 +50,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     (j : Fin (Module.finrank ℝ E)) (v : SmoothScalar g) (y : EuclN) :
     chartPushedPartial (I := I) (M := M) g α j v y =
       (fderiv ℝ (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v.toFun) y)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α v.toFun) y)
         (EuclideanSpace.single j 1) := rfl
 
 noncomputable def chartPushedPartialLp
@@ -207,9 +203,9 @@ theorem cauchy_eLpNorm_diff_chartPushedPartial_with_extension
   rw [hε_eq]
   exact (ENNReal.ofReal_lt_ofReal_iff hε_real_pos).mpr h_norm
 
-end H1ComplGradientChartBridge
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
 
 end

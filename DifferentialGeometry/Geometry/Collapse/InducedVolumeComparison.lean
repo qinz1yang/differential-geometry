@@ -46,8 +46,8 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Consequences
 
@@ -61,7 +61,6 @@ end Consequences
 
 namespace Geometry.Collapse
 
-open Geometry.Riemannian
 
 section CurvatureScale
 

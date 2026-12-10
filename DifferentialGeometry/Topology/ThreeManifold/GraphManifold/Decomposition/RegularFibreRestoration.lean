@@ -13,8 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -35,7 +35,7 @@ instance restorationSolid_nonempty (O : ManifoldOrientation (𝓡∂ 3) solidSet
 
 def regularFibreRestorationBoundary
     (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
-    BoundaryTori (regularFibreRestorationSolid O) 1 where
+    Geometrization.GraphPresentation.BoundaryTori (regularFibreRestorationSolid O) 1 where
   collar j := solidCollar.{u} 1
   source_eq j := rfl
   boundary_zero j t := by
@@ -189,7 +189,7 @@ theorem regularFibreRestorationFill_bijective_mfderiv (x : solidSet.{u}) :
     (restorationFill_source M φ h3 x)).bijective.comp hs
 
 variable (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-variable (Γ : BoundaryTori K 1) (hK : K.kind = .withBoundary)
+variable (Γ : Geometrization.GraphPresentation.BoundaryTori K 1) (hK : K.kind = .withBoundary)
 variable (hι : IsSmoothEmbedding K.model (𝓡 3) ∞ ι)
 variable (hr : range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
 variable (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
@@ -278,7 +278,7 @@ private theorem restorationSolid_orientation_exists :
     (regularFibreRestorationFill_bijective_mfderiv M φ h3) M.orientation
 
 private theorem restorationSigned_mem (p : Torus × ℝ) (hp : p ∈ signedCollarSource) :
-    p ∈ (CircleFibration.fibreExcisionPolar.trans φ).source := by
+    p ∈ (Geometrization.GraphPresentation.CircleFibration.fibreExcisionPolar.trans φ).source := by
   have hs : -1 < p.2 ∧ p.2 < 1 := hp
   refine ⟨by change -2 < p.2; linarith, h3 ?_⟩
   change ‖(1 + p.2 / 2) • (p.1.1 : ℂ)‖ ≤ 3
@@ -287,13 +287,13 @@ private theorem restorationSigned_mem (p : Torus × ℝ) (hp : p ∈ signedColla
 
 def regularFibreRestorationSignedTube :
     PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) M.Carrier ∞ :=
-  PartialDiffeomorph.restrict (CircleFibration.fibreExcisionPolar.trans φ)
+  PartialDiffeomorph.restrict (Geometrization.GraphPresentation.CircleFibration.fibreExcisionPolar.trans φ)
     signedCollarSource isOpen_signedCollarSource
 
 theorem regularFibreRestorationSignedTube_source :
     (regularFibreRestorationSignedTube M φ).source = signedCollarSource := by
   ext p
-  change (p ∈ (CircleFibration.fibreExcisionPolar.trans φ).source ∧
+  change (p ∈ (Geometrization.GraphPresentation.CircleFibration.fibreExcisionPolar.trans φ).source ∧
     p ∈ signedCollarSource) ↔ p ∈ signedCollarSource
   exact ⟨And.right, fun hp => ⟨restorationSigned_mem M φ h3 p hp, hp⟩⟩
 
@@ -567,7 +567,7 @@ private theorem restoration_complete :
   have hbP : S.model.boundary S.Carrier = ⋃ j, P.gluing.block j := by
     have he : (boundaryPortRemaining V K rfl hK (n := 0) Γ).image = ∅ := by
       ext x
-      simp only [BoundaryTori.image, iUnion_of_empty, mem_empty_iff_false]
+      simp only [Geometrization.GraphPresentation.BoundaryTori.image, iUnion_of_empty, mem_empty_iff_false]
     have h := boundaryPortPairing_boundary V K rfl hK E Γ
       (Diffeomorph.refl torusModel Torus ∞) hrev (regularFibreRestorationBoundary_exhausted O) hb
     rw [he, union_empty] at h
@@ -704,7 +704,7 @@ private theorem restoration_complete :
 include hι hr hΓ hb hbij hO in
 omit [Nonempty K.Carrier] hbij in
 theorem exists_regularFibreRestoration :
-    letI : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
+    letI : Nonempty K.Carrier := ⟨Γ.collar 0 (DehnFilling.torusBase, halfZero)⟩
     ∃ O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3,
     let V := regularFibreRestorationSolid O
     let E := regularFibreRestorationBoundary O
@@ -721,7 +721,7 @@ theorem exists_regularFibreRestoration :
       (∀ x : solidSet.{u}, e (ρ (P.quotientMap (Sum.inl x))) =
         regularFibreRestorationFill M φ x) ∧
       (∀ x : K.Carrier, e (ρ (P.quotientMap (Sum.inr x))) = ι x) := by
-  let : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
+  let : Nonempty K.Carrier := ⟨Γ.collar 0 (DehnFilling.torusBase, halfZero)⟩
   obtain ⟨O, hrev, hwhole⟩ := restoration_complete M φ h3 K ι Γ hK hι hr hΓ hb hO
   exact ⟨O, hrev, hwhole.2⟩
 

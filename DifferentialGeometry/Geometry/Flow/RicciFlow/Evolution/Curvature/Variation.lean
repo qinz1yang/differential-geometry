@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.C
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -14,8 +12,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle Set
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle Set
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,7 +26,7 @@ variable [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 def rm04VarRHS
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x₀ : M)
     (nabla2Ric :
       Real → M → CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E →
@@ -43,7 +41,7 @@ def rm04VarRHS
           t x₀ (m 1) p (m 0) (m 2)) *
         metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀)
           t x₀ (m 3) p +
-      DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt
           (I := I) (S.connection t) x₀ (m 0) (m 1) (m 2) p *
         ((-2 : Real) *
           ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀)
@@ -52,8 +50,8 @@ def rm04VarRHS
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem riemann_covariant_variation_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt :
@@ -85,7 +83,7 @@ theorem riemann_covariant_variation_of_solution
     (hcurv : ∀ s, s ∈ D.carrier →
       DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureCoordAt
         (I := I) (S.connection s) x₀)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real ↦ solutionCurvatureComponents (I := I) S x₀ s x₀ m)
@@ -141,7 +139,7 @@ theorem riemann_covariant_variation_of_solution
         filter_upwards [hu.mem_nhds hx] with y hy
         exact hRhs s hy i j k
     exact (hmix i j k s hs x hx V).congr_deriv
-      (deriv_congr_nhds (I := I) V hEq)
+      (MetricCompatibility.deriv_congr_nhds (I := I) V hEq)
   have hmetricFrame :
       MetricFrameTimeRegularityInFrameOnLocal
         (I := I) S D (coordInv (I := I) S x₀) gInvDt frame u :=
@@ -238,7 +236,7 @@ theorem riemann_covariant_variation_of_solution
               by
                 filter_upwards [hu.mem_nhds hx₀] with y hy
                 exact (hRhs (t : Real) hy i j k).symm
-            rw [deriv_congr_nhds
+            rw [MetricCompatibility.deriv_congr_nhds
               (I := I) (coordinateFrameAt (I := I) x₀ d x₀) hEq]
             simp_rw [← hRhs (t : Real) hx₀]
       _ = _ := hgamma d k i j

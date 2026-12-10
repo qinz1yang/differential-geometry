@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficient
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
 @[expose] public section
 
 noncomputable section
@@ -15,14 +17,14 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -48,7 +50,7 @@ private theorem integral_mul_add_mul_chartPullback_eq_integral
     {Ω : Set EuStd} (hΩt : Ω ⊆ Sobolev.Chart.chartTargetEuclid (I := I_hs) α)
     (hψs : Function.support ψ ⊆ Ω) (hφs : Function.support φ ⊆ Ω) :
     (∫ x, U x * (chartPullback I_hs α ψ x + c x * chartPullback I_hs α φ x)
-      ∂riemannianVolumeMeasure (I := I_hs) (M := M) g) =
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) g) =
       ∫ z in Ω, chartDensityOnE (I := I_hs) g α ((toEuclidean (E := EuN)).symm z) *
         U ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) *
           (ψ z + c ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) * φ z) := by
@@ -70,7 +72,7 @@ private theorem integral_mul_add_mul_chartPullback_eq_integral
     _ = ∫ y in (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) g α y * U ((extChartAt I_hs α).symm y) *
           (ψ (e y) + c ((extChartAt I_hs α).symm y) * φ (e y)) ∂modelHaar (E := EuN) := by
-      apply setIntegral_congr_fun (measurableSet_extChartAt_target (I := I_hs) α)
+      apply setIntegral_congr_fun (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I_hs) α)
       intro y hy
       dsimp only
       rw [hpoint ψ hy, hpoint φ hy, mul_assoc]
@@ -82,14 +84,14 @@ private theorem integral_mul_add_mul_chartPullback_eq_integral
       simp only [ContinuousLinearEquiv.symm_apply_apply]
     _ = _ := (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
       (e.toHomeomorph.measurableEmbedding.measurableSet_image.mpr
-        (measurableSet_extChartAt_target (I := I_hs) α)) hΩt (fun z hz => by
+        (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I_hs) α)) hΩt (fun z hz => by
         rw [Function.notMem_support.mp (fun hs => hz.2 (hψs hs)),
           Function.notMem_support.mp (fun hs => hz.2 (hφs hs))]
         simp only [mul_zero, add_zero]))
 
 private theorem integral_chart_test_of_heat_timeH1
     (q : SmoothRiemannianMetric I_hs M) (g : ℝ → SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M, ∀ w : TangentSpace I_hs x,
@@ -97,17 +99,17 @@ private theorem integral_chart_test_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
     (hwderiv : ∀ᵐ t ∂timeMeasure T, ∀ ht : t ∈ Icc (0 : ℝ) T, ∀ z,
       w.deriv t z = dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (u t)
-        (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) z) +
+        (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (g t) q) z) +
           inner ℝ (f t) (H1ComplDirichletToLp q z))
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -118,12 +120,12 @@ private theorem integral_chart_test_of_heat_timeH1
     let A := fun t i j z => chartInvGramOnE (I := I_hs) (g t) α i j ((toEuclidean (E := EuN)).symm z)
     (∫ t, ∫ z in Ω, ρ t z * H1ComplDirichletToLp q (u t) (x z) *
       (fderiv ℝ φ (t, z) (1, 0) + (1 / 2) *
-        traceTimeDerivMetric (I := I_hs) g t (x z) * φ (t, z)) ∂volume ∂timeMeasure T) +
+        Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) g t (x z) * φ (t, z)) ∂volume ∂timeMeasure T) +
       (∫ t, (-(∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) z *
         ((∑ j, A t i j z * fderiv ℝ (fun y => φ (t, y)) z (EuclideanSpace.single j 1)) * ρ t z))) +
           ∫ z in Ω, ρ t z * f t (x z) * φ (t, z) ∂volume ∂timeMeasure T) = 0 := by
   intro x ρ A
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
@@ -131,15 +133,15 @@ private theorem integral_chart_test_of_heat_timeH1
   have hΩt : Ω ⊆ Sobolev.Chart.chartTargetEuclid (I := I_hs) α :=
     subset_closure.trans (hΩs.trans (image_mono interior_subset))
   have hφt : tsupport φ ⊆ univ ×ˢ Sobolev.Chart.chartTargetEuclid (I := I_hs) α :=
-    hφi.trans (prod_mono (subset_univ _) hΩt)
+    hφi.trans (_root_.Set.prod_mono (subset_univ _) hΩt)
   have hΨ : ContMDiff (𝓘(ℝ).prod I_hs) 𝓘(ℝ) ∞ Ψ :=
     chartPullback_contMDiff_prod_of_hasCompactSupport α hφ hφc hφt
   have hΨc : HasCompactSupport Ψ := hasCompactSupport_chartPullback_prod α hφc hφt
   have hΨs : tsupport Ψ ⊆ Ioo (0 : ℝ) T ×ˢ (I_hs).interior M :=
     tsupport_chartPullback_prod_subset_interior α hφc
-      (hφi.trans (prod_mono Subset.rfl (subset_closure.trans hΩs)))
+      (hφi.trans (_root_.Set.prod_mono Subset.rfl (subset_closure.trans hΩs)))
   have hΨi : tsupport Ψ ⊆ D.regular ×ˢ (I_hs).interior M :=
-    hΨs.trans (prod_mono (Ioo_subset_Icc_self.trans hreg) Subset.rfl)
+    hΨs.trans (_root_.Set.prod_mono (Ioo_subset_Icc_self.trans hreg) Subset.rfl)
   have hΨ0 (y : M) : Ψ (0, y) = 0 :=
     image_eq_zero_of_notMem_tsupport fun hy => (lt_irrefl 0) (hΨs hy).1.1
   have hΨT (y : M) : Ψ (T, y) = 0 :=
@@ -174,9 +176,9 @@ private theorem integral_chart_test_of_heat_timeH1
   apply congrArg₂ (fun a b : ℝ => a + b)
   · apply integral_congr_ae
     filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-    have htracej := continuousOn_traceTimeDerivMetric_of_chartGram_contMDiffOn
+    have htracej := Integration.Measure.Family.continuousOn_traceTimeDerivMetric_of_chartGram_contMDiffOn
       D.regular_isOpen (fun α i j => hG.chartGramMatrix_contDiffOn (G := G) Subset.rfl α i j)
-    have htrace : Continuous (fun y : M => traceTimeDerivMetric (I := I_hs) g t y) := by
+    have htrace : Continuous (fun y : M => Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) g t y) := by
       simpa only [Function.comp_def] using htracej.comp_continuous
         (f := fun y : M => (t, y)) (continuous_const.prodMk continuous_id)
         (fun y => ⟨hreg ht, mem_univ y⟩)
@@ -210,7 +212,7 @@ private theorem fderiv_prod_slice_apply
 
 theorem integral_spacetime_test_divergence_of_heat_timeH1
     (q : SmoothRiemannianMetric I_hs M) (g : ℝ → SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M, ∀ w : TangentSpace I_hs x,
@@ -218,17 +220,17 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
     (hwderiv : ∀ᵐ t ∂timeMeasure T, ∀ ht : t ∈ Icc (0 : ℝ) T, ∀ z,
       w.deriv t z = dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (u t)
-        (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) z) +
+        (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (g t) q) z) +
           inner ℝ (f t) (H1ComplDirichletToLp q z))
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -241,15 +243,15 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
     let F := Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
-      (((chartRestrictionLp q α hΩ.measurableSet hΩc
+      (((Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
         (hΩs.trans (image_mono interior_subset)) 2).compLpL 2 (timeMeasure T)) f)
     let ν := (timeMeasure T).prod (volume.restrict Ω)
     (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν) =
       (∑ i, ∑ j, ∫ p, A i j p * V i p *
         fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) -
-      ∫ p, ρ p * ((1 / 2) * traceTimeDerivMetric (I := I_hs) g p.1 (x p.2) * U p + F p) * φ p ∂ν := by
+      ∫ p, ρ p * ((1 / 2) * Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) g p.1 (x p.2) * U p + F p) * φ p ∂ν := by
   intro ρ A x U V F ν
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
@@ -269,11 +271,11 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
     change MemLp (A i j) ∞ ((volume.restrict (Icc (0 : ℝ) T)).prod (volume.restrict Ω))
     rw [Measure.prod_restrict]
     exact h
-  let τ := fun p : ℝ × EuStd => (1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) g p.1 (x p.2)
+  let τ := fun p : ℝ × EuStd => (1 / 2 : ℝ) * Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) g p.1 (x p.2)
   have hτ : MemLp τ ∞ ν := by
     have h := traceTimeDerivMetric_comp_chartInverse_memLp_top (G := G) hG isCompact_Icc hreg α
       hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
-    change MemLp (fun p : ℝ × EuStd => (1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) g p.1 (x p.2)) ∞
+    change MemLp (fun p : ℝ × EuStd => (1 / 2 : ℝ) * Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) g p.1 (x p.2)) ∞
       ((volume.restrict (Icc (0 : ℝ) T)).prod (volume.restrict Ω))
     rw [Measure.prod_restrict]
     exact h.const_mul (1 / 2 : ℝ)
@@ -311,9 +313,9 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
   have hF : ∀ᵐ t ∂timeMeasure T,
       (fun z => F (t, z)) =ᵐ[volume.restrict Ω] fun z => f t (x z) := by
     filter_upwards [Lp.uncurry_compLpL_coeFn (𝕜 := ℝ) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
-      (chartRestrictionLp q α hΩ.measurableSet hΩc
+      (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
         (hΩs.trans (image_mono interior_subset)) 2) f] with t ht
-    exact Filter.EventuallyEq.trans ht (chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
+    exact Filter.EventuallyEq.trans ht (Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2 (f t))
   have hsp (t : ℝ) (z v : EuStd) :
       fderiv ℝ (fun y => φ (t, y)) z v = fderiv ℝ φ (t, z) (0, v) :=
@@ -393,7 +395,7 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
 
 theorem integral_spacetime_test_divergence_restrict_of_heat_timeH1
     (q : SmoothRiemannianMetric I_hs M) (g : ℝ → SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M, ∀ w : TangentSpace I_hs x,
@@ -401,17 +403,17 @@ theorem integral_spacetime_test_divergence_restrict_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
     (hwderiv : ∀ᵐ t ∂timeMeasure T, ∀ ht : t ∈ Icc (0 : ℝ) T, ∀ z,
       w.deriv t z = dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (u t)
-        (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) z) +
+        (smoothMulH1ComplDirichlet q (Integration.Measure.riemannianVolumeDensitySmoothMap (g t) q) z) +
           inner ℝ (f t) (H1ComplDirichletToLp q z))
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -426,13 +428,13 @@ theorem integral_spacetime_test_divergence_restrict_of_heat_timeH1
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
     let F := Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
-      (((chartRestrictionLp q α hΩ.measurableSet hΩc
+      (((Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
         (hΩs.trans (image_mono interior_subset)) 2).compLpL 2 (timeMeasure T)) f)
     let ν := ((timeMeasure T).restrict S).prod (volume.restrict Ω₀)
     (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν) =
       (∑ i, ∑ j, ∫ p, A i j p * V i p *
         fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) -
-      ∫ p, ρ p * ((1 / 2) * traceTimeDerivMetric (I := I_hs) g p.1 (x p.2) * U p + F p) * φ p ∂ν := by
+      ∫ p, ρ p * ((1 / 2) * Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) g p.1 (x p.2) * U p + F p) * φ p ∂ν := by
   intro ρ A x U V F ν
   have hbase := integral_spacetime_test_divergence_of_heat_timeH1 q g hG hT hreg hCg hequiv
     Cv hCv0 hCvtop hvol u f w hwmass hwderiv α hΩ hΩc hΩs hφ hφc hφi

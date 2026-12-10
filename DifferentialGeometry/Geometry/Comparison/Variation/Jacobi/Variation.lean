@@ -8,9 +8,9 @@ public section
 open Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-open CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     (g : SmoothRiemannianMetric I M) (F : ℝ → ℝ → M)
-    (hF : IsSmoothVariation (I := I) F) (t₀ : ℝ)
+    (hF : Coordinates.IsSmoothVariation (I := I) F) (t₀ : ℝ)
     (hzero : ∀ s : ℝ,
       covDerivAlong (I := I) g (fun v : ℝ => F s v)
         (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I
@@ -49,7 +49,7 @@ theorem isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
       = covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
         (fun v' : ℝ => mfderiv (𝓘(ℝ, ℝ)) I
           (fun u : ℝ => F u v') 0 (1 : ℝ)) v :=
-    fun v => commute_ds_dt_intrinsic (I := I) g F hF v
+    fun v => FirstVariation.commute_ds_dt_intrinsic (I := I) g F hF v
   have hfields : (fun v : ℝ =>
       covDerivAlong (I := I) g (fun u : ℝ => F u v)
         (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I
@@ -65,8 +65,8 @@ theorem isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
           (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I
             (fun u' : ℝ => F u u') v (1 : ℝ)) 0) t₀) t₀ := by
     rw [hfields]
-    exact variationField_covDeriv_chartRep_differentiableAt (I := I) g F hF t₀
-  have hcomm := commute_ds_dt_curvature (I := I) g F hF t₀ houterL houterR
+    exact FirstVariation.variationField_covDeriv_chartRep_differentiableAt (I := I) g F hF t₀
+  have hcomm := Variation.Covariant.commute_ds_dt_curvature (I := I) g F hF t₀ houterL houterR
   have hT1 : covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
       (fun s : ℝ => covDerivAlong (I := I) g (fun v : ℝ => F s v)
         (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I
@@ -78,7 +78,7 @@ theorem isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
         = (fun s : ℝ => (0 : TangentSpace I (F s t₀))) :=
       funext hzero
     rw [hfun]
-    exact covDerivAlong_zero (I := I) g (fun s : ℝ => F s t₀) 0
+    exact Connection.ParallelTransport.Derivative.covDerivAlong_zero (I := I) g (fun s : ℝ => F s t₀) 0
   rw [hT1, hfields, zero_sub, neg_eq_iff_eq_neg] at hcomm
   change covDerivAlong (I := I) g (fun v : ℝ => F 0 v)
       (fun v : ℝ => covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
@@ -91,4 +91,4 @@ theorem isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F 0 u) t₀ (1 : ℝ)) = 0
   linear_combination (norm := module) hcomm
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi

@@ -23,7 +23,7 @@ universe u
 open Set Filter Real Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPoint_distance_matrix_limit {I ι : Type*} {l : Filter I} [l.NeBot]
     {d : I → ι → ι → ℝ} {d₀ : ι → ι → ℝ} {κ : ℝ} (hκ : 0 < κ)
@@ -206,7 +206,7 @@ theorem exists_uniform_radial_defect {a D t ε : ℝ}
     (fun i j => dist_comm (p i) (p j)) (fun i j k => dist_triangle (p i) (p j) (p k))
     hmatrixComp hr hs hsep hqu huxlo huxhi hqv hvylo hvyhi
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end UniformRadialDefect
 
@@ -216,7 +216,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -305,7 +305,7 @@ theorem totallyBounded_annulus_of_compact_radial_target
     ha haD ht htD hε hB hW hrad A hA hsep
   exact ⟨B, hB'.trans ball_subset_closedBall, hcard.ge, hsepB⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end RadialTransport
 
@@ -313,7 +313,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -369,4 +369,4 @@ theorem finitePackingNumber_le_of_radial_centered_dist_bounds
     field_simp
   simpa only [he] using h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -7,9 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public section
 
 set_option autoImplicit false
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
 
@@ -48,13 +47,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem spatial_norm_continuous
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (hT : 0 < T)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (hT : 0 < T)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) (k : ℕ) (x : M) :
     ContinuousOn (fun t => Real.sqrt (nablaKRm04NormSqIntrinsic S k t x)) (Icc 0 T) := by
-  exact ((CurvatureExpression.curvature k).time_jet_contDiffOn S (Icc 0 T)
+  exact ((DifferentialGeometry.Geometry.Neck.CurvatureExpression.curvature k).time_jet_contDiffOn S (Icc 0 T)
     (uniqueDiffOn_Icc hT) hgram 0 x).2.continuousOn.sqrt
 
 section Complete
@@ -62,12 +61,12 @@ variable [SigmaCompactSpace M]
 
 theorem curvature_bound_on_slab_of_complete_of_Ioo_regular (T : ℝ) (hT : 0 ≤ T)
     (N : ℕ) (K : ℝ) (hK : 0 ≤ K) (A : ℕ → ℝ)
-    (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0)) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : Ioo 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
@@ -86,7 +85,7 @@ theorem curvature_bound_on_slab_of_complete_of_Ioo_regular (T : ℝ) (hT : 0 ≤
       have hrτ : r ≤ τ := by dsimp only [τ]; linarith [hr.2]
       have hsub : Icc 0 τ ⊆ Icc 0 T := fun z hz => ⟨hz.1, hz.2.trans hτT.le⟩
       have hg (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :=
-        (hgram x₀ i j).mono (prod_mono hsub subset_rfl)
+        (hgram x₀ i j).mono (_root_.Set.prod_mono hsub subset_rfl)
       have hh := curvature_bound_on_slab_of_complete τ hτ.le N K hK A D S hS hcomplete
         (hsub.trans hslab) (fun z hz hzpos => hregular ⟨hzpos, hz.2.trans_lt hτT⟩)
         hg (fun z hz => hcurv z (hsub hz)) hinit k hk r ⟨hr.1, hrτ⟩ x
@@ -111,11 +110,11 @@ variable [CompactSpace M]
 
 theorem curvature_bound_on_slab_of_compact_of_Ioo_regular (T : ℝ) (hT : 0 ≤ T)
     (N : ℕ) (K : ℝ) (hK : 0 ≤ K) (A : ℕ → ℝ)
-    (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
@@ -135,7 +134,7 @@ theorem curvature_bound_on_slab_of_compact_of_Ioo_regular (T : ℝ) (hT : 0 ≤ 
       have hrτ : r ≤ τ := by dsimp only [τ]; linarith [hr.2]
       have hsub : Icc 0 τ ⊆ Icc 0 T := fun z hz => ⟨hz.1, hz.2.trans hτT.le⟩
       have hg (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :=
-        (hgram x₀ i j).mono (prod_mono hsub subset_rfl)
+        (hgram x₀ i j).mono (_root_.Set.prod_mono hsub subset_rfl)
       have hh := curvature_bound_on_slab_of_compact τ hτ N K hK A D S hS (hsub.trans hslab)
         (fun z hz hzpos => hregular ⟨hzpos, hz.2.trans_lt hτT⟩)
         hg (fun z hz => hcurv z (hsub hz)) hinit k hk r ⟨hr.1, hrτ⟩ x

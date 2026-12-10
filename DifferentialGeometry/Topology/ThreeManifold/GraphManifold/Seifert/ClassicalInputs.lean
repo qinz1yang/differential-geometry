@@ -12,7 +12,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 universe u
 
 def linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) (x : Torus) : Torus :=
@@ -43,8 +43,8 @@ def linearTorusDiffeomorph (A : GL (Fin 2) ℤ) : Torus ≃ₘ⟮torusModel, tor
   contMDiff_invFun := contMDiff_linearTorusMap _
 
 theorem linearTorusDiffeomorph_torusBase (A : GL (Fin 2) ℤ) :
-    linearTorusDiffeomorph A torusBase = torusBase := by
-  change linearTorusMap A torusBase = torusBase
+    linearTorusDiffeomorph A DehnFilling.torusBase = DehnFilling.torusBase := by
+  change linearTorusMap A DehnFilling.torusBase = DehnFilling.torusBase
   simp [linearTorusMap]
 
 theorem linearTorusDiffeomorph_mul (A B : GL (Fin 2) ℤ) :
@@ -99,19 +99,19 @@ private theorem changeBasepoint_trans {X : Type*} [TopologicalSpace X] {x y z : 
   simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.trans_assoc]
 
 theorem torusAut_eq_of_homotopy {f g : C(Torus, Torus)} (F : f.Homotopy g) :
-    torusAut f = torusAut g := by
+    DehnFilling.torusAut f = DehnFilling.torusAut g := by
   refine MonoidHom.ext fun p => ?_
-  rw [torusAut_eq g ((PathConnectedSpace.somePath torusBase (f torusBase)).trans
-    (F.evalAt torusBase))]
-  change fundamentalGroupChangeBasepoint _ (FundamentalGroup.map f torusBase p) =
-    fundamentalGroupChangeBasepoint _ (FundamentalGroup.map g torusBase p)
-  rw [changeBasepoint_trans, ← DifferentialGeometry.Topology.homotopy_track f g F torusBase]
+  rw [DehnFilling.torusAut_eq g ((PathConnectedSpace.somePath DehnFilling.torusBase (f DehnFilling.torusBase)).trans
+    (F.evalAt DehnFilling.torusBase))]
+  change fundamentalGroupChangeBasepoint _ (FundamentalGroup.map f DehnFilling.torusBase p) =
+    fundamentalGroupChangeBasepoint _ (FundamentalGroup.map g DehnFilling.torusBase p)
+  rw [changeBasepoint_trans, ← DifferentialGeometry.Topology.homotopy_track f g F DehnFilling.torusBase]
   rfl
 
 theorem torusMatrix_eq_of_isotopic {φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
-    (h : IsotopicDiffeomorph φ ψ) : torusMatrix φ = torusMatrix ψ := by
+    (h : IsotopicDiffeomorph φ ψ) : DehnFilling.torusMatrix φ = DehnFilling.torusMatrix ψ := by
   obtain ⟨F, hF, -, h0, h1⟩ := h
-  rw [torusMatrix, torusMatrix, torusMapMatrix, torusMapMatrix, torusAut_eq_of_homotopy
+  rw [DehnFilling.torusMatrix, DehnFilling.torusMatrix, DehnFilling.torusMapMatrix, DehnFilling.torusMapMatrix, torusAut_eq_of_homotopy
     (g := ⟨ψ, ψ.continuous⟩)
     { toFun := fun p : unitInterval × Torus => F p.1 p.2
       continuous_toFun := hF.continuous.comp (continuous_subtype_val.prodMap continuous_id)
@@ -123,12 +123,12 @@ theorem torusUnit_eq_of_isotopic {φ ψ : Torus ≃ₘ⟮torusModel, torusModel�
   Units.ext (torusMatrix_eq_of_isotopic h)
 
 theorem delta_smul_of_isotopic {φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
-    (h : IsotopicDiffeomorph φ ψ) (a b : PrimitiveSlope) :
-    PrimitiveSlope.delta (torusUnit φ • a) (torusUnit ψ • b) = PrimitiveSlope.delta a b := by
-  rw [torusUnit_eq_of_isotopic h, PrimitiveSlope.delta_smul]
+    (h : IsotopicDiffeomorph φ ψ) (a b : DehnFilling.PrimitiveSlope) :
+    DehnFilling.PrimitiveSlope.delta (torusUnit φ • a) (torusUnit ψ • b) = DehnFilling.PrimitiveSlope.delta a b := by
+  rw [torusUnit_eq_of_isotopic h, DehnFilling.PrimitiveSlope.delta_smul]
 
 def TorusMatrixLinear : Prop :=
-  ∀ A : GL (Fin 2) ℤ, torusMatrix (linearTorusDiffeomorph A) = A
+  ∀ A : GL (Fin 2) ℤ, DehnFilling.torusMatrix (linearTorusDiffeomorph A) = A
 
 def TorusMappingClassLinear : Prop :=
   ∀ φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus,
@@ -139,7 +139,7 @@ theorem torusUnit_surjective (h : TorusMatrixLinear) : Function.Surjective torus
 
 theorem isotopic_iff_torusMatrix_eq_of_torusMappingClassLinear (h : TorusMappingClassLinear)
     {φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus} :
-    IsotopicDiffeomorph φ ψ ↔ torusMatrix φ = torusMatrix ψ := by
+    IsotopicDiffeomorph φ ψ ↔ DehnFilling.torusMatrix φ = DehnFilling.torusMatrix ψ := by
   refine ⟨torusMatrix_eq_of_isotopic, fun hm => ?_⟩
   have hu : torusUnit φ = torusUnit ψ := Units.ext hm
   exact (h φ).trans (hu ▸ (h ψ).symm)
@@ -157,22 +157,22 @@ def mobiusModel : Set (EuclideanSpace ℝ (Fin 3)) := Set.range (Function.uncurr
 def mobiusDeck (p : (Circle × unitInterval) × Circle) : (Circle × unitInterval) × Circle :=
   ((-p.1.1, unitInterval.symm p.1.2), p.2⁻¹)
 
-def IsModelEmbedding {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] (B : CompactSurface.{u})
+def IsModelEmbedding {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] (B : Geometrization.GraphPresentation.CompactSurface.{u})
     (e : B.Carrier → F) (S : Set F) : Prop :=
-  ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, F) ∞ e ∧ Function.Injective e ∧
-    (∀ x, Function.Injective (mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, F) e x)) ∧
+  ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, F) ∞ e ∧ Function.Injective e ∧
+    (∀ x, Function.Injective (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, F) e x)) ∧
     Set.range e = S
 
-def IsPlanarElementary (B : CompactSurface.{u}) : Prop :=
+def IsPlanarElementary (B : Geometrization.GraphPresentation.CompactSurface.{u}) : Prop :=
   ∃ e : B.Carrier → ℂ, IsModelEmbedding B e (Metric.closedBall (0 : ℂ) 1) ∨ IsModelEmbedding B e annulusModel ∨
     IsModelEmbedding B e pantsModel
 
-def IsElementarySurface (B : CompactSurface.{u}) : Prop :=
+def IsElementarySurface (B : Geometrization.GraphPresentation.CompactSurface.{u}) : Prop :=
   IsPlanarElementary B ∨
     ∃ e : B.Carrier → EuclideanSpace ℝ (Fin 3), IsModelEmbedding B e mobiusModel
 
 def IsTwistedChart {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-    (F : CircleFibration C U) (e : F.base.Carrier → EuclideanSpace ℝ (Fin 3))
+    (F : Geometrization.GraphPresentation.CircleFibration C U) (e : F.base.Carrier → EuclideanSpace ℝ (Fin 3))
     (Ψ : (Circle × unitInterval) × Circle → U) : Prop :=
   ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) C.model ∞ Ψ ∧ Function.Surjective Ψ ∧
     (∀ p q, Ψ p = Ψ q ↔ q = p ∨ q = mobiusDeck p) ∧
@@ -180,53 +180,53 @@ def IsTwistedChart {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrie
     ∀ p, e (F.projection (Ψ p)) = mobiusPoint p.1.1 p.1.2
 
 def CircleBundlesOverElementarySurfacesStandard : Prop :=
-  ∀ (C : CompactCarrier.{u}) (U : TopologicalSpace.Opens C.Carrier) (F : CircleFibration C U),
+  ∀ (C : CompactCarrier.{u}) (U : TopologicalSpace.Opens C.Carrier) (F : Geometrization.GraphPresentation.CircleFibration C U),
     (IsPlanarElementary F.base →
-      ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
+      ∃ Φ : U ≃ₘ⟮C.model, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
         ∀ x, (Φ x).1 = F.projection x) ∧
     ∀ e : F.base.Carrier → EuclideanSpace ℝ (Fin 3), IsModelEmbedding F.base e mobiusModel →
       ∃ Ψ : (Circle × unitInterval) × Circle → U, IsTwistedChart F e Ψ
 
-structure ElementaryDecomposition (B : CompactSurface.{u}) where
+structure ElementaryDecomposition (B : Geometrization.GraphPresentation.CompactSurface.{u}) where
   count : ℕ
-  piece : Fin count → CompactSurface.{u}
+  piece : Fin count → Geometrization.GraphPresentation.CompactSurface.{u}
   elementary : ∀ j, IsElementarySurface (piece j)
   inclusion : (j : Fin count) → (piece j).Carrier → B.Carrier
-  smooth : ∀ j, ContMDiff (SurfaceModel.model (piece j).kind) (SurfaceModel.model B.kind) ∞
+  smooth : ∀ j, ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model (piece j).kind) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
     (inclusion j)
   immersion : ∀ j x, Function.Injective
-    (mfderiv (SurfaceModel.model (piece j).kind) (SurfaceModel.model B.kind) (inclusion j) x)
+    (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model (piece j).kind) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (inclusion j) x)
   injective : ∀ j, Function.Injective (inclusion j)
   covers : ∀ b, ∃ j x, inclusion j x = b
   glued : ∀ j k x y, j ≠ k → inclusion j x = inclusion k y →
-    (SurfaceModel.model (piece j).kind).IsBoundaryPoint x ∧
-      (SurfaceModel.model (piece k).kind).IsBoundaryPoint y ∧
-      (SurfaceModel.model B.kind).IsInteriorPoint (inclusion j x)
+    (Geometrization.GraphPresentation.SurfaceModel.model (piece j).kind).IsBoundaryPoint x ∧
+      (Geometrization.GraphPresentation.SurfaceModel.model (piece k).kind).IsBoundaryPoint y ∧
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint (inclusion j x)
   at_most_two : ∀ j k l x y z, inclusion j x = inclusion k y → inclusion k y = inclusion l z →
     j = k ∨ k = l ∨ j = l
 
 def CollaredSurfaceDecomposition : Prop :=
-  ∀ B : CompactSurface.{u}, Nonempty (ElementaryDecomposition B)
+  ∀ B : Geometrization.GraphPresentation.CompactSurface.{u}, Nonempty (ElementaryDecomposition B)
 
-def IsEssentialCurve (B : CompactSurface.{u})
-    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+def IsEssentialCurve (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
       B.Carrier ∞) : Prop :=
-  c.source = {p | -1 < p.2 ∧ p.2 < 1} ∧ c.target ⊆ (SurfaceModel.model B.kind).interior B.Carrier ∧
+  c.source = {p | -1 < p.2 ∧ p.2 < 1} ∧ c.target ⊆ (Geometrization.GraphPresentation.SurfaceModel.model B.kind).interior B.Carrier ∧
     ∃ γ : C(Circle, B.Carrier), (∀ z, γ z = c (z, 0)) ∧
       Function.Injective (FundamentalGroup.map γ 1) ∧
-      ∀ δ : C(Circle, B.Carrier), (∀ z, (SurfaceModel.model B.kind).IsBoundaryPoint (δ z)) →
+      ∀ δ : C(Circle, B.Carrier), (∀ z, (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsBoundaryPoint (δ z)) →
         ¬ γ.Homotopic δ
 
-def IsEssentialArc (B : CompactSurface.{u}) (a : unitInterval → B.Carrier) : Prop :=
-  ContMDiff (𝓡∂ 1) (SurfaceModel.model B.kind) ∞ a ∧ Function.Injective a ∧
-    (∀ t, Function.Injective (mfderiv (𝓡∂ 1) (SurfaceModel.model B.kind) a t)) ∧
-    (∀ t, (SurfaceModel.model B.kind).IsBoundaryPoint (a t) ↔ t = 0 ∨ t = 1) ∧
+def IsEssentialArc (B : Geometrization.GraphPresentation.CompactSurface.{u}) (a : unitInterval → B.Carrier) : Prop :=
+  ContMDiff (𝓡∂ 1) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ a ∧ Function.Injective a ∧
+    (∀ t, Function.Injective (mfderiv (𝓡∂ 1) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) a t)) ∧
+    (∀ t, (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsBoundaryPoint (a t) ↔ t = 0 ∨ t = 1) ∧
     ∀ α δ : Path (a 0) (a 1), ⇑α = a →
-      (∀ t, (SurfaceModel.model B.kind).IsBoundaryPoint (δ t)) → ¬ α.Homotopic δ
+      (∀ t, (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsBoundaryPoint (δ t)) → ¬ α.Homotopic δ
 
 def ExistsEssentialCurveOrArc : Prop :=
-  ∀ (B : CompactSurface.{u}) (b : B.Carrier),
+  ∀ (B : Geometrization.GraphPresentation.CompactSurface.{u}) (b : B.Carrier),
     (∃ g : FundamentalGroup B.Carrier b, ¬ IsOfFinOrder g) →
       (∃ c, IsEssentialCurve B c) ∨ ∃ a, IsEssentialArc B a
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -6,25 +6,23 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.F
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (fiberNormSqSummand
     riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Analysis.Calculus.Manifold
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,8 +48,8 @@ lemma sum_tensorChartComponentRaw_sq_continuousOn_pouTsupport
         (chartAt H α).source := by
     intro b hb
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-      pouTsupport_subset_baseSet (I := I) (M := M) α hb
-    rwa [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+      Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
+    rwa [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
       at hb_base
   refine ContinuousOn.mono ?_ h_sub
   refine continuousOn_finsetSum _ (fun Idx _ => ?_)
@@ -59,7 +57,7 @@ lemma sum_tensorChartComponentRaw_sq_continuousOn_pouTsupport
   have h_raw : ContinuousOn
       (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
       ((chartAt H α).source) :=
-    (tensorChartComponentRaw_contMDiffOn_chart_source
+    (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source
       (I := I) (M := M) g r s S α Idx Jdx).continuousOn
   exact h_raw.pow 2
 
@@ -78,7 +76,7 @@ lemma exists_uniform_bound_sum_tensorChartComponentRaw_sq_on_pouTsupport
   classical
   set K : Set M := tsupport (fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_def
-  have hK_compact : IsCompact K := pouTsupport_isCompact (I := I) (M := M) α
+  have hK_compact : IsCompact K := Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α
   set f : M → ℝ := fun b =>
     ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
       ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
@@ -137,18 +135,18 @@ theorem exists_bound_riemannianFiberNormSq_smoothCcTensor_on_pouTsupport
     have hsummand_sum_le :
         (∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
             fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b) n
-              (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) Idx Jdx) ≤
+              (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) Idx Jdx) ≤
           Npair * (C₂ * rawSum) := by
       have hper : ∀ (Idx : Fin r → Fin n) (Jdx : Fin s → Fin n),
           fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b) n
-              (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) Idx Jdx ≤
+              (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) Idx Jdx ≤
             C₂ * rawSum := by
         intro Idx Jdx
         exact hC₂_bound S hb Idx Jdx
       calc
         (∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
             fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b) n
-              (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) Idx Jdx)
+              (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) Idx Jdx)
             ≤ ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n, (C₂ * rawSum) := by
               refine Finset.sum_le_sum (fun Idx _ => ?_)
               refine Finset.sum_le_sum (fun Jdx _ => ?_)
@@ -169,7 +167,7 @@ theorem exists_bound_riemannianFiberNormSq_smoothCcTensor_on_pouTsupport
           ≤ C₁ *
               (∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
                 fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b) n
-                  (fun i : Fin n => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) Idx Jdx) := hA
+                  (fun i : Fin n => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) Idx Jdx) := hA
       _ ≤ C₁ * (Npair * (C₂ * rawSum)) :=
             mul_le_mul_of_nonneg_left hsummand_sum_le hC₁_nonneg
       _ ≤ C₁ * (Npair * (C₂ * B)) := by
@@ -197,7 +195,7 @@ theorem exists_bound_riemannianFiberNormSq_smoothCcTensor
       riemannianFiberNormSq (I := I) (M := M) g r s b (S.toSection b) ≤ Kα α := fun α =>
     (exists_bound_riemannianFiberNormSq_smoothCcTensor_on_pouTsupport
       (I := I) (M := M) g r s α S).choose_spec.2
-  set K : ℝ := ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), Kα α with hK_def
+  set K : ℝ := ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), Kα α with hK_def
   have hK_nonneg : 0 ≤ K := by
     rw [hK_def]
     exact Finset.sum_nonneg (fun α _ => hKα_nonneg α)
@@ -205,8 +203,8 @@ theorem exists_bound_riemannianFiberNormSq_smoothCcTensor
   intro b
   obtain ⟨α, hα_pos⟩ :=
     (chartAtlasPOU I M).exists_pos_of_mem (Set.mem_univ b)
-  have hα_finset : α ∈ chartAtlasPOUFinset (I := I) (M := M) := by
-    rw [chartAtlasPOU_finset_mem]
+  have hα_finset : α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) := by
+    rw [Integration.Measure.Family.chartAtlasPOU_finset_mem]
     exact ⟨b, Function.mem_support.mpr (ne_of_gt hα_pos)⟩
   have hb_tsupport : b ∈ tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) := by
@@ -216,8 +214,8 @@ theorem exists_bound_riemannianFiberNormSq_smoothCcTensor
   rw [hK_def]
   exact Finset.single_le_sum (fun β _ => hKα_nonneg β) hα_finset
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.Manifold
 
 end

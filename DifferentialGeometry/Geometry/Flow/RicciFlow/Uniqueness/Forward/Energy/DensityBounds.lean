@@ -14,11 +14,11 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffSq)
 
-open _root_.Bundle _root_.Manifold Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open _root_.Bundle _root_.Manifold Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -71,9 +71,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -83,8 +83,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem forwardUniqueDensity_uniform_bound_on_closed_interval
-    {D₁ D₂ : RealTimeInterval} (S₁ : SolutionFamily (I := I) (M := M))
-    (S₂ : SolutionFamily (I := I) (M := M))
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval} (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂) {a b C₁ C₂ : ℝ}
     (hab : a < b)
     (hcarrier₁ : Icc a b ⊆ D₁.carrier) (hcarrier₂ : Icc a b ⊆ D₂.carrier)
@@ -104,11 +104,11 @@ theorem forwardUniqueDensity_uniform_bound_on_closed_interval
   have hcurv₁' : ∀ t ∈ Icc a b, ∀ x : M,
       nablaKRm04NormSqIntrinsic S₁ 0 t x ≤ C₁ := by
     intro t ht x
-    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hcurv₁ t ht x
+    simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero] using hcurv₁ t ht x
   have hcurv₂' : ∀ t ∈ Icc a b, ∀ x : M,
       nablaKRm04NormSqIntrinsic S₂ 0 t x ≤ C₂ := by
     intro t ht x
-    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hcurv₂ t ht x
+    simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero] using hcurv₂ t ht x
   obtain ⟨P₁, hP₁, hconn₁⟩ := exists_connection_difference_sqrt_bound_of_complete_bounded_curvature
     S₁ hS₁ hab hcarrier₁ hregular₁ hcomplete₁ hC₁ hcurv₁'
   obtain ⟨P₂, hP₂, hconn₂⟩ := exists_connection_difference_sqrt_bound_of_complete_bounded_curvature
@@ -161,7 +161,7 @@ theorem forwardUniqueDensity_uniform_bound_on_closed_interval
         (S₁.metric a) (S₂.metric t) Λ₂ := by
       rw [hinit]
       exact heq₂ t ht
-    exact (metricUniformEquivalentOn_symm (heq₁ t ht)).trans heq₂'
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_symm (heq₁ t ht)).trans heq₂'
   apply forwardUniqueDensity_uniform_bound_of_curvature_connection_bounds
     S₁.metric S₂.metric
     (C := Λ₁ * Λ₂) (R₁ := C₁) (R₂ := C₂) (A := A)

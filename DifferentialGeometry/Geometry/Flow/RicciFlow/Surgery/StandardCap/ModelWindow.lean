@@ -53,13 +53,12 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 noncomputable section
 
 section
-open DifferentialGeometry.Geometry.Coordinates
 open Bundle Manifold Set Function IsManifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 def deepRadius (A : ℝ) : ℝ := min 1 (min transitionEnd (conformalRadius (-7 * A / 4))) / 2
 
@@ -85,8 +84,8 @@ theorem fixed_regions_properties (A : ℝ) :
     IsCompact (positiveRegion A) ∧ IsCompact (deepRegion A) ∧
       positiveRegion A ⊆ deepRegion A ∧
       ∀ x ∈ positiveRegion A, ∀ u v : TangentSpace (𝓡 3) x,
-        StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0 →
-          0 < sectionalCurvature StandardCap.metric x u v := by
+        DifferentialGeometry.Geometry.Neck.metric.inner x u u * DifferentialGeometry.Geometry.Neck.metric.inner x v v - DifferentialGeometry.Geometry.Neck.metric.inner x u v ^ 2 ≠ 0 →
+          0 < sectionalCurvature DifferentialGeometry.Geometry.Neck.metric x u v := by
   obtain ⟨_hp, hpd, hd, _hc⟩ := fixed_radii_bounds A
   have hpcompact : IsCompact (positiveRegion A) := by
     simpa only [positiveRegion, Metric.closedBall, dist_zero_right] using
@@ -97,7 +96,7 @@ theorem fixed_regions_properties (A : ℝ) :
   refine ⟨hpcompact, hdcompact, fun x hx => hx.trans hpd.le, ?_⟩
   intro x hx u v hplane
   have hxL : ‖x‖ < transitionEnd := (hx.trans_lt hpd).trans (hd.trans_le (min_le_right _ _))
-  exact StandardCap.sectionalCurvature_pos hxL u v hplane
+  exact DifferentialGeometry.Geometry.Neck.sectionalCurvature_pos hxL u v hplane
 
 attribute [local instance] InsertionQuotient.quotientChartedSpace InsertionQuotient.quotientIsManifold
 
@@ -117,7 +116,7 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_deep
         (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x)
         (mfderiv (𝓡∂ 3) (𝓡 3) (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3) (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x w) =
-      (1 - Real.sqrt δ) * StandardCap.metric.inner x.val
+      (1 - Real.sqrt δ) * DifferentialGeometry.Geometry.Neck.metric.inner x.val
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : InsertionQuotient.E3 // ‖x‖ ≤ transitionEnd} → InsertionQuotient.E3) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : InsertionQuotient.E3 // ‖x‖ ≤ transitionEnd} → InsertionQuotient.E3) x w) := by
   let := closedBallChartedSpace transitionEnd_pos
@@ -133,9 +132,9 @@ def modelWindow (R : ℝ) : Opens InsertionQuotient.E3 :=
   ⟨{x | ‖x‖ < R}, isOpen_lt continuous_norm continuous_const⟩
 
 theorem modelWindow_eq_intrinsic (R : ℝ) :
-    (modelWindow R : Set InsertionQuotient.E3) = {x | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x).toReal < R} := by
+    (modelWindow R : Set InsertionQuotient.E3) = {x | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x).toReal < R} := by
   ext x
-  change ‖x‖ < R ↔ (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x).toReal < R
+  change ‖x‖ < R ↔ (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x).toReal < R
   rw [Geometry.Neck.StandardCap.distance_zero]
 
 theorem modelWindow_le_insertionBall {R B : ℝ} (hfit : R ≤ transitionEnd + B) :
@@ -155,7 +154,7 @@ theorem modelWindowMap_realization {R B : ℝ} (hB : 0 < B) (hfit : R ≤ transi
 private theorem restrictedChart_mem_maximalAtlas (U : Opens InsertionQuotient.E3) (hU : Nonempty U)
     (e : OpenPartialHomeomorph InsertionQuotient.E3 InsertionQuotient.E3) (he : e ∈ maximalAtlas (𝓡 3) ∞ InsertionQuotient.E3) :
     e.subtypeRestr hU ∈ maximalAtlas (𝓡 3) ∞ U := by
-  apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+  apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
   · change ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e ∘ (Subtype.val : U → InsertionQuotient.E3))
       (e.subtypeRestr hU).source
     exact (contMDiffOn_of_mem_maximalAtlas he).comp
@@ -210,7 +209,7 @@ private theorem smoothEmbedding_into_attachment {B : ℝ} (hB : 0 < B)
   let h := hfimm x
   let c := d.toHomeomorph.toOpenPartialHomeomorph.trans h.codChart
   have hc : c ∈ maximalAtlas (𝓡 3) ∞ (InsertionQuotient hB) := by
-    apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+    apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · exact (contMDiffOn_of_mem_maximalAtlas h.codChart_mem_maximalAtlas).comp
         d.contMDiff.contMDiffOn (fun _ hy => hy.2)
     · change ContMDiffOn (𝓡 3) (𝓡 3) ∞ (d.symm ∘ h.codChart.symm) c.target
@@ -356,26 +355,26 @@ theorem normalizedDatum_modelWindowPullback
 
 private local instance (O : Opens InsertionQuotient.E3) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
 
 private theorem window_norm_le_ball {R B D : ℝ} (hfit : R ≤ transitionEnd + B)
     (g : SmoothRiemannianMetric (𝓡 3) (Geometry.Neck.insertionBall B)) (m : ℕ) :
     metricDerivENormSupOn
-      {x : modelWindow R | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x.val).toReal < D} m
+      {x : modelWindow R | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x.val).toReal < D} m
       (g.restrictOpenOfSubset (modelWindow_le_insertionBall hfit))
-      (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow R)) (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow R)) ≤
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (modelWindow R)) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (modelWindow R)) ≤
     metricDerivENormSupOn {x : Geometry.Neck.insertionBall B | ‖x.val‖ ≤ transitionEnd + D} m
-      g (Geometry.Neck.StandardCap.metric.restrictOpen (Geometry.Neck.insertionBall B)) (Geometry.Neck.StandardCap.metric.restrictOpen (Geometry.Neck.insertionBall B)) := by
+      g (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Geometry.Neck.insertionBall B)) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Geometry.Neck.insertionBall B)) := by
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
   intro j hj x hx
-  have hn := DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_flat
-    (modelWindow_le_insertionBall hfit) g (Geometry.Neck.StandardCap.metric.restrictOpen (Geometry.Neck.insertionBall B))
-    (Geometry.Neck.StandardCap.metric.restrictOpen (Geometry.Neck.insertionBall B)) j x
+  have hn := DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.metricDerivNorm_flat
+    (modelWindow_le_insertionBall hfit) g (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Geometry.Neck.insertionBall B))
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Geometry.Neck.insertionBall B)) j x
   rw [SmoothRiemannianMetric.restrictOpen_flat] at hn
   rw [hn]
   apply ofReal_metricDerivNorm_le_sup _ m _ _ _ hj
   change ‖x.val‖ ≤ transitionEnd + D
-  change (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x.val).toReal < D at hx
+  change (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x.val).toReal < D at hx
   rw [Geometry.Neck.StandardCap.distance_zero] at hx
   linarith [transitionEnd_pos]
 
@@ -390,10 +389,10 @@ theorem exists_normalizedDatum_modelWindow_error_lt
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : DifferentialGeometry.Geometry.Neck.normalizedDatum g x₀ δ k),
         metricDerivENormSupOn
-          {x : modelWindow (D + 1) | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x.val).toReal < D} m
+          {x : modelWindow (D + 1) | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x.val).toReal < D} m
           (modelWindowPullback (inv_pos.mpr d.precision_pos) hfit
             (scaleMetric (metricScalarAt g x₀) d.scalar_pos (d.positiveSideInsertionMetric hA hAB)))
-          (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow (D + 1))) (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow (D + 1))) <
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (modelWindow (D + 1))) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (modelWindow (D + 1))) <
           ENNReal.ofReal ε := by
   obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt
     A hA D hD.le m ε hε
@@ -406,5 +405,5 @@ theorem exists_normalizedDatum_modelWindow_error_lt
   rw [normalizedDatum_modelWindowPullback]
   exact (window_norm_le_ball hfit _ m).trans_lt (hb k hmk g x₀ d)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap
 end

@@ -17,7 +17,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -324,7 +324,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -332,14 +332,14 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_closedRawTorusQuotient (C : CompactCarrier.{u}) (D : C.Components)
-    (F : ∀ i, CircleFibration C (D.piece i)) (P : TorusPairing C)
+    (F : ∀ i, Geometrization.GraphPresentation.CircleFibration C (D.piece i)) (P : Geometrization.GraphPresentation.TorusPairing C)
     (hb : C.model.boundary C.Carrier = ⋃ j, P.gluing.block j)
     [ConnectedSpace P.QuotientSpace] (left right : Fin P.count → Fin D.count)
     (hl : ∀ j, P.gluing.left j ⊆ D.piece (left j))
     (hr : ∀ j, P.gluing.right j ⊆ D.piece (right j)) :
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
       (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (G : RawGraphPresentation (NoCuts.carrier Q)) (hC : G.cutCarrier = C),
+      (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) (hC : G.cutCarrier = C),
       (hC ▸ G.components) = D ∧ (hC ▸ G.pairing) = P.shrink hδ hδ1 ∧
       ∃ e : P.QuotientSpace ≃ₜ Q.Carrier,
         ∀ x : C.Carrier, e (P.quotientMap x) =

@@ -18,7 +18,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Parabolic.BernsteinTower
+namespace DifferentialGeometry.Analysis.Parabolic.Bernstein
 
 open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff BigOperators
@@ -191,9 +191,9 @@ theorem towerConst_sq {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
     (towerConst c α m) ^ 2 = towerConstSq c α m := by
   rw [towerConst, Real.sq_sqrt (towerConstSq_nonneg hc hα m)]
 
-end DifferentialGeometry.Analysis.Parabolic.BernsteinTower
+end DifferentialGeometry.Analysis.Parabolic.Bernstein
 
-namespace DifferentialGeometry.Analysis.Parabolic.BernsteinTower
+namespace DifferentialGeometry.Analysis.Parabolic.Bernstein
 
 open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff BigOperators
@@ -206,9 +206,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [CompleteSpace E] [T2Space M]
 
 structure Tower
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I)
       (M := M) Real) where
-  D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval
+  D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval
   w : ℕ -> Real -> M -> Real
   wLap : ℕ -> Real -> M -> Real
   c : Real
@@ -226,7 +226,7 @@ structure Tower
   time_le_scale_div_curvatureBound : T <= α / K
   towerHeatBound : ∀ k : ℕ, TowerHeatBoundOn (D := D) w wLap c k
   heatOperator_eq : ∀ k : ℕ, ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t -> ∀ x : M,
-    DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+    DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
       (fun _y : M => (0 : TangentSpace I _y)) (w k t) x = wLap k t x
 
   continuous : ∀ k : ℕ, ContinuousOn (fun p : Real × M => w k p.1 p.2)
@@ -242,7 +242,7 @@ namespace Tower
 
 variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
-variable {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real}
+variable {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
 omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem sqrt_pow_mul_w_le (B : Tower (I := I) G) (j : ℕ)
     {t : Real} {x : M}
@@ -476,11 +476,11 @@ omit [CompleteSpace E]
   [T2Space M] [I.Boundaryless] in
 theorem Gfun_heatOp (B : Tower (I := I) G) (m : ℕ)
     {t : Real} (hmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M) :
-    DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+    DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
         (fun _y : M => (0 : TangentSpace I _y)) (Gfun (I := I) B m t) x =
       ∑ i ∈ Finset.range (m + 1),
         (Gcoef (I := I) B m i * t ^ i) *
-          DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+          DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
             (fun _y : M => (0 : TangentSpace I _y)) (B.w i t) x := by
   have hGfun_eq : (Gfun (I := I) B m t) =
       (fun y : M => ∑ i ∈ Finset.range (m + 1), (Gcoef (I := I) B m i * t ^ i) * B.w i t y) := by
@@ -488,8 +488,8 @@ theorem Gfun_heatOp (B : Tower (I := I) G) (m : ℕ)
     apply Finset.sum_congr rfl
     intro i _; ring
   rw [hGfun_eq]
-  simp only [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt,
-    laplacianAt_eq]
+  simp only [Family.heatOperatorWithDrift_zero_drift, Family.heatOperator_eq_laplacianAt,
+    Family.laplacianAt_eq]
   rw [laplacian_finset_sum_at (G.connection t) (G.metric t) (Finset.range (m + 1))
     (f := fun i y => (Gcoef (I := I) B m i * t ^ i) * B.w i t y)
     (fun i _ => Filter.Eventually.of_forall fun y =>
@@ -705,7 +705,7 @@ theorem Gfun_dissipative (B : Tower (I := I) G)
       t * B.K ≤ (B.α / B.K) * B.K :=
         mul_le_mul_of_nonneg_right htle (le_of_lt B.curvatureBound_pos)
       _ = B.α := div_mul_cancel₀ B.α (ne_of_gt B.curvatureBound_pos)
-  let τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime B.D :=
+  let τ : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime B.D :=
     ⟨t, B.regular_on_positive_time t htmem htpos⟩
   set dvec : ℕ → Real := fun i => Classical.choose (B.towerHeatBound i τ x) with hdvec
   have hspec : ∀ i : ℕ,
@@ -922,7 +922,7 @@ theorem estimate [CompactSpace M] (B : Tower (I := I) G) :
           DifferentiableWithinAt Real (fun r : Real => Gfun (I := I) B m r y) (Set.Icc 0 B.T)
             s := by
         intro s hsmem hspos y
-        let τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime B.D :=
+        let τ : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime B.D :=
           ⟨s, B.regular_on_positive_time s hsmem hspos⟩
         set dvec : ℕ -> Real := fun i => Classical.choose (B.towerHeatBound i τ y) with hdvec
         have hd : ∀ i ∈ Finset.range (m + 1),
@@ -1032,8 +1032,8 @@ variable [CompactSpace M]
 
 omit [CompleteSpace E] [T2Space M] in
 theorem le_towerConst_sq_mul_sq_div_pow
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     {w wLap : Nat -> Real -> M -> Real}
     (levelC : Nat -> Real)
@@ -1047,7 +1047,7 @@ theorem le_towerConst_sq_mul_sq_div_pow
     (hTK : T <= aScale / K)
     (hheat : forall k : Nat, TowerHeatBoundOn (D := D) w wLap (levelC k) k)
     (hLap : forall k : Nat, forall t : Real, t ∈ Set.Icc 0 T -> 0 < t -> forall x : M,
-      DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+      DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
         (fun _y : M => (0 : TangentSpace I _y)) (w k t) x = wLap k t x)
     (hw_cont : forall k : Nat, ContinuousOn (fun p : Real × M => w k p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T))
@@ -1196,9 +1196,9 @@ theorem le_towerConst_sq_mul_sq_div_pow
             funext z
             rw [hw'_val_gt k hk]
           rw [hwLap'_val_gt k hk, hfun]
-          rw [DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift_zero_drift,
-            DifferentialGeometry.Geometry.Curvature.heatOperator_eq_laplacianAt,
-            DifferentialGeometry.Geometry.Curvature.laplacianAt_eq]
+          rw [DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift_zero_drift,
+            DifferentialGeometry.Geometry.Operator.Family.heatOperator_eq_laplacianAt,
+            DifferentialGeometry.Geometry.Operator.Family.laplacianAt_eq]
           exact DifferentialGeometry.Geometry.Operator.laplacian_const
             (I := I) (G.connection s) (G.metric s) 0 y
       continuous := by
@@ -1252,7 +1252,7 @@ theorem le_towerConst_sq_mul_sq_div_pow
   rw [hw'_val_le m le_rfl t x] at hkey
   exact hkey
 
-end DifferentialGeometry.Analysis.Parabolic.BernsteinTower
+end DifferentialGeometry.Analysis.Parabolic.Bernstein
 end
 section
 
@@ -1265,7 +1265,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Analysis.Parabolic.Bernstein
 
 open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff BigOperators
@@ -1279,12 +1279,12 @@ variable [CompleteSpace E] [T2Space M]
 variable [I.Boundaryless] [CompactSpace M]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
-namespace BernsteinTower
+
 
 omit [CompleteSpace E] [T2Space M] in
-theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.estimate_of_heat
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+theorem Tower.estimate_of_heat
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     {w wLap : Nat -> Real -> M -> Real}
     (levelC : Nat -> Real)
@@ -1298,7 +1298,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
     (hTK : T <= aScale / K)
     (hheat : forall k : Nat, TowerHeatBoundOn (D := D) w wLap (levelC k) k)
     (hLap : forall k : Nat, forall t : Real, t ∈ Set.Icc 0 T -> 0 < t -> forall x : M,
-      DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+      DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
         (fun _y : M => (0 : TangentSpace I _y)) (w k t) x = wLap k t x)
     (hw_cont : forall k : Nat, ContinuousOn (fun p : Real × M => w k p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T))
@@ -1310,7 +1310,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
     (m : Nat) (c : Real) (hc : 0 <= c)
     (hlevelC : forall k : Nat, k <= m -> levelC k <= c)
     {t : Real} (htmem : t ∈ Set.Icc 0 T) (htpos : 0 < t) (x : M) :
-    w m t x <= (Analysis.Parabolic.BernsteinTower.towerConst c aScale m) ^ 2 * K ^ 2 / t ^ m := by
+    w m t x <= (Analysis.Parabolic.Bernstein.towerConst c aScale m) ^ 2 * K ^ 2 / t ^ m := by
   classical
   let w' : Nat -> Real -> M -> Real := fun k =>
     if k <= m then w k else fun _ _ => 0
@@ -1361,7 +1361,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
     have hj_le : j <= m := le_trans hjk hk
     have hkj_le : k - j <= m := le_trans (Nat.sub_le k j) hk
     rw [hw'_val_le j hj_le, hw'_val_le (k - j) hkj_le, hw'_val_le k hk]
-  let B : Analysis.Parabolic.BernsteinTower.Tower (I := I) G :=
+  let B : Analysis.Parabolic.Bernstein.Tower (I := I) G :=
     { D := D
       w := w'
       wLap := wLap'
@@ -1447,9 +1447,9 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
             funext z
             rw [hw'_val_gt k hk]
           rw [hwLap'_val_gt k hk, hfun]
-          rw [DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift_zero_drift,
-            DifferentialGeometry.Geometry.Curvature.heatOperator_eq_laplacianAt,
-            DifferentialGeometry.Geometry.Curvature.laplacianAt_eq]
+          rw [DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift_zero_drift,
+            DifferentialGeometry.Geometry.Operator.Family.heatOperator_eq_laplacianAt,
+            DifferentialGeometry.Geometry.Operator.Family.laplacianAt_eq]
           exact DifferentialGeometry.Geometry.Operator.laplacian_const
             (I := I) (G.connection s) (G.metric s) 0 y
       continuous := by
@@ -1497,14 +1497,14 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
           filter_upwards with z
           exact congrArg (fun v => (⟨z, v⟩ : TotalSpace E (TangentSpace I)))
             (DifferentialGeometry.Geometry.Operator.gradientFun_const (I := I) (G.metric s) 0 z) }
-  have hkey : B.w m t x <= (Analysis.Parabolic.BernsteinTower.towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m :=
+  have hkey : B.w m t x <= (Analysis.Parabolic.Bernstein.towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m :=
     B.estimate_div m htmem htpos x
   simp only [B] at hkey
   rw [hw'_val_le m le_rfl t x] at hkey
   exact hkey
 
-end BernsteinTower
 
-end DifferentialGeometry.Analysis.Parabolic
+
+end DifferentialGeometry.Analysis.Parabolic.Bernstein
 end
 end

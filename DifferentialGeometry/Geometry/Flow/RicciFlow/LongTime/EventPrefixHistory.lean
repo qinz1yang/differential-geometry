@@ -11,21 +11,21 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-theorem rm_sq_bound_of_stage_eq {H : ObservedHistory.{u}}
+theorem rm_sq_bound_of_stage_eq {H : EventData.ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (B : BackwardPointTrace H first last hle x) {m m' : Fin (H.eventCount + 1)} (hm : m' = m)
     (h1 : first ≤ m) (h2 : m ≤ last) (h1' : first ≤ m') (h2' : m' ≤ last) (v C : ℝ)
@@ -36,7 +36,7 @@ theorem rm_sq_bound_of_stage_eq {H : ObservedHistory.{u}}
   subst hm
   exact h
 
-private theorem isTracedRegion_of_stage_index_P6M (H : ObservedHistory.{u})
+private theorem isTracedRegion_of_stage_index_P6M (H : EventData.ObservedHistory.{u})
     (τ : Icc (0 : ℝ) H.horizon) (last : Fin (H.eventCount + 1)) (hlast : H.activeStage τ = last)
     (p : (H.stage last).Carrier) (p' : (H.stageAt τ).Carrier) (hp : HEq p p')
     {ρ δ C : ℝ} (hρ : 0 < ρ) (hδ : 0 < δ)
@@ -138,11 +138,11 @@ theorem isParabolicallyRmControlledBall_of_eventPrefix (j : Fin K.eventCount) {T
       (((K.eventPrefix j T hjT hTj).toHistory.isParabolicallyRmControlledBall_iff_isTracedRegion
         τ p r).1 h))
 
-private theorem volume_ball_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
+private theorem volume_ball_congr_P6M (H : EventData.ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') (b : ℝ) :
-    riemannianVolumeMeasure ThreeModel (H.stage m).Carrier g (riemannianBallOf g p b) =
-      riemannianVolumeMeasure ThreeModel (H.stage m').Carrier (H.stageMetric m' v)
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage m).Carrier g (riemannianBallOf g p b) =
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage m').Carrier (H.stageMetric m' v)
         (riemannianBallOf (H.stageMetric m' v) p' b) := by
   subst hg
   subst hm
@@ -156,7 +156,7 @@ theorem tested_noncollapse_eventPrefix (j : Fin K.eventCount) {κ ρ a t : ℝ}
       ∀ z ∈ U, ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
     (hend : (K.prefixAt j.castSucc).time (Fin.last (K.prefixAt j.castSucc).eventCount) =
@@ -171,7 +171,7 @@ theorem tested_noncollapse_eventPrefix (j : Fin K.eventCount) {κ ρ a t : ℝ}
         ∀ (b : ℝ), 0 < b → b ≤ ρ →
           B.toHistory.isParabolicallyRmControlledBall tm yy b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
                 (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                 (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                   yy b) := by
@@ -193,7 +193,7 @@ theorem tested_noncollapse_eventPrefix (j : Fin K.eventCount) {κ ρ a t : ℝ}
     ((K.eventPrefix j T hT hTs).toHistory.stageMetric (B.toHistory.activeStage tm) T) hmet yy zz
     hzz.symm b).symm
 
-private theorem trace_index_P6M (H : ObservedHistory.{u})
+private theorem trace_index_P6M (H : EventData.ObservedHistory.{u})
     (P : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → Prop)
     {f l f' l' : Fin (H.eventCount + 1)} (hf : f = f') (hl : l = l') {hle : f ≤ l}
     {hle' : f' ≤ l'} {x : (H.stage l).Carrier} {x' : (H.stage l').Carrier} (hx : HEq x x')
@@ -205,7 +205,7 @@ private theorem trace_index_P6M (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx
   exact hK A
 
-private theorem trace_index₂_P6M (H : ObservedHistory.{u})
+private theorem trace_index₂_P6M (H : EventData.ObservedHistory.{u})
     (P : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → (H.stage m).Carrier → Prop)
     {f l f' l' : Fin (H.eventCount + 1)} (hf : f = f') (hl : l = l') {hle : f ≤ l}
     {hle' : f' ≤ l'} {x₁ x₂ : (H.stage l).Carrier} {x₁' x₂' : (H.stage l').Carrier}
@@ -282,7 +282,7 @@ theorem forall_trace₂_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (K.backwardPointTraceOfPrefix j.castSucc ⟨tr₂.point, tr₂.endpoint_eq, tr₂.crossing⟩)
     (hK hvτ')
 
-private theorem mem_ball_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
+private theorem mem_ball_congr_P6M (H : EventData.ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p x : (H.stage m).Carrier) (p' x' : (H.stage m').Carrier) (hp : HEq p p') (hx : HEq x x')
     (b : ℝ) (h : x ∈ riemannianBallOf g p b) : x' ∈ riemannianBallOf (H.stageMetric m' v) p' b := by
@@ -310,7 +310,7 @@ theorem mem_ball_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem hwit_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {ε C1s C2s qs ρ θ : ℝ}
@@ -359,7 +359,7 @@ theorem hwit_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem hkappa_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {κ ρnc ρ θ : ℝ}
@@ -371,7 +371,7 @@ theorem hkappa_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
         K.toHistory.isParabolicallyRmControlledBall v
           (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ x ∈ riemannianBallOf (E.stageMetric (E.activeStage τ) τ) p ρ,
       ∀ (v : Icc (0 : ℝ) E.horizon) (hvt : v ≤ τ), (τ : ℝ) - θ ≤ v →
@@ -381,7 +381,7 @@ theorem hkappa_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
         E.isParabolicallyRmControlledBall v
           (tr.point (E.activeStage v) le_rfl (E.activeStage_mono hvt)) r'' →
         ENNReal.ofReal (κ * r'' ^ 3) ≤
-          Geometry.Collapse.ballVolume (E.stageMetric (E.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (E.stageMetric (E.activeStage v) v)
             (tr.point (E.activeStage v) le_rfl (E.activeStage_mono hvt)) r'' := by
   subst hE
   intro x hx v hvt hθ tr r'' hr hrρ hball
@@ -398,7 +398,7 @@ theorem hkappa_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (fun m pt => (∀ pt' : (K.toHistory.stageAt v').Carrier, HEq pt' pt →
         K.toHistory.isParabolicallyRmControlledBall v' pt' r'') →
       ENNReal.ofReal (κ * r'' ^ 3) ≤
-        Geometry.Collapse.ballVolume (K.toHistory.stageMetric m v) pt r'')
+        DifferentialGeometry.Geometry.Measure.ballVolume (K.toHistory.stageMetric m v) pt r'')
     (fun hvτ' tr' hc => hK x' hx' v' hvτ' (by rw [← hττ]; exact hθ) tr' r'' hr hrρ
       (hc _ HEq.rfl)) tr
   have hc : ∀ pt' : (K.toHistory.stageAt v').Carrier,
@@ -413,7 +413,7 @@ theorem hkappa_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem hbcad_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {ρ δ A' Dd' C' : ℝ}
@@ -478,14 +478,14 @@ theorem hbcad_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem volume_ball_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     (b : ℝ) :
-    riemannianVolumeMeasure ThreeModel (E.stageAt τ).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.stageAt τ).Carrier
         (E.stageMetric (E.activeStage τ) τ)
         (riemannianBallOf (E.stageMetric (E.activeStage τ) τ) p b) =
-      riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ').Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ').Carrier
         (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ')
         (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' b) := by
   subst hE
@@ -500,7 +500,7 @@ theorem volume_ball_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem isTracedRegion_of_eventPrefix' (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {ρ δ C : ℝ} (h : E.isTracedRegion τ p ρ δ C) : K.toHistory.isTracedRegion τ' p' ρ δ C := by
@@ -514,10 +514,10 @@ namespace ObservedHistory
 variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
   {hjt : ∀ n, (K n).time (j n).castSucc < t n} {htj : ∀ n, t n < (K n).time (j n).succ}
   {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon} {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-  {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+  {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem hwit_seq_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hwit_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ε C1s C2s : ℝ} {qs : ℕ → ℝ}
     (hK : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
@@ -552,7 +552,7 @@ theorem hwit_seq_of_eventPrefix
   exact (K n).hwit_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hkappa_seq_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hkappa_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {κ : ℝ} {ρnc : ℕ → ℝ}
     (hK : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
@@ -566,7 +566,7 @@ theorem hkappa_seq_of_eventPrefix
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume
+            DifferentialGeometry.Geometry.Measure.ballVolume
               ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
               (tr.point ((K n).toHistory.activeStage v) le_rfl
                 ((K n).toHistory.activeStage_mono hvt)) r'') :
@@ -580,14 +580,14 @@ theorem hkappa_seq_of_eventPrefix
           (Hs n).isParabolicallyRmControlledBall v
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' := by
   intro D T hD hT
   filter_upwards [hK D T hD hT] with n hn
   exact (K n).hkappa_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hbcad_seq_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hbcad_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
     (hK : ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw →
@@ -641,18 +641,18 @@ theorem hbcad_seq_of_eventPrefix
   exact (K n).hbcad_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hseed_seq_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hseed_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {r₀ w : ℝ}
     (hK : ∀ᶠ n in atTop,
       ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel ((K n).toHistory.stageAt (σ n)).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((K n).toHistory.stageAt (σ n)).Carrier
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           (riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
             (σ n)) (y n) (r₀ / Real.sqrt (R n)))) :
     ∀ᶠ n in atTop,
       ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel ((Hs n).stageAt (ts n)).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hs n).stageAt (ts n)).Carrier
           ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
           (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
             (r₀ / Real.sqrt (R n))) := by
@@ -661,11 +661,11 @@ theorem hseed_seq_of_eventPrefix
     (hσ n) (ys n) (y n) (hys n)]
   exact hn
 
-theorem depthExtendable_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.depthExtendable_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ψ : ℕ → ℕ} {T : ℝ}
-    (h : DepthExtendable Hs ts ys R ψ T) :
-    DepthExtendable (fun n => (K n).toHistory) σ y R ψ T := by
+    (h : EventData.ObservedHistory.DepthExtendable Hs ts ys R ψ T) :
+    EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) σ y R ψ T := by
   intro A hA
   obtain ⟨C, hC, hev⟩ := h A hA
   refine ⟨C, hC, ?_⟩

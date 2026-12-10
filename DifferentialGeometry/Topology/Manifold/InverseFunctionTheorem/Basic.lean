@@ -47,8 +47,8 @@ noncomputable section
 open Set Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Coordinates
+namespace DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem
+
 
 variable {n : WithTop ℕ∞}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -444,5 +444,5 @@ theorem isLocalDiffeomorphAt_of_coordinates
     rw [hcz]
     exact (d.toPartialEquiv.left_inv hfzd).symm
 
-end Coordinates
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem

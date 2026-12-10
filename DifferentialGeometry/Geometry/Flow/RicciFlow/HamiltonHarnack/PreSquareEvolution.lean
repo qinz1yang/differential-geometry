@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
-namespace UQuadratic
+namespace HamiltonHarnack
 
 variable {Idx : Type*} [Fintype Idx]
 
@@ -43,9 +43,9 @@ private theorem curvature_reaction_contraction
   simpa only [hcomp] using
     DifferentialGeometry.Geometry.Curvature.curvatureReaction_quadraticForm_eq R U hRm hU
 
-end UQuadratic
+end HamiltonHarnack
 
-namespace Mixed
+namespace HamiltonHarnack
 
 variable {Idx : Type*} [Fintype Idx]
 
@@ -262,7 +262,7 @@ private theorem pre_square_mixed_contraction
 variable [DecidableEq Idx]
 
 private theorem mixed_evolution_contraction
-    (clock : HarnackClock)
+    (clock : Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -367,7 +367,7 @@ private theorem mixed_evolution_contraction
   have hH2 : H2 = -H1 := by
     unfold H2 H1
     rw [sum_four_swap_first_second]
-    rw [← Tensor0SBundle.sum_neg_eq_neg_sum (fun a b c d =>
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum_neg_eq_neg_sum (fun a b c d =>
       nablaR a a b d c * W b * U c d)]
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
@@ -478,7 +478,7 @@ private theorem mixed_evolution_contraction
               (fun i j => if i = j then 1 else 0) W e a b * U c d) =
         4 * A := by
     rw [hLP, hLW, hDK, hD, hG, hH]
-    field_simp [HarnackClock.elapsed_ne_zero clock]
+    field_simp [Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
     ring
   change
     2 * (∑ a, ∑ b, ∑ c,
@@ -494,9 +494,9 @@ private theorem mixed_evolution_contraction
   rw [hReduced]
   exact pre_square_mixed_contraction R P U W hRm hP hU
 
-end Mixed
+end HamiltonHarnack
 
-namespace Covector
+namespace HamiltonHarnack
 
 variable {Idx : Type*} [Fintype Idx]
 
@@ -510,7 +510,7 @@ private theorem sumFour_swap23
 variable [DecidableEq Idx]
 
 private theorem hamilton_w2_derivative_terms
-    (clock : HarnackClock)
+    (clock : Multilinear.Alternating.HarnackClock)
     (Ric : Idx -> Idx -> Real)
     (nablaP : Idx -> Idx -> Idx -> Idx -> Real)
     (W : Idx -> Real)
@@ -536,7 +536,7 @@ private theorem hamilton_w2_derivative_terms
   have hAR' : AR' = -AR := by
     unfold AR' AR
     rw [sumFour_swap23]
-    rw [← Tensor0SBundle.sum_neg_eq_neg_sum (fun e a b c =>
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum_neg_eq_neg_sum (fun e a b c =>
       nablaP e a b c * Ric e a * W b * W c)]
     refine Finset.sum_congr rfl fun e _ => ?_
     refine Finset.sum_congr rfl fun a _ => ?_
@@ -547,7 +547,7 @@ private theorem hamilton_w2_derivative_terms
   have hAD' : AD' = -AD := by
     unfold AD' AD
     rw [sumFour_swap23]
-    rw [← Tensor0SBundle.sum_neg_eq_neg_sum (fun e a b c =>
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.sum_neg_eq_neg_sum (fun e a b c =>
       nablaP e a b c * (if e = a then (1 : Real) else 0) * W b * W c)]
     refine Finset.sum_congr rfl fun e _ => ?_
     refine Finset.sum_congr rfl fun a _ => ?_
@@ -699,11 +699,11 @@ private theorem hamilton_w2_derivative_terms
     ring
   rw [hReaction, hJet]
   unfold D
-  field_simp [HarnackClock.elapsed_ne_zero clock]
+  field_simp [Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
   ring
 
 private theorem hamilton_w2_curvature_contraction
-    (clock : HarnackClock)
+    (clock : Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (W : Idx -> Real)
@@ -731,7 +731,7 @@ private theorem hamilton_w2_curvature_contraction
             (Ric e b + (1 / (2 * clock.elapsed)) *
               (if e = b then 1 else 0)) * W a) := by
     unfold hamiltonTestJetDerivU
-    field_simp [HarnackClock.elapsed_ne_zero clock]
+    field_simp [Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
     ring
   simpa only [hjet] using
     DifferentialGeometry.Geometry.Curvature.hamiltonTestJet_curvature_contraction_eq
@@ -761,7 +761,7 @@ private theorem hamilton_w2_p_square
       rw [Finset.sum_comm]
 
 private theorem covector_evolution_contraction
-    (clock : HarnackClock)
+    (clock : Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaRic : Idx -> Idx -> Idx -> Real)
@@ -919,7 +919,7 @@ private theorem covector_evolution_contraction
             ((∑ c, ∑ d, R a c d b * Ric c d) * W a * W b) +
           (1 / (2 * clock.elapsed ^ 2)) * (Ric a b * W a * W b) := by
       unfold M divP hamiltonMComponent hamiltonCurvatureRicciComponent
-      field_simp [HarnackClock.elapsed_ne_zero clock]
+      field_simp [Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
     calc
       2 * (∑ a, ∑ b, M a b * ((1 / clock.elapsed) * W a) * W b) =
           2 * (∑ a, ∑ b,
@@ -941,7 +941,7 @@ private theorem covector_evolution_contraction
             (1 / clock.elapsed ^ 2) *
               ∑ a, ∑ b, Ric a b * W a * W b := by
         simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
-        field_simp [HarnackClock.elapsed_ne_zero clock]
+        field_simp [Multilinear.Alternating.HarnackClock.elapsed_ne_zero clock]
       _ = 2 * (1 / clock.elapsed) * D +
             2 * (1 / clock.elapsed) * C +
             (1 / clock.elapsed ^ 2) * T := by
@@ -967,12 +967,12 @@ private theorem covector_evolution_contraction
   rw [hReaction, hClock, hCurvature, hPS]
   linear_combination hDerivative
 
-end Covector
+end HamiltonHarnack
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 theorem hamiltonBlockRawProduct_eq_pre_square
-    (clock : HarnackClock)
+    (clock : Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -1027,14 +1027,14 @@ theorem hamiltonBlockRawProduct_eq_pre_square
       K a b c d * DU e a b * DU e c d)
   have hU2 : U2 = hamiltonBlockPreSquareK K U := by
     unfold U2 LK K hamiltonBlockPreSquareK
-    exact UQuadratic.curvature_reaction_contraction R U hRm hU
+    exact HamiltonHarnack.curvature_reaction_contraction R U hRm hU
   have hUW : UW = hamiltonBlockPreSquareP K P U W := by
     unfold UW LP P LW DU K DK
-    exact Mixed.mixed_evolution_contraction clock R Ric nablaR nablaRic U W hRm
+    exact HamiltonHarnack.mixed_evolution_contraction clock R Ric nablaR nablaRic U W hRm
       hNablaRm hNablaRic hContract hU
   have hW2 : W2 = hamiltonBlockPreSquareM K P M W := by
     unfold W2 LM M LW DU K P
-    exact Covector.covector_evolution_contraction clock R Ric nablaRic nablaP W
+    exact HamiltonHarnack.covector_evolution_contraction clock R Ric nablaRic nablaP W
       hRm hRic hTrace hNablaPSkew
   change hamiltonBlockRawProduct K P M LK LP LM DK nablaP DU LW U W =
     hamiltonBlockPreSquare K P M U W

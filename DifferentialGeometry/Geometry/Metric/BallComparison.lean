@@ -311,15 +311,15 @@ theorem interior_setOf_le_of_band_flow {X : Type*} [TopologicalSpace X] {η : X 
 
 section Riemannian
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -393,7 +393,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist p x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   have hK : IsCompact (η ⁻¹' Icc (1 / 8 : ℝ) 3) :=
     isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
@@ -576,12 +576,12 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
         filter_upwards [((isOpen_lt continuous_const hη).inter
           (isOpen_lt hη continuous_const)).mem_nhds ⟨h1, hy'⟩] with z hz
         exact hJf_band z hz.1 hz.2
-      exact IsLocalDiffeomorphAt.of_eventuallyEq hev ⟨G, hG_src y h1 hy', fun _ _ => rfl⟩
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev ⟨G, hG_src y h1 hy', fun _ _ => rfl⟩
     · have hyc : η y < c := lt_of_le_of_lt (le_of_not_gt h1) hac
       have hev : Jf =ᶠ[𝓝 y] id := by
         filter_upwards [(isOpen_lt hη continuous_const).mem_nhds hyc] with z hz
         exact hJf_id z (le_of_lt hz)
-      exact IsLocalDiffeomorphAt.of_eventuallyEq hev
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev
         ⟨(Diffeomorph.refl I M ∞).toPartialDiffeomorph, mem_univ y, fun _ _ => rfl⟩
   have hlevJ : ∀ y, c < η y → η y < ρ → c < η (Jf y) := by
     intro y hc hρ'
@@ -692,7 +692,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
         _ = 3 * e / (1 - ε) := by field_simp
   have hne' : ({x : M | η x < ρ}).Nonempty := ⟨p, lt_trans hpη hcρ⟩
   obtain ⟨Jpd, hJs, hJt, hJfun⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hU hne' hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hU hne' hinj
   have hJapp : ∀ y, Jpd y = Jf y := fun y => by rw [hJfun]
   refine ⟨Jpd, by rw [hJs, hint], by rw [hJt, himg], fun x _ hxc => ?_, fun x hx => ?_, ?_, ?_⟩
   · rw [hJapp]
@@ -748,20 +748,20 @@ end Riemannian
 section PullbackClosedBall
 
 variable {P : Type*} [TopologicalSpace P]
-  [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace P]
-  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ P]
+  [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ P]
   {L : Type*} [TopologicalSpace L]
-  [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace L]
-  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ L] [T2Space L]
+  [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace L]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ L] [T2Space L]
 
 theorem riemannianClosedBallOf_pullbackMetricCross_symm
-    (g : SmoothRiemannianMetric DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel P)
-    (Ψ : L ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ P)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P)
+    (Ψ : L ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ P)
     (p : P) (r : ℝ) :
-    riemannianClosedBallOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
+    riemannianClosedBallOf (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ)
         (Ψ.symm p) r = Ψ ⁻¹' riemannianClosedBallOf g p r := by
   ext y
-  change riemannianEDistOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
+  change riemannianEDistOf (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ)
       (Ψ.symm p) y ≤ _ ↔ riemannianEDistOf g p (Ψ y) ≤ _
   rw [DifferentialGeometry.Geometry.Metric.riemannianEDistOf_pullbackMetricCross,
     Ψ.apply_symm_apply]
@@ -772,10 +772,10 @@ end DifferentialGeometry.Geometry.Metric
 
 section IsometricBalls
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -816,7 +816,7 @@ theorem image_riemannianBall_eq_of_isometric_on_compact_ball_lift
       exact hle'.trans hx
     · intro y hy
       obtain ⟨hyt, hx⟩ :=
-        DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower h g F p hs
+        DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower h g F p hs
           (show (0 : ℝ) < 1 by norm_num) (by simpa using hbs) hcpt hsource hlower y hy
       exact ⟨F.symm y, by simpa only [one_mul] using hx, F.right_inv' hyt⟩
   apply Set.Subset.antisymm
@@ -842,6 +842,6 @@ theorem image_riemannianBall_eq_of_isometric_on_compact_ball_lift
     refine ⟨x, ?_, hxy⟩
     exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hdr)
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.PartialDiffeomorph
 
 end IsometricBalls

@@ -29,8 +29,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,8 +38,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u w
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem enclosures_and_cutoff_of_residual_estimate :
     ∃ β₀ : ℝ, 0 < β₀ ∧
@@ -54,7 +54,7 @@ theorem enclosures_and_cutoff_of_residual_estimate :
         (Y : Type w) [MetricSpace Y] (q : M) (a : Y),
       ∀ {β : ℝ}, β ≤ β₀ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       (∀ x ∈ ball q 200, dist (F.toFun x).snd a < 1) →
       ∃ η : M → ℝ², η q = 0 ∧ (∀ x ∈ ball q 200, η x = 0 → x ∈ ball q 2) ∧
         ∃ ζ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ HasCompactSupport ζ ∧

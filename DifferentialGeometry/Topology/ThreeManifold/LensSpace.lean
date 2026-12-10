@@ -144,11 +144,11 @@ theorem lensSpaceFormAction_one (p : ℕ) [NeZero p] :
 theorem lensSpaceFormAction_range_free {p : ℕ} [NeZero p] {q : ℤ}
     (hpq : IsCoprime (p : ℤ) q) (γ : (lensSpaceFormAction p q).range)
     (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
-    (hx : Geometry.sphereDiffeo (n := 3) γ.val x = x) : γ = 1 := by
+    (hx : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x = x) : γ = 1 := by
   obtain ⟨k, hk⟩ := MonoidHom.mem_range.mp γ.2
   have hxval : γ.val (x : EuclideanSpace ℝ (Fin 4)) = (x : EuclideanSpace ℝ (Fin 4)) := by
     have h := congrArg Subtype.val hx
-    simpa only [Geometry.sphereDiffeo_coe] using h
+    simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] using h
   have hx0 : (x : EuclideanSpace ℝ (Fin 4)) ≠ 0 := by
     intro h
     have h1 := mem_sphere_zero_iff_norm.mp x.2
@@ -174,7 +174,7 @@ def lensSpaceFormGroup (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ)
     by_cases h : γ = 1
     · have hv : γ.val = 1 := congrArg Subtype.val h
       rw [hv]
-      exact Geometry.sphereDiffeo_preservesOrientation_of_det_eq_one _ (by
+      exact DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one _ (by
         change LinearMap.det (1 : EuclideanSpace ℝ (Fin 4) →ₗ[ℝ]
           EuclideanSpace ℝ (Fin 4)) = 1
         exact LinearMap.det_id)

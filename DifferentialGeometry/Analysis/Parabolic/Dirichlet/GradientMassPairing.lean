@@ -12,11 +12,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -49,7 +48,7 @@ theorem integral_mass_inner_eq_integral_spacetime_weak_partial
     ∀ (τ : Lp ℝ 2 ((timeMeasure T).restrict (Icc a b))) (z : H1ComplDirichlet q),
       (∫ t, τ t * inner ℝ (H1ComplDirichletToLp q (v t))
         (H1ComplDirichletToLp q z) ∂((timeMeasure T).restrict (Icc a b))) =
-      ∫ p, τ p.1 * η p.2 * MetricExtension.densityOnEuclid q α p.2 *
+      ∫ p, τ p.1 * η p.2 * Elliptic.densityOnEuclid q α p.2 *
         dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) k u p *
         H1ComplDirichletToLp q z ((extChartAt I_hs α).symm
           ((toEuclidean (E := EuN)).symm p.2))
@@ -112,7 +111,7 @@ theorem integral_mass_inner_eq_integral_spacetime_weak_partial_of_subset
     ∀ (τ : Lp ℝ 2 ((timeMeasure T).restrict (Icc a b))) (z : H1ComplDirichlet q),
       (∫ t, τ t * inner ℝ (H1ComplDirichletToLp q (v t))
         (H1ComplDirichletToLp q z) ∂((timeMeasure T).restrict (Icc a b))) =
-      ∫ p, τ p.1 * η p.2 * MetricExtension.densityOnEuclid q α p.2 *
+      ∫ p, τ p.1 * η p.2 * Elliptic.densityOnEuclid q α p.2 *
         dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) k u p *
         H1ComplDirichletToLp q z ((extChartAt I_hs α).symm
           ((toEuclidean (E := EuN)).symm p.2))
@@ -143,7 +142,7 @@ theorem integral_mass_inner_eq_integral_spacetime_weak_partial_of_subset
     hη hηc hηs u v k hv τ z).trans
   apply integral_congr_ae
   filter_upwards [hVV] with p hp
-  change τ p.1 * η p.2 * MetricExtension.densityOnEuclid q α p.2 * V₀ p * _ = _
+  change τ p.1 * η p.2 * Elliptic.densityOnEuclid q α p.2 * V₀ p * _ = _
   rw [hp]
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

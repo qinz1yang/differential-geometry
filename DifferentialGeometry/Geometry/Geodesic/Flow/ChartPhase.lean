@@ -16,42 +16,37 @@ public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Flow
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def chartPhaseVF (g : SmoothRiemannianMetric I M) (α : M) : E × E → E × E :=
-  fun z => (z.2, - chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
+  fun z => (z.2, - Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartPhaseVF_apply (g : SmoothRiemannianMetric I M) (α : M)
     (z : E × E) :
     chartPhaseVF (I := I) g α z =
-      (z.2, - chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
+      (z.2, - Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartPhaseVF_mk (g : SmoothRiemannianMetric I M) (α : M)
     (x v : E) :
     chartPhaseVF (I := I) g α (x, v) =
-      (v, - chartChristoffelContraction (I := I) g α v v x) := rfl
+      (v, - Equation.chartChristoffelContraction (I := I) g α v v x) := rfl
 
 variable [I.Boundaryless]
 
@@ -65,9 +60,9 @@ theorem chartPhaseVF_contDiffOn
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
     contDiff_snd.contDiffOn
   have hΓ : ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
+      (fun z : E × E => Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    contDiffOn_chartChristoffelContraction (I := I) g α
+    Local.contDiffOn_chartChristoffelContraction (I := I) g α
   exact hfst.prodMk hΓ.neg
 
 def chartPhaseVFCutoff (g : SmoothRiemannianMetric I M) (α : M)
@@ -797,9 +792,9 @@ theorem exists_smooth_chartPhase_localFlow
     hΦ'.apply_initial (x₀, v₀) (Metric.mem_closedBall_self (by exact_mod_cast (le_of_lt hrN)))
   exact ⟨b, rN, εN, ρ, T, Φ, hrN, hεN, hρ_pos, hT, hb_sub, hΦ', hCDOn, hinitial⟩
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Flow
 
 end

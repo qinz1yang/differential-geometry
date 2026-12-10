@@ -11,7 +11,7 @@ open Convexity.StdSimplex (coordinateSet coordinateMap continuous_coordinateMap
   coordinateEquiv coordinateHomeomorph coordinateEquiv_map coordinateMap_comp_apply)
 open scoped Topology Simplicial
 
-namespace DifferentialGeometry.Topology.SimplexPrism
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
@@ -110,27 +110,27 @@ theorem triangularPrism_boundary {A : Type*} [AddCommGroup A]
 def triangularPrismChain {X : Type u} [TopologicalSpace X]
     (H : C(unitInterval × coordinateSet ℝ (Fin 3), X)) : (integralSingularChains X).X 3 :=
   ∑ k : Fin 3, (-1 : ℤ) ^ k.val •
-    integralSimplexChain 3 (prismSimplex 2 3 H (triangularPrismCells k))
+    DifferentialGeometry.Topology.integralSimplexChain 3 (prismSimplex 2 3 H (triangularPrismCells k))
 
 theorem triangularPrismChain_boundary {X : Type u} [TopologicalSpace X]
     (H : C(unitInterval × coordinateSet ℝ (Fin 3), X)) :
     (integralSingularChains X).d 3 2 (triangularPrismChain H) =
-      integralSimplexChain 2 (prismSimplex 2 2 H (triangularPrismEnd 1)) -
-        integralSimplexChain 2 (prismSimplex 2 2 H (triangularPrismEnd 0)) +
+      DifferentialGeometry.Topology.integralSimplexChain 2 (prismSimplex 2 2 H (triangularPrismEnd 1)) -
+        DifferentialGeometry.Topology.integralSimplexChain 2 (prismSimplex 2 2 H (triangularPrismEnd 0)) +
         ∑ s : Fin 6, triangularPrismSideSigns s •
-          integralSimplexChain 2 (prismSimplex 2 2 H (triangularPrismSides s)) := by
+          DifferentialGeometry.Topology.integralSimplexChain 2 (prismSimplex 2 2 H (triangularPrismSides s)) := by
   have hface : ∀ k : Fin 3,
       (integralSingularChains X).d 3 2
-          (integralSimplexChain 3 (prismSimplex 2 3 H (triangularPrismCells k))) =
+          (DifferentialGeometry.Topology.integralSimplexChain 3 (prismSimplex 2 3 H (triangularPrismCells k))) =
         ∑ i : Fin 4, (-1 : ℤ) ^ i.val •
-          integralSimplexChain 2 (prismSimplex 2 2 H
+          DifferentialGeometry.Topology.integralSimplexChain 2 (prismSimplex 2 2 H
             (fun j => triangularPrismCells k (i.succAbove j))) := by
     intro k
     rw [integralSimplexChain_boundary]
     exact Finset.sum_congr rfl (fun i _ => by rw [prismSimplex_face])
   rw [triangularPrismChain, map_sum]
   simp only [map_zsmul, hface]
-  exact triangularPrism_boundary (fun w => integralSimplexChain 2 (prismSimplex 2 2 H w))
+  exact triangularPrism_boundary (fun w => DifferentialGeometry.Topology.integralSimplexChain 2 (prismSimplex 2 2 H w))
 
 def segmentPrismCells : Fin 2 → Fin 3 → Fin 2 × Fin 2 :=
   ![![(0, 0), (1, 0), (1, 1)], ![(0, 0), (0, 1), (1, 1)]]
@@ -166,27 +166,27 @@ theorem segmentPrism_boundary {A : Type*} [AddCommGroup A]
 def segmentPrismChain {X : Type u} [TopologicalSpace X]
     (H : C(unitInterval × coordinateSet ℝ (Fin 2), X)) : (integralSingularChains X).X 2 :=
   ∑ k : Fin 2, (-1 : ℤ) ^ k.val •
-    integralSimplexChain 2 (prismSimplex 1 2 H (segmentPrismCells k))
+    DifferentialGeometry.Topology.integralSimplexChain 2 (prismSimplex 1 2 H (segmentPrismCells k))
 
 theorem segmentPrismChain_boundary {X : Type u} [TopologicalSpace X]
     (H : C(unitInterval × coordinateSet ℝ (Fin 2), X)) :
     (integralSingularChains X).d 2 1 (segmentPrismChain H) =
-      integralSimplexChain 1 (prismSimplex 1 1 H (segmentPrismEnd 1)) -
-        integralSimplexChain 1 (prismSimplex 1 1 H (segmentPrismEnd 0)) +
+      DifferentialGeometry.Topology.integralSimplexChain 1 (prismSimplex 1 1 H (segmentPrismEnd 1)) -
+        DifferentialGeometry.Topology.integralSimplexChain 1 (prismSimplex 1 1 H (segmentPrismEnd 0)) +
         ∑ s : Fin 2, segmentPrismSideSigns s •
-          integralSimplexChain 1 (prismSimplex 1 1 H (segmentPrismSides s)) := by
+          DifferentialGeometry.Topology.integralSimplexChain 1 (prismSimplex 1 1 H (segmentPrismSides s)) := by
   have hface : ∀ k : Fin 2,
       (integralSingularChains X).d 2 1
-          (integralSimplexChain 2 (prismSimplex 1 2 H (segmentPrismCells k))) =
+          (DifferentialGeometry.Topology.integralSimplexChain 2 (prismSimplex 1 2 H (segmentPrismCells k))) =
         ∑ i : Fin 3, (-1 : ℤ) ^ i.val •
-          integralSimplexChain 1 (prismSimplex 1 1 H
+          DifferentialGeometry.Topology.integralSimplexChain 1 (prismSimplex 1 1 H
             (fun j => segmentPrismCells k (i.succAbove j))) := by
     intro k
     rw [integralSimplexChain_boundary]
     exact Finset.sum_congr rfl (fun i _ => by rw [prismSimplex_face])
   rw [segmentPrismChain, map_sum]
   simp only [map_zsmul, hface]
-  exact segmentPrism_boundary (fun w => integralSimplexChain 1 (prismSimplex 1 1 H w))
+  exact segmentPrism_boundary (fun w => DifferentialGeometry.Topology.integralSimplexChain 1 (prismSimplex 1 1 H w))
 
 def pointPrismCells : Fin 1 → Fin 2 → Fin 2 × Fin 1 :=
   fun _ j => (j, 0)
@@ -212,9 +212,9 @@ theorem pointPrismCells_face_one :
 
 theorem pointPrismSimplex_boundary {X : Type u} [TopologicalSpace X]
     (H : C(unitInterval × coordinateSet ℝ (Fin 1), X)) :
-    (integralSingularChains X).d 1 0 (integralSimplexChain 1 (pointPrismSimplex H)) =
-      integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 1)) -
-        integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 0)) := by
+    (integralSingularChains X).d 1 0 (DifferentialGeometry.Topology.integralSimplexChain 1 (pointPrismSimplex H)) =
+      DifferentialGeometry.Topology.integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 1)) -
+        DifferentialGeometry.Topology.integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 0)) := by
   rw [integralSimplexChain_boundary_one, pointPrismSimplex]
   rw [prismSimplex_face 0 0 H (pointPrismCells 0) 0,
     prismSimplex_face 0 0 H (pointPrismCells 0) 1, pointPrismCells_face_zero,
@@ -224,9 +224,9 @@ theorem exists_chain_boundary_pointPrism {X : Type u} [TopologicalSpace X]
     (H : C(unitInterval × coordinateSet ℝ (Fin 1), X)) :
     ∃ z : (integralSingularChains X).X 1,
       (integralSingularChains X).d 1 0 z =
-        integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 1)) -
-          integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 0)) :=
-  ⟨integralSimplexChain 1 (pointPrismSimplex H), pointPrismSimplex_boundary H⟩
+        DifferentialGeometry.Topology.integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 1)) -
+          DifferentialGeometry.Topology.integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 0)) :=
+  ⟨DifferentialGeometry.Topology.integralSimplexChain 1 (pointPrismSimplex H), pointPrismSimplex_boundary H⟩
 
 theorem pointPrismEnd_one_ne_zero : pointPrismEnd (1 : Fin 2) ≠ pointPrismEnd (0 : Fin 2) := by
   intro h
@@ -237,11 +237,10 @@ theorem exists_chain_boundary_pointPrism_liftedSphere
     (H : C(unitInterval × coordinateSet ℝ (Fin 1), liftedHomotopySphere.{u} 1)) :
     ∃ z : (integralSingularChains (liftedHomotopySphere.{u} 1)).X 1,
       (integralSingularChains (liftedHomotopySphere.{u} 1)).d 1 0 z =
-        integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 1)) -
-          integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 0)) :=
+        DifferentialGeometry.Topology.integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 1)) -
+          DifferentialGeometry.Topology.integralSimplexChain 0 (prismSimplex 0 0 H (pointPrismEnd 0)) :=
   exists_chain_boundary_pointPrism H
 
-open DifferentialGeometry.Topology.SimplexDegree in
 theorem simplexBoundarySphereFilling_iff_liftedSphereTopEquiv_eq :
     SimplexBoundarySphereFilling.{u} ↔
       integralLiftedSphereTopEquiv.{u} 1
@@ -252,7 +251,6 @@ theorem simplexBoundarySphereFilling_iff_liftedSphereTopEquiv_eq :
     ← squareSphereFundamentalClass_eq_integralHomologyClass]
   exact ⟨fun h => congrArg _ h, fun h => (integralLiftedSphereTopEquiv.{u} 1).injective h⟩
 
-open DifferentialGeometry.Topology.SimplexDegree in
 theorem simplexBoundarySphereFilling_of_isSphereHomologyGenerator_and_functional
     (hg : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u})
     (φ : integralSingularHomology 2 (liftedHomotopySphere.{u} 1) →ₗ[ℤ] ℤ)
@@ -282,4 +280,4 @@ theorem simplexBoundarySphereFilling_of_isSphereHomologyGenerator_and_functional
     ← hval (integralHomologyClass 1 (simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ)))
       simplexBoundaryLiftedChain_apply_boundary), hc, he]
 
-end DifferentialGeometry.Topology.SimplexPrism
+end DifferentialGeometry.Topology.Homology

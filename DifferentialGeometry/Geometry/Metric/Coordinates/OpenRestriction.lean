@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,13 +24,13 @@ theorem chartBasisVecFiber_open
     (U : Opens M) (a x : U)
     (hx : (x : M) ∈ (chartAt H (a : M)).source)
     (i : Fin (Module.finrank ℝ E)) :
-    chartBasisVecFiber (I := I) a i x = chartBasisVecFiber (I := I) (a : M) i (x : M) := by
+    Coordinates.Frame.chartBasisVecFiber (I := I) a i x = Coordinates.Frame.chartBasisVecFiber (I := I) (a : M) i (x : M) := by
   let _ : Nonempty U := ⟨a⟩
   have hxU : x ∈ (chartAt H a).source := by
     rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
     exact hx
-  change (trivializationAt E (TangentSpace I (M := U)) a).symmL ℝ x (chartModelBasis E i) =
-    (trivializationAt E (TangentSpace I (M := M)) (a : M)).symmL ℝ (x : M) (chartModelBasis E i)
+  change (trivializationAt E (TangentSpace I (M := U)) a).symmL ℝ x (Analysis.Multilinear.Coordinates.chartModelBasis E i) =
+    (trivializationAt E (TangentSpace I (M := M)) (a : M)).symmL ℝ (x : M) (Analysis.Multilinear.Coordinates.chartModelBasis E i)
   rw [TangentBundle.symmL_trivializationAt_eq_core (I := I) hxU,
     TangentBundle.symmL_trivializationAt_eq_core (I := I) hx,
     tangentCoordChange_opens (I := I) a x x hx]
@@ -44,11 +44,10 @@ theorem chartGramMatrix_restrictOpen
   rw [chartGramMatrix_apply, chartGramMatrix_apply, SmoothRiemannianMetric.restrictOpen_inner,
     chartBasisVecFiber_open U a x hx i, chartBasisVecFiber_open U a x hx j]
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Metric.Coordinates
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
-open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -84,11 +83,10 @@ theorem chartGramOnE_eventuallyEq_restrictOpen
   rw [← hval]
   exact chartGramMatrix_restrictOpen g U a ((extChartAt I a).symm y) hzM i j
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric.Coordinates
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
-open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -128,4 +126,4 @@ theorem chartGramOnE_restrictOpen_on_target (g : SmoothRiemannianMetric I M)
   rw [chartGramOnE_def, chartGramOnE_def]
   exact hh
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric.Coordinates

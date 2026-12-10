@@ -13,12 +13,12 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -26,15 +26,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 private def euclidNeighbourhood (α : M) (U : Set M) :
     Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-  chartTargetEuclid (I := I) (M := M) α ∩
+  Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α ∩
     {y | (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈ U}
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
@@ -42,7 +39,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [Com
 private lemma euclidNeighbourhood_mem_iff (α : M) (U : Set M)
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))} :
     y ∈ euclidNeighbourhood (I := I) (M := M) α U ↔
-      y ∈ chartTargetEuclid (I := I) (M := M) α ∧
+      y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α ∧
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈ U := Iff.rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
@@ -51,8 +48,8 @@ private lemma euclidNeighbourhood_isOpen
     (α : M) {U : Set M} (hU_open : IsOpen U) :
     IsOpen (euclidNeighbourhood (I := I) (M := M) α U) := by
   classical
-  have hchartT_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hchartT_open : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hcont_te : Continuous
       ((toEuclidean (E := E)).symm :
         EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → E) :=
@@ -62,7 +59,7 @@ private lemma euclidNeighbourhood_isOpen
     continuousOn_extChartAt_symm α
   have hmap_target : MapsTo
       ((toEuclidean (E := E)).symm)
-      (chartTargetEuclid (I := I) (M := M) α)
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
       (extChartAt I α).target := by
     intro y hy
     rcases hy with ⟨z, hz_target, hz_eq⟩
@@ -74,11 +71,11 @@ private lemma euclidNeighbourhood_isOpen
       ContinuousOn
         (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
           (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     hcont_extsymm.comp hcont_te.continuousOn hmap_target
   have hset_eq :
       euclidNeighbourhood (I := I) (M := M) α U =
-        chartTargetEuclid (I := I) (M := M) α ∩
+        Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α ∩
           (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
               (extChartAt I α).symm ((toEuclidean (E := E)).symm y)) ⁻¹' U := rfl
   rw [hset_eq]
@@ -126,13 +123,13 @@ theorem exists_chartPushed_tensorComponent_eqOn_covDerivComponentEuclid
       IsOpen V ∧
       toEuclidean ((extChartAt I α) b₀) ∈ V ∧
       Set.EqOn
-        (chartPushedRaw I α
+        (Integration.Measure.Chart.chartPushedRaw I α
           (fun b : M =>
-            tensorChartComponentProjection r s Idx Jdx
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection r s Idx Jdx
               ((trivializationAt (TensorRSModel r s ℝ E)
                   (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ
                 b (S_k_ext.toFun b))))
-        (covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx)
+        (CovDeriv.covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx)
         V := by
   classical
   let _h_top : TopologicalSpace
@@ -154,38 +151,38 @@ theorem exists_chartPushed_tensorComponent_eqOn_covDerivComponentEuclid
       (I := I) (M := M) α hU_sub_good hb₀_U
   refine ⟨S_k_ext, V, hV_open, hb₀_V, ?_⟩
   intro y hy
-  have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α := hy.1
+  have hy_target : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := hy.1
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hb_U : b ∈ U := hy.2
   have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α := hU_sub_good hb_U
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
-  rw [covDerivComponentEuclid_def]
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
+  rw [CovDeriv.covDerivComponentEuclid_def]
   congr 1
   congr 1
   have hStep_BTCi : (S_k_ext : Π b' : M, TensorRSSpace r s I b') b =
       covApply
-        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g))
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection b := hU_eq b hb_U
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) T₀.toSection b := hU_eq b hb_U
   have hSk_unfold :
       S_k_ext.toFun b = (S_k_ext : Π b' : M, TensorRSSpace r s I b') b := rfl
   rw [hSk_unfold, hStep_BTCi]
   rw [covApply_apply]
-  have hCovDerivAt : (TensorRSNabla.tensorRSCovariantDerivative I M r s
+  have hCovDerivAt : (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)).toFun T₀.toSection b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) =
       tensorCovDerivAt (I := I) (M := M) g r s T₀ b
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)) := by
     rw [tensorCovDerivAt_def]
     simp only [ContinuousLinearEquiv.symm_apply_apply]
   rw [hCovDerivAt]
-  exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
+  exact CovDeriv.tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
     (I := I) (M := M) g r s T₀ α k (b := b) hb_good
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion
 
 end

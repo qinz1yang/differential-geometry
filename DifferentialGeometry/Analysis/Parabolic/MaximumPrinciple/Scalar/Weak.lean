@@ -33,7 +33,7 @@ def spacetimeSlab (T : Real) : Set (Real × M) :=
 
 theorem parabolic_const_sub
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (C t : Real) (x : M)
     (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
@@ -88,20 +88,20 @@ theorem parabolic_const_sub
     rw [hsection]
     exact hu_grad
   have hheat_sub :
-      heatOperatorWithDrift (I := I) G t (X t) (fun y : M => u t y - C) x =
-        heatOperatorWithDrift (I := I) G t (X t) (u t) x :=
-    heatOperatorWithDrift_sub_const (I := I) G t (X t) C hu_space x
+      Family.heatOperatorWithDrift (I := I) G t (X t) (fun y : M => u t y - C) x =
+        Family.heatOperatorWithDrift (I := I) G t (X t) (u t) x :=
+    Family.heatOperatorWithDrift_sub_const (I := I) G t (X t) C hu_space x
   have hheat_scale :
-      heatOperatorWithDrift (I := I) G t (X t)
+      Family.heatOperatorWithDrift (I := I) G t (X t)
           ((-1 : Real) • fun y : M => u t y - C) x =
         (-1 : Real) *
-          heatOperatorWithDrift (I := I) G t (X t) (fun y : M => u t y - C) x :=
-    heatOperatorWithDrift_const_smul (I := I) G t (X t) (-1)
+          Family.heatOperatorWithDrift (I := I) G t (X t) (fun y : M => u t y - C) x :=
+    Family.heatOperatorWithDrift_const_smul (I := I) G t (X t) (-1)
       (f := fun y : M => u t y - C) hsub_space hsub_grad
   have hheat :
-      heatOperatorWithDrift (I := I) G t (X t)
+      Family.heatOperatorWithDrift (I := I) G t (X t)
           (fun y : M => C - u t y) x =
-        - heatOperatorWithDrift (I := I) G t (X t) (u t) x := by
+        - Family.heatOperatorWithDrift (I := I) G t (X t) (u t) x := by
     have hfun :
         (fun y : M => C - u t y) =
           ((-1 : Real) • fun y : M => u t y - C) := by
@@ -114,7 +114,7 @@ theorem parabolic_const_sub
 
 theorem parabolic_add
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u v : Real -> M -> Real) (t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real
@@ -133,13 +133,13 @@ theorem parabolic_add
         parabolicOperatorWithDrift (I := I) G T X v t x := by
   unfold parabolicOperatorWithDrift
   rw [derivWithin_fun_add hu_time hv_time]
-  rw [heatDrift_add (I := I) G t (X t)
+  rw [Family.heatDrift_add (I := I) G t (X t)
     hu_space hv_space hu_grad hv_grad]
   ring
 
 theorem parabolic_smul
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (a : Real) (u : Real -> M -> Real) (t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real
@@ -152,22 +152,22 @@ theorem parabolic_smul
       a * parabolicOperatorWithDrift (I := I) G T X u t x := by
   unfold parabolicOperatorWithDrift
   rw [derivWithin_const_mul a hu_time]
-  have hheat := heatOperatorWithDrift_const_smul
+  have hheat := Family.heatOperatorWithDrift_const_smul
     (I := I) G t (X t) a hu_space hu_grad
   have hheat' :
-      heatOperatorWithDrift (I := I) G t (X t)
+      Family.heatOperatorWithDrift (I := I) G t (X t)
           (fun y : M => a * u t y) x =
-        a * heatOperatorWithDrift (I := I) G t (X t) (u t) x := by
-    change heatOperatorWithDrift (I := I) G t (X t)
+        a * Family.heatOperatorWithDrift (I := I) G t (X t) (u t) x := by
+    change Family.heatOperatorWithDrift (I := I) G t (X t)
       (fun y : M => a * u t y) x =
-        a * heatOperatorWithDrift (I := I) G t (X t) (u t) x at hheat
+        a * Family.heatOperatorWithDrift (I := I) G t (X t) (u t) x at hheat
     exact hheat
   rw [hheat']
   ring
 
 theorem parabolic_neg
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real
@@ -188,7 +188,7 @@ theorem parabolic_neg
 
 theorem parabolic_sub
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u v : Real -> M -> Real) (t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real
@@ -243,7 +243,7 @@ theorem parabolic_sub
 theorem parabolic_sum
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {κ : Type} (s : Finset κ)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u : κ -> Real -> M -> Real) (t : Real) (x : M)
     (htime : ∀ i ∈ s, DifferentiableWithinAt Real
@@ -290,7 +290,7 @@ theorem parabolic_sum
 
 theorem parabolic_mul
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u v : Real -> M -> Real) (t : Real) (x : M)
     (hu_time : DifferentiableWithinAt Real
@@ -308,15 +308,15 @@ theorem parabolic_mul
       u t x * parabolicOperatorWithDrift (I := I) G T X v t x +
         v t x * parabolicOperatorWithDrift (I := I) G T X u t x -
           2 * (G.metric t).inner x
-            (gradientAt (I := I) G t (u t) x)
-            (gradientAt (I := I) G t (v t) x) := by
+            (Family.gradientAt (I := I) G t (u t) x)
+            (Family.gradientAt (I := I) G t (v t) x) := by
   unfold parabolicOperatorWithDrift
   rw [derivWithin_fun_mul hu_time hv_time]
-  rw [heatDrift_mul (I := I) G t (X t) hu_space hv_space hu_grad hv_grad]
+  rw [Family.heatDrift_mul (I := I) G t (X t) hu_space hv_space hu_grad hv_grad]
   ring
 
 theorem parabolic_comp_nhds
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     {φ : Real → Real} (u : Real → M → Real) (t : Real) (x : M)
     (hφ : Differentiable Real φ)
@@ -333,8 +333,8 @@ theorem parabolic_comp_nhds
           parabolicOperatorWithDrift (I := I) G T X u t x -
         deriv (deriv φ) (u t x) *
           (G.metric t).inner x
-            (gradientAt (I := I) G t (u t) x)
-            (gradientAt (I := I) G t (u t) x) := by
+            (Family.gradientAt (I := I) G t (u t) x)
+            (Family.gradientAt (I := I) G t (u t) x) := by
   have htime :
       derivWithin (fun s : Real => φ (u s x)) (Set.Icc 0 T) t =
         deriv φ (u t x) *
@@ -354,14 +354,14 @@ theorem parabolic_comp_nhds
   have hgrad :=
     gradientFun_comp
       (I := I) (G.metric t) (hφ (u t x)) hu_space.self_of_nhds
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift
-    laplacianAt driftTerm gradientAt
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift
+    Family.laplacianAt Family.driftTerm Family.gradientAt
   rw [htime, hlap, hgrad]
   simp only [map_smul, smul_eq_mul]
   ring
 
 theorem parabolic_comp
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     {φ : Real -> Real} (u : Real -> M -> Real) (t : Real) (x : M)
     (hφ : Differentiable Real φ)
@@ -378,8 +378,8 @@ theorem parabolic_comp
           parabolicOperatorWithDrift (I := I) G T X u t x -
         deriv (deriv φ) (u t x) *
           (G.metric t).inner x
-            (gradientAt (I := I) G t (u t) x)
-            (gradientAt (I := I) G t (u t) x) := by
+            (Family.gradientAt (I := I) G t (u t) x)
+            (Family.gradientAt (I := I) G t (u t) x) := by
   have htime :
       derivWithin (fun s : Real => φ (u s x)) (Set.Icc 0 T) t =
         deriv φ (u t x) *
@@ -395,7 +395,7 @@ theorem parabolic_comp
     exact hcomp
   unfold parabolicOperatorWithDrift
   rw [htime]
-  rw [heatDrift_comp (I := I) G t (X t)
+  rw [Family.heatDrift_comp (I := I) G t (X t)
     hφ hφ' hu_space hu_grad]
   ring
 
@@ -432,7 +432,7 @@ theorem negative_region_parabolic_lower_bound
   exact le_trans hlow hupper
 
 theorem parabolic_sub_time_curve_identity
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
     (t : Real)
@@ -450,15 +450,15 @@ theorem parabolic_sub_time_curve_identity
           derivWithin c (Set.Icc 0 T) t := by
     exact derivWithin_fun_sub hu hc
   have hheat :
-      heatOperatorWithDrift (I := I) G t (X t) (fun y : M => u t y - c t) x =
-        heatOperatorWithDrift (I := I) G t (X t) (u t) x := by
-    exact heatOperatorWithDrift_sub_const (I := I) G t (X t) (c t) hu_space x
+      Family.heatOperatorWithDrift (I := I) G t (X t) (fun y : M => u t y - c t) x =
+        Family.heatOperatorWithDrift (I := I) G t (X t) (u t) x := by
+    exact Family.heatOperatorWithDrift_sub_const (I := I) G t (X t) (c t) hu_space x
   rw [htime, hheat]
   ring
 
 theorem parabolic_exp_rescale_identity
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T L : Real) (X : Real -> (x : M) -> TangentSpace I x)
     (v : Real -> M -> Real)
     (t : Real)
@@ -501,22 +501,22 @@ theorem parabolic_exp_rescale_identity
     rw [derivWithin_fun_mul hscale hv]
     rw [hscale_deriv]
   have hheat :
-      heatOperatorWithDrift (I := I) G t (X t)
+      Family.heatOperatorWithDrift (I := I) G t (X t)
           (fun y : M => Real.exp (-L * t) * v t y) x =
-        Real.exp (-L * t) * heatOperatorWithDrift (I := I) G t (X t) (v t) x := by
-    have h := heatOperatorWithDrift_const_smul
+        Real.exp (-L * t) * Family.heatOperatorWithDrift (I := I) G t (X t) (v t) x := by
+    have h := Family.heatOperatorWithDrift_const_smul
       (I := I) G t (X t) (Real.exp (-L * t))
       (f := v t) hv_space hv_grad
-    change heatOperatorWithDrift (I := I) G t (X t)
+    change Family.heatOperatorWithDrift (I := I) G t (X t)
       (fun y : M => Real.exp (-L * t) * v t y) x =
-        Real.exp (-L * t) * heatOperatorWithDrift (I := I) G t (X t) (v t) x at h
+        Real.exp (-L * t) * Family.heatOperatorWithDrift (I := I) G t (X t) (v t) x at h
     exact h
   rw [htime, hheat]
   ring
 
 theorem parabolic_exp_rescale_nonneg_of_potential
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 < T) (L : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (V v : Real -> M -> Real)
@@ -545,7 +545,7 @@ theorem parabolic_exp_rescale_nonneg_of_potential
   linarith
 
 structure ParabolicUpperSupportAt
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (w : Real -> M -> Real)
@@ -566,7 +566,7 @@ structure ParabolicUpperSupportAt
     0 <= parabolicOperatorWithDrift (I := I) G T X upperSupport t x
 
 noncomputable def ParabolicUpperSupportAt.constMul
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T : Real} {X : Real → (x : M) → TangentSpace I x}
     {w : Real → M → Real} {t : Real} {x : M}
     (h : ParabolicUpperSupportAt G T X w t x)
@@ -591,7 +591,7 @@ noncomputable def ParabolicUpperSupportAt.constMul
     exact mul_nonneg hc h.operator_nonneg
 
 theorem nonempty_parabolicUpperSupportAt_const_mul
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T : Real} {X : Real → (x : M) → TangentSpace I x}
     {w : Real → M → Real} {t : Real} {x : M}
     (h : Nonempty (ParabolicUpperSupportAt G T X w t x))
@@ -673,7 +673,7 @@ private theorem derivWithin_add_eps_mul_time'
 theorem strict_barrier_nonnegative_of_positive_time
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (w : Real -> M -> Real)
@@ -753,8 +753,8 @@ theorem strict_barrier_nonnegative_of_positive_time
         dsimp [Φ] at hymin ⊢
         linarith
     have hheat_nonneg :
-        0 <= heatOperatorWithDrift (I := I) G t0 (X t0) (w t0) x0 :=
-      heatOperatorWithDrift_at_spatial_min_nonneg (I := I) G t0 (X t0)
+        0 <= Family.heatOperatorWithDrift (I := I) G t0 (X t0) (w t0) x0 :=
+      Family.heatOperatorWithDrift_at_spatial_min_nonneg (I := I) G t0 (X t0)
         hspatial_min (hw_mdiff t0 hp0_time ht0_pos x0)
         (Filter.Eventually.of_forall fun y => hw_mdiff t0 hp0_time ht0_pos y)
         (hw_grad t0 hp0_time ht0_pos x0)
@@ -784,7 +784,7 @@ theorem strict_barrier_nonnegative_of_positive_time
 theorem strict_barrier_nonnegative_of_positive_time_interior
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (w : Real -> M -> Real)
@@ -884,7 +884,7 @@ theorem strict_barrier_nonnegative_of_positive_time_interior
 
 theorem strict_barrier_compact
     [I.Boundaryless]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (w : Real -> M -> Real)
@@ -974,8 +974,8 @@ theorem strict_barrier_compact
           linarith
         · exact (le_of_lt hw_t0_neg).trans (hw_out t0 hp0_time y hyK)
     have hheat_nonneg :
-        0 <= heatOperatorWithDrift (I := I) G t0 (X t0) (w t0) x0 :=
-      heatOperatorWithDrift_at_spatial_min_nonneg (I := I) G t0 (X t0)
+        0 <= Family.heatOperatorWithDrift (I := I) G t0 (X t0) (w t0) x0 :=
+      Family.heatOperatorWithDrift_at_spatial_min_nonneg (I := I) G t0 (X t0)
         hspatial_min (hw_mdiff t0 hp0_time ht0_pos x0)
         (Filter.Eventually.of_forall fun y => hw_mdiff t0 hp0_time ht0_pos y)
         (hw_grad t0 hp0_time ht0_pos x0)
@@ -1004,7 +1004,7 @@ theorem strict_barrier_compact
 
 theorem strict_barrier_compact_of_upperSupport
     [I.Boundaryless]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (w : Real -> M -> Real)
@@ -1135,9 +1135,9 @@ theorem strict_barrier_compact_of_upperSupport
       filter_upwards [hspace_min_shift] with y hy
       linarith
     have hheat_nonneg :
-        0 <= heatOperatorWithDrift
+        0 <= Family.heatOperatorWithDrift
           (I := I) G t0 (X t0) (support.upperSupport t0) x0 :=
-      heatOperatorWithDrift_at_spatial_min_nonneg (I := I) G t0 (X t0)
+      Family.heatOperatorWithDrift_at_spatial_min_nonneg (I := I) G t0 (X t0)
         hspatial_min support.space_diff_nhds.self_of_nhds support.space_diff_nhds
         support.grad_diff
     have hP_neg :
@@ -1167,7 +1167,7 @@ theorem strict_barrier_compact_of_upperSupport
 theorem strict_barrier_nonnegative
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (w : Real -> M -> Real)
@@ -1194,7 +1194,7 @@ theorem strict_barrier_nonnegative
 theorem scalar_weak_maximum_principle_sub_const_of_parabolic_nonpos
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (C : Real)
@@ -1244,7 +1244,7 @@ theorem scalar_weak_maximum_principle_sub_const_of_parabolic_nonpos
 theorem scalar_sub_const_positive_region
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (C : Real)
@@ -1295,7 +1295,7 @@ theorem scalar_sub_const_positive_region
 theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_values
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
@@ -1387,7 +1387,7 @@ theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_values
 theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_values_of_positive_time
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
@@ -1480,7 +1480,7 @@ theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_values_of_p
 theorem scalar_weak_maximum_principle_supersolution_lower_bound
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (alpha : Real)
@@ -1523,7 +1523,7 @@ theorem scalar_weak_maximum_principle_supersolution_lower_bound
 theorem scalar_weak_maximum_principle_pointwise_bounds
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (C1 C2 : Real)
@@ -1583,7 +1583,7 @@ theorem scalar_weak_maximum_principle_pointwise_bounds
 theorem scalar_weak_maximum_principle_linear_reaction_nonneg
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (C : Real)
@@ -1626,7 +1626,7 @@ theorem linear_reaction_nonneg
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (beta : Real -> M -> Real) (C : Real)
@@ -1697,7 +1697,7 @@ theorem linear_reaction_nonneg
 theorem scalar_weak_maximum_principle_supersolutions_of_weighted_lipschitz_on_values
     [I.Boundaryless]
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c ρ A : Real -> Real)
@@ -1806,7 +1806,7 @@ theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_values_of_r
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
@@ -1893,7 +1893,7 @@ theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_values_of_r
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
@@ -2141,7 +2141,7 @@ theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_value_set_o
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
@@ -2187,7 +2187,7 @@ theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_value_set_o
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
@@ -2235,7 +2235,7 @@ theorem scalar_weak_maximum_principle_ode_compare_subsolution
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
@@ -2295,7 +2295,7 @@ theorem scalar_weak_maximum_principle_ode_compare_supersolution_autonomous
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (X : Real -> (x : M) -> TangentSpace I x)
     (u : Real -> M -> Real) (c : Real -> Real)
@@ -2341,11 +2341,11 @@ private theorem
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hTpos : 0 < T)
     (V u : Real -> M -> Real) (c : Real -> Real)
     (F : Real -> Real -> Real) (K : NNReal)
-    (hu : IsHeatPotSupersolutionOn (RealTimeInterval.closed 0 T (le_of_lt hTpos)) G V u)
+    (hu : IsHeatPotSupersolutionOn (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)) G V u)
     (hc_cont : ContinuousOn c (Set.Icc 0 T))
     (hc_time : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
       DifferentiableWithinAt Real c (Set.Icc 0 T) t)
@@ -2367,7 +2367,7 @@ private theorem
     have hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
         (spacetimeSlab (M := M) T') := by
       apply (by
-        simpa only [RealTimeInterval.closed]
+        simpa only [TimeInterval.RealTimeInterval.closed]
           using hu.jointCont : ContinuousOn (fun p : Real × M => u p.1 p.2)
             (Set.Icc (0 : Real) T ×ˢ Set.univ)).mono
       intro p hp
@@ -2386,7 +2386,7 @@ private theorem
       forall x : M, MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M => Real.exp (-(K : Real) * t) * (u t y - c t)) x := by
     intro t ht htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, le_trans ht.2 hT'lt.le⟩
     have hslice : ContMDiff I 𝓘(Real, Real) ∞
@@ -2398,7 +2398,7 @@ private theorem
         gradientFun (I := I) (G.metric t)
           (fun z : M => Real.exp (-(K : Real) * t) * (u t z - c t)) y) x := by
     intro t ht htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, le_trans ht.2 hT'lt.le⟩
     have hslice : ContMDiff I 𝓘(Real, Real) ∞
@@ -2408,7 +2408,7 @@ private theorem
   have hu_time : forall t : Real, t ∈ Set.Icc 0 T' -> 0 < t -> forall x : M,
       DifferentiableWithinAt Real (fun s : Real => u s x) (Set.Icc 0 T') t := by
     intro t ht htpos x
-    have htreg : t ∈ (RealTimeInterval.closed 0 T (le_of_lt hTpos)).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)).regular := by
       change t ∈ Set.Ioo 0 T
       exact ⟨htpos, lt_of_le_of_lt ht.2 hT'lt⟩
     exact (hu.timeDiff t htreg x).differentiableWithinAt
@@ -2422,7 +2422,7 @@ private theorem
   have hu_space : forall t : Real, t ∈ Set.Icc 0 T' -> 0 < t ->
       forall y : M, MDifferentiableAt I 𝓘(Real, Real) (u t) y := by
     intro t ht htpos y
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, le_trans ht.2 hT'lt.le⟩
     exact (hu.sliceSmooth t htcarrier).mdifferentiable (by simp) y
@@ -2430,7 +2430,7 @@ private theorem
       forall y : M, MDifferentiableAt I 𝓘(Real, Real)
         (fun z : M => u t z - c t) y := by
     intro t ht htpos y
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, le_trans ht.2 hT'lt.le⟩
     have hslice : ContMDiff I 𝓘(Real, Real) ∞ (fun z : M => u t z - c t) :=
@@ -2440,7 +2440,7 @@ private theorem
       forall x : M, MDiffAt (T% fun y : M =>
         gradientFun (I := I) (G.metric t) (fun z : M => u t z - c t) y) x := by
     intro t ht htpos x
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, le_trans ht.2 hT'lt.le⟩
     have hslice : ContMDiff I 𝓘(Real, Real) ∞ (fun z : M => u t z - c t) :=
@@ -2449,10 +2449,10 @@ private theorem
   have hsuper : forall t : Real, t ∈ Set.Icc 0 T' -> 0 < t -> forall x : M,
       F (u t x) t <= parabolicOperatorWithDrift (I := I) G T' X u t x := by
     intro t ht htpos x
-    have htreg : t ∈ (RealTimeInterval.closed 0 T (le_of_lt hTpos)).regular := by
+    have htreg : t ∈ (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)).regular := by
       change t ∈ Set.Ioo 0 T
       exact ⟨htpos, lt_of_le_of_lt ht.2 hT'lt⟩
-    have htcarrier : t ∈ (RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
+    have htcarrier : t ∈ (TimeInterval.RealTimeInterval.closed 0 T (le_of_lt hTpos)).carrier := by
       change t ∈ Set.Icc 0 T
       exact ⟨ht.1, le_trans ht.2 hT'lt.le⟩
     have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T') t :=
@@ -2460,12 +2460,12 @@ private theorem
     have hderiv : derivWithin (fun s : Real => u s x) (Set.Icc 0 T') t =
         deriv (fun s : Real => u s x) t :=
       (hu.timeDiff t htreg x).derivWithin huniq
-    have hlap : heatOperatorWithDrift (I := I) G t (X t) (u t) x =
-        laplacianAt (I := I) G t (u t) x := by
+    have hlap : Family.heatOperatorWithDrift (I := I) G t (X t) (u t) x =
+        Family.laplacianAt (I := I) G t (u t) x := by
       rw [show X t = (fun y : M => (0 : TangentSpace I y)) from rfl]
-      rw [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt]
+      rw [Family.heatOperatorWithDrift_zero_drift, Family.heatOperator_eq_laplacianAt]
     have hV : V t x * u t x <=
-        deriv (fun s : Real => u s x) t - laplacianAt (I := I) G t (u t) x := by
+        deriv (fun s : Real => u s x) t - Family.laplacianAt (I := I) G t (u t) x := by
       linarith [hu.equation_ge t htreg x]
     rw [parabolicOperatorWithDrift_eq, hderiv]
     rw [hlap]
@@ -2510,12 +2510,12 @@ theorem scalar_weak_maximum_principle_ode_compare_supersolution_of_heat_pot
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (u : Real -> M -> Real) (c : Real -> Real)
     (F : Real -> Real -> Real) (K : NNReal)
     (V : Real -> M -> Real)
-    (hu : IsHeatPotSupersolutionOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hu : IsHeatPotSupersolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (hc_cont : ContinuousOn c (Set.Icc 0 T))
     (hc_time : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
       DifferentiableWithinAt Real c (Set.Icc 0 T) t)
@@ -2554,7 +2554,7 @@ theorem scalar_weak_maximum_principle_ode_compare_supersolution_of_heat_pot
     exact hshort T' hT'pos hT'lt t ⟨ht.1, htT'⟩ x
   have hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (Set.Icc (0 : Real) T ×ˢ Set.univ) := by
-    simpa only [RealTimeInterval.closed] using hu.jointCont
+    simpa only [TimeInterval.RealTimeInterval.closed] using hu.jointCont
   intro t ht x
   rcases eq_or_lt_of_le ht.2 with htT | htT
   · have ht_eq : t = T := htT
@@ -2610,12 +2610,12 @@ theorem scalar_weak_maximum_principle_ode_compare_subsolution_of_heat_pot
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (u : Real -> M -> Real) (c : Real -> Real)
     (F : Real -> Real -> Real) (K : NNReal)
     (V : Real -> M -> Real)
-    (hu : IsHeatPotSubsolutionOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hu : IsHeatPotSubsolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (hc_cont : ContinuousOn c (Set.Icc 0 T))
     (hc_time : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
       DifferentiableWithinAt Real c (Set.Icc 0 T) t)
@@ -2631,7 +2631,7 @@ theorem scalar_weak_maximum_principle_ode_compare_subsolution_of_heat_pot
   let uneg : Real -> M -> Real := fun t x => -u t x
   let cneg : Real -> Real := fun t => -c t
   let Fneg : Real -> Real -> Real := fun a t => -F (-a) t
-  have huneg : IsHeatPotSupersolutionOn (RealTimeInterval.closed 0 T hT) G V uneg :=
+  have huneg : IsHeatPotSupersolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V uneg :=
     hu.neg
   have hcneg_cont : ContinuousOn cneg (Set.Icc 0 T) := by
     have h := hc_cont.neg
@@ -2695,12 +2695,12 @@ theorem scalar_weak_maximum_principle_ode_compare_supersolution_autonomous_of_he
     [I.Boundaryless]
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 <= T)
     (u : Real -> M -> Real) (c : Real -> Real)
     (F : Real -> Real) (K : NNReal)
     (V : Real -> M -> Real)
-    (hu : IsHeatPotSupersolutionOn (RealTimeInterval.closed 0 T hT) G V u)
+    (hu : IsHeatPotSupersolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT) G V u)
     (hc_cont : ContinuousOn c (Set.Icc 0 T))
     (hc_time : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
       DifferentiableWithinAt Real c (Set.Icc 0 T) t)

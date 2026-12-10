@@ -25,7 +25,7 @@ theorem IsAnnulusOn.isPathConnected {M : Type*} [TopologicalSpace M]
 theorem IsAnnulusOn.carriesFundamentalGroupOnto_first_of_subset {M : Type*}
     [TopologicalSpace M] [T2Space M] {A A₀ A₁ J T : Set M}
     (hA : IsAnnulusOn A A₀ A₁) (hAT : A ⊆ T) (hJA : J ⊆ A) (hne : J.Nonempty)
-    (hcarry : CarriesFundamentalGroupOnto J T) : CarriesFundamentalGroupOnto A₀ T := by
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₀ T := by
   have hcarryA := hcarry.mono_of_isPathConnected hne hJA hAT hA.isPathConnected
   have hcompact := hA.isCompact
   obtain ⟨φ, h₀, -⟩ := hA
@@ -67,8 +67,8 @@ theorem IsAnnulusOn.carriesFundamentalGroupOnto_first_of_subset {M : Type*}
 theorem IsAnnulusOn.carriesFundamentalGroupOnto_ends_of_subset {M : Type*}
     [TopologicalSpace M] [T2Space M] {A A₀ A₁ J T : Set M}
     (hA : IsAnnulusOn A A₀ A₁) (hAT : A ⊆ T) (hJA : J ⊆ A) (hne : J.Nonempty)
-    (hcarry : CarriesFundamentalGroupOnto J T) :
-    CarriesFundamentalGroupOnto A₀ T ∧ CarriesFundamentalGroupOnto A₁ T :=
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) :
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₀ T ∧ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₁ T :=
   ⟨hA.carriesFundamentalGroupOnto_first_of_subset hAT hJA hne hcarry,
     hA.symm.carriesFundamentalGroupOnto_first_of_subset hAT hJA hne hcarry⟩
 
@@ -76,7 +76,7 @@ theorem IsTopologicalSolidTorus.disjoint_cell_of_carrier_boundary_avoidance {M :
     [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {T C Cb J : Set M} (hT : IsTopologicalSolidTorus T) (hC : IsPLCellOn 3 C Cb)
     (hCT : C ⊆ T) (hJ : IsPreconnected J) (hne : J.Nonempty)
-    (hcarry : CarriesFundamentalGroupOnto J T) (hdis : Disjoint Cb J) : Disjoint C J := by
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) (hdis : Disjoint Cb J) : Disjoint C J := by
   have hnot : ¬ J ⊆ C := fun hsub =>
     hT.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hC hCT hne hsub hcarry
   obtain ⟨x, hxJ, hxC⟩ := not_subset.mp hnot
@@ -90,7 +90,7 @@ theorem IsAnnulusOn.disjoint_ends_of_cell_in_solid_torus {M : Type*}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {A A₀ A₁ J T C Cb : Set M} (hA : IsAnnulusOn A A₀ A₁)
     (hAT : A ⊆ T) (hJA : J ⊆ A) (hne : J.Nonempty)
-    (hcarry : CarriesFundamentalGroupOnto J T) (hT : IsTopologicalSolidTorus T)
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) (hT : IsTopologicalSolidTorus T)
     (hC : IsPLCellOn 3 C Cb) (hCT : C ⊆ T) (hdis : Disjoint Cb (A₀ ∪ A₁)) :
     Disjoint C (A₀ ∪ A₁) := by
   obtain ⟨h₀, h₁⟩ := hA.carriesFundamentalGroupOnto_ends_of_subset hAT hJA hne hcarry
@@ -122,8 +122,8 @@ theorem second_rims_carry_outer_tube
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
-    CarriesFundamentalGroupOnto (G (ends e).2 '' Bb₀ e) (Sp e) ∧
-      CarriesFundamentalGroupOnto (G (ends e).2 '' Bb₁ e) (Sp e) := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (G (ends e).2 '' Bb₀ e) (Sp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (G (ends e).2 '' Bb₁ e) (Sp e) := by
   obtain ⟨k, hk, hcarry, -⟩ := exists_piercing_circle_carrying_generators hprep hpack e
   have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, -, -, -, -, -, -, hBbS, -, -, -, -, -, -, -, -, hPg, -⟩ := hpack

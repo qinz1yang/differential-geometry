@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Filter MeasureTheory
 
-namespace DifferentialGeometry.MeasurableOrbitDescent
+namespace DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient
 
 variable {Γ X Y : Type*} [Group Γ] [Countable Γ] [MulAction Γ X]
 variable [MeasurableSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
@@ -61,4 +61,4 @@ theorem exists_invariant_representative (μ : Measure X)
       rw [piecewise_eq_of_notMem S F (fun _ => y₀) (hs.not.mpr hx),
         piecewise_eq_of_notMem S F (fun _ => y₀) hx]
 
-end DifferentialGeometry.MeasurableOrbitDescent
+end DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient

@@ -6,7 +6,6 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,39 +13,39 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HasStageJetConvergence
 
-open Set Filter _root_.Topology Bundle _root_.Manifold
+
+open Set Filter _root_.Topology _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-theorem HasStageJetConvergence.inj_tail
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
+theorem inj_tail
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (U C0 C1 : LiveSlot L inp.pack s → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack s) →
+    (U C0 C1 : CenterMap.LiveSlot L inp.pack s → Set E)
+    (aInf : (alpha : CenterMap.LiveSlot L inp.pack s) →
       Fin (inp.pack.A s) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack s) →
-      InterSlot L inp.pack s alpha → E → E)
-    (gInf : LiveSlot L inp.pack s →
+    (Jinf Jbarinf : (alpha : CenterMap.LiveSlot L inp.pack s) →
+      Gluing.Transition.InterSlot L inp.pack s alpha → E → E)
+    (gInf : CenterMap.LiveSlot L inp.pack s →
       E → (E →L[Real] E →L[Real] Real))
     (hstage : HasStageJetConvergence (I := I) inp P L hs phi hphi
       U C0 C1 aInf Jinf Jbarinf gInf)
@@ -124,8 +123,8 @@ theorem HasStageJetConvergence.inj_tail
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
     Metric.closedBall_subset_closedBall hR0s.le hx
   obtain ⟨alpha, z, hzx, hball, hcoord⟩ := hbuffer k x hxLarge
-  let ck := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
-  let cl := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
+  let ck := CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
+  let cl := CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
   let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric ck
   let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric cl
   have hxBall : x ∈ Metric.ball x rho0 := Metric.mem_ball_self hrho0
@@ -147,7 +146,7 @@ theorem HasStageJetConvergence.inj_tail
     rw [Metric.mem_ball, dist_zero_right] at hwBall
     change w ∈ (NormalCoordinates.expMapDiffeo
       (I := I) Yk.metric ck).source
-    apply mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yk.metric ck
+    apply Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yk.metric ck
     exact hwBall
   have hchiX : chiK x = zx := by
     rw [← hzxEq]
@@ -156,7 +155,7 @@ theorem HasStageJetConvergence.inj_tail
     rw [← hzyEq]
     exact chiK.right_inv (hUtgt (hIntU hzyInt))
   have hcoordX0 := hcoord x hxBall
-  rw [← ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) x x,
+  rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) x x,
       dist_self, mul_zero] at hcoordX0
   have hcoordX0' : dist (chiK x) z ≤ 0 := by
     simpa only [chiK, ck, Yk, Lphi] using hcoordX0
@@ -164,12 +163,12 @@ theorem HasStageJetConvergence.inj_tail
     apply dist_le_zero.mp
     simpa only [hchiX] using hcoordX0'
   have hcoordY0 := hcoord y hyBall
-  rw [← ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) y x]
+  rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) y x]
       at hcoordY0
   have hcoordYX : dist zy zx ≤ Real.sqrt 2 * dist y x := by
     rw [hzxCoord]
     simpa only [chiK, ck, Yk, Lphi, hchiY] using hcoordY0
-  have hequiv : NormalCoordMetricEquivOn (I := I) Yk ck (U alpha) := by
+  have hequiv : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Yk ck (U alpha) := by
     intro w hw v
     exact inp.normalBounds.metric_equiv (Lphi.φ k) ck w (hUmetric hw) v
   let G : E → E := fun w ↦ chiL (F (chiK.symm w))
@@ -185,7 +184,7 @@ theorem HasStageJetConvergence.inj_tail
     have hsegU : segment Real w zx ⊆ U alpha := by
       intro q hq
       exact hIntU (hconv.interior.segment_subset hwInt hzxInt hq)
-    have hsymm := NormalCoordMetricEquivOn.symm_dist_le
+    have hsymm := NormalCoordinates.Metric.NormalCoordMetricEquivOn.symm_dist_le
       (I := I) Yk (P (Lphi.φ k)) hequiv hUtgt hsegU
     have hlocal : dist (chiK.symm w) x < rho := by
       rw [← hzxEq]
@@ -200,7 +199,7 @@ theorem HasStageJetConvergence.inj_tail
         _ = 2 * dist y x := by
           rw [← mul_assoc, Real.mul_self_sqrt (by norm_num : (0 : Real) ≤ 2)]
         _ < rho := by linarith
-    rw [NetLimitData.hatSourceBall, Metric.mem_closedBall]
+    rw [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Metric.mem_closedBall]
     have hxR0 : dist x Yk.basepoint ≤ R0 := by
       change dist x Yk.basepoint ≤ R0 at hx
       exact hx
@@ -227,12 +226,12 @@ theorem HasStageJetConvergence.inj_tail
     have hout := hjet k hkJet l hlJet alpha w
       (interior_subset hwInt) hwInt hwR1
     have hdiff : DifferentiableAt Real G w := hsegDiff w hw
-    have hraw : mapDerivNorm 1 G id w ≤ (1 / 2 : Real) := by
+    have hraw : Analysis.Calculus.MapConvergence.mapDerivNorm 1 G id w ≤ (1 / 2 : Real) := by
       with_unfolding_all
         exact hout.2.2 1 le_rfl
-    exact neumannOfDerivNorm hdiff hraw
+    exact Analysis.Calculus.Inverse.neumannOfDerivNorm hdiff hraw
   have hGinj : Set.InjOn G (segment Real zx zy) :=
-    Coordinates.injOn_of_fderiv_near_id (convex_segment zx zy)
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.injOn_of_fderiv_near_id (convex_segment zx zy)
       (by norm_num) hsegDiff hsegBd
   have hGxy : G zx = G zy := by
     dsimp only [G]
@@ -244,5 +243,5 @@ theorem HasStageJetConvergence.inj_tail
     _ = chiK.symm zy := congrArg chiK.symm hzyeq
     _ = y := hzyEq
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HasStageJetConvergence

@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Module
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.VectorBundle
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.VectorBundle
 
 variable {F : Type*} [fibreNormGroup : NormedAddCommGroup F] [fibreNormSpace : NormedSpace ℝ F]
     [fibreFinite : FiniteDimensional ℝ F]
@@ -48,8 +48,8 @@ theorem exists_oriented_total_surface_line_rows (o : ManifoldOrientation (𝓡 2
     obtain ⟨g, hg, heq⟩ := IsContMDiffRiemannianBundle.exists_contMDiff
       (IB := 𝓡 2) (n := ∞) (F := F) (E := V)
     exact ⟨g, hg.continuous, heq⟩
-  have hS := sphere_not_preconnected_of_total_and_base_orientation
+  have hS := DifferentialGeometry.Topology.VectorBundle.sphere_not_preconnected_of_total_and_base_orientation
     (EB := EuclideanSpace ℝ (Fin 2)) (V := V) (by simp) hF oTotal o
   exact exists_orientable_surface_line_rows o hn k hK hF hS
 
-end DifferentialGeometry.Topology.VectorBundle
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.VectorBundle

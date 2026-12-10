@@ -6,28 +6,23 @@ public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (tensor00Scalar
-    tensor0SAsRS_apply
-    tensor0SToTensorRS)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (tensor00Scalar)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (tensor0SAsRS_apply tensor0SToTensorRS)
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -82,14 +77,14 @@ noncomputable def tensorSlotZeroEvalFib (x : M) (s : ℕ)
         tensor0SToTensorRS (I := I) (M := M) x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from Wx)
-              (unitZeroSec (I := I) (M := M) x)) v)
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v)
       map_add' := fun W₁ W₂ => by
         have hval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W₁ + W₂)
-            (unitZeroSec (I := I) (M := M) x) =
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
             (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W₁)
-              (unitZeroSec (I := I) (M := M) x) +
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) +
             (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W₂)
-              (unitZeroSec (I := I) (M := M) x) := by
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
           rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W₁ + W₂) =
               (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W₁) +
                 (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W₂) from rfl,
@@ -99,9 +94,9 @@ noncomputable def tensorSlotZeroEvalFib (x : M) (s : ℕ)
           tensor0SAsRS_add_local (I := I) (M := M) x]
       map_smul' := fun c W => by
         have hval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from c • W)
-            (unitZeroSec (I := I) (M := M) x) =
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
             c • (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W)
-              (unitZeroSec (I := I) (M := M) x) := by
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
           rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from c • W) =
               c • (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from W) from rfl,
             smul_apply]
@@ -117,7 +112,7 @@ lemma slot0SliceFib_apply (x : M) (s : ℕ) (v : TangentSpace I x)
       tensor0SToTensorRS (I := I) (M := M) x
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from Wx)
-            (unitZeroSec (I := I) (M := M) x)) v) := by
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v) := by
   have : FiniteDimensional ℝ (TensorRSSpace 0 (s + 1) I x) :=
     inferInstanceAs (FiniteDimensional ℝ (Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x))
   have : T2Space (TensorRSSpace 0 (s + 1) I x) :=
@@ -131,7 +126,7 @@ lemma slot0SliceFib_eq_covGradBundleEquiv_symm (x : M) (s : ℕ) (v : TangentSpa
     (T : TensorRSSpace 0 (s + 1) I x) :
     tensorSlotZeroEvalFib (I := I) (M := M) x s v T =
       (show TangentSpace I x →L[ℝ] TensorRSSpace 0 s I x from
-        (covGradBundleEquiv (I := I) (M := M) 0 s x).symm T) v := by
+        (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x).symm T) v := by
   classical
   apply ContinuousLinearMap.ext
   intro D
@@ -141,14 +136,14 @@ lemma slot0SliceFib_eq_covGradBundleEquiv_symm (x : M) (s : ℕ) (v : TangentSpa
   rw [slot0SliceFib_apply]
   rw [tensor0SAsRS_apply (I := I) (M := M) x _ D]
   simp only [Tensor0SSpace.eval_smul]
-  rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+  rw [Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
       (T := (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from T)
-        (unitZeroSec (I := I) (M := M) x)) (v0 := v) (vs := m)]
-  rw [covGradBundleEquiv_symm_apply_eval (I := I) (M := M) 0 s x T v D m]
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (v0 := v) (vs := m)]
+  rw [Reindexing.covGradBundleEquiv_symm_apply_eval (I := I) (M := M) 0 s x T v D m]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from T) D =
       tensor00Scalar (I := I) (M := M) x D •
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from T)
-          (unitZeroSec (I := I) (M := M) x) from by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from by
     conv_lhs => rw [tensor0S_zero_span (I := I) (M := M) x D]
     rw [ContinuousLinearMap.map_smul]]
   simp only [Tensor0SSpace.eval_smul]
@@ -175,7 +170,7 @@ lemma slot0SliceFib_dir_add (x : M) (s : ℕ) (v v' : TangentSpace I x)
   rw [slot0SliceFib_apply, slot0SliceFib_apply, slot0SliceFib_apply]
   rw [map_add (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from Wx)
-      (unitZeroSec (I := I) (M := M) x)))]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)))]
   rw [tensor0SAsRS_add_local (I := I) (M := M) x]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -187,7 +182,7 @@ lemma slot0SliceFib_dir_smul (x : M) (s : ℕ) (c : ℝ) (v : TangentSpace I x)
   rw [slot0SliceFib_apply, slot0SliceFib_apply]
   rw [map_smul (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from Wx)
-      (unitZeroSec (I := I) (M := M) x)))]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)))]
   rw [tensor0SAsRS_smul_local (I := I) (M := M) x]
 
 noncomputable def curvatureGradContractionDirection
@@ -299,7 +294,7 @@ noncomputable def curvatureGradContractionFib
     inferInstanceAs (T2Space (Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x))
   LinearMap.toContinuousLinearMap
     { toFun := fun Wx =>
-        covGradBundleEquiv (I := I) (M := M) 0 s x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
           (curvatureGradContractionDirCLM (I := I) (M := M) g s B x Wx)
       map_add' := fun W₁ W₂ => by
         rw [gradTermDirCLM_value_add (I := I) (M := M) g s B x W₁ W₂, map_add]
@@ -313,7 +308,7 @@ lemma gradTermFib_apply
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (x : M) (Wx : TensorRSSpace 0 (s + 1) I x) :
     curvatureGradContractionFib (I := I) (M := M) g s B x Wx =
-      covGradBundleEquiv (I := I) (M := M) 0 s x
+      Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
         (curvatureGradContractionDirCLM (I := I) (M := M) g s B x Wx) := by
   have : FiniteDimensional ℝ (TensorRSSpace 0 (s + 1) I x) :=
     inferInstanceAs (FiniteDimensional ℝ (Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x))
@@ -331,7 +326,7 @@ lemma gradTermFib_covGrad_slice_eq
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             curvatureGradContractionFib (I := I) (M := M) g s (smoothOrthoFrame (I := I) g x) x
               ((covGrad (I := I) (M := M) g 0 s S).toSection x))
-            (unitZeroSec (I := I) (M := M) x))
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
           (smoothOrthoFrame (I := I) g x a x)) =
       (2 : ℝ) • ∑ i : Fin (Module.finrank ℝ E),
           riemannSec (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
@@ -385,17 +380,17 @@ lemma slot0SliceFib_section_contMDiff
       (fun b : M => TotalSpace.mk' (TensorRSModel 0 s ℝ E)
         (E := fun z : M => TensorRSSpace 0 s I z) b
         ((show TangentSpace I b →L[ℝ] TensorRSSpace 0 s I b from
-          (covGradBundleEquiv (I := I) (M := M) 0 s b).symm (Y b)) (V b))) := by
+          (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s b).symm (Y b)) (V b))) := by
     funext b
     rw [slot0SliceFib_eq_covGradBundleEquiv_symm (I := I) (M := M) b s (V b) (Y b)]
   rw [heq]
   have hHom : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel 0 s ℝ E)) ∞
       (fun b : M => TotalSpace.mk' (E →L[ℝ] TensorRSModel 0 s ℝ E)
         (E := fun z : M => TangentSpace I z →L[ℝ] TensorRSSpace 0 s I z) b
-        ((covGradBundleEquiv (I := I) (M := M) 0 s b).symm (Y b))) :=
-    (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) 0 s).comp hY
+        ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s b).symm (Y b))) :=
+    (Reindexing.covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) 0 s).comp hY
   exact ContMDiff.clm_bundle_apply (b := fun b : M => b)
-    (ϕ := fun b => (covGradBundleEquiv (I := I) (M := M) 0 s b).symm (Y b))
+    (ϕ := fun b => (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s b).symm (Y b))
     (v := fun b => V b) hHom hV
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -490,12 +485,12 @@ lemma gradTermFib_frozen_section_contMDiff
       (curvatureGradContractionFib (I := I) (M := M) g s B x (Y x))) =
       (fun x : M => TotalSpace.mk' (TensorRSModel 0 (s + 1) ℝ E)
         (E := fun z : M => TensorRSSpace 0 (s + 1) I z) x
-        (covGradBundleEquiv (I := I) (M := M) 0 s x
+        (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
           (curvatureGradContractionDirCLM (I := I) (M := M) g s B x (Y x)))) := by
     funext x
     rw [gradTermFib_apply (I := I) (M := M) g s B x (Y x)]
   rw [heq]
-  exact (covGradBundleEquiv_contMDiff_totalSpace (I := I) (M := M) 0 s).comp
+  exact (Reindexing.covGradBundleEquiv_contMDiff_totalSpace (I := I) (M := M) 0 s).comp
     (gradTermDirCLM_homSection_contMDiff (I := I) (M := M) g s hB hY)
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -509,7 +504,7 @@ lemma frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised
     ∑ i : Fin (Module.finrank ℝ E), riemannOp (leviCivitaConnection (I := I) g) x (e i) v (e i) =
       - ricEndoRaisedFib (I := I) g x v := by
   classical
-  apply SmoothRiemannianMetric.eq_of_inner_eq (I := I) g
+  apply LeviCivita.Koszul.eq_of_inner_eq (I := I) g
   intro ζ
   rw [map_sum, sum_apply, map_neg]
   have hflip : ∀ i : Fin (Module.finrank ℝ E),
@@ -546,7 +541,7 @@ private noncomputable def curvatureGradContractionBilin
     LinearMap.toContinuousLinearMap
       { toFun := fun T => Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-            (unitZeroSec (I := I) (M := M) x)) m
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m
         map_add' := fun T T' => by
           simp only [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T + T') =
               (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T) +
@@ -592,7 +587,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           riemannOp (tensorCov (I := I) g 0 s) x a w
             (tensorSlotZeroEvalFib (I := I) (M := M) x s b Wx))
-          (unitZeroSec (I := I) (M := M) x)) m := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
   rw [curvatureGradContractionBilin]
   simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
     ContinuousLinearMap.comp_apply]
@@ -609,13 +604,13 @@ private lemma gradTermDirCLM_summand_toModel
               (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx) -
             tensorSlotZeroEvalFib (I := I) (M := M) x s
               (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx)
-          (unitZeroSec (I := I) (M := M) x)) m =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m =
       (2 : ℝ) * curvatureGradContractionBilin (I := I) (M := M) g s x w Wx m (B i x) (B i x) -
         Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
             tensorSlotZeroEvalFib (I := I) (M := M) x s
               (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx)
-            (unitZeroSec (I := I) (M := M) x)) m := by
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (B i x) w
             (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx) -
@@ -638,26 +633,26 @@ lemma toModel_unit_finsum {ι : Type*} (s : ℕ) (x : M) (fs : Finset ι)
     (T : ι → TensorRSSpace 0 s I x) (m : Fin s → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from ∑ i ∈ fs, T i)
-          (unitZeroSec (I := I) (M := M) x)) m =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m =
       ∑ i ∈ fs, Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T i)
-          (unitZeroSec (I := I) (M := M) x)) m := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
   classical
   induction fs using Finset.induction with
   | empty =>
       rw [Finset.sum_empty, Finset.sum_empty]
       rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-            (0 : TensorRSSpace 0 s I x)) (unitZeroSec (I := I) (M := M) x) =
+            (0 : TensorRSSpace 0 s I x)) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
           (0 : Tensor0SSpace s I x) from zero_apply _]
       rw [Tensor0SSpace.toModel_zero, zero_apply]
   | insert a t ha ih =>
       rw [Finset.sum_insert ha, Finset.sum_insert ha]
       rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T a + ∑ i ∈ t, T i)
-            (unitZeroSec (I := I) (M := M) x) =
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T a)
-              (unitZeroSec (I := I) (M := M) x) +
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) +
             (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from ∑ i ∈ t, T i)
-              (unitZeroSec (I := I) (M := M) x) from by
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from by
         rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T a + ∑ i ∈ t, T i) =
             (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T a) +
               (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from ∑ i ∈ t, T i) from rfl,
@@ -670,10 +665,10 @@ lemma eval_unit_finsum {ι : Type*} (s : ℕ) (x : M) (fs : Finset ι)
     (T : ι → TensorRSSpace 0 s I x) (m : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from ∑ i ∈ fs, T i)
-          (unitZeroSec (I := I) (M := M) x)) m =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m =
       ∑ i ∈ fs, Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T i)
-          (unitZeroSec (I := I) (M := M) x)) m := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
   simpa only [Tensor0SSpace.toModel_apply_tangent] using
     toModel_unit_finsum (I := I) (M := M) s x fs T
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i))
@@ -696,9 +691,9 @@ lemma gradTermDirCLM_frame_independent
   rw [gradTermDirCLM_apply, gradTermDirCLM_apply]
   have hunit (T U : TensorRSSpace 0 s I x)
       (h : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-          (unitZeroSec (I := I) (M := M) x) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from U)
-          (unitZeroSec (I := I) (M := M) x)) : T = U := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) : T = U := by
     apply ContinuousLinearMap.ext
     intro D
     conv_lhs => rw [tensor0S_zero_span (I := I) (M := M) x D, ContinuousLinearMap.map_smul]
@@ -714,12 +709,12 @@ lemma gradTermDirCLM_frame_independent
         ((2 : ℝ) * K (B i x) (B i x) -
           Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from L (vB i))
-              (unitZeroSec (I := I) (M := M) x)) m)) =
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m)) =
       ∑ i : Fin (Module.finrank ℝ E),
         ((2 : ℝ) * K (C i x) (C i x) -
           Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from L (vC i))
-              (unitZeroSec (I := I) (M := M) x)) m) := by
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m) := by
     rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib]
     apply congrArg₂ (fun a b : ℝ => a - b)
     · rw [← Finset.mul_sum, ← Finset.mul_sum]
@@ -730,11 +725,11 @@ lemma gradTermDirCLM_frame_independent
           (∑ i : Fin (Module.finrank ℝ E),
             Tensor0SSpace.toModel
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from L (v i))
-                (unitZeroSec (I := I) (M := M) x)) m) =
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m) =
           Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
               L (∑ i : Fin (Module.finrank ℝ E), v i))
-              (unitZeroSec (I := I) (M := M) x)) m := by
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) m := by
         rw [map_sum L]
         exact (toModel_unit_finsum (I := I) (M := M) s x Finset.univ
           (fun i => L (v i)) m).symm

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.FlatTransition
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
@@ -15,7 +15,6 @@ noncomputable section
 open Set Filter
 open scoped Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 
 private theorem deficit_sin_div_tendsto :
     Tendsto (fun s : ℝ => Real.sin (terminalAngleDeficit s) / terminalAngleDeficit s)
@@ -87,7 +86,7 @@ theorem tendsto_neg_conformalFactor_div_exp :
       (s ^ 4 * Real.exp (-2 / s))) (𝓝[>] 0)
       (𝓝 ((Real.exp 1 / Real.sqrt 2) ^ 2 / 2)) := by
   have ht := (deficit_log_cos_div_sq_tendsto.mul
-    (tendsto_terminalAngleDeficit_div_exp.pow 2)).mul_const
+    (Analysis.Asymptotics.tendsto_terminalAngleDeficit_div_exp.pow 2)).mul_const
       ((Real.exp 1 / Real.sqrt 2) ^ 2)
   have hlim : (1 / 2 : ℝ) * 1 ^ 2 * (Real.exp 1 / Real.sqrt 2) ^ 2 =
       (Real.exp 1 / Real.sqrt 2) ^ 2 / 2 := by ring
@@ -106,8 +105,8 @@ theorem tendsto_deriv_conformalFactor_div_exp :
     Tendsto (fun s : ℝ => deriv conformalFactor (conformalCoordinate (transitionEnd - s)) /
       (s ^ 2 * Real.exp (-2 / s))) (𝓝[>] 0)
       (𝓝 ((Real.exp 1 / Real.sqrt 2) ^ 2)) := by
-  have ht := ((tendsto_deriv_terminalAngleDeficit_div_exp.mul
-    tendsto_terminalAngleDeficit_div_exp).mul deficit_sin_div_tendsto).mul_const
+  have ht := ((Analysis.Asymptotics.tendsto_deriv_terminalAngleDeficit_div_exp.mul
+    Analysis.Asymptotics.tendsto_terminalAngleDeficit_div_exp).mul deficit_sin_div_tendsto).mul_const
       ((Real.exp 1 / Real.sqrt 2) ^ 2)
   simp only [one_mul] at ht
   apply ht.congr'
@@ -129,10 +128,10 @@ theorem tendsto_neg_deriv_deriv_conformalFactor_div_exp :
     (Real.continuous_cos.tendsto 0).comp
       (tendsto_terminalAngleDeficit_zero.mono_left
         (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0))).mul
-    ((((tendsto_deriv_deriv_terminalAngleDeficit_div_exp.mul
-      tendsto_terminalAngleDeficit_div_exp).mul deficit_sin_div_tendsto).mul_const
+    ((((Analysis.Asymptotics.tendsto_deriv_deriv_terminalAngleDeficit_div_exp.mul
+      Analysis.Asymptotics.tendsto_terminalAngleDeficit_div_exp).mul deficit_sin_div_tendsto).mul_const
         ((Real.exp 1 / Real.sqrt 2) ^ 2)).add
-      (((tendsto_deriv_terminalAngleDeficit_div_exp.pow 2).mul (show Tendsto (fun s : ℝ => Real.cos (terminalAngleDeficit s)) (𝓝[>] 0) (𝓝 1) from by
+      (((Analysis.Asymptotics.tendsto_deriv_terminalAngleDeficit_div_exp.pow 2).mul (show Tendsto (fun s : ℝ => Real.cos (terminalAngleDeficit s)) (𝓝[>] 0) (𝓝 1) from by
   simpa only [Function.comp_def, Real.cos_zero] using
     (Real.continuous_cos.tendsto 0).comp
       (tendsto_terminalAngleDeficit_zero.mono_left

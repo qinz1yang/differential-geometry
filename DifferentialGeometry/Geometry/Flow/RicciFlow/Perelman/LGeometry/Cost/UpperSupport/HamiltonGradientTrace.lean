@@ -11,19 +11,18 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped BigOperators _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_trace_le_hamilton
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real) (x : M) {Z : TangentSpace I x} {tau a : Real}
     (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (hreg : Icc (T - tau) T ⊆ D.regular)
@@ -46,7 +45,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_trace_le_hamilton
           (∀ y ∈ U, lCost S T x y tau ≤ F y) ∧
           gradientFun (I := I) (S.metric (T - tau)) F
             (lExp S D T x Z tau) =
-              lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) ∧
+              DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) ∧
           (∑ i : Fin (Module.finrank Real E),
             hessFun (I := I) (S.metric (T - tau)) F (lExp S D T x Z tau)
               (P i (Real.sqrt tau)) (P i (Real.sqrt tau))) ≤
@@ -126,7 +125,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_trace_le_hamilton
   exact hsum.trans_eq htrace'
 
 theorem exists_contMDiffOn_lCost_upper_support_hess_trace_le_hamilton
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real) (x : M) {Z : TangentSpace I x} {tau a : Real}
     (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (hreg : Icc (T - tau) T ⊆ D.regular)

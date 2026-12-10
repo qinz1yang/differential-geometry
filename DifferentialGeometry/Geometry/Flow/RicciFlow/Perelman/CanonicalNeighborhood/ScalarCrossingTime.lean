@@ -9,8 +9,7 @@ public section
 set_option autoImplicit false
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -20,8 +19,8 @@ universe u
 theorem exists_scalar_crossing_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)},
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)},
         IsSolutionOn S D → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
         Icc a b ⊆ D.carrier → ∀ x : M,
         S.scalar a x ≤ A → B ≤ S.scalar b x →
@@ -51,8 +50,8 @@ theorem exists_scalar_crossing_time_lower_bound :
 theorem exists_scalar_first_crossing_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
-        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)},
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)},
         IsSolutionOn S D → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
         Icc a b ⊆ D.carrier →
         (∀ x : M, S.scalar a x ≤ A) → (∃ x : M, B ≤ S.scalar b x) →

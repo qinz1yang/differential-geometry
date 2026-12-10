@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Exponential.IsotopySpeed
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
@@ -13,12 +13,12 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian.Isotopy
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Metric.Isotopy
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Generic1
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -37,11 +37,11 @@ theorem exists_transfer_section_sub {K U : Set M} (hK : IsCompact K) (hU : IsOpe
       ∀ Φ : M → M, ContMDiffOn I I ∞ Φ O →
         (∀ p ∈ O, Manifold.riemannianEDist I p (Φ p) < ENNReal.ofReal ρ) →
         ∃ v : M → TangentBundle I M, ContMDiffOn I I.tangent ∞ v O ∧
-          ∀ p ∈ O, (v p).proj = p ∧ expMapIntrinsic g hEnorm p (v p).snd = Φ p ∧
+          ∀ p ∈ O, (v p).proj = p ∧ Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (v p).snd = Φ p ∧
             tanLen g (v p) = (Manifold.riemannianEDist I p (Φ p)).toReal := by
   classical
-  let B : ∀ p : M, DiagonalInverseBranch g hEnorm p :=
-    fun p => standardDiagonalInverseBranch g hEnorm p
+  let B : ∀ p : M, DiagonalExponential.DiagonalInverseBranch g hEnorm p :=
+    fun p => DiagonalExponential.standardDiagonalInverseBranch g hEnorm p
   have htube : ∀ p : M, ∃ W ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧
       ∀ u : TangentBundle I M, u.proj ∈ W → tanLen g u < r → u ∈ (B p).hom.source :=
     fun p => exists_short_vectors_subset g (B p).hom.open_source (B p).zero_mem
@@ -59,7 +59,7 @@ theorem exists_transfer_section_sub {K U : Set M} (hK : IsCompact K) (hU : IsOpe
     fun x hx p hp w hw => hrW x ⟨p, w⟩ (interior_subset hp) (lt_of_lt_of_le hw (hρle x hx))
   have hmin : ∀ x ∈ t, ∀ p ∈ interior (W x), p ∈ O → ∃ w : TangentSpace I p,
       (p, Φ p) ∈ (B x).dom ∧ (B x).inv (p, Φ p) = (⟨p, w⟩ : TangentBundle I M) ∧
-      expMapIntrinsic g hEnorm p w = Φ p ∧
+      Intrinsic.Geodesic.expMapIntrinsic g hEnorm p w = Φ p ∧
       Real.sqrt (g.inner p w w) = (Manifold.riemannianEDist I p (Φ p)).toReal :=
     fun x hx p hp hpO => (B x).inv_is_min_of_fiber_ball_subset (hd p hpO) (hfib x hx p hp)
   have hex : ∀ p ∈ O, ∃ x ∈ t, p ∈ interior (W x) := fun p hp => by
@@ -109,7 +109,7 @@ theorem exists_CkSmall_transfer_field_sub (A : CkAtlas I M)
           CkCloseInAtlas A D2 k ε' Φ →
           ∃ v : M → TangentBundle I M,
             ContMDiff I I.tangent ∞ (secBundle (fun p => χ p • secOf v p)) ∧
-            (∀ p ∈ D1, expMapIntrinsic g hEnorm p (χ p • secOf v p) = Φ p) ∧
+            (∀ p ∈ D1, Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (χ p • secOf v p) = Φ p) ∧
             (∀ p, p ∉ D2 → χ p • secOf v p = 0) ∧
             CkSmall g A (fun p => χ p • secOf v p) k ε := by
   classical
@@ -228,7 +228,7 @@ theorem exists_compactly_supported_generator_of_ck_close_in_open [ConnectedSpace
           ∃ (X : ∀ p : M, TangentSpace I p) (G : ℝ → M → M),
             ContMDiff I I.tangent ∞ (secBundle X) ∧ CkSmall g A X k ε ∧
             CkSmall g A X 1 ε₁ ∧
-            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, expMapIntrinsic g hEnorm p (X p) = Φ p) ∧
+            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (X p) = Φ p) ∧
             ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => G q.1 q.2) ∧
             (∀ μ x, G μ (scaledExp g hEnorm X (clamp μ) x) = x) ∧
             (∀ μ y, scaledExp g hEnorm X (clamp μ) (G μ y) = y) ∧
@@ -284,7 +284,7 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open [ConnectedSpace M
           CkCloseInAtlas A D2 k ε' Φ →
           ∃ (X : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (Ψ : ℝ → ℝ → M → M) (C : Set M),
             ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ (secBundle X) ∧ CkSmall g A X k ε ∧
-            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, expMapIntrinsic g hEnorm p (X p) = Φ p) ∧
+            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, Intrinsic.Geodesic.expMapIntrinsic g hEnorm p (X p) = Φ p) ∧
             IsCompact C ∧ ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
               (fun q : (ℝ × ℝ) × M => Ψ q.1.1 q.1.2 q.2) ∧
             (∀ s y, Ψ s s y = y) ∧ (∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y) ∧
@@ -337,4 +337,4 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open [ConnectedSpace M
     exact (psi_displacement g hEnorm X G hG2 htan hμ p).trans (ENNReal.ofReal_le_ofReal hεK)
 
 end Generic2
-end DifferentialGeometry.Geometry.Riemannian.Isotopy
+end DifferentialGeometry.Geometry.Metric.Isotopy

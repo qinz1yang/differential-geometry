@@ -10,7 +10,6 @@ noncomputable section
 
 open Filter Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.MinimalSurface
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.MinimalSurface

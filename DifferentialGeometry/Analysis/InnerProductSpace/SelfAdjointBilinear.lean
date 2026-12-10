@@ -8,9 +8,9 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Analysis.InnerProductSpace
+
+
 
 open scoped RealInnerProductSpace
 
@@ -41,7 +41,7 @@ theorem exists_unique_isSelfAdjoint_of_symmetric_bilin
 theorem exists_unique_isSelfAdjoint_of_symmetric_bilin_metricData
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V]
-    (D : DifferentialGeometry.Tensor0SBundle.MetricFiberData V)
+    (D : DifferentialGeometry.Geometry.Metric.MetricFiberData V)
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ u v, B u v = B v u) :
     ∃! T : V →L[ℝ] V,
       (∀ u v, D.inner (T u) v = B u v) ∧
@@ -76,6 +76,6 @@ theorem exists_unique_isSelfAdjoint_of_symmetric_bilin_metricData
   change D.inner (T' u) v = D.inner (T u) v
   rw [hT'.1 u v, hInner u v]
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.InnerProductSpace

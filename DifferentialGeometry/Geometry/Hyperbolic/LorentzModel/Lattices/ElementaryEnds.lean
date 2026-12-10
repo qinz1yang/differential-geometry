@@ -11,14 +11,14 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.St
 noncomputable section
 
 open Set
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Pointwise
 
 namespace DifferentialGeometry.ElementaryEnds
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary
-open ElementaryGroups BoundaryFixedPoints BoundaryStabilizer BusemannCocycle
-open OrbifoldStrata
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open ElementaryGroups DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
 variable {n : ℕ}
 

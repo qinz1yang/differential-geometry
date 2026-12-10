@@ -13,6 +13,8 @@ public import DifferentialGeometry.Topology.Compactness.DiagonalSubsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Extended
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Manifold.Background
+
 @[expose] public section
 
 noncomputable section
@@ -21,7 +23,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -69,7 +72,7 @@ theorem aestronglyMeasurable_stageRegularizedLagrangian_of_absolutelyContinuousO
     rw [heq]
     exact hh
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -79,7 +82,8 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -92,7 +96,7 @@ private theorem scalar_floor_le_stageRegularizedLagrangian
       H.stageRegularizedLagrangian j T α := by
   filter_upwards [hscalar] with t ht
   have hkin := metric_inner_self_nonneg (H.stageMetric j (T - t ^ 2)) (α t)
-    (lVelocity (I := ThreeModel) α t)
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := ThreeModel) α t)
   have hs := mul_le_mul_of_nonneg_left ht (by positivity : 0 ≤ 2 * t ^ 2)
   dsimp only [stageRegularizedLagrangian]
   nlinarith
@@ -180,7 +184,7 @@ theorem stageRegularizedExtendedAction_congr_scalar_lower_bound_of_absolutelyCon
   H.stageRegularizedExtendedAction_congr_scalar_lower_bound j T B C α _ _
     (H.aestronglyMeasurable_stageRegularizedLagrangian_of_absolutelyContinuousOnInterval j T u v α hα) hB hC
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -191,7 +195,8 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -207,7 +212,7 @@ theorem stageRegularizedExtendedAction_congr
     exact heq hr
   have hval : α t = β t := hev.self_of_nhds
   have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) hev
-  have hvel : lVelocity (I := ThreeModel) α t = lVelocity (I := ThreeModel) β t := by
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := ThreeModel) α t = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := ThreeModel) β t := by
     with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
   unfold stageRegularizedLagrangian
   rw [hval, hvel]
@@ -224,7 +229,7 @@ theorem stageRegularizedExtendedAction_add
   · exact (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
   · filter_upwards [hscalar] with t ht
     have hkin := metric_inner_self_nonneg (H.stageMetric j (T - t ^ 2)) (α t)
-      (lVelocity (I := ThreeModel) α t)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := ThreeModel) α t)
     have hs := mul_le_mul_of_nonneg_left ht (by positivity : 0 ≤ 2 * t ^ 2)
     dsimp only [stageRegularizedLagrangian]
     nlinarith
@@ -244,7 +249,7 @@ theorem stageRegularizedExtendedAction_add_of_absolutelyContinuousOnInterval
     (H.aestronglyMeasurable_stageRegularizedLagrangian_of_absolutelyContinuousOnInterval j T u v α hα)
     hscalar
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -253,7 +258,8 @@ open Set MeasureTheory
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -385,7 +391,7 @@ theorem regularizedActionValues_congr_scalar_lower_bound
   · rintro ⟨hu, huv, hupper, hlower, α, hα, hstart, hend, hnode, hact⟩
     exact ⟨hu, huv, hupper, hlower, α, hα, hstart, hend, hnode, (heq α hα).trans hact⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -395,7 +401,8 @@ open Set MeasureTheory
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -459,7 +466,7 @@ theorem regularizedCost_ge
       (Set.not_nonempty_iff_eq_empty.mp hne)]
     exact le_top
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -467,7 +474,8 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -525,7 +533,7 @@ theorem regularizedCost_congr_scalar_lower_bound
   unfold regularizedCost
   rw [H.regularizedActionValues_congr_scalar_lower_bound first last hle T B C u v hB hC p q]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -536,7 +544,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 variable (H : ObservedHistory.{u})
@@ -618,8 +627,8 @@ private theorem split_action_values_forward
       intro j _
       simp only [αnew, hi, hend j]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem split_action_values_backward
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
@@ -749,7 +758,7 @@ theorem mem_regularizedActionValues_split_at_event
         Aold + Anew = A := by
   let w := Real.sqrt (T - H.time i.succ)
   have h :=
-    DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.actionValues_eq_iUnion_image2_add
+    DifferentialGeometry.Analysis.Calculus.Variation.actionValues_eq_iUnion_image2_add
       (H.regularizedActionValues first last hle T B u v p q)
       (fun z : (H.event i).old =>
         H.regularizedActionValues first i.castSucc hf T B w v z.val.val q)
@@ -769,7 +778,7 @@ theorem mem_regularizedActionValues_split_at_event
   · rintro ⟨z, Aold, Anew, h1, h2, rfl⟩
     exact ⟨z, Aold, h1, Anew, h2, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -778,7 +787,8 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -822,7 +832,7 @@ theorem regularizedCost_dynamic_programming_at_event
   rw [hsplit, WithTop.sInf_iUnion_image2_add hbo hbn hUbdd]
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -831,12 +841,13 @@ section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem exists_old_point_of_tendsto
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
     {ι : Type*} {l : Filter ι} [NeBot l]
     {alpha : ι → P.Carrier} {beta : ι → Q.Carrier} {p : P.Carrier} {q : Q.Carrier}
     (halpha : Tendsto alpha l (𝓝 p)) (hbeta : Tendsto beta l (𝓝 q))
@@ -854,7 +865,7 @@ theorem exists_old_point_of_tendsto
   obtain ⟨z, hz⟩ := hmem
   exact ⟨z, congrArg Prod.fst hz, congrArg Prod.snd hz⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
@@ -865,7 +876,8 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uOldLimit
 variable (H : ObservedHistory.{uOldLimit})
@@ -971,9 +983,10 @@ theorem exists_subsequence_stageRegularizedAction_le_of_tendsto_action_of_lt_las
     · simpa only [hlag] using hInt
     · simpa only [H.stageRegularizedAction_castSucc] using hbound
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uFinal
 
@@ -1020,7 +1033,7 @@ theorem exists_subsequence_stageRegularizedAction_le_of_tendsto_at_observed_time
         H.stageRegularizedLagrangian (H.activeStage t) T beta := by
     funext r
     simp only [lRegularizedLagrangian, stageRegularizedLagrangian,
-      SolutionFamily.scalar, SolutionFamily.scalar, hmetric]
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hmetric]
   have hactionEq (beta : ℝ → (H.stageAt t).Carrier) :
       lRegularizedAction G.flow T beta u v =
         H.stageRegularizedAction (H.activeStage t) T beta u v := by
@@ -1038,11 +1051,11 @@ theorem exists_subsequence_stageRegularizedAction_le_of_tendsto_at_observed_time
   have hint (n : ℕ) :
       IntervalIntegrable (lRegularizedLagrangian G.flow T (alpha n)) volume u v := by
     change IntervalIntegrable (lRegularizedLagrangian S.flow T (alpha n)) volume u v
-    have hMet : MetricFamilySmoothOn (I := ThreeModel)
-        (RealTimeInterval.closed (H.time (H.activeStage t)) t.val ht.le)
-        (S.flow.family (RealTimeInterval.closed (H.time (H.activeStage t)) t.val ht.le)).metric :=
+    have hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := ThreeModel)
+        (Analysis.TimeInterval.RealTimeInterval.closed (H.time (H.activeStage t)) t.val ht.le)
+        (S.flow.family (Analysis.TimeInterval.RealTimeInterval.closed (H.time (H.activeStage t)) t.val ht.le)).metric :=
       S.equation.smoothMetric
-    have hSc : ScalarContinuousOn S.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed _ _ S.lt.le) := ⟨S.equation.scalarCont⟩
+    have hSc : ScalarContinuousOn S.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closed _ _ S.lt.le) := ⟨S.equation.scalarCont⟩
     exact intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
       (I := ThreeModel) S.flow hMet hSc
       T u v huv.le (alpha n) (halpha n) hclock
@@ -1063,9 +1076,10 @@ theorem exists_subsequence_stageRegularizedAction_le_of_tendsto_at_observed_time
   · rwa [hlag] at hInt
   · rwa [hactionEq] at hle
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uStageZero
 variable (H : ObservedHistory.{uStageZero})
@@ -1122,9 +1136,10 @@ private theorem exists_zero_final_stage_limit
     exact Manifold.absolutelyContinuousOnInterval_of_contMDiffOn contMDiffOn_const
   · rw [hs, he]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uStageLimit
 variable (H : ObservedHistory.{uStageLimit})
@@ -1221,9 +1236,10 @@ theorem exists_subsequence_stageRegularizedAction_le_of_tendsto_action
     · simpa only [hs] using hInt
     · simpa only [hs] using hbound
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uHistoryLimit
 
@@ -1433,7 +1449,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action
   apply tendsto_nhds_unique heval
   simpa only [jfirst, hend] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => q) atTop (𝓝 q))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -1442,7 +1458,8 @@ open Set Filter MeasureTheory Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uStageMinimality
 
@@ -1579,12 +1596,12 @@ theorem stageRegularizedAction_le_of_regularizedExtendedAction_eq_regularizedCos
     have hjk : j ≠ k := by simpa using hj
     exact Function.update_of_ne hjk beta gamma
   have hblock :=
-    DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.isMinOn_finset_sum_forall_isMinOn
+    DifferentialGeometry.Analysis.Calculus.Variation.isMinOn_finset_sum_forall_isMinOn
       s F Adm gamma hminAdm ({k} : Finset (H.StageInterval first last)) (by simp [s])
   have hle := (isMinOn_iff.mp hblock) delta ⟨hdeltaAdm, hsupp⟩
   simpa only [s, F, Finset.sum_singleton, delta, Function.update_self] using hle
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -1594,7 +1611,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uHistoryInterior
 
@@ -1629,8 +1647,8 @@ theorem contMDiffOn_stage_interior_of_regularizedExtendedAction_eq_regularizedCo
       T - r ^ 2 ∈ Ioo (H.time j.val) (H.stageEndTime j.val) :=
     H.mapsTo_regularizedStage_Ioo_Ioo T u v j.val hr
   intro j r hr
-  have hflow : ∃ (D : RealTimeInterval)
-      (S : SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier)),
+  have hflow : ∃ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier)),
       IsSolutionOn S D ∧
       (∀ (alpha : ℝ → (H.stage j.val).Carrier) (s : ℝ),
         H.stageRegularizedLagrangian j.val T alpha s = lRegularizedLagrangian S T alpha s) ∧
@@ -1703,9 +1721,10 @@ theorem contMDiffOn_stage_interior_of_regularizedExtendedAction_eq_regularizedCo
           S hS.smoothMetric ⟨hS.scalarCont⟩ T c d hcd.le delta hdelta.contMDiffOn hclockSub) hda hdd)
   exact (hc1.contMDiffAt (Icc_mem_nhds hcr hrd)).contMDiffWithinAt
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uTwoStageMinimality
 
@@ -1896,12 +1915,12 @@ theorem stageRegularizedAction_add_le_of_regularizedExtendedAction_eq_regularize
       simpa only [Finset.mem_insert, Finset.mem_singleton, not_or] using hj
     exact hdeltaEq j hh.1 hh.2
   have hblock :=
-    DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.isMinOn_finset_sum_forall_isMinOn
+    DifferentialGeometry.Analysis.Calculus.Variation.isMinOn_finset_sum_forall_isMinOn
       s F Adm gamma hminAdm ({jo, jn} : Finset (H.StageInterval first last)) (by simp [s])
   have hle := (isMinOn_iff.mp hblock) delta ⟨hdeltaAdm, hsupp⟩
   simpa only [s, F, Finset.sum_pair hne, hdeltaOld, hdeltaNew, jo, jn] using hle
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -1912,7 +1931,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uIncomingGeodesic
 
@@ -1940,7 +1960,7 @@ theorem regularizedGeodesicOn_incoming_stage_of_regularizedExtendedAction_eq_reg
       H.regularizedCost first last hle T B u v
         (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v))
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.castSucc ≤ last) :
-    IsLRegularizedGeodesicOn (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) T
+    IsLRegularizedGeodesicOn (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) T
       (gamma ⟨i.castSucc, hf, hl⟩)
       (Ioo (H.regularizedStageStart T u i.castSucc) (H.regularizedStageEnd T v i.castSucc)) := by
   let j : H.StageInterval first last := ⟨i.castSucc, hf, hl⟩
@@ -1967,9 +1987,10 @@ theorem regularizedGeodesicOn_incoming_stage_of_regularizedExtendedAction_eq_reg
       j eta heta (by simpa only [j, hlag] using hetaInt) hetaA hetaB
     simpa only [j, haction] using hh
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uFinalGeodesic
 
@@ -1997,7 +2018,7 @@ theorem regularizedGeodesicOn_stage_of_regularizedExtendedAction_eq_regularizedC
       H.regularizedCost first (Fin.last H.eventCount) (Fin.le_last first) T B u v
         (gamma ⟨Fin.last H.eventCount, Fin.le_last first, le_rfl⟩ u)
         (gamma ⟨first, le_rfl, Fin.le_last first⟩ v)) :
-    IsLRegularizedGeodesicOn (H.finalSlab hfinal).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed _ _ (H.finalSlab hfinal).lt.le) T
+    IsLRegularizedGeodesicOn (H.finalSlab hfinal).flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closed _ _ (H.finalSlab hfinal).lt.le) T
       (gamma ⟨Fin.last H.eventCount, Fin.le_last first, le_rfl⟩)
       (Ioo (H.regularizedStageStart T u (Fin.last H.eventCount))
         (H.regularizedStageEnd T v (Fin.last H.eventCount))) := by
@@ -2031,9 +2052,10 @@ theorem regularizedGeodesicOn_stage_of_regularizedExtendedAction_eq_regularizedC
       j eta heta (by simpa only [j, hlag] using hetaInt) hetaA hetaB
     simpa only [j, haction] using hh
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uHistoryEndpoint
 
@@ -2162,9 +2184,10 @@ theorem exists_contMDiffOn_event_incoming_collar_of_regularizedExtendedAction_eq
     first last hle hu huv hupper hpast hscalar gamma hgammaAC hgammaInt hgammaNodes hmin
     i hf (i.castSucc_lt_succ.le.trans hl) hreach hterminal
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uNodeNeighborhood
 
@@ -2189,12 +2212,12 @@ private theorem exists_survivor_neighborhood_of_regularCrossing
       (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
       (F : PartialDiffeomorph ThreeModel ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-      (S : SolutionFamily (I := ThreeModel) (M := W))
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := W))
       (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
       (hg : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val)),
       H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧
       Injective (fun z : W => z.val.val) ∧ Injective (fun z : W => F z.val) ∧
-      IsSolutionOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
+      IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
       (∀ z : W, (H.event i).RegularCrossing z.val.val (F z.val)) ∧
       (∃ z : W, z.val.val = betaOld (Real.sqrt (T - H.time i.succ)) ∧
         F z.val = betaNew (Real.sqrt (T - H.time i.succ))) ∧
@@ -2283,14 +2306,14 @@ private theorem exists_survivor_neighborhood_of_regularCrossing
   obtain ⟨D, hsD, hDb⟩ := exists_between hsb
   let : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeModel
         (H.event i).incoming.terminalRegularOpen.isOpen)
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
   obtain ⟨F, Splus, hsource, _, hFcross, hstart, hpull, _, hS, _, _⟩ :=
     (H.event i).exists_survivor_solution_across_event G hmetric W x₀ hW
       haC.le hCs hsD hDb
-  let S : SolutionFamily (I := ThreeModel) (M := W) :=
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := W) :=
     { metric := fun t => if t ≤ H.time i.succ then
         ((H.event i).terminal.extendedMetric t).restrictOpen W else Splus.metric t }
   let f : W → (H.stage i.castSucc).Carrier := fun z => z.val.val
@@ -2321,7 +2344,7 @@ private theorem exists_survivor_neighborhood_of_regularCrossing
   have hterminal : S.metric (H.time i.succ) =
       (H.event i).terminal.metric.restrictOpen W := by
     rw [hleft _ le_rfl,
-      OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
+      DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
   have hpullNew (t : ℝ) : Splus.metric t = localPullMetric (H.stageMetric i.succ t) g hg := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v₁ v₂
@@ -2336,11 +2359,11 @@ private theorem exists_survivor_neighborhood_of_regularCrossing
     hfi, hgi, hS, hcrossW, ⟨x₀, hxOld, hxNew⟩, ?_, ?_, hterminal, ?_⟩
   · intro t ht
     rw [hleft t ht.2.le,
-      OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_before _ ht.2]
+      DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_before _ ht.2]
     apply SmoothRiemannianMetric.ext_inner
     intro z v₁ v₂
     rw [localPullMetric_inner]
-    have hd : mfderiv ThreeModel ThreeModel f z = ContinuousLinearMap.id ℝ ThreeSpace := by
+    have hd : mfderiv ThreeModel ThreeModel f z = ContinuousLinearMap.id ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := by
       have hh := DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel)
         (Subtype.val : W → (H.event i).incoming.terminalRegularOpen) z
       exact hh.trans (DifferentialGeometry.mfderiv_subtype_val W z)
@@ -2384,9 +2407,10 @@ private theorem exists_survivor_neighborhood_of_regularCrossing
     · exact (hc ⟨hr.1, hrw⟩).2.2.2
     · exact (hd ⟨hwr, hr.2⟩).2.2.2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uHistoryNodeRegularity
 
@@ -2394,26 +2418,26 @@ private theorem regularity_of_survivor_action_minimal
     (H : ObservedHistory.{uHistoryNodeRegularity}) (i : Fin H.eventCount)
     (C D : ℝ) (hCs : C < H.time i.succ) (hsD : H.time i.succ < D)
     (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
-    (S : SolutionFamily (I := ThreeModel) (M := W))
-    (hS : IsSolutionOn S (RealTimeInterval.closed C D (hCs.trans hsD).le)) (T c d : ℝ) (hcd : c < d)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := W))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le)) (T c d : ℝ) (hcd : c < d)
     (eta : ℝ → W)
     (hetaAC : Manifold.absolutelyContinuousOnInterval ThreeModel eta c d)
     (hetaInt : IntervalIntegrable (lRegularizedLagrangian S T eta) volume c d)
     (hclock : ∀ r ∈ Icc c d,
-      T - r ^ 2 ∈ (RealTimeInterval.closed C D (hCs.trans hsD).le).regular)
+      T - r ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le).regular)
     (hmin : ∀ delta : ℝ → W,
       Manifold.absolutelyContinuousOnInterval ThreeModel delta c d →
       IntervalIntegrable (lRegularizedLagrangian S T delta) volume c d →
       delta c = eta c → delta d = eta d →
       lRegularizedAction S T eta c d ≤ lRegularizedAction S T delta c d) :
     ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 eta (Icc c d) ∧
-      IsLRegularizedGeodesicOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) T eta (Ioo c d) := by
+      IsLRegularizedGeodesicOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le) T eta (Ioo c d) := by
   let : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeModel
         (H.event i).incoming.terminalRegularOpen.isOpen)
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
   let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace ThreeModel W
   let : PseudoMetricSpace W := TopologicalSpace.pseudoMetrizableSpacePseudoMetric W
   let : IsManifold ThreeModel 1 W := inferInstance
@@ -2463,11 +2487,11 @@ theorem exists_regularizedGeodesic_survivor_lift_of_regularizedExtendedAction_eq
       (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
       (F : PartialDiffeomorph ThreeModel ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-      (S : SolutionFamily (I := ThreeModel) (M := W))
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := W))
       (hlocalOld : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
       (hlocalNew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val)),
       H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧
-      IsSolutionOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
+      IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
       (∀ z : W, (H.event i).RegularCrossing z.val.val (F z.val)) ∧
       (∀ t ∈ Ico C (H.time i.succ), S.metric t =
         localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hlocalOld) ∧
@@ -2482,7 +2506,7 @@ theorem exists_regularizedGeodesic_survivor_lift_of_regularizedExtendedAction_eq
         ∃ eta : ℝ → W,
           Manifold.absolutelyContinuousOnInterval ThreeModel eta c d ∧
           ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 eta (Icc c d) ∧
-          IsLRegularizedGeodesicOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) T eta (Ioo c d) ∧
+          IsLRegularizedGeodesicOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le) T eta (Ioo c d) ∧
           EqOn ((fun z : W => F z.val) ∘ eta)
             (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩)
             (Icc c (Real.sqrt (T - H.time i.succ))) ∧
@@ -2546,7 +2570,7 @@ theorem exists_regularizedGeodesic_survivor_lift_of_regularizedExtendedAction_eq
   have hlagNew (zeta : ℝ → (H.stage i.succ).Carrier) :
       H.stageRegularizedLagrangian i.succ T zeta = lRegularizedLagrangian G.flow T zeta := by
     funext r
-    unfold stageRegularizedLagrangian lRegularizedLagrangian SolutionFamily.scalar
+    unfold stageRegularizedLagrangian lRegularizedLagrangian DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar
     rw [hGmetric]
   have hactNew (zeta : ℝ → (H.stage i.succ).Carrier) (x y : ℝ) :
       H.stageRegularizedAction i.succ T zeta x y = lRegularizedAction G.flow T zeta x y := by
@@ -2636,7 +2660,7 @@ theorem exists_regularizedGeodesic_survivor_lift_of_regularizedExtendedAction_eq
     eta, hetaAC, hetaC1, hetaGeo, hleft, hright, hetaInt, ?_⟩
   simpa only [H.stageRegularizedAction_castSucc, hactNew] using hetaAct
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -2644,7 +2668,8 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -2673,6 +2698,6 @@ theorem regularizedSpatialCost_eq_of_mem_stageDomain
   exact congrArg (fun j : {j : Fin (H.eventCount + 1) // j ≤ H.activeStage t} =>
     sInf (range (H.regularizedCost j.val (H.activeStage t) j.property t B 0 v.val p))) hj
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

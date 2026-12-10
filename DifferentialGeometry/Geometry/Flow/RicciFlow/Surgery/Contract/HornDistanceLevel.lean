@@ -13,9 +13,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
@@ -24,7 +25,7 @@ variable {D : OneStepIncoming.{u}} {eps Lambda : ℝ} (P : TerminalCorePresentat
 theorem exists_outer_horn_point_at_distance_in_side
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     (U : Set positiveHornDomain) (hU : IsPreconnected U)
-    (y : Sphere 2) {s : ℝ} (hs : 0 < s)
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {s : ℝ} (hs : 0 < s)
     (hcenter : (⟨(y, s), mem_univ _, hs⟩ : positiveHornDomain) ∈ closure U)
     {A : ℝ} (hA : 0 < A)
     (hcompact : IsCompact (riemannianClosedBallOf D.terminal.metric (P.horn c e (y, s)) A))
@@ -55,7 +56,7 @@ theorem exists_outer_horn_point_at_distance_in_side
 theorem exists_inner_horn_point_at_distance_in_side
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     (U : Set positiveHornDomain) (hU : IsPreconnected U)
-    (y : Sphere 2) {s : ℝ} (hs : 0 < s)
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {s : ℝ} (hs : 0 < s)
     (hcenter : (⟨(y, s), mem_univ _, hs⟩ : positiveHornDomain) ∈ closure U)
     {A T : ℝ} (hA : 0 < A) (hT : 0 < T)
     (hbase : ENNReal.ofReal A < riemannianEDistOf D.terminal.metric
@@ -103,7 +104,7 @@ theorem exists_horn_side_points_at_distance
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     {S : Set positiveHornDomain} (d : ComplementPair S)
     (hleft : S ⊆ closure d.left) (hright : S ⊆ closure d.right)
-    (y : Sphere 2) {s : ℝ} (hs : 0 < s)
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {s : ℝ} (hs : 0 < s)
     (hcenter : (⟨(y, s), mem_univ _, hs⟩ : positiveHornDomain) ∈ S)
     {A Tlo Thi : ℝ} (hA : 0 < A) (hTlo : 0 < Tlo)
     (hcompact : IsCompact (riemannianClosedBallOf D.terminal.metric (P.horn c e (y, s)) A))
@@ -126,7 +127,7 @@ theorem exists_horn_side_points_at_scaled_distance
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     {S : Set positiveHornDomain} (d : ComplementPair S)
     (hleft : S ⊆ closure d.left) (hright : S ⊆ closure d.right)
-    (y : Sphere 2) {s : ℝ} (hs : 0 < s)
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {s : ℝ} (hs : 0 < s)
     (hcenter : (⟨(y, s), mem_univ _, hs⟩ : positiveHornDomain) ∈ S)
     (Q : ℝ) (hQ : 0 < Q) {A Tlo Thi : ℝ} (hA : 0 < A) (hTlo : 0 < Tlo)
     (hcompact : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ D.terminal.metric)
@@ -161,4 +162,4 @@ theorem exists_horn_side_points_at_scaled_distance
   · rw [edistOf_scale, hdistA, ← ENNReal.ofReal_mul hsqrt.le, hmul]
   · rw [edistOf_scale, hdistB, ← ENNReal.ofReal_mul hsqrt.le, hmul]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

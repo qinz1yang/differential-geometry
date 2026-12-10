@@ -16,8 +16,8 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Sobolev
-namespace Hs
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -25,17 +25,17 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev FiniteSupport.halfSpaceModel (n : ℕ) [NeZero n] :
+abbrev Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-namespace DirichletHs
+namespace Sobolev.DirichletHs
 
-variable {g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M} {σ : ℝ}
+variable {g : SmoothRiemannianMetric (Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel n) M} {σ : ℝ}
 
-def ofFiniteSupport (g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M) (σ : ℝ)
+def ofFiniteSupport (g : SmoothRiemannianMetric (Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel n) M) (σ : ℝ)
     (f : DirichletLaplacianEigenIndex g → ℝ)
     (hf : (Function.support f).Finite) :
     DirichletHs g σ where
@@ -50,13 +50,13 @@ def ofFiniteSupport (g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n)
     rw [hfi]
     ring
 
-@[simp] lemma ofFiniteSupport_coeff (g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M)
+@[simp] lemma ofFiniteSupport_coeff (g : SmoothRiemannianMetric (Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel n) M)
     (σ : ℝ) (f : DirichletLaplacianEigenIndex g → ℝ)
     (hf : (Function.support f).Finite) :
     (ofFiniteSupport g σ f hf).coeff = f := rfl
 
 open scoped Classical in
-def basisVec (g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M) (σ : ℝ)
+def basisVec (g : SmoothRiemannianMetric (Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel n) M) (σ : ℝ)
     (i : DirichletLaplacianEigenIndex g) :
     DirichletHs g σ :=
   ofFiniteSupport g σ
@@ -69,12 +69,12 @@ def basisVec (g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M) (σ
       simpa using hj)
 
 open scoped Classical in
-@[simp] lemma basisVec_coeff (g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M) (σ : ℝ)
+@[simp] lemma basisVec_coeff (g : SmoothRiemannianMetric (Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel n) M) (σ : ℝ)
     (i j : DirichletLaplacianEigenIndex g) :
     (basisVec g σ i).coeff j =
       (if j = i then (1 : ℝ) else 0) := rfl
 
-def finiteSupportSubmodule (g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M) (σ : ℝ) :
+def finiteSupportSubmodule (g : SmoothRiemannianMetric (Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel n) M) (σ : ℝ) :
     Submodule ℝ (DirichletHs g σ) where
   carrier := {T | (Function.support T.coeff).Finite}
   add_mem' := by
@@ -197,25 +197,25 @@ theorem mem_closure_finiteSupportSubmodule
     ite_eq_right_iff, one_ne_zero, imp_false, not_not] at hj
   simpa using hj
 
-end DirichletHs
+end Sobolev.DirichletHs
 
-theorem DirichletHs.finiteSupportSubmodule_topologicalClosure_eq_top
-    {g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M} {σ : ℝ} :
+theorem Sobolev.DirichletHs.finiteSupportSubmodule_topologicalClosure_eq_top
+    {g : SmoothRiemannianMetric (Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel n) M} {σ : ℝ} :
     (DirichletHs.finiteSupportSubmodule g σ).topologicalClosure = ⊤ := by
   rw [eq_top_iff]
   intro T _
   rw [← SetLike.mem_coe, Submodule.topologicalClosure_coe]
   exact DirichletHs.mem_closure_finiteSupportSubmodule T
 
-theorem DirichletHs.finiteSupportSubmodule_dense
-    {g : SmoothRiemannianMetric (FiniteSupport.halfSpaceModel n) M} {σ : ℝ} :
+theorem Sobolev.DirichletHs.finiteSupportSubmodule_dense
+    {g : SmoothRiemannianMetric (Parabolic.Dirichlet.MaximalRegularity.Operator.FiniteSupport.halfSpaceModel n) M} {σ : ℝ} :
     Dense (DirichletHs.finiteSupportSubmodule g σ :
       Set (DirichletHs g σ)) := by
   rw [Submodule.dense_iff_topologicalClosure_eq_top]
   exact DirichletHs.finiteSupportSubmodule_topologicalClosure_eq_top
 
-end Hs
-end Sobolev
+
+
 end Analysis
 end DifferentialGeometry
 
@@ -242,16 +242,15 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Synthesis.halfSpaceModel (n : ℕ) [NeZero n] :
+abbrev Operator.Synthesis.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
-variable {g : SmoothRiemannianMetric (Synthesis.halfSpaceModel n) M}
+variable {g : SmoothRiemannianMetric (Operator.Synthesis.halfSpaceModel n) M}
 
 private theorem norm_dirichletHsBasisVec {σ : ℝ}
     (i : DirichletLaplacianEigenIndex g) :
@@ -553,8 +552,7 @@ abbrev Operator.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
   (perModeConvolutionL2 perModeConvolutionDerivL2 perModeConvolutionL2_apply
     norm_perModeConvolutionL2Fun_le perModeConvolutionL2_sq_le perModeConvolutionDerivL2_sq_le
@@ -576,7 +574,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
     maximalRegularityOp_norm_le_of_spectral SpectralH1 maximalRegularityOpOfSpectral
     maximalRegularityOpOfSpectral_initial maximalRegularityOpOfSpectral_deriv)
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {g : SmoothRiemannianMetric (Operator.halfSpaceModel n) M}
 variable {a : ℝ} {T : ℝ}

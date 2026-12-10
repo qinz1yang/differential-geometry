@@ -27,8 +27,8 @@ section Pointwise
 
 variable [T2Space (TangentBundle 𝓘(ℝ, E) M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem norm_fderiv_le_mul_sqrt_metric_of_edist_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {f : ℂ → ℝ}
     {z : ℂ} {K : ℝ≥0}
@@ -94,8 +94,8 @@ theorem ae_fderiv_partials_sq_le_mul_diskMapEnergyDensity
   filter_upwards [hmd, hf.ae_differentiableAt] with z hz hzf
   exact fderiv_partials_sq_le_mul_diskMapEnergyDensity g hz hzf (hbound z)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem integral_norm_fderiv_sq_le_mul_disk_energy
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {f : ℂ → ℝ} {L K : ℝ≥0}

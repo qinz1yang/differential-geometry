@@ -10,8 +10,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Operator
 
 open Filter MeasureTheory Set
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

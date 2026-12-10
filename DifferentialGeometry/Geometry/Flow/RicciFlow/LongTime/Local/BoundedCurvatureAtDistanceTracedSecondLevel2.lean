@@ -13,12 +13,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,15 +42,15 @@ private theorem sqrt_mul_chain_radius_le_P6L {Q K L c : ℝ} (hQ : 0 < Q) (hK : 
     nlinarith
   nlinarith
 
-theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_region
-    (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_region
+    (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
     (Cgrad : ℝ≥0) (q : ℕ → ℝ)
     (U : ∀ i, Set ((H i).stage (Fin.last (H i).eventCount)).Carrier)
     (hgradient : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
+      q i < (A i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
@@ -61,7 +62,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
       (x i) Rad, y.val ∈ U i)
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {Kc lam θ : ℝ} (hlam : 0 ≤ lam) (hθ : 0 < θ) {Ctime : ℝ≥0} {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (D : ℕ → ℝ) (hD : Tendsto D atTop atTop)
@@ -73,16 +74,16 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
         (A i).flow.scalar (time i) z ≤ M) →
       Kc * (A i).flow.scalar (time i) (x i).val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ time i →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt ((A i).flow.scalar (time i) (x i).val) +
             ∑ k ∈ Finset.range (N + 1), δ k) < D i →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.metric (time i)) (p k) (δ k),
         ∃ first : Fin ((H i).eventCount + 1), (H i).time first ≤ time i - τ ∧
-          Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
+          Nonempty (Surgery.Topology.BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
             (Fin.le_last first) z))
-    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
@@ -90,8 +91,8 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
               (zero_lt_one.trans_le (hQ i))
               ((A i).endpointTerminalLimitMetric
                 ((H i).stage (Fin.last (H i).eventCount))).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     {rho : ℝ} (g : C(Ico 0 rho, Pl.M))
     (hg : ∀ s t : Ico 0 rho, riemannianEDistOf Pl.metric (g s) (g t) = edist s t)
@@ -108,9 +109,9 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
       ∀ z ∈ riemannianBallOf ((A (f n)).flow.metric (time (f n)))
         (F.map n (xs m)).val
         (Real.sqrt ((A (f n)).flow.scalar (time (f n)) (F.map n (xs m)).val))⁻¹,
-        Nonempty (BackwardPointTrace (H (f n)).toHistory first
+        Nonempty (Surgery.Topology.BackwardPointTrace (H (f n)).toHistory first
           (Fin.last (H (f n)).eventCount) (Fin.le_last first) z) := by
-  refine ⟨secondLevelTraceDepth K C2 Kc θ Ctime, secondLevelTraceDepth_pos Ctime hθ, fun m => ?_⟩
+  refine ⟨Surgery.Topology.secondLevelTraceDepth K C2 Kc θ Ctime, Surgery.Topology.secondLevelTraceDepth_pos Ctime hθ, fun m => ?_⟩
   have hL3 := h3 m
   have hρ : 0 < localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m))))) :=
@@ -131,7 +132,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
   have href : ∀ k, (M.domain k).referenceMetric = (M.domain k).limitMetric := fun k => by
     rw [hcanonical k]
     rfl
-  obtain ⟨k0, hk0⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨k0, hk0⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains
     M hcanonical _ hKset 1 one_pos
   have hE2 : ∀ᶠ n in atTop, ∀ k ∈ Finset.range N,
       riemannianEDistOf (scaleMetric ((A (f n)).flow.scalar (time (f n)) (x (f n)).val)
@@ -142,7 +143,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
       ENNReal.ofReal (localPropagationRadius Cgrad /
         (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m)))))) := by
     refine (Filter.eventually_all_finset _).mpr fun k hk => ?_
-    refine eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
+    refine Convergence.eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
     rw [hg]
     exact DifferentialGeometry.Topology.ray_chain_edist_lt hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
   have hrho0 : 0 < rho := by
@@ -156,24 +157,24 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
           ((H (f n)).stage (Fin.last (H (f n)).eventCount))).metric)
         (F.map n (g s0)) (F.map n (g (sk k))) < ENNReal.ofReal rho := by
     refine (Filter.eventually_all_finset _).mpr fun k _ => ?_
-    refine eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
+    refine Convergence.eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
     rw [hg, edist_dist, Subtype.dist_eq, Real.dist_eq, hs0, zero_sub, abs_neg,
       abs_of_nonneg (sk k).2.1]
     exact (ENNReal.ofReal_lt_ofReal_iff hrho0).mpr (sk k).2.2
   filter_upwards [eventually_ge_atTop k0, hE2, hE3,
     (hD.comp hf.tendsto_atTop).eventually_gt_atTop
-      (2 * StandardCap.transitionEnd + Real.sqrt (8 * (secondLevelTraceConstant K C2 Kc *
+      (2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * (Surgery.Topology.secondLevelTraceConstant K C2 Kc *
         metricScalarAt Pl.metric (g (times m)))) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0)) *
-          (3 / 2 * secondLevelTraceConstant K C2 Kc * secondLevelTraceDepth K C2 Kc θ Ctime)) *
+          (3 / 2 * Surgery.Topology.secondLevelTraceConstant K C2 Kc * Surgery.Topology.secondLevelTraceDepth K C2 Kc θ Ctime)) *
         (lam + (N * (localPropagationRadius Cgrad /
           (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m)))))) + 1))),
-    (htime.comp hf.tendsto_atTop).eventually_ge_atTop (secondLevelTraceDepth K C2 Kc θ Ctime)]
+    (htime.comp hf.tendsto_atTop).eventually_ge_atTop (Surgery.Topology.secondLevelTraceDepth K C2 Kc θ Ctime)]
     with n hn hE hE3n hDn hTn
   obtain ⟨-, hscal⟩ := hk0 n hn
   have hx0 : F.map n (g s0) = x (f n) := by
     rw [hg0]
-    simpa only [PointedRiemannianConvergenceMaps.map] using F.basepoint_map n
+    simpa only [Convergence.PointedRiemannianConvergenceMaps.map] using F.basepoint_map n
   have hd (k : ℕ) (hk : k ≤ N) :
       riemannianEDistOf (scaleMetric ((A (f n)).flow.scalar (time (f n)) (x (f n)).val)
         (zero_lt_one.trans_le (hQ (f n)))
@@ -199,7 +200,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
   have hpt0 : pt 0 = x (f n) := by
     change F.map n (g (sk 0)) = x (f n)
     rw [hsk0, hg0]
-    simpa only [PointedRiemannianConvergenceMaps.map] using F.basepoint_map n
+    simpa only [Convergence.PointedRiemannianConvergenceMaps.map] using F.basepoint_map n
   have hptR : ∀ k < N, metricScalarAt (scaleMetric ((A (f n)).flow.scalar (time (f n)) (x (f n)).val)
       (zero_lt_one.trans_le (hQ (f n)))
       ((A (f n)).endpointTerminalLimitMetric
@@ -237,17 +238,17 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
         Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m)) * (A (f n)).flow.scalar (time (f n)) (x (f n)).val))))) ⊆
         U (f n) := by
     intro k hk
-    exact OrientedThreeStage.ClosedSlab.ball_subset_of_scaled_dist_lt (A (f n)) hQn (x (f n))
+    exact DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.ball_subset_of_scaled_dist_lt (A (f n)) hQn (x (f n))
       (F.map n (g (sk k))) (U (f n)) hrho0.le hr0 (hd k hk.le) (by linarith)
       (hU (f n))
   have hendU : (pt N).val ∈ U (f n) :=
     hU (f n) _ ((hd N le_rfl).trans_le (ENNReal.ofReal_le_ofReal (by linarith)))
   have key : ∃ first : Fin ((H (f n)).eventCount + 1),
-      (H (f n)).time first ≤ time (f n) - secondLevelTraceDepth K C2 Kc θ Ctime /
+      (H (f n)).time first ≤ time (f n) - Surgery.Topology.secondLevelTraceDepth K C2 Kc θ Ctime /
         (A (f n)).flow.scalar (time (f n)) (pt N).val ∧
       ∀ z ∈ riemannianBallOf ((A (f n)).flow.metric (time (f n))) (pt N).val
         (Real.sqrt ((A (f n)).flow.scalar (time (f n)) (pt N).val))⁻¹,
-        Nonempty (BackwardPointTrace (H (f n)).toHistory first
+        Nonempty (Surgery.Topology.BackwardPointTrace (H (f n)).toHistory first
           (Fin.last (H (f n)).eventCount) (Fin.le_last first) z) := by
     have hQpos : 0 < (A (f n)).flow.scalar (time (f n)) (x (f n)).val :=
       zero_lt_one.trans_le (hQ (f n))
@@ -260,7 +261,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
           ((A (f n)).endpointTerminalLimitMetric
             ((H (f n)).stage (Fin.last (H (f n)).eventCount))).metric) (pt k) := by
       rw [(A (f n)).scaled_endpoint_scalar_eq, ← mul_assoc, mul_inv_cancel₀ hQpos.ne', one_mul]
-    refine Topology.RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_region
+    refine Surgery.Topology.RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_region
       (H (f n)) (A (f n)) (x (f n)) (hQ (f n)) hPhi hlam hθ (htrace (f n)) (hqQ (f n))
       (U (f n)) (hgradient (f n)) (hW (f n)) hK1 hL3 (N := N) (fun k => (pt k).val) (by rw [hpt0])
       (fun k hk => ?_) hchainU hendU (fun k hk => ?_) ?_ ?_ hTn hDn
@@ -289,17 +290,18 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
   obtain ⟨first, hfirst, hball⟩ := key
   dsimp only [pt] at hfirst hball
   refine ⟨first, ?_, fun z hz => hball z ?_⟩
-  · change (H (f n)).time first ≤ time (f n) - secondLevelTraceDepth K C2 Kc θ Ctime /
+  · change (H (f n)).time first ≤ time (f n) - Surgery.Topology.secondLevelTraceDepth K C2 Kc θ Ctime /
       (A (f n)).flow.scalar (time (f n)) (F.map n (g (sk N))).val at hfirst
     rw [hpN] at hfirst
     exact hfirst
   · rw [hpN]
     exact hz
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

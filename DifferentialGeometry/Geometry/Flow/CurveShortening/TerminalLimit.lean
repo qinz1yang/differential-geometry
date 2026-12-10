@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -24,9 +24,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem exists_norm_mfderiv_curvatureVector_bound
     (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     {J K : Set ℝ} (hK : IsCompact K) (hJK : J ⊆ K)
-    (hg : DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet
       (I := I) (M := M) 2 K
-      (fun t x => DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g t) x))
+      (fun t x => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) 1 f) {B : ℝ}
     (hcurv : ∀ x t, t ∈ J → c.curvature g x t ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x t, t ∈ J →
@@ -38,14 +38,14 @@ theorem exists_norm_mfderiv_curvatureVector_bound
   exact (hbound t (hJK ht) (c.lift x t) (c.curvatureVector g x t)).trans
     (mul_le_mul_of_nonneg_left ((hcurv x t ht).trans (le_max_left _ _)) hA)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -53,7 +53,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem CurveMap.IsSolutionOn.hasDerivWithinAt_comp
+theorem IsSolutionOn.hasDerivWithinAt_comp
     {J : Set ℝ} {c : CurveMap M} {g : ℝ → SmoothRiemannianMetric I M}
     (hc : c.IsSolutionOn (I := I) g J) {f : M → F} {x t : ℝ} (ht : t ∈ J)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f (c.lift x t)) :
@@ -73,7 +73,7 @@ theorem CurveMap.IsSolutionOn.hasDerivWithinAt_comp
     ((mfderiv I 𝓘(ℝ, F) f (c.lift x t)) (c.velocity (I := I) J x t)) J t at hderiv
   rwa [hc.equation x t ht] at hderiv
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -82,7 +82,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -93,9 +93,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem IsSolutionOn.exists_tendstoUniformly_comp_at_terminal
     {c : CurveMap M} {g : ℝ → SmoothRiemannianMetric I M} {a T : ℝ}
     (haT : a < T) (hc : c.IsSolutionOn g (Ico a T))
-    (hg : DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet
       (I := I) (M := M) 2 (Icc a T)
-      (fun t x => DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g t) x))
+      (fun t x => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) 1 f) {B : ℝ}
     (hcurv : ∀ x t, t ∈ Ico a T → c.curvature g x t ≤ B) :
     ∃ fT : ℝ → F, TendstoUniformly (fun t x => f (c.lift x t)) fT (𝓝[<] T) := by
@@ -111,7 +111,7 @@ theorem IsSolutionOn.exists_tendstoUniformly_comp_at_terminal
   · intro t ht x
     exact_mod_cast hbound x t ⟨ht.1.le, ht.2⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -119,7 +119,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -127,12 +127,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-theorem CurveMap.IsSolutionOn.exists_continuous_terminal_curve
+theorem IsSolutionOn.exists_continuous_terminal_curve
     {c : CurveMap M} {g : ℝ → SmoothRiemannianMetric I M} {a T : ℝ}
     (haT : a < T) (hc : c.IsSolutionOn g (Ico a T))
-    (hg : DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet
+    (hg : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet
       (I := I) (M := M) 2 (Icc a T)
-      (fun t x => DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g t) x))
+      (fun t x => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) 1 f) (hinj : Function.Injective f)
     {K : ℝ} (hcurv : ∀ x t, t ∈ Ico a T → c.curvature g x t ≤ K) :
     ∃ cT : C(AddCircle (1 : ℝ), M),
@@ -166,6 +166,6 @@ theorem CurveMap.IsSolutionOn.exists_continuous_terminal_curve
     rw [← hcT, hθ] at ht
     simpa only [CurveMap.lift, hθ] using ht
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

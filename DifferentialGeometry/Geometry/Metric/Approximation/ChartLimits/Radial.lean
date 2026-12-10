@@ -20,7 +20,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Filter Topology
 open scoped Topology NNReal
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 theorem exists_approximating_centers {X : Type*} [MetricSpace X]
     {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
@@ -220,4 +220,4 @@ theorem dist_eq_norm_of_radial_chart_limit {E X : Type*} [NormedAddCommGroup E]
     le_of_tendsto_of_tendsto (hdist.sub_const _).abs hε hbd
   exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm habs (abs_nonneg _)))
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

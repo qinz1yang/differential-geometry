@@ -14,7 +14,7 @@ open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 

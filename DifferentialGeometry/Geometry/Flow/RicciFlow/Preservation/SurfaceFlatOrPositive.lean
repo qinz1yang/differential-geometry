@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -28,12 +28,12 @@ theorem exists_scalar_pos_of_sectional_nonneg_of_scalar_pos_dim_two [ConnectedSp
     ∃ h : SmoothRiemannianMetric I M, ∀ x, 0 < metricScalarAt (I := I) h x := by
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hR : ∀ x, 0 ≤ metricScalarAt (I := I) g x := fun x => by
-    have h := (sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).1 hg x
+    have h := (DimensionTwo.sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).1 hg x
     linarith
   obtain ⟨τ, ⟨F⟩⟩ := flow_to_seed (I := I) g
   have hτ : 0 < τ := F.time_pos
   have hstart : F.S.metric 0 = g := by
-    simpa only [SolutionFamily.family_metric] using F.start
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using F.start
   refine ⟨F.S.metric (τ / 2), fun y => ?_⟩
   have hinit : ∀ x : M, 0 ≤ F.S.scalar 0 x := fun x => by
     change 0 ≤ metricScalarAt (I := I) (F.S.metric 0) x
@@ -54,9 +54,9 @@ theorem flat_or_exists_scalar_pos_of_sectional_nonneg_dim_two [ConnectedSpace M]
       ∃ h : SmoothRiemannianMetric I M, ∀ x, 0 < metricScalarAt (I := I) h x := by
   by_cases hflat : ∀ x, metricScalarAt (I := I) g x = 0
   · exact Or.inl fun x v w z u =>
-      metricRm04StandardAt_eq_zero_of_scalar_eq_zero_of_finrank_eq_two g hdim (hflat x) v w z u
+      DimensionTwo.metricRm04StandardAt_eq_zero_of_scalar_eq_zero_of_finrank_eq_two g hdim (hflat x) v w z u
   · obtain ⟨x₀, hx₀⟩ := not_forall.mp hflat
-    have hR := (sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).1 hg x₀
+    have hR := (DimensionTwo.sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).1 hg x₀
     have hpos : 0 < metricScalarAt (I := I) g x₀ := lt_of_le_of_ne (by linarith) (Ne.symm hx₀)
     exact Or.inr (exists_scalar_pos_of_sectional_nonneg_of_scalar_pos_dim_two hdim g hg hpos)
 

@@ -33,7 +33,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Topology.Morse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -41,8 +41,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -59,7 +59,7 @@ theorem point_distance_core_isotopy
     (V : (x : M) → TangentSpace I x)
     (hVB : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → g.inner x (V x) (V x) ≤ 4)
     (hVdir : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 →
-      ∀ w ∈ inwardMinimizingDirections (I := I) g hEnorm p x, g.inner x (V x) w ≤ -(1 / 4))
+      ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p x, g.inner x (V x) w ≤ -(1 / 4))
     {u : M → ℝ} (hu : Continuous u) (hucpt : ∀ T, IsCompact {x | u x ≤ T})
     {T₀ : ℝ} (hT₀ : {x | u x ≤ T₀} ⊆ Metric.ball p (1 / 2))
     {Wu : Set M} (hWu : IsOpen Wu) (hWuT : {x | T₀ ≤ u x} ⊆ Wu)
@@ -121,7 +121,7 @@ theorem point_distance_core_isotopy
     have hB : √(g.inner x (V x) (V x)) ≤ 2 :=
       (Real.sqrt_le_sqrt (hVB x h1 h2)).trans_eq (by
         rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
-    have h := Comparison.Soul.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpx hd hlip hB
+    have h := DifferentialGeometry.Geometry.Metric.Distance.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpx hd hlip hB
       (hVdir x h1 h2)
     have hε2 : (ε : ℝ) * 2 ≤ 1 / 32 := by linarith
     linarith
@@ -182,7 +182,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -190,8 +190,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -235,7 +235,7 @@ theorem radialBand_gradient_product (g : SmoothRiemannianMetric I M)
     have h2 : Continuous (fun x : M => dist p x) := continuous_const.dist continuous_id
     exact (hlip.continuous.add h2).congr (fun x => sub_add_cancel (η x) (dist p x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   set K := η ⁻¹' Icc (1 / 8 : ℝ) 3 with hKdef
   have hK : IsCompact K := isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
@@ -346,14 +346,14 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -375,7 +375,7 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
     (hconv : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt I x).target →
       MapCPConvergenceOn L 1
         (fun i => pullbackMetricCoefficients (g i) ((j i : N → M i) ∘ (extChartAt I x).symm))
-        (chartCoeff G x))
+        (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε)
     (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
@@ -414,7 +414,7 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
           ∀ t x, x ∉ S → Hs t x = x ∧ (Hs t).symm x = x) ∧
         Hs 1 '' ((j i : N → M i) '' D) = {x | η i x ≤ ρ} := by
   let jK : ∀ i, PartialDiffeomorph I I N (M i) (2 : ℕ) := fun i =>
-    DifferentialGeometry.PartialDiffeomorph.ofLE (j i) (WithTop.coe_le_coe.mpr le_top)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (j i) (WithTop.coe_le_coe.mpr le_top)
   have hcollar :=
     exists_uniform_collar_finite_limit (M := M) hr G hGnorm g hmetric (K := 2) le_rfl q jK hexh
       hconv hdist hcover n hDc hin hout hO hDO V hV.continuousOn hneg
@@ -441,7 +441,7 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
   have hEnorm : IsMetricNorm (I := I) (g i) := isMetricNorm_of_riemannianBundle (g i)
   have : ProperSpace (M i) := Manifold.properSpace_of_isRiemannianManifold I
   have hsrcball : ball q R ⊆ (j i).source := ball_subset_closedBall.trans hsrcR
-  obtain ⟨hAD, hDb⟩ := DifferentialGeometry.Geometry.FiniteSoul.finite_core_sublevel_enclosure (η := η i) (e := e i) (D := D)
+  obtain ⟨hAD, hDb⟩ := DifferentialGeometry.Geometry.Comparison.FiniteSoul.finite_core_sublevel_enclosure (η := η i) (e := e i) (D := D)
     (j i) q n le_rfl hsrcball hdistR hcovR he hclose hin hout
   have hDR : D ⊆ ball q R := fun x hx => by
     have h := hout hx
@@ -503,13 +503,13 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
     have h := (hci x (hUsub hxU)).1
     exact (Real.sqrt_le_sqrt h).trans (le_of_eq (Real.sqrt_sq (by linarith only [hB])))
   have hdirU : ∀ y ∈ (j i : N → M i) '' (U ∩ (j i).source),
-      ∀ u ∈ inwardMinimizingDirections (I := I) (g i) hEnorm (j i n) y,
+      ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) (g i) hEnorm (j i n) y,
         (g i).inner y (modelPushedField (j i) V y) u ≤ -α := by
     rintro y ⟨x, ⟨hxU, hxs⟩, rfl⟩ u hu
     rw [modelPushedField_apply (j i) V hxs]
     exact inner_le_of_mem_inwardMinimizingDirections_of_finite (g i) hEnorm
       (hci x (hUsub hxU)).2 hu
-  exact DifferentialGeometry.Geometry.Topology.exists_isotopy_of_collar_direction_margin (g i) hEnorm hηc hWi hηWi
+  exact DifferentialGeometry.Geometry.Comparison.Soul.exists_isotopy_of_collar_direction_margin (g i) hEnorm hηc hWi hηWi
     (⟨by linarith only [hρ.1], by linarith only [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3)
     hK hKW hpos hlip hjclosed hAD hDb
     ((j i).toOpenPartialHomeomorph.isOpen_image_of_subset_source (hUo.inter (j i).open_source)

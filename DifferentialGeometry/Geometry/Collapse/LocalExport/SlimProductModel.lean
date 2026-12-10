@@ -11,7 +11,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric WithLp
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -21,15 +21,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 structure SlimProductModel {g : SmoothRiemannianMetric I M}
-    {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
     (c : SlimChart g hEnorm Δ σ α) (K : ℕ) where

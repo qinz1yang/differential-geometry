@@ -19,7 +19,6 @@ open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
 section CircleChart
 

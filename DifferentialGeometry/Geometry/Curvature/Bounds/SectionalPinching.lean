@@ -18,8 +18,8 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 section
 
@@ -31,7 +31,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem riemannOp_bound_of_sectionalCurvature_eq_neg
     (G : SmoothRiemannianMetric I M) (x : M) {κ : ℝ} (hκ : 0 < κ)
     (hsec : ∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
-      sectionalCurvature G x u v = -κ) (u v w : TangentSpace I x) :
+      Riemann.SectionalCurvature.sectionalCurvature G x u v = -κ) (u v w : TangentSpace I x) :
     Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v w)
       (riemannOp (leviCivitaConnection G) x u v w)) ≤
       (2 * κ) * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
@@ -88,10 +88,10 @@ theorem exists_negatively_pinched_metric_of_metricDerivNorm_le
         (g G : SmoothRiemannianMetric I M) (x : M),
         (∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ ε) →
         (∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
-          sectionalCurvature G x u v = -κ) →
-        SectionalBoundedBelowAt g x (-(κ + η)) ∧
+          Riemann.SectionalCurvature.sectionalCurvature G x u v = -κ) →
+        Comparison.SectionalBoundedBelowAt g x (-(κ + η)) ∧
           ∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
-            sectionalCurvature g x u v ≤ -(κ - η) := by
+            Riemann.SectionalCurvature.sectionalCurvature g x u v ≤ -(κ - η) := by
   let θ := min η (κ / 2)
   have hθ : 0 < θ := lt_min hη (by linarith)
   have hθη : θ ≤ η := min_le_left _ _
@@ -122,7 +122,7 @@ theorem exists_negatively_pinched_metric_of_metricDerivNorm_le
         -κ * (G.inner x u u * G.inner x v v - (G.inner x u v) ^ 2) := by
     simpa only [pow_two] using
       metricRm04StandardAt_eq_of_sectionalCurvature_eq G (-κ) x hsec u v
-  have hlo : SectionalBoundedBelowAt g x (-(κ + θ)) :=
+  have hlo : Comparison.SectionalBoundedBelowAt g x (-(κ + θ)) :=
     metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives g G x
       (c := -κ) (c' := -(κ + θ)) hεhalf (by linarith) hsmall hmodel
       (fun u v => (hconst u v).ge) hlowerBudget
@@ -132,9 +132,9 @@ theorem exists_negatively_pinched_metric_of_metricDerivNorm_le
   refine ⟨hlo.mono (by linarith), ?_⟩
   intro u v huv
   have hden : 0 < g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 := by
-    simpa only [sectionalCurvatureDenominator_def] using
-      sectionalCurvatureDenominator_pos_of_linearIndependent g x u v huv
-  rw [sectionalCurvature_eq_metricRm04StandardAt_div]
+    simpa only [Riemann.sectionalCurvatureDenominator_def] using
+      Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x u v huv
+  rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div]
   apply (div_le_iff₀ hden).mpr
   have hcoef := mul_le_mul_of_nonneg_right (show -(κ - θ) ≤ -(κ - η) by linarith)
     hden.le

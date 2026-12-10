@@ -6,7 +6,6 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -19,8 +18,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 section Generic
 
@@ -146,16 +144,16 @@ lemma nablaRiemannSec_homBundle_apply_eq
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (τ : Cₛ^∞⟮I; E_U →L[ℝ] F, (fun x : M => U x →L[ℝ] V x)⟯)
     (W : Cₛ^∞⟮I; E_U, U⟯) (x : M) :
-    (nablaRiemannSec covT (HomConnection.homBundleCovariantDerivative I M E_U U F V cov_U
+    (nablaRiemannSec covT (HomBundle.Basic.homBundleCovariantDerivative I M E_U U F V cov_U
       cov_V)
         (fun b => X b) (fun b => Y b) (fun b => Z b) (fun b => τ b) x) (W x) =
       nablaRiemannSec covT cov_V (fun b => X b) (fun b => Y b) (fun b => Z b)
-          (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
             x
         - τ x (nablaRiemannSec covT cov_U (fun b => X b) (fun b => Y b) (fun b => Z b)
             (fun b => W b) x) := by
   classical
-  set covHom := HomConnection.homBundleCovariantDerivative I M E_U U F V cov_U cov_V with
+  set covHom := HomBundle.Basic.homBundleCovariantDerivative I M E_U U F V cov_U cov_V with
     hcovHom
   set BXY : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ContMDiffSection.mk (covApply covT (fun b => X b) (fun b => Y b))
@@ -195,49 +193,49 @@ lemma nablaRiemannSec_homBundle_apply_eq
   have hRUW_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E_U))
       (fun y : M => TotalSpace.mk' E_U (E := U) y (RUW y)) x :=
     (RUW.contMDiff x).mdifferentiableAt (by simp)
-  have hPsec : (HomConnection.pairedSection (M := M) (U := U) (V := V)
+  have hPsec : (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
         (fun b => riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) b) (fun b => W b))
           =
       (fun b => riemannSec cov_V (fun b => Y b) (fun b => Z b)
-          (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
             b)
-        - (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b)
+        - (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b)
             (fun b => RUW b)) := by
     funext b
-    have hstar := HomConnection.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V
+    have hstar := CurvatureOperator.TensorAction.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V
       Y Z τ W b
-    simp only [HomConnection.pairedSection, Pi.sub_apply]
+    simp only [CurvatureOperator.TensorAction.pairedSection, Pi.sub_apply]
     rw [show RUW b = riemannSec cov_U (fun b => Y b) (fun b => Z b) (fun b => W b) b from rfl]
     rw [hstar]
   have hsm1 : MDiffAt (T% (fun b => riemannSec cov_V (fun b => Y b) (fun b => Z b)
-      (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b)) b))
+      (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b)) b))
         x := by
     have := riemannSec_contMDiff (cov := cov_V) Y.contMDiff Z.contMDiff
-      (T := HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
+      (T := CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
       (ContMDiff.clm_bundle_apply (b := id) τ.contMDiff W.contMDiff)
     exact (this x).mdifferentiableAt (by simp)
-  have hsm2 : MDiffAt (T% (HomConnection.pairedSection (M := M) (U := U) (V := V)
+  have hsm2 : MDiffAt (T% (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
       (fun b => τ b) (fun b => RUW b))) x :=
     ((ContMDiff.clm_bundle_apply (b := id) τ.contMDiff RUW.contMDiff) x).mdifferentiableAt (by simp)
   have hVadd : cov_V.toFun (fun b => riemannSec cov_V (fun b => Y b) (fun b => Z b)
-          (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
             b)
           x (X x) =
-      cov_V.toFun (HomConnection.pairedSection (M := M) (U := U) (V := V)
+      cov_V.toFun (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
           (fun b => riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) b)
           (fun b => W b)) x (X x)
-        + cov_V.toFun (HomConnection.pairedSection (M := M) (U := U) (V := V)
+        + cov_V.toFun (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
             (fun b => τ b) (fun b => RUW b)) x (X x) := by
     have hsplit : (fun b => riemannSec cov_V (fun b => Y b) (fun b => Z b)
-          (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
             b) =
-        HomConnection.pairedSection (M := M) (U := U) (V := V)
+        CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
             (fun b => riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) b)
               (fun b => W b)
-          + HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b)
+          + CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b)
             (fun b => RUW b) := by
       rw [hPsec]; abel
-    have hsmσW : MDiffAt (T% (HomConnection.pairedSection (M := M) (U := U) (V := V)
+    have hsmσW : MDiffAt (T% (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
         (fun b => riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) b) (fun b => W b)))
           x :=
       ((ContMDiff.clm_bundle_apply (b := id) hRHτ_smooth W.contMDiff) x).mdifferentiableAt (by simp)
@@ -247,30 +245,30 @@ lemma nablaRiemannSec_homBundle_apply_eq
   simp only [sub_apply]
   rw [show covHom.toFun
         (fun b => riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) b) x (X x) (W x) =
-      cov_V.toFun (HomConnection.pairedSection (M := M) (U := U) (V := V)
+      cov_V.toFun (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
           (fun b => riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) b)
           (fun b => W b)) x (X x)
         - (riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) x)
             (cov_U.toFun (fun b => W b) x (X x)) from by
-    have h := HomConnection.cov_V_toFun_pairedSection_apply I M E_U U F V cov_U cov_V
+    have h := CurvatureOperator.TensorAction.cov_V_toFun_pairedSection_apply I M E_U U F V cov_U cov_V
       (σ := fun b => riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) b)
       (Y := fun b => W b) hRHτ_at hWat (X x)
     rw [← hcovHom] at h
     rw [h]
     abel]
-  rw [show cov_V.toFun (HomConnection.pairedSection (M := M) (U := U) (V := V)
+  rw [show cov_V.toFun (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
           (fun b => τ b) (fun b => RUW b)) x (X x) =
       (covHom.toFun (fun b => τ b) x (X x)) (RUW x)
         + τ x (cov_U.toFun (fun b => RUW b) x (X x)) from by
-    have h := HomConnection.cov_V_toFun_pairedSection_apply I M E_U U F V cov_U cov_V
+    have h := CurvatureOperator.TensorAction.cov_V_toFun_pairedSection_apply I M E_U U F V cov_U cov_V
       (σ := fun b => τ b) (Y := fun b => RUW b) hτat hRUW_at (X x)
     rw [← hcovHom] at h
     exact h] at hVadd
-  rw [show cov_V.toFun (HomConnection.pairedSection (M := M) (U := U) (V := V)
+  rw [show cov_V.toFun (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V)
           (fun b => riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) b)
           (fun b => W b)) x (X x) =
       cov_V.toFun (fun b => riemannSec cov_V (fun b => Y b) (fun b => Z b)
-          (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b))
             b)
           x (X x)
         - ((covHom.toFun (fun b => τ b) x (X x)) (RUW x)
@@ -279,45 +277,45 @@ lemma nablaRiemannSec_homBundle_apply_eq
   rw [show riemannSec covHom (covApply covT (fun b => X b) (fun b => Y b)) (fun b => Z b)
         (fun b => τ b) x (W x) =
       (riemannSec covHom (fun b => BXY b) (fun b => Z b) (fun b => τ b) x) (W x) from rfl,
-    HomConnection.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V BXY Z τ W x]
+    CurvatureOperator.TensorAction.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V BXY Z τ W x]
   rw [show riemannSec covHom (fun b => Y b) (covApply covT (fun b => X b) (fun b => Z b))
         (fun b => τ b) x (W x) =
       (riemannSec covHom (fun b => Y b) (fun b => BXZ b) (fun b => τ b) x) (W x) from rfl,
-    HomConnection.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V Y BXZ τ W x]
+    CurvatureOperator.TensorAction.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V Y BXZ τ W x]
   rw [show riemannSec covHom (fun b => Y b) (fun b => Z b)
         (covApply covHom (fun b => X b) (fun b => τ b)) x (W x) =
       (riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => Dτ b) x) (W x) from rfl,
-    HomConnection.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V Y Z Dτ W x]
+    CurvatureOperator.TensorAction.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V Y Z Dτ W x]
   rw [show (riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) x)
         (cov_U.toFun (fun b => W b) x (X x)) =
       (riemannSec covHom (fun b => Y b) (fun b => Z b) (fun b => τ b) x) (DXW x) from rfl,
-    HomConnection.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V Y Z τ DXW x]
+    CurvatureOperator.TensorAction.riemannSec_homBundle_apply_eq I M E_U U F V cov_U cov_V Y Z τ DXW x]
   rw [nablaRiemannSec_def, nablaRiemannSec_def, map_sub, map_sub, map_sub]
   rw [show covApply cov_V (fun b => X b)
-        (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b)) =
-      HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => Dτ b) (fun b => W b)
-        + HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => DXW b)
+        (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => W b)) =
+      CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => Dτ b) (fun b => W b)
+        + CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b) (fun b => DXW b)
           from by
-    have h := HomConnection.covApply_cov_V_pairedSection_eq I M E_U U F V cov_U cov_V X τ W
+    have h := CurvatureOperator.TensorAction.covApply_cov_V_pairedSection_eq I M E_U U F V cov_U cov_V X τ W
     rw [← hcovHom] at h
     rw [h]
     rfl]
   rw [show riemannSec cov_V (fun b => Y b) (fun b => Z b)
-        (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => Dτ b) (fun b => W b)
-          + HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b)
+        (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => Dτ b) (fun b => W b)
+          + CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b)
             (fun b => DXW b))
         x =
       riemannSec cov_V (fun b => Y b) (fun b => Z b)
-          (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => Dτ b) (fun b => W b))
+          (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => Dτ b) (fun b => W b))
             x
         + riemannSec cov_V (fun b => Y b) (fun b => Z b)
-            (HomConnection.pairedSection (M := M) (U := U) (V := V) (fun b => τ b)
+            (CurvatureOperator.TensorAction.pairedSection (M := M) (U := U) (V := V) (fun b => τ b)
               (fun b => DXW b)) x
       from by
-    have hP1sm : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% (HomConnection.pairedSection
+    have hP1sm : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% (CurvatureOperator.TensorAction.pairedSection
         (M := M) (U := U) (V := V) (fun b => Dτ b) (fun b => W b))) :=
       ContMDiff.clm_bundle_apply (b := id) Dτ.contMDiff W.contMDiff
-    have hP2sm : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% (HomConnection.pairedSection
+    have hP2sm : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% (CurvatureOperator.TensorAction.pairedSection
         (M := M) (U := U) (V := V) (fun b => τ b) (fun b => DXW b))) :=
       ContMDiff.clm_bundle_apply (b := id) τ.contMDiff DXW.contMDiff
     exact riemannSec_add_third (cov := cov_V)
@@ -347,7 +345,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
-abbrev Slotwise.TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
+abbrev CurvatureOperator.Derivatives.TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
     (fun b => TotalSpace.mk' (Tensor0SModel s ℝ E)
       (E := fun z : M => Tensor0SSpace s I z) b (A b))
@@ -397,7 +395,7 @@ private lemma riemannSec_tensor0SCov_zero_raw_eq_zero
     {P Q : Π b : M, TangentSpace I b}
     (hP : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% P))
     (hQ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Q))
-    (A : Π b : M, Tensor0SSpace 0 I b) (hA : Slotwise.TensorSmooth (I := I) 0 A) (x : M) :
+    (A : Π b : M, Tensor0SSpace 0 I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) 0 A) (x : M) :
     riemannSec (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)) P Q A x = 0 := by
   have hz := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g
     (ContMDiffSection.mk P hP) (ContMDiffSection.mk Q hQ) A hA x
@@ -409,7 +407,7 @@ omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_zero_eq_zero
     (g : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace 0 I b) (hA : Slotwise.TensorSmooth (I := I) 0 A) (x : M) :
+    (A : Π b : M, Tensor0SSpace 0 I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) 0 A) (x : M) :
     nablaTensor0SCurv (I := I) g 0 X Y Z A x = 0 := by
   classical
   rw [nablaTensor0SCurv_def]
@@ -433,7 +431,7 @@ theorem nablaTensor0SCurv_zero_eq_zero
     covApply_contMDiff (cov := leviCivitaConnection (I := I) g) X.contMDiff Z.contMDiff
   rw [riemannSec_tensor0SCov_zero_raw_eq_zero (I := I) (M := M) g hXY Z.contMDiff A hA x,
     riemannSec_tensor0SCov_zero_raw_eq_zero (I := I) (M := M) g Y.contMDiff hXZ A hA x]
-  have hcXA : Slotwise.TensorSmooth (I := I) 0 (covApply
+  have hcXA : CurvatureOperator.Derivatives.TensorSmooth (I := I) 0 (covApply
       (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)) (fun b => X b) A) :=
     covApply_contMDiff (cov := tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
       X.contMDiff hA
@@ -446,11 +444,11 @@ omit [BoundarylessManifold I M] in
 lemma tensor0S_curry_nablaTensor0SCurv_succ_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : Slotwise.TensorSmooth (I := I) (s + 1) A) (x : M) :
+    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) (s + 1) A) (x : M) :
     tensor0SCurry (I := I) (M := M) s x
         (nablaTensor0SCurv (I := I) g (s + 1) X Y Z A x) =
       nablaRiemannSec (leviCivitaConnection (I := I) g) (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
-        (fun b => X b) (fun b => Y b) (fun b => Z b) (curriedSection I M A) x := by
+        (fun b => X b) (fun b => Y b) (fun b => Z b) (Connection.Realization.Tensor0SBridge.curriedSection I M A) x := by
   classical
   have hCovCurry := tensor0S_curry_tensor0SCov_succ_eq_tangentHomTensorCovariantDerivative
     (I := I) (M := M) g s
@@ -481,22 +479,22 @@ lemma tensor0S_curry_nablaTensor0SCurv_succ_eq
       (leviCivitaConnection (I := I) g)) P.contMDiff hA1
     exact (hsm.contMDiffAt (Filter.univ_mem)).mdifferentiableAt (by simp)
   have hcurry_covApply : ∀ (P : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
-      curriedSection I M
+      Connection.Realization.Tensor0SBridge.curriedSection I M
           (covApply (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
             (fun b => P b) A) =
-        covApply (tangentHomTensorCovariantDerivative (I := I) (M := M) g s) (fun b => P b) (curriedSection I M A) := by
+        covApply (tangentHomTensorCovariantDerivative (I := I) (M := M) g s) (fun b => P b) (Connection.Realization.Tensor0SBridge.curriedSection I M A) := by
     intro P
     funext b
-    rw [curriedSection_apply, covApply_apply, covApply_apply,
+    rw [Connection.Realization.curriedSection_apply, covApply_apply, covApply_apply,
       hCovCurry A (hAatAll b) (P b)]
   have hcurry_RYZ :
-      curriedSection I M
+      Connection.Realization.Tensor0SBridge.curriedSection I M
           (fun b => riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
             (fun b => Y b) (fun b => Z b) A b) =
         (fun b => riemannSec (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
-          (fun b => Y b) (fun b => Z b) (curriedSection I M A) b) := by
+          (fun b => Y b) (fun b => Z b) (Connection.Realization.Tensor0SBridge.curriedSection I M A) b) := by
     funext b
-    rw [curriedSection_apply,
+    rw [Connection.Realization.curriedSection_apply,
       hCurvCurry Y Z A hA b]
   rw [nablaTensor0SCurv_def, nablaRiemannSec_def]
   rw [map_sub, map_sub, map_sub]
@@ -548,13 +546,13 @@ omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_succ_consEval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : Slotwise.TensorSmooth (I := I) (s + 1) A)
+    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) (s + 1) A)
     (x : M) (u₀ : TangentSpace I x) (u' : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
         (nablaTensor0SCurv (I := I) g (s + 1) X Y Z A x) (Fin.cons u₀ u') =
       Tensor0SSpace.eval
           (nablaTensor0SCurv (I := I) g s X Y Z
-            (fun b => curriedSection I M A b
+            (fun b => Connection.Realization.Tensor0SBridge.curriedSection I M A b
               (smoothExtensionTangent (I := I) x u₀ b)) x) u' -
         Tensor0SSpace.eval (A x)
           (Fin.cons (nablaBaseSlotCurv (I := I) g X Y Z x u₀) u') := by
@@ -565,15 +563,15 @@ theorem nablaTensor0SCurv_succ_consEval
   have hY₀x : (Y₀ : Π b : M, TangentSpace I b) x = u₀ := smoothExtensionTangent_eq (I := I) x u₀
   set Acurry : Cₛ^∞⟮I; E →L[ℝ] Tensor0SModel s ℝ E,
       (fun x : M => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)⟯ :=
-    ContMDiffSection.mk (curriedSection I M A)
-      ((contMDiff_curriedSection_iff_section I M A).mp hA) with hAcurry_def
-  rw [← TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+    ContMDiffSection.mk (Connection.Realization.Tensor0SBridge.curriedSection I M A)
+      ((Connection.Realization.contMDiff_curriedSection_iff_section I M A).mp hA) with hAcurry_def
+  rw [← Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
     (T := nablaTensor0SCurv (I := I) g (s + 1) X Y Z A x) (v0 := u₀) (vs := u')]
   rw [tensor0S_curry_nablaTensor0SCurv_succ_eq (I := I) g s X Y Z A hA x]
   rw [show nablaRiemannSec (leviCivitaConnection (I := I) g) (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
-        (fun b => X b) (fun b => Y b) (fun b => Z b) (curriedSection I M A) x =
+        (fun b => X b) (fun b => Y b) (fun b => Z b) (Connection.Realization.Tensor0SBridge.curriedSection I M A) x =
       nablaRiemannSec (leviCivitaConnection (I := I) g)
-          (HomConnection.homBundleCovariantDerivative I M E
+          (HomBundle.Basic.homBundleCovariantDerivative I M E
             (TangentSpace I : M → Type _) (Tensor0SModel s ℝ E)
             (fun x : M => Tensor0SSpace s I x)
             (leviCivitaConnection (I := I) g)
@@ -588,12 +586,12 @@ theorem nablaTensor0SCurv_succ_consEval
     (covT := leviCivitaConnection (I := I) g) X Y Z Acurry Y₀ x]
   rw [Tensor0SSpace.eval_sub]
   rw [show (Acurry : Π b : M, TangentSpace I b →L[ℝ] Tensor0SSpace s I b) x =
-      curriedSection I M A x from rfl, curriedSection_apply,
+      Connection.Realization.Tensor0SBridge.curriedSection I M A x from rfl, Connection.Realization.curriedSection_apply,
     show (nablaRiemannSec (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g)
         (fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => (Y₀ : Π b : M, TangentSpace I b) b) x) =
       nablaBaseSlotCurv (I := I) g X Y Z x u₀ from rfl,
-    TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+    Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
       (T := A x) (v0 := nablaBaseSlotCurv (I := I) g X Y Z x u₀) (vs := u')]
   rfl
 
@@ -602,7 +600,7 @@ omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_apply_eval
     (g : SmoothRiemannianMetric I M) (t : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ∀ (A : Π b : M, Tensor0SSpace t I b), Slotwise.TensorSmooth (I := I) t A →
+    ∀ (A : Π b : M, Tensor0SSpace t I b), CurvatureOperator.Derivatives.TensorSmooth (I := I) t A →
       ∀ (x : M) (u : Fin t → TangentSpace I x),
       Tensor0SSpace.eval
           (nablaTensor0SCurv (I := I) g t X Y Z A x) u =
@@ -617,23 +615,23 @@ theorem nablaTensor0SCurv_apply_eval
   | succ s ih =>
       intro A hA x u
       classical
-      have hpaired_smooth : Slotwise.TensorSmooth (I := I) s
-          (fun b => curriedSection I M A b (smoothExtensionTangent (I := I) x (u 0) b)) :=
+      have hpaired_smooth : CurvatureOperator.Derivatives.TensorSmooth (I := I) s
+          (fun b => Connection.Realization.Tensor0SBridge.curriedSection I M A b (smoothExtensionTangent (I := I) x (u 0) b)) :=
         ContMDiff.clm_bundle_apply (b := id)
-          ((contMDiff_curriedSection_iff_section I M A).mp hA)
+          ((Connection.Realization.contMDiff_curriedSection_iff_section I M A).mp hA)
           (smoothExtensionTangent_contMDiff (I := I) x (u 0))
       rw [show u = Fin.cons (u 0) (Fin.tail u) from (Fin.cons_self_tail u).symm,
         nablaTensor0SCurv_succ_consEval (I := I) g s X Y Z A hA x (u 0) (Fin.tail u)]
-      have hih := ih (fun b => curriedSection I M A b (smoothExtensionTangent (I := I) x (u 0) b))
+      have hih := ih (fun b => Connection.Realization.Tensor0SBridge.curriedSection I M A b (smoothExtensionTangent (I := I) x (u 0) b))
         hpaired_smooth x (Fin.tail u)
       rw [hih]
       have hpx : ∀ v : Fin s → TangentSpace I x,
           Tensor0SSpace.eval
-              (curriedSection I M A x (smoothExtensionTangent (I := I) x (u 0) x)) v =
+              (Connection.Realization.Tensor0SBridge.curriedSection I M A x (smoothExtensionTangent (I := I) x (u 0) x)) v =
             Tensor0SSpace.eval (A x) (Fin.cons (u 0) v) := by
         intro v
-        rw [curriedSection_apply, smoothExtensionTangent_eq (I := I) x (u 0),
-          TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+        rw [Connection.Realization.curriedSection_apply, smoothExtensionTangent_eq (I := I) x (u 0),
+          Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
             (T := A x) (v0 := u 0) (vs := v)]
       rw [Finset.sum_congr rfl (fun k _ => by
         rw [hpx (Function.update (Fin.tail u) k
@@ -697,7 +695,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaTensor0SCurv_cyclic_eq_zero
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s X Y Z A x
       + nablaTensor0SCurv (I := I) g s Y Z X A x
       + nablaTensor0SCurv (I := I) g s Z X Y A x = 0 := by
@@ -755,7 +753,7 @@ omit [BoundarylessManifold I M] in
 theorem frame_sum_nablaTensor0SCurv_baseSlot_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A)
     (x : M) (u : Fin s → TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
@@ -851,7 +849,7 @@ omit [BoundarylessManifold I M] in
 theorem frame_sum_nablaTensor0SCurv_diag_baseSlot_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A)
     (x : M) (u : Fin s → TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval

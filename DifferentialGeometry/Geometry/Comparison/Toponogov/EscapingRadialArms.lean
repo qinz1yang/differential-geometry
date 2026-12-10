@@ -17,8 +17,8 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -61,8 +61,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -97,11 +97,11 @@ theorem tendsto_far_comparisonAngle_pi_of_convergent_initial_vectors
   have htri (x y z : M) : (riemannianEDist I x z).toReal ≤
       (riemannianEDist I x y).toReal + (riemannianEDist I y z).toReal := by
     have h := ENNReal.toReal_mono
-      (ENNReal.add_ne_top.mpr ⟨riemannianEDist_ne_top (I := I) x y,
-        riemannianEDist_ne_top (I := I) y z⟩)
+      (ENNReal.add_ne_top.mpr ⟨Exponential.riemannianEDist_ne_top (I := I) x y,
+        Exponential.riemannianEDist_ne_top (I := I) y z⟩)
       (riemannianEDist_triangle (I := I) (x := x) (y := y) (z := z))
-    simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) x y)
-      (riemannianEDist_ne_top (I := I) y z)] using h
+    simpa only [ENNReal.toReal_add (Exponential.riemannianEDist_ne_top (I := I) x y)
+      (Exponential.riemannianEDist_ne_top (I := I) y z)] using h
   have hlower (i : ℕ) : |a i - b i| ≤ c i := by
     have h1 := htri p (alpha i) (beta i)
     have h2 := htri p (beta i) (alpha i)
@@ -153,8 +153,8 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -181,8 +181,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -215,12 +215,12 @@ theorem exists_convergent_fast_radial_arms
   have hnormalized : ∀ n, ∃ w : TangentSpace I p, g.inner p w w = 1 ∧
       intrinsicGeodesic (I := I) g hEnorm p w (D (chi n)) = x (chi n) := by
     intro n
-    apply exists_unit_intrinsic_vector_of_pos_distance (I := I) g hEnorm p (x (chi n))
+    apply Exponential.exists_unit_intrinsic_vector_of_pos_distance (I := I) g hEnorm p (x (chi n))
     change 0 < D (chi n)
     linarith [hchiPos n]
   choose w hwunit hwend using hnormalized
   obtain ⟨u, hu, psi, hpsi, hlim⟩ :=
-    (gUnitSphere_isCompact (I := I) g p).tendsto_subseq hwunit
+    (Exponential.gUnitSphere_isCompact (I := I) g p).tendsto_subseq hwunit
   let D2 : ℕ → ℝ := fun n => D (chi (psi n))
   have hD2 : Tendsto D2 atTop atTop := hD.comp (hchi.comp hpsi).tendsto_atTop
   obtain ⟨tau, htau, htauPos, htauGrowth⟩ := exists_fast_positive_subsequence hD2

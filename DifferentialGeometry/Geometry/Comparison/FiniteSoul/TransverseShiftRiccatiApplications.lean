@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped InnerProductSpace NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
@@ -100,4 +100,4 @@ theorem norm_le_of_jacobi_vector {R : ℝ → F →L[ℝ] F} {Λ ρ : ℝ} (hρ 
   rw [h]
   exact (hker t ht).2 a
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

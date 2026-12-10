@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordi
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates
 
 open Set
 
@@ -121,4 +121,4 @@ theorem isFaceChain.mem_of_faceWeightCoord_eq {C D : Finset (Finset ι)}
     rw [hC.mem_iff_le_faceWeightCoord ha hs has his hmin j, hlevel j, heq]
   exact hst.symm ▸ ht
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates

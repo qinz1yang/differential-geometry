@@ -33,23 +33,25 @@ import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap
+
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Module Manifold TopologicalSpace
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev NativeCoreInducedBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev NativeCoreInducedBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev NativeCoreInducedBoundaryOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev NativeCoreInducedBoundaryOrientation.S2 := Metric.sphere (0 : NativeCoreInducedBoundaryOrientation.E3) 1
-abbrev NativeCoreInducedBoundaryOrientation.Collar (B : ℝ) := NativeCoreInducedBoundaryOrientation.S2 × Ico (0 : ℝ) B
-local instance NativeCoreInducedBoundaryOrientation.instHasSmoothBoundary : HasSmoothBoundary DifferentialGeometry.Manifold.ProdSpace DifferentialGeometry.Manifold.ProdModel NativeCoreInducedBoundaryOrientation.halfSpaceProdModel := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeCoreInducedBoundaryOrientation.halfSpaceProdModel) := show Nonempty NativeCoreInducedBoundaryOrientation.E2 from inferInstance
-local instance NativeCoreInducedBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel ∞ X] :
+abbrev FiniteCap.NativeCoreInducedBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCap.NativeCoreInducedBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
+abbrev FiniteCap.NativeCoreInducedBoundaryOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
+abbrev FiniteCap.NativeCoreInducedBoundaryOrientation.S2 := Metric.sphere (0 : NativeCoreInducedBoundaryOrientation.E3) 1
+abbrev FiniteCap.NativeCoreInducedBoundaryOrientation.Collar (B : ℝ) := NativeCoreInducedBoundaryOrientation.S2 × Ico (0 : ℝ) B
+local instance FiniteCap.NativeCoreInducedBoundaryOrientation.instHasSmoothBoundary : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary DifferentialGeometry.Manifold.ProdSpace DifferentialGeometry.Manifold.ProdModel NativeCoreInducedBoundaryOrientation.halfSpaceProdModel := productHalfSpaceBoundaryModel
+private local instance : Nonempty (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryH NativeCoreInducedBoundaryOrientation.halfSpaceProdModel) := show Nonempty NativeCoreInducedBoundaryOrientation.E2 from inferInstance
+local instance FiniteCap.NativeCoreInducedBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel ∞ X] :
     ChartedSpace NativeCoreInducedBoundaryOrientation.E2 (BoundaryManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel X) := BoundaryManifold.chartedSpace (I := NativeCoreInducedBoundaryOrientation.halfSpaceProdModel)
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel X) := BoundaryManifold.isManifold (I := NativeCoreInducedBoundaryOrientation.halfSpaceProdModel)
@@ -266,7 +268,7 @@ private theorem native_face_inclusion_chain (b : ι × Bool) :
   let DG : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] NativeCoreInducedBoundaryOrientation.E2 := mfderiv (𝓡 2) (𝓡 2) g q
   let DF : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] NativeCoreInducedBoundaryOrientation.E2 := faceDifferential I hdim hδ f hf hdisj hs b q
   have h₁ : T (j ∘ g) = DJ.comp DG := mfderiv_comp q
-    ((boundaryInclusion_contMDiff (I := NativeCoreInducedBoundaryOrientation.halfSpaceProdModel) (M := cutCore f)).mdifferentiableAt (by simp))
+    ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := NativeCoreInducedBoundaryOrientation.halfSpaceProdModel) (M := cutCore f)).mdifferentiableAt (by simp))
     (hg.mdifferentiableAt (by simp))
   have h₂ : T (κ ∘ inc) = (collarDifferential I hdim hδ f hf hdisj hs b q.val : DifferentialGeometry.Manifold.ProdSpace →L[ℝ] DifferentialGeometry.Manifold.ProdSpace).comp
       (mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.halfSpaceProdModel inc q) := mfderiv_comp q

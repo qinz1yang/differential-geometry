@@ -9,7 +9,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -31,13 +30,13 @@ theorem RetainedCoreHistory.terminalNoncollapsedBefore_finalSlab (K : RetainedCo
       L.toHistory.stageMetric j v = K.toHistory.stageMetric j v := by
     cases j using Fin.lastCases with
     | last =>
-      refine (ObservedHistory.stageMetric_last_of_lt (H := L.toHistory) (h := hT) v).trans ?_
+      refine (EventData.ObservedHistory.stageMetric_last_of_lt (H := L.toHistory) (h := hT) v).trans ?_
       refine Eq.trans ?_
-        (ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal) v).symm
+        (EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal) v).symm
       rfl
     | cast i =>
-      refine (ObservedHistory.stageMetric_castSucc_apply (H := L.toHistory) i v).trans ?_
-      refine Eq.trans ?_ (ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
+      refine (EventData.ObservedHistory.stageMetric_castSucc_apply (H := L.toHistory) i v).trans ?_
+      refine Eq.trans ?_ (EventData.ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
       rfl
   intro t p r _ hr hball
   let tK : Icc (0 : ℝ) K.horizon := ⟨t, t.2.1, t.2.2.trans hTK.le⟩

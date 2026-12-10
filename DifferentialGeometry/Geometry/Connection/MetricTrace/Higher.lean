@@ -6,18 +6,17 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.On
 
 public section
 
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RSTensor
+namespace DifferentialGeometry.Geometry.Connection.MetricTrace
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Filter
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated Filter
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,14 +28,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private theorem headFreezeNabla
     [T2Space M] [IsManifold I 1 M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3)
     (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     {x : M}
     (hYzero : ((cov (fun p : M => Y p) x) (X x)) = 0)
     (U V : TangentSpace I x) :
-    let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    let B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
       freezeHeadFieldOfRankThree (I := I) (M := M) A Y
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -44,13 +43,13 @@ private theorem headFreezeNabla
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov A x (vec4 (I := I) (X x) (Y x) U V) := by
   classical
-  let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     freezeHeadFieldOfRankThree (I := I) (M := M) A Y
   obtain ⟨Usec, hUsec, hUcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x U
   obtain ⟨Vsec, hVsec, hVcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x V
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x V
   let V2 : Fin 2 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)
     | ⟨0, _⟩ => Usec
@@ -67,10 +66,10 @@ private theorem headFreezeNabla
     totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 3 cov X A x (vec3 (I := I) (Y x) U V)
   have hBeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V2 B x
   have hAeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V3 A x
   have hderiv :
       mvfderiv (I := I)
@@ -95,7 +94,7 @@ private theorem headFreezeNabla
       change
         (((continuousMultilinearCurryLeftEquiv Real
             (fun _ : Fin (2 + 1) => TangentSpace I p) Real)
-            ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (2 + 1) p)
+            ((TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (2 + 1) p)
               (A p))
             (Y p))
             (vec2 (I := I) (Usec p) (Vsec p))) =
@@ -122,11 +121,11 @@ private theorem headFreezeNabla
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B x (vec3 (I := I) (X x) U V)
         =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov X B x (vec2 (I := I) U V) := by
         simpa [metricTrace_finCons_vec2_eq_vec3 (I := I), hUsec, hVsec] using hBtot
     _ =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov X A x (vec3 (I := I) (Y x) U V) := by
         have hV2x :
             (fun a : Fin 2 => V2 a x) = vec2 (I := I) U V := by
@@ -152,12 +151,12 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
       (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (X Y : TangentSpace I x) :
     let traceA : M -> Real := fun y => metricTracePair0SAt (I := I) g (A y)
     let htrace : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) traceA :=
@@ -165,7 +164,7 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
     let HessTrace := hessianSec (I := I) cov hcov traceA htrace
     let nablaA :=
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 cov A (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        2 cov A (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           2 cov hcov A)
     let nabla2A :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -180,7 +179,7 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
   let HessTrace := hessianSec (I := I) cov hcov traceA htrace
   let nablaA :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 cov A (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+      2 cov A (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         2 cov hcov A)
   let nabla2A :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -190,8 +189,8 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
       (I := I) (F := E) (V := TangentSpace I)
       (n := (⊤ : ℕ∞)) x X
   obtain ⟨Ysec, hYsec, hYcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x Y
-  let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x Y
+  let B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     freezeHeadFieldOfRankThree (I := I) (M := M) nablaA Ysec
   have hfirst :
@@ -200,21 +199,21 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
     simpa [nablaA] using
       (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov A
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           2 cov hcov A))
   have hB_eq_nabla (p : M) :
       B p =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov Ysec A p := by
     let basisp := coordinateFrameAtToBasis (I := I) p
-    apply ext0S_basis (I := I) basisp
+    apply TensorField.Coordinates.ext0S_basis (I := I) basisp
     intro slots
     have hslots :
         (fun a : Fin 2 => basisp (slots a)) =
           vec2 (I := I) (basisp (slots 0)) (basisp (slots 1)) := by
       funext a
       fin_cases a <;> rfl
-    simp only [component0S_apply]
+    simp only [TensorField.Coordinates.component0S_apply]
     rw [hslots]
     have hreal := hfirst Ysec p
       (vec2 (I := I) (basisp (slots 0)) (basisp (slots 1)))
@@ -225,7 +224,7 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
       change
         (((continuousMultilinearCurryLeftEquiv Real
             (fun _ : Fin (2 + 1) => TangentSpace I p) Real)
-            ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (2 + 1) p)
+            ((TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (2 + 1) p)
               (nablaA p))
             (Ysec p))
             (vec2 (I := I) (basisp (slots 0)) (basisp (slots 1)))) =
@@ -256,7 +255,7 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
       (TangentSpace I : M -> Type _)
     | _ => Ysec
   have heval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov Xsec V1 (duSec (I := I) traceA htrace) x
   have hcorr :
       (∑ a : Fin 1,
@@ -275,7 +274,7 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
           = HessTrace x (vec2 (I := I) (Xsec x) (Ysec x)) := by
               rw [hXsec, hYsec]
       _ =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           1 cov Xsec (duSec (I := I) traceA htrace) x
           (fun _ : Fin 1 => Ysec x) := by
           simpa [HessTrace] using hHessEval
@@ -305,15 +304,15 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
   have htraceB := differential_metricTrace_eq_metricTrace_nabla (I := I) (M := M) cov g hmc B Xsec x
   have htraceB_sum :
       metricTracePair0SAt (I := I) g
-          (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov Xsec B x) =
         ∑ i : Idx, ∑ j : Idx,
           gInv i j *
-            nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 cov Xsec B x (vec2 (I := I) (basis i) (basis j)) := by
     exact metricTracePair0SAt_eq_sum_basis
       (I := I) g basis gInv hinv
-      (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov Xsec B x)
   calc
     HessTrace x (vec2 (I := I) X Y)
@@ -323,13 +322,13 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
         (fun _ : Fin 1 => X) := hleft
     _ =
       metricTracePair0SAt (I := I) g
-        (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov Xsec B x) := by
         simpa [hXsec] using htraceB
     _ =
       ∑ i : Idx, ∑ j : Idx,
         gInv i j *
-          nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov Xsec B x (vec2 (I := I) (basis i) (basis j)) :=
         htraceB_sum
     _ =
@@ -346,7 +345,7 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
             (I := I) (M := M) 2 cov Xsec B x
             (vec2 (I := I) (basis i) (basis j))
         have hBtot' :
-            nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 2 cov Xsec B x (vec2 (I := I) (basis i) (basis j)) =
               totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I)
                 (M := M) 2 cov B x
@@ -358,7 +357,7 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
 private theorem tailFreezeNabla
     [T2Space M] [IsManifold I 1 M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -366,7 +365,7 @@ private theorem tailFreezeNabla
     (hYzero : ((cov (fun p : M => Y p) x) (X x)) = 0)
     (hZzero : ((cov (fun p : M => Z p) x) (X x)) = 0)
     (U V : TangentSpace I x) :
-    let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    let B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
       freezeTailFieldOfRankFour (I := I) (M := M) A Y Z
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -374,13 +373,13 @@ private theorem tailFreezeNabla
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov A x (Fin.cons (X x) (vec4 (I := I) U V (Y x) (Z x))) := by
   classical
-  let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     freezeTailFieldOfRankFour (I := I) (M := M) A Y Z
   obtain ⟨Usec, hUsec, hUcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x U
   obtain ⟨Vsec, hVsec, hVcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x V
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x V
   let V2 : Fin 2 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)
     | ⟨0, _⟩ => Usec
@@ -399,10 +398,10 @@ private theorem tailFreezeNabla
       (I := I) (M := M) 4 cov X A x
       (vec4 (I := I) U V (Y x) (Z x))
   have hBeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V2 B x
   have hAeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V4 A x
   have hderiv :
       mvfderiv (I := I)
@@ -444,11 +443,11 @@ private theorem tailFreezeNabla
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B x (vec3 (I := I) (X x) U V)
         =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov X B x (vec2 (I := I) U V) := by
         simpa [metricTrace_finCons_vec2_eq_vec3 (I := I), hUsec, hVsec] using hBtot
     _ =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov X A x (vec4 (I := I) U V (Y x) (Z x)) := by
         have hV2x :
             (fun a : Fin 2 => V2 a x) = vec2 (I := I) U V := by
@@ -469,7 +468,7 @@ private theorem tailFreezeNabla
 private theorem middleFreezeNabla
     [T2Space M] [IsManifold I 1 M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -477,7 +476,7 @@ private theorem middleFreezeNabla
     (hYzero : ((cov (fun p : M => Y p) x) (X x)) = 0)
     (hZzero : ((cov (fun p : M => Z p) x) (X x)) = 0)
     (U V : TangentSpace I x) :
-    let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    let B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
       freezeMiddleFieldOfRankFour (I := I) (M := M) A Y Z
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -485,13 +484,13 @@ private theorem middleFreezeNabla
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov A x (Fin.cons (X x) (vec4 (I := I) U (Y x) (Z x) V)) := by
   classical
-  let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     freezeMiddleFieldOfRankFour (I := I) (M := M) A Y Z
   obtain ⟨Usec, hUsec, hUcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x U
   obtain ⟨Vsec, hVsec, hVcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x V
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x V
   let V2 : Fin 2 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)
     | ⟨0, _⟩ => Usec
@@ -510,10 +509,10 @@ private theorem middleFreezeNabla
       (I := I) (M := M) 4 cov X A x
       (vec4 (I := I) U (Y x) (Z x) V)
   have hBeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V2 B x
   have hAeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V4 A x
   have hderiv :
       mvfderiv (I := I)
@@ -561,11 +560,11 @@ private theorem middleFreezeNabla
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B x (vec3 (I := I) (X x) U V)
         =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov X B x (vec2 (I := I) U V) := by
         simpa [metricTrace_finCons_vec2_eq_vec3 (I := I), hUsec, hVsec] using hBtot
     _ =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov X A x (vec4 (I := I) U (Y x) (Z x) V) := by
         have hV2x :
             (fun a : Fin 2 => V2 a x) = vec2 (I := I) U V := by
@@ -589,12 +588,12 @@ theorem nabla_metricTraceCovariantFourField
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (X Y Z : TangentSpace I x) :
     let traceA := metricTraceCovariantFourField (I := I) (M := M) g A
     let nablaA :=
@@ -619,10 +618,10 @@ theorem nabla_metricTraceCovariantFourField
       (I := I) (F := E) (V := TangentSpace I)
       (n := (⊤ : ℕ∞)) x X
   obtain ⟨Ysec, hYsec, hYcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x Y
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x Y
   obtain ⟨Zsec, hZsec, hZcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x Z
-  let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x Z
+  let B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     freezeMiddleFieldOfRankFour (I := I) (M := M) A Ysec Zsec
   let traceB : M -> Real := fun y => metricTracePair0SAt (I := I) g (B y)
@@ -635,7 +634,7 @@ theorem nabla_metricTraceCovariantFourField
     totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov Xsec traceA x (vec2 (I := I) Y Z)
   have heval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov Xsec V2 traceA x
   have hfun :
       (fun p : M => traceA p (fun a : Fin 2 => V2 a p)) = traceB := by
@@ -659,7 +658,7 @@ theorem nabla_metricTraceCovariantFourField
     calc
       nablaTraceA (vec3 (I := I) X Y Z)
           =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov Xsec traceA x (vec2 (I := I) Y Z) := by
           simpa [nablaTraceA, hXsec, metricTrace_finCons_vec2_eq_vec3 (I := I)] using htot
       _ = mvfderiv (I := I) traceB x (Xsec x) := by
@@ -695,4 +694,4 @@ theorem nabla_metricTraceCovariantFourField
 
 end
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.Connection.MetricTrace

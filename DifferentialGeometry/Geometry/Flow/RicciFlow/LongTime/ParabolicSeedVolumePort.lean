@@ -42,8 +42,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -52,7 +52,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hasSmallParabolicCurvature.tracedRegion
-    {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ}
     (h : hasSmallParabolicCurvature H t p r) :
     H.isTracedRegion t p r (r ^ 2) (r ^ 2)⁻¹ := by
@@ -71,16 +71,16 @@ theorem hasSmallParabolicCurvature.tracedRegion
     (pow_le_pow_left₀ hr.le hrr 2)
 
 theorem hasSmallParabolicCurvature.volume_lower_of_nearby_center
-    {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r w : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r)
     (hvolume : ENNReal.ofReal (w * r ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage t) t) p r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r)
     {y : (H.stageAt t).Carrier}
     (hy : y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (r / 4))
     {s : ℝ} (hs : 0 < s) (hsr : s ≤ r / 2) :
     ENNReal.ofReal ((w * Real.exp (-3) / 512) * s ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage t) t) y s := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) y s := by
   have hr : 0 < r := hseed.1
   obtain ⟨_, _, a, hat, _, htraces⟩ := hseed.tracedRegion
   have hsec : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r,
@@ -89,22 +89,22 @@ theorem hasSmallParabolicCurvature.volume_lower_of_nearby_center
     obtain ⟨A, hA⟩ := htraces x hx
     have hbound := hA.1 t hat le_rfl
     rw [A.endpoint_eq] at hbound
-    have hsectional := sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+    have hsectional := DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
       (H.stageMetric (H.activeStage t) t) x hbound
     simpa only [Real.sqrt_sq (inv_nonneg.mpr (sq_nonneg r))] using hsectional
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hvolume' := VolumeComparison.riemannianBallOf_volume_lower_of_nearby_center
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hvolume' := Volume.riemannianBallOf_volume_lower_of_nearby_center
     (H.stageMetric (H.activeStage t) t) (RiemannianMetricComplete.of_compact _)
-    p y hr hs hsr hy hsec (by simpa only [hdim, ballVolume] using hvolume)
+    p y hr hs hsr hy hsec (by simpa only [hdim, DifferentialGeometry.Geometry.Measure.ballVolume] using hvolume)
   norm_num only [hdim, Nat.reduceSub, Nat.cast_ofNat] at hvolume'
   exact hvolume'
 
 theorem hasSmallParabolicCurvature.volume_lower_along_nearby_trace
-    {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r w : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r)
     (hvolume : ENNReal.ofReal (w * r ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage t) t) p r)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r)
     {y : (H.stageAt t).Carrier}
     (hy : y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (r / 4))
     (v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ t)
@@ -115,7 +115,7 @@ theorem hasSmallParabolicCurvature.volume_lower_along_nearby_trace
         (H.activeStage_mono hvt) y,
       ∀ s : ℝ, 0 < s → s ≤ r / 2 →
         ENNReal.ofReal ((w * Real.exp (-57) / 512) * s ^ 3) ≤
-          ballVolume (H.stageMetric (H.activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) s := by
   have hr : 0 < r := hseed.1
   have hbuffer : riemannianEDistOf (H.stageMetric (H.activeStage t) t) p y +
@@ -145,7 +145,7 @@ theorem hasSmallParabolicCurvature.volume_lower_along_nearby_trace
   let κ : ℝ := w * Real.exp (-3) / 512
   have hterminal : ∀ d : ℝ, 0 < d → d ≤ r / 2 →
       ENNReal.ofReal κ * ENNReal.ofReal d ^ 3 ≤
-        ballVolume (H.stageMetric (H.activeStage t) t) y d := by
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) y d := by
     intro d hd hdr
     have h := hseed.volume_lower_of_nearby_center hvolume hy hd hdr
     simpa only [κ, ENNReal.ofReal_mul' (pow_nonneg hd.le 3),
@@ -165,7 +165,7 @@ theorem hasSmallParabolicCurvature.volume_lower_along_nearby_trace
         ring
       _ = w * Real.exp (-57) / 512 := by rw [hexp]
   rw [hcoefficient] at hearlier
-  simpa only [ballVolume, ENNReal.ofReal_mul' (pow_nonneg hs.le 3),
+  simpa only [DifferentialGeometry.Geometry.Measure.ballVolume, ENNReal.ofReal_mul' (pow_nonneg hs.le 3),
     ENNReal.ofReal_pow hs.le] using hearlier
 
 end DifferentialGeometry.RicciFlow.LongTime
@@ -178,24 +178,23 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_past_seed_core_traces_of_metric_distortion)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_past_seed_core_traces_of_metric_distortion)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hasSmallParabolicCurvature.earlier_seed_on_half_depth
-    {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
+    {H : EventData.ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
     (htime : 2 * r ^ 2 < (T : ℝ))
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (hseed : hasSmallParabolicCurvature H T p r)
     (hvolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      DifferentialGeometry.Geometry.Collapse.ballVolume
+      DifferentialGeometry.Geometry.Measure.ballVolume
         (H.stageMetric (H.activeStage T) T) p r)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
@@ -206,7 +205,7 @@ theorem hasSmallParabolicCurvature.earlier_seed_on_half_depth
     let R := r / 100
     hasSmallParabolicCurvature H v O R ∧
       ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * R ^ 3) ≤
-        DifferentialGeometry.Geometry.Collapse.ballVolume
+        DifferentialGeometry.Geometry.Measure.ballVolume
           (H.stageMetric (H.activeStage v) v) O R ∧
       2 * R ^ 2 < (v : ℝ) := by
   classical
@@ -262,7 +261,7 @@ theorem hasSmallParabolicCurvature.earlier_seed_on_half_depth
       _ ≤ (10 : ℝ) ^ 2 := by norm_num
   have hmargin : R < (3 * r / 4) / (10 : ℝ) := by dsimp only [R]; linarith
   obtain ⟨b0, hb0v, hb0, htraces⟩ :=
-    ObservedHistory.exists_past_seed_core_traces_of_metric_distortion H T v hvT p r clock
+    EventData.ObservedHistory.exists_past_seed_core_traces_of_metric_distortion H T v hvT p r clock
       hball hclockNonneg hclockLe hclockEq
       (seedTrace.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvT))
       R 10 (by norm_num) hdistortion hmargin

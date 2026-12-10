@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -64,13 +64,13 @@ theorem tensor04StandardAt_eq_curvatureTensorEval3_of_components
         (basis a) (basis b) (basis c) (basis d) = R a b c d)
     (v w z u : TangentSpace I x) :
     tensor04StandardAt (I := I) (M := M) A v w z u =
-      DifferentialGeometry.Dim3Reaction.curvatureTensorEval3 R
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.curvatureTensorEval3 R
         (fun a ↦ basis.coord a v) (fun a ↦ basis.coord a w)
         (fun a ↦ basis.coord a z) (fun a ↦ basis.coord a u) := by
   unfold tensor04StandardAt
   rw [tensor0S_apply_eq_sum (I := I) basis A (vec4 (I := I) v w z u)]
   rw [sum_fin_four_fun]
-  unfold DifferentialGeometry.Dim3Reaction.curvatureTensorEval3
+  unfold DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.curvatureTensorEval3
   apply Finset.sum_congr rfl
   intro a ha
   apply Finset.sum_congr rfl
@@ -105,11 +105,11 @@ theorem algebraicCurvatureOperatorQuadraticEval_eq_curvatureOperatorQuadraticEva
     {n : Nat} (c : Fin n → Real)
     (v w : Fin n → TangentSpace I x) :
     algebraicCurvatureOperatorQuadraticEval (I := I) (M := M) A c v w =
-      DifferentialGeometry.Dim3Reaction.curvatureOperatorQuadraticEval3 R c
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.curvatureOperatorQuadraticEval3 R c
         (fun i a ↦ basis.coord a (v i))
         (fun i a ↦ basis.coord a (w i)) := by
   unfold algebraicCurvatureOperatorQuadraticEval
-    DifferentialGeometry.Dim3Reaction.curvatureOperatorQuadraticEval3
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.curvatureOperatorQuadraticEval3
   apply Finset.sum_congr rfl
   intro i hi
   apply Finset.sum_congr rfl
@@ -125,15 +125,15 @@ theorem algebraicCurvatureOperatorNonnegative_of_components_eq_rm
       tensor04StandardAt (I := I) (M := M)
         (A : Tensor04At (I := I) (M := M) x)
         (basis a) (basis b) (basis c) (basis d) =
-          DifferentialGeometry.Dim3Reaction.rm
-            (DifferentialGeometry.Dim3Reaction.ricciFromSectional3 K12 K13 K23)
+          DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm
+            (DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3 K12 K13 K23)
             a b c d) :
     A ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
   rw [algebraicCurvatureOperatorQuadraticEval_eq_curvatureOperatorQuadraticEval3_of_components
     basis A _ hcomp]
-  exact DifferentialGeometry.Dim3Reaction.curvatureOperatorQuadraticEval3_rm_nonneg
+  exact DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.curvatureOperatorQuadraticEval3_rm_nonneg
     K12 K13 K23 h12 h13 h23 c _ _
 
 theorem algebraicCurvatureOperatorNonnegative_of_components_eq_reaction
@@ -144,14 +144,14 @@ theorem algebraicCurvatureOperatorNonnegative_of_components_eq_reaction
       tensor04StandardAt (I := I) (M := M)
         (A : Tensor04At (I := I) (M := M) x)
         (basis a) (basis b) (basis c) (basis d) =
-          DifferentialGeometry.Dim3Reaction.curvatureTensorReaction3
+          DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.curvatureTensorReaction3
             K12 K13 K23 a b c d) :
     A ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
   rw [algebraicCurvatureOperatorQuadraticEval_eq_curvatureOperatorQuadraticEval3_of_components
     basis A _ hcomp]
-  exact DifferentialGeometry.Dim3Reaction.curvatureOperatorQuadraticEval3_reaction_nonneg
+  exact DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.curvatureOperatorQuadraticEval3_reaction_nonneg
     K12 K13 K23 h12 h13 h23 c _ _
 
 end DifferentialGeometry.Geometry.Curvature

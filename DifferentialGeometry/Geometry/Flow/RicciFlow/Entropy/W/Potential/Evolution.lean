@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.F
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -28,8 +27,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 theorem potential_slice
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (V u : Real -> M -> Real) (n : Nat)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D G V u)
     {s : Real} (hs : s ∈ D.regular) (hspos : 0 < s)
@@ -59,14 +58,14 @@ theorem potential_slice
   exact h
 
 theorem potential_pde
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (V u : Real -> M -> Real) (n : Nat)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D G V u)
     {s : Real} (hs : s ∈ D.regular) (hspos : 0 < s)
     (hpos : ∀ y : M, 0 < u s y) (x : M) :
     HasDerivAt (fun r : Real => perelmanPotential n r (u r) x)
-      (laplacianAt (I := I) G s (perelmanPotential n s (u s)) x -
+      (Family.laplacianAt (I := I) G s (perelmanPotential n s (u s)) x -
         (G.metric s).inner x
           (gradientFun (I := I) (G.metric s)
             (perelmanPotential n s (u s)) x)
@@ -109,21 +108,21 @@ theorem potential_pde
     dsimp only [pref]
     ring
   have hlap_log :
-      laplacianAt (I := I) G s logu x =
-        (u s x)⁻¹ * laplacianAt (I := I) G s (u s) x -
+      Family.laplacianAt (I := I) G s logu x =
+        (u s x)⁻¹ * Family.laplacianAt (I := I) G s (u s) x -
           (u s x ^ 2)⁻¹ *
             (G.metric s).inner x
               (gradientFun (I := I) (G.metric s) (u s) x)
               (gradientFun (I := I) (G.metric s) (u s) x) := by
-    unfold laplacianAt
+    unfold Family.laplacianAt
     simpa only [logu] using
       laplacian_log (I := I) (G.connection s) (G.metric s)
         hudiff hpos hugrad
   have hlap_pot :
-      laplacianAt (I := I) G s (perelmanPotential n s (u s)) x =
-        -laplacianAt (I := I) G s logu x := by
+      Family.laplacianAt (I := I) G s (perelmanPotential n s (u s)) x =
+        -Family.laplacianAt (I := I) G s logu x := by
     rw [hpot_eq]
-    unfold laplacianAt
+    unfold Family.laplacianAt
     rw [laplacian_sub_const (I := I) (G.connection s) (G.metric s)
       (-Real.log pref) (fun y => (hlogdiff y).const_smul (-1)) x]
     rw [laplacian_const_smul (I := I) (G.connection s) (G.metric s)
@@ -141,13 +140,13 @@ theorem potential_pde
             (gradientFun (I := I) (G.metric s) (u s) x) := by
     exact potential_grad_sq (I := I) (G.metric s) n husmooth hpos hspos x
   have hspace :
-      laplacianAt (I := I) G s (perelmanPotential n s (u s)) x -
+      Family.laplacianAt (I := I) G s (perelmanPotential n s (u s)) x -
           (G.metric s).inner x
             (gradientFun (I := I) (G.metric s)
               (perelmanPotential n s (u s)) x)
             (gradientFun (I := I) (G.metric s)
               (perelmanPotential n s (u s)) x) =
-        -(u s x)⁻¹ * laplacianAt (I := I) G s (u s) x := by
+        -(u s x)⁻¹ * Family.laplacianAt (I := I) G s (u s) x := by
     rw [hlap_pot, hlap_log, hnorm_pot]
     ring
   have hpref_deriv :
@@ -163,7 +162,7 @@ theorem potential_pde
   change HasDerivAt (fun r : Real => perelmanPotential n r (u r) x) _ s at hraw
   have htime :
       HasDerivAt (fun r : Real => perelmanPotential n r (u r) x)
-        (-(u s x)⁻¹ * laplacianAt (I := I) G s (u s) x -
+        (-(u s x)⁻¹ * Family.laplacianAt (I := I) G s (u s) x -
           V s x - (n : Real) / (2 * s)) s := by
     convert hraw using 1
     simp only [Pi.div_apply]
@@ -173,8 +172,8 @@ theorem potential_pde
   rw [hspace]
 
 theorem potential_joint
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (V u : Real -> M -> Real) (n : Nat)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D G V u)
     (hpos : ∀ t : Real, t ∈ D.regular ∩ Set.Ioi (0 : Real) →
@@ -190,8 +189,8 @@ theorem potential_joint
 
 theorem potential_df_time
     [I.Boundaryless]
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (V u : Real -> M -> Real) (n : Nat)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D G V u)
     (hpos : ∀ t : Real, t ∈ D.regular ∩ Set.Ioi (0 : Real) →
@@ -203,7 +202,7 @@ theorem potential_df_time
         mvfderiv (I := I) (perelmanPotential n r (u r)) x X)
       (mvfderiv (I := I)
         (fun y : M =>
-          laplacianAt (I := I) G s (perelmanPotential n s (u s)) y -
+          Family.laplacianAt (I := I) G s (perelmanPotential n s (u s)) y -
             (G.metric s).inner y
               (gradientFun (I := I) (G.metric s)
                 (perelmanPotential n s (u s)) y)
@@ -211,7 +210,7 @@ theorem potential_df_time
                 (perelmanPotential n s (u s)) y) -
             V s y - (n : Real) / (2 * s)) x X) s := by
   let velocity : Real -> M -> Real := fun t y =>
-    laplacianAt (I := I) G t (perelmanPotential n t (u t)) y -
+    Family.laplacianAt (I := I) G t (perelmanPotential n t (u t)) y -
       (G.metric t).inner y
         (gradientFun (I := I) (G.metric t)
           (perelmanPotential n t (u t)) y)

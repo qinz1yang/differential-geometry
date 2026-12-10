@@ -13,18 +13,18 @@ noncomputable section
 
 open Bundle Manifold Set Real Filter Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Producer
 
@@ -46,15 +46,15 @@ theorem eventually_nonempty_zeroModelFamily (hE : Module.finrank ℝ E = 3)
     [∀ b, IsContinuousRiemannianBundle E (fun x : N b => TangentSpace I x)]
     [∀ b, T2Space (TangentBundle I (N b))] [mC : ∀ b, MetricSpace (C b)]
     [∀ b, ProperSpace (C b)]
-    (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, IsMetricNorm (I := I) (gN b))
+    (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, TensorInner.Tangent.IsMetricNorm (I := I) (gN b))
     (hsecN : ∀ b x, SectionalBoundedBelowAt (gN b) x 0)
     (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, RadialConeData (o b))
     (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
         (n b) (o b) τ))
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
-        @PointedGHConverges (fun j => M (a (k j)))
+        @Approximation.PointedGHConverges (fun j => M (a (k j)))
           (fun j => (inducedMetricSpace (g (a (k j)))).rescale (ρ (a (k j)) (z (k j)))⁻¹
             (inv_pos.mpr (hρ _ _)))
           (N b) (mN b) (fun j => z (k j)) (n b) ∧
@@ -64,7 +64,7 @@ theorem eventually_nonempty_zeroModelFamily (hE : Module.finrank ℝ E = 3)
               Set (N b)) ⊆ (jm (l + i₀)).source,
             ∀ K : Set (⟨Metric.ball (n b) r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens (N b)),
               IsCompact K → MetricCPConvergenceOn K 1
-                (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
+                (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
                   (scaleMetric ((ρ (a (k (l + i₀))) (z (k (l + i₀))))⁻¹ ^ 2)
                     (pow_pos (inv_pos.mpr (hρ _ _)) 2) (g (a (k (l + i₀))))))
                 ((gN b).restrictOpen _) ((gN b).restrictOpen _)) ∧

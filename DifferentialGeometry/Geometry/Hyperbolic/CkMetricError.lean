@@ -49,7 +49,7 @@ noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
@@ -58,14 +58,14 @@ universe u v
 
 theorem truncation_count_eq_endCount {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) :
-    ((Tr.count : ℕ) : ℕ∞) = Geometry.Topology.endCount H.Carrier :=
+    ((Tr.count : ℕ) : ℕ∞) = DifferentialGeometry.Topology.Ends.endCount H.Carrier :=
   Tr.endCount_eq_count.symm
 
 theorem truncation_count_le_iff_endCount_le
     {H : FiniteVolumeHyperbolicModel.{u}} {H' : FiniteVolumeHyperbolicModel.{v}}
     (Tr : HyperbolicTruncation H) (Tr' : HyperbolicTruncation H') :
     Tr.count ≤ Tr'.count ↔
-      Geometry.Topology.endCount H.Carrier ≤ Geometry.Topology.endCount H'.Carrier := by
+      DifferentialGeometry.Topology.Ends.endCount H.Carrier ≤ DifferentialGeometry.Topology.Ends.endCount H'.Carrier := by
   rw [Tr.endCount_eq_count, Tr'.endCount_eq_count]
   exact ENat.natCast_le_natCast.symm
 
@@ -73,7 +73,7 @@ def ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type v} [TopologicalSpace N
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ)
     (p : H.Carrier) : ℝ :=
-  tensor0SFiberNorm H.metric p (2 + k)
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric p (2 + k)
     (iteratedMetricCovariantDerivative H.metric 2
       (fun q : H.Carrier =>
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
@@ -93,24 +93,24 @@ private theorem metricDerivNorm_pullbackMetricOn_eq_ckErr
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞)
     (f : H.Carrier → H'.Carrier) (hΦf : (Φ : H.Carrier → H'.Carrier) = f) (a : ℕ)
     (x : (⟨Φ.source, Φ.open_source⟩ : Opens H.Carrier)) :
-    CheegerGromovCompactness.metricDerivNorm a
-      (DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn Φ
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ
         ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl H'.metric)
       (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩)
       (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩) x =
     ckErr H H'.metric 1 f a (x : H.Carrier) := by
-  let A : (p : H.Carrier) → Tensor0SSpace 2 (𝓡 3) p := fun p =>
+  let A : (p : H.Carrier) → TensorField.Tensor0SSpace 2 (𝓡 3) p := fun p =>
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
       ((1 : ℝ) • localPullInner H'.metric f p - H.metric.inner p)).uncurryLeft
   have hA : ∀ (y : (⟨Φ.source, Φ.open_source⟩ : Opens H.Carrier))
       (v : Fin 2 → TangentSpace (𝓡 3) y),
-      (metricTensorField (DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn Φ
+      (metricTensorField (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ
           ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl H'.metric) -
         metricTensorField (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩)) y v =
         A (y : H.Carrier) v := by
     intro y v
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
-      metricTensorField_apply, DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn_inner,
+    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, TensorField.Tensor0SSpace.sub_apply,
+      metricTensorField_apply, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
     change _ = (((1 : ℝ) • localPullInner H'.metric f (y : H.Carrier) -
       H.metric.inner (y : H.Carrier) : TangentSpace (𝓡 3) (y : H.Carrier) →L[ℝ]
@@ -118,7 +118,7 @@ private theorem metricDerivNorm_pullbackMetricOn_eq_ckErr
     rw [← hΦf]
     simp only [one_smul]
     rfl
-  exact CheegerGromovCompactness.metricDerivNorm_eq_raw_on_open H.metric
+  exact DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_eq_raw_on_open H.metric
     ⟨Φ.source, Φ.open_source⟩ _ A hA a x
 
 theorem isMetricApproximationOnBall_of_ckErr
@@ -139,12 +139,12 @@ theorem isMetricApproximationOnBall_of_ckErr
       U f hcm hemb
   have hKsrc : riemannianClosedBallOf H.metric o ξ⁻¹ ⊆ Φ.source := hsrc ▸ hball
   refine ⟨inv_pos.mpr hξ, hball, Φ, ?_, fun y _ => congrFun hΦf y⟩
-  refine DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn_of_metricCkErrorOn_le
+  refine DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn_of_metricCkErrorOn_le
     (Φ := Φ) (K := riemannianClosedBallOf H.metric o ξ⁻¹) (k := N) (ε := fun _ => c)
     (ξ := ξ) (g := H.metric) (h := H'.metric) hKsrc (fun _ _ => hc0) ?_ ?_
   · simpa only [Finset.sum_mul] using hc
   · intro a ha
-    dsimp only [DifferentialGeometry.PartialDiffeomorph.metricDerivErrorOn]
+    dsimp only [DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.metricDerivErrorOn]
     refine iSup₂_le fun x hx => ?_
     rw [metricDerivNorm_pullbackMetricOn_eq_ckErr H H' Φ f hΦf a x]
     exact ENNReal.ofReal_le_ofReal (herr a ha (x : H.Carrier) hx)
@@ -158,8 +158,8 @@ theorem sum_inv_factorial_lt_three (N : ℕ) :
   rw [h1]
   exact h.trans_lt (Real.exp_one_lt_d9.trans (by norm_num))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannian_isometry_of_dist_isometry
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v}) :
     letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier

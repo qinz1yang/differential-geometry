@@ -8,13 +8,13 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Manifold
 open scoped ContDiff Topology
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Normal
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
 
 def actualNormalDiscProjection (k : ℕ) (Z : Set H) [ChartedSpace (Fin k → ℝ) Z]
-    (V : Set Z) (ρ : ℝ) : actualNormalDisc k Z V ρ → V :=
+    (V : Set Z) (ρ : ℝ) : DifferentialGeometry.Geometry.Metric.NearestPoint.actualNormalDisc k Z V ρ → V :=
   DifferentialGeometry.Geometry.normalDiscProjection k Z V ρ
 
 theorem actualNormalDiscProjection_eq_normalDiscProjection (V : Set Z) (ρ : ℝ) :
@@ -22,7 +22,7 @@ theorem actualNormalDiscProjection_eq_normalDiscProjection (V : Set Z) (ρ : ℝ
       DifferentialGeometry.Geometry.normalDiscProjection k Z V ρ := rfl
 
 def actualNormalDiscCompactCoordinates (V : Set Z) (ρ : ℝ) :
-    actualNormalDisc k Z V ρ ≃ₜ
+    DifferentialGeometry.Geometry.Metric.NearestPoint.actualNormalDisc k Z V ρ ≃ₜ
       {yn : V × closedBall (0 : H) ρ |
         (yn.2 : H) ∈ (actualZeroSetTangentSpace k Z (yn.1 : Z))ᗮ} where
   toFun := (DifferentialGeometry.Geometry.normalDiscCompactCoordinates V ρ).toFun
@@ -50,15 +50,15 @@ theorem actualNormalDiscProjection_surjective (V : Set Z) (ρ : ℝ) (hρ : 0 �
   exact DifferentialGeometry.Geometry.normalDiscProjection_surjective V ρ hρ
 
 def nearestDiscProjection (Ω : TopologicalSpace.Opens H) (p : Ω → Z)
-    (V : Set Z) (ρ : ℝ) : nearestDiscDomain Ω Z p V ρ → V :=
+    (V : Set Z) (ρ : ℝ) : DifferentialGeometry.Geometry.Metric.NearestPoint.nearestDiscDomain Ω Z p V ρ → V :=
   fun z => ⟨p z.val, z.property.1⟩
 
 theorem isProperMap_nearestDiscProjection [FiniteDimensional ℝ H]
     [IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ Z]
     (hemb : IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H))
     (Ω : TopologicalSpace.Opens H) (p : Ω → Z) (V : Set Z) (ρ : ℝ)
-    (e : nearestDiscDomain Ω Z p V ρ ≃ₜ actualNormalDisc k Z V ρ)
-    (he : ∀ z, (e z : Z × H) = nearestResidualCoordinates Ω Z p z) :
+    (e : DifferentialGeometry.Geometry.Metric.NearestPoint.nearestDiscDomain Ω Z p V ρ ≃ₜ DifferentialGeometry.Geometry.Metric.NearestPoint.actualNormalDisc k Z V ρ)
+    (he : ∀ z, (e z : Z × H) = DifferentialGeometry.Geometry.Metric.NearestPoint.nearestResidualCoordinates Ω Z p z) :
     IsProperMap (nearestDiscProjection Ω p V ρ) := by
   have heq : DifferentialGeometry.Geometry.normalDiscProjection k Z V ρ ∘ e =
       nearestDiscProjection Ω p V ρ := by
@@ -70,8 +70,8 @@ theorem isProperMap_nearestDiscProjection [FiniteDimensional ℝ H]
 
 theorem nearestDiscProjection_surjective
     (Ω : TopologicalSpace.Opens H) (p : Ω → Z) (V : Set Z) (ρ : ℝ) (hρ : 0 ≤ ρ)
-    (e : nearestDiscDomain Ω Z p V ρ ≃ₜ actualNormalDisc k Z V ρ)
-    (he : ∀ z, (e z : Z × H) = nearestResidualCoordinates Ω Z p z) :
+    (e : DifferentialGeometry.Geometry.Metric.NearestPoint.nearestDiscDomain Ω Z p V ρ ≃ₜ DifferentialGeometry.Geometry.Metric.NearestPoint.actualNormalDisc k Z V ρ)
+    (he : ∀ z, (e z : Z × H) = DifferentialGeometry.Geometry.Metric.NearestPoint.nearestResidualCoordinates Ω Z p z) :
     Function.Surjective (nearestDiscProjection Ω p V ρ) := by
   intro y
   obtain ⟨yn, hyn⟩ :=
@@ -82,4 +82,4 @@ theorem nearestDiscProjection_surjective
   rw [e.apply_symm_apply] at hh
   exact hh.symm.trans (congrArg Subtype.val hyn)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Normal

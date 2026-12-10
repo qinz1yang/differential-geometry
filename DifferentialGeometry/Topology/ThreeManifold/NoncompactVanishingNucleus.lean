@@ -16,17 +16,16 @@ open scoped Simplicial Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-open DifferentialGeometry.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 def noncompactPoincareDualityTopHomology : Prop :=
-  ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace X] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ X]
+  ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X]
     [ConnectedSpace X] [NoncompactSpace X], noncompactPoincareDualityThreeZero X
 
 theorem noncompactThreeManifoldTopHomologyVanishing_of_noncompactPoincareDualityTopHomology
@@ -36,14 +35,14 @@ theorem noncompactThreeManifoldTopHomologyVanishing_of_noncompactPoincareDuality
   exact subsingleton_integralSingularHomology_three_of_noncompactPoincareDualityThreeZero (h X)
 
 theorem noncompactThreeManifoldTopHomologyVanishing_of_forall_isCompact_subset
-    (h : ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace X]
-      [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ X] [ConnectedSpace X] [NoncompactSpace X],
+    (h : ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [ConnectedSpace X] [NoncompactSpace X],
       ∀ K : Set X, IsCompact K → ∃ U : Set X, K ⊆ U ∧ Subsingleton (Topology.IntegralHomology U 3)) :
     noncompactThreeManifoldTopHomologyVanishing.{u} := by
   intro X _ _ _ _ _
   exact integralSingularHomology_succ_subsingleton_of_forall_isCompact_subset 2 (h X)
 
-omit [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] in
+omit [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem integralRelativeConnecting_two_eq_zero_of_noncompactPoincareDuality_punctured
     [T2Space M] [CompactSpace M] [SimplyConnectedSpace M] (x : M)
     (h : noncompactPoincareDualityTwoOne ({x}ᶜ : Set M)) :
@@ -53,27 +52,27 @@ theorem integralRelativeConnecting_two_eq_zero_of_noncompactPoincareDuality_punc
       x h)
 
 theorem exists_unique_fundamentalClass_of_noncompactPoincareDuality_and_topHomologyVanishing
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) [ConnectedSpace M] [T2Space M] [CompactSpace M]
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) [ConnectedSpace M] [T2Space M] [CompactSpace M]
     (x₀ : M) (hprop : localClassRealizationLocallyConstant o) [SimplyConnectedSpace M]
     (h : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (h₃ : Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
-      DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x := by
-  have hsurj : Function.Surjective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x₀}ᶜ) 3) := by
+      DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x := by
+  have hsurj : Function.Surjective (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x₀}ᶜ) 3) := by
     change Function.Surjective (integralAbsoluteToRelative 3 ({x₀}ᶜ : Set M))
     exact (DifferentialGeometry.Topology.integralAbsoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
       ({x₀}ᶜ : Set M) 2).mpr
       (integralRelativeConnecting_two_eq_zero_of_noncompactPoincareDuality_punctured x₀ h)
   exact exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀ hsurj
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
+    (DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 theorem exists_unique_fundamentalClass_of_noncompactPoincareDuality_and_noncompactVanishing
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) [ConnectedSpace M] [T2Space M] [CompactSpace M]
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) [ConnectedSpace M] [T2Space M] [CompactSpace M]
     (x₀ : M) (hprop : localClassRealizationLocallyConstant o) [SimplyConnectedSpace M]
     (h : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (hv : noncompactThreeManifoldTopHomologyVanishing.{u}) :
     ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
-      DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
+      DifferentialGeometry.Topology.ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.Topology.ThreeManifold.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_noncompactPoincareDuality_and_topHomologyVanishing
     o x₀ hprop h
     (subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
@@ -89,7 +88,7 @@ theorem noncompactPoincareDualityTopHomology_iff_noncompactThreeManifoldTopHomol
 
 theorem noncompactThreeManifoldTopHomologyVanishing_iff_forall_isCompact_subset :
     ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u} ↔
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [ConnectedSpace X] [NoncompactSpace X],
         ∀ K : Set X, IsCompact K →
           ∃ U : Set X, K ⊆ U ∧ Subsingleton (IntegralHomology U 3) :=
@@ -99,13 +98,13 @@ theorem noncompactThreeManifoldTopHomologyVanishing_iff_forall_isCompact_subset 
     ThreeManifold.noncompactThreeManifoldTopHomologyVanishing_of_forall_isCompact_subset⟩
 
 def ClosedThreeManifoldFundamentalClassLocalDegreeInput : Prop :=
-  (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+  (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
       [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M),
       integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0) ∧
-  (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+  (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
       [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M),
       Function.Injective (absoluteToRelative M ({x₀}ᶜ) 3)) ∧
-  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+  ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
       [T2Space M] [CompactSpace M] [ConnectedSpace M] (o : TangentOrientationSection M),
       ThreeManifold.localClassTransport o
 
@@ -121,7 +120,7 @@ theorem closedThreeManifoldFundamentalClassLocalDegreeInput_of_connectingInput
     (M := M) x₀).mp h₃
 
 theorem exists_unique_fundamentalClass_of_connecting_eq_zero_of_injective_absoluteToRelative
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (o : TangentOrientationSection M) [ConnectedSpace M]
     (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M)
     (hδ : integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
@@ -135,7 +134,7 @@ theorem exists_unique_fundamentalClass_of_connecting_eq_zero_of_injective_absolu
 
 theorem exists_unique_fundamentalClass_of_localDegreeInput
     (h : ClosedThreeManifoldFundamentalClassLocalDegreeInput.{u})
-    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     (o : TangentOrientationSection M) (x₀ : M) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
@@ -146,7 +145,7 @@ theorem exists_unique_fundamentalClass_of_localDegreeInput
       (h.2.1 M x₀))
 
 theorem subsingleton_integralHomology_three_threeSpace :
-    Subsingleton (IntegralHomology ThreeSpace 3) :=
+    Subsingleton (IntegralHomology DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace 3) :=
   subsingleton_integralSingularHomology_three_euclideanThree
 
 theorem injective_absoluteToRelative_compl_singleton_sphereThree
@@ -155,7 +154,7 @@ theorem injective_absoluteToRelative_compl_singleton_sphereThree
   (absoluteToRelative_bijective_sphereThree x).1
 
 theorem not_forall_subsingleton_integralHomology_three_of_isManifold :
-    ¬ (∀ (X : Type) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+    ¬ (∀ (X : Type) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [ConnectedSpace X], Subsingleton (IntegralHomology X 3)) :=
   fun h => not_subsingleton_integralSingularHomology_three_sphereThree
     (h DifferentialGeometry.Topology.SphereThree)

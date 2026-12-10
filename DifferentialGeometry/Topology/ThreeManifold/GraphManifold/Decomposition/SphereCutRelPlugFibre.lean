@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -36,7 +36,7 @@ theorem capBallAmbientExtension_involutive {C : CompactCarrier.{u}}
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -162,12 +162,12 @@ theorem fibrePlugCapChart_germ {η : ℝ} (hη : η ≤ 1 / 4)
     rw [hR]
   exact h2.trans h1
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_fibreSolidCapPlug :
-    ∃ (P : CompactCarrier.{u}) (_ : SolidCapPlug P), Nonempty (RawGraphPresentation P) ∧
+    ∃ (P : CompactCarrier.{u}) (_ : SolidCapPlug P), Nonempty (Geometrization.GraphPresentation.RawGraphPresentation P) ∧
       P.kind = .withBoundary ∧ ConnectedSpace P.Carrier := by
   obtain ⟨P, E, j, hconn, hPk, hc, hn, -, h, hlin⟩ := exists_connectedFibrePlug.{u}
   obtain ⟨d, hs, hI, heq, ρ, hρ, hρ1, hav⟩ := E.exists_boundedSplitSignedTube j true h hlin

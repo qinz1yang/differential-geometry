@@ -15,9 +15,9 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology ENNReal Bundle NNReal
 
-namespace DifferentialGeometry.Geometry.Metric.RiemannianLimit
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
@@ -39,7 +39,7 @@ structure LimitRay (P : PointedRiemannianManifold.{u, uE, uH} I) where
 def IsLimitRay
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
+    {f : ℕ → ℕ} (F : Convergence.PointedRiemannianConvergenceMaps X P f)
     (gamma : (i : ℕ) → ℝ → (X.obj (f i)).M) (length start : ℕ → ℝ)
     (ray : LimitRay P) (ell : ℝ) : Prop :=
   ray.length = ell ∧
@@ -48,14 +48,14 @@ def IsLimitRay
       (gamma i (start i + (length i - start i) * (ell - s) / ell)))
     atTop (𝓝 (ray.point s))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 theorem endRay_basepoint_distance_and_compact_ball
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I} [ConnectedSpace P.M]
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
-    (C : MetricConvergenceData F)
+    {f : ℕ → ℕ} (F : Convergence.PointedRiemannianConvergenceMaps X P f)
+    (C : Convergence.MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
     (hconnected : ∀ i, ConnectedSpace (X.obj (f i)).M)
     (gamma : (i : ℕ) → ℝ → (X.obj (f i)).M) (length start : ℕ → ℝ)
@@ -78,13 +78,13 @@ theorem endRay_basepoint_distance_and_compact_ball
   let : IsContinuousRiemannianBundle E (fun x : P.M => TangentSpace I x) := P.riemBundle_cont
   let : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let : T3Space P.M := inferInstance
-  let : MetricSpace P.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I)
-  have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) P.metric :=
-    Geometry.Riemannian.isMetricNorm_of_riemannianBundle P.metric
+  let : MetricSpace P.M := DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I)
+  have hEnorm : TensorInner.Tangent.IsMetricNorm (I := I) P.metric :=
+    TensorInner.Tangent.isMetricNorm_of_riemannianBundle P.metric
   let : IsRiemannianManifold I P.M := ⟨fun a b => by
-    rw [edist_dist, Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := I)]
+    rw [edist_dist, DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq (I := I)]
     exact ENNReal.ofReal_toReal
-      (Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := I) a b)⟩
+      (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top (I := I) a b)⟩
   have hell : 0 < ell := by rw [← hray.1]; exact ray.length_pos
   have hellL : ell ≤ L := le_of_tendsto_of_tendsto htail hlen
     (Eventually.of_forall fun i => by linarith [(hstart i).1])
@@ -133,7 +133,7 @@ theorem endRay_basepoint_distance_and_compact_ball
   have hcompact := F.isCompact_closedBall_of_compact_source_ball_capture C href hBpos
     (show L-s+r<B from hB) (hcapture B hBL)
   apply hcompact.of_isClosed_subset
-    (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist P.metric (ray.point s)) continuous_const)
+    (isClosed_le (Comparison.Distance.continuous_riemannianEDist P.metric (ray.point s)) continuous_const)
   intro x hx
   have hbDist : riemannianEDistOf P.metric P.basepoint (ray.point s) = ENNReal.ofReal (L-s) := by
     rw [← hbase, ENNReal.ofReal_toReal (riemannianEDistOf_ne_top P.metric _ _)]
@@ -269,4 +269,4 @@ theorem exists_endRay_subseq_of_eventually_lipschitzOnWith {ell : ℝ} (hell : 0
   rw [← hgamma]
   exact hconv r hr
 
-end DifferentialGeometry.Geometry.Metric.RiemannianLimit
+end DifferentialGeometry.Geometry.Metric.Convergence

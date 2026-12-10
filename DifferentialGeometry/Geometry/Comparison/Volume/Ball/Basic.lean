@@ -12,16 +12,15 @@ noncomputable section
 
 open scoped Topology Manifold ContDiff Bundle
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Ball
 
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -41,7 +40,7 @@ variable [I.Boundaryless] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M]
 
 def Rm04GlobalBound (g : SmoothRiemannianMetric I M) (Rm : ℝ) : Prop :=
   ∀ q : M,
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
       (DifferentialGeometry.Geometry.Curvature.metricRm04At
         (I := I) (M := M) g q)) ≤ Rm
 
@@ -57,12 +56,12 @@ lemma modelHaar_ball {R : ℝ} (hR : 0 < R) :
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma ball_target_of_radius
     (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ}
-    (hR : R ≤ expMapC2Radius (I := I) g p) :
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p) :
     Metric.ball (0 : E) R ⊆ (normalChartAt (I := I) g p).target := by
   intro w hw
   have hwR : ‖w‖ < R := by
     simpa [Metric.mem_ball, dist_eq_norm] using hw
-  exact ball_subset_normalChartAt_target (I := I) g p (hwR.trans_le hR)
+  exact GaussLemma.ball_subset_normalChartAt_target (I := I) g p (hwR.trans_le hR)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem vol_ge_of_density
@@ -74,12 +73,12 @@ theorem vol_ge_of_density
       c ≤ normalChartDensity (I := I) g p w) :
     ENNReal.ofReal c *
         (modelHaar (E := E)) ((normalChartAt (I := I) g p) '' A) ≤
-      riemannianVolumeMeasure (I := I) (M := M) g A := by
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A := by
   have hA_target : A ⊆ (expMapDiffeo (I := I) g p).target := by
     simpa [normalChartAt_source_eq (I := I) g p] using hA_source
   have hB_meas : MeasurableSet ((normalChartAt (I := I) g p) '' A) := by
     simpa [normalChartAt] using
-      DifferentialGeometry.Integral.Measure.measurableSet_symm_image_param
+      DifferentialGeometry.Analysis.Integration.Measure.Parametric.measurableSet_symm_image_param
         (I := I) (M := M)
         (Ψ := expMapDiffeo (I := I) g p) hA_meas hA_target
   rw [normalChart_volume_eq (I := I) (M := M) g p hA_meas hA_source]
@@ -105,13 +104,13 @@ theorem vol_le_ball_of_density
     (hA_ball : (normalChartAt (I := I) g p) '' A ⊆ Metric.ball (0 : E) R)
     (hdens : ∀ w ∈ (normalChartAt (I := I) g p) '' A,
       normalChartDensity (I := I) g p w ≤ C) :
-    riemannianVolumeMeasure (I := I) (M := M) g A ≤
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A ≤
       ENNReal.ofReal C * (modelHaar (E := E)) (Metric.ball (0 : E) R) := by
   have hA_target : A ⊆ (expMapDiffeo (I := I) g p).target := by
     simpa [normalChartAt_source_eq (I := I) g p] using hA_source
   have hB_meas : MeasurableSet ((normalChartAt (I := I) g p) '' A) := by
     simpa [normalChartAt] using
-      DifferentialGeometry.Integral.Measure.measurableSet_symm_image_param
+      DifferentialGeometry.Analysis.Integration.Measure.Parametric.measurableSet_symm_image_param
         (I := I) (M := M)
         (Ψ := expMapDiffeo (I := I) g p) hA_meas hA_target
   rw [normalChart_volume_eq (I := I) (M := M) g p hA_meas hA_source]
@@ -149,20 +148,20 @@ theorem vol_le_ball_of_len
     (hA_source : A ⊆ (normalChartAt (I := I) g p).source)
     {B R : ℝ} (hB : 0 ≤ B)
     (hA_rad : (normalChartAt (I := I) g p) '' A ⊆
-      Metric.ball (0 : E) (expMapC2Radius (I := I) g p))
+      Metric.ball (0 : E) (GaussLemma.expMapC2Radius (I := I) g p))
     (hA_ball : (normalChartAt (I := I) g p) '' A ⊆ Metric.ball (0 : E) R)
     (hJ : ∀ w ∈ (normalChartAt (I := I) g p) '' A,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g A ≤
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (B * B) ^ Module.finrank ℝ E)) *
         (modelHaar (E := E)) (Metric.ball (0 : E) R) := by
   calc
-    riemannianVolumeMeasure (I := I) (M := M) g A
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A
         ≤ ENNReal.ofReal
             (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
               (B * B) ^ Module.finrank ℝ E)) *
@@ -182,20 +181,20 @@ theorem vol_le_ball_of_len_radius
     {A : Set M} (hA_meas : MeasurableSet A)
     (hA_source : A ⊆ (normalChartAt (I := I) g p).source)
     {B R : ℝ} (hB : 0 ≤ B)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hA_ball : (normalChartAt (I := I) g p) '' A ⊆ Metric.ball (0 : E) R)
     (hJ : ∀ w ∈ (normalChartAt (I := I) g p) '' A,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g A ≤
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g A ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (B * B) ^ Module.finrank ℝ E)) *
         (modelHaar (E := E)) (Metric.ball (0 : E) R) := by
   have hA_rad : (normalChartAt (I := I) g p) '' A ⊆
-      Metric.ball (0 : E) (expMapC2Radius (I := I) g p) := by
+      Metric.ball (0 : E) (GaussLemma.expMapC2Radius (I := I) g p) := by
     intro w hw
     exact Metric.mem_ball.mpr ((Metric.mem_ball.mp (hA_ball hw)).trans_le hR)
   exact vol_le_ball_of_len (I := I) g p hA_meas hA_source hB hA_rad hA_ball hJ
@@ -204,16 +203,16 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem coordBall_vol_le
     (g : SmoothRiemannianMetric I M) (p : M)
     {B R : ℝ} (hB : 0 ≤ B)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hball_target : Metric.ball (0 : E) R ⊆ (normalChartAt (I := I) g p).target)
     (hA_meas : MeasurableSet
       ((normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R))
     (hJ : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         ((normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R) ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -240,14 +239,14 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem coordBall_vol_le_target
     (g : SmoothRiemannianMetric I M) (p : M)
     {B R : ℝ} (hB : 0 ≤ B)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hball_target : Metric.ball (0 : E) R ⊆ (normalChartAt (I := I) g p).target)
     (hJ : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         ((normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R) ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -261,14 +260,14 @@ theorem coordBall_vol_scale
     (g : SmoothRiemannianMetric I M) (p : M)
     {B R : ℝ} (hB : 0 ≤ B)
     (domainRadius_pos : 0 < R)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hball_target : Metric.ball (0 : E) R ⊆ (normalChartAt (I := I) g p).target)
     (hJ : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         ((normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R) ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -283,13 +282,13 @@ theorem coordBall_vol_scale_c2
     (g : SmoothRiemannianMetric I M) (p : M)
     {B R : ℝ} (hB : 0 ≤ B)
     (domainRadius_pos : 0 < R)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hJ : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         ((normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R) ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
@@ -307,7 +306,7 @@ theorem coordBall_vol_ge
     (hdens : ∀ w ∈ Metric.ball (0 : E) R,
       c ≤ normalChartDensity (I := I) g p w) :
     ENNReal.ofReal c * (modelHaar (E := E)) (Metric.ball (0 : E) R) ≤
-      riemannianVolumeMeasure (I := I) (M := M) g
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         ((normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R) := by
   let φ := normalChartAt (I := I) g p
   have hA_source : φ.symm '' Metric.ball (0 : E) R ⊆ φ.source := by
@@ -335,7 +334,7 @@ theorem coordBall_vol_ge
       rw [hA_image] at hw'
       exact hdens w hw')
   change ENNReal.ofReal c * (modelHaar (E := E)) (φ '' (φ.symm '' Metric.ball (0 : E) R)) ≤
-    riemannianVolumeMeasure (I := I) (M := M) g (φ.symm '' Metric.ball (0 : E) R) at hge
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (φ.symm '' Metric.ball (0 : E) R) at hge
   rw [hA_image] at hge
   simpa [φ] using hge
 
@@ -349,7 +348,7 @@ theorem coordBall_vol_ge_sc
     ENNReal.ofReal c *
         (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
           (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-      riemannianVolumeMeasure (I := I) (M := M) g
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         ((normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R) := by
   simpa [modelHaar_ball (E := E) domainRadius_pos] using
     coordBall_vol_ge (I := I) g p hball_target hdens
@@ -358,34 +357,34 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem coordBall_vol_ge_sc_c2
     (g : SmoothRiemannianMetric I M) (p : M)
     {c R : ℝ} (domainRadius_pos : 0 < R)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hdens : ∀ w ∈ Metric.ball (0 : E) R,
       c ≤ normalChartDensity (I := I) g p w) :
     ENNReal.ofReal c *
         (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
           (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-      riemannianVolumeMeasure (I := I) (M := M) g
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         ((normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R) :=
   coordBall_vol_ge_sc (I := I) g p domainRadius_pos
     (ball_target_of_radius (I := I) g p hR) hdens
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem coordBall_subset_smallNormalBall_of_agree
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {R s : ℝ}
     (hball_target : Metric.ball (0 : E) R ⊆ (normalChartAt (I := I) g p).target)
     (hagree : ∀ w ∈ Metric.ball (0 : E) R,
-      expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w) =
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w) =
         expMap (I := I) g p (show TangentSpace I p from w))
     (tangentBall_geodesicRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) :
     (normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R ⊆
-      smallNormalBall (I := I) p s := by
+      Comparison.Convexity.smallNormalBall (I := I) p s := by
   intro y hy
   rcases hy with ⟨w, hw, rfl⟩
   have hsymm :
@@ -393,25 +392,25 @@ theorem coordBall_subset_smallNormalBall_of_agree
         expMap (I := I) g p (show TangentSpace I p from w) :=
     normalChartAt_symm_apply (I := I) g p (hball_target hw)
   have hconf :=
-    smallNormalBall_radial_confined (I := I) g hEnorm p
+    Comparison.Convexity.smallNormalBall_radial_confined (I := I) g hEnorm p
       (show TangentSpace I p from w) (tangentBall_geodesicRadius_lt w hw) (t := 1) ⟨zero_le_one, le_rfl⟩
   have hconf' :
-      expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w) ∈
-        smallNormalBall (I := I) p s := by
-    change intrinsicGeodesic (I := I) g hEnorm p
-      (show TangentSpace I p from w) 1 ∈ smallNormalBall (I := I) p s
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w) ∈
+        Comparison.Convexity.smallNormalBall (I := I) p s := by
+    change Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p
+      (show TangentSpace I p from w) 1 ∈ Comparison.Convexity.smallNormalBall (I := I) p s
     exact hconf
   rw [hagree w hw, ← hsymm] at hconf'
   exact hconf'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_coordBall_subset_smallNormalBall
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {R s : ℝ},
       Metric.ball (0 : E) R ⊆ (normalChartAt (I := I) g p).target →
@@ -420,7 +419,7 @@ theorem exists_coordBall_subset_smallNormalBall
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       (normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R ⊆
-        smallNormalBall (I := I) p s := by
+        Comparison.Convexity.smallNormalBall (I := I) p s := by
   obtain ⟨ρ, hρpos, hagree⟩ := exists_expMapIntrinsic_eq_expMap_radius (I := I) g hEnorm p
   refine ⟨ρ, hρpos, ?_⟩
   intro R s hball_target tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt
@@ -435,13 +434,13 @@ theorem smallNormalBall_vol_ge_sc
     (hball_target : Metric.ball (0 : E) R ⊆ (normalChartAt (I := I) g p).target)
     (hcoord_subset :
       (normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R ⊆
-        smallNormalBall (I := I) p s)
+        Comparison.Convexity.smallNormalBall (I := I) p s)
     (hdens : ∀ w ∈ Metric.ball (0 : E) R,
       c ≤ normalChartDensity (I := I) g p w) :
     ENNReal.ofReal c *
         (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
           (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-      riemannianVolumeMeasure (I := I) (M := M) g (smallNormalBall (I := I) p s) := by
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Comparison.Convexity.smallNormalBall (I := I) p s) := by
   exact le_trans
     (coordBall_vol_ge_sc (I := I) g p domainRadius_pos hball_target hdens)
     (MeasureTheory.measure_mono hcoord_subset)
@@ -451,31 +450,31 @@ theorem smallNormalBall_vol_ge_sc_c2
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M)
     {c R s : ℝ} (domainRadius_pos : 0 < R)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hcoord_subset :
       (normalChartAt (I := I) g p).symm '' Metric.ball (0 : E) R ⊆
-        smallNormalBall (I := I) p s)
+        Comparison.Convexity.smallNormalBall (I := I) p s)
     (hdens : ∀ w ∈ Metric.ball (0 : E) R,
       c ≤ normalChartDensity (I := I) g p w) :
     ENNReal.ofReal c *
         (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
           (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-      riemannianVolumeMeasure (I := I) (M := M) g (smallNormalBall (I := I) p s) :=
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Comparison.Convexity.smallNormalBall (I := I) p s) :=
   smallNormalBall_vol_ge_sc (I := I) g p domainRadius_pos
     (ball_target_of_radius (I := I) g p hR) hcoord_subset hdens
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_smallNormalBall_vol_ge_sc
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {c R s : ℝ},
       0 < R →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R,
@@ -485,15 +484,15 @@ theorem exists_smallNormalBall_vol_ge_sc
       ENNReal.ofReal c *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (smallNormalBall (I := I) p s) := by
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Comparison.Convexity.smallNormalBall (I := I) p s) := by
   obtain ⟨ρ, hρpos, hsubset⟩ := exists_coordBall_subset_smallNormalBall (I := I) g hEnorm p
   refine ⟨ρ, hρpos, ?_⟩
   intro c R s domainRadius_pos hR tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt hdens
   exact smallNormalBall_vol_ge_sc_c2 (I := I) g p domainRadius_pos hR
     (hsubset (ball_target_of_radius (I := I) g p hR) tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt) hdens
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
@@ -503,7 +502,7 @@ theorem smallNormalBall_subset_metricBall
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     {p : M} {s : ℝ} :
     letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-    smallNormalBall (I := I) p s ⊆ Metric.ball p s := by
+    Comparison.Convexity.smallNormalBall (I := I) p s ⊆ Metric.ball p s := by
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
   intro y hy
   rw [Metric.mem_ball]
@@ -511,8 +510,8 @@ theorem smallNormalBall_subset_metricBall
   rw [HopfRinow.riemMetric_dist_eq (I := I) (M := M) p y]
   exact ENNReal.toReal_lt_of_lt_ofReal hy
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
@@ -522,17 +521,17 @@ theorem metricBall_subset_smallNormalBall
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     {p : M} {s : ℝ} :
     letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-    Metric.ball p s ⊆ smallNormalBall (I := I) p s := by
+    Metric.ball p s ⊆ Comparison.Convexity.smallNormalBall (I := I) p s := by
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
   intro y hy
   rw [Metric.mem_ball] at hy
   rw [dist_comm] at hy
   rw [HopfRinow.riemMetric_dist_eq (I := I) (M := M) p y] at hy
-  rw [mem_smallNormalBall]
+  rw [Comparison.Convexity.mem_smallNormalBall]
   exact (ENNReal.lt_ofReal_iff_toReal_lt (riemannianEDist_ne_top (I := I) p y)).mpr hy
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
 theorem metricBall_meas
@@ -545,19 +544,19 @@ theorem metricBall_meas
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
   exact Metric.isOpen_ball.measurableSet
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_metricBall_vol_ge_sc_local
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {c R s : ℝ},
       0 < R →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R,
@@ -568,7 +567,7 @@ theorem exists_metricBall_vol_ge_sc_local
       ENNReal.ofReal c *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) := by
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) := by
   obtain ⟨ρ, hρpos, hsmall⟩ := exists_smallNormalBall_vol_ge_sc (I := I) g hEnorm p
   refine ⟨ρ, hρpos, ?_⟩
   intro c R s domainRadius_pos hR tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt hdens
@@ -612,7 +611,7 @@ private noncomputable def basisNormSupBV : ℝ :=
     (by
       refine Finset.univ_nonempty_iff.mpr ?_
       exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩)
-    (fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖)
+    (fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖)
 
 omit [CompleteSpace E] in
 private lemma basisNormSupBV_nonneg : 0 ≤ basisNormSupBV (E := E) := by
@@ -622,18 +621,18 @@ private lemma basisNormSupBV_nonneg : 0 ≤ basisNormSupBV (E := E) := by
     refine Finset.univ_nonempty_iff.mpr ?_
     exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩
   obtain ⟨k₀, hk₀⟩ := hne
-  have hnn : (0 : ℝ) ≤ ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₀‖ := norm_nonneg _
+  have hnn : (0 : ℝ) ≤ ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k₀‖ := norm_nonneg _
   exact hnn.trans (Finset.le_sup'
-    (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖) hk₀)
+    (f := fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖) hk₀)
 
 omit [CompleteSpace E] in
 private lemma norm_basis_le_supBV
     (k : Fin (Module.finrank ℝ E)) :
-    ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ ≤ basisNormSupBV (E := E) := by
+    ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ ≤ basisNormSupBV (E := E) := by
   classical
   unfold basisNormSupBV
   exact Finset.le_sup'
-    (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖)
+    (f := fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖)
     (Finset.mem_univ _)
 
 omit [I.Boundaryless] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M]
@@ -641,14 +640,14 @@ omit [I.Boundaryless] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M]
 private lemma exists_basis_upper_const
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ A : ℝ, ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A := by
+      Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A := by
   refine ⟨(Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1) *
     basisNormSupBV (E := E), ?_⟩
   intro k
   have hsqrt_nonneg :
       0 ≤ Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ :=
     Real.sqrt_nonneg _
-  exact (sqrt_gInner_le_sqrt_opNorm_add_one_mul_norm (I := I) g p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)).trans
+  exact (sqrt_gInner_le_sqrt_opNorm_add_one_mul_norm (I := I) g p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)).trans
     (mul_le_mul_of_nonneg_left (norm_basis_le_supBV (E := E) k)
       (by nlinarith))
 
@@ -731,27 +730,27 @@ private lemma exists_pos_le_mul_lt {C s R : ℝ}
   rw [lt_div_iff₀ hC] at hr_sC
   simpa [mul_comm] using hr_sC
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem metricBall_chartCtrl
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {R s : ℝ},
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       Metric.ball p s ⊆ (normalChartAt (I := I) g p).source ∧
         (normalChartAt (I := I) g p) '' Metric.ball p s ⊆
           Metric.ball (0 : E) R := by
   obtain ⟨ρ₀, hρ₀pos, hagree⟩ := exists_expMapIntrinsic_eq_expMap_radius (I := I) g hEnorm p
-  refine ⟨min ρ₀ (metricCoerciveExpRadius (I := I) g p),
-    lt_min hρ₀pos (metricCoerciveExpRadius_pos (I := I) g p), ?_⟩
+  refine ⟨min ρ₀ (GaussLemma.metricCoerciveExpRadius (I := I) g p),
+    lt_min hρ₀pos (GaussLemma.metricCoerciveExpRadius_pos (I := I) g p), ?_⟩
   intro R s geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius hs_div_R
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
   let ψ := normalChartAt (I := I) g p
@@ -769,27 +768,27 @@ theorem metricBall_chartCtrl
       rw [← HopfRinow.riemMetric_dist_eq (I := I) (M := M) p y]
       exact hdist_lt_s
     have hw_norm_lt_R : ‖w‖ < R := by
-      have hsc_pos : 0 < Real.sqrt (metricCoerciveConst (I := I) g p) :=
-        Real.sqrt_pos.mpr (metricCoerciveConst_pos (I := I) g p)
+      have hsc_pos : 0 < Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) :=
+        Real.sqrt_pos.mpr (GaussLemma.metricCoerciveConst_pos (I := I) g p)
       have hw_sqrt_div_lt :
-          Real.sqrt (g.inner p w w) / Real.sqrt (metricCoerciveConst (I := I) g p) < R := by
+          Real.sqrt (g.inner p w w) / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R := by
         rw [hw_def]
         exact (div_lt_div_of_pos_right hv_sqrt_lt_s hsc_pos).trans hs_div_R
-      exact lt_of_le_of_lt (norm_le_sqrt_inner_div_sqrt_metricCoerciveConst (I := I) g p w) hw_sqrt_div_lt
+      exact lt_of_le_of_lt (GaussLemma.norm_le_sqrt_inner_div_sqrt_metricCoerciveConst (I := I) g p w) hw_sqrt_div_lt
     have hv_sqrt_lt_ρ₀ :
         Real.sqrt (g.inner p (v : E) (v : E)) < ρ₀ := by
       exact lt_trans hv_sqrt_lt_s (lt_of_lt_of_le geodesicRadius_lt_chartRadius (min_le_left _ _))
     have hv_sqrt_lt_gp :
-        Real.sqrt (g.inner p (v : E) (v : E)) < metricCoerciveExpRadius (I := I) g p := by
+        Real.sqrt (g.inner p (v : E) (v : E)) < GaussLemma.metricCoerciveExpRadius (I := I) g p := by
       exact lt_trans hv_sqrt_lt_s (lt_of_lt_of_le geodesicRadius_lt_chartRadius (min_le_right _ _))
     have hagree_v :
-        expMapIntrinsic (I := I) g hEnorm p v = expMap (I := I) g p v :=
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p v = expMap (I := I) g p v :=
       hagree hv_sqrt_lt_ρ₀
-    have hw_norm_lt_C2 : ‖w‖ < expMapC2Radius (I := I) g p := by
-      apply norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p
+    have hw_norm_lt_C2 : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p := by
+      apply GaussLemma.norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p
       simpa [hw_def] using hv_sqrt_lt_gp
     have hw_target : w ∈ ψ.target := by
-      simpa [ψ] using ball_subset_normalChartAt_target (I := I) g p hw_norm_lt_C2
+      simpa [ψ] using GaussLemma.ball_subset_normalChartAt_target (I := I) g p hw_norm_lt_C2
     have hexp_y :
         expMap (I := I) g p (show TangentSpace I p from w) = y := by
       rw [hw_def]
@@ -814,7 +813,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem metricBall_vol_le [PseudoMetricSpace M]
     (g : SmoothRiemannianMetric I M) (p : M)
     {B R s : ℝ} (hB : 0 ≤ B)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hball_meas : MeasurableSet (Metric.ball p s))
     (hball_source : Metric.ball p s ⊆ (normalChartAt (I := I) g p).source)
     (hball_coord :
@@ -822,9 +821,9 @@ theorem metricBall_vol_le [PseudoMetricSpace M]
     (hJ : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (B * B) ^ Module.finrank ℝ E)) *
@@ -839,7 +838,7 @@ theorem metricBall_vol_scale [PseudoMetricSpace M]
     (g : SmoothRiemannianMetric I M) (p : M)
     {B R s : ℝ} (hB : 0 ≤ B)
     (domainRadius_pos : 0 < R)
-    (hR : R ≤ expMapC2Radius (I := I) g p)
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (hball_meas : MeasurableSet (Metric.ball p s))
     (hball_source : Metric.ball p s ⊆ (normalChartAt (I := I) g p).source)
     (hball_coord :
@@ -847,9 +846,9 @@ theorem metricBall_vol_scale [PseudoMetricSpace M]
     (hJ : ∀ w ∈ Metric.ball (0 : E) R,
       ∀ i : Fin (Module.finrank ℝ E),
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-          (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
-    riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+          (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
       ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (B * B) ^ Module.finrank ℝ E)) *
@@ -869,7 +868,7 @@ theorem metricBall_vol_scale_density [PseudoMetricSpace M]
       (normalChartAt (I := I) g p) '' Metric.ball p s ⊆ Metric.ball (0 : E) R)
     (hdens : ∀ w ∈ Metric.ball (0 : E) R,
       normalChartDensity (I := I) g p w ≤ C) :
-    riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
       ENNReal.ofReal C *
         (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
           (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
@@ -878,32 +877,32 @@ theorem metricBall_vol_scale_density [PseudoMetricSpace M]
       (A := Metric.ball p s) hball_meas hball_source hball_coord
       (fun w hw => hdens w (hball_coord hw))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_metricBall_vol_scale_local
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {B R s : ℝ},
       0 ≤ B →
       0 < R →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
-      R ≤ expMapC2Radius (I := I) g p →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
        MeasurableSet (Metric.ball p s)) →
       (∀ w ∈ Metric.ball (0 : E) R,
         ∀ i : Fin (Module.finrank ℝ E),
           Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from w))
-            (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-            (radialJacobiField (I := I) g p w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)) ≤ B) →
+            (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+            (Variation.radialJacobiField (I := I) g p w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)) ≤ B) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
             (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
               (B * B) ^ Module.finrank ℝ E)) *
@@ -916,25 +915,25 @@ theorem exists_metricBall_vol_scale_local
   obtain ⟨hsource, hcoord⟩ := hctrl geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius hs_div_R
   exact metricBall_vol_scale (I := I) g p hB domainRadius_pos domainRadius_le_expMapC2Radius hmeas hsource hcoord hJ
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_metricBall_vol_le_dens_local
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {C R s : ℝ},
       0 < R →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       (∀ w ∈ Metric.ball (0 : E) R,
         normalChartDensity (I := I) g p w ≤ C) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal C *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
@@ -946,19 +945,19 @@ theorem exists_metricBall_vol_le_dens_local
   exact metricBall_vol_scale_density (I := I) g p domainRadius_pos
     (metricBall_meas (I := I) (M := M) p s) hsource hcoord hdens
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_vol_two_dens
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {c C R s : ℝ},
       0 < R →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R,
@@ -967,15 +966,15 @@ theorem exists_vol_two_dens
         c ≤ normalChartDensity (I := I) g p w) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       (∀ w ∈ Metric.ball (0 : E) R,
         normalChartDensity (I := I) g p w ≤ C) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal c *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal C *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
@@ -992,19 +991,19 @@ theorem exists_vol_two_dens
     hlower domainRadius_pos hR hρlo_ball tangentBall_geodesicRadius_lt hdensLower,
     hupper domainRadius_pos geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadiusup normalizedGeodesicRadius_lt_domainRadius hdensUpper⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_vol_two_dens_pairR
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {c C Rlo Rup s : ℝ},
       0 < Rlo →
-      Rlo ≤ expMapC2Radius (I := I) g p →
+      Rlo ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) Rlo,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) Rlo,
@@ -1014,15 +1013,15 @@ theorem exists_vol_two_dens_pairR
       0 < Rup →
       s < Rup →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < Rup →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < Rup →
       (∀ w ∈ Metric.ball (0 : E) Rup,
         normalChartDensity (I := I) g p w ≤ C) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal c *
           (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal C *
           (ENNReal.ofReal (Rup ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
@@ -1057,7 +1056,7 @@ omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma nonempty_radialCurveExtension
     (g : SmoothRiemannianMetric I M) (p : M) {R b : ℝ}
     (time_le_one : b ≤ 1)
-    (hR : R ≤ expMapC2Radius (I := I) g p) :
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p) :
     Nonempty (RadialCurveExtension (I := I) g p R b) := by
   classical
   have hExt : ∀ w : E, ∃ gamma : ℝ → M,
@@ -1071,7 +1070,7 @@ lemma nonempty_radialCurveExtension
     · have hwR : ‖w‖ < R := by
         simpa [Metric.mem_ball, dist_eq_norm] using hw
       obtain ⟨eps, heps, gamma, hsmooth, heqNeighborhood⟩ :=
-        exists_rext_neighborhood (I := I) g p w time_le_one (hwR.trans_le hR)
+        Radial.exists_rext_neighborhood (I := I) g p w time_le_one (hwR.trans_le hR)
       have heq : Set.EqOn gamma (radialCurve (I := I) g p w) (Set.Icc 0 b) := by
         intro t ht
         exact heqNeighborhood ⟨by linarith [ht.1, heps], by linarith [ht.2, heps]⟩
@@ -1159,10 +1158,10 @@ lemma exists_extendedRadialFrame_with_properties
     intro w
     by_cases hw : w ∈ Metric.ball (0 : E) R
     · obtain ⟨basis, hON0⟩ :=
-        DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
           (I := I) g (D.gamma w 0)
       obtain ⟨F, _hF0, frameRepresentation_differentiable, hFpar, hFON⟩ :=
-        DifferentialGeometry.Geometry.Riemannian.exists_parallel_orthonormal_frame_of_contMDiff
+        DifferentialGeometry.Geometry.Connection.ParallelTransport.exists_parallel_orthonormal_frame_of_contMDiff
           (I := I) g (D.gamma w) (N := 2) (by norm_num) (D.smooth w hw) hb basis hON0
       refine ⟨F, fun _ => ?_⟩
       exact ⟨fun t => by
@@ -1304,7 +1303,7 @@ lemma radialFrameFamilyOfExtension_parallel
   have radialCurve_contMDiffAt : radialCurve (I := I) g p w =ᶠ[𝓝 t] D.gamma w :=
     (radialCurveExtension_eventuallyEq (I := I) g p D w hw t ht).symm
   have hV := radialFrameOfExt_evEq (I := I) g D Fd w hw i t ht
-  have hcongr := covDerivAlong_congr_curve (I := I) g
+  have hcongr := Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g
     ((radialFrameFamilyOfExtension (I := I) g D Fd).frame w i) (Fd.frame w i) radialCurve_contMDiffAt hV
   rw [hcongr]
   exact frame_parallel w hw i t ht
@@ -1324,7 +1323,7 @@ lemma radialFrameFamilyOfExtension_differentiable
   have radialCurve_contMDiffAt : radialCurve (I := I) g p w =ᶠ[𝓝 t] D.gamma w :=
     (radialCurveExtension_eventuallyEq (I := I) g p D w hw t ht).symm
   have hV := radialFrameOfExt_evEq (I := I) g D Fd w hw i t ht
-  have hrep := chartRep_congr_curve (I := I)
+  have hrep := Connection.ParallelTransport.Derivative.chartRep_congr_curve (I := I)
     ((radialFrameFamilyOfExtension (I := I) g D Fd).frame w i) (Fd.frame w i) radialCurve_contMDiffAt hV
   rw [hrep.differentiableAt_iff]
   exact frameRepresentation_differentiable w hw i t ht
@@ -1333,7 +1332,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 lemma exists_radialFrameFamily_of_radius_le_expMapC2Radius
     (g : SmoothRiemannianMetric I M) (p : M) {R b : ℝ}
     (hb : 0 < b) (time_le_one : b ≤ 1)
-    (hR : R ≤ expMapC2Radius (I := I) g p) :
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p) :
     ∃ D : RadialFrameFamily (I := I) g p R b,
       (∀ w ∈ Metric.ball (0 : E) R, ∀ t : ℝ,
         Fintype.card D.ι =
@@ -1392,7 +1391,7 @@ lemma exists_radialFrameFamily_of_contMDiffAt
     intro w
     by_cases hw : w ∈ Metric.ball (0 : E) R
     · obtain ⟨F, frame_cardinality, frameRepresentation_differentiable, frame_parallel, frame_orthonormal⟩ :=
-        exists_radialFrame (I := I) g p w hb (radialCurve_contMDiffAt2 w hw)
+        Radial.exists_radialFrame (I := I) g p w hb (radialCurve_contMDiffAt2 w hw)
       exact ⟨F, fun _ => ⟨frame_cardinality, frameRepresentation_differentiable, frame_parallel, frame_orthonormal⟩⟩
     · exact ⟨fun _ t => 0, fun h => False.elim (hw h)⟩
   let F := fun w : E => Classical.choose (hframe w)
@@ -1441,17 +1440,17 @@ structure RadialDomainBounds
     (b : ℝ) (ρ a R s : ℝ) : Prop where
   domainRadius_pos : 0 < R
   domainRadius_le_chartRadius : R ≤ ρ
-  domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p
+  domainRadius_le_expMapC2Radius : R ≤ GaussLemma.expMapC2Radius (I := I) g p
   tangentBall_metricRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
     Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ
   tangentBall_geodesicRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
     Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s
   geodesicRadius_lt_domainRadius : s < R
   geodesicRadius_lt_chartRadius : s < ρ
-  normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (metricCoerciveConst (I := I) g p) < R
-  scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ
+  normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R
+  scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ
   scaledUnitDirection_mem_chartRadius : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-    ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ
+    ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ
   time_le_one : b ≤ 1
 
 structure RadialFrameBounds
@@ -1469,7 +1468,7 @@ structure RadialFrameBounds
     DifferentiableAt ℝ
       (chartRepAt (I := I) (radialCurve (I := I) g p w) (D.frame w i) t) t
   initialFrame_norm_le : ∀ k : Fin (Module.finrank ℝ E),
-    Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A
+    Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A
 
 structure RadialCurvatureBounds
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -1478,7 +1477,7 @@ structure RadialCurvatureBounds
   jacobiCoefficient_le : Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
       Rm * Vb ^ 2 ≤ K
   curvature_norm_le : ∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
       (radialCurve (I := I) g p w t) 4
       (DifferentialGeometry.Geometry.Curvature.metricRm04At
         (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm
@@ -1491,35 +1490,35 @@ structure RadialComparisonBounds
   upperComparison : A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * Bhi
   lowerComparison : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
     a * Blo ≤ Real.sqrt
-        (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-          (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+        (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+          (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
         gronwallBound 0 (max K 1)
           (K * (b * Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-lemma RadialVolumeComparisonBounds.radialC2
+lemma radialC2
     {g : SmoothRiemannianMetric I M} {p : M}
     {R b : ℝ}
-    (domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p)
+    (domainRadius_le_expMapC2Radius : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (time_le_one : b ≤ 1) :
     ∀ w ∈ Metric.ball (0 : E) R,
       ContMDiffOn 𝓘(ℝ, ℝ) I (2 : ℕ∞)
         (radialCurve (I := I) g p w) (Set.Icc (0 : ℝ) b) :=
-  radialC2OnBallIcc (I := I) g p domainRadius_le_expMapC2Radius time_le_one
+  Radial.radialC2OnBallIcc (I := I) g p domainRadius_le_expMapC2Radius time_le_one
 
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma radialC1AtBall
     (g : SmoothRiemannianMetric I M) (p : M) {R b : ℝ}
-    (hR : R ≤ expMapC2Radius (I := I) g p) (hb : b ≤ 1) :
+    (hR : R ≤ GaussLemma.expMapC2Radius (I := I) g p) (hb : b ≤ 1) :
     ∀ w ∈ Metric.ball (0 : E) R, ∀ t ∈ Set.Icc (0 : ℝ) b,
       ContMDiffAt 𝓘(ℝ, ℝ) I 1 (radialCurve (I := I) g p w) t := by
   intro w hw t ht
   have hwR : ‖w‖ < R := by
     simpa [Metric.mem_ball, dist_eq_norm] using hw
-  exact (radialCurve_contMDiffAt_Icc (I := I) g p w hb (hwR.trans_le hR) t ht).of_le
+  exact (Radial.radialCurve_contMDiffAt_Icc (I := I) g p w hb (hwR.trans_le hR) t ht).of_le
     (by norm_num)
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -1530,35 +1529,35 @@ lemma exists_radialFrameFamily_radialVolumeComparisonBounds
     (curvatureBound_nonneg : 0 ≤ Rm) (speedBound_nonneg : 0 ≤ Vb)
     (time_nonneg : 0 ≤ b) (time_le_one : b ≤ 1) (one_le_time : (1 : ℝ) ≤ b)
     (domainRadius_pos : 0 < R) (domainRadius_le_chartRadius : R ≤ ρ)
-    (domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p)
+    (domainRadius_le_expMapC2Radius : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (tangentBall_metricRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ)
     (tangentBall_geodesicRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s)
     (geodesicRadius_lt_domainRadius : s < R) (geodesicRadius_lt_chartRadius : s < ρ)
-    (normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (metricCoerciveConst (I := I) g p) < R)
-    (scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ)
+    (normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R)
+    (scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ)
     (scaledUnitDirection_mem_chartRadius : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-      ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ)
+      ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ)
     (radialSpeed_le : ∀ w ∈ Metric.ball (0 : E) R, Real.sqrt (g.inner p w w) ≤ Vb)
     (jacobiCoefficient_le : Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
         Rm * Vb ^ 2 ≤ K)
     (curvature_norm_le : ∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
         (radialCurve (I := I) g p w t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm)
     (initialFrame_norm_le : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (upperComparison : A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * B)
     (lowerComparison : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       a * B ≤ Real.sqrt
-          (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+          (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt
-              (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) :
+              (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) :
     ∃ D : RadialFrameFamily (I := I) g p R b,
       RadialScaleBounds b a K Rm Vb B ∧
       RadialDomainBounds (I := I) g p b ρ a R s ∧
@@ -1611,30 +1610,30 @@ lemma scalarModel_smul
     (g : SmoothRiemannianMetric I M) (p : M)
     {a K b A B : ℝ} (scale_pos : 0 < a)
     (hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (upperComparison : A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ B)
     (lowerComparison : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       B ≤ Real.sqrt
-          (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-            (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+          (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+            (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt
-              (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) :
+              (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) :
     (∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤
+      Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤
         a * A) ∧
     a * A + gronwallBound 0 (max K 1) (K * (b * (a * A))) 1 ≤ a * B ∧
     (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       a * B ≤ Real.sqrt
-          (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+          (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt
-              (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) := by
-  obtain ⟨initialFrame_norm_le, hle⟩ := basisModel_le_smul (I := I) g p scale_pos hbasis upperComparison
-  exact ⟨initialFrame_norm_le, hle, dirModel_ge_smul (I := I) g p scale_pos lowerComparison⟩
+              (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) := by
+  obtain ⟨initialFrame_norm_le, hle⟩ := Radial.basisModel_le_smul (I := I) g p scale_pos hbasis upperComparison
+  exact ⟨initialFrame_norm_le, hle, Radial.dirModel_ge_smul (I := I) g p scale_pos lowerComparison⟩
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
@@ -1643,30 +1642,30 @@ lemma scalarModel_pair_smul
     (g : SmoothRiemannianMetric I M) (p : M)
     {a K b A Blo Bhi : ℝ} (scale_pos : 0 < a)
     (hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (upperComparison : A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ Bhi)
     (lowerComparison : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       Blo ≤ Real.sqrt
-          (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-            (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+          (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+            (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt
-              (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) :
+              (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) :
     (∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤
+      Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤
         a * A) ∧
     a * A + gronwallBound 0 (max K 1) (K * (b * (a * A))) 1 ≤ a * Bhi ∧
     (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       a * Blo ≤ Real.sqrt
-          (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+          (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt
-              (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) := by
-  obtain ⟨initialFrame_norm_le, hle⟩ := basisModel_le_smul (I := I) g p scale_pos hbasis upperComparison
-  exact ⟨initialFrame_norm_le, hle, dirModel_ge_smul (I := I) g p scale_pos lowerComparison⟩
+              (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) := by
+  obtain ⟨initialFrame_norm_le, hle⟩ := Radial.basisModel_le_smul (I := I) g p scale_pos hbasis upperComparison
+  exact ⟨initialFrame_norm_le, hle, Radial.dirModel_ge_smul (I := I) g p scale_pos lowerComparison⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 lemma exists_radialFrameFamily_radialVolumeComparisonBounds_scaled
@@ -1676,35 +1675,35 @@ lemma exists_radialFrameFamily_radialVolumeComparisonBounds_scaled
     (curvatureBound_nonneg : 0 ≤ Rm) (speedBound_nonneg : 0 ≤ Vb)
     (time_nonneg : 0 ≤ b) (time_le_one : b ≤ 1) (one_le_time : (1 : ℝ) ≤ b)
     (domainRadius_pos : 0 < R) (domainRadius_le_chartRadius : R ≤ ρ)
-    (domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p)
+    (domainRadius_le_expMapC2Radius : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (tangentBall_metricRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ)
     (tangentBall_geodesicRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s)
     (geodesicRadius_lt_domainRadius : s < R) (geodesicRadius_lt_chartRadius : s < ρ)
-    (normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (metricCoerciveConst (I := I) g p) < R)
-    (scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ)
+    (normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R)
+    (scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ)
     (scaledUnitDirection_mem_chartRadius : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-      ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ)
+      ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ)
     (radialSpeed_le : ∀ w ∈ Metric.ball (0 : E) R, Real.sqrt (g.inner p w w) ≤ Vb)
     (jacobiCoefficient_le : Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
         Rm * Vb ^ 2 ≤ K)
     (curvature_norm_le : ∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
         (radialCurve (I := I) g p w t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm)
     (hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (upperComparison : A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ B)
     (lowerComparison : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       B ≤ Real.sqrt
-          (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-            (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+          (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+            (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt
-              (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) :
+              (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) :
     ∃ D : RadialFrameFamily (I := I) g p R b,
       RadialScaleBounds b a K Rm Vb B ∧
       RadialDomainBounds (I := I) g p b ρ a R s ∧
@@ -1725,35 +1724,35 @@ lemma exists_radialFrameFamily_twoSidedRadialVolumeComparisonBounds
     (curvatureBound_nonneg : 0 ≤ Rm) (speedBound_nonneg : 0 ≤ Vb)
     (time_nonneg : 0 ≤ b) (time_le_one : b ≤ 1) (one_le_time : (1 : ℝ) ≤ b)
     (domainRadius_pos : 0 < R) (domainRadius_le_chartRadius : R ≤ ρ)
-    (domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p)
+    (domainRadius_le_expMapC2Radius : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (tangentBall_metricRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ)
     (tangentBall_geodesicRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s)
     (geodesicRadius_lt_domainRadius : s < R) (geodesicRadius_lt_chartRadius : s < ρ)
-    (normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (metricCoerciveConst (I := I) g p) < R)
-    (scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ)
+    (normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R)
+    (scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ)
     (scaledUnitDirection_mem_chartRadius : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-      ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ)
+      ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ)
     (radialSpeed_le : ∀ w ∈ Metric.ball (0 : E) R, Real.sqrt (g.inner p w w) ≤ Vb)
     (jacobiCoefficient_le : Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
         Rm * Vb ^ 2 ≤ K)
     (curvature_norm_le : ∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
         (radialCurve (I := I) g p w t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm)
     (initialFrame_norm_le : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (upperComparison : A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * Bhi)
     (lowerComparison : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       a * Blo ≤ Real.sqrt
-          (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+          (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt
-              (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) :
+              (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) :
     ∃ D : RadialFrameFamily (I := I) g p R b,
       TwoSidedRadialScaleBounds b a K Rm Vb Blo Bhi ∧
       RadialDomainBounds (I := I) g p b ρ a R s ∧
@@ -1808,35 +1807,35 @@ lemma exists_radialFrameFamily_twoSidedRadialVolumeComparisonBounds_scaled
     (curvatureBound_nonneg : 0 ≤ Rm) (speedBound_nonneg : 0 ≤ Vb)
     (time_nonneg : 0 ≤ b) (time_le_one : b ≤ 1) (one_le_time : (1 : ℝ) ≤ b)
     (domainRadius_pos : 0 < R) (domainRadius_le_chartRadius : R ≤ ρ)
-    (domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p)
+    (domainRadius_le_expMapC2Radius : R ≤ GaussLemma.expMapC2Radius (I := I) g p)
     (tangentBall_metricRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ)
     (tangentBall_geodesicRadius_lt : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s)
     (geodesicRadius_lt_domainRadius : s < R) (geodesicRadius_lt_chartRadius : s < ρ)
-    (normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (metricCoerciveConst (I := I) g p) < R)
-    (scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ)
+    (normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R)
+    (scaledBasis_mem_chartRadius : ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ)
     (scaledUnitDirection_mem_chartRadius : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-      ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ)
+      ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ)
     (radialSpeed_le : ∀ w ∈ Metric.ball (0 : E) R, Real.sqrt (g.inner p w w) ≤ Vb)
     (jacobiCoefficient_le : Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
         Rm * Vb ^ 2 ≤ K)
     (curvature_norm_le : ∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
         (radialCurve (I := I) g p w t) 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm)
     (hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A)
+      Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A)
     (upperComparison : A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ Bhi)
     (lowerComparison : ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
       Blo ≤ Real.sqrt
-          (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-            (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+          (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+            (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt
-              (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) :
+              (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) :
     ∃ D : RadialFrameFamily (I := I) g p R b,
       TwoSidedRadialScaleBounds b a K Rm Vb Blo Bhi ∧
       RadialDomainBounds (I := I) g p b ρ a R s ∧
@@ -1855,9 +1854,9 @@ lemma exists_scale_radialVolumeComparisonBounds
     {R b ρ K Rm Vb A B s : ℝ}
     (D : RadialFrameFamily (I := I) g p R b) (hρ : 0 < ρ)
     (H : ∀ a : ℝ, 0 < a →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ) →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ) →
       RadialScaleBounds b a K Rm Vb B ∧
       RadialDomainBounds (I := I) g p b ρ a R s ∧
       RadialFrameBounds (I := I) g p D a A ∧
@@ -1869,7 +1868,7 @@ lemma exists_scale_radialVolumeComparisonBounds
       RadialFrameBounds (I := I) g p D a A ∧
       RadialCurvatureBounds (I := I) g p R b Rm Vb K ∧
       RadialComparisonBounds (I := I) g p b a K A B B := by
-  obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := basisUnitScaleSmall (E := E) hρ
+  obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := Radial.basisUnitScaleSmall (E := E) hρ
   exact ⟨a, H a scale_pos scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -1878,9 +1877,9 @@ lemma exists_scale_twoSidedRadialVolumeComparisonBounds
     {R b ρ K Rm Vb A Blo Bhi s : ℝ}
     (D : RadialFrameFamily (I := I) g p R b) (hρ : 0 < ρ)
     (H : ∀ a : ℝ, 0 < a →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ) →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ) →
       TwoSidedRadialScaleBounds b a K Rm Vb Blo Bhi ∧
       RadialDomainBounds (I := I) g p b ρ a R s ∧
       RadialFrameBounds (I := I) g p D a A ∧
@@ -1892,40 +1891,40 @@ lemma exists_scale_twoSidedRadialVolumeComparisonBounds
       RadialFrameBounds (I := I) g p D a A ∧
       RadialCurvatureBounds (I := I) g p R b Rm Vb K ∧
       RadialComparisonBounds (I := I) g p b a K A Blo Bhi := by
-  obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := basisUnitScaleSmall (E := E) hρ
+  obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := Radial.basisUnitScaleSmall (E := E) hρ
   exact ⟨a, H a scale_pos scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_ballVolume_bounds_of_contMDiffAt
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {a K Rm Vb b A B R s : ℝ},
       0 ≤ B → 0 < a → 0 ≤ K → 0 ≤ Rm → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
       0 < R →
       R ≤ ρ →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ) →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R, Real.sqrt (g.inner p w w) ≤ Vb) →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * Vb ^ 2 ≤ K →
       (∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p w t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm) →
@@ -1944,22 +1943,22 @@ theorem exists_ballVolume_bounds_of_contMDiffAt
         DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p w) (F w i) t) t) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * B →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a * B ≤ Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
+                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (B * B) ^ Module.finrank ℝ E)) *
@@ -1980,11 +1979,11 @@ theorem exists_ballVolume_bounds_of_contMDiffAt
     fun w hw => lt_of_lt_of_le (tangentBall_metricRadius_lt w hw) (min_le_left _ _)
   have geodesicRadius_lt_chartRadiusvol : s < ρvol := lt_of_lt_of_le geodesicRadius_lt_chartRadius (min_le_left _ _)
   have hsmallBasis_dens :
-      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρdens :=
+      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρdens :=
     fun k => lt_of_lt_of_le (scaledBasis_mem_chartRadius k) (min_le_right _ _)
   have hsmallDir_dens :
       ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρdens :=
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρdens :=
     fun v hv => lt_of_lt_of_le (scaledUnitDirection_mem_chartRadius v hv) (min_le_right _ _)
   have hdensPair : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p w ∧
@@ -1998,7 +1997,7 @@ theorem exists_ballVolume_bounds_of_contMDiffAt
       lt_of_lt_of_le hwR (le_trans domainRadius_le_chartRadius (min_le_right ρvol ρdens))
     have hwsrc : w ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
       ball_source_of_radius (I := I) g p domainRadius_le_expMapC2Radius hw
-    have hwrad : ‖w‖ < expMapC2Radius (I := I) g p :=
+    have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p :=
       lt_of_lt_of_le hwR domainRadius_le_expMapC2Radius
     exact hdens w hwdens bound_nonneg scale_pos growthBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time hsmallBasis_dens hsmallDir_dens
       (radialSpeed_le w hw) jacobiCoefficient_le (curvature_norm_le w hw) hwsrc hwrad (radialCurve_contMDiffAt w hw)
@@ -2010,37 +2009,37 @@ theorem exists_ballVolume_bounds_of_contMDiffAt
     geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadiusvol normalizedGeodesicRadius_lt_domainRadius
     (fun w hw => (hdensPair w hw).2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_ballVolume_bounds_pairConstants_of_contMDiffAt
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {a K Rm Vb b A Blo Bhi R s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 < a → 0 ≤ K → 0 ≤ Rm → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
       0 < R →
       R ≤ ρ →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ) →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R, Real.sqrt (g.inner p w w) ≤ Vb) →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * Vb ^ 2 ≤ K →
       (∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p w t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm) →
@@ -2059,22 +2058,22 @@ theorem exists_ballVolume_bounds_pairConstants_of_contMDiffAt
         DifferentiableAt ℝ
           (chartRepAt (I := I) (radialCurve (I := I) g p w) (F w i) t) t) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a * Blo ≤ Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
+                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2095,11 +2094,11 @@ theorem exists_ballVolume_bounds_pairConstants_of_contMDiffAt
     fun w hw => lt_of_lt_of_le (tangentBall_metricRadius_lt w hw) (min_le_left _ _)
   have geodesicRadius_lt_chartRadiusvol : s < ρvol := lt_of_lt_of_le geodesicRadius_lt_chartRadius (min_le_left _ _)
   have hsmallBasis_dens :
-      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρdens :=
+      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρdens :=
     fun k => lt_of_lt_of_le (scaledBasis_mem_chartRadius k) (min_le_right _ _)
   have hsmallDir_dens :
       ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρdens :=
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρdens :=
     fun v hv => lt_of_lt_of_le (scaledUnitDirection_mem_chartRadius v hv) (min_le_right _ _)
   have hdensPair : ∀ w ∈ Metric.ball (0 : E) R,
       Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p w ∧
@@ -2113,7 +2112,7 @@ theorem exists_ballVolume_bounds_pairConstants_of_contMDiffAt
       lt_of_lt_of_le hwR (le_trans domainRadius_le_chartRadius (min_le_right ρvol ρdens))
     have hwsrc : w ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
       ball_source_of_radius (I := I) g p domainRadius_le_expMapC2Radius hw
-    have hwrad : ‖w‖ < expMapC2Radius (I := I) g p :=
+    have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p :=
       lt_of_lt_of_le hwR domainRadius_le_expMapC2Radius
     exact hdens w hwdens lowerBound_nonneg upperBound_nonneg scale_pos growthBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time hsmallBasis_dens hsmallDir_dens
       (radialSpeed_le w hw) jacobiCoefficient_le (curvature_norm_le w hw) hwsrc hwrad (radialCurve_contMDiffAt w hw)
@@ -2125,38 +2124,38 @@ theorem exists_ballVolume_bounds_pairConstants_of_contMDiffAt
     geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadiusvol normalizedGeodesicRadius_lt_domainRadius
     (fun w hw => (hdensPair w hw).2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_ballVolume_bounds_pairRadii_of_contMDiffAt
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {a K Rm Vb b A Blo Bhi Rlo Rup s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 < a → 0 ≤ K → 0 ≤ Rm → 0 ≤ Vb → 0 ≤ b →
       b ≤ 1 → (1 : ℝ) ≤ b →
-      0 < Rlo → Rlo ≤ ρ → Rlo ≤ expMapC2Radius (I := I) g p →
+      0 < Rlo → Rlo ≤ ρ → Rlo ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) Rlo,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) Rlo,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
-      0 < Rup → Rup ≤ ρ → Rup ≤ expMapC2Radius (I := I) g p →
+      0 < Rup → Rup ≤ ρ → Rup ≤ GaussLemma.expMapC2Radius (I := I) g p →
       s < Rup →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < Rup →
-      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ) →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < Rup →
+      (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ) →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ) →
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ) →
       (∀ w, w ∈ Metric.ball (0 : E) Rlo ∨ w ∈ Metric.ball (0 : E) Rup →
         Real.sqrt (g.inner p w w) ≤ Vb) →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * Vb ^ 2 ≤ K →
       (∀ w, w ∈ Metric.ball (0 : E) Rlo ∨ w ∈ Metric.ball (0 : E) Rup →
         ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
             (radialCurve (I := I) g p w t) 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04At
               (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm) →
@@ -2180,22 +2179,22 @@ theorem exists_ballVolume_bounds_pairRadii_of_contMDiffAt
           DifferentiableAt ℝ
             (chartRepAt (I := I) (radialCurve (I := I) g p w) (F w i) t) t) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) (a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ a * Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         a * Blo ≤ Real.sqrt
-            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) -
+            (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
+                (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                  (a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2217,11 +2216,11 @@ theorem exists_ballVolume_bounds_pairRadii_of_contMDiffAt
     fun w hw => lt_of_lt_of_le (hρlo_ball w hw) (min_le_left _ _)
   have geodesicRadius_lt_chartRadiusvol : s < ρvol := lt_of_lt_of_le geodesicRadius_lt_chartRadius (min_le_left _ _)
   have hsmallBasis_dens :
-      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρdens :=
+      ∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρdens :=
     fun k => lt_of_lt_of_le (scaledBasis_mem_chartRadius k) (min_le_right _ _)
   have hsmallDir_dens :
       ∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-        ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρdens :=
+        ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρdens :=
     fun v hv => lt_of_lt_of_le (scaledUnitDirection_mem_chartRadius v hv) (min_le_right _ _)
   have hdensLower : ∀ w ∈ Metric.ball (0 : E) Rlo,
       Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p w := by
@@ -2232,7 +2231,7 @@ theorem exists_ballVolume_bounds_pairRadii_of_contMDiffAt
       lt_of_lt_of_le hwR (le_trans hRloρ (min_le_right ρvol ρdens))
     have hwsrc : w ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
       ball_source_of_radius (I := I) g p hRloC2 hw
-    have hwrad : ‖w‖ < expMapC2Radius (I := I) g p := lt_of_lt_of_le hwR hRloC2
+    have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p := lt_of_lt_of_le hwR hRloC2
     exact (hdens w hwdens lowerBound_nonneg upperBound_nonneg scale_pos growthBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time hsmallBasis_dens
       hsmallDir_dens (radialSpeed_le w (Or.inl hw)) jacobiCoefficient_le (curvature_norm_le w (Or.inl hw)) hwsrc hwrad
       (radialCurve_contMDiffAt w (Or.inl hw)) (frame_cardinality w (Or.inl hw)) (F w)
@@ -2250,7 +2249,7 @@ theorem exists_ballVolume_bounds_pairRadii_of_contMDiffAt
       lt_of_lt_of_le hwR (le_trans hRupρ (min_le_right ρvol ρdens))
     have hwsrc : w ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
       ball_source_of_radius (I := I) g p hRupC2 hw
-    have hwrad : ‖w‖ < expMapC2Radius (I := I) g p := lt_of_lt_of_le hwR hRupC2
+    have hwrad : ‖w‖ < GaussLemma.expMapC2Radius (I := I) g p := lt_of_lt_of_le hwR hRupC2
     exact (hdens w hwdens lowerBound_nonneg upperBound_nonneg scale_pos growthBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time hsmallBasis_dens
       hsmallDir_dens (radialSpeed_le w (Or.inr hw)) jacobiCoefficient_le (curvature_norm_le w (Or.inr hw)) hwsrc hwrad
       (radialCurve_contMDiffAt w (Or.inr hw)) (frame_cardinality w (Or.inr hw)) (F w)
@@ -2260,31 +2259,31 @@ theorem exists_ballVolume_bounds_pairRadii_of_contMDiffAt
   exact hvol hRlo_pos hRloC2 hρvol_ball tangentBall_geodesicRadius_lt hdensLower hRup_pos hsRup geodesicRadius_lt_chartRadiusvol normalizedGeodesicRadius_lt_domainRadius
     hdensUpper
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pairR_rglobal
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧ ∀ {Rm b A Blo Bhi Rlo Rup s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 ≤ Rm → 0 ≤ b → b ≤ 1 → (1 : ℝ) ≤ b →
       0 < Rlo → 0 < Rup → Rlo ≤ Rup → Rup ≤ ρ →
-      Rup ≤ expMapC2Radius (I := I) g p →
+      Rup ≤ GaussLemma.expMapC2Radius (I := I) g p →
       C * Rlo < ρ →
       C * Rlo < s →
       s < Rup →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < Rup →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < Rup →
       (∀ q : M,
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g q)) ≤ Rm) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0
         (max (Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * (C * Rup) ^ 2) 1)
@@ -2292,21 +2291,21 @@ theorem exists_pairR_rglobal
           Rm * (C * Rup) ^ 2) * (b * A)) 1 ≤ Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         Blo ≤ Real.sqrt
-            (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+            (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+              (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
             gronwallBound 0
               (max (Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
                 Rm * (C * Rup) ^ 2) 1)
               ((Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
                 Rm * (C * Rup) ^ 2) * (b * Real.sqrt
-                (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                  (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) →
+                (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                  (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2326,7 +2325,7 @@ theorem exists_pairR_rglobal
     exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) curvatureBound_nonneg) (sq_nonneg (C * Rup))
   have speedBound_nonneg : 0 ≤ Vb := mul_nonneg hC.le hRup_pos.le
   have hb : 0 < b := lt_of_lt_of_le zero_lt_one one_le_time
-  obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := basisUnitScaleSmall (E := E) hρ
+  obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := Radial.basisUnitScaleSmall (E := E) hρ
   obtain ⟨initialFrame_norm_le, upperComparison', lowerComparison'⟩ :=
     scalarModel_pair_smul (I := I) g p (a := a) (K := K) (b := b) (A := A)
       (Blo := Blo) (Bhi := Bhi) scale_pos hbasis
@@ -2337,7 +2336,7 @@ theorem exists_pairR_rglobal
   obtain ⟨D, frame_cardinality, frame_parallel, frame_orthonormal, frameRepresentation_differentiable⟩ :=
     exists_radialFrameFamily_of_radius_le_expMapC2Radius.{_, _, _, 0} (I := I) g p hb time_le_one hRupC2
   have hRloρ : Rlo ≤ ρ := hRlo_le_Rup.trans hRupρ
-  have hRloC2 : Rlo ≤ expMapC2Radius (I := I) g p := hRlo_le_Rup.trans hRupC2
+  have hRloC2 : Rlo ≤ GaussLemma.expMapC2Radius (I := I) g p := hRlo_le_Rup.trans hRupC2
   have hmemRup : ∀ w,
       w ∈ Metric.ball (0 : E) Rlo ∨ w ∈ Metric.ball (0 : E) Rup →
         w ∈ Metric.ball (0 : E) Rup := by
@@ -2366,7 +2365,7 @@ theorem exists_pairR_rglobal
     rfl
   have curvature_norm_le : ∀ w, w ∈ Metric.ball (0 : E) Rlo ∨ w ∈ Metric.ball (0 : E) Rup →
       ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p w t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm := by
@@ -2390,34 +2389,34 @@ theorem exists_pairR_rglobal
     (fun w hw i t ht => frameRepresentation_differentiable w (hmemRup w hw) i t ht)
     initialFrame_norm_le upperComparison' lowerComparison'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pairR_rm1
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ C κ Blo : ℝ, 0 < ρ ∧ 0 < C ∧ 0 < κ ∧ 0 < Blo ∧
       ∀ {Rm A Rlo Rup s : ℝ},
         0 ≤ Rm →
         0 < Rlo → 0 < Rup → Rlo ≤ Rup → Rup ≤ ρ →
-        Rup ≤ expMapC2Radius (I := I) g p →
+        Rup ≤ GaussLemma.expMapC2Radius (I := I) g p →
         C * Rlo < ρ →
         C * Rlo < s →
         s < Rup →
         s < ρ →
-        s / Real.sqrt (metricCoerciveConst (I := I) g p) < Rup →
+        s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < Rup →
         Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
             Rm * (C * Rup) ^ 2 ≤ κ →
         (∀ q : M,
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04At
               (I := I) (M := M) g q)) ≤ Rm) →
         (∀ k : Fin (Module.finrank ℝ E),
-          Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+          Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
         let Bhi : ℝ :=
           max
             (A + gronwallBound 0
@@ -2430,15 +2429,15 @@ theorem exists_pairR_rm1
         ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
             (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
               (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-          riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
           ENNReal.ofReal
             (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
               (Bhi * Bhi) ^ Module.finrank ℝ E)) *
             (ENNReal.ofReal (Rup ^ Module.finrank ℝ E) *
               (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
   obtain ⟨ρ, C, hρ, hC, hvol⟩ := exists_pairR_rglobal (I := I) (M := M) g hEnorm p
-  obtain ⟨κ, Blo, hκ, lowerBound_nonneg, lowerComparison⟩ := exists_dirModel_ge1 (I := I) g p
+  obtain ⟨κ, Blo, hκ, lowerBound_nonneg, lowerComparison⟩ := Radial.exists_dirModel_ge1 (I := I) g p
   refine ⟨ρ, C, κ, Blo, hρ, hC, hκ, lowerBound_nonneg, ?_⟩
   intro Rm A Rlo Rup s curvatureBound_nonneg hRlo_pos hRup_pos hRlo_le_Rup hRupρ hRupC2
     hCRloρ hCRlo_s hsRup geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius hKcap hRmGlobal hbasis
@@ -2472,25 +2471,25 @@ theorem exists_pairR_rm1
       intro v hv
       simpa [K] using lowerComparison hK_nonneg hKcap v hv)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pairR_small
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ C κ Blo : ℝ, 0 < ρ ∧ 0 < C ∧ 0 < κ ∧ 0 < Blo ∧
       ∀ {Rm A : ℝ},
         0 ≤ Rm →
         (∀ q : M,
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04At
               (I := I) (M := M) g q)) ≤ Rm) →
         (∀ k : Fin (Module.finrank ℝ E),
-          Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+          Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
         ∃ δ : ℝ, 0 < δ ∧ ∀ {s : ℝ}, 0 < s → s < δ →
           ∃ Rlo Rup : ℝ, 0 < Rlo ∧ 0 < Rup ∧ Rlo ≤ Rup ∧
             let Bhi : ℝ :=
@@ -2505,8 +2504,8 @@ theorem exists_pairR_small
             ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
                 (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
                   (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-              riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-            riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+              Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
               ENNReal.ofReal
                 (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
                   (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2518,17 +2517,17 @@ theorem exists_pairR_small
   intro Rm A curvatureBound_nonneg hRmGlobal hbasis
   let S : ℝ :=
     Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) * Rm
-  have hρcap_pos : 0 < min ρ (expMapC2Radius (I := I) g p) :=
-    lt_min hρ (expMapC2Radius_pos (I := I) g p)
+  have hρcap_pos : 0 < min ρ (GaussLemma.expMapC2Radius (I := I) g p) :=
+    lt_min hρ (GaussLemma.expMapC2Radius_pos (I := I) g p)
   obtain ⟨Rup, hRup_pos, hRup_cap, _hCRup_cap, hKcap⟩ :=
-    exists_radius_coeff_cap (C := C) (κ := κ) (ρ := min ρ (expMapC2Radius (I := I) g p))
+    exists_radius_coeff_cap (C := C) (κ := κ) (ρ := min ρ (GaussLemma.expMapC2Radius (I := I) g p))
       (S := S) hC hκ hρcap_pos
   have hRupρ : Rup ≤ ρ := le_trans (le_of_lt hRup_cap) (min_le_left _ _)
-  have hRupC2 : Rup ≤ expMapC2Radius (I := I) g p :=
+  have hRupC2 : Rup ≤ GaussLemma.expMapC2Radius (I := I) g p :=
     le_trans (le_of_lt hRup_cap) (min_le_right _ _)
-  have hsc_pos : 0 < Real.sqrt (metricCoerciveConst (I := I) g p) :=
-    Real.sqrt_pos.mpr (metricCoerciveConst_pos (I := I) g p)
-  let δ : ℝ := min ρ (min Rup (Real.sqrt (metricCoerciveConst (I := I) g p) * Rup))
+  have hsc_pos : 0 < Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) :=
+    Real.sqrt_pos.mpr (GaussLemma.metricCoerciveConst_pos (I := I) g p)
+  let δ : ℝ := min ρ (min Rup (Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) * Rup))
   have hδ_pos : 0 < δ := by
     dsimp [δ]
     exact lt_min hρ (lt_min hRup_pos (mul_pos hsc_pos hRup_pos))
@@ -2536,14 +2535,14 @@ theorem exists_pairR_small
   intro s hs_pos hsδ
   have geodesicRadius_lt_chartRadius : s < ρ := lt_of_lt_of_le hsδ (min_le_left _ _)
   have hs_Rup : s < Rup := by
-    have hs_min : s < min Rup (Real.sqrt (metricCoerciveConst (I := I) g p) * Rup) :=
+    have hs_min : s < min Rup (Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) * Rup) :=
       lt_of_lt_of_le hsδ (min_le_right _ _)
     exact lt_of_lt_of_le hs_min (min_le_left _ _)
-  have hs_sqrt_Rup : s < Real.sqrt (metricCoerciveConst (I := I) g p) * Rup := by
-    have hs_min : s < min Rup (Real.sqrt (metricCoerciveConst (I := I) g p) * Rup) :=
+  have hs_sqrt_Rup : s < Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) * Rup := by
+    have hs_min : s < min Rup (Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) * Rup) :=
       lt_of_lt_of_le hsδ (min_le_right _ _)
     exact lt_of_lt_of_le hs_min (min_le_right _ _)
-  have normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (metricCoerciveConst (I := I) g p) < Rup := by
+  have normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < Rup := by
     rw [div_lt_iff₀ hsc_pos]
     simpa [mul_comm] using hs_sqrt_Rup
   obtain ⟨Rlo, hRlo_pos, hRlo_le_Rup, hCRlo_s⟩ :=
@@ -2554,25 +2553,25 @@ theorem exists_pairR_small
     curvatureBound_nonneg hRlo_pos hRup_pos hRlo_le_Rup hRupρ hRupC2 hCRloρ
     hCRlo_s hs_Rup geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius (by simpa [S, mul_assoc] using hKcap) hRmGlobal hbasis
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pairR_scaled
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ C D Blo : ℝ, 0 < C ∧ 0 < D ∧ 0 < Blo ∧
       ∀ {Rm A : ℝ},
         0 ≤ Rm →
         (∀ q : M,
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04At
               (I := I) (M := M) g q)) ≤ Rm) →
         (∀ k : Fin (Module.finrank ℝ E),
-          Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+          Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
         ∃ δ : ℝ, 0 < δ ∧ ∀ {s : ℝ}, 0 < s → s < δ →
           let Rlo : ℝ := s / (2 * C)
           let Rup : ℝ := D * s
@@ -2588,8 +2587,8 @@ theorem exists_pairR_scaled
           ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
               (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
                 (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-            riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-          riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
             ENNReal.ofReal
               (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
                 (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2597,27 +2596,27 @@ theorem exists_pairR_scaled
                 (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
   obtain ⟨ρ, C, κ, Blo, hρ, hC, hκ, lowerBound_nonneg, hvol⟩ :=
     exists_pairR_rm1 (I := I) (M := M) g hEnorm p
-  have hsc_pos : 0 < Real.sqrt (metricCoerciveConst (I := I) g p) :=
-    Real.sqrt_pos.mpr (metricCoerciveConst_pos (I := I) g p)
-  let D : ℝ := 1 + 1 / Real.sqrt (metricCoerciveConst (I := I) g p) + 1 / (2 * C)
+  have hsc_pos : 0 < Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) :=
+    Real.sqrt_pos.mpr (GaussLemma.metricCoerciveConst_pos (I := I) g p)
+  let D : ℝ := 1 + 1 / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) + 1 / (2 * C)
   have hD_pos : 0 < D := by
     dsimp [D]
     positivity
   have hD_gt_one : 1 < D := by
     dsimp [D]
-    have hinv_sc_pos : 0 < 1 / Real.sqrt (metricCoerciveConst (I := I) g p) :=
+    have hinv_sc_pos : 0 < 1 / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) :=
       one_div_pos.mpr hsc_pos
     have hinv_C_pos : 0 < 1 / (2 * C) := one_div_pos.mpr (mul_pos zero_lt_two hC)
     linarith
   have hD_gt_inv_sqrt :
-      1 / Real.sqrt (metricCoerciveConst (I := I) g p) < D := by
+      1 / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < D := by
     dsimp [D]
     have hinv_C_pos : 0 < 1 / (2 * C) := one_div_pos.mpr (mul_pos zero_lt_two hC)
     linarith
   have hD_ge_inv_twoC : 1 / (2 * C) ≤ D := by
     dsimp [D]
     have htail_nonneg :
-        0 ≤ 1 + 1 / Real.sqrt (metricCoerciveConst (I := I) g p) := by
+        0 ≤ 1 + 1 / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) := by
       positivity
     linarith
   refine ⟨C, D, Blo, hC, hD_pos, lowerBound_nonneg, ?_⟩
@@ -2628,12 +2627,12 @@ theorem exists_pairR_scaled
   have hS_nonneg : 0 ≤ S := mul_nonneg (Real.sqrt_nonneg _) curvatureBound_nonneg
   have hT_nonneg : 0 ≤ T := mul_nonneg hS_nonneg (sq_nonneg (C * D))
   have hbase_pos :
-      0 < min ρ (min (ρ / D) (expMapC2Radius (I := I) g p / D)) := by
+      0 < min ρ (min (ρ / D) (GaussLemma.expMapC2Radius (I := I) g p / D)) := by
     exact lt_min hρ
-      (lt_min (div_pos hρ hD_pos) (div_pos (expMapC2Radius_pos (I := I) g p) hD_pos))
+      (lt_min (div_pos hρ hD_pos) (div_pos (GaussLemma.expMapC2Radius_pos (I := I) g p) hD_pos))
   obtain ⟨δ, hδ_pos, hδ_base, hδ_cap⟩ :=
     exists_pos_lt_mul_sq_le (S := T) (κ := κ)
-      (ρ := min ρ (min (ρ / D) (expMapC2Radius (I := I) g p / D))) hκ hbase_pos
+      (ρ := min ρ (min (ρ / D) (GaussLemma.expMapC2Radius (I := I) g p / D))) hκ hbase_pos
   refine ⟨δ, hδ_pos, ?_⟩
   intro s hs_pos hsδ
   let Rlo : ℝ := s / (2 * C)
@@ -2655,11 +2654,11 @@ theorem exists_pairR_scaled
     exact hT_s_le.trans hδ_cap
   have geodesicRadius_lt_chartRadius : s < ρ := lt_of_lt_of_le hsδ (le_trans (le_of_lt hδ_base) (min_le_left _ _))
   have hs_ρ_div_D : s < ρ / D := by
-    have hmin : s < min (ρ / D) (expMapC2Radius (I := I) g p / D) :=
+    have hmin : s < min (ρ / D) (GaussLemma.expMapC2Radius (I := I) g p / D) :=
       lt_of_lt_of_le hsδ (le_trans (le_of_lt hδ_base) (min_le_right _ _))
     exact lt_of_lt_of_le hmin (min_le_left _ _)
-  have hs_C2_div_D : s < expMapC2Radius (I := I) g p / D := by
-    have hmin : s < min (ρ / D) (expMapC2Radius (I := I) g p / D) :=
+  have hs_C2_div_D : s < GaussLemma.expMapC2Radius (I := I) g p / D := by
+    have hmin : s < min (ρ / D) (GaussLemma.expMapC2Radius (I := I) g p / D) :=
       lt_of_lt_of_le hsδ (le_trans (le_of_lt hδ_base) (min_le_right _ _))
     exact lt_of_lt_of_le hmin (min_le_right _ _)
   have hRlo_pos : 0 < Rlo := by
@@ -2676,8 +2675,8 @@ theorem exists_pairR_scaled
       have hmul' := (lt_div_iff₀ hD_pos).mp hs_ρ_div_D
       simpa [mul_comm] using hmul'
     exact le_of_lt (by simpa [Rup] using hmul)
-  have hRupC2 : Rup ≤ expMapC2Radius (I := I) g p := by
-    have hmul : D * s < expMapC2Radius (I := I) g p := by
+  have hRupC2 : Rup ≤ GaussLemma.expMapC2Radius (I := I) g p := by
+    have hmul : D * s < GaussLemma.expMapC2Radius (I := I) g p := by
       have hmul' := (lt_div_iff₀ hD_pos).mp hs_C2_div_D
       simpa [mul_comm] using hmul'
     exact le_of_lt (by simpa [Rup] using hmul)
@@ -2691,28 +2690,28 @@ theorem exists_pairR_scaled
   have hsRup : s < Rup := by
     have hmul := mul_lt_mul_of_pos_right hD_gt_one hs_pos
     simpa [Rup, one_mul, mul_comm] using hmul
-  have normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (metricCoerciveConst (I := I) g p) < Rup := by
+  have normalizedGeodesicRadius_lt_domainRadius : s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < Rup := by
     have hmul := mul_lt_mul_of_pos_right hD_gt_inv_sqrt hs_pos
     simpa [Rup, div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm] using hmul
   exact hvol (Rm := Rm) (A := A) (Rlo := Rlo) (Rup := Rup) (s := s)
     curvatureBound_nonneg hRlo_pos hRup_pos hRlo_le_Rup hRupρ hRupC2 hCRloρ hCRlo_s
     hsRup geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius hcoef_cap hRmGlobal hbasis
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pairR_autoA
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ C D Blo A : ℝ, 0 < C ∧ 0 < D ∧ 0 < Blo ∧
       ∀ {Rm : ℝ},
         0 ≤ Rm →
         (∀ q : M,
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04At
               (I := I) (M := M) g q)) ≤ Rm) →
         ∃ δ : ℝ, 0 < δ ∧ ∀ {s : ℝ}, 0 < s → s < δ →
@@ -2730,8 +2729,8 @@ theorem exists_pairR_autoA
           ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
               (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
                 (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-            riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-          riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
             ENNReal.ofReal
               (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
                 (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2744,15 +2743,15 @@ theorem exists_pairR_autoA
   intro Rm curvatureBound_nonneg hRmGlobal
   exact hscaled (Rm := Rm) (A := A) curvatureBound_nonneg hRmGlobal hA
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pairR_bound
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ C D Blo A : ℝ, 0 < C ∧ 0 < D ∧ 0 < Blo ∧
       ∀ {Rm : ℝ},
@@ -2773,8 +2772,8 @@ theorem exists_pairR_bound
           ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
               (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
                 (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-            riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-          riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
             ENNReal.ofReal
               (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
                 (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2786,8 +2785,8 @@ theorem exists_pairR_bound
   intro Rm curvatureBound_nonneg curvature_norm_le
   exact hvol (Rm := Rm) curvatureBound_nonneg (by simpa [Rm04GlobalBound] using curvature_norm_le)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pairR_bound_of_complete_metric
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -2825,8 +2824,8 @@ theorem exists_pairR_bound_of_complete_metric
           ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
               (ENNReal.ofReal (Rlo ^ Module.finrank ℝ E) *
                 (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-            riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-          riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
             ENNReal.ofReal
               (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
                 (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2845,20 +2844,20 @@ theorem exists_pairR_bound_of_complete_metric
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : PseudoEMetricSpace M := inferInstance
   let : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   exact exists_pairR_bound (I := I) (M := M) g hEnorm p
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_twoSided_volume_bounds_of_radialComparison
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {a K Rm Vb b A Blo Bhi R s : ℝ},
       (D : RadialFrameFamily (I := I) g p R b) →
@@ -2871,8 +2870,8 @@ theorem exists_twoSided_volume_bounds_of_radialComparison
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2890,22 +2889,22 @@ theorem exists_twoSided_volume_bounds_of_radialComparison
     Hd.scaledBasis_mem_chartRadius Hd.scaledUnitDirection_mem_chartRadius Hc.radialSpeed_le Hc.jacobiCoefficient_le Hc.curvature_norm_le Hc.radialCurve_contMDiffAt
     Hf.frame_cardinality D.frame Hf.frame_parallel Hf.frame_orthonormal Hf.frameRepresentation_differentiable Hf.initialFrame_norm_le Hcmp.upperComparison Hcmp.lowerComparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_vol_pair_scale
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {K Rm Vb b A Blo Bhi R s : ℝ},
       (D : RadialFrameFamily (I := I) g p R b) →
       (∀ a : ℝ, 0 < a →
-        (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < ρ) →
+        (∀ k : Fin (Module.finrank ℝ E), ‖a • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ < ρ) →
         (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
-          ‖a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)‖ < ρ) →
+          ‖a • (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)‖ < ρ) →
         TwoSidedRadialScaleBounds b a K Rm Vb Blo Bhi ∧
         RadialDomainBounds (I := I) g p b ρ a R s ∧
         RadialFrameBounds (I := I) g p D a A ∧
@@ -2915,8 +2914,8 @@ theorem exists_vol_pair_scale
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2929,53 +2928,53 @@ theorem exists_vol_pair_scale
     exists_scale_twoSidedRadialVolumeComparisonBounds (I := I) g p D hρ H
   exact hvol D Hs Hd Hf Hc Hcmp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_vol_pair_scalar
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {K Rm Vb b A Blo Bhi R s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 ≤ K → 0 ≤ Rm → 0 ≤ Vb →
       0 ≤ b → b ≤ 1 → (1 : ℝ) ≤ b →
       0 < R → R ≤ ρ →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       (∀ w ∈ Metric.ball (0 : E) R, Real.sqrt (g.inner p w w) ≤ Vb) →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * Vb ^ 2 ≤ K →
       (∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p w t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         Blo ≤ Real.sqrt
-            (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+            (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+              (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                  (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) →
+                (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                  (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -2985,59 +2984,59 @@ theorem exists_vol_pair_scalar
   refine ⟨ρ, hρ, ?_⟩
   intro K Rm Vb b A Blo Bhi R s lowerBound_nonneg upperBound_nonneg growthBound_nonneg curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time domainRadius_pos domainRadius_le_chartRadius
     domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius radialSpeed_le jacobiCoefficient_le curvature_norm_le hbasis upperComparison lowerComparison
-  obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := basisUnitScaleSmall (E := E) hρ
+  obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := Radial.basisUnitScaleSmall (E := E) hρ
   obtain ⟨D, Hs, Hd, Hf, Hc, Hcmp⟩ :=
     exists_radialFrameFamily_twoSidedRadialVolumeComparisonBounds_scaled.{_, _, _, 0} (I := I) g p lowerBound_nonneg upperBound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg
       time_nonneg time_le_one one_le_time domainRadius_pos domainRadius_le_chartRadius domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius
       radialSpeed_le jacobiCoefficient_le curvature_norm_le hbasis upperComparison lowerComparison
   exact hvol D Hs Hd Hf Hc Hcmp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_vol_pair_launch
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {K Rm b A Blo Bhi R s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 ≤ K → 0 ≤ Rm →
       0 ≤ b → b ≤ 1 → (1 : ℝ) ≤ b →
       0 < R → R ≤ ρ →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < ρ) →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * ρ ^ 2 ≤ K →
       (∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p w t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         Blo ≤ Real.sqrt
-            (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+            (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+              (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                  (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) →
+                (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                  (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -3057,51 +3056,51 @@ theorem exists_vol_pair_launch
     domainRadius_pos domainRadius_le_chartRadius domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius radialSpeed_le
     (by simpa [Vb] using jacobiCoefficient_le) curvature_norm_le hbasis upperComparison lowerComparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pair_rlaunch
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧ ∀ {K Rm b A Blo Bhi R s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 ≤ K → 0 ≤ Rm →
       0 ≤ b → b ≤ 1 → (1 : ℝ) ≤ b →
       0 < R → R ≤ ρ →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       C * R < ρ →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * (C * R) ^ 2 ≤ K →
       (∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p w t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0 (max K 1) (K * (b * A)) 1 ≤ Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         Blo ≤ Real.sqrt
-            (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+            (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+              (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
             gronwallBound 0 (max K 1)
               (K * (b * Real.sqrt
-                (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                  (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) →
+                (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                  (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -3126,34 +3125,34 @@ theorem exists_pair_rlaunch
     domainRadius_pos domainRadius_le_chartRadius domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius radialSpeed_le
     (by simpa [Vb] using jacobiCoefficient_le) curvature_norm_le hbasis upperComparison lowerComparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pair_rcoeff
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧ ∀ {Rm b A Blo Bhi R s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 ≤ Rm →
       0 ≤ b → b ≤ 1 → (1 : ℝ) ≤ b →
       0 < R → R ≤ ρ →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       C * R < ρ →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       (∀ w ∈ Metric.ball (0 : E) R, ∀ t (_ht : t ∈ Set.Ioo (0 : Real) b),
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (radialCurve (I := I) g p w t) 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g (radialCurve (I := I) g p w t))) ≤ Rm) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0
         (max (Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * (C * R) ^ 2) 1)
@@ -3161,21 +3160,21 @@ theorem exists_pair_rcoeff
           Rm * (C * R) ^ 2) * (b * A)) 1 ≤ Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         Blo ≤ Real.sqrt
-            (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+            (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+              (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
             gronwallBound 0
               (max (Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
                 Rm * (C * R) ^ 2) 1)
               ((Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
                 Rm * (C * R) ^ 2) * (b * Real.sqrt
-                (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                  (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) →
+                (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                  (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -3199,33 +3198,33 @@ theorem exists_pair_rcoeff
     hCRρ tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius jacobiCoefficient_le curvature_norm_le hbasis (by simpa [K] using upperComparison)
     (by simpa [K] using lowerComparison)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pair_rglobal
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧ ∀ {Rm b A Blo Bhi R s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 ≤ Rm →
       0 ≤ b → b ≤ 1 → (1 : ℝ) ≤ b →
       0 < R → R ≤ ρ →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       C * R < ρ →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       (∀ q : M,
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g q)) ≤ Rm) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0
         (max (Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * (C * R) ^ 2) 1)
@@ -3233,21 +3232,21 @@ theorem exists_pair_rglobal
           Rm * (C * R) ^ 2) * (b * A)) 1 ≤ Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         Blo ≤ Real.sqrt
-            (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+            (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+              (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
             gronwallBound 0
               (max (Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
                 Rm * (C * R) ^ 2) 1)
               ((Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
                 Rm * (C * R) ^ 2) * (b * Real.sqrt
-                (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                  (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))) 1) →
+                (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                  (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -3262,32 +3261,32 @@ theorem exists_pair_rglobal
     geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius (fun w _ t _ => hRmGlobal (radialCurve (I := I) g p w t))
     hbasis upperComparison lowerComparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pair_rglobal1
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧ ∀ {Rm A Blo Bhi R s : ℝ},
       0 ≤ Blo → 0 ≤ Bhi → 0 ≤ Rm →
       0 < R → R ≤ ρ →
-      R ≤ expMapC2Radius (I := I) g p →
+      R ≤ GaussLemma.expMapC2Radius (I := I) g p →
       C * R < ρ →
       (∀ w ∈ Metric.ball (0 : E) R,
         Real.sqrt (g.inner p (show TangentSpace I p from w) (show TangentSpace I p from w)) < s) →
       s < R →
       s < ρ →
-      s / Real.sqrt (metricCoerciveConst (I := I) g p) < R →
+      s / Real.sqrt (GaussLemma.metricCoerciveConst (I := I) g p) < R →
       (∀ q : M,
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g q)) ≤ Rm) →
       (∀ k : Fin (Module.finrank ℝ E),
-        Real.sqrt (g.inner p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ≤ A) →
+        Real.sqrt (g.inner p ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ≤ A) →
       A + gronwallBound 0
         (max (Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
           Rm * (C * R) ^ 2) 1)
@@ -3295,21 +3294,21 @@ theorem exists_pair_rglobal1
           Rm * (C * R) ^ 2) * A) 1 ≤ Bhi →
       (∀ v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖v‖ = 1 →
         Blo ≤ Real.sqrt
-            (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) -
+            (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+              (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) -
             gronwallBound 0
               (max (Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
                 Rm * (C * R) ^ 2) 1)
               ((Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real)) *
                 Rm * (C * R) ^ 2) * Real.sqrt
-                (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                  (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) 1) →
+                (g.inner p (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+                  (∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) 1) →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
       ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
-      riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s) ≤
         ENNReal.ofReal
           (Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
@@ -3326,7 +3325,7 @@ theorem exists_pair_rglobal1
 
 end BallUpper
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Ball

@@ -11,21 +11,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 namespace StageChainWithAdjustmentBound
 
@@ -36,14 +34,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem exists_slimArcExit
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.exists_slimArcExit
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) {W : CompactCarrier.{0}}
     (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅) {n : ℕ}
-    {E : BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
     (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
     (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -81,16 +79,16 @@ theorem exists_slimArcExit
     let a : SphereArcExit Z Cu :=
       SphereArcExit.ofProduct φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
     exact ⟨.sphereArc a, (range_sphereIntervalPiece a.F a.smooth (sphereArc_bijective74 a)
-      a.injective).trans (wholeSurfaceIntervalProduct_range_comp Wp φ), Or.inl ⟨a, rfl,
+      a.injective).trans (Collapse.wholeSurfaceIntervalProduct_range_comp Wp φ), Or.inl ⟨a, rfl,
       fun z => (congrArg C.slimMap (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z),
-      fun b => wholeSurfaceIntervalProduct_range_end_comp Wp φ b⟩⟩
+      fun b => Collapse.wholeSurfaceIntervalProduct_range_end_comp Wp φ b⟩⟩
   · obtain ⟨ends⟩ := C.slim_arcEnds_of_product74 hεr φ hW K₃ D₃ hKF hSD hdD hfz hfp hz k Wp
     let a : TorusArcExit Z Cu :=
       TorusArcExit.ofProduct φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
     exact ⟨.torusArc a, (range_torusIntervalPiece a.F a.smooth (torusArc_bijective74 a)
-      a.injective).trans (wholeSurfaceIntervalProduct_range_comp Wp φ), Or.inr ⟨a, rfl,
+      a.injective).trans (Collapse.wholeSurfaceIntervalProduct_range_comp Wp φ), Or.inr ⟨a, rfl,
       fun z => (congrArg C.slimMap (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z),
-      fun b => wholeSurfaceIntervalProduct_range_end_comp Wp φ b⟩⟩
+      fun b => Collapse.wholeSurfaceIntervalProduct_range_end_comp Wp φ b⟩⟩
 end StageChainWithAdjustmentBound
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse

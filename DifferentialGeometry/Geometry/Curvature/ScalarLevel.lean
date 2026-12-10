@@ -11,13 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-theorem exists_metricScalarAt_eq_of_mem_ball_of_lt_of_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem exists_metricScalarAt_eq_of_mem_ball_of_lt_of_le {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (p y : M) {r c : ℝ} (hr : 0 < r)
     (hy : y ∈ riemannianBallOf g p r) (hp : metricScalarAt g p < c)
@@ -34,7 +33,7 @@ theorem exists_metricScalarAt_eq_of_mem_ball_of_lt_of_le {M : Type*} [Topologica
   exact ⟨z, hz, hzc, hpc.isConnected.isPreconnected.subset_connectedComponent hpm hz⟩
 
 theorem exists_metricScalarAt_eq_of_lt_of_ge {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ c : ℝ} (hρ : 0 < ρ)
     {y₁ y₂ : M} (hy₁ : y₁ ∈ riemannianBallOf g p ρ) (hy₂ : y₂ ∈ riemannianBallOf g p ρ)
     (h₁ : metricScalarAt g y₁ ≤ c) (h₂ : c ≤ metricScalarAt g y₂) :

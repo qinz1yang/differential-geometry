@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 public section
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.BlockMap
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -23,4 +23,4 @@ theorem blockRestrict_disjSum_inl {s : Finset ι} {t : ι} (ht : t ∈ s)
 
 end Generic
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.BlockMap

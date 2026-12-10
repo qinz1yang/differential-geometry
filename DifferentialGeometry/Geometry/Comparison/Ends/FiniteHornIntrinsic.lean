@@ -15,16 +15,16 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
 private theorem mem_range_of_mem_closure_subend
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) (i : ℕ)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) (i : ℕ)
     {z : UniformSpace.Completion W}
     (hz : z ∈ closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i))
     (hne : z ≠ H.endpoint) :
@@ -64,7 +64,7 @@ private theorem mem_range_of_mem_closure_subend
 variable [SigmaCompactSpace W]
 
 private theorem finiteHorn_exists_completion_segment
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
       ∃ f : Icc (0 : ℝ) 1 → UniformSpace.Completion W,
@@ -73,8 +73,8 @@ private theorem finiteHorn_exists_completion_segment
         ∀ s t, dist (f s) (f t) =
           dist (x : UniformSpace.Completion W) H.endpoint * dist s t := by
   classical
-  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel W) := inferInstance
+  let : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
+  let : T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) := inferInstance
   obtain ⟨d, hd, hmin⟩ := exists_subradial_minimizer g H
   obtain ⟨delta, hdelta, htail⟩ := finiteHorn_ball_subset_subend g H 0
   refine ⟨min d (delta / 4), lt_min hd (by positivity), ?_⟩
@@ -142,7 +142,7 @@ private theorem finiteHorn_exists_completion_segment
 
 omit [SigmaCompactSpace W] in
 private theorem endRay_of_completion_segment
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) (x : W)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) (x : W)
     (f : Icc (0 : ℝ) 1 → UniformSpace.Completion W)
     (hf0 : f ⟨0, by norm_num⟩ = x) (hf1 : f ⟨1, by norm_num⟩ = H.endpoint)
     (hfK : ∀ s, f s ∈ closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend 0))
@@ -209,7 +209,7 @@ private theorem endRay_of_completion_segment
   change point r = x
   exact (UniformSpace.Completion.coe_injective W) heq
 
-theorem intrinsic_rays_subend (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
+theorem intrinsic_rays_subend (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ i, ∀ x ∈ H.subend i, ∃ a : EndRay H.endpoint, a.point a.length = x := by
   have hnear : ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
@@ -223,4 +223,4 @@ theorem intrinsic_rays_subend (g : SmoothRiemannianMetric Topology.Manifold.Thre
   obtain ⟨i, hi⟩ := finiteHorn_subend_radial_small g H hd
   exact ⟨i, fun x hx => hrays x (hi x hx)⟩
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn

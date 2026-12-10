@@ -25,13 +25,9 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology BigOperators
 
 universe u uE uH
@@ -47,12 +43,12 @@ omit [I.Boundaryless] in
 private theorem pointedNC_rmNormSq_pullback
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric I N) (e : M ≃ₘ⟮I, I⟯ N) (x : M) :
-    normSq0S (Diffeomorph.pullbackMetric g e) x 4
-        (metricRm04At (Diffeomorph.pullbackMetric g e) x) =
+    normSq0S (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g e) x 4
+        (metricRm04At (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g e) x) =
       normSq0S g (e x) 4 (metricRm04At g (e x)) := by
   classical
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (Diffeomorph.pullbackMetric g e) x
-  apply normSq0S_pullback_eval_of_orthonormal g e x 4 basis hON
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g e) x
+  apply Convergence.CovariantDerivative.normSq0S_pullback_eval_of_orthonormal g e x 4 basis hON
   intro slots
   have hs : slots = vec4 (slots 0) (slots 1) (slots 2) (slots 3) := by
     funext i
@@ -75,8 +71,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 local instance pointedEstimatesLimitTopology : TopologicalSpace L.M := L.topology
@@ -144,7 +140,7 @@ private local instance pointedPEApproxBorel (k : ℕ) : BorelSpace (X.obj k).M :
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_pointed_compact_rmNorm_lt
     (hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn Φ (CanonicalMetricCompactness.canonicalSourceData Φ) K 2)
+      metricSourceConvergesOn Φ (Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ) K 2)
     (A : Set L.M) (hA : IsCompact A) {K B : ℝ}
     (hK : ∀ x ∈ A, normSq0S L.metric x 4 (metricRm04At L.metric x) ≤ K)
     (hB : Real.sqrt K < B) :
@@ -188,13 +184,13 @@ theorem exists_pointed_compact_rmNorm_lt
   obtain ⟨hsource, hsup⟩ := hk0 k hk
   let xu : MetricSourceDomain Φ k := ⟨x, hsource hx⟩
   let gU := L.metric.restrictOpen (metricSourceOpenSubset Φ k)
-  let hU := Diffeomorph.pullbackMetric
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
     ((X.obj (subseq k)).metric.restrictOpen (metricTargetOpenSubset Φ k))
     (metricSourceTargetDiffeomorph Φ k)
   have hcompact := metric_source_compact_set_is_compact Φ k hA hsource
   change metricDerivNormSupOn (metricSourceCompactSet Φ k A) 2 hU gU gU < d j at hsup
   have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm a hU gU gU xu ≤ d j :=
-    (derivNorm_le_sup hcompact ha hU gU gU (x := xu) hx).trans hsup.le
+    (Convergence.CovariantDerivative.derivNorm_le_sup hcompact ha hU gU gU (x := xu) hx).trans hsup.le
   have hlim : normSq0S gU xu 4 (metricRm04At gU xu) =
       normSq0S L.metric x 4 (metricRm04At L.metric x) :=
     Neck.rmNormSq_restrictOpen L.metric (metricSourceOpenSubset Φ k) xu
@@ -215,8 +211,8 @@ private theorem pointedNC_sqrt_inverse_fourth {r : ℝ} :
 
 theorem exists_pointed_ball_curvature_control
     (C : MetricConvergenceData Φ)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
-    (hcomplete : MetricComplete (I := I) L) (z : L.M)
+    (hcanonical : ∀ k, C.domain k = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ k)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) L) (z : L.M)
     {s r epsilon : ℝ} (hs : 0 < s) (hepsilon : 0 < epsilon)
     (hbuffer : (1 + epsilon) * s < r)
     (hcurvature : ∀ x ∈ riemannianBallOf L.metric z r,
@@ -229,7 +225,7 @@ theorem exists_pointed_ball_curvature_control
     rw [hcanonical k]
     rfl
   have hconv (A : Set L.M) (hA : IsCompact A) :
-      metricSourceConvergesOn Φ (CanonicalMetricCompactness.canonicalSourceData Φ) A 2 := by
+      metricSourceConvergesOn Φ (Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Φ) A 2 := by
     have ht := C.converges A hA 2
     rw [funext hcanonical] at ht
     exact ht

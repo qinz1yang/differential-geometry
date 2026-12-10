@@ -119,15 +119,15 @@ theorem koszulVec_sub_le_of_bounds
     (hB1 : ∀ z ∈ U, ‖iteratedFDeriv ℝ 1 B z‖ ≤ C1)
     (hB2 : ∀ z ∈ U, ‖iteratedFDeriv ℝ 2 B z‖ ≤ C2)
     {z y v w : E} (hz : z ∈ U) (hy : y ∈ U) :
-    ‖MetricKoszul.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB z hz⟩
+    ‖Geodesic.Equation.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB z hz⟩
           (fderiv ℝ B z) v w -
-        MetricKoszul.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB y hy⟩
+        Geodesic.Equation.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB y hy⟩
           (fderiv ℝ B y) v w‖ ≤
       (6 * C1 ^ 2 + 3 * C2) * ‖z - y‖ * ‖v‖ * ‖w‖ := by
   have hC1 : 0 ≤ C1 := le_trans (norm_nonneg _) (hB1 z hz)
   have hC2 : 0 ≤ C2 := le_trans (norm_nonneg _) (hB2 y hy)
   have hbounds := metric_jet_lipschitz_on_convex hUopen hUconv hBsm hB1 hB2 hz hy
-  have hraw := MetricKoszul.koszul_vec_sub_le
+  have hraw := Geodesic.Equation.koszul_vec_sub_le
     (⟨(1 / 2 : ℝ), by norm_num, hB z hz⟩ : IsCoercive (B z))
     (⟨(1 / 2 : ℝ), by norm_num, hB y hy⟩ : IsCoercive (B y))
     (cB := (1 / 2 : ℝ)) (cC := (1 / 2 : ℝ))
@@ -139,9 +139,9 @@ theorem koszulVec_sub_le_of_bounds
     (fderiv_apply_le_of_iteratedFDeriv_one hB1 hy) v w
   norm_num at hraw
   calc
-    ‖MetricKoszul.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB z hz⟩
+    ‖Geodesic.Equation.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB z hz⟩
           (fderiv ℝ B z) v w -
-        MetricKoszul.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB y hy⟩
+        Geodesic.Equation.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB y hy⟩
           (fderiv ℝ B y) v w‖
         ≤ 2 * ((3 / 2 : ℝ) * (C2 * ‖z - y‖) * ‖v‖ * ‖w‖) +
           2 * (‖B y - B z‖ *
@@ -165,16 +165,16 @@ theorem koszulVec_diag_sub_le_of_bounds
     {z y : E × E} {R : ℝ} (hR : 0 ≤ R)
     (hz : z.1 ∈ U) (hy : y.1 ∈ U)
     (hzv : ‖z.2‖ ≤ R) (hyv : ‖y.2‖ ≤ R) :
-    ‖MetricKoszul.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB z.1 hz⟩
+    ‖Geodesic.Equation.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB z.1 hz⟩
           (fderiv ℝ B z.1) z.2 z.2 -
-        MetricKoszul.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB y.1 hy⟩
+        Geodesic.Equation.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB y.1 hy⟩
           (fderiv ℝ B y.1) y.2 y.2‖ ≤
       ((6 * C1 ^ 2 + 3 * C2) * R ^ 2 + 6 * C1 * R) * ‖z - y‖ := by
   have hC1 : 0 ≤ C1 := le_trans (norm_nonneg _) (hB1 z.1 hz)
   have hC2 : 0 ≤ C2 := le_trans (norm_nonneg _) (hB2 y.1 hy)
-  let Kz := MetricKoszul.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB z.1 hz⟩
+  let Kz := Geodesic.Equation.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB z.1 hz⟩
     (fderiv ℝ B z.1)
-  let Ky := MetricKoszul.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB y.1 hy⟩
+  let Ky := Geodesic.Equation.koszulVec ⟨(1 / 2 : ℝ), by norm_num, hB y.1 hy⟩
     (fderiv ℝ B y.1)
   let A : ℝ := 6 * C1 ^ 2 + 3 * C2
   have hA : 0 ≤ A := by
@@ -195,7 +195,7 @@ theorem koszulVec_diag_sub_le_of_bounds
       _ ≤ A * ‖z - y‖ * R * R := by gcongr
       _ = A * R ^ 2 * ‖z - y‖ := by ring
   have hvel : ‖Ky z.2 z.2 - Ky y.2 y.2‖ ≤ 6 * C1 * R * ‖z - y‖ := by
-    have hraw := MetricKoszul.koszul_vec_diag_le
+    have hraw := Geodesic.Equation.koszul_vec_diag_le
       (⟨(1 / 2 : ℝ), by norm_num, hB y.1 hy⟩ : IsCoercive (B y.1))
       (c := (1 / 2 : ℝ)) (by norm_num)
       (fun u => by

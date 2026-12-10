@@ -4,6 +4,10 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Ba
 public import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
 public import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
 
+open DifferentialGeometry.Geometry.Boundary.Normal
+open DifferentialGeometry.Geometry.Boundary.Manifold
+open DifferentialGeometry.Geometry.Metric.Family
+
 public section
 
 set_option autoImplicit false
@@ -13,10 +17,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Normal
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*}
@@ -28,7 +30,7 @@ variable [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] hI in
 private theorem boundaryHopf_hasDerivWithinAt_comp_mfderivWithin
@@ -123,7 +125,7 @@ variable [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 theorem scalar_hopf_boundary_point_of_barrier_with_boundary
     [CompactSpace M]

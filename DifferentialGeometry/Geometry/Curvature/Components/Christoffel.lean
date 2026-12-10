@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCu
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -27,32 +26,32 @@ variable {x : M}
 
 section CoordinateChristoffelCurvature
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 
 def christoffelRicciCoeffAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (x₀ : M) (i j : CoordinateIdx (𝕜 := Real) E) : Real :=
   ∑ k : CoordinateIdx (𝕜 := Real) E,
-    christoffelCurvCoeffAt (I := I) cov x₀ k i j k
+    Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ k i j k
 
 theorem christoffelRicciCoeffAt_eq
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (x₀ : M) (i j : CoordinateIdx (𝕜 := Real) E) :
     christoffelRicciCoeffAt (I := I) cov x₀ i j =
       (∑ k : CoordinateIdx (𝕜 := Real) E,
-        christoffelCoordDerivAt (I := I) cov x₀ k i j k) -
+        Connection.Coordinates.christoffelCoordDerivAt (I := I) cov x₀ k i j k) -
       (∑ k : CoordinateIdx (𝕜 := Real) E,
-        christoffelCoordDerivAt (I := I) cov x₀ i k j k) +
-      (∑ k : CoordinateIdx (𝕜 := Real) E,
-        ∑ a : CoordinateIdx (𝕜 := Real) E,
-          christoffelCoordAt (I := I) cov x₀ i j a *
-            christoffelCoordAt (I := I) cov x₀ k a k) -
+        Connection.Coordinates.christoffelCoordDerivAt (I := I) cov x₀ i k j k) +
       (∑ k : CoordinateIdx (𝕜 := Real) E,
         ∑ a : CoordinateIdx (𝕜 := Real) E,
-          christoffelCoordAt (I := I) cov x₀ k j a *
-            christoffelCoordAt (I := I) cov x₀ i a k) := by
+          Connection.Coordinates.christoffelCoordAt (I := I) cov x₀ i j a *
+            Connection.Coordinates.christoffelCoordAt (I := I) cov x₀ k a k) -
+      (∑ k : CoordinateIdx (𝕜 := Real) E,
+        ∑ a : CoordinateIdx (𝕜 := Real) E,
+          Connection.Coordinates.christoffelCoordAt (I := I) cov x₀ k j a *
+            Connection.Coordinates.christoffelCoordAt (I := I) cov x₀ i a k) := by
   classical
-  simp [christoffelRicciCoeffAt, christoffelCurvCoeffAt,
+  simp [christoffelRicciCoeffAt, Connection.Coordinates.christoffelCurvCoeffAt,
     Finset.sum_add_distrib, Finset.sum_sub_distrib]
 
 def ConnectionCurvatureCoordAt
@@ -64,7 +63,7 @@ def ConnectionCurvatureCoordAt
       (coordinateFrameAt (I := I) x₀ k)
       (coordinateFrameAt (I := I) x₀ j)) x₀ =
         ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x₀ i k j m •
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ i k j m •
             coordinateFrameAt (I := I) x₀ m x₀
 
 private theorem coordinateFrame_covariantDeriv_mdiffAt_one
@@ -114,7 +113,7 @@ theorem christoffelCoordFun_mdiffAt_one
       (1 : WithTop ℕ∞))
     (x₀ : M) (i j k : CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I 𝓘(Real, Real)
-      (christoffelCoordFun (I := I) cov x₀ i j k) x₀ := by
+      (Connection.Coordinates.christoffelCoordFun (I := I) cov x₀ i j k) x₀ := by
   let e := coordinateTrivializationAt (I := I) x₀
   let b := Module.finBasis Real E
   let frame := coordinateFrameAt (I := I) x₀
@@ -275,7 +274,7 @@ theorem eval_eq_christoffelCurvCoord
     (Rm13 : Tensor13Section (I := I) (M := M))
     (x₀ : M)
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x₀)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x₀)
     (hRm : rm13RealizesConnection (I := I) cov Rm13)
     (hcurv : ConnectionCurvatureCoordAt (I := I) cov x₀)
     (i k j : CoordinateIdx (𝕜 := Real) E) :
@@ -284,7 +283,7 @@ theorem eval_eq_christoffelCurvCoord
           (coordinateFrameAt (I := I) x₀ k x₀)
           (coordinateFrameAt (I := I) x₀ j x₀)) =
       ∑ m : CoordinateIdx (𝕜 := Real) E,
-        christoffelCurvCoeffAt (I := I) cov x₀ i k j m *
+        Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ i k j m *
           alpha (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ m x₀) := by
   classical
   let frame := coordinateFrameAt (I := I) x₀
@@ -327,7 +326,7 @@ theorem eval_eq_christoffelCurvCoord
           (frame i) (frame k) (frame j)) x₀) := by
           rw [hcurv_smooth]
     _ = ∑ m : CoordinateIdx (𝕜 := Real) E,
-        christoffelCurvCoeffAt (I := I) cov x₀ i k j m *
+        Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ i k j m *
           alpha (fun _ : Fin 1 => frame m x₀) := by
           rw [hcurv_raw]
           simp [cotangentToDual_apply, map_sum, frame]
@@ -340,7 +339,7 @@ theorem coord_expand
     (Rm13 : Tensor13Section (I := I) (M := M))
     (x₀ : M)
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x₀)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x₀)
     (hRm : rm13RealizesConnection (I := I) cov Rm13)
     (hcurv : ConnectionCurvatureCoordAt (I := I) cov x₀)
     (X Y Z : TangentSpace I x₀) :
@@ -350,7 +349,7 @@ theorem coord_expand
           (coordinateFrameAtToBasis (I := I) x₀).repr
             (vec3 X Y Z q) (r q)) *
           (∑ m : CoordinateIdx (𝕜 := Real) E,
-            christoffelCurvCoeffAt (I := I) cov x₀ (r 0) (r 1) (r 2) m *
+            Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ (r 0) (r 1) (r 2) m *
               alpha (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ m x₀)) := by
   classical
   let basis := coordinateFrameAtToBasis (I := I) x₀
@@ -366,14 +365,14 @@ theorem coord_expand
           rw [hslot]
     _ = ∑ r : Fin 3 -> CoordinateIdx (𝕜 := Real) E,
         Rm13 x₀ alpha (fun q : Fin 3 => g q (r q)) := by
-          rw [Tensor0SSpace.map_sum (Rm13 x₀ alpha) g]
+          rw [TensorField.Tensor0SSpace.map_sum (Rm13 x₀ alpha) g]
     _ =
       ∑ r : Fin 3 -> CoordinateIdx (𝕜 := Real) E,
         (∏ q : Fin 3,
           (coordinateFrameAtToBasis (I := I) x₀).repr
             (vec3 X Y Z q) (r q)) *
           (∑ m : CoordinateIdx (𝕜 := Real) E,
-            christoffelCurvCoeffAt (I := I) cov x₀ (r 0) (r 1) (r 2) m *
+            Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ (r 0) (r 1) (r 2) m *
               alpha (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ m x₀)) := by
           refine Finset.sum_congr rfl fun r _ => ?_
           have hsmul :
@@ -390,7 +389,7 @@ theorem coord_expand
           have hbasisEval :
               Rm13 x₀ alpha (fun q : Fin 3 => basis (r q)) =
                 ∑ m : CoordinateIdx (𝕜 := Real) E,
-                  christoffelCurvCoeffAt (I := I) cov x₀ (r 0) (r 1) (r 2) m *
+                  Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ (r 0) (r 1) (r 2) m *
                     alpha (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ m x₀) := by
             rw [hbasisSlots]
             simpa [basis, coordinateFrameAt_toBasis_apply] using
@@ -440,17 +439,17 @@ theorem ricciFromRm13At_coordFrame_eq_christoffelRicciCoeffAt
       simpa [coordinateFrameAt_toBasis_apply, Finsupp.single_apply, hma] using hb
   have hsum :
       (∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
             ((coordinateFrameAtToBasis (I := I) x₀).repr
               (coordinateFrameAt (I := I) x₀ m x₀)) a) =
-        christoffelCurvCoeffAt (I := I) cov x₀ a i j a := by
+        Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ a i j a := by
     rw [show
         (∑ m : CoordinateIdx (𝕜 := Real) E,
-            christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
+            Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
               ((coordinateFrameAtToBasis (I := I) x₀).repr
                 (coordinateFrameAt (I := I) x₀ m x₀)) a) =
           ∑ m : CoordinateIdx (𝕜 := Real) E,
-            (if m = a then christoffelCurvCoeffAt (I := I) cov x₀ a i j a
+            (if m = a then Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ a i j a
               else 0) by
       refine Finset.sum_congr rfl fun m _ => ?_
       rw [hcoord m]
@@ -463,19 +462,19 @@ theorem ricciFromRm13At_coordFrame_eq_christoffelRicciCoeffAt
       ((Rm13 x₀) (dualToCotangent (I := I) (basis.coord a)))
           (vec3 (basis a) (basis i) (basis j)) =
         ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
             ((coordinateFrameAtToBasis (I := I) x₀).repr
               (coordinateFrameAt (I := I) x₀ m x₀)) a := by
     calc
       ((Rm13 x₀) (dualToCotangent (I := I) (basis.coord a)))
           (vec3 (basis a) (basis i) (basis j)) =
         ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
             (dualToCotangent (I := I) (basis.coord a))
               (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ m x₀) := by
         simpa [basis, coordinateFrameAt_toBasis_apply] using h
       _ = ∑ m : CoordinateIdx (𝕜 := Real) E,
-          christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
+          Connection.Coordinates.christoffelCurvCoeffAt (I := I) cov x₀ a i j m *
             ((coordinateFrameAtToBasis (I := I) x₀).repr
               (coordinateFrameAt (I := I) x₀ m x₀)) a := by
         refine Finset.sum_congr rfl (fun m _ => ?_)

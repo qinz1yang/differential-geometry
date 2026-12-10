@@ -14,10 +14,8 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold Topology ContDiff
@@ -30,7 +28,7 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -38,7 +36,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lCut_null_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
@@ -75,10 +73,8 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
@@ -86,7 +82,7 @@ open scoped ContDiff ENNReal Manifold Topology
 namespace DifferentialGeometry.RicciFlow
 
 private theorem exists_larger_regular_slab
-    (D : RealTimeInterval) (T tau : ℝ) (htau : 0 < tau)
+    (D : Analysis.TimeInterval.RealTimeInterval) (T tau : ℝ) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     ∃ rho : ℝ, tau < rho ∧ Icc (T - rho) T ⊆ D.regular := by
   have hleft : T - tau ∈ D.regular :=
@@ -107,12 +103,12 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lMin_slab_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (K T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x y : M) (tau : ℝ) (htau : 0 < tau)
@@ -133,7 +129,7 @@ theorem exists_lMin_slab_of_rm
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
     have hxy : Manifold.riemannianEDist I x y < (⊤ : ENNReal) :=
       lt_of_le_of_ne le_top
-        (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+        (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
           (I := I) x y)
     obtain ⟨p, hp, _hlen⟩ :=
       Manifold.exists_path_isContMDiffWithSittingInstants_of_riemannianEDist_lt
@@ -153,7 +149,7 @@ theorem exists_lMin_slab_of_rm
     x y alpha halpha ha0 hat
 
 theorem lExp_inj_image_eq_compl_cut_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
@@ -203,7 +199,7 @@ theorem lExp_inj_image_eq_compl_cut_of_rm
     exact ⟨(Z : E), hZinj, hZy⟩
 
 theorem exists_lExpPartial_full_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)

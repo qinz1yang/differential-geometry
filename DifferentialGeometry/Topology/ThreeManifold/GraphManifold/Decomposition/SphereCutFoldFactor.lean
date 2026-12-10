@@ -15,8 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -102,7 +101,7 @@ end Sign
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 theorem coreFold_oriented' {q : X.Q.Carrier}
@@ -179,7 +178,7 @@ end SphereCutCapped
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier] {S : SphereSeam W}
-  {E : BoundaryTori W 0} (X : SphereCutCapped W S E)
+  {E : Geometrization.GraphPresentation.BoundaryTori W 0} (X : SphereCutCapped W S E)
 
 abbrev targetModel : ConnectedClosedOrientedManifold.{u} 3 :=
   boundaryEmptyClosedModel W X.boundary_eq_empty

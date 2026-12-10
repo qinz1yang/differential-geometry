@@ -11,11 +11,11 @@ noncomputable section
 open MeasureTheory
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Integral.DivergenceTheorem
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -54,4 +54,4 @@ theorem integral_normGradSqFun_eq_integral_neg_laplacian_mul
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun x => by ring
 
-end DifferentialGeometry.Integral.DivergenceTheorem
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green

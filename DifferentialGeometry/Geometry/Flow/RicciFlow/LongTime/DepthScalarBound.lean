@@ -9,35 +9,36 @@ set_option autoImplicit false
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem scalar_le_of_isRmBounded {K₁ Qb : ℝ} (H : ObservedHistory.{u})
     {a a₁ σ : Icc (0 : ℝ) H.horizon} (haσ : a ≤ σ) (ha₁σ : a₁ ≤ σ) {R : ℝ} (hR : 0 < R)
     (hK₁ : 9 * K₁ ≤ 2 * Qb) (hK₁0 : 0 ≤ K₁) {z : (H.stageAt σ).Carrier}
-    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
-    (A₁ : BackwardPointTrace H (H.activeStage a₁) (H.activeStage σ) (H.activeStage_mono ha₁σ) z)
+    (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
+    (A₁ : Surgery.Topology.BackwardPointTrace H (H.activeStage a₁) (H.activeStage σ) (H.activeStage_mono ha₁σ) z)
     (hA₁ : A₁.isRmBoundedBy (hat := ha₁σ) (K₁ * R))
     (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hva : a₁ ≤ v) (hvσ : v ≤ σ) :
     metricScalarAt (H.stageMetric (H.activeStage v) v)
       (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvσ)) ≤
       2 * (Qb * R) := by
-  have hpt := BackwardPointTrace.point_unique
+  have hpt := Surgery.Topology.BackwardPointTrace.point_unique
     (A.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvσ))
     (A₁.restrictFirst (H.activeStage_mono hva) (H.activeStage_mono hvσ))
     (H.activeStage v) le_rfl (H.activeStage_mono hvσ)
   have hnorm := hA₁.1 v hva hvσ
   have hsc := scalar_abs_le_rm (H.stageMetric (H.activeStage v) v)
     (A₁.point (H.activeStage v) (H.activeStage_mono hva) (H.activeStage_mono hvσ))
-  have hfin : (Module.finrank ℝ (TangentSpace ThreeModel
+  have hfin : (Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (A₁.point (H.activeStage v) (H.activeStage_mono hva) (H.activeStage_mono hvσ))) : ℝ) =
       3 := by
-    change ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3
-    simp [ThreeSpace]
+    change ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℕ) : ℝ) = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hsq : Real.sqrt (normSq0S (H.stageMetric (H.activeStage v) v)
       (A₁.point (H.activeStage v) (H.activeStage_mono hva) (H.activeStage_mono hvσ)) 4
       (metricRm04At (H.stageMetric (H.activeStage v) v)
@@ -55,7 +56,7 @@ theorem scalar_le_of_isRmBounded {K₁ Qb : ℝ} (H : ObservedHistory.{u})
 theorem hscalC_of_traced_anchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M K₁ Qb Tx : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed a a₁ σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (hσT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (H.stageAt σ).Carrier) {R : ℝ} (L : ℝ) (hR : 0 < R)
     (hL0 : 0 ≤ L)
@@ -76,9 +77,9 @@ theorem hscalC_of_traced_anchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M K�
     (haS : aSeed ≤ a) (haa₁ : a ≤ a₁) (ha₁σ : a₁ ≤ σ)
     (haL : (σ : ℝ) - L ^ 2 / R ≤ a) (hdepth : (a₁ : ℝ) - a ≤ Tx / R)
     {z : (H.stageAt σ).Carrier}
-    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage σ)
+    (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage σ)
       (H.activeStage_mono (haa₁.trans ha₁σ)) z)
-    (A₁ : BackwardPointTrace H (H.activeStage a₁) (H.activeStage σ) (H.activeStage_mono ha₁σ) z)
+    (A₁ : Surgery.Topology.BackwardPointTrace H (H.activeStage a₁) (H.activeStage σ) (H.activeStage_mono ha₁σ) z)
     (hA₁ : A₁.isRmBoundedBy (hat := ha₁σ) (K₁ * R))
     (hanc : metricScalarAt (H.stageMetric (H.activeStage a₁) a₁)
       (A.point (H.activeStage a₁) (H.activeStage_mono haa₁) (H.activeStage_mono ha₁σ)) ≤ M * R) :
@@ -115,4 +116,4 @@ theorem hscalC_of_traced_anchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M K�
       refine hg.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
       exact div_le_div_of_nonneg_right (by linarith) hsR.le
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

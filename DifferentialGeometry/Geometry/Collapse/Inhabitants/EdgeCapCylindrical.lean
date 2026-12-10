@@ -61,13 +61,9 @@ import all Mathlib.Topology.Separation.Regular
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff InnerProductSpace
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 local instance capPlaneDimensionFact : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
 
@@ -177,7 +173,7 @@ theorem capAngle_round_pullback (q : AddCircle (1 : ℝ))
   have hflat := AddCircle.flatMetric_inner_mfderiv_coe t ar br
   exact hl.trans (congrArg (fun r : ℝ => (2 * Real.pi) ^ 2 * r) hflat.symm)
 
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck
 theorem cap_plane_polar_inner {e : E2} (he : ‖e‖ = 1) {v w : E2}
     (hv : ⟪e, v⟫_ℝ = 0) (hw : ⟪e, w⟫_ℝ = 0) {r : ℝ} (hr : 0 < r) (s t : ℝ) :
     surfaceMetric.inner (r • e) (s • e + r • v) (t • e + r • w) =
@@ -339,4 +335,4 @@ theorem capPolarPartial_selected_metric (q : AddCircle (1 : ℝ) × ℝ)
   rw [Real.inner_apply]
   exact h.trans (add_comm _ _)
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

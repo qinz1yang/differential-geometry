@@ -10,8 +10,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle Manifold Filter Set
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
+open _root_.Bundle Manifold Filter Set
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -19,9 +19,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem exists_tensor_bump_extension (U : TopologicalSpace.Opens M) (r : ℕ)
-    (A : Tensor0SField (I := I) (M := U) (n := ∞) r)
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := U) (n := ∞) r)
     (χ : M → ℝ) (hχ : ContMDiff I 𝓘(ℝ) ∞ χ) (hsupp : tsupport χ ⊆ (U : Set M)) :
-    ∃ B : Tensor0SField (I := I) (M := M) (n := ∞) r,
+    ∃ B : Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) r,
       (∀ x : M, ∀ hx : x ∈ U, ∀ v : Fin r → TangentSpace I x,
         B x v = χ x * A ⟨x, hx⟩ v) ∧
       ∀ x : M, x ∉ U → B x = 0 := by

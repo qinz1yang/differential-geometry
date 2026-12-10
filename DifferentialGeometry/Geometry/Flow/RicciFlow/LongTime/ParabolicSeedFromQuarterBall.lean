@@ -6,17 +6,16 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallS
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+   DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -42,7 +41,7 @@ private theorem seed_bound_O42 {α σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r) (h : 
 
 theorem exists_parabolic_seed_of_traced_family {w : ℝ} (hw : 0 < w) :
     ∃ τ₀ α c c₁ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < α ∧ 0 < c ∧ c ≤ τ₀ ∧ 0 < c₁ ∧
-      ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
+      ∀ (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
         (r0 K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
@@ -61,14 +60,14 @@ theorem exists_parabolic_seed_of_traced_family {w : ℝ} (hw : 0 < w) :
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
             SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
           (top : ℝ) - c * r0 ^ 2 ≤ v →
           hasSmallParabolicCurvature H v
             (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
             (α * r0) ∧
           ENNReal.ofReal (c₁ * (α * r0) ^ 3) ≤
-            Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
               (α * r0) := by
   obtain ⟨τ₀, K₀, hτ₀, hτ₀1, hK₀, hkl⟩ := quarter_ball_scalar_and_volume_bound.{u} w hw

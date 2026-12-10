@@ -12,9 +12,9 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.Algebra.Group
 open scoped Topology ContinuousMap unitInterval
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 namespace SeifertBlock
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_finite_fundamentalGroup_of_closed_three_cones (hclosed : d.ports = 0)
@@ -61,8 +61,8 @@ end SeifertBlock
 
 set_option backward.isDefEq.respectTransparency false in
 theorem closedTriangle_finite_fundamentalGroup
-    (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
-    (B : SeifertBlock (NoCuts.carrier Q) d) (hclosed : d.ports = 0)
+    (Q : ConnectedClosedOrientedManifold.{u} 3) (d : Seifert.Data.SeifertData)
+    (B : SeifertBlock (Geometrization.carrier Q) d) (hclosed : d.ports = 0)
     (hcones : d.cones.length = 3) (hchi : 0 < d.orbChi) :
     Finite (FundamentalGroup Q.Carrier (chosenPoint Q)) := by
   obtain ⟨p, hp⟩ := B.exists_finite_fundamentalGroup_of_closed_three_cones hclosed hcones hchi
@@ -71,4 +71,4 @@ theorem closedTriangle_finite_fundamentalGroup
   exact Finite.of_surjective (fundamentalGroupChangeBasepoint γ)
     (fundamentalGroupChangeBasepoint γ).surjective
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

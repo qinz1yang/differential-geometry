@@ -11,9 +11,8 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-open Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
@@ -129,11 +128,11 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment_lower
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hn : h.inner x N N = ‖c‖ ^ 2 := bivectorNormalAt_inner_self h x B hB c
   have hg0 : 0 ≤ g.inner x N N := metric_inner_self_nonneg g x N
-  have heq : MetricUniformEquivalentOn {x} g h 2 :=
+  have heq : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn {x} g h 2 :=
     metricUniformEquivalentOn_of_metricDerivNorm_le_half {x} g h (by
       simpa using (hsmall 0 (by norm_num)).trans hε)
   have hg : g.inner x N N ≤ 2 * ‖c‖ ^ 2 := by
-    simpa only [hn] using ((metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
+    simpa only [hn] using ((Convergence.CovariantDerivative.metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
   have hH : |hessFun h u x N N| ≤ 24 * ε * ‖c‖ ^ 2 := by
     have hb := abs_hessFun_sub_le_of_small_metric_derivatives g h u hu x ε hε hsmall N N
     rw [hparallel, sub_zero, hunit, Real.sqrt_one, mul_one, mul_assoc,

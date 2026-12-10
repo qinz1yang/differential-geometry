@@ -14,12 +14,11 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.CheegerGromovCompactness
+open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -33,7 +32,7 @@ omit [CompleteSpace E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space
 private theorem nativeFrame_chart_expansion (x₀ : M) {x : M}
     (hx : x ∈ coordinateFrameSet (I := I) x₀) (i : CoordinateIdx (𝕜 := ℝ) E) :
     coordinateFrameAt (I := I) x₀ i x = ∑ j : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((Module.finBasis ℝ E) i) j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((Module.finBasis ℝ E) i) j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x := by
   let e := trivializationAt E (TangentSpace I) x₀
   have he : coordinateFrameAt (I := I) x₀ i x = e.symmL ℝ x ((Module.finBasis ℝ E) i) := by
     change e.localFrame (Module.finBasis ℝ E) i x = _
@@ -42,7 +41,7 @@ private theorem nativeFrame_chart_expansion (x₀ : M) {x : M}
     rw [Module.Basis.map_apply, e.symmL_apply hx]
     rfl
   rw [he]
-  conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr ((Module.finBasis ℝ E) i), map_sum]
+  conv_lhs => rw [← (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr ((Module.finBasis ℝ E) i), map_sum]
   exact Finset.sum_congr rfl fun j _ => by rw [map_smul]; rfl
 
 omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
@@ -50,25 +49,25 @@ theorem contDiffOn_metricFrameComponents
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∀ (x₀ : M) (idx : Fin 2 → CoordinateIdx (𝕜 := ℝ) E),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => frameComp0S (metricTensorField (g p.1))
+        (fun p : ℝ × M => frameComp0S (MetricCompatibility.Tensor.metricTensorField (g p.1))
           (coordinateFrameAt (I := I) x₀) p.2 idx)
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
   classical
   intro x₀ idx
   let c := fun (i : CoordinateIdx (𝕜 := ℝ) E) j =>
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((Module.finBasis ℝ E) i) j
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((Module.finBasis ℝ E) i) j
   have hs : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (c (idx 0) i * c (idx 1) j) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (c (idx 0) i * c (idx 1) j) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
     intro p hp
     exact ContMDiffWithinAt.sum fun i _ => ContMDiffWithinAt.sum fun j _ =>
       contMDiffWithinAt_const.mul (((hgram x₀ i j).mono
-        (prod_mono subset_rfl (fun _ hx => chartLeviCivitaGoodSet_mem_baseSet hx))) p hp)
+        (_root_.Set.prod_mono subset_rfl (fun _ hx => chartLeviCivitaGoodSet_mem_baseSet hx))) p hp)
   apply hs.congr
   intro p hp
   change (g p.1).inner p.2 (coordinateFrameAt (I := I) x₀ (idx 0) p.2)
@@ -82,35 +81,35 @@ theorem contDiffOn_metricFrameComponents
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  change c (idx 1) j * (c (idx 0) i * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j) = _
+  change c (idx 1) j * (c (idx 0) i * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j) = _
   ring
 omit [NeZero (Module.finrank ℝ E)] in
 theorem contDiffOn_metricCovDerivNorm
     (g : ℝ → SmoothRiemannianMetric I M) (gRef : SmoothRiemannianMetric I M) (J : Set ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) (a : ℕ) :
     (∀ (x₀ : M) (idx : Fin 2 → CoordinateIdx (𝕜 := ℝ) E),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => frameComp0S (metricTensorField (g p.1))
+        (fun p : ℝ × M => frameComp0S (MetricCompatibility.Tensor.metricTensorField (g p.1))
           (coordinateFrameAt (I := I) x₀) p.2 idx)
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀)) ∧
     (∀ (x₀ : M) (n : Fin (2 + a) → CoordinateIdx (𝕜 := ℝ) E),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => iterCov gRef 2 (metricTensorField (g p.1)) a p.2
+        (fun p : ℝ × M => iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField (g p.1)) a p.2
           (frameTuple (coordinateFrameAt (I := I) x₀) p.2 n))
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀)) ∧
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => normSq0S gRef p.2 (2 + a)
-        (iterCov gRef 2 (metricTensorField (g p.1)) a p.2)) (J ×ˢ (univ : Set M)) ∧
-    ContinuousOn (fun p : ℝ × M => metricCovDerivNorm a (g p.1) gRef p.2)
+        (iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField (g p.1)) a p.2)) (J ×ˢ (univ : Set M)) ∧
+    ContinuousOn (fun p : ℝ × M => Bounds.metricCovDerivNorm a (g p.1) gRef p.2)
       (J ×ˢ (univ : Set M)) := by
   classical
   have hframe := contDiffOn_metricFrameComponents g J hgram
   have hcomp : ∀ (x₀ : M) (n : Fin (2 + a) → CoordinateIdx (𝕜 := ℝ) E),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => iterCov gRef 2 (metricTensorField (g p.1)) a p.2
+        (fun p : ℝ × M => iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField (g p.1)) a p.2
           (frameTuple (coordinateFrameAt (I := I) x₀) p.2 n))
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
     intro x₀ n
@@ -119,29 +118,29 @@ theorem contDiffOn_metricCovDerivNorm
     have hc := Convergence.iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
       (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
       (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
-      (fun _ x => christoffelSymbolInFrame (leviCivitaConnection gRef)
+      (fun _ x => Connection.christoffelSymbolInFrame (leviCivitaConnection gRef)
         (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
-      (fun t => frameComp0S (metricTensorField (g t)) (coordinateFrameAt (I := I) x₀))
+      (fun t => frameComp0S (MetricCompatibility.Tensor.metricTensorField (g t)) (coordinateFrameAt (I := I) x₀))
       (fun i j k => (connectionComponents_contMDiffOn (fun _ => gRef) univ
         (fun x₀ i j =>
-  (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn gRef x₀ i j).comp
-    contMDiffOn_snd (fun _ hp => hp.2)) uniqueDiffOn_univ x₀ i j k).mono (prod_mono (subset_univ J) subset_rfl))
+  (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn gRef x₀ i j).comp
+    contMDiffOn_snd (fun _ hp => hp.2)) uniqueDiffOn_univ x₀ i j k).mono (_root_.Set.prod_mono (subset_univ J) subset_rfl))
       (hframe x₀) a n
     apply hc.congr
     intro p hp
-    exact (Convergence.iterCovComp_eq_iterCov gRef (metricTensorField (g p.1)) (coordinateFrameAt (I := I) x₀)
+    exact (Convergence.iterCovComp_eq_iterCov gRef (MetricCompatibility.Tensor.metricTensorField (g p.1)) (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀) (coordinateFrameSet_open (I := I) x₀)
       a (hsub hp.2) n).symm
   have hnorm : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => normSq0S gRef p.2 (2 + a)
-        (iterCov gRef 2 (metricTensorField (g p.1)) a p.2)) (J ×ˢ (univ : Set M)) := by
+        (iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField (g p.1)) a p.2)) (J ×ˢ (univ : Set M)) := by
     intro p hp
     let u := chartLeviCivitaGoodSet (I := I) p.2
     let frame := coordinateFrameAt (I := I) p.2
     let inv := fun q : ℝ × M => fun i j : CoordinateIdx (𝕜 := ℝ) E =>
-      inverseMetricFlatModelInChartComponent gRef p.2 i j (extChartAt I p.2 q.2)
+      MetricCompatibility.inverseMetricFlatModelInChartComponent gRef p.2 i j (extChartAt I p.2 q.2)
     let comp := fun q : ℝ × M => fun n : Fin (2 + a) → CoordinateIdx (𝕜 := ℝ) E =>
-      iterCov gRef 2 (metricTensorField (g q.1)) a q.2 (frameTuple frame q.2 n)
+      iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField (g q.1)) a q.2 (frameTuple frame q.2 n)
     have hs : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun q : ℝ × M => ∑ ns : Fin (2 + a) → CoordinateIdx (𝕜 := ℝ) E,
           ∑ ms : Fin (2 + a) → CoordinateIdx (𝕜 := ℝ) E,
@@ -150,19 +149,19 @@ theorem contDiffOn_metricCovDerivNorm
       refine ContMDiffWithinAt.sum fun ns _ => ContMDiffWithinAt.sum fun ms _ => ?_
       exact ((ContMDiffWithinAt.prod fun i _ =>
         ((inverseComponents_contMDiffOn (fun _ => gRef) univ (fun x₀ i j =>
-  (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn gRef x₀ i j).comp
+  (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn gRef x₀ i j).comp
     contMDiffOn_snd (fun _ hp => hp.2))
-          p.2 (ns i) (ms i)).mono (prod_mono (subset_univ J) subset_rfl)) q hq).mul
+          p.2 (ns i) (ms i)).mono (_root_.Set.prod_mono (subset_univ J) subset_rfl)) q hq).mul
           (hcomp p.2 ns q hq)).mul
           (hcomp p.2 ms q hq)
     have hn : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun q : ℝ × M => normSq0S gRef q.2 (2 + a)
-          (iterCov gRef 2 (metricTensorField (g q.1)) a q.2)) (J ×ˢ u) := by
+          (iterCov gRef 2 (MetricCompatibility.Tensor.metricTensorField (g q.1)) a q.2)) (J ×ˢ u) := by
       apply hs.congr
       intro q hq
       have hx := chartLeviCivitaGoodSet_mem_baseSet hq.2
       rw [normSq0S_eq_coord gRef q.2 (2 + a) (coordinateFrameAtBasis (I := I) p.2 hx)
-        (inv q) (gInvBasisAt gRef p.2 hx)]
+        (inv q) (MetricCompatibility.gInvBasisAt gRef p.2 hx)]
       have hb (slots : Fin (2 + a) → CoordinateIdx (𝕜 := ℝ) E) :
           (fun j => coordinateFrameAtBasis (I := I) p.2 hx (slots j)) = frameTuple frame q.2 slots := by
         funext j
@@ -175,18 +174,18 @@ theorem contDiffOn_metricCovDerivNorm
       ((chartLeviCivitaGoodSet_isOpen (I := I) p.2).preimage continuous_snd).mem_nhds hx
     filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds hu] with q hq hqu
     exact ⟨hq.1, hqu⟩
-  have hcont : ContinuousOn (fun p : ℝ × M => metricCovDerivNorm a (g p.1) gRef p.2)
+  have hcont : ContinuousOn (fun p : ℝ × M => Bounds.metricCovDerivNorm a (g p.1) gRef p.2)
       (J ×ˢ (univ : Set M)) := by
     have hc := hnorm.continuousOn.sqrt
     apply hc.congr
     intro p _
-    obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gRef p.2
-    have hinv : MetricInverseInBasis gRef p.2 basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I p.2)))) := by
-      have hh := metricInverseInBasis_of_orthonormal gRef basis hON
+    obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gRef p.2
+    have hinv : TensorInner.Cotangent.MetricInverseInBasis gRef p.2 basis
+        (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I p.2)))) := by
+      have hh := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal gRef basis hON
       intro i j
-      simpa [identityInvMetric, diagonalInvMetric] using hh i j
-    exact metricCovDerivNorm_eq_iterCov (g p.1) gRef a basis hinv
+      simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using hh i j
+    exact Convergence.DerivativeNorm.metricCovDerivNorm_eq_iterCov (g p.1) gRef a basis hinv
   exact ⟨hframe, hcomp, hnorm, hcont⟩
 
 
@@ -196,33 +195,33 @@ private theorem rm04_coord_eq
     (idx : Fin 4 → Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) x₀) :
     DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) g x
-        (fun k : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) x)
+        (fun k : Fin 4 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx k) x)
       = ∑ l : Fin (Module.finrank ℝ E),
           chartRiemannTensor (I := I) g x₀ (idx 2) (idx 0) (idx 1) l (extChartAt I x₀ x) *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x (idx 3) l := by
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x₀ x (idx 3) l := by
   let := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   have hcov := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
   have hchart := riemannOp_chartBasisVec_alpha_eq (I := I) g x₀ (idx 2) (idx 0) (idx 1) hx
-  have hvec : (fun k : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) x)
+  have hvec : (fun k : Fin 4 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx k) x)
       = DifferentialGeometry.Geometry.Curvature.vec4
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 0) x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 1) x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 2) x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 3) x) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx 0) x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx 1) x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx 2) x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx 3) x) := by
     funext k; fin_cases k <;> rfl
   rw [hvec, metricRm04At_eq_riemannCurvature04At,
     CovariantDerivative.riemannCurvature04At_apply_const,
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := hcov),
     hchart, map_sum]
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [map_smul, smul_eq_mul, ← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [map_smul, smul_eq_mul, ← DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem contDiffOn_riemannCovDerivNorm
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) (a : ℕ) :
     (∀ (x₀ : M) (idx : Fin 4 → CoordinateIdx (𝕜 := ℝ) E),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -232,7 +231,7 @@ theorem contDiffOn_riemannCovDerivNorm
     (∀ (x₀ : M) (idx : Fin 4 → Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => metricRm04 (g p.1) p.2
-          (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx q) p.2))
+          (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx q) p.2))
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀)) ∧
     (∀ (x₀ : M) (n : Fin (4 + a) → CoordinateIdx (𝕜 := ℝ) E),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -246,12 +245,12 @@ theorem contDiffOn_riemannCovDerivNorm
   have hchart : ∀ (x₀ : M) (idx : Fin 4 → Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => metricRm04 (g p.1) p.2
-          (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx q) p.2))
+          (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (idx q) p.2))
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
     intro x₀ idx
     have hs : ContDiffOn ℝ ∞ (fun p : ℝ × E => ∑ l : Fin (Module.finrank ℝ E),
         chartRiemannTensor (g p.1) x₀ (idx 2) (idx 0) (idx 1) l p.2 *
-          chartGramOnE (g p.1) x₀ (idx 3) l p.2)
+          Coordinates.chartGramOnE (g p.1) x₀ (idx 3) l p.2)
         (J ×ˢ interior (extChartAt I x₀).target) :=
       ContDiffOn.sum fun l _ =>
         (chartRiemann_contDiffOn g J hJ hgram x₀ (idx 2) (idx 0) (idx 1) l).mul
@@ -262,7 +261,7 @@ theorem contDiffOn_riemannCovDerivNorm
     apply Finset.sum_congr rfl
     intro l _
     congr 1
-    rw [chartGramOnE_def, (extChartAt I x₀).left_inv
+    rw [Coordinates.chartGramOnE_def, (extChartAt I x₀).left_inv
       (chartLeviCivitaGoodSet_mem_extChartAt_source hp.2)]
   have hcomponents : ∀ (x₀ : M) (idx : Fin 4 → CoordinateIdx (𝕜 := ℝ) E),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -271,11 +270,11 @@ theorem contDiffOn_riemannCovDerivNorm
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
     intro x₀ idx
     let c := fun (i : CoordinateIdx (𝕜 := ℝ) E) j =>
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((Module.finBasis ℝ E) i) j
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((Module.finBasis ℝ E) i) j
     have hs : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => ∑ slots : Fin 4 → Fin (Module.finrank ℝ E),
           (∏ q : Fin 4, c (idx q) (slots q)) *
-            metricRm04 (g p.1) p.2 (fun q => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (slots q) p.2))
+            metricRm04 (g p.1) p.2 (fun q => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (slots q) p.2))
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
       intro p hp
       exact ContMDiffWithinAt.sum fun slots _ => contMDiffWithinAt_const.mul
@@ -286,13 +285,13 @@ theorem contDiffOn_riemannCovDerivNorm
     change A (fun q => coordinateFrameAt (I := I) x₀ (idx q) p.2) = _
     calc
       A (fun q => coordinateFrameAt (I := I) x₀ (idx q) p.2) =
-          A (fun q => ∑ j : Fin (Module.finrank ℝ E), c (idx q) j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j p.2) := by
+          A (fun q => ∑ j : Fin (Module.finrank ℝ E), c (idx q) j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j p.2) := by
         congr 1
         funext q
         exact nativeFrame_chart_expansion x₀ (chartLeviCivitaGoodSet_mem_baseSet hp.2) (idx q)
       _ = ∑ slots : Fin 4 → Fin (Module.finrank ℝ E),
-          A (fun q => c (idx q) (slots q) • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (slots q) p.2) :=
-        A.map_sum fun q j => c (idx q) j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j p.2
+          A (fun q => c (idx q) (slots q) • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (slots q) p.2) :=
+        A.map_sum fun q j => c (idx q) j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j p.2
       _ = _ := by
         apply Finset.sum_congr rfl
         intro slots _
@@ -308,7 +307,7 @@ theorem contDiffOn_riemannCovDerivNorm
     have hc := Convergence.iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
       (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
       (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
-      (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
+      (fun t x => Connection.christoffelSymbolInFrame (leviCivitaConnection (g t))
         (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
       (fun t => frameComp0S (metricRm04 (g t)) (coordinateFrameAt (I := I) x₀))
       (fun i j k => connectionComponents_contMDiffOn g J hgram hJ x₀ i j k)
@@ -325,7 +324,7 @@ theorem contDiffOn_riemannCovDerivNorm
     let u := chartLeviCivitaGoodSet (I := I) p.2
     let frame := coordinateFrameAt (I := I) p.2
     let inv := fun q : ℝ × M => fun i j : CoordinateIdx (𝕜 := ℝ) E =>
-      inverseMetricFlatModelInChartComponent (g q.1) p.2 i j (extChartAt I p.2 q.2)
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (g q.1) p.2 i j (extChartAt I p.2 q.2)
     let comp := fun q : ℝ × M => fun n : Fin (4 + a) → CoordinateIdx (𝕜 := ℝ) E =>
       iterCov (g q.1) 4 (metricRm04 (g q.1)) a q.2 (frameTuple frame q.2 n)
     have hs : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -345,7 +344,7 @@ theorem contDiffOn_riemannCovDerivNorm
       intro q hq
       have hx := chartLeviCivitaGoodSet_mem_baseSet hq.2
       rw [normSq0S_eq_coord (g q.1) q.2 (4 + a) (coordinateFrameAtBasis (I := I) p.2 hx)
-        (inv q) (gInvBasisAt (g q.1) p.2 hx)]
+        (inv q) (MetricCompatibility.gInvBasisAt (g q.1) p.2 hx)]
       have hb (slots : Fin (4 + a) → CoordinateIdx (𝕜 := ℝ) E) :
           (fun j => coordinateFrameAtBasis (I := I) p.2 hx (slots j)) = frameTuple frame q.2 slots := by
         funext j

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Metric Set
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X : Type*} [MetricSpace X] {p q : X} {o δ r : ℝ}
 
@@ -81,4 +81,4 @@ theorem exists_equal_radius_line_lifts (f : KleinerLottApprox p o δ)
   · exact (min_le_left _ _).trans_lt (by linarith)
   · linarith
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

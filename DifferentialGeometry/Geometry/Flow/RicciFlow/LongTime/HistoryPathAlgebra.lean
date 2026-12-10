@@ -10,7 +10,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -36,7 +36,7 @@ theorem pathBudget_antitone {B r t v w : ℝ} (hB : 0 ≤ B) (hr : 0 ≤ r) (hvw
   apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
   nlinarith [mul_nonneg hB (sub_nonneg.mpr hvw)]
 
-theorem activeStage_on_event (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem activeStage_on_event (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
     (v : Icc (0 : ℝ) H.horizon) (hv : v.val ∈ Ico (H.time i.castSucc) (H.time i.succ)) :
     H.activeStage v = i.castSucc := by
   apply H.activeStage_eq_of_maximal v i.castSucc hv.1
@@ -45,13 +45,13 @@ theorem activeStage_on_event (H : ObservedHistory.{u}) (i : Fin H.eventCount)
   have hij : i.succ ≤ j := Fin.castSucc_lt_iff_succ_le.mp (lt_of_not_ge hn)
   exact (not_le_of_gt hv.2) ((H.time_strictMono.monotone hij).trans hj)
 
-theorem time_lt_of_activeStage_lt (H : ObservedHistory.{u})
+theorem time_lt_of_activeStage_lt (H : EventData.ObservedHistory.{u})
     (v : Icc (0 : ℝ) H.horizon) (j : Fin (H.eventCount + 1)) (hj : H.activeStage v < j) :
     v.val < H.time j := by
   by_contra h
   exact (not_le_of_gt hj) (H.le_activeStage v j (le_of_not_gt h))
 
-theorem prepend_point_tail (H : ObservedHistory.{u}) {i : Fin H.eventCount}
+theorem prepend_point_tail (H : EventData.ObservedHistory.{u}) {i : Fin H.eventCount}
     {last : Fin (H.eventCount + 1)} {hle : i.succ ≤ last} {x : (H.stage last).Carrier}
     (A : BackwardPointTrace H i.succ last hle x) (p : (H.stage i.castSucc).Carrier)
     (hc : (H.event i).RegularCrossing p (A.point i.succ le_rfl hle))
@@ -60,7 +60,7 @@ theorem prepend_point_tail (H : ObservedHistory.{u}) {i : Fin H.eventCount}
   have hne : j ≠ i.castSucc := ne_of_gt (i.castSucc_lt_succ.trans_le hj)
   simp only [BackwardPointTrace.prepend, dite_eq_right hne]
 
-theorem seed_ball_bound_at_stage (H : ObservedHistory.{u})
+theorem seed_ball_bound_at_stage (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y : (H.stageAt t).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
     {r B : ℝ}

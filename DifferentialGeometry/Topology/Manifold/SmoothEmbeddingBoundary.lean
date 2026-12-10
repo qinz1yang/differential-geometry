@@ -73,7 +73,7 @@ theorem isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective {f : M → N} {x : 
       rfl⟩
   have hevent := eventually_isInvertible_fderiv hV hcxV hK hinvK
   obtain ⟨W, hWsub, hW, hcxW⟩ := mem_nhds_iff.mp (inter_mem hevent (hV.mem_nhds hcxV))
-  exact DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_of_coordinates c d hW hxc hcxW
+  exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_of_coordinates c d hW hxc hcxW
     (fun w hw => (hWsub hw).2.2) (hK.mono fun w hw => (hWsub hw).2)
     (fun w hw => (hWsub hw).1)
 

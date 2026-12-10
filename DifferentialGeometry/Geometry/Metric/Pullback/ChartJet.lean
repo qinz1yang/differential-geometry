@@ -106,18 +106,18 @@ theorem contDiffOn_chartMetricBilin_target (g : SmoothRiemannianMetric I M) (a :
   intro w
   have hEq (z : E) : chartMetricBilin g a z v w =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        Operator.chartGramOnE g a i j z * Riemannian.Geodesic.chartCoord (E := E) i v *
-          Riemannian.Geodesic.chartCoord (E := E) j w := by
-    exact Riemannian.AlongCurve.inner_eq_chartGramOnE_bilinear_on_baseSet g a v w
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g a i j z * Geodesic.Equation.chartCoord (E := E) i v *
+          Geodesic.Equation.chartCoord (E := E) j w := by
+    exact Connection.ParallelTransport.inner_eq_chartGramOnE_bilinear_on_baseSet g a v w
   have hs : ContDiffOn ℝ ∞ (fun z : E =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        Operator.chartGramOnE g a i j z * Riemannian.Geodesic.chartCoord (E := E) i v *
-          Riemannian.Geodesic.chartCoord (E := E) j w) (extChartAt I a).target := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g a i j z * Geodesic.Equation.chartCoord (E := E) i v *
+          Geodesic.Equation.chartCoord (E := E) j w) (extChartAt I a).target := by
     apply ContDiffOn.sum
     intro i _
     apply ContDiffOn.sum
     intro j _
-    exact ((Operator.chartGramOnE_contDiffOn g a i j).mul contDiffOn_const).mul contDiffOn_const
+    exact ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn g a i j).mul contDiffOn_const).mul contDiffOn_const
   exact hs.congr (fun z _ => hEq z)
 
 theorem contDiffAt_chartMetricBilin_of_isInteriorPoint (g : SmoothRiemannianMetric I M)

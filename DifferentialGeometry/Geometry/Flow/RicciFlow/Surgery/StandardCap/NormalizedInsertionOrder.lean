@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.OrderReduction
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=

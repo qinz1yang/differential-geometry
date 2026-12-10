@@ -47,10 +47,10 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Hs
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain
+open DifferentialGeometry.Analysis.Heat.Semigroup
 
 theorem scalarQuasilinearMildSolution_eq_mildSolution
     (g : SmoothRiemannianMetric I M)
@@ -66,7 +66,7 @@ theorem scalarQuasilinearMildSolution_eq_mildSolution
           heatSemigroupHsExt (I := I) (M := M) g 0 (t - τ) (N (u τ))) :
     ∀ t ∈ Set.Icc (0 : ℝ) T,
       scalarHsZeroEquivL2 (I := I) (M := M) g (u t) =
-        mildSolution (I := I) (M := M) g
+        Heat.Semigroup.Solution.mildSolution (I := I) (M := M) g
           (scalarHsZeroEquivL2 (I := I) (M := M) g u₀)
           (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))) t := by
   classical
@@ -136,7 +136,7 @@ theorem scalarQuasilinearMildSolution_eq_mildSolution
       ∫ τ in (0 : ℝ)..t,
         e (heatSemigroupHsExt (I := I) (M := M) g 0 (t - τ) (N (u τ))) :=
     (ContinuousLinearMap.intervalIntegral_comp_comm e hf).symm
-  unfold mildSolution
+  unfold Heat.Semigroup.Solution.mildSolution
   change e (u t) = heatSemigroup (I := I) (M := M) g t (e u₀) +
     ∫ s in (0 : ℝ)..t, heatSemigroup (I := I) (M := M) g (t - s) (e (N (u s)))
   have hu' := hu_eq t ht
@@ -168,14 +168,14 @@ theorem scalarQuasilinear_smooth_representative_of_forcingSpectralMass
       scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))))
     {t : ℝ} (ht : 0 < t) (htT : t ≤ T)
     (hmass : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g
+      Summable (Heat.Smoothing.Scalar.forcingSpectralMass (I := I) (M := M) g
         (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))) t k)) :
-    ∃ u_smooth : SmoothScalar g,
+    ∃ u_smooth : Elliptic.Regularity.SmoothScalar g,
       smoothToLp (I := I) (M := M) g u_smooth =
         scalarHsZeroEquivL2 (I := I) (M := M) g (u t) := by
   classical
   obtain ⟨u_smooth, hu_smooth⟩ :=
-    mildSolution_smooth_representative_of_forcingSpectralMass
+    Heat.Smoothing.Scalar.mildSolution_smooth_representative_of_forcingSpectralMass
       (I := I) (M := M) g
       (scalarHsZeroEquivL2 (I := I) (M := M) g u₀) hf_cont ht hmass
   have hw := scalarQuasilinearMildSolution_eq_mildSolution
@@ -199,27 +199,27 @@ theorem scalarQuasilinear_satisfies_heat_equation_of_forcingSpectralMass
       scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))))
     {t : ℝ} (ht : 0 < t) (htT : t ≤ T)
     (hmass : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g
+      Summable (Heat.Smoothing.Scalar.forcingSpectralMass (I := I) (M := M) g
         (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))) t k))
     (hmass_deriv : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g
+      Summable (Heat.Smoothing.Scalar.forcingSpectralMass (I := I) (M := M) g
         (deriv (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s)))) t k))
-    (f_smooth : SmoothScalar g)
+    (f_smooth : Elliptic.Regularity.SmoothScalar g)
     (hf_smooth : smoothToLp (I := I) (M := M) g f_smooth =
       scalarHsZeroEquivL2 (I := I) (M := M) g (N (u t))) :
-    ∃ u_smooth du_smooth : SmoothScalar g,
+    ∃ u_smooth du_smooth : Elliptic.Regularity.SmoothScalar g,
       smoothToLp (I := I) (M := M) g u_smooth =
           scalarHsZeroEquivL2 (I := I) (M := M) g (u t) ∧
         smoothToLp (I := I) (M := M) g du_smooth =
           -(heatPower (I := I) (M := M) g 1 t
               (scalarHsZeroEquivL2 (I := I) (M := M) g u₀)) +
-            mildSolution (I := I) (M := M) g
+            Heat.Semigroup.Solution.mildSolution (I := I) (M := M) g
               ((fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))) 0)
               (deriv (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s)))) t ∧
         du_smooth = u_smooth.laplacian + f_smooth := by
   classical
   obtain ⟨u_smooth, du_smooth, hu, hdu, hdeq⟩ :=
-    mildSolution_has_classical_representatives_of_forcingSpectralMass
+    Heat.Smoothing.Scalar.mildSolution_has_classical_representatives_of_forcingSpectralMass
       (I := I) (M := M) g
       (scalarHsZeroEquivL2 (I := I) (M := M) g u₀) hf ht
       hmass hmass_deriv
@@ -243,19 +243,19 @@ theorem scalar_quasilinear_classical_solution_of_smooth_forcing
       u t = heatSemigroupHsExt (I := I) (M := M) g 0 t u₀ +
         ∫ τ in (0 : ℝ)..t,
           heatSemigroupHsExt (I := I) (M := M) g 0 (t - τ) (N (u τ)))
-    (hN_smooth : ∀ s : ℝ, ∃ f_smooth : SmoothScalar g,
+    (hN_smooth : ∀ s : ℝ, ∃ f_smooth : Elliptic.Regularity.SmoothScalar g,
       smoothToLp (I := I) (M := M) g f_smooth =
         scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s)))
     (hf : ContDiff ℝ 1 (fun s : ℝ =>
       scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))))
     {t : ℝ} (ht : 0 < t) (htT : t ≤ T)
     (hmass : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g
+      Summable (Heat.Smoothing.Scalar.forcingSpectralMass (I := I) (M := M) g
         (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))) t k))
     (hmass_deriv : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g
+      Summable (Heat.Smoothing.Scalar.forcingSpectralMass (I := I) (M := M) g
         (deriv (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s)))) t k)) :
-    ∃ u_smooth du_smooth f_smooth : SmoothScalar g,
+    ∃ u_smooth du_smooth f_smooth : Elliptic.Regularity.SmoothScalar g,
       smoothToLp (I := I) (M := M) g u_smooth =
           scalarHsZeroEquivL2 (I := I) (M := M) g (u t) ∧
         smoothToLp (I := I) (M := M) g f_smooth =
@@ -264,7 +264,7 @@ theorem scalar_quasilinear_classical_solution_of_smooth_forcing
         smoothToLp (I := I) (M := M) g du_smooth =
           -(heatPower (I := I) (M := M) g 1 t
               (scalarHsZeroEquivL2 (I := I) (M := M) g u₀)) +
-            mildSolution (I := I) (M := M) g
+            Heat.Semigroup.Solution.mildSolution (I := I) (M := M) g
               ((fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))) 0)
               (deriv (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s)))) t := by
   classical
@@ -281,22 +281,22 @@ theorem scalar_quasilinear_local_classical_solution_of_smooth_forcing
     {N : ScalarHs (I := I) (M := M) g 0 → ScalarHs (I := I) (M := M) g 0}
     {L : NNReal} (hN : LipschitzWith L N)
     (hN_smooth : ∀ (u : ℝ → ScalarHs (I := I) (M := M) g 0) (s : ℝ),
-      ∃ f_smooth : SmoothScalar g,
+      ∃ f_smooth : Elliptic.Regularity.SmoothScalar g,
         smoothToLp (I := I) (M := M) g f_smooth =
           scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s)))
     (hf : ∀ u : ℝ → ScalarHs (I := I) (M := M) g 0,
       ContDiff ℝ 1 (fun s : ℝ =>
         scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))))
     (hmass : ∀ (u : ℝ → ScalarHs (I := I) (M := M) g 0) (t : ℝ) (k : ℕ),
-      Summable (forcingSpectralMass (I := I) (M := M) g
+      Summable (Heat.Smoothing.Scalar.forcingSpectralMass (I := I) (M := M) g
         (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))) t k))
     (hmass_deriv : ∀ (u : ℝ → ScalarHs (I := I) (M := M) g 0) (t : ℝ) (k : ℕ),
-      Summable (forcingSpectralMass (I := I) (M := M) g
+      Summable (Heat.Smoothing.Scalar.forcingSpectralMass (I := I) (M := M) g
         (deriv (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s)))) t k)) :
     ∃ T : ℝ, 0 < T ∧ ∃ u : ℝ → ScalarHs (I := I) (M := M) g 0,
       ContinuousOn u (Set.Icc 0 T) ∧ u 0 = u₀ ∧
       ∀ t ∈ Set.Icc (0 : ℝ) T, 0 < t →
-        ∃ u_smooth du_smooth f_smooth : SmoothScalar g,
+        ∃ u_smooth du_smooth f_smooth : Elliptic.Regularity.SmoothScalar g,
           smoothToLp (I := I) (M := M) g u_smooth =
               scalarHsZeroEquivL2 (I := I) (M := M) g (u t) ∧
             smoothToLp (I := I) (M := M) g f_smooth =

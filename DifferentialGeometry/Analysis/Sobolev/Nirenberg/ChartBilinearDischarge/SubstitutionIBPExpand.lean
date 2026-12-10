@@ -11,26 +11,20 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal Pointwise
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace SubstitutionDischargeIBPExpand
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeSmoothApprox
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -147,7 +141,7 @@ theorem chart_bilinear_identity_h1_0_smooth_seq
       simp
     rw [h_eq]
     exact tendsto_const_nhds
-  exact chart_bilinear_identity_of_weak_partial (I := I) (M := M) D
+  exact Regularity.ChartBilinear.chart_bilinear_identity_of_weak_partial (I := I) (M := M) D
     h_thick_compact h_thick ψ weak_partial_ψ hψ_lp hψ_grad_lp ψ_seq
     hψ_seq_smooth hψ_seq_cs hψ_seq_support hψ_seq_l2 hψ_seq_grad_l2
 
@@ -215,7 +209,7 @@ theorem variational_identity_at_v_h
     (nirenbergTestFunction_smooth_seq hη hη_support k hh hu_seq_smooth n).1
   have h_v_seq_cs : ∀ n, HasCompactSupport (v_h_seq n) := fun n =>
     (nirenbergTestFunction_smooth_seq hη hη_support k hh hu_seq_smooth n).2
-  exact chart_bilinear_identity_of_weak_partial (I := I) (M := M) D
+  exact Regularity.ChartBilinear.chart_bilinear_identity_of_weak_partial (I := I) (M := M) D
     h_thick_compact h_thick v_h weak_partial_v_h hv_h_lp hv_h_grad_lp
     v_h_seq h_v_seq_smooth h_v_seq_cs h_v_seq_support h_v_seq_l2
     h_v_seq_grad_l2
@@ -624,7 +618,7 @@ theorem variational_identity_after_product_rule
   rw [h_principal_in_K_0_eq, h_c_term_eq, h_f_term_eq] at h_after_ibp
   linarith
 
-end SubstitutionDischargeIBPExpand
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge

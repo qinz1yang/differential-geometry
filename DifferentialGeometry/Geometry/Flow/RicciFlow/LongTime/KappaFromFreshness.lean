@@ -6,28 +6,27 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetric
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem far_past_distance_bound_of_depth_extendable {Kh : ℕ → ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.far_past_distance_bound_of_depth_extendable {Kh : ℕ → EventData.ObservedHistory.{u}}
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier}
-    (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+    (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
       ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
     (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
     (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ) {A : ℝ}
@@ -38,7 +37,7 @@ theorem far_past_distance_bound_of_depth_extendable {Kh : ℕ → ObservedHistor
           (r / Real.sqrt (R k)),
       ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hvt : v ≤ σ k), (σ k : ℝ) - T / R k ≤ v →
       ∀ (hav : aSeed k ≤ v)
-        (tr : BackwardPointTrace (Kh k) ((Kh k).activeStage v) ((Kh k).activeStage (σ k))
+        (tr : Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage v) ((Kh k).activeStage (σ k))
           ((Kh k).activeStage_mono hvt) x),
         riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
             ((seedTrace k).point ((Kh k).activeStage v) ((Kh k).activeStage_mono hav)
@@ -49,7 +48,7 @@ theorem far_past_distance_bound_of_depth_extendable {Kh : ℕ → ObservedHistor
                 ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
             ENNReal.ofReal (L k / Real.sqrt (R k)))
     (hDext : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T)
+      ∀ T : ℝ, 0 < T → EventData.ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)
     (hdistσ : ∀ᶠ k in atTop,
       riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -60,7 +59,7 @@ theorem far_past_distance_bound_of_depth_extendable {Kh : ℕ → ObservedHistor
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - B / R n ≤ v →
       ∀ (hav : aSeed n ≤ v)
-        (tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        (tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
           ((Kh n).activeStage_mono hvt) x),
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
             ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -93,12 +92,12 @@ theorem far_past_distance_bound_of_depth_extendable {Kh : ℕ → ObservedHistor
 
 end ObservedHistory
 
-theorem exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
+theorem exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     (hc : ∀ k, 0 < c k)
     {Tn aSeed : ∀ k, Icc (0 : ℝ) ((Ho k).rescale (c k) (hc k)).toHistory.horizon}
     {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, (((Ho k).rescale (c k) (hc k)).toHistory.stageAt (Tn k)).Carrier}
-    (seedTrace : ∀ k, BackwardPointTrace ((Ho k).rescale (c k) (hc k)).toHistory
+    (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace ((Ho k).rescale (c k) (hc k)).toHistory
       (((Ho k).rescale (c k) (hc k)).toHistory.activeStage (aSeed k))
       (((Ho k).rescale (c k) (hc k)).toHistory.activeStage (Tn k))
       (((Ho k).rescale (c k) (hc k)).toHistory.activeStage_mono (haT k)) (pT k))
@@ -107,13 +106,13 @@ theorem exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound {Ho :
     (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) {A κ : ℝ} (hκ : 0 < κ)
     (hRpos : ∀ k, 0 < R k)
     (nrK : ℕ → ℝ → ℝ) (TfK : ℕ → ℝ)
-    (hsupK : ∀ k, KappaSeedWindowFwd (nrK k) (A + 3) κ (TfK k)
+    (hsupK : ∀ k, PickedBallKappaSeed.KappaSeedWindowFwd (nrK k) (A + 3) κ (TfK k)
       ((Ho k).rescale (c k) (hc k)).toHistory)
     (hTf : ∀ᶠ k in atTop, TfK k ≤ (Tn k : ℝ)) (h2 : ∀ k, 2 * (1 : ℝ) ^ 2 < (Tn k : ℝ))
     (hsm : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature ((Ho k).rescale (c k) (hc k)).toHistory
       (Tn k) (pT k) 1)
     (hvol : ∀ k, ENNReal.ofReal ((A + 3)⁻¹ * (1 : ℝ) ^ 3) ≤
-      ballVolume (((Ho k).rescale (c k) (hc k)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume (((Ho k).rescale (c k) (hc k)).toHistory.stageMetric
         (((Ho k).rescale (c k) (hc k)).toHistory.activeStage (Tn k)) (Tn k)) (pT k) 1)
     (hnr : ∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) → nrK k w ≤ 1)
     (hclock : ∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2)
@@ -127,7 +126,7 @@ theorem exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound {Ho :
       ∀ (v : Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon) (hvt : v ≤ σ n),
         (σ n : ℝ) - B / R n ≤ v →
       ∀ (hav : aSeed n ≤ v)
-        (tr : BackwardPointTrace ((Ho n).rescale (c n) (hc n)).toHistory
+        (tr : Surgery.Topology.BackwardPointTrace ((Ho n).rescale (c n) (hc n)).toHistory
           (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v)
           (((Ho n).rescale (c n) (hc n)).toHistory.activeStage (σ n))
           (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt) x),
@@ -148,7 +147,7 @@ theorem exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound {Ho :
           (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
           (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
-        ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
           ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
@@ -157,7 +156,7 @@ theorem exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound {Ho :
               ((Ho n).toHistory.activeStage_mono hvt))
             (ϱ / Real.sqrt (R n / c n)) →
           ENNReal.ofReal (κd * ϱ ^ 3) ≤
-            ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ := by
@@ -189,4 +188,4 @@ theorem exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound {Ho :
       (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt)) hmem b hb.le
     (by linarith) hctrl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

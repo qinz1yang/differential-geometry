@@ -11,20 +11,20 @@ noncomputable section
 
 open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
+open DifferentialGeometry.Geometry.Comparison.Splitting
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness
 open scoped _root_.Topology ContDiff _root_.Manifold NNReal ENNReal
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -110,8 +110,8 @@ private theorem timeZero_surface_product_of_riemannian_line
       hgammaDist, ENNReal.toReal_ofReal (abs_nonneg _), Real.dist_eq]
   have hRic (q : M) (v : TangentSpace I q) :
       0 ≤ ricciTensor (I := I) g q v v :=
-    Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec g q (hsec q) v
-  let b : M → ℝ := busemann (fun t : ℝ≥0 => gamma t)
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricci_nonneg_of_sec g q (hsec q) v
+  let b : M → ℝ := Busemann.Ray.busemann (fun t : ℝ≥0 => gamma t)
   obtain ⟨hb, hunit, hH, p₀, hNconnected, hNembedded, _hNrank,
     hNcomplete, F, hF, _hFinverse, hFmetric⟩ :=
     timeZero_isometric_product_of_nonnegative_ricci_line g hEnorm hRic hgamma
@@ -119,7 +119,7 @@ private theorem timeZero_surface_product_of_riemannian_line
     apply Isometry.of_dist_eq
     intro s t
     exact hgamma.dist_eq s t
-  have hcal (t : ℝ≥0) : b (gamma t) = (t : ℝ) := busemann_ray hray t
+  have hcal (t : ℝ≥0) : b (gamma t) = (t : ℝ) := Busemann.Ray.busemann_ray hray t
   have hb0 : b p = 0 := by
     simpa only [NNReal.coe_zero, hgamma0] using hcal 0
   let N := {q : M // b q = 0}
@@ -143,8 +143,8 @@ private theorem timeZero_surface_product_of_riemannian_line
     rw [hF, affineGradientFlow_zero]
   · intro q t
     rw [hF]
-    change busemann (fun s => gamma s)
-      (affineGradientFlow (I := I) g hEnorm (busemann (fun s => gamma s)) q.1 t) = t
+    change Busemann.Ray.busemann (fun s => gamma s)
+      (affineGradientFlow (I := I) g hEnorm (Busemann.Ray.busemann (fun s => gamma s)) q.1 t) = t
     rw [affineFunction_flow_eq_add (I := I) g hEnorm hb hunit hH]
     change b q.1 + t = t
     rw [q.property, zero_add]
@@ -220,6 +220,6 @@ theorem timeZero_surface_product_in_rescaled_metricCompactness
     timeZero_surface_product_of_riemannian_line L.metric hLcomplete hdim hLsec
       L.basepoint gamma hgamma0 hgammaDist⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

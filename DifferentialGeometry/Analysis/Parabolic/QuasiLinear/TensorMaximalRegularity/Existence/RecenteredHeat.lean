@@ -218,8 +218,6 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -233,26 +231,26 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem exists_vector_fixed_forcing_of_tame_timeL2
     (hT : 0 < T) {R ρ : ℝ} (hR : 0 ≤ R) (hρ : 0 ≤ ρ)
-    (N : ℝ → {u : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)) |
-      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    (N : ℝ → {u : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) |
+      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (I := I) (M := M) (g := g) (r := r) (s := s)
           (show a + 1 ≤ a + 2 by linarith)) u‖ ≤ R} →
-        PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a))
-    (A C : ℝ≥0) (B : timeL2 ℝ T) (F0 : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T)
+        PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a))
+    (A C : ℝ≥0) (B : timeL2 ℝ T) (F0 : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T)
     (hPR : Real.sqrt (1 + T) * ρ ≤ R)
     (hzero : ∀ᵐ t ∂(timeMeasure T), N t ⟨0, by simpa only [Set.mem_ofPred_eq, map_zero, norm_zero] using hR⟩ = F0 t)
     (htame : ∀ᵐ t ∂(timeMeasure T), ∀ u v,
-      ‖N t u - N t v‖ ≤ (A : ℝ) * R * ‖(u : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) - (v : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))‖ +
-        ‖B t‖ * ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      ‖N t u - N t v‖ ≤ (A : ℝ) * R * ‖(u : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) - (v : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))‖ +
+        ‖B t‖ * ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (I := I) (M := M) (g := g) (r := r) (s := s)
-            (show a + 1 ≤ a + 2 by linarith)) ((u : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) - (v : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))))‖ +
-        (C : ℝ) * (‖(u : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))‖ + ‖(v : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)))‖) *
-          ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+            (show a + 1 ≤ a + 2 by linarith)) ((u : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) - (v : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))))‖ +
+        (C : ℝ) * (‖(u : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))‖ + ‖(v : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)))‖) *
+          ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (I := I) (M := M) (g := g) (r := r) (s := s)
-              (show a + 1 ≤ a + 2 by linarith)) ((u : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) - (v : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))))‖)
+              (show a + 1 ≤ a + 2 by linarith)) ((u : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) - (v : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))))‖)
     (hmeas : TimeNemyMeas
-      (show (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) ∈
-        {u | ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (show (0 : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) ∈
+        {u | ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a + 1 ≤ a + 2 by linarith)) u‖ ≤ R} by
           simpa only [Set.mem_ofPred_eq, map_zero, norm_zero] using hR) N T)
@@ -261,35 +259,35 @@ theorem exists_vector_fixed_forcing_of_tame_timeL2
     (hstay : ‖F0‖ ≤ (1 - ((A : ℝ) * R * (1 + T) +
       ‖B‖ * Real.sqrt (1 + T) +
       2 * (C : ℝ) * ρ * Real.sqrt (1 + T) * (1 + T))) * ρ) :
-    ∃ F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T,
+    ∃ F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T,
       ‖F‖ ≤ ρ ∧
       (∀ᵐ t ∂(timeMeasure T),
-        ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a + 1 ≤ a + 2 by linarith))
           (maximalRegularityDuhamelVectorField hT 0 F t)‖ ≤ R) ∧
       F =ᵐ[timeMeasure T] fun t => N t (aeSetLift
-        (show (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) ∈
-          {u | ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        (show (0 : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))) ∈
+          {u | ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (I := I) (M := M) (g := g) (r := r) (s := s)
               (show a + 1 ≤ a + 2 by linarith)) u‖ ≤ R} by
           simpa only [Set.mem_ofPred_eq, map_zero, norm_zero] using hR)
         (maximalRegularityDuhamelVectorField hT 0 F) t) := by
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (I := I) (M := M) (g := g) (r := r) (s := s)
       (show a + 1 ≤ a + 2 by linarith))
   let L := maximalRegularityVectorFieldL (I := I) (M := M) (g := g)
     (r := r) (s := s) (ι := ι) a hT.le
   have hLF (F : timeL2 (PiLp 2 (fun _ : ι =>
-      TensorHs (I := I) (M := M) g r s a)) T) :
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
       L F = maximalRegularityDuhamelVectorField hT 0 F :=
     maximalRegularityVectorFieldL_eq_duhamel hT F
   have hL (F : timeL2 (PiLp 2 (fun _ : ι =>
-      TensorHs (I := I) (M := M) g r s a)) T) : ‖L F‖ ≤ (1 + T) * ‖F‖ := by
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) : ‖L F‖ ≤ (1 + T) * ‖F‖ := by
     exact (L.le_opNorm F).trans (mul_le_mul_of_nonneg_right
       (maximalRegularityVectorFieldL_norm_le hT) (norm_nonneg F))
   have hp (F : timeL2 (PiLp 2 (fun _ : ι =>
-      TensorHs (I := I) (M := M) g r s a)) T) :
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)) T) :
       ∀ᵐ t ∂(timeMeasure T), ‖J (L F t)‖ ≤ Real.sqrt (1 + T) * ‖F‖ := by
     rw [hLF F]
     exact maximalRegularityDuhamelVectorField_Ha1_ae_pointwise_le hT F
@@ -364,8 +362,6 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 variable {ι : Type*} [Fintype ι]
@@ -377,7 +373,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 abbrev VectorHs (g : SmoothRiemannianMetric I M) (ι : Type*) (r s : ℕ) (a : ℝ) :=
-  PiLp 2 (fun _ : ι => TensorHs g r s a)
+  PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)
 
 theorem exists_heatDuhamelVectorEvolution_of_tame_timeL2
     (hT : 0 < T) {R ρ : ℝ} (hR : 0 ≤ R) (hρ : 0 ≤ ρ)
@@ -390,7 +386,7 @@ theorem exists_heatDuhamelVectorEvolution_of_tame_timeL2
     (hstay : ‖F0‖ ≤ (1 - ((A : ℝ) * R * (1 + T) + ‖B‖ * Real.sqrt (1 + T) +
       2 * (C : ℝ) * ρ * Real.sqrt (1 + T) * (1 + T))) * ρ)
     :
-    let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
     let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorScaleLaplacian
       (g := g) (r := r) (s := s) a)
@@ -409,15 +405,15 @@ theorem exists_heatDuhamelVectorEvolution_of_tame_timeL2
       (timeH1.timeDeriv _ T (heatDuhamelVectorEvolution hT u₀ F) =ᵐ[timeMeasure T]
         fun t => N t (heatDuhamelVectorField hT u₀ F t)) ∧
       timeH1.trace0 _ T (heatDuhamelVectorEvolution hT u₀ F) =
-        ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a ≤ a + 1 by linarith)) u₀ ∧
       (heatDuhamelVectorEvolution hT u₀ F).toFunL2 =
-        (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith))).compLpL
             2 (timeMeasure T) (heatDuhamelVectorField hT u₀ F) := by
   dsimp only
   intro hzero htame hmeas
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (g := g) (r := r) (s := s)
     (show a + 1 ≤ a + 2 by exact add_le_add_right (by norm_num : (1 : ℝ) ≤ 2) a))
   let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorScaleLaplacian
@@ -519,8 +515,6 @@ private theorem aestronglyMeasurable_recentered_of_continuous_time_cylinder
   exact aestronglyMeasurable_of_continuous_time_cylinder
     ⟨u₀, Metric.mem_closedBall_self (by positivity)⟩ hτ (hT'.trans hTτ) alpha hα hz hmem
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -551,7 +545,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
     (hbnd : ∀ t ∈ Icc (0 : ℝ) τ, ∀ z, ‖z - u₀‖ ≤ 2 * R → ‖reaction t z‖ ≤ C₀)
     (hsmallA : (‖m‖ * K * ‖Q‖) * R ≤ 1 / 16)
     (hsmallC : (‖m‖ * L * ‖Q‖) * R ≤ 1 / 16) :
-    let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
     let Δ := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorScaleLaplacian
       (g := g) (r := r) (s := s) a)
@@ -568,16 +562,16 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
           reaction t (J (heatDuhamelVectorField hT.1 u₀ F t))) ∧
       timeH1.trace0 _ T (heatDuhamelVectorEvolution
         hT.1 u₀ F) =
-        ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a ≤ a + 1 by linarith)) u₀ ∧
       (heatDuhamelVectorEvolution hT.1 u₀ F).toFunL2 =
-        (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith))).compLpL
             2 (timeMeasure T) (heatDuhamelVectorField
               hT.1 u₀ F) := by
   dsimp only
   intro hΔ
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (g := g) (r := r) (s := s)
     (show a + 1 ≤ a + 2 by exact add_le_add_right (by norm_num : (1 : ℝ) ≤ 2) a))
   let Δ := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorScaleLaplacian

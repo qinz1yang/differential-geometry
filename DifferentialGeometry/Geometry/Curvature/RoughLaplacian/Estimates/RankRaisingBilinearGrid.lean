@@ -2,28 +2,28 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
 
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
     riemannianFiberNormSq_add_le
     riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -127,7 +127,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
   induction j with
   | zero =>
       intro p r W x
-      simpa only [iteratedCovGrad_zero, pow_zero, one_mul, gridWindowSum_zero,
+      simpa only [iteratedCovGrad_zero, pow_zero, one_mul, Analysis.Calculus.CovariantDerivative.gridWindowSum_zero,
         Nat.add_zero] using Φ.riemannianFiberNormSq_op_le p r W x
   | succ j ih =>
       intro p r W x
@@ -138,7 +138,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
         riemannianFiberNormSq_nonneg (I := I) (M := M) g c (r + q) x _
       let K : ℝ := gridWindowSum Φ.kappa p r (j + 1)
       let S : ℝ := ∑ q ∈ Finset.range (p + (j + 1) + 1), f q
-      have hK_nn : 0 ≤ K := gridWindowSum_nonneg Φ.kappa_nonneg p r (j + 1)
+      have hK_nn : 0 ≤ K := Analysis.Calculus.CovariantDerivative.gridWindowSum_nonneg Φ.kappa_nonneg p r (j + 1)
       refine (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_of_contravariant_rank
         g c (r + p) j (Φ.op p r W) x).symm.le.trans ?_
       rw [Φ.covGrad_op p r W, iteratedCovGrad_add]
@@ -170,14 +170,14 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
         hB0.trans_eq ((mul_assoc _ _ _).trans
           (congrArg (fun t : ℝ => (4 : ℝ) ^ j * t) hBshift))
       have hkA_le : kA ≤ K :=
-        gridWindowSum_shift_le Φ.kappa_nonneg p r j 1 0 le_rfl (Nat.zero_le _)
+        Analysis.Calculus.CovariantDerivative.gridWindowSum_shift_le Φ.kappa_nonneg p r j 1 0 le_rfl (Nat.zero_le _)
       have hkB_le : kB ≤ K :=
-        gridWindowSum_shift_le Φ.kappa_nonneg p r j 0 1 (Nat.zero_le _) le_rfl
+        Analysis.Calculus.CovariantDerivative.gridWindowSum_shift_le Φ.kappa_nonneg p r j 0 1 (Nat.zero_le _) le_rfl
       have hsA_le : sA ≤ S := le_of_eq
         (congrArg (fun n : ℕ => ∑ q ∈ Finset.range n, f q)
           (by omega : (p + 1) + j + 1 = p + (j + 1) + 1))
       have hsB_le : sB ≤ S :=
-        (sum_range_shift_le (p + j + 1) f hf).trans_eq
+        (Analysis.Calculus.CovariantDerivative.sum_range_shift_le (p + j + 1) f hf).trans_eq
           (congrArg (fun n : ℕ => ∑ q ∈ Finset.range n, f q)
             (by omega : (p + j + 1) + 1 = p + (j + 1) + 1))
       have hsA_nn : 0 ≤ sA := Finset.sum_nonneg fun q _ => hf q
@@ -202,7 +202,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
           riemannianFiberNormSq (I := I) (M := M) g c (((r + 1) + p) + j) x
             ((iteratedCovGrad g c ((r + 1) + p) j
               (Φ.op p (r + 1) (covGrad g c r W))).toSection x) :=
-        riemannianFiberNormSq_iteratedCovGrad_castCcTensorRank g c
+        Analysis.Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_castCcTensorRank g c
           (by omega : (r + 1) + p = r + (p + 1))
           (Φ.op p (r + 1) (covGrad g c r W)) j x
       exact add_le_add (mul_le_mul_of_nonneg_left hA (by norm_num))
@@ -220,7 +220,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_singleSum_le (Φ : RankRais
             riemannianFiberNormSq (I := I) (M := M) g c (r + q) x
               ((iteratedCovGrad g c r q W).toSection x) := by
   refine ⟨fun r j => (4 : ℝ) ^ j * gridWindowSum Φ.kappa 0 r j,
-    fun r j => mul_nonneg (by positivity) (gridWindowSum_nonneg Φ.kappa_nonneg 0 r j),
+    fun r j => mul_nonneg (by positivity) (Analysis.Calculus.CovariantDerivative.gridWindowSum_nonneg Φ.kappa_nonneg 0 r j),
     fun r W j x => ?_⟩
   have hgrid := Φ.riemannianFiberNormSq_iteratedCovGrad_grid j 0 r W x
   simpa only [Nat.add_zero, Nat.zero_add] using hgrid

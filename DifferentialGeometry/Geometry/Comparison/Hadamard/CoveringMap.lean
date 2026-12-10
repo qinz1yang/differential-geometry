@@ -17,16 +17,15 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_isCoveringMap_of_nonpos_curvature (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)
@@ -49,8 +48,8 @@ theorem exists_isCoveringMap_of_nonpos_curvature (P : ConnectedClosedOrientedMan
   have hEg : IsMetricNorm (I := 𝓡 3) (M := P.Carrier) g := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
   obtain ⟨x₀⟩ := (inferInstance : Nonempty P.Carrier)
-  exact ⟨_, DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isCoveringMap_of_nonpos g hEg x₀ hR,
-    DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_surjective g hEg x₀,
-    DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg x₀ hR⟩
+  exact ⟨_, DifferentialGeometry.Geometry.Exponential.framedExpMap_isCoveringMap_of_nonpos g hEg x₀ hR,
+    DifferentialGeometry.Geometry.Exponential.framedExpMap_surjective g hEg x₀,
+    DifferentialGeometry.Geometry.Exponential.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg x₀ hR⟩
 
 end DifferentialGeometry.Geometry

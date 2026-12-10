@@ -25,19 +25,19 @@ private theorem comparison_transport
     [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (f : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N)
-    (hf : Diffeomorph.pullbackMetric h f = g)
+    (hf : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h f = g)
     (o : M) (n : ℕ) (η : ℝ)
     (hself :
       letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
       letI : PseudoMetricSpace M := g.toPseudoMetricSpace
       letI : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
       ∀ Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) M M ∞,
-        PartialDiffeomorph.isMetricApproximationOn Ψ
+        DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Ψ
           (riemannianClosedBallOf g o (n + 1 : ℝ)) (n + 1) (1 / (n + 1 : ℝ)) g g →
         ∃ e : M ≃ᵢ M,
           sSup ((fun p => dist (e p) (Ψ p)) '' Metric.closedBall o η⁻¹) < η)
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞)
-    (hΦ : PartialDiffeomorph.isMetricApproximationOn Φ
+    (hΦ : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g o (n + 1 : ℝ)) (n + 1) (1 / (n + 1 : ℝ)) g h) :
     letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
     letI : PseudoMetricSpace M := g.toPseudoMetricSpace
@@ -53,13 +53,13 @@ private theorem comparison_transport
   let _ : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
   let _ : PseudoMetricSpace N := h.toPseudoMetricSpace
   let _ : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
-  have hinv : Diffeomorph.pullbackMetric g f.symm = h := by
-    rw [← hf, Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self,
-      Diffeomorph.pullbackMetric_refl]
-  have hΨ : PartialDiffeomorph.isMetricApproximationOn
-      (PartialDiffeomorph.transDiffeomorph Φ f.symm)
+  have hinv : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g f.symm = h := by
+    rw [← hf, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
+  have hΨ : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.transDiffeomorph Φ f.symm)
       (riemannianClosedBallOf g o (n + 1 : ℝ)) (n + 1) (1 / (n + 1 : ℝ)) g g := by
-    rw [PartialDiffeomorph.isMetricApproximationOn_transDiffeomorph_iff, hinv]
+    rw [DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn_transDiffeomorph_iff, hinv]
     exact hΦ
   obtain ⟨e, he⟩ := hself _ hΨ
   let a : M ≃ᵢ N := {
@@ -67,10 +67,10 @@ private theorem comparison_transport
     isometry_toFun := fun x y => by
       change riemannianEDistOf h (f x) (f y) = riemannianEDistOf g x y
       rw [← Metric.edistOf_pullbackMetricCross h f,
-        Diffeomorph.pullbackMetricCross_eq_pullbackMetric, hf] }
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, hf] }
   refine ⟨e.trans a, ?_⟩
   have hd (p : M) : dist ((e.trans a) p) (Φ p) =
-      dist (e p) ((PartialDiffeomorph.transDiffeomorph Φ f.symm) p) := by
+      dist (e p) ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.transDiffeomorph Φ f.symm) p) := by
     change dist (a (e p)) (Φ p) = dist (e p) (f.symm (Φ p))
     rw [← a.dist_eq (e p) (f.symm (Φ p))]
     congr 1
@@ -81,7 +81,7 @@ theorem exists_isometry_close_of_homotopyEquiv
     (g : SmoothRiemannianMetric (𝓡 3) M) (K : ℝ) (hK : K < 0)
     (hgcurvature : hasConstantSectionalCurvature g K)
     (hgcomplete : DifferentialGeometry.RiemannianMetricComplete g)
-    (hgvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g univ < ⊤)
+    (hgvolume : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g univ < ⊤)
     (o : M) {η : ℝ} (hη : 0 < η) :
     letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
     letI : PseudoMetricSpace M := g.toPseudoMetricSpace
@@ -92,7 +92,7 @@ theorem exists_isometry_close_of_homotopyEquiv
         [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
         (h : SmoothRiemannianMetric (𝓡 3) N),
       hasConstantSectionalCurvature h K → DifferentialGeometry.RiemannianMetricComplete h →
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h univ < ⊤ →
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h univ < ⊤ →
       ContinuousMap.HomotopyEquiv M N →
       letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
       letI : PseudoMetricSpace N := h.toPseudoMetricSpace
@@ -100,14 +100,14 @@ theorem exists_isometry_close_of_homotopyEquiv
       ∀ (ε : ℝ), 0 < ε → ε ≤ δ →
       ∀ (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞) (k : ℕ),
         ⌈ε⁻¹⌉₊ ≤ k →
-        PartialDiffeomorph.isMetricApproximationOn Φ (Metric.ball o ε⁻¹) k ε g h →
+        DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ (Metric.ball o ε⁻¹) k ε g h →
         ∃ e : M ≃ᵢ N,
           sSup ((fun p => dist (e p) (Φ p)) '' Metric.ball o η⁻¹) < η := by
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
   let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
   obtain ⟨n, hn, hR, hself⟩ :=
-    PartialDiffeomorph.exists_isometry_close_of_metric_approximation
+    DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.exists_isometry_close_of_metric_approximation
       g hgcomplete hgvolume o hη
   let δ : ℝ := 1 / (n + 2 : ℝ)
   have hnpos : (0 : ℝ) < n + 1 := by positivity
@@ -148,10 +148,10 @@ theorem exists_isometry_close_of_homotopyEquiv
   have happ := hΦ.mono hsub horder hε
   obtain ⟨f, hf, _⟩ := mostow_prasad g h K hK hgcurvature hhcurvature
     hgcomplete hhcomplete hgvolume hhvolume u
-  have hfmetric : Diffeomorph.pullbackMetric h f = g := by
+  have hfmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h f = g := by
     apply SmoothRiemannianMetric.ext_inner
     intro p v w
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     exact hf.1 p v w
   obtain ⟨e, he⟩ := comparison_transport g h f hfmetric o n η hself Φ happ
   have hcompact : IsCompact (Metric.closedBall o η⁻¹) := by

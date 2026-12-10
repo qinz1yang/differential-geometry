@@ -10,17 +10,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -66,7 +63,7 @@ theorem slimBase_marker (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
   exact C.slimPatch_marker i w hw
 
 theorem slim_onto (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    (w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hw : w ∈ C.toChain.finalBase 2) :
     ∃ p, (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w := by
   obtain ⟨w₀, hw₀, rfl⟩ := hw
@@ -77,7 +74,7 @@ theorem slim_onto (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
   rfl
 
 theorem slim_fibre_mem_Y (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
-    (w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
     (hm : 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inl i)) w)
@@ -105,7 +102,7 @@ theorem slim_fibre_mem_Y (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hc : c
   exact ⟨hpi, by nlinarith only [hΔ1, hη]⟩
 
 theorem slim_retained_coord_eq (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
-    (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i)) y =
       EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
         blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
@@ -123,7 +120,7 @@ private theorem abs_slim_axis_inv_smul_lt_GAFC {r L : ℝ} {v : ℝ²}
   simpa only [mul_comm] using hv
 
 theorem slim_whole_fibre (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
-    (w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hW : w ∈ C.toChain.finalBase 2)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
     (hm : 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)

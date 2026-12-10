@@ -11,8 +11,8 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner
+
 
 theorem sum_orthonormalBasis_bilin_mul_invariant
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -68,5 +68,5 @@ theorem sum_orthonormalBasis_bilin_mul_invariant
             rw [LinearMap.trace_eq_sum_inner ((LinearMap.adjoint TK).comp TL) b]
   rw [hsum e, hsum f]
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner

@@ -11,7 +11,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Frame
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
 
@@ -31,7 +31,7 @@ theorem chartBasisVecFiber_closedCell_of_norm_lt_one
     {α x : ClosedCell (m + 1)} (hα : ‖α.val‖ < 1) (hx : ‖x.val‖ < 1)
     (i : Fin (Module.finrank ℝ EuN)) :
     chartBasisVecFiber (I := 𝓡∂ (m + 1)) α i x =
-      chartModelBasis EuN i := by
+      Analysis.Multilinear.Coordinates.chartModelBasis EuN i := by
   have ha : achart (EuclideanHalfSpace (m + 1)) α = achart (EuclideanHalfSpace (m + 1)) x :=
     Subtype.ext (closedCell_chart_eq hα hx)
   have hm : x ∈ (chartAt (EuclideanHalfSpace (m + 1)) α).source := by
@@ -43,4 +43,4 @@ theorem chartBasisVecFiber_closedCell_of_norm_lt_one
     (achart (EuclideanHalfSpace (m + 1)) x) x
     (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source _ x) _
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Frame

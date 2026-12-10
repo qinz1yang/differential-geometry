@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
@@ -18,7 +18,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance AncientLocalCurvatureDerivatives.topology : TopologicalSpace F.M := F.topology
 local instance AncientLocalCurvatureDerivatives.charted : ChartedSpace H F.M := F.charted
@@ -44,16 +44,16 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
   let _ : IsManifold I 2 F.M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) z (by decide : 0 < 4) (F.S.rm04 t z) hz⟩
   let K := 1 + (Module.finrank ℝ E : ℝ) ^ 2 *
     (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (D + 1)) ^ 2)
   have hK : 0 < K := by dsimp only [K]; positivity
-  have hstart : -2 * tau ∈ ancientTimeInterval.carrier := by
+  have hstart : -2 * tau ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
     change -2 * tau ≤ 0
     nlinarith
-  let J := RealTimeInterval.closedOpen (-1) (3 / 2) (by norm_num : (-1 : ℝ) < 3 / 2)
-  let S : SolutionFamily (I := I) (M := F.M) :=
+  let J := Analysis.TimeInterval.RealTimeInterval.closedOpen (-1) (3 / 2) (by norm_num : (-1 : ℝ) < 3 / 2)
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := F.M) :=
     (parabolicSolution F.S (-2 * tau) tau⁻¹ (inv_pos.mpr htau))
   have hS : IsSolutionOn S J := by
     apply isSolutionOn_timeRestrict
@@ -122,8 +122,8 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
     have hnorm : Real.sqrt (nablaKRm04NormSqIntrinsic S 0 s y) ≤ K := by
       apply le_trans ?_ (show (Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (D + 1)) ^ 2) ≤ K by dsimp only [K]; linarith)
-      rw [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero]
-      change Real.sqrt (Tensor0SBundle.normSq0S (S.metric s) y 4
+      rw [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero]
+      change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric s) y 4
         (metricRm04At (S.metric s) y)) ≤ _
       rw [hmetric]
       exact hbound
@@ -135,7 +135,7 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
     (by change (0 : ℝ) ∈ Set.Ico (-1) (3 / 2); norm_num) hball hcurv
     m 1 (by norm_num : (1 : ℝ) ∈ Set.Ioc 0 1) x (by rw [riemannianEDistOf_self]; exact zero_le)
   change curvDerivNorm (I := I) m _ x ≤ shiLocalUniformBound _ m K (Real.sqrt K) * K
-  rw [← hmetricOne, curvDerivNorm, curvNormSq_eq]
+  rw [← hmetricOne, curvDerivNorm, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq]
   simpa only [mul_one, Real.sqrt_one, one_pow, div_one] using hshi.2
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

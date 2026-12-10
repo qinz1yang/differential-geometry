@@ -23,7 +23,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology.VanKampen
 
-theorem SimplyConnectedCover.trans_mem {X : Type*} [TopologicalSpace X] {s : Set X} {x y z : X}
+theorem trans_mem {X : Type*} [TopologicalSpace X] {s : Set X} {x y z : X}
     (p : Path x y) (q : Path y z) (hp : ∀ t, p t ∈ s) (hq : ∀ t, q t ∈ s) :
     ∀ t, p.trans q t ∈ s := by
   apply Set.range_subset_iff.mp
@@ -183,7 +183,7 @@ theorem FundamentalGroupVanKampen.pathIn_map {X : Type*} [TopologicalSpace X] {S
   ext t
   rfl
 
-theorem TriangleRegularBaseFundamentalGroup.pathClass_property_cast {X : Type*}
+theorem pathClass_property_cast {X : Type*}
     [TopologicalSpace X] (P : ∀ {x y : X}, Path.Homotopic.Quotient x y → Prop) {x y x' y' : X}
     (q : Path.Homotopic.Quotient x y) (hx : x' = x) (hy : y' = y) (hq : P q) : P (q.cast hx hy) :=
   by
@@ -191,7 +191,7 @@ theorem TriangleRegularBaseFundamentalGroup.pathClass_property_cast {X : Type*}
   cases hy
   simpa using hq
 
-theorem TriangleRegularBaseFundamentalGroup.pathClass_induction_of_open_cover {X : Type*}
+theorem pathClass_induction_of_open_cover {X : Type*}
     [TopologicalSpace X] {ι : Type*} (U : ι → Set X) (hopen : ∀ i, IsOpen (U i))
     (hcover : ⋃ i, U i = Set.univ) (P : ∀ {x y : X}, Path.Homotopic.Quotient x y → Prop)
     (h_refl : ∀ x, P (Path.Homotopic.Quotient.refl x))
@@ -234,30 +234,30 @@ theorem TriangleRegularBaseFundamentalGroup.pathClass_induction_of_open_cover {X
       Path.Homotopic.Quotient.mk p := by
     rw [← Path.Homotopic.Quotient.mk_cast, Path.subpath_zero_one]
     rfl
-  have htransport := TriangleRegularBaseFundamentalGroup.pathClass_property_cast P _ p.source.symm p.target.symm hfull
+  have htransport := VanKampen.pathClass_property_cast P _ p.source.symm p.target.symm hfull
   rwa [hp] at htransport
 
-theorem TriangleRegularBaseFundamentalGroup.quotient_symm_trans_cancel {X : Type*}
+theorem quotient_symm_trans_cancel {X : Type*}
     [TopologicalSpace X] {x y z : X} (p : Path.Homotopic.Quotient x y)
     (q : Path.Homotopic.Quotient y z) : p.symm.trans (p.trans q) = q := by
   rw [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
     Path.Homotopic.Quotient.refl_trans]
 
-def TriangleRegularBaseFundamentalGroup.basedLoop {X : Type*} [TopologicalSpace X] {o : X}
+def basedLoop {X : Type*} [TopologicalSpace X] {o : X}
     (F : ∀ x, Path.Homotopic.Quotient o x) {x y : X} (p : Path.Homotopic.Quotient x y) :
     FundamentalGroup X o :=
   FundamentalGroup.fromPath (((F x).trans p).trans (F y).symm)
 
 @[simp]
-theorem TriangleRegularBaseFundamentalGroup.basedLoop_refl {X : Type*} [TopologicalSpace X]
+theorem basedLoop_refl {X : Type*} [TopologicalSpace X]
     {o : X} (F : ∀ x, Path.Homotopic.Quotient o x) (x : X) :
-    TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.refl x) = 1 := by
-  simp only [TriangleRegularBaseFundamentalGroup.basedLoop, Path.Homotopic.Quotient.trans_refl, Path.Homotopic.Quotient.trans_symm,
+    VanKampen.basedLoop F (Path.Homotopic.Quotient.refl x) = 1 := by
+  simp only [VanKampen.basedLoop, Path.Homotopic.Quotient.trans_refl, Path.Homotopic.Quotient.trans_symm,
     FundamentalGroup.one_def]
 
-theorem TriangleRegularBaseFundamentalGroup.basedLoop_trans {X : Type*} [TopologicalSpace X]
+theorem basedLoop_trans {X : Type*} [TopologicalSpace X]
     {o x y z : X} (F : ∀ x, Path.Homotopic.Quotient o x) (p : Path.Homotopic.Quotient x y)
-    (q : Path.Homotopic.Quotient y z) : TriangleRegularBaseFundamentalGroup.basedLoop F (p.trans q) = TriangleRegularBaseFundamentalGroup.basedLoop F q * TriangleRegularBaseFundamentalGroup.basedLoop F p :=
+    (q : Path.Homotopic.Quotient y z) : VanKampen.basedLoop F (p.trans q) = VanKampen.basedLoop F q * VanKampen.basedLoop F p :=
   by
   apply CategoryTheory.End.ext
   change ((F x).trans (p.trans q)).trans (F z).symm =
@@ -272,22 +272,22 @@ theorem FundamentalGroupVanKampen.TwoOpenCover.hom_ext {X : Type*} [TopologicalS
   have hlocal :
     ∀ (i : Bool) {x y : X} (p : Path x y),
       (∀ t, p t ∈ D.chart i) →
-        f (TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.mk p)) =
-          g (TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.mk p)) := by
+        f (VanKampen.basedLoop F (Path.Homotopic.Quotient.mk p)) =
+          g (VanKampen.basedLoop F (Path.Homotopic.Quotient.mk p)) := by
     intro i x y p hp
     have hx : x ∈ D.chart i := by simpa using hp 0
     have hy : y ∈ D.chart i := by simpa using hp 1
     let l : Path D.base D.base := ((D.pathTo x).trans p).trans (D.pathTo y).symm
     have hl : ∀ t, l t ∈ D.chart i :=
-      SimplyConnectedCover.trans_mem _ _
-        (SimplyConnectedCover.trans_mem _ _ (D.pathTo_mem i x hx) hp)
+      VanKampen.trans_mem _ _
+        (VanKampen.trans_mem _ _ (D.pathTo_mem i x hx) hp)
         (fun t => D.pathTo_mem i y hy (unitInterval.symm t))
     let l' : Path (D.baseChart i) (D.baseChart i) :=
       FundamentalGroupVanKampen.pathIn l (D.base_mem_chart i) (D.base_mem_chart i) hl
     have hmap :
       FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(D.chart i, X))
           (D.baseChart i) (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk l')) =
-        TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.mk p) := by
+        VanKampen.basedLoop F (Path.Homotopic.Quotient.mk p) := by
       apply CategoryTheory.End.ext
       change
         Path.Homotopic.Quotient.mk (l'.map continuous_subtype_val) =
@@ -306,18 +306,18 @@ theorem FundamentalGroupVanKampen.TwoOpenCover.hom_ext {X : Type*} [TopologicalS
       exact (congrArg f hmap).symm.trans (h.trans (congrArg g hmap))
   have hall :
     ∀ {x y : X} (q : Path.Homotopic.Quotient x y),
-      f (TriangleRegularBaseFundamentalGroup.basedLoop F q) =
-        g (TriangleRegularBaseFundamentalGroup.basedLoop F q) := by
+      f (VanKampen.basedLoop F q) =
+        g (VanKampen.basedLoop F q) := by
     apply
-      TriangleRegularBaseFundamentalGroup.pathClass_induction_of_open_cover
+      VanKampen.pathClass_induction_of_open_cover
         (fun i => (D.chart i : Set X)) D.chart_open D.chart_cover
         (fun q =>
-          f (TriangleRegularBaseFundamentalGroup.basedLoop F q) =
-            g (TriangleRegularBaseFundamentalGroup.basedLoop F q))
+          f (VanKampen.basedLoop F q) =
+            g (VanKampen.basedLoop F q))
     · intro x
-      simp only [TriangleRegularBaseFundamentalGroup.basedLoop_refl, map_one]
+      simp only [VanKampen.basedLoop_refl, map_one]
     · intro x y z p q hp hq
-      rw [TriangleRegularBaseFundamentalGroup.basedLoop_trans, map_mul, map_mul, hp, hq]
+      rw [VanKampen.basedLoop_trans, map_mul, map_mul, hp, hq]
     · intro i x y p hp
       exact hlocal i p (Set.range_subset_iff.mp hp)
   have hbase : F D.base = Path.Homotopic.Quotient.refl D.base := by
@@ -328,7 +328,7 @@ theorem FundamentalGroupVanKampen.TwoOpenCover.hom_ext {X : Type*} [TopologicalS
     rw [inv_one]
   apply MonoidHom.ext
   intro q
-  simpa only [TriangleRegularBaseFundamentalGroup.basedLoop, hbase,
+  simpa only [VanKampen.basedLoop, hbase,
     Path.Homotopic.Quotient.refl_trans, hsymm, Path.Homotopic.Quotient.trans_refl] using hall q.toPath
 
 theorem fundamentalGroup_eq_one_of_path {X : Type*} [TopologicalSpace X] {x y : X} (p : Path x y)
@@ -342,13 +342,13 @@ theorem simplyConnectedSpace_of_fundamentalGroup_eq_one {X : Type*} [Topological
     SimplyConnectedSpace X :=
   (Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one x).mpr hx
 
-theorem SphereHomology.twoOpenCover_pathConnectedSpace {X : Type*} [TopologicalSpace X]
+theorem twoOpenCover_pathConnectedSpace {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) : PathConnectedSpace X := by
   apply pathConnectedSpace_iff_univ.mpr
   rw [← D.cover]
   exact D.pathConnectedU.union D.pathConnectedV ⟨D.base, D.baseU, D.baseV⟩
 
-theorem SphereHomology.twoOpenCover_fundamentalGroup_eq_one {X : Type*} [TopologicalSpace X]
+theorem twoOpenCover_fundamentalGroup_eq_one {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) [SimplyConnectedSpace D.U]
     [SimplyConnectedSpace D.V] (g : FundamentalGroup X D.base) : g = 1 := by
   have h :
@@ -365,12 +365,12 @@ theorem SphereHomology.twoOpenCover_fundamentalGroup_eq_one {X : Type*} [Topolog
       rw [ha, map_one]
   exact DFunLike.congr_fun h g
 
-theorem SphereHomology.twoOpenCover_simplyConnectedSpace {X : Type*} [TopologicalSpace X]
+theorem twoOpenCover_simplyConnectedSpace {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) [SimplyConnectedSpace D.U]
     [SimplyConnectedSpace D.V] : SimplyConnectedSpace X := by
-  let := SphereHomology.twoOpenCover_pathConnectedSpace D
+  let := VanKampen.twoOpenCover_pathConnectedSpace D
   exact
     simplyConnectedSpace_of_fundamentalGroup_eq_one D.base
-      (SphereHomology.twoOpenCover_fundamentalGroup_eq_one D)
+      (VanKampen.twoOpenCover_fundamentalGroup_eq_one D)
 
 end DifferentialGeometry.Topology.VanKampen

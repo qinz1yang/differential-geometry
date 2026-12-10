@@ -10,7 +10,7 @@ noncomputable section
 open Set Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Sphere
+namespace DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
@@ -181,4 +181,4 @@ theorem mfderiv_height_ne_zero (e0 : E) (he0 : ‖e0‖ = 1)
   rw [hEq]
   exact hiff.symm.trans hmv
 
-end DifferentialGeometry.Geometry.Sphere
+end DifferentialGeometry.Geometry.Coordinates

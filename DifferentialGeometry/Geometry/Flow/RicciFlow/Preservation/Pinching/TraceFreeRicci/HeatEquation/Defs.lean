@@ -24,10 +24,10 @@ def traceFreeRicciNormSqLaplacian
     scalarCurvatureSqLaplacian scalar scalarLap gradScalarNormSq t x / 3
 
 def ScalarCurvatureSqHeatEquationOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (scalar scalarCurvatureSqLaplacian gradScalarNormSq ricciNormSq : Real -> M -> Real) :
     Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     HasDerivWithinAt
       (fun s : Real => scalar s x ^ 2)
       (scalarCurvatureSqLaplacian (t : Real) x +
@@ -37,10 +37,10 @@ def ScalarCurvatureSqHeatEquationOn
       (t : Real)
 
 def TraceFreeRicciNormSqHeatEquationOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (tfNormSq traceFreeRicciNormSqLaplacian nablaRicNormSq gradScalarNormSq
       scalar ricciNormSq Q : Real -> M -> Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     scalar (t : Real) x ≠ 0 ->
     HasDerivWithinAt
       (fun s : Real => tfNormSq s x)

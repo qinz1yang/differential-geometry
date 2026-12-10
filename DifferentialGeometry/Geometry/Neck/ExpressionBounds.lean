@@ -33,11 +33,9 @@ public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow
+open Set Bundle Manifold DifferentialGeometry
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Neck
 
 def CurvatureExpression.maxOrder : {s : ℕ} → CurvatureExpression s → ℕ
   | _, .curvature k => k
@@ -98,4 +96,4 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable [CompleteSpace E] [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Neck

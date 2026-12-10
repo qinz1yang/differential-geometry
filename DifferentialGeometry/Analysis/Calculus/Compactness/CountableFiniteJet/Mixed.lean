@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
 
 universe u v
 
@@ -29,13 +29,13 @@ theorem exists_countable_family_finite_order_subsequence
     ∃ (φ : ℕ → ℕ) (fLimit : ∀ i, E i → F i), StrictMono φ ∧ ∀ i,
       ContDiffOn ℝ (p i : WithTop ℕ∞) (fLimit i) (U i) ∧
       ∀ S : Set (E i), IsCompact S → S ⊆ U i →
-        MapCPConvergenceOn S (p i) (fun k => f i (φ k)) (fLimit i) := by
+        MapConvergence.MapCPConvergenceOn S (p i) (fun k => f i (φ k)) (fLimit i) := by
   classical
   have hextract (i : ℕ) (σ : {σ : ℕ → ℕ // StrictMono σ}) :
       ∃ (ρ : ℕ → ℕ) (L : E i → F i), StrictMono ρ ∧
         ContDiffOn ℝ (p i : WithTop ℕ∞) L (U i) ∧
         ∀ S : Set (E i), IsCompact S → S ⊆ U i →
-          MapCPConvergenceOn S (p i) (fun k => f i (σ.1 (ρ k))) L := by
+          MapConvergence.MapCPConvergenceOn S (p i) (fun k => f i (σ.1 (ρ k))) L := by
     apply exists_finite_order_subseq_on_of_eventually_bounded (hU i) (p i)
       (fun k => f i (σ.1 k)) (fun k => hf i (σ.1 k))
     intro r hr S hS hSU
@@ -54,7 +54,7 @@ theorem exists_countable_family_finite_order_subsequence
   refine ⟨φ, fun i => L i (q i), hφ, fun i => ⟨hL i (q i), ?_⟩⟩
   intro S hS hSU
   have hc := hconv i (q i) S hS hSU
-  change MapCPConvergenceOn S (p i) (fun k => f i ((q (i + 1)).1 k)) _ at hc
+  change MapConvergence.MapCPConvergenceOn S (p i) (fun k => f i ((q (i + 1)).1 k)) _ at hc
   obtain ⟨r, hr, heq⟩ := htail (i + 1)
   have hc' := hc.comp_subseq hr
   intro ε hε
@@ -65,7 +65,7 @@ theorem exists_countable_family_finite_order_subsequence
   have hi : i + 1 ≤ k := by omega
   have heq' : φ k = (q (i + 1)).1 (r (k - (i + 1))) := by
     simpa only [Nat.add_sub_of_le hi] using heq (k - (i + 1))
-  change mapDerivNorm j (f i (φ k)) (L i (q i)) x ≤ ε
+  change MapConvergence.mapDerivNorm j (f i (φ k)) (L i (q i)) x ≤ ε
   rw [heq']
   exact hb
 
@@ -87,7 +87,7 @@ theorem exists_countable_family_finite_order_bilinear_limits
       StrictMono φ ∧ ∀ i,
       ContDiffOn ℝ (p i : WithTop ℕ∞) (gLimit i) (U i) ∧
       (∀ S : Set (E i), IsCompact S → S ⊆ U i →
-        MapCPConvergenceOn S (p i) (fun k => g i (φ k)) (gLimit i)) ∧
+        MapConvergence.MapCPConvergenceOn S (p i) (fun k => g i (φ k)) (gLimit i)) ∧
       (∀ x ∈ U i, ∀ v w, gLimit i x v w = gLimit i x w v) ∧
       (∀ x ∈ U i, ∀ v,
         lower i * ‖v‖ ^ 2 ≤ gLimit i x v v ∧ gLimit i x v v ≤ upper i * ‖v‖ ^ 2) := by
@@ -96,7 +96,7 @@ theorem exists_countable_family_finite_order_bilinear_limits
       U hU p g hg hjets
   refine ⟨φ, gLimit, hφ, fun i => ⟨(hlimit i).1, (hlimit i).2, ?_, ?_⟩⟩
   · intro x hx v w
-    have htend := (tendstoUniformlyOn_of_cPConvergence
+    have htend := (MapConvergence.tendstoUniformlyOn_of_cPConvergence
       (((hlimit i).2 {x} isCompact_singleton (Set.singleton_subset_iff.mpr hx)).mono_order
         (Nat.zero_le (p i)))).tendsto_at rfl
     have hcont : ∀ a b : E i, Continuous (fun c : E i →L[ℝ] E i →L[ℝ] ℝ => c a b) := by
@@ -106,7 +106,7 @@ theorem exists_countable_family_finite_order_bilinear_limits
       ((((hcont w v).tendsto _).comp htend).congr'
         (he.mono fun _ hk => (hk x hx v w).symm))
   · intro x hx v
-    have htend := (tendstoUniformlyOn_of_cPConvergence
+    have htend := (MapConvergence.tendstoUniformlyOn_of_cPConvergence
       (((hlimit i).2 {x} isCompact_singleton (Set.singleton_subset_iff.mpr hx)).mono_order
         (Nat.zero_le (p i)))).tendsto_at rfl
     have hcont : Continuous (fun c : E i →L[ℝ] E i →L[ℝ] ℝ => c v v) := by fun_prop
@@ -115,7 +115,7 @@ theorem exists_countable_family_finite_order_bilinear_limits
     exact ⟨ge_of_tendsto heval (he.mono fun _ hk => (hk x hx v).1),
       le_of_tendsto heval (he.mono fun _ hk => (hk x hx v).2)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
 end
 end
 
@@ -127,7 +127,7 @@ noncomputable section
 open Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
 
 universe u v
 
@@ -145,7 +145,7 @@ theorem exists_countable_family_finite_order_subsequence_of_eventual_regularity
     ∃ (φ : ℕ → ℕ) (fLimit : ∀ i, E i → F i), StrictMono φ ∧ ∀ i,
       ContDiffOn ℝ (p i : ℕ∞ω) (fLimit i) (U i) ∧
       ∀ S : Set (E i), IsCompact S → S ⊆ U i →
-        MapCPConvergenceOn S (p i) (fun k => f i (φ k)) (fLimit i) := by
+        MapConvergence.MapCPConvergenceOn S (p i) (fun k => f i (φ k)) (fLimit i) := by
   classical
   let f' (i k : ℕ) : E i → F i :=
     if ContDiffOn ℝ ((p i + 1 : ℕ) : ℕ∞ω) (f i k) (U i) then f i k else 0
@@ -174,10 +174,10 @@ theorem exists_countable_family_finite_order_subsequence_of_eventual_regularity
   have heq : f' i (φ k) = f i (φ k) := by
     dsimp only [f']
     exact ite_eq_left hreg
-  change mapDerivNorm q (f' i (φ k)) (fLimit i) x ≤ ε at hb
+  change MapConvergence.mapDerivNorm q (f' i (φ k)) (fLimit i) x ≤ ε at hb
   rwa [heq] at hb
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
 end
 end
 
@@ -187,7 +187,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Topology
 open scoped ContDiff
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
 universe u v w
 
 theorem exists_countable_indexed_finite_order_subsequence_of_eventual_regularity
@@ -205,7 +205,7 @@ theorem exists_countable_indexed_finite_order_subsequence_of_eventual_regularity
     ∃ (φ : ℕ → ℕ) (fLimit : ∀ i, E i → F i), StrictMono φ ∧ ∀ i,
       ContDiffOn ℝ (p i : ℕ∞ω) (fLimit i) (U i) ∧
       ∀ S : Set (E i), IsCompact S → S ⊆ U i →
-        MapCPConvergenceOn S (p i) (fun k => f i (φ k)) (fLimit i) := by
+        MapConvergence.MapCPConvergenceOn S (p i) (fun k => f i (φ k)) (fLimit i) := by
   classical
   rcases isEmpty_or_nonempty ι with hempty | hnonempty
   · let : IsEmpty ι := hempty
@@ -221,13 +221,13 @@ theorem exists_countable_indexed_finite_order_subsequence_of_eventual_regularity
     have hex (i : ι) : ∃ gᵢ : E i → F i,
         ContDiffOn ℝ (p i : ℕ∞ω) gᵢ (U i) ∧
         ∀ S : Set (E i), IsCompact S → S ⊆ U i →
-          MapCPConvergenceOn S (p i) (fun k => f i (φ k)) gᵢ := by
+          MapConvergence.MapCPConvergenceOn S (p i) (fun k => f i (φ k)) gᵢ := by
       obtain ⟨j, rfl⟩ := henum i
       exact ⟨g j, hg j⟩
     choose fLimit hlimit using hex
     exact ⟨φ, fLimit, hφ, hlimit⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
 end
 end
 
@@ -235,7 +235,7 @@ end
 set_option autoImplicit false
 noncomputable section
 open Filter Topology Set
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
 universe u
 
 theorem exists_mixed_finite_order_subsequence_with_prescribed_limits
@@ -255,10 +255,10 @@ theorem exists_mixed_finite_order_subsequence_with_prescribed_limits
     ∃ (σ : ℕ → ℕ) (b : ι → E → F), StrictMono σ ∧
       (∀ i, ContDiffOn ℝ m (b i) (U i) ∧
         ∀ D : Set E, IsCompact D → D ⊆ U i →
-          MapCPConvergenceOn D m (fun k => B i (σ k)) (b i)) ∧
+          MapConvergence.MapCPConvergenceOn D m (fun k => B i (σ k)) (b i)) ∧
       (∀ j, ContDiffOn ℝ n (T j) (V j) ∧
         ∀ D : Set E, IsCompact D → D ⊆ V j →
-          MapCPConvergenceOn D n (fun k => Φ j (σ k)) (T j)) := by
+          MapConvergence.MapCPConvergenceOn D n (fun k => Φ j (σ k)) (T j)) := by
   let G : ι ⊕ κ → Type u := Sum.elim (fun _ => F) (fun _ => E)
   let : ∀ i, NormedAddCommGroup (G i) := fun i => match i with
     | .inl _ => (inferInstance : NormedAddCommGroup F)
@@ -293,7 +293,7 @@ theorem exists_mixed_finite_order_subsequence_with_prescribed_limits
   refine ⟨σ, fun i => g (.inl i), hσ, fun i => hg (.inl i), fun j => ?_⟩
   have heq : Set.EqOn (T j) (g (.inr j)) (V j) := by
     intro x hx
-    have hlimit := (tendstoUniformlyOn_of_cPConvergence
+    have hlimit := (MapConvergence.tendstoUniformlyOn_of_cPConvergence
       (((hg (.inr j)).2 {x} isCompact_singleton (Set.singleton_subset_iff.mpr hx)).mono_order
         (Nat.zero_le n))).tendsto_at (Set.mem_singleton x)
     exact tendsto_nhds_unique ((hT j x hx).comp hσ.tendsto_atTop) hlimit
@@ -302,4 +302,4 @@ theorem exists_mixed_finite_order_subsequence_with_prescribed_limits
   exact ((hg (.inr j)).2 D hD hDV).congr (hV j) hDV
     (fun _ _ _ => rfl) heq
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet

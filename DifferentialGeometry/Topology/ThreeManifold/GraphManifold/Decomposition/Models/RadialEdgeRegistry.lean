@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance radialEdgeComponentsCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -27,16 +27,16 @@ local instance closedCell2_isManifold : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2
 
 private theorem neg_threeQuarters_lt_zero : -(3 / 4 : ℝ) < 0 := by norm_num
 
-theorem radialBaseComponent_univ (C : radialEdgeBundle.EdgeBaseComponent) : C.val = univ := by
+theorem radialBaseComponent_univ (C : RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent) : C.val = univ := by
   obtain ⟨x, hx, he⟩ := C.property
   change C.val = connectedComponentIn (univ : Set Circle) x at he
   exact he.trans ((connectedComponentIn_univ (show Circle from x)).trans
     (PreconnectedSpace.connectedComponent_eq_univ (show Circle from x)))
 
-def radialBaseComponent : radialEdgeBundle.EdgeBaseComponent :=
+def radialBaseComponent : RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent :=
   Component.of (x := (1 : Circle)) (mem_univ _)
 
-def radialComponentEquiv : (Fin 0 ⊕ Fin 1) ≃ radialEdgeBundle.EdgeBaseComponent where
+def radialComponentEquiv : (Fin 0 ⊕ Fin 1) ≃ RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent where
   toFun := fun _ => radialBaseComponent
   invFun := fun _ => .inr 0
   left_inv := by
@@ -49,14 +49,14 @@ def radialComponentEquiv : (Fin 0 ⊕ Fin 1) ≃ radialEdgeBundle.EdgeBaseCompon
     apply Subtype.ext
     rw [radialBaseComponent_univ, radialBaseComponent_univ]
 
-instance radialEdgeEndEmpty : IsEmpty radialEdgeBundle.EdgeEnd :=
+instance radialEdgeEndEmpty : IsEmpty RadialEdgeBundle.radialEdgeBundle.EdgeEnd :=
   ⟨fun p => by
     have hp : p.val ∈ frontier (univ : Set Circle) := p.property
     have hf : frontier (univ : Set Circle) = ∅ := frontier_univ
     have hm : (show Circle from p.val) ∈ (∅ : Set Circle) := hf ▸ hp
     exact Set.notMem_empty _ hm⟩
 
-def radialEndpointEquiv : (Fin 0 × Bool) ≃ radialEdgeBundle.EdgeEnd :=
+def radialEndpointEquiv : (Fin 0 × Bool) ≃ RadialEdgeBundle.radialEdgeBundle.EdgeEnd :=
   Equiv.equivOfIsEmpty _ _
 
 def radialCircleTriv (q : ClosedCell 2 × Circle) : carrier.Carrier :=
@@ -85,16 +85,16 @@ theorem radialCircleTriv_fibre (c : Circle) (x : ClosedCell 2) :
 
 theorem radialCircleTriv_height (q : ClosedCell 2 × Circle) :
     height (radialCircleTriv q) =
-      ‖(DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm q.1).down.val‖ ^ 2 / 4 - 1 :=
-  edgeHalfCarrier_height (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm q.1, q.2)
+      ‖(DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unitDiscClosedCell.{0}.symm q.1).down.val‖ ^ 2 / 4 - 1 :=
+  edgeHalfCarrier_height (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unitDiscClosedCell.{0}.symm q.1, q.2)
 
 theorem radialCircleTriv_boundary (c : Circle) {x : ClosedCell 2} :
     x ∈ diskRim ↔ height (radialCircleTriv (x, c)) = -(3 / 4 : ℝ) := by
-  have hi := (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm.isLocalDiffeomorph x).isBoundaryPoint_iff
+  have hi := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unitDiscClosedCell.{0}.symm.isLocalDiffeomorph x).isBoundaryPoint_iff
     (by simp)
   rw [radialCircleTriv_height]
   change (𝓡∂ 2).IsBoundaryPoint x ↔ _
-  rw [hi, DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDisc_isBoundaryPoint_iff]
+  rw [hi, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unitDisc_isBoundaryPoint_iff]
   constructor <;> intro h <;> linarith only [h]
 
 theorem radialCircleTriv_range :
@@ -108,8 +108,8 @@ theorem radialCircleTriv_range :
     obtain ⟨z, rfl⟩ := edgeClosedCellProduct.surjective q
     exact ⟨z, rfl⟩
 
-theorem radialWholeComponent (C : radialEdgeBundle.EdgeBaseComponent) :
-    radialEdgeBundle.wholeComponent C =
+theorem radialWholeComponent (C : RadialEdgeBundle.radialEdgeBundle.EdgeBaseComponent) :
+    RadialEdgeBundle.radialEdgeBundle.wholeComponent C =
       {p : carrier.Carrier | height p ≤ -(3 / 4 : ℝ)} := by
   ext p
   constructor
@@ -122,17 +122,17 @@ theorem radialWholeComponent (C : radialEdgeBundle.EdgeBaseComponent) :
     exact mem_univ _
 
 theorem radialCircleTriv_proj (x : ClosedCell 2) (c : Circle) :
-    ∃ hx : radialCircleTriv (x, c) ∈ radialEdgeBundle.source,
-      radialEdgeBundle.proj ⟨radialCircleTriv (x, c), hx⟩ = c := by
+    ∃ hx : radialCircleTriv (x, c) ∈ RadialEdgeBundle.radialEdgeBundle.source,
+      RadialEdgeBundle.radialEdgeBundle.proj ⟨radialCircleTriv (x, c), hx⟩ = c := by
   rw [radialCircleTriv_fibre]
-  refine ⟨?_, edgeLongitude_fibre c x⟩
+  refine ⟨?_, RadialEdgeBundle.edgeLongitude_fibre c x⟩
   exact (edgeCoreFibreAt_height c x).trans_lt neg_threeQuarters_lt_zero
 
 theorem radialCircleTriv_disk (c : Circle) :
-    range (fun x => radialCircleTriv (x, c)) = radialEdgeBundle.disk c := by
+    range (fun x => radialCircleTriv (x, c)) = RadialEdgeBundle.radialEdgeBundle.disk c := by
   have he : (fun x => radialCircleTriv (x, c)) = edgeFibreAt c :=
     funext (radialCircleTriv_fibre c)
-  rw [he, edgeFibreAt_range]
+  rw [he, RadialEdgeBundle.edgeFibreAt_range]
   ext p
   constructor
   · rintro ⟨hc, hh⟩
@@ -142,7 +142,7 @@ theorem radialCircleTriv_disk (c : Circle) :
     exact ⟨hc, hh⟩
 
 theorem radialCircleTriv_rim (c : Circle) :
-    (fun x => radialCircleTriv (x, c)) '' diskRim = radialEdgeBundle.rim c := by
+    (fun x => radialCircleTriv (x, c)) '' diskRim = RadialEdgeBundle.radialEdgeBundle.rim c := by
   ext p
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -150,14 +150,14 @@ theorem radialCircleTriv_rim (c : Circle) :
     exact ⟨⟨radialCircleTriv (x, c), hs⟩,
       ⟨hproj, (radialCircleTriv_boundary c (x := x)).mp hx⟩, rfl⟩
   · rintro ⟨q, ⟨hc, hh⟩, rfl⟩
-    have hqd : q.val ∈ radialEdgeBundle.disk c := ⟨q, ⟨hc, hh.le⟩, rfl⟩
+    have hqd : q.val ∈ RadialEdgeBundle.radialEdgeBundle.disk c := ⟨q, ⟨hc, hh.le⟩, rfl⟩
     rw [← radialCircleTriv_disk] at hqd
     obtain ⟨x, hx⟩ := hqd
     refine ⟨x, ?_, hx⟩
     apply (radialCircleTriv_boundary c (x := x)).mpr
     exact (congrArg height hx).trans hh
 
-def radialEdgeComponentModels : EdgeComponentModels radialEdgeBundle where
+def radialEdgeComponentModels : EdgeComponentModels RadialEdgeBundle.radialEdgeBundle where
   intervalCount := 0
   circleCount := 1
   componentEquiv := radialComponentEquiv
@@ -183,4 +183,4 @@ def radialEdgeComponentModels : EdgeComponentModels radialEdgeBundle where
   circleTriv_disk _ := radialCircleTriv_disk
   circleTriv_rim _ := radialCircleTriv_rim
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

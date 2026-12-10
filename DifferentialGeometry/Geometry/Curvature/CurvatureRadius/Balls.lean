@@ -22,11 +22,11 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison
 open Filter Set
 open scoped Manifold ContDiff ENNReal NNReal Topology
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -51,11 +51,10 @@ theorem curvatureRadius_le_iff {g : SmoothRiemannianMetric I M} {p : M} {a : ℝ
   unfold curvatureRadius
   simp only [iSup_le_iff]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -137,11 +136,10 @@ theorem exists_admissible_gt_of_ofReal_lt_curvatureRadius (g : SmoothRiemannianM
   obtain ⟨hP, hs⟩ := lt_iSup_iff.mp hs
   exact ⟨s, (ENNReal.ofReal_lt_ofReal_iff hspos).mp hs, hspos, hP⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -222,11 +220,11 @@ theorem physical_curvatureRadius_eq_of_normalized
   rw [hundo, hradius, ← ENNReal.ofReal_mul (Real.sqrt_nonneg t)] at h
   exact h
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -238,7 +236,7 @@ private theorem curvatureRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
     0 < curvatureRadius g p := by
   have hcont : Continuous (fun y : M =>
       normSq0S (I := I) g y 4 (metricRm04 (I := I) (M := M) g y)) :=
-    Tensor0SBundle.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g)
   have hU : {y : M | normSq0S (I := I) g y 4 (metricRm04 (I := I) (M := M) g y) <
       normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1} ∈ 𝓝 p :=
     hcont.continuousAt.preimage_mem_nhds (Iio_mem_nhds (lt_add_one _))
@@ -278,7 +276,7 @@ private theorem curvatureRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
         normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1 := by
       simp only [Set.mem_ofPred_eq, metricRm04_apply] at hqU
       exact hqU.le
-    have hsec := Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+    have hsec := DifferentialGeometry.Geometry.Metric.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
       (I := I) g q hqC
     exact hsec.mono (by linarith)
   calc (0 : ℝ≥0∞) < ENNReal.ofReal r := ENNReal.ofReal_pos.mpr hrpos
@@ -409,11 +407,10 @@ theorem exists_toReal_curvatureRadius_bounds [CompactSpace M]
   · have h := hb (mem_image_of_mem _ (mem_univ p))
     simpa using h
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -461,4 +458,4 @@ theorem sectional_ball_of_buffer {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (hκ : κ ≤ -(r ^ 2)⁻¹) : ∀ y ∈ _root_.Metric.ball p R, SectionalBoundedBelowAt g y κ :=
   fun y hy => (h y (_root_.Metric.ball_subset_ball hR hy)).mono hκ
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

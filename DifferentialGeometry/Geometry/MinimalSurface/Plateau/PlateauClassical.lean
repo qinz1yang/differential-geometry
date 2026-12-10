@@ -21,8 +21,7 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Extinction
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -31,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [CompleteSpace E]
 
 private theorem closedCube_subset_closedBall_finrank (n : ℕ) (hn : 1 ≤ n) :
-    closedCube n ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) (n : ℝ) := by
+    PlateauClassical.closedCube n ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) (n : ℝ) := by
   intro y hy
   rw [EuclideanSpace.closedBall_zero_eq (n : ℝ) (by positivity)]
   change ∑ i : Fin n, y i ^ 2 ≤ (n : ℝ) ^ 2
@@ -44,12 +43,12 @@ private theorem closedCube_subset_closedBall_finrank (n : ℕ) (hn : 1 ≤ n) :
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   nlinarith
 
-private theorem openCube_subset_closedCube (n : ℕ) : openCube n ⊆ closedCube n :=
+private theorem openCube_subset_closedCube (n : ℕ) : PlateauClassical.openCube n ⊆ PlateauClassical.closedCube n :=
   fun _ hy i => (hy i).le
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem compact_homogeneous_regularity
     [I.Boundaryless] [T2Space Q] [CompactSpace Q] [ConnectedSpace Q]
     (g : SmoothRiemannianMetric I Q) (n : ℕ) (hn : 1 ≤ n)
@@ -58,7 +57,7 @@ theorem compact_homogeneous_regularity
       d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace Q) ∧
       (∀ p q : Q, @edist Q d.toEDist p q = riemannianEDistOf g p q) ∧
       @CompleteSpace Q d.toUniformSpace ∧
-      Nonempty (HomogeneousCoordinates g n) := by
+      Nonempty (PlateauClassical.HomogeneousCoordinates g n) := by
   have hT3 : T3Space Q := inferInstance
   let : T3Space Q := hT3
   let : RiemannianBundle (TangentSpace I : Q → Type _) := ⟨g.toRiemannianMetric⟩
@@ -66,24 +65,24 @@ theorem compact_homogeneous_regularity
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace Q := EMetricSpace.ofRiemannianMetric I Q
   have hfin : ∀ p q : Q, edist p q ≠ ⊤ := fun p q =>
-    DifferentialGeometry.Analysis.edist_ne_top_of_preconnected p q
+    DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected p q
   have hcomplete : @CompleteSpace Q (EMetricSpace.toMetricSpace hfin).toUniformSpace :=
     (DifferentialGeometry.RiemannianMetricComplete.of_compact (I := I) g).complete
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
   let : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   let : Nonempty c.Q := ⟨c.equiv (Classical.arbitrary Q)⟩
   let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
-    Diffeomorph.pullbackMetricCross g Φ.symm
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm
   let V := EuclideanSpace ℝ (Fin n)
   let e : V ≃L[ℝ] E :=
     ContinuousLinearEquiv.ofFinrankEq (by rw [finrank_euclideanSpace_fin]; exact hdim.symm)
   obtain ⟨m, A, hm, hmA, ψ, hψ, hC⟩ :=
     DifferentialGeometry.Geometry.exists_uniform_metric_charts g' e (n : ℝ)
       (fun i : Fin n => EuclideanSpace.single i 1)
-  have hcube : closedCube n ⊆ Metric.closedBall (0 : V) (n : ℝ) :=
+  have hcube : PlateauClassical.closedCube n ⊆ Metric.closedBall (0 : V) (n : ℝ) :=
     closedCube_subset_closedBall_finrank n hn
   let chart : Q → OpenPartialHomeomorph V Q := fun p =>
     (ψ (Φ p)).trans (Φ.symm.toHomeomorph.toOpenPartialHomeomorph)
@@ -92,7 +91,7 @@ theorem compact_homogeneous_regularity
   have hpt (p : Q) (y : V) : (chart p) y = Φ.symm ((ψ (Φ p)) y) := by
     rw [hchart p]
     rfl
-  have hsrc (p : Q) : closedCube n ⊆ (chart p).source := by
+  have hsrc (p : Q) : PlateauClassical.closedCube n ⊆ (chart p).source := by
     intro y hy
     rw [OpenPartialHomeomorph.trans_source]
     exact ⟨(hψ (Φ p)).1 (hcube hy), by simp⟩
@@ -138,7 +137,7 @@ theorem compact_homogeneous_regularity
     rw [h3]
     simp only [Homeomorph.toOpenPartialHomeomorph_target, univ_inter]
     exact h1
-  let atPoint : Q → CubeChart (I := I) (Q := Q) n := fun p => {
+  let atPoint : Q → PlateauClassical.CubeChart (I := I) (Q := Q) n := fun p => {
     chart := chart p
     closedCube_subset_source := hsrc p
     smooth := hsmooth p
@@ -151,11 +150,11 @@ theorem compact_homogeneous_regularity
     have hys : y ∈ (ψ (Φ p)).source := by
       rw [OpenPartialHomeomorph.trans_source] at hy
       exact hy.1
-    have hpb := Diffeomorph.pullbackMetricCross_inner (g := g) (Φ := Φ.symm)
+    have hpb := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g := g) (Φ := Φ.symm)
       ((ψ (Φ p)) y)
       (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) (ψ (Φ p)) y v)
       (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) (ψ (Φ p)) y w)
-    unfold CubeChart.pullMetric
+    unfold PlateauClassical.CubeChart.pullMetric
     erw [hmfv p hys v, hmfv p hys w, hpt p y]
     exact hpb.symm
   refine ⟨EMetricSpace.toMetricSpace hfin, rfl, ?_, hcomplete, ?_⟩
@@ -194,35 +193,35 @@ theorem compact_homogeneous_regularity
 
 omit [CompleteSpace E] in
 theorem finite_lipschitz_spanning_disk [I.Boundaryless] [T2Space Q] [CompactSpace Q]
-    (g : SmoothRiemannianMetric I Q) (gamma : Width.RegularLoop I Q)
-    (hctr : Surgery.Topology.IsContractibleLoop gamma.toContinuousLoop) :
+    (g : SmoothRiemannianMetric I Q) (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop gamma.toContinuousLoop) :
     ∃ v : DifferentialGeometry.Geometry.Measure.LipschitzDisk g,
       (∀ theta, v.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) ∧
       IntegrableOn (DifferentialGeometry.Geometry.Measure.diskJacobian g v.map) (Metric.closedBall (0 : ℂ) 1) := by
   obtain ⟨v⟩ := DifferentialGeometry.Geometry.Measure.rfs_disk_competitor_exists g gamma.toContinuousLoop hctr
-    (Width.RegularLoop.isLipschitz (I := I) g gamma)
+    (DifferentialGeometry.Topology.LoopSpace.RegularLoop.isLipschitz (I := I) g gamma)
   exact ⟨v.1, v.2, v.1.integrable_jacobian g⟩
 
 theorem classical_plateau_boundary_regularity
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3)
-    (gamma : Width.RegularLoop I Q)
-    (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (Width.loopLift gamma.toContinuousLoop))
-    (hemb : Topology.IsEmbedding (gamma : Surgery.Topology.Circle → Q))
-    (himm : ∀ t, Width.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
-    (u : InteriorSmoothDisk (I := I) (Q := Q))
+    (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift gamma.toContinuousLoop))
+    (hemb : Topology.IsEmbedding (gamma : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q))
+    (himm : ∀ t, DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
+    (u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q))
     (hconf : u.IsConformal g) (hharm : u.IsHarmonic g)
-    (htrace : Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop) :
-    ∃ w : Width.SmoothDisk (I := I) (Q := Q),
+    (htrace : Plateau.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop) :
+    ∃ w : Plateau.SmoothDisk (I := I) (Q := Q),
       w.map = u.map ∧ w.IsConformal g ∧ w.IsHarmonic g := by
-  let U := diskExtension u.map
+  let U := DifferentialGeometry.Geometry.Measure.diskExtension u.map
   let G : Q → E →L[ℝ] E →L[ℝ] ℝ := fun q => g.inner q
   let conformalPair : Q → (ℂ →L[ℝ] E) → Prop := fun p D =>
     G p (D 1) (D Complex.I) = 0 ∧
       G p (D 1) (D 1) = G p (D Complex.I) (D Complex.I)
   have hUc : ContinuousOn U (Metric.closedBall (0 : ℂ) 1) := by
     apply continuousOn_iff_continuous_domRestrict.mpr
-    exact u.map.continuous.congr (fun z => (diskExtension_coe u.map z).symm)
+    exact u.map.continuous.congr (fun z => (DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map z).symm)
   have hgerm {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) 1)
       (F : DiskLocalExtension (I := I) u.map ⟨z, Metric.ball_subset_closedBall hz⟩) :
       F.map =ᶠ[𝓝 z] U := by
@@ -247,25 +246,25 @@ theorem classical_plateau_boundary_regularity
       conformalPair (U z) (mfderiv 𝓘(ℝ, ℂ) I U z) := by
     have h := hconf ⟨z, Metric.ball_subset_closedBall hz⟩ hz
     have he : U z = u.map ⟨z, Metric.ball_subset_closedBall hz⟩ :=
-      diskExtension_coe u.map ⟨z, Metric.ball_subset_closedBall hz⟩
+      DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map ⟨z, Metric.ball_subset_closedBall hz⟩
     change conformalPair (u.map ⟨z, Metric.ball_subset_closedBall hz⟩)
       (mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) z) at h
     rw [hd z hz, ← he] at h
     exact h
-  have htr (z : ℂ) (hz : ‖z‖ = 1) : U z ∈ range (gamma : Surgery.Topology.Circle → Q) := by
+  have htr (z : ℂ) (hz : ‖z‖ = 1) : U z ∈ range (gamma : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) := by
     let c : Circle := ⟨z, by
       change z ∈ Metric.sphere (0 : ℂ) 1
       exact mem_sphere_zero_iff_norm.mpr hz⟩
     obtain ⟨θ, hθ⟩ := (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).surjective c
     obtain ⟨t, ht⟩ := QuotientAddGroup.mk_surjective θ
     obtain ⟨φ, _, _, hφ⟩ := htrace
-    have hb : (diskBoundary (t : Surgery.Topology.Circle) : ℂ) = z := by
-      change (AddCircle.toCircle (t : Surgery.Topology.Circle) : ℂ) = z
+    have hb : (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : ℂ) = z := by
+      change (AddCircle.toCircle (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : ℂ) = z
       rw [ht, ← AddCircle.homeomorphCircle_apply one_ne_zero, hθ]
-    refine ⟨(φ t : Surgery.Topology.Circle), ?_⟩
+    refine ⟨(φ t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle), ?_⟩
     rw [← hb]
-    change gamma (φ t : Surgery.Topology.Circle) = diskExtension u.map (diskBoundary (t : Surgery.Topology.Circle))
-    rw [diskExtension_coe]
+    change gamma (φ t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = DifferentialGeometry.Geometry.Measure.diskExtension u.map (diskBoundary (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+    rw [DifferentialGeometry.Geometry.Measure.diskExtension_coe]
     exact (hφ t).symm
   let : FiniteDimensional ℝ E := .of_finrank_pos (by rw [hdim]; norm_num)
   have hreg := Geometry.contMDiffOn_closedDisk_of_embedded_loop g (by norm_num : (0 : ℝ) < 1)
@@ -305,7 +304,7 @@ theorem classical_plateau_boundary_regularity
     exact h1.trans h2
   refine ⟨w, rfl, ?_, ?_⟩
   · intro q
-    have hp : V q = u.map q := (hVU q.property).trans (diskExtension_coe _ q)
+    have hp : V q = u.map q := (hVU q.property).trans (DifferentialGeometry.Geometry.Measure.diskExtension_coe _ q)
     change conformalPair (u.map q)
       (mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) q)
     rw [hwd, ← hp]
@@ -330,24 +329,24 @@ theorem classical_plateau_boundary_regularity
 omit [IsManifold I ∞ Q] [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem plateau_component_topology
     [I.Boundaryless] [CompactSpace Q]
-    (gamma : Width.RegularLoop I Q)
-    (hctr : Surgery.Topology.IsContractibleLoop gamma.toContinuousLoop) :
+    (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop gamma.toContinuousLoop) :
     ∃ U : TopologicalSpace.Opens Q,
-      (U : Set Q) = connectedComponent (gamma (0 : Surgery.Topology.Circle)) ∧
+      (U : Set Q) = connectedComponent (gamma (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∧
       IsClosed (U : Set Q) ∧ IsCompact (U : Set Q) ∧ IsConnected (U : Set Q) ∧
       (∀ u : C(DifferentialGeometry.Geometry.Measure.Disk, Q),
         ((∀ theta, u (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) ∨
-          Width.IsSignedWeaklyMonotoneTrace u gamma.toContinuousLoop) →
+          Plateau.IsSignedWeaklyMonotoneTrace u gamma.toContinuousLoop) →
         ∀ z, u z ∈ U) ∧
-      ∃ gamma0 : C(Surgery.Topology.Circle, U),
+      ∃ gamma0 : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, U),
         (∀ theta, (gamma0 theta : Q) = gamma theta) ∧
-        Surgery.Topology.IsContractibleLoop gamma0 := by
+        DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop gamma0 := by
   let : LocallyConnectedSpace H := I.toHomeomorph.locallyConnectedSpace
   let : LocallyConnectedSpace Q := ChartedSpace.locallyConnectedSpace H Q
   obtain ⟨U, hU, hclosed, hcompact, hconn, hgamma, hdisk, gamma0, hgamma0, hctr0⟩ :=
     DifferentialGeometry.Topology.exists_component_of_contractibleLoop
       gamma.toContinuousLoop hctr
-  have hbd (theta : Surgery.Topology.Circle) :
+  have hbd (theta : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
       DifferentialGeometry.Geometry.Measure.diskBoundary theta =
         DifferentialGeometry.Topology.diskBoundary
           (theta : DifferentialGeometry.Topology.loopCircle) :=
@@ -369,12 +368,12 @@ theorem plateau_component_disk_geometry
     (g : SmoothRiemannianMetric I Q) (U : TopologicalSpace.Opens Q) :
     letI : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
     (∀ v : C(DifferentialGeometry.Geometry.Measure.Disk, U),
-      ((∃ u : Width.SmoothDisk (I := I) (Q := U), u.map = v) ↔
-        ∃ u : Width.SmoothDisk (I := I) (Q := Q), ∀ z, u.map z = (v z : Q))) ∧
+      ((∃ u : Plateau.SmoothDisk (I := I) (Q := U), u.map = v) ↔
+        ∃ u : Plateau.SmoothDisk (I := I) (Q := Q), ∀ z, u.map z = (v z : Q))) ∧
     (∀ v : C(DifferentialGeometry.Geometry.Measure.Disk, U), DifferentialGeometry.Geometry.Measure.diskArea (g.restrictOpen U) v =
       DifferentialGeometry.Geometry.Measure.diskArea g (fun z => (v z : Q))) ∧
-    ∀ (v : Width.SmoothDisk (I := I) (Q := U))
-      (u : Width.SmoothDisk (I := I) (Q := Q)),
+    ∀ (v : Plateau.SmoothDisk (I := I) (Q := U))
+      (u : Plateau.SmoothDisk (I := I) (Q := Q)),
       (∀ z, u.map z = (v.map z : Q)) →
       (∀ z X, (v.differential z X : E) = (u.differential z X : E)) ∧
       (v.IsConformal (g.restrictOpen U) ↔ u.IsConformal g) ∧
@@ -383,11 +382,11 @@ theorem plateau_component_disk_geometry
   let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
   refine ⟨?_, ?_, ?_⟩
   · intro v
-    exact Width.smoothDisk_subtypeVal_iff U v
+    exact Plateau.smoothDisk_subtypeVal_iff U v
   · intro v
     exact DifferentialGeometry.Geometry.diskArea_subtypeVal g U v
   · intro v u hmap
-    exact ⟨Width.differential_subtypeVal U v u hmap,
-      Width.conformal_subtypeVal g U v u hmap, Width.harmonic_subtypeVal g U v u hmap⟩
+    exact ⟨Plateau.differential_subtypeVal U v u hmap,
+      Plateau.conformal_subtypeVal g U v u hmap, Plateau.harmonic_subtypeVal g U v u hmap⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

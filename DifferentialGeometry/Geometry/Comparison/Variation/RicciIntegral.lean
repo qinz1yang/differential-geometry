@@ -17,15 +17,15 @@ noncomputable section
 open Bundle Filter MeasureTheory Set intervalIntegral
 open scoped Bundle ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 universe u uE uH
 
@@ -37,8 +37,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem weight_integrable
     (g : SmoothRiemannianMetric I M) (gamma : Real → M)
     {L : Real} (hL : 0 < L)
@@ -50,7 +50,7 @@ private theorem weight_integrable
       covDerivAlong (I := I) g gamma (e i).toFun t = 0)
     (c : Real → Real) (hc : ContDiff Real ∞ c) :
     ∀ i, IntervalIntegrable
-      (fun t ↦ indexFormIntegrand (I := I) g gamma
+      (fun t ↦ SecondVariation.indexFormIntegrand (I := I) g gamma
         (SectionAlongCurve.smulFun c (e i)).toFun
         (SectionAlongCurve.smulFun c (e i)).toFun t) volume 0 L := by
   intro i
@@ -60,12 +60,12 @@ private theorem weight_integrable
       (fun t : Real ↦
         (TotalSpace.mk' E (gamma t) ((e i).toFun t) : TangentBundle I M))
       (Icc 0 L) :=
-    sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn
+    ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn
       (I := I) gamma (e i).toFun hgamma (fun t ht ↦ heDiff i t ht)
   have hA : ContinuousOn
       (fun t : Real ↦ g.inner (gamma t) ((e i).toFun t) ((e i).toFun t))
       (Icc 0 L) :=
-    continuousOn_g_inner_along_curve (I := I) (M := M) g heTotal heTotal
+    SecondVariation.continuousOn_g_inner_along_curve (I := I) (M := M) g heTotal heTotal
   have hUnique : UniqueMDiffOn 𝓘(Real, Real) (Icc (0 : Real) L) := by
     intro t ht
     rw [uniqueMDiffWithinAt_iff_uniqueDiffWithinAt]
@@ -93,7 +93,7 @@ private theorem weight_integrable
             (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1)
             (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1))))
       (Icc 0 L) :=
-    riemannOp_along_curve_continuousOn (I := I) g hgamma.continuousOn
+    SecondVariation.riemannOp_along_curve_continuousOn (I := I) g hgamma.continuousOn
       heTotal hVel hVel
   have hB : ContinuousOn
       (fun t : Real ↦ g.inner (gamma t)
@@ -101,7 +101,7 @@ private theorem weight_integrable
           (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1)
           (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1))
         ((e i).toFun t)) (Icc 0 L) :=
-    continuousOn_g_inner_along_curve (I := I) (M := M) g hRiem heTotal
+    SecondVariation.continuousOn_g_inner_along_curve (I := I) (M := M) g hRiem heTotal
   have hInt : IntervalIntegrable
       (fun t : Real ↦
         (deriv c t * deriv c t) *
@@ -126,10 +126,10 @@ private theorem weight_integrable
   have hnabla : covDerivAlong (I := I) g gamma
       (SectionAlongCurve.smulFun c (e i)).toFun t =
       deriv c t • (e i).toFun t := by
-    have hkey := covDerivAlong_smulFun (I := I) g gamma c (e i).toFun t
+    have hkey := ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g gamma c (e i).toFun t
       (hc.differentiable (by simp) t) (heDiff i t ht')
     rwa [hpar i t ht', smul_zero, add_zero] at hkey
-  unfold indexFormIntegrand
+  unfold SecondVariation.indexFormIntegrand
   simp only [SectionAlongCurve.smulFun_toFun]
   rw [hnabla]
   let B : E →L[Real] E →L[Real] Real := g.inner (gamma t)
@@ -141,8 +141,8 @@ private theorem weight_integrable
   simp only [map_smul, smul_apply, smul_eq_mul]
   ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem sum_index_weight
     (g : SmoothRiemannianMetric I M) (gamma : Real → M)
     {L : Real} (uPrime : Real → E)
@@ -163,7 +163,7 @@ private theorem sum_index_weight
     (c : Real → Real) (hc : ContDiff Real ∞ c) :
     ∀ t ∈ Icc (0 : Real) L,
       (∑ i : Fin (Module.finrank Real E - 1),
-        indexFormIntegrand (I := I) g gamma
+        SecondVariation.indexFormIntegrand (I := I) g gamma
           (SectionAlongCurve.smulFun c (e i)).toFun
           (SectionAlongCurve.smulFun c (e i)).toFun t) =
       (Module.finrank Real E - 1 : Real) * deriv c t ^ 2 -
@@ -183,21 +183,21 @@ private theorem sum_index_weight
       covDerivAlong (I := I) g gamma
           (SectionAlongCurve.smulFun c (e i)).toFun t =
         deriv c t • (e i).toFun t := by
-    have hkey := covDerivAlong_smulFun (I := I) g gamma c (e i).toFun t
+    have hkey := ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g gamma c (e i).toFun t
       (hc.differentiable (by simp) t) (heDiff i t ht)
     rwa [hpar i t ht, smul_zero, add_zero] at hkey
   have hone (i : Fin (Module.finrank Real E - 1)) :
       g.inner (gamma t) ((e i).toFun t) ((e i).toFun t) = 1 := by
     simpa using hON t ht i i
   have hi (i : Fin (Module.finrank Real E - 1)) :
-      indexFormIntegrand (I := I) g gamma
+      SecondVariation.indexFormIntegrand (I := I) g gamma
           (SectionAlongCurve.smulFun c (e i)).toFun
           (SectionAlongCurve.smulFun c (e i)).toFun t =
         deriv c t ^ 2 - c t ^ 2 *
           g.inner (gamma t)
             (riemannOp (leviCivitaConnection (I := I) g) (gamma t)
               ((e i).toFun t) (uPrime t) (uPrime t)) ((e i).toFun t) := by
-    unfold indexFormIntegrand
+    unfold SecondVariation.indexFormIntegrand
     simp only [SectionAlongCurve.smulFun_toFun]
     have hvel : mfderiv 𝓘(Real, Real) I gamma t (1 : Real) = uPrime t :=
       huPrime t ht
@@ -227,8 +227,8 @@ private theorem sum_index_weight
   have hn : 1 ≤ Module.finrank Real E := Nat.pos_of_ne_zero (NeZero.ne _)
   rw [Nat.cast_sub hn, Nat.cast_one]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem smooth_index_nonneg
     (g : SmoothRiemannianMetric I M)
     (gamma : Real → M) {L : Real} (hL : 0 < L)
@@ -237,7 +237,7 @@ private theorem smooth_index_nonneg
     (hmin : ∀ eta : Real → M,
       ContMDiffOn 𝓘(Real, Real) I 1 eta (Icc 0 L) →
       eta 0 = gamma 0 → eta L = gamma L →
-      arcLength (I := I) g gamma 0 L ≤ arcLength (I := I) g eta 0 L)
+      Curve.arcLength (I := I) g gamma 0 L ≤ Curve.arcLength (I := I) g eta 0 L)
     (hunit : ∀ t ∈ Icc (0 : Real) L,
       g.inner (gamma t) (mfderiv 𝓘(Real, Real) I gamma t 1)
         (mfderiv 𝓘(Real, Real) I gamma t 1) = 1)
@@ -267,13 +267,13 @@ private theorem smooth_index_nonneg
     (hgamma.contMDiffOn.of_le (by simp))
     e heDiff hpar c hc
   have hEach : ∀ i : Fin (Module.finrank Real E - 1),
-      0 ≤ indexForm (I := I) g gamma 0 L
+      0 ≤ SecondVariation.indexForm (I := I) g gamma 0 L
         (SectionAlongCurve.smulFun c (e i)).toFun
         (SectionAlongCurve.smulFun c (e i)).toFun := by
     intro i
     have hcM : ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ c := by
       rwa [contMDiff_iff_contDiff]
-    have hVBundle := contMDiff_smul_bundleField_perp (I := I)
+    have hVBundle := PerpendicularFrame.contMDiff_smul_bundleField_perp (I := I)
       hgamma hcM (heBundle i)
     have hVperp : ∀ t ∈ Icc (0 : Real) L,
         g.inner (gamma t) ((SectionAlongCurve.smulFun c (e i)).toFun t)
@@ -296,18 +296,18 @@ private theorem smooth_index_nonneg
               (mfderiv 𝓘(Real, Real) I gamma t 1) := by
                 rw [smul_apply, smul_eq_mul]
       rw [hleft, hperp t ht i, mul_zero]
-    refine indexForm_nonneg_of_minimising_geodesic (I := I)
+    refine SecondVariation.indexForm_nonneg_of_minimising_geodesic (I := I)
       g gamma L (SectionAlongCurve.smulFun c (e i)).toFun hL.le
       (hVBundle.of_le (WithTop.coe_le_coe.2 le_top)) hgeo hmin hunit hVperp ?_ ?_
     · simp only [SectionAlongCurve.smulFun_toFun, hc0, zero_smul]
     · simp only [SectionAlongCurve.smulFun_toFun, hcL, zero_smul]
   have hSum : 0 ≤ ∑ i : Fin (Module.finrank Real E - 1),
-      indexForm (I := I) g gamma 0 L
+      SecondVariation.indexForm (I := I) g gamma 0 L
         (SectionAlongCurve.smulFun c (e i)).toFun
         (SectionAlongCurve.smulFun c (e i)).toFun :=
     Finset.sum_nonneg (fun i _ ↦ hEach i)
   have hEq : (∑ i : Fin (Module.finrank Real E - 1),
-      indexForm (I := I) g gamma 0 L
+      SecondVariation.indexForm (I := I) g gamma 0 L
         (SectionAlongCurve.smulFun c (e i)).toFun
         (SectionAlongCurve.smulFun c (e i)).toFun) =
       ∫ t in (0 : Real)..L,
@@ -316,11 +316,11 @@ private theorem smooth_index_nonneg
             (mfderiv 𝓘(Real, Real) I gamma t 1)
             (mfderiv 𝓘(Real, Real) I gamma t 1) := by
     rw [show (∑ i : Fin (Module.finrank Real E - 1),
-        indexForm (I := I) g gamma 0 L
+        SecondVariation.indexForm (I := I) g gamma 0 L
           (SectionAlongCurve.smulFun c (e i)).toFun
           (SectionAlongCurve.smulFun c (e i)).toFun) =
       ∑ i : Fin (Module.finrank Real E - 1), ∫ t in (0 : Real)..L,
-        indexFormIntegrand (I := I) g gamma
+        SecondVariation.indexFormIntegrand (I := I) g gamma
           (SectionAlongCurve.smulFun c (e i)).toFun
           (SectionAlongCurve.smulFun c (e i)).toFun t from rfl]
     rw [← intervalIntegral.integral_finsetSum (fun i _ ↦ hInt i)]
@@ -332,8 +332,8 @@ private theorem smooth_index_nonneg
       (fun _ _ ↦ rfl) hunit e heDiff hpar hON hperp c hc t ht
   rwa [hEq] at hSum
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem continuous_ricciTensor_mfderiv
     (g : SmoothRiemannianMetric I M) {gamma : Real → M}
     (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma) :
@@ -362,8 +362,8 @@ private theorem continuous_ricciTensor_mfderiv
       (b := gamma) hRicSec hVel hVel
   exact (continuous_snd.comp (Trivial.homeomorphProd M Real).continuous).comp hScalar
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem integral_sq_mul_ricciTensor_le
     (g : SmoothRiemannianMetric I M)
     (gamma : Real → M) {L : Real} (hL : 0 ≤ L)
@@ -375,7 +375,7 @@ theorem integral_sq_mul_ricciTensor_le
     (hmin : ∀ eta : Real → M,
       ContMDiffOn 𝓘(Real, Real) I 1 eta (Icc 0 L) →
       eta 0 = gamma 0 → eta L = gamma L →
-      arcLength (I := I) g gamma 0 L ≤ arcLength (I := I) g eta 0 L)
+      Curve.arcLength (I := I) g gamma 0 L ≤ Curve.arcLength (I := I) g eta 0 L)
     (q : timeH1 Real L) (hq0 : q.toFun 0 = 0) (hqL : q.toFun L = 0) :
     (∫ t in (0 : Real)..L, q.toFun t ^ 2 * ricciTensor (I := I) g (gamma t)
       (mfderiv 𝓘(Real, Real) I gamma t 1)
@@ -396,7 +396,7 @@ theorem integral_sq_mul_ricciTensor_le
     ricciTensor (I := I) g (gamma t) (velocity t) (velocity t)
   let : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   obtain ⟨e, heDiff, hpar, hON, hperp, heBundle⟩ :=
-    exists_parallel_perp_frame (I := I) g gamma hgamma hLpos hgeo
+    PerpendicularFrame.exists_parallel_perp_frame (I := I) g gamma hgamma hLpos hgeo
       (hunit 0 ⟨le_rfl, hL0⟩)
   obtain ⟨w, f, hf, hwf, hf0, hfL, _hfNear0, _hfNearL, hw, hwD⟩ :=
     exists_smooth_approximation_const_nhds_endpoints hLpos q
@@ -527,8 +527,8 @@ theorem integral_sq_mul_ricciTensor_le
     linarith
   exact hWeighted
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem integral_ricciTensor_le_of_endpoint_bound
     (g : SmoothRiemannianMetric I M)
     (gamma : Real → M) {L r A : Real}
@@ -541,7 +541,7 @@ theorem integral_ricciTensor_le_of_endpoint_bound
     (hmin : ∀ eta : Real → M,
       ContMDiffOn 𝓘(Real, Real) I 1 eta (Icc 0 L) →
       eta 0 = gamma 0 → eta L = gamma L →
-      arcLength (I := I) g gamma 0 L ≤ arcLength (I := I) g eta 0 L)
+      Curve.arcLength (I := I) g gamma 0 L ≤ Curve.arcLength (I := I) g eta 0 L)
     (hRic : ∀ t ∈ Icc (0 : Real) L, t < r ∨ L - r < t →
       ricciTensor (I := I) g (gamma t)
         (mfderiv 𝓘(Real, Real) I gamma t 1)
@@ -747,7 +747,7 @@ theorem sum_indexIntegrand_eq_weighted_ricci
       (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)) = 0) :
     (∑ i : Fin (Module.finrank Real E - 1),
       DifferentialGeometry.Analysis.ODE.indexIntegrand
-        (perpCurvOp (I := I) g gamma F)
+        (PerpendicularFrame.perpCurvOp (I := I) g gamma F)
         (fun _s => w • EuclideanSpace.single i (1 : Real))
         (fun _s => dw • EuclideanSpace.single i (1 : Real))
         (fun _s => w • EuclideanSpace.single i (1 : Real))
@@ -759,7 +759,7 @@ theorem sum_indexIntegrand_eq_weighted_ricci
   classical
   have hcurv (i : Fin (Module.finrank Real E - 1)) :
       inner Real
-        (perpCurvOp (I := I) g gamma F t
+        (PerpendicularFrame.perpCurvOp (I := I) g gamma F t
           (w • EuclideanSpace.single i (1 : Real)))
         (w • EuclideanSpace.single i (1 : Real)) =
       w ^ 2 * g.inner (gamma t)
@@ -768,7 +768,7 @@ theorem sum_indexIntegrand_eq_weighted_ricci
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)))
         (F i t) := by
-    rw [perpCurv_inner (I := I) g gamma F]
+    rw [PerpendicularFrame.perpCurv_inner (I := I) g gamma F]
     simp
     ring
   have htrace :=
@@ -789,8 +789,8 @@ theorem sum_indexIntegrand_eq_weighted_ricci
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [Nat.cast_sub (Nat.pos_of_ne_zero (NeZero.ne _)), Nat.cast_one]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
 theorem weighted_ricci_integral_le_of_minimising_geodesic
     (g : SmoothRiemannianMetric I M)
@@ -800,7 +800,7 @@ theorem weighted_ricci_integral_le_of_minimising_geodesic
     (hmin : ∀ eta : Real → M,
       ContMDiffOn 𝓘(Real, Real) I 1 eta (Set.Icc 0 L) →
       eta 0 = gamma 0 → eta L = gamma L →
-      arcLength (I := I) g gamma 0 L ≤ arcLength (I := I) g eta 0 L)
+      Curve.arcLength (I := I) g gamma 0 L ≤ Curve.arcLength (I := I) g eta 0 L)
     (hunit : ∀ t ∈ Set.Icc (0 : Real) L,
       g.inner (gamma t)
         (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
@@ -862,6 +862,6 @@ theorem weighted_ricci_integral_le_of_minimising_geodesic
   exact h
 
 end ClassicalIndex
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end

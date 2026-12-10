@@ -61,7 +61,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -132,8 +132,8 @@ end Defs
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -195,7 +195,7 @@ theorem isCompact_unitNormalSet [NeZero (Module.finrank ℝ E)]
       obtain ⟨hn, -, hlen⟩ := hψ x hxt
       refine ⟨smul_mem_normalSetFinite g hn ε₀⁻¹, ?_⟩
       change g.inner (ψ x).proj (ε₀⁻¹ • (ψ x).snd) (ε₀⁻¹ • (ψ x).snd) = 1
-      rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self]
+      rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self]
       have h0 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g (ψ x).proj
         (ψ x).snd
       have hsq : g.inner (ψ x).proj (ψ x).snd (ψ x).snd = ε₀ ^ 2 := by
@@ -207,7 +207,7 @@ theorem isCompact_unitNormalSet [NeZero (Module.finrank ℝ E)]
       have han : a ∈ normalSetFinite g S := smul_mem_normalSetFinite g hvn ε₀
       have halen : Real.sqrt (g.inner a.proj a.snd a.snd) = ε₀ := by
         change Real.sqrt (g.inner v.proj (ε₀ • v.snd) (ε₀ • v.snd)) = ε₀
-        rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self, hv1, mul_one,
+        rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self, hv1, mul_one,
           Real.sqrt_sq hε₀pos.le]
       obtain ⟨hψa, hda⟩ := hψexp a han (by rw [halen]; exact hε₀ε)
       refine ⟨g.expMap a, ?_, ?_⟩
@@ -220,7 +220,7 @@ theorem isCompact_unitNormalSet [NeZero (Module.finrank ℝ E)]
   rw [← himage]
   exact hLc.image_of_continuousOn hFc
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -233,7 +233,7 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {X : Type*} [TopologicalSpace X]
   {EY : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY]
@@ -336,7 +336,7 @@ theorem isLocalDiffeomorph_sheet_proj (p : X → Y) (hp : Continuous p) (V : X �
            contMDiffOn_toFun := fun z _ => (hpsm z).contMDiffWithinAt
            contMDiffOn_invFun := hsecsm }, ⟨hpV w, hself w⟩, fun _ _ => rfl⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -349,15 +349,15 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -381,9 +381,9 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
   classical
   have hr1 : 1 ≤ r := one_le_two.trans hr
   set m : ℕ∞ω := ((r - 1 : ℕ∞) : ℕ∞ω) with hm
-  have hmn : m ≤ (r : ℕ∞ω) + 1 := coe_sub_one_le_add_one_tube
+  have hmn : m ≤ (r : ℕ∞ω) + 1 := Exponential.coe_sub_one_le_add_one_tube
   have hmr : m ≤ (r : ℕ∞ω) :=
-    (le_add_of_nonneg_right zero_le_one).trans (coe_sub_one_add_one_le_tube hr1)
+    (le_add_of_nonneg_right zero_le_one).trans (Exponential.coe_sub_one_add_one_le_tube hr1)
   have hdom := g.geodesicFlowDomain_eq_univ hr hnorm
   have hexpdom : g.expDomain = univ := by
     rw [Bundle.ContMDiffRiemannianMetric.expDomain, hdom, preimage_univ]
@@ -399,7 +399,7 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
     intro v t ht
     have han := smul_mem_normalSetFinite g v.2.1 t
     have hlen : Real.sqrt (g.inner v.1.proj (t • v.1.snd) (t • v.1.snd)) = |t| := by
-      rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self, v.2.2, mul_one,
+      rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self, v.2.2, mul_one,
         Real.sqrt_sq_eq_abs]
     have h := hψexp _ han (by
       change Real.sqrt (g.inner v.1.proj (t • v.1.snd) (t • v.1.snd)) < ε
@@ -627,7 +627,7 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
           · rw [hpsec w _ (hfootV x hx)]
             exact hfootV x hx
           · rw [hpsec w _ (hfootV x hx)]
-          · have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g (ψ x).proj
+          · have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g (ψ x).proj
               (ψ x).snd (ν w (ψ x).proj)
             rw [hunit w _ hx.2, Real.sqrt_one, mul_one, (hψ x hx.1).2.2] at hcs
             exact abs_lt.mp (hcs.trans_lt hx.1)
@@ -687,7 +687,7 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
         (v := fun y => (ψ y).snd) (w := fun y => ν w (ψ y).proj) hψx hfw
     exact (hC1.prodMk hC2).contMDiffWithinAt
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -699,9 +699,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (embeddedSliceChartedSpace)
+open DifferentialGeometry.Geometry.Comparison.Soul (embeddedSliceChartedSpace)
 
 section Corestrict
 
@@ -721,11 +721,11 @@ theorem contMDiffAt_embeddedSlice_of_val_tube {S : Set M} {d : ℕ}
   intro _
   classical
   obtain ⟨W, hW, hpW, ρ, hρ, hρS, hρfix⟩ :=
-    DifferentialGeometry.Topology.Manifold.SmoothHypersurface.exists_local_retraction hS (f x).2
+    DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.exists_local_retraction hS (f x).2
   let Wo : TopologicalSpace.Opens M := ⟨W, hW⟩
   have hρ0 : ContMDiff I I ∞ (fun y : Wo => ρ y) :=
     hρ.comp_contMDiff contMDiff_subtype_val (fun y => y.2)
-  have hρS' := DifferentialGeometry.Geometry.Topology.embeddedSlice_corestrict_contMDiff hS
+  have hρS' := DifferentialGeometry.Geometry.Comparison.Soul.embeddedSlice_corestrict_contMDiff hS
     (fun y : Wo => ρ y) hρ0 (fun y => hρS y y.2)
   let κ : X → Wo := fun y => if h : (f y : M) ∈ W then ⟨f y, h⟩ else ⟨f x, hpW⟩
   have hnhds : (fun y => (f y : M)) ⁻¹' W ∈ 𝓝 x :=
@@ -750,8 +750,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -801,7 +801,7 @@ theorem soulBase_surface [NeZero (Module.finrank ℝ E)]
     intro _
     refine ⟨Subtype.val, ?_, Subtype.val_injective, Subtype.range_coe, footS, hfootS_self, ?_⟩
     · rw [htop]
-      exact DifferentialGeometry.Geometry.Topology.embeddedSlice_inclusion_contMDiff hS'
+      exact DifferentialGeometry.Geometry.Comparison.Soul.embeddedSlice_inclusion_contMDiff hS'
     · intro x hx
       rw [htop]
       refine contMDiffAt_embeddedSlice_of_val_tube hS' footS ?_
@@ -831,7 +831,7 @@ theorem soulBase_surface [NeZero (Module.finrank ℝ E)]
     have : CompactSpace (unitNormalCover g S) :=
       isCompact_iff_compactSpace.mp (isCompact_unitNormalSet g hr hnorm hSc hSne hS)
     obtain ⟨Shat, hShat, hShatc, -, hβ⟩ :=
-      DifferentialGeometry.Topology.Manifold.SmoothHypersurface.exists_smooth_hypersurface_one_sided
+      DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.exists_smooth_hypersurface_one_sided
         (I := I) (IS := 𝓘(ℝ, Fin 2 → ℝ)) (IS' := 𝓘(ℝ, Fin 2 → ℝ)) (d := 2) (by rw [hdim]) hn1
         (Φ := unitNormalTube g S) (σ := unitNormalCoverNeg g S)
         (δ := ε') hε' le_rfl hloc (continuous_unitNormalCoverNeg g S)
@@ -894,7 +894,7 @@ theorem soulBase_surface_carrier [NeZero (Module.finrank ℝ E)]
   refine ⟨Shat, hShat, ?_⟩
   intro _
   exact ⟨isCompact_iff_compactSpace.mp hc, inferInstance,
-    DifferentialGeometry.Geometry.Topology.embeddedSlice_isManifold hShat, hrest⟩
+    DifferentialGeometry.Geometry.Comparison.Soul.embeddedSlice_isManifold hShat, hrest⟩
 
 theorem unitNormalCover_wsub_inputs [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -925,4 +925,4 @@ theorem unitNormalCover_wsub_inputs [NeZero (Module.finrank ℝ E)]
     inferInstance, continuous_unitNormalCoverNeg g S, unitNormalCoverNeg_neg g S,
     unitNormalTube_neg g S, hs, hf, exists_unitNormalCover_tube_data g hr hnorm hSc hSne hcodim hS⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

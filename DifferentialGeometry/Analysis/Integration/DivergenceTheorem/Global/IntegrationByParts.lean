@@ -14,15 +14,15 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -43,9 +43,9 @@ theorem tangentSectionAction_mul
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f h : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hh : ContMDiff I 𝓘(ℝ) ∞ h) (x : M) :
-    tangentSectionAction (I := I) X (f * h) x =
-      tangentSectionAction (I := I) X f x * h x +
-        f x * tangentSectionAction (I := I) X h x := by
+    DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X (f * h) x =
+      DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x * h x +
+        f x * DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X h x := by
   have hf_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) f x :=
     hf.mdifferentiableAt (by simp)
   have hh_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) h x :=
@@ -71,9 +71,9 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : HasCompactSupport X) :
-    ∫ x, tangentSectionAction (I := I) X f x
+    ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      -∫ x, f x * divergenceG (I := I) g X x
+      -∫ x, f x * Local.Formula.divergenceG (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := Geometry.Connection.sectionSmul (I := I) f hf X with hY_def
@@ -91,56 +91,56 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence
     refine HasCompactSupport.of_support_subset_isCompact (hX : IsCompact (tsupport X)) ?_
     exact hY_support.trans (subset_tsupport _)
   have hY_div : ∀ x : M,
-      divergenceG (I := I) g Y x =
-        f x * divergenceG (I := I) g X x + tangentSectionAction (I := I) X f x :=
+      Local.Formula.divergenceG (I := I) g Y x =
+        f x * Local.Formula.divergenceG (I := I) g X x + DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x :=
     divergence_g_smoothSmul (I := I) g f hf X
   have hf_cont : Continuous f := hf.continuous
-  have hX_div_cont : Continuous (divergenceG (I := I) g X) :=
-    (divergence_g_contMDiff (I := I) g X).continuous
-  have hAct_cont : Continuous (tangentSectionAction (I := I) X f) :=
-    (tangentSectionAction_contMDiff (I := I) X hf).continuous
-  have hX_div_cs : HasCompactSupport (divergenceG (I := I) g X) :=
+  have hX_div_cont : Continuous (Local.Formula.divergenceG (I := I) g X) :=
+    (Local.divergence_g_contMDiff (I := I) g X).continuous
+  have hAct_cont : Continuous (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f) :=
+    (DifferentialGeometry.Geometry.Operator.tangentSectionAction_contMDiff (I := I) X hf).continuous
+  have hX_div_cs : HasCompactSupport (Local.Formula.divergenceG (I := I) g X) :=
     hasCompactSupport_divergence_g (I := I) g hX
-  have hAct_cs : HasCompactSupport (tangentSectionAction (I := I) X f) :=
+  have hAct_cs : HasCompactSupport (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f) :=
     hasCompactSupport_tangentSectionAction (I := I) hX f
-  have hMul_cont : Continuous (fun x : M => f x * divergenceG (I := I) g X x) :=
+  have hMul_cont : Continuous (fun x : M => f x * Local.Formula.divergenceG (I := I) g X x) :=
     hf_cont.mul hX_div_cont
-  have hMul_cs : HasCompactSupport (fun x : M => f x * divergenceG (I := I) g X x) :=
+  have hMul_cs : HasCompactSupport (fun x : M => f x * Local.Formula.divergenceG (I := I) g X x) :=
     hX_div_cs.mul_left
   have h_div_Y_zero :
-      ∫ x, divergenceG (I := I) g Y x ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
+      ∫ x, Local.Formula.divergenceG (I := I) g Y x ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
     integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Y hY_cs
-  have h_eq_pointwise : ∀ x : M, divergenceG (I := I) g Y x =
-      f x * divergenceG (I := I) g X x + tangentSectionAction (I := I) X f x :=
+  have h_eq_pointwise : ∀ x : M, Local.Formula.divergenceG (I := I) g Y x =
+      f x * Local.Formula.divergenceG (I := I) g X x + DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x :=
     hY_div
   have h_div_Y_split :
-      ∫ x, divergenceG (I := I) g Y x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, (f x * divergenceG (I := I) g X x +
-                tangentSectionAction (I := I) X f x)
+      ∫ x, Local.Formula.divergenceG (I := I) g Y x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+        ∫ x, (f x * Local.Formula.divergenceG (I := I) g X x +
+                DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
     exact h_eq_pointwise x
-  have h_int_mul : Integrable (fun x : M => f x * divergenceG (I := I) g X x)
+  have h_int_mul : Integrable (fun x : M => f x * Local.Formula.divergenceG (I := I) g X x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hMul_cont hMul_cs
-  have h_int_act : Integrable (tangentSectionAction (I := I) X f)
+  have h_int_act : Integrable (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hAct_cont hAct_cs
   have h_int_split :
-      ∫ x, (f x * divergenceG (I := I) g X x +
-              tangentSectionAction (I := I) X f x)
+      ∫ x, (f x * Local.Formula.divergenceG (I := I) g X x +
+              DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, f x * divergenceG (I := I) g X x
+        ∫ x, f x * Local.Formula.divergenceG (I := I) g X x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) +
-          ∫ x, tangentSectionAction (I := I) X f x
+          ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
     integral_add h_int_mul h_int_act
   have h_sum_zero :
-      ∫ x, f x * divergenceG (I := I) g X x
+      ∫ x, f x * Local.Formula.divergenceG (I := I) g X x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) +
-        ∫ x, tangentSectionAction (I := I) X f x
+        ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
     rw [← h_int_split, ← h_div_Y_split]; exact h_div_Y_zero
   linarith [h_sum_zero]
@@ -151,31 +151,31 @@ theorem integral_tangentSectionAction_mul_add_eq_neg
     {f h : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hh : ContMDiff I 𝓘(ℝ) ∞ h)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : HasCompactSupport X) :
-    ∫ x, (tangentSectionAction (I := I) X f x * h x +
-            f x * tangentSectionAction (I := I) X h x)
+    ∫ x, (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x * h x +
+            f x * DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X h x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      -∫ x, f x * h x * divergenceG (I := I) g X x
+      -∫ x, f x * h x * Local.Formula.divergenceG (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   have hfh : ContMDiff I 𝓘(ℝ) ∞ (f * h) := hf.mul hh
   have h_a := integral_tangentSectionAction_eq_neg_integral_smul_divergence
     (I := I) g hfh X hX
   have h_leibniz : ∀ x : M,
-      tangentSectionAction (I := I) X (f * h) x =
-        tangentSectionAction (I := I) X f x * h x +
-          f x * tangentSectionAction (I := I) X h x := fun x =>
+      DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X (f * h) x =
+        DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x * h x +
+          f x * DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X h x := fun x =>
     tangentSectionAction_mul (I := I) X hf hh x
   have h_lhs_eq :
-      ∫ x, tangentSectionAction (I := I) X (f * h) x
+      ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X (f * h) x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, (tangentSectionAction (I := I) X f x * h x +
-                f x * tangentSectionAction (I := I) X h x)
+        ∫ x, (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X f x * h x +
+                f x * DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X h x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
     exact h_leibniz x
   rw [← h_lhs_eq, h_a]
   rfl
 
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global

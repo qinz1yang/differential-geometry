@@ -24,7 +24,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology
@@ -42,7 +42,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section PointedLimit
 
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 
@@ -50,23 +50,23 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.abs_derivWithin_scalar_le_of_local_flow_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.abs_derivWithin_scalar_le_of_local_flow_limit
+    {X : PointedRiemannianSeq.{u, 0, 0} CapCore.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} CapCore.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
     {V : ℕ → Opens P.M} (hVmono : Monotone V) (hVcover : ∀ x : P.M, ∃ k, x ∈ V k)
     {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
-    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
-    (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeSpaceModel) (M := P.M)) ancientTimeInterval)
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ (φ k j hj)}
+    {G : ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel P.M}
+    (hG : IsSolutionOn ({ metric := G } : SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := P.M)) ancientTimeInterval)
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-        metricDerivNormSupOn K p
+        Convergence.metricDerivNormSupOn K p
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
-      SolutionFamily (I := ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
+      SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
     {E : ℕ → Set ℝ} (hE : ∀ n, (E n).Finite) {q Ctime : ℝ}
     (hderiv : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Ioo (-((k + 2 : ℕ) : ℝ)) 0, s ∉ E n →
       ∀ z : W k n, q < metricScalarAt (h k n s) z →
@@ -100,27 +100,27 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.abs
   have hJreg : J ⊆ Ioo (-((k + 2 : ℕ) : ℝ)) 0 := fun s hs =>
     ⟨by push_cast at hδ2 ⊢; linarith [hs.1], by linarith [hs.2]⟩
   let _ : SigmaCompactSpace (V k) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (V k).isOpen)
+    (Compactness.isSigmaCompact_of_isOpen CapCore.ThreeSpaceModel (V k).isOpen)
   let xk : V k := ⟨x, hxk⟩
-  let seq : ℕ → ℝ → SmoothRiemannianMetric ThreeSpaceModel (V k) := fun i s =>
+  let seq : ℕ → ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel (V k) := fun i s =>
     if hi : N k ≤ ψ i then localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi)
     else (G s).restrictOpen (V k)
   let F : ℕ → ℝ → ℝ := fun i s => metricScalarAt (seq i s) xk
   have hlim : ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       Tendsto (fun i => F i s) atTop (𝓝 (metricScalarAt (G s) x)) := by
     intro s hs
-    have hcp : MetricCPConvergenceOn {xk} 2 (fun i => seq i s) ((G s).restrictOpen (V k))
+    have hcp : Convergence.MetricCPConvergenceOn {xk} 2 (fun i => seq i s) ((G s).restrictOpen (V k))
         (P.metric.restrictOpen (V k)) := by
       intro η hη
       obtain ⟨j₀, hj₀⟩ := hconv k {xk} isCompact_singleton 2 η hη
       refine ⟨j₀, fun i hi => ?_⟩
       obtain ⟨hi', hb⟩ := hj₀ i hi
-      change metricDerivNormSupOn {xk} 2 (if hi : N k ≤ ψ i then _ else _) _ _ < η
+      change Convergence.metricDerivNormSupOn {xk} 2 (if hi : N k ≤ ψ i then _ else _) _ _ < η
       rw [dite_eq_left hi']
       exact hb s hs
     have hu := (hcp.tendstoUniformlyOn_metricScalarAt isCompact_singleton).tendsto_at
       (mem_singleton xk)
-    rwa [metricScalarAt_restrictOpen] at hu
+    rwa [RicciRestriction.metricScalarAt_restrictOpen] at hu
   have hFeq : ∀ i (hi : N k ≤ ψ i) (s : ℝ),
       F i s = metricScalarAt (h k (f (ψ i)) s) (φ k (ψ i) hi xk) := by
     intro i hi s
@@ -129,8 +129,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.abs
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hta : Tendsto (fun i => F i t) atTop (𝓝 a) := hlim t ⟨htk.le, ht.le⟩
   have hev : ∀ᶠ i in atTop, ∃ hi : N k ≤ ψ i,
-      IsSolutionOn ({ metric := h k (f (ψ i)) } : SolutionFamily (I := ThreeSpaceModel)
-        (M := W k (f (ψ i)))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+      IsSolutionOn ({ metric := h k (f (ψ i)) } : SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel)
+        (M := W k (f (ψ i)))) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
           (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
       (∀ s ∈ Ioo (-((k + 2 : ℕ) : ℝ)) 0, s ∉ E (f (ψ i)) → ∀ z : W k (f (ψ i)),
         q < metricScalarAt (h k (f (ψ i)) s) z →
@@ -206,9 +206,9 @@ end PointedLimit
 universe v
 
 theorem neck_alternatives_of_spatialCanonicalWitness {M : Type v} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
-    (W : SpatialCanonicalWitness g eps C1 C2 x) (hW : W.capTubeHasNeckChart eps) :
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
+    (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x) (hW : W.capTubeHasNeckChart eps) :
     Nonempty (SpatialNeck g eps x) ∨
       (∃ w ∈ W.domain.carrier, Nonempty (SpatialNeck g eps w) ∧
         metricScalarAt g x ≤ C2 * metricScalarAt g w ∧
@@ -236,25 +236,25 @@ theorem neck_alternatives_of_spatialCanonicalWitness {M : Type v} [TopologicalSp
   | positive whole data sec => exact Or.inr (Or.inr ⟨whole, fun y hy => (W.scalar_bounds y hy).2⟩)
   | round whole data => exact Or.inr (Or.inr ⟨whole, fun y hy => (W.scalar_bounds y hy).2⟩)
 
-theorem SpatialNeck.exists_uniform_transport_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 < alpha)
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_uniform_transport_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (hr₀ : 0 < r₀) :
     ∃ delta eta : ℝ, 0 < delta ∧ 0 < eta ∧
-      ∀ {P : Type v} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
-        [T2Space P] [SigmaCompactSpace P] {g : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+      ∀ {P : Type v} [TopologicalSpace P] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P] [IsManifold CapCore.ThreeSpaceModel ∞ P]
+        [T2Space P] [SigmaCompactSpace P] {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel P} {p : P}
         (nk : SpatialNeck g (neckModelTolerance alpha) p),
         r₀ ≤ metricScalarAt g p → metricScalarAt g p ≤ r₁ →
         ∀ (U : TopologicalSpace.Opens P),
           (∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ U) →
-        ∀ {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
-          [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric ThreeSpaceModel N)
-          (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
+        ∀ {N : Type v} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold CapCore.ThreeSpaceModel ∞ N]
+          [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric CapCore.ThreeSpaceModel N)
+          (F : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
           MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} ⌈(2 * alpha)⁻¹⌉₊ delta →
           |metricScalarAt g' (F p) - metricScalarAt g p| < eta →
           Nonempty (SpatialNeck g' (2 * alpha) (F p)) := by
   set order := ⌈(2 * alpha)⁻¹⌉₊
   set target := neckSourceTolerance alpha
   have ht : 0 < target := neckSourceTolerance_pos ha
-  set n : ℝ := Real.sqrt (Module.finrank ℝ ThreeSpace : ℝ)
+  set n : ℝ := Real.sqrt (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ)
   have hn : 0 ≤ n := Real.sqrt_nonneg _
   set B : ℝ := (∑ a ∈ Finset.range (order + 1), Real.sqrt (r₀⁻¹ ^ (a + 2))) + 1
   have hBsum : 0 ≤ ∑ a ∈ Finset.range (order + 1), Real.sqrt (r₀⁻¹ ^ (a + 2)) :=
@@ -309,41 +309,41 @@ theorem SpatialNeck.exists_uniform_transport_tolerance {alpha r₀ r₁ : ℝ} (
   exact ⟨nk'⟩
 
 theorem nonempty_metricComparisonOn_refl_of_metricDerivNorm_le {M : Type v}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    [SigmaCompactSpace M] (g g' : SmoothRiemannianMetric ThreeSpaceModel M) {K : Set M} (hK : IsCompact K)
+    [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    [SigmaCompactSpace M] (g g' : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) {K : Set M} (hK : IsCompact K)
     (order : ℕ) {delta : ℝ} (hdelta : 0 ≤ delta)
     (hbound : ∀ x ∈ K, ∀ a : ℕ, a ≤ order →
-      CheegerGromovCompactness.metricDerivNorm a g' g g x ≤ delta) :
-    Nonempty (MetricComparisonOn (fun _ => g) (fun _ => g') (PartialDiffeomorph.refl (I := ThreeSpaceModel) M)
+      Convergence.metricDerivNorm a g' g g x ≤ delta) :
+    Nonempty (MetricComparisonOn (fun _ => g) (fun _ => g') (PartialDiffeomorph.refl (I := CapCore.ThreeSpaceModel) M)
       K {0} order delta) := by
   let U : TopologicalSpace.Opens M := ⊤
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+    (Compactness.isSigmaCompact_of_isOpen CapCore.ThreeSpaceModel U.isOpen)
   refine DifferentialGeometry.Geometry.Metric.exists_metricComparisonOn_of_pullback_close g g'
-    (PartialDiffeomorph.refl (I := ThreeSpaceModel) M) U (g'.restrictOpen U) ?_ K hK
+    (PartialDiffeomorph.refl (I := CapCore.ThreeSpaceModel) M) U (g'.restrictOpen U) ?_ K hK
     (fun x _ => trivial) order hdelta ?_ {0}
   · intro x v w
-    have hid : (PartialDiffeomorph.refl (I := ThreeSpaceModel) M : M → M) = id := rfl
+    have hid : (PartialDiffeomorph.refl (I := CapCore.ThreeSpaceModel) M : M → M) = id := rfl
     rw [hid, mfderiv_id, SmoothRiemannianMetric.restrictOpen_inner]
     rfl
   · intro x hx a ha
-    rw [CheegerGromovCompactness.metricDerivNorm_restrictOpen]
+    rw [Convergence.DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     exact hbound x hx a ha
 
 theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (hr₀ : 0 < r₀) :
     ∃ delta eta : ℝ, 0 < delta ∧ 0 < eta ∧
-      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric ThreeSpaceModel M),
+      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
+        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M),
         RiemannianMetricComplete g → ∀ (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace ThreeSpace Wm] [IsManifold ThreeSpaceModel ∞ Wm]
-        [T2Space Wm] [SigmaCompactSpace Wm] (h : SmoothRiemannianMetric ThreeSpaceModel Wm) (φ : V → Wm)
-        (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ), Function.Injective φ →
+        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Wm] [IsManifold CapCore.ThreeSpaceModel ∞ Wm]
+        [T2Space Wm] [SigmaCompactSpace Wm] (h : SmoothRiemannianMetric CapCore.ThreeSpaceModel Wm) (φ : V → Wm)
+        (hφ : IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ φ), Function.Injective φ →
         ∀ (x : V) {R : ℝ}, 0 < R → riemannianClosedBallOf g (x : M) (2 * R) ⊆ V →
-        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace ThreeSpaceModel y,
+        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace CapCore.ThreeSpaceModel y,
           (g.restrictOpen V).inner y v v ≤ 2 * (localPullMetric h φ hφ).inner y v v) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ a : ℕ,
-          a ≤ ⌈(2 * alpha)⁻¹⌉₊ → CheegerGromovCompactness.metricDerivNorm a
+          a ≤ ⌈(2 * alpha)⁻¹⌉₊ → Convergence.metricDerivNorm a
             (g.restrictOpen V) (localPullMetric h φ hφ) (localPullMetric h φ hφ) y ≤ delta) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) →
           |metricScalarAt (g.restrictOpen V) y - metricScalarAt (localPullMetric h φ hφ) y| <
@@ -360,11 +360,11 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
   intro M _ _ _ _ _ g hg V _ Wm _ _ _ _ _ h φ hφ hinj x R hR hball hquad hjet hscal p nk hp0 hp1
     hregion
   set gh := localPullMetric h φ hφ with hgh
-  obtain ⟨Φ, hΦs, -, hΦf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨Φ, hΦs, -, hΦf⟩ := LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hφ.isLocalDiffeomorphOn univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
   have hΦ : ∀ z : V, Φ z = φ z := fun z => congrFun hΦf z
-  have hisoΦ : ∀ z ∈ Φ.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      h.inner (Φ z) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ z v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ z w) = gh.inner z v w := by
+  have hisoΦ : ∀ z ∈ Φ.source, ∀ v w : TangentSpace CapCore.ThreeSpaceModel z,
+      h.inner (Φ z) (mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel Φ z v) (mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel Φ z w) = gh.inner z v w := by
     intro z _ v w
     rw [hgh, localPullMetric_inner, hΦf]
   have hcptM : IsCompact (riemannianClosedBallOf g (x : M) (2 * R)) :=
@@ -387,8 +387,8 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
     refine hKbig.of_isClosed_subset ?_ hKin_big
     exact isClosed_le (by
       unfold riemannianEDistOf
-      exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
-  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (g.restrictOpen V) h Φ x
+      exact Comparison.Distance.continuous_riemannianEDist _ _) continuous_const
+  have hcapture := Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (g.restrictOpen V) h Φ x
     (R := R) (L := Real.sqrt 2) hR (Real.sqrt_pos.mpr (by norm_num)) hKin
     (fun y _ => hΦs ▸ mem_univ y) (fun y hy v => by
       rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), hisoΦ y (hΦs ▸ mem_univ y)]
@@ -426,7 +426,7 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
   let U : TopologicalSpace.Opens V :=
     ⟨Subtype.val ⁻¹' riemannianBallOf g (x : M) (2 * R), (isOpen_lt (by
       unfold riemannianEDistOf
-      exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const).preimage
+      exact Comparison.Distance.continuous_riemannianEDist _ _) continuous_const).preimage
       continuous_subtype_val⟩
   have hUK : (U : Set V) ⊆ Kbig := fun y hy =>
     le_of_lt (show riemannianEDistOf g (x : M) (y : M) < ENNReal.ofReal (2 * R) from hy)
@@ -441,28 +441,28 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
   have hscalar_p : metricScalarAt gh (Φ.symm p) = metricScalarAt h p := by
     rw [hgh, metricScalarAt_localPull, hφp]
   have hclose : |metricScalarAt (g.restrictOpen V)
-      (PartialDiffeomorph.refl (I := ThreeSpaceModel) V (Φ.symm p)) - metricScalarAt gh (Φ.symm p)| < eta :=
+      (PartialDiffeomorph.refl (I := CapCore.ThreeSpaceModel) V (Φ.symm p)) - metricScalarAt gh (Φ.symm p)| < eta :=
     hscal _ (hKin_big hpKin)
   obtain ⟨nk2⟩ := htr (P := V) (g := gh) nkV (by rw [hscalar_p]; exact hp0)
     (by rw [hscalar_p]; exact hp1) U hout (g.restrictOpen V)
-    (PartialDiffeomorph.refl (I := ThreeSpaceModel) V) (fun _ _ => trivial) (MetricComparisonOn.mono C hUK le_rfl le_rfl) hclose
-  have hisoV : ∀ z ∈ (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩).source,
-      ∀ v w : TangentSpace ThreeSpaceModel z,
-        g.inner (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩ z)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩) z v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩) z w) =
+    (PartialDiffeomorph.refl (I := CapCore.ThreeSpaceModel) V) (fun _ _ => trivial) (MetricComparisonOn.mono C hUK le_rfl le_rfl) hclose
+  have hisoV : ∀ z ∈ (Manifold.openSubtypePartialDiffeomorph CapCore.ThreeSpaceModel V ⟨x⟩).source,
+      ∀ v w : TangentSpace CapCore.ThreeSpaceModel z,
+        g.inner (Manifold.openSubtypePartialDiffeomorph CapCore.ThreeSpaceModel V ⟨x⟩ z)
+          (mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel (Manifold.openSubtypePartialDiffeomorph CapCore.ThreeSpaceModel V ⟨x⟩) z v)
+          (mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel (Manifold.openSubtypePartialDiffeomorph CapCore.ThreeSpaceModel V ⟨x⟩) z w) =
         (g.restrictOpen V).inner z v w := by
     intro z _ v w
-    have hfun : (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩ : V → M) = Subtype.val := rfl
+    have hfun : (Manifold.openSubtypePartialDiffeomorph CapCore.ThreeSpaceModel V ⟨x⟩ : V → M) = Subtype.val := rfl
     rw [hfun, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
       SmoothRiemannianMetric.restrictOpen_inner]
-  let nk3 := nk2.pushforward (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩) hisoV
+  let nk3 := nk2.pushforward (Manifold.openSubtypePartialDiffeomorph CapCore.ThreeSpaceModel V ⟨x⟩) hisoV
     (fun _ _ => trivial)
   exact ⟨Φ.symm p, hφp, hKin_sub _ hpKin, ⟨nk3⟩⟩
 
 section PointedWitnessTransfer
 
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe w
 
@@ -471,15 +471,15 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 private local instance opensSigmaCompactTransfer {Y : Type*} [TopologicalSpace Y]
-    [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp (Compactness.isSigmaCompact_of_isOpen CapCore.ThreeSpaceModel U.isOpen)
 
 end PointedWitnessTransfer
 
 theorem neckAlternatives_of_spatialCanonicalWitness {M : Type v} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
-    (W : SpatialCanonicalWitness g eps C1 C2 x) (hW : W.capTubeHasNeckChart eps) :
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
+    (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x) (hW : W.capTubeHasNeckChart eps) :
     Nonempty (SpatialNeck g eps x) ∨
       (∃ w : M, Nonempty (SpatialNeck g eps w) ∧
         metricScalarAt g x ≤ max (2 * |C1|) C2 * metricScalarAt g w ∧
@@ -515,17 +515,17 @@ theorem neckAlternatives_of_spatialCanonicalWitness {M : Type v} [TopologicalSpa
 theorem exists_neck_transfer_of_edist_lt {alpha r₀ r₁ : ℝ} (halpha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (hr₀ : 0 < r₀) :
     ∃ D delta eta : ℝ, 0 < D ∧ 0 < delta ∧ 0 < eta ∧
-      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric ThreeSpaceModel M),
+      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
+        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M),
         RiemannianMetricComplete g → ∀ (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace ThreeSpace Wm] [IsManifold ThreeSpaceModel ∞ Wm]
-        [T2Space Wm] [SigmaCompactSpace Wm] (hm : SmoothRiemannianMetric ThreeSpaceModel Wm) (φ : V → Wm)
-        (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ), Function.Injective φ →
+        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Wm] [IsManifold CapCore.ThreeSpaceModel ∞ Wm]
+        [T2Space Wm] [SigmaCompactSpace Wm] (hm : SmoothRiemannianMetric CapCore.ThreeSpaceModel Wm) (φ : V → Wm)
+        (hφ : IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ φ), Function.Injective φ →
         ∀ (x : V) {R : ℝ}, 0 < R → riemannianClosedBallOf g (x : M) (2 * R) ⊆ V →
-        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace ThreeSpaceModel y,
+        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace CapCore.ThreeSpaceModel y,
           (g.restrictOpen V).inner y v v ≤ 2 * (localPullMetric hm φ hφ).inner y v v) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ a : ℕ,
-          a ≤ ⌈(2 * alpha)⁻¹⌉₊ → CheegerGromovCompactness.metricDerivNorm a
+          a ≤ ⌈(2 * alpha)⁻¹⌉₊ → Convergence.metricDerivNorm a
             (g.restrictOpen V) (localPullMetric hm φ hφ) (localPullMetric hm φ hφ) y ≤ delta) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) →
           |metricScalarAt (g.restrictOpen V) y - metricScalarAt (localPullMetric hm φ hφ) y| <
@@ -596,18 +596,18 @@ theorem le_four_mul_of_near_neck_scalars {a z v w ε C : ℝ} (ha : 0 < a) (hC :
 theorem exists_neck_alternatives_transfer_constants {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) {C : ℝ} (hC : 1 ≤ C) {a : ℝ} (ha : 0 < a) :
     ∃ R delta ε : ℝ, 0 < R ∧ 0 < delta ∧ 0 < ε ∧ ε ≤ a / 8 ∧
-      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric ThreeSpaceModel M),
+      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
+        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M),
         RiemannianMetricComplete g → ∀ (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace ThreeSpace Wm] [IsManifold ThreeSpaceModel ∞ Wm]
-        [T2Space Wm] [SigmaCompactSpace Wm] (hm : SmoothRiemannianMetric ThreeSpaceModel Wm) (φ : V → Wm)
-        (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ), Function.Injective φ → ∀ x : V,
+        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Wm] [IsManifold CapCore.ThreeSpaceModel ∞ Wm]
+        [T2Space Wm] [SigmaCompactSpace Wm] (hm : SmoothRiemannianMetric CapCore.ThreeSpaceModel Wm) (φ : V → Wm)
+        (hφ : IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ φ), Function.Injective φ → ∀ x : V,
         metricScalarAt g (x : M) = a →
         riemannianClosedBallOf g (x : M) (2 * R) ⊆ V →
-        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace ThreeSpaceModel y,
+        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace CapCore.ThreeSpaceModel y,
           (g.restrictOpen V).inner y v v ≤ 2 * (localPullMetric hm φ hφ).inner y v v) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ r : ℕ,
-          r ≤ ⌈(2 * alpha)⁻¹⌉₊ → CheegerGromovCompactness.metricDerivNorm r
+          r ≤ ⌈(2 * alpha)⁻¹⌉₊ → Convergence.metricDerivNorm r
             (g.restrictOpen V) (localPullMetric hm φ hφ) (localPullMetric hm φ hφ) y ≤ delta) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) →
           |metricScalarAt (g.restrictOpen V) y - metricScalarAt (localPullMetric hm φ hφ) y| <
@@ -659,7 +659,7 @@ theorem exists_neck_alternatives_transfer_constants {alpha : ℝ} (halpha : 0 < 
     exact zero_le
   have hax : |a - metricScalarAt hm (φ x)| < ε := by
     have := hscal x hxball
-    rwa [CheegerGromovCompactness.metricScalarAt_restrictOpen, metricScalarAt_localPull,
+    rwa [RicciRestriction.metricScalarAt_restrictOpen, metricScalarAt_localPull,
       hxa] at this
   have hz_lo : 7 * a / 8 < metricScalarAt hm (φ x) := by linarith [(abs_lt.mp hax).2]
   have hz_hi : metricScalarAt hm (φ x) < 9 * a / 8 := by linarith [(abs_lt.mp hax).1]
@@ -702,7 +702,7 @@ theorem exists_neck_alternatives_transfer_constants {alpha : ℝ} (halpha : 0 < 
     have hwK : (w : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) :=
       riemannianClosedBallOf_mono _ _ (by linarith) hwball
     have hw_sc := hscal w hwK
-    rw [CheegerGromovCompactness.metricScalarAt_restrictOpen, metricScalarAt_localPull,
+    rw [RicciRestriction.metricScalarAt_restrictOpen, metricScalarAt_localPull,
       hwv] at hw_sc
     rw [hxa]
     exact le_four_mul_of_near_neck_scalars ha hC' hax hzC hw_sc hvr0 hεa
@@ -710,7 +710,7 @@ theorem exists_neck_alternatives_transfer_constants {alpha : ℝ} (halpha : 0 < 
 
 section PointedWitnessTransferMain
 
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe w
 
@@ -719,27 +719,27 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 private local instance opensSigmaCompactTransferMain {Y : Type*} [TopologicalSpace Y]
-    [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp (Compactness.isSigmaCompact_of_isOpen CapCore.ThreeSpaceModel U.isOpen)
 
 theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11)
-    {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{w, 0, 0} CapCore.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} CapCore.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
-    (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    (F : Convergence.PointedRiemannianConvergenceMaps X P f) (Cd : Convergence.MetricConvergenceData F)
     (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hPc : MetricComplete P) (hconn : ConnectedSpace P.M) {V : ℕ → Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} (hVF : ∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j)
     {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ (φ k j hj)}
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
-    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
+    {G : ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-        metricDerivNormSupOn K p
+        Convergence.metricDerivNormSupOn K p
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     (hcomplete : ∀ t ≤ 0, RiemannianMetricComplete (G t)) {E : ℕ → Set ℝ}
@@ -791,21 +791,21 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
     push_cast
     linarith only [hk₂, this]
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
-  let seq : ∀ k, ℕ → SmoothRiemannianMetric ThreeSpaceModel (V k) := fun k i =>
+  let seq : ∀ k, ℕ → SmoothRiemannianMetric CapCore.ThreeSpaceModel (V k) := fun k i =>
     if hi : N k ≤ ψ i then localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi)
     else (G s).restrictOpen (V k)
   have hseq_eq : ∀ k i (hi : N k ≤ ψ i),
       seq k i = localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi) :=
     fun k i hi => dite_eq_left hi
-  have hconvk : ∀ k, k₀ ≤ k → MetricCInfConvergenceOnCompacts (seq k)
+  have hconvk : ∀ k, k₀ ≤ k → Convergence.MetricCInfConvergenceOnCompacts (seq k)
       ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) := fun k hk =>
-    metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit hconv k (hs_k k hk)
+    Convergence.metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit hconv k (hs_k k hk)
   have hlimpt : ∀ k (hk : k₀ ≤ k) (y : V k), Tendsto (fun i => metricScalarAt (seq k i) y)
       atTop (𝓝 (metricScalarAt (G s) y)) := by
     intro k hk y
     have hu := ((hconvk k hk {y} isCompact_singleton 2).tendstoUniformlyOn_metricScalarAt
       isCompact_singleton).tendsto_at (mem_singleton y)
-    rwa [metricScalarAt_restrictOpen] at hu
+    rwa [RicciRestriction.metricScalarAt_restrictOpen] at hu
   have hinj : ∀ k j (hj : N k ≤ j), Function.Injective (φ k j hj) := by
     intro k j hj z z' hzz
     have h1 : F.map j z = F.map j z' := by
@@ -822,7 +822,7 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
   · refine Or.inr (Or.inr fun y => ?_)
     let _ : PathConnectedSpace P.M := by
       let _ : LocallyPathConnectedSpace P.M :=
-        ChartedSpace.locallyPathConnectedSpace ThreeSpace P.M
+        ChartedSpace.locallyPathConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.M
       exact pathConnectedSpace_iff_connectedSpace.mpr hconn
     obtain ⟨k, hk, hxk, hyk, hcomp⟩ :=
       DifferentialGeometry.Topology.exists_mem_connectedComponent_of_monotone_cover hVmono hVcover x y k₀
@@ -853,7 +853,7 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
   have hunif := (hconvk k hk Kbig hKbig 2).tendstoUniformlyOn_metricScalarAt hKbig
   have hquad := (hconvk k hk Kbig hKbig 0).eventually_quadratic_bounds hKbig
     (show (0 : ℝ) < 1 / 2 by norm_num)
-  have hjet := eventually_metricDerivNorm_swap_le (hconvk k hk) hKbig ⌈(2 * alpha)⁻¹⌉₊ hδ
+  have hjet := Convergence.eventually_metricDerivNorm_swap_le (hconvk k hk) hKbig ⌈(2 * alpha)⁻¹⌉₊ hδ
   have hkr : (0 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) / 2 := by positivity
   have himage := F.eventually_image_closed_ball_subset Cd href hPc P.basepoint hkr
     (show (1 : ℝ) < 3 / 2 by norm_num)
@@ -876,7 +876,7 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
     exact riemannianClosedBallOf_mono _ _ (by linarith only [hkr]) h1
   have hzpos : a / 2 < metricScalarAt (h k (f (ψ i)) s) (φ k (ψ i) hi xk) := by
     have h1 := hsc xk hxself
-    rw [Real.dist_eq, hseq, metricScalarAt_localPull, metricScalarAt_restrictOpen] at h1
+    rw [Real.dist_eq, hseq, metricScalarAt_localPull, RicciRestriction.metricScalarAt_restrictOpen] at h1
     have h2 := (abs_lt.mp h1).2
     have h3 : metricScalarAt (G s) x = a := rfl
     linarith only [h2, h3, hεa, ha]
@@ -914,7 +914,7 @@ end PointedWitnessTransferMain
 
 section PointedBoundedCurvature
 
-open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open TopologicalSpace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe w
 
@@ -923,32 +923,32 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 private local instance opensSigmaCompactBounded {Y : Type*} [TopologicalSpace Y]
-    [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp (Compactness.isSigmaCompact_of_isOpen CapCore.ThreeSpaceModel U.isOpen)
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants :
-    ∃ epsW : ℝ, 0 < epsW ∧ ∀ {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel}
-      {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel} {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-      {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ}, StrictMono f →
-      ∀ (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F),
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants :
+    ∃ epsW : ℝ, 0 < epsW ∧ ∀ {X : PointedRiemannianSeq.{w, 0, 0} CapCore.ThreeSpaceModel}
+      {P : PointedRiemannianManifold.{w, 0, 0} CapCore.ThreeSpaceModel} {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
+      {h : ∀ k n, ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel (W k n)} {f : ℕ → ℕ}, StrictMono f →
+      ∀ (F : Convergence.PointedRiemannianConvergenceMaps X P f) (Cd : Convergence.MetricConvergenceData F),
       (∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n) →
       MetricComplete P → ConnectedSpace P.M → ∀ {V : ℕ → Opens P.M},
       (∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)) →
       ∀ {N : ℕ → ℕ}, (∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j) →
       ∀ {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-        {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)},
+        {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ∞ (φ k j hj)},
       (∀ k j (hj : N k ≤ j) (z : V k),
         ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z) →
-      ∀ {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}, G 0 = P.metric →
-      IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeSpaceModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) →
+      ∀ {G : ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel P.M}, G 0 = P.metric →
+      IsSolutionOn ({ metric := G } : SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) →
       ∀ {ψ : ℕ → ℕ}, StrictMono ψ →
       (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-          metricDerivNormSupOn K p
+          Convergence.metricDerivNormSupOn K p
             (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
             ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) →
       (∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
-        SolutionFamily (I := ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+        SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
             (neg_nonpos.mpr (Nat.cast_nonneg _)))) →
       ∀ {Q : ℕ → ℝ}, Tendsto Q atTop atTop → ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ x : W k n,
@@ -1024,6 +1024,6 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exi
 
 end PointedBoundedCurvature
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 end

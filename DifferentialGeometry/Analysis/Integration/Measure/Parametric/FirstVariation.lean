@@ -10,9 +10,9 @@ noncomputable section
 open MeasureTheory Filter
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
+
+
 
 theorem hasDerivAt_integral_withDensity
     {X : Type*} [MeasurableSpace X] (mu : MeasureTheory.Measure X)
@@ -80,6 +80,6 @@ theorem hasDerivAt_integral_withDensity
     field_simp [ne_of_gt (hrho_pos t x)]
   exact (hmain.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => hL s)).congr_deriv hR
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric

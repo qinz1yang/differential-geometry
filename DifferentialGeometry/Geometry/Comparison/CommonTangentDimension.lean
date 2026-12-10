@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 variable (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
@@ -63,7 +63,7 @@ theorem dimH_closedBall_le_dimH_ball_of_intrinsic_8_buffer
   rw [← isometry_subtype_coe.dimH_image (univ : Set (closedBall p R))] at h
   simpa only [image_univ, Subtype.range_coe_subtype, ofPred_mem_eq] using h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -72,7 +72,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_ball_dimH_eq_nat_near_of_local_comparison
     {X : Type*} [MetricSpace X] [CompleteSpace X] [Nontrivial X]
@@ -143,7 +143,7 @@ theorem exists_ball_dimH_eq_nat_near_of_intrinsic_local_comparison
     ((exists_local_fourPointComparison_intrinsicBall_iff hcurves o hL
       ⟨o, mem_ball_self hL⟩).mp hlocal) hε
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -151,7 +151,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_local_integer_dimH_of_intrinsic_eight_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -214,10 +214,10 @@ theorem exists_local_integer_dimH_of_intrinsic_eight_comparison_and_dimH
       exact (dimH_closedBall_le_dimH_ball_of_intrinsic_8_buffer
         hcurves p hR hlocal (hVhalf hz) hs).trans (dimH_mono hsub)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_common_tangent_dimH_of_intrinsic_eight_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -265,4 +265,4 @@ theorem exists_common_tangent_dimH_of_intrinsic_eight_comparison_and_dimH
     rw [← hclosed]
     exact dimH_closedBall_le_tangent_of_intrinsic_8_buffer hcurves p hR hlocal hq
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -14,9 +14,9 @@ namespace DifferentialGeometry.Geometry
 
 open Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -42,14 +42,14 @@ theorem exists_uniform_injectivity_of_complete_metric_extension
           (∀ z ∈ U, g'.inner z = P.metric.inner z) →
           (∀ z (v : TangentSpace I z), P.metric.inner z v v ≤ g'.inner z v v) →
           (∀ z ∈ riemannianClosedBallOf P.metric P.basepoint R,
-            curvDerivNorm 0 P.metric z ≤ C) →
+            CurvatureOperator.Derivatives.curvDerivNorm 0 P.metric z ≤ C) →
           (∀ x ∈ riemannianClosedBallOf P.metric P.basepoint r,
             ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
               riemannianVolumeMeasure I P.M P.metric (riemannianBallOf P.metric x a)) →
           ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint r,
-            HasInjRadiusAt { P with metric := g' } x (iota * a) := by
+            Bounds.HasInjRadiusAt { P with metric := g' } x (iota * a) := by
   obtain ⟨iota, hiota, hinj⟩ :=
-    Riemannian.local_metric_injectivity
+    Comparison.CheegerGromovTaylor.InjectivityRadius.local_metric_injectivity
       (I := I) hκ
   refine ⟨iota, hiota, ?_⟩
   intro P g' U hcomplete hU r a R C hr ha hra hac hRU hsame hmono hcurv hvol x hx
@@ -61,7 +61,7 @@ theorem exists_uniform_injectivity_of_complete_metric_extension
       P.metric g' hr ha.le hra hx heq hmono]
     exact hvol x hx
   have hcontrol : ∀ y ∈ riemannianBallOf g' x a,
-      a ^ 4 * Tensor0SBundle.normSq0S g' y 4 (metricRm04At g' y) ≤ 1 := by
+      a ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g' y 4 (metricRm04At g' y) ≤ 1 := by
     intro y hy
     rw [riemannianBallOf_eq_of_eqOn_outer_closedBall
       P.metric g' hr ha.le hra hx heq hmono] at hy
@@ -73,16 +73,16 @@ theorem exists_uniform_injectivity_of_complete_metric_extension
       filter_upwards [hU.mem_nhds (hRU hyR)] with z hz
       intro v w
       exact congrArg (fun A => A v w) (hsame z hz)
-    have hbound : curvDerivNorm 0 g' y ≤ C := by
-      rw [curvDerivNorm_eq_of_metric_eventuallyEq g' P.metric y hgerm 0]
+    have hbound : CurvatureOperator.Derivatives.curvDerivNorm 0 g' y ≤ C := by
+      rw [CurvatureOperator.Derivatives.curvDerivNorm_eq_of_metric_eventuallyEq g' P.metric y hgerm 0]
       exact hcurv y hyR
-    have hsq : Tensor0SBundle.normSq0S g' y 4 (metricRm04At g' y) ≤ C ^ 2 := by
-      change Real.sqrt (Tensor0SBundle.normSq0S g' y 4 (metricRm04At g' y)) ≤ C at hbound
+    have hsq : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g' y 4 (metricRm04At g' y) ≤ C ^ 2 := by
+      change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g' y 4 (metricRm04At g' y)) ≤ C at hbound
       have hC : 0 ≤ C := (Real.sqrt_nonneg _).trans hbound
       have h := (sq_le_sq₀ (Real.sqrt_nonneg _) hC).2 hbound
-      rwa [Real.sq_sqrt (Tensor0SBundle.normSq0S_nonneg _ _ _ _)] at h
+      rwa [Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg _ _ _ _)] at h
     exact (mul_le_mul_of_nonneg_left hsq (pow_nonneg ha.le 4)).trans hac
-  exact hasInjRadiusAt_of_expMap_injOn { P with metric := g' } x (mul_pos hiota ha)
+  exact Bounds.hasInjRadiusAt_of_expMap_injOn { P with metric := g' } x (mul_pos hiota ha)
     (hinj P.M g' hcomplete x a ha hcontrol hvol')
 
 end DifferentialGeometry.Geometry

@@ -7,7 +7,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 open Set Filter _root_.Bundle
 open scoped ContDiff _root_.Topology ENNReal
@@ -17,8 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RegularSpace M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_le_radialDistanceCutoff_of_isCompact
     (g : SmoothRiemannianMetric I M) (p : M) {K : Set M} (hK : IsCompact K)
     {ι : Type*} {l : Filter ι} {R : ι → ℝ} (hR : Tendsto R l atTop)
@@ -74,4 +74,4 @@ theorem exists_eventually_abs_le_mul_radialDistanceCutoff
   · rw [image_eq_zero_of_notMem_tsupport hz, abs_zero]
     exact mul_nonneg (by positivity) (mul_nonneg (hη _) (le_max_left _ _))
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff

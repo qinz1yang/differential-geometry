@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -25,11 +25,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_prepared_time_mapped_jets
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -48,22 +48,22 @@ theorem exists_prepared_time_mapped_jets
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (Afac⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, q.neckRadius (t i) ≤ r i) →
         ∀ anchor : ∀ i, ((H i).stageAt (t i)).Carrier,
           (∀ i, riemannianEDistOf ((H i).stageMetric ((H i).activeStage (t i)) (t i))
             (p i) (anchor i) ≤ ENNReal.ofReal (dAnchor * r i)) →
         ∀ (Qbase : ℕ → ℝ) (hQbase : ∀ i, 0 < Qbase i),
           (∀ i, Qbase i = (χ * H0) * (r i ^ 2)⁻¹) →
-        let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+        let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
           { obj := fun i =>
               { M := ((H i).stageAt (t i)).Carrier
                 basepoint := anchor i
                 metric := scaleMetric (Qbase i) (hQbase i)
                   ((H i).stageMetric ((H i).activeStage (t i)) (t i)) } }
         ∀ (f : ℕ → ℕ), StrictMono f →
-        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (Phi : PointedRiemannianConvergenceMaps X Pl f) (M : MetricConvergenceData Phi),
+        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (Phi : Convergence.PointedRiemannianConvergenceMaps X Pl f) (M : Convergence.MetricConvergenceData Phi),
           (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n) →
         ∀ z : Pl.M,
           riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho →
@@ -77,7 +77,7 @@ theorem exists_prepared_time_mapped_jets
             ∀ (hRn : 0 < Rn) (m : ℕ),
             ∀ w ∈ riemannianBallOf (Hn.stageMetric (Hn.activeStage tn) tn) y
               (1 / (2 * Real.sqrt Rn)),
-              curvDerivNorm m
+              CurvatureOperator.Derivatives.curvDerivNorm m
                 (scaleMetric Rn hRn (Hn.stageMetric (Hn.activeStage tn) tn)) w ≤ J m := by
   obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_secondary_jets P g
   refine ⟨ε₀, hε₀, ?_⟩
@@ -138,7 +138,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -152,11 +152,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_prepared_time_triangular_mapped_jets
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -175,22 +175,22 @@ theorem exists_prepared_time_triangular_mapped_jets
           (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
           (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
           (∀ i, ENNReal.ofReal (Afac⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
           (∀ i, q.neckRadius (t i) ≤ r i) →
         ∀ anchor : ∀ i, ((H i).stageAt (t i)).Carrier,
           (∀ i, riemannianEDistOf ((H i).stageMetric ((H i).activeStage (t i)) (t i))
             (p i) (anchor i) ≤ ENNReal.ofReal (dAnchor * r i)) →
         ∀ (Qbase : ℕ → ℝ) (hQbase : ∀ i, 0 < Qbase i),
           (∀ i, Qbase i = (χ * H0) * (r i ^ 2)⁻¹) →
-        let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+        let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
           { obj := fun i =>
               { M := ((H i).stageAt (t i)).Carrier
                 basepoint := anchor i
                 metric := scaleMetric (Qbase i) (hQbase i)
                   ((H i).stageMetric ((H i).activeStage (t i)) (t i)) } }
         ∀ (f : ℕ → ℕ), StrictMono f →
-        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (Phi : PointedRiemannianConvergenceMaps X Pl f) (M : MetricConvergenceData Phi),
+        ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (Phi : Convergence.PointedRiemannianConvergenceMaps X Pl f) (M : Convergence.MetricConvergenceData Phi),
           (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n) →
         ∀ z : ℕ → Pl.M,
           (∀ m, riemannianEDistOf Pl.metric Pl.basepoint (z m) < ENNReal.ofReal rho) →
@@ -205,7 +205,7 @@ theorem exists_prepared_time_triangular_mapped_jets
               ∀ (hRn : 0 < Rn) (j : ℕ),
               ∀ w ∈ riemannianBallOf (Hn.stageMetric (Hn.activeStage tn) tn) y
                 (1 / (2 * Real.sqrt Rn)),
-                curvDerivNorm j
+                CurvatureOperator.Derivatives.curvDerivNorm j
                   (scaleMetric Rn hRn (Hn.stageMetric (Hn.activeStage tn) tn)) w ≤ J j) ∧
           ∀ k : ℕ → ℕ, StrictMono k → ∀ m : ℕ,
             let Hm := H (f (ψ (k m)))
@@ -216,7 +216,7 @@ theorem exists_prepared_time_triangular_mapped_jets
               ∀ (hRm : 0 < Rm) (j : ℕ),
               ∀ w ∈ riemannianBallOf (Hm.stageMetric (Hm.activeStage tm) tm) y
                 (1 / (2 * Real.sqrt Rm)),
-                curvDerivNorm j
+                CurvatureOperator.Derivatives.curvDerivNorm j
                   (scaleMetric Rm hRm (Hm.stageMetric (Hm.activeStage tm) tm)) w ≤ J j := by
   obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_mapped_jets P g
   refine ⟨ε₀, hε₀, ?_⟩
@@ -232,7 +232,7 @@ theorem exists_prepared_time_triangular_mapped_jets
   have hpaid := fun m => hpoint χ hχ rho dAnchor hrho hdAnchor hfit idx t p r hr htlim
     htime hsmall hvol hguard anchor hanchor Qbase hQbase hscale
     f hf Pl Phi M hcanonical (z m) (hz m) (hlevel m)
-  obtain ⟨ψ, hψ, htriangle⟩ := exists_strictMono_forall_le_of_eventually hpaid
+  obtain ⟨ψ, hψ, htriangle⟩ := Analysis.Calculus.Compactness.exists_strictMono_forall_le_of_eventually hpaid
   refine ⟨ψ, hψ, htriangle, ?_⟩
   intro k hk m
   exact htriangle (k m) m (hk.id_le m)

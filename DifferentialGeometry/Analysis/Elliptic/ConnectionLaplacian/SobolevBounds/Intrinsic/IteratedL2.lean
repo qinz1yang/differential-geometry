@@ -4,8 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Sobolev
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -19,10 +18,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -39,7 +36,7 @@ theorem rawTensorConnLapIter_intrinsicL2_le_tensorPouSobolevNorm_sq_one
       ∀ (T : SmoothCcTensor g r s),
         ∫⁻ b, ENNReal.ofReal
             (riemannianFiberNormSq (I := I) (M := M) g r s b
-              ((rawTensorConnLapIter (I := I) g r s 1 T).toSection b))
+              ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g r s 1 T).toSection b))
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
         C * (tensorPouSobolevNorm (I := I) (M := M) g 1 T) ^ 2 := by
   classical
@@ -48,11 +45,11 @@ theorem rawTensorConnLapIter_intrinsicL2_le_tensorPouSobolevNorm_sq_one
   refine ⟨C, hC_ne_top, ?_⟩
   intro T
   have h_iter_section : ∀ x : M,
-      (rawTensorConnLapIter (I := I) g r s 1 T).toSection x =
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g r s 1 T).toSection x =
         rawTensorConnLap (I := I) g r s (fun z : M => T.toSection z) x := by
     intro x
-    rw [rawTensorConnLapIter_one]
-    exact rawTensorConnLapSmooth_toSection_apply (I := I) g r s T x
+    rw [DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter_one]
+    exact DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply (I := I) g r s T x
   rw [lintegral_congr fun b => by rw [h_iter_section b]]
   exact hbound T
 

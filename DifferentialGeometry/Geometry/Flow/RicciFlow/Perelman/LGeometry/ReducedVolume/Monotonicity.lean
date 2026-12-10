@@ -12,8 +12,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,10 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem redVolume_anti_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
@@ -41,7 +41,7 @@ theorem redVolume_anti_of_rm
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Φ := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U : SolutionFamily (I := J) (M := M) := S.pullback Φ.symm
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := M) := S.pullback Φ.symm
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :=
     ⟨by simpa using (NeZero.ne (Module.finrank ℝ E))⟩
   have hU : IsSolutionOn U D := hS.pullback S Φ.symm
@@ -53,8 +53,8 @@ theorem redVolume_anti_of_rm
     intro sigma hsigma hreg
     obtain ⟨K, hK⟩ := hRm sigma hsigma hreg
     refine ⟨K, fun t ht z => ?_⟩
-    change normSq0S (Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm) z 4
-      (metricRm04At (Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm) z) ≤ K
+    change normSq0S (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm) z 4
+      (metricRm04At (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm) z) ≤ K
     rw [riemannNormSq_cross]
     exact hK t ht z
   have h := DifferentialGeometry.RicciFlow.redVolume_anti_of_rm

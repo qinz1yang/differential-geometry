@@ -64,18 +64,16 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open Geometry.Curvature CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology (Sphere ThreeSpace)
+open Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel (Sphere ThreeSpace)
 open DifferentialGeometry.Geometry.Metric (cylinderAxialDiffeomorph cylinderAxialDiffeomorph_mfderiv)
 open DifferentialGeometry.Geometry.Metric.Convergence (pullbackTensor02FieldCross pullbackTensor02FieldCross_apply
   tensor02CovDerivNormWith_pullbackTensor02FieldCross)
 
 private theorem cylinder_reference_pullback_translation
     (C : Geometry.Neck.CylinderReference) (a : ℝ) :
-    Diffeomorph.pullbackMetricCross (C.metric 0)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (C.metric 0)
       (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)) = C.metric 0 := by
   let : T2Space (Sphere 2) := inferInstance
   let : T2Space Cylinder := inferInstance
@@ -83,7 +81,7 @@ private theorem cylinder_reference_pullback_translation
   let : IsManifold Geometry.Neck.CylinderModel ∞ Cylinder := inferInstance
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetricCross_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     cylinderAxialDiffeomorph_mfderiv, cylinderAxialDiffeomorph_mfderiv]
   have hleft := C.inner_eq 0 le_rfl
     (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num) x)
@@ -92,30 +90,30 @@ private theorem cylinder_reference_pullback_translation
   exact hleft.trans (by simpa +instances only [Geometry.Metric.cylinderAxialDiffeomorph_apply, one_mul] using hright.symm)
 
 private def comparisonPrecompCylinderTranslation
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (C : Geometry.Neck.CylinderReference) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (C : Geometry.Neck.CylinderReference) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     {U V : Set Cylinder} {order : ℕ} {eps : ℝ}
-    (cmp : Metric.Comparison.MetricComparisonOn (fun _ => C.metric 0) (fun _ => g) F U {0} order eps)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => C.metric 0) (fun _ => g) F U {0} order eps)
     (a : ℝ) (hV : ∀ y ∈ V,
       cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num) y ∈ U)
     (hU : U ⊆ F.source) :
-    Metric.Comparison.MetricComparisonOn (fun _ => C.metric 0) (fun _ => g)
+    DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => C.metric 0) (fun _ => g)
       (Metric.partialDiffeomorphTransMixed
         (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph F)
       V {0} order eps := by
   let T := cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)
-  have hback : Diffeomorph.pullbackMetricCross (C.metric 0) T = C.metric 0 :=
+  have hback : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (C.metric 0) T = C.metric 0 :=
     cylinder_reference_pullback_translation C a
   have hinner (y : Cylinder) (v w : TangentSpace Geometry.Neck.CylinderModel y) :
       (C.metric 0).inner (T y) (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y v) (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y w) =
         (C.metric 0).inner y v w := by
-    rw [← Diffeomorph.pullbackMetricCross_inner]
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact congrArg (fun g => g.inner y v w) hback
   have hder (y : Cylinder) (hy : y ∈ V) (v : TangentSpace Geometry.Neck.CylinderModel y) :
-      mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (Metric.partialDiffeomorphTransMixed T.toPartialDiffeomorph F) y v =
-        mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F (T y) (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y v) := by
-    change mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (F ∘ T) y v = _
+      mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Metric.partialDiffeomorphTransMixed T.toPartialDiffeomorph F) y v =
+        mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (T y) (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y v) := by
+    change mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F ∘ T) y v = _
     exact mfderiv_comp_apply y (F.mdifferentiableAt (by simp) (hU (hV y hy)))
       (T.mdifferentiable (by simp) y) v
   refine {
@@ -149,8 +147,8 @@ private def comparisonPrecompCylinderTranslation
 universe u
 
 theorem SpatialNeck.exists_at_coordinate_of_scalar_close
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {alpha beta eta a : ℝ}
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {alpha beta eta a : ℝ}
     (nk : SpatialNeck g beta p) (hsmall : alpha < 1 / 11)
     (hbudget : (1 + eta) * beta + eta * Real.sqrt 3 ≤ alpha)
     (u : Sphere 2) (hfit : |a| + alpha⁻¹ ≤ beta⁻¹)
@@ -214,7 +212,7 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
     rw [scaleMetric_inner, scaleMetric_inner, scaleMetric_inner, ← mul_assoc]
     dsimp only [ratio]
     rw [div_mul_cancel₀ _ nk.Q_pos.ne']
-  have cmp0 : Metric.Comparison.MetricComparisonOn (fun _ => nk.cylinder.metric 0)
+  have cmp0 : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => nk.cylinder.metric 0)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g q) hQq g) nk.map
       (univ ×ˢ Ioo (-beta⁻¹) beta⁻¹) {0} ⌈beta⁻¹⌉₊ alpha := by
     simpa only [href, htgt] using scaled
@@ -234,7 +232,7 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
     domain := by
       intro y hy
       exact ⟨mem_univ _, nk.domain (hdomain y hy)⟩
-    comparison := Metric.Comparison.MetricComparisonOn.mono shifted (subset_refl _) horder le_rfl }
+    comparison := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.mono shifted (subset_refl _) horder le_rfl }
   exact ⟨out, rfl, rfl⟩
 
 end DifferentialGeometry.Geometry.Neck

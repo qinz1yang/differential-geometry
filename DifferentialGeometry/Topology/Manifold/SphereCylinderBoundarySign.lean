@@ -117,7 +117,7 @@ theorem det_sphereCylinderAnnulusEquiv_pos_iff_boundary_degree_one
     hr G g B (fderiv ℝ g (e v)) (e v) hB hga hBface
   have hAnz : A.toLinearMap.det ≠ 0 :=
     DifferentialGeometry.Analysis.det_fderivWithin_ne_zero_of_inverse
-      (DifferentialGeometry.Analysis.uniqueDiffOn_norm_band zero_lt_one (by norm_num))
+      (DifferentialGeometry.Topology.ClosedBall.uniqueDiffOn_norm_band zero_lt_one (by norm_num))
       F F.symm hF hFi F.mapsTo (fun _ hx ↦ F.left_inv hx) hcaS
   have hAsurj : Function.Surjective A := by
     intro y

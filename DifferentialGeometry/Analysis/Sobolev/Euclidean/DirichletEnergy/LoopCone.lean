@@ -15,7 +15,6 @@ public section
 section
 
 open Set MeasureTheory Filter
-open DifferentialGeometry.Topology
 open scoped NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Analysis
@@ -92,16 +91,16 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
 theorem integral_energy_periodicLoopCone_le
     (p : F) {a : ℝ → F} {K : ℝ≥0} (ha : Function.Periodic a 1) (hLip : LipschitzWith K a) :
     (∫ z in Metric.closedBall (0 : ℂ) 1,
-      (‖fderiv ℝ (periodicLoopCone p ha) z 1‖ ^ 2 +
-        ‖fderiv ℝ (periodicLoopCone p ha) z Complex.I‖ ^ 2) / 2) ≤
+      (‖fderiv ℝ (Calculus.Interpolation.periodicLoopCone p ha) z 1‖ ^ 2 +
+        ‖fderiv ℝ (Calculus.Interpolation.periodicLoopCone p ha) z Complex.I‖ ^ 2) / 2) ≤
       (Real.pi / 2) * (∫ t in Icc (0 : ℝ) 1, ‖a t - p‖ ^ 2) +
         (1 / (8 * Real.pi)) * (∫ t in Icc (0 : ℝ) 1, ‖deriv a t‖ ^ 2) := by
   borelize F
-  let g := periodicLoopCone p ha
+  let g := Calculus.Interpolation.periodicLoopCone p ha
   let e (z : ℂ) := (‖fderiv ℝ g z 1‖ ^ 2 + ‖fderiv ℝ g z Complex.I‖ ^ 2) / 2
   let q (t : ℝ) := (‖a t - p‖ ^ 2 + ‖deriv a t‖ ^ 2 / (2 * Real.pi) ^ 2) / 2
   let μ : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
-  obtain ⟨C, hC⟩ := exists_lipschitzWith_periodicLoopCone p ha hLip
+  obtain ⟨C, hC⟩ := Calculus.Interpolation.exists_lipschitzWith_periodicLoopCone p ha hLip
   have hemeas : Measurable e :=
     (((measurable_fderiv_apply_const ℝ g 1).norm.pow_const 2).add
       ((measurable_fderiv_apply_const ℝ g Complex.I).norm.pow_const 2)).div_const 2
@@ -150,7 +149,7 @@ theorem integral_energy_periodicLoopCone_le
   have hbound : ∀ᵐ z ∂μ.prod μ, w z ≤ z.1 * q z.2 := by
     filter_upwards [hrad, had] with z hz hza
     have hp := normalized_polar_fderiv_energy_le g hz
-    have hc := fderiv_periodicLoopCone_normalized_polar p ha hz hza
+    have hc := Calculus.Interpolation.fderiv_periodicLoopCone_normalized_polar p ha hz hza
     rw [hc.1, hc.2, norm_smul, Real.norm_eq_abs, abs_of_pos hz, mul_pow] at hp
     change z.1 * e _ ≤ z.1 * q z.2
     dsimp only [e, q]

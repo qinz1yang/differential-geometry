@@ -107,7 +107,7 @@ theorem IsPLHomeomorphOn.mem_closure_preimage_of_mem_closure_inter
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.Topology.PlanarJordan
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem flowBox_axis_accumulates_both_regions
     {X : Type*} [TopologicalSpace X] {C J U V : Set X}
@@ -141,12 +141,12 @@ theorem flowBox_axis_accumulates_both_regions
     apply hcont.continuousWithinAt.mem_closure_image
     rw [closure_Ioo (neg_neg_of_pos hε).ne]
     exact ⟨le_of_lt (neg_neg_of_pos hε), le_rfl⟩
-  rcases flowBox_halves_in_opposite_regions hU hV hUV hcover hfrU hfrV e
+  rcases PlanarJordan.flowBox_halves_in_opposite_regions hU hV hUV hcover hfrU hfrV e
     (by linarith : -ε < ε) hε hsource hcurve with ⟨hP, hN⟩ | ⟨hP, hN⟩
   · exact ⟨hpos U hP, hneg V hN⟩
   · exact ⟨hneg U hN, hpos V hP⟩
 
-end DifferentialGeometry.Topology.PlanarJordan
+end DifferentialGeometry.Topology.PiecewiseLinear
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -176,7 +176,7 @@ theorem IsPLHomeomorphOn.same_side_endpoints_of_two_crossing_charts
   have hcross (i : Fin 2) :
       t i ∈ closure (Icc (0 : ℝ) 1 ∩ γ ⁻¹' U) ∧
         t i ∈ closure (Icc (0 : ℝ) 1 ∩ γ ⁻¹' V) := by
-    have h := PlanarJordan.flowBox_axis_accumulates_both_regions hU hV hUV
+    have h := PiecewiseLinear.flowBox_axis_accumulates_both_regions hU hV hUV
       hcover hfrU hfrV (e i) (hε i) (hsource i) (hcurve i) (haxis i)
     rw [hcenter i] at h
     exact ⟨hγ.mem_closure_preimage_of_mem_closure_inter (ht i) h.1,

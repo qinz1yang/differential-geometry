@@ -18,7 +18,7 @@ section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -43,7 +43,7 @@ theorem deriv_comp_sub_second_deriv_eq
   rw [hd, hc, map_sub, map_smul, smul_add]
   abel
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Parabolic.Euclidean
 end
 
 section
@@ -77,7 +77,7 @@ theorem normal_defect_parabolic_residual
           a • deriv (deriv (fun y => u y t)) x) +
       a • (fderiv ℝ (fderiv ℝ P) (u x t))
         (deriv (fun y => u y t) x) (deriv (fun y => u y t) x) := by
-  have h := _root_.DifferentialGeometry.Analysis.Calculus.deriv_comp_sub_second_deriv_eq
+  have h := _root_.DifferentialGeometry.Analysis.Parabolic.Euclidean.deriv_comp_sub_second_deriv_eq
     (u := u) (Φ := fun y => y - P y) (x := x) (t := t) (a := a)
     (contDiffAt_id.sub hP) hx ht
   have hP1 : DifferentiableAt ℝ (fderiv ℝ P) (u x t) :=
@@ -264,8 +264,7 @@ open scoped ContDiff Manifold NNReal
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 section
 
@@ -290,7 +289,7 @@ theorem retractionParabolicResidual_christoffel_eq_zero
   have h := retraction_christoffel_residual_fderiv_eq_zero_open g (G t) he hgeo
     hleft hr hP v
   dsimp only at h
-  rw [chartChristoffelContraction_opens_basepoint_eq O (G t) (e (r z)) α] at h
+  rw [Geodesic.Chart.chartChristoffelContraction_opens_basepoint_eq O (G t) (e (r z)) α] at h
   unfold retractionParabolicResidual
   simp only [map_smul]
   rw [← smul_sub, ← smul_add, h, smul_zero]
@@ -355,7 +354,7 @@ theorem exists_retractionParabolicResidual_christoffel_bound
 theorem exists_retractionParabolicResidual_christoffel_bound_on_open_set_of_metricFamilySmoothOn
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) O) (α : O)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {e : M → O} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {J : Set ℝ} (hgeo : ∀ t ∈ J, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) e)
     {r : F → M} (hleft : ∀ x, r (e x) = x)
@@ -382,7 +381,7 @@ theorem exists_retractionParabolicResidual_christoffel_bound_on_open_set_of_metr
 theorem exists_retractionParabolicResidual_christoffel_bound_of_metricFamilySmoothOn
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) O) (α : O)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {e : M → O} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {J : Set ℝ} (hgeo : ∀ t ∈ J, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) e)
     {r : F → M} (hleft : ∀ x, r (e x) = x)
@@ -412,7 +411,7 @@ variable {E F H M : Type*}
 theorem periodic_mem_range_of_christoffel_parabolic_equation_on_open_set
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) O) (α : O)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {e : M → O} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {J : Set ℝ} (hgeo : ∀ t ∈ J, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) e)
     {r : F → M} (hleft : ∀ x, r (e x) = x)
@@ -462,7 +461,7 @@ theorem periodic_mem_range_of_christoffel_parabolic_equation_on_open_set
 theorem periodic_mem_range_of_christoffel_parabolic_equation
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) O) (α : O)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {e : M → O} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {J : Set ℝ} (hgeo : ∀ t ∈ J, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) e)
     {r : F → M} (hleft : ∀ x, r (e x) = x)
@@ -495,7 +494,7 @@ theorem periodic_mem_range_of_christoffel_parabolic_equation
 theorem periodic_mem_range_of_christoffel_parabolic_equation_on_open_set_of_continuous_deriv
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) O) (α : O)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {e : M → O} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {J : Set ℝ} (hgeo : ∀ t ∈ J, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) e)
     {r : F → M} (hleft : ∀ x, r (e x) = x)
@@ -545,7 +544,7 @@ theorem periodic_mem_range_of_christoffel_parabolic_equation_on_open_set_of_cont
 theorem periodic_mem_range_of_christoffel_parabolic_equation_of_continuous_deriv
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) O) (α : O)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {e : M → O} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {J : Set ℝ} (hgeo : ∀ t ∈ J, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) e)
     {r : F → M} (hleft : ∀ x, r (e x) = x)
@@ -595,8 +594,7 @@ open scoped ContDiff Manifold NNReal
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -607,7 +605,7 @@ variable {E F H M : Type*}
 theorem periodic_mem_range_of_scaled_christoffel_equation
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) O) (α : O)
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G)
+    {D : TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G)
     {e : M → O} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {J : Set ℝ} (hgeo : ∀ t ∈ J, hasVanishingSecondFundamentalFormAlongCurves (g t) (G t) e)
     {r : F → M} (hleft : ∀ x, r (e x) = x)

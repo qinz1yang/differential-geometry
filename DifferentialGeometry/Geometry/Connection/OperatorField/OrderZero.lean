@@ -15,21 +15,20 @@ public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology Bundle ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Connection
+namespace DifferentialGeometry.Geometry.Connection.OperatorField
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -87,16 +86,16 @@ theorem order_zero_apply_smul_of_pointwise_smul
     (op 0 r W₂).toSection x = c • (op 0 r W₁).toSection x :=
   op_zero_value_homogeneous (I := I) (M := M) g r op hbase c W₁ W₂ x hval
 
-end Connection
-end Integral
-end DifferentialGeometry
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Connection.OperatorField
+
+namespace DifferentialGeometry.Geometry.Connection.OperatorField
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -127,20 +126,20 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
 private lemma rankZero_eq_smul_one
     (x : M) (c : Tensor0SSpace 0 I x) :
-    c = tensor0SSpaceEvalScalar (I := I) (M := M) x c •
-      Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x := by
+    c = Coordinates.tensor0SSpaceEvalScalar (I := I) (M := M) x c •
+      Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x := by
   apply (tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) 0 x).injective
   apply ContinuousMultilinearMap.ext
   intro v
   change Tensor0SSpace.toModel c v =
     Tensor0SSpace.toModel
-      (tensor0SSpaceEvalScalar (I := I) (M := M) x c •
-        Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) v
+      (Coordinates.tensor0SSpaceEvalScalar (I := I) (M := M) x c •
+        Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) v
   rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul,
     Tensor0SSpace.evalScalar_apply]
   have hone : Tensor0SSpace.toModel
-      (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) v = (1 : ℝ) :=
-    Tensor0SField.one0_apply (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) x v
+      (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) v = (1 : ℝ) :=
+    Coordinates.Field.Tensor0SField.one0_apply (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) x v
   rw [hone, mul_one]
   exact congrArg (Tensor0SSpace.toModel c) (Subsingleton.elim v Fin.elim0)
 
@@ -149,13 +148,13 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
 private lemma toRS0_rs0_pointwise
     (r : ℕ) (x : M) (T : TensorRSSpace 0 r I x) :
     Tensor0SSpace.toTensorRSSpace (I := I) (s := r)
-      (T (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)) = T := by
+      (T (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)) = T := by
   ext c
   rw [Tensor0SSpace.toRS0_apply, rankZero_eq_smul_one (I := I) (M := M) x c]
-  have hone : tensor0SSpaceEvalScalar (I := I) (M := M) x
-      (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) = 1 := by
+  have hone : Coordinates.tensor0SSpaceEvalScalar (I := I) (M := M) x
+      (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) = 1 := by
     rw [Tensor0SSpace.evalScalar_apply]
-    exact Tensor0SField.one0_apply (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) x Fin.elim0
+    exact Coordinates.Field.Tensor0SField.one0_apply (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) x Fin.elim0
   rw [map_smul, map_smul, hone]
   simp only [smul_eq_mul, mul_one]
 
@@ -221,7 +220,7 @@ private noncomputable def pointwiseEndoCLM
     (r : ℕ) (x : M) :
     Tensor0SSpace r I x →L[ℝ] Tensor0SSpace r I x :=
   (ContinuousLinearMap.apply ℝ (Tensor0SSpace r I x)
-    (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)).comp
+    (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)).comp
     ((pointwiseEndoRS (I := I) (M := M) g op hlinear hlocal r x).comp
       (toRS0CLM (I := I) (M := M) r x))
 
@@ -245,33 +244,33 @@ private theorem pointwiseEndoCLM_contMDiff
     (F₂ := Tensor0SModel r ℝ E) (V₂ := fun y : M => Tensor0SSpace r I y)
   intro Y
   let W : SmoothCcTensor g 0 r :=
-    { toSection := Tensor0SField.toTensorRSField (n := (∞ : WithTop ℕ∞)) Y
+    { toSection := Coordinates.Field.Tensor0SField.toTensorRSField (n := (∞ : WithTop ℕ∞)) Y
       hasCompactSupport := HasCompactSupport.of_compactSpace _ }
   have hEq : (fun x : M => TotalSpace.mk' (Tensor0SModel r ℝ E) (E := fun y : M =>
         Tensor0SSpace r I y) x (pointwiseEndoCLM (I := I) (M := M) g op hlinear hlocal r x
         (Y x))) =
       (fun x : M => TotalSpace.mk' (Tensor0SModel r ℝ E) (E := fun y : M =>
         Tensor0SSpace r I y) x ((op r W).toSection x
-          (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x))) := by
+          (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x))) := by
     funext x
     apply congrArg (fun z => TotalSpace.mk' (Tensor0SModel r ℝ E)
       (E := fun y : M => Tensor0SSpace r I y) x z)
     change (op r (tensorAtSection (I := I) (M := M) g r x
         (Tensor0SSpace.toTensorRSSpace (I := I) (s := r) (Y x)))).toSection x
-        (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) =
-      (op r W).toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)
+        (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) =
+      (op r W).toSection x (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)
     have hval : (tensorAtSection (I := I) (M := M) g r x
         (Tensor0SSpace.toTensorRSSpace (I := I) (s := r) (Y x))).toSection x = W.toSection x := by
       rw [tensorAtSection_toSection]
       change Tensor0SSpace.toTensorRSSpace (I := I) (s := r) (Y x) =
-        Tensor0SField.toTensorRSField (n := (∞ : WithTop ℕ∞)) Y x
-      rw [Tensor0SField.toRS0_eq]
+        Coordinates.Field.Tensor0SField.toTensorRSField (n := (∞ : WithTop ℕ∞)) Y x
+      rw [Coordinates.Field.Tensor0SField.toRS0_eq]
     have hop := hlocal r (tensorAtSection (I := I) (M := M) g r x
       (Tensor0SSpace.toTensorRSSpace (I := I) (s := r) (Y x))) W x hval
     rw [hop]
   rw [hEq]
-  let T : TensorRSField (∞ : WithTop ℕ∞) 0 r := (op r W).toSection
-  exact (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) T).contMDiff
+  let T : Coordinates.Field.TensorRSField (∞ : WithTop ℕ∞) 0 r := (op r W).toSection
+  exact (Coordinates.Field.TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) T).contMDiff
 
 private noncomputable def operatorFieldEndo
     (g : SmoothRiemannianMetric I M)
@@ -308,26 +307,26 @@ theorem exists_operatorField_apply_eq_of_pointwise_linear_local
     fun r => operatorFieldEndo (I := I) (M := M) g op hlinear hlocal r
   refine ⟨Φ, fun r W x => ?_⟩
   have hpoint : (op r W).toSection x
-      (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) =
+      (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace r I x from (Φ r).toSection x)
-        (W.toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)) := by
+        (W.toSection x (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)) := by
     change (op r W).toSection x
-        (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) =
+        (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) =
       (op r (tensorAtSection (I := I) (M := M) g r x
         (Tensor0SSpace.toTensorRSSpace (I := I) (s := r)
-          (W.toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x))))).toSection x
-        (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)
+          (W.toSection x (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x))))).toSection x
+        (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)
     have hW : (tensorAtSection (I := I) (M := M) g r x
         (Tensor0SSpace.toTensorRSSpace (I := I) (s := r)
-          (W.toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)))).toSection x =
+          (W.toSection x (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)))).toSection x =
         W.toSection x := by
       rw [tensorAtSection_toSection]
       exact toRS0_rs0_pointwise (I := I) (M := M) r x (W.toSection x)
     exact congrArg (fun A : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x =>
-      A (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x))
+      A (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x))
       (hlocal r (tensorAtSection (I := I) (M := M) g r x
         (Tensor0SSpace.toTensorRSSpace (I := I) (s := r)
-          (W.toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)))) W x hW).symm
+          (W.toSection x (Coordinates.Field.Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)))) W x hW).symm
   apply ContinuousLinearMap.ext
   intro c
   have hc := rankZero_eq_smul_one (I := I) (M := M) x c
@@ -335,8 +334,8 @@ theorem exists_operatorField_apply_eq_of_pointwise_linear_local
   simp only [ContinuousLinearMap.comp_apply, map_smul]
   rw [hpoint]
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Connection.OperatorField
 
 end

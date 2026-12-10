@@ -15,7 +15,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.DimensionTwo
 open Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -29,8 +29,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [CompactSpace M] in
 theorem surfaceFlow_scalar_heatSubsolution (hdim : Module.finrank ℝ E = 2)
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
-    IsHeatPotSubsolutionOn D (flowG S) (fun s x => S.scalar s x) (fun s x => S.scalar s x) where
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
+    IsHeatPotSubsolutionOn D (DifferentialGeometry.Geometry.Metric.Family.flowG S) (fun s x => S.scalar s x) (fun s x => S.scalar s x) where
   jointSmooth := scalar_joint S hS
   jointCont := hS.scalarCont
   sliceSmooth := fun t _ => scalarSmoothOfSolution S t
@@ -38,25 +38,25 @@ theorem surfaceFlow_scalar_heatSubsolution (hdim : Module.finrank ℝ E = 2)
   equation_le := by
     intro t ht x
     rw [(surfaceScalar_hasDerivAt S hS hdim ht x).deriv]
-    have hlap : laplacianAt (flowG S) t (S.scalar t) x =
+    have hlap : Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG S) t (S.scalar t) x =
         ΔG (S.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
       laplacian_levi_eq (S.metric t) (scalarSmoothOfSolution S t) x
     rw [hlap]
     nlinarith
 
 theorem surfaceFlow_scalar_le_of_ode (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     {a t q : ℝ} (ha : 0 < a) (hat : a < t) (htT : t < T) (hq : ∀ x, S.scalar a x ≤ q)
     (hq0 : 0 < q) (hqt : q * (t - a) < 1) (x : M) :
     S.scalar t x ≤ q / (1 - q * (t - a)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  let Dsub := RealTimeInterval.closed a t hat.le
+  let Dsub := Analysis.TimeInterval.RealTimeInterval.closed a t hat.le
   let U := S
   have hU : IsSolutionOn U Dsub := isSolutionOn_timeRestrict hS
     (fun s hs => (⟨ha.le.trans hs.1, lt_of_le_of_lt hs.2 htT⟩ : s ∈ Ico 0 T))
     (fun s hs => (⟨ha.trans hs.1, hs.2.trans htT⟩ : s ∈ Ioo 0 T))
   have hT' : (0 : ℝ) ≤ t - a := sub_nonneg.mpr hat.le
-  let Dsh := RealTimeInterval.closed 0 (t - a) hT'
+  let Dsh := Analysis.TimeInterval.RealTimeInterval.closed 0 (t - a) hT'
   have hsub := isHeatPotSubsolutionOn_timeShift_flowG (Dsub' := Dsh) U _ _ a
     (surfaceFlow_scalar_heatSubsolution hdim U hU)
     (fun s hs => (⟨by linarith [hs.1], by linarith [hs.2]⟩ : s + a ∈ Icc a t))
@@ -72,7 +72,7 @@ theorem surfaceFlow_scalar_le_of_ode (hdim : Module.finrank ℝ E = 2)
   obtain ⟨R0, hR0⟩ := (scalarWeakMaximumPrincipleValueSet_isCompact (M := M) (t - a) u c
     hu_cont hc_cont).isBounded.exists_norm_le
   have hcmp := scalar_weak_maximum_principle_ode_compare_subsolution_of_heat_pot
-    (flowG (U.timeShift a)) (t - a) hT' u c (fun b _ => b ^ 2) (Real.toNNReal (2 * R0)) _ hsub
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (U.timeShift a)) (t - a) hT' u c (fun b _ => b ^ 2) (Real.toNNReal (2 * R0)) _ hsub
     hc_cont
     (fun r hr _ => (Analysis.odeBarrier_hasDerivAt (hden r hr)).differentiableAt.differentiableWithinAt)
     (fun r _ y => le_of_eq (by ring))

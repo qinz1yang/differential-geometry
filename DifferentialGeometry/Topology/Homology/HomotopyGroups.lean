@@ -12,7 +12,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
 
 variable {M : Type u} [TopologicalSpace M]
 

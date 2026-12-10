@@ -17,10 +17,10 @@ def mixedMultilinearEquiv (r s : ℕ) :
       ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F)
         (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜) := by
   let _ : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) :=
-    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional r
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_finiteDimensional r
   let _ : FiniteDimensional 𝕜
       (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜) :=
-    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional r
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_finiteDimensional r
   exact (ContinuousLinearMap.flipMultilinearEquiv 𝕜 (fun _ : Fin s => F)
     (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) 𝕜).trans
       (ContinuousLinearEquiv.continuousMultilinearMapCongrRight (fun _ : Fin s => F)

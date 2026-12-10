@@ -18,11 +18,11 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isometry_close_of_homeomorph_of_metric_approximation
     (g : SmoothRiemannianMetric (𝓡 3) M) (hg : DifferentialGeometry.RiemannianMetricComplete g)
-    (hvolg : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
+    (hvolg : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
     (κ : ℝ) (hκ : κ < 0)
     (hsecg : ∀ (x : M) (v w : TangentSpace (𝓡 3) x),
       Curvature.metricRm04StandardAt g x v w w v =
@@ -36,12 +36,12 @@ theorem exists_isometry_close_of_homeomorph_of_metric_approximation
         [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
         (h : SmoothRiemannianMetric (𝓡 3) N),
         DifferentialGeometry.RiemannianMetricComplete h →
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
         (∀ (y : N) (v w : TangentSpace (𝓡 3) y),
           Curvature.metricRm04StandardAt h y v w w v =
             κ * (h.inner y v v * h.inner y w w - h.inner y v w * h.inner y v w)) →
         (M ≃ₜ N) → ∀ Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞,
-          PartialDiffeomorph.isMetricApproximationOn Φ
+          DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
             (riemannianClosedBallOf g o (s + 1 : ℝ)) (s + 1) (1 / (s + 1 : ℝ)) g h →
           letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
           letI : PseudoMetricSpace N := h.toPseudoMetricSpace
@@ -53,7 +53,7 @@ theorem exists_isometry_close_of_homeomorph_of_metric_approximation
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
   let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
   obtain ⟨s, hs, hsr, hself⟩ :=
-    PartialDiffeomorph.exists_isometry_close_of_metric_approximation g hg hvolg o hζ
+    DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.exists_isometry_close_of_metric_approximation g hg hvolg o hζ
   refine ⟨s, hs, hsr, ?_⟩
   intro N _ _ _ _ _ _ h hh hvolh hsech u Φ hΦ
   let _ : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
@@ -65,11 +65,11 @@ theorem exists_isometry_close_of_homeomorph_of_metric_approximation
     { toEquiv := a.symm.toEquiv
       contMDiff_toFun := contMDiff_isometryEquiv h g κ hκ hh hg hsech hsecg a.symm
       contMDiff_invFun := contMDiff_isometryEquiv g h κ hκ hg hh hsecg hsech a }
-  have hpull : Diffeomorph.pullbackMetric g d = h := by
+  have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g d = h := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [Diffeomorph.pullbackMetric_inner]
-    have hi := Riemannian.inner_mfderiv_eq_mul_of_eventually_riemannian_distance_eq
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
+    have hi := DifferentialGeometry.Geometry.Metric.Distance.inner_mfderiv_eq_mul_of_eventually_riemannian_distance_eq
       h g d y 1 (d.contMDiff.contMDiffAt.mdifferentiableAt (by decide))
       (Filter.Eventually.of_forall fun z => by
         have hd : riemannianEDistOf g (d z) (d y) = riemannianEDistOf h z y :=
@@ -77,12 +77,12 @@ theorem exists_isometry_close_of_homeomorph_of_metric_approximation
         rw [hd, one_mul]) v w
     simpa only [one_pow, one_mul] using hi
   let Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) M M ∞ :=
-    PartialDiffeomorph.transDiffeomorph Φ d
-  have hΨ : PartialDiffeomorph.isMetricApproximationOn Ψ
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.transDiffeomorph Φ d
+  have hΨ : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Ψ
       (riemannianClosedBallOf g o (s + 1 : ℝ)) (s + 1) (1 / (s + 1 : ℝ)) g g := by
-    change PartialDiffeomorph.isMetricApproximationOn
-      (PartialDiffeomorph.transDiffeomorph Φ d) _ _ _ _ _
-    rw [PartialDiffeomorph.isMetricApproximationOn_transDiffeomorph_iff, hpull]
+    change DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.transDiffeomorph Φ d) _ _ _ _ _
+    rw [DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn_transDiffeomorph_iff, hpull]
     exact hΦ
   obtain ⟨b, hb⟩ := hself Ψ hΨ
   refine ⟨b.trans a, ?_⟩

@@ -20,17 +20,16 @@ noncomputable section
 
 open Set Metric Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem exists_long_supplied_anchor_parameters {R ε : ℝ} (hR : 1 ≤ R) (hε : 0 < ε) :
     ∃ s₀ > 2 * R + 10, ∃ ν₀ > 0, ∀ s, s₀ ≤ s → ∃ k₀ > 0,
       ∀ ν k, 0 < ν → ν < ν₀ → 0 < k → k ≤ k₀ →
       ∀ (X Y : Type*) [MetricSpace X] [MetricSpace Y] (o : X) (y₀ : Y)
-        (F : KleinerLottApprox o (WithLp.toLp 2 ((0 : ℝ), y₀)) ν) (A B : X),
+        (F : DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox o (WithLp.toLp 2 ((0 : ℝ), y₀)) ν) (A B : X),
       A ∈ ball o ν⁻¹ → B ∈ ball o ν⁻¹ →
       dist (F.toFun A) (WithLp.toLp 2 (s, y₀)) < 2 * ν →
       dist (F.toFun B) (WithLp.toLp 2 (-s, y₀)) < 2 * ν →
@@ -142,14 +141,14 @@ theorem exists_long_supplied_anchor_parameters {R ε : ℝ} (hR : 1 ≤ R) (hε 
     · rw [neg_div]
       linarith [(abs_lt.mp hm).2, (abs_le.mp em).2]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
     (hρ : 2 ≤ ρ) (hρR : ρ < R) (hτ : 0 < τ) :
@@ -248,7 +247,7 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
     have hxR := _root_.Metric.ball_subset_ball hρR.le hx
     have hd (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
       rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-    obtain ⟨V, hV, hVB⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
+    obtain ⟨V, hV, hVB⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
       (by rw [hd]; exact dist_pos.mpr (haway x hxR).2.symm)
     rw [hd] at hVB
     have hbound (P : TangentSpace I x) (hP : g.inner x P P = 1)
@@ -289,14 +288,14 @@ noncomputable section
 
 open Set Metric Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_long_rankTwo_anchor_parameters {ρ R τ : ℝ}
     (hρ : 2 ≤ ρ) (hρR : ρ < R) (hτ : 0 < τ) :
@@ -316,8 +315,8 @@ theorem exists_long_rankTwo_anchor_parameters {ρ R τ : ℝ}
       (∀ y ∈ Metric.ball o (8 * (s + R + 4)),
         SectionalBoundedBelowAt g y (-k ^ 2)) →
       (∀ j, A j ∈ Metric.ball o ν⁻¹) → (∀ j, B j ∈ Metric.ball o ν⁻¹) →
-      (∀ j, dist (F.toFun (A j)) (rankTwoAxisPoint j s y₀) < 2 * ν) →
-      (∀ j, dist (F.toFun (B j)) (rankTwoAxisPoint j (-s) y₀) < 2 * ν) →
+      (∀ j, dist (F.toFun (A j)) (DifferentialGeometry.Geometry.Metric.Approximation.rankTwoAxisPoint j s y₀) < 2 * ν) →
+      (∀ j, dist (F.toFun (B j)) (DifferentialGeometry.Geometry.Metric.Approximation.rankTwoAxisPoint j (-s) y₀) < 2 * ν) →
       (∀ j, (∀ x ∈ Metric.ball o (R + 3),
         |(dist o (A j) - dist x (A j)) - (F.toFun x).fst j| < τ) ∧
       (∃ θ, 0 ≤ θ ∧ θ < τ ∧ ∀ x ∈ Metric.ball o ρ,
@@ -436,17 +435,16 @@ noncomputable section
 
 open Set Metric Bundle Manifold
 open scoped Manifold ContDiff ENNReal Topology RealInnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
     (hb : 0 < b) (hρ : 2 ≤ ρ) (hbρ : b < ρ) (hρR : ρ < R)
@@ -467,8 +465,8 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
       (∀ y ∈ Metric.ball o (8 * (s + R + 4)),
         SectionalBoundedBelowAt g y (-k ^ 2)) →
       (∀ j, A j ∈ Metric.ball o ν⁻¹) → (∀ j, B j ∈ Metric.ball o ν⁻¹) →
-      (∀ j, dist (F.toFun (A j)) (rankTwoAxisPoint j s y₀) < 2 * ν) →
-      (∀ j, dist (F.toFun (B j)) (rankTwoAxisPoint j (-s) y₀) < 2 * ν) →
+      (∀ j, dist (F.toFun (A j)) (DifferentialGeometry.Geometry.Metric.Approximation.rankTwoAxisPoint j s y₀) < 2 * ν) →
+      (∀ j, dist (F.toFun (B j)) (DifferentialGeometry.Geometry.Metric.Approximation.rankTwoAxisPoint j (-s) y₀) < 2 * ν) →
       ∃ f : Fin 2 → M → ℝ,
         (∀ j, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (f j) (Metric.ball o b)) ∧
         (∀ j, f j o = 0) ∧
@@ -499,7 +497,7 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
     Y hY o y₀ F A B hsec hA hB hFA hFB
   obtain ⟨hper, hgram⟩ := hproduce ν k hν hνsmall hk hksmall
     E H I M g hEnorm Y o y₀ F A B hsec hA hB hFA hFB
-  let : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  let : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
   have haway (j : Fin 2) : A j ∉ Metric.ball o ρ := by
     have hr := (F.coordinateSplitting j).supplied_anchor_radius_error
       (A j) (hA j) (by
@@ -563,7 +561,7 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
     have hpos : 0 < dist x (A j) := dist_pos.mpr (by
       intro heq
       exact haway j (heq ▸ hx4))
-    obtain ⟨v, hv, hend⟩ := soul_unit_minimizing_initial g hEnorm x (A j) hpos
+    obtain ⟨v, hv, hend⟩ := Exponential.soul_unit_minimizing_initial g hEnorm x (A j) hpos
     exact ⟨v, hv, by simpa only [Metric.infDist_singleton, mem_singleton_iff] using hend⟩
   have hn {x : M} (v : TangentSpace I x) (hv : g.inner x v v = 1) : ‖v‖ = 1 := by
     rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, hv, Real.sqrt_one]

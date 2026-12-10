@@ -80,12 +80,12 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDime
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)]
   (hp : IsLocalHomeomorph (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj))
 
-attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
+attribute [local instance] DifferentialGeometry.Topology.Orientation.VectorBundle.orientationTopology
 
 private theorem unitTangentCoverMap_localTriv_snd_LFR54Q0 (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1) (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (c : B) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) (hz : z.val.proj ∈ (chartAt EB c).source) :
-    ((DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2).localTriv
+    ((DifferentialGeometry.Topology.Orientation.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2).localTriv
       (achart EB c) (unitTangentCoverMap (EB := EB) h2 h1 o z)).2 =
       Orientation.map (Fin 2) (preferredChartTangentEquiv 𝓘(ℝ, EB) c z.val.proj hz).toLinearEquiv
         (unitTangentOrientation (EB := EB) h2 h1 o z) := by
@@ -104,7 +104,7 @@ theorem unitTangentOrientation_chart_isLocallyConstant (h2 : finrank ℝ EB = 2)
       Orientation.map (Fin 2)
         (preferredChartTangentEquiv 𝓘(ℝ, EB) c z.val.val.proj (hU z.val z.property)).toLinearEquiv
         (unitTangentOrientation (EB := EB) h2 h1 o z.val)) := by
-  let Z := DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
+  let Z := DifferentialGeometry.Topology.Orientation.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
   let t := Z.localTriv (achart EB c)
   let orientationDiscrete_LFR54Q0 : DiscreteTopology (Orientation ℝ EB (Fin 2)) := ⟨rfl⟩
   have hmem : ∀ z : U, unitTangentCoverMap (EB := EB) h2 h1 o z.val ∈ t.source := fun z =>

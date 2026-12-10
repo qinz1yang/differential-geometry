@@ -15,9 +15,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open _root_.Bundle Tensor0SBundle
-open DifferentialGeometry.Tensor.LinearAlgebra
-open DifferentialGeometry.Geometry.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.LinearAlgebra
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -1354,11 +1353,11 @@ theorem exists_pos_curvatureOperatorLowerBound
   have hON : ∀ i j : Fin 3,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     simpa [OrthonormalBasisAt, delta3] using horth
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin 3)) := by
-    change MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) := by
+    change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (fun a k : Fin 3 => if a = k then 1 else 0)
-    exact metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hcomponent : ∀ i j : Fin 3,
       |metricRm04StandardAt (I := I) (M := M) g x (v i) (w i) (w j) (v j)| ≤
         Real.sqrt (normSq0S (I := I) g x 4

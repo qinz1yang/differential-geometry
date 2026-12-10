@@ -10,13 +10,14 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
 theorem exists_horn_scalar_eq
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    (y : Sphere 2) {Q : ℝ} (hQ : Λ * (P.coreRadius ^ 2)⁻¹ < Q) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {Q : ℝ} (hQ : Λ * (P.coreRadius ^ 2)⁻¹ < Q) :
     ∃ t : ℝ, 0 < t ∧ metricScalarAt D.terminal.metric (P.horn c e (y, t)) = Q := by
   obtain ⟨r, hr⟩ := P.horn_scalar_diverges c e Q
   let T := max r 1
@@ -37,8 +38,8 @@ theorem exists_horn_scalar_eq
 
 theorem exists_neck_scale_eq
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    (y : Sphere 2) {Q : ℝ} (hQ : Λ * (P.coreRadius ^ 2)⁻¹ < Q) :
-    ∃ t : ℝ, 0 < t ∧ ∃ (δ : ℝ) (k : ℕ) (N : NormalizedNeck D.terminal.metric δ k),
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {Q : ℝ} (hQ : Λ * (P.coreRadius ^ 2)⁻¹ < Q) :
+    ∃ t : ℝ, 0 < t ∧ ∃ (δ : ℝ) (k : ℕ) (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k),
       N.center = P.horn c e (y, t) ∧ N.scale = Q ∧ δ ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k := by
   obtain ⟨t, ht, hscalar⟩ := P.exists_horn_scalar_eq c e y hQ
   have hopen := P.isOpen_positive_horn c e
@@ -53,25 +54,25 @@ theorem exists_neck_scale_eq
   rw [N.scale_scalar, hcenter]
   exact hscalar
 
-theorem exists_neck_family_scale_eq (y : Sphere 2) {Q : ℝ}
+theorem exists_neck_family_scale_eq (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {Q : ℝ}
     (hQ : Λ * (P.coreRadius ^ 2)⁻¹ < Q) :
     ∃ (t : ∀ c, P.hornIndex c → ℝ) (δ : ∀ c, P.hornIndex c → ℝ)
       (k : ∀ c, P.hornIndex c → ℕ)
-      (N : ∀ c e, NormalizedNeck D.terminal.metric (δ c e) (k c e)),
+      (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ c e) (k c e)),
       ∀ c e, 0 < t c e ∧ (N c e).center = P.horn c e (y, t c e) ∧
         (N c e).scale = Q ∧ δ c e ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k c e := by
   classical
   choose t ht δ k N hc hs hδ hk using fun c e => P.exists_neck_scale_eq c e y hQ
   exact ⟨t, δ, k, N, fun c e => ⟨ht c e, hc c e, hs c e, hδ c e, hk c e⟩⟩
 
-theorem exists_neck_family_scale_eq_and_scalar_lower (y : Sphere 2) {Q : ℝ}
+theorem exists_neck_family_scale_eq_and_scalar_lower (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {Q : ℝ}
     (hQ : Λ * (P.coreRadius ^ 2)⁻¹ < Q) (hε : ε ≤ 1 / 8646) :
     ∃ (t : ∀ c, P.hornIndex c → ℝ) (δ : ∀ c, P.hornIndex c → ℝ)
       (k : ∀ c, P.hornIndex c → ℕ)
-      (N : ∀ c e, NormalizedNeck D.terminal.metric (δ c e) (k c e)),
+      (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ c e) (k c e)),
       ∀ c e, 0 < t c e ∧ (N c e).center = P.horn c e (y, t c e) ∧
         (N c e).scale = Q ∧ δ c e ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k c e ∧
-        ∀ x : neckBuffer (δ c e), x ∈ neckClosedTest (δ c e) →
+        ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ c e), x ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest (δ c e) →
           Q / 2 ≤ metricScalarAt D.terminal.metric ((N c e).chart x) := by
   obtain ⟨t, δ, k, N, hN⟩ := P.exists_neck_family_scale_eq y hQ
   refine ⟨t, δ, k, N, ?_⟩
@@ -92,4 +93,4 @@ theorem exists_neck_family_scale_eq_and_scalar_lower (y : Sphere 2) {Q : ℝ}
   have h := (le_div_iff₀ hQpos).mp hbound
   linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

@@ -17,7 +17,7 @@ section
 
 open Filter MeasureTheory Set
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Fields
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Analysis

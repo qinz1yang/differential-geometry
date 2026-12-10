@@ -14,15 +14,15 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 section OneCone
 
 variable (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1)
 
-theorem exists_oneConeInteriorGeometry_of_standard (C : SeifertBlockCharts W d)
+theorem exists_oneConeInteriorGeometry_of_standard (C : BlockCharts.SeifertBlockCharts W d)
     (hports : d.ports = 2) (hcones : d.cones = [(p, q)])
     (hG : ∃ G : (oneConeStandardCarrier.{u} p q hp hpq).InteriorGeometry ⊤,
       letI := Manifold.interiorChartedSpace (oneConeStandardCarrier.{u} p q hp hpq).model ∞
@@ -50,7 +50,7 @@ theorem SeifertBlock.exists_oneConeInteriorGeometry_of_standard (B : SeifertBloc
       letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
       letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
       G.model = ThurstonModel.hyperbolicProduct :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.exists_oneConeInteriorGeometry_of_standard p q hp hpq
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_oneConeInteriorGeometry_of_standard p q hp hpq
     (Classical.choice (B.exists_charts_of_torusMappingClassLinear torusMappingClassLinear_holds)) hports hcones hG
 
 end OneCone
@@ -60,7 +60,7 @@ section TwoCone
 variable (p₁ : ℕ) (q₁ : ℤ) (p₂ : ℕ) (q₂ : ℤ)
 
 def twoConeData (h₁ : 2 ≤ p₁) (h₂ : 2 ≤ p₂) (g₁ : Int.gcd (p₁ : ℤ) q₁ = 1)
-    (g₂ : Int.gcd (p₂ : ℤ) q₂ = 1) : SeifertData where
+    (g₂ : Int.gcd (p₂ : ℤ) q₂ = 1) : Seifert.Data.SeifertData where
   k := 3
   ports := 1
   cones := [(p₁, q₁), (p₂, q₂)]
@@ -79,7 +79,7 @@ def twoConeData (h₁ : 2 ≤ p₁) (h₂ : 2 ≤ p₂) (g₁ : Int.gcd (p₁ : 
     · exact g₂
   ports_add_length_add_length := rfl
 
-theorem SeifertData.twoCone_counts (hports : d.ports = 1)
+theorem Data.SeifertData.twoCone_counts (hports : d.ports = 1)
     (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) :
     d.k = 3 ∧ d.normals = [] ∧ d.fillingCount = 2 := by
   have h := d.ports_add_length_add_length
@@ -90,17 +90,17 @@ theorem SeifertData.twoCone_counts (hports : d.ports = 1)
   refine ⟨by omega, he, ?_⟩
   simp [SeifertData.fillingCount, hcones, he]
 
-theorem SeifertData.two_le_of_twoCone (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) :
+theorem Data.SeifertData.two_le_of_twoCone (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) :
     2 ≤ p₁ ∧ 2 ≤ p₂ :=
   ⟨d.two_le_of_mem_cones (p₁, q₁) (by simp [hcones]),
     d.two_le_of_mem_cones (p₂, q₂) (by simp [hcones])⟩
 
-theorem SeifertData.gcd_of_twoCone (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) :
+theorem Data.SeifertData.gcd_of_twoCone (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) :
     Int.gcd (p₁ : ℤ) q₁ = 1 ∧ Int.gcd (p₂ : ℤ) q₂ = 1 :=
   ⟨d.gcd_eq_one_of_mem_cones (p₁, q₁) (by simp [hcones]),
     d.gcd_eq_one_of_mem_cones (p₂, q₂) (by simp [hcones])⟩
 
-theorem SeifertData.eq_twoConeData (hports : d.ports = 1)
+theorem Data.SeifertData.eq_twoConeData (hports : d.ports = 1)
     (hcones : d.cones = [(p₁, q₁), (p₂, q₂)]) (h₁ : 2 ≤ p₁) (h₂ : 2 ≤ p₂)
     (g₁ : Int.gcd (p₁ : ℤ) q₁ = 1) (g₂ : Int.gcd (p₂ : ℤ) q₂ = 1) :
     d = twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂ := by
@@ -112,8 +112,8 @@ theorem SeifertData.eq_twoConeData (hports : d.ports = 1)
 
 theorem exists_twoConePortCharts (h₁ : 2 ≤ p₁) (h₂ : 2 ≤ p₂) (g₁ : Int.gcd (p₁ : ℤ) q₁ = 1)
     (g₂ : Int.gcd (p₂ : ℤ) q₂ = 1)
-    (C : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
-    ∃ D : SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂),
+    (C : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂)) :
+    ∃ D : BlockCharts.SeifertBlockCharts W (twoConeData p₁ q₁ p₂ q₂ h₁ h₂ g₁ g₂),
       D.port = (finSumFinEquiv : Fin 1 ⊕ Fin 2 ≃ Fin 3) ∧ D.matrix = C.matrix := by
   let ρ : Fin 3 ≃ Fin 3 := C.port.symm.trans finSumFinEquiv
   obtain ⟨D, hD, hmatrix⟩ := C.exists_pantsReindexedCharts rfl ρ
@@ -133,7 +133,7 @@ theorem filledPantsBlockGeometry_of_families
         letI := Manifold.interiorIsManifold (oneConeStandardCarrier.{u} p q hp hpq).model ∞
           (M := (oneConeStandardCarrier.{u} p q hp hpq).pieceInterior ⊤)
         G.model = ThurstonModel.hyperbolicProduct)
-    (htwo : ∀ (W : CompactCarrier.{u}) (d : SeifertData) (_ : SeifertBlock W d)
+    (htwo : ∀ (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) (_ : SeifertBlock W d)
       (p₁ : ℕ) (q₁ : ℤ) (p₂ : ℕ) (q₂ : ℤ), d.ports = 1 → d.cones = [(p₁, q₁), (p₂, q₂)] →
       ¬ (p₁ = 2 ∧ p₂ = 2) →
       ∃ G : W.InteriorGeometry ⊤,
@@ -145,9 +145,9 @@ theorem filledPantsBlockGeometry_of_families
   have hχ : d.orbChi < 0 := (d.openModelOf_eq_hyperbolicProduct_iff hopen hgood).mp hmodel
   rcases d.filledPants_cases hk hopen hχ hfill with
     ⟨hports, p, q, hcones, -⟩ | ⟨hports, p₁, q₁, p₂, q₂, hcones, -, hne⟩
-  · have hp := SeifertData.two_le_of_oneCone hcones
-    have hpq := SeifertData.gcd_of_oneCone hcones
+  · have hp := Seifert.Data.SeifertData.two_le_of_oneCone hcones
+    have hpq := Seifert.Data.SeifertData.gcd_of_oneCone hcones
     exact B.exists_oneConeInteriorGeometry_of_standard p q hp hpq hports hcones (hone p q hp hpq)
   · exact htwo W d B p₁ q₁ p₂ q₂ hports hcones hne
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

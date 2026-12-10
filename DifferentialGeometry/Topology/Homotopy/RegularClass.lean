@@ -12,10 +12,10 @@ universe u
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.LoopSpace
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -71,20 +71,20 @@ theorem regularClass_existsUnique (ξ : FreeContractibleSphereClass Q) :
 section Canonical
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M]
   [ConnectedSpace M] [SimplyConnectedSpace M]
 
-theorem canonical_regularClass_existsUnique (g : SmoothRiemannianMetric ThreeModel M)
-    (o : TangentOrientationSection M) {N : ℕ}
-    (e : SmoothLoopEmbedding (I := ThreeModel) (Q := M) N) :
-    ∃! ξ : FreeHomotopyClass (Sphere 2) (ContractibleRegularLoop (I := ThreeModel) (Q := M)),
+theorem canonical_regularClass_existsUnique (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) {N : ℕ}
+    (e : SmoothLoopEmbedding (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (Q := M) N) :
+    ∃! ξ : FreeHomotopyClass (Sphere 2) (ContractibleRegularLoop (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (Q := M)),
       FreeHomotopyClass.map contractibleRegularLoopInclusion ξ = positiveFreeContractibleClass o ∧
       (∀ q : M, ξ ≠ FreeHomotopyClass.mk
-        (ContinuousMap.const (Sphere 2) (constantContractibleRegularLoop (I := ThreeModel) q))) ∧
-      ∃ Γ : RegularFamily (I := ThreeModel) (Q := M) (Sphere 2),
+        (ContinuousMap.const (Sphere 2) (constantContractibleRegularLoop (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) q))) ∧
+      ∃ Γ : RegularFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (Q := M) (Sphere 2),
         FreeHomotopyClass.mk Γ = ξ ∧ HasContinuousSmoothLoopJets e Γ := by
   classical
-  obtain ⟨ξ, hξ, huniq⟩ := regularClass_existsUnique (I := ThreeModel) (positiveFreeContractibleClass o)
+  obtain ⟨ξ, hξ, huniq⟩ := regularClass_existsUnique (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (positiveFreeContractibleClass o)
   obtain ⟨Γ, hΓ⟩ := regularRepresentative_smooth_exists g (positiveFreeContractibleClass o) e
   have hΓclass : FreeHomotopyClass.mk Γ.1 = ξ := huniq _ Γ.2
   refine ⟨ξ, ⟨hξ, ?_, Γ.1, hΓclass, hΓ⟩, fun η hη => huniq η hη.1⟩

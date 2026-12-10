@@ -10,8 +10,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-open DifferentialGeometry.RicciFlow.StandardCap
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
 private theorem sqrt_two_ne_zero : Real.sqrt 2 ≠ 0 := by positivity
 
@@ -65,13 +64,13 @@ theorem one_le_warpingFunction_derivative_combination {r : ℝ} (hr : 0 < r) :
   linarith [neg_deriv_deriv_warpingFunction_div_nonneg hr,
     half_le_one_sub_deriv_warpingFunction_sq_div hr]
 
-theorem deriv_angle_eq_of_le_transitionStart {r : ℝ} (hr : r ≤ RicciFlow.Surgery.Topology.standardCapShift) :
+theorem deriv_angle_eq_of_le_transitionStart {r : ℝ} (hr : r ≤ DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) :
     deriv angle r = 1 / Real.sqrt 2 := by
   rw [deriv_angle, Real.smoothTransition.one_of_one_le, mul_one]
   dsimp only [transitionEnd]
   linarith
 
-theorem deriv_deriv_angle_eq_zero_of_lt_transitionStart {r : ℝ} (hr : r < RicciFlow.Surgery.Topology.standardCapShift) :
+theorem deriv_deriv_angle_eq_zero_of_lt_transitionStart {r : ℝ} (hr : r < DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) :
     deriv (deriv angle) r = 0 := by
   have heq : deriv angle =ᶠ[𝓝 r] fun _ => 1 / Real.sqrt 2 := by
     filter_upwards [eventually_lt_nhds hr] with x hx
@@ -79,7 +78,7 @@ theorem deriv_deriv_angle_eq_zero_of_lt_transitionStart {r : ℝ} (hr : r < Ricc
   rw [heq.deriv_eq, deriv_const]
 
 theorem neg_deriv_deriv_warpingFunction_div_eq_half_of_lt_transitionStart
-    {r : ℝ} (hr : 0 < r) (hround : r < RicciFlow.Surgery.Topology.standardCapShift) :
+    {r : ℝ} (hr : 0 < r) (hround : r < DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) :
     -deriv (deriv warpingFunction) r / warpingFunction r = 1 / 2 := by
   rw [neg_deriv_deriv_warpingFunction_div_eq_angle hr,
     deriv_angle_eq_of_le_transitionStart hround.le,
@@ -87,7 +86,7 @@ theorem neg_deriv_deriv_warpingFunction_div_eq_half_of_lt_transitionStart
     mul_zero, sub_zero, div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
 theorem one_sub_deriv_warpingFunction_sq_div_eq_half_of_lt_transitionStart
-    {r : ℝ} (hr : 0 < r) (hround : r < RicciFlow.Surgery.Topology.standardCapShift) :
+    {r : ℝ} (hr : 0 < r) (hround : r < DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) :
     (1 - (deriv warpingFunction r) ^ 2) / (warpingFunction r) ^ 2 = 1 / 2 := by
   rw [one_sub_deriv_warpingFunction_sq_div_eq_angle,
     deriv_angle_eq_of_le_transitionStart hround.le,
@@ -124,4 +123,4 @@ theorem one_sub_deriv_warpingFunction_sq_div_eq_half_of_transitionEnd_le
     warpingFunction_eq_sqrt_two hr, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   norm_num
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

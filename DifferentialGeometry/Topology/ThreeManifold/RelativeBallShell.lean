@@ -13,7 +13,7 @@ open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 
 private theorem frontier_closed_sdiff_interior_of_subset_interior
@@ -49,7 +49,7 @@ private theorem exists_parametrized_embeddedBallShell
       (∀ z : (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), e (z, 0) = f z) ∧ ∀ z : (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), e (η z, 1) = z.val := by
   let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp [EuclideanSpace]⟩
   let v : (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := ⟨EuclideanSpace.single 0 1, by simp⟩
-  obtain ⟨e, hes, het, he, hei⟩ := exists_smooth_embeddedBallShell_parametrization
+  obtain ⟨e, hes, het, he, hei⟩ := DifferentialGeometry.Topology.Manifold.exists_smooth_embeddedBallShell_parametrization
     (n := 2) B zero_lt_one hB hnested v
   have hBint : interior (B '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1) = B '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
     have h := B.toOpenPartialHomeomorph.image_interior_of_subset_source hB
@@ -68,7 +68,7 @@ private theorem exists_parametrized_embeddedBallShell
     rw [het, ← hBint, frontier_closed_sdiff_interior_of_subset_interior
       isClosed_closedBall hKclosed hKr (by rwa [interior_closedBall _ one_ne_zero]),
       hKf, frontier_closedBall _ one_ne_zero, Subtype.range_val, union_comm]
-  obtain ⟨Ψ, η, hzero, hone⟩ := exists_parametrized_sphere_annulus_of_smooth_partial_equiv
+  obtain ⟨Ψ, η, hzero, hone⟩ := DifferentialGeometry.Topology.Manifold.exists_parametrized_sphere_annulus_of_smooth_partial_equiv
     e hes he hei f Subtype.val hf (isSmoothEmbedding_coe_sphere (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)) hfrontE
   let d := Ψ.toEquiv.transPartialEquiv e
   refine ⟨d, η, ?_, het, he.comp Ψ.contMDiff, Ψ.symm.contMDiff.comp_contMDiffOn hei, hzero, hone⟩
@@ -232,4 +232,4 @@ theorem exists_smooth_ball_shell_of_compact_regular_sphere_frontier
     exact B.right_inv (hfBtarget (mem_range_self z))
   · rw [het, hBi]
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold

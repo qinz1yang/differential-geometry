@@ -15,7 +15,7 @@ theorem interior_subset_compactSide_or_of_two_boundary_collars
     [TopologicalSpace C] [ConnectedSpace C]
     [TopologicalSpace X] [T2Space X] [PreconnectedSpace X]
     {e : B → X} {f : C → X}
-    (c : ThreeManifold.TwoSidedCollar e) (d : ThreeManifold.TwoSidedCollar f)
+    (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e) (d : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar f)
     (s : SphereSides (range e)) (t : SphereSides (range f))
     {K : Set X} (hK : IsCompact K) (hconn : IsPreconnected (interior K))
     (hfront : frontier K = range e ∪ range f)

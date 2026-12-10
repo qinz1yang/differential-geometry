@@ -31,7 +31,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Coordinates
+namespace DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem
 
 open Set
 open scoped ContDiff _root_.Manifold _root_.Topology
@@ -128,7 +128,7 @@ theorem isLocalDiffeomorphAt_slice_of_mfderiv_injective
     (hfV.contMDiffAt (hVopen.mem_nhds hA0V)).mdifferentiableAt (by simp)
   have hfdinv := writtenInExtChartAt_fderiv_isInvertible (J := I) hfA0 hAinv
   obtain ⟨Psi, hA0Psi, hPsiV, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       (I := 𝓘(Real, E)) (J := I) (n := 1) le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       hVopen hA0V (hfV.of_le (by exact_mod_cast le_top)) hfdinv
@@ -154,7 +154,7 @@ theorem isLocalDiffeomorphAt_slice_of_mfderiv_injective
         ContinuousLinearMap.isInvertible_equiv_comp] using hmfdinv
     exact writtenInExtChartAt_fderiv_isInvertible (J := I) hfA hmodel
   obtain ⟨Phi, hA0Phi, _hPhiPsi, hEqPhi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       (I := 𝓘(Real, E)) (J := I) Psi.open_source hA0Psi hfPsi hinvPsi
   exact ⟨Phi, hA0Phi, hEqPhi⟩
 
@@ -286,7 +286,7 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective
   have hfdinv :=
     writtenInExtChartAt_fderiv_isInvertible (J := L) hFdiff hAinv
   obtain ⟨Psi, hzuPsi, hPsiU, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       (I := J) (J := L) (n := 1) le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       hUopen hzu (hFU.of_le (by exact_mod_cast le_top)) hfdinv
@@ -306,7 +306,7 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective
         (by simp)
     exact writtenInExtChartAt_fderiv_isInvertible (J := L) hFp hmfdinv
   obtain ⟨Phi, hzuPhi, _hPhiPsi, hEqPhi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       (I := J) (J := L) Psi.open_source hzuPsi hFPsi hinvPsi
   exact ⟨Phi, by simpa only [z] using hzuPhi,
     by simpa only [F, f, z] using hEqPhi⟩
@@ -381,4 +381,4 @@ theorem eventuallyEq_fst_localInverse_parameter_graph_slice
   rw [← hend]
   exact (hfixed.localInverse_left_inv hyTarget).symm
 
-end DifferentialGeometry.Coordinates
+end DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem

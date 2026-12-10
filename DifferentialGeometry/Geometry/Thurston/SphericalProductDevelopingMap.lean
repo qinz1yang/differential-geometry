@@ -58,12 +58,12 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Topology.Covering.UniversalCover
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
@@ -99,7 +99,7 @@ theorem metricScalarAt_eq_two_of_modelAtlas (g : SmoothRiemannianMetric (𝓡 3)
   have hy : e.symm x ∈ e.source := e.map_target hx
   have hex : e (e.symm x) = x := e.right_inv hx
   have h1 := metricScalarAt_localPull g Phi hPhi ⟨e.symm x, hy⟩
-  rw [hpull, CheegerGromovCompactness.metricScalarAt_restrictOpen] at h1
+  rw [hpull, RicciRestriction.metricScalarAt_restrictOpen] at h1
   change _ = metricScalarAt g (e (e.symm x)) at h1
   rw [hex] at h1
   rw [← h1]
@@ -112,13 +112,13 @@ theorem exists_developing_of_modelAtlas (g : SmoothRiemannianMetric (𝓡 3) M)
       ∀ (x : SpatialNeckCylinder) (v w : TangentSpace CI x),
         g.inner (f x) (mfderiv CI (𝓡 3) f x v) (mfderiv CI (𝓡 3) f x w) =
           sphericalProductModelMetric.inner x v w := by
-  let idJ : M ≃ₘ⟮𝓡 3, morseModelThree⟯ M :=
-    ContinuousLinearEquiv.toTransContinuousLinearEquiv (𝓡 3) M morseEquivThree
-  have hAJ : DifferentialGeometry.Geometry.ModelAtlas (g.transContinuousLinearEquiv morseEquivThree)
+  let idJ : M ≃ₘ⟮𝓡 3, SphereLine.morseModelThree⟯ M :=
+    ContinuousLinearEquiv.toTransContinuousLinearEquiv (𝓡 3) M SphereLine.morseEquivThree
+  have hAJ : DifferentialGeometry.Geometry.ModelAtlas (g.transContinuousLinearEquiv SphereLine.morseEquivThree)
       sphericalProductModelMetric := hA.pullback idJ.symm
   let : NeZero (Module.finrank ℝ MM3) :=
     ⟨by simp [DifferentialGeometry.Topology.Morse.MorseModel]⟩
-  exact exists_developing_of_parallelLine g hg (metricScalarAt_eq_two_of_modelAtlas g hA)
+  exact SphereLine.exists_developing_of_parallelLine g hg (metricScalarAt_eq_two_of_modelAtlas g hA)
     (ricciLine _ hAJ) rfl (isParallelSubmoduleFamily_ricciLine _ hAJ)
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

@@ -15,7 +15,6 @@ public section
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -25,7 +24,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Manifold
 open TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -43,17 +42,16 @@ theorem speed_comparison (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     intro p hp
     have h := hck p hp
     rw [ckErr_one_eq_raw] at h
-    change DifferentialGeometry.Tensor0SBundle.tensor0SFiberNorm H.metric p 2
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric p 2
       (Geometry.Metric.Pullback.rawPullbackError gN H.metric f p) < 1 / 8 at h
     exact h
   exact DifferentialGeometry.Geometry.Metric.metric_le_two_mul_pullback_of_pullbackError_lt
     H.metric gN f B herr
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic
 end
 end
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -64,12 +62,12 @@ open TopologicalSpace
 open DifferentialGeometry.Topology.Manifold Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [T2Space N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [IsManifold (𝓡 3) ∞ N]
@@ -116,13 +114,13 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     ⟨(H'.metric.restrictOpen B').toRiemannianMetric⟩
   have hnH : ∀ (x : H.Carrier) (v : TangentSpace (𝓡 3) x),
       ‖v‖ₑ = ENNReal.ofReal √(H.metric.inner x v v) := fun x v =>
-    Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm H.metric x v
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm H.metric x v
   have hnN : ∀ (x : N) (v : TangentSpace (𝓡 3) x),
       ‖v‖ₑ = ENNReal.ofReal √(gN.inner x v v) := fun x v =>
-    Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm gN x v
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gN x v
   have hnX : ∀ (x : B') (v : TangentSpace (𝓡 3) x),
       ‖v‖ₑ = ENNReal.ofReal √((H'.metric.restrictOpen B').inner x v v) := fun x v =>
-    Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (H'.metric.restrictOpen B') x v
   have hspX : ∀ (x : B') (v : TangentSpace (𝓡 3) x),
       (H'.metric.restrictOpen B').inner x v v ≤
@@ -235,4 +233,4 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   rw [hγ01] at h1
   exact h1
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

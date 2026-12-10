@@ -14,17 +14,18 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 def DeepBackwardNecks (θ : ℝ) : RecordHyp.{u} :=
   fun H _ records => ∀ (i : Fin H.eventCount)
     (α : (H.toHistory.event i).transition.trace.tubes.Index),
-    Nonempty (IncomingBackwardNeckDeep H.toHistory i ((records i).neck α)
+    Nonempty (Surgery.Topology.IncomingBackwardNeckDeep H.toHistory i ((records i).neck α)
       ((records i).nominalRadius ⟨α⟩) θ)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 
@@ -37,13 +38,14 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem HwinYoungDeep.mono {Deep Deep' : RecordHyp.{u}}
-    (hD : ∀ (H : RetainedCoreHistory.{u}) (p : CutoffParameters)
-      (records : ∀ i, GeometricCutoffRecord H.toHistory i p), Deep' H records → Deep H records)
+    (hD : ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (p : Surgery.Topology.CutoffParameters)
+      (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p), Deep' H records → Deep H records)
     {ε D₀ θ₀ Cu : ℝ} (h : HwinYoungDeep Deep ε D₀ θ₀ Cu) :
     HwinYoungDeep Deep' ε D₀ θ₀ Cu := by
   intro P₀ g₀ Ctime Cgrad Dw θw τw hDw hθw
@@ -55,14 +57,14 @@ theorem HwinYoungDeep.mono {Deep Deep' : RecordHyp.{u}}
   exact h p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec
     (hD H p records hdeep)
 
-theorem deepBackwardNecks_of_recordHypFar {θ : ℝ} (H : RetainedCoreHistory.{u})
-    (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p)
-    (h : RecordHypFar θ H records) : DeepBackwardNecks θ H records :=
+theorem deepBackwardNecks_of_recordHypFar {θ : ℝ} (H : Surgery.Topology.RetainedCoreHistory.{u})
+    (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
+    (h : Surgery.Topology.RecordHypFar θ H records) : DeepBackwardNecks θ H records :=
   h.1
 
 theorem HwinYoungDeep.toRecordHypFar {θ ε D₀ θ₀ Cu : ℝ}
     (h : HwinYoungDeep (DeepBackwardNecks.{u} θ) ε D₀ θ₀ Cu) :
-    HwinYoungDeep (fun H _ records => RecordHypFar.{u} θ H records) ε D₀ θ₀ Cu :=
+    HwinYoungDeep (fun H _ records => Surgery.Topology.RecordHypFar.{u} θ H records) ε D₀ θ₀ Cu :=
   h.mono fun H p records hR => deepBackwardNecks_of_recordHypFar H p records hR
 
 theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
@@ -70,17 +72,17 @@ theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
     (hεS : ε ≤ εStrong.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
     ∃ Ccore : ℝ, 1 ≤ Ccore ∧ ∀ Cu : ℝ,
     HwinYoungDeep Deep ε D₀ θ₀ Cu →
-    ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
+    ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
     ∀ (C1 C2 C1s C2s qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ) (phi : ℝ → ℝ),
       1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < κ →
       DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ (qh δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
       qcan ≤ qh ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ (H : RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound)
-      (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound)
+      (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records → Deep H records →
       H.EventSlabsPinched phi →
       H.EventSlabsCanonical ε C1 C2 qcan τmin (Fin.last H.eventCount) →
@@ -103,7 +105,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
   have hε' : ε < 1 / 11 := (hεS.trans_lt fullNeckAccuracy_lt_one_hundredth).trans (by norm_num)
   obtain ⟨Cx, hCx, hXU⟩ := exists_uniform_crossingFull.{u} ε hε hεS
   obtain ⟨Cs₀, hCs₀, hcore⟩ :=
-    RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform.{u} hε hε'
+    Surgery.Topology.RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform.{u} hε hε'
       D₀ θ₀ hD₀ hθ₀
   refine ⟨max Cs₀ Cx, le_max_of_le_left hCs₀, fun Cu hwin => ?_⟩
   intro P₀ g₀ B hB C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2 hC1s hC2s hqcan hτ hκ hphi
@@ -165,7 +167,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
       H.StronglyCanonicalBeforeFull k G ε ε (max C1 (max (max Cs₀ Cx) Cu))
         (max C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ))) qh s := by
     intro k s G hinit hcanG hderG hgradG hyoung
-    have h₁ := (RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore (H := H) k G
+    have h₁ := (Surgery.Topology.RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore (H := H) k G
       le_rfl hε' hcanG).mono_constants (le_max_left C1 (max (max Cs₀ Cx) Cu))
       (le_max_left C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ)))
     have h₂ := (h0H k s G hinit (fun j _ => hderq j) hderG hgradG ε).mono_constants
@@ -184,7 +186,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
       by_cases hc : H.CapWindowPoint records k y t D₀ θ₀
       · exact h₂ y t ht hR hc
       · exact h₂' y t ht hR ⟨hcw, hc, hyng⟩
-    refine RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover h₁ hwinW h₃
+    refine Surgery.Topology.RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover h₁ hwinW h₃
       fun y t => ?_
     rcases le_or_gt τmin (G.flow.scalar t y * (t - H.time k)) with hold | hyng
     · exact Or.inl hold
@@ -230,6 +232,6 @@ theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin' y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

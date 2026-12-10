@@ -14,44 +14,43 @@ noncomputable section
 
 open Set Function Metric
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology BigOperators EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
 
 def sphereOfPlaneHeight (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) : SphereTwo :=
-  ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm (z, h), by
+  ⟨DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords.symm (z, h), by
     rw [mem_sphere_zero_iff_norm]
-    have hs : ‖DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm (z, h)‖ ^ 2 = 1 := by
-      rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.norm_sq_eq_splitCoords,
+    have hs : ‖DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords.symm (z, h)‖ ^ 2 = 1 := by
+      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.norm_sq_eq_splitCoords,
         ContinuousLinearEquiv.apply_symm_apply]
       exact he
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp hs⟩
 
-def spherePlane (x : SphereTwo) : ℂ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x.val).1
+def spherePlane (x : SphereTwo) : ℂ := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords x.val).1
 
-def sphereHeight (x : SphereTwo) : ℝ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x.val).2
+def sphereHeight (x : SphereTwo) : ℝ := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords x.val).2
 
 theorem sphere_coordinates (x : SphereTwo) :
     ‖spherePlane x‖ ^ 2 + sphereHeight x ^ 2 = 1 := by
   rw [spherePlane, sphereHeight,
-    ← DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.norm_sq_eq_splitCoords,
+    ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.norm_sq_eq_splitCoords,
     mem_sphere_zero_iff_norm.mp x.property, one_pow]
 
 theorem sphere_ext {x y : SphereTwo} (hz : spherePlane x = spherePlane y)
     (hh : sphereHeight x = sphereHeight y) : x = y := by
   apply Subtype.ext
-  apply DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.injective
+  apply DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords.injective
   exact Prod.ext hz hh
 
 theorem spherePlane_ofPlaneHeight (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) :
     spherePlane (sphereOfPlaneHeight z h he) = z :=
-  congrArg Prod.fst (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.apply_symm_apply (z, h))
+  congrArg Prod.fst (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords.apply_symm_apply (z, h))
 
 theorem sphereHeight_ofPlaneHeight (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) :
     sphereHeight (sphereOfPlaneHeight z h he) = h :=
-  congrArg Prod.snd (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.apply_symm_apply (z, h))
+  congrArg Prod.snd (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords.apply_symm_apply (z, h))
 
 theorem sphereHeight_bounds (x : SphereTwo) :
     -1 ≤ sphereHeight x ∧ sphereHeight x ≤ 1 := by
@@ -61,12 +60,12 @@ theorem sphereHeight_bounds (x : SphereTwo) :
 
 theorem spherePlane_smooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℂ) ∞ spherePlane := by
   let c := (ContinuousLinearMap.fst ℝ ℂ ℝ).comp
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.toContinuousLinearMap
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords.toContinuousLinearMap
   exact c.contDiff.contMDiff.comp contMDiff_coe_sphere
 
 theorem sphereHeight_smooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ sphereHeight := by
   let c := (ContinuousLinearMap.snd ℝ ℂ ℝ).comp
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.toContinuousLinearMap
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords.toContinuousLinearMap
   exact c.contDiff.contMDiff.comp contMDiff_coe_sphere
 
 def sphereEquatorRadius (s : ℝ) : ℝ := √(1 - ThreeManifold.seamClamp s ^ 2)
@@ -175,7 +174,7 @@ def sphereEquatorCoordinates :
       apply hs.congr
       intro y hy
       exact ThreeManifold.seamClamp_of_mem hy.1.le hy.2.le
-    exact DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm.contDiff.contMDiff.comp_contMDiffOn
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts.splitCoords.symm.contDiff.contMDiff.comp_contMDiffOn
       (hp.prodMk_space hh)
   contMDiffOn_invFun :=
     (ThreeManifold.contMDiffOn_unitOf.comp spherePlane_smooth.contMDiffOn (fun x hx => hx)).prodMk

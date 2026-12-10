@@ -40,7 +40,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -50,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
 theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_on_time_window
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (g : SmoothRiemannianMetric I N)
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f)
     {T Q θ K r : ℝ} (hQ : 0 < Q) (hθ : 0 < θ) (hK : 0 < K) (hr : 0 < r)
@@ -101,7 +101,7 @@ theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_on_time_window
   exact hshi.2.2.2 m u hu p hpball
 
 theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (g : SmoothRiemannianMetric I N)
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f)
     {T Q θ K r : ℝ} (hQ : 0 < Q) (hθ : 0 < θ) (hK : 0 < K) (hr : 0 < r)

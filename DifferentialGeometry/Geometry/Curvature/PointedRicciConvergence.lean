@@ -14,9 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle Filter _root_.Manifold Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
@@ -27,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
+  (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciLimitTopology
 attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciLimitCharted
@@ -53,7 +51,7 @@ attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciT
 variable {Phi}
 
 theorem pointedRicci_tendsto_of_metricCG_canonical_domains
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (x : L.M) (v : TangentSpace I x) :
     Tendsto (fun k => ricciTensor (I := I) (X.obj (subseq k)).metric (Phi.map k x)

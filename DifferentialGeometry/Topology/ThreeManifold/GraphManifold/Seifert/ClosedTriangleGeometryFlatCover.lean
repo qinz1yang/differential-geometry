@@ -123,28 +123,27 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatCover
 
-namespace ClosedTriangle
 
-open TwoConeFold
+
 
 variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 theorem ofReal_mem_wedgeSet {x a : ℝ} (hx : 0 < x) (ha : 0 < a) : (x : ℂ) ∈ wedgeSet a :=
   ⟨by exact_mod_cast hx.ne', by rw [arg_ofReal_of_nonneg hx.le, abs_zero]; exact ha⟩
 
-theorem kap_lt_mul {r s : ℝ} (hr : 0 < r) (hrr : r = radOne D ∨ r = radTwo D ∨ r = radThree D)
-    (hs0 : 0 < s) (hs : sProd σ ≤ s) : kap D < r * s := by
-  have := kap_le_of D hr hrr hs
+theorem kap_lt_mul {r s : ℝ} (hr : 0 < r) (hrr : r = ClosedTriangleGeometryFlatDiscs.radOne D ∨ r = ClosedTriangleGeometryFlatDiscs.radTwo D ∨ r = ClosedTriangleGeometryFlatDiscs.radThree D)
+    (hs0 : 0 < s) (hs : ClosedTriangleGeometryFlatDiscs.sProd σ ≤ s) : ClosedTriangleGeometryFlatDiscs.kap D < r * s := by
+  have := ClosedTriangleGeometryFlatDiscs.kap_le_of D hr hrr hs
   nlinarith [mul_pos hr hs0]
 
 theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 1 z = 0)
-    (h0 : z ≠ 0) : z ∈ mainSet D ∪ discOne D ∪ discTwo D ∪ discThree D := by
+    (h0 : z ≠ 0) : z ∈ ClosedTriangleGeometryFlatPatches.mainSet D ∪ ClosedTriangleGeometryFlatDiscs.discOne D ∪ ClosedTriangleGeometryFlatDiscs.discTwo D ∪ ClosedTriangleGeometryFlatDiscs.discThree D := by
   by_cases h1 : z = σ.vertexOne
   · left; left; right
-    change ‖z - σ.vertexOne‖ < radOne D
-    rw [h1, sub_self, norm_zero]; exact radOne_pos D
+    change ‖z - σ.vertexOne‖ < ClosedTriangleGeometryFlatDiscs.radOne D
+    rw [h1, sub_self, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radOne_pos D
   obtain ⟨hzb, n0, n1⟩ := σ.eq_smul_vertexOne_of_wallOne hz hw
   set t := σ.baryOne z with ht
   obtain ⟨e0, e1, e2⟩ := Geometry.Euclidean.EuclidShape.wallSide_smul_vertexOne (σ := σ) t
@@ -152,20 +151,20 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have s1 := σ.sin_θ₁_pos
   have s2 := σ.sin_θ₂_pos
   have s3 := σ.sin_θ₃_pos
-  by_cases hk0 : σ.wallSide 0 z ≤ kap D
+  by_cases hk0 : σ.wallSide 0 z ≤ ClosedTriangleGeometryFlatDiscs.kap D
   · right
-    change ‖z‖ < radThree D
+    change ‖z‖ < ClosedTriangleGeometryFlatDiscs.radThree D
     rw [hzb, norm_mul, Complex.norm_real, Real.norm_of_nonneg n0, σ.norm_vertexOne]
-    have := kap_lt_mul D (radThree_pos D) (Or.inr (Or.inr rfl)) s3 sProd_le_sin3
+    have := kap_lt_mul D (ClosedTriangleGeometryFlatDiscs.radThree_pos D) (Or.inr (Or.inr rfl)) s3 ClosedTriangleGeometryFlatDiscs.sProd_le_sin3
     rw [e0] at hk0
     nlinarith
-  by_cases hk2 : σ.wallSide 2 z ≤ kap D
+  by_cases hk2 : σ.wallSide 2 z ≤ ClosedTriangleGeometryFlatDiscs.kap D
   · left; left; right
-    change ‖z - σ.vertexOne‖ < radOne D
+    change ‖z - σ.vertexOne‖ < ClosedTriangleGeometryFlatDiscs.radOne D
     rw [hzb, show ((t : ℂ) * σ.vertexOne - σ.vertexOne) = -(((1 - t : ℝ) : ℂ) * σ.vertexOne) by
       push_cast; ring, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg (by linarith),
       σ.norm_vertexOne]
-    have := kap_lt_mul D (radOne_pos D) (Or.inl rfl) s1 sProd_le_sin1
+    have := kap_lt_mul D (ClosedTriangleGeometryFlatDiscs.radOne_pos D) (Or.inl rfl) s1 ClosedTriangleGeometryFlatDiscs.sProd_le_sin1
     rw [e2] at hk2
     nlinarith
   left; left; left; left; right
@@ -174,18 +173,18 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have ht0 : 0 < t := lt_of_le_of_ne n0 (fun h => h0 (by rw [hzb, ← h, ofReal_zero, zero_mul]))
   have ht1 : t < 1 := lt_of_le_of_ne n1 (fun h => h1 (by rw [hzb, h, ofReal_one, one_mul]))
   refine ⟨foldWall_diff_subset_V' D 1 ⟨⟨hz, hw⟩, h0⟩, hk0, hk2, by rwa [hr], by rwa [hr],
-    (re_f_wallOne D hz hw h0 h1).1, Or.inr ?_, Or.inr ?_⟩
+    (ClosedTriangleGeometryFlatWalls.re_f_wallOne D hz hw h0 h1).1, Or.inr ?_, Or.inr ?_⟩
   · rw [hzb, Geometry.Euclidean.EuclidShape.rotOne_smul_vertexOne]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₁_pos])
   · rw [hzb, Geometry.Euclidean.EuclidShape.rot_smul_vertexOne]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₃_pos])
 
 theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0)
-    (h0 : z ≠ 0) : z ∈ mainSet D ∪ discOne D ∪ discTwo D ∪ discThree D := by
+    (h0 : z ≠ 0) : z ∈ ClosedTriangleGeometryFlatPatches.mainSet D ∪ ClosedTriangleGeometryFlatDiscs.discOne D ∪ ClosedTriangleGeometryFlatDiscs.discTwo D ∪ ClosedTriangleGeometryFlatDiscs.discThree D := by
   by_cases h2 : z = σ.vertexTwo
   · left; right
-    change ‖z - σ.vertexTwo‖ < radTwo D
-    rw [h2, sub_self, norm_zero]; exact radTwo_pos D
+    change ‖z - σ.vertexTwo‖ < ClosedTriangleGeometryFlatDiscs.radTwo D
+    rw [h2, sub_self, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radTwo_pos D
   obtain ⟨hzb, n0, n1⟩ := σ.eq_smul_vertexTwo_of_wallZero hz hw
   set t := σ.baryTwo z with ht
   obtain ⟨e0, e1, e2⟩ := Geometry.Euclidean.EuclidShape.wallSide_smul_vertexTwo (σ := σ) t
@@ -193,20 +192,20 @@ theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
   have s1 := σ.sin_θ₁_pos
   have s2 := σ.sin_θ₂_pos
   have s3 := σ.sin_θ₃_pos
-  by_cases hk1 : σ.wallSide 1 z ≤ kap D
+  by_cases hk1 : σ.wallSide 1 z ≤ ClosedTriangleGeometryFlatDiscs.kap D
   · right
-    change ‖z‖ < radThree D
+    change ‖z‖ < ClosedTriangleGeometryFlatDiscs.radThree D
     rw [hzb, norm_mul, Complex.norm_real, Real.norm_of_nonneg n0, σ.norm_vertexTwo]
-    have := kap_lt_mul D (radThree_pos D) (Or.inr (Or.inr rfl)) s3 sProd_le_sin3
+    have := kap_lt_mul D (ClosedTriangleGeometryFlatDiscs.radThree_pos D) (Or.inr (Or.inr rfl)) s3 ClosedTriangleGeometryFlatDiscs.sProd_le_sin3
     rw [e1] at hk1
     nlinarith
-  by_cases hk2 : σ.wallSide 2 z ≤ kap D
+  by_cases hk2 : σ.wallSide 2 z ≤ ClosedTriangleGeometryFlatDiscs.kap D
   · left; right
-    change ‖z - σ.vertexTwo‖ < radTwo D
+    change ‖z - σ.vertexTwo‖ < ClosedTriangleGeometryFlatDiscs.radTwo D
     rw [hzb, show ((t : ℂ) * σ.vertexTwo - σ.vertexTwo) = -(((1 - t : ℝ) : ℂ) * σ.vertexTwo) by
       push_cast; ring, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg (by linarith),
       σ.norm_vertexTwo]
-    have := kap_lt_mul D (radTwo_pos D) (Or.inr (Or.inl rfl)) s2 sProd_le_sin2
+    have := kap_lt_mul D (ClosedTriangleGeometryFlatDiscs.radTwo_pos D) (Or.inr (Or.inl rfl)) s2 ClosedTriangleGeometryFlatDiscs.sProd_le_sin2
     rw [e2] at hk2
     nlinarith
   left; left; left; left; left; right
@@ -215,22 +214,22 @@ theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
   have ht0 : 0 < t := lt_of_le_of_ne n0 (fun h => h0 (by rw [hzb, ← h, ofReal_zero, zero_mul]))
   have ht1 : t < 1 := lt_of_le_of_ne n1 (fun h => h2 (by rw [hzb, h, ofReal_one, one_mul]))
   refine ⟨foldWall_diff_subset_V' D 0 ⟨⟨hz, hw⟩, h0⟩, hk1, hk2, by rwa [hr], by rwa [hr],
-    (re_f_wallZero D hz hw h0 h2).2, Or.inr ?_, Or.inr ?_⟩
+    (ClosedTriangleGeometryFlatWalls.re_f_wallZero D hz hw h0 h2).2, Or.inr ?_, Or.inr ?_⟩
   · rw [hzb, Geometry.Euclidean.EuclidShape.rotTwo_smul_vertexTwo]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₂_pos])
   · rw [hzb, Geometry.Euclidean.EuclidShape.vertexTwo, ← ofReal_mul]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₃_pos])
 
 theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 2 z = 0)
-    (h0 : z ≠ 0) : z ∈ mainSet D ∪ discOne D ∪ discTwo D ∪ discThree D := by
+    (h0 : z ≠ 0) : z ∈ ClosedTriangleGeometryFlatPatches.mainSet D ∪ ClosedTriangleGeometryFlatDiscs.discOne D ∪ ClosedTriangleGeometryFlatDiscs.discTwo D ∪ ClosedTriangleGeometryFlatDiscs.discThree D := by
   by_cases h1 : z = σ.vertexOne
   · left; left; right
-    change ‖z - σ.vertexOne‖ < radOne D
-    rw [h1, sub_self, norm_zero]; exact radOne_pos D
+    change ‖z - σ.vertexOne‖ < ClosedTriangleGeometryFlatDiscs.radOne D
+    rw [h1, sub_self, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radOne_pos D
   by_cases h2 : z = σ.vertexTwo
   · left; right
-    change ‖z - σ.vertexTwo‖ < radTwo D
-    rw [h2, sub_self, norm_zero]; exact radTwo_pos D
+    change ‖z - σ.vertexTwo‖ < ClosedTriangleGeometryFlatDiscs.radTwo D
+    rw [h2, sub_self, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radTwo_pos D
   obtain ⟨hzb, n0, n1⟩ := σ.eq_seg_of_wallTwo hz hw
   set t := σ.baryOne z with ht
   obtain ⟨e0, e1, e2⟩ := Geometry.Euclidean.EuclidShape.wallSide_segTwo (σ := σ) t
@@ -239,20 +238,20 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have s2 := σ.sin_θ₂_pos
   have s3 := σ.sin_θ₃_pos
   have hn12 : ‖σ.vertexOne - σ.vertexTwo‖ = Real.sin σ.θ₃ := σ.norm_vertexOne_sub_vertexTwo
-  by_cases hk0 : σ.wallSide 0 z ≤ kap D
+  by_cases hk0 : σ.wallSide 0 z ≤ ClosedTriangleGeometryFlatDiscs.kap D
   · left; right
-    change ‖z - σ.vertexTwo‖ < radTwo D
+    change ‖z - σ.vertexTwo‖ < ClosedTriangleGeometryFlatDiscs.radTwo D
     rw [hzb, add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_of_nonneg n0, hn12]
-    have := kap_lt_mul D (radTwo_pos D) (Or.inr (Or.inl rfl)) s2 sProd_le_sin2
+    have := kap_lt_mul D (ClosedTriangleGeometryFlatDiscs.radTwo_pos D) (Or.inr (Or.inl rfl)) s2 ClosedTriangleGeometryFlatDiscs.sProd_le_sin2
     rw [e0] at hk0
     nlinarith
-  by_cases hk1 : σ.wallSide 1 z ≤ kap D
+  by_cases hk1 : σ.wallSide 1 z ≤ ClosedTriangleGeometryFlatDiscs.kap D
   · left; left; right
-    change ‖z - σ.vertexOne‖ < radOne D
+    change ‖z - σ.vertexOne‖ < ClosedTriangleGeometryFlatDiscs.radOne D
     rw [hzb, show σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo) - σ.vertexOne =
       -(((1 - t : ℝ) : ℂ) * (σ.vertexOne - σ.vertexTwo)) by push_cast; ring, norm_neg, norm_mul,
       Complex.norm_real, Real.norm_of_nonneg (by linarith), hn12]
-    have := kap_lt_mul D (radOne_pos D) (Or.inl rfl) s1 sProd_le_sin1
+    have := kap_lt_mul D (ClosedTriangleGeometryFlatDiscs.radOne_pos D) (Or.inl rfl) s1 ClosedTriangleGeometryFlatDiscs.sProd_le_sin1
     rw [e1] at hk1
     nlinarith
   left; left; left; right
@@ -261,8 +260,8 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have ht0 : 0 < t := lt_of_le_of_ne n0 (fun h => h2 (by
     rw [hzb, ← h, ofReal_zero, zero_mul, add_zero]))
   have ht1 : t < 1 := lt_of_le_of_ne n1 (fun h => h1 (by rw [hzb, h, ofReal_one, one_mul]; ring))
-  have hre := re_f_wallTwo D hz hw h1 h2
-  have him := im_f_of_wall D hz hw h0
+  have hre := ClosedTriangleGeometryFlatWalls.re_f_wallTwo D hz hw h1 h2
+  have him := ClosedTriangleGeometryFlatWalls.im_f_of_wall D hz hw h0
   refine ⟨foldWall_diff_subset_V' D 2 ⟨⟨hz, hw⟩, h0⟩, hk0, hk1, by rwa [hr], by rwa [hr],
     hre.1, hre.2, ?_, Or.inr ?_, Or.inr ?_⟩
   · rw [normSq_apply, him, mul_zero, add_zero]
@@ -273,7 +272,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₂_pos])
 
 theorem triangle_diff_subset_cover :
-    σ.triangle \ {0} ⊆ mainSet D ∪ discOne D ∪ discTwo D ∪ discThree D := by
+    σ.triangle \ {0} ⊆ ClosedTriangleGeometryFlatPatches.mainSet D ∪ ClosedTriangleGeometryFlatDiscs.discOne D ∪ ClosedTriangleGeometryFlatDiscs.discTwo D ∪ ClosedTriangleGeometryFlatDiscs.discThree D := by
   rintro z ⟨hz, h0⟩
   have h0' : z ≠ 0 := h0
   by_cases hi : ∀ i, 0 < σ.wallSide i z
@@ -286,6 +285,6 @@ theorem triangle_diff_subset_cover :
   · exact mem_cover_of_wallOne D hz hw h0'
   · exact mem_cover_of_wallTwo D hz hw h0'
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatCover

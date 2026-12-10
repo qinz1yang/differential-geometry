@@ -18,10 +18,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open scoped ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -30,8 +30,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -48,7 +48,7 @@ theorem abs_sub_le_of_gradFun_le_on_ball (g : SmoothRiemannianMetric I M)
   have hfin : riemannianEDist I y z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist]
     exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top
     g hEnorm y z hfin
   have hdyz : (riemannianEDist I y z).toReal = dist y z := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
@@ -84,9 +84,9 @@ theorem abs_sub_le_of_gradFun_le_on_ball (g : SmoothRiemannianMetric I M)
       (DifferentialGeometry.Analysis.Calculus.realTangentOne t)
     have hdu : mfderiv I 𝓘(ℝ, ℝ) u (γ t) w = g.inner (γ t) (gradFun g u (γ t)) w :=
       (inner_gradFun g u (γ t) w).symm
-    have hcs := abs_inner_le_sqrt_mul_sqrt (I := I) g (γ t) (gradFun g u (γ t)) w
+    have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g (γ t) (gradFun g u (γ t)) w
     have hspeed : Real.sqrt (g.inner (γ t) w w) = dist y z := by
-      have h := intrinsicGeodesic_speedSq_eq (I := I) g hEnorm y v t
+      have h := Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm y v t
       change g.inner (γ t) w w = g.inner y v v at h
       rw [h, hlen]
     have hg := hgrad (γ t) (hin t (Ico_subset_Icc_self ht))

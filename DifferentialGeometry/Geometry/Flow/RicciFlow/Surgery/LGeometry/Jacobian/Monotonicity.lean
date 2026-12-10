@@ -24,16 +24,17 @@ noncomputable section
 open Set Filter Bundle Matrix
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (absolutelyContinuous_truncate)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stage_time_membership_of_action_eq_cost)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Ioo_of_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (absolutelyContinuous_truncate)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (stage_time_membership_of_action_eq_cost)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_regularizedStage_Ioo)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Ioo_of_mem_stageDomain)
 
 universe u
 
@@ -127,10 +128,10 @@ theorem exists_hasDerivAt_historyReducedJacobianAlong
     (hr : r ∈ (ch.K k ∩ Ioi 0) ∩ Ioo (H.regularizedStageStart T (ch.W k).a j.val)
       (H.regularizedStageEnd T (ch.W k).b j.val)) => ch.rep k Z hZ j r ⟨hr.1.1, hr.2⟩
   have hpos : 0 < (lGram (ch.W k).S T (fun q => ch.β k (Z₀.1, Real.sqrt q))
-      (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, Real.sqrt q)) Z₀.1
-        (chartModelBasis ThreeSpace i)) (v ^ 2)).det := by
+      (fun i q => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun Z => ch.β k (Z, Real.sqrt q)) Z₀.1
+        (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i)) (v ^ 2)).det := by
     rw [ch.lGram_last hn hv]
-    exact DifferentialGeometry.Geometry.Riemannian.Variation.curveGram_det_pos
+    exact DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.curveGram_det_pos
       ((ch.W k).S.metric (T - v ^ 2)) (fun _ => ch.γ k v) (fun i _ => ch.jacobiField i k v)
       0 hli
   have hτ : Real.sqrt (v ^ 2) ∈ (ch.K k ∩ Ioi 0) ∩ Ioo
@@ -241,16 +242,16 @@ theorem exists_hasDerivAt_historyReducedJacobianAlong
   refine hasDerivAt_log_bracket_nonpos hv historyLSourceDensity_pos
     (historyLJacobianDensity_nonneg _ _) (Real.exp_pos _) (tr := (1 / 2) * trace
       ((lGram (ch.W k).S T (fun q => ch.β k (Z₀.1, Real.sqrt q))
-        (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, Real.sqrt q)) Z₀.1
-          (chartModelBasis ThreeSpace i)) (v ^ 2))⁻¹ *
+        (fun i q => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun Z => ch.β k (Z, Real.sqrt q)) Z₀.1
+          (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i)) (v ^ 2))⁻¹ *
         lGramDeriv (ch.W k).S T (fun q => ch.β k (Z₀.1, Real.sqrt q))
-          (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, Real.sqrt q))
-            Z₀.1 (chartModelBasis ThreeSpace i)) (v ^ 2))) ?_ ?_
+          (fun i q => mfderiv 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun Z => ch.β k (Z, Real.sqrt q))
+            Z₀.1 (chartModelBasis DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace i)) (v ^ 2))) ?_ ?_
   · rw [hLJD]
   · rw [hsum']
     exact hbound
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 end
 
@@ -263,11 +264,12 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (not_mem_range_of_mem_Ioo)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (not_mem_range_of_mem_Ioo)
 
 universe u
 
@@ -348,7 +350,7 @@ theorem historyReducedJacobian_le_of_le_of_mem_Ioo
   exact historyReducedJacobianAlong_le hfloor hv₂ hv₂k Z₂ hZ₂ hv₁ hv₁₂ le_rfl
     (not_mem_range_of_mem_Ioo hv₁k) (not_mem_range_of_mem_Ioo hv₂k)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 end
 
@@ -359,11 +361,12 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Ioo_of_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Ioo_of_mem_stageDomain)
 
 universe u
 
@@ -465,4 +468,4 @@ theorem historyReducedJacobian_le_of_le {hle : first ≤ last} (hfk : first ≤ 
     rfl, ← historyReducedJacobianAlong_eq Z hv₁ h12 hkl hk _ rfl]
   exact historyReducedJacobianAlong_antitoneOn hfloor Z hZ ⟨hv₁, h12⟩ ⟨hv₂, le_rfl⟩ h12
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

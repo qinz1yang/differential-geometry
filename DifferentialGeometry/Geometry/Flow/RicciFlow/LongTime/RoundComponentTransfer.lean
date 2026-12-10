@@ -10,6 +10,8 @@ public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -19,7 +21,7 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
@@ -33,8 +35,8 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -42,17 +44,17 @@ universe u
 
 section PartialTower
 
-variable {L : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold ThreeSpaceModel ∞ L]
+variable {L : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold CapCore.ThreeSpaceModel ∞ L]
   [T2Space L] [SigmaCompactSpace L]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {order' : ℕ} {eps : ℝ}
-    (c : MetricComparisonOn k g F V {0} order' eps) (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel L)
-    (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L P ∞) (hsrc : G.source = univ) {order : ℕ} {alpha : ℝ}
+def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {F : P → M} {V : Set P} {order' : ℕ} {eps : ℝ}
+    (c : MetricComparisonOn k g F V {0} order' eps) (h : ℝ → SmoothRiemannianMetric CapCore.ThreeSpaceModel L)
+    (G : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel L P ∞) (hsrc : G.source = univ) {order : ℕ} {alpha : ℝ}
     (c₁ : MetricComparisonOn h k G univ {0} order alpha) (hV : ∀ y, G y ∈ V)
     (horder : order ≤ order') (heps : 0 ≤ eps) (halpha : 0 < alpha)
     (halpha' : alpha ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order) :
@@ -67,7 +69,7 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpace
       succ_eq := by
         intro b s hs y _ v
         have hfun : (fun a => B b a y v) =
-            fun a => c.jet b a (G y) (fun q => mfderiv ThreeSpaceModel ThreeSpaceModel G y (v q)) :=
+            fun a => c.jet b a (G y) (fun q => mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel G y (v q)) :=
           funext fun a => hB b a y (mem_univ y) v
         rw [hB (b + 1) s y (mem_univ y) v, hfun]
         exact c.jet_succ b s hs (G y) (hV y) _
@@ -80,12 +82,12 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpace
           (fun z _ v => hB b s z (mem_univ z) v) hale (mem_univ y)
         refine hbound.trans ?_
         have hterm : ∀ j ∈ Finset.range (a + 1),
-            tensor02CovDerivNormWith (I := ThreeSpaceModel) j (c.jet b s) (k s) (k s) (G y) ≤ eps := by
+            tensor02CovDerivNormWith (I := CapCore.ThreeSpaceModel) j (c.jet b s) (k s) (k s) (G y) ≤ eps := by
           intro j hj
           have hjle : j ≤ a := by have := Finset.mem_range.mp hj; omega
           exact c.close j b (by omega) s hs (G y) (hV y)
         have hsum : (∑ j ∈ Finset.range (a + 1),
-            tensor02CovDerivNormWith (I := ThreeSpaceModel) j (c.jet b s) (k s) (k s) (G y)) ≤
+            tensor02CovDerivNormWith (I := CapCore.ThreeSpaceModel) j (c.jet b s) (k s) (k s) (G y)) ≤
               ((a : ℝ) + 1) * eps := by
           have h1 := Finset.sum_le_card_nsmul (Finset.range (a + 1)) _ eps hterm
           rw [Finset.card_range, nsmul_eq_mul] at h1
@@ -105,15 +107,15 @@ end PartialTower
 
 section RoundTransport
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold CapCore.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space N] [SigmaCompactSpace N] [SigmaCompactSpace P] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.transport {g : SmoothRiemannianMetric ThreeSpaceModel P}
-    {g' : SmoothRiemannianMetric ThreeSpaceModel N} {epsR : ℝ} {x : P} {U : Set P}
-    (R : SpatialRoundComponent g epsR x U) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponent.transport {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel P}
+    {g' : SmoothRiemannianMetric CapCore.ThreeSpaceModel N} {epsR : ℝ} {x : P} {U : Set P}
+    (R : Perelman.CanonicalNeighborhood.SpatialRoundComponent g epsR x U) (F : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel P N ∞)
     (hQ' : 0 < metricScalarAt g' (F x)) {order' : ℕ} {eps : ℝ}
     (cmp : MetricComparisonOn
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) R.Q_pos g)
@@ -124,10 +126,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.transpor
     (heps : 0 ≤ eps)
     (hge : Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR)
     (horder' : ⌈eps'⁻¹⌉₊ ≤ order) (heps'half : eps' ≤ 1 / 2) (hUF : U ⊆ F.source) :
-    Nonempty (SpatialRoundComponent g' eps' (F x) ((F : P → N) '' U)) := by
+    Nonempty (Perelman.CanonicalNeighborhood.SpatialRoundComponent g' eps' (F x) ((F : P → N) '' U)) := by
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+  let _ : IsManifold CapCore.ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
@@ -140,9 +142,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.transpor
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) R.Q_pos g)
       (R.map : R.Z → P) univ {0} order epsR :=
     MetricComparisonOn.mono R.comparison (subset_refl _) horderR le_rfl
-  have hG : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (R.map : R.Z → P) y :=
+  have hG : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel (R.map : R.Z → P) y :=
     fun y _ => R.map.mdifferentiableAt (by decide) (by rw [R.source_eq]; trivial)
-  have hF : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (F : P → N) (R.map y) :=
+  have hF : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel (F : P → N) (R.map y) :=
     fun y _ => F.mdifferentiableAt (by decide) (hUF (hV y))
   have hcc := MetricComparisonOn.trans hc₁ cmp
     (partialTower cmp (fun _ => R.metric) R.map R.source_eq hc₁ hV horder heps hepsR
@@ -180,7 +182,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.transpor
     have hcf := hcc'.equivalence 0 rfl z (Set.mem_univ z) v
     rw [hpb] at hcf
     rw [scaleMetric_inner] at hcf
-    have hnn : 0 ≤ R.metric.inner z v v := HasCurvDerivBound.inner_self_nonneg R.metric z v
+    have hnn : 0 ≤ R.metric.inner z v v := Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg R.metric z v
     have h1 : (1 : ℝ) / 2 ≤ 1 - eps' := by linarith
     have h2 : 1 + eps' ≤ 2 := by linarith
     refine ⟨?_, ?_⟩
@@ -233,10 +235,10 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     (hδθ : δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2)) (hδK : 40 * δ ≤ C2 * Rlow)
     {order' : ℕ} {epsc : ℝ}
     (hδc : δ * (2 * (max 1 Rlow⁻¹) ^ order' + 243 * (Rlow⁻¹ + 3 * C2) * Real.sqrt 3) ≤ epsc)
-    (g : SmoothRiemannianMetric ThreeSpaceModel P) (x : P) {eps : ℝ}
-    (W : SpatialCanonicalWitness g eps C1 C2 x)
-    (hround : ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R) (hRx : Rlow ≤ metricScalarAt g x)
-    (g' : SmoothRiemannianMetric ThreeSpaceModel N) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞)
+    (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel P) (x : P) {eps : ℝ}
+    (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x)
+    (hround : ∃ wh R, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R) (hRx : Rlow ≤ metricScalarAt g x)
+    (g' : SmoothRiemannianMetric CapCore.ThreeSpaceModel N) (F : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel P N ∞)
     (horder2 : 2 ≤ order') (hsrc : connectedComponent x ⊆ F.source)
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F (connectedComponent x) {0} order' δ)
     (order : ℕ) {eps' C1' C2' : ℝ} (horderR : order ≤ ⌈eps⁻¹⌉₊) (heps0 : 0 < eps)
@@ -244,13 +246,13 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     (hge : Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc ≤ eps' - eps)
     (horder' : ⌈eps'⁻¹⌉₊ ≤ order) (heps'half : eps' ≤ 1 / 2) (hC1' : 2 * C1 ≤ C1')
     (hC2' : 1000 * C2 ≤ C2')
-    (hgrad : ∀ v : TangentSpace ThreeSpaceModel (F x),
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
+    (hgrad : ∀ v : TangentSpace CapCore.ThreeSpaceModel (F x),
+      |(show ℝ from mfderiv CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
         C2' * metricScalarAt g' (F x) * Real.sqrt (metricScalarAt g' (F x)) *
           Real.sqrt (g'.inner (F x) v v)) :
-    ∃ W' : SpatialCanonicalWitness g' eps' C1' C2' (F x), W'.capTubeHasNeckChart eps' ∧
+    ∃ W' : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g' eps' C1' C2' (F x), W'.capTubeHasNeckChart eps' ∧
       W'.domain.carrier = connectedComponent (F x) ∧
-      ∃ wh R, W'.alternative = SpatialCanonicalAlternative.round wh R := by
+      ∃ wh R, W'.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R := by
   have : LocallyConnectedSpace P := ChartedSpace.locallyConnectedSpace ThreeSpace P
   obtain ⟨whole, R, -⟩ := hround
   set Q := metricScalarAt g x with hQdef
@@ -261,13 +263,13 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   have hdomF : W.domain.carrier ⊆ F.source := whole ▸ hsrc
   have hxc : x ∈ connectedComponent x := mem_connectedComponent
   have hrmW : ∀ y ∈ connectedComponent x,
-      Real.sqrt (normSq0S (I := ThreeSpaceModel) g y 4 (metricRm04At g y)) ≤ C2 * Q := by
+      Real.sqrt (normSq0S (I := CapCore.ThreeSpaceModel) g y 4 (metricRm04At g y)) ≤ C2 * Q := by
     intro y hy
     have h := W.rm_bound y (whole ▸ hy)
     rwa [metricRm04_apply] at h
   have hscal0 : ∀ y ∈ connectedComponent x,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 243 * (δ + δ * (3 * (C2 * Q))) :=
-    fun y hy => Geometry.Metric.Comparison.MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound C (U := U) hsrc hδ0 (by linarith) horder2
+    fun y hy => DifferentialGeometry.Geometry.Neck.MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound C (U := U) hsrc hδ0 (by linarith) horder2
       hy (hrmW y hy)
   have hscal : ∀ y ∈ connectedComponent x,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 1 / (2 * C2) * Q := by
@@ -295,14 +297,14 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
     exact OpenPartialHomeomorph.image_connectedComponent F.toOpenPartialHomeomorph hcK hsrc
-  have hin : riemannianBallOf (I := ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
+  have hin : riemannianBallOf (I := CapCore.ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent g' (F x) r'
-  have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) g' (F x) (2 * r') := by
+  have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := CapCore.ThreeSpaceModel) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
-    have hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius) ⊆ connectedComponent x :=
+    have hball : riemannianClosedBallOf (I := CapCore.ThreeSpaceModel) g x (8 * W.radius) ⊆ connectedComponent x :=
       DifferentialGeometry.riemannianClosedBallOf_subset_connectedComponent g x _
-    have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius)) :=
+    have hcpt : IsCompact (riemannianClosedBallOf (I := CapCore.ThreeSpaceModel) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by
       rw [Real.sqrt_le_left (by linarith)]
@@ -315,14 +317,14 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
       have h2 : 9 / 10 * (8 * W.radius) ≤ Real.sqrt (1 - δ) * (8 * W.radius) :=
         mul_le_mul_of_nonneg_right hsm hRb.le
       linarith
-    have htr := Geometry.Metric.Comparison.crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 (by linarith)
+    have htr := DifferentialGeometry.Geometry.Metric.Convergence.crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 (by linarith)
       (by linarith : (0 : ℝ) ≤ 2 * W.radius) hcpt hball (hball.trans hsrc) hroom
     rintro _ ⟨y, hy, rfl⟩
     have hyb := W.inside_ball hy
     change riemannianEDistOf g x y < ENNReal.ofReal (2 * W.radius) at hyb
-    have hy2 : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * W.radius) := hyb.le
-    have hx2 : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * W.radius) := by
-      change riemannianEDistOf (I := ThreeSpaceModel) g x x ≤ _
+    have hy2 : y ∈ riemannianClosedBallOf (I := CapCore.ThreeSpaceModel) g x (2 * W.radius) := hyb.le
+    have hx2 : x ∈ riemannianClosedBallOf (I := CapCore.ThreeSpaceModel) g x (2 * W.radius) := by
+      change riemannianEDistOf (I := CapCore.ThreeSpaceModel) g x x ≤ _
       rw [riemannianEDistOf_self]
       exact zero_le
     have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_lt hyb
@@ -343,10 +345,10 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   have hsc : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       C2'⁻¹ * Q' ≤ metricScalarAt g' y ∧ metricScalarAt g' y ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
-    exact Geometry.Neck.scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
+    exact RicciFlow.LongTime.scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
       (W.scalar_bounds y hy).2 (hscal y (whole ▸ hy)) hQ'2 hQ'4
   have hrm : ∀ y ∈ (F : P → N) '' W.domain.carrier,
-      Real.sqrt (normSq0S (I := ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
+      Real.sqrt (normSq0S (I := CapCore.ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
     have hyc : y ∈ connectedComponent x := whole ▸ hy
     have hK : 40 * δ ≤ C2 * Q := hδK.trans (mul_le_mul_of_nonneg_left hRx hC2p.le)
@@ -354,7 +356,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
       have h0 := normSq0S_nonneg g y 4 (metricRm04At g y)
       have h1 := Real.sq_sqrt h0
       nlinarith [Real.sqrt_nonneg (normSq0S g y 4 (metricRm04At g y)), hrmW y hyc]
-    have h := Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_mem_opens C (U := U) hsrc hδ0 hδ1 hK horder2 hyc hB
+    have h := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.rmNormSq_image_le_of_mem_opens C (U := U) hsrc hδ0 hδ1 hK horder2 hyc hB
     rw [metricRm04_apply]
     have h18 : Real.sqrt (normSq0S g' (F y) 4 (metricRm04At g' (F y))) ≤ 18 * (C2 * Q) := by
       calc Real.sqrt (normSq0S g' (F y) 4 (metricRm04At g' (F y)))
@@ -372,7 +374,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
       rw [hdim]
       exact (round_weight_real hRlow hRx hQ'4 hδ0 (hscal0 x hxc) ha).trans hδc))
     (le_of_eq whole) le_rfl le_rfl
-  obtain ⟨R'⟩ := Geometry.Neck.SpatialRoundComponent.transport R F hQ' cmp order eps' horderR heps0 hsmall horder hepsc hge
+  obtain ⟨R'⟩ := Perelman.CanonicalNeighborhood.SpatialRoundComponent.transport R F hQ' cmp order eps' horderR heps0 hsmall horder hepsc hge
     horder' heps'half hdomF
   have heps'0 : 0 < eps' := by
     have : 0 ≤ Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc :=
@@ -383,9 +385,9 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     rw [CompactDomain.map_carrier, ← show F '' interior W.domain.carrier = interior (F '' W.domain.carrier) from
       F.toOpenPartialHomeomorph.image_interior_of_subset_source hdomF]
     exact ⟨x, W.center_inside, rfl⟩
-  let A' : SpatialCanonicalAlternative g' eps' C2' (F x) (W.domain.map F hdomF).carrier :=
-    SpatialCanonicalAlternative.round himg R'
-  let W' : SpatialCanonicalWitness g' eps' C1' C2' (F x) :=
+  let A' : Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative g' eps' C2' (F x) (W.domain.map F hdomF).carrier :=
+    Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round himg R'
+  let W' : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g' eps' C1' C2' (F x) :=
     { Q_pos := hQ'
       eps_pos := heps'0
       eps_lt_one := by linarith
@@ -393,7 +395,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
       center_inside := hxint
       radius := r'
       radius_lower := le_max_right _ _
-      radius_upper := Geometry.Neck.radius_upper_real hQ hQ' hQ'4 hδ0 hδ1 hC1 hC1' W.radius_upper
+      radius_upper := RicciFlow.LongTime.radius_upper_real hQ hQ' hQ'4 hδ0 hδ1 hC1 hC1' W.radius_upper
       ball_inside := hin
       inside_ball := hout
       scalar_bounds := hsc
@@ -407,9 +409,10 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
 
 end RoundTransport
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood
@@ -442,20 +445,21 @@ theorem exists_roundDelta {C2 Rlow epsc : ℝ} (order' : ℕ) (hC2 : 1 ≤ C2) (
     rwa [le_div_iff₀ hB] at h
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem gradient_bound_of_frequently (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.gradient_bound_of_frequently (E : EventData.MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C2 C2out : ℝ}
     (hC : C2 ≤ C2out)
-    (hfine : ∃ᶠ n in atTop, ∀ u : TangentSpace Topology.Manifold.ThreeSpaceModel p,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (E.incoming.flow.metric (v n))) p u)| ≤
+    (hfine : ∃ᶠ n in atTop, ∀ u : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel p,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (E.incoming.flow.metric (v n))) p u)| ≤
         C2 * metricScalarAt (E.incoming.flow.metric (v n)) p *
           Real.sqrt (metricScalarAt (E.incoming.flow.metric (v n)) p) *
           Real.sqrt ((E.incoming.flow.metric (v n)).inner p u u)) :
-    ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel q,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
+    ∀ w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel q,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
         C2out * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
           Real.sqrt (E.outputMetric.inner q w w) := by
   intro w
@@ -469,20 +473,20 @@ theorem gradient_bound_of_frequently (E : MetricCutCapEvent P Q a s) {p : P.Carr
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC hQ.le) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
 
-theorem wholeComponent_round_transfer (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.wholeComponent_round_transfer (E : EventData.MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
     {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s))
     (hQ : 0 < metricScalarAt E.outputMetric q) {ηfine C1 C2 : ℝ} (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)
-    (hfine : ∃ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
-      ηfine C1 C2 p, ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R)
+    (hfine : ∃ᶠ n in atTop, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
+      ηfine C1 C2 p, ∃ wh R, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R)
     {ηout C1out C2out : ℝ} (hη0 : 0 < ηfine) (hηlt : ηfine < ηout) (hηhalf : ηout ≤ 1 / 2)
     (hsmall : ηfine ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout ∧ W.domain.carrier = connectedComponent q ∧
-      ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R := by
+      ∃ wh R, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R := by
   obtain ⟨J, hJ, hsub, -, -, hcmp⟩ := E.wholeComponent_survivor hcross
     (E.connectedComponent_subset_interior_old hcross htube)
   set order := ⌈ηout⁻¹⌉₊ with horderdef
@@ -504,33 +508,33 @@ theorem wholeComponent_round_transfer (E : MetricCutCapEvent P Q a s) {p : P.Car
   obtain ⟨n, ⟨W, hround⟩, ⟨C⟩, hlo⟩ := (hfine.and_eventually (hcmpn.and hlow)).exists
   have horderR : order ≤ ⌈ηfine⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ hη0 hηlt.le)
   subst hJ
-  exact Geometry.Metric.Comparison.exists_round_wholeComponent_transport hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK hδc
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.exists_round_wholeComponent_transport hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK hδc
     _ p W hround hlo E.outputMetric J (le_max_left _ _) hsub C order horderR hη0 hsmall
     (le_max_right _ _) hge le_rfl hηhalf h1 h2 hgrad
 
-theorem wholeComponent_transfer (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.wholeComponent_transfer (E : EventData.MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
     {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s))
     (hQ : 0 < metricScalarAt E.outputMetric q) {ηfine C1 C2 : ℝ} (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)
-    (hfine : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
-      ηfine C1 C2 p, (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨
-        ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R)
+    (hfine : ∀ᶠ n in atTop, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
+      ηfine C1 C2 p, (∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc) ∨
+        ∃ wh R, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R)
     {ηout C1out C2out : ℝ} (hη0 : 0 < ηfine) (hηlt : ηfine < ηout) (hηhalf : ηout ≤ 1 / 2)
     (hsmall : ηfine ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout ∧ W.domain.carrier = connectedComponent q := by
-  by_cases hR : ∃ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
-      ηfine C1 C2 p, ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R
+  by_cases hR : ∃ᶠ n in atTop, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
+      ηfine C1 C2 p, ∃ wh R, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R
   · obtain ⟨W, hW, hdom, -⟩ := E.wholeComponent_round_transfer hcross htube hv hvt hQ hC1
       hC2 hR hη0 hηlt hηhalf hsmall h1 h2
     exact ⟨W, hW, hdom⟩
   · rw [not_frequently] at hR
-    have hP : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness
+    have hP : ∀ᶠ n in atTop, ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         (E.incoming.flow.metric (v n)) ηfine C1 C2 p,
-        ∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc := by
+        ∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc := by
       filter_upwards [hfine, hR] with n hn hnR
       obtain ⟨W, hW⟩ := hn
       rcases hW with hpos | hrd
@@ -540,7 +544,7 @@ theorem wholeComponent_transfer (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
       hC1 hC2 hP (hη0.trans hηlt) (by linarith) h1 h2
     exact ⟨W, hW, hdom⟩
 
-theorem frequently_not_wholeComponent (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.frequently_not_wholeComponent (E : EventData.MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
@@ -549,11 +553,11 @@ theorem frequently_not_wholeComponent (E : MetricCutCapEvent P Q a s) {p : P.Car
     {ηout C1out C2out : ℝ} (hη0 : 0 < ηfine) (hηlt : ηfine < ηout) (hηhalf : ηout ≤ 1 / 2)
     (hsmall : ηfine ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out)
-    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
+    (hnot : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
-    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
-      ηfine C1 C2 p, (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨
-        ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R := by
+    ∃ᶠ n in atTop, ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
+      ηfine C1 C2 p, (∃ wh d sc, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.positive wh d sc) ∨
+        ∃ wh R, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.round wh R := by
   intro hev
   obtain ⟨W, hW, -⟩ := E.wholeComponent_transfer hcross htube hv hvt hQ hC1 hC2
     (hev.mono fun _ hn => not_not.mp hn) hη0 hηlt hηhalf hsmall h1 h2
@@ -561,4 +565,4 @@ theorem frequently_not_wholeComponent (E : MetricCutCapEvent P Q a s) {p : P.Car
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

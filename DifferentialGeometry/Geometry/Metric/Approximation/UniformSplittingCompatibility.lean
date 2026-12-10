@@ -14,11 +14,10 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped _root_.Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u
 
@@ -32,13 +31,13 @@ theorem exists_splitting_compatibility_parameter {j k n : ℕ}
           eVariationOn c univ < ENNReal.ofReal (dist x y + η)) →
       dimH (ball p σ⁻¹) ≤ n →
       (∀ z ∈ ball p σ⁻¹, ∃ Ω : Set X,
-        IsOpen Ω ∧ fourPointComparison σ Ω ∧ z ∈ Ω) →
+        IsOpen Ω ∧ Comparison.fourPointComparison σ Ω ∧ z ∈ Ω) →
       (¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
-        ∃ w : W, Nonempty (KleinerLottApprox p
+        ∃ w : W, Nonempty (KleinerLottApproximation.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) →
       ∀ (A B : Type u) [MetricSpace A] [MetricSpace B] (a : A) (b : B)
-        (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) σ)
-        (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) σ),
+        (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) σ)
+        (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) σ),
         SplittingCompatible φ ψ τ := by
   classical
   let Bad (σ : ℝ) : Prop :=
@@ -47,16 +46,16 @@ theorem exists_splitting_compatibility_parameter {j k n : ℕ}
         (A : Type u) (mA : MetricSpace A), letI := mA
         ∃ (B : Type u) (mB : MetricSpace B), letI := mB
           ∃ (a : A) (b : B)
-            (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) σ)
-            (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) σ),
+            (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) σ)
+            (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) σ),
             (∀ x y : X, ∀ η : ℝ, 0 < η →
               ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
                 eVariationOn c univ < ENNReal.ofReal (dist x y + η)) ∧
             dimH (ball p σ⁻¹) ≤ n ∧
             (∀ z ∈ ball p σ⁻¹, ∃ Ω : Set X,
-              IsOpen Ω ∧ fourPointComparison σ Ω ∧ z ∈ Ω) ∧
+              IsOpen Ω ∧ Comparison.fourPointComparison σ Ω ∧ z ∈ Ω) ∧
             (¬ ∃ (W : Type u) (mW : MetricSpace W), letI := mW
-              ∃ w : W, Nonempty (KleinerLottApprox p
+              ∃ w : W, Nonempty (KleinerLottApproximation.KleinerLottApprox p
                 (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) ∧
             ¬ SplittingCompatible φ ψ τ
   by_contra hnone
@@ -106,7 +105,7 @@ theorem exists_splitting_compatibility_parameter {j k n : ℕ}
       (fun i => Ψ (α i)) (hσzero.comp hα.tendsto_atTop)
   let := mW
   let := mV
-  obtain ⟨Q, H, hH, hfactor⟩ := exists_exact_compatibility_of_maximal_splitting
+  obtain ⟨Q, H, hH, hfactor⟩ := Comparison.exists_exact_compatibility_of_maximal_splitting
     hYcomp hjk hYsegments eA eB heA heB hmax
   have hgood := eventually_splittingCompatible_of_full_product_convergence
     (fun i => Φ (α (χ i))) (fun i => Ψ (α (χ i)))
@@ -115,7 +114,7 @@ theorem exists_splitting_compatibility_parameter {j k n : ℕ}
   obtain ⟨i, hi⟩ := hgood.exists
   exact hfail (α (χ i)) hi
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open scoped _root_.ContDiff _root_.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -130,11 +129,11 @@ theorem exists_splitting_compatibility_parameter_riemannian {j k : ℕ}
       (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) → ∀ p : M,
       (∀ y ∈ ball p σ⁻¹, SectionalBoundedBelowAt g y (-σ)) →
       (¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
-        ∃ w : W, Nonempty (KleinerLottApprox p
+        ∃ w : W, Nonempty (KleinerLottApproximation.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) →
       ∀ (A B : Type u) [MetricSpace A] [MetricSpace B] (a : A) (b : B)
-        (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) σ)
-        (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) σ),
+        (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) σ)
+        (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) σ),
         SplittingCompatible φ ψ τ := by
   have neZero_AC7679 : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨σ, hσ, hσone, hσprop⟩ :=
@@ -143,9 +142,9 @@ theorem exists_splitting_compatibility_parameter_riemannian {j k : ℕ}
   intro M _ _ _ _ _ g hmetric p hsec hno A B _ _ a b φ ψ
   exact hσprop M p
     (Metric.arbitrarily_short_curves_of_metric_segments
-      (DifferentialGeometry.Geometry.Collapse.segments_of_riemannianEDistOf_eq g hmetric))
+      (DifferentialGeometry.Geometry.Comparison.HopfRinow.segments_of_riemannianEDistOf_eq g hmetric))
     ((dimH_mono (subset_univ _)).trans (dimH_univ_le_finrank_of_riemannian_distance g hmetric))
     (exists_local_fourPointComparison_of_sectional_lower_bound g hmetric isOpen_ball hσ.le hsec)
     hno A B a b φ ψ
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -16,8 +15,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Filter DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle Filter DifferentialGeometry.Geometry.TensorField.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
 universe u uE uH
@@ -91,7 +90,7 @@ private theorem repr_eq_sum_gInv_mul_inner {Idx : Type*} [Fintype Idx] [Decidabl
     {x : M} (g : SmoothRiemannianMetric I M)
     (bas : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x bas gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x bas gInv)
     (Y : TangentSpace I x) (i : Idx) :
     bas.repr Y i = ∑ j, gInv i j * g.inner x Y (bas j) := by
   classical
@@ -113,7 +112,7 @@ omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 private theorem tensor0S_sum_smul_apply {Idx : Type*} {x : M} {q : ℕ}
     (c : (Fin q → Idx) → Real)
     (F : (Fin q → Idx) →
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) q x)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) q x)
     (m : Fin q → TangentSpace I x) (s : Finset (Fin q → Idx)) :
     (∑ slots ∈ s, c slots • F slots) m = ∑ slots ∈ s, c slots * (F slots) m := by
   classical
@@ -129,7 +128,7 @@ omit [IsManifold I ∞ M] [IsManifold I 1 M] in
 private theorem tensor0S_apply_eq_sum_component {Idx : Type*} [Fintype Idx]
     {x : M} {q : ℕ}
     (bas : Module.Basis Idx Real (TangentSpace I x))
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) q x)
+    (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) q x)
     (m : Fin q → TangentSpace I x) :
     A m = ∑ slots : Fin q → Idx,
       component0S (I := I) bas A slots * (tensor0SBasis (I := I) bas q slots) m := by
@@ -165,10 +164,10 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem continuousOn_connectionVariationSpeed_pairing
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {T : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {T : Real}
     (hreg : Set.Icc (0 : Real) T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular) :
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular) :
     ConnectionVariationSpeedTimeContinuousOn (I := I) S T
       (connectionVariationSpeed (I := I) S) := by
   classical
@@ -184,7 +183,7 @@ theorem continuousOn_connectionVariationSpeed_pairing
   have htower : ∀ slots : Fin (4 + 1) → CoordinateIdx (𝕜 := Real) E,
       ContinuousOn (fun s : Real =>
         component0S (I := I) (coordinateFrameAtToBasis (I := I) x)
-          (nablaKRm04Field (I := I) S s 1 x) slots) (Set.Icc 0 T) := by
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 1 x) slots) (Set.Icc 0 T) := by
     intro slots
     have hargs : (fun a : Fin (4 + 1) =>
         coordinateFrameAtToBasis (I := I) x (slots a)) =
@@ -193,7 +192,7 @@ theorem continuousOn_connectionVariationSpeed_pairing
       simp [frameTuple]
     have hfun : (fun s : Real =>
         component0S (I := I) (coordinateFrameAtToBasis (I := I) x)
-          (nablaKRm04Field (I := I) S s 1 x) slots) =
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 1 x) slots) =
         fun s : Real => iteratedRmComp (I := I) (coordinateFrameAt (I := I) x)
           (solutionChristoffelComponents (I := I) S x)
           (solutionCurvatureComponents (I := I) S x) 1 s x slots := by
@@ -208,16 +207,16 @@ theorem continuousOn_connectionVariationSpeed_pairing
       (self_mem_chartLeviCivitaGoodSet (I := I) x) 1 slots).comp s hslice
     exact hcomp.continuousAt.continuousWithinAt
   have hfield : ∀ m : Fin (4 + 1) → TangentSpace I x,
-      ContinuousOn (fun s : Real => (nablaKRm04Field (I := I) S s 1 x) m)
+      ContinuousOn (fun s : Real => (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 1 x) m)
         (Set.Icc 0 T) := by
     intro m
-    have hexp : ∀ s : Real, (nablaKRm04Field (I := I) S s 1 x) m =
+    have hexp : ∀ s : Real, (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 1 x) m =
         ∑ slots : Fin (4 + 1) → CoordinateIdx (𝕜 := Real) E,
           component0S (I := I) (coordinateFrameAtToBasis (I := I) x)
-            (nablaKRm04Field (I := I) S s 1 x) slots *
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 1 x) slots *
             (tensor0SBasis (I := I) (coordinateFrameAtToBasis (I := I) x) (4 + 1) slots) m :=
       fun s => tensor0S_apply_eq_sum_component (I := I)
-        (coordinateFrameAtToBasis (I := I) x) (nablaKRm04Field (I := I) S s 1 x) m
+        (coordinateFrameAtToBasis (I := I) x) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 1 x) m
     refine ContinuousOn.congr ?_ (fun s _ => hexp s)
     exact continuousOn_finsetSum _ fun slots _ => (htower slots).mul continuousOn_const
   have hnrc : ∀ a b c : TangentSpace I x,
@@ -228,7 +227,7 @@ theorem continuousOn_connectionVariationSpeed_pairing
         nablaRicci (I := I) S s x (vec3 (I := I) a b c) =
           ∑ i : CoordinateIdx (𝕜 := Real) E, ∑ j : CoordinateIdx (𝕜 := Real) E,
             coordInv (I := I) S x s x i j *
-              (nablaKRm04Field (I := I) S s 1 x)
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 1 x)
                 (vec5 (I := I) a (coordinateFrameAtToBasis (I := I) x i) b c
                   (coordinateFrameAtToBasis (I := I) x j)) := by
       intro s
@@ -275,7 +274,7 @@ theorem continuousOn_connectionVariationSpeed_pairing
       (coordInvReal (I := I) S x s) (connectionVariationSpeed (I := I) S s x u w) i]
     refine Finset.sum_congr rfl fun j _ => ?_
     congr 1
-    exact inner_metricSharp (I := I) (S.metric s) x
+    exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) (S.metric s) x
       (koszulRicciCovector (I := I) (nablaRicci (I := I) S s x) u w)
       (coordinateFrameAtToBasis (I := I) x j)
   refine ContinuousOn.congr ?_ hmain
@@ -285,8 +284,8 @@ theorem continuousOn_connectionVariationSpeed_pairing
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialConnectionDifferenceBound_of_solution_regular_window
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {T K : Real} {B : Set M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {T K : Real} {B : Set M}
     (halpha : alpha < 0) (hTomega : T < omega)
     (hcurv : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B,
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K) :
@@ -295,11 +294,11 @@ theorem initialConnectionDifferenceBound_of_solution_regular_window
         Real.exp (3 * ((Module.finrank Real E : Real) ^ 2 * Real.sqrt K) * T))
       (nablaRmTimeIntegral (I := I) S) := by
   have hreg : Set.Icc (0 : Real) T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
     intro s hs
     exact ⟨lt_of_lt_of_le halpha hs.1, lt_of_le_of_lt hs.2 hTomega⟩
   exact initialConnectionDifferenceBound_of_connectionVariation (I := I) S hS
-    (hreg.trans (RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset)
+    (hreg.trans (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset)
     (fun s hs => hreg ⟨hs.1.le, hs.2⟩) hcurv (Real.sqrt_nonneg _)
     (connectionVariationKoszulOn_connectionVariationSpeed (I := I) S T)
     (nablaRicciNormBoundOn_nablaRicci (I := I) S T)
@@ -314,8 +313,8 @@ theorem initialConnectionDifferenceBound_of_solution_regular_window
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) {T K Ksec r₁ : Real} {B : Set M} (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) {T K Ksec r₁ : Real} {B : Set M} (p : M)
     (halpha : alpha < 0) (hTomega : T < omega)
     (hcurv : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B,
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K)
@@ -330,7 +329,7 @@ theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
           Real.exp (3 * ((Module.finrank Real E : Real) ^ 2 * Real.sqrt K) * T)))
       (nablaRmSupWeight (I := I) S) := by
   have hreg : Set.Icc (0 : Real) T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
     intro s hs
     exact ⟨lt_of_lt_of_le halpha hs.1, lt_of_le_of_lt hs.2 hTomega⟩
   have hCconn : (0 : Real) ≤
@@ -344,7 +343,7 @@ theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
     exact continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular (I := I) hS 1
       (fun s hs => by exact hreg ⟨hs.1, hs.2.trans ht.2⟩) y
   exact initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight (I := I) S hS
-    (hreg.trans (RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset)
+    (hreg.trans (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset)
     (fun s hs => hreg ⟨hs.1.le, hs.2⟩) hcurv hr₁ hCconn
     (initialConnectionDifferenceBound_nablaRmSupWeight_of_nablaRmTimeIntegral
       (initialConnectionDifferenceBound_of_solution_regular_window (I := I) S hS
@@ -353,7 +352,7 @@ theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
   [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem InitialDistanceFlowLaplacianBound.mono_radius
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : Real} {p : M} {B : Set M} {r₁ r₂ Ksec Clap Cconn : Real}
     {Theta : Real → M → Real}
     (h : InitialDistanceFlowLaplacianBound (I := I) S T p B r₁ Ksec Clap Cconn Theta)
@@ -369,8 +368,8 @@ variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
 theorem shi_local_all_orders_norm_of_solution_uniform
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T R : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (hball : IsCompact {y : M |
@@ -389,7 +388,7 @@ theorem shi_local_all_orders_norm_of_solution_uniform
     norm_num
   have hsec : ∀ y : M,
       riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           (S.metric 0) y (-1) := fun y hy =>
     sectionalBoundedBelowAt_of_curvature_bound (I := I) S (K := 1) zero_le_one y
       (by simpa using hu 0 ⟨le_rfl, hT.le⟩ y hy)
@@ -411,8 +410,8 @@ theorem shi_local_all_orders_norm_of_solution_uniform
 
 theorem shi_local_all_orders_norm_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T R : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (hball : IsCompact {y : M |
@@ -433,12 +432,12 @@ theorem shi_local_all_orders_norm_of_solution
 
 theorem shi_local_all_orders_curvature_scale_of_solution_uniform
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T K R : Real} (p : M)
     (halpha : alpha < 0) (hK : 0 < K) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (h0 : (0 : Real) ∈
-      (RealTimeInterval.closedOpen alpha omega halphaomega).carrier)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier)
     (hball : IsCompact {y : M |
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)})
@@ -456,7 +455,7 @@ theorem shi_local_all_orders_curvature_scale_of_solution_uniform
               Real.sqrt t ^ m := by
   have hsec : ∀ y : M, riemannianEDistOf (I := I) (S.metric 0) p y ≤
       ENNReal.ofReal (R / Real.sqrt K) →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
           (S.metric 0) y (-K) := fun y hy =>
     sectionalBoundedBelowAt_of_curvature_bound (I := I) S hK.le y
       (hu 0 ⟨le_rfl, hT.le⟩ y hy)
@@ -525,12 +524,12 @@ theorem shi_local_all_orders_curvature_scale_of_solution_uniform
 
 theorem shi_local_all_orders_curvature_scale_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T K R : Real} (p : M)
     (halpha : alpha < 0) (hK : 0 < K) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (h0 : (0 : Real) ∈
-      (RealTimeInterval.closedOpen alpha omega halphaomega).carrier)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier)
     (hball : IsCompact {y : M |
       riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)})
@@ -559,8 +558,8 @@ theorem shi_local_all_orders_uniform_constant
         [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
         [VectorBundle Real E (TangentSpace I : M → Type _)]
         {alpha omega : Real} {halphaomega : alpha < omega}
-        (Sc : SolutionFamily (I := I) (M := M)),
-        IsSolutionOn (I := I) Sc (RealTimeInterval.closedOpen alpha omega halphaomega) → ∀ p : M, alpha < 0 → T < omega →
+        (Sc : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
+        IsSolutionOn (I := I) Sc (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) → ∀ p : M, alpha < 0 → T < omega →
         IsCompact {y : M |
           riemannianEDistOf (I := I) (Sc.metric 0) p y ≤
             ENNReal.ofReal (R / Real.sqrt K)} →
@@ -578,7 +577,7 @@ theorem shi_local_all_orders_uniform_constant
   intro M _ _ _ _ _ _ _ _ alpha omega halphaomega Sc hSc p halpha hTomega hball hu tau
     htau z hz
   have h0 : (0 : Real) ∈
-      (RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
     ⟨halpha.le, lt_trans hT hTomega⟩
   exact (shi_local_all_orders_curvature_scale_of_solution_uniform (I := I) Sc hSc p halpha
     hK hT hTomega hR h0 hball hu m tau htau z hz).1

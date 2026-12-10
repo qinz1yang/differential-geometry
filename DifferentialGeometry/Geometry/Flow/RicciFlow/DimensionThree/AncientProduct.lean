@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Topology.Morse
 open scoped _root_.Manifold ContDiff
 
@@ -24,7 +24,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Iio T ⊆ D.regular)
     (hcomplete : ∀ t < T, RiemannianMetricComplete (S.metric t))
@@ -44,8 +44,8 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧
               (∀ t < T, RiemannianMetricComplete (h t)) ∧
               IsSolutionOn ({ metric := h } :
-                SolutionFamily (I := 𝓘(ℝ, MorseModel 2)) (M := N)) (RealTimeInterval.ancient T) ∧
-              (∀ t < T, Diffeomorph.pullbackMetricCross (S.metric t) Phi =
+                DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓘(ℝ, MorseModel 2)) (M := N)) (Analysis.TimeInterval.RealTimeInterval.ancient T) ∧
+              (∀ t < T, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Phi =
                 (h t).prod (euclideanMetric (E := ℝ))) ∧
               (∀ t < T, ∀ y : N, 0 < metricScalarAt (h t) y) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -66,9 +66,9 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
     obtain ⟨C, hC, hb⟩ := hbound u v huv hv
     refine ⟨C, hC, ?_⟩
     intro t ht x
-    change normSq0S (Diffeomorph.pullbackMetricCross (S.metric t) e) x 4
-      (metricRm04At (Diffeomorph.pullbackMetricCross (S.metric t) e) x) ≤ C
-    rw [DifferentialGeometry.CheegerGromovCompactness.riemannNormSq_cross]
+    change normSq0S (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) e) x 4
+      (metricRm04At (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) e) x) ≤ C
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.Naturality.riemannNormSq_cross]
     exact hb t ht (e x)
   have hrU : Module.finrank ℝ (curvatureOperatorImageAt (U.metric s) (e.symm x₀)
       ⟨metricRm04At (U.metric s) (e.symm x₀),
@@ -81,8 +81,8 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
     rw [← metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
       _ _ hdimP]
     change DimensionThree.metricCurvatureOperatorRankAt
-      (Diffeomorph.pullbackMetricCross (S.metric s) e) (e.symm x₀) hdimP = 1
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric s) e) (e.symm x₀) hdimP = 1
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       DimensionThree.metricCurvatureOperatorRankAt_localPull _ _ _ _ hdimP hdim,
       metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank]
     rw [e.apply_symm_apply]
@@ -92,7 +92,7 @@ theorem exists_positive_surface_product_of_rank_one_of_complete_ancient
       U hU hreg hUc hUb hs (e.symm x₀) hrU
   refine ⟨N, htop, hcs, hman, ht2, hσ, h, Phi.trans e, hconn, hsimply, hc, hsol, ?_, hpos⟩
   intro t ht
-  rw [← Diffeomorph.pullbackMetricCross_trans]
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
   exact hp t ht
 
 end DifferentialGeometry.RicciFlow

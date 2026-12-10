@@ -21,13 +21,13 @@ universe u
 
 namespace ObservedHistory
 
-private def neckBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
+private def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.neckBody (K : EventData.ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) (eps : ℝ) (y : (K.stage k).Carrier) (t : ℝ)
     (first : Fin (K.eventCount + 1)) (O : Opens (K.stage k).Carrier)
     (f : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O → (K.event j).incoming.terminalRegularOpen)
-    (hf : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j hj hl)) : Prop :=
-  ∃ (hts : K.time first < s) (gflow : ℝ → SmoothRiemannianMetric ThreeModel O),
+    (hf : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j hj hl)) : Prop :=
+  ∃ (hts : K.time first < s) (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel O),
     K.time first ≤ t - 1 / 5 * (G.flow.scalar t y)⁻¹ ∧
     (∀ (j : Fin K.eventCount) (hj : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (K.time j.castSucc) (K.time j.succ),
@@ -35,10 +35,10 @@ private def neckBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s :
           (hf j hj hl)) ∧
     (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
     IsSolutionOn ({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) ∧
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (K.time first) s hts) ∧
     ∃ z : O, z.val = y ∧
       Nonempty (TruncatedNeck ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) eps (1 / 5) z t)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (K.time first) s hts) eps (1 / 5) z t)
 
 end ObservedHistory
 
@@ -64,11 +64,11 @@ private theorem neckBody_prefix_transfer {s : ℝ} (G : (H.stage k).IncomingSlab
     (f₁ : ∀ (j : Fin (H.prefixAt k).eventCount), first ≤ j.castSucc →
       j.succ ≤ Fin.last (H.prefixAt k).eventCount →
       O₁ → ((H.prefixAt k).toHistory.event j).incoming.terminalRegularOpen)
-    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₁ j hj hl))
+    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₁ j hj hl))
     (f₂ : ∀ (j : Fin H.eventCount),
       Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) first ≤ j.castSucc → j.succ ≤ k →
       O₂ → (H.toHistory.event j).incoming.terminalRegularOpen)
-    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₂ j hj hl))
+    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₂ j hj hl))
     (hf : ∀ (j : Fin H.eventCount)
       (hj : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) first ≤ j.castSucc)
       (hl : j.succ ≤ k) (x : O₁),
@@ -84,7 +84,7 @@ private theorem neckBody_prefix_transfer {s : ℝ} (G : (H.stage k).IncomingSlab
   rw [hslabs ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl τ hτ]
   have hfe : f₂ j hj hl = f₁ ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl := funext fun x => hf j hj hl x
   have key : ∀ (ψ : O₁ → (H.toHistory.event j).incoming.terminalRegularOpen)
-      (hψ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ ψ),
+      (hψ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ψ),
       ψ = f₁ ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl →
       localPullMetric ((H.toHistory.event j).terminal.extendedMetric τ)
         (f₁ ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl) (hf₁ ⟨j.val, Nat.lt_of_succ_le hl⟩ hj hl) =

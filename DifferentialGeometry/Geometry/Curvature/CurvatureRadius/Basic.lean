@@ -10,11 +10,11 @@ public import Mathlib.Tactic.Positivity
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison
 open Filter Set
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -27,11 +27,10 @@ def curvatureRadius (g : SmoothRiemannianMetric I M) (p : M) : ℝ≥0∞ :=
     (_ : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)),
     ENNReal.ofReal r
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -108,4 +107,4 @@ theorem curvatureRadius_ne_top_of_not_sectionalBoundedBelow [ConnectedSpace M]
     curvatureRadius g p ≠ ⊤ :=
   fun htop => hneg ((curvatureRadius_eq_top_iff p).mp htop)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

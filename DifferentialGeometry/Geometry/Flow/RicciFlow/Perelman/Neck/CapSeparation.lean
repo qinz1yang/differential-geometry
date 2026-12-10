@@ -7,19 +7,17 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 public section
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
-open DifferentialGeometry.CheegerGromovCompactness
 
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {eps : ℝ}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_neck
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}
@@ -39,12 +37,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab
   exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset cut) boundary hb hs Subset.rfl hK hinterior hfront
     hq hC hD heps hscalar hboundary hdiam hfit hsmall
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_cap_separation_tolerance
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] in
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.exists_neck_cap_separation_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
       (eps epsb : ℝ) (p pb : M), eps ≤ eta →
       ∀ (cut : SpatialNeck g eps p) (boundary : SpatialNeck g epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,

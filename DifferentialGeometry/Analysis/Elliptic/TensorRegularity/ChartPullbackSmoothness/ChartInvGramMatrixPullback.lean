@@ -11,12 +11,11 @@ section
 open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,9 +33,9 @@ theorem chartInvGramMatrix_pullback_contDiffOn_chartTarget
       (chartTargetEuclid (I := I) (M := M) α) :=
   invGramOnEuclid_contDiffOn (I := I) g α k l
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness
 
 end

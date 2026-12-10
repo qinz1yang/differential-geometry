@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -38,10 +38,10 @@ theorem curvatureDerivativeNorm_sq_eq_normSq (g : SmoothRiemannianMetric I M) (k
   tensor0SFiberNorm_sq_eq_normSq0S g x _ _
 
 def iteratedCurvatureTensor (g : SmoothRiemannianMetric I M) :
-    (k : ℕ) → Tensor0SField (I := I) (M := M) (n := ∞) (4 + k)
+    (k : ℕ) → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) (4 + k)
   | 0 => metricRm04 g
-  | k + 1 => totalNabla0S (4 + k) (metricCov g) (iteratedCurvatureTensor g k)
-      (totalNabla0S_regularity (4 + k) (metricCov g) (metricCov_smooth g)
+  | k + 1 => TensorNabla.Iterated.totalNabla0S (4 + k) (metricCov g) (iteratedCurvatureTensor g k)
+      (TensorNabla.Regularity.totalNabla0S_regularity (4 + k) (metricCov g) (metricCov_smooth g)
         (iteratedCurvatureTensor g k))
 
 omit [SigmaCompactSpace M] in

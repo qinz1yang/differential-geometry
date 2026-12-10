@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPositi
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 namespace DifferentialGeometry.Topology
@@ -27,7 +27,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 noncomputable section
 
-namespace SardData
+namespace Morse.Handle.Middle.Configuration
 
 variable {k l : ℕ}
 
@@ -262,7 +262,7 @@ theorem sign_smul {S : (Fin k → ℝ) → EuclideanSpace ℝ (Fin l)} {U : Set 
   unfold sign
   rw [hmat, Matrix.det_mul, Matrix.det_diagonal, sign_mul, sign_pos hdpos, one_mul]
 
-end SardData
+end Morse.Handle.Middle.Configuration
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
@@ -274,17 +274,17 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 
 def sardZeros (p : M) {q : M} (hq : q ∈ crit) (ε c : ℝ) (hp : p ∈ crit) :
     Set (Fin (D.chart q hq).k → ℝ) :=
-  SardData.zeros (D.sardMap p hq ε c ε hp) (D.sardDom p hq ε c ε hp)
+  Morse.Handle.Middle.Configuration.zeros (D.sardMap p hq ε c ε hp) (D.sardDom p hq ε c ε hp)
 
 def isSardTransverse (p : M) {q : M} (hq : q ∈ crit) (ε c : ℝ) (hp : p ∈ crit) : Prop :=
-  SardData.transverse (D.sardMap p hq ε c ε hp) (D.sardDom p hq ε c ε hp)
+  Morse.Handle.Middle.Configuration.transverse (D.sardMap p hq ε c ε hp) (D.sardDom p hq ε c ε hp)
 
 def sardSign (p : M) {q : M} (hq : q ∈ crit) (ε c : ℝ) (hp : p ∈ crit)
     (w : Fin (D.chart q hq).k → ℝ) : ℤ :=
-  SardData.sign (D.sardMap p hq ε c ε hp) w
+  Morse.Handle.Middle.Configuration.sign (D.sardMap p hq ε c ε hp) w
 
 def sardCount (p : M) {q : M} (hq : q ∈ crit) (ε c : ℝ) (hp : p ∈ crit) : ℤ :=
-  SardData.count (D.sardMap p hq ε c ε hp) (D.sardDom p hq ε c ε hp)
+  Morse.Handle.Middle.Configuration.count (D.sardMap p hq ε c ε hp) (D.sardDom p hq ε c ε hp)
 
 def sardValid (ε : ℝ) (p : M) {q : M} (hq : q ∈ crit) (hp : p ∈ crit) : Prop :=
   0 < ε ∧ (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ (D.chart q hq).r₀ ^ 2 < 2 * ε ∧
@@ -333,12 +333,12 @@ theorem landing_smul (p : M) {q : M} (hq : q ∈ crit) (ε c η : ℝ) {t : ℝ}
 
 end GradientLikeStrip
 
-namespace Handle
+namespace Morse.Handle.Middle.Configuration
 
 def reidx {k μ : ℕ} (y : EuclideanSpace ℝ (Fin μ)) : Fin k → ℝ :=
   fun i => if h : (i : ℕ) < μ then y ⟨i, h⟩ else 0
 
-end Handle
+end Morse.Handle.Middle.Configuration
 
 namespace GradientLikeStrip
 
@@ -350,27 +350,27 @@ def leftDiscMap (x : M) (μ : ℕ) (ε t : ℝ) (y : EuclideanSpace ℝ (Fin μ)
   if hx : x ∈ crit then
     if ‖y‖ ≤ 1 / 2 then
       (D.chart x hx).χ (recombine (D.chart x hx).hk
-        ((2 * Real.sqrt (2 * ε)) • (D.chart x hx).toE (Handle.reidx y)) 0)
+        ((2 * Real.sqrt (2 * ε)) • (D.chart x hx).toE (Morse.Handle.Middle.Configuration.reidx y)) 0)
     else D.flow ((2 * ‖y‖ - 1) * (f x - ε - t))
-      ((D.chart x hx).χ ((D.chart x hx).sphereParam ε (Handle.reidx y)))
+      ((D.chart x hx).χ ((D.chart x hx).sphereParam ε (Morse.Handle.Middle.Configuration.reidx y)))
   else x
 
 open Classical in
 def leftSphereMap (x : M) (μ : ℕ) (ε t : ℝ) (y : EuclideanSpace ℝ (Fin μ)) : M :=
   if hx : x ∈ crit then
-    D.flow (f x - ε - t) ((D.chart x hx).χ ((D.chart x hx).sphereParam ε (Handle.reidx y)))
+    D.flow (f x - ε - t) ((D.chart x hx).χ ((D.chart x hx).sphereParam ε (Morse.Handle.Middle.Configuration.reidx y)))
   else x
 
 open Classical in
 def leftSphereHit (x : M) (μ : ℕ) (ε t : ℝ) (y : EuclideanSpace ℝ (Fin μ)) : M :=
   if hx : x ∈ crit then
-    D.descend t ((D.chart x hx).χ ((D.chart x hx).sphereParam ε (Handle.reidx y)))
+    D.descend t ((D.chart x hx).χ ((D.chart x hx).sphereParam ε (Morse.Handle.Middle.Configuration.reidx y)))
   else x
 
 open Classical in
 def smallDiscMap (x : M) (μ : ℕ) (δ : ℝ) (y : EuclideanSpace ℝ (Fin μ)) : M :=
   if hx : x ∈ crit then
-    (D.chart x hx).χ (recombine (D.chart x hx).hk (δ • (D.chart x hx).toE (Handle.reidx y)) 0)
+    (D.chart x hx).χ (recombine (D.chart x hx).hk (δ • (D.chart x hx).toE (Morse.Handle.Middle.Configuration.reidx y)) 0)
   else x
 
 def slabCap (τ : ℝ) : Set M := ⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.captured x hx
@@ -514,7 +514,7 @@ theorem natAbs_count_le_zerosCard {p q : M} (hp : p ∈ B.lowerIndexCriticalPoin
     linarith [pow_pos hrm0 2, B.hrm q hqc]
   have hU : IsOpen (B.D.sardDom p hqc B.ε B.c B.ε hpc) :=
     GradientLikeStrip.isOpen_sardDom B.hε.le hR
-  have hray : SardData.rayInvariant (B.D.sardMap p hqc B.ε B.c B.ε hpc)
+  have hray : Morse.Handle.Middle.Configuration.rayInvariant (B.D.sardMap p hqc B.ε B.c B.ε hpc)
       (B.D.sardDom p hqc B.ε B.c B.ε hpc) := by
     refine ⟨fun w hw => hw.1, fun w hw t ht => ?_⟩
     have hl := B.D.landing_smul p hqc B.ε B.c B.ε ht hw.1
@@ -524,7 +524,7 @@ theorem natAbs_count_le_zerosCard {p q : M} (hp : p ∈ B.lowerIndexCriticalPoin
       rw [← hl] at h2
       exact h2
     · unfold GradientLikeStrip.sardMap; rw [hl]
-  have key := SardData.natAbs_count_le hkl hU hray htr'
+  have key := Morse.Handle.Middle.Configuration.natAbs_count_le hkl hU hray htr'
   simp only [BlockConfig.count, BlockConfig.zerosCard, hpc, hqc, ↓reduceDIte]
   exact key
 
@@ -545,7 +545,7 @@ theorem exists_opposite_zeros {p q : M} (hp : p ∈ B.lowerIndexCriticalPoints) 
     linarith [pow_pos hrm0 2, B.hrm q hqc]
   have hU : IsOpen (B.D.sardDom p hqc B.ε B.c B.ε hpc) :=
     GradientLikeStrip.isOpen_sardDom B.hε.le hεR
-  have hray : SardData.rayInvariant (B.D.sardMap p hqc B.ε B.c B.ε hpc)
+  have hray : Morse.Handle.Middle.Configuration.rayInvariant (B.D.sardMap p hqc B.ε B.c B.ε hpc)
       (B.D.sardDom p hqc B.ε B.c B.ε hpc) := by
     refine ⟨fun w hw => hw.1, fun w hw t ht => ?_⟩
     have hw0 : w ≠ 0 := hw.1
@@ -557,9 +557,9 @@ theorem exists_opposite_zeros {p q : M} (hp : p ∈ B.lowerIndexCriticalPoints) 
   obtain ⟨htr', -⟩ : ∃ (_ : B.D.isSardTransverse p hqc B.ε B.c hpc), True := by
     obtain ⟨hp', hq', h⟩ := htr
     exact ⟨h, trivial⟩
-  have hlt' : (SardData.count (B.D.sardMap p hqc B.ε B.c B.ε hpc)
+  have hlt' : (Morse.Handle.Middle.Configuration.count (B.D.sardMap p hqc B.ε B.c B.ε hpc)
       (B.D.sardDom p hqc B.ε B.c B.ε hpc)).natAbs <
-      (SardData.zeros (B.D.sardMap p hqc B.ε B.c B.ε hpc)
+      (Morse.Handle.Middle.Configuration.zeros (B.D.sardMap p hqc B.ε B.c B.ε hpc)
         (B.D.sardDom p hqc B.ε B.c B.ε hpc)).ncard := by
     have h1 : B.count p q = B.D.sardCount p hqc B.ε B.c hpc := by
       simp [count, hpc, hqc]
@@ -567,7 +567,7 @@ theorem exists_opposite_zeros {p q : M} (hp : p ∈ B.lowerIndexCriticalPoints) 
       simp [zerosCard, hpc, hqc]
     rw [h1, h2] at hlt
     exact hlt
-  exact SardData.exists_opposite_signs hkl hU hray htr' hlt'
+  exact Morse.Handle.Middle.Configuration.exists_opposite_signs hkl hU hray htr' hlt'
 
 end BlockConfig
 

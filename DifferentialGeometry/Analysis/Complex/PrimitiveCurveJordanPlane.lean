@@ -54,7 +54,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.Transport
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Schoenflies DifferentialGeometry.Topology DifferentialGeometry.Topology.PlanarJordan
+open Set Metric Schoenflies DifferentialGeometry.Topology.PlanarJordan
 namespace DifferentialGeometry.Analysis.Complex
 
 def planeHomeo : ℂ ≃ₜ Plane := Complex.orthonormalBasisOneI.repr.toHomeomorph

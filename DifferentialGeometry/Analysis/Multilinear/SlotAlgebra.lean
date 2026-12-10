@@ -12,7 +12,7 @@ public section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Tensor.SlotAlgebra
+namespace DifferentialGeometry.Analysis.Multilinear
 
 theorem sum_update_add_sum_update_comp_of_antisymm
     {n : ℕ} {V : Type*} (β : (Fin n → V) → Real) (s d : Fin n → V)
@@ -399,4 +399,4 @@ lemma sum_mul_right3
     _ = ∑ i : ι, ∑ k : κ, ∑ j : ι', F i k j * c j := by
           rw [← sum_rotate3]
 
-end DifferentialGeometry.Tensor.SlotAlgebra
+end DifferentialGeometry.Analysis.Multilinear

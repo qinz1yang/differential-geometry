@@ -59,9 +59,9 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.DimensionTwo
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -79,7 +79,7 @@ private local instance potentialFamilyBorel : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem surfaceFlow_poissonRHS_integral_eq_zero (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) :
     (∫ x, (S.scalar t x - 1 / (flowExtinctionTime S - t))
       ∂riemannianVolumeMeasure I M (S.metric t)) = 0 := by
@@ -105,7 +105,7 @@ theorem surfaceFlow_poissonRHS_integral_eq_zero (hdim : Module.finrank ℝ E = 2
   rw [hA', mul_assoc, mul_one_div_cancel hpos.ne', mul_one, sub_self]
 
 theorem surfaceFlow_exists_static_potential (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) :
     ∃ u : C^∞⟮I, M; ℝ⟯, (∫ x, u x ∂riemannianVolumeMeasure I M (S.metric t)) = 0 ∧
       ∀ x, ΔG (S.metric t) u x = S.scalar t x - 1 / (flowExtinctionTime S - t) := by
@@ -117,7 +117,7 @@ theorem surfaceFlow_exists_static_potential (hdim : Module.finrank ℝ E = 2)
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem surfaceFlow_poisson_defect_hasDerivAt (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (u : ℝ → C^∞⟮I, M; ℝ⟯)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t : ℝ} (ht : t ∈ Ioo 0 T) (hpos : 0 < flowExtinctionTime S - t)
@@ -136,7 +136,7 @@ theorem surfaceFlow_poisson_defect_hasDerivAt (hdim : Module.finrank ℝ E = 2)
   have hΔut : ΔG (S.metric t) ut x =
       ΔG (S.metric t) R x + 1 / (Tst - t) * ΔG (S.metric t) (u t) x :=
     laplacian_add_const_mul (S.metric t) R (u t) (1 / (Tst - t)) hut x
-  have hRd := surfaceScalar_hasDerivAt S hS hdim (D := RealTimeInterval.closedOpen 0 T hT)
+  have hRd := surfaceScalar_hasDerivAt S hS hdim (D := TimeInterval.RealTimeInterval.closedOpen 0 T hT)
     (t := t) ht x
   have hne : Tst - t ≠ 0 := hpos.ne'
   have hrd : HasDerivAt (fun s => 1 / (Tst - s)) (1 / (Tst - t) ^ 2) t := by
@@ -153,7 +153,7 @@ theorem surfaceFlow_poisson_defect_hasDerivAt (hdim : Module.finrank ℝ E = 2)
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem surfaceFlow_poisson_of_ode (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hTst : T ≤ flowExtinctionTime S) (u : ℝ → C^∞⟮I, M; ℝ⟯)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hd : ∀ t ∈ Ioo 0 T, ∀ y, HasDerivAt (fun s => u s y)
@@ -187,7 +187,7 @@ theorem surfaceFlow_poisson_of_ode (hdim : Module.finrank ℝ E = 2)
   exact sub_eq_zero.mp hz
 
 def surfaceFlowOdePotential
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (F₀ : C^∞⟮I, M; ℝ⟯) (t₀ t : ℝ) (x : M) : ℝ :=
   (flowExtinctionTime S - t₀) / (flowExtinctionTime S - t) *
     (F₀ x + ∫ s in t₀..t,
@@ -195,7 +195,7 @@ def surfaceFlowOdePotential
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem surfaceFlowOdePotential_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hTst : T ≤ flowExtinctionTime S) (F₀ : C^∞⟮I, M; ℝ⟯) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => surfaceFlowOdePotential S F₀ t₀ q.1 q.2) (Ioo 0 T ×ˢ univ) := by
@@ -222,7 +222,7 @@ theorem surfaceFlowOdePotential_contMDiffOn
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem surfaceFlowOdePotential_hasDerivAt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hTst : T ≤ flowExtinctionTime S) (F₀ : C^∞⟮I, M; ℝ⟯) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T)
     {t : ℝ} (ht : t ∈ Ioo 0 T) (x : M) :
     HasDerivAt (fun s => surfaceFlowOdePotential S F₀ t₀ s x)
@@ -263,7 +263,7 @@ theorem surfaceFlowOdePotential_hasDerivAt
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem surfaceFlowOdePotential_self
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hTst : T ≤ flowExtinctionTime S) (F₀ : C^∞⟮I, M; ℝ⟯) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) (x : M) :
     surfaceFlowOdePotential S F₀ t₀ t₀ x = F₀ x := by
   have hne₀ : flowExtinctionTime S - t₀ ≠ 0 := (sub_pos.mpr (ht₀.2.trans_le hTst)).ne'
@@ -271,7 +271,7 @@ theorem surfaceFlowOdePotential_self
     one_mul]
 
 theorem surfaceFlow_exists_ode_potential (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∃ F : ℝ → C^∞⟮I, M; ℝ⟯,
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => F q.1 q.2) (Ioo 0 T ×ˢ univ) ∧
@@ -316,7 +316,7 @@ theorem surfaceFlow_exists_ode_potential (hdim : Module.finrank ℝ E = 2)
   exact ⟨F, hFj, hFd, surfaceFlow_poisson_of_ode hdim S hS hTst F hFj hFd ht₀ h₀⟩
 
 theorem surfaceFlow_exists_potential_family (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∃ f : ℝ → C^∞⟮I, M; ℝ⟯,
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)

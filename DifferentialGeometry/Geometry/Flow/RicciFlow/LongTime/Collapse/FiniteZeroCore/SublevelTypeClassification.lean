@@ -12,17 +12,14 @@ noncomputable section
 open Set Filter Bundle Metric Function Manifold
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -36,7 +33,7 @@ theorem zero_sublevel_types_of_carrier
     {ρ : M → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {N C : M → Type}
     [∀ b, MetricSpace (N b)] [∀ b, ChartedSpace E3 (N b)] [∀ b, IsManifold I3 ∞ (N b)]
     [∀ b, MetricSpace (C b)] {o : ∀ b, C b} {δ ε e T V : ℝ}
-    (Z : ZeroModelFamily I3 M gM ρ hρ β N C o δ ε e T V) {K : ℕ} (hK : 3 ≤ K)
+    (Z : Collapse.ZeroModelFamily I3 M gM ρ hρ β N C o δ ε e T V) {K : ℕ} (hK : 3 ≤ K)
     (u : ∀ b, N b → ℝ) (hprop : ∀ b, ProperSpace (N b))
     (hcases : ∀ b, (CompactSpace (N b) ∧ (∀ y, u b y = 0) ∧
           ∃ G' : ContMDiffRiemannianMetric I3 ((K - 1 : ℕ) : ℕ∞ω) E3
@@ -77,11 +74,11 @@ theorem zero_sublevel_types_of_carrier
         {x | (Z.zero c hc).radial x ≤ a} ⊆ Ψ.source ∧
           Ψ '' {x | (Z.zero c hc).radial x ≤ a} = {y | u (Z.zero c hc).model y ≤ T₀}) :
     ∀ c (hc : c ∈ Z.centres), ∀ a ∈ Icc (1 / 5 : ℝ) 2,
-      CompactModelSublevel oM (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
-      PointSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
-      CircleSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
-      ProjectiveSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
-      KleinSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} := by
+      Collapse.CompactModelSublevel oM (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
+      Collapse.PointSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
+      Collapse.CircleSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
+      Collapse.ProjectiveSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
+      Collapse.KleinSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} := by
   intro c hc ρ' hρ'
   obtain ⟨T₀, hT₀, Ψ, hΨs, hΨi⟩ := hcore c hc ρ' hρ'
   have hpN := hprop (Z.zero c hc).model
@@ -173,4 +170,4 @@ theorem zero_sublevel_types_of_carrier
       exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀,
         hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore

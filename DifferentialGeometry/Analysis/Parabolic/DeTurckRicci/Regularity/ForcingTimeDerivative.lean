@@ -13,17 +13,14 @@ import all Mathlib.Order.Notation
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -41,9 +38,9 @@ omit [BoundarylessManifold I M] in
 theorem permode_sum_hasderivat
     (g_bg : SmoothRiemannianMetric I M) (a : ℕ) {T : ℝ}
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
-    (u₂ : ℝ → TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2))
-    (u₁ : ℝ → TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
-    (hderiv_ae : (u.deriv : ℝ → TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ))
+    (u₂ : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2))
+    (u₁ : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
+    (hderiv_ae : (u.deriv : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ))
         =ᵐ[timeMeasure T]
       (fun s => scaleLaplacianFun (I := I) (M := M) (u₂ s) +
         deTurckGeometricN (I := I) g_bg a (u₁ s)))
@@ -51,7 +48,7 @@ theorem permode_sum_hasderivat
       (fun s => scaleLaplacianFun (I := I) (M := M) (u₂ s) +
         deTurckGeometricN (I := I) g_bg a (u₁ s)) (Set.Ioo (0 : ℝ) T)) :
     ∀ s ∈ Set.Ioo (0 : ℝ) T,
-      HasDerivAt (fun r => (timeH1.toFun u r : TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ)))
+      HasDerivAt (fun r => (timeH1.toFun u r : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ)))
         (scaleLaplacianFun (I := I) (M := M) (u₂ s) +
           deTurckGeometricN (I := I) g_bg a (u₁ s)) s := by
   intro s hs

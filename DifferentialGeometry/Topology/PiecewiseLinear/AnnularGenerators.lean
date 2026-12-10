@@ -19,7 +19,7 @@ theorem IsLocallyFiniteRegularNeighborhoodOf.carriesFundamentalGroupOnto
     {n : ℕ} {X : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) X] {N J U : Set X}
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := n) N J U) :
-    CarriesFundamentalGroupOnto J N := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J N := by
   have hJN : J ⊆ N := subset_interior_iff_mem_nhdsSet.mpr hN.mem_nhdsSet |>.trans
     interior_subset
   let r := hN.strongDeformationRetract
@@ -42,9 +42,9 @@ theorem IsLocallyFiniteRegularNeighborhoodOf.carriesFundamentalGroupOnto
 private theorem annulus_level_carries_of_core
     {X : Type*} [TopologicalSpace X] {A J T : Set X}
     (φ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1) ≃ₜ A)
-    (hJT : CarriesFundamentalGroupOnto J T) (hJ : J.Nonempty)
+    (hJT : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T) (hJ : J.Nonempty)
     (hJA : J ⊆ A) (hAT : A ⊆ T) (t : Icc (0 : ℝ) 1) :
-    CarriesFundamentalGroupOnto (range fun x => ((φ (x, t) : A) : X)) T := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (range fun x => ((φ (x, t) : A) : X)) T := by
   let C := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) := by
     rw [← Module.finrank_eq_rank']
@@ -60,7 +60,7 @@ private theorem annulus_level_carries_of_core
   let g : C(C, A) := ⟨fun x => φ (x, t),
     φ.continuous.comp (continuous_id.prodMk continuous_const)⟩
   let H : A ≃ₕ C := φ.symm.toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex C (convex_Icc 0 1) t)
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex C (convex_Icc 0 1) t)
   have hleft : Function.LeftInverse H g := fun x => congrArg Prod.fst (φ.symm_apply_apply _)
   obtain ⟨j, hj⟩ := hJ
   have hfa : Function.Surjective (FundamentalGroup.map (f.comp a) ⟨j, hj⟩) :=
@@ -83,9 +83,9 @@ private theorem annulus_level_carries_of_core
 
 theorem IsAnnulusOn.boundaries_carry_of_core
     {X : Type*} [TopologicalSpace X] {A A₀ A₁ J T : Set X}
-    (hann : IsAnnulusOn A A₀ A₁) (hJT : CarriesFundamentalGroupOnto J T)
+    (hann : IsAnnulusOn A A₀ A₁) (hJT : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T)
     (hJ : J.Nonempty) (hJA : J ⊆ A) (hAT : A ⊆ T) :
-    CarriesFundamentalGroupOnto A₀ T ∧ CarriesFundamentalGroupOnto A₁ T := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₀ T ∧ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₁ T := by
   obtain ⟨φ, h₀, h₁⟩ := hann
   have heq (t : Icc (0 : ℝ) 1) :
       Subtype.val '' (φ '' {p | (p.2 : ℝ) = t}) =

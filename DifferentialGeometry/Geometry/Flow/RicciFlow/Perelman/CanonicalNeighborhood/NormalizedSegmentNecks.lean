@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +14,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -29,10 +28,10 @@ theorem exists_strongNeck_near_long_minimizing_segment (kappa B : ℝ)
         eps ≤ epsStar → ∀ i : ℕ, ∀ t ∈ Icc (-X.depth i) 0,
           ∀ (γ : ℝ → (X.term i).M) (a b tau : ℝ) (x : (X.term i).M),
             (∀ s ∈ Icc a b, ∀ r ∈ Icc a b,
-              Geometry.Metric.metricDistance ((X.term i).S.metric t) (γ s) (γ r) = |s - r|) →
+              DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric t) (γ s) (γ r) = |s - r|) →
             2 ≤ (X.term i).S.scalar t x →
             Real.sqrt ((X.term i).S.scalar t x) *
-              Geometry.Metric.metricDistance ((X.term i).S.metric t) x (γ tau) ≤ B →
+              DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric t) x (γ tau) ≤ B →
             A ≤ Real.sqrt ((X.term i).S.scalar t x) * (tau - a) →
             A ≤ Real.sqrt ((X.term i).S.scalar t x) * (b - tau) →
             Nonempty (StrongNeck (X.term i).S (X.interval i) (2 * alpha) x t) := by
@@ -70,7 +69,7 @@ theorem exists_strongNeck_near_long_minimizing_segment (kappa B : ℝ)
     rw [← hsegment s hs r hr]
     exact (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top _ _ _)).symm
   · have hdistCenter : riemannianEDistOf ((X.term i).S.metric t) x (γ tau) =
-        ENNReal.ofReal (Geometry.Metric.metricDistance ((X.term i).S.metric t) x (γ tau)) :=
+        ENNReal.ofReal (DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric t) x (γ tau)) :=
       (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top _ _ _)).symm
     rw [hdistCenter, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
     exact ENNReal.ofReal_le_ofReal hnear
@@ -84,7 +83,7 @@ theorem exists_strongNeck_of_long_minimizing_segment (kappa : ℝ)
         eps ≤ epsStar → ∀ i : ℕ, ∀ t ∈ Icc (-X.depth i) 0,
           ∀ (γ : ℝ → (X.term i).M) (a b tau : ℝ),
             (∀ s ∈ Icc a b, ∀ r ∈ Icc a b,
-              Geometry.Metric.metricDistance ((X.term i).S.metric t) (γ s) (γ r) = |s - r|) →
+              DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric t) (γ s) (γ r) = |s - r|) →
             2 ≤ (X.term i).S.scalar t (γ tau) →
             A ≤ Real.sqrt ((X.term i).S.scalar t (γ tau)) * (tau - a) →
             A ≤ Real.sqrt ((X.term i).S.scalar t (γ tau)) * (b - tau) →
@@ -94,7 +93,7 @@ theorem exists_strongNeck_of_long_minimizing_segment (kappa : ℝ)
   refine ⟨A, epsStar, hA, hepsStar, ?_⟩
   intro eps sigma Phi X heps i t ht γ a b tau hsegment hQ hleft hright
   apply hneck eps sigma Phi X heps i t ht γ a b tau (γ tau) hsegment hQ _ hleft hright
-  simp only [Geometry.Metric.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero, le_refl]
+  simp only [DifferentialGeometry.Geometry.Neck.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero, le_refl]
 
 theorem exists_eventually_strongNeck_near_minimizing_segment_limits (kappa : ℝ)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
@@ -104,9 +103,9 @@ theorem exists_eventually_strongNeck_near_minimizing_segment_limits (kappa : ℝ
           (x : ∀ n, (X.term (f n)).M) (ell : ℕ → ℝ) (rho tau R : ℝ),
           Tendsto ell atTop (𝓝 rho) → 0 < tau → tau < rho → 2 < R →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
+            DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
           Tendsto (fun n => (X.term (f n)).S.scalar 0 (x n)) atTop (𝓝 R) →
-          Tendsto (fun n => Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0)
+          Tendsto (fun n => DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0)
             (x n) (γ n tau)) atTop (𝓝 0) →
           A ^ 2 < R * tau ^ 2 → A ^ 2 < R * (rho - tau) ^ 2 →
           ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (X.interval (f n)) (2 * alpha) (x n) 0) := by
@@ -125,7 +124,7 @@ theorem exists_eventually_strongNeck_near_minimizing_segment_limits (kappa : ℝ
   have hright_lim := hsqrt.mul (hell.sub_const tau)
   have hnear_lim : Tendsto (fun n =>
       Real.sqrt ((X.term (f n)).S.scalar 0 (x n)) *
-        Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (x n) (γ n tau))
+        DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0) (x n) (γ n tau))
       atTop (𝓝 0) := by simpa only [Function.comp_def, mul_zero] using hsqrt.mul hnear
   filter_upwards [hnear_lim.eventually (gt_mem_nhds zero_lt_one), hscalar.eventually (eventually_gt_nhds hR),
     hleft_lim.eventually (eventually_gt_nhds hleft'),
@@ -144,7 +143,7 @@ theorem exists_eventually_strongNeck_of_minimizing_segment_limits (kappa : ℝ)
           (ell : ℕ → ℝ) (rho tau R : ℝ),
           Tendsto ell atTop (𝓝 rho) → 0 < tau → tau < rho → 2 < R →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
+            DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
           Tendsto (fun n => (X.term (f n)).S.scalar 0 (γ n tau)) atTop (𝓝 R) →
           A ^ 2 < R * tau ^ 2 → A ^ 2 < R * (rho - tau) ^ 2 →
           ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (X.interval (f n)) (2 * alpha) (γ n tau) 0) := by
@@ -154,7 +153,7 @@ theorem exists_eventually_strongNeck_of_minimizing_segment_limits (kappa : ℝ)
   intro eps sigma Phi X heps f γ ell rho tau R hell htau htr hR hsegment hscalar hleft hright
   apply hneck eps sigma Phi X heps f γ (fun n => γ n tau) ell rho tau R
     hell htau htr hR hsegment hscalar _ hleft hright
-  simpa only [Geometry.Metric.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero] using
+  simpa only [DifferentialGeometry.Geometry.Neck.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero] using
     (tendsto_const_nhds (x := (0 : ℝ)))
 
 theorem exists_eventually_strongNeck_near_scalar_blowup_endpoint (kappa : ℝ)
@@ -165,7 +164,7 @@ theorem exists_eventually_strongNeck_near_scalar_blowup_endpoint (kappa : ℝ)
           (ell : ℕ → ℝ) (rho : ℝ), 0 < rho → Tendsto ell atTop (𝓝 rho) →
           ∀ R : Ico 0 rho → ℝ,
             (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-              Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
+              DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
             (∀ tau : Ico 0 rho,
               Tendsto (fun n => (X.term (f n)).S.scalar 0 (γ n tau)) atTop (𝓝 (R tau))) →
             Tendsto R (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop →
@@ -193,7 +192,6 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 section PointedSegmentNecks
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -202,13 +200,13 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_limits
     (kappa : ℝ) {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
@@ -218,11 +216,11 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
           (ell : ℕ → ℝ) (rho tau : ℝ),
           Tendsto ell atTop (𝓝 rho) → 0 < tau → tau < rho →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
-          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
-            (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
-            (C : MetricConvergenceData maps),
-            (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
+            DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
+          ∀ (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel))
+            (maps : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
+            (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData maps),
+            (∀ n, C.domain n = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData maps n) →
             ∀ x : L.M, 2 < metricScalarAt L.metric x →
               (∀ᶠ n in atTop, γ n tau ∈ maps.target n) →
               Tendsto (fun n => (maps.partialDiffeomorph n).symm (γ n tau)) atTop (𝓝 x) →
@@ -241,14 +239,14 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
   have hdist := by
     refine maps.tendsto_edist_map_zero ?_ hconv
     intro K hK D hD
-    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
       C hreference K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro y hy v
     have hh := (abs_le.mp ((hN n hn).2 y hy v)).2
     change (((X.atTime 0).obj (f n)).metric.inner (maps.partialDiffeomorph n y))
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) y v)
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) y v)
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
         (D ^ 2 - 1) * L.metric.inner y v v at hh
     linarith only [hh]
   have hsource : Tendsto (fun n => riemannianEDistOf ((X.term (f n)).S.metric 0)
@@ -261,11 +259,11 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
       ((maps.partialDiffeomorph n).symm (γ n tau))) = _
     rw [hinv]
     rfl
-  have hnear : Tendsto (fun n => Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0)
+  have hnear : Tendsto (fun n => DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0)
       (maps.partialDiffeomorph n x) (γ n tau)) atTop (𝓝 0) := by
-    simpa only [Geometry.Metric.metricDistance, Function.comp_def, ENNReal.toReal_zero] using
+    simpa only [DifferentialGeometry.Geometry.Neck.metricDistance, Function.comp_def, ENNReal.toReal_zero] using
       (ENNReal.tendsto_toReal (by simp : (0 : ℝ≥0∞) ≠ ⊤)).comp hsource
-  have hscalar := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
+  have hscalar := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
   exact hneck eps sigma Phi X heps f γ (fun n => maps.partialDiffeomorph n x)
     ell rho tau (metricScalarAt L.metric x) hell htau htr hR hsegment hscalar hnear hleft hright
 
@@ -276,11 +274,11 @@ theorem exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoi
         eps ≤ epsStar → ∀ (f : ℕ → ℕ) (γ : ∀ n, ℝ → (X.term (f n)).M)
           (ell : ℕ → ℝ) (rho : ℝ), 0 < rho → Tendsto ell atTop (𝓝 rho) →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
-          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
-            (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
-            (C : MetricConvergenceData maps),
-            (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
+            DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
+          ∀ (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel))
+            (maps : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
+            (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData maps),
+            (∀ n, C.domain n = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData maps n) →
             ∀ g : Ico 0 rho → L.M,
               (∀ tau : Ico 0 rho, ∀ᶠ n in atTop, γ n tau ∈ maps.target n) →
               (∀ tau : Ico 0 rho,

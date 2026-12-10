@@ -15,9 +15,9 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
@@ -38,8 +38,8 @@ instance : CompactSpace TorusSyn := inferInstanceAs (CompactSpace Topology.Torus
 instance : ConnectedSpace TorusSyn := inferInstanceAs (ConnectedSpace Topology.Torus)
 instance : SigmaCompactSpace TorusSyn := inferInstanceAs (SigmaCompactSpace Topology.Torus)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_flat_cover_torus (C : HyperbolicCusp) :
     ∃ cov : E2 → Topology.Torus, IsLocalDiffeomorph 𝓘(ℝ, E2) torusModel ∞ cov ∧ IsCoveringMap cov ∧
       Function.Surjective cov ∧
@@ -58,8 +58,8 @@ theorem exists_flat_cover_torus (C : HyperbolicCusp) :
   let : CompleteSpace TorusSyn := (RiemannianMetricComplete.of_compact h).complete
   have hEg : IsMetricNorm (I := torusModel) (M := TorusSyn) h := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := torusModel) h z v
-  exact DifferentialGeometry.Geometry.Riemannian.Exponential.exists_flat_cover_metric
+  exact DifferentialGeometry.Geometry.Exponential.Flat.exists_flat_cover_metric
     (I := torusModel) (M := TorusSyn) (n := 2)
     (by simp) h hEg (HyperbolicCusp.torus_riemannOp_eq_zero C)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

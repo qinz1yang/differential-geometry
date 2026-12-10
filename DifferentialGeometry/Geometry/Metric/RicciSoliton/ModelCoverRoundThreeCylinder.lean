@@ -57,7 +57,7 @@ namespace DifferentialGeometry.Geometry
 section NormalizedShrinkerMass
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ENNReal
 
 local notation "CylI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
@@ -122,7 +122,7 @@ theorem normalizedShrinkerMass_roundThreeCylinderShrinker :
   rw [lintegral_congr (fun x => by rw [roundTwoSphereShrinkerPotential_apply]),
     lintegral_const, riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq,
     lintegral_congr (fun t => by rw [gaussianPotential_apply, Real.norm_eq_abs, sq_abs]),
-    lintegral_exp_neg_sq_div_four]
+    Analysis.Integration.Measure.lintegral_exp_neg_sq_div_four]
   rw [show Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 by
     simp [Module.finrank_prod]]
   rw [← ENNReal.ofReal_mul (Real.exp_nonneg (-1)),
@@ -261,7 +261,7 @@ theorem exists_coveringDeckGroup_apply_eq_of_solitonModelCovering_roundThreeCyli
       roundThreeCylinderShrinkerMetric.inner z u v := by
     simpa only [← roundThreeCylinderShrinkerMetric_eq_product] using hΦmetric
   have hcomp : p ∘ Φ = p := by
-    apply Riemannian.localIso_rigid roundThreeCylinderShrinkerMetric g
+    apply Geodesic.Naturality.LocalIsometry.localIso_rigid roundThreeCylinderShrinkerMetric g
       (isLocalDiffeomorph_comp hp Φ.isLocalDiffeomorph) hp (p := x)
     · intro z u v
       rw [mfderiv_comp_apply z (hp.contMDiff.mdifferentiableAt (by simp))

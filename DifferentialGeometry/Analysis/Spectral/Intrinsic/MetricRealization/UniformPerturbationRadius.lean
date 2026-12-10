@@ -22,17 +22,13 @@ section
 
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 open Bundle Manifold MeasureTheory Set Filter
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
+open DifferentialGeometry.Geometry.Metric.Perturbation
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,23 +52,23 @@ theorem exists_uniform_metricPerturbationRadius_of_curvatureAction
       ∀ (T : SmoothCcTensor g 0 2) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g 0 2 x (T.toSection x) ≤
           Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ g : SmoothRiemannianMetric I M,
       MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
       (∀ a ≤ 3, MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
       ∀ T : SmoothCcTensor g 0 2,
         ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) T‖ ≤ ρ →
-          gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) (1 / 3) := by
+          gFibreOpBound (I := I) (M := M) g (Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) (1 / 3) := by
   refine ⟨actionRealizationRadius Cpt K (Module.finrank ℝ E),
     actionRealizationRadius_pos hCpt K (Module.finrank ℝ E), ?_⟩
   intro g hEq hjet T hT
   have hsmall := realize_at_action (I := I) (M := M) hDim g
     (hact g hEq hjet) hCpt (hmorrey g hEq hjet) T hT
   exact metricCauchySchwarzBound_mono (I := I) (M := M) g
-    (ccTensorBilinSymm (I := I) g T)
+    (Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T)
     (de_turck_remainder_contraction_threshold_le_third_of_ne_zero
       (Module.finrank ℝ E)) hsmall
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization
 
 end

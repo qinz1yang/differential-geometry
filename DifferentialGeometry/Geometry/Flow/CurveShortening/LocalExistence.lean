@@ -14,9 +14,9 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ContinuousFreeLoop)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ContinuousFreeLoop)
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -72,7 +72,7 @@ theorem parabolic_gauge_velocity [I.Boundaryless] (g : ℝ → SmoothRiemannianM
     (c.smooth_slice hc ht).of_le (by norm_num)
   have himm : ∀ x : ℝ, mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => c.lift y t) x 1 ≠ 0 :=
     fun x => hi x t ht
-  have h := DifferentialGeometry.Geometry.Riemannian.Geodesic.acceleration_eq_curvatureVector_add_tangent
+  have h := DifferentialGeometry.Geometry.Geodesic.acceleration_eq_curvatureVector_add_tangent
     (g t) hγ himm x
   rw [show c.speed g x t ^ (-2 : ℤ) = (c.speed g x t)⁻¹ ^ 2 by
     rw [zpow_neg, zpow_ofNat, pow_two, mul_inv]
@@ -82,14 +82,14 @@ theorem parabolic_gauge_velocity [I.Boundaryless] (g : ℝ → SmoothRiemannianM
       CurveMap.Ds, CurveMap.unitTangent, DifferentialGeometry.Geometry.curveSpeed,
       DifferentialGeometry.Geometry.curveCurvature] <;> rfl
 
-@[instance_reducible] def smoothImmersionTopology {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+@[instance_reducible] def smoothImmersionTopology {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     TopologicalSpace (SmoothImmersion (I := I) (M := M)) :=
   TopologicalSpace.generateFrom {U | ∃ c : SmoothImmersion (I := I) (M := M),
     ∃ m : ℕ, ∃ ε : ℝ, 0 < ε ∧ U = {d | ∀ x ∈ Icc (0 : ℝ) 1,
       ‖iteratedDeriv m (fun y : ℝ => e.map (d.map (y : AddCircle (1 : ℝ)))) x -
         iteratedDeriv m (fun y : ℝ => e.map (c.map (y : AddCircle (1 : ℝ)))) x‖ < ε}}
 
-@[instance_reducible] def smoothCylinderTopology {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+@[instance_reducible] def smoothCylinderTopology {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (J : Set ℝ) : TopologicalSpace (CurveMap M) :=
   TopologicalSpace.generateFrom {U | ∃ c : CurveMap M, ∃ m : ℕ, ∃ ε : ℝ,
     0 < ε ∧ U = {d | ∃ ρ : ℝ, ρ < ε ∧ ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ J,
@@ -100,7 +100,7 @@ theorem parabolic_gauge_velocity [I.Boundaryless] (g : ℝ → SmoothRiemannianM
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem smoothCylinderJets_eq_of_eqOn {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {c d : CurveMap M} {J : Set ℝ} (h : ∀ z t, t ∈ J → c z t = d z t)
     (m : ℕ) (p : ℝ × ℝ) (hp : p ∈ univ ×ˢ J) :
     iteratedFDerivWithin ℝ m (fun q : ℝ × ℝ => e.map (c.lift q.1 q.2)) (univ ×ˢ J) p =
@@ -111,7 +111,7 @@ theorem smoothCylinderJets_eq_of_eqOn {N : ℕ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem smoothCylinderTopology_induced_eq_of_eqOn {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} {J : Set ℝ} (f g : P → CurveMap M)
     (h : ∀ p z t, t ∈ J → f p z t = g p z t) :
     TopologicalSpace.induced f (smoothCylinderTopology e J) =
@@ -138,16 +138,16 @@ theorem smoothCylinderTopology_induced_eq_of_eqOn {N : ℕ}
       hbound q hq
 
 @[instance_reducible]
-def immersionJetFamily (p : Σ N : ℕ, Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+def immersionJetFamily (p : Σ N : ℕ, DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     TopologicalSpace (SmoothImmersion (I := I) (M := M)) :=
   smoothImmersionTopology p.2
 
 @[instance_reducible]
 def immersionJetTopology : TopologicalSpace (SmoothImmersion (I := I) (M := M)) :=
-  ⨅ (p : Σ N : ℕ, Width.SmoothLoopEmbedding (I := I) (Q := M) N), immersionJetFamily p
+  ⨅ (p : Σ N : ℕ, DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N), immersionJetFamily p
 
 def immersionJetTopologyIntrinsic : Prop :=
-  ∀ (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
+  ∀ (N : ℕ) (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
     smoothImmersionTopology e = immersionJetTopology (I := I) (M := M)
 
 
@@ -160,7 +160,7 @@ theorem immersionJetTopologyIntrinsic_of_isEmpty [IsEmpty M] :
   exact Subsingleton.elim _ _
 
 @[instance_reducible]
-def cylinderJetFamily (s u : ℝ) (p : Σ N : ℕ, Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+def cylinderJetFamily (s u : ℝ) (p : Σ N : ℕ, DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     TopologicalSpace {c : CurveMap M // c.SmoothOn (I := I) (Icc s u)} :=
   TopologicalSpace.induced
     (fun c : {c : CurveMap M // c.SmoothOn (I := I) (Icc s u)} => c.1)
@@ -169,10 +169,10 @@ def cylinderJetFamily (s u : ℝ) (p : Σ N : ℕ, Width.SmoothLoopEmbedding (I 
 @[instance_reducible]
 def cylinderJetTopology (s u : ℝ) :
     TopologicalSpace {c : CurveMap M // c.SmoothOn (I := I) (Icc s u)} :=
-  ⨅ (p : Σ N : ℕ, Width.SmoothLoopEmbedding (I := I) (Q := M) N), cylinderJetFamily s u p
+  ⨅ (p : Σ N : ℕ, DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N), cylinderJetFamily s u p
 
 def cylinderJetTopologyIntrinsic : Prop :=
-  ∀ (N : ℕ) (s u : ℝ), s < u → ∀ (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
+  ∀ (N : ℕ) (s u : ℝ), s < u → ∀ (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
     TopologicalSpace.induced
       (fun c : {c : CurveMap M // c.SmoothOn (I := I) (Icc s u)} => c.1)
       (smoothCylinderTopology e (Icc s u)) =
@@ -192,30 +192,30 @@ def continuousFreeLoopOfImmersion (d : SmoothImmersion (I := I) (M := M)) :
         exact hcont.isOpen_preimage s hs)⟩⟩
 
 def regularLoopOfImmersion (d : SmoothImmersion (I := I) (M := M)) :
-    Width.RegularLoop I M where
+    DifferentialGeometry.Topology.LoopSpace.RegularLoop I M where
   toContinuousLoop := continuousFreeLoopOfImmersion d
   contMDiff_lift := fun x => (d.smooth x).of_le (m := 1) (by
     change ((1 : ℕ∞) : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω)
     exact WithTop.coe_le_coe.mpr le_top)
 
 def immersionContinuityIntoRegularLoops : Prop :=
-  ∀ (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
-    @Continuous (SmoothImmersion (I := I) (M := M)) (Width.RegularLoop I M)
-      (smoothImmersionTopology e) (Width.regularLoopTopologicalSpace (I := I) (Q := M))
+  ∀ (N : ℕ) (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
+    @Continuous (SmoothImmersion (I := I) (M := M)) (DifferentialGeometry.Topology.LoopSpace.RegularLoop I M)
+      (smoothImmersionTopology e) (DifferentialGeometry.Topology.LoopSpace.regularLoopTopologicalSpace (I := I) (Q := M))
       (regularLoopOfImmersion (I := I) (M := M))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem smoothImmersionTopology_independent {N N' : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (e' : Width.SmoothLoopEmbedding (I := I) (Q := M) N')
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e' : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N')
     (h : immersionJetTopologyIntrinsic (I := I) (M := M)) :
     smoothImmersionTopology e = smoothImmersionTopology e' :=
   (h N e).trans (h N' e').symm
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem smoothCylinderTopology_independent {N N' : ℕ} {s u : ℝ} (hsu : s < u)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (e' : Width.SmoothLoopEmbedding (I := I) (Q := M) N')
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e' : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N')
     (h : cylinderJetTopologyIntrinsic (I := I) (M := M)) :
     TopologicalSpace.induced
       (fun c : {c : CurveMap M // c.SmoothOn (I := I) (Icc s u)} => c.1)
@@ -227,23 +227,23 @@ theorem smoothCylinderTopology_independent {N N' : ℕ} {s u : ℝ} (hsu : s < u
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem smooth_immersion_regular_family {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P]
     (initial : P → SmoothImmersion (I := I) (M := M))
     (hinit : @Continuous P _ inferInstance (smoothImmersionTopology e) initial)
     (h : immersionContinuityIntoRegularLoops (I := I) (M := M)) :
-    ∃ loops : C(P, Width.RegularLoop I M), ∀ p z, loops p z = (initial p).map z :=
+    ∃ loops : C(P, DifferentialGeometry.Topology.LoopSpace.RegularLoop I M), ∀ p z, loops p z = (initial p).map z :=
   ⟨⟨fun p => regularLoopOfImmersion (initial p),
-      @Continuous.comp P (SmoothImmersion (I := I) (M := M)) (Width.RegularLoop I M)
+      @Continuous.comp P (SmoothImmersion (I := I) (M := M)) (DifferentialGeometry.Topology.LoopSpace.RegularLoop I M)
         inferInstance (smoothImmersionTopology e)
-        (Width.regularLoopTopologicalSpace (I := I) (Q := M))
+        (DifferentialGeometry.Topology.LoopSpace.regularLoopTopologicalSpace (I := I) (Q := M))
         initial (regularLoopOfImmersion (I := I) (M := M)) (h N e) hinit⟩,
     fun _ _ => rfl⟩
 
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M] [nonemptyM : Nonempty M]
   [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 def curveShorteningLocalExistence (B : SmoothMetricWindow (I := I) (M := M) D a b) : Prop :=
   ∀ t₀ ∈ Ico a b, ∀ c₀ : SmoothImmersion (I := I) (M := M),
@@ -261,7 +261,7 @@ def curveShorteningLocalUniqueness (B : SmoothMetricWindow (I := I) (M := M) D a
 def curveShorteningLocalUniformDependence
     (B : SmoothMetricWindow (I := I) (M := M) D a b) : Prop :=
   ∀ (t₀ : {t : ℝ // t ∈ Ico a b}) (c₀ : SmoothImmersion (I := I) (M := M))
-    (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
+    (N : ℕ) (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
     letI : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
     ∃ τ > 0, ∃ U : Set ({t : ℝ // t ∈ Ico a b} × SmoothImmersion (I := I) (M := M)),
       IsOpen U ∧ (t₀, c₀) ∈ U ∧
@@ -344,7 +344,7 @@ theorem local_solution_unique (B : SmoothMetricWindow (I := I) (M := M) D a b)
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem local_solution_starting_time_uniform
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (t₀ : {t : ℝ // t ∈ Ico a b}) (c₀ : SmoothImmersion (I := I) (M := M))
     (h : curveShorteningLocalUniformDependence (I := I) (M := M) B) :
     letI : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
@@ -358,11 +358,11 @@ theorem local_solution_starting_time_uniform
           ∀ z, solutions p z 0 = p.1.2.map z :=
   h t₀ c₀ N e
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -370,7 +370,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem continuous_smoothCylinderTopology_of_continuousOn_jets
     {P : Type*} [TopologicalSpace P] {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {J : Set ℝ} (hJ : IsCompact J) {c : P → CurveMap M}
     (hjet : ∀ m : ℕ, ContinuousOn
       (fun q : P × ℝ × ℝ => iteratedFDerivWithin ℝ m
@@ -408,6 +408,6 @@ theorem continuous_smoothCylinderTopology_of_continuousOn_jets
     (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
     (fun q => ⟨mem_univ _, q.2.2⟩)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end

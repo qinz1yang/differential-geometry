@@ -86,10 +86,10 @@ end Disc
 
 section Soul
 
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -215,7 +215,7 @@ theorem noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist p x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   have hK : IsCompact (η ⁻¹' Icc (1 / 8 : ℝ) 3) :=
     isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
@@ -386,7 +386,7 @@ theorem soul_disc_sublevel_type {N : Type*} [TopologicalSpace N]
     (hWcO : Wc ⊆ (j : N → M) '' (O ∩ j.source)) (hpWc : j n ∉ Wc)
     {α Bd : ℝ}
     (hZB : ∀ x ∈ Wc, √(g.inner x (modelPushedField j Vf x) (modelPushedField j Vf x)) ≤ Bd)
-    (hdir : ∀ x ∈ Wc, ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+    (hdir : ∀ x ∈ Wc, ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
       g.inner x (modelPushedField j Vf x) u ≤ -α)
     (hmargin : ε * Bd < α)
     {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1) (hE : Module.finrank ℝ E = m + 1) :

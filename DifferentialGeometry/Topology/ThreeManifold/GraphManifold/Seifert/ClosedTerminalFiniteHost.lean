@@ -16,12 +16,12 @@ open Multiplicative
 open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap unitInterval
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem torusSection_circleLoop :
-    torusCoordinates.symm (Multiplicative.ofAdd ![1, 0]) =
+    DehnFilling.torusCoordinates.symm (Multiplicative.ofAdd ![1, 0]) =
       FundamentalGroup.map circleInc 1 (FundamentalGroup.fromPath ⟦circleLoop⟧) := by
-  apply torusCoordinates.injective
+  apply DehnFilling.torusCoordinates.injective
   apply Multiplicative.toAdd.injective
   rw [MulEquiv.apply_symm_apply, toAdd_ofAdd, toAdd_torusCoordinates_circleInc,
     circleInt_circleLoop, toAdd_ofAdd]
@@ -147,7 +147,7 @@ theorem closure_baseSlice_turnLoop (b : P.base.surface.Carrier)
 end ProductFibredPiece
 
 namespace SeifertBlock
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 theorem fibreClass_central_of_closed_three_cones (hclosed : d.ports = 0)
     (hcones : d.cones.length = 3) (p : B.presentation.components.piece (B.piece none))
@@ -177,7 +177,7 @@ theorem filledMarkedSection_eq_baseSlice
   rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h
   change _ = fundamentalGroupChangeBasepoint
     ((β.map B.product.closedTriangleBaseSlice.continuous).map B.productToCarrier.continuous)
-      (FundamentalGroup.map (B.filledBoundaryMap m) torusBase
+      (FundamentalGroup.map (B.filledBoundaryMap m) DehnFilling.torusBase
         (FundamentalGroup.map circleInc 1 (FundamentalGroup.fromPath ⟦circleLoop⟧))) at h
   rw [filledMarkedSectionClass, filledSectionClass, torusSection_circleLoop]
   exact h.symm
@@ -204,7 +204,7 @@ theorem closedFillingPortEquiv_apply (hclosed : d.ports = 0) (m : Fin d.fillingC
 
 def closedConeFillingEquiv (hclosed : d.ports = 0) (hcones : d.cones.length = 3) :
     Fin d.cones.length ≃ Fin d.fillingCount :=
-  finCongr (by simp only [SeifertData.fillingCount,
+  finCongr (by simp only [Seifert.Data.SeifertData.fillingCount,
     d.normals_eq_nil_of_closedTriangle hclosed hcones, List.length_nil, add_zero])
 
 theorem closedConeFillingEquiv_slope (hclosed : d.ports = 0)
@@ -213,7 +213,7 @@ theorem closedConeFillingEquiv_slope (hclosed : d.ports = 0)
       ((d.cones[c].1 : ℤ), d.cones[c].2) := by
   have heq : closedConeFillingEquiv (d := d) hclosed hcones c = Fin.castAdd d.normals.length c :=
     Fin.ext rfl
-  rw [heq, SeifertData.fillingSlope, Fin.append_left]
+  rw [heq, Seifert.Data.SeifertData.fillingSlope, Fin.append_left]
 
 def closedTriangleNativeConeEquiv (hclosed : d.ports = 0) (hcones : d.cones.length = 3) :
     Fin 3 ≃ Fin d.cones.length :=
@@ -255,4 +255,4 @@ theorem closure_baseSlice_fibreClass_of_closed_three_cones (hclosed : d.ports = 
   exact hs
 
 end SeifertBlock
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

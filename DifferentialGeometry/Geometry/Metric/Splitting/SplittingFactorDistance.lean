@@ -23,10 +23,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter Manifold WithLp MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -55,6 +55,6 @@ theorem real_splittingFactor_geometry [ConnectedSpace M]
       IsRiemannianManifold 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ)
         {x : M // (e x).fst = 0} :=
   ⟨completeSpace_splittingFactor e, connectedSpace_splittingFactor e,
-    zero_isRiemannianManifold_inducedMetric g hr hnorm e⟩
+    Comparison.Splitting.zero_isRiemannianManifold_inducedMetric g hr hnorm e⟩
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

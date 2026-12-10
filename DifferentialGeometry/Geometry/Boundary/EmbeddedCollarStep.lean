@@ -11,7 +11,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem exists_uniform_smooth_step_of_embedded_product_collar :
     ∃ C : ℝ, 0 < C ∧ ∀

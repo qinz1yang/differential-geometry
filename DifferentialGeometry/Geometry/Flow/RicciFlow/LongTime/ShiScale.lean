@@ -9,9 +9,9 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
@@ -34,7 +34,7 @@ section Scale
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
   [IsManifold (𝓡 3) ∞ X] [T2Space X]
 
-theorem nablaK_scaled (S' : SolutionFamily (I := 𝓡 3) (M := X))
+theorem nablaK_scaled (S' : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := X))
     {t : ℝ} (ht : 0 < t) (k : ℕ) (τ : ℝ) (y : X) :
     nablaKRm04NormSqIntrinsic (parabolicSolution (I := 𝓡 3) S' t t⁻¹ (inv_pos.2 ht)) k τ y =
       t ^ (2 + k) * nablaKRm04NormSqIntrinsic S' k (t + τ * t) y := by
@@ -43,15 +43,15 @@ theorem nablaK_scaled (S' : SolutionFamily (I := 𝓡 3) (M := X))
   unfold parabolicTime
   rw [div_inv_eq_mul]
 
-theorem nablaK_zero_eq (S' : SolutionFamily (I := 𝓡 3) (M := X))
+theorem nablaK_zero_eq (S' : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := X))
     (r : ℝ) (y : X) :
     nablaKRm04NormSqIntrinsic S' 0 r y = normSq0S (S'.metric r) y 4 (metricRm04 (S'.metric r) y) := by
   rw [← curvNormSq_eq]
-  unfold curvDerivNormSq
-  rw [curvCovDeriv_normSq_eq]
+  unfold CurvatureOperator.Derivatives.curvDerivNormSq
+  rw [CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq]
   rfl
 
-theorem rm_scaled_le (S' : SolutionFamily (I := 𝓡 3) (M := X))
+theorem rm_scaled_le (S' : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := X))
     {t η : ℝ} (ht : 0 < t) (hη : η ≤ 1)
     (hdef : ∀ r ∈ Icc t (2 * t), ∀ (y : X) (V : TangentSpace (𝓡 3) y),
       |2 * r * ricciTensor (S'.metric r) y V V + (S'.metric r).inner y V V| ≤
@@ -95,13 +95,13 @@ private theorem mul_pow_le_of_time_doubling
       mul_le_mul_of_nonneg_left hB
         (mul_nonneg hK (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) n))
 
-theorem ricTower_le_of_scaled (S' : SolutionFamily (I := 𝓡 3) (M := X))
+theorem ricTower_le_of_scaled (S' : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := X))
     {t : ℝ} (ht : 0 < t) (s : ℕ) (B : ℝ) (y : X)
     (hB : ∀ τ ∈ Icc (0 : ℝ) 1,
       nablaKRm04NormSqIntrinsic (parabolicSolution (I := 𝓡 3) S' t t⁻¹ (inv_pos.2 ht)) s τ y ≤ B)
     {r : ℝ} (hr : r ∈ Icc t (2 * t)) :
     normSq0S (S'.metric r) y (2 + s)
-        (ricCovTower (S'.metric r) (S'.metric r) s y) * r ^ (2 + s) ≤
+        (Bounds.ricCovTower (S'.metric r) (S'.metric r) s y) * r ^ (2 + s) ≤
       3 ^ (s + 4) * 2 ^ (2 + s) * B := by
   have hτ : (r - t) / t ∈ Icc (0 : ℝ) 1 :=
     ⟨div_nonneg (sub_nonneg.2 hr.1) ht.le, (div_le_one ht).2 (by linarith [hr.2])⟩
@@ -111,7 +111,7 @@ theorem ricTower_le_of_scaled (S' : SolutionFamily (I := 𝓡 3) (M := X))
   have h1 := hB _ hτ
   rw [nablaK_scaled S' ht s _ y, hrt] at h1
   have hric : normSq0S (S'.metric r) y (2 + s)
-      (ricCovTower (S'.metric r) (S'.metric r) s y) ≤
+      (Bounds.ricCovTower (S'.metric r) (S'.metric r) s y) ≤
       3 ^ (s + 4) * nablaKRm04NormSqIntrinsic S' s r y := by
     rw [(curvNormSq_eq S' s r y).symm]
     exact DifferentialGeometry.Geometry.Curvature.ricTower_normSq_le _ s y

@@ -75,45 +75,45 @@ universe u v
 theorem componentwisePositiveCurvatureOrSphereProduct_of_componentwiseRoundOrSphereProduct
     (D : ClosedOrientedManifold.{u} 3)
     (h : ∀ C : ConnectedComponents D.Carrier,
-      (∃ (S : SolutionFamily (I := ThreeModel) (M := (D.component C).Carrier))
+      (∃ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (D.component C).Carrier))
           (eps : ℝ) (x : (D.component C).Carrier) (t : ℝ),
         Nonempty (RoundComponent S eps x t Set.univ)) ∨
       isSphereTwoTimesCircleFactor (D.component C)) :
-    componentwisePositiveCurvatureOrSphereProduct D := by
+    Contract.componentwisePositiveCurvatureOrSphereProduct D := by
   intro C
   refine ⟨[D.component C], ?_, ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩⟩
   intro F hF
   rw [List.mem_singleton] at hF
   subst hF
   rcases h C with ⟨S, eps, x, t, ⟨R⟩⟩ | hs
-  · exact Or.inl (admitsConstantPositiveSectionalCurvature_of_roundComponent (D.component C) R)
+  · exact Or.inl (Perelman.CanonicalNeighborhood.admitsConstantPositiveSectionalCurvature_of_roundComponent (D.component C) R)
   · exact Or.inr hs
 
 theorem
     componentwiseStandardFactorOrProjectiveThreeSpaceSum_of_positive_space_form_or_product_or_sum
     (D : ClosedOrientedManifold.{u} 3)
     (h : ∀ C : ConnectedComponents D.Carrier,
-      admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := (D.component C).Carrier) ∨
+      admitsConstantPositiveSectionalCurvature (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (D.component C).Carrier) ∨
         isSphereTwoTimesCircleFactor (D.component C) ∨
         isProjectiveThreeSpaceConnectedSum (D.component C)) :
     D.componentwiseStandardFactorOrProjectiveThreeSpaceSum := by
   intro C
   rcases h C with hp | hs | hproj
-  · exact Or.inl (isStandardFactor_of_admitsConstantPositiveSectionalCurvature
+  · exact Or.inl (DifferentialGeometry.Geometry.Metric.isStandardFactor_of_admitsConstantPositiveSectionalCurvature
     (M := D.component C) hp)
   · exact Or.inl (isStandardFactor_of_isSphereTwoTimesCircleFactor hs)
   · exact Or.inr hproj
 
-theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseRoundOrSphereProduct
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseRoundOrSphereProduct
+    {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
     (h : ∀ C : ConnectedComponents E.discarded.Carrier,
-      (∃ (S : SolutionFamily (I := ThreeModel)
+      (∃ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
             (M := (E.discarded.toClosedOrientedManifold.component C).Carrier))
           (eps : ℝ) (x : (E.discarded.toClosedOrientedManifold.component C).Carrier) (t : ℝ),
         Nonempty (RoundComponent S eps x t Set.univ)) ∨
       isSphereTwoTimesCircleFactor (E.discarded.toClosedOrientedManifold.component C)) :
     E.poincareStandardDiscarded :=
-  MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveCurvatureOrSphereProduct
+  EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveCurvatureOrSphereProduct
     E
     (componentwisePositiveCurvatureOrSphereProduct_of_componentwiseRoundOrSphereProduct
       E.discarded.toClosedOrientedManifold h)
@@ -126,7 +126,7 @@ theorem isProjectiveThreeSpaceConnectedSum_of_orientedDiffeomorph
   h.elim fun ρ => ⟨e.trans ρ⟩
 
 theorem componentwisePositiveCurvatureOrSphereProduct_standardThreeSphereLift :
-    componentwisePositiveCurvatureOrSphereProduct
+    Contract.componentwisePositiveCurvatureOrSphereProduct
       standardThreeSphereLift.{u}.toClosedOrientedManifold :=
   fun C => ⟨[standardThreeSphereLift.{u}.toClosedOrientedManifold.component C], by
     intro F hF
@@ -140,7 +140,7 @@ theorem componentwisePositiveCurvatureOrSphereProduct_standardThreeSphereLift :
     ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩⟩
 
 theorem componentwisePositiveCurvatureOrSphereProduct_sphereTwoTimesCircleLift :
-    componentwisePositiveCurvatureOrSphereProduct
+    Contract.componentwisePositiveCurvatureOrSphereProduct
       sphereTwoTimesCircleLift.toClosedOrientedManifold :=
   fun C => ⟨[sphereTwoTimesCircleLift.toClosedOrientedManifold.component C], by
     intro F hF
@@ -183,7 +183,7 @@ universe u
 
 private theorem exists_isPoincareStandard_discarded_boundary_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
         (G : GeometricCutoffRecord H i parameters),
         (∀ j, G.delta j ≤ eps) →
         ∀ (C q0 q : ℝ) (Ctime : ℝ≥0), 0 ≤ C → 0 < q0 →
@@ -198,11 +198,11 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance :
             ∃ U : Set (H.stage i.castSucc).Carrier,
               (∀ y ∈ U, ∀ z ∈ U, (H.event i).incoming.flow.scalar t y ≤ C * (H.event i).incoming.flow.scalar t z) ∧
               (U = connectedComponent x ∨
-                ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore V) ∧ V ⊆ U ∧
+                ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V) ∧ V ⊆ U ∧
                   riemannianBallOf ((H.event i).incoming.flow.metric t) x
                     (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.metric t) x)) ⊆ interior V)) →
-          ∀ _ : SmoothCutCapCompletion (H.event i).transition,
-              ∀ (b : (H.event i).transition.trace.tubes.Boundary) (z : Sphere 2)
+          ∀ _ : ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition,
+              ∀ (b : (H.event i).transition.trace.tubes.Boundary) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
                 (d : (H.event i).discarded.Carrier),
                 (H.event i).transition.trace.presentation
                   ((H.event i).transition.trace.capping.coreInclusion
@@ -228,11 +228,11 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance :
   have ht₂ : t ∈ Ioo d₂ (H.time i.succ) :=
     ⟨((le_max_right _ _).trans (le_max_right _ _)).trans_lt htlow, htend⟩
   choose neck _ hmap using hneck t ht₀
-  let X := SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
+  let X := ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
   have hdx : X.presentation (X.capping.coreInclusion (X.tubes.coreBoundarySphere b sphereMark)) =
       Sum.inr d :=
     (congrArg (H.event i).transition.presentation
-      (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion (H.event i).transition hc _)).trans
+      (ThreeManifold.Surgery.ofSmoothCutCapTransition_coreInclusion (H.event i).transition hc _)).trans
         ((congrFun (H.event i).transition.presentation_eq _).trans hd)
   have hbq : (H.event i).transition.trace.tubes.coreBoundarySphere b sphereMark ∉
       (H.event i).transition.trace.retainedCore := by
@@ -269,7 +269,7 @@ universe u
 
 theorem exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
         (G : GeometricCutoffRecord H i parameters),
         (∀ j, G.delta j ≤ eps) →
         ∀ (C q0 q : ℝ) (Ctime : ℝ≥0), 0 ≤ C → 0 < q0 →
@@ -284,37 +284,37 @@ theorem exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods :
             ∃ U : Set (H.stage i.castSucc).Carrier,
               (∀ y ∈ U, ∀ z ∈ U, (H.event i).incoming.flow.scalar t y ≤ C * (H.event i).incoming.flow.scalar t z) ∧
               (U = connectedComponent x ∨
-                ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore V) ∧ V ⊆ U ∧
+                ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V) ∧ V ⊆ U ∧
                   riemannianBallOf ((H.event i).incoming.flow.metric t) x
                     (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.metric t) x)) ⊆ interior V)) →
           (∀ (c : ConnectedComponents (H.stage i.castSucc).Carrier) (t : ℝ), t ∈ Ioo (H.time i.castSucc) (H.time i.succ) →
             ∀ x : ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier, q < (H.event i).incoming.flow.scalar t x.val →
             ¬ Nonempty (Geometry.Neck.SpatialNeck (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) eps x) →
             Nonempty (Geometry.Neck.PositiveComponent (M := ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier) univ) ∨
-            admitsConstantPositiveSectionalCurvature (I := ThreeModel)
+            admitsConstantPositiveSectionalCurvature (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
               (M := ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier) ∨
             ∃ (K : Geometry.Neck.CompactDomain ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier) (v : ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier)
               (nk : Geometry.Neck.SpatialNeck (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) eps v) (level : ℝ),
               0 < metricScalarAt (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x ∧
-              Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |level| ≤ 4 ∧
-              frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, level)) ∧
+              Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧ |level| ≤ 4 ∧
+              frontier K.carrier = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (z, level)) ∧
               riemannianBallOf (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x
                 (1000 / Real.sqrt (metricScalarAt (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x)) ⊆ interior K.carrier) →
-          SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
+          ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
   obtain ⟨eta₀, heta₀, hboundary⟩ := exists_isPoincareStandard_discarded_boundary_tolerance.{u}
   obtain ⟨eta₁, heta₁, hcomponent⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_component_poincareStandard_tolerance_of_spatial_neighborhoods.{u}
+    ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_component_poincareStandard_tolerance_of_spatial_neighborhoods.{u}
   refine ⟨min eta₀ eta₁, lt_min heta₀ heta₁, ?_⟩
   intro eps heps H i parameters G hdelta C q0 q Ctime hC hq0 hprotected hscale hbound hspatial hcomponentSpatial hc D
   have hep : eps ≤ eta₀ := heps.trans (min_le_left _ _)
   have hepc : eps ≤ eta₁ := heps.trans (min_le_right _ _)
-  let X := SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
+  let X := ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
   obtain ⟨x, d, hd, hxd⟩ := X.exists_core_presentation_eq_inr_component D
   have hxd' : (H.event i).transition.trace.presentation
       ((H.event i).transition.trace.capping.coreInclusion x) = Sum.inr d :=
     (congrFun (H.event i).transition.presentation_eq _).symm.trans
       ((congrArg (H.event i).transition.presentation
-        (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion
+        (ThreeManifold.Surgery.ofSmoothCutCapTransition_coreInclusion
           (H.event i).transition hc x)).symm.trans hxd)
   have hstd : isPoincareStandard
       ((H.event i).discarded.toClosedOrientedManifold.component (ConnectedComponents.mk d)).Carrier := by
@@ -340,7 +340,7 @@ theorem exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods :
             ((H.event i).transition.trace.tubes.coreBoundarySphere b sphereMark)) = Sum.inr d' :=
         (congrFun (H.event i).transition.presentation_eq _).symm.trans
           ((congrArg (H.event i).transition.presentation
-            (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion
+            (ThreeManifold.Surgery.ofSmoothCutCapTransition_coreInclusion
               (H.event i).transition hc y)).symm.trans hd'.symm)
       have hbound := hboundary eps hep H i parameters G hdelta C q0 q Ctime hC hq0
         hprotected hscale hbound hspatial hc b sphereMark d' hdy
@@ -376,7 +376,7 @@ theorem exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods :
 
 theorem exists_poincareStandardDiscarded_tolerance_of_canonical_neighborhoods :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
         (G : GeometricCutoffRecord H i parameters),
         (∀ j, G.delta j ≤ eps) →
         ∀ C1 C2 q : ℝ, 1 ≤ C2 → 0 < q →
@@ -386,14 +386,14 @@ theorem exists_poincareStandardDiscarded_tolerance_of_canonical_neighborhoods :
           (∀ x : (H.stage i.castSucc).Carrier,
             ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
               q < (H.event i).incoming.flow.scalar t x →
-                ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
+                ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
                   W.capTubeHasNeckChart eps) →
           ∀ Ctime : ℝ≥0, (∀ x : (H.stage i.castSucc).Carrier,
             ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
               q < (H.event i).incoming.flow.scalar t x →
                 |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
                   Ctime * (H.event i).incoming.flow.scalar t x ^ 2) →
-          SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
+          ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
   obtain ⟨eta, heta, hclass⟩ := exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps H i parameters G hdelta C1 C2 q hC2 hq hprotected hscale hcanonical Ctime hbound hc
@@ -442,9 +442,9 @@ theorem exists_poincareStandardDiscarded_tolerance_of_canonical_neighborhoods :
 
 theorem exists_poincareStandardDiscarded_cutting_scale_of_incoming :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, 0 < eps → eps ≤ eta →
-      ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
+      ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℝ)
         (S : P.IncomingSlab a s) (L : S.TerminalLimitMetric),
-        ∃ R : ℝ, 0 < R ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount),
+        ∃ R : ℝ, 0 < R ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount),
           H.stage i.castSucc = P → H.time i.castSucc = a → H.time i.succ = s →
           HEq (H.event i).incoming S → HEq (H.event i).terminal L →
           ∀ (parameters : CutoffParameters) (G : GeometricCutoffRecord H i parameters),
@@ -452,12 +452,12 @@ theorem exists_poincareStandardDiscarded_cutting_scale_of_incoming :
             R < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ →
             (∀ j, C ^ 2 * ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ <
               (G.neck j).scale) →
-            SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
+            ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
   obtain ⟨eta, heta, hclass⟩ := exists_poincareStandardDiscarded_tolerance_of_canonical_neighborhoods.{u}
   refine ⟨min eta (1 / 44), lt_min heta (by norm_num), ?_⟩
   intro eps heps hsmall
   obtain ⟨C, hC, hcanonical⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_uniform_canonical_constants_with_cap_neck_charts.{u}
+    ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_uniform_canonical_constants_with_cap_neck_charts.{u}
       heps ((hsmall.trans (min_le_right _ _)).trans_lt (by norm_num))
   refine ⟨C, hC, ?_⟩
   intro P a s S L
@@ -477,14 +477,14 @@ theorem exists_poincareStandardDiscarded_cutting_scale_of_incoming :
 
 theorem exists_poincareStandardDiscarded_cutting_scale :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, 0 < eps → eps ≤ eta →
-      ∃ C : ℝ, 1 ≤ C ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount),
+      ∃ C : ℝ, 1 ≤ C ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount),
         ∃ L : ℝ, 0 < L ∧ ∀ (parameters : CutoffParameters)
           (G : GeometricCutoffRecord H i parameters),
           (∀ j, G.delta j ≤ eps) →
           L < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ →
           (∀ j, C ^ 2 * ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ <
             (G.neck j).scale) →
-          SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
+          ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
   obtain ⟨eta, heta, hclass⟩ := exists_poincareStandardDiscarded_cutting_scale_of_incoming.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps hsmall
@@ -508,45 +508,46 @@ open Set Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem exists_oriented_discardedCap_model_collar_of_spherical_diffeomorph
     (component : ConnectedComponents D.Carrier) (G : SphericalSpaceFormGroup)
     (e : (D.toClosedOrientedManifold.component component).Carrier
-      ≃ₘ⟮ThreeModel, ThreeModel⟯ G.manifold.Carrier)
+      ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ G.manifold.Carrier)
     (boundary : E.trace.tubes.Boundary) (hdiscarded : E.trace.capDiscarded boundary)
     (hcomponent : ConnectedComponents.mk
       (E.trace.discardedCap boundary hdiscarded (0 : Manifold.ThreeBall)) = component)
-    (c : SmoothTwoSidedCollar (𝓡 2) ThreeModel
-      (fun z : Sphere 2 => E.trace.discardedCap boundary hdiscarded (Manifold.sphereToThreeBall z)))
-    (capSide : {q : Sphere 2 × symmetricOpenInterval c.radius // q.2.val ≤ 0} → Manifold.ThreeBall)
+    (c : SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => E.trace.discardedCap boundary hdiscarded (Manifold.sphereToThreeBall z)))
+    (capSide : {q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c.radius // q.2.val ≤ 0} → Manifold.ThreeBall)
     (hcap : ∀ q (hq : q.2.val ≤ 0),
       c.toFun q = E.trace.discardedCap boundary hdiscarded (capSide ⟨q,hq⟩)) :
     let : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := E.ballCharts
     ∃ (H : SphericalSpaceFormGroup)
-      (τ : G.manifold.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ H.manifold.Carrier)
+      (τ : G.manifold.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ H.manifold.Carrier)
       (f : ClosedOrientedManifold.OrientedDiffeomorph
         (D.toClosedOrientedManifold.component component).toClosedOrientedManifold H.manifold.toClosedOrientedManifold)
       (fCap : C(Manifold.ThreeBall,G.manifold.Carrier))
-      (profile : C(Sphere 2 × symmetricOpenInterval c.radius,G.manifold.Carrier))
+      (profile : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c.radius,G.manifold.Carrier))
       (fCap' : C(Manifold.ThreeBall,H.manifold.Carrier))
-      (profile' : C(Sphere 2 × symmetricOpenInterval c.radius,H.manifold.Carrier)),
+      (profile' : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c.radius,H.manifold.Carrier)),
       f.1 = e.trans τ ∧
-      ((H = G ∧ HEq τ (Diffeomorph.refl ThreeModel G.manifold.Carrier ∞)) ∨
+      ((H = G ∧ HEq τ (Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.manifold.Carrier ∞)) ∨
         τ.preservesOrientation G.manifold.orientation.opposite H.manifold.orientation) ∧
       (∀ x, fCap' x = τ (fCap x)) ∧ (∀ q, profile' q = τ (profile q)) ∧
       (∀ x : Manifold.ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
       (∀ q, (e.symm (profile q)).val = c.toFun q) ∧
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ fCap' ∧
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ fCap' ∧
       (∀ x : Manifold.ThreeBall, (f.1.symm (fCap' x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
-      (∀ z : Sphere 2, (f.1.symm (fCap' (Manifold.sphereToThreeBall z))).val =
+      (∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, (f.1.symm (fCap' (Manifold.sphereToThreeBall z))).val =
         E.trace.discardedCoreInclusion
           ⟨E.trace.tubes.coreBoundarySphere boundary (E.trace.capping.attaching boundary z),
             E.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore boundary hdiscarded _⟩) ∧
-      ContMDiff ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ profile' ∧
+      ContMDiff ((𝓡 2).prod 𝓘(ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ profile' ∧
       (∀ q, (f.1.symm (profile' q)).val = c.toFun q) ∧
       (∀ q (hq : q.2.val ≤ 0), profile' q = fCap' (capSide ⟨q,hq⟩)) ∧
       isStandardFactor (D.toClosedOrientedManifold.component component) := by
@@ -556,7 +557,7 @@ theorem exists_oriented_discardedCap_model_collar_of_spherical_diffeomorph
   obtain ⟨H,τ,f,hf,hτ,hstandard⟩ := exists_oriented_spherical_model_of_diffeomorph
     (D.toClosedOrientedManifold.component component) G e
   let fCap' : C(Manifold.ThreeBall,H.manifold.Carrier) := ⟨τ ∘ fCap,τ.continuous.comp fCap.continuous⟩
-  let profile' : C(Sphere 2 × symmetricOpenInterval c.radius,H.manifold.Carrier) :=
+  let profile' : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c.radius,H.manifold.Carrier) :=
     ⟨τ ∘ profile,τ.continuous.comp profile.continuous⟩
   have hfc (x : G.manifold.Carrier) : f.1.symm (τ x) = e.symm x := by
     rw [hf]
@@ -565,7 +566,7 @@ theorem exists_oriented_discardedCap_model_collar_of_spherical_diffeomorph
   refine ⟨H,τ,f,fCap,profile,fCap',profile',hf,hτ,fun _ => rfl,fun _ => rfl,hfe,hpe,?_,?_,?_,
     τ.contMDiff.comp hps,?_,?_,hstandard⟩
   · exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp
-      (𝓡∂ 3) ThreeModel fCap hfCap τ
+      (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel fCap hfCap τ
   · intro x
     exact (congrArg Subtype.val (hfc (fCap x))).trans (hfe x)
   · intro z
@@ -575,7 +576,7 @@ theorem exists_oriented_discardedCap_model_collar_of_spherical_diffeomorph
   · intro q hq
     exact congrArg τ (hpc q hq)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 end
 
 end DiscardedSphericalModelOrientationSource

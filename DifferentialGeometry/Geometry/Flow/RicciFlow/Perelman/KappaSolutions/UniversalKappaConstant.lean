@@ -17,13 +17,12 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section
 
-open DifferentialGeometry.Geometry.Measure
 
 open _root_.Bundle Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -32,7 +31,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance collapsedBallTopology : TopologicalSpace F.M := F.topology
 local instance collapsedBallCharted : ChartedSpace H F.M := F.charted
@@ -47,16 +46,16 @@ omit [I.Boundaryless] in
 private theorem curvature_controlled_point_scalar_le
     (hdim : Module.finrank ℝ E = 3) {r : ℝ} (hr : 0 < r) (x : F.M)
     (hcontrol : r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1) : F.S.scalar 0 x ≤ 9 / r ^ 2 := by
-  have hcontrol' : r ^ 4 * Tensor0SBundle.normSq0S (I := I) (F.S.metric 0) x 4
+  have hcontrol' : r ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (F.S.metric 0) x 4
       (metricRm04At (I := I) (F.S.metric 0) x) ≤ 1 := by
-    simpa only [PointedFlowData.rmNormSq, SolutionFamily.rm04,
-      SolutionFamily.family_metric, metricRm04_apply] using hcontrol
+    simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, metricRm04_apply] using hcontrol
   have hscalar := scalar_abs_le_div_sq_of_rm_bound (I := I) (F.S.metric 0) x
     (ne_of_gt hr) hcontrol'
   have hdim' : (Module.finrank ℝ E : ℝ) = 3 := by exact_mod_cast hdim
   rw [hdim'] at hscalar
   norm_num at hscalar
-  simpa only [SolutionFamily.scalar, SolutionFamily.family_metric] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
     (le_abs_self (metricScalarAt (I := I) (F.S.metric 0) x)).trans hscalar
 
 private theorem ancientKappaThree_controlledBall_scalar_bound
@@ -137,7 +136,7 @@ private theorem ancientKappaThree_controlledBall_pole_reducedCost
       (by linarith [hs.1]) hp).2
   have hcontinuous : ContinuousOn (fun s : ℝ => F.S.scalar (0 - s) p) (Icc 0 (theta * r ^ 2)) := by
     have hmaps : MapsTo (fun s : ℝ => (0 - s, p)) (Icc 0 (theta * r ^ 2))
-        (ancientTimeInterval.carrier ×ˢ univ) := by
+        (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier ×ˢ univ) := by
       intro s hs
       exact ⟨by change 0 - s ≤ 0; linarith [hs.1], mem_univ p⟩
     have h := F.isSolution.scalarCont.comp
@@ -157,10 +156,10 @@ open DifferentialGeometry.Analysis.Integration
 
 open _root_.Bundle Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -181,7 +180,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance collapsedReducedTopology : TopologicalSpace F.M := F.topology
 local instance collapsedReducedCharted : ChartedSpace H F.M := F.charted
@@ -207,11 +206,11 @@ private theorem ancientKappaThree_collapsedBall_reducedVolume_upper
   let _ : ConnectedSpace F.M := hF.connected
   let tau := theta * r ^ 2
   have htau : 0 < tau := by dsimp only [tau]; positivity
-  have htime : -tau ∈ ancientTimeInterval.carrier := by change -tau ≤ 0; linarith
+  have htime : -tau ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by change -tau ≤ 0; linarith
   let L := F.atTime (I := I) (-tau)
   let _ : TopologicalSpace L.M := L.topology
-  let P := properMetricOn L (hF.complete (-tau) htime) hF.connected
-  let m : MetricSpace F.M := P.ms.replaceTopology (ProperMetricOn.top_eq L P).symm
+  let P := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.properMetricOn L (hF.complete (-tau) htime) hF.connected
+  let m : MetricSpace F.M := P.ms.replaceTopology (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq L P).symm
   let _ : MetricSpace F.M := m
   let d : F.M → ℝ := fun x => dist p x
   let ell : F.M → ℝ := fun x => lCost F.S 0 p x tau / (2 * Real.sqrt tau)
@@ -254,7 +253,7 @@ private theorem ancientKappaThree_collapsedBall_reducedVolume_upper
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (F.S.metric (-tau)) x).mpr
     intro n c a b
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator (-tau) htime x n c a b
   have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric (-tau)) :=
     ⟨hF.complete (-tau) htime⟩
@@ -317,7 +316,7 @@ open scoped EuclideanSpace
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
@@ -327,7 +326,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance universalVolumeTopology : TopologicalSpace F.M := F.topology
 local instance universalVolumeCharted : ChartedSpace H F.M := F.charted
@@ -385,8 +384,8 @@ open DifferentialGeometry.Analysis.Integration
 
 open Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -426,7 +425,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance universalKappaTopology : TopologicalSpace F.M := F.topology
 local instance universalKappaCharted : ChartedSpace H F.M := F.charted

@@ -11,8 +11,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Coercivity
 
 section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -25,11 +23,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Tensor
@@ -114,7 +111,7 @@ private lemma contDiff_chartPullback_zeroExtension (α : M) (f : M → ℝ)
       have hscalar : ContDiffOn ℝ ∞
           (fun z : E => f ((extChartAt I α).symm z))
           (extChartAt I α).target :=
-        DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
+        DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn
           (I := I) α hf_smooth
       have hunchart_smooth : ContDiff ℝ ∞ unchart :=
         ContinuousLinearEquiv.contDiff (toEuclidean (E := E)).symm
@@ -243,7 +240,7 @@ lemma tensorChartComponentRaw_symm_contDiffOn_target
       (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
         (extChartAt I α).symm) ((extChartAt I α).target) := by
   classical
-  have hsmooth_on := tensorChartComponentRaw_contMDiffOn_chart_source
+  have hsmooth_on := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source
     (I := I) (M := M) g r s T α Idx Jdx
   have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm
       (extChartAt I α).target := contMDiffOn_extChartAt_symm (I := I) α
@@ -268,7 +265,7 @@ lemma chartAtlasPOU_symm_contDiffOn_target (α : M) :
   have hf_smooth : ContMDiff I (𝓘(ℝ, ℝ)) ∞
       (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) :=
     (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
-  exact DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
+  exact DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn
     (I := I) α hf_smooth
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
@@ -535,8 +532,6 @@ end
 end
 
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -549,11 +544,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Tensor
@@ -582,7 +576,7 @@ lemma tensorChartComp_tsupport_subset_chartTargetEuclid
   set f : M → ℝ := tensorChartComponentPou (I := I) (M := M)
     g r s T α Idx Jdx with hf_def
   have hf_support : tsupport f ⊆ (chartAt H α).source :=
-    tensorChartComponentPou_support_subset_chart_source
+    DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentPou_support_subset_chart_source
       (I := I) (M := M) g r s T α Idx Jdx
   set K : Set EuclN :=
     (toEuclidean (E := E)) ''
@@ -616,8 +610,8 @@ lemma tensorChartComp_tsupport_subset_chartTargetEuclid
     · rcases hy_target with ⟨w, hw_target, hwy⟩
       have h_eq : (toEuclidean (E := E)).symm y = w := by
         rw [← hwy]; exact (toEuclidean (E := E)).symm_apply_apply w
-      rw [tensorChartComp_def, tensorChartComponent_def,
-        DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+      rw [tensorChartComp_def, DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def,
+        DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
           (I := I) (M := M) α f ⟨w, hw_target, hwy⟩]
       by_contra hne_f
       apply hyK
@@ -629,8 +623,8 @@ lemma tensorChartComp_tsupport_subset_chartTargetEuclid
       have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
         (extChartAt I α).right_inv hw_target
       exact ⟨w, ⟨(extChartAt I α).symm w, hin_support, hext_right⟩, hwy⟩
-    · rw [tensorChartComp_def, tensorChartComponent_def]
-      exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
+    · rw [tensorChartComp_def, DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def]
+      exact DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_notMem
         (I := I) (M := M) α f hy_target
   refine (closure_minimal h_support_K hK_closed).trans hK_subset_target
 
@@ -678,13 +672,13 @@ lemma repr_symm_differentiableAt
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
             tensorChartComponentProjection (E := E) r s Idx Jdx R •
               tensorChartBasisElement (E := E) r s Idx Jdx :=
-      tensorRSModel_eq_sum_basis (E := E) r s R
+      DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s R
     have hcomp_eq : ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         tensorChartComponentProjection (E := E) r s Idx Jdx R =
           tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx bb := by
       intro Idx Jdx
-      rw [tensorChartComponentRaw_def]
+      rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def]
       rfl
     change R = _
     rw [hR_recover]
@@ -828,7 +822,7 @@ lemma fderiv_repr_opNormSq_le_sum_fderiv_components_sq
                 (extChartAt I α).symm) e‖ ^ 2 := by
   classical
   set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
-  have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
+  have hBnorm_nn : 0 ≤ Bnorm := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisNormConstant_nonneg (E := E) r s
   set b : M := (extChartAt I α).symm e with hb_def
   have hb_source : b ∈ (extChartAt I α).source := (extChartAt I α).map_target he
   have hb_chart : b ∈ (chartAt H α).source := by
@@ -851,7 +845,7 @@ lemma fderiv_repr_opNormSq_le_sum_fderiv_components_sq
         (Jdx : Fin s → Fin (Module.finrank ℝ E)) =>
       ‖tensorChartBasisElement (E := E) r s Idx Jdx‖)
     (norm_nonneg _) hBnorm_nn
-    (fun Idx Jdx => tensorChartBasisElement_norm_le (E := E) r s Idx Jdx)
+    (fun Idx Jdx => DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisElement_norm_le (E := E) r s Idx Jdx)
     (fun _ _ => norm_nonneg _) h_lin
 
 private lemma pou_sq_sum_amalgamation
@@ -943,7 +937,7 @@ lemma pou_sq_fderiv_repr_sq_pointwise
                 ((extChartAt I α).symm e)) ^ 2 := by
   classical
   set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
-  have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
+  have hBnorm_nn : 0 ≤ Bnorm := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisNormConstant_nonneg (E := E) r s
   set NtoE : ℝ := ‖(toEuclidean (E := E) : E →L[ℝ] EuclN)‖
   have hNtoE_nn : 0 ≤ NtoE := norm_nonneg _
   set N : ℝ := ((Finset.univ : Finset
@@ -1100,7 +1094,7 @@ lemma raw_sym_sq_ofReal_aeMeasurable_restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   have h_chartTarget_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α
   have h_raw_symm_contDiffOn : ContDiffOn ℝ ∞
       (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
@@ -1119,7 +1113,7 @@ lemma raw_sym_sq_ofReal_aeMeasurable_restrict
       (chartTargetEuclid (I := I) (M := M) α) := by
     refine h_raw_symm_cont.comp h_toEucl_symm_cont.continuousOn ?_
     intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   have h_raw_sym_ae :
       AEMeasurable
@@ -1225,7 +1219,7 @@ private lemma chartTarget_raw_sq_lintegral_eq_eLpNorm
             (chartTargetEuclid (I := I) (M := M) α)) ^ 2 := by
   have h_chartTarget_meas : MeasurableSet
       (chartTargetEuclid (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α
   have h_raw_symm_contDiffOn : ContDiffOn ℝ ∞
       (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
@@ -1244,7 +1238,7 @@ private lemma chartTarget_raw_sq_lintegral_eq_eLpNorm
       (chartTargetEuclid (I := I) (M := M) α) := by
     refine h_raw_symm_cont.comp h_toEucl_symm_cont.continuousOn ?_
     intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   have h_raw_sym_aestronglyMeasurable : AEStronglyMeasurable
       (fun y : EuclN => tensorChartComponentRaw (I := I) (M := M) g r s T α
@@ -1302,7 +1296,7 @@ private lemma chartTarget_pouWeighted_fderiv_repr_pointwise
   classical
   set e : E := (toEuclidean (E := E)).symm y with he_def
   have he_target : e ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   have h_real := pou_sq_fderiv_repr_sq_pointwise
     (I := I) (M := M) g r s T α K_pou hK_pou_nn hK_pou_bound (e := e) he_target
@@ -1530,7 +1524,7 @@ theorem chartTargetPouWeightedL2NormSq_fderiv_repr_le_sum_chartComp_bounds
       (I := I) (M := M) g r s T α K_pou C1 C2 hK_pou_nn hK_pou_bound
       rfl rfl y hy
   have h_chartTarget_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α
   refine lintegral_le_of_finite_component_bounds
     ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α))

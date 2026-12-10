@@ -11,7 +11,7 @@ noncomputable section
 namespace CovariantDerivative
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

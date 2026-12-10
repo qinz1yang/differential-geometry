@@ -7,10 +7,9 @@ public section
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem short_cosine_bound {D E A C s B η l t u r v : ℝ}
     (hB : 1 ≤ B) (hη : 0 ≤ η) (hη1 : η ≤ 1) (hs : 2 * (B + 1) < s)
@@ -76,7 +75,7 @@ private theorem short_cosine_bound {D E A C s B η l t u r v : ℝ}
       div_le_div_of_nonneg_left (by positivity) (by positivity) hdenlo
     _ = 64 * B ^ 2 / s + 8 * η := by field_simp; ring
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 theorem supplied_positive_anchor_short_comparison {X Y : Type*}
     [MetricSpace X] [MetricSpace Y] {o : X} {y₀ : Y} {ν R s : ℝ}
@@ -160,5 +159,5 @@ theorem supplied_negative_anchor_short_comparison {X Y : Type*}
   congr 1
   ring
 
-end KleinerLottApprox
-end DifferentialGeometry.MetricGeometry
+end KleinerLottApproximation.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation

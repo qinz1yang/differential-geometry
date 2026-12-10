@@ -12,7 +12,7 @@ public section
 open MeasureTheory Filter Topology Metric Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Covering
 
@@ -81,4 +81,4 @@ theorem radon_nikodym_eq_lintegral_upperDensity_add_restrict
     rw [OuterMeasure.restrict_apply, inter_comm, hint A hA] at h
     exact h
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

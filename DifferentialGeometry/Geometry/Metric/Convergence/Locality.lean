@@ -17,7 +17,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -69,15 +69,15 @@ theorem metricCInfConvergenceOnCompacts_of_restrict_open_cover
     obtain ⟨N, hN⟩ := hconv (i x) _ hpre p (ε / 2) (by positivity)
     filter_upwards [eventually_ge_atTop N] with k hk
     intro a ha y hy
-    have hle := derivNorm_le_sup (I := I) hpre ha
+    have hle := Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hpre ha
       ((gSeq k).restrictOpen (U (i x))) (gInf.restrictOpen (U (i x)))
       (gRef.restrictOpen (U (i x))) (x := (⟨y, hKU x hy⟩ : U (i x))) hy
-    rw [metricDerivNorm_restrictOpen] at hle
+    rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen] at hle
     exact hle.trans_lt (hN k hk)
   obtain ⟨N, hN⟩ := eventually_atTop.mp hevent
   refine ⟨N, fun k hk => ?_⟩
   apply lt_of_le_of_lt
-    (metricDerivNormSupOn_le_of_forall C p (gSeq k) gInf gRef (ε / 2) (by positivity) ?_)
+    (Convergence.Time.metricDerivNormSupOn_le_of_forall C p (gSeq k) gInf gRef (ε / 2) (by positivity) ?_)
     (by linarith)
   intro a ha y hy
   obtain ⟨x, hx, hys⟩ := mem_iUnion₂.mp (hs hy)
@@ -100,14 +100,14 @@ theorem MetricCInfConvergenceOnCompacts.congr_of_eventuallyEqOn
       metricDerivNorm (I := I) a (G' k) g r x =
         metricDerivNorm (I := I) a (G k) g r x := by
     intro a _ x hx
-    exact metricDerivNorm_eq_of_metric_eventuallyEq a (G' k) (G k) g r x (by
+    exact DerivativeNorm.metricDerivNorm_eq_of_metric_eventuallyEq a (G' k) (G k) g r x (by
       filter_upwards [hU.mem_nhds (hKU hx)] with y hy v w
       exact (hUeq y hy v w).symm)
   have hle : metricDerivNormSupOn (I := I) K p (G' k) g r ≤ ε / 2 := by
-    apply metricDerivNormSupOn_le_of_forall (I := I) K p (G' k) g r (ε / 2) (by positivity)
+    apply Convergence.Time.metricDerivNormSupOn_le_of_forall (I := I) K p (G' k) g r (ε / 2) (by positivity)
     intro a ha x hx
     rw [hnorm a ha x hx]
-    exact (derivNorm_le_sup (I := I) hK ha (G k) g r (x := x) hx).trans
+    exact (Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hK ha (G k) g r (x := x) hx).trans
       (hN k ((le_max_left N N').trans hk)).le
   exact hle.trans_lt (by linarith)
 
@@ -135,15 +135,15 @@ theorem metricCInfConvergenceOnCompacts_of_local_norm_convergence
   have hle : metricDerivNormSupOn (I := I) C p
       ((gSeq k).restrictOpen (W x)) (gInf.restrictOpen (W x))
       (gRef.restrictOpen (W x)) ≤ ε / 2 := by
-    apply metricDerivNormSupOn_le_of_forall (I := I) C p _ _ _ (ε / 2) (by positivity)
+    apply Convergence.Time.metricDerivNormSupOn_le_of_forall (I := I) C p _ _ _ (ε / 2) (by positivity)
     intro a ha y hy
     have hlt := hN k hk a ha (y : M) (hWsub x y.2)
-    rw [metricDerivNorm_restrictOpen (I := I) (gk := gSeq k) (gInf := gInf)
+    rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen (I := I) (gk := gSeq k) (gInf := gInf)
       (gRef := gRef) (U := W x) (a := a) (x := y)]
     exact hlt.le
   exact hle.trans_lt (by linarith)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end
 
@@ -154,7 +154,7 @@ section
 set_option autoImplicit false
 noncomputable section
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -171,21 +171,21 @@ theorem metricCInfConvergenceOnCompacts_of_diffeomorph_open_cover
     (e : ∀ i, N i ≃ₘ⟮I, I⟯ U i)
     (gSeq : ℕ → SmoothRiemannianMetric I M) (gInf gRef : SmoothRiemannianMetric I M)
     (hconv : ∀ i, MetricCInfConvergenceOnCompacts (I := I)
-      (fun k => Diffeomorph.pullbackMetric ((gSeq k).restrictOpen (U i)) (e i))
-      (Diffeomorph.pullbackMetric (gInf.restrictOpen (U i)) (e i))
-      (Diffeomorph.pullbackMetric (gRef.restrictOpen (U i)) (e i))) :
+      (fun k => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric ((gSeq k).restrictOpen (U i)) (e i))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (gInf.restrictOpen (U i)) (e i))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (gRef.restrictOpen (U i)) (e i))) :
     MetricCInfConvergenceOnCompacts (I := I) gSeq gInf gRef := by
   apply metricCInfConvergenceOnCompacts_of_restrict_open_cover U hcover gSeq gInf gRef
   intro i
-  have h := metricCInf_pullback
-    (fun k => Diffeomorph.pullbackMetric ((gSeq k).restrictOpen (U i)) (e i))
-    (Diffeomorph.pullbackMetric (gInf.restrictOpen (U i)) (e i))
-    (Diffeomorph.pullbackMetric (gRef.restrictOpen (U i)) (e i))
+  have h := Convergence.CovariantDerivative.metricCInf_pullback
+    (fun k => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric ((gSeq k).restrictOpen (U i)) (e i))
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (gInf.restrictOpen (U i)) (e i))
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (gRef.restrictOpen (U i)) (e i))
     (e i).symm (hconv i)
-  simpa only [Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self,
-    Diffeomorph.pullbackMetric_refl] using h
+  simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl] using h
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end
 
@@ -208,18 +208,18 @@ theorem localPullMetric_eq_pullbackMetric_range
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric I M) (f : N → M)
     (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f) :
-    localPullMetric g f hf = Diffeomorph.pullbackMetric (g.restrictOpen hf.image)
+    localPullMetric g f hf = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.restrictOpen hf.image)
       (Topology.diffeomorphRangeOfInjective hf hinj) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetric_inner,
+  rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictOpen_inner]
   have hd := DifferentialGeometry.mfderiv_subtypeVal_comp (I := I) (J := I)
     (Topology.diffeomorphRangeOfInjective hf hinj) x
   exact congrArg₂ (fun a b => g.inner (f x) a b)
     (DFunLike.congr_fun hd v) (DFunLike.congr_fun hd w)
 
-namespace CheegerGromovCompactness
+namespace Geometry.Metric.Convergence
 
 variable [CompleteSpace E]
 
@@ -245,7 +245,7 @@ theorem metricCInfConvergenceOnCompacts_of_injective_localDiffeomorph_cover
   intro i
   simpa only [localPullMetric_eq_pullbackMetric_range _ _ (hf i) (hinj i)] using hconv i
 
-end CheegerGromovCompactness
+end Geometry.Metric.Convergence
 end DifferentialGeometry
 
 end

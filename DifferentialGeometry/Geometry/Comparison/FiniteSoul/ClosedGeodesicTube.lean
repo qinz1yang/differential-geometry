@@ -77,14 +77,14 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -367,7 +367,7 @@ theorem exists_closedGeodesic_normalLineBundle_tube
     Continuous.quotient_lift (f := closedGeodesicTubeMap g p ℓ ν σ) hαs.continuous _
   have : IsManifold I (1 : WithTop ℕ∞) M := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
   have hzero : ∀ τ : ℝ, IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I 1 α (τ, 0) := fun τ =>
-    DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv le_rfl
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       ((hαs (τ, 0)).of_le (by exact_mod_cast hr1))
       (isInvertible_mfderiv_transverseShift_rescaled g hr1 hdim hdom p hunit hν hνunit hνperp
@@ -381,7 +381,7 @@ theorem exists_closedGeodesic_normalLineBundle_tube
       IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I 1 α z → IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I k α z := by
     intro k hk1 hkr z hz
     have : IsManifold I (k : WithTop ℕ∞) M := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
-    exact DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
+    exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
       (by exact_mod_cast hk1) (by exact_mod_cast ENat.natCast_ne_top k)
       ((hαs z).of_le (by exact_mod_cast hkr)) (hz.isInvertible_mfderiv one_ne_zero)
   set Gq : Set (NormalLineBundle σ) := NormalLineBundle.proj σ '' G with hGq
@@ -479,4 +479,4 @@ theorem exists_closedGeodesic_normalLineBundle_tube
 
 end Complete
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

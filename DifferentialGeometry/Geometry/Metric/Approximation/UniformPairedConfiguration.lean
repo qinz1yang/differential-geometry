@@ -11,15 +11,14 @@ set_option autoImplicit false
 
 open Set Metric Filter
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 universe u v
 
 variable {Y : Type u} {ι : Type*} [MetricSpace Y] [Finite ι]
 
-theorem PairedAngleComparison.exists_metric_perturbation_bounds
+theorem exists_metric_perturbation_bounds
     {δ : ℝ} {q : Y} (c : ι × Bool → Y)
     (hpacket : PairedAngleComparison (δ / 2) {q}
       (fun j => c (j, true)) (fun j => c (j, false)))
@@ -109,21 +108,21 @@ theorem PairedAngleComparison.exists_metric_perturbation_bounds
         have hh := (abs_lt.mp (hangle (j, false) (k, false))).1
         linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v
 
 variable {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, CompleteSpace (X i)]
   {Y : Type v} [MetricSpace Y] {ι : Type*} [Finite ι]
 
-theorem PointedGHConverges.exists_uniform_lifted_configuration
+theorem exists_uniform_lifted_configuration
     {p : ∀ i, X i} {x : Y} (hconv : PointedGHConverges p x)
-    (hcompare : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, fourPointComparison 1 (ball (p i) R))
+    (hcompare : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, Comparison.fourPointComparison 1 (ball (p i) R))
     (c : Option (ι × Bool) → Y) (hc : Function.Injective c)
     (hq : dist (c none) x < 1 / 4) {δ : ℝ} (hδ : 0 < δ)
-    (hpacket : PairedAngleComparison (δ / 2) {c none}
+    (hpacket : Comparison.PairedAngleComparison (δ / 2) {c none}
       (fun j => c (some (j, true))) (fun j => c (some (j, false)))) :
     ∃ a A r R : ℝ, 0 < a ∧ a ≤ A ∧ 0 < r ∧ r < 1 / 4 ∧ 2 < R ∧
       ∀ η : ℝ, 0 < η → ∀ᶠ i in atTop,
@@ -136,8 +135,8 @@ theorem PointedGHConverges.exists_uniform_lifted_configuration
           dist (z none).val (p i) < 1 / 2 ∧
           (∀ j, (z j).val ∈ ball (p i) R) ∧
           ball (z none).val (2 * r) ⊆ ball (p i) R ∧
-          fourPointComparison 1 (ball (p i) R) ∧
-          PairedAngleComparison δ (ball (z none).val (2 * r))
+          Comparison.fourPointComparison 1 (ball (p i) R) ∧
+          Comparison.PairedAngleComparison δ (ball (z none).val (2 * r))
             (fun j => (z (some (j, true))).val) (fun j => (z (some (j, false))).val) ∧
           (∀ w ∈ ball (z none).val (2 * r), ∀ j,
             dist w (z (some j)).val ∈ Icc a A) ∧
@@ -197,7 +196,7 @@ theorem PointedGHConverges.exists_uniform_lifted_configuration
     have hw' : dist w (z none).val < 2 * r := hw
     linarith [dist_triangle w (z none).val (p i)]
   have hlocal (w : X i) (hw : w ∈ ball (z none).val (2 * r)) :
-      PairedAngleComparison δ {w}
+      Comparison.PairedAngleComparison δ {w}
         (fun j => (z (some (j, true))).val) (fun j => (z (some (j, false))).val) ∧
         ∀ j, dist w (z (some j)).val ∈ Icc a A := by
     apply hstable w (fun j => (z (some j)).val)
@@ -220,4 +219,4 @@ theorem PointedGHConverges.exists_uniform_lifted_configuration
   · intro w hw j k hjk u hu v hv
     exact (hlocal w hw).1.cross w (by simp) j k hjk u hu v hv
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

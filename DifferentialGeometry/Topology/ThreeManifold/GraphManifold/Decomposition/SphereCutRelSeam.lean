@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -32,7 +32,7 @@ theorem mem_tubeBand {κ : ℝ} (hκ : 0 < κ) (hκ1 : κ < 1) (τ : Torus) {s :
   constructor <;> nlinarith
 
 theorem fibreExcisionPolar_scale {κ : ℝ} (p : Torus × ℝ) :
-    CircleFibration.fibreExcisionPolar.{u} (p.1, 2 * κ * p.2) =
+    Geometrization.GraphPresentation.CircleFibration.fibreExcisionPolar.{u} (p.1, 2 * κ * p.2) =
       ((ULift.up ((1 + κ * p.2) • (p.1.1 : ℂ)), p.1.2) : PlaneLift.{u} × Circle) := by
   change ((ULift.up ((1 + 2 * κ * p.2 / 2) • (p.1.1 : ℂ)), p.1.2) : PlaneLift.{u} × Circle) = _
   rw [show 1 + 2 * κ * p.2 / 2 = 1 + κ * p.2 by ring]
@@ -47,7 +47,7 @@ variable {Q W : CompactCarrier.{u}}
 
 def tubeSeamCollar : PartialDiffeomorph signedCollarModel W.model (Torus × ℝ) W.Carrier ∞ :=
   shrinkSignedCollar (mul_pos two_pos hκ)
-    (CircleFibration.fibreExcisionPolar.trans (φ.trans (Ψ.symm.toPartialDiffeomorph.trans F)))
+    (Geometrization.GraphPresentation.CircleFibration.fibreExcisionPolar.trans (φ.trans (Ψ.symm.toPartialDiffeomorph.trans F)))
 
 theorem tubeSeamCollar_apply (p : Torus × ℝ) :
     tubeSeamCollar F Ψ φ hκ p =
@@ -72,7 +72,7 @@ theorem tubeSeamCollar_source (hκ1 : κ < 1) (hB : tubeBand κ ⊆ φ.source)
   refine ⟨⟨mem_univ _, ?_, ?_⟩, hp⟩
   · change -2 < 2 * κ * p.2
     nlinarith
-  · change CircleFibration.fibreExcisionPolar.{u} (p.1, 2 * κ * p.2) ∈
+  · change Geometrization.GraphPresentation.CircleFibration.fibreExcisionPolar.{u} (p.1, 2 * κ * p.2) ∈
       (φ.trans (Ψ.symm.toPartialDiffeomorph.trans F)).source
     rw [hpol]
     exact ⟨hB hb, mem_univ _, hBF _ hb⟩
@@ -87,10 +87,10 @@ theorem mem_tubeSeamCollar_target (hκ1 : κ < 1) {y : W.Carrier}
   have hs : -1 < (G.symm y).2 ∧ (G.symm y).2 < 1 := hsrc
   have hpol := fibreExcisionPolar_scale (κ := κ) (G.symm y)
   refine ⟨_, mem_tubeBand hκ hκ1 (G.symm y).1 hs.1 hs.2, ?_, ?_, ?_⟩
-  · have h : CircleFibration.fibreExcisionPolar.{u} ((G.symm y).1, 2 * κ * (G.symm y).2) ∈
+  · have h : Geometrization.GraphPresentation.CircleFibration.fibreExcisionPolar.{u} ((G.symm y).1, 2 * κ * (G.symm y).2) ∈
         φ.source := hφs
     rwa [hpol] at h
-  · have h : Ψ.symm (φ (CircleFibration.fibreExcisionPolar.{u}
+  · have h : Ψ.symm (φ (Geometrization.GraphPresentation.CircleFibration.fibreExcisionPolar.{u}
         ((G.symm y).1, 2 * κ * (G.symm y).2))) ∈ F.source := hFs
     rwa [hpol] at h
   · conv_lhs => rw [← hyx]

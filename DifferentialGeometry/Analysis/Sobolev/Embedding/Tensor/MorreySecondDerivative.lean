@@ -17,25 +17,19 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis.Sobolev.Tensor
+namespace DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.Tensor
+
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -64,14 +58,14 @@ theorem morreyTwoC_spec
     (hdim : Module.finrank ℝ E / 2 + 2 = 3) :
     0 ≤ morreyTwoC (I := I) (M := M) gBase Λ ∧
       ∀ (g : SmoothRiemannianMetric I M),
-        MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g gBase Λ →
+        Bounds.MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
+        Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ →
+        Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g gBase Λ →
         ∀ (T : SmoothCcTensor g 0 2) (x : M),
           riemannianFiberNormSq (I := I) (M := M) g 0 2 x (T.toSection x) ≤
             morreyTwoC (I := I) (M := M) gBase Λ ^ 2 *
               ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-                ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
   have hC : 0 ≤ morreyTwoC (I := I) (M := M) gBase Λ := by
     dsimp only [morreyTwoC]
     exact morreyUniformConst_nonneg hΛ
@@ -91,5 +85,5 @@ theorem morreyTwoC_spec
     hfwd1 hrev1 hrev2 hL₁ hL₂ hdim 2 T x
   simpa only [morreyTwoC] using hmorrey
 
-end Analysis.Sobolev.Tensor
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor

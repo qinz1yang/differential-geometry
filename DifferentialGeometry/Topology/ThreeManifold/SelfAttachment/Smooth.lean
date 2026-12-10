@@ -58,20 +58,20 @@ theorem pathConnectedSpace_doublePunctured [ConnectedSpace M.Carrier] :
 
 end OrientedBallChart
 
-namespace SelfAttachment
+namespace ThreeManifold.SelfAttachment
 
 universe u
 
 variable {M : ClosedOrientedManifold.{u} 3} [ConnectedSpace M.Carrier]
   (c d : OrientedBallChart M)
   (hdisj : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
-  (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
+  (a : Defs.Sphere (n := 3) ≃ₜ Defs.Sphere (n := 3))
 
 theorem pathConnectedSpace_quotient :
-    PathConnectedSpace (SelfAttachment.Quotient c.toBallChart d.toBallChart hdisj a) := by
+    PathConnectedSpace (Defs.Quotient c.toBallChart d.toBallChart hdisj a) := by
   let _ : PathConnectedSpace (c.toBallChart.DoublePunctured d.toBallChart) :=
     c.pathConnectedSpace_doublePunctured d hdisj
-  let _ : PathConnectedSpace (Sphere (n := 3)) :=
+  let _ : PathConnectedSpace (Defs.Sphere (n := 3)) :=
     isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_sphere
       (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 zero_le_one)
   let _ : PathConnectedSpace (Icc (0 : ℝ) 1) :=
@@ -79,37 +79,37 @@ theorem pathConnectedSpace_quotient :
   exact pathConnectedSpace_adjunctionSpace _ _
 
 theorem connectedSpace_quotient :
-    ConnectedSpace (SelfAttachment.Quotient c.toBallChart d.toBallChart hdisj a) := by
+    ConnectedSpace (Defs.Quotient c.toBallChart d.toBallChart hdisj a) := by
   let _ := pathConnectedSpace_quotient c d hdisj a
   infer_instance
 
-end SelfAttachment
+end ThreeManifold.SelfAttachment
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-abbrev Smooth.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.SelfAttachment.Smooth.E3 := EuclideanSpace ℝ (Fin 3)
 universe u
 
 structure SmoothSelfAttachment {M : ConnectedClosedOrientedManifold.{u} 3}
     (c d : OrientedBallChart M.toClosedOrientedManifold)
     (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
     (a : BoundaryAttachment) where
-  [charts : ChartedSpace Smooth.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph)]
-  [smooth : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph)]
-  orientation : ManifoldOrientation (𝓡 3) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) 3
+  [charts : ChartedSpace ThreeManifold.SelfAttachment.Smooth.E3 (ThreeManifold.SelfAttachment.Defs.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph)]
+  [smooth : IsManifold (𝓡 3) ∞ (ThreeManifold.SelfAttachment.Defs.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph)]
+  orientation : ManifoldOrientation (𝓡 3) (ThreeManifold.SelfAttachment.Defs.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) 3
   core_localDiffeomorph : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-    (SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+    (ThreeManifold.SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
   band_localDiffeomorph : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-    (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+    (ThreeManifold.SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
   lower_localDiffeomorph : ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-    (SelfAttachment.lowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph) (SelfAttachment.collarZero z)
+    (ThreeManifold.SelfAttachment.lowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph) (ThreeManifold.SelfAttachment.collarZero z)
   upper_localDiffeomorph : ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-    (SelfAttachment.upperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph) (SelfAttachment.collarZero z)
+    (ThreeManifold.SelfAttachment.upperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph) (ThreeManifold.SelfAttachment.collarZero z)
   core_preserves_orientation : ∀ x, Orientation.map (Fin 3)
     (core_localDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
       (M.orientation.orientation x.val) = orientation.orientation
-        (SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph x)
+        (ThreeManifold.SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph x)
 
 namespace SmoothSelfAttachment
 
@@ -119,13 +119,13 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {a : BoundaryAttachment}
 
 def toConnectedClosedOrientedManifold (s : SmoothSelfAttachment c d hcd a) : ConnectedClosedOrientedManifold.{u} 3 where
-  Carrier := SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+  Carrier := ThreeManifold.SelfAttachment.Defs.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph
   topology := inferInstance
   charts := s.charts
   smooth := s.smooth
   hausdorff := inferInstance
   compact := inferInstance
-  connected := SelfAttachment.connectedSpace_quotient c d hcd a.val.toHomeomorph
+  connected := ThreeManifold.SelfAttachment.connectedSpace_quotient c d hcd a.val.toHomeomorph
   orientation := s.orientation
 
 end SmoothSelfAttachment

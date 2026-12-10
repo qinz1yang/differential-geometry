@@ -12,8 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter _root_.Manifold Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -21,10 +20,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem upperSemicontinuous_lCost_of_complete_bounded_curvature
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)

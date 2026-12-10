@@ -9,7 +9,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem strong_edge_ray_rescaling_bounds {Δ s η c d a h e θ : ℝ}
     (hΔ : 1 ≤ Δ) (hs : 0 < s) (hs1 : s < 1 / 100) (hη : 0 < η)
@@ -61,4 +61,4 @@ theorem strong_edge_ray_rescaling_bounds {Δ s η c d a h e θ : ℝ}
     rw [div_eq_mul_inv]
     linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -12,11 +12,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -24,23 +23,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ Q] [SigmaCompactSpace Q]
   hT2 hCompact hConnected hBoundary in
-private theorem productCurve_slice_sub_const_of_map_eq_initialRamp (c : ProductCurve Q)
-    (γ : Surgery.Topology.Circle → Q) (t : ℝ) (hc : c.SmoothOn (I := I) {t})
-    (hmap : ∀ z : Surgery.Topology.Circle, c.map z t = (γ z, z)) :
+private theorem productCurve_slice_sub_const_of_map_eq_initialRamp (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (t : ℝ) (hc : c.SmoothOn (I := I) {t})
+    (hmap : ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, c.map z t = (γ z, z)) :
     ∃ k : ℝ, ∀ x, c.y x t = x + k := by
   have hcy : Continuous fun x : ℝ => c.y x t := by
     have hz : ContDiffOn ℝ ∞ (fun z : ℝ => (z, t)) univ := by fun_prop
     have h := hc.2.comp hz (fun z _ => ⟨mem_univ z, mem_singleton t⟩)
     exact continuousOn_univ.mp h.continuousOn
-  have hcoe : ∀ x : ℝ, ((c.y x t - x : ℝ) : Surgery.Topology.Circle) = 0 := by
+  have hcoe : ∀ x : ℝ, ((c.y x t - x : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = 0 := by
     intro x
-    rw [AddCircle.coe_sub, c.lift_eq x t, hmap (x : Surgery.Topology.Circle)]
+    rw [AddCircle.coe_sub, c.lift_eq x t, hmap (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)]
     simp
   obtain ⟨k, hk⟩ :=
     DifferentialGeometry.Topology.sub_eq_const_of_coe_eq hcy continuous_id hcoe
@@ -51,9 +50,9 @@ private theorem productCurve_slice_sub_const_of_map_eq_initialRamp (c : ProductC
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ Q] [SigmaCompactSpace Q]
   hT2 hCompact hConnected hBoundary in
-theorem productCurve_degree_eq_one_of_map_eq_initialRamp (c : ProductCurve Q)
-    (γ : Surgery.Topology.Circle → Q) (t : ℝ) (hc : c.SmoothOn (I := I) {t})
-    (hmap : ∀ z : Surgery.Topology.Circle, c.map z t = (γ z, z)) :
+theorem productCurve_degree_eq_one_of_map_eq_initialRamp (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (t : ℝ) (hc : c.SmoothOn (I := I) {t})
+    (hmap : ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, c.map z t = (γ z, z)) :
     c.degree = 1 := by
   obtain ⟨k, hk⟩ := productCurve_slice_sub_const_of_map_eq_initialRamp c γ t hc hmap
   have h0 : c.y 0 t = (0 : ℝ) + k := hk 0
@@ -71,8 +70,8 @@ theorem rampAreaBounds_of_projection_frontiers
     RampAreaBounds (I := I) (Q := Q) (D := D) (a := a) (b := b) B Ainit := by
   intro L Theta hL hTheta lambda hlambda hlambda_one c hsol hlen htot γ hγ hctr hLa
   have hagree : ∀ z t, t ∈ Icc a b → γ t z = c.projection z t := fun z t ht => hγ t ht z
-  have hγsmooth : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) := by
-    rw [CurveMap.SmoothOn]
+  have hγsmooth : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) := by
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.SmoothOn]
     refine hsol.smooth.1.congr ?_
     intro p hp
     exact hagree (p.1 : AddCircle (1 : ℝ)) p.2 hp.2
@@ -99,8 +98,8 @@ theorem rfs_rampFamilyFlowSolutions_of_ramp_frontiers
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
     (lambda : ℝ) (hlambda : 0 < lambda)
-    (hinit : @Continuous (Sphere 2) (ProductCurve Q) inferInstance
-      (smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
+    (hinit : @Continuous (Sphere 2) (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) (fun p => initialRamp ((prepared p).1)))
     (K : RampExistenceInput (I := I) (M := Q) (D := D) (a := a) (b := b) B lambda)
     (L : RampFamilyInput (I := I) (M := Q) (D := D) (a := a) (b := b) (N := d) B lambda e) :
     RampFamilyFlowSolutions (I := I) (Q := Q) (D := D) (a := a) (b := b) B e prepared lambda := by
@@ -113,7 +112,7 @@ theorem rfs_rampFamilyFlowSolutions_of_ramp_frontiers
       (initialRamp ((prepared p).1)).SmoothOn (I := I) {a} := by
     intro p
     have hγmd : ContMDiff 𝓘(ℝ, ℝ) I ∞
-        (fun t : ℝ => ((prepared p).1).toContinuousLoop (t : Surgery.Topology.Circle)) :=
+        (fun t : ℝ => ((prepared p).1).toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
       hsmooth.1 p
     obtain ⟨h1, h2⟩ := initialRamp_smoothOn (I := I) (Q := Q)
       (γ := ((prepared p).1).toContinuousLoop) hγmd
@@ -125,8 +124,8 @@ theorem rfs_rampFamilyFlowSolutions_of_ramp_frontiers
     refine ⟨fun x t _ => initialRamp_immersedOn ((prepared p).1) x t trivial, fun x t ht => ?_⟩
     rw [mem_singleton_iff] at ht
     rw [ht]
-    simpa only [ProductCurve.angle, ProductCurve.unitTangent, ProductCurve.speed,
-      ProductCurve.inner] using
+    simpa only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.angle, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.unitTangent, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed,
+      DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner] using
       initialRamp_angle_pos (B.family.metric a) hlambda ((prepared p).1) x a
   obtain ⟨solutions, hcont, hdata⟩ := rfs_csf_ramp_family B lambda e
     (fun p : Sphere 2 => initialRamp ((prepared p).1)) hinit hsmooth_at hramp_at K L

@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -42,7 +42,7 @@ theorem exists_compactSupport_flow_Ck_euclidean {r : ℕ} (hr : 1 ≤ r) {V : �
       (∀ s t x, HasDerivAt (Φ s · x) (V t (Φ s t x)) t) ∧
       ∀ s t x, x ∉ K → Φ s t x = x := by
   obtain ⟨Φ, hΦ, hself, htrans, hderiv, hid, -⟩ :=
-    exists_compactSupport_flow_Ck (I := 𝓘(ℝ, E)) hr V
+    Analysis.ODE.exists_compactSupport_flow_Ck (I := 𝓘(ℝ, E)) hr V
       (contMDiff_timeDependentField_of_contDiff hV) hK hsupp
   have hΦcd : ContDiff ℝ r (fun q : (ℝ × ℝ) × E => Φ q.1.1 q.1.2 q.2) := by
     have hid' : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × E) ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)) r
@@ -88,4 +88,4 @@ theorem exists_compactSupport_isotopy_fibre_Ck_euclidean {r : ℕ} (hr : 1 ≤ r
 
 end Bindings
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

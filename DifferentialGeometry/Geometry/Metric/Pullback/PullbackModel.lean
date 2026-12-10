@@ -31,9 +31,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv DifferentialGeometry.Manifold
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry Bundle Filter Set DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla DifferentialGeometry.Manifold
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
@@ -103,7 +103,7 @@ theorem pullbackError_model_eq
       (localPullInner g f w - G.inner w)).uncurryLeft
   change tensor0SModelInChart (I := I) (M := M) 2 p A y = _
   ext slots
-  refine (tensor0SModelInChart_apply (I := I) (M := M) 2 p A y slots).trans ?_
+  refine (FixedChart.tensor0SModelInChart_apply (I := I) (M := M) 2 p A y slots).trans ?_
   change localPullInner g f z
       ((trivializationAt E (TangentSpace I) p).symmL ℝ z (slots 0))
       ((trivializationAt E (TangentSpace I) p).symmL ℝ z (slots 1)) -

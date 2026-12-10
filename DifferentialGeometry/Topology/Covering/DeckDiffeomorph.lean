@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 variable {n : ℕ∞ω}
 
-theorem IsLocalDiffeomorph.contMDiff_of_comp_eq_self
+theorem Topology.Covering.IsLocalDiffeomorph.contMDiff_of_comp_eq_self
     {p : M → N} (hp : IsLocalDiffeomorph I J n p)
     {φ : M → M} (hφ : Continuous φ) (hcomp : p ∘ φ = p) :
     ContMDiff I I n φ :=
@@ -36,7 +36,7 @@ theorem coveringDeckGroup_contMDiff
     {p : M → N} (hp : IsLocalDiffeomorph I J n p)
     (γ : coveringDeckGroup p) :
     ContMDiff I I n (fun x : M => γ • x) :=
-  IsLocalDiffeomorph.contMDiff_of_comp_eq_self hp γ.property.1 (by
+  DifferentialGeometry.Topology.Covering.IsLocalDiffeomorph.contMDiff_of_comp_eq_self hp γ.property.1 (by
     funext x
     exact coveringDeckGroup_map γ x)
 

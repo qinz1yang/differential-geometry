@@ -17,7 +17,7 @@ variable {H : RetainedCoreHistory.{u}}
 
 def IncomingBackwardNeck.extendHorizon
     {i : Fin H.eventCount} {δ r : ℝ} {k : ℕ}
-    {neck : NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
+    {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
     (N : IncomingBackwardNeck H.toHistory i neck r) :
     IncomingBackwardNeck (H.extendHorizon T hT S hS).toHistory i neck r := by
   cases N

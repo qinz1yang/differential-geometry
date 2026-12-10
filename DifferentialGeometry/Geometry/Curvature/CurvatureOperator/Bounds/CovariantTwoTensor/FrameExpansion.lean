@@ -7,26 +7,24 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Compone
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (fiberNormSqComponent
     fiberNormSqComponent_smul
     fiberNormSqComponent_sum
     fiberNormSqSummand
     fiberNormSqSummand_eq_component_sq
     riemannianFiberNormSq)
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -341,8 +339,8 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_vw_factor_le
     riemannianFiberNormSq_riemannOp_tensorCov_le_mul_sum_of_frame
       (I := I) (M := M) g x e hpars hexpand hrepr v w T⟩
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor
 
 end

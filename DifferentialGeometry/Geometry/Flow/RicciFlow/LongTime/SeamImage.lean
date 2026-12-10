@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem postStage_eq_sliceStage (s : RegularSlice F.observation) :
@@ -25,7 +25,7 @@ theorem postStage_eq_sliceStage (s : RegularSlice F.observation) :
 
 def sliceCast (s : RegularSlice F.observation) :
     (postStage F.observation s.time).Carrier → s.stage.Carrier :=
-  cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier)
+  cast (congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier)
     (postStage_eq_sliceStage s))
 
 theorem sliceRange_of_pointwise (s : RegularSlice F.observation)
@@ -46,7 +46,7 @@ theorem sliceRange_heq_of_pointwise (s : RegularSlice F.observation)
     (hpoint : ∀ x, sliceCast s (f (e x)) = seam x) :
     HEq (range f) (range seam) := by
   have hXY : (postStage F.observation s.time).Carrier = s.stage.Carrier :=
-    congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) (postStage_eq_sliceStage s)
+    congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier) (postStage_eq_sliceStage s)
   have hrange : range (fun x => cast hXY (f x)) = range seam := by
     simpa only [sliceCast] using sliceRange_of_pointwise s f seam e hpoint
   exact (Eq.rec (motive := fun (Z : Type u) (hZ : (postStage F.observation s.time).Carrier = Z) =>
@@ -83,7 +83,7 @@ theorem seamImage_of_pointwise {K : ℕ}
       (range (fun x : Torus =>
         (D.reconstructionAtlas.torusInPrime D.reconstruction b x).val)) := by
   have hXY : (postStage F.observation s.time).Carrier = s.stage.Carrier :=
-    congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) (postStage_eq_sliceStage s)
+    congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier) (postStage_eq_sliceStage s)
   have hrange : range (fun x : Torus => cast hXY
       (cores.map i s.time ht (T.cuspMap q (x, halfZero)))) =
       range (fun x : Torus =>

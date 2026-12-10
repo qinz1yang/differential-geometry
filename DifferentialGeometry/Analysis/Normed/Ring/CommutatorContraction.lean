@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter
 open scoped Topology commutatorElement
 
-namespace DifferentialGeometry.Zassenhaus
+namespace DifferentialGeometry.Analysis.Normed.Ring
 
 section NormedRing
 
@@ -80,4 +80,4 @@ theorem size_commutator_contract (ρ : G →* Rˣ) {a b : G}
 
 end NormedRing
 
-end DifferentialGeometry.Zassenhaus
+end DifferentialGeometry.Analysis.Normed.Ring

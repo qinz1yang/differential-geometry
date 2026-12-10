@@ -13,11 +13,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -74,9 +71,9 @@ theorem ricci_eq_trace_rm04 (g : SmoothRiemannianMetric I M) {x : M}
         (Rm04.domDomCongr curvatureRicciContractionSlots) := by
   classical
   set basis := Module.finBasis Real (TangentSpace I x) with hbasisdef
-  set gInv := basisInvMetric (I := I) g x basis with hgInvdef
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv :=
-    basisInvMetric_isInverse (I := I) g x basis
+  set gInv := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis with hgInvdef
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x basis
   refine tensor0SSpace_ext (𝕜 := Real) 2 x fun u => ?_
   set L : ContinuousMultilinearMap Real (fun _ : Fin 2 => TangentSpace I x) Real :=
     ricciFromRm13At (I := I) (M := M) Rm13 with hLdef
@@ -143,9 +140,9 @@ private theorem trace_sub (g : SmoothRiemannianMetric I M) {x : M} {s : Nat}
       metricTraceFirstTwo0STensor (I := I) g (A - B) := by
   classical
   set basis := Module.finBasis Real (TangentSpace I x) with hbasisdef
-  set gInv := basisInvMetric (I := I) g x basis with hgInvdef
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv :=
-    basisInvMetric_isInverse (I := I) g x basis
+  set gInv := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x basis with hgInvdef
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x basis
   refine tensor0SSpace_ext (𝕜 := Real) s x fun tail => ?_
   have key : ∀ T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x,
       metricTraceFirstTwo0SAt (I := I) g T tail =
@@ -229,19 +226,19 @@ private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)) := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) := by
   intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+  constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem normSq_ricciTraceRep (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
-    normSq0S (I := I) g₁ x 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 4
         ((rmDiffLowAt (I := I) g₁ g₂ x).domDomCongr curvatureRicciContractionSlots) =
       rmDiffSq (I := I) g₁ g₂ x := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₁ x
   rw [rmDiffSq_def]
-  exact normSq0S_domDomCongr (I := I) g₁ x basis (onFrame_inv (I := I) g₁ basis hON)
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_domDomCongr (I := I) g₁ x basis (onFrame_inv (I := I) g₁ basis hON)
     curvatureRicciContractionSlots (rmDiffLowAt (I := I) g₁ g₂ x)
 
 end TraceNorm

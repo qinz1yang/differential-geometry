@@ -42,41 +42,40 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSectors
 
-namespace ClosedTriangle
 
-namespace Sph
 
-namespace Lay
 
-open TwoConeFold
+
+
+
 
 variable (K : SphDatum)
 
 section Germs
 
-theorem mem_apexDisc_one {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
+theorem mem_apexDisc_one {z : ℂ} (hz : z ∈ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K)) :
     z ∈ K.σ.apexDisc K.σ.vertexOne (K.D.apexRadius 0) := by
   refine ⟨?_, ?_⟩
   · rw [K.σ.eps_of_sph K.hσ]
     have := hz.1
     simpa using this
   · rw [disc_of_sph K.hσ, ← SphLayout.norm_rotOne]
-    exact lt_of_lt_of_le hz.2 (radOne_le_apex K)
+    exact lt_of_lt_of_le hz.2 (ClosedTriangleGeometrySphDiscs.radOne_le_apex K)
 
-theorem mem_apexDisc_two {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) :
+theorem mem_apexDisc_two {z : ℂ} (hz : z ∈ discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K)) :
     z ∈ K.σ.apexDisc K.σ.vertexTwo (K.D.apexRadius 1) := by
   refine ⟨?_, ?_⟩
   · rw [K.σ.eps_of_sph K.hσ]
     have := hz.1
     simpa using this
   · rw [disc_of_sph K.hσ, ← SphLayout.norm_rotTwo]
-    exact lt_of_lt_of_le hz.2 (radTwo_le_apex K)
+    exact lt_of_lt_of_le hz.2 (ClosedTriangleGeometrySphDiscs.radTwo_le_apex K)
 
-theorem re_f_of_mem_discOne {z : ℂ} (hz : z ∈ discOneR K (radOne K)) : 1 ≤ (K.D.f z).re := by
+theorem re_f_of_mem_discOne {z : ℂ} (hz : z ∈ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K)) : 1 ≤ (K.D.f z).re := by
   rw [(K.D.f_apexOne z (mem_apexDisc_one K hz)).2]
-  have hn : ‖K.σ.rotOne z‖ ≤ 1 / 2 := (le_of_lt hz.2).trans (radOne_le_half K)
+  have hn : ‖K.σ.rotOne z‖ ≤ 1 / 2 := (le_of_lt hz.2).trans (ClosedTriangleGeometrySphDiscs.radOne_le_half K)
   have hp : ‖K.σ.rotOne z ^ K.σ.p₁ / 2‖ ≤ 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_two]
     have h1 : ‖K.σ.rotOne z‖ ^ K.σ.p₁ ≤ 1 :=
@@ -88,9 +87,9 @@ theorem re_f_of_mem_discOne {z : ℂ} (hz : z ∈ discOneR K (radOne K)) : 1 ≤
   norm_num
   linarith only [hb.1]
 
-theorem re_f_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) : (K.D.f z).re ≤ -1 := by
+theorem re_f_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K)) : (K.D.f z).re ≤ -1 := by
   rw [(K.D.f_apexTwo z (mem_apexDisc_two K hz)).2]
-  have hn : ‖K.σ.rotTwo z‖ ≤ 1 / 2 := (le_of_lt hz.2).trans (radTwo_le_half K)
+  have hn : ‖K.σ.rotTwo z‖ ≤ 1 / 2 := (le_of_lt hz.2).trans (ClosedTriangleGeometrySphDiscs.radTwo_le_half K)
   have hp : ‖K.σ.rotTwo z ^ K.σ.p₂ / 2‖ ≤ 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_two]
     have h1 : ‖K.σ.rotTwo z‖ ^ K.σ.p₂ ≤ 1 :=
@@ -102,15 +101,15 @@ theorem re_f_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) : (K.D.
   norm_num
   linarith only [hb.2]
 
-theorem norm_f_of_mem_discThree {z : ℂ} (hz : z ∈ discThreeR (radThree K)) (h0 : z ≠ 0) :
+theorem norm_f_of_mem_discThree {z : ℂ} (hz : z ∈ discThreeR (ClosedTriangleGeometrySphDiscs.radThree K)) (h0 : z ≠ 0) :
     3 ≤ ‖K.D.f z‖ := by
-  rw [(K.D.f_outer z (norm_pos_iff.mpr h0) (lt_of_lt_of_le hz (radThree_le_apex K))).2,
-    compactOuterGerm, norm_neg, norm_mul, Complex.norm_real, norm_pow, norm_div,
+  rw [(K.D.f_outer z (norm_pos_iff.mpr h0) (lt_of_lt_of_le hz (ClosedTriangleGeometrySphDiscs.radThree_le_apex K))).2,
+    DifferentialGeometry.Geometry.Euclidean.compactOuterGerm, norm_neg, norm_mul, Complex.norm_real, norm_pow, norm_div,
     Complex.norm_conj, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.mpr h0), one_pow,
     mul_one]
   have hn : ‖z‖ ^ K.σ.p₃ ≤ 1 :=
     pow_le_one₀ (norm_nonneg _)
-      ((le_of_lt hz).trans ((radThree_le_half K).trans (by norm_num)))
+      ((le_of_lt hz).trans ((ClosedTriangleGeometrySphDiscs.radThree_le_half K).trans (by norm_num)))
   rw [Real.norm_of_nonneg (by linarith only [hn])]
   linarith only [hn]
 
@@ -184,12 +183,12 @@ theorem im_rot_three_neg {z : ℂ} (h : 0 < K.σ.wallSide 1 z) :
   change 0 < (exp ((K.σ.θ₃ : ℂ) * I) * conj z).im at h
   exact neg_lt_zero.mpr h
 
-theorem main_window_one : ∀ z ∈ mainSet K, z ∈ discOneR K (radOne K) →
+theorem main_window_one : ∀ z ∈ ClosedTriangleGeometrySphPatches.mainSet K, z ∈ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) →
     -(K.σ.θ₁ / 2) < arg (K.σ.rotOne z) ∧ arg (K.σ.rotOne z) < 3 * K.σ.θ₁ / 2 := by
   intro z hm hd
-  have hnd : ¬ radOne K < ‖K.σ.rotOne z‖ := not_lt.mpr (le_of_lt hd.2)
+  have hnd : ¬ ClosedTriangleGeometrySphDiscs.radOne K < ‖K.σ.rotOne z‖ := not_lt.mpr (le_of_lt hd.2)
   rcases hm with ((h | h) | h) | h
-  · have hre := (re_pos_of_triangle K (K.σ.openTriangle_subset h)).2
+  · have hre := (ClosedTriangleGeometrySphPatches.re_pos_of_triangle K (K.σ.openTriangle_subset h)).2
     obtain ⟨-, a, b⟩ := Complex.arg_mem_of_sides K.σ.θ₁_pos K.σ.θ₁_le (im_rotOne_pos K hd.1 (h.2 1))
       (im_rot_rotOne_neg K hd.1 hre (h.2 2))
     exact ⟨by linarith only [a, K.σ.θ₁_pos], by linarith only [b, K.σ.θ₁_pos]⟩
@@ -200,27 +199,27 @@ theorem main_window_one : ∀ z ∈ mainSet K, z ∈ discOneR K (radOne K) →
   · obtain ⟨-, ⟨-, -, -, -, -, hw, -⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
-    · obtain ⟨-, a, b⟩ := arg_of_wedge h'
+    · obtain ⟨-, a, b⟩ := ClosedTriangleGeometryFlatSectors.arg_of_wedge h'
       exact ⟨a, by linarith only [b, K.σ.θ₁_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, -, hw, -⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
-    · obtain ⟨-, a, b⟩ := arg_of_rot_wedge K.σ.θ₁_pos K.σ.θ₁_le h'
+    · obtain ⟨-, a, b⟩ := ClosedTriangleGeometryFlatSectors.arg_of_rot_wedge K.σ.θ₁_pos K.σ.θ₁_le h'
       exact ⟨by linarith only [a, K.σ.θ₁_pos], b⟩
 
-theorem main_window_two : ∀ z ∈ mainSet K, z ∈ discTwoR K (radTwo K) →
+theorem main_window_two : ∀ z ∈ ClosedTriangleGeometrySphPatches.mainSet K, z ∈ discTwoR K (ClosedTriangleGeometrySphDiscs.radTwo K) →
     -(K.σ.θ₂ / 2) < arg (K.σ.rotTwo z) ∧ arg (K.σ.rotTwo z) < 3 * K.σ.θ₂ / 2 := by
   intro z hm hd
-  have hnd : ¬ radTwo K < ‖K.σ.rotTwo z‖ := not_lt.mpr (le_of_lt hd.2)
+  have hnd : ¬ ClosedTriangleGeometrySphDiscs.radTwo K < ‖K.σ.rotTwo z‖ := not_lt.mpr (le_of_lt hd.2)
   rcases hm with ((h | h) | h) | h
-  · have hre := (re_pos_of_triangle K (K.σ.openTriangle_subset h)).2
+  · have hre := (ClosedTriangleGeometrySphPatches.re_pos_of_triangle K (K.σ.openTriangle_subset h)).2
     obtain ⟨-, a, b⟩ := Complex.arg_mem_of_sides K.σ.θ₂_pos K.σ.θ₂_le (im_rotTwo_pos K hre (h.2 2))
       (im_rot_rotTwo_neg K hre (h.2 0))
     exact ⟨by linarith only [a, K.σ.θ₂_pos], by linarith only [b, K.σ.θ₂_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, hw, -⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
-    · obtain ⟨-, a, b⟩ := arg_of_rot_wedge K.σ.θ₂_pos K.σ.θ₂_le h'
+    · obtain ⟨-, a, b⟩ := ClosedTriangleGeometryFlatSectors.arg_of_rot_wedge K.σ.θ₂_pos K.σ.θ₂_le h'
       exact ⟨by linarith only [a, K.σ.θ₂_pos], b⟩
   · exfalso
     obtain ⟨-, ⟨-, -, -, -, hf, -⟩, -⟩ := h
@@ -229,13 +228,13 @@ theorem main_window_two : ∀ z ∈ mainSet K, z ∈ discTwoR K (radTwo K) →
   · obtain ⟨-, ⟨-, -, -, -, -, -, -, -, hw⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
-    · obtain ⟨-, a, b⟩ := arg_of_wedge h'
+    · obtain ⟨-, a, b⟩ := ClosedTriangleGeometryFlatSectors.arg_of_wedge h'
       exact ⟨a, by linarith only [b, K.σ.θ₂_pos]⟩
 
-theorem main_window_three : ∀ z ∈ mainSet K, z ∈ discThreeR (radThree K) →
+theorem main_window_three : ∀ z ∈ ClosedTriangleGeometrySphPatches.mainSet K, z ∈ discThreeR (ClosedTriangleGeometrySphDiscs.radThree K) →
     -(K.σ.θ₃ / 2) < arg z ∧ arg z < 3 * K.σ.θ₃ / 2 := by
   intro z hm hd
-  have hnd : ¬ radThree K < ‖z‖ := not_lt.mpr (le_of_lt hd)
+  have hnd : ¬ ClosedTriangleGeometrySphDiscs.radThree K < ‖z‖ := not_lt.mpr (le_of_lt hd)
   rcases hm with ((h | h) | h) | h
   · obtain ⟨-, a, b⟩ := Complex.arg_mem_of_sides (w := z) K.σ.θ₃_pos K.σ.θ₃_le (h.2 0)
       (im_rot_three_neg K (h.2 1))
@@ -243,12 +242,12 @@ theorem main_window_three : ∀ z ∈ mainSet K, z ∈ discThreeR (radThree K) �
   · obtain ⟨-, ⟨-, -, -, -, -, -, -, hw⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
-    · obtain ⟨-, a, b⟩ := arg_of_wedge h'
+    · obtain ⟨-, a, b⟩ := ClosedTriangleGeometryFlatSectors.arg_of_wedge h'
       exact ⟨a, by linarith only [b, K.σ.θ₃_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, hw⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
-    · obtain ⟨-, a, b⟩ := arg_of_rot_wedge K.σ.θ₃_pos K.σ.θ₃_le h'
+    · obtain ⟨-, a, b⟩ := ClosedTriangleGeometryFlatSectors.arg_of_rot_wedge K.σ.θ₃_pos K.σ.θ₃_le h'
       exact ⟨by linarith only [a, K.σ.θ₃_pos], b⟩
   · exfalso
     obtain ⟨-, ⟨h0, -, -, -, -, -, hn, -⟩, -⟩ := h
@@ -262,10 +261,10 @@ theorem main_window_three : ∀ z ∈ mainSet K, z ∈ discThreeR (radThree K) �
 
 end Windows
 
-end Lay
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSectors

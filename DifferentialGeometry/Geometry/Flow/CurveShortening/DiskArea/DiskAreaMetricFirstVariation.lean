@@ -11,9 +11,8 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -21,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space Q] [hBoundary : I.Boundaryless]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [T2Space Q] hBoundary in
-private theorem SmoothDisk.differential_eq_mfderiv_extension
+private theorem differential_eq_mfderiv_extension
     (u : SmoothDisk (I := I) (Q := Q)) {U : ℂ → Q} {N : Set ℂ}
     (hN : IsOpen N) (hDN : Metric.closedBall (0 : ℂ) 1 ⊆ N)
     (hUN : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ U N) (heq : ∀ z : Disk, U z = u.map z)
@@ -45,12 +44,12 @@ private theorem SmoothDisk.differential_eq_mfderiv_extension
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) v = mfderiv 𝓘(ℝ, ℂ) I U (z : ℂ) v
   exact congrArg (fun (L : ℂ →L[ℝ] E) => L v) (h1.trans h2)
 
-theorem SmoothDisk.hasDerivAt_diskArea_metricFamily
+theorem hasDerivAt_diskArea_metricFamily
     [CompactSpace Q]
-    (c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E) [CompactSpace c.Q]
     (u : SmoothDisk (I := I) (Q := Q)) (g : ℝ → SmoothRiemannianMetric I Q)
-    (J : Set ℝ) {D : RealTimeInterval} {t₀ : ℝ}
-    {hG : MetricFamilySmoothOn D g} (ht₀ : D.regular ∈ 𝓝 t₀)
+    (J : Set ℝ) {D : Analysis.TimeInterval.RealTimeInterval} {t₀ : ℝ}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g} (ht₀ : D.regular ∈ 𝓝 t₀)
     (hJ : J ∈ 𝓝 t₀) (hconf : u.IsConformal (g t₀)) :
     IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g J t₀)) (Metric.closedBall (0 : ℂ) 1) ∧
       HasDerivAt (fun t : ℝ => diskArea (g t) u.map)
@@ -167,7 +166,7 @@ theorem SmoothDisk.hasDerivAt_diskArea_metricFamily
         DifferentialGeometry.Geometry.riemannianAreaDensity (g t) U z from funext hArea, ← hV]
   exact hKderiv'
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 
 end
 
@@ -178,9 +177,8 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 open DifferentialGeometry.Geometry.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -188,12 +186,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   [T2Space Q] [I.Boundaryless]
 
-theorem SmoothDisk.hasDerivAt_diskArea_metricFamily_of_uniqueDiffWithinAt
+theorem hasDerivAt_diskArea_metricFamily_of_uniqueDiffWithinAt
     [CompactSpace Q]
-    (c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E) [CompactSpace c.Q]
     (u : SmoothDisk (I := I) (Q := Q)) (g : ℝ → SmoothRiemannianMetric I Q)
-    (J : Set ℝ) {D : RealTimeInterval} {t₀ : ℝ}
-    {hG : MetricFamilySmoothOn D g} (ht₀ : D.regular ∈ 𝓝 t₀)
+    (J : Set ℝ) {D : Analysis.TimeInterval.RealTimeInterval} {t₀ : ℝ}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g} (ht₀ : D.regular ∈ 𝓝 t₀)
     (hJ : UniqueDiffWithinAt ℝ J t₀) (hconf : u.IsConformal (g t₀)) :
     IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g J t₀)) (Metric.closedBall (0 : ℂ) 1) ∧
       HasDerivAt (fun t : ℝ => diskArea (g t) u.map)
@@ -213,7 +211,7 @@ theorem SmoothDisk.hasDerivAt_diskArea_metricFamily_of_uniqueDiffWithinAt
   rw [he]
   exact SmoothDisk.hasDerivAt_diskArea_metricFamily (hG := hG) c u g univ ht₀ univ_mem hconf
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 
 end
 

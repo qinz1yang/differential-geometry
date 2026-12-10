@@ -11,7 +11,7 @@ public section
 open Set Filter MeasureTheory
 open scoped _root_.Topology Interval
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Integration.Integral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
@@ -60,4 +60,4 @@ theorem hasDerivAt_parametric_integral_right
   filter_upwards [hfixed_int, hmoving_int] with x hxi hxm
   exact (intervalIntegral.integral_add_adjacent_intervals hxi hxm).symm
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Integration.Integral

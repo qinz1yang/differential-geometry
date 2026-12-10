@@ -24,8 +24,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality
 
 universe uM uN uE uH
 
@@ -38,7 +37,7 @@ variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {N : Type uN} [TopologicalSpace N] [ChartedSpace H N]
   [IsManifold I ∞ N] [T2Space N] [SigmaCompactSpace N]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless]
@@ -46,8 +45,8 @@ omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [T2Space M] [T2Space N] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem lVelocity_pull
     (Phi : M ≃ₘ⟮I, I⟯ N) (alpha : Real → M) (s : Real) :
-    lVelocity (I := I) (fun r => Phi (alpha r)) s =
-      mfderiv I I (Phi : M → N) (alpha s) (lVelocity (I := I) alpha s) := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => Phi (alpha r)) s =
+      mfderiv I I (Phi : M → N) (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
   change (mfderiv 𝓘(Real, Real) I (Phi ∘ alpha) s) (1 : Real) = _
   rw [Phi.mfderiv_comp (by decide)]
   rfl
@@ -55,7 +54,7 @@ private theorem lVelocity_pull
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace N] in
 theorem lRegularizedAccel_pull
-    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
     (T s : Real) (x : M) (A : TangentSpace I x) :
     mfderiv I I (Phi : M → N) x
         (lRegularizedAccel (solutionOnPullback (I := I) S Phi) T s x A) =
@@ -81,7 +80,7 @@ theorem lRegularizedAccel_pull
     ((scalarSmoothOfSolution (I := I) S t).contMDiffAt.mdifferentiableAt (by simp))
   have hgradMap :
       mfderiv I I (Phi : M → N) x
-          (gradientFun (I := I) (Diffeomorph.pullbackMetric (I := I) g Phi)
+          (gradientFun (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
             (SP.scalar t) x) =
         gradientFun (I := I) g (S.scalar t) (Phi x) := by
     rw [hscalar, hgrad]
@@ -92,8 +91,8 @@ theorem lRegularizedAccel_pull
         S.ricciAt t (Phi x)
           (vec2 Y (mfderiv I I (Phi : M → N) x A)) := by
     change metricRicci (I := I)
-        (Diffeomorph.pullbackMetric (I := I) g Phi) x (vec2 (Yback Y) A) = _
-    rw [DifferentialGeometry.CheegerGromovCompactness.metricRicci_pullback_eval g Phi]
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi) x (vec2 (Yback Y) A) = _
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricRicci_pullback_eval g Phi]
     congr 1
     funext q
     fin_cases q
@@ -108,8 +107,8 @@ theorem lRegularizedAccel_pull
           (lRegularizedAccel SP T s x A)) := g.symm _ _ _
     _ = (SP.metric t).inner x
         (Yback Y) (lRegularizedAccel SP T s x A) := by
-          rw [show SP.metric t = Diffeomorph.pullbackMetric (I := I) g Phi from rfl,
-            Diffeomorph.pullbackMetric_inner, hY]
+          rw [show SP.metric t = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi from rfl,
+            DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hY]
     _ = 2 * s ^ 2 * (SP.metric t).inner x
           (gradientFun (I := I) (SP.metric t) (SP.scalar t) x) (Yback Y) -
         4 * s * SP.ricciAt t x (vec2 (Yback Y) A) :=
@@ -118,8 +117,8 @@ theorem lRegularizedAccel_pull
           (gradientFun (I := I) g (S.scalar t) (Phi x)) Y -
         4 * s * S.ricciAt t (Phi x)
           (vec2 Y (mfderiv I I (Phi : M → N) x A)) := by
-      rw [show SP.metric t = Diffeomorph.pullbackMetric (I := I) g Phi from rfl,
-        Diffeomorph.pullbackMetric_inner, hgradMap, hY, hric]
+      rw [show SP.metric t = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi from rfl,
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hgradMap, hY, hric]
     _ = g.inner (Phi x)
         Y (lRegularizedAccel S T s (Phi x) (mfderiv I I (Phi : M → N) x A)) := by
       simpa only [t, g] using (lRegularizedAccel_inner S T s (Phi x)
@@ -131,7 +130,7 @@ theorem lRegularizedAccel_pull
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace N] in
 theorem isLRegularizedCurve_pull
-    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (alpha : Real → M) (J : Set Real) (x : M)
     (Z : TangentSpace I x) (halpha :
       IsLRegularizedCurveOn (solutionOnPullback (I := I) S Phi) D T alpha J x Z) :
@@ -146,49 +145,49 @@ theorem isLRegularizedCurve_pull
     obtain ⟨ht, hmd, hvel, hacc⟩ := halpha.2.2 s hs
     refine ⟨ht, (Phi.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)).comp s hmd, ?_, ?_⟩
     · have hmap := chartRep_map_diff (I := I) Phi alpha
-        (fun r => lVelocity (I := I) alpha r) s hmd hvel
+        (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s hmd hvel
       have heq :
-          (fun r => lVelocity (I := I) (fun q => Phi (alpha q)) r) =
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun q => Phi (alpha q)) r) =
             fun r => mfderiv I I (Phi : M → N) (alpha r)
-              (lVelocity (I := I) alpha r) := by
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) := by
         funext r
         exact lVelocity_pull (I := I) Phi alpha r
       rw [heq]
       exact hmap
     · have hnat := covAlong_natMDiff (I := I)
         (S.metric (T - s ^ 2)) Phi alpha
-        (fun r => lVelocity (I := I) alpha r) s hmd hvel
+        (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s hmd hvel
       have hvelEq :
           (fun r => mfderiv I I (Phi : M → N) (alpha r)
-            (lVelocity (I := I) alpha r)) =
-            fun r => lVelocity (I := I) (fun q => Phi (alpha q)) r := by
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r)) =
+            fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun q => Phi (alpha q)) r := by
         funext r
         exact (lVelocity_pull (I := I) Phi alpha r).symm
       have hacc' :
-          covDerivAlong (I := I)
-              (Diffeomorph.pullbackMetric (I := I) (S.metric (T - s ^ 2)) Phi)
-              alpha (fun r => lVelocity (I := I) alpha r) s =
+          ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+              (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (S.metric (T - s ^ 2)) Phi)
+              alpha (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
             lRegularizedAccel (solutionOnPullback (I := I) S Phi) T s (alpha s)
-              (lVelocity (I := I) alpha s) := hacc
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := hacc
       rw [← hvelEq, ← hnat, hacc', lRegularizedAccel_pull, lVelocity_pull]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem solution_pull_inv
-    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N) :
     solutionOnPullback (I := I) (solutionOnPullback (I := I) S Phi) Phi.symm = S := by
   cases S with
   | mk metric =>
       unfold solutionOnPullback
       congr 1
       funext t
-      change Diffeomorph.pullbackMetric
-          (Diffeomorph.pullbackMetric (metric t) Phi) Phi.symm = metric t
-      rw [Diffeomorph.pullbackMetric_trans, Phi.symm_trans_self,
-        Diffeomorph.pullbackMetric_refl]
+      change DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (metric t) Phi) Phi.symm = metric t
+      rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans, Phi.symm_trans_self,
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 theorem lRegularizedDomain_pull
-    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (x : M) (Z : TangentSpace I x) :
     lRegularizedDomain (solutionOnPullback (I := I) S Phi) D T x Z =
       lRegularizedDomain S D T (Phi x) (mfderiv I I (Phi : M → N) x Z) := by
@@ -220,7 +219,7 @@ theorem lRegularizedDomain_pull
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_pull
-    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn (I := I) S D)
     (Phi : M ≃ₘ⟮I, I⟯ N) (T : Real) (x : M) (Z : TangentSpace I x) (s : Real) :
     lRegularizedCurve S D T (Phi x) (mfderiv I I (Phi : M → N) x Z) s =
       Phi (lRegularizedCurve (solutionOnPullback (I := I) S Phi) D T x Z s) := by
@@ -239,7 +238,7 @@ theorem lRegularizedCurve_pull
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 theorem lExpDomain_pull
-    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (x : M) (Z : TangentSpace I x) :
     lExpDomain (solutionOnPullback (I := I) S Phi) D T x Z =
       lExpDomain S D T (Phi x) (mfderiv I I (Phi : M → N) x Z) := by
@@ -251,7 +250,7 @@ theorem lExpDomain_pull
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExp_pull
-    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn (I := I) S D)
     (Phi : M ≃ₘ⟮I, I⟯ N) (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real) :
     lExp S D T (Phi x) (mfderiv I I (Phi : M → N) x Z) tau =
       Phi (lExp (solutionOnPullback (I := I) S Phi) D T x Z tau) := by
@@ -282,10 +281,10 @@ variable {E F H G M N : Type*}
   [I.Boundaryless] [J.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedAccel_pullback
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     (T s : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv I J Φ x (lRegularizedAccel (S.pullback Φ) T s x v) =
       lRegularizedAccel S T s (Φ x) (mfderiv I J Φ x v) := by
@@ -296,7 +295,7 @@ theorem lRegularizedAccel_pullback
     funext y
     exact S.pullback_scalar Φ (T - s ^ 2) y
   have hgrad : mfderiv I J Φ x
-      (gradientFun (Diffeomorph.pullbackMetricCross g Φ)
+      (gradientFun (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ)
         ((S.pullback Φ).scalar (T - s ^ 2)) x) =
       gradientFun g (S.scalar (T - s ^ 2)) (Φ x) := by
     rw [hscalar, gradientFun_pullbackCross g Φ (S.scalar (T - s ^ 2)) x
@@ -304,9 +303,9 @@ theorem lRegularizedAccel_pullback
     rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
     exact (Φ.mfderivToContinuousLinearEquiv (by simp) x).apply_symm_apply _
   change mfderiv I J Φ x
-      ((2 * s ^ 2) • gradientFun (Diffeomorph.pullbackMetricCross g Φ)
+      ((2 * s ^ 2) • gradientFun (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ)
         ((S.pullback Φ).scalar (T - s ^ 2)) x -
-        (4 * s) • ricciSharp (Diffeomorph.pullbackMetricCross g Φ) x v) =
+        (4 * s) • ricciSharp (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x v) =
       (2 * s ^ 2) • gradientFun g (S.scalar (T - s ^ 2)) (Φ x) -
         (4 * s) • ricciSharp g (Φ x) (mfderiv I J Φ x v)
   rw [map_sub, map_smul, map_smul, hgrad, ricciSharp_pullbackMetricCross]
@@ -321,8 +320,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality
 open scoped _root_.Manifold ContDiff
 
 variable {E F H G M N : Type*}
@@ -333,10 +331,10 @@ variable {E F H G M N : Type*}
   [I.Boundaryless] [J.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem IsLRegularizedGeodesicOn.comp_diffeomorph
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     {T : ℝ} {alpha : ℝ → M} {K : Set ℝ}
     (h : IsLRegularizedGeodesicOn (S.pullback Φ) D T alpha K) :
     IsLRegularizedGeodesicOn S D T (Φ ∘ alpha) K := by
@@ -344,18 +342,18 @@ theorem IsLRegularizedGeodesicOn.comp_diffeomorph
   obtain ⟨ht, hmd, hvel, hacc⟩ := h s hs
   refine ⟨ht, (Φ.contMDiff.mdifferentiableAt (by decide)).comp s hmd, ?_, ?_⟩
   · have hmap := chartRep_map_diff Φ alpha
-      (fun r => lVelocity (I := I) alpha r) s hmd hvel
+      (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s hmd hvel
     simpa only [← DifferentialGeometry.Geometry.Metric.lVelocity_comp_diffeomorph, Function.comp_def] using hmap
   · have hnat := covDerivAlong_pullback (S.metric (T - s ^ 2)) Φ alpha
-      (fun r => lVelocity (I := I) alpha r) s hmd hvel
-    change covDerivAlong
-      (Diffeomorph.pullbackMetricCross (S.metric (T - s ^ 2)) Φ) alpha
-      (fun r => lVelocity (I := I) alpha r) s = _ at hacc
+      (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s hmd hvel
+    change DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric (T - s ^ 2)) Φ) alpha
+      (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s = _ at hacc
     rw [hacc, lRegularizedAccel_pullback] at hnat
     simpa only [← DifferentialGeometry.Geometry.Metric.lVelocity_comp_diffeomorph, Function.comp_def] using hnat.symm
 
 theorem isLRegularizedGeodesicOn_pullback_iff
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     {T : ℝ} {alpha : ℝ → M} {K : Set ℝ} :
     IsLRegularizedGeodesicOn (S.pullback Φ) D T alpha K ↔
       IsLRegularizedGeodesicOn S D T (Φ ∘ alpha) K := by
@@ -364,7 +362,7 @@ theorem isLRegularizedGeodesicOn_pullback_iff
   · intro h
     have hsource : IsLRegularizedGeodesicOn
         ((S.pullback Φ).pullback Φ.symm) D T (Φ ∘ alpha) K := by
-      simpa only [SolutionFamily.pullback_symm] using h
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.pullback_symm] using h
     have h' := IsLRegularizedGeodesicOn.comp_diffeomorph (S.pullback Φ) Φ.symm hsource
     have heq : Φ.symm ∘ (Φ ∘ alpha) = alpha := by
       funext s

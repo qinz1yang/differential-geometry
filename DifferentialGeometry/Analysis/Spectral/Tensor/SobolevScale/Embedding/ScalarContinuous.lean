@@ -45,9 +45,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -72,7 +71,7 @@ noncomputable def scalarCcContinuousLinear
 
 noncomputable def scalarHsToContinuous
     (g : SmoothRiemannianMetric I M) :
-    TensorHs (I := I) (M := M) g 0 0
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0
       ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) →L[ℝ] C(M, ℝ) :=
   (scalarCcContinuousLinear (I := I) (M := M) g).extendOfNorm
     (ccToHsLin (I := I) (M := M) g 0 ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ))
@@ -80,7 +79,7 @@ noncomputable def scalarHsToContinuous
 theorem scalarHsToContinuous_apply_ccTensorToHs
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 0) (x : M) :
     scalarHsToContinuous (I := I) (M := M) g
-        (ccTensorToHs (I := I) (M := M) g 0
+        (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0
           ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) T) x =
       TensorRSField.scalar0 T.toSection x := by
   obtain ⟨C, hC, hbound⟩ := scalar0_abs_le_hs (I := I) (M := M) g
@@ -102,9 +101,8 @@ end DifferentialGeometry.Analysis.Spectral
 
 noncomputable section
 namespace DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
@@ -112,17 +110,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
 private theorem tensorHsCongrL_core
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) {a b : ℝ} (h : a = b)
     (T : SmoothCcTensor g 0 0) :
-    tensorHsCongrL g 0 0 h (ccTensorToHs g 0 a T) = ccTensorToHs g 0 b T := by
+    Tensor.SobolevScale.Basic.tensorHsCongrL g 0 0 h (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 a T) = Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 b T := by
   cases h
   rfl
 
 def scalarH1ToContinuous
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) : TensorHs g 0 0 1 →L[ℝ] C(M, ℝ) :=
-  (scalarHsToContinuous g).comp (tensorHsCongrL g 0 0 (by norm_num))
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) : Tensor.SobolevScale.TensorHs g 0 0 1 →L[ℝ] C(M, ℝ) :=
+  (scalarHsToContinuous g).comp (Tensor.SobolevScale.Basic.tensorHsCongrL g 0 0 (by norm_num))
 
 @[simp] theorem scalarH1ToContinuous_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (T : SmoothCcTensor g 0 0) (x : M) :
-    scalarH1ToContinuous g (ccTensorToHs g 0 1 T) x =
+    scalarH1ToContinuous g (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 T) x =
       TensorRSField.scalar0 T.toSection x := by
   simp only [scalarH1ToContinuous, ContinuousLinearMap.comp_apply, tensorHsCongrL_core,
     scalarHsToContinuous_apply_ccTensorToHs]
@@ -133,25 +131,24 @@ noncomputable section
 open Manifold Set
 open scoped BigOperators NNReal ENNReal
 namespace DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
 
-local instance ScalarContinuous.hsNorm (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
+local instance Tensor.SobolevScale.Embedding.hsNorm (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
     NormedAddCommGroup (TensorHs g 0 0 1) := TensorHs.instNormedAddCommGroup
 local instance hsSpace (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
-    NormedSpace ℝ (TensorHs g 0 0 1) :=
-  (TensorHs.instInnerProductSpace (g := g) (r := 0) (s := 0) (σ := 1)).toNormedSpace
+    NormedSpace ℝ (Tensor.SobolevScale.TensorHs g 0 0 1) :=
+  (Tensor.SobolevScale.TensorHs.instInnerProductSpace (g := g) (r := 0) (s := 0) (σ := 1)).toNormedSpace
 private local instance hsComplete (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
-    CompleteSpace (TensorHs g 0 0 1) := TensorHs.instCompleteSpace
+    CompleteSpace (Tensor.SobolevScale.TensorHs g 0 0 1) := Tensor.SobolevScale.TensorHs.instCompleteSpace
 
 def scalarH1PiToContinuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 1) →L[ℝ] C(M, ι → ℝ) :=
+    PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) →L[ℝ] C(M, ι → ℝ) :=
   LinearMap.mkContinuous
     { toFun := fun u => ⟨fun x i => scalarH1ToContinuous g (u i) x,
         continuous_pi fun i => (scalarH1ToContinuous g (u i)).continuous⟩
@@ -172,12 +169,12 @@ def scalarH1PiToContinuous
 
 @[simp] theorem scalarH1PiToContinuous_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
-    (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (x : M) (i : ι) :
+    (u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) (x : M) (i : ι) :
     scalarH1PiToContinuous g u x i = scalarH1ToContinuous g (u i) x := rfl
 
 @[simp] theorem scalarH1PiToContinuous_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (S : ι → SmoothCcTensor g 0 0) (x : M) :
-    scalarH1PiToContinuous g (WithLp.toLp 2 (fun i => ccTensorToHs g 0 1 (S i))) x =
+    scalarH1PiToContinuous g (WithLp.toLp 2 (fun i => Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (S i))) x =
       fun i => TensorRSField.scalar0 (S i).toSection x := by
   funext i
   exact scalarH1ToContinuous_apply_ccTensorToHs g (S i) x

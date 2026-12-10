@@ -9,7 +9,7 @@ public section
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
-  DifferentialGeometry.CheegerGromovCompactness
+  DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold ENNReal NNReal
 

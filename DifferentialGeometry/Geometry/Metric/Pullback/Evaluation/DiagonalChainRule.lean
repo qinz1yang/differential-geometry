@@ -12,11 +12,11 @@ public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace Pullback
+namespace DifferentialGeometry.Geometry.Metric.Pullback.Evaluation
 
-open Bundle Set
+
+
+open _root_.Bundle Set
 open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -270,12 +270,12 @@ private theorem flow_chartGram_contMDiffAt
     (hgram_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
       (fun p : ℝ × ℝ =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1)
           ((Φ_fam t : M → M) x) ((Φ_fam p.2 : M → M) x) i j) (t, t) := by
   classical
   set α : M := (Φ_fam t : M → M) x with hα
@@ -306,11 +306,11 @@ private theorem flow_chartGram_contMDiffAt
       ∈ nhds ((t : ℝ), α) :=
     (isOpen_Ioo.prod (trivializationAt E (TangentSpace I) α).open_baseSet).mem_nhds hmem_dom
   have hgramAt : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (5 : ℕ)
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α p.2 i j) (t, α) :=
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α p.2 i j) (t, α) :=
     ((hgram_DT α i j).of_le h8le).contMDiffAt hdom_nhds |>.of_le
       (by exact_mod_cast (by norm_num : (5 : ℕ) ≤ (8 : ℕ)) : (5 : WithTop ℕ∞) ≤ (8 : ℕ))
   exact ContMDiffAt.comp (x := (t, t))
-    (g := fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α p.2 i j)
+    (g := fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α p.2 i j)
     (by simpa [hα] using hgramAt) hpair
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -323,7 +323,7 @@ theorem evalFormTwoVar_jointFDeriv
     (hgram_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v w : TangentSpace I x) :
     ∃ Q' : (ℝ × ℝ) →L[ℝ] ℝ,
@@ -335,36 +335,36 @@ theorem evalFormTwoVar_jointFDeriv
   have hsummand : ∀ i j : Fin (Module.finrank ℝ E),
       ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
         (fun p : ℝ × ℝ =>
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
               (mfderiv I I (Φ_fam p.2 : M → M) x v))) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
               (mfderiv I I (Φ_fam p.2 : M → M) x w))) j *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j)
         (t, t) := by
     intro i j
     have hV := spatial_pushforward_chartCoord_contMDiffAt (I := I) T Φ_fam hjoint t ht x v
     have hW := spatial_pushforward_chartCoord_contMDiffAt (I := I) T Φ_fam hjoint t ht x w
     have hlinCLM : ∀ p : Fin (Module.finrank ℝ E),
         ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) (5 : ℕ)
-          (fun y : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr y) p) := by
+          (fun y : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr y) p) := by
       intro p
       set L : E →ₗ[ℝ] ℝ :=
         (Finsupp.lapply (R := ℝ) (M := ℝ) (α := Fin (Module.finrank ℝ E)) p).comp
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr.toLinearMap with hL
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr.toLinearMap with hL
       set Lclm : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap L with hLclm
-      have hfun : (fun y : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr y) p)
+      have hfun : (fun y : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr y) p)
           = fun y : E => Lclm y := by funext y; rfl
       rw [hfun, contMDiff_iff_contDiff]
       exact Lclm.contDiff.of_le le_top
     have hVrepr : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
-        (fun p : ℝ × ℝ => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        (fun p : ℝ × ℝ => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
             (mfderiv I I (Φ_fam p.2 : M → M) x v))) i) (t, t) :=
       (hlinCLM i).contMDiffAt.comp (t, t) hV
     have hWrepr : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
-        (fun p : ℝ × ℝ => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        (fun p : ℝ × ℝ => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
             (mfderiv I I (Φ_fam p.2 : M → M) x w))) j) (t, t) :=
       (hlinCLM j).contMDiffAt.comp (t, t) hW
@@ -372,13 +372,13 @@ theorem evalFormTwoVar_jointFDeriv
     exact (hVrepr.mul hWrepr).mul (by simpa [hα] using hG)
   have hsum : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
       (fun p : ℝ × ℝ => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
             (mfderiv I I (Φ_fam p.2 : M → M) x v))) i *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
             (mfderiv I I (Φ_fam p.2 : M → M) x w))) j *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j)
       (t, t) :=
     ContMDiffAt.sum (fun i _ => ContMDiffAt.sum (fun j _ => hsummand i j))
   have hcontAt : ContinuousAt (fun p : ℝ × ℝ => (Φ_fam p.2 : M → M) x) (t, t) := by
@@ -398,13 +398,13 @@ theorem evalFormTwoVar_jointFDeriv
     exact ⟨by rw [← hα]; exact hbase0, by rw [← hα]; exact hsrc0⟩
   have heq : (evalFormTwoVar (I := I) g_DT Φ_fam x v w) =ᶠ[nhds (t, t)]
       (fun p : ℝ × ℝ => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
             (mfderiv I I (Φ_fam p.2 : M → M) x v))) i *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
             (mfderiv I I (Φ_fam p.2 : M → M) x w))) j *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j) := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j) := by
     filter_upwards [hpre] with p hp
     obtain ⟨hb, hsr⟩ := hp
     have hbE : (Φ_fam p.2 : M → M) x ∈ e.baseSet := hb
@@ -415,10 +415,10 @@ theorem evalFormTwoVar_jointFDeriv
     unfold evalFormTwoVar
     rw [hexpand]
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-    have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE
+    have hgramEq : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE
           (I := I) (g_DT p.1) α i j (extChartAt I α ((Φ_fam p.2 : M → M) x))
-        = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j := by
-      unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
+        = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j := by
+      unfold DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE
       rw [(extChartAt I α).left_inv hsr]
     rw [hgramEq]
   have hevalAt : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
@@ -456,6 +456,6 @@ theorem exists_jointFDerivWithinAt_evalFormTwoVar
   intro t ht x v w
   exact ⟨_, ((hclm t ht x).clm_apply (hpush_v t ht x v)).clm_apply (hpush_w t ht x w)⟩
 
-end Pullback
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.Pullback.Evaluation

@@ -14,8 +14,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence
+
 
 open Filter _root_.Topology
 
@@ -25,23 +25,23 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-noncomputable def seqCenter (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k α : Nat) :
+noncomputable def seqCenter (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (k α : Nat) :
     Option ((X.obj k).M) :=
   letI : MetricSpace (X.obj k).M := (P k).ms
   haveI : ProperSpace (X.obj k).M := (P k).proper
   Metric.OrderedNet.netCenter (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
 
-noncomputable def seqRadius (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k α : Nat) : Real :=
+noncomputable def seqRadius (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (k α : Nat) : Real :=
   letI : MetricSpace (X.obj k).M := (P k).ms
   haveI : ProperSpace (X.obj k).M := (P k).proper
   Metric.OrderedNet.netRadius (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
 
-structure NetLimitData (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) where
+structure NetLimitData (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) where
   φ : Nat → Nat
   φ_mono : StrictMono φ
   alive : Nat → Bool
@@ -54,8 +54,8 @@ structure NetLimitData (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
 
 namespace NetLimitData
 
-def subseq {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
+def subseq {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
     (L : NetLimitData hd D P) {ψ : Nat -> Nat} (hψ : StrictMono ψ) :
     NetLimitData hd D P where
   φ := L.φ ∘ ψ
@@ -74,18 +74,18 @@ def subseq {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
 
 end NetLimitData
 
-noncomputable def NetLimitData.lamInf {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)} (L : NetLimitData hd D P)
+noncomputable def NetLimitData.lamInf {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)} (L : NetLimitData hd D P)
     (α : Nat) : Real :=
   hd.lambda D (L.rInf α)
 
-def BInter (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (lamInf : Nat → Real)
+def BInter (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (lamInf : Nat → Real)
     (α β k : Nat) : Prop :=
   ∃ x y : (X.obj k).M,
     seqCenter hd D P k α = some x ∧ seqCenter hd D P k β = some y ∧
     (letI : MetricSpace (X.obj k).M := (P k).ms
      ¬ Disjoint (Metric.ball x (5 * lamInf α)) (Metric.ball y (5 * lamInf β)))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence

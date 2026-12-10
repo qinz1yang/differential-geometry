@@ -5,8 +5,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -19,10 +17,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Tensor
@@ -56,7 +53,7 @@ theorem reprNormSq_le_sum_components_sq
             (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2 := by
   classical
   set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
-  have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
+  have hBnorm_nn : 0 ≤ Bnorm := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisNormConstant_nonneg (E := E) r s
   have h_lin := DifferentialGeometry.Analysis.Elliptic.reprNorm_le_sum_components (I := I) (M := M) g r s T α b
   set V : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))) := Finset.univ with hV_def
@@ -245,7 +242,7 @@ theorem chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp
                   (chartTargetEuclid (I := I) (M := M) α)) ^ 2 := by
   classical
   set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
-  have : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
+  have : 0 ≤ Bnorm := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisNormConstant_nonneg (E := E) r s
   set V : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))) := Finset.univ with hV_def
   set N : ℝ := (V.card : ℝ) with hN_def
@@ -292,7 +289,7 @@ theorem chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp
     rfl
   have hint := setLIntegral_le_const_sum_sq_eLpNorm_two
     (chartTargetEuclid (I := I) (M := M) α) (volume : Measure EuclN)
-    (chartTargetEuclid_measurableSet (I := I) (M := M) α) lhsIntegrand
+    (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α) lhsIntegrand
     (fun Idx Jdx => tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
     (N * Bnorm ^ 2)
     (fun Idx Jdx =>

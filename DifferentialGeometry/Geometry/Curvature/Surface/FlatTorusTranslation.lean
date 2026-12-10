@@ -88,8 +88,8 @@ theorem exists_periodic_cover_of_diffeomorph_addCircle_prod (hE : Module.finrank
     intro y u u' h
     rw [mfderiv_prodMk (h₁.mdifferentiableAt (by decide)) (h₂.mdifferentiableAt (by decide))]
       at h
-    have e1 := DifferentialGeometry.Geometry.FlatSurface.eq_of_mfderiv_addCircle_coe_eq L₁ y u u' (congrArg Prod.fst h)
-    have e2 := DifferentialGeometry.Geometry.FlatSurface.eq_of_mfderiv_addCircle_coe_eq L₂ y u u' (congrArg Prod.snd h)
+    have e1 := DifferentialGeometry.Geometry.Exponential.Flat.eq_of_mfderiv_addCircle_coe_eq L₁ y u u' (congrArg Prod.fst h)
+    have e2 := DifferentialGeometry.Geometry.Exponential.Flat.eq_of_mfderiv_addCircle_coe_eq L₂ y u u' (congrArg Prod.snd h)
     exact T.injective (Prod.ext e1 e2)
   have hcov_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) I cov y) := by
     intro y
@@ -148,8 +148,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
@@ -165,7 +165,7 @@ theorem exists_isometryEquiv_shift_segment_of_flat_torus (hE : Module.finrank �
     exists_periodic_cover_of_diffeomorph_addCircle_prod hE Φ
   obtain ⟨Ψ, Λ, hΨs, hinv, hfibΨ, hle, hreal⟩ :=
     exists_developing_cover_of_flat hE k hn hnorm hcov hsurj hli hper₁ hper₂ hfib hflat
-  exact DifferentialGeometry.Analysis.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
+  exact DifferentialGeometry.Geometry.Curvature.Surface.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
     hfibΨ hle hreal hs hγ
 
 theorem false_of_flat_torus_of_almost_isometry_on_ball (hE : Module.finrank ℝ E = 2)
@@ -207,8 +207,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
@@ -225,7 +225,7 @@ theorem exists_isometryEquiv_shift_segment_of_periodic_cover (hE : Module.finran
     ∃ τ : M ≃ᵢ M, τ (γ 0) = γ s ∧ τ (γ s) = γ (2 * s) := by
   obtain ⟨Ψ, Λ, hΨs, hinv, hfibΨ, hle, hreal⟩ :=
     exists_developing_cover_of_flat hE k hn hnorm hcov hsurj hli hper₁ hper₂ hfib hflat
-  exact DifferentialGeometry.Analysis.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
+  exact DifferentialGeometry.Geometry.Curvature.Surface.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
     hfibΨ hle hreal hs hγ
 
 theorem exists_isometryEquiv_apply_eq_of_flat_torus (hE : Module.finrank ℝ E = 2)
@@ -240,13 +240,13 @@ theorem exists_isometryEquiv_apply_eq_of_flat_torus (hE : Module.finrank ℝ E =
     exists_developing_cover_of_flat hE k hn hnorm hcov hsurj hli hper₁ hper₂ hfib hflat
   obtain ⟨w, rfl⟩ := hΨs x
   obtain ⟨w', rfl⟩ := hΨs x'
-  obtain ⟨τ, hτ⟩ := DifferentialGeometry.Analysis.exists_isometryEquiv_translate hΨs hinv hfibΨ
+  obtain ⟨τ, hτ⟩ := DifferentialGeometry.Geometry.Curvature.Surface.exists_isometryEquiv_translate hΨs hinv hfibΨ
     hle hreal (w' - w)
   exact ⟨τ, by rw [hτ, add_sub_cancel]⟩
 
 end Bundle.ContMDiffRiemannianMetric
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 theorem complex_exists_isometryEquiv_shift_segment {γ : ℝ → ℂ} {s : ℝ} (hs : 0 ≤ s)
     (hγ : ∀ t ∈ Set.Icc 0 (2 * s), ∀ t' ∈ Set.Icc 0 (2 * s), dist (γ t) (γ t') = |t - t'|) :
@@ -256,4 +256,4 @@ theorem complex_exists_isometryEquiv_shift_segment {γ : ℝ → ℂ} {s : ℝ} 
     (fun w w' h => by rw [show w' = w from h.symm, sub_self]; exact zero_mem _)
     (fun _ _ => le_rfl) (fun _ w' => ⟨w', rfl, rfl⟩) hs hγ
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

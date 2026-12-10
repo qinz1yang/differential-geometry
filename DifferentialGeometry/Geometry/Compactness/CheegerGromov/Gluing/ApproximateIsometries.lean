@@ -6,19 +6,18 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing
 
-open Bundle Set Filter
+
+open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
 
 universe u uE uH
 
@@ -33,10 +32,10 @@ theorem staircaseEngineFrontier_of_framedPairwiseApproximateIsometries
       (hconnected : ∀ i : ℕ,
         let _ : TopologicalSpace (Y.obj i).M := (Y.obj i).topology
         ConnectedSpace (Y.obj i).M),
-      BaseInjBound (I := I) Y →
-      Nonempty (SeqBallFramedCoordMetricBounds (I := I) Y) →
+      Bounds.BaseInjBound (I := I) Y →
+      Nonempty (NormalCoordinates.Metric.SeqBallFramedCoordMetricBounds (I := I) Y) →
       HasSubsequencePairwiseApproximateIsometries (I := I) Y
-        (fun k => properMetricOn (I := I) (Y.obj k)
+        (fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (Y.obj k)
           (hcomplete.complete k) (hconnected k))) :
     ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
       StaircaseEngineFrontier (I := I) Y := by
@@ -48,14 +47,14 @@ theorem staircaseEngineFrontier_of_framedPairwiseApproximateIsometries
 
 theorem framedPairwiseApproximateIsometries_of_seqBoundedGeometry
     (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hgeom : SeqBoundedGeometry (I := I) Y) :
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) Y) :
     ∀ (hcomplete : SeqMetricComplete (I := I) Y)
       (hconnected : ∀ i : ℕ,
         let _ : TopologicalSpace (Y.obj i).M := (Y.obj i).topology
         ConnectedSpace (Y.obj i).M),
-      BaseInjBound (I := I) Y →
+      Bounds.BaseInjBound (I := I) Y →
       HasSubsequencePairwiseApproximateIsometries (I := I) Y
-        (fun k => properMetricOn (I := I) (Y.obj k)
+        (fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (Y.obj k)
           (hcomplete.complete k) (hconnected k)) := by
   intro hcomplete hconnected hinj
   exact hasSubsequencePairwiseApproximateIsometries_of_seqBoundedGeometry (I := I) Y
@@ -63,7 +62,7 @@ theorem framedPairwiseApproximateIsometries_of_seqBoundedGeometry
 
 theorem staircaseEngineFrontier_of_seqBoundedGeometry
     (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hgeom : SeqBoundedGeometry (I := I) Y) :
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) Y) :
     StaircaseEngineFrontier (I := I) Y := by
   intro hcomplete hconnected hinj _hbounds
   obtain ⟨φ, hφ, b, hd⟩ :=
@@ -79,7 +78,7 @@ theorem staircaseEngineFrontier_of_seqBoundedGeometry
 def StaircaseEngineSubsequenceFrontier
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) : Prop :=
   ∀ φ : ℕ → ℕ, StrictMono φ →
-    Nonempty (SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) →
+    Nonempty (NormalCoordinates.Metric.SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) →
     StaircaseEngineFrontier (I := I) (X.subseq φ)
 
 theorem staircaseEngineSubsequenceFrontier_of_staircaseEngineFrontier
@@ -91,7 +90,7 @@ theorem staircaseEngineSubsequenceFrontier_of_staircaseEngineFrontier
 
 theorem staircaseEngineSubsequenceFrontier_of_seqBoundedGeometry
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hgeom : SeqBoundedGeometry (I := I) X) :
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) X) :
     StaircaseEngineSubsequenceFrontier (I := I) X :=
   fun φ _hφ _hbounds =>
     staircaseEngineFrontier_of_seqBoundedGeometry (I := I) (X.subseq φ) (hgeom.subseq φ)
@@ -102,7 +101,7 @@ theorem exists_local_pointed_metric_compactness_of_staircaseEngineSubsequenceFro
     (hconnected : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
+    (hinj : Bounds.BaseInjBound (I := I) X)
     (hjets : ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
@@ -112,16 +111,16 @@ theorem exists_local_pointed_metric_compactness_of_staircaseEngineSubsequenceFro
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     (hfrontier : StaircaseEngineSubsequenceFrontier (I := I) X) :
-    ∃ P : MetricCompactLimit (I := I) X,
+    ∃ P : Convergence.MetricCompactLimit (I := I) X,
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
@@ -139,7 +138,7 @@ theorem exists_local_pointed_metric_compactness_of_framedApproximateIsometries
     (hconnected : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
+    (hinj : Bounds.BaseInjBound (I := I) X)
     (hjets : ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
@@ -149,26 +148,26 @@ theorem exists_local_pointed_metric_compactness_of_framedApproximateIsometries
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     (hpair : ∀ (φ : ℕ → ℕ) (_hφ : StrictMono φ)
       (hcompleteφ : SeqMetricComplete (I := I) (X.subseq φ))
       (hconnectedφ : ∀ i : ℕ,
         let _ : TopologicalSpace ((X.subseq φ).obj i).M :=
           ((X.subseq φ).obj i).topology
         ConnectedSpace ((X.subseq φ).obj i).M),
-      BaseInjBound (I := I) (X.subseq φ) →
-      Nonempty (SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) →
+      Bounds.BaseInjBound (I := I) (X.subseq φ) →
+      Nonempty (NormalCoordinates.Metric.SeqBallFramedCoordMetricBounds (I := I) (X.subseq φ)) →
       HasSubsequencePairwiseApproximateIsometries (I := I) (X.subseq φ)
-        (fun k => properMetricOn (I := I) ((X.subseq φ).obj k)
+        (fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) ((X.subseq φ).obj k)
           (hcompleteφ.complete k) (hconnectedφ k))) :
-    ∃ P : MetricCompactLimit (I := I) X,
+    ∃ P : Convergence.MetricCompactLimit (I := I) X,
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
@@ -180,5 +179,5 @@ theorem exists_local_pointed_metric_compactness_of_framedApproximateIsometries
         (hpair φ _hφ hcompleteφ hconnectedφ hinjφ hb)).elim
         (fun C => ⟨C.canonical, C.connected⟩))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing

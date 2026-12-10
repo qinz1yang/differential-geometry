@@ -63,6 +63,8 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -74,7 +76,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
@@ -88,9 +90,9 @@ local instance modelMassMeasurableRP : MeasurableSpace RealProjectivePlane :=
 private local instance modelMassBorelRP : BorelSpace RealProjectivePlane := ⟨rfl⟩
 private local instance modelMassMeasurableCyl : MeasurableSpace (S2 × ℝ) := borel (S2 × ℝ)
 private local instance modelMassBorelCyl : BorelSpace (S2 × ℝ) := ⟨rfl⟩
-private local instance modelMassMeasurableDQ : MeasurableSpace CylinderDiagonalQuotient :=
-  borel CylinderDiagonalQuotient
-private local instance modelMassBorelDQ : BorelSpace CylinderDiagonalQuotient := ⟨rfl⟩
+private local instance modelMassMeasurableDQ : MeasurableSpace DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient :=
+  borel DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient
+private local instance modelMassBorelDQ : BorelSpace DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient := ⟨rfl⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -151,7 +153,7 @@ theorem riemannianVolumeMeasure_scaleTwoRoundProjectiveMetric_univ_eq :
   rw [volume_scaleMetric (I := 𝓡 2) (M := RealProjectivePlane) 2 (by norm_num)
       (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)),
     finrank_euclideanSpace_fin, smul_apply, smul_eq_mul,
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_roundProjectiveMetric_univ_eq,
+    DifferentialGeometry.Geometry.Comparison.Volume.Model.riemannianVolumeMeasure_roundProjectiveMetric_univ_eq,
     ← ENNReal.ofReal_pow (Real.sqrt_nonneg 2) 2, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
   rw [← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
   congr 1
@@ -174,7 +176,7 @@ theorem normalizedShrinkerMass_realProjectivePlaneProduct :
       (φ := fun t : ℝ => t ^ 2 / 4) measurable_const (by fun_prop)]
   rw [lintegral_congr (fun x => by rfl), lintegral_const,
     riemannianVolumeMeasure_scaleTwoRoundProjectiveMetric_univ_eq,
-    lintegral_exp_neg_sq_div_four]
+    Analysis.Integration.Measure.lintegral_exp_neg_sq_div_four]
   rw [show Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 by
     simp [Module.finrank_prod]]
   rw [← ENNReal.ofReal_mul (Real.exp_nonneg (-1)),
@@ -197,22 +199,22 @@ theorem normalizedShrinkerMass_realProjectivePlaneProduct :
   ring
 
 theorem normalizedShrinkerMass_cylinderDiagonalQuotient :
-    normalizedShrinkerMass (I := CylI) (M := CylinderDiagonalQuotient)
+    normalizedShrinkerMass (I := CylI) (M := DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient)
       cylinderDiagonalQuotientMetric
-      (fun x : CylinderDiagonalQuotient => cylinderDiagonalQuotientPotential x) =
+      (fun x : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient => cylinderDiagonalQuotientPotential x) =
     ENNReal.ofReal (Real.exp (-1)) := by
-  have hφ : Measurable cylinderDiagonalQuotientMap :=
-    cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff.continuous.measurable
-  have hg : Measurable (fun y : CylinderDiagonalQuotient =>
+  have hφ : Measurable DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap :=
+    DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff.continuous.measurable
+  have hg : Measurable (fun y : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient =>
       ENNReal.ofReal (Real.exp (-cylinderDiagonalQuotientPotential y))) :=
     ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp
       cylinderDiagonalQuotientPotential_continuous.measurable.neg)
   have hintegral :=
-    DifferentialGeometry.Analysis.Integral.lintegral_exp_eq_inv_two_mul_of_map_eq_two_smul
+    DifferentialGeometry.Analysis.Integration.Measure.lintegral_exp_eq_inv_two_mul_of_map_eq_two_smul
     (riemannianVolumeMeasure (I := CylI) (M := S2 × ℝ) roundThreeCylinderShrinkerMetric)
-    (riemannianVolumeMeasure (I := CylI) (M := CylinderDiagonalQuotient)
+    (riemannianVolumeMeasure (I := CylI) (M := DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient)
       cylinderDiagonalQuotientMetric)
-    cylinderDiagonalQuotientMap hφ
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap hφ
     (f := fun x => roundThreeCylinderShrinkerPotential x)
     (g := fun y => cylinderDiagonalQuotientPotential y) hg
     map_cylinderDiagonalQuotientMap_riemannianVolumeMeasure
@@ -246,8 +248,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle MeasureTheory
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
@@ -327,7 +329,7 @@ private theorem lintegral_exp_neg_planeGaussianPotential :
   have h2 := normalizedShrinkerMass_prod_real (I := 𝓘(ℝ, ℝ)) (M := ℝ)
     (euclideanMetric (E := ℝ)) (f := lineOffsetPotential) (φ := lineOffsetPotential)
       (by fun_prop) (by fun_prop)
-  rw [riemannianVolumeMeasure_euclideanMetric, lintegral_exp_neg_sq_div_four] at h2
+  rw [riemannianVolumeMeasure_euclideanMetric, Analysis.Integration.Measure.lintegral_exp_neg_sq_div_four] at h2
   have h2' : normalizedShrinkerMass (I := (𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) (M := ℝ × ℝ)
         planeEuclideanMetric planeGaussianPotential =
       ENNReal.ofReal ((4 * Real.pi) ^ (-(Module.finrank ℝ (ℝ × ℝ) : ℝ) / 2)) *
@@ -347,7 +349,7 @@ theorem normalizedShrinkerMass_flatGaussianProduct_eq_one :
   change normalizedShrinkerMass (I := ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ))
     (M := (ℝ × ℝ) × ℝ) productEuclideanMetric
     (fun z : (ℝ × ℝ) × ℝ => planeGaussianPotential z.1 + lineOffsetPotential z.2) = 1
-  rw [h3, lintegral_exp_neg_planeGaussianPotential, lintegral_exp_neg_sq_div_four,
+  rw [h3, lintegral_exp_neg_planeGaussianPotential, Analysis.Integration.Measure.lintegral_exp_neg_sq_div_four,
     show Module.finrank ℝ ((ℝ × ℝ) × ℝ) = 3 by simp [Module.finrank_prod]]
   rw [← ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ _),
     ← ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ _),
@@ -381,8 +383,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 

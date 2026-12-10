@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Eucli
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
 public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering
+
 public section
 
 set_option autoImplicit false
@@ -13,19 +15,19 @@ set_option autoImplicit false
 
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace InjectivityRadius
+namespace DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius
+
+
+
 
 open _root_.Bundle _root_.Manifold MeasureTheory _root_.Metric Set
-open _root_.DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 universe u uE uH
 
@@ -48,7 +50,7 @@ lemma hyperbolicRadialVolume_add_le_exp_mul
         Real.exp ((q * (d : Real) + (d + 1 : Nat) / s) * D) *
           hyperbolicRadialVolume q d s := by
   have hsR : s ≤ D + s := by linarith
-  have hratio := hyperbolicRadialVolume_ratio_le d hq hs hsR
+  have hratio := Volume.Segment.hyperbolicRadialVolume_ratio_le d hq hs hsR
   have hsdiv : 0 ≤ D / s := div_nonneg hD hs.le
   have hone : 1 + D / s ≤ Real.exp (D / s) := by
     simpa only [add_comm] using Real.add_one_le_exp (D / s)
@@ -73,7 +75,7 @@ lemma hyperbolicRadialVolume_add_le_exp_mul
           exact mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_left hpow (Real.exp_pos _).le)
             ((pow_nonneg (by positivity : 0 ≤ s / 2) _).trans
-              (hyperbolicRadialVolume_ge d hq hs))
+              (Volume.Segment.hyperbolicRadialVolume_ge d hq hs))
     _ = (2 ^ (d + 1) * Real.exp (q * (d : Real) * s)) *
           Real.exp ((q * (d : Real) + (d + 1 : Nat) / s) * D) *
             hyperbolicRadialVolume q d s := by
@@ -146,19 +148,19 @@ lemma decay_ratio_mul_pow_div_eq
       (lower * tau / (2 * shift * spheres * upper)) * b * e := by
   field_simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem decay_of_curvatureBound
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcomplete : MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
     {K rho : Real} (hK : 0 ≤ K) (hrho : 0 < rho)
-    (hRm : Rm04GlobalBound (I := I) (M := Y.M) Y.metric K)
-    (hbase : HasInjRadiusAt (I := I) Y Y.basepoint rho) :
+    (hRm : Volume.Ball.Rm04GlobalBound (I := I) (M := Y.M) Y.metric K)
+    (hbase : Bounds.HasInjRadiusAt (I := I) Y Y.basepoint rho) :
     exists a C : Real, 0 < a ∧ 0 ≤ C ∧
       ∀ x : Y.M,
-        HasInjRadiusAt (I := I) Y x
+        Bounds.HasInjRadiusAt (I := I) Y x
           (a * rho ^ Module.finrank Real E *
             Real.exp (-C *
               (riemannianEDist I Y.basepoint x).toReal)) := by
@@ -170,10 +172,10 @@ theorem decay_of_curvatureBound
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
   let : ConnectedSpace Y.M := hconn
   have : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-  let hEnorm : IsMetricNorm (I := I) (M := Y.M) Y.metric := by
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := Y.M) Y.metric := by
     intro y w
     with_unfolding_all
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) Y.metric y w
   let Kpos : Real := K + 1
   have hKpos : 0 < Kpos := by
@@ -203,7 +205,7 @@ theorem decay_of_curvatureBound
       (min (Real.pi / (10 * Real.sqrt Kpos)) (1 / 2))
   let s : Real := tau * b
   let dens : Real :=
-    Real.sqrt (((1 / 2 : Real) * modelCoeffMin (E := E) ^ 2) ^ n)
+    Real.sqrt (((1 / 2 : Real) * Volume.Intrinsic.modelCoeffMin (E := E) ^ 2) ^ n)
   let unitVol : Real :=
     ((modelHaar (E := E)) (Metric.ball (0 : E) 1)).toReal
   let lowerC : Real := dens * unitVol
@@ -241,7 +243,7 @@ theorem decay_of_curvatureBound
     dsimp only [dens]
     apply Real.sqrt_pos.mpr
     apply pow_pos
-    exact mul_pos (by norm_num) (sq_pos_of_pos (modelCoeffMin_pos (E := E)))
+    exact mul_pos (by norm_num) (sq_pos_of_pos (Volume.Intrinsic.modelCoeffMin_pos (E := E)))
   have hunit : 0 < unitVol := by
     dsimp only [unitVol]
     exact ENNReal.toReal_pos
@@ -365,7 +367,7 @@ theorem decay_of_curvatureBound
           (Metric.ball (0 : E) s) := by
       exact hbase.injOn_ball hcomplete' hsRho
     obtain ⟨baseChart⟩ :=
-      exists_intrinsic_ball_chart (I := I) Y.metric hEnorm
+      Intrinsic.Framed.exists_intrinsic_ball_chart (I := I) Y.metric hEnorm
         Y.basepoint hlocalS hinjS
     have hmetricS :
         ∀ z ∈ Metric.ball (0 : E) s, ∀ v : E,
@@ -379,7 +381,7 @@ theorem decay_of_curvatureBound
       apply (hcontrolX Y.basepoint).1 z
       exact _root_.Metric.ball_subset_ball hsCtrl.le hz
     let V0 : ENNReal :=
-      riemannianVolumeMeasure (I := I) (M := Y.M)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M)
         Y.metric
         {y : Y.M |
           riemannianEDist I Y.basepoint y <
@@ -387,8 +389,8 @@ theorem decay_of_curvatureBound
     have hV0raw :
         ENNReal.ofReal dens *
             (modelHaar (E := E)) (Metric.ball (0 : E) s) ≤ V0 := by
-      simpa only [dens, V0, smallNormalBall] using
-        (intrinsicBall_vol_ge (I := I) Y.metric hEnorm
+      simpa only [dens, V0, Comparison.Convexity.smallNormalBall] using
+        (Volume.Intrinsic.intrinsicBall_vol_ge (I := I) Y.metric hEnorm
           Y.basepoint hs baseChart hmetricS)
     have hunitEq :
         (modelHaar (E := E)) (Metric.ball (0 : E) 1) =
@@ -410,7 +412,7 @@ theorem decay_of_curvatureBound
           ac_rfl
         _ = ENNReal.ofReal dens *
             (modelHaar (E := E)) (Metric.ball (0 : E) s) := by
-          rw [modelHaar_ball (E := E) hs]
+          rw [Volume.Ball.modelHaar_ball (E := E) hs]
         _ ≤ V0 := hV0raw
     let D : Real := (edist x Y.basepoint).toReal
     have hD : 0 ≤ D := by
@@ -427,18 +429,18 @@ theorem decay_of_curvatureBound
       rw [edist_comm]
       exact (ENNReal.ofReal_toReal hedistTop).symm
     let Vx : ENNReal :=
-      riemannianVolumeMeasure (I := I) (M := Y.M)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M)
         Y.metric
         {y : Y.M |
           riemannianEDist I x y < ENNReal.ofReal s}
     let VxR : ENNReal :=
-      riemannianVolumeMeasure (I := I) (M := Y.M)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M)
         Y.metric
         {y : Y.M |
           riemannianEDist I x y < ENNReal.ofReal (D + s)}
     have hV0shift : V0 ≤ VxR := by
       exact measure_mono
-        (edistBall_shift (I := I) (a := Y.basepoint) (b := x)
+        (Volume.Segment.edistBall_shift (I := I) (a := Y.basepoint) (b := x)
           (t := D) (ρ := s) hdist.le hD hs.le)
     have hRic :
         RicciBoundedBelow (I := I) Y.metric
@@ -458,7 +460,7 @@ theorem decay_of_curvatureBound
           ricciLower_of_rm (I := I) Y.metric
             (by
               simpa only [n,
-                Geometry.Riemannian.VolumeComparison.Rm04GlobalBound] using
+                Comparison.Volume.Ball.Rm04GlobalBound] using
                 hRm)
         have hq2 : q ^ 2 = (n : Real) ^ 2 * K := by
           dsimp only [q]
@@ -498,7 +500,7 @@ theorem decay_of_curvatureBound
         VxR * ENNReal.ofReal (hyperbolicRadialVolume q d s) ≤
           ENNReal.ofReal (hyperbolicRadialVolume q d (D + s)) * Vx := by
       simpa only [VxR, Vx, d, n] using
-        (segmentBall_vol_rel (I := I) Y.metric hEnorm x hq hs
+        (Volume.Segment.Polar.segmentBall_vol_rel (I := I) Y.metric hEnorm x hq hs
           (by linarith : s ≤ D + s) hRic)
     have hmodelShift :
         hyperbolicRadialVolume q d (D + s) ≤
@@ -559,7 +561,7 @@ theorem decay_of_curvatureBound
       rw [← ENNReal.ofReal_mul hcoeffNonneg, hlowMul]
       exact hV0.trans (hV0shift.trans hVxRel)
     have hRmKpos :
-        Rm04GlobalBound (I := I) (M := Y.M)
+        Volume.Ball.Rm04GlobalBound (I := I) (M := Y.M)
           Y.metric Kpos := by
       intro y
       exact (hRm y).trans (by
@@ -579,8 +581,8 @@ theorem decay_of_curvatureBound
     have hno :
         ∀ z, z ∈ Metric.ball (0 : E) (2 * s) → z ≠ 0 →
           ∀ t, t ∈ Ioo (0 : Real) 1 →
-            ¬ IsConjVec (I := I) Y.metric hEnorm x
-              ((t • normalFrame (I := I) Y.metric x z :
+            ¬ ConjugatePoint.IsConjVec (I := I) Y.metric hEnorm x
+              ((t • NormalCoordinates.normalFrame (I := I) Y.metric x z :
                 TangentSpace I x) : E) := by
       intro z hz hz0 t ht
       have htz : t • z ∈ Metric.ball (0 : E) rCtrl := by
@@ -593,7 +595,7 @@ theorem decay_of_curvatureBound
           _ < 2 * s := hz
           _ < rCtrl := htwoCtrl
       have hraw :=
-        intrinsicFrame_not_conj (I := I) Y.metric hEnorm x
+        Intrinsic.Framed.intrinsicFrame_not_conj (I := I) Y.metric hEnorm x
           (t • z) (c := (1 / 2 : Real)) (by norm_num)
           (fun v => (hmetricCtrl (t • z) htz v).1)
       simpa only [map_smul] using hraw
@@ -612,18 +614,18 @@ theorem decay_of_curvatureBound
               ENNReal.ofReal (hyperbolicRadialVolume q d (2 * s)) := by
       calc
         Vx ≤
-            riemannianVolumeMeasure (I := I) (M := Y.M)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M)
               Y.metric
               {y : Y.M |
                 riemannianEDist I x y < ENNReal.ofReal (2 * s)} := by
           exact measure_mono
-            (edistBall_mono (I := I) x (by linarith : s ≤ 2 * s))
+            (Volume.Segment.edistBall_mono (I := I) x (by linarith : s ≤ 2 * s))
         _ ≤
             (volume : Measure
               (EuclideanSpace Real (Fin n))).toSphere Set.univ *
                 ENNReal.ofReal (hyperbolicRadialVolume q d (2 * s)) := by
           simpa only [d, n] using
-            (segmentBall_vol_le_euclidean (I := I) Y.metric hEnorm x hq
+            (Volume.Segment.Ball.segmentBall_vol_le_euclidean (I := I) Y.metric hEnorm x hq
               (by positivity : 0 < 2 * s) hRic)
     have hmodelTwo :
         hyperbolicRadialVolume q d (2 * s) ≤ upperC * s ^ n := by
@@ -631,7 +633,7 @@ theorem decay_of_curvatureBound
         hyperbolicRadialVolume q d (2 * s)
             ≤ (2 * s) ^ (d + 1) *
                 Real.exp (q * (d : Real) * (2 * s)) :=
-          hyperbolicRadialVolume_le d hq (by positivity)
+          Volume.Segment.hyperbolicRadialVolume_le d hq (by positivity)
         _ = upperC * s ^ n := by
           dsimp only [upperC]
           rw [hdSucc, mul_pow]
@@ -696,7 +698,7 @@ theorem decay_of_curvatureBound
     have hquarter : s < (5 * s) / 4 := lt_five_mul_div_four_of_pos hs
     have hcgt :
         ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
-          intrinsicInjRadius (I := I) Y.metric hEnorm x := by
+          InjectivityRadius.intrinsicInjRadius (I := I) Y.metric hEnorm x := by
       simpa only [Vx, P, two_mul] using
         (intrinsicInjRadius_ge_cheeger_gromov_taylor (I := I) (K := Kpos) (R := 5 * s)
           (r₀ := s) (s := s) Y.metric hEnorm x
@@ -729,7 +731,7 @@ theorem decay_of_curvatureBound
     have hfinal :
         ENNReal.ofReal
             (a0 * b ^ n * Real.exp (-Cdecay * D)) ≤
-          intrinsicInjRadius (I := I) Y.metric hEnorm x := by
+          InjectivityRadius.intrinsicInjRadius (I := I) Y.metric hEnorm x := by
       exact (ENNReal.ofReal_le_ofReal hprofileRatio).trans
         (hratio.trans hcgt)
     have haeq : a * rho ^ n = a0 * b ^ n := by
@@ -737,7 +739,7 @@ theorem decay_of_curvatureBound
       rw [div_mul_eq_mul_div, div_eq_iff (pow_ne_zero n hrho.ne')]
     have htarget :
         ENNReal.ofReal (a * rho ^ n * Real.exp (-Cdecay * D)) ≤
-          intrinsicInjRadius (I := I) Y.metric hEnorm x := by
+          InjectivityRadius.intrinsicInjRadius (I := I) Y.metric hEnorm x := by
       rw [show a * rho ^ n * Real.exp (-Cdecay * D) =
           a0 * b ^ n * Real.exp (-Cdecay * D) by rw [haeq]]
       exact hfinal
@@ -745,7 +747,7 @@ theorem decay_of_curvatureBound
       Manifold.riemannianEDist_comm, PointedRiemannianManifold.intrinsicInjRadius]
       using htarget
 
-end InjectivityRadius
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius

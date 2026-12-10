@@ -16,7 +16,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -39,7 +39,7 @@ theorem exists_compact_image_retraction {K : Set B}
       ∀ x ∈ N, r (e x) = x
  := by
   obtain ⟨N, n, e, r, U, hKN, he, hc, hi, hd, hU, heU, hr, hid⟩ :=
-    DifferentialGeometry.Geometry.exists_contMDiff_embedding_retraction_near_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact
       (I := J) hK hne
   let V := U ∩ r ⁻¹' (N : Set B)
   have hV : IsOpen V := hr.continuousOn.isOpen_inter_preimage hU N.isOpen

@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Matrix.EntrywiseOperatorBound
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -18,19 +17,14 @@ open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open MeasureTheory
 open scoped Manifold Topology Bundle ContDiff BigOperators ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.Tensor
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -60,45 +54,45 @@ theorem sum_raw_α_sq_le_sum_raw_β_sq_on_pouInter
               ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
           (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
             ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) ≤
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) ≤
             K_swap *
               ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
                 ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by
+                  (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by
   classical
   set N : ℝ := ((Finset.univ : Finset
         ((Fin r → Fin (Module.finrank ℝ E)) ×
          (Fin s → Fin (Module.finrank ℝ E)))).card : ℝ) with hN_def
   have hN_nn : 0 ≤ N := Nat.cast_nonneg _
   obtain ⟨K_trans, hK_trans_nn, hK_trans_le⟩ :=
-    transitionCoeff_le_uniform_on_pouTsupport (E := E) (I := I) (M := M) r s
+    ChartTransition.transitionCoeff_le_uniform_on_pouTsupport (E := E) (I := I) (M := M) r s
   refine ⟨N * (N * K_trans ^ 2), ?_, ?_⟩
   · exact mul_nonneg hN_nn (mul_nonneg hN_nn (sq_nonneg _))
   intro T α β b hb
   set V : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))) := Finset.univ with hV_def
   have hbα : b ∈ (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α hb.1
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α hb.1
   have hbβ : b ∈ (chartAt H β).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M β hb.2
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M β hb.2
   have hb_inter_βα : b ∈ (chartAt H β).source ∩ (chartAt H α).source := ⟨hbβ, hbα⟩
   have h_trans : ∀ (P : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E))),
-      tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b =
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b =
         ∑ Q ∈ V,
-          transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-            tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b := by
+          ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b := by
     intro P
-    have h_sum := tensorChartComponentRaw_eq_transitionCoeff_sum
+    have h_sum := ChartTransition.tensorChartComponentRaw_eq_transitionCoeff_sum
       (E := E) (I := I) (M := M) g r s T β α P hb_inter_βα
     convert h_sum using 1
   have h_trans' : ∀ P : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)),
-      tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b =
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b =
         ∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
-          transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-            tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b := by
+          ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b := by
     intro P
     simpa [V, hV_def] using h_trans P
   have h_matrix := Matrix.sum_sq_mulVec_le
@@ -106,45 +100,45 @@ theorem sum_raw_α_sq_le_sum_raw_β_sq_on_pouInter
         (Fin s → Fin (Module.finrank ℝ E)))
       (κ := (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)))
-      (fun P Q => transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b)
-      (fun Q => tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b)
+      (fun P Q => ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b)
+      (fun Q => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b)
       (K := K_trans) (fun P Q => hK_trans_le β α P Q b ⟨hb.2, hb.1⟩)
   have h_α_pair_sum :
       (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
         ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) =
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) =
         ∑ P ∈ V,
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2 := by
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2 := by
     rw [show V = (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
         (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))) from
       Finset.univ_product_univ.symm]
     rw [Finset.sum_product
       (f := fun P : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)) =>
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2)]
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2)]
   have h_β_pair_sum :
       (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
         ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) =
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) =
         ∑ Q ∈ V,
-          (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
     rw [show V = (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
         (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))) from
       Finset.univ_product_univ.symm]
     rw [Finset.sum_product
       (f := fun Q : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)) =>
-        (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2)]
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2)]
   have h_α_written :
       (∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
           (Fin s → Fin (Module.finrank ℝ E)),
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2) =
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2) =
         ∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
           (∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
+            ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
     refine Finset.sum_congr rfl ?_
     intro P _
     rw [h_trans' P]
@@ -154,17 +148,17 @@ theorem sum_raw_α_sq_le_sum_raw_β_sq_on_pouInter
   calc
     (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
       ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2)
         = ∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2 :=
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2 :=
           h_α_pair_sum
     _ = ∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
           (∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 :=
+            ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 :=
           h_α_written
     _ ≤ (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E))) : ℝ) *
@@ -173,18 +167,18 @@ theorem sum_raw_α_sq_le_sum_raw_β_sq_on_pouInter
           K_trans ^ 2 *
             ∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
                 (Fin s → Fin (Module.finrank ℝ E)),
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 :=
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 :=
           h_matrix
     _ = N * (N * K_trans ^ 2) *
           ∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-            (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
       rw [h_card]
       ring
     _ = N * (N * K_trans ^ 2) *
           (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
             ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) := by
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) := by
       rw [← h_β_pair_sum]
 
 private theorem finite_pou_weighted_square_bound {ι : Type*}
@@ -204,18 +198,18 @@ theorem pointwise_α_repr_le_sum_β_componentPou_sq
           ‖tensorRSChartESectionRepr (I := I) r s α
               (fun z : M => T.toSection z) b‖ ^ 2 ≤
           K_pt *
-            ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
+            ∑ β ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
               ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
                 ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                  (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by
+                  (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by
   classical
   set N : ℝ := ((Finset.univ : Finset
         ((Fin r → Fin (Module.finrank ℝ E)) ×
          (Fin s → Fin (Module.finrank ℝ E)))).card : ℝ) with hN_def
   have hN_nn : 0 ≤ N := Nat.cast_nonneg _
-  set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
-  have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
-  set N_pou : ℝ := ((chartAtlasPOUFinset (I := I) (M := M)).card : ℝ)
+  set Bnorm : ℝ := DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisNormConstant (E := E) r s with hBnorm_def
+  have hBnorm_nn : 0 ≤ Bnorm := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisNormConstant_nonneg (E := E) r s
+  set N_pou : ℝ := ((Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)).card : ℝ)
     with hN_pou_def
   have hN_pou_nn : 0 ≤ N_pou := Nat.cast_nonneg _
   obtain ⟨K_swap, hK_swap_nn, hK_swap_le⟩ :=
@@ -225,16 +219,16 @@ theorem pointwise_α_repr_le_sum_β_componentPou_sq
   · exact mul_nonneg
       (mul_nonneg hN_pou_nn (mul_nonneg hN_nn (sq_nonneg _))) hK_swap_nn
   intro T α b
-  let S := chartAtlasPOUFinset (I := I) (M := M)
+  let S := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)
   let ρ : M → ℝ := fun β => (chartAtlasPOU I M β : M → ℝ) b
   let R : M → ℝ := fun β =>
     ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
       ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-        (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2
   let Q : M → ℝ := fun β =>
     ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
       ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-        (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx b) ^ 2
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx b) ^ 2
   let V : ℝ := ‖tensorRSChartESectionRepr (I := I) r s α
     (fun z : M => T.toSection z) b‖
   let A : ℝ := N * Bnorm ^ 2
@@ -250,7 +244,7 @@ theorem pointwise_α_repr_le_sum_β_componentPou_sq
     refine Finset.sum_congr rfl (fun Idx _ => ?_)
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun Jdx _ => ?_)
-    unfold tensorChartComponentPou
+    unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou
     exact (mul_pow _ _ 2).symm
   have hρ_zero : ∀ β,
       b ∉ tsupport (fun x : M =>
@@ -284,16 +278,16 @@ theorem pointwise_α_repr_le_sum_β_componentPou_sq
       · simp only [← hQ β, hρ_zero β hbβ, zero_pow (by decide : 2 ≠ 0),
           zero_mul, mul_zero, le_refl]
     have h_total := finite_pou_weighted_square_bound S ρ (V ^ 2) (ρ α) Q
-      (A * K_swap) (chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) b)
+      (A * K_swap) (Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) b)
       ((chartAtlasPOU I M).le_one α b) (sq_nonneg V) h_bound
     simpa only [S, hN_pou_def, mul_assoc] using h_total
   · rw [hρ_zero α hbα, zero_mul]
     exact mul_nonneg (mul_nonneg (mul_nonneg hN_pou_nn hA_nn) hK_swap_nn)
       (Finset.sum_nonneg (fun β _ => hQ_nn β))
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound
 
 end

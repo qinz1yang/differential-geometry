@@ -12,8 +12,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
+
 
 open Filter
 open scoped ContDiff _root_.Manifold _root_.Topology
@@ -23,48 +23,48 @@ variable [FiniteDimensional Real E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-namespace BoundedGeometryNormalChartData
+
 
 theorem exists_stage_metric
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
+    (inp : Gluing.MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (r : Real) :
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (r : Real) :
     ∃ (psi : Nat → Nat)
-        (gInf : LiveSlot L inp.pack r →
+        (gInf : Gluing.CenterMap.LiveSlot L inp.pack r →
           E → (E →L[Real] E →L[Real] Real)),
       StrictMono psi ∧
-      (∀ n (alpha : LiveSlot L inp.pack r),
+      (∀ n (alpha : Gluing.CenterMap.LiveSlot L inp.pack r),
         inp.decay.dist (L.φ (psi n))
-          (seqCenterD inp.decay P L (psi n) (alpha.1 : Nat))
+          (Gluing.CenterMap.seqCenterD inp.decay P L (psi n) (alpha.1 : Nat))
           (X.obj (L.φ (psi n))).basepoint <
             L.rInf (alpha.1 : Nat) + 1) ∧
-      ∀ alpha : LiveSlot L inp.pack r,
+      ∀ alpha : Gluing.CenterMap.LiveSlot L inp.pack r,
         let Ralpha := L.rInf (alpha.1 : Nat) + 1
         let V := Metric.ball (0 : E) (d.phaseRadius Ralpha)
         ContDiffOn Real (∞ : WithTop ℕ∞) (gInf alpha) V ∧
-        MapCInfConvergenceOnCompacts V
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
           (fun n => d.chartMetric (L.φ (psi n))
-            (seqCenterD inp.decay P L (psi n) (alpha.1 : Nat)))
+            (Gluing.CenterMap.seqCenterD inp.decay P L (psi n) (alpha.1 : Nat)))
           (gInf alpha) ∧
         ∀ z ∈ V, ∀ v : E,
           (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf alpha z v v ∧
             gInf alpha z v v ≤ 2 * ‖v‖ ^ 2 := by
   classical
   obtain ⟨N, hN⟩ := eventually_atTop.mp
-    (liveCenters_rInf (I := I) inp.decay P inp.realizes L inp.pack r)
+    (Gluing.Source.liveCenters_rInf (I := I) inp.decay P inp.realizes L inp.pack r)
   let shift : Nat → Nat := fun n => n + N
   have hshift : StrictMono shift := by
     simpa only [shift, id_eq] using strictMono_id.add_const N
-  let V : LiveSlot L inp.pack r → Set E := fun alpha =>
+  let V : Gluing.CenterMap.LiveSlot L inp.pack r → Set E := fun alpha =>
     Metric.ball 0 (d.phaseRadius (L.rInf (alpha.1 : Nat) + 1))
-  let Φ : LiveSlot L inp.pack r → Nat → E →
+  let Φ : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → E →
       (E →L[Real] E →L[Real] Real) := fun alpha n =>
     d.chartMetric (L.φ (shift n))
-      (seqCenterD inp.decay P L (shift n) (alpha.1 : Nat))
-  let Q : LiveSlot L inp.pack r →
+      (Gluing.CenterMap.seqCenterD inp.decay P L (shift n) (alpha.1 : Nat))
+  let Q : Gluing.CenterMap.LiveSlot L inp.pack r →
       (E → (E →L[Real] E →L[Real] Real)) → Prop := fun alpha g =>
     ContDiffOn Real (∞ : WithTop ℕ∞) g (V alpha) ∧
       ∀ z ∈ V alpha, ∀ v : E,
@@ -73,21 +73,21 @@ theorem exists_stage_metric
   have hstep : ∀ alpha (τ : Nat → Nat), StrictMono τ →
       ∃ (σ : Nat → Nat) (g : E → (E →L[Real] E →L[Real] Real)),
         StrictMono σ ∧
-        MapCInfConvergenceOnCompacts (V alpha)
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V alpha)
           (fun n => Φ alpha (τ (σ n))) g ∧ Q alpha g := by
     intro alpha τ hτ
     let index : Nat → Nat := fun n => L.φ (shift (τ n))
-    let X' : PointedRiemannianSeq.{u, uE, uH} (I := I) := X.subseq index
+    let X' : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) := X.subseq index
     let d' : BoundedGeometryNormalChartData (I := I) X' (inp.decay.subseq index) :=
       d.subseq index
     let c : ∀ n : Nat, (X'.obj n).M := fun n =>
-      seqCenterD inp.decay P L (shift (τ n)) (alpha.1 : Nat)
+      Gluing.CenterMap.seqCenterD inp.decay P L (shift (τ n)) (alpha.1 : Nat)
     have hcenter : ∀ n,
         inp.decay.dist (index n) (c n) (X'.obj n).basepoint <
           L.rInf (alpha.1 : Nat) + 1 := by
       intro n
       have hn : N ≤ shift (τ n) := by simp only [shift]; omega
-      simpa only [index, X', c, PointedRiemannianSeq.subseq] using
+      simpa only [index, X', c, CheegerGromov.Pointed.PointedRiemannianSeq.subseq] using
         hN (shift (τ n)) hn alpha
     have hsub : ∀ n,
         V alpha ⊆ Metric.ball (0 : E)
@@ -111,7 +111,7 @@ theorem exists_stage_metric
         exact hconv
     · simpa only [Q] using ⟨hg, hequiv⟩
   obtain ⟨psi0, hpsi0, hall⟩ :=
-    exists_cInf_finite V Φ Q hstep
+    Analysis.Calculus.MapConvergence.exists_cInf_finite V Φ Q hstep
   choose gInf hconv hQ using hall
   let psi : Nat → Nat := shift ∘ psi0
   refine ⟨psi, gInf, hshift.comp hpsi0, ?_, ?_⟩
@@ -129,28 +129,28 @@ theorem exists_stage_metric
   · simpa only [V] using hQAlpha.2
 
 theorem exists_stage_pair
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
+    (inp : Gluing.MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {r : Real}
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (V C1 : LiveSlot L inp.pack r → Set E)
-    (gInf : LiveSlot L inp.pack r →
+    (V C1 : Gluing.CenterMap.LiveSlot L inp.pack r → Set E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack r →
       E → (E →L[Real] E →L[Real] Real))
     (hV : ∀ alpha, V alpha =
       Metric.ball 0 (d.phaseRadius (L.rInf (alpha.1 : Nat) + 1)))
-    (hcenter : ∀ n (alpha : LiveSlot L inp.pack r),
+    (hcenter : ∀ n (alpha : Gluing.CenterMap.LiveSlot L inp.pack r),
       inp.decay.dist ((L.subseq hphi).φ n)
-        (seqCenterD inp.decay P (L.subseq hphi) n (alpha.1 : Nat))
+        (Gluing.CenterMap.seqCenterD inp.decay P (L.subseq hphi) n (alpha.1 : Nat))
         (X.obj ((L.subseq hphi).φ n)).basepoint ≤
           L.rInf (alpha.1 : Nat) + 1)
-    (hmetric : HasStageMetricOn inp P L phi hphi d.chart V C1 gInf)
-    (q : LiveSlot L inp.pack r → NNReal)
-    (hqdata : ∀ alpha : LiveSlot L inp.pack r,
+    (hmetric : Gluing.StageComparison.HasStageMetricOn inp P L phi hphi d.chart V C1 gInf)
+    (q : Gluing.CenterMap.LiveSlot L inp.pack r → NNReal)
+    (hqdata : ∀ alpha : Gluing.CenterMap.LiveSlot L inp.pack r,
       let Ralpha := L.rInf (alpha.1 : Nat) + 1
       0 < q alpha ∧
       6 * (q alpha : Real) < d.phaseRadius Ralpha ∧
@@ -167,23 +167,23 @@ theorem exists_stage_pair
           PhaseFlow.phaseErr (d.phaseK (2 * q alpha)) < 1 / 24) :
     let Lphi := L.subseq hphi
     let index : Nat → Nat := fun n => Lphi.φ n
-    let Xphi : PointedRiemannianSeq.{u, uE, uH} (I := I) :=
+    let Xphi : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) :=
       X.subseq index
     let dphi : BoundedGeometryNormalChartData (I := I) Xphi
         (inp.decay.subseq index) := d.subseq index
-    let c : LiveSlot L inp.pack r → ∀ n : Nat, (Xphi.obj n).M :=
+    let c : Gluing.CenterMap.LiveSlot L inp.pack r → ∀ n : Nat, (Xphi.obj n).M :=
       fun alpha n =>
-        seqCenterD inp.decay P Lphi n (alpha.1 : Nat)
-    ∃ (deltaStage deltaInf : LiveSlot L inp.pack r → Real)
-        (e : LiveSlot L inp.pack r →
+        Gluing.CenterMap.seqCenterD inp.decay P Lphi n (alpha.1 : Nat)
+    ∃ (deltaStage deltaInf : Gluing.CenterMap.LiveSlot L inp.pack r → Real)
+        (e : Gluing.CenterMap.LiveSlot L inp.pack r →
           Nat → OpenPartialHomeomorph (E × E) (E × E))
-        (eInf : LiveSlot L inp.pack r →
+        (eInf : Gluing.CenterMap.LiveSlot L inp.pack r →
           OpenPartialHomeomorph (E × E) (E × E)),
-      (∀ alpha, HasDiagPairConvergence (I := I) (hcomplete.subseq index)
+      (∀ alpha, NormalCoordinates.DiagonalInverse.HasDiagPairConvergence (I := I) (hcomplete.subseq index)
         (c alpha) (q alpha) (q alpha / 2)
         (deltaStage alpha) (deltaInf alpha) (e alpha) (eInf alpha)
         (chart := dphi.chart)) ∧
-      ∀ alpha n, NormalDiagFence (I := I) (Xphi.obj n)
+      ∀ alpha n, NormalCoordinates.Phase.NormalDiagFence (I := I) (Xphi.obj n)
         (c alpha n) (q alpha) (e alpha n)
           (c := dphi.chart n (c alpha n)) ∧
         ApproximatesLinearOn
@@ -200,21 +200,21 @@ theorem exists_stage_pair
   classical
   let Lphi := L.subseq hphi
   let index : Nat → Nat := fun n => Lphi.φ n
-  let Xphi : PointedRiemannianSeq.{u, uE, uH} (I := I) :=
+  let Xphi : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) :=
     X.subseq index
   let dphi : BoundedGeometryNormalChartData (I := I) Xphi
       (inp.decay.subseq index) := d.subseq index
-  let c : LiveSlot L inp.pack r → ∀ n : Nat, (Xphi.obj n).M :=
+  let c : Gluing.CenterMap.LiveSlot L inp.pack r → ∀ n : Nat, (Xphi.obj n).M :=
     fun alpha n =>
-      seqCenterD inp.decay P Lphi n (alpha.1 : Nat)
-  have hslot : ∀ alpha : LiveSlot L inp.pack r,
+      Gluing.CenterMap.seqCenterD inp.decay P Lphi n (alpha.1 : Nat)
+  have hslot : ∀ alpha : Gluing.CenterMap.LiveSlot L inp.pack r,
       ∃ (deltaStage deltaInf : Real)
           (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
           (eInf : OpenPartialHomeomorph (E × E) (E × E)),
-        HasDiagPairConvergence (I := I) (hcomplete.subseq index)
+        NormalCoordinates.DiagonalInverse.HasDiagPairConvergence (I := I) (hcomplete.subseq index)
           (c alpha) (q alpha) (q alpha / 2)
           deltaStage deltaInf e eInf (chart := dphi.chart) ∧
-        ∀ n, NormalDiagFence (I := I) (Xphi.obj n)
+        ∀ n, NormalCoordinates.Phase.NormalDiagFence (I := I) (Xphi.obj n)
           (c alpha n) (q alpha) (e n)
             (c := dphi.chart n (c alpha n)) ∧
           ApproximatesLinearOn
@@ -235,7 +235,7 @@ theorem exists_stage_pair
           (Xphi.obj n).basepoint ≤ Ralpha := by
       intro n
       simpa only [Ralpha, index, Xphi, c, Lphi,
-        InjectivityRadiusDecay.subseq, PointedRiemannianSeq.subseq] using
+        InjectivityRadiusDecay.subseq, CheegerGromov.Pointed.PointedRiemannianSeq.subseq] using
         hcenter n alpha
     obtain ⟨_hC1, hgInf, hconv, hequiv⟩ := hmetric alpha
     rw [hV alpha] at hgInf hconv hequiv
@@ -243,7 +243,7 @@ theorem exists_stage_pair
         (Metric.ball 0 (dphi.phaseRadius Ralpha)) := by
       with_unfolding_all
         exact hgInf
-    have hconv' : MapCInfConvergenceOnCompacts
+    have hconv' : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
         (Metric.ball 0 (dphi.phaseRadius Ralpha))
         (fun n ↦ dphi.chartMetric n (c alpha n)) (gInf alpha) := by
       with_unfolding_all
@@ -259,7 +259,7 @@ theorem exists_stage_pair
     rcases hqdata alpha with
       ⟨hq, hqWide, hqAcc, herr, hinvErr⟩
     exact dphi.exists_diagPair_at (hcomplete.subseq index)
-      (PointedRiemannianSeq.connected_subseq hconn index)
+      (CheegerGromov.Pointed.PointedRiemannianSeq.connected_subseq hconn index)
       Ralpha (c alpha) hc (q alpha) hq
       (by with_unfolding_all exact hqWide)
       (by with_unfolding_all exact hqAcc)
@@ -269,7 +269,7 @@ theorem exists_stage_pair
   choose deltaStage deltaInf e eInf hpair hfence using hslot
   exact ⟨deltaStage, deltaInf, e, eInf, hpair, hfence⟩
 
-end BoundedGeometryNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

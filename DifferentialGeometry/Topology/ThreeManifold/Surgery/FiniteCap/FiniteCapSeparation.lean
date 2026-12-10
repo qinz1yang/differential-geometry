@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function TopologicalSpace DifferentialGeometry.Topology
+open Set Function TopologicalSpace
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 

@@ -9,14 +9,14 @@ noncomputable section
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology (integralSingularHomology)
 
 open scoped ContDiff
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
 
 theorem rfs_homotopy_groups_of_canonical_inputs (o : TangentOrientationSection M) (q : M)

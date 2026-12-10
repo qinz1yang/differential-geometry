@@ -33,7 +33,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -44,7 +43,7 @@ private local instance defsMeasurableSpace : MeasurableSpace M := borel M
 private local instance defsBorelSpace : BorelSpace M := ⟨rfl⟩
 
 def asymptoticReducedVolume
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) : ℝ≥0∞ :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) : ℝ≥0∞ :=
   ⨅ tau : Ioi (0 : ℝ), intrinsicReducedVolume S T p tau
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

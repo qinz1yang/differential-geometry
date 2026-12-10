@@ -8,13 +8,12 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Compactness.Metric.TimeContinuity
 
 open Filter _root_.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -38,7 +37,7 @@ private theorem terminalCoordinate_metric_component_smooth
   exact (contDiffWithinAt_univ.mp h).contDiffWithinAt
 
 theorem solution_metric_coordinates_cInf_at_carrier_time
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {τ : ℝ} (hτ : τ ∈ D.carrier)
     (t : ℕ → ℝ) (ht : ∀ k, t k ∈ D.carrier) (htτ : Tendsto t atTop (𝓝 τ))
     (x₀ : M) (i j : CoordinateIdx (𝕜 := ℝ) E)
@@ -50,7 +49,7 @@ theorem solution_metric_coordinates_cInf_at_carrier_time
     MapCInfConvergenceOnCompacts U
       (fun k => metricFlatModelInChartComponent (I := I) (S.metric (t k)) x₀ i j)
       (metricFlatModelInChartComponent (I := I) (S.metric τ) x₀ i j) := by
-  refine mapCInfConvergenceOnCompacts_of_pointwise_of_local_jet_bounds hU _ _
+  refine Analysis.Calculus.Compactness.mapCInfConvergenceOnCompacts_of_pointwise_of_local_jet_bounds hU _ _
     (fun k => terminalCoordinate_metric_component_smooth
       (S.metric (t k)) x₀ i j hchart) hbdd ?_
   intro y hy
@@ -73,7 +72,7 @@ theorem solution_metric_coordinates_cInf_at_carrier_time
   exact hinner
 
 theorem solution_metric_coordinate_jet_bound_at_carrier_time
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {τ : ℝ} (hτ : τ ∈ D.carrier)
     (t : ℕ → ℝ) (ht : ∀ k, t k ∈ D.carrier) (htτ : Tendsto t atTop (𝓝 τ))
     (x₀ : M) (i j : CoordinateIdx (𝕜 := ℝ) E)
@@ -97,6 +96,6 @@ theorem solution_metric_coordinate_jet_bound_at_carrier_time
   intro y hy
   exact le_of_tendsto (hjet.tendsto_at hy).norm (hC.mono fun k hk => hk y hy)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Compactness.Metric.TimeContinuity
 
 end

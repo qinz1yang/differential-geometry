@@ -4,27 +4,28 @@ public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurveSho
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSolutionCorrespondence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TerminalSolutionExtension
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
+
 @[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-namespace ProductCurve
+
 
 def TerminalClosure [T2Space M]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
   ∀ (T : ℝ), a < T → T ≤ b → ∀ (c : ProductCurve M) (K : ℝ), 0 ≤ K →
     c.IsSolutionOn (I := I) B.family.metric lambda (Ico a T) →
     (∀ x t, t ∈ Ico a T → c.curvature (I := I) B.family.metric lambda x t ≤ K) →
@@ -33,7 +34,7 @@ def TerminalClosure [T2Space M]
       ∀ z t, t ∈ Ico a T → closed.map z t = c.map z t
 
 def Extension [T2Space M]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
   ∀ (T : ℝ), a < T → T < b → ∀ (c : ProductCurve M) (K : ℝ), 0 ≤ K →
     c.IsSolutionOn (I := I) B.family.metric lambda (Ico a T) →
     (∀ x t, t ∈ Ico a T → c.curvature (I := I) B.family.metric lambda x t ≤ K) →
@@ -42,7 +43,7 @@ def Extension [T2Space M]
       ∀ z t, t ∈ Ico a T → extended.map z t = c.map z t
 
 def Continuation [T2Space M]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
   ∀ (T : ℝ), a < T → T ≤ b → ∀ (c : ProductCurve M) (K : ℝ), 0 ≤ K →
     c.IsSolutionOn (I := I) B.family.metric lambda (Ico a T) →
     (∀ x t, t ∈ Ico a T → c.curvature (I := I) B.family.metric lambda x t ≤ K) →
@@ -54,7 +55,7 @@ def Continuation [T2Space M]
         ∀ z t, t ∈ Ico a T → extended.map z t = c.map z t)
 
 theorem continuation_iff_terminalClosure_and_extension [T2Space M]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) :
     Continuation B lambda ↔ TerminalClosure B lambda ∧ Extension B lambda := by
   constructor
   · intro h
@@ -69,18 +70,18 @@ theorem continuation_iff_terminalClosure_and_extension [T2Space M]
 
 theorem terminalClosure_of_quotient (A : QuotientProductAtlas I M)
     [T2Space M] [CompactSpace M] [I.Boundaryless]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda) :
     letI := A.charts
     letI := A.smoothManifold
-    ∀ (Bhat : RicciBackground (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × Surgery.Topology.Circle) D a b),
+    ∀ (Bhat : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I.prod 𝓘(ℝ, ℝ))
+        (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) D a b),
       Bhat.family.metric =
         (fun t => quotientProductMetric A (B.family.metric t) lambda hlambda) →
       TerminalClosure B lambda := by
   let := A.charts
   let := A.smoothManifold
   intro Bhat hBhat T haT hTb c K hK hc hcurv
-  have H := curveShorteningTerminalClosure_of_ricciBackground Bhat
+  have H := RicciFlow.Extinction.CurveShortening.curveShorteningTerminalClosure_of_ricciBackground Bhat
   have hU : (c.unitTangent B.family.metric lambda).SmoothOn (I := I) (Ico a T) :=
     c.field_smoothOn_unitTangent (I := I) B.family.metric lambda hlambda hc.smooth hc.immersed
   have hmap : c.map.IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ))
@@ -103,15 +104,15 @@ theorem terminalClosure_of_quotient (A : QuotientProductAtlas I M)
 
 theorem extension_of_quotient (A : QuotientProductAtlas I M)
     [T2Space M] [I.Boundaryless]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda) :
     letI := A.charts
     letI := A.smoothManifold
-    ∀ (Bhat : RicciBackground (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × Surgery.Topology.Circle) D a b),
+    ∀ (Bhat : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I.prod 𝓘(ℝ, ℝ))
+        (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) D a b),
       Bhat.family.metric =
         (fun t => quotientProductMetric A (B.family.metric t) lambda hlambda) →
-      curveShorteningExtension (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × Surgery.Topology.Circle) Bhat →
+      RicciFlow.Extinction.CurveShortening.curveShorteningExtension (I := I.prod 𝓘(ℝ, ℝ))
+        (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) Bhat →
       Extension B lambda := by
   let := A.charts
   let := A.smoothManifold
@@ -139,50 +140,50 @@ theorem extension_of_quotient (A : QuotientProductAtlas I M)
 
 theorem continuation_of_quotient (A : QuotientProductAtlas I M)
     [T2Space M] [CompactSpace M] [I.Boundaryless]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (hlambda : 0 < lambda) :
     letI := A.charts
     letI := A.smoothManifold
-    ∀ (Bhat : RicciBackground (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × Surgery.Topology.Circle) D a b),
+    ∀ (Bhat : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I.prod 𝓘(ℝ, ℝ))
+        (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) D a b),
       Bhat.family.metric =
         (fun t => quotientProductMetric A (B.family.metric t) lambda hlambda) →
-      curveShorteningContinuation (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × Surgery.Topology.Circle) Bhat →
+      RicciFlow.Extinction.CurveShortening.curveShorteningContinuation (I := I.prod 𝓘(ℝ, ℝ))
+        (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) Bhat →
       Continuation B lambda := by
   let := A.charts
   let := A.smoothManifold
   intro Bhat hBhat H
-  have hsplit := (curveShorteningContinuation_iff_terminalClosure_and_extension
-    (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) Bhat).mp H
+  have hsplit := (RicciFlow.Extinction.CurveShortening.curveShorteningContinuation_iff_terminalClosure_and_extension
+    (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) Bhat).mp H
   exact (continuation_iff_terminalClosure_and_extension
       (I := I) (M := M) B lambda).mpr
     ⟨terminalClosure_of_quotient (I := I) (M := M) A B lambda hlambda Bhat hBhat,
       extension_of_quotient (I := I) (M := M) A B lambda hlambda Bhat hBhat hsplit.2⟩
 
-end ProductCurve
 
-namespace ProductCurve
+
+
 
 variable [IsEmpty M]
 
 theorem terminalClosure_of_isEmpty [T2Space M]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) :
     TerminalClosure B lambda := by
   intro T haT hTb c
   exact ((isEmpty_of_isEmpty : IsEmpty (ProductCurve M)).false c).elim
 
 theorem extension_of_isEmpty [T2Space M]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) :
     Extension B lambda := by
   intro T haT hTb c
   exact ((isEmpty_of_isEmpty : IsEmpty (ProductCurve M)).false c).elim
 
 theorem continuation_of_isEmpty [T2Space M]
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) :
     Continuation B lambda := by
   intro T haT hTb c
   exact ((isEmpty_of_isEmpty : IsEmpty (ProductCurve M)).false c).elim
 
-end ProductCurve
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

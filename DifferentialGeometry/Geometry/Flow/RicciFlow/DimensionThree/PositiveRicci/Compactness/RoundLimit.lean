@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Closed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry
 
 set_option autoImplicit false
@@ -19,9 +19,9 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace HamiltonPositiveRicci
+namespace DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci.Compactness
+
+
 
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Topology.ThreeManifold
@@ -46,7 +46,7 @@ def hamiltonCGHLimitOfSmoothCGH
     (subseq : Nat -> Nat) (hsubseq : StrictMono subseq)
     (hconv : SmoothCGHConverges (I := I) X L subseq)
     (hcomplete : forall t : Real, t ∈ X.D.carrier ->
-      MetricComplete (I := I) (L.atTime (I := I) t)) :
+      Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) :
     HamiltonCGHLimit (I := I) M where
   N := L.M
   topology := L.topology
@@ -85,7 +85,7 @@ theorem HamiltonSourceLink.realizes
     (subseq : Nat -> Nat) (hsubseq : StrictMono subseq)
     (hconv : SmoothCGHConverges (I := I) X L subseq)
     (hcomplete : forall t : Real, t ∈ X.D.carrier ->
-      MetricComplete (I := I) (L.atTime (I := I) t)) :
+      Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) :
     HamiltonSourceRealization (I := I) (M := M) P Q hsel
       (hamiltonCGHLimitOfSmoothCGH (I := I) (M := M) X hsource.origIndex hsource.strictMono
         hsource.toOrig L subseq hsubseq hconv hcomplete) := by
@@ -117,7 +117,7 @@ theorem base_scalar_convergence_of_smooth_cgh
     (hsubseq : StrictMono subseq)
     (hconv : SmoothCGHConverges (I := I) X L subseq)
     (hcomplete : forall t : Real, t ∈ X.D.carrier ->
-      MetricComplete (I := I) (L.atTime (I := I) t)) :
+      Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) :
     hamiltonLimitBaseScalarConvergence (I := I) (M := M) P Q
       (hamiltonCGHLimitOfSmoothCGH (I := I) (M := M) X hsource.origIndex hsource.strictMono
         hsource.toOrig L subseq hsubseq hconv hcomplete) := by
@@ -154,7 +154,7 @@ theorem tracefree_ricci_decay_at_zero_of_smooth_cgh
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -194,12 +194,12 @@ theorem tracefree_ricci_decay_at_zero_of_smooth_cgh
             (L.sourceTerm (L.cghSubseq k)).t2
           DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
             (L.sourceTerm (L.cghSubseq k)).S.scalar
-            (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+            (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
               (L.sourceTerm (L.cghSubseq k)).S) 0 x)
         (fun _t x =>
           DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
             L.S.scalar
-            (DifferentialGeometry.RicciFlow.ricciNorm (I := I) L.S)
+            (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) L.S)
             0 x) := by
     intro _t _ht x
     have hsc := L.cgh.scalar_converges 0 h0 x
@@ -238,24 +238,24 @@ theorem tracefree_ricci_decay_at_zero_of_smooth_cgh
         have hcross :
             DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
                 (L.sourceTerm i).S.scalar
-                (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+                (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
                   (L.sourceTerm i).S)
                 0 (L.cgh.spatial.maps.map k x) =
               DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
                 (hamiltonRescaledSolution (I := I) P Q hsel (L.origIndex i)).scalar
-                (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+                (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
                 (hamiltonRescaledSolution (I := I) P Q hsel (L.origIndex i)))
                 0
                 (L.sourceToOrig i (L.cgh.spatial.maps.map k x)) := by
           simp only [
             DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
             DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqOf,
-            DifferentialGeometry.RicciFlow.ricciNorm,
-            DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
-            DifferentialGeometry.RicciFlow.SolutionFamily.ricci]
+            DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar,
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci]
           rw [hreal.metric_eq i 0 h0]
           exact
-            trace_free_ricci_norm_sq_cross (I := I) (J := I)
+            Naturality.Pullback.trace_free_ricci_norm_sq_cross (I := I) (J := I)
               ((hamiltonRescaledSolution (I := I) P Q hsel
                 (L.origIndex i)).metric 0)
               (L.sourceToOrig i) (L.cgh.spatial.maps.map k x)
@@ -273,7 +273,7 @@ theorem round_at_zero_of_smooth_cgh
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -288,7 +288,7 @@ theorem round_at_zero_of_smooth_cgh
     (subseq : Nat -> Nat) (hsubseq : StrictMono subseq)
     (hconv : SmoothCGHConverges (I := I) X L subseq)
     (hcomplete : forall t : Real, t ∈ X.D.carrier ->
-      MetricComplete (I := I) (L.atTime (I := I) t))
+      Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t))
     (hconnected :
       letI : TopologicalSpace L.M := L.topology
       ConnectedSpace L.M) :
@@ -341,8 +341,8 @@ theorem round_at_zero_of_smooth_cgh
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem smooth_flow_limit_connected
     {X : PointedFlowSeq (I := I)}
-    {mc : MetricCompactLimit (I := I) (X.atZero (I := I))}
-    (d : SmoothFlowLimitSubsequence (I := I) X mc)
+    {mc : Compactness.CheegerGromov.Pointed.Convergence.MetricCompactLimit (I := I) (X.atZero (I := I))}
+    (d : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothFlowLimitSubsequence (I := I) X mc)
     (hconn : letI : TopologicalSpace mc.limit.M := mc.limit.topology
       ConnectedSpace mc.limit.M) :
     letI : TopologicalSpace d.limit.L.M := d.limit.L.topology
@@ -358,8 +358,8 @@ theorem smooth_flow_limit_connected
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem smooth_flow_limit_converges
     {X : PointedFlowSeq (I := I)}
-    {mc : MetricCompactLimit (I := I) (X.atZero (I := I))}
-    (d : SmoothFlowLimitSubsequence (I := I) X mc) :
+    {mc : Compactness.CheegerGromov.Pointed.Convergence.MetricCompactLimit (I := I) (X.atZero (I := I))}
+    (d : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothFlowLimitSubsequence (I := I) X mc) :
     Nonempty (SmoothCGHConverges (I := I) X d.limit.L
       (mc.compSubseq d.φ d.strictMono).subseq) :=
   ⟨SmoothCGHConverges.ofRestrictPullback (I := I)
@@ -383,7 +383,7 @@ theorem constant_positive_sectional_curvature_of_smooth_cgh
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -398,7 +398,7 @@ theorem constant_positive_sectional_curvature_of_smooth_cgh
     (subseq : Nat -> Nat) (hsubseq : StrictMono subseq)
     (hconv : SmoothCGHConverges (I := I) X L subseq)
     (hcomplete : forall t : Real, t ∈ X.D.carrier ->
-      MetricComplete (I := I) (L.atTime (I := I) t))
+      Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t))
     (hconnected :
       letI : TopologicalSpace L.M := L.topology
       ConnectedSpace L.M) :
@@ -418,6 +418,6 @@ theorem constant_positive_sectional_curvature_of_smooth_cgh
   simpa only [admitsConstantPositiveSectionalCurvature] using
     (limit_to_orig (I := I) (M := M) hM h0h hconn hround)
 
-end HamiltonPositiveRicci
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci.Compactness

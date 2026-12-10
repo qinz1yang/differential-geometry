@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -23,8 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 theorem gradient_eq_gradFun
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
@@ -32,10 +29,10 @@ theorem gradient_eq_gradFun
 
 theorem metricFlatMap_gradFun
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
-    metricFlatMap (I := I) g x (gradFun (I := I) g f x) =
+    DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x (gradFun (I := I) g f x) =
       (mfderiv I 𝓘(ℝ, ℝ) f x).toLinearMap := by
   ext v
-  rw [metricFlatMap_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatMap_apply]
   exact inner_gradFun (I := I) g f x v
 
 theorem gradFun_unique
@@ -43,9 +40,9 @@ theorem gradFun_unique
     {w : TangentSpace I x}
     (hw : ∀ v : TangentSpace I x, g.inner x w v = mfderiv I 𝓘(ℝ, ℝ) f x v) :
     w = gradFun (I := I) g f x := by
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext v
-  rw [metricFlatLinear_apply, metricFlatLinear_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
   rw [hw v]
   exact (inner_gradFun (I := I) g f x v).symm
 

@@ -39,7 +39,7 @@ theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc_of_hessian_eq
   have hfTime (x : E) (hx : x ∈ U) : ContinuousOn (fun t => f t x) (Icc a b) :=
     hf.comp (continuous_id.prodMk continuous_const).continuousOn
       (fun _ ht => ⟨ht, hx⟩)
-  apply CheegerGromovCompactness.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc
+  apply Compactness.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc
     hab hU f (fun x hx => (hfTime x hx).mono Ico_subset_Icc_self)
     (fun x hx => (hfTime x hx b ⟨hab.le, le_rfl⟩).mono Ico_subset_Icc_self) hfs
   intro r K hK hKU

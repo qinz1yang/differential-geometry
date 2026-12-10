@@ -42,7 +42,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter
 open scoped Topology
@@ -52,13 +52,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 abbrev chainDiagonal {pBase : CutoffParameters} {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) : CutoffParameters :=
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g) : CutoffParameters :=
   CutoffParameters.diagonal fun n => (S.observation n).parameters
 
 theorem w1_of_preparedSpatialChain {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) :
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : CutoffRecords F q) (ε C1 C2 : ℝ),
       F.tower = S.tower ∧ (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t) ∧
@@ -78,7 +78,7 @@ theorem w1_of_preparedSpatialChain {pBase : CutoffParameters}
   change q.delta t = ((S.observation (Nat.ceil t)).parameters).delta t
   exact (hpref (Nat.ceil t) t ⟨ht, Nat.le_ceil t⟩).1
 
-theorem largerBallScalarLarge_congr {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem largerBallScalarLarge_congr {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ δ' : ℝ → ℝ} (hδ : ∀ t : ℝ, 0 ≤ t → δ t = δ' t)
     (h : LargerBallScalarLargeSupply F δ' (diagonalAccuracy δ')) :
     LargerBallScalarLargeSupply F δ (diagonalAccuracy δ) := by
@@ -93,8 +93,8 @@ theorem largerBallScalarLarge_congr {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hacc'
 
 theorem exists_surgery_with_decaying_accuracy_of_chain {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g)
     (hP6 : ∀ F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g, F.tower = S.tower →
       LargerBallScalarLargeSupply F (chainDiagonal S).delta
         (diagonalAccuracy (chainDiagonal S).delta)) :
@@ -109,9 +109,9 @@ theorem exists_surgery_with_decaying_accuracy_of_chain {pBase : CutoffParameters
       hrecent, largerBallScalarLarge_congr hq (hP6 F hTower)⟩
 
 theorem exists_surgery_with_decaying_accuracy_of_someChain
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (h : ∃ (pBase : CutoffParameters) (C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants)
-      (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g),
+      (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g),
       ∀ F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g, F.tower = S.tower →
         LargerBallScalarLargeSupply F (chainDiagonal S).delta
           (diagonalAccuracy (chainDiagonal S).delta)) :

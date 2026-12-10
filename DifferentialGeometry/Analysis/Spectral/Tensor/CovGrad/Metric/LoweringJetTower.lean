@@ -8,31 +8,28 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basi
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply riemannianFiberNormSq
-  riemannianFiberNormSq_eq_tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (lowerAllUpperIndices_apply)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise)
 
 set_option autoImplicit false
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Elliptic
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.L2.Tensor
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection
-open TensorRSNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -48,7 +45,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 def lowerRSField (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) :
-    Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ (r + s) :=
+    Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ (r + s) :=
   ⟨liftedTensorSection (I := I) (M := M) g r s T.toSection,
     liftedTensorSection_contMDiff (I := I) (M := M) g r s T.toSection⟩
 
@@ -65,7 +62,7 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [Sig
       Tensor0SSpace.toTensorRSSpace
         (liftedTensorSection (I := I) (M := M) g r s T.toSection x) := by
   change (lowerRSField (I := I) (M := M) g r s T).toTensorRSField ∞ x = _
-  exact Tensor0SField.toRS0_eq (n := (∞ : WithTop ℕ∞))
+  exact Coordinates.Field.Tensor0SField.toRS0_eq (n := (∞ : WithTop ℕ∞))
     (lowerRSField (I := I) (M := M) g r s T) x
 
 omit [I.Boundaryless] in
@@ -74,10 +71,10 @@ theorem lowerCc_unit (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (x : M) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + s) I x from
       (lowerCc (I := I) (M := M) g r s T).toSection x)
-        (unitZeroSec (I := I) (M := M) x) =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       liftedTensorSection (I := I) (M := M) g r s T.toSection x := by
   rw [lowerCc_apply, Tensor0SSpace.toRS0_apply]
-  rw [Tensor0SSpace.evalScalar_apply, unitZeroSec_apply]
+  rw [Tensor0SSpace.evalScalar_apply, DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply]
   change ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) 1 Fin.elim0 • _ = _
   rw [ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
 
@@ -102,25 +99,25 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)]
 private lemma lowerCc_grad_rel (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) :
     ∀ y : M,
-      unitModel (I := I) (M := M) g ((r + s) + 1)
-          (covGrad (I := I) (M := M) g 0 (r + s)
+      UnitModel.unitModel (I := I) (M := M) g ((r + s) + 1)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 (r + s)
             (lowerCc (I := I) (M := M) g r s T)) y =
         ContinuousMultilinearMap.domDomCongr (lowerGradPerm r s)
-          (unitModel (I := I) (M := M) g ((r + s) + 1)
+          (UnitModel.unitModel (I := I) (M := M) g ((r + s) + 1)
             (lowerCc (I := I) (M := M) g r (s + 1)
-              (covGrad (I := I) (M := M) g r s T)) y) := by
+              (CovariantGradient.covGrad (I := I) (M := M) g r s T)) y) := by
   classical
   intro y
   apply ContinuousMultilinearMap.ext
   intro v
   rw [ContinuousMultilinearMap.domDomCongr_apply]
-  unfold unitModel
-  have hunit : unitTensor (I := I) (M := M) y =
-      unitZeroSec (I := I) (M := M) y := rfl
+  unfold UnitModel.unitModel
+  have hunit : UnitModel.unitTensor (I := I) (M := M) y =
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y := rfl
   rw [hunit]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 (r + s)
+  rw [CovariantGradient.covGrad_toSection_apply_eval (I := I) (M := M) g 0 (r + s)
     (lowerCc (I := I) (M := M) g r s T) y]
-  rw [tensorCovDerivAt_def]
+  rw [CovariantGradient.tensorCovDerivAt_def]
   rw [Geometry.Curvature.covDeriv_unit_eval_eq
     (I := I) (M := M) g (r + s)
     (lowerCc (I := I) (M := M) g r s T).toSection y]
@@ -128,7 +125,7 @@ private lemma lowerCc_grad_rel (g : SmoothRiemannianMetric I M) (r s : ℕ)
       (fun z : M =>
         (show Tensor0SSpace 0 I z →L[ℝ] Tensor0SSpace (r + s) I z from
           (lowerCc (I := I) (M := M) g r s T).toSection z)
-          (unitZeroSec (I := I) (M := M) z)) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) z)) =
         fun z : M => liftedTensorSection (I := I) (M := M)
           g r s T.toSection z := by
     funext z
@@ -142,22 +139,22 @@ private lemma lowerCc_grad_rel (g : SmoothRiemannianMetric I M) (r s : ℕ)
   have hright :
       (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace ((r + s) + 1) I y from
         (lowerCc (I := I) (M := M) g r (s + 1)
-          (covGrad (I := I) (M := M) g r s T)).toSection y)
-          (unitZeroSec (I := I) (M := M) y) =
+          (CovariantGradient.covGrad (I := I) (M := M) g r s T)).toSection y)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y) =
         liftedTensorSection (I := I) (M := M) g r (s + 1)
-          (covGrad (I := I) (M := M) g r s T).toSection y := by
+          (CovariantGradient.covGrad (I := I) (M := M) g r s T).toSection y := by
     exact lowerCc_unit (I := I) (M := M) g r (s + 1)
-      (covGrad (I := I) (M := M) g r s T) y
+      (CovariantGradient.covGrad (I := I) (M := M) g r s T) y
   have hright_eval :
       Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace ((r + s) + 1) I y from
             (lowerCc (I := I) (M := M) g r (s + 1)
-              (covGrad (I := I) (M := M) g r s T)).toSection y)
-            (unitZeroSec (I := I) (M := M) y))
+              (CovariantGradient.covGrad (I := I) (M := M) g r s T)).toSection y)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y))
           (fun i => v (lowerGradPerm r s i)) =
         Tensor0SSpace.toModel
           (liftedTensorSection (I := I) (M := M) g r (s + 1)
-            (covGrad (I := I) (M := M) g r s T).toSection y)
+            (CovariantGradient.covGrad (I := I) (M := M) g r s T).toSection y)
           (fun i => v (lowerGradPerm r s i)) := by
     exact congrArg
       (fun W : Tensor0SSpace ((r + s) + 1) I y =>
@@ -168,19 +165,19 @@ private lemma lowerCc_grad_rel (g : SmoothRiemannianMetric I M) (r s : ℕ)
   have hcg (Dm : Tensor0SModel r ℝ E)
       (u : Fin (s + 1) → E) :
       TensorRSSpace.toModel
-          ((covGrad (I := I) (M := M) g r s T).toSection y) Dm u =
+          ((CovariantGradient.covGrad (I := I) (M := M) g r s T).toSection y) Dm u =
         TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s T y (u 0)) Dm
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T y (u 0)) Dm
             (Matrix.vecTail u) := by
     change Tensor0SSpace.toModel
         ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-          (covGrad (I := I) (M := M) g r s T).toSection y)
+          (CovariantGradient.covGrad (I := I) (M := M) g r s T).toSection y)
           (Tensor0SSpace.ofModel Dm)) u =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from
-          tensorCovDerivAt (I := I) (M := M) g r s T y (u 0))
+          CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T y (u 0))
           (Tensor0SSpace.ofModel Dm)) (Matrix.vecTail u)
-    exact covGrad_toSection_apply_eval (I := I) (M := M) g r s T y
+    exact CovariantGradient.covGrad_toSection_apply_eval (I := I) (M := M) g r s T y
       (Tensor0SSpace.ofModel Dm) u
   rw [hcg]
   have hupper :
@@ -221,119 +218,119 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma lowerCc_grad_riemannianFiberNormSq (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 ((r + s) + 1) x
-        ((covGrad (I := I) (M := M) g 0 (r + s)
+        ((CovariantGradient.covGrad (I := I) (M := M) g 0 (r + s)
           (lowerCc (I := I) (M := M) g r s T)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r (s + 1) x
-        ((covGrad (I := I) (M := M) g r s T).toSection x) := by
+        ((CovariantGradient.covGrad (I := I) (M := M) g r s T).toSection x) := by
   have hperm :=
-    riemannianFiberNormSq_iteratedCovGrad_eq_of_section_domDomCongr
+    CovGrad.Permutation.riemannianFiberNormSq_iteratedCovGrad_eq_of_section_domDomCongr
       (I := I) (M := M) g ((r + s) + 1) (lowerGradPerm r s)
       (lowerCc (I := I) (M := M) g r (s + 1)
-        (covGrad (I := I) (M := M) g r s T))
-      (covGrad (I := I) (M := M) g 0 (r + s)
+        (CovariantGradient.covGrad (I := I) (M := M) g r s T))
+      (CovariantGradient.covGrad (I := I) (M := M) g 0 (r + s)
         (lowerCc (I := I) (M := M) g r s T))
       (lowerCc_grad_rel (I := I) (M := M) g r s T) 0 x
   have hlower := lowerCc_riemannianFiberNormSq (I := I) (M := M) g r (s + 1)
-    (covGrad (I := I) (M := M) g r s T) x
-  simpa only [iteratedCovGrad_zero, Nat.add_zero] using hperm.trans hlower
+    (CovariantGradient.covGrad (I := I) (M := M) g r s T) x
+  simpa only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero] using hperm.trans hlower
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem lowerCc_jet_riemannianFiberNormSq (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (T : SmoothCcTensor g r s) (hj : j ≤ 2) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 ((r + s) + j) x
-        ((Analysis.Sobolev.iteratedCovGrad
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
           (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
           (lowerCc (I := I) (M := M) g r s T)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-        ((Analysis.Sobolev.iteratedCovGrad
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
           (E := E) (H := H) (I := I) (M := M) g r s j T).toSection x) := by
   have hj' : j = 0 ∨ j = 1 ∨ j = 2 := by omega
   rcases hj' with rfl | rfl | rfl
-  · simpa only [iteratedCovGrad_zero, Nat.add_zero] using
+  · simpa only [CovariantGradient.iteratedCovGrad_zero, Nat.add_zero] using
       lowerCc_riemannianFiberNormSq (I := I) (M := M) g r s T x
-  · simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero, Nat.add_zero] using
+  · simpa only [CovariantGradient.iteratedCovGrad_succ, CovariantGradient.iteratedCovGrad_zero, Nat.add_zero] using
       lowerCc_grad_riemannianFiberNormSq (I := I) (M := M) g r s T x
   · have hperm :=
-      riemannianFiberNormSq_iteratedCovGrad_eq_of_section_domDomCongr
+      CovGrad.Permutation.riemannianFiberNormSq_iteratedCovGrad_eq_of_section_domDomCongr
         (I := I) (M := M) g ((r + s) + 1) (lowerGradPerm r s)
         (lowerCc (I := I) (M := M) g r (s + 1)
-          (covGrad (I := I) (M := M) g r s T))
-        (covGrad (I := I) (M := M) g 0 (r + s)
+          (CovariantGradient.covGrad (I := I) (M := M) g r s T))
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 (r + s)
           (lowerCc (I := I) (M := M) g r s T))
         (lowerCc_grad_rel (I := I) (M := M) g r s T) 1 x
     have hnext := lowerCc_grad_riemannianFiberNormSq (I := I) (M := M) g r (s + 1)
-      (covGrad (I := I) (M := M) g r s T) x
-    simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero, Nat.add_zero] using
+      (CovariantGradient.covGrad (I := I) (M := M) g r s T) x
+    simpa only [CovariantGradient.iteratedCovGrad_succ, CovariantGradient.iteratedCovGrad_zero, Nat.add_zero] using
       hperm.trans hnext
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem lowerCc_jet_norm (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (T : SmoothCcTensor g r s) (hj : j ≤ 2) :
-    ‖Analysis.Sobolev.iteratedCovGrad
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
         (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
         (lowerCc (I := I) (M := M) g r s T)‖ =
-      ‖Analysis.Sobolev.iteratedCovGrad
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
         (E := E) (H := H) (I := I) (M := M) g r s j T‖ := by
   have hsq :
-      ‖Analysis.Sobolev.iteratedCovGrad
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
           (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
           (lowerCc (I := I) (M := M) g r s T)‖ ^ 2 =
-        ‖Analysis.Sobolev.iteratedCovGrad
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
           (E := E) (H := H) (I := I) (M := M) g r s j T‖ ^ 2 := by
     have hleftSq :
-        ‖Analysis.Sobolev.iteratedCovGrad
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
             (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
             (lowerCc (I := I) (M := M) g r s T)‖ ^ 2 =
           ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 ((r + s) + j) x
-            ((Analysis.Sobolev.iteratedCovGrad
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
               (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
               (lowerCc (I := I) (M := M) g r s T)).toSection x)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
       rw [SmoothCcTensor.norm_def]
       have hbridge := tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
         (I := I) (M := M) g 0 ((r + s) + j)
-        (fun x => (Analysis.Sobolev.iteratedCovGrad
+        (fun x => (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
           (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
           (lowerCc (I := I) (M := M) g r s T)).toSection x)
-      rw [show (Analysis.Sobolev.iteratedCovGrad
+      rw [show (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
           (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
           (lowerCc (I := I) (M := M) g r s T)).toFun =
         fun x => TensorRSSpace.toModel
-          ((Analysis.Sobolev.iteratedCovGrad
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
             (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
             (lowerCc (I := I) (M := M) g r s T)).toSection x) from rfl]
       exact hbridge
     have hrightSq :
-        ‖Analysis.Sobolev.iteratedCovGrad
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
             (E := E) (H := H) (I := I) (M := M) g r s j T‖ ^ 2 =
           ∫ x, riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-            ((Analysis.Sobolev.iteratedCovGrad
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
               (E := E) (H := H) (I := I) (M := M) g r s j T).toSection x)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
       rw [SmoothCcTensor.norm_def]
       have hbridge := tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
         (I := I) (M := M) g r (s + j)
-        (fun x => (Analysis.Sobolev.iteratedCovGrad
+        (fun x => (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
           (E := E) (H := H) (I := I) (M := M) g r s j T).toSection x)
-      rw [show (Analysis.Sobolev.iteratedCovGrad
+      rw [show (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
           (E := E) (H := H) (I := I) (M := M) g r s j T).toFun =
         fun x => TensorRSSpace.toModel
-          ((Analysis.Sobolev.iteratedCovGrad
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
             (E := E) (H := H) (I := I) (M := M) g r s j T).toSection x) from rfl]
       exact hbridge
     rw [hleftSq, hrightSq]
     exact integral_congr_ae (Filter.Eventually.of_forall
       (lowerCc_jet_riemannianFiberNormSq (I := I) (M := M) g r s j T hj))
-  have hleft : 0 ≤ ‖Analysis.Sobolev.iteratedCovGrad
+  have hleft : 0 ≤ ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
       (E := E) (H := H) (I := I) (M := M) g 0 (r + s) j
       (lowerCc (I := I) (M := M) g r s T)‖ := norm_nonneg _
-  have hright : 0 ≤ ‖Analysis.Sobolev.iteratedCovGrad
+  have hright : 0 ≤ ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad
       (E := E) (H := H) (I := I) (M := M) g r s j T‖ := norm_nonneg _
   rw [← Real.sqrt_sq hleft, ← Real.sqrt_sq hright, hsq]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric
 
 end

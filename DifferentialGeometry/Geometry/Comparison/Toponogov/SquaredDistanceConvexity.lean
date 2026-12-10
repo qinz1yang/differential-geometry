@@ -24,10 +24,9 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry
 
-open Geometry.Riemannian
-open Geometry.Riemannian.Exponential
-open Geometry.Riemannian.HopfRinow
-open Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -36,8 +35,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem calabiDist_sharp_hess_support_on
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -67,11 +66,11 @@ theorem calabiDist_sharp_hess_support_on
   let r : Real := (riemannianEDist I O x).toReal
   have hdist_ne : riemannianEDist I O x ≠ 0 := by
     intro hzero
-    exact hOx (riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
+    exact hOx (DifferentialGeometry.Geometry.Exponential.riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
   have hr : 0 < r := ENNReal.toReal_pos hdist_ne hfin
-  have hRic : Geometry.Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g 0 :=
-    Geometry.Riemannian.BonnetMyers.ricciLower_of_sec (I := I) g hsec
-  obtain ⟨v, hexp, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm O x hfin
+  have hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) g 0 :=
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLower_of_sec (I := I) g hsec
+  obtain ⟨v, hexp, hlen⟩ := DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top (I := I) g hEnorm O x hfin
   obtain ⟨tail, _hleft, hell⟩ :=
     exists_calabiTail_fraction (I := I) g hEnorm v hexp hlen hr rfl s hs hs_half
   have hdata := calabi_support_of_tail (I := I) g hEnorm 0 le_rfl tail
@@ -83,16 +82,16 @@ theorem calabiDist_sharp_hess_support_on
   obtain ⟨_hrho_inf, hrho_x, hupper, _hrho_ev, _hrho_grad,
     hgrad_norm, _hlap⟩ := hdata
   let rho : M → Real := fun y =>
-    tail.initialLength + branchRadius (I := I) g tail.branch y
+    tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y
   have hrad_x :
-      branchRadius (I := I) g tail.branch x = tail.terminalLength := by
+      DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch x = tail.terminalLength := by
     calc
-      branchRadius (I := I) g tail.branch x =
-          branchRadius (I := I) g tail.branch
+      DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch x =
+          DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch
             (expMapIntrinsic (I := I) g hEnorm tail.splitPoint tail.endpointVector) :=
-        congrArg (branchRadius (I := I) g tail.branch) tail.exp_eq.symm
+        congrArg (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) tail.exp_eq.symm
       _ = Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector) :=
-        branchRadius_exp (I := I) tail.branch tail.source_mem
+        DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius_exp (I := I) tail.branch tail.source_mem
       _ = tail.terminalLength := tail.endpointVector_norm
   have hpx_upper :
       riemannianEDist I tail.splitPoint x ≤ ENNReal.ofReal tail.terminalLength := by
@@ -154,7 +153,7 @@ theorem calabiDist_sharp_hess_support_on
     have hed :
         riemannianEDist I (eta 0) (eta tail.terminalLength) ≤
           ENNReal.ofReal (arcLength (I := I) g eta 0 tail.terminalLength) :=
-      Geometry.Riemannian.Geodesic.riemannianEDist_le_arcLength
+      DifferentialGeometry.Geometry.Comparison.Variation.Curve.riemannianEDist_le_arcLength
         (I := I) g tail.terminalLength_pos.le heta
         (fun t _ => hEnorm (eta t) _)
     have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hed
@@ -163,7 +162,7 @@ theorem calabiDist_sharp_hess_support_on
         ENNReal.toReal_ofReal heta_nonneg] at hreal
       exact hreal
     dsimp only [gamma]
-    rw [arcLength_radial (I := I) g hEnorm tail.splitPoint e,
+    rw [DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.arcLength_radial (I := I) g hEnorm tail.splitPoint e,
       he_unit, Real.sqrt_one, sub_zero, mul_one]
     exact hell_le
   have hsrc :
@@ -181,19 +180,19 @@ theorem calabiDist_sharp_hess_support_on
     rw [hscale, ← expMapIntrinsic_def]
     exact tail.exp_eq
   have hcomp :=
-    Geometry.Riemannian.branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
+    DifferentialGeometry.Geometry.Comparison.Toponogov.branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
       (I := I) g hEnorm tail.splitPoint e tail.terminalLength tail.branch tail.terminalLength_pos he_unit
         hsrc hmin hsec_tail
   rw [hend'] at hcomp
   obtain ⟨U, hUopen, hxU, hbrU⟩ :=
-    branchRadius_open (I := I) tail.branch tail.source_mem
+    DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius_open (I := I) tail.branch tail.source_mem
       (Real.sqrt_pos.mp (tail.endpointVector_norm.symm ▸ tail.terminalLength_pos))
   rw [tail.exp_eq] at hxU
   have hhess := hessFun_add_const (I := I) g tail.initialLength hUopen hbrU hxU
   have hbrDiff := (hbrU x hxU).contMDiffAt (hUopen.mem_nhds hxU) |>.mdifferentiableAt
     (by simp)
   have hgrad : gradientFun (I := I) g rho x =
-      gradientFun (I := I) g (branchRadius (I := I) g tail.branch) x := by
+      gradientFun (I := I) g (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) x := by
     dsimp only [rho]
     rw [gradientFun_add (I := I) g mdifferentiableAt_const hbrDiff,
       gradientFun_const, zero_add]
@@ -201,7 +200,7 @@ theorem calabiDist_sharp_hess_support_on
     hrho_x, hupper, hgrad_norm, ?_⟩
   intro Y
   change hessFun (I := I) g
-    (fun y => tail.initialLength + branchRadius (I := I) g tail.branch y) x Y Y ≤ _
+    (fun y => tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y) x Y Y ≤ _
   rw [hhess, hgrad, ← hell]
   exact hcomp Y
 
@@ -220,10 +219,9 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -347,8 +345,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -364,11 +362,11 @@ private theorem unit_intrinsic_dist_le_abs
       (intrinsicGeodesic (I := I) g hEnorm q u t) ≤ ENNReal.ofReal |t - s| := by
     rcases le_total s t with hst | hts
     · simpa only [hu, Real.sqrt_one, one_mul, abs_of_nonneg (sub_nonneg.mpr hst)] using
-        intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hst
+        Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hst
     · rw [riemannianEDist_comm]
       simpa only [hu, Real.sqrt_one, one_mul,
         abs_of_nonpos (sub_nonpos.mpr hts), neg_sub] using
-        intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hts
+        Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hts
   have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hbound
   rwa [ENNReal.toReal_ofReal (abs_nonneg _)] at h
 
@@ -384,18 +382,18 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
   let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm q u
   have hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma :=
     intrinsicGeodesic_contMDiff (I := I) g hEnorm q u
-  have hgeo : Geometry.Riemannian.Geodesic.IsGeodesic (I := I) g gamma :=
+  have hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic (I := I) g gamma :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm q u
   have hspeed (t : ℝ) : g.inner (gamma t)
-      (curveVelocity (I := I) gamma t) (curveVelocity (I := I) gamma t) = 1 := by
-    exact (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u t).trans hu
+      (ParallelTransport.curveVelocity (I := I) gamma t) (ParallelTransport.curveVelocity (I := I) gamma t) = 1 := by
+    exact (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u t).trans hu
   have hdistCont : Continuous (fun t => (riemannianEDist I p (gamma t)).toReal) := by
     apply continuous_iff_continuousAt.mpr
     intro t
-    apply (ENNReal.continuousAt_toReal (riemannianEDist_ne_top (I := I) p (gamma t))).comp
+    apply (ENNReal.continuousAt_toReal (Exponential.riemannianEDist_ne_top (I := I) p (gamma t))).comp
       (f := fun z : ℝ => riemannianEDist I p (gamma z))
     simpa only [Function.comp_def, riemannianEDist_comm] using
-      ((continuous_riemannianEDist_to (I := I) p).comp hgamma.continuous).continuousAt
+      ((Exponential.continuous_riemannianEDist_to (I := I) p).comp hgamma.continuous).continuousAt
   apply convexOn_of_approx_lower_support
     (f := fun t => t ^ 2 - (riemannianEDist I p (gamma t)).toReal ^ 2) hD
     ((continuous_id.pow 2).sub (hdistCont.pow 2)).continuousOn
@@ -431,10 +429,10 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
       linarith
     have hs_one : s < 1 := lt_of_le_of_lt hs_half (by norm_num)
     let r : ℝ := (riemannianEDist I p (gamma x)).toReal
-    have hfin := riemannianEDist_ne_top (I := I) p (gamma x)
+    have hfin := Exponential.riemannianEDist_ne_top (I := I) p (gamma x)
     have hdist_ne : riemannianEDist I p (gamma x) ≠ 0 := by
       intro hzero
-      exact hpx (riemannianEDist_eq_zero_imp_eq (I := I) p (gamma x) hzero)
+      exact hpx (Exponential.riemannianEDist_eq_zero_imp_eq (I := I) p (gamma x) hzero)
     have hr : 0 < r := ENNReal.toReal_pos hdist_ne hfin
     obtain ⟨rho, U, hU, hxU, hrho, hvalue, hupper, _hgrad, hhess⟩ :=
       calabiDist_sharp_hess_support_on (I := I) g hEnorm hsec hpx hfin s hs hs_half
@@ -455,7 +453,7 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
       nlinarith
     · have hfirst : deriv w x =
           g.inner (gamma x) (gradientFun (I := I) g rho (gamma x))
-            (curveVelocity (I := I) gamma x) := by
+            (ParallelTransport.curveVelocity (I := I) gamma x) := by
         rw [inner_gradientFun]
         have hd := DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along
           I rho gamma x
@@ -464,9 +462,9 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
         with_unfolding_all exact hd.deriv
       have hsecond : deriv (deriv w) x =
           hessFun (I := I) g rho (gamma x)
-            (curveVelocity (I := I) gamma x) (curveVelocity (I := I) gamma x) := by
-        exact deriv2_comp_geo_on (I := I) g hU hrho hgamma hgeo hxU
-      have hbound := hhess (curveVelocity (I := I) gamma x)
+            (ParallelTransport.curveVelocity (I := I) gamma x) (ParallelTransport.curveVelocity (I := I) gamma x) := by
+        exact Hessian.deriv2_comp_geo_on (I := I) g hU hrho hgamma hgeo hxU
+      have hbound := hhess (ParallelTransport.curveVelocity (I := I) gamma x)
       rw [hspeed x, ← hfirst, ← hsecond] at hbound
       change deriv (deriv w) x ≤ (1 - (deriv w x) ^ 2) / ((1 - s) * r) at hbound
       have hden_pos : 0 < (1 - s) * r := mul_pos (sub_pos.mpr hs_one) hr

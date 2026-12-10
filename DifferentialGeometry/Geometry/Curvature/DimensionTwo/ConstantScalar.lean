@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -51,7 +50,7 @@ theorem complete_surface_constant_scalar_round_cover
     rw [metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two (I := I) g hdim x v w w v,
       hscalar x, g.symm x w v]
   have hcompact : CompactSpace M :=
-    Riemannian.compactSpace_of_metricScalarAt_lower_bound_of_finrank_eq_two
+    Comparison.compactSpace_of_metricScalarAt_lower_bound_of_finrank_eq_two
       (I := I) g hcomplete hdim hsigma fun x => (hscalar x).ge
   obtain ⟨cover, hlocal, hquotient, hmetric⟩ :=
     exists_round_two_sphere_quotient_cover_of_constant_positive_sectional_curvature
@@ -110,12 +109,12 @@ theorem complete_surface_constant_scalar_round_cover
     rw [hcomp] at h'
     exact h'.symm
   have hphiMetric (gamma : coveringDeckGroup cover) :
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) (phi gamma) =
         roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
       hmetricR (phi gamma x) (mfderiv (𝓡 2) (𝓡 2) (phi gamma) x v)
         (mfderiv (𝓡 2) (𝓡 2) (phi gamma) x w),
       hmetricR x v w]
@@ -134,7 +133,7 @@ theorem complete_surface_constant_scalar_round_cover
         (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner (phi gamma x)
           (mfderiv (𝓡 2) (𝓡 2) (phi gamma) x v)
           (mfderiv (𝓡 2) (𝓡 2) (phi gamma) x w) := by
-    have h := Diffeomorph.pullbackMetricCross_inner
+    have h := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) (phi gamma) x v w
     rw [hphiMetric gamma] at h
     exact h
@@ -150,7 +149,7 @@ theorem complete_surface_constant_scalar_round_cover
     intro gamma x hx
     exact coveringDeckGroup_eq_one_of_apply_eq hquotient.isCoveringMap gamma x hx
   have hfreeRho : ∀ (gamma : coveringDeckGroup cover) (x : SphereTwo),
-      sphereDiffeo (n := 2) (rho gamma) x = x → gamma = 1 := by
+      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma) x = x → gamma = 1 := by
     intro gamma x hx
     exact hfree gamma x (by rw [← hrho gamma]; exact hx)
   have hdich : ∀ gamma : coveringDeckGroup cover,
@@ -162,11 +161,11 @@ theorem complete_surface_constant_scalar_round_cover
     · left
       intro x
       rw [← hrho gamma, h1]
-      exact Subtype.ext (by simp [sphereDiffeo_coe])
+      exact Subtype.ext (by simp [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe])
     · right
       intro x
       rw [← hrho gamma, hneg]
-      exact Subtype.ext (by simp [sphereDiffeo_coe])
+      exact Subtype.ext (by simp [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe])
   have hfib : Function.Injective cover ∨
       ∀ x y : SphereTwo, cover x = cover y ↔ y = x ∨ y = -x := by
     by_cases hanti : ∃ gamma : coveringDeckGroup cover,

@@ -16,7 +16,7 @@ open Manifold Set Bundle
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] {H : Type*}
@@ -44,4 +44,4 @@ theorem boundaryChart_metric_inner_of_interior
   rw [metricFlatModelInChart_apply_of_target g p hyTarget, hframe]
   rfl
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

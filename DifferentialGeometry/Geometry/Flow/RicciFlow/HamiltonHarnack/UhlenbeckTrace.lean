@@ -12,9 +12,10 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval laplacianAt)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Geometry.Operator.Family (laplacianAt)
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -26,9 +27,9 @@ variable [IsManifold I ∞ M] [T2Space M]
 
 theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq
     [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ D.regular)
     (gSource : SmoothRiemannianMetric I M) {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (hiso : ∀ u v,
@@ -45,9 +46,9 @@ theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq
 
 theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_laplacian_add
     [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ D.regular)
     (gSource : SmoothRiemannianMetric I M) {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (hiso : ∀ u v,
@@ -56,7 +57,7 @@ theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_laplacian_add
         (tensor0SPullbackCLE 2 e
           (hamiltonMAt clock (S.metric clock.time) y)) =
       (1 / 2 : Real) *
-          laplacianAt (flowG (I := I) S) clock.time (S.scalar clock.time) y +
+          laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time (S.scalar clock.time) y +
         normSq0S gSource x 2 (tensor0SPullbackCLE 2 e (S.ricci clock.time y)) +
         S.scalar clock.time y / (2 * clock.elapsed) := by
   rw [metricTracePair0SAt_tensor0SPullbackCLE gSource (S.metric clock.time)
@@ -64,12 +65,12 @@ theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_laplacian_add
   have hnorm :
       normSq0S gSource x 2 (tensor0SPullbackCLE 2 e (S.ricci clock.time y)) =
         normSq0S (S.metric clock.time) y 2 (S.ricci clock.time y) :=
-    DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE gSource (S.metric clock.time)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_tensor0SPullbackCLE gSource (S.metric clock.time)
       x y 2 e hiso _ _
   rw [hnorm]
   rw [hamiltonMAt_metricTrace_eq S hS clock ht y]
   have hevolWithin := scalarEvolution_of_isSolution (I := I) S hS
-    (flowG (I := I) S) (fun _ => rfl) (fun _ => rfl) ⟨clock.time, ht⟩ y
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (fun _ => rfl) (fun _ => rfl) ⟨clock.time, ht⟩ y
   have hevol := hevolWithin.hasDerivAt (D.regular_mem_nhds ht)
   rw [hevol.deriv]
   ring
@@ -77,9 +78,9 @@ theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_laplacian_add
 theorem exists_uhlenbeck_hamiltonM_metricTrace
     [I.Boundaryless]
     {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
-    (clock : HarnackClock) {s : Real}
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) {s : Real}
     (hs : 0 < s) (hst : s < clock.time) (htT : clock.time < T) :
     ∃ φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x,
       ContMDiff I (I.prod 𝓘(Real, E →L[Real] E)) ∞
@@ -96,7 +97,7 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace
           (S.ricci clock.time x)
         metricTracePair0SAt (S.metric s) fixedM =
             (1 / 2 : Real) *
-                laplacianAt (flowG (I := I) S) clock.time (S.scalar clock.time) x +
+                laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) clock.time (S.scalar clock.time) x +
               normSq0S (S.metric s) x 2 fixedRic +
               S.scalar clock.time x / (2 * clock.elapsed) ∧
           metricTracePair0SAt (S.metric s) fixedM =

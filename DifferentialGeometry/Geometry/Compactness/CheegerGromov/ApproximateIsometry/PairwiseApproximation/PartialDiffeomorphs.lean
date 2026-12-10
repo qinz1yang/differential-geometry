@@ -11,20 +11,20 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private theorem closedBall_subset_riemannianClosedBallOf
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (P : ProperMetricOn Y) {r s : ℝ} (hrs : r ≤ s) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (P : CheegerGromov.Pointed.Metric.ProperMetricOn Y) {r s : ℝ} (hrs : r ≤ s) :
     letI := P.ms
     Metric.closedBall Y.basepoint r ⊆ riemannianClosedBallOf Y.metric Y.basepoint s := by
   intro x hx
@@ -37,13 +37,13 @@ private theorem closedBall_subset_riemannianClosedBallOf
   exact ENNReal.ofReal_le_ofReal (hd.trans hrs)
 
 theorem HasPairwiseApproximateIsometries.of_partial_metric_approximations
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (P : ∀ k : ℕ, ProperMetricOn (X.obj k))
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (P : ∀ k : ℕ, CheegerGromov.Pointed.Metric.ProperMetricOn (X.obj k))
     (hpartial : ∀ s : ℝ, 0 < s → ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ p : ℕ,
       ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
         ∃ Ψ : PartialDiffeomorph I I (X.obj k).M (X.obj l).M ∞,
           Ψ (X.obj k).basepoint = (X.obj l).basepoint ∧
-          Nonempty (PartialDiffeomorphMetricApproximation
+          Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
             (riemannianClosedBallOf (X.obj k).metric (X.obj k).basepoint s)
             ε p Ψ (X.obj k).metric (X.obj l).metric)) :
     HasPairwiseApproximateIsometries (X := X) P := by
@@ -67,14 +67,14 @@ theorem HasPairwiseApproximateIsometries.of_partial_metric_approximations
       (closedBall_subset_riemannianClosedBallOf (X.obj k) (P k) hRs)).trans D.source_sub)
   have hU : IsOpen (Metric.ball (X.obj k).basepoint R) := by
     have hb := Metric.isOpen_ball (x := (X.obj k).basepoint) (ε := R)
-    rwa [ProperMetricOn.top_eq (X.obj k) (P k)] at hb
+    rwa [CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq (X.obj k) (P k)] at hb
   let U : TopologicalSpace.Opens (X.obj k).M := ⟨Metric.ball (X.obj k).basepoint R, hU⟩
   have Dsmall := D.mono hsmall le_rfl hε1
   refine ⟨R, hrR, Ψ, ?_, Ψ.toPartialEquiv.injOn.mono hsource, hbase, ⟨Dsmall.forward⟩, ?_⟩
   · intro z
     exact Ψ.isLocalDiffeomorphAt I I ∞ (hsource z.property)
   · refine ⟨Dsmall.reverse.congr (fun y hy => ?_)⟩
-    exact DifferentialGeometry.PartialDiffeomorph.invFunOn_eventuallyEq_symm_on_image
+    exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.invFunOn_eventuallyEq_symm_on_image
       Ψ (U := U) hsource y ((image_mono (Metric.closedBall_subset_ball hrR)) hy)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation

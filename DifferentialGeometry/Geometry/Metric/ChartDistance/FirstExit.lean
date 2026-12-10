@@ -25,8 +25,8 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem edist_comp_le_riemannianCurveELength_of_bound_on_path
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : M → F} {C : ℝ≥0} {U : Set M}
@@ -88,8 +88,8 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mapsTo_chart_ball_of_riemannianCurveELength_lt
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (ψ : OpenPartialHomeomorph F M)
     {R : ℝ} (hR : 0 < R) (hsource : closedBall (0 : F) R ⊆ ψ.source)
@@ -176,8 +176,8 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mem_chart_ball_of_riemannianEDistOf_lt
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (ψ : OpenPartialHomeomorph F M)
     {R : ℝ} (hR : 0 < R) (hsource : closedBall (0 : F) R ⊆ ψ.source)
@@ -199,8 +199,8 @@ theorem mem_chart_ball_of_riemannianEDistOf_lt
     g ψ hR hsource hψinv hbound hγ hγ0 hshort
   simpa only [hγ1] using hmaps (right_mem_Icc.mpr zero_le_one)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem edist_chart_symm_center_le_riemannianEDistOf
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (ψ : OpenPartialHomeomorph F M)

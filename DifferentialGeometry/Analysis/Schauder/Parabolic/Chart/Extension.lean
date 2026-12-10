@@ -164,10 +164,7 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Schauder
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 
@@ -177,16 +174,16 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners Real E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-abbrev Operator.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace Real E] :=
+abbrev Parabolic.Chart.Extension.Operator.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
 omit [NeZero (Module.finrank Real E)] [IsManifold I ∞ M] in
 theorem parabolicGradientComponent_euclideanChartRepresentation
     (alpha : M) (u : Real → M → Real)
-    (k : Fin (Module.finrank Real E)) (p : ParabolicPoint (Operator.EuclN E)) :
+    (k : Fin (Module.finrank Real E)) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicGradientComponent
         (parabolicEuclideanChartRepresentation I alpha u) k p =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) alpha (u p.time))
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) alpha (u p.time))
         ((toEuclidean (E := E)).symm p.space) := by
   let w : Real → E → Real := fun t y ↦ scalarOnE (I := I) alpha (u t) y
   have hjet := parabolicSpatialJet_linearEquiv
@@ -196,15 +193,15 @@ theorem parabolicGradientComponent_euclideanChartRepresentation
       (parabolicEuclideanChartRepresentation I alpha u) p =
         (parabolicSpatialJet 1 w
           (parabolicLinearMap
-            ((toEuclidean (E := E)).symm : Operator.EuclN E →L[Real] E) p)).compContinuousLinearMap
-              (fun _ ↦ ((toEuclidean (E := E)).symm : Operator.EuclN E →L[Real] E)) by
+            ((toEuclidean (E := E)).symm : Parabolic.Chart.Extension.Operator.EuclN E →L[Real] E) p)).compContinuousLinearMap
+              (fun _ ↦ ((toEuclidean (E := E)).symm : Parabolic.Chart.Extension.Operator.EuclN E →L[Real] E)) by
     exact hjet]
   simp only [continuousMultilinearCurryFin1_apply,
     ContinuousMultilinearMap.compContinuousLinearMap_apply]
   calc
     _ = (parabolicSpatialJet 1 w
           (parabolicLinearMap
-            ((toEuclidean (E := E)).symm : Operator.EuclN E →L[Real] E) p))
+            ((toEuclidean (E := E)).symm : Parabolic.Chart.Extension.Operator.EuclN E →L[Real] E) p))
         ![(toEuclidean (E := E)).symm
           (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real k)] := by
       congr 1
@@ -218,8 +215,8 @@ theorem parabolicGradientComponent_euclideanChartRepresentation
           (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real k)] = _
       rw [show (toEuclidean (E := E)).symm
           (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real k) =
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k by
-        rw [EuclideanSpace.basisFun_apply, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]]
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k by
+        rw [EuclideanSpace.basisFun_apply, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]]
       exact (DifferentialGeometry.Analysis.Calculus.partialDeriv_eq_iteratedFDeriv_one
         (scalarOnE (I := I) alpha (u p.time)) k
           ((toEuclidean (E := E)).symm p.space)).symm
@@ -227,16 +224,16 @@ theorem parabolicGradientComponent_euclideanChartRepresentation
 omit [NeZero (Module.finrank Real E)] [IsManifold I ∞ M] in
 theorem parabolicHessianComponent_euclideanChartRepresentation
     (alpha : M) (u : Real → M → Real)
-    (i j : Fin (Module.finrank Real E)) (p : ParabolicPoint (Operator.EuclN E))
+    (i j : Fin (Module.finrank Real E)) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E))
     (hu : ContDiffAt Real ∞ (scalarOnE (I := I) alpha (u p.time))
       ((toEuclidean (E := E)).symm p.space)) :
     parabolicHessianComponent
         (parabolicEuclideanChartRepresentation I alpha u) i j p =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) alpha (u p.time)))
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) alpha (u p.time)))
         ((toEuclidean (E := E)).symm p.space) := by
-  let e : Operator.EuclN E →L[Real] E := (toEuclidean (E := E)).symm
-  let phi : Operator.EuclN E → E := fun x => e x
+  let e : Parabolic.Chart.Extension.Operator.EuclN E →L[Real] E := (toEuclidean (E := E)).symm
+  let phi : Parabolic.Chart.Extension.Operator.EuclN E → E := fun x => e x
   let f : E → Real := scalarOnE (I := I) alpha (u p.time)
   have hf : ContDiffAt Real 2 f (phi p.space) := by
     change ContDiffAt Real 2 (scalarOnE (I := I) alpha (u p.time))
@@ -251,24 +248,24 @@ theorem parabolicHessianComponent_euclideanChartRepresentation
     exact (e.hasFDerivAt (x := x)).fderiv
   have hDphi : fderiv Real phi p.space = e := by
     rw [hDphiFun]
-  have hD2phi : hessianCurryEquiv (Operator.EuclN E) E
+  have hD2phi : hessianCurryEquiv (Parabolic.Chart.Extension.Operator.EuclN E) E
       (iteratedFDeriv Real 2 phi p.space) = 0 := by
     rw [hessianCurryEquiv_iteratedFDeriv_two_eq_fderiv, hDphiFun]
     simp
   have hbasis (k : Fin (Module.finrank Real E)) :
       e (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real k) =
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k := by
     change (toEuclidean (E := E)).symm
         (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real k) =
-      DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k
     rw [EuclideanSpace.basisFun_apply,
-      DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
-  change hessianCurryEquiv (Operator.EuclN E) Real
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]
+  change hessianCurryEquiv (Parabolic.Chart.Extension.Operator.EuclN E) Real
       (iteratedFDeriv Real 2 (f ∘ phi) p.space)
       (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real i)
       (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real j) =
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
         (scalarOnE (I := I) alpha (u p.time)))
       ((toEuclidean (E := E)).symm p.space)
   rw [hchain, hDphi, hD2phi]
@@ -281,10 +278,10 @@ theorem parabolicHessianComponent_euclideanChartRepresentation
     continuousMultilinearCurryRightEquiv_apply']
   rw [hbasis i, hbasis j]
   rw [show (Fin.snoc (Fin.snoc 0
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) : Fin 2 → E) =
-      ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i,
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] by
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i))
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) : Fin 2 → E) =
+      ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i,
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j] by
     funext k
     fin_cases k <;> rfl]
   rw [show phi p.space = (toEuclidean (E := E)).symm p.space by rfl]
@@ -293,40 +290,40 @@ theorem parabolicHessianComponent_euclideanChartRepresentation
       f hu i j).symm
 
 def euclideanChartPoint
-    (alpha : M) (p : ParabolicPoint (Operator.EuclN E)) : M :=
+    (alpha : M) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) : M :=
   (extChartAt I alpha).symm ((toEuclidean (E := E)).symm p.space)
 
 def parabolicChartPrincipalCoefficient
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
     (i j : Fin (Module.finrank Real E)) :
-    ParabolicPoint (Operator.EuclN E) → Real :=
+    ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E) → Real :=
   fun p ↦ chartInvGramMatrix (I := I) (g p.time) alpha
     (euclideanChartPoint (I := I) alpha p) i j
 
 def parabolicChartChristoffelCoefficient
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
     (i j k : Fin (Module.finrank Real E)) :
-    ParabolicPoint (Operator.EuclN E) → Real :=
-  fun p ↦ chartChristoffel (I := I) (g p.time) alpha i j k
+    ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E) → Real :=
+  fun p ↦ ChartBridge.Christoffel.chartChristoffel (I := I) (g p.time) alpha i j k
     ((toEuclidean (E := E)).symm p.space)
 
 def parabolicChartDriftCoefficient
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
     (k : Fin (Module.finrank Real E)) :
-    ParabolicPoint (Operator.EuclN E) → Real :=
+    ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E) → Real :=
   fun p ↦ -∑ i, ∑ j,
     parabolicChartPrincipalCoefficient (I := I) g alpha i j p *
       parabolicChartChristoffelCoefficient (I := I) g alpha i j k p
 
 def parabolicChartPotentialCoefficient
     (V : Real → M → Real) (alpha : M) :
-    ParabolicPoint (Operator.EuclN E) → Real :=
+    ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E) → Real :=
   fun p ↦ V p.time (euclideanChartPoint (I := I) alpha p)
 
 def parabolicNondivergenceOperatorInEuclideanChart
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
     (alpha : M) (u : Real → M → Real) :
-    ParabolicPoint (Operator.EuclN E) → Real :=
+    ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E) → Real :=
   parabolicNondivergenceOperator
     (parabolicChartPrincipalCoefficient (I := I) g alpha)
     (parabolicChartDriftCoefficient (I := I) g alpha)
@@ -336,7 +333,7 @@ def parabolicNondivergenceOperatorInEuclideanChart
 omit [NeZero (Module.finrank Real E)] [IsManifold I ∞ M] in
 @[simp]
 theorem euclideanChartPoint_apply
-    (alpha : M) (p : ParabolicPoint (Operator.EuclN E)) :
+    (alpha : M) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     euclideanChartPoint (I := I) alpha p =
       (extChartAt I alpha).symm ((toEuclidean (E := E)).symm p.space) :=
   rfl
@@ -345,7 +342,7 @@ omit [NeZero (Module.finrank Real E)] in
 @[simp]
 theorem parabolicChartPrincipalCoefficient_apply
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
-    (i j : Fin (Module.finrank Real E)) (p : ParabolicPoint (Operator.EuclN E)) :
+    (i j : Fin (Module.finrank Real E)) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicChartPrincipalCoefficient (I := I) g alpha i j p =
       chartInvGramMatrix (I := I) (g p.time) alpha
         (euclideanChartPoint (I := I) alpha p) i j :=
@@ -355,9 +352,9 @@ omit [NeZero (Module.finrank Real E)] in
 @[simp]
 theorem parabolicChartChristoffelCoefficient_apply
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
-    (i j k : Fin (Module.finrank Real E)) (p : ParabolicPoint (Operator.EuclN E)) :
+    (i j k : Fin (Module.finrank Real E)) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicChartChristoffelCoefficient (I := I) g alpha i j k p =
-      chartChristoffel (I := I) (g p.time) alpha i j k
+      ChartBridge.Christoffel.chartChristoffel (I := I) (g p.time) alpha i j k
         ((toEuclidean (E := E)).symm p.space) :=
   rfl
 
@@ -365,7 +362,7 @@ omit [NeZero (Module.finrank Real E)] in
 @[simp]
 theorem parabolicChartDriftCoefficient_apply
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
-    (k : Fin (Module.finrank Real E)) (p : ParabolicPoint (Operator.EuclN E)) :
+    (k : Fin (Module.finrank Real E)) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicChartDriftCoefficient (I := I) g alpha k p =
       -∑ i, ∑ j,
         parabolicChartPrincipalCoefficient (I := I) g alpha i j p *
@@ -375,7 +372,7 @@ theorem parabolicChartDriftCoefficient_apply
 omit [NeZero (Module.finrank Real E)] [IsManifold I ∞ M] in
 @[simp]
 theorem parabolicChartPotentialCoefficient_apply
-    (V : Real → M → Real) (alpha : M) (p : ParabolicPoint (Operator.EuclN E)) :
+    (V : Real → M → Real) (alpha : M) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicChartPotentialCoefficient (I := I) V alpha p =
       V p.time (euclideanChartPoint (I := I) alpha p) :=
   rfl
@@ -384,7 +381,7 @@ omit [NeZero (Module.finrank Real E)] in
 @[simp]
 theorem parabolicNondivergenceOperatorInEuclideanChart_apply
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
-    (alpha : M) (u : Real → M → Real) (p : ParabolicPoint (Operator.EuclN E)) :
+    (alpha : M) (u : Real → M → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicNondivergenceOperatorInEuclideanChart (I := I)
         g V alpha u p =
       parabolicNondivergenceOperator
@@ -396,7 +393,7 @@ theorem parabolicNondivergenceOperatorInEuclideanChart_apply
 
 omit [NeZero (Module.finrank Real E)] [IsManifold I ∞ M] in
 theorem euclideanChartPoint_mem_source
-    (alpha : M) (p : ParabolicPoint (Operator.EuclN E))
+    (alpha : M) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E))
     (hp : (toEuclidean (E := E)).symm p.space ∈ (extChartAt I alpha).target) :
     euclideanChartPoint (I := I) alpha p ∈ (chartAt H alpha).source := by
   rw [← extChartAt_source (I := I) alpha]
@@ -404,7 +401,7 @@ theorem euclideanChartPoint_mem_source
 
 omit [NeZero (Module.finrank Real E)] [IsManifold I ∞ M] in
 theorem extChartAt_euclideanChartPoint
-    (alpha : M) (p : ParabolicPoint (Operator.EuclN E))
+    (alpha : M) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E))
     (hp : (toEuclidean (E := E)).symm p.space ∈ (extChartAt I alpha).target) :
     extChartAt I alpha (euclideanChartPoint (I := I) alpha p) =
       (toEuclidean (E := E)).symm p.space := by
@@ -413,14 +410,14 @@ theorem extChartAt_euclideanChartPoint
 omit [NeZero (Module.finrank Real E)] in
 theorem parabolicVariableMatrixLap_euclideanChartRepresentation
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
-    (u : Real → M → Real) (p : ParabolicPoint (Operator.EuclN E))
+    (u : Real → M → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E))
     (hu : ContDiffAt Real ∞ (scalarOnE (I := I) alpha (u p.time))
       ((toEuclidean (E := E)).symm p.space)) :
     parabolicVariableMatrixLap (parabolicChartPrincipalCoefficient (I := I) g alpha)
         (parabolicEuclideanChartRepresentation I alpha u) p =
       ∑ i, ∑ j, parabolicChartPrincipalCoefficient (I := I) g alpha i j p *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) alpha (u p.time)))
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) alpha (u p.time)))
           ((toEuclidean (E := E)).symm p.space) := by
   classical
   unfold parabolicVariableMatrixLap matrixLap
@@ -436,13 +433,13 @@ theorem parabolicVariableMatrixLap_euclideanChartRepresentation
 omit [NeZero (Module.finrank Real E)] in
 theorem parabolicDriftTerm_euclideanChartRepresentation
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
-    (u : Real → M → Real) (p : ParabolicPoint (Operator.EuclN E)) :
+    (u : Real → M → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicDriftTerm (parabolicChartDriftCoefficient (I := I) g alpha)
         (parabolicEuclideanChartRepresentation I alpha u) p =
       -∑ i, ∑ j,
         parabolicChartPrincipalCoefficient (I := I) g alpha i j p *
           (∑ k, parabolicChartChristoffelCoefficient (I := I) g alpha i j k p *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) alpha (u p.time))
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) alpha (u p.time))
               ((toEuclidean (E := E)).symm p.space)) := by
   classical
   unfold parabolicDriftTerm parabolicChartDriftCoefficient
@@ -464,7 +461,7 @@ theorem parabolicDriftTerm_euclideanChartRepresentation
 
 omit [NeZero (Module.finrank Real E)] [IsManifold I ∞ M] in
 theorem parabolicTimeDerivative_euclideanChartRepresentation
-    (alpha : M) (u : Real → M → Real) (p : ParabolicPoint (Operator.EuclN E)) :
+    (alpha : M) (u : Real → M → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicTimeDerivative
         (parabolicEuclideanChartRepresentation I alpha u) p =
       fderiv Real (fun t ↦ u t (euclideanChartPoint (I := I) alpha p)) p.time 1 := by
@@ -473,7 +470,7 @@ theorem parabolicTimeDerivative_euclideanChartRepresentation
 omit [NeZero (Module.finrank Real E)] [IsManifold I ∞ M] in
 theorem parabolicPotentialTerm_euclideanChartRepresentation
     (V : Real → M → Real) (alpha : M) (u : Real → M → Real)
-    (p : ParabolicPoint (Operator.EuclN E)) :
+    (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E)) :
     parabolicPotentialTerm (parabolicChartPotentialCoefficient (I := I) V alpha)
         (parabolicEuclideanChartRepresentation I alpha u) p =
       V p.time (euclideanChartPoint (I := I) alpha p) *
@@ -484,7 +481,7 @@ omit [NeZero (Module.finrank Real E)] in
 theorem parabolicVariableMatrixLap_add_driftTerm_eq_laplacian_in_euclideanChart
     [I.Boundaryless] [T2Space M]
     (g : Real → SmoothRiemannianMetric I M) (alpha : M)
-    (u : Real → M → Real) (p : ParabolicPoint (Operator.EuclN E))
+    (u : Real → M → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E))
     (hu : ContMDiff I 𝓘(Real, Real) ∞ (u p.time))
     (hp : (toEuclidean (E := E)).symm p.space ∈ (extChartAt I alpha).target) :
     parabolicVariableMatrixLap (parabolicChartPrincipalCoefficient (I := I) g alpha)
@@ -512,7 +509,7 @@ omit [NeZero (Module.finrank Real E)] in
 theorem parabolicNondivergenceOperator_eq_intrinsic_in_euclideanChart
     [I.Boundaryless] [T2Space M]
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
-    (alpha : M) (u : Real → M → Real) (p : ParabolicPoint (Operator.EuclN E))
+    (alpha : M) (u : Real → M → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E))
     (hu : ContMDiff I 𝓘(Real, Real) ∞ (u p.time))
     (hp : (toEuclidean (E := E)).symm p.space ∈ (extChartAt I alpha).target) :
     parabolicNondivergenceOperator
@@ -551,7 +548,7 @@ omit [NeZero (Module.finrank Real E)] in
 theorem parabolicNondivergenceOperatorInEuclideanChart_eq_intrinsic
     [I.Boundaryless] [T2Space M]
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
-    (alpha : M) (u : Real → M → Real) (p : ParabolicPoint (Operator.EuclN E))
+    (alpha : M) (u : Real → M → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E))
     (hu : ContMDiff I 𝓘(Real, Real) ∞ (u p.time))
     (hp : (toEuclidean (E := E)).symm p.space ∈
       (extChartAt I alpha).target) :
@@ -569,9 +566,9 @@ theorem parabolicNondivergenceOperatorInEuclideanChart_eq_intrinsic
 omit [NeZero (Module.finrank Real E)] in
 theorem parabolicNondivergenceOperator_euclideanChartRepresentation_eq_laplacianAt
     [I.Boundaryless] [T2Space M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (V : Real → M → Real) (alpha : M) (u : Real → M → Real)
-    (p : ParabolicPoint (Operator.EuclN E))
+    (p : ParabolicPoint (Parabolic.Chart.Extension.Operator.EuclN E))
     (hu : ContMDiff I 𝓘(Real, Real) ∞ (u p.time))
     (hp : (toEuclidean (E := E)).symm p.space ∈ (extChartAt I alpha).target)
     (hconn : G.connection p.time = leviCivitaConnection (I := I) (G.metric p.time)) :
@@ -581,13 +578,13 @@ theorem parabolicNondivergenceOperator_euclideanChartRepresentation_eq_laplacian
         (parabolicChartPotentialCoefficient (I := I) V alpha)
         (parabolicEuclideanChartRepresentation I alpha u) p =
       fderiv Real (fun t ↦ u t (euclideanChartPoint (I := I) alpha p)) p.time 1 -
-        laplacianAt (I := I) G p.time (u p.time)
+        Family.laplacianAt (I := I) G p.time (u p.time)
           (euclideanChartPoint (I := I) alpha p) -
         V p.time (euclideanChartPoint (I := I) alpha p) *
           u p.time (euclideanChartPoint (I := I) alpha p) := by
   rw [parabolicNondivergenceOperator_eq_intrinsic_in_euclideanChart
     (I := I) G.metric V alpha u p hu hp]
-  unfold laplacianAt
+  unfold Family.laplacianAt
   rw [hconn]
 
 end DifferentialGeometry.Analysis.Schauder
@@ -601,11 +598,9 @@ noncomputable section
 open Matrix Set
 open scoped ENNReal NNReal RealInnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 open DifferentialGeometry.Analysis.Schauder
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Operator
 
 universe u uE uH
@@ -622,7 +617,7 @@ abbrev EuclN (E : Type uE) [NormedAddCommGroup E]
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
 theorem exists_chartInvGramOnE_parabolic_schauder_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (a b : Real) (habreg : Set.Icc a b ⊆ D.regular)
@@ -656,7 +651,7 @@ theorem exists_chartInvGramOnE_parabolic_schauder_bounds
     exact hholder
 
 theorem exists_chartInvGramOnE_parabolic_schauder_coefficient_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (a b : Real) (habreg : Set.Icc a b ⊆ D.regular)
@@ -700,7 +695,7 @@ theorem exists_chartInvGramOnE_parabolic_schauder_coefficient_bounds
       (interior_subset (hKchart hp.2))
 
 theorem exists_chartChristoffelOnE_parabolic_schauder_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -711,14 +706,14 @@ theorem exists_chartChristoffelOnE_parabolic_schauder_bounds
     {alpha : NNReal} (halpha : alpha ≤ 1) :
     ∃ C₀ Cα : NNReal,
       (∀ p ∈ parabolicCylinder (Set.Icc a b) K,
-        ‖chartChristoffel (I := I) (G.metric p.time)
+        ‖Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G.metric p.time)
           chartCenter i j k p.space‖ ≤ C₀) ∧
       HolderWith Cα alpha
         ((parabolicCylinder (Set.Icc a b) K).domRestrict
-          (fun p => chartChristoffel (I := I) (G.metric p.time)
+          (fun p => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G.metric p.time)
             chartCenter i j k p.space)) := by
   let f : Real × E → Real := fun p =>
-    chartChristoffel (I := I) (G.metric p.1) chartCenter i j k p.2
+    Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G.metric p.1) chartCenter i j k p.2
   have hf : ContDiffOn Real 1 f (Set.Icc a b ×ˢ K) :=
     ((chartChristoffelOnE_contDiffOn (I := I) hG habreg
       (uniqueDiffOn_Icc hab) chartCenter i j k).mono
@@ -729,7 +724,7 @@ theorem exists_chartChristoffelOnE_parabolic_schauder_bounds
   refine ⟨C₀, Cα, ?_, ?_⟩
   · simpa only [f, Function.comp_apply, parabolicToProduct] using hnorm
   · have hfun : f ∘ parabolicToProduct = fun p =>
-        chartChristoffel (I := I) (G.metric p.time)
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G.metric p.time)
           chartCenter i j k p.space := by
       funext p
       rfl
@@ -737,7 +732,7 @@ theorem exists_chartChristoffelOnE_parabolic_schauder_bounds
     exact hholder
 
 theorem exists_parabolicChartPrincipalCoefficient_schauder_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (a b : Real) (habreg : Set.Icc a b ⊆ D.regular)
@@ -793,7 +788,7 @@ theorem exists_parabolicChartPrincipalCoefficient_schauder_bounds
       chartInvGramOnE_def] using h
 
 theorem exists_parabolicChartChristoffelCoefficient_schauder_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -817,11 +812,11 @@ theorem exists_parabolicChartChristoffelCoefficient_schauder_bounds
   have hentry : ∀ i j k : Fin (Module.finrank Real E),
       ∃ C₀ Cα : NNReal,
         (∀ p ∈ parabolicCylinder (Set.Icc a b) K,
-          ‖chartChristoffel (I := I) (G.metric p.time)
+          ‖Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G.metric p.time)
             chartCenter i j k p.space‖ ≤ C₀) ∧
         HolderWith Cα alpha
           ((parabolicCylinder (Set.Icc a b) K).domRestrict
-            (fun p => chartChristoffel (I := I) (G.metric p.time)
+            (fun p => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G.metric p.time)
               chartCenter i j k p.space)) := by
     intro i j k
     exact exists_chartChristoffelOnE_parabolic_schauder_bounds
@@ -834,7 +829,7 @@ theorem exists_parabolicChartChristoffelCoefficient_schauder_bounds
   refine ⟨B, KGamma', ?_, ?_⟩
   · intro i j k p hp
     have h := (hbounds i j k).1 (parabolicLinearMap L p) hp
-    change ‖chartChristoffel (I := I) (G.metric p.time) chartCenter i j k
+    change ‖Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G.metric p.time) chartCenter i j k
       (L p.space)‖ ≤ B i j k
     exact h
   · intro i j k
@@ -843,7 +838,7 @@ theorem exists_parabolicChartChristoffelCoefficient_schauder_bounds
       ((parabolicLinearPreimage L (parabolicCylinder (Set.Icc a b) K)).domRestrict
         (parabolicChartChristoffelCoefficient (I := I) G.metric chartCenter i j k))
     have hfun : parabolicChartChristoffelCoefficient (I := I) G.metric chartCenter i j k =
-        (fun p => chartChristoffel (I := I) (G.metric p.time)
+        (fun p => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (G.metric p.time)
           chartCenter i j k p.space) ∘ parabolicLinearMap L := by
       funext p
       rfl
@@ -851,7 +846,7 @@ theorem exists_parabolicChartChristoffelCoefficient_schauder_bounds
     simpa only [KGamma'] using h
 
 theorem exists_parabolicChartDriftCoefficient_schauder_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -968,7 +963,7 @@ theorem exists_parabolicChartDriftCoefficient_schauder_bounds
     simpa only [Kb] using hneg
 
 theorem exists_uniform_parabolic_chart_operator_coefficient_schauder_bounds_of_finite
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -1075,7 +1070,7 @@ theorem exists_uniform_parabolic_chart_operator_coefficient_schauder_bounds_of_f
       (Finset.single_le_sum (fun s _ ↦ (zero_le : 0 ≤ Kbr s k)) (Finset.mem_univ r))
 
 theorem exists_uniform_parabolic_chart_principal_coefficient_quadratic_lower_bound_of_finite
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -1138,7 +1133,7 @@ theorem exists_uniform_parabolic_chart_principal_coefficient_quadratic_lower_bou
 
 theorem exists_finite_buffered_chart_cover_with_uniform_parabolic_operator_coefficient_schauder_bounds
     [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -1230,7 +1225,7 @@ theorem exists_finite_buffered_chart_cover_with_uniform_parabolic_operator_coeff
     rw [← hpreimage x]
     exact hb x k
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 end
 end
@@ -1331,7 +1326,7 @@ theorem exists_parabolicChartPotentialCoefficient_schauder_bounds
 
 end DifferentialGeometry.Analysis.Schauder
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 open DifferentialGeometry.Analysis.Schauder
 
@@ -1349,7 +1344,7 @@ abbrev Regularity.EuclM (E : Type vE) [NormedAddCommGroup E]
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
 theorem exists_uniform_parabolic_chart_nondivergence_operator_coefficient_schauder_bounds_of_finite
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -1438,7 +1433,7 @@ theorem exists_uniform_parabolic_chart_nondivergence_operator_coefficient_schaud
       (Finset.single_le_sum (fun s _ ↦ (zero_le : 0 ≤ Kcr s)) (Finset.mem_univ r))
 
 theorem exists_parabolic_chart_nondivergence_operator_coefficient_schauder_bounds_on_closedBall
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -1531,7 +1526,7 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_schauder_bound
 
 theorem exists_finite_chart_cover_with_parabolic_coefficient_holder_bounds
     [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -1648,7 +1643,7 @@ theorem exists_finite_chart_cover_with_parabolic_coefficient_holder_bounds
 
 theorem exists_finite_chart_cover_with_holder_coefficients_and_uniform_ellipticity
     [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -1751,7 +1746,7 @@ theorem exists_finite_chart_cover_with_holder_coefficients_and_uniform_elliptici
   intro x p hp v
   exact hlower x p (by rw [hpreimage x]; exact hp) v
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 end
 end
@@ -1763,10 +1758,7 @@ open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis.Schauder
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 
@@ -1779,44 +1771,44 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-abbrev Extension.EuclN (E : Type uE) [NormedAddCommGroup E]
+abbrev Parabolic.Chart.Extension.EuclN (E : Type uE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
 def parabolicChartPrincipalCoefficientExtension
-    (center : Extension.EuclN E) (r R : Real)
+    (center : Parabolic.Chart.Extension.EuclN E) (r R : Real)
     (g : Real → SmoothRiemannianMetric I M) (chartCenter : M)
-    (p0 : ParabolicPoint (Extension.EuclN E))
+    (p0 : ParabolicPoint (Parabolic.Chart.Extension.EuclN E))
     (i j : Fin (Module.finrank Real E)) :
-    ParabolicPoint (Extension.EuclN E) → Real :=
+    ParabolicPoint (Parabolic.Chart.Extension.EuclN E) → Real :=
   parabolicBallCutoffExtension center r R
     (parabolicChartPrincipalCoefficient (I := I) g chartCenter i j p0)
     (parabolicChartPrincipalCoefficient (I := I) g chartCenter i j)
 
 def parabolicChartDriftCoefficientExtension
-    (center : Extension.EuclN E) (r R : Real)
+    (center : Parabolic.Chart.Extension.EuclN E) (r R : Real)
     (g : Real → SmoothRiemannianMetric I M) (chartCenter : M)
-    (p0 : ParabolicPoint (Extension.EuclN E))
+    (p0 : ParabolicPoint (Parabolic.Chart.Extension.EuclN E))
     (k : Fin (Module.finrank Real E)) :
-    ParabolicPoint (Extension.EuclN E) → Real :=
+    ParabolicPoint (Parabolic.Chart.Extension.EuclN E) → Real :=
   parabolicBallCutoffExtension center r R
     (parabolicChartDriftCoefficient (I := I) g chartCenter k p0)
     (parabolicChartDriftCoefficient (I := I) g chartCenter k)
 
 def parabolicChartPotentialCoefficientExtension
-    (center : Extension.EuclN E) (r R : Real)
+    (center : Parabolic.Chart.Extension.EuclN E) (r R : Real)
     (V : Real → M → Real) (chartCenter : M)
-    (p0 : ParabolicPoint (Extension.EuclN E)) :
-    ParabolicPoint (Extension.EuclN E) → Real :=
+    (p0 : ParabolicPoint (Parabolic.Chart.Extension.EuclN E)) :
+    ParabolicPoint (Parabolic.Chart.Extension.EuclN E) → Real :=
   parabolicBallCutoffExtension center r R
     (parabolicChartPotentialCoefficient (I := I) V chartCenter p0)
     (parabolicChartPotentialCoefficient (I := I) V chartCenter)
 
 theorem parabolicNondivergenceOperator_coefficientExtension_eq
-    (center : Extension.EuclN E) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (center : Parabolic.Chart.Extension.EuclN E) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
-    (chartCenter : M) (p0 : ParabolicPoint (Extension.EuclN E))
-    (u : Real → Extension.EuclN E → Real) (p : ParabolicPoint (Extension.EuclN E))
+    (chartCenter : M) (p0 : ParabolicPoint (Parabolic.Chart.Extension.EuclN E))
+    (u : Real → Parabolic.Chart.Extension.EuclN E → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.EuclN E))
     (hpSpace : p.space ∈ Metric.closedBall center r) :
     parabolicNondivergenceOperator
         (parabolicChartPrincipalCoefficientExtension (I := I)
@@ -1864,10 +1856,10 @@ theorem parabolicNondivergenceOperator_coefficientExtension_eq
 
 theorem parabolicNondivergenceOperator_coefficientExtension_eq_intrinsic_in_euclideanChart
     [I.Boundaryless] [T2Space M]
-    (center : Extension.EuclN E) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (center : Parabolic.Chart.Extension.EuclN E) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
-    (chartCenter : M) (p0 : ParabolicPoint (Extension.EuclN E))
-    (u : Real → M → Real) (p : ParabolicPoint (Extension.EuclN E))
+    (chartCenter : M) (p0 : ParabolicPoint (Parabolic.Chart.Extension.EuclN E))
+    (u : Real → M → Real) (p : ParabolicPoint (Parabolic.Chart.Extension.EuclN E))
     (hu : ContMDiff I 𝓘(Real, Real) ∞ (u p.time))
     (hpSpace : p.space ∈ Metric.closedBall center r)
     (hpChart : (toEuclidean (E := E)).symm p.space ∈
@@ -1894,7 +1886,7 @@ theorem parabolicNondivergenceOperator_coefficientExtension_eq_intrinsic_in_eucl
 
 end DifferentialGeometry.Analysis.Schauder
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 open DifferentialGeometry.Analysis.Schauder
 
@@ -1912,7 +1904,7 @@ abbrev Extension.EuclM (E : Type vE) [NormedAddCommGroup E]
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
 theorem exists_parabolic_chart_nondivergence_operator_coefficient_extension_schauder_bounds
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
@@ -2077,7 +2069,7 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_extension_scha
     exact parabolicBallCutoffExtension_eq_of_mem_closedBall
       center hR hRRext (cpr p0) cpr p hp
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 end
 end

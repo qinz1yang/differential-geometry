@@ -12,23 +12,23 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-theorem SmoothCarrier.exists_of_contDiff_atlas
+theorem exists_of_contDiff_atlas
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : Type*} [MetricSpace X] {ι : Type*} [Countable ι] {K : ℕ} (hK : 1 ≤ K)
     (ψ : ι → OpenPartialHomeomorph E X) (hcover : ∀ x, ∃ j, x ∈ (ψ j).target)
     (hψ : ∀ j d, ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source)
-    (hM : letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    (hM : letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
       IsManifold 𝓘(ℝ, E) K X) :
-    letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
     letI := hM
     letI : IsManifold 𝓘(ℝ, E) 1 X := IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
     ∀ G : ContMDiffRiemannianMetric 𝓘(ℝ, E) ((K - 1 : ℕ) : ℕ∞ω) E
         (TangentSpace 𝓘(ℝ, E) : X → Type _),
       (letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : X → Type _) := ⟨G.toRiemannianMetric⟩
        IsRiemannianManifold 𝓘(ℝ, E) X) →
-      ∃ (A : SmoothCompatibleAtlas E X ι) (g : ι → E ≃ₜ E),
+      ∃ (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (g : ι → E ≃ₜ E),
         (∀ j, A.chart j = (ψ j).symm.trans (g j).toOpenPartialHomeomorph) ∧
         (∀ j, (A.chart j).source = (ψ j).target ∧ (A.chart j).target = (ψ j).source) ∧
         (∀ j, ContDiff ℝ K (g j) ∧ ContDiff ℝ K (g j).symm) ∧
@@ -78,7 +78,7 @@ theorem SmoothCarrier.exists_of_contDiff_atlas
     rw [OpenPartialHomeomorph.symm_symm]
     exact hψ i j
   obtain ⟨A, hst, hcomp, g, hchart, hreg, hfix, hdet⟩ :=
-    exists_smoothCompatibleAtlas hK (fun j => (ψ j).symm) hcover hφ
+    DifferentialGeometry.Topology.Manifold.exists_smoothCompatibleAtlas hK (fun j => (ψ j).symm) hcover hφ
   obtain ⟨f, hf, hf'⟩ :=
     SmoothCarrier.exists_diffeomorph_toBase A (fun j => (ψ j).symm) hcover hcomp
   obtain ⟨G', hG', hiso, hiso', hpath, hpath', hedist, hdist, hRiem⟩ :=
@@ -96,4 +96,4 @@ theorem SmoothCarrier.exists_of_contDiff_atlas
     SmoothCarrier.mfderiv_toBase_comp_mfderiv_ofBase A (fun j => (ψ j).symm) hcover hK hcomp,
     G', hG', hiso, hiso', hpath, hpath', hedist, hdist, hRiem hG⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier

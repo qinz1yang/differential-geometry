@@ -25,8 +25,8 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [MetricSpace X] [CompleteSpace X] [TopologicalSpace.SeparableSpace X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_continuous_representative_of_minimizing_sequence_in_complete_target
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hregular : HomogeneouslyRegularMetric g)
     (ι : X → M) (hι : ∀ x y, edist x y = riemannianEDistOf g (ι x) (ι y))
@@ -96,8 +96,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_continuous_component_representative_of_minimizing_sequence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (hregular : HomogeneouslyRegularMetric g)
@@ -123,7 +123,7 @@ theorem exists_continuous_component_representative_of_minimizing_sequence
   let : EMetricSpace C := eC
   let : CompleteSpace C := hg.restrict_connectedComponent g (γ 0)
   let mC : MetricSpace C := EMetricSpace.toMetricSpace
-    (fun x y : C => DifferentialGeometry.Analysis.edist_ne_top_of_preconnected x y)
+    (fun x y : C => DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected x y)
   let : MetricSpace C := mC
   have hsep : TopologicalSpace.SeparableSpace C := inferInstance
   let : TopologicalSpace.SeparableSpace C := hsep

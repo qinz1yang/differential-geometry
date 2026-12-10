@@ -37,9 +37,9 @@ theorem isLocalDiffeomorphAt_of_eventually_eq_comp
     filter_upwards [hV] with y hy
     simp only [g', dite_eq_left hy]
   have hcod := DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (V := V)
-    (fun y => (g' y).2) (DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hg'eq hg)
+    (fun y => (g' y).2) (DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hg'eq hg)
   have hcomp := hcod.comp K P (hΦ _)
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
   filter_upwards [hV, hf] with y hy hfy
   rw [hfy hy]
   simp only [Function.comp_apply, g', dite_eq_left hy]

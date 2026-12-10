@@ -18,11 +18,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,14 +33,14 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem metricNabla_metricTensor_eq_lapDiffFlux (g₁ g₂ : SmoothRiemannianMetric I M) :
-    metricNabla0S (I := I) g₁ (metricTensorField (I := I) g₂) =
-      lapDiffFlux (I := I) g₁ g₂ (metricTensorField (I := I) g₂) := by
+    metricNabla0S (I := I) g₁ (MetricCompatibility.Tensor.metricTensorField (I := I) g₂) =
+      lapDiffFlux (I := I) g₁ g₂ (MetricCompatibility.Tensor.metricTensorField (I := I) g₂) := by
   rw [lapDiffFlux, metricNabla0S_self]
   abel
 
 omit [SigmaCompactSpace M] in
 theorem nabla_ricci_sub_eq (g₁ g₂ : SmoothRiemannianMetric I M)
-    (Ric₁ Ric₂ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Ric₁ Ric₂ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) :
     metricNabla0S (I := I) g₁ Ric₁ - metricNabla0S (I := I) g₂ Ric₂ =
       metricNabla0S (I := I) g₁ (Ric₁ - Ric₂) + lapDiffFlux (I := I) g₁ g₂ Ric₂ := by
@@ -50,7 +49,7 @@ theorem nabla_ricci_sub_eq (g₁ g₂ : SmoothRiemannianMetric I M)
 
 omit [SigmaCompactSpace M] in
 theorem normSq_nabla_ricciDiff_le (g₁ g₂ : SmoothRiemannianMetric I M)
-    (Ric₁ Ric₂ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Ric₁ Ric₂ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) (x : M) :
     normSq0S (I := I) g₁ x 3
         ((metricNabla0S (I := I) g₁ Ric₁ - metricNabla0S (I := I) g₂ Ric₂) x) ≤
@@ -88,9 +87,9 @@ theorem coeff_connectionDifference_eq
     (hΓ : ∀ i j k : Idx,
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) frame hframe x i j k)
         (c i j k) t)
     (i j k : Idx) :
@@ -126,13 +125,13 @@ theorem coeff_connectionDifference_eq
       b.repr (CovariantDerivative.difference (metricCov (I := I) (g₁ r))
         (metricCov (I := I) (g₂ r)) x (b j) (b i)) k) =
       fun r : Real =>
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (metricCov (I := I) (g₂ r)) frame hframe x i j k := by
     funext r
     rw [hdiff r, ← hcoeff k]
-    simp only [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame_eval]
+    simp only [DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame_eval]
     exact map_sub (hframe.coeff k x) _ _
   have hL : HasDerivAt
       (fun r : Real =>

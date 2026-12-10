@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Sobolev
 public import DifferentialGeometry.Analysis.Sobolev.Time.CompositionH2
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+
 public section
 
 noncomputable section
@@ -10,22 +12,21 @@ open Set MeasureTheory Filter
 open scoped Manifold ContDiff BigOperators NNReal ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private theorem exists_lp_graphDiffusionCoefficient_h2_bound
     {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (R : ℝ) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (μ : Measure Ω) [IsFiniteMeasure μ]
-      {p : ℝ≥0∞} (u : Ω → PiLp 2 (fun _ : ι => TensorHs g 0 0 2)),
-      MemLp u p μ → ∀ a : Ω → TensorHs g 0 0 1, AEStronglyMeasurable a μ →
+      {p : ℝ≥0∞} (u : Ω → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2)),
+      MemLp u p μ → ∀ a : Ω → Tensor.SobolevScale.TensorHs g 0 0 1, AEStronglyMeasurable a μ →
       (∀ᵐ t ∂μ, ‖P (u t)‖ ≤ R) →
       (∀ᵐ t ∂μ, ∀ x, scalarH1ToContinuous g (a t) x =
         graphDiffusionCoefficient (WithLp.toLp 2 (scalarH1PiToContinuous g (P (u t)) x))) →
-      ∃ v : Lp (TensorHs g 0 0 2) p μ, (fun t => J (v t)) =ᵐ[μ] a ∧
+      ∃ v : Lp (Tensor.SobolevScale.TensorHs g 0 0 2) p μ, (fun t => J (v t)) =ᵐ[μ] a ∧
         ∀ᵐ t ∂μ, ‖v t‖ ≤ C * (1 + ‖u t‖) := by
   intro J P
   let F : (ι → ℝ) → ℝ := fun q => graphDiffusionCoefficient (WithLp.toLp 2 q)
@@ -40,11 +41,11 @@ private theorem exists_lp_graphDiffusionCoefficient_h2_bound
 private theorem graph_slope_h2_inclusion
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) :
+    (f : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) :
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((2 : ℕ) : ℝ) + 1))
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     let D₁ := (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -75,22 +76,22 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (K : X →L[ℝ] Y)
-    (D₁ : Y →L[ℝ] PiLp 2 (fun _ : ι => TensorHs g 0 0 1))
-    (D₂ : X →L[ℝ] PiLp 2 (fun _ : ι => TensorHs g 0 0 2))
+    (D₁ : Y →L[ℝ] PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1))
+    (D₂ : X →L[ℝ] PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2))
     (f₀ : X) {R : ℝ}
-    (alpha : Metric.closedBall (0 : Y) R → TensorHs g 0 0 1)
+    (alpha : Metric.closedBall (0 : Y) R → Tensor.SobolevScale.TensorHs g 0 0 1)
     (hAlpha : Continuous alpha)
     (hEval : ∀ v x, scalarH1ToContinuous g (alpha v) x =
       graphDiffusionCoefficient (WithLp.toLp 2
         (scalarH1PiToContinuous g (D₁ (K f₀ + v.val)) x))) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     (∀ f, P (D₂ f) = D₁ (K f)) →
     ∃ C₂ : ℝ, 0 ≤ C₂ ∧ ∀ T : ℝ, ∀ u : timeL2 X T,
       ∀ w : ℝ → Metric.closedBall (0 : Y) R,
       (fun t => (w t).val) =ᵐ[timeMeasure T] (fun t => K (u t)) →
-      ∃ a₂ : timeL2 (TensorHs g 0 0 2) T,
+      ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T,
         (fun t => J (a₂ t)) =ᵐ[timeMeasure T] (fun t => alpha (w t)) ∧
         ‖a₂‖ ≤ C₂ * (Real.sqrt T + ‖u‖) := by
   intro J P hDP
@@ -111,7 +112,7 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
   have hw : AEStronglyMeasurable w (timeMeasure T) := by
     apply (Topology.IsEmbedding.subtypeVal.aestronglyMeasurable_comp_iff).mp
     exact (K.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable u)).congr hwu.symm
-  let slope : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2) :=
+  let slope : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2) :=
     fun t => D₂ (f₀ + u t)
   have hslope : MemLp slope 2 (timeMeasure T) :=
     D₂.comp_memLp' ((memLp_const f₀).add (Lp.memLp u))
@@ -172,14 +173,14 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
 theorem exists_graphDiffusionCoefficient_h1_on_closedBall_with_timeL2_h2_bound
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) :
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) :
     let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((2 : ℕ) : ℝ) + 1))
     ∃ R : ℝ, 0 < R ∧ ∃ C₁ : ℝ≥0,
       ∃ alpha : Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-          TensorHs g 0 0 1,
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+          Tensor.SobolevScale.TensorHs g 0 0 1,
         LipschitzWith C₁ alpha ∧
         (∀ v x, scalarH1ToContinuous g (alpha v) x =
           graphDiffusionCoefficient (WithLp.toLp 2 (fun i : ι =>
@@ -187,12 +188,12 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall_with_timeL2_h2_bound
               (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
                 (AddCircle.parameterDerivativeHsPi g 1 (K f₀ + v.val) i)) x))) ∧
         ∃ C₂ : ℝ, 0 ≤ C₂ ∧ ∀ T : ℝ,
-          ∀ u : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
+          ∀ u : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) T,
           ∀ w : ℝ → Metric.closedBall
-            (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R,
+            (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R,
           (fun t => (w t).val) =ᵐ[timeMeasure T] (fun t => K (u t)) →
-          ∃ a₂ : timeL2 (TensorHs g 0 0 2) T,
-            (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
+          ∃ a₂ : timeL2 (Tensor.SobolevScale.TensorHs g 0 0 2) T,
+            (fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
               (by norm_num : (1 : ℝ) ≤ 2) (a₂ t)) =ᵐ[timeMeasure T]
                 (fun t => alpha (w t)) ∧
             ‖a₂‖ ≤ C₂ * (Real.sqrt T + ‖u‖) := by
@@ -200,7 +201,7 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall_with_timeL2_h2_bound
   obtain ⟨R, hR, C₁, alpha, hAlpha, hEval⟩ :=
     exists_graphDiffusionCoefficient_h1_on_closedBall g (K f₀)
   refine ⟨R, hR, C₁, alpha, hAlpha, hEval, ?_⟩
-  let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by norm_num : (1 : ℝ) ≤ 2)
   let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
   let D₁ := (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>

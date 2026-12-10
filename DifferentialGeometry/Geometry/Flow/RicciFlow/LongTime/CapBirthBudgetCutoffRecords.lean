@@ -13,7 +13,8 @@ noncomputable section
 open Set Filter Function
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -32,17 +33,17 @@ theorem window_quarter {c Tno Tn σ L R τ : ℝ} (hc : 0 < c) (hTn : Tno = c * 
     (by simpa only [one_pow] using hroom) hR1 hτ
   nlinarith
 
-theorem deltaRho_le_window {p : CutoffParameters} (hpc : SurgeryParamCompat p 4)
+theorem deltaRho_le_window {p : Surgery.Topology.CutoffParameters} (hpc : SurgeryParamCompat p 4)
     {τ T : ℝ} (hτ0 : 0 ≤ τ) (hT0 : 0 ≤ T) (hw : T ≤ 4 * τ) :
     p.delta τ * p.neckRadius τ ≤ p.neckRadius T := by
   exact DifferentialGeometry.Analysis.delta_mul_le_of_antitone_of_window
     hpc.1 p.neckRadius_pos p.delta_lt_one hpc.2 hτ0 hT0 hw
 
-theorem capBirthBudget_loc_of_paramCompat {Ho : ℕ → RetainedCoreHistory.{u}}
-    {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem capBirthBudget_loc_of_paramCompat {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    {thr : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)}
-    {Qs Cb : ℕ → ℝ} {q : CutoffParameters} {Tno : ℕ → ℝ} (hTno0 : ∀ n, 0 ≤ Tno n)
+      Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)}
+    {Qs Cb : ℕ → ℝ} {q : Surgery.Topology.CutoffParameters} {Tno : ℕ → ℝ} (hTno0 : ∀ n, 0 ≤ Tno n)
     (hpc : ∀ n, SurgeryParamCompat (p n) 4)
     (hlink : ∀ n, (p n).neckRadius (Tno n) ≤ q.neckRadius (Tno n))
     (hwin : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
@@ -60,12 +61,12 @@ theorem capBirthBudget_loc_of_paramCompat {Ho : ℕ → RetainedCoreHistory.{u}}
   have ht : 0 ≤ (Ho n).time i.succ := (Ho n).toHistory.time_nonneg i.succ
   exact (deltaRho_le_window (hpc n) ht (hTno0 n) (hwin n i hi)).trans (hlink n)
 
-theorem capBirthBudget_hgapFrame {Ho : ℕ → RetainedCoreHistory.{u}}
-    {p : ℕ → CutoffParameters} {T₀ c σ L R Tn Tno Cb : ℕ → ℝ}
+theorem capBirthBudget_hgapFrame {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    {p : ℕ → Surgery.Topology.CutoffParameters} {T₀ c σ L R Tn Tno Cb : ℕ → ℝ}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (Ho n).time i.succ →
-        GeometricCutoffRecord (Ho n).toHistory i (p n)}
-    {q : CutoffParameters} (hc : ∀ n, 0 < c n) (hTno : ∀ n, Tno n = c n * Tn n)
+        Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)}
+    {q : Surgery.Topology.CutoffParameters} (hc : ∀ n, 0 < c n) (hTno : ∀ n, Tno n = c n * Tn n)
     (hTno0 : ∀ n, 0 ≤ Tno n) (h2c : ∀ n, 2 * c n < Tno n)
     (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) (hR1 : ∀ n, 1 ≤ R n)
     (hRρ' : ∀ n, R n ≤ c n * (q.neckRadius (Tno n) ^ 2)⁻¹) (hlt : ∀ n : ℕ, (n : ℝ) + 1 < R n)
@@ -84,7 +85,7 @@ theorem capBirthBudget_hgapFrame {Ho : ℕ → RetainedCoreHistory.{u}}
   · intro n
     rw [qsLoc_eq (hc n) (q.neckRadius_pos _ (hTno0 n)) (hRρ' n) (hlt n)]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end
 end CapBirthBudgetParabolicWindowSource
@@ -96,18 +97,19 @@ noncomputable section
 open Set Filter Function
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem deltaRho_le_window_two {p : CutoffParameters} (hpc : SurgeryParamCompat p 2)
+theorem deltaRho_le_window_two {p : Surgery.Topology.CutoffParameters} (hpc : SurgeryParamCompat p 2)
     {τ T : ℝ} (hτ0 : 0 ≤ τ) (hT0 : 0 ≤ T) (hw : T ≤ 2 * τ) :
     p.delta τ * p.neckRadius τ ≤ p.neckRadius T := by
   exact DifferentialGeometry.Analysis.delta_mul_le_of_antitone_of_window
     hpc.1 p.neckRadius_pos p.delta_lt_one hpc.2 hτ0 hT0 hw
 
-theorem capBirthScaleBound_of_late_delta_records {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem capBirthScaleBound_of_late_delta_records {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb : ℕ → ℝ} (hCbpos : ∀ n, 0 < Cb n) (hpc : SurgeryParamCompat q 2) (ind : ℕ → ℕ)
     {T₀ c σ L R Tn Tno : ℕ → ℝ}
@@ -115,10 +117,10 @@ theorem capBirthScaleBound_of_late_delta_records {P : OrientedThreeStage.{u}} {g
     (hc : ∀ n, 0 < c n) (hTno : ∀ n, Tno n = c n * Tn n) (hTno0 : ∀ n, 0 ≤ Tno n)
     (h2c : ∀ n, 2 * c n < Tno n) (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (hRρ' : ∀ n, R n ≤ c n * (q.neckRadius (Tno n) ^ 2)⁻¹)
-    (hlt : ∀ n : ℕ, (n : ℝ) + 1 < R n) {p : ℕ → CutoffParameters}
+    (hlt : ∀ n : ℕ, (n : ℝ) + 1 < R n) {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (F.tower.history (ind n)).time i.succ →
-        GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n))
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n))
     (hsc : ∀ n i hi b, ((recordsK n i hi).static b).neck.scale =
       ((records (ind n) i).static b).neck.scale)
     (hJ7b : ∀ n i hi b, max (0 : ℝ) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
@@ -144,4 +146,4 @@ theorem capBirthScaleBound_of_late_delta_records {P : OrientedThreeStage.{u}} {g
     (deltaRho_le_window_two hpc hτ0 (hTno0 n) hw) hlate.2
     (scale_gt_of_params (records (ind n) i) hlate.1 b)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

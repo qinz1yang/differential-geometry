@@ -20,14 +20,14 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
 
 section CompactExponential
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -58,7 +58,7 @@ theorem exists_compact_exponential
   have hX : ContMDiff I.tangent I.tangent.tangent ∞
       (fun z : TangentBundle I M =>
         (⟨z, X z⟩ : TangentBundle I.tangent (TangentBundle I M))) :=
-    hχ.smul_section (contMDiff_geodesicVectorField (I := I) g)
+    hχ.smul_section (Geodesic.Flow.contMDiff_geodesicVectorField (I := I) g)
   have hXc : IsCompact (tsupport X) := by
     change HasCompactSupport (χ • geodesicVectorField (I := I) g)
     exact hχc.smul_right
@@ -116,25 +116,25 @@ theorem exists_compact_exponential
       have hd := (curveAt_integralCurve X hcomplete z).isMIntegralCurveOn
         (Ioo (-1 : ℝ) 2) s hs
       simpa only [c, X, hχs, one_smul] using hd
-    have hgeo : IsGeodesicOnWithInitial (I := I) g
-        (projectCurve (I := I) c) (Ioo (-1 : ℝ) 2) z.proj z.snd := by
+    have hgeo : Geodesic.Maximal.IsGeodesicOnWithInitial (I := I) g
+        (Geodesic.Local.projectCurve (I := I) c) (Ioo (-1 : ℝ) 2) z.proj z.snd := by
       refine ⟨c, (fun _ => rfl), ?_, hc⟩
       simp only [c, curveAt_zero]
     have hdom : z.snd ∈ expDomain (I := I) g z.proj := by
-      change HasGeodesicAt (I := I) g z.proj z.snd 1
-      exact ⟨projectCurve (I := I) c, Ioo (-1 : ℝ) 2, isOpen_Ioo,
+      change Geodesic.Maximal.HasGeodesicAt (I := I) g z.proj z.snd 1
+      exact ⟨Geodesic.Local.projectCurve (I := I) c, Ioo (-1 : ℝ) 2, isOpen_Ioo,
         isPreconnected_Ioo, by norm_num, by norm_num, hgeo⟩
-    have heq := maximalGeodesic_eqOn (I := I) g isOpen_Ioo isPreconnected_Ioo
+    have heq := Geodesic.Maximal.maximalGeodesic_eqOn (I := I) g isOpen_Ioo isPreconnected_Ioo
       (by norm_num : (0 : ℝ) ∈ Ioo (-1 : ℝ) 2) hgeo
     refine ⟨hdom, ?_⟩
-    change (c 1).proj = maximalGeodesic g z.proj z.snd 1
+    change (c 1).proj = Geodesic.Maximal.maximalGeodesic g z.proj z.snd 1
     exact (heq (by norm_num : (1 : ℝ) ∈ Ioo (-1 : ℝ) 2)).symm
 
 end CompactExponential
 
 section JointRealization
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -200,7 +200,7 @@ theorem exists_joint_variation_of_linear_fields
     let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     have hGderiv : mfderiv 𝓘(ℝ, E) I G 0 = ContinuousLinearMap.id ℝ E := by
       rw [hGexp.mfderiv_eq]
-      exact mfderiv_expMap_at_zero g (gamma t)
+      exact Smoothness.AtZero.mfderiv_expMap_at_zero g (gamma t)
     let At : P →L[ℝ] E := A t
     have hlin : MDifferentiableAt 𝓘(ℝ, P) 𝓘(ℝ, E) At 0 :=
       At.differentiableAt.mdifferentiableAt
@@ -226,7 +226,7 @@ end JointRealization
 
 section LocalJointRealization
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -318,7 +318,7 @@ end LocalJointRealization
 
 section FiniteJointRealization
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 universe uM uE uH uP
 
@@ -502,4 +502,4 @@ theorem exists_compatible_joint_variation_of_linear_fields
 
 end FiniteJointRealization
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

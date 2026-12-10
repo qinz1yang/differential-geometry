@@ -10,12 +10,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -57,7 +57,7 @@ theorem boundaryPhase_physical_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     (hcurve.mfderiv_eq (I := 𝓘(ℝ)) (I' := 𝓘(ℝ, E)))
   have hMDiff : MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, E) Γ (1 * t + -a) :=
     htime.symm ▸ hΓ.mdifferentiableAt (by simp)
-  have hvelocity := DifferentialGeometry.Geometry.Riemannian.curveVelocity_comp_affine
+  have hvelocity := DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity_comp_affine
     (I := 𝓘(ℝ, E)) Γ 1 (-a) t hMDiff
   have hright : (1 : ℝ) • curveVelocity (I := 𝓘(ℝ, E)) Γ (1 * t + -a) =
       curveVelocity (I := 𝓘(ℝ, E)) Γ (t - a) :=
@@ -69,7 +69,7 @@ theorem boundaryPhase_physical_jacobi (g : SmoothRiemannianMetric 𝓘(ℝ, E) N
     (W : Opens E) (σ : E → TangentBundle 𝓘(ℝ, E) N)
     (hσ : ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞ σ W) (v : E) (hv : v ∈ W) (a : ℝ) :
     ∀ w : E, ∀ t : ℝ, (σ v, t - a) ∈ g.geodesicFlowDomain →
-      IsJacobiAt g (fun r => boundaryPhasePoint g σ v (r - a))
+      Variation.Jacobi.IsJacobiAt g (fun r => boundaryPhasePoint g σ v (r - a))
         (fun r => boundaryPhaseJacobiLinear g σ v (r - a) w) t ∧
       ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
         (fun r => (⟨boundaryPhasePoint g σ v (r - a),
@@ -89,7 +89,7 @@ theorem boundaryPhase_physical_jacobi (g : SmoothRiemannianMetric 𝓘(ℝ, E) N
     contMDiffAt_id.sub contMDiffAt_const
   have htime : (1 : ℝ) * t + -a = t - a := by ring
   obtain ⟨hJ, hbundle⟩ := boundaryPhaseJacobiLinear_jacobi g W σ hσ v hv w (t - a) ht
-  have hJac : IsJacobiAt g Γ J (1 * t + -a) := htime.symm ▸ hJ
+  have hJac : Variation.Jacobi.IsJacobiAt g Γ J (1 * t + -a) := htime.symm ▸ hJ
   have hMDiff : MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, E) Γ (1 * t + -a) :=
     htime.symm ▸ hΓ.mdifferentiableAt (by simp)
   have hstate : (fun r => (⟨Γ (1 * r + -a), J (1 * r + -a)⟩ :
@@ -98,7 +98,7 @@ theorem boundaryPhase_physical_jacobi (g : SmoothRiemannianMetric 𝓘(ℝ, E) N
     Eventually.of_forall (fun r => congrArg
       (fun s : ℝ => (⟨Γ s, J s⟩ : TangentBundle 𝓘(ℝ, E) N))
       (by ring : (1 : ℝ) * r + -a = r - a))
-  have hphysical : IsJacobiAt g (fun r => Γ (r - a)) (fun r => J (r - a)) t :=
+  have hphysical : Variation.Jacobi.IsJacobiAt g (fun r => Γ (r - a)) (fun r => J (r - a)) t :=
     (hJac.comp_affine hMDiff).congr_of_eventuallyEq hstate
   refine ⟨hphysical, hbundle.comp (f := fun r : ℝ => r - a) t hshift, ?_⟩
   have hcurve : (fun r => Γ (1 * r + -a)) =ᶠ[𝓝 t] (fun r => Γ (r - a)) :=
@@ -106,15 +106,15 @@ theorem boundaryPhase_physical_jacobi (g : SmoothRiemannianMetric 𝓘(ℝ, E) N
   have hfield : ∀ᶠ r in 𝓝 t, (J (1 * r + -a) : E) = J (r - a) :=
     Eventually.of_forall (fun r => congrArg (fun s : ℝ => (J s : E))
       (by ring : (1 : ℝ) * r + -a = r - a))
-  have htransport := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve g
+  have htransport := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve g
     (fun r => J (1 * r + -a)) (fun r => J (r - a)) hcurve hfield
-  have hcov := DifferentialGeometry.Geometry.Riemannian.covDeriv_comp_affine g Γ J 1 (-a) t
+  have hcov := DifferentialGeometry.Geometry.Connection.ParallelTransport.covDeriv_comp_affine g Γ J 1 (-a) t
   have hright : (1 : ℝ) • covDerivAlong g Γ J (1 * t + -a) =
       covDerivAlong g Γ J (t - a) :=
     (one_smul ℝ _).trans (congrArg (fun r : ℝ => (covDerivAlong g Γ J r : E)) htime)
   exact htransport.symm.trans (hcov.trans hright)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section
 
@@ -123,10 +123,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -192,7 +192,7 @@ theorem boundaryPhase_positive_physical_domain (g : SmoothRiemannianMetric I M)
     exact hinterval.out (hbirth r hr) ht
       ⟨by linarith, by linarith⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 

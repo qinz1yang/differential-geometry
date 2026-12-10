@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function Metric Manifold DifferentialGeometry MeasureTheory ComplexConjugate
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -71,7 +71,7 @@ theorem collar_consequences {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
       diskExtension q w ∈ range (diskTrace (affineSubdisk q 0 r₂)) → ‖w‖ = r₂) ∧
     Injective (diskTrace (affineSubdisk q 0 r₂)) := by
   have hρ1 : ρ₀ < 1 := hr.trans hr1
-  have hbn : ∀ θ : loopCircle, ‖((diskBoundary θ : closedDisk) : ℂ)‖ = 1 := DifferentialGeometry.Geometry.diskBoundary_norm_coe
+  have hbn : ∀ θ : loopCircle, ‖((diskBoundary θ : closedDisk) : ℂ)‖ = 1 := DifferentialGeometry.Analysis.Calculus.diskBoundary_norm_coe
   have hmemr : ∀ θ : loopCircle, (r₂ : ℂ) * (diskBoundary θ : ℂ) ∈ closedBall (0 : ℂ) 1 := by
     intro θ
     rw [mem_closedBall_zero_iff, norm_mul, Complex.norm_real, Real.norm_eq_abs,

@@ -26,17 +26,17 @@ set_option autoImplicit false
 
 noncomputable section
 open Manifold DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff InnerProductSpace Topology
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
-open DifferentialGeometry.Geometry.Neck.StandardCap (metric)
+open DifferentialGeometry.Geometry.Neck (metric)
 def planeMap : E2 →L[ℝ] E3 :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi (fun i : Fin 3 =>
@@ -64,7 +64,7 @@ theorem surfaceMetric_inner (x v w : E2) :
 
 def surfaceTargets : Prop :=
   DifferentialGeometry.RiemannianMetricComplete surfaceMetric ∧
-    (∀ x : E2, SectionalBoundedBelowAt surfaceMetric x 0) ∧
+    (∀ x : E2, Comparison.SectionalBoundedBelowAt surfaceMetric x 0) ∧
     Nonempty (ManifoldOrientation (𝓡 2) E2 2)
 
 theorem surfaceOrientation : Nonempty (ManifoldOrientation (𝓡 2) E2 2) :=
@@ -72,7 +72,7 @@ theorem surfaceOrientation : Nonempty (ManifoldOrientation (𝓡 2) E2 2) :=
 
 theorem surfaceMetric_inner_radial {x : E2} (hx : x ≠ 0) (v w : E2) :
     surfaceMetric.inner x v w =
-      radialBilinearField DifferentialGeometry.RicciFlow.StandardCap.warpingFunction x v w := by
+      radialBilinearField DifferentialGeometry.Geometry.Neck.warpingFunction x v w := by
   have hF : planeMap x ≠ 0 := by
     intro h
     apply hx
@@ -81,23 +81,23 @@ theorem surfaceMetric_inner_radial {x : E2} (hx : x ≠ 0) (v w : E2) :
     simpa using h
   have hn : ‖planeMap x‖ = ‖x‖ := planeEmbedding.norm_map x
   rw [surfaceMetric_inner,
-    Neck.StandardCap.metric_inner_of_ne_zero hF]
+    DifferentialGeometry.Geometry.Neck.metric_inner_of_ne_zero hF]
   simp only [radialBilinearField_apply, hn, planeMap_inner]
 theorem surfaceRm_away {x : E2} (hx : x ≠ 0) (u v : E2) :
     0 ≤ metricRm04StandardAt surfaceMetric x u v v u := by
   have hg : (fun y : E2 => tangentBilinearFormToModel y (surfaceMetric.inner y)) =ᶠ[𝓝 x]
-      radialBilinearField DifferentialGeometry.RicciFlow.StandardCap.warpingFunction := by
+      radialBilinearField DifferentialGeometry.Geometry.Neck.warpingFunction := by
     filter_upwards [eventually_ne_nhds hx] with y hy
     ext a b
     exact surfaceMetric_inner_radial hy a b
   apply metricRm04StdAt_radialBilinearField_nonneg surfaceMetric hg
-    DifferentialGeometry.RicciFlow.StandardCap.contDiff_warpingFunction hx
-    (DifferentialGeometry.RicciFlow.StandardCap.warpingFunction_pos (norm_pos_iff.mpr hx))
-    (DifferentialGeometry.RicciFlow.StandardCap.deriv_deriv_warpingFunction_nonpos
+    DifferentialGeometry.Geometry.Neck.contDiff_warpingFunction hx
+    (DifferentialGeometry.Geometry.Neck.warpingFunction_pos (norm_pos_iff.mpr hx))
+    (DifferentialGeometry.Geometry.Neck.deriv_deriv_warpingFunction_nonpos
       (norm_nonneg x))
   rw [abs_of_nonneg
-    (DifferentialGeometry.RicciFlow.StandardCap.deriv_warpingFunction_nonneg (norm_nonneg x))]
-  exact DifferentialGeometry.RicciFlow.StandardCap.deriv_warpingFunction_le_one ‖x‖
+    (DifferentialGeometry.Geometry.Neck.deriv_warpingFunction_nonneg (norm_nonneg x))]
+  exact DifferentialGeometry.Geometry.Neck.deriv_warpingFunction_le_one ‖x‖
 
 theorem surfaceRm_nonneg (x u v : E2) : 0 ≤ metricRm04StandardAt surfaceMetric x u v v u := by
   have hslot (a : E2) :
@@ -116,7 +116,7 @@ theorem surfaceRm_nonneg (x u v : E2) : 0 ≤ metricRm04StandardAt surfaceMetric
   have hclosure := hclosed.closure_subset_iff.mpr hsub
   rw [closure_compl_singleton] at hclosure
   exact hclosure (Set.mem_univ x)
-theorem surfaceSectional (x : E2) : SectionalBoundedBelowAt surfaceMetric x 0 := by
+theorem surfaceSectional (x : E2) : Comparison.SectionalBoundedBelowAt surfaceMetric x 0 := by
   intro u v
   simpa only [zero_mul] using surfaceRm_nonneg x u v
 
@@ -173,7 +173,7 @@ theorem smoothRadius_speed_bound (x v : E2) :
       simpa using h
     have hn : ‖planeMap x‖ = ‖x‖ := planeEmbedding.norm_map x
     have hrad : (⟪x, v⟫_ℝ / ‖x‖) ^ 2 ≤ surfaceMetric.inner x v v := by
-      have h := Neck.StandardCap.inner_sq_le_metric hF (planeMap v)
+      have h := DifferentialGeometry.Geometry.Neck.inner_sq_le_metric hF (planeMap v)
       simpa only [NormedSpace.normalize, real_inner_smul_left, hn, planeMap_inner,
         surfaceMetric_inner, div_eq_mul_inv, mul_comm] using h
     have hnorm : 0 < ‖x‖ := norm_pos_iff.mpr hx
@@ -202,16 +202,15 @@ theorem surfaceComplete : DifferentialGeometry.RiemannianMetricComplete surfaceM
 theorem surface_targets : surfaceTargets :=
   ⟨surfaceComplete, surfaceSectional, surfaceOrientation⟩
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
+end DifferentialGeometry.Geometry.Collapse.Inhabitants
 
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 theorem surfaceMetric_le_euclidean (x v : E2) :
     surfaceMetric.inner x v v ≤ ‖v‖ ^ 2 := by
   rw [surfaceMetric_inner]
-  have h := Neck.StandardCap.metric_inner_le
+  have h := DifferentialGeometry.Geometry.Neck.metric_inner_le
     (planeMap x) (planeMap v)
   have hn : ‖planeMap v‖ = ‖v‖ := planeEmbedding.norm_map v
   simpa only [hn] using h
@@ -251,7 +250,7 @@ def capProductCoordinates : (ℝ × E2) ≃ₘ⟮𝓘(ℝ, ℝ).prod (𝓡 2), �
     (DifferentialGeometry.Topology.productModelEquiv 2)).toDiffeomorph
 
 def capThreeMetric (ε : ℝ) (hε : 0 < ε) : SmoothRiemannianMetric (𝓡 3) E3 :=
-  Diffeomorph.pullbackMetricCross (capProductMetric ε hε) capProductCoordinates.symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (capProductMetric ε hε) capProductCoordinates.symm
 
 theorem capThreeComplete (ε : ℝ) (hε : 0 < ε) :
     RiemannianMetricComplete (capThreeMetric ε hε) :=
@@ -259,9 +258,9 @@ theorem capThreeComplete (ε : ℝ) (hε : 0 < ε) :
     (capProductComplete ε hε) capProductCoordinates.symm
 
 theorem capThree_pullback (ε : ℝ) (hε : 0 < ε) :
-    Diffeomorph.pullbackMetricCross (capThreeMetric ε hε) capProductCoordinates =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (capThreeMetric ε hε) capProductCoordinates =
       capProductMetric ε hε :=
-  (Diffeomorph.pullbackMetricCross_symm_eq_iff
+  (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff
     (Φ := capProductCoordinates.symm)
     (g := capProductMetric ε hε) (h := capThreeMetric ε hε)).mp rfl
 
@@ -271,7 +270,7 @@ theorem capThree_physical_inner (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2)
       (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3) capProductCoordinates p v)
       (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3) capProductCoordinates p w) =
         (capProductMetric ε hε).inner p v w := by
-  rw [← capThree_pullback ε hε, Diffeomorph.pullbackMetricCross_inner]
+  rw [← capThree_pullback ε hε, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
 
 theorem capProductRm (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2)
     (u v : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) p) :
@@ -282,7 +281,7 @@ theorem capProductRm (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2)
   simpa only [zero_add] using scaledCapRm ε hε p.2 u.2 v.2
 
 theorem capThreeSectional (ε : ℝ) (hε : 0 < ε) (x : E3) :
-    SectionalBoundedBelowAt (capThreeMetric ε hε) x 0 := by
+    Comparison.SectionalBoundedBelowAt (capThreeMetric ε hε) x 0 := by
   intro u v
   rw [zero_mul, capThreeMetric, metricRm04Standard_pullbackCross]
   exact capProductRm ε hε _ _ _
@@ -394,4 +393,4 @@ theorem capThreeEDist_slab (ε : ℝ) (hε : 0 < ε) (Δ : ℝ) (x : E3)
     Diffeomorph.symm_apply_apply]
   exact capProductEDist_slab ε hε Δ (capProductCoordinates.symm x) ht hF
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

@@ -42,14 +42,14 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 section Instances
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -62,7 +62,7 @@ private theorem inducedPackage_elim (g : SmoothRiemannianMetric I M)
     (h : ∀ [NeZero (Module.finrank ℝ E)] [PseudoEMetricSpace M]
       [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
       [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [CompleteSpace M],
-      IsMetricNorm (I := I) g → P) : P := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g → P) : P := by
   have : T3Space M := by
     let := Manifold.metrizableSpace I M
     infer_instance
@@ -79,8 +79,8 @@ theorem ballVolume_cross_endpoint_of_sectional_three (g : SmoothRiemannianMetric
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
     {κ s R : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s) (hsR : s ≤ R)
     (hsec : ∀ q ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g q (-κ)) :
-    DifferentialGeometry.Geometry.Collapse.ballVolume g p R * ENNReal.ofReal (modelVolume (-κ) 3 s) ≤
-      ENNReal.ofReal (modelVolume (-κ) 3 R) * DifferentialGeometry.Geometry.Collapse.ballVolume g p s := by
+    DifferentialGeometry.Geometry.Measure.ballVolume g p R * ENNReal.ofReal (Volume.Model.modelVolume (-κ) 3 s) ≤
+      ENNReal.ofReal (Volume.Model.modelVolume (-κ) 3 R) * DifferentialGeometry.Geometry.Measure.ballVolume g p s := by
   refine inducedPackage_elim g hg hdim fun hEnorm => ?_
   rw [collapseBallVolume_eq_comparison g hEnorm, collapseBallVolume_eq_comparison g hEnorm]
   exact localBishopGromov_cross_endpoint_sectional_three g hEnorm hdim p hκ hs hsR hsec
@@ -88,15 +88,15 @@ theorem ballVolume_cross_endpoint_of_sectional_three (g : SmoothRiemannianMetric
 theorem ballVolume_div_cube_le_of_le_curvatureRadius (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
     {R : ℝ} (hR : 0 < R) (hRp : ENNReal.ofReal R ≤ curvatureRadius g p) :
-    (DifferentialGeometry.Geometry.Collapse.ballVolume g p R).toReal / R ^ 3 ≤ 4 * Real.pi * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
-  have hupper : DifferentialGeometry.Geometry.Collapse.ballVolume g p R ≤ ENNReal.ofReal (modelVolume (-(R ^ 2)⁻¹) 3 R) := by
+    (DifferentialGeometry.Geometry.Measure.ballVolume g p R).toReal / R ^ 3 ≤ 4 * Real.pi * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
+  have hupper : DifferentialGeometry.Geometry.Measure.ballVolume g p R ≤ ENNReal.ofReal (Volume.Model.modelVolume (-(R ^ 2)⁻¹) 3 R) := by
     refine inducedPackage_elim g hg hdim fun hEnorm => ?_
     rw [collapseBallVolume_eq_comparison g hEnorm]
     exact localBishopGromov_upper_sectional_three g hEnorm hdim p
       (inv_nonneg.mpr (sq_nonneg R)) hR
       (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius g hR hRp)
-  have hvol : euclideanUnitBallVolume 3 = 4 * Real.pi / 3 := by
-    rw [← euclidean_volume_unitBall 3 (by norm_num), EuclideanSpace.volume_ball_fin_three]
+  have hvol : Volume.Model.euclideanUnitBallVolume 3 = 4 * Real.pi / 3 := by
+    rw [← Volume.Model.euclidean_volume_unitBall 3 (by norm_num), EuclideanSpace.volume_ball_fin_three]
     simp only [ENNReal.ofReal_one, one_pow, one_mul]
     rw [ENNReal.toReal_ofReal (by positivity)]
     ring
@@ -112,14 +112,14 @@ theorem ballVolume_div_cube_le_of_le_curvatureRadius (g : SmoothRiemannianMetric
 theorem ballVolume_rescaled_two_le_of_attained (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
     {w r ρ : ℝ} (hw : 0 < w) (hr : 0 < r) (hρ : 0 < ρ) (hrρ : r ≤ 2 * ρ)
-    (hvol : DifferentialGeometry.Geometry.Collapse.ballVolume g p r = ENNReal.ofReal (w * r ^ 3))
+    (hvol : DifferentialGeometry.Geometry.Measure.ballVolume g p r = ENNReal.ofReal (w * r ^ 3))
     (hsec : ∀ q ∈ riemannianBallOf g p (2 * ρ),
       SectionalBoundedBelowAt g q (-((2 * ρ) ^ 2)⁻¹)) :
-    (DifferentialGeometry.Geometry.Collapse.ballVolume (scaleMetric (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g) p 2).toReal ≤
+    (DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g) p 2).toReal ≤
       8 * (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w :=
   inducedPackage_elim g hg hdim fun hEnorm =>
     sectionalThree_scaled_volume_upper_at_modified_scale g hEnorm hdim p hw hr hρ hrρ hvol hsec
 
 end Instances
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

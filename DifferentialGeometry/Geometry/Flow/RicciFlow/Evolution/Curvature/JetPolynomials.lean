@@ -10,10 +10,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Evolution.Curvature
 
-open _root_.Bundle _root_.Manifold Filter DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle _root_.Manifold Filter DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CurvatureJetPolynomialVariable (n N : ℕ) :=
@@ -27,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def tensorOfPolynomialComponents {n r : ℕ} {σ : Type*} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (P : (Fin r → Fin n) → MvPolynomial σ ℝ) (v : σ → ℝ) :
-    Tensor0SSpace r I x :=
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x :=
   (coordEquiv0S (I := I) basis r).symm (fun slots => MvPolynomial.eval v (P slots))
 
 omit [IsManifold I ∞ M] in
@@ -47,7 +46,7 @@ theorem tensorOfPolynomialComponents_eq_of_components
     {n r : ℕ} {σ : Type*} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (P : (Fin r → Fin n) → MvPolynomial σ ℝ) (v : σ → ℝ)
-    (A : Tensor0SSpace r I x)
+    (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x)
     (hA : ∀ slots, component0S (I := I) basis A slots = MvPolynomial.eval v (P slots)) :
     tensorOfPolynomialComponents basis P v = A := by
   apply ext0S_basis basis
@@ -61,7 +60,7 @@ theorem tensorOfPolynomialComponents_continuousWithinAt
     {v : ℝ → σ → ℝ} {J : Set ℝ} {t : ℝ}
     (hv : ∀ i, ContinuousWithinAt (fun s => v s i) J t) :
     ContinuousWithinAt (fun s => tensorOfPolynomialComponents basis P (v s)) J t := by
-  let L : ((Fin r → Fin n) → ℝ) →L[ℝ] Tensor0SSpace r I x :=
+  let L : ((Fin r → Fin n) → ℝ) →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x :=
     (coordEquiv0S (I := I) basis r).symm.toLinearMap.toContinuousLinearMap
   have hvals : ContinuousWithinAt v J t := continuousWithinAt_pi.mpr hv
   have heval : ContinuousWithinAt
@@ -75,14 +74,14 @@ section Flow
 variable [CompleteSpace E] [T2Space M]
 
 def curvatureJetPolynomialValues
-    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) {n : ℕ} {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) {n : ℕ} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) :
     CurvatureJetPolynomialVariable n N → ℝ
-  | Sum.inl ij => basisInvMetric (I := I) (S.metric t) x basis ij.1 ij.2
-  | Sum.inr js => component0S (I := I) basis (nablaKRm04Field S t js.1.val x) js.2
+  | Sum.inl ij => DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (S.metric t) x basis ij.1 ij.2
+  | Sum.inr js => component0S (I := I) basis (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t js.1.val x) js.2
 
 end Flow
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Evolution.Curvature
 
 end

@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 
@@ -161,4 +161,4 @@ theorem PointedGHConverges.exists_isometryEquiv
   rw [he] at hrestrict
   exact ⟨hrestrict⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

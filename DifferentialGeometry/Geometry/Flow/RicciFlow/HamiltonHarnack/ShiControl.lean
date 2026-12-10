@@ -27,8 +27,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
 theorem hamiltonBlock_coefficients_bound_on_slab
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {alpha beta psi C : Real}
     (halphaBeta : alpha < beta)
@@ -38,10 +38,10 @@ theorem hamiltonBlock_coefficients_bound_on_slab
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric alpha))
     (hC : 0 <= C)
     (hcurv : forall t, t ∈ Set.Icc alpha psi -> forall x : M,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
         (S.metric t) x 4 (S.rm04 t x) <= C) :
     exists B : Real, 0 <= B ∧
-      forall (clock : HarnackClock), clock.time ∈ Set.Icc beta psi ->
+      forall (clock : Analysis.Multilinear.Alternating.HarnackClock), clock.time ∈ Set.Icc beta psi ->
       clock.elapsed <= psi - beta -> forall (x : M),
       forall basis : Module.Basis (Fin (Module.finrank Real E)) Real
         (TangentSpace I x),
@@ -89,8 +89,8 @@ theorem hamiltonBlock_coefficients_bound_on_slab
     exact hcoeff.2
 
 theorem hamilton_unshifted_coefficients_bound_on_slab
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {alpha beta psi C : Real}
     (halphaBeta : alpha < beta)
@@ -100,7 +100,7 @@ theorem hamilton_unshifted_coefficients_bound_on_slab
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric alpha))
     (hC : 0 <= C)
     (hcurv : forall t, t ∈ Set.Icc alpha psi -> forall x : M,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
         (S.metric t) x 4 (S.rm04 t x) <= C) :
     exists B : Real, 0 <= B ∧
       forall t, t ∈ Set.Icc beta psi -> forall (x : M),
@@ -129,10 +129,10 @@ theorem hamilton_unshifted_coefficients_bound_on_slab
     positivity
   refine ⟨B, mul_nonneg (by norm_num) hB0, ?_⟩
   intro t ht x basis horth
-  let unitClock : HarnackClock :=
+  let unitClock : Analysis.Multilinear.Alternating.HarnackClock :=
     ⟨t - 1, t, by linarith⟩
   have hunit : unitClock.elapsed = 1 := by
-    simp [unitClock, HarnackClock.elapsed]
+    simp [unitClock, Analysis.Multilinear.Alternating.HarnackClock.elapsed]
   have htreg : t ∈ D.regular := hreg
     ⟨lt_of_lt_of_le halphaBeta ht.1, ht.2⟩
   have hcoeff := hamiltonBlock_coefficients_bound_of_curvature_derivative_bound
@@ -169,7 +169,7 @@ theorem hamilton_unshifted_coefficients_bound_on_slab
               (vec2 (I := I) (basis i) (basis j))) a b =
           hamiltonMAt (I := I) unitClock (S.metric unitClock.time) x
             (vec2 (I := I) (basis a) (basis b)) := by
-      simpa only [SolutionFamily.family, SolutionFamily.rm04] using hMbridge
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04] using hMbridge
     rw [hMbridgeBase] at hM
     have hM' :
         |hamiltonMAt (I := I) unitClock (S.metric t) x
@@ -209,8 +209,8 @@ theorem hamilton_unshifted_coefficients_bound_on_slab
         linarith
 
 theorem exists_hamiltonPerturbedBlock_slab_control
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {alpha beta psi C0 : Real}
     (halphaBeta : alpha < beta)
@@ -220,7 +220,7 @@ theorem exists_hamiltonPerturbedBlock_slab_control
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric alpha))
     (hC0 : 0 <= C0)
     (hcurv : forall t, t ∈ Set.Icc alpha psi -> forall x : M,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
         (S.metric t) x 4 (S.rm04 t x) <= C0) :
     let N : Real := Module.finrank Real E
     let S0 := psi - beta
@@ -257,7 +257,7 @@ theorem exists_hamiltonPerturbedBlock_slab_control
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem hamilton_bianchi_trace_at_orthonormal
     {n : Nat}
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j,
       (S.metric t).inner x (basis i) (basis j) =
@@ -268,21 +268,21 @@ private theorem hamilton_bianchi_trace_at_orthonormal
           (fun i j => if i = j then (1 : Real) else 0)
           (nablaRm04Field (I := I) S t x)
           (metricNablaRic (I := I) (M := M) (S.metric t) x) := by
-  have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
     (I := I) (S.metric t) basis horth
-  simpa [nablaRm04Field, SolutionFamily.family, SolutionFamily.connection,
-    SolutionFamily.rm04, metricNablaRic, metricCov, metricRm04, metricRicci,
+  simpa [nablaRm04Field, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricNablaRic, metricCov, metricRm04, metricRicci,
     DifferentialGeometry.Geometry.Curvature.metricCov,
     DifferentialGeometry.Geometry.Curvature.metricRm04,
     DifferentialGeometry.Geometry.Curvature.metricRicci] using
-    (DifferentialGeometry.Geometry.Connection.levi_civita_bianchi_trace_identities
+    (DifferentialGeometry.Geometry.Curvature.Metric.levi_civita_bianchi_trace_identities
       (I := I) (M := M) (S.metric t) basis
         (fun i j => if i = j then (1 : Real) else 0) hinv)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem hamilton_nabla_rm_components_pair_symm
     {n : Nat}
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j,
       (S.metric t).inner x (basis i) (basis j) =
@@ -306,24 +306,24 @@ private theorem hamilton_nabla_rm_components_pair_symm
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem hamilton_rm_components_symm
-    {D : RealTimeInterval} {n : Nat}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : RealTimeInterval.RegularTime D) (x : M)
+    {D : Analysis.TimeInterval.RealTimeInterval} {n : Nat}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Rm04Symm (fun a b c d => S.rm04 (t : Real) x
       (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) := by
-  have hRm13 := fun tau : RealTimeInterval.RegularTime D =>
-    SolutionFamily.rm13RealizesConnection (I := I) S (tau : Real)
+  have hRm13 := fun tau : Analysis.TimeInterval.RealTimeInterval.RegularTime D =>
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm13RealizesConnection (I := I) S (tau : Real)
   have hLower := fun
-      (tau : RealTimeInterval.RegularTime D) (y : M) =>
-    SolutionFamily.rm04LowersRm13At (I := I) S (tau : Real) y
-  have hInput := SolutionFamily.rm04_input_skew_regular
+      (tau : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (y : M) =>
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04LowersRm13At (I := I) S (tau : Real) y
+  have hInput := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04_input_skew_regular
     (I := I) S S.rm13 S.rm04 hRm13 hLower t x
-  have hOutput := SolutionFamily.rm04_output_skew_regular
+  have hOutput := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04_output_skew_regular
     (I := I) S S.rm13 S.rm04 hRm13 hLower t x
-  have hPair := SolutionFamily.rm04_pair_symm_regular
+  have hPair := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04_pair_symm_regular
     (I := I) S S.rm13 S.rm04 hRm13 hLower t x
-  have hFirst := SolutionFamily.rm04_first_bianchi_regular
+  have hFirst := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04_first_bianchi_regular
     (I := I) S S.rm13 S.rm04 hRm13 hLower t x
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i j k l
@@ -341,9 +341,9 @@ private theorem hamilton_rm_components_symm
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem hamilton_curvature_ricci_trace_components
-    {D : RealTimeInterval} {n : Nat}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : RealTimeInterval.RegularTime D) (x : M)
+    {D : Analysis.TimeInterval.RealTimeInterval} {n : Nat}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j,
       (S.metric (t : Real)).inner x (basis i) (basis j) =
@@ -356,17 +356,17 @@ private theorem hamilton_curvature_ricci_trace_components
           (vec2 (I := I) (basis a) (basis b))) := by
   intro i j
   symm
-  simpa only [SolutionFamily.ricci] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci] using
     (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) (S.metric (t : Real)) basis
       (S.ricci (t : Real)) (S.rm13 (t : Real)) (S.rm04 (t : Real))
-      (SolutionFamily.ricciTensorRealizesRm13Trace (I := I) S (t : Real))
-      (SolutionFamily.rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
+      (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciTensorRealizesRm13Trace (I := I) S (t : Real))
+      (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem hamilton_contracted_curvature_derivative_components
     {n : Nat}
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j,
       (S.metric t).inner x (basis i) (basis j) =
@@ -397,10 +397,10 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
     (K S0 : Real) :
     ∃ C : Real, 0 ≤ C ∧
-      ∀ {D : RealTimeInterval}
-        (S : SolutionFamily (I := I) (M := M)),
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval}
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
         IsSolutionOn (I := I) S D →
-        ∀ (clock : HarnackClock), clock.time ∈ D.regular →
+        ∀ (clock : Analysis.Multilinear.Alternating.HarnackClock), clock.time ∈ D.regular →
         ∀ (x : M) {n : Nat}
         (basis : Module.Basis (Fin n) Real (TangentSpace I x)),
         (∀ i j, (S.metric clock.time).inner x (basis i) (basis j) =
@@ -499,14 +499,14 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
         (vec2 (I := I) (basis a) (basis b)) := by
     intro a b
     have hinvTrace :=
-      DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) (S.metric clock.time) basis horth
     have htrace := hamiltonDivPAt_apply_eq_trace_hamiltonNablaP
       (I := I) (S.metric clock.time) basis
-        (DifferentialGeometry.Tensor0SBundle.identityInvMetric (Idx := Fin n))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n))
         hinvTrace (basis a) (basis b)
-    simp only [DifferentialGeometry.Tensor0SBundle.identityInvMetric,
-      DifferentialGeometry.Tensor0SBundle.diagonalInvMetric, ite_mul, one_mul,
+    simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, ite_mul, one_mul,
       zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at htrace
     symm
     simpa only [nablaP, hamiltonNablaPField_apply] using htrace
@@ -515,7 +515,7 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
         hamiltonCurvatureRicciAt (I := I) (S.metric clock.time) x +
         (1 / (2 * clock.elapsed) : Real) •
           metricRicci (I := I) (M := M) (S.metric clock.time) x := by
-    simpa only [SolutionFamily.family] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       hamiltonMAt_eq_hamiltonDivPAt_add (I := I) S hS clock ht x
   have hMoriginEq : hamiltonMOriginField (I := I) clock.origin clock.time
         (S.metric clock.time) x =
@@ -525,7 +525,7 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
           metricRicci (I := I) (M := M) (S.metric clock.time) x := by
     rw [hamiltonMOriginField_apply (I := I) clock.origin clock.time
       (S.metric clock.time) x]
-    simp only [HarnackClock.elapsed]
+    simp only [Analysis.Multilinear.Alternating.HarnackClock.elapsed]
   have hMoriginMAt : hamiltonMOriginField (I := I) clock.origin clock.time
         (S.metric clock.time) x =
       hamiltonMAt (I := I) clock (S.metric clock.time) x :=
@@ -608,7 +608,7 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
           (vec2 (I := I) (basis a) (basis b)) =
         hamiltonMAt (I := I) clock (S.metric clock.time) x
           (vec2 (I := I) (basis b) (basis a)) := by
-      simpa only [SolutionFamily.family] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
         hamiltonMAt_symm (I := I) S clock x (basis a) (basis b)
     rw [hMcomp]
     exact (hMAtOrigin (basis a) (basis b)).symm.trans

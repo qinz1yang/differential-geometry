@@ -8,8 +8,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open Set Bundle
 open scoped Manifold ContDiff Topology
@@ -20,13 +20,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T η Astar eps A : ℝ} (hT : 0 < T) (hη : 0 < η) (hAstar : 1 ≤ Astar)
-    (m : ℕ) (cut : ShiFixedCutoff (flowG S) T eps)
+    (m : ℕ) (cut : ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) T eps)
     (hreg : Ioc 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {Ω Ω' : Set M} (hsupp : cut.support ⊆ Ω)
@@ -90,7 +90,7 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
       intro p _
       dsimp only
       unfold nablaKRm04NormSqIntrinsic
-      rw [nablaKRm_eq_iterCov]
+      rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
       rfl
     have hw : ContinuousOn (fun p : ℝ × M => p.1 + η) (Icc 0 T ×ˢ univ) :=
       continuous_fst.continuousOn.add continuousOn_const
@@ -114,7 +114,7 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
       (zero_le_one.trans hAstar) (Module.finrank ℝ E) m) hη.le
     hnonneg hinitF hcont hd
     (fun t _ _ x => (hspace t).contMDiffAt.mdifferentiableAt (by simp))
-    (fun t _ _ x => gradientFun_mdiffAt ((flowG S).metric t) (hspace t) x)
+    (fun t _ _ x => gradientFun_mdiffAt ((DifferentialGeometry.Geometry.Metric.Family.flowG S).metric t) (hspace t) x)
     (fun t ht hp x hx => parabolicOperatorWithDrift_shiHigherBernsteinQuantity_timeShift_le S hS hT hη.le hAstar m
       ⟨hp, ht.2⟩ (hreg ⟨hp, ht.2⟩) x (hu0 t ht x (hmem t ht x hx))
       (fun j hj hjm => hIH j hj hjm t ht x (hmem t ht x hx)))
@@ -140,15 +140,15 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
     (N : ℕ) (T : ℝ) (eps : Fin N → ℝ) (A : ℕ → ℝ)
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
-      [IsManifold I ∞ X] [T2Space X], ∀ (D : RealTimeInterval)
-      (S : SolutionFamily (I := I) (M := X)), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
+      [IsManifold I ∞ X] [T2Space X], ∀ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
       Ioc 0 θ ⊆ D.regular →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-      ∀ (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)),
+      ∀ (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) θ (eps k)),
       (∀ k, k < N → Ω (k + 1) ⊆ Ω k) →
       (∀ k : Fin N, (fc k).support ⊆ Ω k.val) →
       (∀ k : Fin N, ∀ t ∈ Icc 0 θ, ∀ x ∈ Ω (k.val + 1), (fc k).chi t x = 1) →
@@ -158,13 +158,13 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
         nablaKRm04NormSqIntrinsic S k t x ≤ B := by
   classical
   let Good := fun (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
-      [IsManifold I ∞ X] [T2Space X] (D : RealTimeInterval)
-      (S : SolutionFamily (I := I) (M := X)) (θ : ℝ)
-      (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)) =>
+      [IsManifold I ∞ X] [T2Space X] (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)) (θ : ℝ)
+      (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) θ (eps k)) =>
     IsSolutionOn S D ∧ Ioc 0 θ ⊆ D.regular ∧
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ k, k < N → Ω (k + 1) ⊆ Ω k) ∧
@@ -174,8 +174,8 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
       (∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ Ω 0, nablaKRm04NormSqIntrinsic S k 0 x ≤ A k)
   have hb : ∀ m : ℕ, m ≤ N → ∃ B : ℝ, 1 ≤ B ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
-      [IsManifold I ∞ X] [T2Space X], ∀ (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := X))
-        (θ : ℝ) (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)),
+      [IsManifold I ∞ X] [T2Space X], ∀ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X))
+        (θ : ℝ) (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) θ (eps k)),
       0 < θ → θ ≤ T → Good X D S θ Ω fc → ∀ k ≤ m, ∀ t ∈ Icc 0 θ, ∀ x ∈ Ω m,
         (t + 1) ^ k * nablaKRm04NormSqIntrinsic S k t x ≤ B ^ 2 := by
     intro m

@@ -15,8 +15,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,10 +24,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 namespace BoundarySupplyCore
 
@@ -97,19 +97,19 @@ def intCoord : S.IntTag → W.pieceInterior ⊤ → ℝ² :=
   | .inr (.inr (.inr (.inr false))) => fun _ => 0
   | .inr (.inr (.inr (.inr true))) => fun x => planeAxis (S.family.edgeBHeight x)
 
-def interiorMapOn (x : W.pieceInterior ⊤) : BlockSpace (fun _ : S.IntTag => ℝ²) :=
-  blockMap S.intRadius S.intCutoff S.intCoord x
+def interiorMapOn (x : W.pieceInterior ⊤) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) :=
+  DifferentialGeometry.Geometry.Metric.blockMap S.intRadius S.intCutoff S.intCoord x
 
 open Classical in
 def intSlotW (t : S.IntTag) (y : W.Carrier) : WithLp 2 (ℝ² × ℝ) :=
   if t = S.scaleTag then WithLp.toLp 2 (0, S.rho y)
   else Subtype.val.extend (fun x => S.interiorMapOn x t) 0 y
 
-def interiorMapW (y : W.Carrier) : BlockSpace (fun _ : S.IntTag => ℝ²) :=
+def interiorMapW (y : W.Carrier) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) :=
   WithLp.toLp 2 fun t => S.intSlotW t y
 
 def boundaryOriginalMap (y : W.Carrier) :
-    BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) :=
   Collapse.boundaryOriginalMap S.boundaryCollar.toBoundaryCollar S.interiorMapW y
 
 theorem baseConstant_le_augmentedConstant (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
@@ -121,7 +121,7 @@ theorem baseConstant_le_augmentedConstant (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 
 
 end BoundarySupplyCore
 
-namespace BoundaryMap
+namespace LocalExport
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
@@ -192,15 +192,15 @@ def intCoord : IntTag M Bscale F → W.pieceInterior ⊤ → ℝ² :=
   | .inr (.inr (.inr (.inr false))) => fun _ => 0
   | .inr (.inr (.inr (.inr true))) => fun x => planeAxis (F.edgeBHeight x)
 
-def interiorMapOn (x : W.pieceInterior ⊤) : BlockSpace (fun _ : IntTag M Bscale F => ℝ²) :=
-  blockMap (intRadius M Bscale F) (intCutoff M Bscale F) (intCoord M Bscale F) x
+def interiorMapOn (x : W.pieceInterior ⊤) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : IntTag M Bscale F => ℝ²) :=
+  DifferentialGeometry.Geometry.Metric.blockMap (intRadius M Bscale F) (intCutoff M Bscale F) (intCoord M Bscale F) x
 
 open Classical in
 def intSlotW (t : IntTag M Bscale F) (y : W.Carrier) : WithLp 2 (ℝ² × ℝ) :=
   if t = scaleTag then WithLp.toLp 2 (0, Bscale.rho y)
   else Subtype.val.extend (fun x => interiorMapOn M Bscale F x t) 0 y
 
-def interiorMapW (y : W.Carrier) : BlockSpace (fun _ : IntTag M Bscale F => ℝ²) :=
+def interiorMapW (y : W.Carrier) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : IntTag M Bscale F => ℝ²) :=
   WithLp.toLp 2 fun t => intSlotW M Bscale F t y
 
 theorem interiorMapW_val (x : W.pieceInterior ⊤) :
@@ -216,7 +216,7 @@ theorem interiorMapW_val (x : W.pieceInterior ⊤) :
     exact Subtype.val_injective.extend_apply _ _ x
 
 def boundaryOriginalMap (y : W.Carrier) :
-    BlockSpace (fun _ : IntTag M Bscale F ⊕ Fin P.cusp.count => ℝ²) :=
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : IntTag M Bscale F ⊕ Fin P.cusp.count => ℝ²) :=
   Collapse.boundaryOriginalMap P (interiorMapW M Bscale F) y
 
 theorem boundaryOriginalMap_interior_projection (y : W.Carrier) :
@@ -257,7 +257,7 @@ theorem contMDiff_interiorMapW
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
-    ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : IntTag M Bscale F => ℝ²)) ∞
+    ContMDiff W.model 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : IntTag M Bscale F => ℝ²)) ∞
       (interiorMapW M Bscale F) := by
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
@@ -268,7 +268,7 @@ theorem contMDiff_interiorMapW
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine ((PiLp.continuousLinearEquiv 2 ℝ fun _ : IntTag M Bscale F => WithLp 2 (ℝ² × ℝ)).symm :
     (∀ _ : IntTag M Bscale F, WithLp 2 (ℝ² × ℝ)) →L[ℝ]
-      BlockSpace (fun _ : IntTag M Bscale F => ℝ²)).contMDiff.comp
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : IntTag M Bscale F => ℝ²)).contMDiff.comp
     (contMDiff_pi_module_iff.2 fun t => ?_)
   by_cases ht : t = scaleTag
   · simp only [intSlotW, ht, ↓reduceIte]
@@ -392,7 +392,7 @@ theorem boundaryOriginalMap_smooth
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
-    ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : IntTag M Bscale F ⊕ Fin P.cusp.count => ℝ²)) ∞
+    ContMDiff W.model 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : IntTag M Bscale F ⊕ Fin P.cusp.count => ℝ²)) ∞
       (boundaryOriginalMap P M Bscale F) :=
   Collapse.boundaryOriginalMap_smooth P (interiorMapW M Bscale F)
     (contMDiff_interiorMapW M Bscale F htransportBall htransportZero hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he)
@@ -403,7 +403,7 @@ theorem boundaryOriginalMap_eq_activeFormula {x : W.pieceInterior ⊤}
   rw [boundaryOriginalMap_eq_interior_extension_off_collar_support P M Bscale F hx,
     interiorMapW_val M Bscale F]
 
-end BoundaryMap
+end LocalExport
 
 namespace BoundarySupplyCore
 
@@ -416,21 +416,21 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     W g δn n B oM)
 
 theorem IntTag_eq_component :
-    S.IntTag = BoundaryMap.IntTag S.boundaryCompletion S.scale S.charts :=
+    S.IntTag = LocalExport.IntTag S.boundaryCompletion S.scale S.charts :=
   rfl
 
 theorem scaleTag_eq_component :
-    S.scaleTag = BoundaryMap.scaleTag (M := S.boundaryCompletion) (Bscale := S.scale)
+    S.scaleTag = LocalExport.scaleTag (M := S.boundaryCompletion) (Bscale := S.scale)
       (F := S.charts) :=
   rfl
 
 theorem edgeTag_eq_component :
-    S.edgeTag = BoundaryMap.edgeTag (M := S.boundaryCompletion) (Bscale := S.scale)
+    S.edgeTag = LocalExport.edgeTag (M := S.boundaryCompletion) (Bscale := S.scale)
       (F := S.charts) :=
   rfl
 
 theorem intRadius_eq_component :
-    S.intRadius = BoundaryMap.intRadius S.boundaryCompletion S.scale S.charts := by
+    S.intRadius = LocalExport.intRadius S.boundaryCompletion S.scale S.charts := by
   funext t
   rcases t with j | j | j | i | bb
   · rfl
@@ -440,7 +440,7 @@ theorem intRadius_eq_component :
   · cases bb <;> rfl
 
 theorem intCutoff_eq_component :
-    S.intCutoff = BoundaryMap.intCutoff S.boundaryCompletion S.scale S.charts := by
+    S.intCutoff = LocalExport.intCutoff S.boundaryCompletion S.scale S.charts := by
   funext t
   rcases t with j | j | j | i | bb
   · rfl
@@ -450,7 +450,7 @@ theorem intCutoff_eq_component :
   · cases bb <;> rfl
 
 theorem intCoord_eq_component :
-    S.intCoord = BoundaryMap.intCoord S.boundaryCompletion S.scale S.charts := by
+    S.intCoord = LocalExport.intCoord S.boundaryCompletion S.scale S.charts := by
   funext t
   rcases t with j | j | j | i | bb
   · rfl
@@ -460,61 +460,61 @@ theorem intCoord_eq_component :
   · cases bb <;> rfl
 
 theorem interiorMapOn_eq_component :
-    S.interiorMapOn = BoundaryMap.interiorMapOn S.boundaryCompletion S.scale S.charts := by
+    S.interiorMapOn = LocalExport.interiorMapOn S.boundaryCompletion S.scale S.charts := by
   funext x
-  change blockMap S.intRadius S.intCutoff S.intCoord x =
-    blockMap (BoundaryMap.intRadius S.boundaryCompletion S.scale S.charts)
-      (BoundaryMap.intCutoff S.boundaryCompletion S.scale S.charts)
-      (BoundaryMap.intCoord S.boundaryCompletion S.scale S.charts) x
+  change DifferentialGeometry.Geometry.Metric.blockMap S.intRadius S.intCutoff S.intCoord x =
+    DifferentialGeometry.Geometry.Metric.blockMap (LocalExport.intRadius S.boundaryCompletion S.scale S.charts)
+      (LocalExport.intCutoff S.boundaryCompletion S.scale S.charts)
+      (LocalExport.intCoord S.boundaryCompletion S.scale S.charts) x
   rw [S.intRadius_eq_component, S.intCutoff_eq_component, S.intCoord_eq_component]
 
 theorem intSlotW_eq_component :
-    S.intSlotW = BoundaryMap.intSlotW S.boundaryCompletion S.scale S.charts := by
+    S.intSlotW = LocalExport.intSlotW S.boundaryCompletion S.scale S.charts := by
   funext t y
-  unfold intSlotW BoundaryMap.intSlotW
+  unfold intSlotW LocalExport.intSlotW
   rw [S.interiorMapOn_eq_component]
 
 theorem interiorMapW_eq_component :
-    S.interiorMapW = BoundaryMap.interiorMapW S.boundaryCompletion S.scale S.charts := by
+    S.interiorMapW = LocalExport.interiorMapW S.boundaryCompletion S.scale S.charts := by
   funext y
-  unfold interiorMapW BoundaryMap.interiorMapW
+  unfold interiorMapW LocalExport.interiorMapW
   rw [S.intSlotW_eq_component]
 
 theorem interiorMapW_val (x : W.pieceInterior ⊤) :
     S.interiorMapW x.val = S.interiorMapOn x := by
   rw [S.interiorMapW_eq_component, S.interiorMapOn_eq_component]
-  exact BoundaryMap.interiorMapW_val S.boundaryCompletion S.scale S.charts x
+  exact LocalExport.interiorMapW_val S.boundaryCompletion S.scale S.charts x
 
 theorem boundaryOriginalMap_eq_component :
-    S.boundaryOriginalMap = BoundaryMap.boundaryOriginalMap S.boundaryCollar.toBoundaryCollar
+    S.boundaryOriginalMap = LocalExport.boundaryOriginalMap S.boundaryCollar.toBoundaryCollar
       S.boundaryCompletion S.scale S.charts := by
   funext y
-  unfold boundaryOriginalMap BoundaryMap.boundaryOriginalMap
+  unfold boundaryOriginalMap LocalExport.boundaryOriginalMap
   rw [S.interiorMapW_eq_component]
 
 theorem boundaryOriginalMap_interior_projection (y : W.Carrier) :
     augmentedInteriorProj (S.boundaryOriginalMap y) = S.interiorMapW y := by
   rw [S.boundaryOriginalMap_eq_component, S.interiorMapW_eq_component]
-  exact BoundaryMap.boundaryOriginalMap_interior_projection S.boundaryCollar.toBoundaryCollar
+  exact LocalExport.boundaryOriginalMap_interior_projection S.boundaryCollar.toBoundaryCollar
     S.boundaryCompletion S.scale S.charts y
 
 theorem boundaryOriginalMap_boundary_block (y : W.Carrier) (bb : Fin S.boundaryCollar.cusp.count) :
     S.boundaryOriginalMap y (Sum.inr bb) = planeBlockEmbed (S.boundaryCollar.block bb y) :=
-  BoundaryMap.boundaryOriginalMap_boundary_block S.boundaryCollar.toBoundaryCollar
+  LocalExport.boundaryOriginalMap_boundary_block S.boundaryCollar.toBoundaryCollar
     S.boundaryCompletion S.scale S.charts y bb
 
 theorem boundaryOriginalMap_safe {y : W.Carrier} {bb : Fin S.boundaryCollar.cusp.count}
     (hy : y ∈ S.boundaryCollar.safeBand bb) :
     S.boundaryOriginalMap y (Sum.inr bb) =
       WithLp.toLp 2 (planeAxis (S.boundaryCollar.height bb y), (1 : ℝ)) :=
-  BoundaryMap.boundaryOriginalMap_safe S.boundaryCollar.toBoundaryCollar S.boundaryCompletion
+  LocalExport.boundaryOriginalMap_safe S.boundaryCollar.toBoundaryCollar S.boundaryCompletion
     S.scale S.charts hy
 
 theorem boundaryOriginalMap_eq_interior_extension_off_collar_support {y : W.Carrier}
     (hy : y ∉ ⋃ bb, tsupport (S.boundaryCollar.block bb)) :
     S.boundaryOriginalMap y = augmentedInteriorIncl (S.interiorMapW y) := by
   rw [S.boundaryOriginalMap_eq_component, S.interiorMapW_eq_component]
-  exact BoundaryMap.boundaryOriginalMap_eq_interior_extension_off_collar_support
+  exact LocalExport.boundaryOriginalMap_eq_interior_extension_off_collar_support
     S.boundaryCollar.toBoundaryCollar S.boundaryCompletion S.scale S.charts hy
 
 theorem boundaryOriginalMap_edgePrime_formula (x : W.pieceInterior ⊤) :
@@ -524,24 +524,24 @@ theorem boundaryOriginalMap_edgePrime_formula (x : W.pieceInterior ⊤) :
       WithLp.toLp 2 ((S.rho x * S.family.edgeBMarker x) •
           planeAxis (S.family.edgeBHeight x),
         S.rho x * S.family.edgeBMarker x) :=
-  BoundaryMap.boundaryOriginalMap_edgePrime_formula S.boundaryCollar.toBoundaryCollar
+  LocalExport.boundaryOriginalMap_edgePrime_formula S.boundaryCollar.toBoundaryCollar
     S.boundaryCompletion S.scale S.charts x
 
 theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
-    ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞ S.interiorMapW := by
+    ContMDiff W.model 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) ∞ S.interiorMapW := by
   rw [S.interiorMapW_eq_component]
-  exact BoundaryMap.contMDiff_interiorMapW S.boundaryCompletion S.scale S.charts S.transportBall
+  exact LocalExport.contMDiff_interiorMapW S.boundaryCompletion S.scale S.charts S.transportBall
     S.transportZeroBallMetrics hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
 
 theorem boundaryOriginalMap_smooth (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
-    ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)) ∞
+    ContMDiff W.model 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)) ∞
       S.boundaryOriginalMap := by
   rw [S.boundaryOriginalMap_eq_component]
-  exact BoundaryMap.boundaryOriginalMap_smooth S.boundaryCollar.toBoundaryCollar
+  exact LocalExport.boundaryOriginalMap_smooth S.boundaryCollar.toBoundaryCollar
     S.boundaryCompletion S.scale S.charts S.transportBall S.transportZeroBallMetrics hΛ hΔ hμ hτ
     hΔΛ hV hβ1 hb he
 
@@ -549,7 +549,7 @@ theorem boundaryOriginalMap_eq_activeFormula {x : W.pieceInterior ⊤}
     (hx : x.val ∉ ⋃ bb, tsupport (S.boundaryCollar.block bb)) :
     S.boundaryOriginalMap x.val = augmentedInteriorIncl (S.interiorMapOn x) := by
   rw [S.boundaryOriginalMap_eq_component, S.interiorMapOn_eq_component]
-  exact BoundaryMap.boundaryOriginalMap_eq_activeFormula S.boundaryCollar.toBoundaryCollar
+  exact LocalExport.boundaryOriginalMap_eq_activeFormula S.boundaryCollar.toBoundaryCollar
     S.boundaryCompletion S.scale S.charts hx
 
 end BoundarySupplyCore

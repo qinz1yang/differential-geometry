@@ -57,13 +57,13 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField
+section
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap
+open _root_.Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -141,9 +141,9 @@ noncomputable def tensorRSFieldApplyInputFun
   fun x => T x (θ x)
 
 noncomputable def tensorRSFieldApplyInput
-    (T : TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
-    (θ : Tensor0SField n r (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
-    Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) := by
+    (T : Coordinates.Field.TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
+    (θ : Coordinates.Field.Tensor0SField n r (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
+    Coordinates.Field.Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) := by
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
   letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
@@ -176,8 +176,8 @@ omit [IsManifold I (n + 1) M] in
 omit [CompleteSpace 𝕜] in
 @[simp]
 theorem tensorRSField_applyInput_apply
-    (T : TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
-    (θ : Tensor0SField n r (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
+    (T : Coordinates.Field.TensorRSField n r s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
+    (θ : Coordinates.Field.Tensor0SField n r (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
     (x : M) :
     tensorRSFieldApplyInput (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) n T θ x = T x (θ x) := by
@@ -193,13 +193,13 @@ variable {r s : ℕ} [CompleteSpace 𝕜]
 
 end SmulByFun
 
-noncomputable def Tensor0SField.one0 [CompleteSpace 𝕜] :
+noncomputable def Coordinates.Field.Tensor0SField.one0 [CompleteSpace 𝕜] :
     Tensor0SField n 0 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) :=
   Tensor0SField.fromScalarField n (fun _ : M => (1 : 𝕜)) contMDiff_const
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
-theorem Tensor0SField.one0_apply [CompleteSpace 𝕜]
+theorem Coordinates.Field.Tensor0SField.one0_apply [CompleteSpace 𝕜]
     (x : M) (v : Fin 0 → E) :
     Tensor0SField.one0 (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) n x v = (1 : 𝕜) := by
@@ -207,14 +207,14 @@ theorem Tensor0SField.one0_apply [CompleteSpace 𝕜]
     contMDiff_const x v
 
 end
-end Tensor0SBundle
+end
 
-namespace Tensor0SBundle
+
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap
+open _root_.Bundle Set IsManifold ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -226,5 +226,5 @@ variable {s q : ℕ}
 variable (n : WithTop ℕ∞)
 
 end
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField

@@ -126,7 +126,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.LocalDegree DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.LocalDegree DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
@@ -144,67 +144,67 @@ private theorem embeddingOrientationParity_eq_of_differentiableAt {d : ℕ}
   · simp [sign_neg hneg, not_lt.mpr hneg.le]
   · simp [sign_pos hpos, hpos]
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M}
 
 omit [IsManifold ThreeModel ∞ M] in
-private theorem writtenInExtChartAt_chart (y : M) (c : OpenPartialHomeomorph M ThreeSpace) :
-    writtenInExtChartAt ThreeModel ThreeModel y c = c ∘ (chartAt ThreeSpace y).symm := by
+private theorem writtenInExtChartAt_chart (y : M) (c : OpenPartialHomeomorph M DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    writtenInExtChartAt ThreeModel ThreeModel y c = c ∘ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y).symm := by
   funext z
   simp [writtenInExtChartAt]
 
 omit [IsManifold ThreeModel ∞ M] in
-private theorem chartOrientationParity_chartAt {y : M} (c : OpenPartialHomeomorph M ThreeSpace)
+private theorem chartOrientationParity_chartAt {y : M} (c : OpenPartialHomeomorph M DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     (hc : y ∈ c.source) (hd : MDifferentiableAt ThreeModel ThreeModel c y)
     (hdet : LinearMap.det (mfderiv ThreeModel ThreeModel c y).toLinearMap ≠ 0) :
-    chartOrientationParity (d := 2) (chartAt ThreeSpace y) c y
-        (mem_chart_source ThreeSpace y) hc =
+    chartOrientationParity (d := 2) (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y) c y
+        (mem_chart_source DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y) hc =
       if 0 < LinearMap.det (mfderiv ThreeModel ThreeModel c y).toLinearMap then 0 else 1 := by
   have hw := writtenInExtChartAt_chart y c
-  have hdiff : DifferentiableAt ℝ (c ∘ (chartAt ThreeSpace y).symm) (chartAt ThreeSpace y y) := by
+  have hdiff : DifferentiableAt ℝ (c ∘ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y).symm) (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y y) := by
     have h := hd.differentiableWithinAt_writtenInExtChartAt
     rw [hw] at h
     simpa [differentiableWithinAt_univ] using h
-  have hfd : fderiv ℝ (c ∘ (chartAt ThreeSpace y).symm) (chartAt ThreeSpace y y) =
+  have hfd : fderiv ℝ (c ∘ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y).symm) (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y y) =
       mfderiv ThreeModel ThreeModel c y := by
     rw [hd.mfderiv_abuse, hw]
     simp
   have hdet' : LinearMap.det
-      (fderiv ℝ (c ∘ (chartAt ThreeSpace y).symm) (chartAt ThreeSpace y y)).toLinearMap ≠ 0 := by
+      (fderiv ℝ (c ∘ (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y).symm) (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y y)).toLinearMap ≠ 0 := by
     rw [hfd]
     exact hdet
   unfold chartOrientationParity
   exact (embeddingOrientationParity_eq_of_differentiableAt (d := 2) _ _ _ _ hdiff hdet').trans
-    (congrArg (fun L : ThreeSpace →L[ℝ] ThreeSpace =>
-      if 0 < LinearMap.det (L : ThreeSpace →ₗ[ℝ] ThreeSpace) then (0 : ZMod 2) else 1) hfd)
+    (congrArg (fun L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace =>
+      if 0 < LinearMap.det (L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) then (0 : ZMod 2) else 1) hfd)
 
-private theorem det_pos_iff_of_positive {y : M} (S : OrientedChartSimplex o y) :
+private theorem det_pos_iff_of_positive {y : M} (S : ThreeManifold.OrientedChartSimplex o y) :
     0 < LinearMap.det (mfderiv ThreeModel ThreeModel S.chart y).toLinearMap ↔
-      standardThreeOrientation = o.orientation y := by
-  let L : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
+      ThreeManifold.standardThreeOrientation = o.orientation y := by
+  let L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := LinearEquiv.ofBijective
     (mfderiv ThreeModel ThreeModel S.chart y).toLinearMap S.derivative_bijective
-  let ori : Orientation ℝ ThreeSpace (Fin 3) := o.orientation y
-  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ ThreeSpace := by simp
+  let ori : Orientation ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (Fin 3) := o.orientation y
+  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := by simp
   have h := Orientation.map_eq_iff_det_pos ori L hcard
-  have hpos : Orientation.map (Fin 3) L ori = standardThreeOrientation := S.positive
-  have hL : (L : ThreeSpace →ₗ[ℝ] ThreeSpace) =
+  have hpos : Orientation.map (Fin 3) L ori = ThreeManifold.standardThreeOrientation := S.positive
+  have hL : (L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
       (mfderiv ThreeModel ThreeModel S.chart y).toLinearMap := LinearMap.ext fun _ => rfl
-  exact (iff_of_eq (congrArg (fun A : ThreeSpace →ₗ[ℝ] ThreeSpace => 0 < LinearMap.det A)
+  exact (iff_of_eq (congrArg (fun A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => 0 < LinearMap.det A)
     hL)).symm.trans (h.symm.trans (Eq.congr_left hpos))
 
-private theorem det_ne_zero_of_bijective {f : ThreeSpace →ₗ[ℝ] ThreeSpace}
+private theorem det_ne_zero_of_bijective {f : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hf : Function.Bijective f) : LinearMap.det f ≠ 0 := by
   have h := (LinearEquiv.ofBijective f hf).det.ne_zero
   rwa [LinearEquiv.coe_det,
-    show ((LinearEquiv.ofBijective f hf : ThreeSpace →ₗ[ℝ] ThreeSpace)) = f from
+    show ((LinearEquiv.ofBijective f hf : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) = f from
       LinearMap.ext fun _ => rfl] at h
 
-theorem OrientedChartSimplex.chartOrientationParity_eq_zero {y : M}
+theorem ThreeManifold.TorusCut.chartOrientationParity_eq_zero {y : M}
     (S T : OrientedChartSimplex o y) :
     chartOrientationParity (d := 2) S.chart T.chart y S.center_mem T.center_mem = 0 := by
-  have hφ := mem_chart_source ThreeSpace y
+  have hφ := mem_chart_source DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y
   have hST := (det_pos_iff_of_positive S).trans (det_pos_iff_of_positive T).symm
-  rw [← chartOrientationParity_add S.chart (chartAt ThreeSpace y) T.chart y S.center_mem hφ
+  rw [← chartOrientationParity_add S.chart (chartAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace y) T.chart y S.center_mem hφ
     T.center_mem, chartOrientationParity_symm S.chart _ y S.center_mem hφ,
     chartOrientationParity_chartAt S.chart S.center_mem S.differentiableAt
       (det_ne_zero_of_bijective S.derivative_bijective),
@@ -215,30 +215,30 @@ theorem OrientedChartSimplex.chartOrientationParity_eq_zero {y : M}
   · simp only [h, mt hST.mpr h, ↓reduceIte]
     decide
 
-def chartCompParity (c : OpenPartialHomeomorph M ThreeSpace) {U : Set ThreeSpace}
-    (hU : IsOpen U) {F : ThreeSpace → M} (hF : ContinuousOn F U) (hFi : InjOn F U)
+def chartCompParity (c : OpenPartialHomeomorph M DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) {U : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
+    (hU : IsOpen U) {F : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → M} (hF : ContinuousOn F U) (hFi : InjOn F U)
     (x : U) (hx : F x ∈ c.source) : ZMod 2 :=
   DifferentialGeometry.LocalDegree.chartCompParity c hU hF hFi x hx
 
-def orientedParity (o : TangentOrientationSection M) {U : Set ThreeSpace} (hU : IsOpen U)
-    {F : ThreeSpace → M} (hF : ContinuousOn F U) (hFi : InjOn F U) (x : U) : ZMod 2 :=
-  chartCompParity (Classical.choice (exists_orientedChartSimplex o (F x))).chart hU hF hFi x
-    (Classical.choice (exists_orientedChartSimplex o (F x))).center_mem
+def orientedParity (o : TangentOrientationSection M) {U : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hU : IsOpen U)
+    {F : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → M} (hF : ContinuousOn F U) (hFi : InjOn F U) (x : U) : ZMod 2 :=
+  chartCompParity (Classical.choice (ThreeManifold.exists_orientedChartSimplex o (F x))).chart hU hF hFi x
+    (Classical.choice (ThreeManifold.exists_orientedChartSimplex o (F x))).center_mem
 
 section Parity
 
-variable {U : Set ThreeSpace} (hU : IsOpen U) {F : ThreeSpace → M}
+variable {U : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hU : IsOpen U) {F : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → M}
   (hF : ContinuousOn F U) (hFi : InjOn F U)
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
-theorem chartCompParity_eq_add (c c' : OpenPartialHomeomorph M ThreeSpace) (x : U)
+omit [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+theorem chartCompParity_eq_add (c c' : OpenPartialHomeomorph M DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (x : U)
     (hx : F x ∈ c.source) (hx' : F x ∈ c'.source) :
     chartCompParity c' hU hF hFi x hx' =
       chartCompParity c hU hF hFi x hx + chartOrientationParity (d := 2) c c' (F x) hx hx' := by
   simp only [chartCompParity, DifferentialGeometry.LocalDegree.chartCompParity]
   have hW : IsOpen (U ∩ F ⁻¹' (c.source ∩ c'.source)) :=
     hF.isOpen_inter_preimage hU (c.open_source.inter c'.open_source)
-  have hxW : (x : ThreeSpace) ∈ U ∩ F ⁻¹' (c.source ∩ c'.source) := ⟨x.2, hx, hx'⟩
+  have hxW : (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ U ∩ F ⁻¹' (c.source ∩ c'.source) := ⟨x.2, hx, hx'⟩
   have hfc : ContinuousOn (c ∘ F) (U ∩ F ⁻¹' (c.source ∩ c'.source)) :=
     c.continuousOn.comp (hF.mono fun _ hz => hz.1) fun _ hz => hz.2.1
   have hfi : InjOn (c ∘ F) (U ∩ F ⁻¹' (c.source ∩ c'.source)) :=
@@ -251,7 +251,7 @@ theorem chartCompParity_eq_add (c c' : OpenPartialHomeomorph M ThreeSpace) (x : 
     exact hz.2.2
   have hcomp := embeddingOrientationParity_comp (d := 2) hW (c.symm ≫ₕ c').open_source hfc hfi
     (c.symm ≫ₕ c').continuousOn (c.symm ≫ₕ c').injOn hm ⟨x, hxW⟩
-  have heq : ((c.symm ≫ₕ c') ∘ (c ∘ F)) =ᶠ[𝓝 (x : ThreeSpace)] (c' ∘ F) := by
+  have heq : ((c.symm ≫ₕ c') ∘ (c ∘ F)) =ᶠ[𝓝 (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)] (c' ∘ F) := by
     filter_upwards [hW.mem_nhds hxW] with z hz
     change c' (c.symm (c (F z))) = c' (F z)
     rw [c.left_inv hz.2.1]
@@ -269,13 +269,13 @@ theorem chartCompParity_eq_add (c c' : OpenPartialHomeomorph M ThreeSpace) (x : 
   rw [← h1, ← h2]
   exact hcomp
 
-theorem orientedParity_eq_of_chart (x : U) (S : OrientedChartSimplex o (F x)) :
+theorem orientedParity_eq_of_chart (x : U) (S : ThreeManifold.OrientedChartSimplex o (F x)) :
     orientedParity o hU hF hFi x = chartCompParity S.chart hU hF hFi x S.center_mem := by
   unfold orientedParity
   rw [chartCompParity_eq_add hU hF hFi _ S.chart x _ S.center_mem,
-    OrientedChartSimplex.chartOrientationParity_eq_zero, add_zero]
+    ThreeManifold.TorusCut.chartOrientationParity_eq_zero, add_zero]
 
-private theorem orientedParity_eq_of_chart_of_eq {z : M} (S : OrientedChartSimplex o z) (x : U)
+private theorem orientedParity_eq_of_chart_of_eq {z : M} (S : ThreeManifold.OrientedChartSimplex o z) (x : U)
     (hz : F x = z) :
     orientedParity o hU hF hFi x =
       chartCompParity S.chart hU hF hFi x (by rw [hz]; exact S.center_mem) := by
@@ -291,57 +291,57 @@ theorem isLocallyConstant_orientedParity :
     obtain ⟨T, rfl⟩ := hT z hz
     exact T.center_mem
   have hW : IsOpen (U ∩ F ⁻¹' V) := hF.isOpen_inter_preimage hU hV
-  have hx₀W : (x₀ : ThreeSpace) ∈ U ∩ F ⁻¹' V := ⟨x₀.2, hx₀V⟩
-  have hQW := connectedComponentIn_subset (U ∩ F ⁻¹' V) (x₀ : ThreeSpace)
+  have hx₀W : (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ U ∩ F ⁻¹' V := ⟨x₀.2, hx₀V⟩
+  have hQW := connectedComponentIn_subset (U ∩ F ⁻¹' V) (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
   have hx₀Q := mem_connectedComponentIn hx₀W
-  have hQe : connectedComponentIn (U ∩ F ⁻¹' V) (x₀ : ThreeSpace) ⊆ U ∩ F ⁻¹' e.source :=
+  have hQe : connectedComponentIn (U ∩ F ⁻¹' V) (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ⊆ U ∩ F ⁻¹' e.source :=
     fun z hz => ⟨(hQW hz).1, hVe (hQW hz).2⟩
   have key : ∀ (x : U)
-      (hx : (x : ThreeSpace) ∈ connectedComponentIn (U ∩ F ⁻¹' V) (x₀ : ThreeSpace)),
+      (hx : (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ connectedComponentIn (U ∩ F ⁻¹' V) (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)),
       orientedParity o hU hF hFi x =
         DifferentialGeometry.LocalDegree.chartCompParity e hU hF hFi x (hVe (hQW hx).2) := by
     intro x hx
     obtain ⟨T, hTe⟩ := hT (F x) (hQW hx).2
     subst hTe
     exact orientedParity_eq_of_chart hU hF hFi x T
-  refine ⟨Subtype.val ⁻¹' connectedComponentIn (U ∩ F ⁻¹' V) (x₀ : ThreeSpace),
+  refine ⟨Subtype.val ⁻¹' connectedComponentIn (U ∩ F ⁻¹' V) (x₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
     hW.connectedComponentIn.preimage continuous_subtype_val, hx₀Q, fun x hx => ?_⟩
   rw [key x hx, key x₀ hx₀Q]
   simp only [DifferentialGeometry.LocalDegree.chartCompParity]
   exact embeddingOrientationParity_eq_of_isPreconnected (d := 2) _ _ _
     isPreconnected_connectedComponentIn hQe hx hx₀Q
 
-theorem orientedParity_eq_of_isPreconnected {A : Set ThreeSpace} (hA : IsPreconnected A)
-    (hAU : A ⊆ U) {x y : ThreeSpace} (hx : x ∈ A) (hy : y ∈ A) :
+theorem orientedParity_eq_of_isPreconnected {A : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hA : IsPreconnected A)
+    (hAU : A ⊆ U) {x y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hx : x ∈ A) (hy : y ∈ A) :
     orientedParity o hU hF hFi ⟨x, hAU hx⟩ = orientedParity o hU hF hFi ⟨y, hAU hy⟩ := by
-  have hA' : IsPreconnected ((Subtype.val : U → ThreeSpace) ⁻¹' A) := by
+  have hA' : IsPreconnected ((Subtype.val : U → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ⁻¹' A) := by
     rw [← Topology.IsInducing.subtypeVal.isPreconnected_image, Subtype.image_preimage_coe,
       inter_eq_right.mpr hAU]
     exact hA
   exact (isLocallyConstant_orientedParity hU hF hFi).apply_eq_of_isPreconnected hA' hx hy
 
-theorem orientedParity_congr {V : Set ThreeSpace} (hV : IsOpen V) {G : ThreeSpace → M}
-    (hG : ContinuousOn G V) (hGi : InjOn G V) {x : ThreeSpace} (hxU : x ∈ U) (hxV : x ∈ V)
+theorem orientedParity_congr {V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hV : IsOpen V) {G : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → M}
+    (hG : ContinuousOn G V) (hGi : InjOn G V) {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hxU : x ∈ U) (hxV : x ∈ V)
     (hFG : F =ᶠ[𝓝 x] G) :
     orientedParity o hU hF hFi ⟨x, hxU⟩ = orientedParity o hV hG hGi ⟨x, hxV⟩ := by
-  obtain ⟨S⟩ := exists_orientedChartSimplex o (F x)
+  obtain ⟨S⟩ := ThreeManifold.exists_orientedChartSimplex o (F x)
   rw [orientedParity_eq_of_chart hU hF hFi ⟨x, hxU⟩ S,
     orientedParity_eq_of_chart_of_eq hV hG hGi S ⟨x, hxV⟩ hFG.self_of_nhds.symm]
   simp only [chartCompParity, DifferentialGeometry.LocalDegree.chartCompParity]
   exact embeddingOrientationParity_congr (d := 2) _ _ _ _ _ _ _ _ (hFG.fun_comp S.chart)
 
-theorem orientedParity_comp {V : Set ThreeSpace} (hV : IsOpen V) {g : ThreeSpace → ThreeSpace}
+theorem orientedParity_comp {V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hV : IsOpen V) {g : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hg : ContinuousOn g V) (hgi : InjOn g V) (hm : MapsTo g V U) (x : V) :
     orientedParity o hV (hF.comp hg hm) (hFi.comp hgi hm) x =
       embeddingOrientationParity (d := 2) hV hg hgi x +
         orientedParity o hU hF hFi ⟨g x, hm x.2⟩ := by
-  obtain ⟨S⟩ := exists_orientedChartSimplex o (F (g x))
+  obtain ⟨S⟩ := ThreeManifold.exists_orientedChartSimplex o (F (g x))
   rw [orientedParity_eq_of_chart hV (hF.comp hg hm) (hFi.comp hgi hm) x S,
     orientedParity_eq_of_chart hU hF hFi ⟨g x, hm x.2⟩ S]
   simp only [chartCompParity, DifferentialGeometry.LocalDegree.chartCompParity]
   have hW : IsOpen (V ∩ (F ∘ g) ⁻¹' S.chart.source) :=
     (hF.comp hg hm).isOpen_inter_preimage hV S.chart.open_source
-  have hxW : (x : ThreeSpace) ∈ V ∩ (F ∘ g) ⁻¹' S.chart.source := ⟨x.2, S.center_mem⟩
+  have hxW : (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ V ∩ (F ∘ g) ⁻¹' S.chart.source := ⟨x.2, S.center_mem⟩
   have hmW : MapsTo g (V ∩ (F ∘ g) ⁻¹' S.chart.source) (U ∩ F ⁻¹' S.chart.source) :=
     fun _ hz => ⟨hm hz.1, hz.2⟩
   have hcomp := embeddingOrientationParity_comp (d := 2) hW
@@ -355,22 +355,22 @@ theorem orientedParity_comp {V : Set ThreeSpace} (hV : IsOpen V) {g : ThreeSpace
   rw [h1] at hcomp
   exact hcomp
 
-private theorem hasFDerivAt_affineEquiv (A : ThreeSpace ≃ᵃ[ℝ] ThreeSpace) (x : ThreeSpace) :
-    HasFDerivAt (A : ThreeSpace → ThreeSpace)
-      (LinearMap.toContinuousLinearMap (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace)) x := by
-  have h : (A : ThreeSpace → ThreeSpace) = fun z => A.linear z + A 0 := by
+private theorem hasFDerivAt_affineEquiv (A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ᵃ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    HasFDerivAt (A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+      (LinearMap.toContinuousLinearMap (A.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) x := by
+  have h : (A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = fun z => A.linear z + A 0 := by
     funext z
     simpa using A.map_vadd 0 z
   rw [h]
   exact (LinearMap.toContinuousLinearMap
-    (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace)).hasFDerivAt.add_const (A 0)
+    (A.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)).hasFDerivAt.add_const (A 0)
 
 omit [IsManifold ThreeModel ∞ M] in
-private theorem embeddingOrientationParity_affineEquiv (A : ThreeSpace ≃ᵃ[ℝ] ThreeSpace)
-    {V : Set ThreeSpace} (hV : IsOpen V) (x : V) :
+private theorem embeddingOrientationParity_affineEquiv (A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ᵃ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+    {V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hV : IsOpen V) (x : V) :
     embeddingOrientationParity (d := 2) hV
         (A.continuous_of_finiteDimensional.continuousOn) (A.injective.injOn) x =
-      if 0 < LinearMap.det (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1 := by
+      if 0 < LinearMap.det (A.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) then 0 else 1 := by
   have hA := hasFDerivAt_affineEquiv A x
   rw [embeddingOrientationParity_eq_of_differentiableAt (d := 2) hV _ _ x hA.differentiableAt
     (by
@@ -378,11 +378,11 @@ private theorem embeddingOrientationParity_affineEquiv (A : ThreeSpace ≃ᵃ[�
       exact (LinearEquiv.det A.linear).ne_zero), hA.fderiv]
   rfl
 
-theorem orientedParity_comp_affineEquiv (A : ThreeSpace ≃ᵃ[ℝ] ThreeSpace) {V : Set ThreeSpace}
+theorem orientedParity_comp_affineEquiv (A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ᵃ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) {V : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hV : IsOpen V) (hG : ContinuousOn (F ∘ A) V) (hGi : InjOn (F ∘ A) V) (hm : MapsTo A V U)
     (x : V) :
     orientedParity o hV hG hGi x = orientedParity o hU hF hFi ⟨A x, hm x.2⟩ +
-      if 0 < LinearMap.det (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1 := by
+      if 0 < LinearMap.det (A.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) then 0 else 1 := by
   rw [add_comm, ← embeddingOrientationParity_affineEquiv A hV x]
   exact orientedParity_comp hU hF hFi hV A.continuous_of_finiteDimensional.continuousOn
     A.injective.injOn hm x
@@ -399,35 +399,35 @@ theorem orientedParity_eq_zero_iff_of_mdifferentiableAt (x : U)
     (hb : Function.Bijective (mfderiv ThreeModel ThreeModel F x)) :
     orientedParity o hU hF hFi x = 0 ↔
       Orientation.map (Fin 3) (LinearEquiv.ofBijective
-          (mfderiv ThreeModel ThreeModel F x).toLinearMap hb) standardThreeOrientation =
+          (mfderiv ThreeModel ThreeModel F x).toLinearMap hb) ThreeManifold.standardThreeOrientation =
         o.orientation (F x) := by
-  obtain ⟨S⟩ := exists_orientedChartSimplex o (F x)
+  obtain ⟨S⟩ := ThreeManifold.exists_orientedChartSimplex o (F x)
   rw [orientedParity_eq_of_chart hU hF hFi x S]
   simp only [chartCompParity, DifferentialGeometry.LocalDegree.chartCompParity]
   have hcd : MDifferentiableAt ThreeModel ThreeModel (S.chart ∘ F) x :=
-    S.differentiableAt.comp (x : ThreeSpace) hd
+    S.differentiableAt.comp (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) hd
   have hdiff : DifferentiableAt ℝ (S.chart ∘ F) x :=
     mdifferentiableAt_iff_differentiableAt.mp hcd
   have hfd : fderiv ℝ (S.chart ∘ F) x = (mfderiv ThreeModel ThreeModel S.chart (F x)).comp
       (mfderiv ThreeModel ThreeModel F x) := by
-    rw [← mfderiv_comp (x : ThreeSpace) S.differentiableAt hd, mfderiv_eq_fderiv]
+    rw [← mfderiv_comp (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) S.differentiableAt hd, mfderiv_eq_fderiv]
     rfl
   let DF := LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel F x).toLinearMap hb
   let DS := LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel S.chart (F x)).toLinearMap
     S.derivative_bijective
-  let L : ThreeSpace ≃ₗ[ℝ] ThreeSpace := DF.trans DS
-  have hL : (L : ThreeSpace →ₗ[ℝ] ThreeSpace) = (fderiv ℝ (S.chart ∘ F) x).toLinearMap := by
+  let L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := DF.trans DS
+  have hL : (L : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = (fderiv ℝ (S.chart ∘ F) x).toLinearMap := by
     rw [hfd]
     rfl
   have hdet : LinearMap.det (fderiv ℝ (S.chart ∘ F) x).toLinearMap ≠ 0 := by
     rw [← hL, ← LinearEquiv.coe_det]
     exact (LinearEquiv.det L).ne_zero
-  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ ThreeSpace := by simp
-  have h1 := Orientation.map_eq_iff_det_pos standardThreeOrientation L hcard
-  have h2 : Orientation.map (Fin 3) L standardThreeOrientation =
-      Orientation.map (Fin 3) DS (Orientation.map (Fin 3) DF standardThreeOrientation) :=
+  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := by simp
+  have h1 := Orientation.map_eq_iff_det_pos ThreeManifold.standardThreeOrientation L hcard
+  have h2 : Orientation.map (Fin 3) L ThreeManifold.standardThreeOrientation =
+      Orientation.map (Fin 3) DS (Orientation.map (Fin 3) DF ThreeManifold.standardThreeOrientation) :=
     DifferentialGeometry.orientation_map_trans DF DS _
-  have h3 : Orientation.map (Fin 3) DS (o.orientation (F x)) = standardThreeOrientation :=
+  have h3 : Orientation.map (Fin 3) DS (o.orientation (F x)) = ThreeManifold.standardThreeOrientation :=
     S.positive
   have he := embeddingOrientationParity_eq_of_differentiableAt (d := 2)
     (hF.isOpen_inter_preimage hU S.chart.open_source)
@@ -435,7 +435,7 @@ theorem orientedParity_eq_zero_iff_of_mdifferentiableAt (x : U)
     (S.chart.injOn.comp (hFi.mono inter_subset_left) fun _ hz => hz.2)
     ⟨x, x.2, S.center_mem⟩ hdiff hdet
   have key : 0 < LinearMap.det (fderiv ℝ (S.chart ∘ F) x).toLinearMap ↔
-      Orientation.map (Fin 3) DF standardThreeOrientation = o.orientation (F x) := by
+      Orientation.map (Fin 3) DF ThreeManifold.standardThreeOrientation = o.orientation (F x) := by
     rw [← hL, ← h1, h2]
     exact (Eq.congr_right h3.symm).trans (Orientation.map (Fin 3) DS).injective.eq_iff
   exact (Eq.congr_left he).trans ((ite_zero_one_eq_zero_iff _).trans key)
@@ -450,9 +450,9 @@ section Donor02_SimplexParametrisation
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusCut
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 
 variable {E : Type*}
 
@@ -566,7 +566,7 @@ theorem simplexParam_mapsTo [AddCommGroup E] [Module ℝ E] (r : LinearOrder E) 
   intro y hy
   obtain ⟨hy0, hy1, hy2, hys⟩ := hy
   have h : simplexParam r hS y ∈ Analysis.Convex.openSimplex (Finset.univ.image (S.orderEmbOfFin hS)) := by
-    refine (mem_openSimplex_image_iff (S.orderEmbOfFin hS).injective.injOn).mpr
+    refine (PiecewiseLinear.mem_openSimplex_image_iff (S.orderEmbOfFin hS).injective.injOn).mpr
       ⟨stdWeights y, ?_, sum_stdWeights y, (tetraParam_eq_sum _ y).symm⟩
     intro i _
     fin_cases i <;> simp [stdWeights] <;> linarith
@@ -699,17 +699,17 @@ theorem orderEmbOfFin_succAbove_position (r : LinearOrder E) {S T : Finset E} {n
 
 theorem position_eq_incidenceIndex (r : LinearOrder E) {S : Finset E} {N : ℕ}
     (hS : S.card = N) {a : E} (ha : a ∈ S) :
-    (((S.orderIsoOfFin hS).symm ⟨a, ha⟩ : Fin N) : ℕ) = incidenceIndex r S a := by
+    (((S.orderIsoOfFin hS).symm ⟨a, ha⟩ : Fin N) : ℕ) = Homology.incidenceIndex r S a := by
   subst hS
-  exact orderIsoOfFin_symm_eq_incidenceIndex r S ha
+  exact PiecewiseLinear.orderIsoOfFin_symm_eq_incidenceIndex r S ha
 
 theorem simplexBoundaryCoefficient_eq_neg_one_pow_position (r : LinearOrder E)
     {S T : Finset E} {N : ℕ} (hS : S.card = N) {a : E} (ha : a ∈ S)
     (herase : S.erase a = T) :
-    simplexBoundaryCoefficient r S T =
+    Homology.simplexBoundaryCoefficient r S T =
       (-1) ^ (((S.orderIsoOfFin hS).symm ⟨a, ha⟩ : Fin N) : ℕ) := by
-  rw [← herase, simplexBoundaryCoefficient_erase r ha, position_eq_incidenceIndex r hS ha,
-    incidenceSign]
+  rw [← herase, Homology.simplexBoundaryCoefficient_erase r ha, position_eq_incidenceIndex r hS ha,
+    Homology.incidenceSign]
 
 private theorem simplexParam_stdPerm_position [AddCommGroup E] [Module ℝ E] (r : LinearOrder E)
     {S T : Finset E} (hS : S.card = 4) (hT : T.card = 3) {a : E} (ha : a ∈ S)
@@ -725,18 +725,18 @@ end Position
 
 theorem exists_bipyramid [NormedAddCommGroup E] [NormedSpace ℝ E] (r : LinearOrder E)
     {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] {T S S' : Finset E}
-    (hT : T ∈ K.faces) (hTc : T.card = 3) (hS : S ∈ faceCofaces K T 4)
-    (hS' : S' ∈ faceCofaces K T 4) (hne : S ≠ S') :
+    (hT : T ∈ K.faces) (hTc : T.card = 3) (hS : S ∈ PiecewiseLinear.faceCofaces K T 4)
+    (hS' : S' ∈ PiecewiseLinear.faceCofaces K T 4) (hne : S ≠ S') :
     ∃ (W : Set ThreeSpace) (Φ : ThreeSpace → E) (A A' : ThreeSpace ≃ᵃ[ℝ] ThreeSpace)
       (y y' : ThreeSpace), IsOpen W ∧ IsPreconnected W ∧ ContinuousOn Φ W ∧ InjOn Φ W ∧
       MapsTo Φ W K.space ∧ y ∈ W ∧ y' ∈ W ∧ A y ∈ openStdSimplex3 ∧
       A' y' ∈ openStdSimplex3 ∧
-      Φ =ᶠ[𝓝 y] simplexParam r ((mem_faceCofaces K).mp hS).2.1 ∘ A ∧
-      Φ =ᶠ[𝓝 y'] simplexParam r ((mem_faceCofaces K).mp hS').2.1 ∘ A' ∧
-      detSign A * simplexBoundaryCoefficient r S T +
-        detSign A' * simplexBoundaryCoefficient r S' T = 0 := by
-  obtain ⟨hSK, hS4, hTS⟩ := (mem_faceCofaces K).mp hS
-  obtain ⟨hS'K, hS'4, hTS'⟩ := (mem_faceCofaces K).mp hS'
+      Φ =ᶠ[𝓝 y] simplexParam r ((PiecewiseLinear.mem_faceCofaces K).mp hS).2.1 ∘ A ∧
+      Φ =ᶠ[𝓝 y'] simplexParam r ((PiecewiseLinear.mem_faceCofaces K).mp hS').2.1 ∘ A' ∧
+      detSign A * Homology.simplexBoundaryCoefficient r S T +
+        detSign A' * Homology.simplexBoundaryCoefficient r S' T = 0 := by
+  obtain ⟨hSK, hS4, hTS⟩ := (PiecewiseLinear.mem_faceCofaces K).mp hS
+  obtain ⟨hS'K, hS'4, hTS'⟩ := (PiecewiseLinear.mem_faceCofaces K).mp hS'
   obtain ⟨a, haT, haS⟩ := Finset.exists_eq_insert_iff.mpr ⟨hTS, by omega⟩
   obtain ⟨b, hbT, hbS'⟩ := Finset.exists_eq_insert_iff.mpr ⟨hTS', by omega⟩
   have ha : a ∈ S := haS ▸ Finset.mem_insert_self a T
@@ -765,8 +765,8 @@ theorem exists_bipyramid [NormedAddCommGroup E] [NormedSpace ℝ E] (r : LinearO
     simp only [hΦ]
     fun_prop
   let x := T.centroid ℝ id
-  have hx : x ∈ Analysis.Convex.openSimplex T := centroid_mem_openSimplex_of_mem_faces K T hT
-  obtain ⟨ℓ, hℓT, hℓa, hℓb⟩ := exists_linearMap_separating_cofaces K hx haT hbT hab
+  have hx : x ∈ Analysis.Convex.openSimplex T := PiecewiseLinear.centroid_mem_openSimplex_of_mem_faces K T hT
+  obtain ⟨ℓ, hℓT, hℓa, hℓb⟩ := PiecewiseLinear.exists_linearMap_separating_cofaces K hx haT hbT hab
     (by convert hSK; ext z; simp [← haS]) (by convert hS'K; ext z; simp [← hbS'])
   have hℓt (i : Fin 3) : ℓ (t i) = ℓ x := by
     have hy : t i ∈ affineSpan ℝ (T : Set E) :=
@@ -889,7 +889,7 @@ theorem exists_bipyramid [NormedAddCommGroup E] [NormedSpace ℝ E] (r : LinearO
     have h2 := detSign_stdRefl_trans_mul p'
     linarith
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.ThreeManifold.TorusCut
 end Donor02_SimplexParametrisation
 
 section Donor03_TriangulationOrientable
@@ -899,7 +899,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
@@ -909,17 +909,17 @@ section Lift
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type u} [TopologicalSpace M]
 
 noncomputable def spaceLift {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M)
-    (g : ThreeSpace → E) (y₀ : ThreeSpace) (hy₀ : g y₀ ∈ K.space) : ThreeSpace → M := by
+    (g : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → E) (y₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (hy₀ : g y₀ ∈ K.space) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → M := by
   classical
   exact fun y => if hy : g y ∈ K.space then h ⟨g y, hy⟩ else h ⟨g y₀, hy₀⟩
 
 theorem spaceLift_of_mem {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M)
-    {g : ThreeSpace → E} {y₀ : ThreeSpace} (hy₀ : g y₀ ∈ K.space) {y : ThreeSpace}
+    {g : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → E} {y₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hy₀ : g y₀ ∈ K.space) {y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hy : g y ∈ K.space) : spaceLift h g y₀ hy₀ y = h ⟨g y, hy⟩ :=
   dite_eq_left hy
 
 theorem continuousOn_spaceLift {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M)
-    {g : ThreeSpace → E} {y₀ : ThreeSpace} (hy₀ : g y₀ ∈ K.space) {U : Set ThreeSpace}
+    {g : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → E} {y₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hy₀ : g y₀ ∈ K.space) {U : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hg : ContinuousOn g U) (hm : MapsTo g U K.space) :
     ContinuousOn (spaceLift h g y₀ hy₀) U := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -930,7 +930,7 @@ theorem continuousOn_spaceLift {K : Geometry.SimplicialComplex ℝ E} (h : K.spa
   exact h.continuous.comp ((continuousOn_iff_continuous_domRestrict.mp hg).subtype_mk _)
 
 theorem injOn_spaceLift {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M)
-    {g : ThreeSpace → E} {y₀ : ThreeSpace} (hy₀ : g y₀ ∈ K.space) {U : Set ThreeSpace}
+    {g : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → E} {y₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hy₀ : g y₀ ∈ K.space) {U : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hg : InjOn g U) (hm : MapsTo g U K.space) :
     InjOn (spaceLift h g y₀ hy₀) U := by
   intro y hy z hz hyz
@@ -952,60 +952,60 @@ theorem parSign_eq_one_or_neg_one (a : ZMod 2) : parSign a = 1 ∨ parSign a = -
   · exact Or.inl rfl
   · exact Or.inr rfl
 
-theorem detSign_eq_parSign (A : ThreeSpace ≃ᵃ[ℝ] ThreeSpace) :
-    detSign A =
-      parSign (if 0 < LinearMap.det (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1) := by
-  unfold detSign
+theorem detSign_eq_parSign (A : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ᵃ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    ThreeManifold.TorusCut.detSign A =
+      parSign (if 0 < LinearMap.det (A.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) then 0 else 1) := by
+  unfold ThreeManifold.TorusCut.detSign
   split_ifs <;> rfl
 
 section Sign
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
 
 noncomputable def simplexParity (o : TangentOrientationSection M)
     {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M) (r : LinearOrder E) {S : Finset E}
-    (hSK : S ∈ K.faces) (hS : S.card = 4) (y : openStdSimplex3) : ZMod 2 :=
-  orientedParity o isOpen_openStdSimplex3
-    (continuousOn_spaceLift h (simplexParam_mapsTo_space r hSK hS barycentre3_mem_openStdSimplex3)
-      (continuous_simplexParam r hS).continuousOn (simplexParam_mapsTo_space r hSK hS))
-    (injOn_spaceLift h (simplexParam_mapsTo_space r hSK hS barycentre3_mem_openStdSimplex3)
-      (simplexParam_injective r hSK hS).injOn (simplexParam_mapsTo_space r hSK hS)) y
+    (hSK : S ∈ K.faces) (hS : S.card = 4) (y : ThreeManifold.TorusCut.openStdSimplex3) : ZMod 2 :=
+  orientedParity o ThreeManifold.TorusCut.isOpen_openStdSimplex3
+    (continuousOn_spaceLift h (ThreeManifold.TorusCut.simplexParam_mapsTo_space r hSK hS ThreeManifold.TorusCut.barycentre3_mem_openStdSimplex3)
+      (ThreeManifold.TorusCut.continuous_simplexParam r hS).continuousOn (ThreeManifold.TorusCut.simplexParam_mapsTo_space r hSK hS))
+    (injOn_spaceLift h (ThreeManifold.TorusCut.simplexParam_mapsTo_space r hSK hS ThreeManifold.TorusCut.barycentre3_mem_openStdSimplex3)
+      (ThreeManifold.TorusCut.simplexParam_injective r hSK hS).injOn (ThreeManifold.TorusCut.simplexParam_mapsTo_space r hSK hS)) y
 
 noncomputable def simplexSign (o : TangentOrientationSection M)
     {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M) (r : LinearOrder E)
     (S : Finset E) : ℤ := by
   classical
   exact if hS : S ∈ K.faces ∧ S.card = 4 then
-    parSign (simplexParity o h r hS.1 hS.2 ⟨barycentre3, barycentre3_mem_openStdSimplex3⟩)
+    parSign (simplexParity o h r hS.1 hS.2 ⟨ThreeManifold.TorusCut.barycentre3, ThreeManifold.TorusCut.barycentre3_mem_openStdSimplex3⟩)
   else 0
 
 theorem simplexSign_eq_at (o : TangentOrientationSection M)
     {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M) (r : LinearOrder E)
-    {S : Finset E} (hSK : S ∈ K.faces) (hS : S.card = 4) {y : ThreeSpace}
-    (hy : y ∈ openStdSimplex3) :
+    {S : Finset E} (hSK : S ∈ K.faces) (hS : S.card = 4) {y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
+    (hy : y ∈ ThreeManifold.TorusCut.openStdSimplex3) :
     simplexSign o h r S = parSign (simplexParity o h r hSK hS ⟨y, hy⟩) := by
   rw [simplexSign, dite_eq_left ⟨hSK, hS⟩]
   exact congrArg parSign
-    (orientedParity_eq_of_isPreconnected (o := o) isOpen_openStdSimplex3 _ _
-      isPreconnected_openStdSimplex3 subset_rfl barycentre3_mem_openStdSimplex3 hy)
+    (orientedParity_eq_of_isPreconnected (o := o) ThreeManifold.TorusCut.isOpen_openStdSimplex3 _ _
+      ThreeManifold.TorusCut.isPreconnected_openStdSimplex3 subset_rfl ThreeManifold.TorusCut.barycentre3_mem_openStdSimplex3 hy)
 
 end Sign
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusCut
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-noncomputable def CoherentOrientation.ofPairCancel (r : LinearOrder E)
+noncomputable def _root_.DifferentialGeometry.Topology.PiecewiseLinear.CoherentOrientation.ofPairCancel (r : LinearOrder E)
     {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] {n : ℕ}
-    (hK : IsCombinatorialManifold (n + 1) K) (σ : Finset E → ℤ)
+    (hK : PiecewiseLinear.IsCombinatorialManifold (n + 1) K) (σ : Finset E → ℤ)
     (htop : ∀ s ∈ K.faces, s.card = n + 2 → σ s = 1 ∨ σ s = -1)
-    (hpair : ∀ t s s', t ∈ K.faces → t.card = n + 1 → s ∈ faceCofaces K t (n + 2) →
-      s' ∈ faceCofaces K t (n + 2) → s ≠ s' →
-        σ s * simplexBoundaryCoefficient r s t + σ s' * simplexBoundaryCoefficient r s' t = 0) :
-    CoherentOrientation (n + 1) K where
+    (hpair : ∀ t s s', t ∈ K.faces → t.card = n + 1 → s ∈ PiecewiseLinear.faceCofaces K t (n + 2) →
+      s' ∈ PiecewiseLinear.faceCofaces K t (n + 2) → s ≠ s' →
+        σ s * Homology.simplexBoundaryCoefficient r s t + σ s' * Homology.simplexBoundaryCoefficient r s' t = 0) :
+    PiecewiseLinear.CoherentOrientation (n + 1) K where
   vertexOrder := r
   sign := σ
   sign_top := htop
@@ -1013,37 +1013,37 @@ noncomputable def CoherentOrientation.ofPairCancel (r : LinearOrder E)
     intro f hf hfcard _
     obtain ⟨s, t, hst, hcofaces⟩ :=
       Finset.card_eq_two.mp (hK.card_faceCofaces_eq_two K hf hfcard)
-    have hsco : s ∈ faceCofaces K f (n + 2) := by
+    have hsco : s ∈ PiecewiseLinear.faceCofaces K f (n + 2) := by
       rw [hcofaces]
       exact Finset.mem_insert_self s {t}
-    have htco : t ∈ faceCofaces K f (n + 2) := by
+    have htco : t ∈ PiecewiseLinear.faceCofaces K f (n + 2) := by
       rw [hcofaces]
       exact Finset.mem_insert_of_mem (Finset.mem_singleton_self t)
-    rw [orientedBoundary_eq_sum_faceCofaces, hcofaces]
+    rw [PiecewiseLinear.orientedBoundary_eq_sum_faceCofaces, hcofaces]
     simp only [Finset.sum_insert, Finset.sum_singleton, Finset.mem_singleton, hst,
       not_false_eq_true]
     exact hpair f s t hf hfcard hsco htco hst
 
 theorem isOrientable_of_pairCancel (r : LinearOrder E) {K : Geometry.SimplicialComplex ℝ E}
-    [Finite K.faces] {n : ℕ} (hK : IsCombinatorialManifold (n + 1) K) (σ : Finset E → ℤ)
+    [Finite K.faces] {n : ℕ} (hK : PiecewiseLinear.IsCombinatorialManifold (n + 1) K) (σ : Finset E → ℤ)
     (htop : ∀ s ∈ K.faces, s.card = n + 2 → σ s = 1 ∨ σ s = -1)
-    (hpair : ∀ t s s', t ∈ K.faces → t.card = n + 1 → s ∈ faceCofaces K t (n + 2) →
-      s' ∈ faceCofaces K t (n + 2) → s ≠ s' →
-        σ s * simplexBoundaryCoefficient r s t + σ s' * simplexBoundaryCoefficient r s' t = 0) :
-    IsOrientable (n + 1) K :=
-  ⟨CoherentOrientation.ofPairCancel r hK σ htop hpair⟩
+    (hpair : ∀ t s s', t ∈ K.faces → t.card = n + 1 → s ∈ PiecewiseLinear.faceCofaces K t (n + 2) →
+      s' ∈ PiecewiseLinear.faceCofaces K t (n + 2) → s ≠ s' →
+        σ s * Homology.simplexBoundaryCoefficient r s t + σ s' * Homology.simplexBoundaryCoefficient r s' t = 0) :
+    PiecewiseLinear.IsOrientable (n + 1) K :=
+  ⟨PiecewiseLinear.CoherentOrientation.ofPairCancel r hK σ htop hpair⟩
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.ThreeManifold.TorusCut
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
 
 private theorem parSign_pair_cancel {a a' b b' : ZMod 2} {c c' d d' σ σ' : ℤ}
     (hpar : a + b = a' + b') (hσ : σ = parSign a) (hσ' : σ' = parSign a')
@@ -1059,57 +1059,57 @@ private theorem parSign_pair_cancel {a a' b b' : ZMod 2} {c c' d d' σ σ' : ℤ
 private theorem simplexParity_eq_of_eventuallyEq_affine (o : TangentOrientationSection M)
     {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M) (r : LinearOrder E)
     {S : Finset E} (hSK : S ∈ K.faces) (hS4 : S.card = 4)
-    {W : Set ThreeSpace} {Φ : ThreeSpace → E} {y₀ : ThreeSpace}
+    {W : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} {Φ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → E} {y₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace}
     (hWo : IsOpen W) (hΦc : ContinuousOn Φ W) (hΦi : InjOn Φ W)
     (hΦm : MapsTo Φ W K.space) (hy₀ : y₀ ∈ W)
-    (B : ThreeSpace ≃ᵃ[ℝ] ThreeSpace) {z : ThreeSpace} (hz : z ∈ W)
-    (hBz : B z ∈ openStdSimplex3) (hevz : Φ =ᶠ[𝓝 z] simplexParam r hS4 ∘ B) :
+    (B : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ᵃ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) {z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} (hz : z ∈ W)
+    (hBz : B z ∈ ThreeManifold.TorusCut.openStdSimplex3) (hevz : Φ =ᶠ[𝓝 z] ThreeManifold.TorusCut.simplexParam r hS4 ∘ B) :
     orientedParity o hWo (continuousOn_spaceLift h (hΦm hy₀) hΦc hΦm)
         (injOn_spaceLift h (hΦm hy₀) hΦi hΦm) ⟨z, hz⟩ =
       simplexParity o h r hSK hS4 ⟨B z, hBz⟩ +
-        if 0 < LinearMap.det (B.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1 := by
-  have hyb := simplexParam_mapsTo_space r hSK hS4 barycentre3_mem_openStdSimplex3
-  have hFc := continuousOn_spaceLift h hyb (continuous_simplexParam r hS4).continuousOn
-    (simplexParam_mapsTo_space r hSK hS4)
-  have hFi := injOn_spaceLift h hyb (simplexParam_injective r hSK hS4).injOn
-    (simplexParam_mapsTo_space r hSK hS4)
+        if 0 < LinearMap.det (B.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) then 0 else 1 := by
+  have hyb := ThreeManifold.TorusCut.simplexParam_mapsTo_space r hSK hS4 ThreeManifold.TorusCut.barycentre3_mem_openStdSimplex3
+  have hFc := continuousOn_spaceLift h hyb (ThreeManifold.TorusCut.continuous_simplexParam r hS4).continuousOn
+    (ThreeManifold.TorusCut.simplexParam_mapsTo_space r hSK hS4)
+  have hFi := injOn_spaceLift h hyb (ThreeManifold.TorusCut.simplexParam_injective r hSK hS4).injOn
+    (ThreeManifold.TorusCut.simplexParam_mapsTo_space r hSK hS4)
   have hBc : Continuous B := B.continuous_of_finiteDimensional
-  have hVo : IsOpen (B ⁻¹' openStdSimplex3) := isOpen_openStdSimplex3.preimage hBc
-  have hm : MapsTo B (B ⁻¹' openStdSimplex3) openStdSimplex3 := fun _ hw => hw
+  have hVo : IsOpen (B ⁻¹' ThreeManifold.TorusCut.openStdSimplex3) := ThreeManifold.TorusCut.isOpen_openStdSimplex3.preimage hBc
+  have hm : MapsTo B (B ⁻¹' ThreeManifold.TorusCut.openStdSimplex3) ThreeManifold.TorusCut.openStdSimplex3 := fun _ hw => hw
   have hHc := hFc.comp hBc.continuousOn hm
   have hHi := hFi.comp B.injective.injOn hm
   have hcongr : spaceLift h Φ y₀ (hΦm hy₀) =ᶠ[𝓝 z]
-      spaceLift h (simplexParam r hS4) barycentre3 hyb ∘ B := by
+      spaceLift h (ThreeManifold.TorusCut.simplexParam r hS4) ThreeManifold.TorusCut.barycentre3 hyb ∘ B := by
     filter_upwards [hevz, hWo.mem_nhds hz, hVo.mem_nhds hBz] with w hw hwW hwV
     exact (spaceLift_of_mem h (hΦm hy₀) (hΦm hwW)).trans
       ((congrArg h (Subtype.ext hw)).trans
-        (spaceLift_of_mem h hyb (simplexParam_mapsTo_space r hSK hS4 hwV)).symm)
+        (spaceLift_of_mem h hyb (ThreeManifold.TorusCut.simplexParam_mapsTo_space r hSK hS4 hwV)).symm)
   have hGc := continuousOn_spaceLift h (hΦm hy₀) hΦc hΦm
   have hGi := injOn_spaceLift h (hΦm hy₀) hΦi hΦm
   change orientedParity o hWo hGc hGi ⟨z, hz⟩ =
-    orientedParity o isOpen_openStdSimplex3 hFc hFi ⟨B z, hBz⟩ +
-      if 0 < LinearMap.det (B.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1
+    orientedParity o ThreeManifold.TorusCut.isOpen_openStdSimplex3 hFc hFi ⟨B z, hBz⟩ +
+      if 0 < LinearMap.det (B.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) then 0 else 1
   exact (orientedParity_congr hWo hGc hGi hVo hHc hHi hz hBz hcongr).trans
-    (orientedParity_comp_affineEquiv isOpen_openStdSimplex3 hFc hFi B hVo hHc hHi hm
+    (orientedParity_comp_affineEquiv ThreeManifold.TorusCut.isOpen_openStdSimplex3 hFc hFi B hVo hHc hHi hm
       ⟨z, hBz⟩)
 
 theorem simplexSign_pair_cancel (o : TangentOrientationSection M)
     {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] (h : K.space ≃ₜ M)
     (r : LinearOrder E) {t s s' : Finset E} (ht : t ∈ K.faces) (htc : t.card = 3)
     (hs : s ∈ faceCofaces K t 4) (hs' : s' ∈ faceCofaces K t 4) (hne : s ≠ s') :
-    simplexSign o h r s * simplexBoundaryCoefficient r s t +
-      simplexSign o h r s' * simplexBoundaryCoefficient r s' t = 0 := by
+    simplexSign o h r s * Homology.simplexBoundaryCoefficient r s t +
+      simplexSign o h r s' * Homology.simplexBoundaryCoefficient r s' t = 0 := by
   obtain ⟨W, Φ, A, A', y, y', hWo, hWc, hΦc, hΦi, hΦm, hy, hy', hAy, hAy', hev, hev', hsign⟩ :=
-    exists_bipyramid r ht htc hs hs' hne
+    ThreeManifold.TorusCut.exists_bipyramid r ht htc hs hs' hne
   obtain ⟨hsK, hs4, -⟩ := (mem_faceCofaces K).mp hs
   obtain ⟨hs'K, hs'4, -⟩ := (mem_faceCofaces K).mp hs'
   have hGc := continuousOn_spaceLift h (hΦm hy) hΦc hΦm
   have hGi := injOn_spaceLift h (hΦm hy) hΦi hΦm
   have hconst :
       simplexParity o h r hsK hs4 ⟨A y, hAy⟩ +
-          (if 0 < LinearMap.det (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1) =
+          (if 0 < LinearMap.det (A.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) then 0 else 1) =
         simplexParity o h r hs'K hs'4 ⟨A' y', hAy'⟩ +
-          (if 0 < LinearMap.det (A'.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1) :=
+          (if 0 < LinearMap.det (A'.linear : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) then 0 else 1) :=
     (simplexParity_eq_of_eventuallyEq_affine o h r hsK hs4 hWo hΦc hΦi hΦm hy
       A hy hAy hev).symm.trans
       ((orientedParity_eq_of_isPreconnected (o := o) hWo hGc hGi hWc subset_rfl hy hy').trans
@@ -1124,7 +1124,7 @@ theorem isOrientable_of_homeomorph_tangentOrientation [FiniteDimensional ℝ E]
     (hK : IsCombinatorialManifold 3 K) (h : K.space ≃ₜ M) : IsOrientable 3 K := by
   classical
   let r : LinearOrder E := linearOrderOfSTO WellOrderingRel
-  refine isOrientable_of_pairCancel (n := 2) r hK (simplexSign o h r) ?_ ?_
+  refine ThreeManifold.TorusCut.isOrientable_of_pairCancel (n := 2) r hK (simplexSign o h r) ?_ ?_
   · intro s hs hscard
     rw [simplexSign, dite_eq_left ⟨hs, hscard⟩]
     exact parSign_eq_one_or_neg_one _
@@ -1143,7 +1143,7 @@ theorem isTriangulationOrientable_carrier (P : ConnectedClosedOrientedManifold.{
     IsTriangulationOrientable P.Carrier := by
   intro N K _ hK ⟨h⟩
   exact isOrientable_of_homeomorph_tangentOrientation
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection.ofManifoldOrientation
+    (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofManifoldOrientation
       P.orientation) hK h
 
 end DifferentialGeometry.Topology
@@ -1170,7 +1170,7 @@ section Donor04_LoopCutBoundary
 
 open Set Topology DifferentialGeometry.Topology DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusCut
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -1261,7 +1261,7 @@ theorem exists_boundary_component_of_oneSided
       · exact Or.inl ⟨hyL, hyR⟩
       · exact Or.inr h
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.ThreeManifold.TorusCut
 end Donor04_LoopCutBoundary
 
 section Donor05_LoopCutTransport
@@ -1338,7 +1338,7 @@ theorem exists_cut_manifold_of_side {X : Type*} [TopologicalSpace X]
     · rintro ⟨k, ⟨hy, hw⟩, rfl⟩
       exact ⟨(hLset k).mpr hy, k, hw, rfl⟩
   · intro x hx
-    exact (exists_boundary_component_of_oneSided hKw hL hLK hB
+    exact (TorusCut.exists_boundary_component_of_oneSided hKw hL hLK hB
       (hRW ▸ hWK) (hRW ▸ hopen) (hRW ▸ hdense') (hRW ▸ hone') hx.2 hx.1).2
 
 theorem sideHyps_of_bicollar {X : Type*} [TopologicalSpace X] {ι : Type*}
@@ -1474,7 +1474,7 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusCut
 open DifferentialGeometry.Topology
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
@@ -1630,7 +1630,7 @@ theorem exists_polyhedral_bicollar_model_family :
     have := hQ.image_affineEquiv (AffineEquiv.constVAdd ℝ ℝ³ (o j))
     convert this using 1; rfl
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.ThreeManifold.TorusCut
 end
 end Donor07_LoopTamingModel
 
@@ -1641,7 +1641,7 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusCut
 open DifferentialGeometry.Topology
 universe u
 
@@ -1782,7 +1782,7 @@ theorem hasPLPresentation_of_openPartialHomeomorph_family {ι : Type} [Finite ι
   exact plPresentation_of_plPieceAtlas_set_of_isTriangulationOrientable
     (hasPLPieceAtlas_of_openPartialHomeomorph_family σ hσ τ hτ) hO
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.ThreeManifold.TorusCut
 end
 end Donor08_LoopTamingMain
 
@@ -1792,7 +1792,7 @@ noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusCut
 
 universe u
 
@@ -1807,7 +1807,7 @@ private def circleHomeoSphere :
 theorem isCombinatorialManifold_two_of_homeomorph_family_torus {ι : Type}
     [TopologicalSpace ι] [DiscreteTopology ι] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (L : Geometry.SimplicialComplex ℝ E)
-    [Finite L.faces] (g : (ι × Torus) ≃ₜ L.space) : IsCombinatorialManifold 2 L := by
+    [Finite L.faces] (g : (ι × Torus) ≃ₜ L.space) : PiecewiseLinear.IsCombinatorialManifold 2 L := by
   classical
   intro v hv
   have hvL : v ∈ L.space :=
@@ -1834,9 +1834,9 @@ theorem isCombinatorialManifold_two_of_homeomorph_family_torus {ι : Type}
       refine hpre.subset_connectedComponentIn ⟨t0, by change ((g (j, t0) : L.space) : E) = v; rw [ht0]⟩ ?_
       rintro _ ⟨t, rfl⟩
       exact (g (j, t)).2
-  set Z' := restrict L (connectedComponentIn L.space v) with hZ'
-  have hspace : Z'.space = connectedComponentIn L.space v := restrict_connectedComponentIn_space L v
-  have hfin : Finite Z'.faces := (restrict_faces_finite L _).to_subtype
+  set Z' := PiecewiseLinear.restrict L (connectedComponentIn L.space v) with hZ'
+  have hspace : Z'.space = connectedComponentIn L.space v := PiecewiseLinear.restrict_connectedComponentIn_space L v
+  have hfin : Finite Z'.faces := (PiecewiseLinear.restrict_faces_finite L _).to_subtype
   have hmem : ∀ t : Torus, (g (j, t) : E) ∈ Z'.space := fun t => by
     rw [hspace, hZ]; exact ⟨t, rfl⟩
   let f : Torus → Z'.space := fun t => ⟨g (j, t), hmem t⟩
@@ -1857,18 +1857,18 @@ theorem isCombinatorialManifold_two_of_homeomorph_family_torus {ι : Type}
     exact ⟨t, rfl⟩
   let Ψ : Torus ≃ₜ Z'.space :=
     hfc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f ⟨hfi, hfs⟩)
-  have hM : IsCombinatorialManifold 2 Z' :=
-    isCombinatorialManifold_two_of_homeomorph_sphere_prod Z'
+  have hM : PiecewiseLinear.IsCombinatorialManifold 2 Z' :=
+    PiecewiseLinear.isCombinatorialManifold_two_of_homeomorph_sphere_prod Z'
       (Ψ.symm.trans (circleHomeoSphere.prodCongr circleHomeoSphere))
   have hvc : ({v} : Finset E) ∈ Z'.faces := by
-    rw [hZ', mem_restrict_faces_iff]
+    rw [hZ', PiecewiseLinear.mem_restrict_faces_iff]
     refine ⟨hv, ?_⟩
     simpa using hvZ
   have := hM v hvc
-  rw [hZ', geometricLink_restrict_connectedComponentIn L hvZ] at this
+  rw [hZ', PiecewiseLinear.geometricLink_restrict_connectedComponentIn L hvZ] at this
   exact this
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.ThreeManifold.TorusCut
 end
 end Donor09_SurfaceComplex
 
@@ -1879,7 +1879,7 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusCut
 open DifferentialGeometry.Topology
 universe u
 
@@ -1931,7 +1931,7 @@ theorem hasPLPresentation_surface_of_openPartialHomeomorph_family {ι : Type} [F
   exact ⟨N, K, hKf, h, hK, hKo, L, hLfin.to_subtype,
     isCombinatorialManifold_two_of_homeomorph_family_torus L g, hLspace⟩
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.ThreeManifold.TorusCut
 end
 end Donor10_LoopSurface
 
@@ -1941,7 +1941,7 @@ noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold
@@ -1949,7 +1949,7 @@ open DifferentialGeometry.Topology
 universe u
 
 theorem exists_essential_embedded_null_of_bicollared_boundary
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] (o : TangentOrientationSection M)
     {ι : Type} [Finite ι] [Nonempty ι] [TopologicalSpace ι] [DiscreteTopology ι]
     (σ : OpenPartialHomeomorph ((ι × Torus) × ℝ) M)
@@ -1966,7 +1966,7 @@ theorem exists_essential_embedded_null_of_bicollared_boundary
   have hO : IsTriangulationOrientable M := by
     intro N K _ hK ⟨h⟩
     exact isOrientable_of_homeomorph_tangentOrientation o hK h
-  obtain ⟨N₀, K₀, hf₀, h₀, hK₀, hKo₀, L, hLf, hL, hLY⟩ := hasPLPresentation_surface_of_openPartialHomeomorph_family σ hσ
+  obtain ⟨N₀, K₀, hf₀, h₀, hK₀, hKo₀, L, hLf, hL, hLY⟩ := TorusCut.hasPLPresentation_surface_of_openPartialHomeomorph_family σ hσ
       (fun x : ι × Torus => σ (x, 0)) (fun _ => rfl) hO
   obtain ⟨K, hf, h, hK, hKo, hc⟩ :=
     cut_data_of_triangulation (hdec := fun a b => Classical.propDecidable (a = b))

@@ -44,13 +44,12 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
 
 theorem NativeEstimates.exists_spatialCanonicalWitness_of_strict_birth
     {K : RetainedCoreHistory.{u}}
@@ -60,7 +59,7 @@ theorem NativeEstimates.exists_spatialCanonicalWitness_of_strict_birth
     (hbirth : K.time (K.toHistory.activeStage t) < (t : ℝ)) :
     ∀ x : (K.toHistory.stageAt t).Carrier,
       qs < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         (K.toHistory.stageMetric (K.toHistory.activeStage t) t) ε C1s C2s x,
         W.capTubeHasNeckChart ε := by
   have hdom := K.toHistory.activeStage_mem t
@@ -70,12 +69,12 @@ theorem NativeEstimates.exists_spatialCanonicalWitness_of_strict_birth
   | last =>
     have hfinal : K.time (Fin.last K.eventCount) < K.horizon := hbirth.trans htop
     intro x hx
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at hx ⊢
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at hx ⊢
     exact (hEst.2 hfinal).2.2.2 x t ⟨hbirth, htop⟩ hx
   | cast i =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
     intro x hx
-    rw [ObservedHistory.stageMetric_castSucc_apply] at hx ⊢
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hx ⊢
     exact (hEst.1 i).2.2.2 x t ⟨hbirth, hdom.2⟩ hx
 
 theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation
@@ -104,7 +103,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation
     ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
       qs < metricScalarAt
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
         ε C1s C2s x, W.capTubeHasNeckChart ε := by
   dsimp only
@@ -185,7 +184,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_bi
       ∀ y : (Kplus.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt
           (Kplus.initialMetric (Kplus.toHistory.activeStage tK)) y →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           (Kplus.initialMetric (Kplus.toHistory.activeStage tK))
           ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (T : Icc (0 : ℝ) J.horizon) (hbuffer : (T : ℝ) < J.horizon)
@@ -193,7 +192,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_bi
     ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
       Qbirth < metricScalarAt
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
         ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
         W.capTubeHasNeckChart ε := by
@@ -244,7 +243,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_bi
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK) xK := by
     rw [← hscalarJK, ← hscalarOJ]
     exact hx
-  have hsource : ∃ WK : Geometry.Neck.SpatialCanonicalWitness
+  have hsource : ∃ WK : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK)
       ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) xK,
       WK.capTubeHasNeckChart ε := by
@@ -297,7 +296,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
     (hJmetric : ∀ s : ℝ,
       HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (s + b))
         (L.toHistory.stageMetric (Fin.last L.eventCount) s))
-    (PK : OrientedThreeStage.{u}) (gK : PK.Metric)
+    (PK : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (gK : PK.Metric)
     (IKplus : InitialIdentification PK gK Kplus.toHistory)
     {ε C1 C2 C1s C2s qcan qs τmin Cbirth Qbirth Qzero Qall : ℝ} {Ctime Cgrad : ℝ≥0}
     (hEst : NativeEstimates Kplus ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad)
@@ -309,10 +308,10 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
       ∀ y : (Kplus.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt
           (Kplus.initialMetric (Kplus.toHistory.activeStage tK)) y →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           (Kplus.initialMetric (Kplus.toHistory.activeStage tK))
           ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
-    (hZero : ∀ (V : ObservedHistory.{u}), InitialIdentification PK gK V →
+    (hZero : ∀ (V : EventData.ObservedHistory.{u}), InitialIdentification PK gK V →
       ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < Qzero)
     (hQall : Qall = max Qbirth Qzero)
     (T : Icc (0 : ℝ) J.horizon) (hbuffer : (T : ℝ) < J.horizon)
@@ -320,7 +319,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
     ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
       Qall < metricScalarAt
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
         ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
         W.capTubeHasNeckChart ε := by
@@ -377,7 +376,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
   have hZeroAll : Qzero ≤ Qall := by
     rw [hQall]
     exact le_max_right _ _
-  have hsource : ∃ WK : Geometry.Neck.SpatialCanonicalWitness
+  have hsource : ∃ WK : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK)
       ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) xK,
       WK.capTubeHasNeckChart ε := by
@@ -435,11 +434,11 @@ theorem exists_prepared_extension_with_old_and_tail_nativeEstimates :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
     ∃ (C1 C2 C1s C2s Cs τmin : ℝ) (Ctime Cgrad : ℝ≥0),
       1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 1 ≤ Cs ∧ 0 < τmin ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ (p₀ : CutoffParameters) (δb ρb κOld qOld qsOld : ℝ),
       0 < δb ∧ 0 < ρb ∧ 0 < κOld ∧ 0 < qOld ∧
       qOld ≤ qsOld ∧ qsOld ≤ Cs * qOld ∧
-      StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
+      DifferentialGeometry.Geometry.Neck.transitionEnd < p₀.modelRadius + 1 ∧
     ∀ (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (p : CutoffParameters)
       (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
@@ -499,7 +498,7 @@ theorem exists_prepared_extension_with_old_and_tail_nativeEstimates :
   obtain ⟨εLocal, κLocal, hεLocal, _, hκLocal, prepare⟩ :=
     exists_prepared_geometric_observation_extension_before_quality P g B hB
   obtain ⟨κOld, hκOld, enlargeOld⟩ :=
-    exists_noncollapsedBefore_radius_enlargement hκLocal hεLocal hε
+    History.exists_noncollapsedBefore_radius_enlargement hκLocal hεLocal hε
   obtain ⟨qOld, qsOld, δOld, ρOld, εOld, DOld, mOld,
     hqOld, hqsOld, hqsOldC, hδOld, hρOld, hεOld, hDOld, oldAnalytic⟩ :=
     analytic P g B κOld hB hκOld
@@ -511,7 +510,7 @@ theorem exists_prepared_extension_with_old_and_tail_nativeEstimates :
   intro H IH p old hHB hold hcontrol R hR
   obtain ⟨εK, κK, κJ, hεK, _, hκK, _, make⟩ := extend H IH p old hHB hold hcontrol
   obtain ⟨κTail, hκTail, enlargeTail⟩ :=
-    exists_noncollapsedBefore_radius_enlargement hκK hεK hε
+    History.exists_noncollapsedBefore_radius_enlargement hκK hεK hε
   have hBtail : 0 < B - H.time (Fin.last H.eventCount) :=
     sub_pos.mpr (H.time_le_horizon.trans_lt hHB)
   obtain ⟨qTail, qsTail, δTail, ρTail, εTail, DTail, mTail,
@@ -560,11 +559,11 @@ theorem exists_prepared_extension_with_old_and_tail_nativeEstimates :
     exact ⟨(hTail i).1, (hTail i).2.1, (hTail i).2.2.1, (hTail i).2.2.2.1⟩
 
 theorem exists_prepared_extension_with_reserved_later_class :
-    ∃ (fixed : StaticCapScaffold) (recenter εbar : ℝ), 4 ≤ recenter ∧ 0 < εbar ∧
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter εbar : ℝ), 4 ≤ recenter ∧ 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
     ∃ (C1 C2 C1s C2s Cs τmin : ℝ) (Ctime Cgrad : ℝ≥0),
       1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 1 ≤ Cs ∧ 0 < τmin ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ (p₀ : CutoffParameters) (δb ρb κOld qOld qsOld : ℝ),
       p₀.fixed = fixed ∧ p₀.recenterConstant = recenter ∧
       0 < δb ∧ 0 < ρb ∧ 0 < κOld ∧ 0 < qOld ∧ qOld ≤ qsOld ∧ qsOld ≤ Cs * qOld ∧
@@ -661,7 +660,7 @@ theorem exists_prepared_extension_with_reserved_later_class :
   intro P g B hB
   obtain ⟨εLocal, κLocal, hεLocal, _, hκLocal, prepareOld⟩ := prepareClass P g B hB
   obtain ⟨κOld, hκOld, enlargeOld⟩ :=
-    exists_noncollapsedBefore_radius_enlargement hκLocal hεLocal hε
+    History.exists_noncollapsedBefore_radius_enlargement hκLocal hεLocal hε
   obtain ⟨qOld, qsOld, δOld, ρOld, εOld, DOld, mOld,
     hqOld, hqsOld, hqsOldC, hδOld, hρOld, hεOld, hDOld, oldAnalytic⟩ :=
     analytic P g B κOld hB hκOld
@@ -677,7 +676,7 @@ theorem exists_prepared_extension_with_reserved_later_class :
     prepareClass (H.stage (Fin.last H.eventCount)) (H.initialMetric (Fin.last H.eventCount))
       (Bfuture - H.time (Fin.last H.eventCount)) hFuture
   obtain ⟨κNew, hκNew, enlargeNew⟩ :=
-    exists_noncollapsedBefore_radius_enlargement hκNewLocal hεNewLocal hε
+    History.exists_noncollapsedBefore_radius_enlargement hκNewLocal hεNewLocal hε
   obtain ⟨qNew, qsNew, δAnalNew, ρAnalNew, εAnalNew, DAnalNew, mAnalNew,
     hqNew, hqsNew, hqsNewC, hδAnalNew, hρAnalNew, hεAnalNew, hDAnalNew, newAnalytic⟩ :=
     analytic (H.stage (Fin.last H.eventCount)) (H.initialMetric (Fin.last H.eventCount))

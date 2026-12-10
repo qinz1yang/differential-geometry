@@ -6,9 +6,6 @@ public section
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn)
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -16,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -31,18 +28,18 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 omit [SigmaCompactSpace M] in
 theorem towerHeatSolution_any
     {alpha t0 omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     (halphat0 : alpha < t0) (ht0omega : t0 < omega)
     (k : Nat) :
-    let D' := RealTimeInterval.closedOpen t0 omega ht0omega
+    let D' := Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega ht0omega
     let S' := S
     TowerHeatBoundOn (D := D')
       (nablaKRm04NormSqIntrinsic (I := I) S')
       (nablaKNormLap (I := I) S')
       (rmTowerCost (Module.finrank Real E) k) k := by
   classical
-  let D' := RealTimeInterval.closedOpen t0 omega ht0omega
+  let D' := Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega ht0omega
   let S' := S
   have hS' : IsSolutionOn (I := I) S' D' := by
     simpa only [S', D'] using

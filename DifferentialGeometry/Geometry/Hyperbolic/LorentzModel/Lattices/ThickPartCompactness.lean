@@ -13,14 +13,14 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantM
 noncomputable section
 
 open Set Filter Function MeasureTheory MeasureTheory.Measure
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Pointwise Topology ENNReal
 
-namespace DifferentialGeometry.LatticeCompactness
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices
 
 section Hyperbolic
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicTransitive
+open DifferentialGeometry.Hyperbolic
 
 variable {n : ℕ}
 
@@ -28,14 +28,14 @@ theorem exists_compact_cover_thick_frames (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)
     (disc : IsDiscrete (SetLike.coe Γ)) [hfd : HasFundamentalDomain Γ (PO n 1)]
     (hcov : covolume Γ (PO n 1) ≠ ⊤) {U : Set (PO n 1)} (hU : U ∈ 𝓝 1) :
     ∃ C : Set (PO n 1), IsCompact C ∧
-      ∀ g ∈ thickSet Γ U, ∃ γ : Γ, (γ : PO n 1) * g ∈ C := by
-  let : Countable Γ := DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.countable_of_isDiscrete Γ disc
-  let : T2Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space hn
+      ∀ g ∈ Analysis.Integration.Measure.GroupQuotient.thickSet Γ U, ∃ γ : Γ, (γ : PO n 1) * g ∈ C := by
+  let : Countable Γ := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.countable_of_isDiscrete Γ disc
+  let : T2Space (PO n 1) := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.t2Space hn
   let : InnerRegularCompactLTTop (volume : Measure (PO n 1)) := by
     change InnerRegularCompactLTTop (Measure.haar : Measure (PO n 1))
     infer_instance
   obtain ⟨F, hF⟩ := hfd.ExistsIsFundamentalDomain
-  exact exists_compact_cover_thickSet hF
+  exact Analysis.Integration.Measure.GroupQuotient.exists_compact_cover_thickSet hF
     (by rwa [← hF.covolume_eq_volume volume]) hU
 
 def thickPart (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)) (ε : ℝ) : Set (HUpper n) :=
@@ -97,7 +97,7 @@ theorem smul_mem_thickPart (hn : 1 ≤ n) {Γ : Subgroup (PO n 1)} {ε : ℝ}
 
 theorem mem_thickSet_shortDisplacement_iff (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (ε : ℝ) (g : PO n 1) :
-    g ∈ thickSet Γ (shortDisplacement hn ε) ↔
+    g ∈ Analysis.Integration.Measure.GroupQuotient.thickSet Γ (shortDisplacement hn ε) ↔
       (poMulAction hn).smul g basepointH ∈ thickPart hn Γ ε := by
   constructor
   · intro hg γ hγ
@@ -125,7 +125,7 @@ theorem exists_compact_thickPart_core (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (isClosed_thickPart hn Γ ε), inter_subset_right, fun x hx => ?_⟩
   obtain ⟨g, hg⟩ := exists_po_smul_basepoint hn x
   have hg' : g • (basepointH : HUpper n) = x := hg
-  have hgt : g ∈ thickSet Γ (shortDisplacement hn ε) :=
+  have hgt : g ∈ Analysis.Integration.Measure.GroupQuotient.thickSet Γ (shortDisplacement hn ε) :=
     (mem_thickSet_shortDisplacement_iff hn Γ ε g).mpr (hg ▸ hx)
   obtain ⟨γ, hγ⟩ := hcover g hgt
   refine ⟨γ, ⟨?_, smul_mem_thickPart hn hx γ⟩⟩
@@ -136,9 +136,9 @@ theorem exists_compact_thickPart_core (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
 theorem isCompact_quotient_thickPart (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) [HasFundamentalDomain Γ (PO n 1)]
     (hcov : covolume Γ (PO n 1) ≠ ⊤) {ε : ℝ} (hε : 0 < ε) :
-    letI := EquivariantMap.subAction hn Γ
+    letI := EquivariantMaps.subAction hn Γ
     IsCompact ((Quotient.mk (MulAction.orbitRel Γ (HUpper n))) '' thickPart hn Γ ε) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   obtain ⟨K, hK, hKt, hcover⟩ := exists_compact_thickPart_core hn Γ disc hcov hε
   have himage : (Quotient.mk (MulAction.orbitRel Γ (HUpper n))) '' K
       = (Quotient.mk (MulAction.orbitRel Γ (HUpper n))) '' thickPart hn Γ ε := by
@@ -152,4 +152,4 @@ theorem isCompact_quotient_thickPart (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
 
 end Hyperbolic
 
-end DifferentialGeometry.LatticeCompactness
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices

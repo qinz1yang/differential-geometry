@@ -9,12 +9,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 theorem connected_of_two_pieces {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (hc : T.components.count = 2) (j : Fin T.pairing.count)
@@ -64,7 +64,7 @@ theorem connected_of_two_pieces {W : CompactCarrier.{u}} (T : TorusPresentation 
     ⟨T.cutMap x.val, ⟨⟨x.val, hx⟩, rfl⟩, ⟨⟨y.val, hy⟩, hxy.symm⟩⟩
   exact connectedSpace_iff_univ.mpr (hcov ▸ hfc.union hinter hgc)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 

@@ -20,7 +20,7 @@ open scoped _root_.Topology
 
 open DifferentialGeometry.Geometry.Operator
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField Set
 open Filter
 open scoped Manifold ContDiff
 
@@ -289,12 +289,10 @@ end TensorFirstNullCompactnessSource
 
 section TensorWeakMaximumPrincipleSource
 
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -560,7 +558,7 @@ theorem ofTotal
           (fun q : {t : Real // t ∈ Set.Icc t0 (t0 + delta)} × TangentBundle I M =>
             TotalSpace.mk' (Tensor0SModel 2 Real E)
               (E := fun x : M => Tensor0SSpace 2 I x) q.2.proj
-              (metricTensorField (I := I) (G q.1.1) q.2.proj)))
+              (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G q.1.1) q.2.proj)))
     (hTensor :
       ∀ delta t0 : Real,
         0 < delta ->
@@ -599,13 +597,13 @@ theorem ofTotal
 omit [IsManifold I 2 M] in
 theorem ofSmoothMetric
     [CompactSpace M] [T2Space M]
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D)
+    {D : TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
     {S : TwoTensorSecFamily (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hsym :
       TwoTensorFamilySymmetricOn (I := I) (M := M)
         (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T))
@@ -638,7 +636,7 @@ theorem ofSmoothMetric
     (G := fun t => G.metric t) (S := S) (N := N) (T := T)
     hsym hbar
     (fun _delta _t0 _hdelta hsub =>
-      metricTensor_tangentBundle_cont_of_metricFamilySmoothOn
+      DifferentialGeometry.Geometry.Metric.Family.metricTensor_tangentBundle_cont_of_metricFamilySmoothOn
         (I := I) (M := M) G.metric hG
         (fun _t ht => hTsub (hsub ht)))
     hTensor hFixed
@@ -781,7 +779,7 @@ theorem ofTotal
           (fun q : {t : Real // t ∈ Set.Icc t0 (t0 + delta)} × TangentBundle I M =>
             TotalSpace.mk' (Tensor0SModel 2 Real E)
               (E := fun x : M => Tensor0SSpace 2 I x) q.2.proj
-              (metricTensorField (I := I) (G q.1.1) q.2.proj)))
+              (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G q.1.1) q.2.proj)))
     (hTensor :
       ∀ delta t0 : Real,
         0 < delta ->
@@ -837,14 +835,14 @@ theorem ofTotal
 omit [IsManifold I 2 M] in
 theorem ofSmoothMetric
     [CompactSpace M] [T2Space M]
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D)
+    {D : TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
     {S : TwoTensorSecFamily (I := I) (M := M)}
     {X : TimeDependentVectorField (I := I) (M := M)}
     {N : TwoTensorReaction (I := I) (M := M)}
     {T : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hsym :
       TwoTensorFamilySymmetricOn (I := I) (M := M)
         (twoTensorSecToFamily (I := I) (M := M) S) (Set.Icc 0 T))
@@ -894,7 +892,7 @@ theorem ofSmoothMetric
     (G := fun t => G.metric t) (S := S) (X := X) (N := N) (T := T)
     hsym hbar
     (fun _delta _t0 _hdelta hsub =>
-      metricTensor_tangentBundle_cont_of_metricFamilySmoothOn
+      DifferentialGeometry.Geometry.Metric.Family.metricTensor_tangentBundle_cont_of_metricFamilySmoothOn
         (I := I) (M := M) G.metric hG
         (fun _t ht => hTsub (hsub ht)))
     hTensor hFixed hSigns
@@ -934,7 +932,7 @@ open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Operator
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

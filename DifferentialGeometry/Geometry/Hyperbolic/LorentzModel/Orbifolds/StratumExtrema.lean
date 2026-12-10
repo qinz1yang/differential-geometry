@@ -11,14 +11,14 @@ public section
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.StratumMaximum
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open HyperbolicConvexity OrbifoldStrata FixedLocusGeometry LorentzExtremal
-open StratumDeformation AxisGeometry AxialStratumDeformation FixedLocusDistance
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic FixedLocusDistance
 
 variable {n : ℕ}
 
@@ -127,7 +127,7 @@ theorem interior_axis_eq_empty (hn : 2 ≤ n) (ξ η : BoundaryH n) :
   apply Set.not_nonempty_iff_eq_empty.mp
   intro h
   have htop := submodule_eq_top_of_all_val (axisPlane ξ η)
-    (StratumIncidence.val_mem_of_interior_section_nonempty (axisPlane ξ η) h)
+    (Orbifolds.val_mem_of_interior_section_nonempty (axisPlane ξ η) h)
   have hdim : Module.finrank ℝ (axisPlane ξ η) ≤ 2 := by
     have h := finrank_span_finset_le_card (R := ℝ) ({ξ.val, η.val} : Finset (LorVec n))
     have hc : ({ξ.val, η.val} : Finset (LorVec n)).card ≤ 2 := by
@@ -242,13 +242,13 @@ theorem not_isOpen_fixedStratum (hn : 1 ≤ n) (hdim : 2 ≤ n)
     [HasFundamentalDomain Γ (PO n 1)] (hcov : covolume Γ (PO n 1) ≠ ⊤)
     {ε : ℝ} (hε : 0 < ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
+      LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
     {σ : Set (HUpper n)} (hσ : σ.Nonempty)
     (hF : (fixedStratum hn Γ ε σ).Nonempty) (hproper : σ ≠ univ) :
     ¬IsOpen (fixedStratum hn Γ ε σ) := by
   intro hopen
   have hnotSub : ¬fixedStratum hn Γ ε σ ⊆ σ :=
-    fun hsub => StratumIncidence.not_isOpen_of_subset_fixedLocus hn Γ ε hF hproper hsub hopen
+    fun hsub => Orbifolds.not_isOpen_of_subset_fixedLocus hn Γ ε hF hproper hsub hopen
   obtain ⟨z, hz, hzσ⟩ := Set.not_subset.mp hnotSub
   obtain ⟨x, hx, hpos, hmax⟩ := exists_normalEnergy_maximum hn Γ hΓ hcov hε hσ hz hzσ
   have hxσ : x ∉ σ := fun hp => hpos.ne' (normalEnergy_eq_zero_of_mem hp)
@@ -270,4 +270,4 @@ theorem not_isOpen_fixedStratum (hn : 1 ≤ n) (hdim : 2 ≤ n)
   · exact not_isOpen_of_axial_maximum hn hdim Γ hΓ ε hσ hx hpos hmax ξ η hne hpair hopen
   · exact not_isOpen_of_horospherical_extremal hn Γ hΓ ε hσ hx hext ξ hhor hopen
 
-end DifferentialGeometry.StratumMaximum
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

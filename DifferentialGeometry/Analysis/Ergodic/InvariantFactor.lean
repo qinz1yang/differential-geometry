@@ -6,7 +6,7 @@ public section
 
 open Filter MeasureTheory
 
-namespace DifferentialGeometry.MeasureTheory
+namespace DifferentialGeometry.Analysis.Ergodic
 
 theorem measure_eq_zero_or_compl_eq_zero_of_invariant_factor
     {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
@@ -32,4 +32,4 @@ theorem measure_eq_zero_or_compl_eq_zero_of_invariant_factor
   · exact Or.inl ((hπ U hU).mpr h)
   · exact Or.inr ((hπ Uᶜ hU.compl).mpr (by simpa only [Set.preimage_compl] using h))
 
-end DifferentialGeometry.MeasureTheory
+end DifferentialGeometry.Analysis.Ergodic

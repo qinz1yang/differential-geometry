@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 def SliceTowerTraceAt (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (s : RegularSlice F.observation) (k : ℕ)
@@ -52,7 +52,7 @@ theorem sliceTowerTraceAt_ceil (F : DifferentialGeometry.RicciFlow.Surgery.RawSu
     (t : Icc (0 : ℝ) (F.tower.history k).toHistory.horizon) (ht : (t : ℝ) = s.time) :
     SliceTowerTraceAt F s k t := by
   subst hk
-  let H : ObservedHistory.{u} := LongTime.sliceTowerHistory s
+  let H : EventData.ObservedHistory.{u} := LongTime.sliceTowerHistory s
   let cut := LongTime.sliceTowerTime s
   let top : Icc (0 : ℝ) (H.restrict cut).horizon := ⟨s.time, s.positive.le, le_rfl⟩
   have htt : t = LongTime.restrictTime H cut top := Subtype.ext ht
@@ -64,7 +64,7 @@ theorem sliceTowerTraceAt_ceil (F : DifferentialGeometry.RicciFlow.Surgery.RawSu
   · exact (slice_metric_top_heq s).symm.trans (H.restrict_sliceMetric cut top)
   · intro x y hxy ρ τ K htr
     let xt : ((H.restrict cut).stageAt top).Carrier :=
-      cast (congrArg OrientedThreeStage.Carrier hZ1) x
+      cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hZ1) x
     have hxt : HEq xt x := cast_heq _ _
     have hs := htr xt hxt
     have hr := (LongTime.isTracedRegion_restrict_iff_of_observedHistory H cut top xt ρ τ K).mp hs

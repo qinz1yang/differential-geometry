@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -25,9 +25,9 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 theorem exists_age_normalized_pinching :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-        [IsManifold ThreeModel ∞ X] [T2Space X]
-        (g : SmoothRiemannianMetric ThreeModel X) (a Q : ℝ) (hQ : 0 < Q) (x : X),
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+        [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) (a Q : ℝ) (hQ : 0 < Q) (x : X),
         0 < a → InFixedHamiltonIveyRegion g a x →
         curvatureOperatorLowerBoundAt (scaleMetric Q hQ g) x
           (metricAlgebraicCurvatureTensorAt (scaleMetric Q hQ g) x)
@@ -38,7 +38,7 @@ theorem exists_age_normalized_pinching :
       (a₀ := 1) zero_lt_one
   refine ⟨Phi, hPhi, ?_⟩
   intro X _ _ _ _ g a Q hQ x ha hfixed
-  let g₀ : SmoothRiemannianMetric ThreeModel X :=
+  let g₀ : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X :=
     scaleMetric a⁻¹ (inv_pos.mpr ha) g
   have hfixed₀ : InFixedHamiltonIveyRegion g₀ 1 x := by
     rw [inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion]
@@ -68,7 +68,7 @@ theorem exists_age_normalized_pinching :
       congr 1 <;> field_simp
     rw [hpair₀]
     exact hscaled
-  have hg₀ := DifferentialGeometry.RicciFlow.Perelman.curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion hPhi hbound g₀ le_rfl x hfixed₀
+  have hg₀ := DifferentialGeometry.RicciFlow.Surgery.Topology.curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion hPhi hbound g₀ le_rfl x hfixed₀
   have hscaledbound :
       curvatureOperatorLowerBoundAt (scaleMetric (a * Q) (mul_pos ha hQ) g₀) x
         (metricAlgebraicCurvatureTensorAt (scaleMetric (a * Q) (mul_pos ha hQ) g₀) x)
@@ -92,7 +92,7 @@ theorem exists_age_normalized_pinching :
   rw [harg]
   exact hscaledbound
 
-theorem exists_history_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_history_pinching {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ n, ∀ j : Fin ((F.tower.history n).toHistory.eventCount + 1),
@@ -108,7 +108,7 @@ theorem exists_history_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ((F.tower.history n).toHistory.fixedHamiltonIveyRegion_and_scalar_lower
     (records n) ha hzero.1 hzero.2).1
 
-theorem exists_history_slice_rescaled_pinching {P : OrientedThreeStage.{u}}
+theorem exists_history_slice_rescaled_pinching {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) :
     ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
@@ -129,11 +129,11 @@ theorem exists_history_slice_rescaled_pinching {P : OrientedThreeStage.{u}}
   exact hbound (H.stageAt t).Carrier (H.stageMetric (H.activeStage t) t)
     (a₀ + t) Q hQ x hage hfixed
 
-def historySliceSeq {P : OrientedThreeStage.{u}} {g : P.Metric}
+def historySliceSeq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ind : ℕ → ℕ)
     (s : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (x : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (s n)).Carrier)
-    (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) : PointedRiemannianSeq.{u, 0, 0} ThreeModel where
+    (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel where
   obj n :=
     { M := ((F.tower.history (ind n)).toHistory.stageAt (s n)).Carrier
       basepoint := x n
@@ -141,15 +141,15 @@ def historySliceSeq {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((F.tower.history (ind n)).toHistory.activeStage (s n)) (s n)) }
 
 theorem curvatureOperator_nonnegative_of_history_slice_limit
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) (ind : ℕ → ℕ)
     (s : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (x : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (s n)).Carrier)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps (historySliceSeq F ind s x Q hQ) limit σ)
-    (Mconv : MetricConvergenceData maps)
+    (limit : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (maps : Convergence.PointedRiemannianConvergenceMaps (historySliceSeq F ind s x Q hQ) limit σ)
+    (Mconv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ n, Mconv.domain n = CanonicalMetricCompactness.canonicalSourceData maps n)
     (hgrow : Tendsto (fun n => (1 + (s n : ℝ)) * Q n) atTop atTop) :
     ∀ z : limit.M, metricAlgebraicCurvatureTensorAt limit.metric z ∈
@@ -174,20 +174,20 @@ theorem curvatureOperator_nonnegative_of_history_slice_limit
         (metricAlgebraicCurvatureTensorAt (X.obj n).metric z)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (lam n) Phi (metricScalarAt (X.obj n).metric z)) :=
     hpin (ind n) (s n) (Q n) (hQ n) z
-  exact curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
+  exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
     Mconv hcanonical hPhi lam hlamPos (hlam.comp hσ.tendsto_atTop)
     (Eventually.of_forall fun n => hpinching (σ n))
 
 theorem curvatureOperator_nonnegative_of_history_slice_limit_of_scale
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) (ind : ℕ → ℕ)
     (s : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (x : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (s n)).Carrier)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps (historySliceSeq F ind s x Q hQ) limit σ)
-    (Mconv : MetricConvergenceData maps)
+    (limit : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (maps : Convergence.PointedRiemannianConvergenceMaps (historySliceSeq F ind s x Q hQ) limit σ)
+    (Mconv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ n, Mconv.domain n = CanonicalMetricCompactness.canonicalSourceData maps n)
     (hQtop : Tendsto Q atTop atTop) :
     ∀ z : limit.M, metricAlgebraicCurvatureTensorAt limit.metric z ∈
@@ -198,15 +198,15 @@ theorem curvatureOperator_nonnegative_of_history_slice_limit_of_scale
   nlinarith [hQ n]
 
 theorem curvatureOperator_nonnegative_of_history_slice_limit_of_age
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) (ind : ℕ → ℕ)
     (s : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (x : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (s n)).Carrier)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps (historySliceSeq F ind s x Q hQ) limit σ)
-    (Mconv : MetricConvergenceData maps)
+    (limit : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (maps : Convergence.PointedRiemannianConvergenceMaps (historySliceSeq F ind s x Q hQ) limit σ)
+    (Mconv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ n, Mconv.domain n = CanonicalMetricCompactness.canonicalSourceData maps n)
     (hage : Tendsto (fun n => (s n : ℝ) * Q n) atTop atTop) :
     ∀ z : limit.M, metricAlgebraicCurvatureTensorAt limit.metric z ∈

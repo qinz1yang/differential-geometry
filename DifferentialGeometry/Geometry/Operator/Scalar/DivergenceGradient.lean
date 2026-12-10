@@ -15,7 +15,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -71,11 +71,11 @@ theorem divergence_comp_normGradSq_smul_gradientFun
         2 * deriv phi (normGradSqFun (I := I) g f x) *
           hessFun (I := I) g f x
             (gradientFun (I := I) g f x) (gradientFun (I := I) g f x) := by
-  have hdiv := divergence_g_smoothSmul (I := I) g
+  have hdiv := Analysis.Integration.DivergenceTheorem.Global.divergence_g_smoothSmul (I := I) g
     (fun y : M => phi (normGradSqFun (I := I) g f y)) hphi_smooth
     (gradG (I := I) g ⟨f, hf⟩) x
   rw [hdiv]
-  rw [tangentSectionAction_grad_g_eq_inner (I := I) g hphi_smooth
+  rw [Analysis.Integration.DivergenceTheorem.Green.tangentSectionAction_grad_g_eq_inner (I := I) g hphi_smooth
     (gradG (I := I) g ⟨f, hf⟩) x]
   rw [grad_g_apply (I := I) g ⟨f, hf⟩ x]
   rw [grad_g_apply (I := I) g ⟨fun y : M => phi (normGradSqFun (I := I) g f y),

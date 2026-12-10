@@ -34,37 +34,38 @@ noncomputable section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Noncollapsing
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (fineCutNecks_of_le hasCanonicalCutoffRecords_of_le exists_compact_volume_debit_of_incoming_eq)
+open DifferentialGeometry.RicciFlow.Surgery.Contract (fineCutNecks_of_le hasCanonicalCutoffRecords_of_le exists_compact_volume_debit_of_incoming_eq)
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
-  ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
+  ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenterConstant : ℝ),
   (4 ≤ recenterConstant ∧ ∃ (A : ℝ) (hA : 0 < A),
-    fixed = StaticCapScaffold.ofCollarLength A hA ∧
-    DifferentialGeometry.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
-  ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
+    fixed = DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.ofCollarLength A hA ∧
+    DifferentialGeometry.RicciFlow.Surgery.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
+  ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric),
   ∀ (B εbar : ℝ), 0 < B → 0 < εbar →
   ∀ Ctime : ℝ≥0,
   ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ ε ≤ εbar ∧
   ∀ (C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Cgrad : ℝ≥0) (κ a₀ : ℝ),
     1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < δmax → 0 < ρmax →
     0 < εcap → 0 < Dcap → 0 < κ → 0 < a₀ →
-  ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
+  ∃ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound v : ℝ),
     p₀.fixed = fixed ∧ p₀.recenterConstant = recenterConstant ∧
     p₀.modelAccuracy ≤ εcap ∧ Dcap ≤ p₀.modelRadius ∧ mcap ≤ p₀.modelOrder ∧
     0 < δbound ∧ δbound ≤ δmax ∧ 0 < ρbound ∧ ρbound ≤ ρmax ∧ p₀.recenterConstant ≤ recenterConstant ∧
     0 < v ∧
-    ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
       ∀ hend : H.time (Fin.last H.eventCount) = H.horizon, H.horizon < B →
       H.hasCanonicalCutoffRecords p₀ δbound ρbound →
       (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
@@ -79,7 +80,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
       (∀ j : Fin H.eventCount,
         (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qcan
           (H.time j.succ)) →
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) →
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
@@ -95,38 +96,38 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀) →
-        ∃ (Q : OrientedThreeStage.{u})
-          (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+          (E : Surgery.Topology.RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
           (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
-          (q : CutoffParameters),
+          (q : Surgery.Topology.CutoffParameters),
           E.incoming = G ∧
           (H.appendEvent E.incoming.lt E hinit).hasCanonicalCutoffRecords p₀ δbound ρbound ∧
           q.fixed = p₀.fixed ∧ q.modelRadius = p₀.modelRadius ∧
           q.modelOrder = p₀.modelOrder ∧ q.modelAccuracy = p₀.modelAccuracy ∧
           q.recenterConstant = p₀.recenterConstant ∧
-          (∃ Record : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
+          (∃ Record : Surgery.Topology.GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
               (Fin.last H.eventCount) q,
             (∀ b, (Record.static b).hasLinkedCanonicalWindow) ∧
             (∀ b, (Record.static b).witness.HasRadialCoordinates) ∧
             Record.DeepNecks (5 / 4) ∧
             q.delta s ≤ δbound ∧ q.neckRadius s ≤ ρbound) ∧
-          (q.modelAccuracy ≤ 1 / 2 → Geometry.Neck.StandardCap.standardCapL + 1 ≤ q.modelRadius →
+          (q.modelAccuracy ≤ 1 / 2 → DifferentialGeometry.Geometry.Neck.standardCapL + 1 ≤ q.modelRadius →
             E.toMetricCutCapEvent.HasUniformDistanceScalar Cdist) ∧
           E.transition.boundaryFrameReversing ∧
           E.toMetricCutCapEvent.poincareStandardDiscarded ∧
           ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
   obtain ⟨Cdist, hCdistData⟩ :=
-    exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coordinates_with_distance_scalars.{u}
+    Surgery.Topology.exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coordinates_with_distance_scalars.{u}
   have hCdist := hCdistData.1
   obtain ⟨fixed, c, hcData⟩ := hCdistData.2
   have hc := hcData.1
@@ -134,9 +135,9 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   clear hCdistData hcData
   refine ⟨Cdist, hCdist, fixed, c, hc, ?_⟩
   intro P₀ g₀
-  have hpinch := pinchingThroughSurgery P₀ g₀
-  have hstrong := strong_necks_of_cutoff_class P₀ g₀
-  have hfine := fineCutNeckSupplyStrong_holds P₀ g₀
+  have hpinch := Pinching.pinchingThroughSurgery P₀ g₀
+  have hstrong := Contract.strong_necks_of_cutoff_class P₀ g₀
+  have hfine := Contract.fineCutNeckSupplyStrong_holds P₀ g₀
   refine Exists.elim hfine (fun ε₁ hfine1 => ?_)
   have hε₁ := hfine1.1
   have hfine2 := hfine1.2
@@ -194,7 +195,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   obtain ⟨_, hstrong⟩ := hstr10
   have hqh0 : 0 < qh := hqcan.trans_le hqh
   specialize hsupply κ C1h C2h qh a₀ Ctime Cgrad ε hκ hC1h hC2h hqh0 ha₀ hε hεcone'
-  obtain ⟨r, hr⟩ : ∃ r : ℝ, StandardCap.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
+  obtain ⟨r, hr⟩ : ∃ r : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
     ⟨_, lt_add_one _⟩
   obtain ⟨Dtrace, hDtrace⟩ : ∃ Dtrace : ℝ, 64 * (r + (1 / 1000 : ℝ)⁻¹) < Dtrace :=
     ⟨_, lt_add_one _⟩
@@ -250,7 +251,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   have hv := hDebitData.2.1
   have hF := hDebitData.2.2.2
   clear hDebitData
-  obtain ⟨p₀, hpf, hpD, hpm, hpa, hpc, hpδ, hpρ, hpp⟩ : ∃ p₀ : CutoffParameters,
+  obtain ⟨p₀, hpf, hpD, hpm, hpa, hpc, hpδ, hpρ, hpp⟩ : ∃ p₀ : Surgery.Topology.CutoffParameters,
       p₀.fixed = fixed ∧ p₀.modelRadius = Dbig ∧ p₀.modelOrder = mord ∧
       p₀.modelAccuracy = acc ∧ p₀.recenterConstant = c ∧
       p₀.delta = (fun _ => 1 / 2) ∧ p₀.neckRadius = (fun _ => ρb) ∧
@@ -276,7 +277,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
     hgradG hcanG hspatG hncG
   obtain ⟨L⟩ := G.nonempty_terminalLimitMetric
   have hH : H.InCutoffClass g₀ B p₀ δb ρb := ⟨⟨initial⟩, hend, hhor, hclass,
-    CutoffParameters.recenterConstant_mul_le_half hc0 hpc.le hδbc⟩
+    Surgery.Topology.CutoffParameters.recenterConstant_mul_le_half hc0 hpc.le hδbc⟩
   have hpinchH := hpinch p₀ δb ρb (hpa ▸ haccA) hδbA hρbA H hH
   obtain ⟨hstrongEv, hstrongT⟩ :=
     hstrong p₀ δb ρb (hpa ▸ hacch) (hpD ▸ hDbigh) (hpm ▸ hmh) hδbh hρbh H hH
@@ -350,7 +351,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   have hDistance := hRecordData.2.2.2
   obtain ⟨Eappend, hOldAppend, hInitial, hHEq, hK⟩ := happend
   have hDistanceE : parameters.modelAccuracy ≤ 1 / 2 →
-      Geometry.Neck.StandardCap.standardCapL + 1 ≤ parameters.modelRadius → E.HasUniformDistanceScalar Cdist :=
+      DifferentialGeometry.Geometry.Neck.standardCapL + 1 ≤ parameters.modelRadius → E.HasUniformDistanceScalar Cdist :=
     fun hacc hD => (hDistance hacc hD).1
   clear * - hpf hpD hpm hpa hpc hclass hδη hpρ hs0 hρle hpδ' hpρ' hpf' hpc' hpm'
     hpD' hpa' hvol hDistanceE hEG hEL hbfr hi hwin hcoordinates hdeep hstdE hHEq hK
@@ -376,20 +377,20 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   · exact exists_compact_volume_debit_of_incoming_eq Eappend G L hEG hEL _ hvol
 
 theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
-  ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
-  ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
+  ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
+  ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric),
   ∀ (B εbar : ℝ), 0 < B → 0 < εbar →
   ∀ Ctime : ℝ≥0,
   ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ ε ≤ εbar ∧
   ∀ (C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Cgrad : ℝ≥0) (κ a₀ : ℝ),
     1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < δmax → 0 < ρmax →
     0 < εcap → 0 < Dcap → 0 < κ → 0 < a₀ →
-  ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
+  ∃ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound v : ℝ),
     p₀.fixed = fixed ∧ p₀.recenterConstant = recenterConstant ∧
     p₀.modelAccuracy ≤ εcap ∧ Dcap ≤ p₀.modelRadius ∧ mcap ≤ p₀.modelOrder ∧
     0 < δbound ∧ δbound ≤ δmax ∧ 0 < ρbound ∧ ρbound ≤ ρmax ∧ p₀.recenterConstant ≤ recenterConstant ∧
     0 < v ∧
-    ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
       ∀ hend : H.time (Fin.last H.eventCount) = H.horizon, H.horizon < B →
       H.hasCanonicalCutoffRecords p₀ δbound ρbound →
       (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
@@ -404,7 +405,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
       (∀ j : Fin H.eventCount,
         (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qcan
           (H.time j.succ)) →
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) →
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
@@ -420,22 +421,22 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀) →
-        ∃ (Q : OrientedThreeStage.{u})
-          (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+          (E : Surgery.Topology.RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
           (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
-          (q : CutoffParameters),
+          (q : Surgery.Topology.CutoffParameters),
           E.incoming = G ∧
           (H.appendEvent E.incoming.lt E hinit).hasCanonicalCutoffRecords p₀ δbound ρbound ∧
           q.fixed = p₀.fixed ∧ q.modelRadius = p₀.modelRadius ∧
           q.modelOrder = p₀.modelOrder ∧ q.modelAccuracy = p₀.modelAccuracy ∧
           q.recenterConstant = p₀.recenterConstant ∧
-          (∃ Record : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
+          (∃ Record : Surgery.Topology.GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
               (Fin.last H.eventCount) q,
             (∀ b, (Record.static b).hasLinkedCanonicalWindow) ∧
             (∀ b, (Record.static b).witness.HasRadialCoordinates) ∧
@@ -444,9 +445,9 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
           E.transition.boundaryFrameReversing ∧
           E.toMetricCutCapEvent.poincareStandardDiscarded ∧
           ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
   obtain ⟨_, _, fixed, hsplit21⟩ :=
     exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distance_scalars.{u}
@@ -503,20 +504,20 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
   exact distanceProjectionh64.2
 
 theorem exists_uniform_scaffold_surgery_step :
-  ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
-  ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
+  ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
+  ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric),
   ∀ (B εbar : ℝ), 0 < B → 0 < εbar →
   ∀ Ctime : ℝ≥0,
   ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ ε ≤ εbar ∧
   ∀ (C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Cgrad : ℝ≥0) (κ a₀ : ℝ),
     1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < δmax → 0 < ρmax →
     0 < εcap → 0 < Dcap → 0 < κ → 0 < a₀ →
-  ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
+  ∃ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound v : ℝ),
     p₀.fixed = fixed ∧ p₀.recenterConstant = recenterConstant ∧
     p₀.modelAccuracy ≤ εcap ∧ Dcap ≤ p₀.modelRadius ∧ mcap ≤ p₀.modelOrder ∧
     0 < δbound ∧ δbound ≤ δmax ∧ 0 < ρbound ∧ ρbound ≤ ρmax ∧ p₀.recenterConstant ≤ recenterConstant ∧
     0 < v ∧
-    ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
       ∀ hend : H.time (Fin.last H.eventCount) = H.horizon, H.horizon < B →
       H.hasCanonicalCutoffRecords p₀ δbound ρbound →
       (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
@@ -531,7 +532,7 @@ theorem exists_uniform_scaffold_surgery_step :
       (∀ j : Fin H.eventCount,
         (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qcan
           (H.time j.succ)) →
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) →
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
@@ -547,29 +548,29 @@ theorem exists_uniform_scaffold_surgery_step :
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀) →
-        ∃ (Q : OrientedThreeStage.{u})
-          (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+          (E : Surgery.Topology.RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
           (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
-          (q : CutoffParameters),
+          (q : Surgery.Topology.CutoffParameters),
           E.incoming = G ∧
           (H.appendEvent E.incoming.lt E hinit).hasCanonicalCutoffRecords p₀ δbound ρbound ∧
           q.fixed = p₀.fixed ∧ q.modelRadius = p₀.modelRadius ∧
           q.modelOrder = p₀.modelOrder ∧ q.modelAccuracy = p₀.modelAccuracy ∧
           q.recenterConstant = p₀.recenterConstant ∧
-          Nonempty (GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
+          Nonempty (Surgery.Topology.GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
             (Fin.last H.eventCount) q) ∧
           E.transition.boundaryFrameReversing ∧
           E.toMetricCutCapEvent.poincareStandardDiscarded ∧
           ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
   obtain ⟨fixed, recenterConstant, radialProjectionfield2, radialProjectionh3⟩ :=
     exists_uniform_scaffold_surgery_step_with_radial_coordinates.{u}
@@ -624,7 +625,7 @@ theorem exists_uniform_scaffold_surgery_step :
   obtain ⟨radialProjectionx65, _⟩ := radialProjectionh63.1
   exact ⟨radialProjectionx65⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Noncollapsing
 
 end
 
@@ -638,7 +639,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Surgery
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set _root_.MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal NNReal
@@ -648,7 +649,7 @@ universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem common_scaffold_distance_scalars_append
-    (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
+    (H : RetainedCoreHistory.{u}) {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hi : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -658,33 +659,33 @@ private theorem common_scaffold_distance_scalars_append
       (H.toHistory.event i).HasUniformDistanceScalar Cdist)
     (hDistanceE : E.toMetricCutCapEvent.HasUniformDistanceScalar Cdist) :
     ∀ i : Fin (H.appendEvent E.incoming.lt E hi).eventCount,
-      MetricCutCapEvent.HasUniformDistanceScalar
+      EventData.MetricCutCapEvent.HasUniformDistanceScalar
         ((H.appendEvent E.incoming.lt E hi).toHistory.event i) Cdist := by
   classical
   intro i
   cases i using Fin.lastCases with
   | last =>
-    change MetricCutCapEvent.HasUniformDistanceScalar
+    change EventData.MetricCutCapEvent.HasUniformDistanceScalar
       (H.extendCoreEventFamily E (Fin.last H.eventCount)).toMetricCutCapEvent Cdist
     rw [H.extendCoreEventFamily_toMetricCutCapEvent,
-      ObservedHistory.extendEventFamily_last, ObservedHistory.extendEventFamilyLast]
-    exact (MetricCutCapEvent.transport_samePresentation _ _ _ _
+      EventData.ObservedHistory.extendEventFamily_last, EventData.ObservedHistory.extendEventFamilyLast]
+    exact (EventData.MetricCutCapEvent.transport_samePresentation _ _ _ _
       E.toMetricCutCapEvent).symm.hasUniformDistanceScalar hDistanceE
   | cast i =>
-    change MetricCutCapEvent.HasUniformDistanceScalar
+    change EventData.MetricCutCapEvent.HasUniformDistanceScalar
       (H.extendCoreEventFamily E i.castSucc).toMetricCutCapEvent Cdist
     rw [H.extendCoreEventFamily_toMetricCutCapEvent,
-      ObservedHistory.extendEventFamily_castSucc, ObservedHistory.extendEventFamilyCast]
-    exact (MetricCutCapEvent.transport_samePresentation _ _ _ _
+      EventData.ObservedHistory.extendEventFamily_castSucc, EventData.ObservedHistory.extendEventFamilyCast]
+    exact (EventData.MetricCutCapEvent.transport_samePresentation _ _ _ _
       (H.toHistory.event i)).symm.hasUniformDistanceScalar (hDistanceOld i)
 
 theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality_with_radial_coordinates_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
-    ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenterConstant : ℝ),
     (4 ≤ recenterConstant ∧ ∃ (A : ℝ) (hA : 0 < A),
-      fixed = StaticCapScaffold.ofCollarLength A hA ∧
-      DifferentialGeometry.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+      fixed = DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.ofCollarLength A hA ∧
+      DifferentialGeometry.RicciFlow.Surgery.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -705,14 +706,14 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         K.NoncollapsedBefore κ ε B ∧
         ∀ i : Fin K.eventCount,
           ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                 (K.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-            riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
               (K.coreEvent i).terminal.metric F := by
   classical
   obtain ⟨Cdist, hCdist, fixed, Λ, hΛfour, hstep⟩ :=
-    exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distance_scalars.{u}
+    Noncollapsing.exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distance_scalars.{u}
   refine ⟨Cdist, hCdist, fixed, Λ, hΛfour, ?_⟩
   intro P g B hB
   obtain ⟨εcanbar, hεcanbar, hcn⟩ := general_strong_canonical P g
@@ -738,7 +739,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     hstepε C1 C2 C1s C2s (max q₀ q₁) τmin
       (min (min (min δ₀ δ₁) δR) (min δcut (2 * Λ)⁻¹))
       (min (min (min ρ₀ ρ₁) ρR) ρcut) (min (min (min ε₀ ε₁) εR) (min εcut (1 / 2)))
-      (max (max (max D₀ D₁) DR) (max Dcut (Geometry.Neck.StandardCap.standardCapL + 1))) (max (max (max m₀ m₁) mR) mcut) Cgrad κ a₀
+      (max (max (max D₀ D₁) DR) (max Dcut (DifferentialGeometry.Geometry.Neck.standardCapL + 1))) (max (max (max m₀ m₁) mR) mcut) Cgrad κ a₀
       hC1 hC2 hC1s hC2s (lt_max_of_lt_left hq₀) hτ
       (lt_min (lt_min (lt_min hδ₀ hδ₁) hδR) (lt_min hδcut (by positivity)))
       (lt_min (lt_min (lt_min hρ₀ hρ₁) hρR) hρcut)
@@ -783,7 +784,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
           G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-          ∃ (Q : OrientedThreeStage.{u})
+          ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
             (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -821,9 +822,9 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
             E.transition.boundaryFrameReversing ∧
             E.toMetricCutCapEvent.poincareStandardDiscarded ∧
             ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
     intro H A p old hhor hold hcoordinatesOld hdeepOld s G hs hinit hsing
     let J := H.prefixAt (Fin.last H.eventCount)
@@ -882,12 +883,12 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       | last =>
         intro b
         constructor
-        · exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
+        · exact EventData.MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
             rfl rfl rfl rfl HEq.rfl
             (hold.1.trans hqf.symm) (hold.2.1.trans hqD.symm)
             (hold.2.2.1.trans hqm.symm) (hold.2.2.2.1.trans hqε.symm)
             new.static (records (Fin.last H.eventCount)).static hNewStatic hcoordinatesNew b
-        · exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
+        · exact EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
             rfl rfl rfl rfl HEq.rfl
             (hold.1.trans hqf.symm) (hold.2.1.trans hqD.symm)
             (hold.2.2.1.trans hqm.symm) (hold.2.2.2.1.trans hqε.symm)
@@ -899,14 +900,14 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         have htime₁ := H.appendEvent_time_castSucc E.incoming.lt E hinitE i.succ
         intro b
         constructor
-        · exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
+        · exact EventData.MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
             hstage₀
             hstage₁
             htime₀
             htime₁ (hE i)
             rfl rfl rfl rfl (old i).static (records i.castSucc).static
             (hOld i).2.2.2.2 (fun b => (hcoordinatesOld i b).1) b
-        · exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
+        · exact EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
             hstage₀
             hstage₁
             htime₀
@@ -940,10 +941,10 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       RecordHypFar (5 / 4) K records ∧
       ∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F}
   have hzero : H₀ ∈ S := by
     refine ⟨hB.le, A₀, InitialIdentification.IsPrefixOf.refl A₀, p₀,
@@ -957,7 +958,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     exact hA.1
   let budget : ℝ := Nat.card (ConnectedComponents (H₀.stage 0).Carrier) +
     2 * (Real.exp ((3 / a) * B) *
-      (riemannianVolumeMeasure ThreeModel (H₀.stage 0).Carrier
+      (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H₀.stage 0).Carrier
         (H₀.initialMetric 0) univ).toReal / v)
   have hcount : ∀ K ∈ S, K.eventCount ≤ ⌈budget⌉₊ := by
     intro K hK
@@ -972,7 +973,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         (K.time (Fin.last K.eventCount)) s), s ≤ B →
         G.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
-        ∃ (Q : OrientedThreeStage.{u})
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
           (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
             (K.time (Fin.last K.eventCount)) s)
           (hi : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =
@@ -1013,8 +1014,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       hnoncollapse K A' p records' le_rfl hclass', hdebit⟩
 
 theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality_with_radial_coordinates :
-    ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -1034,10 +1035,10 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         K.NoncollapsedBefore κ ε B ∧
         ∀ i : Fin K.eventCount,
           ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                 (K.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-            riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
               (K.coreEvent i).terminal.metric F := by
   obtain ⟨_, _, distanceProjectionSource⟩ :=
     exists_common_scaffold_noncollapsed_geometric_observation_before_quality_with_radial_coordinates_with_distance_scalars.{u}
@@ -1075,8 +1076,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
   exact distanceProjectionh32.2
 
 theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality :
-    ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -1093,10 +1094,10 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         K.NoncollapsedBefore κ ε B ∧
         ∀ i : Fin K.eventCount,
           ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                 (K.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-            riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
               (K.coreEvent i).terminal.metric F := by
   have radialProjectionSource :=
     exists_common_scaffold_noncollapsed_geometric_observation_before_quality_with_radial_coordinates.{u}
@@ -1134,8 +1135,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
   exact radialProjectionh34.2.2
 
 theorem exists_common_scaffold_noncollapsed_geometric_observation :
-    ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
     ∃ (p₀ : CutoffParameters) (δbound ρbound ε κ v : ℝ),
@@ -1151,10 +1152,10 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation :
         K.NoncollapsedBefore κ ε B ∧
         ∀ i : Fin K.eventCount,
           ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                 (K.coreEvent i).outputMetric univ +
               ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-            riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
               (K.coreEvent i).terminal.metric F := by
   obtain ⟨fixed, c, hc, make⟩ :=
     exists_common_scaffold_noncollapsed_geometric_observation_before_quality.{u}
@@ -1174,7 +1175,7 @@ end
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Integral.Measure
+open Set DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery
@@ -1187,16 +1188,16 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
-    ∃ (fixed : StaticCapScaffold) (recenter : ℝ),
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ),
     (4 ≤ recenter ∧ ∃ (A : ℝ) (hA : 0 < A),
-      fixed = StaticCapScaffold.ofCollarLength A hA ∧
-      DifferentialGeometry.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
+      fixed = DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.ofCollarLength A hA ∧
+      DifferentialGeometry.RicciFlow.Surgery.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
       (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (pH : CutoffParameters)
       (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH),
       pH.fixed = fixed → pH.recenterConstant = recenter →
-      DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
+      DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1 →
       HistoryEventControl H → (∀ i b, ((old i).static b).hasCanonicalWindow) →
     ∀ (εH κH : ℝ), 0 < εH → 0 < κH →
       H.NoncollapsedBefore κH εH H.horizon →
@@ -1221,10 +1222,10 @@ theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
       K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound fine ∧
       (∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
       ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
         (_hrecK : RecordHypFar (5 / 4) K fine)
@@ -1305,11 +1306,11 @@ theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
     fun i => (fine i).restrictModelWindow (hwinK i) pH.modelRadius_pos
       hDPair.1 hmPair.1 haccPair.1
   have hs : K.stage 0 = H.stage (Fin.last H.eventCount) := by
-    simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero]
+    simpa only [Fin.cast_zero, EventData.ObservedHistory.restrict_stage_zero]
       using hIK.1.presentation.stage_eq 0
   have hmetric : HEq (K.initialMetric 0) (H.initialMetric (Fin.last H.eventCount)) := by
-    simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-      ObservedHistory.restrict_stage_zero] using hIK.1.presentation.initialMetric_heq 0
+    simpa only [Fin.cast_zero, EventData.ObservedHistory.restrict_initialMetric_zero,
+      EventData.ObservedHistory.restrict_stage_zero] using hIK.1.presentation.initialMetric_heq 0
   have hsum : K.horizon + c = T := by rw [hKB]; ring
   have hreach : H.horizon ≤ K.horizon + c := hT.le.trans_eq hsum.symm
   have hstatic : pC.fixed = pH.fixed ∧ pC.modelRadius = pH.modelRadius ∧
@@ -1334,13 +1335,13 @@ theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
   exact hTail i
 
 theorem exists_common_scaffold_extension_with_raw_prefix :
-    ∃ (fixed : StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
       (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (pH : CutoffParameters)
       (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH),
       pH.fixed = fixed → pH.recenterConstant = recenter →
-      DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
+      DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1 →
       HistoryEventControl H → (∀ i b, ((old i).static b).hasCanonicalWindow) →
     ∀ (εH κH : ℝ), 0 < εH → 0 < κH →
       H.NoncollapsedBefore κH εH H.horizon →
@@ -1364,10 +1365,10 @@ theorem exists_common_scaffold_extension_with_raw_prefix :
       K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound fine ∧
       (∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
       ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
         (_hrecK : RecordHypFar (5 / 4) K fine)
@@ -1441,13 +1442,13 @@ theorem exists_common_scaffold_extension_with_raw_prefix :
   exact nativeProjectionh28.2
 
 theorem exists_common_scaffold_extension :
-    ∃ (fixed : StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
       (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
       (pH : CutoffParameters)
       (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH),
       pH.fixed = fixed → pH.recenterConstant = recenter →
-      DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < pH.modelRadius + 1 →
+      DifferentialGeometry.Geometry.Neck.transitionEnd < pH.modelRadius + 1 →
       HistoryEventControl H → (∀ i b, ((old i).static b).hasCanonicalWindow) →
     ∀ (εH κH : ℝ), 0 < εH → 0 < κH →
       H.NoncollapsedBefore κH εH H.horizon →
@@ -1471,10 +1472,10 @@ theorem exists_common_scaffold_extension :
       K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound fine ∧
       (∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
       ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
         (_hrecK : RecordHypFar (5 / 4) K fine)

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi.Defs
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Topology Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,9 +27,9 @@ private theorem mdifferentiableAt_tangentConstAt_of_mem
     (x₀ : M) (v : TangentSpace I x₀) {p : M}
     (hp : p ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     MDiffAt
-      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
+      (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (q : M) -> TangentSpace I q)) p := by
-  exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+  exact Connection.TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
     (𝕜 := Real) (I := I) (x₀ := x₀) (p := p)
     ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) hp
 
@@ -38,7 +37,7 @@ omit [FiniteDimensional ℝ E] in
 private theorem contMDiffAt_tangentConstAt_self_minTwo
     (x₀ : M) (v : TangentSpace I x₀) :
     ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
+      (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (p : M) -> TangentSpace I p)) x₀ := by
   let e := trivializationAt E (TangentSpace I) x₀
   have hx : x₀ ∈ e.baseSet :=
@@ -52,10 +51,10 @@ private theorem contMDiffAt_tangentConstAt_self_minTwo
     exact (inferInstance : IsManifold I 3 M)
   have h_on :
       ContMDiffOn I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-        (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
+        (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
           (p : M) -> TangentSpace I p)) e.baseSet := by
     simpa [e] using
-      (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
+      (Connection.TensorNabla.tangentConstInChart_contMDiffOn_baseSet
         (𝕜 := Real) (I := I) (M := M)
         (n := (2 : ℕ∞)) x₀
         ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v))
@@ -843,7 +842,7 @@ theorem dR_zero_nablaEin3
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (gInv : Fin 3 -> Fin 3 -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (nablaRic :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (dScalar :
@@ -855,14 +854,14 @@ theorem dR_zero_nablaEin3
     ∀ X : TangentSpace I x, dScalar (fun _ : Fin 1 => X) = 0 := by
   classical
   intro X
-  let α := cotangentToDual (I := I) dScalar
+  let α := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) dScalar
   have hcoord :
       dScalar (fun _ : Fin 1 => X) =
         ∑ i : Fin 3, basis.repr X i *
           dScalar (fun _ : Fin 1 => basis i) := by
     calc
       dScalar (fun _ : Fin 1 => X) = α X := by
-        simp [α, cotangentToDual_apply]
+        simp [α, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
       _ = α (∑ i : Fin 3, basis.repr X i • basis i) := by
         rw [basis.sum_repr]
       _ = ∑ i : Fin 3, basis.repr X i *
@@ -870,7 +869,7 @@ theorem dR_zero_nablaEin3
         rw [map_sum]
         apply Finset.sum_congr rfl
         intro i _hi
-        simp [α, cotangentToDual_apply, smul_eq_mul]
+        simp [α, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply, smul_eq_mul]
   have htrace :
       (∑ i : Fin 3, ∑ j : Fin 3,
         gInv i j * nablaRic (vec3 (I := I) (basis i) (basis j) X)) =
@@ -904,7 +903,7 @@ theorem dR_zero_nablaEin3
             congr 1
             apply Finset.sum_congr rfl
             intro i _hi
-            rw [basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv X i]
+            rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv X i]
             rw [Finset.sum_mul]
   have hhalf :
       (1 / 2 : Real) * dScalar (fun _ : Fin 1 => X) =

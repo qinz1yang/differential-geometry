@@ -15,7 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Analysis.ODE
 
 noncomputable section
 
-namespace CrossFun
+namespace Morse.Cancellation.Crossing
 
 theorem lt_of_le_of_hasDerivAt_level {φ d : ℝ → ℝ} {c : ℝ}
     (hd : ∀ s, HasDerivAt φ (d s) s) (hlev : ∀ s, φ s = c → d s < 0)
@@ -100,7 +100,7 @@ theorem eq_sub_of_hasDerivAt_band {φ d : ℝ → ℝ} {α β : ℝ}
   intro s hs
   exact h2 (φ 0 - α) (by linarith [h0.1]) (fun u hu => ⟨h3 u hu, h1 u hu.1⟩) s hs
 
-end CrossFun
+end Morse.Cancellation.Crossing
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
@@ -207,7 +207,7 @@ theorem hasDerivAt_f_flow_neg (x : M) (t : ℝ) :
 
 theorem f_flow_lt_of_le_level {c : ℝ} (hc : ∀ y, f y = c → dfV I f C.V y = -1) {x : M}
     {t₀ s : ℝ} (h : f (C.flow t₀ x) ≤ c) (hs : t₀ < s) : f (C.flow s x) < c :=
-  CrossFun.lt_of_le_of_hasDerivAt_level (C.hasDerivAt_f_flow x)
+  Morse.Cancellation.Crossing.lt_of_le_of_hasDerivAt_level (C.hasDerivAt_f_flow x)
     (fun u hu => by rw [hc _ hu]; norm_num) h hs
 
 theorem lt_f_flow_of_level_le {c : ℝ} (hc : ∀ y, f y = c → dfV I f C.V y = -1) {x : M}
@@ -250,7 +250,7 @@ theorem f_flow_band_fwd {α β : ℝ} (hb : ∀ y, f y ∈ Icc α β → dfV I f
     {t₀ : ℝ} (h0 : f (C.flow t₀ x) ∈ Icc α β) :
     ∀ s ∈ Icc 0 (f (C.flow t₀ x) - α), f (C.flow (t₀ + s) x) = f (C.flow t₀ x) - s := by
   intro s hs
-  have key := CrossFun.eq_sub_of_hasDerivAt_band (φ := fun u => f (C.flow u (C.flow t₀ x)))
+  have key := Morse.Cancellation.Crossing.eq_sub_of_hasDerivAt_band (φ := fun u => f (C.flow u (C.flow t₀ x)))
     (C.hasDerivAt_f_flow (C.flow t₀ x)) (fun u hu => hb _ hu) (by simpa using h0) s
     (by simpa using hs)
   simpa [C.flow_flow] using key
@@ -265,7 +265,7 @@ theorem f_flow_band_bwd {α β : ℝ} (hb : ∀ y, f y ∈ Icc α β → dfV I f
       have h := (C.hasDerivAt_f_flow_neg y u).neg
       rw [neg_neg] at h
       exact h
-  have key := CrossFun.eq_sub_of_hasDerivAt_band (φ := fun u => -f (C.flow (-u) y))
+  have key := Morse.Cancellation.Crossing.eq_sub_of_hasDerivAt_band (φ := fun u => -f (C.flow (-u) y))
     (α := -β) (β := -α) hd
     (fun u hu => hb _ ⟨by linarith [hu.2], by linarith [hu.1]⟩)
     (by simp only [neg_zero, C.flow_zero]; exact ⟨by linarith [h0.2], by linarith [h0.1]⟩) s
@@ -581,10 +581,10 @@ theorem eventually_τ_flow {x : M} (hx : f x ∈ Ioo a' b') :
 
 open scoped Classical in
 def g (x : M) : ℝ :=
-  if f x ∈ Ioo a' b' then a' + CancelInterp.interpolation (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x) else f x
+  if f x ∈ Ioo a' b' then a' + Morse.Cancellation.interpolation (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x) else f x
 
 theorem g_of_mem {x : M} (hx : f x ∈ Ioo a' b') :
-    C.g x = a' + CancelInterp.interpolation (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x) := by
+    C.g x = a' + Morse.Cancellation.interpolation (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x) := by
   unfold g; rw [ite_eq_left hx]
 
 theorem g_of_notMem {x : M} (hx : f x ∉ Ioo a' b') : C.g x = f x := by
@@ -593,7 +593,7 @@ theorem g_of_notMem {x : M} (hx : f x ∉ Ioo a' b') : C.g x = f x := by
 theorem g_eq_f_of_le {x : M} (hx : f x ≤ a' + C.η₀ / 2) : C.g x = f x := by
   by_cases h : f x ∈ Ioo a' b'
   · rw [C.g_of_mem h, C.τ₀_collar h.1.le (by linarith [C.η₀_pos]),
-      CancelInterp.interpolation_of_le_half C.η₀_pos (by linarith)]
+      Morse.Cancellation.interpolation_of_le_half C.η₀_pos (by linarith)]
     ring
   · exact C.g_of_notMem h
 
@@ -602,15 +602,15 @@ theorem g_eq_f_of_ge {x : M} (hx : b' - C.η₀ / 2 ≤ f x) : C.g x = f x := by
   · have hτ₀ : C.η₀ ≤ C.τ₀ x :=
       C.η₀_le_τ₀_of_le (Ioo_subset_Icc_self h) (by linarith [C.two_η₀_lt, C.η₀_pos])
     rw [C.g_of_mem h, C.τ₁_collar (by linarith [C.η₀_pos]) h.2.le,
-      CancelInterp.interpolation_of_le_half_left C.η₀_pos (by linarith) hτ₀]
+      Morse.Cancellation.interpolation_of_le_half_left C.η₀_pos (by linarith) hτ₀]
     ring
   · exact C.g_of_notMem h
 
 theorem g_mem_Ioo {x : M} (hx : f x ∈ Ioo a' b') : C.g x ∈ Ioo a' b' := by
   have hx' := Ioo_subset_Icc_self hx
   rw [C.g_of_mem hx]
-  have h1 := CancelInterp.interpolation_pos C.η₀_pos C.two_η₀_lt (C.τ₁_pos hx' hx.2) (C.τ₀_pos hx' hx.1)
-  have h2 := CancelInterp.interpolation_lt C.η₀_pos C.two_η₀_lt (C.τ₁_pos hx' hx.2) (C.τ₀_pos hx' hx.1)
+  have h1 := Morse.Cancellation.interpolation_pos C.η₀_pos C.two_η₀_lt (C.τ₁_pos hx' hx.2) (C.τ₀_pos hx' hx.1)
+  have h2 := Morse.Cancellation.interpolation_lt C.η₀_pos C.two_η₀_lt (C.τ₁_pos hx' hx.2) (C.τ₀_pos hx' hx.1)
   constructor <;> linarith
 
 theorem modifiedWithin_g : ModifiedWithin f a' b' C.g :=
@@ -629,7 +629,7 @@ theorem contMDiff_g : ContMDiff I 𝓘(ℝ, ℝ) ∞ C.g := by
   by_cases hx : f x ∈ Ioo a' b'
   · have hx' := Ioo_subset_Icc_self hx
     have hev : C.g =ᶠ[𝓝 x]
-        fun y => a' + CancelInterp.interpolation (b' - a') C.η₀ (C.τ₁ y) (C.τ₀ y) := by
+        fun y => a' + Morse.Cancellation.interpolation (b' - a') C.η₀ (C.τ₁ y) (C.τ₀ y) := by
       filter_upwards [C.hfs.continuous.continuousAt.eventually_mem (isOpen_Ioo.mem_nhds hx)]
         with y hy
       exact C.g_of_mem hy
@@ -640,7 +640,7 @@ theorem contMDiff_g : ContMDiff I 𝓘(ℝ, ℝ) ∞ C.g := by
     have hpair : ContMDiffAt I 𝓘(ℝ, ℝ × ℝ) ∞ (fun y => (C.τ₁ y, C.τ₀ y)) x :=
       (C.contMDiffAt_τ₁ hx).prodMk_space (C.contMDiffAt_τ₀ hx)
     have hS := ContDiffAt.comp_contMDiffAt (I := I) (f := fun y => (C.τ₁ y, C.τ₀ y))
-      (x := x) (CancelInterp.contDiffAt_interpolation_pair (b' - a') C.η₀
+      (x := x) (Morse.Cancellation.contDiffAt_interpolation_pair (b' - a') C.η₀
         (p := (C.τ₁ x, C.τ₀ x)) hne) hpair
     exact (contMDiffAt_const.add hS).congr_of_eventuallyEq hev
   · have hx2 : f x < a' + C.η₀ / 2 ∨ b' - C.η₀ / 2 < f x := by
@@ -652,15 +652,15 @@ theorem contMDiff_g : ContMDiff I 𝓘(ℝ, ℝ) ∞ C.g := by
 
 theorem hasDerivAt_g_flow {x : M} (hx : f x ∈ Ioo a' b') :
     HasDerivAt (fun r => C.g (C.flow r x))
-      (CancelInterp.interpolationLineDeriv (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x)) 0 := by
-  have h := (CancelInterp.hasDerivAt_interpolation_line (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x)).const_add a'
+      (Morse.Cancellation.interpolationLineDeriv (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x)) 0 := by
+  have h := (Morse.Cancellation.hasDerivAt_interpolation_line (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x)).const_add a'
   refine h.congr_of_eventuallyEq ?_
   filter_upwards [C.eventually_τ_flow hx] with r hr
   rw [C.g_of_mem hr.1, hr.2.1, hr.2.2]
 
 theorem interpolationLineDeriv_g_neg {x : M} (hx : f x ∈ Ioo a' b') :
-    CancelInterp.interpolationLineDeriv (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x) < 0 :=
-  CancelInterp.interpolationLineDeriv_neg C.η₀_pos C.two_η₀_lt (C.τ₁_pos (Ioo_subset_Icc_self hx) hx.2)
+    Morse.Cancellation.interpolationLineDeriv (b' - a') C.η₀ (C.τ₁ x) (C.τ₀ x) < 0 :=
+  Morse.Cancellation.interpolationLineDeriv_neg C.η₀_pos C.two_η₀_lt (C.τ₁_pos (Ioo_subset_Icc_self hx) hx.2)
     (C.τ₀_pos (Ioo_subset_Icc_self hx) hx.1) (C.η₀_le_τ₁_or_τ₀ (Ioo_subset_Icc_self hx))
 
 theorem not_isCriticalPointAt_g {x : M} (hx : C.g x ∈ Ioo a' b') : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I C.g x := by
@@ -692,7 +692,7 @@ theorem morseStrip_g : MorseStrip I C.g a' b' := by
       rcases hfx with h | h
       · left; linarith [C.η₀_pos]
       · right; linarith [C.η₀_pos])
-    rw [MonotoneShift.isCriticalPointAt_congr_nhds hev]
+    rw [Morse.Rearrangement.isCriticalPointAt_congr_nhds hev]
     exact C.hf.regular x hfx
   · intro x hx hc
     exact absurd hc (C.not_isCriticalPointAt_g hx)

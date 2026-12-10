@@ -12,16 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -125,7 +123,7 @@ theorem slim_boundary_eq
 
 theorem slim_piece_frontier_eq
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (hεr : εr < 1 / 2) {Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
+    (hεr : εr < 1 / 2) {Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsCompact Kb) (hKB : Kb ⊆ C.slimBs)
     (hKF : Disjoint (Kb \ Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set C.slimBs))
       C.slimFacePoints) :
@@ -152,7 +150,7 @@ theorem slim_piece_frontier_eq
   have hUo : IsOpen (C.slimMap ⁻¹' C.slimBs) := C.isOpen_slimSource
   have hrel {W : Set X} (hWB : W ⊆ C.slimMap ⁻¹' C.slimBs)
       (hWo : IsOpen W) :
-      ∃ O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+      ∃ O : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         IsOpen O ∧ O ∩ C.slimBs = C.slimMap '' W :=
     C.slim_relOpen hWB hWo
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
@@ -194,7 +192,7 @@ theorem slim_piece_frontier_eq
   have h3 : frontier (C.slimPiece Kb) = C.slimMap ⁻¹' ((Kb ∩ C.slimC3) \
       Subtype.val '' interior (Subtype.val ⁻¹' (Kb ∩ C.slimC3) : Set C.slimBs)) :=
     DifferentialGeometry.Topology.frontier_preimage_eq_preimage_relative_frontier (M := X)
-      (Y := BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+      (Y := DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
       C.slimMap C.slimBs C.slimC3 Kb C.zeroUnion
       hfc hUo hKB hC3B hKc hsatEq (fun hW hWo => hrel hW hWo)
   have h4 : C.slimPiece Kb ∩ frontier C.zeroUnion =

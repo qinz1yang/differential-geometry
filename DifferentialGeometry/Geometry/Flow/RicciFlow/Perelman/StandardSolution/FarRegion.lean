@@ -15,9 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.StandardCap
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 
 private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b < 1) :
@@ -27,7 +25,7 @@ private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b 
         metricTensorField (shrinkingCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (1 / 2))) := by
   ext x v
   simp only [ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply, Pi.smul_apply]
-  rw [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, Tensor0SSpace.sub_apply,
+  rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply,
     metricTensorField_apply, metricTensorField_apply, metricTensorField_apply,
     metricTensorField_apply, shrinkingCylinderMetric_inner ha, shrinkingCylinderMetric_inner hb,
     shrinkingCylinderMetric_inner (by norm_num : (0 : ℝ) < 1),
@@ -35,37 +33,37 @@ private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b 
   ring
 
 theorem metricDerivNorm_shrinkingCylinder_slices (q : ℕ) {a b : ℝ} (ha : a < 1)
-    (hb : b < 1) (R : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder)
-    (z : SpatialNeckCylinder) :
+    (hb : b < 1) (R : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+    (z : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) :
     metricDerivNorm q (shrinkingCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) a)
         (shrinkingCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) b) R z =
       |2 * (b - a)| * metricDerivNorm q (shrinkingCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) 0)
         (shrinkingCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (1 / 2)) R z := by
-  have key (f₁ f₂ : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder) :
-      metricCovDeriv f₁ R q z - metricCovDeriv f₂ R q z =
-        (covDerivOfField R (metricTensorField f₁ - metricTensorField f₂) q) z := by
-    rw [covDerivOfField_sub, metricCovDeriv_eq_covDerivOfField f₁ R q,
-      metricCovDeriv_eq_covDerivOfField f₂ R q]
+  have key (f₁ f₂ : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) :
+      Convergence.CovariantDerivative.metricCovDeriv f₁ R q z - Convergence.CovariantDerivative.metricCovDeriv f₂ R q z =
+        (Convergence.CovariantDerivative.covDerivOfField R (metricTensorField f₁ - metricTensorField f₂) q) z := by
+    rw [Convergence.CovariantDerivative.covDerivOfField_sub, Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField f₁ R q,
+      Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField f₂ R q]
     rfl
   unfold metricDerivNorm metricDiffCovDerivAt
-  rw [key, key, s16j_metricTensorField_cyl_sub ha hb, covDerivOfField_smul]
-  exact sqrt_normSq0S_smul R z (q + 2) _ _
+  rw [key, key, s16j_metricTensorField_cyl_sub ha hb, Convergence.CovariantDerivative.covDerivOfField_smul]
+  exact TensorInner.Tensor0S.sqrt_normSq0S_smul R z (q + 2) _ _
 
 theorem StandardSolution.exists_far_radial_cylinder_close
     {Θ : ℝ} (hΘ : Θ < 1) (p : ℕ) {η : ℝ} (hη : 0 < η) (L : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∀ (S : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →
       ∀ x : EuclideanSpace ℝ (Fin 3), D ≤ ‖x‖ →
-      ∃ (F : PartialDiffeomorph SpatialNeckCylinderModel (𝓡 3) SpatialNeckCylinder
+      ∃ (F : PartialDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (𝓡 3) DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder
           (EuclideanSpace ℝ (Fin 3)) ∞)
-        (G : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder)
-        (U : Set SpatialNeckCylinder),
+        (G : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+        (U : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder),
         (∀ z, F z = (‖x‖ + z.2) • Geometry.Neck.StandardCap.pointedInitialRotation x z.1.val) ∧
-        IsOpen U ∧ (univ : Set SpatialNeckSphere) ×ˢ Icc (-L) L ⊆ U ∧ U ⊆ F.source ∧
-        (∀ z ∈ U, ∀ v w : TangentSpace SpatialNeckCylinderModel z,
+        IsOpen U ∧ (univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Icc (-L) L ⊆ U ∧ U ⊆ F.source ∧
+        (∀ z ∈ U, ∀ v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel z,
           G.inner z v w = (S.val.metric T).inner (F z)
-            (mfderiv SpatialNeckCylinderModel (𝓡 3) F z v)
-            (mfderiv SpatialNeckCylinderModel (𝓡 3) F z w)) ∧
-        ∀ q ≤ p, ∀ z ∈ (univ : Set SpatialNeckSphere) ×ˢ Icc (-L) L,
+            (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (𝓡 3) F z v)
+            (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (𝓡 3) F z w)) ∧
+        ∀ q ≤ p, ∀ z ∈ (univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Icc (-L) L,
           metricDerivNorm q G (shrinkingCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) T)
             (shrinkingCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) T) z < η := by
   by_contra hcon
@@ -93,18 +91,18 @@ theorem StandardSolution.exists_far_radial_cylinder_close
   have hs1 : s < 1 := lt_of_le_of_lt hsI.2 hΘ
   let cs := shrinkingCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) s
   have hconv' := hconv.change_reference cs
-  let K : Set SpatialNeckCylinder := (univ : Set SpatialNeckSphere) ×ˢ Icc (-L) L
-  let K' : Set SpatialNeckCylinder := (univ : Set SpatialNeckSphere) ×ˢ Icc (-(L + 1)) (L + 1)
-  let u : Set SpatialNeckCylinder := (univ : Set SpatialNeckSphere) ×ˢ Ioo (-(L + 1)) (L + 1)
+  let K : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder := (univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Icc (-L) L
+  let K' : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder := (univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Icc (-(L + 1)) (L + 1)
+  let u : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder := (univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Ioo (-(L + 1)) (L + 1)
   have hK : IsCompact K := isCompact_univ.prod isCompact_Icc
   have hK' : IsCompact K' := isCompact_univ.prod isCompact_Icc
   have hu : IsOpen u := isOpen_univ.prod isOpen_Ioo
   have huK' : u ⊆ K' := prod_mono subset_rfl Ioo_subset_Icc_self
   have hKu : K ⊆ u := prod_mono subset_rfl (Icc_subset_Ioo (by linarith) (by linarith))
   obtain ⟨δ, hδ, hδ1, hδdim, hδbud⟩ :=
-    exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p (half_pos hη)
+    Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p (half_pos hη)
   obtain ⟨n0, hn0⟩ := hconv' K' hK' p δ hδ
-  obtain ⟨B, hB, hBb⟩ := metricDerivNorm_bddOn hK' p (shrinkingCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) 0)
+  obtain ⟨B, hB, hBb⟩ := Convergence.CovariantDerivative.metricDerivNorm_bddOn hK' p (shrinkingCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) 0)
     (shrinkingCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (1 / 2)) cs
   have htend : Tendsto (fun n => t (φ (ψ n))) atTop (𝓝 s) := hlim.comp hψ.tendsto_atTop
   obtain ⟨n1, hn1⟩ := eventually_atTop.mp
@@ -116,7 +114,7 @@ theorem StandardSolution.exists_far_radial_cylinder_close
   have htm : t m < 1 := (ht m).2.trans_lt hΘ
   obtain ⟨q, hq, z, hz, hbig⟩ := hbad m (F n) (G n) U (hFform n) hU hKU hUs hGU
   have hA : ∀ y ∈ u, ∀ j, j ≤ p → metricDerivNorm j (G n) cs cs y ≤ δ := fun y hy j hj =>
-    (derivNorm_le_sup hK' hj _ _ _ (huK' hy)).trans (hn0 n (le_max_left _ _)).le
+    (Convergence.CovariantDerivative.derivNorm_le_sup hK' hj _ _ _ (huK' hy)).trans (hn0 n (le_max_left _ _)).le
   have hdt : |t m - s| < δ / (2 * (B + 1)) := by
     have := hn1 n ((le_max_left _ _).trans (le_max_right _ _))
     rwa [Real.dist_eq] at this
@@ -138,7 +136,7 @@ theorem StandardSolution.exists_far_radial_cylinder_close
         ≤ 2 * (δ / (2 * (B + 1))) * B :=
           mul_le_mul (by linarith) hb hn (by positivity)
       _ ≤ δ := by linarith
-  have hfin := metric_deriv_norm_reference_change_le hu (G n)
+  have hfin := Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le hu (G n)
     (shrinkingCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (t m)) cs p hδ.le hδ1.le hδdim hδbud hA hInf z
     (hKu hz) q hq
   linarith

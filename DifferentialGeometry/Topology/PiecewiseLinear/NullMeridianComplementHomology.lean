@@ -28,7 +28,7 @@ section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   {e : B → X} (c : TwoSidedCollar e)
@@ -96,7 +96,7 @@ theorem exists_open_cover_of_deleted_closed_cover {P Q G : Set X}
       hcover' hmeet' hPcl' hQcl'
   exact ⟨d, hdP, hdQ, hU, hI⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 end
 
@@ -104,7 +104,7 @@ section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {B X : Type} [TopologicalSpace B] [TopologicalSpace X]
   {e : B → X} (c : TwoSidedCollar e)
@@ -185,7 +185,7 @@ theorem exists_integralFirstHomology_sum_of_deleted_collared_cover {P Q G : Set 
   exact (c.complementRestriction hGc hG).exists_integralFirstHomology_sum_of_collared_closed_cover
     hcover' hmeet' hPcl' hQcl' a
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 end
 
@@ -237,7 +237,7 @@ end
 open Set Topology
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear.TorusLinking
+namespace DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -298,7 +298,7 @@ theorem nonempty_solidTorus_homology_equiv_int {S : Set E3}
   let p : D := ⟨0, by simp [D]⟩
   let e : S ≃ₕ C := φ.toHomotopyEquiv.trans
     ((Homeomorph.prodComm D C).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex C (convex_closedBall _ _) p))
+      (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex C (convex_closedBall _ _) p))
   exact ⟨((integralSingularHomologyHomotopyEquiv 1 e).trans
     (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))).toAddEquiv⟩
 
@@ -455,4 +455,4 @@ theorem surjective_firstHomologyInclusion_of_nullhomotopic_meridian
   · exact (hS.bijective_integralSingularHomologyMap_of_interior_subset 1
       subset_rfl interior_subset).2
 
-end DifferentialGeometry.Topology.PiecewiseLinear.TorusLinking
+end DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology

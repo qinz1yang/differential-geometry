@@ -16,17 +16,16 @@ noncomputable section
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 abbrev CylinderBusemannDifferentiability.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev CylinderBusemannDifferentiability.Cyl3 := CylinderBusemannDifferentiability.Sphere3 × ℝ
 abbrev CylinderBusemannDifferentiability.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_differentiable_opposite_busemann_functions_on_cylinder
     (g : SmoothRiemannianMetric CylinderBusemannDifferentiability.ICyl3 CylinderBusemannDifferentiability.Cyl3)
     (hcomplete : RiemannianMetricComplete g)
@@ -53,12 +52,12 @@ theorem exists_differentiable_opposite_busemann_functions_on_cylinder
   let : ConnectedSpace CylinderBusemannDifferentiability.Cyl3 := inferInstance
   obtain ⟨gamma, hsmooth, hgeo, hheight, hline, hplusCont, hminusCont, hsigned, hsum⟩ :=
     exists_opposite_busemann_functions_on_cylinder g hcomplete hRic
-  have hdiff := intrinsic_busemann_mdifferentiable_of_opposite_sum_zero
+  have hdiff := Busemann.Ray.intrinsic_busemann_mdifferentiable_of_opposite_sum_zero
     g hcomplete hRic gamma hline hsum
   exact ⟨gamma, hsmooth, hgeo, hheight, hline, hplusCont, hminusCont,
     hsigned, hsum, hdiff.1, hdiff.2⟩
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 section
 
@@ -69,23 +68,22 @@ open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CylinderBusemannUnitSupport.Sphere3 := Metric.sphere (0 : E3) 1
-abbrev C := CylinderBusemannUnitSupport.Sphere3 × ℝ
-abbrev CylinderBusemannUnitSupport.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+abbrev CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.Sphere3 := Metric.sphere (0 : E3) 1
+abbrev C := CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.Sphere3 × ℝ
+abbrev CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_busemann_unit_upper_supports_on_cylinder
-    (g : SmoothRiemannianMetric CylinderBusemannUnitSupport.CylinderModel C) (hcomplete : RiemannianMetricComplete g)
-    (hRic : ∀ x : C, ∀ v : TangentSpace CylinderBusemannUnitSupport.CylinderModel x, 0 ≤ ricciTensor g x v v) :
+    (g : SmoothRiemannianMetric CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.CylinderModel C) (hcomplete : RiemannianMetricComplete g)
+    (hRic : ∀ x : C, ∀ v : TangentSpace CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.CylinderModel x, 0 ≤ ricciTensor g x v v) :
     ∃ gamma : ℝ → C,
-      ContMDiff 𝓘(ℝ, ℝ) CylinderBusemannUnitSupport.CylinderModel ∞ gamma ∧ IsGeodesic g gamma ∧
+      ContMDiff 𝓘(ℝ, ℝ) CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.CylinderModel ∞ gamma ∧ IsGeodesic g gamma ∧
       (gamma 0).2 = 0 ∧
       (∀ s t : ℝ, riemannianEDistOf g (gamma s) (gamma t) = ENNReal.ofReal |s - t|) ∧
       let bplus : C → ℝ := fun y ↦ ⨅ t : ℝ,
@@ -97,8 +95,8 @@ theorem exists_busemann_unit_upper_supports_on_cylinder
       ∀ x : C, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ (phiPlus phiMinus : C → ℝ) (U : Set C),
           IsOpen U ∧ x ∈ U ∧
-          ContMDiffOn CylinderBusemannUnitSupport.CylinderModel 𝓘(ℝ, ℝ) ∞ phiPlus U ∧
-          ContMDiffOn CylinderBusemannUnitSupport.CylinderModel 𝓘(ℝ, ℝ) ∞ phiMinus U ∧
+          ContMDiffOn CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.CylinderModel 𝓘(ℝ, ℝ) ∞ phiPlus U ∧
+          ContMDiffOn CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.CylinderModel 𝓘(ℝ, ℝ) ∞ phiMinus U ∧
           phiPlus x = bplus x ∧ phiMinus x = bminus x ∧
           (∀ y ∈ U, bplus y ≤ phiPlus y) ∧
           (∀ y ∈ U, bminus y ≤ phiMinus y) ∧
@@ -110,7 +108,7 @@ theorem exists_busemann_unit_upper_supports_on_cylinder
     apply isConnected_sphere _ _ (by norm_num)
     rw [← Module.finrank_eq_rank]
     norm_num
-  let : ConnectedSpace CylinderBusemannUnitSupport.Sphere3 := Subtype.connectedSpace hsphereConnected
+  let : ConnectedSpace CylinderBusemannDifferentiability.CylinderBusemannUnitSupport.Sphere3 := Subtype.connectedSpace hsphereConnected
   let : ConnectedSpace C := inferInstance
   obtain ⟨gamma, hsmooth, hgeo, hzero, hline, hdata⟩ :=
     exists_busemann_functions_on_cylinder g hcomplete
@@ -123,17 +121,17 @@ theorem exists_busemann_unit_upper_supports_on_cylinder
   refine ⟨gamma, hsmooth, hgeo, hzero, hline, hp, hm, hsigned, ?_⟩
   intro x epsilon hepsilon
   obtain ⟨phiPlus, Uplus, hpOpen, hpMem, hpSmooth, hpEq, hpUpper, hpLap, hpUnit⟩ :=
-    busemannFunction_exists_smooth_unit_upper_support g hcomplete hRic
+    Busemann.Ray.busemannFunction_exists_smooth_unit_upper_support g hcomplete hRic
       gamma hline x epsilon hepsilon
   obtain ⟨phiMinus, Uminus, hmOpen, hmMem, hmSmooth, hmEq, hmUpper, hmLap, hmUnit⟩ :=
-    busemannFunction_exists_smooth_unit_upper_support g hcomplete hRic
+    Busemann.Ray.busemannFunction_exists_smooth_unit_upper_support g hcomplete hRic
       (fun t : ℝ ↦ gamma (-t)) hreverse x epsilon hepsilon
   exact ⟨phiPlus, phiMinus, Uplus ∩ Uminus, hpOpen.inter hmOpen, ⟨hpMem, hmMem⟩,
     hpSmooth.mono inter_subset_left, hmSmooth.mono inter_subset_right,
     hpEq, hmEq, (fun y hy ↦ hpUpper y hy.1), (fun y hy ↦ hmUpper y hy.2),
     hpLap, hmLap, hpUnit, hmUnit⟩
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 end
 
@@ -146,38 +144,37 @@ noncomputable section
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-namespace DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Geodesic.Equation
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
-abbrev CylinderCalibratedRay.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-abbrev CylinderCalibratedRay.Cyl3 := CylinderCalibratedRay.Sphere3 × ℝ
-abbrev CylinderCalibratedRay.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
+abbrev CylinderBusemannDifferentiability.CylinderCalibratedRay.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev CylinderBusemannDifferentiability.CylinderCalibratedRay.Cyl3 := CylinderCalibratedRay.Sphere3 × ℝ
+abbrev CylinderBusemannDifferentiability.CylinderCalibratedRay.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_line_and_calibrated_rays_on_cylinder
-    (g : SmoothRiemannianMetric CylinderCalibratedRay.ICyl3 CylinderCalibratedRay.Cyl3) (hcomplete : RiemannianMetricComplete g) :
-    ∃ gamma : ℝ → CylinderCalibratedRay.Cyl3,
-      ContMDiff 𝓘(ℝ, ℝ) CylinderCalibratedRay.ICyl3 ∞ gamma ∧ IsGeodesic g gamma ∧ (gamma 0).2 = 0 ∧
+    (g : SmoothRiemannianMetric CylinderBusemannDifferentiability.CylinderCalibratedRay.ICyl3 CylinderBusemannDifferentiability.CylinderCalibratedRay.Cyl3) (hcomplete : RiemannianMetricComplete g) :
+    ∃ gamma : ℝ → CylinderBusemannDifferentiability.CylinderCalibratedRay.Cyl3,
+      ContMDiff 𝓘(ℝ, ℝ) CylinderBusemannDifferentiability.CylinderCalibratedRay.ICyl3 ∞ gamma ∧ IsGeodesic g gamma ∧ (gamma 0).2 = 0 ∧
       (∀ s t : ℝ, riemannianEDistOf g (gamma s) (gamma t) = ENNReal.ofReal |s - t|) ∧
-      ∀ x : CylinderCalibratedRay.Cyl3, ∃ sigma : ℝ → CylinderCalibratedRay.Cyl3,
-        ContMDiff 𝓘(ℝ, ℝ) CylinderCalibratedRay.ICyl3 ∞ sigma ∧ IsGeodesic g sigma ∧ sigma 0 = x ∧
+      ∀ x : CylinderBusemannDifferentiability.CylinderCalibratedRay.Cyl3, ∃ sigma : ℝ → CylinderBusemannDifferentiability.CylinderCalibratedRay.Cyl3,
+        ContMDiff 𝓘(ℝ, ℝ) CylinderBusemannDifferentiability.CylinderCalibratedRay.ICyl3 ∞ sigma ∧ IsGeodesic g sigma ∧ sigma 0 = x ∧
         (∀ s : ℝ, 0 ≤ s → ∀ t : ℝ, 0 ≤ t →
           riemannianEDistOf g (sigma s) (sigma t) = ENNReal.ofReal |s - t|) ∧
-        let bplus : CylinderCalibratedRay.Cyl3 → ℝ := fun y ↦ ⨅ t : ℝ, (riemannianEDistOf g y (gamma t)).toReal - t
+        let bplus : CylinderBusemannDifferentiability.CylinderCalibratedRay.Cyl3 → ℝ := fun y ↦ ⨅ t : ℝ, (riemannianEDistOf g y (gamma t)).toReal - t
         ∀ s : ℝ, 0 ≤ s → bplus (sigma s) = bplus x - s := by
   have hsphereConnected : IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
     apply isConnected_sphere _ _ (by norm_num)
     rw [← Module.finrank_eq_rank]
     norm_num
-  let : ConnectedSpace CylinderCalibratedRay.Sphere3 := Subtype.connectedSpace hsphereConnected
-  let : ConnectedSpace CylinderCalibratedRay.Cyl3 := inferInstance
+  let : ConnectedSpace CylinderBusemannDifferentiability.CylinderCalibratedRay.Sphere3 := Subtype.connectedSpace hsphereConnected
+  let : ConnectedSpace CylinderBusemannDifferentiability.CylinderCalibratedRay.Cyl3 := inferInstance
   obtain ⟨gamma, hsmooth, hgeo, hzero, hline⟩ := exists_minimizing_line_on_cylinder g hcomplete
   exact ⟨gamma, hsmooth, hgeo, hzero, hline,
-    fun x ↦ exists_calibrated_ray_of_complete_metric g hcomplete gamma hline x⟩
+    fun x ↦ Busemann.Ray.CalibratedRay.exists_calibrated_ray_of_complete_metric g hcomplete gamma hline x⟩
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder
 
 end
 

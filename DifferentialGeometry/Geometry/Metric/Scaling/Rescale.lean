@@ -132,7 +132,7 @@ theorem infDist_rescale {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c) (
 
 end Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 
 universe u
 
@@ -145,7 +145,7 @@ theorem rescale_inv_ball (m : MetricSpace M) {c : ℝ} (hc : 0 < c) (p : M) (R :
   change c⁻¹ * @dist M m.toDist x p < R ↔ @dist M m.toDist x p < R * c
   rw [inv_mul_lt_iff₀ hc, mul_comm]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Scaling
 
 namespace DifferentialGeometry.Geometry
 

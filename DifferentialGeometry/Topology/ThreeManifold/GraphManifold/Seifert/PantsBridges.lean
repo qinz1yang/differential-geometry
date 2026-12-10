@@ -56,7 +56,7 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
 
 def bridgeSigma (t : ℝ) : ℝ := 1 / 2 + 2 / (1 + 4 * t ^ 2)
 
@@ -268,4 +268,4 @@ theorem bridgeRe2_lt (x y : ℝ) : bridgeRe2 x y < 3 / 2 := by
   have h4 := half_lt_bridgeSigma (heightOne x y)
   nlinarith
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges

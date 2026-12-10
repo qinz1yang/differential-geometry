@@ -8,17 +8,16 @@ public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -94,15 +93,15 @@ lemma gFrame_adjoint_parseval_le
     _ ≤ Kw * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right hWsq_le (sq_nonneg _)
 
 def embedRS (x : M) (s : ℕ) (A0 : Tensor0SSpace s I x) : TensorRSSpace 0 s I x :=
-  ContinuousLinearMap.smulRight (Tensor0SBundle.tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) x) A0
+  ContinuousLinearMap.smulRight (Coordinates.tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) x) A0
 
 lemma embedRS_unitZeroSec_apply (x : M) (s : ℕ) (A0 : Tensor0SSpace s I x) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from embedRS (I := I) (M := M) x s A0)
-      (unitZeroSec (I := I) (M := M) x) = A0 := by
+      (TensorRS.unitZeroSec (I := I) (M := M) x) = A0 := by
   rw [embedRS, ContinuousLinearMap.smulRight_apply]
-  have he : Tensor0SBundle.tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) x
-      (unitZeroSec (I := I) (M := M) x) = (1 : ℝ) := by
-    rw [Tensor0SSpace.evalScalar_apply, unitZeroSec_apply]
+  have he : Coordinates.tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) x
+      (TensorRS.unitZeroSec (I := I) (M := M) x) = (1 : ℝ) := by
+    rw [Tensor0SSpace.evalScalar_apply, TensorRS.unitZeroSec_apply]
     rfl
   rw [he, one_smul]
 
@@ -111,19 +110,19 @@ lemma toModel_tensorSlotSubstCLM_apply (s : ℕ) (x : M) (k : Fin s)
     (W : TangentSpace I x →L[ℝ] TangentSpace I x)
     (A0 : Tensor0SSpace s I x) (m : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
-      (tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) A0) m =
+      (SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) A0) m =
       Tensor0SSpace.eval A0 (Function.update m k (W (m k))) := by
-  have hupd : (fun i => tangentSlotCLM (I := I) s k W i (m i)) =
+  have hupd : (fun i => SlotSubstitution.tangentSlotCLM (I := I) s k W i (m i)) =
       Function.update m k (W (m k)) := by
     funext i
     by_cases h : i = k
     · subst h; rw [tangentSlotCLM_self, Function.update_self]
     · rw [tangentSlotCLM_other (I := I) s k W h, ContinuousLinearMap.id_apply,
         Function.update_of_ne h]
-  have happ := tensorSlotSubstCLM_apply (I := I) s x (tangentSlotCLM (I := I) s k W) A0 m
+  have happ := tensorSlotSubstCLM_apply (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) A0 m
   rw [hupd] at happ
   change (show ContinuousMultilinearMap ℝ (fun _ : Fin s => TangentSpace I x) ℝ from
-      tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) A0) m = _
+      SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) A0) m = _
   with_unfolding_all exact happ
 
 lemma fiberNormSqComponent_embedRS
@@ -135,17 +134,17 @@ lemma fiberNormSqComponent_embedRS
   have hscal : (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 0 x).symm
         ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
           (fun k => g.inner x (e (K₀ k)))) =
-      unitZeroSec (I := I) (M := M) x := by
+      TensorRS.unitZeroSec (I := I) (M := M) x := by
     apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 0 x).injective
-    rw [ContinuousLinearEquiv.apply_symm_apply, unitZeroSec_apply]
+    rw [ContinuousLinearEquiv.apply_symm_apply, TensorRS.unitZeroSec_apply]
     apply ContinuousMultilinearMap.ext
     intro m
     rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
       ContinuousMultilinearMap.mkPiAlgebra_apply]
     change (∏ _i : Fin 0, (1 : ℝ)) = Tensor0SSpace.toModel
-      (unitZeroSec (I := I) (M := M) x)
+      (TensorRS.unitZeroSec (I := I) (M := M) x)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i))
-    rw [unitZeroSec_apply, Tensor0SSpace.toModel_ofModel,
+    rw [TensorRS.unitZeroSec_apply, Tensor0SSpace.toModel_ofModel,
       ContinuousMultilinearMap.constOfIsEmpty_apply]
     simp
   rw [hscal, embedRS_unitZeroSec_apply]
@@ -277,14 +276,14 @@ private lemma toModel_slotSub_apply (x : M) (s : ℕ)
     (A0 : Tensor0SSpace s I x) (W : TangentSpace I x →L[ℝ] TangentSpace I x)
     {n : ℕ} (e : Fin n → TangentSpace I x) (J : Fin s → Fin n) :
     Tensor0SSpace.eval
-      (- ∑ k : Fin s, tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) A0)
+      (- ∑ k : Fin s, SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) A0)
       (fun i => e (J i)) =
     - ∑ k : Fin s, Tensor0SSpace.eval A0
       (Function.update (fun i => e (J i)) k (W (e (J k)))) := by
   rw [Tensor0SSpace.eval_neg]
   change -(Tensor0SSpace.eval
-      (∑ k : Fin s, tensorSlotSubstCLM (I := I) s x
-        (tangentSlotCLM (I := I) s k W) A0) (fun i => e (J i))) = _
+      (∑ k : Fin s, SlotSubstitution.tensorSlotSubstCLM (I := I) s x
+        (SlotSubstitution.tangentSlotCLM (I := I) s k W) A0) (fun i => e (J i))) = _
   rw [Tensor0SSpace.eval_sum]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -296,17 +295,17 @@ theorem riemannianFiberNormSq_slotSub_le
     (hW : ∀ u : TangentSpace I x, g.inner x (W u) (W u) ≤ Kw * g.inner x u u) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
         (embedRS (I := I) (M := M) x s
-          (- ∑ k : Fin s, tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) A0)) ≤
+          (- ∑ k : Fin s, SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) A0)) ≤
       (s ^ 2 * Kw) * riemannianFiberNormSq (I := I) (M := M) g 0 s x
         (embedRS (I := I) (M := M) x s A0) := by
   classical
   obtain ⟨n, e, _bse, hn, _hbse, horth, hpars, hexpand, hreprS⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
+    OrthonormalFrame.exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
   set K₀ : Fin 0 → Fin n := fun k => k.elim0 with hK₀
-  set Q := - ∑ k : Fin s, tensorSlotSubstCLM (I := I) s x (tangentSlotCLM (I := I) s k W) A0 with hQ
-  rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
+  set Q := - ∑ k : Fin s, SlotSubstitution.tensorSlotSubstCLM (I := I) s x (SlotSubstitution.tangentSlotCLM (I := I) s k W) A0 with hQ
+  rw [OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
     (embedRS (I := I) (M := M) x s Q) K₀]
-  rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
+  rw [OrthonormalFrame.riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
     (embedRS (I := I) (M := M) x s A0) K₀]
   have hcompQ : ∀ J : Fin s → Fin n,
       fiberNormSqComponent (I := I) (M := M) g x 0 s (embedRS (I := I) (M := M) x s Q) n e K₀ J =
@@ -349,5 +348,5 @@ theorem riemannianFiberNormSq_slotSub_le
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm

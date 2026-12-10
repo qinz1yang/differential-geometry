@@ -38,7 +38,7 @@ public section
 
 section BoundedCurvatureAtDistanceAfterEventPullbackSource
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 set_option autoImplicit false
 
@@ -48,7 +48,8 @@ open Set Filter Manifold TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -99,15 +100,15 @@ theorem eventually_backwardSurvivor_scalar_close_and_edist_le (H : ObservedHisto
       exact MetricCutCapEvent.RegularCrossing.scalar_eq E (p := T x) hcr
     rw [← hc]
     exact hσ (T x) (hTK x)
-  · have hquad : ∀ (w : U) (v : TangentSpace ThreeModel w),
+  · have hquad : ∀ (w : U) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel w),
         ((E.incoming.flow.metric σ).restrictOpen E.incoming.terminalRegularOpen).inner (T w)
-            (mfderiv ThreeModel ThreeModel T w v) (mfderiv ThreeModel ThreeModel T w v) ≤
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel T w v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel T w v) ≤
           2 * ((H.initialMetric j.succ).restrictOpen U).inner w v v := by
       intro w v
       have hn := hb0 σ hσd (T w) (hTK w)
       have hb := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le E.terminal.metric
         ((E.incoming.flow.metric σ).restrictOpen E.incoming.terminalRegularOpen) (T w)
-        hn.le (mfderiv ThreeModel ThreeModel T w v)).2
+        hn.le (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel T w v)).2
       have hm := H.backwardSurvivorMap_metric_crossing j.castSucc j.succ hle j le_rfl le_rfl w v v
       rw [hΨ, mfderiv_subtype_val_apply] at hm
       change _ ≤ 2 * (H.initialMetric j.succ).inner w.val v v
@@ -121,13 +122,13 @@ theorem eventually_backwardSurvivor_scalar_close_and_edist_le (H : ObservedHisto
     exact (riemannianEDistOf_le_restrictOpen (E.incoming.flow.metric σ)
       E.incoming.terminalRegularOpen (T x) (T z)).trans h1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 end BoundedCurvatureAtDistanceAfterEventPullbackSource
 
 section BoundedCurvatureAtDistanceSliceSource
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -171,7 +172,7 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap)
     (hnot : ¬ H.CapWindowPoint records k (pc 0) t Dcap θcap) :
@@ -261,7 +262,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
         (pp k) (δ k), (G.closedPrefix t ht hts).flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
@@ -359,11 +360,11 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
 
 end RetainedCoreHistory
 
-theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : OrientedThreeStage.{u}}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)
     (hgradient : ∀ y, ∀ t ∈ Ioo a T, q < A.flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
             Real.sqrt ((A.flow.metric t).inner y v v))
     (y z : P.Carrier) {r : ℝ}
@@ -382,7 +383,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : OrientedThreeStag
         ≤ 2 * r + 2 * (localPropagationRadius Cgrad /
           (2 * Real.sqrt (2 * max q (A.flow.scalar T y)))) := by
   let f : P.Carrier → ℝ := fun x => A.flow.scalar T x
-  have hf : ContMDiff ThreeModel 𝓘(ℝ, ℝ) 1 f :=
+  have hf : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) 1 f :=
     (scalarSmoothOfSolution A.flow T).of_le (by decide)
   have hcont : Continuous f := hf.continuous
   have hsub : IsCompact {x : P.Carrier | f x ≤ q} :=
@@ -426,8 +427,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -442,10 +443,10 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem isCompact_riemannianClosedBallOf_endpoint_of_traces {P : OrientedThreeStage.{u}}
+private theorem isCompact_riemannianClosedBallOf_endpoint_of_traces {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {a b : ℝ}
     (A : P.ClosedSlab a b)
-    (g : SmoothRiemannianMetric ThreeModel
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
     (p : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (r : ℝ) :
     IsCompact (riemannianClosedBallOf g p r) := by
@@ -456,7 +457,7 @@ private theorem isCompact_riemannianClosedBallOf_endpoint_of_traces {P : Oriente
       change IsCompact (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
       rw [hU]
       exact isCompact_univ)
-  exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p)
+  exact (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g p)
     continuous_const).isCompact
 
 theorem RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
@@ -469,7 +470,7 @@ theorem RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness_of_tra
     (hQ₂y : ∀ m, Q₂ m = (A m).flow.scalar (time m) (y m).val)
     {eps C1 C2 : ℝ} (hC2 : 1 ≤ C2)
     (hW : ∀ m z, q m < (A m).flow.scalar (time m) z →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A m).flow.metric (time m)) eps C1 C2 z,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A m).flow.metric (time m)) eps C1 C2 z,
         W.capTubeHasNeckChart eps)
     (hqy : ∀ᶠ m in atTop, q m < (A m).flow.scalar (time m) (y m).val)
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -541,7 +542,7 @@ theorem RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness_of_tra
       have hLz : metricScalarAt
           ((A m).endpointTerminalLimitMetric ((H m).stage (Fin.last (H m).eventCount))).metric z =
           (A m).flow.scalar (time m) z.val :=
-        metricScalarAt_restrictOpen _ _ _
+        RicciRestriction.metricScalarAt_restrictOpen _ _ _
       rw [hLz]
       have : (A m).flow.scalar (time m) z.val ≤ C2 * Q₂ m := by
         rw [hQ₂y]
@@ -586,15 +587,15 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_trace_cha
       ∀ (y : (B.toHistory.stageAt tm).Carrier) (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
-    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
@@ -602,8 +603,8 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_trace_cha
               (zero_lt_one.trans_le (hQ i))
               ((A i).endpointTerminalLimitMetric
                 ((H i).stage (Fin.last (H i).eventCount))).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (W : TopologicalSpace.Opens Pl.M) (xW : ℕ → W) {R₀ : ℝ} (hR₀ : 0 < R₀)
     (hQW : ∀ n, 2 ≤ metricScalarAt Pl.metric (xW n : Pl.M))
@@ -622,15 +623,15 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_trace_cha
           (Fin.le_last first) z)) :
     ∃ (j : ℕ → ℕ) (_ : StrictMono j) (A₂ : ℕ → ℝ) (hA₂ : ∀ n, 0 < A₂ n),
       Tendsto (fun n => A₂ n / metricScalarAt Pl.metric (xW (j n) : Pl.M)) atTop (𝓝 1) ∧
-      ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (V : TopologicalSpace.Opens P₂.M)
+      ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (V : TopologicalSpace.Opens P₂.M)
         (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
-        (g : ℝ → SmoothRiemannianMetric ThreeModel V),
+        (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
         g 0 = P₂.metric.restrictOpen V ∧
-        IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
+        IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
         (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
-          algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
+          algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)) ∧
         metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-        ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V W ∞,
+        ∃ C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel V W ∞,
           (∀ n, C n ⟨P₂.basepoint, hp⟩ = xW (j n)) ∧
           ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r) ∧
           (∀ᶠ n in atTop, riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r ⊆ (C n).source ∧
@@ -647,9 +648,9 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_trace_cha
   have hQpos : ∀ i, 0 < Q i := fun i => zero_lt_one.trans_le (hQ i)
   have hLscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (L i).metric y = (A i).flow.scalar (time i) y.val :=
-    metricScalarAt_restrictOpen _ _ _
+    RicciRestriction.metricScalarAt_restrictOpen _ _ _
   obtain ⟨k, hk, hqk, hratio, hcmp⟩ :=
-    CheegerGromovCompactness.exists_scalar_rescaled_source_comparison _ f Pl F M hcanonical W xW
+    Convergence.exists_scalar_rescaled_source_comparison _ f Pl F M hcanonical W xW
       hR₀ hQW hcompactW
   let y : ∀ m, (G (f (k m))).terminalRegularOpen := fun m =>
     F.partialDiffeomorph (k m) (xW m : Pl.M)
@@ -702,7 +703,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_trace_cha
     have h1 : σ i * Real.sqrt ((A i).flow.scalar (time i) (x i).val) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) (Real.sqrt_nonneg _)
     linarith only [h1, hσQ i, hσ₀]
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeModel) W ⟨xW 0⟩
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) W ⟨xW 0⟩
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
     (Pl.metric.restrictOpen W)
@@ -720,14 +721,14 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_trace_cha
     rw [hHeq m]
     exact (hcmp m).2.2.2.1
   have hBconv : ∀ eta : ℝ, 0 < eta → ∀ᶠ m in atTop,
-      ∀ z ∈ riemannianClosedBallOf (Gcmp m) (xW m) R₀, ∀ v : TangentSpace ThreeModel z,
+      ∀ z ∈ riemannianClosedBallOf (Gcmp m) (xW m) R₀, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (1 - eta) * (Gcmp m).inner z v v ≤
           (scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m)) (L (f (k m))).metric).inner
-            (Fcmp m z) (mfderiv ThreeModel ThreeModel (Fcmp m) z v)
-            (mfderiv ThreeModel ThreeModel (Fcmp m) z v) ∧
+            (Fcmp m z) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fcmp m) z v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fcmp m) z v) ∧
         (scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m)) (L (f (k m))).metric).inner
-            (Fcmp m z) (mfderiv ThreeModel ThreeModel (Fcmp m) z v)
-            (mfderiv ThreeModel ThreeModel (Fcmp m) z v) ≤ (1 + eta) * (Gcmp m).inner z v v := by
+            (Fcmp m z) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fcmp m) z v)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fcmp m) z v) ≤ (1 + eta) * (Gcmp m).inner z v v := by
     intro eta heta
     have hlim : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 2)) atTop (𝓝 0) :=
       tendsto_const_nhds.div_atTop
@@ -790,15 +791,15 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_eventual_
       ∀ (y : (B.toHistory.stageAt tm).Carrier) (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
-    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
@@ -806,8 +807,8 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_eventual_
               (zero_lt_one.trans_le (hQ i))
               ((A i).endpointTerminalLimitMetric
                 ((H i).stage (Fin.last (H i).eventCount))).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (W : TopologicalSpace.Opens Pl.M) (xW : ℕ → W) {R₀ : ℝ} (hR₀ : 0 < R₀)
     (hQW : ∀ n, 2 ≤ metricScalarAt Pl.metric (xW n : Pl.M))
@@ -826,15 +827,15 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_eventual_
           (Fin.le_last first) z)) :
     ∃ (j : ℕ → ℕ) (_ : StrictMono j) (A₂ : ℕ → ℝ) (hA₂ : ∀ n, 0 < A₂ n),
       Tendsto (fun n => A₂ n / metricScalarAt Pl.metric (xW (j n) : Pl.M)) atTop (𝓝 1) ∧
-      ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (V : TopologicalSpace.Opens P₂.M)
+      ∃ (P₂ : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (V : TopologicalSpace.Opens P₂.M)
         (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
-        (g : ℝ → SmoothRiemannianMetric ThreeModel V),
+        (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V),
         g 0 = P₂.metric.restrictOpen V ∧
-        IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
+        IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
         (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
-          algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
+          algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)) ∧
         metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-        ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V W ∞,
+        ∃ C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel V W ∞,
           (∀ n, C n ⟨P₂.basepoint, hp⟩ = xW (j n)) ∧
           ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r) ∧
           (∀ᶠ n in atTop, riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r ⊆ (C n).source ∧
@@ -902,15 +903,15 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains
       ∀ (y : (B.toHistory.stageAt tm).Carrier) (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
-    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             basepoint := x i
@@ -918,8 +919,8 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains
               (zero_lt_one.trans_le (hQ i))
               ((A i).endpointTerminalLimitMetric
                 ((H i).stage (Fin.last (H i).eventCount))).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (W : TopologicalSpace.Opens Pl.M) (hWc : PathConnectedSpace W) :
     let _ : PathConnectedSpace W := hWc
@@ -950,7 +951,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains
   let _ : PathConnectedSpace W := instPath
   let _ : PseudoMetricSpace W := instPseudo
   let _ : MetricSpace W := instMetric
-  let _ : IsManifold ThreeModel 1 Pl.M := inferInstance
+  let _ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 Pl.M := inferInstance
   intro qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace c hc hlower hupper
   obtain ⟨B, hB⟩ := hupper
   have hd0 : Tendsto (fun n => dist (xW n : UniformSpace.Completion W) qW) atTop (𝓝 0) :=
@@ -1015,15 +1016,15 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains
       hθ₂ (fun m => htrace (m + N))
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
-  let _ : IsManifold ThreeModel 1 V := inferInstance
+  let _ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 V := inferInstance
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-  let S : SolutionFamily (I := ThreeModel) (M := V) := { metric := g }
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel V.isOpen)
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V) := { metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-      (g t) z (by simp [ThreeSpace])).mp (hnonneg t ht z) v w
-    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
+      (g t) z (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])).mp (hnonneg t ht z) v w
+    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) v w w v := by
       funext i
       fin_cases i <;> rfl
     simpa only [S, zero_mul, metricRm04StandardAt_apply, hslots] using h
@@ -1035,7 +1036,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains
   let p : V := ⟨P₂.basepoint, hp⟩
   have hscalar0 : metricScalarAt (S.metric 0) p ≠ 0 := by
     change metricScalarAt (g 0) p ≠ 0
-    rw [hgb, metricScalarAt_restrictOpen, hbase₂]
+    rw [hgb, RicciRestriction.metricScalarAt_restrictOpen, hbase₂]
     norm_num
   have hRj : Tendsto (fun n => metricScalarAt Pl.metric (xW' (j n) : Pl.M)) atTop atTop :=
     hQW'.comp hj.tendsto_atTop
@@ -1122,11 +1123,11 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains
     rw [hdistH, hdistP] at h
     exact h
 
-private theorem endpoint_scalar_eq_limit {P : OrientedThreeStage.{u}} {a s : ℝ}
+private theorem endpoint_scalar_eq_limit {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
+  RicciRestriction.metricScalarAt_restrictOpen _ _ _
 
 theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -1148,8 +1149,8 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2) →
     (∀ i y, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      q i < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
+      q i < (G i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (G i).flow t y v| ≤
           Cgrad * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
             Real.sqrt (((G i).flow.metric t).inner y v v)) →
     ∀ (x : ∀ i, (G i).terminalRegularOpen) (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val),
@@ -1185,12 +1186,12 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
       ∀ (y : (B.toHistory.stageAt tm).Carrier) (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
               (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b)) →
     ∃ (rho : ℝ), 0 < rho ∧ ∃ (ind : ℕ → ℕ), StrictMono ind ∧
       ∃ z : ∀ i, (G (ind i)).terminalRegularOpen,
-      let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+      let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
         { obj := fun i =>
             { M := (G (ind i)).terminalRegularOpen
               basepoint := x (ind i)
@@ -1198,12 +1199,12 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
                 (zero_lt_one.trans_le (hQ (ind i))) (L (ind i)).metric } };
       ∃ (f : ℕ → ℕ), StrictMono f ∧
         ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < rho) ∧ Tendsto r atTop (𝓝 rho) ∧
-        ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (F : PointedRiemannianConvergenceMaps X.connectedComponent P f),
-          let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint;
+        ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (F : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent P f),
+          let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint;
           let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i);
           let F' := F.liftTargetOpen U hp;
-          ∃ M : MetricConvergenceData F',
+          ∃ M : Convergence.MetricConvergenceData F',
             metricScalarAt P.metric P.basepoint = 1 ∧
             (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F' n) ∧
             (∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho) ∧
@@ -1212,14 +1213,14 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
             (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint (r n) ⊆
               F'.target n) ∧
             (∀ eps : ℝ, 0 < eps → ∀ᶠ n in atTop, ∀ y ∈ F'.source n,
-              ∀ v : TangentSpace ThreeModel y,
+              ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
               (1 - eps) * P.metric.inner y v v ≤
                   (X.obj (f n)).metric.inner (F'.map n y)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v)
-                    (mfderiv ThreeModel ThreeModel (F'.map n) y v) ∧
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v)
+                    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ∧
                 (X.obj (f n)).metric.inner (F'.map n y)
-                  (mfderiv ThreeModel ThreeModel (F'.map n) y v)
-                  (mfderiv ThreeModel ThreeModel (F'.map n) y v) ≤
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F'.map n) y v) ≤
                     (1 + eps) * P.metric.inner y v v) ∧
             (∀ n, riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n)) ≠ ⊤) ∧
             Tendsto (fun n => (riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint
@@ -1320,7 +1321,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
   refine ⟨rho, hrho, ind, hind, z, ?_⟩
   dsimp only
   have hconv :=
-    ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces
+    EventData.ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces
       Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
       (fun i => time (ind i)) (fun i => G (ind i)) (fun i => L (ind i))
       (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
@@ -1338,7 +1339,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv
   have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric

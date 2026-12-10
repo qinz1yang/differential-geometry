@@ -19,7 +19,6 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Set Filter
 open scoped Topology
 
@@ -27,7 +26,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem tower_time_le {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tower_time_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ) (i : Fin (F.tower.history n).eventCount) :
     (F.tower.history n).toHistory.time i.succ ≤ (n : ℝ) := by
   have h := (F.tower.history n).toHistory.time_le_horizon_at i.succ
@@ -53,7 +52,7 @@ theorem diagonal_scale (p : ℕ → CutoffParameters)
   rw [hu'.1, hu'.2.1, h2u'.2.1]
   exact hscale _ u hu h2u
 
-theorem hflow_of_obs {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hflow_of_obs {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (old : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
@@ -76,7 +75,7 @@ theorem hflow_of_obs {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
@@ -117,7 +116,7 @@ theorem hflow_of_obs {P : OrientedThreeStage.{u}} {g : P.Metric}
     hP6⟩
 
 theorem exists_surgery_with_decaying_accuracy_of_observations
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (old : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
@@ -140,7 +139,7 @@ theorem exists_surgery_with_decaying_accuracy_of_observations
       ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε)

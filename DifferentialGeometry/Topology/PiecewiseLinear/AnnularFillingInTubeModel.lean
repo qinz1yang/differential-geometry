@@ -52,8 +52,8 @@ theorem IsPLHomeomorphInto.carriesFundamentalGroupOnto_of_image_of_subset
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {P C : Set (EuclideanSpace ℝ (Fin 3))} {u : EuclideanSpace ℝ (Fin 3) → M}
     (hu : IsPLHomeomorphInto 3 u P) (hP : IsCompact P) (hCP : C ⊆ P)
-    (hgen : CarriesFundamentalGroupOnto (u '' C) (u '' P)) :
-    CarriesFundamentalGroupOnto C P := by
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (u '' C) (u '' P)) :
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto C P := by
   have hg := hu.isPLOn_inverse hu.injOn.leftInvOn_invFunOn
   have hginj : InjOn (Function.invFunOn u P) (u '' P) := by
     intro x hx y hy hxy
@@ -96,8 +96,8 @@ theorem annular_filling_boundary_carries_generators
     (R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite R.faces]
     (hRP : R.space ⊆ P) (hT : IsPLTorus (frontier R.space))
     (hfront : u '' frontier R.space = D ∪ F) (hRT : u '' R.space ⊆ Tp e) :
-    CarriesFundamentalGroupOnto (u '' frontier R.space) (Tp e) ∧
-      CarriesFundamentalGroupOnto (u '' frontier R.space) (Sp e) := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (u '' frontier R.space) (Tp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (u '' frontier R.space) (Sp e) := by
   have hclosed := (isPolyhedron_space R).isClosed
   have hFT : u '' frontier R.space ⊆ Tp e := (image_mono hclosed.frontier_subset).trans hRT
   have hJF : Pg e i ⊆ u '' frontier R.space := by
@@ -145,7 +145,7 @@ theorem exists_empty_annular_filling_in_tube_model
       (∀ x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3), f (x, 0) = f (x, 1)) ∧
       R.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 3 R ∧
       R.space ⊆ interior S.space ∧ IsPLTorus (frontier R.space) ∧
-      CarriesFundamentalGroupOnto (frontier R.space) S.space ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (frontier R.space) S.space ∧
       u '' frontier R.space = D ∪ F ∧ u '' R.space ⊆ Tp e ∧
       G (ends e).1 '' CpBd (ends e).1 ∩ u '' R.space = F ∧
       G (ends e).2 '' CpBd (ends e).2 ∩ u '' R.space = D ∧

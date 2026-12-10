@@ -131,7 +131,7 @@ theorem hasDerivAt_geodesicFlow_chart
     (ht : (p, t) ∈ g.geodesicFlowDomain) (q : TangentBundle I M)
     (hq : (g.geodesicFlow p t).proj ∈ (chartAt H q.proj).source) :
     HasDerivAt (fun s => extChartAt I.tangent q (g.geodesicFlow p s))
-      (DifferentialGeometry.MetricKoszul.metricSpray
+      (DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.metricSpray
         (fun x => (by exact g.inner ((extChartAt I q.proj).symm x) :
           E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E) (E'' := E) (F'' := E)
           (by exact mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E)

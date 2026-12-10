@@ -16,8 +16,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 universe u uE uH
 
@@ -28,12 +27,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lGrad_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {t0 t1 : Real} (hK : Set.Icc t0 t1 ⊆ D.regular) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ t, t ∈ Set.Icc t0 t1 → ∀ x (v : TangentSpace I x),
@@ -48,12 +47,12 @@ theorem lGrad_bound
       ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
         (modelWithCornersSelf Real Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
         (D.regular ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     let e := trivializationAt E (TangentSpace I : M → Type _) x₀
-    let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+    let b := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
     let frame : Fin (Module.finrank Real E) →
         (x : M) → TangentSpace I x := e.localFrame b
     have hframe : IsLocalFrameOn I E ∞ frame e.baseSet := by
@@ -62,19 +61,19 @@ theorem lGrad_bound
     refine hcomp.congr ?_
     intro p hp
     have hframe_eq (k : Fin (Module.finrank Real E)) :
-        frame k p.2 = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k p.2 := by
+        frame k p.2 = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k p.2 := by
       dsimp only [frame]
       rw [e.localFrame_apply_of_mem_baseSet b hp.2]
       change (e.linearEquivAt Real p.2 hp.2).symm (b k) =
-        e.symmL Real p.2 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+        e.symmL Real p.2 ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       dsimp only [b]
       rw [e.linearEquivAt_symm_apply, e.symmL_apply hp.2]
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     rw [hframe_eq i, hframe_eq j]
   have hq : ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) ∞
       q (D.regular ×ˢ (Set.univ : Set M)) := by
-    simpa only [q, SolutionFamily.family_metric] using
+    simpa only [q, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       gradSq_joint (I := I) S.metric D.regular_isOpen hgram
         S.scalar (scalar_joint (I := I) S hS)
   let f : Real × M → Real := fun p ↦ Real.sqrt (q p)
@@ -105,7 +104,7 @@ theorem lGrad_bound
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lRicci_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {t0 t1 : Real} (hK : Set.Icc t0 t1 ⊆ D.regular) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ t, t ∈ Set.Icc t0 t1 → ∀ x (v : TangentSpace I x),
@@ -118,22 +117,22 @@ theorem lRicci_bound
     hK.trans D.regular_subset
   have hGcont : Continuous
       (metricTimeBundleQuad (I := I) (M := M) G (Set.Icc t0 t1)) := by
-    simpa only [G, SolutionFamily.family_metric] using
-      metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := I) (M := M)
+    simpa only [G, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
+      DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := I) (M := M)
         S.metric hS.smoothMetric hcarrier
   have hcompact : IsCompact
       (Set.univ : Set (MetricUnitTangentTimeSlab (I := I) (M := M) G
         (Set.Icc t0 t1))) :=
     metricUnitTimeSlab_icc_compact_of_bundle (I := I) (M := M)
       G t0 t1 (S.metric t0) hGcont
-  have hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+  have hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       (Set.Icc t0 t1) A := by
-    simpa only [A, SolutionFamily.ricci_apply] using
-      tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+    simpa only [A, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply] using
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
         hS.ricciCont hcarrier
   have hcont := timeSlabAbsQuadCont (I := I) (M := M) G A
     (Set.Icc t0 t1)
-    (tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M) hA)
+    (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M) hA)
   obtain ⟨C, hC, hbound⟩ :=
     compactUnitTimeSlab_absBound (I := I) (M := M) G A
       (Set.Icc t0 t1) hcompact hcont

@@ -11,7 +11,8 @@ open Set
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
@@ -39,4 +40,4 @@ theorem nonempty_cut_or_discardedCore_of_singularEndpoint
     have hn : p ∉ retainedCore f R := fun hp => hx (hRet hp)
     exact ⟨⟨p, hn⟩⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

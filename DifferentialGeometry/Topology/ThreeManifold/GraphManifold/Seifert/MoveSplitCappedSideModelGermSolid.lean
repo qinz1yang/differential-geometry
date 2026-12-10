@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
 
 def germHol (k e : ℤ) (he : e = 1 ∨ e = -1) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where
   toFun p := (p.2⁻¹, p.2 ^ k * p.1 ^ e)
@@ -63,7 +63,7 @@ theorem norm_three_sub_smul {s : ℝ} (hs : s < 2) (θ : Circle) :
 
 section Collar
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
 
 def sideHol : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
@@ -102,7 +102,7 @@ theorem liftMap_eq_sideCollar (t : Bool) (θ u : Circle) {s : ℝ} (hs : 0 ≤ s
 
 end Collar
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation (NoCuts.carrier Q)}
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation (Geometrization.carrier Q)}
   {j : Fin E.toTorus.pairing.count} {b : Bool} {h : E.IsSplitSeam j b} {hlin : E.IsLinearSeam j}
   {N : ClosedOrientedManifold.{u} 3}
   {K : SphericalCapping Q.toClosedOrientedManifold N (E.splitSeamTube j b h hlin)}
@@ -189,4 +189,4 @@ theorem germSolid_boundary_of_eq (q q' : (discPlanarBase.{u} 1).surface.Carrier 
     (norm_embedding_le q'.1) he
   exact ⟨onSolidBoundary_of_norm h1, onSolidBoundary_of_norm h2⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

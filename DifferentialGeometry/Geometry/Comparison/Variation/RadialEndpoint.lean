@@ -12,16 +12,15 @@ noncomputable section
 open Set Function Filter Manifold Bundle MeasureTheory intervalIntegral
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
+
+
+
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -39,7 +38,7 @@ lemma indexFormIntegrand_radial_parallel_eq
     (hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t)
     (hVparallel : covDerivAlong (I := I) g γ V t = 0)
     (hVunit : g.inner (γ t) (V t) (V t) = 1) :
-    indexFormIntegrand (I := I) g γ
+    SecondVariation.indexFormIntegrand (I := I) g γ
         (fun u : ℝ => (u / L) • V u)
         (fun u : ℝ => (u / L) • V u) t =
       (1 / L) ^ 2 - (t / L) ^ 2 *
@@ -52,10 +51,10 @@ lemma indexFormIntegrand_radial_parallel_eq
     fun_prop
   have hscalarDeriv : deriv (fun u : ℝ => u / L) t = 1 / L := by
     simpa only [id_eq] using ((hasDerivAt_id t).div_const L).deriv
-  have hcov := covDerivAlong_smulFun (I := I) g γ
+  have hcov := ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ
     (fun u : ℝ => u / L) V t hscalar hVdiff
   rw [hscalarDeriv, hVparallel, smul_zero, add_zero] at hcov
-  unfold indexFormIntegrand
+  unfold SecondVariation.indexFormIntegrand
   rw [hcov]
   simp only [map_smul, smul_apply, smul_eq_mul]
   rw [hVunit]
@@ -68,14 +67,14 @@ lemma indexFormIntegrand_eq_of_radial_data
     (hW : W t = (t / L) • V t)
     (hWcov : covDerivAlong (I := I) g γ W t = (1 / L) • V t)
     (hVunit : g.inner (γ t) (V t) (V t) = 1) :
-    indexFormIntegrand (I := I) g γ W W t =
+    SecondVariation.indexFormIntegrand (I := I) g γ W W t =
       (1 / L) ^ 2 - (t / L) ^ 2 *
         g.inner (γ t)
           ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
             (V t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
             (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
           (V t) := by
-  unfold indexFormIntegrand
+  unfold SecondVariation.indexFormIntegrand
   rw [hWcov, hW]
   simp only [map_smul, smul_apply, smul_eq_mul]
   rw [hVunit]
@@ -99,16 +98,16 @@ theorem indexForm_radial_parallel_le_inv
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
         (V t))
     (hInt : IntervalIntegrable
-      (fun t : ℝ => indexFormIntegrand (I := I) g γ
+      (fun t : ℝ => SecondVariation.indexFormIntegrand (I := I) g γ
         (fun u : ℝ => (u / L) • V u)
         (fun u : ℝ => (u / L) • V u) t)
       MeasureTheory.volume 0 L) :
-    indexForm (I := I) g γ 0 L
+    SecondVariation.indexForm (I := I) g γ 0 L
         (fun u : ℝ => (u / L) • V u)
         (fun u : ℝ => (u / L) • V u) ≤ 1 / L := by
-  rw [indexForm_eq_intervalIntegral]
+  rw [SecondVariation.indexForm_eq_intervalIntegral]
   calc
-    (∫ t in (0 : ℝ)..L, indexFormIntegrand (I := I) g γ
+    (∫ t in (0 : ℝ)..L, SecondVariation.indexFormIntegrand (I := I) g γ
         (fun u : ℝ => (u / L) • V u)
         (fun u : ℝ => (u / L) • V u) t) ≤
         ∫ _t in (0 : ℝ)..L, (1 / L) ^ 2 := by
@@ -146,12 +145,12 @@ theorem indexForm_le_inv_of_radial_data
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
         (V t))
     (hInt : IntervalIntegrable
-      (fun t : ℝ => indexFormIntegrand (I := I) g γ W W t)
+      (fun t : ℝ => SecondVariation.indexFormIntegrand (I := I) g γ W W t)
       MeasureTheory.volume 0 L) :
-    indexForm (I := I) g γ 0 L W W ≤ 1 / L := by
-  rw [indexForm_eq_intervalIntegral]
+    SecondVariation.indexForm (I := I) g γ 0 L W W ≤ 1 / L := by
+  rw [SecondVariation.indexForm_eq_intervalIntegral]
   calc
-    (∫ t in (0 : ℝ)..L, indexFormIntegrand (I := I) g γ W W t) ≤
+    (∫ t in (0 : ℝ)..L, SecondVariation.indexFormIntegrand (I := I) g γ W W t) ≤
         ∫ _t in (0 : ℝ)..L, (1 / L) ^ 2 := by
       apply intervalIntegral.integral_mono_on (le_of_lt hL) hInt
         intervalIntegrable_const
@@ -174,7 +173,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem centralVariation_indexForm_le_inv_of_radial_parallel
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
     (V : ∀ t : ℝ, TangentSpace I (f 0 t)) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hfield : ∀ t : ℝ,
       centralVariationField (I := I) f t = (t / L) • V t)
     (hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -191,13 +190,13 @@ theorem centralVariation_indexForm_le_inv_of_radial_parallel
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)))
         (V t)) :
-    indexForm (I := I) g (fun u : ℝ => f 0 u) 0 L
+    SecondVariation.indexForm (I := I) g (fun u : ℝ => f 0 u) 0 L
         (fun u : ℝ => centralVariationField (I := I) f u)
         (fun u : ℝ => centralVariationField (I := I) f u) ≤ 1 / L := by
   have hfieldFun : (fun u : ℝ => centralVariationField (I := I) f u) =
       (fun u : ℝ => (u / L) • V u) := funext hfield
   have hInt : IntervalIntegrable
-      (fun t : ℝ => indexFormIntegrand (I := I) g (fun u : ℝ => f 0 u)
+      (fun t : ℝ => SecondVariation.indexFormIntegrand (I := I) g (fun u : ℝ => f 0 u)
         (fun u : ℝ => centralVariationField (I := I) f u)
         (fun u : ℝ => centralVariationField (I := I) f u) t)
       MeasureTheory.volume 0 L := by
@@ -213,7 +212,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem centralVariation_indexForm_le_inv_of_radial_data
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
     (V : ∀ t : ℝ, TangentSpace I (f 0 t)) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hfield : ∀ t ∈ Set.Icc (0 : ℝ) L,
       centralVariationField (I := I) f t = (t / L) • V t)
     (hfieldCov : ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -229,11 +228,11 @@ theorem centralVariation_indexForm_le_inv_of_radial_data
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)))
         (V t)) :
-    indexForm (I := I) g (fun u : ℝ => f 0 u) 0 L
+    SecondVariation.indexForm (I := I) g (fun u : ℝ => f 0 u) 0 L
         (fun u : ℝ => centralVariationField (I := I) f u)
         (fun u : ℝ => centralVariationField (I := I) f u) ≤ 1 / L := by
   have hInt : IntervalIntegrable
-      (fun t : ℝ => indexFormIntegrand (I := I) g (fun u : ℝ => f 0 u)
+      (fun t : ℝ => SecondVariation.indexFormIntegrand (I := I) g (fun u : ℝ => f 0 u)
         (fun u : ℝ => centralVariationField (I := I) f u)
         (fun u : ℝ => centralVariationField (I := I) f u) t)
       MeasureTheory.volume 0 L := by
@@ -250,7 +249,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem secondVariation_half_curveEnergy_deriv_le_inv_of_radial_parallel
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
     (V : ∀ t : ℝ, TangentSpace I (f 0 t)) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hcentral : IsGeodesicOn (I := I) g
       (fun u : ℝ => f 0 u) (Set.Icc 0 L))
     (hfix0 : ∀ s : ℝ, f s 0 = f 0 0)
@@ -275,7 +274,7 @@ theorem secondVariation_half_curveEnergy_deriv_le_inv_of_radial_parallel
     deriv
       (fun s : ℝ => deriv
         (fun r : ℝ => (1 / 2 : ℝ) *
-          curveEnergy (I := I) g (fun t : ℝ => f r t) 0 L) s) 0 ≤
+          DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f r t) 0 L) s) 0 ≤
       1 / L := by
   have hsecond :=
     secondVariation_half_curveEnergy_geodesic_fixedInitial_geodesicTerminal
@@ -288,7 +287,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem secondVariation_half_curveEnergy_deriv_le_inv_of_radial_data
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
     (V : ∀ t : ℝ, TangentSpace I (f 0 t)) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hcentral : IsGeodesicOn (I := I) g
       (fun u : ℝ => f 0 u) (Set.Icc 0 L))
     (hfix0 : ∀ s : ℝ, f s 0 = f 0 0)
@@ -312,7 +311,7 @@ theorem secondVariation_half_curveEnergy_deriv_le_inv_of_radial_data
     deriv
       (fun s : ℝ => deriv
         (fun r : ℝ => (1 / 2 : ℝ) *
-          curveEnergy (I := I) g (fun t : ℝ => f r t) 0 L) s) 0 ≤
+          DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f r t) 0 L) s) 0 ≤
       1 / L := by
   have hsecond :=
     secondVariation_half_curveEnergy_geodesic_fixedInitial_geodesicTerminal
@@ -321,10 +320,10 @@ theorem secondVariation_half_curveEnergy_deriv_le_inv_of_radial_data
   exact centralVariation_indexForm_le_inv_of_radial_data
     (I := I) (M := M) g f V L hf hL hfield hfieldCov hVunit hcurv
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end
 end
@@ -336,13 +335,13 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -356,7 +355,7 @@ structure RadialVariationData
     (g : SmoothRiemannianMetric I M) (gamma beta : ℝ → M) (L : ℝ) where
   variation : ℝ → ℝ → M
   baseCurve : ℝ → M
-  smooth : IsSmoothVariation (I := I) variation
+  smooth : Coordinates.IsSmoothVariation (I := I) variation
   central : ∀ t : ℝ, variation 0 t = baseCurve t
   agrees : ∀ t ∈ Set.Icc (0 : ℝ) L, baseCurve t = gamma t
   agreesGerm : ∀ t ∈ Set.Icc (0 : ℝ) L, baseCurve =ᶠ[𝓝 t] gamma
@@ -520,7 +519,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv
     deriv
       (fun s : ℝ => deriv
         (fun r : ℝ => (1 / 2 : ℝ) *
-          curveEnergy (I := I) g
+          DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g
             (fun t : ℝ => D.variation r t) 0 L) s) 0 ≤
       1 / L := by
   have hbaseEq : (fun t : ℝ ↦ D.variation 0 t) = D.baseCurve :=
@@ -542,7 +541,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv
     exact D.parallelUnit t ht
   · exact hcurv
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation

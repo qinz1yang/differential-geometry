@@ -24,7 +24,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
@@ -53,11 +53,11 @@ theorem metricDerivNorm_localPullMetric
       Filter.Eventually.mono (Φ.open_source.mem_nhds y.property) fun z hz => hΦ hz
     rw [heq.eq_of_nhds, heq.mfderiv_eq]
     rfl
-  have hlocal := MetricDerivativeNorm.metricDerivNorm_eq_of_partialDiffeomorph_inner Φ (U := U) Set.Subset.rfl
+  have hlocal := Invariance.metricDerivNorm_eq_of_partialDiffeomorph_inner Φ (U := U) Set.Subset.rfl
     gk gInf gRef ((localPullMetric gk f hf).restrictOpen U)
     ((localPullMetric gInf f hf).restrictOpen U) ((localPullMetric gRef f hf).restrictOpen U)
     (hinner gk) (hinner gInf) (hinner gRef) a ⟨x, hx⟩
-  have hrestrict := MetricDerivativeNorm.metricDerivNorm_restrictOpen (localPullMetric gk f hf)
+  have hrestrict := Invariance.metricDerivNorm_restrictOpen (localPullMetric gk f hf)
     (localPullMetric gInf f hf) (localPullMetric gRef f hf) U a ⟨x, hx⟩
   exact hrestrict.symm.trans (hlocal.trans (congrArg (metricDerivNorm a gk gInf gRef) (hΦ hx).symm))
 
@@ -89,4 +89,4 @@ theorem metricDerivNorm_localPullMetric_scale {E F : Type*} [NormedAddCommGroup 
       Real.sqrt (κ⁻¹ ^ q) * metricDerivNorm q G C C (A x) := by
   rw [metricDerivNorm_localPullMetric, metricDerivNorm_scale_all]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm

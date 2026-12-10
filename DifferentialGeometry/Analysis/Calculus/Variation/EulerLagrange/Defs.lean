@@ -14,13 +14,13 @@ noncomputable section
 
 open Filter MeasureTheory Set
 
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+namespace DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
 
 variable {X : Type*}
 variable [NormedAddCommGroup X] [InnerProductSpace Real X] [CompleteSpace X]
 variable {T : Real}
 
-def sameTimeEnds (u : timeH1 X T) : Set (timeH1 X T) :=
+def sameTimeEnds (u : Parabolic.TimeSobolev.timeH1 X T) : Set (Parabolic.TimeSobolev.timeH1 X T) :=
   {v | v.initial = u.initial ∧ v.toFun T = u.toFun T}
 
 noncomputable def coeffForce
@@ -29,12 +29,12 @@ noncomputable def coeffForce
     ((innerSL Real p).comp ((ContinuousLinearMap.apply Real X p).comp DB))
 
 def timeCoeffAction
-    (B : Real → X → X →L[Real] X) (u : timeH1 X T) : Real :=
+    (B : Real → X → X →L[Real] X) (u : Parabolic.TimeSobolev.timeH1 X T) : Real :=
   ∫ t in (0 : Real)..T,
     inner Real (B t (u.toFun t) (u.deriv t)) (u.deriv t)
 
 def coeffLineLag
-    (B : Real → X → X →L[Real] X) (u v : timeH1 X T)
+    (B : Real → X → X →L[Real] X) (u v : Parabolic.TimeSobolev.timeH1 X T)
     (c t : Real) : Real :=
   inner Real
     (B t (u.toFun t + c • v.toFun t) (u.deriv t + c • v.deriv t))
@@ -43,7 +43,7 @@ def coeffLineLag
 def coeffLineDeriv
     (B : Real → X → X →L[Real] X)
     (DB : Real → X → X →L[Real] (X →L[Real] X))
-    (u v : timeH1 X T) (c t : Real) : Real :=
+    (u v : Parabolic.TimeSobolev.timeH1 X T) (c t : Real) : Real :=
   inner Real
       (coeffForce (DB t (u.toFun t + c • v.toFun t))
         (u.deriv t + c • v.deriv t))
@@ -52,6 +52,6 @@ def coeffLineDeriv
       (B t (u.toFun t + c • v.toFun t)
         (u.deriv t + c • v.deriv t))
       (v.deriv t)
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
 
 end

@@ -23,7 +23,8 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -40,4 +41,4 @@ theorem componentConnectedSumDecomposition_iff_localReconstruction
       ∀ i : Fin H.eventCount, (H.cutCapTrace.transition i).localReconstruction :=
   H.cutCapTrace.componentConnectedSumDecomposition_iff_localReconstruction
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

@@ -9,9 +9,9 @@ public section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Bundle Set
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,12 +23,12 @@ theorem geodesic_const_of_zero_velocity (g : SmoothRiemannianMetric I M) {γ : �
     (hγ : IsGeodesic (I := I) g γ) (hc : Continuous γ) {t₀ : ℝ}
     (h0 : mfderiv 𝓘(ℝ, ℝ) I γ t₀ (1 : ℝ) = 0) (t : ℝ) : γ t = γ t₀ := by
   have h1 : IsMIntegralCurveOn (velocityLift (I := I) γ) (geodesicVectorField (I := I) g) univ :=
-    isMIntegralCurveOn_velocityLift (I := I) g isOpen_univ (hγ.isGeodesicOn univ) hc.continuousOn
+    Geodesic.Flow.isMIntegralCurveOn_velocityLift (I := I) g isOpen_univ (hγ.isGeodesicOn univ) hc.continuousOn
   have h2 : IsMIntegralCurve (fun _ : ℝ => (⟨γ t₀, (0 : E)⟩ : TangentBundle I M))
       (geodesicVectorField (I := I) g) := by
     refine isMIntegralCurve_const ?_
     exact geodesicVectorField_zero_section (I := I) g (γ t₀)
-  have h3 := integralCurve_eqOn (I := I) g isOpen_univ isPreconnected_univ (mem_univ t₀) h1
+  have h3 := Geodesic.Flow.integralCurve_eqOn (I := I) g isOpen_univ isPreconnected_univ (mem_univ t₀) h1
     (h2.isMIntegralCurveOn univ) (by
       refine Bundle.TotalSpace.ext rfl ?_
       exact heq_of_eq h0)
@@ -57,4 +57,4 @@ theorem loopLift_velocity_ne_zero_of_isEmbedding
     norm_num at this
   exact this h01.symm
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

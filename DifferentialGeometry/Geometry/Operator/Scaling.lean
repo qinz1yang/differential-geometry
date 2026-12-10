@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -13,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open _root_.Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -25,30 +24,30 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private theorem metricSharp_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
     (alpha : Module.Dual Real (TangentSpace I x)) :
-    metricSharp (I := I) (scaleMetric (I := I) c hc g) x alpha =
-      c⁻¹ • metricSharp (I := I) g x alpha := by
-  apply metricFlatLinear_injective (I := I) (scaleMetric (I := I) c hc g) x
+    DifferentialGeometry.Geometry.Metric.metricSharp (I := I) (scaleMetric (I := I) c hc g) x alpha =
+      c⁻¹ • DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha := by
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) (scaleMetric (I := I) c hc g) x
   ext w
-  simp only [metricFlatLinear_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
   calc
     (scaleMetric (I := I) c hc g).inner x
-        (metricSharp (I := I) (scaleMetric (I := I) c hc g) x alpha) w =
-        alpha w := inner_metricSharp (I := I) (scaleMetric (I := I) c hc g) x alpha w
+        (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) (scaleMetric (I := I) c hc g) x alpha) w =
+        alpha w := DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) (scaleMetric (I := I) c hc g) x alpha w
     _ =
         (scaleMetric (I := I) c hc g).inner x
-          (c⁻¹ • metricSharp (I := I) g x alpha) w := by
+          (c⁻¹ • DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha) w := by
           have hinner :
-              ((g.inner x) (metricSharp (I := I) g x alpha)) w =
+              ((g.inner x) (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha)) w =
                 alpha w := by
-            exact inner_metricSharp (I := I) g x alpha w
+            exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x alpha w
           symm
           calc
             (scaleMetric (I := I) c hc g).inner x
-                (c⁻¹ • metricSharp (I := I) g x alpha) w =
+                (c⁻¹ • DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha) w =
                 c * (c⁻¹ *
-                  ((g.inner x) (metricSharp (I := I) g x alpha)) w) := by
+                  ((g.inner x) (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x alpha)) w) := by
                   rw [scaleMetric_inner]
-                  simp only [metricSharp, map_smul, FunLike.coe_smul,
+                  simp only [DifferentialGeometry.Geometry.Metric.metricSharp, map_smul, FunLike.coe_smul,
                     Pi.smul_apply, smul_eq_mul]
             _ = c * (c⁻¹ * alpha w) :=
                 congrArg (fun z : Real => c * (c⁻¹ * z)) hinner
@@ -60,9 +59,9 @@ theorem gradientFun_scale
     (f : M -> Real) (x : M) :
     gradientFun (I := I) (scaleMetric (I := I) c hc g) f x =
       c⁻¹ • gradientFun (I := I) g f x := by
-  change metricSharp (I := I) (scaleMetric (I := I) c hc g) x
+  change DifferentialGeometry.Geometry.Metric.metricSharp (I := I) (scaleMetric (I := I) c hc g) x
       (mvfderiv (I := I) f x).toLinearMap =
-    c⁻¹ • metricSharp (I := I) g x (mvfderiv (I := I) f x).toLinearMap
+    c⁻¹ • DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (mvfderiv (I := I) f x).toLinearMap
   exact metricSharp_scaleMetric (I := I) c hc g x
     (mvfderiv (I := I) f x).toLinearMap
 
@@ -126,25 +125,25 @@ theorem laplacian_scaleMetric_const_smul
 
 theorem metricTracePair0SAt_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    {x : M} (B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    {x : M} (B : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 x) :
     metricTracePair0SAt (I := I) (scaleMetric (I := I) c hc g) B =
       c⁻¹ * metricTracePair0SAt (I := I) g B := by
   classical
-  let basis : Module.Basis (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
+  let basis : Module.Basis (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E)
     Real (TangentSpace I x) :=
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent (I := I) g x k
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x k
         l (extChartAt I x x)
   have hinv : MetricInverseInBasis (I := I) g x basis gInv :=
-    Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x
+    Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x
   have hinvScale :
       MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
         (fun i j => c⁻¹ * gInv i j) :=
-    metricInvBasis_scale (I := I) c hc g basis gInv hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.metricInvBasis_scale (I := I) c hc g basis gInv hinv
   rw [metricTracePair0SAt_eq_sum_basis (I := I) (scaleMetric (I := I) c hc g)
       basis (fun i j => c⁻¹ * gInv i j) hinvScale,
     metricTracePair0SAt_eq_sum_basis (I := I) g basis gInv hinv]

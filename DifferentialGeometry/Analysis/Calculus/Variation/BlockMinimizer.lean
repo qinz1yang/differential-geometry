@@ -9,7 +9,7 @@ public section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Calculus.CalculusOfVariations
+namespace DifferentialGeometry.Analysis.Calculus.Variation
 
 theorem isMinOn_finset_sum_forall_isMinOn
     {ι : Type*} {X : ι → Type*}
@@ -38,4 +38,4 @@ theorem isMinOn_finset_sum_forall_isMinOn
   rw [hsplit_gamma, hsplit_alpha] at hle
   exact (add_le_add_iff_left _).mp hle
 
-end DifferentialGeometry.Analysis.Calculus.CalculusOfVariations
+end DifferentialGeometry.Analysis.Calculus.Variation

@@ -10,9 +10,8 @@ noncomputable section
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -93,8 +92,8 @@ private theorem normalizing_localLift_hasDerivWithinAt
   exact hlt.hasDerivWithinAt
 
 theorem CurveMap.IsGeometricSolutionOn.reparametrization_eqOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {a b : ℝ} (hJ : Icc a b ⊆ D.regular)
     {c : CurveMap M} {α : ℝ → ℝ → ℝ}
     (hc : c.IsGeometricSolutionOn g (Icc a b) α)
@@ -145,7 +144,7 @@ theorem CurveMap.IsGeometricSolutionOn.reparametrization_eqOn
   exact AddCircle.eqOn_of_periodic_ode hβ hper (hdata φ hφ x) (hdata ψ hψ x)
     (hstart (x : AddCircle (1 : ℝ))) ht
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -153,9 +152,8 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -163,8 +161,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem CurveMap.IsSolutionOn.eqOn_of_parabolic_reparametrizations
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {a b : ℝ} (hJD : Icc a b ⊆ D.regular)
     {c₁ c₂ d : CurveMap M}
     (hc₁ : c₁.IsSolutionOn g (Icc a b)) (hc₂ : c₂.IsSolutionOn g (Icc a b))
@@ -211,4 +209,4 @@ theorem CurveMap.IsSolutionOn.eqOn_of_parabolic_reparametrizations
   intro z t ht
   rw [← hPinverse z t ht, ← hQinverse z t ht, hmaps ht]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

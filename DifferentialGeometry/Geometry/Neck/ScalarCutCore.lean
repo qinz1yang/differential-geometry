@@ -13,16 +13,16 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+namespace DifferentialGeometry.Geometry.Neck
 
 variable {M : Type*} [TopologicalSpace M] {ι : Type*} {δ : ι → ℝ}
 
 theorem interior_cutCore_eq_compl_closedSlabs [Finite ι] [T2Space M]
     (hδ : ∀ i, 0 < δ i) (f : ∀ i, bufferedCylinder (δ i) → M)
     (hf : ∀ i, Continuous (f i)) :
-    interior (cutCore f) = (⋃ i, closedSlab (f i))ᶜ := by
-  rw [cutCore, interior_compl, closure_iUnion_of_finite]
-  simp_rw [closure_removedSlab (hδ _) _ (hf _)]
+    interior (DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore f) = (⋃ i, DifferentialGeometry.Topology.ThreeManifold.Surgery.closedSlab (f i))ᶜ := by
+  rw [DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore, interior_compl, closure_iUnion_of_finite]
+  simp_rw [DifferentialGeometry.Topology.ThreeManifold.Surgery.closure_removedSlab (hδ _) _ (hf _)]
 
 section Riemannian
 
@@ -34,7 +34,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem scalar_lower_bound_of_closedCentralDomain
     (U : Opens M) {g : SmoothRiemannianMetric I U} {x₀ : U} {ε : ℝ} {k : ℕ}
     (d : normalizedDatum g x₀ ε k) (hk : 2 ≤ k) (hε : ε ≤ 1 / 2)
-    (q : bufferedCylinder ε) (hq : q ∈ closedCentralDomain ε) :
+    (q : bufferedCylinder ε) (hq : q ∈ DifferentialGeometry.Topology.ThreeManifold.Surgery.closedCentralDomain ε) :
     (1 - 4323 * ε) * metricScalarAt g x₀ ≤ metricScalarAt g (d.map q) := by
   have hi : 1 < ε⁻¹ := (one_lt_inv₀ d.precision_pos).mpr d.precision_lt_one
   have hcontrol : q ∈ controlledCylinder ε := by
@@ -52,9 +52,9 @@ theorem scalar_sublevel_mem_interior_cutCore [Finite ι]
     (horder : ∀ i, 2 ≤ order i) (hδ : ∀ i, δ i ≤ 1 / 2)
     (K : ℝ) (hhigh : ∀ i, K < (1 - 4323 * δ i) * metricScalarAt g (x₀ i))
     (x : U) (hx : metricScalarAt g x ≤ K) :
-    x.val ∈ interior (cutCore (fun i => neckAmbientMap U (d i))) := by
+    x.val ∈ interior (DifferentialGeometry.Topology.ThreeManifold.Surgery.cutCore (fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.neckAmbientMap U (d i))) := by
   rw [interior_cutCore_eq_compl_closedSlabs (fun i => (d i).precision_pos) _
-    (fun i => (isOpenEmbedding_neckAmbientMap U (d i)).continuous)]
+    (fun i => (DifferentialGeometry.Topology.ThreeManifold.Surgery.isOpenEmbedding_neckAmbientMap U (d i)).continuous)]
   intro hmem
   obtain ⟨i, q, hq, heq⟩ := mem_iUnion.mp hmem
   have hqx : (d i).map q = x := Subtype.ext heq
@@ -64,4 +64,4 @@ theorem scalar_sublevel_mem_interior_cutCore [Finite ι]
 
 end Riemannian
 
-end DifferentialGeometry.Topology.ThreeManifold.Surgery
+end DifferentialGeometry.Geometry.Neck

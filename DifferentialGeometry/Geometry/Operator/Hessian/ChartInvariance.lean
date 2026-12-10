@@ -20,33 +20,33 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 def chartAlphaCoBchange (α : M) (x : M) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   Matrix.of fun i k =>
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis
       (I := I) x).repr
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
         (I := I) α i x : TangentSpace I x) k
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartAlphaCoBchange_apply
     (α : M) (x : M) (i k : Fin (Module.finrank ℝ E)) :
     chartAlphaCoBchange (I := I) α x i k =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis
         (I := I) x).repr
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
           (I := I) α i x : TangentSpace I x) k := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartBasisVecFiber_decompose
     (α : M) (x : M) (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
         (I := I) α i x : TangentSpace I x) =
       ∑ k : Fin (Module.finrank ℝ E),
         chartAlphaCoBchange (I := I) α x i k •
-          DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis
+          DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis
             (I := I) x k := by
   classical
-  have h := (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis
+  have h := (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis
     (I := I) x).sum_repr
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
       (I := I) α i x : TangentSpace I x)
   exact h.symm
 
@@ -98,9 +98,9 @@ theorem chartHessianTensor_eq_changeOfBasis
   classical
   have hM_alpha :
       DifferentialGeometry.Geometry.Connection.abstractHessian (I := I) g f x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
           (I := I) α i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
           (I := I) α j x) =
       chartHessianTensor (I := I) g α f i j x :=
     DifferentialGeometry.Geometry.Connection.chartAlphaMatrixIdentity_holds
@@ -115,9 +115,9 @@ theorem chartHessianTensor_eq_changeOfBasis
       (I := I) g hf x
   have hExpand :
       DifferentialGeometry.Geometry.Connection.abstractHessian (I := I) g f x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
           (I := I) α i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
           (I := I) α j x) =
       ∑ a : Fin (Module.finrank ℝ E),
         ∑ b : Fin (Module.finrank ℝ E),
@@ -125,9 +125,9 @@ theorem chartHessianTensor_eq_changeOfBasis
             chartAlphaCoBchange (I := I) α x j b *
             DifferentialGeometry.Geometry.Connection.abstractHessian
               (I := I) g f x
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis
                 (I := I) x a)
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis
                 (I := I) x b) := by
     conv_lhs => rw [hi, hj]
     exact bilinear_expand_two_sums (I := I)
@@ -135,9 +135,9 @@ theorem chartHessianTensor_eq_changeOfBasis
       (Module.finrank ℝ E)
       (fun a => chartAlphaCoBchange (I := I) α x i a)
       (fun b => chartAlphaCoBchange (I := I) α x j b)
-      (fun a => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis
+      (fun a => DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis
         (I := I) x a)
-      (fun b => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis
+      (fun b => DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis
         (I := I) x b)
   rw [hExpand]
   refine Finset.sum_congr rfl ?_

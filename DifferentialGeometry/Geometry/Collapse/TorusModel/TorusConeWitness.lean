@@ -18,16 +18,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set _root_.Metric DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open Set _root_.Metric DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff
 
 section
 
-open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold Bundle DifferentialGeometry.MetricGeometry _root_.Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.Geometry.Curvature
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold Bundle DifferentialGeometry.Geometry.Metric _root_.Metric
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff
@@ -38,8 +37,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "gE3" => DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin 3))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
@@ -57,7 +56,7 @@ theorem weakMetric_sectional {X : Type} [TopologicalSpace X] [T2Space X]
     (g : SmoothRiemannianMetric I3 X)
     (hg : ∀ y, SectionalBoundedBelowAt g y 0) (x : X) (v w : TangentSpace I3 x) :
     0 ≤ (weakMetric n hn g).sectionalCurvature x v w :=
-  MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg x v w
+  Approximation.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg x v w
 
 theorem isRiemannianManifold_weak {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
     [IsManifold I3 ∞ Y] (n : ℕ∞ω) (hn : n ≤ ∞) (g : SmoothRiemannianMetric I3 Y)
@@ -65,7 +64,7 @@ theorem isRiemannianManifold_weak {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
     letI : RiemannianBundle (fun x : Y => TangentSpace I3 x) :=
       ⟨(weakMetric n hn g).toRiemannianMetric⟩
     IsRiemannianManifold I3 Y := by
-  exact DifferentialGeometry.Geometry.Riemannian.isRiemannianManifold_weaken
+  exact DifferentialGeometry.Geometry.Metric.isRiemannianManifold_weaken
     (I := I3) (X := Y) g n hn hmetric
 
 theorem torAtBig (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
@@ -78,7 +77,7 @@ theorem torAtBig (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (K : ℕ) 
   have hsr : 0 < s * r := mul_pos hs hr
   have hsec : ∀ y, SectionalBoundedBelowAt (DifferentialGeometry.FlatTorus.torMetric Λ) y 0 := fun y =>
     FlatTorus.torMetric_sectional Λ y le_rfl
-  obtain ⟨φ⟩ := kleinerLottApprox_punit_of_diam_le p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
+  obtain ⟨φ⟩ := Approximation.kleinerLottApprox_punit_of_diam_le p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
   have hF := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
     hsr φ RadialConeData.punit
     (fun y _ => FlatTorus.torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))
@@ -104,9 +103,9 @@ theorem torAtBig (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (K : ℕ) 
     weakMetric_sectional _ hn (DifferentialGeometry.FlatTorus.torMetric Λ) hsec,
     fourPointComparison_zero_univ_of_sectional_nonneg (DifferentialGeometry.FlatTorus.torMetric Λ)
       (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ) hsec,
-    segments_of_riemannianEDistOf_eq (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ),
+    HopfRinow.segments_of_riemannianEDistOf_eq (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ),
     PUnit.{1}, inferInstance, PUnit.unit, ⟨RadialConeData.punit⟩, inferInstance,
-    fun τ hτ hτ1 => exists_kleinerLottApprox_rescale_point_of_compactSpace p hτ hτ1,
+    fun τ hτ hτ1 => Approximation.exists_kleinerLottApprox_rescale_point_of_compactSpace p hτ hτ1,
     DifferentialGeometry.FlatTorus.Tor Λ, inferInstance, inferInstance, inferInstance, Homeomorph.refl _,
     fun y _ => FlatTorus.torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))), ⟨φ⟩, hF, hΨ⟩
 
@@ -139,10 +138,10 @@ theorem torAtSmall (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {f : ℝ
   refine ⟨E3, inferInstance, inferInstance, inferInstance,
     weakMetric _ hn (gE3), 0, inferInstance, inferInstance,
     isRiemannianManifold_weak _ hn (gE3) riemannianEDistOf_euclid,
-    weakMetric_sectional _ hn (gE3) DifferentialGeometry.Geometry.Riemannian.VolumeComparison.sectionalThree_euclidean_sec,
+    weakMetric_sectional _ hn (gE3) DifferentialGeometry.Geometry.Comparison.Volume.sectionalThree_euclidean_sec,
     fourPointComparison_zero_univ_of_sectional_nonneg (gE3)
-      riemannianEDistOf_euclid DifferentialGeometry.Geometry.Riemannian.VolumeComparison.sectionalThree_euclidean_sec,
-    segments_of_riemannianEDistOf_eq (gE3) riemannianEDistOf_euclid,
+      riemannianEDistOf_euclid DifferentialGeometry.Geometry.Comparison.Volume.sectionalThree_euclidean_sec,
+    HopfRinow.segments_of_riemannianEDistOf_eq (gE3) riemannianEDistOf_euclid,
     E3, inferInstance, 0, ⟨RadialConeData.ofInnerProductSpace E3⟩, inferInstance,
     fun τ hτ hτ1 => ⟨0, fun R' hR' _ =>
       RadialConeData.nonempty_kleinerLottApprox_rescale_self
@@ -155,8 +154,8 @@ end
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 

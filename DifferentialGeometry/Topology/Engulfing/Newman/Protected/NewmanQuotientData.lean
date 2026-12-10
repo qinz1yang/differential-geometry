@@ -74,9 +74,9 @@ theorem hasAdaptedPiecewiseLinearCharts.descend_union
     (hX : b.chart '' (X ∩ b.core) ⊆ T.space) :
     hasAdaptedPiecewiseLinearCharts Q LQ g X n p := by
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_space_of_finite_faces K hK)
+    (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have hcompact : IsCompact (f '' (Subtype.val ⁻¹' D.space)) :=
-    (((isCompact_space_of_finite_faces D hD).isClosed.preimage
+    (((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces D hD).isClosed.preimage
       continuous_subtype_val).isCompact).image f.continuous
   intro y
   by_cases hy : y ∈ f '' (Subtype.val ⁻¹' D.space)

@@ -12,10 +12,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -106,7 +104,7 @@ section Dirichlet
 
 theorem scalar_dirichlet_solution_nonnegative
     [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real → (x : M) → TangentSpace I x)
     (a : Real) (ha : 0 ≤ a)
@@ -141,7 +139,7 @@ theorem scalar_dirichlet_solution_nonnegative
 theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (a : Real) (ha : 0 ≤ a)
@@ -165,7 +163,7 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
     (hb_boundary : ∀ p : BoundaryManifold I M, b (p : M) ≤ 0)
     (C : Real)
     (hb_heat : ∀ t ∈ Set.Icc 0 T, ∀ x ∈ I.interior M, 0 < b x →
-      -C * b x ≤ heatOperatorWithDrift (I := I) G t (X t) b x) :
+      -C * b x ≤ Family.heatOperatorWithDrift (I := I) G t (X t) b x) :
     ∀ t ∈ Set.Icc 0 T, ∀ x : M,
       Real.exp (-(a + C) * t) * b x ≤ u t x := by
   let v : Real → M → Real := fun t x => Real.exp (-(a + C) * t) * b x
@@ -231,7 +229,7 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
         (fun s => Real.exp (-(a + C) * s)) (Set.Icc 0 T) t :=
       hexp_time t
     have hbase : parabolicOperatorWithDrift (I := I) G T X btime t x =
-        -heatOperatorWithDrift (I := I) G t (X t) b x := by
+        -Family.heatOperatorWithDrift (I := I) G t (X t) b x := by
       unfold parabolicOperatorWithDrift
       have hderiv : derivWithin (fun _s : Real => b x) (Set.Icc 0 T) t = 0 :=
         (hasDerivWithinAt_const (x := t) (s := Set.Icc 0 T) (c := b x)).derivWithin huniq
@@ -244,7 +242,7 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
       -a * (Real.exp (-(a + C) * t) * b x)
     rw [hrescale, hbase]
     change Real.exp (-(a + C) * t) *
-        (-heatOperatorWithDrift (I := I) G t (X t) b x - (a + C) * b x) ≤
+        (-Family.heatOperatorWithDrift (I := I) G t (X t) b x - (a + C) * b x) ≤
       -a * (Real.exp (-(a + C) * t) * b x)
     calc
       _ ≤ Real.exp (-(a + C) * t) * (-(-C * b x) - (a + C) * b x) :=
@@ -322,7 +320,7 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
 
 private theorem parabolic_exp_rescale_identity_at
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T L : Real) (X : Real → (x : M) → TangentSpace I x)
     (v : Real → M → Real) (t : Real) {x : M}
     (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
@@ -364,22 +362,22 @@ private theorem parabolic_exp_rescale_identity_at
             derivWithin (fun s : Real => v s x) (Set.Icc 0 T) t := by
     rw [derivWithin_fun_mul hscale hv_time, hscale_deriv]
   have hheat :
-      heatOperatorWithDrift (I := I) G t (X t)
+      Family.heatOperatorWithDrift (I := I) G t (X t)
           (fun y : M => Real.exp (-L * t) * v t y) x =
         Real.exp (-L * t) *
-          heatOperatorWithDrift (I := I) G t (X t) (v t) x := by
+          Family.heatOperatorWithDrift (I := I) G t (X t) (v t) x := by
     have hlap := laplacian_smul_at (I := I) (G.connection t) (G.metric t)
       (Real.exp (-L * t)) hv_space hv_grad
     change laplacian (I := I) (G.connection t) (G.metric t)
         (fun y : M => Real.exp (-L * t) * v t y) x =
       Real.exp (-L * t) *
         laplacian (I := I) (G.connection t) (G.metric t) (v t) x at hlap
-    have hdrift := driftTerm_const_smul (I := I) G t (X t)
+    have hdrift := Family.driftTerm_const_smul (I := I) G t (X t)
       (Real.exp (-L * t)) hv_space.self_of_nhds
-    change driftTerm (I := I) G t (X t)
+    change Family.driftTerm (I := I) G t (X t)
         (fun y : M => Real.exp (-L * t) * v t y) x =
-      Real.exp (-L * t) * driftTerm (I := I) G t (X t) (v t) x at hdrift
-    unfold heatOperatorWithDrift laplacianAt
+      Real.exp (-L * t) * Family.driftTerm (I := I) G t (X t) (v t) x at hdrift
+    unfold Family.heatOperatorWithDrift Family.laplacianAt
     rw [hlap, hdrift]
     ring
   unfold parabolicOperatorWithDrift
@@ -389,7 +387,7 @@ private theorem parabolic_exp_rescale_identity_at
 private theorem scalar_dirichlet_solution_positive_at_terminal_time_of_positive_point
     [T2Space M] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (hgrad_cont : ∀ (rho : M → Real),
@@ -402,7 +400,7 @@ private theorem scalar_dirichlet_solution_positive_at_terminal_time_of_positive_
     (hheat_cont : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) T))
     (a : Real) (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
@@ -502,7 +500,7 @@ private theorem scalar_dirichlet_solution_positive_at_terminal_time_of_positive_
 private theorem scalar_dirichlet_solution_positive_at_terminal_time_of_initial_point
     [T2Space M] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (X : Real → (x : M) → TangentSpace I x)
     (hgrad_cont : ∀ (rho : M → Real),
@@ -515,7 +513,7 @@ private theorem scalar_dirichlet_solution_positive_at_terminal_time_of_initial_p
     (hheat_cont : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) T))
     (a : Real) (ha : 0 ≤ a)
     (u : Real → M → Real)
@@ -590,7 +588,7 @@ private theorem scalar_dirichlet_solution_positive_at_terminal_time_of_initial_p
 theorem scalar_dirichlet_solution_positive_of_initial_point
     [T2Space M] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real → (x : M) → TangentSpace I x)
     (hgrad_cont : ∀ (rho : M → Real),
@@ -603,7 +601,7 @@ theorem scalar_dirichlet_solution_positive_of_initial_point
     (hheat_cont : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) T))
     (a : Real) (ha : 0 ≤ a)
     (u : Real → M → Real)
@@ -640,7 +638,7 @@ theorem scalar_dirichlet_solution_positive_of_initial_point
   have hheat_cont_t : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) t) := by
     intro rho hrho
     exact (hheat_cont rho hrho).mono fun p hp =>
@@ -682,7 +680,7 @@ theorem scalar_dirichlet_solution_positive_of_initial_point
       hinterior_conn hcint hc y hyint
 
 def IsLocalScalarDirichletSolution
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (s t c : Real) (Kset : Set M) (f₀ : M → Real) (f : Real → M → Real) : Prop :=
   ContinuousOn (fun p : Real × M ↦ f p.1 p.2) (Set.Icc s t ×ˢ Kset) ∧
@@ -699,7 +697,7 @@ def IsLocalScalarDirichletSolution
       parabolicOperatorWithDrift (I := I) G T X f q z = -c * f q z
 
 theorem IsLocalScalarDirichletSolution.nonnegative
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T s t c : Real} {X : Real → (x : M) → TangentSpace I x}
     {Kset : Set M} {f₀ : M → Real} {f : Real → M → Real}
     (h : IsLocalScalarDirichletSolution (I := I) G T X s t c Kset f₀ f)
@@ -716,7 +714,7 @@ theorem IsLocalScalarDirichletSolution.nonnegative
       rw [h.2.2.1 q hq x hxf]
 
 theorem IsLocalScalarDirichletSolution.nonnegative_of_closure_interior
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t c : Real}
     (X : Real → (x : M) → TangentSpace I x)
     (Kset : Set M) (f₀ : M → Real) (f : Real → M → Real)
@@ -747,7 +745,7 @@ theorem IsLocalScalarDirichletSolution.nonnegative_of_closure_interior
   simpa using hle
 
 theorem IsLocalScalarDirichletSolution.time_restrict
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t c : Real}
     (X : Real → (x : M) → TangentSpace I x)
     (Kset : Set M) (f₀ : M → Real) (f : Real → M → Real)
@@ -776,7 +774,7 @@ theorem IsLocalScalarDirichletSolution.time_restrict
 theorem global_scalar_dirichlet_solution_unique
     [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real}
     (X : Real → (x : M) → TangentSpace I x)
     {a : Real} (ha : 0 ≤ a)
@@ -929,7 +927,7 @@ theorem global_scalar_dirichlet_solution_unique
   linarith
 
 def HasLocalScalarDirichletSolution
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (X : Real → (x : M) → TangentSpace I x)
     (s t : Real) (Kset : Set M) : Prop :=
   IsCompact Kset ∧ (interior Kset).Nonempty ∧ IsPreconnected (interior Kset) ∧
@@ -942,7 +940,7 @@ def HasLocalScalarDirichletSolution
         (I := I) G T X s t c Kset f₀ f
 
 theorem HasLocalScalarDirichletSolution.exists_solution
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T : Real} {X : Real → (x : M) → TangentSpace I x}
     {s t : Real} {Kset : Set M}
     (h : HasLocalScalarDirichletSolution (I := I) G T X s t Kset)
@@ -958,7 +956,7 @@ theorem HasLocalScalarDirichletSolution.exists_solution
 theorem scalar_dirichlet_solution_nonnegative_and_positive_of_initial_point
     [T2Space M] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (X : Real → (x : M) → TangentSpace I x)
     (hgrad_cont : ∀ (rho : M → Real),
@@ -971,7 +969,7 @@ theorem scalar_dirichlet_solution_nonnegative_and_positive_of_initial_point
     (hheat_cont : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M =>
-        heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
+        Family.heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (spacetimeSlab (M := M) T))
     (a : Real) (ha : 0 ≤ a)
     (u : Real → M → Real)

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Covering.DeckAction
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -83,4 +83,4 @@ protected theorem map_smul (u : C(X, Y)) (x₀ : X)
   exact (FundamentalGroupoid.map u).map_comp
     (X := ⟨x₀⟩) (Y := ⟨x₀⟩) (Z := ⟨p.1⟩) (FundamentalGroup.toPath g⁻¹) p.2
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

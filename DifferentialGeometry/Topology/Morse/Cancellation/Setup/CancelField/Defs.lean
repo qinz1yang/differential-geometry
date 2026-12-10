@@ -10,9 +10,9 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -93,9 +93,9 @@ def βm (x : M) : ℝ := cut (k.δ ^ 2) ((2 * k.δ) ^ 2) (‖c.ζ x‖ ^ 2)
 
 def βm' (x : M) : ℝ := cut ((2 * k.δ) ^ 2) (k.δ' ^ 2) (‖c.ζ x‖ ^ 2)
 
-def pPerturbationField : (Fin n → ℝ) → Fin n → ℝ := CancelModel.pPerturbationField c.m' k.δ k.τ c.ρA c.ρB c.e₁
+def pPerturbationField : (Fin n → ℝ) → Fin n → ℝ := Morse.Cancellation.Setup.pPerturbationField c.m' k.δ k.τ c.ρA c.ρB c.e₁
 
-def qPerturbationField : (Fin n → ℝ) → Fin n → ℝ := CancelModel.qPerturbationField c.d.hk c.hkq k.δ k.τ c.σ c.m' c.uA c.uB
+def qPerturbationField : (Fin n → ℝ) → Fin n → ℝ := Morse.Cancellation.Setup.qPerturbationField c.d.hk c.hkq k.δ k.τ c.σ c.m' c.uA c.uB
 
 def middlePerturbation (x : M) : TangentSpace I x :=
   (2 * (k.βm x * c.ψm x)) • (-c.D.V x) + (2 * (c.lam * (k.βm' x * c.ψm' x))) • c.transverseField x

@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_max_bornTime (H : ObservedHistory.{u}) {α : Type*} (X : Set α)
+theorem exists_max_bornTime (H : EventData.ObservedHistory.{u}) {α : Type*} (X : Set α)
     (Ev : α → Fin H.eventCount → Prop) (hne : ∃ x ∈ X, ∃ e, Ev x e) :
     ∃ x ∈ X, ∃ e, Ev x e ∧ ∀ x' ∈ X, ∀ e', Ev x' e' → H.time e'.succ ≤ H.time e.succ := by
   classical
@@ -32,7 +32,7 @@ theorem exists_max_bornTime (H : ObservedHistory.{u}) {α : Type*} (X : Set α)
   refine ⟨x, hx, e, hex, fun x' hx' e' he' => hmax e' ?_⟩
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, x', hx', he'⟩
 
-theorem bornPatch_isTracedRegion (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem bornPatch_isTracedRegion (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (w : (H.stageAt t).Carrier) {ρ K : ℝ} (hρ : 0 < ρ)
     (a ustar : Icc (0 : ℝ) H.horizon) (hat : a ≤ t) (hau : a ≤ ustar) (hut : ustar ≤ t)
     (hlt : (ustar : ℝ) < t)
@@ -43,7 +43,7 @@ theorem bornPatch_isTracedRegion (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
         ∃ B : BackwardPointTrace H (H.activeStage v) (H.activeStage t) (H.activeStage_mono hvt) x,
           B.isRmBoundedBy (hat := hvt) K) :
     H.isTracedRegion t w ρ ((t : ℝ) - ustar) K := by
-  refine DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.isTracedRegion_of_forall_exists_boundedTrace
+  refine DifferentialGeometry.RicciFlow.EventData.ObservedHistory.isTracedRegion_of_forall_exists_boundedTrace
     H t w hρ (sub_pos.mpr hlt) ustar hut (by ring) ?_
   intro x hx
   rcases hall x hx with ⟨B, hB⟩ | ⟨v, hvt, hvu, B, hB⟩
@@ -51,7 +51,7 @@ theorem bornPatch_isTracedRegion (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
       BackwardPointTrace.isRmBoundedBy.restrictFirst B hB hau hut⟩
   · exact ⟨v, hvt, hvu, B, hB⟩
 
-theorem bornPatch_commonFlow (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem bornPatch_commonFlow (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (w : (H.stageAt t).Carrier) {ρ K : ℝ} (hρ : 0 < ρ)
     (a ustar : Icc (0 : ℝ) H.horizon) (hat : a ≤ t) (hau : a ≤ ustar) (hut : ustar ≤ t)
     (hlt : (ustar : ℝ) < t)
@@ -66,12 +66,12 @@ theorem bornPatch_commonFlow (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.hori
         riemannianBallOf (H.stageMetric (H.activeStage t) t) w ρ ∧
       ∃ f : (j : H.StageInterval (H.activeStage ustar) (H.activeStage t)) → U →
           (H.stage j.val).Carrier,
-        ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+        ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
           (∀ (x : U) (B : BackwardPointTrace H (H.activeStage ustar) (H.activeStage t)
               (H.activeStage_mono hut) x.val) (j : H.StageInterval (H.activeStage ustar)
                 (H.activeStage t)), f j x = B.point j.val j.property.1 j.property.2) ∧
-          ∃ S : SolutionFamily (I := ThreeModel) (M := U),
-            IsSolutionOn S (RealTimeInterval.closed ustar.val t.val hut) ∧
+          ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+            IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed ustar.val t.val hut) ∧
             (∀ j : H.StageInterval (H.activeStage ustar) (H.activeStage t),
               ∀ v ∈ Icc ustar.val t.val, v ∈ H.stageDomain j.val →
                 S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧

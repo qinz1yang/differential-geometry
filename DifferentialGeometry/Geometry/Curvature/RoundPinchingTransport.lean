@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
@@ -53,13 +53,13 @@ theorem ricci_trace_pinching_scaleMetric_pullback_iff
 theorem ricci_trace_pinching_pullback_iff
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) (c : ℝ) :
     (∀ x : M, ∀ v : TangentSpace I x,
-      c * metricScalarAt (Diffeomorph.pullbackMetric g Phi) x *
-          (Diffeomorph.pullbackMetric g Phi).inner x v v ≤
-        ricciTensor (Diffeomorph.pullbackMetric g Phi) x v v) ↔
+      c * metricScalarAt (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi) x *
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi).inner x v v ≤
+        ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi) x v v) ↔
     ∀ y : N, ∀ v : TangentSpace I y,
       c * metricScalarAt g y * g.inner y v v ≤ ricciTensor g y v v := by
-  simp only [metricScalarAt_pullback, Diffeomorph.pullbackMetric_inner,
-    DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback]
+  simp only [metricScalarAt_pullback, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricciTensor_pullback]
   constructor
   · intro h
     refine (Phi.surjective.forall (p := fun y : N =>
@@ -78,7 +78,7 @@ theorem ricci_trace_pinching_pullback_iff
 theorem scalar_pos_of_pullback_scaleMetric
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N)
     (s : ℝ) (hs : 0 < s)
-    (h : ∀ x : M, 0 < metricScalarAt (Diffeomorph.pullbackMetric (scaleMetric s hs g) Phi) x) :
+    (h : ∀ x : M, 0 < metricScalarAt (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (scaleMetric s hs g) Phi) x) :
     ∀ y : N, 0 < metricScalarAt g y := by
   intro y
   obtain ⟨x, rfl⟩ := Phi.surjective y

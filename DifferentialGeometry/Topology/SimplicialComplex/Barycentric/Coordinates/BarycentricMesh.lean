@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Convex.CentroidMesh
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates
 
 open Set Metric _root_.Topology Filter
 
@@ -76,4 +76,4 @@ theorem exists_barycentric_mesh_bound_lt (d : ℕ) (D : ℝ) {ε : ℝ} (hε : 0
     ∃ N : ℕ, ∀ n ≥ N, ((d : ℝ) / (d + 1)) ^ n * D < ε :=
   eventually_atTop.mp ((tendsto_barycentric_mesh_bound d D).eventually (gt_mem_nhds hε))
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates

@@ -33,7 +33,7 @@ theorem abs_inner_add_sub_le (g : SmoothRiemannianMetric I M) (x : M) (X Y : Tan
     simp only [map_add, add_apply]
     rw [g.symm x Y X]; ring
   rw [hexp]
-  have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g x X Y
+  have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g x X Y
   set a := Real.sqrt (g.inner x X X)
   set b := Real.sqrt (g.inner x Y Y)
   have ha2 : a ^ 2 = g.inner x X X := Real.sq_sqrt (hnn X)

@@ -14,9 +14,9 @@ noncomputable section
 open Manifold MeasureTheory
 open scoped Manifold ContDiff RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -210,7 +210,7 @@ theorem weightedResolventDirichlet_oneSub_smul_dirichletLaplacian
   rw [h]
   ring
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end
 
@@ -220,11 +220,11 @@ noncomputable section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal NNReal
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -364,17 +364,17 @@ theorem exists_unique_dirichlet_semilinear_solution_of_lipschitz
   exact ⟨u, hu, fun v hv => dirichlet_semilinear_solution_unique_of_lipschitz
     g τ hτ hF hFzero hL f v u hv hu⟩
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open MeasureTheory Filter
 open scoped _root_.Manifold ContDiff ENNReal NNReal
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -415,6 +415,6 @@ theorem exists_regularizedExp_dirichlet_solution
   rw [heq, hxN]
   ring
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 end

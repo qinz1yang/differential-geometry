@@ -14,8 +14,7 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Extinction
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauClassical
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -59,7 +58,7 @@ structure HomogeneousCoordinates (g : SmoothRiemannianMetric I Q) (n : ℕ) wher
 structure InteriorSmoothDisk where
   map : C(DifferentialGeometry.Geometry.Measure.Disk, Q)
   smooth : ∀ z : DifferentialGeometry.Geometry.Measure.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
-    Nonempty (Width.DiskLocalExtension (I := I) map z)
+    Nonempty (Plateau.DiskLocalExtension (I := I) map z)
 
 def InteriorSmoothDisk.differential (u : InteriorSmoothDisk (I := I) (Q := Q))
     (z : DifferentialGeometry.Geometry.Measure.Disk) (v : ℂ) : TangentSpace I (u.map z) := by
@@ -79,7 +78,7 @@ variable [FiniteDimensional ℝ E] [CompleteSpace E]
 def InteriorSmoothDisk.IsHarmonic (u : InteriorSmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) : Prop :=
   ∀ z : DifferentialGeometry.Geometry.Measure.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
-    ∀ F : Width.DiskLocalExtension (I := I) u.map z,
-      Width.diskLocalTension g F.map (z : ℂ) = 0
+    ∀ F : Plateau.DiskLocalExtension (I := I) u.map z,
+      Plateau.diskLocalTension g F.map (z : ℂ) = 0
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauClassical

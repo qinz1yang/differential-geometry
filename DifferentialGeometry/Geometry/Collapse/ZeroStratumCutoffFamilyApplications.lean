@@ -12,17 +12,16 @@ noncomputable section
 
 open Bundle Manifold Set Metric Filter
 open scoped Topology ContDiff Manifold ENNReal
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v uE uH
 
@@ -44,14 +43,14 @@ theorem eventually_zero_cutoff_family_of_assignment (hdim : Module.finrank ℝ E
         (g : ∀ i, SmoothRiemannianMetric I (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ LipschitzWith (Real.toNNReal Λ) ρ ∧
         ∀ r : X i → ℝ, ∀ hlower : ∀ p, T * ρ p ≤ r p, (∀ p, r p ≤ V * ρ p) →
         ∀ (N C : X i → Type v) [mN : ∀ j, MetricSpace (N j)] [∀ j, ProperSpace (N j)]
           [mC : ∀ j, MetricSpace (C j)] [∀ j, ProperSpace (C j)]
-          (n₀ : ∀ j, N j) (o : ∀ j, C j), (∀ j, RadialConeData (o j)) →
+          (n₀ : ∀ j, N j) (o : ∀ j, C j), (∀ j, DifferentialGeometry.Geometry.Metric.RadialConeData (o j)) →
         ∀ (δ : X i → ℝ) (η : X i → X i → ℝ) (O : X i → Set (X i)) {e : ℝ}, e < 1 / 40 →
         ∃ J : Set (X i), J.Finite ∧ J.PairwiseDisjoint (fun j => ball j (r j)) ∧
           ((∀ j ∈ J,
@@ -80,7 +79,7 @@ theorem eventually_zero_cutoff_family_of_assignment (hdim : Module.finrank ℝ E
                   ((mul_pos hT (hρpos j)).trans_le (hlower j))) 2) (g i)) (η j) q)
                 (gradFun (scaleMetric ((r j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr
                   ((mul_pos hT (hρpos j)).trans_le (hlower j))) 2) (g i)) (η j) q)) ≤ 1 + ε) →
-          scaledSplittingStratum.{u, 0} ρ hρpos β 0 ⊆ ⋃ j ∈ J, ball j (r j / 10) ∧
+          DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρpos β 0 ⊆ ⋃ j ∈ J, ball j (r j / 10) ∧
           (∀ j ∈ J, tsupport (fun x => annularCutoff cutoffProfile (η j x)) ⊆ ball j (r j)) ∧
           J.PairwiseDisjoint fun j => tsupport fun x => annularCutoff cutoffProfile (η j x)) := by
   obtain ⟨a₂, ha₂, hS2⟩ :=

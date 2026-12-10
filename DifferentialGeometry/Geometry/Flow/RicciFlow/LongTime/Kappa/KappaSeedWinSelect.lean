@@ -105,13 +105,13 @@ private theorem exists_subseq_seedWin_or_eventually_fresh {nr : ℝ → ℝ} {c 
     · exact absurd h hn
     · exact ⟨k, hk1, hk2, h2, hk3⟩
 
-theorem seedWin_of_badSeed {Kh : ℕ → ObservedHistory.{u}} (q : CutoffParameters)
+theorem seedWin_of_badSeed {Kh : ℕ → EventData.ObservedHistory.{u}} (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcanonical : ∀ n (v : Icc (0 : ℝ) (Kh n).horizon) (z : ((Kh n).stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1 C2 z, W.capTubeHasNeckChart eps)
     (hderivative : ∀ n (v : Icc (0 : ℝ) (Kh n).horizon) (z : ((Kh n).stageAt v).Carrier),
       (Kh n).time ((Kh n).activeStage v) < (v : ℝ) → (v : ℝ) < (Kh n).horizon →
@@ -176,13 +176,13 @@ private theorem leftShift_radii {r R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n) (hR
   calc r n / 200 * Real.sqrt (R n) / 2 = r n / 200 * (Real.sqrt (R n) / 2) := by ring
     _ ≤ r n / 200 * Real.sqrt (R' n) := mul_le_mul_of_nonneg_left hsq (by positivity)
 
-theorem leftShift_selection_data {Kh : ℕ → ObservedHistory.{u}} (q : CutoffParameters)
+theorem leftShift_selection_data {Kh : ℕ → EventData.ObservedHistory.{u}} (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcanonical : ∀ n (v : Icc (0 : ℝ) (Kh n).horizon) (z : ((Kh n).stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1 C2 z, W.capTubeHasNeckChart eps)
     (hderivative : ∀ n (v : Icc (0 : ℝ) (Kh n).horizon) (z : ((Kh n).stageAt v).Carrier),
       (Kh n).time ((Kh n).activeStage v) < (v : ℝ) → (v : ℝ) < (Kh n).horizon →

@@ -54,7 +54,7 @@ noncomputable section
 open MeasureTheory Set Filter Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -75,25 +75,25 @@ theorem gradient_energy_ae_eq_on_compact_chart_overlap
       (fun x => L (χB (v x) • ΦB.symm (v x)) i) Ω)
     {c : EuclideanSpace ℝ (Fin d)} {r : ℝ} (hball : closedBall c r ⊆ Ω) :
     ∀ᵐ x ∂(volume.restrict (ball c r)).restrict (v ⁻¹' K), ∀ j : Fin d,
-      pullbackMetricCoefficients g ΦB (ΦB.symm (v x))
+      DifferentialGeometry.Geometry.pullbackMetricCoefficients g ΦB (ΦB.symm (v x))
         (L.symm (WithLp.toLp 2 (fun i => (hB i).weakGrad x j)))
         (L.symm (WithLp.toLp 2 (fun i => (hB i).weakGrad x j))) =
-      pullbackMetricCoefficients g ΦA (ΦA.symm (v x))
+      DifferentialGeometry.Geometry.pullbackMetricCoefficients g ΦA (ΦA.symm (v x))
         (L.symm (WithLp.toLp 2 (fun i => (hA i).weakGrad x j)))
         (L.symm (WithLp.toLp 2 (fun i => (hA i).weakGrad x j))) := by
   let : NormedAddCommGroup (EuclideanSpace ℝ (Fin m) →L[ℝ]
       EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   obtain ⟨R, hR, _, ⟨C, _, hC⟩, htrans⟩ :=
-    exists_compactly_supported_chart_transition_pullback_metric L g ΦA ΦB hK hKA hKB
+    DifferentialGeometry.Geometry.exists_compactly_supported_chart_transition_pullback_metric L g ΦA ΦB hK hKA hKB
   let PA : M → EuclideanSpace ℝ (Fin m) := fun p => L (χA p • ΦA.symm p)
   let PB : M → EuclideanSpace ℝ (Fin m) := fun p => L (χB p • ΦB.symm p)
   let BA : M → EuclideanSpace ℝ (Fin m) →L[ℝ]
       EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ := fun p =>
-    (pullbackMetricCoefficients g ΦA (ΦA.symm p)).bilinearComp
+    (DifferentialGeometry.Geometry.pullbackMetricCoefficients g ΦA (ΦA.symm p)).bilinearComp
       L.symm.toContinuousLinearMap L.symm.toContinuousLinearMap
   let BB : M → EuclideanSpace ℝ (Fin m) →L[ℝ]
       EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ := fun p =>
-    (pullbackMetricCoefficients g ΦB (ΦB.symm p)).bilinearComp
+    (DifferentialGeometry.Geometry.pullbackMetricCoefficients g ΦB (ΦB.symm p)).bilinearComp
       L.symm.toContinuousLinearMap L.symm.toContinuousLinearMap
   have hvalue : ∀ p ∈ K, R (PA p) = PB p := by
     intro p hp
@@ -109,7 +109,7 @@ theorem gradient_energy_ae_eq_on_compact_chart_overlap
   simpa only [BA, BB, ContinuousLinearMap.bilinearComp_apply,
     ContinuousLinearEquiv.coe_coe] using h
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 end
 
@@ -123,7 +123,7 @@ noncomputable section
 open MeasureTheory Set Filter Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -143,10 +143,10 @@ theorem gradient_energy_ae_eq_restrict_compact_chart_overlap
     (hB : ∀ i : Fin m, DeGiorgi.MemW1pWitness 2
       (fun x => L (χB (v x) • ΦB.symm (v x)) i) Ω)
     : ∀ᵐ x ∂(volume.restrict Ω).restrict (v ⁻¹' K), ∀ j : Fin d,
-      pullbackMetricCoefficients g ΦB (ΦB.symm (v x))
+      DifferentialGeometry.Geometry.pullbackMetricCoefficients g ΦB (ΦB.symm (v x))
         (L.symm (WithLp.toLp 2 (fun i => (hB i).weakGrad x j)))
         (L.symm (WithLp.toLp 2 (fun i => (hB i).weakGrad x j))) =
-      pullbackMetricCoefficients g ΦA (ΦA.symm (v x))
+      DifferentialGeometry.Geometry.pullbackMetricCoefficients g ΦA (ΦA.symm (v x))
         (L.symm (WithLp.toLp 2 (fun i => (hA i).weakGrad x j)))
         (L.symm (WithLp.toLp 2 (fun i => (hA i).weakGrad x j))) := by
   rw [← Measure.restrict_comm hΩ.measurableSet]
@@ -156,7 +156,7 @@ theorem gradient_energy_ae_eq_restrict_compact_chart_overlap
   exact gradient_energy_ae_eq_on_compact_chart_overlap L g ΦA ΦB hK hKA hKB
     hχA hχB hΩ hv hA hB hball
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 end
 
@@ -170,7 +170,7 @@ noncomputable section
 open MeasureTheory Set Filter Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -190,10 +190,10 @@ theorem gradient_energy_ae_eq_restrict_open_chart_overlap
     (hB : ∀ i : Fin m, DeGiorgi.MemW1pWitness 2
       (fun x => L (χB (v x) • ΦB.symm (v x)) i) Ω)
     : ∀ᵐ x ∂(volume.restrict Ω).restrict (v ⁻¹' O), ∀ j : Fin d,
-      pullbackMetricCoefficients g ΦB (ΦB.symm (v x))
+      DifferentialGeometry.Geometry.pullbackMetricCoefficients g ΦB (ΦB.symm (v x))
         (L.symm (WithLp.toLp 2 (fun i => (hB i).weakGrad x j)))
         (L.symm (WithLp.toLp 2 (fun i => (hB i).weakGrad x j))) =
-      pullbackMetricCoefficients g ΦA (ΦA.symm (v x))
+      DifferentialGeometry.Geometry.pullbackMetricCoefficients g ΦA (ΦA.symm (v x))
         (L.symm (WithLp.toLp 2 (fun i => (hA i).weakGrad x j)))
         (L.symm (WithLp.toLp 2 (fun i => (hA i).weakGrad x j))) := by
   let : FiniteDimensional ℝ E := L.symm.toLinearEquiv.finiteDimensional
@@ -209,7 +209,7 @@ theorem gradient_energy_ae_eq_restrict_open_chart_overlap
     (fun p hp => hχA p (hsub n hp)) (fun p hp => hχB p (hsub n hp))
     hΩ hv hA hB
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 end
 
@@ -225,7 +225,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -238,7 +238,7 @@ def weakChartEnergyDensity {d m : ℕ} (g : SmoothRiemannianMetric I M)
     (h : ∀ k : Fin m, DeGiorgi.MemW1pWitness 2
       (fun x => L (χ (v x) • Φ.symm (v x)) k) Ω)
     (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
-  (1 / 2 : ℝ) * ∑ j : Fin d, pullbackMetricCoefficients g Φ (Φ.symm (v x))
+  (1 / 2 : ℝ) * ∑ j : Fin d, DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (Φ.symm (v x))
     (L.symm (WithLp.toLp 2 (fun k => (h k).weakGrad x j)))
     (L.symm (WithLp.toLp 2 (fun k => (h k).weakGrad x j)))
 
@@ -252,7 +252,7 @@ theorem weakChartEnergyDensity_nonneg {d m : ℕ} (g : SmoothRiemannianMetric I 
   apply mul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)
   apply Finset.sum_nonneg
   intro j _
-  exact (pullbackMetricCoefficients_isPosSemidef g Φ (Φ.symm (v x))).isNonneg.nonneg _
+  exact (DifferentialGeometry.Geometry.pullbackMetricCoefficients_isPosSemidef g Φ (Φ.symm (v x))).isNonneg.nonneg _
 
 variable [T2Space M] [MeasurableSpace M] [BorelSpace M]
 
@@ -277,7 +277,7 @@ theorem weakChartEnergyDensity_ae_eq_on_open_overlap
   congr 1
   exact Finset.sum_congr rfl (fun j _ => (hx j).symm)
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 end
 
@@ -291,7 +291,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -312,7 +312,7 @@ theorem weighted_chart_energy_density_nonneg_integrable
       WithLp.toLp 2 (fun k => (hw k).weakGrad x j)
     let B (p : M) : EuclideanSpace ℝ (Fin m) →L[ℝ]
         EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ :=
-      (ρ p • pullbackMetricCoefficients g Φ (Φ.symm p)).bilinearComp
+      (ρ p • DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (Φ.symm p)).bilinearComp
         L.symm.toContinuousLinearMap L.symm.toContinuousLinearMap
     let e (x : EuclideanSpace ℝ (Fin d)) := (1 / 2 : ℝ) * ∑ j : Fin d,
       B (v x) (G j x) (G j x)
@@ -326,23 +326,23 @@ theorem weighted_chart_energy_density_nonneg_integrable
   let G (j : Fin d) (x : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin m) :=
     WithLp.toLp 2 (fun k => (hw k).weakGrad x j)
   let Q (p : M) : E →L[ℝ] E →L[ℝ] ℝ :=
-    ρ p • pullbackMetricCoefficients g Φ (Φ.symm p)
+    ρ p • DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (Φ.symm p)
   let B (p : M) : EuclideanSpace ℝ (Fin m) →L[ℝ]
       EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ :=
     (Q p).bilinearComp L.symm.toContinuousLinearMap L.symm.toContinuousLinearMap
   let e (x : EuclideanSpace ℝ (Fin d)) := (1 / 2 : ℝ) * ∑ j : Fin d,
     B (v x) (G j x) (G j x)
-  have hQOn : ContinuousOn (fun p => pullbackMetricCoefficients g Φ (Φ.symm p)) Φ.target :=
-    ((contDiffOn_pullback_metric_coefficients g Φ.open_source
+  have hQOn : ContinuousOn (fun p => DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (Φ.symm p)) Φ.target :=
+    ((DifferentialGeometry.Geometry.contDiffOn_pullback_metric_coefficients g Φ.open_source
       Φ.contMDiffOn_toFun).contMDiffOn.comp Φ.contMDiffOn_invFun
         (fun p hp => Φ.toOpenPartialHomeomorph.map_target hp)).continuousOn
   have hQ : Continuous Q := by
     refine continuous_of_tsupport fun p hp => ?_
     have hpTarget : p ∈ Φ.target := hρsupport (tsupport_smul_subset_left ρ
-      (fun p => pullbackMetricCoefficients g Φ (Φ.symm p)) hp)
+      (fun p => DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (Φ.symm p)) hp)
     exact hρ.continuousAt.smul (hQOn.continuousAt (Φ.open_target.mem_nhds hpTarget))
   have hQc : HasCompactSupport Q := hρc.mono (Function.support_smul_subset_left ρ
-    (fun p => pullbackMetricCoefficients g Φ (Φ.symm p)))
+    (fun p => DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (Φ.symm p)))
   obtain ⟨C, hC⟩ := hQ.bounded_above_of_compact_support hQc
   have hG (j : Fin d) : MemLp (G j) 2 (volume.restrict Ω) :=
     MemLp.of_eval_piLp fun k => (hw k).weakGrad_component_memLp j
@@ -360,17 +360,17 @@ theorem weighted_chart_energy_density_nonneg_integrable
     apply mul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)
     apply Finset.sum_nonneg
     intro j _
-    change 0 ≤ ρ (v x) * pullbackMetricCoefficients g Φ (Φ.symm (v x))
+    change 0 ≤ ρ (v x) * DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (Φ.symm (v x))
       (L.symm (G j x)) (L.symm (G j x))
     exact mul_nonneg (hρnonneg (v x))
-      ((pullbackMetricCoefficients_isPosSemidef g Φ (Φ.symm (v x))).isNonneg.nonneg _)
+      ((DifferentialGeometry.Geometry.pullbackMetricCoefficients_isPosSemidef g Φ (Φ.symm (v x))).isNonneg.nonneg _)
   have he : Integrable e (volume.restrict Ω) :=
     (integrable_finsetSum Finset.univ (fun j _ => hcolumn j)).const_mul (1 / 2 : ℝ)
   refine ⟨hnonneg, hcolumn, he, ?_⟩
   change (∫ x in Ω, (1 / 2 : ℝ) * ∑ j : Fin d, B (v x) (G j x) (G j x)) = _
   rw [integral_const_mul, integral_finsetSum Finset.univ (fun j _ => hcolumn j)]
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 end
 
@@ -384,7 +384,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -522,7 +522,7 @@ theorem integrable_chartPartitionEnergyDensity [Countable ι]
   exact ⟨integrable_tsum_of_summable_integral_norm f hfi hsum,
     (integral_tsum_of_summable_integral_norm hfi hsum).symm⟩
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 end
 

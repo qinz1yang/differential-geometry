@@ -38,7 +38,7 @@ theorem exists_current_carrier_band_filling
     (hΨ : IsPLOn 3 3 Ψ (interior (G (ends e).1 '' Cc (ends e).1)))
     (hrim : Disjoint K (G (ends e).2 '' (Bb₀ e ∪ Bb₁ e)))
     (hkeep : ∀ i : I, Disjoint K (Pg e i.1.val))
-    (hcarry : ∀ i : I, CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e))
+    (hcarry : ∀ i : I, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e))
     (htrace : G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2) =
       ⋃ i : I, Pg e i.1.val) :
     ∃ i j : I, i ≠ j ∧ ∃ D F : Set M₂,

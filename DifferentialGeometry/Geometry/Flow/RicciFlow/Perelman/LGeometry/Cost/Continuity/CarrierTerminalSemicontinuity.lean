@@ -19,7 +19,6 @@ open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -29,14 +28,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
 private theorem chart_tail_lim
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T c b : Real) (hcb : c < b) (p : M) (gamma : Real → M)
     (u0 : timeH1 E (b - c))
@@ -233,7 +232,7 @@ private theorem chart_tail_lim
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] in
 private theorem lCost_lt_of_join_of_carrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T tau : Real) (htau : 0 < tau) (c : Real)
     (hc : 0 < c) (hcb : c < Real.sqrt tau)
     (x y : M) (alpha beta : Real → M)
@@ -306,7 +305,7 @@ private theorem lCost_lt_of_join_of_carrier
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem lCost_lt_event_of_carrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T tau : Real) (htau : 0 < tau)
     (x y : M) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
@@ -328,7 +327,7 @@ theorem lCost_lt_event_of_carrier
     apply intervalIntegral.integral_nonneg hb.le
     intro s hs
     change 0 ≤ (1 / 2 : ℝ) * (S.metric (T - s ^ 2)).inner (beta s)
-      (lVelocity (I := I) beta s) (lVelocity (I := I) beta s) +
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s) +
       2 * s ^ 2 * S.scalar (T - s ^ 2) (beta s)
     exact add_nonneg (mul_nonneg (by norm_num)
       (lRegularizedSpeedSq_nonneg S T beta s))
@@ -541,7 +540,7 @@ theorem lCost_lt_event_of_carrier
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem upperSemicontinuous_lCost_of_carrier_of_scalar_nonneg
     [PreconnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T tau : ℝ) (htau : 0 < tau) (x : M)
     (hcarrier : ∀ s ∈ Icc (0 : ℝ) (Real.sqrt tau), T - s ^ 2 ∈ D.carrier)
     (hscalar : ∀ s ∈ Icc (0 : ℝ) (Real.sqrt tau), ∀ z : M, 0 ≤ S.scalar (T - s ^ 2) z) :

@@ -13,20 +13,20 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortRegions
 
 section ExternalPortSlimDefinitions
 
 local instance carrierChartsSlim :
-    ChartedSpace (EuclideanHalfSpace 3) carrierW.Carrier := by
+    ChartedSpace (EuclideanHalfSpace 3) ExternalPortCusps.carrierW.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) (productSet.{0} 2)
   exact inferInstance
 
-def extportZeroDomains : ZeroDomains carrierW where
+def extportZeroDomains : ZeroDomains ExternalPortCusps.carrierW where
   count := 0
   piece i := i.elim0
   disjoint i := i.elim0
@@ -40,7 +40,7 @@ def extportZeroDomains : ZeroDomains carrierW where
   range_eq i := i.elim0
   model i := i.elim0
 
-def slimRadii : BandRadii where
+def slimRadii : ExternalPortBand.BandRadii where
   r0 := 1
   r1 := 3 / 2
   twist := 0
@@ -50,41 +50,41 @@ def slimRadii : BandRadii where
   r1_le := by norm_num
   ne := by norm_num
 
-def slimPiece : PieceEmbedding carrierW := bandPiece slimRadii
+def slimPiece : PieceEmbedding ExternalPortCusps.carrierW := ExternalPortBand.bandPiece slimRadii
 
-def slimModel : SlimModel slimPiece := .torusInterval (bandProduct slimRadii)
+def slimModel : SlimModel slimPiece := .torusInterval (ExternalPortBand.bandProduct slimRadii)
 
 theorem range_slimPiece :
-    range slimPiece.map = {x | 1 ≤ rad x ∧ rad x ≤ 3 / 2} := by
-  rw [slimPiece, range_bandPiece]
+    range slimPiece.map = {x | 1 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 3 / 2} := by
+  rw [slimPiece, ExternalPortBand.range_bandPiece]
   ext x
-  change (rad x - 1) * (rad x - 3 / 2) ≤ 0 ↔ _
+  change (ExternalPortCusps.rad x - 1) * (ExternalPortCusps.rad x - 3 / 2) ≤ 0 ↔ _
   constructor
   · intro h
     constructor
     · by_contra hlt
       rw [not_le] at hlt
-      have : 0 < (rad x - 1) * (rad x - 3 / 2) :=
+      have : 0 < (ExternalPortCusps.rad x - 1) * (ExternalPortCusps.rad x - 3 / 2) :=
         mul_pos_of_neg_of_neg (by linarith) (by linarith)
       linarith
     · by_contra hlt
       rw [not_le] at hlt
-      have : 0 < (rad x - 1) * (rad x - 3 / 2) := mul_pos (by linarith) (by linarith)
+      have : 0 < (ExternalPortCusps.rad x - 1) * (ExternalPortCusps.rad x - 3 / 2) := mul_pos (by linarith) (by linarith)
       linarith
   · rintro ⟨h1, h2⟩
     exact mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
 
 theorem slimEnd_image (b : Bool) :
     slimPiece.map '' slimModelEnd slimModel b =
-      {x | rad x = bandEndRadius slimRadii b} := by
+      {x | ExternalPortCusps.rad x = ExternalPortBand.bandEndRadius slimRadii b} := by
   refine ((range_comp _ _).symm).trans ?_
-  exact range_bandEnd_map slimRadii b
+  exact ExternalPortBand.range_bandEnd_map slimRadii b
 
-def slimSharedFace : NeighbourFace extportZeroDomains extportCuspCores :=
-  .inr ⟨1, ⟨extportCuspCores.internalModelFace 1, rfl⟩⟩
+def slimSharedFace : NeighbourFace extportZeroDomains ExternalPortCusps.extportCuspCores :=
+  .inr ⟨1, ⟨ExternalPortCusps.extportCuspCores.internalModelFace 1, rfl⟩⟩
 
 def slimEndKind (e : SlimEnd fun _ : Fin 1 => slimModel) :
-    Option (NeighbourFace extportZeroDomains extportCuspCores) :=
+    Option (NeighbourFace extportZeroDomains ExternalPortCusps.extportCuspCores) :=
   cond e.1.2 none (some slimSharedFace)
 
 theorem slimEndKind_eq_none_iff {e : SlimEnd fun _ : Fin 1 => slimModel} :
@@ -92,41 +92,41 @@ theorem slimEndKind_eq_none_iff {e : SlimEnd fun _ : Fin 1 => slimModel} :
   unfold slimEndKind
   cases e.1.2 <;> simp
 
-def slimEndFn : carrierW.Carrier → ℝ := carrierRadialFn (-(9 / 4)) 1
+def slimEndFn : ExternalPortCusps.carrierW.Carrier → ℝ := ExternalPortCusps.carrierRadialFn (-(9 / 4)) 1
 
-def slimEndNear : TopologicalSpace.Opens carrierW.Carrier :=
-  ⟨{x | |rad x - 3 / 2| < 1 / 4},
-    isOpen_lt (continuous_abs.comp (continuous_rad.sub continuous_const)) continuous_const⟩
+def slimEndNear : TopologicalSpace.Opens ExternalPortCusps.carrierW.Carrier :=
+  ⟨{x | |ExternalPortCusps.rad x - 3 / 2| < 1 / 4},
+    isOpen_lt (continuous_abs.comp (ExternalPortCusps.continuous_rad.sub continuous_const)) continuous_const⟩
 
 theorem slimEndNear_interior :
-    (slimEndNear : Set carrierW.Carrier) ⊆ carrierW.interior := by
+    (slimEndNear : Set ExternalPortCusps.carrierW.Carrier) ⊆ ExternalPortCusps.carrierW.interior := by
   intro x hx
-  have hx' := abs_lt.mp (show |rad x - 3 / 2| < 1 / 4 from hx)
-  exact mem_carrier_interior (by linarith [hx'.1]) (by linarith [hx'.2])
+  have hx' := abs_lt.mp (show |ExternalPortCusps.rad x - 3 / 2| < 1 / 4 from hx)
+  exact ExternalPortCusps.mem_carrier_interior (by linarith [hx'.1]) (by linarith [hx'.2])
 
-theorem slimEndFn_eq (x : carrierW.Carrier) :
-    slimEndFn x = rad x ^ 2 - 9 / 4 := by
-  rw [slimEndFn, carrierRadialFn]
+theorem slimEndFn_eq (x : ExternalPortCusps.carrierW.Carrier) :
+    slimEndFn x = ExternalPortCusps.rad x ^ 2 - 9 / 4 := by
+  rw [slimEndFn, ExternalPortCusps.carrierRadialFn]
   ring
 
 theorem slimEnd_level :
-    {x : carrierW.Carrier | rad x = 3 / 2} =
+    {x : ExternalPortCusps.carrierW.Carrier | ExternalPortCusps.rad x = 3 / 2} =
       {x | x ∈ slimEndNear ∧ slimEndFn x = 0} := by
   ext x
-  have hx := rad_pos x
+  have hx := ExternalPortCusps.rad_pos x
   constructor
   · intro h
-    have h' : rad x = 3 / 2 := h
+    have h' : ExternalPortCusps.rad x = 3 / 2 := h
     refine ⟨?_, ?_⟩
-    · change |rad x - 3 / 2| < 1 / 4
+    · change |ExternalPortCusps.rad x - 3 / 2| < 1 / 4
       rw [h', sub_self, abs_zero]
       norm_num
     · rw [slimEndFn_eq, h']
       norm_num
   · rintro ⟨-, h⟩
     rw [slimEndFn_eq] at h
-    have h3 : (rad x - 3 / 2) * (rad x + 3 / 2) = 0 := by
-      rw [← sub_eq_zero.mpr (show rad x ^ 2 = 9 / 4 by linarith)]
+    have h3 : (ExternalPortCusps.rad x - 3 / 2) * (ExternalPortCusps.rad x + 3 / 2) = 0 := by
+      rw [← sub_eq_zero.mpr (show ExternalPortCusps.rad x ^ 2 = 9 / 4 by linarith)]
       ring
     exact sub_eq_zero.mp ((mul_eq_zero.mp h3).resolve_right (by linarith))
 
@@ -135,35 +135,35 @@ theorem slimEnd_sublevel :
       {x | x ∈ slimEndNear ∧ slimEndFn x ≤ 0} := by
   rw [range_slimPiece]
   ext x
-  have hx := rad_pos x
+  have hx := ExternalPortCusps.rad_pos x
   constructor
   · rintro ⟨⟨-, h2⟩, h3⟩
     refine ⟨h3, ?_⟩
     rw [slimEndFn_eq]
     nlinarith
   · rintro ⟨h3, h4⟩
-    have h3' := abs_lt.mp (show |rad x - 3 / 2| < 1 / 4 from h3)
+    have h3' := abs_lt.mp (show |ExternalPortCusps.rad x - 3 / 2| < 1 / 4 from h3)
     rw [slimEndFn_eq] at h4
     refine ⟨⟨by linarith [h3'.1], ?_⟩, h3⟩
     nlinarith
 
-def extportSlim : SlimPieces carrierW extportZeroDomains extportCuspCores where
+def extportSlim : SlimPieces ExternalPortCusps.carrierW extportZeroDomains ExternalPortCusps.extportCuspCores where
   count := 1
   piece _ := slimPiece
   model _ := slimModel
   disjoint j j' h := (h (Subsingleton.elim j j')).elim
-  endFace e := bandModelFace slimRadii e.1.2
+  endFace e := ExternalPortBand.bandModelFace slimRadii e.1.2
   endFace_eq _ := rfl
   endFace_exhausted j F := by
-    rcases bandModelFace_cases slimRadii F with h | h
+    rcases ExternalPortBand.bandModelFace_cases slimRadii F with h | h
     · exact ⟨false, trivial, h.symm⟩
     · exact ⟨true, trivial, h.symm⟩
   endKind := slimEndKind
   endFn _ := slimEndFn
   endNear _ := slimEndNear
   endNear_interior _ := slimEndNear_interior
-  endFn_smooth _ := (contMDiff_carrierRadialFn _ _).contMDiffOn
-  endFn_regular _ x _ _ := carrierRadialFn_regular one_ne_zero x
+  endFn_smooth _ := (ExternalPortCusps.contMDiff_carrierRadialFn _ _).contMDiffOn
+  endFn_regular _ x _ _ := ExternalPortCusps.carrierRadialFn_regular one_ne_zero x
   endFn_level e := by
     have he : e.1.1.2 = true := (slimEndKind_eq_none_iff (e := e.1)).mp e.2
     change slimPiece.map '' slimModelEnd slimModel e.1.1.2 = _
@@ -176,7 +176,7 @@ theorem extportSlim_piece (j : Fin 1) : extportSlim.piece j = slimPiece :=
 
 abbrev emptyEdgeBase : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)) := ⊥
 
-def extportEdgeBundle : EdgeBundle carrierW where
+def extportEdgeBundle : EdgeBundle ExternalPortCusps.carrierW where
   Base := emptyEdgeBase
   source := ⊥
   source_interior x hx := (TopologicalSpace.Opens.mem_bot.mp hx).elim
@@ -248,7 +248,7 @@ def extportEdgeModels : EdgeComponentModels extportEdgeBundle where
 end ExternalPortSlimDefinitions
 
 theorem slimUnion :
-    extportSlim.union = {x | 1 ≤ rad x ∧ rad x ≤ 3 / 2} := by
+    extportSlim.union = {x | 1 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 3 / 2} := by
   ext x
   simp only [SlimPieces.union, mem_iUnion]
   constructor
@@ -264,11 +264,11 @@ theorem slimUnion :
 
 theorem cuspUnion :
     (⋃ i, range (extportZeroDomains.piece i).map) ∪
-        ⋃ b, range (extportCuspCores.piece b).map =
-      {x | rad x ≤ 1 ∨ 2 ≤ rad x} := by
+        ⋃ b, range (ExternalPortCusps.extportCuspCores.piece b).map =
+      {x | ExternalPortCusps.rad x ≤ 1 ∨ 2 ≤ ExternalPortCusps.rad x} := by
   ext x
-  simp only [mem_union, mem_iUnion, Fin.exists_fin_two, extportCuspCores_piece,
-    range_cuspPiece_zero, range_cuspPiece_one, Set.mem_ofPred_eq]
+  simp only [mem_union, mem_iUnion, Fin.exists_fin_two, ExternalPortCusps.extportCuspCores_piece,
+    ExternalPortCusps.range_cuspPiece_zero, ExternalPortCusps.range_cuspPiece_one, Set.mem_ofPred_eq]
   constructor
   · rintro (⟨i, -⟩ | h | h)
     · exact i.elim0
@@ -279,44 +279,44 @@ theorem cuspUnion :
     · exact Or.inr (Or.inl h)
 
 theorem interior_cuspUnion :
-    interior {x : carrierW.Carrier | rad x ≤ 1 ∨ 2 ≤ rad x} =
-      {x | rad x < 1 ∨ 2 < rad x} := by
+    interior {x : ExternalPortCusps.carrierW.Carrier | ExternalPortCusps.rad x ≤ 1 ∨ 2 ≤ ExternalPortCusps.rad x} =
+      {x | ExternalPortCusps.rad x < 1 ∨ 2 < ExternalPortCusps.rad x} := by
   apply Subset.antisymm
   · intro x hx
-    have hx' : rad x ≤ 1 ∨ 2 ≤ rad x :=
-      (interior_subset hx : x ∈ {x : carrierW.Carrier | rad x ≤ 1 ∨ 2 ≤ rad x})
-    have hb := rad_bounds x
+    have hx' : ExternalPortCusps.rad x ≤ 1 ∨ 2 ≤ ExternalPortCusps.rad x :=
+      (interior_subset hx : x ∈ {x : ExternalPortCusps.carrierW.Carrier | ExternalPortCusps.rad x ≤ 1 ∨ 2 ≤ ExternalPortCusps.rad x})
+    have hb := ExternalPortCusps.rad_bounds x
     by_contra hne
     simp only [Set.mem_ofPred_eq, not_or, not_lt] at hne
     rcases hx' with h | h
     · obtain ⟨r, hr1, hr2, hr3, hr4⟩ := exists_scale_above x (by linarith)
-        (isOpen_interior.mem_nhds hx) (show rad x < 2 by linarith)
-      have hy : rad (scalePt x r) ≤ 1 ∨ 2 ≤ rad (scalePt x r) :=
+        (isOpen_interior.mem_nhds hx) (show ExternalPortCusps.rad x < 2 by linarith)
+      have hy : ExternalPortCusps.rad (scalePt x r) ≤ 1 ∨ 2 ≤ ExternalPortCusps.rad (scalePt x r) :=
         (interior_subset hr4 :
-          scalePt x r ∈ {x : carrierW.Carrier | rad x ≤ 1 ∨ 2 ≤ rad x})
+          scalePt x r ∈ {x : ExternalPortCusps.carrierW.Carrier | ExternalPortCusps.rad x ≤ 1 ∨ 2 ≤ ExternalPortCusps.rad x})
       rw [rad_scalePt_of_mem x (by linarith) hr3] at hy
       rcases hy with hy | hy <;> linarith
     · obtain ⟨r, hr1, hr2, hr3, hr4⟩ := exists_scale_below x (by linarith)
-        (isOpen_interior.mem_nhds hx) (show (1 : ℝ) < rad x by linarith)
-      have hy : rad (scalePt x r) ≤ 1 ∨ 2 ≤ rad (scalePt x r) :=
+        (isOpen_interior.mem_nhds hx) (show (1 : ℝ) < ExternalPortCusps.rad x by linarith)
+      have hy : ExternalPortCusps.rad (scalePt x r) ≤ 1 ∨ 2 ≤ ExternalPortCusps.rad (scalePt x r) :=
         (interior_subset hr4 :
-          scalePt x r ∈ {x : carrierW.Carrier | rad x ≤ 1 ∨ 2 ≤ rad x})
+          scalePt x r ∈ {x : ExternalPortCusps.carrierW.Carrier | ExternalPortCusps.rad x ≤ 1 ∨ 2 ≤ ExternalPortCusps.rad x})
       rw [rad_scalePt_of_mem x hr3 (by linarith)] at hy
       rcases hy with hy | hy <;> linarith
   · exact interior_maximal (fun x hx => hx.imp le_of_lt le_of_lt)
-      ((isOpen_lt continuous_rad continuous_const).union
-        (isOpen_lt continuous_const continuous_rad))
+      ((isOpen_lt ExternalPortCusps.continuous_rad continuous_const).union
+        (isOpen_lt continuous_const ExternalPortCusps.continuous_rad))
 
 theorem junctionRegion_eq :
-    Decomposition.zeroCuspComplement extportZeroDomains extportCuspCores =
-      {x | 1 ≤ rad x ∧ rad x ≤ 2} := by
+    Decomposition.zeroCuspComplement extportZeroDomains ExternalPortCusps.extportCuspCores =
+      {x | 1 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 2} := by
   rw [Decomposition.zeroCuspComplement, cuspUnion, interior_cuspUnion]
   ext x
   simp only [mem_compl_iff, Set.mem_ofPred_eq, not_or, not_lt]
 
 theorem relInt_junctionRegion_slim :
-    Topology.relInterior (Decomposition.zeroCuspComplement extportZeroDomains extportCuspCores) extportSlim.union =
-      {x | 1 ≤ rad x ∧ rad x < 3 / 2} := by
+    Topology.relInterior (Decomposition.zeroCuspComplement extportZeroDomains ExternalPortCusps.extportCuspCores) extportSlim.union =
+      {x | 1 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x < 3 / 2} := by
   rw [junctionRegion_eq, slimUnion]
   apply Subset.antisymm
   · intro x hx
@@ -324,26 +324,26 @@ theorem relInt_junctionRegion_slim :
     refine ⟨hxs.2.1, lt_of_le_of_ne hxs.2.2 fun h => ?_⟩
     refine not_mem_relInt (fun U hU => ?_) hx
     obtain ⟨r, hr1, hr2, hr3, hr4⟩ :=
-      exists_scale_above x (by linarith) hU (show rad x < 2 by linarith)
+      exists_scale_above x (by linarith) hU (show ExternalPortCusps.rad x < 2 by linarith)
     have hrad := rad_scalePt_of_mem x (r := r) (by linarith) hr3
     refine ⟨scalePt x r, hr4, ?_, ?_⟩
-    · change 1 ≤ rad (scalePt x r) ∧ rad (scalePt x r) ≤ 2
+    · change 1 ≤ ExternalPortCusps.rad (scalePt x r) ∧ ExternalPortCusps.rad (scalePt x r) ≤ 2
       rw [hrad]
       constructor <;> linarith
     · intro hy
-      have hy' : rad (scalePt x r) ≤ 3 / 2 := hy.2
+      have hy' : ExternalPortCusps.rad (scalePt x r) ≤ 3 / 2 := hy.2
       rw [hrad] at hy'
       linarith
   · intro x hx
-    have hxA : x ∈ {x : carrierW.Carrier | 1 ≤ rad x ∧ rad x ≤ 2} :=
+    have hxA : x ∈ {x : ExternalPortCusps.carrierW.Carrier | 1 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 2} :=
       ⟨hx.1, by linarith [hx.2]⟩
-    refine mem_relInt_of_isOpen (O := {y | rad y < 3 / 2})
-      (isOpen_lt continuous_rad continuous_const) ?_ hxA hx.2
+    refine mem_relInt_of_isOpen (O := {y | ExternalPortCusps.rad y < 3 / 2})
+      (isOpen_lt ExternalPortCusps.continuous_rad continuous_const) ?_ hxA hx.2
     intro y hy
-    exact ⟨hy.1.1, (hy.2 : rad y < 3 / 2).le⟩
+    exact ⟨hy.1.1, (hy.2 : ExternalPortCusps.rad y < 3 / 2).le⟩
 
 theorem slimBoundaryRegion_eq :
-    Decomposition.slimExcisedRegion extportSlim = {x | 3 / 2 ≤ rad x ∧ rad x ≤ 2} := by
+    Decomposition.slimExcisedRegion extportSlim = {x | 3 / 2 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 2} := by
   rw [Decomposition.slimExcisedRegion, relInt_junctionRegion_slim, junctionRegion_eq]
   ext x
   simp only [Set.mem_sdiff, Set.mem_ofPred_eq, not_and, not_lt]
@@ -354,11 +354,11 @@ theorem slimBoundaryRegion_eq :
     exact ⟨⟨by linarith, h2⟩, fun _ => h1⟩
 
 theorem edgeBoundaryRegion_eq :
-    Decomposition.edgeExcisedRegion extportSlim extportEdgeBundle = {x | 3 / 2 ≤ rad x ∧ rad x ≤ 2} := by
+    Decomposition.edgeExcisedRegion extportSlim extportEdgeBundle = {x | 3 / 2 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 2} := by
   rw [Decomposition.edgeExcisedRegion, extportEdge_edgePiece, relInt_empty, sdiff_empty, slimBoundaryRegion_eq]
 
 theorem extportSlim_endKind_some_iff {e : extportSlim.End}
-    {F : NeighbourFace extportZeroDomains extportCuspCores} :
+    {F : NeighbourFace extportZeroDomains ExternalPortCusps.extportCuspCores} :
     extportSlim.endKind e = some F ↔ e.1.2 = false ∧ F = slimSharedFace := by
   change slimEndKind e = some F ↔ _
   unfold slimEndKind
@@ -372,43 +372,43 @@ theorem slimEndKind_none_iff {e : extportSlim.End} :
   slimEndKind_eq_none_iff (e := e)
 
 theorem endSet (e : extportSlim.End) :
-    extportSlim.endSet e = {x | rad x = bandEndRadius slimRadii e.1.2} :=
+    extportSlim.endSet e = {x | ExternalPortCusps.rad x = ExternalPortBand.bandEndRadius slimRadii e.1.2} :=
   slimEnd_image e.1.2
 
-theorem bandEndRadius_slim_false : bandEndRadius slimRadii false = 1 :=
+theorem bandEndRadius_slim_false : ExternalPortBand.bandEndRadius slimRadii false = 1 :=
   rfl
 
-theorem bandEndRadius_slim_true : bandEndRadius slimRadii true = 3 / 2 :=
+theorem bandEndRadius_slim_true : ExternalPortBand.bandEndRadius slimRadii true = 3 / 2 :=
   rfl
 
 theorem neighbourSet_shared :
-    neighbourSet slimSharedFace = {x : carrierW.Carrier | rad x = 1} := by
-  change (cuspPiece 1).map '' range (bandEnd (cuspRadii 1) true) = _
+    neighbourSet slimSharedFace = {x : ExternalPortCusps.carrierW.Carrier | ExternalPortCusps.rad x = 1} := by
+  change (ExternalPortCusps.cuspPiece 1).map '' range (ExternalPortBand.bandEnd (ExternalPortCusps.cuspRadii 1) true) = _
   refine ((range_comp _ _).symm).trans ?_
-  exact range_bandEnd_map (cuspRadii 1) true
+  exact ExternalPortBand.range_bandEnd_map (ExternalPortCusps.cuspRadii 1) true
 
 def slimNewEnd : extportSlim.NewEnd := ⟨⟨((0 : Fin 1), true), trivial⟩, rfl⟩
 
 def newEndFace : extportSlim.ResidualFace := .inr slimNewEnd
 
 def cusp0Face : extportSlim.ResidualFace :=
-  .inl ⟨.inr ⟨0, ⟨extportCuspCores.internalModelFace 0, rfl⟩⟩, fun e h => by
+  .inl ⟨.inr ⟨0, ⟨ExternalPortCusps.extportCuspCores.internalModelFace 0, rfl⟩⟩, fun e h => by
     rw [extportSlim_endKind_some_iff] at h
-    have h2 := congrArg (fun F : NeighbourFace extportZeroDomains extportCuspCores =>
+    have h2 := congrArg (fun F : NeighbourFace extportZeroDomains ExternalPortCusps.extportCuspCores =>
       match F with
       | .inl _ => (2 : ℕ)
       | .inr G => G.1.val) h.2
     simp [slimSharedFace] at h2⟩
 
 theorem residualSet_newEnd :
-    extportSlim.residualSet newEndFace = {x | rad x = 3 / 2} :=
+    extportSlim.residualSet newEndFace = {x | ExternalPortCusps.rad x = 3 / 2} :=
   endSet slimNewEnd.1
 
 theorem residualSet_cusp0 :
-    extportSlim.residualSet cusp0Face = {x | rad x = 2} := by
-  change (cuspPiece 0).map '' range (bandEnd (cuspRadii 0) true) = _
+    extportSlim.residualSet cusp0Face = {x | ExternalPortCusps.rad x = 2} := by
+  change (ExternalPortCusps.cuspPiece 0).map '' range (ExternalPortBand.bandEnd (ExternalPortCusps.cuspRadii 0) true) = _
   refine ((range_comp _ _).symm).trans ?_
-  exact range_bandEnd_map (cuspRadii 0) true
+  exact ExternalPortBand.range_bandEnd_map (ExternalPortCusps.cuspRadii 0) true
 
 theorem newEnd_eq (e : extportSlim.NewEnd) : e = slimNewEnd := by
   obtain ⟨⟨⟨j, b⟩, hj⟩, he⟩ := e
@@ -435,14 +435,14 @@ theorem residualFace_cases (F : extportSlim.ResidualFace) :
     rfl
 
 theorem residualSet_cases (F : extportSlim.ResidualFace) :
-    extportSlim.residualSet F = {x | rad x = 2} ∨
-      extportSlim.residualSet F = {x | rad x = 3 / 2} := by
+    extportSlim.residualSet F = {x | ExternalPortCusps.rad x = 2} ∨
+      extportSlim.residualSet F = {x | ExternalPortCusps.rad x = 3 / 2} := by
   rcases residualFace_cases F with rfl | rfl
   · exact Or.inl residualSet_cusp0
   · exact Or.inr residualSet_newEnd
 
 theorem slimBoundary_eq :
-    extportSlim.residualBoundary = {x | rad x = 3 / 2 ∨ rad x = 2} := by
+    extportSlim.residualBoundary = {x | ExternalPortCusps.rad x = 3 / 2 ∨ ExternalPortCusps.rad x = 2} := by
   ext x
   simp only [SlimPieces.residualBoundary, mem_iUnion, Set.mem_ofPred_eq]
   constructor
@@ -457,29 +457,29 @@ theorem slimBoundary_eq :
 theorem frontier_slimBoundaryRegion_eq_slimBoundary :
     frontier (Decomposition.slimExcisedRegion extportSlim) = extportSlim.residualBoundary := by
   rw [slimBoundaryRegion_eq, slimBoundary_eq]
-  have hcl : IsClosed {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} :=
-    (isClosed_le continuous_const continuous_rad).inter
-      (isClosed_le continuous_rad continuous_const)
-  have hint : interior {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} =
-      {x | 3 / 2 < rad x ∧ rad x < 2} := by
+  have hcl : IsClosed {x : ExternalPortCusps.carrierW.Carrier | 3 / 2 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 2} :=
+    (isClosed_le continuous_const ExternalPortCusps.continuous_rad).inter
+      (isClosed_le ExternalPortCusps.continuous_rad continuous_const)
+  have hint : interior {x : ExternalPortCusps.carrierW.Carrier | 3 / 2 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 2} =
+      {x | 3 / 2 < ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x < 2} := by
     apply Subset.antisymm
-    · rw [show {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} =
-          {x | 3 / 2 ≤ rad x} ∩ {x | rad x ≤ 2} from rfl, interior_inter]
+    · rw [show {x : ExternalPortCusps.carrierW.Carrier | 3 / 2 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 2} =
+          {x | 3 / 2 ≤ ExternalPortCusps.rad x} ∩ {x | ExternalPortCusps.rad x ≤ 2} from rfl, interior_inter]
       exact fun x hx => ⟨interior_le_rad (by norm_num) hx.1,
         interior_rad_le (by norm_num) hx.2⟩
     · exact interior_maximal (fun x hx => ⟨hx.1.le, hx.2.le⟩)
-        ((isOpen_lt continuous_const continuous_rad).inter
-          (isOpen_lt continuous_rad continuous_const))
+        ((isOpen_lt continuous_const ExternalPortCusps.continuous_rad).inter
+          (isOpen_lt ExternalPortCusps.continuous_rad continuous_const))
   rw [hcl.frontier_eq, hint]
   ext x
   simp only [Set.mem_sdiff, Set.mem_ofPred_eq, not_and, not_lt]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3⟩
-    by_cases h : rad x = 3 / 2
+    by_cases h : ExternalPortCusps.rad x = 3 / 2
     · exact Or.inl h
     · exact Or.inr (le_antisymm h2 (h3 (lt_of_le_of_ne h1 (Ne.symm h))))
   · rintro (h | h)
     · exact ⟨⟨h.ge, by linarith⟩, fun h' => by linarith⟩
     · exact ⟨⟨by linarith, h.le⟩, fun _ => h.ge⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortRegions

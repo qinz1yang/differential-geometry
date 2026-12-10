@@ -16,14 +16,14 @@ public import DifferentialGeometry.Geometry.TensorField.Product.Defs
 
 @[expose] public section
 
-namespace DifferentialGeometry.Tensor.Mixed
+namespace DifferentialGeometry.Geometry.TensorField.Mixed
 
 noncomputable section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open _root_.Bundle Set ContinuousLinearMap
 
-open scoped Manifold Topology Bundle ContDiff BigOperators TensorProduct
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators TensorProduct
 
 section DualMultilinearTransition
 
@@ -210,4 +210,4 @@ end DualMultilinearTransition
 
 end
 
-end DifferentialGeometry.Tensor.Mixed
+end DifferentialGeometry.Geometry.TensorField.Mixed

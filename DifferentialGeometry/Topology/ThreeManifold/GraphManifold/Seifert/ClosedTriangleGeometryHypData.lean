@@ -33,9 +33,9 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace SeifertData
+namespace Data.SeifertData
 
 variable (d : SeifertData)
 
@@ -66,11 +66,11 @@ theorem closedConnectionModel_connectionCurvature_of_hyp (hχ : d.orbChi < 0) :
   rw [d.closedConnectionModel_of_hyp hχ]
   split_ifs <;> rfl
 
-end SeifertData
+end Data.SeifertData
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
 
 theorem sum_inv_holeOrder_of_hyp (hχ : d.orbChi < 0) :
@@ -96,6 +96,6 @@ def closedHypShape (hχ : d.orbChi < 0) : CompactShape where
 theorem closedHypShape_curv (hχ : d.orbChi < 0) :
     (C.closedHypShape hc h3 hχ).curv = .hyperbolic := rfl
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

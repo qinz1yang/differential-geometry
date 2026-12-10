@@ -9,7 +9,7 @@ public section
 
 open Filter Set
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : ℕ → Type u} {Y : Type v}
@@ -90,4 +90,4 @@ theorem PointedGHConverges.exists_internal_finset_net_of_ceil_covering
   exact (show (F.card : ℝ) ≤ ((1 + Nat.ceil (B / (δ / 4))) ^ n : ℕ) by
     exact_mod_cast hcard).trans (ceil_covering_bound hB hδ hδone n)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -116,4 +116,4 @@ theorem affineFree_dihedralThree_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3
   exact affineFree_no_finiteOrder G hfree han
     (isOfFinOrder_iff_pow_eq_one.mpr ⟨2, by decide, ha2⟩)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

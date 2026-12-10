@@ -13,14 +13,14 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
 theorem CanonicalWitness.one_le_comparison_constant
@@ -35,7 +35,7 @@ theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
       W.alternative = CanonicalAlternative.neck neck) ∨
     ∃ cap : LocalCap S D eps x t W.domain.carrier,
       ∃ hdepth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z,
+        10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z,
         W.alternative = CanonicalAlternative.cap cap hdepth := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hproper : W.domain.carrier ≠ connectedComponent x := by
@@ -54,8 +54,8 @@ theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
 
 section
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps C1 C2 A : ℝ} {x y : M} {t : ℝ}
 
 theorem CanonicalWitness.scalar_band_at_four_mul_level
@@ -81,7 +81,7 @@ theorem CanonicalWitness.neck_or_cap_at_four_mul_level
       W.alternative = CanonicalAlternative.neck nk) ∨
     ∃ cap : LocalCap S D eps x t W.domain.carrier,
       ∃ hdepth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z,
+        10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z,
         W.alternative = CanonicalAlternative.cap cap hdepth := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   apply W.alternative_eq_neck_or_cap_of_mul_scalar_lt hy
@@ -93,8 +93,8 @@ end
 
 section
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M] [NoncompactSpace M]
-  {D : RealTimeInterval} {flow : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M] [NoncompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {flow : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps C1 C2 time : ℝ} {x : M}
 
 theorem CanonicalWitness.neck_or_cap_on_noncompact
@@ -102,7 +102,7 @@ theorem CanonicalWitness.neck_or_cap_on_noncompact
     Nonempty (Geometry.Neck.SpatialNeck (flow.metric time) eps x) ∨
       ∃ cap : LocalCap flow D eps x time witness.domain.carrier,
         ∃ depth : ∀ z ∈ cap.tube, 10000 / Real.sqrt (flow.scalar time x) ≤
-          Geometry.Metric.metricDistance (flow.metric time) x z,
+          DifferentialGeometry.Geometry.Neck.metricDistance (flow.metric time) x z,
           witness.alternative = CanonicalAlternative.cap cap depth := by
   cases witness.alternative with
   | neck data => exact Or.inl ⟨data.strong.toSpatialNeck⟩
@@ -123,10 +123,10 @@ theorem CanonicalWitness.strict_curvature_volume_reserves
       (∀ y ∈ W.domain.carrier,
         C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x) ∧
       (∀ y ∈ W.domain.carrier,
-        Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
+        Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
       (W.alternative.requiresVolume →
         ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) W.domain.carrier) := by
+          riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) W.domain.carrier) := by
   let C := max C1 C2 + 1
   have hc1 : C1 < C := by dsimp only [C]; linarith [le_max_left C1 C2]
   have hc2 : C2 < C := by dsimp only [C]; linarith [le_max_right C1 C2]
@@ -224,19 +224,19 @@ theorem CanonicalWitness.exists_strict_reserve_witness
     1 ≤ C ∧ ∃ W' : CanonicalWitness S D eps C C x t,
       W'.domain = W.domain ∧ ∃ a b margin : ℝ,
         0 < a ∧ 0 < margin ∧ b < (2 - margin) * a ∧
-        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ W'.domain.carrier ∧
-        W'.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x b ∧
+        riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x a ⊆ W'.domain.carrier ∧
+        W'.domain.carrier ⊆ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x b ∧
         (∀ y ∈ W'.domain.carrier,
           C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x) ∧
         (∀ y ∈ W'.domain.carrier,
-          Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
+          Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
         (W'.alternative.requiresVolume →
           ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-            riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) W'.domain.carrier) := by
+            riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) W'.domain.carrier) := by
   obtain ⟨hC, h1, h2, hscalar, hrm, hvolume⟩ := W.strict_curvature_volume_reserves
   let W' := W.enlargeConstants h1.le h2.le
   obtain ⟨a, b, margin, ha, har, hm, hab, _, houter⟩ := W'.exists_radial_reserve
-  have hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ W'.domain.carrier := by
+  have hinner : riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x a ⊆ W'.domain.carrier := by
     intro y hy
     apply W'.ball_inside
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (ha.trans har)).mpr har)

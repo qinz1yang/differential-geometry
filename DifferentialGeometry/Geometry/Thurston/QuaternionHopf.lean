@@ -18,15 +18,13 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.QuaternionProjective
-open DifferentialGeometry.Geometry.QuaternionAmbientHopf
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace DifferentialGeometry.Geometry.QuaternionHopfBaseSign
+namespace DifferentialGeometry.Geometry.Thurston
 
 def quaternionHopfAxisStabilizer : Set (QuaternionGroup 2) :=
   {q | star (quaternionEightHom q : Quaternion ℝ) * quaternionEightHopfAxis *
@@ -126,9 +124,9 @@ theorem quaternionEightAmbientHopf_axisSign (q : QuaternionGroup 2) (x : E4) :
     ext i
     fin_cases i <;> simp
 
-end DifferentialGeometry.Geometry.QuaternionHopfBaseSign
+end DifferentialGeometry.Geometry.Thurston
 
-namespace DifferentialGeometry.Geometry.QuaternionHopfFibre
+namespace DifferentialGeometry.Geometry.Thurston
 
 def ambientHopfToHopfS3Reflection (v : E3) : E3 := !₂[v 0, -v 1, v 2]
 
@@ -166,10 +164,10 @@ theorem quaternionEightHopfS3Action (q : QuaternionGroup 2) (x : E4) :
 theorem quaternionEightHopfFibresPreserved (q : QuaternionGroup 2)
     (x y : ThreeManifold.SphereCarrier.{0}) (hxy : hopfMap x = hopfMap y) :
     hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
         (quaternionEightSpaceFormEquiv q).val (ThreeManifold.sphereDownPoint x))) =
     hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
         (quaternionEightSpaceFormEquiv q).val (ThreeManifold.sphereDownPoint y))) := by
   have hdown := congrArg (fun v : SphereTwoLift.{0} => (v.down : E3)) hxy
   rw [hopfMap_ambient x, hopfMap_ambient y] at hdown
@@ -208,12 +206,12 @@ theorem quaternionEightSpaceForm_hopfFibrePreserving :
     ∀ (γ : quaternionEightSpaceForm.group) (x y : ThreeManifold.SphereCarrier.{0}),
       hopfMap x = hopfMap y →
       hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val (ThreeManifold.sphereDownPoint x))) =
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val (ThreeManifold.sphereDownPoint x))) =
       hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val (ThreeManifold.sphereDownPoint y))) := by
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val (ThreeManifold.sphereDownPoint y))) := by
   intro γ x y hxy
   obtain ⟨q, hq⟩ := quaternionEightSpaceFormEquiv.surjective γ
   rw [← hq]
   exact quaternionEightHopfFibresPreserved q x y hxy
 
-end DifferentialGeometry.Geometry.QuaternionHopfFibre
+end DifferentialGeometry.Geometry.Thurston

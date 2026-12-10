@@ -30,9 +30,9 @@ universe uK
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Topology.LoopSpace
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -41,14 +41,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 structure RegularLoop where
   toContinuousLoop : ContinuousFreeLoop Q
   contMDiff_lift : ContMDiff 𝓘(ℝ, ℝ) I 1
-    (fun t : ℝ => toContinuousLoop (t : Surgery.Topology.Circle))
+    (fun t : ℝ => toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
 
 variable {I Q}
 
-instance : CoeFun (RegularLoop I Q) (fun _ => Surgery.Topology.Circle → Q) :=
+instance : CoeFun (RegularLoop I Q) (fun _ => DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) :=
   ⟨fun γ => γ.toContinuousLoop⟩
 
-def loopLift (γ : ContinuousFreeLoop Q) (t : ℝ) : Q := γ (t : Surgery.Topology.Circle)
+def loopLift (γ : ContinuousFreeLoop Q) (t : ℝ) : Q := γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
 
 def loopVelocity (γ : ContinuousFreeLoop Q) (t : ℝ) : TangentSpace I (loopLift γ t) :=
   mfderiv 𝓘(ℝ, ℝ) I (loopLift γ) t (1 : ℝ)
@@ -98,7 +98,7 @@ def constantRegularLoop (q : Q) : RegularLoop I Q :=
 
 def constantContractibleRegularLoop (q : Q) :
     ContractibleRegularLoop (I := I) (Q := Q) :=
-  ⟨constantRegularLoop q, isContractibleLoop_constant q⟩
+  ⟨constantRegularLoop q, DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q⟩
 
 def regularGenLoopInclusion (q : Q)
     (u : GenLoop (Fin 2) (ContractibleRegularLoop (I := I) (Q := Q))
@@ -193,7 +193,7 @@ theorem continuous_value_jet_of_embeddingFirstJet_of_retraction {N : ℕ}
     hr.continuousOn.comp_continuous (continuous_fst.comp hS)
       (fun _ => hrange (mem_range_self _))
   have hW : Continuous (fun p : RegularLoop I Q × ℝ =>
-      p.1.toContinuousLoop (p.2 : Surgery.Topology.Circle)) := by
+      p.1.toContinuousLoop (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     refine DifferentialGeometry.Topology.continuous_of_continuousOn_Icc_of_add_one ?_ ?_
     · have hρ : Continuous (fun p :
           (univ ×ˢ Icc (0 : ℝ) 1 : Set (RegularLoop I Q × ℝ)) =>
@@ -210,9 +210,9 @@ theorem continuous_value_jet_of_embeddingFirstJet_of_retraction {N : ℕ}
       exact hleft (loopLift p.1.1.toContinuousLoop (p.1.2 : ℝ))
     · intro k t
       exact congrArg (fun x => k.toContinuousLoop x) (AddCircle.coe_add_period (1 : ℝ) t)
-  have hV : Continuous (fun p : RegularLoop I Q × Surgery.Topology.Circle =>
+  have hV : Continuous (fun p : RegularLoop I Q × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
       p.1.toContinuousLoop p.2) := by
-    have hcoe : IsOpenQuotientMap (fun s : ℝ => (s : Surgery.Topology.Circle)) :=
+    have hcoe : IsOpenQuotientMap (fun s : ℝ => (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
       QuotientAddGroup.isOpenQuotientMap_mk
     refine (IsOpenQuotientMap.id.prodMap hcoe).continuous_comp_iff.mp ?_
     exact hW
@@ -287,7 +287,7 @@ def HasContinuousSmoothJets {K : Type*} [TopologicalSpace K] {N : ℕ}
     iteratedDeriv r (e.map ∘ loopLift (Γ p.1).toContinuousLoop) p.2)
 
 def IsLipschitzLoop (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) : Prop :=
-  ∃ L : ℝ≥0, ∀ x y : Surgery.Topology.Circle,
+  ∃ L : ℝ≥0, ∀ x y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
     riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y
 
 def loopLength (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) : ℝ :=
@@ -342,8 +342,8 @@ theorem isLipschitzLoop_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
   rw [riemannianEDistOf_self]
   exact bot_le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem riemannianEDistOf_le_speed_bound (g : SmoothRiemannianMetric I Q)
     (γ : ℝ → Q) (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) {a b V : ℝ} (hab : a ≤ b)
     (hV : ∀ t ∈ Icc a b, Real.sqrt (g.inner (γ t)
@@ -372,7 +372,7 @@ private theorem regularLoop_lipschitz_of_speed_bound
       Real.sqrt (g.inner (loopLift γ.toContinuousLoop t)
         (loopVelocity (I := I) γ.toContinuousLoop t)
         (loopVelocity (I := I) γ.toContinuousLoop t)) ≤ V) :
-    ∀ x y : Surgery.Topology.Circle,
+    ∀ x y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       riemannianEDistOf g (γ x) (γ y) ≤
         (let L : ℝ≥0 := ⟨V, hV⟩; (L : ℝ≥0∞)) * edist x y := by
   let L : ℝ≥0 := ⟨V, hV⟩
@@ -503,15 +503,15 @@ omit [T2Space Q] in
 theorem continuous_regularLoop_iff {K : Type*} [TopologicalSpace K] {N : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) N) (Γ : K → RegularLoop I Q) :
     Continuous Γ ↔
-      Continuous (fun p : K × Surgery.Topology.Circle => e.map ((Γ p.1).toContinuousLoop p.2)) ∧
+      Continuous (fun p : K × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => e.map ((Γ p.1).toContinuousLoop p.2)) ∧
       Continuous (fun p : K × ℝ =>
-        deriv (fun t : ℝ => e.map ((Γ p.1).toContinuousLoop (t : Surgery.Topology.Circle))) p.2) := by
+        deriv (fun t : ℝ => e.map ((Γ p.1).toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2) := by
   classical
   constructor
   · intro h
     have hinc : Continuous (fun k : K => (Γ k).toContinuousLoop) :=
       regularLoopInclusion.continuous.comp h
-    have hv : Continuous (fun p : K × Surgery.Topology.Circle =>
+    have hv : Continuous (fun p : K × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
         e.map ((Γ p.1).toContinuousLoop p.2)) :=
       e.smooth.continuous.comp (ContinuousMap.continuous_uncurry_of_continuous
         ⟨fun k : K => (Γ k).toContinuousLoop, hinc⟩)
@@ -520,7 +520,7 @@ theorem continuous_regularLoop_iff {K : Type*} [TopologicalSpace K] {N : ℕ}
     have hunc := ContinuousMap.continuous_uncurry_of_continuous
       ⟨fun k : K => embeddingFirstJet (I := I) (Q := Q) e (Γ k), hjet⟩
     have h2 : Continuous (fun p : K × Icc (0 : ℝ) 1 =>
-        deriv (fun t : ℝ => e.map ((Γ p.1).toContinuousLoop (t : Surgery.Topology.Circle))) p.2) :=
+        deriv (fun t : ℝ => e.map ((Γ p.1).toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2) :=
       continuous_snd.comp hunc
     refine ⟨hv, ?_⟩
     refine DifferentialGeometry.Topology.continuous_of_continuousOn_Icc_of_add_one ?_ ?_
@@ -532,8 +532,8 @@ theorem continuous_regularLoop_iff {K : Type*} [TopologicalSpace K] {N : ℕ}
       exact (h2.comp hρ).congr fun p => rfl
     · intro k t
       have hp : Function.Periodic (fun t : ℝ =>
-          e.map ((Γ k).toContinuousLoop (t : Surgery.Topology.Circle))) 1 := fun s => by
-        simp only [Surgery.Topology.Circle]
+          e.map ((Γ k).toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) 1 := fun s => by
+        simp only [DifferentialGeometry.Topology.Homotopy.LoopModel.Circle]
         exact congrArg (fun z => e.map ((Γ k).toContinuousLoop z))
           (AddCircle.coe_add_period (1 : ℝ) s)
       simpa only [iteratedDeriv_one] using
@@ -552,7 +552,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ Q] [CompactSpa
   [Nonempty Q] [T2Space Q] in
 theorem RegularLoop.embedded_contDiff {N : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) N) (γ : RegularLoop I Q) :
-    ContDiff ℝ 1 (fun t : ℝ => e.map (γ.toContinuousLoop (t : Surgery.Topology.Circle))) :=
+    ContDiff ℝ 1 (fun t : ℝ => e.map (γ.toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :=
   ((e.smooth.of_le (by simp)).comp γ.contMDiff_lift).contDiff
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ Q] [CompactSpace Q]
@@ -573,9 +573,9 @@ theorem exists_regular_affine_homotopy {K : Type*} [TopologicalSpace K] {N : ℕ
     (hleft : ∀ q, r (e.map q) = q) (Γ : K → RegularLoop I Q)
     (hΓ : Continuous Γ)
     (B : C(K, ContinuousFreeLoop (EuclideanSpace ℝ (Fin N))))
-    (hB : ∀ k, ContDiff ℝ 1 (fun t : ℝ => B k (t : Surgery.Topology.Circle)))
+    (hB : ∀ k, ContDiff ℝ 1 (fun t : ℝ => B k (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (hdB : Continuous (fun p : K × ℝ =>
-      deriv (fun t : ℝ => B p.1 (t : Surgery.Topology.Circle)) p.2))
+      deriv (fun t : ℝ => B p.1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) p.2))
     (hregion : ∀ (τ : unitInterval) k θ,
       e.map ((Γ k).toContinuousLoop θ) +
         (τ : ℝ) • (B k θ - e.map ((Γ k).toContinuousLoop θ)) ∈ U) :
@@ -587,34 +587,34 @@ theorem exists_regular_affine_homotopy {K : Type*} [TopologicalSpace K] {N : ℕ
       (∀ k, H (0, k) = Γ k) ∧
       (∀ k θ, (H (1, k)).toContinuousLoop θ = r (B k θ)) := by
   obtain ⟨hcA, hdA⟩ := (continuous_regularLoop_iff e Γ).mp hΓ
-  let v : (unitInterval × K) × Surgery.Topology.Circle → EuclideanSpace ℝ (Fin N) := fun p =>
+  let v : (unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → EuclideanSpace ℝ (Fin N) := fun p =>
     e.map ((Γ p.1.2).toContinuousLoop p.2) +
       (p.1.1 : ℝ) • (B p.1.2 p.2 - e.map ((Γ p.1.2).toContinuousLoop p.2))
-  have hproj : Continuous (fun p : (unitInterval × K) × Surgery.Topology.Circle =>
+  have hproj : Continuous (fun p : (unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
       (p.1.2, p.2)) :=
     (continuous_snd.comp continuous_fst).prodMk continuous_snd
   have hc : Continuous v := (hcA.comp hproj).add
     ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).smul
       ((B.uncurry.continuous.comp hproj).sub (hcA.comp hproj)))
-  have hvU (p : (unitInterval × K) × Surgery.Topology.Circle) : v p ∈ U := hregion p.1.1 p.1.2 p.2
+  have hvU (p : (unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : v p ∈ U := hregion p.1.1 p.1.2 p.2
   let J : C(unitInterval × K, ContinuousFreeLoop Q) :=
     (⟨r ∘ v, hr.continuousOn.comp_continuous hc hvU⟩ :
-      C((unitInterval × K) × Surgery.Topology.Circle, Q)).curry
+      C((unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, Q)).curry
   have hv₁ (p : unitInterval × K) :
-      ContDiff ℝ 1 (fun t : ℝ => v (p, (t : Surgery.Topology.Circle))) := by
-    change ContDiff ℝ 1 (fun t : ℝ => e.map ((Γ p.2).toContinuousLoop (t : Surgery.Topology.Circle)) +
-      (p.1 : ℝ) • (B p.2 (t : Surgery.Topology.Circle) -
-        e.map ((Γ p.2).toContinuousLoop (t : Surgery.Topology.Circle))))
+      ContDiff ℝ 1 (fun t : ℝ => v (p, (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
+    change ContDiff ℝ 1 (fun t : ℝ => e.map ((Γ p.2).toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) +
+      (p.1 : ℝ) • (B p.2 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) -
+        e.map ((Γ p.2).toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))))
     exact (RegularLoop.embedded_contDiff e (Γ p.2)).add
       ((contDiff_const : ContDiff ℝ 1 (fun _ : ℝ => (p.1 : ℝ))).smul
         ((hB p.2).sub (RegularLoop.embedded_contDiff e (Γ p.2))))
   have hJ₁ (p : unitInterval × K) :
-      ContMDiff 𝓘(ℝ, ℝ) I 1 (fun t : ℝ => J p (t : Surgery.Topology.Circle)) := by
+      ContMDiff 𝓘(ℝ, ℝ) I 1 (fun t : ℝ => J p (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     intro t
     change ContMDiffAt 𝓘(ℝ, ℝ) I 1
-      (r ∘ fun s : ℝ => v (p, (s : Surgery.Topology.Circle))) t
-    exact ((hr _ (hvU (p, (t : Surgery.Topology.Circle)))).contMDiffAt
-      (hU.mem_nhds (hvU (p, (t : Surgery.Topology.Circle))))).comp t
+      (r ∘ fun s : ℝ => v (p, (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) t
+    exact ((hr _ (hvU (p, (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))).contMDiffAt
+      (hU.mem_nhds (hvU (p, (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))))).comp t
         (hv₁ p).contMDiff.contMDiffAt
   let H : unitInterval × K → RegularLoop I Q := fun p => ⟨J p, hJ₁ p⟩
   refine ⟨H, ?_, fun _ _ _ => rfl, ?_, ?_⟩
@@ -622,24 +622,24 @@ theorem exists_regular_affine_homotopy {K : Type*} [TopologicalSpace K] {N : ℕ
     constructor
     · exact e.smooth.continuous.comp J.uncurry.continuous
     · have hcReal : Continuous (fun p : (unitInterval × K) × ℝ =>
-          v (p.1, (p.2 : Surgery.Topology.Circle))) :=
+          v (p.1, (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :=
         hc.comp (continuous_fst.prodMk ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd))
       have hdv : Continuous (fun p : (unitInterval × K) × ℝ =>
-          deriv (fun t : ℝ => v (p.1, (t : Surgery.Topology.Circle))) p.2) := by
+          deriv (fun t : ℝ => v (p.1, (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2) := by
         change Continuous (fun p : (unitInterval × K) × ℝ =>
-          deriv (fun t : ℝ => e.map ((Γ p.1.2).toContinuousLoop (t : Surgery.Topology.Circle)) +
-            (p.1.1 : ℝ) • (B p.1.2 (t : Surgery.Topology.Circle) -
-              e.map ((Γ p.1.2).toContinuousLoop (t : Surgery.Topology.Circle)))) p.2)
+          deriv (fun t : ℝ => e.map ((Γ p.1.2).toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) +
+            (p.1.1 : ℝ) • (B p.1.2 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) -
+              e.map ((Γ p.1.2).toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))) p.2)
         exact DifferentialGeometry.Analysis.continuous_deriv_affine_family
-          (f := fun p : K × ℝ => e.map ((Γ p.1).toContinuousLoop (p.2 : Surgery.Topology.Circle)))
-          (g := fun p : K × ℝ => B p.1 (p.2 : Surgery.Topology.Circle))
+          (f := fun p : K × ℝ => e.map ((Γ p.1).toContinuousLoop (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+          (g := fun p : K × ℝ => B p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
           (a := fun τ : unitInterval => (τ : ℝ))
           (fun k => (RegularLoop.embedded_contDiff e (Γ k)).differentiable one_ne_zero)
           (fun k => (hB k).differentiable one_ne_zero) continuous_subtype_val hdA hdB
       exact DifferentialGeometry.Analysis.continuous_deriv_family_comp hU
         ((e.smooth.of_le (by simp)).comp_contMDiffOn hr).contDiffOn
         (fun p => (hv₁ p).differentiable one_ne_zero)
-        hcReal hdv (fun p => hvU (p.1, (p.2 : Surgery.Topology.Circle)))
+        hcReal hdv (fun p => hvU (p.1, (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
   · intro k
     apply RegularLoop.toContinuousLoop_injective
     apply ContinuousMap.ext
@@ -673,9 +673,9 @@ theorem exists_regular_nearby_homotopy_radius {N : ℕ}
     ⟨fun k => (⟨e.map, e.smooth.continuous⟩ :
         C(Q, EuclideanSpace ℝ (Fin N))).comp (Δ k).toContinuousLoop,
       (DifferentialGeometry.Topology.FreeLoop.continuous_family_iff _).mpr hcB⟩
-  have hBval (k : K) (θ : Surgery.Topology.Circle) :
+  have hBval (k : K) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
       B k θ = e.map ((Δ k).toContinuousLoop θ) := rfl
-  have hregion (τ : unitInterval) (k : K) (θ : Surgery.Topology.Circle) :
+  have hregion (τ : unitInterval) (k : K) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
       e.map ((Γ k).toContinuousLoop θ) +
         (τ : ℝ) • (B k θ - e.map ((Γ k).toContinuousLoop θ)) ∈ U := by
     apply hηU
@@ -769,14 +769,14 @@ theorem exists_uniform_retracted_loop_homotopy {K : Type*} [TopologicalSpace K]
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ φ : ContDiffBump (0 : ℝ), φ.rOut < δ →
       ∃ (S : C(K, ContinuousFreeLoop Q)) (H : Γ.Homotopy S),
-        (∀ k, ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => S k (t : Surgery.Topology.Circle))) ∧
+        (∀ k, ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => S k (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) ∧
         (∀ (d : ℕ) (a : Q → EuclideanSpace ℝ (Fin d)),
           ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ a →
           ∀ j, Continuous (fun p : K × ℝ =>
-            iteratedDeriv j (fun t : ℝ => a (S p.1 (t : Surgery.Topology.Circle))) p.2)) ∧
+            iteratedDeriv j (fun t : ℝ => a (S p.1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2)) ∧
         (∀ t k θ, dist (e.map (H (t, k) θ)) (e.map (Γ k θ)) < ε) ∧
-        (∀ k q, Γ k = .const Surgery.Topology.Circle q →
-          ∀ t, H (t, k) = .const Surgery.Topology.Circle q) ∧
+        (∀ k q, Γ k = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle q →
+          ∀ t, H (t, k) = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle q) ∧
         (∀ k, IsContractibleLoop (Γ k) → ∀ t, IsContractibleLoop (H (t, k))) ∧
         (∀ k θ, S k θ = r (DifferentialGeometry.Topology.averagedLoop φ
           ((⟨e.map, e.smooth.continuous⟩ :
@@ -795,30 +795,30 @@ theorem exists_uniform_retracted_loop_homotopy {K : Type*} [TopologicalSpace K]
   let B : C(K, ContinuousFreeLoop (EuclideanSpace ℝ (Fin N))) :=
     ⟨fun k => DifferentialGeometry.Topology.averagedLoop φ (A k),
       DifferentialGeometry.Topology.averagedLoop_continuous_family φ A.continuous⟩
-  have hclose (k : K) (θ : Surgery.Topology.Circle) : dist (B k θ) (e.map (Γ k θ)) < a := by
+  have hclose (k : K) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : dist (B k θ) (e.map (Γ k θ)) < a := by
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
     exact hδA φ hφ k t
-  let v : (unitInterval × K) × Surgery.Topology.Circle → EuclideanSpace ℝ (Fin N) :=
+  let v : (unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → EuclideanSpace ℝ (Fin N) :=
     fun p => e.map (Γ p.1.2 p.2) + (p.1.1 : ℝ) • (B p.1.2 p.2 - e.map (Γ p.1.2 p.2))
-  have hcA : Continuous (fun p : (unitInterval × K) × Surgery.Topology.Circle =>
+  have hcA : Continuous (fun p : (unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
       e.map (Γ p.1.2 p.2)) :=
     A.uncurry.continuous.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd)
-  have hcB : Continuous (fun p : (unitInterval × K) × Surgery.Topology.Circle =>
+  have hcB : Continuous (fun p : (unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
       B p.1.2 p.2) :=
     B.uncurry.continuous.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd)
   have hcv : Continuous v := hcA.add
     ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).smul (hcB.sub hcA))
-  have hvclose (p : (unitInterval × K) × Surgery.Topology.Circle) :
+  have hvclose (p : (unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
       dist (v p) (e.map (Γ p.1.2 p.2)) < a := by
     dsimp only [v]
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg p.1.1.property.1]
     exact (mul_le_of_le_one_left (norm_nonneg _) p.1.1.property.2).trans_lt (hclose p.1.2 p.2)
-  have hvU (p : (unitInterval × K) × Surgery.Topology.Circle) : v p ∈ U :=
+  have hvU (p : (unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : v p ∈ U :=
     (har (Γ p.1.2 p.2) (v p) (hvclose p)).1
   have hcH : Continuous (r ∘ v) := hr.continuousOn.comp_continuous hcv hvU
   let J : C(unitInterval × K, ContinuousFreeLoop Q) :=
-    (⟨r ∘ v, hcH⟩ : C((unitInterval × K) × Surgery.Topology.Circle, Q)).curry
+    (⟨r ∘ v, hcH⟩ : C((unitInterval × K) × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, Q)).curry
   let S : C(K, ContinuousFreeLoop Q) :=
     J.comp ⟨fun k => (1, k), continuous_const.prodMk continuous_id⟩
   have hJ0 (k : K) : J (0, k) = Γ k := by
@@ -826,23 +826,23 @@ theorem exists_uniform_retracted_loop_homotopy {K : Type*} [TopologicalSpace K]
     change r (e.map (Γ k θ) + (0 : ℝ) • _) = Γ k θ
     rw [zero_smul, add_zero, hleft]
   let H : Γ.Homotopy S := ⟨J, hJ0, fun _ => rfl⟩
-  have hS (k : K) (θ : Surgery.Topology.Circle) : S k θ = r (B k θ) := by
+  have hS (k : K) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) : S k θ = r (B k θ) := by
     change r (e.map (Γ k θ) + (1 : ℝ) • (B k θ - e.map (Γ k θ))) = _
     rw [one_smul, ← add_sub_assoc, add_sub_cancel_left]
   refine ⟨S, H, ?_, ?_, ?_, ?_,
     (fun k hk t => familyHomotopy_contractible H hk t), hS, fun _ _ _ => rfl⟩
   · intro k t
-    have htU : B k (t : Surgery.Topology.Circle) ∈ U :=
-      (har (Γ k (t : Surgery.Topology.Circle)) _ (hclose k _)).1
+    have htU : B k (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∈ U :=
+      (har (Γ k (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) _ (hclose k _)).1
     have hB : ContDiff ℝ ∞
-        (fun t : ℝ => B k (t : Surgery.Topology.Circle)) :=
+        (fun t : ℝ => B k (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
       DifferentialGeometry.Analysis.smoothPeriodic_contDiff φ
         ((A k).continuous.comp (AddCircle.continuous_mk' (1 : ℝ)))
     have hs := ((hr _ htU).contMDiffAt (hU.mem_nhds htU)).comp t hB.contMDiff.contMDiffAt
     simpa only [hS, Function.comp_def] using hs
   · intro d a ha j
     simp_rw [hS]
-    have hAB : Continuous (fun p : K × ℝ => A p.1 (p.2 : Surgery.Topology.Circle)) :=
+    have hAB : Continuous (fun p : K × ℝ => A p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
       A.uncurry.continuous.comp
         (continuous_fst.prodMk ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd))
     exact DifferentialGeometry.Analysis.continuous_iteratedDeriv_family_comp hU
@@ -850,17 +850,17 @@ theorem exists_uniform_retracted_loop_homotopy {K : Type*} [TopologicalSpace K]
       (fun k => DifferentialGeometry.Analysis.smoothPeriodic_contDiff φ
         ((A k).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))))
       (fun j => DifferentialGeometry.Analysis.continuous_iteratedDeriv_smoothPeriodic φ hAB j)
-      (fun p => (har (Γ p.1 (p.2 : Surgery.Topology.Circle)) _ (hclose p.1 _)).1) j
+      (fun p => (har (Γ p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) _ (hclose p.1 _)).1) j
   · intro t k θ
     exact (har (Γ k θ) (v ((t, k), θ)) (hvclose ((t, k), θ))).2
   · intro k q hk t
-    have hAk : A k = .const Surgery.Topology.Circle (e.map q) := by
+    have hAk : A k = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle (e.map q) := by
       apply ContinuousMap.ext
       intro θ
       change e.map (Γ k θ) = e.map q
       rw [hk]
       rfl
-    have hBk : B k = .const Surgery.Topology.Circle (e.map q) := by
+    have hBk : B k = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle (e.map q) := by
       change DifferentialGeometry.Topology.averagedLoop φ (A k) = _
       rw [hAk, DifferentialGeometry.Topology.averagedLoop_const]
     ext θ
@@ -875,14 +875,14 @@ theorem exists_uniform_smooth_loop_homotopy {K : Type*} [TopologicalSpace K]
     (Γ : C(K, ContinuousFreeLoop Q)) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ φ : ContDiffBump (0 : ℝ), φ.rOut < δ →
       ∃ (S : C(K, ContinuousFreeLoop Q)) (H : Γ.Homotopy S),
-        (∀ k, ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => S k (t : Surgery.Topology.Circle))) ∧
+        (∀ k, ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => S k (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) ∧
         (∀ (d : ℕ) (a : Q → EuclideanSpace ℝ (Fin d)),
           ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ a →
           ∀ j, Continuous (fun p : K × ℝ =>
-            iteratedDeriv j (fun t : ℝ => a (S p.1 (t : Surgery.Topology.Circle))) p.2)) ∧
+            iteratedDeriv j (fun t : ℝ => a (S p.1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2)) ∧
         (∀ t k θ, dist (e.map (H (t, k) θ)) (e.map (Γ k θ)) < ε) ∧
-        (∀ k q, Γ k = .const Surgery.Topology.Circle q →
-          ∀ t, H (t, k) = .const Surgery.Topology.Circle q) ∧
+        (∀ k q, Γ k = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle q →
+          ∀ t, H (t, k) = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle q) ∧
         (∀ k, IsContractibleLoop (Γ k) → ∀ t, IsContractibleLoop (H (t, k))) := by
   obtain ⟨r, U, hU, heU, hr, hleft⟩ :=
     DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction e.smooth
@@ -897,12 +897,12 @@ theorem exists_smooth_regular_family {K : Type*} [TopologicalSpace K] [CompactSp
     (e : SmoothLoopEmbedding (I := I) (Q := Q) N)
     (Γ : C(K, ContinuousFreeLoop Q)) {ε : ℝ} (hε : 0 < ε) :
     ∃ (S : C(K, ContinuousFreeLoop Q))
-      (hs : ∀ k, ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => S k (t : Surgery.Topology.Circle)))
+      (hs : ∀ k, ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => S k (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       (H : Γ.Homotopy S),
       Continuous (fun k => (⟨S k, (hs k).of_le (by simp)⟩ : RegularLoop I Q)) ∧
       (∀ t k θ, dist (e.map (H (t, k) θ)) (e.map (Γ k θ)) < ε) ∧
-      (∀ k q, Γ k = .const Surgery.Topology.Circle q →
-        ∀ t, H (t, k) = .const Surgery.Topology.Circle q) ∧
+      (∀ k q, Γ k = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle q →
+        ∀ t, H (t, k) = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle q) ∧
       (∀ k, IsContractibleLoop (Γ k) → ∀ t, IsContractibleLoop (H (t, k))) := by
   obtain ⟨δ, hδ, hδS⟩ := exists_uniform_smooth_loop_homotopy (K := K) e Γ hε
   let φ : ContDiffBump (0 : ℝ) := ⟨δ / 4, δ / 2, by positivity, by linarith⟩
@@ -911,13 +911,13 @@ theorem exists_smooth_regular_family {K : Type*} [TopologicalSpace K] [CompactSp
   apply (continuous_regularLoop_iff e (fun k => (⟨S k, (hs k).of_le (by simp)⟩ : RegularLoop I Q))).mpr
   constructor
   · have h0 : Continuous (fun p : K × ℝ =>
-        e.map (S p.1 (p.2 : Surgery.Topology.Circle))) := by
+        e.map (S p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
       simpa only [iteratedDeriv_zero] using hj N e.map e.smooth 0
-    have hcoe : IsOpenQuotientMap (fun s : ℝ => (s : Surgery.Topology.Circle)) :=
+    have hcoe : IsOpenQuotientMap (fun s : ℝ => (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
       QuotientAddGroup.isOpenQuotientMap_mk
     exact (IsOpenQuotientMap.id.prodMap hcoe).continuous_comp_iff.mp h0
   · have h1 : Continuous (fun p : K × ℝ =>
-        iteratedDeriv 1 (fun t : ℝ => e.map (S p.1 (t : Surgery.Topology.Circle))) p.2) :=
+        iteratedDeriv 1 (fun t : ℝ => e.map (S p.1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2) :=
       hj N e.map e.smooth 1
     simpa only [iteratedDeriv_one] using h1
 
@@ -929,10 +929,10 @@ theorem exists_regular_contractible_representative {K : Type*} [TopologicalSpace
     ∃ (S : C(K, ContractibleRegularLoop (I := I) (Q := Q)))
       (H : Γ.Homotopy (contractibleRegularLoopInclusion.comp S)),
       (∀ k, ContMDiff 𝓘(ℝ, ℝ) I ∞
-        (fun t : ℝ => (S k).1.toContinuousLoop (t : Surgery.Topology.Circle))) ∧
-      (∀ k q, Γ k = (⟨constantLoops q, isContractibleLoop_constant q⟩ :
+        (fun t : ℝ => (S k).1.toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) ∧
+      (∀ k q, Γ k = (⟨constantLoops q, DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q⟩ :
           ContractibleContinuousLoop Q) →
-        ∀ t, H (t, k) = ⟨constantLoops q, isContractibleLoop_constant q⟩) := by
+        ∀ t, H (t, k) = ⟨constantLoops q, DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q⟩) := by
   obtain ⟨S₀, hs, H₀, hcont, hclose, hconst, hnull⟩ :=
     exists_smooth_regular_family (K := K) e
       (DifferentialGeometry.Topology.ContractibleLoop.inclusion.comp Γ) zero_lt_one
@@ -977,7 +977,7 @@ theorem regular_contractible_homotopicRel_of_continuous {K : Type*} [Topological
     ⟨fun k => S (0, k), S.continuous.comp (continuous_const.prodMk continuous_id)⟩
   let Sone : C(K, ContractibleRegularLoop (I := I) (Q := Q)) :=
     ⟨fun k => S (1, k), S.continuous.comp (continuous_const.prodMk continuous_id)⟩
-  have hzclose (k : K) (θ : Surgery.Topology.Circle) :
+  have hzclose (k : K) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
       dist (e.map ((Szero k).1.toContinuousLoop θ))
         (e.map ((Γ k).1.toContinuousLoop θ)) < ε := by
     have h := hclose 1 (0, k) θ
@@ -985,7 +985,7 @@ theorem regular_contractible_homotopicRel_of_continuous {K : Type*} [Topological
     change dist (e.map (S₀ (0, k) θ)) (e.map ((Hc (0, k)).1 θ)) < _ at h
     rw [Hc.apply_zero] at h
     exact h
-  have hoclose (k : K) (θ : Surgery.Topology.Circle) :
+  have hoclose (k : K) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
       dist (e.map ((Sone k).1.toContinuousLoop θ))
         (e.map ((Δ k).1.toContinuousLoop θ)) < ε := by
     have h := hclose 1 (1, k) θ
@@ -997,7 +997,7 @@ theorem regular_contractible_homotopicRel_of_continuous {K : Type*} [Topological
   obtain ⟨Jone, hJone⟩ := hnear Δ Sone hoclose
   have hfix (t : unitInterval) (k : K) (hk : k ∈ A) : S (t, k) = Γ k := by
     obtain ⟨q, hq⟩ := hA k hk
-    have hΨ : Ψ (t, k) = .const Surgery.Topology.Circle q := by
+    have hΨ : Ψ (t, k) = .const DifferentialGeometry.Topology.Homotopy.LoopModel.Circle q := by
       change (Hc (t, k)).1 = _
       rw [Hc.eq_fst t hk]
       change ((Γ k).1).toContinuousLoop = _
@@ -1161,12 +1161,12 @@ private theorem exists_regularized_loop_family {K : Type*} [TopologicalSpace K] 
     exists_uniform_retracted_loop_homotopy (I := I) (Q := Q) e hU heU hr hleft Γ hε
   refine ⟨δ, hδ, fun φ hφ => ?_⟩
   obtain ⟨S, H, hs, hj, hclose, hconst, hcontract, hformula, _⟩ := hstep φ hφ
-  have hval : Continuous (fun p : K × Surgery.Topology.Circle => e.map (S p.1 p.2)) := by
-    have h0 : Continuous (fun p : K × ℝ => e.map (S p.1 (p.2 : Surgery.Topology.Circle))) := by
+  have hval : Continuous (fun p : K × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => e.map (S p.1 p.2)) := by
+    have h0 : Continuous (fun p : K × ℝ => e.map (S p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
       simpa only [iteratedDeriv_zero] using hj N e.map e.smooth 0
     exact (IsOpenQuotientMap.id.prodMap QuotientAddGroup.isOpenQuotientMap_mk).continuous_comp_iff.mp h0
   have hder : Continuous (fun p : K × ℝ =>
-      deriv (fun t : ℝ => e.map (S p.1 (t : Surgery.Topology.Circle))) p.2) := by
+      deriv (fun t : ℝ => e.map (S p.1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2) := by
     simpa only [iteratedDeriv_one] using hj N e.map e.smooth 1
   let X : C(K, RegularLoop I Q) :=
     ⟨fun k => ⟨S k, (hs k).of_le (by simp)⟩,
@@ -1182,7 +1182,7 @@ private theorem exists_regularized_loop_family {K : Type*} [TopologicalSpace K] 
       exact hs k
     · have hfun : ∀ p : K × ℝ, iteratedDeriv j (fun t : ℝ =>
           e.map (loopLift ((X p.1).toContinuousLoop) t)) p.2 =
-        iteratedDeriv j (fun t : ℝ => e.map (S p.1 (t : Surgery.Topology.Circle))) p.2 :=
+        iteratedDeriv j (fun t : ℝ => e.map (S p.1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2 :=
         fun p => rfl
       exact (hj N e.map e.smooth j).congr hfun
   · intro k q hk
@@ -1366,13 +1366,13 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
     intro ε hε
     obtain ⟨H, -, hB, hC, -, -⟩ := hS ε hε
     exact ⟨H, hB, hC⟩
-  have hSform : ∀ ε (hε : 0 < ε) (k : K) (θ : Surgery.Topology.Circle),
+  have hSform : ∀ ε (hε : 0 < ε) (k : K) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle),
       (S ε k).toContinuousLoop θ = r (DifferentialGeometry.Topology.averagedLoop (φb ε)
         (ec.comp (Γ k)) θ) := by
     intro ε hε k θ
     obtain ⟨-, -, -, -, hD, -⟩ := hS ε hε
     exact hD k θ
-  have hSclose : ∀ ε (hε : 0 < ε) (k : K) (θ : Surgery.Topology.Circle),
+  have hSclose : ∀ ε (hε : 0 < ε) (k : K) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle),
       dist (e.map ((S ε k).toContinuousLoop θ)) (e.map (Γ k θ)) < pfun ε := by
     intro ε hε k θ
     obtain ⟨-, -, -, -, -, hE⟩ := hS ε hε
@@ -1443,12 +1443,12 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
         intro θ
         simp only [A, ec, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
           DifferentialGeometry.Topology.FreeLoop.postcompose_apply, hΓk k]
-      have hA1 : ∀ k, ContDiff ℝ 1 (fun t : ℝ => A k (t : Surgery.Topology.Circle)) := by
+      have hA1 : ∀ k, ContDiff ℝ 1 (fun t : ℝ => A k (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
         intro k
         rw [hAeq k]
         exact RegularLoop.embedded_contDiff (I := I) (Q := Q) e (Γ₁ k)
       have hAd2 : Continuous (fun p : K × ℝ =>
-          deriv (fun t : ℝ => A p.1 (t : Surgery.Topology.Circle)) p.2) := by
+          deriv (fun t : ℝ => A p.1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) p.2) := by
         refine hAd.congr fun p => ?_
         rw [hAeq p.1]
         rfl
@@ -1475,18 +1475,18 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
         rw [hφr]
         exact lt_of_le_of_lt (hrad_le ε hε.1) (by linarith only [hεδ])
       obtain ⟨-, hval1, hder1⟩ := hδ1A (φb ε) hlt k t.1
-      have hsv : ∀ s : ℝ, (S ε k).toContinuousLoop (s : Surgery.Topology.Circle) =
+      have hsv : ∀ s : ℝ, (S ε k).toContinuousLoop (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
           r (DifferentialGeometry.Analysis.smoothPeriodic (φb ε)
-            (fun u : ℝ => A k (u : Surgery.Topology.Circle)) s) := by
+            (fun u : ℝ => A k (u : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) s) := by
         intro s
-        rw [hSform ε hε.1 k (s : Surgery.Topology.Circle),
+        rw [hSform ε hε.1 k (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle),
           DifferentialGeometry.Topology.averagedLoop_coe]
         rfl
-      have htv : ∀ s : ℝ, (Γ₁ k).toContinuousLoop (s : Surgery.Topology.Circle) =
-          r (A k (s : Surgery.Topology.Circle)) := by
+      have htv : ∀ s : ℝ, (Γ₁ k).toContinuousLoop (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+          r (A k (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
         intro s
-        have hA : A k (s : Surgery.Topology.Circle) =
-            e.map ((Γ₁ k).toContinuousLoop (s : Surgery.Topology.Circle)) := by
+        have hA : A k (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+            e.map ((Γ₁ k).toContinuousLoop (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
           simp only [A, ec, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
             DifferentialGeometry.Topology.FreeLoop.postcompose_apply, hΓk k]
         rw [hA, hleft]
@@ -1496,23 +1496,23 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
           embeddingFirstJet, loopLift]
         rw [hsv t.1, htv t.1]
         exact dist_comm (e.map (r (DifferentialGeometry.Analysis.smoothPeriodic (φb ε)
-            (fun u : ℝ => A k (u : Surgery.Topology.Circle)) t.1)))
-          (e.map (r (A k (t.1 : Surgery.Topology.Circle)))) ▸ hval1
+            (fun u : ℝ => A k (u : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) t.1)))
+          (e.map (r (A k (t.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))) ▸ hval1
       · simp only [Function.comp_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
           embeddingFirstJet]
         have hfun1 : e.map ∘ loopLift ((S ε k).toContinuousLoop) =
             fun s : ℝ => e.map (r (DifferentialGeometry.Analysis.smoothPeriodic (φb ε)
-              (fun u : ℝ => A k (u : Surgery.Topology.Circle)) s)) := by
+              (fun u : ℝ => A k (u : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) s)) := by
           funext s
           exact congrArg e.map (hsv s)
         have hfun2 : e.map ∘ loopLift ((Γ₁ k).toContinuousLoop) =
-            fun s : ℝ => e.map (r (A k (s : Surgery.Topology.Circle))) := by
+            fun s : ℝ => e.map (r (A k (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
           funext s
           exact congrArg e.map (htv s)
         rw [hfun1, hfun2]
         exact dist_comm (deriv (fun x : ℝ => e.map (r (DifferentialGeometry.Analysis.smoothPeriodic
-            (φb ε) (fun u : ℝ => A k (u : Surgery.Topology.Circle)) x))) t.1)
-          (deriv (fun s : ℝ => e.map (r (A k (s : Surgery.Topology.Circle)))) t.1) ▸ hder1
+            (φb ε) (fun u : ℝ => A k (u : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x))) t.1)
+          (deriv (fun s : ℝ => e.map (r (A k (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))) t.1) ▸ hder1
     · intro ε hε
       have hclose' : ∀ k θ, dist (e.map ((S ε k).toContinuousLoop θ))
           (e.map ((Γ₁ k).toContinuousLoop θ)) < η₀ := by
@@ -1533,23 +1533,23 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
       rw [hRconst k heq t]
       exact hk
   · intro V hV ε hε k x y
-    have hform : ∀ θ : Surgery.Topology.Circle, (S ε k).toContinuousLoop θ =
+    have hform : ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, (S ε k).toContinuousLoop θ =
         r (DifferentialGeometry.Topology.averagedLoop (φb ε) (ec.comp (Γ k)) θ) :=
       fun θ => hSform ε hε.1 k θ
     have hmem : ∀ s : ℝ, DifferentialGeometry.Topology.averagedLoop (φb ε) (ec.comp (Γ k))
-        (s : Surgery.Topology.Circle) ∈ Metric.cthickening ρ₀ (range e.map) := by
+        (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∈ Metric.cthickening ρ₀ (range e.map) := by
       intro s
       have h1 := hδcA (φb ε) (hrad_lt_c ε) k s
       have h2 : dist (DifferentialGeometry.Topology.averagedLoop (φb ε) (ec.comp (Γ k))
-            (s : Surgery.Topology.Circle))
-          (e.map (Γ k (s : Surgery.Topology.Circle))) < ρ₀ / 2 := by
+            (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+          (e.map (Γ k (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) < ρ₀ / 2 := by
         rw [DifferentialGeometry.Topology.averagedLoop_coe]
         exact h1
-      refine Metric.mem_cthickening_of_dist_le _ (e.map (Γ k (s : Surgery.Topology.Circle)))
+      refine Metric.mem_cthickening_of_dist_le _ (e.map (Γ k (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
         ρ₀ (range e.map) (mem_range_self _) (le_of_lt ?_)
       exact h2.trans (half_lt_self hρ₀)
     have hLipA : LipschitzWith (Ce * V)
-        (fun θ : Surgery.Topology.Circle => e.map (Γ k θ)) := by
+        (fun θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => e.map (Γ k θ)) := by
       intro x y
       calc edist (e.map (Γ k x)) (e.map (Γ k y))
           ≤ (Ce : ℝ≥0∞) * riemannianEDistOf g (Γ k x) (Γ k y) := hCe _ _
@@ -1558,15 +1558,15 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
             exact hV k x y
         _ = ((Ce * V : ℝ≥0) : ℝ≥0∞) * edist x y := by rw [ENNReal.coe_mul, mul_assoc]
     have hLipR : LipschitzWith (Ce * V)
-        (fun s : ℝ => e.map (Γ k (s : Surgery.Topology.Circle))) := by
+        (fun s : ℝ => e.map (Γ k (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
       have h := hLipA.comp (Kf := Ce * V) (Kg := 1)
         DifferentialGeometry.Topology.loopCircle_projection_lipschitz
       simpa only [Function.comp_def, mul_one] using h
     have hLipB : LipschitzWith (Ce * V)
         (fun s : ℝ => DifferentialGeometry.Topology.averagedLoop (φb ε) (ec.comp (Γ k))
-          (s : Surgery.Topology.Circle)) := by
+          (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have hsrc : LipschitzWith (Ce * V)
-          (fun s : ℝ => (ec.comp (Γ k)) (s : Surgery.Topology.Circle)) := by
+          (fun s : ℝ => (ec.comp (Γ k)) (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
         simpa only [ec, ContinuousMap.comp_apply, ContinuousMap.coe_mk] using hLipR
       have h := DifferentialGeometry.Analysis.smoothPeriodic_lipschitz (φb ε) hsrc
       simpa only [DifferentialGeometry.Topology.averagedLoop_coe] using h
@@ -1577,22 +1577,22 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
         (((Cr * Ce + 1) * V : ℝ≥0) : ℝ) := by
       intro t _
       have htU : DifferentialGeometry.Topology.averagedLoop (φb ε) (ec.comp (Γ k))
-          (t : Surgery.Topology.Circle) ∈ U := hρ₀U (hmem t)
+          (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ∈ U := hρ₀U (hmem t)
       let w : ℝ → EuclideanSpace ℝ (Fin N) := fun s : ℝ =>
         DifferentialGeometry.Topology.averagedLoop (φb ε) (ec.comp (Γ k))
-          (s : Surgery.Topology.Circle)
+          (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       have hcd : ContDiff ℝ 1 w := by
-        have hcont : Continuous (fun s : ℝ => (ec.comp (Γ k)) (s : Surgery.Topology.Circle)) :=
+        have hcont : Continuous (fun s : ℝ => (ec.comp (Γ k)) (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
           ((ec.comp (Γ k)).continuous).comp (AddCircle.continuous_mk' (1 : ℝ))
         simpa only [w, DifferentialGeometry.Topology.averagedLoop_coe] using
           (DifferentialGeometry.Analysis.smoothPeriodic_contDiff (φb ε) hcont).of_le
             (by exact_mod_cast le_top)
-      have hlift : loopLift ((S ε k).toContinuousLoop) t = r (w t) := hform (t : Surgery.Topology.Circle)
+      have hlift : loopLift ((S ε k).toContinuousLoop) t = r (w t) := hform (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       have hvel : loopVelocity (I := I) ((S ε k).toContinuousLoop) t =
           mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) I r (w t) (deriv w t) := by
         have hfun : loopLift ((S ε k).toContinuousLoop) = fun s : ℝ => r (w s) := by
           funext s
-          exact hform (s : Surgery.Topology.Circle)
+          exact hform (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
         rw [loopVelocity, hfun]
         exact congrArg (fun z : TangentBundle I Q => z.2)
           (DifferentialGeometry.Geometry.tangent_velocity_comp (I := I) (r := r) (v := w)
@@ -1740,4 +1740,4 @@ theorem continuous_regularLoop_postcompose
 
 end TargetMaps
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Topology.LoopSpace

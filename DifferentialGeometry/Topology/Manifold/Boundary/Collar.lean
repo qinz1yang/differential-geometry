@@ -11,13 +11,13 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Set Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology (componentCarrier TorusDecomposition)
 open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (i : Fin G.components.count)
 
@@ -143,7 +143,7 @@ private theorem collarChart_mem_range_of_val (m : Fin (Fintype.card (G.OwnedSide
   rw [hc]
 
 private theorem collarChart_half_image_isClosed (m : Fin (Fintype.card (G.OwnedSide i))) :
-    IsClosed (G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarHalf) := by
+    IsClosed (G.collarChart i m '' DifferentialGeometry.Geometry.Thurston.collarHalf) := by
   let B := G.pieceBoundaryTori i
   let S : Set (Torus × EuclideanHalfSpace 1) := {q | q.2.1 0 ≤ 1 / 2}
   have hS : S ⊆ (B.collar m).source := by
@@ -154,9 +154,9 @@ private theorem collarChart_half_image_isClosed (m : Fin (Fintype.card (G.OwnedS
     linarith
   have hK : IsCompact ((Subtype.val : G.components.piece i → G.cutCarrier.Carrier) ''
       (B.collar m '' S)) :=
-    (isCompact_halfCollar_le.image_of_continuousOn
+    (Geometrization.isCompact_halfCollar_le.image_of_continuousOn
       ((B.collar m).toOpenPartialHomeomorph.continuousOn.mono hS)).image continuous_subtype_val
-  have heq : G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarHalf =
+  have heq : G.collarChart i m '' DifferentialGeometry.Geometry.Thurston.collarHalf =
       Subtype.val ⁻¹' ((Subtype.val : G.components.piece i → G.cutCarrier.Carrier) ''
         (B.collar m '' S)) := by
     ext y
@@ -179,7 +179,7 @@ private theorem collarChart_half_image_isClosed (m : Fin (Fintype.card (G.OwnedS
   exact hK.isClosed.preimage continuous_subtype_val
 
 private theorem collarChart_openHalf_complement_isCompact :
-    IsCompact (⋃ m, G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarOpenHalf)ᶜ := by
+    IsCompact (⋃ m, G.collarChart i m '' DifferentialGeometry.Geometry.Thurston.collarOpenHalf)ᶜ := by
   let B := G.pieceBoundaryTori i
   let S : Set (Torus × EuclideanHalfSpace 1) := {q | q.2.1 0 < 1 / 2}
   have hS : ∀ m, S ⊆ (B.collar m).source := by
@@ -217,7 +217,7 @@ private theorem collarChart_openHalf_complement_isCompact :
       norm_num
     exact (G.cutCarrier.model.isInteriorPoint_iff_isInteriorPoint_val
       (u := G.components.piece i)).mp hint
-  have heq : (⋃ m, G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarOpenHalf)ᶜ =
+  have heq : (⋃ m, G.collarChart i m '' DifferentialGeometry.Geometry.Thurston.collarOpenHalf)ᶜ =
       Subtype.val ⁻¹' K := by
     ext y
     simp only [mem_compl_iff, mem_iUnion, not_exists, mem_preimage]
@@ -245,11 +245,11 @@ private theorem collarChart_openHalf_complement_isCompact :
   exact hK
 
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace DifferentialGeometry.Topology.BoundaryTori
+namespace DifferentialGeometry.Topology.Manifold.Boundary
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 theorem isOpenEmbedding_collarChart {W : CompactCarrier.{u}} (G : TorusPresentation W)
     (i : Fin G.components.count) (m : Fin (Fintype.card (G.OwnedSide i))) :
@@ -264,13 +264,13 @@ theorem disjoint_range_collarChart {W : CompactCarrier.{u}} (G : TorusPresentati
 
 theorem isClosed_collarChart_image_half {W : CompactCarrier.{u}} (G : TorusPresentation W)
     (i : Fin G.components.count) (m : Fin (Fintype.card (G.OwnedSide i))) :
-    IsClosed (G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarHalf) :=
+    IsClosed (G.collarChart i m '' DifferentialGeometry.Geometry.Thurston.collarHalf) :=
   collarChart_half_image_isClosed G i m
 
 theorem isCompact_collarChart_core {W : CompactCarrier.{u}} (G : TorusPresentation W)
     (i : Fin G.components.count) :
     IsCompact (⋃ m, G.collarChart i m ''
-      DifferentialGeometry.Geometry.HyperbolicPiece.collarOpenHalf)ᶜ :=
+      DifferentialGeometry.Geometry.Thurston.collarOpenHalf)ᶜ :=
   collarChart_openHalf_complement_isCompact G i
 
 theorem coord_pos_of_mem_pieceInterior {W : CompactCarrier.{u}} (G : TorusPresentation W)
@@ -288,6 +288,6 @@ theorem mem_range_collarChart_of_val {W : CompactCarrier.{u}} (G : TorusPresenta
     ∃ h : Ioo (0 : ℝ) 1, (h : ℝ) = q.2.val 0 ∧ G.collarChart i m (q.1, h) = y :=
   collarChart_mem_range_of_val G i m y hq1 hy
 
-end DifferentialGeometry.Topology.BoundaryTori
+end DifferentialGeometry.Topology.Manifold.Boundary
 
 end

@@ -55,17 +55,16 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section TerminalConstantRankRigidity
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Riemannian
 
 universe uHF
 
 variable {H : Type uHF} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
 
 local instance terminalRankKernelTopology : TopologicalSpace F.M := F.topology
 local instance terminalRankKernelCharted : ChartedSpace H F.M := F.charted
@@ -95,7 +94,7 @@ theorem terminalConstantRankParallelKernel_of_kernelParallel
         ⟨metricRm04 (I := I) (F.S.metric 0) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := I) (F.S.metric 0) x⟩)) :
-    TerminalConstantRankParallelKernel (I := I) F := by
+    Compactness.TerminalConstantRankParallelKernel (I := I) F := by
   let A : ∀ x : F.M,
       algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x :=
     fun x => ⟨metricRm04 (I := I) (F.S.metric 0) x,
@@ -116,14 +115,14 @@ theorem terminalConstantRankParallelKernel_of_kernelParallel
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
     have h := hK.nonnegativeCurvatureOperator 0 h0 x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   have hnotAll : ¬ ∀ x : F.M,
       CurvatureOperatorPositiveAt (I := I) (M := F.M) (F.S.metric 0) x :=
     fun h => hnotpos
-      ((hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+      ((DifferentialGeometry.Geometry.Compactness.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
         (I := I) (M := F.M) (F.S.metric 0) hdimE).mpr h)
   obtain ⟨x₀, a, b, hgram, hsec⟩ :=
-    exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
+    DifferentialGeometry.Geometry.Compactness.exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
       (F.S.metric 0) hdimE hcone hnotAll
   have hmin_le : leastCurvatureOperatorEigenvalueAt (I := I) (F.S.metric 0) x₀
       (A x₀) ≤ 0 := by
@@ -179,18 +178,16 @@ end TerminalConstantRankRigidity
 
 section TerminalRankKernelPersistence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
 
 universe uHF
 
 variable {H : Type uHF} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
 
 local instance terminalRankPersistenceTopology : TopologicalSpace F.M := F.topology
 local instance terminalRankPersistenceCharted : ChartedSpace H F.M := F.charted
@@ -219,7 +216,7 @@ theorem terminal_mem_nonnegativeCone
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   have h := hK.nonnegativeCurvatureOperator 0 h0 x n c v w
   simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-    tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+    tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
 
 omit [I.Boundaryless] in
 theorem slice_mem_nonnegativeCone
@@ -235,7 +232,7 @@ theorem slice_mem_nonnegativeCone
   intro n c v w
   have h := hK.nonnegativeCurvatureOperator t ht x n c v w
   simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-    tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+    tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
 
 theorem terminalConstantRankParallelKernel_of_null_plane_rank_ne_two
     {kappa : ℝ} (hK : KLim (I := I) kappa F)
@@ -260,7 +257,7 @@ theorem terminalConstantRankParallelKernel_of_null_plane_rank_ne_two
         ⟨metricRm04 (I := I) (F.S.metric 0) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := I) (F.S.metric 0) x⟩)) :
-    TerminalConstantRankParallelKernel (I := I) F := by
+    Compactness.TerminalConstantRankParallelKernel (I := I) F := by
   let A : ∀ x : F.M,
       algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x :=
     fun x => ⟨metricRm04 (I := I) (F.S.metric 0) x,
@@ -275,10 +272,10 @@ theorem terminalConstantRankParallelKernel_of_null_plane_rank_ne_two
   have hnotAll : ¬ ∀ x : F.M,
       CurvatureOperatorPositiveAt (I := I) (M := F.M) (F.S.metric 0) x :=
     fun h => hnotpos
-      ((hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+      ((DifferentialGeometry.Geometry.Compactness.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
         (I := I) (M := F.M) (F.S.metric 0) hdimE).mpr h)
   obtain ⟨x₀, a, b, hgram, hsec⟩ :=
-    exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
+    DifferentialGeometry.Geometry.Compactness.exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
       (F.S.metric 0) hdimE hcone hnotAll
   have hmin_le : leastCurvatureOperatorEigenvalueAt (I := I) (F.S.metric 0) x₀
       (A x₀) ≤ 0 := by
@@ -354,7 +351,7 @@ theorem terminalConstantRankParallelKernel_of_reaction_annihilation_on_kernel
         ⟨metricRm04 (I := I) (F.S.metric 0) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := I) (F.S.metric 0) x⟩)) :
-    TerminalConstantRankParallelKernel (I := I) F := by
+    Compactness.TerminalConstantRankParallelKernel (I := I) F := by
   refine terminalConstantRankParallelKernel_of_kernelParallel F hK hnotpos ?_ hrank hkernel
   intro x
   have hdimE : Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by

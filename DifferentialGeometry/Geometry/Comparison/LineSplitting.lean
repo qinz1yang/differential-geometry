@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 open Set Metric MeasureTheory
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -151,9 +151,9 @@ theorem exists_isometryEquiv_real_prod :
     completeSpace_lineCoordinate_zero hs hγ, fourPointComparison_lineCoordinate_zero hs,
     exists_segment_lineCoordinate_zero hs hγ hsegments, dimH_lineCoordinate_zero_le⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [ProperSpace X]
 
@@ -177,4 +177,4 @@ theorem exists_product_model_of_line_dimH_le_two
     (lineSplitting hcomp hγ hsegments).exists_product_model_of_real_splitting_dimH_le_two
       hsegments hcomp hdim p
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

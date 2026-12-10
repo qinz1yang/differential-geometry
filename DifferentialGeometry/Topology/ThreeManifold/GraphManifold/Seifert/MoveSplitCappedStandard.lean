@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem planarCircleMap_cast {k k' : ℕ} (hk : k = k') (j : Fin k) (t : Circle) :
     planarCircleMap k' (Fin.cast hk j) t = planarCircleMap k j t := by
@@ -28,8 +28,8 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 
 def baseDiffeo {k : ℕ} (B : PlanarBase.{u} k) (i : Fin E.toTorus.components.count)
     (hk : E.kind i = k) :
-    B.surface.Carrier ≃ₘ⟮SurfaceModel.model B.surface.kind,
-      SurfaceModel.model (E.piece i).base.surface.kind⟯ (E.piece i).base.surface.Carrier :=
+    B.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model (E.piece i).base.surface.kind⟯ (E.piece i).base.surface.Carrier :=
   B.isSmoothEmbedding.diffeomorphOfRangeEq (E.piece i).base.isSmoothEmbedding (by
     rw [B.range_embedding, (E.piece i).base.range_embedding, hk])
 
@@ -40,7 +40,7 @@ theorem embedding_baseDiffeo {k : ℕ} (B : PlanarBase.{u} k)
 
 def standardTriv {k : ℕ} (B : PlanarBase.{u} k) (i : Fin E.toTorus.components.count)
     (hk : E.kind i = k) :
-    (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       E.toTorus.cutCarrier.model⟯ E.toTorus.components.piece i :=
   ((E.baseDiffeo B i hk).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
     (E.piece i).trivialization
@@ -69,7 +69,7 @@ theorem pieceCollar_standardPort_zero {k : ℕ} (B : PlanarBase.{u} k)
 
 theorem exists_standardTriv {k : ℕ} (B : PlanarBase.{u} k)
     (i : Fin E.toTorus.components.count) (hk : E.kind i = k) :
-    ∃ δ > (0 : ℝ), ∃ Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    ∃ δ > (0 : ℝ), ∃ Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       B.surface.kind).prod (𝓡 1), E.toTorus.cutCarrier.model⟯ E.toTorus.components.piece i,
         ∀ l p, p ∈ halfCollarSource → p.2.val 0 < δ →
           E.toTorus.pieceCollar i (E.standardPort i hk l) p =
@@ -82,10 +82,10 @@ theorem exists_standardTriv {k : ℕ} (B : PlanarBase.{u} k)
 theorem exists_standardSplit {j : Fin E.toTorus.pairing.count} {b : Bool}
     (h : E.IsSplitSeam j b) :
     ∃ δ > (0 : ℝ),
-      ∃ ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+      ∃ ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
         (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1), E.toTorus.cutCarrier.model⟯
           E.toTorus.components.piece (E.seamPiece j b),
-      ∃ ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+      ∃ ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
         pantsPlanarBase.{u}.surface.kind).prod (𝓡 1), E.toTorus.cutCarrier.model⟯
           E.toTorus.components.piece (E.hostPiece j b),
         (∀ l p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -102,4 +102,4 @@ theorem exists_standardSplit {j : Fin E.toTorus.pairing.count} {b : Bool}
 
 end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

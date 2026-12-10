@@ -19,9 +19,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -76,7 +76,7 @@ theorem chartCoeff_eqOn_of_diffeomorph
     rintro p _ rfl v w
     rfl
   ext v w
-  rw [chartCoeff_apply, ContinuousLinearMap.bilinearComp_apply, chartCoeff_apply, hGc, hD, hD]
+  rw [Approximation.FiniteMetric.chartCoeff_apply, ContinuousLinearMap.bilinearComp_apply, Approximation.FiniteMetric.chartCoeff_apply, hGc, hD, hD]
   exact key _ _ hcτ.symm _ _
 
 theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
@@ -156,7 +156,7 @@ theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
     have hB : ContDiffOn ℝ m (chartCoeff G x) V :=
       (G.contDiffOn_pullback_inner hmn hm1.symm.le (isOpen_extChartAt_target x)
         (contMDiffOn_extChartAt_symm (n := ((m + 1 : ℕ) : ℕ∞ω)) x)).mono inter_subset_left
-    have hmain := mapCPConvergenceOn_pullbackMetricCoefficients_comp g
+    have hmain := Compactness.CheegerGromov.Finite.mapCPConvergenceOn_pullbackMetricCoefficients_comp g
       (fun i => (j i : N → Y i) ∘ c.symm) τ (hUo (x, r)) hVo hτ hτUV hf (chartCoeff G x) hB
       (fun S hS hSV => hconv x S hS (hSV.trans inter_subset_left)) hQ hQU
     refine hmain.congr (hUo (x, r)) hQU (fun i u hu => ?_) ?_

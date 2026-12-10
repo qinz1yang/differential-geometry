@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.BanachAlgebraSmoothness
+namespace DifferentialGeometry.Analysis.Calculus.ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
@@ -48,6 +48,6 @@ theorem contDiffOn_continuousLinearMap_comp_oneSub_inverse_clm
   (contDiffOn_oneSub_inverse_clm_mul_const hlt).continuousLinearMap_comp Φ
 
 
-end DifferentialGeometry.Analysis.BanachAlgebraSmoothness
+end DifferentialGeometry.Analysis.Calculus.ContDiff
 
 end

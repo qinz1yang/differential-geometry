@@ -18,7 +18,7 @@ section
 open MeasureTheory Filter Topology Metric Set
 open scoped ENNReal CompactlySupported Topology
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 theorem exists_countable_dense_compactlySupported_subset
     {X : Type*} [TopologicalSpace X] [T2Space X] [SecondCountableTopology X]
@@ -73,7 +73,7 @@ theorem exists_countable_dense_compactlySupported_subset
       rw [h1, h2, sub_zero, abs_zero]
       exact hε.le
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 namespace MeasureTheory.IsRadonOuterMeasure
 
@@ -104,7 +104,7 @@ theorem abs_integral_compactlySupported_le
 
 end MeasureTheory.IsRadonOuterMeasure
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 private theorem exists_strictMono_tendsto_pi_of_bdd
     {ι : Type*} [Countable ι] (a : ℕ → ι → ℝ) (ha : ∀ i, ∃ C : ℝ, ∀ k, |a k i| ≤ C) :
@@ -218,7 +218,7 @@ theorem radon_compactness
   rw [← hrep]
   exact hl f
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 end
 
 open Set Filter MeasureTheory Function
@@ -352,7 +352,7 @@ theorem exists_radonConverges_of_uniform_mass (hU : IsOpen U) (Vi : ℕ → Vari
     rw [← Varifold.massOn_eq (Vi i) (hK'.measurableSet)]
     exact hb i
   obtain ⟨φ, hφ, μlim, hμlim, hconv⟩ :=
-    DifferentialGeometry.Analysis.Measure.radon_compactness μ hμ hbound
+    DifferentialGeometry.Analysis.GeometricMeasure.Varifold.radon_compactness μ hμ hbound
   have hXm : MeasurableSet X := hU.measurableSet.prod MeasurableSet.univ
   have hborel : (borel ↥X : MeasurableSpace ↥X) ≤ μlim.caratheodory :=
     hμlim.borel_regular.borel_le_caratheodory

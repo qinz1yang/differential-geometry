@@ -16,11 +16,11 @@ open DifferentialGeometry (SmoothRiemannianMetric)
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,13 +29,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem uc_coverChartAt_extend_conjugacy
-    (a : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (a : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     ((coverChartAt a).extend I : _ → E)
         = ((chartAt H (proj a)).extend I) ∘ (localSection a) ∧
       (((coverChartAt a).extend I).symm : E → _)
@@ -77,16 +77,16 @@ omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Spa
     [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 theorem uc_tangentBundleCore_coordChange_agree
-    (a b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    {z : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M}
+    (a b : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    {z : DifferentialGeometry.Topology.Covering.UniversalCover M}
     (hz : z ∈ (chartAt H a).source ∩ (chartAt H b).source) :
     (tangentBundleCore I
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)).coordChange
+        (DifferentialGeometry.Topology.Covering.UniversalCover M)).coordChange
         (achart H a) (achart H b) z
       = (tangentBundleCore I M).coordChange
           (achart H (proj a)) (achart H (proj b)) (proj z) := by
   set Ea : OpenPartialHomeomorph
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) H :=
     coverChartAt a with hEa
   set Fa : OpenPartialHomeomorph M H := chartAt H (proj a) with hFa
   obtain ⟨hConjA_fwd, hConjA_inv⟩ := uc_coverChartAt_extend_conjugacy (I := I) a
@@ -97,7 +97,7 @@ theorem uc_tangentBundleCore_coordChange_agree
       (localSection (M := M) a) ⁻¹' (chartAt H (proj a)).source := by
     have hsrc : ((coverChartAt a) :
         OpenPartialHomeomorph
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).source
+          (DifferentialGeometry.Topology.Covering.UniversalCover M) H).source
         = (localSection a).source ∩
           (localSection a) ⁻¹' (chartAt H (proj a)).source :=
       coverChartAt_source_eq a
@@ -106,7 +106,7 @@ theorem uc_tangentBundleCore_coordChange_agree
       (localSection (M := M) b) ⁻¹' (chartAt H (proj b)).source := by
     have hsrc : ((coverChartAt b) :
         OpenPartialHomeomorph
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).source
+          (DifferentialGeometry.Topology.Covering.UniversalCover M) H).source
         = (localSection b).source ∩
           (localSection b) ⁻¹' (chartAt H (proj b)).source :=
       coverChartAt_source_eq b
@@ -197,15 +197,15 @@ omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Spa
 omit [ConnectedSpace M] in
 theorem uc_hom_bundle_inCoordinates_pullback
     (g : SmoothRiemannianMetric I M)
-    (a : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    {x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M}
+    (a : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    {x : DifferentialGeometry.Topology.Covering.UniversalCover M}
     (hx : x ∈ (chartAt H a).source) :
     ContinuousLinearMap.inCoordinates (𝕜₁ := ℝ) (𝕜₂ := ℝ) (σ := RingHom.id ℝ)
         E (TangentSpace I :
-            DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+            DifferentialGeometry.Topology.Covering.UniversalCover M
               → Type _)
         (E →L[ℝ] ℝ)
-        (fun b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+        (fun b : DifferentialGeometry.Topology.Covering.UniversalCover M
           => TangentSpace I b →L[ℝ] ℝ)
         a x a x (g.inner (proj x))
       = ContinuousLinearMap.inCoordinates (𝕜₁ := ℝ) (𝕜₂ := ℝ) (σ := RingHom.id ℝ)
@@ -214,14 +214,14 @@ theorem uc_hom_bundle_inCoordinates_pullback
           (proj a) (proj x) (proj a) (proj x) (g.inner (proj x)) := by
   have hx_UC : x ∈ (trivializationAt E
       (TangentSpace I :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → Type _)
+        DifferentialGeometry.Topology.Covering.UniversalCover M → Type _)
           a).baseSet := by
     change x ∈ (chartAt H a).source; exact hx
   have hxAA : x ∈ (chartAt H a).source ∩ (chartAt H a).source := ⟨hx, hx⟩
   have hpx_M : proj x ∈ (trivializationAt E (TangentSpace I : M → Type _) (proj a)).baseSet := by
     have hsrc : ((coverChartAt a) :
         OpenPartialHomeomorph
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).source
+          (DifferentialGeometry.Topology.Covering.UniversalCover M) H).source
         = (localSection a).source ∩
           (localSection a) ⁻¹' (chartAt H (proj a)).source :=
       coverChartAt_source_eq a
@@ -236,12 +236,12 @@ theorem uc_hom_bundle_inCoordinates_pullback
     change proj x ∈ (chartAt H (proj a)).source; exact hLSproj
   have hSymmL :
       ((trivializationAt E (TangentSpace I :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → Type _) a).symmL
+          DifferentialGeometry.Topology.Covering.UniversalCover M → Type _) a).symmL
             ℝ x : E →L[ℝ] E)
         = ((trivializationAt E (TangentSpace I : M → Type _) (proj a)).symmL ℝ (proj x)
             : E →L[ℝ] E) := by
     rw [TangentBundle.symmL_trivializationAt_eq_core (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (b₀ := a) (b := x) hx,
         TangentBundle.symmL_trivializationAt_eq_core (I := I) (M := M)
           (b₀ := proj a) (b := proj x)
@@ -249,13 +249,13 @@ theorem uc_hom_bundle_inCoordinates_pullback
     exact uc_tangentBundleCore_coordChange_agree (I := I) a x ⟨hx, mem_chart_source H x⟩
   have hCLM :
       ((trivializationAt E (TangentSpace I :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → Type _)
+          DifferentialGeometry.Topology.Covering.UniversalCover M → Type _)
             a).continuousLinearMapAt
             ℝ x : E →L[ℝ] E)
         = ((trivializationAt E (TangentSpace I : M → Type _) (proj a)).continuousLinearMapAt
             ℝ (proj x) : E →L[ℝ] E) := by
     rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (b₀ := a) (b := x) hx,
         TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (I := I) (M := M)
           (b₀ := proj a) (b := proj x)
@@ -265,11 +265,11 @@ theorem uc_hom_bundle_inCoordinates_pullback
   unfold ContinuousLinearMap.inCoordinates
   refine congrArg₂ ContinuousLinearMap.comp ?_ ?_
   · have hx_hom_UC : x ∈ (trivializationAt (E →L[ℝ] ℝ)
-        (fun b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+        (fun b : DifferentialGeometry.Topology.Covering.UniversalCover M
           => TangentSpace I b →L[ℝ] ℝ) a).baseSet := by
       change x ∈ (trivializationAt E
         (TangentSpace I :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → Type _) a).baseSet ∩
+          DifferentialGeometry.Topology.Covering.UniversalCover M → Type _) a).baseSet ∩
           (trivializationAt ℝ (Bundle.Trivial _ ℝ) a).baseSet
       exact ⟨hx_UC, Set.mem_univ _⟩
     have hpx_hom_M : proj x ∈ (trivializationAt (E →L[ℝ] ℝ)
@@ -280,12 +280,12 @@ theorem uc_hom_bundle_inCoordinates_pullback
     ext L v
     have hLHS :
         ((trivializationAt (E →L[ℝ] ℝ)
-          (fun b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+          (fun b : DifferentialGeometry.Topology.Covering.UniversalCover M
             => TangentSpace I b →L[ℝ] ℝ) a).continuousLinearMapAt ℝ x L : E →L[ℝ] ℝ)
         = ((trivializationAt ℝ (Bundle.Trivial _ ℝ) a).continuousLinearMapAt ℝ x).comp
             (L.comp ((trivializationAt E
               (TangentSpace I :
-                DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → Type _)
+                DifferentialGeometry.Topology.Covering.UniversalCover M → Type _)
                 a).symmL ℝ x)) := by
       rw [Bundle.Trivialization.continuousLinearMapAt_apply,
         Bundle.Trivialization.coe_linearMapAt_of_mem _ hx_hom_UC]
@@ -300,7 +300,7 @@ theorem uc_hom_bundle_inCoordinates_pullback
         Bundle.Trivialization.coe_linearMapAt_of_mem _ hpx_hom_M]
       rfl
     change ((trivializationAt (E →L[ℝ] ℝ)
-          (fun b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+          (fun b : DifferentialGeometry.Topology.Covering.UniversalCover M
             => TangentSpace I b →L[ℝ] ℝ) a).continuousLinearMapAt ℝ x L : E →L[ℝ] ℝ) v
       = ((trivializationAt (E →L[ℝ] ℝ) (fun b : M => TangentSpace I b →L[ℝ] ℝ)
               (proj a)).continuousLinearMapAt ℝ (proj x) L : E →L[ℝ] ℝ) v
@@ -312,7 +312,7 @@ theorem uc_hom_bundle_inCoordinates_pullback
     have hsymm_eq :
         ((trivializationAt E
           (TangentSpace I :
-            DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → Type _)
+            DifferentialGeometry.Topology.Covering.UniversalCover M → Type _)
             a).symmL ℝ x : E →L[ℝ] E) v
         = ((trivializationAt E (TangentSpace I : M → Type _)
             (proj a)).symmL ℝ (proj x) : E →L[ℝ] E) v :=
@@ -326,10 +326,10 @@ omit [ConnectedSpace M] in
 theorem uc_liftedMetric_contMDiff
     (g : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun a : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+      (fun a : DifferentialGeometry.Topology.Covering.UniversalCover M
         => (TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) a (g.inner (proj a)) :
               TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
-                (fun b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+                (fun b : DifferentialGeometry.Topology.Covering.UniversalCover M
                   => TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ))) := by
   intro a₀
   rw [contMDiffAt_hom_bundle]
@@ -337,17 +337,17 @@ theorem uc_liftedMetric_contMDiff
   · exact contMDiffAt_id
   · have hopen : (chartAt H a₀).source ∈
         (𝓝 a₀ : Filter
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)) :=
+          (DifferentialGeometry.Topology.Covering.UniversalCover M)) :=
       (chartAt H a₀).open_source.mem_nhds (mem_chart_source H a₀)
-    have hEvEq : (fun a : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+    have hEvEq : (fun a : DifferentialGeometry.Topology.Covering.UniversalCover M
         => ContinuousLinearMap.inCoordinates (𝕜₁ := ℝ) (𝕜₂ := ℝ) (σ := RingHom.id ℝ)
           E (TangentSpace I :
-              DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → Type _)
+              DifferentialGeometry.Topology.Covering.UniversalCover M → Type _)
           (E →L[ℝ] ℝ)
-          (fun b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+          (fun b : DifferentialGeometry.Topology.Covering.UniversalCover M
             => TangentSpace I b →L[ℝ] ℝ)
           a₀ a a₀ a (g.inner (proj a)))
-        =ᶠ[𝓝 a₀] (fun a : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+        =ᶠ[𝓝 a₀] (fun a : DifferentialGeometry.Topology.Covering.UniversalCover M
         => ContinuousLinearMap.inCoordinates (𝕜₁ := ℝ) (𝕜₂ := ℝ) (σ := RingHom.id ℝ)
           E (TangentSpace I : M → Type _)
           (E →L[ℝ] ℝ) (fun b : M => TangentSpace I b →L[ℝ] ℝ)
@@ -363,10 +363,10 @@ theorem uc_liftedMetric_contMDiff
     obtain ⟨_, hInCoords_M⟩ := hgAt
     have hproj : ContMDiffAt I I ∞
         (proj :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M) a₀ :=
+          DifferentialGeometry.Topology.Covering.UniversalCover M → M) a₀ :=
       (proj_contMDiff (I := I) (M := M)).contMDiffAt
     have hcomp : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) ∞
-        (fun a : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+        (fun a : DifferentialGeometry.Topology.Covering.UniversalCover M
           => ContinuousLinearMap.inCoordinates (𝕜₁ := ℝ) (𝕜₂ := ℝ) (σ := RingHom.id ℝ)
             E (TangentSpace I : M → Type _)
             (E →L[ℝ] ℝ) (fun b : M => TangentSpace I b →L[ℝ] ℝ)
@@ -374,10 +374,10 @@ theorem uc_liftedMetric_contMDiff
       hInCoords_M.comp a₀ hproj
     exact hcomp.congr_of_eventuallyEq hEvEq
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

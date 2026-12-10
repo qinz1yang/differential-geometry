@@ -15,15 +15,14 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+theorem exists_transversePath_of_opposite_arms [T2Space M] {J : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S J eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
@@ -31,7 +30,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     (hkl : k * l < 0) (hk : |k| < eps⁻¹) (hl : |l| < eps⁻¹)
     (hano : ∀ w ∈ Icc s a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ)))
     (hbno : ∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) :
-    ∃ path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
+    ∃ path : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransversePath (a.point a.length) (b.point b.length)
         (neck.map '' (univ ×ˢ ({0} : Set ℝ))),
       (0 < l → path.intersection = 1) ∧ (l < 0 → path.intersection = -1) := by
   have hepspos : (0 : ℝ) < eps := neck.eps_pos
@@ -293,13 +292,13 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
       have hcon' : 0 ≤ k := not_lt.mp hcon
       nlinarith only [hkl, mul_nonneg hcon' hlpos.le]
     have hpos : (0 : ℝ) < (l - k) * 3 := by linarith only [hkneg, hlpos]
-    simp only [Topology.ThreeManifold.TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_left hpos]
+    simp only [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_left hpos]
   · intro hlneg
     have hkpos : (0 : ℝ) < k := by
       by_contra hcon
       have hcon' : k ≤ 0 := not_lt.mp hcon
       nlinarith only [hkl, mul_nonneg (neg_nonneg.mpr hcon') (neg_nonneg.mpr hlneg.le)]
     have hneg : ¬ (0 : ℝ) < (l - k) * 3 := not_lt.mpr (by linarith only [hkpos, hlneg])
-    simp only [Topology.ThreeManifold.TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_right hneg]
+    simp only [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_right hneg]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

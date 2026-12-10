@@ -11,9 +11,9 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-def radialVertexIndex : Fin 2 ≃ radialSlims.RowIndex where
+def radialVertexIndex : Fin 2 ≃ RadialTorusSlimCores.radialSlims.RowIndex where
   toFun k := if k = 0 then radialCuspRow else radialSlimRow
   invFun i := match i with
     | .inl j => Fin.elim0 j
@@ -42,8 +42,8 @@ def radialPorts : PortLayer carrier boundary radialVertices where
   external_exhausted := boundary_exhausted
   externalOwner _ := (0 : Fin 2)
   external_owned i := by
-    change (boundary.collar i).target ⊆ range cuspToCarrier
-    exact radialCuspCores.collar_owned i
+    change (boundary.collar i).target ⊆ range RadialTorusCusp.cuspToCarrier
+    exact RadialTorusCores.radialCuspCores.collar_owned i
 
 theorem radial_port_model : PortModelLink radialRows radialVertexLink radialPorts where
   owner_index i := by
@@ -56,16 +56,16 @@ def radialSeams : SeamLayer carrier radialVertices radialCircleRegion where
   torusSeam _ := radialTorusSeam
   torusSide _ b := some (if b then (1 : Fin 2) else (0 : Fin 2))
   torusSide_neg c t s hlo hhi := by
-    change radialSharedCollar (t, s) ∈ range slimToCarrier
-    rw [slimToCarrier_range]
+    change radialSharedCollar (t, s) ∈ range RadialTorusSlim.slimToCarrier
+    rw [RadialTorusSlim.slimToCarrier_range]
     have hs : (t, s) ∈ signedCollarSource := ⟨hlo, by linarith only [hhi]⟩
     have hh := radialSharedCollar_height (t, s) hs
     change -(1 / 2 : ℝ) ≤ height (radialSharedCollar (t, s)) ∧
       height (radialSharedCollar (t, s)) ≤ -(1 / 4 : ℝ)
     constructor <;> linarith only [hlo, hhi, hh]
   torusSide_pos c t s hlo hhi := by
-    change radialSharedCollar (t, s) ∈ range cuspToCarrier
-    rw [cuspToCarrier_range]
+    change radialSharedCollar (t, s) ∈ range RadialTorusCusp.cuspToCarrier
+    rw [RadialTorusCusp.cuspToCarrier_range]
     have hs : (t, s) ∈ signedCollarSource := ⟨by linarith only [hlo], hhi⟩
     have hh := radialSharedCollar_height (t, s) hs
     change -(1 / 4 : ℝ) ≤ height (radialSharedCollar (t, s))
@@ -79,4 +79,4 @@ def radialSeams : SeamLayer carrier radialVertices radialCircleRegion where
   sphereSeam_disjoint c := Fin.elim0 c
   sphere_torus_seam_disjoint c := Fin.elim0 c
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

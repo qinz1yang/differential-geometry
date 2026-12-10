@@ -13,9 +13,11 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace CutCapTopology
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] (E : CutCapTopology M Q D N)
@@ -25,26 +27,27 @@ abbrev discardedCoreOpen : TopologicalSpace.Opens E.tubes.core :=
 
 end CutCapTopology
 
-namespace SmoothCutCapTransition
+namespace Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem discardedCoreInclusion_isSmoothEmbedding :
     let : ChartedSpace (EuclideanHalfSpace 3) {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
       E.coreOpensCharts E.trace.discardedCoreOpen
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ E.trace.discardedCoreInclusion := by
+    IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ E.trace.discardedCoreInclusion := by
   let : ChartedSpace (EuclideanHalfSpace 3) E.trace.tubes.core := E.coreCharts
   let : IsManifold (𝓡∂ 3) ∞ E.trace.tubes.core := E.coreSmooth
   let : ChartedSpace (EuclideanHalfSpace 3) {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
     E.coreOpensCharts E.trace.discardedCoreOpen
-  have hcore : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+  have hcore : IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (fun x : E.trace.discardedCoreOpen => E.trace.capping.coreInclusion x.val) :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_restrictOpen
-      (𝓡∂ 3) ThreeModel E.trace.capping.coreInclusion E.core_inclusion_smooth
+      (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.trace.capping.coreInclusion E.core_inclusion_smooth
       E.trace.discardedCoreOpen
-  have hinr : IsLocalDiffeomorph ThreeModel ThreeModel ∞
+  have hinr : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) := by
     apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
       ContMDiff.inr
@@ -54,7 +57,7 @@ theorem discardedCoreInclusion_isSmoothEmbedding :
     · rfl
   apply DifferentialGeometry.Topology.isSmoothEmbedding_of_lift_through_localDiffeomorph hinr
     (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp
-      (𝓡∂ 3) ThreeModel _ hcore E.presentation)
+      (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ hcore E.presentation)
     E.trace.discardedCoreInclusion.continuous
   intro x
   simp only [Function.comp_apply]
@@ -66,7 +69,7 @@ variable {V HY Y : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [hCompact : CompactSpace {x : E.trace.tubes.core // x ∉ E.trace.retainedCore}]
   (fCore : C({x : E.trace.tubes.core // x ∉ E.trace.retainedCore}, Y))
   (fCap : (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) → C(Topology.Manifold.ThreeBall, Y))
-  (hboundary : ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (y : Sphere 2),
+  (hboundary : ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
     fCap b (Topology.Manifold.sphereToThreeBall y) = fCore
       ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 y),
         E.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
@@ -81,7 +84,7 @@ theorem discardedDesc_contMDiffAt_core_of_isInteriorPoint
     (hfCore : let : ChartedSpace (EuclideanHalfSpace 3) {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
         E.coreOpensCharts E.trace.discardedCoreOpen
       ContMDiffAt (𝓡∂ 3) J n fCore x) :
-    ContMDiffAt ThreeModel J n (E.trace.discardedDesc fCore fCap hboundary)
+    ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel J n (E.trace.discardedDesc fCore fCap hboundary)
       (E.trace.discardedCoreInclusion x) := by
   let : ChartedSpace (EuclideanHalfSpace 3) E.trace.tubes.core := E.coreCharts
   let : IsManifold (𝓡∂ 3) ∞ E.trace.tubes.core := E.coreSmooth
@@ -89,9 +92,9 @@ theorem discardedDesc_contMDiffAt_core_of_isInteriorPoint
     E.coreOpensCharts E.trace.discardedCoreOpen
   let : IsManifold (𝓡∂ 3) ∞ {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
     inferInstanceAs (IsManifold (𝓡∂ 3) ∞ E.trace.discardedCoreOpen)
-  have he : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ E.trace.discardedCoreInclusion :=
+  have he : IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ E.trace.discardedCoreInclusion :=
     E.discardedCoreInclusion_isSmoothEmbedding
-  apply he.contMDiffAt_of_comp_of_isInteriorPoint hn (by simp [ThreeSpace]) hx
+  apply he.contMDiffAt_of_comp_of_isInteriorPoint hn (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) hx
   have hcomp : (E.trace.discardedDesc fCore fCap hboundary : D.Carrier → Y) ∘
       E.trace.discardedCoreInclusion = fCore :=
     funext (E.trace.discardedDesc_core fCore fCap hboundary)
@@ -105,19 +108,19 @@ theorem discardedDesc_contMDiffAt_cap_of_isInteriorPoint
       (𝓡∂ 3).IsInteriorPoint x)
     (hfCap : let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
       ContMDiffAt (𝓡∂ 3) J n (fCap b) x) :
-    ContMDiffAt ThreeModel J n (E.trace.discardedDesc fCore fCap hboundary)
+    ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel J n (E.trace.discardedDesc fCore fCap hboundary)
       (E.trace.discardedCap b.1 b.2 x) := by
   let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   let : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
-  have he : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (E.trace.discardedCap b.1 b.2) :=
+  have he : IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (E.trace.discardedCap b.1 b.2) :=
     E.discardedCap_isSmoothEmbedding b.1 b.2
-  apply he.contMDiffAt_of_comp_of_isInteriorPoint hn (by simp [ThreeSpace]) hx
+  apply he.contMDiffAt_of_comp_of_isInteriorPoint hn (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) hx
   have hcomp : (E.trace.discardedDesc fCore fCap hboundary : D.Carrier → Y) ∘
       E.trace.discardedCap b.1 b.2 = fCap b :=
     funext (E.trace.discardedDesc_cap fCore fCap hboundary b)
   rw [hcomp]
   exact hfCap
 
-end SmoothCutCapTransition
+end Surgery.SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

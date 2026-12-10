@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 universe u
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition
 
 private theorem nontrivial_fundamentalGroup_of_not_diffeomorph_sphere
     (A : ConnectedClosedOrientedManifold.{u} 3)
@@ -43,4 +43,4 @@ theorem exists_nontrivial_splitting_of_not_isPrime
     obtain ⟨c⟩ := connectedSum_opposite A B
     exact ⟨A.opposite, B.opposite, ⟨(e.trans c).symm⟩, hA', hB'⟩
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition

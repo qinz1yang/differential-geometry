@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Analysis
 
@@ -24,8 +24,8 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def imageMeetingList {X M : Type*} (f : X → M) (J : Set X) (S : X → Set X) (D : Set M) :
     Set X :=
@@ -154,7 +154,7 @@ end LocalChartFamilyWithEdgeFamilyOn
 
 end RowLists
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN LocalChartFamilyWithZeroModelsOn.instChartedN
   LocalChartFamilyWithZeroModelsOn.instMetricC
@@ -193,7 +193,7 @@ theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (hn : 8 * (950000 * Δ) ≤ n)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) (O : Set (W.pieceInterior ⊤))
     (hO4 : {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary W g x} ⊆ O)
-    (hOeq : ∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) :
+    (hOeq : ∀ x ∈ O, ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) :
     letI := inducedMetricSpace ĝ
     ∀ (_ : CompleteSpace (W.pieceInterior ⊤))
       (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3)
@@ -237,7 +237,7 @@ theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   have h20Δ : 20 * Δ ≤ 950000 * Δ := by linarith only [hΔ]
   have h95Δ : 950000 * Δ = 95 / 100 * (1000000 * Δ) := by ring
   have heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-      ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x := fun x hx => hOeq x (hO4 hx)
+      ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x := fun x hx => hOeq x (hO4 hx)
   have hball : ∀ (Ca : ℝ), 0 ≤ Ca → Ca ≤ 950000 * Δ → ∀ j : W.pieceInterior ⊤,
       j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} →
       Subtype.val '' Metric.ball j (Ca * ρ j) = riemannianBallOf g j.val (Ca * ρ j) := by
@@ -333,7 +333,7 @@ theorem augmented_count_le_N {Kv : ℕ} {Av : ℝ → ℝ} {Dr : BoundaryEarlyDa
     (hn : 8 * (950000 * Δ) ≤ n)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) (O : Set (W.pieceInterior ⊤))
     (hO4 : {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary W g x} ⊆ O)
-    (hOeq : ∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) :
+    (hOeq : ∀ x ∈ O, ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) :
     letI := inducedMetricSpace ĝ
     ∀ (_ : CompleteSpace (W.pieceInterior ⊤))
       (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3)

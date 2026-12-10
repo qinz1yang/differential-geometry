@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Algebra
 
@@ -244,4 +244,4 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     (hYc.prodMk hNc).contMDiffAt
   exact ((hsymm_sm.of_le (by exact_mod_cast le_top)).comp t₀ hpairc).congr_of_eventuallyEq hVeq
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

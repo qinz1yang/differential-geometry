@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Geometry.Bundle.VectorBundle
 
 variable {EB HB B F : Type*}
   [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
@@ -72,4 +72,4 @@ theorem exists_contMDiff_section_covector_pos
     (fun x => (convex_Ioi (0 : ℝ)).linear_preimage (ν x).toLinearMap) hlocal
   exact ⟨W, W.contMDiff, hW⟩
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Geometry.Bundle.VectorBundle

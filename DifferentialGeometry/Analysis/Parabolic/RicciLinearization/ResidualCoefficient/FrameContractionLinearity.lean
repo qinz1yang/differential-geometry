@@ -7,25 +7,17 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,14 +37,14 @@ theorem decompositionKernelContractionMonomialField_sub
         decompositionKernelContractionMonomialField (I := I) (M := M) g g H σ := by
   classical
   have hiter : ∀ D : SmoothCcTensor g 0 4,
-      slotExtendIter (I := I) (M := M) g 0 4 2 D =
-        slotExtend (I := I) (M := M) g 1 5
-          (slotExtend (I := I) (M := M) g 0 4 D) := fun _ => rfl
-  simp only [decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp, hiter]
-  rw [domDomCongrSection_sub, slotExtend_sub, slotExtend_sub, rsDomDomCongr_sub,
-    ccOperatorFieldComp_sub_right]
+      Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 4 2 D =
+        DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 5
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 4 D) := fun _ => rfl
+  simp only [TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp, hiter]
+  rw [domDomCongrSection_sub, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.slotExtend_sub, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.slotExtend_sub, DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongr_sub,
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient

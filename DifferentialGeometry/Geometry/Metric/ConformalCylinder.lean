@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 def hornHeightProfile (delta : ℝ) : ℝ → ℝ :=
@@ -71,19 +70,18 @@ theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Neck.Cylinder)
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 theorem metricScalarAt_conformalCylinderMetric_pos {delta : ℝ} (hdelta : delta ^ 2 < 1 / 2)
-    (x : Cylinder) : 0 < metricScalarAt (conformalCylinderMetric delta) x := by
+    (x : Neck.Cylinder) : 0 < metricScalarAt (conformalCylinderMetric delta) x := by
   rw [metricScalarAt_conformalCylinderMetric]
   exact mul_pos (Real.exp_pos _) (by linarith)
 
-theorem metricScalarAt_mul_inner_conformalCylinderMetric (delta : ℝ) (x : Cylinder)
-    (v w : TangentSpace CylinderModel x) :
+theorem metricScalarAt_mul_inner_conformalCylinderMetric (delta : ℝ) (x : Neck.Cylinder)
+    (v w : TangentSpace Neck.CylinderModel x) :
     metricScalarAt (conformalCylinderMetric delta) x *
         (conformalCylinderMetric delta).inner x v w =
       (1 - 2 * delta ^ 2) *
@@ -111,7 +109,7 @@ theorem metricScalarAt_mul_inner_conformalCylinderMetric (delta : ℝ) (x : Cyli
 
 theorem exists_metricScalarAt_conformalCylinderMetric_gt {delta : ℝ} (hdelta : 0 < delta)
     (hsmall : delta ^ 2 < 1 / 2) (C : ℝ) :
-    ∃ x : Cylinder, C < metricScalarAt (conformalCylinderMetric delta) x := by
+    ∃ x : Neck.Cylinder, C < metricScalarAt (conformalCylinderMetric delta) x := by
   have hpos : 0 < 1 - 2 * delta ^ 2 := by linarith
   obtain ⟨p⟩ : Nonempty (Sphere 2) := ⟨⟨EuclideanSpace.single 0 1, by simp⟩⟩
   refine ⟨(p, Real.log (max (C / (1 - 2 * delta ^ 2)) 0 + 1) / (2 * delta)), ?_⟩
@@ -126,6 +124,6 @@ theorem exists_metricScalarAt_conformalCylinderMetric_gt {delta : ℝ} (hdelta :
   have := mul_lt_mul_of_pos_right hlt hpos
   rwa [div_mul_cancel₀ C (ne_of_gt hpos)] at this
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Metric
 
 end

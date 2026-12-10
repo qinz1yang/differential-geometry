@@ -10,10 +10,10 @@ noncomputable section
 open Set
 open scoped ENNReal NNReal BigOperators Topology
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace Euclidean
+namespace DifferentialGeometry.Analysis.Calculus.Holder
+
+
+
 
 section SupGauge
 
@@ -167,7 +167,7 @@ theorem fin_time_holder {A : Finset ι} {τ : ℝ} {u : ι → ℝ → V → F}
 
 end FiniteGauge
 
-end Euclidean
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Calculus.Holder

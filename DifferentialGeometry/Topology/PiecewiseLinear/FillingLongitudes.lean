@@ -35,16 +35,16 @@ theorem IsTopologicalSolidTorus.fundamentalGroup_map_bijective_of_surjective
 theorem IsTopologicalSolidTorus.fundamentalGroup_inclusion_bijective
     {X : Type*} [TopologicalSpace X] {S T : Set X}
     (hS : IsTopologicalSolidTorus S) (hT : IsTopologicalSolidTorus T)
-    (hcarry : CarriesFundamentalGroupOnto S T) (hST : S ⊆ T) (x : S) :
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto S T) (hST : S ⊆ T) (x : S) :
     Function.Bijective (FundamentalGroup.map
       (⟨inclusion hST, continuous_inclusion hST⟩ : C(S, T)) x) :=
   hS.fundamentalGroup_map_bijective_of_surjective hT _ x (hcarry.2 hST x)
 
-theorem CarriesFundamentalGroupOnto.of_intermediate_solid_torus
+theorem _root_.DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto.of_intermediate_solid_torus
     {X : Type*} [TopologicalSpace X] {J S T : Set X}
-    (hcarry : CarriesFundamentalGroupOnto J T)
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T)
     (hS : IsTopologicalSolidTorus S) (hT : IsTopologicalSolidTorus T)
-    (hJS : J ⊆ S) (hST : S ⊆ T) : CarriesFundamentalGroupOnto J S := by
+    (hJS : J ⊆ S) (hST : S ⊆ T) : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J S := by
   refine ⟨hJS, fun hJS' x => ?_⟩
   let iJS : C(J, S) := ⟨inclusion hJS', continuous_inclusion hJS'⟩
   let iST : C(S, T) := ⟨inclusion hST, continuous_inclusion hST⟩
@@ -85,7 +85,7 @@ theorem essential_trace_generates_solid_filling
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') {i : ℕ} (hi : i < cnt e)
     (hess : ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).2 '' Bb e)
     {C : Set M₂} (hC : IsTopologicalSolidTorus C) (hCT : C ⊆ Tp e) (hJC : Pg e i ⊆ C) :
-    CarriesFundamentalGroupOnto (Pg e i) C ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i) C ∧
       (∀ hCT' : C ⊆ Tp e, ∀ x : C, Function.Bijective (FundamentalGroup.map
         (⟨inclusion hCT', continuous_inclusion hCT'⟩ : C(C, Tp e)) x)) ∧
       ∀ hCS : C ⊆ Sp e, ∀ x : C, Function.Bijective (FundamentalGroup.map

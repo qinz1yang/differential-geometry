@@ -16,21 +16,21 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-theorem smoothOrientation_model_apply_eq (O : SmoothOrientation 𝓘(ℝ, E) E) (z w : E) :
+theorem smoothOrientation_model_apply_eq (O : DifferentialGeometry.Topology.Manifold.SmoothOrientation 𝓘(ℝ, E) E) (z w : E) :
     O.val z = O.val w := by
   have h := O.property 0
   have hfun : (fun x : (chartAt E (0 : E)).source =>
       Orientation.map (Fin (Module.finrank ℝ E))
-        (preferredChartTangentEquiv 𝓘(ℝ, E) 0 x.val x.property).toLinearEquiv (O.val x.val)) =
+        (DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv 𝓘(ℝ, E) 0 x.val x.property).toLinearEquiv (O.val x.val)) =
       fun x => O.val x.val := by
     funext x
-    rw [preferredChartTangentEquiv_model]
+    rw [DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv_model]
     change Orientation.map _ (LinearEquiv.refl ℝ E) (O.val x.val) = O.val x.val
     rw [Orientation.map_refl]
     rfl
@@ -40,7 +40,7 @@ theorem smoothOrientation_model_apply_eq (O : SmoothOrientation 𝓘(ℝ, E) E) 
   exact (h.comp_continuous hι).apply_eq_of_preconnectedSpace z w
 
 theorem det_mfderiv_pos_of_comp_eq {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I ∞ F)
-    (hbij : ∀ z, Bijective (mfderiv 𝓘(ℝ, E) I F z)) (oM : SmoothOrientation I M)
+    (hbij : ∀ z, Bijective (mfderiv 𝓘(ℝ, E) I F z)) (oM : DifferentialGeometry.Topology.Manifold.SmoothOrientation I M)
     {γ : E → E} (hγ : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) γ) (hγF : ∀ z, F (γ z) = F z) (z : E) :
     0 < LinearMap.det ((fderiv ℝ γ z : E →L[ℝ] E) : E →ₗ[ℝ] E) := by
   classical
@@ -59,10 +59,10 @@ theorem det_mfderiv_pos_of_comp_eq {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I 
     rw [← hchain a, ← hchain b, hab]
   have hsurj : Surjective (D : E →ₗ[ℝ] E) := LinearMap.injective_iff_surjective.mp hinj
   let G : E ≃ₗ[ℝ] E := LinearEquiv.ofBijective (D : E →ₗ[ℝ] E) ⟨hinj, hsurj⟩
-  let dF := differentialEquivOfBijective 𝓘(ℝ, E) I F hbij
-  let O := pullbackSmoothOrientation 𝓘(ℝ, E) I F hF hbij oM
-  have hO : ∀ w, O.val w = tangentOrientationEquiv (dF w).symm.toLinearEquiv (oM.val (F w)) :=
-    fun w => pullbackSmoothOrientation_apply 𝓘(ℝ, E) I F hF hbij oM w
+  let dF := DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective 𝓘(ℝ, E) I F hbij
+  let O := DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation 𝓘(ℝ, E) I F hF hbij oM
+  have hO : ∀ w, O.val w = DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv (dF w).symm.toLinearEquiv (oM.val (F w)) :=
+    fun w => DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation_apply 𝓘(ℝ, E) I F hF hbij oM w
   have hdiff : (dF z).symm.toLinearEquiv = (dF (γ z)).symm.toLinearEquiv.trans G.symm := by
     apply LinearEquiv.ext
     intro w
@@ -76,7 +76,7 @@ theorem det_mfderiv_pos_of_comp_eq {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I 
     rw [hG]
     exact ((dF (γ z)).apply_symm_apply w).symm
   have hkey : O.val z = Orientation.map _ G.symm (O.val (γ z)) := by
-    rw [hO z, hO (γ z), hdiff, tangentOrientationEquiv_trans, tangentOrientationEquiv_self, hγF z]
+    rw [hO z, hO (γ z), hdiff, DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_trans, DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_self, hγF z]
   have hconst : O.val (γ z) = O.val z := smoothOrientation_model_apply_eq O (γ z) z
   rw [hconst] at hkey
   have hfix : Orientation.map (Fin (Module.finrank ℝ E)) G (O.val z) = O.val z := by
@@ -90,14 +90,14 @@ theorem det_mfderiv_pos_of_comp_eq {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem tangentOrientationEquiv_apply_symm (e : E ≃ₗ[ℝ] E)
     (o : Orientation ℝ E (Fin (Module.finrank ℝ E))) :
-    tangentOrientationEquiv e (tangentOrientationEquiv e.symm o) = o := by
-  have h := tangentOrientationEquiv_symm e.symm o
+    DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv e (DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv e.symm o) = o := by
+  have h := DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_symm e.symm o
   rwa [LinearEquiv.symm_symm] at h
 
 theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I ∞ F)
-    (hbij : ∀ z, Bijective (mfderiv 𝓘(ℝ, E) I F z)) (oM : SmoothOrientation I M)
+    (hbij : ∀ z, Bijective (mfderiv 𝓘(ℝ, E) I F z)) (oM : DifferentialGeometry.Topology.Manifold.SmoothOrientation I M)
     {τ : M → M} (hτ : ContMDiff I I ∞ τ) (hτbij : ∀ x, Bijective (mfderiv I I τ x))
-    (hτrev : ∀ x, (pullbackSmoothOrientation I I τ hτ hτbij oM).val x = -oM.val x)
+    (hτrev : ∀ x, (DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation I I τ hτ hτbij oM).val x = -oM.val x)
     {γ : E → E} (hγ : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) γ) (hγF : ∀ z, F (γ z) = τ (F z))
     (z : E) : LinearMap.det ((fderiv ℝ γ z : E →L[ℝ] E) : E →ₗ[ℝ] E) < 0 := by
   classical
@@ -113,8 +113,8 @@ theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘
     have h3 : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) γ z = D := by rw [hD, mfderiv_eq_fderiv]; rfl
     rw [← h3]
     exact h1.symm.trans h2
-  let dF := differentialEquivOfBijective 𝓘(ℝ, E) I F hbij
-  let dT := differentialEquivOfBijective I I τ hτbij
+  let dF := DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective 𝓘(ℝ, E) I F hbij
+  let dT := DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective I I τ hτbij
   have hinj : Injective D := by
     intro a a' h
     apply (hbij z).1
@@ -122,16 +122,16 @@ theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘
     rw [← hchain a, ← hchain a', h]
   have hsurj : Surjective (D : E →ₗ[ℝ] E) := LinearMap.injective_iff_surjective.mp hinj
   let G : E ≃ₗ[ℝ] E := LinearEquiv.ofBijective (D : E →ₗ[ℝ] E) ⟨hinj, hsurj⟩
-  let O := pullbackSmoothOrientation 𝓘(ℝ, E) I F hF hbij oM
-  have hO : ∀ w, O.val w = tangentOrientationEquiv (dF w).toLinearEquiv.symm (oM.val (F w)) :=
+  let O := DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation 𝓘(ℝ, E) I F hF hbij oM
+  have hO : ∀ w, O.val w = DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv (dF w).toLinearEquiv.symm (oM.val (F w)) :=
     fun w => by
-      rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm]
-  have hOz : oM.val (F z) = tangentOrientationEquiv (dF z).toLinearEquiv (O.val z) := by
+      rw [DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm]
+  have hOz : oM.val (F z) = DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv (dF z).toLinearEquiv (O.val z) := by
     rw [hO z, tangentOrientationEquiv_apply_symm]
-  have hrev : ∀ x, oM.val (τ x) = tangentOrientationEquiv (dT x).toLinearEquiv (-oM.val x) := by
+  have hrev : ∀ x, oM.val (τ x) = DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv (dT x).toLinearEquiv (-oM.val x) := by
     intro x
     have h := hτrev x
-    rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm] at h
+    rw [DifferentialGeometry.Topology.Manifold.pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm] at h
     rw [← h, tangentOrientationEquiv_apply_symm]
   have hdiff : ((dF z).toLinearEquiv.trans (dT (F z)).toLinearEquiv).trans
       (dF (γ z)).toLinearEquiv.symm = G := by
@@ -141,30 +141,30 @@ theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘
     change dF (γ z) ((dF (γ z)).symm (dT (F z) (dF z v))) = dF (γ z) (D v)
     rw [ContinuousLinearEquiv.apply_symm_apply]
     exact (hchain v).symm
-  have hkey : O.val (γ z) = -tangentOrientationEquiv G (O.val z) := by
+  have hkey : O.val (γ z) = -DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv G (O.val z) := by
     calc O.val (γ z)
-        = tangentOrientationEquiv (dF (γ z)).toLinearEquiv.symm (oM.val (τ (F z))) := by
+        = DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv (dF (γ z)).toLinearEquiv.symm (oM.val (τ (F z))) := by
           rw [hO (γ z), hγF]
-      _ = tangentOrientationEquiv (dF (γ z)).toLinearEquiv.symm
-            (tangentOrientationEquiv (dT (F z)).toLinearEquiv
-              (-tangentOrientationEquiv (dF z).toLinearEquiv (O.val z))) := by
+      _ = DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv (dF (γ z)).toLinearEquiv.symm
+            (DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv (dT (F z)).toLinearEquiv
+              (-DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv (dF z).toLinearEquiv (O.val z))) := by
           rw [hrev, hOz]
-      _ = -tangentOrientationEquiv G (O.val z) := by
-          rw [← hdiff, tangentOrientationEquiv_trans, tangentOrientationEquiv_trans,
-            tangentOrientationEquiv_neg, tangentOrientationEquiv_neg]
+      _ = -DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv G (O.val z) := by
+          rw [← hdiff, DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_trans, DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_trans,
+            DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_neg, DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_neg]
   have hconst : O.val (γ z) = O.val z := smoothOrientation_model_apply_eq O (γ z) z
-  rw [hconst, tangentOrientationEquiv_self] at hkey
+  rw [hconst, DifferentialGeometry.Topology.Manifold.tangentOrientationEquiv_self] at hkey
   have hneg : Orientation.map (Fin (Module.finrank ℝ E)) G (O.val z) = -O.val z := by
     nth_rewrite 2 [hkey]
     exact (neg_neg (Orientation.map (Fin (Module.finrank ℝ E)) G (O.val z))).symm
   exact (Orientation.map_eq_neg_iff_det_neg (O.val z) G (by simp)).mp hneg
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Exponential.Flat
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 open Connection Curvature
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.FlatSurface
+open DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -172,23 +172,23 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 theorem flat_deck_inner_mfderiv (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (γ : coveringDeckGroup
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)))
+      (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)))
     (x v w : E) :
     inner ℝ (show TangentSpace I p from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (fun y : E => γ • y) x v)
         (show TangentSpace I p from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (fun y : E => γ • y) x w) =
       inner ℝ (show TangentSpace I p from v) (show TangentSpace I p from w) := by
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
   have hloc : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ F :=
     expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero (I := I) g hEnorm hR p
   have hΓ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun y : E => γ • y) := coveringDeckGroup_contMDiff hloc γ
@@ -213,13 +213,13 @@ theorem flat_deck_inner_mfderiv (g : SmoothRiemannianMetric I M)
 
 theorem flat_deck_apply_eq_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (γ : coveringDeckGroup
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)))
+      (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)))
     (z : E) : γ • z = z + γ • (0 : E) := by
   classical
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
   have hloc : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ F :=
     expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero (I := I) g hEnorm hR p
   have hcov : IsCoveringMap F :=
@@ -324,4 +324,4 @@ theorem flat_deck_apply_eq_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace
   rw [ContinuousLinearEquiv.symm_apply_apply, map_zero, ← map_add] at htr
   exact eE.injective htr
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Flat

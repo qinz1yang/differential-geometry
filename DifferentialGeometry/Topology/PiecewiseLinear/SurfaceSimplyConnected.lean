@@ -30,7 +30,7 @@ theorem IsCombinatorialManifold.orderedNormalizedBoundary_surfaceModTwoFundament
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifold 2 K) :
     let _ := linearOrderOfSTO (WellOrderingRel : E → E → Prop)
-    SimplicialComplex.orderedNormalizedBoundary (k := ZMod 2)
+    PiecewiseLinear.orderedNormalizedBoundary (k := ZMod 2)
       K.toPreAbstractSimplicialComplex 1 (surfaceModTwoFundamentalChain K) = 0 := by
   dsimp only [surfaceModTwoFundamentalChain]
   exact DifferentialGeometry.Homology.orderedNormalizedBoundary_modTwoTopChain

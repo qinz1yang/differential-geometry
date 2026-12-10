@@ -20,8 +20,7 @@ public section
 noncomputable section
 
 open Set Filter Metric Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry

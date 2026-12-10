@@ -20,7 +20,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -45,11 +45,11 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
             (fun y => extChartAt J q (h ((extChartAt I p).symm y))) := by
   classical
   obtain ⟨Ns, n, es, rs, Vs, hCNs, hes, -, -, -, hVs, hesVs, hrs, hrsid⟩ :=
-    DifferentialGeometry.Geometry.exists_contMDiff_embedding_retraction_near_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact
       (I := I) hC ⟨x₀, hx₀⟩
   have hhC : IsCompact (h '' C) := hC.image_of_continuousOn (hh.continuousOn.mono hCU)
   obtain ⟨Nt, m, et, rt, Vt, hCNt, het, -, -, -, hVt, hetVt, hrt, hrtid⟩ :=
-    DifferentialGeometry.Geometry.exists_contMDiff_embedding_retraction_near_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact
       (I := J) hhC ⟨h x₀, mem_image_of_mem h hx₀⟩
   let S : Set A := (Ns : Set A) ∩ (U ∩ h ⁻¹' (Nt : Set B))
   have hS : IsOpen S := Ns.isOpen.inter (hh.continuousOn.isOpen_inter_preimage hU Nt.isOpen)

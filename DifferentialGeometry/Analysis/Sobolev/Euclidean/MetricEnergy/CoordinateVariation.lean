@@ -72,7 +72,7 @@ theorem integral_metric_energy_variation_eq_zero_of_coordinate_replacement
   let Cφ := max P₀ 0
   have hCφ : 0 ≤ Cφ := le_max_right _ _
   have hφbound (x : P) : ‖φ x‖ ≤ Cφ := (hP₀ x).trans (le_max_left _ _)
-  obtain ⟨δ₂, hδ₂, C, _, hbound⟩ := exists_compact_metric_range_bounds hU hB hK hKU Cφ hCφ
+  obtain ⟨δ₂, hδ₂, C, _, hbound⟩ := Calculus.Variation.exists_compact_metric_range_bounds hU hB hK hKU Cφ hCφ
   have hδ : 0 < min δ₁ δ₂ := lt_min hδ₁ hδ₂
   have haffmin : ∀ᶠ t in 𝓝 (0 : ℝ), metricDirichletEnergy B hza ≤
       metricDirichletEnergy B

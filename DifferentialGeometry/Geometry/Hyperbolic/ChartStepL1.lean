@@ -32,7 +32,7 @@ import all Mathlib.Topology.Neighborhoods
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
@@ -42,7 +42,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open Set Metric Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -239,4 +239,4 @@ theorem chart_step (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       hsym.comp ((extChartAt (𝓡 3) c).symm x) (hΦp.comp ((extChartAt (𝓡 3) c).symm x) hext)
     exact hcomp.congr_of_eventuallyEq heq
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

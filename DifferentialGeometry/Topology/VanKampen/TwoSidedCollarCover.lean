@@ -18,7 +18,7 @@ open scoped ContinuousMap
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open Set
 
@@ -354,4 +354,4 @@ theorem simplyConnectedSpace_closure_sides_of_retractions
     simplyConnectedSpace_of_retract h.positiveClosureInclusion r.positive
       r.positive_comp_inclusion⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

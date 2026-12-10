@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -12,11 +11,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
+namespace DifferentialGeometry.Geometry.Metric.LieDerivative
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,14 +26,14 @@ def chartLieMetricConvective (g : SmoothRiemannianMetric I M)
     (α : M) (i j : Fin (Module.finrank ℝ E)) (x : M) : ℝ :=
   ∑ k : Fin (Module.finrank ℝ E),
     chartCoeff (I := I) α W k x *
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) (extChartAt I α x)
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g α i j) (extChartAt I α x)
 
 def chartLieMetricDeform (g : SmoothRiemannianMetric I M)
     (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (α : M) (i j : Fin (Module.finrank ℝ E)) (x : M) : ℝ :=
   ∑ k : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x k j *
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k) (extChartAt I α x)
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x k j *
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k) (extChartAt I α x)
 
 def chartLieDerivMetricMatrix (g : SmoothRiemannianMetric I M)
     (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -52,7 +49,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     chartLieMetricConvective (I := I) g W α i j x =
       ∑ k : Fin (Module.finrank ℝ E),
         chartCoeff (I := I) α W k x *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g α i j)
             (extChartAt I α x) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -61,8 +58,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     (α : M) (i j : Fin (Module.finrank ℝ E)) (x : M) :
     chartLieMetricDeform (I := I) g W α i j x =
       ∑ k : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x k j *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x k j *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k)
             (extChartAt I α x) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -72,24 +69,24 @@ theorem chartLieDerivMetricMatrix_def (g : SmoothRiemannianMetric I M)
     chartLieDerivMetricMatrix (I := I) g W α i j x =
       (∑ k : Fin (Module.finrank ℝ E),
           chartCoeff (I := I) α W k x *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g α i j)
               (extChartAt I α x))
       + (∑ k : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x k j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x k j *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k)
               (extChartAt I α x))
       + (∑ k : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartCoeffOnE (I := I) α W k)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartCoeffOnE (I := I) α W k)
               (extChartAt I α x)) := by
   classical
   rw [chartLieDerivMetricMatrix, chartLieMetricConvective_def,
     chartLieMetricDeform_def, chartLieMetricDeform_def]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [show DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x k i =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i k from by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [show DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x k i =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i k from by
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     exact g.symm x _ _]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -101,8 +98,8 @@ lemma chartLieMetricConvective_symm (g : SmoothRiemannianMetric I M)
   classical
   rw [chartLieMetricConvective_def, chartLieMetricConvective_def]
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  have hsym : chartGramOnE (I := I) g α i j = chartGramOnE (I := I) g α j i :=
-    funext (fun y => chartGramOnE_symm (I := I) g α i j y)
+  have hsym : Coordinates.chartGramOnE (I := I) g α i j = Coordinates.chartGramOnE (I := I) g α j i :=
+    funext (fun y => Coordinates.chartGramOnE_symm (I := I) g α i j y)
   rw [hsym]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -134,15 +131,15 @@ theorem lieDerivMetricMatrix_def (g : SmoothRiemannianMetric I M)
     lieDerivMetricMatrix (I := I) g W i j x =
       (∑ k : Fin (Module.finrank ℝ E),
           chartCoeff (I := I) x W k x *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x i j)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g x i j)
               (extChartAt I x x))
       + (∑ k : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x W k)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x k j *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x W k)
               (extChartAt I x x))
       + (∑ k : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i k *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartCoeffOnE (I := I) x W k)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x i k *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartCoeffOnE (I := I) x W k)
               (extChartAt I x x)) := by
   rw [lieDerivMetricMatrix, chartLieDerivMetricMatrix_def]
 
@@ -162,14 +159,14 @@ def lieDerivMetric (g : SmoothRiemannianMetric I M)
     (fun v w =>
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) i *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) j *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) i *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) j *
             lieDerivMetricMatrix (I := I) g W i j x)
     (fun v₁ v₂ w => by
       classical
-      have hrepr : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) =
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₁ +
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₂ := map_add _ _ _
+      have hrepr : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v₁ +
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v₂ := map_add _ _ _
       rw [hrepr, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [← Finset.sum_add_distrib]
@@ -178,8 +175,8 @@ def lieDerivMetric (g : SmoothRiemannianMetric I M)
       ring)
     (fun c v w => by
       classical
-      have hrepr : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (c • v) =
-          c • (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v := map_smul _ _ _
+      have hrepr : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (c • v) =
+          c • (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v := map_smul _ _ _
       rw [hrepr]
       simp only [smul_eq_mul, Finsupp.coe_smul, Pi.smul_apply]
       rw [Finset.mul_sum]
@@ -189,9 +186,9 @@ def lieDerivMetric (g : SmoothRiemannianMetric I M)
       ring)
     (fun v w₁ w₂ => by
       classical
-      have hrepr : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (w₁ + w₂) =
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w₁ +
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w₂ := map_add _ _ _
+      have hrepr : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (w₁ + w₂) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w₁ +
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w₂ := map_add _ _ _
       rw [hrepr, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [← Finset.sum_add_distrib]
@@ -200,8 +197,8 @@ def lieDerivMetric (g : SmoothRiemannianMetric I M)
       ring)
     (fun c v w => by
       classical
-      have hrepr : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (c • w) =
-          c • (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w := map_smul _ _ _
+      have hrepr : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (c • w) =
+          c • (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w := map_smul _ _ _
       rw [hrepr]
       simp only [smul_eq_mul, Finsupp.coe_smul, Pi.smul_apply]
       rw [Finset.mul_sum]
@@ -217,8 +214,8 @@ lemma lieDerivMetric_apply (g : SmoothRiemannianMetric I M)
     lieDerivMetric (I := I) g W x v w =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) i *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) j *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) i *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) j *
             lieDerivMetricMatrix (I := I) g W i j x :=
   rfl
 
@@ -227,18 +224,18 @@ lemma lieDerivMetric_basis_apply (g : SmoothRiemannianMetric I M)
     (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     lieDerivMetric (I := I) g W x
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) =
       lieDerivMetricMatrix (I := I) g W i j x := by
   classical
   rw [lieDerivMetric_apply]
   conv_lhs => rw [show
       (∑ i' : Fin (Module.finrank ℝ E),
         ∑ j' : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)) i' *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)) j' *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)) i' *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)) j' *
             lieDerivMetricMatrix (I := I) g W i' j' x) =
       (∑ i' : Fin (Module.finrank ℝ E),
         ∑ j' : Fin (Module.finrank ℝ E),
@@ -318,7 +315,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     exact mem_chart_source H x
   have hconv : (∑ k : Fin (Module.finrank ℝ E),
       chartCoeff (I := I) x (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) k x *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x i j)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g x i j)
           (extChartAt I x x)) = 0 := by
     refine Finset.sum_eq_zero (fun k _ => ?_)
     rw [chartCoeff_zero_of_mem (I := I) x k hxbase, zero_mul]
@@ -326,7 +323,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
       (b : Fin (Module.finrank ℝ E)),
       (∑ k : Fin (Module.finrank ℝ E),
         c k *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
             (chartCoeffOnE (I := I) x
               (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) k)
             (extChartAt I x x)) = 0 := by
@@ -336,11 +333,11 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
         chartCoeffOnE (I := I) x
           (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) k z = 0 :=
       fun z hz => chartCoeffOnE_zero_of_mem (I := I) x k hz
-    have hpd : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+    have hpd : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
         (chartCoeffOnE (I := I) x
           (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) k)
         (extChartAt I x x) = 0 := by
-      rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+      rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
       have htargetnhds : (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) :=
         (isOpen_extChartAt_target (I := I) x).mem_nhds hxtgt
       have heq : chartCoeffOnE (I := I) x
@@ -350,8 +347,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
       rw [heq.fderiv_eq]
       simp
     rw [hpd, mul_zero]
-  rw [hconv, hdeform (fun k => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j) i,
-    hdeform (fun k => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i k) j]
+  rw [hconv, hdeform (fun k => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x k j) i,
+    hdeform (fun k => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x i k) j]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -444,15 +441,15 @@ theorem lieDerivMetricMatrix_add_vectorField [I.Boundaryless]
   have hconv :
       (∑ k : Fin (Module.finrank ℝ E),
           chartCoeff (I := I) x (W₁ + W₂) k x *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x i j)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g x i j)
               (extChartAt I x x))
         = (∑ k : Fin (Module.finrank ℝ E),
             chartCoeff (I := I) x W₁ k x *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x i j)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g x i j)
                 (extChartAt I x x))
           + (∑ k : Fin (Module.finrank ℝ E),
               chartCoeff (I := I) x W₂ k x *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x i j)
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g x i j)
                   (extChartAt I x x)) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -462,25 +459,25 @@ theorem lieDerivMetricMatrix_add_vectorField [I.Boundaryless]
       (b : Fin (Module.finrank ℝ E)),
       (∑ k : Fin (Module.finrank ℝ E),
           c k *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x (W₁ + W₂) k)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x (W₁ + W₂) k)
               (extChartAt I x x))
         = (∑ k : Fin (Module.finrank ℝ E),
             c k *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W₁ k)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W₁ k)
                 (extChartAt I x x))
           + (∑ k : Fin (Module.finrank ℝ E),
               c k *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W₂ k)
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W₂ k)
                   (extChartAt I x x)) := by
     intro c b
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    have hpd : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+    have hpd : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
         (chartCoeffOnE (I := I) x (W₁ + W₂) k) (extChartAt I x x) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W₁ k) (extChartAt I x x) +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W₂ k)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W₁ k) (extChartAt I x x) +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W₂ k)
             (extChartAt I x x) := by
-      rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+      rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
       have heq : chartCoeffOnE (I := I) x (W₁ + W₂) k
           =ᶠ[𝓝 (extChartAt I x x)]
             (fun z => chartCoeffOnE (I := I) x W₁ k z +
@@ -502,8 +499,8 @@ theorem lieDerivMetricMatrix_add_vectorField [I.Boundaryless]
       rfl
     rw [hpd]
     ring
-  rw [hconv, hdeform (fun k => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j) i,
-    hdeform (fun k => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i k) j]
+  rw [hconv, hdeform (fun k => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x k j) i,
+    hdeform (fun k => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x i k) j]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -525,11 +522,11 @@ theorem lieDerivMetricMatrix_smul_vectorField [I.Boundaryless]
   have hconv :
       (∑ k : Fin (Module.finrank ℝ E),
           chartCoeff (I := I) x (c • W) k x *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x i j)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g x i j)
               (extChartAt I x x))
         = c * (∑ k : Fin (Module.finrank ℝ E),
             chartCoeff (I := I) x W k x *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x i j)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g x i j)
                 (extChartAt I x x)) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -539,20 +536,20 @@ theorem lieDerivMetricMatrix_smul_vectorField [I.Boundaryless]
       (b : Fin (Module.finrank ℝ E)),
       (∑ k : Fin (Module.finrank ℝ E),
           a k *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x (c • W) k)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x (c • W) k)
               (extChartAt I x x))
         = c * (∑ k : Fin (Module.finrank ℝ E),
             a k *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W k)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W k)
                 (extChartAt I x x)) := by
     intro a b
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    have hpd : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+    have hpd : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
         (chartCoeffOnE (I := I) x (c • W) k) (extChartAt I x x) =
-        c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W k)
+        c * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (chartCoeffOnE (I := I) x W k)
           (extChartAt I x x) := by
-      rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+      rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
       have heq : chartCoeffOnE (I := I) x (c • W) k
           =ᶠ[𝓝 (extChartAt I x x)]
             (fun z => c • chartCoeffOnE (I := I) x W k z) := by
@@ -567,8 +564,8 @@ theorem lieDerivMetricMatrix_smul_vectorField [I.Boundaryless]
         smul_apply, smul_eq_mul]
     rw [hpd]
     ring
-  rw [hconv, hdeform (fun k => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j) i,
-    hdeform (fun k => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i k) j]
+  rw [hconv, hdeform (fun k => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x k j) i,
+    hdeform (fun k => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x i k) j]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -607,17 +604,17 @@ private lemma partialDeriv_chartGramOnE_contDiffOn_interior
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g α i j))
       (interior (extChartAt I α).target) := by
-  have hbase : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
+  have hbase : ContDiffOn ℝ ∞ (Coordinates.chartGramOnE (I := I) g α i j)
       (extChartAt I α).target :=
-    chartGramOnE_contDiffOn (I := I) g α i j
-  have hbase_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
+    Coordinates.chartGramOnE_contDiffOn (I := I) g α i j
+  have hbase_int : ContDiffOn ℝ ∞ (Coordinates.chartGramOnE (I := I) g α i j)
       (interior (extChartAt I α).target) := hbase.mono interior_subset
-  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ (chartGramOnE (I := I) g α i j))
+  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ (Coordinates.chartGramOnE (I := I) g α i j))
       (interior (extChartAt I α).target) :=
     hbase_int.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  have hconst : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+  have hconst : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       (interior (extChartAt I α).target) := contDiffOn_const
   exact hfderiv.clm_apply hconst
 
@@ -626,7 +623,7 @@ private lemma partialDeriv_chartCoeffOnE_contDiffOn_interior
     (α : M) (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (i k : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k))
       (interior (extChartAt I α).target) := by
   have hbase : ContDiffOn ℝ ∞ (chartCoeffOnE (I := I) α W k)
       (extChartAt I α).target :=
@@ -636,7 +633,7 @@ private lemma partialDeriv_chartCoeffOnE_contDiffOn_interior
   have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ (chartCoeffOnE (I := I) α W k))
       (interior (extChartAt I α).target) :=
     hbase_int.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  have hconst : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  have hconst : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
       (interior (extChartAt I α).target) := contDiffOn_const
   exact hfderiv.clm_apply hconst
 
@@ -670,7 +667,7 @@ private lemma chartLieMetricConvective_summand_contMDiffOn [I.Boundaryless]
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
         chartCoeff (I := I) α W k x *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (Coordinates.chartGramOnE (I := I) g α i j)
             (extChartAt I α x))
       (chartAt H α).source := by
   refine ContMDiffOn.mul ?_ ?_
@@ -688,15 +685,15 @@ private lemma chartLieMetricDeform_summand_contMDiffOn [I.Boundaryless]
     (α : M) (i j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x k j *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x k j *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k)
             (extChartAt I α x))
       (chartAt H α).source := by
   refine ContMDiffOn.mul ?_ ?_
   · have h1 : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-        (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x k j)
+        (fun x : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x k j)
         (trivializationAt E (TangentSpace I) α).baseSet :=
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α k j
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α k j
     rwa [trivializationAt_baseSet_eq_chartAt_source] at h1
   · exact comp_extChartAt_contMDiffOn_source (I := I) α
       (partialDeriv_chartCoeffOnE_contDiffOn_interior (I := I) α W i k)
@@ -737,5 +734,5 @@ theorem chartLieDerivMetricMatrix_contMDiffOn [I.Boundaryless]
   have hdef2 := chartLieMetricDeform_contMDiffOn (I := I) g W α j i
   exact (hconv.add hdef1).add hdef2
 
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.LieDerivative

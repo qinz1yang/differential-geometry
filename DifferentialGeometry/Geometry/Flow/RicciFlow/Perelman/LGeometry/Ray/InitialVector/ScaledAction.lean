@@ -16,9 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Bornology _root_.Bundle Set MeasureTheory
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
 
 universe u uE uH
 
@@ -29,11 +27,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
 theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (Z : Nat → TangentSpace I x) (B : Nat → Real)
     (R A : Real) (hB : ∀ n, 0 < B n) (hBR : ∀ n, B n ≤ R)
@@ -103,12 +101,12 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
       (2 * (A + |Cp|) * b) hb le_rfl le_rfl hC halpha
       (fun s hs ↦ by
         have h := hgrad (T - s ^ 2) (hback s hs) (alpha s)
-            (lVelocity (I := I) alpha s)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
         exact h.trans (mul_le_mul_of_nonneg_right (le_max_left Cg Cr)
           (Real.sqrt_nonneg _)))
       (fun s hs ↦ by
         have h := hric (T - s ^ 2) (hback s hs) (alpha s)
-            (lVelocity (I := I) alpha s)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
         exact h.trans (mul_le_mul_of_nonneg_right (le_max_right Cg Cr)
           (lRegularizedSpeedSq_nonneg (I := I) S T alpha s))) hkin
     let d : Real := 1 + 2 * C * b ^ 2

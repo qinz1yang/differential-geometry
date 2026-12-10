@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem dist_le_dist_segmentLog_of_fourPointComparison_zero
     {X : Type*} [MetricSpace X] {q : X} [HasAnglesAt q]
@@ -67,7 +67,7 @@ theorem dist_le_dist_segmentLog_of_fourPointComparison_zero
     le_div_iff₀ ht.1, mul_comm (dist x y) t]
   exact (sq_le_sq₀ (mul_nonneg ht.1.le dist_nonneg) dist_nonneg).mp hsq
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -77,7 +77,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_finite_euclidean_comparison_of_dense_tangent_isometries
     {X : Type*} [MetricSpace X] [∀ q : X, HasAnglesAt q]
@@ -137,7 +137,7 @@ theorem exists_finite_euclidean_comparison_of_dense_tangent_isometries
     exact ge_of_tendsto ((hlim i).dist (hlim k))
       (Eventually.of_forall fun j => hvdist (φ j) i k)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -145,7 +145,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_finite_euclidean_comparison_of_local_comparison_zero_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -183,4 +183,4 @@ theorem exists_finite_euclidean_comparison_of_local_comparison_zero_and_dimH
     exists_finite_euclidean_comparison_of_dense_tangent_isometries hcomp hisosegments
       hS hregular p a⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -16,7 +16,8 @@ open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood
 
@@ -24,11 +25,11 @@ universe u
 
 section Margins
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {eps eps' C1 C2 m : ℝ} {x : M}
 
-theorem hasMargins_monoEps {W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m)
+theorem hasMargins_monoEps {W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m)
     (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) : (W.monoEps heps hsmall).HasMargins m := by
   obtain ⟨hshape, hrad, hin, hout, hdeep⟩ := h
   have halt : (W.monoEps heps hsmall).alternative =
@@ -46,8 +47,8 @@ theorem hasMargins_monoEps {W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C
       cases heq
     | cap data deep =>
       rw [hW] at heq
-      change Geometry.Neck.SpatialCanonicalAlternative.cap (data.monoEps heps hsmall) deep =
-        Geometry.Neck.SpatialCanonicalAlternative.cap c d at heq
+      change DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap (data.monoEps heps hsmall) deep =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d at heq
       cases heq
       exact hdeep _ _ hW
     | positive whole data sec =>
@@ -60,20 +61,21 @@ theorem hasMargins_monoEps {W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C
 end Margins
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-variable {E : MetricCutCapEvent P Q a s} {p : P.Carrier} {q : Q.Carrier}
+variable {E : EventData.MetricCutCapEvent P Q a s} {p : P.Carrier} {q : Q.Carrier}
   {ηfine ηout C1 C2 m : ℝ} {k : ℕ}
 
-theorem BufferedFootprintData.ratio_tendsto_one
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.BufferedFootprintData.ratio_tendsto_one
     (D : E.BufferedFootprintData p q ηout C1 C2 m k) :
     Tendsto (fun n => metricScalarAt (E.incoming.flow.metric (D.v n)) p /
       metricScalarAt E.outputMetric q) atTop (𝓝 1) := by
   have h := D.scalar_tendsto.div_const (metricScalarAt E.outputMetric q)
   rwa [div_self D.Q_pos.ne'] at h
 
-theorem BufferedTransferData.ηfine_lt_ηout
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.BufferedTransferData.ηfine_lt_ηout
     (D : E.BufferedTransferData p q ηfine ηout C1 C2 m k) :
     0 < ηfine ∧ ηfine < ηout ∧ ηout < 1 / 11 := by
   obtain ⟨n, W, -, -⟩ := D.fine.exists
@@ -81,15 +83,15 @@ theorem BufferedTransferData.ηfine_lt_ηout
   have h1 : ηfine ≤ ηout / 2 := D.ηfine_le.trans (Geometry.Neck.neckModelTolerance_le _)
   exact ⟨h0, by linarith, D.ηout_lt⟩
 
-theorem BufferedTransferData.gradient_bound
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.BufferedTransferData.gradient_bound
     (D : E.BufferedTransferData p q ηfine ηout C1 C2 m k) {C2' : ℝ} (hC : C2 ≤ C2')
-    (w : TangentSpace Topology.Manifold.ThreeSpaceModel q) :
-    |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
+    (w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel q) :
+    |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
       C2' * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
         Real.sqrt (E.outputMetric.inner q w w) := by
   obtain ⟨u, hu1, hu2⟩ := D.gradient_tendsto w
   have hev : ∀ᶠ n in atTop,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ)
           (metricScalarAt (E.incoming.flow.metric (D.v n))) p u)| ≤
         C2 * metricScalarAt (E.incoming.flow.metric (D.v n)) p *
           Real.sqrt (metricScalarAt (E.incoming.flow.metric (D.v n)) p) *
@@ -104,17 +106,17 @@ theorem BufferedTransferData.gradient_bound
   exact hlim.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC hQ.le) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-theorem spatialWitness_of_bufferedTransfer
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.spatialWitness_of_bufferedTransfer
     (D : E.BufferedTransferData p q ηfine ηout C1 C2 m k) {C1out C2out : ℝ}
     (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout := by
   obtain ⟨hf0, hf1, hf2⟩ := D.ηfine_lt_ηout
   have hα : 0 < ηout / 2 := by linarith
   have hsmall : 2 * (ηout / 2) < 1 / 11 := by linarith
   have hQ := D.Q_pos
   obtain ⟨δ, hδ, hT⟩ :=
-    Geometry.Neck.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance (P := P.Carrier) hα
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance (P := P.Carrier) hα
       hsmall D.m_pos D.m_le D.one_le_C1 D.one_le_C2 (half_pos hQ)
   have hlow : ∀ᶠ n in atTop, metricScalarAt E.outputMetric q / 2 ≤
       metricScalarAt (E.incoming.flow.metric (D.v n)) p :=
@@ -135,8 +137,8 @@ theorem spatialWitness_of_bufferedTransfer
     ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
       Real.sqrt (metricScalarAt (E.incoming.flow.metric (D.v n)) p))).isCompact
   have hC2 : C2 ≤ C2out := by linarith [D.one_le_C2]
-  have hgrad : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel (D.J p),
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (D.J p) w)| ≤
+  have hgrad : ∀ w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (D.J p),
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (D.J p) w)| ≤
         C2out * metricScalarAt E.outputMetric (D.J p) *
           Real.sqrt (metricScalarAt E.outputMetric (D.J p)) *
           Real.sqrt (E.outputMetric.inner (D.J p) w w) := by
@@ -150,4 +152,4 @@ theorem spatialWitness_of_bufferedTransfer
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

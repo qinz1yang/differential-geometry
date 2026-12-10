@@ -9,13 +9,12 @@ public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSection
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.Laplacian
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
@@ -24,8 +23,7 @@ namespace Analysis
 namespace Elliptic
 namespace ConnectionLaplacian
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -41,12 +39,12 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 def smoothCcToL2Submodule (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    Submodule ℝ (TensorL2 r s g) :=
+    Submodule ℝ (Integration.L2.Hilbert.TensorL2 r s g) :=
   LinearMap.range
     ((SmoothCcTensor.toL2 (g := g) (r := r) (s := s)).toLinearMap)
 
 def connLaplacianL2Action (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    SmoothCcTensor g r s →ₗ[ℝ] TensorL2 r s g where
+    SmoothCcTensor g r s →ₗ[ℝ] Integration.L2.Hilbert.TensorL2 r s g where
   toFun T :=
     SmoothCcTensor.toL2 (g := g) (r := r) (s := s)
       (rawTensorConnLapSmooth (I := I) g r s T)
@@ -180,13 +178,13 @@ lemma toL2_smoothCcSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : smoothCcToL2Submodule (I := I) g r s) :
     SmoothCcTensor.toL2 (g := g) (r := r) (s := s)
-        (smoothCcSection (I := I) g r s u) = (u : TensorL2 r s g) := by
+        (smoothCcSection (I := I) g r s u) = (u : Integration.L2.Hilbert.TensorL2 r s g) := by
   have h := toL2RangeRestrict_smoothCcSection_apply (I := I) g r s u
   have hval : ((toL2RangeRestrict (I := I) g r s)
-      (smoothCcSection (I := I) g r s u)).val = (u : TensorL2 r s g) := by
+      (smoothCcSection (I := I) g r s u)).val = (u : Integration.L2.Hilbert.TensorL2 r s g) := by
     exact congrArg Subtype.val h
   change SmoothCcTensor.toL2 (g := g) (r := r) (s := s)
-      (smoothCcSection (I := I) g r s u) = (u : TensorL2 r s g)
+      (smoothCcSection (I := I) g r s u) = (u : Integration.L2.Hilbert.TensorL2 r s g)
   have hrr : ((toL2RangeRestrict (I := I) g r s)
       (smoothCcSection (I := I) g r s u)).val =
       SmoothCcTensor.toL2 (g := g) (r := r) (s := s)
@@ -195,7 +193,7 @@ lemma toL2_smoothCcSection
   exact hval
 
 def connLaplacianL2OnDomain (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    smoothCcToL2Submodule (I := I) g r s →ₗ[ℝ] TensorL2 r s g :=
+    smoothCcToL2Submodule (I := I) g r s →ₗ[ℝ] Integration.L2.Hilbert.TensorL2 r s g :=
   (connLaplacianL2Action (I := I) g r s).comp
     (smoothCcSection (I := I) g r s)
 
@@ -209,7 +207,7 @@ omit [I.Boundaryless] in
         (smoothCcSection (I := I) g r s u) := rfl
 
 def connLaplacianL2 (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    TensorL2 r s g →ₗ.[ℝ] TensorL2 r s g where
+    Integration.L2.Hilbert.TensorL2 r s g →ₗ.[ℝ] Integration.L2.Hilbert.TensorL2 r s g where
   domain := smoothCcToL2Submodule (I := I) g r s
   toFun := connLaplacianL2OnDomain (I := I) g r s
 

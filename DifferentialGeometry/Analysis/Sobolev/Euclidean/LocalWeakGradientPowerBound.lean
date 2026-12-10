@@ -38,7 +38,7 @@ theorem exists_memW1pWitness_probe_power_bound_of_lipschitz_sequence
   let : IsFiniteMeasure (volume.restrict (Metric.ball (0 : V) 1)) :=
     isFiniteMeasure_restrict.mpr measure_ball_ne_top
   obtain ⟨_, _, hw, _, _, _, _, _⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
+    DifferentialGeometry.Analysis.Sobolev.MetricTarget.exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
       (Ω := Metric.ball (0 : V) 1) hP hD U v hU hae hB
   refine ⟨hw, ?_⟩
   intro c hc s hs hsδ
@@ -94,7 +94,7 @@ theorem exists_memW1pWitness_probe_power_bound
   let : IsFiniteMeasure (volume.restrict (Metric.ball (0 : V) 1)) :=
     isFiniteMeasure_restrict.mpr measure_ball_ne_top
   obtain ⟨_, _, hw, _, _, _, _, _⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
+    DifferentialGeometry.Analysis.Sobolev.MetricTarget.exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
       (Ω := Metric.ball (0 : V) 1) hP hD u v hU hae hB
   refine ⟨hw, ?_⟩
   intro c hc s hs hsδ

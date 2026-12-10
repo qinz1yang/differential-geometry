@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Filter Metric MeasureTheory
 open scoped Topology ContDiff Manifold
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Topology.LoopSpace
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -61,14 +61,14 @@ theorem exists_local_loop_family_perturbation_transverse
   have hr : ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod 𝓘(ℝ))) (𝓘(ℝ).prod 𝓘(ℝ)) ∞ r :=
     contMDiff_fst.prodMk contMDiff_snd.snd
   obtain ⟨ρ, U, δ, hρ, hcompact, hbound, hsupp, hU, hqU, hpairs, hδ, hjoint, hperturb⟩ :=
-    exists_local_chart_perturbation_transverse e hγ hS hl hr (t₀, z₀, w₀) hzS hwS
+    DifferentialGeometry.Manifold.exists_local_chart_perturbation_transverse e hγ hS hl hr (t₀, z₀, w₀) hzS hwS
       (fun h => hzw (congrArg Prod.snd h)) hzchart hwchart
   refine ⟨ρ, U, δ, hρ, hcompact, hbound, hsupp, hU, hqU, hpairs, hδ, hjoint, ?_⟩
   intro ε hε
   obtain ⟨v, β, hv, hβdef, hβ, hfixed, hcoords, htrans⟩ := hperturb ε hε
   exact ⟨v, β, hv, hβdef, contMDiffOn_fst.prodMk hβ, hfixed, hcoords, htrans⟩
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Topology.LoopSpace
 
 end
 
@@ -77,7 +77,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Topology.LoopSpace
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -136,10 +136,10 @@ theorem exists_finite_loop_family_coincidence_cover
     rw [heq', dist_self] at hbound
     exact hδ.not_ge hbound
   obtain ⟨t, e, c, ρ, U, A, B, hlocal, hcover⟩ :=
-    exists_finite_compact_coincidence_cover hγ hl hr hK hneq
+    DifferentialGeometry.Manifold.exists_finite_compact_coincidence_cover hγ hl hr hK hneq
   exact ⟨t, e, c, ρ, U, A, B, hK, hlocal, hcover⟩
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Topology.LoopSpace
 
 end
 
@@ -148,7 +148,7 @@ noncomputable section
 open Set Filter Metric Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Topology.LoopSpace
 
 local notation "Circle" => AddCircle (1 : ℝ)
 local notation "Loop" => ℝ × Circle
@@ -305,7 +305,7 @@ theorem exists_small_loop_family_chart_perturbation_preserving_transverse
   have hl : ContMDiff IQ IL ∞ l := contMDiff_fst.prodMk contMDiff_snd.fst
   have hr : ContMDiff IQ IL ∞ r := contMDiff_fst.prodMk contMDiff_snd.snd
   obtain ⟨v, β, hv, hβdef, hβ, hfixed, _, hnew⟩ :=
-    exists_small_chart_perturbation_transverse_on_pair_region e a hc.contMDiffOn
+    DifferentialGeometry.Manifold.exists_small_chart_perturbation_transverse_on_pair_region e a hc.contMDiffOn
       hρ.contMDiffOn (by simpa only [univ_inter] using hcompact.isCompact) hsupp hbound hU
       hl.contMDiffOn hr.contMDiffOn
       (fun q hq => ⟨mem_univ _, (hpairs q hq).1⟩)
@@ -426,10 +426,10 @@ theorem exists_loop_family_perturbation_transverse_on_finite_union
       exact htrans' q (Or.inr (hAU i hq)) heq
     · intro k hk q hq heq
       exact htrans' q (Or.inl (mem_iUnion₂.mpr ⟨k, hk, hq⟩)) heq
-  obtain ⟨β, hβ, hβC, hβT⟩ := exists_finite_local_perturbation
+  obtain ⟨β, hβ, hβC, hβT⟩ := Combinatorics.exists_finite_local_perturbation
     C P T c ⟨hc, fun _ _ => rfl⟩ hR hrefl htriangle hmono hstep hε
   exact ⟨β, hβ.1, hβ.2, fun p hp => hβC.1 p (Or.inl hp), hβC.2, hβT⟩
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Topology.LoopSpace
 
 end

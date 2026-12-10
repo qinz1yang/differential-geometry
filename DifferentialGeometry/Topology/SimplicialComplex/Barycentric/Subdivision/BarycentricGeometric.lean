@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdiv
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision
 
 open Set
 
@@ -47,8 +47,8 @@ def liftChain (V : Finset E) (C : Finset (Finset E)) : Finset (Finset V) :=
   C.image (liftFace V)
 
 omit [AddCommGroup E] [Module ℝ E] in
-theorem isFaceChain.liftChain {C : Finset (Finset E)} (hC : isFaceChain C)
-    (V : Finset E) (hV : ∀ s ∈ C, s ⊆ V) : isFaceChain (Engulfing.liftChain V C) := by
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.liftChain {C : Finset (Finset E)} (hC : Coordinates.isFaceChain C)
+    (V : Finset E) (hV : ∀ s ∈ C, s ⊆ V) : Coordinates.isFaceChain (Subdivision.liftChain V C) := by
   constructor
   · intro s hs
     obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hs
@@ -105,15 +105,15 @@ theorem liftChain_filter_subset (V : Finset E) (C : Finset (Finset E))
     exact Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨t, ht, rfl⟩, liftFace_mono V hsub⟩
 
 omit [DecidableEq E] in
-theorem isFaceChain.affineIndependent_chainCentroids_of_subset {C : Finset (Finset E)}
-    (hC : isFaceChain C) (V : Finset E) (hV : AffineIndependent ℝ ((↑) : V → E))
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.affineIndependent_chainCentroids_of_subset {C : Finset (Finset E)}
+    (hC : Coordinates.isFaceChain C) (V : Finset E) (hV : AffineIndependent ℝ ((↑) : V → E))
     (hCV : ∀ s ∈ C, s ⊆ V) : AffineIndependent ℝ ((↑) : chainCentroids id C → E) := by
   classical
   have h := (hC.liftChain V hCV).affineIndependent_chainCentroids hV
   rwa [chainCentroids_liftChain V C hCV] at h
 
-theorem isFaceChain.convexHull_chainCentroids_inter_of_subset {C D : Finset (Finset E)}
-    (hC : isFaceChain C) (hD : isFaceChain D) (V : Finset E)
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.convexHull_chainCentroids_inter_of_subset {C D : Finset (Finset E)}
+    (hC : Coordinates.isFaceChain C) (hD : Coordinates.isFaceChain D) (V : Finset E)
     (hV : AffineIndependent ℝ ((↑) : V → E))
     (hCV : ∀ s ∈ C, s ⊆ V) (hDV : ∀ s ∈ D, s ⊆ V) :
     convexHull ℝ (chainCentroids id C : Set E) ∩ convexHull ℝ (chainCentroids id D : Set E) =
@@ -124,8 +124,8 @@ theorem isFaceChain.convexHull_chainCentroids_inter_of_subset {C D : Finset (Fin
     chainCentroids_liftChain V (C ∩ D) (fun s hs => hCV s (Finset.mem_inter.mp hs).1)] at h
   exact h
 
-theorem isFaceChain.convexHull_chainCentroids_inter_affineSpan_of_subset
-    {C : Finset (Finset E)} (hC : isFaceChain C) (V : Finset E)
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.convexHull_chainCentroids_inter_affineSpan_of_subset
+    {C : Finset (Finset E)} (hC : Coordinates.isFaceChain C) (V : Finset E)
     (hV : AffineIndependent ℝ ((↑) : V → E)) (hCV : ∀ s ∈ C, s ⊆ V)
     (T : Finset E) (hTV : T ⊆ V) :
     convexHull ℝ (chainCentroids id C : Set E) ∩ (affineSpan ℝ (T : Set E) : Set E) =
@@ -139,4 +139,4 @@ theorem isFaceChain.convexHull_chainCentroids_inter_affineSpan_of_subset
       (fun s hs => hCV s (Finset.mem_filter.mp hs).1)] at h
   exact h
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision

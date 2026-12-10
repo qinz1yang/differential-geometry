@@ -15,10 +15,10 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
   SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
@@ -34,7 +34,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
 structure SlimSurfaceFactor {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-    {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
     {c : SlimChart g hEnorm Δ σ α} {K : ℕ} (P : SlimProductModel c K) where
@@ -67,7 +67,7 @@ attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instC
 namespace SlimSurfaceFactor
 
 variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-  {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+  {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
   {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
   {c : SlimChart g hEnorm Δ σ α} {K : ℕ} {P : SlimProductModel c K}

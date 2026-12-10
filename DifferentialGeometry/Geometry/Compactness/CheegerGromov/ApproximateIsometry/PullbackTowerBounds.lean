@@ -4,8 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -13,10 +11,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry
 
-open Bundle
+
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -76,30 +74,30 @@ section C0Equiv
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem sqrt_normSq_two_le
     {K : Set M} {g h : SmoothRiemannianMetric I M} {C : Real}
-    (hEq : MetricUniformEquivalentOn (I := I) K g h C)
+    (hEq : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K g h C)
     {x : M} (hx : x ∈ K)
-    (A : Tensor0SBundle.Tensor0SSpace
+    (A : TensorField.Tensor0SSpace
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 2 A) ≤
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h x 2 A) ≤
       Real.sqrt (C ^ 2) *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 A) := by
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A) := by
   obtain ⟨μ, basis, hginv, hhinv, hμ_nonneg, hμ_le⟩ :=
-    exists_diagInv_of_metricUniformEquivalentOn
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.exists_diagInv_of_metricUniformEquivalentOn
       (I := I) (K := K) (g := g) (h := h) (C := C) hEq hx
   have hle :
-      Tensor0SBundle.normSq0S (I := I) h x 2 A ≤
-        C ^ 2 * Tensor0SBundle.normSq0S (I := I) g x 2 A := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h x 2 A ≤
+        C ^ 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A := by
     simpa using
-      Tensor0SBundle.normSq0S_diag_le
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_diag_le
         (I := I) (g := g) (h := h) (x := x) (s := 2)
         basis μ C hginv hhinv hμ_nonneg hμ_le A
-  calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 2 A)
-      ≤ Real.sqrt (C ^ 2 * Tensor0SBundle.normSq0S (I := I) g x 2 A) :=
+  calc Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) h x 2 A)
+      ≤ Real.sqrt (C ^ 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A) :=
         Real.sqrt_le_sqrt hle
-    _ = Real.sqrt (C ^ 2) * Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 A) :=
+    _ = Real.sqrt (C ^ 2) * Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A) :=
         Real.sqrt_mul (by positivity) _
 
 end C0Equiv
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry

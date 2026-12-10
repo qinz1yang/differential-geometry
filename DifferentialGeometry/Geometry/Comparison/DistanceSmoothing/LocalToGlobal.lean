@@ -12,11 +12,11 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 section Metric
 
@@ -87,8 +87,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -108,12 +108,12 @@ theorem exists_riemannian_segment (g : SmoothRiemannianMetric I M) (hEnorm : IsM
   have hfin : riemannianEDist I x y ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top x y
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x y hfin
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm x y hfin
   rw [riemannianEDist_toReal_eq_dist_of_isRiemannian] at hlen
   refine ⟨intrinsicGeodesic g hEnorm x v, (intrinsicGeodesic_contMDiff g hEnorm x v).continuous,
     intrinsicGeodesic_zero g hEnorm x v, by simpa only [expMapIntrinsic_def] using hv, ?_⟩
   intro s t hst
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm x v hst
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm x v hst
   rw [← IsRiemannianManifold.out (I := I), edist_dist, hlen] at h
   exact (ENNReal.ofReal_le_ofReal_iff
     (mul_nonneg dist_nonneg (sub_nonneg.mpr hst))).mp h
@@ -136,4 +136,4 @@ theorem connectedSpace_of_riemannian (g : SmoothRiemannianMetric I M) (hEnorm : 
 
 end Riemannian
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

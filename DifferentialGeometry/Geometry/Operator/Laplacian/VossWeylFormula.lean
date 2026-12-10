@@ -7,7 +7,7 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 @[simp] lemma chartInvGramOnE_def
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -39,8 +39,8 @@ lemma chartInvGramOnE_posDef
       (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
     rwa [trivializationAt_baseSet_eq_chartAt_source]
-  have hpos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hbase
-  change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y))⁻¹.PosDef
+  have hpos := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g α hbase
+  change (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y))⁻¹.PosDef
   exact hpos.inv
 
 @[simp] lemma gradChartCoeffOnE_def
@@ -49,7 +49,7 @@ lemma chartInvGramOnE_posDef
     gradChartCoeffOnE (I := I) g α f i y =
       ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α i j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) y := rfl
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) y := rfl
 
 @[simp] lemma chartVossWeylIntegrand_def
     (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ)
@@ -62,7 +62,7 @@ lemma chartInvGramOnE_posDef
     (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ) (x : M) :
     chartVossWeylLaplacian (I := I) g α f x =
       (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (chartVossWeylIntegrand (I := I) g α f i)
             (extChartAt I α x))
         / chartDensity (I := I) g α x := rfl
@@ -78,7 +78,7 @@ lemma chartCoeff_grad_g_eq_gradChartCoeff [I.Boundaryless]
   classical
   set T : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)) :=
     trivializationAt E (TangentSpace I) α
-  set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   have hxchart : x ∈ (chartAt H α).source := by
     rw [trivializationAt_baseSet_eq_chartAt_source] at hx; exact hx
   have hf_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) f x :=
@@ -87,15 +87,15 @@ lemma chartCoeff_grad_g_eq_gradChartCoeff [I.Boundaryless]
       gradFun (I := I) g f x =
         ∑ k : Fin (Module.finrank ℝ E),
           gradChartCoeff (I := I) g α f k x •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x :=
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x :=
     (gradChartLocal_eq_gradFun (I := I) g α hf_mdiff hx hx_int).symm
   set L : TangentSpace I x ≃L[ℝ] E := T.continuousLinearEquivAt ℝ x hx with hL_def
   have hL_apply : ∀ v : TangentSpace I x, L v = (T ⟨x, v⟩).2 := fun _ => rfl
   have hL_basis : ∀ k : Fin (Module.finrank ℝ E),
-      L (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) = b k := by
+      L (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x) = b k := by
     intro k
     rw [hL_apply]
-    exact DifferentialGeometry.Tensor.Coordinates.trivializationAt_chartBasisVec_snd (I := I) α k hx
+    exact DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_chartBasisVec_snd (I := I) α k hx
   have hLgrad : L (gradFun (I := I) g f x) =
       ∑ k : Fin (Module.finrank ℝ E),
         gradChartCoeff (I := I) g α f k x • b k := by
@@ -168,7 +168,7 @@ lemma localDivergence_grad_g_eq_chartVossWeylLaplacian [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {x : M} (hx : x ∈ (chartAt H α).source) :
-    localDivergence (I := I) g α (gradG (I := I) g ⟨_, hf⟩) x =
+    Formula.localDivergence (I := I) g α (gradG (I := I) g ⟨_, hf⟩) x =
       chartVossWeylLaplacian (I := I) g α f x := by
   classical
   rw [localDivergence_def, chartVossWeylLaplacian_def]
@@ -191,7 +191,7 @@ lemma localDivergence_grad_g_eq_chartVossWeylLaplacian [I.Boundaryless]
     filter_upwards [htarget_nhd] with y hy
     rw [chartVossWeylIntegrand_def,
         chartCoeffOnE_grad_g_eq_gradChartCoeffOnE (I := I) g α hf i hy]
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   rw [hev.fderiv_eq]
 
 theorem voss_weyl_laplacian_formula_of_closed

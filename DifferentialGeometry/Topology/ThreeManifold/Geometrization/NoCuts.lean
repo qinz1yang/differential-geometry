@@ -9,10 +9,10 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 universe u
 
-namespace NoCuts
+
 variable (P : ConnectedClosedOrientedManifold.{u} 3)
 
 abbrev carrier : CompactCarrier.{u} where
@@ -142,11 +142,11 @@ def geometricDecomposition (G : DifferentialGeometry.Geometry.GeometricStructure
   geometry _ := by
     let : SigmaCompactSpace ((carrier P).pieceInterior ⊤) :=
       isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3)
           ((carrier P).pieceInterior ⊤).isOpen)
     exact (carrier P).interiorGeometryOfOriginal ⊤
       (G.pullback (pieceInteriorDiffeomorph P) :
         DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) ((carrier P).pieceInterior ⊤))
 
-end NoCuts
-end DifferentialGeometry.Topology.ThreeManifold
+
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization

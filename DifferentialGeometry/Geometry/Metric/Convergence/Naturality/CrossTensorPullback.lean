@@ -10,11 +10,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open _root_.Bundle Manifold Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -60,10 +59,10 @@ private def crossTensorPullbackCLM (Phi : M ≃ₘ⟮I, J⟯ N) (x : M) :
       simp only [crossTensorPullbackValue_apply, Tensor0SSpace.smul_apply, RingHom.id_apply] }
 
 def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
-    (A : Tensor0SField (I := J) (M := N) (n := ∞) 2) :
-    Tensor0SField (I := I) (M := M) (n := ∞) 2 := by
+    (A : Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2) :
+    Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2 := by
   classical
-  unfold Tensor0SField
+  unfold Coordinates.Field.Tensor0SField
   let := tensor0SBundleTopology (I := I) (M := M) 2
   refine ⟨fun x => crossTensorPullbackValue Phi x (A (Phi x)), ?_⟩
   intro x0
@@ -74,12 +73,12 @@ def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
         ⟨x, crossTensorPullbackValue Phi x (A (Phi x))⟩).2
   let eTan := trivializationAt E (TangentSpace I : M → Type _) x0
   have hx0 : x0 ∈ eTan.baseSet := mem_baseSet_trivializationAt E (TangentSpace I) x0
-  have hframe := eTan.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞) (chartModelBasis E)
+  have hframe := eTan.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞) (Analysis.Multilinear.Coordinates.chartModelBasis E)
   obtain ⟨V, hV⟩ := hframe.exists_contMDiffSection_eqOn_nhd eTan.open_baseSet hx0
   have hcoords : ∀ sigma : Fin 2 → Fin (Module.finrank ℝ E),
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun x => eval0SContinuousLinearEquiv (E := E) 2 (coords x) sigma) x0 := by
     intro sigma
-    have hsmooth := (tensor0SField_eval_smooth_slots_contMDiffAt A
+    have hsmooth := (Connection.TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt A
       (fun j => pushFwdSectionCross Phi (V (sigma j))) (Phi x0)).comp x0 Phi.contMDiff.contMDiffAt
     refine hsmooth.congr_of_eventuallyEq ?_
     filter_upwards [eTan.open_baseSet.mem_nhds hx0, hV] with x hx hVx
@@ -90,7 +89,7 @@ def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
     funext j
     rw [pushFwdSectionCross_apply_at_image]
     apply congrArg (mfderiv I J Phi x)
-    change eTan.symmL ℝ x (chartModelBasis E (sigma j)) = V (sigma j) x
+    change eTan.symmL ℝ x (Analysis.Multilinear.Coordinates.chartModelBasis E (sigma j)) = V (sigma j) x
     rw [hVx (sigma j), Bundle.Trivialization.localFrame_apply_of_mem_baseSet (hx := hx)]
     exact eTan.symmL_apply hx _
   have hPi : ContMDiffAt I
@@ -103,15 +102,15 @@ def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
 
 omit [CompleteSpace E] [T2Space N] in
 theorem pullbackTensor02FieldCross_apply (Phi : M ≃ₘ⟮I, J⟯ N)
-    (A : Tensor0SField (I := J) (M := N) (n := ∞) 2)
+    (A : Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2)
     (x : M) (v : Fin 2 → TangentSpace I x) :
     pullbackTensor02FieldCross Phi A x v = A (Phi x) (fun j => mfderiv I J Phi x (v j)) :=
   crossTensorPullbackValue_apply Phi x (A (Phi x)) v
 
 omit [CompleteSpace E] [T2Space N] in
 theorem hasDerivWithinAt_pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
-    (A : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2)
-    (A' : Tensor0SField (I := J) (M := N) (n := ∞) 2)
+    (A : ℝ → Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2)
+    (A' : Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2)
     {times : Set ℝ} {t : ℝ} (x : M)
     (hA : HasDerivWithinAt (fun s => A s (Phi x)) (A' (Phi x)) times t) :
     HasDerivWithinAt (fun s => pullbackTensor02FieldCross Phi (A s) x)
@@ -120,10 +119,10 @@ theorem hasDerivWithinAt_pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
 
 theorem tensor02CovDerivNormWith_pullbackTensor02FieldCross [SigmaCompactSpace M]
     (gcov gnorm : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
-    (A : Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (x : M) :
+    (A : Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (x : M) :
     tensor02CovDerivNormWith a (pullbackTensor02FieldCross Phi A)
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross gcov Phi)
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross gnorm Phi) x =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gcov Phi)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm Phi) x =
       tensor02CovDerivNormWith a A gcov gnorm (Phi x) :=
   tensor02CovDerivNormWith_pullbackCross gcov gnorm Phi (pullbackTensor02FieldCross Phi A) A
     (pullbackTensor02FieldCross_apply Phi A) a x

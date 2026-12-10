@@ -17,8 +17,8 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 
 universe u uE uH
 
@@ -37,7 +37,7 @@ theorem divergence_levi_eq
     (g : SmoothRiemannianMetric I M)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     divergence (I := I) (leviCivitaConnection (I := I) g) Z.toFun x =
-      divergenceG (I := I) g Z x := by
+      Formula.divergenceG (I := I) g Z x := by
   classical
   by_cases hdim : Module.finrank Real E = 0
   · have htang : Module.finrank Real (TangentSpace I x) = 0 := hdim
@@ -68,21 +68,21 @@ theorem divergence_levi_eq
       if i = j then (1 : Real) else 0 := by
     intro i j
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
     have hob := ob.inner_eq_ite i j
     change g.inner x (ob.toBasis i) (ob.toBasis j) =
       if i = j then (1 : Real) else 0
-    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
+    rw [← MetricData.TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
       (ob.toBasis i) (ob.toBasis j)]
     change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
     rw [← hinner]
     exact hob
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (fun i j => if i = j then (1 : Real) else 0) := by
     intro i j
     constructor <;> simp [hON]
   rw [divergence_eq]
-  rw [linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis
     (fun i j => if i = j then 1 else 0) hinv]
   rw [← metricTracePair0SAt_nablaCov_eq_divergence (I := I) g Z x]
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
@@ -148,11 +148,11 @@ omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 omit [SigmaCompactSpace M] in
 theorem laplacianAt_eq_delta
-    (G : MetricConnectionFamily (I := I) (M := M) Real) (t : Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real) (t : Real)
     {f : M → Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
     (hconn : G.connection t = leviCivitaConnection (I := I) (G.metric t)) (x : M) :
-    laplacianAt (I := I) G t f x = ΔG (I := I) (G.metric t) ⟨_, hf⟩ x := by
-  unfold laplacianAt
+    Family.laplacianAt (I := I) G t f x = ΔG (I := I) (G.metric t) ⟨_, hf⟩ x := by
+  unfold Family.laplacianAt
   rw [hconn]
   exact laplacian_levi_eq (I := I) (G.metric t) hf x
 

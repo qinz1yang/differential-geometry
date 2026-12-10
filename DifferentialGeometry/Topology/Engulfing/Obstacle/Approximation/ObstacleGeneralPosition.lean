@@ -32,10 +32,10 @@ structure RelativeGeneralPositionApproximation
     (s : Set (EuclideanSpace ℝ (Fin augmentation.ambientDimension))) ⊆ augmentation.joint.vertices →
       s.card ≤ n + 1 → AffineIndependent ℝ (fun x : s => vertices x.val)
   fixed_exact : ∀ x : augmentation.joint.space, x.val ∈ augmentation.fixedImage.space →
-    correctedInterpolant augmentation.joint augmentation.joint_finite vertices correction x =
+    PiecewiseLinear.Approximation.correctedInterpolant augmentation.joint augmentation.joint_finite vertices correction x =
       augmentation.oldMap x
   source_exact : ∀ x, approximation x =
-    correctedInterpolant augmentation.joint augmentation.joint_finite vertices correction
+    PiecewiseLinear.Approximation.correctedInterpolant augmentation.joint augmentation.joint_finite vertices correction
       (augmentation.sourceMap x)
   relative : ∀ x : K.space, x.val ∈ L.space → approximation x = f x
   near : ∀ x, ‖approximation x - f x‖ < ε
@@ -47,8 +47,8 @@ structure RelativeGeneralPositionApproximation
   raw_oscillation : ∀ s ∈ augmentation.joint.faces, ∀ x y : augmentation.joint.space,
     x.val ∈ convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin augmentation.ambientDimension))) →
     y.val ∈ convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin augmentation.ambientDimension))) →
-    ‖interpolateVertices augmentation.joint augmentation.joint_finite vertices x -
-      interpolateVertices augmentation.joint augmentation.joint_finite vertices y‖ < 5 * ε
+    ‖PiecewiseLinear.interpolateVertices augmentation.joint augmentation.joint_finite vertices x -
+      PiecewiseLinear.interpolateVertices augmentation.joint augmentation.joint_finite vertices y‖ < 5 * ε
 
 section
 
@@ -61,7 +61,7 @@ theorem correctedInterpolant_image_subcomplex
     (K J : SimplicialComplex ℝ E) (hK : K.faces.Finite) (hJK : J.faces ⊆ K.faces)
     (w : E → EuclideanSpace ℝ (Fin n))
     (H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)) :
-    correctedInterpolant K hK w H '' {x : K.space | x.val ∈ J.space} =
+    PiecewiseLinear.Approximation.correctedInterpolant K hK w H '' {x : K.space | x.val ∈ J.space} =
       ⋃ s ∈ J.faces, H '' convexHull ℝ (w '' (s : Set E)) := by
   classical
   ext y
@@ -70,11 +70,11 @@ theorem correctedInterpolant_image_subcomplex
     obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
     apply mem_iUnion₂.mpr
     refine ⟨s, hs, mem_image_of_mem H ?_⟩
-    exact (interpolateVertices_image_face K hK w ⟨s, hJK hs⟩).subset
+    exact (PiecewiseLinear.Approximation.interpolateVertices_image_face K hK w ⟨s, hJK hs⟩).subset
       (mem_image_of_mem _ hxs)
   · intro hy
     obtain ⟨s, hs, z, hz, rfl⟩ := mem_iUnion₂.mp hy
-    obtain ⟨x, hx, he⟩ := (interpolateVertices_image_face K hK w ⟨s, hJK hs⟩).symm.subset hz
+    obtain ⟨x, hx, he⟩ := (PiecewiseLinear.Approximation.interpolateVertices_image_face K hK w ⟨s, hJK hs⟩).symm.subset hz
     refine ⟨x, J.convexHull_subset_space hs hx, ?_⟩
     exact congrArg H he
 
@@ -87,34 +87,34 @@ theorem ObstacleAugmentation.exists_approximation
     ∃ N : ℕ, ∃ w : EuclideanSpace ℝ (Fin a.ambientDimension) → EuclideanSpace ℝ (Fin n),
       ∃ H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n),
       ∃ g : C(K.space, EuclideanSpace ℝ (Fin n)),
-      let P := barycentricSubdivisionIter a.joint N
-      let hP := barycentricSubdivisionIter_finite_faces a.joint a.joint_finite N
-      let hspace := barycentricSubdivisionIter_space a.joint N
+      let P := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter a.joint N
+      let hP := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_finite_faces a.joint a.joint_finite N
+      let hspace := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space a.joint N
       (∀ s : Finset (EuclideanSpace ℝ (Fin a.ambientDimension)),
         (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))) ⊆ P.vertices → s.card ≤ n + 1 →
           AffineIndependent ℝ (fun x : s => w x.val)) ∧
-      (∀ x, g x = correctedInterpolant P hP w H ((Homeomorph.setCongr hspace).symm (a.sourceMap x))) ∧
+      (∀ x, g x = PiecewiseLinear.Approximation.correctedInterpolant P hP w H ((Homeomorph.setCongr hspace).symm (a.sourceMap x))) ∧
       (∀ x : K.space, x.val ∈ L.space → g x = f x) ∧
       (∀ x, ‖g x - f x‖ < ε) ∧
       (∀ y, ‖H y - y‖ < ε) ∧ (∀ y, ‖H.symm y - y‖ < ε) ∧
-      (T.space = ⋃ s ∈ (barycentricSubdivisionIter a.obstacleImage N).faces,
+      (T.space = ⋃ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter a.obstacleImage N).faces,
         H '' convexHull ℝ (w '' (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))))) ∧
       ∃ R : SimplicialComplex ℝ (EuclideanSpace ℝ (Fin a.ambientDimension)),
-        R.faces.Finite ∧ R.space = P.space ∧ simplicialRefines R P ∧
+        R.faces.Finite ∧ R.space = P.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R P ∧
         (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
         ∀ s ∈ R.faces, ∃ B : EuclideanSpace ℝ (Fin a.ambientDimension) →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
           ∀ x : P.space,
             x.val ∈ convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))) →
-              correctedInterpolant P hP w H x = B x.val := by
+              PiecewiseLinear.Approximation.correctedInterpolant P hP w H x = B x.val := by
   classical
   obtain ⟨N, w, H, hgp, hrel, hnear, hPL, hHsmall, hHinv⟩ :=
-    exists_relative_barycentric_approximation a.joint a.joint_finite
+    PiecewiseLinear.Approximation.exists_relative_barycentric_approximation a.joint a.joint_finite
       a.fixedImage a.fixedImage_faces a.joint_dimension a.oldMap a.fixed_affine a.fixed_injective hε
-  let P := barycentricSubdivisionIter a.joint N
-  let hP := barycentricSubdivisionIter_finite_faces a.joint a.joint_finite N
-  let hspace := barycentricSubdivisionIter_space a.joint N
+  let P := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter a.joint N
+  let hP := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_finite_faces a.joint a.joint_finite N
+  let hspace := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space a.joint N
   let e : P.space ≃ₜ a.joint.space := Homeomorph.setCongr hspace
-  let C := correctedInterpolant P hP w H
+  let C := PiecewiseLinear.Approximation.correctedInterpolant P hP w H
   let g : C(K.space, EuclideanSpace ℝ (Fin n)) :=
     (C.comp (⟨e.symm, e.symm.continuous⟩ : C(a.joint.space, P.space))).comp a.sourceMap
   have hJimage : C '' {x : P.space | x.val ∈ a.obstacleImage.space} = T.space := by
@@ -144,9 +144,9 @@ theorem ObstacleAugmentation.exists_approximation
     have he := hnear (e.symm (a.sourceMap x))
     change ‖g x - a.oldMap (e (e.symm (a.sourceMap x)))‖ < ε at he
     simpa only [e.apply_symm_apply, a.oldMap_source] using he
-  · let J := barycentricSubdivisionIter a.obstacleImage N
-    have hJP : J.faces ⊆ P.faces := barycentricSubdivisionIter_faces_subset a.obstacleImage_faces N
-    have hJs : J.space = a.obstacleImage.space := barycentricSubdivisionIter_space a.obstacleImage N
+  · let J := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter a.obstacleImage N
+    have hJP : J.faces ⊆ P.faces := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_faces_subset a.obstacleImage_faces N
+    have hJs : J.space = a.obstacleImage.space := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space a.obstacleImage N
     rw [← correctedInterpolant_image_subcomplex P J hP hJP w H]
     exact hJimage.symm.trans (by rw [hJs])
 
@@ -169,36 +169,36 @@ theorem ObstacleAugmentation.exists_stellar_approximation
       ∃ w : EuclideanSpace ℝ (Fin a.ambientDimension) → EuclideanSpace ℝ (Fin n),
       ∃ H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n),
       ∃ g : C(K.space, EuclideanSpace ℝ (Fin n)),
-      simplicialRefines P a.joint ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      (∀ A C, FiniteSimplexExpansionIn a.joint A C → FiniteSimplexExpansionIn P A C) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P a.joint ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
+      (∀ A C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn a.joint A C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn P A C) ∧
       (∀ s : Finset (EuclideanSpace ℝ (Fin a.ambientDimension)),
         (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))) ⊆ P.vertices → s.card ≤ n + 1 →
           AffineIndependent ℝ (fun x : s => w x.val)) ∧
       (∀ x : P.space, x.val ∈ a.fixedImage.space →
-        correctedInterpolant P hP w H x = a.oldMap (Homeomorph.setCongr hspace x)) ∧
-      (∀ x, g x = correctedInterpolant P hP w H ((Homeomorph.setCongr hspace).symm (a.sourceMap x))) ∧
+        PiecewiseLinear.Approximation.correctedInterpolant P hP w H x = a.oldMap (Homeomorph.setCongr hspace x)) ∧
+      (∀ x, g x = PiecewiseLinear.Approximation.correctedInterpolant P hP w H ((Homeomorph.setCongr hspace).symm (a.sourceMap x))) ∧
       (∀ x : K.space, x.val ∈ L.space → g x = f x) ∧
       (∀ x, ‖g x - f x‖ < ε) ∧
       (∀ y, ‖H y - y‖ < ε) ∧ (∀ y, ‖H.symm y - y‖ < ε) ∧
-      (T.space = ⋃ s ∈ (complexRestriction P a.obstacleImage).faces,
+      (T.space = ⋃ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction P a.obstacleImage).faces,
         H '' convexHull ℝ (w '' (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))))) ∧
       (∃ R : SimplicialComplex ℝ (EuclideanSpace ℝ (Fin a.ambientDimension)),
-        R.faces.Finite ∧ R.space = P.space ∧ simplicialRefines R P ∧
+        R.faces.Finite ∧ R.space = P.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R P ∧
         (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
         ∀ s ∈ R.faces, ∃ B : EuclideanSpace ℝ (Fin a.ambientDimension) →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
           ∀ x : P.space,
             x.val ∈ convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))) →
-              correctedInterpolant P hP w H x = B x.val) ∧
+              PiecewiseLinear.Approximation.correctedInterpolant P hP w H x = B x.val) ∧
       (∀ s ∈ P.faces, ∀ x y : P.space,
         x.val ∈ convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))) →
         y.val ∈ convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))) →
-        ‖interpolateVertices P hP w x - interpolateVertices P hP w y‖ < 5 * ε) := by
+        ‖PiecewiseLinear.interpolateVertices P hP w x - PiecewiseLinear.interpolateVertices P hP w y‖ < 5 * ε) := by
   classical
   obtain ⟨P, hP, hspace, w, H, href, hdim, hexp, hgp, hrel, hnear, hPL, hHsmall, hHinv, hosc⟩ :=
-    exists_relative_stellar_approximation_preserving_expansions a.joint a.joint_finite
+    PiecewiseLinear.Approximation.exists_relative_stellar_approximation_preserving_expansions a.joint a.joint_finite
       a.fixedImage a.fixedImage_faces a.joint_dimension a.oldMap a.fixed_affine a.fixed_injective hε
   let e : P.space ≃ₜ a.joint.space := Homeomorph.setCongr hspace
-  let C := correctedInterpolant P hP w H
+  let C := PiecewiseLinear.Approximation.correctedInterpolant P hP w H
   let g : C(K.space, EuclideanSpace ℝ (Fin n)) :=
     (C.comp (⟨e.symm, e.symm.continuous⟩ : C(a.joint.space, P.space))).comp a.sourceMap
   have hJimage : C '' {x : P.space | x.val ∈ a.obstacleImage.space} = T.space := by
@@ -229,10 +229,10 @@ theorem ObstacleAugmentation.exists_stellar_approximation
     have he := hnear (e.symm (a.sourceMap x))
     change ‖g x - a.oldMap (e (e.symm (a.sourceMap x)))‖ < ε at he
     simpa only [e.apply_symm_apply, a.oldMap_source] using he
-  · let J := complexRestriction P a.obstacleImage
-    have hJP : J.faces ⊆ P.faces := complexRestriction_faces_subset P a.obstacleImage
+  · let J := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction P a.obstacleImage
+    have hJP : J.faces ⊆ P.faces := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset P a.obstacleImage
     have hJs : J.space = a.obstacleImage.space :=
-      complexRestriction_space_of_refines P a.joint a.obstacleImage href hspace a.obstacleImage_faces
+      DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines P a.joint a.obstacleImage href hspace a.obstacleImage_faces
     rw [← correctedInterpolant_image_subcomplex P J hP hJP w H]
     exact hJimage.symm.trans (by rw [hJs])
 
@@ -258,8 +258,8 @@ theorem ObstacleAugmentation.exists_compatible_generalPosition
         (s : Set (EuclideanSpace ℝ (Fin b.ambientDimension))) ⊆ b.joint.vertices →
           s.card ≤ n + 1 → AffineIndependent ℝ (fun x : s => w x.val)) ∧
       (∀ x : b.joint.space, x.val ∈ b.fixedImage.space →
-        correctedInterpolant b.joint b.joint_finite w H x = b.oldMap x) ∧
-      (∀ x, g x = correctedInterpolant b.joint b.joint_finite w H (b.sourceMap x)) ∧
+        PiecewiseLinear.Approximation.correctedInterpolant b.joint b.joint_finite w H x = b.oldMap x) ∧
+      (∀ x, g x = PiecewiseLinear.Approximation.correctedInterpolant b.joint b.joint_finite w H (b.sourceMap x)) ∧
       (∀ x : K.space, x.val ∈ L.space → g x = f x) ∧
       (∀ x, ‖g x - f x‖ < ε) ∧
       (∀ y, ‖H y - y‖ < ε) ∧ (∀ y, ‖H.symm y - y‖ < ε) ∧
@@ -268,8 +268,8 @@ theorem ObstacleAugmentation.exists_compatible_generalPosition
       (∀ s ∈ b.joint.faces, ∀ x y : b.joint.space,
         x.val ∈ convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin b.ambientDimension))) →
         y.val ∈ convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin b.ambientDimension))) →
-        ‖interpolateVertices b.joint b.joint_finite w x -
-          interpolateVertices b.joint b.joint_finite w y‖ < 5 * ε) := by
+        ‖PiecewiseLinear.interpolateVertices b.joint b.joint_finite w x -
+          PiecewiseLinear.interpolateVertices b.joint b.joint_finite w y‖ < 5 * ε) := by
   obtain ⟨P, hP, hspace, w, H, g, href, hdim, hexp, hgp, hfixed, hg,
     hrel, hnear, hH, hHinv, hT, hPL, hosc⟩ := a.exists_stellar_approximation hε
   let b := a.refine P hP href hspace

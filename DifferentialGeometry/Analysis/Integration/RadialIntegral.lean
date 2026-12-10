@@ -15,7 +15,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Topology
 
-namespace DifferentialGeometry.Integral
+namespace DifferentialGeometry.Analysis.Integration
 
 section Algebra
 
@@ -97,7 +97,7 @@ theorem hasDerivAt_radialIntegral_smul
 
 end NormedDomain
 
-end DifferentialGeometry.Integral
+end DifferentialGeometry.Analysis.Integration
 
 namespace MeasureTheory
 

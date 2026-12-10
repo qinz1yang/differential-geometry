@@ -66,7 +66,7 @@ end
 open Set Filter MeasureTheory
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.HamiltonJacobi
+namespace DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi
 
 theorem nonneg_of_lower_tests_of_differentiableAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -212,4 +212,4 @@ theorem ae_eq_zero_of_tests_of_locallyLipschitzOn
 
 end
 
-end DifferentialGeometry.Analysis.HamiltonJacobi
+end DifferentialGeometry.Analysis.Viscosity.HamiltonJacobi

@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
@@ -335,7 +335,7 @@ theorem sphereRegressionA :
     DryEdgeLink sphereEdgeBundle (sphereEdgeLayer.duplicate sphereNorthHandle) ∧
       (∀ (V : VertexLayer sphereW) (circ : CircleRegion sphereW),
         ¬ CoverLayer sphereW V (sphereEdgeLayer.duplicate sphereNorthHandle) circ) ∧
-      (∀ {n : ℕ} {E : BoundaryTori sphereW n} (V : VertexLayer sphereW)
+      (∀ {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori sphereW n} (V : VertexLayer sphereW)
         {circ : CircleRegion sphereW} {S : SeamLayer sphereW V circ} {O : PortLayer sphereW E V}
         (F : FaceLayer sphereW E V S O),
           IsEmpty (HandleEndLayer sphereW V (sphereEdgeLayer.duplicate sphereNorthHandle) F)) ∧

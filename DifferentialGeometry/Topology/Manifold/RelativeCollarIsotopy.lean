@@ -101,7 +101,7 @@ theorem exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination_pre
         rw [hd.fderiv]
         exact hinj _ z.property.2 _ z.property.1
     obtain ⟨φ, hCφ, hφ⟩ :=
-      DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
         hGloc hC hCne (by intro z hz w hw h; rwa [hGcore z hz, hGcore w hw] at h)
     let A := φ.source ∩ (univ ×ˢ W)
     have hA : IsOpen A := φ.open_source.inter (isOpen_univ.prod hW)
@@ -116,7 +116,7 @@ theorem exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination_pre
       rw [show φ z = z from by rw [hφ]; exact hGcore z hz]
       exact hzA
     obtain ⟨ψ, hψs, _, hψ⟩ :=
-      DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
         (show IsLocalDiffeomorphOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × E) ∞ φ T from
           fun z => φ.isLocalDiffeomorphAt _ _ _ z.property.1.1)
         hT (hCne.mono hCT) (φ.toPartialEquiv.injOn.mono (fun _ hz => hz.1.1))

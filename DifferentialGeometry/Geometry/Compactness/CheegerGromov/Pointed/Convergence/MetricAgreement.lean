@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uE uH
 
@@ -34,7 +34,7 @@ private def PointedRiemannianConvergenceMaps.changeSourceMetric
     {L : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X L f)
     (g : ∀ n, SmoothRiemannianMetric I (X.obj n).M) :
-    PointedRiemannianConvergenceMaps (CheegerGromovCompactness.changeSourceMetric X g) L f where
+    PointedRiemannianConvergenceMaps (Convergence.changeSourceMetric X g) L f where
   partialDiffeomorph := F.partialDiffeomorph
   source_exhausts := F.source_exhausts
   base_mem := F.base_mem
@@ -122,7 +122,7 @@ theorem PointedRiemannianConvergenceMaps.exists_canonical_convergence_of_inner_b
     let V : Set (X.obj (f k)).M := riemannianBallOf (X.obj (f k)).metric (X.obj (f k)).basepoint R
     have hV : IsOpen V := isOpen_lt (by
       unfold riemannianEDistOf
-      exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
+      exact Comparison.Distance.continuous_riemannianEDist _ _) continuous_const
     let U : TopologicalSpace.Opens L.M := ⟨F.source k ∩ F.map k ⁻¹' V,
       (F.partialDiffeomorph k).contMDiffOn_toFun.continuousOn.isOpen_inter_preimage
         (F.partialDiffeomorph k).open_source hV⟩
@@ -133,4 +133,4 @@ theorem PointedRiemannianConvergenceMaps.exists_canonical_convergence_of_inner_b
     simpa only [hcanonical k] using hkN.2)
   exact ⟨C', hC'⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

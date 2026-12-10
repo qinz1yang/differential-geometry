@@ -7,19 +7,18 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Compactness
+
 
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -33,7 +32,7 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem chartRep_towerScalar_contDiffOn
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -41,7 +40,7 @@ theorem chartRep_towerScalar_contDiffOn
     (x₀ : M) :
     ContDiffOn Real (∞ : WithTop ℕ∞)
       (writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)))
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)))
       (extChartAt I x₀).target := by
   intro z hz
   have hy : (extChartAt I x₀).symm z ∈ (chartAt H x₀).source := by
@@ -50,7 +49,7 @@ theorem chartRep_towerScalar_contDiffOn
   have hzeq : extChartAt I x₀ ((extChartAt I x₀).symm z) = z :=
     (extChartAt I x₀).right_inv hz
   have hcd := contDiffAt_chartRep (I := I)
-    (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w))
+    (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w))
     (covDerivOfField_eval_contMDiff (I := I) gRef A0 p V) x₀ hy
   rw [hzeq] at hcd
   exact hcd.contDiffWithinAt
@@ -59,7 +58,7 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpTowerScalar_contDiff
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -68,15 +67,15 @@ theorem bumpTowerScalar_contDiff
     (htsupp : tsupport χ ⊆ (extChartAt I x₀).target) :
     ContDiff Real (∞ : WithTop ℕ∞)
       (fun z : E => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)) z) :=
-  bumpMul_contDiff (isOpen_extChartAt_target (I := I) x₀) hχ htsupp
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)) z) :=
+  Analysis.Calculus.Compactness.bumpMul_contDiff (isOpen_extChartAt_target (I := I) x₀) hχ htsupp
     (chartRep_towerScalar_contDiffOn (I := I) gRef A0 p V x₀)
 
 omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpFderiv_eq_chartTowerStep
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -91,11 +90,11 @@ theorem bumpFderiv_eq_chartTowerStep
     (hUtarget : U ⊆ (extChartAt I x₀).target)
     {z : E} (hz : z ∈ U) :
     fderiv Real (fun z' : E => χ z' * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)) z') z v
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)) z') z v
       = χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
           (towerStep (I := I) gRef A0 p V σ) z := by
   set f : E → Real := writtenInExtChartAt I 𝓘(Real, Real) x₀
-    (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)) with hf
+    (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => V a w)) with hf
   have hztarget : z ∈ (extChartAt I x₀).target := hUtarget hz
   have hsymm : extChartAt I x₀ ((extChartAt I x₀).symm z) = z :=
     (extChartAt I x₀).right_inv hztarget
@@ -118,9 +117,9 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpTowerStep_chartConvergence
     (gRef : SmoothRiemannianMetric I M)
-    (A0Seq : ℕ → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0Seq : ℕ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (A0inf : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0inf : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -135,12 +134,12 @@ theorem bumpTowerStep_chartConvergence
     {U : Set E} (hU : IsOpen U) (hχU : Set.EqOn χ 1 U)
     (hUKc : ∀ z ∈ U, (extChartAt I x₀).symm z ∈ Kc)
     (hUtarget : U ⊆ (extChartAt I x₀).target)
-    (hconv : MapCInfConvergenceOnCompacts U
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) p) w (fun a => V a w)) z)
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) p) w (fun a => V a w)) z)
       (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf p) w (fun a => V a w)) z)) :
-    MapCInfConvergenceOnCompacts U
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf p) w (fun a => V a w)) z)) :
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
         (towerStep (I := I) gRef (A0Seq k) p V σ) z)
       (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
@@ -182,9 +181,9 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpTower_slotExpand_convergence
     (gRef : SmoothRiemannianMetric I M)
-    (A0Seq : ℕ → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0Seq : ℕ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (A0inf : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0inf : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ) (x₀ : M)
     {χ : E → Real} (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ)
@@ -201,44 +200,44 @@ theorem bumpTower_slotExpand_convergence
     (j : Fin (p + 2))
     {S : Set M} (hUS : ∀ z ∈ U, (extChartAt I x₀).symm z ∈ S)
     (hexpand : ∀ w ∈ S, (V j) w = ∑ i ∈ s, c i w • frame i w)
-    (hconv : ∀ i, MapCInfConvergenceOnCompacts U
+    (hconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) p) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) p) w
           (fun a => (Function.update V j (frame i)) a w)) z)
       (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf p) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf p) w
           (fun a => (Function.update V j (frame i)) a w)) z)) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) p) w (fun a => V a w)) z)
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) p) w (fun a => V a w)) z)
       (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf p) w (fun a => V a w)) z) := by
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf p) w (fun a => V a w)) z) := by
   classical
   have hg : ∀ i, ContDiff Real (∞ : WithTop ℕ∞)
       (fun z : E => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀ (c i) z) :=
-    fun i => bumpMul_contDiff (isOpen_extChartAt_target (I := I) x₀) hχ htsupp
+    fun i => Analysis.Calculus.Compactness.bumpMul_contDiff (isOpen_extChartAt_target (I := I) x₀) hχ htsupp
       (chartRep_contDiffOn (I := I) (c i) x₀ (hc i))
   have hcarrSeq : ∀ (i : ι) (k : ℕ), ContDiff Real (∞ : WithTop ℕ∞)
       (fun z : E => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) p) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) p) w
           (fun a => (Function.update V j (frame i)) a w)) z) :=
     fun i k => bumpTowerScalar_contDiff (I := I) gRef (A0Seq k) p
       (Function.update V j (frame i)) x₀ hχ htsupp
   have hcarrInf : ∀ i : ι, ContDiff Real (∞ : WithTop ℕ∞)
       (fun z : E => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf p) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf p) w
           (fun a => (Function.update V j (frame i)) a w)) z) :=
     fun i => bumpTowerScalar_contDiff (I := I) gRef A0inf p
       (Function.update V j (frame i)) x₀ hχ htsupp
-  have hsum := MapCInfConvergenceOnCompacts.sum s
+  have hsum := Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.sum s
     (fun i => (hconv i).mulLeft (hg i) (fun k => hcarrSeq i k) (hcarrInf i))
     (fun i k => (hg i).mul (hcarrSeq i k)) (fun i => (hg i).mul (hcarrInf i))
-  have hmulti : ∀ (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  have hmulti : ∀ (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2),
       ∀ q ∈ S,
-      (covDerivOfField (I := I) gRef A0 p) q (fun a => V a q)
+      (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q (fun a => V a q)
         = ∑ i ∈ s, c i q •
-            (covDerivOfField (I := I) gRef A0 p) q
+            (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q
               (fun a => (Function.update V j (frame i)) a q) := by
     intro A0 q hq
     have hupd : ∀ i : ι,
@@ -254,21 +253,21 @@ theorem bumpTower_slotExpand_convergence
       rw [← hexpand q hq]
       exact (Function.update_eq_self j (fun a => V a q)).symm
     calc
-      (covDerivOfField (I := I) gRef A0 p) q (fun a => V a q)
-          = (covDerivOfField (I := I) gRef A0 p) q
+      (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q (fun a => V a q)
+          = (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q
               (Function.update (fun a => V a q) j (∑ i ∈ s, c i q • frame i q)) := by
             rw [← hstep1]
-      _ = ∑ i ∈ s, c i q * (covDerivOfField (I := I) gRef A0 p) q
+      _ = ∑ i ∈ s, c i q * (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q
               (Function.update (fun a => V a q) j (frame i q)) := by
-            change ((covDerivOfField (I := I) gRef A0 p) q).toMultilinearMap
+            change ((Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q).toMultilinearMap
                 (Function.update (fun a => V a q) j (∑ i ∈ s, c i q • frame i q)) =
               ∑ i ∈ s, c i q *
-                ((covDerivOfField (I := I) gRef A0 p) q).toMultilinearMap
+                ((Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q).toMultilinearMap
                   (Function.update (fun a => V a q) j (frame i q))
-            rw [((covDerivOfField (I := I) gRef A0 p) q).toMultilinearMap.map_update_sum]
+            rw [((Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q).toMultilinearMap.map_update_sum]
             refine Finset.sum_congr rfl fun i _ => ?_
             rw [MultilinearMap.map_update_smul, smul_eq_mul, RingHom.id_apply]
-      _ = ∑ i ∈ s, c i q • (covDerivOfField (I := I) gRef A0 p) q
+      _ = ∑ i ∈ s, c i q • (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) q
               (fun a => (Function.update V j (frame i)) a q) := by
             refine Finset.sum_congr rfl fun i _ => ?_
             simp only [smul_eq_mul, hupd i]
@@ -286,7 +285,7 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpTowerStep_split
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V' : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -294,12 +293,12 @@ theorem bumpTowerStep_split
     (σ : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x₀ : M) (χ : E → Real) (z : E) :
     χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
           (Fin.cons (σ w) (fun a : Fin (p + 2) => V' a w))) z
       = χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
           (towerStep (I := I) gRef A0 p V' σ) z
         - ∑ a : Fin (p + 2), χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w
               (fun b => (Function.update V' a
                 (covSection (I := I) (leviCivitaConnection (I := I) gRef)
                   (leviCivitaConnection_contMDiffCovariantDerivative
@@ -328,7 +327,7 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpTowerStepScalar_contDiff
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V' : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -343,10 +342,10 @@ theorem bumpTowerStepScalar_contDiff
         (towerStep (I := I) gRef A0 p V' σ) z)
       = (fun z : E =>
           (χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
               (Fin.cons (σ w) (fun a : Fin (p + 2) => V' a w))) z)
           + ∑ a : Fin (p + 2), χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-              (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
+              (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w
                 (fun b => (Function.update V' a
                   (covSection (I := I) (leviCivitaConnection (I := I) gRef)
                     (leviCivitaConnection_contMDiffCovariantDerivative
@@ -356,9 +355,9 @@ theorem bumpTowerStepScalar_contDiff
     linarith [h]
   rw [heq]
   have hcons :
-      (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+      (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
           (Fin.cons (σ w) (fun a : Fin (p + 2) => V' a w)))
-        = (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+        = (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
             (fun a : Fin (p + 3) =>
               (Fin.cons σ V' : Fin (p + 3) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                 (TangentSpace I : M → Type _)) a w)) := by
@@ -379,9 +378,9 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpTowerCons_convergence
     (gRef : SmoothRiemannianMetric I M)
-    (A0Seq : ℕ → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0Seq : ℕ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (A0inf : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0inf : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ) (x₀ : M)
     {χ : E → Real} (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ)
@@ -396,17 +395,17 @@ theorem bumpTowerCons_convergence
       (TangentSpace I : M → Type _))
     (IH : ∀ (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _)),
-        MapCInfConvergenceOnCompacts U
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
           (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) p) w (fun a => V a w)) z)
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) p) w (fun a => V a w)) z)
           (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0inf p) w (fun a => V a w)) z)) :
-    MapCInfConvergenceOnCompacts U
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf p) w (fun a => V a w)) z)) :
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w
           (Fin.cons (σ w) (fun a : Fin (p + 2) => V' a w))) z)
       (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf (p + 1)) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf (p + 1)) w
           (Fin.cons (σ w) (fun a : Fin (p + 2) => V' a w))) z) := by
   classical
   set correctionSec : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -416,7 +415,7 @@ theorem bumpTowerCons_convergence
       σ (V' a) with hcorrSec
   have hTS := bumpTowerStep_chartConvergence (I := I) gRef A0Seq A0inf p V' x₀ v σ hσ hKchart
     hχ htsupp hU hχU hUKc hUtarget (IH V')
-  have hSumCorrection := MapCInfConvergenceOnCompacts.sum (Finset.univ : Finset (Fin (p + 2)))
+  have hSumCorrection := Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.sum (Finset.univ : Finset (Fin (p + 2)))
     (fun a => IH (Function.update V' a (correctionSec a)))
     (fun a k => bumpTowerScalar_contDiff (I := I) gRef (A0Seq k) p
       (Function.update V' a (correctionSec a)) x₀ hχ htsupp)
@@ -430,22 +429,22 @@ theorem bumpTowerCons_convergence
     (ContDiff.sum fun a _ => bumpTowerScalar_contDiff (I := I) gRef A0inf p
       (Function.update V' a (correctionSec a)) x₀ hχ htsupp)
   have hfeq_seq : (fun (k : ℕ) (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w
           (Fin.cons (σ w) (fun a : Fin (p + 2) => V' a w))) z)
       = fun (k : ℕ) (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
             (towerStep (I := I) gRef (A0Seq k) p V' σ) z
           - ∑ a : Fin (p + 2), χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-              (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) p) w
+              (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) p) w
                 (fun b => (Function.update V' a (correctionSec a)) b w)) z := by
     funext k z
     exact bumpTowerStep_split (I := I) gRef (A0Seq k) p V' σ x₀ χ z
   have hfeq_inf : (fun (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf (p + 1)) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf (p + 1)) w
           (Fin.cons (σ w) (fun a : Fin (p + 2) => V' a w))) z)
       = fun (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
             (towerStep (I := I) gRef A0inf p V' σ) z
           - ∑ a : Fin (p + 2), χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-              (fun w : M => (covDerivOfField (I := I) gRef A0inf p) w
+              (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf p) w
                 (fun b => (Function.update V' a (correctionSec a)) b w)) z := by
     funext z
     exact bumpTowerStep_split (I := I) gRef A0inf p V' σ x₀ χ z
@@ -456,9 +455,9 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpTowerCarrier_step
     (gRef : SmoothRiemannianMetric I M)
-    (A0Seq : ℕ → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0Seq : ℕ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (A0inf : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0inf : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ) (x₀ : M)
     {χ : E → Real} (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ)
@@ -481,28 +480,28 @@ theorem bumpTowerCarrier_step
           ∧ ∀ w ∈ Kc, W0 w = ∑ i ∈ s, c i w • frame i w)
     (IH : ∀ (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _)),
-        MapCInfConvergenceOnCompacts U
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
           (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) p) w (fun a => V a w)) z)
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) p) w (fun a => V a w)) z)
           (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0inf p) w (fun a => V a w)) z))
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf p) w (fun a => V a w)) z))
     (W : Fin (p + 3) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w (fun a => W a w)) z)
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w (fun a => W a w)) z)
       (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf (p + 1)) w (fun a => W a w)) z) := by
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf (p + 1)) w (fun a => W a w)) z) := by
   classical
   obtain ⟨c, hc, hexpand⟩ := hspan (W 0)
   refine bumpTower_slotExpand_convergence (I := I) gRef A0Seq A0inf (p + 1) x₀ hχ htsupp
     hU hχU s frame c hc W 0 hUKc hexpand ?_
   intro i
-  have hslot : ∀ (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  have hslot : ∀ (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2),
-      (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+      (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
           (fun a => (Function.update W 0 (frame i)) a w))
-        = (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
+        = (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1)) w
             (Fin.cons (frame i w) (fun a : Fin (p + 2) => (Fin.tail W) a w))) := by
     intro A0
     funext w
@@ -512,18 +511,18 @@ theorem bumpTowerCarrier_step
     · simp
     · simp [Fin.tail]
   have hbr_seq : (fun (k : ℕ) (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w
           (fun a => (Function.update W 0 (frame i)) a w)) z)
       = fun (k : ℕ) (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) (p + 1)) w
             (Fin.cons (frame i w) (fun a : Fin (p + 2) => (Fin.tail W) a w))) z := by
     funext k z
     rw [hslot (A0Seq k)]
   have hbr_inf : (fun (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf (p + 1)) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf (p + 1)) w
           (fun a => (Function.update W 0 (frame i)) a w)) z)
       = fun (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef A0inf (p + 1)) w
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf (p + 1)) w
             (Fin.cons (frame i w) (fun a : Fin (p + 2) => (Fin.tail W) a w))) z := by
     funext z
     rw [hslot A0inf]
@@ -535,9 +534,9 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem bumpTowerCarrier_all
     (gRef : SmoothRiemannianMetric I M)
-    (A0Seq : ℕ → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0Seq : ℕ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (A0inf : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0inf : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M)
     {χ : E → Real} (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ)
@@ -560,18 +559,18 @@ theorem bumpTowerCarrier_all
           ∧ ∀ w ∈ Kc, W0 w = ∑ i ∈ s, c i w • frame i w)
     (hbase : ∀ (V : Fin (0 + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _)),
-        MapCInfConvergenceOnCompacts U
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
           (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) 0) w (fun a => V a w)) z)
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) 0) w (fun a => V a w)) z)
           (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0inf 0) w (fun a => V a w)) z)) :
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf 0) w (fun a => V a w)) z)) :
     ∀ (a : ℕ) (V : Fin (a + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _)),
-        MapCInfConvergenceOnCompacts U
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
           (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) a) w (fun a => V a w)) z)
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) a) w (fun a => V a w)) z)
           (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef A0inf a) w (fun a => V a w)) z) := by
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf a) w (fun a => V a w)) z) := by
   intro a
   induction a with
   | zero => exact hbase
@@ -625,9 +624,9 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem hbase_of_framePairs
     (gRef : SmoothRiemannianMetric I M)
-    (A0Seq : ℕ → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0Seq : ℕ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (A0inf : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0inf : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M)
     {χ : E → Real} (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ)
@@ -643,20 +642,20 @@ theorem hbase_of_framePairs
           (∀ i, ContMDiffOn I 𝓘(Real, Real) (∞ : WithTop ℕ∞) (c i)
             (chartAt H x₀).source)
           ∧ ∀ w ∈ Kc, W0 w = ∑ i ∈ s, c i w • frame i w)
-    (hpairs : ∀ (i j : ι), MapCInfConvergenceOnCompacts U
+    (hpairs : ∀ (i j : ι), Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) 0) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) 0) w
           (fun a => (Function.update (fun _ : Fin 2 => frame i) 1 (frame j)) a w)) z)
       (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf 0) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf 0) w
           (fun a => (Function.update (fun _ : Fin 2 => frame i) 1 (frame j)) a w)) z))
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
-    MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) 0) w (fun a => V a w)) z)
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) 0) w (fun a => V a w)) z)
       (fun z => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf 0) w (fun a => V a w)) z) := by
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf 0) w (fun a => V a w)) z) := by
   classical
   obtain ⟨c0, hc0, hexp0⟩ := hspan (V 0)
   refine bumpTower_slotExpand_convergence (I := I) gRef A0Seq A0inf 0 x₀ hχ htsupp
@@ -670,11 +669,11 @@ theorem hbase_of_framePairs
   refine bumpTower_slotExpand_convergence (I := I) gRef A0Seq A0inf 0 x₀ hχ htsupp
     hU hχU s frame c1 hc1 (Function.update V 0 (frame i)) 1 hUKc hexp1' ?_
   intro j
-  have hbridge : ∀ (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  have hbridge : ∀ (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2),
-      (fun w : M => (covDerivOfField (I := I) gRef A0 0) w
+      (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0) w
           (fun a => (Function.update (Function.update V 0 (frame i)) 1 (frame j)) a w))
-        = (fun w : M => (covDerivOfField (I := I) gRef A0 0) w
+        = (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0) w
             (fun a => (Function.update (fun _ : Fin 2 => frame i) 1 (frame j)) a w)) := by
     intro A0
     funext w
@@ -683,17 +682,17 @@ theorem hbase_of_framePairs
     fin_cases a <;>
       simp [Function.update_of_ne, Function.update_self]
   have hbr_seq : (fun (k : ℕ) (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) 0) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) 0) w
           (fun a => (Function.update (Function.update V 0 (frame i)) 1 (frame j)) a w)) z)
       = fun (k : ℕ) (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef (A0Seq k) 0) w
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (A0Seq k) 0) w
             (fun a => (Function.update (fun _ : Fin 2 => frame i) 1 (frame j)) a w)) z := by
     funext k z; rw [hbridge (A0Seq k)]
   have hbr_inf : (fun (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-        (fun w : M => (covDerivOfField (I := I) gRef A0inf 0) w
+        (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf 0) w
           (fun a => (Function.update (Function.update V 0 (frame i)) 1 (frame j)) a w)) z)
       = fun (z : E) => χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
-          (fun w : M => (covDerivOfField (I := I) gRef A0inf 0) w
+          (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0inf 0) w
             (fun a => (Function.update (fun _ : Fin 2 => frame i) 1 (frame j)) a w)) z := by
     funext z; rw [hbridge A0inf]
   rw [hbr_seq, hbr_inf]
@@ -711,8 +710,8 @@ private theorem chart_component_precompactness_family
       Kc ⊆ (chartAt H x₀).source →
       ∃ Mr : Real, 0 ≤ Mr ∧ ∀ k : ℕ, ∀ y ∈ Kc,
         ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w
                 (fun a => Vfam p a w))) (extChartAt I x₀ y)‖ ≤ Mr)
     {K₀ : Set M} (hK₀ : IsCompact K₀) (hK₀chart : K₀ ⊆ (chartAt H x₀).source) :
     ∃ (χ : E → Real),
@@ -722,13 +721,13 @@ private theorem chart_component_precompactness_family
       ∀ p : ι,
         (∀ k : ℕ, ContDiff Real (∞ : WithTop ℕ∞)
           (fun x : E => χ x * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w
                 (fun a => Vfam p a w)) x)) ∧
         (∀ r : ℕ, ∃ Mr : Real, ∀ k : ℕ, ∀ x : E,
           ‖iteratedFDeriv Real r (fun x : E => χ x * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w
                 (fun a => Vfam p a w)) x) x‖ ≤ Mr) := by
   classical
   have : NormalSpace E := inferInstance
@@ -776,8 +775,8 @@ private theorem chart_component_precompactness_family
   refine ⟨χ, hχcd, hχtsupp, fun y hy => hχ1.self_of_nhdsSet _ ⟨y, hy, rfl⟩, fun p => ?_⟩
   set cr : ℕ → E → Real := fun k =>
     writtenInExtChartAt I 𝓘(Real, Real) x₀
-      (fun w : M => (covDerivOfField (I := I) gRef
-        (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => Vfam p a w))
+      (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => Vfam p a w))
     with hcr
   have hcrOn : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (cr k) target := by
     intro k z hz
@@ -785,10 +784,10 @@ private theorem chart_component_precompactness_family
       rw [← extChartAt_source (I := I)]; exact (extChartAt I x₀).map_target hz
     have := contDiffAt_chartRep (I := I) _
       (covDerivOfField_eval_contMDiff (I := I) gRef
-        (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0 (Vfam p)) x₀ hzsrc
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0 (Vfam p)) x₀ hzsrc
     rw [(extChartAt I x₀).right_inv hz] at this
     exact this.contDiffWithinAt
-  refine ⟨fun k => bumpMul_contDiff htgt_open hχcd hχtsupp (hcrOn k), fun r => ?_⟩
+  refine ⟨fun k => Analysis.Calculus.Compactness.bumpMul_contDiff htgt_open hχcd hχtsupp (hcrOn k), fun r => ?_⟩
   obtain ⟨Bχ, hBχ0, hBχ⟩ : ∃ Bχ : Real, 0 ≤ Bχ ∧ ∀ x ∈ tsupport χ, ∀ i : ℕ, i ≤ r →
       ‖iteratedFDeriv Real i χ x‖ ≤ Bχ := by
     have hbd : ∀ i : ℕ, ∃ Bi : Real, ∀ x ∈ tsupport χ,
@@ -807,7 +806,7 @@ private theorem chart_component_precompactness_family
   refine ⟨2 ^ r * Bχ * ∑ j ∈ Finset.range (r + 1), Mr j, fun k x => ?_⟩
   set ggk : E → Real := fun x => χ1 x * cr k x with hggk
   have hggcd : ContDiff Real (∞ : WithTop ℕ∞) ggk :=
-    bumpMul_contDiff htgt_open hχ1cd hχ1tsupp (hcrOn k)
+    Analysis.Calculus.Compactness.bumpMul_contDiff htgt_open hχ1cd hχ1tsupp (hcrOn k)
   have hΦeq : (fun x : E => χ x * cr k x) = fun x : E => χ x * ggk x := by
     funext z
     by_cases hz : χ z = 0
@@ -829,14 +828,14 @@ private theorem chart_component_precompactness_family
         (Finset.mem_range.2 (Nat.lt_succ_of_le hjr)))
   change ‖iteratedFDeriv Real r (fun x : E => χ x * cr k x) x‖ ≤ _
   simp only [hΦeq]
-  exact norm_iteratedFDeriv_mul_le_of_tsupport_bound (χ := χ) (gg := ggk) r hχcd hggcd
+  exact Analysis.Calculus.Compactness.norm_iteratedFDeriv_mul_le_of_tsupport_bound (χ := χ) (gg := ggk) r hχcd hggcd
     hBχ0 (Finset.sum_nonneg (fun j _ => hMr0 j)) hBχ hgbd x
 
 theorem exists_chart_component_precompactness_family_of_indexed_sections
     (gRef : SmoothRiemannianMetric I M)
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hbdd : ∀ q : ℕ, ∀ K : Set M, IsCompact K → ∃ C : Real, ∀ k : ℕ, ∀ z ∈ K,
-      metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z ≤ C)
     (x₀ : M)
     {ι : Type*}
     (Vfam : ι → Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
@@ -848,13 +847,13 @@ theorem exists_chart_component_precompactness_family_of_indexed_sections
       ∀ p : ι,
         (∀ k : ℕ, ContDiff Real (∞ : WithTop ℕ∞)
           (fun x : E => χ x * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w
                 (fun a => Vfam p a w)) x)) ∧
         (∀ r : ℕ, ∃ Mr : Real, ∀ k : ℕ, ∀ x : E,
           ‖iteratedFDeriv Real r (fun x : E => χ x * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gRef
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w
                 (fun a => Vfam p a w)) x) x‖ ≤ Mr) := by
   apply chart_component_precompactness_family gRef gSeq x₀ Vfam ?_ hK₀ hK₀chart
   intro p r Kc hKc hKchart
@@ -865,7 +864,7 @@ theorem exists_chart_component_precompactness_family_of_reference_sequence
     (gRef : ℕ → SmoothRiemannianMetric I M)
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hbdd : ∀ r q : ℕ, q ≤ r → ∀ K : Set M, IsCompact K → ∃ C : Real,
-      ∀ k : ℕ, ∀ z ∈ K, metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C)
+      ∀ k : ℕ, ∀ z ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C)
     (x₀ : M)
     {ι : Type*}
     (Vfam : ι → Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
@@ -877,13 +876,13 @@ theorem exists_chart_component_precompactness_family_of_reference_sequence
       ∀ p : ι,
         (∀ k : ℕ, ContDiff Real (∞ : WithTop ℕ∞)
           (fun x : E => χ x * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gBase
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gBase
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w
                 (fun a => Vfam p a w)) x)) ∧
         (∀ r : ℕ, ∃ Mr : Real, ∀ k : ℕ, ∀ x : E,
           ‖iteratedFDeriv Real r (fun x : E => χ x * writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gBase
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gBase
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w
                 (fun a => Vfam p a w)) x) x‖ ≤ Mr) := by
   apply chart_component_precompactness_family gBase gSeq x₀ Vfam ?_ hK₀ hK₀chart
   intro p r Kc hKc hKchart
@@ -897,18 +896,18 @@ theorem exists_chart_refs
     (gRef : ℕ → SmoothRiemannianMetric I M)
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hbdd : ∀ r q : ℕ, q ≤ r → ∀ K : Set M, IsCompact K → ∃ C : Real,
-      ∀ k : ℕ, ∀ z ∈ K, metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C)
+      ∀ k : ℕ, ∀ z ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) (gRef r) z ≤ C)
     (x₀ : M)
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     {K₀ : Set M} (hK₀ : IsCompact K₀) (hK₀chart : K₀ ⊆ (chartAt H x₀).source) :
     ∃ (φ : ℕ → ℕ) (Φinf : E → Real) (χ : E → Real),
       StrictMono φ ∧ ContDiff Real (∞ : WithTop ℕ∞) Φinf ∧
       (∀ y ∈ K₀, χ (extChartAt I x₀ y) = 1) ∧
-      MapCInfConvergenceOnCompacts Set.univ
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Set.univ
         (fun k => fun x : E => χ x *
           writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (fun w : M => (covDerivOfField (I := I) gBase
-              (Tensor0SBundle.metricTensorField (I := I) (gSeq (φ k))) 0) w
+            (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gBase
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq (φ k))) 0) w
                 (fun a => V a w)) x) Φinf := by
   let Vfam : Unit → Fin 2 →
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) := fun _ => V
@@ -916,14 +915,14 @@ theorem exists_chart_refs
     exists_chart_component_precompactness_family_of_reference_sequence (I := I) gBase gRef gSeq hbdd x₀ Vfam hK₀ hK₀chart
   obtain ⟨hΦcd, hΦbd⟩ := hfamily ()
   let Φ : ℕ → E → Real := fun k x => χ x * writtenInExtChartAt I 𝓘(Real, Real) x₀
-    (fun w : M => (covDerivOfField (I := I) gBase
-      (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)) x
+    (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gBase
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)) x
   obtain ⟨φ, Φinf, hφ, hΦinf, hconv⟩ :=
-    exists_cInf_subseq Φ hΦcd
+    Analysis.Calculus.Compactness.exists_cInf_subseq Φ hΦcd
       (fun r K _ => by obtain ⟨C, hC⟩ := hΦbd r; exact ⟨C, fun k x _ => hC k x⟩)
   refine ⟨φ, Φinf, χ, hφ, hΦinf, hχ1, ?_⟩
-  change MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf
+  change Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf
   exact hconv
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.Compactness

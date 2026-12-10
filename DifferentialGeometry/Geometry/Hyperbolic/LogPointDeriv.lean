@@ -10,7 +10,7 @@ noncomputable section
 open Complex
 open DifferentialGeometry DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 theorem eq_zero_of_logPointDeriv_eq_zero {q v : ModelCoordinates}
     (h : logPointDeriv q v = 0) : v 0 = 0 ∧ v 1 = 0 := by
@@ -24,4 +24,4 @@ theorem eq_zero_of_logPointDeriv_eq_zero {q v : ModelCoordinates}
   have : Real.exp (q 1) * v 1 = 0 := by simpa using h1
   exact (mul_eq_zero.1 this).resolve_left he.ne'
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Hyperbolic

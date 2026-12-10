@@ -13,12 +13,12 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem exhaustsByOpen_ball_add_one {N : Type*} [MetricSpace N] (q : N) :
-    ExhaustsByOpen (fun k : ℕ => ball q ((k : ℝ) + 1)) where
+    DifferentialGeometry.Topology.ExhaustsByOpen (fun k : ℕ => ball q ((k : ℝ) + 1)) where
   isOpen _ := isOpen_ball
   mono_step k := ball_subset_ball (by push_cast; linarith)
   subset C hC := by
@@ -71,7 +71,7 @@ theorem eventually_forall_exists_det_pos_of_chart_cover
     (hF : ∀ i, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) K (F i) W)
     (hcoord : ∀ a (L : Set E), IsCompact L → L ⊆ (σ a).source ∩ σ a ⁻¹' W →
       (∀ᶠ i in atTop, MapsTo (F i ∘ σ a) L (d a i).target) ∧
-      MapCPConvergenceOn L 1 (fun i x => (d a i).symm (F i (σ a x))) id)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L 1 (fun i x => (d a i).symm (F i (σ a x))) id)
     {C : Set N} (hC : IsCompact C) (hCW : C ⊆ W) (hCσ : C ⊆ ⋃ a, (σ a).target) :
     ∀ᶠ i in atTop, ∀ x ∈ C, ∃ a, ∃ u ∈ (σ a).source, σ a u = x ∧ F i x ∈ (d a i).target ∧
       0 < (fderiv ℝ (fun y => (d a i).symm (F i (σ a y))) u).det := by
@@ -109,7 +109,7 @@ theorem eventually_forall_exists_det_pos_of_chart_cover
           (by exact_mod_cast le_top)
       exact mdifferentiableAt_iff_differentiableAt.mp
         ((hdz.comp z (hFz.comp z hσz)).mdifferentiableAt hK0)
-    filter_upwards [hcap, MapCPConvergenceOn.eventually_det_fderiv_pos hconv hdiff] with i h1 h2
+    filter_upwards [hcap, Analysis.Calculus.MapConvergence.MapCPConvergenceOn.eventually_det_fderiv_pos hconv hdiff] with i h1 h2
     exact ⟨h1, h2⟩
   filter_upwards [(Finset.eventually_all S).mpr hpiece] with i hi x hx
   rw [hCP] at hx
@@ -134,12 +134,12 @@ theorem exists_comparison_maps_of_stage_data
     (D : α → Set E)
     (hD : ∀ a, IsOpen (D a) ∧ Convex ℝ (D a) ∧ (σ a).source ⊆ D a ∧ ∀ i, D a ⊆ (d a i).source)
     (htrans : ∀ a c (L : Set E), IsCompact L → L ⊆ ((σ a).trans (σ c).symm).source →
-      MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
       ∀ᶠ i in atTop, L ⊆ ((d a i).trans (d c i).symm).source)
     (b : α → E → E →L[ℝ] E →L[ℝ] ℝ)
     (hb : ∀ a, ContDiffOn ℝ (K - 1 : ℕ) (b a) (D a) ∧
       ∀ S : Set E, IsCompact S → S ⊆ D a →
-        MapCPConvergenceOn S (K - 1) (fun i => pullbackMetricCoefficients (g i) (d a i)) (b a))
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1) (fun i => pullbackMetricCoefficients (g i) (d a i)) (b a))
     (q : N) (p : ∀ i, Y i) (a₀ : α)
     (h₀ : 0 ∈ (σ a₀).source ∧ σ a₀ 0 = q ∧ ∀ i, d a₀ i 0 = p i)
     (R ε : ℕ → ℝ) (F : ∀ i, PointedBallApprox (p i) q (R i) (ε i))
@@ -152,7 +152,7 @@ theorem exists_comparison_maps_of_stage_data
       (∀ i, q ∈ (j i).source ∧ j i q = p i) ∧
       (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
       (∀ a (S : Set E), IsCompact S → S ⊆ (σ a).source →
-        MapCPConvergenceOn S (K - 1)
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1)
           (fun i => pullbackMetricCoefficients (g i) ((j i : N → Y i) ∘ σ a)) (b a)) ∧
       (∀ r η : ℝ, 0 < η → ∀ᶠ i in atTop, ∀ x ∈ ball q r, ∀ y ∈ ball q r,
         |dist (j i x) (j i y) - dist x y| < η) ∧
@@ -173,7 +173,7 @@ theorem exists_comparison_maps_of_stage_data
     (isCompact_closedBall q _).of_isClosed_subset isClosed_closure closure_ball_subset_closedBall
   have hqO : ∀ k : ℕ, q ∈ O k := fun k => mem_ball_self (by positivity)
   let fb : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (Y i) K := fun i =>
-    (σ a₀).symm.trans (DifferentialGeometry.PartialDiffeomorph.ofLE (d a₀ i) hKle)
+    (σ a₀).symm.trans (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (d a₀ i) hKle)
   have h0 : (σ a₀).symm q = 0 := by
     rw [← h₀.2.1]
     exact (σ a₀).toPartialEquiv.left_inv h₀.1
@@ -213,7 +213,7 @@ theorem exists_comparison_maps_of_stage_data
     (∀ t₁ ∈ Iic k, ∀ t₂ ∈ Iic k,
       T (e t₁) t₂ ⊆ (σ (e t₁)).source ∩ σ (e t₁) ⁻¹' W k →
       ∀ r ≤ K - 1, ∀ u ∈ T (e t₁) t₂,
-        mapDerivNorm r (pullbackMetricCoefficients (g i) (Fm k i ∘ σ (e t₁))) (b (e t₁)) u ≤
+        Analysis.Calculus.MapConvergence.mapDerivNorm r (pullbackMetricCoefficients (g i) (Fm k i ∘ σ (e t₁))) (b (e t₁)) u ≤
           1 / ((k : ℝ) + 1)) ∧
     (∀ x ∈ O k, ∃ a, ∃ u ∈ (σ a).source, σ a u = x ∧ Fm k i x ∈ (d a i).target ∧
       0 < (fderiv ℝ (fun y => (d a i).symm (Fm k i (σ a y))) u).det)
@@ -228,7 +228,7 @@ theorem exists_comparison_maps_of_stage_data
     have hcoef : ∀ᶠ i in atTop, ∀ t₁ ∈ Iic k, ∀ t₂ ∈ Iic k,
         T (e t₁) t₂ ⊆ (σ (e t₁)).source ∩ σ (e t₁) ⁻¹' W k →
         ∀ r ≤ K - 1, ∀ u ∈ T (e t₁) t₂,
-          mapDerivNorm r (pullbackMetricCoefficients (g i) (Fm k i ∘ σ (e t₁))) (b (e t₁)) u ≤
+          Analysis.Calculus.MapConvergence.mapDerivNorm r (pullbackMetricCoefficients (g i) (Fm k i ∘ σ (e t₁))) (b (e t₁)) u ≤
             1 / ((k : ℝ) + 1) := by
       refine (finite_Iic k).eventually_all.mpr fun t₁ _ => ?_
       refine (finite_Iic k).eventually_all.mpr fun t₂ _ => ?_
@@ -246,7 +246,7 @@ theorem exists_comparison_maps_of_stage_data
     rw [hf]
     exact hp
   obtain ⟨s, hs, ψ, hψf, -, hψsrc, -, htail, hexh⟩ :=
-    DifferentialGeometry.PartialDiffeomorph.exists_exhausting_restrictions
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_exhausting_restrictions
       (exhaustsByOpen_ball_add_one q) st q p P hstage
   have hsi : ∀ k₀ : ℕ, ∀ᶠ i in atTop, P (s i) i ∧ (k₀ : ℝ) ≤ s i := by
     intro k₀
@@ -288,7 +288,7 @@ theorem exists_comparison_maps_of_stage_data
     have hη' : 1 / ((s i : ℝ) + 1) ≤ η := by
       have h1 : 1 / η < (s i : ℝ) + 1 := hk₂.trans_le (by linarith)
       exact ((one_div_lt (by positivity) hη).mpr h1).le
-    change mapDerivNorm r (pullbackMetricCoefficients (g i) ((ψ i : N → Y i) ∘ σ (e t₁)))
+    change Analysis.Calculus.MapConvergence.mapDerivNorm r (pullbackMetricCoefficients (g i) ((ψ i : N → Y i) ∘ σ (e t₁)))
       (b (e t₁)) u ≤ η
     rw [hψf i, hf]
     exact hb.trans hη'
@@ -315,4 +315,4 @@ theorem exists_comparison_maps_of_stage_data
     · rw [hψf i, hf]
       exact hdet
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

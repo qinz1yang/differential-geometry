@@ -19,7 +19,7 @@ noncomputable section
 open Set Metric Filter Function DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -158,7 +158,7 @@ structure CloudManifold (k K : ℕ) (ε cw : ℝ) (S T : Set H) (r : H → ℝ)
   retraction : ∀ z : cloudZeroSet ε r P hI, ∀ hz : (z : H) ∈ cloudDomain S r,
     p ⟨(z : H), hz⟩ = z
   normal_proj : ∀ x : S, ∀ z : cloudZeroSet ε r P hI, (z : H) ∈ ball (x : H) (r x) →
-    ‖actualZeroSetNormalProjector k (cloudZeroSet ε r P hI) z - (P x)ᗮ.starProjection‖ ≤ ε
+    ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k (cloudZeroSet ε r P hI) z - (P x)ᗮ.starProjection‖ ≤ ε
   proper_over : IsProperMap (Subtype.val :
     {z : (⋃ x ∈ S, ball x (r x) : Set H) | (z : H) ∈ cloudZeroSet ε r P hI} →
       (⋃ x ∈ S, ball x (r x) : Set H))
@@ -428,7 +428,7 @@ theorem smoothing_properties (O : CloudManifold k K ε cw S T r P) :
         {z : (⋃ x ∈ S, ball x (r x) : Set H) | (z : H) ∈ O.zeroSet} → (⋃ x ∈ S, ball x (r x) : Set H)) ∧
       (let _ := O.cs
        ∀ x : S, ∀ z : O.zeroSet, (z : H) ∈ ball (x : H) (r x) →
-        ‖actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
+        ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
     (let _ := O.cs
      _root_.Manifold.IsSubmersion 𝓘(ℝ, H) 𝓘(ℝ, Fin k → ℝ) ∞ O.p ∧
       (∀ z : cloudDomain S r,
@@ -1027,4 +1027,4 @@ theorem stage_cloud_budget_kernel (k : ℕ) (bb : ℝ) :
 
 end CloudManifold
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

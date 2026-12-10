@@ -20,10 +20,7 @@ open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -34,14 +31,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem hasDerivAt_lRegularizedSpeedSq
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {alpha : Real → M} {J : Set Real} {x : M}
     {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S D T alpha J x Z)
     {s : Real} (hs : s ∈ J) :
@@ -50,12 +47,12 @@ theorem hasDerivAt_lRegularizedSpeedSq
           (S.metric (T - s ^ 2)).inner (alpha s)
             (gradientFun (I := I) (S.metric (T - s ^ 2))
               (S.scalar (T - s ^ 2)) (alpha s))
-            (lVelocity (I := I) alpha s) -
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) -
         4 * s * S.ricciAt (T - s ^ 2) (alpha s)
-          (vec2 (lVelocity (I := I) alpha s)
-            (lVelocity (I := I) alpha s))) s := by
+          (vec2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))) s := by
   let A : ∀ r, TangentSpace I (alpha r) :=
-    fun r ↦ lVelocity (I := I) alpha r
+    fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r
   obtain ⟨ht, hmd, hvel, hacc⟩ := halpha.2.2 s hs
   have hinner := lRegularizedInner_deriv (I := I) S hS T alpha A A s ht hmd
     (by simpa only [A] using hvel) (by simpa only [A] using hvel)
@@ -71,12 +68,12 @@ theorem hasDerivAt_lRegularizedSpeedSq
   rw [hsymm, hforce] at hinner
   simpa only [A] using hinner.congr_deriv (by ring)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedSpeedSq_le_of_gradient_ricci_bounds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {alpha : Real → M} {J : Set Real} {x : M}
     {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S D T alpha J x Z)
     (a b G K R : Real) (hG : 0 ≤ G) (hK : 0 ≤ K)
@@ -86,12 +83,12 @@ theorem lRegularizedSpeedSq_le_of_gradient_ricci_bounds
       |(S.metric (T - s ^ 2)).inner (alpha s)
           (gradientFun (I := I) (S.metric (T - s ^ 2))
             (S.scalar (T - s ^ 2)) (alpha s))
-          (lVelocity (I := I) alpha s)| ≤
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)| ≤
         G * Real.sqrt (lRegularizedSpeedSq S T alpha s))
     (hric : ∀ s ∈ Set.uIcc a b,
       |S.ricciAt (T - s ^ 2) (alpha s)
-          (vec2 (lVelocity (I := I) alpha s)
-            (lVelocity (I := I) alpha s))| ≤
+          (vec2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))| ≤
         K * lRegularizedSpeedSq S T alpha s) :
     lRegularizedSpeedSq S T alpha b ≤
       Real.exp ((1 + 2 * G * R ^ 2 + 4 * K * R) * |b - a|) *
@@ -104,15 +101,15 @@ theorem lRegularizedSpeedSq_le_of_gradient_ricci_bounds
         (S.metric (T - s ^ 2)).inner (alpha s)
           (gradientFun (I := I) (S.metric (T - s ^ 2))
             (S.scalar (T - s ^ 2)) (alpha s))
-          (lVelocity (I := I) alpha s) -
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) -
       4 * s * S.ricciAt (T - s ^ 2) (alpha s)
-        (vec2 (lVelocity (I := I) alpha s)
-          (lVelocity (I := I) alpha s))
+        (vec2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
   have hk : 0 < 1 + 2 * G * R ^ 2 + 4 * K * R := by
     nlinarith [mul_nonneg hG (sq_nonneg R), mul_nonneg hK hR]
   have hd : 0 < 1 + 2 * G * R ^ 2 := by
     nlinarith [mul_nonneg hG (sq_nonneg R)]
-  apply DifferentialGeometry.CheegerGromovCompactness.affineGronwall_of_abs_deriv_le
+  apply DifferentialGeometry.Geometry.Metric.Variation.affineGronwall_of_abs_deriv_le
     U U' hk hd
   · intro s hs
     exact lRegularizedSpeedSq_nonneg (I := I) S T alpha s
@@ -124,12 +121,12 @@ theorem lRegularizedSpeedSq_le_of_gradient_ricci_bounds
       (lRegularizedSpeedSq_nonneg (I := I) S T alpha s)
       (hgrad s hs) (hric s hs)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedInitialVector_inner_le_of_integral_speedSq_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {alpha : Real → M} {x : M} {Z : TangentSpace I x}
     (B eps C R K : Real) (hB : 0 < B) (hepsB : eps ≤ B)
     (hBR : B ≤ R) (hC : 0 ≤ C)
@@ -138,12 +135,12 @@ theorem lRegularizedInitialVector_inner_le_of_integral_speedSq_le
       |(S.metric (T - s ^ 2)).inner (alpha s)
           (gradientFun (I := I) (S.metric (T - s ^ 2))
             (S.scalar (T - s ^ 2)) (alpha s))
-          (lVelocity (I := I) alpha s)| ≤
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)| ≤
         C * Real.sqrt (lRegularizedSpeedSq S T alpha s))
     (hric : ∀ s ∈ Set.Icc 0 B,
       |S.ricciAt (T - s ^ 2) (alpha s)
-          (vec2 (lVelocity (I := I) alpha s)
-            (lVelocity (I := I) alpha s))| ≤
+          (vec2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))| ≤
         C * lRegularizedSpeedSq S T alpha s)
     (hkin : (∫ s in 0..B, lRegularizedSpeedSq S T alpha s) ≤ K) :
     4 * eps * (S.metric T).inner x Z Z ≤
@@ -231,7 +228,7 @@ theorem lRegularizedInitialVector_inner_le_of_integral_speedSq_le
     dsimp only [U, lRegularizedSpeedSq]
     norm_num only [zero_pow, sub_zero]
     change (S.metric T).inner (alpha 0)
-      (lVelocity (I := I) alpha 0) (lVelocity (I := I) alpha 0) = _
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0) = _
     rw [halpha.2.1, halpha.1]
     have htwo : (2 : Nat) • Z = (2 : Real) • Z := by
       simp only [two_smul]

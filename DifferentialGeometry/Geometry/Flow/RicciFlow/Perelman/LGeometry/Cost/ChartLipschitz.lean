@@ -16,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -27,14 +26,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem rayLag_cont
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) :
     ContinuousOn
       (fun q : E × Real ↦
@@ -78,7 +77,7 @@ private theorem rayLag_cont
   have hvelSmooth : ContMDiffOn J I.tangent ∞
       (fun q : E × Real ↦
         (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-          (F q) (lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) :
+          (F q) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) :
             TangentBundle I M)) U := by
     have hcomp : ContMDiffOn J I.tangent ∞
         (fun q : E × Real ↦
@@ -98,10 +97,10 @@ private theorem rayLag_cont
         (fun z : E ↦ F (z, q.2)) q.1 (0 : E) = 0 := map_zero _
     rw [hzero, zero_add] at hsplit
     have hjoint : mfderiv J I F q ((0 : E), (1 : Real)) =
-        lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2 := by
-      simpa only [lVelocity] using hsplit
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2 := by
+      simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hsplit
     change TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-        (F q) (lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) =
+        (F q) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) =
       tangentMapWithin J I F U
         (TotalSpace.mk' (E × Real) q ((0 : E), (1 : Real)))
     simp only [tangentMapWithin, hwithin, hjoint]
@@ -110,7 +109,7 @@ private theorem rayLag_cont
     ⟨T - q.1.2 ^ 2, D.regular_subset
       (lRegularizedDomain_regularity S T x q.1.1 q.2)⟩
   let velocityLift : P → TangentBundle I M := fun q ↦
-    ⟨F q.1, lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2⟩
+    ⟨F q.1, DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2⟩
   have htime : Continuous timeLift :=
     ((continuous_const.sub
       ((continuous_snd.comp continuous_subtype_val).pow 2)).subtype_mk _)
@@ -125,26 +124,26 @@ private theorem rayLag_cont
     change Continuous (fun q : P ↦ F q.1) at hbaseOn
     exact hbaseOn
   have hquad :=
-    metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+    DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
       (I := I) (M := M) S.metric hS.smoothMetric
       (K := D.carrier) (fun _ ht ↦ ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P ↦
       (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
-        (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
-        (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) := by
     change Continuous (fun q : P ↦
       (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
-        (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
-        (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) at hkin0
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) at hkin0
     exact hkin0
   let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : Real) *
           (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
-            (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
-            (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2) +
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (T - q.1.2 ^ 2) (F q.1)) :=
     continuous_const.mul hkin |>.add
       ((continuous_const.mul
@@ -153,17 +152,17 @@ private theorem rayLag_cont
   change Continuous (fun q : P ↦
     (1 / 2 : Real) *
         (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
-          (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
-          (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2) +
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2) +
       2 * q.1.2 ^ 2 * S.scalar (T - q.1.2 ^ 2) (F q.1))
   exact hlag
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRayTail_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {K : Set E} {a b : Real}
     (hK : IsCompact K)
     (hdom : K ×ˢ Icc a b ⊆ lRegularizedJointDom S D T x) :
@@ -196,12 +195,12 @@ theorem lRayTail_bound
   simpa only [lRegularizedAction, lag, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hcb)]
     using hnorm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRayTail_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : Nat → E) {a b : Real}
     (hZ : Bornology.IsBounded (range Z))
     (hdom : closure (range Z) ×ˢ Icc a b ⊆ lRegularizedJointDom S D T x) :
@@ -227,7 +226,6 @@ open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval NNReal
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -237,11 +235,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] in
 theorem lCost_le_join_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b : Real) (hb : 0 < b) (x y : M) {c : Real}
     (hc : 0 < c) (hcb : c < b)
     (hbdd : BddBelow {r : Real | ∃ gamma : Real → M,
@@ -314,12 +312,12 @@ theorem lCost_le_join_bdd
   have hlim := le_of_tendsto' hneg fun n ↦ neg_le_neg (hcostDelta n)
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCost_le_ray_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (b : Real)
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z)
     (hbdd : BddBelow {r : Real | ∃ gamma : Real → M,
@@ -379,7 +377,7 @@ theorem lCost_le_ray_bdd
 
 omit [NeZero (Module.finrank Real E)] in
 theorem lCost_le_join
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b : Real) (hb : 0 < b) (x y : M) {c : Real}
     (hc : 0 < c) (hcb : c < b)
     (htime : Icc (T - b ^ 2) T ⊆ D.carrier)
@@ -407,7 +405,7 @@ theorem lCost_le_join
     alpha beta halpha hbeta hnode hstart hend
 
 theorem lMinimizingVector_local_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (b : Real)
     (hb0 : 0 < b) (hZmin : (Z, b ^ 2) ∈ lMinDomain S D T x)
     (p : M) {q0 : E} (hq0 : q0 ∈ (extChartAt I p).target)
@@ -466,7 +464,7 @@ theorem lMinimizingVector_local_bdd
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRayChart_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x p : M) {K : Set E} {a b : Real}
     (hKcpt : IsCompact K)
     (hdom : K ×ˢ Icc a b ⊆ lRegularizedJointDom S D T x)
@@ -517,7 +515,7 @@ theorem lRayChart_bound
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRayChart_tube
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x p : M) {K : Set E} {b : Real} (hb : 0 < b)
     (hKcpt : IsCompact K)
     (hbdom : ∀ Z ∈ K, b ∈ lRegularizedDomain S D T x Z)
@@ -560,7 +558,7 @@ theorem lRayChart_tube
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] in
 theorem lRampAct_eq
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (p : M) {y z : E} (hab : a < b)
     (htar : MapsTo (lChartRamp y z (sub_nonneg.mpr hab.le)).toFun
       (Icc (0 : Real) (b - a))
@@ -624,7 +622,7 @@ theorem lRampAct_eq
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCost_ramp_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x p : M) {b c : Real} (hc : 0 < c) (hcb : c < b)
     (htime : Icc (T - b ^ 2) T ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) b,
@@ -696,7 +694,7 @@ theorem lCost_ramp_le
   simpa only [y, u] using hle
 
 theorem lCost_chart_lip
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) (p : M) :
     LocallyLipschitzOn (extChartAt I p).target

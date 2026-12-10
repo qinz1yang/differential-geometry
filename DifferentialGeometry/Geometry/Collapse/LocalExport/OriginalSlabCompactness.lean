@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 
+open DifferentialGeometry.Topology.FiberBundle
+
 public section
 
 set_option autoImplicit false
@@ -14,8 +16,8 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Ehresmann
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -31,9 +33,9 @@ theorem isCompact_closedSlab (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     IsCompact {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} := by
   set f := diskPreimageMap (ball c.center 200) isOpen_ball c.coord
     c.contMDiffOn_coord.continuousOn 100
-  have hK : IsCompact {z : normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a} := by
+  have hK : IsCompact {z : BallTrivialization.normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a} := by
     rw [Subtype.isCompact_iff]
-    have himg : Subtype.val '' {z : normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a} = closedBall 0 a := by
+    have himg : Subtype.val '' {z : BallTrivialization.normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a} = closedBall 0 a := by
       ext w
       constructor
       · rintro ⟨z, hz, rfl⟩
@@ -44,7 +46,7 @@ theorem isCompact_closedSlab (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
         exact ⟨⟨w, mem_normedBallOpens_iff.mpr (hw.trans_lt ha)⟩, hw, rfl⟩
     rw [himg]
     exact isCompact_closedBall 0 a
-  have heq : Subtype.val '' (f ⁻¹' {z : normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a}) =
+  have heq : Subtype.val '' (f ⁻¹' {z : BallTrivialization.normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a}) =
       {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} := by
     ext x
     constructor
@@ -101,8 +103,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -118,10 +120,10 @@ theorem isCompact_closedSlab (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     IsCompact {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} := by
   set f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
     c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-  have hK : IsCompact {z : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a} := by
+  have hK : IsCompact {z : BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a} := by
     rw [Subtype.isCompact_iff]
     have himg : Subtype.val ''
-        {z : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a} =
+        {z : BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a} =
         Icc (-a) a := by
       ext t
       constructor
@@ -134,7 +136,7 @@ theorem isCompact_closedSlab (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     rw [himg]
     exact isCompact_Icc
   have heq : Subtype.val ''
-      (f ⁻¹' {z : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a}) =
+      (f ⁻¹' {z : BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a}) =
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} := by
     ext x
     constructor

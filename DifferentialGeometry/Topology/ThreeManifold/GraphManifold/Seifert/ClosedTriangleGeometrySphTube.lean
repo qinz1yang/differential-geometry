@@ -50,38 +50,37 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-open TwoConeFold
+
 
 theorem isLocalDiffeomorphAt_tubeLift_of_hasDerivAt {g : ℂ → ℂ} {g' : ℂ} (hg' : g' ≠ 0) (a : ℤ)
     {P : ℕ} (hP : P ≠ 0) {ℓ : ℝ} (hℓ : ℓ ≠ 0) {β : ℂ → ℝ} {O : Set ℂ} (hO : IsOpen O)
     (hg : ContDiffOn ℝ ∞ g O) (hβ : ContDiffOn ℝ ∞ β O) {p : ModelCoordinates}
-    (hp : planeOf p ∈ O) (hgd : HasDerivAt g g' (planeOf p)) :
+    (hp : SolidTorus.planeOf p ∈ O) (hgd : HasDerivAt g g' (SolidTorus.planeOf p)) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞
-      (fun x => (g (planeOf x) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),
-        eC (P * (x 2 / ℓ + β (planeOf x))))) p := by
-  set U : Set ModelCoordinates := planeOf ⁻¹' O with hUdef
+      (fun x => (g (SolidTorus.planeOf x) * (eC (a * (x 2 / ℓ + β (SolidTorus.planeOf x))) : ℂ),
+        eC (P * (x 2 / ℓ + β (SolidTorus.planeOf x))))) p := by
+  set U : Set ModelCoordinates := SolidTorus.planeOf ⁻¹' O with hUdef
   have hU : IsOpen U := hO.preimage ScrewGroup.contDiff_planeOf.continuous
-  have hmaps : MapsTo planeOf U O := fun x hx => hx
+  have hmaps : MapsTo SolidTorus.planeOf U O := fun x hx => hx
   have hproj : ContDiff ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ) :=
     ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff).div_const ℓ
-  have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ + β (planeOf x)) U :=
+  have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ + β (SolidTorus.planeOf x)) U :=
     hproj.contDiffOn.add (hβ.comp ScrewGroup.contDiff_planeOf.contDiffOn hmaps)
-  have hω : ContDiffOn ℝ ∞ (fun x => g (planeOf x)) U :=
+  have hω : ContDiffOn ℝ ∞ (fun x => g (SolidTorus.planeOf x)) U :=
     hg.comp ScrewGroup.contDiff_planeOf.contDiffOn hmaps
   have hcoe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun w : Circle => (w : ℂ)) := contMDiff_circle_coe
   have hGs : ContMDiffOn (𝓡 3) PlaneCircleModel ∞
-      (fun x => (g (planeOf x) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),
-        eC (P * (x 2 / ℓ + β (planeOf x))))) U := by
+      (fun x => (g (SolidTorus.planeOf x) * (eC (a * (x 2 / ℓ + β (SolidTorus.planeOf x))) : ℂ),
+        eC (P * (x 2 / ℓ + β (SolidTorus.planeOf x))))) U := by
     refine ContMDiffOn.prodMk ?_ ?_
     · have h2 : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℂ) ∞
-          (fun x => (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ)) U :=
+          (fun x => (eC (a * (x 2 / ℓ + β (SolidTorus.planeOf x))) : ℂ)) U :=
         hcoe.comp_contMDiffOn (contMDiff_eC.comp_contMDiffOn
           (contDiffOn_const.mul ht).contMDiffOn)
       exact Analysis.Complex.contMDiff_mul_prod.comp_contMDiffOn (hω.contMDiffOn.prodMk_space h2)
@@ -89,14 +88,14 @@ theorem isLocalDiffeomorphAt_tubeLift_of_hasDerivAt {g : ℂ → ℂ} {g' : ℂ}
   set Lg : ℂ →L[ℝ] ℂ := (ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) g').restrictScalars ℝ
     with hLg
   have hLg_apply (w : ℂ) : Lg w = w * g' := by simp [hLg]
-  have hωf : HasFDerivAt (fun x => g (planeOf x)) (Lg ∘L planeOfL) p :=
+  have hωf : HasFDerivAt (fun x => g (SolidTorus.planeOf x)) (Lg ∘L planeOfL) p :=
     (hgd.hasFDerivAt.restrictScalars ℝ).comp p (hasFDerivAt_planeOf p)
-  have hβd : HasFDerivAt β (fderiv ℝ β (planeOf p)) (planeOf p) :=
+  have hβd : HasFDerivAt β (fderiv ℝ β (SolidTorus.planeOf p)) (SolidTorus.planeOf p) :=
     ((hβ.contDiffAt (hO.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
   set Lt : ModelCoordinates →L[ℝ] ℝ :=
-    ℓ⁻¹ • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)) + fderiv ℝ β (planeOf p) ∘L planeOfL
+    ℓ⁻¹ • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)) + fderiv ℝ β (SolidTorus.planeOf p) ∘L planeOfL
     with hLt
-  have htd : HasFDerivAt (fun x : ModelCoordinates => x 2 / ℓ + β (planeOf x)) Lt p :=
+  have htd : HasFDerivAt (fun x : ModelCoordinates => x 2 / ℓ + β (SolidTorus.planeOf x)) Lt p :=
     (hasFDerivAt_div_two p).add (hβd.comp p (hasFDerivAt_planeOf p))
   obtain ⟨L₁, hL₁, hL₁v⟩ := hasFDerivAt_eC_comp (htd.const_mul (a : ℝ))
   obtain ⟨L₂, hL₂, hL₂v⟩ := hasFDerivAt_eC_comp (htd.const_mul (P : ℝ))
@@ -110,7 +109,7 @@ theorem isLocalDiffeomorphAt_tubeLift_of_hasDerivAt {g : ℂ → ℂ} {g' : ℂ}
   rw [hL₂v] at h2
   have htw0 : Lt w = 0 := by
     have hne : ((2 * Real.pi : ℝ) : ℂ) * I *
-        (eC ((P : ℝ) * (p 2 / ℓ + β (planeOf p))) : ℂ) ≠ 0 := by
+        (eC ((P : ℝ) * (p 2 / ℓ + β (SolidTorus.planeOf p))) : ℂ) ≠ 0 := by
       refine mul_ne_zero (mul_ne_zero ?_ I_ne_zero) (Circle.coe_ne_zero _)
       exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)
     have := (mul_eq_zero.mp h2).resolve_left hne
@@ -120,8 +119,8 @@ theorem isLocalDiffeomorphAt_tubeLift_of_hasDerivAt {g : ℂ → ℂ} {g' : ℂ}
     rcases mul_eq_zero.mp hPt with h | h
     · exact absurd h (by exact_mod_cast hP)
     · exact h
-  have h1 : g (planeOf p) * L₁ w +
-      (eC ((a : ℝ) * (p 2 / ℓ + β (planeOf p))) : ℂ) * Lg (planeOfL w) = 0 := by
+  have h1 : g (SolidTorus.planeOf p) * L₁ w +
+      (eC ((a : ℝ) * (p 2 / ℓ + β (SolidTorus.planeOf p))) : ℂ) * Lg (planeOfL w) = 0 := by
     have := hw1
     simpa [mul_comm, mul_left_comm, mul_assoc] using this
   rw [hL₁v, hLg_apply] at h1
@@ -130,9 +129,9 @@ theorem isLocalDiffeomorphAt_tubeLift_of_hasDerivAt {g : ℂ → ℂ} {g' : ℂ}
       have e : (((a : ℝ) • Lt) w) = (a : ℝ) * Lt w := rfl
       rw [e, htw0, mul_zero, ofReal_zero]
     rw [hat, mul_zero, mul_zero, zero_add] at h1
-    have hne : (eC ((a : ℝ) * (p 2 / ℓ + β (planeOf p))) : ℂ) * g' ≠ 0 :=
+    have hne : (eC ((a : ℝ) * (p 2 / ℓ + β (SolidTorus.planeOf p))) : ℂ) * g' ≠ 0 :=
       mul_ne_zero (Circle.coe_ne_zero _) hg'
-    have : (eC ((a : ℝ) * (p 2 / ℓ + β (planeOf p))) : ℂ) * g' * planeOfL w = 0 := by
+    have : (eC ((a : ℝ) * (p 2 / ℓ + β (SolidTorus.planeOf p))) : ℂ) * g' * planeOfL w = 0 := by
       rw [← h1]; ring
     exact (mul_eq_zero.mp this).resolve_left hne
   have hzw' := hzw
@@ -146,15 +145,15 @@ theorem isLocalDiffeomorphAt_tubeLift_of_hasDerivAt {g : ℂ → ℂ} {g' : ℂ}
     exact (mul_eq_zero.mp h3).resolve_left (inv_ne_zero hℓ)
   exact eq_zero_of_coords h0 h1' h2'
 
-namespace Sph
+
 
 def discV (v z : ℂ) : ℂ := (z - v) / (1 + conj v * z)
 
-def sphTubeS (ℓ : ℝ) (β : ℂ → ℝ) (x : ModelCoordinates) : ℝ := x 2 / ℓ + β (planeOf x)
+def sphTubeS (ℓ : ℝ) (β : ℂ → ℝ) (x : ModelCoordinates) : ℝ := x 2 / ℓ + β (SolidTorus.planeOf x)
 
 def sphTube (v μ : ℂ) (a : ℤ) (P : ℕ) (ℓ : ℝ) (β : ℂ → ℝ) (x : ModelCoordinates) :
     ℂ × Circle :=
-  (μ * discV v (planeOf x) * (eC (a * sphTubeS ℓ β x) : ℂ), eC (P * sphTubeS ℓ β x))
+  (μ * discV v (SolidTorus.planeOf x) * (eC (a * sphTubeS ℓ β x) : ℂ), eC (P * sphTubeS ℓ β x))
 
 theorem hasDerivAt_discV (v : ℂ) {z : ℂ} (hz : 1 + conj v * z ≠ 0) :
     HasDerivAt (discV v) ((1 + conj v * v) / (1 + conj v * z) ^ 2) z := by
@@ -172,7 +171,7 @@ theorem differentiableOn_discV (v : ℂ) {O : Set ℂ} (hO : ∀ z ∈ O, 1 + co
 theorem isLocalDiffeomorphAt_sphTube {v μ : ℂ} (hμ : μ ≠ 0) (a : ℤ) {P : ℕ} (hP : P ≠ 0)
     {ℓ : ℝ} (hℓ : ℓ ≠ 0) {β : ℂ → ℝ} {O : Set ℂ} (hO : IsOpen O)
     (hOv : ∀ z ∈ O, 1 + conj v * z ≠ 0) (hβ : ContDiffOn ℝ ∞ β O) {p : ModelCoordinates}
-    (hp : planeOf p ∈ O) :
+    (hp : SolidTorus.planeOf p ∈ O) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ (sphTube v μ a P ℓ β) p := by
   have hv : 1 + conj v * v ≠ 0 := by
     rw [mul_comm, mul_conj]
@@ -181,37 +180,37 @@ theorem isLocalDiffeomorphAt_sphTube {v μ : ℂ} (hμ : μ ≠ 0) (a : ℤ) {P 
   have hg : ContDiffOn ℝ ∞ (fun z => μ * discV v z) O :=
     (((differentiableOn_discV v hOv).const_mul μ).contDiffOn hO).restrict_scalars ℝ
   have hgd : HasDerivAt (fun z => μ * discV v z)
-      (μ * ((1 + conj v * v) / (1 + conj v * planeOf p) ^ 2)) (planeOf p) :=
+      (μ * ((1 + conj v * v) / (1 + conj v * SolidTorus.planeOf p) ^ 2)) (SolidTorus.planeOf p) :=
     (hasDerivAt_discV v (hOv _ hp)).const_mul μ
   exact isLocalDiffeomorphAt_tubeLift_of_hasDerivAt
     (mul_ne_zero hμ (div_ne_zero hv (pow_ne_zero 2 (hOv _ hp)))) a hP hℓ hO hg hβ hp hgd
 
 theorem sphTubeS_eq_centred (ℓ : ℝ) (v : ℂ) (β : ℂ → ℝ) (x : ModelCoordinates) :
-    sphTubeS ℓ (fun z => -psiS v z / ℓ + β z) x = centred v x 2 / ℓ + β (planeOf x) := by
-  simp only [sphTubeS, centred, ofPlane_apply_two, psiS]
+    sphTubeS ℓ (fun z => -psiS v z / ℓ + β z) x = centred v x 2 / ℓ + β (SolidTorus.planeOf x) := by
+  simp only [sphTubeS, centred, SolidTorus.ofPlane_apply_two, psiS]
   ring
 
 theorem planeOf_centred (v : ℂ) (x : ModelCoordinates) :
-    planeOf (centred v x) = discV v (planeOf x) := by
-  rw [centred, planeOf_ofPlane]
+    SolidTorus.planeOf (centred v x) = discV v (SolidTorus.planeOf x) := by
+  rw [centred, SolidTorus.planeOf_ofPlane]
   rfl
 
 theorem disc_screwChart {v : ℂ} {θ s : ℝ} {x : ModelCoordinates}
-    (hx : 1 + conj v * planeOf x ≠ 0)
-    (hy : 1 - conj v * planeOf (screwDiffeomorph θ s (centred v x)) ≠ 0)
-    (hx' : 1 + conj v * planeOf (screwChart v θ s x) ≠ 0) :
-    discV v (planeOf (screwChart v θ s x)) = exp (θ * I) * discV v (planeOf x) := by
+    (hx : 1 + conj v * SolidTorus.planeOf x ≠ 0)
+    (hy : 1 - conj v * SolidTorus.planeOf (screwDiffeomorph θ s (centred v x)) ≠ 0)
+    (hx' : 1 + conj v * SolidTorus.planeOf (screwChart v θ s x) ≠ 0) :
+    discV v (SolidTorus.planeOf (screwChart v θ s x)) = exp (θ * I) * discV v (SolidTorus.planeOf x) := by
   rw [← planeOf_centred, ← planeOf_centred]
   exact (centred_screwChart hx hy hx').1
 
 theorem sphTube_screwChart {v μ : ℂ} {a b q : ℤ} {p : ℕ} (hp : 0 < p)
     (hbez : (p : ℤ) * b - a * q = 1) {ℓ : ℝ} (hℓ : ℓ ≠ 0) {n : ℤ}
     (hn : 2 * Real.pi = n * ℓ) {β : ℂ → ℝ} {x : ModelCoordinates}
-    (hx : 1 + conj v * planeOf x ≠ 0)
-    (hy : 1 - conj v * planeOf (screwDiffeomorph (-2 * Real.pi / p) (-ℓ * q / p)
+    (hx : 1 + conj v * SolidTorus.planeOf x ≠ 0)
+    (hy : 1 - conj v * SolidTorus.planeOf (screwDiffeomorph (-2 * Real.pi / p) (-ℓ * q / p)
       (centred v x)) ≠ 0)
-    (hx' : 1 + conj v * planeOf (screwChart v (-2 * Real.pi / p) (-ℓ * q / p) x) ≠ 0)
-    (hβ : β (planeOf (screwChart v (-2 * Real.pi / p) (-ℓ * q / p) x)) = β (planeOf x)) :
+    (hx' : 1 + conj v * SolidTorus.planeOf (screwChart v (-2 * Real.pi / p) (-ℓ * q / p) x) ≠ 0)
+    (hβ : β (SolidTorus.planeOf (screwChart v (-2 * Real.pi / p) (-ℓ * q / p) x)) = β (SolidTorus.planeOf x)) :
     sphTube v μ a p ℓ (fun z => -psiS v z / ℓ + β z)
         (screwChart v (-2 * Real.pi / p) (-ℓ * q / p) x) =
       sphTube v μ a p ℓ (fun z => -psiS v z / ℓ + β z) x := by
@@ -248,10 +247,10 @@ theorem sphTube_screwChart {v μ : ℂ} {a b q : ℤ} {p : ℕ} (hp : 0 < p)
       push_cast
       field_simp
       linarith
-    calc μ * ((eC (-1 / p) : ℂ) * discV v (planeOf x)) *
+    calc μ * ((eC (-1 / p) : ℂ) * discV v (SolidTorus.planeOf x)) *
           ((eC (a * sphTubeS ℓ (fun z => -psiS v z / ℓ + β z) x) : ℂ) *
             (eC (-(a * q) / p) : ℂ))
-        = μ * discV v (planeOf x) * (eC (a * sphTubeS ℓ (fun z => -psiS v z / ℓ + β z) x) : ℂ) *
+        = μ * discV v (SolidTorus.planeOf x) * (eC (a * sphTubeS ℓ (fun z => -psiS v z / ℓ + β z) x) : ℂ) *
             ((eC (-1 / p) * eC (-(a * q) / p) : Circle) : ℂ) := by
           push_cast
           ring
@@ -263,8 +262,8 @@ theorem sphTube_screwChart {v μ : ℂ} {a b q : ℤ} {p : ℕ} (hp : 0 < p)
       field_simp
     rw [e, eC_add, eC_int, mul_one]
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

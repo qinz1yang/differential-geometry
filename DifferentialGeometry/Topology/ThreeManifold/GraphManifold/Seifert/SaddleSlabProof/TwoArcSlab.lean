@@ -130,7 +130,7 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof
 
 section TwoArc
 
@@ -547,4 +547,4 @@ theorem exists_levelMatching_connected (D : GradientLikeStrip I f a b {p})
     exact contMDiffWithinAt_branch D' hf' hrm' hreg' hι k.symm hinv' hab₀' hrc'
       (fun z _ => rfl) hx hz
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof

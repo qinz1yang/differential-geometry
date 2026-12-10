@@ -12,7 +12,7 @@ set_option autoImplicit false
 open Set Metric MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
@@ -98,4 +98,4 @@ theorem exists_finite_scale_cover_with_multiplicity [CompactSpace X]
     (K := univ) (E := E) isCompact_univ (subset_univ E) hρ hρpos hΔ hC hb hselection hoverlap
     hpos hfinite hcomparison
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

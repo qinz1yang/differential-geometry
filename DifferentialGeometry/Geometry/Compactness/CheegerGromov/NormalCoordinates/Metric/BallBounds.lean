@@ -11,13 +11,13 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
-open Bundle Set Filter
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
+open _root_.Bundle Set Filter
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
   (metricCoerciveConst le_metricCoerciveConst metricCoerciveConst_le)
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -34,7 +34,7 @@ private local instance seqBallBoundsFormNormedSpace :
   ContinuousLinearMap.toNormedSpace
 
 structure SeqBallNormalCoordMetricBounds
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) where
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) where
   metricC : Nat -> Nat -> Real
   metricC_nonneg : forall n p : Nat, 0 <= metricC n p
   radius : forall k : Nat, (X.obj k).M -> Real
@@ -58,7 +58,7 @@ namespace SeqBallNormalCoordMetricBounds
 
 omit [NeZero (Module.finrank Real E)] in
 def subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallNormalCoordMetricBounds (I := I) X) (f : Nat -> Nat)
     (hf : forall j : Nat, j <= f j) :
     SeqBallNormalCoordMetricBounds (I := I) (X.subseq f) where
@@ -77,7 +77,7 @@ def subseq
 
 omit [NeZero (Module.finrank Real E)] in
 def ofNormalCoordMetricBounds
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : NormalCoordMetricBounds (I := I) X) :
     SeqBallNormalCoordMetricBounds (I := I) X where
   metricC := fun _ p => h.metricC p
@@ -92,7 +92,7 @@ def ofNormalCoordMetricBounds
 
 omit [NeZero (Module.finrank Real E)] in
 theorem metric_deriv_basepoint
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallNormalCoordMetricBounds (I := I) X)
     {n p j : Nat} (hnj : n + p <= j) :
     (letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -109,7 +109,7 @@ theorem metric_deriv_basepoint
 
 omit [NeZero (Module.finrank Real E)] in
 theorem c2RadiusNormalBallChart_metricDerivBound
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallNormalCoordMetricBounds (I := I) X)
     {n p j : Nat} (hnj : n + p <= j) {x : (X.obj j).M}
     (hx : (letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -129,11 +129,11 @@ theorem c2RadiusNormalBallChart_metricDerivBound
   let : T2Space (TangentBundle I (X.obj j).M) := (X.obj j).t2TangentBundle
   have h0 := h.metric_deriv n p j hnj x hx
   simpa only [NormalCoordMetricDerivBound,
-    Geometry.Riemannian.NormalCoordinates.NormalBallChart.MetricDerivBound,
+    DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart.MetricDerivBound,
     c2_radius_normal_ball_chart_metric] using h0
 
 theorem half_le_metricCoerciveConst
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallNormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) :
     (letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -155,7 +155,7 @@ theorem half_le_metricCoerciveConst
   exact (h.metric_equiv k x 0 h0 v).1
 
 theorem half_le_metric_inner
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallNormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) :
     (letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -176,7 +176,7 @@ theorem half_le_metric_inner
 
 omit [NeZero (Module.finrank Real E)] in
 theorem fderiv_apply_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallNormalCoordMetricBounds (I := I) X)
     {n j : Nat} (hnj : n + 1 <= j) {x : (X.obj j).M}
     (hx : (letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -207,7 +207,7 @@ theorem fderiv_apply_le
 
 omit [NeZero (Module.finrank Real E)] in
 theorem koszul_vec_norm_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallNormalCoordMetricBounds (I := I) X)
     {n j : Nat} (hnj : n + 1 <= j) {x : (X.obj j).M}
     (hx : (letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -216,10 +216,10 @@ theorem koszul_vec_norm_le
       riemannianEDistOf (I := I) (X.obj j).metric (X.obj j).basepoint x <=
         ENNReal.ofReal (n : Real)))
     {z : E} (hz : z ∈ Metric.ball (0 : E) (h.radius j x)) (v w : E) :
-    ‖MetricKoszul.koszulVec ((h.metric_equiv j x).coercive hz)
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv j x).coercive hz)
         (fderiv Real (normalCoordMetric (I := I) (X.obj j) x) z) v w‖ ≤
       3 * h.metricC n 1 * ‖v‖ * ‖w‖ := by
-  have hraw := MetricKoszul.koszul_vec_norm_le
+  have hraw := Geodesic.Equation.koszul_vec_norm_le
     ((h.metric_equiv j x).coercive hz)
     (c := (1 / 2 : Real)) (by norm_num)
     (fun u ↦ by simpa [pow_two, mul_assoc] using (h.metric_equiv j x z hz u).1)
@@ -233,7 +233,7 @@ theorem koszul_vec_norm_le
 end SeqBallNormalCoordMetricBounds
 
 structure SeqBallFramedCoordMetricBounds
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) where
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) where
   A : Real
   A_pos : 0 < A
   metricC : Nat -> Nat -> Real
@@ -265,7 +265,7 @@ namespace SeqBallFramedCoordMetricBounds
 
 omit [NeZero (Module.finrank Real E)] in
 def subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallFramedCoordMetricBounds (I := I) X) (f : Nat -> Nat)
     (hf : forall j : Nat, j <= f j) :
     SeqBallFramedCoordMetricBounds (I := I) (X.subseq f) where
@@ -287,7 +287,7 @@ def subseq
 
 omit [NeZero (Module.finrank Real E)] in
 def ofFramedCoordMetricBounds
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : FramedCoordMetricBounds (I := I) X) :
     SeqBallFramedCoordMetricBounds (I := I) X where
   A := h.A
@@ -309,7 +309,7 @@ def ofFramedCoordMetricBounds
 
 omit [NeZero (Module.finrank Real E)] in
 theorem metric_deriv_basepoint
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallFramedCoordMetricBounds (I := I) X)
     {n p j : Nat} (hnj : n + p <= j) :
     (letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -325,7 +325,7 @@ theorem metric_deriv_basepoint
   simp
 
 theorem framedNormalBallChart_metricDerivBound
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallFramedCoordMetricBounds (I := I) X)
     {n p j : Nat} (hnj : n + p <= j) {x : (X.obj j).M}
     (hx : (letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -350,5 +350,5 @@ theorem framedNormalBallChart_metricDerivBound
 
 end SeqBallFramedCoordMetricBounds
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric

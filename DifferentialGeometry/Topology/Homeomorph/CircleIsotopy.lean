@@ -40,7 +40,7 @@ theorem exists_isotopy_circle_of_hasIncreasingCircleLift (ψ : loopCircle ≃ₜ
     by_cases ht : (t : ℝ) = 1
     · exact ⟨F, fun x => by simp [u, ht]⟩
     have ht1 : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 ht
-    obtain ⟨G, _, hG, _⟩ := Analysis.exists_homeomorph_affinePeriodic_of_lowerSlope
+    obtain ⟨G, _, hG, _⟩ := DifferentialGeometry.Topology.Homeomorph.exists_homeomorph_affinePeriodic_of_lowerSlope
       (huc t) (hup t) (sub_pos.mpr ht1) (by
         intro x y hxy
         have h := mul_nonneg t.property.1 (sub_nonneg.mpr (hFm.monotone hxy))

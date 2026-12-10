@@ -22,9 +22,9 @@ omit [SigmaCompactSpace M] in
 theorem metricScalarAt_transContinuousLinearEquiv
     (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) (x : M) :
     metricScalarAt (g.transContinuousLinearEquiv e) x = metricScalarAt g x := by
-  change metricScalarAt (Diffeomorph.pullbackMetricCross g
+  change metricScalarAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
     (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm) x = _
-  rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
   exact metricScalarAt_localPull g
     (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm
     (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm.isLocalDiffeomorph x

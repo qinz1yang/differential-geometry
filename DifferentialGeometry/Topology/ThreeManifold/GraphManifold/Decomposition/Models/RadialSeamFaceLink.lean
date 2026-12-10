@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 section
 attribute [local instance] Classical.propDecidable
 
@@ -27,17 +27,17 @@ theorem radial_cusp_faces_ne : cuspModelFace false ≠ cuspModelFace true := by
   change cliffordHeight (cuspEnd false (1, 1)).val = 0 at hh
   linarith
 
-theorem radial_slim_faces_ne : slimModelFace false ≠ slimModelFace true := by
+theorem radial_slim_faces_ne : RadialTorusSlimCores.slimModelFace false ≠ RadialTorusSlimCores.slimModelFace true := by
   intro he
-  have hv : range (slimEnd false) = range (slimEnd true) := congrArg Subtype.val he
-  have hp : slimEnd false (1, 1) ∈ range (slimEnd true) := hv ▸ mem_range_self (1, 1)
-  rw [slimEnd_range true] at hp
-  change cliffordHeight (slimEnd false (1, 1)).val = -(1 / 2 : ℝ) at hp
-  have hh := slimEnd_height false (1, 1)
-  change cliffordHeight (slimEnd false (1, 1)).val = -(1 / 4 : ℝ) at hh
+  have hv : range (RadialTorusSlimCores.slimEnd false) = range (RadialTorusSlimCores.slimEnd true) := congrArg Subtype.val he
+  have hp : RadialTorusSlimCores.slimEnd false (1, 1) ∈ range (RadialTorusSlimCores.slimEnd true) := hv ▸ mem_range_self (1, 1)
+  rw [RadialTorusSlimCores.slimEnd_range true] at hp
+  change cliffordHeight (RadialTorusSlimCores.slimEnd false (1, 1)).val = -(1 / 2 : ℝ) at hp
+  have hh := RadialTorusSlimCores.slimEnd_height false (1, 1)
+  change cliffordHeight (RadialTorusSlimCores.slimEnd false (1, 1)).val = -(1 / 4 : ℝ) at hh
   linarith
 
-def radialCuspModelEquiv : Bool ≃ ModelBoundaryFace cuspPiece where
+def radialCuspModelEquiv : Bool ≃ ModelBoundaryFace RadialTorusCusp.cuspPiece where
   toFun := cuspModelFace
   invFun F := if F = cuspModelFace false then false else true
   left_inv b := by
@@ -51,15 +51,15 @@ def radialCuspModelEquiv : Bool ≃ ModelBoundaryFace cuspPiece where
     · subst F
       simp [Ne.symm radial_cusp_faces_ne]
 
-def radialSlimModelEquiv : Bool ≃ ModelBoundaryFace slimPiece where
-  toFun := slimModelFace
-  invFun F := if F = slimModelFace false then false else true
+def radialSlimModelEquiv : Bool ≃ ModelBoundaryFace RadialTorusSlim.slimPiece where
+  toFun := RadialTorusSlimCores.slimModelFace
+  invFun F := if F = RadialTorusSlimCores.slimModelFace false then false else true
   left_inv b := by
     cases b
     · simp
     · simp [Ne.symm radial_slim_faces_ne]
   right_inv F := by
-    rcases slimModelFace_cases F with h | h
+    rcases RadialTorusSlimCores.slimModelFace_cases F with h | h
     · subst F
       simp
     · subst F
@@ -103,14 +103,14 @@ def radialModelFacePair : (Fin 2 × Bool) ≃
     · change @Sigma.mk (Fin 2) (fun v => ModelBoundaryFace (radialVertices.vertex v).piece)
         0 (radialCuspModelEquiv (radialCuspModelEquiv.symm F)) =
         @Sigma.mk (Fin 2) (fun v => ModelBoundaryFace (radialVertices.vertex v).piece) 0 F
-      have he := radialCuspModelEquiv.apply_symm_apply (show ModelBoundaryFace cuspPiece from F)
-      exact congrArg (fun m : ModelBoundaryFace cuspPiece =>
+      have he := radialCuspModelEquiv.apply_symm_apply (show ModelBoundaryFace RadialTorusCusp.cuspPiece from F)
+      exact congrArg (fun m : ModelBoundaryFace RadialTorusCusp.cuspPiece =>
         @Sigma.mk (Fin 2) (fun v => ModelBoundaryFace (radialVertices.vertex v).piece) 0 m) he
     · change @Sigma.mk (Fin 2) (fun v => ModelBoundaryFace (radialVertices.vertex v).piece)
         1 (radialSlimModelEquiv (radialSlimModelEquiv.symm F)) =
         @Sigma.mk (Fin 2) (fun v => ModelBoundaryFace (radialVertices.vertex v).piece) 1 F
-      have he := radialSlimModelEquiv.apply_symm_apply (show ModelBoundaryFace slimPiece from F)
-      exact congrArg (fun m : ModelBoundaryFace slimPiece =>
+      have he := radialSlimModelEquiv.apply_symm_apply (show ModelBoundaryFace RadialTorusSlim.slimPiece from F)
+      exact congrArg (fun m : ModelBoundaryFace RadialTorusSlim.slimPiece =>
         @Sigma.mk (Fin 2) (fun v => ModelBoundaryFace (radialVertices.vertex v).piece) 1 m) he
 
 def radialFaceIndex : Fin 4 ≃
@@ -120,17 +120,17 @@ def radialFaceIndex : Fin 4 ≃
 theorem radialFaceIndex_owner (f : Fin 4) : (radialFaceIndex f).1 = radialFaceOwner f := by
   fin_cases f <;> rfl
 
-theorem radialCusp_model_image (b : Bool) : cuspPiece.map '' (cuspModelFace b).val =
+theorem radialCusp_model_image (b : Bool) : RadialTorusCusp.cuspPiece.map '' (cuspModelFace b).val =
     {p | height p = if b then -(1 / 4 : ℝ) else 0} := by
-  change cuspToCarrier '' range (cuspEnd b) = _
+  change RadialTorusCusp.cuspToCarrier '' range (cuspEnd b) = _
   rw [← range_comp]
-  exact cuspEnd_map_range b
+  exact RadialTorusCores.cuspEnd_map_range b
 
-theorem radialSlim_model_image (b : Bool) : slimPiece.map '' (slimModelFace b).val =
+theorem radialSlim_model_image (b : Bool) : RadialTorusSlim.slimPiece.map '' (RadialTorusSlimCores.slimModelFace b).val =
     {p | height p = if b then -(1 / 2 : ℝ) else -(1 / 4 : ℝ)} := by
-  change slimToCarrier '' range (slimEnd b) = _
+  change RadialTorusSlim.slimToCarrier '' range (RadialTorusSlimCores.slimEnd b) = _
   rw [← range_comp]
-  exact slimEnd_map_range b
+  exact RadialTorusSlimCores.slimEnd_map_range b
 
 theorem radialFaceIndex_image (f : Fin 4) : radialFaceSet f =
     (radialVertices.vertex (radialFaceIndex f).1).piece.map '' (radialFaceIndex f).2.val := by
@@ -164,7 +164,7 @@ def radialTorusFace (b : Bool) : ModelBoundaryFace (radialVertices.vertex
     (sideCopy b)).piece := by
   cases b
   · exact cuspModelFace true
-  · exact slimModelFace false
+  · exact RadialTorusSlimCores.slimModelFace false
 
 def radialTorusParam (b : Bool) : Torus →
     (radialVertices.vertex (sideCopy b)).piece.Piece := by
@@ -192,7 +192,7 @@ def radialSeamFaceLink : SeamFacesLink radialRows radialVertices radialVertexLin
   torus_slim c := radialSharedCollar_zero.trans (radial_shared_level _).symm
   torus_neighbour c := by
     change range (fun t : Torus => radialSharedCollar (t, 0)) =
-      cuspPiece.map '' (cuspModelFace true).val
+      RadialTorusCusp.cuspPiece.map '' (cuspModelFace true).val
     exact radialSharedCollar_zero.trans (radialCusp_model_image true).symm
   torus_owner c := ⟨true, rfl, rfl⟩
   torusSideFace _ b := radialTorusFace b
@@ -266,4 +266,4 @@ def radialSeamFaceLink : SeamFacesLink radialRows radialVertices radialVertexLin
       subst f
       rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

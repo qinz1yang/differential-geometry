@@ -24,7 +24,7 @@ local instance ballSmoothCapBallApp : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) 
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 theorem SphereCutCapped.exists_capUnion_sphere {W : CompactCarrier.{u}} {S : SphereSeam W}
-    {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E) (P : PieceEmbedding W) (j : Fin 2)
+    {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (X : SphereCutCapped W S E) (P : PieceEmbedding W) (j : Fin 2)
     (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
     (e : P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
@@ -38,14 +38,14 @@ theorem SphereCutCapped.exists_capUnion_sphere {W : CompactCarrier.{u}} {S : Sph
     X.nonempty_capUnion_sphereDiffeomorph P j hside e hbd hhalf⟩
 
 theorem DecompositionCertificate.nonempty_rawGraphPresentation_component_of_ball
-    {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+    {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
     (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (b : Bool)
     (hk : (D.vertex (D.sphereSide c b)).IsBall) (DQ : X.Q.Components) :
-    Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ
       (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b))))) := by
   obtain ⟨φ⟩ := D.componentCarrier_sphere_of_ball c X b hk DQ
   have := standardThreeSphereLift.{u}.connected
-  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph
+  exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph
     standardThreeSphereLiftRawGraphPresentation
     (standardThreeSphereLiftDiffeomorph.{u}.symm.trans φ.symm)
 

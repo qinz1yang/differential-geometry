@@ -10,7 +10,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -139,6 +139,6 @@ theorem localGood.of_isCompact_euclideanSpace (hn : 1 ≤ n) {A : Set (Euclidean
         (compl_mapsTo hxa) (compl_mapsTo hx), hβD, map_zero]
     rw [hβ, map_zero]
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

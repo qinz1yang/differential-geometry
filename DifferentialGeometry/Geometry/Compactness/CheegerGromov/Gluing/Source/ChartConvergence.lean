@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -14,23 +12,23 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source
 
-open Filter Set Bundle _root_.Manifold
+
+open Filter Set _root_.Bundle _root_.Manifold
 open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E]
   [NormedSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] [T3Space M]
@@ -209,15 +207,15 @@ theorem chart_points_converge_on_source_compact
 omit [Module.Finite ℝ E] in
 theorem closedBall_subset_normalChartAt_source_of_radius
     [FiniteDimensional Real E]
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (P : ProperMetricOn (I := I) Y) {c : Y.M} {R : Real}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (P : CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) Y) {c : Y.M} {R : Real}
     (hR :
       letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space Y.M := Y.t2
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      R < metricCoerciveExpRadius (I := I) Y.metric c) :
+      R < GaussLemma.metricCoerciveExpRadius (I := I) Y.metric c) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -241,7 +239,7 @@ theorem closedBall_subset_normalChartAt_source_of_radius
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner x v v)) := by
     intro x v
     exact
-      DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) Y.metric x v
   intro y hy
   have hed :
@@ -255,23 +253,23 @@ theorem closedBall_subset_normalChartAt_source_of_radius
   have hdist_le : dist c y ≤ R := by
     have hdist := (Metric.mem_closedBall.mp hy)
     simpa [dist_comm] using hdist
-  have hsmall : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) Y.metric c := by
+  have hsmall : (riemannianEDist I c y).toReal < GaussLemma.metricCoerciveExpRadius (I := I) Y.metric c := by
     rw [hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c y)]
     exact lt_of_le_of_lt hdist_le hR
-  exact mem_normalChartAt_source_of_dist_engine (I := I) Y.metric c hEnorm hfin hsmall
+  exact GaussLemma.mem_normalChartAt_source_of_dist_engine (I := I) Y.metric c hEnorm hfin hsmall
 
 omit [Module.Finite ℝ E] in
 theorem properBallNormal
     [FiniteDimensional Real E]
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (P : ProperMetricOn (I := I) Y) {c y : Y.M} {R : Real}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (P : CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) Y) {c y : Y.M} {R : Real}
     (hR :
       letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space Y.M := Y.t2
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      R < metricCoerciveExpRadius (I := I) Y.metric c)
+      R < GaussLemma.metricCoerciveExpRadius (I := I) Y.metric c)
     (hy : letI : MetricSpace Y.M := P.ms; y ∈ Metric.ball c R) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -298,7 +296,7 @@ theorem properBallNormal
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner x w w)) := by
     intro x w
     exact
-      DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) Y.metric x w
   have hed : riemannianEDist I c y = ENNReal.ofReal (dist c y) := by
     change (letI : EMetricSpace Y.M := Y.emetricSpace; edist c y) = _
@@ -309,11 +307,11 @@ theorem properBallNormal
   have hdist_lt : dist c y < R := by
     simpa only [Metric.mem_ball, dist_comm] using hy
   have hsmall : (riemannianEDist I c y).toReal <
-      metricCoerciveExpRadius (I := I) Y.metric c := by
+      GaussLemma.metricCoerciveExpRadius (I := I) Y.metric c := by
     rw [hed, ENNReal.toReal_ofReal dist_nonneg]
     exact hdist_lt.trans hR
   obtain ⟨v, hvtgt, hvdom, hvlen, hyeq⟩ :=
-    metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
+    GaussLemma.metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
   refine ⟨v, hvtgt, hvdom, ?_, hyeq⟩
   calc
     Real.sqrt (Y.metric.inner c v v) = (riemannianEDist I c y).toReal := hvlen
@@ -322,15 +320,15 @@ theorem properBallNormal
 omit [Module.Finite ℝ E] in
 theorem properExpDist
     [FiniteDimensional Real E]
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (P : ProperMetricOn (I := I) Y) (c : Y.M) {v : E}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (P : CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) Y) (c : Y.M) {v : E}
     (hv :
       letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space Y.M := Y.t2
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      Real.sqrt (Y.metric.inner c v v) < metricCoerciveExpRadius (I := I) Y.metric c) :
+      Real.sqrt (Y.metric.inner c v v) < GaussLemma.metricCoerciveExpRadius (I := I) Y.metric c) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -353,9 +351,9 @@ theorem properExpDist
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner x w w)) := by
     intro x w
     exact
-      DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) Y.metric x w
-  have hed := edist_exp_eq_radius (I := I) Y.metric c hEnorm hv
+  have hed := GaussLemma.edist_exp_eq_radius (I := I) Y.metric c hEnorm hv
   have hdist :
       riemannianEDist I c
           (expMap (I := I) Y.metric c (show TangentSpace I c from v)) =
@@ -373,5 +371,5 @@ theorem properExpDist
     exact hed
   exact (ENNReal.ofReal_eq_ofReal_iff dist_nonneg (Real.sqrt_nonneg _)).mp hofReal
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source

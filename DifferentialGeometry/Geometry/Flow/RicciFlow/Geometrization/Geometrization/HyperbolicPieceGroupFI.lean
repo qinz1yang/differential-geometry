@@ -12,19 +12,19 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold Set Topology
+open Set Topology
 open DifferentialGeometry.Topology (componentCarrier TorusDecomposition)
 open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (i : Fin G.components.count)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 
 theorem isPrime_of_forall_hyperbolic (M : ConnectedClosedOrientedManifold.{u} 3)
     (D : TorusDecomposition M)
@@ -38,11 +38,11 @@ theorem isPrime_of_forall_hyperbolic (M : ConnectedClosedOrientedManifold.{u} 3)
         g.model = .hyperbolic) : IsPrime M := by
   by_cases h : D.boundary.count = 0
   · obtain ⟨g, hg⟩ := hyperbolic ⟨0, D.components.count_pos⟩
-    exact isPrime_of_zeroCut_hyperbolic M D h _ g hg
+    exact Thurston.isPrime_of_zeroCut_hyperbolic M D h _ g hg
   · obtain ⟨δ, hδ, hδ1, hdisj⟩ := D.exists_width
     let P := D.decompositionPresentationOfWidth hδ hδ1 hdisj
     have hvert : ∀ i (x : P.presentation.components.piece i),
-        DifferentialGeometry.Topology.ThreeManifold.Seifert.IndecomposableNoncyclic
+        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.IndecomposableNoncyclic
           (FundamentalGroup (P.presentation.components.piece i) x) := fun i x =>
       indecomposableNoncyclic_of_hyperbolic_component M D hinj (Nat.pos_of_ne_zero h) i
         (hyperbolic i).choose (hyperbolic i).choose_spec x
@@ -65,4 +65,4 @@ theorem exists_prime_geometric_decomposition_of_forall_hyperbolic_incompressible
   exists_prime_geometric_decomposition_of_forall_hyperbolic M D hinj hyperbolic fun _ =>
     isPrime_of_forall_hyperbolic M D hinj hyperbolic
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

@@ -6,7 +6,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Curvature
 

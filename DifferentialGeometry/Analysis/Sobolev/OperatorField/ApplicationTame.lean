@@ -6,20 +6,18 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 
 public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -46,17 +44,17 @@ private theorem grad_iteratedCovGrad2_norm
           (iteratedCovGrad (I := I) g 0 s 2 U)),
       ← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
         (I := I) (M := M) g (iteratedCovGrad (I := I) g 0 s 3 U),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
         (I := I) (M := M) g ((s + 2) + 1)
         (iteratedCovGrad (I := I) g 0 (s + 2) 1
           (iteratedCovGrad (I := I) g 0 s 2 U)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
         (I := I) (M := M) g (s + 3)
         (iteratedCovGrad (I := I) g 0 s 3 U)]
     refine MeasureTheory.integral_congr_ae
       (Filter.Eventually.of_forall (fun x => ?_))
     simpa only [Nat.add_assoc, Nat.reduceAdd] using
-      riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g 0 s 2 1 U x
+      Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g 0 s 2 1 U x
   nlinarith [norm_nonneg
     (iteratedCovGrad (I := I) g 0 (s + 2) 1
       (iteratedCovGrad (I := I) g 0 s 2 U)),
@@ -78,7 +76,7 @@ private theorem grad_l2_aux
           ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
         (∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤ B ^ 2 →
-        ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
+        ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
             (covGrad (I := I) (M := M) g (s + 2) c Φ)
             (covGrad (I := I) (M := M) g 0 (s + 1) V)‖ ≤
           C * A * B := by
@@ -98,11 +96,11 @@ private theorem grad_l2_aux
   obtain ⟨hgrid_int, hgrid_bound⟩ :=
     hgrid Φ V A B hA hB hΦsup hVsup
   have hgrid_int' : MeasureTheory.Integrable grid
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) g) := by
     simpa [grid] using hgrid_int
   have hgrid_bound' :
-      (∫ x, grid x ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+      (∫ x, grid x ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
         (I := I) (M := M) g)) ≤
         Cg * (B ^ 2 * ∑ i ∈ Finset.range 3,
               ‖iteratedCovGrad (I := I) g (s + 2) c i Φ‖ ^ 2 +
@@ -144,7 +142,7 @@ private theorem grad_l2_aux
       (mul_le_mul_of_nonneg_left hinner (hf 1)).trans houter
     simpa [grid, f, q, iteratedCovGrad_succ] using hpick
   let Z : SmoothCcTensor g 0 (c + 1) :=
-    operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
       (covGrad (I := I) (M := M) g (s + 2) c Φ)
       (covGrad (I := I) (M := M) g 0 (s + 1) V)
   have hpt : ∀ x : M,
@@ -152,9 +150,9 @@ private theorem grad_l2_aux
           (Z.toSection x) ≤ grid x := by
     intro x
     dsimp [Z]
-    exact (riemannianFiberNormSq_compRS_le_mul
+    exact (DifferentialGeometry.Geometry.Connection.OperatorField.riemannianFiberNormSq_compRS_le_mul
       (I := I) (M := M) g 0 (s + 2) (c + 1) x _ _).trans (hcross x)
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g 0 (c + 1) Z grid hgrid_int' hpt
   have hleft :
       B ^ 2 * (∑ i ∈ Finset.range 3,
@@ -169,7 +167,7 @@ private theorem grad_l2_aux
   have hsq' : ‖Z‖ ^ 2 ≤ 2 * Cg * A ^ 2 * B ^ 2 := by
     calc
       ‖Z‖ ^ 2 ≤ ∫ x, grid x
-          ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+          ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
             (I := I) (M := M) g) := hsq
       _ ≤ Cg * (B ^ 2 * ∑ i ∈ Finset.range 3,
               ‖iteratedCovGrad (I := I) g (s + 2) c i Φ‖ ^ 2 +
@@ -197,13 +195,13 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h2_h3
               (Φ.toSection x) ≤ A ^ 2) →
         (∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
-        ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ)
-            (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ
               (iteratedCovGrad (I := I) g 0 s 2 U))‖ ≤
-          C * A * ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
+          C * A * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
   classical
-  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 3
+  obtain ⟨Csp, hCsp, hsp⟩ := TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
+  obtain ⟨Cin, hCin, hin⟩ := TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 3
   obtain ⟨Cgr, hCgr, hgr⟩ := hs3_grad_low2 (I := I) (M := M) hDim g s
   obtain ⟨Ccr, hCcr, hcr⟩ := grad_l2_aux (I := I) (M := M) g s c
   let d : ℝ := Module.finrank ℝ E
@@ -213,13 +211,13 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h2_h3
     dsimp [K, sd, d]
     positivity, ?_⟩
   intro Φ U A hA hΦsup hΦjet
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖
+  let N : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖
   let V : SmoothCcTensor g 0 (s + 1) :=
     covGrad (I := I) (M := M) g 0 s U
   let W : SmoothCcTensor g 0 (s + 2) :=
     iteratedCovGrad (I := I) g 0 s 2 U
   let Y : SmoothCcTensor g 0 c :=
-    operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W
   have hN : 0 ≤ N := norm_nonneg _
   have hJ :
       ∑ j ∈ Finset.range 4,
@@ -250,7 +248,7 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h2_h3
           (Cgr * N) ^ 2 := by
     simpa [V, N] using (hgr U).2
   have hcross :
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
+      ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
           (covGrad (I := I) (M := M) g (s + 2) c Φ) W‖ ≤
         Ccr * A * (Cgr * N) := by
     have hc := hcr Φ V A (Cgr * N) hA (mul_nonneg hCgr hN)
@@ -259,7 +257,7 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h2_h3
   have hslotSup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g
           ((s + 2) + 1) (c + 1) x
-          ((slotExtend (I := I) (M := M) g (s + 2) c Φ).toSection x) ≤
+          ((DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 2) c Φ).toSection x) ≤
         (sd * A) ^ 2 := by
     intro x
     rw [riemannianFiberNormSq_slotExtend_eq (I := I) (M := M) g (s + 2) c Φ x]
@@ -276,17 +274,17 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h2_h3
       (I := I) (M := M) g (s + 2) c Φ W A hA hΦsup
     dsimp [Y]
     calc
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ≤ A * ‖W‖ := h0
+      ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ≤ A * ‖W‖ := h0
       _ ≤ A * (Cin * N) := mul_le_mul_of_nonneg_left hW0 hA
       _ = Cin * A * N := by ring
   have hslot :
-      ‖operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g (s + 2) c Φ)
+      ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 2) c Φ)
           (covGrad (I := I) (M := M) g 0 (s + 2) W)‖ ≤
         sd * Cin * A * N := by
     have hs := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-      (slotExtend (I := I) (M := M) g (s + 2) c Φ)
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 2) c Φ)
       (covGrad (I := I) (M := M) g 0 (s + 2) W)
       (sd * A) (mul_nonneg (Real.sqrt_nonneg _) hA) hslotSup
     calc
@@ -300,36 +298,36 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h2_h3
       ‖covGrad (I := I) (M := M) g 0 c Y‖ ≤
         (Ccr * Cgr + sd * Cin) * A * N := by
     rw [show covGrad (I := I) (M := M) g 0 c Y =
-        operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
+        DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
             (covGrad (I := I) (M := M) g (s + 2) c Φ) W +
-          operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g (s + 2) c Φ)
+          DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 2) c Φ)
             (covGrad (I := I) (M := M) g 0 (s + 2) W) by
       dsimp [Y]
-      exact covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 2) c Φ W]
+      exact DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 2) c Φ W]
     calc
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
+      ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
             (covGrad (I := I) (M := M) g (s + 2) c Φ) W +
-          operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g (s + 2) c Φ)
+          DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 2) c Φ)
             (covGrad (I := I) (M := M) g 0 (s + 2) W)‖
-          ≤ ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
+          ≤ ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
               (covGrad (I := I) (M := M) g (s + 2) c Φ) W‖ +
-            ‖operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-              (slotExtend (I := I) (M := M) g (s + 2) c Φ)
+            ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (s + 2) c Φ)
               (covGrad (I := I) (M := M) g 0 (s + 2) W)‖ := norm_add_le _ _
       _ ≤ Ccr * A * (Cgr * N) + sd * Cin * A * N :=
         add_le_add hcross hslot
       _ = (Ccr * Cgr + sd * Cin) * A * N := by ring
   have hspec :
-      ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖ ≤
         Csp * (‖Y‖ + ‖covGrad (I := I) (M := M) g 0 c Y‖) := by
     rw [← show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num]
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero] using hsp Y
-  change ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖ ≤ _
+  change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖ ≤ _
   calc
-    ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖
         ≤ Csp * (‖Y‖ + ‖covGrad (I := I) (M := M) g 0 c Y‖) := hspec
     _ ≤ Csp * ((Cin + (Ccr * Cgr + sd * Cin)) * A * N) :=
       mul_le_mul_of_nonneg_left (by
@@ -354,14 +352,14 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h3_h1
         (∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g (s + 2) (c + 1) x
               ((covGrad (I := I) (M := M) g (s + 2) c Φ).toSection x) ≤ B1 ^ 2) →
-        ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ)
-            (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ
               (iteratedCovGrad (I := I) g 0 s 2 U))‖ ≤
           C * (B0 + B1) *
-            ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
   classical
-  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 3
+  obtain ⟨Csp, hCsp, hsp⟩ := TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
+  obtain ⟨Cin, hCin, hin⟩ := TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 3
   let G0 : ℝ := diagonalGridGrowthFactor (E := E) 0
   let G1 : ℝ := diagonalGridGrowthFactor (E := E) 1
   let C0 : ℝ := Real.sqrt G0
@@ -374,7 +372,7 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h3_h1
   let W : SmoothCcTensor g 0 (s + 2) :=
     iteratedCovGrad (I := I) g 0 s 2 U
   let A : SmoothCcTensor g 0 c :=
-    operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W
   have hB : 0 ≤ B := by dsimp [B]; linarith
   have hB0sq : B0 ^ 2 ≤ B ^ 2 := by
     apply pow_le_pow_left₀ hB0 _ 2
@@ -424,12 +422,12 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h3_h1
     iteratedCovGrad_succ] at hsq0raw hsq1raw
   dsimp [K] at hsq0raw hsq1raw
   have hsq0raw' :
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ^ 2 ≤
+      ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ^ 2 ≤
         diagonalGridGrowthFactor (E := E) 0 * (B ^ 2 * ‖W‖ ^ 2) := by
     simpa only [zero_add] using hsq0raw
   have hsq1raw' :
       ‖covGrad (I := I) (M := M) g 0 c
-          (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2 ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2 ≤
         diagonalGridGrowthFactor (E := E) 1 *
           (B ^ 2 * (‖W‖ ^ 2 +
             ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ ^ 2) +
@@ -438,7 +436,7 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h3_h1
   have hsq0 : ‖A‖ ^ 2 ≤ G0 * B ^ 2 * J ^ 2 := by
     dsimp [A]
     calc
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ^ 2
+      ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ^ 2
           ≤ diagonalGridGrowthFactor (E := E) 0 * (B ^ 2 * ‖W‖ ^ 2) := hsq0raw'
       _ ≤ diagonalGridGrowthFactor (E := E) 0 * (B ^ 2 * J ^ 2) :=
         mul_le_mul_of_nonneg_left
@@ -454,10 +452,10 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h3_h1
       (norm_nonneg (covGrad (I := I) (M := M) g 0 (s + 2) W)) hW1' 2
     dsimp [A]
     change ‖covGrad (I := I) (M := M) g 0 c
-        (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2 ≤ _
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2 ≤ _
     calc
       ‖covGrad (I := I) (M := M) g 0 c
-          (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2
           ≤ diagonalGridGrowthFactor (E := E) 1 *
               (B ^ 2 * (‖W‖ ^ 2 +
                 ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ ^ 2) +
@@ -481,13 +479,13 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h3_h1
         (operatorFieldApplicationGdiag_nonneg (E := E) 1))]
     simpa [C1, G1, mul_assoc] using hsq1
   have hspA :
-      ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤
         Csp * (‖A‖ + ‖iteratedCovGrad (I := I) g 0 c 1 A‖) := by
     rw [← show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num]
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ] using hsp A
   have hAJ :
-      ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤
         Csp * ((C0 + C1) * B * J) := by
     refine le_trans hspA (mul_le_mul_of_nonneg_left ?_ hCsp)
     calc
@@ -495,20 +493,20 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h3_h1
           ≤ C0 * B * J + C1 * B * J := add_le_add hA0 hA1
       _ = (C0 + C1) * B * J := by ring
   have hJU : J ≤ Cin *
-      ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
     simpa [J] using hin U
-  change ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤ _
+  change ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤ _
   calc
-    ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖
         ≤ Csp * ((C0 + C1) * B * J) := hAJ
     _ ≤ Csp * ((C0 + C1) * B *
-          (Cin * ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖)) :=
+          (Cin * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖)) :=
       mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left hJU
           (mul_nonneg (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) hB))
         hCsp
     _ = (Csp * (C0 + C1) * Cin) * (B0 + B1) *
-          ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
       dsimp [B]
       ring
 

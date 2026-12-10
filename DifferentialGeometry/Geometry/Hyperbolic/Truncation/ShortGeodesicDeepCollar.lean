@@ -242,7 +242,7 @@ theorem collar_zero_isBoundaryPoint (i : Fin T.count) (t : Torus) :
   rw [this, lam_eq hb1]
   ring
 
-def deepBoundary : BoundaryTori (deepCarrier T hclosed hb) T.count where
+def deepBoundary : Geometrization.GraphPresentation.BoundaryTori (deepCarrier T hclosed hb) T.count where
   collar := deepCollar T hclosed hb
   source_eq := fun _ => rfl
   boundary_zero := collar_zero_isBoundaryPoint T hclosed hb

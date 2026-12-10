@@ -30,17 +30,17 @@ def curvatureOperatorQuadratic {V : Type*} [NormedAddCommGroup V] [InnerProductS
 
 private def pairEmb (i : Fin 3) : Fin 2 ↪o Fin 3 where
   toFun j := if j = 0 then
-      (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1
+      (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1
     else
-      (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2
+      (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2
   inj' := by
     intro j k h
     fin_cases i <;> fin_cases j <;> fin_cases k <;>
-      simp [DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3] at h ⊢
+      simp [DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3] at h ⊢
   map_rel_iff' := by
     intro j k
     fin_cases i <;> fin_cases j <;> fin_cases k <;>
-      simp [DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3]
+      simp [DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3]
 
 private def pairSet (i : Fin 3) : Set.powersetCard (Fin 3) 2 :=
   Set.powersetCard.ofFinEmbEquiv (pairEmb i)
@@ -52,7 +52,7 @@ private theorem pairSet_injective : Function.Injective pairSet := by
   have h0 := congrFun (congrArg DFunLike.coe h') 0
   have h1 := congrFun (congrArg DFunLike.coe h') 1
   fin_cases i <;> fin_cases j <;>
-    simp [pairEmb, DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3] at h0 h1 ⊢
+    simp [pairEmb, DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3] at h0 h1 ⊢
 
 private theorem pairSet_bijective : Function.Bijective pairSet := by
   refine ⟨pairSet_injective, ?_⟩
@@ -72,14 +72,14 @@ private theorem exteriorPower_basis_repr_pair
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (B : OrthonormalBasis (Fin 3) ℝ V) (i : Fin 3) (u v : V) :
     (B.toBasis.exteriorPower 2).repr (exteriorPower.ιMulti ℝ 2 ![u, v]) (pairSet i) =
-      B.repr u (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1 *
-          B.repr v (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2 -
-        B.repr u (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2 *
-          B.repr v (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1 := by
+      B.repr u (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1 *
+          B.repr v (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2 -
+        B.repr u (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2 *
+          B.repr v (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1 := by
   rw [exteriorPower.basis_repr_apply, exteriorPower.ιMultiDual_apply_ιMulti]
   fin_cases i <;>
     simp [pairSet, Equiv.symm_apply_apply, pairEmb,
-      DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3,
+      DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3,
       Matrix.det_fin_two, Module.Basis.coord_apply]
 
 private theorem exists_pair_eq_ιMulti_of_finrank_three
@@ -93,7 +93,7 @@ private theorem exists_pair_eq_ιMulti_of_finrank_three
     (B.toBasis.exteriorPower 2).reindex pairEquiv.symm
   let z : Fin 3 → ℝ := fun i => bBasis.repr b i
   obtain ⟨u₀, v₀, hcoords⟩ :=
-    DifferentialGeometry.Tensor.LinearAlgebra.exists_pair_eq_bivector_coordinates z
+    DifferentialGeometry.Analysis.LinearAlgebra.exists_pair_eq_bivector_coordinates z
   let u : V := B.toBasis.equivFun.symm u₀
   let v : V := B.toBasis.equivFun.symm v₀
   have hu : ∀ j, B.repr u j = u₀ j := fun j =>
@@ -104,10 +104,10 @@ private theorem exists_pair_eq_ιMulti_of_finrank_three
   apply bBasis.ext_elem_iff.mpr
   intro i
   have hcoord : bBasis.repr (exteriorPower.ιMulti ℝ 2 ![u, v]) i =
-      u₀ (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1 *
-          v₀ (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2 -
-        u₀ (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2 *
-          v₀ (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1 := by
+      u₀ (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1 *
+          v₀ (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2 -
+        u₀ (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2 *
+          v₀ (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1 := by
     dsimp only [bBasis]
     rw [Module.Basis.repr_reindex_apply]
     rw [show pairEquiv.symm.symm i = pairSet i by rfl]
@@ -168,23 +168,23 @@ theorem curvatureOperatorQuadratic_coordinate_nonneg
     (R : AlgebraicCurvatureTensor V) (B : OrthonormalBasis (Fin 3) ℝ V)
     (hsec : ∀ u v : V, 0 ≤ sectional R u v) (c : Fin 3 → ℝ) :
     0 ≤ 2 * ∑ i : Fin 3, ∑ j : Fin 3, c i * c j *
-      R.1 ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1,
-        B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2,
-        B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2,
-        B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1] := by
+      R.1 ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1,
+        B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2,
+        B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2,
+        B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1] := by
   let e : Fin 3 → ⋀[ℝ]^2 V := fun i =>
     exteriorPower.ιMulti ℝ 2
-      ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1,
-        B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2]
+      ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1,
+        B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2]
   let b : ⋀[ℝ]^2 V := ∑ i : Fin 3, c i • e i
   have hb : 0 ≤ curvatureOperatorQuadratic R b :=
     curvatureOperator_nonneg_of_sectional_nonneg_of_finrank_three R hsec b
   have hinner : curvatureOperatorQuadratic R b =
       2 * ∑ i : Fin 3, ∑ j : Fin 3, c i * c j *
-        R.1 ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1] := by
+        R.1 ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1] := by
     dsimp only [curvatureOperatorQuadratic, b]
     simp only [map_sum, map_smul, sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right]
     rw [Finset.mul_sum]
@@ -195,57 +195,57 @@ theorem curvatureOperatorQuadratic_coordinate_nonneg
     intro j _
     rw [exteriorPower.inner_traceNormalizedCurvatureEndomorphism_ιMulti]
     have h1 : R.1
-        ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1] =
+        ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1] =
         - R.1
-          ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1,
-            B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2,
-            B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1,
-            B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2] := by
+          ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1,
+            B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2,
+            B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1,
+            B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2] := by
       calc
         R.1
-            ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1,
-              B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2,
-              B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2,
-              B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1] =
+            ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1,
+              B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2,
+              B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2,
+              B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1] =
             - R.1
-              ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1,
-                B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2,
-                B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1,
-                B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2] :=
+              ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1,
+                B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2,
+                B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1,
+                B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2] :=
           R.2.anti_last
-            (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1)
-            (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2)
-            (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2)
-            (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1)
+            (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1)
+            (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2)
+            (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2)
+            (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1)
         _ = - R.1
-              ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1,
-                B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2,
-                B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1,
-                B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2] :=
+              ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1,
+                B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2,
+                B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1,
+                B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2] :=
           congrArg Neg.neg
             (R.2.pair_swap
-              (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1)
-              (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2)
-              (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1)
-              (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2))
+              (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1)
+              (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2)
+              (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1)
+              (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2))
     have h2 : R.1
-        ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2,
-          B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1] =
+        ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2,
+          B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1] =
         - R.1
-          ![B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1,
-            B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2,
-            B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1,
-            B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2] :=
+          ![B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1,
+            B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2,
+            B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1,
+            B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2] :=
       R.2.anti_last
-        (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1)
-        (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).2)
-        (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).2)
-        (B (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 j).1)
+        (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).1)
+        (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).2)
+        (B (DifferentialGeometry.Analysis.LinearAlgebra.bivectorIndex3 j).1)
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h1 h2 ⊢
     rw [h1, h2]
     ring

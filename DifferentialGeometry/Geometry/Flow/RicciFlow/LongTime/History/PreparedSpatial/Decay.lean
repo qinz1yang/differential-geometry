@@ -16,33 +16,33 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 universe u
 
-variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem state_delta_compat
     (S : PreparedSpatialChain pBase C P g)
-    (m n : ℕ) (hmn : m ≤ n) (t : ℝ) (ht : t ≤ preparedSpatialHorizon m) :
+    (m n : ℕ) (hmn : m ≤ n) (t : ℝ) (ht : t ≤ Surgery.preparedSpatialHorizon m) :
     (S.state n).parameters.delta t = (S.state m).parameters.delta t := by
-  have hElt : ∀ k : ℕ, preparedSpatialHorizon k < preparedSpatialHorizon (k + 1) := by
+  have hElt : ∀ k : ℕ, Surgery.preparedSpatialHorizon k < Surgery.preparedSpatialHorizon (k + 1) := by
     intro k
     cases k with
-    | zero => norm_num [preparedSpatialHorizon]
+    | zero => norm_num [Surgery.preparedSpatialHorizon]
     | succ k =>
       change (3 : ℝ) ^ k < (3 : ℝ) ^ (k + 1)
       exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
-  have hEge : ∀ k : ℕ, (k : ℝ) ≤ preparedSpatialHorizon (k + 1) := by
+  have hEge : ∀ k : ℕ, (k : ℝ) ≤ Surgery.preparedSpatialHorizon (k + 1) := by
     intro k
-    simpa only [preparedSpatialHorizon] using (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow k).le
-  have hpast : ∀ k : ℕ, ∀ u : ℝ, u ≤ preparedSpatialHorizon k →
+    simpa only [Surgery.preparedSpatialHorizon] using (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow k).le
+  have hpast : ∀ k : ℕ, ∀ u : ℝ, u ≤ Surgery.preparedSpatialHorizon k →
       ((S.state (k + 1)).parameters.delta u = (S.state k).parameters.delta u ∧
       (S.state (k + 1)).parameters.neckRadius u = (S.state k).parameters.neckRadius u ∧
       (S.state (k + 1)).parameters.protectedRadius u =
         (S.state k).parameters.protectedRadius u) :=
     fun k u hu => (S.successor k).parameters_past u hu
-  exact (DifferentialGeometry.RicciFlow.LongTime.chain_compat preparedSpatialHorizon
+  exact (DifferentialGeometry.RicciFlow.LongTime.chain_compat Surgery.preparedSpatialHorizon
     hElt (fun k => (S.state k).parameters) hpast m n hmn t ht).1
 
 private theorem diagonal_delta_antitone
@@ -69,7 +69,7 @@ private theorem diagonal_delta_at_three_pow
     omega
   have hcompat := state_delta_compat S (n + 1) ((3 : ℕ) ^ n + 1)
     hindex ((3 : ℝ) ^ n) le_rfl
-  have hafter : preparedSpatialHorizon n < (3 : ℝ) ^ n := by
+  have hafter : Surgery.preparedSpatialHorizon n < (3 : ℝ) ^ n := by
     have hcapacity := (S.state n).native_lt_capacity
     have hhorizon := (S.state n).horizon_affine
     rw [(S.state n).horizon_eq] at hhorizon
@@ -80,8 +80,8 @@ private theorem diagonal_delta_at_three_pow
   exact (S.successor n).delta_after _ hafter
 
 theorem diagonal_delta_tendsto
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) :
     Filter.Tendsto
       (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta
@@ -119,4 +119,4 @@ theorem diagonal_delta_tendsto
     dsimp only [f]
     rw [max_eq_right ht])
 
-end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain

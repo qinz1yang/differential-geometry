@@ -89,7 +89,7 @@ theorem exists_bicollar_compact_end_sides
   · rw [← e.preimage_frontier, hDf, hcentral]
   · exact hsign
 
-open DifferentialGeometry.Geometry.Topology in
+open DifferentialGeometry.Topology.Ends in
 theorem exists_bicollar_compact_end_sides_of_homotopic_disjoint
     {A M : Type*} [TopologicalSpace A] [T2Space A] [CompactSpace A] [ConnectedSpace A]
     [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [LocallyConnectedSpace M]
@@ -97,7 +97,7 @@ theorem exists_bicollar_compact_end_sides_of_homotopic_disjoint
     (φ : A × ℝ → M) (hφ : IsOpenEmbedding φ)
     (r : C(M, M)) (hr : ContinuousMap.Homotopic r (ContinuousMap.id M))
     (hdisjoint : Disjoint (range r) (range (fun y => φ (y, 0))))
-    (hends : ¬ DifferentialGeometry.Geometry.Topology.HasAtLeastEnds M 2) :
+    (hends : ¬ DifferentialGeometry.Topology.Ends.HasAtLeastEnds M 2) :
     ∃ B E : Set M,
       IsConnected B ∧ IsConnected E ∧ IsOpen B ∧ IsOpen E ∧ Disjoint B E ∧
       B ∪ E = (range (fun y => φ (y, 0)))ᶜ ∧

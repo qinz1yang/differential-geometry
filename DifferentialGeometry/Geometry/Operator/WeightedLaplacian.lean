@@ -17,7 +17,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -39,7 +39,7 @@ theorem weightedLaplacian_apply
     weightedLaplacian (I := I) g f u x = ΔG (I := I) g u x -
       g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g u x) := rfl
 
-open DifferentialGeometry.Integral.DivergenceTheorem in
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem weightedLaplacian_contMDiff
     (g : SmoothRiemannianMetric I M) (f u : C^∞⟮I, M; Real⟯) :
@@ -326,24 +326,24 @@ theorem weightedLaplacian_mul_inv_sq
 
 def weightedRoughLaplacian0S
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯) {s : Nat}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x := by
+    TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x := by
   let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞) := by
     simpa [cov, DifferentialGeometry.Geometry.Connection.leviCivitaConnection] using
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) g)
-  let hA := totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) s cov hcov A
+  let hA := TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) s cov hcov A
   let nablaA := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     s cov A hA
-  let hnablaA := totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+  let hnablaA := TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
     (s + 1) cov hcov nablaA
   exact roughLap0STensor (I := I) g
       (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (s + 1) cov nablaA x) -
-    tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x
+    TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x
       (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov A x)
       (gradFun (I := I) g f x)
@@ -352,7 +352,7 @@ omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M]
     [I.Boundaryless] in
 theorem weightedRoughLaplacian0S_sub
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯) {s : Nat}
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
     weightedRoughLaplacian0S (I := I) g f (A - B) x =
       weightedRoughLaplacian0S (I := I) g f A x -
@@ -364,17 +364,17 @@ theorem weightedRoughLaplacian0S_sub
         (I := I) (M := M) g)
   let C := A - B
   let nablaA := totalNabla0S (I := I) s cov A
-    (totalNabla0S_regularity (I := I) s cov hcov A)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) s cov hcov A)
   let nablaB := totalNabla0S (I := I) s cov B
-    (totalNabla0S_regularity (I := I) s cov hcov B)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) s cov hcov B)
   let nablaC := totalNabla0S (I := I) s cov C
-    (totalNabla0S_regularity (I := I) s cov hcov C)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) s cov hcov C)
   let nabla2A := totalNabla0S (I := I) (s + 1) cov nablaA
-    (totalNabla0S_regularity (I := I) (s + 1) cov hcov nablaA)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) (s + 1) cov hcov nablaA)
   let nabla2B := totalNabla0S (I := I) (s + 1) cov nablaB
-    (totalNabla0S_regularity (I := I) (s + 1) cov hcov nablaB)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) (s + 1) cov hcov nablaB)
   let nabla2C := totalNabla0S (I := I) (s + 1) cov nablaC
-    (totalNabla0S_regularity (I := I) (s + 1) cov hcov nablaC)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) (s + 1) cov hcov nablaC)
   have hAreal : TotalNabla0SRealizes (I := I) s cov A nablaA :=
     totalNabla0S_realizes (I := I) s cov A _
   have hBreal : TotalNabla0SRealizes (I := I) s cov B nablaB :=
@@ -385,7 +385,7 @@ theorem weightedRoughLaplacian0S_sub
   have hCcan : TotalNabla0SRealizes (I := I) s cov C nablaC :=
     totalNabla0S_realizes (I := I) s cov C _
   have hnablaC : nablaC = nablaA - nablaB :=
-    totalNabla0SRealizes_unique (I := I) hCcan hCreal
+    TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hCcan hCreal
   have hA2real : TotalNabla0SRealizes (I := I) (s + 1) cov nablaA nabla2A :=
     totalNabla0S_realizes (I := I) (s + 1) cov nablaA _
   have hB2real : TotalNabla0SRealizes (I := I) (s + 1) cov nablaB nabla2B :=
@@ -400,36 +400,36 @@ theorem weightedRoughLaplacian0S_sub
       (nablaA - nablaB) nabla2C := by
     simpa [hnablaC] using hC2can
   have hnabla2C : nabla2C = nabla2A - nabla2B :=
-    totalNabla0SRealizes_unique (I := I) hC2can' hC2real
-  apply tensor0SSpace_ext (I := I) s x
+    TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hC2can' hC2real
+  apply TensorField.tensor0SSpace_ext (I := I) s x
   intro tail
   rw [weightedRoughLaplacian0S, weightedRoughLaplacian0S,
     weightedRoughLaplacian0S]
   change (roughLap0STensor (I := I) g (nabla2C x) -
-      tensor0SCurry (I := I) (s := s) x (nablaC x)
+      TensorField.tensor0SCurry (I := I) (s := s) x (nablaC x)
         (gradFun (I := I) g f x)) tail =
     ((roughLap0STensor (I := I) g (nabla2A x) -
-        tensor0SCurry (I := I) (s := s) x (nablaA x)
+        TensorField.tensor0SCurry (I := I) (s := s) x (nablaA x)
           (gradFun (I := I) g f x)) -
       (roughLap0STensor (I := I) g (nabla2B x) -
-        tensor0SCurry (I := I) (s := s) x (nablaB x)
+        TensorField.tensor0SCurry (I := I) (s := s) x (nablaB x)
           (gradFun (I := I) g f x))) tail
   rw [hnablaC, hnabla2C]
-  simp only [Tensor0SSpace.sub_apply, roughLap0STensor_apply,
-    tensor0S_curry_apply_cons]
+  simp only [TensorField.Tensor0SSpace.sub_apply, roughLap0STensor_apply,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
   change metricTraceFirstTwo0SAt (I := I) g (nabla2A x - nabla2B x) tail -
       (nablaA x - nablaB x) (Fin.cons (gradFun (I := I) g f x) tail) = _
   rw [metricTraceFirstTwo0SAt_sub]
-  rw [Tensor0SSpace.sub_apply]
+  rw [TensorField.Tensor0SSpace.sub_apply]
   ring
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem weightedRoughLaplacian0S_smul_metric
     (g : SmoothRiemannianMetric I M) (f u : C^∞⟮I, M; Real⟯) (x : M) :
     weightedRoughLaplacian0S (I := I) g f
-        (tensor0SFieldSmulByFun (I := I) (n := (∞ : WithTop ℕ∞)) (s := 2)
-          (u : M → Real) u.contMDiff (metricTensorField (I := I) g)) x =
-      weightedLaplacian (I := I) g f u x • metricTensorField (I := I) g x := by
+        (TensorField.Coordinates.tensor0SFieldSmulByFun (I := I) (n := (∞ : WithTop ℕ∞)) (s := 2)
+          (u : M → Real) u.contMDiff (MetricCompatibility.Tensor.metricTensorField (I := I) g)) x =
+      weightedLaplacian (I := I) g f u x • MetricCompatibility.Tensor.metricTensorField (I := I) g x := by
   classical
   let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
@@ -439,45 +439,45 @@ theorem weightedRoughLaplacian0S_smul_metric
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
-  let metric := metricTensorField (I := I) g
-  let U := tensor0SFieldSmulByFun (I := I) (n := (∞ : WithTop ℕ∞)) (s := 2)
+  let metric := MetricCompatibility.Tensor.metricTensorField (I := I) g
+  let U := TensorField.Coordinates.tensor0SFieldSmulByFun (I := I) (n := (∞ : WithTop ℕ∞)) (s := 2)
     (u : M → Real) u.contMDiff metric
   let du := duSec (I := I) (u : M → Real) u.contMDiff
   let Hess := hessianSec (I := I) cov hcov (u : M → Real) u.contMDiff
   let nablaU := totalNabla0S (I := I) 2 cov U
-    (totalNabla0S_regularity (I := I) 2 cov hcov U)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov U)
   let nabla2U := totalNabla0S (I := I) 3 cov nablaU
-    (totalNabla0S_regularity (I := I) 3 cov hcov nablaU)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 3 cov hcov nablaU)
   have hUreal : TotalNabla0SRealizes (I := I) 2 cov U nablaU :=
     totalNabla0S_realizes (I := I) 2 cov U _
   have hUexplicit : TotalNabla0SRealizes (I := I) 2 cov U
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2) du metric) := by
-    exact nabla_smul_metric (I := I) (M := M) cov g hmc
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2) du metric) := by
+    exact MetricCompatibility.Tensor.nabla_smul_metric (I := I) (M := M) cov g hmc
       (u : M → Real) u.contMDiff du (fun y v => by
         rw [duSec_apply]
         exact differential1FormFun_apply_eq_mvfderiv (I := I) (u : M → Real) y v)
   have hnablaU : nablaU =
-      tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2) du metric :=
-    totalNabla0SRealizes_unique (I := I) hUreal hUexplicit
+      TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2) du metric :=
+    TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hUreal hUexplicit
   have hduReal : TotalNabla0SRealizes (I := I) 1 cov du Hess := by
     exact totalNabla0S_realizes (I := I) 1 cov du _
   have hmetricReal : TotalNabla0SRealizes (I := I) 2 cov metric 0 := by
-    simpa [metric] using zero_realizes_metric (I := I) cov g hmc
+    simpa [metric] using MetricCompatibility.Tensor.zero_realizes_metric (I := I) cov g hmc
   have hsecondExplicit : TotalNabla0SRealizes (I := I) 3 cov
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2) du metric)
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2) Hess metric) := by
-    have hprod := nabla0S_product_realizes (I := I) cov du metric Hess 0
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2) du metric)
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2) Hess metric) := by
+    have hprod := TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes (I := I) cov du metric Hess 0
       hduReal hmetricReal
-    simpa [leibnizLeftEquiv] using hprod
+    simpa [TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv] using hprod
   have hsecondCanonical : TotalNabla0SRealizes (I := I) 3 cov nablaU nabla2U :=
     totalNabla0S_realizes (I := I) 3 cov nablaU _
   have hsecondCanonical' : TotalNabla0SRealizes (I := I) 3 cov
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2) du metric) nabla2U := by
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2) du metric) nabla2U := by
     simpa [hnablaU] using hsecondCanonical
   have hnabla2U : nabla2U =
-      tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2) Hess metric :=
-    totalNabla0SRealizes_unique (I := I) hsecondCanonical' hsecondExplicit
-  let D := (tangentMetricData (I := I) g x).metric
+      TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2) Hess metric :=
+    TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hsecondCanonical' hsecondExplicit
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
@@ -490,27 +490,27 @@ theorem weightedRoughLaplacian0S_smul_metric
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
     change D.inner (ob i) (ob j) = if i = j then 1 else 0
     rw [← hinner]
     exact ob.inner_eq_ite i j
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have hrough : ∀ tail : Fin 2 → TangentSpace I x,
       roughLap0STensor (I := I) g (nabla2U x) tail =
         metricTraceFirstTwo0SAt (I := I) g (Hess x) Fin.elim0 * metric x tail := by
     intro tail
     rw [hnabla2U]
     exact roughLap_smul_par (I := I) g basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv
       (u x) (du x) (Hess x) (metric x) 0 0
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2) Hess metric x) tail
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2) Hess metric x) tail
       (by intro X tail'; rfl)
       (by intro X Y tail'; rfl)
       (by
         intro X Y tail'
-        rw [tensor0SField_product_apply]
+        rw [TensorNabla.Tensor0S.Algebra.tensor0SField_product_apply]
         simp only [zero_apply, mul_zero, add_zero]
         have hleft : metricTraceInput (I := I) X Y tail' ∘ Fin.castAdd 2 =
             metricTraceInput (I := I) X Y Fin.elim0 := by
@@ -523,15 +523,15 @@ theorem weightedRoughLaplacian0S_smul_metric
   have hlap : laplacian (I := I) cov g (u : M → Real) x =
       metricTraceFirstTwo0SAt (I := I) g (Hess x) Fin.elim0 := by
     exact scalarLap_smooth (I := I) cov hcov g hmc (u : M → Real) u.contMDiff
-  apply tensor0SSpace_ext (I := I) 2 x
+  apply TensorField.tensor0SSpace_ext (I := I) 2 x
   intro tail
   rw [weightedRoughLaplacian0S]
   change (roughLap0STensor (I := I) g (nabla2U x) -
-      tensor0SCurry (I := I) (s := 2) x (nablaU x)
+      TensorField.tensor0SCurry (I := I) (s := 2) x (nablaU x)
         (gradFun (I := I) g f x)) tail = _
-  rw [Tensor0SSpace.sub_apply, hrough, hnablaU]
-  rw [tensor0S_curry_apply_cons, tensor0SField_product_apply]
-  rw [Tensor0SSpace.smul_apply]
+  rw [TensorField.Tensor0SSpace.sub_apply, hrough, hnablaU]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons, TensorNabla.Tensor0S.Algebra.tensor0SField_product_apply]
+  rw [TensorField.Tensor0SSpace.smul_apply]
   change
     metricTraceFirstTwo0SAt (I := I) g (Hess x) Fin.elim0 * metric x tail -
         du x (fun _ : Fin 1 => gradFun (I := I) g f x) * metric x tail =
@@ -556,11 +556,11 @@ theorem weightedRoughLaplacian0S_smul_metric
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem weightedRoughLaplacian0S_sub_const_smul_metric
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (c : Real) (x : M) :
     weightedRoughLaplacian0S (I := I) g f
-        (A - c • metricTensorField (I := I) g) x =
+        (A - c • MetricCompatibility.Tensor.metricTensorField (I := I) g) x =
       weightedRoughLaplacian0S (I := I) g f A x := by
   let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -568,35 +568,35 @@ theorem weightedRoughLaplacian0S_sub_const_smul_metric
     simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
-  let metric := metricTensorField (I := I) g
+  let metric := MetricCompatibility.Tensor.metricTensorField (I := I) g
   let B := A - c • metric
   let nablaA := totalNabla0S (I := I) 2 cov A
-    (totalNabla0S_regularity (I := I) 2 cov hcov A)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov A)
   let nablaB := totalNabla0S (I := I) 2 cov B
-    (totalNabla0S_regularity (I := I) 2 cov hcov B)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov B)
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hAreal : TotalNabla0SRealizes (I := I) 2 cov A nablaA :=
     totalNabla0S_realizes (I := I) 2 cov A _
   have hmetricReal : TotalNabla0SRealizes (I := I) 2 cov metric 0 := by
-    simpa [metric] using zero_realizes_metric (I := I) cov g hmc
+    simpa [metric] using MetricCompatibility.Tensor.zero_realizes_metric (I := I) cov g hmc
   have hBreal : TotalNabla0SRealizes (I := I) 2 cov B nablaA := by
     have hsum := hAreal.add (hmetricReal.smul (-c))
     simpa [B, sub_eq_add_neg, neg_smul] using hsum
   have hBcan : TotalNabla0SRealizes (I := I) 2 cov B nablaB :=
     totalNabla0S_realizes (I := I) 2 cov B _
   have hnabla : nablaB = nablaA :=
-    totalNabla0SRealizes_unique (I := I) hBcan hBreal
+    TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hBcan hBreal
   unfold weightedRoughLaplacian0S
   change roughLap0STensor (I := I) g
       (totalNabla0SFun (I := I) 3 cov nablaB x) -
-        tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
+        TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
           (totalNabla0SFun (I := I) 2 cov B x)
           (gradFun (I := I) g f x) =
     roughLap0STensor (I := I) g
       (totalNabla0SFun (I := I) 3 cov nablaA x) -
-        tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
+        TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
           (totalNabla0SFun (I := I) 2 cov A x)
           (gradFun (I := I) g f x)
   rw [hnabla]

@@ -19,14 +19,14 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Neck.StaticCap
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff _root_.Topology NNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -34,12 +34,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace SpatialNeckWitness
 
-variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+
+variable {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
 theorem marked_antipodal_edist_lower (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -131,9 +131,9 @@ theorem slice_ediam_le (hEnorm : IsMetricNorm (I := I) h)
 
 end CompatibleMetric
 
-end SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness
 
 namespace DifferentialGeometry.Geometry
 
@@ -142,7 +142,7 @@ private theorem isCompact_neckHeightLe (δ c : ℝ) (hc : c ≤ δ⁻¹) :
   rw [Topology.IsEmbedding.isCompact_iff
     (Topology.IsEmbedding.subtypeVal (p := fun q => q ∈ neckBuffer δ))]
   have himg : (Subtype.val '' {y : neckBuffer δ | |y.1.2| ≤ c} : Set NeckCylinder) =
-      (Set.univ : Set (Sphere 2)) ×ˢ Icc (-c) c := by
+      (Set.univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ Icc (-c) c := by
     ext q
     constructor
     · rintro ⟨y, hy, rfl⟩
@@ -155,9 +155,9 @@ private theorem isCompact_neckHeightLe (δ c : ℝ) (hc : c ≤ δ⁻¹) :
   exact isCompact_univ.prod isCompact_Icc
 
 private theorem closure_height_set_chart {M : Type*} [TopologicalSpace M] [T2Space M]
-    [ChartedSpace ThreeSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     {δ : ℝ} {c : neckBuffer δ → M}
-    (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) {T : Set ℝ}
+    (hc : IsSmoothEmbedding NeckCylinderModel Background.ThreeModel ∞ c) {T : Set ℝ}
     (hT : ∀ z ∈ T, |z| ≤ δ⁻¹) :
     closure {p : M | p ∈ Set.range c ∧ Neck.chartHeight c p ∈ T} ⊆ Set.range c := by
   have hK : IsCompact (c '' {y : neckBuffer δ | |y.1.2| ≤ δ⁻¹}) :=
@@ -171,16 +171,16 @@ private theorem closure_height_set_chart {M : Type*} [TopologicalSpace M] [T2Spa
 
 section Band
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold Background.ThreeModel ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem mem_band_of_riemannianEDistOf_lt (g : SmoothRiemannianMetric ThreeModel M)
-    {δ : ℝ} {c : neckBuffer δ → M} (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c)
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem mem_band_of_riemannianEDistOf_lt (g : SmoothRiemannianMetric Background.ThreeModel M)
+    {δ : ℝ} {c : neckBuffer δ → M} (hc : IsSmoothEmbedding NeckCylinderModel Background.ThreeModel ∞ c)
     {L : ℝ} (hL : L ≤ δ⁻¹) {K : ℝ≥0} (hK : 0 < K)
-    (hdz : ∀ p ∈ Set.range c, |Neck.chartHeight c p| ≤ L → ∀ v : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight c) p v) ^ 2 ≤
+    (hdz : ∀ p ∈ Set.range c, |Neck.chartHeight c p| ≤ L → ∀ v : TangentSpace Background.ThreeModel p,
+      (show ℝ from mfderiv Background.ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight c) p v) ^ 2 ≤
         (K : ℝ) ^ 2 * g.inner p v v)
     (w₀ : neckBuffer δ) {h₀ : ℝ} (hh₀ : |w₀.1.2| ≤ h₀) (hh₀L : h₀ < L)
     {q : M} (hq : riemannianEDistOf g (c w₀) q < ENNReal.ofReal (L - h₀) / K) :
@@ -200,15 +200,15 @@ end DifferentialGeometry.Geometry
 namespace DifferentialGeometry.Geometry.Neck
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
-  [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {v : M}
+  [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {v : M}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem minimizer_mem_boundary_neck_band
     (nk : SpatialNeck g eps v) (heps : eps < 1 / 20000)
     {K : Set M}
-    (hfront : frontier K = range (fun z : Sphere 2 => nk.map (z, 0)))
+    (hfront : frontier K = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (z, 0)))
     {gamma : ℝ → M} {a t b : ℝ} (hat : a < t) (htb : t < b)
     (hmin : ∀ s ∈ Icc a b, ∀ u ∈ Icc a b,
       riemannianEDistOf g (gamma s) (gamma u) = ENNReal.ofReal |s - u|)
@@ -216,13 +216,13 @@ theorem minimizer_mem_boundary_neck_band
     (ht : gamma t ∈ interior K) :
     gamma t ∈ nk.map '' (univ ×ˢ Icc (-50 : ℝ) 50) := by
   let _ : LocallyCompactSpace M :=
-    Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
+    Manifold.locallyCompact_of_finiteDimensional (M := M) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
   let _ : RegularSpace M := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) :=
+  let _ : Bundle.RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
+  let _ : IsContinuousRiemannianBundle DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
+  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   by_contra hband
   have hlen : (50 : ℝ) < eps⁻¹ := by
     apply (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr

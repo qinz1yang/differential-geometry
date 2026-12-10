@@ -19,33 +19,33 @@ noncomputable section
 
 open Set Metric Filter
 open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped BigOperators NNReal ContDiff Manifold Topology ENNReal
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
 universe u
 
 def hasTwoDimensionalLimitModel (σ Λ w : ℝ) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     (M : Boundary.ClosedModel W g) : Prop :=
-  ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale M.gX p w / 2 ≤ ρ →
-    ρ ≤ 2 * firstVolumeScale M.gX p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
+  ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), Comparison.Volume.firstVolumeScale M.gX p w / 2 ≤ ρ →
+    ρ ≤ 2 * Comparison.Volume.firstVolumeScale M.gX p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
     ∃ (Y : Type) (mY : MetricSpace Y),
       letI := mY
       ∃ q : Y, CompleteSpace Y ∧ ProperSpace Y ∧ dimH (univ : Set Y) ≤ 2 ∧
-        fourPointComparison 0 (univ : Set Y) ∧
+        Comparison.fourPointComparison 0 (univ : Set Y) ∧
         (∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-        Nonempty (@KleinerLottApprox M.X Y (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) mY p q
+        Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox M.X Y (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) mY p q
           σ)
 
 theorem eventually_has_two_dimensional_limit_model {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
@@ -53,8 +53,8 @@ theorem eventually_has_two_dimensional_limit_model {σ Λ : ℝ} (hσ : 0 < σ) 
       ∀ (Wseq : ℕ → CompactCarrier.{u})
         (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
         (M : ∀ m, Boundary.ClosedModel (Wseq m) (gseq m)) (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ m (p : (M m).X), ENNReal.ofReal (α m * firstVolumeScale (M m).gX p (α m)⁻¹) ≤
-          curvatureRadius (M m).gX p) →
+        (∀ m (p : (M m).X), ENNReal.ofReal (α m * Comparison.Volume.firstVolumeScale (M m).gX p (α m)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (M m).gX p) →
         ∀ᶠ m in atTop, hasTwoDimensionalLimitModel σ Λ w (M m) := by
   obtain ⟨w₀, hw₀, h⟩ := exists_metric_model_tail (I := 𝓘(ℝ, E3))
     finrank_euclideanSpace_fin hσ hσ1 hΛ
@@ -66,8 +66,8 @@ structure ClosedFamilyInstance (K : ℕ) {D : ClosedEarlyData} {T : ClosedThresh
     (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
-  ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
-    ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
+  ρ_bounds : ∀ p, Comparison.Volume.firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
+    ρ p < 2 * Comparison.Volume.firstVolumeScale M.gX p (closedWPrime R.later.scale)
   family : LocalChartFamilyWithZeroCurvatureAndEdgeSections M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.famβ R.later.excl.Δ
     R.famσs K R.famσc R.later.err.μ R.later.split.b R.fams R.famb' R.fams' R.famε R.famγc R.famβc
     R.famLmax R.later.err.τ R.later.circle.γ δ εr R.later.err.e₀ R.later.split.T₀ R.later.split.V
@@ -91,11 +91,11 @@ structure ClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → Co
   threshold_le_threeSplittingExclusionThreshold : T.beta3UpperBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   standing : ∀ m (p : (Wseq m).Carrier),
-    ENNReal.ofReal (T.H m * firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ curvatureRadius (gseq m) p ∧
+    ENNReal.ofReal (T.H m * Comparison.Volume.firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ CurvatureRadius.curvatureRadius (gseq m) p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (gseq m) p (C * firstVolumeScale (gseq m) p v),
+      ∀ y ∈ riemannianBallOf (gseq m) p (C * Comparison.Volume.firstVolumeScale (gseq m) p v),
         curvatureDerivativeNorm (gseq m) k y ≤
-          boundaryDerivativeConstant A K C v * (firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹
+          boundaryDerivativeConstant A K C v * (Comparison.Volume.firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹
   family : (∀ m, Boundary.ClosedMemberFacts (Wseq m)) →
     ∀ R : ClosedRegister D T, ClosedFamilyAt K Wseq gseq R
 
@@ -114,11 +114,11 @@ theorem exists_family_on_tail (hv : ClosedThresholdValidity K A Wseq gseq D T)
 
 theorem standing_on_model (hv : ClosedThresholdValidity K A Wseq gseq D T) (m : ℕ)
     (M : Boundary.ClosedModel (Wseq m) (gseq m)) (p : M.X) :
-    ENNReal.ofReal (T.H m * firstVolumeScale M.gX p (T.H m)⁻¹) ≤ curvatureRadius M.gX p ∧
+    ENNReal.ofReal (T.H m * Comparison.Volume.firstVolumeScale M.gX p (T.H m)⁻¹) ≤ CurvatureRadius.curvatureRadius M.gX p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf M.gX p (C * firstVolumeScale M.gX p v),
+      ∀ y ∈ riemannianBallOf M.gX p (C * Comparison.Volume.firstVolumeScale M.gX p v),
         curvatureDerivativeNorm M.gX k y ≤
-          boundaryDerivativeConstant A K C v * (firstVolumeScale M.gX p v ^ (k + 2))⁻¹ := by
+          boundaryDerivativeConstant A K C v * (Comparison.Volume.firstVolumeScale M.gX p v ^ (k + 2))⁻¹ := by
   obtain ⟨h1, h2⟩ := hv.standing m (M.ψ p)
   refine ⟨by rw [M.firstVolumeScale_eq, M.curvatureRadius_eq]; exact h1, ?_⟩
   intro v hv0 hvc hvH C hC hCH k hk y hy
@@ -137,12 +137,12 @@ theorem closed_standing_clauses (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → Comp
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     (m : ℕ) (p : (Wseq m).Carrier) :
-    ENNReal.ofReal (((m : ℝ) + 2) * firstVolumeScale (gseq m) p ((m : ℝ) + 2)⁻¹) ≤
-      curvatureRadius (gseq m) p ∧
+    ENNReal.ofReal (((m : ℝ) + 2) * Comparison.Volume.firstVolumeScale (gseq m) p ((m : ℝ) + 2)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (gseq m) p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → ((m : ℝ) + 2)⁻¹ ≤ v → ∀ C, 0 < C → C < (m : ℝ) + 2 →
-      ∀ k ≤ K, ∀ y ∈ riemannianBallOf (gseq m) p (C * firstVolumeScale (gseq m) p v),
+      ∀ k ≤ K, ∀ y ∈ riemannianBallOf (gseq m) p (C * Comparison.Volume.firstVolumeScale (gseq m) p v),
         curvatureDerivativeNorm (gseq m) k y ≤
-          boundaryDerivativeConstant A K C v * (firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹ := by
+          boundaryDerivativeConstant A K C v * (Comparison.Volume.firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹ := by
   have hcast : ((m + 2 : ℕ) : ℝ) = (m : ℝ) + 2 := by push_cast; ring
   refine ⟨?_, ?_⟩
   · have h := closed_curvatureRadius_lower_bound_of_closedCollapseHypotheses (n := m + 2) (by omega) (hg m) p
@@ -164,9 +164,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
@@ -190,19 +188,19 @@ def BoundaryCollarLocalModel (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   ∃ ρ : W.Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧
     (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) ∧
-    (∀ p, firstVolumeScale g p w / 2 < ρ p ∧
-      ρ p < 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+    (∀ p, Comparison.Volume.firstVolumeScale g p w / 2 < ρ p ∧
+      ρ p < 2 * Comparison.Volume.firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
     (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
-    letI := Collapse.interiorCharted W
-    haveI := interiorManifold W
+    letI := DifferentialGeometry.Geometry.Boundary.interiorCharted W
+    haveI := DifferentialGeometry.Geometry.Boundary.interiorManifold W
     ∃ _ : ConnectedSpace (W.pieceInterior ⊤),
     ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤),
     ∃ O : Set (W.pieceInterior ⊤), IsOpen O ∧
       {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary W g x} ⊆ O ∧
-      (∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
+      (∀ x ∈ O, ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x) ∧
       (∀ (x : W.pieceInterior ⊤) (v : TangentSpace 𝓘(ℝ, E3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
+        (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
       letI := inducedMetricSpace ĝ
       ∃ _ : CompleteSpace (W.pieceInterior ⊤),
       ∃ F : LocalChartFamilyWithZeroModelsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
@@ -211,9 +209,9 @@ def BoundaryCollarLocalModel (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
           {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x},
         (∀ x : W.pieceInterior ⊤,
           ENNReal.ofReal 5 < distanceToBoundary W g x →
-          scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y)
+          Approximation.SplittingRankStrata.scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => ρ y)
               (fun y => hρpos y) β x =
-            @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρpos β
+            @Approximation.SplittingRankStrata.scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρpos β
               x) ∧
         (letI := F.instMetricN
         letI := F.instChartedN
@@ -252,7 +250,7 @@ structure BoundaryModel (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.m
   connected₀ : ConnectedSpace W₀.Carrier
   ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier
   g₀ : SmoothRiemannianMetric W₀.model W₀.Carrier
-  metric_eq : g₀ = Diffeomorph.pullbackMetricCross g ψ
+  metric_eq : g₀ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ψ
   B₀ : NearlyCuspidalBoundary W₀ g₀ K δ
   count_eq : B₀.count = B.count
   component_eq : ∀ i, ψ '' B₀.component i = B.component (Fin.cast count_eq i)

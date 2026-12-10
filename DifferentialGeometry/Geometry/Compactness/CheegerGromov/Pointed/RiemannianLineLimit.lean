@@ -13,16 +13,16 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -48,9 +48,9 @@ theorem exists_riemannian_line_of_rescaled_pointed_convergence
     (hscaled : Tendsto (fun i => lam i *
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
       (spatialRescaledPointedSeq g x lam hlam) L psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (hcomplete : MetricComplete (I := I) L) (hconnected : ConnectedSpace L.M) :
     let P := properMetricOn (I := I) L hcomplete hconnected
@@ -124,7 +124,7 @@ theorem exists_riemannian_line_of_rescaled_pointed_convergence
           (alpha n r) (beta n r)).toReal) atTop (𝓝 (2 * r)) := hopposite r hr
     exact (ENNReal.tendsto_ofReal hreal).congr' (Filter.Eventually.of_forall fun n =>
       ENNReal.ofReal_toReal (hfinite n (alpha n r) (beta n r)))
-  exact exists_pointed_line_of_approximate_opposite_rays
+  exact Convergence.exists_pointed_line_of_approximate_opposite_rays
     (C.compSubseq phi hphi) (reference_eq_limit_compSubseq C hreference phi hphi)
     hcomplete hconnected alpha beta (fun n => (hcenter n).1) (fun n => (hcenter n).2)
     halpha hbeta hoppositeExtended
@@ -165,7 +165,7 @@ theorem exists_riemannian_line_in_rescaled_metricCompactness
       atTop atTop)
     (hscaled : Tendsto (fun i => lam i *
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
-    (inp : MetricCompactnessAssumptions (I := I) (spatialRescaledPointedSeq g x lam hlam)) :
+    (inp : Gluing.MetricCompactness.MetricCompactnessAssumptions (I := I) (spatialRescaledPointedSeq g x lam hlam)) :
     let C := inp.metricCompactness (spatialRescaledPointedSeq_complete g hg x lam hlam)
       (fun _ => inferInstance)
     let L := C.limit
@@ -188,6 +188,6 @@ theorem exists_riemannian_line_in_rescaled_metricCompactness
       (spatialRescaledPointedSeq_complete g hg x lam hlam)
       (fun _ => inferInstance))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

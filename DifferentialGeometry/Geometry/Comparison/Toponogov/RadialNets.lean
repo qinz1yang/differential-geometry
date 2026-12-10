@@ -18,7 +18,7 @@ variable {X : Type*} [MetricSpace X] {ι : Type*} {z : X}
 
 theorem exists_finset_radial_net
     (hrad : IsRadialFamily z L gamma) (hL : ∀ i, 0 < L i)
-    (K : AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L gamma i j)
+    (K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L gamma i j)
     (htb : let _ := K.metricSpace; TotallyBounded (univ : Set (Quotient K.setoid)))
     {eps : ℝ} (heps : 0 < eps) :
     ∃ A : Finset ι, ∃ d > 0, (∀ a ∈ A, d ≤ L a) ∧
@@ -45,7 +45,7 @@ theorem exists_finset_radial_net
 theorem exists_finset_radial_annulus_net
     (hrad : IsRadialFamily z L gamma) (hL : ∀ i, 0 < L i)
     (hmin : ∀ i, ∀ s ∈ Ioc 0 (L i), ∀ t ∈ Ioc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|)
-    (K : AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L gamma i j)
+    (K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L gamma i j)
     (htb : let _ := K.metricSpace; TotallyBounded (univ : Set (Quotient K.setoid)))
     {a b eps : ℝ} (ha : 0 < a) (hab : a ≤ b) (heps : 0 < eps) :
     ∃ S : Finset (ι × ℝ), (∀ p ∈ S, p.2 ∈ Icc a b) ∧

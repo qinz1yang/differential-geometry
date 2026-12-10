@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -82,7 +82,7 @@ theorem modulus_row (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
                            ((Ξ Γ) / 3) * r x * ((r x)⁻¹) ^ j) ∧
                     (∀ z : Z, ∀ hz : (z : H) ∈ Ω, p ⟨(z : H), hz⟩ = z) ∧
                     (∀ x : S, ∀ z : Z, (z : H) ∈ ball (x : H) (r x) →
-                      ‖actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ (Ξ Γ))) ∧
+                      ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ (Ξ Γ))) ∧
               (let N : Set H := ⋃ x ∈ S, ball x (r x);
                 IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧
               (Z ⊆ ⋃ q ∈ T, ball q ((Ξ Γ) * r q)) ∧
@@ -168,7 +168,7 @@ theorem modulus_row (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
                          (ε / 3) * r x * ((r x)⁻¹) ^ j) ∧
                   (∀ z : Z, ∀ hz : (z : H) ∈ Ω, p ⟨(z : H), hz⟩ = z) ∧
                   (∀ x : S, ∀ z : Z, (z : H) ∈ ball (x : H) (r x) →
-                    ‖actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
+                    ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
             (let N : Set H := ⋃ x ∈ S, ball x (r x);
               IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧
             (Z ⊆ ⋃ q ∈ T, ball q (ε * r q)) ∧
@@ -292,7 +292,7 @@ def isSmoothingModulus (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) : Prop :=
                            ((Ξ Γ) / 3) * r x * ((r x)⁻¹) ^ j) ∧
                     (∀ z : Z, ∀ hz : (z : H) ∈ Ω, p ⟨(z : H), hz⟩ = z) ∧
                     (∀ x : S, ∀ z : Z, (z : H) ∈ ball (x : H) (r x) →
-                      ‖actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ (Ξ Γ))) ∧
+                      ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ (Ξ Γ))) ∧
               (let N : Set H := ⋃ x ∈ S, ball x (r x);
                 IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧
               (Z ⊆ ⋃ q ∈ T, ball q ((Ξ Γ) * r q)) ∧
@@ -324,4 +324,4 @@ theorem exists_smoothing_modulus (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := modulus_row.{0} k K B hB
   exact ⟨Ξ, θ₁, hθ₁, hΞ, h⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

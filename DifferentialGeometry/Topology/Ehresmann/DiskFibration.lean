@@ -17,7 +17,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis.ODE
+open DifferentialGeometry.Topology.Manifold
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -57,7 +57,7 @@ private theorem isProperMap_diskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen
       have hxb : η x ∈ ball (0 : F) r := by
         rw [← hcx]
         have := c.2
-        rwa [mem_normedBallOpens_iff, ← dist_zero_right, ← mem_ball] at this
+        rwa [DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff, ← dist_zero_right, ← mem_ball] at this
       refine ⟨⟨x, hKW hxK, hxb⟩, ?_, rfl⟩
       have hfx : f ⟨x, hKW hxK, hxb⟩ = c := Subtype.ext hcx.symm
       rw [mem_preimage, hfx]
@@ -72,7 +72,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 theorem contMDiff_diskPreimageMap [ChartedSpace H M] {W : Set M} (hW : IsOpen W) {η : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η W) (r : ℝ) :
     ContMDiff I 𝓘(ℝ, F) ∞ (diskPreimageMap W hW η hη.continuousOn r) := by
-  apply (ContMDiff.subtypeVal_comp_iff (normedBallOpens (F := F) r) _).mp
+  apply (ContMDiff.subtypeVal_comp_iff (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := F) r) _).mp
   exact hη.comp_contMDiff contMDiff_subtype_val (fun x => x.2.1)
 
 private theorem mfderiv_diskPreimageMap {W : Set M} [ChartedSpace H M]
@@ -87,7 +87,7 @@ private theorem mfderiv_diskPreimageMap {W : Set M} [ChartedSpace H M]
     ((hη x.1 x.2.1).contMDiffAt (hW.mem_nhds x.2.1)).mdifferentiableAt (by simp)
   have h1 : HasMFDerivAt I 𝓘(ℝ, F) (Subtype.val ∘ f) x
       ((ContinuousLinearMap.id ℝ F).comp (mfderiv I 𝓘(ℝ, F) f x)) :=
-    (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, F)) (normedBallOpens r)
+    (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, F)) (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens r)
       (f x)).comp x hfd.hasMFDerivAt
   have h2 : HasMFDerivAt I 𝓘(ℝ, F) (η ∘ Subtype.val) x
       ((mfderiv I 𝓘(ℝ, F) η x.1).comp (ContinuousLinearMap.id ℝ E)) :=
@@ -121,40 +121,40 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
       (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
       (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
       ∀ R (hR : 0 < R) (hRr : R < r),
-        let y₀ : normedBallOpens (F := ℝ²) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+        let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
         let _ := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap hW hη r)
           (fun x _ ↦ surjective_mfderiv_diskPreimageMap hW hη hreg r x)
         let U : TopologicalSpace.Opens (diskPreimageOpens W hW η hη.continuousOn r) :=
-          ⟨f ⁻¹' (normedBallInner (F := ℝ²) r R : Set (normedBallOpens (F := ℝ²) r)), by
+          ⟨f ⁻¹' (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R : Set (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r)), by
             change IsOpen (diskPreimageMap W hW η hη.continuousOn r ⁻¹'
-              (normedBallInner (F := ℝ²) r R : Set (normedBallOpens (F := ℝ²) r)))
-            exact (normedBallInner (F := ℝ²) r R).isOpen.preimage
+              (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R : Set (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r)))
+            exact (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R).isOpen.preimage
               (continuous_diskPreimageMap hW hη.continuousOn r)⟩
-        ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) r R) (Θ : Diffeomorph
+        ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R) (Θ : Diffeomorph
             (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-            ({x // f x = y₀} × normedBallInner (F := ℝ²) r R) U ∞),
+            ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R) U ∞),
           (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
   intro f
   have hf : ContMDiff I 𝓘(ℝ, ℝ²) ∞ f := contMDiff_diskPreimageMap hW hη r
   have hsub : ∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x) :=
     surjective_mfderiv_diskPreimageMap hW hη hreg r
   have hprop : IsProperMap f := isProperMap_diskPreimageMap hW hη.continuousOn hK hKW hencl
-  have hloc : LocallyCompactSpace (normedBallOpens (F := ℝ²) r) :=
-    (normedBallOpens (F := ℝ²) r).isOpen.locallyCompactSpace
+  have hloc : LocallyCompactSpace (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r) :=
+    (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r).isOpen.locallyCompactSpace
   have : SigmaCompactSpace (diskPreimageOpens W hW η hη.continuousOn r) :=
     DifferentialGeometry.Topology.sigmaCompactSpace_of_isProperMap hprop
   have htriv : ∀ R (hR : 0 < R) (hRr : R < r),
-      let y₀ : normedBallOpens (F := ℝ²) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+      let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
       let _ := regularFiberChartedSpace f y₀ hf (fun x _ ↦ hsub x)
       let U : TopologicalSpace.Opens (diskPreimageOpens W hW η hη.continuousOn r) :=
-        ⟨f ⁻¹' (normedBallInner (F := ℝ²) r R : Set (normedBallOpens (F := ℝ²) r)),
-          (normedBallInner (F := ℝ²) r R).isOpen.preimage hf.continuous⟩
-      ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) r R) (Θ : Diffeomorph
+        ⟨f ⁻¹' (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R : Set (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r)),
+          (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R).isOpen.preimage hf.continuous⟩
+      ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R) (Θ : Diffeomorph
           (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-          ({x // f x = y₀} × normedBallInner (F := ℝ²) r R) U ∞),
+          ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R) U ∞),
         (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
     intro R hR hRr
-    exact exists_trivialization_over_normedBallInner_of_proper (f := f) hf hprop hsub hR hRr
+    exact DifferentialGeometry.Topology.FiberBundle.exists_trivialization_over_normedBallInner_of_proper (f := f) hf hprop hsub hR hRr
   have hpS := (hjoin p hpW hp).mem
   have hρ : 0 < ρ := by
     have h := hpS.1.2
@@ -164,7 +164,7 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
     refine ⟨hpW, ?_⟩
     rw [mem_preimage, hp]
     exact mem_ball_self hr
-  set y₀ : normedBallOpens (F := ℝ²) r := ⟨0, zero_mem_normedBallOpens hr⟩ with hy₀def
+  set y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens hr⟩ with hy₀def
   let _ := regularFiberChartedSpace f y₀ hf (fun x _ ↦ hsub x)
   have hfp : f ⟨p, hpU⟩ = y₀ := Subtype.ext hp
   set p₀ : {x // f x = y₀} := ⟨⟨p, hpU⟩, hfp⟩
@@ -180,9 +180,9 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
       ⟨(hγ t).1, by
         rw [mem_preimage, mem_ball, dist_zero_right]
         exact (hγ t).2.trans hρr⟩
-    have hγQ : ∀ t, f ⟨γ t, hγU t⟩ ∈ normedBallInner (F := ℝ²) r R₁ := fun t =>
-      mem_normedBallInner_iff.mpr ((hγ t).2.trans_le (le_max_left _ _))
-    let γU : unitInterval → {u // f u ∈ normedBallInner (F := ℝ²) r R₁} :=
+    have hγQ : ∀ t, f ⟨γ t, hγU t⟩ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R₁ := fun t =>
+      DifferentialGeometry.Topology.FiberBundle.mem_normedBallInner_iff.mpr ((hγ t).2.trans_le (le_max_left _ _))
+    let γU : unitInterval → {u // f u ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r R₁} :=
       fun t => ⟨⟨γ t, hγU t⟩, hγQ t⟩
     have hγUc : Continuous γU := (γ.continuous.subtype_mk _).subtype_mk _
     let c : unitInterval → {x // f x = y₀} := fun t => (Θ.symm (γU t)).1
@@ -199,17 +199,17 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
       ⟨0, hend a 0 (by simp)⟩, isPreconnected_range hc⟩
   have : ConnectedSpace {x // f x = y₀} :=
     { isPreconnected_univ := hconn0, toNonempty := ⟨p₀⟩ }
-  have hfib : ∀ z : normedBallOpens (F := ℝ²) r,
+  have hfib : ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) r,
       (f ⁻¹' {z}).Nonempty ∧ IsConnected (f ⁻¹' {z}) := by
     intro z
-    have hz := mem_normedBallOpens_iff.mp z.2
+    have hz := DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mp z.2
     have hRz : 0 < (‖(z : ℝ²)‖ + r) / 2 := by
       have := norm_nonneg (z : ℝ²)
       linarith
     have hRzr : (‖(z : ℝ²)‖ + r) / 2 < r := by linarith
     obtain ⟨hy, Θ, hover, -⟩ := htriv _ hRz hRzr
-    have hzQ : z ∈ normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2) :=
-      mem_normedBallInner_iff.mpr (by linarith)
+    have hzQ : z ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2) :=
+      DifferentialGeometry.Topology.FiberBundle.mem_normedBallInner_iff.mpr (by linarith)
     let φ : {x // f x = y₀} → diskPreimageOpens W hW η hη.continuousOn r :=
       fun a => (Θ (a, ⟨z, hzQ⟩)).1
     have hφ : Continuous φ :=
@@ -219,8 +219,8 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
       constructor
       · intro hu
         have hu' : f u = z := hu
-        have huQ : f u ∈ normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2) := hu' ▸ hzQ
-        let uu : {u // f u ∈ normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2)} := ⟨u, huQ⟩
+        have huQ : f u ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2) := hu' ▸ hzQ
+        let uu : {u // f u ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2)} := ⟨u, huQ⟩
         have hq2 : (Θ.symm uu).2 = ⟨z, hzQ⟩ := by
           apply Subtype.ext
           rw [← hover, Diffeomorph.apply_symm_apply]

@@ -303,7 +303,7 @@ theorem exists_log_norm_boundary_growth_of_buffered_disk
     rw [hgrad, inner_zero_left] at h
     exact h.symm
   obtain ⟨δg, ρ, hδg, hρ, hsphere⟩ :=
-    exists_uniform_strict_exterior_ball_on_compact_regular_level W.open_target
+    DifferentialGeometry.Geometry.Boundary.exists_uniform_strict_exterior_ball_on_compact_regular_level W.open_target
       (hgs.of_le (by decide)) hKcompact hKtarget hzero hreg
   obtain ⟨δu, hδu, huc, hubound, huh⟩ :=
     exists_bounded_harmonic_log_norm_collar f hftarget hKcompact hf
@@ -431,7 +431,7 @@ theorem exists_deriv_bound_of_buffered_disk
     obtain ⟨p, hp, hdp⟩ := hKcompact.exists_infDist_eq_dist hKne z
     have hballU : ball z (d / 2) ⊆ U :=
       (ball_subset_ball (by linarith : d / 2 ≤ d)).trans
-        (ball_infDist_frontier_subset_of_isOpen f.open_source hz hKne)
+        (DifferentialGeometry.Topology.MetricSpace.ball_infDist_frontier_subset_of_isOpen f.open_source hz hKne)
     have hynear (y : ℂ) (hy : y ∈ ball z (d / 2)) : dist y p < 2 * d := by
       have h := dist_triangle y z p
       change d = dist z p at hdp

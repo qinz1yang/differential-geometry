@@ -5,8 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Ten
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -20,9 +19,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
-    DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -34,11 +31,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance tensor0SModelNormedSpace_local2 {s : ℕ} :
     NormedSpace ℝ (Tensor0SModel s ℝ E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace s
+  TensorField.tensor0SModelNormedSpace s
 
 local instance tensorRSModelFiniteDimensional_local2 {r s : ℕ} :
     FiniteDimensional ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModel_finiteDimensional r s
+  TensorField.tensorRSModel_finiteDimensional r s
 
 local instance tensor0SModelFiniteDimensional_local2 {s : ℕ} :
     FiniteDimensional ℝ (Tensor0SModel s ℝ E) :=

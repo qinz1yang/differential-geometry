@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -74,4 +74,4 @@ theorem affineFree_large_holonomy_normalTwo_complement (G : Subgroup (E3 ≃ᵃ�
   · exact IsPGroup.of_card (n := 2) (by simpa using h)
   · exact IsPGroup.of_card (n := 3) (by simpa using h)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

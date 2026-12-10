@@ -15,16 +15,16 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
@@ -40,9 +40,9 @@ noncomputable def smoothToH1Compl (g : SmoothRiemannianMetric I M) :
     smoothToH1Compl (I := I) (M := M) g f = (f : H1Compl g) :=
   rfl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity
 
 end
 
@@ -53,17 +53,17 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Function
 open scoped Manifold Topology ContDiff ENNReal NNReal Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicH1Lp
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -85,9 +85,9 @@ lemma mem_H1Submodule_iff
     (u : Lp ℝ 2 (riemannianVolumeMeasure I M g)) :
     u ∈ H1Submodule (I := I) (M := M) g ↔ MemH1Lp (I := I) (M := M) g u := Iff.rfl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity
 
 end
 

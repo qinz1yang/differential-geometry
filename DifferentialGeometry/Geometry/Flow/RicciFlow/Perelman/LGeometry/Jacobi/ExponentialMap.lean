@@ -18,14 +18,8 @@ attribute [-instance] InnerProductSpace.toNormedSpace
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open MeasureTheory
 
 universe u uE uH
@@ -37,14 +31,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasLJacobiAt_lExp
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (Z V : TangentSpace I x) (tau : Real)
     (hpos : (Z, tau) ∈ lExpPosDom S D T x) :
@@ -141,8 +135,8 @@ theorem hasLJacobiAt_lExp
       exact WithTop.coe_le_coe.mpr le_top)
   have hA : DifferentiableAt Real
       (chartRepAt (I := I) delta
-        (fun r : Real ↦ lVelocity (I := I) delta r) s) s := by
-    exact differentiableAt_chartRepAt_curveVelocity (I := I) (γ := delta) (t := s) hdelta2
+        (fun r : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) delta r) s) s := by
+    exact ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity (I := I) (γ := delta) (t := s) hdelta2
   have hcurve : Set.EqOn alpha delta (Set.Ioi 0) := by
     intro r hr
     simp only [alpha, delta, gamma, squareReparametrization, lExp]

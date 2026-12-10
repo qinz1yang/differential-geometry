@@ -9,22 +9,22 @@ public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
 
 
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 noncomputable section
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Exponential (contMDiff_scaledExp)
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential (contMDiff_scaledExp)
 open DifferentialGeometry.Analysis.Calculus (calc_C1_small)
-open DifferentialGeometry.Geometry.Riemannian.Exponential (tanLen tanLen_smul exists_pos_le_finset)
+open DifferentialGeometry.Geometry.Exponential (tanLen tanLen_smul exists_pos_le_finset)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -250,7 +250,7 @@ omit [FiniteDimensional ℝ E] in
 theorem CkAtlas.isOpen_U {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] (A : CkAtlas I M) (i : Fin A.n) : IsOpen (A.U i) :=
   by
-    unfold DifferentialGeometry.Geometry.Riemannian.Exponential.CkAtlas.U
+    unfold DifferentialGeometry.Geometry.Exponential.CkAtlas.U
     rw [extChartAt_source]
     exact isOpen_extChartAt_preimage (I := I) (A.ctr i) isOpen_ball
 
@@ -293,7 +293,7 @@ omit [LocallyCompactSpace M] in
 theorem edist_scaledExp_le (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (p : M) :
     Manifold.riemannianEDist I p (scaledExp g hEnorm X μ p) ≤
       ENNReal.ofReal (|μ| * tanLen g (secBundle X p)) := by
-  have h := intrinsicGeodesic_riemannianEDist_le_radius (I := I) g hEnorm p (μ • X p)
+  have h := Comparison.Convexity.intrinsicGeodesic_riemannianEDist_le_radius (I := I) g hEnorm p (μ • X p)
     (t := 1) zero_le_one
   have h2 : tanLen g (⟨p, μ • X p⟩ : TangentBundle I M) =
       |μ| * tanLen g (secBundle X p) := tanLen_smul g p μ (X p)
@@ -350,7 +350,7 @@ theorem transfer_family_good (A : CkAtlas I M) {D : Set M} (hD : IsCompact D)
   choose e he hcalc using hcalc
   obtain ⟨ε0, hε0, hε0le⟩ := exists_pos_forall_le_fin A.n e he
   obtain ⟨δ, hδ, hleb⟩ := lebesgue_riemannian (I := I) hD (fun i => A.isOpen_U i)
-    (by simpa [DifferentialGeometry.Geometry.Riemannian.Exponential.CkAtlas.cover] using hDA)
+    (by simpa [DifferentialGeometry.Geometry.Exponential.CkAtlas.cover] using hDA)
   obtain ⟨δ0, hδ0, hδ0le⟩ : ∃ δ0 : ℝ, 0 < δ0 ∧ ENNReal.ofReal δ0 ≤ δ := by
     rcases eq_top_or_lt_top δ with h | h
     · exact ⟨1, one_pos, by simp [h]⟩
@@ -471,4 +471,4 @@ theorem exists_pos_le_forall_le_nat (k : ℕ) (η : (j : ℕ) → j ≤ k → �
   obtain ⟨θ, hθ, h⟩ := key k le_rfl
   exact ⟨θ, hθ, fun j hj => h j hj hj⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

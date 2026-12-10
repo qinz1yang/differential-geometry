@@ -15,7 +15,7 @@ open scoped Manifold ContDiff ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.Algebra.Group
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Group
 
 noncomputable def coprodIFinConsEquivCoprod {n : ℕ} (G : Fin (n + 1) → Type u)
     [∀ i, Group (G i)] :
@@ -61,7 +61,7 @@ noncomputable def coprodIFinOneEquiv {H : Fin 1 → Type u} [∀ i, Group (H i)]
       ext g
       simp)
 
-end DifferentialGeometry.Algebra.Group
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Group
 
 namespace DifferentialGeometry.Topology
 
@@ -127,7 +127,7 @@ theorem finiteConnectedSumStatement_singleton (M : ConnectedClosedOrientedManifo
   let : PathConnectedSpace (finiteConnectedSum [M]).Carrier :=
     PathConnectedSpace.of_locallyPathConnectedSpace
   exact (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected y (x 0)).trans
-    (DifferentialGeometry.Algebra.Group.coprodIFinOneEquiv
+    (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Group.coprodIFinOneEquiv
       (H := fun i : Fin 1 =>
         FundamentalGroup (((M :: []) : List (ConnectedClosedOrientedManifold.{u} 3)).get i).Carrier
           (x i))).symm
@@ -174,7 +174,7 @@ theorem finiteConnectedSumFreeProduct_of_connectedSumBased
           have htail := (ih xtail q).some
           exact hM.trans
             (((MulEquiv.refl (FundamentalGroup M.Carrier (x 0))).coprodCongr htail).trans
-              (DifferentialGeometry.Algebra.Group.coprodIFinConsEquivCoprod
+              (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Group.coprodIFinConsEquivCoprod
                 (G := fun i : Fin (M :: N :: R').length =>
                   FundamentalGroup ((M :: N :: R').get i).Carrier (x i))).symm)
 
@@ -198,8 +198,8 @@ theorem finiteConnectedSum_freeProduct_of_connectedSumBased
 
 theorem connectedSumBasedFreeProduct_of_open_cover
     (h : ∀ (M N : ConnectedClosedOrientedManifold.{u} 3),
-      ∃ (BM : ThreeManifold.SmoothEmbeddedClosedThreeCellWithCollar M.Carrier)
-        (BN : ThreeManifold.SmoothEmbeddedClosedThreeCellWithCollar N.Carrier)
+      ∃ (BM : VanKampen.SmoothEmbeddedClosedThreeCellWithCollar M.Carrier)
+        (BN : VanKampen.SmoothEmbeddedClosedThreeCellWithCollar N.Carrier)
         (U V : Set (connectedSum M N).Carrier),
         IsOpen U ∧ IsOpen V ∧ U ∪ V = Set.univ ∧
           chosenPoint (connectedSum M N) ∈ U ∩ V ∧
@@ -217,17 +217,17 @@ theorem connectedSumBasedFreeProduct_of_open_cover
   obtain ⟨BM, BN, U, V, hU, hV, hUV, hx, ⟨eU⟩, ⟨eV⟩, hUVsconn⟩ := h M N
   refine ⟨?_⟩
   letI : PathConnectedSpace BM.complement :=
-    ThreeManifold.pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
+    VanKampen.pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BM.toFun BM.injective_toFun BM.continuous_toFun BM.isSmoothEmbedding_interior
       BM.twoSidedCollar
   letI : PathConnectedSpace BN.complement :=
-    ThreeManifold.pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
+    VanKampen.pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
       BN.twoSidedCollar
   let k₀ : BM.complement := Classical.choice (inferInstance : Nonempty BM.complement)
   let l₀ : BN.complement := Classical.choice (inferInstance : Nonempty BN.complement)
-  have hUpath : PathConnectedSpace U := ThreeManifold.pathConnectedSpace_of_homotopyEquiv eU
-  have hVpath : PathConnectedSpace V := ThreeManifold.pathConnectedSpace_of_homotopyEquiv eV
+  have hUpath : PathConnectedSpace U := VanKampen.pathConnectedSpace_of_homotopyEquiv eU
+  have hVpath : PathConnectedSpace V := VanKampen.pathConnectedSpace_of_homotopyEquiv eV
   letI := hUpath
   letI := hVpath
   letI := hUVsconn
@@ -237,7 +237,7 @@ theorem connectedSumBasedFreeProduct_of_open_cover
         (eU k₀)).somePath eV
       (PathConnectedSpace.joined (VanKampen.rightBasepoint V (chosenPoint (connectedSum M N)) hx.2)
         (eV l₀)).somePath).symm.trans
-    ((ThreeManifold.fundamentalGroupSourceFreeProductEquivCoprod k₀ l₀).trans
+    ((VanKampen.fundamentalGroupSourceFreeProductEquivCoprod k₀ l₀).trans
       ((BM.fundamentalGroupComplementEquiv k₀).coprodCongr
         (BN.fundamentalGroupComplementEquiv l₀)))).trans
     ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (k₀ : M.Carrier)
@@ -247,10 +247,10 @@ theorem connectedSumBasedFreeProduct_of_open_cover
 
 theorem connectedSumBasedFreeProduct_of_neck_realization
     (h : ∀ (M N : ConnectedClosedOrientedManifold.{u} 3),
-      ∃ (BM : ThreeManifold.SmoothEmbeddedClosedThreeCellWithCollar M.Carrier)
-        (BN : ThreeManifold.SmoothEmbeddedClosedThreeCellWithCollar N.Carrier)
+      ∃ (BM : VanKampen.SmoothEmbeddedClosedThreeCellWithCollar M.Carrier)
+        (BN : VanKampen.SmoothEmbeddedClosedThreeCellWithCollar N.Carrier)
         (glue : CellBoundary 3 ≃ₜ CellBoundary 3),
-        Nonempty (ThreeManifold.EmbeddedCellConnectedSum BM BN glue ≃ₜ
+        Nonempty (VanKampen.EmbeddedCellConnectedSum BM BN glue ≃ₜ
           (connectedSum M N).Carrier)) :
     ∀ M N : ConnectedClosedOrientedManifold.{u} 3,
       connectedSumBasedFreeProduct M N := by
@@ -267,17 +267,17 @@ theorem connectedSumBasedFreeProduct_of_neck_realization
   let : PathConnectedSpace (connectedSum M N).Carrier :=
     PathConnectedSpace.of_locallyPathConnectedSpace
   obtain ⟨BM, BN, glue, ⟨φ⟩⟩ := h M N
-  let b : CellBoundary 3 := ThreeManifold.connectedSumNeckBoundaryBasepoint
+  let b : CellBoundary 3 := VanKampen.connectedSumNeckBoundaryBasepoint
   refine ⟨(FundamentalGroup.fundamentalGroupMulEquivOfPathConnected
-      (φ (ThreeManifold.connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b))
+      (φ (VanKampen.connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b))
       (chosenPoint (connectedSum M N))).symm.trans
-    (((ThreeManifold.fundamentalGroupEquivConnectedSum BM BN glue b).trans
+    (((VanKampen.fundamentalGroupEquivConnectedSum BM BN glue b).trans
       (DifferentialGeometry.Topology.fundamentalGroupMulEquivOfHomotopyEquiv
         φ.toHomotopyEquiv
-        (ThreeManifold.connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b)
-        (φ (ThreeManifold.connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b))
+        (VanKampen.connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b)
+        (φ (VanKampen.connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b))
         rfl)).symm.trans
-      ((ThreeManifold.fundamentalGroupSourceFreeProductEquivCoprod
+      ((VanKampen.fundamentalGroupSourceFreeProductEquivCoprod
           (BM.boundaryMap b : M.Carrier) (BN.boundaryMap (glue b) : N.Carrier)).trans
         ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected
             (BM.boundaryMap b : M.Carrier) (chosenPoint M)).coprodCongr
@@ -289,17 +289,17 @@ theorem connectedSumBasedFreeProduct_of_orientedBallCharts
     connectedSumBasedFreeProduct M N :=
   connectedSumBasedFreeProduct_of_neck_realization
     (fun M N =>
-      ⟨ThreeManifold.smoothEmbeddedClosedThreeCellWithCollarOfBallChart
+      ⟨VanKampen.smoothEmbeddedClosedThreeCellWithCollarOfBallChart
           (orientedBallChart M).toBallChart,
-        ThreeManifold.smoothEmbeddedClosedThreeCellWithCollarOfBallChart
+        VanKampen.smoothEmbeddedClosedThreeCellWithCollarOfBallChart
           (orientedBallChart N).toBallChart,
-        CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.trans
+        VanKampen.cellBoundaryThreeHomeomorphSphereTwo.trans
           (boundaryAttachment.1.toHomeomorph.trans
-            CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.symm),
-        ThreeManifold.exists_embeddedCellConnectedSum_homeomorph_connectedSum M N _ _
-          (ThreeManifold.embeddedCellChartIdentification_smoothEmbeddedClosedThreeCellWithCollarOfBallChart
+            VanKampen.cellBoundaryThreeHomeomorphSphereTwo.symm),
+        VanKampen.exists_embeddedCellConnectedSum_homeomorph_connectedSum M N _ _
+          (VanKampen.embeddedCellChartIdentification_smoothEmbeddedClosedThreeCellWithCollarOfBallChart
             (orientedBallChart M).toBallChart)
-          (ThreeManifold.embeddedCellAttachingCompatibility_smoothEmbeddedClosedThreeCellWithCollarOfBallChart
+          (VanKampen.embeddedCellAttachingCompatibility_smoothEmbeddedClosedThreeCellWithCollarOfBallChart
             (orientedBallChart N).toBallChart
             boundaryAttachment.1.toHomeomorph)⟩)
     M N

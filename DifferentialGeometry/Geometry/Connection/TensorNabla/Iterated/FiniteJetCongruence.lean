@@ -8,8 +8,8 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -31,7 +31,7 @@ theorem metricCovariantDerivative_eq_of_coordinate_one_jet
     have hzero := congrArg (fun T => T (fun i : Fin 0 => Fin.elim0 i))
       (hjet 0 (by omega))
     simpa only [iteratedFDeriv_zero_apply,
-      tensor0SModelInChart_center_eq_tensor0SModelAt] using hzero
+      FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt] using hzero
   have hderiv :
       fderiv ℝ (tensor0SModelInChart s x A) (extChartAt I x x) =
         fderiv ℝ (tensor0SModelInChart s x B) (extChartAt I x x) := by
@@ -48,13 +48,13 @@ private theorem metricCovariantDerivative_apply_eq_local
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (x : M) (slots : Fin s → TangentSpace I x) :
     metricCovariantDerivative g s A x (Fin.cons (X x) slots) =
-      localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x slots := by
+      Regularity.localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x slots := by
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   have hcoord : ∀ (k : ℕ) (T : Tensor0SSpace k I x) (slots : Fin k → TangentSpace I x),
       tensor0SModelAt k x x T
         (fun a => e.continuousLinearMapAt ℝ x (slots a)) = T slots := by
     intro k T slots
-    rw [tensor0SModelAt_apply]
+    rw [FixedChart.tensor0SModelAt_apply]
     congr 1
     funext a
     exact e.symmL_continuousLinearMapAt (R := ℝ)
@@ -77,19 +77,19 @@ private theorem metricCovariantDerivative_apply_eq_local
     rw [← hcoord]
     rw [hcons]
     unfold metricCovariantDerivative
-    rw [tensor0SModelAt_trivializationAt_symm, totalCovDeriv_tensor0SModelAt_apply_cons]
+    rw [tensor0SModelAt_trivializationAt_symm, Iterated.totalCovDeriv_tensor0SModelAt_apply_cons]
   have hlocal :
-      localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x slots =
+      Regularity.localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x slots =
         covariantDerivTensor0SModelAt s
           (fderivWithin ℝ (tensor0SModelInChart s x A) (Set.range I) z Xm)
           (connectionEndomorphismInChart (leviCivitaConnection g)
             (fun y => X y) x z)
           (tensor0SModelInChart s x A z) vm := by
     rw [← hcoord]
-    unfold localCovariantDerivTensor0SAt
+    unfold Regularity.localCovariantDerivTensor0SAt
     rw [tensor0SModelAt_trivializationAt_symm]
     unfold covariantDerivTensor0SModelWithin
-    rw [vector_field_model_pullback_within_eq_mpullback_within]
+    rw [Regularity.vector_field_model_pullback_within_eq_mpullback_within]
     have hX : VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I x).symm
         (fun y : M => X y) (Set.range I) z = Xm := by
       simp only [z, Xm, e, VectorField.mpullbackWithin_apply]
@@ -109,7 +109,7 @@ private theorem metricCovariantDerivative_apply_eq_local
       (leviCivitaConnection g) (fun y => X y) x v
   rw [htotal, hlocal, hΓ]
   rw [show z = extChartAt I x x from rfl,
-    tensor0SModelInChart_center_eq_tensor0SModelAt]
+    FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt]
 
 private theorem tensor0SModelInChart_differentiableWithinAt_of_contMDiffAt_one
     (s : ℕ) (A : (y : M) → Tensor0SSpace s I y) (x : M)
@@ -155,16 +155,16 @@ theorem metricCovariantDerivative_apply_of_contMDiffAt
           ((leviCivitaConnection g (V a) x) (X x))) := by
   have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun y => A y (fun a => V a y)) x :=
-    (TensorMultilinear.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
+    (Multilinear.Bundle.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
       (by norm_num)
   have hmodel := tensor0SModelInChart_differentiableWithinAt_of_contMDiffAt_one s A x hA
   rw [metricCovariantDerivative_apply_eq_local]
-  exact localCovariantDerivTensor0SAt_eval_moving
+  exact Regularity.localCovariantDerivTensor0SAt_eval_moving
     (leviCivitaConnection g) X A V x hpair hmodel
     (fun a => (hV a).mdifferentiableAt (by norm_num))
-    (fun a => tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt_one
+    (fun a => Regularity.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt_one
       (V a) x (hV a))
-    (fun a i => tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt_one
+    (fun a i => Regularity.tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt_one
       (V a) x (hV a) i)
 
 end DifferentialGeometry.Geometry.Connection

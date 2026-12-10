@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -75,4 +75,4 @@ theorem hasAtLeastEnds_two_of_proper_maps_into_separated_sets
       · exact (hne (by simpa only [a, b, hi, hj, ite_true, ite_false] using hij.symm)).elim
       · exact (Fin.eq_one_of_ne_zero i hi).trans (Fin.eq_one_of_ne_zero j hj).symm
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

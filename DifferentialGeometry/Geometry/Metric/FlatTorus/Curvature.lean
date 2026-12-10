@@ -14,15 +14,15 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem torMetric_rm04 (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (y : DifferentialGeometry.FlatTorus.Tor Λ)
     (v w : TangentSpace 𝓘(ℝ, E3) y) :

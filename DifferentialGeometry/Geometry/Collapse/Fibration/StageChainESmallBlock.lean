@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +23,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -201,7 +201,7 @@ theorem smallBlock_eq_zero (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) {st :
   have hin := stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ (by linarith) hLΛ st
     (C.toChain.sel st) (C.toChain.hsel st) hΞ hS hmo
   have hc := hρ (cgpMarkerCentre P.toLocalChartFamily a)
-  refine DifferentialGeometry.MetricGeometry.CloudSmoothing.linearMap_eq_zero_on_ball O _ hin.1 (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2)
+  refine DifferentialGeometry.Geometry.Metric.linearMap_eq_zero_on_ball O _ hin.1 (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2)
     (τ := S st * (25 / 3 * ρ (cgpMarkerCentre P.toLocalChartFamily a)))
     (fun i hi hri => ?_) hy ?_ hw hwy
   · have hl : 25 / 3 * ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ (C.toChain.sel st i) := by

@@ -13,13 +13,13 @@ open Convexity.StdSimplex (coordinateSet coordinateMap continuous_coordinateMap
   coordinateEquiv coordinateHomeomorph coordinateEquiv_map)
 open scoped Simplicial Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Homology
 
-namespace SimplexDegree
+
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 def orientedSimplexFace (i : Fin 4) :
     C(coordinateSet ℝ (Fin 3), coordinateSet ℝ (Fin 4)) :=
@@ -123,8 +123,8 @@ def standardTetrahedronSimplex :
   toFun q := (ULift.up (positiveTetrahedron ((coordinateHomeomorph ℝ _).symm q)) :
     liftedSphereSpace.{u} 1)
   continuous_toFun :=
-    (Homeomorph.ulift (X := ThreeSpace) :
-        liftedSphereSpace.{u} 1 ≃ₜ ThreeSpace).symm.continuous.comp
+    (Homeomorph.ulift (X := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+        liftedSphereSpace.{u} 1 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).symm.continuous.comp
       (positiveTetrahedron.continuous.comp (coordinateHomeomorph ℝ _).symm.continuous)
 
 theorem standardTetrahedronSimplex_face_ne_zero (i : Fin 4)
@@ -218,7 +218,7 @@ theorem euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass :
         (integralPuncturedSpaceSphereHomologyEquiv
           (liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass)) := by
-  rw [← DifferentialGeometry.RicciFlow.Surgery.Topology.isUnit_apply_iff_bijective_zsmul
+  rw [← DifferentialGeometry.Topology.ThreeManifold.isUnit_apply_iff_bijective_zsmul
     (integralEuclideanLocalTopZeroEquiv (liftedSphereSpace.{u} 1) 1
       (liftedSphereSpace_finrank 1)) euclideanStandardSimplexClass]
   have h : integralEuclideanLocalTopZeroEquiv (liftedSphereSpace.{u} 1) 1
@@ -321,7 +321,7 @@ theorem euclideanStandardSimplexClass_generator_iff_puncturedBoundaryClass_gener
           (liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass.{u}) :=
   (euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass).trans
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.isUnit_apply_iff_bijective_zsmul
+    (DifferentialGeometry.Topology.ThreeManifold.isUnit_apply_iff_bijective_zsmul
       (integralSphereTopHomologyEquiv 1
         (liftedSphereSpace.{u} 1) (liftedSphereSpace_finrank 1))
       (integralPuncturedSpaceSphereHomologyEquiv
@@ -424,7 +424,7 @@ theorem integralChainHom_ext {n : ℕ}
   have hk : (ULift.up k : ULift.{u} ℤ) = k • (ULift.up (1 : ℤ) : ULift.{u} ℤ) := by
     ext
     simp
-  rw [hk, map_zsmul, map_zsmul, h, DifferentialGeometry.Topology.SimplexDegree.integralChainHom_apply_one]
+  rw [hk, map_zsmul, map_zsmul, h, DifferentialGeometry.Topology.Homology.integralChainHom_apply_one]
 
 theorem integralChainHom_sub (n : ℕ) (c d : (integralSingularChains X).X n) :
     integralChainHom n (c - d) = integralChainHom n c - integralChainHom n d := by
@@ -460,7 +460,7 @@ theorem integralChainLiftCycle_apply (n : ℕ) (c : (integralSingularChains X).X
     ((integralSingularChains X).liftCycles_i (integralChainHom (n + 1) c) n
       ((ComplexShape.down ℕ).next_eq' (by rfl))
       (by rw [integralChainHom_d n c, hc, integralChainHom_zero]))
-  rw [ModuleCat.comp_apply, DifferentialGeometry.Topology.SimplexDegree.integralChainHom_apply_one] at h
+  rw [ModuleCat.comp_apply, DifferentialGeometry.Topology.Homology.integralChainHom_apply_one] at h
   rw [integralChainLiftCycle]
   exact h
 
@@ -546,7 +546,7 @@ theorem simplexBoundaryLiftedChain_apply_boundary :
 theorem integralChainHom_simplexBoundaryLiftedChain :
     integralChainHom 2 (simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ))) =
       simplexBoundaryLiftedChain.{u} :=
-  (DifferentialGeometry.Topology.SimplexDegree.integralChainHom_ext (M := simplexBoundaryLiftedChain.{u})
+  (DifferentialGeometry.Topology.Homology.integralChainHom_ext (M := simplexBoundaryLiftedChain.{u})
     (c := simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ))) rfl).symm
 
 theorem simplexBoundaryLiftedChain_class_eq_integralHomologyClass :
@@ -609,7 +609,7 @@ theorem simplexBoundarySphereFilling_of_integralHomologyClass_eq
     simplexBoundaryLiftedChain_apply_boundary squareSphereFundamentalChain_boundary h
   unfold SimplexBoundarySphereFilling
   exact ⟨integralChainHom 3 b, Or.inl (by
-    rw [integralChainHom_d 2 b, hb, DifferentialGeometry.Topology.SimplexDegree.integralChainHom_sub,
+    rw [integralChainHom_d 2 b, hb, DifferentialGeometry.Topology.Homology.integralChainHom_sub,
       integralChainHom_simplexBoundaryLiftedChain])⟩
 
 theorem simplexBoundarySphereFilling_iff_integralHomologyClass_eq :
@@ -678,6 +678,6 @@ theorem euclideanStandardSimplexClass_generator_iff_simplexBoundarySphereFilling
   (euclideanStandardSimplexClass_generator_iff_simplexBoundarySphereAlignment hg).trans
     simplexBoundarySphereAlignment_iff_filling_or_class_eq_neg
 
-end SimplexDegree
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Homology

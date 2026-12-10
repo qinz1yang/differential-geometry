@@ -13,13 +13,13 @@ open scoped Manifold ContDiff Bundle ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open OrbifoldThinRegions (thinRegion)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds (thinRegion)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-local notation "B₃" => DifferentialGeometry.HyperbolicBoundary.BoundaryH 3
+local notation "B₃" => _root_.DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.BoundaryH 3
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -30,8 +30,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -56,15 +56,15 @@ theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
       ∀ (r : ℝ) (S : Set B₃) (p q : H₃) (R : ℝ),
         p ∈ interior (thinRegion (by decide : 1 ≤ 3) σ.range r S) →
         q ∈ interior (thinRegion (by decide : 1 ≤ 3) σ.range r S) →
         riemannianBallOf g (pH p) R ⊆ pH '' interior (thinRegion (by decide : 1 ≤ 3) σ.range r S) →
         ∀ (b : H₃ → ℝ), LipschitzWith 1 b →
-        (∀ γ : CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range S, ∀ z : H₃,
-          b ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (γ : ProjectiveOrthogonalGroup.PO 3 1) z) = b z) →
+        (∀ γ : LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range S, ∀ z : H₃,
+          b ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (γ : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) z) = b z) →
         ENNReal.ofReal (min R (|b q - b p| / Real.sqrt (-κ))) ≤ riemannianEDistOf g (pH p) (pH q) := by
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -90,9 +90,9 @@ theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
   intro i r S p q R hp hq hball b hLip hinv
   let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
   let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
-  let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+  let _ := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σ.range
   let piQ : H₃ → MulAction.orbitRel.Quotient σ.range H₃ := Quotient.mk _
   let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
   have hF (z : H₃) : F (piQ z) = pH z :=
@@ -104,7 +104,7 @@ theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by
     have hd : IsDiscrete (SetLike.coe ρ.range) := SetLike.isDiscrete_iff_discreteTopology.mpr inferInstance
     rw [show σ = (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-      (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ from rfl,
+      (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ from rfl,
       MonoidHom.range_comp]
     exact hd.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
   have hmodel : piQ '' Metric.ball p (Real.sqrt (-κ) * R) ⊆
@@ -115,7 +115,7 @@ theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
       exact he ▸ ⟨y, hy, rfl⟩
     obtain ⟨u, hu, heu⟩ := hball hyimage
     exact ⟨u, hu, hfiber heu⟩
-  have hlabel := OrbifoldThinRegions.ball_subset_interior_thinRegion_of_quotient_image_subset
+  have hlabel := LorentzModel.Orbifolds.ball_subset_interior_thinRegion_of_quotient_image_subset
     (by decide : 1 ≤ 3) σ.range hΓ r S hp hmodel
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : T3Space M := inferInstance
@@ -137,7 +137,7 @@ theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
       ∀ y ∈ interior (thinRegion (by decide : 1 ≤ 3) σ.range r S),
         pH x = pH y → b x = b y := by
     intro x hx y hy hxy
-    exact OrbifoldThinRegions.eq_of_quotient_eq_of_mem_interior_thinRegion
+    exact LorentzModel.Orbifolds.eq_of_quotient_eq_of_mem_interior_thinRegion
       (by decide : 1 ≤ 3) σ.range hΓ r S b hinv hx hy (hfiber hxy)
   have hR : Metric.ball p (Real.sqrt (-κ) * R) ⊆
       interior (thinRegion (by decide : 1 ≤ 3) σ.range r S) := hlabel

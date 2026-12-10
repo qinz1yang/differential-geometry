@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Metric
 open scoped ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -56,7 +56,7 @@ end StageSlot
 def gafStageCutoff (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) (st : Fin 3) :
     BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
-  ![markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
+  ![Calculus.Cutoff.markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P),
     gafStageTwoCutoff P.toLocalChartFamily P.zero, gafStageThreeCutoff P.toLocalChartFamily P.zero]
     st

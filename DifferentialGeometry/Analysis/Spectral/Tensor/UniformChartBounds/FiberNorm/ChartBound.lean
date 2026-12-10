@@ -11,25 +11,22 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (fiberNormSqSummand
     riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle Metric
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField Metric
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -53,9 +50,9 @@ private lemma exists_chartGramMatrix_quadForm_lower_bound_on_compact
           c * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
             ∑ i : Fin (Module.finrank ℝ E),
               ∑ j : Fin (Module.finrank ℝ E),
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j := by
   obtain ⟨c, hc, hbound⟩ :=
-    DifferentialGeometry.Tensor.Coordinates.exists_pos_mul_dotProduct_le_chartGramMatrix
+    DifferentialGeometry.Geometry.Metric.Coordinates.exists_pos_mul_dotProduct_le_chartGramMatrix
       g α hKα_compact hKα_sub_baseSet
   refine ⟨c, hc, fun b hb ξ => ?_⟩
   simpa only [dotProduct, Matrix.mulVec, Finset.mul_sum, sq, mul_comm, mul_left_comm,
@@ -73,7 +70,7 @@ private lemma exists_chartGramMatrix_quadForm_lower_bound_on_pouTsupport
           c * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
             ∑ i : Fin (Module.finrank ℝ E),
               ∑ j : Fin (Module.finrank ℝ E),
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j :=
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j :=
   exists_chartGramMatrix_quadForm_lower_bound_on_compact
     (I := I) (M := M) g α
     (pouTsupport_isCompact (I := I) (M := M) α)
@@ -128,7 +125,7 @@ private lemma sum_sq_repr_le_inv_c
           c * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
             ∑ i : Fin (Module.finrank ℝ E),
               ∑ j : Fin (Module.finrank ℝ E),
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j)
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j)
     {b : M}
     (hb : b ∈ tsupport
         (fun x : M =>
@@ -137,7 +134,7 @@ private lemma sum_sq_repr_le_inv_c
     (hA_one :
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j * A i * A j = 1) :
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j * A i * A j = 1) :
     (∑ i : Fin (Module.finrank ℝ E), A i ^ 2) ≤ 1 / c := by
   have hlower := hG_lower b hb A
   rw [hA_one] at hlower
@@ -160,14 +157,14 @@ private lemma mkPiAlgebra_inner_eK_expand_repr
     (hA :
       ∀ i : Fin n,
         e i = ∑ j : Fin (Module.finrank ℝ E),
-          A i j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) :
+          A i j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) :
     ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
         (fun k : Fin r => g.inner b (e (K k)))) =
       ∑ I' : Fin r → Fin (Module.finrank ℝ E),
         (∏ k : Fin r, A (K k) (I' k)) •
           ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
             (fun k : Fin r =>
-              g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b))) := by
+              g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (I' k) b))) := by
   classical
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
@@ -176,7 +173,7 @@ private lemma mkPiAlgebra_inner_eK_expand_repr
       g.inner b (e (K k)) (v k) =
         ∑ j : Fin (Module.finrank ℝ E),
           A (K k) j *
-            g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (v k) := by
+            g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) (v k) := by
     intro k
     rw [hA (K k)]
     rw [map_sum, sum_apply]
@@ -185,7 +182,7 @@ private lemma mkPiAlgebra_inner_eK_expand_repr
   trans (∏ k : Fin r,
         ∑ j : Fin (Module.finrank ℝ E),
           A (K k) j *
-            g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (v k))
+            g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) (v k))
   · exact Finset.prod_congr rfl (fun k _ => h_each k)
   rw [Finset.prod_univ_sum]
   rw [Fintype.piFinset_univ]
@@ -194,15 +191,15 @@ private lemma mkPiAlgebra_inner_eK_expand_repr
       (∏ k : Fin r, A (K k) (I' k)) •
         ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
           (fun k : Fin r =>
-            g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))) v).symm
+            g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (I' k) b)))) v).symm
   refine Finset.sum_congr rfl ?_
   intro I' _
   change ∏ k, A (K k) (I' k) *
-      g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b) (v k) =
+      g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (I' k) b) (v k) =
     (∏ k : Fin r, A (K k) (I' k)) •
       (((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
         (fun k : Fin r =>
-          g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b))) v)
+          g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (I' k) b))) v)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
     ContinuousMultilinearMap.mkPiAlgebra_apply, smul_eq_mul]
   rw [← Finset.prod_mul_distrib]
@@ -217,19 +214,19 @@ private lemma tensor0S_apply_eJ_expand_repr
     (hA :
       ∀ i : Fin n,
         e i = ∑ j : Fin (Module.finrank ℝ E),
-          A i j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
+          A i j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)
     (X : ContinuousMultilinearMap ℝ (fun _ : Fin s => TangentSpace I b) ℝ)
     (J : Fin s → Fin n) :
     X (fun k : Fin s => e (J k)) =
       ∑ J' : Fin s → Fin (Module.finrank ℝ E),
         (∏ l : Fin s, A (J l) (J' l)) *
-          X (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (J' k) b) := by
+          X (fun k : Fin s => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (J' k) b) := by
   classical
   have h_eq_fn :
       (fun k : Fin s => e (J k)) =
         fun k : Fin s =>
           ∑ j : Fin (Module.finrank ℝ E),
-            A (J k) j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b := by
+            A (J k) j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b := by
     funext k; exact hA (J k)
   rw [h_eq_fn]
   rw [ContinuousMultilinearMap.map_sum_finset]
@@ -248,7 +245,7 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
     (hA :
       ∀ i : Fin n,
         e i = ∑ j : Fin (Module.finrank ℝ E),
-          A i j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
+          A i j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)
     (K : Fin r → Fin n) (J : Fin s → Fin n) :
     fiberNormSqSummand (I := I) (M := M) g b r s T n e K J ≤
       (∏ k : Fin r,
@@ -260,7 +257,7 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
             fiberNormSqSummand (I := I) (M := M) g b r s T
               (Module.finrank ℝ E)
               (fun i : Fin (Module.finrank ℝ E) =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) I' J') := by
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) I' J') := by
   classical
   have h_cov_expand :=
     mkPiAlgebra_inner_eK_expand_repr (I := I) (M := M) g α r e K A hA
@@ -273,7 +270,7 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
             (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
               ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
                 (fun k : Fin r =>
-                  g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b))) := by
+                  g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (I' k) b))) := by
     have h := congrArg
       (fun X => (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm X)
       h_cov_expand
@@ -289,7 +286,7 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
               ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
                 ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
                   (fun k : Fin r =>
-                    g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))) := by
+                    g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (I' k) b)))) := by
     rw [h_cov_expand_TSp, map_sum]
     refine Finset.sum_congr rfl ?_
     intro I' _
@@ -308,8 +305,8 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
           ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
             ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
               (fun k : Fin r =>
-                g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (p.1 k) b)))))
-        (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (p.2 k) b)
+                g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (p.1 k) b)))))
+        (fun k : Fin s => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (p.2 k) b)
     with hYfn_def
   set αfn : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
     fun p =>
@@ -320,7 +317,7 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
         ∑ J' : Fin s → Fin (Module.finrank ℝ E),
           (∏ l : Fin s, A (J l) (J' l)) *
             Tensor0SSpace.eval Z (fun k : Fin s =>
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (J' k) b) := by
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (J' k) b) := by
     exact tensor0S_apply_eJ_expand_repr (I := I) (M := M) (s := s)
       e α A hA (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s b Z) J
   have h_XKJ_eq :
@@ -386,7 +383,7 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
                   fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
                     (Module.finrank ℝ E)
                     (fun i : Fin (Module.finrank ℝ E) =>
-                      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
+                      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
                     Idx Jdx) := by
   classical
   set n : ℕ := Module.finrank ℝ E with hn_def
@@ -415,20 +412,20 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
     riemannianFiberNormSq_eq_sum_witness_orthonormal (I := I) (M := M)
       g r s b (S.toSection b)
   subst hn'
-  set Bfam := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb_base with hBfam_def
+  set Bfam := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hb_base with hBfam_def
   set A : Fin (Module.finrank ℝ (TangentSpace I b)) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j => Bfam.repr (e i) j with hA_def
   have hA_expand :
       ∀ i : Fin (Module.finrank ℝ (TangentSpace I b)),
         e i = ∑ j : Fin (Module.finrank ℝ E),
-          A i j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b := by
+          A i j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b := by
     intro i
     have h := Bfam.sum_repr (e i)
     have hBfam_apply : ∀ j : Fin (Module.finrank ℝ E),
-        Bfam j = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b := by
+        Bfam j = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b := by
       intro j
       rw [hBfam_def]
-      exact DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hb_base j
+      exact DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hb_base j
     rw [← h]
     refine Finset.sum_congr rfl (fun j _ => ?_)
     rw [hA_def, hBfam_apply j]
@@ -443,11 +440,11 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
         g.inner b (e i) (e i) =
           ∑ j : Fin (Module.finrank ℝ E),
             ∑ k : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b j k * A i j * A i k := by
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b j k * A i j * A i k := by
       have h_ei : e i = ∑ j : Fin (Module.finrank ℝ E),
-          A i j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b := hA_expand i
+          A i j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b := hA_expand i
       rw [h_ei]
-      have hdotmul := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α b (A i)
+      have hdotmul := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α b (A i)
       rw [← hdotmul]
       simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial]
       refine Finset.sum_congr rfl (fun j _ => ?_)
@@ -457,7 +454,7 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
     have hA_one :
         ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b j k * A i j * A i k = 1 := by
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b j k * A i j * A i k = 1 := by
       rw [← h_expand_inner]; exact h_one
     exact sum_sq_repr_le_inv_c (I := I) (M := M) g α hc_pos hG_lower hb (A i) hA_one
   rw [h_eq]
@@ -467,7 +464,7 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
           fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
             (Module.finrank ℝ E)
             (fun i : Fin (Module.finrank ℝ E) =>
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) I' J' := by
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) I' J' := by
     refine Finset.sum_nonneg ?_
     intro I' _
     refine Finset.sum_nonneg ?_
@@ -478,15 +475,15 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
           ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
             ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
               (fun k => g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))))
-        (fun k => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (J' k) b))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (I' k) b)))))
+        (fun k => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (J' k) b))
   set RHSinner : ℝ :=
     ∑ I' : Fin r → Fin (Module.finrank ℝ E),
       ∑ J' : Fin s → Fin (Module.finrank ℝ E),
         fiberNormSqSummand (I := I) (M := M) g b r s (S.toSection b)
           (Module.finrank ℝ E)
           (fun i : Fin (Module.finrank ℝ E) =>
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) I' J'
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) I' J'
     with hRHSinner_def
   have h_per_KJ :
       ∀ K : Fin r → Fin (Module.finrank ℝ (TangentSpace I b)),
@@ -629,8 +626,8 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
     ring
   exact le_of_eq (h_rhs_compute.trans h_final_alg)
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm
 
 end

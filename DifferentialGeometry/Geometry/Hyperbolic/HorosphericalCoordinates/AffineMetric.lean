@@ -12,7 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Hyperboloid
 
-open Horospherical
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 theorem riemannianMetric_inner_horosphericalLogDiffeomorph_symm_affine
     (m : ℕ) (a b : ℝ) (p v w : Horizontal m × ℝ) :

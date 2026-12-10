@@ -14,15 +14,15 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
   [MeasurableSpace M] [BorelSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -36,7 +36,7 @@ theorem volume_lower_of_local_image_cube
     {v : EuclideanSpace ℝ (Fin 3)} {e : ℝ} (he : 0 < e)
     (himage : {w : EuclideanSpace ℝ (Fin 3) | ∀ j, |w j - v j| ≤ e / 4} ⊆ f '' U) :
     ENNReal.ofReal ((e / 2) ^ 3 / (3 * Real.sqrt 3)) ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g U ∧
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g U ∧
       0 < (e / 2) ^ 3 / (3 * Real.sqrt 3) := by
   have h := cube_le_normalizedHausdorffMeasure_three hf he himage
   rw [normalizedHausdorffMeasure_three_apply_eq_riemannianVolumeMeasure_apply
@@ -51,7 +51,7 @@ theorem volume_lower_of_subtype_image_cube
     {v : EuclideanSpace ℝ (Fin 3)} {e : ℝ} (he : 0 < e)
     (himage : {w : EuclideanSpace ℝ (Fin 3) | ∀ j, |w j - v j| ≤ e / 4} ⊆ range f) :
     ENNReal.ofReal ((e / 2) ^ 3 / (3 * Real.sqrt 3)) ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g U ∧
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g U ∧
       0 < (e / 2) ^ 3 / (3 * Real.sqrt 3) := by
   have h := cube_le_normalizedHausdorffMeasure_three hf.lipschitzOnWith he
     (s := univ) (by simpa only [image_univ] using himage)

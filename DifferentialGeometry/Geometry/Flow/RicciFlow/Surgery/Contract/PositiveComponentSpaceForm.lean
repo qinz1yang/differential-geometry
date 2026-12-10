@@ -24,7 +24,8 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -33,27 +34,27 @@ open scoped EuclideanSpace
 theorem admitsConstantPositiveSectionalCurvature_of_positiveComponent
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (R : Neck.PositiveComponent (M := M.Carrier) Set.univ) :
-    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) := by
+    admitsConstantPositiveSectionalCurvature (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M.Carrier) := by
   cases R with
   | sphere F hs ht =>
     exact DifferentialGeometry.Geometry.Curvature.admitsConstantPositiveSectionalCurvature_of_positiveComponent_sphere M hs ht
   | projective Z presentation F hs ht =>
     obtain ⟨e, he⟩ := presentation.exists_realProjectiveThree_diffeomorph
     let d := e.trans (diffeomorphOfPartialDiffeomorphUniv F hs ht)
-    exact ⟨Diffeomorph.pullbackMetric roundProjectiveMetric d.symm,
+    exact ⟨DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundProjectiveMetric d.symm,
       constantPositiveSectionalCurvatureMetric_pullback roundProjectiveMetric
         constantPositiveSectionalCurvatureMetric_roundProjectiveMetric d.symm⟩
 
-theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveOrRoundComponent
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveOrRoundComponent
+    {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
     (h : ∀ C : ConnectedComponents E.discarded.Carrier,
       Nonempty (Neck.PositiveComponent
         (M := (E.discarded.toClosedOrientedManifold.component C).Carrier) Set.univ) ∨
-      ∃ (S : SolutionFamily (I := ThreeModel)
+      ∃ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (M := (E.discarded.toClosedOrientedManifold.component C).Carrier))
         (ε : ℝ) (x : (E.discarded.toClosedOrientedManifold.component C).Carrier) (t : ℝ),
         Nonempty (RoundComponent S ε x t Set.univ)) : E.poincareStandardDiscarded := by
-  apply MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveCurvatureOrSphereProduct
+  apply EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveCurvatureOrSphereProduct
     E
   intro C
   refine ⟨[E.discarded.toClosedOrientedManifold.component C], ?_,
@@ -71,14 +72,14 @@ theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveOrRo
 open Set in
 theorem isPoincareStandard_of_ball_cap_cover
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {K : Set M.Carrier} (B : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞)
-    (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
-    (cap : Neck.CapCore K)
-    (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :
+    {K : Set M.Carrier} (B : PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M.Carrier ∞)
+    (hB : Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1 ⊆ B.source)
+    (cap : ThreeManifold.CapCore K)
+    (hcover : B '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1 ∪ K = univ) :
     isPoincareStandard M.Carrier := by
   obtain ⟨W⟩ := SphericalCapping.nonempty_positiveComponent_of_ball_cap_cover B hB cap hcover
   exact isPoincareStandard_of_standard_factor M
-    (isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M)
+    (DifferentialGeometry.Geometry.Metric.isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M)
       (admitsConstantPositiveSectionalCurvature_of_positiveComponent M W))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

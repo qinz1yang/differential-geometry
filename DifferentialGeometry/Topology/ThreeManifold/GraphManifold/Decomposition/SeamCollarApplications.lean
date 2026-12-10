@@ -45,7 +45,7 @@ theorem exists_sphereCutCarrier_of_regular_sphere_level (W : CompactCarrier.{u})
     (param : ClosureSphere.{u} → W.Carrier) (hparam : IsSmoothEmbedding (𝓡 2) W.model ∞ param)
     (hSU : range param ⊆ U) (hlev : ∀ z, f (param z) = c)
     (hreg : ∀ z, mfderiv W.model 𝓘(ℝ, ℝ) f (param z) ≠ 0)
-    {n : ℕ} (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
     (hport : ∀ i, Disjoint (closure (E.collar i).target) (range param)) :
     ∃ (S : SphereSeam W) (C : CompactCarrier.{u}) (B : MixedBoundaryCertificate C)
       (_ : B.torusCount = n) (h2 : B.sphereCount = 2) (fold : C.Carrier → W.Carrier),

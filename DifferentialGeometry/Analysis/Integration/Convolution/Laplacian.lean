@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
 public section
 
 noncomputable section
-open Set MeasureTheory InnerProductSpace DifferentialGeometry.Analysis
+open Set MeasureTheory InnerProductSpace
 open scoped Topology ContDiff Convolution
 
 variable {E A B F : Type*}

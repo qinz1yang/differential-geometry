@@ -68,7 +68,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
@@ -174,7 +174,7 @@ private theorem exists_positive_partialDiffeomorph :
   have hn : (univ ×ˢ Ioi (0 : ℝ) : Set (S × ℝ)).Nonempty := by
     let y : S := ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
     exact ⟨(y,1), mem_univ _, by norm_num⟩
-  exact IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (isLocalDiffeomorph_proj.isLocalDiffeomorphOn _) (isOpen_univ.prod isOpen_Ioi)
     hn injOn_proj_positive
 
@@ -232,7 +232,7 @@ private theorem closedSlab_inter_positive_tube {a b : ℝ} (ha : 0 < a) (hab : a
     rw [hta, abs_of_pos ha]
     exact ⟨le_rfl, le_rfl, hab⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 
 end
 
@@ -244,7 +244,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
@@ -322,7 +322,7 @@ private theorem disjoint_frontier_image_closedSlab
   rw [← d.image_frontier, ← d.image_frontier]
   exact disjoint_image_of_injective d.injective (disjoint_frontier_closedSlab ha hb hab)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 
 end
 
@@ -334,7 +334,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 
 open DifferentialGeometry.Topology.SphereSeparation
 
@@ -451,7 +451,7 @@ private theorem exists_boundary_chart_closedSlab_image
   rw [← hq]
   exact exists_boundary_chart_at_positive_slice d hL z
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 
 end
 
@@ -463,7 +463,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
@@ -575,7 +575,7 @@ private theorem exists_normalized_slab_collar
     rw [← image_inter hinj, closedSlab_inter_positive_tube hL hLR.le]
     exact d.toHomeomorph.image_frontier _
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 
 end
 

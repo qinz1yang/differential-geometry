@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Set ContinuousLinearMap
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.MetricRealization
+namespace DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -136,6 +136,6 @@ theorem perturbedInner_isVonNBounded
       hδ_lt (fun u w => hδ x u w) (g.isVonNBounded x)
   simpa [perturbedInner, DifferentialGeometry.Analysis.InnerProductSpace.perturbedInner,
     add_apply] using hgen
-end DifferentialGeometry.Analysis.Spectral.MetricRealization
+end DifferentialGeometry.Geometry.Metric.Perturbation
 
 end

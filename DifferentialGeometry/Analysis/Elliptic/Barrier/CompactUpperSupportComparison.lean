@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Filter Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 

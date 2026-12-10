@@ -14,21 +14,17 @@ public import DifferentialGeometry.Geometry.Metric.SolutionBasic.Defs
 
 section
 
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Set Function Filter Bundle Manifold
 open scoped Manifold Topology ContDiff ENNReal
 
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+
 
 section Pullback
 
@@ -41,15 +37,15 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-def SolutionFamily.pullback [T2Space M]
+def pullback [T2Space M]
     (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N) :
     SolutionFamily (I := I) (M := M) :=
-  { metric := fun t => Diffeomorph.pullbackMetricCross (S.metric t) Φ }
+  { metric := fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) Φ }
 
 variable [T2Space M] [T2Space N]
 variable [BoundarylessManifold I M] [BoundarylessManifold J N]
 
-theorem SolutionFamily.pullback_scalar
+theorem pullback_scalar
     (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N) (t : ℝ) (x : M) :
     (SolutionFamily.pullback S Φ).scalar t x = S.scalar t (Φ x) := by
   simp only [SolutionFamily.scalar, SolutionFamily.pullback]
@@ -64,8 +60,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 end
 
@@ -76,7 +72,7 @@ set_option autoImplicit false
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -85,8 +81,8 @@ variable {E F H G M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-  {D : Geometry.Curvature.RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 end

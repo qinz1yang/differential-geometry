@@ -229,7 +229,7 @@ theorem mom_primitive
       rw [ht]
     rw [hinner] at h
     exact h
-  exact DifferentialGeometry.Analysis.Calculus.Variations.exists_primitive_of_weak_euler
+  exact DifferentialGeometry.Analysis.Calculus.Variation.exists_primitive_of_weak_euler
     hT A hA C hC u (fun t ↦ F t) hFint hEulerInt
 
 theorem mom_rep_cont

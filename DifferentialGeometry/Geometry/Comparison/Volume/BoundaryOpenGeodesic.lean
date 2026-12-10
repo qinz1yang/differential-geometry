@@ -11,10 +11,10 @@ noncomputable section
 
 open Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -51,8 +51,8 @@ private theorem boundaryOpen_gram_germ (g : SmoothRiemannianMetric I M)
 theorem boundaryOpen_christoffel (g : SmoothRiemannianMetric I M)
     (U : Opens M) [openSeparated : T2Space U] (a : U)
     (ha : I.IsInteriorPoint (a : M)) (i j k : Fin (Module.finrank ℝ E)) :
-    chartChristoffel (g.restrictOpen U) a i j k (extChartAt I a a) =
-      chartChristoffel g (a : M) i j k (extChartAt I (a : M) (a : M)) := by
+    Connection.ChartBridge.Christoffel.chartChristoffel (g.restrictOpen U) a i j k (extChartAt I a a) =
+      Connection.ChartBridge.Christoffel.chartChristoffel g (a : M) i j k (extChartAt I (a : M) (a : M)) := by
   have hgram : chartGramMatrix (g.restrictOpen U) a a =
       chartGramMatrix g (a : M) (a : M) := by
     ext r s
@@ -60,11 +60,11 @@ theorem boundaryOpen_christoffel (g : SmoothRiemannianMetric I M)
   have hinv : chartInvGramMatrix (g.restrictOpen U) a a =
       chartInvGramMatrix g (a : M) (a : M) := congrArg (fun A => A⁻¹) hgram
   have hpartial (r s q : Fin (Module.finrank ℝ E)) :
-      partialDeriv r (chartGramOnE (g.restrictOpen U) a s q) (extChartAt I a a) =
-        partialDeriv r (chartGramOnE g (a : M) s q) (extChartAt I a a) :=
-    congrArg (fun D : E →L[ℝ] ℝ => D (chartModelBasis E r))
+      Analysis.Multilinear.Coordinates.partialDeriv r (chartGramOnE (g.restrictOpen U) a s q) (extChartAt I a a) =
+        Analysis.Multilinear.Coordinates.partialDeriv r (chartGramOnE g (a : M) s q) (extChartAt I a a) :=
+    congrArg (fun D : E →L[ℝ] ℝ => D (Analysis.Multilinear.Coordinates.chartModelBasis E r))
       (boundaryOpen_gram_germ g U a ha s q).fderiv_eq
-  simp only [chartChristoffel_def, extChartAt_to_inv, hinv, hpartial]
+  simp only [Connection.ChartBridge.chartChristoffel_def, extChartAt_to_inv, hinv, hpartial]
   rfl
 
 theorem boundaryOpen_geodesicEquation_iff {g : SmoothRiemannianMetric I M}
@@ -87,4 +87,4 @@ theorem boundaryOpen_geodesicEquation_iff {g : SmoothRiemannianMetric I M}
     Topology.IsInducing.subtypeVal.continuousAt_iff (f := γ)
   simp only [HasGeodesicEquationAt, hcont, hcurve, hcontr]
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

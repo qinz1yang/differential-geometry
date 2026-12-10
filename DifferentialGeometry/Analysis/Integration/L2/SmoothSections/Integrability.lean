@@ -20,20 +20,18 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_zero_left)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_zero_left)
 
 noncomputable section
 
-open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor.TensorRSRiemannian
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -42,7 +40,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance Integrability.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 namespace SmoothCcTensor
@@ -191,10 +189,10 @@ theorem continuous_inner_self
     (I := I) (M := M) g r s
     (fun b : M => S.toSection b) (fun b : M => S.toSection b)
     (fun α : M =>
-      (TensorMetricLowering.contMDiffOn_loweredCompose
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose
         (I := I) (M := M) g r s S.toSection α).continuousOn)
     (fun α : M =>
-      (TensorMetricLowering.contMDiffOn_loweredCompose
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose
         (I := I) (M := M) g r s S.toSection α).continuousOn)
 
 theorem continuous_inner_cross
@@ -207,10 +205,10 @@ theorem continuous_inner_cross
     (I := I) (M := M) g r s
     (fun b : M => S.toSection b) (fun b : M => T.toSection b)
     (fun α : M =>
-      (TensorMetricLowering.contMDiffOn_loweredCompose
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose
         (I := I) (M := M) g r s S.toSection α).continuousOn)
     (fun α : M =>
-      (TensorMetricLowering.contMDiffOn_loweredCompose
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose
         (I := I) (M := M) g r s T.toSection α).continuousOn)
 
 theorem aestronglyMeasurable_inner_self
@@ -249,13 +247,13 @@ theorem integrable_inner_cross
 theorem memL2_toFun
     [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ} (S : SmoothCcTensor g r s) :
-    MemL2 (I := I) (M := M) g r s S.toFun :=
+    Pairing.MemL2 (I := I) (M := M) g r s S.toFun :=
   integrable_inner_cross (I := I) (M := M) S S
 
 end SmoothCcTensor
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 end

@@ -58,23 +58,23 @@ open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
-local instance Surgery.Topology.instChartedSpaceCanonicalCapChart : ChartedSpace (EuclideanHalfSpace 3)
-    {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
-  closedBallChartedSpace StandardCap.transitionEnd_pos
-local instance Surgery.Topology.instIsManifoldClosedBallThreeSpace : IsManifold (𝓡∂ 3) ∞
-    {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
-  closedBall_isManifold StandardCap.transitionEnd_pos
+local instance instChartedSpaceCanonicalCapChart : ChartedSpace (EuclideanHalfSpace 3)
+    {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // ‖x‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd} :=
+  closedBallChartedSpace DifferentialGeometry.Geometry.Neck.transitionEnd_pos
+local instance instIsManifoldClosedBallThreeSpace : IsManifold (𝓡∂ 3) ∞
+    {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // ‖x‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd} :=
+  closedBall_isManifold DifferentialGeometry.Geometry.Neck.transitionEnd_pos
 
-namespace Surgery.Topology
+section
 
 def neckRetainedCollarHomeomorph (δ : ℝ) :
-    neckRetainedCollar δ ≃ₜ Sphere 2 × Ico (0 : ℝ) δ⁻¹ where
+    neckRetainedCollar δ ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) δ⁻¹ where
   toFun := fun x => (x.1.1, ⟨x.1.2, x.2⟩)
   invFun := fun p => ⟨(p.1, p.2.1), p.2.2⟩
   left_inv := fun _ => Subtype.ext rfl
@@ -108,7 +108,7 @@ theorem neckRetainedCollar_isManifold {δ : ℝ} (hδ : 0 < δ) :
 def neckRetainedCollarDiffeomorph {δ : ℝ} (hδ : 0 < δ) :
     letI := halfClosedIntervalChartedSpace (inv_pos.mpr hδ)
     letI := neckRetainedCollarChartedSpace hδ
-    neckRetainedCollar δ ≃ₘ⟮𝓡∂ 3, (𝓡 2).prod (𝓡∂ 1)⟯ Sphere 2 × Ico (0 : ℝ) δ⁻¹ := by
+    neckRetainedCollar δ ≃ₘ⟮𝓡∂ 3, (𝓡 2).prod (𝓡∂ 1)⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) δ⁻¹ := by
   letI := halfClosedIntervalChartedSpace (inv_pos.mpr hδ)
   letI := halfClosedInterval_isManifold (inv_pos.mpr hδ)
   letI : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1))
@@ -144,15 +144,15 @@ theorem neckRetainedCollar_inclusion_isSmoothEmbedding {δ : ℝ} (hδ : 0 < δ)
   let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (neckRetainedCollar δ) :=
     isManifoldOfHomeomorph ((𝓡 2).prod (𝓡∂ 1)) (neckRetainedCollarHomeomorph δ)
   let Hd : neckRetainedCollar δ ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), (𝓡 2).prod (𝓡∂ 1)⟯
-      Sphere 2 × Ico (0 : ℝ) δ⁻¹ :=
+      DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) δ⁻¹ :=
     { toEquiv := (neckRetainedCollarHomeomorph δ).toEquiv
       contMDiff_toFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph
         (neckRetainedCollarHomeomorph δ) ((𝓡 2).prod (𝓡∂ 1)) ∞
       contMDiff_invFun := contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph
         (neckRetainedCollarHomeomorph δ) ((𝓡 2).prod (𝓡∂ 1)) ∞ }
   have hp : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) NeckCylinderModel ∞
-      (Prod.map (id : Sphere 2 → Sphere 2) (Subtype.val : Ico (0 : ℝ) δ⁻¹ → ℝ)) :=
-    (IsSmoothEmbedding.id (I := 𝓡 2) (M := Sphere 2)).prodMap
+      (Prod.map (id : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (Subtype.val : Ico (0 : ℝ) δ⁻¹ → ℝ)) :=
+    (IsSmoothEmbedding.id (I := 𝓡 2) (M := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)).prodMap
       (isSmoothEmbedding_halfClosedInterval_inclusion (inv_pos.mpr hδ))
   have hh := isSmoothEmbedding_diffeomorph_precomp _ hp Hd
   exact (isSmoothEmbedding_chartedSpaceTransHomeomorph_source_iff ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3)
@@ -160,21 +160,21 @@ theorem neckRetainedCollar_inclusion_isSmoothEmbedding {δ : ℝ} (hδ : 0 < δ)
     euclideanHalfSpaceProdHomeomorph_model NeckCylinderModel).mpr hh
 
 def standardCapCoreHomeomorph :
-    standardCapClosedCore ≃ₜ {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} where
+    standardCapClosedCore ≃ₜ {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // ‖x‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd} where
   toFun x := ⟨x.val, by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      show StandardCap.standardCapL = StandardCap.transitionEnd from rfl] using x.property⟩
+      show DifferentialGeometry.Geometry.Neck.standardCapL = DifferentialGeometry.Geometry.Neck.transitionEnd from rfl] using x.property⟩
   invFun x := ⟨x.val, by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      show StandardCap.standardCapL = StandardCap.transitionEnd from rfl] using x.property⟩
+      show DifferentialGeometry.Geometry.Neck.standardCapL = DifferentialGeometry.Geometry.Neck.transitionEnd from rfl] using x.property⟩
   left_inv _ := Subtype.ext rfl
   right_inv _ := Subtype.ext rfl
   continuous_toFun := continuous_subtype_val.subtype_mk (fun x => by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      show StandardCap.standardCapL = StandardCap.transitionEnd from rfl] using x.property)
+      show DifferentialGeometry.Geometry.Neck.standardCapL = DifferentialGeometry.Geometry.Neck.transitionEnd from rfl] using x.property)
   continuous_invFun := continuous_subtype_val.subtype_mk (fun x => by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      show StandardCap.standardCapL = StandardCap.transitionEnd from rfl] using x.property)
+      show DifferentialGeometry.Geometry.Neck.standardCapL = DifferentialGeometry.Geometry.Neck.transitionEnd from rfl] using x.property)
 
 @[instance_reducible] def standardCapCoreChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) standardCapClosedCore :=
@@ -188,7 +188,7 @@ theorem standardCapCore_isManifold :
 def standardCapCoreDiffeomorph :
     letI := standardCapCoreChartedSpace
     standardCapClosedCore ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯
-      {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} := by
+      {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // ‖x‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd} := by
   letI := standardCapCoreChartedSpace
   exact
     { toEquiv := standardCapCoreHomeomorph.toEquiv
@@ -199,12 +199,12 @@ def standardCapCoreDiffeomorph :
 
 theorem standardCapCore_induced :
     letI := standardCapCoreChartedSpace
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
-      (Subtype.val : standardCapClosedCore → ThreeSpace) := by
+    IsSmoothEmbedding (𝓡∂ 3) Background.ThreeModel ∞
+      (Subtype.val : standardCapClosedCore → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
   let := standardCapCoreChartedSpace
   let := standardCapCore_isManifold
   exact isSmoothEmbedding_diffeomorph_precomp Subtype.val
-    (isSmoothEmbedding_closedBall_inclusion StandardCap.transitionEnd_pos)
+    (isSmoothEmbedding_closedBall_inclusion DifferentialGeometry.Geometry.Neck.transitionEnd_pos)
     standardCapCoreDiffeomorph
 
 section
@@ -213,25 +213,25 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
 def standardCapBallDiffeomorph :
-    ThreeBall ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
+    ThreeBall ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace // ‖x‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd} :=
   Topology.ThreeManifold.Surgery.threeBallDiffeomorph.symm.trans
-    (closedBallUnitDiffeomorph StandardCap.transitionEnd_pos).symm
+    (closedBallUnitDiffeomorph DifferentialGeometry.Geometry.Neck.transitionEnd_pos).symm
 
 @[simp] theorem standardCapBallDiffeomorph_apply_val (x : ThreeBall) :
-    (standardCapBallDiffeomorph x).val = StandardCap.transitionEnd • x.val := rfl
+    (standardCapBallDiffeomorph x).val = DifferentialGeometry.Geometry.Neck.transitionEnd • x.val := rfl
 
-@[simp] theorem standardCapBallDiffeomorph_boundary (y : Sphere 2) :
+@[simp] theorem standardCapBallDiffeomorph_boundary (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     standardCapBallDiffeomorph (sphereToThreeBall y) =
-      radialCapBoundary StandardCap.transitionEnd_pos y := rfl
+      radialCapBoundary DifferentialGeometry.Geometry.Neck.transitionEnd_pos y := rfl
 
 end
 
-end Surgery.Topology
+end
 
-namespace StandardCap
+section
 
 instance instChartedSpaceCanonicalStaticCollapse {B : ℝ} {hB : 0 < B} :
-    ChartedSpace ThreeSpace (InsertionQuotient hB) :=
+    ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 instance instIsManifoldCanonicalStaticCollapse {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -305,7 +305,7 @@ theorem retainedMap_isSmoothEmbedding :
   let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (neckRetainedCollar δ) :=
     isManifoldOfHomeomorph ((𝓡 2).prod (𝓡∂ 1)) (neckRetainedCollarHomeomorph δ)
   let Hd : neckRetainedCollar δ ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), (𝓡 2).prod (𝓡∂ 1)⟯
-      Sphere 2 × Ico (0 : ℝ) δ⁻¹ :=
+      DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) δ⁻¹ :=
     { toEquiv := (neckRetainedCollarHomeomorph δ).toEquiv
       contMDiff_toFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph
         (neckRetainedCollarHomeomorph δ) ((𝓡 2).prod (𝓡∂ 1)) ∞
@@ -382,17 +382,17 @@ theorem capChart_range : range w.capChart = range w.data.capInclusion := by
   rw [standardCapCoreHomeomorph.surjective.range_comp]
   exact w.properties.capMap_image
 
-theorem capChart_boundary (y : Sphere 2)
-    (hx : StandardCap.standardCapL • y.val ∈ standardCapClosedCore) :
-    w.capChart ⟨StandardCap.standardCapL • y.val, hx⟩ =
+theorem capChart_boundary (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
+    (hx : DifferentialGeometry.Geometry.Neck.standardCapL • y.val ∈ standardCapClosedCore) :
+    w.capChart ⟨DifferentialGeometry.Geometry.Neck.standardCapL • y.val, hx⟩ =
       w.data.retainedInclusion (retainedBoundary (inv_pos.mpr d.precision_pos) y) := by
   exact w.properties.capMap_boundary y
 
-theorem capChart_tip (hx : (0 : ThreeSpace) ∈ standardCapClosedCore) :
+theorem capChart_tip (hx : (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ standardCapClosedCore) :
     w.capChart ⟨0, hx⟩ = w.data.tip := by
   exact w.properties.capMap_tip
 
-theorem windowMap_eq_capChart (x : ThreeSpace) (hx : ‖x‖ < D + 1)
+theorem windowMap_eq_capChart (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (hx : ‖x‖ < D + 1)
     (hc : x ∈ standardCapClosedCore) :
     w.data.windowMap ⟨x, hx⟩ = w.capChart ⟨x, hc⟩ := by
   rw [w.properties.windowMap_eq]
@@ -416,7 +416,7 @@ theorem cap_smooth : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ w.cap :=
 theorem cap_range : range w.cap = range w.data.capInclusion :=
   standardCapBallDiffeomorph.surjective.range_comp w.data.capInclusion
 
-theorem cap_boundary (y : Sphere 2) :
+theorem cap_boundary (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     w.cap (sphereToThreeBall y) =
       w.retainedMap ⟨(y, 0), le_rfl, inv_pos.mpr d.precision_pos⟩ := by
   change w.data.capInclusion (standardCapBallDiffeomorph (sphereToThreeBall y)) = _
@@ -444,7 +444,7 @@ theorem exists_window_preimage_cap (w : CanonicalStaticInsertionWitness d A hA D
   obtain ⟨x, hx⟩ := hz
   have hxnorm : ‖x.val‖ ≤ transitionEnd := by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      StandardCap.standardCapL_eq_transitionEnd] using x.property
+      DifferentialGeometry.Geometry.Neck.standardCapL_eq_transitionEnd] using x.property
   refine ⟨⟨x.val, hxnorm.trans_lt hD⟩, hxnorm, ?_⟩
   exact (w.windowMap_eq_capChart x.val (hxnorm.trans_lt hD) x.property).trans hx
 
@@ -498,13 +498,13 @@ theorem collapse_locallyLipschitz (x : neckCentralDomain δ) :
 
 end CanonicalStaticInsertionWitness
 
-end StandardCap
+end
 
-namespace StandardCap
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeModel M} {x₀ : M} {δ : ℝ} {k : ℕ}
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold Background.ThreeModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric Background.ThreeModel M} {x₀ : M} {δ : ℝ} {k : ℕ}
   {d : normalizedDatum g x₀ δ k}
   {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
 
@@ -525,8 +525,8 @@ theorem CanonicalStaticInsertionWitness.retained_metric_input_neck
           constructor <;> linarith [y.2.1, y.2.2]⟩
       w.retainedMetric.inner x V W =
         g.inner (d.oriented.toNormalizedNeck.chart (inclusion x))
-          (mfderiv (𝓡∂ 3) ThreeModel (d.oriented.toNormalizedNeck.chart ∘ inclusion) x V)
-          (mfderiv (𝓡∂ 3) ThreeModel (d.oriented.toNormalizedNeck.chart ∘ inclusion) x W) := by
+          (mfderiv (𝓡∂ 3) Background.ThreeModel (d.oriented.toNormalizedNeck.chart ∘ inclusion) x V)
+          (mfderiv (𝓡∂ 3) Background.ThreeModel (d.oriented.toNormalizedNeck.chart ∘ inclusion) x W) := by
   let := neckRetainedCollarChartedSpace d.precision_pos
   let := neckRetainedCollar_isManifold d.precision_pos
   have he : d.oriented.positiveRetainedMap ∘ neckRetainedCollarHomeomorph δ =
@@ -536,13 +536,13 @@ theorem CanonicalStaticInsertionWitness.retained_metric_input_neck
   intro x V W
   change w.retainedMetric.inner x V W =
     g.inner ((d.oriented.toNormalizedNeck.chart ∘ retainedBufferInclusion d.precision_pos) x)
-      (mfderiv (𝓡∂ 3) ThreeModel
+      (mfderiv (𝓡∂ 3) Background.ThreeModel
         (d.oriented.toNormalizedNeck.chart ∘ retainedBufferInclusion d.precision_pos) x V)
-      (mfderiv (𝓡∂ 3) ThreeModel
+      (mfderiv (𝓡∂ 3) Background.ThreeModel
         (d.oriented.toNormalizedNeck.chart ∘ retainedBufferInclusion d.precision_pos) x W)
   rw [← he]
   exact w.retained_metric_input x V W
 
-end StandardCap
 
-end DifferentialGeometry.RicciFlow
+
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

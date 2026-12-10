@@ -15,7 +15,7 @@ noncomputable section
 open Filter Set
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Topology.Metric
+namespace DifferentialGeometry.Topology.MetricSpace
 
 private theorem floor_mesh_index
     (a t mesh : ℝ) (hmesh : 0 < mesh) (N : ℕ)
@@ -177,4 +177,4 @@ theorem local_speed_of_nearest_mesh_limit
   exact le_of_tendsto_of_tendsto
     ((hconv.tendsto_at hsh).dist (hconv.tendsto_at hs)) hupper hbound
 
-end DifferentialGeometry.Topology.Metric
+end DifferentialGeometry.Topology.MetricSpace

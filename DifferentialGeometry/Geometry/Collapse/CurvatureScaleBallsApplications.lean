@@ -37,7 +37,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -47,7 +47,7 @@ theorem compactCarrier_curvatureScale_floor (W : DifferentialGeometry.Topology.T
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ p : W.Carrier,
       0 < curvatureRadius g p ∧ ENNReal.ofReal ρ ≤ curvatureRadius g p ∧
         ∀ q ∈ riemannianBallOf g p (ρ / 2),
-          SectionalBoundedBelowAt g q (-((ρ / 2) ^ 2)⁻¹) := by
+          Comparison.SectionalBoundedBelowAt g q (-((ρ / 2) ^ 2)⁻¹) := by
   obtain ⟨ρ, hρ, hfloor⟩ := exists_pos_le_curvatureRadius g
   refine ⟨ρ, hρ, fun p => ⟨curvatureRadius_pos g p, hfloor p, ?_⟩⟩
   have hlt : ENNReal.ofReal (ρ / 2) < curvatureRadius g p :=
@@ -65,14 +65,14 @@ theorem compactCarrier_scaleMetric_curvatureScale_floor (W : DifferentialGeometr
 
 theorem compactCarrier_curvatureScale_finite_lipschitz (W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
-    (hneg : ¬ SectionalBoundedBelow g 0) :
+    (hneg : ¬ Comparison.SectionalBoundedBelow g 0) :
     (∀ p : W.Carrier, curvatureRadius g p ≠ ⊤) ∧
       (∃ ρ : ℝ, 0 < ρ ∧ ∀ p : W.Carrier, ρ ≤ (curvatureRadius g p).toReal) ∧
       (∀ p q : W.Carrier,
         |(curvatureRadius g p).toReal - (curvatureRadius g q).toReal| ≤
           (riemannianEDistOf (I := W.model) g p q).toReal) ∧
       ∀ p : W.Carrier, ∀ q ∈ riemannianBallOf g p (curvatureRadius g p).toReal,
-        SectionalBoundedBelowAt g q (-(((curvatureRadius g p).toReal) ^ 2)⁻¹) := by
+        Comparison.SectionalBoundedBelowAt g q (-(((curvatureRadius g p).toReal) ^ 2)⁻¹) := by
   have hfin : ∀ p : W.Carrier, curvatureRadius g p ≠ ⊤ :=
     fun p htop => hneg ((curvatureRadius_eq_top_iff p).mp htop)
   obtain ⟨ρ, hρ, hfloor⟩ := exists_pos_le_curvatureRadius g

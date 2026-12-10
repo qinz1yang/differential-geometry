@@ -234,8 +234,8 @@ theorem exists_contMDiff_properFun_eqZero_of_isCompact
     linarith
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem ofReal_abs_sub_le_riemannianEDistOf
     (h : SmoothRiemannianMetric I M) (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hbound : ∀ (x : M) (v : TangentSpace I x),
@@ -349,8 +349,8 @@ theorem ofReal_abs_sub_le_riemannianEDistOf
   rw [hγ0, hγ1] at hkey
   exact absurd (hkey.trans_lt hlen) (lt_irrefl _)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.of_properFun
     {h : SmoothRiemannianMetric I M} {f : M → ℝ}
     (hcpt : ∀ c : ℝ, IsCompact {x : M | f x ≤ c})

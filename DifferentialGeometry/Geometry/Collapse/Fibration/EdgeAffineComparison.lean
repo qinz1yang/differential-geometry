@@ -16,15 +16,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Pair
 
@@ -108,7 +107,7 @@ theorem edge_pair
       mul_le_mul_of_nonneg_right hs2.le hμΔ0.le
     linarith only [hval, h1, hE, hθ2, hμ, hθ]
   · obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_kleinerLottApprox_fst_eq_egpRaw L.edge hi
-    have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
+    have hb0 : 0 < b := @Approximation.KleinerLottApproximation.KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ
     have hbinv : 1000 * (1000000 * Δ) ≤ b⁻¹ := by
       rw [le_inv_comm₀ (by positivity) hb0]
@@ -121,7 +120,7 @@ theorem edge_pair
     have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball hri hx
     have h400 : |400 * Δ * a| = 400 * Δ := by
       rw [abs_mul, habs, mul_one, abs_of_pos (by positivity)]
-    obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_offset_lift X Bi
+    obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_offset_lift X Bi
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a) (by
         change |400 * Δ * a| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
         rw [h400]

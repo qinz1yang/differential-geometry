@@ -13,7 +13,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
@@ -22,10 +21,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -34,8 +33,8 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 theorem sgpGraphBound_pos : 0 < sgpGraphBound := by
-  have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < VolumeComparison.modelVolume K 3 r := fun K r hK hr =>
-    VolumeComparison.modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩
+  have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < Comparison.Volume.Model.modelVolume K 3 r := fun K r hK hr =>
+    Comparison.Volume.Model.modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩
   have hs : 0 < slimChartCountBound := by
     unfold slimChartCountBound
     exact div_pos (hV _ _ (by norm_num) (by norm_num)) (hV _ _ (by norm_num) (by norm_num))
@@ -123,10 +122,10 @@ theorem exists_boundaryCircleSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 
     (hθ : 0 ≤ θ) (h16 : 16 * bmConst * θ ≤ eg) (hsep : S.SeparatedCollarZero)
     (hport :
       letI := inducedMetricSpace S.completion.metric
-      ∃ (Ψ : W.pieceInterior ⊤ → ℝ² → BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-          BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ²)
+      ∃ (Ψ : W.pieceInterior ⊤ → ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ²)
         (rpre : (actualSlots S).stageCloudEnlarged 0 → W.pieceInterior ⊤)
         (pre : (actualSlots S).stageCloud 0 → W.pieceInterior ⊤)
         (ref : (actualSlots S).stageCloud 0 → W.pieceInterior ⊤),
@@ -134,16 +133,16 @@ theorem exists_boundaryCircleSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 
         ‖fderiv ℝ (Kint a ∘ Ψ a) u‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ (Kint a ∘ Ψ a)) u‖ ≤ tcpGraphConst) ∧
       (∀ a ∈ S.stageCentres 0, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
         ∀ x : W.pieceInterior ⊤, (dist x a < 200 * S.rho a ∧ ‖S.circleEta a x‖ ≤ 8) →
-          Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTags 0) (S.interiorMapOn x)) =
+          Pc a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) (S.interiorMapOn x)) =
             S.circleEta a x) ∧
       (∀ a ∈ S.stageCentres 0, ∀ u,
-        blockRestrict (S.stageTags 0) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
+        DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
       (∀ a ∈ S.stageCentres 0, ∀ x : W.pieceInterior ⊤, (dist x a < 200 * S.rho a ∧ ‖S.circleEta a x‖ ≤ 8) →
-        ‖(S.rho a)⁻¹ • blockRestrict (S.stageTags 0) (S.interiorMapOn x) -
+        ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) (S.interiorMapOn x) -
             (Kint a ∘ Ψ a) (S.circleEta a x)‖ < eg / 2 ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x,
           ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (fun y => blockRestrict (S.stageTags 0) (S.interiorMapOn y)) x w -
+              (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) (S.interiorMapOn y)) x w -
               fderiv ℝ (Kint a ∘ Ψ a) (S.circleEta a x) (mvfderiv 𝓘(ℝ, E3) (S.circleEta a) x w)‖ ≤
             eg / 2 * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
       (∀ x, (actualSlots S).stageProj 0 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
@@ -256,10 +255,10 @@ theorem exists_boundaryEdgeSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
     (hθ : 0 ≤ θ) (h16 : 16 * bmConst * θ ≤ eg) (hsep : S.SeparatedCollarZero)
     (hport :
       letI := inducedMetricSpace S.completion.metric
-      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-          BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
+      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
         (rpre : (actualSlots S).stageCloudEnlarged 1 → W.pieceInterior ⊤)
         (pre : (actualSlots S).stageCloud 1 → W.pieceInterior ⊤)
         (ref : (actualSlots S).stageCloud 1 → W.pieceInterior ⊤),
@@ -267,16 +266,16 @@ theorem exists_boundaryEdgeSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
         ‖fderiv ℝ (Kint a ∘ Ψ a) u‖ ≤ egpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ (Kint a ∘ Ψ a)) u‖ ≤ egpGraphConst) ∧
       (∀ a ∈ S.stageCentres 1, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
         ∀ x : W.pieceInterior ⊤, (dist x a < 100 * Δ * S.rho a ∧ |S.edgeEta a x| ≤ 8 * Δ ∧ S.edgeHeightRaw x ≤ 8 * Δ) →
-          Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x)) =
+          Pc a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn x)) =
             S.edgeEta a x) ∧
       (∀ a ∈ S.stageCentres 1, ∀ u,
-        blockRestrict (S.stageTags 1) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
+        DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
       (∀ a ∈ S.stageCentres 1, ∀ x : W.pieceInterior ⊤, (dist x a < 100 * Δ * S.rho a ∧ |S.edgeEta a x| ≤ 8 * Δ ∧ S.edgeHeightRaw x ≤ 8 * Δ) →
-        ‖(S.rho a)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
+        ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
             (Kint a ∘ Ψ a) (S.edgeEta a x)‖ < eg / 2 ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x,
           ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (fun y => blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
+              (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
               fderiv ℝ (Kint a ∘ Ψ a) (S.edgeEta a x) (mvfderiv 𝓘(ℝ, E3) (S.edgeEta a) x w)‖ ≤
             eg / 2 * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
       (∀ x, (actualSlots S).stageProj 1 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
@@ -413,10 +412,10 @@ theorem exists_boundarySlimSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
     (hθ : 0 ≤ θ) (h16 : 16 * bmConst * θ ≤ eg) (hsep : S.SeparatedCollarZero)
     (hport :
       letI := inducedMetricSpace S.completion.metric
-      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-          BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
+      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
         (rpre : (actualSlots S).stageCloudEnlarged 2 → W.pieceInterior ⊤)
         (pre : (actualSlots S).stageCloud 2 → W.pieceInterior ⊤)
         (ref : (actualSlots S).stageCloud 2 → W.pieceInterior ⊤),
@@ -424,16 +423,16 @@ theorem exists_boundarySlimSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
         ‖fderiv ℝ (Kint a ∘ Ψ a) u‖ ≤ sgpGraphBound ∧ ‖fderiv ℝ (fderiv ℝ (Kint a ∘ Ψ a)) u‖ ≤ sgpGraphBound) ∧
       (∀ a ∈ S.stageCentres 2, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
         ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧ |S.slimEta a x| ≤ 8 * (100000 * Δ)) →
-          Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x)) =
+          Pc a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x)) =
             S.slimEta a x) ∧
       (∀ a ∈ S.stageCentres 2, ∀ u,
-        blockRestrict (S.stageTags 2) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
+        DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
       (∀ a ∈ S.stageCentres 2, ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧ |S.slimEta a x| ≤ 8 * (100000 * Δ)) →
-        ‖(S.rho a)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
+        ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
             (Kint a ∘ Ψ a) (S.slimEta a x)‖ < eg / 2 ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x,
           ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
+              (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
               fderiv ℝ (Kint a ∘ Ψ a) (S.slimEta a x) (mvfderiv 𝓘(ℝ, E3) (S.slimEta a) x w)‖ ≤
             eg / 2 * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
       (∀ x, (actualSlots S).stageProj 2 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧

@@ -18,8 +18,8 @@ open scoped ContDiff Manifold Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_boundaryEarlyOverX_staged_layer_three (Θ : BoundaryParameterThresholds)
     (χ : BoundaryChainThresholds) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1 / 100)
@@ -353,7 +353,7 @@ def boundarySupply (K : ℕ) (A : ℝ → ℝ) : Prop :=
       (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K
         (boundaryCounterexampleRatio D.δStar (n + 1))),
       (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
-        Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1))) →
+        Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1))) →
       Nonempty (BoundaryAnalyticSupply K A D W g B)
 
 namespace BoundaryAnalyticSupply
@@ -364,11 +364,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {W : ℕ → Compac
 
 theorem standing_models (S : BoundaryAnalyticSupply K A D W g B)
     (hs : ∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
-      Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1)))
+      Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1)))
     (n : ℕ) :
     boundaryVolumeCollapsed (S.models n).W₀ (S.models n).g₀
         (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
-      Riemannian.curvatureDerivativesControlled (S.models n).g₀ K A
+      Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled (S.models n).g₀ K A
         (boundaryCounterexampleRatio D.δStar (n + 1)) :=
   ⟨BoundaryModel.boundaryVolumeCollapsed_iff.mpr (hs n).1,
     BoundaryModel.curvatureDerivativesControlled_iff.mpr (hs n).2⟩

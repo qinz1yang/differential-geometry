@@ -17,7 +17,7 @@ set_option autoImplicit false
 open MeasureTheory Set
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic
 
 def ellipticCoeffOfPointwiseBounds
     {d : ℕ}
@@ -117,7 +117,7 @@ theorem ellipticCoeff_of_continuous_posDef_on_compact
   exact ⟨ellipticCoeffOfPointwiseBounds hΩm A c₁ Λ hc₁ hΛ hAmeas
     hcoerΩ hcoerInvΩ, rfl⟩
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic
 
 section ScalingSource
 
@@ -128,7 +128,7 @@ open scoped ContDiff InnerProductSpace Matrix.Norms.Elementwise NNReal
 
 namespace DifferentialGeometry.Analysis
 
-open DeGiorgi Laplacian.MetricExtension Parabolic.Euclidean
+open DeGiorgi Parabolic.Euclidean
 
 theorem exists_uniform_scaled_spd_bounds
     {d : ℕ}
@@ -191,7 +191,7 @@ theorem exists_uniform_scaled_spd_bounds
     exact (continuous_apply j).comp_continuousOn
       ((continuous_apply i).comp_continuousOn hK.continuousOn)
   obtain ⟨lam, μ, hlam, hμ, hcoer, hinv⟩ :=
-    exists_uniform_matrix_and_inverse_quadratic_lower_bound
+    Elliptic.exists_uniform_matrix_and_inverse_quadratic_lower_bound
       (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin d)) ρ₀) K
       (fun i j => (hKcont i j).mono hball)
       (fun x hx => hpos x (hball hx))

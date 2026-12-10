@@ -12,10 +12,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold Topology NNReal BigOperators
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -27,7 +27,7 @@ theorem exists_affine_chart_upper_support_bounds_of_geodesic_support_bounds
     (hK : IsCompact K) (hchart : K ⊆ (chartAt H p).source) :
     ∃ B C : ℝ, 0 < B ∧ 0 ≤ C ∧
       ∀ (f : M → ℝ) (L : ℝ≥0) (D : ℝ),
-        (∀ γ : ℝ → M, IsGeodesicAt (I := I) g γ 0 → γ 0 ∈ K →
+        (∀ γ : ℝ → M, Equation.IsGeodesicAt (I := I) g γ 0 → γ 0 ∈ K →
           Real.sqrt (g.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1)
             (mfderiv 𝓘(ℝ, ℝ) I γ 0 1)) ≤ B →
           ∃ φ : ℝ → ℝ, ContDiffAt ℝ 2 φ 0 ∧ φ 0 = f (γ 0) ∧
@@ -42,7 +42,7 @@ theorem exists_affine_chart_upper_support_bounds_of_geodesic_support_bounds
   have hbase : K ⊆ (trivializationAt E (TangentSpace I) p).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact hchart
-  obtain ⟨B, hB, hspeed⟩ := exists_pos_sqrt_inner_symmL_le_mul_norm_on_compact g p hK hbase
+  obtain ⟨B, hB, hspeed⟩ := DifferentialGeometry.Geometry.Metric.Coordinates.exists_pos_sqrt_inner_symmL_le_mul_norm_on_compact g p hK hbase
   have hcoords : IsCompact ((extChartAt I p) '' K) :=
     hK.image_of_continuousOn ((continuousOn_extChartAt (I := I) p).mono
       (by simpa only [extChartAt_source] using hchart))
@@ -67,7 +67,7 @@ theorem exists_affine_chart_upper_support_bounds_of_geodesic_support_bounds
     intro u hu
     obtain ⟨γ, hγzero, hγ, hvelocity⟩ :=
       exists_geodesic_with_initial_chart_velocity_at g p q (hchart hq) u
-    have hrep := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    have hrep := ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       ((DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt hγ).mdifferentiableAt
         (by simp)) p (by rw [hγzero]; exact hchart hq)
     change (trivializationAt E (TangentSpace I) p).continuousLinearMapAt ℝ (γ 0)
@@ -98,4 +98,4 @@ theorem exists_affine_chart_upper_support_bounds_of_geodesic_support_bounds
   refine ⟨ψ, hψ, ?_, hψupper, hψsecond⟩
   simpa only [Function.comp_apply, hqinv] using hψzero
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

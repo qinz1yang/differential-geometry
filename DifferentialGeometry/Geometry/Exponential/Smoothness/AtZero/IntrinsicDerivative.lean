@@ -4,19 +4,17 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold Real
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
-open DifferentialGeometry.Integral.Measure
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -28,16 +26,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mfderiv_expMapIntrinsic_at_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [CompleteSpace E]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     mfderiv 𝓘(ℝ, E) I
-      (fun v : E => (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
+      (fun v : E => (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
       (0 : E) =
       ContinuousLinearMap.id ℝ E := by
   classical
@@ -62,7 +60,7 @@ theorem mfderiv_expMapIntrinsic_at_zero
       (show TangentSpace I p from (0 : E))) < ρ
     rw [h0]; exact hρ_pos
   have hEvEq :
-      (fun v : E => (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
+      (fun v : E => (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
         =ᶠ[𝓝 (0 : E)]
       (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M)) := by
     refine Filter.eventuallyEq_of_mem (hS_open.mem_nhds hzero_mem) ?_
@@ -71,9 +69,9 @@ theorem mfderiv_expMapIntrinsic_at_zero
   rw [hEvEq.mfderiv_eq]
   exact mfderiv_expMap_at_zero (I := I) g p
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 end

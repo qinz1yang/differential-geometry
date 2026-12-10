@@ -13,8 +13,8 @@ open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry
 
 open Bundle Set
-open Geometry.Curvature Geometry.Connection Geometry.Operator Integral.Measure
-open Tensor.Coordinates
+open Geometry.Curvature Geometry.Connection Geometry.Operator DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -41,10 +41,10 @@ theorem traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
   have hd (i j : Fin (Module.finrank ℝ E)) :
       deriv (fun s => chartGramMatrix (I := I) (g s) x x i j) t =
         -2 * ricciTensor (I := I) (g t) x
-          (chartBasisVecFiber (I := I) x i x) (chartBasisVecFiber (I := I) x j x) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x) := by
     simpa only [chartGramMatrix_apply] using
-      (hpde x (chartBasisVecFiber (I := I) x i x)
-        (chartBasisVecFiber (I := I) x j x)).deriv
+      (hpde x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)).deriv
   rw [traceTimeDerivMetric_eq, Matrix.trace_mul_comm, hscalar]
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.of_apply, hd]
   have hsymm (i j : Fin (Module.finrank ℝ E)) :

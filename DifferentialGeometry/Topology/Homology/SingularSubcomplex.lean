@@ -11,7 +11,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology
 
 variable (X : TopCat.{u})
 
@@ -252,7 +252,7 @@ lemma singularSubcomplexRelativeHomologyIso_hom (A : Set X) (n : ℕ) :
 
 lemma homologyπ_singularSubcomplexRelativeHomologyIso_hom (A : Set X) (n : ℕ) :
     (singSub X A).pair.homologyπ R n ≫ (singularSubcomplexRelativeHomologyIso X R A n).hom = relπ R X A n := by
-  rw [singularSubcomplexRelativeHomologyIso_hom, ← DifferentialGeometry.Topology.SingularPair.homologyMap_right_homologyπ, singSubPairIso_hom_right]
+  rw [singularSubcomplexRelativeHomologyIso_hom, ← DifferentialGeometry.Topology.Homology.MayerVietoris.homologyMap_right_homologyπ, singSubPairIso_hom_right]
   exact (SSet.homologyMap_id _ R n).symm ▸ Category.id_comp _
 
 section embedding
@@ -382,4 +382,4 @@ lemma map_mem_singSub (A : Set X) {m n : SimplexCategoryᵒᵖ} (f : n ⟶ m)
     (TopCat.toSSet.obj X).map f σ ∈ (singSub X A).obj m :=
   (singSub X A).map f hσ
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology

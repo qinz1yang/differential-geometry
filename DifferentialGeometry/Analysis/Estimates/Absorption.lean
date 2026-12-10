@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Schauder
+namespace DifferentialGeometry.Analysis.Estimates
 
 theorem nnreal_le_div_one_sub_of_le_add_mul
     {x c epsilon : NNReal} (hepsilon : epsilon < 1)
@@ -43,6 +43,6 @@ theorem ennreal_le_coe_div_one_sub_of_le_add_mul
   rw [← ENNReal.coe_toNNReal hx]
   exact_mod_cast habsorb
 
-end DifferentialGeometry.Analysis.Schauder
+end DifferentialGeometry.Analysis.Estimates
 
 end

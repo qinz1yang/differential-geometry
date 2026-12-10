@@ -6,7 +6,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps
 
 open Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -17,14 +17,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.sigmaCompact PointedFlowData.t2
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
 
-theorem PointedCGHMaps.eventually_continuousOn_scalar
+theorem eventually_continuousOn_scalar
     (Φ : PointedCGHMaps X P subseq) (η : ℕ → ℕ) (hη : Tendsto η atTop atTop)
     {J : Set ℝ} (htime : J ⊆ X.D.carrier) {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ k in atTop,
@@ -47,4 +47,4 @@ theorem PointedCGHMaps.eventually_continuousOn_scalar
   simpa only [Function.comp_def] using
     (X.term (subseq (η k))).isSolution.scalarCont.comp hpair hmaps
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps

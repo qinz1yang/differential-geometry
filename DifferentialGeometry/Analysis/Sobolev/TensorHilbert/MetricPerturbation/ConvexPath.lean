@@ -34,9 +34,9 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.B
 public section
 
 open MeasureTheory Set Filter Topology Bundle Manifold
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 open scoped BigOperators Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry
@@ -54,7 +54,7 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' 
   [CompactSpace M'] [I'.Boundaryless] [BoundarylessManifold I' M'] [T2Space M']
   [SigmaCompactSpace M']
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition in
 omit [NeZero (Module.finrank ℝ E')] in
 theorem covariantJetNormSq_pathIntegralCoeffField_add_sub_le
     (g : SmoothRiemannianMetric I' M') (r n : ℕ)
@@ -69,10 +69,10 @@ theorem covariantJetNormSq_pathIntegralCoeffField_add_sub_le
     (hcap : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       covariantJetNormSq (I := I') (M := M') g n (Φ t + Ψ t - C) ≤ Λ) :
     covariantJetNormSq (I := I') (M := M') g n
-        (pathIntegralCoeffField (I := I') (M := M') g r 2 Φ
+        (Spectral.Tensor.CovGrad.Parametric.pathIntegralCoeffField (I := I') (M := M') g r 2 Φ
               (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
               metricPerturbationPathDomain_isOpen hSI hΦ +
-          pathIntegralCoeffField (I := I') (M := M') g r 2 Ψ
+          Spectral.Tensor.CovGrad.Parametric.pathIntegralCoeffField (I := I') (M := M') g r 2 Ψ
               (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
               metricPerturbationPathDomain_isOpen hSI hΨ -
           C) ≤ Λ := by
@@ -82,16 +82,16 @@ theorem covariantJetNormSq_pathIntegralCoeffField_add_sub_le
     covariantJetJoint_sub (I := I') (M := M') g _ _
       (covariantJetJoint_add (I := I') (M := M') g _ _ hΦ hΨ)
       (covariantJetJoint_const (I := I') (M := M') g C)
-  have heq := path_add_sub_eq (I' := I') (M' := M') g r hSI Φ Ψ C hΦ hΨ hK
+  have heq := Spectral.Tensor.CovGrad.Parametric.path_add_sub_eq (I' := I') (M' := M') g r hSI Φ Ψ C hΦ hΨ hK
   have hsq : Real.sqrt Λ ^ 2 = Λ := Real.sq_sqrt hΛ
   have hcap' : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       (∑ q ∈ Finset.range (n + 1),
-        ‖iteratedCovGrad (I := I') g r 2 q (Φ t + Ψ t - C)‖ ^ 2) ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I') g r 2 q (Φ t + Ψ t - C)‖ ^ 2) ≤
         Real.sqrt Λ ^ 2 := by
     intro t ht
     rw [hsq]
     exact hcap t ht
-  have hmain := path_jetL2_le (I := I') (M := M') g r 2 n
+  have hmain := Spectral.Tensor.CovGrad.Parametric.path_jetL2_le (I := I') (M := M') g r 2 n
     (fun t => Φ t + Ψ t - C) (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     metricPerturbationPathDomain_isOpen hSI hK hcap'
   rw [heq]
@@ -114,30 +114,30 @@ theorem tame_bound_along_metricPerturbationPath
     {Ktop : ℝ} {Kc : ℕ → ℝ}
     (hKtop : 0 ≤ Ktop) (hKc : ∀ i, 0 ≤ Kc i)
     (hX : ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2) {δ : ℝ},
-      δ ≤ δ₀ → metricCauchySchwarzBound (I := I) (M := M) g₀
+      δ ≤ δ₀ → DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀ P) δ →
       (∀ (y : M) (v w : TangentSpace I y),
         g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w) →
-      (∀ j, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ≤ R) → ∀ i, i ≤ a →
-      ‖iteratedCovGrad (I := I) g₀ r c i (X g₁)‖ ^ 2 ≤
-        Ktop * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + p) P‖ ^ 2 +
+      (∀ j, j ≤ a + 2 → ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ≤ R) → ∀ i, i ≤ a →
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r c i (X g₁)‖ ^ 2 ≤
+        Ktop * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + p) P‖ ^ 2 +
         Kc i * (1 + ∑ j ∈ Finset.range (i + q),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2))
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2))
     {T T' : SmoothCcTensor g₀ 0 2} {δ δ' : ℝ}
-    (hδ_le : δ ≤ δ₀) (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδ_le : δ ≤ δ₀) (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδ'_le : δ' ≤ δ₀) (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
+    (hδ'_le : δ' ≤ δ₀) (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T') δ')
     (hδ1 : δ < 1) (hδ'1 : δ' < 1)
-    (hT : ∀ j, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R)
-    (hT' : ∀ j, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) :
+    (hT : ∀ j, j ≤ a + 2 → ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R)
+    (hT' : ∀ j, j ≤ a + 2 → ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) :
     ∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ i, i ≤ a →
-      ‖iteratedCovGrad (I := I) g₀ r c i (X (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 ≤
-        Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + p) T‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 2 (i + p) T'‖ ^ 2) +
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r c i (X (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 ≤
+        Ktop * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + p) T‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + p) T'‖ ^ 2) +
         Kc i * (1 + ∑ j ∈ Finset.range (i + q),
-          (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
+          (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
   classical
   intro s hs i hi
   have hs0 : (0 : ℝ) ≤ s := hs.1
@@ -145,7 +145,7 @@ theorem tame_bound_along_metricPerturbationPath
   have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
   have hsdom : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     Icc_subset_metricPerturbationPathDomain hδ1 hδ'1 hs
-  have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
+  have hδP : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s))
       ((1 - s) * δ' + s * δ) :=
     convexPerturbation_gFibreOpBound (I := I) (M := M) g₀ T T' hδ hδ' hs0 hs1
@@ -161,68 +161,68 @@ theorem tame_bound_along_metricPerturbationPath
     fun y v w =>
       metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hsdom y v w
   have hnorm_le : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤
-        (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤
+        (1 - s) * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖
+          + s * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
     intro j
-    have heq : iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)
-        = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
+    have heq : DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)
+        = (1 - s) • DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'
+          + s • DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
         DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [heq]
-    calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-            + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-        ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-      _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
+    calc ‖(1 - s) • DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'
+            + s • DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖
+        ≤ ‖(1 - s) • DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖
+            + ‖s • DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
+      _ = (1 - s) * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖
+            + s * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
           rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
             abs_of_nonneg h1ms, abs_of_nonneg hs0]
   have hPball : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
     intro j hj
-    calc ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖
-        ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := hnorm_le j
+    calc ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖
+        ≤ (1 - s) * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖
+            + s * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ := hnorm_le j
       _ ≤ (1 - s) * R + s * R :=
           add_le_add (mul_le_mul_of_nonneg_left (hT' j hj) h1ms)
             (mul_le_mul_of_nonneg_left (hT j hj) hs0)
       _ = R := by ring
   have hwin_ineq : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 := by
     intro j
     have hnorm := hnorm_le j
-    have hy_nn : 0 ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-        + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
+    have hy_nn : 0 ≤ (1 - s) * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖
+        + s * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
       add_nonneg (mul_nonneg h1ms (norm_nonneg _)) (mul_nonneg hs0 (norm_nonneg _))
     nlinarith [mul_le_mul hnorm hnorm (norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s))) hy_nn,
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s))) hy_nn,
       mul_nonneg (mul_nonneg hs0 h1ms)
-        (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ -
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)),
-      mul_nonneg h1ms (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖),
-      mul_nonneg hs0 (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)]
+        (sq_nonneg (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ -
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖)),
+      mul_nonneg h1ms (sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖),
+      mul_nonneg hs0 (sq_nonneg ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖)]
   have hmain := hX (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) hδP_le hδP htie hPball i hi
   have hwinsum : ∑ j ∈ Finset.range (i + q),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
       ∑ j ∈ Finset.range (i + q),
-        (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
+        (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
     Finset.sum_le_sum (fun j _ => hwin_ineq j)
-  have htop : Ktop * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + p)
+  have htop : Ktop * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + p)
       (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
-      Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + p) T‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g₀ 0 2 (i + p) T'‖ ^ 2) :=
+      Ktop * (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + p) T‖ ^ 2 +
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + p) T'‖ ^ 2) :=
     mul_le_mul_of_nonneg_left (hwin_ineq (i + p)) hKtop
   have hlow : Kc i * (1 + ∑ j ∈ Finset.range (i + q),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2) ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2) ≤
       Kc i * (1 + ∑ j ∈ Finset.range (i + q),
-        (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) :=
+        (‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) :=
     mul_le_mul_of_nonneg_left (by linarith) (hKc i)
   linarith
 

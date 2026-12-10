@@ -14,7 +14,7 @@ noncomputable section
 open UpperHalfPlane Matrix
 open scoped MatrixGroups ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def outerRadius (t : ℝ) : ℝ := 3 / (1 + Real.exp Real.pi / 5 * Real.exp (-(2 * Real.pi * t)))
 
@@ -761,4 +761,4 @@ theorem exists_mem_pantsGroup_smul_eq_of_pantsFold_eq
       at h
     exact hdirect (hinj hζ hζ' ((starRingEnd ℂ).injective h)) (by rw [hd, hd'])
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

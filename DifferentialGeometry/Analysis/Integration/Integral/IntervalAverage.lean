@@ -8,7 +8,7 @@ noncomputable section
 
 open MeasureTheory Set
 
-namespace DifferentialGeometry.Analysis.Integral
+namespace DifferentialGeometry.Analysis.Integration.Integral
 
 theorem two_mul_abs_intervalIntegral_le_of_pointwise_bound {f : ℝ → ℝ} {C : ℝ}
     (hf : IntervalIntegrable f volume 0 1)
@@ -30,6 +30,6 @@ theorem two_mul_abs_intervalIntegral_le_of_pointwise_bound {f : ℝ → ℝ} {C 
       rw [intervalIntegral.integral_const]
       norm_num
 
-end DifferentialGeometry.Analysis.Integral
+end DifferentialGeometry.Analysis.Integration.Integral
 
 end

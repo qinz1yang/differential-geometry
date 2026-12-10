@@ -16,14 +16,14 @@ noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.Geometry DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+variable {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
 theorem pairEDist_eq_of_activeStage
@@ -364,10 +364,10 @@ theorem pairEDist_window_of_largeCap_count
     (hOld : ∀ e, (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
     (hε : params.modelAccuracy ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < params.modelRadius)
+    (hD : Neck.transitionEnd + 10 < params.modelRadius)
     (hdisj : ∀ (e : Fin H.eventCount) (b b' : (H.event e).RetainedBoundaryIndex), b ≠ b' →
-      ∀ y z : standardCapWindow params.modelRadius,
-        ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+      ∀ y z : Neck.StaticCap.standardCapWindow params.modelRadius,
+        ‖z.val‖ ≤ Neck.transitionEnd + 10 →
         ((records e).static b).window y ≠ ((records e).static b').window z)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -375,29 +375,29 @@ theorem pairEDist_window_of_largeCap_count
     (hclassA : ∀ (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc)
       (hl : e.succ ≤ H.activeStage t),
       (∀ b, A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉ ((records e).static b).window ''
-        {y : standardCapWindow params.modelRadius | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow params.modelRadius | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b : (H.event e).RetainedBoundaryIndex) (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
         ((records e).static b).window z = A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
         ((records e).static b).neck.scale ≤ M)
     (hclassB : ∀ (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc)
       (hl : e.succ ≤ H.activeStage t),
       (∀ b, B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉ ((records e).static b).window ''
-        {y : standardCapWindow params.modelRadius | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        {y : Neck.StaticCap.standardCapWindow params.modelRadius | ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
+      ∃ (b : (H.event e).RetainedBoundaryIndex) (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
         ((records e).static b).window z = B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
         ((records e).static b).neck.scale ≤ M)
     (hCCA : Set.ncard {e : Fin H.eventCount | ∃ (hf : H.activeStage a ≤ e.castSucc)
         (hl : e.succ ≤ H.activeStage t) (b : (H.event e).RetainedBoundaryIndex)
-        (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
         ((records e).static b).window z = A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
         ((records e).static b).neck.scale ≤ M} ≤ n₀)
     (hCCB : Set.ncard {e : Fin H.eventCount | ∃ (hf : H.activeStage a ≤ e.castSucc)
         (hl : e.succ ≤ H.activeStage t) (b : (H.event e).RetainedBoundaryIndex)
-        (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
         ((records e).static b).window z = B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
         ((records e).static b).neck.scale ≤ M} ≤ n₀)
     (hslab : ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
@@ -410,25 +410,25 @@ theorem pairEDist_window_of_largeCap_count
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
         A.pairEDist (hat := hat) B s has hst < X) →
       A.pairEDist (hat := hat) B v hav hvt ≤
-        ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-            ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-              (StandardCap.transitionEnd + 11) ^ 2)))
-            (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
+        ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (Neck.transitionEnd + 11)))
+            ((params.modelRadius - (Neck.transitionEnd + 10)) /
+              (Neck.transitionEnd + 11) ^ 2)))
+            (4 * (Neck.transitionEnd + 11) * (Neck.transitionEnd + 13))) ^ (2 * n₀) *
           (A.pairEDist (hat := hat) B t hat le_rfl +
             ENNReal.ofReal (Λ * ((t : ℝ) - v))) := by
-  have hTE := StandardCap.transitionEnd_pos
-  have hc : 0 < min (1 / (2 * (StandardCap.transitionEnd + 11)))
-      ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-        (StandardCap.transitionEnd + 11) ^ 2) :=
+  have hTE := Neck.transitionEnd_pos
+  have hc : 0 < min (1 / (2 * (Neck.transitionEnd + 11)))
+      ((params.modelRadius - (Neck.transitionEnd + 10)) /
+        (Neck.transitionEnd + 11) ^ 2) :=
     lt_min (by positivity) (div_pos (by linarith) (by positivity))
-  have hC : 1 ≤ ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-        ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-          (StandardCap.transitionEnd + 11) ^ 2)))
-        (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))) := by
+  have hC : 1 ≤ ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (Neck.transitionEnd + 11)))
+        ((params.modelRadius - (Neck.transitionEnd + 10)) /
+          (Neck.transitionEnd + 11) ^ 2)))
+        (4 * (Neck.transitionEnd + 11) * (Neck.transitionEnd + 13))) := by
     refine ENNReal.one_le_ofReal.mpr (le_max_of_le_left ?_)
-    have h4 : 0 ≤ 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-        ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-          (StandardCap.transitionEnd + 11) ^ 2)) := by positivity
+    have h4 : 0 ≤ 4 * (22 / min (1 / (2 * (Neck.transitionEnd + 11)))
+        ((params.modelRadius - (Neck.transitionEnd + 10)) /
+          (Neck.transitionEnd + 11) ^ 2)) := by positivity
     linarith
   have hfl : ∀ (e : Fin H.eventCount) (v w : Icc (0 : ℝ) H.horizon), a ≤ v → w ≤ t →
       (w : ℝ) = H.time e.succ → H.activeStage v = e.castSucc →
@@ -440,14 +440,14 @@ theorem pairEDist_window_of_largeCap_count
   refine pairEDist_le_pow_mul_of_crossings A B hΛ hC
     ({e : Fin H.eventCount | ∃ (hf : H.activeStage a ≤ e.castSucc)
         (hl : e.succ ≤ H.activeStage t) (b : (H.event e).RetainedBoundaryIndex)
-        (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
         ((records e).static b).window z = A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
         ((records e).static b).neck.scale ≤ M} ∪
       {e : Fin H.eventCount | ∃ (hf : H.activeStage a ≤ e.castSucc)
         (hl : e.succ ≤ H.activeStage t) (b : (H.event e).RetainedBoundaryIndex)
-        (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
         ((records e).static b).window z = B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
         ((records e).static b).neck.scale ≤ M}) (2 * n₀) ?_ hslab ?_ ?_
   · refine (Set.ncard_le_ncard Set.inter_subset_left (Set.toFinite _)).trans
@@ -457,7 +457,7 @@ theorem pairEDist_window_of_largeCap_count
   · intro e _ v w hav hvt haw hwt hw hv hG
     obtain ⟨hf, hl⟩ := hfl e v w hav hwt hw hv
     refine jump_of_eventually A B hΛ hslab e hf hl
-      (fun δ hδ => ObservedHistory.surgery_no_shortcut_buffer_of_disj H e
+      (fun δ hδ => EventData.ObservedHistory.surgery_no_shortcut_buffer_of_disj H e
         ((records e).static) (hOld e) (hcan e) hε hD (hdisj e)
         (A.crossing e hf hl) (B.crossing e hf hl) ?_ ?_ hδ)
       v w hav hvt haw hwt hw hv hG
@@ -477,7 +477,7 @@ theorem pairEDist_window_of_largeCap_count
       exact he (Set.mem_union_right _ (Set.mem_ofPred_eq.mpr ⟨hf, hl, b, z, h1, h2, h3, h4⟩)))
     have hj := jump_of_eventually A B hΛ (c := 1) hslab e hf hl
       (fun δ hδ => by
-        filter_upwards [ObservedHistory.surgery_no_shortcut H e ((records e).static)
+        filter_upwards [EventData.ObservedHistory.surgery_no_shortcut H e ((records e).static)
           (hOld e) (hcan e) hε hD (A.crossing e hf hl) (B.crossing e hf hl) hpA hpB hδ]
           with s hs
         rwa [one_mul])
@@ -485,10 +485,10 @@ theorem pairEDist_window_of_largeCap_count
     rwa [one_mul] at hj
 
 
-theorem pairEDist_window_le_of_crossing_count (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem pairEDist_window_le_of_crossing_count (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -528,14 +528,14 @@ theorem pairEDist_window_le_of_crossing_count (P : OrientedThreeStage.{u}) (g : 
           ∃ (hf : H.activeStage a ≤ e.castSucc)
             (hl : e.succ ≤ H.activeStage t)
             (b : (H.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+            Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
             ((records n e).static b).window z =
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -578,21 +578,21 @@ theorem pairEDist_window_le_of_crossing_count (P : OrientedThreeStage.{u}) (g : 
           metricScalarAt (H.stageMetric (H.activeStage v) v)
             (A'.point (H.activeStage v) (H.activeStage_mono hav)
               (H.activeStage_mono hvt)) ≤ 2 * B * Q) →
-        params.modelAccuracy ≤ 1 / 2 → StandardCap.transitionEnd + 10 < params.modelRadius →
+        params.modelAccuracy ≤ 1 / 2 → Neck.transitionEnd + 10 < params.modelRadius →
         (∀ (e : Fin H.eventCount) (b b' : (H.event e).RetainedBoundaryIndex),
-          b ≠ b' → ∀ y z : standardCapWindow params.modelRadius,
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+          b ≠ b' → ∀ y z : Neck.StaticCap.standardCapWindow params.modelRadius,
+            ‖z.val‖ ≤ Neck.transitionEnd + 10 →
             ((records n e).static b).window y ≠ ((records n e).static b').window z) →
       ∀ {Λ : ℝ}, 0 ≤ Λ → ∀ {X : ℝ≥0∞},
         (∀ (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc)
           (hl : e.succ ≤ H.activeStage t),
           (∀ b, A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
             ((records n e).static b).window ''
-              {y : standardCapWindow params.modelRadius |
-                ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
+              {y : Neck.StaticCap.standardCapWindow params.modelRadius |
+                ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
           ∃ (b : (H.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+            Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
             ((records n e).static b).window z =
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)) →
@@ -600,11 +600,11 @@ theorem pairEDist_window_le_of_crossing_count (P : OrientedThreeStage.{u}) (g : 
           (hl : e.succ ≤ H.activeStage t),
           (∀ b, A'.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
             ((records n e).static b).window ''
-              {y : standardCapWindow params.modelRadius |
-                ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
+              {y : Neck.StaticCap.standardCapWindow params.modelRadius |
+                ‖y.val‖ ≤ Neck.transitionEnd + 10}) ∨
           ∃ (b : (H.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            (z : Neck.StaticCap.standardCapWindow params.modelRadius),
+            Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
             ((records n e).static b).window z =
               A'.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)) →
@@ -618,11 +618,11 @@ theorem pairEDist_window_le_of_crossing_count (P : OrientedThreeStage.{u}) (g : 
         (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
           A.pairEDist (hat := hat) A' s has hst < X) →
         A.pairEDist (hat := hat) A' v hav hvt ≤
-          ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-              ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-                (StandardCap.transitionEnd + 11) ^ 2)))
-              (4 * (StandardCap.transitionEnd + 11) *
-                (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
+          ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (Neck.transitionEnd + 11)))
+              ((params.modelRadius - (Neck.transitionEnd + 10)) /
+                (Neck.transitionEnd + 11) ^ 2)))
+              (4 * (Neck.transitionEnd + 11) *
+                (Neck.transitionEnd + 13))) ^ (2 * n₀) *
             (A.pairEDist (hat := hat) A' t hat le_rfl +
               ENNReal.ofReal (Λ * ((t : ℝ) - v))) := by
   obtain ⟨ε₀, hε₀, θbar, n₀, hθbar, hCC⟩ := hCC

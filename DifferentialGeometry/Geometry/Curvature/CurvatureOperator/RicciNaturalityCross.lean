@@ -52,7 +52,7 @@ theorem ricciTensor_pullbackCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (x : M) (v w : TangentSpace I x) :
     ricciTensor (I := I)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ) x v w =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ) x v w =
       ricciTensor (I := J) g (Φ x)
         (mfderiv I J (Φ : M → N) x v)
         (mfderiv I J (Φ : M → N) x w) := by
@@ -60,8 +60,8 @@ theorem ricciTensor_pullbackCross
   let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   classical
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ) x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ) x
   let dΦ : TangentSpace I x ≃L[Real] TangentSpace J (Φ x) :=
     Diffeomorph.mfderivToContinuousLinearEquiv Φ (by simp) x
   let idxEquiv :
@@ -92,12 +92,12 @@ theorem ricciTensor_pullbackCross
         if i = j then (1 : Real) else 0 := by
     intro i j
     rw [hbasis'_apply i, hbasis'_apply j,
-      ← Diffeomorph.pullbackMetricCross_inner
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
         (I := I) (J := J) g Φ x
         (basis (idxEquiv.symm i)) (basis (idxEquiv.symm j))]
     simpa using hON (idxEquiv.symm i) (idxEquiv.symm j)
   rw [ricciTensor_eq_orthonormal_trace
-        (I := I) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
+        (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
         x v w (fun i => basis i) hON,
       ricciTensor_eq_orthonormal_trace
         (I := J) g (Φ x)
@@ -110,13 +110,13 @@ theorem ricciTensor_pullbackCross
       basis' (idxEquiv i) = mfderiv I J (Φ : M → N) x (basis i) := by
     simpa using hbasis'_apply (idxEquiv i)
   rw [hbasis'_comp]
-  rw [(Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ).symm x
+  rw [(DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ).symm x
         (riemannOp
           (cov := leviCivitaConnection (I := I)
-            (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ))
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ))
           x (basis i) v w) (basis i),
       ← metricRm04StdAt_eq_inner_riemannOp
-        (I := I) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
+        (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
         x (basis i) v w (basis i),
       metricRm04Standard_pullbackCross
         (I := I) (J := J) g Φ x (basis i) v w (basis i),

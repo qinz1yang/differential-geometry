@@ -13,9 +13,8 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal Topology _root_.Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Model
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 def euclideanUnitBallVolume (n : ℕ) : ℝ :=
   Real.sqrt Real.pi ^ n / Real.Gamma ((n : ℝ) / 2 + 1)
@@ -68,4 +67,4 @@ private local instance volumeBorelRP : BorelSpace RealProjectivePlane := ⟨rfl�
 
 end RoundProjectivePlaneVolume
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Model

@@ -8,7 +8,7 @@ public section
 open MeasureTheory Filter Metric Set
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Integration.Integral
 
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -65,4 +65,4 @@ theorem hasDerivWithinAt_integral_of_dominated_loc_of_lip
   · exact bound_integrable.norm
   · exact h_diff.mono (fun a ha => hasDerivWithinAt_iff_tendsto_slope.mp ha)
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Integration.Integral

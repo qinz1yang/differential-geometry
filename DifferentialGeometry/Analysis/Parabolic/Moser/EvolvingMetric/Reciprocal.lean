@@ -14,11 +14,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -56,7 +55,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_evolvingReciprocalReverseCost_of_volum
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -78,11 +77,11 @@ theorem localizedSpacetimeRpowNorm_inv_le_evolvingReciprocalReverseCost_of_volum
     (hVfixedTop : Vfixed ≠ ⊤)
     (hVmovingZero : Vmoving ≠ 0) (hVmovingTop : Vmoving ≠ ⊤)
     (hfixedVolume : ∀ t ∈ Icc a t₁,
-      riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
         Vfixed • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmovingVolume : ∀ t ∈ Icc a t₁,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        Vmoving • riemannianVolumeMeasure (I := I) (M := M) qMetric)
+        Vmoving • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)
     (hinner : ∀ x, inner.toFun x ≠ 0 → 1 < rho.toFun x)
     (hcutoff : ∀ x,
       inner.toFun x ^ 2 ≤ (spatialMoserCutoff rho 0).toFun x ^ 2)
@@ -158,7 +157,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_evolvingReciprocalReverseCost_of_volum
       _ = (u t x)⁻¹ ^ p := Real.rpow_neg_eq_inv_rpow _ _
   have hfixed_eq :
       (∫ t in a..t₁, ∫ x, cutoff.toFun x ^ 2 * f t x ^ p
-        ∂(riemannianVolumeMeasure (I := I) (M := M) qMetric)) = P := by
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)) = P := by
     dsimp only [P]
     rw [localizedSpacetimeRpowMoment_eq_intervalIntegral_of_continuous_pos
       (I := I) (M := M) cutoff f hf.continuous hfpos
@@ -172,7 +171,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_evolvingReciprocalReverseCost_of_volum
           ∂(riemannianMeasureFamily (I := I) (M := M) g t) := hD_eq
       _ ≤ Vmoving.toReal *
           (∫ t in a..t₁, ∫ x, cutoff.toFun x ^ 2 * f t x ^ p
-            ∂(riemannianVolumeMeasure (I := I) (M := M) qMetric)) := by
+            ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)) := by
         simpa only [] using hcompare
       _ = Vmoving.toReal * P := congrArg (fun z => Vmoving.toReal * z) hfixed_eq
   have hN_eq : P ^ (1 / p) = N := rfl

@@ -9,9 +9,8 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -104,5 +103,5 @@ theorem curveShorteningRegularityLambda_zero_field_bound (c : ProductCurve M)
   exact le_of_lt (mul_pos hA (zpow_pos (by linarith only [ht] : (0 : ℝ) < t - tstar) _))
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [t2M : T2Space M]
-variable {D : RealTimeInterval} {a b : ℝ}
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
+end DifferentialGeometry.Geometry.Flow.CurveShortening

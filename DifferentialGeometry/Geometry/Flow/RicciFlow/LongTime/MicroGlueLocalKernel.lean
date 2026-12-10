@@ -12,9 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -48,8 +48,8 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (hgradient : ∀ i y, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      q i < (A i).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
             Real.sqrt (((A i).flow.metric t).inner y v v))
@@ -73,7 +73,7 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
         ((H i).stage (Fin.last (H i).eventCount))).metric (x i) z < ENNReal.ofReal (σ i) →
       ∀ b : ℝ, 0 < b → b ≤ σ i →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
             ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric
             (riemannianBallOf ((A i).endpointTerminalLimitMetric
@@ -82,7 +82,7 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps) :
     ∀ R : ℝ, 0 < R → ∃ B : ℝ, ∀ᶠ i in atTop,
       ∀ y : ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen,
@@ -101,7 +101,7 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
   dsimp only at hL1
   obtain ⟨rho, hrho, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial, hcompact,
       hcapture, hmetric, hfinite, hdist, hescape⟩ := hL1
-  let F := PointedRiemannianConvergenceMaps.liftTargetOpen
+  let F := Convergence.PointedRiemannianConvergenceMaps.liftTargetOpen
     (S := { obj := fun i =>
           { M := ((A (ind i)).restrictIncoming le_rfl (A (ind i)).lt le_rfl).terminalRegularOpen
             basepoint := x (ind i)
@@ -109,9 +109,9 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
               (zero_lt_one.trans_le (hQ (ind i)))
               ((A (ind i)).endpointTerminalLimitMetric
                 ((H (ind i)).stage (Fin.last (H (ind i)).eventCount))).metric } })
-    (fun i => connectedComponentOpen (I := ThreeModel) (x (ind i)))
+    (fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x (ind i)))
     (fun i => (mem_connectedComponent : x (ind i) ∈
-      connectedComponentOpen (I := ThreeModel) (x (ind i)))) F₀
+      connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (x (ind i)))) F₀
   have halpha : (0 : ℝ) < 1 / 4000000 := by norm_num
   obtain ⟨g, hg, _, hblow, hnecks⟩ :=
     exists_isometric_ray_with_spatialNecks_of_bounded_threshold
@@ -152,15 +152,15 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, _, _, _, hxW, _, hQW, hlowerW, hupperW,
     hcone⟩ := hrest
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW n : Pl.M)) atTop atTop := by
-    simpa only [metricScalarAt_restrictOpen] using hQW
+    simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hQW
   have hlower' : ∀ᶠ n in atTop, ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8 ≤
       metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 :=
-    Eventually.of_forall fun n => by simpa only [metricScalarAt_restrictOpen] using hlowerW n
+    Eventually.of_forall fun n => by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hlowerW n
   have hupper' : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
       dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupperW
-    exact ⟨B, by simpa only [metricScalarAt_restrictOpen] using hB⟩
+    exact ⟨B, by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hB⟩
   exact terminal_slab_punctured_cone_end_exclusion_local
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => hderiv (ind i))
@@ -185,7 +185,7 @@ theorem scalar_bound_at_distance_of_local_volume_test
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -197,7 +197,7 @@ theorem scalar_bound_at_distance_of_local_volume_test
           riemannianEDistOf (S.flow.metric t) y z < ENNReal.ofReal ρ →
           ∀ b : ℝ, 0 < b → b ≤ ρ →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (H.stage (Fin.last H.eventCount)).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage (Fin.last H.eventCount)).Carrier
                 (S.flow.metric t) (riemannianBallOf (S.flow.metric t) z b)) →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
         ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
@@ -219,18 +219,18 @@ theorem scalar_bound_at_distance_of_local_volume_test
   choose H hend t S hS y q ρ hq hqy hΛ hwin hW hderiv hfinal hgrad hpinch hpinchF hnc hρ z hz
     hbad using fun n : ℕ => hcon ((n : ℝ) + K + 1) ((n : ℝ) + K + 1)
       (by linarith only [hn0 n, hK]) (by linarith only [hn0 n, hK])
-  let stageManifold (n : ℕ) : IsManifold ThreeModel ∞
+  let stageManifold (n : ℕ) : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (((H n).stage (Fin.last (H n).eventCount)).Carrier) :=
-    OrientedThreeStage.smooth ((H n).stage (Fin.last (H n).eventCount))
-  let stageManifoldOne (n : ℕ) : IsManifold ThreeModel 1
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.smooth ((H n).stage (Fin.last (H n).eventCount))
+  let stageManifoldOne (n : ℕ) : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1
       (((H n).stage (Fin.last (H n).eventCount)).Carrier) :=
-    IsManifold.of_le (I := ThreeModel)
+    IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := (((H n).stage (Fin.last (H n).eventCount)).Carrier)) (n := ∞) (by decide)
-  let regularManifold (n : ℕ) : IsManifold ThreeModel ∞
+  let regularManifold (n : ℕ) : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen) := inferInstance
-  let regularManifoldOne (n : ℕ) : IsManifold ThreeModel 1
+  let regularManifoldOne (n : ℕ) : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1
       (((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen) :=
-    IsManifold.of_le (I := ThreeModel)
+    IsManifold.of_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := (((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen))
       (n := ∞) (by decide)
   have hRy (n : ℕ) : (n : ℝ) + K + 1 ≤ (S n).flow.scalar (t n) (y n) := hΛ n
@@ -313,7 +313,7 @@ theorem scalar_bound_at_distance_of_local_volume_test
         ((H n).stage (Fin.last (H n).eventCount))).metric (x n) zz < ENNReal.ofReal (σ n) →
       ∀ b : ℝ, 0 < b → b ≤ σ n →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen
             ((S n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))).metric
             (riemannianBallOf ((S n).endpointTerminalLimitMetric
@@ -357,11 +357,11 @@ theorem scalar_bound_at_distance_of_local_volume_test
       change IsClosed ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularRegion
       rw [(S n).terminalRegularRegion_eq_univ _]
       exact isClosed_univ
-    have heq := riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
+    have heq := Analysis.Integration.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
       ((S n).flow.metric (t n))
       ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen hU zz b
     dsimp only at heq
-    change _ ≤ riemannianVolumeMeasure ThreeModel
+    change _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen
       (((S n).flow.metric (t n)).restrictOpen
         ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen)
@@ -413,7 +413,7 @@ theorem scalar_bound_at_distance_of_local_volume_test
           (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (lt_add_one _)
   have hle := hn z' hdist
   have hscal : metricScalarAt ((S n).endpointTerminalLimitMetric _).metric z' =
-      (S n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
+      (S n).flow.scalar (t n) (z n) := RicciRestriction.metricScalarAt_restrictOpen _ _ _
   rw [hscal, div_le_iff₀ (zero_lt_one.trans_le (hQ n))] at hle
   have hceil : B * K ≤ (n : ℝ) := (Nat.le_ceil (B * K)).trans (by exact_mod_cast hnB.le)
   have hbig := hbad n

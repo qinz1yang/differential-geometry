@@ -18,13 +18,15 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.DirectLimit.Curvature
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Curvature
 
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 @[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric
 
 open Filter Set TopologicalSpace
 open Geometry.Curvature
@@ -41,17 +43,17 @@ section ScalarCompatibility
 variable {M0 : Type*} [TopologicalSpace M0] [ChartedSpace H M0]
   [T2Space M0] [IsManifold I ∞ M0] [SigmaCompactSpace M0]
 
-theorem MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
     {gSeq : ℕ → SmoothRiemannianMetric I M0} {gInf gRef : SmoothRiemannianMetric I M0}
-    {K : Set M0} (hconv : MetricCPConvergenceOn K 2 gSeq gInf gRef) (hK : IsCompact K) :
+    {K : Set M0} (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 2 gSeq gInf gRef) (hK : IsCompact K) :
     TendstoUniformlyOn (fun n x => metricScalarAt (I := I) (gSeq n) x)
       (fun x => metricScalarAt (I := I) gInf x) atTop K := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have hzero : MetricCPConvergenceOn K 0 gSeq gInf gRef := by
+  have hzero : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 0 gSeq gInf gRef := by
     intro ε hε
     obtain ⟨n₀, hn₀⟩ := hconv (ε / 2) (by positivity)
     refine ⟨n₀, fun n hn => ?_⟩
-    apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K 0 (gSeq n) gInf gRef
+    apply lt_of_le_of_lt (DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall K 0 (gSeq n) gInf gRef
       (ε / 2) (by positivity) ?_) (by linarith)
     intro a ha x hx
     exact (derivNorm_le_sup hK (by omega : a ≤ 2) (gSeq n) gInf gRef hx).trans
@@ -73,7 +75,7 @@ theorem MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
     dsimp only [B]
     rw [add_sub_cancel_right]
     exact le_max_right _ _
-  have hBlim : ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 → metricCovDerivNorm a gInf gRef x ≤ B - 1 := by
+  have hBlim : ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 → Bounds.metricCovDerivNorm a gInf gRef x ≤ B - 1 := by
     intro x hx a ha
     have h0 : B₀ ≤ B - 1 := (le_max_left B₀ (max B₁ B₂)).trans hBbase
     have h1 : B₁ ≤ B - 1 :=
@@ -86,13 +88,13 @@ theorem MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
     · exact (hB₂ x hx).trans h2
   obtain ⟨n₀, hn₀⟩ := hconv 1 zero_lt_one
   have hBseq : ∀ᶠ n in atTop, ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 →
-      metricCovDerivNorm a (gSeq n) gRef x ≤ B := by
+      Bounds.metricCovDerivNorm a (gSeq n) gRef x ≤ B := by
     filter_upwards [eventually_ge_atTop n₀] with n hn
     intro x hx a ha
     have hb := covNorm_le_add a (gSeq n) gInf gRef x
     have hd := (derivNorm_le_sup hK ha (gSeq n) gInf gRef hx).trans_lt (hn₀ n hn)
     linarith [hBlim x hx a ha]
-  obtain ⟨C, hC, hbound⟩ := exists_abs_metricScalarAt_sub_le gRef hK (c / 2) B (by positivity)
+  obtain ⟨C, hC, hbound⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.exists_abs_metricScalarAt_sub_le gRef hK (c / 2) B (by positivity)
   apply Metric.tendstoUniformlyOn_iff.mpr
   intro ε hε
   let δ := ε / (3 * C + 1)
@@ -100,7 +102,7 @@ theorem MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
   obtain ⟨n₁, hn₁⟩ := hconv δ hδ
   filter_upwards [hlower, hBseq, eventually_ge_atTop n₁] with n hnlow hnB hn
   intro x hx
-  have hsmall : ∑ q ∈ Finset.range 3, metricDerivNorm q (gSeq n) gInf gRef x ≤ 3 * δ := by
+  have hsmall : ∑ q ∈ Finset.range 3, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm q (gSeq n) gInf gRef x ≤ 3 * δ := by
     calc
       _ ≤ ∑ _q ∈ Finset.range 3, δ := Finset.sum_le_sum fun q hq =>
         ((derivNorm_le_sup hK (by have := Finset.mem_range.mp hq; omega : q ≤ 2) (gSeq n) gInf gRef hx).trans_lt
@@ -116,9 +118,9 @@ theorem MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
   rw [Real.dist_eq, abs_sub_comm]
   exact hresult.trans_lt ((mul_le_mul_of_nonneg_left hsmall hC.le).trans_lt hδC)
 
-theorem MetricCPConvergenceOn.tendsto_metricScalarAt_sub_of_eventually_mem
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.tendsto_metricScalarAt_sub_of_eventually_mem
     {gSeq : ℕ → SmoothRiemannianMetric I M0} {gInf gRef : SmoothRiemannianMetric I M0}
-    {K : Set M0} (hconv : MetricCPConvergenceOn K 2 gSeq gInf gRef) (hK : IsCompact K)
+    {K : Set M0} (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 2 gSeq gInf gRef) (hK : IsCompact K)
     {x : ℕ → M0} (hx : ∀ᶠ n in atTop, x n ∈ K) :
     Tendsto (fun n => metricScalarAt (I := I) (gSeq n) (x n) - metricScalarAt (I := I) gInf (x n))
       atTop (𝓝 0) := by
@@ -137,22 +139,22 @@ theorem tendstoUniformlyOn_metricScalarAt_of_chain_pullback_convergence
     (hUstep : ∀ j, (U j : Set (M j)) ⊆ (Ψ j).source)
     (hmap : ∀ j, (Ψ j : M j → M (j + 1)) '' (U j : Set (M j)) ⊆
       (U (j + 1) : Set (M (j + 1))))
-    (hU : ∀ j l, (U j : Set (M j)) ⊆ (chainComp Ψ j l).source)
+    (hU : ∀ j l, (U j : Set (M j)) ⊆ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ j l).source)
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (gInf gRef : ∀ j, SmoothRiemannianMetric I (U j))
     (hg : (SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap).MetricCocycle gInf)
     (φ : ℕ → ℕ) (hφ : StrictMono φ)
-    (hconv : ∀ j, ∀ K : Set (U j), IsCompact K → MetricCPConvergenceOn K 2
-      (fun k => chainPullbackSeq Ψ g (U j) (hU j) (φ k - j)) (gInf j) (gRef j)) :
+    (hconv : ∀ j, ∀ K : Set (U j), IsCompact K → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 2
+      (fun k => BallSystem.chainPullbackSeq Ψ g (U j) (hU j) (φ k - j)) (gInf j) (gRef j)) :
     let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap
     let Φ : ∀ k, PartialDiffeomorph I I S.toSeqSystem.Lim (M (φ k)) ∞ :=
-      fun k => PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (φ k)) rfl
+      fun k => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (φ k)) rfl
     ∀ K : Set S.toSeqSystem.Lim, IsCompact K →
       TendstoUniformlyOn (fun k z => metricScalarAt (I := I) (g (φ k)) (Φ k z))
         (fun z => metricScalarAt (I := I) (S.limitMetric gInf hg) z) atTop K := by
   let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap
   let Φ : ∀ m, PartialDiffeomorph I I S.toSeqSystem.Lim (M m) ∞ :=
-    fun m => PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo m) rfl
+    fun m => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo m) rfl
   dsimp only
   intro K hK
   obtain ⟨j, Kj, hKj, rfl⟩ := S.toSeqSystem.exists_compact_stage_representation hK
@@ -163,13 +165,13 @@ theorem tendstoUniformlyOn_metricScalarAt_of_chain_pullback_convergence
   rintro z ⟨a, ha, rfl⟩
   have hj : j ≤ φ k := hkj.trans (hφ.id_le k)
   have hscalar : metricScalarAt (I := I)
-      (chainPullbackSeq Ψ g (U j) (hU j) (φ k - j)) a =
+      (BallSystem.chainPullbackSeq Ψ g (U j) (hU j) (φ k - j)) a =
         metricScalarAt (I := I) (g (φ k)) (Φ (φ k) (S.toSeqSystem.incl j a)) := by
     have hgeneral (l : ℕ) : metricScalarAt (I := I)
-        (chainPullbackSeq Ψ g (U j) (hU j) l) a =
+        (BallSystem.chainPullbackSeq Ψ g (U j) (hU j) l) a =
           metricScalarAt (I := I) (g (j + l)) (Φ (j + l) (S.toSeqSystem.incl j a)) := by
-      rw [chainPullbackSeq, PartialDiffeomorph.metricScalarAt_pullbackMetricOn]
-      have hpoint : Φ (j + l) (S.toSeqSystem.incl j a) = chainComp Ψ j l (a : M j) :=
+      rw [BallSystem.chainPullbackSeq, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.metricScalarAt_pullbackMetricOn]
+      have hpoint : Φ (j + l) (S.toSeqSystem.incl j a) = DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ j l (a : M j) :=
         SmoothSeqSystem.ofPartialDiffeomorphs_invIncl_incl U Ψ hUstep hmap j l a
       rw [hpoint]
     generalize φ k = m at hj ⊢
@@ -186,24 +188,24 @@ theorem tendsto_metricScalarAt_inverse_sub_of_chain_pullback_convergence
     (hUstep : ∀ j, (U j : Set (M j)) ⊆ (Ψ j).source)
     (hmap : ∀ j, (Ψ j : M j → M (j + 1)) '' (U j : Set (M j)) ⊆
       (U (j + 1) : Set (M (j + 1))))
-    (hU : ∀ j l, (U j : Set (M j)) ⊆ (chainComp Ψ j l).source)
+    (hU : ∀ j l, (U j : Set (M j)) ⊆ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ j l).source)
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (gInf gRef : ∀ j, SmoothRiemannianMetric I (U j))
     (hg : (SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap).MetricCocycle gInf)
     (φ : ℕ → ℕ) (hφ : StrictMono φ)
-    (hconv : ∀ j, ∀ K : Set (U j), IsCompact K → MetricCPConvergenceOn K 2
-      (fun k => chainPullbackSeq Ψ g (U j) (hU j) (φ k - j)) (gInf j) (gRef j))
+    (hconv : ∀ j, ∀ K : Set (U j), IsCompact K → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 2
+      (fun k => BallSystem.chainPullbackSeq Ψ g (U j) (hU j) (φ k - j)) (gInf j) (gRef j))
     (y : ∀ k, M (φ k)) :
     let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap
     let Φ : ∀ k, PartialDiffeomorph I I S.toSeqSystem.Lim (M (φ k)) ∞ :=
-      fun k => PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (φ k)) rfl
+      fun k => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (φ k)) rfl
     (∃ K : Set S.toSeqSystem.Lim, IsCompact K ∧ ∀ᶠ k in atTop,
       (Φ k).symm (y k) ∈ K ∧ Φ k ((Φ k).symm (y k)) = y k) →
     Tendsto (fun k => metricScalarAt (I := I) (g (φ k)) (y k) -
       metricScalarAt (I := I) (S.limitMetric gInf hg) ((Φ k).symm (y k))) atTop (𝓝 0) := by
   let S := SmoothSeqSystem.ofPartialDiffeomorphs U Ψ hUstep hmap
   let Φ : ∀ k, PartialDiffeomorph I I S.toSeqSystem.Lim (M (φ k)) ∞ :=
-    fun k => PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (φ k)) rfl
+    fun k => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (φ k)) rfl
   dsimp only
   rintro ⟨K, hK, htrap⟩
   have hu := tendstoUniformlyOn_metricScalarAt_of_chain_pullback_convergence
@@ -236,19 +238,19 @@ theorem tendstoUniformlyOn_metricScalarAt_of_uniform_bounds
         lam * R.inner x v v ≤ (gInf t).inner x v v)
     (hbddSeq : ∀ᶠ k in Filter.atTop, ∀ t : ℝ, t ∈ Set.Icc β ψ →
       ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 →
-        metricCovDerivNorm (I := I) a (gSeq k t) R x ≤ B)
+        Bounds.metricCovDerivNorm (I := I) a (gSeq k t) R x ≤ B)
     (hbddInf : ∀ t : ℝ, t ∈ Set.Icc β ψ →
       ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 →
-        metricCovDerivNorm (I := I) a (gInf t) R x ≤ B)
+        Bounds.metricCovDerivNorm (I := I) a (gInf t) R x ≤ B)
     (hconv : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in Filter.atTop, ∀ t : ℝ, t ∈ Set.Icc β ψ →
-      metricDerivNormSupOn (I := I) K 2 (gSeq k t) (gInf t) R < ε) :
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K 2 (gSeq k t) (gInf t) R < ε) :
     TendstoUniformlyOn
       (fun k (q : ℝ × M) => metricScalarAt (I := I) (gSeq k q.1) q.2)
       (fun q : ℝ × M => metricScalarAt (I := I) (gInf q.1) q.2)
       Filter.atTop (Set.Icc β ψ ×ˢ K) := by
   classical
   obtain ⟨C, hC, hbound⟩ :=
-    exists_abs_metricScalarAt_sub_le (I := I) R hK lam B hlam
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.exists_abs_metricScalarAt_sub_le (I := I) R hK lam B hlam
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
   let δ : ℝ := ε / (3 * C + 1)
@@ -257,10 +259,10 @@ theorem tendstoUniformlyOn_metricScalarAt_of_uniform_bounds
   filter_upwards [hconv δ hδ, hbddSeq] with k hk hB
   rintro ⟨t, x⟩ ⟨ht, hx⟩
   have hsum :
-      (∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a (gSeq k t) (gInf t) R x) ≤
+      (∑ a ∈ Finset.range 3, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (gSeq k t) (gInf t) R x) ≤
         3 * δ := by
     calc
-      (∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a (gSeq k t) (gInf t) R x)
+      (∑ a ∈ Finset.range 3, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (gSeq k t) (gInf t) R x)
           ≤ ∑ _a ∈ Finset.range 3, δ :=
             Finset.sum_le_sum fun a ha =>
               ((derivNorm_le_sup (I := I) hK
@@ -301,16 +303,16 @@ theorem metricTensorContLim
     (gRef : SmoothRiemannianMetric I M) (β ψ : ℝ)
     (hconv : ∀ K : Set M, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       ∀ t ∈ Set.Icc β ψ, ∀ x ∈ K,
-        metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x < ε)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x < ε)
     (hkcont : ∀ (k : ℕ) (x₀ : M) (i j : Fin (Module.finrank Real E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
       (Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet
       (I := I) (M := M) 2 (Set.Icc β ψ)
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (gInf t) x) := by
-  apply metricTensorCont_of_chartGram (I := I) (K := Set.Icc β ψ) gInf
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (gInf t) x) := by
+  apply DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram (I := I) (K := Set.Icc β ψ) gInf
   intro x₀ i j
-  have hlim := chartGramLim_contOn (I := I) gSeq gInf gRef β ψ hconv x₀ i j
+  have hlim := DifferentialGeometry.Geometry.Metric.Convergence.Compactness.chartGramLim_contOn (I := I) gSeq gInf gRef β ψ hconv x₀ i j
     (fun k => hkcont k x₀ i j)
   have hincl : ContinuousOn
       (fun q : {t : ℝ // t ∈ Set.Icc β ψ} × M => ((q.1 : ℝ), q.2))
@@ -326,21 +328,22 @@ section LocalFlowLimitBaseScalar
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel)
 
-attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  CheegerGromov.Pointed.PointedRiemannianManifold.smooth CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 
 theorem metricScalarAt_basepoint_eq_of_local_flow_limit_on_window
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
-    {f : ℕ → ℕ} (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+    {P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    {f : ℕ → ℕ} (hf : StrictMono f) (F : CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X P f)
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
     {V : ℕ → Opens P.M} {N : ℕ → ℕ}
@@ -353,7 +356,7 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit_on_window
     (hG0 : G 0 = P.metric) {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-c k) 0,
-        metricDerivNormSupOn K p
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     (hW0 : ∀ᶠ n in atTop, ∀ z : W 0 n,
@@ -373,7 +376,7 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit_on_window
     localPullMetric (h 0 (f (ψ (i + i0))) 0) (φ 0 (ψ (i + i0)) (hN0 i))
       (hφ 0 (ψ (i + i0)) (hN0 i))
   have hconv' : ∀ K : Set (V 0), IsCompact K → ∀ e : ℝ, 0 < e → ∀ᶠ i in atTop,
-      metricDerivNormSupOn K 2 (g i) ((G 0).restrictOpen (V 0))
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K 2 (g i) ((G 0).restrictOpen (V 0))
         (P.metric.restrictOpen (V 0)) < e := by
     intro K hK e he
     obtain ⟨j₀, hj₀⟩ := hconv 0 K hK 2 e he
@@ -382,7 +385,7 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit_on_window
     exact hbound 0 ⟨neg_nonpos.mpr hc0, le_rfl⟩
   let _ : LocallyCompactSpace (V 0) := Manifold.locallyCompact_of_finiteDimensional ThreeModel
   obtain ⟨Klim, hKlim, hKlimx⟩ := exists_compact_mem_nhds x₀
-  have hcp : MetricCPConvergenceOn Klim 2 g ((G 0).restrictOpen (V 0))
+  have hcp : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn Klim 2 g ((G 0).restrictOpen (V 0))
       (P.metric.restrictOpen (V 0)) := fun e he =>
     eventually_atTop.mp (hconv' Klim hKlim e he)
   have hlim := (hcp.tendstoUniformlyOn_metricScalarAt hKlim).tendsto_comp
@@ -390,7 +393,7 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit_on_window
     (tendsto_nhdsWithin_iff.mpr ⟨tendsto_const_nhds, tendsto_const_nhds.eventually_mem hKlimx⟩)
   have hG0' : metricScalarAt ((G 0).restrictOpen (V 0)) x₀ =
       metricScalarAt P.metric P.basepoint := by
-    rw [metricScalarAt_restrictOpen, hG0]
+    rw [RicciRestriction.metricScalarAt_restrictOpen, hG0]
   rw [hG0'] at hlim
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hev : ∀ᶠ i in atTop, metricScalarAt (g i) x₀ = a := by
@@ -406,9 +409,9 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit_on_window
   exact tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (hev.mono fun _ h => h.symm))
 
 theorem metricScalarAt_basepoint_eq_of_local_flow_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
-    {f : ℕ → ℕ} (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+    {P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    {f : ℕ → ℕ} (hf : StrictMono f) (F : CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X P f)
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
     {V : ℕ → Opens P.M} {N : ℕ → ℕ}
@@ -422,7 +425,7 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
         ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-          metricDerivNormSupOn K p
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
             (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
             ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     (hW0 : ∀ k, ∀ᶠ n in atTop, ∀ z : W k n,
@@ -439,18 +442,18 @@ section BallScalarLimit
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeModel)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel)
 
-attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  CheegerGromov.Pointed.PointedRiemannianManifold.smooth CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem eventually_scalar_le_on_ball_of_limit_scalar_le
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
-    (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    (hPc : MetricComplete P) {C' : ℝ} (hC' : ∀ w : P.M, metricScalarAt P.metric w ≤ C')
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+    {P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
+    (F : CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X P f) (Cd : CheegerGromov.Pointed.Convergence.MetricConvergenceData F)
+    (hcan : ∀ n, Cd.domain n = CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData F n)
+    (hPc : CheegerGromov.Pointed.MetricComplete P) {C' : ℝ} (hC' : ∀ w : P.M, metricScalarAt P.metric w ≤ C')
     {A : ℝ} (hA : 0 < A) :
     ∀ᶠ i in atTop, ∀ x ∈ riemannianBallOf (X.obj (f i)).metric (X.obj (f i)).basepoint A,
       metricScalarAt (X.obj (f i)).metric x ≤ C' + 1 := by
@@ -458,13 +461,13 @@ theorem eventually_scalar_le_on_ball_of_limit_scalar_le
     intro i
     rw [hcan i]
     rfl
-  have hcompl : RiemannianMetricComplete P.metric := ⟨MetricComplete.complete P hPc⟩
+  have hcompl : RiemannianMetricComplete P.metric := ⟨CheegerGromov.Pointed.MetricComplete.complete P hPc⟩
   have hKc : IsCompact (riemannianClosedBallOf P.metric P.basepoint (2 * A)) :=
     hcompl.closedEBall_isCompact P.basepoint (2 * A)
   have hballI := F.eventually_ball_subset_image_closed_ball Cd href hPc P.basepoint (A := A)
     (R := 2 * A) (L := 3 / 2) (by norm_num) (by linarith)
   obtain ⟨k0, hk0⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains Cd hcan _ hKc 1
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains Cd hcan _ hKc 1
       one_pos
   filter_upwards [hballI, eventually_ge_atTop k0] with i hi hik
   intro x hx
@@ -478,4 +481,4 @@ theorem eventually_scalar_le_on_ball_of_limit_scalar_le
 
 end BallScalarLimit
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric

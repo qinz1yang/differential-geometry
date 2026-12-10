@@ -12,17 +12,17 @@ noncomputable section
 
 open Set Metric Bundle Manifold
 open scoped Manifold ContDiff Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY
 
@@ -42,7 +42,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
         (Y : Type uY) [MetricSpace Y] (p : M) (y₀ : Y)
-        (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
+        (α : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
         (Q : M → WithLp 2 (ℝ × ℝ)) (A : Set M) (ρ F f : M → ℝ) (O : Set M),
       (∀ z ∈ ball p (10000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2)) →
       (∀ z ∈ ball p b⁻¹, SectionalBoundedBelowAt g z (-b ^ 2)) →
@@ -258,7 +258,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     have hpin0 := hpinΔ σ θ b hσ hσσ₀ hθσ hb hbb₀ E H I M g hEnorm Y p y₀ α hsecb f hfL htest
       y hy16 ((hfAt y hy16).mdifferentiableAt (by simp)) a h0lo h0hi hslopeα v hv1 hvend X
     have hvX : |g.inner y v X| ≤ Real.sqrt (g.inner y X X) := by
-      have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g y v X
+      have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g y v X
       rw [hv1, Real.sqrt_one, one_mul] at hcs
       exact hcs
     have hmain := DifferentialGeometry.Analysis.abs_mul_sub_le_of_abs_sub_le

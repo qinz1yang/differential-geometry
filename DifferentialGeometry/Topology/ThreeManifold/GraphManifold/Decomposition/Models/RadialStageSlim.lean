@@ -15,7 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 local instance radialStageSlimCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -34,13 +34,13 @@ def radialSlimProj : C(radialCircleDomain, EuclideanSpace ℝ (Fin 1)) where
   continuous_toFun := radialSlimCoordinateLinearEquiv.continuous.comp (height_continuous.comp continuous_subtype_val)
 
 theorem radialSlimProj_smooth : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ radialSlimProj :=
-  (radialSlimCoordinateLinearEquiv.contDiff.contMDiff).comp (height_smooth.comp contMDiff_subtype_val)
+  (radialSlimCoordinateLinearEquiv.contDiff.contMDiff).comp (RadialTorusCores.height_smooth.comp contMDiff_subtype_val)
 
 theorem radialSlimProj_submersion (x : radialCircleDomain) :
     Surjective (mfderiv (𝓡∂ 3) (𝓡 1) radialSlimProj x) := by
-  have hreg := carrier_height_regular x.1 ⟨x.2.1, x.2.2.trans zero_lt_one⟩
+  have hreg := RadialTorusCores.carrier_height_regular x.1 ⟨x.2.1, x.2.2.trans zero_lt_one⟩
   have hsm : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ (fun y : radialCircleDomain => height y.1) :=
-    height_smooth.comp contMDiff_subtype_val
+    RadialTorusCores.height_smooth.comp contMDiff_subtype_val
   have hhd : MDifferentiableAt (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x :=
     hsm.mdifferentiableAt (by decide)
   have hLs : ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ (radialSlimCoordinateLinearEquiv : ℝ → EuclideanSpace ℝ (Fin 1)) :=
@@ -94,11 +94,11 @@ theorem radialSlimInterval_preconnected : IsPreconnected radialSlimInterval :=
   (isPreconnected_Icc).image _ radialSlimCoordinateLinearEquiv.continuous.continuousOn
 
 def radialStage : SmoothDecompositionGeometry carrier boundary :=
-  SmoothDecompositionGeometry.ofBundles radialZeros radialCuspCores radialSlimStage
-    radialEdgeBundle radialCircleBundle
+  SmoothDecompositionGeometry.ofBundles RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores radialSlimStage
+    RadialEdgeBundle.radialEdgeBundle radialCircleBundle
 
 def radialCut : CutChoice radialStage :=
-  CutChoice.ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+  CutChoice.ofBundles RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores radialSlimStage RadialEdgeBundle.radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm
     (by
@@ -106,8 +106,8 @@ def radialCut : CutChoice radialStage :=
       simp)
     (disjoint_empty _)
 
-theorem radialCut_slimSet : radialCut.slimSet = radialSlims.union := by
-  rw [radial_slim_union, slimToCarrier_range]
+theorem radialCut_slimSet : radialCut.slimSet = RadialTorusSlimCores.radialSlims.union := by
+  rw [radial_slim_union, RadialTorusSlim.slimToCarrier_range]
   ext x
   constructor
   · rintro ⟨hx, t, ht, hte⟩
@@ -117,4 +117,4 @@ theorem radialCut_slimSet : radialCut.slimSet = radialSlims.union := by
   · rintro ⟨hlo, hhi⟩
     refine ⟨⟨by linarith, by linarith⟩, height x, ⟨hlo, hhi⟩, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

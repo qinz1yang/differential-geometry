@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Ricc
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 
 noncomputable section
@@ -25,7 +24,7 @@ variable {u : Set M}
 
 section RicciCoordVariation
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 
 variable [DecidableEq (CoordinateIdx (𝕜 := Real) E)]
 
@@ -35,7 +34,7 @@ def scalarHessCoordAt
     (i j : CoordinateIdx (𝕜 := Real) E) : Real :=
   scalarCoordSecondAt (I := I) f x0 i j -
     ∑ p : CoordinateIdx (𝕜 := Real) E,
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 i j p *
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 i j p *
         scalarCoordDerivAt (I := I) f x0 p
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
@@ -71,7 +70,7 @@ theorem gammaTraceCovVar
   classical
   let Idx := CoordinateIdx (𝕜 := Real) E
   let Gamma : Idx -> Idx -> Idx -> Real :=
-    fun a b c => DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 a b c
+    fun a b c => DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 a b c
   let A : Idx -> Idx -> Idx -> Real := fun k a b => gammaDot x0 k a b
   let D : Real :=
     ∑ p : Idx,
@@ -224,7 +223,7 @@ theorem scalarSecond_of_fixedBaseRegular
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcHessVarCoord
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (timeSet : Set Real) (base : Real) (x0 : M)
     (f : Real -> M -> Real) (h : M -> Real)
     (gammaDot :
@@ -247,12 +246,12 @@ theorem lcHessVarCoord
       HasDerivWithinAt
         (fun s : Real =>
           ∑ p : CoordinateIdx (𝕜 := Real) E,
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection s) x0
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection s) x0
               i j p *
               scalarCoordDerivAt (I := I) (f s) x0 p)
         (∑ p : CoordinateIdx (𝕜 := Real) E,
           (gammaDot x0 p i j * scalarCoordDerivAt (I := I) (f base) x0 p +
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection base)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection base)
               x0 i j p *
               scalarCoordDerivAt (I := I) h x0 p))
         timeSet
@@ -267,7 +266,7 @@ theorem lcHessVarCoord
         (scalarCoordSecondAt (I := I) h x0 i j -
           ∑ p : CoordinateIdx (𝕜 := Real) E,
             (gammaDot x0 p i j * scalarCoordDerivAt (I := I) (f base) x0 p +
-              DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
+              DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I)
                 (G.connection base) x0 i j p *
                 scalarCoordDerivAt (I := I) h x0 p))
         timeSet
@@ -304,7 +303,7 @@ def ricciHessVarCoordRHS
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcRicciHessVarCoord
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -346,7 +345,7 @@ def shiftedScalarHessCoordAt
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcRicciHessVarShifted
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -383,7 +382,7 @@ theorem lcRicciHessVarShifted
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcTraceVar
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -438,7 +437,7 @@ theorem lcTraceVar
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcRicciHessShifted_of_trace
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -491,7 +490,7 @@ theorem lcRicciHessShifted_of_trace
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcTraceVar_of_trace
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -562,7 +561,7 @@ theorem lcTraceVar_of_trace
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcTraceVar_inv
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -648,7 +647,7 @@ theorem lcTraceVar_inv
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem lcTraceShifted
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M
@@ -722,7 +721,7 @@ theorem lcTraceShifted
   have hcoordGamma : gammaCoordDerivAt (I := I) G timeSet base x0 gammaDot := by
     intro a b c
     have h := hgammaLocal x0 hx0 a b c
-    simpa [gammaCoordDerivAt, DifferentialGeometry.Geometry.Curvature.christoffelCoordAt, frame,
+    simpa [gammaCoordDerivAt, DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt, frame,
       hframe] using
       h.hasDerivWithinAt
   have hcov :
@@ -733,29 +732,29 @@ theorem lcTraceShifted
     covDtEqDotCov (I := I) G frame hframe base metricDot metricCovDerivDt
       hmetricVar hmetric hExt
   have hinvCoord :
-      DifferentialGeometry.Tensor.Coordinates.InverseMetricComponentsForMetricInFrameOn
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.InverseMetricComponentsForMetricInFrameOn
         (I := I) (G.metric base) gInv frame := by
     intro y a b
     constructor
-    · simpa [DifferentialGeometry.Tensor.Coordinates.metricCompForMetricInFrame, frame] using
+    · simpa [DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.metricCompForMetricInFrame, frame] using
         (hinv y a b).1
-    · simpa [DifferentialGeometry.Tensor.Coordinates.metricCompForMetricInFrame, frame] using
+    · simpa [DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.metricCompForMetricInFrame, frame] using
         (hinv y a b).2
   have hmetric_mdiff :
       ∀ y : M, y ∈ u0 -> ∀ a b : CoordinateIdx (𝕜 := Real) E,
         MDifferentiableAt I 𝓘(Real, Real)
           (fun z : M =>
-            DifferentialGeometry.Tensor.Coordinates.metricCompForMetricInFrame
+            DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.metricCompForMetricInFrame
               (I := I) (G.metric base) frame z a b) y := by
     intro y hy a b
-    exact DifferentialGeometry.Tensor.Coordinates.metricComp_mdiffAt
+    exact DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.metricComp_mdiffAt
       (I := I) (G.metric base) frame hframe hu hy a b
   have hzero :
       ∀ y : M, y ∈ u0 -> ∀ d p l : CoordinateIdx (𝕜 := Real) E,
-        DifferentialGeometry.Tensor.Coordinates.inverseMetricCovDerivForMetricCompInFrame
+        DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame
           (I := I) gInv (G.connection base) frame hframe y d p l = 0 := by
     intro y hy d p l
-    exact DifferentialGeometry.Tensor.Coordinates.inverseMetricCovDerivForMetricCompInFrame_eq_zero
+    exact DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame_eq_zero
       (I := I) (g := G.metric base) (gInv := gInv)
       (cov := G.connection base) (frame := frame) (hframe := hframe)
       hinvCoord (hLC base).1 hu hy (hgInv_mdiff y hy)

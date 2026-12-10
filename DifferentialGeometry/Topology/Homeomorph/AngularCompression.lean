@@ -14,7 +14,6 @@ open Set
 open scoped NNReal
 
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Analysis
 
 theorem exists_radial_homeomorph_compressing_circle_arc
     {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) :
@@ -22,7 +21,7 @@ theorem exists_radial_homeomorph_compressing_circle_arc
       ∀ t ∈ Icc (0 : ℝ) (3 / 4), ∀ r : ℝ, 0 < r →
         e (r • (AddCircle.toCircle (t : loopCircle) : ℂ)) =
           r • (AddCircle.toCircle ((q * t : ℝ) : loopCircle) : ℂ) := by
-  obtain ⟨F, L, hFp, hF, hFi, hFt⟩ := exists_affinePeriodic_homeomorph_eq_mul_on_Icc hq hq1
+  obtain ⟨F, L, hFp, hF, hFi, hFt⟩ := DifferentialGeometry.Topology.Homeomorph.exists_affinePeriodic_homeomorph_eq_mul_on_Icc hq hq1
   let κ := affineCircleHomeomorph F hFp
   obtain ⟨hκ, hκi⟩ := affineCircleHomeomorph_lipschitz F hFp hF hFi
   obtain ⟨K, hK⟩ := geometricCircleHomeomorph_lipschitz κ hκ

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Edg
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -16,23 +15,20 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edge_disk_sections
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
@@ -47,7 +43,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -56,28 +52,28 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ →
       ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ Lmax : ℝ, 0 < Lmax →
       ∀ (X : ℕ → Type) [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
         [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (X i)] [∀ i, CompactSpace (X i)]
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
         (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ L : LocalChartFamilyE (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        (∀ p, Comparison.Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        ∃ L : Collapse.LocalChartFamilyE (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ,
           Nonempty (∀ j (hj : j ∈ L.circle.centres),
-            CircleAdaptedCentre (X i) (g i) (hmetric i) ρ hρpos β γ L.circle j hj) ∧
+            Collapse.CircleAdaptedCentre (X i) (g i) (hmetric i) ρ hρpos β γ L.circle j hj) ∧
           (∀ j (hj : j ∈ L.circle.centres),
             let c := L.circle.chart j hj
             letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -90,18 +86,18 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
                 Δ b' s'}
             let hMc : CompleteSpace (X i) := complete_of_compact
             letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-            letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            letI := Collapse.radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
               Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
-              radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              Collapse.radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : CompleteSpace (X i) :=
               ((mX i).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
             let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (X i) :=
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)
             have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X i) gR :=
               isMetricNorm_of_riemannianBundle gR
-            ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+            ∃ P : Collapse.EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
               (fun x => Fs x / ρ j), P.toEdgeChart = c ∧
               ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → X i, Continuous sec ∧
                 ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), c.coord (sec a) = a ∧
@@ -109,9 +105,9 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
   classical
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
   obtain ⟨a₂, ha₂, h⟩ :=
-    eventually_simultaneous_local_cover_with_edge_coordinates_and_uniform_scale_thresholds.{0, 0, 0, 0}
+    Collapse.eventually_simultaneous_local_cover_with_edge_coordinates_and_uniform_scale_thresholds.{0, 0, 0, 0}
       (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim
-  obtain ⟨a₂k, ha₂k, hK2⟩ := exists_circleChart_with_tests_residual_at_scale.{0}
+  obtain ⟨a₂k, ha₂k, hK2⟩ := Collapse.exists_circleChart_with_tests_residual_at_scale.{0}
   refine ⟨min a₂ a₂k, lt_min ha₂ ha₂k, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   obtain ⟨β₀k, hβ₀k, hβ₀ka, hK2⟩ := hK2 γ hγ hγ1
@@ -144,7 +140,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
     (hττ₀'.trans ((min_le_right _ _).trans (min_le_left _ _)))
     (hττ₀'.trans ((min_le_right _ _).trans (min_le_right _ _))) hθ hκe.le le_rfl hb'd hs'd hb'e
     hs'e hsb' hss'
-  have hτsmall : τ < 1 / 10000 := lt_of_sqrt_budget hε hε1 hτ.le hθ
+  have hτsmall : τ < 1 / 10000 := Collapse.lt_of_sqrt_budget hε hε1 hτ.le hθ
   obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, min b₁ b₁e, ha₀, lt_min hb₁ hb₁e,
@@ -186,7 +182,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
     h β hβ2 hβ1 (hβ1b.trans_le (min_le_left _ _)) hβone hβ3 ((β 1 + 1) / 2)
       (by linarith only [hβone]) (by linarith only [hβone])
   filter_upwards [h (20 * Λz) (20 * Λz) (by positivity) le_rfl le_rfl X g hmetric α hα hstand,
-    eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc,
+    Collapse.eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc,
     hα.eventually_gt_atTop (4 * (β 1)⁻¹ + 4), hα.eventually_gt_atTop (2 * Lmax),
     hα.eventually_gt_atTop (2 * (10000 * Δ + κe⁻¹)), hα.eventually_gt_atTop (2 * b⁻¹),
     hα.eventually_gt_atTop (2 * (β 2)⁻¹), hα.eventually_gt_atTop (2 * b⁻¹ + 2)]
@@ -224,7 +220,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
   have hβ2pos : 0 < β 2 := by rw [hβ2]; exact hβ₂
   have hcdata : ∀ j ∈ J, ∃ c : (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
-      CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
+      Collapse.CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
       (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
         c.center = j ∧ (∀ x ∈ ball j 200, ‖c.coord x‖ ≤ 8 → ζc x = 1) ∧
         (∀ x, ζc x ≠ 0 → x ∈ ball j 200 ∧ ‖c.coord x‖ < 9) ∧
@@ -234,7 +230,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ζc ∧ (∀ x, ζc x ∈ Icc (0 : ℝ) 1) ∧
       (∀ x ∈ ball j (2 * ρ j), ζc x = 1) ∧ tsupport ζc ⊆ ball j (200 * ρ j) ∧
       ∃ (Y : Type) (mY : MetricSpace Y), letI := mY
-        ∃ (a : Y) (F : @KleinerLottApprox (X i) (WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y))
+        ∃ (a : Y) (F : @KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y))
             ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) _ j
             (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) (β 2)),
         (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -243,11 +239,11 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
           LipschitzOnWith (Real.toNNReal (1 + γ)) c.coord (ball j 200)) ∧
         (let hMc : CompleteSpace (X i) := complete_of_compact
         letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-        letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+        letI := Collapse.radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
           Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
-          radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          Collapse.radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI : CompleteSpace (X i) :=
           ((mX i).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
         let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (X i) :=
@@ -261,7 +257,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
     intro j hj
     obtain ⟨-, -, -, -, -, -, -, -, Y, mY, a, F, -⟩ := hcirc j (hJS hj)
     have hsec1 : ∀ y ∈ ball j ((β 2)⁻¹ * ρ j),
-        SectionalBoundedBelowAt (g i) y (-(β 2 ^ 2 * (ρ j)⁻¹ ^ 2)) := by
+        Comparison.SectionalBoundedBelowAt (g i) y (-(β 2 ^ 2 * (ρ j)⁻¹ ^ 2)) := by
       intro y hy
       have h := hsecL (β 2)⁻¹ (inv_pos.mpr hβ2pos) hαβ2 j y hy
       have he : -(((β 2)⁻¹ * ρ j) ^ 2)⁻¹ = -(β 2 ^ 2 * (ρ j)⁻¹ ^ 2) := by
@@ -274,7 +270,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
   have hcdata0 := hcdata
   choose cc hcdata using hcdata0
   choose ζc hcc using hcdata
-  let circle : CircleFamily 𝓘(ℝ, E3) (X i) ρ hρpos β :=
+  let circle : Collapse.CircleFamily 𝓘(ℝ, E3) (X i) ρ hρpos β :=
     { centres := J
       finite_centres := hJfin
       centres_subset := hJS
@@ -299,22 +295,22 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
           refine ⟨hj, _root_.Metric.ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  have hscent : ∀ j ∈ Js, ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
+  have hscent : ∀ j ∈ Js, ∃ S : Collapse.SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
       let P := S.zeroLevelChart
       letI := S.instZ
       let hMc : CompleteSpace (X i) := complete_of_compact
       letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-      letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+      letI := Collapse.radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
         Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
-        radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+        Collapse.radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : CompleteSpace (X i) :=
         ((mX i).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
       P.cutoff = P.toSlimChart.formulaCutoff := by
     intro j hj
     have hsecj : ∀ x ∈ ball j ((β 1)⁻¹ * ρ j),
-        SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
+        Comparison.SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
       intro x hx
       have hs := hsecL (β 1)⁻¹ hβinv (by linarith only [hαβ, hβinv]) j x hx
       have he : -(((β 1)⁻¹ * ρ j) ^ 2)⁻¹ = -(β 1 / ρ j) ^ 2 := by
@@ -324,7 +320,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
       (hdata j (ρ j) (hρpos j) (hρb j).2.le)
   clear hslim
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-      SectionalBoundedBelowAt (g i) z (-(κe / ρ p) ^ 2) := by
+      Comparison.SectionalBoundedBelowAt (g i) z (-(κe / ρ p) ^ 2) := by
     intro p _ z hz
     have hρp := hρpos p
     have hL : 0 < 10000 * Δ + κe⁻¹ := by positivity
@@ -341,13 +337,13 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
     rw [div_eq_inv_mul]
     exact mul_le_mul_of_nonneg_right (by linarith only [hΔpos]) hρp.le
   have hsecb : ∀ p ∈ Je, ∀ z ∈ ball p (b⁻¹ * ρ p),
-      SectionalBoundedBelowAt (g i) z (-(b / ρ p) ^ 2) := by
+      Comparison.SectionalBoundedBelowAt (g i) z (-(b / ρ p) ^ 2) := by
     intro p _ z hz
     have h := hsecL b⁻¹ (inv_pos.mpr hb) hαb p z hz
     have he : -((b⁻¹ * ρ p) ^ 2)⁻¹ = -(b / ρ p) ^ 2 := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, div_pow, div_eq_mul_inv, ← inv_pow]
     rwa [he] at h
-  obtain ⟨F, hF0, hFL, hF⟩ := edgeDiskFamily_sections_on_tail _ hE (g i) (hmetric i) (o i) ρ
+  obtain ⟨F, hF0, hFL, hF⟩ := Collapse.edgeDiskFamily_sections_on_tail _ hE (g i) (hmetric i) (o i) ρ
     hρpos
     hρsm hρlip hJefin hJeE hsecκ hsecb hαbd
     (fun p _ => (hdata p (ρ p) (hρpos p) (hρb p).2.le).2.1)
@@ -406,4 +402,4 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
   · exact fun j hj => (hcc j hj).1.2.2.2.2.2
   · exact fun j hj => (hec j hj).2.2
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

@@ -17,7 +17,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Along
 
@@ -132,7 +132,7 @@ theorem exists_sliceNormalFrame (hr : 1 ≤ r)
     exact (zero_lt_one.trans_le h').ne'
   set C := sliceCoeffFinite g c with hCdef
   have hC : ContDiffOn ℝ m C c.target :=
-    contDiffOn_sliceCoeffFinite g coe_sub_one_le_add_one_tube (coe_sub_one_add_one_le_tube hr) c
+    contDiffOn_sliceCoeffFinite g Exponential.coe_sub_one_le_add_one_tube (Exponential.coe_sub_one_add_one_le_tube hr) c
   have hco : ∀ x ∈ c.target, IsCoercive (C x) := fun x hx => isCoercive_sliceCoeffFinite hk0 g hx
   have hsymm : ∀ x u v, C x u v = C x v u := fun x u v => sliceCoeffFinite_symm g c x u v
   set Dp : Submodule ℝ E := A.directionᗮ with hDp
@@ -297,7 +297,7 @@ theorem contMDiffAt_sliceFrame_along (hr : 1 ≤ r)
         TangentBundle I M)) x₀ := by
   set m : ℕ∞ω := ((r - 1 : ℕ∞) : ℕ∞ω) with hm
   have hmr : m ≤ (r : ℕ∞ω) :=
-    le_trans (le_add_of_nonneg_right zero_le_one) (coe_sub_one_add_one_le_tube hr)
+    le_trans (le_add_of_nonneg_right zero_le_one) (Exponential.coe_sub_one_add_one_le_tube hr)
   have hcx : c (b x₀) ∈ c.target := c.toPartialEquiv.map_source hx₀
   have hf : ContMDiffAt 𝓘(ℝ, E) I (r : ℕ∞ω) c.symm (c (b x₀)) :=
     c.symm.contMDiffOn.contMDiffAt (c.open_target.mem_nhds hcx)
@@ -306,14 +306,14 @@ theorem contMDiffAt_sliceFrame_along (hr : 1 ≤ r)
   have ha : ContMDiffAt J 𝓘(ℝ, E) m (fun x => ν (c (b x))) x₀ :=
     ((hν _ hcx).contDiffAt (c.open_target.mem_nhds hcx)).contMDiffAt.comp x₀ hcb
   have h := contMDiffAt_mk_mfderiv_apply (φ := fun x => c (b x)) (x := x₀) hf
-    (coe_sub_one_add_one_le_tube hr) hcb ha
+    (Exponential.coe_sub_one_add_one_le_tube hr) hcb ha
   refine h.congr_of_eventuallyEq ?_
   filter_upwards [hb.continuousAt.preimage_mem_nhds (c.open_source.mem_nhds hx₀)] with x hx
   exact tangentBundle_mk_eq (c.toPartialEquiv.left_inv hx).symm rfl
 
 end SliceFrame
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 
@@ -326,7 +326,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section InnerAlong
 
@@ -538,4 +538,4 @@ theorem exists_normalFrame_along
 
 end Global
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

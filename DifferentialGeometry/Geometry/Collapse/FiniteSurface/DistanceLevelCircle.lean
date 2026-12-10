@@ -36,6 +36,8 @@ public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Order.IsLUB
 
+open DifferentialGeometry.Topology.LevelSet
+
 public section
 
 set_option autoImplicit false
@@ -47,10 +49,10 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -105,10 +107,10 @@ theorem inner_le_cos_metricComparisonAngle_finite (hr : 1 ≤ r)
     rw [hvz, dist_comm]
   have hminB : dist x (g.expMap (⟨x, dist x' x • w⟩ : TangentBundle I M)) = dist x' x := by
     rw [hwx, dist_comm]
-  have h := DifferentialGeometry.Geometry.FiniteComparison.comparisonAngle_le_arccos_inner_finite
+  have h := DifferentialGeometry.Geometry.Comparison.FiniteMetric.comparisonAngle_le_arccos_inner_finite
     g hr hnorm x v w ha hb hv hw hminA hminB hsec
   rw [hvz, hwx] at h
-  have hcs := abs_finite_inner_le g x v w
+  have hcs := Comparison.DistanceSmoothing.abs_finite_inner_le g x v w
   rw [hv, hw, Real.sqrt_one, one_mul] at hcs
   have hcos := Real.cos_le_cos_of_nonneg_of_le_pi (comparisonAngle_mem_Icc _ _ _).1
     (Real.arccos_le_pi _) h
@@ -197,7 +199,7 @@ end FarPointDirectionsSource
 
 section FarPointBandBindingSource
 
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -295,7 +297,7 @@ end FarPointBandBindingSource
 
 section DistanceLevelGeometrySource
 
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]

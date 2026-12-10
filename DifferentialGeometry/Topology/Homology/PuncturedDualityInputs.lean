@@ -11,12 +11,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
 
 def PuncturedDualityInputs (o : TangentOrientationSection M) (x₀ : M) : Prop :=
@@ -30,7 +29,7 @@ theorem existsUnique_localFundamentalClass_and_subsingleton_compl_of_puncturedDu
     [SimplyConnectedSpace ↥({x₀}ᶜ : Set M)]
     (h : PuncturedDualityInputs o x₀) :
     (∃! z : IntegralHomology M 3, ∀ x : M,
-        absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x) ∧
+        ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = ThreeManifold.localOrientationClass o x) ∧
       Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 2) :=
   ⟨ThreeManifold.exists_unique_fundamentalClass_of_poincareDuality_punctured o h.1 x₀ h.2.1 h.2.2,
     ThreeManifold.subsingleton_integralHomology_compl_singleton_two_of_poincareDuality x₀ h.2.1⟩

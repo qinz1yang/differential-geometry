@@ -6,15 +6,13 @@ import all DifferentialGeometry.Geometry.Exponential.LocalAddition.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.LocalAddition
+namespace DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates
 
 open DifferentialGeometry.Analysis
 
@@ -132,6 +130,6 @@ theorem exists_partialFDeriv₂_targetCoordinates_inverse_on_closedBall
       (targetCoordinates_contDiffAt (I := I) g p) hJ
   exact ⟨r, hr, isCompact_closedBall _ _, hinv, hcont⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.LocalAddition
+end DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates
 
 end

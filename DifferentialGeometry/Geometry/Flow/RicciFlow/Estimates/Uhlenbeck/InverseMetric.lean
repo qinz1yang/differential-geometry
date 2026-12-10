@@ -18,7 +18,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped BigOperators _root_.Topology NNReal _root_.Manifold ContDiff _root_.Matrix
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,7 +29,7 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 def solutionGramMatrix
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (t : Real) (x : M) : Matrix Idx Idx ℝ :=
   Matrix.of (fun i j =>
@@ -38,7 +37,7 @@ def solutionGramMatrix
 
 omit [Fintype Idx] [DecidableEq Idx] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionGramMatrix_posDef
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (t : Real) (x : M) :
     (solutionGramMatrix (I := I) (M := M) S basisAt t x).PosDef := by
@@ -99,7 +98,7 @@ theorem solutionGramMatrix_posDef
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionGramMatrix_det_isUnit
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (t : Real) (x : M) :
     IsUnit (solutionGramMatrix (I := I) (M := M) S basisAt t x).det := by
@@ -107,14 +106,14 @@ theorem solutionGramMatrix_det_isUnit
   exact IsUnit.map (Matrix.detMonoidHom) hunit
 
 noncomputable def solutionInverseMetricComponents
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x)) :
     Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx :=
   fun t x i j => (solutionGramMatrix (I := I) (M := M) S basisAt t x)⁻¹ i j
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionInverseMetricComponents_mul_metric
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (t : Real) (x : M) (i j : Idx) :
     (∑ k : Idx, solutionInverseMetricComponents (I := I) (M := M) S basisAt t x i k *
@@ -128,7 +127,7 @@ theorem solutionInverseMetricComponents_mul_metric
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem solutionInverseMetricComponents_symm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (t : Real) (x : M) (i j : Idx) :
     solutionInverseMetricComponents (I := I) (M := M) S basisAt t x i j =
@@ -148,14 +147,14 @@ theorem solutionInverseMetricComponents_symm
 omit [SigmaCompactSpace M] in
 theorem solutionInverseMetricComponents_entry_continuousOn
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (x : M) (i j : Idx) :
     ContinuousOn (fun t : ℝ => solutionInverseMetricComponents (I := I) (M := M) S basisAt t x i j)
       (Set.Icc 0 T) := by
   classical
-  have hsub : Set.Icc 0 T ⊆ (RealTimeInterval.closed 0 T hT.le).carrier := by
+  have hsub : Set.Icc 0 T ⊆ (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le).carrier := by
     intro s hs
     exact hs
   have hcoeff : ∀ a b : Idx,

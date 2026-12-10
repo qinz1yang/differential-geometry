@@ -9,14 +9,14 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
   DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem dist_trace_boot (H : ObservedHistory.{u})
+theorem dist_trace_boot (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -37,7 +37,7 @@ theorem dist_trace_boot (H : ObservedHistory.{u})
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
           ENNReal.ofReal R0 →
-      ∀ w : TangentSpace ThreeModel z,
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
         C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
@@ -71,7 +71,7 @@ theorem dist_trace_boot (H : ObservedHistory.{u})
   have hRicStage (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (hva : (a : ℝ) < v) (j : Fin (H.eventCount + 1)) (hj : H.activeStage v = j)
       (haj : H.activeStage a ≤ j) (hjt : j ≤ H.activeStage t) :
-      ∀ z : (H.stage j).Carrier, ∀ w : TangentSpace ThreeModel z,
+      ∀ z : (H.stage j).Carrier, ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         riemannianEDistOf (H.stageMetric j v) (X.point j haj hjt) z < ENNReal.ofReal R0 →
         ricciTensor (H.stageMetric j v) z w w ≤
           C / ((v : ℝ) - a) * (H.stageMetric j v).inner z w w := by
@@ -200,7 +200,7 @@ theorem dist_trace_boot (H : ObservedHistory.{u})
       rw [hxm, hym] at hevent
       exact hslab i.castSucc haj hjt e het (H.event i).incoming (H.event i).terminal
         (fun w hw hwe => activeStage_on_event H i w ⟨hw, hwe⟩)
-        (fun w _ => by simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc])
+        (fun w _ => by simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc])
         xm ym rfl rfl (hevent.trans hedist) v hav hvt
         (by simpa only [hj] using H.activeStage_time_le v)
         (time_lt_of_activeStage_lt H v i.succ (hj.symm ▸ i.castSucc_lt_succ))

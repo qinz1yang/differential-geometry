@@ -12,15 +12,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function _root_.Metric MeasureTheory
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 def torBox (x : E3) (s : Fin 3 → ℝ) : Set E3 :=
   {y : E3 | ∀ i, x i - s i / 2 ≤ y i ∧ y i ≤ x i + s i / 2}
@@ -75,7 +75,7 @@ private theorem paramDensity_torPi (Λ : DifferentialGeometry.FlatTorus.LatticeP
   rw [paramGramMatrix_apply, paramGramMatrix_apply]
   have h := localPullMetric_inner (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, E3)) (DifferentialGeometry.FlatTorus.torMetric Λ)
     (DifferentialGeometry.FlatTorus.torPi Λ) (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ) x
-    (Tensor.Coordinates.chartModelBasis E3 i) (Tensor.Coordinates.chartModelBasis E3 j)
+    (Analysis.Multilinear.Coordinates.chartModelBasis E3 i) (Analysis.Multilinear.Coordinates.chartModelBasis E3 j)
   rw [DifferentialGeometry.FlatTorus.torMetric_localPull] at h
   refine h.symm.trans ?_
   simp only [mfderiv_id, id_eq]
@@ -84,22 +84,22 @@ private theorem paramDensity_torPi (Λ : DifferentialGeometry.FlatTorus.LatticeP
 private theorem lintegral_paramDensity_torPi (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {K : Set E3}
     (hK : MeasurableSet K) :
     ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := 𝓘(ℝ, E3)) (DifferentialGeometry.FlatTorus.torMetric Λ)
-        (DifferentialGeometry.FlatTorus.torPi Λ) x) ∂(modelHaar (E := E3)) = (volume : Measure E3) K := by
+        (DifferentialGeometry.FlatTorus.torPi Λ) x) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E3)) = (volume : Measure E3) K := by
   calc ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := 𝓘(ℝ, E3)) (DifferentialGeometry.FlatTorus.torMetric Λ)
-        (DifferentialGeometry.FlatTorus.torPi Λ) x) ∂(modelHaar (E := E3))
+        (DifferentialGeometry.FlatTorus.torPi Λ) x) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E3))
       = ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := 𝓘(ℝ, E3))
-          (euclideanMetric (E := E3)) (id : E3 → E3) x) ∂(modelHaar (E := E3)) := by
+          (euclideanMetric (E := E3)) (id : E3 → E3) x) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E3)) := by
         refine lintegral_congr fun x => ?_
         rw [paramDensity_torPi]
-    _ = riemannianVolumeMeasure 𝓘(ℝ, E3) E3 (euclideanMetric (E := E3)) (id '' K) :=
+    _ = Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E3) E3 (euclideanMetric (E := E3)) (id '' K) :=
         (riemannianVolumeMeasure_image_eq (I := 𝓘(ℝ, E3)) (M := E3)
           (euclideanMetric (E := E3)) (f := (id : E3 → E3)) (U := univ) (K := K) isOpen_univ
           hK (subset_univ _) contMDiffOn_id (injOn_id K)).symm
     _ = (volume : Measure E3) K := by
-        rw [image_id, riemannianVolumeMeasure_euclideanMetric]
+        rw [image_id, Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_euclideanMetric]
 
 private theorem torVolume_le (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {K : Set E3} (hK : IsCompact K) :
-    riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ '' K) ≤
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ '' K) ≤
       (volume : Measure E3) K := by
   have h := riemannianVolumeMeasure_image_le_of_isCompact (I := 𝓘(ℝ, E3)) (DifferentialGeometry.FlatTorus.torMetric Λ)
     (f := DifferentialGeometry.FlatTorus.torPi Λ) (U := univ) isOpen_univ hK (subset_univ _)
@@ -108,7 +108,7 @@ private theorem torVolume_le (Λ : DifferentialGeometry.FlatTorus.LatticePeriods
 
 private theorem torVolume_eq (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {K : Set E3} (hK : IsCompact K)
     (hinj : InjOn (DifferentialGeometry.FlatTorus.torPi Λ) K) :
-    riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ '' K) =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ '' K) =
       (volume : Measure E3) K := by
   rw [riemannianVolumeMeasure_image_eq (I := 𝓘(ℝ, E3)) (DifferentialGeometry.FlatTorus.torMetric Λ)
     (f := DifferentialGeometry.FlatTorus.torPi Λ) (U := univ) isOpen_univ hK.isClosed.measurableSet (subset_univ _)
@@ -118,14 +118,14 @@ private theorem torVolume_eq (Λ : DifferentialGeometry.FlatTorus.LatticePeriods
 end Borel
 
 theorem torVolume_image_le (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {K : Set E3} (hK : IsCompact K) :
-    riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ '' K) ≤
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ '' K) ≤
       (volume : Measure E3) K :=
   (torVolume_le Λ hK).trans (le_of_eq
     (volume_instance_irrel borelE3 _ borelE3Borel _ K))
 
 theorem torVolume_image_eq (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {K : Set E3} (hK : IsCompact K)
     (hinj : InjOn (DifferentialGeometry.FlatTorus.torPi Λ) K) :
-    riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ '' K) =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ '' K) =
       (volume : Measure E3) K :=
   (torVolume_eq Λ hK hinj).trans
     (volume_instance_irrel borelE3 _ borelE3Borel _ K)
@@ -178,7 +178,7 @@ theorem ballVolume_torMetric_ge_box (Λ : DifferentialGeometry.FlatTorus.Lattice
       = ENNReal.ofReal (s 0) * ENNReal.ofReal (s 1) * ENNReal.ofReal (s 2) := by
         rw [ENNReal.ofReal_mul (mul_nonneg (hs 0) (hs 1)), ENNReal.ofReal_mul (hs 0)]
     _ = (volume : Measure E3) (torBox x s) := (volume_box x s).symm
-    _ = riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ)
+    _ = Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ)
           (DifferentialGeometry.FlatTorus.torPi Λ '' torBox x s) :=
         (torVolume_image_eq Λ (isCompact_torBox x s) hinj).symm
     _ ≤ ballVolume (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ x) r := measure_mono hsub
@@ -206,7 +206,7 @@ theorem ballVolume_torMetric_toReal_le_total (Λ : DifferentialGeometry.FlatToru
     rw [hv]
     simp only [c]
     constructor <;> nlinarith
-  have hle : riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) univ ≤
+  have hle : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) univ ≤
       ENNReal.ofReal (Λ.L 0 * Λ.L 1 * Λ.L 2) := by
     rw [← hsurj]
     refine (torVolume_image_le Λ (isCompact_torBox c _)).trans (le_of_eq ?_)

@@ -67,7 +67,7 @@ theorem six_radius_length {K τ r : ℝ} (hr : 0 < r)
   constructor <;> nlinarith
 
 theorem recent_nominal_mono
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {Λ₀ Λ t r : ℝ} (hΛ : Λ₀ ≤ Λ)
     (hrec : ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ∈ Icc (t / 2) t →

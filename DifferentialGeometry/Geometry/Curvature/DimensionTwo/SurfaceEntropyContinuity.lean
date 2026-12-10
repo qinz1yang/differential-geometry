@@ -13,9 +13,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,11 +29,11 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [CompleteSpace E] in
 theorem surfaceArea_pos [Nonempty M] (g : SmoothRiemannianMetric I M) :
     0 < surfaceArea g := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
   let _ : IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   let _ : μ.IsOpenPosMeasure :=
-    riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
   exact measureReal_univ_pos
 
 variable {P : Type*} [TopologicalSpace P] [FirstCountableTopology P]

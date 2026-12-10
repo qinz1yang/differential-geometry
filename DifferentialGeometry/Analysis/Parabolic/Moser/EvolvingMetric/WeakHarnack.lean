@@ -14,11 +14,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -46,7 +45,7 @@ theorem evolving_weak_harnack_of_localized_crossover_of_volume_le
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -66,7 +65,7 @@ theorem evolving_weak_harnack_of_localized_crossover_of_volume_le
           (spatialMoserCutoff rho (2 * k)).toFun x ^ 2)
     (V : ℝ≥0∞) (hV : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a t₁,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hA : 0 ≤ A) (hK : 0 ≤ K)
     (hcrossover :
@@ -121,7 +120,7 @@ theorem evolving_weak_harnack_of_localized_rpow_crossover_of_volume_le
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -141,7 +140,7 @@ theorem evolving_weak_harnack_of_localized_rpow_crossover_of_volume_le
           (spatialMoserCutoff rho (2 * k)).toFun x ^ 2)
     (V : ℝ≥0∞) (hV : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a t₁,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hA : 0 ≤ A) (hK : 0 ≤ K)
     (hcrossover :
@@ -194,7 +193,7 @@ theorem evolving_harnack_of_localized_crossover_of_volume_le
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -214,7 +213,7 @@ theorem evolving_harnack_of_localized_crossover_of_volume_le
           (spatialMoserCutoff rho (2 * k)).toFun x ^ 2)
     (V : ℝ≥0∞) (hV : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a t₁,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hcrossover :
       evolvingMoserLocalizedMass

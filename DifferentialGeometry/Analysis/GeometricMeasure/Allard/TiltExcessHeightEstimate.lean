@@ -76,7 +76,7 @@ private theorem tangentialDivergence_height_test_field_eq {ζ : E → ℝ} {ξ x
     smul_apply, smul_eq_mul, sub_apply, hx', sub_zero]
 
 private theorem ballCutoffFDerivBound_half (ρ : ℝ) (hρ : 0 < ρ) :
-    Analysis.ballCutoffFDerivBound (ρ / 2) ρ = Analysis.CutoffProfile.derivBound * (8 / 3) / ρ := by
+    Analysis.ballCutoffFDerivBound (ρ / 2) ρ = Calculus.Cutoff.Profile.derivBound * (8 / 3) / ρ := by
   rw [Analysis.ballCutoffFDerivBound]
   have h : ρ ^ 2 - (ρ / 2) ^ 2 = 3 / 4 * ρ ^ 2 := by ring
   rw [h]
@@ -92,11 +92,11 @@ private theorem integral_cutoff_tilt_le {V : Varifold n U} {H : E → E}
         Analysis.ballCutoff ξ (ρ / 2) ρ z.1 ^ 2 *
           (z.2.starProjection - T.starProjection).hilbertSchmidtInner
             (z.2.starProjection - T.starProjection) ∂V.toMeasure ≤
-      (16 * (Analysis.CutoffProfile.derivBound * (8 / 3)) ^ 2 + 2) / ρ ^ 2 *
+      (16 * (Calculus.Cutoff.Profile.derivBound * (8 / 3)) ^ 2 + 2) / ρ ^ 2 *
           ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight +
         2 * ρ ^ 2 * ∫ x in closedBall ξ ρ, ‖H x‖ ^ 2 ∂V.weight := by
-  set c₀ : ℝ := Analysis.CutoffProfile.derivBound * (8 / 3) with hc₀
-  have hc₀0 : 0 ≤ c₀ := mul_nonneg Analysis.CutoffProfile.derivBound_nonneg (by norm_num)
+  set c₀ : ℝ := Calculus.Cutoff.Profile.derivBound * (8 / 3) with hc₀
+  have hc₀0 : 0 ≤ c₀ := mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg (by norm_num)
   set ζ : E → ℝ := Analysis.ballCutoff ξ (ρ / 2) ρ with hζ_def
   have h0 : (0 : ℝ) ≤ ρ / 2 := by positivity
   have hlt : ρ / 2 < ρ := by linarith
@@ -374,7 +374,7 @@ theorem tiltExcess_le_height_add_l2_meanCurvature (n : ℕ) :
             ∫ x in closedBall ξ ρ, (infDist (x - ξ) (T.toSubmodule : Set E) / ρ) ^ 2 ∂V.weight) +
           ENNReal.ofReal (C * ρ ^ ((2 : ℝ) - n)) *
             ∫⁻ x in closedBall ξ ρ, ‖H x‖ₑ ^ 2 ∂V.weight := by
-  set c₀ : ℝ := Analysis.CutoffProfile.derivBound * (8 / 3) with hc₀
+  set c₀ : ℝ := Calculus.Cutoff.Profile.derivBound * (8 / 3) with hc₀
   refine ⟨(16 * c₀ ^ 2 + 2) * 2 ^ (n + 1), ?_⟩
   intro E _ _ _ _ _ U V H hH ξ ρ hρ hBU T
   have : (0 : ℝ) < (16 * c₀ ^ 2 + 2) * 2 ^ (n + 1) := by positivity

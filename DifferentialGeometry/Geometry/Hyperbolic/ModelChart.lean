@@ -47,8 +47,8 @@ private theorem model_chart_isInvertible_of_inner_preservation
     (LinearMap.ker_eq_bot.mpr hinj) (LinearMap.range_eq_top.mpr hsurj)
   exact ⟨D, rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_local_isometry_to_hyperboloid_of_curvature_neg_one
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     {W : Set M} (hW : IsOpen W) (p : M) (hp : p ∈ W)
@@ -70,25 +70,25 @@ theorem exists_local_isometry_to_hyperboloid_of_curvature_neg_one
   let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let _ : CompleteSpace M := hg.complete
   let _ : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
-  let hEnorm : Riemannian.IsMetricNorm g :=
-    fun x v => Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
   have hdim : Module.finrank ℝ (TangentSpace I p) = 3 := by
     change Module.finrank ℝ E₃ = 3
     simp
   let b : OrthonormalBasis (Fin 3) ℝ (TangentSpace I p) :=
     (stdOrthonormalBasis ℝ (TangentSpace I p)).reindex (finCongr hdim)
   let i := b.repr.symm
-  let F := Riemannian.Exponential.hyperbolicComparison g hg p i
+  let F := DifferentialGeometry.Geometry.Exponential.hyperbolicComparison g hg p i
   let L := Hyperboloid.expMapIntrinsicOriginDiffeomorph (E := E₃)
   obtain ⟨ε, hε, hball⟩ := EMetric.mem_nhds_iff.mp (hW.mem_nhds hp)
   let U : Set (Hyperboloid E₃) := L.symm ⁻¹' Metric.eball (0 : E₃) ε
   have hU : IsOpen U := Metric.isOpen_eball.preimage L.symm.continuous
   have hU0 : Hyperboloid.origin ∈ U := by
     change L.symm Hyperboloid.origin ∈ Metric.eball (0 : E₃) ε
-    rw [Riemannian.Exponential.hyperboloid_expMapIntrinsicOriginDiffeomorph_symm_origin]
+    rw [DifferentialGeometry.Geometry.Exponential.hyperboloid_expMapIntrinsicOriginDiffeomorph_symm_origin]
     simpa only [Metric.mem_eball, edist_self] using hε
   have hstay (y : Hyperboloid E₃) (hy : y ∈ U) (t : ℝ) (ht : t ∈ Set.Icc 0 1) :
-      Riemannian.Exponential.intrinsicGeodesic g hEnorm p (i (L.symm y)) t ∈ W := by
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic g hEnorm p (i (L.symm y)) t ∈ W := by
     let u : E₃ := L.symm y
     have hu : ENNReal.ofReal ‖u‖ < ε := by
       simpa only [U, Set.mem_preimage, Metric.mem_eball, edist_zero_right,
@@ -96,9 +96,9 @@ theorem exists_local_isometry_to_hyperboloid_of_curvature_neg_one
     have hspeed : Real.sqrt (g.inner p (i u) (i u)) = ‖u‖ := by
       rw [← hEnorm.inner_eq, i.inner_map_map, real_inner_self_eq_norm_sq,
         Real.sqrt_sq (norm_nonneg u)]
-    have hd := Riemannian.Exponential.intrinsicGeodesic_riemannianEDist_le
+    have hd := DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_riemannianEDist_le
       g hEnorm p (i u) (s := 0) (t := t) ht.1
-    rw [Riemannian.Exponential.intrinsicGeodesic_zero, hspeed, sub_zero] at hd
+    rw [Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero, hspeed, sub_zero] at hd
     have hmul : ‖u‖ * t ≤ ‖u‖ := by
       simpa only [mul_one] using mul_le_mul_of_nonneg_left ht.2 (norm_nonneg u)
     apply hball
@@ -108,10 +108,10 @@ theorem exists_local_isometry_to_hyperboloid_of_curvature_neg_one
   have hmetric (y : Hyperboloid E₃) (hy : y ∈ U) (v w : TangentSpace I₃ y) :
       g.inner (F y) (mfderiv I₃ I F y v) (mfderiv I₃ I F y w) =
         Hyperboloid.riemannianMetric.inner y v w := by
-    exact Riemannian.Exponential.hyperbolicComparison_inner_of_radial_curvature
+    exact DifferentialGeometry.Geometry.Exponential.hyperbolicComparison_inner_of_radial_curvature
       g hg p i y (fun t ht => hR _ (hstay y hy t ht)) v w
   have hloc : IsLocalDiffeomorphOn I₃ I ∞ F U := by
-    have hs := Riemannian.Exponential.contMDiff_hyperbolicComparison g hg p i
+    have hs := DifferentialGeometry.Geometry.Exponential.contMDiff_hyperbolicComparison g hg p i
     apply hs.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hU (by decide)
     intro y hy
     exact model_chart_isInvertible_of_inner_preservation (mfderiv I₃ I F y)
@@ -121,15 +121,15 @@ theorem exists_local_isometry_to_hyperboloid_of_curvature_neg_one
   let Ψ := Topology.PartialDiffeomorph.restrict Φ U hU
   have hΨ0 : Hyperboloid.origin ∈ Ψ.source := ⟨h₀, hU0⟩
   have hbase : Ψ Hyperboloid.origin = p :=
-    (hΦ h₀).symm.trans (Riemannian.Exponential.hyperbolicComparison_origin g hg p i)
+    (hΦ h₀).symm.trans (DifferentialGeometry.Geometry.Exponential.hyperbolicComparison_origin g hg p i)
   refine ⟨Ψ, ?_, ?_, ?_⟩
   · rw [← hbase]
     exact Ψ.map_source hΨ0
   · intro y hy
     have hfy : F y = Ψ y := hΦ hy.1
     rw [← hfy]
-    change Riemannian.Exponential.hyperbolicComparison g hg p i y ∈ W
-    rw [Riemannian.Exponential.hyperbolicComparison_apply]
+    change DifferentialGeometry.Geometry.Exponential.hyperbolicComparison g hg p i y ∈ W
+    rw [DifferentialGeometry.Geometry.Exponential.hyperbolicComparison_apply]
     exact hstay y hy.2 1 (by norm_num)
   · intro y hy v w
     have he : F =ᶠ[nhds y] Ψ := by

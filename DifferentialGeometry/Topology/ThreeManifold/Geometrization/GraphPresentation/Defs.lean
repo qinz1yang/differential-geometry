@@ -8,7 +8,7 @@ public section
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 universe u
 
 abbrev SurfaceModel := ModelBoundaryKind
@@ -147,4 +147,4 @@ structure RawGraphPresentation (W : CompactCarrier.{u}) where
   external_owned : ∀ i, Set.range (cutExternal.torusMap i) ⊆
     components.piece (externalPiece i)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation

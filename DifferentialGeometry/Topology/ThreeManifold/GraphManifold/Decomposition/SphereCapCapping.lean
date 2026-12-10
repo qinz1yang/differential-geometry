@@ -20,7 +20,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -46,7 +46,7 @@ private theorem sphereCapLocalParameter_bijective
     (hf : ContMDiffOn I Z ∞ (f ∘ e) e.source)
     (hb : ∀ p ∈ e.source, Bijective (mfderiv I Z (f ∘ e) p))
     {x : P} (hx : x ∈ e.target) : Bijective (mfderiv J Z f x) :=
-  (DifferentialGeometry.PartialDiffeomorph.contMDiffAt_of_comp e f hf hb hx).2
+  (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.contMDiffAt_of_comp e f hf hb hx).2
 
 end LocalParameter
 
@@ -342,7 +342,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -732,7 +732,7 @@ theorem sphereCapBall_isSmoothEmbedding (i : Fin B.sphereCount) :
     have hp : p ∈ sphereCapBallCollar.{u}.source := sphereCapBallCollar.map_target ht
     have he : sphereCapBallCollar.{u} p = x := sphereCapBallCollar.right_inv ht
     rw [← he]
-    apply DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp sphereCapBallCollar.{u} (B.sphereCapBall i)
+    apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAt_of_comp sphereCapBallCollar.{u} (B.sphereCapBall i)
       (B.sphereCapBall_smooth hA i) capHalfProductDiffeomorph
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model hp
@@ -782,7 +782,7 @@ theorem sphereCapCore_isSmoothEmbedding :
         change (0 : ℝ) < 1
         exact zero_lt_one
       rw [← hz]
-      apply DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp (B.sphere i) B.sphereCapCore
+      apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAt_of_comp (B.sphere i) B.sphereCapCore
         (B.sphereCapCore_smooth hA) capHalfProductDiffeomorph
         DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
         DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model hp
@@ -817,7 +817,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u

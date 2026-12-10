@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Operator.Heat.Tensor
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -16,7 +15,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

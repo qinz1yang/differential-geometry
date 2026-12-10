@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function Manifold DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
@@ -21,18 +21,18 @@ namespace DifferentialGeometry.Geometry
 universe u
 
 variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N] [T2Space N]
 
-theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    {f : N → M} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
+theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+    {f : N → M} (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f) (hinj : Injective f)
     (w : N) :
-    ∃ e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞, e.source = range f ∧
+    ∃ e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M N ∞, e.source = range f ∧
       (∀ y, e (f y) = y) ∧
-      ∀ z ∈ e.source, ∀ v u : TangentSpace ThreeSpaceModel z,
-        (localPullMetric g f hf).inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel e z u) = g.inner z v u := by
-  obtain ⟨d, hs, ht, hd⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+      ∀ z ∈ e.source, ∀ v u : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+        (localPullMetric g f hf).inner (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v)
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z u) = g.inner z v u := by
+  obtain ⟨d, hs, ht, hd⟩ := LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨w, trivial⟩ hinj.injOn
   have hd' : (d : N → M) = f := hd
   have hsrc : ∀ y : N, y ∈ d.source := fun y => by
@@ -51,9 +51,9 @@ theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetric ThreeS
   have hcomp := mfderiv_comp z (d.mdifferentiableAt (by decide) (hsrc (d.symm z)))
     (d.symm.mdifferentiableAt (by decide) hz)
   rw [hloc.mfderiv_eq, mfderiv_id] at hcomp
-  have hinv : ∀ a : TangentSpace ThreeSpaceModel z,
-      mfderiv ThreeSpaceModel ThreeSpaceModel d (d.symm z)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel d.symm z a) = a := fun a =>
+  have hinv : ∀ a : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+      mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel d (d.symm z)
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel d.symm z a) = a := fun a =>
     (DFunLike.congr_fun hcomp a).symm
   have hval : d (d.symm z) = z := d.right_inv' hz'
   rw [localPullMetric_inner]

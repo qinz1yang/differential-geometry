@@ -1088,7 +1088,7 @@ private theorem measure_compl_reducedBoundary : ∀ (N : ℕ) (U : Set (Euclidea
   have hsub : Metric.ball x ρ ⊆ W i := (Metric.ball_subset_ball hρ.2.le).trans hRW
   simp only [Measure.restrict_eq_self μ hsub, Measure.restrict_restrict_of_subset hsub]
 
-private theorem HasApproxTangentPlaneWithMultiplicity.restrict_of_isOpen : ∀ (n N : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (W : Set (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (θ : ℝ), IsOpen W → x ∈ W → HasApproxTangentPlaneWithMultiplicity n μ x P θ → HasApproxTangentPlaneWithMultiplicity n (μ.restrict W) x P θ := by
+private theorem restrict_of_isOpen : ∀ (n N : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (W : Set (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (θ : ℝ), IsOpen W → x ∈ W → HasApproxTangentPlaneWithMultiplicity n μ x P θ → HasApproxTangentPlaneWithMultiplicity n (μ.restrict W) x P θ := by
   intro n N μ W x P θ hW hxW hP
   refine ⟨hP.1, fun f ↦ ?_⟩
   obtain ⟨R, hR, hf⟩ : ∃ R > 0, ∀ z, R ≤ ‖z‖ → f z = 0 := by
@@ -1191,7 +1191,7 @@ private theorem tendsto_measure_closedBall_of_tendsto_integral_plane : ∀ (n N 
       ((measure_mono (Metric.closedBall_subset_closedBall (by linarith))).trans_lt hr2).ne
       hf0 hf1 hfa hfb).1.trans_lt hr
 
-private theorem HasApproxTangentPlaneWithMultiplicity.tendsto_measure_closedBall_div : ∀ (n N : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))), (∃ δ : ℝ, 0 < δ ∧ μ (Metric.closedBall x δ) < ∞) → HasApproxTangentPlaneWithMultiplicity n μ x P 1 → Tendsto (fun ρ : ℝ ↦ μ (Metric.closedBall x ρ) / ENNReal.ofReal (ρ ^ n)) (𝓝[>] 0) (𝓝 (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1))) := by
+private theorem tendsto_measure_closedBall_div : ∀ (n N : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))), (∃ δ : ℝ, 0 < δ ∧ μ (Metric.closedBall x δ) < ∞) → HasApproxTangentPlaneWithMultiplicity n μ x P 1 → Tendsto (fun ρ : ℝ ↦ μ (Metric.closedBall x ρ) / ENNReal.ofReal (ρ ^ n)) (𝓝[>] 0) (𝓝 (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1))) := by
   intro n N μ x P ⟨δ, hδ, hδμ⟩ hP
   have hη : ∀ r, Measurable (blowUp x r) := fun r ↦ by
     unfold blowUp
@@ -1226,7 +1226,7 @@ private theorem HasApproxTangentPlaneWithMultiplicity.tendsto_measure_closedBall
   filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
   rw [hν r hr, mul_one]
 
-private theorem HasApproximateTangentSpaceAt.tendsto_euclideanHausdorffMeasure_inter_closedBall_div : ∀ (n N : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))), (∃ δ : ℝ, 0 < δ ∧ μHE[n] (M ∩ Metric.closedBall x δ) < ∞) → HasApproximateTangentSpaceAt n M x P → Tendsto (fun ρ : ℝ ↦ μHE[n] (M ∩ Metric.closedBall x ρ) / ENNReal.ofReal (ρ ^ n)) (𝓝[>] 0) (𝓝 (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1))) := by
+private theorem tendsto_euclideanHausdorffMeasure_inter_closedBall_div : ∀ (n N : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))), (∃ δ : ℝ, 0 < δ ∧ μHE[n] (M ∩ Metric.closedBall x δ) < ∞) → HasApproximateTangentSpaceAt n M x P → Tendsto (fun ρ : ℝ ↦ μHE[n] (M ∩ Metric.closedBall x ρ) / ENNReal.ofReal (ρ ^ n)) (𝓝[>] 0) (𝓝 (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1))) := by
   intro n N M x P ⟨δ, hδ, hMδ⟩ hP
   have hscale : ∀ r : ℝ, 0 < r → ∀ B : Set (EuclideanSpace ℝ (Fin N)),
       μHE[n] (blowUp x r '' B) = μHE[n] B / ENNReal.ofReal (r ^ n) := by
@@ -1437,7 +1437,7 @@ private theorem countablyRectifiable_and_eq_restrict_of_tangentPlane_of_finite :
   have hdens : ∀ x ∈ S, Tendsto (fun ρ : ℝ ↦ μ (Metric.closedBall x ρ) / ENNReal.ofReal (ρ ^ n))
       (𝓝[>] 0) (𝓝 (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1))) := fun x hx ↦ by
     obtain ⟨P, hP⟩ := htan x hx
-    exact HasApproxTangentPlaneWithMultiplicity.tendsto_measure_closedBall_div n (n + ℓ) μ x P
+    exact FinitePerimeter.tendsto_measure_closedBall_div n (n + ℓ) μ x P
       ⟨1, one_pos, hμK _ (isCompact_closedBall x 1)⟩ hP
   have hHle : ∀ A ⊆ S, μHE[n] A ≤ μ A := fun A hA ↦
     euclideanHausdorffMeasure_le_of_tendsto_density n (n + ℓ) μ A hμK fun x hx ↦ hdens x (hA hx)
@@ -1485,7 +1485,7 @@ private theorem countablyRectifiable_and_eq_restrict_of_tangentPlane_of_finite :
     rw [ae_restrict_iff' hS]
     filter_upwards [hT] with x hx hxS
     obtain ⟨P, hP⟩ := hx hxS
-    refine ⟨hdens x hxS, (HasApproximateTangentSpaceAt.tendsto_euclideanHausdorffMeasure_inter_closedBall_div n (n + ℓ) S x
+    refine ⟨hdens x hxS, (FinitePerimeter.tendsto_euclideanHausdorffMeasure_inter_closedBall_div n (n + ℓ) S x
       P ⟨1, one_pos, hHK _ (isCompact_closedBall x 1)⟩ hP).congr fun ρ ↦ ?_⟩
     rw [Measure.restrict_apply measurableSet_closedBall, inter_comm]
   exact ⟨hCR, eq_of_tendsto_density n (n + ℓ) μ _ hμK hσK hac hσdens⟩
@@ -1506,7 +1506,7 @@ private theorem countablyRectifiable_and_eq_restrict_of_tangentPlane : ∀ (n �
     · rw [Measure.restrict_apply' hWo.measurableSet]
       exact measure_mono_null (t := Sᶜ) (fun y hy hyS ↦ hy.1 ⟨hyS, hy.2⟩) hμS
     · obtain ⟨P, hP⟩ := htan x hx.1
-      exact ⟨P, HasApproxTangentPlaneWithMultiplicity.restrict_of_isOpen n (n + ℓ) μ (W i) x P 1 hWo
+      exact ⟨P, FinitePerimeter.restrict_of_isOpen n (n + ℓ) μ (W i) x P 1 hWo
         hx.2 hP⟩
   have hSW : S = ⋃ i, S ∩ W i := by rw [← inter_iUnion, hWU, inter_eq_left.2 hSU]
   refine ⟨?_, ?_⟩

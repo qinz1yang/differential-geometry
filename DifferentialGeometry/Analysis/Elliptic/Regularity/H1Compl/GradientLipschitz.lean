@@ -15,22 +15,18 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace H1ComplGradientLipschitz
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge
-open DifferentialGeometry.Analysis.Laplacian.H1ComplToLpChartBridge
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -86,7 +82,7 @@ private lemma smoothChartExt_eq_chartPushed_on_target
     (hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     smoothChartExt (I := I) (M := M) g α v y =
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v.toFun y := by
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α v.toFun y := by
   classical
   have h_toE_symm_in : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
     rcases hy with ⟨z, hz_target, hzy⟩
@@ -115,7 +111,7 @@ private lemma smoothChartExt_support_in_chartSource
       tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
     apply tsupport_mul_subset_left
   exact h1.trans
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α)
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) α)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma contDiffOn_extFormula
@@ -133,7 +129,7 @@ private lemma contDiffOn_extFormula
     smoothChartExt_smooth (I := I) (M := M) g α v
   have hscalar : ContDiffOn ℝ ∞
       (fun y : E => f ((extChartAt I α).symm y))
-      (extChartAt I α).target := scalarOnE_contDiffOn (I := I) α hf_smooth
+      (extChartAt I α).target := DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn (I := I) α hf_smooth
   have htoEuc_symm_smooth : ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
     ContinuousLinearEquiv.contDiff _
   have hmaps : Set.MapsTo ((toEuclidean (E := E)).symm)
@@ -191,7 +187,7 @@ private lemma image_toE_chart_support_isCompact
   have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
   have hsub : tsupport f ⊆ (extChartAt I α).source := by
     intro x hx
-    rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact hf_support hx
   have hcont : ContinuousOn (extChartAt I α) (tsupport f) :=
     (continuousOn_extChartAt α).mono hsub
@@ -213,7 +209,7 @@ private lemma image_toE_chart_support_subset_chartTarget
         (chartAt H α).source :=
     smoothChartExt_support_in_chartSource (I := I) (M := M) g α v
   have hx_source : x ∈ (extChartAt I α).source := by
-    rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact hf_support hx_support
   have hz_target : z ∈ (extChartAt I α).target := by
     rw [← hxz]; exact (extChartAt I α).map_source hx_source
@@ -514,7 +510,7 @@ private lemma chartPushed_eventuallyEq_smoothChartExt
     (hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) :
     DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v.toFun =ᶠ[𝓝 y]
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α v.toFun =ᶠ[𝓝 y]
       smoothChartExt (I := I) (M := M) g α v := by
   classical
   have hOpen : IsOpen (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -529,10 +525,10 @@ theorem chartPushedPartial_eq_smoothChartExtPartial_on_target
     (v : SmoothScalar g) {y : EuclN}
     (hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) :
-    DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge.chartPushedPartial
+    DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.chartPushedPartial
         (I := I) (M := M) g α j v y =
       smoothChartExtPartial (I := I) (M := M) g α j v y := by
-  unfold DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge.chartPushedPartial
+  unfold DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.chartPushedPartial
   unfold smoothChartExtPartial
   congr 1
   exact Filter.EventuallyEq.fderiv_eq
@@ -542,13 +538,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPushedPartial_aeEq_smoothChartExtPartial
     (g : SmoothRiemannianMetric I M) (α : M) (j : Fin (Module.finrank ℝ E))
     (v : SmoothScalar g) :
-    DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge.chartPushedPartial
+    DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.chartPushedPartial
         (I := I) (M := M) g α j v =ᵐ[
           (chartPulledWeightedMeasure (I := I) g α).restrict
             (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       smoothChartExtPartial (I := I) (M := M) g α j v := by
   refine (MeasureTheory.ae_restrict_iff'
-    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+    (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α)).mpr ?_
   refine Filter.Eventually.of_forall (fun y hy => ?_)
   exact chartPushedPartial_eq_smoothChartExtPartial_on_target
@@ -587,7 +583,7 @@ theorem smoothChartExtPartial_memLp_chartWeighted_restrict
       (smoothChartExt_tsupport_subset_chartTarget (I := I) (M := M) g α v)
   have h_dens_contOn :
       ContinuousOn (densityOnEuclid (I := I) g α) K_partial :=
-    (densityOnEuclid_continuousOn (I := I) g α).mono hK_partial_in_chartTarget
+    (ChartBilinear.densityOnEuclid_continuousOn (I := I) g α).mono hK_partial_in_chartTarget
   obtain ⟨M_density, hM_density_pos, hM_density_bd⟩ : ∃ M_d : ℝ, 0 < M_d ∧
       ∀ y ∈ K_partial, densityOnEuclid (I := I) g α y ≤ M_d := by
     by_cases hKne : K_partial.Nonempty
@@ -693,7 +689,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPushedPartial_memLp
     (g : SmoothRiemannianMetric I M) (α : M) (j : Fin (Module.finrank ℝ E))
     (v : SmoothScalar g) :
-    MemLp (DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge.chartPushedPartial
+    MemLp (DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.chartPushedPartial
         (I := I) (M := M) g α j v) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
@@ -708,18 +704,18 @@ theorem chartPushedPartial_diff_memLp
     (g : SmoothRiemannianMetric I M) (α : M) (j : Fin (Module.finrank ℝ E))
     (v w : SmoothScalar g) :
     MemLp (fun y =>
-        DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge.chartPushedPartial
+        DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.chartPushedPartial
           (I := I) (M := M) g α j v y -
-        DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge.chartPushedPartial
+        DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.chartPushedPartial
           (I := I) (M := M) g α j w y) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   have h_smooth_memLp := smoothChartExtPartial_memLp_chartWeighted_restrict
     (I := I) (M := M) g α j (v - w)
   have h_aeEq : (fun y =>
-        DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge.chartPushedPartial
+        DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.chartPushedPartial
           (I := I) (M := M) g α j v y -
-        DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge.chartPushedPartial
+        DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.chartPushedPartial
           (I := I) (M := M) g α j w y) =ᵐ[
         (chartPulledWeightedMeasure (I := I) g α).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
@@ -731,9 +727,9 @@ theorem chartPushedPartial_diff_memLp
     rw [Pi.sub_apply, hy_v, hy_w]
   exact h_smooth_memLp.ae_eq h_aeEq.symm
 
-end H1ComplGradientLipschitz
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
 
 end

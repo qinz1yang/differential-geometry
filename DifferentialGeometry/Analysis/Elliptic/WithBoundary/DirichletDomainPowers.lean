@@ -11,11 +11,11 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
@@ -94,14 +94,14 @@ theorem exists_resolventDirichletL2_pow_preimage_of_weighted_coeff_summable
     have hv_repr : b.repr v = ⟨c, hc_mem⟩ :=
       LinearIsometryEquiv.apply_symm_apply _ _
     exact congrArg (fun w => w i) hv_repr
-  refine ⟨v, HeatEquation.map_eq_of_hilbertBasis_diagonal b
+  refine ⟨v, Heat.Smoothing.Spectral.map_eq_of_hilbertBasis_diagonal b
     (((resolventDirichletL2 g) ^ k)) (fun i => i.1.1 ^ k) u v
     (resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis g k) ?_⟩
   intro i
   calc
     (b.repr v) i * i.1.1 ^ k = c i * i.1.1 ^ k :=
       congrArg (fun z => z * i.1.1 ^ k) (hv_coeff i)
-    _ = (b.repr u) i := HeatEquation.pow_mul_pow_mul_eq_of_mul_eq_one i.1.1
+    _ = (b.repr u) i := Heat.Smoothing.Spectral.pow_mul_pow_mul_eq_of_mul_eq_one i.1.1
       (dirichletLaplacianEigenvalue i) ((b.repr u) i) k (by
         rw [one_add_dirichletLaplacianEigenvalue_eq_inv,
           mul_inv_cancel₀ (ne_of_gt (resolvent_eigenvalue_pos g i.1.property))])
@@ -231,8 +231,8 @@ theorem exists_dirichletLaplacianDomainPow_succ_lift_of_weighted_coeff_summable
   · rw [← resolventDirichletL2_apply]
     simpa only [pow_succ', mul_apply_eq_comp] using hv
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

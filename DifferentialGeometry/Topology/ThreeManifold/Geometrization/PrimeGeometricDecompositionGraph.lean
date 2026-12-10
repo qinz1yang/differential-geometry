@@ -22,7 +22,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.TorusDecomposition
@@ -125,8 +125,8 @@ theorem componentDiffeomorphOfCountEqZero_preservesOrientation (h : D.boundary.c
   exact D.reconstruction.property (q x.val)
 
 def rawGraphPresentationOfCountEqZero (h : D.boundary.count = 0) (i : Fin D.components.count)
-    (G : RawGraphPresentation (componentCarrier D.carrier D.components i)) :
-    RawGraphPresentation (NoCuts.carrier M) :=
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier D.carrier D.components i)) :
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M) :=
   G.transport (D.componentDiffeomorphOfCountEqZero h i)
     (D.componentDiffeomorphOfCountEqZero_preservesOrientation h i)
 
@@ -138,10 +138,10 @@ universe u
 
 theorem geometrizes_of_zeroCut_graph
     (hgraph : ∀ N : ConnectedClosedOrientedManifold.{u} 3,
-      RawGraphPresentation (NoCuts.carrier N) → Geometrizes N)
+      Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier N) → Geometrizes N)
     (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
     (h : D.boundary.count = 0) (i : Fin D.components.count)
-    (G : RawGraphPresentation (componentCarrier D.carrier D.components i)) : Geometrizes M :=
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier D.carrier D.components i)) : Geometrizes M :=
   hgraph M (D.rawGraphPresentationOfCountEqZero h i G)
 
 theorem exists_prime_geometric_decomposition_of_geometrizes

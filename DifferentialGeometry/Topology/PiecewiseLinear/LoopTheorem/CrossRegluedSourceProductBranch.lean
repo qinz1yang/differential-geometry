@@ -146,7 +146,7 @@ open DifferentialGeometry.Topology.Homotopy
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-noncomputable local instance CrossRegluedSourceProductNeighborhood.euclideanDecidableEq :
+noncomputable local instance LoopTheorem.CrossRegluedSourceProductBranch.euclideanDecidableEq :
     DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
 
 theorem isPolyhedron_crossingProductCell_boundary :

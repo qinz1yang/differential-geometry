@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -42,16 +42,16 @@ theorem basis_repr_eq_inner_of_orthonormal {Idx : Type*} [Finite Idx] [Decidable
   classical
   have : Fintype Idx := Fintype.ofFinite Idx
   have hval : g.inner x v (b k) =
-      Tensor0SSpace.eval (metricTensorField (I := I) g x)
+      Tensor0SSpace.eval (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x)
         (fun a : Fin 2 => if a = 0 then v else b k) := by
-    rw [metricTensorField_eval]; simp
-  rw [hval, tensor02_expand_eval (I := I) (metricTensorField (I := I) g x) b v (b k)]
+    rw [Connection.MetricCompatibility.Tensor.metricTensorField_eval]; simp
+  rw [hval, tensor02_expand_eval (I := I) (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x) b v (b k)]
   have hbb : ∀ l : Idx,
-      Tensor0SSpace.eval (metricTensorField (I := I) g x)
+      Tensor0SSpace.eval (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x)
           (fun a : Fin 2 => if a = 0 then b l else b k) =
         (if l = k then (1 : Real) else 0) := by
     intro l
-    rw [metricTensorField_eval]
+    rw [Connection.MetricCompatibility.Tensor.metricTensorField_eval]
     simpa using hON l k
   simp only [hbb, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 

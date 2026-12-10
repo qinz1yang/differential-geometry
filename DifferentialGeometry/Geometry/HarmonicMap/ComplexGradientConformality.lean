@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold Bundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -22,7 +22,7 @@ theorem chartComplexGradient_isotropic
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}
     (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U z) {p : M}
     (hsrc : U z ∈ (chartAt E p).source) (hconformal : DiskMapConformalAt g U z) :
-    (∑ i, ∑ j, (chartGramMatrix g p (U z) i j : ℂ) *
+    (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U z) i j : ℂ) *
       chartComplexGradient p U i z * chartComplexGradient p U j z) = 0 := by
   classical
   let X : ℂ → E := extChartAt 𝓘(ℝ, E) p ∘ U
@@ -50,27 +50,27 @@ theorem chartComplexGradient_isotropic
     exact congrArg (fun L => L v) h
   have hrepresent (v : ℂ) :
       (∑ k, chartCoordCLM E k (fderiv ℝ X z v) •
-        chartBasisVecFiber (I := 𝓘(ℝ, E)) p k (U z)) = diskMapPartial U z v := by
+        Coordinates.Frame.chartBasisVecFiber (I := 𝓘(ℝ, E)) p k (U z)) = diskMapPartial U z v := by
     calc
       _ = T.symmL ℝ (U z)
-          (∑ k, chartCoordCLM E k (fderiv ℝ X z v) • chartModelBasis E k) := by
-        simp only [map_sum, map_smul, chartBasisVecFiber, T]
+          (∑ k, chartCoordCLM E k (fderiv ℝ X z v) • Analysis.Multilinear.Coordinates.chartModelBasis E k) := by
+        simp only [map_sum, map_smul, Coordinates.Frame.chartBasisVecFiber, T]
       _ = T.symmL ℝ (U z) (fderiv ℝ X z v) := by
-        simp only [chartCoordCLM_apply, (chartModelBasis E).sum_equivFun]
+        simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply, (Analysis.Multilinear.Coordinates.chartModelBasis E).sum_equivFun]
       _ = T.symmL ℝ (U z)
           (T.continuousLinearMapAt ℝ (U z) (diskMapPartial U z v)) := by rw [hchain]
       _ = diskMapPartial U z v := T.symmL_continuousLinearMapAt hb _
   have hmetric (v w : ℂ) :
-      (∑ i, ∑ j, chartGramMatrix g p (U z) i j *
+      (∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U z) i j *
         chartCoordCLM E i (fderiv ℝ X z v) * chartCoordCLM E j (fderiv ℝ X z w)) =
           g.inner (U z) (diskMapPartial U z v) (diskMapPartial U z w) := by
     calc
       _ = g.inner (U z)
           (∑ i, chartCoordCLM E i (fderiv ℝ X z v) •
-            chartBasisVecFiber (I := 𝓘(ℝ, E)) p i (U z))
+            Coordinates.Frame.chartBasisVecFiber (I := 𝓘(ℝ, E)) p i (U z))
           (∑ j, chartCoordCLM E j (fderiv ℝ X z w) •
-            chartBasisVecFiber (I := 𝓘(ℝ, E)) p j (U z)) := by
-        simp only [chartGramMatrix_apply, map_sum, map_smul, sum_apply, smul_apply,
+            Coordinates.Frame.chartBasisVecFiber (I := 𝓘(ℝ, E)) p j (U z)) := by
+        simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, map_sum, map_smul, sum_apply, smul_apply,
           smul_eq_mul, Finset.mul_sum]
         conv_rhs => rw [Finset.sum_comm]
         apply Finset.sum_congr rfl
@@ -81,7 +81,7 @@ theorem chartComplexGradient_isotropic
       _ = _ := by rw [hrepresent, hrepresent]
   let a (i : Fin (Module.finrank ℝ E)) : ℝ := chartCoordCLM E i (fderiv ℝ X z 1)
   let b (i : Fin (Module.finrank ℝ E)) : ℝ := chartCoordCLM E i (fderiv ℝ X z Complex.I)
-  let G (i j : Fin (Module.finrank ℝ E)) : ℝ := chartGramMatrix g p (U z) i j
+  let G (i j : Fin (Module.finrank ℝ E)) : ℝ := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p (U z) i j
   have hgrad (i : Fin (Module.finrank ℝ E)) :
       chartComplexGradient p U i z = (⟨a i / 2, -b i / 2⟩ : ℂ) := by
     change (⟨fderiv ℝ (fun q => chartCoordCLM E i (X q)) z 1 / 2,

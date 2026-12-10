@@ -12,10 +12,10 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure MixedProductModels (Q : ConnectedClosedOrientedManifold.{u} 3) where
-  T : TorusPresentation (NoCuts.carrier Q)
+  T : TorusPresentation (Geometrization.carrier Q)
   prot : Finset (Fin T.pairing.count)
   frozen : Finset (Fin T.components.count)
   hyperbolic : ∀ i ∈ frozen,
@@ -30,7 +30,7 @@ structure MixedProductModels (Q : ConnectedClosedOrientedManifold.{u} 3) where
   base : ∀ i : {i : Fin T.components.count // i ∉ frozen}, PlanarBase.{u} (kind i.val)
   theta : ∀ i : {i : Fin T.components.count // i ∉ frozen},
     ((base i).surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
         T.components.piece i.val
   card_owned : ∀ i : {i : Fin T.components.count // i ∉ frozen},
     Fintype.card (T.OwnedSide i.val) = kind i.val
@@ -57,7 +57,7 @@ structure MixedProduct {Q : ConnectedClosedOrientedManifold.{u} 3}
 namespace MixedProduct
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {D : MixedProductModels Q}
-  (A : RelativeNormalization.MixedProduct D)
+  (A : Seifert.MixedProduct D)
 
 def stage : MixedStage Q where
   toTorus := (D.T.reparam A.psi).shrink A.delta_pos A.delta_le_one
@@ -104,7 +104,7 @@ def assembleWithGerms
     (psi : D.T.Side → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
     (port : ∀ i : D.GraphPiece, Fin (D.kind i.val) ≃ D.T.OwnedSide i.val)
     (theta : ∀ i : D.GraphPiece, ((D.base i).surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model (D.base i).surface.kind).prod (𝓡 1), D.T.cutCarrier.model⟯
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model (D.base i).surface.kind).prod (𝓡 1), D.T.cutCarrier.model⟯
         D.T.components.piece i.val)
     {delta : ℝ} (hdelta : 0 < delta) (hdelta1 : delta ≤ 1)
     (hcollar : ∀ i j p, p ∈ halfCollarSource → p.2.val 0 < delta →
@@ -183,4 +183,4 @@ theorem exists_mixed_stage_of_product_charts {Q : ConnectedClosedOrientedManifol
   · change D.frozen.image id = D.frozen
     exact Finset.image_id
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

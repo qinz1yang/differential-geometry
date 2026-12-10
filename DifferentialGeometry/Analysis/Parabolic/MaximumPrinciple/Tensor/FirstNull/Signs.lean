@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -388,7 +388,7 @@ theorem scalarSigns_of_local
       metricTraceFirstTwo0SAt (I := I) (G d.t1)
         (nabla2Barrier d.t1 d.x1) (vec2 d.v d.v) = laplacian)
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (Xsec :
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -436,7 +436,7 @@ theorem scalarSigns_of_local_min
         TwoTensorBilinearAt (I := I) (M := M) (S t) x)
     (d : TensorFirstNullData (I := I) (M := M) G S epsilon delta t0)
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (Xsec :
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -516,13 +516,13 @@ theorem scalarSigns_oneSec
         TwoTensorBilinearAt (I := I) (M := M) (S t) x)
     (d : TensorFirstNullData (I := I) (M := M) G S epsilon delta t0)
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (Xsec Vsec :
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (hlapMin : LaplacianNonnegativeAtSpatialMin (I := I) cov (G d.t1))
     (hessPhi :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 d.x1)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 d.x1)
     (hlap :
       ScalarLaplacianRealizesTraceAt (I := I) cov (G d.t1)
         (fun p : M => B p (vec2 (I := I) (Vsec p) (Vsec p))) hessPhi)
@@ -627,7 +627,7 @@ theorem scalarSigns_hess
     {du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1}
     {Hess : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
     (hstrict : TensorBarrierStrictSupersolutionOn (I := I) (M := M)
       G S X N nabla2Barrier nablaBarrier epsilon delta t0)
     (hnull : TensorNullEigenvectorCondition (I := I) (M := M)
@@ -639,10 +639,10 @@ theorem scalarSigns_hess
         TwoTensorBilinearAt (I := I) (M := M) (S t) x)
     (d : TensorFirstNullData (I := I) (M := M) G S epsilon delta t0)
     (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (Xsec Vsec :
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -741,10 +741,10 @@ theorem scalarSigns_covHess
       (twoTensorSecToFamily (I := I) (M := M) S) epsilon delta t0)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov (G d.t1))
     (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (Xsec :
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -777,7 +777,7 @@ theorem scalarSigns_covHess
       (twoTensorSecToFamily (I := I) (M := M) S) X N
       nabla2Barrier nablaBarrier epsilon delta t0 d := by
   obtain ⟨Vsec, hV, hcovVall⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov d.x1 d.v
+    DifferentialGeometry.Geometry.Connection.TensorNabla.exists_cov_zero_at_apply (I := I) cov d.x1 d.v
   let phi : M -> Real := fun p => B p (vec2 (I := I) (Vsec p) (Vsec p))
   have hphi :
       ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) phi := by
@@ -785,13 +785,13 @@ theorem scalarSigns_covHess
         ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
       fun _ => Vsec
     have hraw :=
-      TensorMultilinear.contMDiff_tensor0SField_apply (I := I) (M := M) B Slots
+      DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply (I := I) (M := M) B Slots
     simpa [phi, Slots, vec2_self_eq_const] using hraw
   let du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
     duSec (I := I) phi hphi
   let Hess : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y :=
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y :=
     fun y => hessianSec (I := I) cov hcovInf phi hphi y
   have hdu : DuFieldRealizes (I := I) phi du := by
     simpa [du] using duSec_realizes (I := I) phi hphi
@@ -962,7 +962,7 @@ theorem scalarSigns_covZero
         TwoTensorBilinearAt (I := I) (M := M) (S t) x)
     (d : TensorFirstNullData (I := I) (M := M) G S epsilon delta t0)
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (Xsec :
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -973,7 +973,7 @@ theorem scalarSigns_covZero
       ∀ Vsec :
         ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _),
         Vsec d.x1 = d.v ->
-        Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 d.x1)
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 d.x1)
     (hlap :
       ∀ (Vsec :
           ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -1020,7 +1020,7 @@ theorem scalarSigns_covZero
     TensorFirstNullScalarSigns (I := I) (M := M) G S X N
       nabla2Barrier nablaBarrier epsilon delta t0 d := by
   obtain ⟨Vsec, hV, hcovVall⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov d.x1 d.v
+    DifferentialGeometry.Geometry.Connection.TensorNabla.exists_cov_zero_at_apply (I := I) cov d.x1 d.v
   exact scalarSigns_oneSec (I := I) (M := M)
     (G := G) (S := S) (X := X) (N := N)
     (nabla2Barrier := nabla2Barrier) (nablaBarrier := nablaBarrier)

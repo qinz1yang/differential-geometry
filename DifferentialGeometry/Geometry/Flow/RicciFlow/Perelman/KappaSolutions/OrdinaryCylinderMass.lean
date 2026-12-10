@@ -16,9 +16,9 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -38,11 +38,11 @@ theorem scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker :
 theorem normalizedShrinkerMass_eq_of_ordinary_cylinder
     (P : PointedRiemannianManifold (𝓡 3)) (g : SmoothRiemannianMetric (𝓡 3) P.M)
     (f : C^∞⟮(𝓡 3), P.M; ℝ⟯)
-    (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, (𝓡 3)⟯ P.M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num))
-    (hpotential : ∀ z : SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4) :
+    (d : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, (𝓡 3)⟯ P.M)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num))
+    (hpotential : ∀ z : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4) :
     normalizedShrinkerMass g f = ENNReal.ofReal (2 * Real.exp (-1)) := by
-  rw [normalizedShrinkerMass_pullbackMetricCross (M := P.M) (N := SpatialNeckCylinder)
+  rw [normalizedShrinkerMass_pullbackMetricCross (M := P.M) (N := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
     (by simp) g f d,
     hmetric, scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker]
   convert normalizedShrinkerMass_roundThreeCylinderShrinker using 2
@@ -51,12 +51,12 @@ theorem normalizedShrinkerMass_eq_of_ordinary_cylinder
 
 theorem one_half_lt_asymptoticReducedVolume_of_ordinary_cylinder
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (S : SolutionFamily (I := (𝓡 3)) (M := M)) (b : ℝ) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓡 3)) (M := M)) (b : ℝ) (p : M)
     (P : PointedRiemannianManifold (𝓡 3)) (g : SmoothRiemannianMetric (𝓡 3) P.M)
     (f : C^∞⟮(𝓡 3), P.M; ℝ⟯)
-    (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, (𝓡 3)⟯ P.M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num))
-    (hpotential : ∀ z : SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4)
+    (d : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, (𝓡 3)⟯ P.M)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num))
+    (hpotential : ∀ z : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4)
     (hmass : normalizedShrinkerMass g f = asymptoticReducedVolume S b p) :
     (1 / 2 : ℝ≥0∞) < asymptoticReducedVolume S b p := by
   rw [← hmass, normalizedShrinkerMass_eq_of_ordinary_cylinder P g f d hmetric hpotential]

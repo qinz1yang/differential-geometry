@@ -14,10 +14,9 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Meas
 open Bundle Manifold Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 section Germ
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -76,7 +75,7 @@ theorem tension_subtypeVal (g : SmoothRiemannianMetric I Q)
       have hF0 : ContinuousAt F (z + (0 : ℝ) • v) := by
         simpa only [zero_smul, add_zero] using hF
       exact hF0.comp (f := fun t : ℝ => z + t • v) hline
-    have hh := covDerivAlong_restrictOpen g U (fun t : ℝ => F (z + t • v))
+    have hh := Connection.covDerivAlong_restrictOpen g U (fun t : ℝ => F (z + t • v))
       (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0 hc
     change @Eq E _ _ at hh
     change @Eq E _ _
@@ -92,7 +91,7 @@ theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
     v.IsHarmonic (g.restrictOpen U) ↔ u.IsHarmonic g := by
   classical
   let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-  have hext : diskExtension u.map = Subtype.val ∘ diskExtension v.map := by
+  have hext : DifferentialGeometry.Geometry.Measure.diskExtension u.map = Subtype.val ∘ DifferentialGeometry.Geometry.Measure.diskExtension v.map := by
     rw [show (u.map : Disk → Q) = (fun z => (v.map z : Q)) from funext hmap]
     exact DifferentialGeometry.Geometry.diskExtension_subtypeVal U v.map
   constructor
@@ -101,8 +100,8 @@ theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
     have hS : IsOpen S := F.smooth.continuousOn.isOpen_inter_preimage F.isOpen_domain U.isOpen
     have hFz : F.map z = (v.map z : Q) := by
       calc
-        F.map z = diskExtension u.map z := F.agrees ⟨F.mem_domain, z.property⟩
-        _ = u.map z := diskExtension_coe u.map z
+        F.map z = DifferentialGeometry.Geometry.Measure.diskExtension u.map z := F.agrees ⟨F.mem_domain, z.property⟩
+        _ = u.map z := DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map z
         _ = (v.map z : Q) := hmap z
     have hzS : (z : ℂ) ∈ S := ⟨F.mem_domain, by
       change F.map (z : ℂ) ∈ U
@@ -127,7 +126,7 @@ theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
       agrees := by
         intro y hy
         apply Subtype.ext
-        have hyF : F.map y = diskExtension u.map y := F.agrees ⟨hy.1.1, hy.2⟩
+        have hyF : F.map y = DifferentialGeometry.Geometry.Measure.diskExtension u.map y := F.agrees ⟨hy.1.1, hy.2⟩
         have hy0 : (F0 y : Q) = F.map y := hF0 hy.1
         rw [hy0, hyF, hext]
         rfl }
@@ -158,4 +157,4 @@ theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
         (G.isOpen_domain.mem_nhds G.mem_domain)).continuousAt
     exact hn.trans hzero
 end OpenTarget
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

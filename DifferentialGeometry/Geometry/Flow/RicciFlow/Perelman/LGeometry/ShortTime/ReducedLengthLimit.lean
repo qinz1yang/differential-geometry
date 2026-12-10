@@ -15,7 +15,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -25,14 +24,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tendsto_lRegularizedAction_div_at_zero
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (hT : T ∈ D.regular) :
     Tendsto
       (fun s : Real ↦
@@ -112,11 +111,11 @@ variable {J : ModelWithCorners Real F K} [J.Boundaryless]
 variable {N : Type u} [PseudoMetricSpace N] [ChartedSpace K N]
   [IsManifold J ∞ N] [T2Space N] [CompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace N] [NeZero (Module.finrank ℝ F)] in
 theorem tendsto_redLength_lExp_square_at_zero_of_bdd
-    (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D)
     (T : Real) (x : N) (Z : TangentSpace J x) {sigma : Real}
     (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (hbdd : BddBelow {r : ℝ | ∃ alpha : ℝ → N,
@@ -177,7 +176,7 @@ theorem tendsto_redLength_lExp_square_at_zero_of_bdd
 
 omit [NeZero (Module.finrank ℝ F)] in
 theorem tendsto_redLength_lExp_square_at_zero
-    (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D)
     (T : Real) (x : N) (Z : TangentSpace J x) {tau : Real}
     (hZ : Z ∈ lInjDomain (E := F) (I := J) S D T x tau) :
     Tendsto

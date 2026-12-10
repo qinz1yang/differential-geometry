@@ -16,11 +16,10 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -175,12 +174,12 @@ def nestedForwardMoserNorm
 
 def nestedForwardMoserGradientCost
     (B : ℝ) (level : ℕ → ℝ) (k : ℕ) : ℝ :=
-  CutoffProfile.derivBound ^ 2 * B /
+  Calculus.Cutoff.Profile.derivBound ^ 2 * B /
     (level (2 * k + 2) - level (2 * k + 1)) ^ 2
 
 def canonicalForwardMoserGradientCost
     (B lower upper : ℝ) : ℝ :=
-  CutoffProfile.derivBound ^ 2 * B * (16 / (upper - lower) ^ 2)
+  Calculus.Cutoff.Profile.derivBound ^ 2 * B * (16 / (upper - lower) ^ 2)
 
 def canonicalForwardMoserStepEnvelope
     (q a τ b B lower upper : ℝ) : ℝ :=
@@ -380,13 +379,13 @@ theorem localizedSpacetimeRpowMoment_gain_le
       |middle.toFun z.2 * u z.1 z.2 ^ (q / 2)| ^ critical) :=
     hright_base.rpow_const fun _ => Or.inr hcritical
   have hleft_cont : ContinuousOn left (Icc a b) := by
-    have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
+    have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.integral_contOn_compact
       (K := Icc a b) μ
       (fun t x => inner.toFun x ^ 2 * u t x ^ p)
       isCompact_Icc hleft_joint.continuousOn
     exact h
   have hright_cont : ContinuousOn right (Icc a b) := by
-    have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
+    have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.integral_contOn_compact
       (K := Icc a b) μ
       (fun t x => |middle.toFun x * u t x ^ (q / 2)| ^ critical)
       isCompact_Icc hright_joint.continuousOn
@@ -455,7 +454,7 @@ theorem localizedSpacetimeRpowMoment_gain_le_of_supersolution
       ΔG (I := I) g (smoothScalarSlice (I := I) g u hu t).toContMDiffMap x ≤
         deriv (fun s => u s x) t) :
     let n := Module.finrank ℝ E
-    let K := CutoffProfile.derivBound ^ 2 * B / (level₂ - level₁) ^ 2
+    let K := Calculus.Cutoff.Profile.derivBound ^ 2 * B / (level₂ - level₁) ^ 2
     localizedSpacetimeRpowMoment (I := I) (M := M)
         (spatialCutoffBetween rho level₂ level₃) u
         (parabolicMoserGain n * q) a innerTime ≤
@@ -471,7 +470,7 @@ theorem localizedSpacetimeRpowMoment_gain_le_of_supersolution
   let outer := spatialCutoffBetween rho level₀ level₁
   let middle := spatialCutoffBetween rho level₁ level₂
   let inner := spatialCutoffBetween rho level₂ level₃
-  let K := CutoffProfile.derivBound ^ 2 * B / (level₂ - level₁) ^ 2
+  let K := Calculus.Cutoff.Profile.derivBound ^ 2 * B / (level₂ - level₁) ^ 2
   let L := localizedSpacetimeRpowMoment (I := I) (M := M)
     outer u q a outerTime
   have haOuter : a ≤ outerTime := haInner.trans hinnerOuter.le
@@ -2040,13 +2039,13 @@ theorem forwardMoserLocalizedMass_succ_le
   have haupper : a ≤ upper :=
     haτ.trans (moserUpperTimeLevel_lt hτb (k + 1)).le
   have hleft_cont : ContinuousOn left (Icc a upper) := by
-    have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
+    have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.integral_contOn_compact
       (K := Icc a upper) μ
       (fun t x => (spatialMoserCutoff rho (2 * (k + 1))).toFun x ^ 2 * u t x ^ p)
       isCompact_Icc hleft_joint.continuousOn
     exact h
   have hright_cont : ContinuousOn right (Icc a upper) := by
-    have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
+    have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.integral_contOn_compact
       (K := Icc a upper) μ
       (fun t x => |(spatialMoserCutoff rho (2 * k + 1)).toFun x *
         u t x ^ (parabolicMoserExponent n p₀ k / 2)| ^ critical)

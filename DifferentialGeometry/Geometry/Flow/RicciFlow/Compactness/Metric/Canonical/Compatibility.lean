@@ -8,7 +8,6 @@ public section
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,8 +15,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -27,16 +26,16 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable [NeZero (Module.finrank Real E)]
 
-namespace CanonicalMetricCompactness
 
-variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+
+variable {X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
 
 omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)] in
 theorem metric_converges_on_compact_sets
     (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I))) :
     let mc := D.compactness
-    let Phi := pointedCGHMapsOfManifold (I := I) X
+    let Phi := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold (I := I) X
       mc.limit mc.subseq mc.maps
     letI : TopologicalSpace mc.limit.M := mc.limit.topology
     letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -45,17 +44,17 @@ theorem metric_converges_on_compact_sets
     letI : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
     forall K : Set mc.limit.M, IsCompact K -> forall eps : Real, 0 < eps ->
       exists k0 : Nat, forall k : Nat, k0 <= k -> K ⊆ Phi.source k /\
-        (letI : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-            sourceDomTop (I := I) Phi k
-         letI : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-            sourceDomCharted (I := I) Phi k
-         letI : T2Space (SourceDomain (I := I) Phi k) := sourceDomT2 (I := I) Phi k
-         letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
-            sourceDomSmooth (I := I) Phi k
-         metricDerivNormSupOn (I := I) (sourceCompactSet (I := I) Phi k K) 0
-           (sourceMetric (I := I) Phi k 0)
-           (sourceMetricRestriction (I := I) Phi (k := k) mc.limit.metric)
-           (sourceMetricRestriction (I := I) Phi mc.limit.metric k) < eps) := by
+        (letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+            DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomTop (I := I) Phi k
+         letI : ChartedSpace H (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+            DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomCharted (I := I) Phi k
+         letI : T2Space (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomT2 (I := I) Phi k
+         letI : IsManifold I ∞ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+            DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomSmooth (I := I) Phi k
+         DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceCompactSet (I := I) Phi k K) 0
+           (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Phi k 0)
+           (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Phi (k := k) mc.limit.metric)
+           (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Phi mc.limit.metric k) < eps) := by
   dsimp only
   intro K hK eps heps
   obtain ⟨k0, hk0⟩ := D.compactness.convergence.metrics.converges K hK 0 eps heps
@@ -69,7 +68,7 @@ omit [I.Boundaryless]
 theorem metric_uniformly_equivalent
     (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I))) :
     let mc := D.compactness
-    let Phi := pointedCGHMapsOfManifold (I := I) X
+    let Phi := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold (I := I) X
       mc.limit mc.subseq mc.maps
     letI : TopologicalSpace mc.limit.M := mc.limit.topology
     letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -77,16 +76,16 @@ theorem metric_uniformly_equivalent
     letI : IsManifold I ∞ mc.limit.M := mc.limit.smooth
     letI : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
     exists Crel : Real, 1 <= Crel /\ forall k : Nat,
-      letI : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-        sourceDomTop (I := I) Phi k
-      letI : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-        sourceDomCharted (I := I) Phi k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
-        sourceDomSmooth (I := I) Phi k
-      MetricUniformEquivalentOn (I := I)
-        (Set.univ : Set (SourceDomain (I := I) Phi k))
-        (sourceMetricRestriction (I := I) Phi mc.limit.metric k)
-        (sourceMetric (I := I) Phi k 0) Crel := by
+      letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomTop (I := I) Phi k
+      letI : ChartedSpace H (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomCharted (I := I) Phi k
+      letI : IsManifold I ∞ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomSmooth (I := I) Phi k
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I)
+        (Set.univ : Set (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k))
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Phi mc.limit.metric k)
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Phi k 0) Crel := by
   dsimp only
   obtain ⟨Crel, hCrel, hrel⟩ := D.uniformly_equivalent
   refine ⟨Crel, hCrel, fun k => ?_⟩
@@ -99,7 +98,7 @@ omit [I.Boundaryless]
 theorem metric_covariant_derivatives_bounded
     (D : CanonicalMetricCompactness (I := I) (X.atZero (I := I))) :
     let mc := D.compactness
-    let Phi := pointedCGHMapsOfManifold (I := I) X
+    let Phi := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold (I := I) X
       mc.limit mc.subseq mc.maps
     letI : TopologicalSpace mc.limit.M := mc.limit.topology
     letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -107,17 +106,17 @@ theorem metric_covariant_derivatives_bounded
     letI : IsManifold I ∞ mc.limit.M := mc.limit.smooth
     letI : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
     forall q : Nat, exists Cq : Real, 0 <= Cq /\ forall k : Nat,
-      letI : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-        sourceDomTop (I := I) Phi k
-      letI : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-        sourceDomCharted (I := I) Phi k
-      letI : T2Space (SourceDomain (I := I) Phi k) := sourceDomT2 (I := I) Phi k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
-        sourceDomSmooth (I := I) Phi k
-      forall y : SourceDomain (I := I) Phi k,
-        metricCovDerivNorm (I := I) q
-          (sourceMetric (I := I) Phi k 0)
-          (sourceMetricRestriction (I := I) Phi mc.limit.metric k) y <= Cq := by
+      letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomTop (I := I) Phi k
+      letI : ChartedSpace H (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomCharted (I := I) Phi k
+      letI : T2Space (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomT2 (I := I) Phi k
+      letI : IsManifold I ∞ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomSmooth (I := I) Phi k
+      forall y : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain (I := I) Phi k,
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Phi k 0)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Phi mc.limit.metric k) y <= Cq := by
   dsimp only
   intro q
   obtain ⟨Cq, hCq, hcov⟩ := D.covariant_derivatives_bounded q
@@ -126,7 +125,7 @@ theorem metric_covariant_derivatives_bounded
   rw [D.domain_eq_canonical k] at hk
   with_unfolding_all exact hk
 
-end CanonicalMetricCompactness
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness

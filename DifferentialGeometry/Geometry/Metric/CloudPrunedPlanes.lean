@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H A : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
@@ -229,4 +229,4 @@ theorem prunedProjection_coordinatePlane_retains_axis :
     rw [h]
     simp [e]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

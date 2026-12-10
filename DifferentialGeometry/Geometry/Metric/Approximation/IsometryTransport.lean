@@ -13,9 +13,9 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 theorem pointedGHConverges_of_isometryEquiv {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
     {N N' : Type*} [MetricSpace N] [MetricSpace N'] (κ : N' ≃ᵢ N) {P : ∀ i, Y i} {q : N}
@@ -99,4 +99,4 @@ theorem hcone_of_isometryEquiv {N N' C : Type*} [mN : MetricSpace N] [mN' : Metr
       rw [himg]
       exact φ.coverage y hy)⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

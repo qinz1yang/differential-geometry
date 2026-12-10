@@ -22,23 +22,21 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Operator.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -55,7 +53,7 @@ private lemma bilinearSlotInsertionCoefficient_one_eq_reindex_slotExtend (g₀ :
     bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term =
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 3 (finRotate 3).symm
-          (slotExtend (I := I) (M := M) g₀ 1 2 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)))
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)))
         (Equiv.swap (0 : Fin 2) 1) := by
   classical
   apply SmoothCcTensor.ext
@@ -85,27 +83,27 @@ private lemma bilinearSlotInsertionCoefficient_one_eq_reindex_slotExtend (g₀ :
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
           (rsDomDomCongrSection (I := I) (M := M) g₀ 2 3 (finRotate 3).symm
-            (slotExtend (I := I) (M := M) g₀ 1 2 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)))
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)))
           (Equiv.swap (0 : Fin 2) 1)).toSection x) D) w =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
           rsDomDomCongr (finRotate 3).symm
-            ((slotExtend (I := I) (M := M) g₀ 1 2
+            ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)).toSection x)) D') w := by
     have h1 : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
           (rsDomDomCongrSection (I := I) (M := M) g₀ 2 3 (finRotate 3).symm
-            (slotExtend (I := I) (M := M) g₀ 1 2 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)))
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)))
           (Equiv.swap (0 : Fin 2) 1)).toSection x) D) =
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
           rsDomDomCongr (finRotate 3).symm
-            ((slotExtend (I := I) (M := M) g₀ 1 2
+            ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)).toSection x)) D') := by
       rw [reindexCoefficientInputSlots_toSection]
       rw [reindexCoefficientInputSlotsFiber_apply (I := I) 2 3 (Equiv.swap (0 : Fin 2) 1) x
         (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
           (rsDomDomCongrSection (I := I) (M := M) g₀ 2 3 (finRotate 3).symm
-            (slotExtend (I := I) (M := M) g₀ 1 2
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term))).toSection x) D]
       rw [← hD'_def]
       rw [rsDomDomCongrSection_toSection]
@@ -113,19 +111,19 @@ private lemma bilinearSlotInsertionCoefficient_one_eq_reindex_slotExtend (g₀ :
   have e2 : Tensor0SSpace.eval
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
         rsDomDomCongr (finRotate 3).symm
-          ((slotExtend (I := I) (M := M) g₀ 1 2
+          ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)).toSection x)) D') w =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (slotExtend (I := I) (M := M) g₀ 1 2
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)).toSection x) D')
         (fun i => w ((finRotate 3).symm i)) := by
     rw [rsDomDomCongr_apply_eval (I := I) (M := M) (finRotate 3).symm
-      ((slotExtend (I := I) (M := M) g₀ 1 2
+      ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
         (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)).toSection x) D' w]
   have e3 : Tensor0SSpace.eval
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (slotExtend (I := I) (M := M) g₀ 1 2
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)).toSection x) D')
       (fun i => w ((finRotate 3).symm i)) =
       Tensor0SSpace.eval
@@ -133,7 +131,7 @@ private lemma bilinearSlotInsertionCoefficient_one_eq_reindex_slotExtend (g₀ :
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D' (w ((finRotate 3).symm 0))))
         (Matrix.vecTail (fun i => w ((finRotate 3).symm i))) := by
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (slotExtend (I := I) (M := M) g₀ 1 2
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term)).toSection x) D') =
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x).symm
           ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -144,7 +142,7 @@ private lemma bilinearSlotInsertionCoefficient_one_eq_reindex_slotExtend (g₀ :
           (Matrix.vecTail (fun i => w ((finRotate 3).symm i))) from by
       funext k
       refine Fin.cases rfl (fun j => rfl) k]
-    have hkey := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 2)
+    have hkey := Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := 2)
       (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x).symm
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 Term).toSection x).comp
@@ -179,7 +177,7 @@ private lemma bilinearSlotInsertionCoefficient_one_eq_reindex_slotExtend (g₀ :
         (Fin.cons (w ((finRotate 3).symm 0))
           (fun _ : Fin 1 =>
             Term x (w ((finRotate 3).symm 1)) (w ((finRotate 3).symm 2)))) :=
-    TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 1)
+    Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := 1)
       (T := D') (v0 := w ((finRotate 3).symm 0))
       (vs := fun _ : Fin 1 =>
         Term x (w ((finRotate 3).symm 1)) (w ((finRotate 3).symm 2)))
@@ -220,7 +218,7 @@ private lemma bilinearSlotInsertionCoefficient_two_eq_reindex_slotExtend (g₀ :
     bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 Term =
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
         (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 bilinearSlotInsertionCoefficientReindexPermFour
-          (slotExtend (I := I) (M := M) g₀ 2 3 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)))
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)))
         (Equiv.swap (0 : Fin 3) 1) := by
   classical
   apply SmoothCcTensor.ext
@@ -251,27 +249,27 @@ private lemma bilinearSlotInsertionCoefficient_two_eq_reindex_slotExtend (g₀ :
       ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
           (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 bilinearSlotInsertionCoefficientReindexPermFour
-            (slotExtend (I := I) (M := M) g₀ 2 3 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)))
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)))
           (Equiv.swap (0 : Fin 3) 1)).toSection x) D) w =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
           rsDomDomCongr bilinearSlotInsertionCoefficientReindexPermFour
-            ((slotExtend (I := I) (M := M) g₀ 2 3
+            ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)).toSection x)) D') w := by
     have h1 : ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
           (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 bilinearSlotInsertionCoefficientReindexPermFour
-            (slotExtend (I := I) (M := M) g₀ 2 3 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)))
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3 (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)))
           (Equiv.swap (0 : Fin 3) 1)).toSection x) D) =
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
           rsDomDomCongr bilinearSlotInsertionCoefficientReindexPermFour
-            ((slotExtend (I := I) (M := M) g₀ 2 3
+            ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)).toSection x)) D') := by
       rw [reindexCoefficientInputSlots_toSection]
       rw [reindexCoefficientInputSlotsFiber_apply (I := I) 3 4 (Equiv.swap (0 : Fin 3) 1) x
         (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
           (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 bilinearSlotInsertionCoefficientReindexPermFour
-            (slotExtend (I := I) (M := M) g₀ 2 3
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term))).toSection x) D]
       rw [← hD'_def]
       rw [rsDomDomCongrSection_toSection]
@@ -279,20 +277,20 @@ private lemma bilinearSlotInsertionCoefficient_two_eq_reindex_slotExtend (g₀ :
   have e2 : Tensor0SSpace.eval
       ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
         rsDomDomCongr bilinearSlotInsertionCoefficientReindexPermFour
-          ((slotExtend (I := I) (M := M) g₀ 2 3
+          ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)).toSection x)) D') w =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (slotExtend (I := I) (M := M) g₀ 2 3
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)).toSection x) D')
         (fun i => w (bilinearSlotInsertionCoefficientReindexPermFour i)) := by
     rw [rsDomDomCongr_apply_eval (I := I) (M := M)
       bilinearSlotInsertionCoefficientReindexPermFour
-      ((slotExtend (I := I) (M := M) g₀ 2 3
+      ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
         (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)).toSection x) D' w]
   have e3 : Tensor0SSpace.eval
       ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (slotExtend (I := I) (M := M) g₀ 2 3
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)).toSection x) D')
       (fun i => w (bilinearSlotInsertionCoefficientReindexPermFour i)) =
       Tensor0SSpace.eval
@@ -300,7 +298,7 @@ private lemma bilinearSlotInsertionCoefficient_two_eq_reindex_slotExtend (g₀ :
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D' (w (bilinearSlotInsertionCoefficientReindexPermFour 0))))
         (Matrix.vecTail (fun i => w (bilinearSlotInsertionCoefficientReindexPermFour i))) := by
     rw [show ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (slotExtend (I := I) (M := M) g₀ 2 3
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term)).toSection x) D') =
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x).symm
           ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
@@ -311,7 +309,7 @@ private lemma bilinearSlotInsertionCoefficient_two_eq_reindex_slotExtend (g₀ :
           (Matrix.vecTail (fun i => w (bilinearSlotInsertionCoefficientReindexPermFour i))) from by
       funext k
       refine Fin.cases rfl (fun j => rfl) k]
-    have hkey := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 3)
+    have hkey := Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := 3)
       (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x).symm
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 Term).toSection x).comp
@@ -345,7 +343,7 @@ private lemma bilinearSlotInsertionCoefficient_two_eq_reindex_slotExtend (g₀ :
           (Function.update (Matrix.vecTail
             (Matrix.vecTail (fun i => w (bilinearSlotInsertionCoefficientReindexPermFour i)))) 0
             (Term x (w (bilinearSlotInsertionCoefficientReindexPermFour 1)) (w (bilinearSlotInsertionCoefficientReindexPermFour 2))))) :=
-    TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 2)
+    Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := 2)
       (T := D') (v0 := w (bilinearSlotInsertionCoefficientReindexPermFour 0))
       (vs := Function.update (Matrix.vecTail
         (Matrix.vecTail (fun i => w (bilinearSlotInsertionCoefficientReindexPermFour i)))) 0
@@ -390,16 +388,16 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bilinearSlotInsertionCoefficient_t
     (hAS : bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 A = S)
     (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + j) x
-        ((iteratedCovGrad (I := I) g₀ 3 4 j
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 3 4 j
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 A)).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 j S).toSection x) := by
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 1 2 j S).toSection x) := by
   rw [bilinearSlotInsertionCoefficient_two_eq_reindex_slotExtend (I := I) (M := M) g₀ A]
   rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq
     (I := I) (M := M) g₀ 3 4
     (Equiv.swap (0 : Fin 3) 1) bilinearSlotInsertionCoefficientReindexPermFour
-    (slotExtend (I := I) (M := M) g₀ 2 3
+    (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 3
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 A)) j x]
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
     (I := I) (M := M) g₀ 2 3
@@ -410,7 +408,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bilinearSlotInsertionCoefficient_t
   rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq
     (I := I) (M := M) g₀ 2 3
     (Equiv.swap (0 : Fin 2) 1) (finRotate 3).symm
-    (slotExtend (I := I) (M := M) g₀ 1 2
+    (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 2
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 A)) j x]
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
     (I := I) (M := M) g₀ 1 2

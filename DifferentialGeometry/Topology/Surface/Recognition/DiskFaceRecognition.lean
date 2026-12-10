@@ -11,7 +11,6 @@ open Set Function Topology
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 section Sphere
 

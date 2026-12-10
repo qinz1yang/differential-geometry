@@ -12,26 +12,19 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Lifting
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open LieCorrectionZeroFiberOperators
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -49,9 +42,9 @@ private theorem h2Jet_smul
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (a : ℝ) (W : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (a • W)‖ ^ 2) =
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r s j (a • W)‖ ^ 2) =
       a ^ 2 * ∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r s j W‖ ^ 2 := by
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
@@ -73,18 +66,18 @@ private theorem hs3_of_jet3
     ∃ D : ℝ, 0 ≤ D ∧
       ∀ (T : SmoothCcTensor g 0 2) (A : ℝ), 0 ≤ A →
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-          ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ D * A := by
-  obtain ⟨C, hC, hhs⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g 2 3
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ D * A := by
+  obtain ⟨C, hC, hhs⟩ := TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g 2 3
   let D : ℝ := 2 * C
   refine ⟨D, mul_nonneg (by norm_num) hC, ?_⟩
   intro T A hA hTA
   let J : ℝ := ∑ j ∈ Finset.range 4,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖
+    ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖
   have hJ0 : 0 ≤ J := Finset.sum_nonneg fun j _ => norm_nonneg _
   have hJ2 : J ^ 2 ≤ 4 * covariantJetNormSq (I := I) (M := M) g 3 T := by
     have h := sq_sum_le_card_mul_sum_sq
       (s := Finset.range 4)
-      (f := fun j => ‖iteratedCovGrad (I := I) g 0 2 j T‖)
+      (f := fun j => ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖)
     simpa only [J, Finset.card_range, Nat.cast_ofNat, covariantJetNormSq,
       Nat.reduceAdd] using h
   have hJ2A : J ^ 2 ≤ 4 * A ^ 2 :=
@@ -92,7 +85,7 @@ private theorem hs3_of_jet3
   have hJ : J ≤ 2 * A := by
     nlinarith
   calc
-    ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ C * J := by
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ C * J := by
       have hhsT := hhs T
       rw [show ((3 : ℕ) : ℝ) = (3 : ℝ) by norm_num] at hhsT
       simpa only [J, Nat.reduceAdd] using hhsT
@@ -106,15 +99,15 @@ private theorem h2Jet_sum4
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W X Y Z : SmoothCcTensor g r s) (A B C D : ℝ)
     (hW : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) ≤ A ^ 2)
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r s j W‖ ^ 2) ≤ A ^ 2)
     (hX : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j X‖ ^ 2) ≤ B ^ 2)
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r s j X‖ ^ 2) ≤ B ^ 2)
     (hY : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j Y‖ ^ 2) ≤ C ^ 2)
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r s j Y‖ ^ 2) ≤ C ^ 2)
     (hZ : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) ≤ D ^ 2) :
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r s j Z‖ ^ 2) ≤ D ^ 2) :
     (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j ((W + X) + (Y + Z))‖ ^ 2) ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g r s j ((W + X) + (Y + Z))‖ ^ 2) ≤
       4 * (A ^ 2 + B ^ 2 + C ^ 2 + D ^ 2) := by
   let AB : ℝ := Real.sqrt (2 * (A ^ 2 + B ^ 2))
   let CD : ℝ := Real.sqrt (2 * (C ^ 2 + D ^ 2))
@@ -141,24 +134,24 @@ private theorem h2Jet_sum4
 noncomputable def bgCorrectionFam
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g₀
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀
         (0 : SmoothCcTensor g₀ 0 2)) δ)
     (s : ℝ) : SmoothCcTensor g₀ 2 2 :=
-  RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+  DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
       g₀ gB T hδ hδZ s -
-    RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
       g₀ g₀ T hδ hδZ s
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem bgCorrection_eq
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g₀
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀
         (0 : SmoothCcTensor g₀ 0 2)) δ)
     (s : ℝ) :
@@ -172,7 +165,7 @@ private theorem bgCorrection_eq
           lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g₀) +
         (lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ gB -
           lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ g₀)) := by
-  simp only [bgCorrectionFam, RicciDeTurckLowOrder.pathIntegrand]
+  simp only [bgCorrectionFam, DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand]
   rw [← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField,
     ← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField,
     lieCorrectionZero_decomp, lieCorrectionZero_decomp]
@@ -187,29 +180,29 @@ private theorem bgCorrectionFam_tame
       (∀ R : ℝ, 0 ≤ R → 0 ≤ B1 R) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ R ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
         ∀ s ∈ Set.Icc (0 : ℝ) 1,
           (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
               (bgCorrectionFam (I := I) (M := M) g₀ gB T hδ hδZ s)‖ ^ 2) ≤
             (B0 R + B1 R * A) ^ 2 := by
   obtain ⟨Ba0, Ba1, hBa0, hBa1, hDla⟩ :=
-    exists_deTurckLieConnectionDifferenceDerivCoeffField_background_difference_jet_two_tame_bound (I := I) (M := M) hDim g₀ gB hδ₀
+    RicciLinearization.RicciConnectionDifference.exists_deTurckLieConnectionDifferenceDerivCoeffField_background_difference_jet_two_tame_bound (I := I) (M := M) hDim g₀ gB hδ₀
   obtain ⟨Bb0, Bb1, hBb0, hBb1, hDlb⟩ :=
-    exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g₀ gB hδ₀
+    RicciLinearization.RicciConnectionDifference.exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g₀ gB hδ₀
   obtain ⟨Bi0, Bi1, hBi0, hBi1, hIns⟩ :=
-    exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g₀ gB hδ₀
+    RicciLinearization.RicciConnectionDifference.exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g₀ gB hδ₀
   obtain ⟨Bm0, Bm1, hBm0, hBm1, hMix⟩ :=
-    exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g₀ gB hδ₀
+    RicciLinearization.RicciConnectionDifference.exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g₀ gB hδ₀
   let S0 : ℝ → ℝ := fun R => Ba0 R + Bb0 R + Bi0 R + Bm0 R
   let S1 : ℝ → ℝ := fun R => Ba1 R + Bb1 R + Bi1 R + Bm1 R
   let B0 : ℝ → ℝ := fun R => 4 * S0 R
@@ -239,7 +232,7 @@ private theorem bgCorrectionFam_tame
     intro y v w
     simpa only [g₁, P] using metricPerturbationPath_inner_of_mem
       (I := I) g₀ T 0 hδ hδZ hs_mem y v w
-  have hPbound : gFibreOpBound (I := I) (M := M) g₀
+  have hPbound : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) δ := by
     have h := convexPerturbation_gFibreOpBound
       (I := I) (M := M) g₀ T 0 hδ hδZ hs.1 hs.2
@@ -252,16 +245,16 @@ private theorem bgCorrectionFam_tame
     simp only [P, convexPerturbation, smul_zero, zero_add]
   have hPjet : ∀ n : ℕ, ∀ D : ℝ,
       (∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ D ^ 2 →
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ D ^ 2 →
       (∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ D ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ D ^ 2 := by
     intro n D hD
     rw [hPs, h2Jet_smul]
     calc
       s ^ 2 * (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤
           1 * (∑ j ∈ Finset.range n,
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) :=
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) :=
         mul_le_mul_of_nonneg_right hs2
           (Finset.sum_nonneg fun j _ => sq_nonneg _)
       _ ≤ D ^ 2 := by simpa only [one_mul] using hD
@@ -277,7 +270,7 @@ private theorem bgCorrectionFam_tame
       (add_nonneg hb0 (mul_nonneg hb1 hA)) ?_ 2
     exact add_le_add h0 (mul_le_mul_of_nonneg_right h1 hA)
   have hDa : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ gB -
           deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤
       V ^ 2 :=
@@ -286,7 +279,7 @@ private theorem bgCorrectionFam_tame
         (by simp only [S0]; linarith [hBb0 R hR, hBi0 R hR, hBm0 R hR])
         (by simp only [S1]; linarith [hBb1 R hR, hBi1 R hR, hBm1 R hR]))
   have hDb : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ gB -
           deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤
       V ^ 2 :=
@@ -295,7 +288,7 @@ private theorem bgCorrectionFam_tame
         (by simp only [S0]; linarith [hBa0 R hR, hBi0 R hR, hBm0 R hR])
         (by simp only [S1]; linarith [hBa1 R hR, hBi1 R hR, hBm1 R hR]))
   have hIn : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ gB -
           lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤
       V ^ 2 :=
@@ -304,7 +297,7 @@ private theorem bgCorrectionFam_tame
         (by simp only [S0]; linarith [hBa0 R hR, hBb0 R hR, hBm0 R hR])
         (by simp only [S1]; linarith [hBa1 R hR, hBb1 R hR, hBm1 R hR]))
   have hMx : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ gB -
           lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤
       V ^ 2 :=
@@ -340,22 +333,22 @@ theorem exists_lowOrderPathIntegrand_backgroundDifference_covariantJetNormSq_two
       (∀ R : ℝ, 0 ≤ R → 0 ≤ B1 R) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ R ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
         ∀ s ∈ Set.Icc (0 : ℝ) 1,
           (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i
-              (RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
                   g₀ gB T hδ hδZ s -
-                RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+                DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
                   g₀ g₀ T hδ hδZ s)‖ ^ 2) ≤
             (B0 R + B1 R * A) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hcorr⟩ :=
@@ -373,17 +366,17 @@ private theorem bgCorrectionFam_h2
       (∀ A : ℝ, 0 ≤ A → 0 ≤ B A) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) δ)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
         ∀ s ∈ Set.Icc (0 : ℝ) 1,
           (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
               (bgCorrectionFam (I := I) (M := M) g₀ gB T hδ hδZ s)‖ ^ 2) ≤
             (B A) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, htame⟩ :=
@@ -393,7 +386,7 @@ private theorem bgCorrectionFam_h2
     exact add_nonneg (hB0 A hA) (mul_nonneg (hB1 A hA) hA)
   · intro T δ hδ_le hδ_nonneg hδ hδZ A hA hT s hs
     have hT2 : (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 :=
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 :=
       (Finset.sum_le_sum_of_subset_of_nonneg
         (Finset.range_subset_range.mpr (by omega))
         (fun j _ _ => sq_nonneg _)).trans hT
@@ -402,13 +395,13 @@ private theorem bgCorrectionFam_h2
 noncomputable def bgCorrectionInt
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g₀
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀
         (0 : SmoothCcTensor g₀ 0 2)) δ) :
     SmoothCcTensor g₀ 2 2 :=
-  pathIntegralCoeffField (I := I) (M := M) g₀ 2 2
+  Tensor.CovGrad.Parametric.pathIntegralCoeffField (I := I) (M := M) g₀ 2 2
     (bgCorrectionFam (I := I) (M := M) g₀ gB T hδ hδZ)
     (metricPerturbationPathDomain (δ := δ) (δ' := δ))
     metricPerturbationPathDomain_isOpen
@@ -416,23 +409,23 @@ noncomputable def bgCorrectionInt
       rw [Set.uIcc_of_le zero_le_one]
       exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt)
     (covariantJetJoint_sub (I := I) (M := M) g₀ _ _
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g₀ gB T hδ hδZ)
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g₀ g₀ T hδ hδZ))
 
 omit [SigmaCompactSpace M] in
 private theorem selfLow_bg_sub
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g₀
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀
         (0 : SmoothCcTensor g₀ 0 2)) δ) :
-    RicciDeTurckLowOrder.selfLowInt (I := I) (M := M)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLowInt (I := I) (M := M)
           g₀ gB T hδ_lt hδ hδZ -
-        RicciDeTurckLowOrder.selfLowInt (I := I) (M := M)
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLowInt (I := I) (M := M)
           g₀ g₀ T hδ_lt hδ hδZ =
       bgCorrectionInt (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ := by
   classical
@@ -441,14 +434,14 @@ private theorem selfLow_bg_sub
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
   have hBjoint : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-      (RicciDeTurckLowOrder.pathIntegrand
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
         (I := I) (M := M) g₀ gB T hδ hδZ) (δ := δ) (δ' := δ) :=
-    RicciDeTurckLowOrder.selfLow_joint
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
       (I := I) (M := M) g₀ gB T hδ hδZ
   have h0joint : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-      (RicciDeTurckLowOrder.pathIntegrand
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
         (I := I) (M := M) g₀ g₀ T hδ hδZ) (δ := δ) (δ' := δ) :=
-    RicciDeTurckLowOrder.selfLow_joint
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
       (I := I) (M := M) g₀ g₀ T hδ hδZ
   have hDjoint : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
       (bgCorrectionFam (I := I) (M := M) g₀ gB T hδ hδZ)
@@ -461,18 +454,18 @@ private theorem selfLow_bg_sub
   have hBcont :=
     jointContMDiff_toModel_continuous_slice
       (I := I) g₀ 2 2
-      (RicciDeTurckLowOrder.pathIntegrand
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
         (I := I) (M := M) g₀ gB T hδ hδZ)
       (metricPerturbationPathDomain (δ := δ) (δ' := δ))
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g₀ gB T hδ hδZ)
   have h0cont :=
     jointContMDiff_toModel_continuous_slice
       (I := I) g₀ 2 2
-      (RicciDeTurckLowOrder.pathIntegrand
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
         (I := I) (M := M) g₀ g₀ T hδ hδZ)
       (metricPerturbationPathDomain (δ := δ) (δ' := δ))
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g₀ g₀ T hδ hδZ)
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -485,31 +478,31 @@ private theorem selfLow_bg_sub
     (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   have hBint : IntervalIntegrable
       (fun s : ℝ => TensorRSSpace.toModel
-        ((RicciDeTurckLowOrder.pathIntegrand
+        ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
           (I := I) (M := M) g₀ gB T hδ hδZ s).toSection x))
       MeasureTheory.volume 0 1 :=
     ((hBcont x).mono hSI).intervalIntegrable
   have h0int : IntervalIntegrable
       (fun s : ℝ => TensorRSSpace.toModel
-        ((RicciDeTurckLowOrder.pathIntegrand
+        ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
           (I := I) (M := M) g₀ g₀ T hδ hδZ s).toSection x))
       MeasureTheory.volume 0 1 :=
     ((h0cont x).mono hSI).intervalIntegrable
-  have hBmodel := pathIntegralCoeffField_toModel (I := I) (M := M) g₀ 2 2
-    (RicciDeTurckLowOrder.pathIntegrand
+  have hBmodel := Tensor.CovGrad.Parametric.pathIntegralCoeffField_toModel (I := I) (M := M) g₀ 2 2
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
       (I := I) (M := M) g₀ gB T hδ hδZ)
     (metricPerturbationPathDomain (δ := δ) (δ' := δ))
     metricPerturbationPathDomain_isOpen hSI hBjointRaw x
-  have h0model := pathIntegralCoeffField_toModel (I := I) (M := M) g₀ 2 2
-    (RicciDeTurckLowOrder.pathIntegrand
+  have h0model := Tensor.CovGrad.Parametric.pathIntegralCoeffField_toModel (I := I) (M := M) g₀ 2 2
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
       (I := I) (M := M) g₀ g₀ T hδ hδZ)
     (metricPerturbationPathDomain (δ := δ) (δ' := δ))
     metricPerturbationPathDomain_isOpen hSI h0jointRaw x
-  have hDmodel := pathIntegralCoeffField_toModel (I := I) (M := M) g₀ 2 2
+  have hDmodel := Tensor.CovGrad.Parametric.pathIntegralCoeffField_toModel (I := I) (M := M) g₀ 2 2
     (bgCorrectionFam (I := I) (M := M) g₀ gB T hδ hδZ)
     (metricPerturbationPathDomain (δ := δ) (δ' := δ))
     metricPerturbationPathDomain_isOpen hSI hDjointRaw x
-  simp only [RicciDeTurckLowOrder.selfLowInt, bgCorrectionInt,
+  simp only [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLowInt, bgCorrectionInt,
     SmoothCcTensor.toSection_sub,
     ContMDiffSection.coe_sub, Pi.sub_apply, hsub]
   rw [hBmodel, h0model, hDmodel]
@@ -520,19 +513,19 @@ private theorem selfLow_bg_sub
 private theorem lowC0_bg_eq
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g₀
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀
         (0 : SmoothCcTensor g₀ 0 2)) δ) :
-    (lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ).zeroOrderCoefficient =
-      (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient +
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ).zeroOrderCoefficient =
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient +
         bgCorrectionInt (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ +
         (metricPrincipalDefectCurvCoeff (I := I) g₀ g₀ -
           metricPrincipalDefectCurvCoeff (I := I) g₀ g₀) := by
   have hself := selfLow_bg_sub (I := I) (M := M)
     g₀ gB T hδ_lt hδ hδZ
-  rw [RicciDeTurckLowOrder.zeroOrderCoefficient_eq, RicciDeTurckLowOrder.zeroOrderCoefficient_eq]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.zeroOrderCoefficient_eq, DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.zeroOrderCoefficient_eq]
   rw [sub_eq_iff_eq_add] at hself
   rw [hself]
   abel
@@ -540,33 +533,33 @@ private theorem lowC0_bg_eq
 private theorem bgCorrectionInt_h2
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g₀
+    (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀
         (0 : SmoothCcTensor g₀ 0 2)) δ)
     (B : ℝ)
     (hcoeff : ∀ s ∈ Set.Icc (0 : ℝ) 1,
       (∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g₀ 2 2 i
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
           (bgCorrectionFam (I := I) (M := M) g₀ gB T hδ hδZ s)‖ ^ 2) ≤
         B ^ 2) :
     (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (bgCorrectionInt (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ)‖ ^ 2) ≤
       B ^ 2 := by
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
       metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
-  have hpath := path_jetL2_le (I := I) (M := M) g₀ 2 2 2
+  have hpath := Tensor.CovGrad.Parametric.path_jetL2_le (I := I) (M := M) g₀ 2 2 2
     (bgCorrectionFam (I := I) (M := M) g₀ gB T hδ hδZ)
     (metricPerturbationPathDomain (δ := δ) (δ' := δ))
     metricPerturbationPathDomain_isOpen hSI
     (covariantJetJoint_sub (I := I) (M := M) g₀ _ _
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g₀ gB T hδ hδZ)
-      (RicciDeTurckLowOrder.selfLow_joint
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfLow_joint
         (I := I) (M := M) g₀ g₀ T hδ hδZ))
     hcoeff
   simpa only [bgCorrectionInt] using hpath
@@ -579,16 +572,16 @@ theorem exists_lowOrderPathIntegral_backgroundDifference_covariantJetNormSq_two_
       (∀ A : ℝ, 0 ≤ A → 0 ≤ B A) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) δ)
         (A : ℝ), 0 ≤ A →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (bgCorrectionInt (I := I) (M := M) g₀ gB T
               (lt_of_le_of_lt hδ_le hδ₀) hδ hδZ)‖ ^ 2) ≤
           (B A) ^ 2 := by
@@ -607,11 +600,11 @@ private theorem fixedBackground_h2
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ B : ℝ, 0 ≤ B ∧
       (∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g₀ 2 2 i
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
           (metricPrincipalDefectCurvCoeff (I := I) g₀ g₀ -
             metricPrincipalDefectCurvCoeff (I := I) g₀ g₀)‖ ^ 2) ≤ B ^ 2 := by
   let Q : ℝ := ∑ i ∈ Finset.range 3,
-    ‖iteratedCovGrad (I := I) g₀ 2 2 i
+    ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
       (metricPrincipalDefectCurvCoeff (I := I) g₀ g₀ -
         metricPrincipalDefectCurvCoeff (I := I) g₀ g₀)‖ ^ 2
   have hQ : 0 ≤ Q := Finset.sum_nonneg fun i _ => sq_nonneg _
@@ -627,18 +620,18 @@ private theorem bgCorrection_tame
       (∀ R : ℝ, 0 ≤ R → 0 ≤ B1 R) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ R ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ R ^ 2 →
         (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) ≤ A ^ 2 →
         (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (bgCorrectionInt (I := I) (M := M) g₀ gB T
               (lt_of_le_of_lt hδ_le hδ₀) hδ hδZ)‖ ^ 2) ≤
           (B0 R + B1 R * A) ^ 2 := by
@@ -659,18 +652,18 @@ theorem exists_lowerScaleZeroCoefficient_backgroundDifference_covariantJetNormSq
       (∀ R : ℝ, 0 ≤ R → 0 ≤ B1 R) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (hδ_nonneg : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
         covariantJetNormSq (I := I) (M := M) g₀ 2 T ≤ R ^ 2 →
         covariantJetNormSq (I := I) (M := M) g₀ 3 T ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g₀ 2
-            ((lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
+            ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
                 (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ).zeroOrderCoefficient -
-              (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T
                 (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ).zeroOrderCoefficient) ≤
           (B0 R + B1 R * A) ^ 2 := by
   obtain ⟨C0, C1, hC0, hC1, hcorr⟩ :=
@@ -693,20 +686,20 @@ theorem exists_lowerScaleZeroCoefficient_backgroundDifference_covariantJetNormSq
   have hV : 0 ≤ V :=
     add_nonneg (hC0 R hR) (mul_nonneg (hC1 R hR) hA)
   have hcorr' : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Cb‖ ^ 2) ≤ V ^ 2 :=
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i Cb‖ ^ 2) ≤ V ^ 2 :=
     hcorr T hδ_le hδ_nonneg hδ hδZ R A hR hA
       (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hT2)
       (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hT3)
-  have hdiff : (lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
+  have hdiff : (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
         hδ_lt hδ hδZ).zeroOrderCoefficient -
-      (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient =
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient =
         Cb + F := by
     rw [lowC0_bg_eq (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ]
     simp only [Cb, F]
     abel
   change covariantJetNormSq (I := I) (M := M) g₀ 2
-      ((lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ).zeroOrderCoefficient -
-        (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient) ≤ _
+      ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ).zeroOrderCoefficient -
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient) ≤ _
   rw [hdiff]
   have hsum := sum_iteratedCovGrad_normSq_add_le (I := I) (M := M) g₀ 2 2 3 Cb F V Bf
     hcorr' hfixed
@@ -731,19 +724,19 @@ theorem exists_lowerScaleZeroCoefficient_covariantJetNormSq_two_bound
           ccTensorBilin (I := I) g₀ T x u v =
             ccTensorBilin (I := I) g₀ T x v u)
         {δ : ℝ} (hδ_le : δ ≤ 1 / 3) (hδ_nonneg : 0 ≤ δ)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) δ)
         (A : ℝ), 0 ≤ A →
         covariantJetNormSq (I := I) (M := M) g₀ 3 T ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g₀ 2
-          (lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
             (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ).zeroOrderCoefficient ≤
           (B A) ^ 2 := by
   obtain ⟨K, hK, hsame⟩ :=
-    exists_lowerScaleAction_coefficient_bound (I := I) (M := M) hDim g₀
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_lowerScaleAction_coefficient_bound (I := I) (M := M) hDim g₀
   obtain ⟨Bc, hBc, hcorr⟩ :=
     exists_lowOrderPathIntegral_backgroundDifference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g₀ gB
       (δ₀ := (1 : ℝ) / 3) (by norm_num)
@@ -761,9 +754,9 @@ theorem exists_lowerScaleZeroCoefficient_covariantJetNormSq_two_bound
   intro T hT δ hδ_le hδ_nonneg hδ hδZ A hA hTA
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
   let C0 : SmoothCcTensor g₀ 2 2 :=
-    (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient
   let C1 : SmoothCcTensor g₀ 3 2 :=
-    (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).firstOrderCoefficient
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).firstOrderCoefficient
   let Cb : SmoothCcTensor g₀ 2 2 :=
     bgCorrectionInt (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ
   let F : SmoothCcTensor g₀ 2 2 :=
@@ -804,11 +797,11 @@ theorem exists_lowerScaleZeroCoefficient_covariantJetNormSq_two_bound
     have hz := h2Jet_smul (I := I) (M := M) g₀ 2 2 3
       (0 : ℝ) (0 : SmoothCcTensor g₀ 2 2)
     have hz' : (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g₀ 2 2 j
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 j
           (0 : SmoothCcTensor g₀ 2 2)‖ ^ 2) = 0 := by
       simpa only [zero_smul, pow_two, zero_mul] using hz
     change (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 j
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 j
         (0 : SmoothCcTensor g₀ 2 2)‖ ^ 2) ≤ (0 : ℝ) ^ 2
     rw [hz']
     norm_num
@@ -820,7 +813,7 @@ theorem exists_lowerScaleZeroCoefficient_covariantJetNormSq_two_bound
     (by simpa only [covariantJetNormSq] using hfixed')
     (by simpa only [covariantJetNormSq] using hzero)
   have hsum' : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 j (C0 + Cb + F)‖ ^ 2) ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 j (C0 + Cb + F)‖ ^ 2) ≤
       4 * ((S A) ^ 2 + (Bc A) ^ 2 + Bf ^ 2) := by
     simpa only [add_zero,
       zero_pow (show (2 : ℕ) ≠ 0 by norm_num)] using hsum
@@ -840,15 +833,15 @@ theorem exists_lowerScaleOneCoefficient_covariantJetNormSq_two_bound
     ∃ B : ℝ → ℝ,
       (∀ A : ℝ, 0 ≤ A → 0 ≤ B A) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) (1 / 3))
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) (1 / 3))
         (A : ℝ), 0 ≤ A →
         covariantJetNormSq (I := I) (M := M) g₀ 3 T ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g₀ 2
-          (lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
             (by norm_num) hδ hδZ).firstOrderCoefficient ≤
           (B A) ^ 2 := by
   obtain ⟨D, hD, hhs3⟩ := hs3_of_jet3 (I := I) (M := M) g₀
@@ -865,30 +858,30 @@ theorem exists_lowerScaleOneCoefficient_covariantJetNormSq_two_bound
   · intro T hδ hδZ A hA hTA
     have hDA : 0 ≤ D * A := mul_nonneg hD hA
     have hT3 :
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ D * A :=
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ ≤ D * A :=
       hhs3 T A hA hTA
     have hT2 :
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ D * A :=
-      (ccToHs_norm_mono (I := I) (M := M) g₀ 2 (by norm_num) T).trans hT3
-    have hZ2 : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ D * A :=
+      (TensorHilbert.CovariantJet.ccToHs_norm_mono (I := I) (M := M) g₀ 2 (by norm_num) T).trans hT3
+    have hZ2 : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
         (0 : SmoothCcTensor g₀ 0 2)‖ ≤ D * A := by
-      rw [show ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
+      rw [show TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
           (0 : SmoothCcTensor g₀ 0 2) = 0 by
-        have hz := ccTensorToHs_smul (I := I) (M := M) g₀ 2 (2 : ℝ)
+        have hz := TensorHilbert.CovariantJet.ccTensorToHs_smul (I := I) (M := M) g₀ 2 (2 : ℝ)
           (0 : ℝ) (0 : SmoothCcTensor g₀ 0 2)
         simpa only [zero_smul] using hz]
       simpa only [norm_zero] using hDA
-    have hZ3 : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ)
+    have hZ3 : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ)
         (0 : SmoothCcTensor g₀ 0 2)‖ ≤ D * A := by
-      rw [show ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ)
+      rw [show TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ)
           (0 : SmoothCcTensor g₀ 0 2) = 0 by
-        have hz := ccTensorToHs_smul (I := I) (M := M) g₀ 2 (3 : ℝ)
+        have hz := TensorHilbert.CovariantJet.ccTensorToHs_smul (I := I) (M := M) g₀ 2 (3 : ℝ)
           (0 : ℝ) (0 : SmoothCcTensor g₀ 0 2)
         simpa only [zero_smul] using hz]
       simpa only [norm_zero] using hDA
     have hraw := hpath T (0 : SmoothCcTensor g₀ 0 2)
       hδ hδZ (D * A) (D * A) hDA hDA hT2 hZ2 hT3 hZ3
-    rw [RicciDeTurckLowOrder.firstOrderCoefficient_eq (I := I) (M := M)
+    rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.firstOrderCoefficient_eq (I := I) (M := M)
       g₀ gB T (by norm_num) hδ hδZ]
     simpa only [covariantJetNormSq, Nat.reduceAdd, B] using hraw
 
@@ -901,15 +894,15 @@ theorem exists_lowerScaleCoefficients_covariantJetNormSq_two_bound
         (hT : ∀ (x : M) (u v : TangentSpace I x),
           ccTensorBilin (I := I) g₀ T x u v =
             ccTensorBilin (I := I) g₀ T x v u)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) (1 / 3))
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) (1 / 3))
         (A : ℝ), 0 ≤ A →
         covariantJetNormSq (I := I) (M := M) g₀ 3 T ≤ A ^ 2 →
-        let L : LowerScaleActionCoefficients g₀ :=
-          lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
+        let L : LowRegularity.Action.Remainder.LowerScaleActionCoefficients g₀ :=
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
             (by norm_num) hδ hδZ
         covariantJetNormSq (I := I) (M := M) g₀ 2 L.zeroOrderCoefficient +
             covariantJetNormSq (I := I) (M := M) g₀ 2 L.firstOrderCoefficient ≤
@@ -921,8 +914,8 @@ theorem exists_lowerScaleCoefficients_covariantJetNormSq_two_bound
   have hQ : ∀ A : ℝ, 0 ≤ Q A := fun A => add_nonneg (sq_nonneg _) (sq_nonneg _)
   refine ⟨B, fun A hA => Real.sqrt_nonneg _, ?_⟩
   intro T hT hδ hδZ A hA hTA
-  let L : LowerScaleActionCoefficients g₀ :=
-    lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T (by norm_num) hδ hδZ
+  let L : LowRegularity.Action.Remainder.LowerScaleActionCoefficients g₀ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T (by norm_num) hδ hδZ
   have h0 : covariantJetNormSq (I := I) (M := M) g₀ 2 L.zeroOrderCoefficient ≤ (B0 A) ^ 2 := by
     simpa only [L] using
       hC0 T hT (δ := (1 : ℝ) / 3) le_rfl (by norm_num)
@@ -947,15 +940,15 @@ theorem exists_lowerScaleFirstOrderAction_background_bounds
         (hT : ∀ (x : M) (u v : TangentSpace I x),
           ccTensorBilin (I := I) g₀ T x u v =
             ccTensorBilin (I := I) g₀ T x v u)
-        (hδ : gFibreOpBound (I := I) (M := M) g₀
+        (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) (1 / 3))
-        (hδZ : gFibreOpBound (I := I) (M := M) g₀
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀
             (0 : SmoothCcTensor g₀ 0 2)) (1 / 3))
         (A : ℝ), 0 ≤ A →
         covariantJetNormSq (I := I) (M := M) g₀ 3 T ≤ A ^ 2 →
-        let L : LowerScaleActionCoefficients g₀ :=
-          lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
+        let L : LowRegularity.Action.Remainder.LowerScaleActionCoefficients g₀ :=
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T
             (by norm_num) hδ hδZ
         (∀ (W : SmoothCcTensor g₀ 0 2) (D : ℝ), 0 ≤ D →
           covariantJetNormSq (I := I) (M := M) g₀ 3 W ≤ D ^ 2 →
@@ -969,12 +962,12 @@ theorem exists_lowerScaleFirstOrderAction_background_bounds
             (C2 * B A * D) ^ 2 := by
   obtain ⟨B, hB, hcoeff⟩ :=
     exists_lowerScaleCoefficients_covariantJetNormSq_two_bound (I := I) (M := M) hDim g₀ gB
-  obtain ⟨C3, hC3, hhigh⟩ := exists_lowerScaleFirstOrderAction_thirdToSecondOrder_bound (I := I) (M := M) hDim g₀
-  obtain ⟨C2, hC2, hlow⟩ := exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound (I := I) (M := M) hDim g₀
+  obtain ⟨C3, hC3, hhigh⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_lowerScaleFirstOrderAction_thirdToSecondOrder_bound (I := I) (M := M) hDim g₀
+  obtain ⟨C2, hC2, hlow⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound (I := I) (M := M) hDim g₀
   refine ⟨B, C3, C2, hB, hC3, hC2, ?_⟩
   intro T hT hδ hδZ A hA hTA
-  let L : LowerScaleActionCoefficients g₀ :=
-    lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T (by norm_num) hδ hδZ
+  let L : LowRegularity.Action.Remainder.LowerScaleActionCoefficients g₀ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T (by norm_num) hδ hδZ
   have hL : covariantJetNormSq (I := I) (M := M) g₀ 2 L.zeroOrderCoefficient +
       covariantJetNormSq (I := I) (M := M) g₀ 2 L.firstOrderCoefficient ≤ (B A) ^ 2 := by
     simpa only [L] using hcoeff T hT hδ hδZ A hA hTA
@@ -986,6 +979,6 @@ theorem exists_lowerScaleFirstOrderAction_background_bounds
   · intro W D hD hW
     exact hlow L W (B A) D hBA hD hL hW
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Lifting
 
 end

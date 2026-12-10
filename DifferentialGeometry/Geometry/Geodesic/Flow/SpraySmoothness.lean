@@ -7,12 +7,11 @@ public section
 noncomputable section
 open Set Filter Bundle Manifold
 open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Flow
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,7 +26,7 @@ theorem contDiffOn_geodesicSpray (g : SmoothRiemannianMetric I M) (x₀ : M) :
   exact (chartPhaseVF_contDiffOn (I := I) g x₀).comp contDiffOn_snd
     (by rintro ⟨t, z⟩ ⟨-, hz⟩; exact hz)
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Flow

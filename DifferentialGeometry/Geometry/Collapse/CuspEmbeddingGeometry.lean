@@ -25,8 +25,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.height_edist_le_metricPathELength
     {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -114,8 +114,8 @@ private theorem mfderiv_height_lift (t : ℝ) (ht : 0 < t) :
   rw [E.apply_symm_apply]
   exact hchain.symm.trans hcoord
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.vertical_path_length_and_distance_le
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {K : ℕ} {δ : ℝ} {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
@@ -201,7 +201,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
   DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff

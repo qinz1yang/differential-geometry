@@ -64,7 +64,7 @@ def manifoldSublevelBoundaryHomeomorph (f : M → ℝ) (a : ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (⊤ : ℕ∞) f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelChartedSpace I f a hf hreg
-    Integral.DivergenceTheorem.WithBoundary.BoundaryManifold
+    DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold
       (morseModelWithCornersHalfSpace m) (SublevelSpace f a) ≃ₜ LevelSetSpace f a := by
   letI := manifoldSublevelChartedSpace I f a hf hreg
   exact

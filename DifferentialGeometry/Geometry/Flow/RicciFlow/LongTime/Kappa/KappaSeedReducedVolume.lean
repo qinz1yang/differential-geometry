@@ -9,25 +9,22 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (eventLowSublevelContact_of_nodeData)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (eventLowSublevelContact_of_nodeData)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def WeightedMinBoundEndScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
+def WeightedMinBoundEndScaled {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
     2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
     hasSmallParabolicCurvature H t p r →
-    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
     nr t / 100 ≤ r →
     ∀ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t), (b : ℝ) = (t : ℝ) - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
@@ -40,14 +37,14 @@ def WeightedMinBoundEndScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
           Real.exp (C A * (r / Real.sqrt 2) ^ 2 / r ^ 2 + 32 * (r / Real.sqrt 2) / r) : ℝ) :
           WithTop ℝ)
 
-def BoundedReducedLengthScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
+def BoundedReducedLengthScaled {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C₄ : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
     2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
     hasSmallParabolicCurvature H t p r →
-    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
     nr t / 100 ≤ r →
     ∀ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t), (b : ℝ) = (t : ℝ) - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
@@ -62,20 +59,20 @@ def BoundedReducedLengthScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
             (H.activeStage_mono hs₁t)) (r / 10),
         IsLowActionRegularMinimizerEnd R Bf t s₁ x (C₄ A) q
 
-def SeedReducedVolumeScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
+def SeedReducedVolumeScaled {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (v : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → 0 < v A ∧ ∀ n, let H := (F.tower.history n).toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
     2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
     hasSmallParabolicCurvature H t p r →
-    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
     nr t / 100 ≤ r →
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
     ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
       ENNReal.ofReal (v A) ≤ redVolTau (F.tower.history n) t x (3 / 4 * r ^ 2)
 
-theorem boundedReducedLengthScaled_of_end {P : OrientedThreeStage.{u}}
+theorem boundedReducedLengthScaled_of_end {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     {nr C Λ : ℝ → ℝ} (hW : WeightedMinBoundEndScaled F δ α nr C)
     (hK3 : SurgeryActionBarrier F δ α nr Λ)
@@ -145,7 +142,7 @@ theorem boundedReducedLengthScaled_of_end {P : OrientedThreeStage.{u}}
     rw [hconst]
     exact hLb
 
-theorem seedReducedVolumeScaled_of_block {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedReducedVolumeScaled_of_block {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
     (hκ : ∀ A, 0 < A → 0 < κ A)
     (hK4 : BoundedReducedLengthScaled F δ α nr C₄)
@@ -208,7 +205,7 @@ theorem seedReducedVolumeScaled_of_block {P : OrientedThreeStage.{u}} {g : P.Met
   rw [show 3 / 4 * r ^ 2 = w ^ 2 from hw2.symm, Real.sqrt_sq hw.le]
   exact hfinal
 
-theorem localKappaSupply_of_reduced_volume_scaled {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaSupply_of_reduced_volume_scaled {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
     (hK5 : SeedReducedVolumeScaled F δ α nr v)
     :
@@ -227,13 +224,13 @@ theorem localKappaSupply_of_reduced_volume_scaled {P : OrientedThreeStage.{u}} {
   have hmono : redVolTau (F.tower.history n) t x (3 / 4 * r ^ 2) ≤
       redVolTau (F.tower.history n) t x (σ * ρ' ^ 2) := by
     unfold redVolTau
-    refine historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
+    refine Surgery.ReducedVolume.historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
       ((F.tower.history n).toHistory.activeStage_mem t) (Real.sqrt_pos.2 hτ)
       (Real.sqrt_le_sqrt hdepth) ?_
     rw [Real.sq_sqrt (by positivity)]
     linarith
   have hchain := (hlowV.trans hmono).trans hupper
-  set V := ballVolume (H.stageMetric (H.activeStage t) t) x ρ' with hV
+  set V := DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x ρ' with hV
   have hsplit : ENNReal.ofReal (v A) =
       ENNReal.ofReal (v A / 2) + ENNReal.ofReal (v A / 2) := by
     rw [← ENNReal.ofReal_add (half_pos hvA).le (half_pos hvA).le]
@@ -257,7 +254,7 @@ theorem localKappaSupply_of_reduced_volume_scaled {P : OrientedThreeStage.{u}} {
       rw [mul_comm (ENNReal.ofReal (C / ρ' ^ 3)) V, mul_assoc,
         ← ENNReal.ofReal_mul (div_pos hC hρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
 
-theorem weightedMinBoundEndScaled_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem weightedMinBoundEndScaled_of_nodeData {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -266,7 +263,7 @@ theorem weightedMinBoundEndScaled_of_nodeData {P : OrientedThreeStage.{u}} {g : 
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         nr t / 100 ≤ r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
@@ -290,7 +287,7 @@ theorem weightedMinBoundEndScaled_of_nodeData {P : OrientedThreeStage.{u}} {g : 
   have hN := hnode A hA n t p r hr hacc hsmall hvol hscale x hx ϱ₀ hϱ₀ hball hev
   obtain ⟨nodeA, nodeE, nodeR, nodeQ, nodeRho, hN'⟩ := hN
   have hseedBall := isParabolicallyRmControlledBall_of_seed hsmall
-  have hcon := ObservedHistory.eventLowSublevelContact_of_nodeData Cderiv H (F.tower.initial n) params
+  have hcon := EventData.ObservedHistory.eventLowSublevelContact_of_nodeData Cderiv H (F.tower.initial n) params
     (records n) t p x hA1 hseedBall b hbt hb seedTrace
     (seedTrace_isRmControlled hsmall hbt hb seedTrace) hN'
   have hbound := tracedMin_le_of_eventContact Cderiv H (F.tower.initial n) params
@@ -299,7 +296,7 @@ theorem weightedMinBoundEndScaled_of_nodeData {P : OrientedThreeStage.{u}} {g : 
   exact weightedMinBound_of_traced R (F.tower.initial n) (records n) hspec.1 hspec.2.1
     hBf hbt seedTrace hb x hr hbound (r / Real.sqrt 2) ⟨div_pos hr0 hs2, le_rfl⟩
 
-theorem nonempty_kappa_noncollapsing_data_of_native_nodes_scaled {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappa_noncollapsing_data_of_native_nodes_scaled {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (Cderiv : ℝ≥0)
@@ -307,7 +304,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_nodes_scaled {P : OrientedTh
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         N.params.neckRadius t / 100 ≤ r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
@@ -319,7 +316,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_nodes_scaled {P : OrientedTh
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
@@ -337,7 +334,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_nodes_scaled {P : OrientedTh
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -349,7 +346,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_nodes_scaled {P : OrientedTh
           (A * r),
         ∀ ρ' : ℝ, 0 < ρ' → ρ' < N.params.neckRadius v / 100 → ρ' < r / 100 →
           H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
+          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -358,7 +355,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_nodes_scaled {P : OrientedTh
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
